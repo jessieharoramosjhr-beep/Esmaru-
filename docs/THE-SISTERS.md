@@ -20,6 +20,7 @@ Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this 
 - **Done (22 Dec):** Mateo can no longer court or marry Hesa or Tavi for love (`055l-two-women.js`; Jessie: “cut it”). Old saves keep an existing marriage. The Dark Path bargain was removed later the same day.
 - **The rule (Jessie, 22 Dec).** Hesa, the older sister: enslaved, she dies; freed, she is forced to marry **Gil**. Tavi, the younger: freed, she gets home; enslaved, she gets home only if Lisuna carries her, and otherwise Gil and another man kill both sisters (Jessie, later on 22 Dec). Mateo never marries either of them; the Dark Path bargain was removed from the game the same day. This replaces “keep Hesa's fate open” below. She dies on the night of *Two Steps Out*.
 - **Decision (Jessie, 22 Dec):** Hesa is autistic. How to write her: [research/two-sisters.md](research/two-sisters.md).
+- **Decision (Jessie, 25 Dec):** she “is autistic and is taken advantage of and chosen for marriage because of how she looks”, and the two new models change places: Hesa has the long oval face, lighter brown skin and loose waves; Tavi the broad round face, deep brown skin and low bun. Clothes and heights stay with each of them. It is Gil's eye that chooses, never the game's.
 - **Decision (Jessie, 22 Dec):** there is "no actual closeness" between Mateo and Gil; "they bond over cruelty." Gil thinks they are friends. He reminds Mateo of the man who brought him up, "so he loves and hates him."
 - **After that:** [Four Men](scripts/mateo/ash-vale/four-men/README.md), where the camp blames the Keilan for Gil. Not built.
 - **Next script:** [What You Paid For](scripts/mateo/ash-vale/what-you-paid-for/README.md), where Gil wants Tavi back. Not built.
@@ -31,7 +32,7 @@ Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this 
 
 ## The two missing scenes (Jessie, 22 Dec 2026)
 
-1. **Hesa's bargain (freed): still to write.** She agrees to marry Gil if he lets Tavi go home. Tavi goes once she is well enough to walk. Then Gil breaks his word: [What You Paid For](scripts/mateo/ash-vale/what-you-paid-for/README.md).
+1. **Hesa's bargain (freed): written on 25 December, not built, waiting for Jessie.** [What She Said](scripts/mateo/ash-vale/what-she-said/README.md). She agrees to marry Gil if he lets Tavi go home. Tavi goes once she is well enough to walk. Then Gil breaks his word: [What You Paid For](scripts/mateo/ash-vale/what-you-paid-for/README.md). Its last part, *the page*, is Hesa's own: with Gil gone she has her words put right, and leaves.
 2. **Hesa's death (enslaved): approved by Jessie on 22 December, built on 23 December.** [Two Steps Out](scripts/lisuna/later/two-steps-out/README.md), played as Lisuna, and the days after it. How it was built and tested: [plans/TWO-STEPS-OUT-BUILD.md](plans/TWO-STEPS-OUT-BUILD.md). After that night Mateo no longer gets the old talks, suppers or lessons with Tavi, and the night when both sisters used to be brought home by the family is gone.
 
 ## Resume here · gameplay checked at 5c1e47b

@@ -32,7 +32,7 @@ Paste one column or the other into Eleven v3. The direction is for you; put a wo
 | W09.45 | Ni un ruido. ¿Lo ves? Por eso quería que fueras tú. | nee oon RRWEE-doh. loh behss? pohr EH-soh keh-REE-ah keh FWEH-rahss TOO. | Not a sound. See? That’s why I wanted it to be you. | pleased, whispering |
 | W12.54 | ¿Cansado? Dámela. | kahn-SAH-doh? DAH-meh-lah. | Tired? Give her here. | if the player only stands there |
 | W12.55 | Ay, Mateo. Ahora has hecho que corra. | eye, mah-TEH-oh. ah-OH-rah ahss EH-choh keh KOH-rrah. | Ah, Mateo. Now you’ve made her run. | not angry; disappointed |
-| W20.67 | Bien. Iré con Arkaitz. El del tejado sabrá dónde es. | byehn. ee-REH kohn ahr-KYETTH. ehl dehl teh-HAH-doh sah-BRAH DOHN-deh ehss. | Fine. I’ll go with Arkaitz. The roof fellow will know where it is. | smiling |
+| W20.67 | Bien. Iré con Arkaitz. El del tejado sabrá dónde es. | byehn. ee-REH kohn ahr-KITES. ehl dehl teh-HAH-doh sah-BRAH DOHN-deh ehss. | Fine. I’ll go with Arkaitz. The roof fellow will know where it is. | smiling |
 | W20.68 | Y mañana hablamos tú y yo. Mateo. | ee mah-NYAH-nah ah-BLAH-mohss TOO ee yoh. mah-TEH-oh. | And tomorrow you and I will talk. Mateo. | at the door; almost tender; a father’s voice |
 | W20.69 | Hay una madre en Lerma que todavía espera carta de su hijo. | eye oo-nah MAH-dreh ehn LEHR-mah keh toh-dah-BEE-ah ehss-PEH-rah KAHR-tah deh soo EE-hoh. | There’s a mother in Lerma still waiting for a letter from her son. | gently |
 | W21.70 | Mateo. Soy yo. | mah-TEH-oh. soy yoh. | Mateo. It’s me. |  |

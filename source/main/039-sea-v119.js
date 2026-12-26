@@ -86,7 +86,8 @@ float f9Sun(float cs){return max(0.,1.-.72*cs-.55*uF9A.y)/max(.15,uF9A.x);}
 const FOG9MIST = `
 vec3 f9Mist(vec3 c){if(uL116On<.5||uF9B.z<.02)return c;F9P vec3 v=vL116W-uL116Cam;F9P float D=length(v);if(D<3.)return c;
  F9P vec4 H=f9H(uL116Cam.xz+v.xz*.6);F9P float m0=uF9C.z+4.,a=max(vL116W.y-m0,0.)*.16,b=max(uL116Cam.y-m0,0.)*.16;F9P float I=abs(a-b)<.02?exp(-a):(exp(-min(a,b))-exp(-max(a,b)))/abs(a-b);
- F9P float t=D*(.02*uF9B.w*smoothstep(.08,.45,H.g)*I+.0016*uF9B.z*smoothstep(.3,.75,H.b)*H.a);return mix(c,uFogCol*.97,min((1.-exp(-t))*smoothstep(3.,16.,D),.72));}
+ F9P float t=D*(.02*uF9B.w*smoothstep(.08,.45,H.g)*I+.0016*uF9B.z*smoothstep(.3,.75,H.b)*H.a);/* the mist is lit like everything else: bright toward the sun, dull away from it, and dark where a hill, a wood or a house stands between it and the light (031, 25 Dec) */
+ return mix(c,l116fog(uFogCol*.97)*mix(.66,1.04,l116far(uL116Cam+v*.5,0.)),min((1.-exp(-t))*smoothstep(3.,16.,D),.72));}
 `;
 /* every lit shader (ground, sea, trees, plants, houses, people, animals): the cloud is an occluder of the sun, exactly like a cast shadow.
    v116 gives each lit program its world position (vL116W) and its sun visibility (sh116); the cloud multiplies sh116, and the shade

@@ -53,7 +53,17 @@
 | [tools/briefs/update-2026-12-24g.json](../../../tools/briefs/update-2026-12-24g.json) | 4040 |
 | [tools/briefs/update-2026-12-24h.json](../../../tools/briefs/update-2026-12-24h.json) | 4211 |
 | [tools/briefs/update-2026-12-25-arms.json](../../../tools/briefs/update-2026-12-25-arms.json) | 2434 |
+| [tools/briefs/update-2026-12-25-aulinai.json](../../../tools/briefs/update-2026-12-25-aulinai.json) | 2604 |
+| [tools/briefs/update-2026-12-25-blood-skin.json](../../../tools/briefs/update-2026-12-25-blood-skin.json) | 1795 |
 | [tools/briefs/update-2026-12-25-clothes.json](../../../tools/briefs/update-2026-12-25-clothes.json) | 4794 |
 | [tools/briefs/update-2026-12-25-gil.json](../../../tools/briefs/update-2026-12-25-gil.json) | 3336 |
+| [tools/briefs/update-2026-12-25-hair-and-loss.json](../../../tools/briefs/update-2026-12-25-hair-and-loss.json) | 4439 |
+| [tools/briefs/update-2026-12-25-heirs.json](../../../tools/briefs/update-2026-12-25-heirs.json) | 2082 |
+| [tools/briefs/update-2026-12-25-mateo.json](../../../tools/briefs/update-2026-12-25-mateo.json) | 2687 |
 | [tools/briefs/update-2026-12-25-pale-children.json](../../../tools/briefs/update-2026-12-25-pale-children.json) | 1995 |
 | [tools/briefs/update-2026-12-25a.json](../../../tools/briefs/update-2026-12-25a.json) | 1970 |
+| [tools/briefs/update-2026-12-25b.json](../../../tools/briefs/update-2026-12-25b.json) | 8799 |
+| [tools/briefs/update-2026-12-25c.json](../../../tools/briefs/update-2026-12-25c.json) | 6103 |
+| [tools/briefs/update-2026-12-25d-plants-roster.json](../../../tools/briefs/update-2026-12-25d-plants-roster.json) | 2911 |
+| [tools/briefs/update-2026-12-25e-plants.json](../../../tools/briefs/update-2026-12-25e-plants.json) | 7582 |
+| [tools/briefs/update-2026-12-25f-himal.json](../../../tools/briefs/update-2026-12-25f-himal.json) | 7734 |

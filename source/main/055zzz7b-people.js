@@ -21,6 +21,7 @@ const PEOPLE16 = (() => {
      color", "make sure the colors still make sense, and she has slight variations, and tears that lisuna doesn't have"): Lisuna's own dress carried to her body, over the other shoulder; soot-dark
      hide, sun-bleached palm, ochre pattern, a sea shell; torn, and nobody left to mend it. The brown Aulinai of the flashbacks has it whole. Missing file: GARB16 dresses her as before */
   const SEWN = { 'aulinai': 'aulinai-dress', 'aulinai-before': 'aulinai-before-dress' }; api.sewn = n => { const e = api.sets.get(n); return !!(e && e.dress); };
+  api.lift = .02;   /* metres the sewn dress is held in front of the skin under it (uLift, 055zzz7a): she stays covered however she is bent, carried or thrown */
   const low = () => (S.quality ?? 1) === 0 || HU.res < .7, state = new WeakMap();
   let mine = null, swept = 0;
   api.range = () => low() ? 10 : 22;
@@ -121,10 +122,13 @@ const PEOPLE16 = (() => {
   }, { id: 'render@people16', owner: 'claudeB', order: 7, stage: 'render#light116' });
   /* PEOPLEHAIR16 (055zzz6zb) asks before each person is drawn: undefined, they have no model; null, not this time; or the model.
      Skin, face and hair change together or not at all */
+  /* The dead keep their own body, face, hair and clothes (Jessie, 25 Dec 2026, of Aulinai on her strand: "It's her old model too?"). It used to change to the stock body, in stock clothes, within a second of dying,
+     because only that one could show decay. This one has the stages now (uRot, 055zzz7a). Once the flesh goes and the bones show (055zzzzzb) it is the stock body's turn */
+  const lookOfDead = dn => typeof ROT16 !== 'undefined' && ROT16.look && dn && ROT16.look.get(dn.uid) || null, gone = api.gone = dn => { const L = lookOfDead(dn); if (!L) return false; const q = HH.bodies16, r = q && q.REC ? q.REC.get(dn.uid) : null; return L[2] > .72 || !!r && r.L[0] > .2; }, ALIVE = new Float32Array(4);
   api.take = function (dn, name, dist, opts) {
     mine = null; if (!OWN.has(name)) return undefined; if (!api.on || S.people16 === false || dist > api.range() * 1.8) return null;
     let e = api.sets.get(name); if (!e || !e.state) { if (!space(dist)) return null; e = get(name); } e.used = e.drawn = performance.now(); e.at = dist; if (dist < e.d) e.d = dist; if (e.state !== 1 || dist > api.range()) return null;
-    if (opts && opts.corpse63 && HU.prog && HU.prog._rot16) return null;
+    if (opts && opts.corpse63 && gone(dn)) return null;
     return mine = e;
   };
   api.drop = () => { mine = null; };
@@ -146,7 +150,7 @@ const PEOPLE16 = (() => {
     try {
       const pr = LS.skin(), u = pr.u, a = pr.a; LS._pr = pr; gl.useProgram(pr.p); gl.uniform3fv(u['uO[0]'], e.O); gl.uniformMatrix4fv(u.uVP, false, L.vp || mVP); rig97Upload(pr); gl.uniform3f(u.uCam, camEx, camEy, camEz); LS.lamp(u, L);
       gl.uniform1f(u.uAlpha, L.a ?? 1); gl.uniform1f(u.uFeet, y); gl.uniform1f(u.uDirt, dirt); gl.uniform1f(u.uBlood, R.blood); gl.uniform1f(u.uEyes16, 0); gl.uniform1f(u.uPale16, J.tone && J.tone[2] > J.tone[0] * .74 ? 1 : 0);   /* the Pale: their skin is as blue as linen is, and the program told the two apart by that (arms and legs were lit as cloth) */
-      gl.uniform1f(u.uInjury, hurt); gl.uniform1f(u.uWet, R.wet);
+      gl.uniform1f(u.uInjury, hurt); gl.uniform1f(u.uWet, R.wet); const rot = opts && opts.corpse63 && lookOfDead(dn) || ALIVE; gl.uniform4fv(u.uRot, rot);
       gl.uniform4f(u.uEyeM, J.eyeM[0], J.eyeM[1], J.eyeM[2], J.eyeM[3]); gl.uniform4f(u.uLipM, J.lipM[0], J.lipM[1], J.lipM[2], J.lipM[3]); gl.uniform4f(u.uGrain, .7655, .5435, .207, 25.4); LS.morph(u, look, J.morph);
       gl.uniform1i(u.uMap, 0); gl.uniform1i(u.uNrm, 1); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, e.tex[1]); gl.activeTexture(gl.TEXTURE0);
       enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW, a.aA, a.aB, a.aC, a.aK, a.aS); gl.bindBuffer(gl.ARRAY_BUFFER, e.vb);
@@ -156,9 +160,10 @@ const PEOPLE16 = (() => {
       gl.uniform1f(u.uKind, 0); gl.bindTexture(gl.TEXTURE_2D, e.tex[0]); gl.drawElements(gl.TRIANGLES, head, gl.UNSIGNED_SHORT, 0);
       gl.uniform1f(u.uKind, 1); gl.bindTexture(gl.TEXTURE_2D, e.tex[2]); gl.drawElements(gl.TRIANGLES, all - head, gl.UNSIGNED_SHORT, head * 2);
       if (e.dress) { const q = e.dress, lo = dist > 2.6; enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW); gl.vertexAttrib4f(a.aA, 0, 0, 0, 0); gl.vertexAttrib4f(a.aB, 0, 0, 0, 0); gl.vertexAttrib4f(a.aC, 0, 0, 0, 0); gl.vertexAttrib4f(a.aK, 0, 0, 1, 0); /* the last one marks the inside of the mouth: at 1 the whole dress was lit by how far open it was */ gl.vertexAttrib4f(a.aS, 0, 1, 0, -1);
-        gl.uniform1f(u.uKind, 2); gl.uniform1f(u.uRough, q.rough); gl.bindTexture(gl.TEXTURE_2D, q.tex); gl.bindBuffer(gl.ARRAY_BUFFER, q.vb); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, q.ib);
+        gl.uniform1f(u.uLift, api.lift); gl.uniform1f(u.uKind, 2); gl.uniform1f(u.uRough, q.rough); gl.bindTexture(gl.TEXTURE_2D, q.tex); gl.bindBuffer(gl.ARRAY_BUFFER, q.vb); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, q.ib);
         gl.vertexAttribPointer(a.aP, 3, gl.FLOAT, false, 32, 0); gl.vertexAttribPointer(a.aN, 4, gl.BYTE, true, 32, 12); gl.vertexAttribPointer(a.aUV, 2, gl.FLOAT, false, 32, 16); gl.vertexAttribPointer(a.aJ, 4, gl.UNSIGNED_BYTE, false, 32, 24); gl.vertexAttribPointer(a.aW, 4, gl.UNSIGNED_BYTE, true, 32, 28);
-        gl.drawElements(gl.TRIANGLES, lo ? q.far : q.near, gl.UNSIGNED_SHORT, lo ? q.near * 2 : 0); }
+        gl.drawElements(gl.TRIANGLES, lo ? q.far : q.near, gl.UNSIGNED_SHORT, lo ? q.near * 2 : 0); gl.uniform1f(u.uLift, 0); }
+      if (rot !== ALIVE) gl.uniform4fv(u.uRot, ALIVE);   /* Lisuna shares this program */
       LS.drawEyes(e.face, look, L, B, 0); if (S.lash16 !== false) LS.drawFine(e.face, look, L, dist);
       const h = hands(e, dn, age, ok, eff); if (h) HANDSKIN.draw(h, L, y, R.wet, Math.max(dirt, J.hands.work || 0), R.blood, false, .6, B[316], B[317], B[318]);
       api.draws++; if (far) api.far++; api.last = e.name; api.look = look;

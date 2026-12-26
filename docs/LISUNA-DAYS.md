@@ -244,6 +244,8 @@ rules and next waves are in [LISUNA-MISSION-PASS.md](LISUNA-MISSION-PASS.md), an
 ## 13. What reaches the dead is what matters in their culture (Jessie, 22 Dec 2026)
 
 > **23 Dec 2026:** the rule that ties the caves, the names, the first Pale One and the scientists together is in [THE-CALLING.md](THE-CALLING.md): the cave gives everyone back, but someone who loves you has to call you home.
+>
+> **25 Dec 2026, Jessie:** the name is not a cure. "it kind of reminds them of their humanity but they are still pale and will just avoid you out of guilt or other emotions". And nobody already dead can turn: you have to die with the infection in you.
 
 - [S] Jessie: "the reason that saying their names brings them back is because their names and their culture has so much
   significance. Once the Castilians or other people start to come into the mix, saying their name isn't going to mean
@@ -273,7 +275,7 @@ rules and next waves are in [LISUNA-MISSION-PASS.md](LISUNA-MISSION-PASS.md), an
     - The next morning's promise reads "I will pray for X's soul", not "I will say the name".
     - Same odds and risks as 033's naming. With the player, most of the time it works; if not, something gets an arm
       through: "It didn't want prayers. It wanted the door." Alone, half the time; if not, the bar comes up.
-    - The first time, a hint: "A true name calls home only one of the Keilan. The settlers' dead are reached by prayer
+    - The first time, a hint: "A true name reaches only one of the Keilan. The settlers' dead are reached by prayer
       for the soul."
   - Each dead person's people is written into 033's record of the death (`S118.dead[].folk`, optional). Older saves without
     it read as Keilan when the dead were islanders, Castilian otherwise.

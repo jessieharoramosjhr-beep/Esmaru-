@@ -33,10 +33,10 @@ const PLANT16 = {
   laurel: { mv: [.6, 1.6, 0, .28], ls: [.72, .55, 34, .34], ln: .62, sp: .34, dry: '#A58A4E', yg: '#9BAF63', bk: { s: [0, 0, 1, 0], a: '#454036', b: '#8b8272', r: .016, m: .85 } },
   heath: { mv: [.8, 1.6, 0, .18], ls: [.42, .05, 14, .06], ln: .5, sp: .26, dry: '#8E7B52', yg: '#A9B77F', bk: { s: [.15, .85, 0, 0], a: '#4a382e', b: '#9a7f6b', r: .02, m: .35 } },
   sabina: { mv: [.3, 1.4, 0, .3], ls: [.25, .07, 16, .05], ln: .5, sp: .24, dry: '#7F6B45', bk: { s: [0, 1, 0, 0], a: '#54443a', b: '#ab9683', r: .025 } },
-  cardon: { mv: [1, 0, 0, 0], ls: [0, .1, 20, 0], ln: .5, sp: .1, dry: '#C3B49C', bk: { s: [0, 0, 1, 0], a: '#5a7a5c', b: '#93ad7c', r: .004, k: 1 } },
+  cardon: { mv: [1, 0, 0, 0], eg: -1, g: 1.3, ls: [0, .4, 26, .1], ln: .4, sp: .05, dry: '#C3B49C', bk: { s: [0, 0, 1, 0], a: '#516243', b: '#98a672', r: .004, k: 1 } },
   tabaiba: { g: 1.32, mv: [.3, 1.6, 0, .4], ls: [.34, .07, 14, .1], ln: .55, sp: .1, dry: '#C4AB88', bk: { s: [.08, .32, .6, 0], a: '#48433a', b: '#918876', r: .018 } },
   rush: { mv: [0, 2, 0, .3], ls: [.3, .14, 22, .06], ln: .45, sp: .08, dry: '#C5AF83', bk: { s: [0, 0, 1, 0], a: '#3F5840', b: '#6f8052', r: .002 } },
-  bracken: { mv: [.15, 1.1, .05, .3], ls: [.85, .05, 12, .12], ln: .5, sp: .1, dry: '#A9764A', yg: '#A9C16D', bk: { s: [0, 0, 1, 0], a: '#5a4a30', b: '#8d7449', r: .002 } },
+  bracken: { g: 1.25, mv: [.15, 1.1, .05, .3], ls: [.6, .05, 12, .1], ln: .55, sp: .07, dry: '#9A7444', yg: '#93A84E', bk: { s: [0, 0, 1, 0], a: '#5a4a30', b: '#8d7449', r: .002 } },
   orchil: { mv: [0, 0, 0, 0], ls: [.1, 0, 10, 0], ln: .5, sp: .05, dry: '#C1C0AA', bk: { s: [.3, .1, .6, 0], a: '#24211f', b: '#6a635b', r: .02 } },
   tajinaste: { mv: [.4, 1.8, 0, .25], ls: [.4, .12, 16, .22], ln: .5, sp: .1, dry: '#9A8A6A', bk: { s: [0, 1, 0, 0], a: '#5d5a44', b: '#97907a', r: .004 } },
   fig: { mv: [.3, 1.2, 0, .22], ls: [.9, .16, 20, .16], ln: .6, sp: .28, dry: '#C9A544', yg: '#9DBB5A', bk: { s: [0, 0, 1, 0], a: '#6d675d', b: '#b1aa9c', r: .008 } },
@@ -75,8 +75,12 @@ const year16 = (y, K) => { const n = K.length; let a = n - 2, b = 0; for (let i 
 /* one wind for the leaves you see and the shadows they throw. Every rate is a whole number of turns in the 600 seconds the clock runs, so
    nothing jumps when it starts again. uMo wind x z, strength, height of the mesh. uMv stem, stiffness, limbs, twist. uMw flutter, gusts, late
    swing back, phase. uFr four rates, slow to quick */
-const MOVE16 = `uniform float uTime;uniform vec4 uMo,uMv,uMw,uFr;
+const MOVE16 = `uniform float uTime;uniform vec4 uMo,uMv,uMw,uFr,uSp8[8];uniform float uRn16;
 float rnd16(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+/* a plant that was brushed against is still swinging (055zzzzz5b): the whole of it leans about its foot, the tips most, and comes down a little as it leans */
+vec3 spring16(vec2 foot,float h,float top){vec3 d=vec3(0.);for(int i=0;i<8;i++){vec2 e=foot-uSp8[i].xy;if(dot(e,e)<.0036){float q=clamp(h/max(top,.1),0.,1.2);q=q*sqrt(q);d.xz=uSp8[i].zw*q;d.y=-dot(d.xz,d.xz)*.55/max(top,.3);}}return d;}
+/* a raindrop strikes a spray: it dips and comes back up */
+float drop16(float ph,float w,float inst){float t=uTime*1.7+ph*17.+inst*5.,a=floor(t),f=t-a;return -uRn16*w*step(.45,rnd16(vec2(a,ph*91.+inst)))*exp(-f*5.)*sin(f*15.)*.045;}
 float gust16(vec2 p,float t){float s=dot(p,uMo.xy),c=dot(p,vec2(-uMo.y,uMo.x));return smoothstep(-.6,1.2,sin(s*.16-t*.952949+sin(c*.09+t*.125664)*1.2)*.55+sin(s*.41-t*2.094395+c*.11)*.25+sin(s*.043-t*.20944)*.45);}
 vec3 move16(vec3 p,float h,float w,float ph,float ty,float v,float inst,out float gu){
  gu=gust16(p.xz,uTime);float late=gust16(p.xz,uTime-.9),gb=mix(gu,late,uMw.z),k=iB.y,th=inst*6.2832+uMw.w;vec2 wd=uMo.xy,pw=vec2(-wd.y,wd.x);
@@ -91,7 +95,7 @@ vec3 move16(vec3 p,float h,float w,float ph,float ty,float v,float inst,out floa
 const LEAFVS16 = `precision highp float;attribute vec3 aPos,aNor,aCol;attribute vec4 iA,iB,iC;uniform mat4 uVP;uniform vec3 uCam,uLkF;uniform vec4 uHt,uPk9,uSw,uTip;uniform vec2 uPu9[4];
 varying vec3 vUv;varying vec4 vK,vTi,vMo;
 ${MOVE16}void main(){float c=cos(iA.w),s=sin(iA.w);vec3 ci=floor(aCol+.0005),cf=clamp((aCol-ci)/.96,0.,1.);float w=max(length(aNor)-1.,0.),inst=rnd16(iA.xz);
- vec3 q=aPos*iB.xyz;float h=max(q.y,0.);vec3 wp=vec3(c*q.x+s*q.z,q.y,-s*q.x+c*q.z)+iA.xyz;float gu;wp+=move16(wp,h,w,cf.z,ci.z,ci.y,inst,gu);
+ vec3 q=aPos*iB.xyz;float h=max(q.y,0.);vec3 wp=vec3(c*q.x+s*q.z,q.y,-s*q.x+c*q.z)+iA.xyz;float gu;wp+=move16(wp,h,w,cf.z,ci.z,ci.y,inst,gu);wp+=spring16(iA.xz,h,uMo.w*iB.y);if(uRn16>0.)wp.y+=drop16(cf.z,w*step(.5,ci.z),inst);
  if(uPk9.x>0.){for(int k9=0;k9<4;k9++){vec2 dp9=wp.xz-uPu9[k9];float dd9=length(dp9);float r9=uPk9.y*max(iB.x,.7);if(dd9<r9){float f9=(r9-dd9)/r9;f9=f9*f9*(3.-2.*f9);float hh9=clamp(q.y/uPk9.z,0.,1.);wp.xz+=dp9/(dd9+.05)*f9*uPk9.x*hh9;wp.y-=f9*uPk9.x*.3*hh9*hh9;}}}
  if(uHt.x>0.){vec2 to=uCam.xz-iA.xz;float dl=length(to)+.001;float seen=dot(normalize(iA.xyz+vec3(0.,2.,0.)-uCam),uLkF);float lean=uHt.x*smoothstep(.86,.3,seen)*smoothstep(46.,8.,dl);float tw=step(.9,fract(sin(floor(uTime*2.3+iA.x*1.7)*12.9898+iA.z*.31)*43758.5453));wp.xz+=to/dl*h*h*.022*lean+vec2(.7,.45)*h*h*.012*tw*uHt.x*sin(uTime*31.+iA.x);}
  vec3 nq=aNor/max(abs(iB.xyz),vec3(.001));vec3 n=normalize(vec3(c*nq.x+s*nq.z,nq.y,-s*nq.x+c*nq.z));
@@ -103,7 +107,10 @@ const LEAFHEAD16 = `precision mediump float;
 #ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #endif
-uniform vec3 uSkyCol;uniform float uSkyLevel,uAmb;varying vec3 vUv;varying vec4 vK,vTi,vMo;
+uniform vec3 uSkyCol;uniform float uSkyLevel,uAmb,uEn16;uniform vec2 uWt16;varying vec3 vUv;varying vec4 vK,vTi,vMo;
+/* where trees stop being drawn they thin out, a grain at a time, instead of turning white (true light, 25 Dec) */
+float thin16(float D){return step(1.,smoothstep(uEn16*.84,uEn16,D)+fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))))*.999);}
+float wh16(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453);}
 `;
 /* both have a plain main of their own, for a machine without the light pass; the full one goes in after the light and the cloud are wired in */
 const LEAFFS16 = () => LEAFHEAD16 + `uniform sampler2D uLeaf16,uForm16;uniform vec4 uLs,uDy,uYg,uLm;uniform float uQ16,uTs,uEg;
@@ -114,34 +121,40 @@ ${FOGF}
 void main(){float h=dot(texture2D(uBark16,vUv.xy),uBs);vec3 al=vK.w<.5?vK.rgb:mix(uBa,uBb,h)*vTi.rgb;gl_FragColor=vec4(post(al*max(uSkyCol*uSkyLevel*vMo.y,vec3(.8,.88,1.)*uAmb)*(vK.w<.5?.9:.5+.6*vK.x),vMo.w),1.);}`;
 const CLOUD16 = has => has ? 'float cl=f9Sh(vL116W)*uF9A.z;' : 'float cl=0.;';
 const LEAFMAIN16 = cloud => `void main(){
- vec4 t=texture2D(uLeaf16,vUv.xy);vec4 f=uQ16>.5?texture2D(uForm16,vUv.xy):vec4(.5,.5,.62,1.);
+ if(thin16(vMo.w)>.5)discard;vec4 t=texture2D(uLeaf16,vUv.xy);vec4 f=uQ16>.5?texture2D(uForm16,vUv.xy):vec4(.5,.5,.62,1.);
  bool on=uL116On>.5;if(uL116Rf>.5&&dot(uL116Cp.xyz,vL116W)+uL116Cp.w<0.)discard;
  vec3 V=uL116Cam-vL116W;float D=vMo.w;vec3 dX=dFdx(vL116W),dY=dFdy(vL116W);vec2 ux=dFdx(vUv.xy),uy=dFdy(vUv.xy);
  V/=max(length(V),.001);vec3 F=cross(dX,dY);F/=max(length(F),1e-9);if(dot(F,V)<0.)F=-F;float ed=on?dot(F,V):1.;
  /* a spray seen from its edge would show as a line, and one against the lens as a wall: both thin away */
- if(t.a<.5+.42*uEg*smoothstep(.3,.07,ed)+.55*smoothstep(1.4,.5,D))discard;
+ if(t.a<.5+.42*max(uEg,0.)*smoothstep(.3,.07,ed)+.55*step(-.5,uEg)*smoothstep(1.4,.5,D))discard; /* but a spine (uEg -1) stays however close you put your eye */
  /* colour: the sheet, this tree's own shade of green, this spray's age, the season */
  float dr=vK.y;vec3 al=t.rgb*t.rgb*.86*uLm.w*vTi.rgb;al*=mix(vec3(.9,.97,.92),vec3(1.1,1.03,.95),vMo.z)*mix(1.1,.9,fract(dr*5.7+vK.z*2.3));
  float lu=dot(al,vec3(.3,.59,.11));al=mix(al,uYg.rgb*(.25+lu*4.2/uLm.w),(1.-smoothstep(uYg.w*.4,uYg.w+.02,dr))*.62*step(.001,uYg.w));
  float dk=smoothstep(1.-uDy.w-.12,1.-uDy.w+.02,dr);al=mix(al,uDy.rgb*min(1.25,(.2+lu*4.2/uLm.w))*mix(.62,.95,fract(dr*31.7)),dk*step(.0001,uDy.w+step(.95,dr)));
- float op=vK.x,sv=1.;vec3 L=vec3(.503,.704,.352),SC=vec3(.85),Fs=vec3(.55,.6,.7),Gs=vec3(.45,.42,.36);vec3 Nc=on?normalize(vN116):vec3(0.,1.,0.),N=Nc,Nl=Nc;${cloud}
+ float op=vK.x,sv=1.;vec3 L=vec3(.503,.704,.352),SC=vec3(.85),Fs=vec3(.55,.6,.7),Gs=vec3(.45,.42,.36);vec3 Nc=on?normalize(vN116):vec3(0.,1.,0.),N=Nc,Nl=Nc,T16=vec3(0.),U16=vec3(0.);${cloud}
  if(on){L=uL116D;SC=uL116C;Fs=uL116F;Gs=uL116G;
-  float det=ux.x*uy.y-ux.y*uy.x;vec3 T=(dX*uy.y-dY*ux.y)*sign(det),B=(dY*ux.x-dX*uy.x)*sign(det);T/=max(length(T),1e-9);vec3 U=-B/max(length(B),1e-9);
+  float det=ux.x*uy.y-ux.y*uy.x;vec3 T=(dX*uy.y-dY*ux.y)*sign(det),B=(dY*ux.x-dX*uy.x)*sign(det);T/=max(length(T),1e-9);vec3 U=-B/max(length(B),1e-9);T16=T;U16=U;
   vec2 m=f.rg*2.-1.;m+=sin(uTs*7.99+(f.r*17.+f.g*23.)*6.2832+vK.z*40.)*vec2(.34,.22)*uLm.z*(.2+vMo.x)*(1.-smoothstep(14.,40.,D));
   Nl=normalize(T*m.x+U*m.y+F*sqrt(max(.05,1.-dot(m,m))));N=normalize(mix(Nc,Nl,uLm.x*(1.-.45*smoothstep(12.,60.,D))));
   sv=l116sh(vL116W+L*uLm.y,Nc)*(1.-cl);}
  float nl=dot(N,L),nc=dot(Nc,L),fr=clamp((nl+.14)/1.14,0.,1.),bk=clamp((.2-nl)/1.2,0.,1.);
  /* the far side of a crown sees the sun through many leaves, even where the cast shadow is too coarse to say so */
- sv*=mix(.38,1.,smoothstep(-.6,.35,nc+(op-.5)*.8));float ao=f.a*mix(.45,1.,op),up=clamp(N.y*.5+.5,0.,1.);
- vec3 S0=uSkyCol*uSkyLevel*vMo.y,sky=mix(Gs,Fs,up)*mix(vec3(1.),vec3(.86,.92,1.),up*(1.-sv)*clamp(SC.r,0.,1.));
+ sv*=mix(.38,1.,smoothstep(-.6,.35,nc+(op-.5)*.8));float ao=f.a*mix(.58,1.,op),up=clamp(N.y*.5+.5,0.,1.);
+ vec3 S0=uSkyCol*uSkyLevel*l116x(vMo.y),sky=mix(Gs,Fs,up)*mix(vec3(1.),vec3(1.28,1.33,1.40),(.35+.65*up)*(1.-sv)*clamp(SC.r,0.,1.)); /* in shade a leaf gets the open sky's light as the ground beside it does (031): it was given less, and small bushes went black (25 Dec) */
  float tw=on?max(dot(-V,L),0.):0.;vec3 E=S0*(sky*ao+SC*fr*sv*mix(.5,1.,f.a)),TR=S0*SC*bk*sv*f.b*uLs.x*(.55+1.25*tw*tw*tw)*(1.-.75*dk);
  vec3 A=mix(vec3(.64,.62,.58),vec3(.82,.9,1.06),up)*(.72+.28*sv)*uAmb*mix(.42,1.,ao),PT=on?l116pts(vL116W,N)*mix(.45,1.,ao):vec3(0.);
- vec3 lit=max(E,A)+PT+vec3(1.,.62,.32)*.3*(on?uL116Fl:1.)*vTi.w;
+ /* what stands in the shade of leaves is not in the shade of a wall: a leaf lets about a tenth of the sun through, green and yellow, and the leaves under it are lit by that */
+ vec3 TH=on?S0*SC*(1.-sv)*(1.-cl)*smoothstep(-.35,.5,nc)*op*uLs.x*(1.-.6*dk)*vec3(.105,.135,.03):vec3(0.);
+ /* rain, and dew at dawn: a film of water darkens a leaf and shines; close by it stands in beads that each catch the light */
+ float wt=clamp(uWt16.x*mix(.45,1.,op)+uWt16.y*smoothstep(1.7,.2,vUv.z)*(.35+.65*up),0.,1.),bead=0.;vec3 Nb=Nl;
+ if(wt>.02){al*=1.-.30*wt*(1.-.5*step(uEg,-.5));if(D<4.&&uEg>-.5){vec2 g=vUv.xy*vec2(2048.,1024.)/6.5,c=floor(g),q=fract(g)-.5;float h1=wh16(c),r=.10+.30*wh16(c+7.)*wt;q-=(vec2(wh16(c+3.),wh16(c+5.))-.5)*.4;float l=length(q)/r;if(h1<.5*wt&&l<1.){bead=(1.-smoothstep(.75,1.,l))*smoothstep(4.,2.2,D);Nb=normalize(Nl+(T16*q.x+U16*q.y)/r*1.5);al*=1.-.25*bead;}}}
+ vec3 lit=max(E,A)+PT+TH+vec3(1.,.62,.32)*.3*(on?uL116Fl:1.)*vTi.w;
  vec3 col=al*lit*.97+(al*vec3(1.15,1.5,.42)+vec3(.006,.012,0.)*(1.-dk))*TR;
- if(on){vec3 Hv=normalize(L+V),Ng=normalize(mix(N,Nl,.6));float g=uLs.y*pow(max(dot(Ng,Hv),0.),uLs.z)*(1.-.8*dk)/(1.+D*.035),fz=pow(1.-clamp(dot(N,V),0.,1.),4.)*uLs.w;col+=S0*(SC*g*sv*f.a*1.1+Fs*fz*ao*.3);}
+ if(on){vec3 Hv=normalize(L+V),Ng=normalize(mix(N,Nl,.6));float g=uLs.y*pow(max(dot(Ng,Hv),0.),uLs.z)*(1.-.8*dk)/(1.+D*.035),fz=pow(1.-clamp(dot(N,V),0.,1.),4.)*uLs.w;col+=S0*(SC*g*sv*f.a*1.1+Fs*fz*ao*.3);
+  if(wt>.02){float w1=pow(max(dot(Ng,Hv),0.),70.),fw=.03+.5*pow(1.-clamp(dot(Ng,V),0.,1.),5.);col+=S0*wt*(SC*w1*sv*.55/(1.+D*.05)+Fs*fw*ao*(.12+.3*uWt16.x))*(1.-bead);if(bead>0.)col+=S0*bead*(SC*pow(max(dot(Nb,Hv),0.),160.)*(.15+.85*sv)*2.6+Fs*(.04+.4*pow(1.-clamp(dot(Nb,V),0.,1.),3.))*.6);}}
  gl_FragColor=vec4(post(col,D),1.);}`;
 const BARKMAIN16 = cloud => `void main(){
- if(uL116Rf>.5&&dot(uL116Cp.xyz,vL116W)+uL116Cp.w<0.)discard;bool on=uL116On>.5;float D=vMo.w,op=.9,sv=1.;vec2 dU=dFdx(vUv.xy),dV=dFdy(vUv.xy);
+ if(thin16(vMo.w)>.5||uL116Rf>.5&&dot(uL116Cp.xyz,vL116W)+uL116Cp.w<0.)discard;bool on=uL116On>.5;float D=vMo.w,op=.9,sv=1.;vec2 dU=dFdx(vUv.xy),dV=dFdy(vUv.xy);
  vec4 t0=texture2D(uBark16,vUv.xy),t1=texture2D(uBark16,vUv.xy+dU),t2=texture2D(uBark16,vUv.xy+dV),bl=texture2D(uBark16,vUv.xy*.23+vMo.zz*3.);
  vec3 V=uL116Cam-vL116W,N=on?normalize(vN116):vec3(0.,1.,0.),L=vec3(.503,.704,.352),SC=vec3(.85),Fs=vec3(.55,.6,.7),Gs=vec3(.45,.42,.36);V/=max(length(V),.001);if(on&&dot(N,V)<0.)N=-N;
  vec3 Ng=N,al;float cav=1.,shn=.03;
@@ -149,10 +162,10 @@ const BARKMAIN16 = cloud => `void main(){
   op=vK.x;float tip=vK.y,h=dot(t0,uBs),bz=bl.b,hy=vUv.z,nd=smoothstep(9.,2.,D);if(uBr.w<.5){vec4 t3=texture2D(uBark16,vUv.xy*vec2(2.7,3.3)+.37);h=mix(h,h*.72+.28*dot(t3,mix(uBs,vec4(0.,.5,.5,0.),.5)),nd);}vec3 gr=vec3(0.);
   if(on){vec3 dX=dFdx(vL116W),dY=dFdy(vL116W),r1=cross(dY,N),r2=cross(N,dX);float dt=dot(dX,r1);gr=sign(dt)*((dot(t1,uBs)-h)*r1+(dot(t2,uBs)-h)*r2);N=normalize(max(abs(dt),1e-9)*N-gr*uBr.x/(1.+D*.06));}
   if(uBr.w>.5){
-   /* cardon: a pale raised rib on every edge with paired spines, new growth lighter, the foot gone to cork */
-   float a5=vUv.x*5.,e=abs(fract(a5+.5)-.5)*2.,rim=smoothstep(.3,.03,e),nr=smoothstep(15.,3.,D);al=mix(uBa,uBb,.25+.6*bz)*mix(.72,1.12,smoothstep(0.,1.,e)*.35+.65*smoothstep(.1,1.,tip));
-   al=mix(al,vec3(.28,.38,.17),rim*.5*(.4+.6*tip));vec2 sp=vec2(e*3.2,(fract(vUv.y*30.)-.5)*1.5);float s5=smoothstep(.3,.12,abs(length(sp-vec2(.0,0.))-.22))*step(e,.2);al=mix(al,vec3(.5,.43,.32),s5*.85*nr*smoothstep(.12,.3,tip));
-   float ck=smoothstep(.34,.05,tip+.1*(bz-.5));al=mix(al,mix(vec3(.1,.085,.06),vec3(.24,.21,.17),t0.g),ck);cav=mix(.72+.28*(1.-e*.0),1.,.5);shn=.1*(1.-ck);
+   /* cardon: hollow faces between hard brown edges, a dark pair of spines at every shield (real ones close by, 055zzzzz4; from here on their marks), new growth lighter, the foot gone to cork */
+   float a5=vUv.x*5.,fa=fract(a5)-.5,e=abs(fract(a5+.5)-.5)*2.,rim=smoothstep(.17,.05,e),nr=smoothstep(26.,5.,D);if(on){vec3 Tu=(dFdx(vL116W)*dV.y-dFdy(vL116W)*dU.y)*sign(dU.x*dV.y-dU.y*dV.x);N=normalize(N-Tu/max(length(Tu),1e-6)*fa*2.1*smoothstep(40.,10.,D));}al=mix(uBa,uBb,.25+.6*bz)*mix(.72,1.12,smoothstep(0.,1.,e)*.35+.65*smoothstep(.1,1.,tip));
+   al=mix(al,vec3(.15,.105,.066)*(.7+.6*t0.g),rim*(.35+.5*nr));float yy=fract(vUv.y*30.)-.5,s5=step(e,.46)*smoothstep(.15,.06,abs(yy-e*.55)+e*.17);al=mix(al,vec3(.045,.03,.022),s5*.9*nr);float sc=smoothstep(.60,.70,bl.r)*smoothstep(.5,.2,abs(fa))*smoothstep(.1,.3,tip);al=mix(al,vec3(.17,.14,.105)*(.7+.6*t0.g),sc*.75);
+   float ck=smoothstep(.34,.05,tip+.1*(bz-.5));al=mix(al,mix(vec3(.1,.085,.06),vec3(.24,.21,.17),t0.g),ck);cav=1.-.30*e*e;shn=.1*(1.-ck);
   }else{
    cav=.5+.5*smoothstep(0.,.55,h);al=mix(uBa,uBb,smoothstep(.02,.9,h))*mix(.74,1.24,bz);
    /* [S] the pine that sprouts again after fire: some stand black at the foot */
@@ -161,9 +174,10 @@ const BARKMAIN16 = cloud => `void main(){
    al=mix(al,mix(vec3(.13,.118,.1),vec3(.44,.41,.36),h)*(.75+.5*bz),clamp(tip,0.,1.)*(uBs.w>.5?.0:1.));if(uBs.w>.5)al=mix(al,mix(vec3(.06,.035,.018),vec3(.34,.23,.12),h),clamp(tip*1.5,0.,1.));
    al*=mix(.62,1.,smoothstep(0.,.45,hy));
   }al*=vTi.rgb;}
+ float wt=uWt16.x*smoothstep(-.6,.5,N.y+.35);al*=1.-.38*wt;shn+=.10*wt;
  ${cloud}if(on){L=uL116D;SC=uL116C;Fs=uL116F;Gs=uL116G;sv=l116sh(vL116W+L*.05,Ng)*(1.-cl);}
  float nl=clamp(dot(N,L),0.,1.)*smoothstep(-.02,.2,dot(Ng,L)),ao=cav*mix(.35,1.,op),up=clamp(N.y*.5+.5,0.,1.);
- vec3 S0=uSkyCol*uSkyLevel*vMo.y,sky=mix(Gs,Fs,up),E=S0*(sky*ao+SC*nl*sv*mix(.6,1.,cav)),A=mix(vec3(.64,.62,.58),vec3(.82,.9,1.06),up)*(.72+.28*sv)*uAmb*mix(.45,1.,ao);
+ vec3 S0=uSkyCol*uSkyLevel*l116x(vMo.y),sky=mix(Gs,Fs,up)*mix(vec3(1.),vec3(1.28,1.33,1.40),(.35+.65*up)*(1.-sv)*clamp(SC.r,0.,1.)),E=S0*(sky*ao+SC*nl*sv*mix(.6,1.,cav)),A=mix(vec3(.64,.62,.58),vec3(.82,.9,1.06),up)*(.72+.28*sv)*uAmb*mix(.45,1.,ao);
  vec3 lit=max(E,A)+(on?l116pts(vL116W,N)*mix(.45,1.,ao):vec3(0.))+vec3(1.,.62,.32)*.3*(on?uL116Fl:1.)*vTi.w;vec3 col=al*lit;
  if(on)col+=S0*SC*sv*shn*pow(max(dot(N,normalize(L+V)),0.),18.)*cav;
  gl_FragColor=vec4(post(col,D),1.);}`;
@@ -177,7 +191,7 @@ function leaf16Progs() {
   if (LW16.leaf) return true; if (LW16.err) return false;
   try {
     const leaf = mkProg(LEAFVS16, LEAFFS16()), bark = mkProg(LEAFVS16, BARKFS16()), PK = typeof L116 !== 'undefined' && L116.PK || C117_PK;
-    const vs = `precision highp float;attribute vec3 aPos,aNor,aCol;attribute vec4 iA;attribute vec3 iB;uniform mat4 uL;uniform vec4 uSw;varying vec2 vUv;\n${MOVE16}void main(){float c=cos(iA.w),s=sin(iA.w);vec3 ci=floor(aCol+.0005),cf=clamp((aCol-ci)/.96,0.,1.),q=aPos*iB;float w=max(length(aNor)-1.,0.),inst=rnd16(iA.xz),gu;vec3 wp=vec3(c*q.x+s*q.z,q.y,-s*q.x+c*q.z)+iA.xyz;wp+=move16(wp,max(q.y,0.),w,cf.z,ci.z,ci.y,inst,gu);vUv=ci.xy/vec2(2048.,1024.)+vec2(step(fract(cf.y*7.31+cf.z*3.17+inst),uSw.y)*uSw.x*(1.-step(1535.5,ci.x)*step(639.5,ci.y)),0.);gl_Position=uL*vec4(wp,1.);}`;
+    const vs = `precision highp float;attribute vec3 aPos,aNor,aCol;attribute vec4 iA;attribute vec3 iB;uniform mat4 uL;uniform vec4 uSw;varying vec2 vUv;\n${MOVE16}void main(){float c=cos(iA.w),s=sin(iA.w);vec3 ci=floor(aCol+.0005),cf=clamp((aCol-ci)/.96,0.,1.),q=aPos*iB;float w=max(length(aNor)-1.,0.),inst=rnd16(iA.xz),gu;vec3 wp=vec3(c*q.x+s*q.z,q.y,-s*q.x+c*q.z)+iA.xyz;wp+=move16(wp,max(q.y,0.),w,cf.z,ci.z,ci.y,inst,gu);wp+=spring16(iA.xz,max(q.y,0.),uMo.w*iB.y);vUv=ci.xy/vec2(2048.,1024.)+vec2(step(fract(cf.y*7.31+cf.z*3.17+inst),uSw.y)*uSw.x*(1.-step(1535.5,ci.x)*step(639.5,ci.y)),0.);gl_Position=uL*vec4(wp,1.);}`;
     const mk = L116.mk0 || mkProg; LW16.so = mk(vs, PK); LW16.sl = mk(vs, PK.replace(/void\s+main\s*\(\s*\)\s*\{/, 'uniform sampler2D uLeaf16;varying vec2 vUv;void main(){if(texture2D(uLeaf16,vUv).a<.5)discard;'));
     LW16.leaf = leaf; LW16.bark = bark; LW16.buf = gl.createBuffer(); return true;
   } catch (e) { LW16.err = String(e && e.message || e).slice(0, 600); try { console.warn('leaf light', LW16.err); } catch (_) {} return false; }
@@ -204,6 +218,7 @@ function leaf16Frame() {
 function leaf16Move(u, R) {
   const W = R.W, q = S.quality ?? 1, w = LW16.still ? 0 : LW16.wind, amp = W.amp * w * R.bend * (q === 0 ? .8 : 1), mv = R.K.mv;
   gl.uniform4f(u.uMo, LW16.wx, LW16.wz, w, R.H); gl.uniform4f(u.uMv, amp * mv[0], R.stiff, amp * mv[1], mv[2] * w * 1.6); gl.uniform4f(u.uMw, LW16.still ? 0 : W.flutter * R.bend * mv[3] * (.3 + w), W.gust, Math.min(1, W.recoil), W.phase);
+  if (typeof PLANTFEEL16 !== 'undefined' && u.uSp8) { gl.uniform4fv(u.uSp8, PLANTFEEL16.U); gl.uniform1f(u.uRn16, PLANTFEEL16.rain); }
   const f = R.f; gl.uniform4f(u.uFr, f[0], f[1], f[2], f[3]); gl.uniform4f(u.uSw, .125, R.swap, 0, 0);
 }
 /* views of the pool, one for every 32 places, so a frame makes none */
@@ -228,6 +243,7 @@ function leaf16Set(u, leaf, M, R) {
 function leaf16Pass(pr, leaf, sk, amb, fogNear, fogFar, fogCol) {
   const u = pr.u, A = pr.a, ext = IB.ext, q = S.quality ?? 1; gl.useProgram(pr.p); enableAttrs(A.aPos, A.aNor, A.aCol, A.iA, A.iB, A.iC);
   gl.uniformMatrix4fv(u.uVP, false, mVP); gl.uniform3f(u.uCam, camEx, camEy, camEz); gl.uniform3fv(u.uSkyCol, sk.sc); gl.uniform1f(u.uSkyLevel, sk.lvl); gl.uniform1f(u.uAmb, amb); setFogU(pr, fogNear, fogFar, fogCol); gl.uniform1f(u.uTime, LW16.t);
+  { const F = typeof PLANTFEEL16 !== 'undefined' ? PLANTFEEL16 : null; if (u.uWt16) gl.uniform2f(u.uWt16, F ? F.wet : 0, F ? F.dew : 0); if (u.uEn16) gl.uniform1f(u.uEn16, F ? F.end : 1e5); }
   const pu = u['uPu9[0]'] || u.uPu9; if (pu) gl.uniform2fv(pu, F119.pu); gl.uniform4f(u.uTip, 0, 0, 0, 1);
   if (leaf) { gl.uniform1i(u.uLeaf16, 0); if (u.uForm16) gl.uniform1i(u.uForm16, 2); gl.uniform1f(u.uQ16, LEAF16.form ? 1 : 0); gl.uniform1f(u.uTs, LW16.t); } else gl.uniform1i(u.uBark16, 0);
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, leaf ? LEAF16.tex : LEAF16.bark);

@@ -107,12 +107,12 @@ const ROT16 = (() => {
     if (p.claim16 === 'parish') { if ((town.coin || 0) >= PAUPER && !p.parishAsked16) { town.coin -= PAUPER; p.paid16 = 'parish'; STATS.paid++; return true; } return false; }
     return false; /* keilan (their own take them), none */
   }
-  /* ---------- the Keilan take their own to the burial caves ---------- */
+  /* ---------- the Keilan take their own to Himal, above the sea (055zzzzzz). They used the caves once; the Pale are in the caves now (Jessie, 25 Dec) ---------- */
   function keilanTake(p) {
-    try { remember63(Object.assign({}, CEM63.pending[p.victim] || { n: p.victim, d: p.dayDied || dayCount }, { buried: true, cave16: true, place: 'a burial cave in the hills', home: 'Carried by the Keilan to their burial caves.' })); } catch (_) {}
+    try { remember63(Object.assign({}, CEM63.pending[p.victim] || { n: p.victim, d: p.dayDied || dayCount }, { buried: true, native: true, place: 'Himal, above the sea', home: 'Carried by the Keilan to Himal, and laid under stone.' })); } catch (_) {}
     delete CEM63.pending[p.victim]; removeProp(p, false); STATS.keilan++; caveT = 0; CEM63.dirty = true;
-    try { crier('The Keilan came for ' + p.victim + ' and carried them up to the burial caves.') } catch (_) {}
-    try { socLog72('burial', 'The Keilan carried ' + p.victim + ' to the burial caves.') } catch (_) {}
+    try { crier('The Keilan came for ' + p.victim + ' and carried them to Himal, to the stones above the sea.') } catch (_) {}
+    try { socLog72('burial', 'The Keilan carried ' + p.victim + ' to Himal.') } catch (_) {}
   }
   /* a Keilan laid in a burial cave is in the register, but gets no headstone in the churchyard */
   let caveT = 0, caveN = 0;

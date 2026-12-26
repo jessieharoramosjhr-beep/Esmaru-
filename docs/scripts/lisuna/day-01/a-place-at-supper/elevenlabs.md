@@ -37,7 +37,7 @@ All 57 were recorded on 22 December 2026. This sheet is for making a take again:
 
 ## Ralena (13 takes)
 
-**Voice.** 50. The same voice as her two supper whispers. Low, dry, tired, funny without smiling. She runs this table.
+**Voice.** 50. The same voice as her two supper whispers. Low, dry, tired, funny without smiling. She runs this supper.
 
 | File | Paste this | What it means | How to say it | Keilan spelling | Keep under |
 |---|---|---|---|---|---|
@@ -61,7 +61,7 @@ All 57 were recorded on 22 December 2026. This sheet is for making a take again:
 
 | File | Paste this | What it means | How to say it | Keilan spelling | Keep under |
 |---|---|---|---|---|---|
-| `asha_supper_01` | [delighted, laughing] Tah tah-vee mah-vee-sehl thoy-keh-thah! | Oh, she’s got both ends! | Laugh first, then the line on top of it. Loud, delighted, telling the whole table. Lean on “tah-vee” (two). | Ta tavi mavisel thoiketha! | 3.2 s |
+| `asha_supper_01` | [delighted, laughing] Tah tah-vee mah-vee-sehl thoy-keh-thah! | Oh, she’s got both ends! | Laugh first, then the line on top of it. Loud, delighted, telling the whole supper. Lean on “tah-vee” (two). | Ta tavi mavisel thoiketha! | 3.2 s |
 | `asha_supper_02` | [affectionate, bossy] Seen noo-teh-kah-too noh-mah. Mah-nah, koh aahn. | Give me your wrist. No, the other one. | Brisk, big sister. Already reaching. “Mah-nah” is a quick little scold. | Sin nutekatu noma. Mana, ko aan. | 3.9 s |
 | `asha_supper_03` | [casual, pleased with herself] Neh veehl sehl-vee-seel-thah. Nehn noo-teh-sah theh-thehl kohs-veel-thah. | It was in the wash. Nearly came apart in my hands. | Offhand, as if it were nothing. A bit of drama on “kohs-veel-thah” (it broke). She is pleased with herself. | Ne veel selvisiltha. Nen nutesa thethel kosviltha. | 4.5 s |
 | `asha_supper_04` | [teasing, gentle] Neh kaah-lah thahs-veel-thah. Oh-see seen see-soon theh-keel-thah! | I tried to undo it. You should’ve seen your face. | Admits it, then pounces on the second sentence. Teasing, warm. | Ne kaala thasviltha. Osi sin sisun thekiltha! | 4.5 s |
@@ -83,7 +83,7 @@ All 57 were recorded on 22 December 2026. This sheet is for making a take again:
 | `ivo_supper_03` | [grumbling, amused, giving up] Teh-koo neh tehn-see-kah: tahn ee-noo-veh. | Well, now I know where she gets it. | Grumbles, beaten. A beat after “tehn-see-kah,” then the last part under his breath, nearly smiling. | Teku ne tensika: tan inuve. | 3.8 s |
 | `ivo_supper_04` | [low, plotting] Ee-loo… seen ee-noo theh-keh-neh? | Speaking of which. Is your mother looking? | Leaning in, barely moving his mouth. Drag out “Ee-loo.” Innocent face. | Ilu… sin inu thekene? | 4.1 s |
 | `ivo_supper_05` | [defeated, impressed] Seen kehs-keh loh-toon-sah eye-nool thoy-keh-thah. | You can see through the back of that head. | Hands up, caught. Real admiration. Slow, shaking his head. | Sin keske lotunsa ainul thoiketha. | 4.1 s |
-| `ivo_supper_06` | [whispering, hopeless thief] Too-thoh neh-kee keh-sah-moh-loo noh-mah. Neh ool-mohn-thah. | Slide me a piece under the table. I’ll drop the whole thing. | A whisper with a deal in it. Second sentence is his solemn oath, and nobody believes it. | Tutho neki kesamolu noma. Ne ulmontha. | 4.5 s |
+| `ivo_supper_06` | [whispering, hopeless thief] Too-thoh neh-kee keh-sah-moh-loo noh-mah. Neh ool-mohn-thah. | Slide me a piece, down low. I’ll drop the whole thing. | A whisper with a deal in it. Second sentence is his solemn oath, and nobody believes it. | Tutho neki kesamolu noma. Ne ulmontha. | 4.5 s |
 | `ivo_supper_07` | [nostalgic, mischievous] Seen ee-noo leh neh, teh seen noo-noo-kee noh-keel-thah. | Your mother and I used to do this to your grandmother. | Low, a grin in it. Slows down as he remembers. A little ache on “noo-noo-kee” (grandmother). | Sin inu le ne, te sin nunuki nokiltha. | 4.5 s |
 
 ## Dara (7 takes)
@@ -191,7 +191,7 @@ Do not make these again. They are in `game/audio/voice/ralena-ptsd/`.
 | Ralena | You’ve got crumbs in your hair. How did you manage that? | Mavathi sin thautosa aatha. Kaivo nokilne? | There are crumbs in your hair. How did you do it? |
 | Asha | I did the red thread twice this time. That ought to hold. | Lakus veeltami tavi nokiltha. Teku temonka. | The red thread I did two times. Now it will stay, I reckon. |
 | Asha | Give it here. It’ll lie flat if you twist it under. | Neki noma. Si tutho thilu kei, kehi huvonka. | Give to me. If you twist it under, it will sleep well. |
-| Ivo | Slide me a piece under the table. I’ll drop the whole thing. | Tutho neki kesamolu noma. Ne ulmontha. | Give me a piece underneath. I will forget it. |
+| Ivo | Slide me a piece, down low. I’ll drop the whole thing. | Tutho neki kesamolu noma. Ne ulmontha. | Give me a piece underneath. I will forget it. |
 | Ivo | Your mother and I used to do this to your grandmother. | Sin inu le ne, te sin nunuki nokiltha. | Your mother and I did this to your grandmother. |
 | Dara | Try the bit underneath. That’s where the honey goes. | Tutho molo. Raho kosa aatha. | Eat underneath. The honey is there, I saw it. |
 | Dara | Keep your elbow there. I’m hiding the last piece from Ivo. | Sin nutekosvu kosa vasta. Ne Ivove kesamolu henetha. | Keep your elbow there. I hide the piece from Ivo. |

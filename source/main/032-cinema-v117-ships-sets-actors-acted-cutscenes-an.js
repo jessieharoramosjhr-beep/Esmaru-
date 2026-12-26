@@ -416,7 +416,7 @@ function isw117Step(st, B, dt, lod, ent) {
   let steps = dt > 1 / 45 ? 2 : 1; if (lod >= 2) steps = 0; const h = Math.max(1 / 90, Math.min(1 / 30, dt / Math.max(1, steps)));
   const pin = [0, 0, 0], ground = st.ground;
   /* a teleport, a cut or a long absence: start again from the rest drape on the current pose */
-  let jump = !st.init; if (!jump && st.last) { isw117Xf(B, 0, 0, 0, 0, pin); if (Math.hypot(pin[0] - st.last[0], pin[1] - st.last[1], pin[2] - st.last[2]) > .9 * sc || dt > .5) jump = true; }
+  let jump = !st.init; if (!jump && st.last) { isw117Xf(B, 0, 0, 0, 0, pin); if (Math.hypot(pin[0] - st.last[0], pin[1] - st.last[1], pin[2] - st.last[2]) > .9 * sc || dt > .5 && !st.sat16) jump = true; } /* someone sitting still (055zzzzzw) has gone nowhere in a slow frame */
   /* the body's own travel since the last step: the cloth is carried with 70% of it and feels only the rest as air and
      inertia, so it trails a walker or runner the same way at 60 frames a second or 15 (a dropped frame never strips it) */
   let cx = 0, cy = 0, cz = 0; if (!jump && st.last) { isw117Xf(B, 0, 0, 0, 0, pin); cx = (pin[0] - st.last[0]) * .7; cy = (pin[1] - st.last[1]) * .85; cz = (pin[2] - st.last[2]) * .7; }
@@ -424,14 +424,14 @@ function isw117Step(st, B, dt, lod, ent) {
   if (cx || cy || cz) for (const pc of st.pieces) { const p = pc.p, q = pc.q; for (let i = 0; i < pc.N; i++) { if (!pc.inv[i]) continue; const o = i * 3; p[o] += cx; p[o + 1] += cy; p[o + 2] += cz; q[o] += cx; q[o + 1] += cy; q[o + 2] += cz; } }
   const hulls = st.hullsA || (st.hullsA = []); hulls.length = 0; if (jump) ISW117.settle--;
   let pushes = 0;
-  const world = !(typeof IN !== 'undefined' && IN.on) && !(typeof CHARLAB !== 'undefined' && CHARLAB.on) && typeof solidAt === 'function' && typeof running !== 'undefined' && running !== false;
+  const world = !st.sat16 && !(typeof IN !== 'undefined' && IN.on) && !(typeof CHARLAB !== 'undefined' && CHARLAB.on) && typeof solidAt === 'function' && typeof running !== 'undefined' && running !== false;
   for (const pc of st.pieces) {
     const N = pc.N, p = pc.p, q = pc.q, pb = pc.pinB, Ob = P.O[pb], rm = pc.restM;
     if (jump || pc.fresh) { for (let i = 0; i < N; i++) { isw117Xf(B, pb * 16, rm[i * 3] - Ob[0], rm[i * 3 + 1] - Ob[1], rm[i * 3 + 2] - Ob[2], pin); p[i * 3] = q[i * 3] = pin[0]; p[i * 3 + 1] = q[i * 3 + 1] = pin[1]; p[i * 3 + 2] = q[i * 3 + 2] = pin[2]; } pc.sideT.fill(0); pc.fresh = false; }
     if (lod >= 2) { /* far: the rest drape follows the bones, no physics */
       for (let i = 0; i < N; i++) { isw117Xf(B, pb * 16, rm[i * 3] - Ob[0], rm[i * 3 + 1] - Ob[1], rm[i * 3 + 2] - Ob[2], pin); p[i * 3] = q[i * 3] = pin[0]; p[i * 3 + 1] = q[i * 3 + 1] = pin[1]; p[i * 3 + 2] = q[i * 3 + 2] = pin[2]; }
       continue; }
-    const settle = jump ? (st.init ? 6 : ISW117.settle > 0 ? 16 : 3) : 0, total = steps + settle, damp = pc.damp, kN = .55 * pc.drag, kT = .07 * pc.drag, nrm = pc.nrm, inv = pc.inv;
+    const settle = jump ? st.sat16 ? 40 : (st.init ? 6 : ISW117.settle > 0 ? 16 : 3) : 0, total = steps + settle, damp = pc.damp, kN = .55 * pc.drag, kT = .07 * pc.drag, nrm = pc.nrm, inv = pc.inv;
     for (let s = 0; s < total; s++) {
       const warm = s < settle, hh = warm ? 1 / 60 : h;
       /* pins follow the bone */

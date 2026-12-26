@@ -802,7 +802,7 @@ const GARB16 = (() => {
       const u = HU.prog && HU.prog.u; if (!u || !u.uGarb16) return; let hide = 0;
       /* a dress sewn for someone (055zzz7b) is all they wear: the old clothes and the old skirt go, whatever the cloth settings say. The Pale keep their old
          rags, but not the ones the story knows by name: Aulinai has her own dress, Lisuna's cord and Lisuna's braid */
-      const m = taken, no = opts && (opts.eyes16 || opts.armsOnly63 || opts.legsOnly1411 || opts.corpse63 && HU.prog._rot16), sewn = !no && !!dn && !!m && !!PEOPLE16.sewn(m.name); if (sewn) { hide = 2; kids = dn; }
+      const m = taken, no = opts && (opts.eyes16 || opts.armsOnly63 || opts.legsOnly1411 || opts.corpse63 && PEOPLE16.gone(dn)), sewn = !no && !!dn && !!m && !!PEOPLE16.sewn(m.name); if (sewn) { hide = 2; kids = dn; }
       try { if (dn && !no && api.usable() && !(opts && opts.pale && !sewn && !dn.storyWear16)) { const look = lookOf(dn, age); if (look) {
         const d = Math.hypot(x - camEx, z - camEz), f = m ? m.name : null, own_ = !m && (() => { const q = PEOPLEHAIR16.fileOf(dn); return !!q && PEOPLE16.own.has(q); })(), e = own_ ? null : ask(m ? (sewn ? 'sewn:' : 'model:') + f : keyOf(dn, age), dn, look, f, d);
         if (e && e.state === 1 && d < reach() * 1.15) { mine = e; own.set(dn, e); hide = m ? 2 : 1; if (m) under(e); if (look.age < 18) kids = dn; } } } } catch (q) { mine = null; hide = 0; api.err = 'before ' + String(q && q.stack || q).slice(0, 300); }

@@ -31,19 +31,24 @@ function l116Header(fol) {
 #define L116Q mediump
 #endif
 uniform float uL116On,uL116Fl;uniform vec3 uL116D,uL116C,uL116F,uL116G,uL116Cam,uL116SD,uL116FS,uL116ST;uniform L116Q mat4 uL116M;uniform sampler2D uL116Sh;uniform vec4 uL116SP;uniform vec4 uL116PL[${N}],uL116PC[${N}],uL116PH[${N}];
-uniform float uL116Rf;uniform vec4 uL116Cp;
+uniform float uL116Rf;uniform vec4 uL116Cp;uniform sampler2D uL116X;uniform L116Q vec4 uL116XS;uniform vec4 uL116E;uniform L116Q vec4 uL116PS;
 varying L116Q vec3 vL116W;
 vec3 L116K,L116A,L116P,L116B,L116Ld;float L116S;vec4 L116R;vec3 L116Sp;
 L116Q float l116u(L116Q vec4 c){return dot(c,vec4(1.,1./255.,1./65025.,1./16581375.));}
 // Compare packed depths before interpolating. Linear filtering the packed
 // RGBA texture itself would mix unrelated depths across silhouettes.
 L116Q float l116depth(L116Q vec2 uv){return l116u(texture2D(uL116Sh,uv));}
+/* the whole island's own shade (055zzzzzy): how high the shadow stands over this place, r from the hills alone, g with houses and trees */
+float l116far(L116Q vec3 w,float inner){if(uL116XS.z<1.)return 1.;L116Q vec4 X=texture2D(uL116X,vec2((w.x+.5)*uL116XS.x,(w.z+.5)*uL116XS.y));
+  return inner>.5?1.-smoothstep(1.4,3.4,X.r*uL116XS.z-w.y):1.-smoothstep(.3,1.7,X.g*uL116XS.z-w.y);}
+/* how much sky the hills leave open here, less at the foot of a cliff than above it */
+float l116open(L116Q vec3 w){if(uL116XS.z<1.)return 1.;L116Q vec4 X=texture2D(uL116X,vec2((w.x+.5)*uL116XS.x,(w.z+.5)*uL116XS.y));return mix(X.b,1.,clamp((w.y-X.a*uL116XS.z-.4)*.13,0.,1.));}
 float l116sh(L116Q vec3 w,vec3 n){
   float grazing=1.-abs(clamp(dot(n,uL116D),-1.,1.));
   L116Q vec4 q=uL116M*vec4(w+n*uL116SP.z*(.24+.76*grazing),1.);
   L116Q vec3 p=q.xyz*.5+.5;
   vec2 e=abs(p.xy-.5)*2.;float ed=max(e.x,e.y);
-  if(ed>=1.||p.z>=1.||p.z<=0.)return 1.;
+  if(ed>=1.||p.z>=1.||p.z<=0.)return l116far(w,0.);
   L116Q float b=p.z-uL116SP.w*(1.+1.6*grazing);
   L116Q float t=uL116SP.x;
   float s;
@@ -70,15 +75,35 @@ float l116sh(L116Q vec3 w,vec3 n){
       s=mix(s,outerLit,.24+.26*pen);
     }
   }
-  return mix(s,1.,smoothstep(.8,1.,ed));
+  return mix(min(s,l116far(w,1.)),l116far(w,0.),smoothstep(.8,1.,ed));
 }
 /* a round house between a fire and this spot (055zzzzz9): H = centre x, z, wall radius, floor. Inside to out goes by the door (+z) only; outside to outside is cut by the chord through the wall, unless it passes over the roof */
 float l116wall(L116Q vec3 w,L116Q vec3 p,L116Q vec4 H){if(H.z<.5)return 1.;L116Q vec2 a=p.xz-H.xy,b=w.xz-H.xy,d=b-a;float ra=length(a),rb=length(b),R=H.z;
  if(ra<R){if(rb<R+.02)return 1.;if(d.y<.02)return 0.;float t=(R-.35-a.y)/d.y;L116Q vec2 q=a+d*t;float h=p.y+(w.y-p.y)*t-H.w;return t>1.?0.:(1.-smoothstep(.5,.86,abs(q.x)))*(1.-smoothstep(1.7,2.15,h));}
  if(rb<R-.55){if(d.y>-.02)return 0.;float t=(R-.35-a.y)/d.y;L116Q vec2 q=a+d*t;return t<0.||t>1.?0.:1.-smoothstep(.5,.86,abs(q.x));}
  float t=clamp(-dot(a,d)/max(dot(d,d),.0001),0.,1.);if(t<.001||t>.999)return 1.;float m=length(a+d*t),h=p.y+(w.y-p.y)*t-H.w;return max(smoothstep(R-1.1,R+.15,m),smoothstep(3.2,5.2,h));}
-vec3 l116pts(L116Q vec3 w,vec3 n){vec3 s=vec3(0.);for(int i=0;i<${N};i++){vec4 p=uL116PL[i];if(p.w>0.){L116Q vec3 d=p.xyz-w;float r2=dot(d,d);float R2=p.w*p.w;if(r2<R2){float a=1.-r2/R2;a*=a*(1./(1.+r2*.05));float nl=clamp(dot(n,d)*inversesqrt(r2+.0001)*.7+.3,0.,1.);s+=uL116PC[i].rgb*a*nl*l116wall(w,p.xyz,uL116PH[i]);}}}return s;}
-vec3 l116fog(vec3 fc){if(uL116On<.5)return fc;vec3 v=normalize(vL116W-uL116Cam);float mu=max(dot(v,uL116SD),0.);fc*=mix(vec3(1.),uL116ST,smoothstep(-.02,.55,v.y));/* far things fade into the sky that stands behind them, not into the horizon's colour */return fc+uL116FS*(pow(mu,6.)*.42+pow(mu,40.)*.45);}
+/* what stands round a fire throws a shadow away from it: one row of the table a light, by angle: how far off it stands, its top and foot as a slope, how solid (055zzzzzy) */
+float l116stand(L116Q vec3 w,L116Q vec3 p,float R,float row){L116Q vec2 e=w.xz-p.xz;float rr=length(e),da=e.x/max(abs(e.x)+abs(e.y),1e-3),a=e.y>=0.?.25-.25*da:.75+.25*da;
+ vec4 t=texture2D(uL116X,vec2(a*uL116PS.x+uL116PS.y,uL116PS.z+row*uL116PS.w));float k=(w.y-p.y)/max(rr,.05);
+ return 1.-t.a*smoothstep(t.r*R,t.r*R+.35,rr)*(1.-smoothstep(t.g*3.-1.08,t.g*3.-.92,k))*smoothstep(t.b*3.-1.1,t.b*3.-.95,k);}
+/* a fire is a small light: strong beside it and falling away with distance (the curve is 1/r on the screen, which is 1/r squared in light).
+   The slope of a surface toward it is a square root for the same reason: ground that a flame only grazes is dim, never black, as in a photograph by a camp fire */
+vec3 l116Pz=vec3(0.); /* what the fires give here, kept for l116air: by firelight the eye sees colour, however dark the night round it */
+float l116Up=.06; /* how much of a low light a surface takes from the side: grass and rough soil have upright edges that catch it (the ground sets it, 038) */
+vec3 l116pts(L116Q vec3 w,vec3 n){vec3 s=vec3(0.);for(int i=0;i<${N};i++){vec4 p=uL116PL[i];if(p.w>0.){L116Q vec3 d=p.xyz-w;float r2=dot(d,d);float R2=p.w*p.w;if(r2<R2){float a=1.-r2/R2;float iq=inversesqrt(r2+.0001);a*=a*3.4*iq/(1.75*iq+1.);float nl=clamp(dot(n,d)*iq*(1.-l116Up)+l116Up,0.,1.);if(nl>0.){a*=sqrt(nl)*l116wall(w,p.xyz,uL116PH[i]);if(i<${N > 4 ? 4 : 2}&&uL116XS.w>float(i)+.5&&a>.01)a*=l116stand(w,p.xyz,p.w,float(i));s+=uL116PC[i].rgb*a;}}}}l116Pz=s;return s;}
+/* the ground's own baked shade (which way a block faced, how much sky the cell saw) from before there was a sun: kept in caves and corners, eased outdoors, where the real light does that work */
+float l116x(float x){return uL116On>.5?x+(1.-x)*.8*smoothstep(.35,.8,x):x;}
+float l116z(float z){return uL116On>.5?mix(z,1.,.6):z;}
+vec3 l116eye(vec3 c){return uL116On>.5?1.-pow(max(1.-c,0.),vec3(1.+(uL116E.x-1.)*.45)):c;} /* the sky is near white already: film holds it back */
+vec3 l116fog(vec3 fc){if(uL116On<.5)return fc;vec3 v=normalize(vL116W-uL116Cam);float mu=max(dot(v,uL116SD),0.);fc*=mix(vec3(1.),uL116ST,smoothstep(-.02,.55,v.y));/* far things fade into the sky that stands behind them, not into the horizon's colour */return l116eye(fc+uL116FS*(pow(mu,6.)*.42+pow(mu,40.)*.45));}
+/* the air between the eye and what it sees (055zzzzzy). Haze takes a little of a thing's own light and gives back the sky's, blue away from the sun and bright toward it; the
+   damp round a fire glows (the light a lamp gives along a line of sight has a closed form). uL116E: x how open the eye is, y haze a metre, z how far colour goes at night, w glow */
+vec3 l116air(vec3 c,vec3 fc){if(uL116On<.5)return c;L116Q vec3 v=vL116W-uL116Cam;L116Q float D=length(v);v/=max(D,.001);
+ if(uL116E.z>0.){float g=dot(c,vec3(.3,.59,.11)),f16=smoothstep(.015,.2,l116Pz.r);c=mix(c,c*vec3(1.2,1.05,.8),uL116E.z*f16);/* the night's blue is not in firelight */c=mix(c,g*vec3(.95,.99,1.08),uL116E.z*(1.-f16)*(1.-smoothstep(.16,.55,max(c.r,max(c.g,c.b))))*mix(.3,1.,smoothstep(-.02,.03,c.b-c.r)));}
+ float t=D*uL116E.y;if(t>.012)fc*=mix(.62,1.03,l116far(uL116Cam+v*(D*.5),0.)); /* air that stands in shade sends back less: this is where shafts of light come from */
+ c=c*exp(-t*vec3(.75,1.,1.3))+fc*(1.-exp(-t));
+ if(uL116E.w>0.)for(int i=0;i<2;i++){vec4 p=uL116PL[i];if(p.w>0.){L116Q vec3 q=p.xyz-uL116Cam;L116Q float b=dot(q,v),h=sqrt(max(dot(q,q)-b*b,0.)+.4),e=max(0.,1.-h/max(p.w*.6,3.));float g=uL116E.w*e*e*(atan((D-b)/h)+atan(b/h))/h;c+=uL116PC[i].rgb*g/(1.+3.2*g);}}
+ return c;}
 `;
 }
 function l116Patch(vs, fs) {
@@ -99,12 +124,13 @@ function l116Patch(vs, fs) {
   const grass = /attribute\s+float\s+aW/.test(vs), ibFol = fs.indexOf('uFoliage64') >= 0, inst = /attribute\s+vec4\s+iA/.test(vs);
   const loff = grass ? '.095' : inst ? '.15' : terrain ? '.014' : '.035';
   let head = fs.slice(0, mm.index), body = fs.slice(mm.index + mm[0].length);
-  head = head.replace('return mix(c,fc,f*f*(3.-2.*f));', 'fc=l116fog(fc);return mix(c,fc,f*f*(3.-2.*f));');
+  head = head.replace('return mix(c,fc,f*f*(3.-2.*f));', 'fc=l116fog(fc);if(dist>.01)c=l116air(c,fc);return mix(c,fc,f*f*(3.-2.*f));');
+  head = head.replace('{c*=1.-uShd;', '{c*=1.-uShd;if(uL116On>.5)c*=uL116E.x;'); /* the eye opens in deep shade and closes in full sun (055zzzzzy) */
   body = body.replace(/\buSkyCol\b/g, 'L116K').replace(/vec3\(\.80,\.88,1\.\)\*uAmb/g, '(L116A*uAmb+L116P)').replace(/vec3\(1\.,\.74,\.44\)\*/g, 'L116B*')
     .replace(/uShOn>0\./g, 'uShOn*(1.-uL116On)>0.').replace(/uShK>0\./g, 'uShK*(1.-uL116On)>0.').replace(/normalize\(vec3\(\.4,\.8,-\.45\)\)/g, 'L116Ld');
   // Local light adds to daylight on terrain and walls even when the sky
   // is brighter. Leave the fallback and the shadowed ambient floor intact.
-  if (terrain) body = body.replace('(L116A*uAmb+L116P)', '(L116A*uAmb)')
+  if (terrain) body = body.replace('(vL.x*uSkyLevel)', '(l116x(vL.x)*uSkyLevel)').replace('*(uCut<.01&&vUV.x>-.5?min(vL.z,1.):vL.z>1.5?vL.z-2.:vL.z)', '*l116z(uCut<.01&&vUV.x>-.5?min(vL.z,1.):vL.z>1.5?vL.z-2.:vL.z)').replace('(L116A*uAmb+L116P)', '(L116A*uAmb)')
     .replace('max(sky,amb)+bl', 'max(sky,amb)+bl+L116P');
   let water = '';
   if (terrain && body.indexOf('vec3 Hh=normalize(Vv+L116Ld);') >= 0) {
@@ -126,7 +152,7 @@ function l116Patch(vs, fs) {
   const hnUse = (terrain || grass) ? `{vec4 hn116=texture2D(uL116Hn,(vL116W.xz+.5)*uL116HW);vec2 q116=hn116.rg*2.-1.;vec3 g116=vec3(q116.x,sqrt(max(0.,1.-dot(q116,q116))),q116.y);` + (grass ? 'n116=g116;}' : 'if(n116.y>.3&&abs(vL116W.y-hn116.b*' + SY.toFixed(1) + ')<.45)n116=g116;}') : '';
   const pro = 'if(uL116Rf>.5&&dot(uL116Cp.xyz,vL116W)+uL116Cp.w<0.)discard;L116R=vec4(0.);L116Sp=vec3(0.);' + 'L116Ld=normalize(vec3(.4,.8,-.45));L116K=uSkyCol;L116A=vec3(.80,.88,1.);L116P=vec3(0.);L116B=vec3(1.,.74,.44);L116S=1.;'
     + `if(uL116On>.5){vec3 n116=${nrm};vec3 V116=uL116Cam-vL116W;if(dot(n116,V116)<0.)n116=-n116;` + hnUse
-    + 'L116Ld=uL116D;float sh116=l116sh(vL116W+uL116D*' + loff + ',n116);L116S=sh116;float up116=clamp(n116.y*.5+.5,0.,1.);vec3 hem116=mix(uL116G,uL116F,up116);hem116*=mix(vec3(1.),vec3(1.34,1.37,1.42),up116*(1.-sh116)*clamp(uL116C.r,0.,1.));' + key
+    + 'L116Ld=uL116D;float sh116=l116sh(vL116W+uL116D*' + loff + ',n116);L116S=sh116;float up116=clamp(n116.y*.5+.5,0.,1.);vec3 hem116=mix(uL116G,uL116F,up116);{float o16=l116open(vL116W);hem116*=o16;}hem116*=mix(vec3(1.),vec3(1.34,1.37,1.42),up116*(1.-sh116)*clamp(uL116C.r,0.,1.));' + key
     + 'L116A=mix(vec3(.64,.62,.58),vec3(.82,.9,1.06),up116)*(.72+.28*sh116);L116P=l116pts(vL116W,n116);L116B=vec3(1.,.62,.32)*.3*uL116Fl;}';
   let f = head + mm[0] + pro + body;
   f = f.slice(0, pm.index + pm[0].length) + l116Header() + (vnrm ? 'varying vec3 vN116;' : '') + hnU + water + f.slice(pm.index + pm[0].length);
@@ -166,13 +192,14 @@ function l116State() {
   const mph = ((((typeof dayCount === 'number' ? dayCount : 1) + 10 + (tod || 0)) % 30) + 30) % 30 / 30, mill = .5 - .5 * Math.cos(mph * 6.2832); L116.mph = mph;
   const dayI = sunUp * (1 - wet * .82) * 1.0, moonI = night * (1 - wet * .85) * .62 * (1 - K * .35) * (.35 + .65 * mill);
   const useSun = s > -.02 || dayI > .002, D = useSun ? sunV : moonV;
-  const C = useSun ? sunC.map(v => v * dayI) : [.5 * moonI, .62 * moonI, 1 * moonI];
+  const C = useSun ? sunC.map(v => v * dayI) : [.60 * moonI, .69 * moonI, .92 * moonI]; /* the moon is sunlight off grey rock: hardly blue (25 Dec; it was .5 .62 1) */
   /* sky fill (from above) and bounce (from below): cool fill, warm ground; overcast days fill more because the sun is gone */
   const tw = smooth(.08, -.02, s) * smooth(-.3, -.06, s);
   let F = l116Mix([.5, .58, .76], [.56, .6, .68], wet), G = l116Mix([.5, .45, .33], [.42, .41, .38], wet);
   F = F.map(v => v * (1 + wet * .4)); F = l116Mix(F, [.62, .56, .74], gold * .55); G = l116Mix(G, [.52, .36, .22], gold * .55);
   F = l116Mix(F, [.5, .53, .69], tw); /* was violet (.48 .5 .78), which turned grey bark purple (24 Dec) */ G = l116Mix(G, [.3, .27, .32], tw);
-  F = l116Mix(F, [.43, .51, .74], night); G = l116Mix(G, [.20, .21, .26], night);
+  F = l116Mix(F, [.45, .51, .66], night); G = l116Mix(G, [.21, .21, .24], night);
+  { const b = Math.max(0, s) * dayI * .17; G = [G[0] + sunC[0] * b, G[1] + sunC[1] * b * .9, G[2] + sunC[2] * b * .72]; } /* sunlit ground lights what leans over it: undersides, chins, the shaded side of a wall (25 Dec) */
   const glowI = smooth(-.2, .02, s) * (1 - wet * .75), glowC = l116Mix([1, .42, .16], [1, .9, .72], smooth(.05, .5, s)).map(v => v * glowI * (.55 + .7 * gold));
   const fogS = glowC.map(v => v * (.38 + gold * .45));
   const sunT = (() => { const l = Math.hypot(c, s, .3); return [c / l, s / l, .3 / l]; })();
@@ -343,7 +370,7 @@ function l116Before() {
   try { l116Lights(st); } catch (_) { L116.np = 0; }
   try { l116HeightTex(); } catch (err) { L116.fail = 'height ' + (err && err.message); }
   if (L116.sky) { const pr = L116.sky; gl.useProgram(pr.p); gl.uniform1f(pr.u.uL116On, 1); gl.uniform3fv(pr.u.uL116SD, st.sunT); gl.uniform3fv(pr.u.uL116SC, st.glowC);
-    gl.uniform3fv(pr.u.uL116MD, st.moonV); gl.uniform1f(pr.u.uL116MI, st.moonI); if (pr.u.uL116MP) gl.uniform1f(pr.u.uL116MP, st.mph); if (pr.u.uL116T) gl.uniform1f(pr.u.uL116T, (performance.now() / 1000) % 600); if (pr.u.uL116W) gl.uniform1f(pr.u.uL116W, st.wet); }
+    gl.uniform3fv(pr.u.uL116MD, st.moonV); gl.uniform1f(pr.u.uL116MI, st.moonI); if (pr.u.uL116MP) gl.uniform1f(pr.u.uL116MP, st.mph); if (pr.u.uL116T) gl.uniform1f(pr.u.uL116T, (performance.now() / 1000) % 600); if (pr.u.uL116W) gl.uniform1f(pr.u.uL116W, st.wet); if (typeof TLIGHT16 !== 'undefined') TLIGHT16.sky(pr.u); }
   L116.active = true; L116.lastOn = 1;
   L116.rfOk = false; try { l116Reflect(); } catch (err) { L116.refl = false; L116.fail = 'reflect ' + (err && err.message); }
 }
@@ -389,7 +416,7 @@ function l116Camera() {
     if (!u.uL116On) continue;
     gl.uniform1f(u.uL116On, 1); gl.uniform3fv(u.uL116D, st.D); gl.uniform3fv(u.uL116C, st.C); gl.uniform3fv(u.uL116F, st.F); gl.uniform3fv(u.uL116G, st.G);
     gl.uniform3f(u.uL116Cam, camEx, camEy, camEz); if (u.uL116SD) gl.uniform3fv(u.uL116SD, sunDirN); if (u.uL116FS) gl.uniform3fv(u.uL116FS, st.fogS); if (u.uL116ST) gl.uniform3fv(u.uL116ST, L116.skyR);
-    gl.uniformMatrix4fv(u.uL116M, false, L116.M); gl.uniform1i(u.uL116Sh, 6); gl.uniform4f(u.uL116SP, tx, taps, bias, depthBias); if (u.uL116Fl) gl.uniform1f(u.uL116Fl, L116.flick || 1); if (u.uL116Hn) { gl.uniform1i(u.uL116Hn, 7); gl.uniform1f(u.uL116HW, 1 / SX); }
+    gl.uniformMatrix4fv(u.uL116M, false, L116.M); gl.uniform1i(u.uL116Sh, 6); gl.uniform4f(u.uL116SP, tx, taps, bias, depthBias); if (u.uL116Fl) gl.uniform1f(u.uL116Fl, L116.flick || 1); if (u.uL116X && typeof TLIGHT16 !== 'undefined') TLIGHT16.send(u); if (u.uL116Hn) { gl.uniform1i(u.uL116Hn, 7); gl.uniform1f(u.uL116HW, 1 / SX); }
     if (u['uL116PL[0]'] || u.uL116PL) { gl.uniform4fv(u['uL116PL[0]'] || u.uL116PL, L116.pl.subarray(0, L116.NL * 4)); gl.uniform4fv(u['uL116PC[0]'] || u.uL116PC, L116.pc.subarray(0, L116.NL * 4)); if (u['uL116PH[0]'] || u.uL116PH) gl.uniform4fv(u['uL116PH[0]'] || u.uL116PH, L116.ph.subarray(0, L116.NL * 4)); } }
   gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, rOn ? L116.rfTex : null); gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, L116.tex); gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, L116.hnTex || null); gl.activeTexture(gl.TEXTURE0);
   gl.useProgram(progT.p);
@@ -406,7 +433,7 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform vec3 uTop,uHor,uL116SD,uL116SC,uL116MD;uniform vec4 uSea;uniform float uL116MI,uL116On,uL116MP,uL116T,uL116W;varying vec3 vDir;
+uniform vec3 uTop,uHor,uL116SD,uL116SC,uL116MD;uniform vec4 uSea;uniform float uL116MI,uL116On,uL116MP,uL116T,uL116W;uniform vec4 uL116E,uGl[2],uGc[2];varying vec3 vDir;
 vec2 l116pl(vec3 d,vec3 c){vec3 up=abs(c.y)<.97?vec3(0.,1.,0.):vec3(1.,0.,0.);vec3 t1=normalize(cross(up,c));vec3 t2=cross(c,t1);float k=max(dot(d,c),.001);return vec2(dot(d,t1),dot(d,t2))/k;}
 float mh(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
 float mn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mh(i),mh(i+vec2(1.,0.)),f.x),mix(mh(i+vec2(0.,1.)),mh(i+vec2(1.,1.)),f.x),f.y);}
@@ -419,10 +446,10 @@ if(uL116On>.5){float mu=max(dot(d,uL116SD),0.);float hz=1.-smoothstep(0.,.5,max(
 float twilight=smoothstep(-.09,.015,uL116SD.y)*(1.-smoothstep(.04,.32,uL116SD.y));
 float band=twilight*clr*hz*hz*mu*mu*smoothstep(-.015,.04,y);
 c=mix(c,vec3(1.,.53,.26),.22*band);
-vec3 gl116=uL116SC*(pow(mu,6.)*.09*hz+pow(mu,24.)*.08+pow(mu,240.)*.13*clr+pow(mu,2200.)*.3*clr);c=c+gl116*(1.-c*.55);c=min(c,vec3(.93));c*=mix(.8,1.,smoothstep(-.28,0.,y));float above=smoothstep(-.0012,.0012,y);
+vec3 gl116=uL116SC*(pow(mu,6.)*.09*hz+pow(mu,24.)*.06+pow(mu,240.)*.10*clr+pow(mu,2200.)*.3*clr);c=c+gl116*(1.-c*.7);c=min(c,vec3(.93));c*=mix(.8,1.,smoothstep(-.28,0.,y));float above=smoothstep(-.0012,.0012,y);
 if(mu>.98&&uL116SD.y>-.06){float low=1.-smoothstep(0.,.3,uL116SD.y);vec2 p=l116pl(d,uL116SD);p.y*=1.+.2*low*low;float r=length(p),R=.0112;
   vec3 hot=mix(vec3(1.,.985,.94),vec3(1.,.55,.22),low*low*.9);float set=smoothstep(-.06,-.004,uL116SD.y);float disc=(1.-smoothstep(R*.88,R*1.06,r))*above*set*mix(.35,1.,clr);
-  float e=max(0.,r-R);c+=hot*(exp(-e*120.)*.5+exp(-e*26.)*.13)*(1.-c*.75)*above*set*clr;c=mix(c,hot*mix(1.,.94,low),disc);}
+  float e=max(0.,r-R);c+=hot*(exp(-e*120.)*.5+exp(-e*30.)*.08)*(1.-c*.8)*above*set*clr;c=mix(c,hot*mix(1.,.94,low),disc);}
 float mm=max(dot(d,uL116MD),0.);float ill=.5-.5*cos(uL116MP*6.2832);c+=vec3(.5,.62,.95)*uL116MI*(pow(mm,24.)*.035+pow(mm,420.)*.11)*(.25+.75*ill);
 if(mm>.995&&uL116MI>.01){vec2 q=l116pl(d,uL116MD)/.0225;float r=length(q);
   if(r<1.06){float z=sqrt(max(0.,1.-r*r));vec3 n=vec3(q,z);float ph=uL116MP*6.2832;vec3 L=normalize(vec3(sin(ph),.1,-cos(ph)));
@@ -438,6 +465,7 @@ if(mm>.995&&uL116MI>.01){vec2 q=l116pl(d,uL116MD)/.0225;float r=length(q);
 if(y<0.){vec3 sf=uSea.w<-.5?mix(uTop*vec3(.45,.65,.8),uHor,.35):mix(uHor,uSea.rgb,uSea.w);
  if(uL116On>.5&&uSea.w>0.){float az=max(dot(normalize(d.xz+1e-5),normalize(uL116SD.xz+1e-5)),0.);sf+=uL116SC*pow(az,110.)*.3*(1.-uL116W)*uSea.w*smoothstep(-.02,.03,uL116SD.y)*(1.-smoothstep(.25,.6,uL116SD.y));}
  c=mix(sf*mix(.8,1.,smoothstep(-.35,0.,y)),c,smoothstep(-.0022,0.,y));}
+if(uL116On>.5&&uL116E.x>0.){c=1.-pow(max(1.-c,0.),vec3(1.+(uL116E.x-1.)*.45));if(uL116E.z>0.){float g=dot(c,vec3(.3,.59,.11));c=mix(c,g*vec3(.90,.98,1.22),uL116E.z*.72*(1.-smoothstep(.2,.6,max(c.r,max(c.g,c.b))))*mix(.2,1.,smoothstep(-.02,.03,c.b-c.r)));}if(uL116E.w>0.)for(int i=0;i<2;i++)if(uGc[i].w>0.){vec3 q=uGl[i].xyz;float b=dot(q,d),h=sqrt(max(dot(q,q)-b*b,0.)+.4),e=max(0.,1.-h/max(uGl[i].w,3.));float g=uL116E.w*e*e*(1.5708+atan(b/h))/h;c+=uGc[i].rgb*g/(1.+3.2*g);}}
 gl_FragColor=vec4(c,1.);}`;
 function l116Sky() {
   try { const sh = gl.getAttachedShaders(progS.p); let vs = null; for (const s of sh) if (gl.getShaderParameter(s, gl.SHADER_TYPE) === gl.VERTEX_SHADER) vs = gl.getShaderSource(s); if (!vs) return;
@@ -1117,7 +1145,7 @@ HH.on('light116:center', function (c) { const st = C117.stage; if (st && st.cent
 HH.on('light116:shadow', function (M, PK) { try { c117Shadow(M, PK); c117ActorShadow(M); } catch (_) {} }, { id: 'claudeA-cinema117-shadow', owner: 'claudeA' });
 function c117ActorShadow(M) { const dp = C117.dprog; if (!dp || dp.fail || !C117.cast.length) return; if (!C117.M.pcap) { const d = []; mbEll(d, [0, 1.0, 0], [.2, .5, .14], [1, 1, 1], 6); mbEll(d, [0, 1.62, 0], [.11, .13, .11], [1, 1, 1], 5); mbCyl(d, [-.09, 0, 0], [-.09, .6, 0], .07, .08, 5, [1, 1, 1]); mbCyl(d, [.09, 0, 0], [.09, .6, 0], .07, .08, 5, [1, 1, 1]); c117Upload('pcap', d); }
   const me = C117.M.pcap; gl.useProgram(dp.p); enableAttrs(dp.a.aPos); gl.uniformMatrix4fv(dp.u.uL, false, M); gl.bindBuffer(gl.ARRAY_BUFFER, me.b); gl.vertexAttribPointer(dp.a.aPos, 3, gl.FLOAT, false, 36, 0);
-  for (const a of C117.cast) { const sit = /sit|write|whittle|cup|row|coin|thumb|talkSit/.test(a.pose || ''); const Mm = c117TRS(a.x, a.y + (sit ? -.42 : 0), a.z, a.yaw || 0, 0, 0, sit ? [1, .95, 1] : 1); gl.uniformMatrix4fv(dp.u.uM, false, Mm); gl.drawArrays(gl.TRIANGLES, 0, me.n); } }
+  for (const a of C117.cast) { const sit = /sit|write|whittle|cup|row|coin|thumb|talkSit/.test(a.pose || ''), low = /^supper/.test(a.pose || '') ? Math.max(0, Math.min(1, -(a.k || 0))) : 1; const Mm = low < 1 ? c117TRS(a.x, a.y, a.z, a.yaw || 0, 0, 0, [1.7 - .7 * low, .5 + .5 * low, 1.6 - .6 * low]) : c117TRS(a.x, a.y + (sit ? -.42 : 0), a.z, a.yaw || 0, 0, 0, sit ? [1, .95, 1] : 1); gl.uniformMatrix4fv(dp.u.uM, false, Mm); gl.drawArrays(gl.TRIANGLES, 0, me.n); } }
 /* the world pieces that are always there: the moored caravel at the dock replaces the old box ship */
 function c117WorldShips() {
   if (S.cinema117 === false) return;

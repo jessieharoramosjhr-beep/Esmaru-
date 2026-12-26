@@ -1,0 +1,107 @@
+{
+ "label": "E S M A R U   /   25 DECEMBER 2026   •   HESA AND GIL",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "What She Said",
+   "sections": [
+    [
+     "Why it is Hesa",
+     "In the story Hesa “is autistic and is taken advantage of and chosen for marriage because of how she looks” (Jessie, 25 December). Gil says it on the ship: “Have you had a proper look at her? That face. And not a sound out of her.” He takes her going still for calm, and calls it a yes. The crew see his coat on her knees, know what it means, and do not tell her."
+    ],
+    [
+     "Her bargain",
+     "A new script, not built, for the freed route. Hesa has asked the friar what a priest needs, so she knows her yes is the one thing Gil cannot take. She sets the terms: first Tavi goes home, then she marries him. She makes him say it in front of Don Álvaro, and she waits for Tavi’s whistle from the slope before she lets the wedding start."
+    ],
+    [
+     "The wedding",
+     "Fray Tomás asks if she wants this man. “I want my sister to be at home.” Gil: “That’s a yes.” The friar asks Don Álvaro to say something. Whatever he answers, the wedding happens; what the friar writes down does not have to be a lie."
+    ],
+    [
+     "The page",
+     "Once Gil is gone, Hesa makes the friar read her the page, has it put right under her own name, takes off the married woman’s cloth and walks home, or goes to look for Tavi. New, and waiting for Jessie’s yes. docs/scripts/mateo/ash-vale/what-she-said/."
+    ]
+   ],
+   "fixes": [
+    [
+     "Hesa’s bargain with Gil is not written.",
+     "Hesa’s bargain with Gil is written (What She Said, 25 December; a script, not built).",
+     "part"
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Hesa and Tavi change faces",
+   "sections": [
+    [
+     "The switch",
+     "Jessie, 25 December: “Switch their models.” Hesa has the long oval face, lighter brown skin, very full mouth and loose waves with a braid at each side. Tavi has the broad round face, deep brown skin, brows that nearly meet and the low bun with two bone pins. Hesa keeps the blue gown and apron and is the taller; Tavi keeps the red gown with the paper in its left hem. Being built."
+    ],
+    [
+     "Whose eye it is",
+     "In the story Hesa “is autistic and is taken advantage of and chosen for marriage because of how she looks” (Jessie, 25 December). It is Gil’s eye, never the camera’s. No light, lens, pose or music agrees with him. Both are made with the same care, and neither is the plain one."
+    ],
+    [
+     "The cloth",
+     "In the script What She Said, Inés covers Hesa’s hair for the wedding. Show it as something being put away, not a bride being made pretty. It stays on in every scene until Hesa takes the pins out herself."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Language-Brief.pdf": {
+   "title": "The word Tavi has lost",
+   "sections": [
+    [
+     "In the script What She Said (not built)",
+     "The sisters say goodbye in Castilian. Then Tavi asks: “¿Cómo se decía casa?” What was the word for home? Hesa: “Tamo.” Tavi tries it: “Tamo.” The last thing Hesa says to her is “Tamoki tole, Tavi.” Go home, Tavi. Both come from words already in the game; the Keilan waits for Jessie’s yes."
+    ],
+    [
+     "Her name",
+     "Hesa tells her: if somebody calls you by your name, they’re one of ours. The crew only ever say Ana and Juana. The friar says “Hesa” for the first time when he writes it in the Book, long after the wedding."
+    ],
+    [
+     "A pair to record together",
+     "Gil at the wedding: “Eso es que sí.” That’s a yes. Hesa that night, when Mateo doesn’t answer her: “Eso es que no.” That’s a no. The same words and the same rhythm."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "What She Said: silence as an answer",
+   "sections": [
+    [
+     "Script only, not built",
+     "Played as Mateo, when the player freed the sisters at the title, between the woods and What You Paid For. No combat and no failure. Every talk can be overheard, joined or walked past."
+    ],
+    [
+     "The four answers",
+     "The friar asks Don Álvaro to say something. Marry them; Ask her, and write down what she says; No; or nothing. They are listed flat, with no mark on the good one, for six seconds. The wedding happens on all four. What changes is what the Book says, and who trusts him."
+    ],
+    [
+     "What he hears, he uses",
+     "If Mateo is there for the goodbye he hears that a real name opens Tavi’s door. In What You Paid For that is how he takes her."
+    ],
+    [
+     "A real wait",
+     "Before the wedding everybody waits, at least twenty-five seconds, for something only Hesa knows about: a whistle from the slope. No prompt explains it."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Hesa’s bargain: script and research",
+   "sections": [
+    [
+     "Written, not built",
+     "docs/scripts/mateo/ash-vale/what-she-said/, from tools/scripts/missions/what-she-said.py: Word script, lines for ElevenLabs laid out for a phone, dialogue sheet. Three lines were added to What Did He Say (V08.37b, V11.44b, V11.44c)."
+    ],
+    [
+     "Research",
+     "docs/research/two-sisters.md: free consent in church law and the Siete Partidas, the Canary synod of 1497, and what autistic people say about being taken for calm. Search summaries only. Read the law text and the synod article before building."
+    ],
+    [
+     "Build order",
+     "The Sisters: Free on Paper, then What She Said, then What You Paid For. The Book is the one in 055m-sisters-story.js (Words Kept): use it, do not make another. The head cloth is a new piece for WEAR16."
+    ]
+   ]
+  }
+ }
+}

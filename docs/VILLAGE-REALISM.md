@@ -120,8 +120,8 @@ square flecks on the sand need to become fine grains.
 - The sod round each wall runs down to the ground. Where the drop is over 1.3 m a stone face holds it.
 
 **The common** (`055zzzzz8-the-common.js`)
-- While the player is Lisuna in her own days, the settlers' barrel, torch, second fire, crate, flag, churchyard with English headstones
-  and paper records are not there. They are only hidden: the save keeps them, and they come back when her act ends.
+- While the player is Lisuna in her own days, the settlers' barrel, torch, second fire, crate, flag and paper records are not there.
+  (The churchyard with English headstones was hidden too until 25 December; a Keilan burial ground stands there now, for her as well: `docs/BURIAL.md`.) They are only hidden: the save keeps them, and they come back when her act ends.
 - The village well is a spring, for her and for Mateo: a dark pool under a basalt ledge with water running into it.
   [G] all of it. A search summary says early settlements stood near natural springs, but the papers behind it could not be opened from
   this machine, so that is **not confirmed**. **Gap:** no source was found on how the islanders kept or lined a village spring.
