@@ -12,6 +12,7 @@
 |---|---|---|---|---|
 | 03, 07, 08, 01 | Gameplay integration | [PR 12](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/12) | 2026-12-26 19:27 | [Test log](finish-five.md) · continue remaining controller and visual checks. |
 | 16, 23, 24, D2, D3 | Claude, Lisuna's act and burial | [gameplay/seen-not-told](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/gameplay/seen-not-told) | 2026-12-26 22:10 | The Last Line (Lisuna finds Aulinai), burying by hand and Lisuna's act without narration are merged on this branch. Beach tests pass; burial and page tests are being rerun after a container restart · next: finish `tests/bury.cjs` and `tests/acted-pages.cjs`, then main |
+| 02, 05 | Claude, movement and mission camera | [claude/kind-turing-ar6khu](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/claude/kind-turing-ar6khu) | 2026-12-26 23:45 | Merged main at 674215a into the branch, builds · [handoff](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/claude/kind-turing-ar6khu/docs/MOVEMENT-HANDOFF.md) · next: `standing` and `stride` tests on fair ground with the newer models, land standing and the walk, then the camera |
 
 **Take over one piece at a time.** The [character branch][cast] combines unfinished features and conflicts with newer house and closet work. Never merge it wholesale. The [movement branch][move] also predates newer models. Compare both against main, rebuild the game from source and preserve other agents’ work.
 
