@@ -36,7 +36,7 @@ vec3 lsLin(vec3 c){return c*(c*(c*.305306+.682171)+.012523);}
 // bright ones, so skin of (171,112,82) reached the screen as (156,118,89). Fitted over eleven skin, lip and brow colours at seven
 // brightnesses (tools/leads/colour_fit.py): each now lands within a few points of itself. Night, fog and grim looks still act on it.
 // By night that step takes a third of the colour out of dark things and turns what is left blue: brown skin came out grey-pink, as if she were pale. So brown skin (lsBr: far more red
-// than blue; the Pale have none of it) goes in with more of its own colour by night, and the scenes' extra light on people counts a quarter less when the world is dark (lsLight). By a fire skin is warm already: hardly any there [G].
+// than blue; the Pale have none of it) goes in with more of its own colour by night (only where it is dark: that step leaves what is bright alone, and a lit cheek given the same came out neon orange, "My hair" after dark, 26 Dec), and the scenes' extra light on people counts a quarter less when the world is dark (lsLight). By a fire skin is warm already: hardly any there [G].
 float lsSh(float v){return v>.30?.30+.27*(1.-exp((.30-v)/.27)):v;}
 // The eye that opens in shade (uL116E.x, 055zzzzzy) multiplied what lsOut had already bent for the screen: red ran into its ceiling, green and blue went on up, and brown skin of (117,76,50) in deep shade
 // came out as (169,135,108), yellow and flat (Mateo and Gil by the water, 26 Dec). A lens opens on the light itself: so the light is raised first (to the power that matches what the ground beside does), and the
@@ -46,7 +46,7 @@ vec3 lsOut(vec3 l){float ex=1.;
  if(uL116On>.5)ex=max(uL116E.x,.3);
 #endif
  l=max(l*pow(ex,1.6),vec3(1e-6));float m=max(l.r,max(l.g,l.b));vec3 d=pow(mix(l*(lsSh(m)/m),vec3(lsSh(l.r),lsSh(l.g),lsSh(l.b)),.35),vec3(.4545));
- vec3 c=d*(.563+d*(1.2485+d*(-4.7147+d*5.5541)));float y=dot(c,vec3(.3,.59,.11));float nb=uLk.x*lsBr*(1.-.8*smoothstep(5.5,10.,l.r/l.b));return max(vec3(y)+(c-y)*(1.3312+1.*nb),vec3(0.))*vec3(.8845,1.,1.1154)*mix(vec3(1.),vec3(1.16,1.,.62),nb)/ex;}
+ vec3 c=d*(.563+d*(1.2485+d*(-4.7147+d*5.5541)));float y=dot(c,vec3(.3,.59,.11));float nb=uLk.x*lsBr*(1.-.8*smoothstep(5.5,10.,l.r/l.b))*(1.-.9*smoothstep(.03,.33,y));return max(vec3(y)+(c-y)*(1.3312+1.*nb),vec3(0.))*vec3(.8845,1.,1.1154)*mix(vec3(1.),vec3(1.16,1.,.62),nb)/ex;}
 // People close together round a small light (055zzzzzw: the supper on the ground; Jessie, 25 Dec: "it should have shadows, lighting, physics"). uLsO: bodies and hands as balls, uLsK of them; uLsM: how much
 // sky the place lets in, which lamps are small ones (their reach is under this), and the middle of the ring. They stand in each other's light, close off the sky low down, and a small flame falls off fast.
 // uLsK is 0 everywhere else, and nothing here is worked out.
@@ -115,7 +115,10 @@ vec3 lsSkin(vec3 al,vec3 n,vec3 ng,vec3 v,float ro,float oc,float cv,float th,fl
  // An eye gets used to the colour of the night: under blue moonlight brown skin still looks brown beside everything else. Only where the light on it is bluer than the skin itself, never by a fire [G].
  float ny=lsBr*uLk.x;if(ny>0.){vec3 h=al*(dot(l,vec3(.3,.59,.11))/max(dot(al,vec3(.3,.59,.11)),1e-3));l=mix(l,h,ny*.75*smoothstep(0.,.6,1.-l.r*al.b/max(l.b*al.r,1e-6)));}
  float hr=smoothstep(.008,.045,dot(al,vec3(.34)));   // roots painted on the scalp, brows and stubble: hair, not wet-looking skin
- return l+lsSpec(su*hs,n,v,min(1.,ro*mix(1.42,1.22,lsOil)),oc*mix(.4,1.,hs)*mix(.45,1.,dn),.028,.18*lsOil)*(mix(.18,1.,hr)*mix(.72,.92,lsOil));}
+ vec3 o=l+lsSpec(su*hs,n,v,min(1.,ro*mix(1.42,1.22,lsOil)),oc*mix(.4,1.,hs)*mix(.45,1.,dn),.028,.18*lsOil)*(mix(.18,1.,hr)*mix(.72,.92,lsOil));
+ // painted roots are dark, and the game's last colour step turns what is dark to slate: they keep the brown of the hair that grows out of them (055zzz6za does the same for the strands)
+ float br=(1.-hr)*smoothstep(1.05,1.6,al.r/max(al.b,1e-4));if(br>0.){const vec3 Y=vec3(.3,.59,.11);o=mix(o,al*(dot(o,Y)/max(dot(al,Y),1e-4)),br*.6)*mix(vec3(1.),vec3(1.20,.93,.70),br);lsBr=max(lsBr,.6*br);}
+ return o;}
 vec3 lsCloth(vec3 al,vec3 n,vec3 v,float ro,float oc,float wet){
  vec3 am=lsHem(n.y)+lsP;am*=am;vec3 su=(2.*lsHem(n.y)+lsC)*lsC;float d=clamp((dot(n,lsD)+.18)/1.18,0.,1.),nv=1.-max(dot(n,v),0.);
  vec3 l=al*(am*lsAO(oc,al)+su*(d*lsS)+(2.*lsHem(n.y)+lsE)*lsE*(clamp((dot(n,lsQ)+.18)/1.18,0.,1.)*lsU));l+=(al*.6+.02)*(am*.7+su*(d*lsS*.6))*(nv*nv*nv*.5*oc*(1.-wet));

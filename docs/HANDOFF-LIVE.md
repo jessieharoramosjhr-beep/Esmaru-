@@ -4,6 +4,37 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Lisuna's hair length, and what it is cut for, 25 Dec: BUILT, reviewed and mended 26 Dec
+
+- Jessie, 25 Dec: Lisuna "typically will only cut her hair when someone's dies or goes missing"; "If you dont cut it it's a sign of disrespect, many will cut their hair or keep it long for lost pale family"; somebody asks her "and
+  depending on whether you say yes or no, will change what happens"; "The short hair on the other characters shows how much they've lost." **The rules, what is offered when, and what must never be hinted at:** `docs/HAIR-AND-LOSS.md`.
+- **Built:** `055zzz7f-hair-length.js` (HAIRLEN16, `HH.hairLen16`). Her hair has a length (58 cm at the landing, .46 cm a day, the same sum as Mateo's, 165 at most) and every style is drawn at it. Losses come from what the island already records (`know:learn`,
+  `deathAftermath`, `markMissing71`, `turnPerson71`, `lossRecord72`, Two Steps Out). The question at her door, yes, no (three ways) or not yet; the cut on the left stick and right trigger; where the hair goes; what people say, the work, the fire, the
+  step. The row "My hair" in a moment to herself. The third morning, only if she found Aulinai. Whoever loses one of their own wears it short once.
+- **Also changed:** `055zzz6za` (`shorten`: a hair file drawn as if cut), `055zzz7e` (`HAIRSET16.part`), hooks in `055zzzp` and `055zzzc`, and `055k` (Keilan who were never given a style start with long, braided or tied hair).
+  `055zzzzo` (who wakes): the working copy of her hair is cleared between two of her days and when she is put away, or her second day would undo what happened in between.
+  In her days the island's own clock stands still, so somebody who died within 40 m of her never fell; `tick` in 055zzz7f now runs `dyingTick` while anybody is falling.
+  When she leaves the hair with a body, `atHand` reads the body's bones as it's drawn (a wrapper on `rig97Write`, one comparison a body otherwise) and puts her beside the hand. The first few frames only look.
+- **The handful of hair, 26 Dec:** `055zzz7u-hank.js` (HANK16). What she pulls over her shoulder, what lies in her lap and what she carries was a flat black strap; now it is a handful of real hair that hangs, is gripped, parts under the blade and falls when it gives.
+  055zzz7f says when (`cutting`, `lap`, `inHand`, `left`, `done`), HANK16 works the rope and draws it after the actors ('drawAmbient:after', order 520). It uses `STRAND16.frag`, so a change to the light of her hair changes both. New hand shape `hank` (BHANDS) and rows in `HANDMOTION16.table` for the poses `hairCut16`,
+  `hairEnd16`, `hairLap16`, `hairHold16`, `hairSee16`. The arms' numbers were fitted against her drawn bones: move a pose and the hand leaves the hair. **Never `return` early in a vertex shader:** the shared light (031, `l116Patch`) adds its line at the end of `main`, and what returns before it is lit wrongly. In a point's last number (how far spread) a negative value, in metres, is the slack between two hands: each lock hangs by its own share of it.
+- **"My hair" has its own lens, 26 Dec:** `see` in 055zzz7f, called first thing by the stage in 055zzzc. It turns her where there is clear air and light, measures where the words begin, and reads the top of her head from the bones as drawn (`HANK16.eye`), because her legs find the ground for themselves. 055zzzf's push-in is left out while it is open.
+- **Dark hair read grey, 26 Dec:** mended in 055zzz6za, in the light, for everybody with dark hair on their head: `nh` (night and deep shade), `su` and `hi` (full sun; `hi` keeps the band of light), `lf` (its own shade by day), and one line at `lq` for a lamp held near it. A white head is left out of all of it (`gh`, from the head's own grey: .15 to .5), and so are beards. Why: `docs/HAIR-AND-LOSS.md`.
+- **Save:** `hairlen16`, optional. While she is being played the working copy is `story.hair16`, so a checkpoint takes the cut back with it. Always change it through `edit`: a checkpoint already taken shares the old object. `leave()` puts it away; whoever ends a day of hers must call it.
+  A save from before this has no field: the day it is opened becomes the day her hair is 58 cm (`stamp`, once the day count is back).
+  What she cuts on the third morning is dated two days after the landing (`today()`), and `unborn()` hides it while Mateo is still before that day.
+- **Tests on the virtual controller:** `tests/hair-length.cjs`, by part: `PART=yes`, `no`, `who`, `grave`, `days`, `saves`, `twice`, `unfound`, `found`, `strand`, `sat`, `leaves`, `others`. `HAIR_SAVE=/some/file.json` keeps the landing so the next part starts on her first morning. Pictures: `qa/hair-length`.
+- **Fallen trunks, crates and lenses:** `cameraBlocked63` and `lisunaLensInTree` don't know a fallen trunk (FALLEN16), and `HH.birthday16.clearing` can put people inside one: by her door on seed 905357006 a heath lies across that spot, and the
+  cut was played inside it with the lens in the wood. In 055zzz7f `openBy` finds the ground beside it, `logGap`/`logAcross`/`crowded`/`infront` keep the lens off trunks, posts and crates, and `trod` keeps the ground bare (`IB82.swept`) wherever she sits, stands or works with somebody, or ferns grow up through them.
+  At the first strand Aulinai lies with her head behind the way she faces (`HEADAT`), and the cape or the leaves are shaped over her head and chest (`over16`).
+  The birthday, the morning and the menu scenes still use `clearing` as it is.
+- **Known:** the A that picks "Keep walking" is still down when the picture closes, and she used to hop with it, up on to her own roof after a few times. In her open days it's mended (`noJump` until A is let go, 055zzzc and 055zzzp); her other walks still read the button and not the press (`inp.jump`, 055zzzb).
+  No real phone or graphics card tried. Nothing reads `op` (what they think of her) yet. The dead aren't in the ground yet when the question comes the same evening, so the hair waits "for the burying" or goes with the body. Past 58 cm (a braid 84) longer hair looks the same.
+  Nobody asks on the evening Lisuna finds out unless they have heard of it too; from the next day anyone in the family may.
+  `tests/who-wakes.cjs` answers "Not yet." when somebody asks before she sleeps: in its quick week several of her people starve (it can also stop short: the same assertion, day 8 for day 9, fails now and then on the game from before this). When Lisuna herself is one of them, a game saved on her day opens on Mateo (`LISUNA_HOME.entity()` is null, so
+  `HH.whoWakes16.possible()` is false). That happens without this module too, and isn't mended.
+- **Not built:** Ralena cutting her braid when Lisuna is gone for days, and who else did or didn't; the close-up on "You cut it."; new hair files; hair to her feet. Briefs still need their dated page.
+
 ## Lisuna's body and her clothes, 26 Dec: body and outfits built; the closet is NEXT
 
 Asked by Jessie, 25 and 26 Dec 2026 (their words are in docs/LISUNA-BODY.md and docs/CLOTHING.md, "Lisuna's clothes: things of her own").
@@ -113,7 +144,7 @@ terrain, sea and sky, the mission shots (see "Still to do, in the order planned"
 - **Remake him:** order in `tools/people/README.md`, with the three commands at the top of `tools/people/mateo_body.py` in place of `person.py`; hair `tools/hair/people.py` (`mateo`, `mateo+beard:goatee`); clothes `tools/wear` (`mateo-day`). The clothes and hair must be made again whenever his body changes.
 - **Tests:** `tests/mateo-model.cjs lab|game`, `tests/beard-look.cjs`, `tests/wounds-models.cjs`.
 - **Run on this version and passed (25 Dec, software drawing on a busy machine):** `mateo-model` lab and game, `beard-look`, `wounds-models`, `alvaro-outfit`, `river-bath`, `gil`, `people-look`, `story`, `smooth-frame`, `lisuna-body`, `eagle-eye` (the first try stopped on a screenshot that took longer than 30 seconds; the second passed), `dragon-tree`.
-- **Two tests that sometimes fail, on the version before this one too:** `hair-set` ("slick-braid moves as she runs", measured .26, .43, .46 and .48 against a limit of .40: the lab turns her a hundred degrees between two pictures and the braid is thrown as far as
+- **Two tests that sometimes fail, on the version before this one too:** `hair-set` ("slick-braid moves as she runs", measured .26, .43, .46, .48 and .51 against a limit of .40; on 26 December, six times each in a row, .16 to .37 with the new hair light and .27 to .43 without it: the lab turns her a hundred degrees between two pictures and the braid is thrown as far as
   the frames allow) and `lisuna-body` ("left hand is the colour of its forearm", decided by nine picture points on a moving hand). Neither was loosened. **To do:** turn her over several frames, and take the colours from more points. In the same pictures her slick braid goes through the back of the dress after that sudden turn.
 - **His beard in play:** BEARD16, the next section (live since 26 Dec). His hair grows with the days too: HAIRGROW16, two sections down.
 - **Under the cap he wears the same waves** (`mateo-cap`): whoever changes his hair grows both files again, `tools/hair/people.py ... mateo` writes the two together.
@@ -231,7 +262,7 @@ terrain, sea and sky, the mission shots (see "Still to do, in the order planned"
   Her arm (`055zzz7d`, `cuffs()`, `w.wrist`, right arm): a real three-strand plait, five turns, with loose hairs; `ribbon` takes `thin` (thinner towards its end).
 - **Voice script:** `aulinai_ravine_cut_01`, "Si kesilka." (checked right), in `docs/scripts/lisuna/day-01/follow-aulinai/`. Not recorded. When it is: a row in the takes of `055zzzzy-supper-voices.js`, and the count of 59 in its tests goes up.
 - **Tests:** `tests/lisuna-days.cjs`, `tests/aulinai-ravine.cjs` (plays to the line on the pad), `tests/aulinai-lead.cjs` (the same after the whole supper; on a busy machine it can stop at the memory's timing check, before her part), `PART=strand` of `tests/lisuna-cinema-play.cjs`.
-- **Not built:** the close-up of Lisuna's hair on "You cut it." (Jessie, 25 Dec: "a cinematic close up shot of lisuna hair as she says, you cut it", "Or just write a note"; written as shot C04b and in `docs/HAIR-AND-LOSS.md`). Lisuna's hair length, the question whether she will cut it, the others cutting theirs. Being designed by the crew agent (branch `claude/quirky-shannon-679xsr`).
+- **Not built:** the close-up of Lisuna's hair on "You cut it." (Jessie, 25 Dec: "a cinematic close up shot of lisuna hair as she says, you cut it", "Or just write a note"; written as shot C04b and in `docs/HAIR-AND-LOSS.md`). Her hair length, the question and the others cutting theirs were built the same day: see the section above.
 
 ## Gil's model, hair and sewn clothes, 25 Dec: BUILT
 

@@ -38,6 +38,8 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},300000);
     const bed=(h0,h)=>G(`(()=>{${clear}tod=sleepTod65(((${h0}+18)%24)/24);openSleep65('bed',{wakes16:true});SLEEP65.hours=${h};return startSleep65()||'refused: '+(sleepSafety65()||SLEEP65.phase)})()`);
     const ff=async()=>{for(let i=0;i<300;i++)if(await G(`(()=>{const t=performance.now();while(SLEEP65.phase==='running'&&performance.now()-t<250){const e=SLEEP65.elapsed;sleepStep65(.1);if(SLEEP65.elapsed===e)break}return SLEEP65.phase!=='running'||SLEEP65.elapsed>=SLEEP65.total-1e-6})()`))return};
     const pick=async re=>{assert(await page.evaluate(s=>{const b=[...document.querySelectorAll('#lisunaNight nav button')].find(b=>new RegExp(s).test(b.textContent));b?.click();return !!b},re),'no choice '+re);await page.waitForTimeout(500)};
+    // D-pad down opens her card. On a slow machine the first press can fall before she's up.
+    const card=async()=>{const open=()=>page.evaluate(()=>!!document.querySelector('#lisunaNight nav button')?.offsetParent);for(let i=0;i<8&&!await open();i++){await pad.press(page,pad.DOWN);for(let k=0;k<12&&!await open();k++)await page.waitForTimeout(150)}};
     const title=async first=>{
       await page.goto(url,{timeout:120000});
       await page.waitForFunction(()=>window.__fix111&&!document.getElementById('boot110'),null,{timeout:180000});
@@ -65,13 +67,16 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},300000);
     const to=await G('[P.x,P.z]');assert(Math.hypot(to[0]-from[0],to[1]-from[1])>1.5,'she does not walk');
     mark('B: Lisuna wakes and walks');
     // 3
-    await pad.press(page,pad.DOWN);await page.waitForTimeout(600);await pick('evening');await page.waitForTimeout(900);
+    await card();await pick('evening');await page.waitForTimeout(900);
     assert.equal(await G('CAMP70.wakes16.live.leg'),'later16');
     await title(false);await until('running&&HH.whoWakes16.awake&&HH.islandNight.active',180000);await page.waitForTimeout(1500);
     mark('reopened: still her, day '+await G('dayCount'));
     // 4
     await G('sleepThreat65=()=>null');
-    await pad.press(page,pad.DOWN);await page.waitForTimeout(700);mark('evening card');await shot('03-her-evening');await pick('sleep');mark('to bed');
+    await card();mark('evening card');await shot('03-her-evening');await pick('sleep');
+    // Some of her people starve in this quick week. If she knows of one, somebody asks about her hair before she sleeps (055zzz7f).
+    if(await page.evaluate(()=>/The blade/.test(document.querySelector('#lisunaNight article')?.innerText||''))){await pick('Not yet');await pick('…');await card();await pick('sleep');mark('asked about her hair first')}
+    mark('to bed');
     await until('HH.whoWakes16.asking');await page.waitForTimeout(500);await pad.press(page,pad.X);await page.waitForTimeout(300);mark('her night, X');
     await ff();mark('night run');await until(`SLEEP65.phase===''&&!HH.whoWakes16.awake`);
     const end=await G('({last:SLEEP65.last&&SLEEP65.last.reason,slept:SLEEP65.last&&SLEEP65.last.hours,day:dayCount,h:gameHour(),live:CAMP70.wakes16.live,paused,inMenu,err:HH.whoWakes16.stats().err})');
@@ -79,6 +84,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},300000);
     assert.equal(end.day,9);assert(end.h>6&&end.h<7.2,'woke at '+end.h);assert.equal(end.live,null);assert.equal(end.paused,false);assert.equal(end.err,'');
     assert.deepEqual(errors,[]);
     console.log('PASS who wakes',JSON.stringify(end));
-  }catch(e){failed=true;console.error(e);if(errors.length)console.error('PAGE',errors.slice(0,4))}
+  }catch(e){failed=true;console.error(e);if(errors.length)console.error('PAGE',errors.slice(0,4));
+    try{console.error('STATE',await page.evaluate(()=>__fix111.ev(`JSON.stringify({day:dayCount,running,awake:HH.whoWakes16.awake,her:!!LISUNA_HOME.entity(),live:CAMP70.wakes16?.live?.leg||null,screen:document.querySelector('#screen')?.innerText.slice(0,200),dead:villagers().filter(e=>e.dead).map(e=>e.v.name)})`)))}catch(_){}}
   finally{clearTimeout(kill);await browser.close();server.close();process.exit(failed?1:0)}
 })();

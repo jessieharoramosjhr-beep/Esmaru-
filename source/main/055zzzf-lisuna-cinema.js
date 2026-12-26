@@ -151,7 +151,7 @@ HH.lisunaCinema=(()=>{
         return HB;
       }
     }
-    if(!sc.decide)return c;
+    if(!sc.decide||HH.hairLen16?.looking?.())return c;   // "My hair" has a lens and a slow move of its own (055zzz7f)
     const d=pushNow(),cp=Math.cos(c.pitch);
     OUT.x=c.x-Math.sin(c.yaw)*cp*d;OUT.y=c.y+Math.sin(c.pitch)*d;OUT.z=c.z-Math.cos(c.yaw)*cp*d;
     OUT.yaw=c.yaw;OUT.pitch=c.pitch;OUT.fov=c.fov;
