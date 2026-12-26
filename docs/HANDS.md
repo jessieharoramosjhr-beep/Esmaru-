@@ -55,7 +55,15 @@ playing as Mateo or male heir".
   the forearm at the wrist, so ropes, bracelets and held things moved up with it.
 - Lisuna's joint moved up 4 cm. Mateo's moved to the narrowest part of his mesh.
 
+## The sleeve on the arm in first person (26 Dec 2026)
+- **What was wrong.** The arm before your eyes came out of a plain tube of cloth rolled to the middle of the forearm, which a phone's screen cuts off. In his doublet Mateo looked bare-armed all through play, though its sleeve goes to the wrist with the shirt's linen under it (`docs/concepts/mateo/outfit-sheet.png`).
+- **Now** the arm wears the set he has on, the same sewn cloth as from outside: folds, weave, buttons, damp, dirt and blood (OWNSLEEVE16, `055zzz7t-own-sleeve.js`). The set's joints are put on the forearm that 055t has just drawn; the elbow follows the forearm, the shoulder sits below and beside the eye. No new pictures or meshes; one more draw for each arm.
+- Clothes without a sewn set (the peasant's tunic) keep the rolled sleeve. In the river and in his wrap the arm is bare.
+- **The elbow after a fist fight.** A fist works out an elbow from the shoulder. It was kept when he took the axe up again, so the forearm pointed at the eye and filled the corner of the screen from then on. It is cleared now.
+- **The linen at his wrists.** One pleat stood two centimetres off like a thorn, seen from outside too. `cuffs()` in `tools/wear/pack.py` lays such pleats down (a set asks for it with `CUFF`).
+
 ## Tests
+- `tests/own-sleeve.cjs`: his sleeve in first person, played as Mateo on the pad. Pictures: `qa/own-sleeve/`.
 - `tests/hands.cjs` (about a minute): the character lab. `PART=pad`: first person on the virtual Xbox controller. Pictures: `qa/hands/`.
 - It checks that skin shows in every picture: a shader fault once left Mateo undrawn while every number still looked right.
 

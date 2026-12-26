@@ -44,7 +44,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},900000);
     assert.ok(await pad.choose(page,'The Story','#screen'));
     await page.waitForSelector('#secondKnock');await pad.press(page,pad.A,95);await page.waitForSelector('#screen [data-own16]');
     // Before her act: the settlers' things are in the world's own lists.
-    const kit=`(()=>{const c=spawn.cx,z=spawn.cz,at=(id,x,zz)=>props.find(p=>p.tid===id&&Math.hypot(p.x-x,p.z-zz)<3),b=[at('barrel',c+2,z+1),at('torch',c-1,z+2),at('bonfire',c+3,z+6),at('graveyard',c+8,z+8),...props.filter(p=>p.tid==='vale_record'||p.tid==='vale_clue')].filter(Boolean);
+    const kit=`(()=>{const c=spawn.cx,z=spawn.cz,at=(id,x,zz)=>props.find(p=>p.tid===id&&Math.hypot(p.x-x,p.z-zz)<3),b=[at('barrel',c+2,z+1),at('torch',c-1,z+2),at('bonfire',c+3,z+6),props.find(p=>p.tid==='graveyard'),...props.filter(p=>p.tid==='vale_record'||p.tid==='vale_clue')].filter(Boolean);
       return {n:b.length,drawn:b.filter(p=>p.t.parts.length).length,lit:b.filter(p=>p.lightKey&&lights.has(p.lightKey)).length,solid:b.filter(p=>p.t.hc&&psolid[IDX(p.x,p.y,p.z)]).length,crate:get(c-2,spawn.gy+1,z-2)===BID.crate,flag:!!props.find(p=>p.tid==='hall')?.t.parts.some(q=>q[4]>2),stones:(syncCemetery63(),CEM63.markers.length)}})()`;
     const story={told:false,bread:false,knocked:true,noise:1,warning:'silent',lamp:'dark',trust:false,cord:'wrist',post:'guard',listen:'heard',sawCloth:true,foldKnock:true,fold:'kept',prep16:{leg:'spring',tod:.3,focus:100}};
     await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg:'spring',story})})`);

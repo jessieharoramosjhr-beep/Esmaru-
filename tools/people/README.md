@@ -19,6 +19,8 @@ They need numpy, scipy, Pillow and Blender's `bpy`.
     python tools/people/pack.py     lisuna.npz work/template.npz work/ dumps/ hair/ <slug>       # writes game/characters/people/<slug>.*
     cp hair/<slug>.json hair/<slug>.bin game/characters/hair/
 
+For Mateo the three commands at the top of `mateo_body.py` stand in place of the `person.py` line: he stands on bones of his own.
+
 `lisuna.npz` comes from `tools/leads/lisuna_body.py`. `pack.py` needs `MESHOPT` set to an installed `meshoptimizer` (npm).
 
 Change the hair and `pack.py` has to run again (the hair's shade is stored with the skin). Change the face and all of it does.
@@ -28,10 +30,27 @@ Change the hair and `pack.py` has to run again (the hair's shade is stored with 
 | `cast/<name>.py` | **one file for each person**, with Jessie's words for them at the top: `FACE` (shape), `SKIN` and `marks` (tone, sun, age, freckles, brows, stubble, scars), `LOOK` (eyes, lashes), `HAIR` (a style from `tools/hair/styles`, the hairline, the colours) |
 | `faces.py` | shapes the head: a mix of the base's grown heads and their own features |
 | `skin.py` | paints the head: the painters for lines, spots, stubble and scars |
+| `mateo_body.py` | Mateo's own body: the shared one set on his bones, then the muscles and bones of `cast/mateo.py` `shape()`, his neck run into the new jaw, and the open sky each point sees worked out anew (`light`) because the face under it changed |
+| `sculpt.py` | the last hand on a finished head: `bones()` (cheekbone, hollow, jaw edge, chin, brow bone: where it runs, how much in mm, how wide), `lips()` (where they meet, to .1 mm), `lids()` (the opening of the eye from two drawn lines), `under_eyes()`, `blink()`, `ease()` |
+| `nose.py` | a nose built from what stands under the skin of one ([NOSE-ANATOMY.md](../../docs/research/NOSE-ANATOMY.md)): bone, cartilage, tip, wings, column, nostrils. `PROUD` is Mateo's; `STRAIGHT`, the one before it, Jessie turned down (it looked operated). Another nose is another list of numbers |
 | `body.py` | sun and dust, elbows, knees, feet, and the undyed goatskin everyone has on under their clothes, so nobody is ever undressed |
 | `pack.py` | eyes, lids and gaze; draws skin in under the game's clothes; two levels of detail; writes the files |
 | `lod.mjs` | the lighter list of triangles for a few metres off (meshoptimizer) |
 | `dump.cjs` | opens the game's character lab and writes out each person as the game builds them |
+
+Switches in `LOOK` and `SKIN` that only some have, so nobody else changes: `LOOK['sharp']` also writes the head's two pictures at 2048
+(`<slug>-skin-2k.jpg`, `-bend-2k.jpg`; phones keep 1024) and shades the eyeballs in smaller steps; `LOOK['lash']` = length of the upper lashes, of the
+lower ones, width, as shares of Lisuna's (a man's are shorter: long ones read as makeup); `SKIN['brow']['tail']` = how much thinner and lower the outer end
+of the brow is; `stubble(zone=, shade=)` takes a beard zone and a shade of one's own.
+
+**Order matters:** `body.py` matches the neck to the head's `skin.png` on disk. Run `skin.py` first and wait for it, or the body is matched to the last face
+and a torn line shows round the throat.
+
+**Known, not cured:** `K.stubble()` and `K.undercoat()` work out the short hairs (`M.ink`) but the painter draws only the shade between them. Mateo's file draws
+them itself (`hairs_of_beard`); everybody else with a beard on the skin still has the shade only.
+
+**Width.** The open world draws everybody 7 % narrower than they are made (`_hsc` in 006 and 009, from v25). Mateo's module undoes it for him. Everybody else was
+made and judged with it, so for them it stays until each is looked at again.
 
 To put someone in the game: their file in `cast/` with a hairstyle from the set, then their slug in `OWN`
 of `055zzz6zb-people-hair.js` and `055zzz7b-people.js` (and in `CAST` there if they are in Lisuna's first days).

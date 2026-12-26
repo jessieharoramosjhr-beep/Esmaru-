@@ -33,16 +33,18 @@ const SKIN16_HOME = `
 varying vec3 vHN;uniform sampler2D uL116Hn;uniform float uL116HW,uSkDry;
 float skN(SFQ vec2 p){SFQ vec2 i=floor(p);vec2 f=fract(p);f=f*f*(3.-2.*f);vec4 q=fract(sin(vec4(dot(i,vec2(12.9,78.2)),dot(i+vec2(1.,0.),vec2(12.9,78.2)),dot(i+vec2(0.,1.),vec2(12.9,78.2)),dot(i+1.,vec2(12.9,78.2))))*437.58);return mix(mix(q.x,q.y,f.x),mix(q.z,q.w,f.x),f.y);}
 vec3 skHome(SFQ vec3 w,vec3 N,vec3 C){float mx=max(C.r,max(C.g,C.b)),mn=min(C.r,min(C.g,C.b));
- float grn=smoothstep(.004,.035,C.g-max(C.r,C.b)),wood=smoothstep(.42,.6,(mx-mn)/max(mx,.01))*(1.-grn);
+ float grn=max(smoothstep(.004,.035,C.g-max(C.r,C.b)),smoothstep(.03,.11,(C.g-max(C.r,C.b))/max(mx,.02))),/* a dark turf is turf too */wood=smoothstep(.42,.6,(mx-mn)/max(mx,.01))*(1.-grn);
  float lime=smoothstep(.44,.6,dot(C,vec3(.3,.59,.11)))*(1.-grn);
- vec3 n=N;/* a stone laid by 055zzzzz7 carries a number of its own: its cracks don't run on into the next one */float own=vE>.01&&vE<.5?vE:0.;SFQ vec3 wo=w+vec3(own*71.,own*37.,own*53.);if(grn<.98){n=skStone(wo,N,C,own>0.?.72:.6,.95*(1.-wood)*(1.-lime),0.);gSk=mix(gSk,C*(.72+.6*gSkO*gSkO),wood);gSkO=mix(gSkO,1.,wood);
+ ${L116.der ? '/* the turf bank\'s upright edge was built with the normal of its flat top, and was lit like a ceiling: black. The face itself knows better (25 Dec) */ if(grn>.5){vec3 g5=cross(dFdx(w),dFdy(w));float l5=length(g5);if(l5>1e-9){g5/=l5;if(dot(g5,uL116Cam-w)<0.)g5=-g5;if(dot(g5,N)<.55)N=g5;}}' : ''}vec3 n=N;/* a stone laid by 055zzzzz7 carries a number of its own: its cracks don't run on into the next one */float own=vE>.01&&vE<.5?vE:0.;SFQ vec3 wo=w+vec3(own*71.,own*37.,own*53.);if(grn<.98){n=skStone(wo,N,C,own>0.?.72:.6,.95*(1.-wood)*(1.-lime),0.);gSk=mix(gSk,C*(.72+.6*gSkO*gSkO),wood);gSkO=mix(gSkO,1.,wood);
   /* the settlers' limed walls: trowelled plaster, not rock */
   if(lime>.01){vec4 s=sfS(vec2(w.x+w.z,w.y)*.3);gSk=mix(gSk,C*(.78+.45*s.b),lime);gSkO=mix(gSkO,1.,lime);}}
  if(grn>.02){vec3 a=sfW(N);vec4 t=sfT(w.xz*.56)*a.y+sfT(w.zy*.56+.3)*a.x+sfT(w.xy*.56+.6)*a.z;float pv=skN(w.xz*.7+w.y)*.6+skN(w.xz*1.9-w.y)*.4,dry=clamp(.3+uSkDry*.5+(pv-.5)*.9,.1,.92);
   float dd=mix(dry,smoothstep(dry+.22,dry-.22,t.a),.65);vec3 c=mix(mix(vec3(.094,.112,.046),vec3(.146,.156,.068),pv),mix(vec3(.232,.208,.13),vec3(.19,.171,.106),skN(w.xz*2.7)),dd)*(.64+1.0*t.b)*1.05;
-  vec2 q=t.rg*2.-1.;gSk=mix(gSk,c,grn);gSkO=mix(gSkO,.5+.5*smoothstep(.1,.5,t.b),grn);n=normalize(mix(n,N+(vec3(q.x,0.,q.y)*a.y+vec3(0.,q.y,q.x)*a.x+vec3(q.x,q.y,0.)*a.z)*.5,grn));}
+  vec2 q=t.rg*2.-1.;gSk=mix(gSk,c,grn);gSkO=mix(gSkO,.5+.5*smoothstep(.1,.5,t.b),grn);n=normalize(mix(n,N+(vec3(q.x,0.,q.y)*a.y+vec3(0.,q.y,q.x)*a.x+vec3(q.x,q.y,0.)*a.z)*.5,grn));
+   /* where the bank was cut upright you see the earth it is made of, not a lawn standing on edge (25 Dec) */
+   float cut=grn*smoothstep(.62,.22,abs(N.y)+.3*(t.b-.5));vec3 so=mix(vec3(.205,.15,.098),vec3(.30,.235,.165),pv)*(.6+.8*t.b);gSk=mix(gSk,so,cut*.82);}
  /* the wall stands in the ground: less sky reaches its foot */
- float up=w.y-texture2D(uL116Hn,(w.xz+.5)*uL116HW).b*${SY.toFixed(1)};gSkO*=mix(.42,1.,smoothstep(-.2,1.5,up));return n;}
+ float up=w.y-texture2D(uL116Hn,(w.xz+.5)*uL116HW).b*${SY.toFixed(1)};gSkO*=mix(.7,1.,smoothstep(-.2,1.1,up)); /* was .42: the open sky (055zzzzzy) and the shadow map already count the slope and the wall itself */return n;}
 `;
 function skin16(r, vs, fs) {
   let name = '', v = r.vs, f = r.fs;

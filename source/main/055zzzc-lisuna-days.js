@@ -701,7 +701,7 @@ HH.lisunaDays=(()=>{
         chapter:later?'LISUNA · YOUR TIME':hunt?'THE THIRD DAY · YOUR TIME':night?'THE SECOND NIGHT':'THE SECOND DAY · YOUR TIME',
         goal:later?'The day is mine':kept?'Meet Asha at the spring':hunt?'Follow the Castilian':night?'Go home to Mother':'Meet Dara at the fold',
         hint:wood?.hint||'The day is yours. Walk where you like.',tod:prep?.tod??(kept?.46:.52),reach:2.4,noPin:open&&!open.ready(),
-        hold:()=>!!open||wood?.busy(),cast(h){if(walls()&&!kept&&!night&&!hunt&&!later&&dist(P,L.fold)<26)inside(null,'tied');wood?.draw(h);if(!wood?.busy()){open?.watch?.draw();open?.village?.draw();open?.valley?.draw();if(!open?.whistle?.busy())open?.party?.draw();open?.whistle?.draw();open?.pool?.draw();open?.goats?.draw();open?.quarry?.draw();open?.after?.draw()}},
+        hold:()=>!!open||wood?.busy(),cast(h){if(walls()&&!kept&&!night&&!hunt&&!later&&dist(P,L.fold)<26)inside(null,'tied');wood?.draw(h);if(!wood?.busy()){open?.watch?.draw();open?.village?.draw();open?.valley?.draw();if(!open?.whistle?.busy())open?.party?.draw();open?.whistle?.draw();open?.pool?.draw();open?.goats?.draw();open?.quarry?.draw();open?.after?.draw();open?.closet?.draw()}},
         tick(dt,P,leg,route,i,b,held){
           if(open){
             const result=open.tick(dt,leg,b,held,wood?.busy());
@@ -719,7 +719,7 @@ HH.lisunaDays=(()=>{
           if(Math.hypot(P.x-site.x-.5,P.z-site.z-.5)<4.2&&lawLOS(P.x,P.y+1.4,P.z,site.x+.5,site.y+.3,site.z+.5))return 'strand';
         }
       },r=>{
-        open?.watch?.stop();open?.after?.stop();
+        open?.watch?.stop();open?.after?.stop();open?.closet?.stop();
         wood?.close(!r||r==='begin');
         if(r==='caughtWater'||r==='bundle')return open.party.resolve(r,stage,view,()=>{open.save();free(id,true)});
         if(r==='bark16'||r==='door16'){
@@ -742,6 +742,8 @@ HH.lisunaDays=(()=>{
         if(r==='whistleFail')return HH.whistle16.resolve(ctx,stage,view,()=>{open.save();free(id,true)});
         if(r==='oren')return HH.roundUp16.talk(ctx,open.goats,stage,view,()=>{open.save();free(id,true)});
         if(r==='herded')return HH.roundUp16.finish(ctx,open.goats,stage,view,()=>{open.save();free(id,true)});
+        if(r==='closet:asha')return HH.closet16.braids(ctx,stage,view,()=>{open.save();free(id,true)});
+        if(r==='closet'||r==='closet:lesson'||r==='closet:knows')return HH.closet16.play(ctx,stage,view,r==='closet:knows'?'knows':r==='closet:lesson',()=>{open.save();free(id,true)});   // 055zzzzzzg
         if(r==='mill')return HH.mothersStone16.play(ctx,HH.birthday16.clearing(L.start),stage,view,()=>{open.save();free(id,true)});
         if(r==='seen'){
           const again=skip=>{
@@ -817,7 +819,7 @@ HH.lisunaDays=(()=>{
         view(h,'strand',at3(T,(x+P.x)/2,(y+P.y)/2+.66,(z+P.z)/2),
           Math.max(3.2,Math.hypot(x-P.x,z-P.z)*.62+2.1),1.42,a+Math.PI/2,.86,2);
       },id==='spring'?.46:.52);
-      const cape=['Cover her face with your cape.',()=>{story.strand='cape';strandAfter(id)}],
+      const worn=!!(typeof CLOTHES16!=='undefined'&&CLOTHES16.st?.cape),cape=[worn?'Cover her face with your cape.':'Cover her face with palm leaves.',()=>{story.strand='cape';story.strandWith=worn?'cape':'leaves';if(worn)HH.closet16?.lose?.();strandAfter(id)}],   // Father’s cape, if she has it on (055zzzzzzg); if not, what grows there
         sit=['Sit with her until the tide turns.',()=>{story.strand='sat';strandAfter(id)}];
       // The signal the player learned on the first night ("Tap twice on the bark") is offered once more, and nothing
       // answers it: the control that meant the friendship gets no reply (docs/CINEMATIC-EMOTION.md §3.8).
@@ -825,12 +827,17 @@ HH.lisunaDays=(()=>{
         story.strandKnock=true;knock({x:bx,y:by,z:bz});
         scene('The first strand','Lisuna','Two taps on the stone, the way we always did. I wait for the answer.\n\nA wave smooths the boot prints away. Nothing answers. Nothing is going to.','grief',[cape,sit]);
       }];
-      scene('The first strand','Lisuna','Boot prints. More than I can count, all round her, and the drag of the boat.\n\nTwo knots of my cord are still on her wrist. One has almost worked loose. She came down to the sand because I was on it.','grief',[
-        ...(story.knocked||story.foldKnock?[tap]:[]),cape,sit
-      ]);
+      scene('The first strand','Lisuna','Boot prints. More than I can count, all round her, and the drag of the boat.\n\nTwo knots of my cord are still on her wrist. One has almost worked loose. She came down to the sand because I was on it.','grief',[['Turn her other hand over.',braid]]);
+      // Her own braid, from her feet to her back. Jessie, 25 Dec 2026: "yes to her wearing the braid"; "She cut her hair in the woods and alunai found it".
+      function braid(){
+        story.strandBraid=true;
+        scene('The first strand','Lisuna',(story.lost?'There’s something wound round her arm, five times over.':'In the ravine I took it for rope.')+' It’s hair.\n\nIt’s mine. I cut it in the woods, and left it where it fell. She found it. She’s tied the end off with a good knot.','grief',[
+          ...(story.knocked||story.foldKnock?[tap]:[]),cape,sit
+        ]);
+      }
     }
     function strandAfter(id){
-      scene('The first strand','Lisuna',story.strand==='cape'?'I can’t carry her. I can’t even say who did this, not in any language Mother taught me.\n\nThe cape is the one she always said made me look like a goat.':'The water comes up to her heels and goes back. I stay until it stops coming.\n\nI tell her about the boat. I tell her I didn’t follow it.','grief',[
+      scene('The first strand','Lisuna',story.strand==='cape'?'I can’t carry her. I can’t even say who did this, not in any language Mother taught me.\n\n'+(story.strandWith==='leaves'?'Palm leaves, the widest I could pull down. I put a stone on each corner, and the wind still wants them.':'The cape is the one she always said made me look like a goat.'):'The water comes up to her heels and goes back. I stay until it stops coming.\n\nI tell her about the boat. I tell her I didn’t follow it.','grief',[
         ['Get up.',()=>free(id,false)]
       ]);
     }
@@ -1220,7 +1227,7 @@ HH.lisunaDays=(()=>{
         story.asha==='asha'?'“Lina has Asha’s arm in the sameli smoke. Asha won’t say who did it. Lina says she looks at you when she doesn’t say it.”':
         '“Hold out your arm.”\n\nI don’t.\n\n“Don’t lie to the keeper of names, Lisuna. I can smell the cloth.”';
       const feet=story.track?(story.strand?'\n\nI tell her how we used to walk in one set of footprints. “I know,” she says. “You came home with four dirty feet.”':'\n\n“I used to know you’d both been out,” she says. “One set of prints. Four dirty feet.”'):'';
-      const lost=story.strand?'\n\nI tell her about the two knots on Aulinai’s wrist. She closes her eyes. “Then she isn’t missing. I will move her name.”':'\n\nShe doesn’t ask about Aulinai. She sets the bread out anyway. Two pieces.';
+      const lost=story.strand?'\n\nI tell her about the two knots on Aulinai’s wrist'+(story.strandBraid?', and what was on the other one':'')+'. She closes her eyes. “Then she isn’t missing. I will move her name.”':'\n\nShe doesn’t ask about Aulinai. She sets the bread out anyway. Two pieces.';
       const told=story.asha==='safe'?HH.lisunaTalk?.coda('ending',story)||'':'';
       // Lisuna keeps the women's names to herself. No information travels
       // to Ralena or Álvaro from a route the player did not witness.
@@ -1357,7 +1364,7 @@ HH.lisunaDays=(()=>{
   const check=HH.firstStrand.check;
   HH.firstStrand.check=function(shore){
     const before=!!shore?.aulinai?.found,r=check.apply(this,arguments);
-    if(!before&&shore?.aulinai?.found&&shore.lisuna?.strand==='cape')toast('firstStrand2','Someone has laid a goatskin cape over her face. It has been weighted at the corners with stones.',7000);
+    if(!before&&shore?.aulinai?.found&&shore.lisuna?.strand==='cape')toast('firstStrand2',shore.lisuna.strandWith==='leaves'?'Someone has laid palm leaves over her face, with a stone on every corner.':'Someone has laid a goatskin cape over her face. It has been weighted at the corners with stones.',7000);
     return r;
   };
   HH.on('extLoad:after',()=>{cacheDay=-1},{id:'lisuna-days/load',owner:'claudeA',order:180298});

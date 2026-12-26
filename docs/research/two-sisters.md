@@ -31,7 +31,29 @@ How to write and play her **[G]**:
 - Her careful listening also comes from fourteen years of captivity. Captivity did not cause her autism.
 - She is not a puzzle, a genius or a truth machine, and being autistic is not the sad part of her story.
 
-**Gap:** no sources on autism have been looked up for this yet.
+**Sources (25 Dec 2026, search summaries only; the papers were not opened):**
+- **[S]** A shutdown can look like calm from outside and is often misread as that; quiet should not be taken for consent ([Autistic shutdown in adults](https://www.heyasd.com/blogs/autism/autistic-shutdown), [Meltdown vs shutdown](https://cognitiontype.com/research/meltdown-vs-shutdown-overloaded-nervous-system); practice and advocacy pages, not studies).
+- **[S]** Autistic adults describe abuse by people around them, and bad experiences with officials who did not understand them when they asked for help: Pearson, Rose and Rees, *Autism* 27(2), 2023, ["I felt like I deserved it because I was autistic"](https://durham-repository.worktribe.com/output/2436652/i-felt-like-i-deserved-it-because-i-was-autistic-understanding-the-impact-of-interpersonal-victimisation-in-the-lives-of-autistic-people).
+- **[G]** So what is used against Hesa is what other people do with her: Gil calls her going still "calm" and takes it for a yes, and the crew see the coat, know what it means, and do not tell her.
+- **Gap:** nothing was found by autistic writers on writing autistic characters; look for it before this is built. Jessie reviews how she is written.
+
+### Why Gil chose her (Jessie, 25 Dec 2026)
+"Switch their models, in the story Hesa is autistic and is taken advantage of and chosen for marriage because of how she looks."
+
+- **The faces change places.** Hesa has the long oval face, lighter brown skin, very full mouth and loose waves with a braid at each side. Tavi has the broad round face, deep brown skin and the low bun with two bone pins. Clothes stay with each of them: Hesa blue with an apron, Tavi red with the paper in the left hem. (Being built.)
+- **[G] It is Gil's eye, never the game's.** No camera, light, music or line agrees with him. Neither sister is "the pretty one" or "the plain one", and both are made with the same care. That the lighter one is the one he picks may be part of his ugliness; it is not our opinion.
+- He says it himself on the ship ([What Did He Say](../scripts/mateo/voyage/what-did-he-say/README.md)), Inés says it while she combs Hesa's hair, and Hesa gives her own account to the friar: "In Seville he looked at my face. He didn't ask my name. Then he paid." ([What She Said](../scripts/mateo/ash-vale/what-she-said/README.md)). Scripts only.
+
+### The marriage and the law
+All search summaries of 25 Dec 2026; the pages themselves could not be opened from here.
+
+- **[S]** Church law made free consent the one thing a marriage needed. One made by force or fear could be undone; the test was whether the fear would move a "constant man", and the lawyers themselves saw how badly that fitted people who depended on whoever was frightening them ([Lund University](https://lup.lub.lu.se/record/1274599), [a primer](https://pages.uoregon.edu/dluebke/Witches442/442MarriageLaw.html)).
+- **[S]** Castile's code agrees: *Siete Partidas*, Partida IV, title II, law XV. Force is being made to consent against one's will, by being bound or taken. Such a marriage can be dissolved, unless the person who suffered it agrees to it afterwards ([modern Spanish text, UNAM](https://archivos.juridicas.unam.mx/www/bjv/libros/8/3589/2.pdf)).
+- **[S]** A promise to marry could carry a condition, and did not bind if the condition was not met (same text; seen for betrothals, not checked for the wedding itself).
+- **[S]** Before the Council of Trent, words in the present tense made the marriage; a priest and banns were wanted but not what made it valid ([review](https://repositorio.uca.edu.ar/bitstream/123456789/16723/1/matrimonio-clandestino.pdf)).
+- **[S]** The first synod of the Canary diocese (Bishop Diego de Muros, 1497) included measures to protect the Canarians' freedom to choose whom they married ([*Almogaren* 13, 1994](https://dialnet.unirioja.es/descarga/articulo/7864258.pdf)). Sources give July or 23 October 1497.
+- **[G]** So Gil needs Hesa's yes in front of a friar, and she knows it because she asked. It is the only thing she has to bargain with. "I want my sister to be at home" is not a yes, and everybody at that table can hear that it is not.
+- **Gap:** no record found of how marriages between freed Canary women and settlers were actually arranged. The thesis of Gabriel Betancor on the Canarians of Gran Canaria, 1496–1525, has a chapter on women after the conquest; read it first.
 
 **The rule (Jessie, 22 Dec).** Hesa, the older sister: enslaved, she dies; freed, she is forced to marry **Gil**. Tavi, the younger: freed, she gets home; enslaved, she gets home only if Lisuna carries her, and otherwise Gil and another man kill both sisters (Jessie, later on 22 Dec). Mateo never marries either of them; the Dark Path bargain was removed from the game the same day.
 

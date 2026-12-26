@@ -1,0 +1,20 @@
+{"label": "E S M A R U   /   25 DECEMBER 2026   •   GIL",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {"title": "Gil, the ship's carpenter", "sections": [
+   ["What Jessie asked", "25 December 2026: \"Can you finish just his model that way that part of the mission doesn't look weird?\", \"Work on his model and work on his clothing\", and \"Make Gil skinny from not eating but still stocky with a beer belly from over drinking\"."],
+   ["The man", "Thirty-six and older than that to look at. A broad frame that has gone thin: wide shoulders and big axe hands, but thin arms and legs, sunken temples, hollow cheeks. A hard round belly stands over his belt. A broken nose, bags under the eyes, a wine flush with fine broken veins. Cropped dark hair, a short beard going grey at the chin.", "qa/gil/8-the-belly-and-the-belt.jpg"],
+   ["The clothes", "Cut for the man he used to be, so sleeves and hose hang loose and only the belly fills the front. Coarse linen shirt, brown fustian doublet laced at the throat, madder-red wool sayo to above the knee (the red stays), a belt that has slipped under the belly with a purse and a knife, dark hose, brown cowhide boots, a low brown wool cap. Patched, rubbed at the hems, dirty from the ground up."],
+   ["The cap, not the hat", "His wide flat-topped black hat is gone: it looked like a hat of the 1800s and hid his face. Wool caps were everyday wear at the end of the 1400s."],
+   ["In the caught shot", "He stands at the edge of the picture, out of focus, with his hand on Lisuna's shoulder. She is the picture; he is the weight on her.", "qa/gil/11-hand-on-her-at-nighta.jpg"]]},
+  "Esmaru-v1.10-Game-Bible.docx": {"title": "Gil has his own face and body", "sections": [
+   ["Who he is to look at", "A big-framed carpenter gone thin from not eating, with a hard belly from drink. Jessie's word was beer belly; on a Castilian ship of the 1400s the drink was wine, and the look is the same. His card in the game says so now."],
+   ["Nothing else about him changed", "His lines, his price for Mateo's secret and his part on the Dark Path stand as they were."],
+   ["Waiting for Jessie", "A proposal, not in the game: he swaps his food for other men's wine, and somebody aboard says so."]]},
+  "Esmaru-v1.10-Development-Notes.pdf": {"title": "Gil: model, hair, sewn clothes", "sections": [
+   ["What is new", "Gil is the first Castilian with a model of his own (PEOPLE16, tools/people/cast/gil.py), strand hair and beard (tools/hair/styles/forward-crop.py) and sewn clothes (WEAR16, 055zzz7k-wear.js, tools/wear/sets/gil-day.py). WEAR16 is new in the game with him."],
+   ["What it costs", "His clothes are 25,500 triangles near and a short list past five metres. Phones draw them within 10 metres. His new body never shows without them: while the files load, further off, and with S.wear16 === false, his old body and old coat are drawn (the list ONLY in WEAR16)."],
+   ["The test", "node tests/gil.cjs, on the virtual controller: his files, the crawl, the catch, eight pictures of him and the caught shots. Pictures in qa/gil."],
+   ["Not tried", "No real phone or graphics card."]]}
+ }}

@@ -34,13 +34,13 @@ unless the last has a long vowel or a diphthong).
   two takes to the same LUFS makes them sound equally loud. The gain needed is the target minus the measured value, in dB.
   EBU R128: <https://tech.ebu.ch/publications/r128>; ITU-R BS.1770: <https://www.itu.int/rec/R-REC-BS.1770>.
 - **[G]** Closing all of the gap would make Asha's half-whispered "Leave that one." (-30.6 LUFS) as loud as Ivo calling
-  across the table. Closing 60%, with a 6 dB cap, keeps the order of loud and quiet as Jessie recorded it.
+  across the mat. Closing 60%, with a 6 dB cap, keeps the order of loud and quiet as Jessie recorded it.
 - **[S]** The mouth starts to move 100-300 ms before the voice is heard, and the mouth's opening follows the voice's
   loudness at 2-7 Hz (Chandrasekaran et al. 2009, PLoS Comput Biol 5:e1000436), already used by 055zzzl.
 - **[G]** A stereo pan from the speaker's bearing is the plain cue for where a voice is at a small table; no head-related
   filtering (HRTF), which would cost more on phones.
 
 ## Gaps
-- No measure of how loud each line should be at the table: the levels are as Jessie made them, evened part way.
+- No measure of how loud each line should be at the supper: the levels are as Jessie made them, evened part way.
 - Lisuna 17/18 play as she gets up to go; the chase starts at the same moment rather than after the line.
 - Ralena 09/10 after the table drive no mouth (the after-table pages do not stage her face up close).

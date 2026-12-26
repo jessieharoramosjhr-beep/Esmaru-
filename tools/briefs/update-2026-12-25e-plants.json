@@ -1,0 +1,159 @@
+{
+ "label": "E S M A R U   /   25 DECEMBER 2026   •   PLANT BRIEF",
+ "footer": "Current direction   /   The field atlas follows",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Plant-Brief.pdf": {
+   "title": "The plant brief",
+   "sections": [
+    [
+     "What Jessie asked",
+     "\"There should also be a plant brief.\" \"I want hyper/photo realism.\" \"Make sure the plants have the most realistic lighting, the best you can get, I'm talking lighting, shadow, physics, etc.\" \"Make sure the cacti actually looks like it would hurt.\" All 25 December 2026. Start here before touching any plant. The field atlas follows these pages: one page for each wild plant, then the crops."
+    ],
+    [
+     "The test every plant has to pass",
+     "A still should be taken for a photograph. Look at it from ten paces, from one pace and close enough to touch, beside a photograph of the real plant in the same light. Do it by day, against the sun, in shade, at night and by a fire. Whatever gives it away is the next thing to fix."
+    ],
+    [
+     "Light",
+     "A leaf lets sun through and glows yellow-green when you look toward the light. What stands in the shade of leaves gets a little green light from them. The inside of a crown is darker than its outside. A plant is lit by the same sun, sky, haze and fire as the ground it stands on; if it looks lit by anything else, that is a fault."
+    ],
+    [
+     "Shadow",
+     "A plant throws the shape of its own leaves, and the shadow moves with it. Under every crown and bush the ground is darker, so nothing looks set down on top of the grass."
+    ],
+    [
+     "Weight",
+     "Wind crosses the land in gusts, and each plant answers in its own time. Walk through a bracken or a rush and it is dragged along, swings back past its rest and settles. A cardón gives nothing."
+    ],
+    [
+     "Water",
+     "Rain darkens leaves and makes them shine, and a spray dips where a drop strikes. On still, clear mornings low plants carry dew until the sun has taken it."
+    ],
+    [
+     "Colour",
+     "The atlas swatches are where to start, not the last word: judge colour in the running game. Greens are muted, with brown, straw and grey in them. Mint green is always wrong. No atlas photograph is ever used as a texture."
+    ],
+    [
+     "Never",
+     "Flat combs or sheets that show themselves, a plant with one shape at every distance, a pattern of spines painted on a pipe, a whole crown of one green, a plant that floats, or one that stands stiff when somebody walks through it."
+    ],
+    [
+     "What people grow and gather",
+     "Barley, wheat, broad beans, figs, mocán berries, dates. The colony brings vines, olives, onions, cabbage, new wheat and sugar cane."
+    ],
+    [
+     "Where the rest is",
+     "How each shape was measured, the wind table, the sources and the gaps: docs/PLANTS.md. Which plant grows where, and when: docs/CANARY-YEAR.md. Pages 2 and on of the atlas hold the photograph links."
+    ]
+   ],
+   "images": [
+    [
+     "qa/plant-feel/fern-one-pace.jpg",
+     "Bracken from one pace, in the running game."
+    ],
+    [
+     "qa/plant-feel/fern-close-enough-to-touch.jpg",
+     "Close enough to touch."
+    ],
+    [
+     "qa/plant-feel/cactus-three-paces.jpg",
+     "A cardón stand from three paces."
+    ],
+    [
+     "qa/plant-feel/cactus-in-the-spines.jpg",
+     "Pushed into it."
+    ],
+    [
+     "qa/plant-feel/fern-with-dew.jpg",
+     "Dew at dawn."
+    ],
+    [
+     "qa/plant-feel/fern-in-the-rain.jpg",
+     "In the rain."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Plants: lit, weighted, and able to hurt",
+   "sections": [
+    [
+     "What Jessie asked",
+     "25 December 2026: \"I want hyper/photo realism\", \"Make sure the plants have the most realistic lighting ... lighting, shadow, physics\", \"Make sure the cacti actually looks like it would hurt, not just some cute aesthetic\", and \"There should also be a plant brief\". There is one now: Esmaru-v1.10-Plant-Brief.pdf in this folder. It leads on plants."
+    ],
+    [
+     "The fern",
+     "The old one was seven flat combs on sticks. A bracken is separate stalks, each with a broad triangular blade bent almost level, light through it, and last year's fronds lying brown underneath.",
+     "qa/plant-feel/fern-one-pace.jpg"
+    ],
+    [
+     "The cardón",
+     "Dark paired spines that stand out of every edge, hollow faces, arms that sweep up out of the foot, a dead grey arm here and there. Push into it and your own forearms are scratched and bleeding, with its white milk on them, and the skin goes red.",
+     "qa/plant-feel/cactus-in-the-spines.jpg"
+    ],
+    [
+     "Light and movement",
+     "Green light under leaves, darker ground under every plant, wet leaves after rain, dew at dawn. Plants swing back after you have walked through them."
+    ],
+    [
+     "Far off",
+     "Homes, boulders and trees no longer turn white at 60 metres while the hill behind them is clear. They fade with the land."
+    ]
+   ],
+   "fixes": [
+    [
+     "A dense candelabra stand of pale yellow-green four-ribbed columns, tallest in the middle, going silver-grey at the base. Ridges set with paired pale-brown spines;",
+     "A dense candelabra stand of muted green columns with four to six hard brown edges, tallest in the middle, corky at the base. Edges set with pairs of dark spines that stand out of the outline, old ones pale;",
+     "part"
+    ],
+    [
+     "Cardón: a dense stand of pale ribbed columns with spines and red tips.",
+     "Cardón: a dense stand of green columns with hard brown edges and dark paired spines that stand out of them.",
+     "whole"
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "A cardón that hurts, plants with weight",
+   "sections": [
+    [
+     "What Jessie asked",
+     "25 December 2026: \"Make sure the cacti actually looks like it would hurt ... I want realism on both look and feel\"."
+    ],
+    [
+     "Walking into one",
+     "She cries out, flinches, the pad pulses, it costs a little health and the milk goes on burning. New: scratches in pairs, small holes, beads of blood and milk on the forearms, for the founder and for Lisuna. The milk dries, the skin goes red, and it heals over about three days. Doing it again makes it worse. No new button."
+    ],
+    [
+     "Walking through soft plants",
+     "Bracken, rushes and shrubs are dragged along, swing back and settle. Nothing to press."
+    ],
+    [
+     "Tested",
+     "tests/plant-feel.cjs on the virtual Xbox controller."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Plants: fern, cardón, light, springs",
+   "sections": [
+    [
+     "Files",
+     "055zzzzz4 (bracken16, cardon16, spines16), 055zzzzz3 (the spine cell), 055zzzzz5 (leaf and bark light), 055zzzzz5b-plant-feel (springs, rain, dew, where far trees thin out), 055zzzzzx-spine-scratches (what the spines leave on your arms), 055zzzzzy (darker ground under plants, haze for everything)."
+    ],
+    [
+     "To try values live",
+     "PLANTFEEL16 (wet, dew, rain, on), SPINES16, HH.spines16.mark(.6, 1), PLANT16.bracken and PLANT16.cardon."
+    ],
+    [
+     "Cost",
+     "Eight springs in one typed array; spines only on the nearest shape and only on edges that face outward; no new texture and no new pass."
+    ],
+    [
+     "Tests",
+     "tests/plant-feel.cjs with PART=fern, cactus, air or look. Not tried on a real phone or graphics card."
+    ]
+   ]
+  }
+ }
+}

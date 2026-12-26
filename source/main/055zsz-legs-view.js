@@ -22,7 +22,9 @@
     const o = arguments[11];
     if (!o || !o.legsOnly1411 || o.armsOnly63) return old.apply(this, arguments);
     const m = meshFor(dn, age, ok, eff);
-    if (!m || !m.legVerts1411 || !m.legVerts1411.length) return false;
+    if (!m) return false;
+    if (!(m.legVerts1411 && m.legVerts1411.length)) { /* no legs of its own to draw (Mateo in clothes that are drawn apart, 055zzz7l; the supplied outfit, 055zt): pose him all the same, or those are drawn on the bones of whoever came before */
+      const n0 = m.n; m.n = 0; try { return old.apply(this, arguments); } finally { m.n = n0; } }
     if (!m.legBuf1411) { m.legBuf1411 = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, m.legBuf1411); gl.bufferData(gl.ARRAY_BUFFER, m.legVerts1411, gl.STATIC_DRAW); }
     const buf = m.buf, n = m.n; m.buf = m.legBuf1411; m.n = m.legVerts1411.length / 16;
     try { return old.apply(this, arguments); } finally { m.buf = buf; m.n = n; }

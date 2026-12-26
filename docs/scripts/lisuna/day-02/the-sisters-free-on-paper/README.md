@@ -19,7 +19,7 @@ Jessie, 22 December: “though they’re technically free, they’re not really 
 
 ## Decided by Jessie, 22 December
 
-- The man Hesa is being forced to marry is **Gil**.
+- The man Hesa is being forced to marry is **Gil**. Why her (Jessie, 25 December): she “is autistic and is taken advantage of and chosen for marriage because of how she looks.” The wedding itself: [What She Said](../../../mateo/ash-vale/what-she-said/README.md).
 - **Mateo knows and says nothing**, because Gil “is also keeping some secrets for him.” The game already has the secret: Gil alone knows Don Álvaro is Mateo Arnal, and the name would hang him. The scene shows that he knew, not why.
 - “When they bought those women, Mateo did want to help them, but Gil had other intentions.” **They both paid.** Gil bought Hesa, meaning to marry her. Mateo planned no marriage; he bought Tavi because they were sisters. Gil: “The letters, yes. You, I bought. He bought your sister.”
 - **Only when the player frees them at the title.** Mateo’s good intentions do not apply to “Yes. They are mine.”
@@ -33,5 +33,5 @@ Jessie, 22 December: “though they’re technically free, they’re not really 
 2. Whether Gil gives up the name at once if Mateo helps, or holds it over him.
 3. Whether helping always saves Hesa on Mateo’s freed route.
 4. How this sits beside the built route where Mateo himself marries one of the sisters.
-5. Whether Fray Tomás knows Hesa has not agreed.
+5. Whether Fray Tomás knows Hesa has not agreed. *Proposed on 25 December in What She Said: he knows, and he writes it down anyway.*
 6. Final Keilan, including Hesa’s one whispered word, and a native read of the Castilian.

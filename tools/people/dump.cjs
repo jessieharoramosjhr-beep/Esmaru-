@@ -6,16 +6,20 @@ const ROOT = path.join(__dirname, '../../game'), [OUT, ...ONLY] = process.argv.s
 const TYPE = { '.js': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg' };
 const server = http.createServer((q, r) => { const f = path.resolve(ROOT, '.' + new URL(q.url, 'http://x').pathname); fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': TYPE[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); });
 const CAST = JSON.parse(fs.readFileSync(ROOT + '/story/cast.json')), PEOPLE = {};
-(function walk(o) { if (o && typeof o === 'object') { if (String(o.id || '').startsWith('orig.') && (o.dna || o.hair)) PEOPLE[o.id] = o; Object.values(o).forEach(walk); } })(CAST.people);
+(function walk(o) { if (o && typeof o === 'object') { if (/^(orig|crew)\./.test(String(o.id || '')) && (o.dna || o.hair)) PEOPLE[o.id] = o; Object.values(o).forEach(walk); } })(CAST.people);
 // two of the first days are made by the scenes that need them, not by the cast list: Aulinai (055zzzb) and Oswin Reed as a Pale (055zzzc)
 PEOPLE['orig.aulinai'] = { name: 'Aulinai', age: 19, extra: 'aulinai' }; PEOPLE['pale.oswin-reed'] = { name: 'Oswin Reed', age: 47, extra: 'oswin' };
 // and Ralena at thirty-two, in her memory of the raid (055zzzl): the same person, so everything the game draws from her name is the same
 PEOPLE['orig.ralena-young'] = { ...PEOPLE['orig.mira-vale'], age: 32, as: 'orig.mira-vale' };
-const DUMP=`(()=>{const [id,dna,age,name,extra]=window.__who;let d=castDNA112(id,extra==='oswin'?'m':dna&&dna.sex||'f');if(dna)Object.assign(d,dna);
+// the ship's company: the seven crew from the cast list in the clothes the game gives them, the two sisters as 055l and 055zzzm draw them, and Mateo (his own bones: characters/don-alvaro/model.json)
+PEOPLE['orig.hesa'] = { name: 'Hesa', age: 24, sex: 'f', as: 'orig.two1125-hesa', extra: 'hesa' }; PEOPLE['orig.tavi'] = { name: 'Tavi', age: 21, sex: 'f', as: 'orig.two1125-tavi', extra: 'tavi' }; PEOPLE['orig.mateo'] = { name: 'Mateo', age: 23, sex: 'm', as: 'pc.founder', extra: 'mateo' };
+const DUMP=`(()=>{const [id,dna,age,name,extra]=window.__who;let d=castDNA112(id,extra==='oswin'||extra==='mateo'?'m':dna&&dna.sex||'f');if(dna)Object.assign(d,dna);if(d.build&&d.build.far)delete d.build; /* a build that is only for the figure the game draws (055zzz7v): their own model has it from cast/<slug>.py */
  if(extra==='aulinai')Object.assign(d,{storyWear16:'Aulinai',islandBorn115:true,hhOriginalAge:19,fat:.01,fit:.06,hair:{style:'bob',col:0},skinRGB:[.63,.56,.49]});
  if(extra==='oswin'){d=turnedDNA({dna:d,uid:d.uid,paint:[.62,.16,.1]});if(d.out&&d.out.everyday)d.out.everyday.cloak=false;Object.assign(d,{fat:.01,fit:.08,skinRGB:[.74,.72,.68]})}
+ if(extra==='hesa'||extra==='tavi'){const e={v:{dna:d,name,sex:'f',age,native63:true}};d.castId=id;try{HH.looks1125.apply(e)}catch(_){}d.hair={...d.hair,style:extra==='hesa'?'bun':'wavy',col:0};
+  Object.assign(d.out.everyday,{top:'kirtle',topC:extra==='hesa'?6:4,linenSleeves:true,sleeves:'long',bottom:'skirt',botC:extra==='hesa'?6:4,head:'none',belt:true,shoes:'boots',shoeC:2,apron:extra==='hesa',cloak:false})}
  d.castId=id;d._v=(window.__wv=(window.__wv||1)+1);let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))%9000;d.uid=91000+h;
- if(!extra)Object.assign(d,{charlabOriginal:true,hhOriginalWear:true,hhOriginalRole:ORIG_WEAR_ROLES[name]||'walker',hhOriginalAge:age,out:originalWearPlainOutfits()});
+ if(!extra&&id.startsWith('orig.'))Object.assign(d,{charlabOriginal:true,hhOriginalWear:true,hhOriginalRole:ORIG_WEAR_ROLES[name]||'walker',hhOriginalAge:age,out:originalWearPlainOutfits()});
  const res=HU.res;HU.res=1.35;let r;try{r=buildHuman(d,age,'everyday')}finally{HU.res=res}
  const O=rig97Origins(r.D),V=r.v,lm=mhLM(d,ageBucket(age));
  const BS=mhbShape(d,age),sB=r.D.mbS||.1,zcB=r.D.mbZ||0,fB=BS.foot,Bw=new Float32Array(MB.n*3);for(let i=0;i<MB.n;i++){Bw[i*3]=-BS.P[i*3]*sB;Bw[i*3+1]=(BS.P[i*3+1]-fB)*sB;Bw[i*3+2]=-(BS.P[i*3+2]-zcB)*sB}
@@ -29,7 +33,10 @@ const MESH=`(()=>{const b64=a=>{const u=new Uint8Array(a.buffer,a.byteOffset,a.b
   await ctx.addInitScript(() => { window.__HH_TEST = 1; localStorage.setItem('hh_settings', JSON.stringify({ menuWorld94: false, quality: 2 })); });
   const page = await ctx.newPage(); page.on('pageerror', e => console.log('page error', e.message)); await page.goto('http://127.0.0.1:' + server.address().port + '/index.html?charlab&lisuna');
   await page.waitForFunction(() => window.LISUNA_BODY && (LISUNA_BODY.lab || LISUNA_BODY.error), null, { timeout: 90000 }); await page.evaluate(() => cancelAnimationFrame(CHARLAB.raf));
-  const run = js => page.evaluate(s => __fix111.ev(s), js); if (!ONLY.length) fs.writeFileSync(path.join(OUT, 'mesh.json'), await run(MESH));
+  const run = js => page.evaluate(s => __fix111.ev(s), js);
+  // the sculpted man and woman (055zzh) and Mateo's model come after the lab is open. Whoever was written before they had come got the bones of the body without them, 8 cm shorter in the leg (Gil and seven others, 24 and 25 Dec 2026)
+  await page.waitForFunction(() => __fix111.ev('(SUPPLIED_BODY.ready||!!SUPPLIED_BODY.error)&&(typeof ALVARO_MESH==="undefined"||!!(ALVARO_MESH.ready||ALVARO_MESH.outfitReady||ALVARO_MESH.error))'), null, { timeout: 120000 }); { const e = await run('String(SUPPLIED_BODY.error||"")'); if (e) { console.log('the sculpted bodies did not load: ' + e); process.exit(1); } }
+  if (!ONLY.length) fs.writeFileSync(path.join(OUT, 'mesh.json'), await run(MESH));
   for (const id of Object.keys(PEOPLE)) {
     const p = PEOPLE[id], slug = id.slice(5); if (id === 'orig.lisuna' || ONLY.length && !ONLY.includes(slug)) continue;
     try { await page.evaluate(w => { window.__who = w; }, [p.as || id, p.extra ? null : p.dna || p, p.age || p.ageNow || 30, p.name || id, p.extra || '']); const r = await run(DUMP); fs.writeFileSync(path.join(OUT, slug + '.json'), r); const j = JSON.parse(r); console.log(id, j.name, j.age, 'tall', j.D.H.toFixed(3), 'head', j.D.headH.toFixed(3), j.style, j.skin.map(v => +v.toFixed(2)).join()); }

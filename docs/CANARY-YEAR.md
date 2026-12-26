@@ -87,6 +87,7 @@ The game's year is 32 days in four seasons of 8 days: 0 spring, 1 summer, 2 autu
   - High-status Guanches were embalmed over about 15 days, sewn into goatskin and laid in caves.
   - The rest went into sandy graves.
   - Specialist embalmers did the work.
+  - Mounds of broken lava, pits lined with slabs, a wall round the ground, and how settlers were buried: `docs/BURIAL.md`.
   - Sources:
     - [Guanche mummies](https://en.wikipedia.org/wiki/Guanche_mummies)
     - [National Geographic: Guanche mummies](https://www.nationalgeographic.com/history/article/meet-the-mummies-youve-never-heard-of)

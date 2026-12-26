@@ -920,7 +920,7 @@ const PLACES111=[
  ['house.empty','Tamensu','The Empty House','house',true,'vs:5'],
  ['hearthstone','Keilatesen','Hearthstone','civic',true,'hall'],
  ['well','Elasa','Village Well','civic',true,'prop:well'],
- ['graves','Himal','The churchyard','graves',false,'prop:graveyard'],
+ ['graves','Himal','The burial ground','graves',false,'prop:graveyard'],
  ['oldtree','Tamakosu','The Old Tree','sacred',false,'sacred'],
  ['kesmun.hearth','Kesmun','Hearth House grove','kesmun',false,'k:house0'],
  ['kesmun.potter','Kesmun','Potter\u2019s House grove','kesmun',false,'k:house1'],

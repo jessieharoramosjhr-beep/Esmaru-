@@ -1226,6 +1226,7 @@ function rig97FootRoll(g, run, shoe) {
 // Positive roll swings a hanging arm toward +X. The left shoulder sits at -X.
 // Reserve the elbow radius outside the waist, accounting for the bind pose's natural flare.
 function armSpace16(D,O){
+  if(D.armRoom16!=null)return D.armRoom16; // measured on the body itself (MATEO16.hang)
   const half=Math.max(D.waH||0,(D.shH||D.shX)*.83,(D.hipH||0)*.9);
   const rest=Math.min(Math.abs(O[4][0]),Math.abs(O[6][0]));
   return Math.min(.34,Math.max(.085,(half+(D.uaR||.05)+.009-rest)/Math.max(.1,D.ua)));
@@ -1285,8 +1286,8 @@ function rig97Write(base, L, D, dn, o, A) {
     const room=armSpace16(D,O);
     // Lisuna's native mesh already hangs away from the ribs in bind space. A
     // generic avatar's spread plus a minimum clearance kept the elbows splayed.
-    if(D.lisunaMesh&&!o.air124){
-      const loose=Math.min(.145,room)+.024*Math.sin(t*1.9);
+    if((D.lisunaMesh||D.armRoom16!=null)&&!o.air124){
+      const loose=Math.min(D.lisunaMesh?.145:.34,room)+.024*Math.sin(t*1.9);
       const drive=Math.max(0,Math.min(1,m||0)),phase=ph||0;
       const swing=Math.sin(phase-.22)*drive;
       lz=-loose-.036*Math.max(0,swing);rz=loose-.036*Math.min(0,swing);
@@ -1342,7 +1343,7 @@ function rig97Write(base, L, D, dn, o, A) {
   hTRS(L[16], lc[0], lc[1], lc[2], lClavRx, 0, lClavRz);
   hTRS(L[17], rc[0], rc[1], rc[2], rClavRx, 0, rClavRz);
   const lu = loc(3), ru = loc(5);
-  const mbS = (D.mbS && !D.lisunaMesh && typeof HMB !== 'undefined') ? HMB.ab : 0;
+  const mbS = (D.mbS && !D.lisunaMesh && !(D.armRoom16 != null && freeArms16(o)) && typeof HMB !== 'undefined') ? HMB.ab : 0;
   hTRS(L[3], lu[0], lu[1], lu[2], la - lClavRx, o._ly || 0, lz - mbS);
   hTRS(L[5], ru[0], ru[1], ru[2], ra - rClavRx, o._ry || 0, rz + mbS);
   const lfa = loc(4), rfa = loc(6);
@@ -1384,9 +1385,11 @@ function rig97Write(base, L, D, dn, o, A) {
     splayR = -wsh;
   }
   const lt7 = loc(7), ls8 = loc(8), rt9 = loc(9), rs10 = loc(10);
-  hTRS(L[7], lt7[0], lt7[1], lt7[2], thighL, 0, splayL);
+  /* hips turned out: a pose may give both thighs whole, A.hips16 = [flex, turn, splay] left then right (cross-legged, SUPPERMAT16 in 055zzzzzw). Optional. */
+  const H16 = legs && A.hips16;
+  hTRS(L[7], lt7[0], lt7[1], lt7[2], H16 ? H16[0] : thighL, H16 ? H16[1] : 0, H16 ? H16[2] : splayL);
   hTRS(L[8], ls8[0], ls8[1], ls8[2], shinL, 0, 0);
-  hTRS(L[9], rt9[0], rt9[1], rt9[2], thighR, 0, splayR);
+  hTRS(L[9], rt9[0], rt9[1], rt9[2], H16 ? H16[3] : thighR, H16 ? H16[4] : 0, H16 ? H16[5] : splayR);
   hTRS(L[10], rs10[0], rs10[1], rs10[2], shinR, 0, 0);
 
   const sPh = Math.sin(ph);
@@ -1404,9 +1407,9 @@ function rig97Write(base, L, D, dn, o, A) {
   let footYawL = .12, footYawR = -.12;
   if (A.feet) { footPitchL = A.feet[0]; toeL = A.feet[1]; footPitchR = A.feet[2]; toeR = A.feet[3]; footYawL = A.feet[4] || 0; footYawR = A.feet[5] || 0; }
   const lf22 = loc(22), lt23 = loc(23), rf24 = loc(24), rt25 = loc(25);
-  hTRS(L[22], lf22[0], lf22[1], lf22[2], footPitchL, footYawL, 0);
+  hTRS(L[22], lf22[0], lf22[1], lf22[2], footPitchL, footYawL, A.feet && A.feet[6] || 0);
   hTRS(L[23], lt23[0], lt23[1], lt23[2], toeL, 0, 0);
-  hTRS(L[24], rf24[0], rf24[1], rf24[2], footPitchR, footYawR, 0);
+  hTRS(L[24], rf24[0], rf24[1], rf24[2], footPitchR, footYawR, A.feet && A.feet[7] || 0);
   hTRS(L[25], rt25[0], rt25[1], rt25[2], toeR, 0, 0);
 
   let far = false;
@@ -1427,6 +1430,8 @@ function rig97Write(base, L, D, dn, o, A) {
     }
   }
   if(o&&o.fight&&o.fight.rag116&&typeof st116RagFlop==='function')st116RagFlop(L,o.fight.rag116);/* v116 claudeB: physics falls */mulAll();
+  /* hands put somewhere exact (a knee, a dish, an open palm): the pose bends the arms to it, then the bones are read again (SUPPERMAT16, 055zzzzzw). Optional. */
+  if (A.reach16) { A.reach16(L, HM.w, base, D); mulAll(); }
 
   const baseY = base[13] || 0;
   /* v106 claudeB: lying, kneeling and falling bodies are seated by rig106Seat below; the standing knee solver would drive their knees into the floor. */

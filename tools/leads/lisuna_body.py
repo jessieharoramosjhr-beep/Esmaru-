@@ -77,17 +77,21 @@ def thin(P, I, keep, ratio, seen):
     _, f = np.unique(key, return_index=True); return co.reshape(-1, 3), T, uv[f], key[L]
 
 
-def ambient(P, I, N, ask, far, reach=.11, n=64):
+def ambient(P, I, N, ask, far, reach=.11, n=64, thin=0.):
     """how open each point is to the air (rays over its hemisphere against the mesh; what is near counts most), and the part of the sky
     it sees, as a cone: the middle direction and the cosine of its half angle. The game tests the light against the cone, so her nose,
     brows, chin and head shade the rest of her from any side (after Oat and Sander's ambient aperture lighting). far: how far each
-    point looks for that."""
+    point looks for that. thin: a ray that comes out through the back of a surface this near started under a paper-thin fold
+    (the corner of closed lips, the foot of the nose) and goes on from there, or such points stand in black triangles"""
     from mathutils.bvhtree import BVHTree; from mathutils import Vector
     t = BVHTree.FromPolygons(P.tolist(), I.tolist()); k = np.arange(n) + .5; ph = np.arccos(1 - k / n); th = np.pi * (1 + 5 ** .5) * k; D = np.stack([np.cos(th) * np.sin(ph), np.sin(th) * np.sin(ph), np.cos(ph)], 1); out = np.ones(len(P)); cone = np.concatenate([N, np.zeros((len(P), 1))], 1)
     for i in ask:
         nn = N[i]; a = np.cross(nn, [0, 1, 0] if abs(nn[1]) < .9 else [1, 0, 0]); a /= np.linalg.norm(a) + 1e-9; b = np.cross(nn, a); R = D[:, :1] * a + D[:, 1:2] * b + D[:, 2:] * nn; o = Vector(P[i] + nn * .0012); s = w = 0.; see = []
         for j in range(n):
             c = D[j, 2]; w += c; hit = t.ray_cast(o, Vector(R[j]), far[i])
+            for _ in range(4 if thin else 0):
+                if hit[0] is None or (hit[0] - o).length > thin or hit[1].dot(Vector(R[j])) <= 0: break
+                hit = t.ray_cast(hit[0] + Vector(R[j]) * 1e-5, Vector(R[j]), far[i])
             if hit[0] is None: s += c; see.append(j)
             else: s += c * min(1, hit[3] / reach) ** .7
         out[i] = s / w; b = R[see].sum(0) if see else nn; cone[i] = np.r_[b / (np.linalg.norm(b) + 1e-9), 1 - len(see) / n]

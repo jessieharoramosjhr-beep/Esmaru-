@@ -2,7 +2,9 @@
 
 How the island’s plants move in the wind, and how they sow themselves. The species are the ones already in the game. Nothing here replaces the dragon tree, the Canary pine, the laurel, the sabina, the spurges, or the other native plants with something else.
 
-Art direction for the twelve native organisms and six crops is the field atlas `docs/reference/Esmaru-Canary-Islands-Plant-Reference.pdf` (18 pages). Its elevations, scales, palettes and wind notes are targets, not measurements. The PDF has no embedded photographs and no account details. It does name photographers in credits (for example Gerda Arendt, CC0, for the El Pinar pine). Those are citations, so the file is kept in the repo.
+**The plant brief is `docs/briefs/Esmaru-v1.10-Plant-Brief.pdf`** (Jessie, 25 Dec 2026: "There should also be a plant brief"): what a plant must look like, how it is lit and how it moves, what each one is, and the atlas behind it. This file holds the research and the how.
+
+Art direction for the twelve native organisms and six crops is the field atlas `docs/reference/Esmaru-Canary-Islands-Plant-Reference.pdf` (18 pages; also the back part of the plant brief). Its elevations, scales, palettes and wind notes are targets, not measurements. The PDF has no embedded photographs and no account details. It does name photographers in credits (for example Gerda Arendt, CC0, for the El Pinar pine). Those are citations, so the file is kept in the repo.
 
 ## Names, checked against the atlas
 
@@ -79,7 +81,7 @@ Only search excerpts could be read for these, so each is [S, excerpt].
 | Laurel | Leaves 5–18 × 3–8 cm, new ones light, old ones dark and shiny; ash-grey or chestnut bark with lichen ([Macaronesian Biodiversity](https://www.macaronesian.org/en/show/laurel-loro-laurus-novocanariensis)) | |
 | Heath | Leaves 3–7 mm in whorls of 3–4, white bells late winter to spring ([Trees and Shrubs Online](https://www.treesandshrubsonline.org/articles/erica/erica-arborea/)) | Flowering months on the islands |
 | Juniper | 6–8 m, trunk sometimes leaning from constant wind ([Gobierno de Canarias](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Sabina_Canaria)) | Cone size |
-| Cardón | Stems 5–6 cm thick, four to six edges ([La Gomera](https://www.lagomera.es/media/turismo/doc/Especies%20vegetales%20zonas%20ajardinadas/21_cardon-canario.pdf)); spines on the corners ([ULL](https://www.ull.es/centros/jardin-flora-canaria/euphorbia-canariensis/)) | Spine length |
+| Cardón | Stems 5–6 cm thick, four to six edges ([La Gomera](https://www.lagomera.es/media/turismo/doc/Especies%20vegetales%20zonas%20ajardinadas/21_cardon-canario.pdf)); spines on the corners ([ULL](https://www.ull.es/centros/jardin-flora-canaria/euphorbia-canariensis/)), in pairs, 5 to 14 mm (see "A cardón that hurts") | |
 | Tabaiba | 60 cm to 1 m, leaves up to 4 cm in false rosettes, dropped in drought, mostly in summer ([Gobierno de Canarias](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Tabaiba_blanca)) | |
 | Tajinaste | Dense tapering spike 1–3 m, long silvery rosette leaves, dies after flowering ([Flora of New Zealand](https://floraseries.landcareresearch.co.nz/taxa/a6171a05-e6b1-4fcc-9fa0-3f8700b2c87f)) | How the stalk dries |
 | Rush | Stems 60–100 cm × 1.5–5 mm, very stiff; compact red-brown heads ([NZPCN](https://nzpcn.org.nz/flora/species/juncus-acutus)) | |
@@ -89,6 +91,37 @@ Leaves seen far off keep their real cover because each smaller copy of the sheet
 ### How they move
 
 [G] throughout; the rates still come from the wind table below. One wind drives the leaves and the shadows they throw. A gust is three waves travelling with the wind. The trunk leans least, limbs follow a moment later, sprays swing about their own stalk, and leaves flutter fastest. Palm fronds and fern fronds also twist along the rib. Every rate is a whole number of turns in the ten minutes the shader clock runs, so nothing jumps when it starts again. With drawn motion switched off the plants hold still.
+
+## The fern (25 Dec 2026)
+
+Jessie, of a screenshot: "that plant in specific was fucked before I saw the ss, fix it", "I was referring to the fern". They were right. The small fern planted round the homes (`fern820`) had one coarse shape at every distance, so beside you it was seven flat paper combs on sticks, in mint green.
+
+- **What a bracken is.** [S] Fronds come up one by one from a root that creeps, on stiff upright stalks, straw to brown; the blade is a broad triangle, cut two or three times over and bent back until it lies almost level, 14 to 60 in tall ([Missouri Dept. of Conservation](https://mdc.mo.gov/discover-nature/field-guide/bracken)). [S, search summary] The side branches leave the rib at nearly a right angle (Tryon 1941). **Gap:** how large the lowest pair is against the rest.
+- **What is drawn** (`bracken16`, 055zzzzz4). Separate stalks from scattered feet, each running on into its rib; nine pairs of side branches close by, each a small feathered leaf that hangs a little, with light between them; one or two still rolled; last year's fronds lying brown underneath. Three shapes by distance, for the wild ones and for the ones by the homes.
+- **Colour.** The atlas's swatches, darker in the shade of the leaf than they were: the old mint came from a gain of 1.6 on every plant that did not set its own.
+
+## A cardón that hurts (25 Dec 2026, `055zzzzzx-spine-scratches`)
+
+Jessie: "Make sure the cacti actually looks like it would hurt, not just some cute aesthetic, I want realism on both look and feel." The spines had been paint on a smooth green pipe.
+
+It is not a cactus, and the 1400s island had none: the prickly pear came from the Americas after 1500. A cardón is a spurge, and it hurts in two ways.
+
+- **The spines.** [S] 5 to 14 mm ([Wikipedia](https://en.wikipedia.org/wiki/Euphorbia_canariensis)); in pairs, straight or curved like a cow's horn, dark and shining, in rows down the corners, whose edges are brown and hard ([Cactus Art](https://cactus-art.biz/schede/EUPHORBIA/Euphorbia_canariensis/Euphorbia_canariensis/Euphorbia_canariensis.htm)). Close by, every edge you can see carries real ones that stand out of the outline. The stems are drawn about twice as thick as life, so the spines are too [G]. The atlas's pale swatch is an old, dry spine; young ones are nearly black, so about one in six is drawn pale.
+- **The body.** Hollow faces between brown edges, arms that sweep up out of the foot with no elbow, old scars, a corky foot, an arm here and there dead and grey.
+- **The milk.** [S, of spurges] it burns the skin like a chemical, with redness and blisters, and the eyes are the worst place ([StatPearls](https://www.statpearls.com/point-of-care/139322), [case reports](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2712704/)). **Gap:** no case report found for this species in that search.
+- **What it does to you.** Push into one and your own forearms show it: two scratches side by side where a pair dragged, small holes where they went in, beads of blood, white milk that dries off, and the skin under it going red. It mounts up if you keep doing it and heals over about three days [G]. Cutting one for its milk marks you too. The cry, the flinch, the pulse in the pad and the burning were there already ("When a plant hurts Lisuna").
+
+## Light, shadow, weight and water (25 Dec 2026, `055zzzzz5b-plant-feel`)
+
+Jessie: "Make the sure the plants have the most realistic lighting, the best you can get, I'm talking lighting, shadow, physics, etc".
+
+- **Light through leaves above.** What stands in the shade of leaves is not in the shade of a wall. [S] Leaves pass more green than other visible light (search summary over [Jacquemoud and Ustin](https://sites.bu.edu/cliveg/files/2023/10/leaf-optics-jacquemoud-ustin.pdf) and [Gates 1965](https://forestwatch.sr.unh.edu/pdfs/Gatesetal_1965.pdf)). [G] About a tenth of the sun reaches the leaves under them, green and yellow. **Gap:** no figure for these species.
+- **Dark ground under a plant.** Every crown and every bush keeps some sky off the ground beneath it, so none stands on evenly lit earth. It goes into the open-sky picture of 055zzzzzy, so grass, rock and sand all get it at no cost.
+- **Weight.** The eight soft plants nearest to you are springs. Whoever walks through drags the plant along; when they are past it swings back, overshoots and settles, and its shadow with it. [S] With leaves on, a tree swings slower and takes longer to settle ([Jackson and others 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6597771)). [G] the rate and damping of each kind. A cardón gives nothing.
+- **Rain and dew.** Wet leaves are darker and shine; close by the water stands in beads that each catch the sun, and a spray dips where a drop strikes. [S] A film of water lowers what leaves throw back over the whole visible range (a study of water films on canopies, from a search summary; which of its results held it could not be checked). [S] Dew can last up to six hours after sunrise (a review of dew and the heat of leaves, from the same kind of summary). Here it comes before sunrise on still, clear mornings, on low plants, and is gone by about ten.
+- **Far off.** The land hazed out between about 50 and 165 m and everything standing on it between 40 and 78, so homes, boulders and trees were white cut-outs before a clear hill. They now fade with the ground. Trees stop being drawn sooner, so over the last few metres they thin out a grain at a time.
+
+Test: `tests/plant-feel.cjs` on the virtual pad (`PART=fern|cactus|air|look`); pictures in `qa/plant-feel/`.
 
 ## Where the foot goes (24 Dec 2026, `055zzzzzs-rooted-plants`)
 

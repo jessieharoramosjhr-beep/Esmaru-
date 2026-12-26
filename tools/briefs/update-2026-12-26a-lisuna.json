@@ -1,0 +1,105 @@
+{
+ "label": "E S M A R U   /   26 DECEMBER 2026   •   LISUNA'S BODY AND CLOTHES",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Lisuna: her body, her skin and what she wears",
+   "sections": [
+    [
+     "What Jessie asked",
+     "“Improve her body model it's kind of deformed and underdeveloped.” “Lisuna should have a triangle body shape, wider hips than her shoulders.” “Make sure she still looks her age tho.” “Thinner waist, a little bit more belly fat and breast.” “Make sure that any skin that shows has that photo realism to it.”"
+    ],
+    [
+     "The shape",
+     "She is 18 and 1.60 m. Shoulders 38.7 cm across, hips 40.0, waist 60 cm round. The triangle starts in the bone, so it holds in every movement. The width is high, at the hip bone; thighs, arms and waist are lean; the belly is soft low down. Her face has not changed. Do not make the hips wider: a woman's pelvis goes on widening until 25 to 30, and she would stop looking 18."
+    ],
+    [
+     "Her skin",
+     "Blood near the surface at elbows, knees and knuckles, sun on what the sun reaches, veins inside the arm, moles, fine hair, pores, folds, small old scars. Close up, what is painted dark lies deeper. No photograph of a person is in it."
+    ],
+    [
+     "Her clothes",
+     "From Jessie's two pictures: a top of crossed palm leaves, which she starts in, and a one-shoulder top of piebald goatskin with the hair on, laced at the sides. One short skirt of golden plaited palm with a dark red band, a dark hide sash, a bone knife, a coil of cord. The outfit she had until now is kept. Every top goes with every skirt."
+    ],
+    [
+     "Covered in every pose",
+     "Chest and hips always. A hide wrap under the short skirt, a lining under both tops, and a skirt that slides out over her lap when she sits. She is never posed or lit for the body. Under eighteen: never these clothes."
+    ],
+    [
+     "Where history stops",
+     "Goat hide, plaited palm and rush, cords, bone and clay are sourced in docs/CLOTHING.md. A top of fresh palm leaves is Jessie's design. The sources and the doubtful numbers are in docs/LISUNA-BODY.md."
+    ]
+   ],
+   "fixes": []
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Lisuna's clothes are her own things",
+   "sections": [
+    [
+     "What she has",
+     "A palm-leaf top, a goat-hide top, a short plaited skirt, and the dress she and Aulinai made together, one each. She stopped wearing hers when Aulinai went missing. It hangs in her house."
+    ],
+    [
+     "When she changes",
+     "Ralena teaches the player the morning after the supper. A player who already knows can do it before. The closet is not built yet."
+    ],
+    [
+     "What it means",
+     "Weather: palm leaf is cool and useless in cold rain, hide is warm and heavy when wet, a cape stops the wind. People: they notice blood, and they notice the dress once Aulinai is found. She can tell the truth, lie, wash it out, or hide the clothes where somebody might find them. Not built yet."
+    ],
+    [
+     "Her father's cape",
+     "Too big for her, and the last thing of his in the house. If it is gone she is cold until somebody gives her theirs, or she makes one from goat hides, or she goes back and takes it off Aulinai's face. Not built yet."
+    ],
+    [
+     "Her hair",
+     "Some styles are free, some are taught (Asha the braids, Ralena the pinned braid), and the cuts for mourning come with a loss and her choice. Not tied to people yet."
+    ]
+   ],
+   "fixes": []
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Lisuna's clothes: what works and what comes",
+   "sections": [
+    [
+     "Works now",
+     "She starts in the palm leaves and the short skirt. Three tops and two skirts are in the game, in all six ways. Sitting, kneeling and crouching, the skirt lies over her lap."
+    ],
+    [
+     "Comes next",
+     "The closet in her house: top, skirt, hair and cape, chosen in plain words at the bottom right. Warmth, wet and wind for each piece. Blood and dirt that stay until she washes. What people say."
+    ],
+    [
+     "The knife",
+     "Its handle shows at her hip when the knife is hers and not in her hand."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Lisuna's body and clothes, rebuilt",
+   "sections": [
+    [
+     "Files",
+     "source/main/055zzzzzzf-her-clothes.js (CLOTHES16): what she has on, and the skirt's three extra bones. 055zzz7-lisuna-body.js loads body-skin.jpg and hands her clothes over. 055zzz7a-lead-skin.js: uSkin, painted dark taken for depth."
+    ],
+    [
+     "Tools",
+     "tools/leads/body_shape.py, body_paint.py, old_dress_fit.py and tools/people/lisuna_outfits.py, in that order. docs/LISUNA-BODY.md has the commands and what each number does. They start from her body as first supplied, so they can be run again."
+    ],
+    [
+     "Rules that bite",
+     "Anything cut to her body must be cut again when the body changes. A changed picture needs a new name, because the offline copy keeps pictures for good. The skirt borrows the bones of her feet (23, 24, 25): no garment that uses CLOTHES16 may reach the feet."
+    ],
+    [
+     "Cost",
+     "91,100 triangles instead of 51,400 for her whole figure; five to eight small draws for the clothes; one more upload of bones. Not measured on a real phone."
+    ],
+    [
+     "Tests",
+     "tests/lisuna-clothes.cjs measures the shape, draws all six ways, checks that her lap is covered, that nobody under eighteen wears them, and that a missing file leaves her in the old outfit."
+    ]
+   ]
+  }
+ }
+}

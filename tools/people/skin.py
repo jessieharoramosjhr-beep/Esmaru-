@@ -4,7 +4,7 @@ own tone, brows and lips, and what life has done to them: lines, sun, spots, stu
 What an older, outdoor face shows, and where (sources in docs/research/PEOPLE-LOOK.md): lines first at the outer eye corners and
 the forehead, across the muscles that pull there; the fold from nose to mouth deepens; fine crossed lines under the eyes, on the
 lips' edge and on the neck; brown spots and uneven colour on forehead, temples, cheeks and neck, less under the brow and chin.
-  python tools/people/skin.py <lisuna work.npz> <person.npz> <slug> <out folder> [<dumps> <grooms>]     (the last two: paint the roots of their hair)"""
+  python tools/people/skin.py <lisuna work.npz> <person.npz> <slug> <out folder> [<dumps> <grooms> [<length>]]     (dumps and grooms: paint the roots of their hair; length: as main() says)"""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'leads'))
 import lisuna_skin as K
@@ -80,9 +80,9 @@ def beard_mask(a):
     m *= 1 - np.exp(-(((ax - .0165) / .0055) ** 2 + ((y - 1.4275) / .0045) ** 2)) * .75; m *= 1 - np.exp(-((ax / .0022) ** 2)) * S(1.4495, 1.452, y) * .5; return np.clip(m, 0, 1) * (1 - a['lip']) * a['sk'] * S(-.0005, .0016, -a['edge'] if False else np.where(np.abs(a['edge']) < 9, np.maximum(-a['edge'], 0), 1))
 
 
-def stubble(M, amount, col=(.018, .012, .010), long=.0009, dens=.62):
+def stubble(M, amount, col=(.018, .012, .010), long=.0009, dens=.62, zone=None, shade=(-.20, -.15, -.12)):
     """a day or two of beard: the blue-brown shade of the roots under the skin and the short hairs themselves, each lying down and outward"""
-    a = M.a; m = beard_mask(a); r = M.r; M.c += (m * amount)[:, None] * [-.20, -.15, -.12]; W = a['S']; flat = np.zeros((W, W)); flat[a['m']] = m; pp = np.zeros((W, W)); pp[a['m']] = a['ppm']; cell = 7.2; gy, gx = np.mgrid[0:W / cell, 0:W / cell]; c = np.stack([gy.ravel(), gx.ravel()], 1) * cell + r.uniform(0, cell, (gy.size, 2)); c = c[(c > 8).all(1) & (c < W - 9).all(1)]; i, j = c.astype(int).T; c = c[r.random(len(c)) < flat[i, j] * dens]; i, j = c.astype(int).T; L = long * 1000 * pp[i, j] * r.uniform(.5, 1.3, len(c)); th = np.pi / 2 + r.normal(0, .35, len(c)); ink = np.zeros((W, W))
+    a = M.a; m = beard_mask(a) if zone is None else zone; r = M.r; M.c += (m * amount)[:, None] * np.array(shade); W = a['S']; flat = np.zeros((W, W)); flat[a['m']] = m; pp = np.zeros((W, W)); pp[a['m']] = a['ppm']; cell = 7.2; gy, gx = np.mgrid[0:W / cell, 0:W / cell]; c = np.stack([gy.ravel(), gx.ravel()], 1) * cell + r.uniform(0, cell, (gy.size, 2)); c = c[(c > 8).all(1) & (c < W - 9).all(1)]; i, j = c.astype(int).T; c = c[r.random(len(c)) < flat[i, j] * dens]; i, j = c.astype(int).T; L = long * 1000 * pp[i, j] * r.uniform(.5, 1.3, len(c)); th = np.pi / 2 + r.normal(0, .35, len(c)); ink = np.zeros((W, W))
     for s in np.linspace(0, 1, 9): v, u = c[:, 0] + np.sin(th) * L * s, c[:, 1] + np.cos(th) * L * s; i0, j0 = np.floor(v).astype(int).clip(0, W - 2), np.floor(u).astype(int).clip(0, W - 2); fv, fu = v - i0, u - j0; [np.maximum.at(ink, (i0 + di, j0 + dj), w * (1 - .5 * s)) for di, dj, w in ((0, 0, (1 - fv) * (1 - fu)), (1, 0, fv * (1 - fu)), (0, 1, (1 - fv) * fu), (1, 1, fv * fu))]
     M.ink = np.clip(GF(ink, .45)[a['m']] * 1.5, 0, 1) * amount; M.inkc = np.array(col); M.H += .03 * M.ink; M.R += .06 * m * amount
 
@@ -120,15 +120,17 @@ from cast import CAST
 WHO = {k: p.SKIN for k, p in CAST.items()}
 
 
-def scalp(slug, p, dumps, grooms, heads):
-    """how dark their own hair makes the skin it grows from (tools/hair/roots.py), on their own head"""
+def scalp(slug, p, dumps, grooms, heads, **own):
+    """how dark their own hair makes the skin it grows from (tools/hair/roots.py), on their own head. own: what roots() should do otherwise than for everyone (SKIN's scalp in the cast file)"""
+    own = {**WHO[slug].get('scalp', {}), **own}
     sys.path.insert(0, os.path.join(HERE, '..', 'hair')); import people as salon; from roots import roots; o = np.load(f'{grooms}/{slug}-groom.npy', allow_pickle=True).item(); H = salon.person(dumps, slug, heads, grooms)[0].H; nh = int(p['nh']); T = p['I'][(p['I'] < nh).all(1)]
-    return lambda v, q, m, I, noise: roots(H, o, raster(p['UV'][:nh], T, SIZE, SIZE, p['P'][:nh])[0][m][q].astype(float), noise)
+    return lambda v, q, m, I, noise: roots(H, o, raster(p['UV'][:nh], T, SIZE, SIZE, p['P'][:nh])[0][m][q].astype(float), noise, **own)
 
 
-def main(work, me, slug, out, dumps=None, grooms=None):
-    z = np.load(work, allow_pickle=True); p = np.load(me, allow_pickle=True); os.makedirs(out, exist_ok=True); fn = scalp(slug, p, dumps, grooms, os.path.dirname(me)) if grooms and os.path.exists(f'{grooms}/{slug}-groom.npy') else None
+def main(work, me, slug, out, dumps=None, grooms=None, length=None):
+    """length: the skin for another length of the same person's hair (SCALPS in the cast file): a shorn head shows skin between its hairs, which no curls would let through"""
+    z = np.load(work, allow_pickle=True); p = np.load(me, allow_pickle=True); os.makedirs(out, exist_ok=True); own = getattr(CAST[slug], 'SCALPS', {}).get(length, {}); fn = scalp(slug, p, dumps, grooms, os.path.dirname(me), **own) if grooms and os.path.exists(f'{grooms}/{slug}-groom.npy') else None
     L = person(slug, p, fn); paint(z, out, L, work)
 
 
-if __name__ == '__main__': main(*sys.argv[1:7])
+if __name__ == '__main__': main(*sys.argv[1:8])

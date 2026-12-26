@@ -4,7 +4,7 @@
      far slower; the dry south in a calima dries it to leather.
    - A contact sheet of the stages drawn on the real body mesh (qa/the-dead).
    - A passer-by reacts and the body is found; the player, on the controller, tells the gravedigger and pays for a grave.
-   - A Keilan with their people alive is carried to the burial caves; one with no one left stays where they fell.
+   - A Keilan with their people alive is carried to Himal, the burial ground above the sea (055zzzzzz); one with no one left stays where they fell.
    Run: node tests/the-dead.cjs */
 process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.argv[2] = 'First Light';
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'the-dead'); fs.mkdirSync(OUT, { recursive: true });
@@ -71,10 +71,10 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(paid.reported && paid.paid === 'player' && paid.claimed, 'reported and paid for: the gravedigger will take them');
   await page.screenshot({ path: path.join(OUT, '6-paying-for-a-grave.png') });
 
-  /* the Keilan: with their people alive they are carried to the burial caves; with no one left, they stay */
-  const ke = await J(`(()=>{const k=ents.find(e=>e.type==='villager'&&!e.dead&&e.v&&e.v.native63);if(!k)return{skip:true};const x=Math.floor(P.x+6),z=Math.floor(P.z);const a=addProp('body',x,groundY(x,z)+1,z,0,{victim:'Keilan test',dayDied:dayCount-2,found:true});a.claim16='keilan';const b=addProp('body',x+3,groundY(x+3,z)+1,z,0,{victim:'Alone test',dayDied:dayCount-2,found:true});b.claim16='none';ROT16.pass(1.1);return{keilanGone:!props.includes(a),aloneStays:props.includes(b),cave:CEM63.people.some(g=>g.n==='Keilan test'&&/cave/.test(g.place||g.home||''))}})()`);
+  /* the Keilan: with their people alive they are carried to Himal; with no one left, they stay */
+  const ke = await J(`(()=>{const k=ents.find(e=>e.type==='villager'&&!e.dead&&e.v&&e.v.native63);if(!k)return{skip:true};const x=Math.floor(P.x+6),z=Math.floor(P.z);const a=addProp('body',x,groundY(x,z)+1,z,0,{victim:'Keilan test',dayDied:dayCount-2,found:true});a.claim16='keilan';const b=addProp('body',x+3,groundY(x+3,z)+1,z,0,{victim:'Alone test',dayDied:dayCount-2,found:true});b.claim16='none';ROT16.pass(1.1);return{keilanGone:!props.includes(a),aloneStays:props.includes(b),cave:CEM63.people.some(g=>g.n==='Keilan test'&&/Himal/.test(g.place||g.home||'')&&!g.cave16)}})()`);
   console.log('    keilan', JSON.stringify(ke));
-  ok(ke.skip || ke.keilanGone && ke.cave, 'the Keilan carry their own to the burial caves');
+  ok(ke.skip || ke.keilanGone && ke.cave, 'the Keilan carry their own to Himal');
   ok(ke.skip || ke.aloneStays, 'someone with no one left stays where they fell');
   ok(await J(`!ROT16.claimed(props.find(p=>p.victim==='Alone test'))`), 'the gravedigger will not take the unclaimed until someone pays');
 

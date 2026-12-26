@@ -1,0 +1,54 @@
+{
+ "label": "E S M A R U   /   25 DECEMBER 2026   •   AULINAI",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Aulinai wears Lisuna's dress, in her own colours",
+   "sections": [
+    [
+     "The same cut, the other way round",
+     "Jessie, 25 December: the same outfit as Lisuna in a different colour, with slight variations. Aulinai's hangs from her right shoulder and is knotted at her left hip. Hide nearly black-brown, red ochre sash, palm bleached grey-gold by sun and salt, yellow ochre in the bands, shells and a sea-shell drop. Hides on the islands were dyed red, yellow and brown."
+    ],
+    [
+     "Tears Lisuna's doesn't have",
+     "A bite out of the hem, a rip up the right thigh, a slit under the ribs, a mended seam burst open on her back. Palm strips and sinew hang from them. Lisuna's was mended after every fall. Nobody has mended Aulinai's. She is always covered: no gore, no paint on her skin."
+    ],
+    [
+     "Skin and hair",
+     "Chalk pale since she turned, brown eyes, dark curls with thin plaits at the temples. The brown Aulinai is kept for flashbacks: same dress, whole and fresher in colour, no braid on her arm yet."
+    ]
+   ],
+   "image": [
+    "qa/aulinai-look/beside-lisuna.jpg",
+    "Lisuna; Aulinai, front and back; Aulinai before she turned. From the game."
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Aulinai has a face of her own",
+   "sections": [
+    [
+     "What Lisuna sees",
+     "One of the Pale, in a dress cut like Lisuna's own, in darker hide, and torn. Why the two match is left open: the game never says."
+    ],
+    [
+     "For flashbacks",
+     "The brown Aulinai exists too: the dress whole, Lisuna's cord on her wrist, no braid, because Lisuna had not cut her hair yet. No scene uses her yet."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Aulinai's model and dress",
+   "sections": [
+    [
+     "Built",
+     "Her model, hair and dress load with everyone else's near the player. The dress is Lisuna's, carried to another body by tools/people/dress.py, with real openings for the tears and a lighter version past two and a half metres. Test: tests/aulinai-look.cjs."
+    ],
+    [
+     "Good to know",
+     "Past 22 metres (10 on phones) the old body and plain clothes are drawn. No real phone tried yet. The tool can put the same dress on anyone else in other colours."
+    ]
+   ]
+  }
+ }
+}

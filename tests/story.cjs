@@ -13,7 +13,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const choose = (re, scope) => page.evaluate(([re, scope]) => window.__padChoose(re, scope), [re, scope || null]).catch(() => false);
   const clear = async () => { for (let i = 0; i < 8; i++) { const open = await page.evaluate(async () => { const b = [...document.querySelectorAll('button')].find(b => b.getClientRects().length && /^(Return to the island|Resume|Close|Go on|Continue|Carry on|Later|OK|Skip opening|Skip)/i.test(b.textContent.trim())); if (!b) return false; if (!(await window.__padChoose('^' + b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))) b.click(); return true; }).catch(() => false); if (!open) return; await page.waitForTimeout(900); } };
   const free = () => J(`running&&!inMenu&&!paused&&!CINE84.on&&!CINE69.scene`);
-  for (let i = 0; i < 25; i++) { if (await free() === true && i > 2) break; await clear(); await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await page.waitForTimeout(3000); }
+  /* A only while something still waits for it: once he is ashore, A before a ledge climbs it, and then he no longer stands where he landed */
+  for (let i = 0; i < 25; i++) { if (await free() === true) { if (i > 2) break; await page.waitForTimeout(3000); continue; } await clear(); if (await free() !== true) await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await page.waitForTimeout(3000); }
   await clear();
   let s = await J(`{story:typeof STORY1,slot:(metaAll()[curSlot]||{}).name,route:city112().route().current,shore:HH.shore18.state().on,unloaded:HH.shore18.state().unloaded,boat:!!HH.canoe18.state().boat}`);
   ok(s.story === 'object' && /The Story/.test(s.slot) && s.route === 'firstLight', 'The Story started as a guest ' + JSON.stringify(s));
@@ -26,7 +27,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   // Before moving or aiming, let the slope solver run. A valid voxel on
   // the old cliff put the founder underwater with both sticks neutral.
   const still=await J(`(()=>{const l=HH.shore18.state().land;
-    return {drift:Math.hypot(P.x-l.x,P.z-l.z),y:P.y,wet:P.inWater||P.headWater,
+    return {drift:Math.hypot(P.x-l.x,P.z-l.z),up:P.y-l.y,y:P.y,wet:P.inWater||P.headWater,
       grade:pk119Grade(P.x,P.z),bank:HH.canoe18.safeBank(9)};
   })()`);
   ok(!still.wet&&still.drift<.05&&still.y>18,'dry, stationary start '+JSON.stringify(still));

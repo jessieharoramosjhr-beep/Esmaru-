@@ -101,7 +101,7 @@ const TOWN_LEVELS=[{n:'Camp',pop:0},{n:'Hamlet',pop:4},{n:'Village',pop:12},{n:'
 const FOODS=['cooked_meat','bread','berries','wheat','raw_meat'];
 const NAMES=['Mara','Tobin','Elsa','Garrick','Wynne','Alder','Brisa','Corwin','Dara','Edric','Fenna','Gareth','Hilde','Ivo','Jora','Kell','Lysa','Merrick','Nessa','Osric','Perrin','Quill','Rowan','Sable','Tamsin','Ulric','Vera','Wystan','Yara','Zeb'];
 const N6=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
-const stockAdd=(id,n)=>{town.stock[id]=(town.stock[id]||0)+n;if(town.stock[id]<=0)delete town.stock[id]};
+let stockAdd/* 011 puts another in its place for a day when the islanders hold back bread: a constant made that day fail */=(id,n)=>{town.stock[id]=(town.stock[id]||0)+n;if(town.stock[id]<=0)delete town.stock[id]};
 const idxXYZ=i=>{const y=(i/(SX*SZ))|0,r=i-y*SX*SZ,z=(r/SX)|0;return[r-z*SX,y,z]};
 const gameHour=()=>(phaseOf(tod)*24+6)%24;
 function foodCount(){} /* 1.10.2: replaced; the working version is at 011-phase-2c-v54-the-face-scan.js:2033 */

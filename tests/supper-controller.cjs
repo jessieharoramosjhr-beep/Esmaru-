@@ -8,7 +8,7 @@ function node(){
     append(c){this.children.push(c)},appendChild(c){c.parentElement=this;this.append(c)},
     replaceChildren(){this.children=[]},scrollIntoView(){},
     querySelectorAll(){return [{parentElement:node(),style:{}},node()]},
-    querySelector(q){if(!nodes.has(q))nodes.set(q,node());return nodes.get(q)},
+    querySelector(q){if(!nodes.has(q)){const n=node();n.parentElement={style:{},hidden:false,classList:n.classList};nodes.set(q,n)}return nodes.get(q)},
     // The reply and choice rows are built from innerHTML: one child per button.
     set innerHTML(h){this.children=(h.match(/<button/g)||[]).map(()=>node())},get innerHTML(){return ''},
     classList:{toggle(){},add(){},remove(){}},setPointerCapture(){}};
@@ -28,7 +28,7 @@ const ctx={window:{__HH_TEST:true,addEventListener(){}},document,
   c117TRS(){},c117Put(){},c117Light(){},c117Yaw(){return 0},
   c117Cast(who,x,y,z,yaw,pose,actor){if(who==='Mira Vale')ralena=actor;return actor},
   C117_POSE:{},C117_BUILD:{},S:{volume:0},PAD:{prev:[]},padGet:()=>pad,rumble(){},
-  SEA:18,groundY:()=>22,standOK:()=>true,c117Gy:()=>23,performance:{now:()=>now},
+  noiseHit(){},aulin16(){},SEA:18,groundY:()=>22,standOK:()=>true,c117Gy:()=>23,performance:{now:()=>now},
   Audio:class{play(){return Promise.resolve()}pause(){}},clearTimeout(){},
   setInterval(fn){assert.equal(timer,null);timer=fn;return 1},clearInterval(){timer=null},
   addEventListener(){},removeEventListener(){},navigator:{maxTouchPoints:0}};
@@ -52,7 +52,7 @@ assert.equal(trace().who,0,'held A must not fire again in the next visual poll')
 pad.buttons[0].pressed=false;tick(32);
 pad.buttons[0].pressed=true;tick(32);
 assert.equal(trace().who,2);
-assert.match(nodes.get('span').textContent,/under the table/);
+assert.match(nodes.get('span').textContent,/Slide me a piece/);
 pad.buttons[0].pressed=false;
 const held=trace().time;
 hide(true);tick(300000);hide(false);

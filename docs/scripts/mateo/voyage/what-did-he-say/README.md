@@ -25,13 +25,16 @@ A memory from the voyage, played as Mateo, only when the player freed the sister
 6. Gil’s reason for a wife and not a slave: “A bishop can take a slave off you. Not a wife.”
 7. The impression of the real Don Álvaro, and the supper line, which repeats what Fernando said to him at the inn.
 8. Both women paid for from the stolen gold, on one bill in Don Álvaro’s name.
+9. *Added 25 December:* Gil says why it is her: “Have you had a proper look at her? That face. And not a sound out of her.”
+10. *Added 25 December:* Battista and Inés see the coat on her knees, know what it means, and do not tell her.
 
 ## Decided
 
+- Jessie, 25 Dec: Hesa “is autistic and is taken advantage of and chosen for marriage because of how she looks.” It is Gil who looks at her that way, never the game.
 - Jessie, 22 Dec: there is "no actual closeness" between Mateo and Gil; "they bond over cruelty." Gil thinks they are friends. He reminds Mateo of the man who brought him up, "so he loves and hates him."
 
 ## Open
 
 - What starts the memory. Suggested: Mateo sees Gil’s coat on Hesa’s bed.
-- What Fray Tomás says when Gil asks him to marry them.
+- What Fray Tomás says when Gil asks him to marry them: written on 25 December, in [What She Said](../../ash-vale/what-she-said/README.md).
 - A native read of the Castilian.

@@ -111,6 +111,7 @@ function islandMix16(){
   return {add,remove,tick,hit,spill,close,get quiet(){return quiet>0}};
 }
 HH.islandNight=(()=>{
+  const EYE4=[0,0,0,0];
   let live=null;
   // The cliff watch: Ivo's right hand starts up to signal, and Lisuna, facing him, catches it by the wrist and brings it down.
   // k 0-.45 his hand rises, .28-.6 hers goes out, .6-.95 she has it and both come down. The angles were solved on the drawn
@@ -127,8 +128,10 @@ HH.islandNight=(()=>{
   C117_POSE.greeting16=(a,d,t)=>{
     const up=ease16((t-2.6)/.79)*(1-ease16((t-5.8)/1.1));
     const flick=Math.sin(Math.PI*clamp((t-3.33)/.39,0,1))+Math.sin(Math.PI*clamp((t-5.18)/.52,0,1));
-    a.ra=.12+2.16*up;a.rf=.2+up*(.36+flick*.22);a.rz=up*(-.49+.42*flick);
-    a.la=.14;a.lf=.32;a.T1[0]=-.09;a.H1[2]=-.07-.18*ease16((t-4)/1.5);
+    /* the hand comes up beside her head, clear of her face: this is the first time it is seen */
+    a.ra=.12+1.2*up;a.rf=.2+up*(1.5+flick*.3);a.rz=up*(.5-.2*flick);
+    /* the other arm hangs beside her (left to the idle it swung in through the skirt), and she keeps her face to Lisuna while she beckons */
+    a.la=.10;a.lf=.24;a.lz=-.05;a.T1[0]=-.09;a.H1[1]*=1-.85*up;a.H1[2]=-.07-.18*ease16((t-4)/1.5);
   };
   const view=drawViewModel;
   drawViewModel=function(){if(!live)return view.apply(this,arguments)};
@@ -283,10 +286,11 @@ HH.islandNight=(()=>{
       lastStep=time;
       const land=clamp((time-landed)/.43,0,1),sway=motion*step*.016*Math.sin(phase);
       const lift=motion*(.004*Math.sin(time*2.7)+.013*step*Math.sin(phase*2)-.068*Math.sin(Math.PI*land)*(1-land));
-      const reach=.095+.11*low;
+      // Looking down tips the head: the eyes go forward and a little down with it. Without that she looked into her own collar.
+      const nod=clamp((-pitch-.6)/.75,0,1),tip=nod*nod*(3-2*nod),reach=.095+.11*low+.12*tip*(1-low);
       lens.x=x-Math.sin(yaw)*reach+Math.cos(yaw)*sway;
       lens.z=z-Math.cos(yaw)*reach-Math.sin(yaw)*sway;
-      lens.y=lastFloor+(a?.who==='player'?1.39:1.27)-.38*low+lift;
+      lens.y=lastFloor+(a?.who==='player'?1.39:1.27)-.38*low+lift-.045*tip*(1-low);
       lens.yaw=yaw;lens.pitch=pitch;
       HH.firstBody16?.apply(lens,a);   // her breath, sway and head rush through her eyes (055zzzzr)
       if(a)a.eyes16=true;
@@ -397,16 +401,20 @@ HH.islandNight=(()=>{
           yaw:runner.yaw,anim:runner.anim,mvf:runner.mvf,pose:mode==='friend'?'grieve':reveal?'greeting16':null,k:reveal?.t||0,pale:{uid:dna.uid,k:['tilt']}});
         if(reveal){
           const t=reveal.t,q=reveal.close;
-          c117Light(q.x,q.y+.43,q.z,3.8,moon16,1.15,false);
+          // The moon, high and to one side. It used to hang at the lens like a flash and her pale skin lost all its shape.
+          {const dx=runner.x-q.x,dz=runner.z-q.z,m=Math.hypot(dx,dz)||1,fx=dx/m,fz=dz/m;
+            c117Light(runner.x-fx*.9+fz*1.3,c117Gy(runner.x,runner.z)+2.3,runner.z-fz*.9-fx*1.3,4.6,moon16,.85,false)}
           if(t>=2.15&&t<5.98){
             const push=S.reduce?0:ease16((t-2.15)/3.83)*.13;
             camera(q.x+(runner.x-q.x)*push,q.y,q.z+(runner.z-q.z)*push,reveal.face);
           }else if(t<2.15){
-            // Rise from the stool, continuing the player's last look.
-            const u=S.reduce?1:ease16(t/1.55);
-            lens.x+=table.look.lean*.08*(1-u);lens.z-=.09*(1-u);
-            lens.y-=.20*(1-u);lens.yaw+=reveal.turn*(1-u);
-            lens.pitch+=(reveal.pitch-lens.pitch)*(1-u);
+            // Up from the ground (055zzzk: she sat cross-legged), continuing the player's last look: back a little, forward over her feet, then up,
+            // and the weight goes from one foot to the other as they come apart (SUPPERMAT16.eye).
+            const u=S.reduce?1:ease16(t/1.9),up16=1.27-(table.eye?.up??.735),G16=typeof SUPPERMAT16!=='undefined'&&SUPPERMAT16.eye&&!S.reduce?SUPPERMAT16.eye(EYE4,'cross',Math.min(1,t/2.1)):null,h16=G16?G16[0]:u;
+            lens.x+=table.look.lean*.08*(1-u);lens.z-=.09*(1-u);lens.yaw+=reveal.turn*(1-u);
+            lens.y-=up16*(1-h16);
+            if(G16){lens.x+=Math.cos(lens.yaw)*G16[1]-Math.sin(lens.yaw)*G16[2];lens.z-=Math.sin(lens.yaw)*G16[1]+Math.cos(lens.yaw)*G16[2]}
+            lens.pitch+=(reveal.pitch-lens.pitch)*(1-u)+(G16?G16[3]*.38:0);
           }
         }
         if(mode==='chase'&&!reveal&&act.camera===lens)HH.shots16?.stage(act,trail,trail?stop:'woods',route,end,progress,lost?null:runner);else HH.shots16?.rest();
@@ -533,7 +541,7 @@ HH.islandNight=(()=>{
       const face={x:runner.x,y:c117Gy(runner.x,runner.z)+1.16,z:runner.z};
       P.pitch=Math.atan2(face.y-P.y-1.27,dist(P,runner));
       const turn=supper.look.pan-P.yaw;
-      reveal={t:0,face,close,turn:Math.atan2(Math.sin(turn),Math.cos(turn)),pitch:supper.look.pitch-.069};
+      reveal={t:0,face,close,turn:Math.atan2(Math.sin(turn),Math.cos(turn)),pitch:supper.look.pitch+(supper.eye?.pitch??-.2)};
       table=supper;table.bystanders=villagers();
     }
     function chase(done,supper){
@@ -704,6 +712,9 @@ HH.islandNight=(()=>{
       if(trail?.pace<1){inp.mx*=trail.pace;inp.mz*=trail.pace;P.sprint=false}
       if(trail?.freeze){P.vx=P.vz=0;P.sprint=false;inp.jump=false}
       else for(let left=dt;left>0;left-=1/60)updatePlayer(Math.min(left,1/60));
+      // Doors: her chapter has its own loop, so nobody pushed them for her and a shut one was a wall. The same push and swing as in the rest of the game (027, 040).
+      if(!trail?.freeze)try{doorAssist107(dt)}catch(_){}
+      try{door119Tick(Math.min(dt,.1))}catch(_){}
       // If forward movement cannot clear a procedural obstruction, offer a local step
       // past it. Never advance the objective, skip a cutscene, or snap the player unasked.
       const recover=!trail?.wood&&(b[3]||held.has('KeyE'));

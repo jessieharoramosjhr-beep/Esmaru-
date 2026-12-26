@@ -37,6 +37,8 @@ const BODYPAD16 = (() => {
       if (typeof padMode === 'function' && padMode() !== 'walk') return false;
       if (HH.canoe18 && HH.canoe18.occupied && HH.canoe18.occupied()) return false;
       if (typeof CINE69 !== 'undefined' && CINE69.scene) return false;
+      /* at his reflection (055zy) and in the river (055zn) the pad is theirs: RB came through as a side-step instead of bringing the view closer, A and X as jump and kick (found 25 Dec 2026) */
+      if (typeof ALVARO_WEAR !== 'undefined' && ALVARO_WEAR.active || typeof RIVER_BATH !== 'undefined' && RIVER_BATH.active) return false;
       return true;
     } catch (_) { return false; }
   }

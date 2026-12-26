@@ -1,0 +1,125 @@
+{
+ "label": "E S M A R U   /   26 DECEMBER 2026   •   INSIDE THE HOUSES, AND LISUNA'S PEGS",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Inside the Keilan houses: photorealism you can walk up to",
+   "sections": [
+    [
+     "What Jessie asked",
+     "“Omg level up the inside of that house to fit our photo/hyper realism.”"
+    ],
+    [
+     "The walls and the floor",
+     "Clay put on by hand over stone: finger sweeps, drying cracks, straw in it, soot toward the roof, bare stone where it has come away. A band painted by hand in red ochre, white and black, worn where people lean; three patterns, so homes differ. The floor is trodden earth, polished from the door to the hearth, with ash round the fire."
+    ],
+    [
+     "Overhead",
+     "Crooked poles and brushwood, black with smoke toward the hole. Two trunks carry a beam, and food hangs from it: herbs, figs, strips of meat, a skin bag."
+    ],
+    [
+     "Light",
+     "Day comes in at the door and at the smoke hole and nowhere else. Shut the door and the room goes dark. At night the fire is the light, low, warm and from below. Never light a room evenly to show it off."
+    ],
+    [
+     "People in the light",
+     "People take the light of the place they stand in. In a house that is the door and the fire, and nothing from the sky outside. In the open they take the sun: a fault that had kept every person in shade in full sun since 25 December is fixed, so skin and cloth are warm again out of doors."
+    ],
+    [
+     "Things people use",
+     "Hand-built pots with fire clouds, twined rush baskets and mats, goatskins with hair on them, a hand mill, firewood, a wooden bowl, a board door tied with thongs. Nothing flat-coloured, nothing with a machine edge."
+    ],
+    [
+     "No books",
+     "A Keilan home keeps its count as red marks on a goat hide, one for each person. The bound book with a ribbon belongs to settlers."
+    ],
+    [
+     "Where history stops",
+     "Floors of beaten earth, ochre on inside walls and roofs of branches under earth are sourced, but only from search excerpts so far. The patterns, the door leaf, the beds and what hangs from the beam are ours. The list and the gaps are in docs/VILLAGE-REALISM.md, “The rooms”."
+    ]
+   ],
+   "fixes": []
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Lisuna's pegs, and the count of the house",
+   "sections": [
+    [
+     "Her things have a place",
+     "What she is not wearing hangs from pegs in the Reed House: the goat hide, the palm leaves, the dress she and Aulinai made together, and her father's cape. What she wears is gone from its peg."
+    ],
+    [
+     "Who teaches her",
+     "Ralena, the morning after the supper. “You ran through half the island in leaves.” Asha gives her the braids. The short cuts are for mourning: only after a loss, and hair does not go back."
+    ],
+    [
+     "Her father's cape",
+     "The last thing of his in the house, and too big for her. If she is wearing it when she finds Aulinai she can lay it over her face, and then it is gone. If not, she uses palm leaves and a stone on every corner."
+    ],
+    [
+     "The count of the house",
+     "By each family's bed lies a goat hide with a red mark for every person of the house, and for every one before them. The settlers write names in a book; the Keilan make a mark."
+    ],
+    [
+     "Not built yet",
+     "Blood on her clothes and who asks about it, washing or hiding them, and the three ways back to a cape."
+    ]
+   ],
+   "fixes": []
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Changing clothes on the controller",
+   "sections": [
+    [
+     "At the pegs",
+     "Walk up to them in the Reed House and press Y. Up and down: top, skirt, hair, shoulders. Left and right: change it. Right stick: turn her round. B, or Done: finish. Words only, in the bottom right corner."
+    ],
+    [
+     "When",
+     "Ralena shows it the morning after the supper. A player who already knows can do it before that."
+    ],
+    [
+     "What it does",
+     "Palm leaves keep almost no cold off. The hide keeps more, the cape most, and it stops the wind. Wet hide loses most of its warmth. The body in the cold reads all of it."
+    ],
+    [
+     "Doors",
+     "The doors of the round houses open and shut as before. Shut one and the room goes dark but for the fire."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "ROOM16 and CLOSET16",
+   "sections": [
+    [
+     "Rooms",
+     "source/main/055zzzzzzh-rooms.js. Built once a room, in small steps as you come near; whole at once if you are nearly at the door. Three pictures made by the graphics chip at the start. Beyond 13 m only the shell is drawn, beyond 34 m nothing. takes(h) says which houses it owns: whole ones. Ruins keep 012's room."
+    ],
+    [
+     "Light in a room",
+     "What each spot sees of the door and the smoke hole is worked out once and kept with the point. The sun's patch is exact each frame. Fires are the shared ones of 031."
+    ],
+    [
+     "People in a room",
+     "HH.rooms16.within(x, y, z) gives the light a person has inside a house; the sun on people out of doors is in the page on Mateo's hair and skin. tests/true-light.cjs checks in every part that the light's two shadow pictures share a slot with nothing."
+    ],
+    [
+     "Found by walking about in there",
+     "In Lisuna's own chapter a shut door was a wall: her loop never ran the push (027) or the swing (040). Now she pushes it open and it falls to behind her. The home's light burned a step in front of the hearth, so the hearth shaded the far wall; it burns in the flame now (055zzzzz9), and hearths are no longer counted as things that cast shade (055zzzzzy). Sparks are a few millimetres (055zzj), moths 3 cm (022), the moon through the smoke hole is moonlight."
+    ],
+    [
+     "Closet",
+     "source/main/055zzzzzzg-closet.js, HH.closet16. felt() gives her warmth to 055zzk-fire.js. Save fields clothes16 and closet16 are optional."
+    ],
+    [
+     "Tests",
+     "tests/rooms.cjs and tests/closet.cjs (PART=lesson, cold, knows), on the virtual pad. Pictures in qa/rooms and qa/closet."
+    ],
+    [
+     "Not measured",
+     "No graphics card here and no phone: frame cost is known only as sizes, about 220,000 points for the room you stand in."
+    ]
+   ]
+  }
+ }
+}

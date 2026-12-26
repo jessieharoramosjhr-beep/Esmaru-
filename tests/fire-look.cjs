@@ -27,7 +27,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     const bp=makeBP('cabin',0,x0,z0,g+1,{auto:true});const lot=lotForBP(bp);bps.push(bp);bp.lot=lot.id;for(let u=0;u<d0.W;u++)for(let v=0;v<d0.D;v++)for(let y=g+1;y<g+12;y++){const b=world[IDX(x0+u,y,z0+v)];if(b&&b!==BID.campfire)setBlock(x0+u,y,z0+v,0,true)}for(const[x,y,z,b]of bp.list)if(b)setBlock(x,y,z,b,true);bp.done=bp.list.map(()=>1);try{completeLot(lot)}catch(e){lot.state='done'}try{planFinish(bp)}catch(_){}/* the door and household, as a real build finishes (003 planFinish) */return lot.id}return null})()`);
   /* scenes (a Keilan objecting to new walls, a talk) and menus pause the world: answer or close them until it runs */
   const live = async () => { for (let k = 0; k < 6; k++) { if (await J(`running&&!inMenu&&!paused&&!(typeof CINE84!=='undefined'&&CINE84.on)&&!(typeof CINE69!=='undefined'&&CINE69.scene)`) === true) return true; await clear(); await page.evaluate(() => window.__padPress(1, 150)).catch(() => {}); await page.waitForTimeout(400); await page.evaluate(() => window.__padPress(8, 150)).catch(() => {}); await page.waitForTimeout(700); } console.log('    (the world would not run)'); return false; };
-  const shot = async (name, wait) => { await page.waitForTimeout(wait || 2500); await page.screenshot({ path: path.join(OUT, name + '.png') }); };
+  const shot = async (name, wait) => { await page.waitForTimeout(wait || 2500); await page.screenshot({ path: path.join(OUT, name + '.png'), timeout: 180000 }); };
   /* stand on open dry ground, looking out */
   const spot = await J(`(()=>{let best=null;for(let r=4;r<60&&!best;r+=3)for(let k=0;k<16&&!best;k++){const x=Math.floor(P.x+Math.cos(k/16*6.283)*r),z=Math.floor(P.z+Math.sin(k/16*6.283)*r),y=groundY(x,z);if(y<=SEA+1)continue;let flat=true;for(const[dx,dz]of[[3,0],[-3,0],[0,3],[0,-3],[6,0],[0,6]])if(Math.abs(groundY(x+dx,z+dz)-y)>1)flat=false;if(flat&&!lotAt[x+z*SX])best={x:x+.5,z:z+.5,y:y+1}}if(best){P.x=best.x;P.z=best.z;P.y=best.y;P.vx=P.vy=P.vz=0}P.pitch=-.12;return best})()`);
   console.log('    spot', JSON.stringify(spot));
@@ -51,11 +51,12 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await live();
   /* 3. a person on fire, walking: flames trail behind */
   const burner = await J(`(()=>{const e=ents.find(e=>e.type==='villager'&&!e.dead&&e.v&&(e.v.age??30)>=18);if(!e)return null;e.x=P.x-Math.sin(P.yaw)*5+Math.cos(P.yaw)*2;e.z=P.z-Math.cos(P.yaw)*5-Math.sin(P.yaw)*2;e.y=groundY(Math.floor(e.x),Math.floor(e.z))+1;e.burn16=30;e.v.sleeping=false;e.v.inside=false;e.hidden=false;
-    window.__walk16=setInterval(()=>{e.x+=Math.cos(P.yaw)*-.05;e.z+=Math.sin(P.yaw)*.05;e.y=groundY(Math.floor(e.x),Math.floor(e.z))+1;e.dirx=-Math.cos(P.yaw);e.dirz=Math.sin(P.yaw);e.burn16=30},33);return e.v.name})()`);
+    let t0=performance.now();window.__walk16=setInterval(()=>{const t=performance.now(),d=Math.min(1.2,(t-t0)*.0015);t0=t;/* 1.5 m a second by the clock: on a slow machine the timer fires once a drawn frame */e.x-=Math.cos(P.yaw)*d;e.z+=Math.sin(P.yaw)*d;e.y=groundY(Math.floor(e.x),Math.floor(e.z))+1;e.dirx=-Math.cos(P.yaw);e.dirz=Math.sin(P.yaw);e.burn16=30},33);return e.v.name})()`);
   await shot('3-person-on-fire-walking', 3000);
-  const s3 = await st(); await G(`(clearInterval(window.__walk16),1)`);
+  const s3 = await st();
+  /* looked at while they are still walking: on a slow machine the flames had stood up straight again by the time the next question was asked */
   const trail = await J(`(()=>{const s=[...FX119.sims.values()].find(s=>s.body);if(!s)return null;let behind=0,n=0;const T=FL16.TP;for(let i=0;i<FL16.O.nt;i++){if(T[i*16+12]!==s.slot)continue;n++;const dx=T[i*16]-s.x,dz=T[i*16+2]-s.z;if(dx*Math.cos(P.yaw)-dz*Math.sin(P.yaw)>.05)behind++}return{n,behind}})()`);
-  console.log('    burner', burner, JSON.stringify(trail));
+  await G(`(clearInterval(window.__walk16),1)`); console.log('    burner', burner, JSON.stringify(trail));
   ok(trail && trail.n > 8 && trail.behind > trail.n * .4, 'a person on fire carries flames that trail behind as they walk (' + JSON.stringify(trail) + ')');
   await G(`(()=>{for(const e of ents)if(e.burn16)e.burn16=0;return 1})()`);
 

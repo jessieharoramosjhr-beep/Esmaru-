@@ -1033,11 +1033,12 @@ HH.outlaw119 = {
    through it shut. Now the leaf swings on its hinge, a shut door stops you until you open it (A), and people open the door
    they walk through and pull it shut behind them if it was shut. A barred door stays barred as before. */
 const DOOR119 = { assist: false };
-function door119Frame(p) { if (p._fr119 === p.t) return; const base = PROP_TYPES.door.parts; p.t = Object.assign({}, p.t, { parts: base.slice(0, 3) }); p._fr119 = p.t; }
+function door119Frame(p) { const own = HH.rooms16?.door?.(p) ? 1 : 0; if (p._fr119 === p.t && (p._own16 | 0) === own) return; const base = PROP_TYPES.door.parts; p.t = Object.assign({}, p.t, { parts: own ? [] : base.slice(0, 3) }); p._fr119 = p.t; p._own16 = own; } /* a Keilan house near you draws its own wooden door (055zzzzzzh) */
 function door119Want(p) { return p.open105 === false ? 0 : 1; }
 function door119Shut(p) { return (p.sw119 == null ? door119Want(p) : p.sw119) < .55; }
 /* the leaf swings away from whoever opens it (dir119: -1 into local -z, 1 toward +z). The leaf fills the opening between the jambs (.74 wide, 1.64 tall; prop parts are stored centred and scaled by .9), hinged on the left jamb, swinging toward the local +z side */
 function door119DrawLeaf(p) {
+  if (p._own16) return;
   const s = p.sw119 == null ? door119Want(p) : p.sw119, f = s * s * (3 - 2 * s), dir = p.dir119 || -1, ph = f * Math.PI * .5 * dir;
   const a = p.rot * Math.PI / 2, c = Math.cos(a), sn = Math.sin(a), lx = -.37 + .37 * Math.cos(ph), lz = .37 * Math.sin(ph);
   setTRS(tA, p.cx + c * lx + sn * lz, p.y + .83, p.cz - sn * lx + c * lz, a - ph, .74, 1.64, .06);
@@ -1047,8 +1048,8 @@ function door119DrawLeaf(p) {
   setTRS(tA, p.cx + c * bx + sn * bz, p.y + .95, p.cz - sn * bx + c * bz, a - ph, .3, .07, .05);
   gl.uniformMatrix4fv(progE.u.uModel, false, tA); const d = K.woodD || col; gl.uniform4f(progE.u.uColor, d[0], d[1], d[2], 1); gl.drawArrays(gl.TRIANGLES, 0, cubeV.length / 6);
 }
-{ const old = drawProps; drawProps = function () { const r = old.apply(this, arguments); try { const far = (FARS[S.dist] || 66) + 6;
-  for (const p of props) { if (p.tid !== 'door') continue; door119Frame(p); const dx = p.cx - camEx, dz = p.cz - camEz; if (dx * dx + dz * dz > far * far) continue; door119DrawLeaf(p); } } catch (err) { try { logErr(err && err.message, 'door119'); } catch (_) {} } return r; }; }
+{ const old = drawProps; drawProps = function () { try { for (const p of props) if (p.tid === 'door') door119Frame(p); } catch (_) {} /* before the frames are drawn, so none is ever seen in its old shape */ const r = old.apply(this, arguments); try { const far = (FARS[S.dist] || 66) + 6;
+  for (const p of props) { if (p.tid !== 'door') continue; const dx = p.cx - camEx, dz = p.cz - camEz; if (dx * dx + dz * dz > far * far) continue; door119DrawLeaf(p); } } catch (err) { try { logErr(err && err.message, 'door119'); } catch (_) {} } return r; }; }
 /* walking into a shut door pushes it open like RDR2 and GTA: the leaf swings and holds you until it is past half open
    (so you never pass through a closed leaf), and if it was shut it swings shut again once you are through.
    A barred door still stops you with its own line. */

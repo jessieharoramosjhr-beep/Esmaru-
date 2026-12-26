@@ -33,6 +33,7 @@ const SEA16_GLSL = () => `
 uniform vec3 uG9Top,uG9Hor,uG9Far;uniform vec4 uG9S;
 /* uG9S: x how steep the wavelets stand, y half a picture height per unit of slope, z the fog distance on a clear day, w the tide */
 vec3 g9sky(float y){return mix(uG9Hor,uG9Top,smoothstep(-.02,.55,y));}
+#define G9NL ${typeof L116 !== 'undefined' && L116.NL > 4 ? 6 : 2}
 const float G9SY=${(SEA + .88).toFixed(2)};
 /* foam: the thick threads of the web last longest. far: once the web is finer than a pixel its share of the water stands in for it */
 float g9lace(float t,float cover,float far){return mix(smoothstep(1.02-cover,1.24-cover*.9,t),cover*cover*.5,far);}
@@ -53,6 +54,7 @@ void g9water(vec3 lt){
  float F=.02+.98*pow(1.-ce,5.);vec3 rc=g9sky(R.y);
  /* a low sun warms the sky it stands in, and so the water under it */
  {float mu=max(dot(R,uL116SD),0.),hz=1.-smoothstep(0.,.5,R.y),tw16=smoothstep(-.09,.015,uL116SD.y)*(1.-smoothstep(.04,.32,uL116SD.y));rc=mix(rc,vec3(1.,.53,.26),.22*tw16*hz*hz*mu*mu*uL116On);}
+ rc=l116eye(rc);
  if(uL116RfOn>.5&&salt>.5){vec2 ru=gl_FragCoord.xy*uL116RfPx;ru.y=1.-ru.y;float up=(R.y-max(V.y,0.))*uG9S.y,sp=su*1.3*uG9S.y;ru.x+=dot(R.xz,vec2(vh.y,-vh.x))*uG9S.y*uL116RfPx.x/uL116RfPx.y;ru.y+=up*mix(.45,1.,un);
   float k0=1.-smoothstep(.8,.985,ru.y);if(k0>.01){vec3 m=texture2D(uL116RfT,clamp(ru,.003,.997)).rgb*.44+texture2D(uL116RfT,clamp(ru+vec2(.002,sp),.003,.997)).rgb*.32+texture2D(uL116RfT,clamp(ru-vec2(.002,min(sp,max(up,0.)*.9)),.003,.997)).rgb*.24;rc=mix(rc,m,k0);}}
  vec3 deep=mix(vec3(.02,.105,.122),vec3(.012,.072,.135),smoothstep(6.,14.,dw))*(.45+.55*uG9Day);
@@ -71,7 +73,14 @@ void g9water(vec3 lt){
   /* it flashes, it does not shine evenly: far off each flash is smaller than a pixel, so they are read from the web at a size that suits the distance */
   if(gl16*L116S>.004){float z16=log2(max(D,3.)*.26),z0=floor(z16);G9Q vec2 qs=q*exp2(-z0)+vec2(T*.03,0.);float sk16=mix(sfV(qs).b,sfV(qs*.5+.3).b,z16-z0);gl16*=mix(1.,smoothstep(.44,.82,sk16)*4.6,.88);}
   vec3 sp=uL116C*min(gl16*1.05,2.6)*L116S*(1.-fo)*uL116On*step(0.,L116Ld.y);c+=sp;al=max(al,min(1.,dot(sp,vec3(.5))));}
- float clr=clamp((uFogFar/max(uG9S.z,1.)-.6)/.32,0.,1.);c=mix(c,uG9Far,smoothstep(75.,285.,D)*.92);c=mix(c,uFogCol,smoothstep(uFogNear,uFogFar,D)*(1.-clr));
+ /* against the sun the thin tops of the waves let its light through, green: the slope that leans toward you, more when it is low (Jessie, 25 Dec) */
+ if(uL116On>.5&&L116Ld.y>0.){float ag=max(dot(-vh,normalize(L116Ld.xz+1e-4)),0.),lean=max(-dot(sl,vh),0.);vec3 th=vec3(.03,.30,.235)*uL116C*L116S*ag*ag*ag*smoothstep(.02,.30,lean)*(1.-.75*L116Ld.y)*(1.-V.y)*(.25+.75*op16)*(1.-F)*.9;c+=th;al=max(al,min(1.,dot(th,vec3(1.2))));
+  /* and over a shallow bed they gather it into moving nets of light */
+  if(salt>.5&&dw<3.2&&D<40.){vec2 q5=q*.43;float n1=sfV(q5+vec2(T*.021,T*.013)).b,n2=sfV(q5*1.31-vec2(T*.017,-T*.011)+.4).b,ca=1.-abs(n1-n2)*7.;ca=ca>0.?ca*ca*ca:0.;vec3 cs=uL116C*ca*L116S*L116Ld.y*exp(-dw*vec3(1.1,.42,.4))*smoothstep(.05,.45,dw)*(1.-F)*(1.-smoothstep(22.,40.,D))*.30;c+=cs;al=max(al,min(1.,dot(cs,vec3(.8))));}}
+ /* fires and lamps on the water: the same leaning wavelets, so a flame draws a broken path toward you */
+ if(uL116On>.5)for(int i=0;i<G9NL;i++){vec4 p5=uL116PL[i];if(p5.w>0.){G9Q vec3 d5=p5.xyz-p;float r5=max(length(d5),.2);vec3 H=normalize(V+d5/r5);vec2 dh=-H.xz/max(H.y,.05)-sl;float v5=2.*(su*su*.55+.0016),g5=exp(-dot(dh,dh)/v5)/v5*(.02+.98*pow(1.-max(dot(V,H),0.),5.))/(4.*max(V.y+su*.5,.05)*H.y*H.y*H.y*H.y);
+  vec3 s5=uL116PC[i].rgb*min(g5*1.5/(r5+.4),1.5)*(1.-fo);c+=s5;al=max(al,min(1.,dot(s5,vec3(.6))));}}
+ float clr=clamp((uFogFar/max(uG9S.z,1.)-.6)/.32,0.,1.);c=mix(c,l116eye(uG9Far),smoothstep(75.,285.,D)*.92);c=mix(c,uFogCol,smoothstep(uFogNear,uFogFar,D)*(1.-clr));
 #ifdef F9MIST
  c=f9Mist(c);
 #endif

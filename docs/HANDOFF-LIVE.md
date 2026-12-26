@@ -10,6 +10,277 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - In work: how people stand (`HH.stand16`), walking and running (`HH.stride16`, `HH.legcloth16`), shots on Lisuna's mission walks (`HH.shots16`). Closest to ready: every island gives a landing, so no new Story starts as Mateo (`HH.landing16`).
 - New to use at once: `docs/BODY-PHYSICS.md` (how a body moves, in numbers with sources), `tools/animation/painter/` (look at a pose in ten seconds, no browser), `tools/play/` (drive one running game with small scripts).
 - Not started: swimming and the water, the Pale Ones, punching, stabbing, preparing remains and eating for the cure.
+## Inside the Keilan houses, and Lisuna's closet, 26 Dec: BUILT
+
+Jessie, 26 Dec 2026, on the first picture of the closet: "Omg level up the inside of that house to fit our photo/hyper realism". Research and gaps: `docs/VILLAGE-REALISM.md`, "The rooms". The closet: `docs/CLOTHING.md`, "The closet in her house".
+- **Rooms:** `055zzzzzzh-rooms.js` (ROOM16, `HH.rooms16`). One mesh a house, built in small steps as you come near, whole at once when you are nearly at the door. `takes(h)` says which houses are its own (whole ones; ruins keep the room of `012`).
+  `ash(p)`, `bed(id)`, `door(p)` and `count(c)` tell the older modules what not to draw: the flame's old coal disc (`055zzj`), the old door (`040`), the bound family book (`034`), the old jars (`012`).
+- **Closet:** `055zzzzzzg-closet.js` (CLOSET16, `HH.closet16`). Hooks in `055zzzp-open-days.js` (walking up to it), `055zzzc-lisuna-days.js` (its scenes, and the cape or palm leaves on the first strand), `055zzk-fire.js` (warmth), `055zzz7` (drawing on the pegs).
+- **Light on people:** people inside a round house now take the room's light and not the sky's (`HH.rooms16.within`). (The sun out of doors was put back on them the same night by two of us at once; the version kept is
+  `TLIGHT16.SLOT`, docs/LIGHT.md, "Skin in the light".)
+- **Also found by walking about in there on the pad, and fixed:** in Lisuna's own chapter a shut door was a wall (her loop in `055zzzb` never ran the push of `027` or the swing of `040`; now it does, and the door falls to behind her);
+  a home's firelight burned 1.6 m in front of the hearth, so the hearth stood in its way and threw a black column on the far wall by night (`055zzzzz9` puts it in the flame, and `055zzzzzy` no longer counts hearths as things that cast shade);
+  sparks were centimetres wide and read as gold bars across a room (`055zzj`, now a few millimetres); the moon through the smoke hole was as strong as a lamp;
+  a hearth now gives the same light whoever is awake (it swung between 0.28 and 1); moths round a flame had a nine-centimetre span and glowed (`022`); looking straight down, she saw into her own collar, so her head now tips forward with the look (`eyes()` in `055zzzb`).
+- **Tests:** `tests/rooms.cjs`; `tests/closet.cjs` with PART=lesson, cold, knows (QUALITY=0 plays them on the phone's settings). Results on this build, 26 Dec, seed 905357006, virtual pad, pictures looked at: `rooms` pass, and pass on the phone's settings;
+  `closet` lesson, cold and knows pass; `true-light` fire, shade and skin, `village-homes`, `people-look`, `story`, `eagle-eye`, `dragon-tree`, `supper-ground` light and sit, `lisuna-days`, `open-days` pass. `fire-look`: pass (it caught that on a slow machine every flame on a running burning person was born at one spot, so nothing trailed; they are born along the way they came now, `055zzj`). `smooth-frame`, alone: pass (run on this build before that one line in the flames).
+- **What those tests caught, and is fixed:** while Ralena waited to show her the clothes, the closet's goal line wrote over every other prompt (it now only takes an empty one); a missing name in my own sparks change stopped the sparks (never pushed);
+  a part that claimed to test "she already knows how" was really testing the lesson. There is a true way now: before the lesson, Y a step short of the pegs opens her things at once.
+- **Captions are only what somebody says** (Jessie, 26 Dec 2026; CLAUDE.md section 3). The closet's narrated lines are gone: she and her mother talk, and alone she says nothing. Still narrated: most of Lisuna's act, about 240 passages by a rough count
+  (`055zzzc` 90, `055zzz6-lisuna-night` 55, `055zzzzt` 53, `055zzzs` 18, `055zzzzz` 9, a few others). They are being worked through scene by scene: show it first, then take the words away.
+- **The browser for tests:** start Chromium with `channel:'chromium'`. Playwright's plain `launch()` uses a cut-down one that keeps every finished picture it has not shown yet: 40 to 90 MB a second, 9 GB and killed on 26 Dec. In the full one
+  the same scene stays level at about 1.2 GB, of which the game's own is about 285 MB (93 of script, 192 of buffers). `smoke`, `canoe-bail`, `supplied-bodies` and `boardwalk-ruins` still use the plain one.
+- **Not built (next steps):** blood and dirt on each piece, washing, hiding, what people ask; the three ways back to a cape once it is gone (somebody gives theirs, she makes one from goat hides, she takes it off Aulinai's face).
+- **Known:** frame time not measured on a real phone or graphics card. The papers for the rooms were read only as search excerpts (`mdc.ulpgc.es` and `revistas.grancanaria.com` cannot be opened from here).
+
+## Lisuna's body and her clothes, 26 Dec: body and outfits built
+
+Asked by Jessie, 25 and 26 Dec 2026 (their words are in docs/LISUNA-BODY.md and docs/CLOTHING.md, "Lisuna's clothes: things of her own").
+- **Built:** a new body (triangle shape, thin waist, soft low belly, lean arms and legs, new skin), the old outfit taken in to it, a palm-leaf top, a goat-hide top, one short skirt with sash, knife and rope, worn in
+  all six ways with the old pair. She starts in the palm leaves. The short skirt slides out over her lap when she sits, and falls into it when her knees are apart.
+- **Fixed on the way:** her new hips closed her knees when she sat cross-legged (`d.out` in `055zzzzzw`). At the shore, "Cover her face" is done with palm leaves unless she is wearing her father's cape.
+- **Tests, all passing.** After merging Mateo's beard: people-look, lisuna-clothes, beard. On the build just before that merge: lisuna-body, lisuna-days, supper-ground (sitting, light), story, eagle-eye, dragon-tree, and smooth-frame by itself. Hair, aulinai-look and the strand were last run before the seat and hem fixes. **Not looked at:** her own body seen from her eyes, climbing, being carried, lying dead, a phone.
+- **Files:** `055zzzzzzf-her-clothes.js` (CLOTHES16), `055zzz7` and `055zzz7a` (small changes), `tools/leads/body_shape.py`, `body_paint.py`, `old_dress_fit.py`, `tools/people/lisuna_outfits.py`,
+  `game/characters/lisuna/` (`lead.*`, `clothes.bin`, `body-skin*.jpg`, `wear.*`).
+- **Next:** see the closet above. In the first strand scene the cape is "the one she always said made me look like a goat": it is her father's.
+- **Careful:** a changed body needs its clothes cut again; a changed picture needs a new file name; nobody under eighteen is drawn in the new clothes.
+- **Known:** the leaves are a little greener than in Jessie's picture; the coil of rope pokes up beside the sash; nothing measured on a real phone.
+
+## What She Said: Hesa's bargain and the wedding, 25 Dec: SCRIPT ONLY, waiting for Jessie's read
+
+- Jessie, 25 Dec: "in the story Hesa is autistic and is taken advantage of and chosen for marriage because of how she looks", and yes to the missing scene and the added lines.
+- **Written:** `docs/scripts/mateo/ash-vale/what-she-said/` (mission file `tools/scripts/missions/what-she-said.py`). It closes the first of "the two missing scenes" in `docs/THE-SISTERS.md`. What is new and needs a yes is listed in its README.
+- **Lines added to an older script:** Gil says why it is Hesa, and Battista and Inés see the coat on her knees (*What Did He Say*, V08.37b, V11.44b, V11.44c; Word file, dialogue sheet and sounded-out sheet).
+- **Research:** `docs/research/two-sisters.md`, "Why Gil chose her" and "The marriage and the law". Search summaries only: the law text (UNAM) and the synod article (Dialnet) could not be opened from the build machine. **To do:** read both, and look for autistic writers on writing autistic characters, before building.
+- **Checked:** the two Keilan lines with `tools/keilan/check.cjs`; the Word pages were rendered and looked at. Nothing in the game changed, so no game test was run.
+- **Goes with it, being built:** Hesa and Tavi change faces, skin and hair (clothes and heights stay). See `docs/THE-SISTERS.md`.
+- **Jessie, 26 Dec, "I like these ideas":** Mateo overhears that a real name opens Tavi's door, and that is how he takes her; Inés covers Hesa's hair for the wedding and it stays covered until Hesa takes the cloth off herself; once Gil is gone Hesa has the friar correct the page, then walks home, or goes to find Tavi if she was taken.
+- **So these need:** the head cloth as a piece of its own for WEAR16, on Hesa in *What You Paid For* and *Four Men* as well; `heardTheName` saved here and read in *What You Paid For*; the Book's page kept as it was written.
+- **Next:** Jessie reads the rest. Then *The Sisters: Free on Paper* has to be built first, then this, then *What You Paid For*.
+
+
+## Himal, the Keilan burial ground, 25 Dec: BUILT
+
+Sources and tags: `docs/BURIAL.md`. Story: `docs/THE-CALLING.md`, "Corrected by Jessie, 25 Dec 2026" and "How the Keilan bury their dead now".
+
+- **What Jessie said, in order (25 Dec):** "that graveyard feels European"; "Save it for later tho just in case the keilan people convert"; "Or it's used by the settlers in building"; "It wouldn't make sense for their graves to be like in the middle of their town. I feel like there
+  should be like a spot in specific where they would have it, and it would be like a sacred area to them."; "the pale ones live in the cave ... a lot of them are the ancestors, but because the pale ones are in the caves, they have to change the way that they bury their dead a little bit";
+  "I don't think dead people can turn into pale ones, like you have to die with the infection"; "Saying their name also isn't like some magic "I'm me again" it kind of reminds them of their humanity but they are still pale and will just avoid you out of guilt or other emotions".
+- **Built:** `055zzzzzz-himal.js` (HIMAL16). `seek` looks for the height by the sea once an island (away from the village, the caves, the landing and trees), `settle` moves the `graveyard` prop there, turns the plan to face the path and keeps it in the save (`himal16`). Old saves move on the first tick.
+  Three old mounds, a dry-stone wall, a mound for each Keilan dead, settlers' heaps outside the wall, open rings for those who still walk (Oswin Reed's place is one), one worn path (cells of TREAD16), "Lay a stone", "Ask about the open rings / the old mounds", nothing may be built within 12 m.
+  The churchyard is kept for settlers who build one and for conversion. 055zzf carries the Keilan's own dead to Himal, no longer to burial caves.
+- **Story made up at Jessie's asking, no yes or no yet:** why the caves were left, the first night's watch, the open rings.
+- **Tests (`tests/himal.cjs`, virtual Xbox controller), 25 Dec:** PART=place, look, play and turn: all four pass: place 12 checks, look (the pictures), play 17, turn 13. Played on the build before the last merge with main; story.cjs was played again after it.
+- **What the tests found and what was mended:** the place kept the name Churchyard in some menus (the name field is `label`); "Who lies here?" was not offered at a mound, because 026 opens a register only at a churchyard's gate; the burial list by the way in was a plain box, now a goatskin leaf on a stone (`himal16leaf`).
+- **Next, not built:** a Pale One out in the open who has heard their name from you should turn away, keep their distance and leave small things behind. Today only the door voices (033) and the treeline scene show it.
+
+## Where things stand, 25 Dec (Jessie: "Finish up anything you were doing and left unfinished, push to main and you could wrap up there")
+
+**Aulinai on the first strand, 25 Dec:** whoever finds her now finds her own model in her own torn dress (055zzza passes `storyWear16`), and her skin no longer comes through the dress when she is bent or carried (055zzz7a and 7b, `docs/CLOTHING.md`).
+Tests after it: aulinai-look (23 checks), lisuna-cinema-play PART=strand (2), both with no failures.
+
+Everything listed as BUILT below is on `main`: Gil, the supper on the ground, true light, and the plants. What is known and not solved stands under each. Next in Jessie's order, not started: caves,
+terrain, sea and sky, the mission shots (see "Still to do, in the order planned" further down).
+
+## Plants: the fern, the cardón that hurts, light, springs and dew, 25 Dec: BUILT
+
+- Jessie, 25 Dec, of a screenshot of the fern: "that plant in specific was fucked before I saw the ss, fix it"; "Make sure the cacti actually looks like it would hurt, not just some cute aesthetic, I want realism on both look and feel";
+  "Look at the art brief, I want hyper/photo realism"; "There should also be a plant brief"; "Make the sure the plants have the most realistic lighting, the best you can get, I'm talking lighting, shadow, physics, etc".
+- **The plant brief:** `docs/briefs/Esmaru-v1.10-Plant-Brief.pdf`. Start there. The field atlas is its back part and stays in `docs/reference/` as well. Research and how it is made: `docs/PLANTS.md`, the four sections dated 25 December.
+- **Built:** `bracken16`, `cardon16`, `spines16` (055zzzzz4), the spine cell (055zzzzz3), light through leaves above, wet leaves and bark (055zzzzz5), springs, rain and dew (`055zzzzz5b-plant-feel.js`), scratches on your own arms and Lisuna's
+  (`055zzzzzx-spine-scratches.js`), darker ground under plants and one haze for everything that stands on the land (055zzzzzy), shafts of sun that fade in front of near things (014).
+- **Decisions:** Lisuna's scratches are blood in her body's blood map (055zzzzzg), so they show in scenes and wash off; the founder's are drawn on the loose arms you see (055t). Neither is a new save field. The day's number `tod` is 0 at 06:00, not midnight.
+- **Tests:** `tests/plant-feel.cjs`, `PART=fern|cactus|air|look`, on the virtual Xbox controller; pictures in `qa/plant-feel`.
+- **Known:** no real phone or graphics card tried. The stems of the cardón are drawn about twice as thick as life, and so are the spines. Only the eight plants nearest to you spring back; the rest move with the wind.
+
+## True light: the lighting system for the whole game, 25 Dec: BUILT
+
+- Jessie, 25 Dec: "Level up the lighting system in the game in general so we can get that hyper/photo realism"; "Make sure the lighting hits all the objects extremly well to capture the realism, the rocks, plants, homes, skin, etc";
+  "Make sure the fog also gets that lighting update as well"; "Also the water, make sure the lighting looks extremely photo realistic on the water". Sources, what was wrong and what is built: `docs/LIGHT.md`.
+- **Built:** TLIGHT16 (`055zzzzzy-true-light.js`): shade to the end of the view, open sky, shadows round fires, the eye. The sums every lit thing shares are in 031 (`l116far`, `l116open`, `l116stand`, `l116air`, `l116eye`, `l116x`).
+  Mist 039, sun shafts 014, water 055zzzzz2 (light through waves, nets of light on a shallow bed, fire and lamp paths), leaves in shade 055zzzzz5, turf banks 055zzzzz1.
+- **Decisions:** no pass over the screen and no second shadow map (phones); light is multiplied in the screen's own scale as before, so flames fall with about 1 over the distance; the old top-down shadow picture is no longer rebuilt.
+- **To try values live:** `TLIGHT16.M` (`ex` the eye, `haze`, `dim`, `glow`, `roof`, `ms` its own cost). `TLIGHT16.M.on=false` turns it off.
+- **Tests (`tests/true-light.cjs`), 25 Dec:** sun, shade, fog, fire and eye pass, each in a run of its own, on the build before the last merge with main. After the merge the pictures were taken again (PART=look), and smooth-frame.cjs passes alone. On a slow machine PART=look is too long for one run: use HOURS=dawn,noon,evening and HOURS=night.
+- **Mended on the last day, so nobody mends it back:** (1) nobody threw a shadow by a fire in ordinary play: the table asked for `C117.depth`, which is 1 in every drawn frame; it asks for `C117.stage` and `CM117.on` now. (2) People a scene has put out of sight (`C117.hid`) throw none. (3) The player's shadow is as tall as their eyes are high. (4) The night mist swallowed firelight: `TLIGHT16.mist` lights it round the three nearest fires (014). (5) The glow in the haze (`l116air` in 031, and the sky's copy) had no end and made a disc at the lamp: it ends at six tenths of the fire's reach. (6) People, cloth and the hand no longer turn blue at night (`post`, 000).
+- **Mended 26 Dec:** everybody with a model of their own stood out of doors flat and orange. The light's table lay in the texture slot where skins, eyes, clothes and leaves keep their relief picture; it has slot 15 to itself now. And the opened eye multiplied skin that was already bent for the screen. `docs/LIGHT.md`, "Skin in the light". `PART=skin node tests/true-light.cjs` looks at every draw and fails if it happens again.
+- **If something looks wrong:** `TLIGHT16.M.on=false` in the console says whether this light is the cause.
+- **Known:** the sun's glare at dawn is still wide. Calima (Saharan dust) is researched and not built. The time caves have their own dark look and were not relit. No real phone or graphics card tried.
+
+## Supper on the ground, "Open your hand", and the lamp's light, 25 Dec: BUILT
+
+- Jessie, 25 Dec: "In the first mission, the supper, take the table out and make them eat on the ground sitting cross cross"; "Also create animations for the open your hand part"; then, on seeing it: "the lighting on their
+  clothes and the mat beneath them looks to bright, it should have shadows, lighting, physics, etc". What, why and sources: `docs/SUPPER-ON-THE-GROUND.md`.
+- **Built:** SUPPERMAT16 (`055zzzzzw-on-the-ground.js`: sitting, getting up, hands put somewhere exact, laps, the mat and what lies on it, the lamp's baked shadows) and the scene itself (`055zzzk-birthday.js`: who sits where, who does
+  what on which line, eating from the hand, Lisuna's two fists; LT / RT opens one, Y eats an end). Lisuna gets up from the ground into the run (`055zzzb`).
+- **Light round a small flame:** `LEADSKIN16.near` (055zzz7a) gives skin, hair, hands and cloth the bodies that stand in each other's light. Null everywhere but at this supper. Any scene round a lamp or a small fire can use it: see `api.body`, `api.palm` in 055zzzzzw.
+- **Getting up** (Jessie: "make sure the animations for when they're getting up looks amazing and natural"): two real ways, `SUPPERMAT16.ways` cross and kneel, one for each guest and one for Lisuna's own eyes. Use them for anyone who gets up from the ground.
+- **Cloth:** somebody on the ground has skirts and capes that sag and lie on it (`follow(..., floor)` in 055zzz7c).
+- **Voices:** no take was recorded again. Ivo's Keilan says "under", never "table"; its English caption is now "Slide me a piece, down low. I'll drop the whole thing."
+- **Tests on the virtual Xbox controller, seen by 25 Dec:** `supper-ground.cjs` parts sit, rise, rise2, light, hands2, eat, gone and phone all pass; part ends passes every line. `only-words-supper`, `supper-controller`,
+  `supper-skip3`, `keilan-look`, `eagle-eye`, `dragon-tree` pass; `lisuna-cinema-play` parts birthday and memory finish clean; `avela` finishes clean.
+- **Tests (`tests/supper-ground.cjs`), 25 Dec:** dish passes (10 checks) and the getting up passes (8), on the build before the last merge with main.
+- **Not done:** on a phone Asha's rush skirt stands out round her a little stiffly (`qa/supper-ground/phone-lying.jpg`).
+- **Known:** in a slow browser the supper's clock runs ahead of the spoken lines; the hands hang on the lines, so the order holds. No real phone or graphics card tried. Asha tying the cord on Lisuna's wrist ("Give me your wrist") is still only words.
+
+## Mateo's own model, clothes, hair and goatee, 25 Dec: BUILT
+
+- Jessie, 25 Dec: "I want you to make new character models ... Like, don't actually use the model as a base"; "make him look good/attractive"; "Why does he look so big whenever he has clothes on?"; "Give him dark hair actually"; "Give him a goatee,
+  at the start of the game, it's his way of rebelling as he does". Everything Jessie decided about his looks: `docs/MATEO.md`, section 1. What is sourced and what is a guess: `docs/research/CASTILIAN-FACES.md`.
+- **Built:** `055zzz7l` MATEO16 (body, face that moves, eyes, hands), `055zzz6zc` BEARDLOOK16 (a beard at any length, cut from hairs grown on his own face), `055zzz7m` TAILOR16 (the old wardrobe taken in to his body), his own clothes from the outfit sheet
+  (`mateo-day`, WEAR16), hair `dark-waves` (Jessie: "too curly in that one compared to all the other styles tone it down make it wavy"; the curled cut stays as `dark-curls`). His arms hang 3 to 9 degrees from his side instead of 25 to 28 (`023` takes the room
+  his arm needs from his own body, `armRoom16`). Gil and the others still hold theirs too far out.
+- **Why he looked huge:** `docs/CLOTHING.md`, "Why he looked huge in clothes".
+- **He steps ashore in his usual clothes** (`docs/concepts/mateo/outfit-sheet.png`). The lord's clothes are planned (`docs/research/CASTILIAN-DRESS.md`), not made.
+- **Story text changed with it:** "clean shaven" is out of `game/story/cast.json` (and its copy in `029`).
+- **Blood and wounds** now show on the bare skin of everyone with a model of their own (`docs/WOUNDS.md`), and on him.
+- **Looking down at himself, barefoot by the water** (first person): chest, belly, linen, legs and feet, his whole body a hand's breadth behind his eyes. It was two legs that ended open at the hips (`055zy`, `whole`).
+- **His clothes come with him:** his body waits until `mateo-day` is loaded, so nobody sees the old brocade first (`clothes()` in 055zzz7l).
+- **Everyone's neck:** the oil of a face now fades out under the chin and behind the jaw (`vOl` in 055zzz7a). It used to stop at the seam between the head's skin and the body's, which showed as a wet streak below the ear.
+- **Remake him:** order in `tools/people/README.md`, with the three commands at the top of `tools/people/mateo_body.py` in place of `person.py`; hair `tools/hair/people.py` (`mateo`, `mateo+beard:goatee`); clothes `tools/wear` (`mateo-day`). The clothes and hair must be made again whenever his body changes.
+- **Tests:** `tests/mateo-model.cjs lab|game`, `tests/beard-look.cjs`, `tests/wounds-models.cjs`.
+- **Run on this version and passed (25 Dec, software drawing on a busy machine):** `mateo-model` lab and game, `beard-look`, `wounds-models`, `alvaro-outfit`, `river-bath`, `gil`, `people-look`, `story`, `smooth-frame`, `lisuna-body`, `eagle-eye` (the first try stopped on a screenshot that took longer than 30 seconds; the second passed), `dragon-tree`.
+- **Two tests that sometimes fail, on the version before this one too:** `hair-set` ("slick-braid moves as she runs", measured .26, .43, .46 and .48 against a limit of .40: the lab turns her a hundred degrees between two pictures and the braid is thrown as far as
+  the frames allow) and `lisuna-body` ("left hand is the colour of its forearm", decided by nine picture points on a moving hand). Neither was loosened. **To do:** turn her over several frames, and take the colours from more points. In the same pictures her slick braid goes through the back of the dress after that sudden turn.
+- **His beard in play:** BEARD16, the next section (live since 26 Dec). His hair grows with the days too: HAIRGROW16, two sections down.
+- **Under the cap he wears the same waves** (`mateo-cap`): whoever changes his hair grows both files again, `tools/hair/people.py ... mateo` writes the two together.
+- **The doublet no longer comes through the coat** behind the shoulder when he raises an arm or takes something in both hands: `tools/wear/under.py` sets apart what the coat covers, and it is drawn only while the coat is off (`unless` in the set's json). Looked at close up after he went live, a red patch still stood under a lifted arm: there the doublet's folds lie outside the coat's while the arm hangs, and 293 points of his skin were never marked as covered. A set can now name that band (`PIT`, tools/wear/README.md); row 8 of the lab test measures it: 5 and 12 percent red before, none now. Still open: with both arms high above his head the ends of the coat's short sleeves cut raggedly into the red ones.
+- **Known:** the green and red of his clothes come out paler than on the drawing; no real phone tried.
+
+## Mateo's beard in play, 25 and 26 Dec: LIVE on `main`
+
+- Jessie, 25 Dec: "And make different beard lengths for gameplay"; three concept pictures Jessie picked for the shapes (boxed; moustache and tuft; pointed); "Give him a goatee, at the start of the game, it's his way of rebelling as he does".
+- **Built:** BEARD16 (`source/main/055zzz7n-beard.js`): growth by the game's days, shaving at the water stroke by stroke, Gil's razor scene, what people make of it, wet and cold, a hand on his jaw when he stands idle. How it works, the research and its gaps, and the small
+  things made up here for Jessie to keep or change: `docs/MATEO.md`, section 10. Brief pages: `tools/briefs/update-2026-12-25-beard.json`.
+- **It drives the look** (BEARDLOOK16, `055zzz6zc`): `BEARD16.mm(e)` (0 to 80 mm, the longest of it), `BEARD16.shape()` ('natural', 'boxed', 'tuft', 'point') and `BEARD16.parts(e)` (lip, chin and cheeks in mm where they differ, else null). The goatee is a 'natural' beard with short cheeks.
+  To look at a length: `BEARD16.force = {mm, shape, parts}`, or `&beard=30&shape=natural&parts=12,15,2.4` in the lab's address.
+- **He lands with the goatee** (7, 10 and 2.4 mm), and so does a save from before this. While he keeps a shape he trims it himself; when its days are over it grows on from the length it had, so its length never jumps. An hour set back by a scene never shortens it. While Lisuna is played his face waits.
+- **Changed on the way:** `055zy-alvaro-outfit.js` takes rows and pages from other modules (`extra`, `page`), its panel is plain words in the bottom right corner without a box, and `bare` takes the cap off for a moment. On a phone held upright his face stands above the words, on its side beside them, in two columns.
+  `padMode()` says 'reflect' while the panel is open; that goes together with the mend of 25 Dec in `055zzz1` (the section on the controller at his reflection).
+- **"Ask Gil for a shave" and "About the beard"** open the second page of what he can do with somebody (`onPageTwo`). At the end of the list they were four pages down.
+- **How the hands work:** one two-bone reach after `rig97Write`, for his own knife, Gil's razor and the idle touch. Goals are in the head's frame (`STROKE`, `gilAim`, `idleTick`); the blade's edge is held to the skin. Checked on the new head. Whoever changes his head or hands should look at these again.
+- **A nick is not a wound to hold:** 055zzzzzf puts a hand to any head wound for 150 seconds, so his arm hung half raised after a shave. The nick sets `hs` (let go sooner), and the test watches for it.
+- **Saves:** `beard16`, optional. The clock comes back after every module has read its part of a save, so the length is kept until the clock runs (`settle`).
+- **A nick sits where the blade was.** `HH.wounds16.add` scatters a blow over the head, and a slip on the cheek could end on his ear; `nick()` now sets the place itself, and it bleeds as a `graze` (tenths of a millilitre), not as a flesh wound.
+- **Swimming wets it.** Afloat his eyes are over the water, so `P.headWater` is false; `SW119.swim` counts too.
+- `tests/beard-look.cjs` also draws the goatee and other beards with uneven lengths.
+- **Tests (software drawing, on a busy machine):**
+  - `tests/beard.cjs`: ALL PASS, 72 checks, no page errors (about 10 minutes). In 3,000 calm shaves about 4 % draw blood, cold and dark about 46 %, everything against him about 87 %. Growth never moves more than 0.18 mm in an hour. Pictures: `qa/beard/play.jpg`, `qa/beard/lengths.jpg`.
+  - `tests/beard-look.cjs`: ALL PASS, 16 checks, the goatee and three uneven beards with it. `tests/eagle-eye.cjs`: ALL PASS, 19 checks. These two and `beard.cjs` ran on the newest merge (Himal, true light, the plants, the supper).
+  - One merge earlier: `tests/mateo-model.cjs lab`, `tests/alvaro-outfit.cjs` (its bath check skipped itself: not standing in water there) and `tests/dragon-tree.cjs`: ALL PASS. `tests/smooth-frame.cjs`: 12 pass, one line fails, "redraw the sun shadow lazily (NaN drawn, NaN skipped)"; it failed before the beard too (the test's own time limit; mended 26 Dec).
+  - In the running game, by small scripts and looked at: growth over 14 days, Lisuna straight after him (bare face, no beard row, his length waits), death with a long beard, cap on and off, other outfits, wet, salted and bloody, lowest quality, a phone's screen upright and on its side.
+  - `tests/story.cjs` ALL PASS on the live build, 26 Dec. `tests/gil.cjs` ALL PASS on it too (15).
+  - **Not tried:** a real phone, a real controller, a real graphics card, a real finger on the glass. The scraping sounds were never listened to. A shave takes about a second a stroke; nobody has judged the feel of it.
+- **Seen, not from the beard, not mended:** a scene opened from the list of actions shows the pad's gold ring round its words until the next press. When the days of a moustache and tuft are over it turns into a natural beard with bare cheeks, another file, so its form changes at a glance.
+- **Next:** 1. apply the brief pages (`tools/briefs/lead_page.py`); 2. lip, chin and cheeks cut each to a length the player picks, as in the game Jessie named; 3. a barber on the island, and shaving for other men; 4. HAIRGROW16.
+- **After the last merge** (26 Dec): parts 1 to 3 of `tests/beard.cjs` run again on the version that went live, 37 checks pass; title screen opened.
+- **Seen while testing, not from the beard, and mended on 26 Dec:** his and Gil's skin was yellow and flat by day after the merge with the true light (see True light, above). `qa/beard/play.jpg` was taken again after it.
+
+## His own sleeve in first person, and the dyes of his clothes, 26 Dec: LIVE on `main`
+
+- **Why:** the arm before the player's eyes was a rolled tube, so Mateo looked bare-armed in his doublet all through play. Found while checking his clothes; no words of Jessie's about it.
+- **Built:** OWNSLEEVE16 (`source/main/055zzz7t-own-sleeve.js`), asked by `drawJob0` in `055t-hands.js`. It draws the arms of the set he wears (WEAR16) on the forearm 055t has just made. How it works: `docs/HANDS.md`.
+- **Mended with it:** the forearm that pointed at the eye after every fist fight (055t kept the fist's elbow for the tool); a pleat of the wrist's linen that stood off like a thorn (`cuffs()` in `tools/wear/pack.py`; in the live file only those 126 points were moved);
+  the coat's shoulder piece cutting through the sleeve at full reach (`some()` in `055zzz7k-wear.js`).
+- **The dyes** of `mateo-day` are measured on `docs/concepts/mateo/outfit-sheet.png`: each cloth's light against that of the linen beside it. The red was more than twice too light, the coat too green, hose and cap grey.
+- **Tests, 26 Dec:** `tests/own-sleeve.cjs` (new, First Light on the pad), `alvaro-outfit`, `smooth-frame` and `mateo-model` lab rows 2, 4, 8: ALL PASS. `hands` PART=pad: PASS (its way into the story and two waits were out of date: mended). No real phone tried.
+- **Known:** the cloth lies too smooth on his arms, the coat's edges are ragged, the pouch is too big, a faint ring shows on the breast of the doublet. **Next:** cut the whole outfit again from the drawing, on his new body (in work on the side), and the lord's clothes after it.
+- `055zzz7t` follows the clothes he has on in the river and in his wrap (bare arm) and falls back to the rolled sleeve for clothes without a sewn set.
+
+## Mateo's hair grows, 25 and 26 Dec: LIVE on `main`
+
+- Jessie, 25 Dec: "Look at red dead 2 beard growing system and try to do something like that"; "do the ones in the other photos I sent, that way there's a hair growth system in the game"; "Use the research on Castilian hair, and his hair texture to build this";
+  "If it's short though most curly hair will just look straight keep that in mind"; "tone it down make it wavy".
+- **Built:** HAIRGROW16 (`source/main/055zzz7o-hair-grows.js`): how long it is, by the game's days, and which of seven heads of hair is drawn for it. HAIRCUT16 (`055zzz7p-hair-cuts.js`): "Your hair" at still water (tie, let down, rinse, butter, three locks with a
+  knife), Gil's shears, goat butter, what the crew, the settlers and the Keilan make of it. How it works and what is made up: `docs/MATEO.md`, section 11. Research: `docs/research/CASTILIAN-FACES.md`, 4.10 and 4.11.
+- **The question "Who?"** goes with `docs/HAIR-AND-LOSS.md`: the Keilan cut theirs for somebody lost. While he shares no words with them (`HH.contact18.canUnderstand`) it is `Hain?` and gestures; every other remark of theirs waits until they do. A scene for people without a common
+  language needs an id that begins with `contact18-`, or 052 puts its own first meeting in its place.
+- **It stands on the beard:** the water's panel (`ALVARO_WEAR.extra`), the hands and the blade (`scene.job` in BEARD16), and Gil's log (`BEARD16.seat`). Whoever changes 055zzz7n looks at `tests/hair-cuts.cjs` too.
+- **Every length is a head of hair of its own**, open and under the cap (`tools/hair/styles`: `shorn`, `shear-crop`, `short-waves`, `dark-waves`, `collar-curls`, `shoulder-curls`, `tied-curls`), any of them wearable by anybody. Between two of them every lock is drawn shorter (`shorten`
+  in 055zzz6za; `least` in a hair's json keeps the shortest hairs). `tools/people/heads.py` packs the shade each throws on his head and the shorn skin.
+- **Saves:** `hair16`, optional. An older save starts with the fifteen centimetres he lands with.
+- **Tests (software drawing, on a busy machine):**
+  - `hair-grows` ALL PASS (7) and `hair-cuts` ALL PASS (56 checks, played on the pad: water, knife, butter, tie, Gil's shears, the settlers' and the Keilan's questions), both on this version, 26 Dec. `beard` ALL PASS (72 checks) on the same build.
+  - The standing checks on the live build (71f7c14), 26 Dec: `story` 18, `eagle-eye` 19, `smooth-frame` 13, `dragon-tree`, `people-look supper`, `gil` 15: ALL PASS. No real phone tried.
+  - **Two waits were too short where the processor draws** and failed one run in three for no fault of the game. The first picture of the island holds the page for 70 to 110 seconds there (behind the title, and again at supper), most of it in the software renderer: `tests/wild-arrivals.cjs` and `tests/people-look.cjs` now wait up to 300 seconds, and the shadow step of `tests/smooth-frame.cjs` 180 (its "NaN" was a step that had not come back yet). How long that first picture takes on a real phone is not measured; the game makes its drawing programs one after another there, so it is worth looking at.
+- **Next:** 1. the same for the crew and the settlers, whose hair does not grow; 2. lines recorded; 3. a barber on the island.
+
+## Every heir is a person of their own, 25 Dec: BUILT
+
+- **The fault:** whoever took over from the founder kept his marks, so after a second an eighteen-year-old daughter was drawn with her father's body and face, spoke with his voice, and his numbers were written over hers in the save.
+- **The mend:** `055zzz7j-heirs-face.js` (HEIRFACE16). The marks go with the person who is played, and a son is no longer greeted as Doña. An old save is mended once when it loads: everything that is still his number is drawn
+  again from the parents by the same seeded mix as at birth (LIN119).
+- **What cannot come back in an old save:** hair style, build, beard and how broad or slight they are were never written down at birth. They are drawn again from the person's own number: the right sex, always the same, not the very numbers of birth.
+- **Two small faults met on the way, mended:** drawing a finger or the mouse across Álvaro's reflection threw an error and never turned him (`055zy`, `drag` was a constant), and the day the islanders hold back bread failed (`002`,
+  `stockAdd` was a constant that `011` replaces). The first is checked in `tests/alvaro-outfit.cjs`; the second only by reading the code.
+- **Test:** `node tests/heir-roads.cjs daughter son oldsave` (each about four minutes; they can run side by side, two at once). `daughter` leaves its world in the temp folder and `oldsave` starts from it if it is there. The other parts
+  of that file (`roads`, `saves`, `page`, `mix`, `trueold`) belong to the character creator, which is **not built here**: they need its files and stop or skip without them.
+- **Next:** this is the first piece of the heirs' character creator (Jessie, 25 Dec). The rest lies in `handoff/2026-12-25/creator` on `claude/quirky-shannon-679xsr`, not on `main`.
+
+## The controller at his reflection and in the river, 25 Dec: MENDED
+
+- **The fault:** the walking layout (`055zzz1`, BODYPAD16) went on remapping the pad while the reflection was open: RB made him step aside instead of bringing the view closer, and X never took the cap off.
+- **The mend:** `world()` in `055zzz1` says no while `ALVARO_WEAR.active` or `RIVER_BATH.active`. **Any new screen that reads the pad inside `padTick` and is not a menu has to be named there.**
+- **Test:** `tests/alvaro-outfit.cjs`, all of it on the controller.
+
+## Aulinai's new model, and Lisuna's dress in her own colours, 25 Dec: BUILT
+
+- Jessie, 25 Dec: "Have her wear the Same outfit as [Lisuna] but in Different color"; "Make sure the colors still make sense, and she has slight variations, and tears that lisuna doesn't have". 24 Dec: "make sure aulinai has
+  pale skin"; "Keep the brown model too just in case we do flashbacks".
+- **Built:** her own pale face, body and hair (`aulinai` in `OWN` of 055zzz7b and 055zzz6zb, hair `temple-plaits`), and the dress (`tools/people/dress.py`, drawn by `SEWN` in 055zzz7b). What she wears, why those colours and where the tears are:
+  `docs/CLOTHING.md`, "Aulinai's dress". GARB16 makes only the cord and the braid at her wrists (`PEOPLE16.sewn(name)`).
+- **The first time she is seen** (`reveal16` and `greeting16` in 055zzzb): the hand now comes up beside her head. It used to rise in front of her face, and the light hung at the lens like a flash, so her skin was one flat white. The light is now a moon,
+  high and to one side. Her other arm hangs beside her; left to the idle it swung in through the skirt.
+- **The old skirt no longer flashes.** Whoever takes a new pose gets new hanging clothes in the middle of that very drawing (032, `isw117State`), so the first picture still had the old skirt in it, for one frame on a fast machine and more on a slow one.
+  055zzz7d now takes it out as it is made. The check for it in `tests/aulinai-look.cjs` fails on the build before ("skirt, tie, tie") and passes on this one.
+- **For a flashback:** set `dn.before16 = true` on her: the brown model (`aulinai-before`), the dress whole, the cord but no braid. No scene uses it yet.
+- **Also changed:** `uPale16` in 055zzz7a: skin as pale as hers was lit as linen on arms and legs. Dirt and blood on everyone who has this light now come in patches of every size, fixed to the skin, instead of a grid.
+- **Two faults a review found before it went live, both fixed:** every story shot draws her with `pale` and in a pose. `pale` skipped GARB16, so on the shore and in the ravine her old clothes were drawn over the dress and neither cord nor braid was
+  there; someone in a pose keeps their hanging clothes under another key (`uid:act`), so the old skirt came through. Now a sewn dress decides it alone, also with Cloth and hair on "Still". The Pale without a name in the story keep their rags.
+- **The light on both dresses** no longer follows the wearer's jaw (055zzz7b and 055zzz7: the dress was marked as the inside of a mouth). She loads during supper (`LATER`), and gives up her place on a phone once she has been seen.
+- **Remake the dress:** `OUT=/some/folder python3 tools/people/dress.py aulinai` (needs numpy, scipy, Pillow; node with meshoptimizer for the far version). Again whenever her body changes.
+- **Tests:** `tests/aulinai-look.cjs` (files, both Aulinais beside Lisuna, near and far, two of her story poses drawn as one of the Pale, cloth set to Still, a missing file). `tests/aulinai-ravine.cjs` plays "Follow Aulinai" on the pad from the edge of the light to "You cut it." and looks at what is drawn on her (about four minutes). Pictures: `qa/aulinai-look/`.
+- **Run on this build, 25 Dec, all passing:** `aulinai-look`, `aulinai-ravine`, `story`, `lisuna-body`, `eagle-eye`, `lisuna-night` (supper to canoe), `keilan-clothes` for
+  all but one point: when Willa runs, stooped, the test's lowest three places on the chest lie on her bare belly under the band. Her chest is covered (looked at), and it is the same in the version before. Run just before the last small changes (her greeting, that light, the old skirt), also passing:
+  `lisuna-days`, `PART=strand lisuna-cinema-play`, `people-look`, `dragon-tree`, `smooth-frame`. On a busy machine `story` can time out on its very last check, the title; that page was opened by itself and is right.
+- **`story`, "dry, stationary start", can fail on some islands (1.1 to 1.4 m off the landing spot):** it is not a slide. The test goes on pressing A for a moment after he is ashore, and A before a ledge climbs it (he stood one block higher, on flat ground).
+- **Known:** past 22 m (10 m on phones) the old body and a plain version of the clothes are drawn. No real phone tried. Lisuna's own dress still smears at the hips and shoulder, because one photograph from the front covers every side; the same tool could paint
+  it again. Not done, not asked for.
+
+## "You cut it.", and the braid on Aulinai's arm, 25 Dec: BUILT
+
+- Jessie, 25 Dec: "I like the you cut it line add it to the script, and yes to her wearing the braid". Before that: Lisuna's hair "was at her feet and she cut it when aluinai went missing". The whole idea of hair as loss, what is
+  decided and what is only planned: `docs/HAIR-AND-LOSS.md`. **Read it before touching anyone's hair length.**
+- **Built:** the ravine (`055zzz6`, `cutIt()`): one more page, "Hold still.", then Aulinai says "You cut it." The first strand (`055zzzc`, `braid()`): "Turn her other hand over." The third morning mentions it without naming it, and only if she saw it. `story.strandBraid` is new and optional.
+- **Corrected the same day** (Jessie: "She cut her hair in the woods and alunai found it"): the braid was not left at Aulinai's door, which had been a guess [G]. The first strand now says "It’s mine. I cut
+  it in the woods, and left it where it fell. She found it." That she left it where it fell, on the day Aulinai went missing, is still [G]. The story docs, the voice script's note, the Language brief and the
+  Game Bible say the same.
+  Her arm (`055zzz7d`, `cuffs()`, `w.wrist`, right arm): a real three-strand plait, five turns, with loose hairs; `ribbon` takes `thin` (thinner towards its end).
+- **Voice script:** `aulinai_ravine_cut_01`, "Si kesilka." (checked right), in `docs/scripts/lisuna/day-01/follow-aulinai/`. Not recorded. When it is: a row in the takes of `055zzzzy-supper-voices.js`, and the count of 59 in its tests goes up.
+- **Tests:** `tests/lisuna-days.cjs`, `tests/aulinai-ravine.cjs` (plays to the line on the pad), `tests/aulinai-lead.cjs` (the same after the whole supper; on a busy machine it can stop at the memory's timing check, before her part), `PART=strand` of `tests/lisuna-cinema-play.cjs`.
+- **Not built:** the close-up of Lisuna's hair on "You cut it." (Jessie, 25 Dec: "a cinematic close up shot of lisuna hair as she says, you cut it", "Or just write a note"; written as shot C04b and in `docs/HAIR-AND-LOSS.md`). Lisuna's hair length, the question whether she will cut it, the others cutting theirs. Being designed by the crew agent (branch `claude/quirky-shannon-679xsr`).
+
+## Gil's model, hair and sewn clothes, 25 Dec: BUILT
+
+- Jessie, 25 Dec: "Can you finish just his model that way that part of the mission doesn't look weird?"; "Work on his model and work on his clothing ... to the same caliber that the [Keilan] people are"; "Make Gil skinny
+  from not eating but still stocky with a beer belly from over drinking". **Gil is done here. Mateo, Hesa, Tavi and the rest of the crew stay with the crew agent** (branch `claude/quirky-shannon-679xsr`, `handoff/2026-12-25`).
+- **Built from that handover:** its tailor's tools (`tools/wear`), WEAR16 (`055zzz7k-wear.js`, newest version, unchanged but for the cap and the colour of patches) and its people tools. When the crew agent merges: keep both sides.
+- **New or changed here:** `tools/people/cast/gil.py` (gaunt limbs and face, wide frame, belly, wine flush), `tools/hair/styles/forward-crop.py` (crop and beard; `calm` in `groom.py` and `strips.py` keeps neighbouring hairs close in colour),
+  `tools/wear/sets/gil-day.py` (his clothes), `solids.cap` (a felted cap for any head), `cut.py` `tuck` (an under layer never pokes through an upper one), `pack.py` (skin behind a neck slit is kept), `bake.py` (a loop that overwrote its own data).
+  `WEAR16.hat` / `api.capped`: the cap cuts the hair at its edge and replaces the old hat of `031`. His hand in the caught shot now lies over her shoulder (`055zzzzzt`, `HIM.roll`).
+- **Remake him:** `person.py`, then hair, `skin.py`, `body.py`, `pack.py` (order in `tools/people/README` and the handover's `team/person.sh`); after `pack.py` put `hands.work = .42` back into `game/characters/people/gil.json`. Then `cut.py gil-day`,
+  `bake.py`, `pack.py` in `tools/wear` (about four minutes together). The clothes must be cut again whenever his body changes; colours, cap, belt and purse only need the last two.
+- **What went wrong on the way, so nobody repeats it:** seams were joined the wrong way round when the net was made finer, so gores and cuffs fell off (fixed in `cut.py`, which now says how many it turned); hose slid off thin hips
+  (a laced waist); cutting through sitting and bending let cloth creep through thin limbs, so he is cut standing only (`LEARN = False`, `S.skip`). `cut.py` stops by itself if a garment has come off.
+- **Never half dressed:** `ONLY` in `055zzz7k-wear.js` lists people whose old clothes don't fit their new body: they get both at once or neither. Add every new person there.
+- **Docs:** `docs/CLOTHING.md` ("Gil's clothes, cut and sewn"), `docs/research/DRINK-AND-HUNGER.md`, `docs/research/CASTILIAN-DRESS.md`.
+- **The caught shot:** on a slope the ground code (024) planted his feet on the rock below her, up to 25 cm too low, and his hand came off her. In that shot only he now stands at her height (`noGround118`), and he bends down when she kneels (`STOOP`).
+- **Tests on the virtual controller, 25 Dec:** `gil.cjs` (new: his files, the crawl and the catch on the stick, sixteen pictures, a phone, clothes on and off), `the-moment`, `landing-crawl`, `story`, `eagle-eye`, `dragon-tree` and `people-look` all pass, `smooth-frame` alone on the machine too. `story`,
+  `landing-crawl`, `eagle-eye`, `dragon-tree` and `people-look` ran just before the last touches (his pose in the caught shot, the colour of shade and boots); `gil` ran on the final build. Pictures: `qa/gil`.
+- **Known:** no real phone or graphics card tried. Past 22 m (10 m on phones) his old body and clothes are drawn, so he changes at that distance.
+- **Found on the way, not from this work:** `tests/keilan-clothes.cjs` fails for willa-reed (a strip of skin at the left hip when she runs or kneels). It fails the same on `main` before Gil (4ba966b). For whoever has the Keilan's clothes (GARB16).
+- **Next for whoever gives the rest of the crew their models:** 1. a cast file like `tools/people/cast/gil.py`; 2. a pattern like `tools/wear/sets/gil-day.py`; 3. their name in `WHO` and `ONLY` of 055zzz7k-wear.js, `OWN` of 055zzz7b and 055zzz6zb;
+  4. a copy of `tests/gil.cjs` for them.
 
 ## Castilian men and the children of the Pale, 25 Dec: STORY NOTE, NOT BUILT
 
@@ -27,7 +298,7 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   `tests/keilan-clothes.cjs` (all fifteen but Oswin, a child of nine and one of fifteen, five poses, front and back), `tests/keilan-look.cjs`, `tests/story.cjs`, `tests/eagle-eye.cjs`, `tests/dragon-tree.cjs`, `tests/smooth-frame.cjs`
   and `tests/wounds.cjs` ALL PASS. Pictures looked at: `qa/keilan-clothes/`, `qa/people-look/`, `qa/keilan-look/`. Blood on the new clothes was looked at in the lab (`qa/keilan-clothes/blood.jpg`): it soaks and runs. No real phone tried.
 - **Known, being fixed next:** blood and wounds land on the clothes but not yet on the bare skin of the people with new models.
-- **Next:** the faults named in `docs/CLOTHING.md`, then the villagers one by one, Lisuna's and Mateo's own outfits, the Castilians.
+- **Next:** the faults named in `docs/CLOTHING.md`, then the villagers one by one, Lisuna's own outfit, the other Castilians (Mateo and Gil are done).
 
 ## Lamp light on brown skin, the words beside the canoe and at supper, 25 Dec: BUILT
 
@@ -148,7 +419,7 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   3. *Cuts Jessie approved on 23 Dec (docs/THE-CALLING.md), still in the game:* the random draw in `tcStart112`, the car chase and punch (054m), the coins, goods and
      standing paid for people given to the cave (`ofGift112`, 054n). In their place: people given to it come home weeks later, hungry, to your door.
   4. *Terrain:* black sand looks reddish and patterned at low sun; glare at golden hour; a hard dashed shadow line; orange crates on the landing beach and a plain
-     crate on the common; a hard line between deep blue and teal water; egg-shaped stones near 162,169 and 170,165; neon ferns; the grass pattern changing along a hard
+     crate on the common; a hard line between deep blue and teal water; egg-shaped stones near 162,169 and 170,165; the grass pattern changing along a hard
      diagonal near 182,167; dark rectangles near 204,259; a checkered floor patch near 176,153; foam with hard edges on the night beach; a bare tree standing in the
      sea off Ralena's strand. Coordinates are for island 905357006.
   5. *Mission shots:* two to four composed shots a scene. A first try is `055zzzzzc-shots.js` on `claude/intelligent-planck-7e918e`, never run.
@@ -162,10 +433,9 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   moonlight, and a supper that opens on a finished place. **Willa Reed** (24 Dec, late): old, white braid wound at the nape with her bone shawl pin. **Soren Moss** (24 Dec, late): 86, long loose white hair with a thin plait, full white beard, the deepest lines of anyone.
   **Toma Fen** (24 Dec, late): 32, broad gentle face, tight curls, short beard, the clay cuff's hand (clothes and cuffs came on 25 Dec, see above).
   **Ten hairstyles on Lisuna's own head** (24 Dec, late): `HAIRSET16.wear('two-braids')`, buttons in `charlab.html?lisuna`; her story hair is unchanged (`055zzz7e-hair-set.js`, tests/hair-set.cjs).
-- **Being made, side by side, not in the game yet:** models for Aulinai (pale), Oswin, Amara, Lina, Kellan, Bram, Nessa and Tobin (`tools/people/cast/`,
-  `game/characters/people/`, `game/characters/hair/`) (the clothes are live since 25 Dec: the section above); and Mateo:
-  head, skin, body and arms in the same light (`055zzz7f-mateo.js`), full dark curls and a soft wool cap (`055zzz7g-cap.js`). His hair turns from gold to dark brown because his card says so
-  (`pc.founder`, Jessie 23 Nov 2026). Each goes to `main` as soon as it is done.
+- **Being made, side by side, not in the game yet:** models for Amara, Lina, Kellan, Bram, Nessa and Tobin (`tools/people/cast/`,
+  `game/characters/people/`, `game/characters/hair/`) (the clothes are live since 25 Dec: the section above). Mateo is done (first section of this file).
+  Each goes to `main` as soon as it is done.
 - **To put a finished person in the game:** their files, their name in `OWN` in `055zzz6zb` and `055zzz7b`, in `WHO` in `tests/people-look.cjs`, a row in
   `docs/research/PEOPLE-LOOK.md`, a brief page; read their card in `game/story/cast.json` and "The fifteen" first, and look at them in the game.
 - **Then, in this order:** the new clothes on Aulinai and Oswin, on the others without new models until today, on the five who had them, on the villagers; children covered from
@@ -204,7 +474,7 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   2. The rest of her people's models, in that same order, one push each. Jessie, later the same day: "do all of this work at the same time".
   3. Polish on these six: the pale speck at the corner of the mouth, bodies a little more orange than faces, Dara's angular curls, the
      ends of Oren's beard, a pale streak on his forearm.
-  4. Mateo: his hair and cap, then the same skin and light as these.
+  4. Mateo: done on 25 Dec (first section of this file).
 - Seen, not looked into: (a) in the first seconds of the supper on a slow machine, house walls and a crate can show as raw blocks while the
   world loads; (b) `tests/story.cjs` on the merged build stopped passing at "dry, stationary start": on that island the founder slides 1.4 m
   down a steep bank (grade .70) at the canoe; the rest of that run was not finished; (c) `tests/smooth-frame.cjs` gives "NaN" at its lazy

@@ -11,7 +11,7 @@ The new ones are made by `tools/scripts/voice_script.py` from `tools/scripts/mis
 | Mission | In the game's Story list | Voices |
 |---|---|---|
 | [A Place at Supper](lisuna/day-01/a-place-at-supper/) | The birthday supper | recorded, playing |
-| [Follow Aulinai](lisuna/day-01/follow-aulinai/) | Follow Aulinai | 2 recorded, 2 to record, 3 optional |
+| [Follow Aulinai](lisuna/day-01/follow-aulinai/) | Follow Aulinai | 2 recorded, 3 to record, 3 optional |
 | [Crawl to the Trees](lisuna/day-01/crawl-to-the-trees/) | Crawl to the trees | 12 recorded, 3 to record, 1 optional |
 | [A Light to Come Home To](lisuna/day-01/a-light-to-come-home-to/) | Reach the homecoming light; Go home to Ralena | 13 recorded and hooked up, 3 optional |
 | [A Broken Thread](lisuna/day-01/a-broken-thread/) | Find Asha on the spring path | 6 recorded and hooked up |
@@ -26,6 +26,17 @@ The new ones are made by `tools/scripts/voice_script.py` from `tools/scripts/mis
 | [The First Encounter](lisuna/day-03/the-first-encounter/) | Approach the Castilian unseen; Survive the Pale One | 12 to record, 12 optional |
 | [Where Have You Been](lisuna/day-03/where-have-you-been/) | plays straight after The First Encounter | 44 to record, 5 optional |
 | [The Hungry Men](lisuna/open/the-hungry-men/) | Optional, any open day. **Not built**: the script came first | 53 to record, 9 optional |
+
+## Mateo, the freed route, in story order
+
+Scripts only; none of these is built, and each waits for Jessie's read.
+
+| Mission | When | Voices |
+|---|---|---|
+| [What Did He Say](mateo/voyage/what-did-he-say/) | a memory of the voyage | dialogue sheet |
+| [What She Said](mateo/ash-vale/what-she-said/) | after the woods: Hesa's bargain and the wedding. Its last part, *the page*, plays once Gil is gone | 97 to record, laid out for a phone |
+| [What You Paid For](mateo/ash-vale/what-you-paid-for/) | Gil wants Tavi back | dialogue sheet |
+| [Four Men](mateo/ash-vale/four-men/) | the camp looks for whoever killed Gil | dialogue sheet |
 
 ## Castilian, sounded out
 

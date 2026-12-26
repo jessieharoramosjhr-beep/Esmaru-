@@ -70,6 +70,7 @@ const FL16 = (() => {
     O.nsrc = 0; const cx = camEx, cz = camEz, R2 = 62 * 62;
     for (const p of props) { const t = p.t; if (!t || !(t.emit > 0) || !t.parts) continue; const fq = flamePart(t, p.tid); if (!fq) continue; const dx = p.cx - cx, dz = p.cz - cz; if (dx * dx + dz * dz > R2) continue;
       const r = (p.rot || 0) * Math.PI / 2, cs = Math.cos(r), sn = Math.sin(r); if (!p._fid16) p._fid16 = 'p' + p.id;
+      if (HH.rooms16?.ash?.(p)) { add(p._fid16, p.cx, p.y + .10, p.cz, .34, 'fire'); continue; }   /* a hearth in a whole Keilan room burns in its own ash (055zzzzzzh) */
       add(p._fid16, p.cx + fq[0] * cs + fq[2] * sn, p.y + fq[1], p.cz - fq[0] * sn + fq[2] * cs, Math.max(.22, Math.max(fq[3], fq[5])), p.tid === 'torch' ? 'torch' : 'fire'); }
     const cf = BID.campfire; if (cf) { if (!O.cfScan) scanCF(); for (const [k, L] of lights) { if (typeof k !== 'number' || world[k] !== cf) continue; const dx = L.x + .5 - cx, dz = L.z + .5 - cz; if (dx * dx + dz * dz > R2) continue; add(cid('b', k), L.x + .5, L.y + .08, L.z + .5, .55, 'fire'); } }
     for (const f of fires) { const dx = f.x - cx, dz = f.z - cz; if (dx * dx + dz * dz > 170 * 170) continue; const H = houseEm(f), b = f.burn || 0, out = 1 - Math.min(1, f.out || 0);
@@ -111,6 +112,7 @@ const FL16 = (() => {
         x = s.x + Math.cos(a) * r + Math.cos(yw) * sd; z = s.z + Math.sin(a) * r - Math.sin(yw) * sd; y = s.y + .95 + (Math.pow(R(), .8) * 1.45 - .85) * cov; } }
     else if (s.bx || s.bz) { const u = (R() - .5) * s.D; x = s.x - s.bz * u + s.bx * .1; z = s.z + s.bx * u + s.bz * .1; y = s.y + R() * .5; }
     else { const a = R() * 6.2832, r = Math.sqrt(R()) * s.D * (s.torch ? .3 : s.big ? .45 : .38); x = s.x + Math.cos(a) * r; z = s.z + Math.sin(a) * r; }
+    /* somebody running: born all along the way they came since the last step, not all where they are now (at a slow frame rate nothing trailed) */ if (s.body && Math.abs(s.dx) + Math.abs(s.dz) < 2.5) { const u = R(); x -= (s.dx || 0) * u; z -= (s.dz || 0) * u; }
     const life = s.body ? .28 + R() * .3 : (.38 + R() * .32) * Math.sqrt(s.Lr / .6) * (s.big ? 1.15 : 1), v0 = (s.body ? .9 : s.Lr / life) * (.45 + R() * .25);
     TP[o] = x; TP[o + 1] = y; TP[o + 2] = z; TP[o + 3] = 0; TP[o + 4] = v0; TP[o + 5] = 0; TP[o + 6] = 0; TP[o + 7] = life;
     TP[o + 8] = s.body ? .12 + R() * .12 : s.D * (s.torch ? .75 : s.big ? .3 + R() * .3 : .2 + R() * .2); TP[o + 9] = s.body ? .3 + R() * .4 : s.Lr * (.38 + R() * .34);
@@ -178,10 +180,10 @@ const FL16 = (() => {
       push(SM[m], SM[m + 1], SM[m + 2], sz, SM[m + 9] * 1.3 + SM[m + 6] * SM[m + 13], 1, k, sz * 2, warm, op, SM[m + 9], type); }
     for (const s of map.values()) { if (!s.seen) continue; const g = (s.kind === 'big' ? 4.2 : s.big ? 1.4 + s.D * 1.4 : s.torch ? .9 : s.body ? 1.3 : 1.6 + s.D) * (.85 + .25 * s.puff) * Math.min(1, .3 + s.g);
       push(s.x + s.cx * .3, s.y + s.Lr * .35 + (s.body ? .7 : 0), s.z + s.cz * .3, g, 0, 1, 0, g * 2, 1, Math.min(1.2, .55 + s.heat * .5) * Math.min(1, s.g + .2), 0, 3);
-      if (!s.torch && !s.body && !(s.bx || s.bz) && s.y < 400) push(s.x, s.y + .02, s.z, s.D * (s.big ? .5 : .62), 0, 1, 0, 0, 1, Math.min(1, s.g + .3), (s.x * 7.1 + s.z * 3.3) % 50, 4); }
+      if (!s.torch && !s.body && !(s.bx || s.bz) && s.y < 400 && !HH.rooms16?.bed?.(s.id)) push(s.x, s.y + .02, s.z, s.D * (s.big ? .5 : .62), 0, 1, 0, 0, 1, Math.min(1, s.g + .3), (s.x * 7.1 + s.z * 3.3) % 50, 4); }
     for (let i = 0; i < O.nt; i++) { const t = i * TS, vx = TP[t + 3] * .6, vy = TP[t + 4], vz = TP[t + 5] * .6, l = Math.hypot(vx, vy, vz) || 1, k = TP[t + 6] / TP[t + 7];
       push(TP[t], TP[t + 1], TP[t + 2], TP[t + 13], vx / l, vy / l, vz / l, TP[t + 14], TP[t + 15], Math.min(1, k * 8) * (1 - Math.pow(k, 3)), TP[t + 11], 0); }
-    for (let i = 0; i < O.nsp; i++) { const p = i * SPS, nx = SP[p] - camEx, ny = SP[p + 1] - camEy, nz = SP[p + 2] - camEz; if (nx * nx + ny * ny + nz * nz < .9) continue; /* one right at the lens is a bright bar across the picture */ const v = Math.hypot(SP[p + 3], SP[p + 4], SP[p + 5]) || 1; push(SP[p], SP[p + 1], SP[p + 2], .006 + SP[p + 11] * .007, SP[p + 3] / v, SP[p + 4] / v, SP[p + 5] / v, .03 + v * .035, /* a glowing crumb a centimetre across. They were 7 cm and read as yellow bars (claudeA, 24 Dec) */ SP[p + 11], 1, SP[p + 9], 1); }
+    for (let i = 0; i < O.nsp; i++) { const p = i * SPS, nx = SP[p] - camEx, ny = SP[p + 1] - camEy, nz = SP[p + 2] - camEz, d2 = nx * nx + ny * ny + nz * nz; if (d2 < .9) continue; /* one right at the lens is a bright bar across the picture */ const v = Math.hypot(SP[p + 3], SP[p + 4], SP[p + 5]) || 1; const sw = Math.max(.0017 + SP[p + 11] * .0018, Math.sqrt(d2) * .0009); push(SP[p], SP[p + 1], SP[p + 2], sw, SP[p + 3] / v, SP[p + 4] / v, SP[p + 5] / v, sw + v * .010, /* a glowing crumb a few millimetres across, never under a pixel, drawn out by as much as it flies while a shutter is open (1/50 s). Across a room the centimetre ones read as gold bars */ SP[p + 11], 1, SP[p + 9], 1); }
     FX119.n = o / 12; return FX119.n;
   }
   /* ---------- shaders ---------- */

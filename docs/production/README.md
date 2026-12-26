@@ -1,5 +1,7 @@
 # Production library
 
+[**Unfinished work and agent claims**](../unfinished-work.md) — Find open tasks, source branches, pending decisions and the latest checkpoint for each claim.
+
 Use the discipline pages as **folders of entry points**, with links to the actual canonical files. They intentionally do not copy assets or relocate paths required by the game, build, tests or old handoffs.
 
 | Production area | What you find |

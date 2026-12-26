@@ -2,6 +2,10 @@
 
 This is the standard for every change, by Claude or any other agent. The rules below are Jessie's own.
 
+## Update the work sheet throughout every task
+
+Open [Unfinished work and agent claims](docs/unfinished-work.md) before starting and follow [the checkpoint instructions](AGENTS.md#keep-the-unfinished-work-sheet-current). Claim the task immediately. Update and push the sheet as you work, after each meaningful change, test run or blocker, and before any pause or handover. Always leave the last working state, what failed or remains untested, the branch and checkpoint, and one concrete next step. Keep the detailed handoff too. Do not wait until the task is finished.
+
 ## The bar
 Esmaru is a survival game on a 1400s Canary island, and it is not light-hearted. Every feature has to feel like part of
 one living world, behave the way the real thing would, and show up in gameplay, animation, dialogue and sound, not only in
@@ -46,6 +50,12 @@ Each system shows in all four of these:
   until they arrive.
 - **Dialogue:** lines for each stage, warnings (the Keilan in their own language, `KEILAN72`), and reactions from
   witnesses, crew and family. The island remembers.
+  - **Captions are only what somebody says** (Jessie, 26 Dec 2026: "You should be able to see it from what they're doing,
+    and then the caption should only be what they're saying."). In a scene, show the story by what people do, by a thing
+    in the picture or by a face. Never narrate it under the picture.
+    Lisuna's small thoughts are the exception, heard and captioned (Jessie, later on 26 Dec 2026: "her thoughts can be said
+    with captions and voice but never her describing the whole scene like the player isnt playing it, just like small
+    thoughts to bring the scene further").
 - **Sound and look:** audio cues, the field texture, and particles.
 
 ## 4. A mortal, serious world

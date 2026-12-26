@@ -160,7 +160,7 @@ What each person carries into a scene:
 | Oswin | still human, still remembers | "Oren. Did you keep it dry?"; the head tilt; hunger he is ashamed of |
 | Dara | the truth, and only what was seen (-tha) | stillness; asks what you saw, never what you think |
 | Ralena | knows more than she says | "Then she isn't missing. I will move her name." |
-| Aulinai | silence | never speaks; the gesture with the bread is hers |
+| Aulinai | silence | has one line in the whole act, “You cut it.” (two words in Keilan), and no more; the gesture with the bread is hers |
 
 ## 3. The tools, and where each goes in our story [G]
 
@@ -289,7 +289,7 @@ What each person carries into a scene:
 | Beat | What the player should feel | Camera | Sound and music | Hands | Hour and light |
 | --- | --- | --- | --- | --- | --- |
 | Supper, the bread | warmth, before the loss | close and tender (25°), no cuts while she divides the bread | the hearth, no score | choose to keep half | 17:24, firelight |
-| The second knock, the ravine | hope with dread under it | behind her shoulder, low | surf windows, the knock motif | crouch, answer the knock | dusk into night |
+| The second knock, the ravine | hope with dread under it | behind her shoulder, low; on "You cut it." a close-up of Lisuna's hair, from the cut ends down to her feet (noted 25 Dec, not built) | surf windows, the knock motif | crouch, answer the knock | dusk into night |
 | The first strand (optional) | grief nobody sees | wide and far; one close shot only if she sits | silence, then the harvest song once, one line short | tap twice: no answer | the hour she comes |
 | Over the fold wall | horror turning to tenderness | wide over the wall, then Oren's hand, then Oswin's eyes | the goats, louder at the wall | knock or look | 07:15, cold early light |
 | Keep or tell | weight | a slow push-in on Lisuna | the goats drop away | the choice | 07:15 |
@@ -355,7 +355,7 @@ All of it is in `source/main/055zzzf-lisuna-cinema.js` (HH.lisunaCinema), plus t
 | Sound from inside: the unheard name (§3.4) | Dara's card is held at least 4.6 s; everything drops to 4% except low wind and Oswin's breathing. | The treeline / Dara. |
 | Hold for the arm (§3.8) | "Put your arm between them" needs A held for 1.25 s (or Enter, Space, a long press). A tap does nothing. At 8 s the footer says what to do; at 16 s Asha takes the bite. | A tap does not commit; the hold fills and commits; the held A does not skip the next scene. |
 | The rope in the hands (§3.8) | Past 0.55 tension the pad rumbles, harder as it tightens, at most three times a second, behind the Haptics setting. | 10 rumbles while hurrying. |
-| The knock with no answer (§3.8) | On the first strand, after the knock was learned, "Tap twice on the stone beside her" is offered once; nothing answers; then only the cape or the tide. | The strand. |
+| The knock with no answer (§3.8) | On the first strand, after the knock was learned, she can turn her other hand over and find her own braid; then "Tap twice on the stone beside her" is offered once; nothing answers; then only the cape or the tide. | The strand. |
 
 Also built for the fold in the same pass: a coursed dry-stone wall instead of blobs, Oswin in the Pale look, and Oswin
 tying the ferry knot with empty hands at the treeline (LISUNA-DAYS.md §3).

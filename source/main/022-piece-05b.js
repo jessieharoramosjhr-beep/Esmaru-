@@ -71,11 +71,11 @@ function moths89(dt) {
   for (const L of VX89.lamps) for (let i = 0; i < 3; i++) {
     const ph = i * 2.1 + L.x * .7, sp = 1.6 + i * .5, r = .32 + .2 * Math.sin(now * .7 + ph), a = now * sp + ph;
     const x = L.x + Math.cos(a) * r + Math.sin(now * 7 + ph) * .04, y = L.y + Math.sin(now * 1.9 + ph) * .18, z = L.z + Math.sin(a) * r, flap = .35 + .65 * Math.abs(Math.sin(now * 38 + ph));
-    ibAdd('ell81', x, y, z, -a, .045 * flap, .006, .022, .92, .86, .72, .9, .55, 0, 0); ibAdd('ell81', x, y - .004, z, -a, .012, .01, .02, .4, .34, .26, 1, 0, 0, 0); }
+    ibAdd('ell81', x, y, z, -a, .016 * flap, .0022, .0085, .60, .52, .40, 1, .10, 0, 0); ibAdd('ell81', x, y - .0015, z, -a, .0035, .0035, .0085, .26, .21, .16, 1, 0, 0, 0); }   /* three centimetres across the wings, lit by the flame. They were nine and glowed white (claudeA, 26 Dec) */
 }
 /* ---- 6. sun motes ---- */
 function motes89(dt) {
-  if (!live89() || IN.on || CAS.on || bmOn || S.shafts84 === false) { VX89.motes.length = 0; return; }
+  if (!live89() || IN.on || CAS.on || bmOn || S.shafts84 === false || HH.rooms16?.inside) { VX89.motes.length = 0; return; }
   const sk = skyState(), a = phaseOf(tod) * 6.28318, sd = [Math.cos(a), Math.sin(a), .3], f = [-mVr[2], -mVr[6], -mVr[10]];
   const face = Math.max(0, (sd[0] * f[0] + sd[1] * f[1] + sd[2] * f[2]) / Math.hypot(sd[0], sd[1], sd[2])), want = sd[1] > 0 ? smooth(.35, .85, face) * (.35 + .65 * sk.warm) * (1 - WX.r) : 0;
   if (want < .03) { VX89.motes.length = 0; return; }
@@ -83,7 +83,7 @@ function motes89(dt) {
   const now = performance.now() / 1000, wind = windNow();
   for (const m of VX89.motes) { m.x += (wind * .15 + Math.sin(now * .4 + m.ph) * .08) * dt; m.y += Math.sin(now * .55 + m.ph * 2) * .05 * dt; m.z += Math.cos(now * .35 + m.ph) * .08 * dt;
     const dx = m.x - camEx, dy = m.y - camEy, dz = m.z - camEz; if (Math.abs(dx) > 5 || Math.abs(dz) > 5 || Math.abs(dy) > 2.2) { m.x = camEx + f[0] * 3 + (Math.random() - .5) * 8; m.y = camEy + (Math.random() - .5) * 3; m.z = camEz + f[2] * 3 + (Math.random() - .5) * 8; }
-    const tw = .5 + .5 * Math.sin(now * 2.3 + m.ph * 5); ibAdd('box', m.x, m.y, m.z, m.ph, .011, .011, .011, 1, .93, .78, want * .75 * tw, 1, 0, 0); }
+    const tw = .5 + .5 * Math.sin(now * 2.3 + m.ph * 5); ibAdd('ell81', m.x, m.y, m.z, m.ph, .0045, .0035, .005, 1, .93, .78, want * .75 * tw, 1, 0, 0); }
 }
 {  HH.on("drawAmbient:before",function(){ const now = performance.now() / 1000, dt = Math.min(.1, now - (VX89.lt || now)); VX89.lt = now;
   for (const f of [dust89, fire89, moths89, motes89]) { try { f(dt); } catch (e) { logErr?.(e && e.message, 'vx89'); } }

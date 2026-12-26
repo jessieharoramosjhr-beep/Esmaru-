@@ -91,7 +91,7 @@
 | [game/audio/voice/eat16/eat_m_scream_02.mp3](../../../game/audio/voice/eat16/eat_m_scream_02.mp3) | 259353 |
 | [game/audio/voice/gil/CREDITS.md](../../../game/audio/voice/gil/CREDITS.md) | 571 |
 | [game/audio/voice/gil/gil_watch_01.mp3](../../../game/audio/voice/gil/gil_watch_01.mp3) | 40760 |
-| [game/audio/voice/ivo/CREDITS.md](../../../game/audio/voice/ivo/CREDITS.md) | 3660 |
+| [game/audio/voice/ivo/CREDITS.md](../../../game/audio/voice/ivo/CREDITS.md) | 3654 |
 | [game/audio/voice/ivo/ivo_supper_01.mp3](../../../game/audio/voice/ivo/ivo_supper_01.mp3) | 71271 |
 | [game/audio/voice/ivo/ivo_supper_02.mp3](../../../game/audio/voice/ivo/ivo_supper_02.mp3) | 131457 |
 | [game/audio/voice/ivo/ivo_supper_03.mp3](../../../game/audio/voice/ivo/ivo_supper_03.mp3) | 81720 |

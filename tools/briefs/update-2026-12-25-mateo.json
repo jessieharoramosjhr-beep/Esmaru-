@@ -1,0 +1,51 @@
+{
+ "label": "E S M A R U   /   25 DECEMBER 2026   •   MATEO",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Mateo, made new",
+   "sections": [
+    [
+     "His face",
+     "A new model, not the old one repaired. Jessie, 25 December: \"make him look good/attractive\", with \"good facial harmony\", and never feminine. 23, warm olive skin, a square jaw, strong straight brows, deep-set eyes of so dark a blue that they pass for brown in some light, near-black hair in loose waves (\"tone it down make it wavy\"), a beauty mark low on his right cheek.",
+     "qa/mateo/brief.jpg"
+    ],
+    [
+     "The goatee",
+     "He steps ashore with one: \"it's his way of rebelling as he does\". Shaved was the rule for a young gentleman around 1495; a beard was noticed. Lip and chin joined round the mouth, a week's growth on the cheeks."
+    ],
+    [
+     "His clothes",
+     "Cut for his own body from the outfit sheet: white linen shirt, wine-red doublet, an open brown-green wool coat without sleeves but with deep caps over the shoulders, dark brown hose, ankle boots, a big soft brown cap, a belt with a pouch and a dagger. Clothes lie on him. They never stand around him: his waist and his arms must read through them."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Mateo comes ashore unshaven",
+   "sections": [
+    [
+     "What the name asks of him",
+     "Shaved was the rule for a young gentleman. Mateo steps ashore with a goatee and keeps it: \"it's his way of rebelling as he does\" (Jessie, 25 December). It gives people a reason to look twice at a stolen name."
+    ],
+    [
+     "What comes next",
+     "His hair and beard will grow with the days and be cut with whatever blade he has, and people will notice, Gil first. Being built; not in the game yet."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Mateo's model, clothes and beard",
+   "sections": [
+    [
+     "Built",
+     "Body, face, eyes, hands, hair and beard of his own, on the same bones, so every pose and weapon still fits. His old wardrobe is taken in to his body once for each outfit. The old clothes were cut for a waist of 98 centimetres; his is 66. Tests: mateo-model, beard-look, wounds-models."
+    ],
+    [
+     "Good to know",
+     "Past 26 metres (12 on phones), or if a file does not come, the old model is drawn. Blood and wounds now show on the bare skin of everyone who has a model of their own. No real phone tried yet."
+    ]
+   ]
+  }
+ }
+}

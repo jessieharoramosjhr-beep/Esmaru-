@@ -35,7 +35,7 @@ const NAMES16 = { on: true, prayed: 0, hinted: false, err: null };
   function pray(e, V, home, door, withPlayer, already) {
     const d = S118.dead[V.sub], name = d.first || d.name || V.who;
     NAMES16.prayed++;
-    if (!NAMES16.hinted) { NAMES16.hinted = true; try { toast('names16', 'A true name calls home only one of the Keilan. The settlers’ dead are reached by prayer for the soul.', 7000); } catch (_) {} }
+    if (!NAMES16.hinted) { NAMES16.hinted = true; try { toast('names16', 'A true name reaches only one of the Keilan. The settlers’ dead are reached by prayer for the soul.', 7000); } catch (_) {} }
     const run = () => {
       const rec = S118.voice[V.id] || (S118.voice[V.id] = { nights: [], who: V.who, home });
       const ok = (hash72(V.id + dayCount + 'n') % 100) < (withPlayer ? 88 : 50);

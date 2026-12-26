@@ -1,0 +1,169 @@
+{
+ "label": "E S M A R U   /   25 DECEMBER 2026   •   SUPPER ON THE GROUND",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Supper on the ground",
+   "sections": [
+    [
+     "What Jessie asked",
+     "25 December 2026: \"In the first mission, the supper, take the table out and make them eat on the ground sitting cross cross\", and \"Also create animations for the open your hand part\"."
+    ],
+    [
+     "The picture",
+     "No table and no stools at Lisuna's eighteenth supper. Ralena, Asha, Ivo, Dara and Lisuna sit cross-legged in a ring on goatskins round a rush mat. The food stands on the mat in rough red clay: gofio kneaded with honey, goat's milk, dried figs, cheese on a leaf, the cake in slices. A small clay lamp lights the faces from below and a fire burns in a ring of stones behind them. One skin and one full bowl wait for Aulinai.",
+     "qa/supper-ground/1-round-the-mat.jpg"
+    ],
+    [
+     "How bodies sit",
+     "Knees out and low, ankles crossed, lower back rounded, each a little different: Asha's hands rest on her knees, Dara leans on one arm, Ralena keeps hers in her lap, Ivo lets his hang. Skirts lie over the lap and fall past the knee. Nobody sits like a statue: they reach, drink, bite, wipe a finger and laugh."
+    ],
+    [
+     "Light, shadow, weight",
+     "Jessie, the same day: \"the lighting on their clothes and the mat beneath them looks to bright, it should have shadows, lighting, physics\". The lamp lights from its flame, a hand above the mat: a warm pool in the middle, dusk at the edge. Every bowl, dish, shin and hand throws a shadow away from it, and each person throws one over the ground behind. Bodies keep the fire and the sky off one another. Hides and skirts sag and lie on the ground by their own weight. This is the rule for every scene lit by a small flame: light has a place it comes from, it falls off fast, and whatever is in its way has a shadow.",
+     "qa/supper-ground/3b-from-above.jpg"
+    ],
+    [
+     "Getting up",
+     "Jessie, the same day: \"make sure the animations for when they're getting up looks amazing and natural\". Nobody pops up. Ivo, full of cake, puts a hand on the ground, goes over onto one knee, puts both hands on the other and pushes. Asha and Dara rock back, tip forward over their crossed feet and rise hips first, head last. The weight is over the foot that carries before the other one lifts, a foot that is down does not slide, and cloth slides off the lap and falls straight. This is how everyone should get up from the ground from now on.",
+     "qa/supper-ground/8-ivo-gets-up-2.jpg"
+    ],
+    [
+     "Hands tell it",
+     "When Dara says \"Lisuna. Open your hand.\" the camera is Lisuna's own eyes and the hands are hers: two fists, then palms, and a crisp end of the cake in each."
+    ],
+    [
+     "What is documented",
+     "Round rush mats from houses and caves, toasted barley gofio, goat's milk and clay ware are documented for the islands. How people sat to eat is not: that is Jessie's direction. Sources: docs/SUPPER-ON-THE-GROUND.md."
+    ]
+   ],
+   "fixes": [
+    [
+     "until the house, the table and every face are there",
+     "until the house, the mat and every face are there",
+     "part"
+    ],
+    [
+     "At the table the guests watch whoever talks",
+     "At supper the guests watch whoever talks",
+     "part"
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Lisuna's birthday supper, on the ground",
+   "sections": [
+    [
+     "What Jessie asked",
+     "25 December 2026: \"In the first mission, the supper, take the table out and make them eat on the ground sitting cross cross\", and \"Also create animations for the open your hand part\"."
+    ],
+    [
+     "The scene",
+     "The family eats on the ground, cross-legged round a rush mat, close enough to touch. When a guest leaves, their skin and their dish stay behind, and the ring opens until only Lisuna and Ralena are left."
+    ],
+    [
+     "Open your hand",
+     "Ivo cut eight slices and two are gone. Dara holds out her palm. Lisuna has a crisp end in each fist and asks \"Which one?\". The player opens one hand; the other gives her away; Asha laughs behind her hand; Ralena puts a hand to her own breast and says she gave them to her; Ivo throws up his hands.",
+     "qa/supper-ground/4-both-ends.jpg"
+    ],
+    [
+     "What it sets up",
+     "The same crisp ends come back at the end of the night: \"I saved you the other end.\""
+    ]
+   ],
+   "fixes": [
+    [
+     "That is what she carries to the supper table and will not tell Lisuna.",
+     "That is what she carries to the supper and will not tell Lisuna.",
+     "part"
+    ],
+    [
+     "Everyone at the table speaks",
+     "Everyone at the supper speaks",
+     "part"
+    ],
+    [
+     "Back at the table, Ralena breathes",
+     "Back at the supper, Ralena breathes",
+     "part"
+    ],
+    [
+     "After the table",
+     "After the supper"
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Supper: open your hand",
+   "sections": [
+    [
+     "Which one?",
+     "After \"Lisuna. Open your hand.\" two plain lines stand bottom right: LT · Left hand, RT · Right hand. On a keyboard Q and E; on a phone tap the words. The hand the player picks opens. After about three seconds one opens by itself, and the other always opens on Asha's line. Nothing waits and nothing fails."
+    ],
+    [
+     "Eat one",
+     "While her hands are open, Y eats one of the ends out of her palm. Any other food: look at it with the right stick and press Y. It is taken in the hand, bitten and gone."
+    ],
+    [
+     "Getting up",
+     "Lisuna gets up from the ground into the run after Aulinai without a button. The view goes back a little, forward over her feet and then up, as a person does. With reduced motion on it simply rises. The left stick is live once she is on her feet."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "SUPPERMAT16: sitting on the ground",
+   "sections": [
+    [
+     "The pieces",
+     "055zzzzzw: a cross-legged pose worked out from hips, ankles and knees for any body; getting up; hands put somewhere exact with elbow and palm; skirts over a lap; the mat, clay, food, skins and hearth baked once and drawn in one call. 055zzzk: who sits where and what each does on each line."
+    ],
+    [
+     "Getting up",
+     "SUPPERMAT16.ways: 'cross' (over the feet) and 'kneel' (a hand and one knee), each a table of keys for hips, back, head, both feet and both knees. pose(A, D, 0 to 1, way) poses it, off(o, way, u) says where the hips are by then, eye(o, way, u) gives the same movement for a first-person view. Feet are kept flat by turning them on the shin in three axes; the rig takes A.feet[6] and [7] for the third."
+    ],
+    [
+     "Use it elsewhere",
+     "SUPPERMAT16.pose(A, D, 0) in a pose hook seats somebody, 1 has them standing. SUPPERMAT16.hands(dna) must be called each frame and gives that person's hands. make, show and put lay the spread."
+    ],
+    [
+     "Light round a small flame",
+     "LEADSKIN16.near = { n, a, m } gives skin, hair, cloth and hands up to twelve balls that stand in the lamps' light (lsHide) and close off the sky (lsRoof), within a few metres of a point. It is null everywhere else and then costs one comparison. The mat's own shadows are baked once by SUPPERMAT16.make. A program that defines LSOWN before LEADSKIN16.glsl answers for itself how far a lamp reaches."
+    ],
+    [
+     "Shared code touched",
+     "012 leaves plants out inside a swept circle; 023 lets hips turn out and lets a scene have the last word on the arms; 031, 032, 055zzz7 and 055zzz7c know somebody is sitting low."
+    ],
+    [
+     "Voices",
+     "No take was recorded again. Ivo's Keilan line says \"under\", never \"table\"; only its English caption changed, to \"Slide me a piece, down low.\""
+    ],
+    [
+     "Tests",
+     "tests/supper-ground.cjs on the virtual Xbox controller, one part at a time: PART=sit, hands, light, ends, dish, eat, rise, rise2, gone or phone. Pictures in qa/supper-ground/."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+   "title": "Supper on the ground, 25 December",
+   "images": [
+    [
+     "qa/supper-ground/1-round-the-mat.jpg",
+     "The supper opens: five of them cross-legged round the mat."
+    ],
+    [
+     "qa/supper-ground/2-which-one.jpg",
+     "\"Which one?\""
+    ],
+    [
+     "qa/supper-ground/4-both-ends.jpg",
+     "\"Oh, she's got both ends!\""
+    ],
+    [
+     "qa/supper-ground/9-two-left.jpg",
+     "The others have gone home."
+    ]
+   ]
+  }
+ }
+}

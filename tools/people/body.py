@@ -25,6 +25,8 @@ def main(me, slug, out, W=2048):
     if n:
         tr = cKDTree(P)
         for i in r.choice(idx, n): R = r.uniform(.0008, .0030); j = np.array(tr.query_ball_point(P[i], R * 2)); d = np.linalg.norm(P[j] - P[i], axis=1) / R * (1 + .35 * noise3(P[j] + i % 97, R * .8, 91)); col[j] += ((1 - S(.45, 1.35, d)) * r.uniform(.12, .5))[:, None] * [-.26, -.46, -.60]
+    own = getattr(skin.CAST.get(slug), 'body', None)               # what their work leaves on them (cast/<name>.py)
+    if own: col = own(col, P, arm, el, wr, noise3, S)
     # matched to the head's picture along the seam, fading out over five centimetres
     hd = np.asarray(Image.open(out + '/skin.png').convert('RGB')) / 255.; hw = hd.shape[0]; f, inv = weld(P0, 2e-5); own = np.zeros((len(f), 2), int) - 1; own[inv[np.arange(nh)], 0] = np.arange(nh); own[inv[np.arange(nh, len(P0))], 1] = np.arange(nh, len(P0)); s = own[(own >= 0).all(1)]; at = lambda im, uv: np.stack([map_coordinates(im[..., c], [(1 - uv[:, 1]) * im.shape[0] - .5, uv[:, 0] * im.shape[1] - .5], order=1, mode='nearest') for c in range(3)], 1)
     C = np.zeros((W, W, 3)); C[m] = col; C = grow(C, m); soft = lambda a: np.stack([GF(a[..., c], 3) for c in range(3)], 2); want = np.log(lin(at(soft(hd), UV[s[:, 0]])).clip(1e-4)); at3 = P0[s[:, 1]]; tr = cKDTree(at3); d, j = tr.query(P, k=6); e = 1 / (d + .001) ** 2; e /= e.sum(1, keepdims=True); fall = (1 - S(.0, .055, d[:, 0])) * (arm < .4); _, own_px = cKDTree(P).query(at3, k=16); step = []

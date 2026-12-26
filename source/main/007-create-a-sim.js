@@ -603,9 +603,9 @@ function drawAmbient(L){if(!L||!IB.ext||IN.on)return;const now=performance.now()
       const ph=Lf[o+3];Lf[o+1]-=dt*(.45+Lf[o+4]*.3);Lf[o]+=dt*(Math.sin(now*1.7+ph)*.6+wind*.5);Lf[o+2]+=dt*Math.cos(now*1.3+ph)*.4;if(Lf[o+1]<topAt(Lf[o],Lf[o+2])){Lf[o+1]=-999;continue}
       const c=se===2?(Lf[o+4]<.4?[.78,.36,.1]:Lf[o+4]<.75?[.86,.55,.14]:[.6,.25,.08]):[.98,.85,.9];ibAdd('cube',Lf[o],Lf[o+1],Lf[o+2],now*2+ph,.1,.012,.07,c[0],c[1],c[2],1,0,1,0)}
     /* pollen and dust in sunny weather */
-    const nm=(sd>.55&&WX.r<.1&&WX.s<.1&&se!==3)?(q===0?6:14):0;if(!WX.mote)WX.mote=wxPool(14,4);const M=WX.mote;
+    const nm=(!HH.rooms16?.inside&&sd>.55&&WX.r<.1&&WX.s<.1&&se!==3)?(q===0?6:14):0;if(!WX.mote)WX.mote=wxPool(14,4);const M=WX.mote;
     for(let i=0;i<14;i++){const o=i*4;if(i>=nm){M[o+1]=-999;continue}if(M[o+1]<-500||Math.hypot(M[o]-cx,M[o+2]-cz)>8){M[o]=cx+(Math.random()*2-1)*7;M[o+2]=cz+(Math.random()*2-1)*7;M[o+1]=camEy-1+Math.random()*2.5;M[o+3]=Math.random()*6.28}
-      const ph=M[o+3];M[o]+=dt*(wind*.25+Math.sin(now*.4+ph)*.1);M[o+1]+=dt*Math.sin(now*.5+ph)*.08;ibAdd('cube',M[o],M[o+1],M[o+2],0,.022,.022,.022,1,.97,.82,.45,1,1,0)}}
+      const ph=M[o+3];M[o]+=dt*(wind*.25+Math.sin(now*.4+ph)*.1);M[o+1]+=dt*Math.sin(now*.5+ph)*.08;/* claudeA 26 Dec 2026: a speck, not a 2 cm cube */ibAdd('ell81',M[o],M[o+1],M[o+2],ph,.005,.004,.006,1,.97,.82,.4,1,1,0)}}
   gl.depthMask(false);ibFlush(L);gl.depthMask(true)}
 /* ---------- the soundscape ---------- */
 const SND={on:false,birdT:3,crkT:2,owlT:40,fireT:.4,chkT:0,near:{water:0,fire:0,site:0},bellH:-1,knockT:3};

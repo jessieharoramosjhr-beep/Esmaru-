@@ -1,0 +1,104 @@
+{
+ "label": "E S M A R U   /   25 DECEMBER 2026   •   MATEO'S BEARD",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Mateo's beard: the goatee, five lengths, three more shapes",
+   "sections": [
+    [
+     "What Jessie asked",
+     "25 December 2026: \"And make different beard lengths for gameplay\", with three concept pictures Jessie picked for the shapes. Then: \"Give him a goatee, at the start of the game, it's his way of rebelling as he does.\" His hair is dark now, so his beard is dark too."
+    ],
+    [
+     "The lengths",
+     "Shaved (under 1.2 mm, only the shadow in the skin), stubble (to 6), short (to 18), full (to 45), long and wild (to 80). One beard grows through all of them."
+    ],
+    [
+     "The shapes",
+     "Goatee: lip and chin, a week's growth on the cheeks. This is how he steps ashore. Boxed: trimmed close, a clean cheek line, square-round at the chin, the moustache joined to it. Moustache and tuft: the ends turn out and a little up, a patch under the lip, a separate pointed tuft on the chin, cheeks and jaw shaved. Pointed: long, dense at chin and jaw, thinner on the cheeks, drawn to a point."
+    ],
+    [
+     "Shaved is still the face of the name",
+     "A young gentleman of about 1495 was shaved. The bare face is the one that passes; the goatee is the one thing he will not give up for the name; a grown beard is what the days do to it."
+    ],
+    [
+     "Hands on his face",
+     "He feels his jaw when he stands idle: elbow low and close to the body, fingertips on the chin, never an arm sticking up."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "A beard on a stolen name",
+   "sections": [
+    [
+     "What it says about him",
+     "The name he took belongs to a shaved man. Days of stubble are normal, a goatee is noticed; a grown beard makes the settlers doubt it, or ask who died. The friar wants one word for his record: a vow, grief, or a dull knife. He remembers a vow that did not last."
+    ],
+    [
+     "The Keilan",
+     "Their men wear beards. Nobody on the island wonders at hair. To them his says he means to stay."
+    ],
+    [
+     "Gil's razor",
+     "The one man who knows the name has a barber's razor. The scene is short and quiet, with the edge under Mateo's jaw, and differs by whether Gil's share is paid, owed or refused. He threatens only when he smiles. If he has sold the name, there is no such scene."
+    ],
+    [
+     "Ahead of the fashion",
+     "The boxed, tufted and pointed shapes belong to the next century. Here they are his own invention, people say so, and they will be the fashion of the heirs' time."
+    ],
+    [
+     "For Jessie to keep or change",
+     "Gil's razor belonged to a barber who owed him; he asks two coins once he is paid; he says he saw that the real Álvaro was shaved; Mira's father \"kept his razor until it was a thread\"."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Shaving, on the controller",
+   "sections": [
+    [
+     "Growth",
+     "4.4 mm a game day, asleep or away too. He lands with his goatee: lip 7 mm, chin 10, cheeks 2.4. A shape is kept up for five days, the pointed one for eight; then it grows on until it is cut again."
+    ],
+    [
+     "At the water",
+     "Y, \"Look at your reflection\", then \"Your beard\". A knife is needed. A draws the blade, one stroke at a time: wait until the hand is steady. Cold, wind, rough water, dark, rain, a hurt arm, a bone blade and hunger make it shake. B stops, and half a job shows.",
+     "qa/beard/play.jpg"
+    ],
+    [
+     "A slip",
+     "A small real cut on the cheek, the jaw or the throat. It heals by itself. Dirty and unwashed it can turn, and then Samuel or Lina helps."
+    ],
+    [
+     "Gil",
+     "Y, \"Ask Gil for a shave\", alone with him, once a day. Two or three answers, each remembered."
+    ],
+    [
+     "A long beard",
+     "Holds salt, blood and food until washed, and the cold while it is wet."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "BEARD16",
+   "sections": [
+    [
+     "What is new",
+     "source/main/055zzz7n-beard.js. The look asks BEARD16.mm(e), BEARD16.shape() and BEARD16.parts(e) (lip, chin and cheeks apart); a barber or another trusted hand later calls BEARD16.cutBy(person, to, options). BEARD16.STYLES is the one table for the heirs' creator. ALVARO_WEAR (055zy) can take rows and pages from other modules now, and its panel is plain words in the corner."
+    ],
+    [
+     "Save",
+     "beard16, optional. An older save starts with the goatee."
+    ],
+    [
+     "The test",
+     "node tests/beard.cjs on the virtual controller. Pictures in qa/beard."
+    ],
+    [
+     "Not tried",
+     "No real phone, controller or graphics card."
+    ]
+   ]
+  }
+ }
+}

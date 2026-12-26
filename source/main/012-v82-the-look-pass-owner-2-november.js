@@ -134,6 +134,7 @@ function ib82Mesh(name) {
   m.buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, m.buf); gl.bufferData(gl.ARRAY_BUFFER, m.V, gl.STATIC_DRAW); return m;
 }
 function ib82Add(name, x, y, z, yaw, sx, sy, sz, r, g, b, sun, bl) {
+  const w = IB82.swept; if (w && w.on && (x - w.x) * (x - w.x) + (z - w.z) * (z - w.z) < w.r2) return;   /* ground people have cleared to sit on (055zzzzzw): nothing grows up through it */
   let q = IB82.q[name]; if (!q) q = IB82.q[name] = { n: 0, d: new Float32Array(12 * 128) };
   if ((q.n + 1) * 12 > q.d.length) { const d = new Float32Array(q.d.length * 2); d.set(q.d); q.d = d; }
   const d = q.d, o = q.n * 12; d[o] = x; d[o + 1] = y; d[o + 2] = z; d[o + 3] = yaw; d[o + 4] = sx; d[o + 5] = sy; d[o + 6] = sz; d[o + 7] = sun; d[o + 8] = r; d[o + 9] = g; d[o + 10] = b; d[o + 11] = bl; q.n++;
@@ -664,7 +665,7 @@ function islMesh82(h) {
     lump82(s, { x: nx, y: g + 2.18, z: nz + .06, rx: .16, ry: .3, rz: .07, seg: 10, ring: 6, rough: .15, seed: 5, col: (p) => (Math.abs(Math.sin(p[0] * 40 + p[1] * 40)) < .25 || Math.abs(Math.sin(p[0] * 40 - p[1] * 40)) < .25) ? [.42, .34, .22] : [.68, .58, .4] });
   }
   /* the island's things around the house (rounded, from v81), in this buffer */
-  for (const p of props) { const f = ROUND81[p.tid]; if (!f || Math.hypot(p.cx - cx, p.cz - cz) > 13) continue; if (inRoom82(p) === h) continue; if (p.tid === 'hearth' && !islStructure81(p)) continue; f(V, p); }
+  for (const p of props) { const f = ROUND81[p.tid]; if (!f || Math.hypot(p.cx - cx, p.cz - cz) > 13) continue; if (inRoom82(p) === h) continue; if (p.tid === 'hearth' && !islStructure81(p)) continue; if (p.tid === 'jars81' && Math.hypot(p.cx - cx, p.cz - cz) < RL82 + .3 && HH.rooms16?.takes(h)) continue; f(V, p); }   /* jars against the inside of the wall belong to the room (055zzzzzzh) */
   return V;
 }
 { const old = islMesh81; islMesh81 = function (h) { if (h && h.style82) return islMesh82(h); return old.apply(this, arguments); }; }
@@ -834,7 +835,7 @@ function ruinInterior82(h) {
 function drawInteriors82(sk, amb, fogNear, fogFar, fogCol) {
   const now = performance.now() / 1000; let pr = null;
   (VALE63.structures || []).forEach((h, i) => {
-    if (!h?.style82 || h.removed) return; const cx = h.x + MID81 + .5, cz = h.z + MID81 + .5, dx = cx - camEx, dz = cz - camEz;
+    if (!h?.style82 || h.removed || HH.rooms16?.takes(h)) return; const cx = h.x + MID81 + .5, cz = h.z + MID81 + .5, dx = cx - camEx, dz = cz - camEz;   /* whole houses: 055zzzzzzh */
     if (dx * dx + dz * dz > 34 * 34 || !frusSphere(cx, h.y + 3, cz, 5)) return;
     let m = ST82.M.get(i); const sig = interiorSig82(h);
     if (!m || m.sig !== sig || (m.wv !== worldVer && now - m.t > 5)) {

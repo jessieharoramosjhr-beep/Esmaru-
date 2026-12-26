@@ -1,5 +1,7 @@
 # Esmaru · Those Who Come Home
 
+[**Unfinished work and agent claims**](docs/unfinished-work.md) — Find open tasks, source branches, pending decisions and the latest checkpoint for each claim.
+
 **Start here.** Esmaru is the original survival game set on a 1400s Canary island. This repository holds both playable game files and production resources. The navigation below keeps source, exported runtime assets, original materials and evidence distinct.
 
 - [Production library — browse by discipline](docs/production/README.md)
