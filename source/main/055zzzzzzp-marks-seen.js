@@ -88,17 +88,20 @@
   /* a stone is drawn here that the game's own ground knows nothing about: the banks and rings round the houses, the row along the way to a door (she stood in one to the waist, 26 Dec). 055zzzzzzs knows where each one lies */
   const inStone = (a, y, b) => { try { const Q = HH.stones16, k = Q && Q.n > 50 ? 30 : 45; for (const h of (typeof VLIGHT16 !== 'undefined' ? VLIGHT16.homes : [])) if ((a - h.x) ** 2 + (b - h.z) ** 2 < k) return true; if (Q && Q.in(a, y, b, .16)) return true; const E = HH.acted16; if (E && E.stones && E.stones(a, y + .4, b)) return true; } catch (_) {} return seenGround(a, b) > y + .45; };
   const FEET = [0, 0, .3, 0, -.3, 0, 0, .3, 0, -.3], stoneAt = (a, y, b) => { for (let i = 0; i < 10; i += 2) if (inStone(a + FEET[i], y, b + FEET[i + 1])) return true; return false; };
+  /* where a foot comes down: the earth banked against a house is drawn higher than the game's own ground, and they stood in it to the shins */
+  const foot = (a, b) => { const g = c117Gy(a, b), d = seenGround(a, b) - g; return d > .02 && d < .75 ? g + d : g; };
   function level(x, y, z, dx, dz) {
     let best = -99, out = [x, z, y, dx, dz, 1]; const E = HH.acted16; const G = HH.stones16; for (let m = 0; m < 49; m++) { const r = m ? [.8, 1.7, 2.7, 3.8, 5, 6.4][(m - 1) >> 3] : 0, a = m * .7854, X = x + Math.sin(a) * r, Z = z + Math.cos(a) * r, Y = c117Gy(X, Z); if (r && (Math.abs(Y - y) > 1.1 || !standOK(Math.floor(X), Math.floor(Y + .1), Math.floor(Z)))) continue; if (stoneAt(X, Y, Z)) continue;
       for (let i = 0; i < 12; i++) { const t = i * .5236, ux = Math.sin(t), uz = Math.cos(t), A = X + ux * .98, B = Z + uz * .98, Ya = c117Gy(A, B), d = Math.abs(Ya - Y) + Math.abs(seenGround(A, B) - seenGround(X, Z)) * .7; if (!standOK(Math.floor(A), Math.floor(Ya + .1), Math.floor(B)) || stoneAt(A, Ya, B)) continue;
         const mx = X + ux * .49, mz = Z + uz * .49; let room = 0; for (const f of [1, -1]) { const cx = mx + uz * 2.1 * f, cz = mz - ux * 2.1 * f, cy = Y + 1.34; let k = .6 - Math.max(0, seenGround(cx, cz) - Y - .35); if (typeof lisunaLensRoom === 'function') k += Math.max(-.6, Math.min(.4, lisunaLensRoom(cx, cy, cz))); if (typeof lisunaGrowthBetween === 'function' && lisunaGrowthBetween(cx, cy, cz, mx, Y + 1.16, mz)) k -= .7; if (!lawLOS(cx, cy, cz, mx, Y + 1.2, mz)) k -= 1.2; if (G && (G.at(cx, cy, cz, .28) || G.between(cx, cy, cz, mx, Y + 1.1, mz))) k -= 1.5; if (E && E.air) { const v = E.air(mx + uz * 1.6 * f, Y + 1.3, mz - ux * 1.6 * f, mx, Y + 1.1, mz); k += v <= 0 ? -1.4 : v * .5; } if (!room || k > room) { room = k; SIDE = f; } }
         const v = room - (G ? (1.7 - G.room(mx, Y, mz, 1.7)) * .55 : 0) - Math.max(0, d - .06) * 3.2 - r * .22 + (ux * dx + uz * dz) * .18; if (v > best) { best = v; out = [X, Z, Y, ux, uz, SIDE]; } } }
+    if (best < -50) { const y0 = HH.capeBack16 && HH.capeBack16.yard && HH.capeBack16.yard(); if (y0) out = [y0.x, y0.z, y0.y, y0.fz, -y0.fx, 1]; }   /* nowhere near: the open place by the door where the hides dry */
     SIDE = out[5] || 1; return out;
   }
   let SIDE = 1;
   function talk(ctx, stage, who, done, held) {
     const { island, story } = ctx, p = story.prep16, e = person(who); if (!e) return done(); const n = held || null, k = n && M.kept[n] && M.kept[n].how ? M.kept[n].how.k : kind(), full = FULL[who], again = M.log && M.log[who];
-    let x = P.x, z = P.z, y = c117Gy(P.x, P.z), ax, az, dx = e.x - x, dz = e.z - z; if (held) { /* her mother on the side where the wrap covers her shoulder to the lens */ const A = K.place(); x = A.sx + Math.cos(A.a) * .30; z = A.sz - Math.sin(A.a) * .30; y = A.y; dx = -Math.cos(A.a); dz = Math.sin(A.a); } const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l; if (!held) { const q = level(x, y, z, dx, dz); x = q[0]; z = q[1]; y = q[2]; dx = q[3]; dz = q[4]; } ax = x + dx * .98; az = z + dz * .98; const ay = held ? y : c117Gy(ax, az), yl = c117Yaw(dx, dz), ya = c117Yaw(-dx, -dz);
+    let x = P.x, z = P.z, y = c117Gy(P.x, P.z), ax, az, dx = e.x - x, dz = e.z - z; if (held) { /* her mother on the side where the wrap covers her shoulder to the lens */ const A = K.place(); x = A.sx + Math.cos(A.a) * .30; z = A.sz - Math.sin(A.a) * .30; y = A.y; dx = -Math.cos(A.a); dz = Math.sin(A.a); } const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l; if (!held) { const q = level(x, y, z, dx, dz); x = q[0]; z = q[1]; y = foot(x, z); dx = q[3]; dz = q[4]; } ax = x + dx * .98; az = z + dz * .98; const ay = held ? y : foot(ax, az), yl = c117Yaw(dx, dz), ya = c117Yaw(-dx, -dz);
     if (!held) { P.x = x; P.z = z; P.y = Math.max(P.y - .6, y + .02); e.y = Math.max(ay + .02, e.y - 1.2); e.x = ax; e.z = az; e.vx = e.vz = 0; e.yaw = ya; }
     const mid = { x: (x + ax) / 2, y: y + 1.16, z: (z + az) / 2 }, day = p.tod < .56 || p.tod > .97, A = held ? K.place() : null;
     M.holding = held || null;
@@ -116,7 +119,7 @@
   }
   /* her mother washes it that night and hangs it back; what will not come out stays in it */
   function rinse(n) { const k = M.kept[n]; if (!k) return; const f = M.G[n].keep; for (let i = 0; i < k.v.length; i += 2) { k.v[i] = k.v[i] * f | 0; k.v[i + 1] = k.v[i + 1] * f * .5 | 0; } k.dirty = true; }
-  M.talk = talk; M.rinse = rinse; M.level = level; M.stoneAt = stoneAt; M.side = () => SIDE;
+  M.talk = talk; M.rinse = rinse; M.level = level; M.stoneAt = stoneAt; M.foot = foot; M.side = () => SIDE;
   /* for the tests: stand her at the nearest water she can reach on her knees */
   M.shore = () => { const x0 = P.x, z0 = P.z, y0 = P.y; for (let r = 3; r < 90; r += 2) for (let i = 0; i < 24; i++) { const a = i / 24 * 6.2832, x = x0 + Math.sin(a) * r, z = z0 + Math.cos(a) * r, y = c117Gy(x, z); if (waterAt(x, y + .05, z) || !standOK(Math.floor(x), Math.floor(y + .1), Math.floor(z))) continue; P.x = x; P.z = z; P.y = y + .02; if (water()) { P.yaw = WET.yaw; return [x, y, z]; } } P.x = x0; P.z = z0; P.y = y0; return null; };
 
