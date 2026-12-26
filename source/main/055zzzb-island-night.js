@@ -678,7 +678,7 @@ HH.islandNight=(()=>{
       const right=dz(ax[2]||0)+(drag?clamp(drag.dx/100,-1,1):0)+Number(held.has('ArrowRight'))-Number(held.has('ArrowLeft')),forward=held.has('KeyW')||held.has('ArrowUp')||b[12]||drag;
       inp.mx=dz(ax[0]||0)+(held.has('KeyD')?1:0)-(held.has('KeyA')?1:0);
       inp.mz=forward?1:-dz(ax[1]||0)-(held.has('KeyS')?1:0);
-      if(CB.crouch){const k=lowStick16(inp.mx,inp.mz);inp.mx*=k;inp.mz*=k}P.sprint=!CB.crouch&&inp.mz>.72;P.yaw-=right*dt*2.5;P.pitch=clamp(P.pitch-(dz(ax[3]||0)+(drag?clamp(drag.dy/120,-1,1):0))*dt*1.8,-1.38,1.14);
+      if(CB.crouch){const k=lowStick16(inp.mx,inp.mz);inp.mx*=k;inp.mz*=k}P.sprint=!CB.crouch&&inp.mz>(trail?.run16?.16:.72);if(trail?.run16&&inp.mz>.16){inp.mz=1;CB.crouch=false}P.yaw-=right*dt*2.5;   /* run16: to Aulinai (055zzzzzze) */P.pitch=clamp(P.pitch-(dz(ax[3]||0)+(drag?clamp(drag.dy/120,-1,1):0))*dt*1.8,-1.38,1.14);
       // The route drives the compass and actors only. Never steer the player
       // back to a cell centre, even at slow walking or crouching speeds.
       const ahead=Math.min(end,progress+3);
@@ -704,7 +704,7 @@ HH.islandNight=(()=>{
       }
       if(trail?.pace<1){inp.mx*=trail.pace;inp.mz*=trail.pace;P.sprint=false}
       if(trail?.freeze){P.vx=P.vz=0;P.sprint=false;inp.jump=false}
-      else for(let left=dt;left>0;left-=1/60)updatePlayer(Math.min(left,1/60));
+      else for(let left=trail?.run16?dt*1.55:dt;left>0;left-=1/60)updatePlayer(Math.min(left,1/60));
       // If forward movement cannot clear a procedural obstruction, offer a local step
       // past it. Never advance the objective, skip a cutscene, or snap the player unasked.
       const recover=!trail?.wood&&(b[3]||held.has('KeyE'));

@@ -17,20 +17,27 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 
 | Word | Definition | First seen in |
 | --- | --- | --- |
+| aailtha | be + past + I saw it myself | Ne tesa ma aailtha. |
 | aaka | be + I worked it out | Ta Aulinai aaka. |
 | aane | be + question | Inu, nen athon sisun kaivo aane? |
 | aatha | be + I saw it myself | Aulinai le ne, tesa kivo tavi huthin aatha. |
 | aikil | come + past | Ilu hen ta aikil, ne thekiltha. |
 | aikilsen | come + past + I was told | Ilu hilirel aikilsen. |
+| aikotha | come + I saw it myself | Humei aikotha. |
 | athon | father + of | Inu, nen athon sisun kaivo aane? |
 | aumitha | to weigh, to judge + I saw it myself | Ta nerethu aumitha. |
 | elaveesasa | a spring + at, in | Tekaavi elaveesasa lumikitha thekiltha. |
 | evalne | walk + question | Ta lotunki nerethu thekiltha: Si evalne? |
+| evaltha | walk + I saw it myself | Ne sira evaltha. |
 | hain | who? + of | Hain? |
 | henetha | hide + I saw it myself | Ne Ivove kesamolu henetha. |
+| hentil | die + past | Aulinai hentil… |
+| hetiltha | teach + past + I saw it myself | Ne taki laume hetiltha. |
 | himutisli | twin + plural | Himutisli husuha tavilma tavi. |
 | hivasutha | sad + I saw it myself | Inu, ne hivasutha. |
+| hokaruu | carry + carried: custom, the dead | Ne naurol hokaruu. |
 | hokilsen | carry + past + I was told | Inu ne hokilsen. |
+| hokontha | carry + future + I saw it myself | Ne tesen hokontha. |
 | hularuu | call + carried: custom, the dead | Thusan nuvil taloli nuvetan nera hularuu. |
 | huvonka | sleep + future + I worked it out | Si tutho thilu kei, kehi huvonka. |
 | inura | mother + with, by | Inura: suthumin kehi aa kei, maiseli tesave silosen. |
@@ -40,6 +47,9 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | kosviltha | break + past + I saw it myself | Nen nutesa thethel kosviltha. |
 | kuthilsen | take + past + I was told | Venatamo nen selenli kuthilsen. |
 | lakara | tooth + with, by | Aulinai ko lakara romiltha. |
+| lasonilka | sing + past + I worked it out | Si te lasonilka. |
+| lasoniltha | sing + past + I saw it myself | Ne te lasoniltha, Asha. |
+| leniltha | say, speak + past + I saw it myself | Si leniltha: ne keremi aatha. |
 | lenonka | say, speak + future + I worked it out | Tasin noma, ta lenonka. |
 | lenontha | say, speak + future + I saw it myself | Ne te ma lenontha. |
 | lenutha | say, speak + I saw it myself | Si neki eto lenutha. |
@@ -48,8 +58,10 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | lotunsa | back + at, in | Sin keske lotunsa ainul thoiketha. |
 | lumisa | foot + at, in | Ethonluu ta huse ko tolmi meis lumisa ranoliltha. |
 | maiseli | fish + plural | Inura: suthumin kehi aa kei, maiseli tesave silosen. |
+| mimonka | wake + future + I worked it out | Ta ma mimonka. |
 | molilne | eat + past + question | Si molilne? |
 | naliltha | hold + past + I saw it myself | Ne ta kosusa naliltha. |
+| nasin | we (with you) + of | Himal nasin aatha. |
 | nasive | we (with you) + from | Ta nasive toliltha. |
 | neki | I, me + toward | Si neki eto lenutha. |
 | nen | I, me + of | Nen tamaruli, Esmaru kauthes nokilsen husuha ilmilmatavi. |
@@ -63,10 +75,13 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | nutehuliltha | to wave; a wave of the hand + past + I saw it myself | Ne Aulinaiki nutehuliltha. |
 | nutesa | hand + at, in | Nen nutesa thethel kosviltha. |
 | nuvil | come home, return + past | Thusan nuvil taloli nuvetan nera hularuu. |
+| nuviltha | come home, return + past + I saw it myself | Ne nuviltha. |
+| nuvonka | come home, return + future + I worked it out | Nuvetan henta kei, ta ma nuvonka. |
 | olmeli | moon + plural | Olmeli olsu ethonluu ta thutasilka. |
 | orilitha | remember + I saw it myself | Si orilitha. |
 | ranoliltha | run + past + I saw it myself | Ethonluu ta huse ko tolmi meis lumisa ranoliltha. |
 | romiltha | bind, chain + past + I saw it myself | Aulinai ko lakara romiltha. |
+| rosnunontha | bring + future + I saw it myself | Ne aulin rosnunontha. |
 | sanusa | place + at, in | Tan sanusa nomiltha. |
 | selasa | side + at, in | Aan selasa si vumonseltha, ilu tavi. |
 | selenli | sibling + plural | Venatamo nen selenli kuthilsen. |
@@ -77,6 +92,7 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | silosen | hear + I was told | Inura: suthumin kehi aa kei, maiseli tesave silosen. |
 | silotha | hear + I saw it myself | Anai molo, ne silotha. |
 | sin | you (one person) + of | Sin nute kaala. |
+| sira | you (one person) + with, by | Ne sira evaltha. |
 | taki | he, she, they (one + toward | Ne taki nomiltha. |
 | tamaruli | elder + plural | Nen tamaruli, Esmaru kauthes nokilsen husuha ilmilmatavi. |
 | tamoki | house + toward | Tamoki tole, Asha. |
@@ -95,6 +111,7 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | thekiltha | see + past + I saw it myself | Ta lotunki nerethu thekiltha: Si evalne? |
 | thekonka | see + future + I worked it out | Ivo thekonka. |
 | thoiketha | have + I saw it myself | Ta tavi mavisel thoiketha! |
+| thotatha | stand + I saw it myself | Taaren thotatha. |
 | thusantha | hungry + I saw it myself | Si thusantha, kivo. |
 | thutasilka | lose + past + I worked it out | Olmeli olsu ethonluu ta thutasilka. |
 | tithulil | sit + past | Ilu ne tithulil… |
