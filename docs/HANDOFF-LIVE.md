@@ -140,9 +140,9 @@ terrain, sea and sky, the mission shots (see "Still to do, in the order planned"
 - **Tests (software drawing, on a busy machine):**
   - `tests/beard.cjs`: ALL PASS, 72 checks, no page errors (about 10 minutes). In 3,000 calm shaves about 4 % draw blood, cold and dark about 46 %, everything against him about 87 %. Growth never moves more than 0.18 mm in an hour. Pictures: `qa/beard/play.jpg`, `qa/beard/lengths.jpg`.
   - `tests/beard-look.cjs`: ALL PASS, 16 checks, the goatee and three uneven beards with it. `tests/eagle-eye.cjs`: ALL PASS, 19 checks. These two and `beard.cjs` ran on the newest merge (Himal, true light, the plants, the supper).
-  - One merge earlier: `tests/mateo-model.cjs lab`, `tests/alvaro-outfit.cjs` (its bath check skipped itself: not standing in water there) and `tests/dragon-tree.cjs`: ALL PASS. `tests/smooth-frame.cjs`: 12 pass, one line fails, "redraw the sun shadow lazily (NaN drawn, NaN skipped)"; it failed before the beard too.
+  - One merge earlier: `tests/mateo-model.cjs lab`, `tests/alvaro-outfit.cjs` (its bath check skipped itself: not standing in water there) and `tests/dragon-tree.cjs`: ALL PASS. `tests/smooth-frame.cjs`: 12 pass, one line fails, "redraw the sun shadow lazily (NaN drawn, NaN skipped)"; it failed before the beard too (the test's own time limit; mended 26 Dec).
   - In the running game, by small scripts and looked at: growth over 14 days, Lisuna straight after him (bare face, no beard row, his length waits), death with a long beard, cap on and off, other outfits, wet, salted and bloody, lowest quality, a phone's screen upright and on its side.
-  - **Not run through after joining:** `tests/story.cjs` (started, stopped after some minutes because the main tree had moved) and `tests/gil.cjs` (it passed on the gameplay half alone).
+  - `tests/story.cjs` ALL PASS on the live build, 26 Dec. **Not run through after joining:** `tests/gil.cjs` (it passed on the gameplay half alone).
   - **Not tried:** a real phone, a real controller, a real graphics card, a real finger on the glass. The scraping sounds were never listened to. A shave takes about a second a stroke; nobody has judged the feel of it.
 - **Seen, not from the beard, not mended:** a scene opened from the list of actions shows the pad's gold ring round its words until the next press. When the days of a moustache and tuft are over it turns into a natural beard with bare cheeks, another file, so its form changes at a glance.
 - **Next:** 1. apply the brief pages (`tools/briefs/lead_page.py`); 2. lip, chin and cheeks cut each to a length the player picks, as in the game Jessie named; 3. a barber on the island, and shaving for other men; 4. HAIRGROW16.
@@ -163,7 +163,8 @@ terrain, sea and sky, the mission shots (see "Still to do, in the order planned"
 - **Saves:** `hair16`, optional. An older save starts with the fifteen centimetres he lands with.
 - **Tests (software drawing, on a busy machine):**
   - `hair-grows` ALL PASS (7) and `hair-cuts` ALL PASS (56 checks, played on the pad: water, knife, butter, tie, Gil's shears, the settlers' and the Keilan's questions), both on this version, 26 Dec. `beard` ALL PASS (72 checks) on the same build.
-  - Not run after joining: `story`, `gil`. No real phone tried.
+  - The standing checks on the live build (71f7c14), 26 Dec: `story` 18, `eagle-eye` 19, `smooth-frame` 13, `dragon-tree`, `people-look supper`: ALL PASS. `gil` not run after joining. No real phone tried.
+  - **Two waits were too short where the processor draws** and failed one run in three for no fault of the game. The first picture of the island holds the page for 70 to 110 seconds there (behind the title, and again at supper), most of it in the software renderer: `tests/wild-arrivals.cjs` and `tests/people-look.cjs` now wait up to 300 seconds, and the shadow step of `tests/smooth-frame.cjs` 180 (its "NaN" was a step that had not come back yet). How long that first picture takes on a real phone is not measured; the game makes its drawing programs one after another there, so it is worth looking at.
 - **Next:** 1. the same for the crew and the settlers, whose hair does not grow; 2. lines recorded; 3. a barber on the island.
 
 ## Every heir is a person of their own, 25 Dec: BUILT
