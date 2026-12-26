@@ -82,7 +82,7 @@ HH.capeBack16 = (() => {
   const HOLD = { k: 0 }, W3 = new Float64Array(3);
   function oren(ctx, stage, done) {
     const { story, island } = ctx, p = story.prep16, r = rec(p), e = person('Oren Clay'); if (!e) return done(); let x = P.x, z = P.z, y = c117Gy(x, z), dx = e.x - x, dz = e.z - z; const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l;
-    const q = M.level(x, y, z, dx, dz); x = q[0]; z = q[1]; y = q[2]; dx = q[3]; dz = q[4]; const side = M.side(), ax = x + dx * .86, az = z + dz * .86, ay = c117Gy(ax, az), yl = c117Yaw(dx, dz), ya = c117Yaw(-dx, -dz), mid = { x: (x + ax) / 2, y: y + 1.16, z: (z + az) / 2 }; P.x = x; P.z = z; P.y = y + .02; e.x = ax; e.z = az; e.y = ay + .02; e.vx = e.vz = 0; e.yaw = ya; X.bare = 0; X.hung = 0; near = '';
+    const q = M.level(x, y, z, dx, dz); x = q[0]; z = q[1]; y = M.foot(x, z); dx = q[3]; dz = q[4]; const side = M.side(), ax = x + dx * .86, az = z + dz * .86, ay = M.foot(ax, az), yl = c117Yaw(dx, dz), ya = c117Yaw(-dx, -dz), mid = { x: (x + ax) / 2, y: y + 1.16, z: (z + az) / 2 }; P.x = x; P.z = z; P.y = y + .02; e.x = ax; e.z = az; e.y = ay + .02; e.vx = e.vz = 0; e.yaw = ya; X.bare = 0; X.hung = 0; near = '';
     const D = { me: null, him: null };
     stage(h => {
       D.him = c117Dna('Oren Clay').dna; D.me = c117Dna('Lisuna').dna; const R = HH.reach16; R.watch(D.him); R.watch(D.me);
@@ -145,7 +145,7 @@ HH.capeBack16 = (() => {
 
   /* ---------- 3. what her mother says when she went back for it ---------- */
   function told(ctx, stage, done) {
-    const { story } = ctx, p = story.prep16, r = rec(p), e = person('Mira Vale'); r.told = 1; if (!e) return done(); let x = P.x, z = P.z, y = c117Gy(x, z), dx = e.x - x, dz = e.z - z; const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l; const q = M.level(x, y, z, dx, dz); x = q[0]; z = q[1]; y = q[2]; dx = q[3]; dz = q[4]; const side = M.side(), ax = x + dx * .80, az = z + dz * .80, ay = c117Gy(ax, az), yl = c117Yaw(dx, dz), ya = c117Yaw(-dx, -dz), mid = { x: (x + ax) / 2, y: y + 1.18, z: (z + az) / 2 };
+    const { story } = ctx, p = story.prep16, r = rec(p), e = person('Mira Vale'); r.told = 1; if (!e) return done(); let x = P.x, z = P.z, y = c117Gy(x, z), dx = e.x - x, dz = e.z - z; const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l; const q = M.level(x, y, z, dx, dz); x = q[0]; z = q[1]; y = M.foot(x, z); dx = q[3]; dz = q[4]; const side = M.side(), ax = x + dx * .80, az = z + dz * .80, ay = c117Gy(ax, az), yl = c117Yaw(dx, dz), ya = c117Yaw(-dx, -dz), mid = { x: (x + ax) / 2, y: y + 1.18, z: (z + az) / 2 };
     P.x = x; P.z = z; P.y = y + .02; e.x = ax; e.z = az; e.y = ay + .02; e.vx = e.vz = 0; e.yaw = ya; near = '';
     stage(h => { c117Cast('Lisuna', x, y, z, yl, 'watch', { ...h.says('Lisuna') }); c117Cast('Mira Vale', ax, ay, az, ya, 'watch', { ...h.says('Ralena') }); h.camera(mid.x + dz * 2.0 * side, y + 1.36, mid.z - dx * 2.0 * side, mid); }, p.tod);
     const end = () => { try { remember68(e, 'cape16', story.strandWith === 'leaves' ? 'She took her father’s cape back off Aulinai and laid leaves there. She was cold.' : 'She took her father’s cape back off Aulinai. She was cold.', 1); } catch (_) {} done(); };
