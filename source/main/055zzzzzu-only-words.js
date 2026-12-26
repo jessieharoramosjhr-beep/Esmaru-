@@ -31,6 +31,7 @@ const WORDS16 = (() => {
   #lisunaNight#lisunaNight article>div{position:absolute;left:${L};right:${R};bottom:${LOW};max-width:none;margin:0;padding-right:46%;box-sizing:border-box;text-shadow:${SH}}
   #lisunaNight#lisunaNight h2{font:400 clamp(16px,2.6vh,21px)/1.3 ${FACE};color:${GOLD};margin:0 .8em 0 0}
   #lisunaNight#lisunaNight small{letter-spacing:.16em;color:${GOLD};opacity:.86}
+  #lisunaNight#lisunaNight:not(.fail16):has(p:empty) small{visibility:hidden}   /* a name only stands there with words under it */
   #lisunaNight#lisunaNight p{font-size:clamp(16px,2.7vh,22px);line-height:1.36;color:${INK};margin:.25em 0 0;max-width:36em}
   #lisunaNight#lisunaNight nav:not([hidden]){position:absolute;right:0;bottom:0;width:42%;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:flex-end;gap:0;pointer-events:auto}
   #lisunaNight#lisunaNight nav button{flex:0 0 auto}

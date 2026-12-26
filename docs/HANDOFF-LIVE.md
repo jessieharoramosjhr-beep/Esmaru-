@@ -4,6 +4,15 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Lisuna's closet, second wave, 26 Dec: BUILT
+
+Jessie's answers of 25 Dec stand in `docs/CLOTHING.md` ("Blood on them", "When the cape is gone"): people ask about the blood and she can hide it; and once her father's cape is gone, "All of the above".
+- **What it does:** each top and skirt keeps its own blood, on her and on its peg. Six people ask, and remember the answer. Water takes it out, better while it is fresh. Her mother finds what she hides. A cape comes back in three ways: Oren's, a sewn one, or her father's from the beach.
+- **Files:** `055zzzzzzi-marks.js` (MARK16), `055zzzzzzp-marks-seen.js` (who asks), `055zzzzzzr-cape-back.js` (CAPEBACK16), `055zzzzzzs-stones.js` (where the drawn stones lie), hooks in `055zzzzzzg`, `055zzzp`, `055zzzc`, `055zzzy` (a goat over her shoulders bleeds down her back).
+- **Pitfalls found:** in a scene of hers the player is the founder, so her blood is under another number (`HH.mark16.who()`). The stone register is empty until the first picture is drawn: look again when `HH.stones16.n` changes.
+- **Tests:** `PART=marks|asked|found|given|sewn|takenback node tests/closet.cjs`. CLOSET_RESULTS
+- **New spoken lines without a yes from Jessie, and with no recorded voice:** all in `docs/CLOTHING.md` and the two modules.
+
 ## The Last Line: Lisuna finds Aulinai dead, 26 Dec: BUILT
 
 Written with Jessie, 25 and 26 Dec 2026 (questions and answers: `docs/scripts/lisuna/open/the-last-line/README.md`; how it is staged: `docs/LISUNA-DAYS.md` 14). Only if the player was too late for her in the open days.
