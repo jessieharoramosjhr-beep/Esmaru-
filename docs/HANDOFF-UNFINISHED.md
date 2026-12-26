@@ -83,6 +83,7 @@ The notes say `$S`. That was a scratch folder that is gone: `$S/team` is `handof
 - Clothes: engine `055zzz7k-wear.js` and tools `tools/wear/`; the tailors had only begun. Mateo's module is `055zzz7l-mateo.js`, test `tests/mateo-model.cjs` (no finished run). Research: `docs/research/CASTILIAN-DRESS.md`, in `people-and-crew/files/`.
 - **Two files are called `055zzz7k`** (`wear` and `heir-voice` from the creator): rename one.
 - After these four: Fray Tomás, Battista, Inés, Arkaitz, Samuel, Diego.
+  - 26 Dec: who the six are and how each looks is decided ([research/CASTILIAN-CREW.md](research/CASTILIAN-CREW.md)); one working sheet for each, with a first draft of the face file, the clothes layer by layer and the build order, is in `handoff/2026-12-26/crew/` (`COMPANY.md` first). **Nothing is built yet.** The heads are being sculpted now; then their own heights and bodies, then clothes: Diego, Inés, Battista, Fray Tomás, Samuel, Arkaitz. For Jessie to decide: friar bearded (default, as in the picture) or shaved; Battista's spyglass is a century early (default: a hand over his eyes).
 
 ## 7. The heirs' character creator
 
