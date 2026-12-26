@@ -21,7 +21,7 @@ other agents".
   "she puts it back in the same spot when she's not using, she also sleeps in that house"; "she takes it everywhere for protection".
 - **Two rules she gave after this code was written, which it breaks:**
   - 24 Dec: only text on screen, no boxes; options bottom right; "Mission failed" in the middle (`055zzzzzu-only-words.js` on main).
-  - 26 Dec: a caption is only what somebody says. Never narrate, never write out a thought (CLAUDE.md on main).
+  - 26 Dec: a caption is only what somebody says; never narrate (CLAUDE.md on main). Small thoughts of hers are allowed, see part B.
 
 ## Part A: the pole and her house
 
@@ -72,9 +72,13 @@ Faults found by reading. Fix these before playing it:
 **The scenes must be rewritten for the caption rule.** Most of them narrate ("He puts the load down for this...") and print her thoughts, and some
 put Lisuna's lines under Oren's name. Keep only the spoken lines from `dialogue.md`; show the rest with pose, props and faces.
 
-**Her thoughts are voice only (decided).** Jessie, 26 Dec, asked whether `lisuna_hungry_t1` to `t7` should be heard or cut: "Hear them as voice".
-Play the recording over the picture and print nothing: no caption, no text. So these seven are no longer optional; they need recording. Until
-the audio exists the beat plays silent, never as text. The script package still marks them optional; change that when it is regenerated.
+**Her thoughts: voice and caption, kept small (decided).** Jessie, 26 Dec: "her thoughts can be said with captions and voice but never her
+describing the whole scene like the player isnt playing it, just like small thoughts to bring the scene further". So:
+- `lisuna_hungry_t1` to `t7` stay, each heard and captioned. They are already the right size ("They would eat anything", "That was a person").
+- Cut every passage where she describes what the player can see or is doing. A thought adds something the picture can't show, in a line or two.
+- The seven are no longer optional; they need recording. The script package still marks them optional; change that when it is regenerated.
+- CLAUDE.md on main says "never write out a thought". This is newer and narrower: small thoughts are fine, narration is not. That line on main
+  still needs correcting.
 
 ## Next steps, in order
 

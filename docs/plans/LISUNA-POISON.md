@@ -258,4 +258,5 @@ pass. **The controller run on the virtual pad is still to do.**
 
 ## Decided 26 Dec 2026: her thoughts
 
-Lisuna's seven thought lines (`lisuna_hungry_t1` to `t7`) are heard as voice and never written on screen [S Jessie: "Hear them as voice"].
+Lisuna's seven thought lines (`lisuna_hungry_t1` to `t7`) are heard as voice and captioned [S Jessie: "her thoughts can be said with captions and
+voice but never her describing the whole scene like the player isnt playing it, just like small thoughts to bring the scene further"].
