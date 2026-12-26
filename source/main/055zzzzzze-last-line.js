@@ -67,8 +67,18 @@ HH.lastLine16 = (() => {
   /* her mother, coming down: from the side of the houses, over whatever ground can be run on */
   const W = { ok: false, dx: 0, dz: 0, len: 0, s: 0, an: 0 }, MUM = { spd: 4.2, mvf: 1, anim: 0, look: 0 };
   function way(home) { let best = 1e9; const a0 = Math.atan2(home.x - B.x, home.z - B.z); for (let k = 0; k < 16; k++) { const a = a0 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * .22, dx = Math.sin(a), dz = Math.cos(a); let y = K.y, c = k * .12, n = 0; for (let r = 1; r <= 22; r++) { const h = c117Gy(K.x + dx * r, K.z + dz * r); if (h < SEA + .5 || Math.abs(h - y) > 1.05) break; c += Math.max(0, Math.abs(h - y) - .35) * .6; y = h; n = r; } if (n < 6) continue; c += (22 - n) * .3; if (c < best) { best = c; W.dx = dx; W.dz = dz; W.len = n; W.ok = true; } } }
+  /* and after: she stays where she was left, for as long as nobody has moved her. Her eyes are shut; what Lisuna laid over her face is still there, with its stones; and the days go over her too */
+  const SHUT = { dead: 1, lid: 1, jaw: .10, lx: 0, ly: 0 };
+  function stays(q, site) {
+    if (Math.hypot(P.x - site.x, P.z - site.z) > 70) return; const g = q.story.strandSide === -1 ? -1 : 1; HER.turn = g * .42; HER.jolt = 0; body(site, SHUT); tracks(q.sea);
+    if (q.id === 'later16' && HER.aged16 === 1) { HER.aged16 = 2; try { ROT16.decay({ tid: 'body', victim: 'Aulinai', bodyDNA63: HER.dna, cx: B.x, cz: B.z, y: B.y, dayDied: Math.max(1, (dayCount || 2) - 2) }, 24); } catch (e) { bad(e, 'dead'); } }
+    const over = q.story.strand === 'cape' && q.story.strandWith; L.covered = over || ''; if (over !== 'cape' && over !== 'leaves') return;
+    const nx = -B.az * g, nz = B.ax * g, yaw = Math.atan2(nx, nz), x = B.x + B.ax * .54, z = B.z + B.az * .54, c = Math.cos(yaw), s = Math.sin(yaw), T = HH.lastThings16; c117Put(over === 'cape' ? 'lastCape16' : 'lastLeaves16', c117TRS(x, c117Gy(x, z), z, yaw));
+    if (T) for (let i = 0; i < 4; i++) { const u = i & 1 ? .27 : -.27, v = i > 1 ? .25 : -.27, X = x + c * u + s * v, Z = z - s * u + c * v; T.stone(i % 3, X, c117Gy(X, Z) + .025, Z, i * 1.7, .44); }
+  }
   function cast(h, q) {
     try {
+      if (L.on && q.story.strand && (q.site || q.lies) && !q.story.strandMoved) return stays(q, q.site || q.lies);
       if (!L.on || !q.site || q.story.strand || Math.hypot(P.x - q.site.x, P.z - q.site.z) > 70) return; body(q.site); tracks(q.sea); HER.jolt = L.jolt || 0; mine();
       if (L.ph === 'boat') { const dx = q.sea[0], dz = q.sea[1], r = 74 + L.t * .8, x = B.x + dx * r, z = B.z + dz * r, on = L.t < 1.1 || L.t > 4.3; if (on) L.oar = (L.oar || 0) + (L.dt || 0); const M = c117BoatAt(x, z, c117Yaw(dx, dz) + .5, L.oar || 0, on); const H = C117.LB; if (H) for (const u of [.36, .62]) { const p = c117Pt(M, [0, H.sheer(u) - .49, H.pt(u, 1, 1)[2]]); c117Cast(u < .5 ? 'Samuel' : 'Diego', p[0], p[1], p[2], c117Yaw(dx, dz) + .5 + Math.PI, on ? 'row' : 'sit', { look: 0 }); } }
       if (L.ph === 'mother' && W.ok) { const r = Math.max(.9, W.len - W.s), x = K.x + W.dx * r, z = K.z + W.dz * r; MUM.anim = W.an; MUM.mvf = r > 1 ? 1 : 0; MUM.spd = r > 1 ? 4.2 : 0; c117Cast('Mira Vale', x, c117Gy(x, z), z, c117Yaw(-W.dx, -W.dz), r > 1 ? null : 'kneel', MUM); }
@@ -156,6 +166,6 @@ HH.lastLine16 = (() => {
   /* room for a lens: nothing between it and what it looks at */
   function open(x, y, z, tx, ty, tz, low) { if (y < SEA + .3 || y < c117Gy(x, z) + (low || .28) || cameraBlocked63(x, y, z)) return false; for (let k = 1; k <= 8; k++) { const u = k / 9; if (c117Gy(x + (tx - x) * u, z + (tz - z) * u) + .05 > y + (ty - y) * u) return false; } for (let u = 0; u < .8; u += .2) if (loose(x + (tx - x) * u, z + (tz - z) * u, .42)) return false; for (const p of props) { if (!p.t || !(p.t.hc > .3)) continue; const dx = p.cx - x, dz = p.cz - z; if (dx * dx + dz * dz < 9 && Math.hypot(p.cx - (x + tx) / 2, p.cz - (z + tz) / 2) < .9) return false; } return true; }
   /* what comes after this is played out in 055zzzzzzk */
-  return Object.assign(L, { tick, cast, reset, clear, waiting, sees, lies, kneelAt, open, put: body, CRY, kneel: K, body: HER, way: W });
+  return Object.assign(L, { tick, cast, reset, clear, waiting, sees, lies, kneelAt, open, put: body, CRY, kneel: K, body: HER, way: W, stays });
 })();
 /* ===================== [THE LAST LINE 16] END ===================== */

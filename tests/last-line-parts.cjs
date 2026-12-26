@@ -32,6 +32,14 @@ async function lens(X,name){   /* both of them in the picture, and nothing betwe
   const inn=q=>q[2]>.4&&Math.abs(q[0])<.92&&Math.abs(q[1])<.92;X.ok(inn(r.lisuna)&&inn(r.aulinai),name+': both faces are in the picture '+JSON.stringify(r));return r;
 }
 const has=(r,...b)=>b.every(x=>r.beats.includes(x)),line=(r,re)=>r.seen.some(l=>re.test(l));
+/* she walks off, turns round, and Aulinai is where she left her, covered as she covered her */
+async function stays(X,pic,over){
+  for(let i=0;i<4;i++){await X.paint();await X.wait(200)}
+  const q=await X.J("(()=>{const b=HH.lastLine16.spot,c=C117.cast.filter(c=>c.who==='Aulinai');return{n:c.length,d:c[0]?+Math.hypot(c[0].x-P.x,c[0].z-P.z).toFixed(1):-1,lid:c[0]&&c[0].face&&c[0].face.lid,over:HH.lastLine16.covered,err:HH.lastLine16.err}})()");
+  X.ok(q.n===1&&q.lid===1&&(q.over||'')===over&&!q.err,'Aulinai is still there, her eyes shut'+(over?', her face covered with '+over:'')+': '+JSON.stringify(q));
+  await X.J("(()=>{const b=HH.lastLine16.spot;let best=null,m=-9;for(let i=0;i<16;i++){const a=i*.3927,x=b.x+Math.sin(a)*2.9,z=b.z+Math.cos(a)*2.9,y=c117Gy(x,z);if(!standOK(Math.floor(x),Math.floor(y+.1),Math.floor(z)))continue;const v=(lawLOS(x,y+1.6,z,b.x,b.y+.4,b.z)?1:0)-Math.abs(y-b.y);if(v>m){m=v;best=[x,y,z]}}if(!best)return 0;P.x=best[0];P.y=best[1]+.02;P.z=best[2];P.vx=P.vz=0;P.yaw=Math.atan2(-(b.x+b.ax*.3-P.x),-(b.z+b.az*.3-P.z));P.pitch=-.46;return 1})()");
+  await X.wait(300);for(let i=0;i<4;i++){await X.paint();await X.wait(200)}await X.shot(pic);
+}
 module.exports={
   async loud(X){
     const{J,press,wait,shot,until,st,ok}=X;if(!await down(X,true))return;
@@ -44,7 +52,7 @@ module.exports={
     r=await choose(X,/Cover her face/,{'two taps':['10-two-taps',.4,.1],'last line':['11-the-last-line',4],opens:['12-the-hand-opens',3.2],'to the light':['13-red-wool',2.4]});ok(await J('HH.lastLine16.acted.taps')===2,'two taps on the stone');ok(has(r,'waits','nothing','everybody stops','last line')&&line(r,/I’ll bring the light/),'nothing answers; the song to its last line, after the silence where everybody stops');ok(has(r,'opens','to the light','belt')&&line(r,/Castilian cloth/),'the shut hand, and the red wool in it');
     r=await choose(X,/Get up/,{covers:['14-she-covers-her',3],'she waits':['15-a-stone-on-every-corner',2.5]});ok(has(r,'covers','stones','not going','she waits'),'she covers her and puts the stones on: '+r.seen.join(' '));
     const s=await saved(X);ok(s.strandHeard==='ralena'&&s.strandSong===true&&s.strandKnock===true&&s.strandCloth===true&&s.strandBraid===true&&s.strand==='cape'&&!!s.strandWith,'the days keep it: '+JSON.stringify(s));ok(!(await st()).err,'nothing went wrong inside '+((await st()).err||''));
-    ok(await X.free(),'she gets up, and her day goes on');ok(await J('HH.reach16.err')===null&&await J('HH.lastThings16.err')===null,'and her hands are her own again');
+    ok(await X.free(),'she gets up, and her day goes on');await stays(X,'16-afterwards',s.strandWith);ok(await J('HH.reach16.err')===null&&await J('HH.lastThings16.err')===null,'and her hands are her own again');
   },
   async mid(X){
     const{press,wait,shot,until,st,ok}=X;if(!await down(X,false))return;let q;for(let i=0;i<60;i++){q=await st();if(q.ph!=='cry'||q.peak>=.56&&q.cried>=3)break;await press(pad.A);await wait(60)}
@@ -59,6 +67,6 @@ module.exports={
     let q=await until(q=>q.ph==='still'||q.ph==='boat','the quiet',90000);ok(q.ph==='still'&&!q.heard,'three taps: nobody hears ('+q.peak+', '+q.cried+' cries)');await shot('31-only-the-sea');await X.page.waitForSelector('#lisunaNight:not([hidden])',{timeout:120000});
     let r=await choose(X,/Turn her other hand over/);ok(has(r,'nobody','shut'),'she is alone: '+r.beats.join(', '));r=await choose(X,/Stay with her/);r=await choose(X,/Sit with her/,{'last line':['32-alone-she-sings-it',4]});ok(line(r,/I’ll bring the light/)&&!has(r,'two taps'),'and the song still gets its last line');
     const t0=await X.J('HH.lastLine16.acted.NOW().tod');for(let i=0;i<60&&await X.J('HH.lastLine16.beat')!=='the light moves';i++)await wait(150);await X.J('(HH.lastLine16.acted.hold=true,1)');for(let i=0;i<16;i++)await X.paint();await X.J('(HH.lastLine16.acted.hold=false,1)');   /* the light goes by drawn frames, a tenth of a second each at most, and this machine draws few: sixteen of them here */r=await choose(X,/Get up/,{'here now':['33-she-sits-with-her',3]});const t1=await X.J('HH.lastLine16.acted.NOW().tod');ok(t1>t0+.02,'the light moves while she sits: '+t0.toFixed(2)+' to '+t1.toFixed(2));ok(line(r,/There was a boat/),'what she says to her: '+r.seen.join(' '));
-    const s=await saved(X);ok(!s.strandHeard&&s.strandSong===true&&s.strand==='sat','the days keep it: '+JSON.stringify(s));ok(!(await st()).err,'nothing went wrong inside');ok(await X.free(),'she gets up, and her day goes on');
+    const s=await saved(X);ok(!s.strandHeard&&s.strandSong===true&&s.strand==='sat','the days keep it: '+JSON.stringify(s));ok(!(await st()).err,'nothing went wrong inside');ok(await X.free(),'she gets up, and her day goes on');await stays(X,'34-she-lies-there-still','');
   }
 };
