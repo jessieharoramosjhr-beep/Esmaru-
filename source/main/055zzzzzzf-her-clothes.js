@@ -50,7 +50,7 @@ const CLOTHES16 = (() => {
      along the thighs. So the front of the skirt hangs on bones of its own, in the places of her feet (23, 25 and 24: no skirt needs those). The first two: each is the thigh's, moved toward the
      knee by the length of cloth the crease would have taken, which is how far the hip is bent times how far the cloth lies in front of the joint. One upload, nothing made. */
   /* api.flat: the skirt without the sliding, so a test can see the difference */
-  let lapB = null; const REACH = .104, HIP = [[7, 23], [9, 25]];
+  let lapB = null; const REACH = .104, HIP = [[7, 23], [9, 25]], p7 = 7 * 16, p9 = 9 * 16;
   function slide(pr, d) {
     const own = HU.bones, O = LISUNA_BODY.origins; if (!O || !own) return; if (!lapB || lapB.length !== own.length) lapB = new Float32Array(own.length); lapB.set(own); let both = 0;
     for (let i = 0; i < 2; i++) {
@@ -63,6 +63,9 @@ const CLOTHES16 = (() => {
     /* the middle of the hem lies on neither leg: half of each, and hanging down between them */
     const m = 24 * 16, p = 23 * 16, l = 25 * 16, C = O[24], D = O[23], E = O[25]; for (let k = 0; k < 12; k++) lapB[m + k] = (lapB[p + k] + lapB[l + k]) / 2;
     for (let k = 0; k < 3; k++) lapB[m + 12 + k] = (lapB[p + 12 + k] + lapB[p + k] * (C[0] - D[0]) + lapB[p + 4 + k] * (C[1] - D[1]) + lapB[p + 8 + k] * (C[2] - D[2]) + lapB[l + 12 + k] + lapB[l + k] * (C[0] - E[0]) + lapB[l + 4 + k] * (C[1] - E[1]) + lapB[l + 8 + k] * (C[2] - E[2])) / 2 + lapB[m + 8 + k] * .085 * both;
+    /* legs crossed: the knees are far apart, and a hem that nothing holds up would be a rope between them. It falls into her lap, down to where the ankles cross, and out toward them */
+    const wide = Math.hypot(own[p7 + 4] - own[p9 + 4], own[p7 + 5] - own[p9 + 5], own[p7 + 6] - own[p9 + 6]) / (Math.hypot(own[4], own[5], own[6]) || 1), f = api.flat ? 0 : both * Math.min(1, Math.max(0, (wide - .45) / .40)); api.wide = wide;
+    if (f > 0) { lapB[m + 12] -= own[8] * .070 * f; lapB[m + 13] -= own[9] * .070 * f; lapB[m + 14] -= own[10] * .070 * f; lapB[m + 13] -= .115 * f; }
     api.give = both; HU.bones = lapB; try { rig97Upload(pr); } finally { HU.bones = own; }   /* what is drawn after her clothes (eyes, hair) uses none of the three */
   }
   /* called by 055zzz7 where it would draw her outfit. Says whether it did */

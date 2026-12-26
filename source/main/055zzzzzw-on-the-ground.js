@@ -41,7 +41,7 @@ const SUPPERMAT16 = (() => {
     if (D.sit16) return D.sit16; const K = D.H / 1.75, l1 = D.thigh, l2 = Math.max(.08, D.shin - .055 * K); let hx = D.hipX, hy = -.02, hz = 0, ank = .075 * K;
     try { const O = rig97Origins(D); hx = Math.abs(O[9][0] - O[0][0]); hy = O[9][1] - O[0][1]; hz = O[9][2] - O[0][2]; } catch (_) {}
     try { ank = Math.max(.03, restOrigins(D)[7][1] - l1 - l2); } catch (_) {}
-    return D.sit16 = { K, l1, l2, hx, hy, hz, ank, u: (l1 + l2) / .82 };
+    return D.sit16 = { K, l1, l2, hx, hy, hz, ank, u: (l1 + l2) / .82, out: Math.max(0, hx / D.H - .068) * D.H };   /* out: how much wider the hips are than the ones the places below were found for (.068 of the height). Folded legs move out with them, or the knees close in as the hips widen */
   }
   /* How a body gets up from there. Jessie, 25 Dec 2026: "make sure the animations for when they're getting up looks amazing and natural".
      [S] Bohannon and Lusardi 2004 watched 52 healthy grown-ups get up from the floor: about 4 seconds on average; it goes in three parts (starting,
@@ -79,7 +79,7 @@ const SUPPERMAT16 = (() => {
   const REST = [-.82, -.90], BALL = .135;   /* a foot at rest on its outer edge points down; the ball is this far ahead of the ankle */
   /* one leg, from where its foot is and the way its knee points, written as the rig's angles. s: -1 left, 1 right. (hx0, hy0): the hips' place. */
   function leg(d, s, py0, o) {
-    const u = d.u, l1 = d.l1, l2 = d.l2, up = CV[o + 7], flat = CV[o + 6], bl = BALL * d.K * flat, ax0 = CV[o] * u - CV[0] * u, ay0 = CV[o + 1] * u + d.ank + bl * Math.sin(Math.max(0, up)), az0 = -(CV[o + 2] * u - CV[2] * u + bl * (1 - Math.cos(up)));
+    const u = d.u, l1 = d.l1, l2 = d.l2, up = CV[o + 7], flat = CV[o + 6], bl = BALL * d.K * flat, ax0 = CV[o] * u - CV[0] * u + s * d.out * (1 - flat), ay0 = CV[o + 1] * u + d.ank + bl * Math.sin(Math.max(0, up)), az0 = -(CV[o + 2] * u - CV[2] * u + bl * (1 - Math.cos(up)));
     /* from the hip joint, in the pelvis' own frame; the left is worked as if it were a right one */
     const vx = ax0, vy = ay0 - py0, vz = az0, kx = CV[o + 3] * s, ky = CV[o + 4], kz = -CV[o + 5];
     let ax = (R9[0] * vx + R9[3] * vy + R9[6] * vz) * s - d.hx, ay = R9[1] * vx + R9[4] * vy + R9[7] * vz - d.hy, az = R9[2] * vx + R9[5] * vy + R9[8] * vz - d.hz, px = (R9[0] * kx + R9[3] * ky + R9[6] * kz) * s, py = R9[1] * kx + R9[4] * ky + R9[7] * kz, pz = R9[2] * kx + R9[5] * ky + R9[8] * kz;

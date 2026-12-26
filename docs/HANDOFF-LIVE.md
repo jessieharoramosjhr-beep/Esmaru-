@@ -8,7 +8,9 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 
 Asked by Jessie, 25 and 26 Dec 2026 (their words are in docs/LISUNA-BODY.md and docs/CLOTHING.md, "Lisuna's clothes: things of her own").
 - **Built:** a new body (triangle shape, thin waist, soft low belly, lean arms and legs, new skin), the old outfit taken in to it, a palm-leaf top, a goat-hide top, one short skirt with sash, knife and rope, worn in
-  all six ways with the old pair. She starts in the palm leaves. The short skirt slides out over her lap when she sits.
+  all six ways with the old pair. She starts in the palm leaves. The short skirt slides out over her lap when she sits, and falls into it when her knees are apart.
+- **Fixed on the way:** her new hips closed her knees when she sat cross-legged (`d.out` in `055zzzzzw`). At the shore, "Cover her face" is done with palm leaves unless she is wearing her father's cape.
+- **Tests on this work, all passing** (hair, Aulinai and the strand were run just before the last two fixes, the rest after): lisuna-body, lisuna-clothes, lisuna-days, supper-ground (sitting, light), aulinai-look, lisuna-cinema strand, village hair, story, eagle-eye, dragon-tree, people-look; smooth-frame run alone. **Not looked at:** her own body seen from her eyes, climbing, being carried, lying dead, a phone.
 - **Files:** `055zzzzzzf-her-clothes.js` (CLOTHES16), `055zzz7` and `055zzz7a` (small changes), `tools/leads/body_shape.py`, `body_paint.py`, `old_dress_fit.py`, `tools/people/lisuna_outfits.py`,
   `game/characters/lisuna/` (`lead.*`, `clothes.bin`, `body-skin*.jpg`, `wear.*`).
 - **Not built (next steps, in this order):** what she wears in the save; a closet at a peg in her house, open from the start; Ralena's lesson the morning after the supper; hair, some free and some taught; her father's cape and its three

@@ -817,7 +817,7 @@ HH.lisunaDays=(()=>{
         view(h,'strand',at3(T,(x+P.x)/2,(y+P.y)/2+.66,(z+P.z)/2),
           Math.max(3.2,Math.hypot(x-P.x,z-P.z)*.62+2.1),1.42,a+Math.PI/2,.86,2);
       },id==='spring'?.46:.52);
-      const cape=['Cover her face with your cape.',()=>{story.strand='cape';strandAfter(id)}],
+      const worn=!!(typeof CLOTHES16!=='undefined'&&CLOTHES16.st?.cape),cape=[worn?'Cover her face with your cape.':'Cover her face with palm leaves.',()=>{story.strand='cape';story.strandWith=worn?'cape':'leaves';if(worn)HH.closet16?.lose?.();strandAfter(id)}],   // Father’s cape, if she has it on (055zzzzzzg); if not, what grows there
         sit=['Sit with her until the tide turns.',()=>{story.strand='sat';strandAfter(id)}];
       // The signal the player learned on the first night ("Tap twice on the bark") is offered once more, and nothing
       // answers it: the control that meant the friendship gets no reply (docs/CINEMATIC-EMOTION.md §3.8).
@@ -835,7 +835,7 @@ HH.lisunaDays=(()=>{
       }
     }
     function strandAfter(id){
-      scene('The first strand','Lisuna',story.strand==='cape'?'I can’t carry her. I can’t even say who did this, not in any language Mother taught me.\n\nThe cape is the one she always said made me look like a goat.':'The water comes up to her heels and goes back. I stay until it stops coming.\n\nI tell her about the boat. I tell her I didn’t follow it.','grief',[
+      scene('The first strand','Lisuna',story.strand==='cape'?'I can’t carry her. I can’t even say who did this, not in any language Mother taught me.\n\n'+(story.strandWith==='leaves'?'Palm leaves, the widest I could pull down. I put a stone on each corner, and the wind still wants them.':'The cape is the one she always said made me look like a goat.'):'The water comes up to her heels and goes back. I stay until it stops coming.\n\nI tell her about the boat. I tell her I didn’t follow it.','grief',[
         ['Get up.',()=>free(id,false)]
       ]);
     }
@@ -1362,7 +1362,7 @@ HH.lisunaDays=(()=>{
   const check=HH.firstStrand.check;
   HH.firstStrand.check=function(shore){
     const before=!!shore?.aulinai?.found,r=check.apply(this,arguments);
-    if(!before&&shore?.aulinai?.found&&shore.lisuna?.strand==='cape')toast('firstStrand2','Someone has laid a goatskin cape over her face. It has been weighted at the corners with stones.',7000);
+    if(!before&&shore?.aulinai?.found&&shore.lisuna?.strand==='cape')toast('firstStrand2',shore.lisuna.strandWith==='leaves'?'Someone has laid palm leaves over her face, with a stone on every corner.':'Someone has laid a goatskin cape over her face. It has been weighted at the corners with stones.',7000);
     return r;
   };
   HH.on('extLoad:after',()=>{cacheDay=-1},{id:'lisuna-days/load',owner:'claudeA',order:180298});
