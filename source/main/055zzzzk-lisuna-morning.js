@@ -43,7 +43,7 @@ HH.lisunaMorning=(()=>{
   // Where she sits and where the goats are, computed once per scene, not per frame. Of eight directions from her door
   // (seaward first), the one whose ground stays most level out to 6 m: a wall or a bank shows as a jump in the ground
   // height, so the goats never stand on a wall and the lens, out past them, never looks up a bank at her.
-  const solid=(x,y,z)=>{for(const h of(typeof VLIGHT16!=='undefined'?VLIGHT16.homes:[]))if((x-h.x)**2+(z-h.z)**2<33)return true;return !!(HH.stones16&&HH.stones16.in(x,y,z,.3))};
+  const solid=(x,y,z)=>{for(const h of(typeof VLIGHT16!=='undefined'?VLIGHT16.homes:[]))if((x-h.x)**2+(z-h.z)**2<41)return true;return !!(HH.stones16&&HH.stones16.in(x,y,z,.3))};
   const TURNS=[0,.785,-.785,1.571,-1.571,2.356,-2.356,3.142];
   function place(s,ox0,oz0,dry){
     let q=s,ox=ox0,oz=oz0,best=-1e9;const a0=Math.atan2(ox0,oz0);
