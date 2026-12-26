@@ -33,13 +33,13 @@ HH.bury16 = (() => {
   { const was = SKIN16.STONE; SKIN16.STONE = { test: n => was.test(n) || /^bury16[ef]/.test(n) }; }
   const NAME = [0, 1].map(f => [0, 1, 2].map(k => [0, 1, 2].map(v => 'bury16' + 'ef'[f] + k + v)));
   const surf = (x, z) => { let y = NaN; try { y = HH.rooted16.at(x, z); } catch (_) {} return y === y && y !== undefined ? y : groundY(Math.floor(x), Math.floor(z)) + 1; };
-  /* where each stone of a grave goes: flat?, x, y, z, turn. On edge round the body first, then across it */
+  /* where each stone of a grave goes: flat?, x, y, z, turn. On edge round the body first, then across it, each with one end on a stone of the edge, from either side in turn */
   function plan(w) {
     const c = Math.cos(w.yaw), n = Math.sin(w.yaw), sd = Math.floor(Math.abs(w.x * 7 + w.z * 13)) % 97, N = NEED[w.kind], A = new Float32Array(N * 5); let i = 0;
     const put = (f, u, v, dy, t) => { const X = w.x + u * c + v * n, Z = w.z - u * n + v * c; A[i++] = f; A[i++] = X; A[i++] = (f ? Math.max(surf(X, Z), w.y) : surf(X, Z)) + dy; A[i++] = Z; A[i++] = w.yaw + t; }, j = k => (h1(k, sd) - .5);
     if (w.kind === 'heap') for (let k = 0; k < N; k++) { const a = (k + .5) / N * 6.2832; put(1, Math.cos(a) * 1.12, Math.sin(a) * .62, .05, -a + j(k)); }
     else { put(0, -1.02, j(1) * .06, .115, Math.PI / 2 + j(2) * .3); for (let k = 0; k < 4; k++) for (const s of [-1, 1]) put(0, -.72 + k * .48 + j(k * 3 + s) * .05, s * (.39 + j(k * 5 + s) * .03), .115, j(k * 7 + s) * .22); put(0, 1.03, j(4) * .06, .115, Math.PI / 2 + j(5) * .3);
-      for (let k = 0; k < 5; k++) put(1, -.76 + k * .385, j(k + 30) * .1, .335 + (k % 2) * .028, Math.PI / 2 + j(k + 40) * .7); }
+      for (let k = 0; k < 5; k++) put(1, -.76 + k * .385, (k % 2 ? .17 : -.17) + j(k + 30) * .06, .335 + (k % 2) * .028, Math.PI / 2 + j(k + 40) * .7); }
     return A;
   }
   /* ---------- the graves being built ---------- */
@@ -71,7 +71,7 @@ HH.bury16 = (() => {
   /* the body is down: it is a body like any other (ROT16 goes on), but it lies where it was laid and its claim is yours */
   function laid(w) {
     const p = props.find(p => p.tid === 'body' && p.victim === w.n && !p.living63); if (!p) return; p.bury16 = 1; p.own16 = 'bury16'; p.claim16 = 'yours'; p.rx116 = w.x; p.rz116 = w.z; p.ryaw116 = bodyYaw(w); p.found = true; w.p = p; w.ate = p.eaten72 || 0; w.y = Math.max(surf(w.x, w.z), (surf(w.x + Math.cos(w.yaw) * .7, w.z - Math.sin(w.yaw) * .7) + surf(w.x - Math.cos(w.yaw) * .7, w.z + Math.sin(w.yaw) * .7)) / 2); w.A = plan(w); B.w.push(w);
-    const g = who(w), sick = rises(w), N = NEED[w.kind]; say16(w.kind === 'mound' ? w.n.split(' ')[0] + ' lies with their feet to the sea. Now stones, ' + N + ' of them. There are loose ones all over ' + (w.wild ? 'the shore.' : 'this ground.') : 'Dig first. Then a few stones, to keep the dogs off.', 6200);
+    const g = who(w), sick = rises(w), N = NEED[w.kind]; say16(w.kind === 'mound' ? N + ' loose stones from ' + (w.wild ? 'the shore.' : 'this ground.') : 'Dig first. Then ' + N + ' stones.', 5200);
     try { event71('laid16', { person: g.uid || 0, name: w.n }); } catch (_) {} if (sick) w.sick = 1; callHelp(w);
   }
   const bodyYaw = w => Math.atan2(-Math.cos(w.yaw), Math.sin(w.yaw)), who = w => CEM63.pending[w.n] || CEM63.people.find(g => g.n === w.n) || { n: w.n };
@@ -113,7 +113,7 @@ HH.bury16 = (() => {
     if (a.k === 'pick') { if (!a.hit && a.t > .5) { a.hit = true; taken(a); snd('hitStone', .16); } }
     else if (a.k === 'set') { const w = a.w, i = Math.floor((a.t - .5) / a.one); if (i > a.hit && a.t > .5 + (a.hit + 1) * a.one + a.one * .62 && a.hit < a.n - 1) { a.hit++; w.set.push(B.arms.pop()); B.st.set++; snd('hitStone', .3 + h1(w.set.length, 3) * .16); try { buzz(8); } catch (_) {} dust(w, w.set.length - 1); if (a.hit < a.n - 1) face(w, w.set.length); } }
     else if (a.k === 'dig') { const n = Math.floor(a.t / 1.05); if (n > a.hit) { a.hit = n; snd('stepGravel', .5); snd('stepSand', .4); } }
-    if (a.t >= a.dur) { P.eye = a.eye; B.act = null; const w = a.w; if (a.k === 'dig') { w.dug = 1; say16('Deep enough. ' + N(w) + ' stones now, to hold the earth.', 4200); } else if (a.k === 'set') { if (full(w)) finishStones(w); else helped(w); } else if (a.k === 'bow' && a.fn) a.fn(); }
+    if (a.t >= a.dur) { P.eye = a.eye; B.act = null; const w = a.w; if (a.k === 'dig') { w.dug = 1; say16(N(w) + ' stones, to hold the earth.', 4200); } else if (a.k === 'set') { if (full(w)) finishStones(w); else helped(w); } else if (a.k === 'bow' && a.fn) a.fn(); }
   }
   function dust(w, i) { try { const V = VX89.dust; if (!V || V.length > 90) return; for (let k = 0; k < 4; k++) V.push({ x: w.A[i * 5 + 1] + (Math.random() - .5) * .3, y: w.A[i * 5 + 2] - .06, z: w.A[i * 5 + 3] + (Math.random() - .5) * .3, a: 0, life: .6, s: .07, vx: (Math.random() - .5) * .4, vz: (Math.random() - .5) * .4 }); } catch (_) {} }
 
@@ -163,7 +163,7 @@ HH.bury16 = (() => {
   }
 
   /* ---------- the last stone, and the words ---------- */
-  function finishStones(w) { if (B.words || w.over) return; w.over = 1; if (B.help) B.help.leg = 'set'; say16('That’s the last of them.', 2600); }
+  function finishStones(w) { if (B.words || w.over) return; w.over = 1; if (B.help) B.help.leg = 'set'; }
   let dipEl = null;
   function dip(k) { if (!dipEl) { dipEl = document.createElement('div'); dipEl.id = 'bury16dip'; dipEl.style.cssText = 'position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:7;transition:opacity .9s ease'; document.body.append(dipEl); } dipEl.style.opacity = k; }
   const canSpeak = w => w && full(w) && !w.done && !B.act && !B.dip && !B.words;
@@ -185,20 +185,19 @@ HH.bury16 = (() => {
     if (DID[g.job]) return f + ' ' + DID[g.job]; if (g.age > 60) return g.age + ' years on this island, and it knew you'; return 'You lived here. We saw you';
   }
   function words(w) {
-    const g = who(w), S = B.words, n = S.who.length, names = S.who.map(e => e.v.name.split(' ')[0]), nat = w.kind === 'mound', known = !/unknown/i.test(w.n);
-    const line = w.n + ' lies under the ' + (nat ? 'stones' : 'earth') + '. ' + (n === 0 ? 'There’s only the wind, and you.' : n === 1 ? names[0] + ' is waiting for you to speak.' : names.slice(0, -1).join(', ') + ' and ' + names[n - 1] + ' are waiting for you to speak.');
+    const g = who(w), nat = w.kind === 'mound', known = !/unknown/i.test(w.n);
     const C = [{ id: 'name', text: known ? '“' + w.n + '. ' + truth(w, g) + '.”' : '“I don’t know your name. Somebody does.”', run: () => after(w, 'name') }];
     if (w.by) C.push({ id: 'did', text: '“I did this to you.”', run: () => after(w, 'did') });
     C.push({ id: 'pray', text: nat ? '“Requiem aeternam dona eis, Domine.” (a prayer from Castile)' : '“Requiem aeternam dona eis, Domine.”', run: () => after(w, 'pray') }, { id: 'quiet', text: 'Say nothing. Stand with them', run: () => after(w, 'quiet') });
-    if (playStoryScene69({ id: 'bury16', actor: null, title: w.wild ? 'The first strand' : 'Himal', line, mission: true, choices: C }) === false) after(w, 'quiet');
+    if (playStoryScene69({ id: 'bury16', actor: null, title: '', line: '', mission: true, choices: C }) === false) after(w, 'quiet');
   }
-  /* what you said, on one knee with a hand on the stones; then what the others make of it */
+  /* nothing is told at the grave: the stones are there, and so is whoever came (Jessie, 26 Dec 2026: "the caption should only be what they're saying"). What you say, on one knee with a hand on the stones; then what the others make of it */
   function after(w, k) {
-    const S = B.words || { who: [], w }, g = CEM63.people.find(q => q.n === w.n) || {}; g.rite16 = k; if (k !== 'quiet') say16(k === 'name' ? (/unknown/i.test(w.n) ? 'I don’t know your name. Somebody does.' : w.n + '. ' + truth(w, g) + '.') : k === 'did' ? 'I did this to you.' : 'Requiem aeternam dona eis, Domine.', 5200);
+    const S = B.words || { who: [], w }, g = CEM63.people.find(q => q.n === w.n) || {}; g.rite16 = k; if (k !== 'quiet') say16('“' + (k === 'name' ? (/unknown/i.test(w.n) ? 'I don’t know your name. Somebody does.' : w.n + '. ' + truth(w, g) + '.') : k === 'did' ? 'I did this to you.' : 'Requiem aeternam dona eis, Domine.') + '”', 5200);
     B.act = { k: 'bow', t: 0, dur: k === 'quiet' ? 5.5 : 4.2, eye: P.eye, w, fn: () => { let s = ''; const nat = w.kind === 'mound';
       for (let i = 0; i < S.who.length; i++) { const e = S.who[i], sd = side(e, g), good = { name: sd === 'kin' ? 8 : 4, quiet: sd === 'kin' ? 6 : 3, pray: nat && e.v.native63 ? 1 : 4, did: sd === 'kin' ? -30 : -8 }[k]; if (!i) s = speak(e, w, k, 5200); try { addFriend(e, good); remember68(e, 'buried16', k === 'did' ? 'You buried ' + w.n + ' and said over the stones that you did it.' : 'You carried ' + w.n + ' to Himal, built the ' + (nat ? 'mound' : 'grave') + ' yourself, and ' + ({ name: 'said the name.', pray: 'said a prayer of your own people.', quiet: 'stood there without a word.' })[k]); } catch (_) {} }
       try { deed72('buried16', k === 'did' ? -4 : nat && k === 'pray' ? 2 : 5, k === 'did' ? 'You said over ' + w.n + '’s grave that you killed them.' : 'You buried ' + w.n + (w.wild ? ' on the shore with your own hands.' : ' at Himal with your own hands.')); } catch (_) {} try { event71('buried16', { person: g.uid || 0, name: w.n, rite: k, there: S.who.map(e => uid68(e)) }); } catch (_) {} try { socLog72('burial', 'You buried ' + w.n + ' at Himal.'); } catch (_) {}
-      if (k === 'name' && !S.who.length) say16('You wait. Then you walk down.', 3600); B.last = { n: w.n, k, there: S.who.length, s }; setTimeout(() => { if (B.words === S) B.words = null; }, 6500); } };
+      B.last = { n: w.n, k, there: S.who.length, s }; setTimeout(() => { if (B.words === S) B.words = null; }, 6500); } };
   }
   /* the grave is closed: the register, the parish list and the old ways of asking all know it now */
   function bury(w, by) {
@@ -216,7 +215,7 @@ HH.bury16 = (() => {
       if (dayCount > w.day && !at(w, 40) && !w.wild) { const L = ents.filter(e => awake(e) && e.v.native63 && !e.v.captive); if (w.kind === 'mound' && L.length) { const left = N(w) - w.set.length; bury(w, 'keilan'); try { crier('The Keilan finished the grave you began for ' + w.n + '.'); for (const e of L.slice(0, 4)) { addFriend(e, left > 9 ? -3 : -1); remember68(e, 'left16', 'You laid ' + w.n + ' at Himal and left them half covered.'); } } catch (_) {} } else w.day = dayCount; } }
   }
   /* someone who died with the sickness gets up, stones or no stones: what they leave is an open ring */
-  function broke(w) { if (B.broken.length > 5) B.broken.shift(); B.broken.push({ x: w.x, z: w.z, yaw: w.yaw, bits: null, n: w.n }); if (at(w, 40)) { snd('hitStone', .7); say16('Stones go over in the dark.', 4200); } }
+  function broke(w) { if (B.broken.length > 5) B.broken.shift(); B.broken.push({ x: w.x, z: w.z, yaw: w.yaw, bits: null, n: w.n }); if (at(w, 40)) { snd('hitStone', .7); setTimeout(() => { try { snd('hitStone', .45); } catch (_) {} }, 420); setTimeout(() => { try { snd('hitStone', .6); } catch (_) {} }, 700); } }
   { const was = riseRecord72; riseRecord72 = function (q) { try { const n = q && q.identity && q.identity.name, g = n && CEM63.people.find(g => g.n === n && g.at16 && g.buried); if (g) { broke({ n, x: g.at16[0], z: g.at16[1], yaw: g.yaw16 || 0 }); g.at16 = null; g.buried = false; CEM63.dirty = true; } } catch (e) { bad(e); } return was.apply(this, arguments); }; }
 
   /* ---------- what is offered, and the button ---------- */

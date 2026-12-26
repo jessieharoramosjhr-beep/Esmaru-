@@ -10,10 +10,12 @@ HH.shipWatch16=(()=>{
     const boat={x:q.x+sea[0]*8,z:q.z+sea[1]*8};
     // While Aulinai lies on that beach and nobody has found her (055zzzzzze), the men are already far out: whoever comes down
     // to her finds the sand and the sea, no ship thirty paces off. The ship only ever moves when it cannot be seen to.
-    let range=25;
+    // That is: at the start of the day, behind her, too far off, or with a house, a rock or the hill between.
+    let range=25,begun=0;
+    const hidden=(x,z)=>{const y=P.y+1.55;return !lawLOS(P.x,y,P.z,x,ship.y+2,z)&&!lawLOS(P.x,y,P.z,x,ship.y+9,z)};
     function berth(){
-      const far=HH.lastLine16?.waiting?.()&&p.route!=='watch'&&near(P,p.watch)>26,want=far?92:25;if(want===range)return;
-      const gone=r=>{const x=q.x+sea[0]*r-P.x,z=q.z+sea[1]*r-P.z,d=Math.hypot(x,z);return d>105||far&&-(Math.sin(P.yaw)*x+Math.cos(P.yaw)*z)/d<.2};
+      begun++;const far=HH.lastLine16?.waiting?.()&&p.route!=='watch'&&near(P,p.watch)>26,want=far?92:25;if(want===range)return;
+      const gone=r=>{const x=q.x+sea[0]*r-P.x,z=q.z+sea[1]*r-P.z,d=Math.hypot(x,z);return d>105||far&&(begun<40||-(Math.sin(P.yaw)*x+Math.cos(P.yaw)*z)/d<.2||hidden(P.x+x,P.z+z))};
       if(!gone(range)||!gone(want))return;
       range=want;ship.x=q.x+sea[0]*range;ship.z=q.z+sea[1]*range;boat.x=q.x+sea[0]*(range-17);boat.z=q.z+sea[1]*(range-17);
     }

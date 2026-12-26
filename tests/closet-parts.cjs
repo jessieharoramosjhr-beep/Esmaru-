@@ -1,6 +1,8 @@
 /* The parts of tests/closet.cjs: what is played, and what has to come of it. */
 const DOWN=13,UP=12,LEFT=14,RIGHT=15;
-const settle=async X=>{for(let i=0;i<80;i++){if(await X.G('CLOSET16.open.busy')===false)return;await X.wait(120)}throw Error('the picture never came back')};
+const settle=async X=>{for(let i=0;i<80;i++){if(await X.G('CLOSET16.open.busy')===false){(X.heard=X.heard||[]).push((await X.said())[1]||'');return}await X.wait(120)}throw Error('the picture never came back')};
+/* Jessie, 26 Dec: the caption is only what they are saying */
+const speech=X=>{const bad=(X.heard||[]).filter(l=>l&&!/^“[^“”]*”$/.test(l));X.ok(X.heard?.some(l=>l)&&!bad.length,'every line on the screen is said by somebody: '+(bad[0]||X.heard.length+' looks'))};
 /* the picture is only drawn when asked for: a few of them, so that the eye has turned and the cloth has settled */
 const calm=async(X,n=2)=>{for(let i=0;i<n;i++){await X.paint();await X.wait(60)}};
 const to=async(X,r)=>{for(let i=0;i<8;i++){const q=await X.row();if(q.row===r)return;await X.press(q.row<r?DOWN:UP);await X.wait(60)}};
@@ -18,7 +20,7 @@ module.exports={
     await to(X,2);await press(RIGHT);await settle(X);s=await at();ok(s.hair==='tied-back','her hair tied back');const many=await J('CLOSET16.mayHair({}).map(h=>h[0])');ok(!many.includes('cropped')&&!many.includes('two-braids')&&!many.includes('pinned-braid'),'what she has not been taught is not offered: '+many.join(', '));
     await to(X,3);await press(RIGHT);await settle(X);s=await at();ok(s.st.cape===1,'her father’s cape');await wait(1500);await shot('6-the-cape');
     await X.J('(()=>{__padAxis(2,1);return 1})()').catch(()=>{});await page.evaluate(()=>__padAxis(2,1));await wait(1500);await page.evaluate(()=>__padAxis(2,0));await shot('7-turned-round');
-    await to(X,4);await press(pad.A);await wait(400);w=await said();ok(/Ralena/.test(w[0]),'Ralena has something to say about it: '+w[1]);await shot('8-ralena-last');await press(pad.A);
+    await to(X,4);await press(pad.A);await wait(400);w=await said();ok(/Ralena/.test(w[0]),'Ralena has something to say about it: '+w[1]);X.heard.push(w[1]);speech(X);await shot('8-ralena-last');await press(pad.A);
     await page.waitForFunction(()=>__fix111.ev('!!HH.lisunaDays.live()')&&document.querySelector('#lisunaNight')?.hidden!==false,null,{timeout:60000}).catch(()=>{});await wait(900);
     s=await at();ok(s.s.taught===1,'she has been taught');await go(1.9);await calm(X,1);await go(1.9);await calm(X);await shot('9-the-pegs-after');const n=(await at()).drawn;ok(n>=3,'and the pegs hold what she took off: '+n+' things');
     const sv=await J('(()=>{const d=extSave();return{a:d.clothes16,b:d.closet16,h:d.hair16||null}})()');ok(sv.a&&sv.a.top==='old'&&sv.a.skirt==='old'&&sv.a.cape===1&&sv.b.taught===1,'the save has it: '+JSON.stringify(sv));
@@ -26,9 +28,9 @@ module.exports={
     ok(!(await at()).err&&await J('CLOTHES16.err')===null,'nothing went wrong inside');
   },
   async knows(X){
-    const{G,J,press,wait,shot,at,go,row,ok,page,pad}=X;await G('CLOSET16.s.taught=0;HH.lisunaDays.live&&1');await go(0);
-    await page.waitForFunction(()=>/Change my clothes/.test(document.querySelector('#obj837')?.textContent||''),null,{timeout:40000}).catch(()=>{});await press(pad.Y);
-    await page.waitForFunction(()=>__fix111.ev('!!CLOSET16.open'),null,{timeout:40000});await wait(600);const q=await row();ok(q.phase===9,'Y opens her things at once, with nobody there: '+q.rows.join(', '));await shot('k1-alone');
+    const{G,J,press,wait,shot,at,go,row,ok,page,pad}=X;await G('CLOSET16.s.taught=0;HH.lisunaDays.live&&1');for(const[d,e]of[[1.6,1.1],[1.6,-1.1],[.9,1.8],[.9,-1.8]]){await go(d,e);await wait(500);if(await J('CLOSET16.near(3.1)&&!CLOSET16.near()'))break}   /* a step short of the pegs, beside the hearth */
+    await page.waitForFunction(()=>/Change my clothes/.test([...document.querySelectorAll('#obj837,#hint16,#footer16')].map(e=>e.textContent).join(' ')),null,{timeout:40000}).catch(async()=>console.log('     '+JSON.stringify([await X.hint(),await J('[P.x,P.y,P.z,CLOSET16.spot.sx,CLOSET16.spot.y,CLOSET16.spot.sz,CLOSET16.near(3.1),CLOSET16.leading?.(),CLOSET16.s,CLOSET16.C.ready]')])));ok(/Change my clothes/.test(await X.hint()),'a step short of the pegs the choice is already there');ok(!await J('!!CLOSET16.open'),'and nothing opens by itself');await press(pad.Y);
+    await page.waitForFunction(()=>__fix111.ev('!!CLOSET16.open'),null,{timeout:40000});await wait(600);const q=await row();ok(q.phase===9,'Y opens her things at once, with none of the lesson: '+q.rows.join(', '));const w=await X.said();ok(!w[1]||/^“[^“”]*”$/.test(w[1]),'the words under the picture are words somebody says: '+w[1]);await wait(2600);await shot('k1-alone');{const m=await J(`(()=>{const c=document.querySelector('canvas');return[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width>innerWidth*.9&&r.height>innerHeight*.9&&+c.opacity>.05&&c.visibility!=='hidden'&&c.display!=='none'&&c.backgroundColor!=='rgba(0, 0, 0, 0)'}).map(e=>[e.id||e.className||e.tagName,getComputedStyle(e).opacity,getComputedStyle(e).backgroundColor])})()`);console.log('     over the picture: '+JSON.stringify(m)+' eye '+JSON.stringify(await J('[camEx,camEy,camEz,P.x,P.y,P.z]')))}
     await to(X,1);await press(RIGHT);await settle(X);ok((await at()).st.skirt==='old','and she changes');await press(pad.B);await page.waitForFunction(()=>__fix111.ev('!!HH.lisunaDays.live()'),null,{timeout:60000});ok(true,'B closes it');
     const h=await J('[CLOSET16.mayHair({}).some(h=>h[0]==="cropped"),CLOSET16.mayHair({strand:"sat"}).some(h=>h[0]==="cropped")]');ok(!h[0]&&h[1],'cutting it off is only there after a loss');
   },

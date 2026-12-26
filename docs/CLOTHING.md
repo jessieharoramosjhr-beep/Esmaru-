@@ -117,7 +117,8 @@ and skirt also interchangeable", "she should be able to change her hairstyles, c
 - **Where:** a crooked branch with pegs on the wall of the Reed House, by the door. What she is not wearing hangs there. What she wears is gone from its peg.
 - **How:** walk up to it and press Y. Up and down choose the top, the skirt, her hair or her shoulders, left and right change it, the right stick turns her round. Words only, bottom right. It is seen on her at once.
   The picture goes dark for the moment it takes, with a sound of leaf or hide, and nobody is ever seen undressed.
-- **When:** she starts in the palm leaves. Ralena shows her the pegs the morning after the supper; a player who already knows can use them before that.
+- **When:** she starts in the palm leaves. Ralena shows her the pegs the morning after the supper. A player who already knows presses Y a step short of the pegs and skips the showing; walking right up to the pegs is what starts it.
+- **What is said:** only words somebody says are on the screen (Jessie, 26 Dec 2026). With her mother there she says something about what she puts on. By herself she says nothing: you look at her.
 - **Hair:** loose, tied back, wound up and the plaits like Aulinai's are hers from the start. Asha gives her two braids and the slick braid, Ralena pins the braid with bone. The two short cuts are there only after a loss; the knife is by the
   stone, and hair does not go back.
 - **The cape** was her father's: too big, and the last thing of his in the house. It moves with the same cloth as everyone's capes. If she has it on when she finds Aulinai she can lay it over her face, and then it is gone. If not,
