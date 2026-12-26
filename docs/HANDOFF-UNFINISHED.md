@@ -9,6 +9,14 @@ Jessie asked for everything unfinished to go to a side branch, with instructions
 
 Read first: `CLAUDE.md`, `docs/CLOTHING.md`, `docs/HANDOFF-LIVE.md`, the briefs in `docs/briefs/`, and `handoff/2026-12-25/team/CREW.md` and `team/creator/JESSIE.md` (Jessie's words on the crew and on the creator).
 
+## The six crew heads (26 Dec 2026, 14:35): sculpted, not in the game yet
+
+- **What is here:** the sources of the six heads (`tools/people/cast/{fray-tomas,battista,ines,arkaitz,samuel,diego}.py`), what they share (`tools/people/company.py`, `beards.py`), nine new hair styles (`tools/hair/styles/`), the changes to the shared tools and to four modules as a patch on `f9081ef` (`handoff/2026-12-26/crew/tools-and-code.patch`), and everything learned on the way (`handoff/2026-12-26/crew/NOTES-heads.md`). The built files are not here: they are made again from these with the steps in `tools/people/README.md`.
+- **Seen:** all six in the character lab, front, three quarters, dusk, midday, moving, beside Mateo and Gil. No game test, no phone.
+- **They stay out of the game** (`ONLY` in `055zzz7k`) until each has a body of the right height and new clothes: in the old clothes the new bodies come through the cloth.
+- **Found on the way:** the saved measures of Gil, Fray Tomás and Battista have a trunk 65 mm longer and thighs 85 mm shorter than the skeleton the game gives them. Gil is live with that. Find out why before their bodies are made.
+- **Next:** measures written out again; own heights and builds; a point of light in the eye, the shade of the upper lid, teeth and tongue in an open mouth, folds that go orange (shared, for everyone); then clothes, Diego first.
+
 ## Since then (25 December, evening)
 
 - **On `main` now:** Gil (`881a678`), Aulinai in Lisuna's outfit and "You cut it." (`88258cf`). Next to go there: the heirs, then Mateo. This branch has taken `main` in.
