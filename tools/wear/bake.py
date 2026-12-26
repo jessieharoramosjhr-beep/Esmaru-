@@ -6,7 +6,7 @@ Both nets are the same pattern pieces, so a place on the pattern is the same pla
 another garment is left out before the net is made lighter."""
 import numpy as np, os, subprocess, sys, tempfile
 from scipy.spatial import cKDTree
-from scipy.ndimage import distance_transform_edt, gaussian_filter
+from scipy.ndimage import distance_transform_edt, gaussian_filter, map_coordinates
 from scipy.signal import fftconvolve
 from PIL import Image
 import cut
@@ -14,7 +14,7 @@ from cut import C, f8, i4, WORK, Net, even
 from body import Body, IDLE, S as step
 
 ME = os.path.dirname(os.path.abspath(__file__)); NODE = os.environ.get('NODE', 'node')
-os.environ.setdefault('MESHOPT', '/tmp/claude-0/s/205418869059/scratchpad/esb/node_modules/meshoptimizer')
+os.environ.setdefault('MESHOPT', os.path.join(ME, 'node_modules/meshoptimizer'))
 mean = lambda of, a: np.stack([np.bincount(of, a[:, k]) for k in range(a.shape[1])], 1) / np.bincount(of)[:, None]
 
 
@@ -59,6 +59,27 @@ def pack_pieces(R, size, gap=5):
     return got
 
 
+def crumple(q, seed, high, much):
+    """linen that has been wrung out, dried and slept in: sharp creases from a hand's breadth down to a finger's, each with one steep and one long side, running into each other, and the soft unevenness between them.
+    q: cm on the pattern; high: mm; much: creases on every 100 square cm"""
+    rng = np.random.default_rng(seed); h = np.zeros(len(q)); lo, hi = q.min(0), q.max(0)
+    for i in range(int(much * np.prod(hi - lo) / 100)):
+        L = rng.choice([1.6, 3., 5.5, 10., 16.], p=[.24, .30, .26, .14, .06]) * rng.uniform(.7, 1.3); p = lo + (hi - lo) * rng.uniform(0, 1, 2); a = rng.normal(0, .75) + (np.pi / 2 if rng.uniform() < .4 else 0); u = np.array([np.cos(a), np.sin(a)]); v = np.array([-u[1], u[0]])
+        d = q - p; k = np.where(np.abs(d).max(1) < L * .5 + 2)[0]; x, y = d[k] @ u, d[k] @ v; f = np.clip(1 - (2 * x / L) ** 2, 0, 1) ** .8; y = y - rng.normal(0, .10) * L * (2 * x / L) ** 2 - .05 * np.sin(x * rng.uniform(2, 5)); w = rng.uniform(.10, .20) * L ** .45; s = rng.choice([-1, 1]); y = y * s
+        h[k] += rng.choice([1, 1, -.7]) * rng.uniform(.4, 1.) * L ** .4 * .5 * f * np.where(y > 0, np.exp(-y / (2.6 * w)), np.exp(-(y / w) ** 2))
+    g = np.pad(rng.normal(size=(48, 48)), 4, mode='wrap'); u = (q / 1.9 + 7.) % 48; h += .22 * map_coordinates(g, [u[:, 1] + 4, u[:, 0] + 4], order=3, mode='nearest'); return h * high
+
+
+def small_pleats(q, line, n, long, high, wide, to, seed):
+    """see Piece.gathers"""
+    rng = np.random.default_rng(seed); L = even(line, 400); h = np.zeros(len(q)); to = np.array(to, float); across = np.array([-to[1], to[0]])
+    for i in range(n):
+        p = L[int(np.clip((i + .5 + rng.uniform(-.34, .34)) / n, 0, .999) * 400)]; long_ = rng.uniform(*long) if rng.uniform() < .7 else long[0] * rng.uniform(.6, 1.1); hh = high * rng.uniform(.55, 1.15); w = wide * .1 * rng.uniform(.7, 1.25); lean, bow = rng.normal(0, .05), rng.normal(0, .25)
+        a = (q - p) @ to; k = np.where((a > -1.) & (a < long_))[0]; a = a[k]; c = (q[k] - p) @ across - lean * a - bow * np.sin(a / long_ * 3.); m = np.abs(c) < 3.2 * w; k, a, c = k[m], a[m], c[m]; f = np.clip(a / long_, 0, 1); ww = w * (.7 + .55 * f)
+        h[k] += hh * (1 - f) ** 1.25 * (np.exp(-(c / ww) ** 2) - .42 * np.exp(-((np.abs(c) - 1.7 * ww) / (.75 * ww)) ** 2))
+    return h
+
+
 def relief(st, z, pc, U, texp, texU):
     """seams, hems and stitches as a height (metres) for every texel; texp: piece, texU: place on the pattern in cm"""
     H = np.zeros(len(texp)); G = lambda d, w: np.exp(-(d / w) ** 2)
@@ -79,6 +100,8 @@ def relief(st, z, pc, U, texp, texU):
                 if kind in ('felled', 'welt'): h[k] += stitch(.32 if kind == 'welt' else .75, .38, .35 * th, .055)
             elif not p.o.get('raw'):
                 w = f.hem; h[k] += .55 * th * (1 - step(w - .12, w + .12, d)) - .5 * th * (1 - step(0, .16, d)) + stitch(w - .22, .55, .4 * th, .06) + .10 * th * G(d - w * .6, w * .6) * np.sin(6.2832 * s / 1.7 + 2.5 * wob)      # turned in and sewn down
+        for e, *o in p.o.get('gathers', []): h += small_pleats(q, p.edges[e], *o)
+        if p.o.get('crumple'): h += crumple(q, 11 + i, *p.o['crumple'])
         for line, kind, o in p.lines:
             n = max(8, int(cut.length(line) / .08)); d, j = cKDTree(even(line, n)).query(q, distance_upper_bound=2.); k = np.isfinite(d); d, s = d[k], j[k] * cut.length(line) / n; hh = o.get('height', .8 * th) * 1.; w = o.get('width', 3.) * .1
             if kind == 'stitch': h[k] += -.45 * hh * G(d, .055) * (.5 + .5 * np.cos(6.2832 * s / (o.get('step', 4.) * .1)))

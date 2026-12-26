@@ -8,6 +8,7 @@ its widths are drawn to the widths measured on the sheet. Only the shared body i
 Writes the body into his dump (tools/people/dump.cjs), which person.py reads; what is finer than this mesh (muscles, collar bones) is in cast/mateo.py.
   node   tools/people/mateo_body.cjs <work/mhb.json>
   python tools/people/mateo_body.py <work/mhb.json> <work/template-bare.npz> <dumps/mateo.json>        the body, into the dump
+  python tools/people/mateo_body.py body <work/mateo-bare.npz> <work/mateo.npz>                        only the second half of make: muscles, bones and the finer mesh (anatomy.py), and form.npy
   python tools/people/mateo_body.py make <work/template-bare.npz> <dumps/mateo.json> <work/mateo.npz>   the whole person, in place of person.py: his chin lies lower than
       his head joint (person.py sets every chin on the joint), so person.py is given a copy of the dump with that joint at the chin, and the true joint goes back in after"""
 import base64, json, os, subprocess, sys, tempfile
@@ -97,7 +98,14 @@ def make(tpl, dump, out):
     D = json.load(open(dump)); true = D['O'][2][1]; D['O'][2][1] = true + D['chinDrop']; here = os.path.dirname(os.path.abspath(__file__))
     with tempfile.TemporaryDirectory() as w:
         low = w + '/mateo.json'; json.dump(D, open(low, 'w')); subprocess.run([sys.executable, here + '/person.py', tpl, low, out], check=True)
-    z = dict(np.load(out, allow_pickle=True)); z['O'][2][1] = true; sys.path.insert(0, here); import sculpt; from cast import mateo; sculpt.blink(z, mateo.UP, mateo.LO); mouth(z); light(z); import unlap; z, _ = unlap.unlap(z); np.savez_compressed(out, **z)
+    z = dict(np.load(out, allow_pickle=True)); z['O'][2][1] = true; sys.path.insert(0, here); import sculpt, unlap; from cast import mateo; sculpt.blink(z, mateo.UP, mateo.LO); mouth(z); light(z); z, _ = unlap.unlap(z); np.savez_compressed(out[:-4] + '-bare.npz', **z); body_on(out[:-4] + '-bare.npz', out)
 
 
-if __name__ == '__main__': make(*sys.argv[2:5]) if sys.argv[1] == 'make' else main(*sys.argv[1:4])
+def body_on(bare, out):
+    """the second half, on its own: his person with the head finished and the body still rough in, the finished one out, with <out's folder>/form.npy (what the mesh leaves out, for body.py) beside it"""
+    here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here); import anatomy; z = dict(np.load(bare, allow_pickle=True)); z, st, man, P = anatomy.on(z); light(z)
+    if os.path.exists(here + '/body_uv.py'): from body_uv import relay; z['UV'] = relay(z['P'], z['I'], z['UV'])       # hips and thighs laid true to shape in the picture
+    z.update(anatomy.states(z, st, man, P)); np.savez_compressed(out, **z); np.save(os.path.join(os.path.dirname(out) or '.', 'form.npy'), anatomy.relief(z, st, P).astype('f2'))
+
+
+if __name__ == '__main__': {'make': lambda: make(*sys.argv[2:5]), 'body': lambda: body_on(*sys.argv[2:4])}.get(sys.argv[1], lambda: main(*sys.argv[1:4]))()

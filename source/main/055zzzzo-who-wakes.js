@@ -154,7 +154,7 @@ HH.whoWakes16=(()=>{
   // Ready the record before the sleep's own save, so a closed game opens again on her.
   function stage(){
     const W=rec(),story=W.story||copy(shore()?.lisuna)||{},n=night();
-    delete story.pending;delete story.wakes16;
+    delete story.pending;delete story.wakes16;delete story.hair16;   // what her hair is, is told by the island's record (055zzz7f): yesterday's copy of it would undo what has happened since
     const keep=story.prep16||{};
     story.prep16={family:keep.family||{},intel:keep.intel||{},items:[],focus:100,flags:{}};
     W.nights++;if(n)W.mission=dayCount;else W.days++;
@@ -169,8 +169,8 @@ HH.whoWakes16=(()=>{
   }
   function leave(story){
     const W=rec(),next=story?.wakes16||'',p=story?.prep16;
-    live=false;W.live=null;
-    if(story){delete story.wakes16;W.story=copy(story)}
+    live=false;W.live=null;try{HH.hairLen16?.leave()}catch(_){}
+    if(story){delete story.wakes16;delete story.hair16;W.story=copy(story)}
     paused=inMenu=false;
     if(next==='sleep')return bed(p);
     try{HH.twoSteps16?.after?.(story)}catch(err){STATS.err=String(err&&err.message||err)}

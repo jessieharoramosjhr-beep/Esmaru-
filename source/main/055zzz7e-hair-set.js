@@ -31,24 +31,30 @@ const HAIRSET16 = (() => {
     'cropped': { name: 'Cropped', says: 'Cut to the skin with a stone blade. Mourning, or a punishment: everyone who sees it knows one of the two has happened.' }
   };
   const api = { styles, err: null }, S16 = STRAND16, set0 = S16.set, drop0 = S16.drop, has = s => typeof s === 'string' && Object.prototype.hasOwnProperty.call(styles, s);
-  const worn = new Map();   /* who (the name of their own hair file) -> { file: what they are to wear, shown: what is on their head now } */
+  /* who (the name of their own hair file) -> { file: what they are to wear, style, shown: the head of hair on them now (an entry of STRAND16) } */
+  const worn = new Map();
+  /* api.part (HAIRLEN16, 055zzz7f): { who, of(style): how much of that file's length they have, how(style): see STRAND16.shorten } for someone whose hair is shorter than a file holds it; also(who): the same for anyone else, or null */
+  const len = who => { const p = api.part; return !p ? null : p.who === who ? p : p.also ? p.also(who) : null; };
 
-  S16.set = function (name, f) {      /* f: how much of its length has grown (055zzz7o) */
-    const w = worn.size ? worn.get(name) : null; if (!w) return set0(name, f);
-    let e = set0(w.file); if (e.state === -1 && w.file !== name) { api.err = w.file + ' is not there'; w.file = name; e = set0(name); }
-    if (e.state !== 1) { const was = w.shown && w.shown !== w.file ? S16.sets.get(w.shown) : null; return was && was.state === 1 ? was : e; }
-    if (w.shown !== w.file) { if (w.shown) drop0(w.shown); w.shown = w.file; if (w.file === name) worn.delete(name); if (name === 'lisuna' && typeof LISUNA_BODY !== 'undefined' && LISUNA_BODY.hair && typeof HAIR16 !== 'undefined') HAIR16.reset(LISUNA_BODY.hair); }
+  const take = (who, file, style) => { const own = S16.sets.get(who), w = { file, style, shown: own && own.state === 1 ? own : null, want: own || null }; worn.set(who, w); return w; };
+  /* what was asked for before and is still on its way, or no longer worn: given back */
+  function want(who, w, e) { const q = w.want; w.want = e; if (q && q !== w.shown) q.wait.then(() => { const n = worn.get(who); if (!n ? q.name !== who || q.f < 1 : n.want !== q && n.shown !== q) drop0(q.name, q.f); }); }
+
+  S16.set = function (name, f, how) {
+    let w = worn.size ? worn.get(name) : null; const p = len(name); if (!w && p) w = take(name, name, null); if (!w) return set0(name, f, how);
+    let file = w.file; if (p) { f = p.of(w.style); how = p.how(w.style); if (p.file && (file = p.file(file)) !== w.file) { f = 1; how = undefined; } }
+    let e = set0(file, f, how); if (e.state === -1 && file !== name) { api.err = w.file + ' is not there'; w.file = name; w.style = null; e = set0(name, p ? p.of(null) : f, p ? p.how(null) : how); }
+    if (w.want !== e) want(name, w, e); const was = w.shown; if (e.state !== 1) return was && was !== e && was.state === 1 ? was : e;
+    if (was !== e) { w.shown = e; if (was) drop0(was.name, was.f); if (w.file === name && !p) worn.delete(name); if (name === 'lisuna' && typeof LISUNA_BODY !== 'undefined' && LISUNA_BODY.hair && typeof HAIR16 !== 'undefined') HAIR16.reset(LISUNA_BODY.hair); }
     return e;
   };
   /* PEOPLE16 gives a person's things back by their own name */
-  S16.drop = function (name, f) { const w = worn.get(name); if (w) { if (w.shown && w.shown !== name) drop0(w.shown); if (w.file !== name) drop0(w.file); w.shown = null; } return drop0(name, f); };
+  S16.drop = function (name, f) { const w = worn.get(name); if (w) { if (w.shown) drop0(w.shown.name, w.shown.f); if (w.file !== name) drop0(w.file, f); w.shown = null; } return drop0(name, f); };
 
   function dress(who, style) {
     if (who && typeof who === 'object') who = who.castId === 'orig.lisuna' ? 'lisuna' : typeof PEOPLEHAIR16 !== 'undefined' ? PEOPLEHAIR16.fileOf(who) : null; if (!who || typeof who !== 'string') return null;
-    const file = has(style) ? who + '-' + style : who; let w = worn.get(who); if (!w) { if (file === who) return null; const own = S16.sets.get(who); worn.set(who, w = { file, shown: own && own.state === 1 ? who : null }); }
-    const e = w.file !== file && w.file !== w.shown ? S16.sets.get(w.file) : null; w.file = file;
-    if (e) e.wait.then(() => { const n = worn.get(who); if (!n ? e.name !== who : n.file !== e.name && n.shown !== e.name) drop0(e.name); });   /* tried on and changed again before it came */
-    if (!w.shown && file === who) worn.delete(who); return has(style) ? style : null;
+    const file = has(style) ? who + '-' + style : who; let w = worn.get(who); if (!w) { if (file === who) return null; w = take(who, file, style); }
+    w.file = file; w.style = file === who ? null : style; if (!w.shown && file === who && !len(who)) { if (w.want && w.want.name !== who) want(who, w, null); worn.delete(who); } return has(style) ? style : null;   /* (tried on and changed again before it came: set gives it back) */
   }
   const of = who => { const w = worn.get(who); return w && w.file !== who ? w.file.slice(who.length + 1) : null; };
   api.dress = dress; api.of = of; api.wear = style => dress('lisuna', style); api.worn = () => of('lisuna');

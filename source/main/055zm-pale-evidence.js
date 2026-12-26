@@ -52,8 +52,10 @@ const PALE_EVIDENCE=(()=>{
   HH.on('tick:after',dt=>{try{tick(Math.min(+dt||.016,.25));}catch(e){api.err=String(e.stack||e);}},{id:'tick@paleEvidence',owner:'codex',order:200001});
   // Third-person clothing uses the existing surface-local mud/spatter shader;
   // the simple first-person fallback receives the same live stain amounts.
+  // In the stage of the base body light (010), after it: run before it, its default put every stain back to
+  // .45 outdoors and none indoors, so he was half dirty after a bath and no dirtier after a day's digging.
   function uniforms(pr,dn){if(dn?.uid!==playerDNA().uid)return;const h=stains();if(pr.u.uDirt)gl.uniform1f(pr.u.uDirt,h.dirt);if(pr.u.uBlood)gl.uniform1f(pr.u.uBlood,Math.min(1,h.blood));}
-  HH.on('drawHumanMesh:before',(dn)=>{const pr=huProg();if(dn?.uid===playerDNA().uid){gl.useProgram(pr.p);uniforms(pr,dn);}},{id:'drawHumanMesh@playerStains',owner:'codex',order:220002});
+  HH.on('drawHumanMesh:before',(dn)=>{const pr=huProg();if(dn?.uid===playerDNA().uid){gl.useProgram(pr.p);uniforms(pr,dn);}},{id:'drawHumanMesh@playerStains',owner:'codex',stage:'drawHumanMesh#19',order:220002});
   const hand=vmHand105;vmHand105=function(G,side,skin,vb,pose){return hand.call(this,G,side,tint(skin),vb,pose);};
   const arm=vmArm;vmArm=function(h,side,el,skin,sleeve,cuff,vb){return arm.call(this,h,side,el,tint(skin),tint(sleeve,true),tint(cuff,true),vb);};
   HH.on('extSave:filter',d=>{d.paleEvidence1=copy69(CAMP70.paleEvidence1||{people:{}});return d;},{id:'extSave@paleEvidence',owner:'codex',order:210001});
