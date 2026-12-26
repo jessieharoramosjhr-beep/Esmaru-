@@ -212,7 +212,7 @@ HH.firstNight=(()=>{
     function reelLine(r){
       const [speaker,text,duration,shot]=r.lines[r.i];
       r.elapsed=0;r.v.shot=shot;r.v.speaker=speaker;
-      const aloud=!HH.acted16||/“/.test(text);HH.acted16?.page(text);
+      const aloud=!HH.acted16||/“/.test(text);HH.acted16?.turnTo(text);
       el('small').textContent=aloud?speaker:'';el('p').textContent=aloud?text:'';   // what is not said is seen (055zzzzzzl)
       const said=HH.supperVoice16?.pages.page(text);   // a line lasts as long as its voice
       r.lasts=said?Math.max(duration,said.len+.75):duration;
@@ -292,7 +292,7 @@ HH.firstNight=(()=>{
       decide(observed>=4);
     }
     // Nobody says these: the men do it, down there (055zzzzzzn).
-    const seen=text=>{if(HH.acted16){HH.acted16.page(text);el('p').textContent='';el('small').textContent=''}else el('p').textContent=text};
+    const seen=text=>{if(HH.acted16){HH.acted16.turnTo(text);el('p').textContent='';el('small').textContent=''}else el('p').textContent=text};
     function observe(g,dt){
       const before=watchTime;watchTime+=dt;island.look(g,dt,watchTime);
       if(!CB.crouch)alert+=dt*1.35;

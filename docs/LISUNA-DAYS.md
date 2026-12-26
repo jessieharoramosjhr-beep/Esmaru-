@@ -65,6 +65,8 @@ From docs/LISUNA-HANDOFF.md ("Story constraints from Jessie"):
   house centres (12 m) and the spring, level to a block out to 3.6 m (so no built wall or terrace hides it), clear of
   shrubs, and reachable by the pathfinder, so a reload finds the same place. The treeline for day three is a standing
   tree well away from doors; the group stops 3 m short of it on ground level enough for four people.
+- **How it looks since 26 Dec (`055zzzzzzq-fold.js`):** broken basalt laid dry in two faces, the biggest stones low, each across the joint under it, wedges in the gaps, rubble between the faces, flat stones in two rows on top,
+  and bare trodden earth with droppings and straw inside [G]. Before, it was smooth boxes with grey and orange faces. The bowl is dark burnished clay [G].
 - **Gap:** no source found for the size of a single household's goat pen, or for tethering posts.
 
 ## 4. The days, as played [G]

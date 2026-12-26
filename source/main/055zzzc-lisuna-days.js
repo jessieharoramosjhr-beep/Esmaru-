@@ -45,6 +45,8 @@ HH.lisunaDays=(()=>{
     A.la=.46+.35*k;A.ra=.53+.29*k;A.lf=1.45-.48*k;A.rf=1.23-.4*k;
     A.lz=-.14;A.rz=.16;A.T1[0]=-.08-.2*k;A.H1[0]=-.25+.12*k+.025*Math.sin(t*3);
   };
+  // Down on the ground against the wall, where the rope has pulled him: knees half up, feet flat, hands lying where they fell.
+  C117_POSE.pulled16=(A,D,k,t)=>{const u=clamp(k,0,1),e=u*u*(3-2*u);A.P0[0]=D.legLen*(.62-.45*e);A.P0[1]=.16*(1-e)+.10*e;A.legs=[1.1+.98*e,-1.25-.22*e,.95+1.0*e,-1.2-.16*e];A.la=.9-1.02*e;A.ra=.8-.88*e;A.lf=.5-.1*e;A.rf=.45;A.lz=.16;A.rz=-.18;A.T1[0]=-.12*(1-e)+.12*e;A.H1[0]=.10+.10*Math.sin(e*3.14);A.H1[1]=Math.sin(t*.6)*.3*e};
   C117_POSE.tied16=(A,D,k,t)=>{C117_POSE.sit(A,D);A.la=A.ra=-.32;A.lf=A.rf=.45;A.lz=.1;A.rz=-.1;A.T1[0]=.08;A.H1[0]=.12;A.H1[1]=Math.sin(t*.6)*.35};
   C117_POSE.bite16=(A,D,k,t)=>{A.P0[0]=D.legLen*.7;A.legs=[.9,-1.4,.1,-.5];A.T1[0]=-.7;A.la=A.ra=1.2;A.lf=A.rf=.9;A.lz=-.15;A.rz=.15;A.H1[0]=.25+Math.sin(t*11)*.05};
   C117_POSE.ferry16=(A,D,k,t)=>{
@@ -152,21 +154,13 @@ HH.lisunaDays=(()=>{
       mbBox(d,Math.sin(a)*R,(y0+y1)/2,Math.cos(a)*R,T+.04,(y1-y0)-.016,.3,col(seed,c),a-Math.PI/2,0,(H(seed,1,1)-.5)*.05,seed);
     }
   };
-  C117_BUILD.post16=d=>{
-    mbEll(d,[0,.13,.29],[.34,.28,.32],[.24,.21,.2],5,.19,42);
-    mbEll(d,[0,.33,.29],[.35,.107,.32],[.33,.29,.27],6,.16,23);
-    mbCyl(d,[0,0,0],[0,1.25,0],.075,.06,7,[.31,.22,.14],true);mbCyl(d,[0,.42,0],[0,.46,0],.09,.09,7,[.62,.52,.36])};
+  // post16, the tethering post, and the stone by it: 055zzzzzzq.
   C117_BUILD.band16=d=>{
     mbCyl(d,[0,-.02,0],[0,.12,0],.06,.068,9,[.77,.62,.47],true);
     mbCyl(d,[0,.008,0],[0,.065,0],.064,.07,9,[.42,.085,.055],false);
     mbEll(d,[0,.058,-.055],[.041,.035,.037],[.64,.39,.27],5,.3);
   };
-  C117_BUILD.bowl16=d=>{
-    mbCyl(d,[0,0,0],[0,.095,0],.074,.15,14,[.6,.285,.12],true);
-    mbCyl(d,[0,.084,0],[0,.102,0],.152,.152,14,[.78,.53,.28],true);
-    mbCyl(d,[0,.102,0],[0,.104,0],.133,.133,14,[.23,.075,.046],true);
-    mbEll(d,[.015,.107,0],[.092,.037,.071],[.35,.075,.05],5,.24);
-  };
+  // bowl16, the clay bowl Oren feeds him from: 055zzzzzzq, with the fold's wall.
   // A plant's gather prompt ("Dig bracken root") is world UI; it has no place over Lisuna's scenes.
   if(typeof findGather119==='function'){const g=findGather119;findGather119=function(){if(HH.islandNight?.active)return null;return g.apply(this,arguments)}}
   const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z),yaw=(a,b)=>c117Yaw(b.x-a.x,b.z-a.z);
@@ -200,7 +194,12 @@ HH.lisunaDays=(()=>{
     }
     return false;
   }
+  // A lens in somebody's house looks out through the door leaf at nothing (found 26 Dec: she sat on the step outside and the
+  // picture was an empty room). It may stand indoors only when what it looks at is in the same house.
+  function house(x,z){const L=typeof VALE63!=='undefined'&&VALE63.structures||[];for(const h of L){if(!h||h.removed||!(h.style82||h.style81))continue;const u=Math.floor(x)-h.x,v=Math.floor(z)-h.z;if(u>=0&&v>=0&&u<=N81&&v<=N81&&inside82(u,v))return h}return null}
   function clearView(x,y,z,t,seen,props){
+    const in16=house(x,z);if(in16&&in16!==house(t.x,t.z))return false;
+    if(HH.stones16&&(HH.stones16.at(x,y,z,.22)||HH.stones16.between(x,y,z,t.x,t.y,t.z)))return false;   // the village's drawn stones (055zzzzzzs)
     if(cameraBlocked63(x,y,z)||!lawLOS(x,y,z,t.x,t.y,t.z)||(props&&propsInWay(x,z,t)))return false;
     for(let i=0;i<seen;i++)if(!lawLOS(x,y,z,SEEN[i].x,SEEN[i].y,SEEN[i].z))return false;
     // The stone wall is a drawn mesh, not terrain: a lens near it must look over it (wall top about 0.95 m).
@@ -258,7 +257,21 @@ HH.lisunaDays=(()=>{
           }
         }
       }
-      if(!v){const x=t.x+Math.sin(prefer)*d*.6,z=t.z+Math.cos(prefer)*d*.6;v={x,y:Math.max(t.y+hgt,c117Gy(x,z)+1.2),z}}
+      // Nothing passed: the best of what is left, going round once more. Out of any house and out of the rock comes first, then
+      // seeing whom it is about, then the side that was asked for. (The step at first light ended in a neighbour's room.)
+      if(!v){
+        let best=-1e9;
+        for(let k=0;k<18;k++)for(let j=0;j<3;j++){
+          const o=(k%2?1:-1)*Math.ceil(k/2)*.35,r=d*(1-.27*j),x=t.x+Math.sin(prefer+o)*r,z=t.z+Math.cos(prefer+o)*r,g=c117Gy(x,z),y=Math.max(t.y+hgt,g+.9),in16=house(x,z);
+          let c=-Math.abs(o)*.5-j*.35-Math.max(0,y-t.y-hgt)*.6;
+          if(in16&&in16!==house(t.x,t.z))c-=9;if(cameraBlocked63(x,y,z))c-=9;if(!lawLOS(x,y,z,t.x,t.y,t.z))c-=5;
+          if(HH.stones16){if(HH.stones16.at(x,y,z,.22))c-=7;if(HH.stones16.between(x,y,z,t.x,t.y,t.z))c-=4}
+          for(let i=0;i<seen;i++)if(!lawLOS(x,y,z,SEEN[i].x,SEEN[i].y,SEEN[i].z))c-=1.4;
+          if(typeof lisunaLensInTree==='function'&&lisunaLensInTree(x,y,z))c-=2;
+          if(C117.cast)for(const w of C117.cast)if(Math.hypot(w.x-x,w.z-z)<1.1)c-=3;
+          if(c>best){best=c;v={x,y,z}}
+        }
+      }
       views.set(key,v);
     }
     h.camera(v.x,v.y,v.z,drop?at3(LOOK,t.x,t.y-drop,t.z):t);
@@ -423,7 +436,7 @@ HH.lisunaDays=(()=>{
         const sx=a.x+u*(.6-.44*pull+.09*lunge-.62*ye),sz=a.z+v*(.6-.44*pull+.09*lunge-.62*ye);
         c117Cast('Asha Wren',a.x+u*(1.6+.06*lunge)+v*pull*.43,ay,a.z+v*(1.6+.06*lunge)-u*pull*.43,back,
           clear||calling?'drawBack16':story.asha==='lisuna'?'kneel':'clutch16',{k:calling?turn:pull,...h.says('Asha')});
-        pale(sx,ay,sz,back+Math.PI-turn*1.5,calling?'hear16':story.asha&&!clear&&ye<.9?'bite16':story.asha?'tied16':'bite16',{k:turn});
+        pale(sx,ay,sz,back+Math.PI-turn*1.5,calling?'hear16':story.asha&&!clear&&ye<.35?'bite16':story.asha?'pulled16':'bite16',{k:story.asha&&!calling?(clear?clamp(h.beat/1.1,0,1):clamp((ye-.35)/.6,0,1)):turn});
         if(story.asha){
           // Oren behind him on the rope: leaning back to haul, then holding it.
           const ox=sx-u*.75,oz=sz-v*.75;
@@ -1009,6 +1022,7 @@ HH.lisunaDays=(()=>{
       ]);
       if(!cin?.prepHold?.(ARM))return;
       ctx.onFrame(dt=>{
+        if(fought)return;
         panic+=dt;
         if(holdT>=0){
           if(cin.held()){holdT+=dt;cin.fill(holdT/1.25);if(holdT>=1.25){story.armHeld=+panic.toFixed(1);return bitten('lisuna')}}
@@ -1020,6 +1034,7 @@ HH.lisunaDays=(()=>{
     }
     // The player bets on Oswin still remembering his work. One attempt, no reload of the scene.
     function ferry(){
+      unwarn();
       callAge=0;knock();stage(h=>fold(h,'call'),.642);
       scene('One back','Lisuna','Two for the ferry. Wait for him to turn. If I move too soon he’ll take my arm.','guard',[
         ['Pull Asha clear.',()=>{
@@ -1041,7 +1056,11 @@ HH.lisunaDays=(()=>{
         }
       });
     }
+    /* what the button does in the fight is no longer said once the fight is over */
+    let fought=false;   // the clock of the fight stops with it: it went on under the next pages, wrote its hint there and could bite twice
+    function unwarn(){fought=true;const f=ctx.el('footer');if(f&&/^He won’t let go/.test(f.textContent))f.textContent='↑ ↓ Choose    A / Enter Act'}
     function bitten(who){
+      unwarn();
       stage(h=>fold(h,'attack'),.642);
       story.asha=who;
       if(typeof AFTER16!=='undefined'){AFTER16.fright(1,'attack');if(who==='lisuna')AFTER16.bitten()}
@@ -1199,7 +1218,8 @@ HH.lisunaDays=(()=>{
         Q.draw(goats,h.beat);
         // The lens stands out past the goats, looking back up at her on the step: the goats in front, her face beyond.
         at3(SEEN[0],q.x,y+1.05,q.z);at3(SEEN[1],goats.mx,goats.my+.6,goats.mz);
-        view(h,'still',at3(T,q.x+ox*1.1,y+.75,q.z+oz*1.1),4.8,.35,Math.atan2(ox+sx*.3,oz+sz*.3),.2,2);
+        // Near enough to read it, and high enough to see over the stones of the yard to her knees (26 Dec: she was hidden to the chin).
+        view(h,'still',at3(T,q.x+ox*.45,y+.92,q.z+oz*.45),3.3,.62,Math.atan2(ox+sx*.42,oz+sz*.42),.12,1);
       },.014);
       scene('Morning','Lisuna',Q.text(story),'grief',[]);
       let t=0,bleat=false;
@@ -1207,8 +1227,9 @@ HH.lisunaDays=(()=>{
         t+=dt;if(!bleat&&t>2.6){bleat=true;Q.bleat()}
         if(t<8)return;
         Q.shown++;const card=Q.kept(story);
-        if(card)scene('What I didn’t tell Mother','Lisuna',card,'grief',[['Go in.',then]]);
-        else scene('Morning','Lisuna',Q.text(story),'grief',[['Go in.',then]]);
+        const go=()=>{Q.clear();then()};
+        if(card)scene('What I didn’t tell Mother','Lisuna',card,'grief',[['Go in.',go]]);
+        else scene('Morning','Lisuna',Q.text(story),'grief',[['Go in.',go]]);
       });
     }
     function ending(home=false){

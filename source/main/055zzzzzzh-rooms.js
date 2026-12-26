@@ -350,10 +350,11 @@ void main(){
   /* who is in the room stands in the room's light. The people's own light (055zzz7a) is the sky outside, and by the hearth, under a roof, they shone as if there were none. The same sum as for the walls:
      what a body sees of the open door from where it stands, half of it turned that way, and what comes back off the walls. A scene that sets its own light keeps it */
   const SC = [1, 1, 1], WALL = [1, .60, .33], SH = {}, BARE = { a: undefined, lab: undefined, bl: 0, sunF: 1 };
+  R.mine = -1e9;   /* a scene that plays in a real room says so here each time it draws, and its people take the room's light too (055zzzzv) */
   R.within = (x, y, z) => { R.warm = 0; const L = VALE63.structures; if (!R.on || R.err || !L) return 1; for (let i = 0; i < L.length; i++) { const h = L[i], m = h && h.style82 ? R.M.get(h) : null; if (!m || !m.ok || !m.near) continue; const dx = x - m.cx, dz = z - m.cz, r = Math.sqrt(dx * dx + dz * dz); if (r > RL + .5 || Math.abs(y - m.g - 1) > 2.2) continue;
     const ex = dx, ez = RL + .5 - dz, d2 = ex * ex + ez * ez, e = R.gain * ((m.open ?? 1) * (.5 * Math.min(1, .7 / (d2 + .35)) + .0066 + .047 / (1 + .3 * d2)) + .008), k = Math.sqrt(Math.min(1, e / (1 + .42 * e))), u = cl((r - RL + .35) / .85, 0, 1) * (dz > 2.6 && Math.abs(dx) < .8 ? 1 : 0); R.warm = m.lit * .17 * (1 - u); return k + (1 - k) * u; } return 1; };   /* warm: what the clay throws back of its fire */
   { const old = drawHumanMesh; drawHumanMesh = function (d, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
-    if (!L || L.lab || C117.stage && C117.stage.amb != null || !R.M.size) return old.apply(this, arguments); const k = R.within(x, y, z); if (k > .995) return old.apply(this, arguments);
+    if (!L || L.lab || C117.stage && C117.stage.amb != null && performance.now() - R.mine > 400 || !R.M.size) return old.apply(this, arguments); const k = R.within(x, y, z); if (k > .995) return old.apply(this, arguments);
     Object.assign(SH, BARE, L); SH.lvl = (L.lvl ?? 1) * k; SH.amb = (L.amb ?? .4) * k; if (R.warm > 0 && L.sc) { const w = R.warm / Math.max(.02, SH.lvl); for (let i = 0; i < 3; i++) SC[i] = L.sc[i] + WALL[i] * w; SH.sc = SC; } return old.call(this, d, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, SH); }; }
   return Object.assign(R, { takes, draw, bake, build, rebuild() { for (const m of R.M.values()) m.sig = -1; }, reshade() { R.prog = null; } });
 })();

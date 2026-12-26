@@ -4,6 +4,18 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Seen, not told: the rest of Lisuna's act, 26 Dec: BUILT
+
+Jessie, 26 Dec 2026: "You should be able to see it from what they're doing, and then the caption should only be what they're saying." Rules and the new spoken lines: `docs/LISUNA-DAYS.md` 15.
+- **What it does:** 246 told passages in the pages of Lisuna's act are stage directions now. Hands go to things and people, eyes to what matters, the lens comes near and goes back. The choices come up when that has been seen (A brings them up sooner).
+- **Files:** `055zzzzzzl-acted.js` (ACTED16, the engine and its words: its header lists them), `055zzzzzzm` (first night), `055zzzzzzn` (the days), `055zzzzzzo` (the days after). REACH16 (`055zzzzzzj`) puts the palms. The told text stays in the source as the
+  key a page is found by, for its voices and for the tests. `HH.acted16.turnTo(text)` turns the page from outside; `.page` is the text of the one that is on.
+- **Also changed for it:** where the homecoming lamp stands (`055zzzb`), its flame (`055zzzzz8`), lamplight on skin growing with nearness (`055zzz7a`), the doorstep tile (`000`), painted light at doors off where the real fires are (`013`, `034`), Oren's goat fold and the clay
+  bowl (`055zzzzzzq-fold.js`).
+- **Tests:** `LEG=lamp|search|dusk|rescue|escort|treeline PAGES=12 node tests/acted-pages.cjs`: every caption is speech, every told page is acted, every hand arrives, nothing throws. ACT_RESULTS
+- **Kept written on purpose:** the reason under "Mission failed", goals and button hints. **For Jessie:** five recorded takes are thoughts, not speech, and still play with their words; the ship-watch hints, the hunt's thoughts and one line of the plans menu are thoughts too.
+- **Good to know:** a scene that cuts to another place lets go of what the hands were on (over 4 m away). A name used twice, for a pose or a prop, replaces the other everywhere: `build.py` warns.
+
 ## The Last Line: Lisuna finds Aulinai dead, 26 Dec: BUILT
 
 Written with Jessie, 25 and 26 Dec 2026 (questions and answers: `docs/scripts/lisuna/open/the-last-line/README.md`; how it is staged: `docs/LISUNA-DAYS.md` 14). Only if the player was too late for her in the open days.
