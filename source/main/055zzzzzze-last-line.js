@@ -94,6 +94,8 @@ HH.lastLine16 = (() => {
   /* she sees somebody lying there: the head, the middle and the knees, each in a clear line over the ground and past the rock. One free line over a stone's shoulder is not seeing */
   function sees(x, y, z, s) {
     for (let i = -1; i < 2; i++) { const tx = s.x + (s.ax || 0) * i * .55, tz = s.z + (s.az || 0) * i * .55, ty = s.y + .24; if (!lawLOS(x, y, z, tx, ty + .1, tz)) return false; for (let k = 1; k < 14; k++) { const u = k / 14, px = x + (tx - x) * u, pz = z + (tz - z) * u, py = y + (ty - y) * u; if (c117Gy(px, pz) > py + .02 || k < 13 && cameraBlocked63(px, py, pz)) return false; } }
+    /* nor through a trunk: a palm between them hides somebody lying down */
+    for (const t of treeCanopies) { if (t.felled || t._fell || Math.abs(t.x - x) > 24 || Math.abs(t.z - z) > 24) continue; for (let i = -1; i < 1; i++) { const dx = s.x + (s.ax || 0) * i * .55 - x, dz = s.z + (s.az || 0) * i * .55 - z, d2 = dx * dx + dz * dz || 1, u = ((t.x - x) * dx + (t.z - z) * dz) / d2; if (u > .02 && u < .98 && Math.hypot(x + dx * u - t.x, z + dz * u - t.z) < .5) return false; } }
     return true;
   }
   function reset() { clear(); bare(false); L.live = L.hold = false; set(''); L.force = L.peak = L.taps = L.cried = L.low = L.dip = L.shake = L.sob = L.jolt = 0; L.a = false; L.next = 0; L.cryT = 0; L.quiet = 0; L.heard = ''; W.ok = false; W.s = W.an = 0; }
