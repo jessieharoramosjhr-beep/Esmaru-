@@ -247,7 +247,7 @@ Lightness (L*) is measured beside clean white linen (188 181 167, L* 74: one sca
 
 ## 7. Gaps and questions, with the default I would take
 
-1. **Which two fingers.** Not said anywhere. **Default:** little finger at the knuckle, ring finger at the middle joint, left hand. It keeps his grip and shows from the front and back.
+1. **Which two fingers.** **Settled (Jessie, 26 Dec): "Keep Diego's fingers as is"**, see `docs/DIEGOS-HAND.md`. As made: little finger at the knuckle, ring finger at the middle joint, left hand. It keeps his grip and shows from the front and back.
 2. **Hazel: Diego or Fray Tomás?** Both cards say hazel (`cast.json:321`, `:700`); the research allows one man. **Settled for the eight:** Diego amber-hazel; Tomás light tea-brown, hazel only in sun; Inés green-hazel.
 3. **Stubble or beard.** **Default:** 5 to 6 mm, white. It fits the card and the line at the landing.
 4. **The father's face.** **Default:** keep the unaged FACE of Diego as the start of it, and put it in the file's header.

@@ -2,7 +2,7 @@
 
 Jessie, 26 Dec: "Wrap up and push to side branch with instructions for another agent to take over". This is that page. The page of 25 December follows below it and still holds for Oswin, the fold, Lina and the creator.
 
-- **Branch:** `claude/quirky-shannon-679xsr`. **`main` is at `f9081ef`** (Mateo's own sleeve in first person). Nothing on this page is on `main`.
+- **Branch:** `claude/quirky-shannon-679xsr`. The pieces below were built on `main` at `f9081ef` (Mateo's own sleeve in first person); none of them is on `main`. **`main` has moved since:** `b3a341b` (another session: the inside of the houses, the closet, captions only for what somebody says) and `5dbb20a` (the note on Diego's hand). Merging it into this branch clashes in `docs/HANDOFF-LIVE.md`, `055zzzc-lisuna-days.js`, `055zzzp-open-days.js`, `qa/true-light/skin-noon.jpg` and the built game. That merge has not been made.
 - **Nothing is running.** Every maker was stopped at 15:50, and the last test ended at 17:01 UTC. No new feature was begun after that.
 - **Never merge this branch into `main` as it is.** It holds six unfinished pieces, Oswin's leftovers and the `handoff/` folders. Ship one piece at a time (see "How to ship a piece").
 - Jessie plays the live game from `main`, on a phone. Their standing go-ahead: "Continue, push each one to main when it's done". Finished means built, tested on the virtual controller, and its pictures looked at.
@@ -69,7 +69,8 @@ Pieces 1 to 5 are joined here, and `game/hollow-hearth.js` is built from all of 
 
 - `055vb-own-hands.js` (OWNHANDS16), `docs/HANDS.md`, `docs/research/WORKING-HANDS.md`, pictures in `qa/own-hands/`. Diego's two missing fingers, Inés's burn, the friar's ink, Gil's haft, Battista's pale ring band, Samuel's herbs.
 - **Fails:** `own-hands`: "a point still follows the lost finger" (a point of the skin still hangs on a bone Diego no longer has). `tests/hands.cjs` was stopped half way: run it.
-- **To look at:** Diego's fingers are a little like sausages; streaks on his forearm.
+- **Decided (Jessie, 26 Dec): "Keep Diego's fingers as is, we'll write story around that."** Don't reshape them or give them back (`docs/DIEGOS-HAND.md`). The failing check is about how the skin is tied to the bones underneath: mend it only if the hand looks the same afterwards.
+- **To look at:** streaks on Diego's forearm.
 - Since the six aren't in the game yet, only Gil shows any of this to a player.
 
 ## 5. The crew, and Gil's skeleton
