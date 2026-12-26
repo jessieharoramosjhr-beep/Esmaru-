@@ -193,6 +193,7 @@ HH.bury16 = (() => {
   }
   /* nothing is told at the grave: the stones are there, and so is whoever came (Jessie, 26 Dec 2026: "the caption should only be what they're saying"). What you say, on one knee with a hand on the stones; then what the others make of it */
   function after(w, k) {
+    if ($('#scene69')) closePanel();   /* the choice is made: time goes on, and he kneels */
     const S = B.words || { who: [], w }, g = CEM63.people.find(q => q.n === w.n) || {}; g.rite16 = k; if (k !== 'quiet') say16('“' + (k === 'name' ? (/unknown/i.test(w.n) ? 'I don’t know your name. Somebody does.' : w.n + '. ' + truth(w, g) + '.') : k === 'did' ? 'I did this to you.' : 'Requiem aeternam dona eis, Domine.') + '”', 5200);
     B.act = { k: 'bow', t: 0, dur: k === 'quiet' ? 5.5 : 4.2, eye: P.eye, w, fn: () => { let s = ''; const nat = w.kind === 'mound';
       for (let i = 0; i < S.who.length; i++) { const e = S.who[i], sd = side(e, g), good = { name: sd === 'kin' ? 8 : 4, quiet: sd === 'kin' ? 6 : 3, pray: nat && e.v.native63 ? 1 : 4, did: sd === 'kin' ? -30 : -8 }[k]; if (!i) s = speak(e, w, k, 5200); try { addFriend(e, good); remember68(e, 'buried16', k === 'did' ? 'You buried ' + w.n + ' and said over the stones that you did it.' : 'You carried ' + w.n + ' to Himal, built the ' + (nat ? 'mound' : 'grave') + ' yourself, and ' + ({ name: 'said the name.', pray: 'said a prayer of your own people.', quiet: 'stood there without a word.' })[k]); } catch (_) {} }
