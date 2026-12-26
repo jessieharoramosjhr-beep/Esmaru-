@@ -15,12 +15,12 @@ Read first: `CLAUDE.md`, the briefs in `docs/briefs/`, this page, `docs/HANDOFF-
 |---|---|---|---|---|---|
 | 1 | Lisuna's hair length and cutting it for her dead | `a447e8a` | `f9081ef` | yes | plays through; **three pictures still fail** |
 | 2 | Mateo's photoreal body, linen, body hair | `30539cf`, `b22acee` | `f9081ef` | yes | joined and tested; **not read by fresh eyes** |
-| 3 | Living eyes and open mouths, for everybody | `13a93d0` | piece 2 | yes | seen in the lab; **tests not finished** |
+| 3 | Living eyes and open mouths, for everybody | `13a93d0` | piece 2 | yes | seen in the lab; **tests pass; not looked at by night or by a fire** |
 | 4 | Hands of their own (Diego's lost fingers, Inés's burn) | `2d9be63` | piece 2 | yes | **unfinished, one check fails** |
 | 5 | The six crew heads; everybody's own measures; Gil's skeleton | `276a005` | `f9081ef` | yes | heads and measures done; **no bodies, no clothes** |
 | 6 | Hesa and Tavi: new models, faces switched, gowns | `fe15533`, in a bundle | `9ba75c8` | **no** | played through; **not reviewed, not merged** |
 
-Pieces 1 to 5 are joined here, and `game/hollow-hearth.js` is built from all of them. It opens on the title with no error. On the joined build `own-measures` passes; `people-look lab` stops at Oswin (see "Things that cost time"); `smooth-frame`, `mateo-model lab` and `eagle-eye` had no result yet.
+Pieces 1 to 5 are joined here, and `game/hollow-hearth.js` is built from all of them. It opens on the title with no error. On the joined build (26 Dec, 16:02 to 16:21) `smooth-frame`, `eagle-eye`, `mateo-model lab`, `own-measures` and `people-look lab` (with `main`'s list of people, without Oswin) all pass, and I looked at the last three's pictures. `story`, `dragon-tree` and the hair's parts were not run on the joined build.
 
 ## How to ship a piece
 
@@ -40,7 +40,7 @@ Pieces 1 to 5 are joined here, and `game/hollow-hearth.js` is built from all of 
   2. "My hair" after dark: no lamp, so blue-black hair on black and orange skin. `see()` in 055zzz7f needs the warm fill the cut has.
   3. On an upright phone, whoever holds the end of the hair has no head in the picture. `twoUp` in `SHOTS` is meant to mend it. **Never looked at.**
 - **Also seen, smaller:** grey roots and parting; ornaments beside the braids at 35 cm; "Pin the braid up" doesn't look pinned up; 8 cm hair is a block; a fin of hair after the shoulder cut; hair in her lap reads as part of the sash; the handful is lost at dusk; Ralena's white hair is too bright by lamp.
-- **Tests** (`tests/hair-length.cjs`, by `PART`): all thirteen parts passed before the mender's edits, and `hair-set` too. After them, on 26 Dec at 16:00: `yes` and `saves` pass; `story` had no result yet; the other eleven parts have not been run again.
+- **Tests** (`tests/hair-length.cjs`, by `PART`): all thirteen parts passed before the mender's edits, and `hair-set` too. After them, on 26 Dec at 16:00, on the piece by itself: `yes`, `saves` and `story` pass. The other eleven parts have not been run again.
 - **Tools for close pictures of the cut:** `handoff/2026-12-26/hair/tools/` (`M.js`, `run.sh`, `sheet.py`).
 - **Brief pages:** `handoff/2026-12-26/hair/update-2026-12-26d-hair-length.json`; add HANK16 to it and move it to `tools/briefs/`.
 - **When it ships, tell Jessie:** the mourning customs behind it were seen only in search results, not read at the source.
@@ -50,7 +50,7 @@ Pieces 1 to 5 are joined here, and `game/hollow-hearth.js` is built from all of 
 
 - Jessie: "Fix his body model (s) to fit that photo realism". The sheet to match is `docs/concepts/mateo/body-sheet.png`. **They were promised pictures of him beside the sheet when it goes live.** Before and after: `handoff/2026-12-26/body/before-after.jpg`; also `qa/mateo/body.jpg`, `linen.jpg`, `body-hair.jpg`.
 - **Everything about how it is made and why:** `handoff/2026-12-26/body/JOIN.md` (written to go into `docs/HANDOFF-LIVE.md`; its TESTS, FAULTS and NEXT lines are filled from this page), `LEAD.md`, `NOTES.md`. Research: `docs/research/BODY-ANATOMY.md`. All of him in one go: `tools/people/mateo.sh`.
-- **Tests on earlier builds of the day:** wear, eagle-eye, smooth-frame, mateo-model (lab and game), river-bath, own-sleeve, mateo-linen, hair-cuts all passed. Two failed and were mended, and the test lines with them (`body-hair`: how many hairs are left from farther off; `alvaro-outfit`: stains stay until he washes). On the last build `body-hair` passes; `story`, `alvaro-outfit`, `mateo-body`, `own-sleeve` and `mateo-model lab` had no result yet.
+- **Tests on earlier builds of the day:** wear, eagle-eye, smooth-frame, mateo-model (lab and game), river-bath, own-sleeve, mateo-linen, hair-cuts all passed. On its last build (26 Dec, 16:01 to 16:30) `body-hair`, `story`, `mateo-body` (27 checks), `own-sleeve` and `mateo-model lab` pass. **`alvaro-outfit` fails one line, twice now:** "dirt 0 is drawn as 0.8". `washed` in 055zm does clear what has stuck to him, so either the test reads the value of an earlier picture or something puts the dirt back; not found out yet.
 - **Known faults:** small dark creases in his bare armpits with the arms at 150 to 180 degrees; a ragged edge over the shoulder blade behind; two or three red flecks under the right coat sleeve; coat sleeves crumple with the arms up.
 - **To check:** his reflection with the cap off showed the old supplied outfit once (14:51). A mend went in at 15:06 (clothes are no longer let go while the game stands still) and was not looked at again.
 - **Not run:** `dragon-tree`, a phone, a real graphics card.
@@ -61,7 +61,7 @@ Pieces 1 to 5 are joined here, and `game/hollow-hearth.js` is built from all of 
 
 - A point of light in the wet of the eye, the shade of the upper lid, whites that aren't white, a lower lid that rises in a smile, teeth and tongue in an open mouth, folds that don't go orange. For everybody with a new model. Research: `docs/research/EYES-AND-MOUTHS.md`. Pictures: `qa/eyes/`.
 - **Seen:** clearly better on Mateo, Gil, Lisuna, Ralena, Asha and Toma at midday. The last edit (the squeeze of the lids in a smile) was not looked at.
-- **Tests:** `people-look near` and `true-light` (`PART=skin`) were started again at 16:00 and had no result yet when this line was written: treat as not run. `mateo-model` rows 2 and 4 and `gil` not run.
+- **Tests:** on 26 Dec at 16:10: `people-look near` and `true-light` (`PART=skin`) pass; on the joined build `mateo-model lab` passes with them in. `gil` not run.
 - **Next:** Hesa and Tavi and the six have mouths packed another way (`mouth_dark`, `throat` in `tools/people/`); the people made earlier would need packing again for the same dark at the back of the mouth. Look at everybody at night and by the fire.
 
 ## 4. Hands of their own
