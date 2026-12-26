@@ -86,6 +86,37 @@ people the sheet doesn't cover and for ceremonies Jessie asks for.
 **Hair tells the story [J]:** keepers wear braids; walkers tie theirs back; hair cut short is mourning, punishment, or what
 Castilians do to islanders they baptize or enslave.
 
+## Lisuna's clothes: things of her own
+
+Jessie, 25 December 2026, with two pictures ([goat hide](concepts/lisuna/outfits/hide-top.png), [palm leaves](concepts/lisuna/outfits/palm-top.png)): "Make these two outfits for lisuna,
+have her start out in the second one until she learns how to change in gameplay". Then: "Also preserve her outfit she has now and allow it to still be work in the closet, with the top
+and skirt also interchangeable", "she should be able to change her hairstyles, clothing, swap the tops and skirts" and "she could put the goatskin cape on top if she's cold".
+
+| Piece | What it is [J, from the pictures] | Where |
+|---|---|---|
+| **The palm leaves** (she starts in this) | broad green palm leaves, two of them crossing in front and going on to straps of twisted cord tied behind the neck; a plaited cord along the lower edge | top |
+| **The goat hide** | piebald goatskin with the hair on, one shoulder; a dark red patterned edge; laced at both sides; torn lower edge | top |
+| **The short skirt** | golden plaited palm to the middle of the thigh, wrapped, crossing in front, dark red band, loose ends | skirt |
+| Sash, knife, rope | soft dark hide knotted at her right hip; a bone-handled knife in a sheath; a coil of cord | go with the short skirt. The knife's handle shows only when it is hers and not in her hand |
+| **The one like Aulinai's** | the outfit she has had until now, taken in to her new body, otherwise unchanged | its top and its long skirt can each be worn with the others |
+
+- **Built:** all six ways of wearing them. **Not built yet:** the closet in her house, the lesson from Ralena, the cape, how warm each thing is, blood and dirt on each, what people say. Jessie's answers on
+  all of that are below.
+- **Covered in every pose.** Jessie: "As short as the picture find ways to cover up in certain positions tho". Three things do it:
+  1. A soft hide wrap lies round her hips under the short skirt and a lining under both tops, in the shape of her own skin.
+  2. **The skirt slides.** Bones only bend cloth, and the crease of the hip then swallows its front. Real cloth keeps its length and slides out along the thighs, so the front of the skirt hangs on three bones of its own
+     (`slide` in CLOTHES16): one along each thigh, moved toward the knee by the length the crease would have taken, and one between them that sags. Its weight brings it down onto the legs.
+  3. Cloth is drawn as if it lay a little nearer to you than it does, more the more she bends, so nothing beneath can come through.
+- **Under eighteen, or of no known age:** never drawn in these; the old outfit instead. The same if the file does not arrive.
+- **History:** goat hide, plaited palm and rush, cords, bone and clay are sourced below ("How it was made"). **A top of fresh palm leaves is Jessie's design, not a find [J].** It would be cool to wear, dry out and split within days,
+  and be useless in cold rain [G]; that is what it will do in the game.
+- **How it is made:** `tools/people/lisuna_outfits.py` cuts every piece on her body, paints `wear.jpg` and writes `game/characters/lisuna/wear.*`. Drawn by `055zzzzzzf`. Test: `tests/lisuna-clothes.cjs`.
+
+**Jessie's answers for what comes next (25 Dec):** Ralena teaches her to change the morning after the supper, but the closet already works for a player who knows. She and Aulinai made the matching dresses together; she stopped wearing
+hers when Aulinai went missing, it hangs in the closet from the start, and Ralena notices if she wears it after Aulinai is found. Hair: some styles free, some taught (Asha the braids, Ralena the pinned braid), the mourning cuts earned by a
+loss and her choice. Clothes matter for weather and people. The cape was her father's, too big for her. If it is gone: she is cold until somebody gives her theirs, or makes one from goat hides, or goes back and takes it off
+Aulinai's face. Blood on her: people ask, and she can tell the truth, lie, wash it out, or leave the clothes in the closet where somebody might find them.
+
 ## Aulinai's dress
 
 Jessie, 25 December 2026: "Have her wear the Same outfit as [Lisuna] but in Different color". Then: "Make sure the colors still make sense, and she has slight

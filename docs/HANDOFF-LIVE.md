@@ -4,6 +4,19 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Lisuna's body and her clothes, 26 Dec: body and outfits built; the closet is NEXT
+
+Asked by Jessie, 25 and 26 Dec 2026 (their words are in docs/LISUNA-BODY.md and docs/CLOTHING.md, "Lisuna's clothes: things of her own").
+- **Built:** a new body (triangle shape, thin waist, soft low belly, lean arms and legs, new skin), the old outfit taken in to it, a palm-leaf top, a goat-hide top, one short skirt with sash, knife and rope, worn in
+  all six ways with the old pair. She starts in the palm leaves. The short skirt slides out over her lap when she sits.
+- **Files:** `055zzzzzzf-her-clothes.js` (CLOTHES16), `055zzz7` and `055zzz7a` (small changes), `tools/leads/body_shape.py`, `body_paint.py`, `old_dress_fit.py`, `tools/people/lisuna_outfits.py`,
+  `game/characters/lisuna/` (`lead.*`, `clothes.bin`, `body-skin*.jpg`, `wear.*`).
+- **Not built (next steps, in this order):** what she wears in the save; a closet at a peg in her house, open from the start; Ralena's lesson the morning after the supper; hair, some free and some taught; her father's cape and its three
+  ways back; warmth, wet and wind for each piece (`ins` in `055zzk-fire.js`); blood and dirt for each piece, washing, hiding; what people say. Jessie's answers on each are in CLOTHING.md. In the first strand scene (055zzzc)
+  the cape is already "the one she always said made me look like a goat": it is her father's.
+- **Careful:** a changed body needs its clothes cut again; a changed picture needs a new file name; nobody under eighteen is drawn in the new clothes.
+- **Known:** the leaves are a little greener than in Jessie's picture; the coil of rope pokes up beside the sash; nothing measured on a real phone.
+
 ## What She Said: Hesa's bargain and the wedding, 25 Dec: SCRIPT ONLY, waiting for Jessie's read
 
 - Jessie, 25 Dec: "in the story Hesa is autistic and is taken advantage of and chosen for marriage because of how she looks", and yes to the missing scene and the added lines.
