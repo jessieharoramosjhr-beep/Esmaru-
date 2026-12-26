@@ -14,7 +14,7 @@ def read(name):
     from pack import PT
     j = json.load(open(WEAR + name + '.json')); raw = open(WEAR + name + '.bin', 'rb').read(); b = {k: raw[a:a + n] for k, (a, n) in j['blocks'].items()}; r = np.frombuffer(b['points'], PT); W = np.zeros((len(r), BD.NJ)); [np.add.at(W, (np.arange(len(r)), r['j'][:, k]), r['w'][:, k] / 255.) for k in range(4)]
     if 'more' in b: q = np.frombuffer(b['more'], np.uint8).reshape(-1, 8); i = np.where((r['j'] >= BD.SEWN).any(1))[0]; W[i] *= 1 - q[:, 4:].sum(1, keepdims=True) / 255.; [np.add.at(W, (i, q[:, k]), q[:, 4 + k] / 255.) for k in range(4)]
-    g = lambda k: np.concatenate([np.frombuffer(b[k], '<u2')[q[k][0]:q[k][0] + q[k][1]].reshape(-1, 3) for q in j['groups']]).astype(int); return j, r, r['p'] * G, W, g('near'), g('far'), np.frombuffer(b['hide'], np.uint8)
+    g = lambda k: np.concatenate([np.frombuffer(b[k], '<u2')[q[k][0]:q[k][0] + q[k][1]].reshape(-1, 3) for q in j['groups'] if not q.get('unless')]).astype(int); return j, r, r['p'] * G, W, g('near'), g('far'), np.frombuffer(b['hide'], np.uint8)
 
 
 def look(name, poses=None, views=((0, 0), (0, 180)), size=(330, 520), out=None, fold=True):

@@ -92,6 +92,30 @@ instead. Extra for the light: mend, trans, salt (0..1). At most 12 materials in 
 **Ease** that looks like life: fulled wool tunic chest + 12 to 16 cm, fitted doublet + 5 to 7, linen shirt + 18 to 30, hose thigh + 1, knee + 1, ankle + 2. The longest length wins: 2 cm too long in a hose or
 sleeve gives the wrinkles of worn clothes.
 
+## A woman's shift, gown and apron
+
+`blocks.shift` (neckline drawn up on a band, full sleeves gathered into wristbands), `blocks.saya` (laced bodice without sleeves, four gores, deep folds behind) and `blocks.apron`; used by `sets/hesa-day.py` and
+`sets/tavi-day.py`. What long skirts need:
+- **Folds are there before it is sewn.** A piece with `folds=n` starts in n upright folds round the hips (`cut.py`, `skirted`); laid out flat round the waist it would stay flat, a bell without a fold. `folds=0, skirt=f`: what
+  hangs in front of such a skirt (an apron) starts outside its folds.
+- **The pieces stand edge to edge** round the ring before sewing (`piece.o['low']`, set by `saya`): cloth that overlaps then ends in a hard ridge at the seam.
+- **`S.learn = height (cm)`**: the poses teach only what hangs below that height (the skirt); bodice and sleeves stay as they were sewn. The arms stay down while it learns. `S.slow = 130`: frames for each of these poses; a
+  knee that comes up fast goes through a long skirt instead of lifting it. `S.wear = ()`: no wearing-in poses in the finer net. The learned weights are kept to the hips and legs and evened out over a hand's breadth (`pack.learned`),
+  and the set's json gets `legs`, which switches on the skirt part of the shader (what is in front stays in front of the knee, arms press it in).
+- **Nothing between breast and shin is drawn of her**: `CLOSED = (low, high)`, and `SLEEVES = (how far out from the middle, height of the shoulder)` for the arms in closed sleeves. The shift under the gown is drawn only
+  `S.under` cm in from the gown's edge, and lies `S.under_by` metres beneath it.
+- **Edges run in one line** (`cut.rims`): the last row of a net trembles, a stitched hem does not.
+- **Armholes and pleats, after the sewing** (only with `S.learn`): `cut.armpits` draws in an armhole that gaped under a hanging arm; `cut.laps` opens pleats that
+  fell over themselves below the hip, sideways only. A pleat that lies over itself tears open in dark slits as soon as the legs move.
+- **What moves together** (`pack.py`, only with `S.learn`): cloth that lies folded on cloth shares weights and sway within 4.5 cm; the whole long skirt gives way
+  to the legs, the back of it too, or a calf comes through in the run.
+- **From afar and on phones:** `lacing(..., afar='flat')` lays one flat strip where the crossed cord is too fine; `under.py` and `bake.py` test the light net
+  with its own points, so that no gown shows through the apron.
+- **`SOLIDFAR`**: the share of a shoe's, girdle's or lace's triangles that stays past five metres.
+- **The skirt under the apron** is a group of its own, drawn only while the apron is off (`under.py`, `OVER`).
+- **Traces of a life:** `letout=(cloth, cm)` a strip of unfaded cloth in the side seams, `seam_down=` a seam round a skirt that was cut down, `piece.line(..., 'fold')` an old hem let down; `solids.patch`, `solids.stitches`
+  (hand stitches, `uneven=`), `solids.eyelets`, `solids.lacing(..., spiral=True)`; `piece.o['stiff'] = (x0, x1, y0, y1, bend)` something stiff sewn into the cloth (look where the cloth lies flat first: a stiff piece in a fold turns the hem up).
+
 ## The bytes
 
 As agreed in the notes: see the table in the header of `source/main/055zzz7k-wear.js` and `pack.py` (PT). Game axes (x and z turned against the people's .npz), rest pose, 40 bytes a point. A set with `girdle` has the block `more` too: 8 bytes (four joints, four shares) for each point with a joint above 31, in the order of the points; the four in `points` then share what those leave.

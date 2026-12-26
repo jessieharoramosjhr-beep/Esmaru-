@@ -24,7 +24,7 @@ LINES = dict(F=LINE_F, M=LINE_M)
 
 def person(folder, slug, heads, out):
     """someone's head, ready to work on, and what they wear: style, colours, options"""
-    h = dict(CAST[slug].HAIR); line = h.pop('line', 'F'); P = Person(folder, slug, LINES.get(line, line) if isinstance(line, str) else line, heads); P.out = out; return P, h.pop('style'), h.pop('look', {}), h
+    h = dict(CAST[slug].HAIR); line = h.pop('line', 'F'); P = Person(folder, slug, LINES.get(line, line) if isinstance(line, str) else line, heads, h.pop('gown', None)); P.out = out; return P, h.pop('style'), h.pop('look', {}), h
 
 
 if __name__ == '__main__':

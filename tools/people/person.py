@@ -72,7 +72,7 @@ class Body:
         s.P = np.concatenate([P, bP]); s.I = np.concatenate([hI, bI]); s.part = np.r_[part, np.ones(len(bP))]; s.UV = np.concatenate([t['hUV'], t['buv']]); s.F = np.concatenate([F, np.zeros((len(bP), 6, 3))])
         bW = np.concatenate([BA @ t['bW'], np.pad(t['nW'], ((0, 0), (0, 30)))])[t['pi']]; s.W = np.concatenate([np.pad(t['hW'], ((0, 0), (0, 30))), bW])
         # the seam between neck and body: both sides share place and weights
-        f, inv = weld(s.P, 2e-5); s.P = s.P[f][inv]; s.W = s.W[f][inv]; s.neck_blend(); s.collar(); s.soften(); own = getattr(faces.CAST.get(who), 'shape', None); s.P = own(s.P, s.W, O * G) if own else s.P; s.face(who); s.unfold(getattr(faces.CAST[who], 'UNFOLD') == 'soft') if getattr(faces.CAST.get(who), 'UNFOLD', False) else None; s.throat(); s.wrists(); s.N = smooth_normals(s.P, s.I)
+        f, inv = weld(s.P, 2e-5); s.P = s.P[f][inv]; s.W = s.W[f][inv]; s.neck_blend(); s.collar(); s.soften(); own = getattr(faces.CAST.get(who), 'shape', None); s.P = own(s.P, s.W, O * G) if own else s.P; s.face(who); s.unfold(getattr(faces.CAST[who], 'UNFOLD') == 'soft') if getattr(faces.CAST.get(who), 'UNFOLD', False) else None; s.lids(); s.throat(); s.wrists(); s.N = smooth_normals(s.P, s.I)
         s.extras()
 
     def skull(s):
@@ -125,6 +125,10 @@ class Body:
         it up to 7 mm off the body's own edge, and a broken line opened across the throat whenever somebody spoke (Hesa and Tavi, 26 Dec)"""
         from scipy.spatial import cKDTree
         n = s.nh; seam = s.P[:n][cKDTree(s.P[n:]).query(s.P[:n])[0] < 5e-5]; k = smoothstep(0, wide, cKDTree(seam).query(s.P[:n])[0]); s.F[:n] *= k[:, None, None]
+
+    def lids(s):
+        """the shut lids lie over their own eyeball"""
+        import lids; T = s.I[(s.I < s.nh).all(1)]; print('shut lids lifted, mm', round(lids.shut(s.P, s.F, T[s.part[T[:, 0]] == 0], s.eyes) * 1000, 2))
 
     def soften(s):
         """the join of neck and shoulders, where two surfaces of different fineness meet, relaxed into one"""

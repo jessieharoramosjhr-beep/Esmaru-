@@ -18,8 +18,8 @@ os.environ.setdefault('MESHOPT', os.path.join(ME, 'node_modules/meshoptimizer'))
 mean = lambda of, a: np.stack([np.bincount(of, a[:, k]) for k in range(a.shape[1])], 1) / np.bincount(of)[:, None]
 
 
-def covered(st, z, X, N, T, pc):
-    """1 for points that never show: right under another garment that is always worn, and well inside its edges"""
+def covered(st, z, X, N, T, pc, under=None):
+    """1 for points that never show: right under another garment that is always worn, and well inside its edges (S.under: cm; a bodice laced tight does not slide, so there it may be less)"""
     off = {q['name'] for q in st.parts if q['off']}; P = st.pieces; lay, reg = z['layer'], z['region']; hid = np.zeros(len(X), bool); always = np.array([p.part not in off for p in P])
     D = np.array([[.0, .0], [.35, 0], [-.35, 0], [0, .35], [0, -.35]])
     for l in np.unique(lay):
@@ -27,7 +27,7 @@ def covered(st, z, X, N, T, pc):
         if not len(me) or not len(ov): continue
         n = N[me]; a = np.cross(n, [0, 0, 1.]); a[np.linalg.norm(a, axis=1) < .1] = [1, 0, 0]; a /= np.linalg.norm(a, axis=1, keepdims=True); b = np.cross(n, a); ok = np.ones(len(me), bool)
         for u, v in D:
-            r = n + a * u + b * v; t, w, d = cut.rays(X[me] - n * .002, r, X, ov, .05); hit = t >= 0; q = ov[np.maximum(t, 0)]; rim = (z['rim'][q] * w).sum(1); leg = reg[me] >= 3; ok &= hit & (rim > np.where(leg, 24., 4.5)) & (d < np.where(leg, .03, .05))
+            r = n + a * u + b * v; t, w, d = cut.rays(X[me] - n * .002, r, X, ov, .05); hit = t >= 0; q = ov[np.maximum(t, 0)]; rim = (z['rim'][q] * w).sum(1); leg = reg[me] >= 3; ok &= hit & (rim > np.where(leg, 24., under or getattr(st, 'under', 4.5))) & (d < np.where(leg, .03, .05))
         hid[me[ok]] = True
     return hid
 
@@ -117,7 +117,8 @@ def bake(name, size=2048, near=None, far=None, log=print):
     w0 = of[T]; n0 = cut.normals(mean(of, X), w0); N = n0[of]; hid = covered(st, z, X, N, T, pc); keep = ~hid[T].all(1); log('  hidden under other clothes:', round(100 * (1 - keep.mean())), 'percent')
     A = T[keep]; d = tempfile.mkdtemp(); X.astype('<f4').tofile(d + '/p'); N.astype('<f4').tofile(d + '/n'); A.astype('<u4').tofile(d + '/i'); log('  ' + subprocess.run([NODE, ME + '/lod.mjs', d + '/p', d + '/n', d + '/i', d + '/o', str(near), str(far), '.012'], check=True, capture_output=True, text=True).stdout.strip().replace('\n', '; '))
     r = np.fromfile(d + '/o', '<u4'); c0, c1 = int(r[0]), int(r[1]); L0, L1 = r[2:2 + c0].reshape(-1, 3).astype(int), r[2 + c0:2 + c0 + c1].reshape(-1, 3).astype(int)
-    import pack, solids; W, sway, gapD = pack.weights(B, st, z, X); mats = []; [mats.append(p.cloth) for p in st.pieces if p.cloth not in mats]; S0 = solids.make(st, B, z, X, W[of], mats, [q['name'] for q in st.parts], log); charts = [(q, *c) for q in S0 for c in q.get('charts', [])]
+    if getattr(st, 'learn', None): L1 = L1[~covered(st, z, X, N, T, pc, .4)[L1].all(1)]      # from afar the shift is a few big triangles: under the gown's edge they would come through it
+    import pack, solids; W, sway, gapD = pack.weights(B, st, z, X); st.swayed = sway[of]; mats = []; [mats.append(p.cloth) for p in st.pieces if p.cloth not in mats]; S0 = solids.make(st, B, z, X, W[of], mats, [q['name'] for q in st.parts], log); charts = [(q, *c) for q in S0 for c in q.get('charts', [])]
     # a picture of all the pieces that show, and of the straps and shoes that asked for room
     ids = [i for i in range(len(st.pieces)) if (pc[A[:, 0]] == i).any()]; R = []
     for i in ids: t = A[pc[A[:, 0]] == i]; u, inv = np.unique(t, return_inverse=True); R.append((U[u] * .01, inv.reshape(-1, 3)))
@@ -138,7 +139,8 @@ def bake(name, size=2048, near=None, far=None, log=print):
     # shade: what a crease loses that the points themselves do not already know
     P0 = mean(of, X); BP = B.put(IDLE); allp, allt = np.concatenate([P0, BP]), np.concatenate([w0, B.T + len(P0)]); lay = z['layer']; small = np.ones(len(X))
     for ly in np.unique(lay): m = lay == ly; small[m] = cut.open_air(X[m] + N[m] * 3e-4, N[m], P0, w0[lay[T[:, 0]] == ly], .035, 40)      # its own folds only: what lies over it the points know (wide)
-    wide = cut.open_air(P0 + n0 * 6e-4, n0, allp, allt, .30, 48)[of]; shade = take(small[:, None], A[it], wt)[:, 0].clip(.12, 1) ** 1.15; hs = gaussian_filter(H, 2.2) - H; shade = shade * (1 - (hs[at] * 1100).clip(0, .45))
+    wide = cut.open_air(P0 + n0 * 6e-4, n0, allp, allt, .30, 48)[of]; rim = 1 - step(1.4, 3.2, z['rim']); small = np.maximum(small, .55 * rim); wide = np.maximum(wide, .40 * rim)      # an edge that looks out from under another garment (the band of a shift) was here and there just under it when it was draped, and would keep a black spot
+    shade = take(small[:, None], A[it], wt)[:, 0].clip(.12, 1) ** 1.15; hs = gaussian_filter(H, 2.2) - H; shade = shade * (1 - (hs[at] * 1100).clip(0, .45))
     pic = np.zeros((size, size, 3)); pic[at] = np.stack([.5 + .5 * q[:, 0], .5 + .5 * q[:, 1], shade], 1); have = at.copy()
     for (q, ix, t, rel, dark), g, (u, tt) in zip(charts, cuv, R[len(ids):]):                      # straps and shoes: their relief is drawn, not draped
         lc, bc = np.zeros((size, size), np.int32), np.zeros((size, size, 3), np.float32); C('q_raster', size, size, len(g), f8(g), len(tt), i4(tt), lc, bc); m = lc >= 0; a = np.einsum('ij,ijk->ik', bc[m], u[tt[lc[m]]]); e = .5 / s; gu = (rel(a[:, 0] + e, a[:, 1]) - rel(a[:, 0] - e, a[:, 1])) / (2 * e); gv = (rel(a[:, 0], a[:, 1] + e) - rel(a[:, 0], a[:, 1] - e)) / (2 * e); hh = rel(a[:, 0], a[:, 1]); hh = .92 + .08 * np.clip(hh / .0006, -1, 0) * 4 if dark is None else dark(a[:, 0], a[:, 1]); ln_ = 1 / np.sqrt(1 + gu ** 2 + gv ** 2)

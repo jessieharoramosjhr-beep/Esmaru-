@@ -57,14 +57,10 @@ def face(P, I, eyes, part, say=False):
 
 # ---------- the body (../person.py) ----------
 def shape(P, W, O):
-    """a back made by carrying: square, broad, not hard. The arm between shoulder and elbow lighter than the shared body has it, the forearm of someone who kneads (the muscle under the elbow stands out), collar bones under soft
-    skin, a soft lower belly. Her height is the old one"""
+    """a back made by carrying: square, broad, not hard: collar bones under soft skin, a soft lower belly. Her height, her bones and the thickness of back, arms and legs are in story/cast.json (dna.bones, dna.build; 055zzz7v),
+    in the body this one starts from"""
     S = lambda a, b, v: (lambda t: t * t * (3 - 2 * t))(np.clip((v - a) / (b - a), 0, 1)); g = lambda v, c, r: np.exp(-((v - c) / r) ** 2); P = P.copy(); ln = lambda *b: W[:, list(b)].sum(1)
-    def limb(a, b, js, at, k):
-        a, b = O[a], O[b]; d = b - a; L = np.linalg.norm(d); d = d / L; t = ((P - a) @ d) / L; c = a + d * (t * L)[:, None]; w = S(.30, .75, ln(*js)) * np.interp(t, at, k); P[:] = P - (P - c) * w[:, None]
-    for sh, el, wr, up, f in ((3, 4, 19, [3, 18], range(26, 41)), (5, 6, 21, [5, 20], range(41, 56))):
-        limb(sh, el, [*up, el], [-.22, -.05, .12, .32, .60, .85, 1.], [.02, .08, .11, .12, .10, .03, 0]); limb(el, wr, [el, wr, *up, *f], [0, .15, .32, .60, .95], [0, -.05, -.07, -.02, 0])
-    arm = ln(3, 4, 5, 6, 18, 19, 20, 21, *range(26, 56)); leg = ln(7, 8, 9, 10, 22, 23, 24, 25); trunk = (1 - S(.25, .60, arm)) * (1 - S(.3, .7, leg)); pit = O[3][1] + .078; x, y, z = P.T.copy(); ax, sg = np.abs(x), np.sign(x); mid = np.median(z[(np.abs(y - pit + .12) < .02) & (trunk > .9)])
+    arm = ln(3, 4, 5, 6, 18, 19, 20, 21, *range(26, 56)); leg = ln(7, 8, 9, 10, 22, 23, 24, 25); trunk = (1 - S(.25, .60, arm)) * (1 - S(.3, .7, leg)); pit = O[3][1] + .070; x, y, z = P.T.copy(); ax, sg = np.abs(x), np.sign(x); mid = np.median(z[(np.abs(y - pit + .12) < .02) & (trunk > .9)])
     ang = np.degrees(np.arctan2(ax, z - mid)); fr = 1 - S(70, 105, ang); cl = np.interp(ax, [.012, .05, .09, .15], [pit - .003, pit + .001, pit + .007, pit + .010]); on = S(.012, .028, ax) * (1 - S(.125, .155, ax)) * (z > mid - .02) * (1 - S(.6, .9, arm))
     d = .0026 * g(y, cl, .0072) * on - .0030 * g(y, cl + .020, .011) * on * S(.03, .05, ax) - .0014 * g(y, cl - .017, .010) * on - .0030 * g(ax, 0, .010) * g(y, pit, .011) * fr; hip = O[7][1]; d += .007 * g(y, hip + .055, .050) * g(ax, 0, .075) * fr * trunk
     P[:, 0] += d * np.sin(np.radians(ang)) * sg; P[:, 2] += d * np.cos(np.radians(ang)); import company; return company.neck(P, W, O, .034)

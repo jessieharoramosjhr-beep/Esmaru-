@@ -62,12 +62,9 @@ def face(P, I, eyes, part, say=False):
 # ---------- the body (../person.py) ----------
 def shape(P, W, O):
     """long, roped and lean: flesh off between the joints, the joints as they are; a flat chest, collar bones with a hollow over them, the long cords and the apple of a thin man's neck. A stone
-    broke his right collar bone twelve years ago: it healed with a knob, and the shoulder has hung 12 mm lower since. His height is the old one"""
+    broke his right collar bone twelve years ago: it healed with a knob, and the shoulder has hung 12 mm lower since. His height, his bones and the thickness of trunk and limbs are in story/cast.json
+    (dna.bones, dna.build; 055zzz7v), in the body this one starts from"""
     S = lambda a, b, v: (lambda t: t * t * (3 - 2 * t))(np.clip((v - a) / (b - a), 0, 1)); g = lambda v, c, r: np.exp(-((v - c) / r) ** 2); P = P.copy(); ln = lambda *b: W[:, list(b)].sum(1)
-    def limb(a, b, js, at, k):
-        a, b = O[a], O[b]; d = b - a; L = np.linalg.norm(d); d = d / L; t = ((P - a) @ d) / L; c = a + d * (t * L)[:, None]; w = S(.30, .75, ln(*js)) * np.interp(t, at, k); P[:] = P - (P - c) * w[:, None]
-    for sh, el, wr, th, kn, an, up, f in ((3, 4, 19, 7, 8, 22, [3, 18], range(26, 41)), (5, 6, 21, 9, 10, 24, [5, 20], range(41, 56))):
-        limb(sh, el, [*up, el], [-.20, -.05, .12, .32, .60, .85, 1.], [.06, .13, .16, .16, .15, .06, 0]); limb(el, wr, [el, wr, *up, *f], [0, .20, .45, .75, .95], [0, .02, .05, .05, 0]); limb(th, kn, [th, kn], [-.02, .12, .45, .75, .95], [.01, .05, .09, .06, 0]); limb(kn, an, [kn, an], [.03, .22, .40, .75, .95], [0, .03, .05, .04, 0])
     arm = ln(3, 4, 5, 6, 18, 19, 20, 21, *range(26, 56)); leg = ln(7, 8, 9, 10, 22, 23, 24, 25); trunk = (1 - S(.25, .60, arm)) * (1 - S(.3, .7, leg)); pit = O[3][1] + .068; x, y, z = P.T.copy(); ax, sg = np.abs(x), np.sign(x); mid = np.median(z[(np.abs(y - pit + .12) < .02) & (trunk > .9)])
     ang = np.degrees(np.arctan2(ax, z - mid)); fr = 1 - S(70, 105, ang); d = np.zeros(len(P))
     cl = np.interp(ax, [.012, .05, .10, .17], [pit - .003, pit + .001, pit + .008, pit + .012]); on = S(.012, .028, ax) * (1 - S(.150, .180, ax)) * (z > mid - .02) * (1 - S(.6, .9, arm))
