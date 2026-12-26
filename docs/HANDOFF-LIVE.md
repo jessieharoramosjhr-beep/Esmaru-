@@ -115,7 +115,7 @@ terrain, sea and sky, the mission shots (see "Still to do, in the order planned"
 - **Run on this version and passed (25 Dec, software drawing on a busy machine):** `mateo-model` lab and game, `beard-look`, `wounds-models`, `alvaro-outfit`, `river-bath`, `gil`, `people-look`, `story`, `smooth-frame`, `lisuna-body`, `eagle-eye` (the first try stopped on a screenshot that took longer than 30 seconds; the second passed), `dragon-tree`.
 - **Two tests that sometimes fail, on the version before this one too:** `hair-set` ("slick-braid moves as she runs", measured .26, .43, .46 and .48 against a limit of .40: the lab turns her a hundred degrees between two pictures and the braid is thrown as far as
   the frames allow) and `lisuna-body` ("left hand is the colour of its forearm", decided by nine picture points on a moving hand). Neither was loosened. **To do:** turn her over several frames, and take the colours from more points. In the same pictures her slick braid goes through the back of the dress after that sudden turn.
-- **His beard in play:** BEARD16, the next section (live since 26 Dec). **Being built, not in the game yet:** his hair that grows with the days (HAIRGROW16), as Jessie asked ("Look at red dead 2 beard growing system").
+- **His beard in play:** BEARD16, the next section (live since 26 Dec). His hair grows with the days too: HAIRGROW16, two sections down.
 - **Under the cap he wears the same waves** (`mateo-cap`): whoever changes his hair grows both files again, `tools/hair/people.py ... mateo` writes the two together.
 - **The doublet no longer comes through the coat** behind the shoulder when he raises an arm or takes something in both hands: `tools/wear/under.py` sets apart what the coat covers, and it is drawn only while the coat is off (`unless` in the set's json). Looked at close up after he went live, a red patch still stood under a lifted arm: there the doublet's folds lie outside the coat's while the arm hangs, and 293 points of his skin were never marked as covered. A set can now name that band (`PIT`, tools/wear/README.md); row 8 of the lab test measures it: 5 and 12 percent red before, none now. Still open: with both arms high above his head the ends of the coat's short sleeves cut raggedly into the red ones.
 - **Known:** the green and red of his clothes come out paler than on the drawing; no real phone tried.
@@ -147,7 +147,24 @@ terrain, sea and sky, the mission shots (see "Still to do, in the order planned"
 - **Seen, not from the beard, not mended:** a scene opened from the list of actions shows the pad's gold ring round its words until the next press. When the days of a moustache and tuft are over it turns into a natural beard with bare cheeks, another file, so its form changes at a glance.
 - **Next:** 1. apply the brief pages (`tools/briefs/lead_page.py`); 2. lip, chin and cheeks cut each to a length the player picks, as in the game Jessie named; 3. a barber on the island, and shaving for other men; 4. HAIRGROW16.
 - **After the last merge** (26 Dec): parts 1 to 3 of `tests/beard.cjs` run again on the version that went live, 37 checks pass; title screen opened.
-- **Seen while testing, not from the beard, and mended on 26 Dec:** his and Gil's skin was yellow and flat by day after the merge with the true light (see True light, above). `qa/beard/play.jpg` was taken before that mend.
+- **Seen while testing, not from the beard, and mended on 26 Dec:** his and Gil's skin was yellow and flat by day after the merge with the true light (see True light, above). `qa/beard/play.jpg` was taken again after it.
+
+## Mateo's hair grows, 25 and 26 Dec: LIVE on `main`
+
+- Jessie, 25 Dec: "Look at red dead 2 beard growing system and try to do something like that"; "do the ones in the other photos I sent, that way there's a hair growth system in the game"; "Use the research on Castilian hair, and his hair texture to build this";
+  "If it's short though most curly hair will just look straight keep that in mind"; "tone it down make it wavy".
+- **Built:** HAIRGROW16 (`source/main/055zzz7o-hair-grows.js`): how long it is, by the game's days, and which of seven heads of hair is drawn for it. HAIRCUT16 (`055zzz7p-hair-cuts.js`): "Your hair" at still water (tie, let down, rinse, butter, three locks with a
+  knife), Gil's shears, goat butter, what the crew, the settlers and the Keilan make of it. How it works and what is made up: `docs/MATEO.md`, section 11. Research: `docs/research/CASTILIAN-FACES.md`, 4.10 and 4.11.
+- **The question "Who?"** goes with `docs/HAIR-AND-LOSS.md`: the Keilan cut theirs for somebody lost. While he shares no words with them (`HH.contact18.canUnderstand`) it is `Hain?` and gestures; every other remark of theirs waits until they do. A scene for people without a common
+  language needs an id that begins with `contact18-`, or 052 puts its own first meeting in its place.
+- **It stands on the beard:** the water's panel (`ALVARO_WEAR.extra`), the hands and the blade (`scene.job` in BEARD16), and Gil's log (`BEARD16.seat`). Whoever changes 055zzz7n looks at `tests/hair-cuts.cjs` too.
+- **Every length is a head of hair of its own**, open and under the cap (`tools/hair/styles`: `shorn`, `shear-crop`, `short-waves`, `dark-waves`, `collar-curls`, `shoulder-curls`, `tied-curls`), any of them wearable by anybody. Between two of them every lock is drawn shorter (`shorten`
+  in 055zzz6za; `least` in a hair's json keeps the shortest hairs). `tools/people/heads.py` packs the shade each throws on his head and the shorn skin.
+- **Saves:** `hair16`, optional. An older save starts with the fifteen centimetres he lands with.
+- **Tests (software drawing, on a busy machine):**
+  - `hair-grows` ALL PASS (7) and `hair-cuts` ALL PASS (56 checks, played on the pad: water, knife, butter, tie, Gil's shears, the settlers' and the Keilan's questions), both on this version, 26 Dec. `beard` ALL PASS (72 checks) on the same build.
+  - Not run after joining: `story`, `gil`. No real phone tried.
+- **Next:** 1. the same for the crew and the settlers, whose hair does not grow; 2. lines recorded; 3. a barber on the island.
 
 ## Every heir is a person of their own, 25 Dec: BUILT
 

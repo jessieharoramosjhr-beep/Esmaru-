@@ -4,7 +4,7 @@ own tone, brows and lips, and what life has done to them: lines, sun, spots, stu
 What an older, outdoor face shows, and where (sources in docs/research/PEOPLE-LOOK.md): lines first at the outer eye corners and
 the forehead, across the muscles that pull there; the fold from nose to mouth deepens; fine crossed lines under the eyes, on the
 lips' edge and on the neck; brown spots and uneven colour on forehead, temples, cheeks and neck, less under the brow and chin.
-  python tools/people/skin.py <lisuna work.npz> <person.npz> <slug> <out folder> [<dumps> <grooms>]     (the last two: paint the roots of their hair)"""
+  python tools/people/skin.py <lisuna work.npz> <person.npz> <slug> <out folder> [<dumps> <grooms> [<length>]]     (dumps and grooms: paint the roots of their hair; length: as main() says)"""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'leads'))
 import lisuna_skin as K
@@ -120,15 +120,17 @@ from cast import CAST
 WHO = {k: p.SKIN for k, p in CAST.items()}
 
 
-def scalp(slug, p, dumps, grooms, heads):
-    """how dark their own hair makes the skin it grows from (tools/hair/roots.py), on their own head"""
+def scalp(slug, p, dumps, grooms, heads, **own):
+    """how dark their own hair makes the skin it grows from (tools/hair/roots.py), on their own head. own: what roots() should do otherwise than for everyone (SKIN's scalp in the cast file)"""
+    own = {**WHO[slug].get('scalp', {}), **own}
     sys.path.insert(0, os.path.join(HERE, '..', 'hair')); import people as salon; from roots import roots; o = np.load(f'{grooms}/{slug}-groom.npy', allow_pickle=True).item(); H = salon.person(dumps, slug, heads, grooms)[0].H; nh = int(p['nh']); T = p['I'][(p['I'] < nh).all(1)]
-    return lambda v, q, m, I, noise: roots(H, o, raster(p['UV'][:nh], T, SIZE, SIZE, p['P'][:nh])[0][m][q].astype(float), noise)
+    return lambda v, q, m, I, noise: roots(H, o, raster(p['UV'][:nh], T, SIZE, SIZE, p['P'][:nh])[0][m][q].astype(float), noise, **own)
 
 
-def main(work, me, slug, out, dumps=None, grooms=None):
-    z = np.load(work, allow_pickle=True); p = np.load(me, allow_pickle=True); os.makedirs(out, exist_ok=True); fn = scalp(slug, p, dumps, grooms, os.path.dirname(me)) if grooms and os.path.exists(f'{grooms}/{slug}-groom.npy') else None
+def main(work, me, slug, out, dumps=None, grooms=None, length=None):
+    """length: the skin for another length of the same person's hair (SCALPS in the cast file): a shorn head shows skin between its hairs, which no curls would let through"""
+    z = np.load(work, allow_pickle=True); p = np.load(me, allow_pickle=True); os.makedirs(out, exist_ok=True); own = getattr(CAST[slug], 'SCALPS', {}).get(length, {}); fn = scalp(slug, p, dumps, grooms, os.path.dirname(me), **own) if grooms and os.path.exists(f'{grooms}/{slug}-groom.npy') else None
     L = person(slug, p, fn); paint(z, out, L, work)
 
 
-if __name__ == '__main__': main(*sys.argv[1:7])
+if __name__ == '__main__': main(*sys.argv[1:8])
