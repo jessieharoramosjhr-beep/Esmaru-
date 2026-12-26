@@ -163,8 +163,8 @@ open questions are listed in §9; nothing there is settled here.
   - **Pale encounters and hunger:** `055zjv`, `055zzj`.
 - **To Lisuna, at the throat** (`055zzzg`): «¿Y a ti qué te importa?»; «Estúpida perra salvaje.»; «¿Ah, sí? ¿Y cómo
   piensas impedírmelo?». The Language brief: "Her face changes on Mateo's insult because she understands every word."
-- **His beard** (25 Dec 2026): he steps ashore with a goatee. It is drawn by BEARDLOOK16 (`055zzz6zc`) at any length from a shaved shadow to long and wild, and in kept shapes. The days that make it
-  grow and the razor (BEARD16) are being built and are not in the game yet. How it is made: `research/HAIR-LOOK.md`, "Beards that grow".
+- **His beard** (25 Dec 2026): he steps ashore with a goatee, and it grows with the days until he, or Gil, takes a blade to it (BEARD16, `055zzz7n`: section 10). It is drawn by BEARDLOOK16 (`055zzz6zc`) at any length
+  from a shaved shadow to long and wild, and in kept shapes. How the hair is made: `research/HAIR-LOOK.md`, "Beards that grow".
 
 ## 5. Lisuna and Mateo (what is written)
 
@@ -257,3 +257,69 @@ contact `055h`; the claim `055i`; the heir `041`, `055e`, `055s`. Tests: `tests/
    Direction given 22 Dec: [plans/MATEO-TWO-ROADS.md](plans/MATEO-TWO-ROADS.md).
 8. **The heir earned through play** (Jessie: "interesting, but we just don't have enough on Mateo yet"). Parked until
    item 7 is written.
+
+## 10. His beard [S/G]
+
+Jessie, 25 Dec 2026: "And make different beard lengths for gameplay", then three concept pictures Jessie picked for the shapes, then "Look at red dead 2 beard growing
+system and try to do something like that". Built as BEARD16 (`source/main/055zzz7n-beard.js`); `tests/beard.cjs`. The sources below were read **only as search results: none of the pages could be
+opened**, so check a page before quoting it.
+
+### What the time says
+
+- [S] **Shaved was the fashion for a young Castilian of standing.** In the 1400s the shaved face with cared-for hair became the rule among kings, princes
+  and nobles ([Cateura Bennàsser, *Mayurqa* 29, 2003](https://www.raco.cat/index.php/Mayurqa/article/download/119259/156881), whose examples are mostly
+  Aragonese). The young had given up the groomed beard by the 1430s and 1440s ([a costume blog](http://opusincertumhispanicus.blogspot.com/2014/01/el-peinado-el-el-siglo-xv.html)). Enrique IV's
+  chronicler lists his long, seldom-shaved beard among his odd features ([Enríquez del Castillo, quoted here](https://historia.aeu.es/clasica/ArchEspUrol/LVI(3)207-245.pdf)).
+- [S] **About once a week.** Seville's barbers complained in 1491 of being fined for shaving on Saturday nights
+  ([study](https://go.gale.com/ps/i.do?asid=3a18c612&id=GALE%7CA428095613&it=r&p=IFME&sid=googleScholar&u=googlescholar&v=2.1)); their ordinances of 1478 forbade it on that night and on feasts
+  ([local-history blog](https://www.blog.hispalensia.com/2026/11/en-el-filo-de-la-navaja.html)). [G] So several days of stubble were normal on a respectable man.
+- [S] **A grown beard said something.** An old man ([same costume blog](http://opusincertumhispanicus.blogspot.com/2014/01/el-peinado-el-el-siglo-xv.html)); a Moor: at Jaén in the 1460s knights put on *false* beards to play them
+  ([study](https://revistaselectronicas.ujaen.es/index.php/rae/article/download/1873/1625/6358)); a Jew, by the ordinance of 1412, never widely applied and long lapsed
+  ([study](https://revistas.uned.es/index.php/ETFIII/article/download/1681/1561/4530)); a captive's vow to the Virgin ([Rodríguez](https://medievalistas.es/wp-content/uploads/2024/03/07.pdf)).
+  Tearing hair and beard was part of mourning in 1497 ([study](https://revistas.uned.es/index.php/ETFIII/article/download/21137/17991)).
+- [S] **Anyone might shave another man.** The Segovia ruling of 9 April 1500 asked no licence for razor or scissors ([study](https://dialnet.unirioja.es/descarga/articulo/8815002.pdf)). So Gil may.
+- [S, weak] Few homes had a razor of their own; the barber had it ([Seville inventories, 1492 to 1542](https://www.upo.es/area-historia-arte/wp-content/uploads/2024/04/Practicas-de-higiene-y-belleza....pdf)).
+- [S] **Men came off a voyage with beard on them.** On 12 October 1492 the people of Guanahaní reached out to touch the Castilians' beards ([Las Casas, I, 40](https://www.cervantesvirtual.com/obra-visor/historia-de-las-indias--0/html/d31cc52d-acd9-4776-a069-ee37b963f399_12.html)).
+- [S] "Your beard is coming in" was a jibe at a lad ([*La Celestina*, 1499](https://funjdiaz.net/folklore/07ficha.php?ID=4396)).
+- [S] **The three shapes are decades early.** The beard came back in Spain in the 1520s ([costume blog](http://opusincertumhispanicus.blogspot.com/2015/05/indumentaria-de-hombre-entre-1511-1520.html)); Charles V grew his about 1525
+  ([Rijksmuseum](https://www.rijksmuseum.nl/en/collection/object/Portrait-of-Charles-V-Holy-Roman-Emperor--c02800b25a82d2879740949a2c5fa45c?tab=catalogue)). [G] They are Jessie's choice for him. In the story they are his own invention, people say so, and
+  they will be the fashion of the heirs' time: the table `BEARD16.STYLES` is ready for the heirs' character creator.
+
+### How it works in the game [G]
+
+- **While somebody else is played** he looks after himself and keeps the length he had.
+- **Growth.** One day in the game stands for about eleven, so it grows 4.4 mm a game day (0.38 mm a real day), however the day passes. It stops at 80 mm. He steps ashore with the goatee Jessie gave him: lip 7 mm, chin 10, a week's growth of 2.4 on the cheeks. A save from
+  before this starts with it too. Lip, chin and cheeks each have their own length, so a goatee nobody keeps up fills in from the cheeks instead of changing at a stroke.
+
+  | Length | Called | | Shape | Cut from | Lasts |
+  |---|---|---|---|---|---|
+  | under 1.2 mm | shaved | | Goatee | 8 mm | 5 days |
+  | 1.2 to 6 | stubble | | Boxed | 12 mm, cheeks 9 | 5 days |
+  | 6 to 18 | short | | Moustache and tuft | 10 mm | 5 days |
+  | 18 to 45 | full | | Pointed | 40 mm, cheeks 12 | 8 days |
+  | over 45 | long and wild | | | | |
+
+  For those days he keeps it trimmed himself (chin at most 16 mm for a goatee, 25 for a boxed beard). After that he has let it go: it grows on from the length it had, and is only a beard again. No shape comes out of cheeks that have no hair on them.
+- **By himself, at the water** ("Look at your reflection", "Your beard"), with a knife. Stroke by stroke: his hand steadies and shakes, and the player chooses when to draw the blade. Cold, wind, rough water, dark, rain, a hurt arm, a bone
+  blade and hunger make it shake more. A calm shave draws blood about one time in twenty, a cold one in the dark about every other time. A slip is a small real cut (HH.wounds16); he does not hold his face for it, as he would for a wound. It takes no life by itself, but it can turn on the odds of SICK16,
+  oftener when it is dirty, less when it is washed. A shape can come out crooked, and then it has to go shorter or stay crooked. Stopping half way shows.
+- **Gil** has a barber's razor and does it well, once a day at most, alone with him. It is the one place where the man who knows the name has a blade at his throat. The talk hangs on his share: paid, owed or refused. Each answer moves Gil a little and he
+  remembers it. If he has sold the name or hates Mateo, there is no such scene.
+- **What people make of it.** Settlers and crew notice only when they can see his face, seldom, and each says a thing once. A full beard costs the name he took a point of standing, a long one another; a razor takes it back. The friar asks which word to write down: a vow, grief or a
+  dull knife. A vow or grief quiets the doubt, and he remembers a vow that did not last. The Keilan men wear beards themselves, so nobody there wonders at hair: to them it says he means to stay.
+  A pointed one is no foreign fashion to them either: one early writer, Abreu Galindo, gives the men of Lanzarote a pointed beard ([S], read in search only: `docs/research/HAIR-LOOK.md`, section 4). That it was known on this island is [G]; Soren says so.
+- **A long one** holds salt, blood and food until it is washed, keeps the cold on him while it is wet, and keeps a little of it off when it is dry.
+- **For a barber later:** `BEARD16.cutBy(person, 'shaved', {crooked})` is the one call.
+
+### Small things made up here, for Jessie to keep or change [G]
+
+- Gil's razor belonged to a barber who owed him. Once he is paid he asks two coins, from the second shave on.
+- Gil says he was close enough to the real Álvaro to see that he was shaved.
+- Mira's father "kept his razor until it was a thread" (she is the castaways' descendant).
+- Of the goatee, Fray Tomás, Battista, Inés, Arkaitz, Samuel, Diego, Gil, Willa, Nessa, Lina, Soren, the settlers and the islanders have a line each. Gil's: "A hidalgo shaves, Mateo. That chin will talk before you do." It costs the name nothing by itself (a grown beard does);
+  Jessie may want it to.
+
+### Gaps
+
+- Nothing was found on what a shave cost, on razors in Castile before 1500 beyond the word *navaja*, or on Castilians growing a beard in mourning in 1480 to 1500 (it is sourced for Aragon in the 1320s and 1330s).
+- The barber's rounds, a barber on the island and a shave for other men are not built.
