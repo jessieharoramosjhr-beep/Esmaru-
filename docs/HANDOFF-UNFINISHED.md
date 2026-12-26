@@ -1,3 +1,135 @@
+# Taking over, 26 December 2026, 16:15 UTC
+
+Jessie, 26 Dec: "Wrap up and push to side branch with instructions for another agent to take over". This is that page. The page of 25 December follows below it and still holds for Oswin, the fold, Lina and the creator.
+
+- **Branch:** `claude/quirky-shannon-679xsr`. **`main` is at `f9081ef`** (Mateo's own sleeve in first person). Nothing on this page is on `main`.
+- **Nothing is running.** Every maker was stopped at 15:50. No new feature was begun after that.
+- **Never merge this branch into `main` as it is.** It holds six unfinished pieces, Oswin's leftovers and the `handoff/` folders. Ship one piece at a time (see "How to ship a piece").
+- Jessie plays the live game from `main`, on a phone. Their standing go-ahead: "Continue, push each one to main when it's done". Finished means built, tested on the virtual controller, and its pictures looked at.
+
+Read first: `CLAUDE.md`, the briefs in `docs/briefs/`, this page, `docs/HANDOFF-LIVE.md`, then the folder of the piece you take, in `handoff/2026-12-26/`.
+
+## The six pieces at a glance
+
+| # | Piece | Commit | Made on | In this branch's game? | State |
+|---|---|---|---|---|---|
+| 1 | Lisuna's hair length and cutting it for her dead | `a447e8a` | `f9081ef` | yes | plays through; **three pictures still fail** |
+| 2 | Mateo's photoreal body, linen, body hair | `30539cf`, `b22acee` | `f9081ef` | yes | joined and tested; **not read by fresh eyes** |
+| 3 | Living eyes and open mouths, for everybody | `13a93d0` | piece 2 | yes | seen in the lab; **@EYES** |
+| 4 | Hands of their own (Diego's lost fingers, Inés's burn) | `2d9be63` | piece 2 | yes | **unfinished, one check fails** |
+| 5 | The six crew heads; everybody's own measures; Gil's skeleton | `276a005` | `f9081ef` | yes | heads and measures done; **no bodies, no clothes** |
+| 6 | Hesa and Tavi: new models, faces switched, gowns | `fe15533`, in a bundle | `9ba75c8` | **no** | played through; **not reviewed, not merged** |
+
+Pieces 1 to 5 are joined here, and `game/hollow-hearth.js` is built from all of them. It opens on the title with no error. @JOINED
+
+## How to ship a piece
+
+1. `git fetch origin main && git checkout -B ship origin/main && git merge --no-commit --no-ff <commit>`. Pieces 3 and 4 stand on piece 2 and can only go after it.
+2. `game/hollow-hearth.js` always clashes: take either side and run `python3 build.py`. Where source files clash, the answer already worked out is in this branch's join commits (`1f7b8b2` hair, `cb0712f` body, `67fbce4` eyes, `a84e09f` hands, `b11e7ab` crew): `git show cb0712f:source/main/055zzz7a-lead-skin.js`.
+3. Run the tests named under the piece, then `story` (`SEED=905357006`), `eagle-eye`, `smooth-frame`, `dragon-tree`. Look at the pictures at full size.
+4. Run the brief pages once: `python3 tools/briefs/lead_page.py <json>` (the file is named under each piece). Update `docs/HANDOFF-LIVE.md`.
+5. Commit, push to `main` without force, check with `git ls-remote`. Then merge `main` into this branch and send Jessie pictures.
+
+**Order I would take:** hair (closest, and it is what Jessie asked for in most detail), Mateo's body, eyes and mouths, the sisters, Gil's skeleton, hands, then the crew's bodies and clothes one person at a time.
+
+## 1. Lisuna's hair length
+
+- **What it does:** she can wear any style at the length she has. She cuts it only when one of her people dies or goes missing. Somebody asks her, and yes or no changes what follows. Rules: `docs/HAIR-AND-LOSS.md`. New modules `055zzz7f-hair-length.js` (HAIRLEN16) and `055zzz7u-hank.js` (HANK16, the handful of real hair she cuts).
+- **Three pictures stop it from shipping** (a fresh reader's report, `handoff/2026-12-26/hair/REPORT-reader.md`):
+  1. "All of it": the blade and the cut are hidden behind her fist and jaw. A mender had begun: `SHOTS`, `LENS` and `cutLens` in 055zzz7f stand the lens in front and further off, and the gap opens wider. **Not solved:** in the newest picture (`hair/pictures/mender-latest.jpg`) the blade is still behind her fist.
+  2. "My hair" after dark: no lamp, so blue-black hair on black and orange skin. `see()` in 055zzz7f needs the warm fill the cut has.
+  3. On an upright phone, whoever holds the end of the hair has no head in the picture. `twoUp` in `SHOTS` is meant to mend it. **Never looked at.**
+- **Also seen, smaller:** grey roots and parting; ornaments beside the braids at 35 cm; "Pin the braid up" doesn't look pinned up; 8 cm hair is a block; a fin of hair after the shoulder cut; hair in her lap reads as part of the sash; the handful is lost at dusk; Ralena's white hair is too bright by lamp.
+- **Tests** (`tests/hair-length.cjs`, by `PART`): all thirteen parts passed before the mender's edits, and `hair-set` too. @HAIR
+- **Tools for close pictures of the cut:** `handoff/2026-12-26/hair/tools/` (`M.js`, `run.sh`, `sheet.py`).
+- **Brief pages:** `handoff/2026-12-26/hair/update-2026-12-26d-hair-length.json`; add HANK16 to it and move it to `tools/briefs/`.
+- **When it ships, tell Jessie:** the mourning customs behind it were seen only in search results, not read at the source.
+- **A note for later, not to build now:** a close-up on "You cut it." (Jessie: "Or just write a note"). Ralena cuts her braid if Lisuna goes missing (Jessie said yes); not built.
+
+## 2. Mateo's body
+
+- Jessie: "Fix his body model (s) to fit that photo realism". The sheet to match is `docs/concepts/mateo/body-sheet.png`. **They were promised pictures of him beside the sheet when it goes live.** Before and after: `handoff/2026-12-26/body/before-after.jpg`; also `qa/mateo/body.jpg`, `linen.jpg`, `body-hair.jpg`.
+- **Everything about how it is made and why:** `handoff/2026-12-26/body/JOIN.md` (written to go into `docs/HANDOFF-LIVE.md`; its TESTS, FAULTS and NEXT lines are filled from this page), `LEAD.md`, `NOTES.md`. Research: `docs/research/BODY-ANATOMY.md`. All of him in one go: `tools/people/mateo.sh`.
+- **Tests on earlier builds of the day:** wear, eagle-eye, smooth-frame, mateo-model (lab and game), river-bath, own-sleeve, mateo-linen, hair-cuts all passed. @BODY
+- **Known faults:** small dark creases in his bare armpits with the arms at 150 to 180 degrees; a ragged edge over the shoulder blade behind; two or three red flecks under the right coat sleeve; coat sleeves crumple with the arms up.
+- **To check:** his reflection with the cap off showed the old supplied outfit once (14:51). A mend went in at 15:06 (clothes are no longer let go while the game stands still) and was not looked at again.
+- **Not run:** `dragon-tree`, a phone, a real graphics card.
+- **Next:** two fresh readers (one for the pictures, one for the code), mend what they find, `tools/briefs/update-2026-12-26-mateo-body.json`, ship, pictures to Jessie. Then his usual clothes, cut again from Jessie's drawing (`handoff/2026-12-26/clothes/BRIEF-mateo-usual-clothes.md`, `docs/concepts/mateo/outfit-sheet.png`).
+- **Joined by hand, look at it:** hair and body both changed how dark hair takes the light (055zzz6za). Mateo's head (`uEye`) keeps the body's way, everybody else the hair's way. Nobody has looked at him by night and by a fire since.
+
+## 3. Living eyes and mouths
+
+- A point of light in the wet of the eye, the shade of the upper lid, whites that aren't white, a lower lid that rises in a smile, teeth and tongue in an open mouth, folds that don't go orange. For everybody with a new model. Research: `docs/research/EYES-AND-MOUTHS.md`. Pictures: `qa/eyes/`.
+- **Seen:** clearly better on Mateo, Gil, Lisuna, Ralena, Asha and Toma at midday. The last edit (the squeeze of the lids in a smile) was not looked at.
+- **Tests:** @EYETESTS
+- **Next:** Hesa and Tavi and the six have mouths packed another way (`mouth_dark`, `throat` in `tools/people/`); the people made earlier would need packing again for the same dark at the back of the mouth. Look at everybody at night and by the fire.
+
+## 4. Hands of their own
+
+- `055vb-own-hands.js` (OWNHANDS16), `docs/HANDS.md`, `docs/research/WORKING-HANDS.md`, pictures in `qa/own-hands/`. Diego's two missing fingers, Inés's burn, the friar's ink, Gil's haft, Battista's pale ring band, Samuel's herbs.
+- **Fails:** `own-hands`: "a point still follows the lost finger" (a point of the skin still hangs on a bone Diego no longer has). `tests/hands.cjs` was stopped half way: run it.
+- **To look at:** Diego's fingers are a little like sausages; streaks on his forearm.
+- Since the six aren't in the game yet, only Gil shows any of this to a player.
+
+## 5. The crew, and Gil's skeleton
+
+- **Heads:** the six are sculpted (`tools/people/cast/`), nine new hair styles, sheets for each in `handoff/2026-12-26/crew/`. Jessie has seen the faces and was asked to say if any isn't right; **no answer yet**.
+- **Measures:** `055zzz7v-own-measures.js` (OWNSIZE16) gives each their own height, bones and build from `dna.bones` and `dna.build`. **They stand in two places, always change both:** `game/story/cast.json` and `CAST_JSON112` in `029`. Report: `crew/REPORT-measures.md`; the table in `crew/measures.md` belongs in `docs/research/CASTILIAN-CREW.md`.
+- **Gil is live with a wrong skeleton** (a race in `tools/people/dump.cjs`: trunk 65 mm too long, thighs 85 mm too short). That is mended here, and it can ship by itself. The same stretch is still live for Ivo, Toma, Willa, young Ralena, Aulinai and Oswin, not touched.
+- **Tests:** `own-measures` passes; `gil` in its quick form fails one line only because the voice files were left out of that copy. Not run: story, eagle-eye, smooth-frame, dragon-tree. The six stay out of the game (`ONLY` in 055zzz7k) until they have clothes.
+- **Next:** 1) Gil alone to `main`. 2) Bodies of the six at their new measures: hair, skin, body and pack all have to run again (`crew/tools/person.sh <slug>`), with Mateo's new skin tools (`crew/BRIEF-bodies.md`). 3) Clothes, one by one: Diego, Inés, Battista, Fray Tomás, Samuel, Arkaitz. 4) The figures seen from far off.
+
+## 6. Hesa and Tavi
+
+- **Get it:** `git fetch handoff/2026-12-26/sisters/sisters.bundle refs/tmp/sisters && git checkout -b sisters FETCH_HEAD`. It is a whole commit on `9ba75c8`. It is in a bundle because it couldn't be joined here without real work, and a careless join would have broken the sisters' gowns or Mateo's coat. (In a shallow clone run `git fetch --unshallow origin` first: the bundle needs `9ba75c8`.)
+- **The faces are switched as Jessie asked:** Hesa has the long oval face, lighter brown, loose waves with side braids, blue gown and apron, taller. Tavi has the round face, deep brown, low bun, red gown, no apron, slighter. Each keeps her name, age, voice and height.
+- **Tests on its own build:** two-steps-out, sisters-home-play, sisters-look, gil, people-look lab, mateo-model lab, wood-play, story, smooth-frame, eagle-eye, dragon-tree, hands, holding-house all passed. `sisters-story` ("listen" is hidden) and `controller-carry-bath-clothing` fail, and fail the same way without this piece.
+- **The clashes:** with `main` alone, six text files (`docs/CLOTHING.md`, `docs/HANDOFF-LIVE.md`, `docs/research/CASTILIAN-DRESS.md`, `INDEX.md`, `tools/wear/pack.py`, `tools/wear/under.py`). **With Mateo's body there are about thirty more, most of them in the cloth's shader in `055zzz7k`**, listed word by word in `sisters/clashes-with-the-joined-branch.txt`. Merge `game/characters/wear/sets.json` as JSON.
+- **So choose:** ship the sisters first, on `main` as it is (few clashes), and bring Mateo's body on top; or the other way round. Either way, both have to be looked at again: Mateo dressed, bathing and with his arms up, and the sisters walking, sitting on the ground and lying down.
+- **Not done:** two fresh readers never reported. To look at: a calf through the skirt in walking, ripples over the seat, black slits near the hem, stiff hands. Then `tools/briefs/update-2026-12-26c-sisters.json` (in that commit).
+- **After that:** Hesa's head cloth, and *What She Said* (`docs/scripts/mateo/ash-vale/what-she-said/`), which waits for Jessie's read. **Jessie reviews how Hesa is written before anything of hers is built.**
+
+## Not started
+
+- Mateo's usual clothes cut again; the lord's outfit (planned, not made).
+- The boxes in the village: metre-wide crates (`BID.crate`) and a pale cube near the well look like toys beside the new people.
+- The heirs' creator and Oswin: see the page of 25 December below. Everything made for Mateo and Gil has to go into the creator (`body/CREATOR-hair.md` for the body hair).
+- Two files are still numbered `055zzz7k`: rename one when the creator goes in.
+
+## Jessie's words that bind all of this
+
+- "I want photorealism, not just realism." "Everybody should be a main character in their own way."
+- Models are new. The old ones only show features. Read the character briefs first.
+- Clothes touch the skin "the way real fabric would". Movement comes from weight and anatomy; arms don't stick up.
+- None of the Keilan look white, and there are variations. Ralena is 50, white hair slicked into one braid. Aulinai is pale; keep her brown model for flashbacks.
+- Mateo: attractive, masculine, lean, never a bodybuilder; dark wavy hair at every length; blue eyes that can pass for brown; a goatee at the start.
+- Lisuna didn't cut her hair for the twins: "she never knew them". It was at her feet, and she cut it when Aulinai went missing, in the woods, where Aulinai found it.
+- Himal is where the Keilan bury their dead. Churchyards are for settlers and converts only. Saying a Pale One's name isn't a cure.
+- Save every hairstyle, used or not.
+- The references for Lina's and Mateo's faces are private. They aren't in this repository; don't ask for them here or describe them.
+
+## Waiting for Jessie (ask few at a time, offer the default)
+
+- Does Mateo or his crew share the wish for Pale women? Build nothing from `docs/PALE-CHILDREN.md` before the answer.
+- Is any of the six crew faces not right?
+- Is there a road where Mateo really helps Hesa?
+- Battista's spyglass is a century early (default: he shades his eyes with his hand; `dark-path-intro.json`, `029`, `031`). His earring has no source from the 1400s.
+- Who asks Lisuna about her hair (default: Willa)? Whom did Ivo, Lina and Bram lose? Two dates for the last ship don't agree.
+- Asha: two braids or loose waves? Oren's mended coat? Tobin heavy or wiry? A nose ring for Lina? Soren's grey eyes?
+
+## Things that cost time
+
+- Pictures are drawn in software here: the first one takes one to two minutes. That isn't a fault. Run at most two or three browser tests at once on four cores.
+- `story.cjs` needs `SEED=905357006`. `hair-set`, `lisuna-body` and `who-wakes` fail now and then on the live game too.
+- `tests/people-look.cjs` on this branch still looks for Oswin, who is not in the game: that one line fails.
+- Never `return` early in a vertex shader (`l116Patch` adds its line at the end of `main`). Never change the texts `uniform vec4 uGrain;` and ` c=mix(c,vec3(.135,.044,.064)` in 055zzz7a: 055zzz7d finds its place by them. Texture units 9 to 15 are taken (`docs/LIGHT.md`).
+- `HH.on` takes only the owners listed in `CLAUDE.md`.
+- The notes say `$S`: that was a scratch folder, and it is gone. What matters from it is in `handoff/2026-12-26/`. The people's working files (`.npz`, dumps) are made again with `tools/people/dump.cjs`, `mateo.sh` and `person.sh`; `tools/people/README.md` says what to install.
+- `makehumancommunity/makehuman-assets` was refused to this session. We build without it: the base head and body are in `tools/leads/base`.
+- Most research was read as search results only, because the pages could not be opened. The docs say where.
+
+---
+
 # Taking over, 25 December 2026, 04:45 UTC
 
 Jessie asked for everything unfinished to go to a side branch, with instructions for the next agent. This is that page. Nothing here is on `main`.
@@ -8,14 +140,6 @@ Jessie asked for everything unfinished to go to a side branch, with instructions
   Delete each part of it when its piece has gone in, and the folder before the last push to `main`.
 
 Read first: `CLAUDE.md`, `docs/CLOTHING.md`, `docs/HANDOFF-LIVE.md`, the briefs in `docs/briefs/`, and `handoff/2026-12-25/team/CREW.md` and `team/creator/JESSIE.md` (Jessie's words on the crew and on the creator).
-
-## The six crew heads (26 Dec 2026, 14:35): sculpted, not in the game yet
-
-- **What is here:** the sources of the six heads (`tools/people/cast/{fray-tomas,battista,ines,arkaitz,samuel,diego}.py`), what they share (`tools/people/company.py`, `beards.py`), nine new hair styles (`tools/hair/styles/`), the changes to the shared tools and to four modules as a patch on `f9081ef` (`handoff/2026-12-26/crew/tools-and-code.patch`), and everything learned on the way (`handoff/2026-12-26/crew/NOTES-heads.md`). The built files are not here: they are made again from these with the steps in `tools/people/README.md`.
-- **Seen:** all six in the character lab, front, three quarters, dusk, midday, moving, beside Mateo and Gil. No game test, no phone.
-- **They stay out of the game** (`ONLY` in `055zzz7k`) until each has a body of the right height and new clothes: in the old clothes the new bodies come through the cloth.
-- **Found on the way:** the saved measures of Gil, Fray Tomás and Battista have a trunk 65 mm longer and thighs 85 mm shorter than the skeleton the game gives them. Gil is live with that. Find out why before their bodies are made.
-- **Next:** measures written out again; own heights and builds; a point of light in the eye, the shade of the upper lid, teeth and tongue in an open mouth, folds that go orange (shared, for everyone); then clothes, Diego first.
 
 ## Since then (25 December, evening)
 

@@ -18,8 +18,8 @@ natural; clothes fit and do not float; a new model, never the supplied one wrapp
   - **How his clothes hang is kept** (`tools/wear/sets/mateo-*-hung.npz`): hung anew twice, the same breeches came out with a leg twisted or folded both times. `cut.py <set> new` hangs them again; look at `drape.jpg`, then `keep`.
   - Fixed on the way: outdoors he was always drawn 45 % dirty, and never indoors, whatever his state said (`055zm`; the default of `010` won). His own dirt and blood count now. **Everybody else still has that fault:** the hook `hygiene107:draw` in `025` loses in the same way.
   - Fixed on the way: his linen lay dry on the river while he washed; old garments fitted to an earlier shape of his body were never let go (up to 17 buffers after ten changes, now 4).
-- **Tests:** TESTS
-- **Known faults:** FAULTS
+- **Tests:** see `docs/HANDOFF-UNFINISHED.md`, piece 2.
+- **Known faults:** see `docs/HANDOFF-UNFINISHED.md`, piece 2.
 - **Not tried:** a real phone, a real graphics card, a real controller.
-- **Next:** NEXT
+- **Next:** see `docs/HANDOFF-UNFINISHED.md`, piece 2.
 

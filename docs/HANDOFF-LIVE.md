@@ -4,7 +4,7 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
-## Lisuna's hair length, and what it is cut for, 25 Dec: BUILT, reviewed and mended 26 Dec
+## Lisuna's hair length, and what it is cut for, 25 Dec: BUILT, NOT ON MAIN YET. Three pictures still fail (`docs/HANDOFF-UNFINISHED.md`, piece 1)
 
 - Jessie, 25 Dec: Lisuna "typically will only cut her hair when someone's dies or goes missing"; "If you dont cut it it's a sign of disrespect, many will cut their hair or keep it long for lost pale family"; somebody asks her "and
   depending on whether you say yes or no, will change what happens"; "The short hair on the other characters shows how much they've lost." **The rules, what is offered when, and what must never be hinted at:** `docs/HAIR-AND-LOSS.md`.
