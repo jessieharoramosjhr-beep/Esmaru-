@@ -3,7 +3,7 @@
 Jessie, 26 Dec: "Wrap up and push to side branch with instructions for another agent to take over". This is that page. The page of 25 December follows below it and still holds for Oswin, the fold, Lina and the creator.
 
 - **Branch:** `claude/quirky-shannon-679xsr`. **`main` is at `f9081ef`** (Mateo's own sleeve in first person). Nothing on this page is on `main`.
-- **Nothing is running.** Every maker was stopped at 15:50, and the last test ended at about 17:15. No new feature was begun after that.
+- **Nothing is running.** Every maker was stopped at 15:50, and the last test ended at 17:01 UTC. No new feature was begun after that.
 - **Never merge this branch into `main` as it is.** It holds six unfinished pieces, Oswin's leftovers and the `handoff/` folders. Ship one piece at a time (see "How to ship a piece").
 - Jessie plays the live game from `main`, on a phone. Their standing go-ahead: "Continue, push each one to main when it's done". Finished means built, tested on the virtual controller, and its pictures looked at.
 
