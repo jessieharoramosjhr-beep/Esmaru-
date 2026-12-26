@@ -5,6 +5,8 @@ Every maker returns a closed shape (or an open strip) as a dict: X points (stand
 import numpy as np
 from scipy.spatial import ConvexHull, cKDTree
 import cut, body as BD
+
+FAR_ONES = [3, 4, 5, 6, 18, 19, 20, 21, 26, 27, 8, 10, 30, 31]      # arms and shins: nothing at the waist goes with them
 from body import IDLE, S as step
 
 unit = lambda a: a / np.linalg.norm(a, axis=-1, keepdims=True).clip(1e-12)
@@ -30,7 +32,7 @@ def shape(X, T, U, W, mat, part, thick=0., wear=.5, sway=0., far=None, air=.95, 
     """points -> what pack.py takes: normals, tangents along the picture, lists for near and far. rel(u, v) = height in metres, dark(u, v) = shade 0..1 at a place of the shape's
     own flat picture (U, metres): then it gets room of its own in the relief picture"""
     X, T, U = np.asarray(X, float), np.asarray(T, int), np.asarray(U, float); N = cut.normals(X, T); e1, e2, a, b = X[T[:, 1]] - X[T[:, 0]], X[T[:, 2]] - X[T[:, 0]], U[T[:, 1]] - U[T[:, 0]], U[T[:, 2]] - U[T[:, 0]]; det = cut.cr2(a, b); det = np.where(abs(det) < 1e-12, 1e-12, det); tu, tv = (e1 * b[:, 1:] - e2 * a[:, 1:]) / det[:, None], (e2 * a[:, :1] - e1 * b[:, :1]) / det[:, None]; t = np.zeros_like(X); h = np.zeros(len(X)); [np.add.at(t, T[:, j], unit(tu)) for j in range(3)]; t -= N * (t * N).sum(1, keepdims=True)
-    t = np.where(np.linalg.norm(t, axis=1, keepdims=True) < 1e-6, np.cross(N, [.3, .8, .5]), t); t = unit(t); [np.add.at(h, T[:, j], (np.cross(N[T[:, j]], t[T[:, j]]) * tv).sum(1)) for j in range(3)]; n = len(X); W = np.broadcast_to(W, (n, 26)); full = lambda v: np.broadcast_to(np.asarray(v, float), (n,)).copy()
+    t = np.where(np.linalg.norm(t, axis=1, keepdims=True) < 1e-6, np.cross(N, [.3, .8, .5]), t); t = unit(t); [np.add.at(h, T[:, j], (np.cross(N[T[:, j]], t[T[:, j]]) * tv).sum(1)) for j in range(3)]; n = len(X); W = np.broadcast_to(W, (n, BD.NJ)); full = lambda v: np.broadcast_to(np.asarray(v, float), (n,)).copy()
     return dict(X=X, N=N, T=t, hand=np.where(h < 0, -1., 1.), U=U, W=np.array(W), sway=full(sway), air=full(air), mat=np.full(n, mat), part=np.full(n, part), wear=full(wear), I0=T, I1=T if far is None else np.asarray(far, int), **({} if rel is None else {'charts': [(np.arange(n), T, rel, dark)]}))
 
 
@@ -72,7 +74,7 @@ def belt(st, B, z, X, W, mats, parts, y, cloth, part, width=3.2, thick=2.4, tilt
     q = np.c_[np.sin(f) * R, np.cos(f) * R]; h = ConvexHull(q); hv = q[h.vertices]; an = np.arctan2(hv[:, 0], hv[:, 1]); o = np.argsort(an); an, hv = an[o], hv[o]; a3, h3 = np.r_[an - 2 * np.pi, an, an + 2 * np.pi], np.concatenate([hv] * 3); ff = np.linspace(-np.pi, np.pi, 1441); line = np.stack([np.interp(ff, a3, h3[:, i]) for i in (0, 1)], 1); hull = np.interp(np.angle(np.exp(1j * f)), ff, np.linalg.norm(line, axis=1)); r = .72 * hull + .28 * np.maximum(R, hull - .012) + gap * .01      # taut, but leather gives a little into the hollows
     C = c + dirs * r[:, None]; C[:, 1] += tilt * dirs[:, 2] * .15; tan = unit(np.roll(C, -1, 0) - np.roll(C, 1, 0)); up = np.array([0, 1., 0]); nn = unit(np.cross(up, tan)); nn = np.where(((nn * dirs).sum(1) < 0)[:, None], -nn, nn); sd = unit(np.cross(tan, nn)); sd = np.where((sd[:, 1] < 0)[:, None], -sd, sd)
     # it goes with what lies under it
-    j = cKDTree(P[np.unique(A)]).query(C, k=12)[1]; Wc = Ws[np.unique(A)][j].mean(1); Wc[:, [3, 4, 5, 6, 18, 19, 20, 21, 8, 10]] = 0; Wc /= Wc.sum(1, keepdims=True); ker = np.exp(-.5 * (np.arange(-9, 10) / 4.) ** 2); ker /= ker.sum(); Wc = sum(k_ * np.roll(Wc, i, 0) for i, k_ in zip(range(-9, 10), ker))
+    j = cKDTree(P[np.unique(A)]).query(C, k=12)[1]; Wc = Ws[np.unique(A)][j].mean(1); Wc[:, FAR_ONES] = 0; Wc /= Wc.sum(1, keepdims=True); ker = np.exp(-.5 * (np.arange(-9, 10) / 4.) ** 2); ker /= ker.sum(); Wc = sum(k_ * np.roll(Wc, i, 0) for i, k_ in zip(range(-9, 10), ker))
     cl = np.r_[np.arange(k), 0]; x, t, u, at = strip(C[cl], nn[cl], sd[cl], width * .01, thick * 1e-3); mt, pt = s.mat(cloth), s.part(part); wm = width * .01; per = np.linalg.norm(np.diff(C[cl], axis=0), axis=1).sum(); worn = lambda a, b: .0004 * np.sin(a * 210 + 5 * np.sin(b * 160)) * np.exp(-((np.minimum(a, per - a)) / .05) ** 2)       # leather creases beside the buckle
     line = lambda a, b: -.0005 * np.exp(-((np.minimum(b, wm + 2 * thick * 1e-3 - b) - thick * 1e-3 - .004) / .0007) ** 2) + worn(a, b); out = [shape(x, t, u, Wc[cl][at], mt, pt, wear=.55, rel=line)]
     if tail:                                                                             # the long end: over the belt beside the buckle, down behind it and hanging
@@ -83,6 +85,36 @@ def belt(st, B, z, X, W, mats, parts, y, cloth, part, width=3.2, thick=2.4, tilt
         tj, wj, _ = cut.nearest(pts, P, A, .1); Wt = np.einsum('ij,ijk->ik', wj, Ws[A[tj]]); f1 = step(0, .5, e)[:, None]; Wt = Wc[i0] * (1 - f1) + Wt * f1; out.append(shape(x, t, u * [1, width * .019] + [.3, 0], Wt[at], mt, pt, wear=.6, sway=(e * .55)[at]))
     if metal is not None:
         bw, bh = width * .0125, width * .0136; i = 0; F = frame(nn[i], sd[i]); an = np.linspace(0, 2 * np.pi, 21); sq = lambda c_: np.sign(c_) * np.abs(c_) ** .55; loop = np.stack([sq(np.cos(an)) * bw * .5, sq(np.sin(an)) * bh * .5, np.full(21, thick * 1.25e-3)], 1) @ F + C[i]; x, t, u = tube(loop, .0019, 6); out.append(shape(x, t, u, Wc[i], s.mat(metal), pt, wear=.6)); pin = np.stack([np.linspace(-bw * .5, bw * .52, 5), np.zeros(5), np.array([.8, 1.5, 1.7, 1.7, 1.4]) * thick * 1e-3], 1) @ F + C[i]; x, t, u = tube(pin, .0013, 5); out.append(shape(x, t, u, Wc[i], s.mat(metal), pt, wear=.5))
+    return join(*out)
+
+
+def drawcord(st, B, z, X, W, mats, parts, y, cloth, part, thick=6.4, tilt=0., layers=None, ends=((-13., 8.5), (14., 9.5)), knot=1.25, k=6, turns=.0125, sink=.35):
+    """a laid cord drawn tight round the waist at height y (cm) and tied in front: the ring lies in the gathers it makes, a small flat knot, and two ends that hang down on the cloth, each
+    with a knot of its own against fraying. ends: (degrees from the middle where it hangs, + his left; length in cm); thick in mm; turns: metres of cord to one turn of its strands"""
+    s = Scene(st, B, z, X, W, mats, parts); n = 96; f = np.linspace(0, 2 * np.pi, n, endpoint=False); M = B.mats(IDLE)[11]; c = M[:, :3] @ np.array([0, y * .01, 0]) + M[:, 3]; zc = s.P[(abs(s.P[:, 1] - c[1]) < .01) & B.torso][:, 2]; c[2] = (zc.max() + zc.min()) / 2; dirs = np.stack([np.sin(f), np.zeros(n), np.cos(f)], 1); r0 = thick * .5e-3; T = z['T']; reg = z['region'][T[:, 0]]; T = T[(reg == 0) | (reg >= 3)]
+    if layers is not None: T = T[np.isin(z['layer'][T[:, 0]], layers)]
+    P = np.concatenate([X, s.P]); A = np.concatenate([T, B.T[B.torso[B.T].all(1)] + len(X)]); Ws = np.concatenate([W, B.w]); R = []
+    for h in np.linspace(-.6, .6, 5) * r0: o = c + np.array([0, h, 0]) + dirs * .45; o[:, 1] += tilt * dirs[:, 2] * .15; t, w, d = cut.rays(o, -dirs, P, A, .45); R.append(np.where(t >= 0, .45 - d, 0))
+    R = np.max(R, 0); ker = np.exp(-.5 * (np.arange(-6, 7) / 2.4) ** 2); ker /= ker.sum(); mean = sum(a * np.roll(R, i) for i, a in zip(range(-6, 7), ker)); r = np.maximum(mean, R - .0012) + r0 * (1 - sink); r = sum(a * np.roll(r, i) for i, a in zip((-1, 0, 1), (.25, .5, .25)))      # it lies in the gathers, over the highest of them it bites in
+    C = c + dirs * r[:, None]; C[:, 1] += tilt * dirs[:, 2] * .15; j = cKDTree(P[np.unique(A)]).query(C, k=5)[1]; Wc = Ws[np.unique(A)][j].mean(1); Wc[:, FAR_ONES] = 0; Wc /= Wc.sum(1, keepdims=True); Wc = sum(a * np.roll(Wc, i, 0) for i, a in zip((-2, -1, 0, 1, 2), (.1, .25, .3, .25, .1)))
+    mt, pt = s.mat(cloth), s.part(part); laid = lambda a, b: .00042 * (np.abs(np.sin(np.pi * (a / turns + b * 3 / (2 * np.pi * r0)))) ** .55 - .62) * (r0 / .0032)                      # three strands laid round each other
+    dark = lambda a, b: .45 * np.exp(-(np.sin(np.pi * (a / turns + b * 3 / (2 * np.pi * r0))) / .22) ** 2); cl = np.r_[np.arange(n), 0]
+    def coarse(n_, a=3):                                                 # the same cord for the far picture: every third ring, half the sides
+        i = np.r_[np.arange(0, n_ - 1, a), n_ - 1]; T_ = []; [T_.extend(((p * (k + 1) + j, p * (k + 1) + j + 2, q * (k + 1) + j), (p * (k + 1) + j + 2, q * (k + 1) + j + 2, q * (k + 1) + j))) for p, q in zip(i[:-1], i[1:]) for j in range(0, k, 2)]; return np.array(T_)
+    def rope(C_, r_, Wr, U0, wear=.5, sway=0.):
+        x, t, u = tube(C_, r_, k, U0); return shape(x, t, u, np.repeat(Wr, k + 1, 0), mt, pt, wear=wear, sway=np.repeat(sway, k + 1) if np.ndim(sway) else sway, far=coarse(len(C_)), rel=laid, dark=dark)
+    x, t, u = tube(np.concatenate([C[-1:], C[cl], C[1:2]]), r0, k); x, u = x[k + 1:-(k + 1)], u[k + 1:-(k + 1)]; t = t[(t < len(x)).all(1)]; x[-(k + 1):] = x[:k + 1]; out = [shape(x, t, u, np.repeat(Wc[cl], k + 1, 0), mt, pt, wear=.55, far=coarse(n + 1, 4), rel=laid, dark=dark)]
+    # the knot: the cord goes once round itself, flat on the belly
+    p0, nn = C[0], unit(np.array([C[0][0] - c[0], 0, C[0][2] - c[2]])); up = np.array([0, 1., 0]); sd = np.cross(up, nn); e = np.linspace(0, 1, 19) * 2 * np.pi; g = knot * thick * 1e-3
+    K = p0 + nn * (r0 * .9 + .0006 + (.55 * r0) * np.cos(2 * e))[:, None] + sd * (g * .62 * np.sin(e))[:, None] + up * (g * .66 * np.cos(e) - .001)[:, None]; out.append(rope(K, r0 * .92, np.repeat(Wc[:1], 19, 0), 2.))
+    K = p0 + nn * (r0 * 1.2 + .5 * r0 * np.sin(np.linspace(0, np.pi, 8)))[:, None] + sd * (np.linspace(-.8, .8, 8) * g * .55)[:, None] + up * (np.linspace(.5, -.55, 8) * g * .8)[:, None]; out.append(rope(K, r0 * .9, np.repeat(Wc[:1], 8, 0), 2.4))
+    for i, (at, long) in enumerate(ends):                                                # the ends: out of the knot, then straight down where the cloth lets them
+        m = 14; e = np.linspace(0, 1, m); L = long * .01; a = np.radians(at); side = np.sign(at); off = np.sin(a) * L; q = p0 + nn * r0 + sd * (side * g * .35 + off * (1 - (1 - np.minimum(e * 1.9, 1)) ** 2) + .003 * side * np.sin(e * 5.2 + i))[:, None] + up * (-g * .3 - e * L)[:, None]
+        for _ in range(40):
+            o = q + nn * .10; t_, w_, d_ = cut.rays(o, np.repeat(-nn[None], m, 0), P, A, .2); face = np.where(t_ >= 0, .10 - d_, -.05); want = np.maximum(face + r0 * 1.02, -.02); want = np.convolve(np.pad(want, 2, 'edge'), [.1, .2, .4, .2, .1], 'valid'); q = q + nn * (np.maximum(want, face + r0 * .8) * (e > .06))[:, None] * .6 + 0
+            if np.abs(want[e > .06]).max() < 4e-4: break
+        tj, wj, _ = cut.nearest(q, P, A, .1); Wt = np.einsum('ij,ijk->ik', wj, Ws[A[tj]]); f1 = step(0, .5, e)[:, None]; Wt = Wc[0] * (1 - f1) + Wt * f1; Wt[:, FAR_ONES] = 0; Wt /= Wt.sum(1, keepdims=True); out.append(rope(q, r0 * (.94 - .1 * e), Wt, 3. + i, wear=.6, sway=e ** 1.3 * .6))
+        kn = q[-3] + (q[-1] - q[-3]) * np.linspace(-.2, .7, 6)[:, None]; out.append(rope(kn, r0 * (.7 + .85 * np.sin(np.linspace(.25, np.pi - .25, 6))), np.repeat(Wt[-1:], 6, 0), 5. + i, wear=.8, sway=.58)); tip = q[-1] + (q[-1] - q[-2]) / max(np.linalg.norm(q[-1] - q[-2]), 1e-6) * np.linspace(0, .013, 4)[:, None]; out.append(rope(tip, r0 * np.linspace(.6, .95, 4), np.repeat(Wt[-1:], 4, 0), 6. + i, wear=1., sway=.62))
     return join(*out)
 
 
@@ -112,7 +144,7 @@ def _lift(s, G_, k, n, out):
 
 def _belt_spot(s, y, angle, out=0.):
     """a place on the outermost cloth at height y (cm), `angle` degrees from the front towards the wearer's left"""
-    a = np.radians(angle); M = s.B.mats(IDLE)[11]; c = M[:, :3] @ np.array([0, y * .01, 0]) + M[:, 3]; d = np.array([np.sin(a), 0, np.cos(a)]); zc = s.P[(abs(s.P[:, 1] - c[1]) < .01) & s.B.torso][:, 2]; c[2] = (zc.max() + zc.min()) / 2; reg = s.z['region'][s.z['T'][:, 0]]; k = s.z['T'][(reg == 0) | (reg >= 3)]; n0 = len(s.X); P = np.concatenate([s.X, s.P]); A = np.concatenate([k, s.B.T[s.B.torso[s.B.T].all(1)] + n0]); W = np.concatenate([s.W, s.B.w]); t, w, l = cut.rays((c + d * .5)[None], -d[None], P, A, .5); q = A[t[0]]; W = w[0] @ W[q]; W = W.copy(); W[[3, 4, 5, 6, 18, 19, 20, 21, 8, 10]] = 0; return c + d * (.5 - l[0] + out), d, W / W.sum()
+    a = np.radians(angle); M = s.B.mats(IDLE)[11]; c = M[:, :3] @ np.array([0, y * .01, 0]) + M[:, 3]; d = np.array([np.sin(a), 0, np.cos(a)]); zc = s.P[(abs(s.P[:, 1] - c[1]) < .01) & s.B.torso][:, 2]; c[2] = (zc.max() + zc.min()) / 2; reg = s.z['region'][s.z['T'][:, 0]]; k = s.z['T'][(reg == 0) | (reg >= 3)]; n0 = len(s.X); P = np.concatenate([s.X, s.P]); A = np.concatenate([k, s.B.T[s.B.torso[s.B.T].all(1)] + n0]); W = np.concatenate([s.W, s.B.w]); t, w, l = cut.rays((c + d * .5)[None], -d[None], P, A, .5); q = A[t[0]]; W = w[0] @ W[q]; W = W.copy(); W[FAR_ONES] = 0; return c + d * (.5 - l[0] + out), d, W / W.sum()
 
 
 def _down(s, y, angle, p, long):
@@ -177,7 +209,7 @@ def boot(st, B, z, X, W, mats, parts, side, cloth, part, top=22., sole=None, eas
         f_ = G_.reshape(-1, 3); t, w, l = cut.nearest(f_, P, T, .05); m_ = unit(np.einsum('ij,ijk->ik', w, B.n[T[t]])); G_ = (f_ + m_ * np.where(t >= 0, np.maximum(q - l, 0), 0)[:, None]).reshape(G_.shape)
     M = len(G_); ring = np.concatenate([G_, G_[:, :1]], 1).reshape(-1, 3); gx = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.concatenate([G_, G_[:, :1]], 1), axis=1), axis=2).mean(0))]; gy = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G_, axis=0), axis=2).mean(1))]; U = np.stack([np.tile(gx, M), np.repeat(gy, n + 1)], 1); i, j = np.meshgrid(np.arange(M - 1), np.arange(n), indexing='ij'); q = (i * (n + 1) + j).ravel(); r = q + n + 1; T1 = np.concatenate([np.stack([q, q + 1, r], 1), np.stack([q + 1, r + 1, r], 1)]); nn = np.cross(ring[T1[:, 1]] - ring[T1[:, 0]], ring[T1[:, 2]] - ring[T1[:, 0]]); mid_ = np.repeat(np.concatenate([G_.mean(1)]), n + 1, 0)
     if ((ring[T1].mean(1) - mid_[T1[:, 0]]) * nn).sum() < 0: T1 = T1[:, ::-1]
-    far = None; t, w, l = cut.nearest(ring, P, T, .2); w_ = np.einsum('ij,ijk->ik', w, B.w[T[t]]); G2 = w_.reshape(M, n + 1, 26); G2[:, :n] = np.stack([sum(np.roll(G2[:, :n], a, 1) for a in (-2, -1, 0, 1, 2)) / 5], 0)[0]; G2[:, n] = G2[:, 0]; w_ = G2.reshape(-1, 26); w_ /= w_.sum(1, keepdims=True); off = M - len(caps) - m; ya = gy[off + shaft + 3]; ytoe = gy[-1]; W2 = gx[-1]
+    far = None; t, w, l = cut.nearest(ring, P, T, .2); w_ = np.einsum('ij,ijk->ik', w, B.w[T[t]]); G2 = w_.reshape(M, n + 1, BD.NJ); G2[:, :n] = np.stack([sum(np.roll(G2[:, :n], a, 1) for a in (-2, -1, 0, 1, 2)) / 5], 0)[0]; G2[:, n] = G2[:, 0]; w_ = G2.reshape(-1, BD.NJ); w_ /= w_.sum(1, keepdims=True); off = M - len(caps) - m; ya = gy[off + shaft + 3]; ytoe = gy[-1]; W2 = gx[-1]
     def rel(a, b):
         front = np.cos(a / W2 * 2 * np.pi); h = .0011 * np.sin((b - ya) * 540 + 1.6 * np.sin(a * 60)) * np.exp(-((b - ya) / .030) ** 2) * np.clip(front, 0, 1) ** .8 + .0006 * np.sin((b - ya) * 330 + 2.2 * np.sin(a * 40 + 1)) * np.exp(-((b - ya) / .055) ** 2)      # creases where the ankle bends
         br = gy[off + shaft + 9 + 4]; h += .0008 * np.sin((b - br) * 700 + 2 * np.sin(a * 55)) * np.exp(-((b - br) / .016) ** 2) * np.clip(front, 0, 1)                  # and behind the toes
@@ -190,9 +222,9 @@ def boot(st, B, z, X, W, mats, parts, side, cloth, part, top=22., sole=None, eas
     if tie is not None:
         y_ = (tie_at or an[1] * 100 + 5.5) * .01; i = off + int(np.argmin(np.abs(C[:shaft, 1] - y_))); c = C[i - off]; r = R[i - off] + .0022
         for q, (dy, tl) in enumerate(((.0, .12), (-.007, -.10))):
-            u = np.linspace(0, 2 * np.pi, 33); rr = np.interp(u, np.r_[th, 2 * np.pi], np.r_[r, r[0]]) + .0008 * q; L = c + np.stack([np.sin(u) * rr, dy + tl * np.cos(u) * rr, np.cos(u) * rr], 1); x, t, uv = tube(L, .0019, 5); wl = np.broadcast_to(w_[i * (n + 1)], (len(x), 26)); out.append(shape(B.put(IDLE, x, wl), t, uv, wl, s.mat(tie), pt, wear=.6))
+            u = np.linspace(0, 2 * np.pi, 33); rr = np.interp(u, np.r_[th, 2 * np.pi], np.r_[r, r[0]]) + .0008 * q; L = c + np.stack([np.sin(u) * rr, dy + tl * np.cos(u) * rr, np.cos(u) * rr], 1); x, t, uv = tube(L, .0019, 5); wl = np.broadcast_to(w_[i * (n + 1)], (len(x), BD.NJ)); out.append(shape(B.put(IDLE, x, wl), t, uv, wl, s.mat(tie), pt, wear=.6))
         a = np.radians(28 * sg); k0 = c + np.array([np.sin(a), 0, np.cos(a)]) * (np.interp(a % (2 * np.pi), np.r_[th, 2 * np.pi], np.r_[r, r[0]]) + .002) + [0, -.003, 0]; o_ = np.array([np.sin(a), 0, np.cos(a)]); sd = np.array([np.cos(a), 0, -np.sin(a)]); up = np.array([0, 1., 0]); wl = w_[i * (n + 1)]; L = bow(k0, sd, up, o_, .024, .035, .0017)
-        for x, t, uv, e in L: out.append(shape(B.put(IDLE, x, np.broadcast_to(wl, (len(x), 26))), t, uv, wl, s.mat(tie), pt, wear=.6, sway=e * .5))
+        for x, t, uv, e in L: out.append(shape(B.put(IDLE, x, np.broadcast_to(wl, (len(x), BD.NJ))), t, uv, wl, s.mat(tie), pt, wear=.6, sway=0.))      # it stays with the shoe: anything that hangs free is taken to hang from the hips, and was pulled away towards them as soon as he bent a leg
     return join(*out)
 
 
@@ -241,7 +273,7 @@ def cap(st, B, z, X, W, mats, parts, cloth, part, front=5.2, slope=.31, brim=3.7
     for _ in range(3): C_[1:-1] += .5 * (.5 * (C_[:-2] + C_[2:]) - C_[1:-1])                     # no hard line where the crown turns in
     G_[13:] = C_; tip = G_[-1].mean(0) - [0, .0005, 0]; G_ = np.concatenate([G_, np.repeat(tip[None, None], n, 1)]); M = len(G_); f_ = G_[13:].reshape(-1, 3); t, w, l = cut.nearest(f_, P, T, .08); m_ = unit(np.einsum('ij,ijk->ik', w, B.n[T[t]])); G_[13:] = (f_ + m_ * np.where(t >= 0, np.maximum(room * .01 * .8 - l, 0), 0)[:, None]).reshape(-1, n, 3)          # nowhere into the hair
     ring = np.concatenate([G_, G_[:, :1]], 1).reshape(-1, 3); gx = np.linspace(0, 2 * np.pi * rb.mean(), n + 1); gy = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G_, axis=0), axis=2).mean(1))]; U = np.stack([np.tile(gx, M), np.repeat(gy, n + 1)], 1); i, j = np.meshgrid(np.arange(M - 1), np.arange(n), indexing='ij'); q = (i * (n + 1) + j).ravel(); r = q + n + 1; T1 = np.concatenate([np.stack([q, q + 1, r], 1), np.stack([q + 1, r + 1, r], 1)])
-    nn = np.cross(ring[T1[:, 1]] - ring[T1[:, 0]], ring[T1[:, 2]] - ring[T1[:, 0]]); T1 = T1[:, ::-1] if ((ring[T1].mean(1) - [0, top - .05, zc]) * nn)[len(T1) // 4:].sum() < 0 else T1; wl = np.zeros((len(ring), 26)); wl[:, 2] = 1; lip = gy[2]; e = U[:, 1] - lip
+    nn = np.cross(ring[T1[:, 1]] - ring[T1[:, 0]], ring[T1[:, 2]] - ring[T1[:, 0]]); T1 = T1[:, ::-1] if ((ring[T1].mean(1) - [0, top - .05, zc]) * nn)[len(T1) // 4:].sum() < 0 else T1; wl = np.zeros((len(ring), BD.NJ)); wl[:, 2] = 1; lip = gy[2]; e = U[:, 1] - lip
     rel = lambda a, v: .00045 * np.sin(a * 190 + 2.1 * np.sin(v * 70)) * np.sin(v * 160 + 1.7 * np.sin(a * 60)) + .00025 * np.exp(-((v - lip - .006) / .0020) ** 2) * (.6 + .4 * np.sin(a * 420)) - .0011 * np.exp(-((v - gy[12]) / .004) ** 2); dark = lambda a, v: 1 - .34 * np.exp(-((v - lip - .003) / .010) ** 2) * (.75 + .25 * np.sin(a * 31 + 1)) - .45 * np.exp(-((v - gy[12]) / .006) ** 2) - .10 * (.5 + .5 * np.sin(a * 23 + v * 40))
     # where the hair is cut off, a centimetre inside the edge, as the hair's shader asks for it: y > a + b z + c x round the middle of the head, in the game's axes (055zzz6za, uHatP)
     st.hat = [round(float(q), 4) for q in (eye + front * .01 - slope * (zf - B.O[2][2]) + .010 - B.O[2][1] - .098, -slope, tilt * np.sign(flop[0]))]
@@ -274,7 +306,7 @@ def bonnet(st, B, z, X, W, mats, parts, cloth, part, front=4.2, slope=.42, band=
     for _ in range(1): C_[1:-1] += .45 * (.5 * (C_[:-2] + C_[2:]) - C_[1:-1]); C_ += .25 * (.5 * (np.roll(C_, 1, 1) + np.roll(C_, -1, 1)) - C_)
     G_[8:] = C_; tip = G_[-1].mean(0) - [0, .0006, 0]; G_ = np.concatenate([G_, np.repeat(tip[None, None], n, 1)]); M = len(G_); f_ = G_[7:].reshape(-1, 3); t, w, l = cut.nearest(f_, P, T, .08); m_ = unit(np.einsum('ij,ijk->ik', w, B.n[T[t]])); G_[7:] = (f_ + m_ * np.where(t >= 0, np.maximum(room * .009 - l, 0), 0)[:, None]).reshape(-1, n, 3)          # nowhere into the hair
     ring = np.concatenate([G_, G_[:, :1]], 1).reshape(-1, 3); gx = np.linspace(0, 2 * np.pi * rb.mean() * 1.2, n + 1); gy = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G_, axis=0), axis=2).mean(1))]; U = np.stack([np.tile(gx, M), np.repeat(gy, n + 1)], 1); i, j = np.meshgrid(np.arange(M - 1), np.arange(n), indexing='ij'); q = (i * (n + 1) + j).ravel(); r = q + n + 1; T1 = np.concatenate([np.stack([q, q + 1, r], 1), np.stack([q + 1, r + 1, r], 1)])
-    nn = np.cross(ring[T1[:, 1]] - ring[T1[:, 0]], ring[T1[:, 2]] - ring[T1[:, 0]]); T1 = T1[:, ::-1] if nn[ring[T1].mean(1)[:, 1] > top].sum(0)[1] < 0 else T1; wl = np.zeros((len(ring), 26)); wl[:, 2] = 1; e, seam, brim = gy[2], gy[6], gy[12]; flipped = (T1[0] != [0, 1, n + 1]).any()
+    nn = np.cross(ring[T1[:, 1]] - ring[T1[:, 0]], ring[T1[:, 2]] - ring[T1[:, 0]]); T1 = T1[:, ::-1] if nn[ring[T1].mean(1)[:, 1] > top].sum(0)[1] < 0 else T1; wl = np.zeros((len(ring), BD.NJ)); wl[:, 2] = 1; e, seam, brim = gy[2], gy[6], gy[12]; flipped = (T1[0] != [0, 1, n + 1]).any()
     k = np.array([0, 2, 5, 6, 8, 10, 12, 13, 15, 17, 19, 21, M - 1]); q = np.concatenate([np.stack([k[:-1] * (n + 1) + c, k[:-1] * (n + 1) + c + 2, k[1:] * (n + 1) + c, k[1:] * (n + 1) + c + 2], 1) for c in range(0, n, 2)]); far = np.concatenate([q[:, [0, 1, 2]], q[:, [1, 3, 2]]]); far = far[:, ::-1] if flipped else far          # from afar every second point does
     rel = lambda a, v: .00040 * np.sin(a * 190 + 2.1 * np.sin(v * 70)) * np.sin(v * 160 + 1.7 * np.sin(a * 60)) + .00025 * np.exp(-((v - e - .006) / .0020) ** 2) * (.6 + .4 * np.sin(a * 420)) - .0012 * np.exp(-((v - seam) / .0035) ** 2); dark = lambda a, v: 1 - .30 * np.exp(-((v - e - .003) / .010) ** 2) * (.75 + .25 * np.sin(a * 31 + 1)) - .50 * np.exp(-((v - seam) / .009) ** 2) - .10 * (.5 + .5 * np.sin(a * 23 + v * 40))
     st.hat = [round(float(q), 4) for q in (eye + front * .01 - slope * (zf - B.O[2][2]) + .010 - B.O[2][1] - .098, -slope, tilt * np.sign(to[0]))]      # where the hair is cut off: see cap()

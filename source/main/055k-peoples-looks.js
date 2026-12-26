@@ -43,6 +43,7 @@ const LOOKS1125 = {
     face: { noseW: -.06, noseLen: .04 }, body: {} },
   /* the Keilan: Amazigh North African roots, more than a thousand years alone on a sunny island, sun-darkened by outdoor life */
   keilan: { name: 'Keilan', skin: [[.58, .415, .29], [.30, .185, .118]], under: 1, fair: { skin: [.60, .435, .31], hair: [[1, 60], [2, 40]], eye: [[1, 45], [5, 25], [0, 22], [2, 8]], p: .1 }, /* fair here is a lighter brown, brown hair, hazel or amber eyes */
+    styles: [['long', 45], ['braid', 30], ['pony', 25]], /* nobody of theirs has short hair for no reason: it is cut for the dead and the missing (docs/HAIR-AND-LOSS.md, 055zzz7f) */
     hair: [[0, 52], [1, 44], [2, 4]], eye: [[0, 56], [6, 24], [1, 14], [5, 4], [2, 2]], fr: .04,
     face: { noseLen: .04, cheek: .06, jaw: .06, browThick: .04 }, body: { fit: .08, shoulders: .05 } },
   canarian: { alias: 'keilan' },
@@ -104,7 +105,7 @@ const LOOKS1125 = {
       d.skinRGB = c.map(v => +v.toFixed(3)); d.skin = ramp(c); }
     d.hair = Object.assign({}, d.hair || {});
     if (G.hair && ![9, 10, 11].includes(d.hair.col)) d.hair.col = pickW(fair ? G.fair.hair : G.hair, r('hc')); /* grey, white and dyed hair given on purpose stay; age greys hair by itself */
-    if (G.styles && (!d.hair.style || HAIRS.includes(d.hair.style))) d.hair.style = pickW(G.styles, r('hs'));
+    if (G.styles && !kin && (!d.hair.style || HAIRS.includes(d.hair.style))) d.hair.style = pickW(G.styles, r('hs'));
     if (G.curly && r('cu') < G.curly && HAIRS.includes(d.hair.style) && !['bald', 'tonsure'].includes(d.hair.style)) d.hair.style = 'curly';
     if (G.eye) { d.eye = pickW(fair ? G.fair.eye : G.eye, r('ey')); d.eye2 = -1; }
     if (G.fr != null) d.freckles = r('fr') < G.fr ? +(.3 + r('fa') * .5).toFixed(2) : 0;

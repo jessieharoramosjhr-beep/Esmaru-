@@ -12,7 +12,7 @@
 const OWNSLEEVE16 = (() => {
   const api = { enabled: true, err: null, draws: 0, last: null, back: .010, dorsal: -1 };   /* back: metres the cuff sits up from where the pattern has it, so a bent wrist does not cut it. dorsal: the back of a hanging hand looks to -z, where he looks */
   const plan = { set: null, slug: null, off: 0 }, OWN = { at: .166, e: null, p: null }, B = new Float32Array(26 * 16), F = new Float64Array(9), U = new Float64Array(9), RF = new Float64Array(9), V = [0, 0, 0], T = [0, 0, 0], NONE = {};
-  const FP = { uid: 0 }, opt = { wet: 0, dirt: 0, blood: 0, eyes16: true, armsOnly: true, legsOnly: false, off: 0, feet: 0, dist: 0, t: 0, dn: FP, opts: null, sweat: undefined }, cuffs = new WeakMap(), ARM = [[3, 4, 18, 19], [5, 6, 20, 21]];
+  const FP = { uid: 0 }, opt = { wet: 0, dirt: 0, blood: 0, eyes16: true, armsOnly: true, side: 0, legsOnly: false, off: 0, feet: 0, dist: 0, t: 0, dn: FP, opts: null, sweat: undefined }, cuffs = new WeakMap(), ARM = [[3, 4, 18, 19], [5, 6, 20, 21]];
   const fail = x => { api.err = String(x && x.stack || x).slice(0, 400); };
   const put = (m, x, y, z, k) => { const l = Math.hypot(x, y, z) || 1; m[k] = x / l; m[k + 1] = y / l; m[k + 2] = z / l; };
   /* a frame from the way up the arm (to the elbow) and the back of the hand: columns side, up, back */
@@ -57,7 +57,8 @@ const OWNSLEEVE16 = (() => {
       const yw = P.yaw || 0, c = Math.cos(yw), n = Math.sin(yw); U[0] = c; U[1] = 0; U[2] = -n; U[3] = 0; U[4] = 1; U[5] = 0; U[6] = n; U[7] = 0; U[8] = c;
       for (let j = 0; j < 26; j++) { if (j === A[0] || j === A[1] || j === A[2] || j === A[3]) continue; if (other.indexOf(j) >= 0) { B.fill(0, j * 16, j * 16 + 16); continue; } const dx = O[j * 3] - O[sh], dy = O[j * 3 + 1] - O[sh + 1], dz = O[j * 3 + 2] - O[sh + 2]; bone(j, U, s, px + at(U, dx, dy, dz, 0) * s, py + dy * s, pz + at(U, dx, dy, dz, 2) * s); }
       const bath = RIVER_BATH.state(), w = MATEO16.water ? MATEO16.water.wet : 0; opt.dirt = Math.min(1, .06 + (+law.dirt || 0) / 100 * .95); opt.blood = Math.min(1, (+P.blood107 || 0) / 70); opt.wet = Math.max(w, bath && bath.wetAt != null ? cl01(1 - (now71() - bath.wetAt) / 1.5) : 0);
-      opt.off = plan.off; opt.feet = P.y; opt.t = performance.now() / 1000; HU.bones = B; if (WEAR16.draw(OWN.e, OWN.p, NONE, opt)) { api.draws++; api.last = OWN.e.key; }
+      opt.off = plan.off; opt.feet = P.y; opt.t = performance.now() / 1000; opt.side = right ? 2 : 1;   /* only this one is drawn: a point of the folded one that hangs on the chest as well stood halfway between here and nowhere, and pulled a long splinter of cloth across the view */
+      HU.bones = B; if (WEAR16.draw(OWN.e, OWN.p, NONE, opt)) { api.draws++; api.last = OWN.e.key; }
     } catch (x) { fail(x); api.enabled = false; } finally { HU.bones = keep; }
   };
   const cl01 = v => v < 0 ? 0 : v > 1 ? 1 : v;

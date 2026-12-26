@@ -201,3 +201,7 @@ docs/research/CASTILIAN-FACES.md, pictures in qa/mateo).
 25 December update: What She Said. The Bible, Reference Art, Language, Gameplay and Controller and Development Notes open
 with a page on Hesa's bargain with Gil (a script, not built), why he chose her, and the two sisters changing faces
 (tools/briefs/update-2026-12-25-what-she-said.json, applied with tools/briefs/lead_page.py).
+
+26 December update: Lisuna wakes on every island. The Game Bible and the Gameplay and Controller brief open with the first night: skipping the film still leaves her awake, and Continue brings that night back (tools/briefs/update-2026-12-26-five.json). The same file also leads the Reference Art brief and the Development Notes with Gil’s skeleton. See docs/finish-five.md.
+
+26 December update: Mateo’s body. The Reference Art brief, the Gameplay and Controller brief and the Development Notes open with the bare body, the river wash, the shoulder joints, the body hair and the linen (tools/briefs/update-2026-12-26-mateo-body.json; docs/MATEO.md, docs/CLOTHING.md, pictures in qa/mateo).

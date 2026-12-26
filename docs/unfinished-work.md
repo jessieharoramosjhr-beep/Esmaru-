@@ -10,7 +10,8 @@
 
 | ID | Owner | Work branch or PR | Updated UTC | Last checkpoint and next action |
 |---|---|---|---|---|
-| 03, 07, 08, 01 | Gameplay integration | [PR 12](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/12) | 2026-12-26 19:27 | [Test log](finish-five.md) · continue remaining controller and visual checks. |
+| 03, 07 | Gameplay integration | [PR 12](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/12) | 2026-12-26 22:47 | [Test log](finish-five.md) · merged with main at `b67f0578`; 03 and 07 checked on this branch, not live on main. Next: 08 eyes and mouths, then 01. |
+| 08, 01 | Gameplay integration | [PR 12](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/12) | 2026-12-26 19:27 | [Test log](finish-five.md) · remaining after 03 and 07. |
 | 16, 23, 24, D2, D3 | Claude, Lisuna's act and burial | [gameplay/seen-not-told](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/gameplay/seen-not-told) | 2026-12-26 22:10 | The Last Line (Lisuna finds Aulinai), burying by hand and Lisuna's act without narration are merged on this branch. Beach tests pass; burial and page tests are being rerun after a container restart · next: finish `tests/bury.cjs` and `tests/acted-pages.cjs`, then main |
 
 **Take over one piece at a time.** The [character branch][cast] combines unfinished features and conflicts with newer house and closet work. Never merge it wholesale. The [movement branch][move] also predates newer models. Compare both against main, rebuild the game from source and preserve other agents’ work.
@@ -21,7 +22,7 @@
 |---|---|---|---|
 | 01 | [Lisuna’s mourning haircut][cast] §1 | Visual fixes | Show the blade and cut, light the hair menu at night and frame both heads on portrait phones. Rerun all hair-length parts after the camera edits. |
 | 02 | [Walk, run and idle][move] §§2–3 | Diagnose | Reproduce the 8 stride failures away from the boulder and 9 standing failures away from the hearth. Fix remaining motion, heel and tunic clipping. Check [PR #10](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/10). |
-| 03 | [Story starts as Mateo][move] §5 | Fix tested on branch | The first fix is live. Isolate the fallback for islands without a valid landing. Rerun `every-landing` and `story-start` including phone start, save and reload. |
+| 03 | [Story starts as Mateo][move] §5 | Tested on branch | every-landing (17, 72 s) and serial story-start passed again on `gameplay/finish-five` after the merge with main at `b67f0578`. Not live on main. |
 | 05 | [Mission camera][move] §4 | Incomplete | Trace the non-finite audio value. Fix framing on Dara and Home, film remaining walks and test steering through cuts. Compare the [earlier shots prototype][early] before combining camera work. |
 | 06 | [Character hands][cast] §4 | Failing check | After 07, fix the stray skin point tied to Diego’s missing finger. Preserve [his appearance](DIEGOS-HAND.md). Check forearm streaks and finish `own-hands` and `hands`. |
 
@@ -29,7 +30,7 @@
 
 | ID | Task and handoff | State | Next action |
 |---|---|---|---|
-| 07 | [Mateo’s body, linen and body hair][cast] §2 | Review | Review code and images independently. Check raised arms, shoulder seams, sleeve flecks, night and firelight. Run phone and dragon-tree checks. Compare with the body sheet. |
+| 07 | [Mateo’s body, linen and body hair][cast] §2 | Reviewed on branch | Body, body hair, linen, phone counts, sleeve sides, night and firelight, and dragon-tree passed on `gameplay/finish-five`. Known leftover: close-up doublet flecks under the coat sleeve and crumpled coat armholes. Not live on main. Next gameplay piece on this PR is 08. |
 | 08 | [Eyes and mouths][cast] §3 | Depends on 07 | Check Mateo’s eyes in reflection, smiling lids, mouth interiors, firelight and darkness. Run Gil’s test. |
 | 09 | [Hesa and Tavi][cast] §6 | Separate bundle | Recover `sisters.bundle` from the handoff. Coordinate with 07 on cloth shaders. Inspect hems, seated poses, hands and Mateo’s coat. Recheck both baseline test failures. See D1 for the story. |
 | 10 | [Six crew members][cast] §5 | Heads and measures built | See D4. Rebuild bodies with 07’s tools, then dress Diego, Inés, Battista, Fray Tomás, Samuel and Arkaitz. Check distant models before enabling them. |

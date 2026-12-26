@@ -22,6 +22,7 @@ HH.openDays16=(()=>{
     const pos=p.pos??={x:P.x,y:P.y,z:P.z,yaw:P.yaw};
     let prevY=true,prevPlans=true,age=0,stamp=-1,line='',goal='',lastHint='',hint='',placed=false;
     const time=()=>phaseOf(p.tod)*24;
+    const mother16=()=>{try{const m=campaignPerson70('Mira Vale');return !!m&&!m.dead&&ents.includes(m)}catch(_){return true}};
     function until(h){return (h+18-time()+24)%24}
     function ready(){if(later)return false;return hunt||until(hour)<.0001||until(hour)>22.5}
     function save(){
@@ -43,7 +44,7 @@ HH.openDays16=(()=>{
         if(late())choices.push(['Go home and sleep',()=>{
           // Her kills come back first (055zzzzn), then the night runs.
           const bed=()=>{ctx.story.wakes16='sleep';ctx.finish()};
-          if(after?.evening(back))return;   // supper first, if Tavi has something to say at it (055zzzzt)
+          if(after?.evening(back)||hair?.evening(back))return;   // supper first, if Tavi has something to say at it (055zzzzt); then whoever has a question about her hair (055zzz7f)
           if(!HH.killMemory16?.night(ctx,p,bed))bed();
         }]);
         else choices.push(['Wait until evening',()=>{wait(18.25);back()}]);
@@ -58,9 +59,10 @@ HH.openDays16=(()=>{
       goats?.menu(choices,back);
       quarry?.menu(choices,back);
       after?.menu(choices,back);
+      hair?.menu(choices,back);
       ctx.scene('A moment to myself',sleepTimeText65(time()),hunt?
         'I have walked this path a hundred times. Today I count the places a man could hide.':
-        later?(late()?'The lamps are lit. Mother will have left the door for me.':'Nobody needs me until dark. That used to be the best part of a day.'):
+        later?(late()?(mother16()?'The lamps are lit. Mother will have left the door for me.':'The lamps are lit. I left the door for myself.'):'Nobody needs me until dark. That used to be the best part of a day.'):
         night&&valley?.away()?'A lamp moves behind the potter’s door. I can hear someone outside calling for Amara.':
         night?'I can find our door in the dark. It’s the third one with a stone on the roof. Mother put it there for me.':
         kept?'Asha will come for water at dusk. I can still get there before her.':'Dara wants the lamp at the fold just before first light. I know the way in the dark.','guard',choices);
@@ -79,9 +81,12 @@ HH.openDays16=(()=>{
     const village=HH.village16?.start(ctx,p,L,id);   // who is where on her free time, the querns, Dara's post (055zzzzp)
     const after=HH.stepsAfter16?.start(ctx,p,L,id,dry,reachable);   // the days after Two Steps Out (055zzzzt)
     const closet=HH.closet16?.start(ctx,p,L,id);   // her things on their pegs in the house (055zzzzzzg)
+    const hair=HH.hairLen16?.start(ctx,p,L,id,resume,dry,reachable);   // who asks about her hair, and what comes of it (055zzz7f)
     const early='Y / E · Wait here until '+when;
+    let chose=true;   // the A that picked "Keep walking" is still down: it isn't a jump, or she hops up her own wall
     function tick(dt,leg,b,held,busy){
       if(document.hidden)return;
+      if(chose&&!b[0]){chose=false;leg.noJump=false}
       HH.autosave16?.legSave(save);   // hidden, frozen or closed: her day saves through this (055zzzze)
       const y=!!b[3]||held.has('KeyE'),plans=!!b[13]||held.has('KeyP');
       let use=y&&!prevY;const plan=plans&&!prevPlans;prevY=y;prevPlans=plans;
@@ -111,7 +116,7 @@ HH.openDays16=(()=>{
       eye?.tick(dt,leg,b,held,!!whistle?.busy());
       if(whistle?.busy())return;
       if(quarry?.tick(dt,leg,b,held,use,y,false))use=false;
-      const said=quarry?.carrying?undefined:after?.tick(dt,leg,b,held,use);
+      const said=quarry?.carrying?undefined:after?.tick(dt,leg,b,held,use)??hair?.tick(dt,leg,b,held,use);
       if(said){save();return said}
       if(said==='')use=false;
       const result=watch?.tick(dt,leg,b,held);
@@ -156,7 +161,7 @@ HH.openDays16=(()=>{
       if(plan||near&&use){save();return plan||later?'plans':open?'begin':'wait'}
       if((age+=dt)>=45)save();
     }
-    return {p,tick,menu,save,sisters,watch,village,valley,party,pool,goats,whistle,body,water,quarry,eye,after,closet,wait:()=>wait(hour),ready};
+    return {p,tick,menu,save,sisters,watch,village,valley,party,pool,goats,whistle,body,water,quarry,eye,after,closet,hair,wait:()=>wait(hour),ready};
   }
   return {start,prepare};
 })();

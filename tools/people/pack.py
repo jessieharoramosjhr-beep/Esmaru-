@@ -42,6 +42,21 @@ def shorter(fine, k):
     return out, lash
 
 
+def spread_over(P, own):
+    """a value for every point of him from one that was worked out before his body got its finer mesh: the first points are the same ones in the same order, the new ones lie between them"""
+    n = len(own); r = np.ones(len(P)); r[:n] = own[:len(P)]
+    if n < len(P): d, j = cKDTree(P[:n]).query(P[n:], k=3); w = 1 / (d + 1e-4); r[n:] = (own[j] * w).sum(1) / w.sum(1)
+    return r
+
+
+def mouth_dark(z, least=.08):
+    """how much of the light outside reaches into the mouth: all of it on the inside of the lips, hardly any at the throat. Without this the tongue, which fills an
+    open mouth from the teeth back, was as bright as a cheek from end to end: a flat pink wall with a hard edge of shadow across it (Hesa and Tavi speaking, 26 Dec)"""
+    k = np.ones(len(z['P'])); q = np.where(z['part'] == 3)[0]
+    if not len(q): return k
+    lip = z['P'][q, 2].max(); dark = lambda p, a, b: 1 - (1 - least) * smoothstep(a, b, lip - p[:, 2]); rim = z['P'][:int(z['nh'])][z['part'][:int(z['nh'])] == 0]; far = cKDTree(rim[cKDTree(z['P'][q]).query(rim)[0] < 1e-4]).query(z['P'][q])[0]; k[q] = (1 - (1 - least) * smoothstep(.003, .015, far)) ** 2; z['x_tongue_lit'] = dark(z['x_tongue_P'], .018, .050) * .8; return k
+
+
 def under_clothes(z, J, deep=.0035, most=.028):
     """skin that clothes cover is drawn in a few millimetres, and further where it would stand out through them: the game's clothes were cut to
     another body. The edge of what is covered stays where it is, so neck, wrists and shins keep their shape"""
@@ -56,8 +71,46 @@ def under_clothes(z, J, deep=.0035, most=.028):
     z['P'] = (P - N * k[:, None]).astype(z['P'].dtype); print('   under clothes', int(cov.sum()), 'points, drawn in by', (k[cov].mean() * 1000).round(1), 'mm, at most', (k.max() * 1000).round(1)); return cov
 
 
-def lighter(P, I, target, error):
-    d = tempfile.mkdtemp(); P.astype('<f4').tofile(d + '/p'); I.astype('<u4').tofile(d + '/i'); print('  ', subprocess.run(['node', ME + '/lod.mjs', d + '/p', d + '/i', str(target), str(error), d + '/o'], check=True, capture_output=True, text=True).stdout.strip()); return np.fromfile(d + '/o', '<u4').astype(int).reshape(-1, 3)
+def lighter(P, I, target, error, lifted=None):
+    """lifted: where the points stand with the arms up (x_lift, shoulder/put.py). A list made from the hanging arm alone leaves out what the shoulder is round with when it lifts"""
+    d = tempfile.mkdtemp(); P.astype('<f4').tofile(d + '/p'); I.astype('<u4').tofile(d + '/i'); more = []
+    if lifted is not None: lifted.astype('<f4').tofile(d + '/l'); more = [d + '/l']
+    print('  ', subprocess.run(['node', ME + '/lod.mjs', d + '/p', d + '/i', str(target), str(error), d + '/o', *more], check=True, capture_output=True, text=True).stdout.strip()); return np.fromfile(d + '/o', '<u4').astype(int).reshape(-1, 3)
+
+
+def hung(V, z, high, low, joint):
+    """the body's own weights (WH: 26 bones and the joints between them, in the places 26 to 55; anatomy.py, shoulder/) in place of the plain ones. The first of a point's four is always one of the 26: the game reads what part of him it is from that one. Where that is written down (x_part, limbs() below) a point may hang on four joints of the shoulder and nothing else: with the smallest of them given up for a bone, the skin stood up to 24 mm beside its place"""
+    W = z['WH'].astype(float).copy(); y = z['P'][:, 1]; c = lambda v: np.clip(v, 0, 1); wh = np.where(y > joint + .018, .35 * c((joint + .04 - y) / .022), .35 + .3 * c((joint + .018 - y) / .018)); wt = c((high - y) / (high - low)) * (1 - wh)
+    for f, t, h in ((4, 18, 19), (6, 20, 21)): w = W[:, f] + W[:, t] + W[:, h]; W[:, h] = w * wh; W[:, t] = w * wt; W[:, f] = w * (1 - wh - wt)
+    W = np.maximum(W - np.sort(W, 1)[:, -5:-4], 0); o = np.argsort(-W, 1)[:, :4]; w = np.take_along_axis(W, o, 1); w /= w.sum(1, keepdims=True); q = np.floor(w * 255 + .5).astype(int); q[:, 0] += 255 - q.sum(1); r = np.arange(len(o)); part = np.argmax(z['W'], 1)
+    k = np.where((o < 26) & (q > 0), q, -1); told = z['x_part'] >= 0 if 'x_part' in z else np.zeros(len(o), bool); no = (k.max(1) < 1) & ~told; o[no, 3] = part[no]; big = np.argmax(q * (np.arange(4) < 3), 1); q[r[no], 3] = 1; q[r[no], big[no]] = 255 - q[no][:, :3].sum(1) + q[r[no], big[no]] - 1; k = np.where((o < 26) & (q > 0), q, -1).argmax(1)
+    for a in (o, q): a[r, 0], a[r, k] = a[r, k].copy(), a[r, 0].copy()
+    o = np.where(q > 0, o, 0); assert (q.sum(1) == 255).all() and ((o[:, 0] < 26) | told).all(); V['j'][:len(o)] = o; V['w'][:len(o)] = q
+
+
+def fades(V, z, unit):
+    """which way the skin of the shoulder faces when the arm is up (shoulder/face.py): how the shares of a point's four joints change along the skin, an arrow of three signed bytes for each, in the twelve bytes that hold the face's own movements on his head and nothing on his shoulders"""
+    FJ, FA = z['x_fade_j'], z['x_fade']; G = np.array([-1., 1, -1]); n = len(FJ); M = np.zeros((n, 12)); lost = 0.
+    for i in np.where((FJ >= 0).any(1))[0]:
+        o, q = V['j'][i], V['w'][i]
+        if not (((FJ[i] > 25) & (FJ[i] < 30)) | (FJ[i] > 35)).any(): continue
+        for j, g in sorted(zip(FJ[i], FA[i]), key=lambda x: -abs(x[1]).max()):
+            if j < 0 or not g.any(): continue
+            k = np.where((o == j) & (q > 0))[0]
+            if not len(k):      # a joint that carries nothing here and its neighbour there: it takes an empty place
+                k = [m for m in range(1, 4) if q[m] == 0 and not M[i, 3 * m:3 * m + 3].any()]
+                if not k: lost = max(lost, abs(g).max()); continue
+                o[k[0]] = j
+            M[i, 3 * k[0]:3 * k[0] + 3] = np.round(g * G / unit)
+    k = M.any(1); assert not V['e'][:n][k].any(), 'a point of the shoulder moves with the face'; V['e'][:n][k] = M[k].clip(-127, 127)
+    print('   faces its own way:', int(k.sum()), 'points; an arrow of', round(float(lost), 1), 'had no place')
+
+
+def limbs(V, part):
+    """which limb a point is part of the game reads from the heaviest of its real bones. Where the shoulder's own joints (shoulder/) have changed that, it is written down: for each bone the points that are still its, each as its distance from the one before"""
+    n = len(part); o, w = V['j'][:n].astype(int), V['w'][:n].astype(int); q = np.where((o < 26) & (w > 0), w, -1); now = np.where(q.max(1) < 0, -1, o[np.arange(n), q.argmax(1)]); out = {}      # -1: no bone at all has a share in it. The game took such points for a hand
+    for b in np.unique(part[(now != part) & (part >= 0)]): i = np.where((now != part) & (part == b))[0]; out[int(b)] = np.diff(i, prepend=0).tolist()
+    return out
 
 
 def cuffs(z, O, pic):
@@ -82,22 +135,34 @@ def calm(V, I, low, high):
 
 def person(L, t, folder, dumps, grooms, slug, brow=260):
     z = dict(np.load(f'{folder}/{slug}.npz', allow_pickle=True)); pics = f'{folder}/{slug}/'; nh, O = int(z['nh']), z['O'].astype(float); J = json.load(open(f'{dumps}/{slug}.json')); W = z['W'].copy(); W[:, 19] += W[:, 26:41].sum(1); W[:, 21] += W[:, 41:56].sum(1); z['W'] = W[:, :26]
-    under_clothes(z, J); shade = np.ones(len(z['P'])); f = f'{grooms}/{slug}-shade.npy'; own = np.load(f) if os.path.exists(f) else shade; shade[:len(own)] = own; z['x_teeth_at'], z['x_tongue_at'] = t['x_teeth_P'], t['x_tongue_P']; cut = float(z['cut']); high = lambda b: (0, O[b][1], 0)
+    if 'WH' not in z: under_clothes(z, J)      # a body of its own (anatomy.py) is shown bare: his clothes are fitted to it, not it to them. The old way drew his shins and hips in by up to 2.5 cm
+    shade = np.ones(len(z['P'])); f = f'{grooms}/{slug}-shade.npy'; own = np.load(f) if os.path.exists(f) else shade; shade = spread_over(z['P'], own) * mouth_dark(z); z['x_teeth_at'], z['x_tongue_at'] = t['x_teeth_P'], t['x_tongue_P']; cut = float(z['cut']); high = lambda b: (0, O[b][1], 0)
     V, I, head, sc = skin_block(z, None, shade, dict(elbow=high(4), wrist=high(19)), O[19][1] + cut, np.concatenate([t['hP'], z['P'][nh:]])); mid = z['eyes'][:, :3].mean(0) + [0, 0, .04 - t['eyes'][:, 2].mean()]; mid[0] = 0; E, EI = eye_block(z, *((34, 64) if LOOK[slug].get('sharp') else (18, 28)), mid=mid)
+    if 'WH' in z: hung(V, z, high(4)[1], O[19][1] + cut, high(19)[1])
     if 'calm' in LOOK[slug]: print('   neck evened out,', calm(V, I, *LOOK[slug]['calm']), 'points')
-    fine = shorter(carried(*hair_list(L, np.load(pics + 'brows.npz'), brow), t, z), LOOK[slug].get('lash')); H, HI, hs, nl, count = pack_hairs(*fine); wr, ring = cuffs(z, O, pics + 'body.png'); P = V['p'].astype(float); a, b = I[:head // 3], I[head // 3:]; la, lb = lighter(P, a, 7600, .0016), lighter(P, b, 4200, .0030)
+    fine = shorter(carried(*hair_list(L, np.load(pics + 'brows.npz'), brow), t, z), LOOK[slug].get('lash')); H, HI, hs, nl, count = pack_hairs(*fine); wr, ring = cuffs(z, O, pics + 'body.png'); P = V['p'].astype(float); a, b = I[:head // 3], I[head // 3:]; lift = z['x_lift'] if 'x_lift' in z else None; lift = lift if lift is None else np.pad(lift, ((0, len(P) - len(lift)), (0, 0))); la, lb = lighter(P, a, 7600, .0016), lighter(P, b, 4200, .0030) if lift is None else lighter(P, b, 5000, .0060, lift)
+    if 'x_fade' in z: fades(V, z, json.loads(str(z['x_girdle']))['fade'] / 127)
+    if 'x_shape' in z: j_ = V['j']; own = ((j_ > 25) & (j_ < 30) | (j_ > 35)).any(1); sh = np.zeros((len(V), 12), 'i1'); sh[:len(z['x_shape'])] = z['x_shape'].reshape(-1, 12); own = np.where(own)[0]; own = own[np.sort(np.unique(np.frombuffer(V['p'][own].astype('<f4').tobytes(), 'V12'), return_index=True)[1])]; print('   shapes of the shoulders:', len(own), 'points,', int((sh.any(1) & ~((j_ > 25) & (j_ < 30) | (j_ > 35)).any(1)).sum()), 'without a joint of theirs')      # only for the points that hang on the shoulders' joints, in their order; points that lie in the same place have the same (055zzz7l)
+    lay, js_lay = [], None
+    if 'L_fat' in z:      # his other states (anatomy.states), three signed bytes a point and state, for the body's points only
+        D = [z['L_' + k][nh:] * G for k in ('fat', 'thin', 'strong')]; sc3 = [max(float(np.abs(d).max()), 1e-6) / 127 for d in D]; lay = [('layers', np.concatenate([np.round(d / c) for d, c in zip(D, sc3)], 1).astype('i1'))]; js_lay = dict({'from': nh}, n=len(D[0]), scale=[round(c, 9) for c in sc3], soft=[[s, c[0], c[1], -c[2], *w, m[0], m[1], -m[2]] for s, k in enumerate(('fat', 'thin')) for c, w, m in __import__('anatomy').FIELD[k]])
     blocks, at, data = {}, 0, b''
-    for nm, q in (('skin', V), ('skinI', I.astype('<u2')), ('farI', np.concatenate([la, lb]).astype('<u2')), ('eye', E), ('eyeI', EI.astype('<u2')), ('hair', H), ('hairI', HI.astype('<u2'))): q = q.tobytes(); q += b'\0' * (-len(q) % 4); blocks[nm] = [at, len(q)]; data += q; at += len(q)
+    for nm, q in (('skin', V), ('skinI', I.astype('<u2')), ('farI', np.concatenate([la, lb]).astype('<u2')), *((('phoneI', lighter(P, b, 25500, .0012).astype('<u2')),) if len(b) > 26000 else ()), ('eye', E), ('eyeI', EI.astype('<u2')), ('hair', H), ('hairI', HI.astype('<u2')), *lay, *((('shape', sh[own]),) if 'x_shape' in z else ())): q = q.tobytes(); q += b'\0' * (-len(q) % 4); blocks[nm] = [at, len(q)]; data += q; at += len(q)
     r = lambda v: [round(float(x), 5) for x in v]; look = LOOK[slug]; q = np.argmin(((t['hP'] - [[-.032, 1.499, .056]]) ** 2).sum(1)); q2 = np.argmin(((t['hP'] - [[-.014, 1.441, .070]]) ** 2).sum(1)); K = float(z['skull'][3]) / .982; gr = skin_tone(pics)
     js = dict(version=1, who=slug, origins=[r(o) for o in O[:26]], blocks=blocks, head=head, n=int(I.size), farHead=int(la.size), far=int(la.size + lb.size), eyes=[r(np.r_[e[:3] * G, e[3]]) for e in z['eyes']], eyeIndices=int(EI.size), fine=dict(indices=int(HI.size), lash=nl, hairs=count), morph=[round(s, 6) for s in sc], fineMorph=[round(s, 6) for s in hs],
               hands=dict(sex=look['sex'], wr=wr, ring=ring, sk=[round(float(v), 3) for v in np.mean(ring, (0, 1))]), dims={k: round(float(v), 4) for k, v in J['D'].items() if isinstance(v, (int, float))}, iris=look['iris'], tones=look['tones'], **({'white': look['white']} if 'white' in look else {}), eyeM=r([*(z['P'][q] * G), .043 * K]), lipM=r([*(z['P'][q2] * G), .018 * K]), tone=gr)
+    if 'WH' in z: import anatomy; hp = anatomy.helpers(O * G); js.update(phone=blocks['phoneI'][1] // 6 * 3 if 'phoneI' in blocks else 0, helpers=[r(h[3] * G) for h in hp], helperOf=[int(h[1]) for h in hp], joints=[[int(h[0]), int(h[1]), h[2], round(-h[4][0], 4), h[4][1], round(-h[4][2], 4), round(-h[4][3], 4)] for h in hp]);
+    if 'x_girdle' in z: gd = json.loads(str(z['x_girdle'])); js['helperOf'] += [3, 5] * 10; js['girdle'] = gd; gd['limb'] = limbs(V, z['x_part'])      # the shoulders' own joints and where they go for every way of holding the arm (shoulder/)
+    js.update({'layers': js_lay} if js_lay else {})
     os.makedirs(OUT_, exist_ok=True)
     for nm, src, k in (('skin', 'skin.png', 91), ('bend', 'skin-n.png', 92), ('body', 'body.png', 88)): im = Image.open(pics + src).convert('RGB').resize((1024, 1024), Image.LANCZOS); im.save(f'{OUT_}{slug}-{nm}.jpg', quality=k, subsampling=0, optimize=True); print(' ', nm, os.path.getsize(f'{OUT_}{slug}-{nm}.jpg') // 1024, 'KB', end='')
     if look.get('sharp'):      # one of the leads: the face twice as fine for screens that have room for it (Lisuna has the same)
         for nm, src, k in (('skin', 'skin.png', 88), ('bend', 'skin-n.png', 88)): Image.open(pics + src).convert('RGB').save(f'{OUT_}{slug}-{nm}-2k.jpg', quality=k, subsampling=0, optimize=True); print('  sharp', nm, os.path.getsize(f'{OUT_}{slug}-{nm}-2k.jpg') // 1024, 'KB', end='')
         js['sharp'] = 1
+    own = []
+    if os.path.exists(pics + 'body-n.png'): import paint_body; paint_body.pictures(pics, OUT_ + slug); js['bodypics'] = 1; own = ['bodybend']      # the body's own relief, and its colour twice as fine
     # a returning player keeps pictures by address (sw.js), so a changed picture gets a new one: the page asks for <name>.jpg?v=<pics>
-    js['pics'] = hashlib.sha1(b''.join(open(f'{OUT_}{slug}-{nm}.jpg', 'rb').read() for nm in ('skin', 'bend', 'body'))).hexdigest()[:8]
+    js['pics'] = hashlib.sha1(b''.join(open(f'{OUT_}{slug}-{nm}.jpg', 'rb').read() for nm in ('skin', 'bend', 'body', *own)) + data).hexdigest()[:8]
     open(f'{OUT_}{slug}.bin', 'wb').write(data); json.dump(js, open(f'{OUT_}{slug}.json', 'w'), separators=(',', ':')); print(slug, 'points', len(V), 'triangles', I.size // 3, 'fine hairs', count, len(data) // 1024, 'KB')
     print()
 

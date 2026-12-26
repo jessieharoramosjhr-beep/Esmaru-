@@ -18,7 +18,7 @@
    woman at 0.54 to 0.55; people have it at 0.53. So these seven stand on the shared shape before it, whose joints lie where a body has them.
    Old saves carry the dna they were begun with: whoever the cast list has given measures since gets them the first time their body is
    asked for (bodyV says which edition they have). Only the fields named in KEYS change; name, face, colours, clothes and uid stay.
-   Research: docs/finish-five.md, Gil’s skeleton and the linked measurements report. [S, search] hip 0.530, knee 0.285, shoulder 0.818 of the height
+   Research: docs/research/CASTILIAN-CREW.md, "Heights and measures". [S, search] hip 0.530, knee 0.285, shoulder 0.818 of the height
    (Drillis and Contini 1966, in Winter); men of Castile in the late Middle Ages 164 to 169 cm. [G] what each one of the seven has.
    Cost: once for each body that is built, for those with measures only; for all others one comparison. Nothing per frame, nothing kept.
    S.ownSize16 === false: the shared body as before.

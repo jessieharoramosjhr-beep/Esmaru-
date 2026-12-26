@@ -697,11 +697,11 @@ HH.lisunaDays=(()=>{
       const makeWood=()=>HH.sistersWood?.start(ctx,id,L,dry,reachable);
       let wood=!open||open.sisters()?makeWood()||undefined:null;
       if(!resume)ctx.checkpoint(id);
-      ctx.travel(id,dest,{from:resume?(wood?.from||from||(hunt||night||later?L.start:kept?L.gate:L.dara)):null,free:true,
+      ctx.travel(id,dest,{from:resume?(wood?.from||from||(hunt||night||later?L.start:kept?L.gate:L.dara)):null,free:true,noJump:!!open,
         chapter:later?'LISUNA · YOUR TIME':hunt?'THE THIRD DAY · YOUR TIME':night?'THE SECOND NIGHT':'THE SECOND DAY · YOUR TIME',
         goal:later?'The day is mine':kept?'Meet Asha at the spring':hunt?'Follow the Castilian':night?'Go home to Mother':'Meet Dara at the fold',
         hint:wood?.hint||'The day is yours. Walk where you like.',tod:prep?.tod??(kept?.46:.52),reach:2.4,noPin:open&&!open.ready(),
-        hold:()=>!!open||wood?.busy(),cast(h){if(walls()&&!kept&&!night&&!hunt&&!later&&dist(P,L.fold)<26)inside(null,'tied');wood?.draw(h);if(!wood?.busy()){open?.watch?.draw();open?.village?.draw();open?.valley?.draw();if(!open?.whistle?.busy())open?.party?.draw();open?.whistle?.draw();open?.pool?.draw();open?.goats?.draw();open?.quarry?.draw();open?.after?.draw();open?.closet?.draw()}},
+        hold:()=>!!open||wood?.busy(),cast(h){if(walls()&&!kept&&!night&&!hunt&&!later&&dist(P,L.fold)<26)inside(null,'tied');wood?.draw(h);if(!wood?.busy()){open?.watch?.draw();open?.village?.draw();open?.valley?.draw();if(!open?.whistle?.busy())open?.party?.draw();open?.whistle?.draw();open?.pool?.draw();open?.goats?.draw();open?.quarry?.draw();open?.after?.draw();open?.hair?.draw();open?.closet?.draw()}},
         tick(dt,P,leg,route,i,b,held){
           if(open){
             const result=open.tick(dt,leg,b,held,wood?.busy());
@@ -719,7 +719,7 @@ HH.lisunaDays=(()=>{
           if(Math.hypot(P.x-site.x-.5,P.z-site.z-.5)<4.2&&lawLOS(P.x,P.y+1.4,P.z,site.x+.5,site.y+.3,site.z+.5))return 'strand';
         }
       },r=>{
-        open?.watch?.stop();open?.after?.stop();open?.closet?.stop();
+        open?.watch?.stop();open?.after?.stop();open?.hair?.stop();open?.closet?.stop();
         wood?.close(!r||r==='begin');
         if(r==='caughtWater'||r==='bundle')return open.party.resolve(r,stage,view,()=>{open.save();free(id,true)});
         if(r==='bark16'||r==='door16'){
@@ -738,6 +738,7 @@ HH.lisunaDays=(()=>{
           ]);
         }
         if(typeof r==='string'&&r.startsWith('after:'))return open.after.play(r,stage,view,()=>{open.save();free(id,true)});   // 055zzzzt
+        if(typeof r==='string'&&r.startsWith('hair:'))return open.hair.play(r,stage,view,()=>{open.save();free(id,true)});   // 055zzz7f
         if(r==='pool')return HH.tidePools16.play(ctx,open.pool,stage,view,()=>{open.save();free(id,true)});
         if(r==='whistleFail')return HH.whistle16.resolve(ctx,stage,view,()=>{open.save();free(id,true)});
         if(r==='oren')return HH.roundUp16.talk(ctx,open.goats,stage,view,()=>{open.save();free(id,true)});
@@ -764,6 +765,7 @@ HH.lisunaDays=(()=>{
           const back=()=>{open.save();free(id,true)};
           if(r==='wait'){open.wait();return back()}
           stage(h=>{
+            if(open.hair?.look(h))return;   // "My hair" is open: a picture of her own, close (055zzz7f)
             const a=P.yaw;
             c117Cast('Lisuna',P.x,P.y,P.z,a,'kneel');
             h.camera(P.x-Math.sin(a+.75)*1.75,P.y+1.22,P.z-Math.cos(a+.75)*1.75,{x:P.x,y:P.y+.95,z:P.z});
@@ -809,6 +811,7 @@ HH.lisunaDays=(()=>{
         }
       }
       at(near,{x:bx,z:bz});
+      story.strandAt=[+bx.toFixed(2),+bz.toFixed(2),+(c117Yaw(bx-P.x,bz-P.z)+1.2).toFixed(2)];   // where she lies, for the morning Lisuna comes back (055zzz7f)
       stage(h=>{
         const x=bx,z=bz,y=by,a=c117Yaw(x-P.x,z-P.z);
         if(s.dna&&!s.dna.storyWear16)Object.assign(s.dna,{storyWear16:'Aulinai',islandBorn115:true,hhOriginalAge:19});
@@ -1112,7 +1115,8 @@ HH.lisunaDays=(()=>{
         cast(h){
           walls();
           const T16=HH.lisunaTalk,fo=T16?.face('Oswin Reed',pal);
-          pale(pal.x,pal.y,pal.z,pal.yaw,null,{anim:pal.anim,mvf:pal.mvf,spd:pal.mvf,talk:fo?.talk});
+          // On the rope he carries himself the way Jessie's filmed "watch and tilt" does, on his own legs: his arms hang, and nothing jerks.
+          pale(pal.x,pal.y,pal.z,pal.yaw,null,{anim:pal.anim,mvf:pal.mvf,spd:pal.mvf,talk:fo?.talk,pale:{uid:oswin.uid,k:['tilt'],ph:pal.anim||0,act:{phase:'watch16',t:performance.now()/1000}}});
           const strain=Math.min(1,tension/1.15),fr=T16?.face('Oren Clay',pal2);
           // Oren talks to Oswin, not to Lisuna: his head goes to the man on the rope in front of him.
           c117Cast('Oren Clay',pal2.x,pal2.y,pal2.z,pal2.yaw,'rope16',{k:strain,anim:pal2.anim,mvf:pal2.mvf,spd:pal2.mvf,held:BAND_HELD,talk:fr?.talk});
@@ -1260,7 +1264,7 @@ HH.lisunaDays=(()=>{
       const strand=story.ralena16==='fought'?'“Stay off the shore after dark.” Mother says it to the fire, not to me. “Whoever calls your name.”\n\n':
         story.ralena16==='yielded'?'“You kicked so hard, before you were born,” Mother says, out of nowhere. “I never told you that.” She doesn’t say why she’s telling me now.\n\n':'';
       scene('The third morning','Ralena',strand+supper+bread+edge+thread+milk+whistled+translation+vigil+fold+told+lost+feet+names+cuts,'grief',[
-        [HH.openDays16?'Step outside':'Follow the Castilian from the first landing',()=>{remember();if(HH.openDays16)free('hunt16');else encounter()}]
+        [HH.openDays16?'Step outside':'Follow the Castilian from the first landing',()=>{remember();const on=()=>{if(HH.openDays16)free('hunt16');else encounter()};if(HH.hairLen16)HH.hairLen16.mother(ctx,story,L,stage,view,on);else on()}]
       ]);
     }
     // The people who were there remember it in their own records (remember68) and the island's (event71).
