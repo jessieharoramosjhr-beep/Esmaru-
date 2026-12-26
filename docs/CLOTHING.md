@@ -251,6 +251,28 @@ History behind each piece: [CASTILIAN-DRESS.md](research/CASTILIAN-DRESS.md), se
 
 - **From his own eyes** (26 Dec): the arm in first person wears this same doublet sleeve, linen and all (`docs/HANDS.md`, OWNSLEEVE16).
 
+## Mateo's linen, next to the skin (26 Dec, WEAR16)
+
+The breeches of `concepts/mateo/body-sheet.png`: undyed linen, drawn in at the waist by a cord with two hanging ends, full in the leg, gathered into a narrow band under each knee. Cut for his new
+body in `tools/wear/sets/mateo-linen.py`; what a man of his time wore there, with sources, is in `research/CASTILIAN-DRESS.md`, section 2.
+
+- **When:** whenever everything else is off: bathing (`bathRiver1` in `055zn`, which he sees in his list as "Linen breeches"), before his reflection with nothing on, robbed of his clothes. The rule is in `setOf` of
+  `055zzz7k`: top bare, bottom bare or a loincloth, and a linen set that fits this body. It replaces the box-shaped wrap for him; anybody else keeps that. Is the file missing, the linen painted on his skin covers him.
+- **Under his other clothes** nothing is drawn: his doublet, coat and hose cover it from the waist to the foot, and none of his wardrobe leaves the thigh bare.
+- **It lies on him.** The strip under the cord and the bands under his knees are tied to his skin, so there it stands off nowhere, thin, fat or strong. Between cloth and leg there are 9 mm in the middle of the range (2 to 17).
+- **It bends as he does.** His skin bends in two steps at hip, knee and elbow since 26 Dec (`055zzz7q`); cloth that bent in one let it through at the waist and the knee (161 points of skin when he sat). Clothes now have those half joints too
+  (`HALF` in `tools/wear/body.py`, `halves` in `055zzz7k`): 1 to 8 points of 33,000 in eleven poses, 36 when he crouches as low as he can, behind the knee.
+- **It lifts as he does.** His shoulders have twenty joints of their own (`055zzz7q`), and shirt, doublet and coat hang on them too (26 Dec): with an arm up they rise and gather with the shoulder. Before, the short sleeve hung under the arm like a second elbow and sleeve and coat cut through each other. Since 26 Dec, later, a point there hangs on eight joints and not four, fitted to the 28 ways the game holds his arms (`tools/wear/lift.py`, `arms.json`), and what never shows is left out: torn hems, black holes and white splinters round the armholes are gone, and of 13,576 points of skin 8 come through with the arms up (66 with four joints), 4 when he climbs (58), 2 when he bends (30), none in the other poses. Still there close up: a few dark red flecks of the doublet on the shaded underside of the coat's sleeve, and the armholes of the coat crumple hard with the arms right up. That cloth goes up exactly as far as the skin under it is
+  **[G]**. **Gap:** a real coat would also be drawn up at the waist and the hem; this one is not yet.
+- **Wet** (his own wetness, `MATEO16.water`): darker, down on the skin, and a little of his skin's colour comes through on the thigh, never at the seat, the groin or above (`see`, `skin` in the set). It drips from the
+  hem for a while and dries with him.
+- **Character creator:** the slug list in `game/characters/wear/sets.json` says who can wear it; `python tools/wear/refit.py mateo-linen <slug>` fits it to another man.
+- Test: `node tests/mateo-linen.cjs`.
+
+**His usual clothes (`mateo-day`) on the new body, the same day.** Draped again on it, with 1.5 cm less room in the coat, so that he is not bigger than before: round the chest 91 cm dressed (91 before), waist 81 (82), hips 96 (97), on a
+body of 78, 70 and 84. Without the coat 83, 73 and 91. His feet are left out inside the boots, and the red doublet no longer comes through the back of the coat when he sits or reaches. A boot's lace now hangs from the boot; it used to be
+pulled away towards his hips as soon as he bent a leg.
+
 ## Why he looked huge in clothes, and what was done (25 Dec, TAILOR16)
 
 Jessie, 25 Dec 2026: *"Why does he look so big whenever he has clothes on? I feel like the clothes make him look huge."* Because they were:

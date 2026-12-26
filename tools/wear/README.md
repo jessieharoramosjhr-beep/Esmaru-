@@ -52,6 +52,37 @@ All pieces of one part, one layer and one `on` share the way round, each as wide
 **Layers:** 1 lies on the skin, 2 over it and so on; a higher one always stays outside a lower one on the same part of the body. What is right under another garment for good is not drawn
 (`keep=True` on a piece: draw it anyway). A doublet well under a coat that can come off is drawn only while the coat is off (`under.py`, called by `pack.py`): it cannot come through when an arm is raised. `PIT = (low, high, how far from the middle, how far to the front)` in a set: at the sides and the back, between these heights, the skin is never drawn, because a garment that stays on is closed all round there, and what lies under the coat is drawn only without the coat.
 
+**Tied fast:** a belt (`S.belt`) presses, and thin linen still creeps out from under it. `S.hold(*pieces, off=mm, edge=None)` ties a narrow strip to the skin itself: each of its points stays on the spot it was put on, in
+every pose, and `pack.py` gives it the weights of the skin beneath, so it follows a fat or a starved waist too. Use it for the strip a drawstring draws in and for a band under the knee, gathers sewn to its edge. For
+gathers `edge='c-d'` holds only that edge. `S.fall = (friction, creases)`: before the last rest he shakes his legs once, so what has crept up them falls into rolls over the band. `solids.drawcord` is the cord you see, with its knot and two hanging ends.
+
+**Gathers.** A net of 6 mm cannot fold as finely as linen drawn in on a thread. Four things stand in for that, each asked for by the set:
+- `piece.gathers(edge, n, long, high, wide)`: small pleats drawn into the relief picture from that edge, none quite like the next. `crumple=(mm, cm)` on a piece: the sharp, crossing creases of linen that was wrung out and never ironed.
+- `S.calm = [([(piece, edge) ...], cm, rounds)]`: evens out the heap of net along a gathered seam.
+- `S.roll = (pieces, cm)`: the last hand's breadth above a band under the knee is laid as one roll that climbs out of the seam; where the cloth had sunk down onto the band the roll reaches further up, to where it hangs 3 cm above it. `S.lie = (part, metres, metres)` brings a frill in to the skin, and `S.ruffle = (pieces, metres, cm)` lays the
+  frill above a drawstring by rule: it stands as high as it was cut, and its edge goes in and out in waves of about that many cm.
+- `S.iron = pieces` evens out single triangles of the net that ended up turned over (they show as little dark tears), and `pack.py` does the same for its shorter lists (`lay_flat`).
+- All of this happens after the cloth has hung. `python tools/wear/cut.py <set> after` does only this last part again on the settled cloth (seconds instead of minutes); then `bake.py` and `pack.py`.
+- **How cloth comes to rest is partly luck.** The same breeches hung well once and with one leg twisted the next time, a fold in it that never opened; a hair's breadth in his body decides. So look at `drape.jpg`, and when it hangs well keep it: `python tools/wear/cut.py <set> keep` writes `sets/<set>-hung.npz`,
+  and from then on `cut.py` starts from there and comes out the same every time. If the pattern or his shape has changed it says so and hangs the cloth anew; `new` asks for that. The last line of a fresh hanging says how much of the cloth looks inwards: .2 % is good, 2 % is a twisted leg. Kept so far: `mateo-linen`, `mateo-day`.
+
+**Joints.** The clothes know 32: the game's 26, and elbow, hip and knee, left and right, each turned half way between its two bones (`HALF` in `body.py`, `halves` in `055zzz7k`). A skin that bends in those two steps (055zzz7q, `WH` in the
+person's .npz) needs cloth that does too, or it comes out over a waistband when he sits. `pack.py` takes them over by itself, writes `half: 1` in the json, and `check.py` measures with them. A person without `WH` keeps the 26.
+A person whose shoulders have joints of their own (`x_girdle` in the .npz, tools/people/shoulder) gives them to the cloth too: joints 32 to 51, ten a shoulder, left and right in turn. Shirt, doublet and coat then rise and gather with a
+lifted arm as the skin under them does. Under a lifted arm four joints a point are not enough (hems came out torn, layers cut through each other), so round the shoulder a point has up to eight: four in
+its 40 bytes, four more in the block `more` (joint and share, 8 bytes, only for points that have a shoulder's joint). `lift.py` lays the cloth for every way in `arms.json` (28 ways of holding the arms, read from the game itself, because its collar bones
+hardly move and the tool's own poses were 5 to 35 degrees off) without folding it in on itself, and `fewer()` in `pack.py` fits the eight to that; points in one place, and layers that lie on each other, choose together. `arms.json` is a list of poses, joint -> its turning against the joint it hangs on, a rotation vector in degrees; it was made from the matrices the game gives its shader (`uJ`) in each pose. When the arms of the rig move otherwise, read them out again: the tool's own matrices from this file then differ from the game's by less than half a millimetre. The json gets `girdle` (for each of the ten: 1 if it goes more with the arm than with the chest, for a
+view without those joints) and `sleeve` (bone 3 or 5 -> the points that are part of that arm though none of their bones says so, each as its distance from the one before). When the shoulder's shares in the .npz change, pack again: no new
+drape is needed. In the shader the outer of two layers is reckoned a few millimetres nearer once the arm is up (`up`; `offBy` when the set is loaded).
+What one sees in motion decides what is drawn: `under.seen()` looks at the doublet under the coat, and the shirt under the doublet, in all 28 ways. A shirt triangle nobody ever sees is left out; a doublet triangle is drawn only without the coat.
+
+**Skin under cloth.** `CLOSED = (low, high)`: closed all round between these heights, so no skin is drawn there. `SKIN_TO`: how far in from every edge it still is (22 mm; 8 for cloth that is tied on). There cloth and skin are both nets of flat triangles, and a corner of skin can stand out through a cuff or a collar, another one after each fresh draping: `clear()` in `pack.py` looks for them in every pose and lifts the cloth off, all layers together, by 4.5 mm at most. `PIT`: under the arms, the same for skin and doublet.
+`S.press = [(lower, upper, metres)]` lays a lower garment that much deeper on the arms wherever an upper one covers it, so that a sleeve does not work out through the cap of a coat when the arm moves.
+`behind` in the json = (low, high, side, back): behind, the skirts of a doublet are drawn only without the coat.
+
+**In the set's json** (`JSON = {...}` in a set): `sweat`, `salt` (0..1); `see = [low, high, strength]` and `skin = [r, g, b]`: thin linen, soaked, lets that skin colour through a little between those two heights (metres,
+standing) and only where it lies on the skin. Leave `see` out and the cloth is opaque, wet or dry. Never set it above the thigh.
+
 **Measures** of the body, cm (`python tools/wear/body.py <slug>` prints them): H, neck, shoulder (between the shoulder joints), chest, waist, hip, thigh, knee, calf, shank (thin part above the ankle), ankle,
 bicep, elbow, forearm, wrist, arm (shoulder point to wrist), front_len and back_len (neck point to waist over the chest and the back), and heights: waist_y, hip_y, chest_y, armpit_y, crotch_y, knee_y,
 ankle_y, shoulder_y, neck_y. Write patterns with these and the same clothes can be cut for anybody.
@@ -63,4 +94,4 @@ sleeve gives the wrinkles of worn clothes.
 
 ## The bytes
 
-As agreed in the notes: see the table in the header of `source/main/055zzz7k-wear.js` and `pack.py` (PT). Game axes (x and z turned against the people's .npz), rest pose, 40 bytes a point.
+As agreed in the notes: see the table in the header of `source/main/055zzz7k-wear.js` and `pack.py` (PT). Game axes (x and z turned against the people's .npz), rest pose, 40 bytes a point. A set with `girdle` has the block `more` too: 8 bytes (four joints, four shares) for each point with a joint above 31, in the order of the points; the four in `points` then share what those leave.

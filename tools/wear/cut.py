@@ -1,6 +1,6 @@
 """Cut, sew, put on, wear once. The pattern pieces of sets/<set>.py are sewn round the person's own body and hang there as cloth does.
 
-    python tools/wear/cut.py <set> [quick]      ->  $WEAR_WORK/<set>/drape.npz (and drape.jpg to look at)
+    python tools/wear/cut.py <set> [quick|new|after|keep]      ->  $WEAR_WORK/<set>/drape.npz (and drape.jpg to look at)
 
 How a set is written: README.md beside this file. What happens here, in order:
   mesh    every piece becomes a net of small triangles, seams on both sides with the same number of points
@@ -104,6 +104,9 @@ class Piece:
         q = np.concatenate(list(s.edges.values())); r = np.roll(q, -1, 0); c = (q[:, 1] > y) != (r[:, 1] > y)
         if not c.any(): return None
         x = q[c, 0] + (r[c, 0] - q[c, 0]) * (y - q[c, 1]) / (r[c, 1] - q[c, 1]); return x.min(), x.max()
+    def gathers(s, edge, n, long=(5., 16.), high=2.2, wide=8., to=(0, -1), seed=1):
+        """the small pleats that run out from a gathered edge and die away in the cloth: too fine for the draped net, so they are drawn in the relief. n of them along `edge`, long cm (from, to), high and wide mm, `to` which way they run"""
+        s.o.setdefault('gathers', []).append((edge, n, long, high, wide, to, seed)); return s
     def line(s, pts, kind='stitch', smooth=False, **o):
         """something sewn or pressed into the piece that shows in the relief: 'stitch', 'seam', 'quilt', 'fold', 'cord', 'mend'; o: width mm, height mm, step mm"""
         q = np.array(pts, float); s.lines.append((curve([tuple(p) for p in q] + [tuple(q[0])], [True] + [False] * (len(q) - 2) + [True, True])[0] if smooth and len(q) > 2 else q, kind, o)); return s
@@ -133,6 +136,9 @@ class Set:
     def lace(s, a, b, places, long=1.5):
         """tied together with points (agujetas) for good: places = [((x, y) on piece a, (x, y) on piece b), ...] cm, `long`: how far apart the two may hang. Hose hold themselves up on a doublet this way"""
         s.laces += [(a, b, p, q, long) for p, q in places]
+    def hold(s, *pieces, off=1.2, edge=None):
+        """tied so tight that it does not slip on the skin: every point of these pieces stays on the spot of the skin it was put on (`off` mm above it) and goes with the body in every pose. For the narrow strip a drawstring draws in. edge: only the points along this edge of it ('c-d'), the rest hangs"""
+        s.holds += [(p, off * 1e-3, edge) for p in pieces]
     def solid(s, f, *a, **o): s.solids.append((f, a, o))
 
 
@@ -187,6 +193,13 @@ class Net:
         out = []
         for a, b, kind, o in s.pairs: d0, d1 = np.linalg.norm(X[a] - X[b], axis=1).sum(), np.linalg.norm(X[a] - X[b[::-1]], axis=1).sum(); rev = (d1 < d0) != bool(o.get('turn')); out.append((a, b[::-1] if rev else b, kind, o))
         s.pairs = out; s.tied = [(a, b[::-1] if np.linalg.norm(X[a] - X[b[::-1]], axis=1).sum() < np.linalg.norm(X[a] - X[b], axis=1).sum() else b, d) for a, b, d in s.tied]
+    def held(s):
+        """S.hold: which points are tied fast, and to which spot of the skin (triangle, share of its corners, distance)"""
+        if not s.set.holds: return None
+        if not hasattr(s, '_held'):
+            B = s.set.B; P = B.put(SEW); X = place(s); num = {id(p): i for i, p in enumerate(s.set.pieces)}; all_ = [(np.arange(s.start[num[id(p)]], s.start[num[id(p)] + 1]) if e is None else s.at[num[id(p)]][e] + s.start[num[id(p)]], o) for p, o, e in s.set.holds]
+            i = np.concatenate([a for a, _ in all_]); d = np.concatenate([np.full(len(a), o) for a, o in all_]); t, w, _ = nearest(X[i], P, B.T, .2); s._held = i, t, w, d
+        return s._held
     def weld(s):
         r = np.arange(s.n)
         def f(i):
@@ -201,7 +214,7 @@ class Sim:
     """one state of the net in the solver; welded: the seams are one thread"""
     def __init__(s, N, X, welded, tight=1., body=None):
         s.N = N; of = s.of = N.weld() if welded else np.arange(N.n); n = s.n = of.max() + 1; g = lambda a, f=np.add: (lambda o: (f.at(o, of, a), o)[1])(np.zeros(n) if f is np.add else np.full(n, -1e9)); cnt = np.bincount(of); mean = lambda a: np.bincount(of, a, n) / cnt
-        x = np.stack([mean(X[:, k]) for k in range(3)], 1); mass = g(N.area * N.weight); off = mean(N.thick) * .5 + 3e-4 + (N.h * .01) ** 2 / .4; T = of[N.T].astype(np.int32); lay = g(N.layer.astype(float), np.maximum).astype(np.int32); reg = np.zeros(n, np.int32); reg[of[::-1]] = N.touch[::-1]
+        x = np.stack([mean(X[:, k]) for k in range(3)], 1); mass = g(N.area * N.weight); s.held = N.held(); s.hof = of[s.held[0]] if s.held else None; mass[s.hof if s.held else []] = 0; off = mean(N.thick) * .5 + 3e-4 + (N.h * .01) ** 2 / .4; T = of[N.T].astype(np.int32); lay = g(N.layer.astype(float), np.maximum).astype(np.int32); reg = np.zeros(n, np.int32); reg[of[::-1]] = N.touch[::-1]
         # and where a sleeve is sewn to the body the thread belongs to neither: else, in the armpit, the net beside the seam is taken for the other part and the sleeve is pushed inside the coat it lies against
         if getattr(N.set, 'apart', None): lo, hi = np.full(n, 99), np.full(n, -1); np.minimum.at(lo, of, N.touch); np.maximum.at(hi, of, N.touch); reg = np.where(lo != hi, 1000 + np.arange(n), reg).astype(np.int32)
         good = (T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]) & (T[:, 0] != T[:, 2]); T = T[good]
@@ -234,6 +247,9 @@ class Sim:
         if not welded:
             a = np.concatenate([p[0] for p in N.pairs] or [np.zeros(0, int)]); b = np.concatenate([p[1] for p in N.pairs] or [np.zeros(0, int)]); C('cl_seams', s.h, len(a), i4(np.stack([a, b], 1)), f8(np.linalg.norm(x[a] - x[b], axis=1)))
     def x(s): o = np.zeros((s.n, 3)); C('cl_get', s.h, o); return o
+    def hold(s, P, T):
+        """S.hold: what is tied fast goes with the skin under it"""
+        i, t, w, d = s.held; q = T[t]; p = np.einsum('ij,ijk->ik', w, P[q]); m = np.cross(P[q[:, 1]] - P[q[:, 0]], P[q[:, 2]] - P[q[:, 0]]); m /= np.linalg.norm(m, axis=1, keepdims=True).clip(1e-12); X = s.x(); n = np.bincount(s.hof, minlength=s.n); k = n > 0; X[k] = np.stack([np.bincount(s.hof, (p + m * d[:, None])[:, j], s.n) for j in range(3)], 1)[k] / n[k, None]; C('cl_set', s.h, X, 0)
     def X(s): return s.x()[s.of]
     def rest(s): r = np.zeros(len(s.folds)); C('cl_rest', s.h, r); return r
     def set_rest(s, r): C('cl_folds', s.h, len(s.folds), i4(s.folds), f8(r), f8(s.foldk))
@@ -310,6 +326,7 @@ class Dresser:
             t = step(0, 1, (f + 1) / max(1, frames - hold)) if frames > hold else 1.; q = mix(a, to, float(t)) if to is not a else a; P = B.put(q); M = B.mats(q)
             if f == 0 and not getattr(sim, 'dressed', 0): C('cl_body', sim.h, len(P), f8(B.put(a)), len(B.T), i4(B.T)); sim.dressed = 1
             if belts and sim.of is not None and sim.press: s.belt(sim, M)
+            if sim.held: sim.hold(P, B.T)
             sm = 1. if seam is None else float(seam(f / max(1, frames - 1))); C('cl_step', sim.h, f8(P), 1 / 60., int(sub), 0., float(-g), 0., float(damp), float(setf), float(yielda), float(reach), (1 + f % 2) if selfc else 0, sm, float(vmax))
         s.pose = to
     def belt(s, sim, M):
@@ -372,6 +389,96 @@ def hug(N, X, of, part, low, high, off=.0035, log=print):
     log(f'  laid flat: {int(roll.sum())} points of {part}, the furthest {np.linalg.norm(P - old, axis=1).max() * 1000:.0f} mm'); return P[of]
 
 
+def lie(N, X, of, name, low, soft, log=print):
+    """S.lie = (piece name begins with, low, soft), metres: a frill whose seam stands off like an ear comes in to the skin: nearer than `low` it stays as it is, and nothing stands further off than low + soft"""
+    B = N.set.B; m = of.max() + 1; c = np.bincount(of); P = np.stack([np.bincount(of, X[:, j], m) for j in range(3)], 1) / c[:, None]; k = np.zeros(m, bool); k[of[np.isin(N.pc, [i for i, p in enumerate(N.set.pieces) if p.name.startswith(name)])]] = True; k = np.where(k)[0]
+    BP = B.put(IDLE); t, w, d = nearest(P[k], BP, B.T, .2); s = np.einsum('ij,ijk->ik', w, BP[B.T[np.maximum(t, 0)]]); v = P[k] - s; r = np.linalg.norm(v, axis=1); far = (t >= 0) & (d > low); r1 = low + soft * np.tanh((r - low) / soft); P[k[far]] = (s + v * (r1 / r.clip(1e-9))[:, None])[far]; log(f'  brought in to the skin: {int(far.sum())} points of {name}, the furthest stood off {r[far].max() * 1000 if far.any() else 0:.0f} mm'); return P[of]
+
+
+def ease(N, P, of, f, rounds):
+    """each welded point moved toward the middle of its neighbours, f = how much (0..1), and kept off the skin (in place)"""
+    m = len(P); T = of[N.T]; e = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]); e = np.concatenate([e, e[:, ::-1]]); deg = np.bincount(e[:, 0], minlength=m).clip(1); near = lambda a: np.stack([np.bincount(e[:, 0], a[e[:, 1], j], m) for j in range(3)], 1) / deg[:, None]; BP = N.set.B.put(IDLE); k = np.where(f > 0)[0]
+    for _ in range(rounds): P += (near(P) - P) * (.6 * f)[:, None]
+    t, w, d = nearest(P[k], BP, N.set.B.T, .1); n = normals(BP, N.set.B.T); q = N.set.B.T[np.maximum(t, 0)]; P[k] += unit3(np.einsum('ij,ijk->ik', w, n[q])) * np.clip(.0022 - np.where(t >= 0, d, 1), 0, .02)[:, None]; return k
+
+
+def calm(N, X, of, pick, reach, rounds, log=print):
+    """S.calm = [([(piece, edge) ...], reach in cm on the pattern, rounds), ...]: cloth gathered closer than the net can fold is a crumpled heap of net along its seam. It is evened out there, most at the seam and not at all beyond `reach`, and kept off the skin"""
+    m = of.max() + 1; c = np.bincount(of); mean_ = lambda a: np.stack([np.bincount(of, a[:, j], m) for j in range(3)], 1) / c[:, None]; P = mean_(X); f = np.zeros(m); names = {id(p): i for i, p in enumerate(N.set.pieces)}
+    for p, e in pick: k = N.pc == names[id(p)]; d = cKDTree(even(p.edges[e], 400)).query(N.U[k])[0]; np.maximum.at(f, of[k], np.clip(1.25 * (1 - d / reach), 0, 1))
+    old = P.copy(); held = np.zeros(m, bool)
+    for p, off, ed in N.set.holds: k = N.pc == names[id(p)]; held[of[k]] = True
+    f[held] = 0; k = ease(N, P, of, f, rounds)
+    log(f'  evened out along {len(pick)} gathered seams: {len(k)} points, the furthest {np.linalg.norm(P - old, axis=1).max() * 1000:.0f} mm'); return X + (P - mean_(X))[of]
+
+
+unit3 = lambda a: a / np.linalg.norm(a, axis=1, keepdims=True).clip(1e-9)
+
+
+def around(u, p, n=160, wide=1.2):
+    """points p that stand at u (0..1) round a ring: the ring as a smooth closed line, read at any u"""
+    g = np.arange(n) / n; d = np.abs(u[None] - g[:, None]); d = np.minimum(d, 1 - d); w = np.exp(-(d * n / wide) ** 2) + 1e-9 / (d + 1e-3) ** 2; q = (w @ p) / w.sum(1, keepdims=True); q = np.concatenate([q, q[:1]]); return lambda a: np.stack([np.interp(a % 1, np.arange(n + 1) / n, q[:, k]) for k in range(p.shape[1])], 1)
+
+
+def ruffle(N, X, of, pieces, high, long, seed=5, log=print):
+    """S.ruffle = (pieces, metres, cm): the frill above a drawstring is laid by rule, not by the net, which leaves broken corners there: it stands up from its seam as high as it was cut and its edge goes in and out and a little
+    up and down in waves this long, none quite like the next. pieces: strips side by side round the body, the seam along their edge 'a-b'"""
+    m = of.max() + 1; c = np.bincount(of); mean_ = lambda a: np.stack([np.bincount(of, a[:, j], m) for j in range(3)], 1) / c[:, None]; P = mean_(X); old = P.copy(); rng = np.random.default_rng(seed); names = {id(p): i for i, p in enumerate(N.set.pieces)}; at, up = np.full(m, np.nan), np.zeros(m); x0 = 0.; tall = 0.
+    for p in pieces: k = np.where(N.pc == names[id(p)])[0]; u = N.U[k]; lo, hi = u.min(0), u.max(0); at[of[k]] = x0 + u[:, 0] - lo[0]; up[of[k]] = u[:, 1] - lo[1]; x0 += hi[0] - lo[0]; tall = hi[1] - lo[1]
+    k = np.where(np.isfinite(at))[0]; u, h = at[k] / x0, up[k]; low = h < .12; seam = around(u[low], P[k][low]); BP = N.set.B.put(IDLE); nb = normals(BP, N.set.B.T); S = seam(u); t, w, d = nearest(S, BP, N.set.B.T, .1); out = unit3(np.einsum('ij,ijk->ik', w, nb[N.set.B.T[np.maximum(t, 0)]])); e = unit3(np.array([0, 1., 0]) - out * out[:, 1:2])
+    n = int(round(x0 / long)); size = rng.uniform(.4, 1.15, n); size = np.r_[size, size[:1]]; ph = u * n + .22 * np.sin(6.2832 * u * 7) + .15 * np.sin(6.2832 * u * 17 + 1.); a = np.interp(ph % n, np.arange(n + 1), size); v = h / tall; g = high * a * v ** 1.3
+    P[k] = S + e * (h * .0093 + g * .5 * np.sin(6.2832 * ph + 1.1))[:, None] + out * (.0004 + g * (1.05 + np.sin(6.2832 * ph)))[:, None]; P[k[low]] = old[k[low]]; log(f'  a frill of {n} waves: {len(k)} points'); return X + (P - old)[of]
+
+
+def roll(N, X, of, legs, tall, seed=3, log=print):
+    """S.roll = (pieces with the edge 'af-ab' gathered into a band, cm): the last hand's breadth above the band, where the net is a heap, is laid as one clean roll: straight out of the seam and up into the cloth as it hangs"""
+    from scipy.interpolate import LinearNDInterpolator
+    m = of.max() + 1; c = np.bincount(of); mean_ = lambda a: np.stack([np.bincount(of, a[:, j], m) for j in range(3)], 1) / c[:, None]; P = mean_(X); old = P.copy(); BP = N.set.B.put(IDLE); nb = normals(BP, N.set.B.T); names = {id(p): i for i, p in enumerate(N.set.pieces)}; far = 0.; soft = np.zeros(m)
+    for q, p in enumerate(legs):
+        k = np.where(N.pc == names[id(p)])[0]; u = N.U[k]; b0 = u[:, 1].min(); f = LinearNDInterpolator(u, P[of[k]]); g = (np.arange(160) + .5) / 160; line = lambda y: (lambda y: (lambda q: np.nan_to_num(f(np.c_[q[:, 0] + .15 + g * (q[:, 1] - q[:, 0] - .3), y])))(np.array([p.width(v) for v in y])))(np.broadcast_to(y, 160).astype(float))
+        # where the cloth has sunk down on the band there is no room for a roll: there it reaches further up, to where the cloth hangs 3 cm above its seam
+        fall = np.stack([line(b0 + tall + e)[:, 1] for e in range(11)]); foot = line(b0 + .1)[:, 1]; more = np.where((fall > foot + .030).any(0), (fall > foot + .030).argmax(0), 10).astype(float); more = np.max([np.roll(more, e) for e in range(-6, 7)], 0); w = np.exp(-.5 * (np.arange(-14, 15) / 6.) ** 2); more = np.convolve(np.r_[more[-14:], more, more[:14]], w / w.sum(), 'valid'); tg = tall + more
+        s = u[:, 1] - b0; i = s < tall + 18; k, u, s = k[i], u[i], s[i]; wd = np.array([p.width(y + 1e-3) for y in u[:, 1]]); fx = ((u[:, 0] - wd[:, 0]) / (wd[:, 1] - wd[:, 0])).clip(0, 1); top_ = np.interp(fx, g, tg); z = np.clip(np.minimum((s - top_ + 3) / 2.5, (top_ + 7 - s) / 4.5), 0, 1); soft[of[k]] = z; i = s < top_; k, u, s, fx, top_ = k[i], u[i], s[i], fx[i], top_[i]; low = s < .1; A = around(fx[low], P[of[k]][low])(fx); B1, B2 = around(g, line(b0 + tg), wide=2.4)(fx), around(g, line(b0 + tg + 1.4), wide=2.4)(fx)
+        t, w, d = nearest(A, BP, N.set.B.T, .1); out = unit3(np.einsum('ij,ijk->ik', w, nb[N.set.B.T[np.maximum(t, 0)]])); v = np.clip(s / top_, 0, 1)[:, None]; L = tall * .01; tA = unit3(out + np.array([0, .85, 0])) * min(L, .05)      # up and out: straight out, it hung over its own seam and looked torn there
+        tB = unit3(B2 - B1) * L
+        H = (2 * v ** 3 - 3 * v ** 2 + 1) * A + (v ** 3 - 2 * v ** 2 + v) * tA + (-2 * v ** 3 + 3 * v ** 2) * B1 + (v ** 3 - v ** 2) * tB; n = 17; H += out * (.0026 * (.65 + .35 * np.sin(6.2832 * fx * 3 + 2 * q)) * np.sin(6.2832 * (fx * n + .3 * np.sin(6.2832 * fx * 5 + q))) * np.sin(np.pi * v[:, 0]) ** 1.2)[:, None]
+        top = line(b0 + tg); ex = np.stack([np.interp(fx, g, top[:, j]) for j in range(3)], 1); H += v ** 3 * (ex - B1)      # it meets the cloth above exactly where that hangs
+        t, w, d = nearest(H, BP, N.set.B.T, .1); H += out * np.clip(.0032 - np.where(t >= 0, d, 1), 0, .02)[:, None]; H[low] = A[low]; far = max(far, np.linalg.norm(H - P[of[k]], axis=1).max()); P[of[k]] = H
+    ease(N, P, of, soft, 12)
+    log(f'  rolled over {len(legs)} bands, the furthest point went {far * 1000:.0f} mm; reaching {tall + 0:.1f} cm up, {tg.max():.1f} where the cloth had sunk'); return X + (P - old)[of]
+
+
+def iron(N, X, of, pieces, turns=14, log=print):
+    """S.iron = pieces: a net that is crumpled small ends up with single triangles turned over, which are seen as little dark tears. Only those, and the ring round them, are evened out until they look the way their neighbours do"""
+    m = of.max() + 1; c = np.bincount(of); mean_ = lambda a: np.stack([np.bincount(of, a[:, j], m) for j in range(3)], 1) / c[:, None]; P = mean_(X); old = P.copy(); names = [i for i, p in enumerate(N.set.pieces) if p in pieces]; T = of[N.T]; mine = np.isin(N.pc[N.T[:, 0]], names); T = T[mine]; first = None
+    held = np.zeros(m, bool)
+    for p, off, ed in N.set.holds: held[of[N.pc == [i for i, q in enumerate(N.set.pieces) if q is p][0]]] = True
+    ring = lambda a: np.stack([np.bincount(T.ravel(), np.repeat(a[T].mean(1)[:, j], 3), m) for j in range(3)], 1) / np.bincount(T.ravel(), minlength=m).clip(1)[:, None]
+    for _ in range(turns):
+        f = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]); f /= np.linalg.norm(f, axis=1, keepdims=True).clip(1e-12); v = np.stack([np.bincount(T.ravel(), np.repeat(f[:, j], 3), m) for j in range(3)], 1)
+        for _ in range(3): v = ring(unit3(v))
+        bad = (f * unit3(v)[T].mean(1)).sum(1) < .15; first = bad.sum() if first is None else first
+        if not bad.any(): break
+        h = np.zeros(m); h[T[bad]] = 1; h[T[(h[T] > 0).any(1)]] = np.maximum(h[T[(h[T] > 0).any(1)]], .6); h[held] = 0; ease(N, P, of, h, 3)
+    log(f'  triangles turned over: {first}, now {bad.sum()}; the furthest point went {np.linalg.norm(P - old, axis=1).max() * 1000:.0f} mm'); return X + (P - old)[of]
+
+
+def finish(st, N, X, of):
+    """what is put right by hand once the cloth has come to rest"""
+    X = tuck(N, X, of)
+    for q in getattr(st, 'calm', ()): X = calm(N, X, of, *q)
+    if getattr(st, 'lie', None): X = lie(N, X, of, *st.lie)
+    if getattr(st, 'ruffle', None): X = ruffle(N, X, of, *st.ruffle)
+    if getattr(st, 'roll', None): X = roll(N, X, of, *st.roll)
+    if getattr(st, 'iron', None): X = iron(N, X, of, st.iron)
+    return hug(N, X, of, *st.hug) if getattr(st, 'hug', None) else X
+
+
+def after(name):
+    """python cut.py <set> after: finish() once more on the cloth as it came to rest, without hanging it again"""
+    from types import SimpleNamespace; M = load(name); B = Body(M.WHO); st = Set(name, B); M.cut(st, B); f = f'{WORK}/{name}/drape.npz'; z = dict(np.load(f)); N = SimpleNamespace(set=st, **{k: z[k] for k in ('U', 'T', 'pc', 'layer', 'region', 'rim')}); z['X'] = finish(st, N, z['settled'], z['of']); np.savez(f, **z); import view; view.drape(name)
+
+
 TEACH = ('sit', 'run left', 'run right', 'crouch', 'climb', 'bend', 'arms up', 'reach', 'kneel')       # what the cloth does in these poses teaches the points which bones to follow
 
 
@@ -395,21 +502,47 @@ def drape(st, fine=.7, coarse=1.5, log=print, teach=True):
             if nm in skip: continue
             m = D_.afresh(m); D_.go(m, q, k, hold=8, **o); far = slid(m.X()) if nm == 'stands' else ''; say(nm, far)
             if far: raise SystemExit('a garment has come off in the last poses: see S.skip, S.belt')
-        m = D_.afresh(m); r = m.rest(); m.set_rest(r * .8); D_.go(m, IDLE, 50, sub=16, damp=3.5); X = m.X(); st.rest = m.rest()
-    say('settled'); of = m.of; m.free(); X = tuck(N, X, of); return N, hug(N, X, of, *st.hug) if getattr(st, 'hug', None) else X, of
+        m = D_.afresh(m); r = m.rest(); m.set_rest(r * (.8 if not hasattr(st, 'fall') else st.fall[1]))
+        if hasattr(st, 'fall'): D_.go(m, IDLE, 70, sub=16, damp=2.5, slip=st.fall[0])      # S.fall = (friction, creases): he shakes his legs, and cloth that has crept up falls again to where it is tied; of the creases this share stays
+        D_.go(m, IDLE, 50, sub=16, damp=3.5); X = m.X(); st.rest = m.rest()
+    say('settled'); of = m.of; m.free(); st.settled = X; return N, finish(st, N, X, of), of
 
 
 def load(name):
     p = f'{ME}/sets/{name}.py'; sp = importlib.util.spec_from_file_location('set_' + name.replace('-', '_'), p); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
 
 
-def main(name, quick=False):
-    os.makedirs(f'{WORK}/{name}', exist_ok=True); M = load(name); B = Body(M.WHO); st = Set(name, B); M.cut(st, B); N, X, of = drape(st, fine=getattr(M, 'FINE', .7) if not quick else 1.5, teach=getattr(M, 'LEARN', True) and not quick or 'teach' in sys.argv); save(st, N, X, of, f'{WORK}/{name}/drape.npz')
+def inwards(B, pose, X, T):
+    """the share of the cloth whose outer side looks at him: folded over, or twisted. Good breeches have .2 %, a leg that closed twisted 2 to 3"""
+    Y = B.put(pose); a, b, c = X[T[:, 0]], X[T[:, 1]], X[T[:, 2]]; n = np.cross(b - a, c - a); return float(np.linalg.norm(n, axis=1)[(n * normals(Y, B.T)[cKDTree(Y).query((a + b + c) / 3)[1]]).sum(1) < 0].sum() / np.linalg.norm(n, axis=1).sum())
+
+
+def keep(name):
+    """python cut.py <set> keep: this hanging is a good one (somebody looked at drape.jpg): it is kept beside the set, and from now on the set is made from it"""
+    z = dict(np.load(f'{WORK}/{name}/drape.npz')); z.pop('X'); small = lambda v: np.round(v * 1e5).astype(np.int32) if v.dtype.kind == 'f' else v.astype(np.int32) if v.dtype.kind == 'i' else v      # places to a hundredth of a millimetre
+    along = lambda k, v: np.diff(v, axis=0, prepend=v[:1] * 0) if v.ndim and v.dtype == np.int32 else v; np.savez_compressed(f'{ME}/sets/{name}-hung.npz', **{('~' if v.dtype.kind == 'f' else '') + k: along(k, small(v)) for k, v in z.items()})
+
+
+def hung(name, st, fine):
+    """how cloth comes to rest is partly luck: the same leg hangs well, or with its seam twisted and a fold that never opens, and a hair's breadth in his body decides which. So a hanging that was looked at and found good is kept (keep), as long as the set is cut as it was"""
+    f = f'{ME}/sets/{name}-hung.npz'
+    if not os.path.exists(f): return None
+    z = {k.strip('~'): (lambda q: q * 1e-5 if k[0] == '~' else q)(np.cumsum(v, axis=0) if v.ndim and v.dtype.kind == 'i' else v) for k, v in np.load(f).items()}; N = Net(st, fine); same = z['U'].shape == N.U.shape and np.abs(z['U'] - N.U).max() < 2e-4 and (z['T'] == N.T).all()
+    if not same: print('  the pattern has changed since', os.path.basename(f), 'was kept: hung anew'); return None
+    Y = st.B.put(IDLE); n = normals(Y, st.B.T); d, i = cKDTree(Y).query(z['settled']); deep = ((d < .05) & (((z['settled'] - Y[i]) * n[i]).sum(1) < -.003)).mean()
+    if deep > .005: print('  he is another shape since', os.path.basename(f), 'was kept, %.1f %% of the cloth would lie in him: hung anew' % (deep * 100)); return None
+    return z
+
+
+def main(name, quick=False, new=False):
+    os.makedirs(f'{WORK}/{name}', exist_ok=True); M = load(name); B = Body(M.WHO); st = Set(name, B); M.cut(st, B); z = None if quick or new else hung(name, st, getattr(M, 'FINE', .7))
+    if z: np.savez(f'{WORK}/{name}/drape.npz', X=z['settled'], **z); print('  hung as it was kept'); after(name); return st
+    N, X, of = drape(st, fine=getattr(M, 'FINE', .7) if not quick else 1.5, teach=getattr(M, 'LEARN', True) and not quick or 'teach' in sys.argv); save(st, N, X, of, f'{WORK}/{name}/drape.npz'); print('  looking inwards: %.2f %% of the cloth' % (inwards(B, IDLE, X, N.T) * 100))
     import view; view.drape(name); return st
 
 
 def save(st, N, X, of, f):
-    import pickle; e = N.pairs; np.savez(f, X=X, U=N.U, T=N.T, pc=N.pc, of=of, layer=N.layer, region=N.region, thick=N.thick, free=N.free, rim=N.rim, start=np.array(N.start), h=N.h, seams=np.array([len(e)]), **(st.taught or {}), **{f'sa{i}': p[0] for i, p in enumerate(e)}, **{f'sb{i}': p[1] for i, p in enumerate(e)})
+    import pickle; e = N.pairs; np.savez(f, X=X, settled=getattr(st, 'settled', X), U=N.U, T=N.T, pc=N.pc, of=of, layer=N.layer, region=N.region, thick=N.thick, free=N.free, rim=N.rim, start=np.array(N.start), h=N.h, seams=np.array([len(e)]), **(st.taught or {}), **{f'sa{i}': p[0] for i, p in enumerate(e)}, **{f'sb{i}': p[1] for i, p in enumerate(e)})
 
 
-if __name__ == '__main__': sys.path.insert(0, ME); main(sys.argv[1], 'quick' in sys.argv)
+if __name__ == '__main__': sys.path.insert(0, ME); after(sys.argv[1]) if 'after' in sys.argv else keep(sys.argv[1]) if 'keep' in sys.argv else main(sys.argv[1], 'quick' in sys.argv, 'new' in sys.argv)

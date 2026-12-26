@@ -114,7 +114,7 @@ void main(){/* between the guides' points the move is a smooth curve, not a chai
 #endif
  vT=t;vN=n;vP=p.xyz;gl_Position=uVP*p;}`,
 more + `${LEADSKIN16.ext}precision highp float;
-uniform sampler2D uH;uniform vec3 uCam,uRoot,uTip,uWhite,uCA,uCB,uCord;uniform vec4 uHatP;uniform float uPass,uCut,uGrey,uWetH,uAl,uDirt,uMip;
+uniform sampler2D uH;uniform vec3 uCam,uRoot,uTip,uWhite,uCA,uCB,uCord;uniform vec4 uHatP;uniform float uPass,uCut,uGrey,uWetH,uAl,uDirt,uMip,uEye;
 varying vec3 vN,vT,vP,vH;varying vec2 vUV;varying vec4 vK;varying float vD,vA;
 #ifdef CURL16
 varying vec4 vB;varying vec2 vC;uniform vec2 uBend;uniform vec3 uSh;const vec4 DK=vec4(.30,.90,.12,1.04);const float KA=.85;
@@ -166,7 +166,7 @@ if(vA<0.){vec3 Bx=normalize(vB.xyz),Fr=cross(Bx,T)*vK.w;if(vA<-1.001)n=normalize
 #else
 if(dot(n,V)<0.)n=-n;
 #endif
-lsLight(0.);float id=h.g;
+lsLight(0.);if(uEye>.5)lsEye();float id=h.g;
 #ifdef CURL16
 if(vA>=0.)id*=mix(1.,.5,smoothstep(.5,.9,uGrey));/* on a white head the hairs that stand alone are white */
 #endif
@@ -200,7 +200,7 @@ float hole=mix(mix(.35,.42,gr),1.,smoothstep(.20,.80,h.r)),ao=mix(mix(.20,.24,gr
 #else
 float hole=mix(.35,1.,smoothstep(.25,.85,h.r)),ao=mix(AM,1.,smoothstep(0.,.75,oc))*hole;
 #endif
-float j=(id-.5)*.16+(vK.y-.5)*.10;vec3 T2=normalize(T+n*j);
+float j=((id-.5)*.16+(vK.y-.5)*.10)*(1.-.65*uWetH*uEye);vec3 T2=normalize(T+n*j);
 
 #ifdef CURL16
 float r=mix(.42,.23,uWetH);
@@ -208,10 +208,11 @@ float r=mix(.42,.23,uWetH);
 float r=mix(.36,.23,uWetH);
 #endif
 vec3 s=fibre(c,T2,V,lsD,r,see*.6,smoothstep(-.25,.35,dot(n,lsD)));
+if(uEye*uWetH>.01)s=mix(s,s/(1.+12.*s),uWetH);   // wet hair hangs together in locks and shines along them in a band: without this single hairs stood there as white specks
 // light passed from hair to hair: soft, and in the hair's own colour
 float kj=1.-abs(dot(T,lsD)),wr=clamp((dot(normalize(V-T*dot(V,T)),lsD)+1.)*.25,0.,1.);vec3 sc=sqrt(c)*(mix(.085,.13,gr)*SQ*mix(wr,kj,.33));
 #ifdef CURL16
-float tl=dot(T,lsD);sc+=c*(mix(.75,.56,gr)*clamp(dot(n,lsD)*.72+.36,0.,1.)*(.62+.42*sqrt(max(0.,1.-tl*tl))));o=su*(s*hole*mix(.27,.55,gr)*(1.+2.*uWetH)+sc)*mix(.55,1.,ao);
+float tl=dot(T,lsD);sc+=c*(mix(.75,.56,gr)*clamp(dot(n,lsD)*.72+.36,0.,1.)*(.62+.42*sqrt(max(0.,1.-tl*tl))));o=su*(s*hole*mix(.27,.55,gr)*(1.+(2.-1.4*uEye)*uWetH)+sc)*mix(.55,1.,ao);
 #else
 sc+=c*.7*clamp(dot(n,lsD)+.3,0.,1.);o=su*(s*hole*mix(.27,.42,max(gr,uWetH))*(1.+WQ*max(uWetH,gore*.7)*(smoothstep(.62,.95,id)*1.6-.22))+sc)*mix(.55,1.,ao);
 #endif
@@ -219,7 +220,7 @@ sc+=c*.7*clamp(dot(n,lsD)+.3,0.,1.);o=su*(s*hole*mix(.27,.42,max(gr,uWetH))*(1.+
 if(lsU>0.){vec3 lq=(2.*lsHem(n.y)+lsE)*lsE*(lsU*clamp(dot(n,lsQ)*.65+.35,0.,1.));float lt=dot(T2,normalize(lsQ+V)),lw=sqrt(max(0.,1.-lt*lt));o+=lq*(c*.55+sqrt(c)*.030+(vec3(.012,.010,.008)+sqrt(c)*.14)*pow(lw,34.)*hole)*ao*smoothstep(.0,.35,oc+.2*dot(n,lsQ));}
 // the sky and the ground: soft, and as a sheen along the crests
 float sv=dot(T2,V),cv=sqrt(max(0.,1.-sv*sv));vec3 R=normalize(-T2*sv+n*cv*.75+vec3(0.,.12,0.)),e=mix(lsG,lsF,smoothstep(-.30,.55,R.y));
-o+=am*(sqrt(c)*mix(.050,.075,gr)*SQ+c*KA)*ao+(e*e*vec3(1.05,.97,.90)+lsP*lsP*.5)*((mix(vec3(.0072,.0060,.0050),vec3(.0125,.0115,.0105),max(gr,uWetH))*uSh*(1.+4.*uWetH)+c*.34)*pow(max(R.y*.5+.5,0.),2.)*ao*ao*(1.+gr*.5));
+o+=am*(sqrt(c)*mix(.050,.075,gr)*SQ+c*KA)*ao+(e*e*vec3(1.05,.97,.90)+lsP*lsP*.5)*((mix(vec3(.0072,.0060,.0050),vec3(.0125,.0115,.0105),max(gr,uWetH))*uSh*(1.+(4.-3.*uEye)*uWetH)+c*.34)*pow(max(R.y*.5+.5,0.),2.)*ao*ao*(1.+gr*.5));
 // (the game's last colour step cools greys: dark hair would come out blue)
 vec3 wa=vec3(1.10,.955,.90);
 #ifdef BEARD16
@@ -228,6 +229,7 @@ wa=mix(vec3(1.24,.94,.75),vec3(1.06,.97,.93),smoothstep(.02,.30,dot(o,vec3(.3,.5
 #ifdef CURL16
 float lu=dot(o,vec3(.3,.59,.11));wa=mix(mix(vec3(1.22,.94,.76),vec3(1.28,.96,.72),gr),vec3(1.01,.995,1.03),smoothstep(.015,.24,lu))*(1.+.6*gr*(1.-smoothstep(.015,.09,lu)));/* that step cools dark greys far more than light ones: so white stays white, and the grey under it grey; and by the moon or a lamp white hair is what one sees first */
 #endif
+if(uEye>.5){float le=dot(o,vec3(.3,.59,.11)),dk=1.-smoothstep(.0,.055,le);wa=mix(wa,mix(vec3(1.06,.97,.90),vec3(1.50,.95,.52),dk),.9);}   // that step also adds blue to everything dark: by a fire and at dusk his brown hair stood there navy over a brown beard
 gl_FragColor=vec4(post(lsOut(o*wa),vD),(uPass>.5?co/uCut:1.)*uAl);}`);
     return progs[curl];
   }
@@ -256,7 +258,7 @@ gl_FragColor=vec4(post(lsOut(o*wa),vD),(uPass>.5?co/uCut:1.)*uAl);}`);
     const V = L.vp || mVP, pix = 2 / (Math.hypot(V[1], V[5], V[9]) * Math.max(200, gl.drawingBufferHeight));   /* a pixel's size one metre away */
     if (beard) gl.uniform4f(u.uAir, beard.sway[0], beard.sway[1], beard.sway[2], still ? 0 : now % 1000); else gl.uniform4f(u.uAir, cl(air[0], -6, 6) * k, 0, cl(air[2], -6, 6) * k, still ? 0 : now % 1000); gl.uniform4f(u.uGd, N, .06, pix, e.J.wire); gl.uniform1f(u.uMip, cl(Math.log2(Math.max(1, dist * pix * (tx.w || 1024) * (beard ? beard.dense : curl ? e.J.pic.dense : 5.2))), 0, 6));
     const C = o.col || e.col; gl.uniform3fv(u.uRoot, C.root); gl.uniform3fv(u.uTip, C.tip); gl.uniform3fv(u.uWhite, C.white); gl.uniform1f(u.uGrey, C.grey); if (curl === 1) { const b = e.J.pic.bend; gl.uniform2f(u.uCard, e.J.pic.turn, e.J.pic.half); gl.uniform1f(u.uLean, e.J.pic.lean || 0); gl.uniform2f(u.uBend, b ? b[0] : .03, b ? b[1] : 0); gl.uniform3fv(u.uSh, C.sheen || ONE); if (C.cord) gl.uniform3fv(u.uCord, C.cord); } else { if (beard) gl.uniform3fv(u.uSh, C.sheen || ONE); gl.uniform3fv(u.uCA, C.a); gl.uniform3fv(u.uCB, C.b); gl.uniform3fv(u.uCord, C.cord); }
-    gl.uniform1f(u.uWetH, o.wet || 0); gl.uniform1f(u.uDirt, o.dirt || 0); gl.uniform1f(u.uAl, L.a ?? 1); if (o.hat) gl.uniform4f(u.uHatP, o.hat[0], o.hat[1], o.hat[2], 0); else gl.uniform4f(u.uHatP, -99, 0, 0, 0);
+    gl.uniform1f(u.uWetH, o.wet || 0); gl.uniform1f(u.uEye, o.eye || 0); gl.uniform1f(u.uDirt, o.dirt || 0); gl.uniform1f(u.uAl, L.a ?? 1); if (o.hat) gl.uniform4f(u.uHatP, o.hat[0], o.hat[1], o.hat[2], 0); else gl.uniform4f(u.uHatP, -99, 0, 0, 0);
     const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const prev = gl.getParameter(gl.TEXTURE_BINDING_2D), eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING); gl.bindTexture(gl.TEXTURE_2D, tx.t); gl.uniform1i(u.uH, 0);
     enableAttrs(a.aP, a.aO, a.aT, a.aN, a.aU, a.aG); gl.bindBuffer(gl.ARRAY_BUFFER, G.vb); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, G.ib);
     gl.vertexAttribPointer(a.aP, 3, gl.UNSIGNED_SHORT, true, STRIDE, 0); gl.vertexAttribPointer(a.aO, 2, gl.UNSIGNED_BYTE, true, STRIDE, 6); gl.vertexAttribPointer(a.aT, 4, gl.BYTE, true, STRIDE, 8); gl.vertexAttribPointer(a.aN, 4, gl.BYTE, true, STRIDE, 12); gl.vertexAttribPointer(a.aU, 2, gl.UNSIGNED_SHORT, true, STRIDE, 16); gl.vertexAttribPointer(a.aG, 4, gl.UNSIGNED_BYTE, false, STRIDE, 20);
