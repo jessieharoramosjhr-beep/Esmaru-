@@ -485,16 +485,16 @@ function bankRest18(x,y,z){
   return top!==null&&top>SEA+1&&Math.abs(top-y)<.55&&!waterAt(x,top+.05,z)&&
     !bodyBlocked111(x,top+WALK111.skin,z,P.hw,P.h,true);
 }
-function lowBank18(x,y,z){
-  return y>SEA+1&&y<=SEA+3.5&&groundY(x|0,z|0)+1===(y|0)&&standOK(x|0,y|0,z|0)&&
+function lowBank18(x,y,z,high=3.5){
+  return y>SEA+1&&y<=SEA+high&&groundY(x|0,z|0)+1===(y|0)&&standOK(x|0,y|0,z|0)&&
     !accessColl63(x,y,z)&&bankRest18(x,y,z)&&
     !props.some(p=>p.t.block!==false&&Math.hypot(p.cx-x,p.cz-z)<.9);
 }
-function firstBank18(s,boat,route,beds){
+function firstBank18(s,boat,route,beds,far=8,steps=8,high=3.5){
   // Walk back up the same route before considering a different cove.
-  for(let i=-1;i<Math.min(8,route.length);i++){
+  for(let i=-1;i<Math.min(steps,route.length);i++){
     const q=i<0?s:route[i],{x,y,z}=q;
-    if(Math.hypot(x-boat.x,z-boat.z)>=8||!lowBank18(x,y,z))continue;
+    if(Math.hypot(x-boat.x,z-boat.z)>=far||!lowBank18(x,y,z,high))continue;
     if(beds.some(b=>x>=b.x&&x<b.x+1&&z>=b.z-1&&z<b.z+2))continue;
     return q;
   }
@@ -535,31 +535,46 @@ function firstBank18(s,boat,route,beds){
   for(let i=2;i<b.length;i++)if(seen.has(b[i]))return direct;
   return a.concat(b);
  }
- function choose(){const wet=oceanMap(),target=campaignHome70(0).door,C=[];
+ function shores(wet,target){const C=[];
   for(let z=5;z<SZ-5;z+=2)for(let x=5;x<SX-5;x+=2){const y=groundY(x,z)+1,d=Math.hypot(x-target.x,z-target.z);if(y<=SEA+1||y>SEA+5||d<42||d>202||!standOK(x,y,z)||accessColl63(x+.5,y+.02,z+.5))continue;if(CAMP70.homes.some(h=>Math.hypot(h.x+h.W/2-x,h.z+h.D/2-z)<34))continue;let coast=false;for(const [dx,dz]of [[4,0],[-4,0],[0,4],[0,-4],[7,0],[-7,0],[0,7],[0,-7],[5,5],[-5,5],[5,-5],[-5,-5]])if(wet[x+dx+(z+dz)*SX])coast=true;if(coast)C.push({x:x+.5,y:y+.02,z:z+.5,score:Math.abs(d-161)+Math.abs(y-SEA-2)*3
      +Math.max(0,115-d)*2+(lawLOS(x+.5,y+1.55,z+.5,target.x,target.y+1.6,target.z)?26:0)});}
-  C.sort((a,b)=>a.score-b.score);
-  for(const s of C.slice(0,90)){let boat=null;for(let r=3;r<=8&&!boat;r++)for(let k=0;k<16&&!boat;k++){const a=k/16*6.2832,bx=s.x+Math.cos(a)*r,bz=s.z+Math.sin(a)*r;if(!wet[Math.floor(bx)+Math.floor(bz)*SX])continue;for(const yaw of [a+Math.PI/2,a-Math.PI/2,a])if(HH.canoe18.floatable(bx,bz,yaw)){boat={x:bx,z:bz,yaw};break;}}if(!boat)continue;
-   const beds=[];for(let dz=-10;dz<=10&&beds.length<7;dz+=2)for(let dx=-10;dx<=10&&beds.length<7;dx+=2){const x=Math.floor(s.x)+dx,z=Math.floor(s.z)+dz,y=groundY(x,z)+1;if(y<=SEA+1||Math.abs(y-s.y)>3||canPlaceProp(PROP_TYPES.bed,x,y,z,0)!==null||!standOK(x,y,z-1)||beds.some(p=>Math.hypot(p.x-x,p.z-z)<3))continue;beds.push({x,y,z});}if(beds.length!==7)continue;
-   const water=props.find(p=>p.tid==='well'),end=water?{x:water.cx,y:water.y,z:water.cz}:target,t=[Math.floor(end.x),Math.floor(end.y),Math.floor(end.z)],path=findPath(Math.floor(s.x),Math.floor(s.y),Math.floor(s.z),nearGoal(t[0],t[2],t[1],3),...t,28000);if(!path?.length)continue;const route=coastTrack16(s,end,path).map(i=>({x:i%SX+.5,z:Math.floor(i/SX)%SZ+.5,y:Math.floor(i/(SX*SZ))+.02}));const foot=firstBank18(s,boat,route,beds);
+  return C.sort((a,b)=>a.score-b.score);
+ }
+ function berth(s,wet){for(let r=3;r<=8;r++)for(let k=0;k<16;k++){const a=k/16*6.2832,bx=s.x+Math.cos(a)*r,bz=s.z+Math.sin(a)*r;if(!wet[Math.floor(bx)+Math.floor(bz)*SX])continue;for(const yaw of [a+Math.PI/2,a-Math.PI/2,a])if(HH.canoe18.floatable(bx,bz,yaw))return {x:bx,z:bz,yaw};}return null;}
+ function sevenBeds(s){const beds=[];for(let dz=-10;dz<=10&&beds.length<7;dz+=2)for(let dx=-10;dx<=10&&beds.length<7;dx+=2){const x=Math.floor(s.x)+dx,z=Math.floor(s.z)+dz,y=groundY(x,z)+1;if(y<=SEA+1||Math.abs(y-s.y)>3||canPlaceProp(PROP_TYPES.bed,x,y,z,0)!==null||!standOK(x,y,z-1)||beds.some(p=>Math.hypot(p.x-x,p.z-z)<3))continue;beds.push({x,y,z});}return beds;}
+ // The ninety best places, by the rules the landing has always had: an island that answers here keeps its landing. When none of
+ // them will do, HH.landing16 (055zzzzzz5) goes on asking for less, a step at a time, until the island gives one. `got` notes
+ // what a place lacked, so nothing is measured twice.
+ function choose(){const wet=oceanMap(),target=campaignHome70(0).door,C=shores(wet,target),water=props.find(p=>p.tid==='well'),end=water?{x:water.cx,y:water.y,z:water.cz}:target;
+  for(const s of C.slice(0,90)){s.got='berth';const boat=berth(s,wet);if(!boat)continue;
+   s.got='beds';const beds=sevenBeds(s);if(beds.length!==7)continue;
+   s.got='way';const t=[Math.floor(end.x),Math.floor(end.y),Math.floor(end.z)],path=findPath(Math.floor(s.x),Math.floor(s.y),Math.floor(s.z),nearGoal(t[0],t[2],t[1],3),...t,28000);if(!path?.length)continue;const route=coastTrack16(s,end,path).map(i=>({x:i%SX+.5,z:Math.floor(i/SX)%SZ+.5,y:Math.floor(i/(SX*SZ))+.02}));
+   s.got='bank';const foot=firstBank18(s,boat,route,beds);
    if(foot)return{...s,foot,boat,beds,route,wet};
-  }return null;
+  }return HH.landing16.wider({list:C,wet,target,end,boat:berth,beds:sevenBeds,track:coastTrack16,bank:firstBank18});
  }
  PROP_TYPES.shorecache18={...PROP_TYPES.tally70,id:'shorecache18',cat:'Hidden',label:'The canoe cargo',block:false};
  PROP_TYPES.shorecamp18={...PROP_TYPES.tally70,id:'shorecamp18',cat:'Hidden',label:'The landing windbreak',w:3,d:2,hc:3,block:false,light:0,emit:0,parts:[[-1.35,1.05,-1,.11,2.1,.11,[.34,.23,.14],0],[1.35,1.05,-1,.11,2.1,.11,[.34,.23,.14],0],[-1.35,.8,1,.11,1.6,.11,[.34,.23,.14],0],[1.35,.8,1,.11,1.6,.11,[.34,.23,.14],0],[0,2.05,-.15,2.9,.07,1.8,[.65,.55,.38],0],[0,1.05,-.82,2.8,1.8,.055,[.52,.43,.3],0]]};
- function begin(){const s=choose();if(!s){errors.push('No reachable coastal landing was found.');toast('shore18','The coastal start could not be prepared on this island. Your story has been kept.',6500);return false;}
+ // Nothing in here may end the start. A start that was given up left the player in the village as Mateo, without the three days
+ // that are Lisuna's (Jessie, 24 Dec 2026). Whatever goes wrong is noted, and her night begins all the same.
+ const sure=(what,f)=>{try{return f()}catch(e){errors.push(what+': '+(e&&e.message||e));return null}};
+ function begin(){
+  const s=sure('The landing',()=>HH.shore18.choose())||sure('The last landing',()=>{const w=props.find(p=>p.tid==='well'),d=campaignHome70(0).door;return HH.landing16.bare({wet:oceanMap(),end:w?{x:w.cx,y:w.y,z:w.cz}:d})})
+    ||{x:P.x,y:P.y,z:P.z,foot:{x:P.x,y:P.y,z:P.z},boat:null,beds:[],wet:null,route:[{x:P.x,y:P.y,z:P.z},{x:P.x,y:P.y,z:P.z}]};
   const foot=s.foot;
   R={...fresh(),on:true,land:{x:foot.x,y:foot.y,z:foot.z},route:s.route,firstArrival:dayCount,lisuna:HH.firstNight.take()};
   if(R.lisuna){
-    R.aulinai=HH.firstStrand.choose(s,s.wet);
+    if(s.wet)R.aulinai=sure('The first strand',()=>HH.firstStrand.choose(s,s.wet));
     if(R.aulinai)R.aulinai.dna=Object.assign(randomDNA('f',{skin:.12}),{fat:.01,fit:.06,hair:{style:'bob',col:0},skinRGB:[.72,.668,.604]});
   }
   for(const k of ['bread','log']){const n=Math.min(k==='bread'?48:4,town.stock[k]||0);R.cargo[k]=n;stockAdd(k,-n);}
   for(const p of props.filter(p=>p.campaignBed70||p.tid==='timber70'))removeProp(p);
-  for(let i=0;i<CREW112.length;i++){const a=campaignPerson70(CREW112[i]);if(!a)continue;const p=s.beds[i],bed=addProp('bed',p.x,p.y,p.z,0,{});bed.campaignBed70=uid68(a);a.v.home=bed.id;a.v.job=null;a.v.path=null;a.v.gk=null;Object.assign(a,{x:p.x+.5,y:p.y+.02,z:p.z-.5,vx:0,vz:0,hidden:false});a.v.sleeping=false;R.crew[String(uid68(a))]={x:a.x,y:a.y,z:a.z};}
+  for(let i=0;i<CREW112.length;i++){const a=campaignPerson70(CREW112[i]);if(!a)continue;const p=s.beds[i],at=p?{x:p.x+.5,y:p.y+.02,z:p.z-.5}:s.stand?.[i]||foot;
+   if(p){const bed=addProp('bed',p.x,p.y,p.z,0,{});bed.campaignBed70=uid68(a);a.v.home=bed.id;}else a.v.home=0;
+   a.v.job=null;a.v.path=null;a.v.gk=null;Object.assign(a,{x:at.x,y:at.y,z:at.z,vx:0,vz:0,hidden:false});a.v.sleeping=false;R.crew[String(uid68(a))]={x:a.x,y:a.y,z:a.z};}
   const gil=campaignPerson70('Gil');
-  const cache=HH.life1205.spot(s.x+2,s.z+2,5);if(cache)addProp('shorecache18',Math.floor(cache[0]),Math.floor(cache[1]),Math.floor(cache[2]),0,{});
-  HH.canoe18.install({...s.boat,land:R.land});Object.assign(P,{x:foot.x,y:foot.y,z:foot.z,vx:0,vy:0,vz:0,onGround:true,flying:false,inWater:false,headWater:false,yaw:Math.atan2(-(s.boat.x-foot.x),-(s.boat.z-foot.z)),pitch:-.5});spawnPt={x:P.x,y:P.y,z:P.z};if(gil){placeGilTimber70();R.crew[String(uid68(gil))]={x:gil.x,y:gil.y,z:gil.z};}
+  const cache=sure('The cargo',()=>HH.life1205.spot(s.x+2,s.z+2,5));if(cache)addProp('shorecache18',Math.floor(cache[0]),Math.floor(cache[1]),Math.floor(cache[2]),0,{});
+  if(s.boat)HH.canoe18.install({...s.boat,land:R.land});Object.assign(P,{x:foot.x,y:foot.y,z:foot.z,vx:0,vy:0,vz:0,onGround:true,flying:false,inWater:false,headWater:false,yaw:s.boat?Math.atan2(-(s.boat.x-foot.x),-(s.boat.z-foot.z)):P.yaw,pitch:-.5});spawnPt={x:P.x,y:P.y,z:P.z};if(gil){placeGilTimber70();R.crew[String(uid68(gil))]={x:gil.x,y:gil.y,z:gil.z};}
   NAV69.target=null;VX84.lfDone=true;CITY112.intro=null;OPEN105.hold=false;uncover105();for(const h of CAMP70.homes)setHomeLight70(h,true);R.nightsFrom=Infinity;CAMP70.supper.day=dayCount+1;
   if(R.lisuna?.pending){R.lookout16=lookoutIndex();saveGame(false);night();return true}
   return dawn();
@@ -775,7 +790,7 @@ function firstBank18(s,boat,route,beds){
   R.lisuna={pending:true,...state};
   return saveGame(false);
  }
- HH.shore18={nightSave,landingMemory16,lookoutIndex,oceanMap,checkStrand:()=>HH.firstStrand.check(R),active,early,cargoCount,board,unload,buildCamp,guide,contact,acceptContact:contactUnderstood,film,state:()=>JSON.parse(JSON.stringify(R)),place:(id,x,y,z)=>{const p=R.crew[id];if(p){p.x=x;p.y=y;p.z=z;}return !!p;} /* a new standing place for one of the crew (CLEAR16, 055zzzzzv) */,errors};
+ HH.shore18={choose,nightSave,landingMemory16,lookoutIndex,oceanMap,checkStrand:()=>HH.firstStrand.check(R),active,early,cargoCount,board,unload,buildCamp,guide,contact,acceptContact:contactUnderstood,film,state:()=>JSON.parse(JSON.stringify(R)),place:(id,x,y,z)=>{const p=R.crew[id];if(p){p.x=x;p.y=y;p.z=z;}return !!p;} /* a new standing place for one of the crew (CLEAR16, 055zzzzzv) */,errors};
 
 })();
 /* ===================== [THE SHORE v1.8] END ===================== */
