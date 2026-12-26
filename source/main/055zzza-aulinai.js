@@ -47,7 +47,8 @@ HH.firstStrand=(()=>{
     // Keep her out of settlement notices and funeral jobs until the player returns.
     if(!site.placed){
       const dna=site.dna||randomDNA('f',{skin:.12});
-      Object.assign(dna,{storyWear16:'Aulinai',islandBorn115:true,hhOriginalAge:19,fat:.01,fit:.06,hair:{style:'bob',col:0},skinRGB:[.72,.668,.604]}); /* one of the Pale, as in her nights (055zzzb): named, so her body has her own face, hair and clothes too */
+      Object.assign(dna,{fat:.01,fit:.06,hair:{style:'bob',col:0},skinRGB:[.72,.668,.604],storyWear16:'Aulinai',islandBorn115:true,hhOriginalAge:19}); /* one of the Pale, as in her nights (055zzzb), in her own body and dress for whoever finds her (055zzz7b) */
+      site.dna=dna;
       const body=addProp('body',x,y,z,0,{victim:'Aulinai',bodyAge63:19,bodyDNA63:dna,dayDied:shore.firstArrival,
         bornDay:shore.firstArrival,murdered:true,unseen:false,byPlayer:false,found:false});
       if(!body)return;

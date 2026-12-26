@@ -40,13 +40,41 @@ vec3 lsLin(vec3 c){return c*(c*(c*.305306+.682171)+.012523);}
 float lsSh(float v){return v>.30?.30+.27*(1.-exp((.30-v)/.27)):v;}
 vec3 lsOut(vec3 l){l=max(l,vec3(1e-6));float m=max(l.r,max(l.g,l.b));vec3 d=pow(mix(l*(lsSh(m)/m),vec3(lsSh(l.r),lsSh(l.g),lsSh(l.b)),.35),vec3(.4545));
  vec3 c=d*(.563+d*(1.2485+d*(-4.7147+d*5.5541)));float y=dot(c,vec3(.3,.59,.11));float nb=uLk.x*lsBr*(1.-.8*smoothstep(5.5,10.,l.r/l.b));return max(vec3(y)+(c-y)*(1.3312+1.*nb),vec3(0.))*vec3(.8845,1.,1.1154)*mix(vec3(1.),vec3(1.16,1.,.62),nb);}
+// People close together round a small light (055zzzzzw: the supper on the ground; Jessie, 25 Dec: "it should have shadows, lighting, physics"). uLsO: bodies and hands as balls, uLsK of them; uLsM: how much
+// sky the place lets in, which lamps are small ones (their reach is under this), and the middle of the ring. They stand in each other's light, close off the sky low down, and a small flame falls off fast.
+// uLsK is 0 everywhere else, and nothing here is worked out.
+uniform float uLsK;uniform vec4 uLsM,uLsO[12];
+float lsHide(vec3 w,vec3 p){vec3 d=p-w;float r2=max(dot(d,d),1e-4),s=1.;for(int i=0;i<12;i++){if(float(i)>=uLsK)break;vec4 o=uLsO[i];vec3 e=o.xyz-w;float m=dot(e,e)/(o.w*o.w),t=dot(e,d)/r2;if(t>.02&&t<.98&&m>1.2)s*=mix(1.,smoothstep(o.w*.55,o.w*1.25,length(e-d*t)),smoothstep(1.2,2.,m));}return s;}
+float lsRoof(vec3 w){float s=1.;for(int i=0;i<12;i++){if(float(i)>=uLsK)break;vec4 o=uLsO[i];vec3 e=o.xyz-w;float q=o.w*o.w/max(dot(e,e),1e-4);
+#ifdef LSOWN
+ s*=1.-.80*min(q,1.);
+#else
+ s*=1.-.62*min(q,1.)*(1.-smoothstep(.55,.95,q));
+#endif
+ }return s;}
+#ifdef LSOWN
+float lsOwn(vec4 p,inout vec3 d);   // the program has its own way of telling what a lamp reaches
+#endif
 void lsLight(float thin){lsOil=1.;lsBr=0.;lsT=1.;lsBy=-9.;lsQ=vec3(0.,1.,0.);lsE=lsL=vec3(0.);lsU=0.;
 #ifdef L116Q
  if(uL116On>.5){vec3 b=uSky*uLevel*uKeyStrength;float a=uAmbient*(.72+.28*L116S)*mix(.75,1.,smoothstep(.40,.85,uLevel));
   lsG=max(uL116G*b,vec3(.64,.62,.58)*a);lsF=max(uL116F*b,vec3(.82,.90,1.06)*a);lsC=uL116C*b;lsC=lsTone(lsC,mix(.50,1.,smoothstep(.45,.85,lsC.b/max(lsC.r,1e-4))));lsD=uL116D;lsS=L116S;
-  vec3 q=vec3(0.);float s=0.;for(int i=0;i<${LAMPS};i++){vec4 p=uL116PL[i];if(p.w>0.){vec3 d=p.xyz-vL116W;float r2=dot(d,d),R2=p.w*p.w;if(r2<R2){float f=1.-r2/R2;f*=f/(1.+r2*.05);vec3 c=uL116PC[i].rgb*f;c*=1.-.5*smoothstep(1.05,1.45,c.b/max(c.r,1e-4));lsE+=c;q+=d*(c.r*inversesqrt(r2+1e-4));s+=c.r;}}}
+  float lsNr=0.;if(uLsK>.5){vec2 m=vL116W.xz-uLsM.zw;lsNr=1.-smoothstep(6.,14.,dot(m,m));if(lsNr>0.){float k=mix(1.,uLsM.x*sqrt(lsRoof(vL116W)),lsNr);lsF*=k;lsG*=k;
+#ifdef LSOWN
+  lsS*=mix(1.,.40,lsNr);   // a sun this low only grazes what lies flat
+#else
+  lsS*=mix(1.,.75,lsNr);
+#endif
+  }}
+  vec3 q=vec3(0.);float s=0.;for(int i=0;i<${LAMPS};i++){vec4 p=uL116PL[i];if(p.w>0.){vec3 d=p.xyz-vL116W;float r2=dot(d,d),R2=p.w*p.w;if(r2<R2){float f=1.-r2/R2;f*=f/(1.+r2*.05);if(lsNr>0.){
+#ifdef LSOWN
+ f*=lsOwn(p,d);r2=dot(d,d);
+#else
+ f*=mix(1.,lsHide(vL116W,p.xyz)*(p.w<uLsM.y?2.2/(1.+r2*1.7):1.),lsNr);
+#endif
+ }vec3 c=uL116PC[i].rgb*f;c*=1.-.5*smoothstep(1.05,1.45,c.b/max(c.r,1e-4));lsE+=c;q+=d*(c.r*inversesqrt(r2+1e-4));s+=c.r;}}}
   if(s>1e-4){float l=length(q);lsQ=q/max(l,1e-4);lsU=l/s;}
-  float co=smoothstep(1.,1.4,lsE.b/max(lsE.r,1e-4)),te=mix(.30,1.,co);lsP=lsTone(lsE*.20+L116B*uBounce,te);lsE=lsTone(lsE,te)*mix(.92,.80,co);lsL=lsE*lsE;
+  float co=smoothstep(1.,1.4,lsE.b/max(lsE.r,1e-4)),te=mix(.30,1.,co);lsP=lsTone(lsE*.20+L116B*uBounce,te);lsE=lsTone(lsE,te)*mix(.92,.80,co);lsL=lsE*lsE;l116Pz=lsE;
   if(thin>.02)lsT=l116sh(vL116W+uL116D*.06,uL116D);
  }else
 #endif
@@ -92,7 +120,9 @@ vec3 lsBend(vec3 n,vec2 b){return normalize(n+lsT_*b.x-lsB_*b.y);}` : ''}
   api.lamp = function (u, L) {   /* the light uniforms every program here shares */
     gl.uniform3fv(u.uLight, (L.lab && L.lab.key) || skyState().sd || KEY); gl.uniform3fv(u.uSky, L.sc || ONE); gl.uniform1f(u.uAmbient, L.amb ?? .4); gl.uniform1f(u.uLevel, L.lvl ?? 1);
     gl.uniform1f(u.uKeyStrength, L.sunF ?? 1); gl.uniform1f(u.uBounce, L.bl || 0); setFogU(api._pr, L.fogNear ?? 40, L.fogFar ?? 200, L.fogCol || FOG); if (u.uSkyCol) gl.uniform3fv(u.uSkyCol, ONE);
+    if (u.uLsK) { const q = api.near; gl.uniform1f(u.uLsK, q ? q.n : 0); if (q) { gl.uniform4fv(u.uLsM, q.m); gl.uniform4fv(u['uLsO[0]'] || u.uLsO, q.a); } }
   };
+  api.near = null;   /* { n, a: Float32Array(48), m: Float32Array(4) }: who sits round a small light, for a scene that wants it (055zzzzzw) */
   const WHITE = [.475, .425, .365], KEY = [.4, .8, -.45], ONE = [1, 1, 1], FOG = [.6, .7, .8];
   const use = pr => { api._pr = pr; gl.useProgram(pr.p); return pr; };
   /* ---------- skin and the cloth she wears on it (points in rest space, 26 bones, six expressions) ---------- */
@@ -102,7 +132,7 @@ vec3 lsBend(vec3 n,vec2 b){return normalize(n+lsT_*b.x-lsB_*b.y);}` : ''}
   api.skin = function () {
     if (sp) return sp;
     return sp = mkProg(`precision highp float;
- attribute vec3 aP;attribute vec4 aN;attribute vec2 aUV;attribute vec4 aJ,aW,aK,aS;uniform mat4 uVP;uniform vec3 uCam,uO[26];uniform vec4 uEyeM,uLipM;uniform float uOpen;${MORPH}
+ attribute vec3 aP;attribute vec4 aN;attribute vec2 aUV;attribute vec4 aJ,aW,aK,aS;uniform mat4 uVP;uniform vec3 uCam,uO[26];uniform vec4 uEyeM,uLipM;uniform float uOpen,uLift;uniform vec4 uRot;${MORPH}
  varying float vOl;varying vec3 vInjury;varying vec2 vUV;varying vec3 vN,vP;varying float vD;varying vec4 vK,vC;
  ${rig97BoneSrc()}
  mat3 m3(mat4 m){return mat3(m[0].xyz,m[1].xyz,m[2].xyz);}
@@ -114,13 +144,16 @@ vec3 lsBend(vec3 n,vec2 b){return normalize(n+lsT_*b.x-lsB_*b.y);}` : ''}
  if(wt>.004&&wl>.004){float s=dot(vec4(equal(aJ,vec4(20.))),aW)>0.?1.:0.;mat4 T=boneAt(18.+s*2.);vec3 o=uO[int(18.5+s*2.)],y=normalize(T[1].xyz),q=(T*vec4(p0-o,1.)).xyz-T[3].xyz,
   k=(boneAt(4.+s*2.)*vec4(p0-uO[int(4.5+s*2.)],1.)).xyz-T[3].xyz;q-=y*dot(q,y);k-=y*dot(k,y);vec3 r=mix(k,q,wt/(wt+wl));float L=length(q);p.xyz+=r*(L/max(length(r),L*.25)-1.)*(wt+wl);}
  mat3 R=m3(A)*aW.x+m3(B)*aW.y+m3(C)*aW.z+m3(D)*aW.w;vN=normalize(R*aN.xyz);vC=vec4(R*aS.xyz,aS.w);
+ if(abs(uRot.w)>.001){vec4 tk=(1.-step(1.5,aJ))+step(10.5,aJ)*(1.-step(12.5,aJ));p.xyz+=vN*uRot.w*.034*dot(tk,aW);}   // the dead swell, then fall in, and the cloth on them with them
  vInjury=vec3(1.-smoothstep(.24,1.,length((aP-uEyeM.xyz)/uEyeM.w)),1.-smoothstep(.25,1.,length((aP-uLipM.xyz)/uLipM.w)),aP.y);
  vK=vec4(aN.w*(aK.w>.2?mix(.12,1.,uOpen):1.),aK.xyz);vP=p.xyz;/* no light in a closed mouth */vUV=aUV;vD=length(p.xyz-uCam);gl_Position=uVP*p;
  /* a face is oilier than a neck. It goes over under the chin, and behind the jaw below the ear, not at the seam between the two skins, where it lay as a wet streak */
- float oy=uLipM.y-.085+.07*smoothstep(uLipM.z+.035,uLipM.z+.07,aP.z);vOl=smoothstep(oy,oy+.05,aP.y);}`,
+ float oy=uLipM.y-.085+.07*smoothstep(uLipM.z+.035,uLipM.z+.07,aP.z);vOl=smoothstep(oy,oy+.05,aP.y);
+ // Cloth keeps in front of the skin it lies on. A dress sewn to stand in is three millimetres off the skin; bent over somebody's arms, her chest came through it. uLift, in metres, moves only its depth toward the eye.
+ if(uLift>0.){vec4 q=uVP*vec4(mix(p.xyz,uCam,min(.5,uLift/vD)),1.);gl_Position.z=q.z/q.w*gl_Position.w;}}`,
  `${api.ext}precision highp float;
  uniform sampler2D uMap,uNrm;uniform vec3 uCam;uniform float uPale16,uEyes16,uInjury,uDirt,uBlood,uWet,uAlpha,uFeet,uKind,uRough;uniform vec4 uGrain;
- varying float vOl;varying vec3 vInjury;varying vec2 vUV;varying vec3 vN,vP;varying float vD;varying vec4 vK,vC;${FOGF}${api.glsl}
+ uniform vec4 uRot;varying float vOl;varying vec3 vInjury;varying vec2 vUV;varying vec3 vN,vP;varying float vD;varying vec4 vK,vC;${FOGF}${api.glsl}
  uniform sampler2D uBrdT;uniform vec4 uBrdA,uBrdB;uniform vec3 uBrdC,uBrdS,uBrdR;   // a beard's roots (BEARDLOOK16, 055zzz6zc): which kind; shade, how dark the roots are, how long, how close; and for moustache, chin and cheeks apart how much of the shade and of the roots. All zero: none
  float lsNh(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
  float lsNo(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(lsNh(i),lsNh(i+vec2(1.,0.)),f.x),mix(lsNh(i+vec2(0.,1.)),lsNh(i+vec2(1.,1.)),f.x),f.y);}   // patches of dirt and blood of every size
@@ -138,6 +171,9 @@ vec3 lsBend(vec3 n,vec2 b){return normalize(n+lsT_*b.x-lsB_*b.y);}` : ''}
   if(d>.01){vec3 a=vec3(texture2D(uBrdT,vec2(q.x,clamp(q.y,.004,.996)*.5+.5)).gb,0.);a.z=max(0.,1.-a.x-a.y);float sh=dot(a,uBrdS),rt=dot(a,uBrdR),w=${der ? 'lsW' : 'vD*.55'},n=.5+.5*lsNo(vUV*130.),k=(1.-(1.-lsRoot(vUV*390.,w,d,(uBrdB.z*rt),3.))*(1.-.9*lsRoot(vUV*390.+vec2(.47,.53),w,d*.85,(uBrdB.z*rt),11.)));k=mix(k,d*(uBrdB.z*rt)*.22,smoothstep(.35,.9,w));
    c=mix(c,c*mix(vec3(1.),vec3(.36,.29,.25),min(1.,uBrdB.x*sh)),smoothstep(.0,.9,d)*(.80+.20*n));c=mix(c,uBrdC,k*uBrdB.y*rt*.86);ro=min(1.,ro+.12*d*uBrdB.x*sh);}}
  c=mix(c,vec3(.135,.044,.064),vInjury.x*uInjury*.65);c=mix(c,vec3(.21,.009,.006),vInjury.y*smoothstep(.45,.9,uInjury));
+ // The dead who have a model of their own keep it while they decay (it used to change to the stock body the second they died): the same stages as ROT16 has on the stock one, in patches of every size.
+ if(uRot.x+uRot.y+uRot.z>.001){vec2 q=vUV*(uKind<.5?7.:22.);float gm=lsNo(q)*.55+lsNo(q*3.3+5.)*.30+lsNo(q*9.1+2.)*.15,sk=(1.-cl)*step(uKind,1.5),dz=clamp(uRot.z,0.,1.);vec3 s=mix(c,c*vec3(.74,.84,.66)*(.80+.40*gm),uRot.x);
+  s=mix(s,vec3(.2,.17,.12)*(.70+.60*gm),uRot.y*.85*smoothstep(.15,.6,gm+uRot.y*.5));s=mix(s,vec3(.4,.28,.17)*(.75+.45*gm),dz*.9);c=mix(c*(1.-(uRot.x*.10+uRot.y*.35+dz*.25)*(.7+.6*gm)),s,sk);ro=mix(ro,.62,dz*sk);}
  float h=vP.y-uFeet,grain=0.,stain=0.;if(uDirt+uBlood>.002){vec2 q=vUV*(uKind<.5?46.:150.);float a=lsNo(q*.23+3.),b=lsNo(q),d=lsNo(q*3.7+9.);grain=clamp(a*.9+b*.7+d*.4-.5,0.,1.);
   float s=a*.62+b*.26+d*.12,k=1.-.62*clamp(uBlood,0.,1.);stain=uBlood*smoothstep(k-.03,k+.05,s+.10*step(.80,b)*d)*(.72+.28*d)*smoothstep(.4,.9,h)*(1.-smoothstep(1.4,1.7,h));}
  float dirt=clamp(uDirt*(.3+.4*grain)*(.2+.8*(1.-smoothstep(.1,.9,h))),0.,.65);stain=clamp(stain,0.,.92);

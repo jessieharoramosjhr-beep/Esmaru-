@@ -6,6 +6,7 @@ import json, sys, os, hashlib, numpy as np
 from scipy.spatial import cKDTree
 HERE = os.path.dirname(os.path.abspath(__file__)); WEAR = os.path.join(HERE, '../../game/characters/wear/')
 SWAY = 36                                  # the byte of a point that says how far it swings (pack.py, PT)
+ARMS = [3, 4, 5, 6, 18, 19, 20, 21]        # the joints of both arms
 EDGE, DEEP = .022, .055                    # m: this far from every edge of the coat the doublet stays drawn; no further under it than this
 
 
@@ -20,10 +21,24 @@ def rays(P, D, X, T, far, N):
     return hit
 
 
-def rim(X, T):
-    """the points on the open edges of a garment (points in one place are one point)"""
+def rim(X, T, N):
+    """the points on the open edges of a garment (points in one place are one point), and which way the cloth faces there"""
     _, w = np.unique(np.round(X * 5e3).astype(np.int64), axis=0, return_inverse=True); w = w.reshape(-1); e = np.sort(np.concatenate([w[T[:, [0, 1]]], w[T[:, [1, 2]]], w[T[:, [2, 0]]]]), 1); e = e[e[:, 0] != e[:, 1]]; u, n = np.unique(e, axis=0, return_counts=True)
-    on = np.unique(u[n == 1]); return X[np.isin(w, on)]
+    on = np.isin(w, np.unique(u[n == 1])) & np.isin(np.arange(len(X)), T); return X[on], N[on]
+
+
+def by_edge(P, D, E, far):
+    """is an edge of the coat this near, on cloth that faces the same way? The hem of a short sleeve lies against the ribs while the arm hangs: the ribs are not at that edge, and are seen when it lifts"""
+    X, N = E; t = cKDTree(X); return np.array([bool(q) and bool((N[q] @ d > .25).any()) for q, d in zip(t.query_ball_point(P, far), D)])
+
+
+def band_(P, band): lo, hi, x, front = band; return (P[:, 1] > lo) & (P[:, 1] < hi) & (np.abs(P[:, 0]) > x) & (P[:, 2] > -front)
+
+
+def pit(hide, P, band):
+    """the skin under the arms: between two heights and further than this from the middle, a garment that never comes off is closed all round, so none of it is drawn; and what it wears there under a coat is drawn only without the coat.
+    band = (low, high, how far from the middle, how far to the front), metres (a set's PIT; in front the coat stands open, and the doublet is seen); it also stands in the set's json as "pit", for the command below"""
+    h = hide.copy(); h[band_(P, band)] = 255; return h
 
 
 def split(j, raw, over='coat', what=('doublet', 'tunic', 'shirt'), log=print):
@@ -37,12 +52,14 @@ def split(j, raw, over='coat', what=('doublet', 'tunic', 'shirt'), log=print):
         for k in ('near', 'far'): m[k].append(lists[k][g[k][0]:g[k][0] + g[k][1]].reshape(-1, 3))
     for m in merged:
         for k in ('near', 'far'): m[k] = np.concatenate(m[k])
-    coat = next(m for m in merged if m['part'] == U)['near']; edge = cKDTree(rim(X, coat)); out = []; saved = 0; cov = np.zeros(n, bool); who = np.unique(np.concatenate([m['near'].ravel() for m in merged if names[m['part']] in what] or [np.zeros(0, int)]))
-    if len(who): cov[who] = rays(X[who], N[who] / np.linalg.norm(N[who], axis=1, keepdims=True).clip(1e-6), X, coat, DEEP, N) & (edge.query(X[who])[0] > EDGE)
+    coat = next(m for m in merged if m['part'] == U)['near']; edge = rim(X, coat, N); out = []; saved = 0; cov = np.zeros(n, bool); who = np.unique(np.concatenate([m['near'].ravel() for m in merged if names[m['part']] in what] or [np.zeros(0, int)]))
+    if len(who): open_ = by_edge(X[who], N[who], edge, EDGE); cov[who] = rays(X[who], N[who] / np.linalg.norm(N[who], axis=1, keepdims=True).clip(1e-6), X, coat, DEEP, N)
+    # under a hanging arm both garments are pushed into folds and the lower one may lie outside the coat, so nothing finds the coat over it; there the set's own band counts (PIT, see pit)
+    if len(who): arm = (np.isin(pt[who, 28:32], ARMS) * pt[who, 32:36]).sum(1) / 255.; ribs = band_(X[who], j['pit']) & (arm < .75) if 'pit' in j else np.zeros(len(who), bool); cov[who] = cov[who] & ~open_ | ribs
     # never where the coat swings: under its skirts the doublet stays, for it looks out when he runs
     if len(who): cu = np.unique(coat); sway = pt[:, SWAY].astype(float) / 255; belt = [q for q in range(len(names)) if names[q] in ('belt', 'sash')]; low = np.median(X[pt[:, SWAY + 2] == belt[0], 1]) + .01 if belt else -9.; cov[who] &= (sway[cu][cKDTree(X[cu]).query(X[who])[1]] < .03) & (X[who, 1] > low)
     # a doublet's own points may face a fold; a point is under the coat when most of those round it are
-    if len(who): t = cKDTree(X[who]); cov[who] = np.array([cov[who[q]].mean() > .6 for q in t.query_ball_point(X[who], .012)]) & (edge.query(X[who])[0] > EDGE)
+    if len(who): t = cKDTree(X[who]); cov[who] = np.array([cov[who[q]].mean() > .6 for q in t.query_ball_point(X[who], .012)]) & ~open_ | ribs
     for m in merged:
         if names[m['part']] not in what: out.append(m); continue
         c = {k: cov[m[k]].all(1) for k in ('near', 'far')}
@@ -59,6 +76,7 @@ def split(j, raw, over='coat', what=('doublet', 'tunic', 'shirt'), log=print):
 
 if __name__ == '__main__':
     name = sys.argv[1]; f = WEAR + name; j = json.load(open(f + '.json')); raw = open(f + '.bin', 'rb').read(); j, raw = split(j, raw, *(sys.argv[2:3]))
+    if 'pit' in j: a, m = j['blocks']['hide']; w = name.split('@')[1] if '@' in name else j['who']; s = json.load(open(WEAR + f'../people/{w}.json'))['blocks']['skin']; P = np.frombuffer(open(WEAR + f'../people/{w}.bin', 'rb').read()[s[0]:s[0] + s[1]], np.uint8).reshape(-1, 48)[:, :12].copy().view('<f4'); h = np.frombuffer(raw[a:a + len(P)], np.uint8); raw = raw[:a] + pit(h, P, j['pit']).tobytes() + raw[a + len(P):]
     v = hashlib.md5(raw + open(WEAR + name.split('@')[0] + '-fold.jpg', 'rb').read()).hexdigest()[:8]; j['pics'] = v; open(f + '.bin', 'wb').write(raw); json.dump(j, open(f + '.json', 'w'), separators=(',', ':')); s = json.load(open(WEAR + 'sets.json'))
     if name in s: s[name]['v'] = v; json.dump(s, open(WEAR + 'sets.json', 'w'), indent=1)
     print(' ', name, v)

@@ -14,6 +14,8 @@
 | [docs/concepts/lisuna/front.png](../../concepts/lisuna/front.png) | 684140 |
 | [docs/concepts/lisuna/portrait.png](../../concepts/lisuna/portrait.png) | 731705 |
 | [docs/concepts/lisuna/rear.png](../../concepts/lisuna/rear.png) | 666282 |
+| [docs/concepts/mateo/body-sheet.png](../../concepts/mateo/body-sheet.png) | 1975419 |
+| [docs/concepts/mateo/character-sheet.png](../../concepts/mateo/character-sheet.png) | 2210696 |
 | [docs/concepts/mateo/outfit-sheet.png](../../concepts/mateo/outfit-sheet.png) | 1889607 |
 | [docs/concepts/ralena-memory/README.md](../../concepts/ralena-memory/README.md) | 1038 |
 | [docs/concepts/ralena-memory/struggle-reference.jpg](../../concepts/ralena-memory/struggle-reference.jpg) | 257901 |

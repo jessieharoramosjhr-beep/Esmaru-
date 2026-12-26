@@ -360,15 +360,17 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
       for (let b = 0; b < 5; b++) { G[o + b * 4] = W[b]; for (let c = 0; c < 3; c++) G[o + b * 4 + 1 + c] = [x, y, z][c] - O[B5[b]][c]; } const l = Math.hypot(x, z - zc) || 1, v = cl((y0 - y) / H, 0, 1); G[o + 20] = x / l; G[o + 21] = (z - zc) / l; G[o + 22] = (.006 + .22 * Math.pow(v, 1.3) * (1.3 - .5 * fr)) * K; G[o + 23] = (.004 + .042 * v) * K; }
   }
   const LEG = [0, 7, 9, 8, 10];
-  function follow(pc, B, sc, hard) {
-    const G = pc.leg16; if (!G) return; const p = pc.p, q = pc.q;
+  /* floor: where the ground is under somebody who sits on it (055zzzzzw). Then a skirt is let go further, so its own weight takes it down between the thighs and over the shins, and what reaches the ground lies on it */
+  function follow(pc, B, sc, hard, floor) {
+    const G = pc.leg16; if (!G) return; const p = pc.p, q = pc.q, low = floor !== undefined, slack = low ? 1.9 : 1;
     for (let i = 0; i < pc.N; i++) { const o = i * 24, i3 = i * 3; let x = 0, y = 0, z = 0, nx = 0, ny = 0, nz = 0; const ax = G[o + 20], az = G[o + 21];
       for (let b = 0; b < 5; b++) { const w = G[o + b * 4]; if (w < .001) continue; const m = LEG[b] * 16, u = G[o + b * 4 + 1], v = G[o + b * 4 + 2], t = G[o + b * 4 + 3]; x += w * (B[m] * u + B[m + 4] * v + B[m + 8] * t + B[m + 12]); y += w * (B[m + 1] * u + B[m + 5] * v + B[m + 9] * t + B[m + 13]); z += w * (B[m + 2] * u + B[m + 6] * v + B[m + 10] * t + B[m + 14]); nx += w * (B[m] * ax + B[m + 8] * az); ny += w * (B[m + 1] * ax + B[m + 9] * az); nz += w * (B[m + 2] * ax + B[m + 10] * az); }
-      if (!pc.inv[i]) continue; if (hard) { p[i3] = q[i3] = x; p[i3 + 1] = q[i3 + 1] = y; p[i3 + 2] = q[i3 + 2] = z; continue; }
-      let dx = p[i3] - x, dy = p[i3 + 1] - y, dz = p[i3 + 2] - z; const l = Math.hypot(nx, ny, nz) || 1, lim = G[o + 22] * sc, back = G[o + 23] * sc, d = Math.hypot(dx, dy, dz), was0 = dx, was1 = dy, was2 = dz;
+      if (!pc.inv[i]) continue; if (low && y < floor) y = floor; if (hard) { p[i3] = q[i3] = x; p[i3 + 1] = q[i3 + 1] = y; p[i3 + 2] = q[i3 + 2] = z; continue; }
+      let dx = p[i3] - x, dy = p[i3 + 1] - y, dz = p[i3 + 2] - z; const l = Math.hypot(nx, ny, nz) || 1, lim = G[o + 22] * sc * slack, back = G[o + 23] * sc, d = Math.hypot(dx, dy, dz), was0 = dx, was1 = dy, was2 = dz;
       if (d > lim * 1.8 + .05) { p[i3] = q[i3] = x; p[i3 + 1] = q[i3 + 1] = y; p[i3 + 2] = q[i3 + 2] = z; continue; } if (d > lim) { const k = lim / d; dx *= k; dy *= k; dz *= k; }
       const s = (dx * nx + dy * ny + dz * nz) / l; if (s < -back) { const k = (-back - s) / l; dx += nx * k; dy += ny * k; dz += nz * k; }
-      const ex = dx - was0, ey = dy - was1, ez = dz - was2; if (ex || ey || ez) { p[i3] += ex; p[i3 + 1] += ey; p[i3 + 2] += ez; q[i3] += ex * .9; q[i3 + 1] += ey * .9; q[i3 + 2] += ez * .9; } }
+      const ex = dx - was0, ey = dy - was1, ez = dz - was2; if (ex || ey || ez) { p[i3] += ex; p[i3 + 1] += ey; p[i3 + 2] += ez; q[i3] += ex * .9; q[i3 + 1] += ey * .9; q[i3 + 2] += ez * .9; }
+      if (low && p[i3 + 1] < floor) { p[i3 + 1] = q[i3 + 1] = floor; q[i3] += (p[i3] - q[i3]) * .7; q[i3 + 2] += (p[i3 + 2] - q[i3 + 2]) * .7; } }
   }
   /* what is carried goes with the bones under it */
   function carry(pc, B) {
@@ -455,9 +457,10 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
     const t0 = performance.now(), B = HU.bones; if (!B || B.length < 896) return;
     const dist = Math.hypot(x - camEx, z - camEz), q0 = (S.quality ?? 1) === 0 || !!window.EsmaruPerf131?.enabled(); st.dist = dist;
     const cine = !!(opts.cine69 || opts.viewmodel63); let lod = dist > (q0 ? 18 : 34) ? 2 : (st.tier || 0) >= 1 || dist > (q0 ? 10 : 16) ? 1 : 0; if (cine) lod = 0;
-    const half = !cine && (st.tier || 0) >= 2 && (ISW117.frame & 1) === (st.uid & 1); st.ground = y; st.seen = t0;
+    const lap = typeof SUPPERMAT16 !== 'undefined' ? SUPPERMAT16.lap(dn, B) : null; st.sat16 = !!lap;   /* sitting on the ground (055zzzzzw): a skirt goes by thighs that are swung but not twisted, and what is long goes into the ground instead of standing up on it */
+    const half = !cine && (st.tier || 0) >= 2 && (ISW117.frame & 1) === (st.uid & 1); st.ground = lap ? y - .9 : y; st.seen = t0;
     if ((st.f !== ISW117.frame && !half) || t0 - (st.tStep || 0) > 55) {
-      const dt = st.tStep ? Math.min(.6, (t0 - st.tStep) / 1000) : 1 / 60; st.tStep = t0; st.f = ISW117.frame; const ts = performance.now(); try { isw118Gather(st, Number(dn.uid), x, z); const all = st.pieces; st.pieces = st.sim16; { const M = people.get(dn), w = M ? Math.max(M.wet, M.rain * .9) : 0; for (const pc of all) { carry(pc, B); if (pc.dp16) pc.damp = pc.dp16 * (1 - .035 * w); } } try { isw117Step(st, B, dt, lod, null); } finally { st.pieces = all; const sc = Math.hypot(B[0], B[1], B[2]) || 1; for (const pc of all) { carry(pc, B); follow(pc, B, sc, lod >= 2 || !st.init); } } st.dt16 = dt; } catch (err) { ISW117.stat.err = String(err && err.message || err); return; }
+      const dt = st.tStep ? Math.min(.6, (t0 - st.tStep) / 1000) : 1 / 60; st.tStep = t0; st.f = ISW117.frame; const ts = performance.now(); try { isw118Gather(st, Number(dn.uid), x, z); const all = st.pieces; st.pieces = st.sim16; { const M = people.get(dn), w = M ? Math.max(M.wet, M.rain * .9) : 0; for (const pc of all) { carry(pc, B); if (pc.dp16) pc.damp = pc.dp16 * (1 - .035 * w); } } try { isw117Step(st, B, dt, lod, null); } finally { st.pieces = all; const sc = Math.hypot(B[0], B[1], B[2]) || 1; for (const pc of all) { carry(pc, B); follow(pc, lap || B, sc, lod >= 2 || !st.init && !lap, lap ? y + .022 : undefined); } } st.dt16 = dt; } catch (err) { ISW117.stat.err = String(err && err.message || err); return; }
       ISW117.stat.simMs = (ISW117.stat.simMs || 0) + performance.now() - ts; ISW117.stat.steps = (ISW117.stat.steps || 0) + 1; if (!st.init) { for (const pc of st.pieces) isw117Orient(pc, B); st.init = true; }
     }
     let ours = 0, theirs = 0; for (const pc of st.pieces) if (takes(pc)) ours++; else theirs++;

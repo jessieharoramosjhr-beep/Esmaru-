@@ -2695,8 +2695,8 @@
     {
      "choiceId": "kellan.land.charter",
      "slot": "right",
-     "intent": "use the churchyard",
-     "text": "We’ll use the churchyard. It’s Christian ground.",
+     "intent": "use their burial ground",
+     "text": "We’ll use the ground you have. A cross will make it Christian.",
      "response": [
       {
        "speaker": "orig.kellan-fen",

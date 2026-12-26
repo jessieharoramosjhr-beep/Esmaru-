@@ -4,8 +4,8 @@
 
    What it does
      before the ships  while the player is Lisuna in her own days, the founding kit of 002 (barrel, torch, second fire, the flag), the crate
-                       of 000, and the churchyard and written records of 011 are not there: not drawn, not in the way, no light. They come
-                       back when her act ends. Later, when she is played inside Mateo's story (055zzzzo), the settlers have come and their
+                       of 000, and the written records of 011 are not there: not drawn, not in the way, no light. They come back when her
+                       act ends. (The burial ground stands in her days too: it is the Keilan's own, 055zzzzzz-himal.) Later, when she is played inside Mateo's story (055zzzzo), the settlers have come and their
                        things stand.
      the spring        the well the campaign puts in the village (placeWell70) was a masonry well with a roof, there from the first day. It is
                        the Keilan's spring now, for her and for Mateo: a dark pool under a basalt ledge, with water running into it. A well the
@@ -121,8 +121,6 @@ void main(){vec3 V=normalize(uCam-vW);if(vK>.5){float x=vK-1.5,y=vL.y*7.+uT*5.5,
 { const old = scatterDraw82; scatterDraw82 = function () { const r = old.apply(this, arguments); if (!IN.on) try { HH.common16.draw(); } catch (e) { COMMON16.err = e && e.message; } return r; }; }
 /* the places of her days are chosen when the act begins: clear the common first, so a later visit chooses the same ones */
 if (HH.islandNight) { const old = HH.islandNight.begin; HH.islandNight.begin = function () { if (!HH.whoWakes16?.awake) try { HH.common16.hide(); } catch (e) { COMMON16.err = e && e.message; } return old.apply(this, arguments); }; }
-/* no headstones without the churchyard */
-{ const old = syncCemetery63; syncCemetery63 = function () { const r = old.apply(this, arguments); if (COMMON16.hidden && CEM63.markers.length) { CEM63.markers.length = 0; CEM63.cells.clear(); } return r; }; }
 HH.on('startGame:before', () => { COMMON16.hidden = null; COMMON16.ver = -1; }, { id: 'common16/reset', owner: 'claudeA', order: 1192 });
 /* a clay cup, fat, and a wick: 14 cm across */
 C117_BUILD.aulin16 = d => { const clay = [.36, .235, .16]; mbCyl(d, [0, 0, 0], [0, .012, 0], .042, .046, 16, clay, true); mbCyl(d, [0, .012, 0], [0, .052, 0], .046, .072, 16, c117J(clay, .1, 3)); mbCyl(d, [0, .052, 0], [0, .04, 0], .072, .062, 16, [.3, .19, .13]); mbCyl(d, [0, .036, 0], [0, .041, 0], .062, .062, 16, [.62, .54, .36], true); mbCyl(d, [.03, .04, 0], [.056, .062, 0], .006, .005, 6, [.1, .08, .07], true); };

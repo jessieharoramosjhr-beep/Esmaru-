@@ -88,7 +88,7 @@ HH.supperVoice16=(()=>{
   ['ralena-ptsd','ralena_supper_12',0,5.15,4.81,-25.5,'You’ve got crumbs in your hair. How did you manage that?'],
   ['asha','asha_supper_09',1,4.21,4.03,-19.9,'I did the red thread twice this time. That ought to hold.'],
   ['asha','asha_supper_10',1,4.36,4.16,-23.4,'Give it here. It’ll lie flat if you twist it under.'],
-  ['ivo','ivo_supper_06',2,4.99,4.84,-23.4,'Slide me a piece under the table. I’ll drop the whole thing.'],
+  ['ivo','ivo_supper_06',2,4.99,4.84,-23.4,'Slide me a piece, down low. I’ll drop the whole thing.'],
   ['ivo','ivo_supper_07',2,3.79,3.61,-19.1,'Your mother and I used to do this to your grandmother.'],
   ['dara','dara_supper_06',3,3.40,3.18,-25.7,'Try the bit underneath. That’s where the honey goes.'],
   ['dara','dara_supper_07',3,5.41,5.25,-20.1,'Keep your elbow there. I’m hiding the last piece from Ivo.'],

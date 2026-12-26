@@ -540,7 +540,7 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform sampler2D uF,uC,uD;uniform vec2 uPx,uNF,uSun;uniform float uI,uAsp,uN,uFlat,uGlare,uInk,uPaint,uTm,uBoil;uniform vec2 uWF;uniform vec3 uCol,uFogC,uCam;uniform vec4 uFog;uniform mat4 uInv;uniform float uSea;varying vec2 vU;
+uniform sampler2D uF,uC,uD;uniform vec2 uPx,uNF,uSun;uniform float uI,uAsp,uN,uFlat,uGlare,uInk,uPaint,uTm,uBoil;uniform vec2 uWF;uniform vec3 uCol,uFogC,uCam;uniform vec4 uFog;uniform mat4 uInv;uniform float uSea;uniform vec4 uGl[3],uGc[3];varying vec2 vU;
 float LD(vec2 u){float z=texture2D(uD,u).r*2.-1.;return 2.*uNF.x*uNF.y/(uNF.y+uNF.x-z*(uNF.y-uNF.x));}
 float sky(vec2 u){if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)return 0.;return step(.99995,texture2D(uD,u).r);}
 float lum(vec3 c){return dot(c,vec3(.3,.59,.11));}
@@ -558,24 +558,26 @@ if(uInk>0.&&z0<.99999){vec2 bo=(vec2(h21(vec2(uBoil,1.3)),h21(vec2(uBoil,7.1)))-
  e=max(e,smoothstep(.3,.5,cl)*.15*smoothstep(14.,4.,d));e*=uInk*(1.-smoothstep(min(28.,uWF.x),uWF.y*.85,d))*(.82+.18*vn(u/uPx*.35+uBoil));
  c=mix(c,c*vec3(.34,.29,.25),e*.6);}
 if(uInk>0.){float g=vn(u/uPx*.42)*.6+vn(u/uPx*.11+3.7)*.4;float fib=vn(vec2(u.x/uPx.x*.9,u.y/uPx.y*.06));c*=.98+.035*g+.01*fib;}
-float fa=0.;if(uFog.x>0.){vec4 w=uInv*vec4(u*2.-1.,z0*2.-1.,1.);vec3 p=w.xyz/w.w;float isk=step(.99995,z0),el=1.;
+float fa=0.;vec3 fg=vec3(0.);if(uFog.x>0.){vec4 w=uInv*vec4(u*2.-1.,z0*2.-1.,1.);vec3 p=w.xyz/w.w;float isk=step(.99995,z0),el=1.;
  /* The sea leaves no depth, so the mist used to be measured to the sea floor: at night the bed's own hills stood out as pale shapes through black water, and the
     last of the sea, where no floor is drawn, was a hard black band. Now it stops where the line of sight meets the water. Mist does not end at the horizon either:
     it thins into the lowest sky, so the two meet softly (claudeA, 24 Dec 2026). */
  if(uCam.y>uSea+.05&&p.y<uSea){p=mix(uCam,p,(uCam.y-uSea)/(uCam.y-p.y));isk=0.;}
  float dist=length(p-uCam);if(isk>.5){el=exp(-max(0.,(p.y-uCam.y)/dist)*16.);p.y=min(p.y,uSea);isk=0.;}
  float h=clamp((uFog.y+uFog.z-p.y)/uFog.z,0.,1.7);float hc=clamp((uFog.y+uFog.z-uCam.y)/uFog.z,0.,1.7);float dn=max(h,hc*.6);
- dn*=.7+.6*mix(.5,vn(p.xz*.09+vec2(uTm*.035,-uTm*.02)),exp(-dist*.016));float dk=1.-exp(-min(dist,140.)*uFog.w);fa=clamp(uFog.x*dn*dk,0.,.9)*el*(1.-isk);}
-c=mix(c,uFogC,fa);
+ dn*=.7+.6*mix(.5,vn(p.xz*.09+vec2(uTm*.035,-uTm*.02)),exp(-dist*.016));float dk=1.-exp(-min(dist,140.)*uFog.w);fa=clamp(uFog.x*dn*dk,0.,.9)*el*(1.-isk);
+ /* mist round a fire is lit by it: brightest beside the flame, thinning away with distance, and nothing behind a wall (the light gathered along a line of sight past a lamp has a closed form; 055zzzzzy keeps the list) */
+ if(uGc[0].a+uGc[1].a+uGc[2].a>0.){vec3 v=(p-uCam)/max(dist,.01);for(int i=0;i<3;i++)if(uGc[i].a>0.){vec3 q=uGl[i].xyz;float b=dot(q,v),r=sqrt(max(dot(q,q)-b*b,0.)+.4),e=max(0.,1.-r/uGl[i].w),g=.06*e*e*(atan((dist-b)/r)+atan(b/r))/r;fg+=uGc[i].rgb*uGc[i].a*g/(1.+g);}}}
+c=mix(c,uFogC+fg,fa);
 if(uI>0.){vec2 dl2=uSun-u;vec2 da=dl2*vec2(uAsp,1.);float L=length(da);
  float vis=(sky(uSun)+sky(uSun+vec2(.012,0.))+sky(uSun-vec2(.012,0.))+sky(uSun+vec2(0.,.012))+sky(uSun-vec2(0.,.012)))*.2;
- float g=uGlare*vis*(exp(-L*18.)*.26+exp(-L*3.2)*.07+exp(-abs(da.y)*140.)*exp(-abs(da.x)*4.5)*.1);
+ float g=uGlare*vis*(exp(-L*18.)*.26+exp(-L*3.2)*.045+exp(-abs(da.y)*140.)*exp(-abs(da.x)*4.5)*.1);
  vec2 ce=vec2(.5);for(int k=0;k<3;k++){float f=k==0?-.45:k==1?-.95:.4;float rad=k==0?.045:k==1?.1:.028;vec2 gp=ce+(uSun-ce)*f;float r=length((u-gp)*vec2(uAsp,1.));g+=uGlare*vis*.045*smoothstep(rad,rad*.5,r);}
  vec3 add=uCol*g;
- if(L<1.5){vec2 st=dl2/uN;vec2 p=u;float wt=1.;vec3 acc=vec3(0.);float tw=0.;
+ if(L<1.5){vec2 st=dl2/uN;vec2 p=u+st*(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-1.);/* each pixel starts a little further along: fine grain, where equal steps drew blocks in the sky (25 Dec) */float wt=1.;vec3 acc=vec3(0.);float tw=0.;
   for(int i=0;i<32;i++){if(float(i)>=uN)break;p+=st;float m=sky(p);vec2 q=(p-uSun)*vec2(uAsp,1.);float nr=exp(-dot(q,q)*12.);vec3 s=texture2D(uC,clamp(p,0.,1.)).rgb;acc+=mix(s,vec3(1.),uFlat)*m*nr*wt;tw+=wt;wt*=.965;}
-  add+=acc/max(tw,1.)*uCol*uI*exp(-L*1.1)*2.4*(1.-fa*.6);}
- c+=add;}
+  add+=acc/max(tw,1.)*uCol*uI*exp(-L*1.1)*2.4*(1.-fa*.6)*(1.-.88*exp(-d*(.03+.25*fa)));}/* a shaft is lit air: little of it in front of what stands close, more in mist (25 Dec) */
+ c+=add*(1.-.82*clamp(c,0.,1.));} /* light over light: what is bright already takes little more, so the sky round the sun keeps its colour (25 Dec) */
 gl_FragColor=vec4(clamp(c,0.,1.),1.);}`);
   return VX84.prog;
 }
@@ -627,8 +629,8 @@ function vx84Overlay(lvl) {
   else gl.uniform1f(pr.u.uI, 0);
   if (fogA > .004 && inv484(mVP, MINV84)) {
     const base = vx84FogBase(), r = Lt.fog.rise, thick = 1.6 + 3.2 * r, top = base - 1.2 + 3.4 * r;
-    const fc0 = (PF && PF.L && PF.L.fogCol) || sk.hor, nk = 1 - smooth(-.05, .15, Lt.sd[1]), fc = mix384(fc0, [.13 + fc0[0] * .3, .17 + fc0[1] * .3, .27 + fc0[2] * .3], nk * .6); gl.uniform3f(pr.u.uFogC, Math.min(1, fc[0] * 1.08 + .035), Math.min(1, fc[1] * 1.08 + .04), Math.min(1, fc[2] * 1.08 + .05));
-    gl.uniform4f(pr.u.uFog, Math.min(1.2, fogA), top - thick, thick, .035); gl.uniformMatrix4fv(pr.u.uInv, false, MINV84); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz); gl.uniform1f(pr.u.uSea, typeof tideSurf1125 === 'function' ? tideSurf1125() : SEA + .88);
+    const fc0 = (PF && PF.L && PF.L.fogCol) || sk.hor, nk = 1 - smooth(-.05, .15, Lt.sd[1]), fc = mix384(fc0, [.05 + fc0[0] * .3, .06 + fc0[1] * .3, .08 + fc0[2] * .3], nk * .8); gl.uniform3f(pr.u.uFogC, Math.min(1, fc[0] * 1.08 + .035 * (1 - nk)), Math.min(1, fc[1] * 1.08 + .04 * (1 - nk)), Math.min(1, fc[2] * 1.08 + .05 * (1 - nk)));
+    gl.uniform4f(pr.u.uFog, Math.min(1.2, fogA), top - thick, thick, .035); gl.uniformMatrix4fv(pr.u.uInv, false, MINV84); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz); gl.uniform1f(pr.u.uSea, typeof tideSurf1125 === 'function' ? tideSurf1125() : SEA + .88); if (window.TLIGHT16 && TLIGHT16.mist) TLIGHT16.mist(pr.u);
   } else gl.uniform4f(pr.u.uFog, 0, 0, 1, 0);
   gl.drawArrays(gl.TRIANGLES, 0, 6);
   if (bolt) vx84BoltDraw(w, h);

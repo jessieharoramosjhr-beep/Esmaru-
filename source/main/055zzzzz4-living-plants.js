@@ -40,6 +40,7 @@ function limb16(s, pts, o) {
   const w = i => (o.w0 || 0) + ((o.w1 ?? o.w0 ?? 0) - (o.w0 || 0)) * i / (n - 1), tip = i => o.tip ? o.tip[0] + (o.tip[1] - o.tip[0]) * i / (n - 1) : 0;
   for (let i = 0; i < n - 1; i++) { const b = Math.floor(V[i]), v0 = (V[i] - b) * 256, v1 = (V[i + 1] - b) * 256; for (let k = 0; k < S; k++) for (const [j, m] of [[0, k], [1, k], [1, k + 1], [0, k], [1, k + 1], [0, k + 1]]) { const q = R[i + j][m]; corner16(s, q[0], q[1], w(i + j), m / S * rep * 256, j ? v1 : v0, q[2], tip(i + j), 2, o.ph || 0); } }
   if (o.cap) { const i = n - 1, c = pts[i].p, t = T[i]; for (let k = 0; k < S; k++) for (const q of [[c, 0], [R[i][k][0], 1], [R[i][k + 1][0], 1]]) corner16(s, q[0], t, w(i), 128 + q[1] * 60 * Math.cos(k), 128 + q[1] * 60 * Math.sin(k), .8, tip(i), 2, o.ph || 0); }
+  return R;
 }
 /* one spray. root: where its twig leaves the wood; up: the way it grows; side: its width; H: how tall its whole square would stand.
    o: n the way the crown faces here, nk how much of that to use, w0 w1 swing at foot and top, s0 s1 openness, seg rows, fold, droop */
@@ -212,13 +213,28 @@ function sabina16(s, st, l, sd) {
 }
 
 /* ---------- the shrubs and herbs ---------- */
-/* Cardon. [S] a woody foot and many upright stems 5 to 6 cm thick with four to six edges; paired spines on the edges, small flowers near the top; no leaves at all */
+/* Cardon. [S] a woody foot and many upright stems 5 to 6 cm thick with four to six edges; the edges hard and brown, with a pair of dark shining spines every
+   centimetre or so, 5 to 14 mm, standing out to both sides like a cow's horns; small flowers near the top; no leaves at all.
+   Jessie, 25 Dec 2026: "Make sure the cacti actually looks like it would hurt, not just some cute aesthetic". The spines were paint on a smooth pipe.
+   Now close by every edge you can see carries them, standing out of the outline (the stems are drawn twice as thick as life, so the spines are too [G]) */
+function spines16(s, R, rows, out, sc, all, R1) {
+  const c = CELL16.spine, x0 = c[0] + 64, bot = c[1] + c[3] - 1, W = .027 * sc, tl = .15, less = (S.quality ?? 1) === 0;
+  for (let k = 0; k < rows[0].length - 1; k++) { const m = rows[2][k][1], f = m[0] * out[0] + m[2] * out[1]; if (f < (all ? -2 : less ? .4 : -.05)) continue;
+    for (let j = 1; j < rows.length - 1; j++) { const A = rows[j][k], B = rows[j + 1][k], L = Math.hypot(...sub119(B[0], A[0])); if (L < .02) continue; const ax = nrm82(sub119(B[0], A[0])), n = Math.max(1, Math.round(L / tl)), top = j === rows.length - 2;
+      for (let i = 0; i < n; i++) { const a = i / n, b = (i + 1) / n, p = mix82(A[0], B[0], a), q = mix82(A[0], B[0], b), d = nrm82(mix82(A[1], B[1], (a + b) / 2)), y = (p[1] + q[1]) / 2; if (y < .1 || all === 2 && y < R1) continue;
+        const T = cross82(ax, d), sh = A[2] + (B[2] - A[2]) * a, cut = top ? .55 : 1, dr = R() * .9;
+        for (const g of [-1, 1]) { const w = nrm82([d[0] * .68 + T[0] * g * .73, d[1] * .68 + T[1] * g * .73, d[2] * .68 + T[2] * g * .73]), N = [d[0] - T[0] * g * .8, d[1] - T[1] * g * .8, d[2] - T[2] * g * .8], P = at16(p, d, -.002), Q = at16(q, d, -.002), P1 = at16(P, w, W), Q1 = at16(Q, w, W * (top ? .7 : 1)), u = x0 + g * 63, v0 = bot, v1 = bot - 255 * cut;
+          for (const e of [[P, x0, v0], [P1, u, v0], [Q1, u, v1], [P, x0, v0], [Q1, u, v1], [Q, x0, v1]]) corner16(s, e[0], N, 0, e[1], e[2], sh, dr, 1, 0); } } } }
+}
 function cardon16(s, st, l, sd) {
-  const R = rng16(sd + 61), H = [.5, 1, 1.7, 2.4, 3.1][st], W = [.14, .32, .72, 1.12, 1.55][st], N = Math.round([5, 13, 32, 58, 84][st] * [1, .62, .34][l]), sr = [.042, .045, .046, .048, .05][st] * (l === 2 ? 1.55 : l ? 1.15 : 1), sd5 = [5, 5, 4][l];
-  for (let i = 0; i < N; i++) { const q = Math.sqrt((i + .2) / N), a = i * 2.39996 + (R() - .5) * .7, h = H * (1 - .42 * q * q) * (.8 + .2 * R()), x = q * W * (.92 + .16 * R()), b = [Math.cos(a) * x * .3, -.08, Math.sin(a) * x * .3], k = [Math.cos(a) * x * .92, h * (.1 + .16 * q), Math.sin(a) * x * .92], m = [Math.cos(a) * x, h * .55, Math.sin(a) * x], e = [Math.cos(a) * x * 1.03, h, Math.sin(a) * x * 1.03], dark = .34 + .66 * sm16(.15, .9, q), sh = p => (.3 + .7 * sm16(0, .55, p[1] / H)) * (dark + (1 - dark) * sm16(.45, .9, p[1] / H)), P = l === 2 ? [{ p: b, r: sr }, { p: k, r: sr }, { p: e, r: sr * .9 }] : [{ p: b, r: sr * .9 }, { p: k, r: sr }, { p: m, r: sr * 1.03 }, { p: at16(m, sub119(e, m), .93), r: sr }, { p: e, r: sr * .34 }];
-    limb16(s, P, { seg: sd5, rep: 1, tile: .5, sh, tip: [0, 1], v0: R(), cap: l === 2 }); }
-  /* young arms stand out low round the foot */
-  if (st > 1 && l === 0) for (let i = 0; i < N * .3; i++) { const a = R() * 6.28, x = W * (.8 + .4 * R()), h = H * (.14 + .22 * R()), b = [Math.cos(a) * x * .7, -.05, Math.sin(a) * x * .7]; limb16(s, [{ p: b, r: sr * .8 }, { p: [Math.cos(a) * x, h * .25, Math.sin(a) * x], r: sr * .9 }, { p: [Math.cos(a) * x * 1.03, h * .92, Math.sin(a) * x * 1.03], r: sr * .85 }, { p: [Math.cos(a) * x * 1.03, h, Math.sin(a) * x * 1.03], r: sr * .3 }], { seg: 5, rep: 1, tile: .5, sh: .8, tip: [.2, 1] }); }
+  const R = rng16(sd + 61), Rs = rng16(sd * 3 + 62), H = [.5, 1, 1.7, 2.4, 3.1][st], W = [.14, .32, .72, 1.12, 1.55][st], N = Math.round([5, 13, 32, 58, 84][st] * [1, .62, .34][l]), sr = [.042, .045, .046, .048, .05][st] * (l === 2 ? 1.55 : l ? 1.15 : 1), sd5 = [5, 5, 4][l];
+  for (let i = 0; i < N; i++) { const q = Math.sqrt((i + .2) / N), a = i * 2.39996 + (R() - .5) * .7, h = H * (1 - .42 * q * q) * (.8 + .2 * R()), x = q * W * (.92 + .16 * R()), b = [Math.cos(a) * x * .3, -.08, Math.sin(a) * x * .3], k = [Math.cos(a) * x * .92, h * (.1 + .16 * q), Math.sin(a) * x * .92], m = [Math.cos(a) * x, h * .55, Math.sin(a) * x], e = [Math.cos(a) * x * 1.03, h, Math.sin(a) * x * 1.03], dark = .34 + .66 * sm16(.15, .9, q), sh = p => (.3 + .7 * sm16(0, .55, p[1] / H)) * (dark + (1 - dark) * sm16(.45, .9, p[1] / H)), P = l === 2 ? [{ p: b, r: sr }, { p: k, r: sr }, { p: e, r: sr * .9 }] : l ? [{ p: b, r: sr * .9 }, { p: k, r: sr }, { p: m, r: sr * 1.03 }, { p: at16(m, sub119(e, m), .93), r: sr }, { p: e, r: sr * .34 }] : [{ p: b, r: sr * .9 }, ...[.3, .55, .8].map(t => ({ p: bez119(b, [k[0] * 1.03, k[1] * .55, k[2] * 1.03], m, t), r: sr * (.94 + .09 * t) })), { p: m, r: sr * 1.03 }, { p: at16(m, sub119(e, m), .93), r: sr }, { p: e, r: sr * .34 }]; /* close by an arm sweeps up out of the foot, with no elbow */
+    const gone = st > 1 && Rs() < .07; /* an arm here and there has died and stands grey, spines and all */
+    const row = limb16(s, P, { seg: sd5, rep: 1, tile: .5, sh, tip: gone ? [0, .04] : [0, 1], v0: R(), cap: l === 2 });
+    if (l === 0) spines16(s, Rs, row, [Math.cos(a), Math.sin(a)], sr / .05, q < .12 ? 1 : q < .5 ? 2 : 0, h * .5); }
+  /* young arms leave the foot low, lie along the ground and turn up beyond the others */
+  if (st > 1 && l < 2) for (let i = 0; i < N * (l ? .2 : .3); i++) { const a = R() * 6.28, x = W * (.84 + .3 * R()), h = H * (.14 + .22 * R()), g = (r, y) => [Math.cos(a) * r, y, Math.sin(a) * r];
+    const row = limb16(s, [{ p: g(W * .3, -.03), r: sr * .8 }, { p: g(x * .66, .035), r: sr * .88 }, { p: g(x * .9, .06 + h * .06), r: sr * .9 }, { p: g(x, h * .3), r: sr * .9 }, ...(l ? [] : [{ p: g(x * 1.02, h * .62), r: sr * .9 }]), { p: g(x * 1.03, h * .93), r: sr * .85 }, { p: g(x * 1.03, h), r: sr * .3 }], { seg: 5, rep: 1, tile: .5, sh: .8, tip: [.2, 1] }); if (l === 0) spines16(s, Rs, row, [Math.cos(a), Math.sin(a)], sr / .05, 0, 0); }
 }
 /* Sweet tabaiba. [S] a cushion on thick greyish stems; leaves up to 4 cm in small rosettes only at the ends, dropped in the dry season (055zzzzz5 swaps the sprays) */
 function tabaiba16(s, st, l, sd) {
@@ -238,13 +254,29 @@ function rush16(s, H, l, sd, thin) {
 }
 /* a cut bundle, bound twice */
 function rushBundle16(s) { const R = rng16(7); for (let i = 0; i < 9; i++) { const a = i * .7, b = [Math.cos(a) * .05, 0, Math.sin(a) * .05], up = nrm82([.38, 1, (R() - .5) * .06]); card16(s, 'rushB', b, up, [Math.cos(a), 0, Math.sin(a)], 1.45, { n: [Math.cos(a), .4, Math.sin(a)], s0: .7, s1: 1, dr: .8 + .2 * R() }); } for (const h of [.4, .95]) tube82(s, [{ p: [.38 * h, h - .02, 0], r: .1 }, { p: [.38 * h + .015, h + .03, 0], r: .1 }], { seg: 9, col: () => [.16, .09, .04] }); limb16(s, [{ p: [.8, 0, -.05], r: .03 }, { p: [.85, 1.5, -.05], r: .024 }], { seg: 5, rep: 1, tile: .4, sh: .9 }); }
-/* Bracken. Each frond stands on its own stalk from the root, bends flat and spreads three-cornered; new ones uncurl as crooks */
+/* Bracken (Jessie, 25 Dec 2026, of the old one: "it looks crazy"; it was seven flat combs on sticks). [S] fronds come up one by one from a root that creeps,
+   on stiff upright stalks, straw to brown; the blade is a broad triangle cut two or three times over and bent back till it lies almost level (Missouri Dept. of
+   Conservation; Tryon 1941); docs/PLANTS.md. Here: stalk, rib, side branches in pairs with light between them, each a small feathered leaf that hangs a little;
+   last year's fronds brown on the ground; one or two still rolled. Far away (l 2) a blade is one sheet */
 function bracken16(s, st, l, sd, o) {
-  o = o || {}; const R = rng16(sd + 91), H = o.H || [.35, .7, 1.05, 1.1, 1.35][st], n = Math.max(3, Math.round([5, 8, 11, 13, 16][st] * [1, .7, .5][l])), seg = [5, 3, 2][l];
-  for (let i = 0; i < n; i++) { const a = i * 2.39996 + R() * .7, q = Math.sqrt((i + .3) / n), b = [Math.cos(a) * q * H * .22, -.03, Math.sin(a) * q * H * .22], sh = H * (.36 + .2 * R()), el = 1.32 - .4 * q, k = at16(b, aim16(a, el), sh), L = H * (.8 + .3 * R()), ph = R(), dr = o.dry ? 1 : R() * .92;
-    limb16(s, [{ p: b, r: .011 * (H + .3) }, { p: at16(b, aim16(a, el + .06), sh * .5), r: .009 * (H + .3) }, { p: k, r: .007 * (H + .3) }], { seg: 3, rep: 1, tile: .5, sh: .5, w0: 0, w1: .3, ph });
-    frond16(s, 'bracken', arch16(k, a, el - .38 - .3 * R(), L, .8 + .4 * R(), seg, (R() - .5) * .5), L * .46, { lift: t => .16 - .3 * t, s0: .5, s1: .72 + .28 * (1 - q), w0: .3, ph, dr, n: [0, .6, 0] }); }
-  if (!o.dry && l === 0 && st < 4) for (let i = 0; i < 3; i++) { const a = R() * 6.28, b = [Math.cos(a) * H * .16, 0, Math.sin(a) * H * .16], h = H * (.3 + .16 * R()), P = []; for (let j = 0; j <= 9; j++) { const t = j / 9, c = Math.max(0, t - .55) / .45 * 5.2, r = .05 * H * (1 - .6 * Math.max(0, t - .55) / .45); P.push({ p: t < .55 ? [b[0], t / .55 * h, b[2]] : [b[0] + Math.cos(a) * (r - r * Math.cos(c)), h + r * Math.sin(c), b[2] + Math.sin(a) * (r - r * Math.cos(c))], r: .011 * H * (1 - .3 * t) + .003 }); } tube82(s, P, { seg: 4, col: () => [.2, .28, .07] }); }
+  o = o || {}; const R = rng16(sd + 91), H = o.H || [.35, .7, 1.05, 1.1, 1.35][st], n = Math.max(2, Math.round((o.n || [3, 5, 8, 9, 11][st]) * [1, .8, .6][l])), pairs = [9, 6, 0][l], az0 = R() * 6.28;
+  for (let i = 0; i < n; i++) {
+    const a = az0 + i * 2.39996 + (R() - .5) * 1.1, f = a + (R() - .5) * 1.4, q = H * .3 * Math.sqrt((i + .15) / n), b = [Math.cos(f) * q, -.14, Math.sin(f) * q], sh = H * (.46 + .24 * R()) + .14, dr = o.dry ? 1 : .9 * Math.pow(R(), 2.4), old = sm16(.3, .75, dr) * (o.dry ? .5 : 1), el = 1.46 - .34 * R() - .72 * old, k = at16(b, aim16(a, el), sh), L = H * (.74 + .3 * R()), ph = R(), hue = .72 + .28 * R();
+    const A = arch16(k, a, .62 - .3 * R() - .5 * old, L, .85 + .45 * R(), l === 2 ? 2 : 10, (R() - .5) * .7), at = t => { const x = Math.min(A.length - 1.001, t * (A.length - 1)), j = Math.floor(x), u = x - j, P = A[j], Q = A[j + 1]; return { p: mix82(P.p, Q.p, u), side: nrm82(mix82(P.side, Q.side, u)), up: nrm82(mix82(P.up, Q.up, u)), d: nrm82(sub119(Q.p, P.p)) }; };
+    if (l === 2) { limb16(s, [{ p: b, r: .013 * (H + .3) }, { p: k, r: .009 * (H + .3) }], { seg: 3, rep: 1, tile: .5, sh: .45, w0: 0, w1: .3, ph }); frond16(s, 'bracken', A, L * .5, { lift: t => -.1 - .1 * t, s0: .5, s1: hue, w0: .3, ph, dr, n: [0, .6, 0] }); continue; }
+    /* the stalk stands almost straight and turns over into the rib of the blade; one that is dying has let go and leans down among the green ones (old) */
+    limb16(s, [{ p: b, r: .0125 * (H + .3) }, { p: at16(mix82(b, k, .55), [Math.cos(a), 0, Math.sin(a)], -.02 * H), r: .0105 * (H + .3) }, { p: k, r: .009 * (H + .3) }, { p: at(.22).p, r: .0075 * (H + .3) }, { p: at(.7).p, r: .004 * (H + .3) }], { seg: l ? 3 : 4, rep: 1, tile: .5, sh: p => .3 + .5 * sm16(0, H * .7, p[1]), w0: 0, w1: .7, ph });
+    /* side branches in pairs, the lowest pair longest: the blade is a broad triangle, and light falls through between them */
+    for (let j = 0; j < pairs; j++) { const t = .015 + .70 * Math.pow(j / pairs, .92), B = at(t); for (const g of [-1, 1]) {
+      const Lp = L * .60 * Math.pow(1 - t, 1.05) * (.84 + .3 * R()), ang = 1.28 - .42 * t + (R() - .5) * .16, up = B.up, lift = .16 - .1 * t + (R() - .5) * .34, P = []; let d = nrm82([0, 1, 2].map(c => B.d[c] * Math.cos(ang) + B.side[c] * g * Math.sin(ang) + up[c] * lift)), p = B.p.slice(); const m = l ? 1 : 3, tw = (R() - .5) * .8;
+      for (let z = 0; z <= m; z++) { let sd1 = nrm82(cross82(up, d)); const u1 = cross82(d, sd1), c = Math.cos(tw * z / m), e = Math.sin(tw * z / m); sd1 = nrm82([0, 1, 2].map(x => sd1[x] * c + u1[x] * e)); let u2 = cross82(d, sd1); if (u2[1] < 0) u2 = mul119(u2, -1); P.push({ p: p.slice(), side: sd1, up: u2 }); p = at16(p, d, Lp / m); d = nrm82([d[0], d[1] - .30 / m - .12 * z / m, d[2]]); }
+      frond16(s, 'bracken', P, Lp * .235 + .012 * H, { lift: () => -.22 + (R() - .5) * .02, s0: .42 + .2 * t, s1: hue, w0: .35 + .45 * t, w: 1, ph, dr: o.dry ? 1 : Math.min(.92, dr * .8 + R() * .2), n: [0, .7, 0] }); } }
+    { const P = []; for (let z = 0; z <= (l ? 1 : 3); z++) P.push(at(.69 + .305 * z / (l ? 1 : 3))); frond16(s, 'bracken', P, L * .17, { lift: () => -.14, s0: .8, s1: hue, w0: .75, ph, dr, n: [0, .7, 0] }); }
+  }
+  /* last year's fronds lie brown under the green ones */
+  if (st > 0 && l < 2) for (let i = 0; i < (l ? 2 : 4); i++) { const a = az0 + 1 + i * 1.7 + R(), b = [Math.cos(a) * H * .1, .02, Math.sin(a) * H * .1], A = arch16(b, a, .34 * R() + .1, H * (.55 + .35 * R()), .55 + .3 * R(), l ? 2 : 4, (R() - .5) * 1.6); for (const q of A) q.p[1] = Math.max(.012 + .02 * i, q.p[1]); frond16(s, 'bracken', A, H * .2, { lift: t => -.35 + .5 * t, s0: .25, s1: .4, w0: 0, w: .15, ph: R(), dr: 1, n: [0, .8, 0] }); }
+  /* a new one still rolled up */
+  if (!o.dry && l === 0 && st < 4) for (let i = 0; i < 2; i++) { const a = R() * 6.28, b = [Math.cos(a) * H * .2, -.03, Math.sin(a) * H * .2], h = H * (.3 + .16 * R()), P = []; for (let j = 0; j <= 11; j++) { const t = j / 11, c = Math.max(0, t - .55) / .45 * 6.6, r = .042 * H * (1 - .68 * Math.max(0, t - .55) / .45); P.push({ p: t < .55 ? [b[0], t / .55 * h, b[2]] : [b[0] + Math.cos(a) * (r - r * Math.cos(c)), h + r * Math.sin(c), b[2] + Math.sin(a) * (r - r * Math.cos(c))], r: .0085 * H * (1 - .3 * t) + .002 }); } tube82(s, P, { seg: 5, col: () => [.16, .19, .07] }); }
 }
 /* Orchil. [S] a grey branched lichen a few centimetres high on sea rock; it does not move */
 function orchil16(s, l, sd) {
@@ -320,6 +352,8 @@ function mat16(s) { const R = rng16(2.2), n = 40; for (let i = 0; i < n; i++) { 
 
 /* the berry bush was three green lumps in the ground's own mesh (009): it gets meshes of its own. If the leaf sheet cannot be made, a plain clump */
 for (let v = 0; v < 2; v++) for (const S of ['', 'M', 'L']) ib82Def('mocan16' + v + S, s => { for (let i = 0; i < 5; i++) { const a = i * 1.9 + v; lump82(s, { x: i ? Math.cos(a) * .3 : 0, y: .36 + (i ? 0 : .2), z: i ? Math.sin(a) * .3 : 0, rx: .32, ry: .32, rz: .32, seg: 7, ring: 4, rough: .35, seed: i + v * 7, col: (p, n) => mix82([.05, .08, .03], [.12, .17, .06], n[1] * .5 + .5) }); } }, Object.assign({ sway: .04, H: 1.1, yaw: true, push: [.35, .8, .5, .3] }, S ? {} : { near: 11, mid: 26 }));
+/* the small fern by the homes had one shape at every distance: now it has the three the others have */
+{ const F = IB82.M.fern820; if (F && !IB82.M.fern820M) { for (const S of ['M', 'L']) ib82Def('fern820' + S, F.build, { sway: F.sway ?? .1, H: F.H || .9, yaw: true, push: F.push || [.45, .9, .9, .45], gloss: 0 }); F.near = F.near || 9; F.mid = F.mid || 24; } }
 /* ---------- every mesh the game asks for, by the name it already has ---------- */
 function plants16() {
   /* a mesh keeps its name, height and distances; only the shape inside is new. If the leaf sheet cannot be made, the old shape comes back */
@@ -338,7 +372,7 @@ function plants16() {
     put('taj9' + v, 'tajinaste', (s, l) => taj16(s, 3, l, a, v < 2 ? 1 : 0)); put('fig9' + v, 'fig', (s, l) => fig16(s, 2.7, 1.55, l, a)); put('fig1193' + v, 'fig', (s, l) => fig16(s, 4.2, 2.3, l, a), { own: 1 }); put('figf1193' + v, 'fig', (s, l) => fig16(s, 4.2, 2.3, l, a, { fruit: 1 }), { own: 1 }); put('figb1193' + v, 'fig', (s, l) => fig16(s, 4.2, 2.3, l, a, { bare: 1 }), { own: 1 }); put('alm1193' + v, 'almond', (s, l) => almond16(s, l, a)); put('almb1193' + v, 'almond', (s, l) => almond16(s, l, a, 1));
     put('tuft82' + v, 'grass', s => tuft16(s, v, .4, 5)); put('flw82' + v, 'flower', s => tuft16(s, v, .3, 3, ['daisy', 'gold', 'violet'][v])); put('edgeg116' + v, 'grass', s => tuft16(s, v, .5, 7)); put('edgef116' + v, 'flower', s => tuft16(s, v, .34, 3, ['daisy', 'gold', 'violet'][v])); put('edgef116m' + v, 'flower', s => tuft16(s, v, .3, 3, ['daisy', 'gold', 'violet'][v])); }
   for (let v = 0; v < 4; v++) put('edgeg116m' + v, 'grass', s => tuft16(s, v, .46, 6));
-  put('fern820', 'bracken', s => bracken16(s, 2, 1, .35, { H: .8 })); put('rushb119', 'straw', s => rushBundle16(s)); put('vine119', 'vine', (s, l) => vine16(s, 3, l, .3)); put('wheatc119', 'cereal', (s, l) => cereal16(s, 3, l, .3), { st: 3 }); put('cane119', 'cane', (s, l) => cane16(s, 3, l, .3)); put('drag82pdate', 'dates', s => dates16(s, 8.6, .4)); put('snag11', 'dead', (s, l) => snag16(s, l)); put('fall11', 'dead', (s, l) => fall16(s, l));
+  put('fern820', 'bracken', (s, l) => bracken16(s, 2, l, .35, { H: .8, n: 7 })); put('rushb119', 'straw', s => rushBundle16(s)); put('vine119', 'vine', (s, l) => vine16(s, 3, l, .3)); put('wheatc119', 'cereal', (s, l) => cereal16(s, 3, l, .3), { st: 3 }); put('cane119', 'cane', (s, l) => cane16(s, 3, l, .3)); put('drag82pdate', 'dates', s => dates16(s, 8.6, .4)); put('snag11', 'dead', (s, l) => snag16(s, l)); put('fall11', 'dead', (s, l) => fall16(s, l));
   put('shrub820', 'shrub', s => shrub16(s, 0, .92, 9, ['scrub', 'scrub', 'scrub2'])); put('shrub821', 'shrub', s => shrub16(s, 1, .84, 9, ['scrub2', 'scrub2', 'scrub'])); put('broom820', 'broom', s => shrub16(s, 2, .95, 9, ['broom'])); put('edgem116', 'grass', s => mat16(s));
   for (let v = 0; v < 2; v++) put('mocan16' + v, 'mocan', (s, l) => mocan16(s, v, l));
   F119.lod();

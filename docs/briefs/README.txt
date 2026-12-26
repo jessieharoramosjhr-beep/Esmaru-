@@ -162,6 +162,24 @@ Pale take light, and how far a neck bends (tools/briefs/update-2026-12-25-oswin.
 from not eating but still stocky with a beer belly from over drinking"). The Reference Art brief, the Game Bible and the Development Notes open with it
 (tools/briefs/update-2026-12-25-gil.json; docs/CLOTHING.md "Gil's clothes, cut and sewn", docs/research/DRINK-AND-HUNGER.md, pictures in qa/gil).
 
+25 December 2026 · Lisuna's birthday supper, on the ground
+Jessie: "take the table out and make them eat on the ground sitting cross cross", "create animations for the open your hand part", "make sure the animations for when they're getting up looks amazing and natural", and that the clothes and the mat were too bright. The Reference Art, Game Bible, Gameplay and Controller, and Development Notes briefs open with it: five people cross-legged round a mat, lit by one small lamp and the last of the dusk, cloth with weight, two real ways of getting up. Pages built from tools/briefs/update-2026-12-25b.json; the research is in docs/SUPPER-ON-THE-GROUND.md, pictures in qa/supper-ground.
+
+25 December 2026 · True light, the lighting system for the whole game
+Jessie: "Level up the lighting system in the game in general so we can get that hyper/photo realism", the rocks, plants, homes, skin, fog and water included.
+The Reference Art Brief, the Game Bible and the Development Notes carry its page near the front (tools/briefs/update-2026-12-25c.json; docs/LIGHT.md, pictures in qa/true-light).
+
+25 December 2026 · THE PLANT BRIEF is new: Esmaru-v1.10-Plant-Brief.pdf
+Jessie: "There should also be a plant brief", "I want hyper/photo realism", "Make sure the plants have the most realistic lighting ... lighting, shadow, physics", "Make sure the
+cacti actually looks like it would hurt". It opens with what every plant has to live up to, then each plant one by one, then the field atlas (also in docs/reference). It leads on plants;
+where an older brief says something else about a plant, it governs. The Reference Art, Gameplay and Controller, and Development Notes briefs open with a page that points to it
+(tools/briefs/update-2026-12-25d-plants-roster.json, then update-2026-12-25e-plants.json; docs/PLANTS.md, pictures in qa/plant-feel).
+
+25 December 2026 · Himal, the Keilan burial ground; who turns, and what a name does
+Jessie: "that graveyard feels European", "there should be like a spot in specific where they would have it, and it would be like a sacred area to them", "I don't think dead people can turn into pale ones, like you
+have to die with the infection", "Saying their name also isn't like some magic". The Game Bible, Reference Art, Gameplay and Controller, and Development Notes briefs open with it
+(tools/briefs/update-2026-12-25f-himal.json; docs/BURIAL.md, docs/THE-CALLING.md, pictures in qa/himal). The old churchyard is kept for settlers who build one and for conversion.
+
 25 December update: every heir is a person of their own. The Game Bible and the Development Notes open with it
 (tools/briefs/update-2026-12-25-heirs.json; docs/HANDOFF-LIVE.md, "Every heir is a person of their own").
 

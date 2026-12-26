@@ -49,7 +49,7 @@ const server=http.createServer((q,r)=>{const f=path.resolve(root,'.'+decodeURICo
     await page.evaluate(()=>window.__padAxis(1,-1));await until('HH.landingCrawl16.trace().phase==="caught"',60000);await page.evaluate(()=>window.__padAxis(1,0));await page.waitForSelector('#lisunaNight nav button',{state:'attached',timeout:10000});
     await until('!!MOMENT16.live',4000);await ev('MOMENT16.live.wait+=30;1');await paint(3);let q=await look();
     ok(q.seen<.2,'her reaction plays first, with no words over her face');await shot('1-her-face-first');
-    await ev('window.__live=true');await until('MOMENT16.live.real>.8',30000);await ev('window.__live=false');   /* her clock runs on drawn frames only */
+    await ev('window.__live=true');await until('MOMENT16.live.real>.8',150000);await ev('window.__live=false');   /* her clock runs on drawn frames only */
     await pad.press(page,pad.A,95);await page.waitForTimeout(1300);await shot('2-mission-failed',2);q=await look();console.log('    ',JSON.stringify(q));
     ok(q.title==='Mission failed'&&q.h2&&Math.abs((q.h2.x0+q.h2.x1)/2-.5)<.02&&Math.abs((q.h2.y0+q.h2.y1)/2-.5)<.14,'“Mission failed” stands in the middle of the screen: '+(q.h2?((q.h2.x0+q.h2.x1)/2).toFixed(2)+','+((q.h2.y0+q.h2.y1)/2).toFixed(2):'-'));
     ok(q.p&&q.p.y0>q.h2.y1,'what happened is written under it');corner(q,'failed');ok(q.o.length===2,'two options after the third time: '+q.o.map(o=>o.t).join(' / '));

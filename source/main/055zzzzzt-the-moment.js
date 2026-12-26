@@ -80,7 +80,7 @@ HH.moment16 = (() => {
   const HEAD = { x: 0, y: 0, z: 0, fx: 0, fy: 0, fz: -1, ux: 0, uy: 1, uz: 0, n: 0, at: 0, s: new Float32Array(6) }, MAN = { x: 0, y: 0, z: 0, p: 0, n: 0, at: 0, gap: 9 }, EYE = { x: 0, y: 0, z: 0 };
   const rnd = n => Math.floor(Math.random() * n);
   /* one that was not just seen */
-  function fresh(k, n, back) { const H = HIST[k] || (HIST[k] = []); let v = rnd(n); for (let i = 0; i < 12 && H.indexOf(v) >= 0 && n > H.length; i++) v = rnd(n); H.push(v); while (H.length > Math.min(back, n - 1)) H.shift(); return v; }
+  function fresh(k, n, back) { const H = HIST[k] || (HIST[k] = []); let v = rnd(n); for (let i = 0; i < 12 && H.indexOf(v) >= 0 && n > H.length; i++) v = rnd(n); H.push(v); while (H.length > Math.max(1, Math.min(back, n - 2))) H.shift(); return v; } /* always two left to choose from: with three pieces and two barred, the same three takes went round and round */
   function fill(kind, o, m, e) {
     const K = PARTS[kind], cur = {}; for (const c of CH) cur[c] = 0; if (K.down) cur.d = 1; nk = 0; let t = 0;
     const put = (at, cut) => { KT[nk] = at; KD[nk] = cut ? 1 : 0; for (let i = 0; i < NC; i++) KV[nk * NC + i] = cur[CH[i]]; nk++; };

@@ -108,6 +108,8 @@ nobody has mended hers.
 
 - **Never on her:** bands of ochre or hand prints painted on her skin, blood and gore, bare breasts or hips. Every tear is placed so that she stays covered in every pose.
 - **Before she went missing** (the brown Aulinai kept for flashbacks, `aulinai-before`): the same dress whole, fresher in colour, no tears, no soil, and no braid on her arm, because Lisuna had not cut it yet.
+- **It stays on her (25 Dec 2026):** bent in somebody's arms, or lying, her own skin used to come through the top of the dress. The sewn dress is now drawn as if it lay 2 cm nearer to you than it does (`uLift` in 055zzz7a, set in
+  055zzz7b), so skin that bends up into it stays behind it. Anyone who finds her on the first strand now finds her in this dress, too (055zzza): before, the game drew a stock body there in a clean white one.
 - **How it is made:** `tools/people/dress.py aulinai` (and `aulinai-before`) takes `game/characters/lisuna/clothes.*`, carries it to the other body from their measured outlines, lays it on the skin, turns it round, cuts the tears as real openings, hangs
   the loose strips and paints a new picture for it. Files: `game/characters/people/aulinai-dress.*`. Drawn by PEOPLE16 (`SEWN`, 055zzz7b); GARB16 (055zzz7d) then makes only what is at her wrists. Test: `tests/aulinai-look.cjs`.
 - **For anyone else:** a new name in `LOOK` in that tool gives the same dress to another body in other colours. It also draws the sides of the skirt and the back of the sash properly, which Lisuna's own picture does not

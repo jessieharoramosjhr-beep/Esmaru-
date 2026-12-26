@@ -14,6 +14,70 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - **Goes with it, being built:** Hesa and Tavi change faces, skin and hair (clothes and heights stay). See `docs/THE-SISTERS.md`.
 - **Next:** Jessie reads it. Then *The Sisters: Free on Paper* has to be built first, then this, then *What You Paid For*.
 
+
+## Himal, the Keilan burial ground, 25 Dec: BUILT
+
+Sources and tags: `docs/BURIAL.md`. Story: `docs/THE-CALLING.md`, "Corrected by Jessie, 25 Dec 2026" and "How the Keilan bury their dead now".
+
+- **What Jessie said, in order (25 Dec):** "that graveyard feels European"; "Save it for later tho just in case the keilan people convert"; "Or it's used by the settlers in building"; "It wouldn't make sense for their graves to be like in the middle of their town. I feel like there
+  should be like a spot in specific where they would have it, and it would be like a sacred area to them."; "the pale ones live in the cave ... a lot of them are the ancestors, but because the pale ones are in the caves, they have to change the way that they bury their dead a little bit";
+  "I don't think dead people can turn into pale ones, like you have to die with the infection"; "Saying their name also isn't like some magic "I'm me again" it kind of reminds them of their humanity but they are still pale and will just avoid you out of guilt or other emotions".
+- **Built:** `055zzzzzz-himal.js` (HIMAL16). `seek` looks for the height by the sea once an island (away from the village, the caves, the landing and trees), `settle` moves the `graveyard` prop there, turns the plan to face the path and keeps it in the save (`himal16`). Old saves move on the first tick.
+  Three old mounds, a dry-stone wall, a mound for each Keilan dead, settlers' heaps outside the wall, open rings for those who still walk (Oswin Reed's place is one), one worn path (cells of TREAD16), "Lay a stone", "Ask about the open rings / the old mounds", nothing may be built within 12 m.
+  The churchyard is kept for settlers who build one and for conversion. 055zzf carries the Keilan's own dead to Himal, no longer to burial caves.
+- **Story made up at Jessie's asking, no yes or no yet:** why the caves were left, the first night's watch, the open rings.
+- **Tests (`tests/himal.cjs`, virtual Xbox controller), 25 Dec:** PART=place, look, play and turn: all four pass: place 12 checks, look (the pictures), play 17, turn 13. Played on the build before the last merge with main; story.cjs was played again after it.
+- **What the tests found and what was mended:** the place kept the name Churchyard in some menus (the name field is `label`); "Who lies here?" was not offered at a mound, because 026 opens a register only at a churchyard's gate; the burial list by the way in was a plain box, now a goatskin leaf on a stone (`himal16leaf`).
+- **Next, not built:** a Pale One out in the open who has heard their name from you should turn away, keep their distance and leave small things behind. Today only the door voices (033) and the treeline scene show it.
+
+## Where things stand, 25 Dec (Jessie: "Finish up anything you were doing and left unfinished, push to main and you could wrap up there")
+
+**Aulinai on the first strand, 25 Dec:** whoever finds her now finds her own model in her own torn dress (055zzza passes `storyWear16`), and her skin no longer comes through the dress when she is bent or carried (055zzz7a and 7b, `docs/CLOTHING.md`).
+Tests after it: aulinai-look (23 checks), lisuna-cinema-play PART=strand (2), both with no failures.
+
+Everything listed as BUILT below is on `main`: Gil, the supper on the ground, true light, and the plants. What is known and not solved stands under each. Next in Jessie's order, not started: caves,
+terrain, sea and sky, the mission shots (see "Still to do, in the order planned" further down).
+
+## Plants: the fern, the cardón that hurts, light, springs and dew, 25 Dec: BUILT
+
+- Jessie, 25 Dec, of a screenshot of the fern: "that plant in specific was fucked before I saw the ss, fix it"; "Make sure the cacti actually looks like it would hurt, not just some cute aesthetic, I want realism on both look and feel";
+  "Look at the art brief, I want hyper/photo realism"; "There should also be a plant brief"; "Make the sure the plants have the most realistic lighting, the best you can get, I'm talking lighting, shadow, physics, etc".
+- **The plant brief:** `docs/briefs/Esmaru-v1.10-Plant-Brief.pdf`. Start there. The field atlas is its back part and stays in `docs/reference/` as well. Research and how it is made: `docs/PLANTS.md`, the four sections dated 25 December.
+- **Built:** `bracken16`, `cardon16`, `spines16` (055zzzzz4), the spine cell (055zzzzz3), light through leaves above, wet leaves and bark (055zzzzz5), springs, rain and dew (`055zzzzz5b-plant-feel.js`), scratches on your own arms and Lisuna's
+  (`055zzzzzx-spine-scratches.js`), darker ground under plants and one haze for everything that stands on the land (055zzzzzy), shafts of sun that fade in front of near things (014).
+- **Decisions:** Lisuna's scratches are blood in her body's blood map (055zzzzzg), so they show in scenes and wash off; the founder's are drawn on the loose arms you see (055t). Neither is a new save field. The day's number `tod` is 0 at 06:00, not midnight.
+- **Tests:** `tests/plant-feel.cjs`, `PART=fern|cactus|air|look`, on the virtual Xbox controller; pictures in `qa/plant-feel`.
+- **Known:** no real phone or graphics card tried. The stems of the cardón are drawn about twice as thick as life, and so are the spines. Only the eight plants nearest to you spring back; the rest move with the wind.
+
+## True light: the lighting system for the whole game, 25 Dec: BUILT
+
+- Jessie, 25 Dec: "Level up the lighting system in the game in general so we can get that hyper/photo realism"; "Make sure the lighting hits all the objects extremly well to capture the realism, the rocks, plants, homes, skin, etc";
+  "Make sure the fog also gets that lighting update as well"; "Also the water, make sure the lighting looks extremely photo realistic on the water". Sources, what was wrong and what is built: `docs/LIGHT.md`.
+- **Built:** TLIGHT16 (`055zzzzzy-true-light.js`): shade to the end of the view, open sky, shadows round fires, the eye. The sums every lit thing shares are in 031 (`l116far`, `l116open`, `l116stand`, `l116air`, `l116eye`, `l116x`).
+  Mist 039, sun shafts 014, water 055zzzzz2 (light through waves, nets of light on a shallow bed, fire and lamp paths), leaves in shade 055zzzzz5, turf banks 055zzzzz1.
+- **Decisions:** no pass over the screen and no second shadow map (phones); light is multiplied in the screen's own scale as before, so flames fall with about 1 over the distance; the old top-down shadow picture is no longer rebuilt.
+- **To try values live:** `TLIGHT16.M` (`ex` the eye, `haze`, `dim`, `glow`, `roof`, `ms` its own cost). `TLIGHT16.M.on=false` turns it off.
+- **Tests (`tests/true-light.cjs`), 25 Dec:** sun, shade, fog, fire and eye pass, each in a run of its own, on the build before the last merge with main. After the merge the pictures were taken again (PART=look), and smooth-frame.cjs passes alone. On a slow machine PART=look is too long for one run: use HOURS=dawn,noon,evening and HOURS=night.
+- **Mended on the last day, so nobody mends it back:** (1) nobody threw a shadow by a fire in ordinary play: the table asked for `C117.depth`, which is 1 in every drawn frame; it asks for `C117.stage` and `CM117.on` now. (2) People a scene has put out of sight (`C117.hid`) throw none. (3) The player's shadow is as tall as their eyes are high. (4) The night mist swallowed firelight: `TLIGHT16.mist` lights it round the three nearest fires (014). (5) The glow in the haze (`l116air` in 031, and the sky's copy) had no end and made a disc at the lamp: it ends at six tenths of the fire's reach. (6) People, cloth and the hand no longer turn blue at night (`post`, 000).
+- **If something looks wrong:** `TLIGHT16.M.on=false` in the console says whether this light is the cause.
+- **Known:** the sun's glare at dawn is still wide. Calima (Saharan dust) is researched and not built. The time caves have their own dark look and were not relit. No real phone or graphics card tried.
+
+## Supper on the ground, "Open your hand", and the lamp's light, 25 Dec: BUILT
+
+- Jessie, 25 Dec: "In the first mission, the supper, take the table out and make them eat on the ground sitting cross cross"; "Also create animations for the open your hand part"; then, on seeing it: "the lighting on their
+  clothes and the mat beneath them looks to bright, it should have shadows, lighting, physics, etc". What, why and sources: `docs/SUPPER-ON-THE-GROUND.md`.
+- **Built:** SUPPERMAT16 (`055zzzzzw-on-the-ground.js`: sitting, getting up, hands put somewhere exact, laps, the mat and what lies on it, the lamp's baked shadows) and the scene itself (`055zzzk-birthday.js`: who sits where, who does
+  what on which line, eating from the hand, Lisuna's two fists; LT / RT opens one, Y eats an end). Lisuna gets up from the ground into the run (`055zzzb`).
+- **Light round a small flame:** `LEADSKIN16.near` (055zzz7a) gives skin, hair, hands and cloth the bodies that stand in each other's light. Null everywhere but at this supper. Any scene round a lamp or a small fire can use it: see `api.body`, `api.palm` in 055zzzzzw.
+- **Getting up** (Jessie: "make sure the animations for when they're getting up looks amazing and natural"): two real ways, `SUPPERMAT16.ways` cross and kneel, one for each guest and one for Lisuna's own eyes. Use them for anyone who gets up from the ground.
+- **Cloth:** somebody on the ground has skirts and capes that sag and lie on it (`follow(..., floor)` in 055zzz7c).
+- **Voices:** no take was recorded again. Ivo's Keilan says "under", never "table"; its English caption is now "Slide me a piece, down low. I'll drop the whole thing."
+- **Tests on the virtual Xbox controller, seen by 25 Dec:** `supper-ground.cjs` parts sit, rise, rise2, light, hands2, eat, gone and phone all pass; part ends passes every line. `only-words-supper`, `supper-controller`,
+  `supper-skip3`, `keilan-look`, `eagle-eye`, `dragon-tree` pass; `lisuna-cinema-play` parts birthday and memory finish clean; `avela` finishes clean.
+- **Tests (`tests/supper-ground.cjs`), 25 Dec:** dish passes (10 checks) and the getting up passes (8), on the build before the last merge with main.
+- **Not done:** on a phone Asha's rush skirt stands out round her a little stiffly (`qa/supper-ground/phone-lying.jpg`).
+- **Known:** in a slow browser the supper's clock runs ahead of the spoken lines; the hands hang on the lines, so the order holds. No real phone or graphics card tried. Asha tying the cord on Lisuna's wrist ("Give me your wrist") is still only words.
+
 ## Mateo's own model, clothes, hair and goatee, 25 Dec: BUILT
 
 - Jessie, 25 Dec: "I want you to make new character models ... Like, don't actually use the model as a base"; "make him look good/attractive"; "Why does he look so big whenever he has clothes on?"; "Give him dark hair actually"; "Give him a goatee,
@@ -35,7 +99,7 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   the frames allow) and `lisuna-body` ("left hand is the colour of its forearm", decided by nine picture points on a moving hand). Neither was loosened. **To do:** turn her over several frames, and take the colours from more points. In the same pictures her slick braid goes through the back of the dress after that sudden turn.
 - **Being built, not in the game yet:** hair and beard that grow with the days, the razor and what people say (BEARD16, HAIRGROW16), as Jessie asked ("Look at red dead 2 beard growing system").
 - **Under the cap he wears the same waves** (`mateo-cap`): whoever changes his hair grows both files again, `tools/hair/people.py ... mateo` writes the two together.
-- **The doublet no longer comes through the coat** behind the shoulder when he raises an arm or takes something in both hands: `tools/wear/under.py` sets apart what the coat covers, and it is drawn only while the coat is off (`unless` in the set's json).
+- **The doublet no longer comes through the coat** behind the shoulder when he raises an arm or takes something in both hands: `tools/wear/under.py` sets apart what the coat covers, and it is drawn only while the coat is off (`unless` in the set's json). Looked at close up after he went live, a red patch still stood under a lifted arm: there the doublet's folds lie outside the coat's while the arm hangs, and 293 points of his skin were never marked as covered. A set can now name that band (`PIT`, tools/wear/README.md); row 8 of the lab test measures it: 5 and 12 percent red before, none now. Still open: with both arms high above his head the ends of the coat's short sleeves cut raggedly into the red ones.
 - **Known:** the green and red of his clothes come out paler than on the drawing; no real phone tried.
 
 ## Every heir is a person of their own, 25 Dec: BUILT
@@ -251,7 +315,7 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   3. *Cuts Jessie approved on 23 Dec (docs/THE-CALLING.md), still in the game:* the random draw in `tcStart112`, the car chase and punch (054m), the coins, goods and
      standing paid for people given to the cave (`ofGift112`, 054n). In their place: people given to it come home weeks later, hungry, to your door.
   4. *Terrain:* black sand looks reddish and patterned at low sun; glare at golden hour; a hard dashed shadow line; orange crates on the landing beach and a plain
-     crate on the common; a hard line between deep blue and teal water; egg-shaped stones near 162,169 and 170,165; neon ferns; the grass pattern changing along a hard
+     crate on the common; a hard line between deep blue and teal water; egg-shaped stones near 162,169 and 170,165; the grass pattern changing along a hard
      diagonal near 182,167; dark rectangles near 204,259; a checkered floor patch near 176,153; foam with hard edges on the night beach; a bare tree standing in the
      sea off Ralena's strand. Coordinates are for island 905357006.
   5. *Mission shots:* two to four composed shots a scene. A first try is `055zzzzzc-shots.js` on `claude/intelligent-planck-7e918e`, never run.
