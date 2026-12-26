@@ -88,3 +88,26 @@ asked to twist alone.
 - **First person (055t, everybody):** the skin of hand and forearm has patches of more and less brown and blood and fine crossed lines, and a finger throws no hard-edged shadow on the hand it grows out of. Mateo alone (`his16`)
   has the tone of his own hand and the hairs of his forearm and hand (`BODYHAIR16.arm`); an heir keeps his own tone and has no hairs yet.
 - **Still short:** tendons and veins of the back are flatter in the shade than in life, and there are no creases that come and go with the grip.
+
+## Hands that belong to somebody (26 Dec 2026)
+`source/main/055vb-own-hands.js` (`OWNHANDS16`). Everybody still wears the one sculpt; a **list** makes it somebody's. Whoever has no list has the common hands, to the pixel: Mateo, Lisuna and her people have none.
+Sources, guesses and gaps: `docs/research/WORKING-HANDS.md`.
+
+**Whose list is used**, in this order: `dna.hands16` (an object like those below; plain data, so a save or the heirs' creator can hold it), `dna.handsAs16 = 'diego'` (somebody else's hands: tests, the lab), the person's own name (`WHO` in the module:
+`diego`, `ines`, `fray-tomas`, `samuel`, `arkaitz`, `battista`, `gil`).
+
+**The build** (all optional; 1 or 0 is the common hand): `thick`, `broad`, `long`, `flesh` (full or bony between the joints), `knob` (joints and knuckles), `sinew`, `vein`, `lines`, `age`, `sun` (how much darker the back is than the wrist; the palm gets a
+little paler), `red` (knuckles), `spots`, `horn` (callus at the roots of the fingers), `crack`, `grime` (what stays in the lines), `palm` (yellower inside), `work` (dust on them at all times), `rest: [shape, how much]` (how they hang when they do nothing),
+`nails: { short, dirt, split, ridge, tone, flour, square }`.
+
+**What has happened to them:** `marks: [[kind, 'left' | 'right' | 'both', where, width in mm, strength]]`. Kinds: `burn`, `spotburn`, `scar`, `rope`, `horn`, `ink`, `herb`, `blister`, `dot`, `crack`, `ring`, `wound`, `dirt`; and `['nail', side, finger, [r, g, b], how much]`.
+- *Where* is one place or a path of places. `['index', 1.5, 90]`: the index finger, halfway from its middle to its end joint (0 the knuckle, 1, 2, 3 the tip), on the thumb's side (0 the back, 90 toward the thumb, 180 the palm side, 270 toward the little finger).
+- `['back', across, down, turn]` and `['palm', across, down, turn]`: 0 at the index finger, 1 at the little one; 0 the wrist, 1 the knuckles; `turn` in degrees toward the thumb, for a mark that goes round the edge of the hand.
+
+**Lost fingers:** `lost: { left: [['little', 0], ['ring', 1]] }`: from which joint on they are gone (0 at the knuckle). The skin of the sculpt is drawn in over the end, with a tucked line where it was closed; the end moves with the bone that is left, in every grip.
+
+**How it is drawn.** `HANDSKIN.fit({ own })` takes a changed copy of the sculpt for each side. The list is painted on the graphics chip into two pictures, one for colour and shine, one for what stands up or is cracked, one step a drawn frame, six in all, the first time the person is
+drawn near. The shape is worked out while the person's files are still coming in (`prepare`), a side at a time. Nothing is painted after that, and `HANDSKIN.free` gives it back when the person goes. A pair takes 8 MB on a computer and 2 MB on a phone. The light mesh and the figure beyond 22 m have the same list as a tint on their points.
+- `OWNHANDS16.add(hands, mark)`: one more thing on hands that are there (a wound, ink, dirt). They are painted again; the old picture stays until the new one is done.
+- The wrist: with a list, the hand is fitted to the true edge of the arm, walked from its triangles (`HANDSKIN.rim` with the index list), height and all. Others keep the join they had; to give it to them, take away `own &&` in `hands()` of `055zzz7b-people.js`, and look at each.
+- Test: `tests/own-hands.cjs`.

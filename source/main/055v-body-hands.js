@@ -46,9 +46,9 @@ const BHANDS = { on: true, built: 0, failed: 0, err: null, st: new Map(), lastPr
   function thumbDir(sd) { return nrm([-sd * .34, -.80, -.50]); }
   /* offsets[f][k] from the wrist for each digit's three joints, plus the tip */
   function layout(D, sd) {
-    const S = scales(D), K = S.K, out = [];
-    { const d = thumbDir(sd); let p = [-sd * .006 * K, -.020 * K, -.021 * K * S.w]; const j = [p]; for (let k = 0; k < 3; k++) { p = add(p, d, PH[0][k] * K); j.push(p); } out.push(j); }
-    for (let f = 1; f < 5; f++) { let p = [0, -KNY[f] * K, KNZ[f] * K * S.w]; const j = [p]; for (let k = 0; k < 3; k++) { p = [p[0], p[1] - PH[f][k] * K, p[2]]; j.push(p); } out.push(j); }
+    const S = scales(D), K = S.K, G = D.finger16 || 1, out = [];   /* finger16: this person's fingers against the common length (055vb) */
+    { const d = thumbDir(sd); let p = [-sd * .006 * K, -.020 * K, -.021 * K * S.w]; const j = [p]; for (let k = 0; k < 3; k++) { p = add(p, d, PH[0][k] * K * G); j.push(p); } out.push(j); }
+    for (let f = 1; f < 5; f++) { let p = [0, -KNY[f] * K, KNZ[f] * K * S.w]; const j = [p]; for (let k = 0; k < 3; k++) { p = [p[0], p[1] - PH[f][k] * K * G, p[2]]; j.push(p); } out.push(j); }
     return out;
   }
   B.layout = layout;
@@ -219,11 +219,11 @@ const BHANDS = { on: true, built: 0, failed: 0, err: null, st: new Map(), lastPr
   /* how much of a wrist's skin goes with the forearm, by height above the joint: the native arm's own measured weights */
   B.foreShare = y => sm(-.012, .020, y);
   /* into a native body's own vertices (non-indexed, 16 floats) */
-  function sculpted(out, O, D, side, T, mc, wr, N, sex) {
-    const M = B.tape(sex, N >= 8 ? 1 : 2); if (!M) return false;
+  function sculpted(out, O, D, side, T, mc, wr, N, sex, dn) {
+    const lod = N >= 8 ? 1 : 2, M0 = B.tape(sex, lod); if (!M0) return false; const own = typeof OWNHANDS16 !== 'undefined' ? OWNHANDS16.of(dn) : null, M = own ? OWNHANDS16.tape(own, M0, sex, lod, side) : M0;
     const P = B.place(M, D, side, wr), sd = side ? 1 : -1, base = side ? 41 : 26, hand = side ? 21 : 19, fore = side ? 20 : 18, Oh = O[hand], bone = b => b === 0 ? fore : b === 1 ? hand : base + b - 2, c = [0, 0, 0]; let l1 = 1;
     for (let t = 0; t < M.F.length; t += 3) for (let k = 0; k < 3; k++) {
-      const i = M.F[t + (sd > 0 ? k : 2 - k)], ar = M.b[i] < 2 && M.b2[i] < 2, b = ar ? hand : bone(M.b[i]), w = ar ? B.foreShare(M.P[i * 3 + 1]) : M.w[i], b2 = w > .004 ? ar ? fore : bone(M.b2[i]) : b, o = O[b], q = O[b2], k1 = 1 - .14 * sm(.004, .018, M.P[i * 3 + 1]) /* the top slips under the forearm's skin */, x = P[i * 3] * k1 + Oh[0], y = P[i * 3 + 1] + Oh[1], z = P[i * 3 + 2] * k1 + Oh[2], y0 = M.P[i * 3 + 1], e = sm(-.034, .002, y0), g = sm(-.012, .006, y0); skinAt(M, i, T, c);
+      const i = M.F[t + (sd > 0 ? k : 2 - k)], ar = M.b[i] < 2 && M.b2[i] < 2, b = ar ? hand : bone(M.b[i]), w = ar ? B.foreShare(M.P[i * 3 + 1]) : M.w[i], b2 = w > .004 ? ar ? fore : bone(M.b2[i]) : b, o = O[b], q = O[b2], k1 = 1 - .14 * sm(.004, .018, M.P[i * 3 + 1]) /* the top slips under the forearm's skin */, x = P[i * 3] * k1 + Oh[0], y = P[i * 3 + 1] + Oh[1], z = P[i * 3 + 2] * k1 + Oh[2], y0 = M.P[i * 3 + 1], e = sm(-.034, .002, y0), g = sm(-.012, .006, y0); skinAt(M, i, T, c); if (own) OWNHANDS16.tint(own, M, i, side, c);
       /* over the last 3 cm the hand takes the forearm's colour and its roundness, so no line shows where they meet */
       if (e > 0) for (let q2 = 0; q2 < 3; q2++) c[q2] += (wr.col[q2] - c[q2]) * e;
       let nx = sd * M.N[i * 3], ny = M.N[i * 3 + 1], nz = M.N[i * 3 + 2]; if (g > 0) { const u = P[i * 3] / wr.rx / wr.rx, v = P[i * 3 + 2] / wr.rz / wr.rz, l = Math.hypot(u, v) || 1; nx += (u / l - nx) * g; ny *= 1 - g; nz += (v / l - nz) * g; l1 = Math.hypot(nx, ny, nz) || 1; nx /= l1; ny /= l1; nz /= l1; }
@@ -273,7 +273,7 @@ const BHANDS = { on: true, built: 0, failed: 0, err: null, st: new Map(), lastPr
       const c = col[s], sk = [c[0] / c[3], c[1] / c[3], c[2] / c[3]], T = tones(sk);
       let mc = 0, best = -1; for (const [k, v] of mcs[s]) if (v > best) { best = v; mc = k; }
       const wr = WR[s], a = arm[s]; wr.col = a[3] ? [a[0] / a[3], a[1] / a[3], a[2] / a[3]] : sk;
-      if (!sculpted(outV, O, D, s, T, mc, wr, N, B.sexOf(dn))) buildHand(outV, O, D, s, T, mc, wr, N);
+      if (!sculpted(outV, O, D, s, T, mc, wr, N, B.sexOf(dn), dn)) buildHand(outV, O, D, s, T, mc, wr, N);
     }
     r.v = new Float32Array(outV); r.n = outV.length / 16; r.bhands1216 = { cut, n0: n, n: r.n }; B.built++; B.info = r.bhands1216; B.n0 = (B.n0 || 0) + n; B.n1 = (B.n1 || 0) + r.n;
   }
@@ -384,6 +384,7 @@ const BHANDS = { on: true, built: 0, failed: 0, err: null, st: new Map(), lastPr
           const cap = o.paleCaptureHands && o.paleCaptureHands[s];
           if (cap && cap.length === 20 && cap.every(Number.isFinite)) { const w = o.paleCaptureWeight == null ? 1 : o.paleCaptureWeight; captured(cap, CAP); for (let i = 0; i < 20; i++) goal[i] += (CAP[i] - goal[i]) * w; }
         }
+        if ((kind === 'rest' || kind === 'point') && !far && typeof OWNHANDS16 !== 'undefined') OWNHANDS16.habit(dn, goal, kind, s);   /* a rower's hands stay half closed, a baker's never quite lie open (055vb) */
         let a = goal, flex = 0;
         if (st) {
           const dt = now - st.t, fresh = !st.on || dt > .5 || dt < 0;
