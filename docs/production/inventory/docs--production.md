@@ -6,7 +6,7 @@
 |---|---:|
 | [docs/production/BRANCHES.md](../BRANCHES.md) | 28992 |
 | [docs/production/HANDOFF.md](../HANDOFF.md) | 1156 |
-| [docs/production/README.md](../README.md) | 4073 |
+| [docs/production/README.md](../README.md) | 4234 |
 | [docs/production/animation.md](../animation.md) | 4626 |
 | [docs/production/archive.md](../archive.md) | 7515 |
 | [docs/production/audio.md](../audio.md) | 2188 |
