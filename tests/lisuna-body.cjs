@@ -48,10 +48,11 @@ const server = http.createServer((req, res) => {
         const c = await page.evaluate(async ([e, h, m]) => {
           const im = new Image(); im.src = CHARLAB.capture(); await im.decode(); const k = document.createElement('canvas'); k.width = im.width; k.height = im.height; const g = k.getContext('2d'); g.drawImage(im, 0, 0);
           const V = window.__vp, B = window.__bones, at = j => [12, 13, 14].map(q => B[j * 16 + q]), E = at(e), W = at(h), K = at(m);   // elbow, wrist, the middle finger's knuckle
-          return [W.map((v, q) => v + (E[q] - v) * .22), W.map((v, q) => v + (K[q] - v) * .6)].map(p => { const w = V[3] * p[0] + V[7] * p[1] + V[11] * p[2] + V[15], x = (V[0] * p[0] + V[4] * p[1] + V[8] * p[2] + V[12]) / w, y = (V[1] * p[0] + V[5] * p[1] + V[9] * p[2] + V[13]) / w;
+          return [W.map((v, q) => v + (E[q] - v) * .22), ...[.35, .45, .55, .65, .75].map(f => W.map((v, q) => v + (K[q] - v) * f))].map(p => { const w = V[3] * p[0] + V[7] * p[1] + V[11] * p[2] + V[15], x = (V[0] * p[0] + V[4] * p[1] + V[8] * p[2] + V[12]) / w, y = (V[1] * p[0] + V[5] * p[1] + V[9] * p[2] + V[13]) / w;
             const d = g.getImageData(Math.round((x * .5 + .5) * k.width) - 1, Math.round((.5 - y * .5) * k.height) - 1, 3, 3).data, s = [0, 0, 0]; for (let q = 0; q < 36; q += 4) for (let z = 0; z < 3; z++) s[z] += d[q + z] / 9; return s; });
         }, [e, h, k]);
-        const [arm, hand] = c, lum = v => v[0] * .3 + v[1] * .59 + v[2] * .11, hue = v => v[0] / Math.max(1, v[2]);
+        // The back of the hand is narrow and moves: one point can land beside it, on the wall behind. The middle one of five is hers.
+        const lum = v => v[0] * .3 + v[1] * .59 + v[2] * .11, hue = v => v[0] / Math.max(1, v[2]), arm = c[0], hand = c.slice(1).sort((p, q) => hue(p) - hue(q))[2];
         console.log(side, 'forearm', arm.map(Math.round).join(), 'hand', hand.map(Math.round).join());
         assert.ok(lum(hand) / lum(arm) > .55 && lum(hand) / lum(arm) < 1.7, side + ' hand is as light as its forearm');
         assert.ok(hue(hand) / hue(arm) > .72 && hue(hand) / hue(arm) < 1.4, side + ' hand is the colour of its forearm');

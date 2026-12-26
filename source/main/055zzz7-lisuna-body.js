@@ -202,6 +202,18 @@ const LISUNA_BODY = (() => {
   const SAMPLE = [3, 4, 7, 8, 2, 19, 22]; api.sample = new Float32Array(21); /* a few posed joints, for the tests */
   /* where a point of cloth keeps its things: 32 bytes a point, the same in every file of clothes */
   function clothAttrs(a, vb) { gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.vertexAttribPointer(a.aP, 3, gl.FLOAT, false, 32, 0); gl.vertexAttribPointer(a.aN, 3, gl.BYTE, true, 32, 12); gl.vertexAttribPointer(a.aUV, 2, gl.FLOAT, false, 32, 16); gl.vertexAttribPointer(a.aJ, 4, gl.UNSIGNED_BYTE, false, 32, 24); gl.vertexAttribPointer(a.aW, 4, gl.UNSIGNED_BYTE, true, 32, 28); }
+  /* her clothes on their pegs (055zzzzzzg): list is [what, matrix, what, matrix ...]; L is the light they hang in */
+  api.pegs = function (list, n, L) {
+    if (!api.ready || !api.origins || !HU.bones || typeof CLOTHES16 === 'undefined' || !CLOTHES16.ready) return 0; if (!O26) { O26 = new Float32Array(78); for (let i = 0; i < 26; i++) O26.set(data.origins[i], i * 3); }
+    const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE1); const prev1 = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.activeTexture(gl.TEXTURE0); const prevT = gl.getParameter(gl.TEXTURE_BINDING_2D), eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING), cull = gl.isEnabled(gl.CULL_FACE); gl.disable(gl.CULL_FACE); let k = 0;
+    try {
+      const pr = LEADSKIN16.skin(), u = pr.u, a = pr.a; LEADSKIN16._pr = pr; gl.useProgram(pr.p); gl.uniform3fv(u['uO[0]'], O26); gl.uniformMatrix4fv(u.uVP, false, L.vp || mVP); gl.uniform3f(u.uCam, camEx, camEy, camEz); LEADSKIN16.lamp(u, L);
+      gl.uniform1f(u.uAlpha, 1); gl.uniform1f(u.uFeet, -99); for (const q of ['uDirt', 'uBlood', 'uEyes16', 'uPale16', 'uInjury', 'uWet', 'uSkin', 'uLift']) if (u[q]) gl.uniform1f(u[q], 0); if (u.uRot) gl.uniform4f(u.uRot, 0, 0, 0, 0); gl.uniform1f(u.uKind, 2); gl.uniform1i(u.uMap, 0); gl.uniform1i(u.uNrm, 1); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[1]); gl.activeTexture(gl.TEXTURE0);
+      enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW); gl.vertexAttrib4f(a.aA, 0, 0, 0, 0); gl.vertexAttrib4f(a.aB, 0, 0, 0, 0); gl.vertexAttrib4f(a.aC, 0, 0, 0, 0); gl.vertexAttrib4f(a.aK, 0, 0, 1, 0); gl.vertexAttrib4f(a.aS, 0, 1, 0, -1);
+      for (let i = 0; i < n; i += 2) if (CLOTHES16.hang(pr, list[i], list[i + 1], parts[1], tex[3], clothAttrs)) k++;
+    } finally { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, prev1); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, prevT); gl.activeTexture(unit); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb); if (cull) gl.enable(gl.CULL_FACE); }
+    return k;
+  };
   const draw0 = drawHumanMesh;
   drawHumanMesh = function (d, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
     if (!api.ready || !is(d)) return draw0.apply(this, arguments);

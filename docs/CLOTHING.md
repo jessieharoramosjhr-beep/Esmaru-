@@ -100,8 +100,8 @@ and skirt also interchangeable", "she should be able to change her hairstyles, c
 | Sash, knife, rope | soft dark hide knotted at her right hip; a bone-handled knife in a sheath; a coil of cord | go with the short skirt. The knife's handle shows only when it is hers and not in her hand |
 | **The one like Aulinai's** | the outfit she has had until now, taken in to her new body, otherwise unchanged | its top and its long skirt can each be worn with the others |
 
-- **Built:** all six ways of wearing them. **Not built yet:** the closet in her house, the lesson from Ralena, the cape, how warm each thing is, blood and dirt on each, what people say. Jessie's answers on
-  all of that are below.
+- **Built:** all six ways of wearing them, and the closet (next section). **Not built yet:** blood and dirt on each piece, washing and hiding them, what people say about what she wears, and the ways back to a
+  cape once it is gone. Jessie's answers on all of that are below.
 - **Covered in every pose.** Jessie: "As short as the picture find ways to cover up in certain positions tho". Three things do it:
   1. A soft hide wrap lies round her hips under the short skirt and a lining under both tops, in the shape of her own skin.
   2. **The skirt slides.** Bones only bend cloth, and the crease of the hip then swallows its front. Real cloth keeps its length and slides out along the thighs, so the front of the skirt hangs on three bones of its own
@@ -111,6 +111,19 @@ and skirt also interchangeable", "she should be able to change her hairstyles, c
 - **History:** goat hide, plaited palm and rush, cords, bone and clay are sourced below ("How it was made"). **A top of fresh palm leaves is Jessie's design, not a find [J].** It would be cool to wear, dry out and split within days,
   and be useless in cold rain [G]; that is what it will do in the game.
 - **How it is made:** `tools/people/lisuna_outfits.py` cuts every piece on her body, paints `wear.jpg` and writes `game/characters/lisuna/wear.*`. Drawn by `055zzzzzzf`. Test: `tests/lisuna-clothes.cjs`.
+
+### The closet in her house (26 Dec, `055zzzzzzg-closet.js`)
+- **Where:** a crooked branch with pegs on the wall of the Reed House, by the door. What she is not wearing hangs there. What she wears is gone from its peg.
+- **How:** walk up to it and press Y. Up and down choose the top, the skirt, her hair or her shoulders, left and right change it, the right stick turns her round. Words only, bottom right. It is seen on her at once.
+  The picture goes dark for the moment it takes, with a sound of leaf or hide, and nobody is ever seen undressed.
+- **When:** she starts in the palm leaves. Ralena shows her the pegs the morning after the supper; a player who already knows can use them before that.
+- **Hair:** loose, tied back, wound up and the plaits like Aulinai's are hers from the start. Asha gives her two braids and the slick braid, Ralena pins the braid with bone. The two short cuts are there only after a loss; the knife is by the
+  stone, and hair does not go back.
+- **The cape** was her father's: too big, and the last thing of his in the house. It moves with the same cloth as everyone's capes. If she has it on when she finds Aulinai she can lay it over her face, and then it is gone. If not,
+  she uses palm leaves.
+- **Warmth** (`body()` in CLOTHES16, read by `055zzk-fire.js`) [G, every number]: palm leaves keep nearly nothing in; the hide keeps more, and the cape most and stops the wind; hide and cape lose most of it when they are wet, and are
+  hot to run in on a warm day. Her old outfit is exactly as warm as before, so nothing changes for an old save.
+- **Save:** `clothes16` and `closet16`, both optional. A save from before this wakes up in the old outfit. Test: `tests/closet.cjs`.
 
 **Jessie's answers for what comes next (25 Dec):** Ralena teaches her to change the morning after the supper, but the closet already works for a player who knows. She and Aulinai made the matching dresses together; she stopped wearing
 hers when Aulinai went missing, it hangs in the closet from the start, and Ralena notices if she wears it after Aulinai is found. Hair: some styles free, some taught (Asha the braids, Ralena the pinned braid), the mourning cuts earned by a

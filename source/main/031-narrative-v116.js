@@ -84,7 +84,13 @@ float l116wall(L116Q vec3 w,L116Q vec3 p,L116Q vec4 H){if(H.z<.5)return 1.;L116Q
  float t=clamp(-dot(a,d)/max(dot(d,d),.0001),0.,1.);if(t<.001||t>.999)return 1.;float m=length(a+d*t),h=p.y+(w.y-p.y)*t-H.w;return max(smoothstep(R-1.1,R+.15,m),smoothstep(3.2,5.2,h));}
 /* what stands round a fire throws a shadow away from it: one row of the table a light, by angle: how far off it stands, its top and foot as a slope, how solid (055zzzzzy) */
 float l116stand(L116Q vec3 w,L116Q vec3 p,float R,float row){L116Q vec2 e=w.xz-p.xz;float rr=length(e),da=e.x/max(abs(e.x)+abs(e.y),1e-3),a=e.y>=0.?.25-.25*da:.75+.25*da;
- vec4 t=texture2D(uL116X,vec2(a*uL116PS.x+uL116PS.y,uL116PS.z+row*uL116PS.w));float k=(w.y-p.y)/max(rr,.05);
+ float k=(w.y-p.y)/max(rr,.05);
+#ifdef L116SOFT
+ /* in a room the fire is close, and it is as wide as a hand span and a half: the edge of a shadow on the wall is as wide as the flame looks past whoever stands there (055zzzzzzh) */
+ float dk=0.,o=.030*clamp(1.-.95/max(rr,.95),0.,1.);for(int j=0;j<5;j++){float q=float(j)*.5-1.;vec4 t=texture2D(uL116X,vec2(fract(a+q*o)*uL116PS.x+uL116PS.y,uL116PS.z+row*uL116PS.w));dk+=(1.-.5*q*q)*t.a*smoothstep(t.r*R,t.r*R+.35,rr)*(1.-smoothstep(t.g*3.-1.25,t.g*3.-.75,k))*smoothstep(t.b*3.-1.1,t.b*3.-.95,k);}
+ return 1.-dk/3.75;
+#endif
+ vec4 t=texture2D(uL116X,vec2(a*uL116PS.x+uL116PS.y,uL116PS.z+row*uL116PS.w));
  return 1.-t.a*smoothstep(t.r*R,t.r*R+.35,rr)*(1.-smoothstep(t.g*3.-1.08,t.g*3.-.92,k))*smoothstep(t.b*3.-1.1,t.b*3.-.95,k);}
 /* a fire is a small light: strong beside it and falling away with distance (the curve is 1/r on the screen, which is 1/r squared in light).
    The slope of a surface toward it is a square root for the same reason: ground that a flame only grazes is dim, never black, as in a photograph by a camp fire */

@@ -115,7 +115,7 @@ square flecks on the sand need to become fine grains.
   lowest open place, big ones span two, small ones fill the gaps. About 400 stones a house, tall stones at the door, one long stone
   over it. Every stone has its own piece of rock texture, so a crack never runs on into the next one.
 - [S] slabs on the wall head and the ends of the beams; [G] a torn edge of sod with its soil showing, and the island's own grass on top.
-- [G] The roof is 5.5 m at its middle (it was 7). The rooms inside are as they were. In an old save the hidden earth of the tall
+- [G] The roof is 5.5 m at its middle (it was 7). The rooms inside were made again on 26 December: see "The rooms" below. In an old save the hidden earth of the tall
   roof is taken off when the save opens, only where nobody changed it.
 - The sod round each wall runs down to the ground. Where the drop is over 1.3 m a stone face holds it.
 
@@ -141,6 +141,42 @@ square flecks on the sand need to become fine grains.
   begins at 56 m and closes at 110 m, and it still comes in to 24 m as dread and colonisation rise.
 - **Still wrong:** low sun glares and turns the black sand reddish. The old tree lacks its fluted trunk. One smooth, upright
   egg-shaped stone still stands by the path.
+
+## The rooms: the inside of the houses (26 Dec 2026)
+Jessie, on the first picture of the closet in the Reed House: "Omg level up the inside of that house to fit our photo/hyper realism".
+Built in `055zzzzzzh-rooms.js` (ROOM16). Ruins keep the older room from `012`.
+
+**What is in it**
+- **Walls:** clay put on by hand over the stones, with finger sweeps, drying cracks and straw in it, soot toward the roof, and places where it has come away
+  and the stone shows. A band painted by hand in red ochre, white and black, worn where people lean. Three patterns, so homes differ: triangles, zigzag, chequer.
+- **Floor:** trodden earth, polished from the door to the hearth, ash and charcoal round the fire. Nothing grows on it, nor in the doorway.
+- **Roof from below:** crooked poles, brushwood laid across them, twigs hanging out, blackened by smoke toward the hole. Two trunks and a tie beam.
+- **Door:** two posts, a head pole, and a leaf of six split boards tied to two bars. It turns on its hinge as the old one did.
+- **Things:** hand-built pots with fire clouds, one on three stones by the hearth; baskets and mats of twined rush; beds of loose rushes, a mat and a goatskin
+  with hair on it; firewood, a hand mill of two stones on a skin, a wooden bowl; herbs, figs, strips of meat and a skin bag hung on the beam.
+- **The count of the house:** a goat hide with a red mark for each person, on a flat stone by the bed. It replaces the bound book with a ribbon that `034` drew
+  in every home: these people had no bound books, and the game already says "the island hearths keep their own count, in marks". Settlers keep the book.
+- **Light:** day comes in at the door and at the smoke hole and nowhere else. What each spot sees of the two is worked out once for each room, past the posts and
+  jars. The sun's own patch on the floor is exact, and lights the room back. Shut the door and the room goes dark. People throw soft shadows away from the door.
+  The fires are the island's own.
+
+**Where it comes from.** Every [S] here was read as a search excerpt only. The papers are on `mdc.ulpgc.es` and `revistas.grancanaria.com`, which this machine could not open
+(tried 26 Dec), so **which paper says which is not confirmed**. Read them before quoting any of this as fact.
+- [S, excerpt] Gran Canaria houses had floors of beaten earth, often with a coat of mortar, sometimes coloured with ochre; many keep remains of mortar and paint inside, with a red
+  ochre dado round the side alcoves (Cueva Pintada:
+  [1](https://mdc.ulpgc.es/files/original/8614631c42ce6d1b7557bd0a25a17b62cf41f4d1.pdf), [2](https://mdc.ulpgc.es/files/original/539ec0c80a2e2abb6e783f3d09c76fb764b5b7b5.pdf)).
+- [S, excerpt] Round or oval outside, most often **cross-shaped** inside, roofed with slabs and branches under beaten earth
+  ([El Agujero](https://mdc.ulpgc.es/files/original/2003a9f73f8283731d52b551f480e2672bb9c697.pdf)). **Ours are round inside.** That is the game's own plan from November, kept because
+  everything that happens in the houses is placed on it.
+- [S, excerpt] Red ochre was used on pots, small skin containers, clay figures and the inside walls of homes; geometric red painting on pots belongs to Gran Canaria
+  ([1](https://revistas.grancanaria.com/index.php/CHCA/article/download/8944/8349/9560), [2](https://mdc.ulpgc.es/files/original/be5e166199b1c383a14e6216f038f780d24d7aa9.pdf)).
+- [S, excerpt] Rush and palm were woven and twisted into cord; the first chroniclers wrote of the smell of meat hung in the houses of Fuerteventura
+  ([1](https://revistas.grancanaria.com/index.php/CHCA/article/download/8595/7829/9040)).
+- [G] The three patterns as a band at chest height, the soot, the brushwood seen from below, what hangs on the beam, the marks on the hide, every amount of light.
+- **Gaps:** no source was found for beds, for a door leaf, for the smoke hole, or for where the hearth stood in a house like this.
+
+**Cost** [measured without a graphics card, so sizes only]: about 220,000 points for a room, and under half of that (its shell) from 13 m off; nothing beyond 34 m. Built once in small
+steps as somebody comes near, about half a second in all. On Performance: smaller pictures, half the hair, half the twigs, no smoke in the beam. **Not tried on a real phone.**
 
 ## The order proposed
 Finish one place first, the common with Ralena's steps and the spring, at noon, golden hour and night. Then the landing
