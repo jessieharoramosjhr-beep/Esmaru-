@@ -1,0 +1,157 @@
+{
+ "label": "E S M A R U   /   26 DECEMBER 2026   •   A BURIAL WITH YOUR OWN HANDS",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Burying somebody with your own hands",
+   "sections": [
+    [
+     "What Jessie asked",
+     "25 December 2026: \"Add gameplay so that you have to pick the body up, bury them, find stones on the island to do the burial, and small word ceremony and yea what do you suggest\". What follows is what was suggested and built on 25 and 26 December."
+    ],
+    [
+     "How it goes",
+     "You lift them and carry them up to Himal. You choose where they lie, feet to the sea. You find the stones, the loose ones that lie about on the island, three at a time in your arms. You kneel and build the box round the body stone by stone until you can't see them any more. Then an hour has gone, the small stones are filled in, and whoever came is standing there waiting for you to speak.",
+     "qa/bury/laid-down.jpg"
+    ],
+    [
+     "The words",
+     "Their name and one true thing about them. A prayer from Castile. What you did, if you are the one who killed them. Or nothing. Nothing is never wrong. The name matters most to family; a prayer over a Keilan is well meant and out of place. Everyone who came remembers what you said.",
+     "qa/bury/the-words.jpg"
+    ],
+    [
+     "Nobody has to do it alone",
+     "By day, somebody who knew them comes up the path carrying stones, and goes back for more. Alone it is five trips. With them it is about three."
+    ],
+    [
+     "When it goes wrong",
+     "A grave you leave half built stays half built. Animals can get at a body that isn't covered. The next day the Keilan finish it and know who left it. Someone who died with the sickness gets up that first night, stones or no stones, and what is left is an open ring. A Keilan who comes will tell you to wait until morning. The dead can't catch it (Jessie, 25 December)."
+    ],
+    [
+     "Settlers",
+     "They lie outside the wall. You dig on your knees, close the earth over them and set six stones to hold it, with a cross of two sticks at the head."
+    ],
+    [
+     "What stays",
+     "The gravedigger and the families still bury their own. This is for the people you choose to bury. Sources, gaps and what is invented: docs/BURIAL.md."
+    ]
+   ],
+   "fixes": []
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "A burial, stage by stage",
+   "sections": [
+    [
+     "The body",
+     "Laid straight on the back, eyes closed, in the clothes they died in, with whatever killed them still showing. No arrangement of flowers, no glow. It is quiet and it is heavy.",
+     "qa/bury/laid-down.jpg"
+    ],
+    [
+     "The stones",
+     "The island's own broken basalt, black, now and then a pale one or a rust-red one from the cinder ground. Each has its own weight: it is lowered into place, never dropped, and the last bit of dust comes up from under it. On edge round the body first, then flat across.",
+     "qa/bury/stones-10.jpg"
+    ],
+    [
+     "The hands",
+     "Bare hands and forearms under the stones, close to the chest. No tool in the picture while you do this.",
+     "qa/bury/arms-full.jpg"
+    ],
+    [
+     "The cut",
+     "Black for a breath. The light has moved. People stand round the grave at arm's length from each other, looking at the stones and not at you.",
+     "qa/bury/the-words.jpg"
+    ]
+   ],
+   "fixes": [
+    [
+     "it is a kept place, close to the houses",
+     "People lie here. No bones on show and nothing spooky: it is a kept place, and it stands apart from the houses."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Burying somebody yourself",
+   "sections": [
+    [
+     "What Jessie asked",
+     "25 December 2026: \"Add gameplay so that you have to pick the body up, bury them, find stones on the island to do the burial, and small word ceremony and yea what do you suggest\". What follows is what was suggested and built on 25 and 26 December."
+    ],
+    [
+     "The button",
+     "Y does the next thing each time: pick them up, lay them down here, pick up the stone, set the stones, say the words. Hold Y for everything else: set the body down, put the stones down, lift them again while the grave is still empty."
+    ],
+    [
+     "Lifting somebody",
+     "Seen from your own eyes: you kneel beside them, your arms go in under the shoulders and the knees, and they come up in them, limp and heavy (Jessie: “it should look like like you're actually picking the person up from your point of view not arms on the screen”)."
+    ],
+    [
+     "Putting them down",
+     "Y lays them down, gently, and your hand closes their eyes. Hold B for a third of a second and you throw them (Jessie: “Make y to be to put them down peacefully and B to throw them disrespectfully”). Let B go sooner and they slip, and you catch them. Whoever sees a body thrown remembers it."
+    ],
+    [
+     "Carrying",
+     "Three stones at most. Each one slows you by about a tenth, and you can't run, swing or mine with them. Striking at somebody drops them where you stand, and they can be picked up again."
+    ],
+    [
+     "How many",
+     "Fifteen for a Keilan, six for a settler. The stones come from the ground round Himal and are gone from where you took them."
+    ],
+    [
+     "The words",
+     "Plain text in the bottom right corner. X, Y and RB, as the letters beside them say. Three choices, or four if you killed them."
+    ],
+    [
+     "Left half done",
+     "It is in the save. Come back the same day and go on. After a night the Keilan finish it for you, and think less of you."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "BURY16: burying somebody yourself",
+   "sections": [
+    [
+     "File",
+     "source/main/055zzzzzzb-bury.js (BURY16, HH.bury16). A grave being built is a small record beside an ordinary body prop, so ROT16 goes on ageing it; the record holds the kind of each stone set. plan() gives every stone its place on the real ground once."
+    ],
+    [
+     "Shared, not parallel",
+     "Carrying is BODY63. The stones are the island's loose stones (harvestedStones, 000 and 001). The finished grave is a person's record in CEM63, drawn by HIMAL16 at the place in at16. Rising is rise72; memories, regard and events are the usual ones."
+    ],
+    [
+     "Changed elsewhere",
+     "055zzzzzz: arrange() keeps a chosen place free and draws the last stone you set on top; pieces, bitsDraw and earth are in its api."
+    ],
+    [
+     "Saves",
+     "Optional: bury16 (w, a, d, b), and at16, yaw16, by16, rite16, top16 on a person's record. Old saves load."
+    ],
+    [
+     "Test",
+     "tests/bury.cjs, PART=carry, build, words, settler, leave, look. Pictures in qa/bury."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+   "title": "Burying somebody yourself, 26 December 2026",
+   "images": [
+    [
+     "qa/bury/laid-down.jpg",
+     "Laid down inside the wall at Himal, feet to the sea."
+    ],
+    [
+     "qa/bury/arms-full.jpg",
+     "Three loose stones from the headland, in his arms."
+    ],
+    [
+     "qa/bury/stones-10.jpg",
+     "Ten stones on edge round the body."
+    ],
+    [
+     "qa/bury/the-words.jpg",
+     "An hour on: the words, in plain text."
+    ]
+   ]
+  }
+ }
+}

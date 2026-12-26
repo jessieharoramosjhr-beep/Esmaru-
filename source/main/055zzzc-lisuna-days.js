@@ -708,7 +708,7 @@ HH.lisunaDays=(()=>{
       const from=prep?.pos;
       const open=HH.openDays16?.start(ctx,id,resume,L,dest,dry,reachable);
       const makeWood=()=>HH.sistersWood?.start(ctx,id,L,dry,reachable);
-      const last={story,site:later?null:site,home:L.start,sea:site?.sea||island.site?.sea||[0,1],id};   // finding Aulinai on the black beach (055zzzzzze)
+      const last={story,site:later?null:site,lies:site,home:L.start,sea:site?.sea||island.site?.sea||[0,1],id};   // finding Aulinai on the black beach (055zzzzzze)
       let wood=!open||open.sisters()?makeWood()||undefined:null;
       if(!resume)ctx.checkpoint(id);
       ctx.travel(id,dest,{from:resume?(wood?.from||from||(hunt||night||later?L.start:kept?L.gate:L.dara)):null,free:true,
