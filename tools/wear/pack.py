@@ -119,8 +119,22 @@ def hidden(B, Q, I, parts, join=0., closed=None):
     bare = np.where(~best)[0]; d = cKDTree(P[bare]).query(P)[0] if len(bare) else np.full(len(P), 9.); lim = .022; o = np.zeros(len(B.P), np.uint8); o[B.of] = np.where(best & (d > lim), 255, 0); s = best & (d <= lim); o[B.of[s]] = np.round(20 * d[s] / lim).astype(np.uint8); return o
 
 
+def cuffs(p, n, t, O, pick, low=.027, soft=.008):
+    """linen gathered into a cuff lies round the wrist: a pleat that the cloth simulation left standing off like a thorn is laid down. p, n, t: places, normals and tangents of the person at rest,
+    O the joints at rest, pick the points of the frill. Farther than `low` metres from the middle of the wrist a point comes in, never past low + soft, and what lay outside still lies outside"""
+    p, n, t = p.copy(), n.copy(), t.copy()
+    for el, wr in ((4, 19), (6, 21)):
+        a = O[el] - O[wr]; a = a / np.linalg.norm(a); i = np.where(pick & (np.linalg.norm(p - O[wr], axis=1) < .09))[0]; q = p[i] - O[wr]; h = q @ a; v = q - h[:, None] * a; r = np.linalg.norm(v, axis=1); far = r > low; i, h, v, r = i[far], h[far], v[far], r[far]
+        if not len(i): continue
+        e = v / r[:, None]; k = np.tanh((r - low) / soft); r1 = low + soft * k; f = 1 - k * k; s = r1 / r; p[i] = O[wr] + h[:, None] * a + e * r1[:, None]
+        for w, (cr, ca, cu) in ((n, (s, f * s, f)), (t, (f, np.ones_like(f), s))):      # a normal turns with the inverse of the squeeze, a thread with the squeeze itself
+            x, y = (w[i] * e).sum(1), w[i] @ a; u = w[i] - e * x[:, None] - np.outer(y, a); w[i] = e * (x * cr)[:, None] + np.outer(y * ca, a) + u * cu[:, None]; w[i] /= np.linalg.norm(w[i], axis=1, keepdims=True).clip(1e-9)
+        t[i] -= n[i] * (t[i] * n[i]).sum(1, keepdims=True); t[i] /= np.linalg.norm(t[i], axis=1, keepdims=True).clip(1e-9)
+    return p, n, t
+
+
 def write(name, tag='', slug=None, res=None, log=print):
-    M, B, st, z, l, Q, I, mats, parts = res or build(name, log); off = [q['name'] for q in st.parts if q['off']]; n = len(Q['X']); assert n < 65536, n; p, nm, t = back(B, Q); r = np.zeros(n, PT); r['p'] = p * G; r['n'] = np.round(nm * G * 127); r['a'] = np.round(Q['air'].clip(0, 1) * 127); r['t'][:, :3] = np.round(t * G * 127); r['t'][:, 3] = np.where(Q['hand'] < 0, -127, 127)
+    M, B, st, z, l, Q, I, mats, parts = res or build(name, log); off = [q['name'] for q in st.parts if q['off']]; n = len(Q['X']); assert n < 65536, n; p, nm, t = back(B, Q); p, nm, t = cuffs(p, nm, t, B.O, np.isin(Q['mat'], [i for i, m in enumerate(mats) if m.name == M.CUFF])) if hasattr(M, 'CUFF') else (p, nm, t); r = np.zeros(n, PT); r['p'] = p * G; r['n'] = np.round(nm * G * 127); r['a'] = np.round(Q['air'].clip(0, 1) * 127); r['t'][:, :3] = np.round(t * G * 127); r['t'][:, 3] = np.where(Q['hand'] < 0, -127, 127)
     u = Q['U'] - Q['U'].min(0); r['c'] = np.round((u / UV).clip(0, 1) * 65535); r['f'] = np.round(Q['F'].clip(0, 1) * 65535); r['j'], r['w'] = four(Q['W']); r['sway'] = np.round(Q['sway'].clip(0, 1) * 255); r['mat'], r['part'] = Q['mat'], Q['part']; r['wear'] = np.round(Q['wear'].clip(0, 1) * 255)
     order = sorted(range(len(parts)), key=lambda i: (st.parts[i]['off'], i)); lists = []; groups = [{} for _ in parts]; far = []
     for i in order: q = I[0][Q['part'][I[0][:, 0]] == i]; groups[i]['near'] = [int(sum(map(len, lists)) * 3), int(len(q) * 3)]; lists.append(q)
