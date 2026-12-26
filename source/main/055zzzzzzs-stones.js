@@ -24,6 +24,8 @@ HH.stones16 = (() => {
     return false;
   };
   api.between = (x, y, z, X, Y, Z) => { const n = Math.min(24, Math.ceil(Math.hypot(X - x, Y - y, Z - z) / .22)); for (let i = 0; i < n; i++) { const k = i / n; if (api.at(x + (X - x) * k, y + (Y - y) * k, z + (Z - z) * k, .02)) return true; } return false; };
+  /* how far it is from here to the edge of the nearest stone that stands above the ground, up to max */
+  api.room = (x, y, z, max = 2) => { let m = max; const n = Math.ceil((max + 1) / 2); for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) { const L = CELL.get(key(x + i * 2, z + j * 2)); if (!L) continue; for (let q = 0; q < L.length; q += 5) { if (L[q + 1] + L[q + 4] < y + .10 || L[q + 1] - L[q + 4] > y + 1.8) continue; const d = Math.hypot(L[q] - x, L[q + 2] - z) - L[q + 3]; if (d < m) m = d; } } return m; };
   api.near = (x, z, r) => { const out = [], n = Math.ceil(r / 2); for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) { const L = CELL.get(key(x + i * 2, z + j * 2)); if (L) for (let q = 0; q < L.length; q += 5) if (Math.hypot(L[q] - x, L[q + 2] - z) < r) out.push([L[q], L[q + 1], L[q + 2], L[q + 3], L[q + 4]]); } return out; };
   { const old = lump82; lump82 = function (s, o) { if (api.on && o) note(o.x, o.y, o.z, o.rx, o.ry, o.rz); return old.apply(this, arguments); }; }
   if (HH.homes16) { const old = HH.homes16.block; HH.homes16.block = function (s, x, y, z, a, hw, hh, hd) { if (api.on) note(x, y, z, hw, hh, hd); return old.apply(this, arguments); }; }

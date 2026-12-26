@@ -39,6 +39,8 @@ const server=http.createServer((q,r)=>{const f=path.resolve(root,'.'+decodeURICo
     await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg:'search',story})})`);
     await pad.choose(page,'^No','#screen');await page.waitForSelector('#lisunaNight',{state:'attached',timeout:240000});
     await spy();
+    /* what the page tells is acted now (055zzzzzzl, Jessie 26 Dec: a caption is only what somebody says), so a page is known by its own text and not by what is written on the screen */
+    await page.evaluate(()=>{window.__told=()=>(document.querySelector('#lisunaNight p')?.textContent||'')+' '+(__fix111.ev('HH.acted16&&HH.acted16.page||""')||'')});
     // The walk ends the way the pause menu's Skip checkpoint ends it, so the leg's own arrival opens the page.
     const arrive=async leg=>{await until(`HH.islandNight.active&&HH.islandNight.trace()?.stop==='${leg}'`,240000);await page.waitForTimeout(500);
       assert.equal(await ev('HH.islandNight.skipLeg()'),true);await page.waitForSelector('#lisunaNight:not([hidden])',{timeout:20000})};
@@ -59,21 +61,21 @@ const server=http.createServer((q,r)=>{const f=path.resolve(root,'.'+decodeURICo
       const spans=await page.$$eval('#lisunaNight p span',b=>b.map(x=>+x.style.opacity));assert.ok(spans.every(v=>v===1),'every paragraph is up at the end');
       console.log(' ',name,'jaw',top.toFixed(2),'heard',heard.slice(-3).join(', '))};
     const go=async down=>{if(down)await pad.press(page,pad.DOWN);await page.waitForTimeout(120);await pad.press(page,pad.A)};
-    const words=re=>page.waitForFunction(s=>new RegExp(s).test(document.querySelector('#lisunaNight p').textContent)&&!document.querySelector('#lisunaNight nav').hidden,re.source,{timeout:15000});
+    const words=re=>page.waitForFunction(s=>new RegExp(s).test(__told())&&!document.querySelector('#lisunaNight nav').hidden,re.source,{timeout:15000});
     const small=()=>page.locator('#lisunaNight small').textContent();
     // A page with the sound off has every paragraph up and the old timings.
     const read=async(name,by)=>{if(MUTE){assert.equal((await J('HH.supperVoice16.trace()')).page,null);return}await listen(name,by)};
     console.log('1. the fold');await arrive('search');await words(/Inside the wall someone is eating/);await go(R===1);
-    await until("HH.islandNight.trace().stop&&1");await page.waitForFunction(()=>/Easy\. Here|Lisuna\. Shut/.test(document.querySelector('#lisunaNight p').textContent));
+    await until("HH.islandNight.trace().stop&&1");await page.waitForFunction(()=>/Easy\. Here|Lisuna\. Shut/.test(__told()));
     if(!MUTE){await until("HH.supperVoice16.trace().page&&HH.supperVoice16.trace().page.playing");await shot('over-the-wall')}
     const t0=Date.now();
     if(R===0){
-      const at={};while(!/peg came out/.test(await page.locator('#lisunaNight p').textContent())){const t=(await page.locator('#lisunaNight p').textContent()).slice(0,14);if(!at[t]){at[t]=Date.now()-t0;console.log('  line',(await small()),t,at[t]);
+      const at={};while(!/peg came out/.test(await page.evaluate(()=>__told()))){const t=(await page.locator('#lisunaNight p').textContent()).slice(0,14);if(!at[t]){at[t]=Date.now()-t0;console.log('  line',(await small()),t,at[t]);
         // Oswin's mouth is drawn moving with his own voice, and Oren's stays shut.
         if(!MUTE&&/^“Your hand/.test(t)){await until("HH.supperVoice16.trace().page?.take==='oswin_bowl_01'&&HH.supperVoice16.pages.at('oswin_bowl_01')>.4");let jaw=0,oren=0;
           for(let i=0;i<9;i++){await paint();const m=await J("(()=>{const o={};if(HH.supperVoice16.pages.speaker()==='Oswin')for(const c of C117.cast)o[c.who]=c.face?c.face.jaw||0:c.talk?-1:0;return o})()");jaw=Math.max(jaw,m['Oswin Reed']||0);oren=Math.max(oren,Math.abs(m['Oren Clay']||0));if(i===1)await shot('oswin-speaks')}
           console.log('  oswin jaw',jaw.toFixed(2));assert.ok(jaw>.02,'Oswin’s mouth moves with his voice');assert.equal(oren,0,'Oren is silent while Oswin speaks')}}await page.waitForTimeout(120);if(Date.now()-t0>60000)throw Error('the reel never ended')}
-    }else if(R===3){await pad.axis(page,0,1);await page.waitForFunction(()=>/I can see you/.test(document.querySelector('#lisunaNight p').textContent),null,{timeout:20000});await pad.axis(page,0,0)}
+    }else if(R===3){await pad.axis(page,0,1);await page.waitForFunction(()=>/I can see you/.test(__told()),null,{timeout:20000});await pad.axis(page,0,0)}
     else{await page.waitForTimeout(1200);await pad.press(page,pad.X)}
     await words(/peg came out/);console.log('2. his answer');await read('answer','first frame');
     await go(R===1||R===2);

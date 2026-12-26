@@ -368,7 +368,9 @@ That was said of the beach, and it holds for the whole act.
   beside them.
 - **What stays written:** "Mission failed" pages, and the three pages of cover on the ship watch, because they tell the
   player what to do. Goals and button hints too.
-- **Not settled, for Jessie:** five of Jessie's own recorded takes are Lisuna thinking, not speaking
-  (`lisuna_watch_thought_01` to `04`, `lisuna_thread_thought_01`). They play and are captioned as before.
+- **Her small thoughts stay.** Jessie, later on 26 Dec: "her thoughts can be said with captions and voice but never her
+  describing the whole scene like the player isnt playing it, just like small thoughts to bring the scene further". So the
+  five recorded takes in which she thinks (`lisuna_watch_thought_01` to `04`, `lisuna_thread_thought_01`) play and are
+  captioned. Short thoughts elsewhere (the ship watch, the hunt, water and food) are still text with no voice.
 - **Test:** `tests/acted-pages.cjs` plays the pages on the pad and fails if a caption is anything but speech, if a page
   that tells something has no actions, or if a hand misses what it reaches for.
