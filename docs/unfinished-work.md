@@ -10,7 +10,7 @@
 
 | ID | Owner | Work branch or PR | Updated UTC | Last checkpoint and next action |
 |---|---|---|---|---|
-| 03, 04, 07, 08, 01 | Gameplay integration | [finish-five](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/gameplay/finish-five) | 2026-12-26 19:18 | b238b55 pushed. All 17 landing scenarios pass. First browser start timed out, retry serially. Gil’s skeleton, old save and 28 controls passed. 07/08/01 integrated, checking rendering. |
+| 03, 04, 07, 08, 01 | Gameplay integration | [finish-five](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/gameplay/finish-five) | 2026-12-26 19:25 | [PR 12](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/12) · 17 landing scenarios and Gil’s old save, proportions and 28 controls passed. Controller start and Mateo lab timed out. Rerun serially and inspect haircut and face images. |
 
 **Take over one piece at a time.** The [character branch][cast] combines unfinished features and conflicts with newer house and closet work. Never merge it wholesale. The [movement branch][move] also predates newer models. Compare both against main, rebuild the game from source and preserve other agents’ work.
 
