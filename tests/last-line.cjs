@@ -23,7 +23,7 @@ const kill=setTimeout(()=>{console.log('FAIL out of time');process.exit(2)},(+pr
     const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>{console.log('page error',e.message);errors.push(e.message)});
     const G=s=>page.evaluate(s=>__fix111.ev(s),s),J=async s=>JSON.parse(await G('JSON.stringify('+s+')')??'null'),press=b=>pad.press(page,b,110),wait=ms=>page.waitForTimeout(ms);
     const paint=async()=>{await page.evaluate(()=>{window.__paint=true});await page.waitForFunction(()=>!window.__paint,null,{timeout:90000})};
-    const shot=async n=>{await paint();await paint();await page.screenshot({path:path.join(OUT,n+'.jpg'),type:'jpeg',quality:86,timeout:120000});console.log('     picture',n)};
+    const shot=async(n,k=2)=>{/* cloth and hair move once a drawn frame: k frames before the picture */for(let i=0;i<k;i++)await paint();await page.screenshot({path:path.join(OUT,n+'.jpg'),type:'jpeg',quality:86,timeout:120000});console.log('     picture',n)};
     await page.goto('http://127.0.0.1:'+server.address().port+'/index.html');
     await page.waitForFunction(()=>!document.querySelector('#boot110')&&document.querySelector('#newCampaign70')?.innerText.includes('The Story'),null,{timeout:200000});
     if(!await pad.choose(page,'The Story','#screen'))throw Error('no story button');await page.waitForSelector('#secondKnock');await press(pad.A);await page.waitForSelector('#screen [data-own16]');

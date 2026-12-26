@@ -71,7 +71,7 @@ HH.firstNight=(()=>{
       supperTimer=null;
       document.removeEventListener('visibilitychange',resetSupperClock);
     }
-    let held=null,cue=null;
+    let held=null,cue=null,fresh=0;
     let direction=null,reel=null,liveBeat=null,musicAt=performance.now();
     function select(i){
       focus=(i+choices.length)%choices.length;
@@ -418,7 +418,8 @@ HH.firstNight=(()=>{
       const music=S.music&&!direction&&!birthday?.quiet&&!HH.sistersWood?.quiet?S.volume*(island.mix.quiet?.075:chase?.30:.16):0;
       if(typeof SCORE16==='undefined'||!SCORE16.mix(score,music))score.volume+= (music-score.volume)*Math.min(1,(performance.now()-musicAt)/220);
       musicAt=performance.now();
-      if(direction&&!document.hidden)direction.input(buttons,prev,g);
+      // The press that ends an acted scene must not also take the choice that comes up after it; nor the next one, still meant for the line before.
+      if(direction&&!document.hidden){direction.input(buttons,prev,g);if(!direction&&!chase&&!birthday){fresh=last=performance.now();return}}
       if(direction&&document.hidden){last=performance.now();return}
       if(chase){island.follow(g,buttons);return}
       const now=performance.now();
@@ -439,7 +440,7 @@ HH.firstNight=(()=>{
       HH.supperVoice16?.pages.run(dt);
       if(cue){const box=el('p').children;for(let i=1;i<box.length;i++)if(box[i].style.opacity==='0'&&cue.shown(i))box[i].style.opacity='1'}
       if(held&&clock>=held.until){held.go();return}
-      if(direction){direction.tick(dt);if(direction&&!chase)island.paint();return}
+      if(direction){direction.tick(dt);if(!direction)fresh=now;if(direction&&!chase)island.paint();return}
       if(reel){
         if(!document.hidden)reelFrame(g,buttons,prev,dt);
         if(reel){paint=now;island.paint()}
@@ -461,7 +462,7 @@ HH.firstNight=(()=>{
       }
       if(now-paint>=50){paint=now;island.paint()}
       const y=g?.axes[1]||0,dir=Math.abs(y)>.55?Math.sign(y):0;
-      if(buttons[0]&&!prev[0])input(0);
+      if(buttons[0]&&!prev[0]){if(now-fresh>420)input(0)}
       else if(buttons[12]&&!prev[12])input(-1);
       else if(buttons[13]&&!prev[13])input(1);
       else if(dir&&stick!=null&&dir!==stick)input(dir);

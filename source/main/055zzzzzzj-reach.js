@@ -43,6 +43,7 @@ HH.reach16 = (() => {
       } else r = was.apply(this, arguments);
       if (q.w) for (let i = 0; i < 26; i++) { const m = HM.w[i]; if (m) q.w.set(m, i * 16); }
     } catch (e) { R.err = String(e && e.stack || e).slice(0, 300); r = was.apply(this, arguments); } finally { inside = false; full = false; cur = null; } return r; }; }
-  return Object.assign(R, { hand, fingers, watch, of, clear, get });
+  R.each = () => [...by].filter(([, q]) => q.on).map(([id, q]) => [id, q.k.map(k => +k.toFixed(2)), q.miss.map(m => +m.toFixed(3))]);   /* for the tests: everybody who holds something, and how far off each palm is */
+return Object.assign(R, { hand, fingers, watch, of, clear, get });
 })();
 /* ===================== [REACH 16] END ===================== */

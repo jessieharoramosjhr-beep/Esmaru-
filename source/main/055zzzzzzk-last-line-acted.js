@@ -147,7 +147,7 @@
     const held = [
       ['', '', 2.7, () => { cut('hold'); to('mdown', 1, 1.1); to('mlean', -.72, 1.2); go(H.mr, 'open', .5, 'open'); go(H.ml, 'open', .5, 'open'); try { effect112('stepSand', { level: .7, cooldown: 0 }); } catch (_) {} later(.85, () => { go(H.mr, 'roundR', .55, 'half'); go(H.ml, 'roundL', .65, 'half'); }); }, 'arms'],
       ['', '', 3.4, () => { to('fight', 1, .35); to('lean', -.78, .6); to('nod', .05, .5); go(H.l, 'mumArm', .4, 'claw'); go(H.r, 'toward', .4, 'open'); try { HH.lisunaVoice.cue('fearful', true, true); } catch (_) {} }, 'fights'],
-      ['', '', 2.8, () => { to('fight', 0, .9); to('lean', -.66, 1.5); to('nod', -.30, 1.6); to('tip', .20, 1.7); to('mnod', -.30, 1.4); to('mtip', -.24, 1.5); shape(H.l, 'half'); go(H.r, 'cheek', 1.5, 'half'); }, 'stops'],
+      ['', '', 2.8, () => { to('fight', 0, .9); to('lean', -.48, 1.3); /* drawn back against her: bent as far as before, her mother's arms could not reach round */ to('nod', -.30, 1.6); to('tip', .20, 1.7); to('mnod', -.30, 1.4); to('mtip', -.24, 1.5); shape(H.l, 'half'); go(H.r, 'cheek', 1.5, 'half'); }, 'stops'],
       ['Lisuna', '“Mom. She’s cold.”', 4.0, () => { cut('two'); to('nod', -.22, 1); }, 'cold'],
       ['', '', 2.2, () => { cut('face'); to('face', 0, 1.1); to('near', 1, 1.1); to('mlean', -1.30, 1.3); to('mtip', 0, 1); to('mnod', -.1, 1); to('lean', -.40, 1.3); go(H.r, 'lap', 1.0, 'half'); go(H.ml, 'lids', 1.6, 'flat', .10); go(H.mr, 'mlap', 1.2, 'half'); }, 'hand'],
       ['', '', 4.6, () => { to('lids', 1, .75); }, 'lids'],

@@ -99,6 +99,7 @@ HH.lastLine16 = (() => {
   function reset() { clear(); bare(false); L.live = L.hold = false; set(''); L.force = L.peak = L.taps = L.cried = L.low = L.dip = L.shake = L.sob = L.jolt = 0; L.a = false; L.next = 0; L.cryT = 0; L.quiet = 0; L.heard = ''; W.ok = false; W.s = W.an = 0; }
   function tap() { L.taps++; L.quiet = 0; L.force = Math.min(1, L.force + L.add); L.peak = Math.max(L.peak, L.force); L.jolt = 1; L.shake = Math.min(1.4, L.shake + .16 + L.force * .3); buzz(.08 + .5 * L.force, .1 + .3 * L.force, 70 + 90 * L.force); if (L.taps > 5) keyT = Math.min(keyT, .1); }
   function cry(i) { const c = CRY[i]; L.cried = Math.max(L.cried, i + 1); L.next = i + 1; L.cryT = c[3]; say(c[1], c[3] + .3); voice(c[2], true); L.sob = i > 1 ? 1 : .35; L.shake = Math.max(L.shake, .4 + i * .22); if (i === 5) buzz(1, 1, 900); }
+  /* hungry, tired or loaded, she runs */ { const was = carrySpeed78; carrySpeed78 = function () { return L.live && (L.ph === 'run' || L.ph === 'no') ? 1 : was.apply(this, arguments); }; }
   let Q = null; const waiting = () => L.on && !!Q && !!Q.site && !Q.story.strand;   /* she lies there and nobody has found her yet (the ship keeps away: 055zzzq) */
   function tick(dt, leg, b, held, q) {
     Q = q;
@@ -121,7 +122,7 @@ HH.lastLine16 = (() => {
     const s = lies(q.site), d = L.d = Math.hypot(P.x - s.x, P.z - s.z); L.t += dt; L.dt = dt; if (lineT > 0 && (lineT -= dt) <= 0) line.style.opacity = '0'; if (keyT > 0 && (keyT -= dt) <= 0) key.style.opacity = '0';
     L.jolt *= Math.exp(-dt * 7); L.shake *= Math.exp(-dt * 2.6); L.sob *= Math.exp(-dt * 2.2);
     if (!L.live) { leg.run16 = false; if (d > SEE || Math.abs(P.y - s.y) > 7 || (L.eyeT = (L.eyeT || 0) - dt) > 0) return; L.eyeT = .12; if (!sees(P.x, P.y + 1.5, P.z, s)) return; L.live = true; bare(true); set('see'); say('Aulinai?', 2.4); voice('soft'); return; }
-    if (L.ph === 'see') { if (d > SEE + 9) { reset(); return; } if (d < 11 || d < RUN && L.t > 1.6) { set('run'); L.hold = true; leg.run16 = true; say('Aulinai!', 1.8); voice('scream_terror', true); buzz(.2, .3, 200); } return; }
+    if (L.ph === 'see') { if (d > SEE + 9) { reset(); return; } /* her head comes round to what she thinks she has seen */ look(Math.atan2(-(s.x - P.x), -(s.z - P.z)), Math.atan2(s.y + .2 - P.y - 1.45, d), 1 - Math.exp(-dt * 3.2)); if (d < 11 || d < RUN && L.t > 1.6) { set('run'); L.hold = true; leg.run16 = true; say('Aulinai!', 1.8); voice('scream_terror', true); buzz(.2, .3, 200); } return; }
     if (L.ph === 'run' || L.ph === 'no') {
       leg.run16 = true; P.stam = Math.max(P.stam, 40); if (P.sprint && d > 1) { leg.steer16 = round(s); look(Math.atan2(-(s.x - P.x), -(s.z - P.z)), P.pitch + (-.22 - P.pitch) * .5, 1 - Math.exp(-dt * 3.4)); } if (d > SEE + 14) { leg.freeze = false; reset(); return; }
       if (L.ph === 'run' && d < NO) { set('no'); say('No… no, no, no!', 2.6); voice('scream_terror', true); L.fell = 0; }
