@@ -23,9 +23,9 @@ Jessie, 25 Dec 2026: "Add gameplay so that you have to pick the body up, bury th
 - **How it goes:** Y lifts them (own model, arms under the shoulders and knees), carry them to Himal, Y lays them down feet to the sea, three loose stones at a time, kneel and set them on edge round the body and then across it, the words, and whoever came remembers what was said. Settlers: a dug grave outside the wall, six stones and two sticks. By day somebody who knew them comes and carries too.
 - **Files:** `055zzzzzzb-bury.js` (BURY16, `HH.bury16`; `plan()` gives every stone its place), `055zzzzzzc-lift.js` (LIFT16: `limb()` solves any arm to a point; REACH16 uses it), `055zzzzzzd-set-down.js` (DOWN16: Y lays them down and closes the eyes, B held throws them, let go early and they slip).
 - **Shared, not parallel:** carrying is BODY63, the stones are the island's own loose stones, the grave is a person's record in CEM63 drawn by HIMAL16, rising is `rise72`, getting old is ROT16. New save fields are optional.
-- **Tests:** `tests/bury.cjs`, PART=carry, build, words, settler, leave, look. RESULTS_HERE
-- **Good to know:** drawing is what is slow in the test browser (about 1.5 s for one step with somebody in your arms), so the test draws one frame in six. A lift that "never ends" there is only waiting for its frames: `bodyTick63` ends it on its own clock.
-- **Waiting for Jessie's yes:** the first night's watch by the grave, why the caves were left for Himal, the open rings, Oswin's ring, and the general burial script (`docs/scripts/burial/`).
+- **Tests:** `tests/bury.cjs`, PART=carry, build, words, settler, leave, look. All six pass on the pad, 26 Dec, seed 905357006, pictures looked at (qa/bury).
+- **Good to know:** drawing is what is slow in the test browser (about 1.5 s for one step with somebody in your arms), so the test draws one frame in six. A lift that "never ends" there is only waiting for its frames: `bodyTick63` ends it on its own clock. The game is first person only (`setCamera63` always says so), so the armful is made for your own eyes and for people seen beside you; the old third person view is not kept up.
+- **Waiting for Jessie's yes:** the first night's watch by the grave, why the caves were left for Himal, the open rings, Oswin's ring, and the general burial script (`docs/scripts/open/feet-to-the-sea/`).
 - **Not built:** a Pale One in the open who has heard their name from you should keep away from you.
 
 ## Inside the Keilan houses, and Lisuna's closet, 26 Dec: BUILT
