@@ -6,7 +6,7 @@
 // Hairs only where he is bare: tests/body-hair.cjs. The whole wash, all places: row 9 of tests/mateo-model.cjs.
 // One sheet: qa/mateo/body.jpg. GAME=<folder> plays another build.
 const path=require('node:path'),M=require('./mateo-model.cjs'),{chromium}=require('playwright');let bad=0;const ok=(v,what)=>{console.log(v?'PASS':'FAIL',what);if(!v)bad++};
-(async()=>{await new Promise(r=>M.server.listen(0,'127.0.0.1',r));const b=await chromium.launch({channel:'chromium',executablePath:process.env.CHROMIUM_PATH,args:M.ARGS}),{page,errors,ev}=await M.open(b,'/index.html?charlab&lisuna',{width:420,height:570},M.LAB);
+(async()=>{await new Promise(r=>M.server.listen(0,'127.0.0.1',r));const b=await chromium.launch({channel:'chromium',executablePath:process.env.CHROMIUM_PATH,args:M.ARGS}),{page,errors,ev}=await M.open(b,'/index.html?charlab&lisuna',{width:420,height:570},M.LAB);await M.manualLab(page);
   await page.waitForFunction(()=>window.ALVARO_MESH&&(ALVARO_MESH.outfitReady||ALVARO_MESH.error)&&window.MATEO16&&MATEO16.entry&&MATEO16.entry.O56,null,{timeout:200000});await page.evaluate(()=>cancelAnimationFrame(CHARLAB.raf));
   await ev(M.ME);await ev(`window.__o={dirt:.06};CHARLAB.people[0].dn.wear16='mateo-linen';CHARLAB.people[0].dn.out={everyday:{top:'bare',bottom:'none',shoes:'bare'}};window.__pz=null;HH.on('poseBones:pose',(A,D,dn,o)=>{if(o&&o._ry===1e-6)o._ry=0;if(!dn||!window.__pz)return;for(const k in __pz)A[k]=__pz[k];if(__pz.wide&&o)o._ry=1e-6},{id:'mateobody',owner:'claude1',order:1e6});0`);
   // the lab draws everybody half dirty unless it is told how dirty: he is clean here

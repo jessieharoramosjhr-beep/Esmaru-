@@ -1,0 +1,98 @@
+{
+ "label": "E S M A R U   /   26 DECEMBER 2026   •   HAIR AND LOSS",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "What cut hair means to the Keilan",
+   "sections": [
+    [
+     "The rule (Jessie)",
+     "Lisuna cuts her hair only when one of her people dies or goes missing. The short hair on the others shows how much they have lost. Not cutting it is a sign of disrespect, or it means the lost one is not counted as family any more; but many keep it long for family who turned Pale."
+    ],
+    [
+     "Her own",
+     "It reached her feet. She cut it in the woods when Aulinai went missing, and Aulinai found the braid. She did not cut it for the twins: she never knew them. If Lisuna goes missing, Ralena cuts her braid (decided, not built)."
+    ],
+    [
+     "The question",
+     "Somebody close to the dead stands outside her door with a blade in a piece of hide and asks once. Yes, no in three ways (still mine, not my family, or nothing said), or not yet. What people say, who works beside her and whether there is a place at the fire all follow from it. No road closes and nobody rewards short hair.",
+     "qa/hair-length/25-for-her-mother.png"
+    ],
+    [
+     "What nobody hints at",
+     "Nobody says that Aulinai is dead or alive to a player who has not found her, and nobody speaks of the twins in front of Lisuna. If she did find her, Ralena brings the blade on the third morning."
+    ],
+    [
+     "What is sourced and what is ours",
+     "No source was found for a mourning cut on the Canaries. The custom is the Keilan's own, with near kin in North Africa. docs/HAIR-AND-LOSS.md keeps the sources, the gaps and every rule."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Lisuna's hair: styles, and the cut",
+   "sections": [
+    [
+     "My hair",
+     "In a moment to herself: any style she likes, at the length she has. It is 58 cm on the day of the landing and grows 0.46 cm a game day, the same sum as Mateo's. A braid needs 25 cm, pinning it up 30, combing it straight 40. With nobody lost there is no blade."
+    ],
+    [
+     "The cut on the pad",
+     "Left stick finds the place, RT held saws, B stops before the first stroke, Y held skips. Keys: arrows, Space, B, Y. On touch: buttons. She can have the end held or do it alone, and can still give the blade back.",
+     "qa/hair-length/53-mother-holds-it.png"
+    ],
+    [
+     "Where the hair goes",
+     "Up to the stones at Himal, with the body, kept for the burying, where a missing one was last seen, on a branch at the trees, by Aulinai on the first strand, or into the sea. What is left in the open can be seen there for 24 days, in Mateo's days too."
+    ],
+    [
+     "What changes",
+     "What they call out as she passes, by who they were to the dead; a space with a bowl in it at the fire, or a basket in her place; work beside one of the family; something on the step two days later. Whoever loses one of their own wears it short once."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "A handful of her hair",
+   "sections": [
+    [
+     "One texture at every length",
+     "The same hair is drawn shorter, never swapped for another head: down, tied back, small plaits, one braid, two, pinned, wound. Short hair is chosen from close by, head and shoulders in the frame."
+    ],
+    [
+     "Hair in a hand",
+     "All of it in one fist is round and about three fingers thick, tight where it is gripped, hanging slack between two people, the light lying across the strands. It parts from the side the blade comes in, and the cut ends spring. Never a strap, never a straight black bar.",
+     "qa/hair-length/22-by-herself.png"
+    ],
+    [
+     "Brown stays brown",
+     "Lisuna's hair is dark brown at dusk and by moonlight too. White belongs to Ralena, Willa and Lina."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "HAIRLEN16",
+   "sections": [
+    [
+     "Module",
+     "055zzz7f keeps one number that was true on one day and works out the rest. Optional save field hairlen16; old saves open at 58 cm. While her day is played the working copy lives in story.hair16, so a checkpoint takes a cut back with it; change it only through edit()."
+    ],
+    [
+     "HANK16",
+     "055zzz7u anchors the hair to Lisuna’s nape and both grips. The cut follows the blade, then the free end drops. Check the last strokes on a portrait phone and the solo cut at the neck."
+    ],
+    [
+     "Losses",
+     "Read from what the island already records: deaths, the missing, the Pale, people sold. Nobody knows more than anyone saw."
+    ],
+    [
+     "Drawn shorter",
+     "STRAND16.shorten and HAIRSET16.part cut a hair file down in place. Under 2.6 cm the shaved-head file is worn."
+    ],
+    [
+     "Test",
+     "tests/hair-length.cjs, thirteen parts on the virtual pad. Pictures in qa/hair-length."
+    ]
+   ]
+  }
+ }
+}

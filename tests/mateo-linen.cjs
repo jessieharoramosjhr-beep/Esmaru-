@@ -7,7 +7,7 @@ const path=require('node:path'),fs=require('node:fs'),M=require('./mateo-model.c
 const args=process.argv.slice(2),want=n=>!args.length||args.includes(n),OUT=path.resolve(process.env.OUT||path.join(__dirname,'../qa/mateo')),D='CHARLAB.people[0].dn',SET='mateo-linen@mateo';
 const ready=(page,t=300000)=>page.waitForFunction(()=>window.ALVARO_MESH&&(ALVARO_MESH.outfitReady||ALVARO_MESH.error)&&window.MATEO16&&MATEO16.entry&&MATEO16.entry.O56,null,{timeout:t});
 async function lab(b){
-  const {ctx,page,errors,ev}=await M.open(b,'/index.html?charlab&lisuna',{width:420,height:570},M.LAB);await ready(page);await page.evaluate(()=>cancelAnimationFrame(CHARLAB.raf));
+  const {ctx,page,errors,ev}=await M.open(b,'/index.html?charlab&lisuna',{width:420,height:570},M.LAB);await M.manualLab(page);await ready(page);await page.evaluate(()=>cancelAnimationFrame(CHARLAB.raf));
   await ev(M.ME);await ev(`window.__pz=null;HH.on('poseBones:pose',(A,D,dn)=>{if(!dn||!window.__pz)return;for(const k in __pz)if(k==='drop')A.P0[0]*=1-__pz.drop;else A[k]=__pz[k]},{id:'mateolinen',owner:'claude1',order:1e6});0`);
   const frames=[],shot=(o={})=>page.evaluate(async o=>{CHARLAB.set({state:'idle-neutral',view:o.view||'full',subject:0,hud:false});CHARLAB.people[0].yaw=o.yaw||0;let u;for(let i=0;i<(o.n||8);i++){u=CHARLAB.capture();await new Promise(r=>setTimeout(r,15))}return u},o),pic=async(n,o={})=>{await ev(`window.__pz=${JSON.stringify(o.pose||null)};MATEO16.force=${o.wet?JSON.stringify({wet:o.wet}):'null'};0`);const u=await shot(o);frames.push([u,n]);return u};
   const bare=`${D}.out={everyday:{top:'bare',bottom:'none',shoes:'bare'}};${D}._v++;delete ${D}.wear16;0`;await ev(bare);

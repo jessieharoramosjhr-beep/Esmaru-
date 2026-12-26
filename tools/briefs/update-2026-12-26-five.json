@@ -1,0 +1,63 @@
+{
+ "label": "E S M A R U   /   26 DECEMBER 2026   •   FIVE HANDOFFS",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Lisuna wakes on every island",
+   "sections": [
+    [
+     "The first night",
+     "Every new Story begins with Lisuna. Skipping the opening film still leaves her awake on the island. Continue brings her back to that night. An old, unanswered heir setup must never take over a new Story."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Starting the Story",
+   "sections": [
+    [
+     "The first night",
+     "Every new Story begins with Lisuna. Skipping the opening film still leaves her awake on the island. Continue brings her back to that night. An old, unanswered heir setup must never take over a new Story."
+    ],
+    [
+     "At the title",
+     "Choose The Story on the controller or by touch. A or B skips the film. On a phone, tap the skip button."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Joints, expressions and light",
+   "sections": [
+    [
+     "Gil",
+     "His tunic and belt follow the body they were cut for. Check the collar, shoulders and knees in motion. Loading an earlier save corrects his skeleton once and preserves his identity and clothes."
+    ],
+    [
+     "Eyes and speech",
+     "The upper lid shades the eye, the lower lid lifts with a smile and the wet surface catches light. Check a speaking face in moonlight and by a fire. Teeth should recede into the shadow of the mouth."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Landing and character checks",
+   "sections": [
+    [
+     "LANDING16",
+     "The first ninety shore candidates retain their order. If none works, widen the search before relaxing the camp requirements. tests/every-landing.cjs covers ordinary islands, previous failures, broken terrain and a forced exception."
+    ],
+    [
+     "Gil",
+     "His tunic and belt follow the body they were cut for. Check the collar, shoulders and knees in motion. Loading an earlier save corrects his skeleton once and preserves his identity and clothes."
+    ],
+    [
+     "Eyes and speech",
+     "The upper lid shades the eye, the lower lid lifts with a smile and the wet surface catches light. Check a speaking face in moonlight and by a fire. Teeth should recede into the shadow of the mouth."
+    ],
+    [
+     "Where to resume",
+     "See docs/finish-five.md for test results and branch details."
+    ]
+   ]
+  }
+ }
+}

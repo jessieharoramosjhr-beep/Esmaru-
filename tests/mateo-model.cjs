@@ -32,6 +32,17 @@ const ONHIM=String.raw`window.__onHim=()=>{const e=MATEO16.entry,B=HU.bones,keep
  const near=p=>{let d=1e9,m=0;for(let i=0;i<P.length;i++){const q=P[i],v=(q[0]-p[0])**2+(q[1]-p[1])**2+(q[2]-p[2])**2;if(v<d){d=v;m=i}}const q=P[m],n=N[m];return [(p[0]-q[0])*n[0]+(p[1]-q[1])*n[1]+(p[2]-q[2])*n[2],Math.sqrt(d),own[m]]};
  const at=j=>[b[j*16+12],b[j*16+13],b[j*16+14]],R=v=>Math.round(v*1000)/10,r=[];
  for(const s of [0,1]){const base=s?41:26,w=s?21:19,one=[];for(const j of [w,base+3,base+6,base+12,base+5,base+8,base+14,base+2]){one.push(R(near(at(j))[0]))}const u=s?5:3,d=[0,1,2].map(k=>b[(u+1)*16+12+k]-b[u*16+12+k]);r.push({wrist:one[0],knuckles:one.slice(1,4),tips:one.slice(4,7),arm:Math.round(Math.acos(-d[1]/Math.hypot(...d))*57.3)})}return r};0`;
+// For tests that call capture() themselves, stop the lab loop once Lisuna is set.
+// Loading textures and joints still uses animation frames independent of that loop.
+const manualLab = async page => {
+  await page.waitForFunction(()=>window.LISUNA_BODY?.lab||window.LISUNA_BODY?.error,null,{timeout:240000});
+  await page.evaluate(()=>cancelAnimationFrame(CHARLAB.raf));
+  const status=await page.evaluate(async()=>{
+    await MATEO16.wait;
+    return {loaded:!!MATEO16.entry?.O56, error:MATEO16.err, outfit:ALVARO_MESH.outfitError};
+  });
+  if(!status.loaded||status.error||status.outfit) throw Error(JSON.stringify(status));
+};
 const LAB=()=>{window.__HH_TEST=1;localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,quality:2}))};
 /* one person in the lab: him. window.__o goes into what the pose is asked for; __eye puts the camera where his own eyes are */
 const ME=`(()=>{const p=CHARLAB.people[0],d=castDNA112('pc.founder','m');d.castId='pc.founder';d._v=(d._v||1)+1;d.uid=99117;d.out={everyday:{top:'bare',bottom:'none',shoes:'bare'}};p.dn=d;p.age=23;Object.assign(p.e.v,{dna:d,name:'Mateo',age:23,native63:false,castId112:'pc.founder',sex:'m'});p.e.type='villager';HYG107.uid.set(d.uid,p.e);
@@ -102,7 +113,7 @@ async function missing(browser){
   await page.waitForFunction(()=>window.LISUNA_BODY&&(LISUNA_BODY.lab||LISUNA_BODY.error)&&window.ALVARO_MESH&&(ALVARO_MESH.outfitReady||ALVARO_MESH.error)&&window.MATEO16&&MATEO16.err,null,{timeout:400000});await page.evaluate(()=>cancelAnimationFrame(CHARLAB.raf));await ev(ME);
   const d0=await ev('ALVARO_MESH.draws');await page.evaluate(()=>{CHARLAB.set({state:'idle-neutral',view:'full',subject:0,hud:false});CHARLAB.capture();CHARLAB.capture()});ok(await ev('ALVARO_MESH.draws')>d0&&await ev('MATEO16.draws')===0,'with his files missing the old model stands there ('+await ev('MATEO16.err')+')');gone=null;ok(!errors.length,'missing files: no page errors');await ctx.close();
 }
-module.exports={ONHIM,open,sheet,ERR,ok,server,LAB,ME,ARGS,done(){clearTimeout(kill);console.log(fails?fails+' FAILED':'ALL PASS');process.exit(fails?1:0)}};
+module.exports={manualLab,ONHIM,open,sheet,ERR,ok,server,LAB,ME,ARGS,done(){clearTimeout(kill);console.log(fails?fails+' FAILED':'ALL PASS');process.exit(fails?1:0)}};
 async function inGame(browser){
   const {ctx,page,errors,ev}=await open(browser,'/index.html',{width:960,height:540},()=>{window.__HH_TEST=1;window.__seed=777;Element.prototype.requestPointerLock=function(){return Promise.resolve()};
     for(const [k,v] of Object.entries({hh_clean_launch_1205:'2',hh_ws:'256',hh_new_ws:'256',hh_wy:'48',hh_new_wy:'48'}))localStorage.setItem(k,v);localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,padGuideAuto:false,quality:1,dist:0,reduce:true,cine84:false}))});

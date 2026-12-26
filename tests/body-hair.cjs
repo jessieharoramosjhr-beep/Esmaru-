@@ -4,7 +4,7 @@
 // One sheet: qa/mateo/body-hair.jpg. GAME=<folder> plays another build.
 const fs=require('node:fs'),path=require('node:path'),M=require('./mateo-model.cjs'),{chromium}=require('playwright');let bad=0;const ok=(v,what)=>{console.log(v?'PASS':'FAIL',what);if(!v)bad++};
 const FILE=path.join(path.resolve(process.env.GAME||path.join(__dirname,'../game')),'characters/people/mateo-bodyhair.bin');
-(async()=>{await new Promise(r=>M.server.listen(0,'127.0.0.1',r));const b=await chromium.launch({channel:'chromium',executablePath:process.env.CHROMIUM_PATH,args:M.ARGS}),{page,errors,ev}=await M.open(b,'/index.html?charlab&lisuna',{width:560,height:760},M.LAB);
+(async()=>{await new Promise(r=>M.server.listen(0,'127.0.0.1',r));const b=await chromium.launch({channel:'chromium',executablePath:process.env.CHROMIUM_PATH,args:M.ARGS}),{page,errors,ev}=await M.open(b,'/index.html?charlab&lisuna',{width:560,height:760},M.LAB);await M.manualLab(page);
   const asked=[];page.on('request',q=>{if(/bodyhair/.test(q.url()))asked.push(q.url())});
   await page.waitForFunction(()=>window.ALVARO_MESH&&(ALVARO_MESH.outfitReady||ALVARO_MESH.error)&&window.MATEO16&&MATEO16.entry&&MATEO16.entry.O56,null,{timeout:200000});await page.evaluate(()=>cancelAnimationFrame(CHARLAB.raf));await ev(M.ME);
   /* what is written for the graphics card is looked at too: where the roots of the hairs stand */
