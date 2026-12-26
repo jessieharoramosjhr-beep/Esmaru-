@@ -365,7 +365,7 @@ HH.supperVoice16=(()=>{
     let len=0;for(const [n,gap] of p[1])len+=gap+T(n)[4];
     const q=begin2(p[1]);
     // A paragraph with no voice of its own that follows a spoken one waits for it (not for a remembered line).
-    return {len,shown:i=>{
+    return {len,takes:p[1].map((c,k)=>({k,part:c[2],who:WHO[T(c[0])[0]]||'',say:T(c[0])[6]})),began:k=>q.done||q.started[k]!==undefined,shown:i=>{
       let before=-1;
       for(let k=0;k<q.list.length;k++){if(q.list[k][2]===i)return q.done||q.started[k]!==undefined;if(q.list[k][2]<i&&!PAST.has(q.list[k][0]))before=k}
       return before<0||q.done||q.i>before||q.i===before&&q.started[before]>T(q.list[before][0])[4]-.25;

@@ -1258,7 +1258,9 @@ HH.on('drawAmbient:before', function () {
     for (const h of H) { if (!h.apex || Math.hypot(h.apex[0] - camEx, h.apex[2] - camEz) > 70) continue;
       if (Math.random() < dt * 5.5) P118.smoke.push({ x: h.apex[0] + (Math.random() - .5) * .5, y: h.apex[1] - .3, z: h.apex[2] + (Math.random() - .5) * .5, a: 0, s: .32 + Math.random() * .22, r: Math.random() * 6.28 });
       if (h.style === 'round118' && Math.random() < dt * 1.1) { const a = Math.random() * 6.283; P118.smoke.push({ x: h.apex[0] + Math.cos(a) * 1.6, y: h.apex[1] - 2.6, z: h.apex[2] + Math.sin(a) * 1.6, a: .3, s: .22 }); } /* seeping out through the thatch */
-      if (night && p118DoorOf(h)) { const f = .7 + .3 * Math.sin(now * 9 + h.x) * Math.sin(now * 5.3 + h.z), [dx, dy, dz, dr] = h.door;
+      /* near by, the hearth itself shines out of the door (031), and these two would be a burning slab on the yard and a burning frame: they are for the houses too far off to be lit */
+      const far = typeof L116 !== 'undefined' && L116.active ? Math.max(0, Math.min(1, (Math.hypot(h.apex[0] - camEx, h.apex[2] - camEz) - 20) / 16)) : 1;
+      if (night && far > .01 && p118DoorOf(h)) { const f = far * (.7 + .3 * Math.sin(now * 9 + h.x) * Math.sin(now * 5.3 + h.z)), [dx, dy, dz, dr] = h.door;
         ibAdd('cube', dx, dy + .95, dz, dr, .62, 1.0, .05, 1, .58, .22, .85 * f, 3.2, 1, 0); /* the lit doorway */
         ibAdd('cube', dx + Math.sin(dr) * .9, dy + .03, dz + Math.cos(dr) * .9, dr, .7, .02, 1.0, 1, .62, .3, .35 * f, 2.2, 1, 0); /* light spilling on the swept yard */ } }
     for (let i = P118.smoke.length - 1; i >= 0; i--) { const p = P118.smoke[i]; p.a += dt; p.y += dt * (.7 + .2 * p.a); p.x += dt * (wind * .9 + .12); p.z += dt * wind * .3; p.s += dt * .42; if (p.a > 6) { P118.smoke.splice(i, 1); continue; }

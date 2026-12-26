@@ -28,6 +28,9 @@ function install(context) {
       const re = new RegExp(pattern, 'i'), label = el => (el && (el.getAttribute('aria-label') || el.textContent) || '').replace(/\s+/g, ' ').trim();
       const sel = ['button', '[role=button]', '.btn'].map(s => (scope ? scope + ' ' : '') + s).join(', ');
       const want = () => [...document.querySelectorAll(sel)].some(b => b.getClientRects().length && re.test(label(b)));
+      /* an acted scene (055zzzzzzl) puts its options up once the picture has had its time: wait for them, as a player does */
+      const coming = () => [...document.querySelectorAll('#lisunaNight nav[hidden] button')].some(b => re.test(label(b)));
+      for (let i = 0; i < 60 && !want() && coming(); i++) await new Promise(r => setTimeout(r, 200));
       if (!want()) return false;
       for (const dir of [13, 15, 12, 14]) for (let i = 0; i < 40; i++) {
         const f = document.querySelector('.padfocus');

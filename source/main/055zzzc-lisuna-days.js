@@ -550,7 +550,7 @@ HH.lisunaDays=(()=>{
       // Lisuna's hands (055zzzzh, HANDS16): first she clears the blown ash off the heel with her thumb, stroke by stroke.
       const H=typeof HANDS16!=='undefined'&&HANDS16.on?HANDS16:null;let brushing=!!H;
       stage(h=>{
-        print(q,a,1);
+        print(q,a,1);if(HH.acted16){const w=.09,hx=q.x+w*Math.cos(a),hz=q.z-w*Math.sin(a);HH.acted16.mark('heel',hx+Math.sin(a)*.10,ground+.03,hz+Math.cos(a)*.10);HH.acted16.mark('past heel',hx+Math.sin(a)*.17,ground+.03,hz+Math.cos(a)*.17)}
         if(brushing){
           const e=H.name==='ash'?H.k:0,cx=q.x+.09*Math.cos(a),cz=q.z-.09*Math.sin(a);
           if(e<.97)c117Put('ashCover16',c117TRS(cx,c117Gy(cx,cz)+.02,cz,a,0,0,1.08*(1-.8*e)));
@@ -1032,12 +1032,12 @@ HH.lisunaDays=(()=>{
           ]);
         }]
       ]);
-      const prompt=ctx.el('p');
+      const prompt=ctx.el('p');if(HH.acted16)ctx.el('footer').textContent='Wait until he turns to you.';
       ctx.onFrame(dt=>{
         callAge+=dt;
         if(callAge>=3.8)return bitten('asha');
         if(callAge>=1.25&&callAge-dt<1.25){
-          island.mix?.hit(L.post,true);prompt.textContent='One back. He’s looking at me. Pull her clear now!';
+          island.mix?.hit(L.post,true);if(HH.acted16)ctx.el('footer').textContent='He has turned. Pull her clear now!';else prompt.textContent='One back. He’s looking at me. Pull her clear now!';
         }
       });
     }

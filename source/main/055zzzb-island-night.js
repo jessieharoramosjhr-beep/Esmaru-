@@ -39,6 +39,14 @@ function lisunaLensRoom(x,y,z){
   return room;
 }
 function lisunaLensInTree(x,y,z){return lisunaLensRoom(x,y,z)<0}
+// The homecoming light stands on a waist-low pile of flat basalt: broad at the foot, four stones, the top one level. .61 m to the lamp.
+if(typeof C117_BUILD!=='undefined')C117_BUILD.lampStones16=d=>{
+  const R=(a,b)=>hash3(a,b,61,16),G=[[0,.02,.30,.10,.36],[.03,.155,.27,.075,.44],[-.02,.29,.235,.085,.34],[.015,.43,.215,.075,.40],[-.01,.575,.20,.065,.33]];
+  G.forEach(([ox,y,r,h,tone],n)=>{const c=[tone*.52,tone*.5,tone*.49];
+    mbGrid(d,14,7,(u,v)=>{const a=u*Math.PI*2,t=v*Math.PI,w=1+.17*Math.sin(a*2+n*1.9)+.10*Math.sin(a*3+n*4.1)+.05*Math.sin(a*7+n),k=Math.pow(Math.sin(t),.42);
+      return [ox+Math.cos(a)*r*w*k,y+h*Math.sign(Math.cos(t))*Math.pow(Math.abs(Math.cos(t)),.55)*(1+.12*Math.sin(a*2+n*3)*(n<4?1:.2)),Math.sin(a)*r*w*k*(.86+.1*R(n,3))]},
+      (u,v)=>{const j=.86+.28*hash3(Math.floor(u*14),Math.floor(v*7),n+5,16),up=.92+.12*Math.cos(v*Math.PI);return [c[0]*j*up,c[1]*j*up,c[2]*j*up]})});
+};
 // Crowns, trunks and stems between the lens and an actor's head, in 3D with the same shapes (along the first 85% of the
 // line, so a plant beside the actor counts only if it stands in front of them).
 function lisunaGrowthBetween(x0,y0,z0,x1,y1,z1){
@@ -225,6 +233,24 @@ HH.islandNight=(()=>{
     // The highest ground 0.9 m round a lens. A lens just above its own ground can still sit against a rising slope and see
     // only the drawn surface (seed 905357006, the lamp: 0.6 m over its ground, 0.21 m over the slope beside it).
     function ringGround(x,z){let g=-1e9;for(let i=0;i<8;i++){const a=i*Math.PI/4;g=Math.max(g,c117Gy(x+Math.sin(a)*.9,z+Math.cos(a)*.9))}return g}
+    // Where the homecoming light really stands: the open, level place nearest to the end of that path with the water before
+    // it. The path can end a step from a pine; there the lamp stood against the bark, lit nothing and nobody could see it.
+    const LAMP16={qx:1e9,qz:0,x:0,y:0,z:0,ux:0,uz:1,s:1};
+    function lampAt16(q){
+      if(LAMP16.qx===q.x&&LAMP16.qz===q.z)return LAMP16;
+      const L=LAMP16;L.qx=q.x;L.qz=q.z;const y0=c117Gy(q.x,q.z);let best=-99;
+      const trunks=(x,z)=>{let r=4;for(const t of treeCanopies)if(!t.felled)r=Math.min(r,Math.hypot(t.x-x,t.z-z)-.6);for(const f of lisunaPlants())if(LENS_KIND16[f.kind])r=Math.min(r,Math.hypot(f.x-x,f.z-z)-.8);return r};
+      for(let r=0;r<=8;r+=1)for(let i=0;i<(r?14:1);i++){
+        const a=i*.4488,x=q.x+Math.sin(a)*r,z=q.z+Math.cos(a)*r,y=c117Gy(x,z);if(Math.abs(y-y0)>1.6||y<SEA+1.2||cameraBlocked63(x,y+.6,z))continue;
+        const ux=beach.x+sea[0]*40-x,uz=beach.z+sea[1]*40-z,m=Math.hypot(ux,uz)||1,fx=ux/m,fz=uz/m;let step=0,shut=0;
+        for(const [f,k] of [[-.56,0],[-1.2,0],[.8,0],[1.5,.7],[1.5,-.7],[0,.8],[0,-.8]]){const X=x+fx*f-fz*k,Z=z+fz*f+fx*k;step=Math.max(step,Math.abs(c117Gy(X,Z)-y));if(cameraBlocked63(X,y+.8,Z))shut++}
+        if(step>.5&&r)continue;
+        const free=Math.min(2.6,trunks(x,z),trunks(x+fx*1.6,z+fz*1.6)),view=lawLOS(x,y+1.2,z,x+fx*9,y+.9,z+fz*9)?.7:0,w=free*1.2-shut*.8-step*1.4-r*.16+view;
+        if(w>best){best=w;L.x=x;L.y=y;L.z=z;L.ux=fx;L.uz=fz;L.s=trunks(x+fx*1.5-fz*.9,z+fz*1.5+fx*.9)>=trunks(x+fx*1.5+fz*.9,z+fz*1.5-fx*.9)?1:-1}
+      }
+      if(best<-98){L.x=q.x;L.y=y0;L.z=q.z;L.ux=sea[0];L.uz=sea[1]}
+      return L;
+    }
     function haltSide(x,y,z,mx,mz,ly,ux,uz,side=1.9){
       if(Math.abs(HALT.x-x)<.01&&Math.abs(HALT.z-z)<.01&&Math.abs(HALT.px-P.x)<.3&&Math.abs(HALT.pz-P.z)<.3)return;
       HALT.x=x;HALT.z=z;HALT.px=P.x;HALT.pz=P.z;HALT.sx=ux;HALT.sz=uz;HALT.k=1;HALT.room=-99;
@@ -306,6 +332,17 @@ HH.islandNight=(()=>{
       const j=s===who?V.lips():-1;face.jaw=Math.max(0,j);return {talk:s===who&&j<0,face};
     }
     function stage(){
+      const r=stageScene(),A=HH.acted16;if(!A)return r;
+      // Where a look or a hand can go besides the people: the lamp, the sea, the houses, the door behind them, the cliff.
+      if(A.row){
+        const q=route[end]||P;if(stop==='lamp'){const l=lampAt16(q);A.mark('lamp',l.x,l.y+.76,l.z,.075)}
+        A.mark('sea',beach.x+sea[0]*40,SEA+1,beach.z+sea[1]*40);A.mark('home',start.x,c117Gy(start.x,start.z)+1.2,start.z);
+        if(mode==='home'){const H=homeSide(start);A.mark('door',H.x-H.sx*3,H.y+1.1,H.z-H.sz*3)}
+        const c=route.length&&stop==='weaver'?beach:P;A.mark('cliff',c.x,c117Gy(c.x,c.z)+4,c.z);
+      }
+      A.apply(C117.cast,act,observer);return r;
+    }   // what they do in it, laid over the scene (055zzzzzzl)
+    function stageScene(){
       for(const e of crew)C117.hid.push(e);
       if(girl)C117.hid.push(girl);
       still16=mode==='home'||mode==='halt';
@@ -337,6 +374,13 @@ HH.islandNight=(()=>{
         const near16=gil===null||S.reduce?1:1-.13*ease16(beat/9);
         if(!shore16)camera(x-(dx*1.65-dz*.74)*near16,y+1.04,z-(dz*1.65+dx*.74)*near16,{x,y:y+.83,z});
         else camera(p.x+dx*2.5+dz*1.45,p.y+1.48,p.z+dz*2.5-dx*1.45,{x:p.x,y:p.y+1.05,z:p.z});
+      }else if(mode==='halt'&&stop==='lamp'){
+        // She kneels behind the light with the water before her; the lens has the lamp between it and her face.
+        const l=lampAt16(route[end]),x=l.x-l.ux*.56,z=l.z-l.uz*.56,a=c117Yaw(l.ux,l.uz),push=S.reduce?0:.16*Math.min(1,beat/8);
+        if(lamp)light(route[end]);
+        c117Cast('Lisuna',x,c117Gy(x,z),z,a,'kneel',{...says16('Lisuna',speaker==='Lisuna'&&beat<speech),look:-.1});
+        const f=1.12-push,k=.74*l.s;let cx=l.x+l.ux*f-l.uz*k,cz=l.z+l.uz*f+l.ux*k,cy=Math.max(l.y+.92,c117Gy(cx,cz)+.5);
+        camera(cx,cy,cz,{x:x+l.ux*.2,y:l.y+.72,z:z+l.uz*.2});
       }else if(mode==='halt'){
         const q=route[end],x=q.x,z=q.z,y=c117Gy(x,z),a=yaw(P,q);
         const dx=Math.sin(a),dz=Math.cos(a);
@@ -356,8 +400,7 @@ HH.islandNight=(()=>{
           lx=x+(P.x-x)*LEVEL16.w;lz=z+(P.z-z)*LEVEL16.w;ly16=c117Gy(lx,lz);
         }
         if(who)c117Cast(who,x,y,z,a+Math.PI,stop==='ridge'?k16>0?'handUp16':'kneel':'watch',{...says16(who.split(' ')[0],speaker!=='Lisuna'&&beat<speech),look:.14*(1-k16),k:k16});
-        if(stop==='lamp'&&lamp)light(q);
-        c117Cast('Lisuna',lx,ly16,lz,a,stop==='lamp'?'kneel':stop==='ridge'?k16>0?'catch16':'kneel':'watch',{...says16('Lisuna',speaker==='Lisuna'&&beat<speech),look:-.1*(1-k16),k:k16});
+        c117Cast('Lisuna',lx,ly16,lz,a,stop==='ridge'?k16>0?'catch16':'kneel':'watch',{...says16('Lisuna',speaker==='Lisuna'&&beat<speech),look:-.1*(1-k16),k:k16});
         const side=1.9-(S.reduce?0:.22*Math.min(1,beat/5)),h=stop==='weaver'?1.05:.64;
         const mx=(x+P.x)*.5,mz=(z+P.z)*.5,ly=Math.max(y,P.y)+h+.45;
         haltSide(x,y,z,mx,mz,ly,dz,-dx);
@@ -368,7 +411,7 @@ HH.islandNight=(()=>{
         for(let i=0;i<H.near.length;i++)C117.hid.push(H.near[i]);
         c117Cast('Lisuna',x-rx*.58,c117Gy(x-rx*.58,z-rz*.58),z-rz*.58,c117Yaw(rx,rz),'kneel',{...says16('Lisuna',speaker==='Lisuna'&&beat<speech),look:.12});
         c117Cast('Mira Vale',x+rx*.58,c117Gy(x+rx*.58,z+rz*.58),z+rz*.58,c117Yaw(-rx,-rz),title==='Two knocks'?'watch':mood==='grief'?'grieve':'kneel',says16('Ralena',(speaker==='Mother'||speaker==='Ralena')&&beat<speech));
-        c117Light(x+H.sx*.5,y+.5,z+H.sz*.5,lamp?5:2,[1,.51,.21],lamp?1:.45,true);
+        c117Light(x+H.sx*.44,y+1.0,z+H.sz*.44,lamp?4.2:2.4,[1,.51,.21],lamp?1.15:.62,true);   // at the height of a lamp held up between them: on the ground it burned the mat white and left both faces dark
         // The words cover the bottom third, so the lens looks a little under their faces and they sit above the text.
         const push=S.reduce?0:.16*Math.min(1,beat/7);
         camera(x+H.sx*(H.d-push)+rx*.18,y+1.32,z+H.sz*(H.d-push)+rz*.18,{x,y:y+.72,z});
@@ -447,11 +490,11 @@ HH.islandNight=(()=>{
       // coast 16:54, the lamp walks 20:24; from "Before dawn" home 04:45, Asha 05:05, Ivo, the lookout and the first oar 05:30.
       return {lane16:trail?.lane16,deck16:trail?.deck16,lens16:trail?.lens16,amb:trail?.actor||reveal?1.04:undefined,tod:trail?.tod??(chapter?(stop==='ridge'?.983:stop==='weaver'?.969:.68):mode==='home'?(predawn?.958:.57):.65),grade:'none'};
     }
-    function light(q){
-      const floor=c117Gy(q.x,q.z),h=floor+.61;
-      c117Put('stool',c117TRS(q.x,floor,q.z,0,0,0,1.3));
+    function light(p){
+      const q=stop==='lamp'?lampAt16(p):p,floor=c117Gy(q.x,q.z),h=floor+.61;
+      c117Put('lampStones16',c117TRS(q.x,floor-.05,q.z,.6,0,0,1));   // flat stones piled up for it; it was a sawn stool, and its top burned orange in the dark
       aulin16(q.x,h,q.z,0,1.1);   // a clay cup of fat (055zzzzz8); it was an iron and glass lantern
-      c117Light(q.x,h+.33,q.z,5,[1,.46,.16],1,true);
+      c117Light(q.x,h+.24,q.z,5,[1,.46,.16],mode==='halt'?1.35:1,true);
     }
     const helpers={get lens(){return lens},home:homeSide,camera,light,yaw,dist,get beat(){return beat},talk:who=>speaker===who&&beat<speech,says:who=>says16(who,speaker===who&&beat<speech),get P(){return P}};
     function draw(){
@@ -827,7 +870,9 @@ HH.islandNight=(()=>{
     }
     if(window.__HH_TEST)act.trace=()=>({blind,vis:lastVis,length:route.length,tod:trail?.tod,reveal:reveal?.t,runner:[runner.x,runner.y,runner.z],lead:{v:runner.v,i:runner.i,limit:Math.max(6,end-6),gap:dist(P,runner),lost,done:!!runner.done,wait:!!runner.wait},observer:observer&&{...observer},seed:SEED,stop,progress,furthest,stuck,near:route.slice(progress,progress+4),
       halt:{k:HALT.k,room:+HALT.room.toFixed(2),side:[+HALT.sx.toFixed(2),+HALT.sz.toFixed(2)],camera:act.camera&&[+act.camera.x.toFixed(1),+act.camera.y.toFixed(1),+act.camera.z.toFixed(1)]}});
-    return act.api={mix,founder:save.dna,ravine:points,homeward,observeScene,observeInput,scene,chase,follow,close,watch,travel,travelTo,canWalkHome,checkpoint,
+    // One spoken line of a page: whose mouth moves, and for how long.
+    function speak(who,sec){speaker=who;speech=beat+sec}
+    return act.api={speak,mix,founder:save.dna,ravine:points,homeward,observeScene,observeInput,scene,chase,follow,close,watch,travel,travelTo,canWalkHome,checkpoint,
       // The pause menu's Skip checkpoint (055zzzzx, STORY16): the walk she is on ends the way an unseen arrival does, at
       // its end, so the leg's own arrival code runs and its scene and choices stay the player's. STORY16 offers it only
       // on the legs where arrival is the leg's ending (a free stretch ends in its own meeting); never the chase.

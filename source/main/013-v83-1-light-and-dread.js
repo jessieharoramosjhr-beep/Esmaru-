@@ -217,10 +217,11 @@ function storyLightsDraw831() {
     if (!L.lit) continue; const h = L.h, cx = h.x + h.W / 2, cz = h.z + h.D / 2; if ((cx - camEx) ** 2 + (cz - camEz) ** 2 > 90 * 90) continue;
     const k = L.lit * n * flick(T + h.x) * 1.35, warm = [1 * k, .5 * k, .2 * k];
     if (L.door) { const d = L.door, rot = (d.rot || 0) * Math.PI / 2, ux = Math.cos(rot), uz = -Math.sin(rot), x = d.cx ?? d.x + .5, z = d.cz ?? d.z + .5, y = d.y;
-      /* light leaking under the door and down its edges */
-      ib82Add('glow831', x, y + .02, z, rot, .82, .05, .14, ...warm, 0, 3);
-      ib82Add('glow831', x + ux * .44, y + .05, z + uz * .44, rot, .04, 1.78, .12, ...warm.map(c => c * .8), 0, 3);
-      ib82Add('glow831', x - ux * .44, y + .05, z - uz * .44, rot, .04, 1.78, .12, ...warm.map(c => c * .8), 0, 3); }
+      /* light leaking under the door and down its edges. Near by, with real firelight (031): an open door has no glowing edge, and round a shut one it is a hair of light, not a burning bar */
+      const near = typeof L116 !== 'undefined' && L116.active ? Math.max(0, Math.min(1, (36 - Math.hypot(cx - camEx, cz - camEz)) / 16)) : 0, w = .04 - .031 * near, e = .12 - .09 * near; if (near > .5 && (d.sw119 ?? (d.open105 === false ? 0 : 1)) > .2) continue; if (near) { warm[0] *= 1 - .55 * near; warm[1] *= 1 - .55 * near; warm[2] *= 1 - .55 * near; }
+      ib82Add('glow831', x, y + .02, z, rot, .82, .05 - .036 * near, e + .02, ...warm, 0, 3);
+      ib82Add('glow831', x + ux * .44, y + .05, z + uz * .44, rot, w, 1.78, e, ...warm.map(c => c * .8), 0, 3);
+      ib82Add('glow831', x - ux * .44, y + .05, z - uz * .44, rot, w, 1.78, e, ...warm.map(c => c * .8), 0, 3); }
   }
   /* eye shine */
   if (n > .45) for (const e of ents) {
@@ -245,8 +246,10 @@ function islandHearthFx831() {
     if (!L.lit) continue; const h = L.h, cx = h.x + h.W / 2, cz = h.z + h.D / 2; if (Math.abs(cx - camEx) > 70 || Math.abs(cz - camEz) > 70) continue;
     L.acc = (L.acc || 0) + (smoke ? dt * (L.lit >= 1 ? 2.6 : .7) : 0);
     while (L.acc >= 1) { L.acc--; L.top ??= h.y + 5.05; /* top of the earth dome (jsFT islMesh81: grass cap at g + 4.32 + .72) */ SMK831.p.push({ x: cx + (Math.random() - .5) * .5, y: L.top, z: cz + (Math.random() - .5) * .5, a: 0, s: .4 + Math.random() * .2 }); }
-    if (n > .3 && L.door && lookLiving831()) { const d = L.door, rot = (d.rot || 0) * Math.PI / 2, fx = Math.sin(rot), fz = Math.cos(rot), x = (d.cx ?? d.x + .5) + fx * 1.1, z = (d.cz ?? d.z + .5) + fz * 1.1;
-      const k = L.lit * Math.min(1, (n - .3) * 2) * (.85 + .15 * Math.sin(T * 7.3 + h.x)), gy = Math.max(surfY(x, z) ?? -1, groundY(Math.floor(x), Math.floor(z)) + 1); /* v83.4: the threshold is not natural ground, so surfY is null there */
+    /* near by, the hearth itself shines out of the door (031), and these two would be burning discs on the ground: they are for the homes too far off to be lit */
+    const far = typeof L116 !== 'undefined' && L116.active ? Math.max(0, Math.min(1, (Math.hypot(cx - camEx, cz - camEz) - 20) / 16)) : 1;
+    if (n > .3 && far > .01 && L.door && lookLiving831()) { const d = L.door, rot = (d.rot || 0) * Math.PI / 2, fx = Math.sin(rot), fz = Math.cos(rot), x = (d.cx ?? d.x + .5) + fx * 1.1, z = (d.cz ?? d.z + .5) + fz * 1.1;
+      const k = far * L.lit * Math.min(1, (n - .3) * 2) * (.85 + .15 * Math.sin(T * 7.3 + h.x)), gy = Math.max(surfY(x, z) ?? -1, groundY(Math.floor(x), Math.floor(z)) + 1); /* v83.4: the threshold is not natural ground, so surfY is null there */
       ibAdd('ell81', x, gy + .03, z, rot, 1.7, .01, 1.3, 1, .6, .28, .5 * k, 1, 0, 0);
       ibAdd('ell81', x - fx * .35, gy + .035, z - fz * .35, rot, .9, .01, .7, 1, .7, .36, .62 * k, 1, 0, 0); }
   }

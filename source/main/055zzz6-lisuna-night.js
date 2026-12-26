@@ -71,7 +71,7 @@ HH.firstNight=(()=>{
       supperTimer=null;
       document.removeEventListener('visibilitychange',resetSupperClock);
     }
-    let held=null,cue=null;
+    let held=null,cue=null,fresh=0,acted=null;
     let direction=null,reel=null,liveBeat=null,musicAt=performance.now();
     function select(i){
       focus=(i+choices.length)%choices.length;
@@ -90,7 +90,11 @@ HH.firstNight=(()=>{
       // The score follows the scene's mood (055zzzzj, SCORE16).
       if(typeof SCORE16!=='undefined')SCORE16.scene(title,speaker,mood);
       el('h2').textContent=title;el('small').textContent=speaker;el('p').textContent=text;
-      if(cue){
+      // The caption is only what somebody says; what they do is seen (055zzzzzzl, ACTED16).
+      acted=HH.acted16?.begin(title,text,speaker,cue,take,options.length)||null;
+      el('h2').style.display=acted?'none':'';   // a title under a silent picture reads as a caption
+      if(acted){el('small').textContent='';el('p').textContent=''}
+      else if(cue){
         const box=el('p');box.replaceChildren();
         text.split('\n\n').forEach((s,i)=>{const b=document.createElement('span');b.textContent=(i?'\n\n':'')+s;b.style.cssText='transition:opacity .35s;opacity:'+(i?0:1);box.appendChild(b)});
       }
@@ -103,6 +107,14 @@ HH.firstNight=(()=>{
         b.onclick=e=>{e.stopPropagation();if(!closed)fn()};nav.appendChild(b);
       }
       if(choices.length)select(0);
+      if(acted?.holds)nav.hidden=true;
+    }
+    // The words of a page as they are said, one at a time, and the choices once the picture has told its part.
+    function captions(dt){
+      if(!acted||held)return;const n=HH.acted16.run(dt,island);
+      if(n){el('small').textContent=n.who;el('p').textContent=n.say}
+      else if(acted.holds&&acted.quiet){acted.quiet=false;el('small').textContent='';el('p').textContent=''}   // said; the picture goes on
+      if(acted.up){acted.up=false;el('nav').hidden=false}
     }
     // She asks out loud first: the page waits for her voice, then the answer comes. A goes on.
     function hold(label,t,fn){
@@ -114,8 +126,10 @@ HH.firstNight=(()=>{
       const hit=()=>island.mix.hit(q);
       hit();clearTimeout(timer);timer=setTimeout(hit,340);
     }
+    // A knock of somebody's knuckles in an acted page (055zzzzzzl), or the shutters going to.
+    if(HH.acted16)HH.acted16.knock=(q,kind)=>{const at={x:q[0],y:q[1],z:q[2]};island.mix.hit(at,kind==='shutter')};
     function exit(){
-      closed=true;stopSupperClock();meal?.close();HH.supperVoice16?.stop();island.close();clearTimeout(timer);score.pause();if(typeof SCORE16!=='undefined')SCORE16.close();wrap.remove();
+      closed=true;HH.acted16?.close();stopSupperClock();meal?.close();HH.supperVoice16?.stop();island.close();clearTimeout(timer);score.pause();if(typeof SCORE16!=='undefined')SCORE16.close();wrap.remove();
     }
     function supper(){
       const sharp=story.supperReply16==='sharp',quiet=story.supperReply16==='silent';
@@ -198,7 +212,8 @@ HH.firstNight=(()=>{
     function reelLine(r){
       const [speaker,text,duration,shot]=r.lines[r.i];
       r.elapsed=0;r.v.shot=shot;r.v.speaker=speaker;
-      el('small').textContent=speaker;el('p').textContent=text;
+      const aloud=!HH.acted16||/“/.test(text);HH.acted16?.page(text);
+      el('small').textContent=aloud?speaker:'';el('p').textContent=aloud?text:'';   // what is not said is seen (055zzzzzzl)
       const said=HH.supperVoice16?.pages.page(text);   // a line lasts as long as its voice
       r.lasts=said?Math.max(duration,said.len+.75):duration;
       island.scene('The bowl',speaker,r.lasts-.48,'guard');
@@ -257,7 +272,7 @@ HH.firstNight=(()=>{
             else sfx.step();
             cross(i+1);
           }],
-          ['Wait for a long swell and crawl.',()=>{if(!CB.crouch)crouch111(true);until=clock+3;el('nav').hidden=true;el('p').textContent='Belly to the ground. Wait for the next wave…';walk.crawl=true}]
+          ['Wait for a long swell and crawl.',()=>{if(!CB.crouch)crouch111(true);until=clock+3;el('nav').hidden=true;if(HH.acted16){el('p').textContent='';el('footer').textContent='Belly to the ground. Wait for the next wave…'}else el('p').textContent='Belly to the ground. Wait for the next wave…';walk.crawl=true}]
         ]);
       el('nav').hidden=false;
       el('.pace').innerHTML='<div class="wash"><i></i></div><small></small>';
@@ -276,18 +291,20 @@ HH.firstNight=(()=>{
       el('footer').textContent='↑ ↓ Choose    A / Enter Act';
       decide(observed>=4);
     }
+    // Nobody says these: the men do it, down there (055zzzzzzn).
+    const seen=text=>{if(HH.acted16){HH.acted16.page(text);el('p').textContent='';el('small').textContent=''}else el('p').textContent=text};
     function observe(g,dt){
       const before=watchTime;watchTime+=dt;island.look(g,dt,watchTime);
       if(!CB.crouch)alert+=dt*1.35;
       if(alert>=2)return fail();
-      if(before<2&&watchTime>=2)el('p').textContent='The man in the hat looks straight at me. For a moment I want him to keep looking. I hate that I do.';
+      if(before<2&&watchTime>=2)seen('The man in the hat looks straight at me. For a moment I want him to keep looking. I hate that I do.');
       if(before<4&&watchTime>=4){
-        el('p').textContent='Gil turns. Álvaro points down the beach, away from me.';
+        seen('Gil turns. Álvaro points down the beach, away from me.');
         el('nav').hidden=false;
       }
       if(watchTime>=4&&CB.crouch&&island.observing()&&observed<4){
         observed+=dt;
-        if(observed>=4)el('p').textContent='Gil points beyond the headland. The rowers change sides. They’re hauling the boat around the point. I can show Mother where.';
+        if(observed>=4)seen('Gil points beyond the headland. The rowers change sides. They’re hauling the boat around the point. I can show Mother where.');
       }
       el('footer').textContent=!CB.crouch?'Exposed · B / C to crouch now':watchTime<4?'Stay low · Right stick / drag to look':(observed>=4?'Second landing identified':island.observing()?'Watch the rowers · '+Math.floor(observed*25)+'%':'Look back toward the boat')+' · Pull back or A to leave';
       retreat=g?.axes[1]>.55?retreat+dt:0;
@@ -411,6 +428,7 @@ HH.firstNight=(()=>{
     function input(k){
       // A scene with no choices (a held beat, or Lisuna's hands at work, 055zzzzh) ignores A and the stick.
       if(closed||birthday||direction||chase||reel||walk?.crawl||!choices?.length)return;
+      if(acted?.holds){HH.acted16.sooner();return}   // the picture is still telling it: this press only brings the choices up
       if(k===0)choices[focus][1]();
       else if(k)select(focus+k);
     }
@@ -418,7 +436,8 @@ HH.firstNight=(()=>{
       const music=S.music&&!direction&&!birthday?.quiet&&!HH.sistersWood?.quiet?S.volume*(island.mix.quiet?.075:chase?.30:.16):0;
       if(typeof SCORE16==='undefined'||!SCORE16.mix(score,music))score.volume+= (music-score.volume)*Math.min(1,(performance.now()-musicAt)/220);
       musicAt=performance.now();
-      if(direction&&!document.hidden)direction.input(buttons,prev,g);
+      // The press that ends an acted scene must not also take the choice that comes up after it; nor the next one, still meant for the line before.
+      if(direction&&!document.hidden){direction.input(buttons,prev,g);if(!direction&&!chase&&!birthday){fresh=last=performance.now();return}}
       if(direction&&document.hidden){last=performance.now();return}
       if(chase){island.follow(g,buttons);return}
       const now=performance.now();
@@ -437,9 +456,10 @@ HH.firstNight=(()=>{
       }
       const dt=Math.min(.18,(now-last)/1000);clock+=dt;last=now;
       HH.supperVoice16?.pages.run(dt);
-      if(cue){const box=el('p').children;for(let i=1;i<box.length;i++)if(box[i].style.opacity==='0'&&cue.shown(i))box[i].style.opacity='1'}
+      captions(dt);
+      if(cue&&!acted){const box=el('p').children;for(let i=1;i<box.length;i++)if(box[i].style.opacity==='0'&&cue.shown(i))box[i].style.opacity='1'}
       if(held&&clock>=held.until){held.go();return}
-      if(direction){direction.tick(dt);if(direction&&!chase)island.paint();return}
+      if(direction){direction.tick(dt);if(!direction)fresh=now;if(direction&&!chase)island.paint();return}
       if(reel){
         if(!document.hidden)reelFrame(g,buttons,prev,dt);
         if(reel){paint=now;island.paint()}
@@ -461,7 +481,7 @@ HH.firstNight=(()=>{
       }
       if(now-paint>=50){paint=now;island.paint()}
       const y=g?.axes[1]||0,dir=Math.abs(y)>.55?Math.sign(y):0;
-      if(buttons[0]&&!prev[0])input(0);
+      if(buttons[0]&&!prev[0]){if(now-fresh>420)input(0)}
       else if(buttons[12]&&!prev[12])input(-1);
       else if(buttons[13]&&!prev[13])input(1);
       else if(dir&&stick!=null&&dir!==stick)input(dir);
@@ -485,6 +505,8 @@ HH.firstNight=(()=>{
         HH.birthday16.advanceTo=t=>{while(birthday&&!meal.remembering&&meal.trace().time<t)meal.step(null,[],[],.18)};
       }
     }
+    // For the tests: any page of the evening put up as the game puts it up (tests/acted-pages.cjs).
+    if(window.__HH_TEST)HH.firstNight.live=()=>({scene,story,island,el,depart,days});
     return {frame,input,exit,low,moving:()=>!!birthday||!!direction||!!chase||watch||!!reel,key(e){
       if(birthday?.key(e))return;
       if(direction&&direction.key(e))return;

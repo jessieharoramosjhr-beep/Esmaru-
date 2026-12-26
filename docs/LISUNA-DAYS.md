@@ -349,3 +349,24 @@ metres in a straight line.
 - **No source found:** how far a scream carries over surf; crabs and skin in the first two days on a beach; a Canarian
   harvest song from the 1490s. All three are [G] in the script.
 
+
+## 15. Seen, not told (Jessie, 26 Dec 2026)
+
+> "It's looking really good. The only thing I don't like is that you have to read the caption to understand the story.
+> You should be able to see it from what they're doing, and then the caption should only be what they're saying."
+
+That was said of the beach, and it holds for the whole act.
+
+- **How many there were:** 246 passages in the scene pages of Lisuna's act told the player what to see or feel. The
+  pages keep those words in the source, because a page is known by them (voices, tests, old saves). They are not shown.
+- **What does the telling now** (`055zzzzzzl` to `o`): each of them is a stage direction. Somebody scrubs a bowl too
+  hard, turns a chipped rim away, can't find the word for water and opens and shuts a hand, looks at a foot that has
+  left a print. The lens comes close enough to see it and finds its own clear spot.
+- **What a caption may be:** words somebody says out loud, under that person's name. Words in Keilan keep their meaning
+  beside them.
+- **What stays written:** "Mission failed" pages, and the three pages of cover on the ship watch, because they tell the
+  player what to do. Goals and button hints too.
+- **Not settled, for Jessie:** five of Jessie's own recorded takes are Lisuna thinking, not speaking
+  (`lisuna_watch_thought_01` to `04`, `lisuna_thread_thought_01`). They play and are captioned as before.
+- **Test:** `tests/acted-pages.cjs` plays the pages on the pad and fails if a caption is anything but speech, if a page
+  that tells something has no actions, or if a hand misses what it reaches for.
