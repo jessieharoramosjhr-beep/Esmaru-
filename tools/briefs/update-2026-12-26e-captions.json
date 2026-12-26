@@ -1,0 +1,25 @@
+{
+ "label": "E S M A R U   /   26 DECEMBER 2026   •   THE STORY IS SEEN, THE CAPTION IS WHAT THEY SAY",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "You see the story. The caption is only what they say",
+   "sections": [
+    ["Jessie, 26 December 2026", "“The only thing I don't like is that you have to read the caption to understand the story. You should be able to see it from what they're doing, and then the caption should only be what they're saying.”"],
+    ["The rule", "In a scene, the words under the picture are words somebody in the picture is saying. What happens is shown: by what people do with their hands, by a thing in the frame, by a face, by where the camera looks and how long it stays. No narration and no written-out thoughts."],
+    ["How to turn an old passage into a scene", "Ask what the sentence tells you, then find who can do it. “She closes her eyes for her” is a hand. “He is lying” is where he looks. If nothing can show it, somebody says it or it goes."],
+    ["Silence is allowed", "A beat with no words is not a gap to fill. If Lisuna is by herself she does not explain herself to anybody."],
+    ["Where it stands", "Done: Lisuna's pegs. Being rebuilt this way: finding Aulinai (The Last Line). Still narrated: most of Lisuna's act, about two hundred and fifty passages by a rough count, to be worked through scene by scene."]
+   ],
+   "fixes": []
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Captions are only speech",
+   "sections": [
+    ["Captions", "Only what somebody says, in the middle at the bottom, with the speaker's name above it. Nothing is narrated. A shows the next line sooner; the picture must be clear without it."],
+    ["Changing clothes, corrected", "A step short of the pegs in the Reed House, press Y to open her things at once. Walk right up to the pegs the morning after the supper and Ralena shows them first. With her mother there Lisuna talks about what she puts on; alone she says nothing."]
+   ]
+  }
+ }
+}

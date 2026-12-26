@@ -15,16 +15,16 @@ let bad=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)bad++};
 const kill=setTimeout(()=>{console.log('FAIL out of time');process.exit(2)},(+process.env.LIMIT||900)*1000);
 (async()=>{
   await new Promise(k=>server.listen(0,'127.0.0.1',k));
-  const browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required',...(process.env.CHROME_ARGS||'').split(' ').filter(Boolean)]});
+  const browser=await chromium.launch({channel:'chromium',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required',...(process.env.CHROME_ARGS||'').split(' ').filter(Boolean)]});
   try{
     const ctx=await browser.newContext({viewport:{width:1280,height:720},serviceWorkers:'block'});await pad.install(ctx);
     if(process.env.ISLAND_SEED)await ctx.addInitScript(v=>{window.__seed=v},Number(process.env.ISLAND_SEED));
-    await ctx.addInitScript(()=>{window.__HH_TEST=1;localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:true,dist:0,quality:1,reduce:true}));
-      const id=setInterval(()=>{if(window.__fix111){clearInterval(id);__fix111.ev('const originalRender=render;render=function(){if(window.__paint){window.__paint=false;originalRender()}}')}},10)});
+    await ctx.addInitScript(QUALITY16=>{window.__HH_TEST=1;localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:true,dist:0,quality:QUALITY16,reduce:true}));
+      const id=setInterval(()=>{if(window.__fix111){clearInterval(id);__fix111.ev('const originalRender=render;render=function(){if(window.__paint){window.__paint=false;originalRender()}}')}},10)},+(process.env.QUALITY??1));   /* QUALITY=0: the phone's settings */
     const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>{console.log('page error',e.message);errors.push(e.message)});
     const G=s=>page.evaluate(s=>__fix111.ev(s),s),J=async s=>JSON.parse(await G('JSON.stringify('+s+')')??'null'),press=b=>pad.press(page,b,110),wait=ms=>page.waitForTimeout(ms);
     const paint=async()=>{await page.evaluate(()=>{window.__paint=true});await page.waitForFunction(()=>!window.__paint,null,{timeout:90000})};
-    const shot=async n=>{await paint();await page.screenshot({path:path.join(OUT,n+'.jpg'),type:'jpeg',quality:86,timeout:120000});console.log('     picture',n)};
+    const shot=async n=>{for(let i=0;i<4;i++)await paint();   /* the first picture after a jump shows a world still being put together */ await page.screenshot({path:path.join(OUT,n+'.jpg'),type:'jpeg',quality:86,timeout:120000});console.log('     picture',n)};
     await page.goto('http://127.0.0.1:'+server.address().port+'/index.html');
     await page.waitForFunction(()=>!document.querySelector('#boot110')&&document.querySelector('#newCampaign70')?.innerText.includes('The Story'),null,{timeout:200000});
     if(!await pad.choose(page,'The Story','#screen'))throw Error('no story button');await page.waitForSelector('#secondKnock');await press(pad.A);await page.waitForSelector('#screen [data-own16]');
@@ -35,7 +35,7 @@ const kill=setTimeout(()=>{console.log('FAIL out of time');process.exit(2)},(+pr
     ok(await free(),'a free day of hers, on her own feet');
     const at=()=>J('(()=>{const q=CLOSET16.place();return{ok:q.ok,x:q.x,y:q.y,z:q.z,sx:q.sx,sz:q.sz,a:q.a,err:CLOSET16.err,drawn:CLOSET16.drawn,st:CLOTHES16.st,hair:HAIRSET16.worn(),s:CLOSET16.s}})()');
     /* she is set down at the door's side of the pegs, and the last steps are played */
-    const go=async(d=0)=>{await G(`(()=>{const q=CLOSET16.place(),s=Math.sin(q.a),c=Math.cos(q.a);P.x=q.sx-s*${d};P.z=q.sz-c*${d};P.y=q.y+.02;P.vx=P.vy=P.vz=0;P.yaw=Math.atan2(-(q.x-P.x),-(q.z-P.z));P.pitch=-.12;return 1})()`)};
+    const go=async(d=0,e=0)=>{await G(`(()=>{const q=CLOSET16.place(),s=Math.sin(q.a),c=Math.cos(q.a);P.x=q.sx-s*${d}+c*${e};P.z=q.sz-c*${d}-s*${e};P.y=q.y+.02;P.vx=P.vy=P.vz=0;P.yaw=Math.atan2(-(q.x-P.x),-(q.z-P.z));P.pitch=-.12;return 1})()`)};
     const hint=()=>page.evaluate(()=>[...document.querySelectorAll('#obj837,#hint16,#footer16')].map(e=>e.textContent).join(' ')),row=()=>J('CLOSET16.open&&{row:CLOSET16.open.row,phase:CLOSET16.open.phase,rows:CLOSET16.open.rows()}'),said=()=>page.evaluate(()=>[document.querySelector('#lisunaNight small')?.textContent,document.querySelector('#lisunaNight p')?.textContent]);
     const X={G,J,press,wait,paint,shot,page,pad,at,go,hint,row,said,ok,errors,free};
     if(process.env.LIVE){const D=process.env.LIVE;let n=0;console.log('LIVE');const AF=Object.getPrototypeOf(async function(){}).constructor;while(!fs.existsSync(D+'/stop')){const f=D+'/cmd-'+n+'.js';if(fs.existsSync(f)){let r;try{r=await new AF('X','with(X){'+'return await (async()=>{'+fs.readFileSync(f,'utf8')+'})()}')(X)}catch(e){r='ERR '+(e.stack||e)}fs.writeFileSync(D+'/out-'+n+'.txt',typeof r==='string'?r:JSON.stringify(r)??'');n++}else await wait(120)}}
