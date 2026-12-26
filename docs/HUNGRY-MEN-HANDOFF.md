@@ -4,13 +4,8 @@
 other agents".
 
 - **Branch:** `claude/epic-ritchie-1iyrqa`. Nothing here is on `main`. It is 75 commits behind `main` as of 26 Dec.
-- **Work sheet:** not updated, because Jessie asked for this to go on the branch only. The sheet on main has no row for this work, and its D6 still
-  says the mission is on hold; that is out of date. Whoever picks this up adds the row (use the next unused ID; 35 was free on 26 Dec):
-
-```text
-| 35 | The Hungry Men and the shepherd's pole (branch claude/epic-ritchie-1iyrqa, docs/HUNGRY-MEN-HANDOFF.md) | Paused | Bring over part A (the pole and her house) from a new branch off main, then fix the listed mission faults. |
-```
-
+- **Work sheet:** row 35 in [unfinished-work.md on main](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/unfinished-work.md), paused and
+  unclaimed. Claim it there before you start.
 - **Do not merge the branch wholesale.** The pole and the house (part A) are close. The mission (part B) is not safe to ship.
 
 ## What Jessie asked for
@@ -77,12 +72,11 @@ describing the whole scene like the player isnt playing it, just like small thou
 - `lisuna_hungry_t1` to `t7` stay, each heard and captioned. They are already the right size ("They would eat anything", "That was a person").
 - Cut every passage where she describes what the player can see or is doing. A thought adds something the picture can't show, in a line or two.
 - The seven are no longer optional; they need recording. The script package still marks them optional; change that when it is regenerated.
-- CLAUDE.md on main says "never write out a thought". This is newer and narrower: small thoughts are fine, narration is not. That line on main
-  still needs correcting.
+- CLAUDE.md on main says the same (corrected 26 Dec). This branch has an older CLAUDE.md; follow the one on main.
 
 ## Next steps, in order
 
-1. Add and claim the work sheet row above. Start a new branch from current `main`; do not work on this one.
+1. Claim row 35 on the work sheet. Start a new branch from current `main`; do not work on this one.
 2. Bring over **part A only**. Conflicts: `055zzzp-open-days.js` (keep main's `closet` lines and add the `slept` ones), `INDEX.md`, and
    `game/hollow-hearth.js` (never merge by hand; rebuild). Delete KIT16. Do part A's list, run both parts of `her-safe-house` and the
    regression tests, then ship.
