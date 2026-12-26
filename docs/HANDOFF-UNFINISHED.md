@@ -3,7 +3,7 @@
 Jessie, 26 Dec: "Wrap up and push to side branch with instructions for another agent to take over". This is that page. The page of 25 December follows below it and still holds for Oswin, the fold, Lina and the creator.
 
 - **Branch:** `claude/quirky-shannon-679xsr`. **`main` is at `f9081ef`** (Mateo's own sleeve in first person). Nothing on this page is on `main`.
-- **Nothing is running.** Every maker was stopped at 15:50. No new feature was begun after that.
+- **Nothing is running.** Every maker was stopped at 15:50, and the last test ended at about 17:15. No new feature was begun after that.
 - **Never merge this branch into `main` as it is.** It holds six unfinished pieces, Oswin's leftovers and the `handoff/` folders. Ship one piece at a time (see "How to ship a piece").
 - Jessie plays the live game from `main`, on a phone. Their standing go-ahead: "Continue, push each one to main when it's done". Finished means built, tested on the virtual controller, and its pictures looked at.
 
@@ -20,7 +20,7 @@ Read first: `CLAUDE.md`, the briefs in `docs/briefs/`, this page, `docs/HANDOFF-
 | 5 | The six crew heads; everybody's own measures; Gil's skeleton | `276a005` | `f9081ef` | yes | heads and measures done; **no bodies, no clothes** |
 | 6 | Hesa and Tavi: new models, faces switched, gowns | `fe15533`, in a bundle | `9ba75c8` | **no** | played through; **not reviewed, not merged** |
 
-Pieces 1 to 5 are joined here, and `game/hollow-hearth.js` is built from all of them. It opens on the title with no error. On the joined build (26 Dec, 16:02 to 16:21) `smooth-frame`, `eagle-eye`, `mateo-model lab`, `own-measures` and `people-look lab` (with `main`'s list of people, without Oswin) all pass, and I looked at the last three's pictures. `story`, `dragon-tree` and the hair's parts were not run on the joined build.
+Pieces 1 to 5 are joined here, and `game/hollow-hearth.js` is built from all of them. It opens on the title with no error. On the joined build (26 Dec, 16:02 to 16:21) `smooth-frame`, `eagle-eye`, `mateo-model lab`, `own-measures`, `alvaro-outfit` and `people-look lab` (with `main`'s list of people, without Oswin) all pass, and I looked at the pictures of the last four. `story`, `dragon-tree` and the hair's parts were not run on the joined build.
 
 ## How to ship a piece
 
@@ -50,9 +50,9 @@ Pieces 1 to 5 are joined here, and `game/hollow-hearth.js` is built from all of 
 
 - Jessie: "Fix his body model (s) to fit that photo realism". The sheet to match is `docs/concepts/mateo/body-sheet.png`. **They were promised pictures of him beside the sheet when it goes live.** Before and after: `handoff/2026-12-26/body/before-after.jpg`; also `qa/mateo/body.jpg`, `linen.jpg`, `body-hair.jpg`.
 - **Everything about how it is made and why:** `handoff/2026-12-26/body/JOIN.md` (written to go into `docs/HANDOFF-LIVE.md`; its TESTS, FAULTS and NEXT lines are filled from this page), `LEAD.md`, `NOTES.md`. Research: `docs/research/BODY-ANATOMY.md`. All of him in one go: `tools/people/mateo.sh`.
-- **Tests on earlier builds of the day:** wear, eagle-eye, smooth-frame, mateo-model (lab and game), river-bath, own-sleeve, mateo-linen, hair-cuts all passed. On its last build (26 Dec, 16:01 to 16:30) `body-hair`, `story`, `mateo-body` (27 checks), `own-sleeve` and `mateo-model lab` pass. `alvaro-outfit` failed one line ("dirt 0 is drawn as 0.8"). The game was right and the test wrong: `hyg107Wash(P,'water')` only begins the bathing scene, and the stains go when it finishes. The line is corrected on this branch (not in `b22acee`: take `tests/alvaro-outfit.cjs` from here) and passes on the joined build; the last part of that test, after it, was being run when this was written.
+- **Tests on earlier builds of the day:** wear, eagle-eye, smooth-frame, mateo-model (lab and game), river-bath, own-sleeve, mateo-linen, hair-cuts all passed. On its last build (26 Dec, 16:01 to 16:30) `body-hair`, `story`, `mateo-body` (27 checks), `own-sleeve` and `mateo-model lab` pass. `alvaro-outfit` failed one line ("dirt 0 is drawn as 0.8"). The game was right and the test wrong: `hyg107Wash(P,'water')` only begins the bathing scene, and the stains go when it finishes. The line is corrected on this branch (not in `b22acee`: take `tests/alvaro-outfit.cjs` from here) and the whole test passes on the joined build (17 checks, 26 Dec).
 - **Known faults:** small dark creases in his bare armpits with the arms at 150 to 180 degrees; a ragged edge over the shoulder blade behind; two or three red flecks under the right coat sleeve; coat sleeves crumple with the arms up.
-- **To check:** his reflection with the cap off showed the old supplied outfit once (14:51). A mend went in at 15:06 (clothes are no longer let go while the game stands still) and was not looked at again.
+- **Settled:** his reflection with the cap off showed the old supplied outfit once (14:51). After the mend of 15:06 (clothes are no longer let go while the game stands still) he has his own on there, seen on the joined build.
 - **Not run:** `dragon-tree`, a phone, a real graphics card.
 - **Next:** two fresh readers (one for the pictures, one for the code), mend what they find, `tools/briefs/update-2026-12-26-mateo-body.json`, ship, pictures to Jessie. Then his usual clothes, cut again from Jessie's drawing (`handoff/2026-12-26/clothes/BRIEF-mateo-usual-clothes.md`, `docs/concepts/mateo/outfit-sheet.png`).
 - **Joined by hand, look at it:** hair and body both changed how dark hair takes the light (055zzz6za). Mateo's head (`uEye`) keeps the body's way, everybody else the hair's way. Nobody has looked at him by night and by a fire since.
