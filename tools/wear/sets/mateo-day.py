@@ -11,6 +11,7 @@ WHO = 'mateo'
 FINE, NEAR, FAR = 1.0, 14000, 4200
 LEARN = False          # in the nine poses of LEARN the close layers drag each other out of place (sleeves 10-20 cm): he is cut standing, like gil-day
 JSON = {'sweat': .35}
+PIT = (1.12, 1.36, .10, .015)  # m: under his arms, between these heights, this far from the middle and no further to the front, the doublet is closed all round (under.py, pit)
 CLOSED = (.13, 1.02)  # m: joined hose, closed all round between ankle and waist
 JOIN = .004          # m: the patches of his skin are one skin, so what the hose, the doublet and the boots cover is not drawn (pack.py, hidden)
 
