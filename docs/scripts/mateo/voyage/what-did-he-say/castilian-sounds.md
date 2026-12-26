@@ -79,6 +79,7 @@ Paste one column or the other into Eleven v3. The direction is for you; put a wo
 | V08.34 | La mayor. | lah mah-YOHR. | The older one. | nodding toward her |
 | V08.36 | Nada. Que me caso con ella. | NAH-dah. keh meh KAH-soh kohn EH-yah. | Nothing. I’m marrying her. |  |
 | V08.37 | Con cura y todo. Como Dios manda. | kohn KOO-rah ee TOH-doh. KOH-moh dyohss MAHN-dah. | With a priest and everything. The way God says. |  |
+| V08.37b | ¿Tú la has mirado bien? Con esa cara. Y no da un ruido. | TOO lah ahss mee-RAH-doh byehn? kohn EH-sah KAH-rah. ee noh dah oon RRWEE-doh. | Have you had a proper look at her? That face. And not a sound out of her. | pleased; the way you would show somebody a mule you did well on |
 | V08.38 | Una esclava te la quita un obispo. Una mujer, no. | oo-nah ehss-KLAH-bah teh lah KEE-tah oon oh-BEESS-poh. oo-nah moo-HEHR, noh. | A bishop can take a slave off you. Not a wife. | practical |
 | V08.39 | ¿Para qué crees que la compré? De mi parte salió. Yo iba a por una. El que se empeñó en llevarse a la hermana fuiste tú. | pah-rah KEH KREH-ehss keh lah kohm-PREH? deh mee PAHR-teh sah-LYOH. yoh EE-bah ah pohr oo-nah. ehl keh seh ehm-peh-NYOH ehn yeh-BAHR-seh ah lah ehr-MAH-nah FWEESS-teh TOO. | Why do you think I bought her? She came out of my share. I went for one. You’re the one who had to have the sister too. |  |
 | V08.40 | Y mira, me vino bien. Con la pequeña aquí, esta no se tira al agua. | ee MEE-rah, meh BEE-noh byehn. kohn lah peh-KEH-nyah ah-KEE, EHSS-tah noh seh TEE-rah ahl AH-gwah. | And look, it did me a favour. With the little one here, this one won’t go over the side. |  |
@@ -86,5 +87,17 @@ Paste one column or the other into Eleven v3. The direction is for you; put a wo
 | V10.43 | Pues ya está. | pwehss yah ehss-TAH. | That’s that, then. | content |
 | V10.44 | Se la llevo. Que hace frío. | seh lah YEH-boh. keh AH-theh FREE-oh. | I’ll take it to her. It’s cold. |  |
 | V13.45 | ¿Te gusta? | teh GOOSS-tah? | You like it? | cheerful, mouth full of pegs |
+
+## Battista
+
+| Cue | Spanish | Sounded out | What it means | Direction |
+|---|---|---|---|---|
+| V11.44b | ¿Se lo ha dicho alguien? | seh loh ah DEE-choh AHL-gyehn? | Has anybody told her? | low; the coat is on her knees |
+
+## Inés
+
+| Cue | Spanish | Sounded out | What it means | Direction |
+|---|---|---|---|---|
+| V11.44c | Ya se enterará. | yah seh ehn-teh-rah-RAH. | She’ll find out. | coiling a rope |
 
 Made with `python3 tools/scripts/castilian_sound.py --sheets` from `dialogue.md`. Change the words there, then run it again.
