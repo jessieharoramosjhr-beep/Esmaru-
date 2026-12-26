@@ -10,8 +10,8 @@ Jessie, 26 Dec 2026, on the first picture of the closet: "Omg level up the insid
 - **Rooms:** `055zzzzzzh-rooms.js` (ROOM16, `HH.rooms16`). One mesh a house, built in small steps as you come near, whole at once when you are nearly at the door. `takes(h)` says which houses are its own (whole ones; ruins keep the room of `012`).
   `ash(p)`, `bed(id)`, `door(p)` and `count(c)` tell the older modules what not to draw: the flame's old coal disc (`055zzj`), the old door (`040`), the bound family book (`034`), the old jars (`012`).
 - **Closet:** `055zzzzzzg-closet.js` (CLOSET16, `HH.closet16`). Hooks in `055zzzp-open-days.js` (walking up to it), `055zzzc-lisuna-days.js` (its scenes, and the cape or palm leaves on the first strand), `055zzk-fire.js` (warmth), `055zzz7` (drawing on the pegs).
-- **Light on people, two fixes that reach the whole game:** (1) every modelled person had stood in shade in full sun since 25 Dec, because the island's shade picture shared slot 1 with the skin's relief (docs/LIGHT.md,
-  "What was wrong", 8; `TLIGHT16.unit()`). (2) People inside a round house now take the room's light and not the sky's (`HH.rooms16.within`).
+- **Light on people:** people inside a round house now take the room's light and not the sky's (`HH.rooms16.within`). (The sun out of doors was put back on them the same night by two of us at once; the version kept is
+  `TLIGHT16.SLOT`, docs/LIGHT.md, "Skin in the light".)
 - **Also found by walking about in there on the pad, and fixed:** in Lisuna's own chapter a shut door was a wall (her loop in `055zzzb` never ran the push of `027` or the swing of `040`; now it does, and the door falls to behind her);
   a home's firelight burned 1.6 m in front of the hearth, so the hearth stood in its way and threw a black column on the far wall by night (`055zzzzz9` puts it in the flame, and `055zzzzzy` no longer counts hearths as things that cast shade);
   sparks were centimetres wide and read as gold bars across a room (`055zzj`, now a few millimetres); the moon through the smoke hole was as strong as a lamp;
@@ -90,6 +90,7 @@ terrain, sea and sky, the mission shots (see "Still to do, in the order planned"
 - **To try values live:** `TLIGHT16.M` (`ex` the eye, `haze`, `dim`, `glow`, `roof`, `ms` its own cost). `TLIGHT16.M.on=false` turns it off.
 - **Tests (`tests/true-light.cjs`), 25 Dec:** sun, shade, fog, fire and eye pass, each in a run of its own, on the build before the last merge with main. After the merge the pictures were taken again (PART=look), and smooth-frame.cjs passes alone. On a slow machine PART=look is too long for one run: use HOURS=dawn,noon,evening and HOURS=night.
 - **Mended on the last day, so nobody mends it back:** (1) nobody threw a shadow by a fire in ordinary play: the table asked for `C117.depth`, which is 1 in every drawn frame; it asks for `C117.stage` and `CM117.on` now. (2) People a scene has put out of sight (`C117.hid`) throw none. (3) The player's shadow is as tall as their eyes are high. (4) The night mist swallowed firelight: `TLIGHT16.mist` lights it round the three nearest fires (014). (5) The glow in the haze (`l116air` in 031, and the sky's copy) had no end and made a disc at the lamp: it ends at six tenths of the fire's reach. (6) People, cloth and the hand no longer turn blue at night (`post`, 000).
+- **Mended 26 Dec:** everybody with a model of their own stood out of doors flat and orange. The light's table lay in the texture slot where skins, eyes, clothes and leaves keep their relief picture; it has slot 15 to itself now. And the opened eye multiplied skin that was already bent for the screen. `docs/LIGHT.md`, "Skin in the light". `PART=skin node tests/true-light.cjs` looks at every draw and fails if it happens again.
 - **If something looks wrong:** `TLIGHT16.M.on=false` in the console says whether this light is the cause.
 - **Known:** the sun's glare at dawn is still wide. Calima (Saharan dust) is researched and not built. The time caves have their own dark look and were not relit. No real phone or graphics card tried.
 
@@ -128,7 +129,7 @@ terrain, sea and sky, the mission shots (see "Still to do, in the order planned"
 - **Run on this version and passed (25 Dec, software drawing on a busy machine):** `mateo-model` lab and game, `beard-look`, `wounds-models`, `alvaro-outfit`, `river-bath`, `gil`, `people-look`, `story`, `smooth-frame`, `lisuna-body`, `eagle-eye` (the first try stopped on a screenshot that took longer than 30 seconds; the second passed), `dragon-tree`.
 - **Two tests that sometimes fail, on the version before this one too:** `hair-set` ("slick-braid moves as she runs", measured .26, .43, .46 and .48 against a limit of .40: the lab turns her a hundred degrees between two pictures and the braid is thrown as far as
   the frames allow) and `lisuna-body` ("left hand is the colour of its forearm", decided by nine picture points on a moving hand). Neither was loosened. **To do:** turn her over several frames, and take the colours from more points. In the same pictures her slick braid goes through the back of the dress after that sudden turn.
-- **His beard in play:** BEARD16, the next section (live since 26 Dec). **Being built, not in the game yet:** his hair that grows with the days (HAIRGROW16), as Jessie asked ("Look at red dead 2 beard growing system").
+- **His beard in play:** BEARD16, the next section (live since 26 Dec). His hair grows with the days too: HAIRGROW16, two sections down.
 - **Under the cap he wears the same waves** (`mateo-cap`): whoever changes his hair grows both files again, `tools/hair/people.py ... mateo` writes the two together.
 - **The doublet no longer comes through the coat** behind the shoulder when he raises an arm or takes something in both hands: `tools/wear/under.py` sets apart what the coat covers, and it is drawn only while the coat is off (`unless` in the set's json). Looked at close up after he went live, a red patch still stood under a lifted arm: there the doublet's folds lie outside the coat's while the arm hangs, and 293 points of his skin were never marked as covered. A set can now name that band (`PIT`, tools/wear/README.md); row 8 of the lab test measures it: 5 and 12 percent red before, none now. Still open: with both arms high above his head the ends of the coat's short sleeves cut raggedly into the red ones.
 - **Known:** the green and red of his clothes come out paler than on the drawing; no real phone tried.
@@ -153,14 +154,43 @@ terrain, sea and sky, the mission shots (see "Still to do, in the order planned"
 - **Tests (software drawing, on a busy machine):**
   - `tests/beard.cjs`: ALL PASS, 72 checks, no page errors (about 10 minutes). In 3,000 calm shaves about 4 % draw blood, cold and dark about 46 %, everything against him about 87 %. Growth never moves more than 0.18 mm in an hour. Pictures: `qa/beard/play.jpg`, `qa/beard/lengths.jpg`.
   - `tests/beard-look.cjs`: ALL PASS, 16 checks, the goatee and three uneven beards with it. `tests/eagle-eye.cjs`: ALL PASS, 19 checks. These two and `beard.cjs` ran on the newest merge (Himal, true light, the plants, the supper).
-  - One merge earlier: `tests/mateo-model.cjs lab`, `tests/alvaro-outfit.cjs` (its bath check skipped itself: not standing in water there) and `tests/dragon-tree.cjs`: ALL PASS. `tests/smooth-frame.cjs`: 12 pass, one line fails, "redraw the sun shadow lazily (NaN drawn, NaN skipped)"; it failed before the beard too.
+  - One merge earlier: `tests/mateo-model.cjs lab`, `tests/alvaro-outfit.cjs` (its bath check skipped itself: not standing in water there) and `tests/dragon-tree.cjs`: ALL PASS. `tests/smooth-frame.cjs`: 12 pass, one line fails, "redraw the sun shadow lazily (NaN drawn, NaN skipped)"; it failed before the beard too (the test's own time limit; mended 26 Dec).
   - In the running game, by small scripts and looked at: growth over 14 days, Lisuna straight after him (bare face, no beard row, his length waits), death with a long beard, cap on and off, other outfits, wet, salted and bloody, lowest quality, a phone's screen upright and on its side.
-  - **Not run through after joining:** `tests/story.cjs` (started, stopped after some minutes because the main tree had moved) and `tests/gil.cjs` (it passed on the gameplay half alone).
+  - `tests/story.cjs` ALL PASS on the live build, 26 Dec. `tests/gil.cjs` ALL PASS on it too (15).
   - **Not tried:** a real phone, a real controller, a real graphics card, a real finger on the glass. The scraping sounds were never listened to. A shave takes about a second a stroke; nobody has judged the feel of it.
 - **Seen, not from the beard, not mended:** a scene opened from the list of actions shows the pad's gold ring round its words until the next press. When the days of a moustache and tuft are over it turns into a natural beard with bare cheeks, another file, so its form changes at a glance.
 - **Next:** 1. apply the brief pages (`tools/briefs/lead_page.py`); 2. lip, chin and cheeks cut each to a length the player picks, as in the game Jessie named; 3. a barber on the island, and shaving for other men; 4. HAIRGROW16.
 - **After the last merge** (26 Dec): parts 1 to 3 of `tests/beard.cjs` run again on the version that went live, 37 checks pass; title screen opened.
-- **Seen while testing, not from the beard, cause not found yet:** since the merge with the true light, his and Gil's skin looks yellower and flatter in some places by day (compare the pictures in `qa/beard/play.jpg`). Being looked into.
+- **Seen while testing, not from the beard, and mended on 26 Dec:** his and Gil's skin was yellow and flat by day after the merge with the true light (see True light, above). `qa/beard/play.jpg` was taken again after it.
+
+## His own sleeve in first person, and the dyes of his clothes, 26 Dec: LIVE on `main`
+
+- **Why:** the arm before the player's eyes was a rolled tube, so Mateo looked bare-armed in his doublet all through play. Found while checking his clothes; no words of Jessie's about it.
+- **Built:** OWNSLEEVE16 (`source/main/055zzz7t-own-sleeve.js`), asked by `drawJob0` in `055t-hands.js`. It draws the arms of the set he wears (WEAR16) on the forearm 055t has just made. How it works: `docs/HANDS.md`.
+- **Mended with it:** the forearm that pointed at the eye after every fist fight (055t kept the fist's elbow for the tool); a pleat of the wrist's linen that stood off like a thorn (`cuffs()` in `tools/wear/pack.py`; in the live file only those 126 points were moved);
+  the coat's shoulder piece cutting through the sleeve at full reach (`some()` in `055zzz7k-wear.js`).
+- **The dyes** of `mateo-day` are measured on `docs/concepts/mateo/outfit-sheet.png`: each cloth's light against that of the linen beside it. The red was more than twice too light, the coat too green, hose and cap grey.
+- **Tests, 26 Dec:** `tests/own-sleeve.cjs` (new, First Light on the pad), `alvaro-outfit`, `smooth-frame` and `mateo-model` lab rows 2, 4, 8: ALL PASS. `hands` PART=pad: PASS (its way into the story and two waits were out of date: mended). No real phone tried.
+- **Known:** the cloth lies too smooth on his arms, the coat's edges are ragged, the pouch is too big, a faint ring shows on the breast of the doublet. **Next:** cut the whole outfit again from the drawing, on his new body (in work on the side), and the lord's clothes after it.
+- `055zzz7t` follows the clothes he has on in the river and in his wrap (bare arm) and falls back to the rolled sleeve for clothes without a sewn set.
+
+## Mateo's hair grows, 25 and 26 Dec: LIVE on `main`
+
+- Jessie, 25 Dec: "Look at red dead 2 beard growing system and try to do something like that"; "do the ones in the other photos I sent, that way there's a hair growth system in the game"; "Use the research on Castilian hair, and his hair texture to build this";
+  "If it's short though most curly hair will just look straight keep that in mind"; "tone it down make it wavy".
+- **Built:** HAIRGROW16 (`source/main/055zzz7o-hair-grows.js`): how long it is, by the game's days, and which of seven heads of hair is drawn for it. HAIRCUT16 (`055zzz7p-hair-cuts.js`): "Your hair" at still water (tie, let down, rinse, butter, three locks with a
+  knife), Gil's shears, goat butter, what the crew, the settlers and the Keilan make of it. How it works and what is made up: `docs/MATEO.md`, section 11. Research: `docs/research/CASTILIAN-FACES.md`, 4.10 and 4.11.
+- **The question "Who?"** goes with `docs/HAIR-AND-LOSS.md`: the Keilan cut theirs for somebody lost. While he shares no words with them (`HH.contact18.canUnderstand`) it is `Hain?` and gestures; every other remark of theirs waits until they do. A scene for people without a common
+  language needs an id that begins with `contact18-`, or 052 puts its own first meeting in its place.
+- **It stands on the beard:** the water's panel (`ALVARO_WEAR.extra`), the hands and the blade (`scene.job` in BEARD16), and Gil's log (`BEARD16.seat`). Whoever changes 055zzz7n looks at `tests/hair-cuts.cjs` too.
+- **Every length is a head of hair of its own**, open and under the cap (`tools/hair/styles`: `shorn`, `shear-crop`, `short-waves`, `dark-waves`, `collar-curls`, `shoulder-curls`, `tied-curls`), any of them wearable by anybody. Between two of them every lock is drawn shorter (`shorten`
+  in 055zzz6za; `least` in a hair's json keeps the shortest hairs). `tools/people/heads.py` packs the shade each throws on his head and the shorn skin.
+- **Saves:** `hair16`, optional. An older save starts with the fifteen centimetres he lands with.
+- **Tests (software drawing, on a busy machine):**
+  - `hair-grows` ALL PASS (7) and `hair-cuts` ALL PASS (56 checks, played on the pad: water, knife, butter, tie, Gil's shears, the settlers' and the Keilan's questions), both on this version, 26 Dec. `beard` ALL PASS (72 checks) on the same build.
+  - The standing checks on the live build (71f7c14), 26 Dec: `story` 18, `eagle-eye` 19, `smooth-frame` 13, `dragon-tree`, `people-look supper`, `gil` 15: ALL PASS. No real phone tried.
+  - **Two waits were too short where the processor draws** and failed one run in three for no fault of the game. The first picture of the island holds the page for 70 to 110 seconds there (behind the title, and again at supper), most of it in the software renderer: `tests/wild-arrivals.cjs` and `tests/people-look.cjs` now wait up to 300 seconds, and the shadow step of `tests/smooth-frame.cjs` 180 (its "NaN" was a step that had not come back yet). How long that first picture takes on a real phone is not measured; the game makes its drawing programs one after another there, so it is worth looking at.
+- **Next:** 1. the same for the crew and the settlers, whose hair does not grow; 2. lines recorded; 3. a barber on the island.
 
 ## Every heir is a person of their own, 25 Dec: BUILT
 

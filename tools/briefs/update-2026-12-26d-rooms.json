@@ -100,8 +100,12 @@
      "What each spot sees of the door and the smoke hole is worked out once and kept with the point. The sun's patch is exact each frame. Fires are the shared ones of 031."
     ],
     [
-     "Shade picture",
-     "The island's shade picture has slot 17 to itself (15 on a small machine). It had shared slot 1 with the skin's relief, and every person stood in shade in full sun. tests/true-light.cjs checks the slots. HH.rooms16.within(x, y, z) gives the light a person has inside a house."
+     "People in a room",
+     "HH.rooms16.within(x, y, z) gives the light a person has inside a house; the sun on people out of doors is in the page on Mateo's hair and skin. tests/true-light.cjs checks in every part that the light's two shadow pictures share a slot with nothing."
+    ],
+    [
+     "Found by walking about in there",
+     "In Lisuna's own chapter a shut door was a wall: her loop never ran the push (027) or the swing (040). Now she pushes it open and it falls to behind her. The home's light burned a step in front of the hearth, so the hearth shaded the far wall; it burns in the flame now (055zzzzz9), and hearths are no longer counted as things that cast shade (055zzzzzy). Sparks are a few millimetres (055zzj), moths 3 cm (022), the moon through the smoke hole is moonlight."
     ],
     [
      "Closet",

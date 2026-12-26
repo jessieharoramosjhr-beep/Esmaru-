@@ -78,7 +78,10 @@ const STRAND16 = (() => {
   /* ---------- light on fibres ---------- */
   /* curl 1: the same light and movement for curly heads (CURL16, tools/hair/ringlets.py). Every curl is a lock on a narrow strip that winds through the air and turns
      to the eye at each of its points; between two rows of points its hairs are bent along the arc, so a ring is round. The small curls under them are painted whole:
-     their picture slides along as one walks round, as the thread of a screw does. Which way each hair runs comes from the lower half of the picture */
+     their picture slides along as one walks round, as the thread of a screw does. Which way each hair runs comes from the lower half of the picture.
+     lean (in the hair's file, 0 without it): strips that all face the eye squarely cut one another off in a straight line where one dives under the next. With it each is turned a little about its own
+     length, every one differently, so that one slips under the other along a slant, as locks do. On the outline of the crown a strip would stand on its edge: there it is drawn narrower and
+     sinks to the rest. And one that points straight at the eye thins out instead of standing there as a blunt square */
   /* curl 2: a beard (BEARDLOOK16, 055zzz6zc): its hairs are too short to sway by a finger's breadth, a few of them are a warm brown, and it takes blood */
   function program(curl) {
     if (progs[curl]) return progs[curl]; const more = curl === 2 ? '#define BEARD16\n' : curl ? '#define CURL16\n' : '';
@@ -87,7 +90,7 @@ attribute vec3 aP;attribute vec2 aO,aU;attribute vec4 aT,aN,aG;
 uniform mat4 uVP,uHd;uniform vec3 uCam,uLo,uSz,uHC,uHD[${MAXG}];uniform vec4 uAir;uniform vec4 uGd;
 varying vec3 vN,vT,vP,vH;varying vec2 vUV;varying vec4 vK;varying float vD,vA;
 #ifdef CURL16
-uniform vec2 uCard;varying vec4 vB;varying vec2 vC;
+uniform vec2 uCard;uniform float uLean;varying vec4 vB;varying vec2 vC;
 #endif
 #ifdef BEARD16
 uniform float uSway;
@@ -104,10 +107,10 @@ void main(){/* between the guides' points the move is a smooth curve, not a chai
  if(w>0.&&aG.w<212.){vec3 s=normalize(cross(t,uCam-p.xyz)),v=normalize(uCam-p.xyz);float least=vD*uGd.z*.55,h=max(w,least);vA=min(1.,w/h);p.xyz+=s*((aU.x*2.-1.)*h);}
  vUV=vec2(aU.x,aU.y*4.);vK=vec4(aO.x,aT.w*.5+.5,al,aG.w/85.);
 #ifdef CURL16
- float cd=floor(vUV.y*2.+.0005),mi=cd>1.5?-1.:1.;vUV.y-=cd*.5;vB=vec4(cross(t,n)*mi,0.);vC=vec2(mod(cd,2.),0.);vK.w=mi;
- if(aG.w>212.){float kb=floor(aG.w+.5),sd=mod(kb,2.)*2.-1.,lv=floor((kb-213.5)*.5),hw=aO.y*uCard.y;vec3 v=normalize(uCam-p.xyz),s=cross(t,v);float l=length(s);s/=max(l,.001);p.xyz+=s*(sd*mi*hw);vB=vec4(s*mi,sd);vA=-2.;
+ float cd=floor(vUV.y*2.+.0005),mi=cd>1.5?-1.:1.;vUV.y-=cd*.5;vB=vec4(cross(t,n)*mi,0.);vC=vec2(mod(cd,2.),0.);vK.w=mi;if(aG.w>100.&&aG.w<200.)vK.w=3.;/* a cord that ties curls */
+ if(aG.w>212.){float kb=floor(aG.w+.5),sd=mod(kb,2.)*2.-1.,lv=floor((kb-213.5)*.5),hw=aO.y*uCard.y;vec3 v=normalize(uCam-p.xyz),s=cross(t,v);float l=length(s);s/=max(l,.001);if(uLean>0.){vec3 hu=normalize((uHd*vec4(vH,0.)).xyz);float up=abs(dot(s,hu))*uLean*smoothstep(.015,.065,vH.y);hw*=1.-.40*up;p.xyz-=hu*(up*hw*.90);}p.xyz+=s*(sd*mi*hw)+v*((sd*mi*aT.w+.5*abs(aT.w))*hw*uLean);vB=vec4(s*mi,sd);vA=-2.;
   if(lv>13.5){vec3 f=cross(s,t);vUV.y-=mi*clamp(atan(dot(f,cross(t,n)),dot(f,n)),-1.3,1.3)*.15915*uCard.x*(8.+(lv-14.)*1.5);vA=-1.-smoothstep(.06,.34,l);}
-  else{vC.y=lv*.00006*dot(n,vB.xyz)/max(hw,.0001);n=normalize(n*.45+normalize((uHd*vec4(vH,0.)).xyz));}}
+  else{if(uLean>0.)vA=-1.002-.998*smoothstep(.05,.36,l);vC.y=lv*.00006*dot(n,vB.xyz)/max(hw,.0001);n=normalize(n*.45+normalize((uHd*vec4(vH,0.)).xyz));}}
 #endif
  vT=t;vN=n;vP=p.xyz;gl_Position=uVP*p;}`,
 more + `${LEADSKIN16.ext}precision highp float;
@@ -146,7 +149,7 @@ void main(){
 if(uHatP.x>-9.&&vH.y>uHatP.x+uHatP.y*vH.z+uHatP.z*vH.x)discard;
 #ifdef CURL16
 float bx=vC.y*4.*vC.x*(1.-vC.x),xc=vB.w-bx;if(vA<-1.001&&abs(xc)>1.)discard;/* the hair between two rows of points follows the arc */
-vec2 uv=vec2(vUV.x-bx*(vUV.x<uBend.y?uBend.x:.03),clamp(vUV.y,.003,.497));vec3 h=texture2D(uH,uv,.5).rgb,di=texture2D(uH,uv+vec2(0.,.5),.5).rgb*2.-1.;float co=vA<0.?min(1.,h.b*(1.+.22*uMip))*(vA<-1.001?-1.-vA:1.):vA;if(vA>=0.)h=vec3(.92,vK.y,1.);
+vec2 uv=vec2(vUV.x-bx*(vUV.x<uBend.y?uBend.x:.03),clamp(vUV.y,.003,.497));vec3 h=texture2D(uH,uv,.5).rgb,di=texture2D(uH,uv+vec2(0.,.5),.5).rgb*2.-1.;float co=vA<0.?min(1.,h.b*(1.+.22*uMip))*(vA<-1.001?-1.-vA:1.):vA;if(vA>=0.)h=vec3(.92,vK.y,1.);if(vK.w>2.5){co=1.;h=vec3(.62+.30*h.r,vK.y,1.);}
 #elif defined(BEARD16)
 vec3 h=vA<0.?texture2D(uH,vUV,-.6).rgb:vec3(.92,vK.y,1.);float co=vA<0.?min(1.,h.b*(1.+.12*uMip)):vA;
 #else
@@ -169,6 +172,9 @@ if(vA>=0.)id*=mix(1.,.5,smoothstep(.5,.9,uGrey));/* on a white head the hairs th
 #endif
 float oc=vK.x,see=smoothstep(.02,.50,oc+.22*dot(n,lsD));vec3 am=lsHem(n.y)+lsP;am*=am;vec3 su=(2.*lsHem(n.y)+lsC)*lsC*(lsS*see),o;
 
+#ifdef CURL16
+if(vK.w>2.5){if(dot(n,V)<0.)n=-n;o=lsCloth(uCord*(.35+.85*h.r),n,V,.60,min(1.,oc*1.3),uWetH);gl_FragColor=vec4(post(lsOut(o),vD),(uPass>.5?co/uCut:1.)*uAl);return;}
+#endif
 #if !defined(CURL16)&&!defined(BEARD16)
 if(vK.w>.5){vec3 b=vK.w>1.5?uCord:mix(uCA,uCB,smoothstep(.4,.8,id));o=lsCloth(b*(.35+.85*h.r),n,V,.72,min(1.,oc*1.3),uWetH);gl_FragColor=vec4(post(lsOut(o),vD),(uPass>.5?co/uCut:1.)*uAl);return;}
 #endif
@@ -249,7 +255,7 @@ gl_FragColor=vec4(post(lsOut(o*wa),vD),(uPass>.5?co/uCut:1.)*uAl);}`);
     }
     const V = L.vp || mVP, pix = 2 / (Math.hypot(V[1], V[5], V[9]) * Math.max(200, gl.drawingBufferHeight));   /* a pixel's size one metre away */
     if (beard) gl.uniform4f(u.uAir, beard.sway[0], beard.sway[1], beard.sway[2], still ? 0 : now % 1000); else gl.uniform4f(u.uAir, cl(air[0], -6, 6) * k, 0, cl(air[2], -6, 6) * k, still ? 0 : now % 1000); gl.uniform4f(u.uGd, N, .06, pix, e.J.wire); gl.uniform1f(u.uMip, cl(Math.log2(Math.max(1, dist * pix * (tx.w || 1024) * (beard ? beard.dense : curl ? e.J.pic.dense : 5.2))), 0, 6));
-    const C = o.col || e.col; gl.uniform3fv(u.uRoot, C.root); gl.uniform3fv(u.uTip, C.tip); gl.uniform3fv(u.uWhite, C.white); gl.uniform1f(u.uGrey, C.grey); if (curl === 1) { const b = e.J.pic.bend; gl.uniform2f(u.uCard, e.J.pic.turn, e.J.pic.half); gl.uniform2f(u.uBend, b ? b[0] : .03, b ? b[1] : 0); gl.uniform3fv(u.uSh, C.sheen || ONE); } else { if (beard) gl.uniform3fv(u.uSh, C.sheen || ONE); gl.uniform3fv(u.uCA, C.a); gl.uniform3fv(u.uCB, C.b); gl.uniform3fv(u.uCord, C.cord); }
+    const C = o.col || e.col; gl.uniform3fv(u.uRoot, C.root); gl.uniform3fv(u.uTip, C.tip); gl.uniform3fv(u.uWhite, C.white); gl.uniform1f(u.uGrey, C.grey); if (curl === 1) { const b = e.J.pic.bend; gl.uniform2f(u.uCard, e.J.pic.turn, e.J.pic.half); gl.uniform1f(u.uLean, e.J.pic.lean || 0); gl.uniform2f(u.uBend, b ? b[0] : .03, b ? b[1] : 0); gl.uniform3fv(u.uSh, C.sheen || ONE); if (C.cord) gl.uniform3fv(u.uCord, C.cord); } else { if (beard) gl.uniform3fv(u.uSh, C.sheen || ONE); gl.uniform3fv(u.uCA, C.a); gl.uniform3fv(u.uCB, C.b); gl.uniform3fv(u.uCord, C.cord); }
     gl.uniform1f(u.uWetH, o.wet || 0); gl.uniform1f(u.uDirt, o.dirt || 0); gl.uniform1f(u.uAl, L.a ?? 1); if (o.hat) gl.uniform4f(u.uHatP, o.hat[0], o.hat[1], o.hat[2], 0); else gl.uniform4f(u.uHatP, -99, 0, 0, 0);
     const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const prev = gl.getParameter(gl.TEXTURE_BINDING_2D), eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING); gl.bindTexture(gl.TEXTURE_2D, tx.t); gl.uniform1i(u.uH, 0);
     enableAttrs(a.aP, a.aO, a.aT, a.aN, a.aU, a.aG); gl.bindBuffer(gl.ARRAY_BUFFER, G.vb); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, G.ib);

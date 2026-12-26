@@ -68,7 +68,9 @@ module.exports = (async () => {
       console.log('TRAFFIC console ' + T.c + ' (' + (T.cb / 1e6).toFixed(1) + ' MB) ' + top + ' | requests ' + T.r + ' (' + (T.rb / 1e6).toFixed(1) + ' MB) ' + rt); T.c = T.cb = T.r = T.rb = 0; T.top.clear(); T.rtop.clear(); }, 10000).unref(); }
   page.on('console', m => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) errors.push(m.text()); });
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
-  await page.waitForFunction(() => !document.getElementById('boot110') && /The Story|First Light/.test(document.body.innerText), null, { timeout: 120000 });
+  /* where the processor draws, the first picture of the island behind the title holds the page for 70 to 110 seconds, before or after the
+     loading picture goes (26 Dec, measured 16 times: 25 seconds or 120 to 142 in all): 120 seconds failed one run in three */
+  await page.waitForFunction(() => !document.getElementById('boot110') && /The Story|First Light/.test(document.body.innerText), null, { timeout: 300000 });
   if (process.env.BARE) { await page.waitForTimeout(3000); return { page, browser, server, errors }; }   /* BARE: stop at the title menu, touching nothing */
   const pick = m => [...document.querySelectorAll('#screen button')].find(b => b.textContent.replace(/\s+/g, ' ').includes(m));
   for (let i = 0; i < 60; i++) { if (await page.evaluate(`!!(${pick})(${JSON.stringify(MODE)})`)) break; await page.waitForTimeout(250); }
