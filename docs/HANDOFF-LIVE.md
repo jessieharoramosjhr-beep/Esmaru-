@@ -4,6 +4,19 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## The Last Line: Lisuna finds Aulinai dead, 26 Dec: BUILT
+
+Written with Jessie, 25 and 26 Dec 2026 (questions and answers: `docs/scripts/lisuna/open/the-last-line/README.md`; how it is staged: `docs/LISUNA-DAYS.md` 14). Only if the player was too late for her in the open days.
+- **What the player does:** walks a beach, sees somebody lying there, runs (the pad only steers; A cries out), falls once, kneels, and taps A. How hard you tap is how loud she is. Loud enough and Ralena comes running; not loud enough and nobody does. Then
+  acted beats and four choices: turn her hand over or not, tap the stone and wait, finish the song, carry her home, cover her or sit with her. Nothing on screen says that loudness matters.
+- **Captions are only what somebody says.** Everything else is seen: the footprints that stop, the cord, the braid of Lisuna's own hair, the shut hand and the strip of red wool in it.
+- **Files:** `055zzzzzze-last-line.js` (LAST16: the run, the fall, the taps, the voice), `055zzzzzzk-last-line-acted.js` (the acted beats and the lens), `055zzzzzzj-reach.js` (REACH16: any palm of anybody on a place in the world, `HH.reach16.each()` tells how far off
+  each one is), `055zzzzzzd-last-things.js` (cord, braid, wool, stone, palm leaves, footprints). The ship lies about 92 m out while she is lying there unfound (`055zzzq`, `berth()`), and only moves while it cannot be seen to.
+- **Tests:** `tests/last-line.cjs` with PART=loud, mid, low. All three pass on the virtual pad, 26 Dec, seed 905357006, pictures looked at (qa/last-line); mid was run on the build before the last small changes (the ship out of sight, the light while she sits).
+- **Good to know:** a person who came running turns round over about a third of a second of drawn frames. A test that draws two frames and takes a picture sees her chest still facing the way she ran.
+- **Waiting for Jessie's yes:** the last line of the song, who Asha is in it, the red wool pointing at Gil (his mended sleeve is not on his model yet), and the new spoken lines (list in the README).
+- **Not built:** at night the Pale do not hear her yet.
+
 ## Inside the Keilan houses, and Lisuna's closet, 26 Dec: BUILT
 
 Jessie, 26 Dec 2026, on the first picture of the closet: "Omg level up the inside of that house to fit our photo/hyper realism". Research and gaps: `docs/VILLAGE-REALISM.md`, "The rooms". The closet: `docs/CLOTHING.md`, "The closet in her house".
