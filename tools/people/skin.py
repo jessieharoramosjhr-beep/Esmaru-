@@ -131,6 +131,8 @@ def main(work, me, slug, out, dumps=None, grooms=None, length=None):
     """length: the skin for another length of the same person's hair (SCALPS in the cast file): a shorn head shows skin between its hairs, which no curls would let through"""
     z = np.load(work, allow_pickle=True); p = np.load(me, allow_pickle=True); os.makedirs(out, exist_ok=True); own = getattr(CAST[slug], 'SCALPS', {}).get(length, {}); fn = scalp(slug, p, dumps, grooms, os.path.dirname(me), **own) if grooms and os.path.exists(f'{grooms}/{slug}-groom.npy') else None
     L = person(slug, p, fn); paint(z, out, L, work)
+    if WHO[slug].get('even'):      # how much calmer the skin of neck, chest and arms is than everyone's (its shine above all): on deep brown skin every patch of it shows
+        import lisuna_skin as ls; from PIL import Image; f = out + '/skin-n.png'; im = np.asarray(Image.open(f)).astype(float); W = im.shape[0]; a, b, k = ls.BODYSKIN; i, j, k = int(b * W), int(a * W), int(k * W); q = im[i:i + k, j:j + k]; e = WHO[slug]['even']; q[..., 2] += (q[..., 2].mean() - q[..., 2]) * e; q[..., :2] += (127.5 - q[..., :2]) * e * .35; Image.fromarray(np.round(im).astype('u1')).save(f)
 
 
 if __name__ == '__main__': main(*sys.argv[1:8])

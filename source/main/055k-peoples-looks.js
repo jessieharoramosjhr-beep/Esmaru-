@@ -79,7 +79,13 @@ const LOOKS1125 = {
   const undertone = u => (stir(u + ':u1') - stir(u + ':u2')) * 1.15;
   const seen16 = new WeakSet(); /* people looked at since this world was loaded */
   /* the named islanders keep the skin, hair and eyes their file gives them */
-  function castLook(e, d) { try { const id = d.castId || e.v.castId112, s = e.v.native63 && id && CAST_SPEC112[id]; return s && s.dna && s.dna.skinRGB && !d.cann ? s.dna : null; } catch (_) { return null; } }
+  /* The ship's company with a model of their own (055zzz7b, 26 Dec 2026) keep the colours that were painted on it. Their people's table dealt each of them a new skin, hair and eyes, so the figure that stands for them
+     far off (past 10 m on a phone) was somebody else, and changed colour as they came near. skin: measured on the painted face (tools/people/cast/<name>.py), between brow and cheek; hair, eyes and build as in cast.json */
+  const CREW = { 'crew.fray-tomas': [.747, .531, .429], 'crew.battista': [.62, .425, .302], 'crew.ines': [.653, .441, .324], 'crew.arkaitz': [.7, .498, .396], 'crew.samuel': [.673, .504, .388], 'crew.diego': [.653, .424, .32] }, crewLook = {};
+  function ofCrew(id, d) { const s = CAST_SPEC112[id]; if (!s || !s.dna || d.cann) return null; const C = crewLook[id] || (crewLook[id] = Object.assign({}, s.dna, { skinRGB: CREW[id] }));
+    if (d.look1125 && d.look1125 !== 'cast') for (const k in C) if (typeof C[k] === 'number' && k !== 'fat' && k !== 'fit' && typeof d[k] === 'number') d[k] = C[k]; else if (k === 'hair') d.hair = Object.assign({}, d.hair, C.hair);   /* a saved world where the table had already moved their face and build: back, or the bones do not fit the model */
+    return C; }
+  function castLook(e, d) { try { const id = d.castId || e.v.castId112; if (CREW[id]) return ofCrew(id, d); const s = e.v.native63 && id && CAST_SPEC112[id]; return s && s.dna && s.dna.skinRGB && !d.cann ? s.dna : null; } catch (_) { return null; } }
   function keep(d, C) {
     seen16.add(d); const same = Array.isArray(d.skinRGB) && d.skinRGB.every((v, i) => Math.abs(v - C.skinRGB[i]) < .004); d.look1125 = 'cast'; if (same) return false;
     d.skinRGB = C.skinRGB.slice(); d.skin = ramp(d.skinRGB); if (C.hair && C.hair.col != null) d.hair = Object.assign({}, d.hair || {}, { col: C.hair.col }); if (C.eye != null) { d.eye = C.eye; d.eye2 = -1; } if (C.freckles != null) d.freckles = C.freckles;

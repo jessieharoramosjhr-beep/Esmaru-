@@ -16,7 +16,10 @@
    ===================================================================================================================== */
 const PEOPLE16 = (() => {
   const LS = LEADSKIN16, api = { on: true, err: null, draws: 0, far: 0, last: null, sets: new Map() }, root = 'characters/people/';
-  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen', 'aulinai', 'aulinai-before', 'gil']); api.own = OWN;
+  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen', 'aulinai', 'aulinai-before', 'gil', 'fray-tomas', 'battista', 'ines', 'arkaitz', 'samuel', 'diego']); api.own = OWN;
+  /* Drawn as broad as they are made. The world draws everybody 7 % narrower (006, `_hsc`, since v25), and whoever was made before 26 Dec 2026 was judged with that. These six were sculpted at their true width, like Mateo
+     (055zzz7l does the same for him): four of them have long or thin faces, and 7 % less turns those into caricatures. It holds for the old figure far off too, so nobody changes width at the distance where the models change */
+  const BROAD = new Set(['fray-tomas', 'battista', 'ines', 'arkaitz', 'samuel', 'diego']); api.broad = BROAD;
   /* Whoever wears a dress sewn for them (tools/people/dress.py), not one cut at run time by GARB16. Aulinai (Jessie, 25 Dec 2026: "Have her wear the Same outfit as [Lisuna] but in Different
      color", "make sure the colors still make sense, and she has slight variations, and tears that lisuna doesn't have"): Lisuna's own dress carried to her body, over the other shoulder; soot-dark
      hide, sun-bleached palm, ochre pattern, a sea shell; torn, and nobody left to mend it. The brown Aulinai of the flashbacks has it whole. Missing file: GARB16 dresses her as before */
@@ -44,7 +47,7 @@ const PEOPLE16 = (() => {
       const V = gl.ARRAY_BUFFER, E = gl.ELEMENT_ARRAY_BUFFER, ask = async u => { const r = await fetch(root + u); if (!r.ok) throw Error(u + ' ' + r.status); return r; };
       const J = await ask(name + '.json').then(r => r.json()), v = J.pics ? '?v=' + J.pics : '';   /* pics: the pictures' own mark, so a changed picture is fetched again (sw.js keeps pictures by address) */
       const sewn = SEWN[name] && ask(SEWN[name] + '.json').then(r => r.json()).then(async q => { const [b, im] = await Promise.all([ask(SEWN[name] + '.bin').then(r => r.arrayBuffer()), image(SEWN[name] + '.jpg?v=' + q.pic)]); return { q, b, im }; }).catch(x => { api.err = String(x && x.message || x); return null; });
-      const [bin, D, ...ims] = await Promise.all([ask(name + '.bin').then(r => r.arrayBuffer()), sewn, ...['skin', 'bend', 'body'].map(k => image(name + '-' + k + '.jpg' + v))]);
+      const [bin, D, ...ims] = await Promise.all([ask(name + '.bin').then(r => r.arrayBuffer()), sewn, ...['skin', 'bend', 'body'].map((k, i) => image(name + '-' + k + (J.sharp && i < 2 && !low() ? '-2k' : '') + '.jpg' + v))]);   /* sharp: the face twice as fine where there is room for it (Mateo has the same); a phone keeps 1024 */
       if (D) { const n = D.q.points * 32, vb = buffer(V, new Uint8Array(D.b, 0, n)), ib = buffer(E, new Uint8Array(D.b, n)); e.gpu.push(vb, ib); await frame(); e.dress = { vb, ib, near: D.q.near, far: D.q.far, rough: D.q.rough, tex: texture(D.im, low()) }; e.tex[3] = e.dress.tex; await frame(); }
       const put = (t, n) => { const b = buffer(t, new Uint8Array(bin, J.blocks[n][0], J.blocks[n][1])); e.gpu.push(b); return b; };
       e.J = J; e.vb = put(V, 'skin'); await frame(); e.ib = put(E, 'skinI'); e.fb = put(E, 'farI'); await frame();
@@ -139,6 +142,13 @@ const PEOPLE16 = (() => {
     const O = rig97Origins(m.D).map(o => o.slice()); for (let i = 0; i < 26; i++) { const q = e.J.origins[i]; if (i === 19 || i === 21) for (let k = i === 19 ? 26 : 41, n = k + 15; k < n; k++) if (O[k]) for (let c = 0; c < 3; c++) O[k][c] += q[c] - O[i][c]; O[i] = q.slice(); }
     const h = HANDSKIN.fit({ D: m.D, O, sex: H.sex, sk: H.sk, wr: H.wr, ring: H.ring }); if (h) { h.lead = true; e.hands = h; } return e.hands;
   }
+  let broad = false; const pose0 = poseBones;
+  poseBones = function (b) {   /* b: where they stand, turned and scaled. Sideways and front to back as much as upward again */
+    if (broad) { const w = Math.hypot(b[0], b[1], b[2]), k = Math.hypot(b[4], b[5], b[6]) / w; if (k > 1.01 && k < 1.2) { b[0] *= k; b[1] *= k; b[2] *= k; b[8] *= k; b[9] *= k; b[10] *= k; } }
+    return pose0.apply(this, arguments);
+  };
+  HH.on('drawHumanMesh:before', function (dn) { broad = !!dn && BROAD.has(PEOPLEHAIR16.fileOf(dn)); }, { id: 'drawHumanMesh@people16broad', owner: 'claudeB', order: 900003 });
+  HH.on('drawHumanMesh:after', function () { broad = false; }, { id: 'drawHumanMesh@people16broadafter', owner: 'claudeB', order: 900004 });
   const read = (hp, k) => hp.u[k] ? Number(gl.getUniform(hp.p, hp.u[k])) || 0 : 0; let tick = 0;
   HH.on('drawHumanMesh:after', function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
     const e = mine; mine = null; if (!e || !dn) return; L = L || {};

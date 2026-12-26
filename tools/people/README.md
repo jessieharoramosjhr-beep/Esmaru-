@@ -29,6 +29,7 @@ Change the hair and `pack.py` has to run again (the hair's shade is stored with 
 | --- | --- |
 | `cast/<name>.py` | **one file for each person**, with Jessie's words for them at the top: `FACE` (shape), `SKIN` and `marks` (tone, sun, age, freckles, brows, stubble, scars), `LOOK` (eyes, lashes), `HAIR` (a style from `tools/hair/styles`, the hairline, the colours) |
 | `faces.py` | shapes the head: a mix of the base's grown heads and their own features |
+| `lids.py` | shut eyes stay shut: lifts the closed upper lid over an eyeball rounder or a slit longer than the base's. `person.py` calls it for everyone it makes; `python tools/people/lids.py work/<slug>.npz` says how much of the eye still shows at each part of a blink (mm2). Asha, made before it, still shows 30 mm2 of white in a full blink |
 | `skin.py` | paints the head: the painters for lines, spots, stubble and scars |
 | `mateo_body.py` | Mateo's own body: the shared one set on his bones, then the muscles and bones of `cast/mateo.py` `shape()`, his neck run into the new jaw, and the open sky each point sees worked out anew (`light`) because the face under it changed |
 | `sculpt.py` | the last hand on a finished head: `bones()` (cheekbone, hollow, jaw edge, chin, brow bone: where it runs, how much in mm, how wide), `lips()` (where they meet, to .1 mm), `lids()` (the opening of the eye from two drawn lines), `under_eyes()`, `blink()`, `ease()` |
@@ -41,7 +42,14 @@ Change the hair and `pack.py` has to run again (the hair's shade is stored with 
 Switches in `LOOK` and `SKIN` that only some have, so nobody else changes: `LOOK['sharp']` also writes the head's two pictures at 2048
 (`<slug>-skin-2k.jpg`, `-bend-2k.jpg`; phones keep 1024) and shades the eyeballs in smaller steps; `LOOK['lash']` = length of the upper lashes, of the
 lower ones, width, as shares of Lisuna's (a man's are shorter: long ones read as makeup); `SKIN['brow']['tail']` = how much thinner and lower the outer end
-of the brow is; `stubble(zone=, shade=)` takes a beard zone and a shade of one's own.
+of the brow is; `stubble(zone=, shade=)` takes a beard zone and a shade of one's own; `SKIN['even']` (0 to 1) = how much calmer the skin of neck, chest and arms is
+than everyone's, its shine above all (on deep brown skin every patch of it showed as scales). `HAIR['gown']` (metres) lets long hair hang on the person's own body and that
+much sewn cloth, not on the thick clothes of the game's old body: for whoever has a set of `tools/wear`. Once
+their day clothes are cut (`game/characters/wear/<slug>-day`) that cloth itself is measured instead, point by point (`groom.worn_off`), and the number is only for before. Cut the clothes again,
+and `hair` and `pack` have to run again.
+
+Made for everyone since 26 Dec 2026: `person.throat()` keeps the edge where head meets body still when the face moves (the jaw pulled it 7 mm off the body and a broken line opened across the
+throat in speech), and `pack.mouth_dark()` lets hardly any light in past the lips (the tongue was a flat pink wall). Whoever was made before needs `person.py` and `pack.py` again to have them.
 
 **Order matters:** `body.py` matches the neck to the head's `skin.png` on disk. Run `skin.py` first and wait for it, or the body is matched to the last face
 and a torn line shows round the throat.
@@ -53,7 +61,8 @@ them itself (`hairs_of_beard`); everybody else with a beard on the skin still ha
 made and judged with it, so for them it stays until each is looked at again.
 
 To put someone in the game: their file in `cast/` with a hairstyle from the set, then their slug in `OWN`
-of `055zzz6zb-people-hair.js` and `055zzz7b-people.js` (and in `CAST` there if they are in Lisuna's first days).
+of `055zzz6zb-people-hair.js` and `055zzz7b-people.js` (and in `CAST` there if they are in Lisuna's first days). `HANG` in 055zzz7b: whose arms hang from the shoulders of the body they have now, the
+room measured on their own skin when the model loads; everyone else's still stand off from the thick clothes of the old one.
 
 Looks follow, in this order: what Jessie says, their pictures (`docs/concepts`), `game/story/cast.json`, the briefs. Ages and
 clothes are never changed here.

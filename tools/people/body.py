@@ -11,6 +11,18 @@ g3 = lambda P, c, r: np.exp(-(((P - np.array(c)) / np.array(r)) ** 2).sum(1))
 G = np.array([-1., 1., -1.])
 
 
+def slivers(C, m, P0, T, UV, P, col, n=60):
+    """a few triangles of the shared body are narrower in the picture than one of its elements, so nothing was painted under them and they took the colour of whatever lies next to them there: two dark splinters
+    on the front of the neck of everyone with a bare throat. They get the colour of the skin nearest to them on the body. C: the picture, filled out past its edges; m: what was painted; P, col: the painted points"""
+    W = len(m); r = np.random.default_rng(3); u = r.random((n, 2)); u = np.where(u.sum(1, keepdims=True) > 1, 1 - u, u); w = np.c_[1 - u.sum(1), u]; uv = (UV[T][:, None] * w[None, :, :, None]).sum(2) * W
+    px, py = np.clip(uv[..., 0].astype(int), 0, W - 1), np.clip((W - uv[..., 1]).astype(int), 0, W - 1); bad = m[py, px].mean(1) < .5
+    if not bad.any(): return C
+    at = (P0[T[bad]][:, None] * w[None, :, :, None]).sum(2).reshape(-1, 3); c = col[cKDTree(P).query(at, k=4)[1]].mean(1); x, y = px[bad].ravel(), py[bad].ravel(); C = C.copy(); done = np.zeros_like(m)
+    for dy, dx in [(0, 0)] + [(j, i) for j in (-1, 0, 1) for i in (-1, 0, 1) if i or j]:
+        yy, xx = np.clip(y + dy, 0, W - 1), np.clip(x + dx, 0, W - 1); k = ~m[yy, xx] & ~done[yy, xx]; C[yy[k], xx[k]] = np.exp(c[k]); done[yy[k], xx[k]] = True
+    print('triangles narrower than the picture can hold', int(bad.sum()), 'elements painted under them', int(done.sum())); return C
+
+
 def main(me, slug, out, W=2048):
     z = np.load(me, allow_pickle=True); P0, I, UV, N0, ao0, O, nh, seam, wt = z['P'], z['I'], z['UV'], z['N'], z['ao'], z['O'] * G, int(z['nh']), z['seam'], z['W']; L = skin.person(slug); w = skin.WHO[slug]; age, sun = w.get('age', .3), w.get('sun', .7); T = I[(I >= nh).all(1)]; r = np.random.default_rng(L.seed + 5); armw = wt[:, [3, 4, 5, 6, 18, 19, 20, 21]].sum(1)
     im, m = raster(UV, T, W, W, np.concatenate([P0, N0, ao0[:, None], armw[:, None]], 1)); Q = im[m].astype(float); P, N, ao, arm = Q[:, :3], Q[:, 3:6], Q[:, 6], Q[:, 7]; N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-9; x, y, zz = P.T; ax = np.abs(x); Pn = P + L.spread
@@ -40,7 +52,7 @@ def main(me, slug, out, W=2048):
     if FACES[slug]['sex'] < .5: lo, hi = sh[1] - .212 + edge, sh[1] - .064 + .012 * S(.05, .13, ax) + edge; band = S(-.0006, .0006, y - lo) * S(-.0006, .0006, hi - y) * (arm < .62); hem = np.where(band > on, np.minimum(np.abs(y - lo), np.abs(hi - y)), hem); on = np.maximum(on, band)
     hide = np.log(lin(np.array(w.get('wrap', (206, 190, 164))) / 255.)) + (noise3(P, .022, 73) * .10 + noise3(P, .0035, 74) * .07 + noise3(P * [1, .5, 1], .0010, 75) * .10 - .35 * np.exp(-((hem - .004) / .0007) ** 2) * (np.sin((ax + y * .3) * 900) > 0) - .30 * np.exp(-hem / .0012))[:, None]
     col = col * (1 - on[:, None]) + hide * on[:, None]
-    C = np.zeros((W, W, 3)); C[m] = np.exp(col); Image.fromarray((np.clip(srgb(grow(C, m)), 0, 1) * 255 + .5).astype('u1')).resize((1024, 1024), Image.BOX).save(out + '/body.png'); print('body picture', m.mean().round(2), 'of the square used, mean skin', (srgb(np.exp(col).mean(0)) * 255).round())
+    C = np.zeros((W, W, 3)); C[m] = np.exp(col); Image.fromarray((np.clip(srgb(slivers(grow(C, m), m, P0, T, UV, P, col)), 0, 1) * 255 + .5).astype('u1')).resize((1024, 1024), Image.BOX).save(out + '/body.png'); print('body picture', m.mean().round(2), 'of the square used, mean skin', (srgb(np.exp(col).mean(0)) * 255).round())
 
 
 if __name__ == '__main__': main(*sys.argv[1:4])
