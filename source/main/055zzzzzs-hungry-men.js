@@ -2,6 +2,9 @@
    055zzzzzs HUNGRY16 (HH.hungryMen16): "The Hungry Men", Lisuna's optional mission. The script Jessie approved on
    24 December 2026: docs/scripts/lisuna/open/the-hungry-men/ (cues H01-H11), the design in docs/plans/LISUNA-POISON.md.
 
+   UNFINISHED, 26 Dec 2026. H01-H04 pass a stubbed test and have never been played. H05-H07 (the caves) have never been
+   run and have known faults, one of which infects the wrong person. Read docs/HUNGRY-MEN-HANDOFF.md before shipping it.
+
    What (this file, so far): the first half of the mission, the part that happens in daylight among her own people.
      H01  Shadowing the water party, she stays low behind the man with the jug one beat longer than the water needs and
           hears what the two of them are really talking about: eight days of biscuit, and what a man would eat.
@@ -13,8 +16,15 @@
      H04  The poison: cardon latex, never named ("the goats don't eat that" is both the poison and how a herder knows
           it). The favour is small on purpose: his goats and his water, or simply saying nothing. She can ask how he
           knows, and get four seconds of nothing and "I'm not going to tell you".
-   The caves (H05-H07), the three doors (H08) and what the camp does about its dead man (H09-H11) come next; the record
-   this file keeps is already the one they read.
+     H05  The cave mouth. He gives her the last free exit there - nobody is marked yet - and then goes in first. Her own
+          teachers are in her head on the way down: Ivo on the pole, Nessa on the knife.
+     H06  A chamber with three ways out and three of them in it. The introduction to real Pale combat, fought beside a
+          man who has done it before: the same walking and the same blows as the whistle fight (POLE16, 055zzzw), and
+          he calls what he sees - watch its eyes, don't fight alone, cut the bone.
+     H07  The body. One cut is all she needs; a second one he will not forget. Over it she can ask how he knows what
+          the flesh does, and get four or five seconds of nothing.
+   The three doors (H08) and what the camp does about its dead man (H09-H11) come next; the record this file keeps is
+   already the one they read.
 
    Why: Jessie, 24 Dec 2026: "an optional mission where lisuna can poison the crew"; "in the days where she's stalking
    them she over hears how hungry they are and takes advantage"; "I want this to [be] a choice tho, he also has poison, so
@@ -125,6 +135,8 @@ HH.hungryMen16 = (() => {
           leg.hint = 'Y / E · Eat with Mother';
           if (use) return 'hungry:breakfast';
         }
+        /* H05-H07: once she has gone with him, the cave is the day. */
+        if (H.phase) { const r = caveTick(dt, leg, b, held, use); if (r) return r; if (H.phase) return ''; }
         /* H03: he is on the path, and he speaks first. */
         if (orenDay()) {
           const q = place();
@@ -149,6 +161,10 @@ HH.hungryMen16 = (() => {
         if (what === 'heard') return heard(stage, view, scene, back);
         if (what === 'oren') return oren(stage, view, scene, back);
         if (what === 'breakfast') return breakfast(stage, view, scene, back);
+        if (what === 'mouth') return atMouth(stage, view, scene, back);
+        if (what === 'afterFight') return afterFight(stage, view, scene, back);
+        if (what === 'cut') return cutIt(stage, view, scene, back);
+        if (what === 'down') return downed(stage, view, scene, back);
       } catch (x) { fail(x, 'play:' + what); back(); return; }
       back();
     }
@@ -225,14 +241,267 @@ HH.hungryMen16 = (() => {
         ['Say nothing and take it.', () => { done(back); }]
       ]);
     }
+    /* ---------- H05-H07: down with him ---------- */
+    /* Where the island put its caves (055zzr): the mouth nearest the village, the tube behind it, and the first
+       chamber. No cave is dug for this mission; if this island has none, he says so and the door closes. */
+    function mouth() {
+      try {
+        const C = typeof CAVES16 !== 'undefined' && CAVES16.on ? CAVES16 : null; if (!C || !C.mouths.length) return null;
+        let best = null, bd = 1e9;
+        for (const m of C.mouths) { const d = hypot(m.x - L.start.x, m.z - L.start.z); if (d < bd) { bd = d; best = m; } }
+        return best;
+      } catch (x) { fail(x, 'mouth'); return null; }
+    }
+    function chamberOf(m) { try { return CAVES16.chambers[m.chamber] || null; } catch (_) { return null; } }
+    /* The way in: the entrance tube's own points, walked backwards from the chamber to the mouth. */
+    function route(m) {
+      try {
+        const C = CAVES16, t = C.tubes.find(t2 => t2.tag === 'entrance' && t2.b === m.chamber) ||
+          C.tubes.find(t2 => t2.tag === 'entrance' && t2.a === m.chamber);
+        if (!t) return [];
+        const pts = t.b === m.chamber ? t.pts : t.pts.slice().reverse();
+        return pts.map(q => ({ x: q[0] + .5, y: q[2] + 1.02, z: q[1] + .5 }));
+      } catch (x) { fail(x, 'route'); return []; }
+    }
+
+    const PALE_POSE = ['gnaw16', 'tied16', 'hear16'];
+    function wake(ch, n) {
+      const out = [];
+      for (let i = 0; i < n; i++) {
+        const a = i / n * 6.2832 + .4, r = 3.4 + i * .9;
+        const x = ch.x + sin(a) * r, z = ch.z + cos(a) * r;
+        out.push({ name: 'Pale' + (i + 1), x, y: ch.f + 1.02, z, yaw: a + Math.PI, v: 0, anim: 0, path: null, pi: 0, plan: 0,
+          tx: 0, tz: 0, still: 0, hp: 7 + i, stun: 0, wind: 0, cool: 1.4 + i * .8, down: 0, rush: 0, woke: 0, pose: PALE_POSE[i % 3] });
+      }
+      return out;
+    }
+
+    /* One fight, three of them, and a man beside her who has done it before. The walking is the whistle fight's
+       (HH.whistleMove16) and the blows are POLE16's, so there is one model for both, not two. */
+    const F = { on: false, t: 0, hp: 4, max: 4, stam: 100, top: 100, rate: 1, guard: false, prev: [], pale: [], oren: null,
+      note: '', noteT: 0, said: 0, down: 0, killed: 0, bitten: 0, ch: null };
+    function fightStart(ch) {
+      const wind = HH.openBody16 && HH.openBody16.fight ? HH.openBody16.fight(p) : { top: 100, rate: 1 };
+      F.on = true; F.t = 0; F.hp = 4; F.max = 4; F.stam = wind.top; F.top = wind.top; F.rate = wind.rate;
+      F.guard = false; F.pale = wake(ch, 3); F.killed = 0; F.bitten = 0; F.said = 0; F.note = ''; F.noteT = 0; F.ch = ch;
+      F.oren = { name: 'Oren Clay', x: P.x - sin(P.yaw) * 1.4, y: P.y, z: P.z - cos(P.yaw) * 1.4, yaw: P.yaw, v: 0, anim: 0,
+        path: null, pi: 0, plan: 0, tx: 0, tz: 0, still: 0, hp: 14, stun: 0, wind: 0, cool: 1.1, down: 0, target: null };
+    }
+    const alive = () => F.pale.filter(m => m.down <= 0);
+    function struck16(B) { try { HH.pole16.act.find(B, alive(), hurt); } catch (x) { fail(x, 'struck'); } }
+    function hurt(m, d) {
+      m.hp -= 2.2; m.stun = .45;
+      try { CBS.blunt(); } catch (_) {}
+      if (m.hp <= 0) { m.down = 1e9; F.killed++; note(F.killed === 1 ? 'It goes down and does not get up. It had a face.' : ''); }
+    }
+    const note = (t, secs) => { if (t) { F.note = t; F.noteT = secs || 4; } };
+    function say16(leg, text, secs) { say(leg, 'Oren', text, secs); }
+
+    function fightTick(dt, leg, b, held) {
+      const W = HH.pole16 && HH.pole16.act, pole = !!(W && W.ready), pr = F.prev, M = HH.whistleMove16;
+      const press = (i, k) => (!!b[i] || held.has(k)) && !pr[i];
+      const strike = press(7, 'KeyF'), sweep = press(2, 'KeyX');
+      F.guard = !!b[6] || held.has('ShiftLeft');
+      for (let i = 0; i < 16; i++) pr[i] = !!b[i] || (i === 7 && held.has('KeyF')) || (i === 2 && held.has('KeyX'));
+      F.t += dt; leg.noPin = true; leg.target = null;
+      F.stam = min(F.top, F.stam + dt * (F.guard ? 2 : 12) * F.rate);
+      if (W) W.guard(true, F.guard);
+      if ((strike || sweep) && W && !W.busy) {
+        const kind = pole ? (sweep ? 'sweep' : 'jab') : (sweep ? 'kick' : 'strike'), B = W.BLOWS[kind];
+        if (F.stam >= B.stam && W.swing(kind, struck16)) F.stam -= B.stam;
+      }
+      /* What he calls out, in the order the script has it. */
+      if (!F.said && F.t > .4) { F.said = 1; say16(leg, '“Pale ones. Fight!”', 3); }
+      else if (F.said === 1 && F.t > 4) { F.said = 2; say16(leg, '“Watch its eyes. It’s coming.”', 3.4); }
+      else if (F.said === 2 && F.t > 10 && alive().length > 1) { F.said = 3; say16(leg, '“Don’t fight alone! Fight as two!”', 3.4); }
+      else if (F.said === 3 && F.t > 17) { F.said = 4; say16(leg, '“Cut the bone. Don’t cut the mouth.”', 3.6); }
+      for (const m of F.pale) {
+        if (m.down > 0) { m.v = 0; continue; }
+        if (m.stun > 0) { m.stun -= dt; m.v = 0; continue; }
+        const d = hypot(m.x - P.x, m.z - P.z), dO = F.oren ? hypot(m.x - F.oren.x, m.z - F.oren.z) : 99;
+        const onHer = d <= dO + .6;
+        const t = onHer ? P : F.oren;
+        m.yaw = c117Yaw(t.x - m.x, t.z - m.z);
+        const dt2 = onHer ? d : dO;
+        if (dt2 > 1.35 && !m.wind) { if (M) M.go(m, t.x, t.y, t.z, 2.9, dt); }
+        else m.v = 0;
+        if (m.wind > 0) { m.wind -= dt; if (m.wind <= 0) bite(m, dt2, onHer); }
+        else if ((m.cool -= dt) <= 0 && dt2 < 1.7) { m.wind = .42; m.cool = 1.9 + Math.random(); }
+      }
+      /* He is not a bodyguard and he is not a spectator: he takes the nearest one off her when he can. */
+      const O = F.oren;
+      if (O) {
+        if (O.stun > 0) O.stun -= dt;
+        else {
+          let best = null, bd = 1e9;
+          for (const m of alive()) { const d = hypot(m.x - O.x, m.z - O.z); if (d < bd) { bd = d; best = m; } }
+          O.target = best;
+          if (best) {
+            O.yaw = c117Yaw(best.x - O.x, best.z - O.z);
+            if (bd > 1.6) { if (M) M.go(O, best.x, best.y, best.z, 2.5, dt); }
+            else { O.v = 0; if ((O.cool -= dt) <= 0) { O.cool = 1.5 + Math.random() * .6; best.hp -= 2; best.stun = .5; if (best.hp <= 0) { best.down = 1e9; F.killed++; } } }
+          }
+        }
+      }
+      if (F.noteT > 0) F.noteT -= dt;
+      leg.goal = 'Lisuna  ' + max(0, F.hp) + '/' + F.max + '   ·   Stamina ' + Math.floor(F.stam) + '   ·   ' + alive().length + ' of them';
+      if (lineT <= 0) leg.hint = F.noteT > 0 ? F.note : pole ? 'LT · Guard    RT · Stab    X · Sweep the pole' : 'LT · Guard    RT · Strike    X · Kick';
+      if (F.hp <= 0) { F.on = false; return 'hungry:down'; }
+      if (!alive().length) { F.on = false; H.killed = (H.killed | 0) + F.killed; return 'hungry:afterFight'; }
+    }
+    /* A bite is not a scratch: it is her own course, and nobody in the village will know for a day. */
+    function bite(m, d, onHer) {
+      if (!onHer) { if (F.oren && Math.random() < .5) F.oren.stun = .5; return; }
+      if (d > 1.9) return;
+      const W = HH.pole16 && HH.pole16.act;
+      if (F.guard && F.stam >= 20) { F.stam -= 20; m.stun = .6; if (W) W.parry(); try { CBS.blunt(); } catch (_) {} if (HH.closeCombat) HH.closeCombat.pulse(.35, .4, 90); return; }
+      F.hp -= 1; try { CBS.slash(); } catch (_) {}
+      if (HH.closeCombat) HH.closeCombat.pulse(.8, .9, 160);
+      if (!F.bitten && Math.random() < .45) {
+        F.bitten = 1; H.bitten = dayCount; p.flags.bitten16 = 1;
+        note('Its teeth went through the cloth. I can feel where.', 6);
+        try { if (typeof PALEBITE16 !== 'undefined') PALEBITE16.bite(P, 'a Pale one in the Keeping', 'the caves'); } catch (_) {}
+      }
+    }
+
+    /* The cave legs, run from the open day's own walk: to the mouth, down the tube, the fight, and out. */
+    function caveTick(dt, leg, b, held, use) {
+      const m = mouth(); if (!m) return;
+      const ph = H.phase || '';
+      if (ph === 'tomouth') {
+        leg.noPin = false; leg.target = { x: m.x + .5, y: m.f, z: m.z + .5 };
+        leg.goal = 'Go down to the caves with Oren';
+        if (lineT <= 0) leg.hint = 'The mouth is above the old terraces     ↓ / P · Plans';
+        if (hypot(P.x - m.x - .5, P.z - m.z - .5) < 4.5) { H.phase = 'mouth'; return 'hungry:mouth'; }
+        return;
+      }
+      if (ph === 'down') {
+        const path = route(m), end = path.length ? path[path.length - 1] : null;
+        leg.noPin = false; leg.target = end || { x: m.x + .5, y: m.f, z: m.z + .5 };
+        leg.goal = 'Stay at his back';
+        if (lineT <= 0) leg.hint = 'Follow Oren down     The pole takes the drops';
+        /* Her teachers, where the ground first goes away under her. */
+        if (!H.taught16 && end && hypot(P.x - end.x, P.z - end.z) < 26) { H.taught16 = 1; say(leg, 'Ivo', '“Hold it with both hands.”', 4); }
+        else if (H.taught16 === 1 && end && hypot(P.x - end.x, P.z - end.z) < 16) { H.taught16 = 2; say(leg, 'Nessa', '“Hold it quietly. Close your hand.”', 4); }
+        const ch = chamberOf(m);
+        if (ch && hypot(P.x - ch.x, P.z - ch.z) < max(ch.rx, ch.rz)) { H.phase = 'pack'; fightStart(ch); say(leg, 'Oren', '“Wait.”', 1.6); }
+        return;
+      }
+      if (ph === 'pack' && F.on) return fightTick(dt, leg, b, held);
+      if (ph === 'cut') {
+        const q = H.body16;
+        leg.noPin = false; leg.target = q;
+        if (q && hypot(P.x - q.x, P.z - q.z) < 2.2) {
+          leg.hint = H.cut ? 'Y / E · Cut again' : 'Y / E · Cut what you came for';
+          if (use) return 'hungry:cut';
+        } else leg.goal = 'The one that went down first';
+        return;
+      }
+    }
+
     function caves(stage, view, scene, back, two) {
-      /* H05-H07 are not built yet: the mouth, the descent, the pack and the cut. Until they are, the door is open and
-         the record says so, and he says the one thing that is true either way. */
+      const m = mouth();
+      if (!m) {   /* no cave on this island: he will not pretend there is one */
+        two('hungry-nocave', 2.4);
+        return scene('Not from here', 'Oren', 'He looks north, at the rock above the terraces, and shakes his head once. Whatever he knows the way to is not on this side of the island.', 'guard', [
+          ['Ask for the poison instead.', () => poison(stage, view, scene, back, two)],
+          ['Leave it.', () => { H.door = ''; H.met = 0; back(); }]
+        ]);
+      }
+      H.phase = 'tomouth'; p.route = 'caves16';
       two('hungry-caves', 2.6);
-      return scene('Not yet', 'Oren', 'Stay at my back. Watch the ground. Don’t talk.\n\n(The way down is not built yet. He waits for you at the mouth.)', 'guard', [
-        ['Wait for another day.', () => { back(); }]
+      return scene('They hide in the dark', 'Oren', 'He takes the load off and leaves it against the wall, which is how I know he means today.\n\nStay at my back. Watch the ground. Don’t talk.', 'guard', [
+        ['Go with him.', () => { back(); }]
       ]);
     }
+    /* H05 at the mouth: the last way out that costs her nothing. */
+    function atMouth(stage, view, scene, back) {
+      const m = mouth(), q = { x: m.x + .5, y: m.f, z: m.z + .5 };
+      stage(h => {
+        c117Cast('Oren Clay', q.x, c117Gy(q.x, q.z), q.z, c117Yaw(P.x - q.x, P.z - q.z), 'watch', { ...h.says('Oren') });
+        c117Cast('Lisuna', P.x, P.y, P.z, c117Yaw(q.x - P.x, q.z - P.z), 'watch', { ...h.says('Lisuna') });
+        view(h, 'hungry-mouth', { x: (P.x + q.x) / 2, y: (P.y + q.y) / 2 + 1.3, z: (P.z + q.z) / 2 }, 3.4, .22, c117Yaw(q.x - P.x, q.z - P.z) + 1.4, .3, 2);
+      }, p.tod);
+      return scene('The Keeping', 'Oren', 'They’re ancestors. They aren’t Pale ones.\n\nHe says it standing in the cold air coming out of the hole, with his hand flat on the rock beside it, the way you touch a door in someone else’s house.\n\nThis is the Keeping. Nobody comes down here.\n\nWait. That’s a broken Keeping. Do you know that?', 'fear', [
+        ['“I know.”', () => { H.phase = 'down'; H.caves = 2; back(); }],
+        ['Turn back. Nothing has been broken yet.', () => { H.phase = ''; H.door = ''; p.route = ''; back(); }]
+      ]);
+    }
+    /* H06's end and H07: the body, the cut, and the question she can ask over it. */
+    function afterFight(stage, view, scene, back) {
+      const ch = F.ch || chamberOf(mouth()) || { x: P.x, z: P.z, f: P.y };
+      const dead = F.pale.find(m2 => m2.down > 0) || { x: ch.x + 1.4, y: ch.f + 1.02, z: ch.z + 1.4, yaw: 0 };
+      H.body16 = { x: dead.x, y: dead.y, z: dead.z };
+      H.phase = 'cut';
+      stage(h => {
+        c117Cast('Pale1', dead.x, dead.y, dead.z, dead.yaw, 'lie', { pale: { uid: 901, k: ['tilt'] }, age: 34 });
+        c117Cast('Oren Clay', dead.x + 1.1, c117Gy(dead.x + 1.1, dead.z - .6), dead.z - .6, c117Yaw(dead.x - 1.1 - dead.x, 0) || 0, 'watch', { ...h.says('Oren') });
+        c117Cast('Lisuna', P.x, P.y, P.z, c117Yaw(dead.x - P.x, dead.z - P.z), 'watch', { ...h.says('Lisuna'), look: -.2 });
+        view(h, 'hungry-after', { x: dead.x, y: dead.y + 1.1, z: dead.z }, 3.2, .3, P.yaw + 1.2, .35, 2);
+      }, p.tod);
+      const t = F.bitten ? '\n\nMy sleeve is wet. I am not going to look at it while he is watching.' : '';
+      return scene('I killed an ancestor', 'Lisuna', 'It stops moving and the sound in the chamber goes out like a lamp.\n\nSomebody carried this one down here and said the words over it. Somebody waited for it to be called home.\n\nI killed an ancestor.' + t, 'grief', [
+        ['Go to the body.', () => { back(); }]
+      ]);
+    }
+    function cutIt(stage, view, scene, back) {
+      const q = H.body16 || { x: P.x, y: P.y, z: P.z };
+      const frame = (key, k) => stage(h => {
+        c117Cast('Pale1', q.x, q.y, q.z, 0, 'lie', { pale: { uid: 901, k: ['tilt'] }, age: 34 });
+        c117Cast('Lisuna', q.x - .7, c117Gy(q.x - .7, q.z), q.z, c117Yaw(q.x - (q.x - .7), 0) || 0, 'kneel', { ...h.says('Lisuna'), look: -.3 });
+        c117Cast('Oren Clay', q.x + 1.2, c117Gy(q.x + 1.2, q.z + .5), q.z + .5, c117Yaw(q.x - (q.x + 1.2), 0) || Math.PI, 'watch', { ...h.says('Oren') });
+        view(h, key, { x: q.x, y: q.y + .9, z: q.z }, k || 2.4, .22, 1.1, .3, 2);
+      }, p.tod);
+      const second = (H.cut | 0) >= 1;
+      frame(second ? 'hungry-cut2' : 'hungry-cut');
+      if (second) {
+        H.cut = 2; H.seconds = (H.seconds | 0) + 1;
+        try { giveItem('palemeat16', 1); } catch (_) {}
+        return scene('I said one', 'Oren', 'I said one.', 'fear', [
+          ['“I know.”', () => { out(stage, view, scene, back); }]
+        ]);
+      }
+      H.cut = 1;
+      try { giveItem('palemeat16', 1); } catch (_) {}
+      try { if (typeof HH.killMemory16 !== 'undefined' && HH.killMemory16.cut) HH.killMemory16.cut('pale'); } catch (_) {}
+      H.knife = 1;                                    /* and it stays on the blade until she washes it (H09, Nessa) */
+      return scene('The flesh is foul', 'Oren', 'The flesh is foul. A man ate it. He died.\n\nHe says it the way he said the thing about the goats, and then he stops, because he can hear it himself.\n\nThat was a person.', 'grief', [
+        ['“How do you know that?”', () => {
+          H.asked = 1; ST.asked++;
+          frame('hungry-cut-ask', 2);
+          scene('How do you know that?', 'Oren', 'Four seconds. Five. Water somewhere behind us, and the lamp, and nothing from him at all.\n\nI’m not going to tell you.\n\nHe has killed somebody. I know that much. I don’t know who.', 'grief', [
+            ['Take a second cut.', () => cutIt(stage, view, scene, back)],
+            ['Climb out.', () => out(stage, view, scene, back)]
+          ]);
+        }],
+        ['Take a second cut.', () => cutIt(stage, view, scene, back)],
+        ['Climb out.', () => out(stage, view, scene, back)]
+      ]);
+    }
+    function out(stage, view, scene, back) {
+      H.phase = ''; H.caves = 3; p.route = '';
+      stage(h => {
+        c117Cast('Lisuna', P.x, P.y, P.z, P.yaw, 'watch', { ...h.says('Lisuna'), look: .1 });
+        view(h, 'hungry-out', { x: P.x, y: P.y + 1.2, z: P.z }, 2.6, .3, P.yaw + 2.2, .2);
+      }, p.tod);
+      return scene('Don’t tell anyone', 'Oren', 'I carried it down. I didn’t look at it.\n\nAt the mouth he puts his hand flat on the rock again, on the way out this time.\n\nDon’t tell anyone. Don’t tell your mother.', 'guard', [
+        ['Say nothing.', () => { back(); }]
+      ]);
+    }
+    /* She went down and did not come up: the fight is lost, and she wakes at the mouth with the day gone. */
+    function downed(stage, view, scene, back) {
+      H.phase = ''; p.route = ''; F.on = false;
+      const again = () => { H.phase = 'down'; p.route = 'caves16'; back(); };
+      stage(h => {
+        c117Cast('Lisuna', P.x, P.y, P.z, P.yaw, 'kneel', { ...h.says('Lisuna') });
+        view(h, 'hungry-down', { x: P.x, y: P.y + .9, z: P.z }, 2.2, .35, P.yaw + 2.6, .2);
+      }, p.tod);
+      return scene('Mission failed · The Keeping', 'Lisuna', 'He got a hand under my arm and pulled, and the rest of it is the floor and the sound they make.\n\nHe carried me up. He did not say anything on the way.', 'grief', [
+        ['Go down again.', again],
+        ['Leave it for today.', () => { back(); }]
+      ]);
+    }
+
     function done(back) {
       try { if (H.favour === 'chores') p.flags.orenFavour16 = 1; } catch (_) {}
       back();
@@ -244,7 +513,26 @@ HH.hungryMen16 = (() => {
         if (orenDay() && greeted && H.spot) choices.push(['Go back to Oren on the goat path', () => { p.route = 'oren16'; back(); }]);
       } catch (x) { fail(x, 'menu'); }
     }
-    return { tick, play, menu, spot, state: () => ({ ...H, i01, greeted: !!greeted }) };
+    /* The people who are only in the cave: him, and whatever is still standing. Drawn from the day's own frame, within
+       sight only; the village never knows about them. */
+    function draw() {
+      try {
+        if (!H.phase) return;
+        if (H.phase === 'pack' && F.on) {
+          for (const m of F.pale) {
+            if (hypot(m.x - P.x, m.z - P.z) > 42) continue;
+            c117Cast(m.name, m.x, m.y, m.z, m.yaw, m.down > 0 ? 'lie' : m.wind > 0 ? 'bite16' : m.v > .1 ? 'walk' : m.pose,
+              { pale: { uid: 900 + F.pale.indexOf(m), k: ['tilt'] }, age: 30 + F.pale.indexOf(m) * 7, anim: m.anim, mvf: min(1, m.v / 3) });
+          }
+        }
+        const O = F.oren;
+        if (O && (H.phase === 'pack' || H.phase === 'cut') && hypot(O.x - P.x, O.z - P.z) < 42)
+          c117Cast('Oren Clay', O.x, O.y, O.z, O.yaw, O.v > .1 ? 'walk' : 'watch', { anim: O.anim, mvf: min(1, O.v / 3), talk: lineT > 0 && who === 'Oren' });
+        if (H.phase === 'cut' && H.body16 && hypot(H.body16.x - P.x, H.body16.z - P.z) < 42)
+          c117Cast('Pale1', H.body16.x, H.body16.y, H.body16.z, 0, 'lie', { pale: { uid: 901, k: ['tilt'] }, age: 34 });
+      } catch (x) { fail(x, 'draw'); }
+    }
+    return { tick, draw, play, menu, spot, mouth, fight: () => F, state: () => ({ ...H, i01, greeted: !!greeted, fight: F.on, pale: F.pale.length, killed: F.killed, hp: F.hp }) };
   }
 
   /* No save hook: the record lives on CAMP70, which the campaign already writes, the way CAMP70.twoSteps16 does.

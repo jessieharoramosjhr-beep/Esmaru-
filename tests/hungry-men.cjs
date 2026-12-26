@@ -1,6 +1,6 @@
 // Run from the repository root: node tests/hungry-men.cjs
 // The Hungry Men (HUNGRY16, 055zzzzzs), in a stubbed world, with no browser: the record, the overheard lines, the
-// breakfast, and Oren on the goat path with his two tools. The controller run is tests/lisuna-hungry.cjs.
+// breakfast, and Oren on the goat path with his two tools. There is no controller run yet: docs/HUNGRY-MEN-HANDOFF.md.
 //   H01 she has the words and stays low: five more lines, in order, only while she is crouched and close.
 //   H02 the morning after, at her mother's door: Y eats with her, and what she says there is remembered.
 //   H03 Oren waits on her own path up from the houses, speaks first, and offers one door, not a shop.

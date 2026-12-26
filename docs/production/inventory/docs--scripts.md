@@ -78,7 +78,7 @@
 | [docs/scripts/lisuna/later/two-steps-out/castilian-sounds.md](../../scripts/lisuna/later/two-steps-out/castilian-sounds.md) | 2859 |
 | [docs/scripts/lisuna/later/two-steps-out/dialogue.md](../../scripts/lisuna/later/two-steps-out/dialogue.md) | 5283 |
 | [docs/scripts/lisuna/open/the-hungry-men/Esmaru_The_Hungry_Men_ElevenLabs_for_iPhone.docx](../../scripts/lisuna/open/the-hungry-men/Esmaru_The_Hungry_Men_ElevenLabs_for_iPhone.docx) | 48058 |
-| [docs/scripts/lisuna/open/the-hungry-men/Esmaru_The_Hungry_Men_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/open/the-hungry-men/Esmaru_The_Hungry_Men_Playable_Scene_and_Voice_Lines.docx) | 63187 |
+| [docs/scripts/lisuna/open/the-hungry-men/Esmaru_The_Hungry_Men_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/open/the-hungry-men/Esmaru_The_Hungry_Men_Playable_Scene_and_Voice_Lines.docx) | 63265 |
 | [docs/scripts/lisuna/open/the-hungry-men/README.md](../../scripts/lisuna/open/the-hungry-men/README.md) | 2628 |
 | [docs/scripts/lisuna/open/the-hungry-men/dialogue.md](../../scripts/lisuna/open/the-hungry-men/dialogue.md) | 10137 |
 | [docs/scripts/lisuna/open/the-hungry-men/elevenlabs.md](../../scripts/lisuna/open/the-hungry-men/elevenlabs.md) | 33107 |

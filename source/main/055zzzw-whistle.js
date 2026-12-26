@@ -154,6 +154,9 @@ HH.whistle16=(()=>{
   }
   // The chase and the fight. Returns 'whistleFail' when she is grabbed or killed.
   function struck(B){const C=chase;if(!C)return;HH.pole16.act.find(B,C.men,landed)}
+  /* The same walking for anyone who comes at her on this island: the cave fight (055zzzzzs) uses it too, so there is one
+     model for how a body crosses broken ground, not two. */
+  HH.whistleMove16={ground,stride,go};
   function landed(m,d){
     const C=chase,B=C.blow;if(!B)return;
     m.hp-=B.dmg;m.stun=B.stun;m.wind=0;m.rush=0;m.cool=Math.max(m.cool,.8);C.landed++;

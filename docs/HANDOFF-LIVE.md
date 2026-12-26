@@ -185,7 +185,9 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 - Known: while she climbs in first person her hands are out of view (`qa/landing-ways/climb-1-hands.png`), and the drops she throws up
   swimming are too white at night.
 
-## The Hungry Men: the mechanics, 24 Dec: BUILT. The mission: NOT BUILT
+## The Hungry Men: the mechanics, 24 Dec: BUILT. The mission: STARTED, UNFINISHED, PAUSED 26 Dec
+
+- **Taking over? Read [HUNGRY-MEN-HANDOFF.md](HUNGRY-MEN-HANDOFF.md) first.** It has the faults, what was tested and the next steps; where it differs from the notes below, it is newer.
 
 - Branch `claude/epic-ritchie-1iyrqa`. Jessie, 24 Dec: "Also work on that Shepards pole and any gameplay necessary for
   this mission, don't build the mission but just mechanics needed that we don't have yet." So the mission is deliberately

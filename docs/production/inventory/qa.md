@@ -385,11 +385,17 @@
 | [qa/plants/dragon-trees.jpg](../../../qa/plants/dragon-trees.jpg) | 285198 |
 | [qa/plants/village-noon.jpg](../../../qa/plants/village-noon.jpg) | 293299 |
 | [qa/safe-house/1-empty-handed.png](../../../qa/safe-house/1-empty-handed.png) | 883258 |
+| [qa/safe-house/1-head-turned.png](../../../qa/safe-house/1-head-turned.png) | 581147 |
 | [qa/safe-house/2-looking-at-the-pole.png](../../../qa/safe-house/2-looking-at-the-pole.png) | 894766 |
+| [qa/safe-house/2-pole-in-hand.png](../../../qa/safe-house/2-pole-in-hand.png) | 790092 |
+| [qa/safe-house/3-carried-on-the-chase.png](../../../qa/safe-house/3-carried-on-the-chase.png) | 680708 |
 | [qa/safe-house/3-pick-up-prompt.png](../../../qa/safe-house/3-pick-up-prompt.png) | 898805 |
 | [qa/safe-house/4-pole-in-hand.png](../../../qa/safe-house/4-pole-in-hand.png) | 897715 |
 | [qa/safe-house/5-back-on-its-spot.png](../../../qa/safe-house/5-back-on-its-spot.png) | 899418 |
 | [qa/safe-house/6-leaning-on-its-spot.png](../../../qa/safe-house/6-leaning-on-its-spot.png) | 896871 |
+| [qa/safe-house/day-1-stab.png](../../../qa/safe-house/day-1-stab.png) | 844152 |
+| [qa/safe-house/day-2-leaning-on-its-spot.png](../../../qa/safe-house/day-2-leaning-on-its-spot.png) | 934921 |
+| [qa/safe-house/day-3-back-for-the-morning.png](../../../qa/safe-house/day-3-back-for-the-morning.png) | 975502 |
 | [qa/shoulder-step.png](../../../qa/shoulder-step.png) | 498716 |
 | [qa/sisters-ask/1-ashore.png](../../../qa/sisters-ask/1-ashore.png) | 1293427 |
 | [qa/sisters-wood/README.md](../../../qa/sisters-wood/README.md) | 1284 |

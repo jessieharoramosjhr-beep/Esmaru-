@@ -28,8 +28,9 @@
 | [docs/FIRE.md](../../FIRE.md) | 16040 |
 | [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 16551 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 116952 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 117624 |
 | [docs/HANDS.md](../../HANDS.md) | 4701 |
+| [docs/HUNGRY-MEN-HANDOFF.md](../../HUNGRY-MEN-HANDOFF.md) | 8184 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
 | [docs/ISLAND-1495.md](../../ISLAND-1495.md) | 34232 |
@@ -48,7 +49,7 @@
 | [docs/LISUNA-OPENING.md](../../LISUNA-OPENING.md) | 4655 |
 | [docs/LISUNA-PLAN.md](../../LISUNA-PLAN.md) | 3323 |
 | [docs/LISUNA-VOICE-LINES-HANDOFF.md](../../LISUNA-VOICE-LINES-HANDOFF.md) | 2448 |
-| [docs/LISUNA.md](../../LISUNA.md) | 11587 |
+| [docs/LISUNA.md](../../LISUNA.md) | 11838 |
 | [docs/MATEO.md](../../MATEO.md) | 23181 |
 | [docs/MISSION-CRAFT.md](../../MISSION-CRAFT.md) | 5649 |
 | [docs/NIGHT-EYES.md](../../NIGHT-EYES.md) | 8494 |
@@ -61,7 +62,7 @@
 | [docs/RIVER-BATHING.md](../../RIVER-BATHING.md) | 5051 |
 | [docs/ROCKSTAR-STANDARD.md](../../ROCKSTAR-STANDARD.md) | 13780 |
 | [docs/SEA-CAVES.md](../../SEA-CAVES.md) | 19645 |
-| [docs/SHEPHERDS-POLE.md](../../SHEPHERDS-POLE.md) | 11916 |
+| [docs/SHEPHERDS-POLE.md](../../SHEPHERDS-POLE.md) | 12766 |
 | [docs/STORY-REPLAY.md](../../STORY-REPLAY.md) | 8279 |
 | [docs/SUPPER-VOICES.md](../../SUPPER-VOICES.md) | 4747 |
 | [docs/TEST-CRASH.md](../../TEST-CRASH.md) | 3434 |

@@ -1,6 +1,6 @@
 # The Hungry Men: Lisuna can feed the crew
 
-Jessie's optional mission, proposed and decided on 24 December 2026. **The mission is not built.** The mechanics under it
+Jessie's optional mission, proposed and decided on 24 December 2026. **The mission is started and unfinished: see `docs/HUNGRY-MEN-HANDOFF.md`.** The mechanics under it
 are. This is the design record: her decisions in her words, what is settled, what it costs, and what is still open.
 
 Script package: `docs/scripts/lisuna/open/the-hungry-men/`.
