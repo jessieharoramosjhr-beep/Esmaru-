@@ -47,16 +47,16 @@ const PEOPLE16 = (() => {
       const [bin, D, ...ims] = await Promise.all([ask(name + '.bin').then(r => r.arrayBuffer()), sewn, ...['skin', 'bend', 'body'].map(k => image(name + '-' + k + '.jpg' + v))]);
       if (D) { const n = D.q.points * 32, vb = buffer(V, new Uint8Array(D.b, 0, n)), ib = buffer(E, new Uint8Array(D.b, n)); e.gpu.push(vb, ib); await frame(); e.dress = { vb, ib, near: D.q.near, far: D.q.far, rough: D.q.rough, tex: texture(D.im, low()) }; e.tex[3] = e.dress.tex; await frame(); }
       const put = (t, n) => { const b = buffer(t, new Uint8Array(bin, J.blocks[n][0], J.blocks[n][1])); e.gpu.push(b); return b; };
-      e.J = J; e.vb = put(V, 'skin'); await frame(); e.ib = put(E, 'skinI'); e.fb = put(E, 'farI'); await frame();
+      e.J = J; e.vb = put(V, 'skin'); { const q = J.blocks.skin, f = new Float32Array(bin, q[0], q[1] >> 2), I = new Uint16Array(bin, J.blocks.skinI[0], J.blocks.skinI[1] >> 1); e.rim = typeof HANDSKIN === 'undefined' || !HANDSKIN.rim ? null : [19, 21].map(j => HANDSKIN.rim(f, f.length / 12, J.origins[j], .055, j, I)); }   /* where the arms end, all the way round, for hands of their own (055vb) to grow out of */ await frame(); e.ib = put(E, 'skinI'); e.fb = put(E, 'farI'); await frame();
       e.face = { eyeV: put(V, 'eye'), eyeI: put(E, 'eyeI'), eyeN: J.eyeIndices, eyes: J.eyes.map(v => new Float32Array(v)), fineV: put(V, 'hair'), fineI: put(E, 'hairI'), fineN: J.fine.indices, lashN: J.fine.lash, head: new Float32Array(J.origins[2]), fineMorph: J.fineMorph, lids: LS.lids(bin, J),
         iris: J.iris.map(v => new Float32Array(v)), white: new Float32Array(J.white || [.43, .375, .315]), tones: new Float32Array(J.tones) };
       const phone = low(); for (let i = 0; i < 3; i++) { await frame(); e.tex[i] = texture(ims[i], phone && i > 0); }
-      e.O = new Float32Array(78); J.origins.forEach((o, i) => e.O.set(o, i * 3)); e.hands = null; e.state = 1;
+      e.O = new Float32Array(78); J.origins.forEach((o, i) => e.O.set(o, i * 3)); e.hands = null; if (typeof OWNHANDS16 !== 'undefined' && typeof BHANDS !== 'undefined' && J.hands) await OWNHANDS16.prepare(name, J.hands.sex, frame); e.state = 1;
     })().catch(x => { free(e); e.state = -1; api.err = String(x && x.message || x); });
     return e;
   }
   function free(e) {
-    for (const b of e.gpu) gl.deleteBuffer(b); for (const t of e.tex) if (t) gl.deleteTexture(t); if (e.hands) for (const l of e.hands.lod) { gl.deleteBuffer(l.vb); gl.deleteBuffer(l.ib); }
+    for (const b of e.gpu) gl.deleteBuffer(b); for (const t of e.tex) if (t) gl.deleteTexture(t); if (e.hands) HANDSKIN.free(e.hands);
     e.gpu.length = e.tex.length = 0; e.dress = null; e.hands = null; e.face = null; e.state = 0; e.keep = false; if (typeof STRAND16 !== 'undefined' && STRAND16.drop) STRAND16.drop(e.name);
   }
   api.get = get; api.free = free;
@@ -134,10 +134,11 @@ const PEOPLE16 = (() => {
   api.drop = () => { mine = null; };
   /* her sculpted hands (055va), fitted to this person's wrists the first time they are drawn */
   function hands(e, dn, age, ok, eff) {
+    const own = typeof OWNHANDS16 !== 'undefined' ? OWNHANDS16.of(dn) : null; if (e.hands && e.whose !== own) { HANDSKIN.free(e.hands); e.hands = null; }   /* what is theirs alone: 055vb. Another list (the lab, a creator's change): other hands */
     if (e.hands !== null || typeof HANDSKIN === 'undefined' || typeof BHANDS === 'undefined' || !BHANDS.on) return e.hands; e.hands = false;
     const m = meshFor(dn, age, ok, eff), H = e.J.hands; if (!m || !m.D) { e.hands = null; return null; }
     const O = rig97Origins(m.D).map(o => o.slice()); for (let i = 0; i < 26; i++) { const q = e.J.origins[i]; if (i === 19 || i === 21) for (let k = i === 19 ? 26 : 41, n = k + 15; k < n; k++) if (O[k]) for (let c = 0; c < 3; c++) O[k][c] += q[c] - O[i][c]; O[i] = q.slice(); }
-    const h = HANDSKIN.fit({ D: m.D, O, sex: H.sex, sk: H.sk, wr: H.wr, ring: H.ring }); if (h) { h.lead = true; e.hands = h; } return e.hands;
+    const h = HANDSKIN.fit({ D: m.D, O, sex: H.sex, sk: H.sk, wr: H.wr, ring: H.ring, own, rim: own && e.rim && e.rim[0] && e.rim[1] ? e.rim : null }); if (h) { h.lead = true; e.hands = h; e.whose = own; } return e.hands;
   }
   const read = (hp, k) => hp.u[k] ? Number(gl.getUniform(hp.p, hp.u[k])) || 0 : 0; let tick = 0;
   HH.on('drawHumanMesh:after', function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
@@ -165,7 +166,7 @@ const PEOPLE16 = (() => {
         gl.drawElements(gl.TRIANGLES, lo ? q.far : q.near, gl.UNSIGNED_SHORT, lo ? q.near * 2 : 0); gl.uniform1f(u.uLift, 0); }
       if (rot !== ALIVE) gl.uniform4fv(u.uRot, ALIVE);   /* Lisuna shares this program */
       LS.drawEyes(e.face, look, L, B, 0); if (S.lash16 !== false) LS.drawFine(e.face, look, L, dist);
-      const h = hands(e, dn, age, ok, eff); if (h) HANDSKIN.draw(h, L, y, R.wet, Math.max(dirt, J.hands.work || 0), R.blood, false, .6, B[316], B[317], B[318]);
+      const h = hands(e, dn, age, ok, eff); if (h) HANDSKIN.draw(h, L, y, R.wet, Math.max(dirt, h.own && h.own.S.q.work != null ? h.own.S.q.work : J.hands.work || 0), R.blood, false, .6, B[316], B[317], B[318]);
       api.draws++; if (far) api.far++; api.last = e.name; api.look = look;
     } catch (x) { api.err = String(x && x.stack || x).slice(0, 400); e.state = -1; }
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, old1); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, old0); gl.activeTexture(unit); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb); if (cull) gl.enable(gl.CULL_FACE);
