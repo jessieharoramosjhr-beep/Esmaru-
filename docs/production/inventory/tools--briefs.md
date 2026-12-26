@@ -69,6 +69,7 @@
 | [tools/briefs/update-2026-12-25d-plants-roster.json](../../../tools/briefs/update-2026-12-25d-plants-roster.json) | 2911 |
 | [tools/briefs/update-2026-12-25e-plants.json](../../../tools/briefs/update-2026-12-25e-plants.json) | 7582 |
 | [tools/briefs/update-2026-12-25f-himal.json](../../../tools/briefs/update-2026-12-25f-himal.json) | 7734 |
+| [tools/briefs/update-2026-12-26-gil-fit.json](../../../tools/briefs/update-2026-12-26-gil-fit.json) | 1535 |
 | [tools/briefs/update-2026-12-26a-lisuna.json](../../../tools/briefs/update-2026-12-26a-lisuna.json) | 5789 |
 | [tools/briefs/update-2026-12-26b-hair-grows.json](../../../tools/briefs/update-2026-12-26b-hair-grows.json) | 5194 |
 | [tools/briefs/update-2026-12-26c-own-sleeve.json](../../../tools/briefs/update-2026-12-26c-own-sleeve.json) | 2682 |

@@ -10,7 +10,7 @@
 
 | ID | Owner | Work branch or PR | Updated UTC | Last checkpoint and next action |
 |---|---|---|---|---|
-| 03, 04, 07, 08, 01 | Gameplay integration | [finish-five](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/gameplay/finish-five) | 2026-12-26 19:25 | [PR 12](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/12) · 17 landing scenarios and Gil’s old save, proportions and 28 controls passed. Controller start and Mateo lab timed out. Rerun serially and inspect haircut and face images. |
+| 03, 07, 08, 01 | Gameplay integration | [PR 12](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/12) | 2026-12-26 19:27 | [Test log](finish-five.md) · continue remaining controller and visual checks. |
 
 **Take over one piece at a time.** The [character branch][cast] combines unfinished features and conflicts with newer house and closet work. Never merge it wholesale. The [movement branch][move] also predates newer models. Compare both against main, rebuild the game from source and preserve other agents’ work.
 
@@ -21,7 +21,6 @@
 | 01 | [Lisuna’s mourning haircut][cast] §1 | Visual fixes | Show the blade and cut, light the hair menu at night and frame both heads on portrait phones. Rerun all hair-length parts after the camera edits. |
 | 02 | [Walk, run and idle][move] §§2–3 | Diagnose | Reproduce the 8 stride failures away from the boulder and 9 standing failures away from the hearth. Fix remaining motion, heel and tunic clipping. Check [PR #10](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/10). |
 | 03 | [Story starts as Mateo][move] §5 | Fix tested on branch | The first fix is live. Isolate the fallback for islands without a valid landing. Rerun `every-landing` and `story-start` including phone start, save and reload. |
-| 04 | [Gil’s skeleton][cast] §5 | Fix on branch | Verify Gil’s torso and thighs with voice files present. Check Ivo, Toma, Willa, young Ralena, Aulinai and Oswin separately for the same mismatch. |
 | 05 | [Mission camera][move] §4 | Incomplete | Trace the non-finite audio value. Fix framing on Dara and Home, film remaining walks and test steering through cuts. Compare the [earlier shots prototype][early] before combining camera work. |
 | 06 | [Character hands][cast] §4 | Failing check | After 07, fix the stray skin point tied to Diego’s missing finger. Preserve [his appearance](DIEGOS-HAND.md). Check forearm streaks and finish `own-hands` and `hands`. |
 
@@ -66,6 +65,7 @@
 | 31 | [Older unfinished work][older] | Compare hunger, hands, swimming exits and later days against [live work][live]. Two Steps Out and the water exit fixes already landed. Preserve newer voices. |
 | 32 | [Earlier clothing and lighting][early] | Compare skirt guides and body lighting with current clothing and true light. Identify any missing pieces before porting. Coordinate shots with 05. |
 | 33 | [Voice recording](VOICE-LINES-WANTED.md) | Reconcile requested lines with delivered takes and the [live handoff][live]. Separate missing recordings from recorded lines still awaiting integration. |
+| 34 | [Other skeletons][cast] | Check Ivo, Toma, Willa, young Ralena, Aulinai and Oswin for mismatches individually. |
 
 ## Decisions
 
@@ -98,7 +98,7 @@ Copy this line into the claims table and replace the fields.
 
 | ID | Completed UTC | Result and evidence |
 |---|---|---|
-| — | — | Add verified completions here. |
+| 04 | 2026-12-26 19:27 | [Live on main](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/231c696a56fafe5923b5b6b793466c03ba9f5c92) · Gil’s skeleton, clothing fit and old saves · [Checks](finish-five.md) |
 
 ## Source handoffs
 

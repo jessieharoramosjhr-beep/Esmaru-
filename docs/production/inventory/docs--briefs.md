@@ -5,7 +5,7 @@
 | Path | Bytes |
 |---|---:|
 | [docs/briefs/.gitattributes](../../briefs/.gitattributes) | 28 |
-| [docs/briefs/Esmaru-v1.10-Development-Notes.pdf](../../briefs/Esmaru-v1.10-Development-Notes.pdf) | 4162415 |
+| [docs/briefs/Esmaru-v1.10-Development-Notes.pdf](../../briefs/Esmaru-v1.10-Development-Notes.pdf) | 4227337 |
 | [docs/briefs/Esmaru-v1.10-Game-Bible.docx](../../briefs/Esmaru-v1.10-Game-Bible.docx) | 5515381 |
 | [docs/briefs/Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf](../../briefs/Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf) | 2916997 |
 | [docs/briefs/Esmaru-v1.10-Language-Brief.pdf](../../briefs/Esmaru-v1.10-Language-Brief.pdf) | 1969680 |
@@ -13,6 +13,6 @@
 | [docs/briefs/Esmaru-v1.10-Music-Brief.pdf](../../briefs/Esmaru-v1.10-Music-Brief.pdf) | 1662069 |
 | [docs/briefs/Esmaru-v1.10-Plant-Brief.pdf](../../briefs/Esmaru-v1.10-Plant-Brief.pdf) | 1078129 |
 | [docs/briefs/Esmaru-v1.10-Playtest-Screenshots.pdf](../../briefs/Esmaru-v1.10-Playtest-Screenshots.pdf) | 53519885 |
-| [docs/briefs/Esmaru-v1.10-Reference-Art-Brief.docx](../../briefs/Esmaru-v1.10-Reference-Art-Brief.docx) | 13233756 |
+| [docs/briefs/Esmaru-v1.10-Reference-Art-Brief.docx](../../briefs/Esmaru-v1.10-Reference-Art-Brief.docx) | 13233962 |
 | [docs/briefs/PLAYTEST-LOG.md](../../briefs/PLAYTEST-LOG.md) | 9481 |
 | [docs/briefs/README.txt](../../briefs/README.txt) | 19706 |

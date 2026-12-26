@@ -21,7 +21,7 @@
 | [tools/people/cast/toma-fen.py](../../../tools/people/cast/toma-fen.py) | 9118 |
 | [tools/people/cast/willa-reed.py](../../../tools/people/cast/willa-reed.py) | 5451 |
 | [tools/people/dress.py](../../../tools/people/dress.py) | 44361 |
-| [tools/people/dump.cjs](../../../tools/people/dump.cjs) | 6951 |
+| [tools/people/dump.cjs](../../../tools/people/dump.cjs) | 7709 |
 | [tools/people/faces.py](../../../tools/people/faces.py) | 3230 |
 | [tools/people/heads.py](../../../tools/people/heads.py) | 3453 |
 | [tools/people/lisuna_outfits.py](../../../tools/people/lisuna_outfits.py) | 47411 |

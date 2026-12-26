@@ -461,6 +461,7 @@
 | [qa/only-words/s1-table.jpg](../../../qa/only-words/s1-table.jpg) | 129433 |
 | [qa/only-words/s2-her-answer.jpg](../../../qa/only-words/s2-her-answer.jpg) | 102917 |
 | [qa/only-words/s3-memory.jpg](../../../qa/only-words/s3-memory.jpg) | 37900 |
+| [qa/own-measures/gil.jpg](../../../qa/own-measures/gil.jpg) | 63187 |
 | [qa/own-sleeve/1-axe.jpg](../../../qa/own-sleeve/1-axe.jpg) | 135425 |
 | [qa/own-sleeve/2-guard.jpg](../../../qa/own-sleeve/2-guard.jpg) | 133303 |
 | [qa/own-sleeve/3-fists.jpg](../../../qa/own-sleeve/3-fists.jpg) | 124625 |

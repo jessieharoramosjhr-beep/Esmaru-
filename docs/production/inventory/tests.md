@@ -120,6 +120,7 @@
 | [tests/only-words.cjs](../../../tests/only-words.cjs) | 11377 |
 | [tests/open-body.cjs](../../../tests/open-body.cjs) | 5194 |
 | [tests/open-days.cjs](../../../tests/open-days.cjs) | 2130 |
+| [tests/own-measures.cjs](../../../tests/own-measures.cjs) | 9430 |
 | [tests/own-sleeve.cjs](../../../tests/own-sleeve.cjs) | 7186 |
 | [tests/pale-approach.cjs](../../../tests/pale-approach.cjs) | 1449 |
 | [tests/pale-bite-play.cjs](../../../tests/pale-bite-play.cjs) | 24401 |

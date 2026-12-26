@@ -34,7 +34,7 @@
 | [source/main/026-talking-to-people-v104.js](../../../source/main/026-talking-to-people-v104.js) | 73295 |
 | [source/main/027-ko-v105-knockouts-and-grudges.js](../../../source/main/027-ko-v105-knockouts-and-grudges.js) | 113205 |
 | [source/main/028-hygiene-v108-prompts-and-the-clean-readout.js](../../../source/main/028-hygiene-v108-prompts-and-the-clean-readout.js) | 268448 |
-| [source/main/029-city-law-v112.js](../../../source/main/029-city-law-v112.js) | 184677 |
+| [source/main/029-city-law-v112.js](../../../source/main/029-city-law-v112.js) | 185255 |
 | [source/main/030-buildbook-v113.js](../../../source/main/030-buildbook-v113.js) | 311192 |
 | [source/main/031-narrative-v116.js](../../../source/main/031-narrative-v116.js) | 204376 |
 | [source/main/032-cinema-v117-ships-sets-actors-acted-cutscenes-an.js](../../../source/main/032-cinema-v117-ships-sets-actors-acted-cutscenes-an.js) | 152513 |
@@ -206,6 +206,7 @@
 | [source/main/055zzz7o-hair-grows.js](../../../source/main/055zzz7o-hair-grows.js) | 14292 |
 | [source/main/055zzz7p-hair-cuts.js](../../../source/main/055zzz7p-hair-cuts.js) | 33829 |
 | [source/main/055zzz7t-own-sleeve.js](../../../source/main/055zzz7t-own-sleeve.js) | 8713 |
+| [source/main/055zzz7v-own-measures.js](../../../source/main/055zzz7v-own-measures.js) | 10766 |
 | [source/main/055zzz8-lisuna-home.js](../../../source/main/055zzz8-lisuna-home.js) | 6151 |
 | [source/main/055zzz9-lisuna-voice.js](../../../source/main/055zzz9-lisuna-voice.js) | 8270 |
 | [source/main/055zzzA-title-camera.js](../../../source/main/055zzzA-title-camera.js) | 6645 |
@@ -304,4 +305,4 @@
 | [source/main/055zzzzzzg-closet.js](../../../source/main/055zzzzzzg-closet.js) | 34651 |
 | [source/main/055zzzzzzh-rooms.js](../../../source/main/055zzzzzzh-rooms.js) | 72973 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 133701 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 133809 |
