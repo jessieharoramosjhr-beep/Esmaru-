@@ -11,7 +11,7 @@
 | ID | Owner | Work branch or PR | Updated UTC | Last checkpoint and next action |
 |---|---|---|---|---|
 | 03, 07, 08, 01 | Gameplay integration | [PR 12](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/12) | 2026-12-26 19:27 | [Test log](finish-five.md) · continue remaining controller and visual checks. |
-| 16, 23, 24, D2, D3 | Claude, Lisuna's act and burial | [gameplay/seen-not-told](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/gameplay/seen-not-told) | 2026-12-26 22:10 | The Last Line (Lisuna finds Aulinai), burying by hand and Lisuna's act without narration are merged on this branch. Beach tests pass; burial and page tests are being rerun after a container restart · next: finish `tests/bury.cjs` and `tests/acted-pages.cjs`, then main |
+| 23, 24, D2, D3 | Claude, Lisuna's act and burial | [gameplay/seen-not-told](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/gameplay/seen-not-told) | 2026-12-26 23:50 | The Last Line and burying by hand (16) are live. **23:** every told page of her act is acted, built, being looked at page by page (`tests/acted-pages.cjs`). **24:** blood kept per garment, washing, people asking and the three ways back to a cape are built, being tested (`tests/closet.cjs`). Next: finish the pictures of both, then push each to main. |
 | 02, 05 | Claude, movement and mission camera | [claude/kind-turing-ar6khu](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/claude/kind-turing-ar6khu) | 2026-12-26 23:45 | Merged main at 674215a into the branch, builds · [handoff](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/claude/kind-turing-ar6khu/docs/MOVEMENT-HANDOFF.md) · next: `standing` and `stride` tests on fair ground with the newer models, land standing and the walk, then the camera |
 
 **Take over one piece at a time.** The [character branch][cast] combines unfinished features and conflicts with newer house and closet work. Never merge it wholesale. The [movement branch][move] also predates newer models. Compare both against main, rebuild the game from source and preserve other agents’ work.
@@ -39,7 +39,6 @@
 | 13 | [Oren’s stone fold][cast] · 25 Dec | Offline preview only | Inspect the wall, capstones and bandage in game. Check the shared bowl in each scene listed in the handoff. |
 | 14 | [Wounds on bare skin][cast] · 25 Dec | Partial tests | Run `wounds-models` for Toma, Oren, Ralena and Lisuna with time held still. Verify washing, joints, night, the Pale and the dead. |
 | 15 | [Heir creator][cast] · 25 Dec | Partial | The founder identity fix is live. Resume the remaining creator sections, resolve the duplicate module number and test children, old saves and a full controller playthrough. |
-| 16 | [Burying by hand][burial] | Untested | Verify first-person lifting, carrying, placing stones and spoken farewell with `tests/bury.cjs`. Himal itself is live. Keep D2 and D3 separate. |
 | 17 | [Mission replay][replay] | Retest | Rerun `story-mateo` after the loading-screen fix. Verify Mateo’s 15 missions and Two Steps Out, locked entries, checkpoint reload and no progress leaking out of replay. |
 | 35 | [The Hungry Men, and the shepherd’s pole at Lisuna’s house](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/claude/epic-ritchie-1iyrqa/docs/HUNGRY-MEN-HANDOFF.md) · [branch](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/claude/epic-ritchie-1iyrqa) | Paused, unclaimed | Never merge the branch wholesale. From a new branch off main, bring over the pole and her house first (both controller parts passed before main moved on; regression tests not rerun). Then fix the listed mission faults before playing it: the caves have never been run and one fault infects the wrong person. |
 
@@ -77,8 +76,8 @@ Leave these open until the decision is recorded. Link the answer here and update
 | ID | Review | What is waiting |
 |---|---|---|
 | D1 | [What She Said](scripts/mateo/ash-vale/what-she-said/README.md) | Jessie approved three ideas. The full script still needs review before implementation. Follow [The Sisters](THE-SISTERS.md) mission order. |
-| D2 | [The Last Line](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/gameplay/bury-by-hand/docs/scripts/lisuna/open/the-last-line/README.md) | Review the draft of Lisuna finding Aulinai on the shore. |
-| D3 | [Feet to the Sea](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/gameplay/bury-by-hand/docs/scripts/open/feet-to-the-sea/README.md) | Review the general burial script independently of the mechanics in 16. |
+| D2 | [The Last Line](scripts/lisuna/open/the-last-line/README.md) | The scene is live and played on the pad. Jessie on its pictures, 26 Dec: "It's looking really good", and captions only for what is said. Still open for Jessie: the song's last line, whether Asha is angry that the song gets finished, Gil's mended red sleeve from day 3, and whether anybody remarks on the matching dress. |
+| D3 | [Feet to the Sea](scripts/open/feet-to-the-sea/README.md) | The mechanics (16) are live with the draft's words. Review the script itself: what is said over whom, whose voices, and whether to sit out the first night. |
 | D4 | [Crew and character choices][cast] | Check the six faces, period accessories, remaining villager details and who asks Lisuna about her hair. See “Waiting for Jessie”. |
 | D5 | [Camera defaults][move] §10 | Confirm ordinary play perspective and whether mission walks default to shots or first person. |
 | D6 | [The Hungry Men](scripts/lisuna/open/the-hungry-men/README.md) | Decided: Jessie asked for it to be built on 24 Dec, then paused it unfinished on 26 Dec. See 35. Still waiting: her read of the Keilan lines and a native read of the Castilian. |
@@ -102,6 +101,7 @@ Copy this line into the claims table and replace the fields.
 | ID | Completed UTC | Result and evidence |
 |---|---|---|
 | 04 | 2026-12-26 19:27 | [Live on main](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/231c696a56fafe5923b5b6b793466c03ba9f5c92) · Gil’s skeleton, clothing fit and old saves · [Checks](finish-five.md) |
+| 16 | 2026-12-26 23:50 | Live on main · lift, carry, lay down (Y) or throw (B), three stones in the arms, build, the words, the morning after · all six parts of `tests/bury.cjs` pass on the virtual pad, seed 905357006, pictures in `qa/bury/` · [How it works](BURIAL.md) · not tried on a real phone |
 
 ## Source handoffs
 
