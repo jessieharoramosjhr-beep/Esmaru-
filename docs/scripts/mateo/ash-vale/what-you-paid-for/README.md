@@ -39,7 +39,7 @@ How the killing ends depends on how it was played: nobody ever knows · the Keil
 
 ## Decided
 
-- Hesa's bargain: she marries Gil so that he will let Tavi go home. He breaks it. The bargain and the wedding: [What She Said](../what-she-said/README.md), written 25 Dec, not built. There Mateo can overhear Hesa telling Tavi that whoever calls her by her name is one of theirs.
+- Hesa's bargain: she marries Gil so that he will let Tavi go home. He breaks it. The bargain and the wedding: [What She Said](../what-she-said/README.md), written 25 Dec, not built. There Mateo can overhear Hesa telling Tavi that whoever calls her by her name is one of theirs, and that is how he takes her here (Jessie, 26 Dec: "I like these ideas"). Hesa's hair is covered in this mission: she is married now.
 - Gil's threat is a letter to the family in Spain. The crew would rather not know.
 - Fernando Arnal is the man who brought Mateo up.
 - On the freed route Hesa is alive and forced to marry Gil. If she is enslaved, she dies (Jessie, 22 Dec).

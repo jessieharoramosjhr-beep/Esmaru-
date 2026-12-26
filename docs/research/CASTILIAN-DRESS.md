@@ -181,7 +181,7 @@ They are granddaughters of Soren Moss, taken at ten and seven, fourteen years in
   https://sites.google.com/site/elenasthreads/sewing-garb/st-birgitta-cap).
   - **[J]** Hesa's hair hangs in loose waves with a braid at each side, and Tavi's is in a low bun, both uncovered (switched by Jessie, 25 Dec
     2026). **[G]** That fits two unmarried women. In the script *What She Said* Inés covers Hesa's hair for the wedding, and Hesa takes the
-    cloth off herself when Gil is gone. For Jessie to decide.
+    cloth off herself when Gil is gone: yes from Jessie, 26 Dec 2026.
 - **Gap, and it is a big one:** no source was found that describes what an enslaved woman, or an enslaved Canarian, wore in 15th-century
   Castile or Valencia. The place to look is Debra Blumenthal, *Enemies and Familiars* (Cornell, 2009), the chapters on slave labour and on
   slaves in the household, and the notaries' books of Seville. A later rule from the American colonies that enslaved servants must dress

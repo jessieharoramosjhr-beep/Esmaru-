@@ -32,7 +32,7 @@ Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this 
 
 ## The two missing scenes (Jessie, 22 Dec 2026)
 
-1. **Hesa's bargain (freed): written on 25 December, not built, waiting for Jessie.** [What She Said](scripts/mateo/ash-vale/what-she-said/README.md). She agrees to marry Gil if he lets Tavi go home. Tavi goes once she is well enough to walk. Then Gil breaks his word: [What You Paid For](scripts/mateo/ash-vale/what-you-paid-for/README.md). Its last part, *the page*, is Hesa's own: with Gil gone she has her words put right, and leaves.
+1. **Hesa's bargain (freed): written on 25 December, not built.** Jessie liked three of its ideas on 26 December: a real name opens Tavi's door, Hesa's hair stays covered from the wedding until she uncovers it herself, and *the page*. The rest waits for their read. [What She Said](scripts/mateo/ash-vale/what-she-said/README.md). She agrees to marry Gil if he lets Tavi go home. Tavi goes once she is well enough to walk. Then Gil breaks his word: [What You Paid For](scripts/mateo/ash-vale/what-you-paid-for/README.md). Its last part, *the page*, is Hesa's own: with Gil gone she has her words put right, and leaves.
 2. **Hesa's death (enslaved): approved by Jessie on 22 December, built on 23 December.** [Two Steps Out](scripts/lisuna/later/two-steps-out/README.md), played as Lisuna, and the days after it. How it was built and tested: [plans/TWO-STEPS-OUT-BUILD.md](plans/TWO-STEPS-OUT-BUILD.md). After that night Mateo no longer gets the old talks, suppers or lessons with Tavi, and the night when both sisters used to be brought home by the family is gone.
 
 ## Resume here · gameplay checked at 5c1e47b
