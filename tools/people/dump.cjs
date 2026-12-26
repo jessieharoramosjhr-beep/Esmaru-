@@ -13,7 +13,7 @@ PEOPLE['orig.aulinai'] = { name: 'Aulinai', age: 19, extra: 'aulinai' }; PEOPLE[
 PEOPLE['orig.ralena-young'] = { ...PEOPLE['orig.mira-vale'], age: 32, as: 'orig.mira-vale' };
 // the ship's company: the seven crew from the cast list in the clothes the game gives them, the two sisters as 055l and 055zzzm draw them, and Mateo (his own bones: characters/don-alvaro/model.json)
 PEOPLE['orig.hesa'] = { name: 'Hesa', age: 24, sex: 'f', as: 'orig.two1125-hesa', extra: 'hesa' }; PEOPLE['orig.tavi'] = { name: 'Tavi', age: 21, sex: 'f', as: 'orig.two1125-tavi', extra: 'tavi' }; PEOPLE['orig.mateo'] = { name: 'Mateo', age: 23, sex: 'm', as: 'pc.founder', extra: 'mateo' };
-const DUMP=`(()=>{const [id,dna,age,name,extra]=window.__who;let d=castDNA112(id,extra==='oswin'||extra==='mateo'?'m':dna&&dna.sex||'f');if(dna)Object.assign(d,dna);
+const DUMP=`(()=>{const [id,dna,age,name,extra]=window.__who;let d=castDNA112(id,extra==='oswin'||extra==='mateo'?'m':dna&&dna.sex||'f');if(dna)Object.assign(d,dna);if(d.build&&d.build.far)delete d.build; /* a build that is only for the figure the game draws (055zzz7v): their own model has it from cast/<slug>.py */
  if(extra==='aulinai')Object.assign(d,{storyWear16:'Aulinai',islandBorn115:true,hhOriginalAge:19,fat:.01,fit:.06,hair:{style:'bob',col:0},skinRGB:[.63,.56,.49]});
  if(extra==='oswin'){d=turnedDNA({dna:d,uid:d.uid,paint:[.62,.16,.1]});if(d.out&&d.out.everyday)d.out.everyday.cloak=false;Object.assign(d,{fat:.01,fit:.08,skinRGB:[.74,.72,.68]})}
  if(extra==='hesa'||extra==='tavi'){const e={v:{dna:d,name,sex:'f',age,native63:true}};d.castId=id;try{HH.looks1125.apply(e)}catch(_){}d.hair={...d.hair,style:extra==='hesa'?'bun':'wavy',col:0};
@@ -33,7 +33,10 @@ const MESH=`(()=>{const b64=a=>{const u=new Uint8Array(a.buffer,a.byteOffset,a.b
   await ctx.addInitScript(() => { window.__HH_TEST = 1; localStorage.setItem('hh_settings', JSON.stringify({ menuWorld94: false, quality: 2 })); });
   const page = await ctx.newPage(); page.on('pageerror', e => console.log('page error', e.message)); await page.goto('http://127.0.0.1:' + server.address().port + '/index.html?charlab&lisuna');
   await page.waitForFunction(() => window.LISUNA_BODY && (LISUNA_BODY.lab || LISUNA_BODY.error), null, { timeout: 90000 }); await page.evaluate(() => cancelAnimationFrame(CHARLAB.raf));
-  const run = js => page.evaluate(s => __fix111.ev(s), js); if (!ONLY.length) fs.writeFileSync(path.join(OUT, 'mesh.json'), await run(MESH));
+  const run = js => page.evaluate(s => __fix111.ev(s), js);
+  // the sculpted man and woman (055zzh) and Mateo's model come after the lab is open. Whoever was written before they had come got the bones of the body without them, 8 cm shorter in the leg (Gil and seven others, 24 and 25 Dec 2026)
+  await page.waitForFunction(() => __fix111.ev('(SUPPLIED_BODY.ready||!!SUPPLIED_BODY.error)&&(typeof ALVARO_MESH==="undefined"||!!(ALVARO_MESH.ready||ALVARO_MESH.outfitReady||ALVARO_MESH.error))'), null, { timeout: 120000 }); { const e = await run('String(SUPPLIED_BODY.error||"")'); if (e) { console.log('the sculpted bodies did not load: ' + e); process.exit(1); } }
+  if (!ONLY.length) fs.writeFileSync(path.join(OUT, 'mesh.json'), await run(MESH));
   for (const id of Object.keys(PEOPLE)) {
     const p = PEOPLE[id], slug = id.slice(5); if (id === 'orig.lisuna' || ONLY.length && !ONLY.includes(slug)) continue;
     try { await page.evaluate(w => { window.__who = w; }, [p.as || id, p.extra ? null : p.dna || p, p.age || p.ageNow || 30, p.name || id, p.extra || '']); const r = await run(DUMP); fs.writeFileSync(path.join(OUT, slug + '.json'), r); const j = JSON.parse(r); console.log(id, j.name, j.age, 'tall', j.D.H.toFixed(3), 'head', j.D.headH.toFixed(3), j.style, j.skin.map(v => +v.toFixed(2)).join()); }

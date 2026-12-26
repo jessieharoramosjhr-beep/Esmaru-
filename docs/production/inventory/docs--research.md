@@ -4,7 +4,7 @@
 
 | Path | Bytes |
 |---|---:|
-| [docs/research/CASTILIAN-DRESS.md](../../research/CASTILIAN-DRESS.md) | 26519 |
+| [docs/research/CASTILIAN-DRESS.md](../../research/CASTILIAN-DRESS.md) | 26641 |
 | [docs/research/CASTILIAN-FACES.md](../../research/CASTILIAN-FACES.md) | 43586 |
 | [docs/research/CLOTH-MATERIALS.md](../../research/CLOTH-MATERIALS.md) | 5525 |
 | [docs/research/DRINK-AND-HUNGER.md](../../research/DRINK-AND-HUNGER.md) | 3284 |
@@ -14,4 +14,4 @@
 | [docs/research/PEOPLE-LOOK.md](../../research/PEOPLE-LOOK.md) | 12667 |
 | [docs/research/captivity-and-survival.md](../../research/captivity-and-survival.md) | 14144 |
 | [docs/research/peoples-appearance.md](../../research/peoples-appearance.md) | 11018 |
-| [docs/research/two-sisters.md](../../research/two-sisters.md) | 17855 |
+| [docs/research/two-sisters.md](../../research/two-sisters.md) | 22214 |
