@@ -131,7 +131,7 @@ HH.openDays16=(()=>{
       // Drinking and gathering (055zzzzu), after the water party (its bundle comes first) and never over an open meeting.
       if(water?.tick(dt,leg,use,near&&open)){use=false;if(water.busy)return}
       if(!quarry?.carrying&&!quarry?.speaking){const c=closet?.tick(dt,leg,use);if(c){save();return c}if(use&&HH.closet16?.near())use=false}
-      if(!hunt&&!night&&p.tod<.6&&!p.flags.ground&&L.start&&!HH.closet16?.near()){
+      if(!hunt&&!night&&p.tod<.6&&!p.flags.ground&&L.start&&!HH.closet16?.near()&&!HH.closet16?.leading?.()){
         const home=Math.hypot(P.x-L.start.x,P.z-L.start.z)<2.7&&Math.abs(P.y-L.start.y)<2;
         if(p.route==='mill'){
           leg.noPin=false;leg.target=L.start;leg.goal='Grind grain with Mother';leg.hint='Return to the house     ↓ / P · Plans';
@@ -156,7 +156,7 @@ HH.openDays16=(()=>{
       if(plan||near&&use){save();return plan||later?'plans':open?'begin':'wait'}
       if((age+=dt)>=45)save();
     }
-    return {p,tick,menu,save,sisters,watch,village,valley,party,pool,goats,whistle,body,water,quarry,eye,after,wait:()=>wait(hour),ready};
+    return {p,tick,menu,save,sisters,watch,village,valley,party,pool,goats,whistle,body,water,quarry,eye,after,closet,wait:()=>wait(hour),ready};
   }
   return {start,prepare};
 })();

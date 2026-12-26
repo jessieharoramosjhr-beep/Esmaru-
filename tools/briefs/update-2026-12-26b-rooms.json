@@ -23,6 +23,10 @@
      "Day comes in at the door and at the smoke hole and nowhere else. Shut the door and the room goes dark. At night the fire is the light, low, warm and from below. Never light a room evenly to show it off."
     ],
     [
+     "People in the light",
+     "People take the light of the place they stand in. In a house that is the door and the fire, and nothing from the sky outside. In the open they take the sun: a fault that had kept every person in shade in full sun since 25 December is fixed, so skin and cloth are warm again out of doors."
+    ],
+    [
      "Things people use",
      "Hand-built pots with fire clouds, twined rush baskets and mats, goatskins with hair on them, a hand mill, firewood, a wooden bowl, a board door tied with thongs. Nothing flat-coloured, nothing with a machine edge."
     ],
@@ -94,6 +98,10 @@
     [
      "Light in a room",
      "What each spot sees of the door and the smoke hole is worked out once and kept with the point. The sun's patch is exact each frame. Fires are the shared ones of 031."
+    ],
+    [
+     "Shade picture",
+     "The island's shade picture has slot 17 to itself (15 on a small machine). It had shared slot 1 with the skin's relief, and every person stood in shade in full sun. tests/true-light.cjs checks the slots. HH.rooms16.within(x, y, z) gives the light a person has inside a house."
     ],
     [
      "Closet",

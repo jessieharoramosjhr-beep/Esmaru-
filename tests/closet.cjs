@@ -15,7 +15,7 @@ let bad=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)bad++};
 const kill=setTimeout(()=>{console.log('FAIL out of time');process.exit(2)},(+process.env.LIMIT||900)*1000);
 (async()=>{
   await new Promise(k=>server.listen(0,'127.0.0.1',k));
-  const browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
+  const browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required',...(process.env.CHROME_ARGS||'').split(' ').filter(Boolean)]});
   try{
     const ctx=await browser.newContext({viewport:{width:1280,height:720},serviceWorkers:'block'});await pad.install(ctx);
     if(process.env.ISLAND_SEED)await ctx.addInitScript(v=>{window.__seed=v},Number(process.env.ISLAND_SEED));

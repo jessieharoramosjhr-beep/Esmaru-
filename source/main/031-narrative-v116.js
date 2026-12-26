@@ -87,8 +87,8 @@ float l116stand(L116Q vec3 w,L116Q vec3 p,float R,float row){L116Q vec2 e=w.xz-p
  float k=(w.y-p.y)/max(rr,.05);
 #ifdef L116SOFT
  /* in a room the fire is close, and it is as wide as a hand span and a half: the edge of a shadow on the wall is as wide as the flame looks past whoever stands there (055zzzzzzh) */
- float dk=0.,o=.030*clamp(1.-.95/max(rr,.95),0.,1.);for(int j=0;j<5;j++){float q=float(j)*.5-1.;vec4 t=texture2D(uL116X,vec2(fract(a+q*o)*uL116PS.x+uL116PS.y,uL116PS.z+row*uL116PS.w));dk+=(1.-.5*q*q)*t.a*smoothstep(t.r*R,t.r*R+.35,rr)*(1.-smoothstep(t.g*3.-1.25,t.g*3.-.75,k))*smoothstep(t.b*3.-1.1,t.b*3.-.95,k);}
- return 1.-dk/3.75;
+ float dk=0.,o=.030*clamp(1.-.95/max(rr,.95),0.,1.);/* the taps start at another place in every pixel, so their steps turn into the grain a camera has in the dark, not into bands */float jt=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5;for(int j=0;j<7;j++){float q=(float(j)-3.+jt)/3.;vec4 t=texture2D(uL116X,vec2(fract(a+q*o)*uL116PS.x+uL116PS.y,uL116PS.z+row*uL116PS.w));dk+=max(0.,1.-.5*q*q)*t.a*smoothstep(t.r*R,t.r*R+.35,rr)*(1.-smoothstep(t.g*3.-1.25,t.g*3.-.75,k))*smoothstep(t.b*3.-1.1,t.b*3.-.95,k);}
+ return 1.-min(1.,dk/5.42);
 #endif
  vec4 t=texture2D(uL116X,vec2(a*uL116PS.x+uL116PS.y,uL116PS.z+row*uL116PS.w));
  return 1.-t.a*smoothstep(t.r*R,t.r*R+.35,rr)*(1.-smoothstep(t.g*3.-1.08,t.g*3.-.92,k))*smoothstep(t.b*3.-1.1,t.b*3.-.95,k);}

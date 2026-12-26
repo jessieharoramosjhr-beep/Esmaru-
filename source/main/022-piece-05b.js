@@ -71,7 +71,7 @@ function moths89(dt) {
   for (const L of VX89.lamps) for (let i = 0; i < 3; i++) {
     const ph = i * 2.1 + L.x * .7, sp = 1.6 + i * .5, r = .32 + .2 * Math.sin(now * .7 + ph), a = now * sp + ph;
     const x = L.x + Math.cos(a) * r + Math.sin(now * 7 + ph) * .04, y = L.y + Math.sin(now * 1.9 + ph) * .18, z = L.z + Math.sin(a) * r, flap = .35 + .65 * Math.abs(Math.sin(now * 38 + ph));
-    ibAdd('ell81', x, y, z, -a, .045 * flap, .006, .022, .92, .86, .72, .9, .55, 0, 0); ibAdd('ell81', x, y - .004, z, -a, .012, .01, .02, .4, .34, .26, 1, 0, 0, 0); }
+    ibAdd('ell81', x, y, z, -a, .016 * flap, .0022, .0085, .60, .52, .40, 1, .10, 0, 0); ibAdd('ell81', x, y - .0015, z, -a, .0035, .0035, .0085, .26, .21, .16, 1, 0, 0, 0); }   /* three centimetres across the wings, lit by the flame. They were nine and glowed white (claudeA, 26 Dec) */
 }
 /* ---- 6. sun motes ---- */
 function motes89(dt) {

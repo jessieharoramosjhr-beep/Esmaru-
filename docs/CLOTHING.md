@@ -105,7 +105,8 @@ and skirt also interchangeable", "she should be able to change her hairstyles, c
 - **Covered in every pose.** Jessie: "As short as the picture find ways to cover up in certain positions tho". Three things do it:
   1. A soft hide wrap lies round her hips under the short skirt and a lining under both tops, in the shape of her own skin.
   2. **The skirt slides.** Bones only bend cloth, and the crease of the hip then swallows its front. Real cloth keeps its length and slides out along the thighs, so the front of the skirt hangs on three bones of its own
-     (`slide` in CLOTHES16): one along each thigh, moved toward the knee by the length the crease would have taken, and one between them that sags. Its weight brings it down onto the legs.
+     (`slide` in CLOTHES16): one along each thigh, moved toward the knee by the length the crease would have taken, and one between them that sags. Its weight brings it down onto the legs. When her knees are
+     apart (cross-legged at the supper) the hem falls into her lap instead of stretching from knee to knee.
   3. Cloth is drawn as if it lay a little nearer to you than it does, more the more she bends, so nothing beneath can come through.
 - **Under eighteen, or of no known age:** never drawn in these; the old outfit instead. The same if the file does not arrive.
 - **History:** goat hide, plaited palm and rush, cords, bone and clay are sourced below ("How it was made"). **A top of fresh palm leaves is Jessie's design, not a find [J].** It would be cool to wear, dry out and split within days,

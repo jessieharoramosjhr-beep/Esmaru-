@@ -1,15 +1,17 @@
 /* The parts of tests/closet.cjs: what is played, and what has to come of it. */
 const DOWN=13,UP=12,LEFT=14,RIGHT=15;
 const settle=async X=>{for(let i=0;i<80;i++){if(await X.G('CLOSET16.open.busy')===false)return;await X.wait(120)}throw Error('the picture never came back')};
+/* the picture is only drawn when asked for: a few of them, so that the eye has turned and the cloth has settled */
+const calm=async(X,n=2)=>{for(let i=0;i<n;i++){await X.paint();await X.wait(60)}};
 const to=async(X,r)=>{for(let i=0;i<8;i++){const q=await X.row();if(q.row===r)return;await X.press(q.row<r?DOWN:UP);await X.wait(60)}};
 module.exports={
   async lesson(X){
     const{G,J,press,wait,shot,at,go,row,said,ok,page,pad}=X;let s=await at();
     ok(s.ok&&!s.err,'the Reed House has a wall for her things '+JSON.stringify([s.x,s.z].map(v=>+v.toFixed(1))));
     ok(s.st.top==='palm'&&s.st.skirt==='short'&&!s.st.cape,'she starts in the palm leaves, and nobody has shown her anything yet');
-    await go(1.9);await wait(500);await X.paint();await wait(300);await shot('1-the-pegs');s=await at();ok(s.drawn>=3,'what she is not wearing hangs there: '+s.drawn+' things');
+    await go(1.9);await calm(X,1);await go(1.9);await calm(X);await shot('1-the-pegs');s=await at();ok(s.drawn>=3,'what she is not wearing hangs there: '+s.drawn+' things');
     await go(0);await page.waitForFunction(()=>__fix111.ev('!!CLOSET16.open&&CLOSET16.open.phase<9'),null,{timeout:40000});let w=await said();ok(/Ralena/.test(w[0])&&/leaves/.test(w[1]),'Ralena speaks first: '+w[1]);
-    await wait(600);await shot('2-ralena-looks');for(let i=0;i<40&&(await row()).phase<9;i++){await press(pad.A);await wait(500)}
+    await page.waitForFunction(()=>{const v=[...document.querySelectorAll('#lisunaNight article>div')].find(d=>/rgb\(0, 0, 0\)|#000/.test(d.style.background));return !v||+getComputedStyle(v).opacity<.05},null,{timeout:60000}).catch(()=>{});await calm(X);await shot('2-ralena-looks');for(let i=0;i<40&&(await row()).phase<9;i++){await press(pad.A);await wait(500)}
     let q=await row();ok(q.phase===9&&q.rows.length===5,'then it is hers: '+q.rows.join(', '));await shot('3-hers-to-choose');
     await to(X,0);await press(RIGHT);await settle(X);s=await at();ok(s.st.top==='hide','right on the D-pad: the goat hide');await wait(500);await shot('4-the-hide');
     await press(RIGHT);await settle(X);s=await at();ok(s.st.top==='old','again: the dress she and Aulinai made, its top');await to(X,1);await press(LEFT);await settle(X);s=await at();ok(s.st.skirt==='old','and its skirt');await wait(1400);await shot('5-the-old-dress');
@@ -18,7 +20,7 @@ module.exports={
     await X.J('(()=>{__padAxis(2,1);return 1})()').catch(()=>{});await page.evaluate(()=>__padAxis(2,1));await wait(1500);await page.evaluate(()=>__padAxis(2,0));await shot('7-turned-round');
     await to(X,4);await press(pad.A);await wait(400);w=await said();ok(/Ralena/.test(w[0]),'Ralena has something to say about it: '+w[1]);await shot('8-ralena-last');await press(pad.A);
     await page.waitForFunction(()=>__fix111.ev('!!HH.lisunaDays.live()')&&document.querySelector('#lisunaNight')?.hidden!==false,null,{timeout:60000}).catch(()=>{});await wait(900);
-    s=await at();ok(s.s.taught===1,'she has been taught');await go(1.9);await wait(500);await shot('9-the-pegs-after');const n=(await at()).drawn;ok(n>=3,'and the pegs hold what she took off: '+n+' things');
+    s=await at();ok(s.s.taught===1,'she has been taught');await go(1.9);await calm(X,1);await go(1.9);await calm(X);await shot('9-the-pegs-after');const n=(await at()).drawn;ok(n>=3,'and the pegs hold what she took off: '+n+' things');
     const sv=await J('(()=>{const d=extSave();return{a:d.clothes16,b:d.closet16,h:d.hair16||null}})()');ok(sv.a&&sv.a.top==='old'&&sv.a.skirt==='old'&&sv.a.cape===1&&sv.b.taught===1,'the save has it: '+JSON.stringify(sv));
     const old=await J('(()=>{const d=extSave(),keep=JSON.stringify(d);delete d.clothes16;delete d.closet16;HH.run("extLoad:after",d);const r={...CLOTHES16.st,t:CLOSET16.s.taught};HH.run("extLoad:after",JSON.parse(keep));return r})()');ok(old.top==='old'&&old.skirt==='old'&&!old.cape&&!old.t,'a save from before this keeps her old outfit: '+JSON.stringify(old));
     ok(!(await at()).err&&await J('CLOTHES16.err')===null,'nothing went wrong inside');
@@ -40,7 +42,7 @@ module.exports={
     await door(true);await put(.4,-2.6,180,-.12);await wait(300);await paint();await wait(300);await shot('1-to-the-door');
     let s=await J('(()=>{const h=CLOSET16.place().h,m=HH.rooms16.M.get(h);return{err:HH.rooms16.err,ok:m&&m.ok,n:m&&m.n,shell:m&&m.shell,took:m&&m.took,ms:HH.rooms16.ms,takes:HH.rooms16.takes(h),lit:m&&m.lit}})()');
     ok(!s.err&&s.ok&&s.takes,'the room is the new one: '+JSON.stringify(s));ok(s.shell<s.n*.5,'its shell is less than half of it, for whoever is far off');
-    const grows=await J('(()=>{const h=CLOSET16.place().h,cx=h.x+MID81+.5,cz=h.z+MID81+.5;let n=0,k=0;for(let x=-3;x<=3;x++)for(let z=-3;z<=4;z++){if(Math.hypot(x,z)>4.2)continue;k++;if(ROOT16.foot("tuft820",cx+x,h.y+1,cz+z,1)!==false)n++}return[n,k]})()');ok(grows[0]===0,'no plant takes root on its floor: '+grows.join(' of '));
+    const grows=await J('(()=>{const h=CLOSET16.place().h,cx=h.x+MID81+.5,cz=h.z+MID81+.5;let n=0,k=0;for(let x=-3;x<=3;x++)for(let z=-3;z<=4;z++){if(Math.hypot(x,z)>4.2)continue;k++;if(HH.rooted16.foot("tuft820",cx+x,h.y+1,cz+z,1)!==false)n++}return[n,k]})()');ok(grows[0]===0,'no plant takes root on its floor: '+grows.join(' of '));
     const own=await J('(()=>{const h=CLOSET16.place().h,p=props.find(p=>p.tid==="door"&&islStructure81(p)===h);return{own:p._own16,parts:p.t.parts.length}})()');ok(own.own===1&&!own.parts,'the door is the wooden one, and the old one is not drawn with it');
     const day=await mean(.35,.62,.75,.95);await door(false);await paint();const shut=await mean(.35,.62,.75,.95);await shot('2-door-shut');ok(shut.l<day.l*.75,'shut the door and the floor goes dark: '+day.l.toFixed(0)+' to '+shut.l.toFixed(0));
     await put(.6,2.5,10,-.16);await door(true);await paint();await shot('3-across-the-hearth');await put(-.3,-1.1,40,-.42);await paint();await shot('4-wall-floor-and-bed');await put(-.6,6.6,0,-.05);await paint();await shot('5-in-from-outside');
@@ -50,8 +52,9 @@ module.exports={
     await hour(kept);await door(true);for(const[n,h]of[[8,1],[9,3]]){await put(.4,-2.6,180,-.1,h);await wait(300);await paint();await paint();await shot(n+'-another-house')}
     const pats=await J('VALE63.structures.filter(h=>h&&h.style82&&HH.rooms16.takes(h)).map(h=>(h.x*7+h.z*13)%97%3)');ok(new Set(pats).size>1,'the homes are not all painted alike: '+pats.join(', '));
     /* out through the door, on the stick */
-    await put(-.05,2.1,180,-.05);await door(false);await wait(200);const z0=await J('P.z');await page.evaluate(()=>__padAxis(1,-1));let z1=z0;for(let i=0;i<60&&z1<z0+3.2;i++){await wait(200);z1=await J('P.z')}await page.evaluate(()=>__padAxis(1,0));ok(z1>z0+3,'she walks out through it on the stick, and the door gives way: '+(z1-z0).toFixed(1)+' m');
-    const drawn=async(x,z)=>{await put(x,z,0,-.05);await wait(300);await paint();const a=await J('HH.rooms16.drawn');await paint();return(await J('HH.rooms16.drawn'))-a};const near=await drawn(0,7),far=await drawn(0,17);ok(far<near&&near>0,'from far off less of it is drawn: '+near+' points near, '+far+' far');
+    await G('CLOSET16.s.taught=1');await wait(700);   /* else her mother calls her to the pegs from there */
+    await put(-.05,2.1,180,-.05);await door(false);await wait(200);const z0=await J('P.z');await page.evaluate(()=>__padAxis(1,-1));let z1=z0;for(let i=0;i<60&&z1<z0+3.2;i++){await wait(200);z1=await J('P.z')}await page.evaluate(()=>__padAxis(1,0));ok(z1>z0+3,'she walks out through it on the stick, and the door gives way: '+(z1-z0).toFixed(1)+' m');for(let i=0;i<40&&await J('(()=>{const h=CLOSET16.place().h,p=props.find(p=>p.tid==="door"&&islStructure81(p)===h);return p.sw119>.02})()');i++)await wait(200);ok(await J('(()=>{const h=CLOSET16.place().h,p=props.find(p=>p.tid==="door"&&islStructure81(p)===h);return p.open105===false&&p.sw119<.03})()'),'and it falls to behind her, as she found it');
+    const drawn=async(x,z)=>{await put(x,z,0,-.05);await wait(300);await paint();return J('HH.rooms16.M.get(CLOSET16.place().h).drew')};const near=await drawn(0,7),far=await drawn(0,17);ok(far<near&&near>0,'from far off less of it is drawn: '+near+' points near, '+far+' far');
     ok(await J('HH.rooms16.err')===null,'nothing went wrong inside');
   },
   async cold(X){

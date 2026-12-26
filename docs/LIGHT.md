@@ -16,6 +16,9 @@ extremely photo realistic on the water".
 5. The eye saw the floor of a wood and a noon beach alike. A camera does not.
 6. Water threw back the sun and the sky, but no fire, and no light came through a wave.
 7. The land faded into the haze between about 50 and 165 m, but everything standing on it between 40 and 78. A village at 80 m was a white cut-out in front of a clear hill.
+8. (Found and fixed 26 Dec.) Since 25 Dec every modelled person, and the clothes on them, stood in shade in full sun. The picture that holds the island's shade was on the same slot as
+   the picture of the skin's own relief, so a person read their shade out of their own skin. It now has slot 17 to itself (15 on a machine with fewer than 18), and `tests/true-light.cjs`
+   checks that neither shadow picture shares a slot with anything.
 
 ## What the real thing does
 
@@ -53,6 +56,9 @@ extremely photo realistic on the water".
   fade to ghosts.
 - **Homes' turf banks.** The cut upright face is lit as an upright face and shows its earth.
 - **The eye.** Opens in deep shade, closes in full sun, over about a second, and closes further when you look toward a low sun.
+- **People in a room.** Whoever stands inside a round house is lit by what the room is lit by: what they see of the open door and what comes back off the walls, the same sum as for the walls
+  (`HH.rooms16.within`, 055zzzzzzh), and the fire on top of that. Before, they had the sky outside and shone beside the hearth. A scene that sets its own light keeps it.
+- **A home's fire** burns in its hearth: the light of a round house stands in the flame, so posts, pots and people throw their shadows away from it. (It used to stand a step toward the door, and the hearth itself shaded the far wall.)
 - **Water.** Fires and lamps draw a broken path on it. Waves leaning toward you against a low sun glow green. Nets of light move over a shallow bed.
 
 - **One haze.** Homes, walls, stones, trees and people fade at the same distances as the ground they stand on.

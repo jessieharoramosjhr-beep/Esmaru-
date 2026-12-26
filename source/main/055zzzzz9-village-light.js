@@ -32,8 +32,14 @@ HH.light16 = (() => {
       for (const h of M.homes) dark(h.x, h.z, 5.1, 5, .6, 1.3); for (const t of treeCanopies) if (!t.felled) dark(t.x, t.z, .4, 3.4, .42, .9); const T = typeof DRAGON_TREE !== 'undefined' && DRAGON_TREE.inst; if (T) dark(T.x, T.z, 1.9, 5, .6, 1.3); }
     return M.open[x + z * SX];
   }
-  /* a home's light stands by its hearth, a step toward the door, and reaches out over the threshold */
-  function sources(src) { for (const L of src) for (const h of homes()) if (!h.open && Math.hypot(L.x - h.x, L.z - h.z) < 5.3 && Math.abs(L.y - h.g - 1.5) < 2.5) { L.x = h.x; L.z = h.z + 1.6; L.y = h.g + 1.75; L.r = 11.5; L.i *= 2.6; break; } return src; }
+  /* a home's light is its fire: in the flame itself where the room is a real one (055zzzzzzh), so what it lights and what stands in its way are true; in a ruin or before the room is made, a step toward the door */
+  const HT = [0, 0, 0, 0], hearth = h => { const R = HH.rooms16; if (!R || !R.on || R.err) return null; for (const m of R.M.values()) if (m.ok && m.hearth && m.cx === h.x && m.cz === h.z) { HT[0] = m.hearth[0]; HT[1] = h.g + 1.012 + .62; HT[2] = m.hearth[2]; HT[3] = m.lit; return HT; } return null; };
+  function sources(src) {
+    for (const h of homes()) { if (h.open) continue; const q = hearth(h); let got = null; for (const L of src) if (Math.hypot(L.x - h.x, L.z - h.z) < 5.3 && Math.abs(L.y - h.g - 1.5) < 2.5) { got = L; break; }
+      if (q && !q[3]) { if (got) got.i = 1e-4; continue; }   /* the hearth is out: no light comes from it */
+      if (!got) { if (!q) continue; src.push(got = { x: 0, y: 0, z: 0, r: 0, c: [1, .55, .24], i: .1, ph: h.x * 3.1 }); }   /* burning, whoever is out or asleep */
+      got.x = q ? q[0] : h.x; got.z = q ? q[2] : h.z + 1.6; got.y = q ? q[1] : h.g + 1.75; got.r = 11.5; got.i = q ? .72 + got.i : got.i * 2.6; }   /* got.i comes in as .6 for a house awake, .17 for one asleep, its fire banked */
+    return src; }
   /* the wall each light has to pass */
   function walls(PL, PH, n) { const H = homes(); for (let i = 0; i < n; i++) { const o = i * 4; PH[o + 2] = 0; let b = null, bd = PL[o + 3] + RW; for (const h of H) { if (h.open) continue; const d = Math.hypot(PL[o] - h.x, PL[o + 2] - h.z); if (d < bd) { bd = d; b = h; } } if (b) { PH[o] = b.x; PH[o + 1] = b.z; PH[o + 2] = RW; PH[o + 3] = b.g; } } }
   return { casters, open, sources, walls, homes };

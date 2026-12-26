@@ -129,7 +129,7 @@ HH.village16=(()=>{
     if(!run||!stepping||!e?.v)return null;
     const p=run.p;if(!run.day2)return null;
     const s=run.stage.people[e.v.name];if(!s)return null;
-    if(e.v.name==='Mira Vale'&&p.flags?.ground)return null;
+    if(e.v.name==='Mira Vale'&&(p.flags?.ground||HH.closet16?.leading?.()))return null;   // or she is in the house, by the pegs (055zzzzzzg)
     const h=hourOf(p.tod);if(h<8||h>=LATE)return null;
     return s;
   }
@@ -200,7 +200,7 @@ HH.village16=(()=>{
   // The anchor test without the stepping flag, for the draw (which runs in render, outside the step).
   function anchorOf2(name){
     const p=run.p,h=hourOf(p.tod);
-    if(name==='Mira Vale'&&p.flags?.ground)return false;
+    if(name==='Mira Vale'&&(p.flags?.ground||HH.closet16?.leading?.()))return false;
     return h>=8&&h<LATE;
   }
   // Dara's door post: a driftwood post by the door; on the kept route her ferry knot on it, two passes and a pull
