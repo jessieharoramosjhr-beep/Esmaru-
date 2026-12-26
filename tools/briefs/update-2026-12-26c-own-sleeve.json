@@ -1,0 +1,33 @@
+{
+ "label": "E S M A R U   /   26 DECEMBER 2026   •   HIS OWN SLEEVE",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "The arm before your eyes",
+   "sections": [
+    ["What was wrong", "In first person Mateo's arm came out of a plain rolled tube, so he looked bare-armed in a doublet whose sleeve goes to the wrist. It is the piece of him the player sees most."],
+    ["Now", "The arm wears the sleeve he has on: the same sewn wool as from outside, with its weave, seams and buttons, and the linen of his shirt at the wrist. Mud, blood and water show on it.", "qa/own-sleeve/3-fists.jpg"],
+    ["The dyes, measured on the drawing", "The red of the doublet was more than twice too light, the coat too green, the hose and the cap grey. Each is set now by its lightness next to the linen on the same drawing: dark madder red, brown with a little green, dark brown. Dye any cloth this way: against the white in its own picture, never by eye."],
+    ["Not there yet", "His clothes still lie too smooth on the arms, the coat's edges are ragged and the pouch is too big. They are to be cut again on his new body."]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "First person: his sleeve, and his elbow",
+   "sections": [
+    ["What you see", "The arm in view wears what he wears. In the river it is bare. The peasant's tunic keeps the rolled sleeve."],
+    ["After a fist fight", "When he took a tool up again after using his fists, the forearm pointed at the eye and filled the corner of the screen from then on. Mended: tool, fists and tool again give the same steady view."],
+    ["Checked on the pad", "Axe in hand, guard on LT, bare fists, a punch on RT, the axe again, looking down, dirty and bloody, tunic and back."]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "OWNSLEEVE16",
+   "sections": [
+    ["Module", "055zzz7t puts the arms of the worn set (WEAR16) on the forearm that 055t has just drawn. The skin of the arm is built only as far as the cuff. One more draw for each arm in view; no new pictures, nothing made per frame."],
+    ["Layers", "A coat that ends at the shoulder is left out of the arm's list, and what lies under it is drawn whole. Both together cut through each other."],
+    ["Cuffs", "tools/wear/pack.py lays down linen that sticks out at a wrist, for a set that asks with CUFF."],
+    ["Test", "tests/own-sleeve.cjs, First Light on the virtual pad. Pictures in qa/own-sleeve."]
+   ]
+  }
+ }
+}

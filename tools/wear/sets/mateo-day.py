@@ -11,6 +11,7 @@ WHO = 'mateo'
 FINE, NEAR, FAR = 1.0, 14000, 4200
 LEARN = False          # in the nine poses of LEARN the close layers drag each other out of place (sleeves 10-20 cm): he is cut standing, like gil-day
 JSON = {'sweat': .35}
+CUFF = 'white linen'  # what is gathered at his wrists: its pleats are laid down round them (pack.py, cuffs)
 PIT = (1.12, 1.36, .10, .015)  # m: under his arms, between these heights, this far from the middle and no further to the front, the doublet is closed all round (under.py, pit)
 CLOSED = (.13, 1.02)  # m: joined hose, closed all round between ankle and waist
 JOIN = .004          # m: the patches of his skin are one skin, so what the hose, the doublet and the boots cover is not drawn (pack.py, hidden)
@@ -18,10 +19,11 @@ JOIN = .004          # m: the patches of his skin are one skin, so what the hose
 
 def cut(S, B):
     lin = Fabric('white linen', 'linen', dye=(.50, .46, .385), wear=.35, weight=150, bend=1.1, hem=.6, trans=.35)
-    red = Fabric('madder wool', 'fulled', dye=(.118, .024, .018), dye2=(.215, .078, .056), wear=.6, weight=320, bend=14., thick=1.3, hem=1.4, sheen=.12)      # sheen: low, or the fibres' pale shine turns the dark dyes grey in the game's light
-    grn = Fabric('brown-green wool', 'fulled', dye=(.054, .043, .020), dye2=(.125, .100, .062), wear=.7, weight=400, bend=14., thick=1.5, hem=1.8, sheen=.12)
-    hos = Fabric('dark brown twill', 'twill', dye=(.036, .020, .015), dye2=(.090, .058, .042), wear=.5, sheen=.04)
-    fel = Fabric('fulled cap', 'fulled', dye=(.034, .020, .014), dye2=(.085, .055, .042), wear=.6, weight=480, sheen=.06)
+    # the dyes are measured on the drawing (docs/concepts/mateo/outfit-sheet.png): each cloth's light against that of the linen beside it, 26 Dec 2026
+    red = Fabric('madder wool', 'fulled', dye=(0.068, 0.0165, 0.0115), dye2=(.215, .078, .056), wear=0.6, weight=320, bend=14., thick=1.3, hem=1.4, sheen=.12)      # sheen: low, or the fibres' pale shine turns the dark dyes grey in the game's light
+    grn = Fabric('brown-green wool', 'fulled', dye=(0.048, 0.033, 0.019), dye2=(.125, .100, .062), wear=0.6, weight=400, bend=14., thick=1.5, hem=1.8, sheen=.12)
+    hos = Fabric('dark brown twill', 'twill', dye=(0.032, 0.0155, 0.011), dye2=(.090, .058, .042), wear=0.38, sheen=.04)
+    fel = Fabric('fulled cap', 'fulled', dye=(0.043, 0.02, 0.0135), dye2=(.085, .055, .042), wear=0.25, weight=480, sheen=.06)
     lea = Fabric('boot leather', 'leatherworn', dye=(.046, .024, .013), dye2=(.105, .062, .036), wear=.6); bel = Fabric('belt leather', 'leatherworn', dye=(.052, .022, .010), dye2=(.120, .060, .030), wear=.6)
     sole = Fabric('sole', 'leather', dye=(.024, .015, .010)); brass = Fabric('brass', 'metal', dye=(.36, .235, .085), rough=.42); iron = Fabric('steel', 'metal', dye=(.30, .29, .275), rough=.38); thong = Fabric('thong', 'cord', dye=(.060, .032, .016)); grip = Fabric('grip', 'leather', dye=(.030, .016, .010))
     w = B.waist_y; y = w - 4.

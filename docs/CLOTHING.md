@@ -249,6 +249,8 @@ History behind each piece: [CASTILIAN-DRESS.md](research/CASTILIAN-DRESS.md), se
 - **Known:** the red and the green come out paler than on the drawing; the front corners of the coat's hem hang unevenly; the sole of the boot is a little shorter than the toe.
 - **Not made yet:** the lord's outfit.
 
+- **From his own eyes** (26 Dec): the arm in first person wears this same doublet sleeve, linen and all (`docs/HANDS.md`, OWNSLEEVE16).
+
 ## Why he looked huge in clothes, and what was done (25 Dec, TAILOR16)
 
 Jessie, 25 Dec 2026: *"Why does he look so big whenever he has clothes on? I feel like the clothes make him look huge."* Because they were:

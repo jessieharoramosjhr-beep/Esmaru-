@@ -142,12 +142,23 @@ terrain, sea and sky, the mission shots (see "Still to do, in the order planned"
   - `tests/beard-look.cjs`: ALL PASS, 16 checks, the goatee and three uneven beards with it. `tests/eagle-eye.cjs`: ALL PASS, 19 checks. These two and `beard.cjs` ran on the newest merge (Himal, true light, the plants, the supper).
   - One merge earlier: `tests/mateo-model.cjs lab`, `tests/alvaro-outfit.cjs` (its bath check skipped itself: not standing in water there) and `tests/dragon-tree.cjs`: ALL PASS. `tests/smooth-frame.cjs`: 12 pass, one line fails, "redraw the sun shadow lazily (NaN drawn, NaN skipped)"; it failed before the beard too (the test's own time limit; mended 26 Dec).
   - In the running game, by small scripts and looked at: growth over 14 days, Lisuna straight after him (bare face, no beard row, his length waits), death with a long beard, cap on and off, other outfits, wet, salted and bloody, lowest quality, a phone's screen upright and on its side.
-  - `tests/story.cjs` ALL PASS on the live build, 26 Dec. **Not run through after joining:** `tests/gil.cjs` (it passed on the gameplay half alone).
+  - `tests/story.cjs` ALL PASS on the live build, 26 Dec. `tests/gil.cjs` ALL PASS on it too (15).
   - **Not tried:** a real phone, a real controller, a real graphics card, a real finger on the glass. The scraping sounds were never listened to. A shave takes about a second a stroke; nobody has judged the feel of it.
 - **Seen, not from the beard, not mended:** a scene opened from the list of actions shows the pad's gold ring round its words until the next press. When the days of a moustache and tuft are over it turns into a natural beard with bare cheeks, another file, so its form changes at a glance.
 - **Next:** 1. apply the brief pages (`tools/briefs/lead_page.py`); 2. lip, chin and cheeks cut each to a length the player picks, as in the game Jessie named; 3. a barber on the island, and shaving for other men; 4. HAIRGROW16.
 - **After the last merge** (26 Dec): parts 1 to 3 of `tests/beard.cjs` run again on the version that went live, 37 checks pass; title screen opened.
 - **Seen while testing, not from the beard, and mended on 26 Dec:** his and Gil's skin was yellow and flat by day after the merge with the true light (see True light, above). `qa/beard/play.jpg` was taken again after it.
+
+## His own sleeve in first person, and the dyes of his clothes, 26 Dec: LIVE on `main`
+
+- **Why:** the arm before the player's eyes was a rolled tube, so Mateo looked bare-armed in his doublet all through play. Found while checking his clothes; no words of Jessie's about it.
+- **Built:** OWNSLEEVE16 (`source/main/055zzz7t-own-sleeve.js`), asked by `drawJob0` in `055t-hands.js`. It draws the arms of the set he wears (WEAR16) on the forearm 055t has just made. How it works: `docs/HANDS.md`.
+- **Mended with it:** the forearm that pointed at the eye after every fist fight (055t kept the fist's elbow for the tool); a pleat of the wrist's linen that stood off like a thorn (`cuffs()` in `tools/wear/pack.py`; in the live file only those 126 points were moved);
+  the coat's shoulder piece cutting through the sleeve at full reach (`some()` in `055zzz7k-wear.js`).
+- **The dyes** of `mateo-day` are measured on `docs/concepts/mateo/outfit-sheet.png`: each cloth's light against that of the linen beside it. The red was more than twice too light, the coat too green, hose and cap grey.
+- **Tests, 26 Dec:** `tests/own-sleeve.cjs` (new, First Light on the pad), `alvaro-outfit`, `smooth-frame` and `mateo-model` lab rows 2, 4, 8: ALL PASS. `hands` PART=pad: PASS (its way into the story and two waits were out of date: mended). No real phone tried.
+- **Known:** the cloth lies too smooth on his arms, the coat's edges are ragged, the pouch is too big, a faint ring shows on the breast of the doublet. **Next:** cut the whole outfit again from the drawing, on his new body (in work on the side), and the lord's clothes after it.
+- `055zzz7t` follows the clothes he has on in the river and in his wrap (bare arm) and falls back to the rolled sleeve for clothes without a sewn set.
 
 ## Mateo's hair grows, 25 and 26 Dec: LIVE on `main`
 
@@ -163,7 +174,7 @@ terrain, sea and sky, the mission shots (see "Still to do, in the order planned"
 - **Saves:** `hair16`, optional. An older save starts with the fifteen centimetres he lands with.
 - **Tests (software drawing, on a busy machine):**
   - `hair-grows` ALL PASS (7) and `hair-cuts` ALL PASS (56 checks, played on the pad: water, knife, butter, tie, Gil's shears, the settlers' and the Keilan's questions), both on this version, 26 Dec. `beard` ALL PASS (72 checks) on the same build.
-  - The standing checks on the live build (71f7c14), 26 Dec: `story` 18, `eagle-eye` 19, `smooth-frame` 13, `dragon-tree`, `people-look supper`: ALL PASS. `gil` not run after joining. No real phone tried.
+  - The standing checks on the live build (71f7c14), 26 Dec: `story` 18, `eagle-eye` 19, `smooth-frame` 13, `dragon-tree`, `people-look supper`, `gil` 15: ALL PASS. No real phone tried.
   - **Two waits were too short where the processor draws** and failed one run in three for no fault of the game. The first picture of the island holds the page for 70 to 110 seconds there (behind the title, and again at supper), most of it in the software renderer: `tests/wild-arrivals.cjs` and `tests/people-look.cjs` now wait up to 300 seconds, and the shadow step of `tests/smooth-frame.cjs` 180 (its "NaN" was a step that had not come back yet). How long that first picture takes on a real phone is not measured; the game makes its drawing programs one after another there, so it is worth looking at.
 - **Next:** 1. the same for the crew and the settlers, whose hair does not grow; 2. lines recorded; 3. a barber on the island.
 
