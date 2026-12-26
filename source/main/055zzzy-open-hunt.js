@@ -550,7 +550,7 @@ HH.openHunt16=(()=>{
         leg.hint=k.kind==='goat'?'Y / E · Lift it onto my shoulders     Hold Y · Dress it here':'Y / E · Pick it up'+(k.kind==='kid'?'     Hold Y · Dress it here':'');
         if(yDown){holdY+=Math.min(dt,.05);if(holdY>.45&&k.kind!=='lizard'&&k.kind!=='meat'){dressing=ki;dressT=0;holdY=0;return true}}
         else{
-          if(holdY>0&&(holdY<=.45||k.kind==='lizard'||k.kind==='meat')){carry=ki;k.st='carried';meat=k.kind==='meat';POSE.k='';holdY=0;return true}
+          if(holdY>0&&(holdY<=.45||k.kind==='lizard'||k.kind==='meat')){carry=ki;k.st='carried';if((k.kind==='goat'||k.kind==='kid')&&!k.red){k.red=1;HH.mark16?.shoulders?.(k.kind==='kid'?.5:1)}meat=k.kind==='meat';POSE.k='';holdY=0;return true}
           holdY=0;
         }
         return yDown||use;

@@ -746,6 +746,8 @@ HH.lisunaDays=(()=>{
         if(r==='herded')return HH.roundUp16.finish(ctx,open.goats,stage,view,()=>{open.save();free(id,true)});
         if(r==='closet:asha')return HH.closet16.braids(ctx,stage,view,()=>{open.save();free(id,true)});
         if(r==='closet'||r==='closet:lesson'||r==='closet:knows')return HH.closet16.play(ctx,stage,view,r==='closet:knows'?'knows':r==='closet:lesson',()=>{open.save();free(id,true)});   // 055zzzzzzg
+        if(typeof r==='string'&&r.startsWith('cape:'))return HH.capeBack16.play(r,{ctx,stage,view,at3,SEEN,T,knock,id,site,sea:last.sea,free},()=>{open.save();free(id,true)});   // her father's cape is gone: three ways to be warm again (055zzzzzzr)
+        if(typeof r==='string'&&r.startsWith('mark:'))return HH.mark16.play(r,ctx,stage,()=>{open.save();free(id,true)});   // blood on what she wears (055zzzzzzi, 055zzzzzzp)
         if(r==='mill')return HH.mothersStone16.play(ctx,HH.birthday16.clearing(L.start),stage,view,()=>{open.save();free(id,true)});
         if(r==='seen'){
           const again=skip=>{
@@ -1367,7 +1369,7 @@ HH.lisunaDays=(()=>{
   const check=HH.firstStrand.check;
   HH.firstStrand.check=function(shore){
     const before=!!shore?.aulinai?.found,r=check.apply(this,arguments);
-    if(!before&&shore?.aulinai?.found&&shore.lisuna?.strand==='cape')toast('firstStrand2',shore.lisuna.strandWith==='leaves'?'Someone has laid palm leaves over her face, with a stone on every corner.':'Someone has laid a goatskin cape over her face. It has been weighted at the corners with stones.',7000);
+    if(!before&&shore?.aulinai?.found&&shore.lisuna?.strand==='cape'&&shore.lisuna.strandWith!=='none')toast('firstStrand2',shore.lisuna.strandWith==='leaves'?'Someone has laid palm leaves over her face, with a stone on every corner.':'Someone has laid a goatskin cape over her face. It has been weighted at the corners with stones.',7000);
     return r;
   };
   HH.on('extLoad:after',()=>{cacheDay=-1},{id:'lisuna-days/load',owner:'claudeA',order:180298});

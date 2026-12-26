@@ -127,6 +127,31 @@ and skirt also interchangeable", "she should be able to change her hairstyles, c
   hot to run in on a warm day. Her old outfit is exactly as warm as before, so nothing changes for an old save.
 - **Save:** `clothes16` and `closet16`, both optional. A save from before this wakes up in the old outfit. Test: `tests/closet.cjs`.
 
+### Blood on them (26 Dec, `055zzzzzzi-marks.js` and `055zzzzzzp-marks-seen.js`)
+Jessie, 25 Dec, on the question of what blood on her clothes should do: "People ask, and she can hide it (Recommended)". She can tell the truth, lie, wash it out, or change and leave the clothes where somebody might find them.
+- **It stays with the thing it landed on.** Every top and skirt keeps its own stains. Take the stained top off and they go on the peg with it; put it on again and they are back on her.
+- **Where it comes from:** opening a goat reddens both hands to the wrist, her lap and the hip she wipes a palm on, with drops up the front [G]. Her own cuts and a man's blood land where the body and the blow put them (055zzzzzh).
+- **People see it.** Ralena, Asha, Oren, Dara, Ivo and Nessa turn to her when she comes near and say so, once for a stain. Y answers: the truth, "It's goat", or nothing. Walking on is an answer too. Oren counted his goats that morning, Dara
+  reads which way it ran, Ralena knows her and Nessa skins goats, so with them a false "goat" does not hold; Asha and Ivo let it pass. All of them remember it, and it moves their warmth and trust.
+- **Water takes it out.** Kneeling at the spring or the sea, a stroke for every A. Fresh, nearly all of it goes. After some hours a brown shadow stays, less in leaves, more in her old woven outfit. When it was a man's she goes on scrubbing
+  after it is gone, until the player stops her.
+- **Hung up stained, it can be found.** After some hours her mother stands in the house with it in her hands: "This was behind the others." Nessa, who works hides and keeps secrets, takes it for the night and gives it back clean.
+- **What is known and what is a guess.** [S] Fresh blood is easier to take out than dry blood. [S] In a washing trial on stained pillowcases hot water did better than cold, and heat only did harm while the blood was fresh
+  (https://pmc.ncbi.nlm.nih.gov/articles/PMC27558), so "always cold water" is a rule for fresh blood. [S] How much comes out depends on how wet it still is, on the cloth and on the way it is washed
+  (https://news.flinders.edu.au/blog/2026/03/03/crime-scene-investigations-put-to-the-test/). [G] Everything about goat hide, palm leaf and rush, sea water, the hours, how much is left, ash as a cleaner, and every number. **Gap:** no source
+  was found that tested blood on hide, leaf or rush, or in sea water.
+- **Save:** `marks16`, optional. Test: `PART=marks`, `PART=asked` and `PART=found` of `tests/closet.cjs`.
+
+### When the cape is gone: three ways back to one (26 Dec, `055zzzzzzr-cape-back.js`)
+Jessie, 25 Dec, asked what happens then: "All of the above". Until one of these has happened she is cold, and in wind or rain her arms go round herself.
+- **Given.** Shivering near Oren, she is asked where her father's is. He takes his own off and puts it round her. She keeps it, or says no by handing it back. While she has his he goes without, and he says he will sleep in the middle of the goats.
+- **Made.** Two goat hides she brought home herself are pegged out to dry on level ground near the door, skin side up. She and Ralena sew them, a stitch for every A. It is new, pale and stiff, and it doesn't smell of him.
+- **Taken back.** She goes to the beach, lifts the stones off and takes her father's cape from Aulinai's face. She can lay palm leaves there instead, or not. Her mother sees it on her and knows.
+- **In the closet** the three hang on the same peg and have their own look: her father's dark hide, Oren's big fleece, the new sewn one.
+- **What is known and what is a guess.** [S] The tamarco was sewn from goat or sheep hide worked very soft, with goat gut or thongs, using bone awls (source under "History behind it" below). [G] Pegging the hides out on the ground to dry, two hides to a cape, how long
+  it takes, who gives what to whom, and every line said.
+- **Save:** `closet16.other` and `prep16.cape16`, both optional. Test: `PART=given`, `PART=sewn` and `PART=takenback` of `tests/closet.cjs`.
+
 **Jessie's answers for what comes next (25 Dec):** Ralena teaches her to change the morning after the supper, but the closet already works for a player who knows. She and Aulinai made the matching dresses together; she stopped wearing
 hers when Aulinai went missing, it hangs in the closet from the start, and Ralena notices if she wears it after Aulinai is found. Hair: some styles free, some taught (Asha the braids, Ralena the pinned braid), the mourning cuts earned by a
 loss and her choice. Clothes matter for weather and people. The cape was her father's, too big for her. If it is gone: she is cold until somebody gives her theirs, or makes one from goat hides, or goes back and takes it off

@@ -13,7 +13,7 @@
    Performance: five numbers for each hand, a dozen for the bodies; nothing is made while it plays. */
 (() => {
   const L = HH.lastLine16, R = HH.reach16, T16 = HH.lastThings16; if (!L || !R) return; const TAU = 6.28318, K = L.kneel, HER = L.body, cl = (v, a, b) => v < a ? a : v > b ? b : v, ss = t => { t = cl(t, 0, 1); return t * t * (3 - 2 * t); };
-  let B = null, NOW = null, clock = 0, last = 0, acting = false, mum = false, near = -1, cam = 'two', camT = 0, tapT = 9, tapN = 0, wool = 0, cover = '', stones = 0, knock = null, fightT = 0; const BRING = { roll: -.6, out: .1, wrist: .1 };
+  let B = null, NOW = null, clock = 0, last = 0, acting = false, mum = false, near = -1, cam = 'two', camT = 0, tapT = 9, tapN = 0, wool = 0, cover = '', stones = 0, aside = 0, knock = null, fightT = 0; const BRING = { roll: -.6, out: .1, wrist: .1 };
   /* what comes a moment into a beat. If the beat is hurried on, it happens all the same */
   const LATER = [], later = (t, fn) => LATER.push({ t, fn }), flush = () => { while (LATER.length) LATER.shift().fn(); };
   /* ---------- the slow numbers: each goes where it is sent and gets there softly ---------- */
@@ -120,11 +120,12 @@
   /* ---------- the scene ---------- */
   L.play = x => {
     L.args = x;
-    const { ctx, stage, view, at3, SEEN, T, id, site, sea, free } = x, { story, el, island } = ctx; mum = L.heard === 'ralena'; B = L.lies(site); if (!K.y) L.kneelAt(P.x, P.z); L.clear(); story.strandHeard = L.heard; knock = x.knock;
+    const { ctx, stage, view, at3, SEEN, T, id, site, sea, free } = x, { story, el, island } = ctx; mum = L.heard === 'ralena'; B = L.lies(site); if (!K.y) L.kneelAt(P.x, P.z); L.clear(); if (x.back) { mum = false; L.kneelAt(P.x, P.z); } else story.strandHeard = L.heard; knock = x.knock;
     { const l = Math.hypot(sea[0], sea[1]) || 1; L.sx = sea[0] / l; L.sz = sea[1] / l; L.seaBack = Math.atan2(-L.sx, -L.sz); } NOW = { tod: id === 'spring' ? .46 : .52, grade: 'none', amb: 1.1, lens16: 1 }; NOW.tod = sunny(NOW.tod); const tod0 = NOW.tod; let passing = 0;
-    for (const n in START) slow(n, START[n]); for (const n in H) { const h = H[n]; h.k = h.kt = 0; h.u = h.fu = 1; h.at = ''; h.fr = h.ft = 'rest'; h.p.fill(0); h.was.fill(0); } clock = 0; last = 0; near = -1; { const q = side() > 0 ? 1 : 0; H.r.s = H.mr.s = q; H.l.s = H.ml.s = 1 - q; MYBELT[0].off[0] = q ? -.10 : .10; } cam = mum ? 'hold' : 'two'; camT = 0; tapT = 9; wool = 0; cover = ''; stones = 0; LATER.length = 0; SH.key = ''; SH.c = 0; HER.turn = K.n * .42; FC.lid = .36;
+    for (const n in START) slow(n, START[n]); for (const n in H) { const h = H[n]; h.k = h.kt = 0; h.u = h.fu = 1; h.at = ''; h.fr = h.ft = 'rest'; h.p.fill(0); h.was.fill(0); } clock = 0; last = 0; near = -1; { const q = side() > 0 ? 1 : 0; H.r.s = H.mr.s = q; H.l.s = H.ml.s = 1 - q; MYBELT[0].off[0] = q ? -.10 : .10; } cam = mum ? 'hold' : 'two'; camT = 0; tapT = 9; wool = 0; cover = ''; stones = 0; aside = 0; LATER.length = 0; SH.key = ''; SH.c = 0; HER.turn = K.n * .42; FC.lid = .36;
+    if (x.back) { cover = 'cape'; stones = 2; slow('lids', 1); FC.lid = 1; if (story.strandCloth) slow('fist', .12); wool = story.strandCloth ? 3 : 0; cam = 'two'; }
     FACE.x = B.x + B.ax * .54; FACE.z = B.z + B.az * .54; FACE.y = c117Gy(FACE.x, FACE.z); SPOT.stone.x = B.x + B.ax * .80 + nx() * .36; SPOT.stone.z = B.z + B.az * .80 + nz() * .36;
-    go(H.r, 'cheek', .01, 'half'); H.r.k = 1; go(H.l, 'shoulder', .01, 'half'); H.l.k = 1; island.place({ x: K.x, y: K.y, z: K.z }, { x: B.x, z: B.z });
+    go(H.r, x.back ? 'lap' : 'cheek', .01, 'half'); H.r.k = 1; go(H.l, x.back ? 'lap' : 'shoulder', .01, 'half'); H.l.k = 1; island.place({ x: K.x, y: K.y, z: K.z }, { x: B.x, z: B.z });
     stage(h => {
       const now = performance.now() * .001, dt = last ? cl(now - last, 0, .1) : .016; last = seen = now; if (!acting) advance(dt); if (passing) { NOW.tod = Math.min(tod0 + .20, NOW.tod + dt * .030); }
       dna.me = c117Dna('Lisuna').dna; dna.mum = c117Dna('Mira Vale').dna; const wh = R.watch(HER.dna || c117Dna('Aulinai').dna), wm = R.watch(dna.me); W.her = R.of(HER.dna) || null; W.me = R.of(dna.me) || null; if (mum) { R.watch(dna.mum); W.mum = R.of(dna.mum) || null; }
@@ -132,7 +133,8 @@
       L.put(site, FC); HER.jolt = 0; HER.turn = K.n * (.42 * g('face') - .22 * (1 - g('face'))); HER.pose = 'lastLie16k'; HER.held = wool < 2 ? ALL3 : TWO;   /* a little red shows between her fingers from the start, for whoever looks */ FC.lid = .36 + .64 * g('lids'); FC.jaw = .2 - .1 * g('lids');
       if (near >= 0) { const f = g('fist'); R.fingers(HER.dna, near, 'limp', 'fist', f); R.fingers(HER.dna, 1 - near, 'limp', 'limp', 1); if (g('bring') > .001 && W.her) { on(W.her, 0, 0, .24, 0); R.hand(HER.dna, 1 - near, V[0] + nx() * (.11 - .11 * ss(g('laid'))), B.y + .37 - .125 * ss(g('laid')) + .04 * Math.sin(Math.PI * ss(g('bring'))), V[2] + nz() * (.11 - .11 * ss(g('laid'))), ss(g('bring')), BRING); } }
       T16.tracks(B, sea); T16.stone(0, SPOT.stone.x, c117Gy(SPOT.stone.x, SPOT.stone.z) + .035, SPOT.stone.z, .6, 1);
-      if (cover) { const q = cloth(), on1 = g('low') > .96; c117Put(cover === 'cape' ? 'lastCape16' : 'lastLeaves16', c117TRS(q.x, q.y, q.z, K.yaw)); if (on1) for (let i = 0; i < 4; i++) { if (i === 3 && stones < 2) continue; const u = i & 1 ? .27 : -.27, v = i > 1 ? .25 : -.27, c = Math.cos(K.yaw), s = Math.sin(K.yaw), X = FACE.x + c * u + s * v, Z = FACE.z - s * u + c * v; T16.stone(i % 3, X, c117Gy(X, Z) + .025, Z, i * 1.7, .44); } }
+      if (cover) { const q = cloth(), on1 = g('low') > .96 && !aside; c117Put(cover === 'cape' ? 'lastCape16' : 'lastLeaves16', c117TRS(q.x, q.y, q.z, K.yaw)); if (on1) for (let i = 0; i < 4; i++) { if (i === 3 && stones < 2) continue; const u = i & 1 ? .27 : -.27, v = i > 1 ? .25 : -.27, c = Math.cos(K.yaw), s = Math.sin(K.yaw), X = FACE.x + c * u + s * v, Z = FACE.z - s * u + c * v; T16.stone(i % 3, X, c117Gy(X, Z) + .025, Z, i * 1.7, .44); } }
+      if (aside) for (let i = 0; i < 4; i++) { const u = i & 1 ? .40 : -.40, v = i > 1 ? .33 : -.36, c = Math.cos(K.yaw), s = Math.sin(K.yaw), X = FACE.x + c * u + s * v, Z = FACE.z - s * u + c * v; T16.stone(i % 3, X, c117Gy(X, Z) + .025, Z, i * 1.7 + .6, .44); }   /* the stones she took off, lying where she put them */
       reach(H.l, dna.me); reach(H.r, dna.me); c117Cast('Lisuna', K.x, c117Gy(K.x, K.z), K.z, K.yaw, 'lastMe16k', (faces(h), SAYS.held = wool === 3 ? MYBELT : null, SAYS)); if (wool === 2 && W.me) { on(W.me, H.l.s ? 21 : 19, H.l.s ? -.028 : .028, -.122, -.012); c117Put('lastStrip16', c117TRS(V[0], V[1], V[2], K.yaw + .25 * Math.sin(clock * 1.7) + .1 * Math.sin(clock * 4.1))); }   /* it hangs from her fingers, whatever her hand does */ if (stones === 1 && W.me) { on(W.me, H.r.s ? 21 : 19, 0, -.10, 0); T16.stone(0, V[0], V[1] - .035, V[2], 5.1, .44); }
       if (mum) { const N1 = ss(g('near')), d = .92 - .70 * ss(g('mdown')) - .38 * N1, c = Math.cos(K.yaw), q = -Math.sin(K.yaw), e = side() * (.10 + .10 * (1 - ss(g('mdown'))) + .27 * N1), X = K.x + nx() * d + c * e, Z = K.z + nz() * d + q * e; reach(H.ml, dna.mum); reach(H.mr, dna.mum); c117Cast('Mira Vale', X, c117Gy(X, Z), Z, K.yaw, 'lastMum16k', SAYM); }
       const y = (K.y + B.y) / 2; at3(SEEN[0], K.x, y + 1.0, K.z); at3(SEEN[1], B.x, B.y + .3, B.z); if (shoot(h, dt)) return; NOW.lens16 = 1; view(h, 'strand', at3(T, (K.x + B.x) / 2, y + .58, (K.z + B.z) / 2), 2.9, .74, c117Yaw(sea[0], sea[1]), .42, 2);
@@ -166,8 +168,19 @@
     const looks = [
       ['', '', 4.6, () => { cut('ground'); to('turn', -.5 * K.n, 1.2); to('nod', -.05, 1.2); }, 'prints'],
       ['', '', 3.6, () => { cut('wrist'); to('turn', 0, 1); to('nod', -.24, 1); to('lean', -.86, 1.2); go(H.l, 'wrist', 1.1, 'half'); }, 'cord']];
-    run([...(mum ? held : alone), ...looks], () => ask([['Turn her other hand over.', braid]]));
+    if (x.back) back(); else run([...(mum ? held : alone), ...looks], () => ask([['Turn her other hand over.', braid]]));
 
+    /* she came back for her father's cape (055zzzzzzr): the stones, the cloth, the face under it, and what she can say */
+    function back() { run([
+      ['', '', 2.6, () => { cut('two'); to('nod', -.24, 1); later(.5, () => go(H.r, 'corner', .9, 'cup', .05)); later(1.6, () => { stones = 1; go(H.r, 'lap', 1.0, 'cup', .10); }); }, 'the first stone'],
+      ['', '', 3.6, () => { aside = 1; stones = 0; go(H.l, 'edgeL', .8, 'half', .06); go(H.r, 'edgeR', .8, 'half', .06); later(1.1, () => { to('low', 0, 1.7); to('lean', -.50, 1.7); }); }, 'lifts it'],
+      ['', '', 3.6, () => { cover = ''; HH.capeBack16.regain(story, 'none'); go(H.l, 'lap', .3, 'half'); go(H.r, 'lap', .3, 'half'); cut('face'); }, 'her face'],
+      ['Lisuna', '“I’m so cold.”', 4.0, () => { cut('two'); go(H.l, 'hair', .4, 'fist', 0); go(H.r, 'lap', .4, 'half'); to('lean', -.44, 1.2); to('nod', -.30, 1.2); }, 'so cold'],
+      ['Lisuna', '“I’m sorry.”', 4.4, () => { go(H.r, 'cheek', 1.2, 'half', .08); to('lean', -.62, 1.4); }, 'sorry']],
+      () => ask([['Cover her with palm leaves.', () => { HH.capeBack16.regain(story, 'leaves'); run([
+        ['', '', 3.6, () => { cover = 'leaves'; slow('low', 0); go(H.l, 'edgeL', .5, 'half', 0); go(H.r, 'edgeR', .5, 'half', 0); cut('two'); to('lean', -.52, .6); later(1.1, () => { to('low', 1, 1.6); to('lean', -.72, 1.6); }); }, 'covers'],
+        ['', '', 3.2, () => { aside = 0; stones = 1; go(H.r, 'corner', 1.2, 'cup', .10); go(H.l, 'hair', 1.4, 'fist'); later(1.7, () => { stones = 2; go(H.r, 'lap', 1.2, 'half'); }); }, 'stones']], up); }],
+        ['Get up.', () => { R.clear(); free(id, true); }]])); }
     function braid() { story.strandBraid = true; run([
       ['', '', 2.3, () => { cut('arm'); to('lean', -.98, 1.1); to('nod', .02, 1); go(H.r, 'arm', 1.1, 'half', .08); go(H.l, 'shoulder', 1.2, 'half'); }, 'takes it'],
       ['', '', 4.0, () => { to('bring', 1, 1.3); to('lean', -.80, 1.5); later(1.9, () => go(H.r, 'braid', .8, 'half')); }, 'turns it'],

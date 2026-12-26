@@ -96,6 +96,8 @@ HH.acted16 = (() => {
       case 'throat': on(M, 1, 0, .20, -.10); c.roll = .3; c.out = .4; c.wrist = -.35; return true;
       case 'shoulder': { const L = M[3 * 16 + 12], Lz = M[3 * 16 + 14], q = own ? (s ? 3 : 5) : Math.hypot(L - me.x, Lz - me.z) < Math.hypot(M[5 * 16 + 12] - me.x, M[5 * 16 + 14] - me.z) ? 3 : 5; on(M, q, 0, .02, 0); V[1] += .055; V[0] += (own ? 0 : nx) * .03; V[2] += (own ? 0 : nz) * .03; c.roll = .8; c.out = .2; c.wrist = -.3; return true; }
       case 'arm': { const q = own ? (s ? 4 : 6) : near(M, me, 4, 6), a = q * 16, b2 = (q === 4 ? 19 : 21) * 16; V[0] = M[a + 12] * .5 + M[b2 + 12] * .5; V[1] = M[a + 13] * .5 + M[b2 + 13] * .5 + .045; V[2] = M[a + 14] * .5 + M[b2 + 14] * .5; if (!own) { V[0] += nx * .02; V[2] += nz * .02; } else { V[0] += fx * .035; V[2] += fz * .035; } c.roll = .7; c.out = .3; return true; }
+      /* arms round herself: each hand on the other arm above the elbow. A place on her chest, not on the arm: two hands that each went after the other's arm chased each other up behind her (26 Dec) */
+      case 'hug': on(M, 1, -e * .200, s ? -.040 : .010, s ? -.100 : -.075); c.roll = .55; c.out = .05; c.wrist = -.2; return true;
       case 'wrist': { const q = own ? (s ? 19 : 21) : near(M, me, 19, 21); on(M, q, 0, .035, 0); V[1] += .03; c.roll = .7; c.out = .2; c.wrist = -.15; return true; }
       case 'hand': case 'left': case 'right': { const q = k === 'left' ? 19 : k === 'right' ? 21 : own ? (s ? 19 : 21) : near(M, me, 19, 21); on(M, q, 0, -.07, 0); V[1] += .035; c.roll = .9; c.out = .15; c.wrist = -.2; return true; }
       case 'knee': on(M, s ? 10 : 8, 0, .02, -.04); V[1] += .045; c.roll = 1; c.wrist = -.2; return true;
@@ -158,7 +160,7 @@ HH.acted16 = (() => {
   const SIDES = [0, .3, -.3, .6, -.6, .9, -.9, 1.25, -1.25, 1.6, -1.6];
   /* how much air there is round a lens there, up to .5 m; 0 or less: it can't stand there */
   /* the stones that line the way in to a round house (012) are drawn, and in none of the game's own checks: 1.84 m apart, as high as somebody sitting */
-  const stones = (x, y, z) => { for (const h of (typeof VLIGHT16 !== 'undefined' ? VLIGHT16.homes : [])) { const u = x - h.x, w = z - h.z - 4.75; if (w > -.1 && w < 2.45 && Math.abs(Math.abs(u) - .98) < .44 && y < h.g + 2.08) return true; } return false; };
+  const stones = (x, y, z) => { if (HH.stones16 && HH.stones16.at(x, y, z)) return true; for (const h of (typeof VLIGHT16 !== 'undefined' ? VLIGHT16.homes : [])) { const u = x - h.x, w = z - h.z - 4.75; if (w > -.1 && w < 2.45 && Math.abs(Math.abs(u) - .98) < .44 && y < h.g + 2.08) return true; } return false; };
   const past = (x, y, z, X, Y, Z) => { for (let i = 0; i < 9; i++) { const k = i / 9; if (stones(x + (X - x) * k, y + (Y - y) * k, z + (Z - z) * k)) return false; } return true; };
   function clear(x, y, z, X, Y, Z) { if (cameraBlocked63(x, y, z) || !lawLOS(x, y, z, X, Y + .02, Z) || !past(x, y, z, X, Y, Z)) return 0; let r = .5; for (let i = 0; i < 5; i++) { const h = i ? .34 : 0, a = i * 1.5708, px = x + Math.sin(a) * h, pz = z + Math.cos(a) * h; let g = c117Gy(px, pz); if (typeof ringGround === 'function') g = Math.max(g, ringGround(px, pz)); r = Math.min(r, y - g - .06); if (i && cameraBlocked63(px, y, pz)) r = Math.min(r, .16); } return r; }
   /* leaves are not walls: a crown overhead is no reason to stand back, twigs across the picture are a poor place */ const leaves = (x, y, z, X, Y, Z) => (typeof lisunaLensRoom === 'function' ? Math.max(-.6, Math.min(.4, lisunaLensRoom(x, y, z))) * .3 : 0) - (typeof lisunaGrowthBetween === 'function' && lisunaGrowthBetween(x, y, z, X, Y, Z) ? .5 : 0);
@@ -170,6 +172,7 @@ HH.acted16 = (() => {
   }
   /* the flat stones of the way to a door (012: one every .72 m, 7 cm thick): what is laid down there lies on them */
   const slab = (x, z) => { for (const h of (typeof VLIGHT16 !== 'undefined' ? VLIGHT16.homes : [])) { const w = z - h.z - 5.4; if (Math.abs(x - h.x) < .36 && w > -.28 && w < 2.44 && Math.abs(w - Math.round(w / .72) * .72) < .25) return .062; } return 0; };
+  E.air = clear; E.stones = stones;   /* for the scenes that choose where people stand (055zzzzzzp level) */
   let camAt = -1, camOk = false, camA = 0, lensT = 0; const C = new Float64Array(3);
   function shoot(cam) {
     const n = E.lensA; if (!n) return; const b0 = get(LEAD(n)); if (!b0.bones || !spot(n, b0, b0.h[1], null)) return; const X = V[0], Y = V[1], Z = V[2], d = (E.lensB || .8) * (1 - .06 * Math.min(1, (E.t - E.lensAt) / 5));
@@ -227,6 +230,6 @@ HH.acted16 = (() => {
   }, { id: 'poseBones:pose@acted16', owner: 'claudeA', order: 9100 });
   const SAVE = [0, 0, 0, 0];
 
-  return Object.assign(E, { lines, row, page, begin, run, sooner, now, close, apply, get, spot, V, things, MARK, by, name: w => NAME[w] || w, add: (r, o) => { for (const x of r) E.rows.push([x[0], { ...o, ...x[1] }]); }, beats: (r, near) => { for (const x of r) E.paras.push([x[0], x[1], x[2], x[3], x[4], near]); } });
+  return Object.assign(E, { lines, row, turnTo: page, begin, run, sooner, now, close, apply, get, spot, V, things, MARK, by, name: w => NAME[w] || w, add: (r, o) => { for (const x of r) E.rows.push([x[0], { ...o, ...x[1] }]); }, beats: (r, near) => { for (const x of r) E.paras.push([x[0], x[1], x[2], x[3], x[4], near]); } });
 })();
 /* ===================== [ACTED 16] END ===================== */
