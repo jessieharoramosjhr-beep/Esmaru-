@@ -15,7 +15,7 @@ from scipy.interpolate import CubicSpline
 import body as BD
 from body import Body, IDLE, SEW, S as step, mix, limbs
 
-ME = os.path.dirname(os.path.abspath(__file__)); WORK = os.environ.get('WEAR_WORK', '/tmp/claude-0/s/205418869059/scratchpad/team/wear/work'); D = np.float64
+ME = os.path.dirname(os.path.abspath(__file__)); WORK = os.environ.get('WEAR_WORK', os.path.join(ME, 'work')); D = np.float64
 KIND = dict(    # weight g/m2, thickness mm, bend 1e-5 N m, how hard it is to pull askew N/m, friction on skin; for the light: weave = metres of one picture tile, roughness, sheen
     fulled=dict(weight=430, thick=1.8, bend=4.5, shear=140, mu=.45, weave=.12, rough=.92, sheen=.35), twill=dict(weight=300, thick=1.0, bend=2.2, shear=70, mu=.4, weave=.10, rough=.85, sheen=.2),
     linen=dict(weight=165, thick=.45, bend=1.3, shear=60, mu=.35, weave=.08, rough=.8, sheen=.1), fustian=dict(weight=320, thick=1.0, bend=3.2, shear=110, mu=.4, weave=.0801, rough=.86, sheen=.22),

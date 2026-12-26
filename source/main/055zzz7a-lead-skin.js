@@ -264,7 +264,7 @@ vec3 lwLit(vec3 l,vec3 ng,vec3 v,float oc,float hs){vec3 su=(2.*lsHem(ng.y)+lsC)
  vec3 al=lsLin(c)*mix(1.,cl>.5?.5:uWat16.x>0.?1.:.80,uWet);ro=mix(ro,cl>.5?.45:uWat16.x>0.?ro:.20,uWet*.85);lsLight(vK.z);${der ? `lsNew=step(.5,uWat16.w);
  float wk=(uWat16.x+uWat16.z>.004&&uKind<1.5)?(1.-cl)*clamp(vK.x*3.-.2,0.,1.):0.;if(wk>0.){lwSet(vec3(vR16.x,vInjury.z,vR16.y),vP,n,ng,oc,1.-step(.5,uKind));lwL*=wk;lwC*=wk;al=mix(al,pow(max(al,vec3(1e-4)),vec3(1.11)),lwL*(1.-.5*lwC));lsWt=max(lwL,lwC)*.85;}` : ''}lsOil=uKind>.5?.15:mix(.15,lsOil,vOl);if(vC.w>-.9)lsCone(vC);
  vec3 l=cl<.01?lsSkin(al,n,ng,v,ro,oc,vK.y,vK.z,vK.w):cl>.99?lsCloth(al,n,v,ro,oc,uWet):mix(lsSkin(al,n,ng,v,ro,oc,vK.y,vK.z,vK.w),lsCloth(al,n,v,ro,oc,uWet),cl);
- if(uFade>0.&&uKind>.5&&uKind<1.5){float q=gl_FrontFacing?smoothstep(.06,.40,-dot(ng,v)):1.;if(q>0.)l=mix(l,al*vec3(1.,.62,.50)*min(.30,dot(l,vec3(.30,.59,.11))),q);}   // where a lifted shoulder is folded one looks between two lips of skin, whose smoothed faces look away from the eye: the dark of a crease, not a grey shine
+ if(uFade>0.&&uKind>.5&&uKind<1.5){float q=gl_FrontFacing?smoothstep(.06,.40,-dot(ng,v)):1.;if(q>0.)l=mix(l,al*vec3(1.,.74,.64)*clamp(dot(l,vec3(.30,.59,.11))*1.1,.42,.62),q);}   // where a lifted shoulder is folded one looks between two lips of skin, whose smoothed faces look away from the eye: the dark of a crease, not a grey shine
  ${der ? 'if(wk>0.&&lwL+lwC>.004)l=lwLit(l,ng,v,oc,mix(.35,1.,vK.w));' : ''}
  gl_FragColor=vec4(post(lsOut(l),vD),uAlpha);}`);
   };

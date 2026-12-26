@@ -249,7 +249,7 @@ History behind each piece: [CASTILIAN-DRESS.md](research/CASTILIAN-DRESS.md), se
 - **Known:** the red and the green come out paler than on the drawing; the front corners of the coat's hem hang unevenly; the sole of the boot is a little shorter than the toe.
 - **Not made yet:** the lord's outfit.
 
-- **From his own eyes** (26 Dec): the arm in first person wears this same doublet sleeve, linen and all (`docs/HANDS.md`, OWNSLEEVE16).
+- **From his own eyes** (26 Dec): the arm in first person wears this same doublet sleeve, linen and all (`docs/HANDS.md`, OWNSLEEVE16). Only the arm that is held up is drawn, and all of its sleeve goes with the upper arm: no shoulder can hold the arm the way a first-person view does, and with the joints of his shoulder it tore open at the elbow in a punch.
 
 ## Mateo's linen, next to the skin (26 Dec, WEAR16)
 

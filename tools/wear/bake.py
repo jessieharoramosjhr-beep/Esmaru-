@@ -14,7 +14,7 @@ from cut import C, f8, i4, WORK, Net, even
 from body import Body, IDLE, S as step
 
 ME = os.path.dirname(os.path.abspath(__file__)); NODE = os.environ.get('NODE', 'node')
-os.environ.setdefault('MESHOPT', '/tmp/claude-0/s/205418869059/scratchpad/esb/node_modules/meshoptimizer')
+os.environ.setdefault('MESHOPT', os.path.join(ME, 'node_modules/meshoptimizer'))
 mean = lambda of, a: np.stack([np.bincount(of, a[:, k]) for k in range(a.shape[1])], 1) / np.bincount(of)[:, None]
 
 

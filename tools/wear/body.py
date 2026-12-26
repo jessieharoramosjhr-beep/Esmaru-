@@ -6,7 +6,7 @@ import numpy as np, os, json
 from scipy.spatial import ConvexHull
 from scipy.spatial.transform import Rotation
 
-BODIES = os.environ.get('WEAR_BODIES', '/tmp/claude-0/s/205418869059/scratchpad/work2')
+BODIES = os.environ.get('WEAR_BODIES', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../people/work'))
 G = np.array([-1., 1., -1.])
 PAR = [-1, 12, 14, 16, 3, 17, 5, 0, 7, 0, 9, 0, 11, 1, 13, 2, 1, 1, 4, 18, 6, 20, 8, 22, 10, 24]     # the game's own rig (RIG97), the 26 joints the clothes use
 ORDER = [0, 11, 12, 1, 13, 14, 2, 15, 16, 3, 4, 18, 19, 17, 5, 6, 20, 21, 7, 8, 22, 23, 9, 10, 24, 25]
