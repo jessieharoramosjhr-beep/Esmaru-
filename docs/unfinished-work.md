@@ -11,6 +11,8 @@
 | ID | Owner | Work branch or PR | Updated UTC | Last checkpoint and next action |
 |---|---|---|---|---|
 | 03, 07, 08, 01 | Gameplay integration | [PR 12](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/12) | 2026-12-26 19:27 | [Test log](finish-five.md) · continue remaining controller and visual checks. |
+| 16, 23, 24, D2, D3 | Claude, Lisuna's act and burial | [gameplay/seen-not-told](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/gameplay/seen-not-told) | 2026-12-26 22:10 | The Last Line (Lisuna finds Aulinai), burying by hand and Lisuna's act without narration are merged on this branch. Beach tests pass; burial and page tests are being rerun after a container restart · next: finish `tests/bury.cjs` and `tests/acted-pages.cjs`, then main |
+| 02, 05 | Claude, movement and mission camera | [claude/kind-turing-ar6khu](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/claude/kind-turing-ar6khu) | 2026-12-26 23:45 | Merged main at 674215a into the branch, builds · [handoff](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/claude/kind-turing-ar6khu/docs/MOVEMENT-HANDOFF.md) · next: `standing` and `stride` tests on fair ground with the newer models, land standing and the walk, then the camera |
 
 **Take over one piece at a time.** The [character branch][cast] combines unfinished features and conflicts with newer house and closet work. Never merge it wholesale. The [movement branch][move] also predates newer models. Compare both against main, rebuild the game from source and preserve other agents’ work.
 
@@ -39,6 +41,7 @@
 | 15 | [Heir creator][cast] · 25 Dec | Partial | The founder identity fix is live. Resume the remaining creator sections, resolve the duplicate module number and test children, old saves and a full controller playthrough. |
 | 16 | [Burying by hand][burial] | Untested | Verify first-person lifting, carrying, placing stones and spoken farewell with `tests/bury.cjs`. Himal itself is live. Keep D2 and D3 separate. |
 | 17 | [Mission replay][replay] | Retest | Rerun `story-mateo` after the loading-screen fix. Verify Mateo’s 15 missions and Two Steps Out, locked entries, checkpoint reload and no progress leaking out of replay. |
+| 35 | [The Hungry Men, and the shepherd’s pole at Lisuna’s house](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/claude/epic-ritchie-1iyrqa/docs/HUNGRY-MEN-HANDOFF.md) · [branch](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/claude/epic-ritchie-1iyrqa) | Paused, unclaimed | Never merge the branch wholesale. From a new branch off main, bring over the pole and her house first (both controller parts passed before main moved on; regression tests not rerun). Then fix the listed mission faults before playing it: the caves have never been run and one fault infects the wrong person. |
 
 ## Planned work
 
@@ -49,7 +52,7 @@
 | 20 | [Caves, terrain, sea and sky][live] | Start with sea-cave light and seams, then the time-cave transition and [approved story cuts](THE-CALLING.md). Check terrain defects on seed 905357006, glare, fog, foam and sky. |
 | 21 | [Mateo’s outfits][cast] §2 | After 07, recut his everyday clothes from the outfit sheet. The lord’s outfit is still planned. |
 | 22 | [Village and beach props][cast] | Replace oversized crates and the pale cube near the well. Check scale against the new models. |
-| 23 | [Spoken captions only][live] | The closet is done. Review roughly 240 remaining narrated passages scene by scene. Show the action before removing narration and preserve spoken dialogue. |
+| 23 | [Spoken captions only][live] | The closet is done. Review roughly 240 remaining narrated passages scene by scene. Show the action before removing narration and preserve spoken dialogue. Keep Lisuna’s small thoughts, voiced and captioned (CLAUDE.md §3). |
 | 24 | [Lisuna’s wardrobe](CLOTHING.md) | Add dirt and blood per garment, washing, hiding, reactions and the three ways to replace a lost cape. |
 | 25 | [Remaining villagers][cast] | Plan Amara, Kellan, Bram, Nessa and Tobin individually. Check Willa and Soren’s pending face reviews and remaining fitted clothing. |
 
@@ -78,7 +81,7 @@ Leave these open until the decision is recorded. Link the answer here and update
 | D3 | [Feet to the Sea](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/gameplay/bury-by-hand/docs/scripts/open/feet-to-the-sea/README.md) | Review the general burial script independently of the mechanics in 16. |
 | D4 | [Crew and character choices][cast] | Check the six faces, period accessories, remaining villager details and who asks Lisuna about her hair. See “Waiting for Jessie”. |
 | D5 | [Camera defaults][move] §10 | Confirm ordinary play perspective and whether mission walks default to shots or first person. |
-| D6 | [The Hungry Men](scripts/lisuna/open/the-hungry-men/README.md) | Mechanics only was the last instruction. Keep the mission on hold pending the [open story questions](plans/LISUNA-POISON.md) and a request to build it. |
+| D6 | [The Hungry Men](scripts/lisuna/open/the-hungry-men/README.md) | Decided: Jessie asked for it to be built on 24 Dec, then paused it unfinished on 26 Dec. See 35. Still waiting: her read of the Keilan lines and a native read of the Castilian. |
 | D7 | [Pale children](PALE-CHILDREN.md) | Story proposal only. Wait for Jessie’s decision on the settlers and crew before implementation. |
 
 ## Update this page

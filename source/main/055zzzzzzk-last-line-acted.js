@@ -207,7 +207,7 @@
       ['Lisuna', '“Castilian cloth.”', 3.8, null, 'castilian'],
       ['', '', 2.4, () => { cut('two'); go(H.l, 'belt', 1.1, 'pinch', .02); to('lean', -.30, 1.1); later(1.5, () => { wool = 3; shape(H.l, 'half'); }); }, 'belt']], leave); }
     function leave() { go(H.r, 'cheek', 1.4, 'half'); go(H.l, mum ? 'mumArm' : 'shoulder', 1.4, 'half'); to('lean', -.56, 1.4); to('nod', -.24, 1.2); const worn = !!(typeof CLOTHES16 !== 'undefined' && CLOTHES16.st?.cape);
-      ask([[worn ? 'Cover her face with your cape.' : 'Cover her face with palm leaves.', () => { story.strand = 'cape'; story.strandWith = worn ? 'cape' : 'leaves'; if (worn) HH.closet16?.lose?.(); covers(); }], ['Sit with her until the tide turns.', () => { story.strand = 'sat'; sits(); }]]); }
+      ask([[worn ? 'Cover her face with your cape.' : 'Cover her face with palm leaves.', () => { story.strand = 'cape'; story.strandWith = worn ? 'cape' : 'leaves'; story.strandSide = K.n; if (worn) HH.closet16?.lose?.(); covers(); }], ['Sit with her until the tide turns.', () => { story.strand = 'sat'; story.strandSide = K.n; sits(); }]]); }
     const up = () => ask([['Get up.', () => { R.clear(); free(id, false); }]]);
     function covers() { run([
       ['', '', 3.6, () => { cover = story.strandWith; slow('low', 0); go(H.l, 'edgeL', .5, 'half', 0); go(H.r, 'edgeR', .5, 'half', 0); cut('two'); to('lean', -.52, .6); later(1.1, () => { to('low', 1, 1.6); to('lean', -.72, 1.6); }); }, 'covers'],

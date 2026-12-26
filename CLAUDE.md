@@ -52,7 +52,10 @@ Each system shows in all four of these:
   witnesses, crew and family. The island remembers.
   - **Captions are only what somebody says** (Jessie, 26 Dec 2026: "You should be able to see it from what they're doing,
     and then the caption should only be what they're saying."). In a scene, show the story by what people do, by a thing
-    in the picture or by a face. Never narrate it under the picture, and never write out a thought.
+    in the picture or by a face. Never narrate it under the picture.
+    Lisuna's small thoughts are the exception, heard and captioned (Jessie, later on 26 Dec 2026: "her thoughts can be said
+    with captions and voice but never her describing the whole scene like the player isnt playing it, just like small
+    thoughts to bring the scene further").
 - **Sound and look:** audio cues, the field texture, and particles.
 
 ## 4. A mortal, serious world
