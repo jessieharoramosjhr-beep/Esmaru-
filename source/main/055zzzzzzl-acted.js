@@ -150,7 +150,7 @@ HH.acted16 = (() => {
   const busy = () => { for (const b of by.values()) { if (b.lk > .01) return true; for (const h of b.h) if (h.k > .01) return true; for (const n of VAL) if (Math.abs(b.v[n].b) > .002) return true; for (const n of FACEV) if (b.f[n].k > .01) return true; } return false; };
   function step(cast, dt) {
     byUid.clear(); for (const b of by.values()) b.on = false;
-    for (let i = 0; i < cast.length; i++) { const c = cast[i], n = first(c.who); if (!n || !c.dna) continue; let b = by.get(n); if (!b) { if (!E.row) continue; b = mkBody(n); } if (b.on) continue; b.on = true; b.ent = c; b.dna = c.dna; b.x = c.x; b.y = c.y; b.z = c.z; b.yaw = c.yaw; R.watch(c.dna); b.bones = R.of(c.dna); byUid.set(+c.dna.uid, b); }
+    for (let i = 0; i < cast.length; i++) { const c = cast[i], n = first(c.who); if (!n || !c.dna) continue; let b = by.get(n); if (!b) { if (!E.row) continue; b = mkBody(n); } if (b.on) continue; /* the scene has cut to another place: whatever they were doing there is over */ if (b.seen && Math.hypot(c.x - b.cx, c.z - b.cz) > 1.2) still(b); b.cx = c.x; b.cz = c.z; b.on = true; b.ent = c; b.dna = c.dna; b.x = c.x; b.y = c.y; b.z = c.z; b.yaw = c.yaw; R.watch(c.dna); b.bones = R.of(c.dna); byUid.set(+c.dna.uid, b); }
     E.t += dt; if (E.row && E.row.act) for (; q < E.row.act.length && E.row.act[q][0] <= E.t; q++) E.row.act[q][1](S, E.page);
     for (const b of by.values()) { if (!b.on) { if (b.seen && (b.gone = (b.gone || 0) + dt) > 1) { still(b); b.seen = false; } continue; } b.seen = true; b.gone = 0; move(b, dt); }
     for (const [k, t] of things) { c117Put(k, c117TRS(t.x, t.y, t.z, t.yaw)); }
@@ -200,6 +200,7 @@ HH.acted16 = (() => {
       if (!b.bones) continue; if (h.k > .001 && h.at && spot(h.at, b, h, h.o)) { short(b, h); const u = ss(h.u), l = h.arc * Math.sin(Math.PI * u); if (h.u >= 1) h.p.set(V); else { h.p[0] = h.was[0] + (V[0] - h.was[0]) * u; h.p[1] = h.was[1] + (V[1] - h.was[1]) * u + l; h.p[2] = h.was[2] + (V[2] - h.was[2]) * u; }
         if (h.rub) { const a = b.clock * h.rubHz * 6.2832, m = h.rub * ss(h.u); h.p[0] += Math.cos(b.yaw) * Math.sin(a) * m; h.p[2] -= Math.sin(b.yaw) * Math.sin(a) * m; h.p[1] += Math.cos(a) * m * .3; }
         if (h.tap) { const t0 = h.tapT; h.tapT += dt; const p = h.tapT % .42; if (h.tapT < h.tap * .42) { h.p[1] += .07 * Math.sin(Math.PI * Math.min(1, p / .34)); if (Math.floor((t0 + .08) / .42) < Math.floor((h.tapT + .08) / .42)) try { E.knock?.(h.p, h.kind); } catch (_) {} } else h.tap = 0; } }
+      /* the picture has gone to another place, and what the hand was on is not there any more */ if (h.k > .001 && b.bones && Math.abs(h.p[0] - b.bones[12]) + Math.abs(h.p[2] - b.bones[14]) > 4) { h.k = 0; h.u = 1; }
       if (h.k > .001 && h.p[1]) R.hand(b.dna, h.s, h.p[0], h.p[1], h.p[2], ss(h.k), h.o); if (h.ft !== 'rest' || h.fu < 1) R.fingers(b.dna, h.s, h.fr, h.ft, ss(h.fu));
       if (h.prop) held(b, h); }
     /* what the arm can't reach the back does: she bends down to the ash, she doesn't point at it */ if (b.far > 0) b.bend = Math.min(b.farT, b.bend + Math.min(.4, b.far) * dt * 6); else if (b.far < -.12) b.bend *= Math.exp(-dt * 2.4); b.bendB += (b.bend - b.bendB) * (1 - Math.exp(-dt * 6));

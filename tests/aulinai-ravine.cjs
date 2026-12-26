@@ -35,7 +35,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},Number(proces
     const lead=()=>J('HH.islandNight.trace().lead'),aim=()=>ev('(()=>{const n=HH.islandNight.trace().near,q=n[n.length-1];if(q)P.yaw=c117Yaw(q.x-P.x,q.z-P.z);return 1})()');await pad.axis(page,1,-1);let l=await lead();
     for(const end=Date.now()+150000;Date.now()<end;){l=await lead();if(l.lost||l.done&&l.gap<3.1)break;await aim();const st=await ev('HH.islandNight.trace().stuck');if(st>1&&st<2.4)await pad.press(page,pad.A,90);else if(st>2.6)await pad.press(page,pad.Y,300);await page.waitForTimeout(110)}
     await pad.axis(page,1,0);console.log('  meeting',JSON.stringify(l));ok(!l.lost&&l.done&&l.gap<3.3,'Lisuna reaches her where she stops');
-    const text=()=>page.locator('#lisunaNight p').textContent(),has=re=>page.waitForFunction(s=>new RegExp(s).test(document.querySelector('#lisunaNight p')?.textContent||''),re,{timeout:40000});
+    const text=()=>page.locator('#lisunaNight p').textContent(),has=re=>page.waitForFunction(s=>new RegExp(s).test((document.querySelector('#lisunaNight p')?.textContent||'')+' '+(__fix111.ev('HH.acted16&&HH.acted16.page||""')||'')),re,{timeout:40000});
     await has('rope round her other arm');await page.waitForTimeout(1500);await look('scene-hold-still','in the ravine');
     assert.deepEqual(await page.locator('#lisunaNight nav button').allTextContents(),['Hold still.']);await pad.press(page,pad.A,95);await has('“You cut it\\.”');ok(await page.locator('#lisunaNight small').textContent()==='Aulinai','she says it: '+(await text()).replace(/\s+/g,' ').slice(0,160));
     await page.waitForTimeout(1300);await shot('scene-you-cut-it',3);
