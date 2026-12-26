@@ -1,9 +1,16 @@
 # Instructions for every agent working on Esmaru
 
-[**Unfinished work and agent claims**](docs/unfinished-work.md) — Check for existing claims before starting. Update your task and link the detailed handoff at each checkpoint.
-
 Read and follow [`CLAUDE.md`](CLAUDE.md). It is the standard for all work in this repository, whoever does it: Claude,
 Codex or any other agent.
+
+## Keep the unfinished work sheet current
+
+1. **Before starting**, open the [unfinished work sheet](docs/unfinished-work.md). Check the latest shared copy and active claims. Claim the task ID or add a missing task with the next unused ID. Record your owner name, work branch or PR, UTC time and first step. Push the claim so others can find it.
+2. **Update the sheet while you work.** Update your row after each meaningful step, test run (including failures), blocker or change of direction. Record the last working state, what changed, tests passed or failed, anything untested and the exact next step. Link the detailed handoff and latest pushed commit or PR. Commit and push these updates at each checkpoint, even when the feature is unfinished. Never wait for the end of the session.
+3. **Before pausing, handing off or reaching a context limit**, save and push a final checkpoint on the work branch. Mark the task Paused, Blocked or Review, record any uncommitted work or push failure and release your claim when you stop. Leave enough detail for another agent to resume without the chat.
+4. **When finished**, verify the result on its intended branch, link the evidence and move the row to the completion log. Distinguish side-branch work from what is live on main. Preserve other agents’ edits and the existing release rules.
+
+On branches missing the sheet, use [the shared documentation branch](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/docs/agent-workboard/docs/unfinished-work.md). Until the sheet lands on main, keep shared claims and progress there. After it lands, use the latest main copy and surface work-branch updates through linked PRs. Keep gameplay changes on their own branch.
 
 ## Find the right files first
 

@@ -1,8 +1,8 @@
 path,category,blob_bytes,git_object_sha
 .github/workflows/pages.yml,.github,2279,09fca0b2204db01d3c06523a85417aa712d48481
-AGENTS.md,root,3741,a8a3c5995390a78904dcda72efbedc98f0066fce
+AGENTS.md,root,5277,8f612a15b9e4fc808b201818ddcb6f5ce1989557
 CHANGES.md,root,106700,253bdcacd522fdf2a29736220147cc0b9d26b35e
-CLAUDE.md,root,7797,38b997f9f14615f6c664030f51d3261f9773cd18
+CLAUDE.md,root,8367,50f6e00f7dcb60b37e6f5324843185f2e914e150
 Esmaru-sound-update.zip,root,4229733,ab13308dd5317fd4a38da6e5fcd62e0b5e02ac3c
 HANDOFF-Esmaru-v1.10.md,root,6973,95db846b7201e0beedbfa4de19790352bba69e00
 MOBILE-AUDIO-HANDOFF.txt,root,1480,a22c5ffceceaac5a33371499c4a28e9fba8d6167
@@ -281,7 +281,7 @@ docs/scripts/mateo/voyage/what-did-he-say/Esmaru_What_Did_He_Say_Playable_Scene_
 docs/scripts/mateo/voyage/what-did-he-say/README.md,docs/scripts,2731,f2fdee6eb7eaec3798bf73a238ced2196fa8af25
 docs/scripts/mateo/voyage/what-did-he-say/castilian-sounds.md,docs/scripts,9840,19638509bbe655d7b230b0d233c0d7ebea245b68
 docs/scripts/mateo/voyage/what-did-he-say/dialogue.md,docs/scripts,5912,e7f65401fc95b3ca626d51bf73ae788b9ac3d425
-docs/unfinished-work.md,docs,11825,350a5c761a46a6fe3ca05047fd4c6dc6e1402f9b
+docs/unfinished-work.md,docs,12005,80a67f41ae16a67df32d595ffb653c69cee94598
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
 game/audio/READ-ME.txt,game/audio,680,71571d15471c92dc8662b088adc783691a3705e8
 game/audio/amb/MANIFEST.json,game/audio/amb,17279,48549f1831865352721cb38a1ab4a3ccdf040efb

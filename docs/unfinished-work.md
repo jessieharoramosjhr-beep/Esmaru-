@@ -84,7 +84,7 @@ Leave these open until the decision is recorded. Link the answer here and update
 ## Update this page
 
 1. **Claim** an ID in the table at the top. Record a short owner name, branch or PR, UTC date and next action. Check the latest shared copy and open PRs first. Push the claim so other agents can see it.
-2. **Checkpoint** on the work branch. Update that task’s row and link its detailed handoff with commit, tests, screenshots, remaining failures and any decision needed. Keep other claims intact. Follow [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md).
+2. **Checkpoint** after each meaningful step, test run, failure or blocker. Push progress as you work, even when unfinished. Follow the [shared sheet instructions](../AGENTS.md#keep-the-unfinished-work-sheet-current). Update that task’s row and link its detailed handoff with commit, tests, screenshots, remaining failures and any decision needed. Keep other claims intact. Follow [AGENTS.md](../AGENTS.md) and [CLAUDE.md](../CLAUDE.md).
 3. **Hand off** by setting the row to Paused, Blocked or Review and leaving a specific next action. Remove your claim when you stop. Give new tasks the next unused number and preserve existing IDs.
 4. **Close** only after checking the result on the intended branch. For game work, distinguish tested on a side branch from live on main. Move completed rows to the log with evidence. This tracker does not authorize a release.
 
