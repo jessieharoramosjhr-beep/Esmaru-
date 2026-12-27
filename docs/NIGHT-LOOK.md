@@ -61,6 +61,14 @@ same moment with the look off (`2b-crawl-without-the-look.png`), nothing showed 
 grey. It now stops at .45 / .24 / 4 m, and the test holds it to at least 60 % of the light and a third of the colour of
 the game's own night at that moment (measured: 10.4 of 17.2 light, 3.6 of 8.6 colour). Pictures: `qa/night-look/`.
 
+## Regressions (27 Dec)
+- `tests/smooth-frame.cjs` on this branch: ALL PASS (people and animals kept thinking, no every-frame updates, no
+  page errors).
+- `tests/night-eyes.cjs`: the crawl and the called glance pass; after "caught" the page stops answering in this
+  machine's software browser. The same happens on main without this module and on this branch with the look
+  switched off (`NOLOOK=1`), so it is not the look. The test was brought up to date with main's new retry (back to
+  the tide line). Open: why the caught scene stops the software browser (not seen on a real GPU yet).
+
 ## Gaps
 - Jessie has not seen it yet: the height of the crawl may still be too dark, or not scary enough.
 - The woods, the ravine and the run home are not reached by the test (they come before and after the landing); their
