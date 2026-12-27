@@ -98,6 +98,7 @@ HH.capeBack16 = (() => {
   const sheet = (d, nu, nv, f, g, flip) => { const W = nv + 1, P = [], C = [], N = [], at = (i, j) => P[Math.max(0, Math.min(nu, i)) * W + Math.max(0, Math.min(nv, j))]; for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) { P.push(f(i / nu, j / nv)); C.push(g(i / nu, j / nv)); }
     for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) { const a = at(i - 1, j), b = at(i + 1, j), c = at(i, j - 1), e = at(i, j + 1), q = flip ? -1 : 1, x = (b[1] - a[1]) * (e[2] - c[2]) - (b[2] - a[2]) * (e[1] - c[1]), y = (b[2] - a[2]) * (e[0] - c[0]) - (b[0] - a[0]) * (e[2] - c[2]), z = (b[0] - a[0]) * (e[1] - c[1]) - (b[1] - a[1]) * (e[0] - c[0]), l = Math.hypot(x, y, z) / q || 1; N.push([x / l, y / l, z / l]); }
     for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) for (const [a, b] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) { const k = (i + a) * W + j + b; mbV(d, P[k], N[k], C[k]); } };
+  HH.sheet16 = sheet;
   /* his cape while he holds it out by the neck: a whole goat's hide, bunched between two fists. Everything hangs from there: narrow at the top, in folds that run down and open, the two flanks swinging a
      little behind, the skin of the legs hanging lower than the rest, no edge straight. Hair outside, skin inside. Origin between his fists */
   C117_BUILD.capeHeld16 = d => {

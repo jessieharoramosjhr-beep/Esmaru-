@@ -82,7 +82,7 @@ HH.lisunaMorning=(()=>{
     M.sun=+sun.toFixed(2);M.tod=tod;
     const sx=-oz,sz=ox,list=[];let mx=0,my=0,mz=0;
     // Beside her and a few steps off: one of them used to stand right at the lens (3.5 m out, 1.3 m to her right), a white flank with no head (27 Dec).
-    for(const [f,side,turn] of [[.9,-2.5,.9],[2.6,3.0,-2.1],[.2,-4.0,2.6]]){
+    for(const [f,side,turn] of [[.2,-3.4,.9],[-.6,4.6,-2.1],[-1.0,-5.0,2.6]]){
       let x=q.x+ox*f+sx*side,z=q.z+oz*f+sz*side,y=c117Gy(x,z);
       if(!(Math.abs(y-q.y)<.9)||solid(x,y,z)){x=q.x+ox*f+sx*side*.4;z=q.z+oz*f+sz*side*.4;y=c117Gy(x,z)}
       if(!(Math.abs(y-q.y)<.9)||solid(x,y,z))continue;
@@ -102,7 +102,7 @@ HH.lisunaMorning=(()=>{
     if(typeof spawnMob!=='function')return;
     for(const a of g.list){
       const e=spawnMob('goat72',a.x,a.y+.02,a.z);if(!e)continue;
-      Object.assign(e,{lisuna16:1,q72:1,onGround:true,coat82:[4,2,4][a.c%3],x:a.x,y:a.y+.02,z:a.z,yaw:a.yaw,vx:0,vy:0,vz:0,graze72:3,seed72:a.ph});
+      Object.assign(e,{lisuna16:1,q72:1,onGround:true,coat82:[0,2,2][a.c%3],x:a.x,y:a.y+.02,z:a.z,yaw:a.yaw,vx:0,vy:0,vz:0,graze72:3,seed72:a.ph});
       a.e=e;real.push(e);
     }
   }

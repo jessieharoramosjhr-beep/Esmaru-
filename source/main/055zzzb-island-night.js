@@ -363,7 +363,7 @@ HH.islandNight=(()=>{
         const dx=Math.sin(a),dz=Math.cos(a);
         // Spoken (055zzzzy): Lisuna's thoughts, then "Don Álvaro?" from below; the picture goes down a moment into his call.
         const V=HH.supperVoice16?.pages,gil=V?V.at('gil_watch_01'):null,own=V?V.at('lisuna_watch_thought_04'):null;
-        const shore16=gil===null?beat>=3.4:gil>=.32,drop16=own===null?0:ease16((own-3.3)/1.1);
+        const oarPage=/Don Álvaro/.test(HH.acted16?.page??'Don Álvaro'),shore16=oarPage&&(gil===null?beat>=3.4:gil>=.32),drop16=own===null?0:ease16((own-3.3)/1.1);
         if(shore16&&V)V.near();
         c117Cast('Lisuna',x,y,z,a,'kneel',{...says16('Lisuna',beat<speech),look:.09*Math.sin(beat)*(1-drop16),tilt:.06*(1-drop16)});
         const p=shore.land;
@@ -375,8 +375,8 @@ HH.islandNight=(()=>{
         // A slow push while she listens and the hope goes out of her face.
         const near16=gil===null||S.reduce?1:1-.13*ease16(beat/9);
         // The oar itself, once she has heard it, and the men it belongs to (055zzzzzzu).
-        if(beat<.2)oar16=0;
-        if(!oar16&&(shore16||(own===null?beat>=2.2:own>=2.9)))oar16=Math.max(beat,.01);
+        if(beat<oar16)oar16=0;   // a new page begins its time again
+        if(oarPage&&!oar16&&(shore16||(own===null?beat>=2.6:own>=2.9)))oar16=Math.max(beat,.01);
         const calls16=V&&gil!==null?(gil<0?null:gil):beat>=4.4?beat-4.4:null;
         if(oar16&&HH.firstOar16?.draw(shore.land,beat-oar16,calls16,camera,says16,S.reduce));
         else if(!shore16)camera(x-(dx*1.65-dz*.74)*near16,y+1.04,z-(dz*1.65+dx*.74)*near16,{x,y:y+.83,z});
