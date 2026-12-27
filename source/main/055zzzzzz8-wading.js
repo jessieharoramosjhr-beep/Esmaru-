@@ -12,12 +12,19 @@
    other comes out; past the thigh a bow ripple off the body instead. Others who wade within a few metres do the same.
    Drawn by 055zzzzzz7's water. Cost: nothing on dry ground. HH.wading16.on = false turns it off.  Test: tests/wading.cjs */
 HH.wading16 = (() => {
-  const { sin, cos, abs, min, max, hypot } = Math, API = { on: true, err: null, steps: 0 }, fail = e => { API.err = String(e && e.stack || e).slice(0, 300); };
+  const { sin, cos, abs, min, max, hypot, exp } = Math, API = { on: true, err: null, steps: 0 }, fail = e => { API.err = String(e && e.stack || e).slice(0, 300); };
   /* the share of the dry speed left at this depth (001 asks before it moves the player) */
   API.slow = v => {
     const d = SW119.s || 0; if (!API.on || SW119.surf == null) return P.inWater ? .55 : 1; if (d < .04 || SW119.swim) return 1;
-    const D = min(d, 1.35), r = min(1, max(0, (v - 1.9) / .7)); return (1 - r) * max(.42, (.64 - .25 * D) / .64) + r * max(.22, (1.28 - .85 * D) / 1.28);
+    const D = min(d, 1.35), r = min(1, max(0, (v - 1.9) / .7)), k = (1 - r) * max(.42, (.64 - .25 * D) / .64) + r * max(.22, (1.28 - .85 * D) / 1.28);
+    return min(k, max(.75, 8.8 * exp(-2.3 * D)) / max(.1, v));   /* the drag grows with the square of the speed, so however hard you run the water sets a limit: about 5.5 m/s at the shin, 3 at the knee, 1 at the waist [G] */
   };
+  /* the arms, w: 0 at the shin to 1 at the waist. To the knee they swing as on land, less and less; deeper the elbows bend and come away from
+     the sides, and the hands ride just clear of the water, the shoulders turning against the hips to push the legs through it */
+  API.arms = (A, w) => { const k = min(1, max(0, (w - .22) / .5)), q = k * k * (3 - 2 * k), keep = 1 - .55 * w, s = sin(A.ph || 0); A.la = A.la * keep * (1 - q) + (.12 + .16 * s) * q; A.ra = A.ra * keep * (1 - q) + (.12 - .16 * s) * q; A.lf = A.lf * (1 - q) + (1.28 + .10 * s) * q; A.rf = A.rf * (1 - q) + (1.28 - .10 * s) * q; A.lz = A.lz * (1 - q) - .42 * q; A.rz = A.rz * (1 - q) + .42 * q; };
+  /* a body seen from outside is drawn after the sea: the sea has to go over its legs again */
+  API.over = () => API.on && !SW119.swim && SW119.surf != null && SW119.s > .03 && running && !bmOn && !IN.on && thirdPerson63() && CAMERA63.dist >= .55;
+  { const old = drawViewModel; drawViewModel = function () { const r = old.apply(this, arguments); try { if (API.over()) sw119FilmDraw(); } catch (e) { fail(e); } return r; }; }
   /* one foot goes into the water at x, z. d: depth, v: speed, fx fz: the way they go, side: -1 left, 1 right */
   function foot(x, z, y, d, v, fx, fz, side) {
     const W = HH.strokes16; if (!W?.on || !(d > .02)) return; API.steps++; const run = min(1, max(0, (v - 1.9) / 2.6)), shin = min(1, d / .16), sheet = d < .5 ? 1 - max(0, d - .22) / .28 : 0, rx = -fz, rz = fx, X = x + rx * side * .10, Z = z + rz * side * .10, a = .30 + .25 * min(1.4, v) + .7 * run;

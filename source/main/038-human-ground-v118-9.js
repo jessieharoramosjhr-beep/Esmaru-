@@ -337,7 +337,7 @@ function sw119SurfDraw() {
 /* the water over a swimmer seen from above: drawn after the body (which the game draws late), so what is under the surface is
    seen through rippled, glinting water, and what is above it is not */
 function sw119FilmDraw() {
-  const y = SW119.surf; if (y == null || camEy < y || !SW119.swim) return; const pr = sw119SurfProg(); const sk = typeof skyState === 'function' ? skyState() : null; const day = Math.max(.05, sk ? sk.day ?? 1 : 1);
+  const y = SW119.surf; if (y == null || camEy < y || !SW119.swim && !(HH.wading16?.on && SW119.s > .03)) return; const pr = sw119SurfProg(); const sk = typeof skyState === 'function' ? skyState() : null; const day = Math.max(.05, sk ? sk.day ?? 1 : 1);
   let sd = [.4, .8, -.45]; try { if (typeof sunDir === 'function') sd = sunDir(); } catch (_) {} const sl = Math.hypot(sd[0], sd[1], sd[2]) || 1; const hor = sk && sk.hor ? sk.hor : [.7, .84, .95];
   gl.useProgram(pr.p); const wasB = gl.isEnabled(gl.BLEND), wasC = gl.isEnabled(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.disable(gl.CULL_FACE); gl.enable(gl.DEPTH_TEST);
   const loc = pr.a.aQ; enableAttrs(loc); gl.bindBuffer(gl.ARRAY_BUFFER, SWS119.buf); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);

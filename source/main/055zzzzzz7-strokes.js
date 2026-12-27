@@ -288,7 +288,7 @@ HH.strokes16 = (() => {
   function restoreEyes(sk, amb, fogCol) { gl.useProgram(progE.p); enableAttrs(progE.a.aPos, progE.a.aNor); gl.bindBuffer(gl.ARRAY_BUFFER, cubeBuf); gl.vertexAttribPointer(progE.a.aPos, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribPointer(progE.a.aNor, 3, gl.FLOAT, false, 24, 12); gl.uniformMatrix4fv(progE.u.uVP, false, mVP); gl.uniform3f(progE.u.uCam, camEx, camEy, camEz); gl.uniform3fv(progE.u.uSkyCol, sk.sc); gl.uniform1f(progE.u.uSkyLevel, sk.lvl); gl.uniform1f(progE.u.uAmb, amb); gl.uniform1f(progE.u.uSunF, P.headWater ? .55 : 1); gl.uniform1f(progE.u.uBL, 0); setFogU(progE, 200, 400, fogCol); }
   /* seen from outside, the body is drawn late and the water over it later still: the ripples go on top of that. Through the swimmer's own eyes, over the arms */
   { const old = sw119FilmDraw; sw119FilmDraw = function () { const r = old.apply(this, arguments); try { water(); } catch (e) { fail(e); } return r; }; }
-  HH.on('drawAmbient:after', function () { try { if (SW119.swim && S.viewmodel !== false) return; water(); } catch (e) { fail(e); } }, { id: 'strokes16@water', owner: 'claudeA', order: 41 });
+  HH.on('drawAmbient:after', function () { try { if (SW119.swim && S.viewmodel !== false || HH.wading16?.over()) return; water(); } catch (e) { fail(e); } }, { id: 'strokes16@water', owner: 'claudeA', order: 41 });
   API.moment = moment; API.stir = stir; API.spray = spray; API.sources = SRC; API.me = ME; API.mine = MINE; API.N = N; try { if (QA102) window.STROKES16 = API; } catch (_) {}
   return API;
 })();
