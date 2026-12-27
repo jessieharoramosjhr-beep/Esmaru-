@@ -572,7 +572,7 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     /* the forearm: from the wrist toward the elbow, leading the hand, inside what a wrist can do */
     if (pz.k !== 'fist') st.elb = null; /* a fist's elbow is not kept for the tool or the open hand that comes after it: the forearm pointed at the eye (26 Dec 2026) */
     const el = job.el || (st.elb ? sub(st.elb, G.p) : [side * .08, -.2, -.2]), E0 = add(add(G.p, el), scl(st.vel, .05)); let ad = nrm(sub(E0, fr.O));
-    { const x = dot(ad, fr.L), y = Math.max(1e-3, -dot(ad, fr.F)), z = dot(ad, fr.D), fx = cl(Math.atan2(z, y), -.95, 1.05), dv = cl(Math.atan2(x, y), -.45, .38);
+    { const x = dot(ad, fr.L), y = Math.max(1e-3, -dot(ad, fr.F)), z = dot(ad, fr.D), fx = cl(Math.atan2(z, y), -.95, 1.05), wr = side > 0 ? H.wrist || 0 : 0, dv = cl(Math.atan2(x, y), -.45 - wr, .38 + wr);   /* wrist: a knife laid across the palm for a thrust (055zzzzzz9) */
       ad = nrm(add(add(scl(fr.F, -1), scl(fr.D, Math.tan(fx))), scl(fr.L, Math.tan(dv)))); }
     const Edist = Math.max(.22, len(sub(E0, fr.O)));
     /* the sleeve's slack swings against the arm's acceleration and settles */
