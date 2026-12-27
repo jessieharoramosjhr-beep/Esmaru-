@@ -33,7 +33,7 @@
 | [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 17170 |
 | [docs/HAIR-AND-LOSS.md](../../HAIR-AND-LOSS.md) | 7774 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 187187 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 188301 |
 | [docs/HANDS.md](../../HANDS.md) | 6581 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
@@ -52,7 +52,7 @@
 | [docs/LISUNA-HANDOFF.md](../../LISUNA-HANDOFF.md) | 29402 |
 | [docs/LISUNA-MISSION-PASS.md](../../LISUNA-MISSION-PASS.md) | 9212 |
 | [docs/LISUNA-OPEN-HANDOFF.md](../../LISUNA-OPEN-HANDOFF.md) | 40137 |
-| [docs/LISUNA-OPENING.md](../../LISUNA-OPENING.md) | 4655 |
+| [docs/LISUNA-OPENING.md](../../LISUNA-OPENING.md) | 4871 |
 | [docs/LISUNA-PLAN.md](../../LISUNA-PLAN.md) | 3323 |
 | [docs/LISUNA-VOICE-LINES-HANDOFF.md](../../LISUNA-VOICE-LINES-HANDOFF.md) | 2448 |
 | [docs/LISUNA.md](../../LISUNA.md) | 11958 |
@@ -89,5 +89,5 @@
 | [docs/WORN-PATHS.md](../../WORN-PATHS.md) | 11643 |
 | [docs/WOUNDS.md](../../WOUNDS.md) | 14867 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
-| [docs/finish-five.md](../../finish-five.md) | 1155 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 14777 |
+| [docs/finish-five.md](../../finish-five.md) | 2663 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 16280 |

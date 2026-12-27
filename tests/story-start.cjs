@@ -15,7 +15,7 @@ const server=http.createServer((q,r)=>{
   fs.readFile(f,(e,b)=>{if(e){r.writeHead(404);return r.end()}r.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');r.end(b)});
 });
 const T0=Date.now(),mark=n=>console.log(((Date.now()-T0)/1000).toFixed(0)+'s',n);
-const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},560000);
+const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},900000);
 (async()=>{
   await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
   const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),
@@ -26,15 +26,26 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},560000);
   const open=async(name,o,usePad,seed=905357006)=>{
     const ctx=await browser.newContext({serviceWorkers:'block',...o});if(usePad)await pad.install(ctx);
     await ctx.addInitScript(seed=>{window.__HH_TEST=1;window.__seed=seed;
+      // On software graphics, draw the island on demand as in hair-length.cjs.
+      // The island, user input, clock and save system still run normally.
+      const timer=setInterval(()=>{if(window.__fix111){
+        clearInterval(timer);
+        __fix111.ev('const draw=render;render=function(){if(window.__paint){window.__paint=false;draw()}}');
+      }},10);
       if(!localStorage.getItem('hh_settings'))localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:true,dist:0,quality:1,reduce:true}))},seed);
     const page=await ctx.newPage();page.on('pageerror',e=>errors.push(name+': '+(e.stack||e.message)));
     const until=(c,ms=180000)=>page.waitForFunction(s=>{try{return !!window.__fix111&&!!__fix111.ev(s)}catch(_){return false}},c,{timeout:ms,polling:500});
     const title=async()=>{await page.goto(url,{timeout:120000});
       await page.waitForFunction(()=>window.__fix111&&!document.getElementById('boot110')&&/The Story/.test(document.body.innerText),null,{timeout:180000})};
-    return{page,until,title,shot:n=>page.screenshot({path:`${OUT}/${n}.jpg`,type:'jpeg',quality:80,timeout:180000})};
+    return{page,until,title,shot:async n=>{
+      if(n!=='1-film') for(let i=0;i<3;i++){
+        await page.evaluate(()=>{window.__paint=true});
+        await page.waitForFunction(()=>!window.__paint,null,{timeout:180000});
+      }
+      await page.screenshot({path:`${OUT}/${n}.jpg`,type:'jpeg',quality:80,timeout:180000})}};
   };
   try{
-    await Promise.all([(async()=>{
+    {
       const {page,until,title,shot}=await open('pad',{viewport:{width:1040,height:620}},true);
       await title();await pad.choose(page,'The Story','#screen');await page.waitForSelector('#secondKnock');
       const label=await page.locator('#secondKnock button').allTextContents();
@@ -49,7 +60,9 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},560000);
       const t0=Date.now();await page.evaluate(()=>window.EsmaruStore?.flushStrict(['hh_save'],90000));mark('her night is on disk after '+((Date.now()-t0)/1000).toFixed(1)+'s more; closing the game');
       await title();mark('back at the title');assert.equal(await pad.choose(page,'^Continue','#screen'),true,'the title offers Continue');mark('Continue pressed');
       await until('running&&'+her);await page.waitForTimeout(2500);await shot('3-continue');mark('closed and opened again: still Lisuna');
-    })(),(async()=>{
+      await page.context().close();
+    }
+    {
       const {page,until,title,shot}=await open('touch',{viewport:{width:844,height:390},hasTouch:true,isMobile:true},false,LOST);
       await title();await page.evaluate(()=>document.getElementById('newCampaign70').click());
       await page.waitForSelector('#secondKnock');await page.waitForTimeout(1200);
@@ -60,7 +73,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},560000);
       try{await until(her)}finally{clearInterval(t)}
       assert.equal(await page.evaluate(()=>__fix111.ev('HH.landing16.last?.step')),'list','an island the old rule gave up');
       await page.waitForTimeout(2500);await shot('4-touch');mark('a tap on Skip film, on an island that used to give no landing: Lisuna is awake');await page.close();
-    })()]);
+    }
     assert.deepEqual(errors,[],'page errors');console.log('PASS a new Story starts as Lisuna, and stays with her');
   }catch(e){failed=true;console.log('FAIL',e&&e.stack||e);console.log(errors.slice(0,4))}
   finally{clearTimeout(kill);await browser.close();server.close();process.exit(failed?1:0)}

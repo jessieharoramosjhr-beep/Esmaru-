@@ -4,13 +4,20 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
-## Movement, standing, the walking camera, every island gives a landing, swimming, 27 Dec: IN WORK
+## Movement, standing, the walking camera, swimming, 27 Dec: IN WORK
 
 - Branch `claude/kind-turing-ar6khu`, joined with `main` at `b5ba9939`. **Read `docs/MOVEMENT-HANDOFF.md`**: what Jessie asked, state of each piece, tests, what to do next, what to ask them.
 - In work: how people stand (`HH.stand16`), walking and running (`HH.stride16`, `HH.legcloth16`), shots on Lisuna's mission walks (`HH.shots16`). Closest to ready: every island gives a landing, so no new Story starts as Mateo (`HH.landing16`).
 - New to use at once: `docs/BODY-PHYSICS.md` (how a body moves, in numbers with sources), `tools/animation/painter/` (look at a pose in ten seconds, no browser), `tools/play/` (drive one running game with small scripts).
 - Swimming and wading: the tide fix is on `main`; strokes (`HH.strokes16`) and wading (`HH.wading16`) are built, landing next (handoff, section 7b).
 - Not started: the Pale Ones, punching, stabbing, preparing remains and eating for the cure.
+## Every island gives Lisuna a landing, 26 Dec: 1.14.12
+
+Jessie, 24 Dec 2026: "when I start the game, it starts as Mateo again ... we literally have the whole first 3 days as Lisuna." On some islands the coastal start found no place for the canoe and the beds, and the player was left in the village as Mateo.
+
+- **Built:** `055zzzzzz5-every-landing.js` (LANDING16). 052 still tries its best ninety places by the old rules, so an island that worked keeps its landing. When none will do, the search goes on down the same list, then a camp on ground one can walk, any walkable shore, ground the crew levels, and last a start that cannot fail. Skipping the film still leaves her first night. An old heir setup cannot take over a new Story (`055zzz4`).
+- **Tests, 26 Dec, on the landing branch from current main:** `every-landing` passed 17 scenarios; serial `story-start` kept Lisuna after B, Continue and a phone tap on seed 292410118; smoke opened The Story. Pictures: `qa/story-start/`. Notes: `docs/finish-five.md`.
+- **This landing is task 03 alone.** Mateo’s body, eyes and mouths, and the mourning haircut stay on `gameplay/finish-five`.
 
 ## The Last Line: Lisuna finds Aulinai dead, 26 Dec: BUILT
 

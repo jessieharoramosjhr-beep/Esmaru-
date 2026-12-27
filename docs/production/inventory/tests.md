@@ -161,7 +161,7 @@
 | [tests/skinning-closeup.cjs](../../../tests/skinning-closeup.cjs) | 4246 |
 | [tests/sleep-check.cjs](../../../tests/sleep-check.cjs) | 5289 |
 | [tests/sleep-pad.cjs](../../../tests/sleep-pad.cjs) | 8459 |
-| [tests/smoke.cjs](../../../tests/smoke.cjs) | 5401 |
+| [tests/smoke.cjs](../../../tests/smoke.cjs) | 6260 |
 | [tests/smooth-frame.cjs](../../../tests/smooth-frame.cjs) | 6800 |
 | [tests/spoken-pages.cjs](../../../tests/spoken-pages.cjs) | 8755 |
 | [tests/standing.cjs](../../../tests/standing.cjs) | 16540 |
@@ -169,7 +169,7 @@
 | [tests/stone-check.cjs](../../../tests/stone-check.cjs) | 4275 |
 | [tests/story-replay-more.cjs](../../../tests/story-replay-more.cjs) | 7052 |
 | [tests/story-replay.cjs](../../../tests/story-replay.cjs) | 13008 |
-| [tests/story-start.cjs](../../../tests/story-start.cjs) | 6563 |
+| [tests/story-start.cjs](../../../tests/story-start.cjs) | 7128 |
 | [tests/story.cjs](../../../tests/story.cjs) | 11784 |
 | [tests/strays-closeup.cjs](../../../tests/strays-closeup.cjs) | 2120 |
 | [tests/stride.cjs](../../../tests/stride.cjs) | 20181 |
@@ -193,7 +193,7 @@
 | [tests/vale-footing.cjs](../../../tests/vale-footing.cjs) | 5696 |
 | [tests/valley-voices.cjs](../../../tests/valley-voices.cjs) | 2014 |
 | [tests/village-homes.cjs](../../../tests/village-homes.cjs) | 10520 |
-| [tests/wading.cjs](../../../tests/wading.cjs) | 9836 |
+| [tests/wading.cjs](../../../tests/wading.cjs) | 9781 |
 | [tests/watch-care.cjs](../../../tests/watch-care.cjs) | 1608 |
 | [tests/watch-play.cjs](../../../tests/watch-play.cjs) | 3014 |
 | [tests/water-party.cjs](../../../tests/water-party.cjs) | 3236 |
