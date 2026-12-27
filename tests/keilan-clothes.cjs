@@ -55,6 +55,9 @@ const ok=(v,what)=>{console.log(v?'PASS':'FAIL',what);if(!v)bad.push(what)};
     let made=false;for(let i=0;i<60&&!made;i++){await page.evaluate(()=>CHARLAB.capture());await ev('GARB16.finish();0');await page.waitForTimeout(40);made=await ev(`GARB16.made>${n0}&&![...GARB16.sets.values()].some(e=>e.state===0||e.state>1)`)}
     const fault=[];await mag(1);for(const [st,n] of [['idle-neutral',3],['walk',8],['run',6],['kneel',10],['surrender',8]])for(const yaw of [.4,.4+Math.PI]){const f=await look(id,st,yaw,n,places,k);if(f.length)await proof(name.replace(/ /g,'-')+'-'+st+(yaw>1?'-b':''));for(const q of f)fault.push(st+(yaw>1?' behind ':' ')+q.join(','))}
     ok(made&&!fault.length,name+': covered in every pose'+(made?'':' (never made)')+(fault.length?' BARE at '+fault.slice(0,6).join(' | '):''));
+    // 2b. her proportions change while she is dressed (a new age, a new height, her own model coming late): until 27 Dec the skirt could go and not come back
+    if(own&&w===1&&!cast){const h0=await ev('CHARLAB.people[0].dn.height');await ev(`(()=>{const d=CHARLAB.people[0].dn;d.height=(${h0}||0)+.35;d._v++;return 1})()`);await pose('idle-neutral',.4,6);const T=await ev('CLOTH16.err'),n=await ev('CLOTH16.fitted'),q=await look(id,'idle-neutral',.4,3,places,k);if(q.length)await proof(name+'-taller');
+      ok(!T&&!q.length,name+': still dressed when her height changes ('+n+' shapes read again)'+(T?' '+T:'')+(q.length?' '+JSON.stringify(q):''));await ev(`(()=>{const d=CHARLAB.people[0].dn;d.height=${h0};d._v++;return 1})()`);await pose('idle-neutral',.4,4)}
     slow=Math.max(slow,await ev('GARB16.worst'));await ev('GARB16.worst=0;0');
     // 3. as the player sees them: the skin's own colour back
     await mag(0);    if(own)await ev(`(()=>{const e=PEOPLE16.sets.get('${id}');for(const b of e.gpu)gl.deleteBuffer(b);PEOPLE16.sets.delete('${id}');return Promise.all([PEOPLE16.get('${id}').wait])})()`);

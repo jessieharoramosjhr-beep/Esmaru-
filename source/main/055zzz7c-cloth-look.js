@@ -295,9 +295,14 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
       const K1 = ISW117_CORE.has(j); if (!K1 && (!ISW117_ARMS.has(j) || j === 19 || j === 21)) continue; for (const X of CLOTH.has(tag) ? [M, W] : [M]) { cutTri(X, X.full, q[0], q[1], q[2], q[3], q[4], q[5], q[6], q[7], q[8]); if (K1) cutTri(X, X.core, q[0], q[1], q[2], q[3], q[4], q[5], q[6], q[7], q[8]); } }
     close(M, M.core); close(M, M.full); P.m16 = M; P.wear16 = W; P.kept16 = 'old'; } } catch (x) { api.err = 'slices ' + String(x && x.message || x); } return r; };   /* also for a lead, whose body is a file of its own (055zzzzzzg) */
   HH.on('buildHuman:filter', measure, { id: 'buildHuman@cloth16', owner: 'claudeB', order: 900010 });
-  api.fit = dn => {   /* the outline for this person as it is now */
+  /* slices measured on a body whose proportions have changed since: one row more or less, or a little higher. Read off at the same part of the body and
+     brought to its size. Until 27 Dec they were copied as they were; a row too many threw, and her skirt was not drawn again (Ralena, one run in three) */
+  function onto(M, src, k) { const F = M[k], G = src[k]; if (src.n === M.n && Math.abs(src.y0 - M.y0) < 1e-4 && Math.abs(src.dy - M.dy) < 1e-6) { F.set(G); return F; }
+    if (k === 'core') api.fitted = (api.fitted | 0) + 1; const up = (src.n - 1.001) / Math.max(1, M.n - 1), big = M.dy / src.dy; for (let s = 0; s < M.n; s++) { const q = s * up, a = q | 0, f = q - a; for (let i = 0; i < SA; i++) F[s * SA + i] = (G[a * SA + i] * (1 - f) + G[(a + 1) * SA + i] * f) * big; } return F; }
+  api.fit = dn => { try { return fitNow(dn); } catch (x) { api.err = 'fit ' + String(x && x.message || x); return ISW117.prof.get(Number(dn.uid)); } };   /* whatever goes wrong here, the clothes stay on */
+  const fitNow = dn => {   /* the outline for this person as it is now */
     const id = Number(dn.uid), P = ISW117.prof.get(id), name = NAMES.get(id); if (!P || !P.m16 || P.kept16 === 'garb') return P; const g = typeof GARB16 !== 'undefined' && GARB16.body ? GARB16.body(dn) : null, b = name ? ownBody(name, id, P) : null; if (!g && (!b || P.kept16 === 'own')) return P; if (name && !b) return P;
-    const M = slices(P), W = P.wear16, src = b || P.m16; for (const k of ['core', 'full']) { M[k].set(src[k]); if (!g && W) for (let i = 0; i < M[k].length; i++) if (W[k][i] > M[k][i]) M[k][i] = W[k][i]; close(M, M[k]); }
+    const M = slices(P), W = P.wear16, src = b || P.m16, wear = !g && W ? slices(P) : null; for (const k of ['core', 'full']) { onto(M, src, k); if (wear) { onto(wear, W, k); for (let i = 0; i < M[k].length; i++) if (wear[k][i] > M[k][i]) M[k][i] = wear[k][i]; } close(M, M[k]); }
     if (g) for (let s = 0; s < M.n; s++) { const y = M.y0 + s * M.dy - P.O[0][1] + g.O[1], q = (y - g.y0) / g.dy; if (q < 0 || q > g.NS - 1.01 || y < g.O[1] - .10 * P.K || y > g.O[1] + .25 * P.K) continue; const a = q | 0, f = q - a; for (let k = 0; k < SA; k++) { const u = k / SA * g.NA, c = u | 0, h = u - c, v = z => (g.r[z * g.NA + c % g.NA] * (1 - h) + g.r[z * g.NA + (c + 1) % g.NA] * h); M.core[s * SA + k] = v(a) * (1 - f) + v(a + 1) * f; } }
     const Q = Object.assign({}, P, { m16: M, kept16: g ? 'garb' : 'own' }); if (g) Q.wear16 = null; ISW117.prof.set(id, Q); return Q;
   };
