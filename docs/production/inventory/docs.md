@@ -34,7 +34,7 @@
 | [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 17170 |
 | [docs/HAIR-AND-LOSS.md](../../HAIR-AND-LOSS.md) | 7774 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 188618 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 189613 |
 | [docs/HANDS.md](../../HANDS.md) | 8258 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
@@ -73,7 +73,7 @@
 | [docs/ROCKSTAR-STANDARD.md](../../ROCKSTAR-STANDARD.md) | 13780 |
 | [docs/SEA-CAVES.md](../../SEA-CAVES.md) | 19645 |
 | [docs/SHEPHERDS-POLE.md](../../SHEPHERDS-POLE.md) | 11916 |
-| [docs/STORY-REPLAY.md](../../STORY-REPLAY.md) | 10598 |
+| [docs/STORY-REPLAY.md](../../STORY-REPLAY.md) | 12834 |
 | [docs/SUPPER-ON-THE-GROUND.md](../../SUPPER-ON-THE-GROUND.md) | 10870 |
 | [docs/SUPPER-VOICES.md](../../SUPPER-VOICES.md) | 4746 |
 | [docs/TEST-CRASH.md](../../TEST-CRASH.md) | 3434 |
@@ -91,4 +91,4 @@
 | [docs/WOUNDS.md](../../WOUNDS.md) | 14867 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 19068 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 21076 |

@@ -673,6 +673,12 @@
 | [qa/standing/gestures-painted.jpg](../../../qa/standing/gestures-painted.jpg) | 237454 |
 | [qa/standing/now-ways-of-standing.jpg](../../../qa/standing/now-ways-of-standing.jpg) | 256212 |
 | [qa/standing/now.jpg](../../../qa/standing/now.jpg) | 254952 |
+| [qa/story-mateo/1-lookout.png](../../../qa/story-mateo/1-lookout.png) | 569043 |
+| [qa/story-mateo/2-story-list.png](../../../qa/story-mateo/2-story-list.png) | 51055 |
+| [qa/story-mateo/3-replay-pause.png](../../../qa/story-mateo/3-replay-pause.png) | 95362 |
+| [qa/story-mateo/4-replay-lookout.png](../../../qa/story-mateo/4-replay-lookout.png) | 567774 |
+| [qa/story-mateo/5-complete.png](../../../qa/story-mateo/5-complete.png) | 333782 |
+| [qa/story-mateo/6-own-world.png](../../../qa/story-mateo/6-own-world.png) | 606241 |
 | [qa/story-replay-more/escape-1-staged.png](../../../qa/story-replay-more/escape-1-staged.png) | 385242 |
 | [qa/story-replay-more/escape-2-complete.png](../../../qa/story-replay-more/escape-2-complete.png) | 36303 |
 | [qa/story-replay-more/flight-1-staged.png](../../../qa/story-replay-more/flight-1-staged.png) | 452038 |
@@ -694,6 +700,8 @@
 | [qa/story-start/2-b-skips-the-film.jpg](../../../qa/story-start/2-b-skips-the-film.jpg) | 115613 |
 | [qa/story-start/3-continue.jpg](../../../qa/story-start/3-continue.jpg) | 121290 |
 | [qa/story-start/4-touch.jpg](../../../qa/story-start/4-touch.jpg) | 53673 |
+| [qa/story-steps/1-story-list.png](../../../qa/story-steps/1-story-list.png) | 155509 |
+| [qa/story-steps/2-replay-pause.png](../../../qa/story-steps/2-replay-pause.png) | 49555 |
 | [qa/story/1-canoe-panel.png](../../../qa/story/1-canoe-panel.png) | 1297264 |
 | [qa/story/2-what-we-came-for.png](../../../qa/story/2-what-we-came-for.png) | 1002104 |
 | [qa/story/4-after.png](../../../qa/story/4-after.png) | 1362330 |

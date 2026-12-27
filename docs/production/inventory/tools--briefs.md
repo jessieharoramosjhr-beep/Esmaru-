@@ -84,3 +84,4 @@
 | [tools/briefs/update-2026-12-27b-bodies.json](../../../tools/briefs/update-2026-12-27b-bodies.json) | 5903 |
 | [tools/briefs/update-2026-12-27c-walks.json](../../../tools/briefs/update-2026-12-27c-walks.json) | 6210 |
 | [tools/briefs/update-2026-12-27d-fights.json](../../../tools/briefs/update-2026-12-27d-fights.json) | 4696 |
+| [tools/briefs/update-2026-12-27i-story-night.json](../../../tools/briefs/update-2026-12-27i-story-night.json) | 4002 |

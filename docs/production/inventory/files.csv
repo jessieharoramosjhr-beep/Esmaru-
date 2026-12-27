@@ -41,7 +41,7 @@ docs/FIRE.md,docs,16040,2c583560518c7fd3cc32ab9e7abbb011294805b4
 docs/FIRST-BODY.md,docs,7370,bef9ea0098f7c1029e0392c371d920979bcdd12c
 docs/FIRST-ENCOUNTER.md,docs,17170,60e1f143a3900ba18987d8589819c5d8cee9f758
 docs/HAIR-AND-LOSS.md,docs,7774,824704c8bea96d89616c57505b19a3c83ee54ff1
-docs/HANDOFF-LIVE.md,docs,188618,c8b7c6fc4df4332bb32de3cf59f3443aeecd8aaf
+docs/HANDOFF-LIVE.md,docs,189613,5266d368c13ea8e94e2fbdf5aa1aedb9638d150b
 docs/HANDS.md,docs,8258,42370c473651fd1a9a7000243ace6c4e5633234b
 docs/INVASIVES.md,docs,10751,17d9b9ee4ee83da9ccddc3ba346824ef5f07b134
 docs/IPHONE.md,docs,8964,f96f2db85b5ca18855802792ad40eb2405afd96b
@@ -80,7 +80,7 @@ docs/RIVER-BATHING.md,docs,5051,4f66a41612f28254680f02e47ee4915d3b495145
 docs/ROCKSTAR-STANDARD.md,docs,13780,dd8d35da6fff01315bcf2800ab167fe1b2f733c6
 docs/SEA-CAVES.md,docs,19645,25bfb963471f3eb1bc54cebaa385a6df156d2a11
 docs/SHEPHERDS-POLE.md,docs,11916,8fe6857072914de459b2c9812d31e9bce6e62aba
-docs/STORY-REPLAY.md,docs,10598,9a6e467a280ccbd9edc6c663a8f35f981a8eaaee
+docs/STORY-REPLAY.md,docs,12834,5c577d1b13fc42fce4e84347612ecda177be3acd
 docs/SUPPER-ON-THE-GROUND.md,docs,10870,d83a15ee34a47ac7d0ca881f1727e460f644d66b
 docs/SUPPER-VOICES.md,docs,4746,335a4875bcad5f3861458ae25583ff8f12356975
 docs/TEST-CRASH.md,docs,3434,6e44804d793f1a547c7a9443fda1532c1f5ec752
@@ -329,7 +329,7 @@ docs/scripts/open/feet-to-the-sea/Esmaru_Feet_to_the_Sea_Playable_Scene_and_Voic
 docs/scripts/open/feet-to-the-sea/README.md,docs/scripts,2123,4e901b5aced46cf3e3af7cf7e29f11bdd2ebf900
 docs/scripts/open/feet-to-the-sea/dialogue.md,docs/scripts,7783,72f982d2e3aa3fa864899e24525ce169600d0d3a
 docs/scripts/open/feet-to-the-sea/elevenlabs.md,docs/scripts,20027,e3009bd3ecbe07b3c1c11c8b29bbc7ee59b9065c
-docs/unfinished-work.md,docs,19068,ccc8cdf7b2ab11b0227bf9796221a190c8875bad
+docs/unfinished-work.md,docs,21076,bd351d69add73b4bcc426b8ced73da0e1ee95389
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
 game/audio/READ-ME.txt,game/audio,680,71571d15471c92dc8662b088adc783691a3705e8
 game/audio/amb/MANIFEST.json,game/audio/amb,17279,48549f1831865352721cb38a1ab4a3ccdf040efb
@@ -1107,7 +1107,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,13145806,dd1252280b7567bdc06db9b05ad73362f74c20a1
+game/hollow-hearth.js,game,13146723,ccf100de570aa1ccb64492b644ac59a136539fb1
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -1849,6 +1849,12 @@ qa/standing/before.jpg,qa,257844,356105e2c27c88d861249a3731ee51cc3df976f5
 qa/standing/gestures-painted.jpg,qa,237454,c63306f9e71ad60386ae176b6d1b399ca2fd916d
 qa/standing/now-ways-of-standing.jpg,qa,256212,8b0730157d36d35abd3d9a2691071c77c6d555c7
 qa/standing/now.jpg,qa,254952,26bedcea779ae6a9f42dc277441b384c942dbb35
+qa/story-mateo/1-lookout.png,qa,569043,1f90b28d0a457e513fbafaecee5bfcd5c5201331
+qa/story-mateo/2-story-list.png,qa,51055,751f414f305205d787ef4b9959ea7364f24a6d70
+qa/story-mateo/3-replay-pause.png,qa,95362,c148630e23df5ba614fa655bfb483af909359891
+qa/story-mateo/4-replay-lookout.png,qa,567774,c8949c020e1353e47e7173e181a0683b9a4e5dd7
+qa/story-mateo/5-complete.png,qa,333782,150e9de69cfce366483dd27ec452845be09faafb
+qa/story-mateo/6-own-world.png,qa,606241,f53fa0b7a7fccb5c49e7bb6df3743a49895a907f
 qa/story-replay-more/escape-1-staged.png,qa,385242,946f1d567f2fb109341b228c22e5fb348b608781
 qa/story-replay-more/escape-2-complete.png,qa,36303,946ef290d5a5de8bd8217498f2fa42582a113311
 qa/story-replay-more/flight-1-staged.png,qa,452038,aadc5be5dd5c2c5ca1bc764a4eaac1411180277b
@@ -1870,6 +1876,8 @@ qa/story-start/1-film.jpg,qa,36793,3ca7bf3ff65de0a4a0a59d191516a0b77d390ac1
 qa/story-start/2-b-skips-the-film.jpg,qa,115613,131cf5402401b9b76e07219707709ab60f974b8d
 qa/story-start/3-continue.jpg,qa,121290,50c18df5e6dfe6b32c6afa6d5e41dde673e9ed58
 qa/story-start/4-touch.jpg,qa,53673,3d896a31cc9f6800013e30d370d5bf9f3c15f267
+qa/story-steps/1-story-list.png,qa,155509,4ee70c6d06ed136d2a947a5d1db61879e443c46a
+qa/story-steps/2-replay-pause.png,qa,49555,0dd82890ba00e2a51d1e71cebe1726a803b0bb91
 qa/story/1-canoe-panel.png,qa,1297264,e51fa014a4129cf828aeeb4a9ce580c535665ae6
 qa/story/2-what-we-came-for.png,qa,1002104,ecb736385d3ed181b376f41e0b007b37b92396ce
 qa/story/4-after.png,qa,1362330,56d9c74642e595ad919b7ca146e0840e9281b3ad
@@ -2332,7 +2340,7 @@ source/main/055zzzzt-the-days-after.js,source/main,54326,c2a6993978b63e99f769043
 source/main/055zzzzu-water-food.js,source/main,16567,ced00204d63ed16be050f629f425064e6791a8a9
 source/main/055zzzzv-bite-night.js,source/main,19530,e5e0b217a506d05b74cc162857626878d9f84654
 source/main/055zzzzw-hand-motion.js,source/main,8668,f74b7b58a38a2544f10560a8242b56f53a3fe6bf
-source/main/055zzzzx-story-replay.js,source/main,43641,424dd3459884ba02fc30449a6869725c70fae3b1
+source/main/055zzzzx-story-replay.js,source/main,45845,0785d6bbc47ab878f7d2f2a6f482bd430504d933
 source/main/055zzzzy-supper-voices.js,source/main,35938,d92df2b638d3b659b76dc61c42293faec5f294b3
 source/main/055zzzzz-landing-crawl.js,source/main,73077,bc584a663173dcea36b3d95245e767bd1530c696
 source/main/055zzzzz-real-surfaces.js,source/main,16957,0691b11f908e8520b6707eb2f66f427b973fce54
@@ -2578,10 +2586,11 @@ tests/spoken-pages.cjs,tests,8755,ca46dbdadce31394c0c939c3351fd3d4b82248f9
 tests/standing.cjs,tests,16559,5ac719743b366d7e5cebd041383439ab8609b57e
 tests/step-clock.js,tests,2383,0b063e10b66d66ca53a6e4e3f4f8ee8bf2f37d16
 tests/stone-check.cjs,tests,4275,f8f7af078e05cfd63a2e2f23433ee2806fd57f74
-tests/story-mateo.cjs,tests,11618,fc49e5a695f6a4f41799a8635107899b807832ef
+tests/story-mateo.cjs,tests,13432,6ec2f2fa2b552a2ce8c1bfe0e8b87039114aadae
 tests/story-replay-more.cjs,tests,7052,bb73430b2226ac0eb06bd6f04ede10716cb0e02d
 tests/story-replay.cjs,tests,13095,85cc91ee76dbc60abb947472363646a46bd7c94b
 tests/story-start.cjs,tests,7470,332ebb1664c96162685ac8dcd3979faeb402dc51
+tests/story-steps.cjs,tests,17268,3f0db4e105ad748e57e22d1c2609f5ca5cda6f93
 tests/story.cjs,tests,11784,4fb9ec9a5a358f4384f398a9a4b76ffe78eecfdb
 tests/strays-closeup.cjs,tests,2120,c0e489d3595646e3f22ac608b29eb4712abe2005
 tests/stride.cjs,tests,20181,b70655b4b4c151c8ed736c7a92a933a371d1d501
@@ -2719,6 +2728,7 @@ tools/briefs/update-2026-12-27-movement.json,tools/briefs,6657,5b3d8fbae49a688b3
 tools/briefs/update-2026-12-27b-bodies.json,tools/briefs,5903,212eb372ecb5e71d23527318e42144f86dec0030
 tools/briefs/update-2026-12-27c-walks.json,tools/briefs,6210,12a504f8b593fb326980b5bc9c6550a55372ade1
 tools/briefs/update-2026-12-27d-fights.json,tools/briefs,4696,beb7a8f524cc3e3ca8ccce58200a0130fb25dfb6
+tools/briefs/update-2026-12-27i-story-night.json,tools/briefs,4002,1c4225f9850dfc3c769dc3bb47f89909b3b95626
 tools/build-sfx.py,tools,4773,1c2993284903b9083f29c67bd32c163571a8348f
 tools/catalog-repo.py,tools,5261,90ade2fefbc58b02c347c1a5bbea3247c3112541
 tools/cheto/export_model.py,tools/cheto,10198,b473cb9945cea88c8b5c5c22bcf41cbad109d6be
