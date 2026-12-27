@@ -109,7 +109,7 @@ contact (feet do not slide or sink, hands rest on something or hang, nothing pas
 Research so far is in `docs/research/movement/*-unfinished.md`.
 - **Swimming and water: started 27 Dec, see section 7b.** Still open there: canoes and things afloat, the dead in the water, loose cloth, spoken lines, the Keilan word for swim (`tiva`).
 - **The water.** Same shared surface; wind and season from `WEB16`; floating bodies tied to `ROT16`. Splashes are too white at night.
-- **Pale Ones: see 7d.** Jessie's takes (`055zi`) are smooth since 27 Dec: cleaned once, joined by curves instead of straight lines, no jolt where a loop starts again. Length and timing unchanged. **Built, on the side branch only; not yet looked at in motion.**
+- **Pale Ones: see 7d.** Jessie's takes (`055zi`) are smooth since 27 Dec: cleaned once, joined by curves instead of straight lines, no jolt where a loop starts again. Length and timing unchanged. In 1.14.17; looked at frame by frame (rake, surge, watch, feeding), `tests/pale-performance.cjs`.
 - **Punching and stabbing: see 7e.**
 - **Preparing remains, and eating for the cure: see 7f.** Jessie on the cure: "They have to eat the whole person ... not just drink a little bit of blood."
 - No punch, stab or swimming recording by Jessie exists in the repo, and the raw videos cannot be reached. What was used is the baked data (`docs/production/animation.md`, `docs/production/mocap.md`).
