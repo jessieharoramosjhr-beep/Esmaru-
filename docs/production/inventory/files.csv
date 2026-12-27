@@ -65,7 +65,7 @@ docs/LISUNA-VOICE-LINES-HANDOFF.md,docs,2448,9876483033445b44ca24cd71e2bbec0fef9
 docs/LISUNA.md,docs,11958,597878aab4f97d0f7d4c358befdfb7fb968ad8b3
 docs/MATEO.md,docs,39726,66072c0592cb886fe0792eb9c574a78a41c5b0ec
 docs/MISSION-CRAFT.md,docs,5649,a1b91966da6bbe8d736cf834d79d0bb1e1d52801
-docs/MOVEMENT-HANDOFF.md,docs,24498,8c51b207e7d64f205d8761f76d589bb0441f02b5
+docs/MOVEMENT-HANDOFF.md,docs,25749,2a120f9e1c9ad51364a899b56b0fc257c8c50344
 docs/MOVEMENT.md,docs,12685,781b0d83402b7afb2e5680788cf66fc9529e978f
 docs/NIGHT-EYES.md,docs,8494,7ee69b0e3a1e20ac5484f12949bec18ceaf31b33
 docs/NIGHT-SCORE.md,docs,11261,5e4b554426ea416bc97408393d47f549171d90d9
@@ -1091,7 +1091,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,13133649,19d1026e266a6bbed5e11b2d322e289e8aff1fa6
+game/hollow-hearth.js,game,13134429,4bd0ebd28f0b2fc5a57ddd62de54520497b21d6e
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -1392,6 +1392,9 @@ qa/hair-cuts/play.jpg,qa,702569,9478fcc608b7956c19b85a78d884556ac1806228
 qa/hair-grows/caps.jpg,qa,328063,79479ab7d055728c342c8aaa1ec385bf3a903132
 qa/hair-grows/days.jpg,qa,316295,0b195b5350f9fff0412d2923cfeb827a036c61e7
 qa/hair-grows/lengths.jpg,qa,599527,9eac782ce74ac6572f5431c1cd51bac037fe640b
+qa/hand-map/as-it-was.jpg,qa,112892,b16a86420069dd3593f0e190ecb46a02c74f1e53
+qa/hand-map/black-picture.jpg,qa,114793,e66f573ce30084dd95cafda466258a3de886355f
+qa/hand-map/real-picture.jpg,qa,113345,47f1254fc6370addbb93493545a0335f828a47b2
 qa/hands/lisuna-1-hand.png,qa,221810,c406139ee1286c6f28e3f666011f3b12802de109
 qa/hands/lisuna-2-handB.png,qa,298923,66c0e3bd76112fcc9f07f4dff4064edc91099af9
 qa/hands/lisuna-3-upper.png,qa,290996,f211eab4c7d10a8057d160b0d054c2e06b0e1673
@@ -1984,6 +1987,16 @@ qa/wading/shin-running.jpg,qa,77933,7126851af60ccf62e81449267dcbf7235014b7b1
 qa/wading/shin-walking.jpg,qa,67649,f56fe5cc8e31ebacbd6f0d3bc7b352f649125e2b
 qa/wading/waist-running.jpg,qa,112424,fc2af6f51508fb9f0ea18797b60be0324115ea60
 qa/wading/waist-walking.jpg,qa,123518,576c3b4db76c912b6579de8a8bac6a3fe3db5799
+qa/walk-shots/book-1.jpg,qa,294910,05a9e4862d482af95d2e6efcaaddb24e15e3fcc2
+qa/walk-shots/book-10.jpg,qa,147496,b0c828150ff6e7cd501cc3274ff97656c98de4c7
+qa/walk-shots/book-2.jpg,qa,172299,d94f8121438ea692d2b0e7670e7188ce3c5244de
+qa/walk-shots/book-3.jpg,qa,204169,56b0d5c8abd10e8f7d9fd998888cf9e7f7f90f86
+qa/walk-shots/book-4.jpg,qa,75644,32b339914d6135ac51edbb69d28eaccb4833b271
+qa/walk-shots/book-5.jpg,qa,125750,dd8ede1474c53c4977b2c615a9db8f411c7210e6
+qa/walk-shots/book-6.jpg,qa,186218,86582e3c1c4159e4336df77e0acc33383865eec6
+qa/walk-shots/book-7.jpg,qa,304965,7275e26e57b8321f0731b75e1b7ab02cb8484c42
+qa/walk-shots/book-8.jpg,qa,82740,d30a1e15271670631101f74dfefbd3cd6cd3e8a7
+qa/walk-shots/book-9.jpg,qa,307413,3e63eb7b2ba81581a53b77211d754fd3439f5ef9
 qa/walk-shots/dara.jpg,qa,584846,78df57913d991828bafc028f85513b4abadacdcf
 qa/walk-shots/home.jpg,qa,287740,bc6e740c7d11e44dc56d2e34f38d3edda536333b
 qa/walk-shots/lamp.jpg,qa,271505,fbad3c50f054cdf8bd80db7d8b801807815608c5
@@ -2136,7 +2149,7 @@ source/main/055s-heir-fixes.js,source/main,23164,cf87c8e56a3b3a8871f4dc6650c15da
 source/main/055t-hands.js,source/main,86528,90a2c123fe4dfce4928bbe2a81e3227d82a3fe46
 source/main/055u-willa-wood.js,source/main,20913,4e3cd6b0a84a1bec46e54614d8f8c17c60c916d3
 source/main/055uz-hand-mesh-data.js,source/main,492176,a0667d5841292f7aa79e2bd66424a068c2c41d80
-source/main/055v-body-hands.js,source/main,43129,d40293e0936d0aa7bd1f53b12b95ee39fc3837fe
+source/main/055v-body-hands.js,source/main,44610,4b02de64e8da9327e9eae0cfe33ce71e31e0d6ea
 source/main/055va-hand-skin.js,source/main,23220,eeffea60da55d5a4290fc0b3cd01f860783256f4
 source/main/055w-face-capture.js,source/main,55950,a02d6eeca42c9d9bf5e64ce6618eaebbec130f01
 source/main/055x-jump-and-crouch.js,source/main,13787,a98a789500bb335cc7a1331b9d0b8e1a2807c58b
@@ -2332,7 +2345,7 @@ source/main/055zzzzzp-dosed-food.js,source/main,12862,8cc2bf44489e53dd31ccf52984
 source/main/055zzzzzq-lisuna-kit.js,source/main,5694,d74ef45d4ada7c75b12c201b277c4431f25abc47
 source/main/055zzzzzr-her-safe-house.js,source/main,14109,6c9ce058cd29ecb54b5f7c08e3b52e25c8d050fc
 source/main/055zzzzzs-rooted-plants.js,source/main,10016,000f03d2f9fa52d45d0ea5625092a759cd7ed652
-source/main/055zzzzzt-the-moment.js,source/main,51451,412178e75607e70f0a402ff7ba5c3c224446ec99
+source/main/055zzzzzt-the-moment.js,source/main,51602,5ce5705c5c322ba857512be097e3866f0fcfe1fc
 source/main/055zzzzzu-only-words.js,source/main,28351,0885bc5523083e6f33a24197de528e2b5664da1a
 source/main/055zzzzzv-clear-of-the-roots.js,source/main,3957,044904a8e6c2bb470ff55912afd3153844ba28e5
 source/main/055zzzzzw-on-the-ground.js,source/main,60546,e619457417150751abbc04270b09399add3f5b53
@@ -2362,7 +2375,7 @@ source/main/055zzzzzzj-reach.js,source/main,6719,456fb0e26dfaa2ba5f3b4e389bcdacc
 source/main/055zzzzzzk-last-line-acted.js,source/main,33354,7236d017e62be3686e474347c03d1533528aeb60
 source/main/055zzzzzzl-dust.js,source/main,5338,5fec9126fe109752d4e3f4f4ce32be786e1af708
 source/main/056-close-and-service-worker.js,source/main,1176,03b7836807b9ba8234001f2c1dd604fafbb1dbe0
-source/main/INDEX.md,source/main,143831,1dbc6a175e2fc743234f1599cabba48d1ab2e749
+source/main/INDEX.md,source/main,143879,5168f74119c264e0327b54ba0fd285bfd3f95685
 source/models/craft/shepherd-pole.glb,source/models,4269908,03095c0b2ea4c6cf3531f8e5b9c970258376e656
 source/neighbourhood-stories.js,source,7641,45c19f35ac162149b3a17f49a7a223f733d09175
 source/plant-life.js,source,25880,7f8da1abf1607c8b484f07d8ee80322c8f18bdad
@@ -2443,6 +2456,7 @@ tests/hair-cuts.cjs,tests,25801,252e33bb5d8a9e07c759f3f7e506602bebee963f
 tests/hair-grows.cjs,tests,5292,bc74a7dca0d12d37bcdc4a4127f8c47e3f77be82
 tests/hair-set.cjs,tests,5370,8bad816a5d656aaf839596cb9efc7d29fd9834d2
 tests/hair-strands.cjs,tests,8386,502224c349dc685d063fb224e444ec0809e2d2b1
+tests/hand-map.cjs,tests,5822,6a7852705b7a4bca054b5d4f24d769778a387a18
 tests/hands-pad.cjs,tests,2276,81ad429d2ef193b00c4b3ac478b664a242c9c177
 tests/hands.cjs,tests,10160,96ea1db28e76db40c6db2991f63aad1710f060b9
 tests/heed-play.cjs,tests,7000,cb4d88913ebc5713c47932d2f3657d8db718b509
@@ -2571,7 +2585,7 @@ tests/vale-footing.cjs,tests,5696,5350f622ef68d11519fc97a8a0d91851dd91d3bf
 tests/valley-voices.cjs,tests,2014,8a2a9b66e094224cb8f619534cd057b6532be16b
 tests/village-homes.cjs,tests,10520,1e64851bba620c39fc0178b16c5b41401e418d3e
 tests/wading.cjs,tests,9781,766a9767bf28357f7a9e3676e2b4da44ce4f3f45
-tests/walk-shots.cjs,tests,5989,082795e47ba6e00c82740c1912735b8593e4b1f0
+tests/walk-shots.cjs,tests,7533,cdfb69b838486e4e431880c746f089ae0f274ee9
 tests/watch-care.cjs,tests,1608,d31ec286122e5266c326ed32e9813fc40078a409
 tests/watch-play.cjs,tests,3014,337bbcfa47572624229472691836aef7f59e3860
 tests/water-party.cjs,tests,3236,f33cfe092b04451465cbc5c34a45b242d6483256
@@ -2681,6 +2695,7 @@ tools/briefs/update-2026-12-26f-last-line.json,tools/briefs,5816,5de388d448420dc
 tools/briefs/update-2026-12-26h-bury.json,tools/briefs,7473,dad23dec5b6bffabd2982aca3930bdc6e8e8b5dc
 tools/briefs/update-2026-12-27-movement.json,tools/briefs,6657,5b3d8fbae49a688b366604ab93f0f6502b5a6100
 tools/briefs/update-2026-12-27b-bodies.json,tools/briefs,5903,212eb372ecb5e71d23527318e42144f86dec0030
+tools/briefs/update-2026-12-27c-walks.json,tools/briefs,6210,12a504f8b593fb326980b5bc9c6550a55372ade1
 tools/build-sfx.py,tools,4773,1c2993284903b9083f29c67bd32c163571a8348f
 tools/catalog-repo.py,tools,5261,90ade2fefbc58b02c347c1a5bbea3247c3112541
 tools/cheto/export_model.py,tools/cheto,10198,b473cb9945cea88c8b5c5c22bcf41cbad109d6be
@@ -3224,7 +3239,7 @@ tools/play/README.md,tools/play,2083,6ef5f5ccebb207d605654bcb0a3abe15b6024f85
 tools/play/in-live.js,tools/play,1838,774bd5064a94e0e068dacccd4e33c61b6f451967
 tools/play/live.cjs,tools/play,2257,faac76f73e537139644a218037aed2c57b5a5908
 tools/play/shots/act.cjs,tools/play,7967,b023090a7db89b3ac2559230f640e1df5d99b3b4
-tools/play/shots/lib.js,tools/play,12568,e0abc9bcf8a062e54c9cf22fbbb6e26fd1ca51b6
+tools/play/shots/lib.js,tools/play,12834,54d02ea6250432febaf9d69808809fb3be789d6b
 tools/play/shots/probe.js,tools/play,827,48d0041ee35cf86fac949b823029d1992f6e658a
 tools/play/shots/relib.js,tools/play,265,f2fda12400d2dcf7978107c7409ad1aa469315f5
 tools/play/shots/tight.js,tools/play,1983,06df364f428ac09a4436e86533dc079777304bec

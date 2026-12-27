@@ -208,12 +208,23 @@ const BHANDS = { on: true, built: 0, failed: 0, err: null, st: new Map(), lastPr
  vec3 a=mix(mix(s*vec3(1.06,1.,1.02),vec3(.80,.56,.50),.20+.14*(1.-dk)),vec3(.86,.78,.66),smoothstep(.84,.97,m.b)*(.40+.2*(1.-dk)));a*=1.+clamp(m.r-.5,-.5,.5)*vec3(.55,.75,.85);return mix(c,a,nl);}`;   // a nail's own tone: paler at the half moon, darker where it runs under the skin (tools/hands/bake-hand.py, nail_picture)
   B.glslBump = `vec3 handBump(sampler2D t,vec2 uv,vec3 n,vec3 p,float k){vec2 dx=dFdx(uv),dy=dFdy(uv);float h=texture2D(t,uv).g;float hx=texture2D(t,uv+dx).g-h,hy=texture2D(t,uv+dy).g-h;
  vec3 px=dFdx(p),py=dFdy(p),r1=cross(py,n),r2=cross(n,px);float d=dot(px,r1);return normalize(abs(d)*n-sign(d)*(hx*r1+hy*r2)*.0022*k);}`;
+  /* one look at a texture that has just been filled: five places on it, all of them black? Whatever can't be read counts as good. */
+  function isBlank(t) {
+    const was = gl.getParameter(gl.FRAMEBUFFER_BINDING), f = gl.createFramebuffer(), q = new Uint8Array(4); let sum = 0, read = false;
+    try { gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE) { read = true; for (const [x, y] of [[512, 512], [200, 300], [800, 300], [300, 800], [750, 750]]) { gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, q); sum += q[0] + q[1] + q[2]; } } } catch (_) { read = false; }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, was); gl.deleteFramebuffer(f); return read && sum < 15;
+  }
+  B.mapState = () => MAPS;
   /* the height map, for the close hands. Lazy: a phone that never shows one never loads it. */
   const MAPS = {};
   B.map = function (sex) {
     const m = MAPS[sex] || (MAPS[sex] = { tex: null, on: 0 }); if (m.on) return m.tex; m.on = 1;
     const im = new Image(); im.onload = () => { try { const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const old = gl.getParameter(gl.TEXTURE_BINDING_2D), t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.bindTexture(gl.TEXTURE_2D, old); gl.activeTexture(unit); m.tex = t; } catch (e) { fail(e); } };
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); const blank = isBlank(t); gl.bindTexture(gl.TEXTURE_2D, old); gl.activeTexture(unit);
+      /* A phone short of memory can hand over a picture that decoded to nothing, and says no word about it: all black. This map darkens the skin where it is black, so the hands went nearly black and the rest of the
+         body did not (Jessie, 24 Dec 2026: "the hands are like black"). Without a map a hand is only smoother: so a blank one is thrown away and asked for again, after four seconds, then eight, and at last once a minute. */
+      if (blank) { gl.deleteTexture(t); m.blank = (m.blank || 0) + 1; setTimeout(() => { m.on = 0; }, Math.min(60000, 4000 * Math.pow(2, m.blank - 1))); return; } m.tex = t; } catch (e) { fail(e); } };
     im.onerror = () => { m.err = 1; }; im.src = 'characters/hands/' + sex + '.jpg'; return null;
   };
   /* how much of a wrist's skin goes with the forearm, by height above the joint: the native arm's own measured weights */

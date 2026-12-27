@@ -22,7 +22,7 @@ it's unfinished. Just put it onto the side branch with instructions for another 
 | "start on the walking and running animations" | **Live, 1.14.14.** Left over: Lina Fen's crouch, the old man's tunic like a shelf, a boot heel through a long dress. Section 3 |
 | "do the mission camera at the same time" / "for now, only apply it to, like, the scenes on the missions" | Playable first version. Section 4 |
 | "when I start the game, it starts as Mateo again" | Main cause live on `main`. Second cause fixed here. Section 5 |
-| "the hands are like black" | Never reproduced. Section 5 |
+| "the hands are like black" | Likely cause found and closed in 1.14.16, not confirmed by Jessie. Section 5 |
 | "remember to test with the controller" | Every piece, on the virtual Xbox controller |
 | "improve the swimming ... where it's lacking the most", "Improve the water physics as well" | **Live, 1.14.14:** strokes, first person, ripples, wading. Left over: floating bodies, loose wet cloth. Sections 7b, 7c |
 | "level up ... the pale one animations", "the punching animations and also the stabbing animations", "when you're cutting the people open to offer to the pale ones ... use that animation for when you're eating people like for the cure" | The tide fix is on `main`; strokes, first person and ripples built, in test (27 Dec). Section 7b |
@@ -94,7 +94,7 @@ When there is no room it moves past her shoulder into her own eyes. Research and
   gentlest shore there is. `node tests/every-landing.cjs` (no browser, about 100 s): the builder's run passed on eight islands that used to fail, on four that always worked and on islands spoiled on purpose. `tests/story-start.cjs` starts a phone on one of them. **Both pass on the joined build.**
 - **This piece is the closest to ready for `main`:** run `story` (SEED=905357006) and `eagle-eye`, then land it (commits `3bce7d6`, `4840608`).
 - Small things found on the way, not done: daylight looks wrong for a moment after Continue; on a phone the pause button and the words "Skip supper" (`#table16 b`) may overlap.
-- **Black hands:** never seen by us. Ways to force it: `H.vis` becoming not-a-number, no sky at the head (`sunFrac` 0) while the world stays bright, a black or missing hand picture (first-person hands). Next: play a new game on an island that used to fail and look at the hands (`HANDSKIN`, `055v`, `055zzz7a`), then guard all three. Ask Jessie for a photo or the moment it happened.
+- **Black hands (1.14.16):** never seen on Jessie's screen by us, but one cause darkens the hands and nothing else. The hand picture (`characters/hands/*.jpg`) is read as light and dark; a picture that decodes to nothing (a phone short of memory) is all black, gives no error, and halves the brightness of the hands (93 to 50 of 255 at noon). `055v` now looks at the picture once after loading; a blank one is thrown away and asked for again (4 s, 8 s, up to once a minute), and until then the hands keep their own skin colour. `tests/hand-map.cjs` forces it; pictures in `qa/hand-map/` (`as-it-was.jpg` is the fault). A lost graphics context reloads the page (`055q`), so it is not that. **Still open:** Jessie has to say whether it is gone; if not, a photo, and whether the arms were dark too.
 
 ## 6. Physics, gravity, anatomy: `docs/BODY-PHYSICS.md`
 

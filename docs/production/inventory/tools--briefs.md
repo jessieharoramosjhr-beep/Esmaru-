@@ -82,3 +82,4 @@
 | [tools/briefs/update-2026-12-26h-bury.json](../../../tools/briefs/update-2026-12-26h-bury.json) | 7473 |
 | [tools/briefs/update-2026-12-27-movement.json](../../../tools/briefs/update-2026-12-27-movement.json) | 6657 |
 | [tools/briefs/update-2026-12-27b-bodies.json](../../../tools/briefs/update-2026-12-27b-bodies.json) | 5903 |
+| [tools/briefs/update-2026-12-27c-walks.json](../../../tools/briefs/update-2026-12-27c-walks.json) | 6210 |

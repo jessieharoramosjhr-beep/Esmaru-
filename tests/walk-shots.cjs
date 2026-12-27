@@ -33,10 +33,12 @@ const sheet = (name, shots) => post(`const p=await ctx.newPage();await p.setView
   if (!process.env.LEGS) check(kinds.size >= 3, 'different shots along the walks: ' + [...kinds].join(', '));
   // The stick is not touched through a cut: she has to walk on the way she was walking.
   const turn = JSON.parse((await post(`const o=[];for(const leg of ['longway','dara']){await store.to(leg);
-    o.push(await page.evaluate(()=>{const ev=window.__fix111.ev,Q=window.__pl;window.__hold();window.__blind(true);window.__lite=1;Q.k=.55;Q.on=true;Q.set=false;Q.ring.length=0;
-      const at=()=>ev('({n:HH.shots16.M.nCuts,k:HH.shots16.trace().kind,x:P.vx,z:P.vz})');let a=at();
-      for(let i=0;i<5400;i++){window.__step(1,60,'window.__pl.tick()');const b=at();if(b.n!==a.n&&i>120&&a.k!=='Eyes'&&b.k!=='Eyes'&&Math.hypot(a.x,a.z)>.5){Q.on=false;window.__step(30,60);const c=at(),w=Math.atan2(c.x,c.z)-Math.atan2(a.x,a.z);
-        return {cut:a.k+' to '+b.k,deg:Math.abs(Math.atan2(Math.sin(w),Math.cos(w))*57.3),v:Math.hypot(c.x,c.z)}}a=b}return null}))
+    await page.evaluate(()=>{const Q=window.__pl;window.__hold();window.__blind(true);window.__lite=1;Q.k=.55;Q.on=true;Q.set=false;Q.ring.length=0;Q.tr=[];Q.stuck=Q.tries=Q.dodgeT=0;window.__a=null});
+    /* a second at a time: the walk waits for a real timer now and then, and in one long call she never sets off */
+    let r=null;for(let s=0;s<100&&!r;s++)r=await page.evaluate(s=>{const ev=window.__fix111.ev,Q=window.__pl,at=()=>ev('({n:HH.shots16.M.nCuts,k:HH.shots16.trace().kind,x:P.vx,z:P.vz})');let a=window.__a||at();
+      for(let i=0;i<60;i++){window.__step(1,60,'window.__pl.tick()');const b=at();if(b.n!==a.n&&s>2&&a.k!=='Eyes'&&b.k!=='Eyes'&&Math.hypot(a.x,a.z)>.5){Q.on=false;window.__step(30,60);const c=at(),w=Math.atan2(c.x,c.z)-Math.atan2(a.x,a.z);
+        return {cut:a.k+' to '+b.k,deg:Math.abs(Math.atan2(Math.sin(w),Math.cos(w))*57.3),v:Math.hypot(c.x,c.z)}}a=b}window.__a=a;return null},s);
+    o.push(r)
     ;await page.evaluate(()=>{for(const i of [0,1,2])window.__padAxis(i,0)})}return JSON.stringify(o)`)).split('\n')[0]);
   for (const t of turn) if (t) check(t.deg < 30 && t.v > .3, `the stick held still through ${t.cut}: she turns ${t.deg.toFixed(0)} degrees`); else console.log('     no cut to hold the stick through on this one');
   if (!process.env.LEGS) check(turn.some(Boolean), 'a cut was met with the stick held');

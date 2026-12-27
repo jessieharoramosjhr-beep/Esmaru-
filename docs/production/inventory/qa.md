@@ -232,6 +232,9 @@
 | [qa/hair-grows/caps.jpg](../../../qa/hair-grows/caps.jpg) | 328063 |
 | [qa/hair-grows/days.jpg](../../../qa/hair-grows/days.jpg) | 316295 |
 | [qa/hair-grows/lengths.jpg](../../../qa/hair-grows/lengths.jpg) | 599527 |
+| [qa/hand-map/as-it-was.jpg](../../../qa/hand-map/as-it-was.jpg) | 112892 |
+| [qa/hand-map/black-picture.jpg](../../../qa/hand-map/black-picture.jpg) | 114793 |
+| [qa/hand-map/real-picture.jpg](../../../qa/hand-map/real-picture.jpg) | 113345 |
 | [qa/hands/lisuna-1-hand.png](../../../qa/hands/lisuna-1-hand.png) | 221810 |
 | [qa/hands/lisuna-2-handB.png](../../../qa/hands/lisuna-2-handB.png) | 298923 |
 | [qa/hands/lisuna-3-upper.png](../../../qa/hands/lisuna-3-upper.png) | 290996 |
@@ -824,6 +827,16 @@
 | [qa/wading/shin-walking.jpg](../../../qa/wading/shin-walking.jpg) | 67649 |
 | [qa/wading/waist-running.jpg](../../../qa/wading/waist-running.jpg) | 112424 |
 | [qa/wading/waist-walking.jpg](../../../qa/wading/waist-walking.jpg) | 123518 |
+| [qa/walk-shots/book-1.jpg](../../../qa/walk-shots/book-1.jpg) | 294910 |
+| [qa/walk-shots/book-10.jpg](../../../qa/walk-shots/book-10.jpg) | 147496 |
+| [qa/walk-shots/book-2.jpg](../../../qa/walk-shots/book-2.jpg) | 172299 |
+| [qa/walk-shots/book-3.jpg](../../../qa/walk-shots/book-3.jpg) | 204169 |
+| [qa/walk-shots/book-4.jpg](../../../qa/walk-shots/book-4.jpg) | 75644 |
+| [qa/walk-shots/book-5.jpg](../../../qa/walk-shots/book-5.jpg) | 125750 |
+| [qa/walk-shots/book-6.jpg](../../../qa/walk-shots/book-6.jpg) | 186218 |
+| [qa/walk-shots/book-7.jpg](../../../qa/walk-shots/book-7.jpg) | 304965 |
+| [qa/walk-shots/book-8.jpg](../../../qa/walk-shots/book-8.jpg) | 82740 |
+| [qa/walk-shots/book-9.jpg](../../../qa/walk-shots/book-9.jpg) | 307413 |
 | [qa/walk-shots/dara.jpg](../../../qa/walk-shots/dara.jpg) | 584846 |
 | [qa/walk-shots/home.jpg](../../../qa/walk-shots/home.jpg) | 287740 |
 | [qa/walk-shots/lamp.jpg](../../../qa/walk-shots/lamp.jpg) | 271505 |
