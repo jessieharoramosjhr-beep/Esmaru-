@@ -1,5 +1,5 @@
 source: source/main/021-piece-05.js, source/main/022-piece-05b.js
-~ BEFORE YOU READ | This older chapter lets Mateo bargain with the Pale, and an old Pale One who claims the shore can talk and make plans. It is in the game, but it was written before the story you approved on 23 December: the cave gives everyone back, and somebody who loves you has to call you home. The two don’t agree yet. That is yours to decide.
+~ BEFORE YOU READ | This older chapter lets Mateo bargain with the Pale, and an old Pale One who claims the shore can talk and make plans. It is in the game, but it was written before the story Jessie approved on 23 December: the cave gives everyone back, and somebody who loves you has to call you home. The two don’t agree yet. That is Jessie’s to decide.
 == Willa warns him
 @ WILLA | | I hear the path wants a bargain, and that you might spend people who came looking to buy nights, or mist, or a cleverer hunger.
 @ WILLA | if she gave him the word | You asked me for a word that means to keep. Do not spend it as a knife unless you mean the spending.

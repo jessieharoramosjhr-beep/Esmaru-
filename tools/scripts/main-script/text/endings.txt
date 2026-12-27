@@ -1,6 +1,6 @@
 source: source/main/028-hygiene-v108-prompts-and-the-clean-readout.js, source/main/029-city-law-v112.js, game/story/cast.json
 > Years on. Valle de la Ceniza has grown toward five hundred people. Mateo dies one of three ways, and it comes from how he lived.
-~ TO SETTLE | These endings are told in captions under pictures. They were written in November, before you said on 26 December that captions are only what somebody says. They will want to be shown instead.
+~ TO SETTLE | These endings are told in captions under pictures. They were written in November, before Jessie said on 26 December that captions are only what somebody says. They will want to be shown instead.
 == The Pale
 "The last night, the knocking comes to his door in a voice he knows."
 "In the morning the witnesses see only the open door."
