@@ -50,6 +50,7 @@ Tools: `tools/creator/tiles.cjs`, `tiles-lab.js`, `tiles-words.json`. Test: `tes
 - Everybody is their young twin at 25, in nobody's skin and one middle brown, before the same doorway. [G]
 - The lens stands 1.2 m away. [S] Ward and others 2018, "Nasal Distortion in Short-Distance Photographs".
 - After each photograph, an eye together with a mouth, or more than 30 in a hundred of the face, and the picture is refused. Face shape and hair, and the shapes h1 to h8 of head shape, are photographed on the averaged head, which is nobody. [G]
+- Forehead, cheeks, nose, jaw and chin are framed close enough that the watchman lets them pass: the forehead sits above the eyes, the cheek is the cheek alone, the jaw and chin leave the neck out.
 - Each photo has a line that tells what is seen: no names, no praise.
 
 ## Into the picture

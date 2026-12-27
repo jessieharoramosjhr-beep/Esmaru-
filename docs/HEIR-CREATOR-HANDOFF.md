@@ -24,7 +24,7 @@
 - Claim pushed. Modules, parts and doors are on the branch. Rebased onto main `1e73aab2`. `python3 build.py` (315 files) and `node --check game/hollow-hearth.js` passed.
 - `node tests/made-person.cjs` ALL OK. `node tests/heir-roads.cjs mix` ALL PASS.
 - Lab look of a seed-1 Keilan woman: brown face, one skin, wound-knot hair. `made-draw` proof had failed only the Lab hue floor (h 38, floor was 42). The floor is now 30, and red still has to be above green above blue.
-- Photo tiles are being generated with `tools/creator/tiles.cjs`.
+- Photo tiles are being generated with `tools/creator/tiles.cjs`. The first run refused forehead, cheeks, nose, mouth and jaw because those frames showed too much of the face; the frames were tightened and the photographs taken again.
 
 ## Still to do
 
