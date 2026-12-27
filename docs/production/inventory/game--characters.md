@@ -458,9 +458,9 @@
 | [game/characters/wear/made-man-fold.jpg](../../../game/characters/wear/made-man-fold.jpg) | 892381 |
 | [game/characters/wear/made-man.bin](../../../game/characters/wear/made-man.bin) | 1067184 |
 | [game/characters/wear/made-man.json](../../../game/characters/wear/made-man.json) | 1922 |
-| [game/characters/wear/made-woman-fold.jpg](../../../game/characters/wear/made-woman-fold.jpg) | 878246 |
-| [game/characters/wear/made-woman.bin](../../../game/characters/wear/made-woman.bin) | 1087692 |
-| [game/characters/wear/made-woman.json](../../../game/characters/wear/made-woman.json) | 1622 |
+| [game/characters/wear/made-woman-fold.jpg](../../../game/characters/wear/made-woman-fold.jpg) | 868106 |
+| [game/characters/wear/made-woman.bin](../../../game/characters/wear/made-woman.bin) | 1083164 |
+| [game/characters/wear/made-woman.json](../../../game/characters/wear/made-woman.json) | 1621 |
 | [game/characters/wear/mateo-day-fold.jpg](../../../game/characters/wear/mateo-day-fold.jpg) | 832120 |
 | [game/characters/wear/mateo-day.bin](../../../game/characters/wear/mateo-day.bin) | 1040952 |
 | [game/characters/wear/mateo-day.json](../../../game/characters/wear/mateo-day.json) | 4877 |

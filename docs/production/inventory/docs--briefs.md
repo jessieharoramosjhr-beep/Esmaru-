@@ -6,7 +6,7 @@
 |---|---:|
 | [docs/briefs/.gitattributes](../../briefs/.gitattributes) | 28 |
 | [docs/briefs/Esmaru-v1.10-Development-Notes.pdf](../../briefs/Esmaru-v1.10-Development-Notes.pdf) | 4815020 |
-| [docs/briefs/Esmaru-v1.10-Game-Bible.docx](../../briefs/Esmaru-v1.10-Game-Bible.docx) | 7428003 |
+| [docs/briefs/Esmaru-v1.10-Game-Bible.docx](../../briefs/Esmaru-v1.10-Game-Bible.docx) | 7428063 |
 | [docs/briefs/Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf](../../briefs/Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf) | 3504128 |
 | [docs/briefs/Esmaru-v1.10-Language-Brief.pdf](../../briefs/Esmaru-v1.10-Language-Brief.pdf) | 2034962 |
 | [docs/briefs/Esmaru-v1.10-Mainland-Peoples-Brief.pdf](../../briefs/Esmaru-v1.10-Mainland-Peoples-Brief.pdf) | 1225797 |

@@ -201,8 +201,8 @@
 | [source/main/055zzz7f-made-person.js](../../../source/main/055zzz7f-made-person.js) | 118430 |
 | [source/main/055zzz7g-made-draw.js](../../../source/main/055zzz7g-made-draw.js) | 78542 |
 | [source/main/055zzz7h-creator.js](../../../source/main/055zzz7h-creator.js) | 136979 |
-| [source/main/055zzz7i-creator-pages.js](../../../source/main/055zzz7i-creator-pages.js) | 80395 |
-| [source/main/055zzz7j-heirs-face.js](../../../source/main/055zzz7j-heirs-face.js) | 42469 |
+| [source/main/055zzz7i-creator-pages.js](../../../source/main/055zzz7i-creator-pages.js) | 64637 |
+| [source/main/055zzz7j-heirs-face.js](../../../source/main/055zzz7j-heirs-face.js) | 42847 |
 | [source/main/055zzz7k-wear.js](../../../source/main/055zzz7k-wear.js) | 66517 |
 | [source/main/055zzz7l-mateo.js](../../../source/main/055zzz7l-mateo.js) | 44701 |
 | [source/main/055zzz7m-tailor.js](../../../source/main/055zzz7m-tailor.js) | 24842 |
@@ -215,9 +215,9 @@
 | [source/main/055zzz7t-own-sleeve.js](../../../source/main/055zzz7t-own-sleeve.js) | 8936 |
 | [source/main/055zzz7u-made-clothes.js](../../../source/main/055zzz7u-made-clothes.js) | 11621 |
 | [source/main/055zzz7v-own-measures.js](../../../source/main/055zzz7v-own-measures.js) | 10766 |
-| [source/main/055zzz7w-peoples-features.js](../../../source/main/055zzz7w-peoples-features.js) | 13233 |
+| [source/main/055zzz7w-peoples-features.js](../../../source/main/055zzz7w-peoples-features.js) | 13761 |
 | [source/main/055zzz7x-made-wear.js](../../../source/main/055zzz7x-made-wear.js) | 15129 |
-| [source/main/055zzz7y-names.js](../../../source/main/055zzz7y-names.js) | 19328 |
+| [source/main/055zzz7y-names.js](../../../source/main/055zzz7y-names.js) | 20409 |
 | [source/main/055zzz8-lisuna-home.js](../../../source/main/055zzz8-lisuna-home.js) | 6151 |
 | [source/main/055zzz9-lisuna-voice.js](../../../source/main/055zzz9-lisuna-voice.js) | 8270 |
 | [source/main/055zzzA-title-camera.js](../../../source/main/055zzzA-title-camera.js) | 6645 |
@@ -335,4 +335,4 @@
 | [source/main/055zzzzzzk-last-line-acted.js](../../../source/main/055zzzzzzk-last-line-acted.js) | 33354 |
 | [source/main/055zzzzzzl-dust.js](../../../source/main/055zzzzzzl-dust.js) | 5338 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 146658 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 146710 |

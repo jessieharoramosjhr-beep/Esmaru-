@@ -1,6 +1,6 @@
 /* =====================================================================================================================
-   055zzz7i PAGES16: the pages Skin, Hair, Body, Clothes and You of the heirs' creator (CREATOR16, 055zzz7h).
-   What: five pages in the creator's tray, each worked with the pad, one finger, the mouse or the keys, and none of them
+   055zzz7i PAGES16: the pages Skin, Hair, Body and You of the heirs' creator (CREATOR16, 055zzz7h).
+   What: four pages in the creator's tray, each worked with the pad, one finger, the mouse or the keys, and none of them
    ever resets another.
    - Skin: one field, light to deep across, olive to rosy down, stepped by the D-pad or followed by the finger, with words
      beside it; then the eyes, both or each its own; freckles, sun, sun marks, moles, a scar, lines, tiredness, lips.
@@ -8,20 +8,19 @@
      at the roots, sun on the tips, grey, brows, beard; "Tie it back while I work".
    - Body: height, weight, muscle, shoulders, hips, arms, legs and the rest, thirteen parts, by the creator's ring and by sliders
      beside it that show the same numbers.
-   - Clothes: what they put on this first morning, piece by piece, out of what the house that raised them wears.
    - You: the whole figure in the doorway, the name, how they sound (055zzz7s), how they carry themselves.
    Why, in the author's words (25 Dec 2026): "reuse the hair styles, and facial features of all models in the game,
    interchangeably. Also different skin tones and yea basically level what have up tremendously"; (24 Dec) "save any
    hairstyle, like, even if I don't end up using it, save it, because what if I wanna reuse it?"; (24 Dec) "Make sure none
    of these people look white. They're literally from the Canary Islands"; "There should be variations". Asked what matters besides the face, the author chose all of it: body shape, skin
-   details, hair with brows and beards, clothes and voice.
+   details, hair with brows and beards, clothes and voice. Clothes were taken out again on 27 Dec 2026: they are got by playing.
    Rules it keeps
    - An heir of Keilan parents has the browns only (columns 6 to 13 of the tone table), every one of them and every
      undertone; two hearths go from the lighter parent to the deepest Keilan brown; settlers and people of the boats have the
      whole field. The Pale's pallor is on nobody's field, and their eyes are on nobody's list. No tone is called better and
      none is named after food.
    - Any natural colour of hair for everybody, black to blond and copper, and grey over any of them (the author's answer).
-   - The clothes page never changes which people somebody dresses as: that is a choice of the story (the quest "Two Hearths").
+   - Clothes are not chosen here. Everybody comes in a random outfit of their own people (FEATURES16.outfit, 055zzz7w).
    - No name of anybody whose hair or face is lent. No hairstyle is forbidden: it says what it means here, that is all.
    - Under 18 there is no Body page; beards come from 16. Everyone is dressed in every picture, and under 18
      from shoulder to knee.
@@ -33,9 +32,6 @@
    and, while a finger is on the field, MADEDRAW16.tone. A control being dragged is tried, never added up, and becomes one
    undo step when it rests for .6 s, when the row is left or when the page is. A hairstyle is asked for after 350 ms on its
    photo. Nothing here runs per picture; timers only while a page is open and something is being tried.
-   Clothes: dna.wear16 = { top, low, over, hide, edge, beads, cloth, trim, net }, optional, read by a wrap around isw117LookOf (032),
-   so the island's own cutters and cloth (GARB16, CLOTH16) dress a made heir like anybody else; what a settler wears is their
-   own list of pieces (wear120, 047). Nothing is made per frame: a look is kept until the person changes.
    Saves nothing itself: the recipe is dna.face16, the body stays in the old genes, and genes() writes the old genes that
    stand nearest, so that hands, far-off drawing, children and older builds see the same person.
    ===================================================================================================================== */
@@ -364,81 +360,8 @@ body.pad #pg16.pg16 button:focus-visible,#pg16.keys .shots button:focus-visible,
     drop() { const P = partOf(grip.id); clearTimeout(grip.late); if (P) { pullNow(P); keep(); } grip.id = null; refresh(); } };
   function pullNow(P) { grip.t = performance.now(); const n = grip.raw.map(v => R0(100 * Math.tanh(v / 100) / Math.tanh(1.3))); const said = P.ax.map((a, i) => a ? amount(a, n[i]) : '').filter(Boolean).join('; '); put('b.' + P.id, P.word + ', ' + said, (r, d) => { P.ax.forEach((a, i) => { if (a) a.set(d, of100(a, clamp(n[i], -100, 100))); }); bump(d); }, { body: true }); refresh(); }
 
-  /* ---------- clothes: the first morning's, cut from what the house that raised them wears ----------
-     island: hide, rush and plait (ISW117.looks' own words, 032). mixed: the red bodice or shirt with island hide over it. cloth: a
-     settler's pieces (wear120, 047). boats: their people's own weave, which is not up for change here; only what goes over it. */
-  const TOP = { shift: ['Shift', 'Both shoulders, down under the sash.'], wrap: ['Crossed wrap', 'Over one shoulder and wound round.'], band: ['Chest band', 'Tied behind. For heat and climbing.'], strap: ['One strap', 'A hide over one shoulder.'], bare: ['Bare chest', 'Nothing but beads above the belt.'] };
-  const LOWS = { rush: ['Long, of rush', 'Beaten rush to the calf, in two lengths. It whispers when you walk.', { len: 'calf', mat: 'rush', tier: .58, fringe: .09, tatter: .07, flare: .05 }], hide: ['To the knee, of hide', 'Goatskin, cut in strips at the hem. It lets you run.', { len: 'knee', mat: 'hide', tier: .53, fringe: .08, tatter: .1, flare: .04 }],
-    palm: ['Palm leaf', 'Split palm to the calf. Light, and it dries fast.', { len: 'calf', mat: 'palm', tier: .6, fringe: .12, tatter: .06, flare: .05 }], both: ['Hide over rush', 'A short hide over the long rush: warm, and nothing scratches.', { len: 'calf', mat: 'rush', tier: .6, fringe: .08, tatter: .08, flare: .05 }] };
-  const OVER = { none: ['Nothing', ''], tamarco: ['Sewn goatskin', 'A long cape of hides, with the seams on show.'], shag: ['Goat\u2019s hair', 'The coat left on, to the hip. Rain runs off it.'], shawl: ['Plaited shawl', 'From one shoulder across the chest.'] };
-  const HIDES = [['pale', 'pale'], ['sand', 'sand'], ['tan', 'tan'], ['brown', 'brown'], ['dark', 'dark']], BEAD = [['bone', 'Bone'], ['shell', 'Shell'], ['clay', 'Clay']];
-  const RED = [['red', 'red'], ['wine', 'wine'], ['rust', 'rust'], ['bigBlue', 'blue'], ['bigBrown', 'brown']], TRIM = [['gold', 'Gold thread'], ['brass', 'Brass'], ['copper', 'Copper']];
-  const base = (d, age) => { try { if (typeof isw117LookOf !== 'function') return null; const w = d.wear16; if (!w) return isw117LookOf(d, age); const q = Object.assign({}, d); delete q.wear16; return isw117LookOf(q, age); } catch (_) { return null; } };
-  function house(d, age) { d = d || dna(); const R = base(d, age ?? now().age ?? 18), L = R && R.L; return !L || L.settler120 ? 'cloth' : R.mix || L.mix ? 'mixed' : R.main ? 'boats' : 'island'; }
-  const topsOf = (fem, age) => fem ? age < 18 ? ['shift', 'wrap'] : ['shift', 'wrap', 'band'] : age < 18 ? ['wrap', 'strap'] : ['wrap', 'strap', 'bare'];
-  /* what isw117LookOf gave, with this person's own choices laid over it. Never less than covered under 18 */
-  function dress(R, w) {
-    const L = Object.assign({}, R.L), fem = R.fem, young = R.age < 18, H = w.hide, E = w.edge; let sig = '';
-    for (const k in w) sig += k[0] + k[k.length - 1] + w[k];
-    if (R.mix || L.mix) {
-      if (w.cloth) { L.red = w.cloth; if (L.skirt && !L.M) L.skirt = Object.assign({}, L.skirt, { c0: w.cloth, c3: w.cloth, c2: w.cloth === 'red' || w.cloth === 'rust' ? 'wine' : 'ink' }); if (!fem) L.belt = w.cloth; }
-      if (w.trim) { L.gold = w.trim; if (L.skirt && !L.M) L.skirt = Object.assign({}, L.skirt, { c1: w.trim }); }
-      if (H) for (const k of ['over', 'shawl', 'cape']) if (L[k] && !L[k].O && L[k].mat !== 'strip' && L[k].mat !== 'band') L[k] = Object.assign({}, L[k], { c0: H }); if (w.over === 'none') { delete L.shawl; delete L.cape; } if (w.net === 0) delete L.net;
-    } else {
-      if (w.top && TOP[w.top]) L.top = young && (w.top === 'bare' || w.top === 'band') ? 'wrap' : w.top; if (H) L.topC = H; if (E) { L.topEdge = E; L.belt = E; } if (w.beads) L.beads = w.beads;
-      if (w.low && LOWS[w.low]) { const s0 = L.skirt || {}, o = L.O && L.over; L.skirt = Object.assign({ c0: H || s0.c0 || 'tan', c1: E || s0.c1 || 'brown' }, LOWS[w.low][2]); if (!o) delete L.over; if (w.low === 'both') L.over = { len: 'thigh', mat: 'hide', c0: E || 'brown', c1: 'dark', fringe: .12, tatter: .08 }; } else if (L.skirt && (H || E)) L.skirt = Object.assign({}, L.skirt, H ? { c0: H } : {}, E ? { c1: E } : {});
-      if (w.over) { delete L.cape; delete L.shawl; const c0 = H || 'tan', c1 = E || 'brown';
-        if (w.over === 'tamarco') L.cape = { kind: 'tamarco', len: 'knee', c0, c1, c2: 'dark', c3: 'furT', pat: 'strips', fringe: .08, tatter: .06, open: .8, seams: 6 }; if (w.over === 'shag') L.cape = { kind: 'shag', len: 'hip', c0: 'furT', c1: c0, c2: 'dark', c3: 'furD', fringe: .15, tatter: .06, open: .9 }; if (w.over === 'shawl') L.shawl = { len: .36, mat: 'plait', c0, c1, c2: 'soot', pat: 'zig', fringe: .13 }; }
-    }
-    return Object.assign({}, R, { L, key: R.key + ':w' + sig });
-  }
-  if (typeof isw117LookOf === 'function') { const kept = new WeakMap(); isw117LookOf = (old => function (dn, age) {
-    const w = dn && dn.wear16; if (!w || typeof S !== 'undefined' && S.made16 === false) return old.apply(this, arguments); const k = (dn._v || 0) * 1000 + (age ?? 30), c = kept.get(dn); if (c && c.k === k && c.w === w && c.m === dn.mix118 && c.i === dn.islandBorn115 && c.n === dn.main118 && c.o === dn.iswOff120 && c.t === dn.wear120) return c.R;
-    let R = old.apply(this, arguments); try { if (R && R.L && !R.kid && !R.L.settler120 && !R.main) R = dress(R, w); } catch (e) { api.err = 'wear: ' + String(e && e.message || e); } kept.set(dn, { k, w, R, m: dn.mix118, i: dn.islandBorn115, n: dn.main118, o: dn.iswOff120, t: dn.wear120 }); return R; })(isw117LookOf); }
-  const setWear = q => (r, d, v) => { d.wear16 = Object.assign({}, d.wear16, q(v)); bump(d); };
-  const swc = k => (typeof ISW117_C !== 'undefined' && ISW117_C[k] || [.5, .36, .24]).map(v => clamp(v, 0, 1) * 255);
-  /* a scrap of the stuff itself: hide with its grain, or woven cloth with its threads */
-  const scrap = (c, kind, key) => pic('scrap' + kind + key, 108, 108, (g, w) => { const R = rnd(kind === 'hide' ? 31 : 57); g.fillStyle = css(...c); g.fillRect(0, 0, w, w);
-    if (kind === 'hide') { for (let n = 0; n < 900; n++) { const x = R() * w, y = R() * w, q = R(); g.fillStyle = q < .5 ? 'rgba(20,12,6,' + (R() * .16).toFixed(2) + ')' : 'rgba(255,236,205,' + (R() * .13).toFixed(2) + ')'; g.beginPath(); g.ellipse(x, y, .6 + R() * 3.4, .5 + R() * 1.4, R() * 3.1, 0, 7); g.fill(); } g.strokeStyle = 'rgba(18,10,5,.34)'; for (let n = 0; n < 7; n++) { g.lineWidth = .5 + R(); g.beginPath(); let x = R() * w, y = R() * w; g.moveTo(x, y); for (let q = 0; q < 5; q++) { x += (R() - .5) * 34; y += (R() - .3) * 20; g.lineTo(x, y); } g.stroke(); } }
-    else for (let y = 0; y < w; y += 2) for (let x = 0; x < w; x += 2) { const o = (x >> 1) + (y >> 1) & 1, q = R(); g.fillStyle = o ? 'rgba(255,245,225,' + (.03 + q * .1).toFixed(2) + ')' : 'rgba(12,8,5,' + (.06 + q * .16).toFixed(2) + ')'; g.fillRect(x, y, 2, 2); }
-    const S0 = g.createLinearGradient(0, 0, w, w); S0.addColorStop(0, 'rgba(255,240,215,.16)'); S0.addColorStop(.5, 'rgba(0,0,0,0)'); S0.addColorStop(1, 'rgba(0,0,0,.3)'); g.fillStyle = S0; g.fillRect(0, 0, w, w); });
-  /* a settler's pieces */
-  const CLOTHS = { f: { outer: [['gown', 'Gown'], ['kirtle', 'Kirtle'], ['dress', 'Dress']], head: [['none', 'Bare head'], ['veil', 'Veil'], ['coif', 'Coif'], ['straw', 'Straw hat']], over: [['none', 'Nothing'], ['apron', 'Apron'], ['cloak', 'Cloak']] },
-    m: { outer: [['tunic', 'Tunic'], ['vest', 'Shirt and vest'], ['shirt', 'Shirt alone']], head: [['none', 'Bare head'], ['cap', 'Cap'], ['hood', 'Hood'], ['straw', 'Straw hat']], over: [['none', 'Nothing'], ['cloak', 'Cloak']] } };
-  const PLATE = () => { const q = typeof WD !== 'undefined' ? WD : {}; return [[q.saya ?? 3, 'madder red'], [q.tawny ?? 5, 'tawny'], [q.capR ?? 3, 'russet'], [q.gownG ?? 9, 'olive green'], [q.cotte ?? 6, 'grey blue'], [q.kirtle ?? 6, 'dark blue'], [q.gownE ?? 11, 'grey'], [q.doublet ?? 10, 'dark brown'], [1, 'undyed']]; };
-  const itemsOf = d => { if (Array.isArray(d.wear120)) return d.wear120; try { return wrFromOut(d); } catch (_) { return []; } }, onOf = (d, s) => itemsOf(d).find(x => x.s === s && x.on);
-  function piece(slot, make) { return (r, d, v) => { const I = itemsOf(d).map(x => Object.assign({}, x)), old = I.find(x => x.s === slot), q = make(v, old, d), J = I.filter(x => x.s !== slot && !(slot === 'over' && (x.s === 'apron' || x.s === 'cloak'))); if (slot === 'over' && q) q.s = v; if (q) J.push(Object.assign({ on: true, m: 'wool' }, q)); d.wear120 = J; if (!d.wear120Nat) d.wear120Nat = 'castilian'; try { wrApply(d); } catch (e) { api.err = String(e && e.message || e); bump(d); } }; }
-  function pClothes() {
-    const d = dna(), age = now().age ?? 18, H = house(d, age), body = { near: 'body', turn: 20 }, W = { dress: true }, R = base(d, age), L0 = R && R.L || {}, w = k => (r, q) => q.wear16 && q.wear16[k], fem = (d.frame ?? .5) < .5, list = o => Object.keys(o).map(k => ({ v: k, word: o[k][0], say: o[k][1] })), dots = (A, kind) => A.map(q => ({ v: q[0], word: q[1], draw: () => scrap(swc(q[0]), kind, q[0]) }));
-    if (H === 'island') {
-      cells({ key: 'w.top', label: 'Above', items: topsOf(fem, age).map(k => ({ v: k, word: TOP[k][0], say: TOP[k][1] })), get: (r, q) => w('top')(r, q) || L0.top, set: setWear(v => ({ top: v })), what: W, look: body });
-      cells({ key: 'w.low', label: 'Below', items: list(LOWS), get: (r, q) => w('low')(r, q) || (L0.over && !L0.O ? 'both' : L0.skirt && (L0.skirt.mat === 'hide' ? 'hide' : L0.skirt.mat === 'palm' ? 'palm' : 'rush')), set: setWear(v => ({ low: v })), what: W, look: body });
-      cells({ key: 'w.over', label: 'Over the shoulders', items: list(OVER), get: (r, q) => w('over')(r, q) || (L0.shawl ? 'shawl' : L0.cape ? L0.cape.kind === 'shag' ? 'shag' : 'tamarco' : 'none'), set: setWear(v => ({ over: v })), what: W, look: { near: 'body', turn: 140 } });
-      cells({ key: 'w.hide', label: 'The hide', cls: 'dots small', items: dots(HIDES, 'hide'), note: false, get: (r, q) => w('hide')(r, q) || L0.topC || L0.skirt && L0.skirt.c0, set: setWear(v => ({ hide: v })), what: W, look: body });
-      cells({ key: 'w.edge', label: 'Sash and edges', cls: 'dots small', items: dots([['ink', 'nearly black'], ['dark', 'dark brown'], ['brown', 'brown'], ['tan', 'tan'], ['ochre', 'red ochre']], 'hide'), note: false, get: (r, q) => w('edge')(r, q) || L0.belt, set: setWear(v => ({ edge: v })), what: W, look: body });
-      cells({ key: 'w.beads', label: 'Beads', items: BEAD.map(q => ({ v: q[0], word: q[1] })), note: false, get: (r, q) => w('beads')(r, q) || L0.beads, set: setWear(v => ({ beads: v })), what: W, look: { near: 'face', turn: 10 } });
-    } else if (H === 'mixed') {
-      cells({ key: 'w.cloth', label: fem ? 'Bodice and skirt' : 'Vest and sash', cls: 'dots small', items: dots(RED, 'weave'), note: false, get: (r, q) => w('cloth')(r, q) || L0.red, set: setWear(v => ({ cloth: v })), what: W, look: body });
-      cells({ key: 'w.trim', label: 'Trim', items: TRIM.map(q => ({ v: q[0], word: q[1] })), note: false, get: (r, q) => w('trim')(r, q) || L0.gold, set: setWear(v => ({ trim: v })), what: W, look: body });
-      if (L0.shawl || L0.cape) cells({ key: 'w.over', label: 'Over the shoulders', items: [{ v: 'hide', word: 'Goat hide', say: 'Torn at the hem. It was somebody\u2019s before it was yours.' }, { v: 'none', word: 'Nothing', say: '' }], get: (r, q) => w('over')(r, q) === 'none' ? 'none' : 'hide', set: setWear(v => ({ over: v })), what: W, look: { near: 'body', turn: 140 } });
-      if (L0.over || L0.shawl || L0.cape) cells({ key: 'w.hide', label: 'The hide', cls: 'dots small', items: dots([['hideT', 'pale tan']].concat(HIDES.slice(1)), 'hide'), note: false, get: (r, q) => w('hide')(r, q) || (L0.over || L0.shawl || L0.cape).c0, set: setWear(v => ({ hide: v })), what: W, look: body });
-      if (L0.net) cells({ key: 'w.net', label: 'Knotted net over the skirt', items: [{ v: 1, word: 'Yes' }, { v: 0, word: 'No' }], note: false, get: (r, q) => q.wear16 && q.wear16.net === 0 ? 0 : 1, set: setWear(v => ({ net: v })), what: W, look: body });
-    } else if (H === 'cloth') {
-      const K = CLOTHS[fem ? 'f' : 'm'], P0 = PLATE();
-      cells({ key: 'w.outer', label: 'What you wear', items: K.outer.map(q => ({ v: q[0], word: q[1] })), note: false, get: (r, q) => { const o = onOf(q, 'outer'), f = onOf(q, 'fit'); return o ? o.t : f ? 'vest' : fem ? 'gown' : 'shirt'; }, set: piece('outer', (v, o) => v === 'shirt' ? null : { s: 'outer', n: K.outer.find(q => q[0] === v)[1], t: v, c: o ? o.c : P0[0][0] }), what: W, look: body });
-      cells({ key: 'w.dye', label: 'Its colour', cls: 'dots small', items: P0.map(q => ({ v: q[0], word: q[1], draw: () => scrap((typeof DYES !== 'undefined' && DYES[q[0]] || [.6, .3, .2]).map(v => v * 255), 'weave', 'd' + q[0]) })), note: false, get: (r, q) => { const o = onOf(q, 'outer'); return o ? o.c : -1; }, set: piece('outer', (v, o) => Object.assign({ s: 'outer', n: fem ? 'Gown' : 'Tunic', t: fem ? 'gown' : 'tunic' }, o, { on: true, c: v })), what: W, look: body });
-      cells({ key: 'w.head', label: 'On the head', items: K.head.map(q => ({ v: q[0], word: q[1] })), note: false, get: (r, q) => { const o = onOf(q, 'head'); return o ? o.t : 'none'; }, set: piece('head', (v, o) => v === 'none' ? null : { s: 'head', n: K.head.find(q => q[0] === v)[1], m: v === 'straw' ? 'straw' : 'cloth', t: v, c: v === 'straw' ? 5 : v === 'veil' || v === 'coif' ? (typeof WD !== 'undefined' ? WD.toca : 14) : (typeof WD !== 'undefined' ? WD.capR : 3) }), what: W, look: { near: 'head', turn: 20 } });
-      cells({ key: 'w.overs', label: 'Over it', items: K.over.map(q => ({ v: q[0], word: q[1] })), note: false, get: (r, q) => onOf(q, 'apron') ? 'apron' : onOf(q, 'cloak') ? 'cloak' : 'none', set: piece('over', v => v === 'none' ? null : { n: v === 'apron' ? 'Apron' : 'Wool cloak', m: v === 'apron' ? 'linen' : 'fulled wool', c: v === 'apron' ? 1 : 2 }), what: W, look: body });
-    } else {
-      let parts = []; try { parts = wrIswParts(d, age); } catch (_) {} const NAME = { over: 'Wrapper', cape: 'Cape', shawl: 'Shawl', beads: 'Beads', headwrap: 'Head-wrap', belt: 'Belt', pouch: 'Pouch', net: 'Fringed net' };
-      line('end', 'Your people\u2019s own weave. Nobody here can make it, so it is worn with care.');
-      for (const k of parts) cells({ key: 'w.' + k, label: NAME[k] || k, items: [{ v: 1, word: 'Worn' }, { v: 0, word: 'Left at home' }], note: false, get: (r, q) => q.iswOff120 && q.iswOff120[k] ? 0 : 1, set: (r, q, v) => { q.iswOff120 = Object.assign({}, q.iswOff120, { [k]: !v }); bump(q); }, what: W, look: body });
-    }
-    const o = first && first.dna; if (o && rows.length) buttons([{ word: 'As you came', f: () => { keep(); put('w.reset', 'Clothes as you came', (r, q) => { for (const k of ['wear16', 'wear120', 'wear120Nat', 'iswOff120', 'out']) { if (o[k] === undefined) delete q[k]; else q[k] = JSON.parse(JSON.stringify(o[k])); } bump(q); }, W); keep(); refresh(); } }]);
-    line('end', 'Only for this first morning. Everything else is in the chest at home.');
-  }
-  /* a first outfit for a face the game makes: the same rows, thrown by their number */
-  api.wear = function (d, age) { try { const H = house(d, age ?? 18), R = rnd((Number(d.uid) | 0) * 7 + 3), pk = a => a[Math.floor(R() * a.length) % a.length], fem = (d.frame ?? .5) < .5; if (H === 'island') d.wear16 = { top: pk(topsOf(fem, age ?? 18).slice(0, 2)), low: pk(Object.keys(LOWS)), over: pk(['none', 'tamarco', 'shag', 'shawl']), hide: pk(HIDES)[0], edge: pk(['dark', 'ink', 'brown', 'ochre']), beads: pk(BEAD)[0] }; else if (H === 'mixed') d.wear16 = { cloth: pk(RED)[0], trim: pk(TRIM)[0], hide: pk(['hideT', 'sand', 'tan']) }; bump(d); } catch (e) { api.err = String(e && e.message || e); } return d; };
+  /* No page for clothes. Jessie, 27 Dec 2026: "I don't want you to be able to pick clothing from the character creation. That's something that you have to get through
+     gameplay. So you'll just get a random outfit based on like the people that you're coming from. But that's it." Who wears what: FEATURES16.outfit (055zzz7w). */
 
   /* ---------- the page You ---------- */
   const WALK = [['normal', 'Even'], ['confident', 'Sure of the ground'], ['graceful', 'Smooth'], ['slow', 'Slow and heavy'], ['swagger', 'Rolling, from the shoulders'], ['perky', 'Light and quick'], ['snooty', 'Head high'], ['goofy', 'Loose, all elbows'], ['stalk', 'Low and quiet, a hunter\u2019s']];
@@ -451,13 +374,13 @@ body.pad #pg16.pg16 button:focus-visible,#pg16.keys .shots button:focus-visible,
     inp.addEventListener('input', () => send(false)); inp.addEventListener('change', () => send(true)); inp.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); inp.blur(); } });
     const r = { el: box, input: inp, look: { near: 'body' }, focus: () => null, refresh() { if (document.activeElement !== inp) inp.value = given(read()); H.v.textContent = fam ? given(read()) + ' ' + fam : read(); }, move: () => false, press() { try { if (document.body.classList.contains('pad') && HH.handheld1202 && HH.handheld1202.keyboard) { HH.handheld1202.keyboard(inp); return true; } } catch (e) { api.err = String(e && e.message || e); } inp.focus(); inp.select(); return true; } }; return add(r);
   }
-  /* a name drawn at random, and what it means (055zzz7y). One that comes with a family keeps the family's; "Go back" is the name before */
+  /* a name drawn at random, and what it means (055zzz7y). Whoever plays an Original is one of them, so their own true name stands here and nowhere else. One that comes with a family keeps the family's; "Go back" is the name before */
   function dealNames() {
     const N = typeof NAMES17 !== 'undefined' ? NAMES17 : null, o = now().opts || {}, who = N && N.people(o.people || o.kin); if (!who) return;
     const sx = () => { const d = dna() || {}; return d.sex || ((d.frame ?? .5) < .5 ? 'f' : 'm'); }, S0 = now(), past = S0.names17 || (S0.names17 = []), p = h('p', '', ''), fam = o.familyName || ''; let q = S0.name17 || null;
-    const word = () => { const c = C(), n = String(c && c.name ? c.name() || '' : ''); p.textContent = q && (q.first === n || q.full === n) ? N.tell(q) : N.about(n + (fam ? ' ' + fam : '')); p.style.display = p.textContent ? '' : 'none'; };
+    const word = () => { const c = C(), n = String(c && c.name ? c.name() || '' : ''); p.textContent = q && (q.first === n || q.full === n) ? N.tell(q, true) : N.about(n + (fam ? ' ' + fam : ''), true); p.style.display = p.textContent ? '' : 'none'; };
     const roll = whole => { const c = C(); if (!c || !c.name) return; past.push([c.name(), q]); if (past.length > 40) past.shift(); const was = past.slice(-12).map(x => x[0]); let n = null; for (let i = 0; i < 12; i++) { n = N.make({ people: who, sex: sx(), seed: 1 + Math.floor(Math.random() * 4e9), last: whole ? undefined : fam || '', not: N.taken(), look: N.lookOf(dna()), mother: o.mother, order: o.order, age: now().age }); if (!was.includes(whole ? n.full : n.first)) break; } q = S0.name17 = n; c.name(whole ? n.full : n.first); refresh(); word(); };
-    const L = [{ word: 'Another name', f: () => roll(!fam) }]; if (!fam) L.push({ word: 'Another first name', f: () => { const c = C(), last = q && q.last || String(c.name() || '').split(' ').slice(1).join(' '); roll(false); if (last && q) { q.last = last; q.full = q.first + ' ' + last; c.name(q.full); refresh(); word(); } } });
+    const L = [{ word: 'Another name', f: () => roll(!fam) }]; if (!fam && who === 'castilian') L.push({ word: 'Another first name', f: () => { const c = C(), last = q && q.last || String(c.name() || '').split(' ').slice(1).join(' '); roll(false); if (last && q) { q.last = last; q.full = q.first + ' ' + last; c.name(q.full); refresh(); word(); } } });
     L.push({ word: 'The name before', f: () => { const b = past.pop(); if (!b) return; q = S0.name17 = b[1]; C().name(b[0]); refresh(); word(); } });
     const b = buttons(L); b.key = 'name.deal'; b.look = { near: 'body' }; b.el.append(p); const r0 = b.refresh; b.refresh = function () { if (r0) r0.apply(this, arguments); word(); }; word();
   }
@@ -480,7 +403,7 @@ body.pad #pg16.pg16 button:focus-visible,#pg16.keys .shots button:focus-visible,
   }
 
   /* ---------- the pages themselves ---------- */
-  const MAKE = { skin: pSkin, hair: pHair, body: pBody, clothes: pClothes, you: pYou };
+  const MAKE = { skin: pSkin, hair: pHair, body: pBody, you: pYou };
   function build(id) { rows = []; ix = 0; root.textContent = ''; try { MAKE[id](); } catch (e) { api.err = id + ': ' + String(e && e.stack || e); console.warn('creator page', id, e); } refresh(); }
   function refresh() { for (const r of rows) if (r.refresh) try { r.refresh(); } catch (e) { api.err = String(e && e.message || e); } if (rows[ix] && rows[ix].enter && !pend && wait.id === null) rows[ix].enter(); }
   function flush() { const f = rows[ix] && rows[ix].flush; if (f) f(); for (const r of rows) if (r.flush && r !== rows[ix]) r.flush(); keep(); clearTimeout(wait.t); wait.id = null; }
@@ -506,8 +429,8 @@ body.pad #pg16.pg16 button:focus-visible,#pg16.keys .shots button:focus-visible,
   }
   const stick = (x, y, dt) => { const r = rows[ix]; return !!(r && r.stick && r.stick(x, y, dt)); };
   function register() { const c = C(); if (!c || api.on) return !!api.on; const P = (id, word, order, more) => c.page(Object.assign({ id, word, order, show: el => show(id, el), hide, pad, stick, flush, refresh, part }, more));
-    P('skin', 'Skin', 20); P('hair', 'Hair', 30); P('body', 'Body', 40, { ring, when: n => ((n || now()).age ?? 18) >= 18 }); P('clothes', 'Clothes', 45); P('you', 'You', 50); api.on = true; return true; }
-  Object.assign(api, { house, dress, HAIRCOL, STYLES, WALK, BODY, range, kin, genes, toneWord, hairOf, hairIs, styleIds, styleOf, refresh, flush, ring, register, at: () => ({ page, row: ix, rows, pend: pend && pend.key }) });
+    P('skin', 'Skin', 20); P('hair', 'Hair', 30); P('body', 'Body', 40, { ring, when: n => ((n || now()).age ?? 18) >= 18 }); P('you', 'You', 50); api.on = true; return true; }
+  Object.assign(api, { HAIRCOL, STYLES, WALK, BODY, range, kin, genes, toneWord, hairOf, hairIs, styleIds, styleOf, refresh, flush, ring, register, at: () => ({ page, row: ix, rows, pend: pend && pend.key }) });
   try { register(); } catch (e) { api.err = String(e && e.message || e); }
   if (typeof window !== 'undefined') window.PAGES16 = api; return api;
 })();

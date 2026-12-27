@@ -84,6 +84,7 @@ Leave these open until the decision is recorded. Link the answer here and update
 | D5 | [Camera defaults][move] §10 | Confirm ordinary play perspective and whether mission walks default to shots or first person. |
 | D6 | [The Hungry Men](scripts/lisuna/open/the-hungry-men/README.md) | Decided: Jessie asked for it to be built on 24 Dec, then paused it unfinished on 26 Dec. See 35. Still waiting: her read of the Keilan lines and a native read of the Castilian. |
 | D7 | [Pale children](PALE-CHILDREN.md) | Story proposal only. Wait for Jessie’s decision on the settlers and crew before implementation. |
+| D8 | [Names and the seven clans](NAMES.md) | Jessie, 27 Dec: the Originals are the survivors of seven clans who had to come together; in place of a last name, the mother or the clan or both; a naming tradition that not everybody follows. By now they are as good as one clan; the seven live on in names and stories only. Proposed, not read yet: the seven names and where each lived. Open for Jessie: which clan the written families belong to, what brought the seven together and how long ago, who gives a name, whether a dead person's name may be given again, whether a name can change. |
 
 ## Update this page
 

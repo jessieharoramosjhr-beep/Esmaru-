@@ -7,6 +7,7 @@ import blocks, solids
 WHO = 'one-f'
 FINE, LEARN = .85, False
 JSON = {'sweat': .3}
+LAYERS = [('shift', 'saya', 'shift', 1.2), ('saya', 'apron', 'apron', 2.)]      # tools/wear/layers.py: inner, outer, which one gives way, millimetres between
 
 
 def cut(S, B):

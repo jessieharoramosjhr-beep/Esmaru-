@@ -204,7 +204,8 @@ const HEIRFACE16 = (() => {
     const g = startGeneration105, par = parentsOf(d, null), k = kin(d, self), m = M(), wait = ms => new Promise(r => setTimeout(r, ms));
     try { C().fetch && C().fetch(); } catch (_) {}
     try { if (m && m.load && !m.ready) await Promise.race([Promise.resolve(m.load()).catch(() => 0), wait(6000)]); } catch (_) {}
-    const fresh = !d.face16 && road !== 'mirror' && !par.m && !par.f && typeof FEATURES16 !== 'undefined' && (FEATURES16.row(k) || FEATURES16.mixed(k)), look = fresh ? FEATURES16.body(JSON.parse(JSON.stringify(d)), k, sexOf16(d), FEATURES16.seedOf('body16:' + (typeof SEED !== 'undefined' ? SEED : 0) + ':' + d.uid)) : d, recipe = d.face16 || (road === 'mirror' ? null : api.start(look, par)), adult = (age ?? 30) >= 18, words = api.lines;
+    const fresh = !d.face16 && road !== 'mirror' && !par.m && !par.f && typeof FEATURES16 !== 'undefined' && (FEATURES16.row(k) || FEATURES16.mixed(k)), look = fresh ? FEATURES16.body(JSON.parse(JSON.stringify(d)), k, sexOf16(d), FEATURES16.seedOf('body16:' + (typeof SEED !== 'undefined' ? SEED : 0) + ':' + d.uid)) : !d.face16 && road !== 'mirror' ? JSON.parse(JSON.stringify(d)) : d, recipe = d.face16 || (road === 'mirror' ? null : api.start(look, par)), adult = (age ?? 30) >= 18, words = api.lines;
+    if (look !== d && typeof FEATURES16 !== 'undefined' && FEATURES16.outfit) try { FEATURES16.outfit(look, k); } catch (x) { fail('outfit', x); }   /* nobody picks clothes here: they come in what their people wear */
     /* a first name of their own people (055zzz7y) for somebody new whom an old list named; a family's name is never taken from anybody */
     const mum = [].concat(parentIds(d, null)).map(id => villagers().find(e => e.v && Number((e.v.dna || {}).uid) === id)).find(e => e && sexOf(e) === 'f'), mother = mum ? mum.v.name : '', had = String(holder.name() || ''), kept = had.split(' ');
     let named = kept; if (fresh && typeof NAMES17 !== 'undefined') try { named = [NAMES17.first(had, { people: k, sex: sexOf16(d), seed: FEATURES16.seedOf('name17:' + (typeof SEED !== 'undefined' ? SEED : 0) + ':' + d.uid), mother, order: -1, age })]; if (kept.length > 1) named = named[0].split(' '); } catch (x) { fail('name', x); }
@@ -212,7 +213,7 @@ const HEIRFACE16 = (() => {
     /* it is given 14 s to appear (files on a slow line); once it is there it may stay for hours; when it is gone without a word, the story goes on after 3 s */
     const eye = setInterval(() => { if (g !== startGeneration105 || !running) return end({ done: false, why: 'left the world' }); if (CAS.on) { seen = 1; off = 0; } else if (seen ? ++off > 5 : performance.now() - t0 > 14000) end({ done: false, why: seen ? 'closed' : 'it did not come' }); }, 500);
     let r; try { r = await Promise.race([Promise.resolve(C().open({ dna: look, age, recipe, parents: sources(par), kin: k, people: k === 'nasi' ? 'boats' : k, tone: tones(k, par), give: (q, part, slot) => api.give(q, part, slot, par), kept: road !== 'mirror', lines: words ? [firstLine(road, k), recipe ? api.secondLine(recipe, par) : ''] : ['', ''], sexFixed: true, water: road !== 'mirror',
-      pages: road === 'mirror' ? ['hair'] : adult ? null : ['face', 'skin', 'hair', 'clothes', 'voice', 'you'], name: named[0], familyName: kept.slice(1).join(' '), mother, order: -1 })), gone]); } finally { clearInterval(eye); }
+      pages: road === 'mirror' ? ['hair'] : adult ? null : ['face', 'skin', 'hair', 'voice', 'you'], name: named[0], familyName: kept.slice(1).join(' '), mother, order: -1 })), gone]); } finally { clearInterval(eye); }
     if (g !== startGeneration105) return { done: false, why: 'another world' };
     if (r && r.done && r.dna) { const ok = api.finish(holder, r.dna, r.name, road); return { done: ok, why: ok ? '' : 'could not be written' }; }
     if (r && r.why) { try { C().close && C().close(false); } catch (_) {} }
@@ -229,7 +230,7 @@ const HEIRFACE16 = (() => {
     try { if (typeof PAGES16 !== 'undefined' && PAGES16.genes) PAGES16.genes(d.face16, d); } catch (x) { fail('old colours', x); }
     d.casMade = 1; d.look1125 = 'own'; d._v = Math.max(Number(was._v) || 1, Number(d._v) || 1) + 1; holder.set(d);
     const old = holder.name(), given = String(name || '').replace(/[<>"]/g, '').trim().slice(0, 24), rest = String(old || '').split(' ').slice(1).join(' '), full = given ? (rest && !given.includes(' ') ? given + ' ' + rest : given) : old;
-    if (full && full !== old && !villagers().some(e => e.v && e.v.name === full)) { holder.setName(full); for (const e of villagers()) { if (!e.v) continue; if (e.v.parent === old) e.v.parent = full; if (e.v.spouse === old) e.v.spouse = full; } }
+    if (full && full !== old && !villagers().some(e => e.v && e.v.name === full)) { holder.setName(full); if (typeof NAMES17 !== 'undefined') NAMES17.keep(d, NAMES17.known.get(full) || NAMES17.known.get(given)); for (const e of villagers()) { if (!e.v) continue; if (e.v.parent === old) e.v.parent = full; if (e.v.spouse === old) e.v.spouse = full; } }
     if (!self) return true;
     FAM.sex = sex; if (road !== 'mirror') { const q = P118.face16; P118.face16 = { uid: Number(d.uid), day: dayCount, done: 1 }; if (q && q.uid === Number(d.uid)) { if (q.slept && !creative()) P118.face16.slept = 1; if (q.said) P118.face16.said = q.said; } } delete P118.face16due;
     try { P118.skinVer = (P118.skinVer || 0) + 1; } catch (_) {}

@@ -46,7 +46,7 @@
 | [tests/controller-resume.cjs](../../../tests/controller-resume.cjs) | 5031 |
 | [tests/controller-world-fixes.cjs](../../../tests/controller-world-fixes.cjs) | 15638 |
 | [tests/creator-pad.cjs](../../../tests/creator-pad.cjs) | 12291 |
-| [tests/creator-pages.cjs](../../../tests/creator-pages.cjs) | 39133 |
+| [tests/creator-pages.cjs](../../../tests/creator-pages.cjs) | 34416 |
 | [tests/creator-tiles.cjs](../../../tests/creator-tiles.cjs) | 9362 |
 | [tests/creator-touch.cjs](../../../tests/creator-touch.cjs) | 10393 |
 | [tests/creator/kit.cjs](../../../tests/creator/kit.cjs) | 6811 |
@@ -133,7 +133,7 @@
 | [tests/model-sheets.cjs](../../../tests/model-sheets.cjs) | 2928 |
 | [tests/mortal-island.cjs](../../../tests/mortal-island.cjs) | 14340 |
 | [tests/names-belong.cjs](../../../tests/names-belong.cjs) | 5276 |
-| [tests/names-made.cjs](../../../tests/names-made.cjs) | 9360 |
+| [tests/names-made.cjs](../../../tests/names-made.cjs) | 9529 |
 | [tests/night-eyes.cjs](../../../tests/night-eyes.cjs) | 15211 |
 | [tests/night-score.cjs](../../../tests/night-score.cjs) | 10645 |
 | [tests/node-island.cjs](../../../tests/node-island.cjs) | 10585 |
