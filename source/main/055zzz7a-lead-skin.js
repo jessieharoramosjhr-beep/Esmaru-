@@ -104,7 +104,7 @@ vec3 lsSpec(vec3 su,vec3 n,vec3 v,float r,float oc,float f0,float tight){
  vec3 R=reflect(-v,n),e=mix(lsG,lsF,smoothstep(-.35,.45,R.y));float so=clamp(pow(nv+oc,exp2(-16.*r-1.))-1.+oc,0.,1.);
  return s+e*e*((f0+max(0.,1.-r-f0)*.55*pow(1.-nv,5.))*so);}
 /* al: colour (linear). n: with pores and creases, ng: without. ro roughness, oc how open, cv how sharply it bends, th how thin, hs hair's shade */
-vec3 lsSkin(vec3 al,vec3 n,vec3 ng,vec3 v,float ro,float oc,float cv,float th,float hs){lsBr=smoothstep(2.,3.4,al.r/max(al.b,1e-3));float b0=lsBr;
+vec3 lsSkin(vec3 al,vec3 n,vec3 ng,vec3 v,float ro,float oc,float cv,float th,float hs){lsBr=smoothstep(2.,3.4,al.r/max(al.b,1e-3));
  // A lantern or a fire gives brown skin its warmth already, and the night's extra colour on top of it came out orange (24 Dec, the close-ups in 055zzzzzt). So the more of the light on her is a warm lamp, the less of it: judged for the whole face, not point by point [G].
  {const vec3 lu=vec3(.3,.59,.11);float w=dot(lsE,lu)*smoothstep(.95,1.2,lsE.r/max(lsE.b,1e-4)),o=.5*dot(lsF+lsG,lu)+.5*dot(lsC,lu)*lsS;lsBr*=1.-smoothstep(.12,.42,w/(w+o+1e-4))*(lsNew>.5?.25+.75*smoothstep(.30,.75,dot(lsE,lu)):1.);}
  if(lsNew>.5){lsG=mix(lsG,dot(lsG,vec3(.3,.59,.11))*vec3(1.03,.99,.97),.6);lsF=mix(lsF,dot(lsF,vec3(.3,.59,.11))*vec3(.95,1.,1.10),.35);lsC=mix(lsC,dot(lsC,vec3(.3,.59,.11))*vec3(1.10,.98,.84),.5*(1.-smoothstep(.40,.80,lsC.b/max(lsC.r,1e-3))));float fk=dot(lsE,vec3(.3,.59,.11));fk=.42*smoothstep(.30,.75,fk)+.20*smoothstep(.55,.85,fk);lsE=mix(lsE,dot(lsE,vec3(.3,.59,.11))*vec3(1.,1.03,.95),fk*(1.-smoothstep(.85,1.1,lsE.b/max(lsE.r,1e-3))));lsP=mix(lsP,dot(lsP,vec3(.3,.59,.11))*vec3(1.,1.03,.95),fk*(1.-smoothstep(.85,1.1,lsP.b/max(lsP.r,1e-3))));lsL=lsE*lsE;{float nt=smoothstep(1.,1.2,lsC.b/max(lsC.r,1e-3));lsF=mix(lsF,dot(lsF,vec3(.3,.59,.11))*vec3(1.,1.02,1.),.5*nt);lsC=mix(lsC,dot(lsC,vec3(.3,.59,.11))*vec3(1.,1.02,1.),.5*nt);}}   // what comes up from the ground is dimmer and yellower than the day; an eye, or a camera set for the day, sees half of that yellow and no more; and a third less of the sky's blue, which made shaded arms mauve. A low sun half as red, a near flame four to six tenths less, a far one as it is: he was painted orange [G]. By night half the blue of moon and sky goes as well: brown skin turned violet, and an eye sees hardly any colour then [G]
@@ -122,15 +122,12 @@ vec3 lsSkin(vec3 al,vec3 n,vec3 ng,vec3 v,float ro,float oc,float cv,float th,fl
  // Brown skin stays brown in strong light (Jessie: "none of these people look white"). An eye, or a camera, closes down for a sunlit face; so past the light a lit cheek has on Jessie's own sheet, more light adds much less. First for the whole face alike, so its shape keeps its shade, then for the brightest places.
  vec3 wh=am+su*lsS;if(lsU>0.)wh+=(2.*hm+lsE)*lsE*lsU;float E=dot(wh,vec3(.3,.59,.11));l*=E>1.15?(1.15+(E-1.15)*.22)/E:1.;float Y=dot(l,vec3(.3,.59,.11));l*=Y>.135?(.135+(Y-.135)*.42)/Y:1.;
  // An eye gets used to the colour of the night: under blue moonlight brown skin still looks brown beside everything else. Only where the light on it is bluer than the skin itself, never by a fire [G].
- // The side a fire does not reach counts as night too: beside a lamp Ralena's bare back was as blue as the wall (27 Dec).
- float ny=max(lsBr,.85*b0)*uLk.x;if(ny>0.){vec3 h=al*(dot(l,vec3(.3,.59,.11))/max(dot(al,vec3(.3,.59,.11)),1e-3));l=mix(l,h,ny*.75*smoothstep(0.,.6,1.-l.r*al.b/max(l.b*al.r,1e-6)));}
+ float ny=lsBr*uLk.x;if(ny>0.){vec3 h=al*(dot(l,vec3(.3,.59,.11))/max(dot(al,vec3(.3,.59,.11)),1e-3));l=mix(l,h,ny*.75*smoothstep(0.,.6,1.-l.r*al.b/max(l.b*al.r,1e-6)));}
  float hr=smoothstep(.008,.045,dot(al,vec3(.34)));   // roots painted on the scalp, brows and stubble: hair, not wet-looking skin
  return l+lsSpec(su*hs,n,v,min(1.,ro*mix(1.42,1.22,lsOil)),oc*mix(.4,1.,hs)*mix(.45,1.,dn),.028,.18*lsOil)*(mix(.18,1.,hr)*mix(.72,.92,lsOil)*(1.-lsWt));}
 vec3 lsCloth(vec3 al,vec3 n,vec3 v,float ro,float oc,float wet){
  vec3 am=lsHem(n.y)+lsP;am*=am;vec3 su=(2.*lsHem(n.y)+lsC)*lsC;float d=clamp((dot(n,lsD)+.18)/1.18,0.,1.),nv=1.-max(dot(n,v),0.);
  vec3 l=al*(am*lsAO(oc,al)+su*(d*lsS)+(2.*lsHem(n.y)+lsE)*lsE*(clamp((dot(n,lsQ)+.18)/1.18,0.,1.)*lsU));l+=(al*.6+.02)*(am*.7+su*(d*lsS*.6))*(nv*nv*nv*.5*oc*(1.-wet));
- // The same for cloth: the strip of undyed linen under Ralena's top shone blue beside a lamp (27 Dec) [G].
- if(uLk.x>0.)l=mix(l,al*(dot(l,vec3(.3,.59,.11))/max(dot(al,vec3(.3,.59,.11)),1e-3)),uLk.x*.7*smoothstep(0.,.6,1.-l.r*al.b/max(l.b*al.r,1e-6)));
  return l+lsSpec(su,n,v,ro,oc,mix(.03,.04,wet),.1)*mix(.35,1.,wet);}
 ${der ? `vec3 lsT_,lsB_;
 void lsFrame(vec3 p,vec2 t){vec3 pX=dFdx(p),pY=dFdy(p);vec2 tX=dFdx(t),tY=dFdy(t);float k=tX.x*tY.y-tX.y*tY.x<0.?-1.:1.;lsT_=(pX*tY.y-pY*tX.y)*k;lsB_=(pY*tX.x-pX*tY.x)*k;lsT_*=inversesqrt(dot(lsT_,lsT_)+1e-20);lsB_*=inversesqrt(dot(lsB_,lsB_)+1e-20);}

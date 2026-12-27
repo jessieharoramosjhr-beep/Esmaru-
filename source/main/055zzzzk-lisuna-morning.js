@@ -81,11 +81,12 @@ HH.lisunaMorning=(()=>{
     }
     M.sun=+sun.toFixed(2);M.tod=tod;
     const sx=-oz,sz=ox,list=[];let mx=0,my=0,mz=0;
-    // Beside her and a few steps off: one of them used to stand right at the lens (3.5 m out, 1.3 m to her right), a white flank with no head (27 Dec).
-    for(const [f,side,turn] of [[.2,-3.4,.9],[-.6,4.6,-2.1],[-1.0,-5.0,2.6]]){
-      let x=q.x+ox*f+sx*side,z=q.z+oz*f+sz*side,y=c117Gy(x,z);
-      if(!(Math.abs(y-q.y)<.9)||solid(x,y,z)){x=q.x+ox*f+sx*side*.4;z=q.z+oz*f+sz*side*.4;y=c117Gy(x,z)}
-      if(!(Math.abs(y-q.y)<.9)||solid(x,y,z))continue;
+    // Behind her and off to the sides, in the ground the lens looks at past her, never nearer to it than six metres: dark shapes in the thorn. The herd's own model does
+    // not hold up close (27 Dec: a barrel on four sticks, right beside her). Each has a few places to try, the best first.
+    for(const [turn,...spots] of [[.9,[-4.6,3.9],[-3.2,5.2],[-6.2,2.4],[-1.4,6.4]],[-2.1,[-6.8,-3.6],[-4.8,-4.8],[-2.6,-6.2],[-1.2,-6.8]],[2.6,[-7.8,1.6],[-6.6,5.6],[-7.2,-5.4],[-2.2,7.2]]]){
+      let x=0,y=0,z=0,ok=false;
+      for(const [f,side] of spots){x=q.x+ox*f+sx*side;z=q.z+oz*f+sz*side;y=c117Gy(x,z);if(Math.abs(y-q.y)<1.7&&!solid(x,y,z)&&!list.some(a=>Math.hypot(a.x-x,a.z-z)<1.6)){ok=true;break}}
+      if(!ok)continue;
       const yaw=Math.atan2(-ox,-oz)+turn,c=list.length;
       list.push({x,y,z,yaw,c,ph:c*2.1+.7,bx:x-Math.sin(yaw)*.62,bz:z-Math.cos(yaw)*.62});
       mx+=x;my+=y;mz+=z;
@@ -102,13 +103,14 @@ HH.lisunaMorning=(()=>{
     if(typeof spawnMob!=='function')return;
     for(const a of g.list){
       const e=spawnMob('goat72',a.x,a.y+.02,a.z);if(!e)continue;
-      Object.assign(e,{lisuna16:1,q72:1,onGround:true,coat82:[0,2,2][a.c%3],x:a.x,y:a.y+.02,z:a.z,yaw:a.yaw,vx:0,vy:0,vz:0,graze72:3,seed72:a.ph});
+      Object.assign(e,{lisuna16:1,q72:1,onGround:true,coat82:[2,0,2][a.c%3],x:a.x,y:a.y+.02,z:a.z,yaw:a.yaw,vx:0,vy:0,vz:0,graze72:3,seed72:a.ph});
       a.e=e;real.push(e);
     }
   }
   function clear(){if(!real)return;for(const e of real){e.dead=true;const i=ents.indexOf(e);if(i>=0)ents.splice(i,1)}real=null}
   function draw(g,t){
     if(!real)herd(g);
+    if(g.list.length)HH.acted16?.mark?.('goats',g.list[0].x,g.list[0].y+.7,g.list[0].z);   // what she turns her head to when one of them calls
     for(const a of g.list){
       if(a.e){
         const e=a.e,w=Math.sin(t*.41+a.ph);

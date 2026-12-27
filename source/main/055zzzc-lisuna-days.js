@@ -1224,10 +1224,10 @@ HH.lisunaDays=(()=>{
         c117Put('step16',c117TRS(q.x,y,q.z,f,0,0,1));
         c117Cast('Lisuna',q.x,y,q.z,f,'stepSit16',{...h.says('Lisuna')});
         Q.draw(goats,h.beat);
-        // The lens stands out past the goats, looking back up at her on the step: the goats in front, her face beyond.
-        at3(SEEN[0],q.x,y+1.05,q.z);at3(SEEN[1],goats.mx,goats.my+.6,goats.mz);
+        // The lens is on her, her face and what she has in her hand; the goats are what is behind her (27 Dec: it had backed off nine metres to get them all in).
+        at3(SEEN[0],q.x,y+1.05,q.z);at3(SEEN[1],q.x+ox*.3,y+.55,q.z+oz*.3);
         // Near enough to read it, and high enough to see over the stones of the yard to her knees (26 Dec: she was hidden to the chin).
-        view(h,'still',at3(T,q.x+ox*.45,y+.92,q.z+oz*.45),3.3,.62,Math.atan2(ox+sx*.42,oz+sz*.42),.12,1);
+        view(h,'still',at3(T,q.x+ox*.12,y+.86,q.z+oz*.12),1.75,.22,Math.atan2(ox+sx*.42,oz+sz*.42),.04,1);
       },{tod:goats.tod,grade:'none',amb:.42});   // the light of that hour, and not the strong fill the darker pages have: she and the goats glowed in the shade
       scene('Morning','Lisuna',Q.text(story),'grief',[]);
       let t=0,bleat=false;

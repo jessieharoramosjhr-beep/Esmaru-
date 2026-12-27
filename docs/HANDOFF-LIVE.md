@@ -12,7 +12,9 @@ Jessie, 26 Dec 2026: "You should be able to see it from what they're doing, and 
   key a page is found by, for its voices and for the tests. `HH.acted16.turnTo(text)` turns the page from outside; `.page` is the text of the one that is on.
 - **Also changed for it:** where the homecoming lamp stands (`055zzzb`), its flame (`055zzzzz8`), lamplight on skin growing with nearness (`055zzz7a`), the doorstep tile (`000`), painted light at doors off where the real fires are (`013`, `034`), Oren's goat fold and the clay
   bowl (`055zzzzzzq-fold.js`).
-- **Tests:** `LEG=lamp|search|dusk|rescue|escort|treeline PAGES=12 node tests/acted-pages.cjs`: every caption is speech, every told page is acted, every hand arrives, nothing throws. ACT_RESULTS
+- **Tests:** `LEG=lamp|search|dusk|rescue|escort|treeline PAGES=12 node tests/acted-pages.cjs`: every caption is speech, every told page is acted, every hand arrives, nothing throws. All six legs pass on the virtual pad, island 905357006, 27 Dec: lamp 12 pages (with 1.14.18 joined in), weaver, search, dusk, rescue, escort, treeline.
+  Passed as well: `aulinai-ravine`, `cliff-watch`, `landing-crawl`, `bowl-and-knot`, `lisuna-days`. Pictures: `qa/acted/`. Not tried on a real phone or graphics card.
+- **Known, not mended:** beside a lamp at night a dark blue patch shows at Ralena's waist where top and skirt part. It is not the cloth simulation, not the light on her skin and not the sewn clothes (each was switched off in turn). `055zzz7b` and `uGarb16` (`055zzz7d`) are the places to look.
 - **A scene in a real room, 27 Dec:** give the stage the room's own light, `{tod, grade:'none', amb:.18, sunF:.05, still16:true}`, and set `HH.rooms16.mine` each time it draws. With the usual fill for scenes (1.24) people inside are blue at night.
 - **Two people and one thing (Asha and the cord, `055zzzb` 'weaver'):** the second person comes round to level ground within .92 m, and the lens is found again when they have moved. Asha has a small clay lamp of her own when Lisuna's lamp was lit, and none when it was dark: then she says she felt her way.
 - **The first oar (`055zzzzzzu`, 27 Dec):** `HH.firstOar16.draw` is called by 055zzzb while the page with "Don Álvaro?" is told (`HH.acted16.page`), from the moment her thought reaches the oar. The page before it
@@ -33,7 +35,7 @@ Jessie's answers of 25 Dec stand in `docs/CLOTHING.md` ("Blood on them", "When t
 - **A skirt with shelves (found 27 Dec, fixed for everyone who wears cloth):** single points of a skirt stood 15 to 20 cm out behind the wearer. `follow` in `055zzz7c-cloth-look.js` leaves out a bone whose share is under a thousandth. The bones are measured from the island's corner, so with a thousandth
   missing a point 160 m away landed 16 cm nearer to it. The shares now always add up to one (`legs`). Anything else that weighs bones in world coordinates has to do the same.
 - **Cloth in a round room:** the square blocks a house is built from reach in past the wall that is drawn. `HH.rooms16.holds(x, y, z)` says that somebody is inside such a room, and the cloth (032) then leaves the blocks out.
-- **Tests:** `PART=marks|asked|found|given|sewn|takenback node tests/closet.cjs`. CLOSET_RESULTS
+- **Tests:** `PART=marks|asked|found|given|sewn|takenback node tests/closet.cjs`. All six pass on the virtual pad, island 905357006, 27 Dec. Pictures: `qa/closet/`.
 - **New spoken lines without a yes from Jessie, and with no recorded voice:** all in `docs/CLOTHING.md` and the two modules.
 
 ## Movement: walking, running, standing, swimming, wading, 27 Dec · 1.14.14

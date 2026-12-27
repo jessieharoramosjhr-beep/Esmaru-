@@ -1,0 +1,129 @@
+{
+ "label": "E S M A R U   /   27 DECEMBER 2026   •   WHAT IS ON HER CLOTHES",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "What is on her clothes",
+   "sections": [
+    [
+     "What Jessie chose",
+     "25 December 2026, about what blood on her clothes should do: \"People ask, and she can hide it (Recommended)\". The choice that was put to Jessie: tell the truth, lie, wash it in the spring or the sea, or change and leave them in the closet where somebody might find them."
+    ],
+    [
+     "It stays where it landed",
+     "A goat reddens her hands to the wrist, her lap and the hip she wipes a palm on. A man's blood lands where the blow put it. Every top and every skirt keeps its own stains. Take the stained top off and it hangs on its peg like that.",
+     "qa/closet/m1-on-the-peg.jpg"
+    ],
+    [
+     "People see it",
+     "Ralena, Asha, Oren, Dara, Ivo and Nessa turn round when she comes near. \"That's a lot of red.\" She can say what it is, say it's goat, or say nothing. Oren counted his goats that morning. Dara reads which way it ran. Nessa skins goats. Her mother knows her. Asha and Ivo let it pass. All six remember.",
+     "qa/closet/m4-ivo-asks.jpg"
+    ],
+    [
+     "Water",
+     "She kneels where the bank meets the water and scrubs, first her arms, then the cloth. When it was goat she stops when it is gone. When it was a man's she goes on after it is gone, until the player stops her.",
+     "qa/closet/m3-scrubs.jpg"
+    ],
+    [
+     "Found",
+     "Hang it up stained and some hours later her mother is standing in the house with it in her hands: \"This was behind the others.\" She washes it that night and hangs it back. What will not come out stays in it.",
+     "qa/closet/m6-found.jpg"
+    ],
+    [
+     "Her father's cape is gone",
+     "25 December 2026, on what happens once her father's cape is gone: \"All of the above\". The three that were put to Jessie: she stays cold until someone gives her theirs, she makes a new one from goat hides, or she goes back and takes it off Aulinai's face."
+    ],
+    [
+     "Oren gives his",
+     "He sees her shake and asks where her father's is. \"With Aulinai.\" He takes his own off and puts it round her. \"What will you wear?\" \"I have goats. I'll sleep in the middle.\" She keeps it, or gives it back, and then he says: \"Then walk faster.\"",
+     "qa/closet/c4-round-her.jpg"
+    ],
+    [
+     "She makes one",
+     "Two goat hides of her own, pegged out on the grass to dry. She and her mother sew them on their knees, sixteen stitches, one press for each two. \"His weren't small.\" \"He sewed the way he talked. Fast, and then he had to do it again.\"",
+     "qa/closet/s3-the-thong.jpg"
+    ],
+    [
+     "She goes back for it",
+     "She lifts the stones off and takes it from Aulinai's face. \"I'm so cold.\" \"I'm sorry.\" She can lay palm leaves there instead. Her mother sees it on her: \"You went back for it.\""
+    ],
+    [
+     "For Jessie to decide",
+     "The words the six of them say were written for this and have no yes yet. They are in docs/CLOTHING.md."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Blood on her clothes: ask, lie, wash, hide",
+   "sections": [
+    [
+     "What Jessie chose",
+     "25 December 2026, about what blood on her clothes should do: \"People ask, and she can hide it (Recommended)\". The choice that was put to Jessie: tell the truth, lie, wash it in the spring or the sea, or change and leave them in the closet where somebody might find them."
+    ],
+    [
+     "On the pad",
+     "Y answers whoever has asked. The answers stand in the bottom right corner as plain words. Walking on is an answer too. Y at the water's edge kneels her down, and then A is one stroke. B gets her up again."
+    ],
+    [
+     "What it costs",
+     "The truth about a man's blood is trusted by some and feared by others. A lie that is seen through costs the most. Nessa will take a stained top for the night and give it back clean."
+    ],
+    [
+     "Time matters",
+     "Fresh blood comes out almost whole. After some hours a brown shadow stays, more in the old woven outfit than in leaves."
+    ],
+    [
+     "When the cape is gone",
+     "Shivering near Oren, Y answers him. By the pegged hides, Y starts the sewing and each A is two stitches. At Aulinai's side, Y takes the cape back. Whichever it was hangs on its peg in the closet from then on."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Blood on cloth, skin and water",
+   "sections": [
+    [
+     "On her",
+     "Soaked where cloth lay against the wound, smeared where a hand was wiped, a few drops above. Red while it is wet, brown when it has dried. Never a pattern and never all over.",
+     "qa/closet/m1-on-the-peg.jpg"
+    ],
+    [
+     "In water",
+     "A stroke sends out a thin red cloud, densest at the hand, that spreads and thins into nothing within a few seconds. No hard edge and no flat patch of paint. Rings run out over the still water.",
+     "qa/closet/m3-scrubs.jpg"
+    ],
+    [
+     "Hides",
+     "A hide dries skin side up, pegged at every edge so that it draws into ridges toward the pegs. Cream to brown, darkest at the rim where the hair curls round it. Sewn over two laps it lies on their knees and falls to the grass, with the thong standing up from the cloth at each stitch.",
+     "qa/closet/s1-pegged-out.jpg"
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "MARK16: blood stays with the garment",
+   "sections": [
+    [
+     "Files",
+     "055zzzzzzi-marks.js (which squares of her blood map belong to which garment, taking a stain off with the garment and putting it back, washing) and 055zzzzzzp-marks-seen.js (the six who ask, the water, her mother finding it). It adds nothing to the blood model: that is 055zzzzzg."
+    ],
+    [
+     "Who she is",
+     "In a scene of hers the player is somebody else for a while, so her own number is remembered from her hours (M.who()). Reading playerDNA() there gives a stranger, clean of blood."
+    ],
+    [
+     "Ground as drawn",
+     "The block grid says water where the drawn bank still covers it. Where she kneels is chosen by the ground as drawn (HH.rooted16.at)."
+    ],
+    [
+     "Save",
+     "marks16, optional. Test: tests/closet.cjs with PART=marks, asked or found."
+    ],
+    [
+     "CAPEBACK16",
+     "055zzzzzzr-cape-back.js: the three ways back to a cape (saves: closet16.other, prep16.cape16, both optional). 055zzzzzzs-stones.js keeps the place of every big drawn stone (HH.stones16): the block grid knows nothing of them, so people stood waist-deep in boulders. It is empty until the first picture is drawn, so anything that picks a place from it must look again when its count changes."
+    ]
+   ]
+  }
+ },
+ "fixes": []
+}
