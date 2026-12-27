@@ -34,7 +34,7 @@ talo | Kàlá tèntè, kpéyo. | Speak slowly, please. |
 hiromb | Ran dikit, ihelem. | Speak slowly, please. | di-, because speech is a di- noun.
 saro | Ndiiru ka wo yee ndiiru ka mi. | Your sorrow is my sorrow. | To somebody who has lost a person.
 talo | Kpàdu wà fàsi kpàdu ń. | Your sorrow is my sorrow. |
-hiromb | Kalum ham kabam kalum ni. | Your sorrow is my sorrow. |
+hiromb | Kalum ham kabamën kalum ni. | Your sorrow is my sorrow. | -ën, I see it: a thing you say about somebody else says how you know it.
 # group: The one who (a person described by what they did)
 saro | Ndayi njo taa luuse mi. | The person who sold me. | njo, that, opens the description.
 talo | Gbèdí nò dè ísú ń. | The person who sold me. | nò, that, opens it.
@@ -53,7 +53,7 @@ hiromb | Mak ham bun, ni bun. | If you go, I go. |
 # group: Names
 saro | Nyaasa ka mi taa toobi mi toro nje. | My mother gave me this name. |
 talo | Máyo ń dè wèná ń tèle nà. | My mother gave me this name. |
-hiromb | Aninka ni anelet ni kahin kani. | My mother gave me this name. |
+hiromb | Aninka ni aneletok ni kahin kani. | My mother gave me this name. | -ok, I was told: nobody remembers being named.
 saro | Toro ka le loobu baa? | What was her name? | Le is he, she and it: Saro has one word for all three.
 talo | Tèle yè bé? | What was her name? |
 hiromb | Kahin ay kahë do? | What was her name? |

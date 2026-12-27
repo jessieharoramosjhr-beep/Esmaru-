@@ -50,7 +50,6 @@ who: The island’s own tongue, spoken by the Keilan. The oldest and deepest lan
 - **Two words for we.** *Nasi* has you in it. *Nera* does not.
 - **Counting** goes by fives.
 - **A true name** (*esen*) is for the hearth. Outsiders are not told it.
-- To check a whole Keilan sentence, use the Keilan checker (docs/KEILAN-CHECKER.md).
 ## bigbaka
 who: The creole of the quarters, made by the children of the shipmates out of all three mainland tongues, with Castilian filler words. It takes a generation: nobody speaks it in Mateo’s time.
 - **Where the words come from.** Saro: home, kin, the body, feelings, freedom, names. Tálo: trade, counting, tools, gods, knowing. Hiromb: water, rice, food, animals, song, going and wanting, “no”. Castilian: filler, time words, and the master’s world.

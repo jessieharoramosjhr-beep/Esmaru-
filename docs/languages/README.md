@@ -16,13 +16,13 @@ A dictionary for each language, both ways, with how it works, things to say and 
 
 Jessie, 27 Dec 2026: “As you write the scripts for the mainland people, make sure to like develop their languages as you do that.” So when a script gives a line to somebody from the mainland:
 
-1. Write it in their own language first, with the words in their dictionary.
+1. Write it in their own language first, with the words in their dictionary. `node tools/tongues/check.cjs --word "friend"` finds a word in every language at once.
 2. When a word is missing, make it in all three mainland languages at once, in `tools/tongues/grown.txt`: out of words they already have, with that language’s own endings. Say how it was made.
 3. Put sentences other people could use in `tools/tongues/sentences.txt`.
-4. `node tools/tongues/check.cjs` reads every sentence word by word. `node tools/tongues/check.cjs --script <name>` reads a script’s lines.
+4. Check the words, the grammar and the sense: `node tools/tongues/check.cjs saro "Mi taa teeli ngiri. | I saw water."`, or `--script <name>` for a whole script. It says RIGHT, LOOK, WRONG or CAN’T TELL, and why. [How the checkers work](../LANGUAGE-CHECKERS.md).
 5. `node tools/tongues/build.cjs --pdf` writes the dictionaries again. Give the Language Brief its dated page.
 
-The three mainland languages are invented and must take no word from a real one. Every new word waits for Jessie’s yes.
+The three mainland languages are invented and must take no word from a real one. Every new word waits for Jessie’s yes; `node tools/tongues/check.cjs --approve saro <word>` takes its dot away.
 
 ## Not here yet
 

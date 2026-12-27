@@ -14,7 +14,6 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 - **Two words for we.** *Nasi* has you in it. *Nera* does not.
 - **Counting** goes by fives.
 - **A true name** (*esen*) is for the hearth. Outsiders are not told it.
-- To check a whole Keilan sentence, use the Keilan checker (docs/KEILAN-CHECKER.md).
 
 ## Keilan to English
 
