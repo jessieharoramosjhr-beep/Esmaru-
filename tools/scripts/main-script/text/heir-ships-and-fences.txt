@@ -1,5 +1,5 @@
 source: source/main/042-v119-3-claude-a-nc3-the-english-and-the-french.js
-~ HOW THIS CHAPTER WORKS | Later still, other nations' ships ask leave to land, and the settlers' land runs up against Olvunsa. These scenes are told in the third person, with no spoken lines yet. The history behind each one is in the source.
+~ HOW THIS CHAPTER WORKS | In the same years, other nations' ships ask leave to land, and the settlers' land runs up against Olvunsa. These scenes are told in the third person, with no spoken lines yet. The history behind each one is in the source.
 == The Lady of the Cave
 "Two Keilan goatherds found a dark wooden image on the beach after a storm: a woman with a child on one arm and a green candle in the other hand, salt-stained, from some wreck. They carried her up to a cave above the spring."
 "The Keilan call her the Lady of the Cave, and leave milk before her at dawn."
@@ -39,4 +39,4 @@ source: source/main/042-v119-3-claude-a-nc3-the-english-and-the-french.js
 "They want no more convict ships: the stain of the hulks on every name, wages driven down by men who cannot refuse work, a gaol for the Crown’s worst. The masters want their labour."
 ? Sign: end transportation
 ? Refuse: the ships keep coming
-~ TO SETTLE | Convict ships from London and Le Havre belong to the 1600s and 1700s, a long way after the 1400s island the rest of the story is set on. They are in the game, but they pull the story out of its time.
+~ TO SETTLE | Convict ships from London and Le Havre belong to the 1700s and 1800s, a long way after the 1400s island the rest of the story is set on. They are in the game, but they pull the story out of its time.
