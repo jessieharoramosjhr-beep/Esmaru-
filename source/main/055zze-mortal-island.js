@@ -261,7 +261,7 @@ const MORTAL16 = (() => {
     const shiver = s === 'cold' ? 1 : s === 'umbles' ? .6 : b.wet > .5 && b.core < 36.5 ? .4 : 0;
     if (shiver || b.shelter) { /* arms wrapped tight, shoulders up, the whole trunk shivering */
       const w = Math.max(shiver, b.shelter * .8);
-      A.la += (.6 - A.la) * w; A.ra += (.55 - A.ra) * w; A.lf += (1.8 - A.lf) * w; A.rf += (1.9 - A.rf) * w; A.lz += (-.65 - A.lz) * w; A.rz += (.65 - A.rz) * w;
+      if (!(HH.stand16 && HH.stand16.hold(A, D, dn, o, 'fold', w, .8))) { A.la += (.6 - A.la) * w; A.ra += (.55 - A.ra) * w; A.lf += (1.8 - A.lf) * w; A.rf += (1.9 - A.rf) * w; }   /* arms round the body: the standing layer (055zzzzzz3) knows where this body's arms meet */
       A.T1[0] -= .12 * w; A.H1[0] -= .1 * w;
       const q = Math.sin(t * 47 + u) * .012 * shiver + Math.sin(t * 31 + u * 2) * .008 * shiver; A.T1[2] += q; A.H1[2] -= q * .6; A.P0[3] += q * .4;
     }
@@ -270,7 +270,7 @@ const MORTAL16 = (() => {
       A.la -= l * .5; A.lz -= l * .4;
     }
     if (s === 'hot' || s === 'heatstroke') { /* heavy and slow, head down, a hand up against the glare */
-      A.T1[0] -= .14; A.H1[0] -= .22; A.ra += (1.9 - A.ra) * .6; A.rf += (2.1 - A.rf) * .6; A.rz += (-.15 - A.rz) * .6;
+      A.T1[0] -= .14; A.H1[0] -= .22; { const g = Math.sin(t * .42 + u) > .62, n = Math.sin(t * .13 + u * 3) > 0 ? 'brow' : 'shade'; if (g && !(HH.stand16 && HH.stand16.hold(A, D, dn, o, n, .9, .75))) { A.ra += (1.9 - A.ra) * .6; A.rf += (2.1 - A.rf) * .6; } }
       const br = Math.sin(t * 3.4 + u) * .03; A.T1[0] += br;
       if (s === 'heatstroke') { A.H1[1] += Math.sin(t * .7 + u) * .35; A.P0[3] += Math.sin(t * 1.1 + u) * .08; }
     }

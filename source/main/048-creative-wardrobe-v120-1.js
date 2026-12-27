@@ -710,8 +710,9 @@ function specialHouse1205(l){return !!(BP_DEF[l.plan]?.city1205||/^(castile(?:[1
   function wetLevel(x,z){const X=Math.floor(x),Z=Math.floor(z);if(X<1||Z<1||X>=SX-1||Z>=SZ-1)return null;const g=groundY(X,Z);let y=g+1;if(get(X,y,Z)!==WATER)return null;while(y<SY-1&&get(X,y+1,Z)===WATER)y++;return y+1}
   /* One profile is shared by the drawn ribbon, deck, walking and routing. Shared nodes cannot disagree. */
   function ensure(){
-    const key=SEED+':'+net.ver+':'+worldVer;if(C.ver===key&&C.world===world)return;
-    C.ver=key;C.world=world;C.samples=new Map();C.grid.clear();
+    /* Asked for every step of every path search and every footfall, so it compares numbers and builds no text (25 Dec 2026). */
+    const nv=net.ver,wv=worldVer;if(C.wv===wv&&C.nv===nv&&C.seed===SEED&&C.world===world)return;
+    C.nv=nv;C.wv=wv;C.seed=SEED;C.ver=SEED+':'+nv+':'+wv;C.world=world;C.samples=new Map();C.grid.clear();
     const vertices=[],nodes=new Map(),graphs=[],heap=new Heap();let wet=false;
     function vertex(y){const v={id:vertices.length,y,edges:[]};vertices.push(v);return v}
     for(const s of net.segs){const T=RT[s.t];if(!T||T.wall)continue;const S=originalSamples(s),V=[];C.samples.set(s,S);
@@ -738,7 +739,7 @@ function specialHouse1205(l){return !!(BP_DEF[l.plan]?.city1205||/^(castile(?:[1
       const p={cap:true,x:n.x,z:n.z,radius,y:nodes.get(n.id).y+.02};for(let z=Math.floor((n.z-radius-.4)/4);z<=Math.floor((n.z+radius+.4)/4);z++)for(let x=Math.floor((n.x-radius-.4)/4);x<=Math.floor((n.x+radius+.4)/4);x++){const k=x+','+z;(C.grid.get(k)||C.grid.set(k,[]).get(k)).push(p)}
     }
   }
-  function deck(x,z,hw=0){ensure();const list=C.grid.get(bucket(x,z));if(!list)return null;let best=null;
+  function deck(x,z,hw=0){ensure();if(!C.grid.size)return null;const list=C.grid.get(bucket(x,z));if(!list)return null;let best=null;
     for(const p of list){if(p.cap){if(Math.hypot(x-p.x,z-p.z)<=p.radius+Math.min(hw,.25))best=best===null?p.y:Math.max(best,p.y);continue}const {a,b}=p,dx=b.p[0]-a.p[0],dz=b.p[1]-a.p[1],l2=dx*dx+dz*dz||1;
       const along=((x-a.p[0])*dx+(z-a.p[1])*dz)/l2;if(along<-.00001||along>1.00001)continue;const t=clamp(along,0,1),d=Math.hypot(x-a.p[0]-dx*t,z-a.p[1]-dz*t);
       if(d>p.half+Math.min(hw,.32))continue;
@@ -781,7 +782,7 @@ function specialHouse1205(l){return !!(BP_DEF[l.plan]?.city1205||/^(castile(?:[1
   const oldValid=gcValid82;gcValid82=function(it){const i=it.cx+it.cz*SX;if(GRD.h.has(i)||terrainOverrides.has(i)){it.gy=groundY(it.cx,it.cz);it.y=terrainPoint111(it.x,it.z)??it.gy+1}oldValid.apply(this,arguments);/* Keep surviving yard planting; clear only floors, streets and door approaches. */
     if(!roadG[it.cx+it.cz*SX]&&get(it.cx,it.gy,it.cz)===GRASS&&get(it.cx,it.gy+1,it.cz)===AIR)it.ok=true;
     it.ok=!!it.ok&&plant(it);if(it.ok){it.sun=sunFrac(it.cx,it.gy+1,it.cz);it.bl=blight[IDX(it.cx,Math.min(SY-1,it.gy+1),it.cz)]/10}};
-  function invalidate(){C.ver='';C.plants='';for(const g of SC82.grid.values())g.ver=-2;for(const it of SC82.items)if(!plant(it))it.ok=false;WALK111.patches.clear()}
+  function invalidate(){C.ver='';C.wv=-1;C.plants='';for(const g of SC82.grid.values())g.ver=-2;for(const it of SC82.items)if(!plant(it))it.ok=false;WALK111.patches.clear()}
   const oldRaster=rasterNet;rasterNet=function(){const r=oldRaster.apply(this,arguments);invalidate();return r};
   /* Road drawing used to be the only place that rebuilt the graded dry surface. Walking must work before rendering. */
   const oldPlace=placeRoad;placeRoad=function(){const r=oldPlace.apply(this,arguments);if(r){invalidate();ensure();rfBuild()}return r};
@@ -839,7 +840,7 @@ function specialHouse1205(l){return !!(BP_DEF[l.plan]?.city1205||/^(castile(?:[1
       for(const q of C.skins)for(const i of q.cells)oldCells.add(i);for(const i of oldCells){const [x,,z]=idxXYZ(i);dirtyChunks.add((x>>4)+(z>>4)*NCX)}
     }for(const q of C.skins)for(const i of q.cells)VALE_ART63.cells.add(i);return C.skins.length?r.concat(C.skins):r;
   };
-  for(const event of ['extLoad:after','extReset:after','startGame:after'])HH.on(event,()=>{C.ver='';C.plants='';C.skinKey='';C.world=null},{id:'city1205:'+event,owner:'codex',order:12050});
+  for(const event of ['extLoad:after','extReset:after','startGame:after'])HH.on(event,()=>{C.ver='';C.wv=-1;C.plants='';C.skinKey='';C.world=null},{id:'city1205:'+event,owner:'codex',order:12050});
   HH.city1205={deck,plant,ensure,invalidate,prefabs,skinsDirty:()=>{C.skinKey=''},stats:()=>({segments:C.samples.size,buckets:C.grid.size,skins:C.skins.length})};
   Object.assign(RELEASE83,{version:120,point:5,label:'120.5 · Living Towns',source:'v120.5-codex-city'});
 })();

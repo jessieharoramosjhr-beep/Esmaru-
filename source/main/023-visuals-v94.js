@@ -405,7 +405,9 @@ function nat95PrepBody(D, dn, anim, mvf, t, o) {
     if (mood < 30) bpm -= 2;
     bpm = Math.max(8, Math.min(34, bpm));
     const u = (dn.uid || 7) * .17;
-    const raw = Math.sin(now * (bpm / 60) * Math.PI * 2 + u);
+    /* the breath runs on its own clock: the rate times the time of day jumped by whole breaths, so the trunk shivered whenever somebody's speed changed */
+    st.br95 = st.br95 == null ? now * (bpm / 60) * Math.PI * 2 + u : st.br95 + dt * (bpm / 60) * Math.PI * 2;
+    const raw = Math.sin(st.br95);
     const inh = raw > 0 ? Math.pow(raw, .72) : -Math.pow(-raw, 1.28);
     const depth = (.013 + run * .01) * (tag === 'grief' ? .68 : tag === 'fear' ? .82 : 1) * red;
     extra.tp += -inh * depth * 1.55;
@@ -1309,10 +1311,11 @@ function rig97Write(base, L, D, dn, o, A) {
   }
   const breath = Math.sin(t * 1.7);
   const clavLift = breath * .03 * red + (face.wide || 0) * .03 - .045;
-  const lClavRx = Math.max(-.12, Math.min(.38, la * .14 + Math.max(0, -la) * .06 + clavLift * .4));
-  const rClavRx = Math.max(-.12, Math.min(.38, ra * .14 + Math.max(0, -ra) * .06 + clavLift * .4));
-  const lClavRz = .04 * clavLift + Math.max(0, la) * .04;
-  const rClavRz = -.04 * clavLift - Math.max(0, ra) * .04;
+  /* A.clav16 = [left, right]: a pose may give the collarbones itself (a swimmer's arm goes all the way round, 055zzzzzz7). Optional. */
+  const lClavRx = A.clav16 ? A.clav16[0] : Math.max(-.12, Math.min(.38, la * .14 + Math.max(0, -la) * .06 + clavLift * .4));
+  const rClavRx = A.clav16 ? A.clav16[1] : Math.max(-.12, Math.min(.38, ra * .14 + Math.max(0, -ra) * .06 + clavLift * .4));
+  const lClavRz = .04 * clavLift + (A.clav16 ? A.clav16[0] * .28 : Math.max(0, la) * .04);
+  const rClavRz = -.04 * clavLift - (A.clav16 ? A.clav16[1] * .28 : Math.max(0, ra) * .04);
 
   function loc(i) {
     const p = RIG97.par[i];

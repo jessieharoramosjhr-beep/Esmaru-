@@ -143,7 +143,7 @@ const COMP16 = (() => {
     if (!react.size || !dn || o && (o.fight || o.player63 || o.corpse63 || o.carry63)) return; const q = react.get(dn.uid); if (!q) return;
     const a = performance.now() / 1000 - q.t; if (a > 2.6) { react.delete(dn.uid); return; } const w = Math.min(1, a * 4) * Math.min(1, (2.6 - a) * 2); STATS.poses++;
     if (q.s > 0) { A.H1[0] += Math.sin(a * 9) * .14 * w * (a < 1.2 ? 1 : 0); A.T1[0] += .03 * w; }
-    else { A.H1[1] += .5 * w; A.T1[1] += .18 * w; A.la += (.7 - A.la) * w; A.ra += (.7 - A.ra) * w; A.lf += (1.95 - A.lf) * w; A.rf += (1.95 - A.rf) * w; A.lz += (-.55 - A.lz) * w; A.rz += (.55 - A.rz) * w; }
+    else { A.H1[1] += .5 * w; A.T1[1] += .18 * w; if (!(HH.stand16 && HH.stand16.hold(A, D, dn, o, 'fold', w, .55))) { A.la += (.7 - A.la) * w; A.ra += (.7 - A.ra) * w; A.lf += (1.95 - A.lf) * w; A.rf += (1.95 - A.rf) * w; } }
   }, { id: 'lead/comp16:pose', owner: 'lead', order: 99461 });
   /* ---------- interjections: someone beside you speaks up when you talk to a person in trouble ---------- */
   const said = new Map();

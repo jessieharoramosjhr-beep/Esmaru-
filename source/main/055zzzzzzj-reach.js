@@ -43,6 +43,7 @@ HH.reach16 = (() => {
       } else r = was.apply(this, arguments);
       if (q.w) for (let i = 0; i < 26; i++) { const m = HM.w[i]; if (m) q.w.set(m, i * 16); }
     } catch (e) { R.err = String(e && e.stack || e).slice(0, 300); r = was.apply(this, arguments); } finally { inside = false; full = false; cur = null; } return r; }; }
+  R.solving = () => inside && !!cur && (cur.k[0] > 0 || cur.k[1] > 0);   /* this body is posed several times in one frame to bring its palms to what they hold: nothing may smooth or sway it between passes (055zzzzzz1) */
   R.each = () => [...by].filter(([, q]) => q.on).map(([id, q]) => [id, q.k.map(k => +k.toFixed(2)), q.miss.map(m => +m.toFixed(3))]);   /* for the tests: everybody who holds something, and how far off each palm is */
 return Object.assign(R, { hand, fingers, watch, of, clear, get });
 })();
