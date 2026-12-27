@@ -558,7 +558,7 @@ HH.shots16 = (() => {
       walker(dt, fresh); survey(fresh ? 150 : 9);
       if (fresh) {   // a new walk, or back on it after a scene or a second try: open on the shot that belongs to this part of it
         MIX.seen = MIX.seen && !D.back && !jump && gap < .3 && !CUR.kind; D.leg = leg; D.back = false; D.t = 0; D.asked = ''; NXT.ok = false; const u = W.s / max(1, RT.len); let i = 0; if (!plan.loop) while (i + 1 < plan.cues.length && plan.cues[i + 1][0] <= u) i++; D.cue = i;
-        set(PATH, pathYaw()); set(LX, 0); set(LY, 0); for (let g = 0; g < TRK.length; g++) lay(g, NaN); const k = plan.cues[i][1]; cutTo(k === EYES ? eyes() : rig(k) && ride(k, 0) || behind(), 'start');
+        set(PATH, pathYaw()); set(LX, 0); set(LY, 0); for (let g = 0; g < TRK.length; g++) lay(g, NaN); const k = plan.cues[i][1]; cutTo(k === EYES ? eyes() : rig(k) && ride(k, k === BEHIND ? 0 : 5) || behind(), 'start');
       }
       if (CUR.kind && (W.stray || busy(a, trail))) cutTo(eyes(), W.stray ? 'stray' : 'busy');
       const held = W.stray || busy(a, trail);
@@ -595,6 +595,10 @@ HH.shots16 = (() => {
   const failing = () => typeof MOMENT16 !== 'undefined' && !!MOMENT16.live && !!MOMENT16.live.aim;
   const on = () => M.live && !!HH.islandNight?.active && !failing();
   { const old = camFovY; camFovY = function (asp) { const f = old.apply(this, arguments); MIX.eye = f * (C117.stage?.lens16 || 1); return on() ? SHOT.fov * RAD / (C117.stage?.lens16 || 1) : f; }; }
+  // A film's night is lit: the moon is a lamp behind the trees. On her walks the ground light is raised a little after dark, in
+  // her eyes and outside them alike, so that a woman twelve metres off is a woman and not a stain.
+  const MOON = { k: .38 };
+  const moon = lvl => HH.islandNight?.active && D.leg && M.eyes !== 'off' && wanted() ? MOON.k * clip((.75 - lvl) * 3, 0, 1) : 0;
   // The compass and the diamond read the way the picture looks, not the way her body faces.
   { const old = guideTick837; guideTick837 = function () { if (!on()) return old.apply(this, arguments); const y = P.yaw; P.yaw = SHOT.yaw; try { return old.apply(this, arguments); } finally { P.yaw = y; } }; }
   // Sound: how loud a thing is depends on how far it is from HER ears; left and right are the picture's.
@@ -628,6 +632,6 @@ HH.shots16 = (() => {
     try { if (o && o.chase16 && !o.eyes16 && M.live && !o._an119 && pk119Pose(A, D, dn, o)) { o._an119 = true; o.ol119 = 1; } } catch (e) { M.err = 'pose ' + e.message; }
   }, { id: 'poseBones:pose@shots16', owner: 'lead', order: 1192 });
   function trace() { return { on: wanted(), live: M.live, eyes: M.eyes, err: M.err, leg: RT.leg, len: +RT.len.toFixed(1), s: +W.s.toFixed(1), off: +W.off.toFixed(2), kind: NAME[CUR.kind], side: CUR.side, cue: D.cue, t: +D.t.toFixed(2), next: NXT.ok ? NAME[NXT.kind] : '', tried: D.n, seen: D.seen, k: +Z[BOOM].toFixed(2), orb: Math.round(Z[ORB] / RAD), tight: +D.tight.toFixed(2), mix: +MIX.k.toFixed(2), nCuts: M.nCuts, nMoves: M.nMoves, clutter: G.n, x: SHOT.x, y: SHOT.y, z: SHOT.z, yaw: SHOT.yaw, pitch: SHOT.pitch, fov: SHOT.fov, ms: M.frames ? +(M.ms / M.frames).toFixed(3) : 0, msMax: +M.msMax.toFixed(2), tests: M.tests, frames: M.frames, cuts: M.cuts }; }
-  return { M, steer, stage, rest, shows, trace, PLANS, RIG, SHOT, lab: { offer, sample, judge, TRY, STEPS, stride, lay, GROUP, survey, RT, W, D, CUR, NXT, G, Z, TRK, RAY, RS, FAN, boom, room, cover, hill, sees, standRoom, backdrop, lerpAt, pathYaw, holds, bake }, get live() { return on(); }, wanted, flip };
+  return { M, steer, stage, rest, shows, trace, PLANS, RIG, SHOT, lab: { MOON, offer, sample, judge, TRY, STEPS, stride, lay, GROUP, survey, RT, W, D, CUR, NXT, G, Z, TRK, RAY, RS, FAN, boom, room, cover, hill, sees, standRoom, backdrop, lerpAt, pathYaw, holds, bake }, get live() { return on(); }, wanted, flip, moon };
 })();
 /* ===================== [SHOTS 16] END ===================== */

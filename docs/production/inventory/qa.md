@@ -824,8 +824,12 @@
 | [qa/wading/shin-walking.jpg](../../../qa/wading/shin-walking.jpg) | 67649 |
 | [qa/wading/waist-running.jpg](../../../qa/wading/waist-running.jpg) | 112424 |
 | [qa/wading/waist-walking.jpg](../../../qa/wading/waist-walking.jpg) | 123518 |
-| [qa/walk-shots/dara.jpg](../../../qa/walk-shots/dara.jpg) | 334244 |
-| [qa/walk-shots/home.jpg](../../../qa/walk-shots/home.jpg) | 216683 |
+| [qa/walk-shots/dara.jpg](../../../qa/walk-shots/dara.jpg) | 584846 |
+| [qa/walk-shots/home.jpg](../../../qa/walk-shots/home.jpg) | 287740 |
+| [qa/walk-shots/lamp.jpg](../../../qa/walk-shots/lamp.jpg) | 271505 |
+| [qa/walk-shots/longway.jpg](../../../qa/walk-shots/longway.jpg) | 205129 |
+| [qa/walk-shots/rescue.jpg](../../../qa/walk-shots/rescue.jpg) | 51126 |
+| [qa/walk-shots/ridge.jpg](../../../qa/walk-shots/ridge.jpg) | 291350 |
 | [qa/who-wakes/01-who-wakes.png](../../../qa/who-wakes/01-who-wakes.png) | 462991 |
 | [qa/who-wakes/02-lisuna-awake.png](../../../qa/who-wakes/02-lisuna-awake.png) | 674490 |
 | [qa/who-wakes/03-her-evening.png](../../../qa/who-wakes/03-her-evening.png) | 776129 |

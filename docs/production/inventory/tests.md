@@ -202,6 +202,7 @@
 | [tests/valley-voices.cjs](../../../tests/valley-voices.cjs) | 2014 |
 | [tests/village-homes.cjs](../../../tests/village-homes.cjs) | 10520 |
 | [tests/wading.cjs](../../../tests/wading.cjs) | 9781 |
+| [tests/walk-shots.cjs](../../../tests/walk-shots.cjs) | 5989 |
 | [tests/watch-care.cjs](../../../tests/watch-care.cjs) | 1608 |
 | [tests/watch-play.cjs](../../../tests/watch-play.cjs) | 3014 |
 | [tests/water-party.cjs](../../../tests/water-party.cjs) | 3236 |

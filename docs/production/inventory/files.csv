@@ -1091,7 +1091,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,13133464,78b433676e567f6d9de27f846528947de8f02b3c
+game/hollow-hearth.js,game,13133649,19d1026e266a6bbed5e11b2d322e289e8aff1fa6
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -1984,8 +1984,12 @@ qa/wading/shin-running.jpg,qa,77933,7126851af60ccf62e81449267dcbf7235014b7b1
 qa/wading/shin-walking.jpg,qa,67649,f56fe5cc8e31ebacbd6f0d3bc7b352f649125e2b
 qa/wading/waist-running.jpg,qa,112424,fc2af6f51508fb9f0ea18797b60be0324115ea60
 qa/wading/waist-walking.jpg,qa,123518,576c3b4db76c912b6579de8a8bac6a3fe3db5799
-qa/walk-shots/dara.jpg,qa,334244,caffe64eb46777444041dad9eefade64e4d2521d
-qa/walk-shots/home.jpg,qa,216683,0bd2b0fb0c56c12e26498d39292c30780e8d57a9
+qa/walk-shots/dara.jpg,qa,584846,78df57913d991828bafc028f85513b4abadacdcf
+qa/walk-shots/home.jpg,qa,287740,bc6e740c7d11e44dc56d2e34f38d3edda536333b
+qa/walk-shots/lamp.jpg,qa,271505,fbad3c50f054cdf8bd80db7d8b801807815608c5
+qa/walk-shots/longway.jpg,qa,205129,33e054ab1591d22712de4f4f896eed3ecc90d8dd
+qa/walk-shots/rescue.jpg,qa,51126,bca084d3f55a07e3596ac164d37d6d3750ed9429
+qa/walk-shots/ridge.jpg,qa,291350,9f6f600e7a3649c0c40a15f28c7ae3520580b547
 qa/who-wakes/01-who-wakes.png,qa,462991,ba0499d5d17e0e02e243ce59d0ca0a10b834e2af
 qa/who-wakes/02-lisuna-awake.png,qa,674490,243e356537423517d195e61b9d82c0cc72c384a7
 qa/who-wakes/03-her-evening.png,qa,776129,a5985e81a173cec0e7283a28c9961505ce8666a5
@@ -2038,7 +2042,7 @@ source/coast-hazards.js,source,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 source/flora/dragon-tree/Dragon_Tree.glb,source/flora,29263660,f084fe06b153c1da20a915dc68c7847ed070c480
 source/main/000-start-hh-core-and-settings.js,source/main,112912,f0caacae917e857aebd3e1daa3a1ea80a5d24192
 source/main/000z-astc-textures.js,source/main,3763,b2dc45d405612ab21c6155a5234100b81be465f1
-source/main/001-physics.js,source/main,102944,a3b009e6611471591c2f4caf90978e126ce92929
+source/main/001-physics.js,source/main,102983,1dc8950c0098ceab97d402b1672f8eafe807271f
 source/main/002-props-furniture-services-workplaces.js,source/main,125999,13afad0e3ae1900a369d30b9e896e07736d4d9e4
 source/main/003-one-building-system-plans-lots-builders-upgrades.js,source/main,134429,c1e1af9a7439abb111192786eb554377644ad2a5
 source/main/004-landscaping-in-town-view-cities-skylines-style.js,source/main,135771,dd18f8707cbc4acffb84f48bb621e0ca4ef3410e
@@ -2338,7 +2342,7 @@ source/main/055zzzzzz-himal.js,source/main,50409,40bedc2ea40496f9ee1d8f3100a4559
 source/main/055zzzzzz1-stride.js,source/main,80396,e34b803773a951ee3cde2851df8da5184dca62bf
 source/main/055zzzzzz2-cloth-on-legs.js,source/main,8473,554e859e0a18c1b9c70eef8114e74344991d96e1
 source/main/055zzzzzz3-standing.js,source/main,68397,942bf39c0bd92a6f856e8e9ae904fbbd9adc1767
-source/main/055zzzzzz4-shots.js,source/main,64611,7fdadd632eb8fa0d1f8e8d41c78231dc9492a1af
+source/main/055zzzzzz4-shots.js,source/main,65028,38cdbbef5024ff51d8ee30efdb912693a47ae28d
 source/main/055zzzzzz5-every-landing.js,source/main,12502,295a83739a39184832ca1c59e0ddca9cfdf0d339
 source/main/055zzzzzz6-one-sea.js,source/main,1989,a9cfe725730662a48d4d5eb33bbadc88b3d0396d
 source/main/055zzzzzz7-strokes.js,source/main,37237,d014a84f0be3df3f6b1dcfc56d6f6a25a927cd0d
@@ -2567,6 +2571,7 @@ tests/vale-footing.cjs,tests,5696,5350f622ef68d11519fc97a8a0d91851dd91d3bf
 tests/valley-voices.cjs,tests,2014,8a2a9b66e094224cb8f619534cd057b6532be16b
 tests/village-homes.cjs,tests,10520,1e64851bba620c39fc0178b16c5b41401e418d3e
 tests/wading.cjs,tests,9781,766a9767bf28357f7a9e3676e2b4da44ce4f3f45
+tests/walk-shots.cjs,tests,5989,082795e47ba6e00c82740c1912735b8593e4b1f0
 tests/watch-care.cjs,tests,1608,d31ec286122e5266c326ed32e9813fc40078a409
 tests/watch-play.cjs,tests,3014,337bbcfa47572624229472691836aef7f59e3860
 tests/water-party.cjs,tests,3236,f33cfe092b04451465cbc5c34a45b242d6483256

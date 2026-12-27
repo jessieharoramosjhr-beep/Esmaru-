@@ -709,7 +709,7 @@ function render(){if(CAS.on){renderCAS();return}if(IN.on){renderInterior();retur
     gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST)}
   // terrain
   gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);gl.frontFace(gl.CCW);
-  /* v106 codex: the cold, unlit house still needs readable belongings in its reel. To claudeA. */const amb=.09+S.bright*.34+(darkHouseKey110() ? .16 : 0);
+  /* v106 codex: the cold, unlit house still needs readable belongings in its reel. To claudeA. */const amb=.09+S.bright*.34+(darkHouseKey110() ? .16 : 0)+(HH.shots16?HH.shots16.moon(sk.lvl):0);
   gl.useProgram(progT.p);enableAttrs(progT.a.aPos,progT.a.aUV,progT.a.aL);
   gl.uniformMatrix4fv(progT.u.uVP,false,mVP);gl.uniform3f(progT.u.uCam,camEx,camEy,camEz);if(progT.uCamF)gl.uniform3f(progT.uCamF,camEx,camEy,camEz);/* it was set only for the water, so the land read the mirror picture's camera from the pass before */gl.uniform1i(progT.u.uTex,0);gl.bindTexture(gl.TEXTURE_2D,tex);
   gl.uniform3fv(progT.u.uSkyCol,sk.sc);gl.uniform1f(progT.u.uSkyLevel,sk.lvl);gl.uniform1f(progT.u.uAmb,amb);gl.uniform1f(progT.u.uAlpha,1);gl.uniform1f(progT.u.uCut,.5);gl.uniform4f(progT.u.uClip,bm.fx,bm.fz,(bmOn&&bm.clipY<900)?30:0,bm.clipY);setFogU(progT,fogNear,fogFar,fogCol);
