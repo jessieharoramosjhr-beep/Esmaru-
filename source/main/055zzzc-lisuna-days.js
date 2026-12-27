@@ -162,7 +162,7 @@ HH.lisunaDays=(()=>{
     const at=(u,v)=>{const a=u*6.28319,rr=.0365+.0055*v+lay(u,v)+.0012*vn82(u*9,3.1,v*14);return[Math.sin(a)*rr*1.12,-.015+.125*v,Math.cos(a)*rr*.94]};
     const col=(u,v)=>{const a=u*6.28319,t=(v*5.2+u)%1,e=t<.10?.62:1,w=(.86+.22*vn82(u*46,1.3,v*60))*e,
       s=Math.max(0,Math.min(1,1.35-Math.hypot((((a-3.1+9.4248)%6.28319)-3.14159)*.62,(v-.50)*2.7)*1.35+.9*(vn82(u*7,8.2,v*7)-.5))),q=s*s*(3-2*s),rim=q>.12&&q<.55?.82:1;
-      return[(.40*(1-q)+.155*q)*w*rim,(.335*(1-q)+.030*q)*w*rim,(.245*(1-q)+.022*q)*w*rim]};
+      return[(.255*(1-q)+.110*q)*w*rim,(.205*(1-q)+.022*q)*w*rim,(.145*(1-q)+.016*q)*w*rim]};   // unwashed wool, not bleached linen: it was the brightest thing at dawn
     mbGrid(d,40,26,at,col);
     for(let i=0;i<2;i++){const z=-.030-.008*i,x=.012-.02*i;mbCyl(d,[x,.030+.02*i,z],[x+.010,.004+.018*i,z-.014],.0050,.0022,5,[.34,.28,.20],true)}
   };

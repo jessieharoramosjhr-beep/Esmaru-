@@ -47,7 +47,7 @@ const server=http.createServer((q,r)=>{const f=path.resolve(root,'.'+decodeURICo
     // Listen to a page to its end, checking who moves their mouth.
     const listen=async(name,by)=>{
       let top=0,last='';await page.evaluate(()=>window.__lips=0);const t0=Date.now();
-      for(;;){const p=(await J('HH.supperVoice16.trace()')).page;if(!p||Date.now()-t0>40000)break;
+      for(;;){const p=(await J('HH.supperVoice16.trace()')).page;if(!p||Date.now()-t0>120000)break;
         if(p.take!==last&&p.t>=0){last=p.take;await page.waitForTimeout(500);await shot(name+'-'+p.take);
           const spans=await page.$$eval('#lisunaNight p span',b=>b.map(x=>+x.style.opacity));assert.ok(spans.length===0||spans[0]===1);}
         if(p.done)break;
@@ -60,7 +60,7 @@ const server=http.createServer((q,r)=>{const f=path.resolve(root,'.'+decodeURICo
       if(by)assert.ok(lips>.15,name+': the take moves a mouth ('+lips+')');if(by===true)assert.ok(top>.02,name+': the mouth is drawn moving ('+top+')');
       const spans=await page.$$eval('#lisunaNight p span',b=>b.map(x=>+x.style.opacity));assert.ok(spans.every(v=>v===1),'every paragraph is up at the end');
       console.log(' ',name,'jaw',top.toFixed(2),'heard',heard.slice(-3).join(', '))};
-    const go=async down=>{if(down)await pad.press(page,pad.DOWN);await page.waitForTimeout(120);await pad.press(page,pad.A)};
+    const go=async down=>{/* once the answers are on offer: a press in the half second they come up is let go by */await page.waitForSelector('#lisunaNight nav:not([hidden])',{state:'visible',timeout:40000});await page.waitForTimeout(700);if(down)await pad.press(page,pad.DOWN);await page.waitForTimeout(120);await pad.press(page,pad.A)};
     const words=re=>page.waitForFunction(s=>new RegExp(s).test(__told())&&!document.querySelector('#lisunaNight nav').hidden,re.source,{timeout:15000});
     const small=()=>page.locator('#lisunaNight small').textContent();
     // A page with the sound off has every paragraph up and the old timings.

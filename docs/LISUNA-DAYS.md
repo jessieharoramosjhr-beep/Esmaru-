@@ -366,6 +366,12 @@ That was said of the beach, and it holds for the whole act.
   left a print. The lens comes close enough to see it and finds its own clear spot.
 - **What a caption may be:** words somebody says out loud, under that person's name. Words in Keilan keep their meaning
   beside them.
+- **Light a hand carries, 27 Dec:** in the two pages before dawn Dara and Lisuna hold the clay lamp, and the light comes from
+  its flame. Before, there was light and no lamp. In every scene she stands on the ground as it is drawn; she was 20 cm
+  in it in many of them, and her legs folded up under her.
+- **The morning after, 27 Dec:** she sits on a broken boulder where the first sun reaches her, not in the shade of the house,
+  looks at what she has in her hand, closes it when the door moves, and lifts her face to the light. [G] the place and the hour
+  are chosen by the way to the sun: hills, houses and the crowns of the trees are in it or not.
 - **What stays written:** "Mission failed" pages, and the three pages of cover on the ship watch, because they tell the
   player what to do. Goals and button hints too.
 - **Her small thoughts stay.** Jessie, later on 26 Dec: "her thoughts can be said with captions and voice but never her

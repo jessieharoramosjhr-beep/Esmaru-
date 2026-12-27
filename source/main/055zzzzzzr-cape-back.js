@@ -87,14 +87,23 @@ HH.capeBack16 = (() => {
     stage(h => {
       D.him = c117Dna('Oren Clay').dna; D.me = c117Dna('Lisuna').dna; const R = HH.reach16; R.watch(D.him); R.watch(D.me);
       c117Cast('Lisuna', x, y, z, yl, 'watch', { ...h.says('Lisuna') }); c117Cast('Oren Clay', ax, ay, az, ya, 'watch', { ...h.says('Oren') });
-      if (X.hung) { const w = R.of(D.him); if (w) { const a = 19 * 16 + 12, b = 21 * 16 + 12, mx = (w[a] + w[b]) / 2, my = (w[a + 1] + w[b + 1]) / 2, mz = (w[a + 2] + w[b + 2]) / 2; c117Put('capepeg16', c117TRS(mx - dx * .06, my - .02, mz - dz * .06, Math.atan2(-dx, -dz), 0, 0, .86), OREN); } }
+      if (X.hung) { const w = R.of(D.him); if (w) { const a = 19 * 16 + 12, b = 21 * 16 + 12, mx = (w[a] + w[b]) / 2, my = (w[a + 1] + w[b + 1]) / 2, mz = (w[a + 2] + w[b + 2]) / 2; c117Put('capeHeld16', c117TRS(mx - dx * .05, my + .015, mz - dz * .05, Math.atan2(-dx, -dz) + .55 * side, 0, 0, 1)); } }
       h.camera(mid.x + dz * 2.0 * side, y + 1.34, mid.z - dx * 2.0 * side, mid);
     }, p.tod);
     const out = () => { X.bare = X.hung = 0; X.chill = 0; done(); }, keep = () => { K.other = 1; C.st.cape = 1; r.no = hour(p); try { remember68(e, 'cape16', 'Lisuna was shaking. I put my cape on her and she kept it.', 1); HH.openHunt16.view(p, 'oren', 2, 2, 1, false); } catch (_) {} };
     const give = () => { ctx.scene('Cape', 'Oren', '“It smells of them. You get used to it.”', 'warm', [['“What will you wear?”', () => { keep(); ctx.scene('Cape', 'Oren', '“I have goats. I’ll sleep in the middle.”', 'warm', [['Keep it.', out]]); }], ['Give it back.', () => { r.no = hour(p); ctx.scene('Cape', 'Oren', '“Then walk faster.”', 'warm', [['Go on.', out]]); }]]); };
     ctx.scene('Cape', 'Oren', '“You’re shaking. Where’s your father’s?”', 'guard', [['“With Aulinai.”', give], ['Say nothing.', give]]);
   }
-  const OREN = { tint: [1.25, 1.2, 1.12] };
+  /* his cape while he holds it out by the neck: a whole goat's hide has weight, so it is gathered between two fists, sags between them and falls from each in deep folds that open toward the hem. Hair
+     outside, skin inside. (It was the one from the peg, flat against a wall, and from the side it was a plank, 27 Dec.) Origin between his fists */
+  C117_BUILD.capeHeld16 = d => {
+    const FUR = [[.47, .335, .17], [.38, .265, .135], [.55, .42, .235]], at = (u, v, o) => { const a = (u - .5) * 2, A = Math.abs(a), sp = Math.pow(v, .7), w = .115 + .19 * sp, fall = A > .45 ? Math.pow((A - .45) / .55, 1.5) * .17 * (1 - .35 * v) : .028 * (1 - Math.pow(a / .45, 2)), ph = a * 8.2 + .8 * Math.sin(v * 2.1 + a * 1.7) + .5, amp = (.022 + .088 * sp) * (1 - .25 * A), len = 1.02 - .06 * Math.sin(u * 7 + 1) - .10 * A * A;
+      return [a * w + .018 * Math.sin(ph * 1.9 + 1) * sp, -fall - v * len, amp * Math.sin(ph) + .03 * Math.cos(v * 3 + a * 2) * sp + o * (.007 + .002 * Math.cos(ph))]; };
+    const tone = (u, v) => { const n = vn82(u * 7 + 3, 4.1, v * 5), g = vn82(u * 58, 1.7, v * 9), a = n > .56 ? FUR[2] : n > .40 ? FUR[0] : FUR[1], k = .74 + .42 * g; return [a[0] * k, a[1] * k, a[2] * k]; };
+    mbGrid(d, 64, 40, (u, v) => at(u, v, 1), tone); mbGrid(d, 64, 40, (u, v) => at(u, v, -1), (u, v) => { const k = .70 + .34 * vn82(u * 9, 7.7, v * 7); return [.44 * k, .30 * k, .175 * k]; }, true);
+    for (let i = 0; i < 1100; i++) { const u = h1(i, 41, 3), v = Math.pow(h1(i, 42, 3), .8) * .985, p = at(u, v, 1), l = .035 + .045 * h1(i, 43, 3), c = tone(u, v), k = .8 + .5 * h1(i, 44, 3); mbCyl(d, p, [p[0] + (h1(i, 45, 3) - .5) * .03, p[1] - l, p[2] + .006 + .016 * h1(i, 46, 3)], .0034, .0009, 3, [c[0] * k, c[1] * k, c[2] * k], false); }
+    for (let i = 0; i < 90; i++) { const u = (i + h1(i, 47, 3)) / 90, p = at(u, 1, 0), l = .03 + .05 * h1(i, 48, 3), c = tone(u, 1); mbCyl(d, p, [p[0] + (h1(i, 49, 3) - .5) * .03, p[1] - l, p[2] + (h1(i, 50, 3) - .5) * .02], .0042, .0010, 3, c, false); }   /* the ragged hem */
+  };
   /* the moment it goes from him to her, from the page's own action */
   const off = () => { X.bare = 1; X.hung = 1; snd('cloth', .5); }, onto = () => { X.hung = 0; K.other = 1; C.st.cape = 1; snd('cloth', .7); }, backTo = () => { C.st.cape = 0; K.other = 0; X.hung = 1; X.bare = 1; }, his = () => { X.hung = 0; X.bare = 0; snd('cloth', .6); };
 
