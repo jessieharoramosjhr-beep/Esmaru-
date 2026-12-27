@@ -330,7 +330,7 @@ HH.stride16 = (() => {
     F.ax = F.back ? -F.tx : F.tx; F.az = F.back ? -F.tz : F.tz;
     if (me && T - PG.t < .25) F.ph = PG.ph; else if (fresh || (mvf || 0) > .02) F.ph = anim || 0;   /* standing, the caller goes back to another count: the hips would jump sideways as somebody stops */
     if (fresh || !F.moving || F.tread) F.w0 = 0;
-    else if (!me) { const made = max(0, wrapA(F.ph - F.ph0)); F.w0 = max(made / dt, F.w0 * exp(-dt * 1.6)); if (F.was && made < .8 * F.w0 * dt) nudge(F, o, .8 * F.w0 * dt - made); }
+    else if (!me) { const made = max(0, wrapA(F.ph - F.ph0)); F.w0 = min(max(made / dt, F.w0 * exp(-dt * 1.6)), 1.4 * TAU * max(F.v, .3) / max(.3, F.S)); /* never faster than legs go at this speed: setting off, the count jumps once, and that jump was kept up as a pace (feet that fluttered for half a second) */ if (F.was && made < .8 * F.w0 * dt) nudge(F, o, .8 * F.w0 * dt - made); }
     F.ph0 = F.ph;
     if (CFG.vary) { F.n1 = .6 * sin(F.ph * .173 + F.u) + .4 * sin(F.ph * .0791 + F.u * 2.3); F.n2 = .6 * sin(F.ph * .139 + F.u * 1.7) + .4 * sin(F.ph * .0617 + F.u * 3.1); F.arm = F.arm0 * (1 + .07 * F.n1) * (1 - .25 * R.old); }   /* over a few strides the arms and trunk swing a little more, then a little less */
     pick(F);

@@ -20,7 +20,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     const cf=cinematicFrame69;cinematicFrame69=function(){return window.__cam?window.__cam():cf.apply(this,arguments)};window.__m={};
     HH.on('drawHumanMesh:after',function(dn,a,b,c,x,y,z,yaw,an,mv,t,o){if(!o||o.viewmodel63||o.armsOnly63)return;const e=AN119.who.get(o),k=o.player63?'p':e&&e===window.__foe?'e':0;if(!k)return;const B=HU.bones,q=b=>[B[b*16+12],B[b*16+13],B[b*16+14]];window.__m[k]={h:q(2),c:q(1),wl:q(19),wr:q(21),fr:q(24),hr:q(9),sr:q(5)}},{id:'test/blows',owner:'claudeA',order:900001});
     HH.on('combatTick:before',function(){const p=window.__pin,e=window.__foe;if(e&&e._hh31Brawl){e._hh31Brawl.evade=1e9}if(p&&e&&!e.dead&&!CB.ex&&(!CB.swing||!window.__landed)){e.x=p[0];e.y=p[1];e.z=p[2];e.yaw=p[3];e.vx=e.vy=e.vz=0;if(!CB.swing){P.x=__sp[0];P.z=__sp[2]}}},{id:'test/blows-pin',owner:'claudeA',order:1});
-    const cs=cbResolve;cbResolve=function(s){window.__hit=window.__landed=1;return cs.apply(this,arguments)};const H=HAND1214.orig;window.__mitt=0;return b})()`);
+    const ai=cbAI;cbAI=function(e){return e===window.__foe&&window.__pin?true:ai.apply(this,arguments)};/* he stands and takes it: a man who strikes first staggers you, and then it is his blow that is measured */const cs=cbResolve;cbResolve=function(s){window.__hit=window.__landed=1;return cs.apply(this,arguments)};const H=HAND1214.orig;window.__mitt=0;return b})()`);
   ok(Array.isArray(spot), 'level ground for two'); 
   /* he may not duck here: what is looked at is where the blow arrives */
   /* a grown man, whole, facing him or with his back to him; everybody else is sent off */
@@ -47,7 +47,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await stage(1.5, 0, 1, 'third'); await step(50); await snap('seen-guard');
   for (const [name, b, hold, lim] of [['a straight', 7, 4, .34], ['a haymaker', 7, 34, .36], ['a kick', 2, 4, .55]]) { const a = await blow(b, hold), i = a.findIndex(q => q.hit), w = a.slice(Math.max(0, i - 2), i + 4).filter(q => q.m.p && q.m.e); ok(i >= 0 && w.length > 1, name + ' lands'); if (!w.length) continue;
     const kick = b === 2, near = Math.min(...w.map(q => kick ? Math.min(Math.hypot(q.m.p.fr[0] - q.m.e.c[0], q.m.p.fr[2] - q.m.e.c[2])) : Math.min(...['wl', 'wr'].map(k => Math.min(d3(q.m.p[k], q.m.e.h), d3(q.m.p[k], q.m.e.c)))))); ok(near < lim, '  ' + (kick ? 'the foot' : 'the wrist') + ' is ' + cm(near) + ' from the middle of him then'); }
-  const pic = async (b, hold, n, name) => { await G('P.stam=100;1'); await down(b, true); await step(hold); await down(b, false); for (let i = 0; i < 40; i++) { const t = await J('CB.swing?CB.swing.t-CB.swing.wind:null'); if (t !== null && t > -.03) break; await step(1); } await snap(name); await step(60); };
+  const pic = async (b, hold, n, name) => { await G('P.stam=100;window.__landed=0;1'); await page.evaluate(() => window.__blind(false)); /* drawn all the way, so that the body is where it would be */ await down(b, true); await step(hold); await down(b, false); for (let i = 0; i < 40; i++) { const t = await J('CB.swing?CB.swing.t-CB.swing.wind:null'); if (t !== null && t > -.03) break; await step(1); } await snap(name); await step(60); };
   await pic(7, 4, 0, 'seen-straight'); await pic(7, 34, 0, 'seen-haymaker'); await pic(2, 4, 0, 'seen-kick'); await stage(1.15, 0, 1, 'first'); await step(40); await pic(7, 4, 0, 'own-eyes-straight'); await pic(7, 34, 0, 'own-eyes-haymaker');
 
   /* ---------- the knife ---------- */
