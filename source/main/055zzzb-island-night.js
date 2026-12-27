@@ -460,6 +460,7 @@ HH.islandNight=(()=>{
             lens.pitch+=(reveal.pitch-lens.pitch)*(1-u)+(G16?G16[3]*.38:0);
           }
         }
+        if(mode==='chase'&&!reveal&&act.camera===lens)HH.shots16?.stage(act,trail,trail?stop:'woods',route,end,progress,lost?null:runner);else HH.shots16?.rest();
         if(mode==='friend'){
           // Sit at her height. Keep both faces in the same plane, with a
           // clear sight line past the trees from the same side of the pair.
@@ -722,7 +723,13 @@ HH.islandNight=(()=>{
       const right=dz(ax[2]||0)+(drag?clamp(drag.dx/100,-1,1):0)+Number(held.has('ArrowRight'))-Number(held.has('ArrowLeft')),forward=held.has('KeyW')||held.has('ArrowUp')||b[12]||drag;
       inp.mx=dz(ax[0]||0)+(held.has('KeyD')?1:0)-(held.has('KeyA')?1:0);
       inp.mz=forward?1:-dz(ax[1]||0)-(held.has('KeyS')?1:0);
-      if(CB.crouch){const k=lowStick16(inp.mx,inp.mz);inp.mx*=k;inp.mz*=k}P.sprint=!CB.crouch&&inp.mz>(trail?.run16?.16:.72);if(trail?.run16&&inp.mz>.16){const a=trail.steer16==null?0:trail.steer16-P.yaw;inp.mz=Math.cos(a);inp.mx=-Math.sin(a);CB.crouch=false}P.yaw-=right*dt*2.5;   /* run16: to Aulinai (055zzzzzze) */P.pitch=clamp(P.pitch-(dz(ax[3]||0)+(drag?clamp(drag.dy/120,-1,1):0))*dt*1.8,-1.38,1.14);
+      // In a film shot (055zzzzzz4) she goes where the stick points in the picture; null: her own eyes, as always.
+      const shot16=trail?.run16?null:HH.shots16?.steer(ax,held,b,drag,dt,trail,stop);
+      if(shot16){inp.mx=0;inp.mz=shot16.k}
+      if(CB.crouch){const k=lowStick16(inp.mx,inp.mz);inp.mx*=k;inp.mz*=k}P.sprint=!CB.crouch&&inp.mz>(trail?.run16?.16:.72);
+      if(trail?.run16&&inp.mz>.16){const a=trail.steer16==null?0:trail.steer16-P.yaw;inp.mz=Math.cos(a);inp.mx=-Math.sin(a);CB.crouch=false}   /* run16: to Aulinai (055zzzzzze) */
+      if(shot16){P.yaw=shot16.yaw;P.pitch=shot16.pitch}
+      else{P.yaw-=right*dt*2.5;P.pitch=clamp(P.pitch-(dz(ax[3]||0)+(drag?clamp(drag.dy/120,-1,1):0))*dt*1.8,-1.38,1.14)}
       // The route drives the compass and actors only. Never steer the player
       // back to a cell centre, even at slow walking or crouching speeds.
       const ahead=Math.min(end,progress+3);
@@ -801,7 +808,7 @@ HH.islandNight=(()=>{
       if(runner.gaveUp&&visible&&gap16<10)runner.gaveUp=false;
       if(!lost&&visible&&(gap16<13||closing16)&&!runner.gaveUp)blind=0;else blind+=dt*(runner.wait?.5:1);
       if(!lost&&!runner.done&&blind>3&&visible)runner.gaveUp=true;
-      if(!lost&&((blind>3&&!visible)||gap16>26))lost=true;
+      if(!lost&&((blind>3&&!visible)||gap16>26)&&!HH.shots16?.shows(runner))lost=true;   // never while a film shot still shows her (055zzzzzz4)
       const limit=Math.max(6,end-6);
       if(runner.i>limit)runner.done=true;
       if(!lost&&!runner.done){

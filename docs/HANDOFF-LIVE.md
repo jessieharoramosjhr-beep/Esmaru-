@@ -17,6 +17,7 @@ Jessie, 26 Dec 2026: "You should be able to see it from what they're doing, and 
 - **Good to know:** a scene that cuts to another place lets go of what the hands were on (over 4 m away). A name used twice, for a pose or a prop, replaces the other everywhere: `build.py` warns.
 - **Good to know, 27 Dec:** in a scene she stands on the ground as it is drawn (`c117Cast` in `055zzzzzzl`): at the height of the game's own blocks her legs folded up under her. A lamp in somebody's hand is `S.carry(who, 'r', 'aulin16')`, and `HH.acted16.lit(x, y, z, r, c, i)` puts
   the scene's light at its flame. A stone somebody sits on goes through `055zzzzzzq` ('step16', drawn with the village's stones): a scene prop has no stone texture.
+
 ## Lisuna's closet, second wave, 26 Dec: BUILT
 
 Jessie's answers of 25 Dec stand in `docs/CLOTHING.md` ("Blood on them", "When the cape is gone"): people ask about the blood and she can hide it; and once her father's cape is gone, "All of the above".
@@ -26,6 +27,25 @@ Jessie's answers of 25 Dec stand in `docs/CLOTHING.md` ("Blood on them", "When t
 - **Good to know, 27 Dec:** the earth banked against a house reaches 6.9 m from its middle and only the house's own mesh knows it: `HH.mark16.foot(x, z)` gives the height to stand at. A lens with nowhere to stand falls back to behind her: `M.level` looks up to 10 m off for a place that has one.
 - **Tests:** `PART=marks|asked|found|given|sewn|takenback node tests/closet.cjs`. CLOSET_RESULTS
 - **New spoken lines without a yes from Jessie, and with no recorded voice:** all in `docs/CLOTHING.md` and the two modules.
+
+## Movement: walking, running, standing, swimming, wading, 27 Dec · 1.14.14
+
+- **On `main`:** walking and running (`HH.stride16`, `HH.legcloth16`), how people stand (`HH.stand16`), swimming strokes (`HH.strokes16`) and wading (`HH.wading16`). Fires no longer flash the scene white (`037`: the light was multiplied by itself every frame).
+- **Read `docs/MOVEMENT-HANDOFF.md`** for what Jessie asked, the state of each piece, the tests and the next steps.
+- Tools: `docs/BODY-PHYSICS.md` (how a body moves, in numbers with sources), `tools/animation/painter/` (a pose in ten seconds, no browser), `tools/play/` (one running game driven by small scripts).
+- **On the side branch `claude/kind-turing-ar6khu`, in work:** punches and the knife (`HH.blows16`), the mission walking camera (`HH.shots16`). Not started: the Pale Ones, preparing remains and eating for the cure.
+
+## Mateo’s body and linen, 27 Dec · 1.14.13
+
+[Release and test notes](finish-five.md) · [Mateo](../qa/model-sheets/Mateo-model-sheet.png) · [Lisuna](../qa/model-sheets/Lisuna-model-sheet.png). The runtime assets and build tools come from the isolated body patch. Keep Lisuna’s lifting code and the burial changes when integrating faces and hair. See the [work sheet](unfinished-work.md) for current owners.
+
+## Every island gives Lisuna a landing, 26 Dec: 1.14.12
+
+Jessie, 24 Dec 2026: "when I start the game, it starts as Mateo again ... we literally have the whole first 3 days as Lisuna." On some islands the coastal start found no place for the canoe and the beds, and the player was left in the village as Mateo.
+
+- **Built:** `055zzzzzz5-every-landing.js` (LANDING16). 052 still tries its best ninety places by the old rules, so an island that worked keeps its landing. When none will do, the search goes on down the same list, then a camp on ground one can walk, any walkable shore, ground the crew levels, and last a start that cannot fail. Skipping the film still leaves her first night. An old heir setup cannot take over a new Story (`055zzz4`).
+- **Tests, 26 Dec, on the landing branch from current main:** `every-landing` passed 17 scenarios; serial `story-start` kept Lisuna after B, Continue and a phone tap on seed 292410118; smoke opened The Story. Pictures: `qa/story-start/`. Notes: `docs/finish-five.md`.
+- **This landing is task 03 alone.** Mateo’s body, eyes and mouths, and the mourning haircut stay on `gameplay/finish-five`.
 
 ## The Last Line: Lisuna finds Aulinai dead, 26 Dec: BUILT
 
@@ -422,6 +442,20 @@ terrain, sea and sky, the mission shots (see "Still to do, in the order planned"
 - **Test:** `tests/story-start.cjs` (pictures `qa/story-start/`): B on the virtual pad, then the game closed and opened again with Continue, then a tap on a phone-sized screen. Passes on
   this build. Tests about Mateo ask for his landing with `pad.asMateo(page)` (`tests/xbox-pad.cjs`); nothing in the game sets that.
 - **Not fixed yet:** on some islands no landing is found (`choose()` in 052 returns nothing) and the player is left in the village as Mateo. A story begun as Mateo before this fix stays his.
+
+## Movement, swimming and water, 23 Dec: IN PROGRESS
+- Branch `claude/kind-turing-ar6khu` (its own side branch, started from `795f5ab`). Jessie, 23 Dec: level up walking,
+  running, swimming, the water, the Pale Ones, punching, stabbing and the cutting, and push each piece as it is finished.
+- Everything is in `docs/MOVEMENT.md`: the audit of what falls short, the research, the decisions and where each piece
+  stands.
+- **Built:** walking, running, setting off, stopping and turning on real footfalls (`055zzzzzz1-stride.js`, `HH.stride16`),
+  and skirts and tunics that lie on the legs (`055zzzzzz2-cloth-on-legs.js`, `HH.legcloth16`). Small edits: `001` reads the
+  walk's own head bob; `014` holds poses on twos only in the drawn looks.
+- **Checked:** eight tests that need no browser pass, and the walk was measured and photographed in the running game.
+  **Not run yet:** `tests/stride.cjs` from start to finish, the browser tests for these systems, the per-wave tests.
+- **Cinematic walks (Jessie, 23 Dec: like Until Dawn, for the scenes in the missions only, for now):** research and design in
+  `docs/CINEMATIC-PLAY.md`. No camera code yet.
+- **Still open:** stairs, swimming, the water, the Pale Ones, punching, stabbing, cutting and eating for the cure.
 
 ## Cliffs, cave mouths and falling leaves, 24 Dec: BUILT. The rest of the cave and terrain work: NOT BUILT
 

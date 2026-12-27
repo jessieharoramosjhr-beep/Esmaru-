@@ -3,9 +3,23 @@
    its shadow with the far level, and draws without page errors. Screenshots: qa/dragon-tree/. Run: node tests/dragon-tree.cjs */
 process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.argv[2] = 'First Light';
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'dragon-tree'); fs.mkdirSync(OUT, { recursive: true });
-const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 900000);
+// Software graphics can spend longer than a timeout drawing the next unrequested frame.
+const manual = process.env.TREE_SHOTS === '1';
+if (manual) process.env.PRE_INIT = path.join(__dirname, 'tree-frames.js');
+const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, manual ? 1500000 : 900000);
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
-  const G = s => Promise.race([page.evaluate(x => { try { return window.__fix111.ev(x); } catch (e) { return 'ERR ' + e.message; } }, s), new Promise(r => setTimeout(() => r('EVAL TIMEOUT'), 20000))]);
+  const G = async s => {
+    let timer;
+    try {
+      return await Promise.race([page.evaluate(x => window.__fix111.ev(x), s),
+        new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('Evaluation timed out at ' + s.slice(0, 90))), manual ? 180000 : 60000); })]);
+    } finally { clearTimeout(timer); }
+  };
+  const frame = async delay => {
+    if (!manual) return page.waitForTimeout(delay);
+    await page.evaluate(() => { window.__treePaint = true; });
+    await page.waitForFunction(() => window.__treePaint === false, null, {timeout: 240000});
+  };
   const J = async s => { const r = await G('JSON.stringify(' + s + ')'); try { return JSON.parse(r); } catch (_) { return r; } };
   const until = async (expr, ms = 60000) => { const t = Date.now(); while (Date.now() - t < ms) { if (await J(expr) === true) return true; await page.waitForTimeout(500); } return false; };
   let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
@@ -25,23 +39,24 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   if (st.tree) {
     const look = async (d, a, pitch, name) => {
       await G(`(()=>{const t=treeCanopies.find(t=>t.sacred81);const a=${a};P.x=t.x+Math.sin(a)*${d};P.z=t.z+Math.cos(a)*${d};P.y=surfaceY(P.x,P.z);P.yaw=Math.atan2(P.x-t.x,P.z-t.z);P.pitch=${pitch};if(typeof setTod==='function')setTod(.45);else if(typeof tod!=='undefined')tod=.45;return 1})()`);
-      await page.waitForTimeout(6000); await page.screenshot({ path: path.join(OUT, name) }).catch(e => console.log('shot', e.message));
+      await frame(6000); if (manual) await frame(0);
+      await page.screenshot({ path: path.join(OUT, name), timeout: 180000 });
       /* what the tree pass draws in one frame from here (for octahedral impostors: how much is far away) */
       console.log('   ' + name + ' tree pass', JSON.stringify(await J(`(()=>{if(!window.__tp){window.__tp={};const o=ib82Flush;ib82Flush=function(){if(__tp.on){__tp.on=0;const r={};let iv=0,ii=0;for(const k in IB82.q){const q=IB82.q[k];if(!q.n)continue;const M=IB82.M[k];const v=q.n*(M.n||0);r[k]=[q.n,v];iv+=v;ii+=q.n;}__tp.last={inst:ii,verts:iv,top:Object.entries(r).sort((a,b)=>b[1][1]-a[1][1]).slice(0,8)};}return o.apply(this,arguments)}}__tp.on=1;return 1})()`)));
-      await page.waitForTimeout(2500); console.log('     ', JSON.stringify(await J(`window.__tp.last||null`)));
+      await frame(2500); console.log('     ', JSON.stringify(await J(`window.__tp.last||null`)));
     };
     const drawn0 = await J(`IB82.M.dragold82.drawn||0`);
     await look(30, 0.6, 0.18, '1-from-the-vale.png');
     await look(16, 2.4, 0.42, '2-under-the-crown.png');
     /* every red offering strip drawn hangs inside the crown's footprint, below its top */
     const sp = await J(`(()=>{const t=treeCanopies.find(t=>t.sacred81);const q=IB82.q.strip831;window.__sp=null;const o=ib82Flush;ib82Flush=function(){const q=IB82.q.strip831;if(q&&q.n&&!window.__sp){const r=[];for(let i=0;i<q.n;i++){const o=i*12;r.push([+(Math.hypot(q.d[o]-t.x,q.d[o+2]-t.z)).toFixed(1),+(q.d[o+1]-t.y).toFixed(1)])}window.__sp=r}return o.apply(this,arguments)};return 1})()`);
-    await page.waitForTimeout(3000);
+    await frame(3000);
     const strips = await J(`window.__sp`) || [];
     const I = await J(`DRAGON_TREE.inst||{sx:1.45,sy:1.45,sz:1.45}`); console.log('   tree drawn at scale', I.sx, I.sy, I.sz);
     const far = strips.filter(s => s[0] > 5.8 * Math.max(I.sx, I.sz) + .5 || s[1] > 12.6 * I.sy || s[1] < 0);
     console.log('   strips', strips.length, 'max r', Math.max(0, ...strips.map(s => s[0])), 'y', Math.min(99, ...strips.map(s => s[1])), '..', Math.max(0, ...strips.map(s => s[1])));
-    ok(!far.length, 'offering strips hang within the crown (' + strips.length + ' drawn, ' + far.length + ' outside ' + JSON.stringify(far.slice(0, 4)) + ')');
-    if (process.env.NOSTRIP) { await G(`(stripsDraw831=()=>{},1)`); await page.waitForTimeout(4000); await page.screenshot({ path: path.join(OUT, '2b-no-strips.png') }); }
+    ok(strips.length > 0 && !far.length, 'offering strips hang within the crown (' + strips.length + ' drawn, ' + far.length + ' outside ' + JSON.stringify(far.slice(0, 4)) + ')');
+    if (process.env.NOSTRIP) { await G(`(stripsDraw831=()=>{},1)`); await frame(4000); await page.screenshot({ path: path.join(OUT, '2b-no-strips.png') }); }
     const fa = await J(`(()=>{const t=treeCanopies.find(t=>t.sacred81);let best=0,bh=-1e9;for(let i=0;i<16;i++){const a=i/16*6.283,x=t.x+Math.sin(a)*85,z=t.z+Math.cos(a)*85,h=surfaceY(x,z);if(h>bh){bh=h;best=a}}return +best.toFixed(3)})()`);
     await look(85, fa, 0.08, '3-far.png');
     ok(await J(`IB82.M.dragold82.drawn||0`) > drawn0, 'the near scan is drawn (' + await J(`IB82.M.dragold82.drawn||0`) + ' draws)');

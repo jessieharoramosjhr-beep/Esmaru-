@@ -82,10 +82,12 @@ const AFTER16 = { on: true, shake: 0, why: '', exert: 0, breath: 0, caught: fals
       // The bitten left forearm: held to her chest, then favoured.
       if (A16.bitAt >= 0) {
         if (t - A16.bitAt < CLUTCH && o?.pose117 !== 'clutch16') {
-          A.la = .78; A.lf = 2.0; A.lz = -.42;
-          if (!o?.pose117 || o.pose117 === 'watch' || o.pose117 === 'heed16') { A.ra = .62; A.rf = 1.75; A.rz = .38; }
+          if (!(HH.stand16 && HH.stand16.hold(A, D, dn, o, 'cradleL', 1, .45))) {
+            A.la = .78; A.lf = 2.0;
+            if (!o?.pose117 || o.pose117 === 'watch' || o.pose117 === 'heed16') { A.ra = .62; A.rf = 1.75; }
+          }
         } else if (t - A16.bitAt >= CLUTCH) {
-          A.la *= .35; A.lf = Math.max(A.lf, 1.05); A.lz = Math.min(A.lz, -.16);
+          if (!(HH.stand16 && HH.stand16.standing(dn))) { A.la *= .35; A.lf = Math.max(A.lf, 1.05); }
         }
       }
       A16.applied++;

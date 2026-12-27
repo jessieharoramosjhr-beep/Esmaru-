@@ -4,7 +4,8 @@
 
 | Path | Bytes |
 |---|---:|
-| [docs/research/CASTILIAN-DRESS.md](../../research/CASTILIAN-DRESS.md) | 26641 |
+| [docs/research/BODY-ANATOMY.md](../../research/BODY-ANATOMY.md) | 39014 |
+| [docs/research/CASTILIAN-DRESS.md](../../research/CASTILIAN-DRESS.md) | 29521 |
 | [docs/research/CASTILIAN-FACES.md](../../research/CASTILIAN-FACES.md) | 43586 |
 | [docs/research/CLOTH-MATERIALS.md](../../research/CLOTH-MATERIALS.md) | 5525 |
 | [docs/research/DRINK-AND-HUNGER.md](../../research/DRINK-AND-HUNGER.md) | 3284 |
@@ -13,5 +14,13 @@
 | [docs/research/NOSE-ANATOMY.md](../../research/NOSE-ANATOMY.md) | 22869 |
 | [docs/research/PEOPLE-LOOK.md](../../research/PEOPLE-LOOK.md) | 12667 |
 | [docs/research/captivity-and-survival.md](../../research/captivity-and-survival.md) | 14144 |
+| [docs/research/movement/anatomy.md](../../research/movement/anatomy.md) | 56919 |
+| [docs/research/movement/blows-unfinished.md](../../research/movement/blows-unfinished.md) | 16804 |
+| [docs/research/movement/control.md](../../research/movement/control.md) | 39950 |
+| [docs/research/movement/pale-unfinished.md](../../research/movement/pale-unfinished.md) | 25659 |
+| [docs/research/movement/physics.md](../../research/movement/physics.md) | 30148 |
+| [docs/research/movement/standing.md](../../research/movement/standing.md) | 29002 |
+| [docs/research/movement/swimming-unfinished.md](../../research/movement/swimming-unfinished.md) | 32431 |
+| [docs/research/movement/water-unfinished.md](../../research/movement/water-unfinished.md) | 21264 |
 | [docs/research/peoples-appearance.md](../../research/peoples-appearance.md) | 11018 |
 | [docs/research/two-sisters.md](../../research/two-sisters.md) | 22214 |

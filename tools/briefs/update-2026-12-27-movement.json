@@ -1,0 +1,61 @@
+{
+  "label": "E S M A R U   /   27 DECEMBER 2026   •   HOW PEOPLE MOVE: WALKING, STANDING, SWIMMING, WADING",
+  "footer": "Current direction   /   Earlier editions follow for reference",
+  "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+  "briefs": {
+    "Esmaru-v1.10-Game-Bible.docx": {
+      "title": "How people move",
+      "sections": [
+        ["What Jessie asked", "“Make the movements extremly natural.” “Research physics, gravity, anatomy.” “The movements should also have realism.” (25 December 2026.) Of people standing about: “I feel like their arms are always just, like, sticking up, and that looks weird.” Of swimming: “the where it's lacking the most.”"],
+        ["Two peoples in the water", "The strangers swim as people from Castile did in their time: on the breast, head up, slowly. Lisuna's people grew up in this sea and swim arm over arm, the shoulders rolling, a breath to the side. You can tell who is out there from the beach. When one of them hides from the men, she swims with nothing over the water but her head.", "qa/strokes/lisunas-people-2.jpg"],
+        ["Mateo in the water", "He can swim, and it costs him. His head stays up, his knees draw up and his feet go wide, and in a hurry he splashes.", "qa/strokes/mateo-breaststroke-2.jpg"],
+        ["Wading ashore", "The sea takes hold of the legs. To the shin it is a small thing; at the knee nobody runs; at the waist you push through it with your hands held clear.", "qa/wading/knee-walking.jpg"],
+        ["Standing about", "Arms hang by their own weight. A hand is down, or it really touches something: a belt, the other wrist, a brow, a mouth. Everyone in the story stands in their own way.", "qa/standing/now-ways-of-standing.jpg"]
+      ],
+      "fixes": []
+    },
+    "Esmaru-v1.10-Reference-Art-Brief.docx": {
+      "title": "Bodies in motion, and bodies in water",
+      "sections": [
+        ["The rule", "A still from a walk, a rest or a swim has to pass for a photograph of a real person doing it. Weight goes through the standing foot. Nothing floats, slides or sticks out."],
+        ["The arm at rest", "It hangs from the shoulder, a little open where the body or the clothes push it out, elbow barely bent, palm to the thigh, thumb forward. It swings when the body moves and settles when it stops.", "qa/standing/now-ways-of-standing.jpg"],
+        ["The planted foot", "Heel first, then it rolls over the ball and leaves by the toes. It does not move on the ground while it carries. Skirts and tunics lie over the thigh and knee and keep their length.", "qa/stride/stride-people.jpg"],
+        ["In the water", "The surface cuts the body where the water really stands. What is below it is seen through the sea: greener, darker, softer. Rings are slopes in the water that bend the picture of the sky, not drawn circles. Foam only where air was beaten in. Drops take their light from the sky, so at night they are dark.", "qa/wading/knee-running.jpg"],
+        ["Her people's stroke", "Shoulders roll, one arm reaches far ahead under a high elbow, the face turns to the side to breathe, long quiet legs.", "qa/strokes/lisunas-people-2.jpg"]
+      ],
+      "fixes": []
+    },
+    "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+      "title": "Walking, swimming and wading",
+      "sections": [
+        ["Walking and running", "Left stick, as before. Feet stay where they land, starts and stops take a step, and you lean into a turn. Settings, Walk, Classic brings the old walk back."],
+        ["Swimming", "Left stick swims; let go and you tread water. Click the left stick (L3) to hurry: arm over arm, faster, and it tires you. B takes you under; the right stick aims the dive; let go and you come up."],
+        ["The tide", "You float in the sea you see, at high and at low water. Before, the body hung up to 92 cm above or below it."],
+        ["Wading", "The deeper, the slower. Measured on the pad: to the shin you lose about a tenth, running knee deep drops to a little over 2 m/s, and at the waist running gains you almost nothing over walking. So a chase that reaches the water changes for both sides."],
+        ["What gives you away", "Feet in the water make rings, and a runner in the shallows throws drops at every step. Other people who wade near you do the same."]
+      ]
+    },
+    "Esmaru-v1.10-Development-Notes.pdf": {
+      "title": "Movement and water: STRIDE16, STAND16, STROKES16, WADING16",
+      "sections": [
+        ["Files", "055zzzzzz1-stride.js (walk and run), 055zzzzzz2-cloth-on-legs.js (skirts on the legs), 055zzzzzz3-standing.js (arms at rest, gestures), 055zzzzzz6-one-sea.js (the tide), 055zzzzzz7-strokes.js (strokes, first-person arms, ripples, foam, drops), 055zzzzzz8-wading.js (water by depth)."],
+        ["Research", "docs/BODY-PHYSICS.md (the body in numbers), docs/research/movement/ (swimming and water). Wading speed: Postacchini 2020, over 200 people measured. The drag limit on a run is a game inference."],
+        ["To use from other features", "HH.stand16.hold() asks for a way of holding the arms. swimmer16: { mode, ph, t, s, native } makes any cast member swim. HH.strokes16.stir() and spray() make rings and drops for anything that touches the sea. HH.wading16.depth() is the water over the ground you see."],
+        ["Changed elsewhere", "001: the speed in water comes from the depth. 043: no sprint boost in water. 011: the old paddling arms at the waist are gone. 038: the sea is drawn over the legs of a wader seen from outside; the old rings and drops on the glass are off."],
+        ["Tests", "tests/stride.cjs, standing.cjs, strokes.cjs, wading.cjs, one-sea.cjs, all on the virtual Xbox controller. Without a browser: tools/animation/painter/."],
+        ["Still open", "The mission walking camera stays on the side branch. Bodies of the dead do not float yet, wet cloth does not drift, and nobody speaks about the water yet."]
+      ]
+    },
+    "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+      "title": "Walking, standing, swimming and wading, 27 December 2026",
+      "images": [
+        ["qa/strokes/mateo-breaststroke-2.jpg", "Mateo swims on his breast with the head up."],
+        ["qa/strokes/lisunas-people-2.jpg", "One of Lisuna's people, arm over arm."],
+        ["qa/strokes/mateo-treading.jpg", "Treading water."],
+        ["qa/strokes/own-eyes-breaststroke-2.jpg", "The same stroke through his own eyes."],
+        ["qa/wading/shin-running.jpg", "Running through water to the shin."],
+        ["qa/wading/waist-walking.jpg", "Walking with the water at the waist."]
+      ]
+    }
+  }
+}

@@ -8,6 +8,7 @@
 | [tools/scripts/missions/a-broken-thread.py](../../../tools/scripts/missions/a-broken-thread.py) | 8182 |
 | [tools/scripts/missions/a-light-to-come-home-to.py](../../../tools/scripts/missions/a-light-to-come-home-to.py) | 14197 |
 | [tools/scripts/missions/crawl-to-the-trees.py](../../../tools/scripts/missions/crawl-to-the-trees.py) | 11912 |
+| [tools/scripts/missions/feet-to-the-sea.py](../../../tools/scripts/missions/feet-to-the-sea.py) | 32296 |
 | [tools/scripts/missions/follow-aulinai.py](../../../tools/scripts/missions/follow-aulinai.py) | 12448 |
 | [tools/scripts/missions/follow-the-bare-prints.py](../../../tools/scripts/missions/follow-the-bare-prints.py) | 16235 |
 | [tools/scripts/missions/follow-the-castilian.py](../../../tools/scripts/missions/follow-the-castilian.py) | 21304 |
@@ -16,6 +17,7 @@
 | [tools/scripts/missions/the-ferry-knot.py](../../../tools/scripts/missions/the-ferry-knot.py) | 9647 |
 | [tools/scripts/missions/the-first-encounter.py](../../../tools/scripts/missions/the-first-encounter.py) | 13192 |
 | [tools/scripts/missions/the-hungry-men.py](../../../tools/scripts/missions/the-hungry-men.py) | 50006 |
+| [tools/scripts/missions/the-last-line.py](../../../tools/scripts/missions/the-last-line.py) | 38421 |
 | [tools/scripts/missions/the-long-way.py](../../../tools/scripts/missions/the-long-way.py) | 24410 |
 | [tools/scripts/missions/the-third-morning.py](../../../tools/scripts/missions/the-third-morning.py) | 13932 |
 | [tools/scripts/missions/the-treeline.py](../../../tools/scripts/missions/the-treeline.py) | 11881 |

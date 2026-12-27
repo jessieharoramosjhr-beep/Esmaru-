@@ -4,6 +4,16 @@
 
 **Source → runtime → evidence.** Edit the source/model in its canonical home; the exported binary and textures belong to the running game. They are distinct files/purposes, not automatically redundant.
 
+## In-game model sheets
+
+[Mateo Arnal](../../qa/model-sheets/Mateo-model-sheet.png) · [Lisuna](../../qa/model-sheets/Lisuna-model-sheet.png) · [Original Mateo body concept](../concepts/mateo/body-sheet.png)
+
+The 1.14.13 sheets show the game models in studio light. Both characters use the neutral idle animation, so hands and gaze can move between views. Mateo wears his linen breeches. Lisuna wears her island outfit.
+
+To make new plates, set `CHROMIUM_PATH` to the browser executable and run `node tests/model-sheets.cjs`. Then run `python3 tools/people/model-sheets.py qa/model-sheets/frames qa/model-sheets` with ReportLab, Liberation fonts and Poppler installed. Adjust detail crops to the new pose before filing the finished plates. Keep working frames separate from the original concepts.
+
+## Source and runtime files
+
 | Character | Editable and reference | Runtime | Pipeline / review |
 |---|---|---|---|
 | Lisuna | [Fitted Blend, GLB and portraits](../../docs/concepts/lisuna) · [Woven Warrior](../../docs/concepts/lisuna-woven-warrior.blend) · [birthday outfit concept](../../docs/concepts/lisuna-birthday-outfit.png) · [original body and hair](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/script/docs/scripts/lisuna/character-sources) | [game mesh](../../game/characters/lisuna) · [rigged model](../../game/models/lisuna/Lisuna-rig.glb) | [rig/film tools](../../tools/lisuna) · [body QA](../../qa/lisuna-body) · [cinematic QA](../../qa/lisuna-cinema) |

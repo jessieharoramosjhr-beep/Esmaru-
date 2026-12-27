@@ -475,7 +475,7 @@ function ol119HogPose(A, o, t, awake, tieK) {
   A.H1[0] = awake ? .45 + .25 * jk : .1; A.H1[1] = awake ? .7 * Math.sin(t * .9) : .4; A.H1[2] = 0;
   const k = tieK == null ? 1 : tieK; /* arms: from pushing at the ground to tied behind */
   const arms = (a, b) => a + (b - a) * k;
-  A.la = A.ra = arms(1.2, .25 + .06 * jk); A.lf = A.rf = arms(.9, -1.45); A.lz = arms(.35, .38); A.rz = arms(-.35, -.38); o._ly = arms(0, 1.75); o._ry = arms(0, -1.75);
+  A.la = A.ra = arms(1.2, -.28 - .05 * jk); A.lf = A.rf = arms(.9, 1); A.lz = arms(.35, .43); A.rz = arms(-.35, -.49); o._ly = arms(0, -1.23); o._ry = arms(0, 1.3); /* tied: as in hog118Pose, over the small of the back */
   const kn = arms(-.3 - .3 * Math.max(0, kick), -1.95 - .25 * kick); A.legs = [arms(-.05 + .25 * kick, -.08 + .06 * s1), kn, arms(-.05 - .25 * kick, -.08 + .06 * s1), arms(-.3 - .3 * Math.max(0, -kick), -1.95 + .25 * kick)];
   if (o.face) { o.face.brow = awake ? .6 : 0; o.face.wide = awake ? .35 + .25 * jk : 0; o.face.lid = awake ? 0 : .9; } else o.face = awake ? { brow: .6, wide: .4, jaw: .1 + .2 * jk } : { lid: .9, jaw: .1 };
 }
@@ -513,7 +513,7 @@ function ol119ShoulderBody(A, o, t, awake) {
   A.P0[0] = 0; A.P0[1] = -1.5; A.P0[2] = 0; A.P0[3] = .06 * sq; A.kL = A.kR = 0;
   A.T1[0] = -.75 + .18 * Math.max(0, sq); A.T1[1] = .08 * sq; A.T1[2] = 0; A.H1[0] = awake ? -.05 + .3 * Math.max(0, sq) : -.35; A.H1[1] = awake ? .3 * Math.sin(t * .8) : .1; A.H1[2] = 0;
   const bound = !!(o.bound63 || (o.livingCarried63 && o.livingCarried63.bound63));
-  if (bound) { A.la = A.ra = .25; A.lf = A.rf = -1.45; A.lz = .38; A.rz = -.38; o._ly = 1.75; o._ry = -1.75; A.legs = [1.35 + .12 * kk, -1.0 - .2 * kk, 1.35 - .12 * kk, -1.0 + .2 * kk]; }
+  if (bound) { A.la = A.ra = -.28; A.lf = A.rf = 1; A.lz = .43; A.rz = -.49; o._ly = -1.23; o._ry = 1.3; A.legs = [1.35 + .12 * kk, -1.0 - .2 * kk, 1.35 - .12 * kk, -1.0 + .2 * kk]; }
   else { const sw = Math.sin(t * 1.9) * .08; A.la = 1.15 + sw; A.ra = 1.15 - sw; A.lf = A.rf = .15; A.lz = .1; A.rz = -.1; o._ly = o._ry = 0; A.legs = [1.45 + .15 * kk, -.25 - .3 * Math.max(0, kk), 1.45 - .15 * kk, -.25 - .3 * Math.max(0, -kk)]; }
   // Unfold as the hips approach the ground. Keeping the hanging pose all the way down buries the legs.
   const u=o.shoulder119.s,fold=u*u*(3-2*u);
@@ -973,8 +973,8 @@ HH.on('poseBones:pose', function (A, D, dn, o) { try {
     }
     an119Write(A,o,D,f,1,'all');o._an119=true;o.ol119=1;return;
   }
+  const X = CB.ex, him = X && X.ol119 && (o.who119 || AN119.who.get(o)); if (him && X.e === him) { an119Apply(A, o, X.ol119.back ? 'stabbedBack' : 'stabbedFront', X.t, 1, dn, D); o._an119 = true; o.ol119 = 1; return; }
   const e = AN119.who.get(o); if (!e) { ol119Gait(A, dn, o, null); return; }
-  const X = CB.ex; if (X && X.ol119 && X.e === e) { an119Apply(A, o, X.ol119.back ? 'stabbedBack' : 'stabbedFront', X.t, 1, dn, D); o._an119 = true; o.ol119 = 1; return; }
   const T = CARRY63.task; if (T && T.kind === 'bind' && T.e === e && BODY63.phase === 'bind') { ol119HogPose(A, o, now + (e.seed72 || 0), true, Math.max(0, Math.min(1, (T.t - .9) / 2.2))); o._an119 = true; o.ol119 = 1; return; }
   const h = o.hold116; if (h && typeof hog118On === 'function' && hog118On(h) && o.bound63 && S.carry119 !== false) { ol119HogPose(A, o, h.str118 ? h.str118.t : now, !o.ko118, 1); o._an119 = true; o.ol119 = 1; return; }
   const R = OL119.wit.get(e); if (R && !o.fight && !o.carry63) { if (ol119WitPose(A, o, e, R, now)) o.ol119 = 1; }

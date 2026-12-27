@@ -6,7 +6,7 @@
 |---|---:|
 | [AGENTS.md](../../../AGENTS.md) | 5277 |
 | [CHANGES.md](../../../CHANGES.md) | 106700 |
-| [CLAUDE.md](../../../CLAUDE.md) | 8367 |
+| [CLAUDE.md](../../../CLAUDE.md) | 8621 |
 | [Esmaru-sound-update.zip](../../../Esmaru-sound-update.zip) | 4229733 |
 | [HANDOFF-Esmaru-v1.10.md](../../../HANDOFF-Esmaru-v1.10.md) | 6973 |
 | [MOBILE-AUDIO-HANDOFF.txt](../../../MOBILE-AUDIO-HANDOFF.txt) | 1480 |

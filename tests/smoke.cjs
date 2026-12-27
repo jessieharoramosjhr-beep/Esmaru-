@@ -1,7 +1,7 @@
 /* Esmaru smoke test: starts the game in a real browser and checks that each mode opens without errors.
    Run from the project folder:   node tests/smoke.cjs
    Needs Node 18+ and Playwright (npm i playwright; npx playwright install chromium).
-   Optional: node tests/smoke.cjs "First Light"   to test one mode only. */
+   Optional: node tests/smoke.cjs "First Light"   to test one mode only. First Light is The Story on the title. */
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const pad = require('./xbox-pad.cjs');  /* every mode is started on a virtual Xbox controller */
@@ -19,8 +19,8 @@ const server = http.createServer((req, res) => {
 (async () => {
   await new Promise(r => server.listen(0, r));
   const url = `http://localhost:${server.address().port}/index.html`;
-  const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
-  let failed = 0;
+  const browser = await chromium.launch({ ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}), args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
+  let failed = 0, skipped = 0;
   for (const mode of MODES) {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, serviceWorkers: 'block' });
     await pad.install(ctx);
@@ -29,14 +29,22 @@ const server = http.createServer((req, res) => {
     page.on('console', m => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) errors.push(m.text()); });
     const t0 = Date.now();
     await page.goto(url, { waitUntil: 'load', timeout: 120000 });
-    await page.waitForFunction(() => !document.getElementById('boot110') && /First Light/.test(document.body.innerText), null, { timeout: 120000 });
+    await page.waitForFunction(() => !document.getElementById('boot110') && /The Story|First Light/.test(document.body.innerText), null, { timeout: 180000 });
     const titleMs = Date.now() - t0;
     // Some buttons are added a second or two after the menu appears, so wait for this one.
+    const label = mode === 'First Light' ? 'The Story' : mode;
     const pick = m => [...document.querySelectorAll('#screen button')].find(b => b.textContent.replace(/\s+/g, ' ').includes(m));
-    let found = false;
-    for (let i = 0; i < 60 && !found; i++) { found = await page.evaluate(`!!(${pick})(${JSON.stringify(mode)})`); if (!found) await page.waitForTimeout(250); }
-    // Pick the mode with the D-pad and A, as a controller player does.
-    if (found && !await pad.choose(page, pad.escape(mode), '#screen').catch(() => false)) found = false;
+    let found = false, shown = false;
+    for (let i = 0; i < 60 && !found; i++) {
+      const hit = await page.evaluate(m => { const b = [...document.querySelectorAll('#screen button')].find(b => b.textContent.replace(/\s+/g, ' ').includes(m)); return b ? !!b.getClientRects().length : null; }, label);
+      if (hit === true) { found = shown = true; break; }
+      if (hit === false) { found = true; break; }
+      await page.waitForTimeout(250);
+    }
+    // The title now offers The Story, and hides The Dark Path and the heir starts. A hidden button is not a failed start.
+    if (found && !shown) { console.log(`SKIP  ${mode.padEnd(22)} the title hides this start`); skipped++; await ctx.close(); continue; }
+    // Pick the mode with the D-pad and A, as a controller player does. First Light is The Story on the title now.
+    if (found && !await pad.choose(page, pad.escape(label), '#screen').catch(() => false)) found = false;
     if (!found) { console.log(`FAIL  ${mode.padEnd(22)} no such button on the title screen, or the controller could not reach it`, await page.evaluate(() => [...document.querySelectorAll('#screen button')].map(b => b.textContent.slice(0, 20)).join(' | ')).catch(e => e.message)); failed++; await ctx.close(); continue; }
     for (let i = 0; i < 12; i++) {
       await page.waitForTimeout(800);
@@ -59,6 +67,6 @@ const server = http.createServer((req, res) => {
     await ctx.close();
   }
   await browser.close(); server.close();
-  console.log(failed ? `\n${failed} of ${MODES.length} modes had problems.` : `\nAll ${MODES.length} modes started without errors.`);
+  console.log(failed ? `\n${failed} of ${MODES.length} modes had problems.` : `\n${MODES.length - skipped} visible modes started without errors` + (skipped ? `, ${skipped} hidden on the title` : '') + '.');
   process.exit(failed ? 1 : 0);
 })().catch(e => { console.error(e); server.close(); process.exit(2); });

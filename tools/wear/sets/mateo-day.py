@@ -10,10 +10,10 @@ import blocks, solids, numpy as np
 WHO = 'mateo'
 FINE, NEAR, FAR = 1.0, 14000, 4200
 LEARN = False          # in the nine poses of LEARN the close layers drag each other out of place (sleeves 10-20 cm): he is cut standing, like gil-day
-JSON = {'sweat': .35}
+JSON = {'sweat': .35, 'behind': (.79, 1.06, .15, .02)}      # behind: from the hem of the doublet to his waist, this far to the sides, from here to the back, its skirts are drawn only without the coat (under.py)
 CUFF = 'white linen'  # what is gathered at his wrists: its pleats are laid down round them (pack.py, cuffs)
-PIT = (1.12, 1.36, .10, .015)  # m: under his arms, between these heights, this far from the middle and no further to the front, the doublet is closed all round (under.py, pit)
-CLOSED = (.13, 1.02)  # m: joined hose, closed all round between ankle and waist
+PIT = (1.0, 1.36, .05, .012)  # m: under his arms, between these heights, this far from the middle and no further to the front, the doublet is closed all round (under.py, pit)
+CLOSED = (-1., 1.02)  # m: joined hose and the boots under them, closed all round from the sole to the waist
 JOIN = .004          # m: the patches of his skin are one skin, so what the hose, the doublet and the boots cover is not drawn (pack.py, hidden)
 
 
@@ -52,7 +52,7 @@ def cut(S, B):
     for q in g: q.line([(0, top - 1), (0, hem + .3)], 'stitch')
     # the coat
     S.skip = ('sits', 'stands', 'knee up', 'other arm', 'bends')      # sleeves this close creep up from the wrist when the net is taken through the poses (7-17 cm)
-    S.shake = .2; S.apart = (.55, 22.); S.ride = True; S.hug = ('hose', .33, .47, .005); S.part('coat', off=True); l, r, bk = blocks.coat(S, B, grn, layer=3, ease=6.5, hem=68., flare=0., open_at=9.5, open_belt=10.5, open_hem=12.5, belt=y, back_belt=16., back_hem=25.5, front_belt=21.5, front_hem=27., back_long=-.4, shoulder=.2, armhole=9.); blocks.shoulder_caps(S, B, grn, l, bk, r, layer=3, ease=9.5, deep=12.5, arch=True); S.lace(bk, b, [((x, y + .6), (x * (b.width(w - 3.)[1] - 1.) / 15.4, w - 3.)) for x in np.linspace(-15.4, 15.4, 9)], 1.)      # the folds of its back are laid evenly under the belt
+    S.shake = .2; S.apart = (.55, 22.); S.ride = True; S.press = [('doublet', 'coat', .003)]; S.hug = ('hose', .33, .47, .005); S.part('coat', off=True); l, r, bk = blocks.coat(S, B, grn, layer=3, ease=5.0, hem=68., flare=0., open_at=9.5, open_belt=10.5, open_hem=12.5, belt=y, back_belt=16., back_hem=25.5, front_belt=21.5, front_hem=27., back_long=-.4, shoulder=.2, armhole=9.); blocks.shoulder_caps(S, B, grn, l, bk, r, layer=3, ease=9.5, deep=12.5, arch=True); S.lace(bk, b, [((x, y + .6), (x * (b.width(w - 3.)[1] - 1.) / 15.4, w - 3.)) for x in np.linspace(-15.4, 15.4, 9)], 1.)      # the folds of its back are laid evenly under the belt
     bk.line([(0, 68.5), (0, bk.top - .5)], 'seam')
     for s in (-1, 1): bk.line([(s * 11., 68.5), (s * 10., w), (s * 12., w + 24), (s * 15., w + 37)], 'seam', smooth=True)
     S.belt(w - 3.2, 3., press=900., layers=(1, 1)); free = (l.name, r.name); S.baste(l['nL-h'], r['nL-h'], 27.); S.belt(y, 4., press=520., layers=(1, 3), over=free, taut=.3)

@@ -15,9 +15,15 @@
    - with a gut (men from about 20% body fat, 055zzj's stages), the normal map's abs fade on the belly (uGut in 055zt).
    Why this way: no offline baker or new data file, his sculpt keeps its own detail, and all the body science stays
    in one place (docs/BODY-SHAPE.md). It runs only when his signature changes (a night, a load), never per frame.
-   Sources: docs/BODY-SHAPE.md §4–7 (regional fat, Forbes, famine, abs thresholds [S weak]). Owner claude1. */
+   His new model (055zzz7l, Jessie, 26 Dec: "Fix his body model (s) to fit that photo realism") gets more than girth. Its own
+   maker (tools/people/anatomy.py, `states`) also shapes him fat (soft belly and breasts that sink, folds at the flanks, the
+   muscles gone under it), starved (ribs, collar bones, blades and hip bones stand out, belly and thighs hollow, the muscles
+   like strings) and strong (fuller, still lean). Each comes as small steps a point, and layers() lays as much of each over
+   him as his fat, his hunger and his muscle ask for: once, when his shape changes, never per frame; drape() takes his clothes along. `relief` tells the skin
+   how strongly muscle, bone and veins stand out in its picture (0 fat, 1 as made, 1.6 starved).
+   Sources: docs/research/BODY-ANATOMY.md; docs/BODY-SHAPE.md §4–7 (regional fat, Forbes, famine, abs thresholds [S weak]). Owner claude1. */
 const ALVARO_BODY = (() => {
-  const api = { on: true, built: 0, sig: '', stats: null, err: null, base: null };
+  const api = { on: true, built: 0, sig: '', stats: null, err: null, base: null, relief: 1, mix: [0, 0, 0] };
   const NT = 12, NA = 16;
   /* segments: Álvaro's bone pair (rig97 origins) and the MakeHuman joints; side L is the rig's -x (bones 3,4,7,8) */
   const SEG = [
@@ -177,6 +183,49 @@ const ALVARO_BODY = (() => {
   function gutOf(d) {
     try { const b = HUNGER16.bm(d), p = b.fm / (b.fm + b.ffm); return sstep(.20, .30, p); /* he is a man: abs gone from about 20–30% fat (BODY-SHAPE §7, [S weak]) */ } catch (_) { return 0; }
   }
+  /* how fat, how starved and how strong he is against the body he was made with: three shares, 0 to 1 */
+  function mixOf(d) {
+    const b = d.alvBase16 || { fat: .35, fit: .4 }, fat = d.fat ?? .35, m = api.mix;
+    m[0] = sstep(b.fat + .08, b.fat + .55, fat); m[1] = Math.min(1, (d.starve1 || 0) * 1.6 + .45 * sstep(b.fat - .10, b.fat - .34, fat)); m[2] = sstep(b.fit + .06, b.fit + .5, d.fit ?? .4) * (1 - m[1]) * (1 - .7 * m[0]);
+    m[0] *= 1 - m[1]; api.relief = Math.max(0, Math.min(1.6, 1 - m[0] + .6 * m[1] + .15 * m[2])); return m;
+  }
+  /* the form of each, laid over his skin (e: his model as loaded; f: its points, twelve numbers each, in the game's axes) */
+  function layers(e, f) {
+    const L = e && e.J && e.J.layers, b = e && e.lay, m = api.mix; if (!L || !b || m[0] + m[1] + m[2] < .01) return false;
+    const c0 = m[0] * L.scale[0], c1 = m[1] * L.scale[1], c2 = m[2] * L.scale[2];
+    for (let i = 0, p = L.from * 12, q = 0; i < L.n; i++, p += 12, q += 9) for (let k = 0; k < 3; k++) f[p + k] += b[q + k] * c0 + b[q + 3 + k] * c1 + b[q + 6 + k] * c2;
+    const S0 = new Float32Array(e.rest); for (let i = 0, p = 0; i < e.n; i++, p += 12) soft(S0[p], S0[p + 1], S0[p + 2], f, p);   /* his head too */
+    return true;
+  }
+  /* the ratios above were found on a body with a thick waist and broad hips; laid whole on his own lean one, the most starved would have the waist of a wasp and the fattest the shape of a
+     barrel on a shelf. On his trunk they only give the breadth and level off soon, for there are ribs, hip bones and a spine in there, and count for less down over the hips; the belly itself is soft() */
+  /* strength: the shared body only gets leaner with it, so his limbs are given a little girth here (upper arm 8 in a hundred, forearm, thigh and calf 5); he stays a lean man */
+  const GROW = [0, .08, .05, .08, .05, .05, .05, .05, .05];
+  const own = (Kt, s, t, ang) => { let k = kAt(Kt, s, t, ang); if (s) return k * (1 + api.mix[2] * GROW[s]); const f = .45 + .55 * sstep(-.40, .10, t); return k < 1 ? 1 - f * .13 * (1 - Math.exp((k - 1) / .13)) : 1 + f * .30 * (1 - Math.exp((1 - k) / .30)); };
+  /* what is soft on him, as places in space and not as points of his skin: a belly that stands forward and hangs over the waistband, the flanks over the hips, a rounder back, the flesh under the
+     jaw, cheeks that fill out or fall in (mateo.json, layers.soft; tools/people/anatomy.py, FIELD). So everything that lies there goes along: skin, shirt, beard. x, y, z: the place on the body
+     he was made with; the way it goes is added to f at p */
+  function soft(x, y, z, f, p) {
+    const L = typeof MATEO16 !== 'undefined' && MATEO16.entry && MATEO16.entry.J && MATEO16.entry.J.layers, S = L && L.soft, m = api.mix; if (!S || m[0] + m[1] < .01) return; const ax = Math.abs(x), sg = x < 0 ? -Math.min(1, ax / .02) : Math.min(1, ax / .02);
+    for (let i = 0; i < S.length; i++) { const r = S[i], c = m[r[0]]; if (c < .01) continue; const a = (ax - r[1]) / r[4], b = (y - r[2]) / r[5], d = (z - r[3]) / r[6], q = a * a + b * b + d * d; if (q > 4) continue; const w = c * Math.exp(-.9 * Math.pow(q, 1.3)); f[p] += w * r[7] * sg; f[p + 1] += w * r[8]; f[p + 2] += w * r[9]; }
+  }
+  /* the same form for what lies on him: each point of a garment (rest: where it is on the body he was made with; f: where his girth has put it) goes along with the skin nearest to it.
+     The nearest are looked for once for each garment (g) and kept with it */
+  function drape(g, rest, f, stride, n) {
+    const e = typeof MATEO16 !== 'undefined' ? MATEO16.entry : null, L = e && e.J && e.J.layers, b = e && e.lay, m = api.mix; if (!L || !b || m[0] + m[1] + m[2] < .01) return false;
+    if (!g.near16 || g.near16.length !== n) {
+      const S0 = new Float32Array(e.rest), C = .03, X = 40, Y = 64, Z = 40, head = new Int32Array(X * Y * Z).fill(-1), next = new Int32Array(L.n), near = new Int32Array(n), at = (v, a, k) => Math.max(0, Math.min(k - 1, Math.floor((v - a) / C)));
+      for (let i = 0, p = L.from * 12; i < L.n; i++, p += 12) { const c = (at(S0[p + 1], 0, Y) * Z + at(S0[p + 2], -.6, Z)) * X + at(S0[p], -.6, X); next[i] = head[c]; head[c] = i; }
+      for (let i = 0; i < n; i++) { const x = rest[i * stride], y = rest[i * stride + 1], z = rest[i * stride + 2], cx = at(x, -.6, X), cy = at(y, 0, Y), cz = at(z, -.6, Z); let best = 1e9, who = -1;
+        for (let r = 1; r < 5 && who < 0; r++) for (let j = Math.max(0, cy - r); j <= Math.min(Y - 1, cy + r); j++) for (let k = Math.max(0, cz - r); k <= Math.min(Z - 1, cz + r); k++) for (let h = Math.max(0, cx - r); h <= Math.min(X - 1, cx + r); h++)
+          for (let q = head[(j * Z + k) * X + h]; q >= 0; q = next[q]) { const p = (L.from + q) * 12, dx = S0[p] - x, dy = S0[p + 1] - y, dz = S0[p + 2] - z, d = dx * dx + dy * dy + dz * dz; if (d < best) { best = d; who = q; } }
+        near[i] = who; }
+      g.near16 = near;
+    }
+    const c0 = m[0] * L.scale[0], c1 = m[1] * L.scale[1], c2 = m[2] * L.scale[2], near = g.near16;
+    for (let i = 0; i < n; i++) { soft(rest[i * stride], rest[i * stride + 1], rest[i * stride + 2], f, i * stride); const q = near[i] * 9; if (q < 0) continue; for (let k = 0; k < 3; k++) f[i * stride + k] += b[q + k] * c0 + b[q + 3 + k] * c1 + b[q + 6 + k] * c2; }
+    return true;
+  }
   function build(force) {
     const M = typeof ALVARO_MESH !== 'undefined' ? ALVARO_MESH : null, d = FAM && FAM.dna;
     if (!api.on || !M || !M.ready || !M.src || !isFounderDNA(d) || typeof mhbShape !== 'function') return false;
@@ -184,7 +233,7 @@ const ALVARO_BODY = (() => {
     if (!ORIG.outfit && M.src.outfit) ORIG.outfit = M.src.outfit;
     if (!d.alvBase16) d.alvBase16 = { fat: d.fat ?? .35, fit: d.fit ?? .4 };   /* what his sculpt stands for (optional save field) */
     const sig = sigOf(d) + (ORIG.outfit ? ':o' : '');
-    if (!force && sig === api.sig) return false;
+    if (!force && sig === api.sig) return false; mixOf(d);
     const t0 = performance.now();
     try {
       const b0 = d.alvBase16, base = copyDNA(d, 'base', { fat: b0.fat, fit: b0.fit, starve1: 0, famine1: 0 }), cur = copyDNA(d, 'cur:' + sig);
@@ -215,7 +264,7 @@ const ALVARO_BODY = (() => {
     }
     const r = {}; for (const k in acc) r[k] = acc[k][1] ? +(acc[k][0] / acc[k][1]).toFixed(4) : null; return r;
   }
-  api.build = build; api.K = K; api.KM = KM; api.SEG = SEG; api.kAt = kAt;
+  api.build = build; api.layers = layers; api.mixOf = mixOf; api.K = K; api.KM = KM; api.SEG = SEG; api.kAt = own; api.drape = drape; api.soft = soft;
   /* when he is weighed (a night), on load, and a slow watch for anything else that moves his sliders */
   try { HUNGER16.onNight(() => { try { build(); } catch (_) {} }); } catch (_) {}
   let last = 0;

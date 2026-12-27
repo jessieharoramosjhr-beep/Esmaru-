@@ -98,7 +98,7 @@ HH.bleed16 = (() => {
     live = a; M.drops = a;
   }
   /* the old cube bursts of blood become drops, wherever they were called from */
-  { const old = burstCol; burstCol = function (x, y, z, c, n, sp) { if (!M.on || !c || c[0] < .2 || c[1] > .1 || c[2] > .1 || c[0] < c[1] * 3) return old.apply(this, arguments); const k = Math.min(n * 2, 18), v = Math.min(sp || 1, 2.4); for (let i = 0; i < k; i++) emit(x, y, z, (rnd() - .5) * v, rnd() * v * .8, (rnd() - .5) * v, 6 + rnd() * rnd() * 40, null); }; }
+  { const old = burstCol; burstCol = function (x, y, z, c, n, sp) { if (!M.on || !c || c[0] < .2 || c[1] > .2 || c[2] > .16 || c[0] < c[1] * 3) return old.apply(this, arguments); const k = Math.min(n * 2, 18), v = Math.min(sp || 1, 2.4); for (let i = 0; i < k; i++) emit(x, y, z, (rnd() - .5) * v, rnd() * v * .8, (rnd() - .5) * v, 6 + rnd() * rnd() * 40, null); }; }
   /* and the old flat pools become blood on the ground: a pool asked for by radius is that much blood */
   { const old = bloodPool; bloodPool = function (x, z, R, g, y0) { const r = old.apply(this, arguments); if (evOnly || !M.on || !isFinite(x) || !isFinite(z)) return r; try { const y = gy(x, z, y0 || 0); if (y0 !== undefined && Math.abs(y - y0) > 3) return r; const p = BLD.pools[BLD.pools.length - 1]; if (!p) return r; if (R > .3 && !W16.asking) { p.bl16 = 1; return r; } const k = kindAt(x, z, y), own = p && p.w16 || W16.asking, V = Math.PI * ((own ? R : R * .5) / .00112) ** 2 * DEEP[k]; const s = land(x, y, z, Math.min(V, own ? 1.8e6 : 40000), 0, -1, 0, R > .05); if (s) s.ev = 1; } catch (e) { M.err = 'pool ' + (e && e.message); } return r; }; }
 

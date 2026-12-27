@@ -219,7 +219,7 @@ const PALEBITE16 = (() => {
   HH.on('poseBones:pose', function (A, D_, dn, o) {
     if (!dn || o && (o.fight || o.player63 || o.corpse63)) return; index(); const s = held.get(dn.uid); if (!s) return;
     const k = Math.min(1, .55 + s.sev * .45);
-    A.la += (.8 - A.la) * k; A.lf += (2.15 - A.lf) * k; A.lz += (-.38 - A.lz) * k; /* forearm cradled against the chest */
+    if (!(HH.stand16 && HH.stand16.hold(A, D_, dn, o, 'cradleL', k, .8))) { A.la += (.8 - A.la) * k; A.lf += (2.15 - A.lf) * k; } /* forearm cradled against the chest */
     if (s.sev > .45) { const t = performance.now() / 1000, sh = Math.sin(t * 29 + (+dn.uid || 3)) * .02 * s.sev; A.T1[2] += sh; A.H1[2] += sh * 1.5; }
   }, { id: 'bite16/pose', owner: 'claudeA', order: 99446 });
   /* ---------- the cure: a bearer, eaten whole and alive, before you turn ----------

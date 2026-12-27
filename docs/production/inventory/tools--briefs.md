@@ -70,9 +70,17 @@
 | [tools/briefs/update-2026-12-25e-plants.json](../../../tools/briefs/update-2026-12-25e-plants.json) | 7582 |
 | [tools/briefs/update-2026-12-25f-himal.json](../../../tools/briefs/update-2026-12-25f-himal.json) | 7734 |
 | [tools/briefs/update-2026-12-26-gil-fit.json](../../../tools/briefs/update-2026-12-26-gil-fit.json) | 1535 |
+| [tools/briefs/update-2026-12-26-mateo-body.json](../../../tools/briefs/update-2026-12-26-mateo-body.json) | 3548 |
+| [tools/briefs/update-2026-12-26-story-start.json](../../../tools/briefs/update-2026-12-26-story-start.json) | 1613 |
 | [tools/briefs/update-2026-12-26a-lisuna.json](../../../tools/briefs/update-2026-12-26a-lisuna.json) | 5789 |
 | [tools/briefs/update-2026-12-26b-hair-grows.json](../../../tools/briefs/update-2026-12-26b-hair-grows.json) | 5194 |
 | [tools/briefs/update-2026-12-26c-own-sleeve.json](../../../tools/briefs/update-2026-12-26c-own-sleeve.json) | 2682 |
 | [tools/briefs/update-2026-12-26d-rooms.json](../../../tools/briefs/update-2026-12-26d-rooms.json) | 6546 |
 | [tools/briefs/update-2026-12-26e-captions.json](../../../tools/briefs/update-2026-12-26e-captions.json) | 2220 |
 | [tools/briefs/update-2026-12-26f-diegos-hand.json](../../../tools/briefs/update-2026-12-26f-diegos-hand.json) | 1792 |
+| [tools/briefs/update-2026-12-26f-last-line.json](../../../tools/briefs/update-2026-12-26f-last-line.json) | 5816 |
+| [tools/briefs/update-2026-12-26h-bury.json](../../../tools/briefs/update-2026-12-26h-bury.json) | 7473 |
+| [tools/briefs/update-2026-12-27-movement.json](../../../tools/briefs/update-2026-12-27-movement.json) | 6657 |
+| [tools/briefs/update-2026-12-27b-bodies.json](../../../tools/briefs/update-2026-12-27b-bodies.json) | 5903 |
+| [tools/briefs/update-2026-12-27c-walks.json](../../../tools/briefs/update-2026-12-27c-walks.json) | 6210 |
+| [tools/briefs/update-2026-12-27d-fights.json](../../../tools/briefs/update-2026-12-27d-fights.json) | 4696 |
