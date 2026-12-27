@@ -71,6 +71,10 @@ Ground displacement advances the walk cycle. In the air, horizontal momentum per
 - [Pedestrian anticipation](https://pubmed.ncbi.nlm.nih.gov/25526171/) informed the crossing check. The game uses a one-second closest-approach estimate and bounded slowing. [Interpersonal distance research](https://pmc.ncbi.nlm.nih.gov/articles/PMC10836711/) informed the social cue. The clearance values and timing choices are design parameters.
 - [NASA free fall](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/free-fall-without-air-resistance/) describes the constant-acceleration approximation for short falls.
 
+## How they walk, 27 December 2026
+
+The takes hold the chest, arms and face. The legs under them are now the shared walk (`055zzzzzz1-stride.js`), set wider and uneven, and `055zzzzzzd-pale-body.js` adds the sick body: tremor, lurch, muscle jumps, a start at something sudden, breath. The sources and the numbers are in `docs/BODY-PHYSICS.md`, section 14. Test: `tests/pale-walk.cjs`.
+
 ## First encounter
 
 The unnamed observer uses the same recorded takes as the island population. 055zzzg requests a quiet IMG_2510 watch without the random grin or bow. IMG_2511 supplies the stalk as the gap closes. The first rake is left, the second right, from IMG_2512. A 640 ms wind and the first 120 ms of the strike lead to contact. The remaining strike and recovery play out unless interrupted. The movement and damage checks belong to the mission. A hit reaction or fall gives the rig back to the scene. This person is distinct from Oswin.

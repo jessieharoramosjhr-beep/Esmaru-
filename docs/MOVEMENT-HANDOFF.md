@@ -105,10 +105,9 @@ contact (feet do not slide or sink, hands rest on something or hang, nothing pas
 Research so far is in `docs/research/movement/*-unfinished.md`.
 - **Swimming and water: started 27 Dec, see section 7b.** Still open there: canoes and things afloat, the dead in the water, loose cloth, spoken lines, the Keilan word for swim (`tiva`).
 - **The water.** Same shared surface; wind and season from `WEB16`; floating bodies tied to `ROT16`. Splashes are too white at night.
-- **Pale Ones.** `055zi-pale-performance.js` plays Jessie's takes in straight lines at 15 a second: sample them smoothly, add weight and the late head. Clips `055zh`, `055zhb`, `055zhc`, `055zhd`. Tests pin code: `tests/pale-performance.cjs`.
-- **Punching and stabbing.** `039`:796 to 1014 (`an119Def`), `040`:340 to 430 and 928 to 1000 (`OL119_STAB`). `tests/encounter-motion.cjs` cuts the text between `const AN119 =` and `/* ---------- the clips`, and between `an119Def('stab',` and `/* ---------- 4. the lasso`.
-  Order hips, chest, upper arm, forearm, fist, each 30 to 50 ms after the last; no slowing before contact.
-- **Preparing remains, and eating for the cure.** `055zl-pale-feeding.js` (`prepare`, `startAct`, `phCut`), `055zzzzm-eaten-alive.js`. Its red edge, B to stop and the black screen follow Jessie's own reference and must stay. Jessie on the cure: "They have to eat the whole person ... not just drink a little bit of blood."
+- **Pale Ones: see 7d.** Left: `055zi-pale-performance.js` samples Jessie's takes in straight lines at 15 a second.
+- **Punching and stabbing: see 7e.**
+- **Preparing remains, and eating for the cure: see 7f.** Jessie on the cure: "They have to eat the whole person ... not just drink a little bit of blood."
 - No punch, stab or swimming recording by Jessie exists in the repo, and the raw videos cannot be reached. What was used is the baked data (`docs/production/animation.md`, `docs/production/mocap.md`).
 
 ## 7b. Swimming: `055zzzzzz6-one-sea.js` (`HH.oneSea16`), `055zzzzzz7-strokes.js` (`HH.strokes16`)
@@ -136,6 +135,26 @@ a sprint boost (`043`) ignored it; no ring, splash or drop; at the waist an old 
 - **Speed**: Postacchini 2020 by depth, and a limit from drag for a run [G]. **Arms**: `arms(A, w)`. **Rings, foam, drops**: `foot()`, through `HH.strokes16`.
 - **The sea over the legs**: `over()`; the water film of `038` is drawn again after the body, as for a swimmer.
 - The shore of the test island is steep: shin-deep water is a strip a step or two wide. `tests/wading.cjs` lowers the tide at a knee-deep place instead.
+
+## 7d. The Pale Ones' walk and body: `055zzzzzz1-stride.js` (`paleWalk`), `055zzzzzzd-pale-body.js` (`HH.paleBody16`)
+
+- They walk on the same planted feet as everybody, as the sick walk: feet half as far apart again, no two steps alike, the trunk over the standing foot. Jessie's takes keep the arms, chest and face; a take that sets the legs itself (a rake, somebody carried) still does.
+- On top: a tremor of about 3 Hz that swells and fades, a lurch the head rolls against, muscles that jump or give way for a moment, a start at a sudden sound or blow close by that weakens when repeated, and breath. Research: `docs/BODY-PHYSICS.md` section 14.
+- Test: `node tests/pale-walk.cjs`, pictures in `qa/pale-walk/`. In full sun a Pale One is gone after three seconds: that is the game's own rule, and the test holds that clock.
+- Open: Jessie's takes are still sampled at 15 a second; a blind or far-gone walk of its own.
+
+## 7e. Blows and the knife: `055zzzzzz9-blows.js` (`HH.blows16`)
+
+- Punch, haymaker, kick and knife, seen from outside and through your own eyes. The hips start, then chest, upper arm, forearm and fist; the fist is fastest as it arrives; feet step under the weight. The knife is held on the line of the forearm and the other hand holds the person.
+- Painter without a browser: `tools/animation/painter/blows.cjs`. Test: `node tests/blows.cjs`, pictures in `qa/blows/`. It holds the opponent still until the blow lands, because he may dodge.
+- Open: how far a punch throws somebody back (about 45 cm in a tenth of a second is a lot); the opponent's own guard when he ducks.
+
+## 7f. On the knees: `055zzzzzz9b-kneeling.js` (`HH.kneel16`)
+
+- Preparing remains, and eating for the cure, share one kneeling body: right knee down, left foot flat, hands on the person as they really lie (`LIE`: hips and chest as last drawn). In your own eyes the same path is used, with the elbows worked out from your own shoulders. In the cure both hands hold them and ride along.
+- While `HH.kneel16.on` is set the walk leaves the player's legs alone (`take` in the stride). What the ledger does and when, the red edge, B and the black screen are unchanged.
+- Pitfall: the water's mirror draws the first-person hands a second time from under the ground. A hand that has a place in the world then seems to move at 12 m/s and the arm code throws the elbow up. Skip that pass (`camEy < P.y - .3`).
+- Test: `node tests/kneeling.cjs`, pictures in `qa/kneeling/`. For photographs let nine frames be drawn first: the arms need them to settle.
 
 ## 8. Tests of the joined build
 
