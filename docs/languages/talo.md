@@ -2,7 +2,7 @@
 
 The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoons, yams and oil palm, cowrie money, guilds of weavers and bronze-casters, a sacred king and councils of titled elders.
 
-**435 words.** 49 of them, marked •, are new since the Language Brief and wait for Jessie’s yes. [PDF for a phone](talo.pdf) · [All the languages](README.md)
+**480 words.** 48 of them, marked •, are new since the Language Brief and wait for Jessie’s yes. [PDF for a phone](talo.pdf) · [All the languages](README.md)
 
 ## How it works
 
@@ -41,14 +41,18 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | **àdòkpé** | friend |  |
 | • **àdòkpé gbàka** | friend made on a ship | àdòkpé (friend) + gbàka (ship). The children cut it to gbaka, the Bigbaka word for a shipmate |
 | **àdúbá** | master, owner of a person |  |
-| **àdùkpé** | a thousand |  |
+| **àdùkpé** | a thousand; bag; also 400 cowries, a bagful |  |
+| **àfèbí** | a sign; a button | à- + fèbí show |
+| **àfèbí kpékpo** | bookmark | sign of keeping |
 | **àfèsò** | true |  |
 | • **àgákú** | patience | à-, a thing made by the action + gákú (wait) |
+| **àgbési** | skill | à- + gbési know |
 | **agbìbí** | dusk |  |
 | **agé** | dark |  |
 | **àgó** | hide |  |
 | • **àgógbàgi** | shame | àgó (hide) + gbàgi (face): the hidden face |
 | **áká** | find |  |
+| **àkàdó** | a made thing; crafting | à- + kàdó make |
 | **àkàlé** | spouse, partner |  |
 | **àkpó** | twenty |  |
 | **àkpó sàwa** | a hundred |  |
@@ -69,11 +73,15 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | **Àlóbe?** | did you come through the day? (the greeting) |  |
 | **àlódè** | yesterday |  |
 | **àlòsi** | spirit |  |
+| **àlòsi gbíkpè** | the Pale | white spirit |
 | **àlùndé** | proof sworn before Lùnde |  |
+| **àsàyò** | a game | à- + sàyò |
 | **àsèsé** | event |  |
 | **àsòle** | the speaker who carries the king's words; nobody addresses the king directly |  |
+| **àsùlé** | tool | à- + sùlé work |
 | **Àsúnlé** | king |  |
 | **àtàmí** | book |  |
+| **àtàmí àsàyò** | code | writing of the game |
 | • **àtàmítèle** | a list of names | àtàmí (a written thing) + tèle (name) |
 | **àtòkó** | captive, enslaved person |  |
 | **àwòsi** | freedom |  |
@@ -106,11 +114,13 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | Tálo | English | How it is made |
 |---|---|---|
 | **dàkúlé** | explain |  |
+| **dásu** | to try; a test | new root |
 | **dé** | come |  |
 | **dè** | did (past, before the verb) |  |
 | **dédà** | bird |  |
 | **dèdé** | near |  |
 | **dégbì** | open |  |
+| **degé** | part, chapter | new root |
 | **dèlé** | from |  |
 | **dènà** | help |  |
 | **dèsà** | guest, stranger |  |
@@ -118,14 +128,17 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | **dò** | two |  |
 | **dòbé** | where? |  |
 | **dòkó** | place |  |
+| **dòkó gbìgú** | hand slot (hotbar) | place of the hand |
 | • **dòkógbàka** | landing place, harbour | dòkó (place) + gbàka (ship) |
 | **dòlà** | nine |  |
 | **dòlàké** | twin |  |
 | **dòmí** | remember |  |
 | **dómo** | walk |  |
+| **dosò** | to choose | new root |
 | **dubò** | hill |  |
 | • **dubòfúla** | volcano | dubò (hill) + fúla (fire) |
 | **dùfé** | quiet |  |
+| **dúgbé** | please |  |
 | **dusè** | moon |  |
 | **dúsì** | remain |  |
 
@@ -164,6 +177,9 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | **fénù** | see |  |
 | **fépì** | ear |  |
 | **fìfò** | teach |  |
+| **fìfú** | enough |  |
+| **fobé** | nut | new root |
+| **fobé lúto** | pine nut | nut of the tree |
 | **fòfó** | empty |  |
 | **fówá** | back |  |
 | **fúla** | fire |  |
@@ -202,7 +218,10 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | **gbíyá** | hungry |  |
 | **gbódè** | bread |  |
 | • **gbódè úsé** | ship’s biscuit | gbódè (bread) + úsé (dry) |
+| **gbòfá** | pain |  |
+| **gbòkpu** | ring, loop | new root |
 | **gbòlà** | hear |  |
+| **gbòse** | plant fibre | new root |
 | **gbòtó** | far |  |
 | **gbóyu** | curse |  |
 | **gbùfe** | bind, chain |  |
@@ -226,10 +245,12 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | **ìdètè** | star |  |
 | **ígbù** | break |  |
 | **íké** | cloth |  |
+| **íké gbùfe** | bandage | cloth of binding |
 | • **íkégbègbìlé** | sail | íké (cloth) + gbègbìlé (wind) |
 | • **íkétàmí** | paper | íké (cloth) + tàmí (write) |
 | • **íkétifí** | dark blue cloth, indigo | íké (cloth) + tifí (night) |
 | **ìkpò** | island |  |
+| **ìkpólù** | bundle | new root |
 | **íkpú** | rice |  |
 | **ìkpù** | voice |  |
 | **ímákpá** | storm |  |
@@ -271,6 +292,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | • **kítoíké** | thread | kíto (rope) + íké (cloth) |
 | **kòde** | green, blue |  |
 | **kòdú** | rain |  |
+| **kogbísa** | mercy |  |
 | **kòsé** | side |  |
 | • **kòsé àlìtá** | edge of the sky, horizon | kòsé (side) + àlìtá (sky) |
 | **kpàdu** | sorrow |  |
@@ -284,12 +306,16 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | **kpàmí** | eat |  |
 | **kpàmú** | drink |  |
 | **kpàná** | four |  |
+| **kpàpéla** | problem | new root |
 | **kpàsà** | before |  |
 | **kpàsí** | again |  |
 | **kpàtú** | new |  |
 | **kpe** | cowrie, money |  |
 | **kpé** | one |  |
 | **kpè** | I (humble, to anyone above you) |  |
+| **kpe gbíkpè** | coin | white cowrie |
+| **kpèdé** | to fix, to mend | new root |
+| **kpèkpé** | slow |  |
 | **kpékpo** | keep, guard |  |
 | **kpèlí** | fight |  |
 | **kpèsí** | eight |  |
@@ -303,7 +329,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | **kpò sá kpé** | never |  |
 | **kpòpà** | forest |  |
 | **kpòsú** | mouth |  |
-| • **kpòsúáyu** | wound | kpòsú (mouth) + áyu (blood) |
+| **kpúné** | wound | new root |
 | **kúkpà** | kill |  |
 | **kùlo** | drum |  |
 | **kúsà** | die |  |
@@ -321,6 +347,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | **lànéné** | shore |  |
 | **lásì** | gold |  |
 | **lègbi** | breath |  |
+| **lègbó** | rush, the reed cut for fibre | new root |
 | **lèku** | close |  |
 | **lèsé** | after |  |
 | **letì** | lose |  |
@@ -329,6 +356,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | **lo** | road, path; road, rope (mid) |  |
 | **ló** | wet (high) |  |
 | **lò** | to, toward; go |  |
+| **lo àkàdó** | recipe | road of the made thing |
 | • **lo Osàme** | the sea crossing | lo (road) + Osàme (the sea, the sea mother) |
 | **lokò** | young, new |  |
 | **lòkpe** | house |  |
@@ -337,6 +365,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | **lòtó** | field |  |
 | **lúgì** | pay |  |
 | **lúlò** | sleeping mat |  |
+| **lúlò sùkpò** | bedroll | mat of sleep |
 | **lúmà** | sun |  |
 | **lùmé** | forget |  |
 | **lùnde** | thunder; punishes oath-breakers |  |
@@ -344,6 +373,8 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | **Lùndeyí** | thunder's day, first of the four-day week: oaths are sworn |  |
 | **lùsá** | head |  |
 | **lúto** | tree |  |
+| **lúto àfèbí** | keyboard | wood of signs |
+| **lúto sùlé** | workbench | tree of work |
 | • **lútodò** | the cross | lúto (tree) + dò (two) |
 | • **lútogbàka** | mast | lúto (tree) + gbàka (ship) |
 | **lúwa** | song; sing |  |
@@ -357,6 +388,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | **máyo** | mother |  |
 | • **máyòlé** | father’s sister | máyo (mother) + the -òlé of bàdòlé, mother’s brother |
 | **mayù** | hair |  |
+| **megbà** | to play |  |
 | **mépùnù** | dog |  |
 | **mìsá** | word, speech |  |
 | • **mìságbàdí** | a promise | mìsá (word) + gbàdí (strong) |
@@ -381,12 +413,14 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | **nèlòbá** | cloud |  |
 | • **nèlòbákùté** | fog, low cloud | nèlòbá (cloud) + kùté (under) |
 | **néte** | oath |  |
+| **nèwu** | to press | new root |
 | **nò** | that |  |
 | **nòdá** | seven |  |
 | **nòdó** | there |  |
 | **nògbòwo** | goat |  |
 | **nù** | in, at |  |
 | **nùkà** | thing |  |
+| **nùkà àsàyò** | controller | thing of the game |
 | **nukù** | short |  |
 | **nútì** | millet |  |
 | **ńwe** | we (with you) |  |
@@ -421,6 +455,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | **òpù** | salt |  |
 | **Osàme** | the sea mother; keeps all who cross water |  |
 | **Osàmeyí** | the sea mother's day, third day |  |
+| **òsàyò** | player | ò- + sàyò |
 | **òsùgbe** | farmer |  |
 | **òsúlà** | story |  |
 | **òwàká** | hunter |  |
@@ -449,16 +484,19 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | **sále** | come home, return |  |
 | **sásè** | ask |  |
 | **sàwa** | five |  |
+| **sàyò** | to play | new root |
 | **séfó** | gift |  |
 | **sègbi** | flower |  |
 | **sétósè** | grave |  |
 | **si** | already, has (after the verb) |  |
 | **síga** | belly |  |
 | **so** | and |  |
+| **sóbó** | thing |  |
 | **sòkè** | change |  |
 | **sòkiwà** | chicken |  |
 | **sòkpú** | tears |  |
 | **sóli** | be born |  |
+| **sòmó** | deer | new root |
 | **sòò** | shrine |  |
 | **sopá** | heavy |  |
 | **sùgbe** | food; yam |  |
@@ -476,6 +514,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | **tàmí** | write |  |
 | **tégbá** | earth, soil |  |
 | **tégo** | stone |  |
+| **tégo fúla** | brick | stone of fire |
 | **tékpú** | spear |  |
 | **tèle** | name |  |
 | • **tèle fòfó** | a name somebody else gave you | tèle (name) + fòfó (hollow): a name with its tones gone |
@@ -505,6 +544,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | • **ugùnabédé** | fever | ugù (hot) + nabédé (sickness) |
 | **úkpe** | door |  |
 | **úkpì** | canoe |  |
+| **úkpò** | late |  |
 | **úli** | answer |  |
 | **ùlo** | want |  |
 | • **ùlokpàmú** | thirsty | ùlo (want) + kpàmú (drink) |
@@ -520,7 +560,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 
 | Tálo | English | How it is made |
 |---|---|---|
-| **wá** | come |  |
+| **wá** | come! (the call form) |  |
 | **wà** | you (one person) |  |
 | **wàkpá** | weigh |  |
 | **wàlé** | live |  |
@@ -529,9 +569,11 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | **wègbá** | stand |  |
 | **wèlé** | speech, a tongue |  |
 | **wèná** | give |  |
+| **wìbú** | a blow, a hit | new root |
 | **wìkpi** | weak |  |
 | **wímì** | red |  |
 | **wódégbò** | dance |  |
+| **wókà** | sound | new root |
 | **wòlá** | love |  |
 | **wòsi** | set free |  |
 | **wùsé** | wash |  |
@@ -543,8 +585,11 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | **yè** | he, she, they (one person) |  |
 | **yèdó** | cold |  |
 | **yesá** | plant, sow |  |
+| **yetì** | to use | new root |
 | **yèwe** | they (several) |  |
 | **-yí** | own, of: Osàmeyi, the sea mother's |  |
+| **yìla** | net | new root |
+| **yosumá** | to send | new root |
 | **yúlù** | mask |  |
 
 ## English to Tálo
@@ -559,6 +604,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | alone | **pòyà** |
 | already, has (after the verb) | **si** |
 | also | **bòò** |
+| also 400 cowries | **àdùkpé** |
 | always | **gbàdàló** |
 | amulet | • **fàlòpègbo** |
 | ancestor | **Àbòle** |
@@ -579,12 +625,16 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | baby | **kítísè** |
 | back | **fówá** |
 | bad | **bàgbu** |
+| bag | **àdùkpé** |
+| a bagful | **àdùkpé** |
+| bandage | **íké gbùfe** |
 | barrel | • **ònolúto** |
 | basket | **ékpò** |
 | be | **fàsi** |
 | be born | **sóli** |
 | beautiful | **ímò** |
 | because | **bòsánò** |
+| bedroll | **lúlò sùkpò** |
 | bee | **lìlà** |
 | beer | **ègù** |
 | before | **kpàsà** |
@@ -596,9 +646,11 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | black | **kpéyi** |
 | bless | **téwá** |
 | blood | **áyu** |
+| a blow | **wìbú** |
 | blue | **kòde** |
 | bone | **òkpó** |
 | book | **àtàmí** |
+| bookmark | **àfèbí kpékpo** |
 | bow | **kasè** |
 | bowl | **ábè** |
 | braid | • **gbùfe mayù** |
@@ -607,11 +659,14 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | bread | **gbódè** |
 | break | **ígbù** |
 | breath | **lègbi** |
+| brick | **tégo fúla** |
 | bring | **kàgú** |
 | bronze | **gòfi** |
 | build | **álì** |
+| bundle | **ìkpólù** |
 | burn | **úwó** |
 | but | **kàfá** |
+| a button | **àfèbí** |
 | buy | **làgì** |
 | buyer | • **òlàgì** |
 
@@ -628,22 +683,29 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | cattle | **mòdinu** |
 | chain | **ògbo**, **gbùfe** |
 | change | **sòkè** |
+| chapter | **degé** |
 | chicken | **sòkiwà** |
 | chief | **Bálà** |
 | child | **kíti** |
+| choose | **dosò** |
 | close | **lèku** |
 | cloth | **íké** |
 | cloud | **nèlòbá** |
+| code | **àtàmí àsàyò** |
+| coin | **kpe gbíkpè** |
 | cold | **yèdó** |
 | cold time of year | **fémáya** |
-| come | **dé**, **wá** |
+| come | **dé** |
 | come home | **sále** |
+| come! (the call form) | **wá** |
 | contest | **kpàlá** |
+| controller | **nùkà àsàyò** |
 | cook | **togbà** |
 | count | **àbó** |
 | cow | **mòdinu** |
 | cowrie | **kpe** |
 | crab | **àlì** |
+| crafting | **àkàdó** |
 | crocodile | **ipò** |
 | the cross | • **lútodò** |
 | the crossroads messenger who carries every prayer | **Fàyi** |
@@ -661,6 +723,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | day | **àló** |
 | death | **tókíyà** |
 | debt | **éyu** |
+| deer | **sòmó** |
 | did (past, before the verb) | **dè** |
 | did you come through the day? (the greeting) | **Àlóbe?** |
 | die | **kúsà** |
@@ -687,6 +750,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | empty | **fòfó** |
 | ends a formal question | **ké** |
 | enemy | **àlèkpò** |
+| enough | **fìfú** |
 | enslaved person | **àtòkó** |
 | event | **àsèsé** |
 | every | **gbàdà** |
@@ -714,6 +778,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | fish | **kpàfè** |
 | fisher | **òkpàdé** |
 | five | **sàwa** |
+| fix | **kpèdé** |
 | flee | **àdì** |
 | flower | **sègbi** |
 | fog | • **nèlòbákùté** |
@@ -734,6 +799,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 
 | English | Tálo |
 |---|---|
+| a game | **àsàyò** |
 | gift | **séfó** |
 | give | **wèná** |
 | glad | **ogbá** |
@@ -758,6 +824,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | hair | **mayù** |
 | hand | **gbìgú** |
 | hand gun | • **fúlatékpú** |
+| hand slot (hotbar) | **dòkó gbìgú** |
 | harbour | • **dòkógbàka** |
 | harvest | **òyà** |
 | hate | **mosá** |
@@ -773,6 +840,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | here | **nàdó** |
 | hide | **àgó** |
 | hill | **dubò** |
+| a hit | **wìbú** |
 | hold | **úgbá** |
 | honey | **lìlà** |
 | honorific before a name | **Bá** |
@@ -811,6 +879,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | keeper of songs | **òkàlúwa** |
 | keeps all who cross water | **Osàme** |
 | the Keilan | • **Kèyílàwe** |
+| keyboard | **lúto àfèbí** |
 | kill | **kúkpà** |
 | kin word or title | **Bá** |
 | king | **Àsúnlé** |
@@ -822,6 +891,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | English | Tálo |
 |---|---|
 | landing place | • **dòkógbàka** |
+| late | **úkpò** |
 | laugh | **emù** |
 | law | **sútu** |
 | leaf | **gbìgè** |
@@ -836,6 +906,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | live | **wàlé** |
 | long | **góbú** |
 | longing for home | • **kpàduÀsu** |
+| loop | **gbòkpu** |
 | lord | **Bálà** |
 | lose | **letì** |
 | to lose the way | • **letì lo** |
@@ -845,6 +916,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 
 | English | Tálo |
 |---|---|
+| a made thing | **àkàdó** |
 | make | **kàdó** |
 | man | **bàtó** |
 | many | **kéle** |
@@ -855,6 +927,8 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | me | **ń** |
 | meat | **tùkpe** |
 | medicine | **gbàsà** |
+| mend | **kpèdé** |
+| mercy | **kogbísa** |
 | milk | **gbàkpé** |
 | millet | **nútì** |
 | money | **kpe** |
@@ -876,6 +950,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | neck | **tèye** |
 | needle | • **úyuíké** |
 | neighbour | • **òdèdé** |
+| net | **yìla** |
 | never | **kpò sá kpé** |
 | new | **lokò**, **kpàtú** |
 | night | **tifí** |
@@ -883,6 +958,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | nobody addresses the king directly | **àsòle** |
 | not | **kpò** |
 | now | **tòlé** |
+| nut | **fobé** |
 
 ### O (English)
 
@@ -910,10 +986,13 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 
 | English | Tálo |
 |---|---|
+| pain | **gbòfá** |
 | pale | **gbíkpè** |
+| the Pale | **àlòsi gbíkpè** |
 | palm oil | **fákpà** |
 | palm wine | **ègù** |
 | paper | • **íkétàmí** |
+| part | **degé** |
 | partner | **àkàlé** |
 | patience | • **àgákú** |
 | pay | **lúgì** |
@@ -922,13 +1001,20 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | the people of one house | • **lòkpewe** |
 | person | **gbèdí** |
 | picture | **àyàká** |
+| pine nut | **fobé lúto** |
 | place | **dòkó** |
 | plant | **yesá** |
+| plant fibre | **gbòse** |
+| play | **sàyò**, **megbà** |
+| player | **òsàyò** |
+| please | **dúgbé** |
 | pot | **òno** |
 | praise-singer | **òkàlúwa** |
 | pray | **fàlò** |
 | prayer: what goes to Fàyi | **fàlò** |
+| press | **nèwu** |
 | price | **fásèsá** |
+| problem | **kpàpéla** |
 | a promise | • **mìságbàdí** |
 | proof sworn before Lùnde | **àlùndé** |
 | punishes oath-breakers | **lùnde** |
@@ -946,13 +1032,16 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 |---|---|
 | rain | **kòdú** |
 | the rains | **nègbò** |
+| recipe | **lo àkàdó** |
 | red | **wímì** |
+| the reed cut for fibre | **lègbó** |
 | remain | **dúsì** |
 | remember | **dòmí** |
 | return | **sále** |
 | Returned ones, come: the drum call | **àbòle wá** |
 | the Returned: ancestors who come back to dance | **Àbòle** |
 | rice | **íkpú** |
+| ring | **gbòkpu** |
 | river | **gígbé** |
 | road, path | **lo** |
 | road, rope (mid) | **lo** |
@@ -960,6 +1049,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | rope | **kíto** |
 | run | **bogù** |
 | run away | **àdì** |
+| rush | **lègbó** |
 
 ### S (English)
 
@@ -979,6 +1069,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | see | **fénù** |
 | seed | **úfè** |
 | sell | **ísú** |
+| send | **yosumá** |
 | set free | **wòsi** |
 | seven | **nòdá** |
 | shackle | **ògbo** |
@@ -995,13 +1086,16 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | sick | **gbègbè** |
 | sickness | **nabédé** |
 | side | **kòsé** |
+| a sign | **àfèbí** |
 | sing | **lúwa** |
 | sit | **tókí** |
 | six | **fèlù** |
+| skill | **àgbési** |
 | skin | **pègbo** |
 | sky | **àlìtá** |
 | sleep | **sùkpò** |
 | sleeping mat | **lúlò** |
+| slow | **kpèkpé** |
 | small | **tèntè** |
 | smith | **òkóro** |
 | smoke | **gbùya** |
@@ -1010,6 +1104,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | some | **fèdé** |
 | song | **lúwa** |
 | sorrow | **kpàdu** |
+| sound | **wókà** |
 | sow | **yesá** |
 | speak | **kàlá** |
 | the speaker who carries the king's words | **àsòle** |
@@ -1042,11 +1137,12 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | tears | **sòkpú** |
 | tell a lie | **ùsí** |
 | ten | **gbàwó** |
+| a test | **dásu** |
 | thanks | **kpéyo** |
 | that | **nò** |
 | there | **nòdó** |
 | they (several) | **yèwe** |
-| thing | **nùkà** |
+| thing | **nùkà**, **sóbó** |
 | think | **gbùkpi** |
 | third day | **Osàmeyí** |
 | thirsty | • **ùlokpàmú** |
@@ -1064,6 +1160,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | tomorrow | **àlóbè** |
 | tongue | **gbíkpó** |
 | a tongue | **wèlé** |
+| tool | **àsùlé** |
 | tooth | **pàkpá** |
 | touch | **mòsè** |
 | town | **kélósé** |
@@ -1072,6 +1169,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | tree | **lúto** |
 | true | **àfèsò** |
 | trust | • **gbè kpe pè** |
+| try | **dásu** |
 | twenty | **àkpó** |
 | twin | **dòlàké** |
 | two | **dò** |
@@ -1081,6 +1179,7 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | English | Tálo |
 |---|---|
 | under | **kùté** |
+| use | **yetì** |
 
 ### V (English)
 
@@ -1129,7 +1228,8 @@ The tongue of the Tálowe of Asunde: walled forest market towns behind the lagoo
 | womb | **éfò** |
 | word | **mìsá** |
 | work | **sùlé** |
-| wound | • **kpòsúáyu** |
+| workbench | **lúto sùlé** |
+| wound | **kpúné** |
 | write | **tàmí** |
 
 ### Y (English)

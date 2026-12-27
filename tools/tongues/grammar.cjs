@@ -21,11 +21,11 @@ const GOES = new Set([222, 223, 224, 239, 240, 241, 243, 244, 267, 272, 273, 274
 const WHEN = new Set([42, 43, 44, 45, 46, 47, 137, 138, 139, 140, 141, 142, 143, 144]);
 /* the brief's other words: only the ones that are not things */
 const MORE = {
-  saro: { verb: 'bula lambi woyi ndaasi ndoko fuuda nduuli siira wuruma dina tunge lowe mooru kiila ndeme', adj: 'lambi ndoli', say: 'mbari dé', adverb: 'sende', particle: 'taa duu nde baa ka', name: 'Ndaa Saroma Kemba', noun: 'ndiiru' },
-  talo: { verb: 'tàmí sòkè mòsè lábì fèbí dàkúlé wàkpá gbè dúsì wá sùlé alì gbàsà', adj: 'kpàtú àwòsi', say: 'kpéyo gbà', adverb: 'kéle_sá', particle: 'bè dè si lá ké bá', pronoun: 'kpè', person: 'àsòle àbòle', name: 'Lùnde Osàme Ekóro Fàyi' },
-  hiromb: { verb: 'sëp wil tëm lor yum mës tam dah', adj: 'fal', say: 'ihelem malon', adverb: 'hëmwol', particle: 'do', name: 'Hilu Ambaru', person: 'kaleb ngaleb bihoran', pronoun: 'di' },
-  bigbaka: { verb: 'teeli gbesi kala hes kaba tunge lowe lok mes mose yum bunlambi lambi fuuda', adj: 'lambifal kador kapus', say: 'mbari ihelembari malondo malon ndoli', filler: 'pues bueno entonces ya nomás nomas nadie pa', particle: 'ta ja mà tum ka do en ok', person: 'gbaka amu mayoru tumnadie', prep: 'pe', many: 'mucho', name: 'Osaro Ekoro Fàyi Santu', noun: 'ndiiru' },
-  nasi: { verb: 'molnoma lambi', adj: 'kithama', filler: 'pues bueno ya nomás entonces pero y', say: 'tum', particle: 'il on ta ma do tha ok ka ruu sa ve ki ra', pronoun: 'nasi nosotro', person: 'keilagbaka tavikooye amu', name: 'Kaisola Kastila', noun: 'ndiiru' },
+  saro: { verb: 'bula lambi woyi ndaasi ndoko fuuda nduuli siira wuruma dina tunge lowe mooru kiila ndeme', adj: 'lambi ndoli', say: 'mbari dé aa oo ee njaaka moolee', filler: 'pues', adverb: 'sende', many: 'dolaja', particle: 'taa duu nde baa ka', name: 'Ndaa Saroma Kemba', noun: 'ndiiru' },
+  talo: { verb: 'tàmí sòkè mòsè lábì fèbí dàkúlé wàkpá gbè dúsì wá sùlé alì gbàsà', adj: 'kpàtú àwòsi', say: 'kpéyo gbà àà òò èè dúgbé kogbísa', many: 'fìfú', adverb: 'kéle_sá', particle: 'bè dè si lá ké bá', pronoun: 'kpè', person: 'àsòle àbòle', name: 'Lùnde Osàme Ekóro Fàyi' },
+  hiromb: { verb: 'sëp wil tëm lor yum mës tam dah', adj: 'fal', say: 'ihelem malon ha oh aw mefel lengëp', filler: 'pues', many: 'pedom', adverb: 'hëmwol', particle: 'do', name: 'Hilu Ambaru', person: 'kaleb ngaleb bihoran', pronoun: 'di' },
+  bigbaka: { verb: 'teeli gbesi kala hes kaba tunge lowe lok mes mose yum bunlambi lambi fuuda', adj: 'lambifal kador kapus otro', say: 'mbari ihelembari malondo malon ndoli aa oo ee dugbe moole basta', filler: 'pues bueno entonces ya nomás nomas nadie pa', particle: 'ta ja mà tum ka do en ok', person: 'gbaka amu mayoru tumnadie', prep: 'pe', many: 'mucho mas', adverb: 'todabia', name: 'Osaro Ekoro Fàyi Santu', noun: 'ndiiru' },
+  nasi: { verb: 'molnoma lambi', adj: 'kithama', filler: 'pues bueno ya nomás entonces pero y', say: 'tum ai noka sanva basta ethu', particle: 'il on ta ma do tha ok ka ruu sa ve ki ra', pronoun: 'nasi nosotro', person: 'keilagbaka tavikooye amu', name: 'Kaisola Kastila', noun: 'ndiiru' },
   tolvaana: { verb: 'kome ve mira save vene va ava noma tole komova vente ai tavaho', adj: 'veno malo kante vekeno mereto live enveremo silvu keivu aano thusa amave', many: 'muso voko', say: 'si', not: 'no', prep: 'kon vara', adverb: 'tesa kosa teku', question: 'hen hai voi', pronoun: 'mi tu ta tale nasi nera vos', particle: 'il eta tha sen ka ruu ne', person: 'omove muhere inu atho kivo selen nunu tamaru kaimon rei kura vai amo senoro eskelavo kistano', name: 'Kastila Keilan' } };
 const TOLV = { mi: 0, tu: 1, ta: 2, nasi: 3, nera: 4, vos: 5, tale: 6, va: 222, tole: 222, vene: 223, noma: 249, no: 23 };
 const PERSON = [['i', 'me', 'my'], ['you', 'you', 'your'], ['he she it they', 'him her it them', 'his her its their'], ['we', 'us', 'our'], ['we', 'us', 'our'], ['you', 'you', 'your'], ['they', 'them', 'their']];
@@ -49,7 +49,7 @@ for (const t of ALL) {
   if (t !== 'tolvaana') T.L.words[t].forEach((w, i) => put(w, T.L.gloss[i], KIND(i), i, 'brief'));
   for (const w of T.words(t)) for (const one of w.word.split(/ \/ |, /)) { const k = N(one).replace(/[?!.]/g, '').trim(), had = S.get(k), m = more[k];
     if (had && had.from === 'brief' && !m && w.from !== 'grown') continue;
-    put(one, w.gloss, m || (had ? [] : /^to /.test(w.gloss) ? ['verb'] : /^(thirsty|tired)$/.test(w.gloss) ? ['adj'] : /^(the people|friend|sailor|older|younger|father’s|neighbour|one who|trader|buyer|friar)/.test(w.gloss) ? ['person'] : ['noun']), t === 'tolvaana' ? TOLV[k] : undefined, w.from); }
+    put(one, w.gloss, m || (had ? [] : /^to /.test(w.gloss) ? ['verb'] : /^(thirsty|tired|slow|late|new)\b/.test(w.gloss) ? ['adj'] : /^deer/.test(w.gloss) ? ['animal'] : /^(the people|the Pale|player|friend|sailor|older|younger|father’s|neighbour|one who|trader|buyer|friar)/.test(w.gloss) ? ['person'] : ['noun']), t === 'tolvaana' ? TOLV[k] : undefined, w.from); }
   for (const k in more) if (!S.has(k)) put(k, k, more[k]);
   if (t === 'talo') S.get('kpè').gloss.unshift({ g: 'I (this small one)', i: 0 });
   NM[t] = new Set(['Jessie', 'Mateo', 'Lisuna', 'Gil', 'Yusuf', 'Ndambi', 'Bilaad', 'Bigbaka', 'Keilan', 'Kastila', 'Vaana', 'Esmaru', 'Sakuna'].map(N));
@@ -75,7 +75,9 @@ function hiromb(raw, k) {
   const verb = (x, pre) => { let y = x, ev = null; const tries = [[y, null]]; for (const q in KNOW) if (y.endsWith(q) && y.length > q.length + 1) tries.push([y.slice(0, -q.length), q]);
     for (const [y1, e1] of tries) for (const tn of ['', 'et', 'ar']) { if (tn && !y1.endsWith(tn)) continue; const r = S.get(tn ? y1.slice(0, -2) : y1); if (r && r.kinds.has('verb') && (pre || tn || e1)) out.push(mk(raw, r, { pre, tense: tn, know: e1, isVerb: true, kinds: new Set(['verb']), ends: [tn === 'et' ? 'did' : tn === 'ar' ? 'will' : '', e1 ? KNOW[e1] : ''].filter(Boolean) })); } };
   verb(k, '');
-  for (const p of PRE) if (k.startsWith(p) && k.length > p.length) { const x = k.slice(p.length); verb(x, p); for (const r of stems(x)) out.push(mk(raw, r, { pre: p, isAdj: true })); 
+  /* a describing word that does a verb's work says when, and how you know it, the same way: dilapën, it is good, I see it [G] */
+  const state = (x, pre) => { for (const q of ['', ...Object.keys(KNOW)]) if (x.endsWith(q)) { const y = q ? x.slice(0, -q.length) : x; for (const tn of ['', 'et', 'ar']) if ((q || tn) && y.endsWith(tn)) for (const r of stems(tn ? y.slice(0, -2) : y)) out.push(mk(raw, r, { pre, isAdj: true, tense: tn, know: q || null, ends: [tn === 'et' ? 'did' : tn === 'ar' ? 'will' : '', q ? KNOW[q] : ''].filter(Boolean) })); } };
+  for (const p of PRE) if (k.startsWith(p) && k.length > p.length) { const x = k.slice(p.length); verb(x, p); state(x, p); for (const r of stems(x)) out.push(mk(raw, r, { pre: p, isAdj: true })); 
     if (ONE[p]) for (const s of [S.get(ONE[p] + x)]) if (s && thing(s) && !e0) out.push(mk(raw, s, { cls: p, ends: ['several'], many: true })); }
   if (!out.length) for (const r of stems(k)) out.push(mk(raw, r, { pre: '', isAdj: true }));
   return out;
@@ -111,7 +113,7 @@ const NOUN = ['noun', 'person', 'animal'];
 
 function split(t, piece) {
   const w = piece.match(/[\p{L}\p{M}’'-]+/gu) || [], out = [];
-  for (let i = 0; i < w.length; i++) { const l = LONG[t].find(k => { const n = k.split(' ').length; return n <= w.length - i && N(w.slice(i, i + n).join(' ')) === k; }); if (l) { const n = l.split(' ').length; out.push(w.slice(i, i + n).join(' ')); i += n - 1; } else if (!/^[-’']+$/.test(w[i])) out.push(w[i]); }
+  for (let i = 0; i < w.length; i++) { const l = LONG[t].find(k => { const n = k.split(' ').length; return n <= w.length - i && N(w.slice(i, i + n).join(' ')) === k && !(k === 'sem dirol' && LONG[t].includes(N(w.slice(i + 1, i + 3).join(' ')))); }); if (l) { const n = l.split(' ').length; out.push(w.slice(i, i + n).join(' ')); i += n - 1; } else if (!/^[-’']+$/.test(w[i])) out.push(w[i]); }
   return out;
 }
 const word4 = x => short(x.gloss[0].g) + (x.ends.length ? ' [' + x.ends.join(', ') + ']' : '');
@@ -137,10 +139,10 @@ function sentence(t, text) {
       if (r.past.has(w) && (w !== 'si' || i)) past = true; if (r.future.has(w) && nx && (t !== 'tolvaana' || can(nx, 'verb'))) future = true; if (r.future.has(w) && t === 'nasi') future = true;
       if (x.tense === 'et') past = true; if (x.tense === 'ar') future = true;
       /* 1. the little words that say when stand before the verb [S] */
-      if (r.before.has(w) || (r.near.has(w) && !nx)) { const n = pastTam(i); if (!n) { if (!(t === 'nasi')) wrong.push(`“${x.raw}” (${short(x.gloss[0].g)}) has nothing after it; it goes right before the verb`); } else if (!can(n, 'verb', 'adj') && !(r.near.has(w))) wrong.push(`“${x.raw}” (${short(x.gloss[0].g)}) goes right before the verb, not before “${n.raw}” (${short(n.gloss[0].g)})`); }
+      if (r.before.has(w) || (r.near.has(w) && !nx)) { const n = pastTam(i); if (!n) { if (r.neg.has(w) && can(pv, ...NOUN)) look.push(`“${pv.raw} ${x.raw}”: “not” after a thing, with no verb. It is said for “no ${short(pv.gloss[0].g)}”, but the brief gives no sentence like it`); else if (!(t === 'nasi')) wrong.push(`“${x.raw}” (${short(x.gloss[0].g)}) has nothing after it; it goes right before the verb`); } else if (!can(n, 'verb', 'adj') && !(r.near.has(w))) wrong.push(`“${x.raw}” (${short(x.gloss[0].g)}) goes right before the verb, not before “${n.raw}” (${short(n.gloss[0].g)})`); }
       if (r.near.has(w) && nx && can(nx, 'pronoun') && w !== 'duu') wrong.push(`“${x.raw}” goes right before the verb, not before “${nx.raw}”`);
       /* 2. who owns it [S] */
-      if (r.of && only(x, ...NOUN) && can(nx, 'pronoun') && !can(nx, 'verb')) wrong.push(`“${x.raw} ${nx.raw}”: the owner needs ${r.of}, “${x.raw} ${r.of} ${nx.raw}”`);
+      if (r.of && only(x, ...NOUN) && can(nx, 'pronoun') && !can(nx, 'verb')) (i && at(i + 2) && only(at(i + 2), 'verb') ? look : wrong).push(`“${x.raw} ${nx.raw}”: the owner needs ${r.of}, “${x.raw} ${r.of} ${nx.raw}”`);
       if (r.of && t === 'saro' && only(x, ...NOUN) && !x.call && only(nx, ...NOUN) && !says(nx, WHEN) && !says(x, WHEN) && !(i && can(at(i - 1), 'verb'))) wrong.push(`“${x.raw} ${nx.raw}”: two things side by side. An owner needs ${r.of} (“${x.raw} ${r.of} ${nx.raw}”), and a verb stands between the doer and the thing`);
       if (can(x, 'pronoun') && idx(x) <= 6) { const o = r.of ? N(pv ? pv.raw : '') === r.of : pv && !can(pv, 'verb') && can(pv, ...NOUN); if (o) own.push(idx(x)); else if (!pv || can(pv, 'join', 'and', 'say', 'filler', 'adverb', 'question')) subj.push({ x, i: idx(x) }); }
       /* 3. describing words and numbers follow the noun ([S] in Saro) */
@@ -163,6 +165,7 @@ function sentence(t, text) {
     if (r.know.size) C.forEach((x, i) => { const w = N(x.raw); if (!r.know.has(w)) return; const after = C.slice(i + 1).filter(y => !can(y, 'filler', 'say')), fine = !after.length || (t === 'nasi' && w === 'tha' && N(after[0].raw) === 'ma');
       if (fine) { if (ask && !(t === 'nasi' && w === 'ka')) look.push(`a question that also says how you know it (“${x.raw}”)`); return; }
       if (t === 'nasi' && w === 'ka') wrong.push(`“${x.raw}” is not “of” in Vaana Nasi. The owner just follows: “${[at(i - 1), after[0]].filter(Boolean).map(y => y.raw).join(' ')}”`); else wrong.push(`“${x.raw}” says how you know, and it comes at the very end`); });
+    if (['saro', 'hiromb'].includes(t)) for (const x of C) if (only(x, 'filler')) look.push(`“${x.raw}” is a Castilian filler word. The brief gives it to the creoles, not to ${T.NAME[t]}`);
     /* what only one tongue has */
     OWN[t] && OWN[t]({ C, at, key, wrong, look, notes, ask, shout, rel, last, first: pi === 0, lone, text: s, r });
   });
@@ -192,15 +195,16 @@ const OWN = {
       /* 7. what describes a noun wears the noun’s first syllable [S] */
       if (x.isAdj) { const h = [...C.slice(0, i)].reverse().find(y => y.cls && !y.isVerb && !can(y, 'pronoun')), direct = h && C.slice(C.indexOf(h) + 1, i).every(y => y.isAdj || can(y, 'pronoun', 'adverb') || (can(y, 'not')));
         if (direct && x.pre !== h.cls) { const owner = C.slice(0, C.indexOf(h)).reverse().find(y => y.cls && !y.isVerb); if (!(owner && owner.cls === x.pre)) wrong.push(`“${h.raw}” is a ${h.cls}- word (${CLASS[h.cls]}), so what describes it takes ${h.cls}-: “${h.raw} ${give(h.cls, x)}”`); }
-        else if (!h && !x.pre) wrong.push(`“${x.raw}” needs the first syllable of what it describes: for a person, “${give('a', x)}”`); } });
+        /* with no thing in the sentence there is no syllable it must wear: Ni fal, I am free [S]; Lap, good; Pëm sasë, walk slowly [G] */ } });
     /* 8. and so does the verb, unless “I”, “you” and the rest do it [S] */
-    if (!rel) { const v = C.findIndex(x => x.isVerb || only(x, 'verb')); if (v >= 0) { const V = at(v), before = C.slice(0, v).filter(y => !can(y, 'adverb', 'join', 'and', 'say', 'filler')), S = before.find(y => (y.cls && !y.isVerb && !can(y, 'verb')) || can(y, 'pronoun')), sem = before.some(y => can(y, 'not')), third = S && (S.cls || idx(S) === 2 || idx(S) === 6), you = S && !S.cls && (idx(S) === 1 || idx(S) === 5), prep = before.length && can(before[0], 'prep');
+    if (!rel) { const v = C.findIndex(x => x.isVerb || only(x, 'verb')); if (v >= 0) { const V = at(v), before = C.slice(0, v).filter(y => !can(y, 'adverb', 'join', 'and', 'say', 'filler')), S = before.find(y => (y.cls && !y.isVerb && !can(y, 'verb')) || can(y, 'pronoun')), sem = before.some(y => can(y, 'not')), third = S && (S.cls || idx(S) === 2 || idx(S) === 6), you = S && !S.cls && (idx(S) === 1 || idx(S) === 5), prep = before.length && (can(before[0], 'prep') || can(at(v - 1), 'prep')),
+        body = S && /^(ho|ko)$/.test(S.cls || '') && C[C.indexOf(S) + 1] && idx(C[C.indexOf(S) + 1]) === 0, bless = V.gloss.some(g => /^(to )?bless\b/.test(g.g));   // your own body needs no ending [S]; a blessing is a wish [G]
       if (S && !prep) {
         if (S.cls && V.pre !== S.cls) { const m = `“${S.raw}” is a ${S.cls}- word, so its verb starts with ${S.cls}-: “${S.cls}${N(V.raw).slice((V.pre || '').length)}”`; (sem && !V.pre ? look : wrong).push(m); }
         if (!S.cls && V.pre) wrong.push(`after “${S.raw}” the verb takes no first syllable: “${N(V.raw).slice(V.pre.length)}”`);
         /* 9. how do you know it [S] */
         const iff = C.some(y => can(y, 'join') && idx(y) === 21);
-        if ((third || you) && !V.know && !ask && !iff) { const m = `“${V.raw}” does not say how you know it: -ën (I saw it), -ok (I heard it) or -um (the ancestors say so)`; (you || shout || V.tense === 'ar' ? look : wrong).push(V.tense === 'ar' ? m + '. Without one, a future is a curse' : m); }
+        if ((third || you) && !V.know && !ask && !iff && !body) { const m = `“${V.raw}” does not say how you know it: -ën (I saw it), -ok (I heard it) or -um (the ancestors say so)`; (you || shout || bless || V.tense === 'ar' ? look : wrong).push(V.tense === 'ar' ? m + '. Without one, a future is a curse' : m); }
         if (S && !S.cls && idx(S) === 0 && V.know && says(V, new Set([245, 246, 247, 248]))) look.push(`“${V.raw}”: your own wants and feelings need no ending for how you know them`); }
       if (V.know === 'um') notes.push('“-um” (the ancestors say so) is only for elders and the masked spirits. Anyone younger who uses it gives offence'); } }
   },

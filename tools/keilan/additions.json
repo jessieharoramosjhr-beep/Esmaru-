@@ -126,6 +126,69 @@
       "made": "new root; the word Lisuna already mutters in lisuna_mutter_bitch_01 (\"Tah neh-shah-rah\"), spelled with Keilan's own sounds",
       "from": "asked for by Jessie, 24 Dec 2026",
       "kind": "noun"
+    },
+    "noka": {
+      "gloss": "please",
+      "status": "attested",
+      "made": "new root",
+      "from": "the game: NEWW in source/main/050",
+      "kind": "adverb"
+    },
+    "sanva": {
+      "gloss": "mercy",
+      "status": "attested",
+      "made": "new root",
+      "from": "the game: NEWW in source/main/050",
+      "kind": "noun"
+    },
+    "thonu": {
+      "gloss": "enough",
+      "status": "attested",
+      "made": "new root",
+      "from": "the game: NEWW in source/main/050",
+      "kind": "adverb"
+    },
+    "ethu": {
+      "gloss": "thanks",
+      "status": "attested",
+      "made": "new root",
+      "from": "the game: TOPNEW13 in source/main/050",
+      "kind": "noun"
+    },
+    "hoinul": {
+      "gloss": "slow",
+      "status": "attested",
+      "made": "new root",
+      "from": "the game: TOPNEW13 in source/main/050",
+      "kind": "adjective"
+    },
+    "sonkin": {
+      "gloss": "late",
+      "status": "attested",
+      "made": "new root",
+      "from": "the game: TOPNEW13 in source/main/050",
+      "kind": "adjective"
+    },
+    "aslu": {
+      "gloss": "to play",
+      "status": "attested",
+      "made": "new root",
+      "from": "the game: TOPNEW13 in source/main/050",
+      "kind": "verb"
+    },
+    "reihau": {
+      "gloss": "new",
+      "status": "attested",
+      "made": "new root",
+      "from": "the game: TOPNEW13 in source/main/050",
+      "kind": "adjective"
+    },
+    "liisai": {
+      "gloss": "pain",
+      "status": "attested",
+      "made": "new root",
+      "from": "the game: TOPNEW13 in source/main/050",
+      "kind": "noun"
     }
   },
   "names": {

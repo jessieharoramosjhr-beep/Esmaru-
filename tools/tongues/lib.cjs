@@ -24,8 +24,9 @@ const GAMEW = {}; for (const t of ['saro', 'talo', 'hiromb', 'bigbaka', 'nasi', 
 /* what people already say in the game in each tongue: the hundred everyday lines, begging, last words and mourning, the crafting guide */
 const WHO = { ndasaro: 'saro', talowe: 'talo', hirombe: 'hiromb' }, said = [];
 for (const t in TOP) for (const en in TOP[t]) said.push({ tongue: t, say: TOP[t][en], en, where: 'everyday' });
-for (const [set, where] of [[PLEAD, 'begging'], [LAST, 'last words']]) for (const c in set) for (const k in set[c]) for (const [a, b] of set[c][k]) said.push({ tongue: WHO[c] || c, say: a, en: b, where });
-for (const t in CRAFT.guide) CRAFT.guide[t].forEach((a, i) => said.push({ tongue: t, say: a, en: CRAFT.en[i][1], where: 'crafting guide' }));
+for (const [set, where] of [[PLEAD, 'begging'], [LAST, 'last words']]) for (const c in set) if (GAMEW[WHO[c] || c]) for (const k in set[c]) for (const [a, b] of set[c][k]) said.push({ tongue: WHO[c] || c, say: a, en: b, where });
+/* the crafting guide is full of button names («Craft», LB, D-pad), which break up its sentences: only its words can be checked */
+const guideWords = {}; for (const t in CRAFT.guide) guideWords[t] = [...new Set(CRAFT.guide[t].join(' ').replace(/«[^»]*»/g, ' ').replace(/D-pad\p{L}*|(?<!\p{L})[A-Z]{1,2}(?!\p{L})/gu, ' ').match(/[\p{L}\p{M}’'-]+/gu))];
 const GROW = ['saro', 'talo', 'hiromb'];
 const NAME = { saro: 'Saro', talo: 'Tálo', hiromb: 'Hiromb', keilan: 'Keilan', bigbaka: 'Bigbaka', nasi: 'Vaana Nasi', tolvaana: 'Tolvaana' };
 
@@ -57,4 +58,4 @@ function words(t) {
   for (const g of grown) if (g.tongue === t) add(g.word, g.gloss, (approved[t] || []).includes(norm(g.word)) ? 'approved' : 'grown', g.made);
   return out;
 }
-module.exports = { approved, forms, L, NAMES, BIGN, CONTACT, GROW, NAME, grown, sentences, said, words, norm };
+module.exports = { approved, forms, L, NAMES, BIGN, CONTACT, GROW, NAME, grown, sentences, said, guideWords, words, norm };

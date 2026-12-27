@@ -2,7 +2,7 @@
 
 The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers meet the sea: rice in walled tidal fields, salt and oysters. No kings: elders’ councils, age-sets, and masked spirits who keep the law. Women own the rice seed.
 
-**431 words.** 49 of them, marked •, are new since the Language Brief and wait for Jessie’s yes. [PDF for a phone](hiromb.pdf) · [All the languages](README.md)
+**475 words.** 48 of them, marked •, are new since the Language Brief and wait for Jessie’s yes. [PDF for a phone](hiromb.pdf) · [All the languages](README.md)
 
 ## How it works
 
@@ -54,6 +54,7 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **amabal** | fisher |  |
 | **amapel** | farmer |  |
 | **Ambaru** | the tide, who gives the fields and takes them back |  |
+| **amëwa** | player | a- person + mëwa; plural bimëwa |
 | **ango** | hunter |  |
 | • **anikas** | father’s sister | anis (woman) + akas (mother’s brother) |
 | **aninka** | mother |  |
@@ -79,6 +80,7 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **bam** | be |  |
 | **-bëm** | bitter |  |
 | **bën** | see |  |
+| **bëng** | to fix, to mend | new root |
 | **-bës** | hot |  |
 | **bes** | only |  |
 | **bi-** | of the mother-line: Hilen bi-Apel |  |
@@ -118,6 +120,8 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **dihun disib** | twenty |  |
 | **dikël** | speech, a tongue |  |
 | **dikërut** | dance |  |
+| **dikik** | problem | di- + new root |
+| **dikis** | skill | di- + kis know |
 | **dikol** | debt |  |
 | **dikom** | event |  |
 | **dikoskun** | year |  |
@@ -127,20 +131,24 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | • **dilanë mabap** | dust wind | dilanë (wind) + mabap (sand) |
 | **dile** | price |  |
 | **dilot** | sun |  |
+| **dilur** | a blow, a hit | di- events + new root |
 | **dimanë** | death |  |
 | **dimeng** | sickness |  |
 | **dimepnu** | night |  |
 | **dimer** | dream |  |
+| **dimëwa** | a game | di- + mëwa |
 | **dimohak** | law |  |
 | **dimon** | the rains |  |
 | **dimuma** | star |  |
 | **din** | fight |  |
+| **dinëp** | part, chapter | di- + new root |
 | • **dingëp** | shame | di-, a feeling + ngëp (hide) |
 | **dingi** | war |  |
 | **dingin** | thunder |  |
 | **dinu** | the dry season |  |
 | **dipafa** | life |  |
 | **dipelë** | cold time of year |  |
+| **dipon** | recipe, the way of making | di- ideas + pon make |
 | **dipop** | moon |  |
 | **dirakë** | oath |  |
 | **dirikrom** | dawn |  |
@@ -149,11 +157,15 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **dirol dini** | today |  |
 | **dirol dino** | yesterday |  |
 | **dirolar** | tomorrow |  |
+| **diroro** | pain | di- class |
 | **disafës** | cloud |  |
 | • **disafës fuhe** | fog, low cloud | disafës (cloud) + fuhe (shore) |
 | **disëk** | work |  |
 | • **disel** | patience | di-, an idea + sel (wait) |
+| **disëp dimëwa** | code | writing of the game |
+| **diyenhe** | sound | di- + new root |
 | **do** | ends a question |  |
+| **-dukan** | late | takes the class prefix |
 | **dum** | under |  |
 | **dun** | remember |  |
 | **dur** | lose |  |
@@ -164,17 +176,22 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | Hiromb | English | How it is made |
 |---|---|---|
 | **edak** | grass |  |
+| **edeng** | rush, the reed cut for fibre | e- plants + new root; plural dedeng |
 | **ëh** | yes |  |
 | **eho** | root |  |
 | **ekep** | flower |  |
 | **ekos** | tree |  |
 | • **ekos esib** | the cross | ekos (tree) + e- + -sib (two) |
+| **ekos kalor** | keyboard | wood of signs |
 | • **ekos kambor** | mast | ekos (tree) + kambor (boat): the boat’s tree |
+| **emirak** | nut | e- plants + new root; plural demirak |
+| **emirak ekos** | pine nut | nut of the tree |
 | **-ën** | I saw it (evidence) |  |
 | **ëno** | after |  |
 | **epë** | leaf |  |
 | • **epësëp** | paper | epë (leaf) + sëp (write): a leaf for writing |
 | **-et** | did (past) |  |
+| **etëlën** | plant fibre | e- plants + new root; plural detëlën |
 
 ### F
 
@@ -231,7 +248,6 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **hip** | learn |  |
 | **hoba** | ear |  |
 | **hobi** | mouth |  |
-| • **hobi homup** | wound | hobi (mouth) + homup (blood) |
 | **hobuk** | back |  |
 | **hoder** | tongue |  |
 | **hodi** | tooth |  |
@@ -249,6 +265,7 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **homo** | scar, brand |  |
 | **homup** | blood |  |
 | **honek** | belly |  |
+| **hongil** | wound | ho- body + new root; plural kongil |
 | **hor** | pray |  |
 | **hosas** | face |  |
 | **hoseng** | neck |  |
@@ -267,6 +284,7 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | • **ikun** | finger | i-, a small living thing + -kun, from hokun (hand) |
 | **imonë** | oyster, shellfish |  |
 | **ingap** | cowrie, money |  |
+| **ingap ilal** | coin | white cowrie; plural singap silal |
 | • **ingin** | hand gun | i-, a small thing + -ngin, from dingin (thunder) |
 | • **ining** | needle | i-, a small thing + -ning, from kaning (arrow): a little arrow |
 | **ipel** | seed |  |
@@ -293,16 +311,24 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **kaleb** | insult: thing-person |  |
 | **kalëkis** | mask |  |
 | **kalëm** | house |  |
+| **kalëwo** | ring, loop | ka- + new root; plural tulëwo |
+| **kalofo** | workbench | ka- + new root; plural tulofo |
+| **kalor** | a sign; a button | ka- + lor show |
+| **kalor sës** | bookmark | sign of keeping |
 | **kalum** | sorrow |  |
 | • **kalum kalëm** | longing for home | kalum (sorrow) + kalëm (house) |
 | **kalum-o** | the refrain of the mourning song |  |
 | **kalup** | spear |  |
+| **kamayi** | net | ka- + new root; plural tumayi |
 | **kambor** | canoe; ship |  |
 | **kamem** | bowl |  |
 | **kamëm** | granary |  |
+| **kamëwa** | controller | ka- held thing + mëwa; plural tumëwa |
 | **kanal** | picture |  |
 | **kandes** | shrine; spirit |  |
+| **kandes kalal** | the Pale | white spirit; plural tundes tulal |
 | **kangal** | stone |  |
+| **kangal kawer** | brick | stone of fire; plural tungal kawer |
 | **kaning** | arrow |  |
 | **kanop** | thing |  |
 | **kanul** | word, speech |  |
@@ -311,6 +337,8 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **kar** | hold |  |
 | **kari** | sword |  |
 | **karu** | sleeping mat |  |
+| **karu nom** | bedroll | mat of sleep; plural turu nom |
+| **kasëk** | tool | ka- + sëk, from disëk work; plural tusëk |
 | **kasëp** | book |  |
 | • **kasëp tuhin** | a list of names | kasëp (book) + tuhin, names, plural of kahin |
 | **kasol** | song |  |
@@ -323,10 +351,13 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **katon** | cloth |  |
 | • **katon dilanë** | sail | katon (cloth) + dilanë (wind): cloth of the wind |
 | • **katon dimepnu** | dark blue cloth, indigo | katon (cloth) + dimepnu (night) |
+| **katon sam** | bandage | cloth of binding; plural tuton sam |
 | **kawan** | gift |  |
 | **kawer** | fire |  |
+| **kawes** | bag | ka- held things + wes carry; plural tuwes |
 | **kawon** | a hundred |  |
 | **kayi** | yam |  |
+| **kayosa** | bundle | ka- + new root; plural tuyosa |
 | **-këng** | black |  |
 | **kër** | harvest |  |
 | **-kës** | young, new |  |
@@ -347,6 +378,8 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **-lap** | good |  |
 | **lël** | swear an oath |  |
 | **lëm** | before |  |
+| **lëme** | to try; a test | new root |
+| **lengëp** | mercy |  |
 | **lëp** | cook |  |
 | **lok** | hear |  |
 | **lon** | burn |  |
@@ -387,7 +420,11 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **mayum** | gold |  |
 | **mayus** | iron |  |
 | **-mbal** | big |  |
+| **mefel** | please |  |
 | **mës** | taste |  |
+| **mëwa** | to play | new root |
+| **meyir** | to choose | new root |
+| **-miyi** | new | takes the class prefix |
 | **mo** | also |  |
 | **mol** | drink |  |
 | **-mon** | one |  |
@@ -424,6 +461,7 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **ngarop** | bird |  |
 | **ngases** | monkey |  |
 | **ngat** | cut |  |
+| **ngayol** | deer | nga- big animals + new root; plural nguyol |
 | **ngëm** | answer |  |
 | **ngëp** | hide |  |
 | **-ngol** | hungry |  |
@@ -451,9 +489,11 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | Hiromb | English | How it is made |
 |---|---|---|
 | **-pat** | dry |  |
+| **pedom** | enough |  |
 | **pel** | eat |  |
 | **Pelu** | the mangrove rice islands |  |
 | **pëm** | walk |  |
+| **përe** | to use | new root |
 | **-pol** | sweet |  |
 | **pon** | make |  |
 | **por** | on top of |  |
@@ -465,6 +505,7 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 |---|---|---|
 | **rak** | come |  |
 | **ran** | say, speak |  |
+| **rangfet** | to send | new root |
 | **-rel** | wet |  |
 | **rës** | steal |  |
 | **ri** | to, toward |  |
@@ -479,6 +520,7 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **sam** | bind, chain |  |
 | • **sam hohon** | to braid | sam (bind) + hohon (hair) |
 | **sas** | close |  |
+| **-sasë** | slow | takes the class prefix |
 | **sat** | but |  |
 | **-sek** | old |  |
 | **sëk** | build |  |
@@ -503,11 +545,13 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 |---|---|---|
 | **tak** | again |  |
 | **-tal** | three |  |
+| **talam** | to play |  |
 | **tam** | touch |  |
 | **tel** | wake |  |
 | **tëm** | remain |  |
 | **ten** | in, at |  |
 | **tëna** | now |  |
+| **tëp** | to press | new root |
 | **tit** | wash |  |
 | **-tul** | dark |  |
 | **tum** | no |  |
@@ -601,12 +645,15 @@ Built from a word above and saved by the checker the first time a checked senten
 | baby | **iyon** |
 | back | **hobuk** |
 | bad | **-sok** |
+| bag | **kawes** |
+| bandage | **katon sam** |
 | barrel | • **kati ekos** |
 | basket | **katet** |
 | be | **bam** |
 | be born | **wul** |
 | beautiful | **-yot** |
 | because | **nek** |
+| bedroll | **karu nom** |
 | bee | **idak** |
 | beer | **marong** |
 | before | **lëm** |
@@ -618,9 +665,11 @@ Built from a word above and saved by the checker the first time a checked senten
 | black | **-këng** |
 | bless | **wup** |
 | blood | **homup** |
+| a blow | **dilur** |
 | blue | **-has** |
 | bone | **hofë** |
 | book | **kasëp** |
+| bookmark | **kalor sës** |
 | bow | **kabal** |
 | bowl | **kamem** |
 | braid | • **sam hohon** |
@@ -629,11 +678,14 @@ Built from a word above and saved by the checker the first time a checked senten
 | bread | **katë** |
 | break | **luk** |
 | breath | **hohëp** |
+| brick | **kangal kawer** |
 | bring | **ngar** |
 | bronze | **madëp** |
 | build | **sëk** |
+| bundle | **kayosa** |
 | burn | **lon** |
 | but | **sat** |
+| a button | **kalor** |
 | buy | **kal** |
 | buyer | • **akal** |
 
@@ -652,16 +704,21 @@ Built from a word above and saved by the checker the first time a checked senten
 | cattle | **ngabër** |
 | chain | **kabe**, **sam** |
 | change | **wil** |
+| chapter | **dinëp** |
 | chicken | **ngana** |
 | chief | **aleb kador** |
 | child | **ayon** |
+| choose | **meyir** |
 | close | **sas** |
 | cloth | **katon** |
 | cloud | **disafës** |
+| code | **disëp dimëwa** |
+| coin | **ingap ilal** |
 | cold | **-bor** |
 | cold time of year | **dipelë** |
 | come | **rak** |
 | come home | **nat** |
+| controller | **kamëwa** |
 | cook | **lëp** |
 | count | **rir** |
 | cow | **ngabër** |
@@ -684,6 +741,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | day | **dirol** |
 | death | **dimanë** |
 | debt | **dikol** |
+| deer | **ngayol** |
 | did (past) | **-et** |
 | die | **wum** |
 | dog | **ngamung** |
@@ -709,6 +767,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | empty | **-pus** |
 | ends a question | **do** |
 | enemy | **abëm** |
+| enough | **pedom** |
 | enslaved person | **akel** |
 | event | **dikom** |
 | every | **-bok** |
@@ -735,6 +794,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | fish | **ika** |
 | fisher | **amabal** |
 | five | **-fëy** |
+| fix | **bëng** |
 | flee | **ngos** |
 | flower | **ekep** |
 | fog | • **disafës fuhe** |
@@ -755,6 +815,7 @@ Built from a word above and saved by the checker the first time a checked senten
 
 | English | Hiromb |
 |---|---|
+| a game | **dimëwa** |
 | gift | **kawan** |
 | give | **nel** |
 | glad | **-dël** |
@@ -794,6 +855,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | here | **funi** |
 | hide | **ngëp** |
 | hill | **fuyë** |
+| a hit | **dilur** |
 | hold | **kar** |
 | honey | **idak** |
 | horizon | • **fusok fupël** |
@@ -832,6 +894,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | keep | **sës** |
 | keeper of songs | **akasol** |
 | the Keilan | • **Bikelan** |
+| keyboard | **ekos kalor** |
 | kill | **bir** |
 | king | **aboror** |
 | knife | **kate** |
@@ -842,6 +905,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | English | Hiromb |
 |---|---|
 | landing place | • **fukambor** |
+| late | **-dukan** |
 | laugh | **ngor** |
 | law | **dimohak** |
 | leaf | **epë** |
@@ -856,6 +920,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | live | **hel** |
 | long | **-hem** |
 | longing for home | • **kalum kalëm** |
+| loop | **kalëwo** |
 | lord | **aleb kador** |
 | lose | **dur** |
 | to lose the way | • **dur fuyektu** |
@@ -876,6 +941,8 @@ Built from a word above and saved by the checker the first time a checked senten
 | me | **ni** |
 | meat | **masis** |
 | medicine | **mangal** |
+| mend | **bëng** |
+| mercy | **lengëp** |
 | milk | **mawol** |
 | millet | **malat** |
 | money | **ingap** |
@@ -897,13 +964,15 @@ Built from a word above and saved by the checker the first time a checked senten
 | neck | **hoseng** |
 | needle | • **ining** |
 | neighbour | • **akow** |
+| net | **kamayi** |
 | never | **sem dirol** |
-| new | **-kës** |
+| new | **-kës**, **-miyi** |
 | night | **dimepnu** |
 | nine | **-fëynak** |
 | no | **tum** |
 | not | **sem** |
 | now | **tëna** |
+| nut | **emirak** |
 
 ### O (English)
 
@@ -932,10 +1001,13 @@ Built from a word above and saved by the checker the first time a checked senten
 
 | English | Hiromb |
 |---|---|
+| pain | **diroro** |
 | pale | **-lal** |
+| the Pale | **kandes kalal** |
 | palm oil | **maler** |
 | palm wine | **marong** |
 | paper | • **epësëp** |
+| part | **dinëp** |
 | partner | **aram** |
 | path | **fuyektu** |
 | patience | • **disel** |
@@ -945,13 +1017,20 @@ Built from a word above and saved by the checker the first time a checked senten
 | the people of one house | • **bilëm** |
 | person | **aleb** |
 | picture | **kanal** |
+| pine nut | **emirak ekos** |
 | place | **fulok** |
 | plant | **sop** |
+| plant fibre | **etëlën** |
+| play | **mëwa**, **talam** |
+| player | **amëwa** |
+| please | **mefel** |
 | pot | **kati** |
 | praise-singer | **akasol** |
 | pray | **hor** |
 | prayer | **dihor** |
+| press | **tëp** |
 | price | **dile** |
+| problem | **dikik** |
 | a promise | • **kanul kador** |
 | put | **dah** |
 
@@ -967,19 +1046,23 @@ Built from a word above and saved by the checker the first time a checked senten
 |---|---|
 | rain | **mamet** |
 | the rains | **dimon** |
+| recipe | **dipon** |
 | red | **-fos** |
+| the reed cut for fibre | **edeng** |
 | the refrain of the mourning song | **kalum-o** |
 | remain | **tëm** |
 | remember | **dun** |
 | return | **nat** |
 | rice | **mapel** |
 | the rice mother | **Hilu** |
+| ring | **kalëwo** |
 | river | **mapol** |
 | road | **fuyektu** |
 | root | **eho** |
 | rope | **kapo** |
 | run | **neng** |
 | run away | **ngos** |
+| rush | **edeng** |
 
 ### S (English)
 
@@ -998,6 +1081,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | see | **bën** |
 | seed | **ipel** |
 | sell | **kak** |
+| send | **rangfet** |
 | set free | **fal** |
 | seven | **-fëysib** |
 | shackle | **kabe** |
@@ -1014,13 +1098,16 @@ Built from a word above and saved by the checker the first time a checked senten
 | sick | **-nëk** |
 | sickness | **dimeng** |
 | side | **fusok** |
+| a sign | **kalor** |
 | sing | **sol** |
 | sit | **fëk** |
 | six | **-fëymon** |
+| skill | **dikis** |
 | skin | **hofën** |
 | sky | **fupël** |
 | sleep | **nom** |
 | sleeping mat | **karu** |
+| slow | **-sasë** |
 | small | **-kit** |
 | smith | **akawer** |
 | smoke | **mawar** |
@@ -1029,6 +1116,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | some | **-ser** |
 | song | **kasol** |
 | sorrow | **kalum** |
+| sound | **diyenhe** |
 | sow | **sop** |
 | speak | **ran** |
 | spear | **kalup** |
@@ -1060,6 +1148,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | tears | **hohet** |
 | tell a lie | **yas** |
 | ten | **dihun** |
+| a test | **lëme** |
 | thanks | **ihelem** |
 | that | **-no** |
 | there | **funo** |
@@ -1080,6 +1169,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | tomorrow | **dirolar** |
 | tongue | **hoder** |
 | a tongue | **dikël** |
+| tool | **kasëk** |
 | tooth | **hodi** |
 | touch | **tam** |
 | toward | **ri** |
@@ -1089,6 +1179,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | tree | **ekos** |
 | true | **-fël** |
 | trust | • **nel hokun** |
+| try | **lëme** |
 | twenty | **dihun disib** |
 | twin | **asibël** |
 | two | **-sib** |
@@ -1098,6 +1189,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | English | Hiromb |
 |---|---|
 | under | **dum** |
+| use | **përe** |
 
 ### V (English)
 
@@ -1121,6 +1213,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | wash | **tit** |
 | water | **malo** |
 | wave | **mawek** |
+| the way of making | **dipon** |
 | we (with you) | **nikun** |
 | weak | **-hing** |
 | wear | **rup** |
@@ -1147,7 +1240,8 @@ Built from a word above and saved by the checker the first time a checked senten
 | word | **kanul** |
 | words (plural of kanul) | **tunul** |
 | work | **disëk** |
-| wound | • **hobi homup** |
+| workbench | **kalofo** |
+| wound | **hongil** |
 | write | **sëp** |
 
 ### Y (English)

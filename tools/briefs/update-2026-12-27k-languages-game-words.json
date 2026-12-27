@@ -1,0 +1,13 @@
+{"label": "E S M A R U   /   27 DECEMBER 2026   •   THE LANGUAGES, SECOND PASS", "footer": "Current direction   /   Earlier editions follow for reference", "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.", "briefs": {
+"Esmaru-v1.10-Language-Brief.pdf": {"title": "The words people already speak in the game", "sections": [
+["What was missing", "The dictionaries were made from this brief’s list. The game has three more lists that people speak from every day: crafting and bandages, begging for mercy, and the hundred everyday lines. All are read now, 198 words: wound, bag, deer, mercy, please, enough, slow, late, pain."],
+["How many now", "Saro 468 words, Tálo 480, Hiromb 475, Keilan 555, Bigbaka 438, Vaana Nasi 374, Tolvaana 113. The dictionaries and their PDFs in docs/languages are written again."],
+["Wound was made twice", "The game already says wutiinu in Saro, kpúné in Tálo and hongil in Hiromb. The three newer words are taken out, so 48 new meanings wait for Jessie’s yes, not 49. The checker now catches a second word for one idea."],
+["Corrected", "Tálo wá means come. The word list later in this brief says “comecall”, two words run together."],
+["Six lines mended", "What people already say in Saro, Tálo, Hiromb, Bigbaka and Vaana Nasi is checked against this brief, 635 lines. Six broke a rule: Hiromb Katë kabam ten kawer do? and Kanop kabam ten didek ham do?; Vaana Nasi Osame on vasta si and Tole ne ve!; Saro joki wuusu siira; Tálo Àbòle… Àbòle…"],
+["For Jessie", "Two words for one thing, from lists made at different times: to play in every language but Vaana Nasi (Saro soodi and riso, Tálo sàyò and megbà, Hiromb mëwa and talam), thing in Saro and Tálo, new in Saro, Hiromb and Bigbaka. Nothing is changed. Guide: docs/LANGUAGE-CHECKERS.md."]]},
+"Esmaru-v1.10-Development-Notes.pdf": {"title": "The language checkers read the whole game", "sections": [
+["Files", "tools/tongues/lib.cjs reads CRAFT11 (049), NEWW and TOPNEW13 (050) besides LANG11, and the lines in TOP13, PLEAS and LINES (050). grammar.cjs reads a Hiromb describing word that says how you know it. Six lines in 050 and one meaning in 049 are changed."],
+["Commands", "node tools/tongues/check.cjs --game checks what people already say. A new word for something the language can already say is a fault."],
+["Tests", "tests/tongues-check.cjs, tests/keilan-check.cjs and tests/keilan-sentences.cjs, and in the built game tests/tongues-book.cjs, which opens the book on the pad. Pictures: qa/tongues-book."],
+["Left", "Keilan begging lines that do not say how the speaker knows. The spoken words of NEWW and TOPNEW13 do not stand in the game’s book yet."]]}}}

@@ -2,6 +2,7 @@
 // Jessie, 27 Dec 2026: "the original language has a word, grammar, and sentence checker, translate that for the different languages too".
 // 1. Every sentence the Language Brief and the game give in each tongue must pass, and so must the ones written since.
 // 2. Sentences broken on purpose, one rule each, must be caught, for the right reason.
+// 3. The lines people already say in the game must pass, every word list in the game must be read, and no idea may get a second word.
 'use strict';
 const assert = require('assert'), G = require('../tools/tongues/grammar.cjs'), T = require('../tools/tongues/lib.cjs');
 let failed = 0; const test = (n, f) => { try { f(); console.log('ok   ' + n); } catch (e) { failed++; console.log('FAIL ' + n + ': ' + e.message); } };
@@ -43,4 +44,11 @@ for (const t of G.ALL) test(T.NAME[t] + ': broken on purpose, ' + BROKEN[t].leng
 });
 test('one idea, looked up in every language', () => { const f = G.find('to braid'); assert.ok(f.saro[0].word === 'mbuusiseetu' && f.talo.length && f.hiromb.length); assert.ok(G.find('water').tolvaana[0].word === 'aka'); });
 test('the Keilan checker answers through the same door', () => { assert.strictEqual(G.line('keilan', 'Si ko romatami vastiltha.', 'You kept that knot.').verdict, 'RIGHT'); assert.strictEqual(G.line('keilan', 'Ta tamoki nuvil.', 'He came home.').verdict, 'WRONG'); });
+/* what people already say in the game: the hundred everyday lines, begging, last words and mourning */
+for (const t of G.ALL) { const S = T.said.filter(s => s.tongue === t); if (S.length) test(T.NAME[t] + ': what people already say in the game, ' + S.length, () => {
+  assert.deepStrictEqual(S.map(s => G.line(t, s.say, s.en)).filter(r => ['WRONG', "CAN'T TELL"].includes(r.verdict)).map(r => r.say + ' => ' + why(r)), []); }); }
+test('every word of the crafting guide is in its dictionary', () => { const bad = []; for (const t in T.guideWords) if (t !== 'keilan') for (const w of T.guideWords[t]) if (!G.parses(t, w).length && !T.words(t).some(x => T.norm(x.word).split(' ').includes(T.norm(w)))) bad.push(t + ' ' + w); assert.deepStrictEqual(bad, []); });
+test('every word list in the game is in the dictionaries', () => { for (const [t, w, g] of [['saro', 'wutiinu', 'wound'], ['saro', 'moolee', 'mercy'], ['hiromb', '-miyi', 'new'], ['bigbaka', 'asule', 'tool'], ['nasi', 'basta', 'enough'], ['talo', 'wá', 'come']]) { const x = T.words(t).find(y => T.norm(y.word) === w); assert.ok(x && x.gloss.includes(g), t + ' ' + w + ': ' + (x && x.gloss)); } });
+test('a second word for what a tongue can already say is caught', () => { const C = require('../tools/tongues/check.cjs'); assert.deepStrictEqual(C.newWords(), []);
+  T.grown.push({ tongue: 'saro', word: 'woorebaari', gloss: 'wound', made: '', group: '' }); try { assert.ok(C.newWords().some(x => /wound.*wutiinu/.test(x))); } finally { T.grown.pop(); } });
 console.log(failed ? failed + ' FAILED' : 'ALL PASS'); process.exit(failed ? 1 : 0);

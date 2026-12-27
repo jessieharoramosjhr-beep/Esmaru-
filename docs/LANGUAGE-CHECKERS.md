@@ -11,9 +11,11 @@ One command reads them all: Saro, Tálo, Hiromb, Bigbaka, Vaana Nasi and Tolvaan
 node tools/tongues/check.cjs saro "Mi taa teeli ngiri. | I saw water."   # the English goes after a bar
 node tools/tongues/check.cjs hiromb --file lines.txt                     # one sentence to a line
 node tools/tongues/check.cjs --script the-names-on-the-list              # every such line of a script
+node tools/tongues/check.cjs --game                                      # what people already say in the game
 node tools/tongues/check.cjs --word "friend"                             # the word for an idea in every language
 node tools/tongues/check.cjs                                             # the brief, our new sentences and our new words
 node tests/tongues-check.cjs                                             # the test
+node tests/tongues-book.cjs                                              # the book of tongues in the built game
 ```
 
 The languages are `saro talo hiromb bigbaka nasi tolvaana keilan`. `--short` prints only what needs a look. `--save` keeps new forms
@@ -31,12 +33,15 @@ The languages are `saro talo hiromb bigbaka nasi tolvaana keilan`. `--short` pri
 ## What it checks in every language
 
 - **Words.** In the dictionary, a name, or a dictionary word with that language’s own endings.
-- **New words** (`tools/tongues/grown.txt`): the language’s sounds, no word that already means something else, none made twice.
+- **New words** (`tools/tongues/grown.txt`): the language’s sounds, no word that already means something else, none made twice, and no
+  second word for what the language can already say.
 - **The sentence.** The rules below. [S] is written in the Language Brief, or in the game’s `CONTACT72` for Tolvaana, and can be WRONG.
   [G] is read off the brief’s own sentences and is never more than LOOK.
 - **The sense.** Question or not, “not”, past and future, who does it, whose it is, and ideas that are only on one side.
 
 ## The rules
+
+**“Not” after a thing**, with no verb (Saro *duunu nde*, no thing) gets LOOK: people say it in the game, but the brief has no sentence like it.
 
 **All six.** [S] Doer, verb, thing. [S] The little words for when and “not” stand right before the verb (Vaana Nasi is the exception).
 [G] Describing words and numbers follow the noun; in Saro that is [S]. [G] No plural after a number.
@@ -50,7 +55,8 @@ The languages are `saro talo hiromb bigbaka nasi tolvaana keilan`. `--short` pri
 
 **Hiromb.** [S] What describes a noun, and the verb that goes with it, wear the noun’s first syllable; after “I”, “you” and the rest the verb wears
 none. [S] A statement about the world or somebody else says how you know: *-ën*, *-ok* or *-um*. Your own body, feelings and will need
-none. [S] Every question ends in *do*. It reminds you that *-um* belongs to elders and the masked spirits.
+none. [S] A describing word after “I” or “you” stays bare: *Ni fal*, I am free. [G] By itself it stays bare too (*Lap*, good), and it can say how you
+know, like a verb: *dilapën*, it is good, I see it. [G] A blessing without an ending gets LOOK. [S] Every question ends in *do*. It reminds you that *-um* belongs to elders and the masked spirits.
 
 **Bigbaka.** [S] An owner needs *ka*. [S] The plural is *bi-* in front. [S] *en* and *ok* come at the very end. [S] A question ends in *do*,
 unless it has a question word [G].
@@ -63,7 +69,7 @@ animals. [G] The old Keilan order, and Keilan endings joined to the word, get LO
 
 ## How far to trust it
 
-- The rules were tried against every sentence the brief and the game give, and those written since: about 250. Two break a rule of
+- The rules were tried against every sentence the brief and the game give, and those written since: about 250, and 635 lines from the game. Two break a rule of
   their own and are listed as known: the taunt *Ham ranum?* and a sung line of the Seed Song. 66 sentences broken on purpose are caught.
 - It is surest about sentences that open with “I”, “you” or another pronoun. In a long sentence with “that” or “who” in it, it only checks
   the words and the endings.
@@ -76,13 +82,49 @@ Two of our own new Hiromb sentences broke the brief’s rule about saying how yo
 this name) is now *aneletok*, “I was told”, because nobody remembers being named. *Kalum ham kabam kalum ni* (your sorrow is my sorrow)
 is now *kabamën*, “I see it”.
 
+## The game's own words and lines
+
+Second pass, 27 December 2026. The dictionaries had been made from the brief's list alone. The game has three more lists, and people have been speaking
+from them all along: `CRAFT11` (crafting and bandages, `049`), `NEWW` (begging for mercy, `050`) and `TOPNEW13` (the hundred everyday lines, `050`).
+They are read now, 198 words that were missing in the five languages: *wound, bag, deer, nut, mercy, please, enough, slow, late, pain*.
+
+- **Wound** had been made a second time. *Woorebaari*, *kpòsúáyu* and *hobi homup* are taken out; the game already says *wutiinu*, *kpúné* and *hongil*.
+  So 48 new meanings wait for Jessie, 144 words, not 49 and 147. The checker now catches a double like that.
+- **Tálo *wá*** read “comecall” in the game's book. It reads “come”.
+- **What people already say** in the five languages, 127 lines in each, is checked by the test. Six lines broke a rule and are mended:
+
+| | Was | Is | Why |
+|---|---|---|---|
+| Hiromb | *Katë bam ten kawer do?* | *Katë kabam ten kawer do?* | The verb wears the noun's first syllable |
+| Hiromb | *Kanop bam ten didek ham do?* | *Kanop kabam ten didek ham do?* | The same |
+| Vaana Nasi | *Osame vasta si on.* | *Osame on vasta si.* | *on* stands next to the verb |
+| Vaana Nasi | *Tole ve ne!* | *Tole ne ve!* | *ve* comes after the thing |
+| Saro | *Wuro teeni, joki wuusu duu.* | *Wuro teeni, joki wuusu siira.* | *duu*, in, had nothing after it; *siira* is remain |
+| Tálo | *Àsálè… Àsálè…* | *Àbòle… Àbòle…* | *Àsálè* is in no list; *Àbòle* is the brief's word for the ancestors |
+
+**For Jessie.** The game has two words for one thing in places, from lists made at different times. Nothing is changed:
+
+| | Saro | Tálo | Hiromb | Bigbaka | Keilan |
+|---|---|---|---|---|---|
+| to play | *soodi*, *riso* | *sàyò*, *megbà* | *mëwa*, *talam* | *sodi*, *riso* | *rarel*, *aslu* |
+| thing | *loobu*, *duunu* | *nùkà*, *sóbó* | | | |
+| new | *dekere*, *suule* | | *-kës*, *-miyi* | *dekere*, *kpatu* | *kivon*, *reihau* |
+
+*Dekere*, *-kës* and *kivon* are also “young”, so those may be meant.
+
+**Keilan** was not mended. Nine words the game uses (*noka, sanva, thonu, ethu, hoinul, sonkin, aslu, reihau, liisai*) are now known to its checker.
+Of its 127 lines, 11 still break a rule and 6 hold a word or form it does not know; most are begging, such as *Ne ma veken*, where the verb does not say how the
+speaker knows. A person begging may well drop it. `node tools/tongues/check.cjs --game` lists them.
+
+**Not in the game's book yet:** the words of `NEWW` and `TOPNEW13` are spoken but do not stand on the book's pages.
+
 ## Against real languages
 
 The Language Brief says no word of the mainland languages is taken from a real one. On 27 December 2026 all 1,289 words of Saro, Tálo and
 Hiromb were compared with twelve real languages: Wolof, Fula, Bambara, Yoruba, Gun, Ewe, Akan, Hausa, Nupe, Swahili, Lingala and Zulu.
 **[S]** The source is Wiktionary, through [kaikki.org](https://kaikki.org/dictionary/).
 
-**None of the 147 new words is a real one.** Six from the brief have the same sound, or nearly, and the same meaning:
+**None of the new words is a real one.** Six from the brief have the same sound, or nearly, and the same meaning:
 
 | Ours | Meaning | The real word |
 |---|---|---|
@@ -97,6 +139,8 @@ These near ones may be chance, one letter apart: Saro *joro*, millet, and Yoruba
 young, and Yoruba *kékeré*; Tálo *mátó*, woman, and Hausa *mata*; Tálo *kúsà*, die, and Lingala *kúfa*.
 
 Nothing has been changed. The words are Jessie’s, and *lò* and *wá* are in the songs, the prayers and the drum call. **Jessie decides.**
+
+**Not compared yet:** the 137 words of Saro, Tálo and Hiromb that the second pass brought in. This session's network does not reach kaikki.org.
 
 **Gaps.** These dictionaries are small for some languages: Wolof has about 750 entries. No list was found there for Mandinka, Serer, Temne,
 Igbo, Fon, Soninke, Balanta or Jola, the languages of the peoples nearest to ours. Somebody who speaks them should look.
