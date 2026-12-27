@@ -78,3 +78,4 @@
 | [tools/briefs/update-2026-12-26f-diegos-hand.json](../../../tools/briefs/update-2026-12-26f-diegos-hand.json) | 1792 |
 | [tools/briefs/update-2026-12-26f-last-line.json](../../../tools/briefs/update-2026-12-26f-last-line.json) | 5816 |
 | [tools/briefs/update-2026-12-26h-bury.json](../../../tools/briefs/update-2026-12-26h-bury.json) | 7473 |
+| [tools/briefs/update-2026-12-27-movement.json](../../../tools/briefs/update-2026-12-27-movement.json) | 6657 |
