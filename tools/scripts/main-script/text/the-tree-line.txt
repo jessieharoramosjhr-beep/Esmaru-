@@ -1,0 +1,51 @@
+source: source/main/021-piece-05.js, source/main/022-piece-05b.js
+~ BEFORE YOU READ | This older chapter lets Mateo bargain with the Pale, and an old Pale One who claims the shore can talk and make plans. It is in the game, but it was written before the story Jessie approved on 23 December: the cave gives everyone back, and somebody who loves you has to call you home. The two don’t agree yet. That is Jessie’s to decide.
+== Willa warns him
+@ WILLA | | I hear the path wants a bargain, and that you might spend people who came looking to buy nights, or mist, or a cleverer hunger.
+@ WILLA | if she gave him the word | You asked me for a word that means to keep. Do not spend it as a knife unless you mean the spending.
+@ WILLA | if he has met the old claim | An old claim that will not give a name is still a claim. I keep a door, not a throne of trees.
+? “Come with me to the tree line. I will hear the terms.”
+? “I will not feed the path.”
+? “If keeping costs this, I will pay it.”
+== The tree line
+@ THE PATH | | The path is willing to bargain. Hunger always comes first. They will take the people who come looking, if you will send them, and they will give something back that is not forgiveness.
+? “Tell me the terms.”
+@ THE PATH | | What do you want bought with the people who come looking? Nights without raids. A watch on the paths. Kinder fields and a mist over the landing. Or other work, if you can bear to hear it.
+? “Nights without raids. For as long as I keep sending them.”
+? “Guard the paths. End the scouts before they write.”
+? “Kinder fields, and mist over the landing.”
+? “Tell me the other work.”
+@ THE PATH | | They can take the rattle, or take the sick — that is not a bottle, and it is not Samuel’s gift moving. They can occupy a remembered door without giving you a name. They can hunt so your pot is not empty. Or you can speak to the old claim itself.
+? “I will not feed this path.”
+> No bargain is made. The path remains a path through hungry country. Refusing it has not promised a safe night.
+== An old claim
+@ THE OLD CLAIM | | The shore remembers a claim older than your paper. Some of the living say an old hunger still talks like a guest from Castile and still says the sand is theirs. You do not get to know the name of the first person who claimed the shore this way.
+? “I will pay. Teach them to be cleverer.”
+@ THE OLD CLAIM | if he has sent nobody yet | Then send us the people who come looking. We do not teach on credit.
+? “Only those who come looking. No one who lives here.”
+? “Tell me who claimed the shore this way.”
+@ THE OLD CLAIM | | You do not get to know the name of the first person who claimed the shore this way.
+? “I will not teach the woods to be cleverer.”
+== What he can pay for, one lesson at a time
+|| The lesson | What the old claim says
+|| 1 | “Coordinated mouths are not a wave. They are a plan.”
+|| 2 | “Pay again and they will speak so a living person can follow it. Speech makes fear travel faster than a raid.”
+|| 3 | “Pay again and they will take up what you drop. Tools. Latches. A timber you meant for a door.”
+|| 4 | “Pay again and they will stop walking into the traps you set. You will not be able to break us that way later.”
+|| 5 | “Pay again and you may name a kind of hunting — boats, letters, anyone who asks after a physician. Not a private name.”
+|| 6 | “Pay again and they will take the next Crown ship without you. The harbor will notice a clever hunger.”
+== Their claim
+@ THE OLD CLAIM | | You have been sending guests. We will want a place in the claim, not only a plate. Keep paying and the hungry get smarter. Stop, and what you taught them comes home. The island has had this hunger before. You are walking toward a throne of trees whether you sit in it or not.
+? “I will keep sending what the shore asks.”
+? “Guests only. You do not get a place at our table.”
+? “This is finished. I will not teach you further.”
+> He walks away. A worse night is coming.
+@ THE PATH | afterwards | A bargain was broken. What you taught them, they kept.
+== What the valley says
+@ AMARA | | You made a bargain with a path that already knows how to come home.
+@ AMARA | if he bought nights | You bought nights with people who came asking.
+@ AMARA | if he asked for food | You asked the woods to fill the pot.
+@ AMARA | if he paid for lessons | You are teaching them a cleverer hunger. That is how a person ends ruling trees.
+@ AMARA | if he broke it | You broke it. They will come home smarter than they left.
+@ LINA | | My smoke buys nights. It does not bless a mouth, and it does not cover a bargain.
+@ SAMUEL | | They take a person. My sentence takes a person. Do not confuse the two. The gift does not grow, and a pact does not become a bottle.

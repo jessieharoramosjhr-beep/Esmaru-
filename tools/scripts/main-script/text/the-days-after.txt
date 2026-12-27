@@ -1,0 +1,93 @@
+source: source/main/055zzzzt-the-days-after.js
+~ HOW THIS CHAPTER WORKS | What happened on the rocks in Two Steps Out decides which of these scenes play: whether Lisuna carried Tavi out, whether she tried to free Hesa, and what she told Soren. They are spread over the days that follow.
+== The last trees
+> Soren waits where the path comes out of the trees, with two bowls. He’s put a stone on each cloth, for the wind.
+-- If Lisuna told him they are coming
+> He moves over so there’s room.
+@ SOREN | | “They’re slow. Hesa counts the steps.”
+> On other evenings he turns one of the bowls so the chipped side is away from the path. He counts the people who come out of the trees. It’s only Oren, with the goats.
+? Stay until it’s dark
+? “They were there. I left them on the rocks.”
+? “I know where she is.”
+? Go home
+-- If she tells him
+@ SOREN | | “How many days?”
+> She tells him the number. He doesn’t raise his voice. He takes the cloth off one of the bowls and looks into it.
+@ SOREN | | “Who has been eating the barley?”
+? I don’t know.
+== At the door
+> Ivo is squatting outside Lisuna’s door, where she has to step over him.
+-- If she carried Tavi out
+@ IVO | | “Her foot was in the stones. Somebody broke a pole.”
+@ IVO | instead, if she used her hands | “Her foot was in the stones. Somebody dug round it with their hands.”
+> He looks up.
+@ IVO | | “You said she fell.”
+? Say nothing
+-- If she left them both, and the Castilians found them
+> He is drawing in the dust with a stick.
+@ IVO | | “A blade did this. Two men in boots came down, and went back up.”
+@ IVO | | “And before them, one barefoot woman went away by herself. Walking. Not running.”
+> He isn’t looking at the dust any more. He’s looking at her foot. He has known it since she was four.
+? Say nothing
+== In the shade
+> Tavi sits with her back against the trunk and her eyes shut. The light hurts her. The bowl next to her is full.
+-- If Lisuna tried, and told the truth
+> She opens her eyes to look at Lisuna’s hands, not at her.
+@ TAVI | | “I saw your hands.”
+> Then she shuts them again.
+? Sit with her
+? Leave her be
+-- If Lisuna tried, and lied
+> There’s nobody else near. She waits until she’s sure of it.
+@ TAVI | | “I remember. I’ve told nobody. I’m keeping it.”
+> She doesn’t say what for.
+? Say nothing
+-- Two days later, if Lisuna tried
+@ TAVI | She stops for a word and finds it. | “She asked you to. I know she asked you. I heard her. I had my eyes shut, I wasn’t deaf.”
+? Stay
+? Leave her be
+-- On other days
+> She’s been sick again. Somebody has put clean sand down.
+> She opens and shuts her hand. She can’t find the word. It’s water. She wanted water.
+-- After a week
+> She works. Lisuna works next to her. She doesn’t tell her to go.
+-- Much later
+> She’s scraping a stick clean and humming. She knows Lisuna is there. She doesn’t stop.
+== Soren’s door
+> Only if Lisuna never tried, and Tavi lived. Everyone is there. Tavi gets up when she hears Lisuna’s feet. She has to hold the tree.
+@ TAVI | | “You decided she was dead before she was.”
+> Nobody tells her to sit down. Nobody looks at Lisuna. By the evening Tavi has carried her blanket to the last house. She won’t let anyone take the other end of it.
+== Supper
+> Only if Lisuna never tried, and lied about it.
+@ SOREN | | “Tell it again. From the stones.”
+> Tavi has her eyes shut. She hasn’t eaten.
+? “She slipped. The water took her. We looked.”
+> Tavi lets her get to the end of it.
+@ TAVI | | “Her foot was in the stones. She was talking. She told her how many steps they had left.”
+> She looks for the word and nobody helps her.
+@ TAVI | | “She was alive. We walked away and she was alive.”
+> Soren puts his bowl down on the ground very carefully, as if it were the thing that could break.
+@ SOREN | | “Which stones?”
+? “She didn’t slip.”
+@ LISUNA | | “Her foot was caught. She told me to take Tavi. I hit Tavi, and I took her.”
+> Tavi opens her eyes.
+@ TAVI | | “You decided she was dead before she was.”
+== Low water
+> If the family knows where she is, they go down at the next low water, in daylight. Five of them round the big stone, with poles and a rope. Nobody talks. Tobin counts with his chin and they all lean at once. They give Lisuna the end of the rope.
+? Pull
+> They bring her out onto the dry rock. Soren puts his cloak over her and tucks it in, all the way round. If there are two of them, it isn’t wide enough.
+-- If the Castilians killed them
+> Ivo is on one knee where the rock is dry.
+@ IVO | | “A blade did this. Two men in boots came down, and went back up.”
+-- Then
+> Ivo looks at the broken pole, or at Lisuna’s torn hands, or at her hands, which have nothing wrong with them.
+@ IVO | not to her | “It took five of us. In daylight. With the water out.”
+? Go home with them
+== Above the tide
+> If nobody knows, she can go down alone.
+> There’s sand under the cliff, above the line of the weed. She carries them up one at a time. Hesa’s foot comes out of the stones now. She digs with a flat stone and then with her hands.
+? Dig
+> She puts the last stone on when she can already see her hands. She sleeps through the next day.
+== The others
+@@ ARKAITZ | Castilian | if Mateo ever asks him about the night they went | Le dejé la luz. | I left her the light.
+> Tavi, at Soren’s fence, hears Mateo’s voice before she sees who it is. She gets up and goes in.

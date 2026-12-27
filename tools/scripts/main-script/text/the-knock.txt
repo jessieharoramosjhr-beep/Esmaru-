@@ -1,0 +1,28 @@
+source: source/main/022-piece-05b.js
+== The voice outside
+> Night. A wet hand on the outside of Willa’s door. The voice is her sister’s, wrong in small ways. Sela Reed is dead, and what knocks believes it is her.
+@ THE VOICE AT THE DOOR | | Willa. It is Sela. You moved the latch.
+@ THE VOICE AT THE DOOR | another night | Sister. I am cold. Where did you put my scarf?
+@ THE VOICE AT THE DOOR | another night | Let me in. I remember the bowls. I do not remember how many.
+@ THE VOICE AT THE DOOR | another night | I kept to the stream. I ate. I am still hungry.
+@ THE VOICE AT THE DOOR | another night | It is me. Why did you say the words over a scarf?
+== What Willa says about it
+@ WILLA | in the daytime | I told the neighbours it was Sela. I still tell them that.
+@ WILLA | | She came back thin as a reed and ate like a child. I had already buried her scarf. I have not dug it up. She stood over the place and did not look down. Some days I think I should.
+@ WILLA | | The girl I let in slept by the hearth and did not dream. Sela used to talk in her sleep.
+@ WILLA | | If you hear knocking after dark, do not be quick to name who it is.
+-- What the settlers say
+@ A SETTLER | | They say Willa’s sister came back hungry. I have heard that word used two ways at the landing.
+@ A SETTLER | | Something knocks at Willa’s door and uses her sister’s name. I would not open.
+== The return at dusk
+~ HOW MUCH IS BUILT | These lines are written into the game’s story file for a staged arrival. The story of the scarf goes on in The Valley, under Willa Reed.
+> A thin figure on the path at dusk.
+@ WILLA | | Sela?
+@ THE GIRL | | I kept to the stream. I ate. I came as I could.
+@ WILLA | | I buried your scarf. I said the words over it.
+@ THE GIRL | | Then dig it up. I am cold.
+@ WILLA | | Come inside. The door holds now.
+? Give her your bread.
+? Bring her to the fire.
+? Leave them in the doorway.
+> She eats slowly, the way the starving learn to. She does not look at the place under the floor. Nobody at the hearth says the word Pale.

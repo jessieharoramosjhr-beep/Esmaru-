@@ -1,0 +1,41 @@
+source: source/main/043-live-v119-3.js, source/main/034-story-v118.js
+== Under twenty-five
+> Fray Tomás and Gonzalo Pineda are waiting under the chapel porch, where the council sits. The friar has the law open on his knee: anyone under twenty-five is a minor. Until then a curador must sign for the heir: every sale, every lease, every law made for the vale.
+@ DON GONZALO PINEDA | if the heir is a daughter | “Until you are twenty-five, or until you marry. Then your husband signs.”
+> He does not look at his son, standing behind him. He does not need to.
+@ DON GONZALO PINEDA | if the heir is a son. His eyes say it is not one. | “A formality. Until you are twenty-five, someone of standing signs beside you.”
+@ DON GONZALO PINEDA | lowering his voice, if the heir is of two hearths | “And the book writes you of both hearths. A curador of old Christian blood would make you easier for the Crown’s men to obey.”
+@ FRAY TOMÁS | not unkindly, to a daughter | “Doña Beatriz de Bobadilla held La Gomera and El Hierro after her husband fell, until her son was grown. The Crown has let a woman govern before. It has never let a minor sign alone.”
+? Name Fray Tomás curador (the Church signs beside you)
+> The Church will read everything you sign.
+? Name Gonzalo Pineda curador (the grant holders sign beside you)
+> Pineda will sign beside you, and remind you of it. If the heir is a daughter, his son will call on Sunday.
+? Write to the Crown for a dispensation of age
+> The petition goes on the next ship. Until the answer comes, nothing you sign holds.
+? Not today
+== Keeper, walker, or the door between
+> In Olvunsa one of the Keilan looks the heir over the way the Keilan look at a newcomer’s hands.
+@@ ONE OF OLVUNSA | Keilan | | Keilatan, toletan? | Keeper, or walker?
+@ ONE OF OLVUNSA | | “The Castilians ask whose child you are. We ask what you do. Keeper, walker, or the door between?”
+? Keeper: I hold the hearth
+? Walker: I work the paths and the woods
+? Door one: between, or both
+? “I have not decided.”
+"Most women keep. Most men walk. Nobody here asks why when one does not. The villa will ask."
+== Two hearths
+> Only for an heir whose mother is Keilan. Both sides ask.
+-- An elder of the Keilan
+@ AN ELDER | | “Your mother’s hearth still has a place at the fire. The friar’s book will call you mestizo whatever you do. We would call you by a hearth name. Will you keep the hearth?”
+? What does keeping it mean?
+@ AN ELDER | | “You eat with us. You speak with us. You stand with us when the Crown’s men come. Bring a meal to the hearth and say it in front of everyone.”
+? I’ll keep the hearth.
+@ AN ELDER | | “Then bring the meal. Bread, fish, meat. It is the giving, not the food.”
+@ AN ELDER | when it is brought | “You brought it. Sit. Everyone is watching, so eat slowly.”
+@ AN ELDER | giving the heir a name | “Then you are Kaisola. The night light kept for those coming home. The Crown will not learn it from us.”
+? I’ll make my own way among the Castilians.
+@ AN ELDER | | “The door does not close. Remember that, when theirs does.”
+-- One of the settlers
+@ A SETTLER OF STANDING | | “The confraternity seats Castilians. Your book says mestizo. Bring me a book that says otherwise, and I will not ask how.”
+@ A SETTLER OF STANDING | when the book says Castilian | “Castilian, it says. Then come to Mass in good cloth, sit where the settlers sit, and do not speak Keilan in the square.”
+? Present yourself to the settlers
+@ A SETTLER OF STANDING | | “Welcome. You will find we are very polite, and we never forget anything.”

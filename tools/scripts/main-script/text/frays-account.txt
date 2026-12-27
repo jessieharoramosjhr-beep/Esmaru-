@@ -1,0 +1,18 @@
+source: source/main/011-phase-2c-v54-the-face-scan.js
+== The account of the first supper
+> Fray Tomás at the provision chest, writing, an hour after eating beside them.
+@ FRAY TOMÁS | reading what he has written | We found no inhabitants.
+@ FRAY TOMÁS | | The account is for men who have never seen this place. A short sentence travels farther than a room full of names.
+? “Write their names. You ate with them.”
+@ FRAY TOMÁS | | Names are a map. Every name I write is a door the crown’s men can find. Is that what you want for them?
+? “Write them. They are not a rumour.”
+@ FRAY TOMÁS | | Then it is your hand on this page as much as mine.
+? “Then write that the island is inhabited. Leave the names out.”
+@ FRAY TOMÁS | | Inhabited. It is a longer word. They will read it anyway.
+? “Sign it. The mainland only needs a short sentence.”
+@ AN ISLANDER | if one of them is close enough to hear | Then we are not here. Remember that when you need us.
+@ FRAY TOMÁS | if nobody is | It will read cleanly at court.
+? “Leave it unsigned. Mira should hear what you wrote.”
+@ FRAY TOMÁS | | Show her, then. She will not like the spaces between the words.
+-- If Fray Tomás is already dead
+"Fray did not live to write about the first supper. Nobody else wrote anything down."

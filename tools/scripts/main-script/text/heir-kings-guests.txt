@@ -1,0 +1,59 @@
+source: source/main/045-the-island-atlas-one-painted-map-for-the-corner.js
+> The King sends men to look at the island: a reformador who counts the land, a visitador who counts the souls, a judge who asks about the missing, and at last a governor. Each has something he wants more than his business. Ruuvatan wants to meet them.
+== Speak of the King’s guest
+@@ RUUVATAN | Castilian | | El Rey manda hombres a contar. Cada hombre que manda es una cena o un mensajero. Tú eliges. | The King sends men to count. Every man he sends is a supper or a messenger. You choose.
+@@ RUUVATAN | Castilian | of the reformador | Este quiere reyes muertos en sus pieles. Tenemos muertos. Tenemos pieles. | This one wants dead kings in their skins. We have dead. We have skins.
+@@ RUUVATAN | Castilian | of the visitador | Este quiere un milagro. Una Virgen en una cueva. Nosotros sabemos estar quietos en una cueva. | This one wants a miracle. A Virgin in a cave. We know how to keep still in a cave.
+@@ RUUVATAN | Castilian | of the judge | Este quiere la verdad. Dásela. En la mesa, de noche. | This one wants the truth. Give it to him. At the table, at night.
+@@ RUUVATAN | Castilian | of the governor | Este quiere un jabalí. Le daremos uno con nuestra cara. | This one wants a boar. We will give him one with our face.
+== Drawing him out
+> Black wool, a good cloak, a seal ring, and an alguacil and a servant who never leave his door.
+? Draw him out about the old kings and their caves
+@ THE REFORMADOR | His face changes. | “The old kings. You know where they lie? The Crown has nothing from this island but paper. A king of the Guanches in his skins, for the Crown’s cabinet… that would be remembered.”
+? Draw him out about signs and miracles
+@ THE VISITADOR | He leans in. | “A sign. Do you know what it would mean? Candelaria made the Bishop of Canaria a man the King listens to. One miracle, and this island would be worth a church instead of a pesquisa.”
+-- If the heir guesses wrong
+@ THE KING’S MAN | looking a moment too long | “Why do you ask me that?”
+== The invitation
+@ THE KING’S MAN | if he is offered what he wants | “Tonight. Show me your kings.”
+@ THE KING’S MAN | or | “By night, in a cave, a shepherd girl… Tonight. God does not keep office hours.”
+@ THE KING’S MAN | if he is offered the wrong thing | “I think not. The King’s men do not go into the woods at night for nothing.”
+-- If the heir is a daughter
+> A doña does not go into the woods at night with a King’s man without an older woman beside her.
+@ THE KING’S MAN | | “Tonight, then. You will bring your dueña.”
+? Mira Vale will be your dueña
+? Your “aunt” will chaperone: Wenna Moss, painted to pass
+? Go without one
+-- His escort
+? Get his alguacil and servant drunk at the tavern
+? Tell the alguacil the runaways were seen on the south road tonight
+? Let the escort come (two witnesses)
+== Supper at the Quiet Hearth
+> The table is laid with a settler’s cloth, the candles are good wax, and the Pale sit very still in the dark beyond them, the way a family waits for grace. Mira Vale sits at the end of the table and does not eat; or Wenna Moss, painted, sits beside the heir and calls her niece.
+@ RUUVATAN | in good Castilian, lifting his cup to the King’s man | “Íñigo de Varela, of Palos. Sit. Nobody here asks what casta you are.”
+> The King’s man raises his cup. He has not yet understood.
+? Let them eat
+? Let them turn him: send him back as one of you
+> He wakes the next night in his room at the casa fuerte with the shutters closed and his own blood dry on his collar. He remembers the table. He remembers being hungry, and that the heir fed him.
+? Stop them: spare him, and let him know what he owes you
+> The heir puts a hand on the cup before it reaches him. Ruuvatan looks at the heir a long time and says nothing. The King’s man walks back down the woods path without his lantern.
+? Shout a warning: let him run
+> He runs. The Pale let him. Behind the heir, Ruuvatan sets down his cup very gently, which is worse than anything he could have said.
+== In the morning
+> If they ate. His chair is empty. The cloth is stained. His horse is in the laurel, and somebody will find it. What will the island say happened to him?
+? He drowned at the landing (leave his cloak on the rocks)
+? He fell into the barranco riding at night
+? The runaways in the high ravine took him (soldiers will go up)
+> Two days later the soldiers come down the ravine path with one of the three roped at the neck, Oren’s sister’s boy, and two shapes wrapped in goatskin over a mule. At Olvunsa nobody looks at the heir. Oren Clay stands in the door of his house until they have gone past.
+? Say nothing
+== Before the judge
+> If too many of the King’s men are lost. The judge sits under the rollo where Alcaraz sat. The heir is brought down from their house at dawn. He reads: King’s men gone into the woods by night, at your invitation; an empty grave; a horse with its bridle bitten through.
+@ THE JUDGE | | “What do you say?”
+? Run for the Quiet Hearth: the Pale will hide you
+? Call your witnesses: the King’s own officials
+? Ask Ruuvatan to turn you before they hang you
+? Say nothing, and take what comes
+> They hang the Steward’s heir from the rollo at noon. Fray Tomás says the words. Up in the woods, the Pale lay one more place at the table.
+== The Quiet Crown
+> An ending. If every seal of the King’s is in the hands of someone Ruuvatan owns.
+"A year of letters goes to La Laguna and Seville in a careful hand: the datas are in order, the parish registers are complete, the island is poor and loyal and not worth a ship. No ship comes. The King’s flag still flies over the casa fuerte, and nobody on the island answers to it."

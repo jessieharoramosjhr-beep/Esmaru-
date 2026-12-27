@@ -1,0 +1,42 @@
+source: docs/CAVE-DIALOGUE.md
+~ CUT FROM THIS DRAFT | On 23 December 2026 Jessie cut the random visions, the car chase and the coins paid for people. The lines for those are left out here. What remains is a first draft, and nobody has said yes to it line by line.
+== How the cave speaks
+* Every Keilan statement says how the speaker knows it. The cave only ever uses the ending -ruu, "known from the dead, from custom, or from someone eaten". It never says -tha, "I saw it". Keilan speakers notice, and it frightens them.
+* It knows everyone's true name and says it.
+* It answers in the language of the person who went in, and in that person's own voice.
+* Real languages of enslaved people are named and never invented. Without a speaker, their lines appear only as meaning.
+== Coming near
+@ YOU | thinking | Nobody fishes this cove. I never asked why.
+@ YOU | thinking | It’s breathing. Caves don’t breathe.
+@@ THE ELDERS | Keilan | remembered | Veesa ma kaala. | Do not open the door.
+@@ THE ELDERS | Keilan | remembered | Humeisa aulin vasta. | Keep the lamp lit tonight.
+@@ THE ELDERS | Keilan | asked, never answered | Hai tesa tolilne? | Who went in here?
+== Inside
+@ YOU | thinking | Someone’s standing at the mouth behind me.
+@ YOU | thinking | Say something. Anything. So it’s not this quiet.
+@@ THE CAVE | Keilan | | Si aikoruu. | You came.
+@@ THE CAVE | Keilan | | Ne si tensiruu. | I know you.
+@@ THE CAVE | Keilan | to an heir or a child, on a later visit | Si inun esen oriline? | Do you remember your mother’s true name?
+> Then it says the name.
+== Someone is carried to the mouth
+@@ A KEILAN | Keilan | | Ma! Ma! Ne nen kivo hulon! | No! No! I’ll call my child!
+@@ A KEILAN | Keilan | | Si nen esen ma tensi. Si ma hula. | You don’t know my true name. You cannot call me.
+@@ A CASTILIAN | Castilian | | ¡No, por Dios, no! ¡Tengo hijos! | No, for God’s sake, no! I have children!
+@@ THE FRIAR | Latin | to the cave, not to you | Vade retro. | Get back.
+== The cave answers in their voice
+@@ THE CAVE | Keilan | saying the person’s true name first | tamoki nuvilruu. | has come home.
+@@ THE CAVE | Castilian | | No hay nadie. Los árboles hablan. | There’s no one. The trees are talking.
+@@ THE CAVE | Latin | | Nemo me quaerit hic. | No one looks for me here.
+@@ THE CAVE | Keilan | if anyone is near enough to hear it | Ne molilruu. | I have eaten.
+== The people who saw
+@@ A CASTILIAN | Castilian | | ¡Asesino! ¡Lo ha echado al agujero! | Murderer! He threw him into the hole!
+@@ A KEILAN | Keilan | | Si talo humenki nomiltha! | You gave a person to the dark! I saw it!
+@@ AN ELDER | Keilan | once, alone with you | Ko tesen tamaruli ma thekeruu. Si thekiltha. Ne si ma vaise. | That stone, the elders never looked at it. You looked. I will not share a table with you.
+@@ THE FAMILY | Castilian | at your door, days later | ¿Lo has visto? Dicen que fue hacia la cala. | Have you seen him? They say he went toward the cove.
+== Afterwards
+@ YOU | thinking | They were alive a moment ago. They are alive somewhere.
+@ YOU | thinking, later | It gets easier. That should frighten me more than it does.
+@@ A VOICE AT THE DOOR | Keilan | in a dream that night | Veesa kaala. | Open the door.
+== Open
+o The cave's voice: many voices at once, everyone it has taken, or one?
+o Who is the figure at the mouth?

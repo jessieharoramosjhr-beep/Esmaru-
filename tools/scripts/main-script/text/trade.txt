@@ -1,0 +1,44 @@
+source: docs/scripts/lisuna/day-02/the-trade/dialogue.md, docs/scripts/lisuna/day-02/the-trade/README.md
+== Carrying it down
+> Day two, her own time. Lisuna has killed a goat on the high slope and carries it down on her shoulders. Three doors are open to her. Only one is her own people’s way. She can take any of them, or none.
+|| The door | Who | What it is
+|| Home | Ralena and Willa | They cut a kill for the hearths. Sharing, not selling.
+|| Dara’s hearth | Dara | A Keilan barter that goes around her mother.
+|| The landing | Diego | A man with coins, who does not care whose island it is.
+~ WHY IT MATTERS | The island is not hers to sell. Any sale counts against her, whoever buys. Sharing does not.
+== Home
+> Ralena finds the mark of the stone on the goat.
+@@ RALENA | Keilan | finding the mark of the stone | Keremi thunsiltha. Kehi, kivo. | A goat, killed. I see it. Good, child.
+-- Player action: give it to the hearth
+@ LISUNA (thought) | only if something is already pulling at her | I gave it up at the door and it stopped being mine. It felt like putting something down.
+-- Player action: ask for supplies
+@ RALENA | Keilan pending; she gives without looking | Take the flint. Bring the next one home too.
+@ RALENA | Keilan pending; if the shelf is empty | There is nothing to spare, kivo. Next time.
+== Dara’s hearth
+> Dara at her door, the ferry knots in her hands.
+@ DARA | Keilan pending | What do you want for it, Lisuna?
+-- If she asks for more
+@ DARA | Keilan pending; a flat no | That is what it is worth, Lisuna. We are not Castilians.
+-- If she takes the cord
+@ LISUNA (thought) | | Dara takes it at the door and gives me a coil of her good cord. She doesn’t ask why it isn’t going to Mother.
+== The landing
+> Daylight. Diego looks up from the crates, looks her up and down, then looks at the goat. His coins are counted without looking at her.
+@@ DIEGO | Castilian | looking her up and down, then the goat | ¿Cuánto? | How much?
+-- Player action: ask for more
+@@ DIEGO | Castilian | the first time; waves a hand | Bueno, bueno. Uno más. | All right, all right. One more.
+@@ DIEGO | Castilian | the second time; laughing, and gives it | ¡Ladrona! | Thief!
+@@ DIEGO | Castilian | flat | Así está bien, o nada. | That or nothing.
+@ LISUNA (thought) | the third time | He waves me off and turns his back. I stand there with the goat on my shoulders like a fool.
+-- If she offers one bundle for goods
+@@ DIEGO | Castilian | | ¿Por uno? No. | For one? No.
+-- If she takes his coins
+@ LISUNA (thought) | | He counts the coins into my palm, each with their king on it. He doesn’t look at me while he does it.
+-- If she takes the knife
+@ LISUNA (thought) | | The one with the beard weighs it with his eyes and gives me a small knife for it. He laughs at something. I don’t look back up the beach.
+-- If she sells only part
+@ LISUNA (thought) | | I still have the rest on my shoulders.
+~ CONTINUES IN PART TWO | Who is standing behind Diego at the watch, by what happened in the woods, is written and not built. See The Trade: at the Landing.
+== The third morning
+> At first light Dara brings a jug of milk to Ralena. That is how Mother learns the goat never reached the flat stone.
+@ DARA | Keilan pending; a jug of milk, to Ralena | For the goat.
+@ RALENA | Keilan pending; quietly, not looking up from the bread | Ivo saw you at the landing. With a goat on your shoulders, and you came back without it. The island isn’t ours to sell, kivo. Not to them. Not to anyone.

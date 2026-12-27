@@ -1,0 +1,26 @@
+source: source/main/011-phase-2c-v54-the-face-scan.js
+== The tally
+> The table is cleared. Kellan turns the page back.
+"The tally claims another portion was served here. The people who actually came to supper remember otherwise."
+> One portion left the chest after the table was served. Mateo can ask whoever stayed to clear up, look for the parcel, or leave it alone. Who took it changes from game to game.
+== What the witnesses saw
+@ A WITNESS | saw it taken | I saw them lift a loaf from the chest after we had all eaten. Not a bowl. A whole loaf.
+@ A WITNESS | saw it put down | I saw them set a tied parcel down, after dark.
+@ SOMEBODY ELSE | | I had my back to the chest. Ask whoever was carrying the bowls.
+@ SOMEBODY ELSE | | I was looking at the trees, not the bread. Something stood at the edge of the light all evening.
+@ THE ONE WHO TOOK IT | | I was stacking bowls. Ask Kellan. He never stops counting.
+> In the dark by one of the houses: one real loaf, tied in cloth. The knot is fresh. The tag belongs to a household.
+== Ask with evidence
+-- If he accuses the wrong person
+@ THE WRONG PERSON | | You are wrong about me. Find out what actually happened.
+-- If he has no proof
+@ THE ONE WHO TOOK IT | | You have a question. You do not have evidence. Read the tally and find out who handled the parcel.
+-- If he can prove it
+@ THE ONE WHO TOOK IT | | I took it. You have the tag and the count. The people who lived here before your charter still need to eat.
+? Correct the public account.
+? Acknowledge it privately; protect the household name.
+? Leave the false count in the book.
+|| What he does | What they keep
+|| Corrects it in public | “The supper account was corrected in front of witnesses.” Kellan warms to him; the one who took it does not.
+|| Settles it quietly | “The newcomer kept my name out of the book.”
+|| Leaves it false | Kellan: “My supper tally was left wrong on the newcomer’s word.”

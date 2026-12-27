@@ -1,0 +1,39 @@
+{
+ "label": "E S M A R U   /   27 DECEMBER 2026   •   LANGUAGES AND THE SECOND SHIP",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Language-Brief.pdf": {
+   "title": "A dictionary and a checker for each language",
+   "sections": [
+    ["Asked for", "Jessie, 27 Dec: “Create a dictionary for each language.” Then: “the original language has a word, grammar, and sentence checker, translate that for the different languages too, so that they all have one as well.”"],
+    ["Seven dictionaries", "Saro 423 words, Tálo 435, Hiromb 431, Keilan 546, Bigbaka 388, Vaana Nasi 363, Tolvaana 113. Both ways, with how each language works, sentences and names. They are in docs/languages, each with a PDF for a phone."],
+    ["A checker for every one", "node tools/tongues/check.cjs, then the language and the sentence. It reads the words, the grammar and whether it says what the English says, and answers RIGHT, LOOK, WRONG or CAN’T TELL, with the reason. The rules are this brief’s own. Guide: docs/LANGUAGE-CHECKERS.md."],
+    ["49 new meanings", "Made in Saro, Tálo and Hiromb at the same time, out of words each already has: sail, landing place, thirsty, to braid, a list of names, trader in people, longing for home, the Castilians. They carry a dot in the dictionaries and wait for Jessie’s yes."],
+    ["Grown while writing", "Jessie, 27 Dec: “As you write the scripts for the mainland people, make sure to like develop their languages as you do that.” The first script to do it is The Names on the List. It adds Saro’s long greeting, which asks after the mother, the children and the field one by one, and shows that Saro has one word, kooru, for lord and for master."],
+    ["Checked against real languages", "The mainland languages are invented and must take no word from a real one. All 1,289 words were compared with twelve real languages. None of the new words is a real one. Six from this brief are, or nearly: Tálo lò (go), wá (come) and gbè (put), Saro fuuye (light) and taange (hot), Hiromb nan (how). Nothing is changed until Jessie decides. No list was found for Mandinka, Serer, Temne, Igbo, Fon or Jola."]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "The Names on the List: the second ship, a draft",
+   "sections": [
+    ["Where it is", "docs/scripts/mateo/ash-vale/the-names-on-the-list. A draft for Jessie to read. Not built and not recorded. It plays as Mateo the day after the opening chapter, on every route."],
+    ["Decided by Jessie, 27 Dec", "The ship comes right behind Mateo’s. It got lost, “but they eventually reached there.” It brings the first settlers and about four enslaved people who are characters. Ndambi and Yusuf are on it; Hesa and Tavi are not. Yusuf’s family held somebody enslaved in Granada, and Ndambi finds out later."],
+    ["What the player does", "Carries water up and down a beach, chooses who drinks first, learns how a greeting is answered in Saro, says whether a dead woman’s name goes in the company’s Book, and decides who sits up with a man who knew the real Don Álvaro."],
+    ["What it is about", "A name on a paper is not a name. Ndambi is Catalina on one, Yusuf is Miguel, Mateo is Don Álvaro, and a girl in Granada was called Mubaraka by the man who owned her. Nobody in the scene says so."],
+    ["Proposed, not decided", "Twenty-three on the list and seventeen ashore; Sakuna, who died on the way; Nuño the farrier, and Gil’s offer to sit with him; Ndambi knowing that Mateo is not Don Álvaro; the girl who brought the water. The full list is in the script’s README."]
+   ]
+  },
+  "Esmaru-v1.10-Mainland-Peoples-Brief.pdf": {
+   "title": "Ndambi and Yusuf in their first script",
+   "sections": [
+    ["The script", "The Names on the List: the day they land, and two scenes some weeks on. A draft for Jessie. Four people are held: Ndambi, Yusuf, a Tálowe weaver and a woman from Pelu. Jessie names the last two."],
+    ["Ndambi", "She will not drink until she and Mateo have greeted each other. She gives the friar the dead woman’s name, Sakuna, and keeps her own. A Ndasaro gives a name to somebody who has earned it."],
+    ["Yusuf", "Decided by Jessie, 27 Dec: his family held somebody in Granada, and Ndambi finds out later. Enslaved women from across the Sahara did the housework in Granada from the 1200s to the 1400s. He was a child and never asked the girl’s name. What was done to him does not cancel it, and it does not make what was done to him any less."],
+    ["Neither is let off, neither is the villain", "Ndambi comes from a country whose lords sell people for horses, and in her language lord and master are one word. She had never thought it strange. Nobody in the scene says who is worse. It is not forgiven."],
+    ["Three goodbyes", "Ndambi’s river mother keeps the drowned, but not the ones taken by ships, so she has nobody to give Sakuna to. The weaver lends her Osàme, the woman from Pelu lends her the tide. This is where Ma Osaro, the sea mother of the quarters, begins."],
+    ["How it is shown", "No scene in the hold and no memory of it. What the four were given to drink is said once, as a list. Straight backs, a joke, a weave worth looking at."]
+   ]
+  }
+ }
+}

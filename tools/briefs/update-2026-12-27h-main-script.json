@@ -1,0 +1,91 @@
+{
+ "label": "E S M A R U   /   27 DECEMBER 2026   •   THE MAIN SCRIPT",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "The Main Script: the whole story in one book",
+   "sections": [
+    [
+     "One book, made from the scripts",
+     "Every script is now in one book, in the order it plays: docs/scripts/main-script, as a PDF and a Word file, 429 numbered pages with a full contents. Jessie asked for “the full script with all of the scripts compiled into one story”."
+    ],
+    [
+     "Its four parts",
+     "The Story: 79 chapters in twelve acts, everything that is in the game. Unfinished Scripts: 11, U1 to U11, each with where it belongs and what it still needs. Concepts for Later Story: 15, every line marked Decided, Proposed or Open. Find Anything: who speaks where, where every script stands, what still clashes, and what was left out."
+    ],
+    [
+     "Clashes it brought to light",
+     "How Don Álvaro died is told three ways: a fall from the wagon, the wagon rolling over him, and a fever. What happened to Oswin is told three ways. The first Pale are six castaways with a barrel in the heir’s time, and men who walked into the cave after a city in the story Jessie approved on 23 December. Convict ships from London and Le Havre come centuries too late. Both versions are printed until Jessie chooses."
+    ],
+    [
+     "Scenes that still narrate",
+     "The endings, The Weight of a Name, the waking lines of The Bite Night and two of Lisuna’s open-day scenes were written before Jessie’s rule that captions are only what somebody says, or a small thought of hers. They need to be shown instead."
+    ],
+    [
+     "Waiting for Jessie",
+     "The list is in the book, under Still to Settle and in concept C15. Nothing in it was decided for them."
+    ],
+    [
+     "Change the script, not the book",
+     "The book is made from the scripts. Edit a script in its own folder, then run python3 tools/scripts/main_script.py. How to add a new one: tools/scripts/main-script/README.md."
+    ]
+   ],
+   "fixes": []
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "The Main Script",
+   "sections": [
+    [
+     "One book, made from the scripts",
+     "Every script is now in one book, in the order it plays: docs/scripts/main-script, as a PDF and a Word file, 429 numbered pages with a full contents. Jessie asked for “the full script with all of the scripts compiled into one story”."
+    ],
+    [
+     "Its four parts",
+     "The Story: 79 chapters in twelve acts, everything that is in the game. Unfinished Scripts: 11, U1 to U11, each with where it belongs and what it still needs. Concepts for Later Story: 15, every line marked Decided, Proposed or Open. Find Anything: who speaks where, where every script stands, what still clashes, and what was left out."
+    ],
+    [
+     "Change the script, not the book",
+     "The book is made from the scripts. Edit a script in its own folder, then run python3 tools/scripts/main_script.py. How to add a new one: tools/scripts/main-script/README.md."
+    ],
+    [
+     "Checking it",
+     "python3 tools/scripts/main_script.py --check says whether any script is missing from the book and lists every line that isn’t word for word in its source. The builder lays the book out twice and stops if the page numbers don’t settle."
+    ],
+    [
+     "When an unfinished script is built",
+     "Move its line in tools/scripts/main-script/book.py from UNFINISHED to STORY, take out its signpost, and make the book again. Scenes written straight into the code need a copy in tools/scripts/main-script/text, or the book won’t have them."
+    ],
+    [
+     "Clashes it brought to light",
+     "How Don Álvaro died is told three ways: a fall from the wagon, the wagon rolling over him, and a fever. What happened to Oswin is told three ways. The first Pale are six castaways with a barrel in the heir’s time, and men who walked into the cave after a city in the story Jessie approved on 23 December. Convict ships from London and Le Havre come centuries too late. Both versions are printed until Jessie chooses."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Language-Brief.pdf": {
+   "title": "Every line in one book",
+   "sections": [
+    [
+     "One book, made from the scripts",
+     "Every script is now in one book, in the order it plays: docs/scripts/main-script, as a PDF and a Word file, 429 numbered pages with a full contents. Jessie asked for “the full script with all of the scripts compiled into one story”."
+    ],
+    [
+     "Reading a line",
+     "The name, the language and how it is said; then the words as spoken; then the English, which is the caption. A line marked “Keilan gloss” or “Keilan pending” has only its meaning so far. The Keilan still has to be written."
+    ],
+    [
+     "Finding a voice",
+     "Who Speaks Where, at the back, lists every named person with the number of their lines and every chapter they speak in. Where Every Script Stands says what is recorded and what is still to record."
+    ],
+    [
+     "Spelling and sounding out",
+     "The spelling tables, the ElevenLabs sheets and the sounded-out Castilian stay in each script’s own folder."
+    ],
+    [
+     "Change the script, not the book",
+     "The book is made from the scripts. Edit a script in its own folder, then run python3 tools/scripts/main_script.py. How to add a new one: tools/scripts/main-script/README.md."
+    ]
+   ]
+  }
+ }
+}

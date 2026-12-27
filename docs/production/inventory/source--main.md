@@ -199,7 +199,7 @@
 | [source/main/055zzz7d-dress.js](../../../source/main/055zzz7d-dress.js) | 146962 |
 | [source/main/055zzz7e-hair-set.js](../../../source/main/055zzz7e-hair-set.js) | 9866 |
 | [source/main/055zzz7j-heirs-face.js](../../../source/main/055zzz7j-heirs-face.js) | 9008 |
-| [source/main/055zzz7k-wear.js](../../../source/main/055zzz7k-wear.js) | 63756 |
+| [source/main/055zzz7k-wear.js](../../../source/main/055zzz7k-wear.js) | 63762 |
 | [source/main/055zzz7l-mateo.js](../../../source/main/055zzz7l-mateo.js) | 44701 |
 | [source/main/055zzz7m-tailor.js](../../../source/main/055zzz7m-tailor.js) | 24681 |
 | [source/main/055zzz7n-beard.js](../../../source/main/055zzz7n-beard.js) | 82972 |

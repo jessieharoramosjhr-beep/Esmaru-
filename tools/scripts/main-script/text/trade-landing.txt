@@ -1,0 +1,51 @@
+source: docs/scripts/lisuna/day-02/the-trade/dialogue.md, docs/scripts/lisuna/day-02/the-trade/README.md
+== Why the landing is the hardest door
+The crew keep Hesa and Tavi at the watch beside the landing. Selling there means selling food to the men who hold them, in front of them. Who she finds there, and how they look at her, depends on what she did in the woods.
+== She hasn’t met them, or walked past
+> Two girls in servant clothes carry water behind the crates. One leans on a barrel, sick. Neither looks up.
+> If Lisuna says anything at all, Hesa’s head turns at the Keilan. Nothing more. The woods come later.
+== She listened, and went when Tavi told her to
+> Tavi sees the goat on her shoulders and gives one small shake of the head: not here. Hesa looks at the goat, not at her. The trade runs as normal.
+-- If Lisuna walks toward them
+@@ TAVI | Castilian | hissed; afraid, not angry | ¿Estás loca? Vete. | Are you mad? Go.
+== She grabbed Hesa
+> Tavi is carrying water past the crates when Diego asks his price. She speaks to him without being asked. She risks a slap for it, only to send Lisuna away.
+@@ TAVI | Castilian | to Diego, unasked; she does not look at Lisuna | Esa carne lleva días al sol, señor. | That meat’s been in the sun for days, sir.
+@@ DIEGO | Castilian | he sniffs the meat anyway | ¿Y a ti quién te ha preguntado? | And who asked you?
+> His first offer drops by a bundle, and he will not be pushed: one counter and he waves her off.
+@ LISUNA (thought) | she catches “carne” and the look | The one who hit me. She wants me gone from here more than he does.
+-- If Hesa looks at Lisuna
+@@ TAVI | Castilian | turning her sister away by the sleeve | No la mires. Por ella casi nos matan. | Don’t look at her. She nearly got us killed.
+== The crew saw her with them, and Tavi denied her
+> The crewman from the clearing is at the watch. He knows her face.
+@@ CREWMAN | Castilian | matter-of-fact, as in the woods | Tú. Te vi en el bosque, con estas. | You. I saw you in the woods, with these two.
+@@ CREWMAN | Castilian | to Tavi | ¿Y dices que no la conoces? | And you say you don’t know her?
+@@ TAVI | Castilian | too quickly, again | No, señor. | No, sir.
+@ LISUNA (thought) | | If I say one word to them, he’ll know she lied.
+-- If she speaks one word of Keilan to them
+> Tavi’s lie is caught, and Tavi pays for it later, out of sight. No spectacle. The next time Lisuna sees her, she moves stiffly.
+-- If she only trades and goes
+> The lie holds.
+== She followed them and found the watch
+@ LISUNA (thought) | on the way down | They keep them by the watch. Twenty steps from where he counts his coins.
+> Tavi is as she is when Lisuna listened, or when she grabbed Hesa, by what she remembers.
+== The sisters ran
+> The watch is empty and the crew are short-tempered.
+@@ DIEGO | Castilian | short-tempered | ¿Has visto a dos muchachas? Vestidas como nosotros. | Have you seen two girls? Dressed like us.
+@@ DIEGO | Castilian | puts a coin on the crate | Hay moneda para quien las encuentre. | There’s coin for whoever finds them.
+@ LISUNA (thought) | | He wants to buy them back from me, like the goat.
+? Shake her head.
+? Say nothing.
+? Point to the trees.
+~ JESSIE TO DECIDE | Pointing sells people. The proposal is that it weighs like a betrayal, the worst sale on the island.
+== The woods went wrong
+> She fought the crew and was killed or taken. There is no trade; this branch does not exist.
+== The third morning, after a landing sale
+@ LISUNA (thought) | at breakfast | I saw them at the watch. I sold to him anyway.
+== What each of them keeps
+|| Who | When | What they keep
+|| Tavi | She listened, and sold | “She came with a goat and did not look at us. Good.”
+|| Tavi | She grabbed Hesa, and sold | “She sold them food. The men who beat us ate it.”
+|| Tavi | Denied her; Lisuna kept quiet | “She held her tongue. Once.”
+|| Tavi | Denied her; Lisuna spoke | “She spoke to us in front of him. I paid for her.”
+|| Hesa | Any of them | “The girl from the tree came to the landing. Tavi would not let me look.”

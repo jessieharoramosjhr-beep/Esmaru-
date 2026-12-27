@@ -1,0 +1,28 @@
+source: source/main/045-the-island-atlas-one-painted-map-for-the-corner.js
+> An heir of Keilan or African family can try to become someone else on paper.
+== At the font
+@ FRAY TOMÁS | | “You want to be baptised again, under a saint’s name, and live as a Christian of two hearths? The soul has no colour, my child.”
+> He looks at the heir’s face a moment too long.
+@ FRAY TOMÁS | | “The Book takes a little longer for some souls than for others.”
+> The heir must live the Castilian life for a number of days: no words of their own people where Castilians can hear. He asks more days of a darker face than of a lighter one. He does not say why. Everyone knows why.
+@ FRAY TOMÁS | on the way | “Keep to the Castilian tongue in company, come to Mass, and the Book will follow your soul.”
+== Or from the notary
+> Mena dries his pen on his sleeve.
+@ ANDRÉS MENA | | “A clean line, of two hearths, on a page nobody reads twice?”
+@ ANDRÉS MENA | naming his price | “Forty coins, and if anyone asks, you were baptised at Gáldar in a year when their book burned.”
+@ ANDRÉS MENA | instead, if the heir knows his secret | “You know about my blank page. I suppose that is my price, then.”
+== Figs at the fountain
+> In the square at Tavikeila a voice calls the heir’s old name. It is one of their own family, with a bundle of figs. Ana Vale and two of the Tavikeila women are at the fountain. They turn, and look.
+@ ANA VALE | | “Who is that? Someone who works for your family?”
+? “I do not know them.”
+> The figs go back into the bundle. The heir’s kin walk out of the square without looking back. Ana nods, satisfied. That night, from the hill, nobody calls the heir’s name.
+? “My family.” And take the figs.
+> An embrace in front of the fountain. Ana’s face closes like a shutter. By evening all Tavikeila knows exactly where the heir comes from.
+? Say nothing, and walk away
+> The figs are set down on the fountain’s edge and left there. Ana says something the heir is meant to hear.
+== Coming back
+@ ONE OF THE FAMILY | if the heir denied them | “You said you did not know us. In front of Ana Vale.”
+> A long silence.
+@ ONE OF THE FAMILY | | “Sit three nights at the fire. Eat what we eat. Speak as we speak. Then we will see whether we know you.”
+@ ONE OF THE FAMILY | if the heir owned them. They make room by the fire. | “So the Book did not fit you after all. Sit. Eat. Speak properly.”
+? Sit at the fire

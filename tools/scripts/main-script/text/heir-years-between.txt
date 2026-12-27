@@ -1,0 +1,37 @@
+source: source/main/041-outlaw-v119-1.js, source/main/043-live-v119-3.js
+~ HOW THIS PART WORKS | When the founder dies and leaves a grown child, that child can take up the story, eighteen years on. This is a whole further act, and it is in the game now. The valley has become a Castilian island with towns, a mill, a law court and an old wrong underneath all of it.
+== After the founder
+"He is dead. The vale, its people and what was done here pass to whoever comes next."
+"A child takes up the story when they are grown. The vale goes on in the years between, and you will see what it became."
+== What the years made
+> The heir is told what happened to the people the founder knew. Only what is true in your story is said. Some of the lines:
+"The Keilan buried them. Willa went last but one, in her own house, with the lamp lit at her door."
+"The kept mark held. Fray Tomás climbed to Olvunsa on feast days, and they fed him and sent him down before the cloud."
+"It is poor: bark bread, and laurel honey traded away for salt."
+"Most Keilan children in the vale answer their grandparents in Castilian now."
+"Gil is still here, greyer, still selling logs. He watched you grow up the way a man watches a debt."
+"Gil is gone. Unpaid, he sold the founder’s real name to the Crown for silver and left on a ship. The Crown kept the charter, and a file."
+== If you begin the game here
+> Starting in the heir’s time, the game first asks three questions about the father.
+|| Question | One answer | The other
+|| What happened to the Keilan? | The forest deal. He took a house and traded it for their lives. That family went deep into the woods and built Olvunsa. Nobody follows them. | They stayed, under his law. The Keilan kept to the vale, written below the settlers in the friar’s book.
+|| What law did he keep in the quarters? | Tongues allowed, a little pay. The held could save their price and buy a carta of freedom. Their children took up island Castilian. | Tongues banned, no pay. No way out but running. In the quarters a creole became the children’s first tongue.
+|| Who is the heir? | His daughter or son, born to a settler wife. Teresa Lugo came on the second ship. | His daughter or son, of two hearths. Their mother is Keilan, and married him by her own choice.
+== The other half of the chest
+> The heir rides to the villa, goes down to Olvunsa, finds Tavikeila, and then finds Gil, who was there when the house was taken.
+@ GIL | | “So you’re the steward now. You have his walk. Not his name, thank God.”
+? “What do you mean, not his name?”
+@ GIL | | “He came off that boat as Don Álvaro de Lerma, the man in the friar’s book. Don Álvaro died of fever on the road to the port. Your father was Mateo Arnal, a muleteer’s son, and he and I took two of the king’s wagons. He owed me half a chest when he died. Dead men don’t pay.”
+@ GIL | instead, if the founder paid him | “He paid me my half in the end, coin by coin, and my silence came with it. A silence is not left in a will.”
+? “Here. His debt is mine.”
+@ GIL | | “Half a chest is more than that. But it’s a start, and you started it. That buys my mouth for a while.”
+@ GIL | if the founder paid him before | “Cheaper than his. You learn fast.”
+@ GIL | if you only promise | “A promise from an Arnal. I have had one of those before.”
+? “Tell no one, and I will see you right.”
+@ GIL | | “See me right before winter, steward. Charters burn faster than logs.”
+? “My father is dead. So is his debt.”
+@ GIL | | “Debts don’t die. They change hands. Like charters.”
+@ GIL | if the founder paid him | “Then I am a free man with a story. Ships carry letters.”
+? “Not now, Gil.”
+@ GIL | | “Not now. Your father liked not now too.”
+~ TO SETTLE | Gil says here that Don Álvaro died of fever on the road. The opening film shows him pulled from the wagon, and the memory at the ford tells it a third way. Gil may be lying to the heir; if so, nothing in the script says it yet.

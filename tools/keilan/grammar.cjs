@@ -267,5 +267,5 @@ module.exports = function grammar(lex, add, names) {
     if (m && m.bad.length) v = Math.max(v, 2);
     return {keilan: k, english: en || null, verdict: rank[v], parts, meaning: m};
   }
-  return {parse, parses, sentence, line, literal, clean};
+  return {parse, parses, sentence, line, literal, clean, SAME, IRR, SMALL, stem, english};   // the English side is shared with tools/tongues/grammar.cjs
 };

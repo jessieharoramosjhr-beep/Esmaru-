@@ -1,0 +1,59 @@
+source: source/main/036-home-arrival-v118-6.js, source/main/034-story-v118.js
+~ HOW THIS CHAPTER WORKS | The Dark Path is what happens if the company takes the valley by force instead of asking. It is one of the two roads the game can go down. The scenes are told from the side of the people it is done to.
+== Your house for your lives
+> The company holds a man or woman of the valley, and wants their house. They keep very still.
+@ THE ONE WHO IS HELD | | “You want (the house). Say what you give for it.”
+? “Your house for your lives. Go deep into the woods and build there. Nobody follows you.”
+> They look at the rope, then at you, for a long time.
+@ THE ONE WHO IS HELD | | “We go. The freed go with us, all of them; you will not keep them here to be sold again. If you follow us, the bargain is over, and the island will remember who broke it.”
+? “What will you need?”
+@ THE ONE WHO IS HELD | | “Nothing from you. The woods feed whoever knows them. Let me carry what I can.”
+? “Not today.”
+@ THE ONE WHO IS HELD | | “Then I am still here, and so are you.”
+== This vale belongs to Castile now
+> After the house is taken, any of the free Keilan answers the man who took it.
+@ ONE OF THE FREE KEILAN | | You sleep in (the house) now. (The family) built that roof.
+@ ONE OF THE FREE KEILAN | if someone is still held | Where is (name)? Do not tell me. I know which door.
+@ ONE OF THE FREE KEILAN | | Say what you want, boat man, and go.
+@ ONE OF THE FREE KEILAN | | You came with a paper. We were here before the paper.
+@ ONE OF THE FREE KEILAN | | I am not afraid of you. I am tired of you.
+? “This vale belongs to Castile now.”
+@ ONE OF THE FREE KEILAN | | Then Castile can come and take it, one of us at a time. That is what you are doing.
+@ ONE OF THE FREE KEILAN | | Castile is a word on your paper. The vale is a place. Only one of those bleeds.
+? “Bring food to my door each morning, and nobody else is taken.”
+@ ONE OF THE FREE KEILAN | | And when the food runs out, who do you take then? I will bring it. Do not mistake it for anything else.
+? “Go home.”
+@ ONE OF THE FREE KEILAN | | Home. You say that word like it is yours to give.
+@ ONE OF THE FREE KEILAN | | I would. You are sleeping in it.
+== Sell them to my hearth
+> One of the Keilan comes with a cloth bundle under one arm, for someone who is held.
+@ ONE OF THE FREE KEILAN | | “Sell (name) to my hearth. (The price) coins’ worth, in amber and cloth. Not to keep. To let go.”
+? “Why (name)?”
+@ ONE OF THE FREE KEILAN | if they are promised to each other | “Because I want to marry a free person, not ask your leave each night.”
+@ ONE OF THE FREE KEILAN | otherwise | “Because nobody should be sold twice. Once is already too many.”
+? “Take the bundle. (Name) is free.”
+> The one who was held does not look at you, only at the one who came.
+@ ONE OF THE FREE KEILAN | | “Come. There is a place at the fire.”
+? “No. (Name) stays.”
+@ ONE OF THE FREE KEILAN | | “Then I will ask again, and again. You will get tired before I do.”
+== I want my paper
+> Someone who is held has saved the price that was paid for them. They count the coins into your hand, one by one.
+@ THE ONE WHO IS HELD | | “(The price). What you paid for me. I want my paper.”
+? “Where will you go?”
+@ THE ONE WHO IS HELD | | “Somewhere I can hear my own name said out loud.”
+@ THE ONE WHO IS HELD | if there is a free quarter | “To the free quarters. They have a fire there. I can hear the drums from your field.”
+? “Take the coins. Write the paper.”
+> They fold the paper small and put it inside their shirt.
+@ THE ONE WHO IS HELD | | “I will keep this closer than anything you ever gave me.”
+? “No. Keep saving.”
+> They sweep the coins back into one hand.
+@ THE ONE WHO IS HELD | | “Then I am done saving.”
+== The rope, cut
+> He can cut a woman’s ropes and ask her to stay. Whether she does is hers to decide.
+-- If he was cruel, or she does not want to
+> She rubs her wrists, looks at the door, and goes. She does not look back.
+-- If she stays
+@ HER | | I am staying because I choose it. Remember that.
+@ HER | or | Do not make me sorry for this.
+@ HER | or | My people will call me a traitor. Let them.
+~ TO SETTLE | A captive becoming the wife of the man who took her is hard to read as a free choice, however the scene words it. It is in the game today. Worth a decision: keep it, make it rarer and harder, or cut it.

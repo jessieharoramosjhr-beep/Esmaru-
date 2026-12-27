@@ -1,0 +1,71 @@
+source: source/main/044-customize-v119-3.js
+~ HOW THIS CHAPTER WORKS | The Pale have a table of their own in the woods, the Quiet Hearth. The first of them sits at its head. They speak in the tongue they had, and in the tongues of the people they have eaten.
+~ TO SETTLE | This act was written before Jessie approved the cave story on 23 December 2026. Here the first Pale are six castaways left with a barrel of water and a cross. In the approved story the first Pale walked into the cave after a city that spoke Spanish. The two can be joined, but they are not joined yet.
+== The voices of the dead
+> At night, outside a shut door.
+@@ A VOICE | Keilan | calling the person inside by name | Silvu aatha. Veesa kaala. | It is cold. Open the door.
+@@ A VOICE | Keilan | | Inu? Inu, voi aa? | Mother? Mother, where are you?
+@@ A VOICE | Keilan | | Kaisola ma vasta. Ne aikoon. | Don’t keep the night light. I am coming.
+@@ A VOICE | Castilian | | No me dejes aquí fuera. | Don’t leave me out here.
+== Ruuvatan
+> The first Pale. Sixty-eight years on the island. He sits at the head of the set table with his hands flat on it, the way a father waits for grace.
+@@ RUUVATAN | Castilian | | Íñigo de Varela, de Palos. Así se llamaba la boca que tengo. | Íñigo de Varela, of Palos. That was the name of the mouth I have.
+@@ RUUVATAN | Castilian | | Nos dejaron aquí seis, con un barril de agua y una cruz. El agua se acabó primero. | They left six of us here, with a barrel of water and a cross. The water ran out first.
+> If the heir has no Castilian, he watches them not understand. Then he finds another mouth.
+@@ RUUVATAN | Keilan | | Si Kastila ma vaana. Ena. Nasi Keilan vaana. | You don’t speak Castilian. Yes. Then we speak Keilan, you with us.
+-- On later visits
+@@ RUUVATAN | Castilian | | ¿Otra vez tú? Siéntate. Aquí nadie pregunta de qué casta eres. Solo de qué carne. | You again? Sit. Here nobody asks what casta you are. Only what meat.
+@@ RUUVATAN | Castilian | | Me llamaban Íñigo. La boca que tengo ahora no recuerda cómo se dice. | They called me Íñigo. The mouth I have now does not remember how to say it.
+? Who are you?
+@@ RUUVATAN | Castilian | | Recé tres años. Luego dejé de rezar, y dejé de tener hambre de pan. | I prayed for three years. Then I stopped praying, and stopped being hungry for bread.
+@@ RUUVATAN | Keilan | | Ne tavilma aaruu. Kumoki aikilruu, aan aan. | I am ten people, the dead say. They came to the bowl one by one.
+@@ RUUVATAN | a mainland tongue | in a young man’s voice | Ndoli baa? | Are you at peace?
+> Then he says it again, exactly the same, as if it is the only thing that young man ever said.
+? What do you want from us?
+@@ RUUVATAN | Castilian | | Tu gobernador cuenta a los vivos. Quinientas almas, quiere. A nosotros no nos cuenta. | Your governor counts the living. Five hundred souls, he wants. Us, he does not count.
+@@ RUUVATAN | Castilian | | Escribe que la isla estaba vacía. Yo también escribo. Con otra tinta. | He writes that the island was empty. I write too. In another ink.
+@@ RUUVATAN | Keilan | | Kei si nasi molnoma, nasi si ma molo. | If you feed us, you with us, we do not eat you.
+? Let me sit at your table
+@@ RUUVATAN | Castilian | | Aquí se sienta quien trae de comer. Tres veces. | Here, a seat is for whoever brings food. Three times.
+@@ RUUVATAN | Keilan | if the heir has | Nasi anai vaise. | Let us share the table, you with us.
+> Someone has set a bowl in front of the heir. It is warm. Whatever they do with it, the Pale will remember they sat down.
+== Wenna Moss
+> Mother of Linnet and Tobin.
+@@ WENNA | Keilan | | Nen kivoli tavi. Aan tamosa. Aan olvunsa. | My children: two. One at home. One in the woods.
+@@ WENNA | Keilan | | Esen ma hula. Kei si hula, ne aikoon. | Do not say the true name. If you say it, I will come.
+@@ WENNA | Castilian | in a watchman’s voice | ¡Alto! ¿Quién va? | Halt! Who goes there?
+? Ask about Linnet and Tobin
+@@ WENNA | Keilan | | Tobin tamosa alveruu. Linnet… Linnet ma hula. Kastila kithekeon. | Tobin lives at a hearth, the dead tell me. Linnet… don’t call Linnet. The Castilians will read it.
+== Elin Vale
+> Amara’s mother.
+@@ ELIN | Keilan | | Amara thusan aaka. Kumo noma. | Amara is hungry, I can tell. Give the bowl.
+@@ ELIN | Castilian | | Hija, ven aquí. Hija. | Daughter, come here. Daughter.
+? Ask about Amara
+@@ ELIN | Keilan | | Amara molo aatha. Amara ne ithe. Amara nen kivo aano. | Amara eats. I have seen it. Amara drinks me. Amara is truly my child.
+== Corran Fen
+> Toma’s father.
+@@ CORRAN | Keilan | | Toma ma molo. Toma alve. Ne thusan. | Toma does not eat it. Toma lives. I am the hungry one.
+@@ CORRAN | Castilian | | Leña. Leña. Más leña. | Wood. Wood. More wood.
+? Ask about Toma
+@@ CORRAN | Keilan | | Toma ma molo. Toma alve. Nen thusa Toman ma aa. | Toma does not eat it. Toma lives. My hunger is not Toma’s.
+== Nali bi-Somu, and the soldier
+@@ NALI | her own tongue | | Malon do? Malon do? | Is the water calm? Is the water calm?
+@@ NALI | Castilian | | No, señor. No, señor. No, señor. | No, sir. No, sir. No, sir.
+@@ BARTOLO SÁEZ | Castilian | a soldier of the founder’s watch | Madre. Madre. Hace frío. | Mother. Mother. It’s cold.
+@@ BARTOLO SÁEZ | Keilan | | Veesa ma kaala. | Do not open the door.
+== Born Pale side
+> A child can be born to someone living and someone Pale. The child is cold to the touch and does not cry. Its eyes are already the colour of milk in a dark room. The Pale parent comes to the door before first light and holds out their arms. The heir understands that this was always going to happen.
+? Let them go
+> The Pale give the child a Keilan name. Visited and fed, the child grows up knowing its living parent. Left alone, it comes out of the trees one night as a stranger with their face.
+== If the heir dies of the sickness
+"You die in the ordinary way, and then you do not. The sickness has had you since the bite. Your body lies a long time in the dark, listening to its own heart stop and start."
+"You wake on your face in wet ferns. You are not cold. You are not hungry for bread. Somewhere uphill, in a voice you buried, someone is calling you by the name your mother used."
+-- Living among people again, painted to pass
+@ SOMEONE WHO KNOWS | a friend | “I won’t say it. Don’t make me sorry.”
+@ SOMEONE WHO KNOWS | a friend | “Whatever you are, you kept my family fed. I won’t say it.”
+@ SOMEONE WHO KNOWS | not a friend | “You smell like the treeline after rain. My grandmother taught me that smell. I can forget it.”
+-- At the chapel door
+> The whole town is in the square. The friar has a bowl of holy water and a book.
+? Stand and be blessed
+> The water runs down the painted face and does nothing at all, and the friar looks almost sorry. Or the water hisses, someone screams, and then everyone is screaming.
+? Run for the hollows tonight
