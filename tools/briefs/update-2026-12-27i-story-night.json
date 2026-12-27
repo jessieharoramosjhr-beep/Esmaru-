@@ -1,0 +1,42 @@
+{
+  "label": "E S M A R U   /   27 DECEMBER 2026   •   MATEO'S CHAPTER IN THE STORY LIST, AND THE NIGHT'S LOOK",
+  "footer": "Current direction   /   Earlier editions follow for reference",
+  "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+  "briefs": {
+    "Esmaru-v1.10-Game-Bible.docx": {
+      "title": "Every story mission in Settings → Story, and a night that frightens with her",
+      "sections": [
+        ["What Jessie asked", "“Yes, all story missions” (the Story list). And for Lisuna's night: “That scene should feel scary for the player”; “All of it should feel scary but in its own way”; “The suspense should build up.”"],
+        ["Mateo's chapter", "Settings → Story now lists A Place at the Fire: his fifteen steps, from checking the tracks above the canoe to the report to the neighbours. A step opens once your own story reaches it, and plays from a copy of your own world, kept the moment you got there. Nothing you do in a replay reaches your own story. Two Steps Out is listed too, under The Goat Cliffs."],
+        ["The night's look", "Through Lisuna's night the picture is frightened with her. As her fear rises the colour drains and turns cold, the world sinks darker, the fog comes in, and the dark edges pulse with her heartbeat. Each part has its own: a green-black murk in the woods, a pale still mist in the ravine, a black sea at the tide line, the dark dropping in when the boat shows, the lamp the only warm thing left when she is caught. It lets go slower than it came. Colour always stays."]
+      ]
+    },
+    "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+      "title": "Replays on the pad",
+      "sections": [
+        ["Settings → Story", "Menu → Game menu → Settings → Story. A locked mission is a greyed Locked button. A: the mission, then Play the mission."],
+        ["In a replay of Mateo's steps", "Menu opens the pause with Resume, Settings, Start the mission again and Leave the replay; there is no Save. A save by hand from the shortcuts hub is refused in a replay. Mission complete shows when the step is over: Play it again or Leave the replay."],
+        ["The night", "Reduce Motion stops the heartbeat at the edges; the look itself stays. The heart never pulses more than two and a half times a second."]
+      ]
+    },
+    "Esmaru-v1.10-Development-Notes.pdf": {
+      "title": "Kept copies for replays; NIGHTLOOK16",
+      "sections": [
+        ["Kept copies", "055zzzzx keeps a gzipped copy of the player's world at the first save in each of Mateo's steps and at the start of Two Steps Out, in its own IndexedDB database (esmaru-story16), read only when that mission starts. Replays now wait for the copy to be written before reloading (EsmaruStore.flushStrict). docs/STORY-REPLAY.md."],
+        ["NIGHTLOOK16", "055zzzzz3b: no new pass. It moves the fog, each program's colour uniforms and the sky through setFogU and skyState while NIGHT16 runs. Nothing allocated per frame; idle outside her night. docs/NIGHT-LOOK.md."],
+        ["Tests", "tests/story-mateo.cjs, tests/story-replay.cjs, tests/story.cjs and tests/night-look.cjs pass on the virtual pad. tests/story-steps.cjs (Two Steps Out's replay) was still being fixed when this page was written."]
+      ]
+    },
+    "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+      "title": "The Story list and the night",
+      "images": [
+        ["qa/story-mateo/2-story-list.png", "Settings → Story: Mateo's chapter, A Place at the Fire."],
+        ["qa/story-mateo/3-replay-pause.png", "His pause in a replay: no Save; Start the mission again and Leave the replay."],
+        ["qa/story-mateo/5-complete.png", "Mission complete."],
+        ["qa/night-look/1-tide.png", "The tide line: the sea goes black."],
+        ["qa/night-look/2-crawl-dread.png", "The crawl when a light finds her."],
+        ["qa/night-look/3-caught.png", "Caught: the lamp the only warm thing left."]
+      ]
+    }
+  }
+}
