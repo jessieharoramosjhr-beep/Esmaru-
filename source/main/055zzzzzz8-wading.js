@@ -22,9 +22,28 @@ HH.wading16 = (() => {
     const D = min(d, 1.35), r = min(1, max(0, (v - 1.9) / .7)), k = (1 - r) * max(.42, (.64 - .25 * D) / .64) + r * max(.22, (1.28 - .85 * D) / 1.28);
     return min(k, max(.75, 8.8 * exp(-2.3 * D)) / max(.1, v));   /* the drag grows with the square of the speed, so however hard you run the water sets a limit: about 5.5 m/s at the shin, 3 at the knee, 1 at the waist [G] */
   };
-  /* the arms, w: 0 at the shin to 1 at the waist. To the knee they swing as on land, less and less; deeper the elbows bend and come away from
-     the sides, and the hands ride just clear of the water, the shoulders turning against the hips to push the legs through it */
-  API.arms = (A, w) => { const k = min(1, max(0, (w - .22) / .5)), q = k * k * (3 - 2 * k), keep = 1 - .55 * w, s = sin(A.ph || 0); A.la = A.la * keep * (1 - q) + (.12 + .16 * s) * q; A.ra = A.ra * keep * (1 - q) + (.12 - .16 * s) * q; A.lf = A.lf * (1 - q) + (1.28 + .10 * s) * q; A.rf = A.rf * (1 - q) + (1.28 - .10 * s) * q; A.lz = A.lz * (1 - q) - .42 * q; A.rz = A.rz * (1 - q) + .42 * q; };
+  /* how deep anybody stands, asked by their walk (055zzzzzz1) as they come near; looked up six times a second */
+  const WET = new Map();
+  API.at = (uid, x, y, z, me) => {
+    if (!API.on) return 0; if (me) return SW119.swim ? 0 : API.depth(); const T = performance.now(); let r = WET.get(uid); if (r && T - r.t < 160 && T >= r.t) return r.d; if (!r) { if (WET.size > 300) WET.clear(); WET.set(uid, r = { t: 0, d: 0 }); }
+    r.t = T; const s = sw119Surface(x, y + .3, z); r.d = s == null ? 0 : max(0, min(1.6, s - y)); return r.d;
+  };
+  /* how much higher the foot swings. To the shin people lift it clear of the water, which costs less than pushing it through; deeper that no longer
+     pays and it is pushed, the knee bent more than on land [S: Fantozzi 2015 the knee; G: the heights] */
+  API.lift = d => { const u = min(1, max(0, (d - .26) / .6)); return d < .26 ? .72 * d : .187 - .09 * u * u * (3 - 2 * u); };
+  /* the arms and the trunk, d deep. To the knee they swing as on land, a little less; deeper the elbows bend and come away from the sides, the hands ride
+     just clear of the water, the trunk leans into it and the shoulders turn against the hips to push the legs through */
+  API.arms = (A, d, k) => {
+    let q = min(1, max(0, (d - .42) / .42)); q = q * q * (3 - 2 * q) * k; const s = sin(A.ph || 0), keep = 1 - .3 * min(1, d / .5) * k, up = min(.42, max(0, d - .95));   /* past the waist the elbows rise with the water */
+    A.la = A.la * keep * (1 - q) + (.12 + .13 * s + .5 * up) * q; A.ra = A.ra * keep * (1 - q) + (.12 - .13 * s + .5 * up) * q; A.lf = A.lf * (1 - q) + (1.34 + .10 * s) * q; A.rf = A.rf * (1 - q) + (1.34 - .10 * s) * q; A.lz = A.lz * (1 - q) - (.44 + up) * q; A.rz = A.rz * (1 - q) + (.44 + up) * q;
+    A.T1[0] -= .10 * q; A.H1[0] += .06 * q; A.T1[1] += s * .11 * q;
+  };
+  HH.on('poseBones:pose', function (A, D, dn, o) {
+    try {
+      if (!API.on || !o || !dn || !(A.m > .03) || HH.stride16?.cfg.on === false || S.walk119 === false || o.swimmer16 || o.viewmodel63 || o.armsOnly63 || o.eyes16 || o.fight || o.carry63 || o.corpse63 || o.livingCarried63 || o.hold116 || o.bound63 || o.aim || o.seat || o.ol119 || o.act && o.act.raw) return;
+      const d = o.player63 ? API.at(0, 0, 0, 0, 1) : (WET.get(Number(dn.uid)) || WET.get(dn.uid) || { d: 0 }).d; if (d > .12) API.arms(A, d, min(1, A.m / .22));
+    } catch (e) { fail(e); }
+  }, { id: 'wading16@arms', owner: 'claudeA', order: 1193 });
   /* a body seen from outside is drawn after the sea: the sea has to go over its legs again */
   API.over = () => API.on && !SW119.swim && SW119.surf != null && API.depth() > .03 && running && !bmOn && !IN.on && thirdPerson63() && CAMERA63.dist >= .55;
   { const old = drawViewModel; drawViewModel = function () { const r = old.apply(this, arguments); try { if (API.over()) sw119FilmDraw(); } catch (e) { fail(e); } return r; }; }

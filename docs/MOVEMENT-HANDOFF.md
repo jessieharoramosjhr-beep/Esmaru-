@@ -125,6 +125,15 @@ as bright by night as by day; in first person the two hands met inside each othe
   can be called for anything that touches the sea.
 - See it without a browser: `tools/animation/painter/swim.cjs`. Test: `tests/strokes.cjs`, pictures in `qa/strokes/`.
 
+## 7c. Wading: `055zzzzzz8-wading.js` (`HH.wading16`)
+**What was lacking:** the legs of a body seen from outside were drawn on top of the sea; the water slowed everyone to one fixed share from the knee on, and
+a sprint boost (`043`) ignored it; no ring, splash or drop; at the waist an old rule (`011`) tipped him forward and paddled his arms stiffly in the air.
+- **Depth** is `HH.wading16.depth()`: from the drawn sea to the ground you see the feet on. The ground bodies collide with is made of steps and can be
+  40 cm over the drawn one (task: make the two match).
+- **Speed**: Postacchini 2020 by depth, and a limit from drag for a run [G]. **Arms**: `arms(A, w)`. **Rings, foam, drops**: `foot()`, through `HH.strokes16`.
+- **The sea over the legs**: `over()`; the water film of `038` is drawn again after the body, as for a swimmer.
+- The shore of the test island is steep: shin-deep water is a strip a step or two wide. `tests/wading.cjs` lowers the tide at a knee-deep place instead.
+
 ## 8. Tests of the joined build
 
 25 Dec, on the joined build `257fc82`:

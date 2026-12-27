@@ -809,14 +809,14 @@ function pk119Slope(x, z, vx, vz) { const s = Math.hypot(vx, vz); if (s < .3 || 
   const a = terrainSupport111(x + dx * .45, z + dz * .45, .1), b = terrainSupport111(x - dx * .45, z - dz * .45, .1); if (a == null || b == null) return 0; return Math.max(-1.6, Math.min(1.6, (a - b) / .9)); }
 function pk119Terrain(A, o, who) {
   if (!(A.m > .12) || S.walk119 === false) return; let x, z, vx, vz, wade = 0;
-  if (who === P) { x = P.x; z = P.z; vx = P.vx || 0; vz = P.vz || 0; if (typeof SW119 !== 'undefined' && (SW119.wade || HH.wading16?.on && !SW119.swim && SW119.surf != null)) wade = Math.max(0, Math.min(1, ((HH.wading16?.on ? HH.wading16.depth() : SW119.s || 0) - .2) / .85)); }
+  if (who === P) { x = P.x; z = P.z; vx = P.vx || 0; vz = P.vz || 0; if (typeof SW119 !== 'undefined' && SW119.wade) wade = Math.max(0, Math.min(1, ((SW119.s || 0) - .2) / .85)); }
   else { x = who.x; z = who.z; vx = who.vx || 0; vz = who.vz || 0; try { if (waterAt(x, who.y + .35, z)) wade = waterAt(x, who.y + .85, z) ? .9 : .45; } catch (_) {} }
   const sl = pk119Slope(x, z, vx, vz), k = Math.min(1, A.m);
   if (sl > .05) { A.T1[0] -= .26 * sl * k; A.H1[0] += .1 * sl * k; A.legs[0] += .35 * sl * Math.max(0, A.legs[0] + .1) * k; A.legs[2] += .35 * sl * Math.max(0, A.legs[2] + .1) * k; A.legs[1] -= .25 * sl * k; A.legs[3] -= .25 * sl * k; }
   else if (sl < -.05) { const d = -sl; A.T1[0] += .1 * d * k; A.legs[1] -= .16 * d * k; A.legs[3] -= .16 * d * k; A.lz += .06 * d * k; A.rz -= .06 * d * k; }
   if (Math.abs(sl) > .55) { A.lz += .1 * k; A.rz -= .1 * k; A.lf = Math.max(A.lf, .5); A.rf = Math.max(A.rf, .5); }
   if (wade > 0) { const w = wade * k; A.legs[0] += .55 * w * Math.max(0, A.legs[0] + .15); A.legs[2] += .55 * w * Math.max(0, A.legs[2] + .15); A.legs[1] -= .4 * w; A.legs[3] -= .4 * w;
-    if (HH.wading16?.on) HH.wading16.arms(A, wade * Math.min(1, k * 4)); /* a slow wader holds the hands up as well */ else {A.la += (.55 - A.la) * w; A.ra += (.55 - A.ra) * w; A.lz += (.62 - A.lz) * w; A.rz += (-.62 - A.rz) * w; A.lf += (.75 - A.lf) * w; A.rf += (.75 - A.rf) * w; } A.T1[0] -= .08 * w; A.T1[1] += Math.sin(A.ph || 0) * .1 * w; }
+    A.la += (.55 - A.la) * w; A.ra += (.55 - A.ra) * w; A.lz += (.62 - A.lz) * w; A.rz += (-.62 - A.rz) * w; A.lf += (.75 - A.lf) * w; A.rf += (.75 - A.rf) * w; A.T1[0] -= .08 * w; A.T1[1] += Math.sin(A.ph || 0) * .1 * w; }
 }
 /* ---------- 12. the island has places for all of it (Jessie: "Make sure the world is suitable"; "it's an island full of hills and rocks
    lol and water too"; she chose: add features, keep the land) ----------

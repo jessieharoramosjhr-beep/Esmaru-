@@ -304,7 +304,7 @@ HH.stride16 = (() => {
     F.again = 0; const fresh = !(dt > 0 && dt < .3), act = o.walkActor11410, me = mine(o);
     const dx = fresh ? 0 : x - F.x, dz = fresh ? 0 : z - F.z, d = hypot2(dx, dz), inst = fresh ? 0 : d / dt, fx = -base[8] / F.sz, fz = -base[10] / F.sz;
     if (fresh) { API.stats.resets++; F.L.mode = F.Q.mode = GONE; F.tAnk = -9; F.off = F.offV = 0; F.drop = F.dropV = 0; F.air = 0; F.tm = 0; F.moving = 0; F.m = mvf || 0; F.lastY = y; const v0 = (mvf || 0) > .05 ? (o.spd || 0) : 0; F.vx = fx * v0; F.vz = fz * v0; F.v = v0; }
-    F.t = T; F.x = x; F.z = z; F.y = y; F.d = d; F.dt = fresh ? 0 : dt; F.mx = dx; F.mz = dz;
+    F.t = T; F.x = x; F.z = z; F.y = y; F.wet = HH.wading16 && F.near ? HH.wading16.at(F.uid, x, y, z, me) : 0; F.d = d; F.dt = fresh ? 0 : dt; F.mx = dx; F.mz = dz;
     /* standing on something that moves (a deck, a cart): the feet go with it */
     if (!fresh && (mvf || 0) <= .03 && inst > .5 && F.v < .4) { moveFoot(F.L, dx, 0, dz); moveFoot(F.Q, dx, 0, dz); }
     else if (!fresh && !F.hold) { const k = 1 - exp(-dt * 11); F.vx += (dx / dt - F.vx) * k; F.vz += (dz / dt - F.vz) * k; }
@@ -422,7 +422,7 @@ HH.stride16 = (() => {
       else f.ny += (ng - f.ny) * (1 - exp(-dt * 16));
       ax = x + F.ax * (xa * U + va) + rx * vb; az = z + F.az * (xa * U + va) + rz * vb;
       const way = clamp(hypot2(ax - f.wx, az - f.wz) / max(.05, hypot2(nx - f.wx, nz - f.wz)), 0, 1);   /* the sole follows the line of the ground, a little higher over whatever sticks up from it */
-      ay = lerp(f.oy, f.ny, way) + ank + (SN[6] - ST16.hA) * k * V * (1 + f.vc * 4 * u * (1 - u)) + f.bump * ss(0, .22, u) * (1 - ss(.78, 1, u));
+      ay = lerp(f.oy, f.ny, way) + ank + (SN[6] - ST16.hA) * k * V * (1 + f.vc * 4 * u * (1 - u)) + f.bump * ss(0, .22, u) * (1 - ss(.78, 1, u)) + (F.wet > .03 ? HH.wading16.lift(F.wet) * ss(0, .34, u) * (1 - ss(.58, .97, u)) * V : 0);   /* in water the foot comes up and is put down again (055zzzzzz8) */
       p = SN[2] * k; tt = SN[3] * k;
       if (F.dress) {   /* under a long dress the heel does not kick up: the cloth holds it, and the foot goes forward low */
         const h = (SN[6] - ST16.hA) * k, q = (.25 + .40 * F.r) * ss(0, .3, u) * (1 - ss(.7, 1, u)), c = st16Clear(ST16.hA + h * (1 - q), p * (1 - q), tt); ay -= h * q * V; p *= 1 - q; if (c < .016) ay += (.016 - c) * V * ss(0, .16, u) * (1 - ss(.86, 1, u)); }
