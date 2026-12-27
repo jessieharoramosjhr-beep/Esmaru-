@@ -20,13 +20,13 @@ Isolated LANDING16, the 052 search fallback, stale heir selection cleanup and th
 
 ## 07 · Mateo’s body, linen and body hair
 
-27 Dec · [Codex handoff](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/caf1876f/docs/unfinished-work.md). This release isolates the body work in `b22acee` and the lab and wardrobe test fixes from `b5c2b5fd`. The newer burial, lift and tide code remains in place, including Lisuna’s first-person arms. Work on eyes, mouths and haircuts stays on [PR 12](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/12).
+27 Dec · [Live on main](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/eb54241a0a30abcbaef4a0ecaee1f978a741fbfe) · [Codex handoff](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/caf1876f/docs/unfinished-work.md). This release isolates the body work in `b22acee` and the lab and wardrobe test fixes from `b5c2b5fd`. The newer burial, lift and tide code remains in place, including Lisuna’s first-person arms. Work on eyes, mouths and haircuts stays on [PR 12](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/12).
 
 [G] Compare the [body concept](concepts/mateo/body-sheet.png) with the new in-game [Mateo](../qa/model-sheets/Mateo-model-sheet.png) and [Lisuna](../qa/model-sheets/Lisuna-model-sheet.png) sheets. The plates use the runtime meshes, textures and neutral idle animations. [Capture instructions](production/characters.md). The shoulders remain joined at full reach. The coat can still crease high under the arms. The handoff’s sleeve inspection found the red on the doublet.
 
 - **Earlier integration checks** passed Mateo’s body, hair roots against the skin triangles, wet linen, the river, the sleeve and the dragon tree. [Body](../qa/mateo/body.jpg) · [Body hair](../qa/mateo/body-hair.jpg) · [Sleeves](../qa/mateo/lab-8.jpg) · [Linen](../qa/mateo/linen.jpg) · [River](../qa/mateo/linen-river.jpg) · [Lighting](../qa/mateo/night-fire.jpg).
 - **Isolated 1.14.13** passed the build, syntax, founder fit and pet rig checks. The mesh and both clothing buffers have valid ranges. The body has 45,596 triangles close up and 25,500 on a phone. The studio run captured eight images of each lead, confirmed Mateo’s linen and reported no drawing or page errors. Phone counts describe geometry and do not measure speed on a physical phone.
-- **Controller check**. The shared arrival test now waits for the first matching choice on the sisters panel, then chooses the answer by label. The three buttons used to make the panel wait ambiguous. Dragon-tree replay in progress.
+- **Controller check**. The shared arrival test now waits for the first matching choice on the sisters panel, then chooses the answer by label. The three buttons used to make the panel wait ambiguous. The first replay reached the island, passed the near and far geometry and shadow checks, then hit two screenshot timeouts. A timeout string reached the strip count. The retry uses frames on demand and treats missing strips as a failure.
 
 ## Notes for the remaining PR 12 work
 

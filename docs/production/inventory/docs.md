@@ -85,5 +85,5 @@
 | [docs/WORN-PATHS.md](../../WORN-PATHS.md) | 11643 |
 | [docs/WOUNDS.md](../../WOUNDS.md) | 14867 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
-| [docs/finish-five.md](../../finish-five.md) | 5075 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 16275 |
+| [docs/finish-five.md](../../finish-five.md) | 5398 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 15646 |
