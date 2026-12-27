@@ -47,7 +47,10 @@ const NIGHTLOOK16 = (() => {
     ravine: { lo: [.46, .50, .04, 4.4, 33, .098, .105, .116,  70, .55], hi: [.56, .60, .06, 3.4, 28, .114, .121, .132,  60, .62], in: 2.5 },
     tide:   { lo: [.20, .30, .05, 8.0, 46, .030, .036, .052,  84, .40], hi: [.40, .50, .16, 6.5, 44, .020, .025, .038, 104, .60], in: 2 },
     boat:   { lo: [.42, .50, .18, 5.6, 46, .018, .022, .033, 112, .70], hi: [.50, .58, .25, 5.0, 46, .016, .020, .030, 138, .95], in: .7 },
-    crawl:  { lo: [.36, .45, .16, 5.5, 38, .022, .027, .036,  76,   0], hi: [.62, .72, .50, 2.6, 26, .012, .015, .020, 116,   0], in: .8, own: false },
+    // The crawl's height stops well short of black (27 Dec, on the pad, next to the same moment without this look): at
+    // .62 drain / .50 dark / 2.6 m fog nothing showed past her hand and her own skin went grey. She has to read the sand
+    // to reach the trees, and colour stays (v1.12.5).
+    crawl:  { lo: [.30, .40, .10, 6.0, 40, .022, .027, .036,  76,   0], hi: [.45, .60, .24, 4.0, 30, .016, .020, .028, 116,   0], in: .8, own: false },
     // chase (24 Dec, 055zzzzz: she was seen and ran, swam or climbed with Gil and Samuel after her): she has to see the
     // ground to run it, so the fog stays further out than caught; the heart races and the edges kick hardest.
     chase:  { lo: [.38, .46, .14, 5.0, 34, .020, .024, .034, 132, .85], hi: [.46, .56, .22, 4.0, 30, .016, .019, .027, 150, 1.0], in: .5 },

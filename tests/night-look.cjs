@@ -73,12 +73,11 @@ const server=http.createServer((req,res)=>{
     console.log('island seed',await J('HH.islandNight.trace().seed'));
     let n=await NL();
     assert.ok(!n.err,'the night look runs: '+n.err);
-    assert.ok(n.ticks>0,'it follows the night');
 
     // 1. The tide line: the look has come in; the fog is nearer than the game's own, the colour partly drained.
     await drawUntil('HH.nightLook16.trace().part==="tide"&&HH.nightLook16.trace().p>.6&&HH.nightLook16.trace().writes>3',60000);
     await shot('1-tide');const t1=await tone('1-tide');
-    n=await NL();console.log('tide',JSON.stringify(n),'tone',JSON.stringify(t1));
+    n=await NL();assert.ok(n.ticks>0,'it follows the night');console.log('tide',JSON.stringify(n),'tone',JSON.stringify(t1));
     assert.ok(n.drain>.15&&n.drain<.7,'colour drained, never grey: '+n.drain);
     assert.ok(n.terrain.near>0&&n.terrain.near<=9&&n.terrain.far<=48,'the fog comes in: '+JSON.stringify(n.terrain));
     assert.ok(n.terrain.sat<1,'the ground drawn with less colour: '+n.terrain.sat);
@@ -95,13 +94,29 @@ const server=http.createServer((req,res)=>{
     // 3. The crawl: as the dread climbs the world past the light goes darker and greyer, the fog closer.
     await pad.press(page,pad.A,95);
     await phase('crawl');
-    await ev('NIGHT16.dread=.85');
-    await drawUntil('HH.nightLook16.trace().part==="crawl"&&HH.nightLook16.trace().drain>.5&&HH.nightLook16.trace().near<3.6',60000);
+    // A light finds her and she goes still (held): the crawl's own dread is at its height (.3 + .5 exposure + .15).
+    // The hold runs 4.5 s on the game's clock; the test holds it open while frames are drawn, as tests/night-eyes.cjs does.
+    await ev('HH.landingCrawl16.state.exposure=.6;HH.landingCrawl16.state.cool=0');
+    await phase('held');
+    await ev('HH.landingCrawl16.state.cT=-40');
+    await drawUntil('HH.nightLook16.trace().part==="crawl"&&HH.nightLook16.trace().drain>.38&&HH.nightLook16.trace().near<4.8',60000);
     await shot('2-crawl-dread');const t2=await tone('2-crawl-dread');
     n=await NL();console.log('crawl',JSON.stringify(n),'tone',JSON.stringify(t2));
-    assert.ok(n.drain>.5&&n.drain<=.72,'greyer, not grey: '+n.drain);
-    assert.ok(t2.chroma<t1.chroma,'the picture has less colour at the height of the crawl: '+t1.chroma+' → '+t2.chroma);
+    assert.ok(n.drain>.38&&n.drain<=.5,'greyer, not grey: '+n.drain);
     console.log('PASS the crawl: darker, greyer, the fog closer');
+    // The same moment without the night look, to see what it adds to the game's own night.
+    await ev('HH.nightLook16.L.on=false');await drawUntil('HH.nightLook16.trace().p===0',20000);
+    await live(true);await page.waitForTimeout(2500);await live(false);
+    await shot('2b-crawl-without-the-look');const t2b=await tone('2b-crawl-without-the-look');
+    console.log('without the look',JSON.stringify(t2b));
+    assert.ok(t2b.chroma>t2.chroma,'the look takes colour: '+t2b.chroma+' → '+t2.chroma);
+    // …but never so much that the sand can't be read: at least 60 % of the light and a third of the colour stay.
+    assert.ok(t2.light>=.6*t2b.light,'still light enough to crawl by: '+t2.light+' of '+t2b.light);
+    assert.ok(t2.chroma>=t2b.chroma/3,'colour stays: '+t2.chroma+' of '+t2b.chroma);
+    await ev('HH.nightLook16.L.on=true');
+    await ev('HH.landingCrawl16.state.cT=4.4');
+    await until('HH.landingCrawl16.trace().phase==="crawl"',12000);
+    await page.waitForTimeout(400);
 
     // 4. Caught: the dark shuts in round the lantern, her heart races.
     await ev('HH.landingCrawl16.state.exposure=.6;HH.landingCrawl16.state.cool=0');
@@ -127,9 +142,10 @@ const server=http.createServer((req,res)=>{
 
     // 6. The chase (she was seen and ran): enough sight to run by, the heart at its top.
     await ev('HH.landingCrawl16.state.phase="chase"');
-    await drawUntil('HH.nightLook16.trace().part==="chase"&&HH.nightLook16.trace().bpm>135',40000);
+    // The view opens out slowly (eyes are slow to adjust): wait for it.
+    await drawUntil('HH.nightLook16.trace().part==="chase"&&HH.nightLook16.trace().bpm>135&&HH.nightLook16.trace().near>=4',60000);
     n=await NL();console.log('chase',JSON.stringify(n));
-    assert.ok(n.near>=3.6,'she can still see the ground to run: '+n.near);
+    assert.ok(n.near>=4&&n.near>(await J('HH.nightLook16.PART.caught.hi[3]')),'she can see further than when caught, to run: '+n.near);
     console.log('PASS the chase');
 
     // 7. It lets go when the night ends.

@@ -55,7 +55,14 @@ Save: nothing. Frame rules: typed arrays only, nothing allocated per frame, idle
 less colourful), caught (the heart pulses the edges, never past 150), Reduce Motion, the chase, letting go. Shots in
 `qa/night-look/`.
 
+## Tuned on the pad (27 Dec)
+At first the crawl's height drained .62 of the colour, sank the world .50 and brought the fog to 2.6 m: next to the
+same moment with the look off (`2b-crawl-without-the-look.png`), nothing showed past her hand and her own skin went
+grey. It now stops at .45 / .24 / 4 m, and the test holds it to at least 60 % of the light and a third of the colour of
+the game's own night at that moment (measured: 10.4 of 17.2 light, 3.6 of 8.6 colour). Pictures: `qa/night-look/`.
+
 ## Gaps
+- Jessie has not seen it yet: the height of the crawl may still be too dark, or not scary enough.
 - The woods, the ravine and the run home are not reached by the test (they come before and after the landing); their
   looks are only checked by reading the code.
 - Not measured on a real phone. It adds uniforms only, no pass, so it should cost nothing visible.
