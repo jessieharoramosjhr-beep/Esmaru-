@@ -56,9 +56,11 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
 
   /* ---------- 3. hands that rest on something, and gestures that reach ---------- */
   /* these people may sit down of their own accord, and then this layer rightly lets go of their arms: keep them on their feet */
-  await G(`(()=>{const ids=new Set(window.__row.map(e=>Number(e.v.dna.uid)));HH.on('poseBones:prep',function(o,D,dn){if(o&&o.act&&o.act.u==='sit'&&dn&&ids.has(Number(dn.uid))){o.act.uw=0;o.act.u=null}return o},{id:'test/on-their-feet',owner:'claudeA',order:0});return 1})()`);
+  await G(`(()=>{const ids=new Set(window.__row.map(e=>Number(e.v.dna.uid)));HH.on('poseBones:prep',function(o,D,dn){if(o&&o.act&&(o.act.u==='sit'||window.__calm)&&dn&&ids.has(Number(dn.uid))){o.act.uw=0;o.act.u=null}return o},{id:'test/on-their-feet',owner:'claudeA',order:0});return 1})()`);
   const uid = await J('window.__row.slice(0,3).map(e=>Number(e.v.dna.uid))'), at = async (i, u) => (await bodies()).get(uid[i]);
+  await G('window.__calm=1');   /* and nothing else to do with their hands meanwhile */
   for (const set of ['clasp', 'fold', 'behind']) { await G(`HH.stand16.set(${uid[0]},'${set}',.9)`); await step(75); let b = await at(0); for (let n = 0; n < 8 && b && b.k < .9; n++) { await G(`HH.stand16.set(${uid[0]},'${set}',.9)`); await step(75); b = await at(0); }   /* he may sit down of his own accord: wait until he stands */
+  await G('window.__calm=0');
     const gap = b ? d3(b.H[0], b.H[1]) : 9; ok(gap < (set === 'fold' ? .30 : .17), set + ': the hands are together (' + (gap * 100).toFixed(0) + ' cm from wrist to wrist' + (b ? ', ' + [b.set, b.act, b.kind && b.kind.join('+'), b.k].join(' ') : '') + ')'); if (b && set === 'behind') ok(b.H[0][2] > .04 && b.H[1][2] > .04, 'behind the back is behind the back'); if (b && set !== 'behind') ok(b.H[0][2] < -.04 && b.H[1][2] < -.04, set + ' is in front'); }
   const force = async (i, u, n) => { await G(`(()=>{const e=window.__row[${i}];e._force={u:'${u}',d:9};return 1})()`); await step(n || 110); const b = await at(i); await G(`(()=>{const e=window.__row[${i}];e._force=null;if(e._life){e._life.u=null;e._life.uw=0}return 1})()`); await step(70); return b; };
   const face = b => [b.hd[0], b.hd[1] + .06, b.hd[2] - .10];
@@ -67,8 +69,9 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
 
   /* ---------- 4. talking: hands come up on some phrases and fall between them ---------- */
   await G(`HH.stand16.set(${uid[0]},'hang',.5)`); await G(`(()=>{const e=window.__row[0];window.__talk=e;const ai=villagerAI;villagerAI=function(q,dt){const r=ai.apply(this,arguments);if(q===window.__talk)q.v.chatT=performance.now()+4000;return r};return 1})()`); await G(`(()=>{const r=HH.stand16.ST.get(${uid[0]});r.next=0;return 1})()`);
+  await G('window.__calm=1');   /* they speak and do not nod or listen meanwhile: a listener's hands rightly rest */
   const say = (await step(720, `(()=>{const b=window.__b.get(${uid[0]});return b&&{y:Math.max(b.H[0][1],b.H[1][1]),e:Math.min(b.E[0][1],b.E[1][1]),H:b.H}})()`)).filter(Boolean); const high = say.filter(q => q.y > q.e + .02).length / say.length; let top = 0; for (let i = 1; i < say.length; i++) for (const s of [0, 1]) top = Math.max(top, d3(say[i].H[s], say[i - 1].H[s]) * HZ);
-  ok(high > .08 && high < .85, 'someone talking has a hand up ' + (high * 100).toFixed(0) + '% of the time, not always'); ok(top < 3.2, 'and no hand moves faster than ' + top.toFixed(1) + ' m/s'); await G('window.__talk=null,1');
+  ok(high > .08 && high < .85, 'someone talking has a hand up ' + (high * 100).toFixed(0) + '% of the time, not always'); ok(top < 3.2, 'and no hand moves faster than ' + top.toFixed(1) + ' m/s'); await G('window.__calm=0;window.__talk=null,1');
 
   /* ---------- 5. pictures: before and after, the same people in the same place ---------- */
   const shots = [], cam = `(()=>{const f=[-Math.sin(P.yaw),-Math.cos(P.yaw)];window.__cam={x:P.x+f[0]*1.1,y:P.y+1.35,z:P.z+f[1]*1.1,yaw:P.yaw,pitch:-.10};return 1})()`; await G(cam); const shoot = async n => { await page.evaluate(() => { window.__blind(false); window.__step(4, 60); window.__blind(true); }); shots.push([n, (await page.screenshot({ type: 'jpeg', quality: 88 })).toString('base64')]); };
