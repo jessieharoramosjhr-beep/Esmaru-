@@ -74,6 +74,7 @@
 | [tests/hair-grows.cjs](../../../tests/hair-grows.cjs) | 5292 |
 | [tests/hair-set.cjs](../../../tests/hair-set.cjs) | 5370 |
 | [tests/hair-strands.cjs](../../../tests/hair-strands.cjs) | 8386 |
+| [tests/hand-map.cjs](../../../tests/hand-map.cjs) | 5822 |
 | [tests/hands-pad.cjs](../../../tests/hands-pad.cjs) | 2276 |
 | [tests/hands.cjs](../../../tests/hands.cjs) | 10160 |
 | [tests/heed-play.cjs](../../../tests/heed-play.cjs) | 7000 |
@@ -202,6 +203,7 @@
 | [tests/valley-voices.cjs](../../../tests/valley-voices.cjs) | 2014 |
 | [tests/village-homes.cjs](../../../tests/village-homes.cjs) | 10520 |
 | [tests/wading.cjs](../../../tests/wading.cjs) | 9781 |
+| [tests/walk-shots.cjs](../../../tests/walk-shots.cjs) | 7533 |
 | [tests/watch-care.cjs](../../../tests/watch-care.cjs) | 1608 |
 | [tests/watch-play.cjs](../../../tests/watch-play.cjs) | 3014 |
 | [tests/water-party.cjs](../../../tests/water-party.cjs) | 3236 |
