@@ -140,7 +140,9 @@ young, and Yoruba *kékeré*; Tálo *mátó*, woman, and Hausa *mata*; Tálo *k�
 
 Nothing has been changed. The words are Jessie’s, and *lò* and *wá* are in the songs, the prayers and the drum call. **Jessie decides.**
 
-**Not compared yet:** the 137 words of Saro, Tálo and Hiromb that the second pass brought in. This session's network does not reach kaikki.org.
+**[S] The second pass was compared too,** all 1,423 words, later the same day. None of the 137 words it brought in is a real one. Two are one letter off: Tálo *sàyò*, to
+play, and Yoruba *ayò*, a board game; Hiromb *talam*, to play, and Wolof *xalam*, to play the lute of that name. Both languages have a second
+word for “to play” (*megbà*, *mëwa*), if Jessie would rather keep that one.
 
 **Gaps.** These dictionaries are small for some languages: Wolof has about 750 entries. No list was found there for Mandinka, Serer, Temne,
 Igbo, Fon, Soninke, Balanta or Jola, the languages of the peoples nearest to ours. Somebody who speaks them should look.
