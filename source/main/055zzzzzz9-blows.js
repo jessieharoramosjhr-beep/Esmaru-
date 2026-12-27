@@ -89,10 +89,13 @@
     tp: [[0, .02], [.16, -.07], [.44, .02], [.53, -.30], [.66, -.20], [.79, -.42], [.92, -.32], [1.06, -.54], [1.3, -.52], [1.42, -.40], [1.55, -.62]], ty: [[0, 0], [.18, .08], [.53, .16], [.7, .06], [.79, .18], [1.06, .16], [1.55, -.1]], tr: [[0, 0], [.55, -.06], [1.06, -.10], [1.55, -.16]], pp: [[0, 0], [.53, -.05], [1.06, -.12], [1.55, -.16]], py: [[0, 0], [1.55, 0]], hp: [[0, .06], [.18, .10], [.44, .06], [.56, .24], [.72, .12], [.82, .10], [1.08, -.16], [1.3, -.20], [1.42, .02], [1.55, -.40]],
     g: [[0, -.22, .84, -.05], [.17, -.25, 1.12, -.30], [.30, -.22, 1.24, -.44], [.5, -.20, 1.20, -.40], [1.05, -.19, 1.18, -.34], [1.28, -.16, 1.04, -.22], [1.55, -.18, .84, -.16]], f: [[0, -.5, -.6, .6], [.3, -.9, -.6, .1], [1.55, -.8, -.3, .6]],
     h: [[0, .22, .84, -.05], [.17, .24, 1.05, -.26], [.32, .18, 1.12, -.34], [.5, .14, 1.02, -.28], [.66, .12, 1.0, -.24], [1.1, .08, 1.0, -.20], [1.38, .08, .98, -.18], [1.55, .16, .84, -.16]], e: [[0, .5, -.6, .6], [.3, .9, -.5, .2], [1.1, .95, -.2, .3], [1.55, .8, -.2, .6]], hl: [[0, 0], [.9, .15], [1.2, .55], [1.45, .95], [1.55, 1.0]], hr: [[0, 0], [.95, .15], [1.25, .6], [1.45, .95], [1.55, 1.0]], fs: [[0, 0], [1.55, 0]] });
+  /* for other work done on the knees (055zzzzzz9b): clips of their own in the same channels, hands in absolute places, feet on spots of their own */
+  M.long = long; M.LONG = LONG; const FEET = M.feet = {};
+  M.play = (A, o, dn, D, name, t, w, soft) => { const q = of(dn); if (!A.blow16) begin(q); A._an119w = 1; q.w = w; q.legs = 1; q.arms = 1; q.soft = soft || .14; long1(q, name, t); trunk(A, q, D, w); A.blow16 = q; if (o) { o._ly = 0; o._ry = 0; } M.stats.posed++; return q; };
   const STAB = { stab: 1, stabFront: 1 }, HURT = { stabbedBack: 1, stabbedFront: 1 };
   /* where the held one is: shoulders and head as last drawn, in the world */
   const HELD = { t: -9, l: new Float64Array(3), r: new Float64Array(3) }, dagger = () => { const X = CB.ex; return X && X.ol119 ? X : null; };
-  function long1(q, name, t) { const b = LONG[name], X = q.X; if (q.name !== name || t < q.last - .02) { q.from.set(X); q.name = name; } q.last = t; const u = ss(0, .14, t); for (let i = 0; i < NC; i++) { const c = b.c[i], v = c ? at(c, t) : G0[i]; X[i] = q.from[i] + (v - q.from[i]) * u; } }
+  function long1(q, name, t) { const b = LONG[name], X = q.X; if (q.name !== name || t < q.last - .02) { q.from.set(X); q.name = name; } q.last = t; const u = ss(0, q.soft || .14, t); for (let i = 0; i < NC; i++) { const c = b.c[i], v = c ? at(c, t) : G0[i]; X[i] = q.from[i] + (v - q.from[i]) * u; } }
 
   /* ---------- one body in a fight ---------- */
   const ST = new Map(), ANON = make();
@@ -113,9 +116,9 @@
     A.H1[0] = m(A.H1[0], clamp(-(X[3] + X[I.pp]) * .72 + X[I.hp] - .06, -.6, .7)); A.H1[1] = m(A.H1[1], clamp(-(X[1] + X[2]) * .94, -1.15, 1.15)); A.H1[2] = m(A.H1[2], clamp(-X[4] * .7, -.4, .4)); }
   const LEFT = { hook: 'hookL', haymaker: 'haymakerL', uppercut: 'uppercutL', body: 'bodyL' };
   { const old = an119Apply; an119Apply = function (A, o, name, k, w, dn, D, mirror, parts) {
-      const kn = o && dagger() && (o.player63 ? STAB[name] : HURT[name]) && dagger(); if (!M.on || !A || (name !== 'guard' && !B[name] && !kn && !((STAB[name] || HURT[name]) && window.__long))) return old.apply(this, arguments);
-      try { const q = of(dn); if (!A.blow16) begin(q); A._an119w = 1; q.w = w; q.legs = parts !== 'upper' || name === 'guard'; q.arms = 1;
-        if (name === 'guard') rest(q); else if (HURT[name]) { q.legs = 1; long1(q, name, k); } else if (STAB[name]) { q.legs = 1; const dn1 = kn && kn.ol119.down || window.__long === 2; long1(q, dn1 ? 'stabDown' : name, k); q.undo = dn1 && kn ? 1 : 0; } else { const n = mirror && LEFT[name] || name; timing(o, k, B[n]); step(q, n, TM.t, TM.wind); }
+      const kn = o && dagger() && (o.player63 ? STAB[name] : HURT[name]) && dagger(); if (!M.on || !A || (name !== 'guard' && !B[name] && !kn && !((STAB[name] || HURT[name] || FEET[name]) && window.__long))) return old.apply(this, arguments);
+      try { const q = of(dn); if (!A.blow16) begin(q); A._an119w = 1; q.w = w; q.legs = parts !== 'upper' || name === 'guard'; q.arms = 1; q.soft = 0;
+        if (name === 'guard') rest(q); else if (HURT[name] || FEET[name]) { q.legs = 1; long1(q, name, k); } else if (STAB[name]) { q.legs = 1; const dn1 = kn && kn.ol119.down || window.__long === 2; long1(q, dn1 ? 'stabDown' : name, k); q.undo = dn1 && kn ? 1 : 0; } else { const n = mirror && LEFT[name] || name; timing(o, k, B[n]); step(q, n, TM.t, TM.wind); }
         trunk(A, q, D, w); A.blow16 = q; if (o) { o._ly = 0; o._ry = 0; } M.stats.posed++; } catch (e) { M.err = e.message; return old.apply(this, arguments); } }; }
   /* a blow just taken throws the arms where the reaction wants them; the fists find their way back after it */
   { const old = an119React; an119React = function (A) { const r = old.apply(this, arguments); if (r && A.blow16) { const q = A.blow16; if (!(B[q.name] && q.last > -.10 && q.last < .10)) q.arms = 0; } return r; }; }   /* a fist already on its way is not called back by a blow taken: it is too late for that */
@@ -163,7 +166,7 @@
   /* where the feet want to be, seen from the body: the left one leads */
   const SPOT = [[-.13, -.29, .10], [.16, .31, -.72]], EASY = [[-.10, -.03, .12], [.11, .06, -.16]];
   function footwork(q, base, K, X) { const sc = hypot(base[0], base[1], base[2]) || 1, yaw = atan2(base[8], base[10]);
-    for (let i = 0; i < 2; i++) { const f = q.foot[i], s = HURT[q.name] ? EASY[i] : SPOT[i], lx = s[0] * K, lz = (s[1] - (i ? 0 : X[I.fs])) * K, tx = base[0] * lx + base[8] * lz + base[12], tz = base[2] * lx + base[10] * lz + base[14], ta = yaw + s[2];
+    for (let i = 0; i < 2; i++) { const f = q.foot[i], s = HURT[q.name] ? EASY[i] : FEET[q.name] ? FEET[q.name][i] : SPOT[i], lx = s[0] * K, lz = (s[1] - (i ? 0 : X[I.fs])) * K, tx = base[0] * lx + base[8] * lz + base[12], tz = base[2] * lx + base[10] * lz + base[14], ta = yaw + s[2];
       if (!q.set) { f.x = tx; f.z = tz; f.a = ta; f.u = 1; continue; }
       let da = ta - f.a; da -= Math.round(da / 6.283185) * 6.283185; const off = hypot(tx - f.x, tz - f.z);
       if (f.u < 1) { f.u = min(1, f.u + q.dt / f.d); const e = f.u * f.u * (3 - 2 * f.u); f.x = f.x0 + (tx - f.x0) * e; f.z = f.z0 + (tz - f.z0) * e; let a = ta - f.a0; a -= Math.round(a / 6.283185) * 6.283185; f.a = f.a0 + a * e; }
@@ -183,7 +186,7 @@
     const tb = (1 - air) * heel; bl[5] = cos(tb); bl[6] = sin(tb); bl[9] = -sin(tb); bl[10] = cos(tb); }
   function solve(L, w, base, D) { const q = CUR; if (!q) return; try { const K = D.H / 1.75, X = q.X;
       { /* the weight goes on to the front foot: the hips travel, the feet do not */ const bx = X[5] * K * q.w, bz = X[6] * K * q.w, x = base[0] * bx + base[8] * bz, z = base[2] * bx + base[10] * bz; L[0][12] += bx; L[0][14] += bz; for (let i = 0; i < 56; i++) if (w[i]) { w[i][12] += x; w[i][14] += z; } }
-      q.k += ((q.arms ? 1 : 0) - q.k) * (1 - exp(-q.dt * (q.arms ? 11 : 60))); const l = q.name && (q.name === 'jab' || q.name.endsWith('L')); if (LONG[q.name]) grab(base, X, K, q); arm(L, w, base, K, X, 1, q.k * q.w, q.name && !l && !HURT[q.name]); arm(L, w, base, K, X, -1, q.k * q.w, l);
+      q.k += ((q.arms ? 1 : 0) - q.k) * (1 - exp(-q.dt * (q.arms ? 11 : 60))); const l = q.name && (q.name === 'jab' || q.name.endsWith('L')); if (LONG[q.name]) grab(base, X, K, q); const f = !!FEET[q.name]; arm(L, w, base, K, X, 1, q.k * q.w, f || q.name && !l && !HURT[q.name]); arm(L, w, base, K, X, -1, q.k * q.w, f || l);
       if (q.legs) { footwork(q, base, K, X); leg(L, w, base, D, K, X, q, 0); leg(L, w, base, D, K, X, q, 1); } else q.set = false; } catch (e) { M.err = e.message; } }
   const NOPLANT = [0, 0];
   { const old = rig97Write; rig97Write = function (base, L, D, dn, o, A) { const E = dagger(); if (E && dn && E.e && E.e.v && (dn === E.e.v.dna || dn.uid === E.e.v.dna?.uid) && !(o && o.player63) && !HELD.busy) { HELD.busy = 1; let r; try { r = rig97Write.apply(this, arguments); } finally { HELD.busy = 0; } const l = HM.w[3], m = HM.w[5]; for (let i = 0; i < 3; i++) { HELD.l[i] = l[12 + i]; HELD.r[i] = m[12 + i]; } HELD.t = performance.now(); return r; }
