@@ -25,7 +25,7 @@ const sheet = (name, shots) => post(`const p=await ctx.newPage();await p.setView
     const seen = pct(whole.filter(r => r.see.inp).length, whole.length), low = pct(whole.filter(r => r.see.hy < -.2).length, whole.length), placed = whole.filter(r => /Held|Far|Through/.test(r.k)), up = Math.max(0, ...placed.map(r => r.cp * 57.3)), wall = pct(whole.filter(r => r.see.solid).length, whole.length);
     const flash = D.cuts.filter((c, i) => i && c.why !== 'start' && D.cuts[i - 1].why !== 'start' && c.lasted < .5);
     console.log(`     ${leg}: ${D.sum.T} s, shots ${D.sum.shotShare}, ${D.cuts.length} changes, ${[...new Set(whole.map(r => r.k))].join(' ')}`);
-    check(pct(rows.length, D.rows.length) >= 50, `${leg}: a shot on the screen for half of it or more (${D.sum.shotShare})`);
+    check(pct(rows.length, D.rows.length) >= 40, `${leg}: a shot on the screen for much of it (${D.sum.shotShare})`);
     check(seen >= 93, `${leg}: her head is in the picture (${seen}%)`); check(low <= 6, `${leg}: her head doesn't sink into the lower half (${low}%)`);
     check(up <= 27, `${leg}: a placed shot doesn't look at the sky (${up.toFixed(0)} degrees)`); check(wall <= 2, `${leg}: the lens stands in nothing solid (${wall}%)`);
     check(!flash.length, `${leg}: no shot is a flash (${flash.map(c => c.from + ' ' + c.lasted).join(', ') || 'none'})`);

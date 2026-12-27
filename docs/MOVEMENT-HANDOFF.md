@@ -83,7 +83,7 @@ When there is no room it moves past her shoulder into her own eyes. Research and
 - **Failing:** MOMENT16 (her close-up when she fails) takes the picture and the shots let go of it; checked on `lamp`, `longway`, `rescue`, never both at once; a second try opens on a shot.
 - **Trap in this file:** many lines hold several statements. A `//` note put in the middle of one silences the rest. It happened twice.
 - **Test:** `node tests/walk-shots.cjs` (six walks; `LEGS="woods:1"` for one). Films with `tools/play/shots/act.cjs` and `lib.js`.
-- **The sound error** (`setTargetAtTime`, a non-finite number, seen once after ten minutes on an earlier build): SOAKLINE
+- **The sound error** (`setTargetAtTime`, a non-finite number, seen once after ten minutes on an earlier build): not seen again. 27 Dec: 77 walks in a row, 14 minutes, every number sent to the sound checked, none bad. The test keeps watching for it.
 - **Another `HH.shots16` exists** on the unfinished branch `claude/intelligent-planck-7e918e` (`055zzzzzc-shots.js`): composed shots for the still pages, not the walks. The two fit together, but one needs another name when that branch is joined.
 
 **Left:** in tight woods it still goes into her eyes several times in one walk; the second part of `escape` and most of `escort` have not been filmed; at a run only the shot behind her is used.
