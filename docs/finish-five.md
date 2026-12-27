@@ -27,7 +27,19 @@ Isolated LANDING16, the 052 search fallback, stale heir selection cleanup and th
 - **Earlier integration checks** passed Mateo’s body, hair roots against the skin triangles, wet linen, the river, the sleeve and the dragon tree. [Body](../qa/mateo/body.jpg) · [Body hair](../qa/mateo/body-hair.jpg) · [Sleeves](../qa/mateo/lab-8.jpg) · [Linen](../qa/mateo/linen.jpg) · [River](../qa/mateo/linen-river.jpg) · [Lighting](../qa/mateo/night-fire.jpg).
 - **Isolated 1.14.13** passed the build, syntax, founder fit and pet rig checks. The mesh and both clothing buffers have valid ranges. The body has 45,596 triangles close up and 25,500 on a phone. The studio run captured eight images of each lead, confirmed Mateo’s linen and reported no drawing or page errors. Phone counts describe geometry and do not measure speed on a physical phone.
 - **Controller check**. The shared arrival test now waits for the first matching choice on the sisters panel, then chooses the answer by label. The three buttons used to make the panel wait ambiguous. The first replay reached the island, passed the near and far geometry and shadow checks, then hit two screenshot timeouts. A timeout string reached the strip count. The retry used `TREE_SHOTS=1 node tests/dragon-tree.cjs` with seed 905357006. All ten checks passed, including 43 offering strips inside the crown and no page errors. [Vale](../qa/dragon-tree/1-from-the-vale.png) · [Crown](../qa/dragon-tree/2-under-the-crown.png) · [Distant view](../qa/dragon-tree/3-far.png). Trees in the foreground obscure the last view. The test verifies that the lower-detail model loaded and cast the shadow.
-- The three broader regression runs are queued separately with software rendering on demand.
+
+### Controller regression results · 27 Dec
+
+On release `eb54241a`, Chromium with software graphics, virtual Xbox pad and island seed `905357006`, all four final runs reported no page errors. These checks used on-demand frames locally and do not measure device performance.
+
+| Check | Passed | What was verified |
+|---|---:|---|
+| Story | 18 | Canoe supplies, route choice, saved answer and title. The final title screenshot timed out after its assertion passed. |
+| Smooth frame | 13 | Resolution scaling, simulation steps, interpolation and phone settings. The initial shadow counters were invalid before rendering. After drawing the first live frame, the phone probe drew one shadow and skipped the next. |
+| Eagle Eye | 19 | Enemy and animal markers, distances, arrows, plants, trail, experience and save data. The initial run skipped the camera updates. The retry explicitly drew a frame after each test camera move before checking screen positions. |
+| Dragon tree | 10 | Near and far geometry, shadow, crown, offering positions and drawing. |
+
+For ordinary hardware run the standard tests in `tests/` one at a time. The software runs used the same assertions with rendering requested before each screenshot. For the tree, `TREE_SHOTS=1` enables this mode in the repository. The other three used local test instrumentation.
 
 ## Notes for the remaining PR 12 work
 

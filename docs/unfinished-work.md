@@ -101,7 +101,7 @@ Copy this line into the claims table and replace the fields.
 
 | ID | Completed UTC | Result and evidence |
 |---|---|---|
-| 07 | 2026-12-27 01:58 | [Live on main](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/eb54241a0a30abcbaef4a0ecaee1f978a741fbfe) · Mateo’s model, linen, body hair and [model sheets](finish-five.md) |
+| 07 | 2026-12-27 01:58 | [Live on main](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/eb54241a0a30abcbaef4a0ecaee1f978a741fbfe) · Mateo’s model, linen, body hair and [model sheets](finish-five.md) · [60 controller checks](finish-five.md#controller-regression-results--27-dec) |
 | 03 | 2026-12-27 01:28 | [Live on main](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/fcf130425fa0accad3ceaf99fad18129d6e12878) · Lisuna wakes on fallback islands · [PR 13](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/13) · [Checks](finish-five.md) |
 | 04 | 2026-12-26 19:27 | [Live on main](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/231c696a56fafe5923b5b6b793466c03ba9f5c92) · Gil’s skeleton, clothing fit and old saves · [Checks](finish-five.md) |
 | 16 | 2026-12-26 23:50 | Live on main · lift, carry, lay down (Y) or throw (B), three stones in the arms, build, the words, the morning after · all six parts of `tests/bury.cjs` pass on the virtual pad, seed 905357006, pictures in `qa/bury/` · [How it works](BURIAL.md) · not tried on a real phone |
