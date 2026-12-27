@@ -5,6 +5,7 @@
 | Path | Bytes |
 |---|---:|
 | [tools/hair/atlas.py](../../../tools/hair/atlas.py) | 11505 |
+| [tools/hair/body.py](../../../tools/hair/body.py) | 12433 |
 | [tools/hair/drape.py](../../../tools/hair/drape.py) | 13943 |
 | [tools/hair/groom.py](../../../tools/hair/groom.py) | 39680 |
 | [tools/hair/growth.py](../../../tools/hair/growth.py) | 19409 |

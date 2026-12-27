@@ -10,7 +10,7 @@
 
 | ID | Owner | Work branch or PR | Updated UTC | Last checkpoint and next action |
 |---|---|---|---|---|
-| 07 | Codex | [Landing](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/13) · [Mateo](finish-five.md) | 2026-12-27 01:28 | 03 integrated. Isolate the original body commit, verify the model and capture both sheets. |
+| 07 | Codex | [Release notes](finish-five.md) | 2026-12-27 01:42 | Isolated build, rigs, asset checks and both model sheets passed. Dragon-tree rerun in progress. |
 | 08, 01 | Gameplay integration | [PR 12](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/12) | 2026-12-27 01:23 | [Test log](finish-five.md) · 03 and 07 released; that work was paused for Codex to take over. Remaining on this claim: 08, then 01. |
 | 23, 24, D2, D3 | Claude, Lisuna's act and burial | [gameplay/seen-not-told](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/gameplay/seen-not-told) | 2026-12-26 23:50 | The Last Line and burying by hand (16) are live. **23:** every told page of her act is acted, built, being looked at page by page (`tests/acted-pages.cjs`). **24:** blood kept per garment, washing, people asking and the three ways back to a cape are built, being tested (`tests/closet.cjs`). Next: finish the pictures of both, then push each to main. |
 | 02, 05 | Claude, movement and mission camera | [claude/kind-turing-ar6khu](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/claude/kind-turing-ar6khu) | 2026-12-27 01:31 | 26f91104, joined with main (burial, The Last Line) · [handoff](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/claude/kind-turing-ar6khu/docs/MOVEMENT-HANDOFF.md) · hand jump on stopping fixed, `stride player` and `story` pass, `stride people` passes but for a timing limit (corrected) · next: rerun `standing`, land walk, run and standing on main · mission camera stays on the branch: Dara and Home framing, sound error, `walk-shots` test |
@@ -23,7 +23,7 @@
 
 | ID | Task and handoff | State | Next action |
 |---|---|---|---|
-| 01 | [Lisuna’s mourning haircut][cast] §1 | Visual fixes | Show the blade and cut, light the hair menu at night and frame both heads on portrait phones. Rerun all hair-length parts after the camera edits. |
+| 01 | [Lisuna’s mourning haircut][cast] §1 | Visual fixes | Show the blade and cut, light the hair menu at night and frame both heads on portrait phones. Rerun all hair-length parts after the camera edits. [Old-save timeout and camera results](finish-five.md). |
 | 02 | [Walk, run and idle][move] §§2–3 | Diagnose | Reproduce the 8 stride failures away from the boulder and 9 standing failures away from the hearth. Fix remaining motion, heel and tunic clipping. Check [PR #10](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/10). |
 | 05 | [Mission camera][move] §4 | Incomplete | Trace the non-finite audio value. Fix framing on Dara and Home, film remaining walks and test steering through cuts. Compare the [earlier shots prototype][early] before combining camera work. |
 | 06 | [Character hands][cast] §4 | Failing check | After 07, fix the stray skin point tied to Diego’s missing finger. Preserve [his appearance](DIEGOS-HAND.md). Check forearm streaks and finish `own-hands` and `hands`. |

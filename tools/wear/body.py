@@ -2,13 +2,17 @@
 
 Everything in tools/wear uses the axes of the people's own files (work2/<slug>.npz): faces +z, their left hand is on +x, y up, metres. pack.py turns it to
 the game's axes (x and z the other way) at the very end. `slug` is a person of tools/people; WEAR_BODIES is the folder with their .npz files."""
-import numpy as np, os
+import numpy as np, os, json
 from scipy.spatial import ConvexHull
+from scipy.spatial.transform import Rotation
 
-BODIES = os.environ.get('WEAR_BODIES', '/tmp/claude-0/s/205418869059/scratchpad/work2')
+BODIES = os.environ.get('WEAR_BODIES', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../people/work'))
 G = np.array([-1., 1., -1.])
 PAR = [-1, 12, 14, 16, 3, 17, 5, 0, 7, 0, 9, 0, 11, 1, 13, 2, 1, 1, 4, 18, 6, 20, 8, 22, 10, 24]     # the game's own rig (RIG97), the 26 joints the clothes use
 ORDER = [0, 11, 12, 1, 13, 14, 2, 15, 16, 3, 4, 18, 19, 17, 5, 6, 20, 21, 7, 8, 22, 23, 9, 10, 24, 25]
+HALF = ((3, 4), (5, 6), (0, 7), (0, 9), (7, 8), (9, 10)); SEWN = 26 + len(HALF); NJ = SEWN + 20      # joints 26 to 31 (055zzz7k): elbow, hip and knee, left and right, each turned half way from the one bone to the other, as in his skin (055zzz7q). Only a body
+#                                                                                      whose file has weights for them (WH, tools/people/anatomy.py) uses them; its clothes then bend just as its skin does, and nothing comes through at a bent hip or knee
+# joints 32 to 51: the ten of each shoulder, left and right in turn (tools/people/shoulder). They lift collar bone, blade and armpit with the arm; shirt and coat hang on them as the skin under them does, and rise with it. A body without them (no x_girdle in its file) has its chest there
 ARM, LEG = {'L': (3, 4, 18, 19), 'R': (5, 6, 20, 21)}, {'L': (7, 8, 22, 23), 'R': (9, 10, 24, 25)}
 S = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((np.asarray(x, float) - a) / (b - a), 0, 1))
 
@@ -54,8 +58,13 @@ def mix(a, b, t):
 class Body:
     def __init__(s, slug):
         z = np.load(f'{BODIES}/{slug}.npz', allow_pickle=True); s.slug, s.P, s.N, s.I, s.part = slug, z['P'].astype(float), z['N'].astype(float), z['I'].astype(np.int32), z['part'].astype(int); W = z['W'].astype(float).copy()
-        W[:, 19] += W[:, 26:41].sum(1); W[:, 21] += W[:, 41:56].sum(1); s.W = W[:, :26]; s.W /= s.W.sum(1, keepdims=True); s.O = z['O'][:26] * G
-        s.skin = np.isin(s.part[s.I[:, 0]], (0, 1)); used = np.unique(s.I[s.skin]); s.of = used; m = np.full(len(s.P), -1); m[used] = np.arange(len(used)); s.T = m[s.I[s.skin]].astype(np.int32); s.p, s.w, s.n = s.P[used], s.W[used], s.N[used]   # the skin alone
+        W[:, 19] += W[:, 26:41].sum(1); W[:, 21] += W[:, 41:56].sum(1); s.W = np.pad(W[:, :26], ((0, 0), (0, len(HALF)))); s.W /= s.W.sum(1, keepdims=True); s.halves = 'WH' in z.files
+        if s.halves: H = z['WH'].astype(float); H /= H.sum(1, keepdims=True); own = np.c_[H[:, :26], H[:, 30:30 + len(HALF)]]; s.W = own + s.W * (1 - own.sum(1, keepdims=True)); full = np.c_[own, np.zeros((len(H), 20))]      # s.W: what the shoulders' own joints have, given to the plain bones: tells an arm from a trunk
+        s.girdle = json.loads(str(z['x_girdle'])) if s.halves and 'x_girdle' in z.files else None
+        if s.girdle: full[:, SEWN:] = H[:, np.array(s.girdle['slot']).T.ravel()]
+        s.O = z['O'][:26] * G; s.O = np.concatenate([s.O, s.O[[b for _, b in HALF]], np.repeat(s.O[1:2], 20, 0)])
+        s.skin = np.isin(s.part[s.I[:, 0]], (0, 1)); used = np.unique(s.I[s.skin]); s.of = used; m = np.full(len(s.P), -1); m[used] = np.arange(len(used)); s.T = m[s.I[s.skin]].astype(np.int32); s.p, s.w0, s.n = s.P[used], s.W[used], s.N[used]; s.W = full if s.girdle else np.pad(s.W, ((0, 0), (0, 20))); s.W /= s.W.sum(1, keepdims=True); s.w = s.W[used]; s.w26 = s.w0[:, :26].copy()   # the skin alone; w26: with every half joint shared between its two bones, for telling an arm from a trunk
+        for k, (a, b) in enumerate(HALF): s.w26[:, a] += s.w0[:, 26 + k] * .5; s.w26[:, b] += s.w0[:, 26 + k] * .5
         s.measure()
 
     def mats(s, pose):
@@ -65,7 +74,19 @@ class Body:
             q = pose.get(j, (0, 0, 0)); L = q[1] if isinstance(q[0], str) else rot(q); p = PAR[j]
             if p < 0: R[j], T[j] = L, s.O[j]
             else: R[j] = R[p] @ L; T[j] = T[p] + R[p] @ (s.O[j] - s.O[p])
-        return np.concatenate([R, (T - np.einsum('jab,jb->ja', R, s.O))[:, :, None]], 2)
+        M = np.concatenate([R, (T - np.einsum('jab,jb->ja', R, s.O[:26]))[:, :, None]], 2)
+        for a, b in HALF: r = Rotation.from_matrix(R[a] @ Rotation.from_rotvec(Rotation.from_matrix(R[a].T @ R[b]).as_rotvec() * .5).as_matrix()).as_matrix(); M = np.concatenate([M, np.c_[r, T[b] - r @ s.O[b]][None]])
+        return np.concatenate([M, s.shoulders(R, T)])
+
+    def shoulders(s, R, T):
+        """where the twenty joints of the shoulders go, as BODYJOINT16 (055zzz7q) reckons it in the game: the arm's turn against the chest is compared with some fifty worked out beforehand (`at`), and the nearest of them, blended, say"""
+        out = np.repeat(np.c_[R[1], T[1] - R[1] @ s.O[1]][None], 20, 0); g = s.girdle
+        if not g: return out
+        F = np.diag(G); at = np.reshape(g['at'], (-1, 3, 3)); tab = np.reshape(g['free'], (len(g['f']), 1 + len(at), 12)) * g['unit']
+        for q, a in enumerate((3, 5)):                              # the table is his left side in the game's axes; the right one in a mirror
+            m = np.diag([1. - 2 * q, 1, 1]) @ F; r = m @ R[1].T @ R[a] @ m; v = m @ (R[1].T @ (T[a] - T[1]) + s.O[1]); o = m @ s.O[a]; ph = np.r_[1, np.sqrt(np.maximum(3 - np.einsum('ab,nab->n', r, at), 0) + g['soft'] ** 2)]
+            for j, f in enumerate(g['f']): D = (ph @ tab[j]).reshape(3, 4) + f * np.c_[r, v - r @ o] + (1 - f) * np.eye(3, 4); t = m @ D[:, :3] @ m; out[2 * j + q] = np.c_[R[1] @ t, R[1] @ (m @ D[:, 3] - s.O[1]) + T[1]]
+        return out
 
     def put(s, pose, P=None, W=None):
         M = s.mats(pose); P, W = (s.p, s.w) if P is None else (P, W); A = np.einsum('ij,jab->iab', W, M); return np.einsum('iab,ib->ia', A[:, :, :3], P) + A[:, :, 3]
@@ -94,7 +115,7 @@ class Body:
         u = np.cross(n, [0, 0, 1.] if abs(n[2]) < .8 else [1., 0, 0]); u /= np.linalg.norm(u); v = np.cross(n, u); h = ConvexHull(np.stack([q @ u, q @ v], 1)); c = q[h.vertices]; return float(np.linalg.norm(c - np.roll(c, -1, 0), axis=1).sum()), c
 
     def measure(s):
-        w, O = s.w, s.O; arm = w[:, [3, 4, 5, 6, 18, 19, 20, 21]].sum(1); s.torso = arm < .55; s.armed = {q: w[:, list(ARM[q])].sum(1) > .3 for q in 'LR'}; s.legged = {q: w[:, list(LEG[q])].sum(1) > .3 for q in 'LR'}
+        w, O = s.w26, s.O; arm = w[:, [3, 4, 5, 6, 18, 19, 20, 21]].sum(1); s.torso = arm < .55; s.armed = {q: w[:, list(ARM[q])].sum(1) > .3 for q in 'LR'}; s.legged = {q: w[:, list(LEG[q])].sum(1) > .3 for q in 'LR'}
         body = s.p[:, 1] < O[2, 1]; Y = lambda y: s.tape(s.p, s.torso & body, (0, y, 0), (0, 1, 0))[0]; up = np.array([0, 1., 0]); m = s.m = {}
         ys = np.arange(O[7, 1] - .12, O[13, 1] + .02, .01); g = np.array([Y(y) for y in ys]); m['H'] = s.p[:, 1].max()
         k = (ys > O[0, 1] + .03) & (ys < O[1, 1] + .16); m['waist_y'] = ys[k][g[k].argmin()]; m['waist'] = g[k].min(); k = (ys > O[7, 1] - .11) & (ys < m['waist_y'] - .05); m['hip_y'] = ys[k][g[k].argmax()]; m['hip'] = g[k].max()

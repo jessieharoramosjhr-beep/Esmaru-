@@ -205,7 +205,7 @@ const BHANDS = { on: true, built: 0, failed: 0, err: null, st: new Map(), lastPr
   }
   B.glsl = `vec3 handTone(vec3 s,vec3 m){float dk=clamp(1.-dot(s,vec3(.3,.59,.11))/.62,0.,1.),q=(m.r-.5)*2.,nl=smoothstep(.55,.72,m.b),rd=(1.-nl)*clamp(m.b/.46,0.,1.);
  vec3 c=q>0.?mix(s,mix(s,vec3(.8,.6,.52),.1+.24*dk),q):s*(1.+q*vec3(.42,.58,.62));c*=1.+rd*vec3(.05,-.09,-.08);
- vec3 a=mix(mix(s*vec3(1.06,1.,1.02),vec3(.80,.56,.50),.20+.14*(1.-dk)),vec3(.86,.78,.66),smoothstep(.84,.97,m.b)*(.40+.2*(1.-dk)));return mix(c,a,nl);}`;
+ vec3 a=mix(mix(s*vec3(1.06,1.,1.02),vec3(.80,.56,.50),.20+.14*(1.-dk)),vec3(.86,.78,.66),smoothstep(.84,.97,m.b)*(.40+.2*(1.-dk)));a*=1.+clamp(m.r-.5,-.5,.5)*vec3(.55,.75,.85);return mix(c,a,nl);}`;   // a nail's own tone: paler at the half moon, darker where it runs under the skin (tools/hands/bake-hand.py, nail_picture)
   B.glslBump = `vec3 handBump(sampler2D t,vec2 uv,vec3 n,vec3 p,float k){vec2 dx=dFdx(uv),dy=dFdy(uv);float h=texture2D(t,uv).g;float hx=texture2D(t,uv+dx).g-h,hy=texture2D(t,uv+dy).g-h;
  vec3 px=dFdx(p),py=dFdy(p),r1=cross(py,n),r2=cross(n,px);float d=dot(px,r1);return normalize(abs(d)*n-sign(d)*(hx*r1+hy*r2)*.0022*k);}`;
   /* the height map, for the close hands. Lazy: a phone that never shows one never loads it. */
@@ -386,7 +386,7 @@ const BHANDS = { on: true, built: 0, failed: 0, err: null, st: new Map(), lastPr
         }
         let a = goal, flex = 0;
         if (st) {
-          const dt = now - st.t, fresh = !st.on || dt > .5;
+          const dt = now - st.t, fresh = !st.on || dt > .5 || dt < 0;
           if (st.kind !== kind) { const from = st.kind; st.kind = kind; st.at = fresh || !(from === 'rest' || from === 'talk' || from === 'limp' || from === 'open') ? -9 : now; }
           /* a hand opens before it takes hold, wider than the thing, and closes in the last third (Jeannerod): not for a fist, which must be quick */
           const since = now - st.at; if (since < .3 && (kind === 'grip' || kind === 'cup' || kind === 'clasp' || kind === 'claw' || kind === 'pinch' || kind === 'hook')) { const k = 1 - ez((since - .10) / .16); for (let f = 0; f < 5; f++) for (let j = 0; j < 4; j++) goal[f * 4 + j] += (FP.open[f][j] * .7 + tgt[f][j] * .12 - goal[f * 4 + j]) * k; }

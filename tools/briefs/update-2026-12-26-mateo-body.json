@@ -1,0 +1,35 @@
+{
+ "label": "E S M A R U   /   26 DECEMBER 2026   •   MATEO'S BODY",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "A body you can walk up to",
+   "sections": [
+    ["What was asked", "Jessie, 26 December: \"Fix his body model (s) to fit that photo realism.\" His face and hair had been made for that; below the neck he was smooth, one brown, and his joints folded like a hose."],
+    ["What he is now", "The lean man of his own sheet, not a built-up one. Collar bones, ribs, the edge of the ribs, muscles, cords and veins lie under a skin that has pores, creases, sun on forearms and neck, paler places that never see it, and real hairs from chest to toes. Fat, starved and strong each have a form of their own.", "qa/mateo/body.jpg"],
+    ["Three rules for every body after his", "Colour holds no light: never paint shine or shade into a skin. Patches bigger than two centimetres read as dirt from three metres, so they stay faint; what makes skin real is points and patches under a centimetre. And lean means bone and cord showing, not bulk."],
+    ["Water, sweat, blood", "Water stands in beads where skin is oily, runs in streaks where it is steep, and leaves high, open places first and creases last; linen goes dark and lies on the thigh. Blood soaks into cloth in blots with a hard edge, not in a pattern."],
+    ["Never undressed", "Under everything he wears his own linen breeches, gathered on a cord and under the knee. Nothing is modelled below them."]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Washing in the river",
+   "sections": [
+    ["What you see", "RT scrubs, the left stick moves the hands, B ends it, as before. Now the hands lie on him: each washes the half of him across from it, palm and every fingertip on the skin, elbows hanging, while the other rests on chest or belly. They change over without a jump. It works on him fat or thin."],
+    ["His body tells his state", "What he has eaten, how strong he is, whether he is wet, sweating, dirty, bleeding or wounded can be read off his skin, in the river, at his reflection and in every scene."],
+    ["Checked on the pad", "The bath, his reflection, his wardrobe, a day of the story."]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "BODYJOINT16, BODYHAIR16 and how he is made",
+   "sections": [
+    ["One command", "tools/people/mateo.sh makes all of him from numbers: body, shoulders, skin, seven heads of hair, body hair, linen and day clothes, in about 25 minutes. Nothing in game/characters for him is touched by hand."],
+    ["Joints of the skin", "055zzz7q puts joints between his bones just before he is drawn: one at elbow, hip and knee, ten at each shoulder. Shoulders were worked out once on a soft body with his bones in it; the game only blends the results. Nothing new per frame."],
+    ["Hairs", "055zzz7r draws each hair as itself, from a file of about 400 KB that is fetched when he is first seen bare and near. None under cloth."],
+    ["Skin", "Colour and relief of the whole body, 2048 on a computer and 1024 on a phone, and one small picture of grain for close up. The same light on skin, cloth, hands and now his hair (lsEye in 055zzz7a)."],
+    ["Tests", "tests/mateo-body.cjs, mateo-model.cjs, body-hair.cjs, mateo-linen.cjs, river-bath.cjs. Pictures in qa/mateo."]
+   ]
+  }
+ }
+}

@@ -176,72 +176,23 @@ def marks(M, K):
     skin_life(M, K); beauty(M, K); weathered(M, K)
 
 
-def body(col, P, arm, el, wr, noise3, S):
-    """paler where the shirt has been, nipples, the shade that lies between the muscles, and the hair of a dark young man, each hair drawn on the skin: thick between the
-    breasts, a line down the belly that opens round the navel, forearms and shins, a few along the spine and at the nape (all as the sheet shows it). Heights are his own"""
-    from scipy.spatial import cKDTree
-    x, y, z = P.T; ax = np.abs(x); g = lambda u, c, r: np.exp(-((u - c) / r) ** 2); trunk = 1 - S(.25, .55, arm); front = S(-.03, .02, z); back = 1 - S(-.06, -.03, z); wob = noise3(P, .02, 61) * .004
-    open_ = g(ax + wob * 2, 0, .050) * S(1.33, 1.42, y) * front; shirt = np.maximum(trunk * S(.95, 1.0, y) * (1 - S(1.40, 1.46, y + wob)), S(.25, .55, arm) * S(el[1] - .02, el[1] + .05, y + wob)) * (1 - open_); col = col + shirt[:, None] * [.050, .085, .125]; hands = S(.4, .7, arm) * (1 - S(wr[1] - .01, wr[1] + .06, y)); col = col + hands[:, None] * [-.03, -.05, -.07]
-    low = np.interp(ax, [0, .02, .06, .10, .135, .16], [1.268, 1.262, 1.256, 1.262, 1.286, 1.315]); dark = (.16 * g(y, low - .006, .008) * S(.02, .05, ax) * (1 - S(.12, .15, ax)) + .12 * g(ax, 0, .006) * S(1.27, 1.29, y) * (1 - S(1.35, 1.38, y)) + .10 * g(ax, 0, .006) * S(1.10, 1.12, y) * (1 - S(1.22, 1.25, y))) * front * trunk + .14 * g(ax, 0, .010) * back * S(1.0, 1.05, y) * (1 - S(1.36, 1.40, y)) * trunk
-    col = col - dark[:, None] * [.9, 1.05, 1.]
-    for s in (-1, 1):
-        f = np.where((z > 0) & (np.abs(x - s * .086) < .02) & (np.abs(y - 1.284) < .02))[0]
-        if len(f): c = P[f[np.argmin(np.hypot(x[f] - s * .086, y[f] - 1.284))]]; d = np.linalg.norm(P - c, axis=1) * 1000 * (1 + .10 * noise3(P, .006, 63)); col = col + ((1 - S(8.5, 12.5, d)) * (.8 + .2 * noise3(P, .0016, 64)))[:, None] * [-.34, -.66, -.60] + ((1 - S(2., 4.5, d)) * .5)[:, None] * [-.20, -.40, -.30]
-    # the hairs. Fields: how close they stand (per square centimetre), and which way they lie
-    r = np.random.default_rng(1469); kn, legs = .495, (y < .62) & (y > .10); up = np.stack([0 * x, 0 * x + 1, 0 * x], 1); side = np.stack([np.sign(x) + (x == 0), 0 * x, 0 * x], 1); n1 = (1 + .9 * noise3(P, .012, 65)).clip(.15, 2)
-    chest = (34 * g(ax, 0, .024) * g(y, 1.300, .042) + 13 * g(ax, .040, .034) * g(y, 1.320, .034) + 4 * g(ax, .072, .026) * g(y, 1.292, .026) + 7 * g(ax, 0, .040) * g(y, 1.365, .025)) * front * trunk; line = (13 * g(ax, 0, .0075 + .012 * g(y, 1.24, .02)) * S(1.09, 1.12, y) * (1 - S(1.25, 1.27, y)) + 20 * g(ax, 0, np.interp(y, [1.02, 1.05, 1.088, 1.12], [.034, .026, .024, .010])) * S(.98, 1.0, y) * (1 - S(1.11, 1.14, y))) * front * trunk
-    fore = S(.5, .8, arm) * S(wr[1] - .03, wr[1] + .02, y) * (1 - S(el[1] - .02, el[1] + .05, y)); out_ = np.clip(.35 + .9 * np.sign(x) * (x - np.sign(x) * np.interp(y, [wr[1], el[1]], [abs(wr[0]), abs(el[0])])) / .03 + .5 * (-(z - el[2])) / .04, 0, 1.4); fore = 15 * fore * out_; shin = 11 * legs * S(.10, .15, y) * (1 - S(kn + .02, kn + .12, y)) * (1 - .6 * g(y, kn, .03)); nape = 5 * g(ax, 0, .012) * back * trunk * S(1.0, 1.04, y) + 7 * g(ax, 0, .030) * back * trunk * g(y, 1.01, .030)
-    dens = (chest + line + fore + shin + nape) * n1; area = 1.75 / max(len(P), 1) * 1e4; tot = dens.sum() * area; n = int(min(tot * .42, 11000)); i = r.choice(len(P), n, p=dens / dens.sum()); at = P[i].copy(); way = (chest / (dens / n1 + 1e-9))[i]; li = (line / (dens / n1 + 1e-9))[i]; fo = ((fore + shin) / (dens / n1 + 1e-9))[i]; xi, yi = x[i], y[i]
-    v = way[:, None] * (np.stack([np.sign(xi) * S(.004, .035, np.abs(xi)) * 1.1, np.where(yi > 1.30, .75, -.55), 0 * xi], 1)) + li[:, None] * np.stack([np.sign(xi) * S(.002, .02, np.abs(xi)) * .8, np.where(yi < 1.075, .3, -1.), 0 * xi], 1) + fo[:, None] * np.stack([np.sign(xi) * .35, 0 * xi - 1., -.25 + 0 * xi], 1) + np.array([0, -.35, 0]); v = v / (np.linalg.norm(v, axis=1, keepdims=True) + 1e-9) + r.normal(0, .30, (n, 3)); L = (.0125 * way + .012 * li + .011 * fo + .004) * r.uniform(.45, 1.25, n); bend = r.normal(0, 1.0, n) + r.choice([-1.1, 1.1], n) * way; near = cKDTree(P[::2]); k0 = 34; wide = max(.00022, .50 * np.sqrt(area / 1e4)); pts, thick = [], []; prev = at.copy(); nrm = None
-    for t in np.linspace(0, 1, k0):
-        d, j = near.query(at, workers=2); at = P[::2][j] + (at - P[::2][j]) * .15; pts.append(at.copy()); thick.append((1 - .75 * t ** 2) * (d < .004)); d3, j3 = near.query(at, k=6, workers=2); e1 = P[::2][j3[:, 3]] - at; e2 = P[::2][j3[:, 5]] - at; nn = np.cross(e1, e2); q = np.linalg.norm(nn, axis=1, keepdims=True); nn = np.where(q > 1e-12, nn / (q + 1e-15), 0); nn = nn * np.where((nn * np.stack([at[:, 0] * 0, at[:, 1] * 0, np.where(at[:, 2] > -.02, 1., -1.)], 1)).sum(1) < 0, -1, 1)[:, None]; nrm = nn if nrm is None else nrm * .7 + nn * .3
-        u = v - nrm * (v * nrm).sum(1, keepdims=True); u = u / (np.linalg.norm(u, axis=1, keepdims=True) + 1e-9); w = np.cross(nrm, u); a_ = bend * (t - .15); u = u * np.cos(a_)[:, None] + w * np.sin(a_)[:, None]; at = at + u * (L / (k0 - 1))[:, None]
-    pts, thick = np.concatenate(pts), np.concatenate(thick); ok = np.where(dens > .05)[0]; reach = cKDTree(P[ok]).query(P, distance_upper_bound=.012, workers=2)[0]; q = np.where(np.isfinite(reach))[0]; tr = cKDTree(pts); d, j = tr.query(P[q], k=12, distance_upper_bound=wide * 2.6, workers=2); th = np.where(np.isfinite(d), thick[np.minimum(j, len(thick) - 1)], 0); ink = (np.exp(-(np.where(np.isfinite(d), d, 1) / wide) ** 2) * th); own = ink.max(1) + .35 * (ink.sum(1) - ink.max(1)).clip(0, 1.2); k = np.zeros(len(P)); k[q] = np.clip(own * .40, 0, .58); k = k[:, None]
-    shade = (1 - np.exp(-(chest + line) * n1 / 60))[:, None] * [-.20, -.22, -.20]; col = col + shade; print('hairs on the body', n, 'covering', float((k > .2).mean().round(4)))
-    return np.log(np.exp(col) * (1 - k) + np.array([.030, .0185, .0120]) * k)
+# ---------- the skin below the head (../paint_body.py; what it knows and from where: docs/research/BODY-ANATOMY.md, section B) ----------
+# Nipples and navel where the sheet has them: 99 mm out from the middle and 1.296 m up, the navel at 1.092. tan: how much browner forearms, collar and feet are than what his shirt
+# covers. scars: arm or leg, his left 1 or right -1, (height, angle round the limb: 0 front, 90 outer side, 180 back), half its width, how deep in mm, how pale. Ropes, hooks, knives, rocks
+BODY = dict(tan=1.25, dust=.35, mottle=1., veins=1., moles=22, freckles=90, hair=1., folds=1., seed=1476, nipple=(.0995, 1.296), areola=(.0122, .0100), navel=1.092, linen=(-.022, -.080), wrap=(203, 186, 156),
+            scars=[('arm', -1, [(1.055, 60), (1.043, 74), (1.034, 92)], .0009, .10, .9), ('arm', 1, [(1.004, 98), (.990, 88)], .0008, .08, .8), ('arm', 1, [(1.108, 128), (1.100, 140)], .0007, .06, .7),
+                   ('leg', 1, [(.395, 12), (.372, 8), (.352, 14)], .0011, .10, .8), ('leg', -1, [(.505, 18), (.492, 24)], .0016, .06, .7), ('leg', -1, [(.255, 40), (.243, 34)], .0009, .08, .8)])
 
-# ---------- the body (../mateo_body.py sets the shared one on his bones and gives it the sheet's widths): the muscles, bones and hollows under a lean young skin ----------
+# ---------- the body (../mateo_body.py sets the shared one on his bones and gives it the sheet's widths; ../anatomy.py lays the muscles and bones into it, after this) ----------
 def shape(P, W, O):
-    """P is the finished mesh in metres, W the bone weights (changed in place), O his joints. Heights are his own: pit of the throat 1.417, nipples 1.296, navel 1.09"""
-    S = lambda a, b, v: (lambda t: t * t * (3 - 2 * t))(np.clip((v - a) / (b - a), 0, 1)); g = lambda v, c, r: np.exp(-((v - c) / r) ** 2)
-    P = P.copy(); ln = lambda *b: W[:, list(b)].sum(1); arm = ln(3, 4, 5, 6, 18, 19, 20, 21, *range(26, 56)); leg = ln(7, 8, 9, 10, 22, 23, 24, 25); x, y, z = P.T.copy(); ax, sg = np.abs(x), np.sign(x); trunk = (1 - S(.25, .60, arm)) * (1 - S(.3, .7, leg)) * (y < 1.455)
+    """P is the finished mesh in metres, W the bone weights (changed in place), O his joints: how the back turns with the spine, and the neck of a man"""
+    S = lambda a, b, v: (lambda t: t * t * (3 - 2 * t))(np.clip((v - a) / (b - a), 0, 1)); P = P.copy(); arm = W[:, [3, 4, 5, 6, 18, 19, 20, 21, *range(26, 56)]].sum(1)
     # his spine is jointed all the way up (the others bend at the waist only): each part of the back turns with the joint below it
-    J = [O[11][1], O[12][1], O[1][1]]; T = ln(0, 11, 12, 1); q = [S(j - .050, j + .050, y) for j in J]; W[:, 0], W[:, 11], W[:, 12], W[:, 1] = T * (1 - q[0]), T * (q[0] - q[1]).clip(0), T * (q[1] - q[2]).clip(0), T * q[2]
-    zc = np.interp(y, [.93, 1.09, 1.30, 1.42], [-.010, -.012, -.026, -.036]); ang = np.degrees(np.arctan2(ax, z - zc)); fr, bk = 1 - S(70, 100, ang), S(95, 125, ang); nx, nz = np.sin(np.radians(ang)) * sg, np.cos(np.radians(ang)); d = np.zeros(len(P))
-    # chest: the breast muscle is a flat plate that ends in a low edge, squarer than the shared body has it
-    low = np.interp(ax, [0, .02, .06, .10, .135, .16], [1.274, 1.268, 1.264, 1.272, 1.296, 1.325]); d -= .0105 * g(ax, .070, .042) * g(y, 1.280, .030) * fr
-    pl = S(low - .012, low + .016, y) * (1 - S(1.325, 1.400, y)) * S(.004, .030, ax) * (1 - S(.115, .155, ax)); d += .0085 * pl * fr; d -= .0030 * g(ax, 0, .012) * S(1.255, 1.275, y) * (1 - S(1.38, 1.42, y)) * fr; d -= .0030 * g(y, low - .012, .011) * S(.03, .06, ax) * (1 - S(.12, .15, ax)) * fr
-    # belly: the line down the middle, the two edges of the straight muscle, three faint bands across, the hollow under the ribs, the hip bone's line
-    mid = S(1.02, 1.10, y) * (1 - S(1.235, 1.265, y)); e = np.interp(y, [1.0, 1.10, 1.25], [.050, .064, .072]); d -= (.0032 * g(ax, 0, .0075) * mid + .0028 * g(ax, e, .012) * mid) * fr; d += .0030 * S(.006, .020, ax) * (1 - S(e - .016, e, ax)) * mid * fr
-    for h, k in ((1.128, .0016), (1.170, .0022), (1.212, .0020)): d -= k * g(y, h + .10 * ax, .0065) * S(.004, .012, ax) * (1 - S(e - .012, e + .004, ax)) * fr
-    arch = np.interp(ax, [0, .02, .05, .09, .13], [1.240, 1.222, 1.180, 1.135, 1.105]); d -= .0035 * g(y, arch - .016, .016) * S(.03, .06, ax) * (1 - S(.11, .14, ax)) * fr; d += .0018 * g(y, arch + .008, .012) * S(.03, .06, ax) * (1 - S(.12, .15, ax)) * fr
-    hip = np.interp(ax, [.05, .09, .13], [.955, 1.000, 1.045]); d -= .0040 * g(y, hip, .012) * S(.05, .08, ax) * (1 - S(.13, .15, ax)) * fr
-    for i in range(4): h = 1.235 - .030 * i; d += .0016 * g(y - .55 * (ax - .125), h, .0085) * g(ang, 66, 16)                                          # the saw of muscle on the ribs
-    # collar bones and the pit between them
-    cl = np.interp(ax, [.010, .05, .10, .16], [1.408, 1.408, 1.413, 1.416]); on = S(.010, .025, ax) * (1 - S(.135, .165, ax)) * (z > zc - .005); d += .0036 * g(y, cl, .0070) * on; d -= .0036 * g(y, cl + .020, .010) * on * (ax > .03) + .0024 * g(y, cl - .017, .010) * on; d -= .0030 * g(ax, 0, .010) * g(y, 1.417, .012) * fr
-    # back: the furrow of the spine between two long muscles, the shoulder blades, the broad muscle that makes the V, the dimples over the hips
-    d -= .0060 * g(ax, 0, .012) * S(.99, 1.04, y) * (1 - S(1.36, 1.41, y)) * bk; d += .0036 * g(ax, .032, .017) * S(.99, 1.05, y) * (1 - S(1.20, 1.32, y)) * bk
-    bl = np.interp(y, [1.21, 1.27, 1.37], [.088, .066, .082]); d -= .0030 * g(ax, bl, .012) * S(1.20, 1.23, y) * (1 - S(1.35, 1.39, y)) * bk; d += .0034 * g(ax, bl + .030, .022) * S(1.215, 1.25, y) * (1 - S(1.34, 1.39, y)) * bk; d -= .0024 * g(y, 1.212 + .25 * (ax - .09), .010) * S(.06, .09, ax) * (1 - S(.13, .15, ax)) * bk
-    d += .0040 * g(y, 1.200, .045) * g(ang, 118, 22); d -= .0030 * (g(ax, .040, .013) * g(y, 1.005, .014)) * bk
-    # the front as the sheet's side view has it (5 mm at most is left between them): fuller under the collar bones, the belly flat, and the furrow down the middle a line and not a ditch
-    d += np.interp(y, [1.00, 1.03, 1.06, 1.09, 1.12, 1.16, 1.20, 1.23, 1.26, 1.33, 1.37, 1.41], [0, -.006, -.010, -.010, -.006, -.002, .001, .003, 0, -.003, .007, 0]) * (1 - S(35, 85, ang)); d += (.0065 * g(y, 1.17, .055) + .0055 * g(y, 1.335, .040)) * g(ax, 0, .016) * fr
-    d = d * trunk; P[:, 0] += d * nx; P[:, 2] += d * nz
-    # the neck of a man: the long muscle from behind the ear down to the pit of the throat, the hollow before it and the one behind it over the collar bone, the Adam's apple
+    J = [O[11][1], O[12][1], O[1][1]]; T = W[:, [0, 11, 12, 1]].sum(1); y = P[:, 1]; q = [S(j - .050, j + .050, y) for j in J]; W[:, 0], W[:, 11], W[:, 12], W[:, 1] = T * (1 - q[0]), T * (q[0] - q[1]).clip(0), T * (q[1] - q[2]).clip(0), T * q[2]
+    # the long muscle from behind the ear down to the pit of the throat, the hollow before it and the one behind it over the collar bone, the Adam's apple
     x, y, z = P.T.copy(); ax = np.abs(x); a_ = np.degrees(np.arctan2(ax, z + .006)); on = S(1.405, 1.425, y) * (1 - S(1.492, 1.512, y)) * (1 - S(.25, .60, arm)); mus = np.interp(y, [1.415, 1.435, 1.455, 1.480, 1.510], [12, 24, 36, 56, 84]); gg = lambda v, c, r: np.exp(-((v - c) / r) ** 2)
     e = .0050 * gg(a_, 88, 42) * on * S(1.43, 1.46, y) + .0042 * gg(a_, mus, 11) * on - .0024 * gg(a_, mus - 21, 9) * on * S(1.425, 1.445, y) - .0050 * gg(a_, mus + 34, 17) * gg(y, 1.432, .016) * (1 - S(.25, .60, arm)); e += (.0052 * gg(ax, 0, .0085) * gg(y, 1.468, .0085) + .0022 * gg(ax, 0, .010) * gg(y, 1.452, .012) - .0016 * gg(ax, 0, .011) * gg(y, 1.484, .008)) * (z > .01)
-    P[:, 0] += e * np.sin(np.radians(a_)) * np.sign(x); P[:, 2] += e * np.cos(np.radians(a_))
-    # arms and legs, each round its own middle: outward by angle (0 is the front, 90 the outer side, 180 the back)
-    for s_, (sh, el, wr, hp, kn, an) in ((1, (3, 4, 19, 7, 8, 22)), (-1, (5, 6, 21, 9, 10, 24))):
-        a = S(.35, .75, arm) * (np.sign(x) == s_); c = lambda k, A, B: np.interp(y, [O[B][1], O[A][1]], [O[B][k], O[A][k]])
-        cx, cz = np.where(y > O[el][1], c(0, sh, el), c(0, el, wr)), np.where(y > O[el][1], c(2, sh, el), c(2, el, wr)); an_ = np.degrees(np.arctan2((x - cx) * s_, z - cz)); w = lambda c0, r: np.exp(-((((an_ - c0 + 180) % 360) - 180) / r) ** 2)
-        e_ = .0042 * w(5, 42) * g(y, 1.262, .034) - .0022 * w(5, 40) * g(y, 1.205, .016) + .0036 * w(150, 40) * g(y, 1.285, .040) + .0026 * w(-150, 40) * g(y, 1.275, .038) - .0022 * w(175, 22) * g(y, 1.225, .026) + .0030 * w(78, 45) * g(y, 1.345, .032) - .0036 * w(75, 34) * g(y, 1.283, .016) - .0020 * (w(35, 14) + w(120, 14)) * g(y, 1.313, .024)
-        e_ += .0040 * w(48, 34) * g(y, 1.120, .036) + .0030 * w(-45, 38) * g(y, 1.105, .036) - .0020 * w(5, 16) * g(y, 1.125, .030) + .0020 * w(150, 30) * g(y, 1.085, .045) + .0022 * w(180, 20) * g(y, 1.166, .012)
-        P[:, 0] += a * e_ * np.sin(np.radians(an_)) * s_; P[:, 2] += a * e_ * np.cos(np.radians(an_))
-        l = S(.4, .8, leg) * (np.sign(x) == s_); cx, cz = np.where(y > O[kn][1], c(0, hp, kn), c(0, kn, an)), np.where(y > O[kn][1], c(2, hp, kn), c(2, kn, an)) + .010; an_ = np.degrees(np.arctan2((x - cx) * s_, z - cz))
-        e_ = .0045 * w(35, 30) * g(y, .640, .075) + .0050 * w(-42, 28) * g(y, .590, .042) - .0026 * w(-5, 20) * g(y, .585, .035) + .0034 * w(0, 30) * g(y, .500, .020) - .0030 * (w(38, 14) + w(-38, 14)) * g(y, .505, .024) + .0016 * w(0, 18) * g(y, .448, .012) - .0020 * w(180, 24) * g(y, .505, .040)
-        e_ += .0040 * w(-150, 32) * g(y, .365, .046) + .0034 * w(150, 32) * g(y, .380, .046) - .0024 * w(180, 12) * g(y, .370, .050) - .0022 * (w(178, 18)) * g(y, .270, .030) + .0014 * w(-18, 10) * g(y, .330, .090) - .0016 * w(-45, 20) * g(y, .330, .070) + .0018 * (w(85, 22) + w(-88, 22)) * g(y, .085, .013) - .0024 * (w(135, 20) + w(-135, 20)) * g(y, .100, .026)
-        P[:, 0] += l * e_ * np.sin(np.radians(an_)) * s_; P[:, 2] += l * e_ * np.cos(np.radians(an_))
-    return P
+    P[:, 0] += e * np.sin(np.radians(a_)) * np.sign(x); P[:, 2] += e * np.cos(np.radians(a_)); return P
 
 
 # ---------- eyes, lashes and brows (../pack.py), hair (../../hair/styles) ----------

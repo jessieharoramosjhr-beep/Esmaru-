@@ -4,6 +4,10 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Mateo’s body and linen, 27 Dec · 1.14.13
+
+[Release and test notes](finish-five.md) · [Mateo](../qa/model-sheets/Mateo-model-sheet.png) · [Lisuna](../qa/model-sheets/Lisuna-model-sheet.png). The runtime assets and build tools come from the isolated body patch. Keep Lisuna’s lifting code and the burial changes when integrating faces and hair. See the [work sheet](unfinished-work.md) for current owners.
+
 ## Every island gives Lisuna a landing, 26 Dec: 1.14.12
 
 Jessie, 24 Dec 2026: "when I start the game, it starts as Mateo again ... we literally have the whole first 3 days as Lisuna." On some islands the coastal start found no place for the canoe and the beds, and the player was left in the village as Mateo.

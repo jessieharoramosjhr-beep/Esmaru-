@@ -1,12 +1,12 @@
 # Five gameplay handoffs
 
-[Tracker](unfinished-work.md) · [Integration branch](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/gameplay/finish-five)
+[Tracker](unfinished-work.md) · [Original integration branch](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/gameplay/finish-five)
 
 ## 03 · Story start
 
 Isolated LANDING16, the 052 search fallback, stale heir selection cleanup and the node and controller tests from the movement branch. The normal ninety candidates stay first. If none of them works, the search widens before the camp rules are relaxed, and a last start that cannot fail still wakes Lisuna.
 
-26 Dec · On this landing branch, from current `main`, `python3 build.py --release 1.14.12` and `node --check game/hollow-hearth.js` passed. `node tests/don-alvaro-retopo.cjs` and `node tests/pet-rigs.cjs` passed. `node tests/every-landing.cjs` passed all 17 scenarios in 70 s. Serial `node tests/story-start.cjs` kept Lisuna after B on the film, after Continue, and after a phone tap on seed 292410118. `node tests/smoke.cjs` opened The Story and Empty Sandbox; the title hides The Dark Path, The Heir’s Time and A Life on the Island. Pictures: `qa/story-start/`. Tasks 07, 08 and 01 stay on the integration branch.
+26 Dec · On this landing branch, from current `main`, `python3 build.py --release 1.14.12` and `node --check game/hollow-hearth.js` passed. `node tests/don-alvaro-retopo.cjs` and `node tests/pet-rigs.cjs` passed. `node tests/every-landing.cjs` passed all 17 scenarios in 70 s. Serial `node tests/story-start.cjs` kept Lisuna after B on the film, after Continue, and after a phone tap on seed 292410118. `node tests/smoke.cjs` opened The Story and Empty Sandbox; the title hides The Dark Path, The Heir’s Time and A Life on the Island. Pictures: `qa/story-start/`.
 
 27 Dec · Integrated [PR 13](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/13) over the new burial and tide changes. The local controller run on the earlier combined build timed out after Continue. Both the isolated landing branch and the second integration run recorded a pass, including phone seed 292410118. [Controller](../qa/story-start/2-b-skips-the-film.jpg) · [Continue](../qa/story-start/3-continue.jpg) · [Phone](../qa/story-start/4-touch.jpg). The updated 1.14.12 build passed syntax, retopology, pet rigs and all 17 landing scenarios.
 
@@ -17,3 +17,17 @@ Isolated LANDING16, the 052 search fallback, stale heir selection cleanup and th
 [G] The original mesh sets the target. Only Gil gets the corrected build in game/story/cast.json and the embedded copy in 029. OWNSIZE16 migrates the measurements in existing saves once. The exporter now waits for both models. Other crew models stay separate.
 
 26 Dec · The integrated build passed tests/own-measures.cjs. Leg, trunk and thigh match at 0.9601, 0.4146 and 0.4255 m. The old-save round trip passed and all 28 controls stayed unchanged. [Front and side](../qa/own-measures/gil.jpg). The isolated release passed build, syntax and ONLY=files node tests/gil.cjs. Full encounter replay is a separate check.
+
+## 07 · Mateo’s body, linen and body hair
+
+27 Dec · [Codex handoff](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/caf1876f/docs/unfinished-work.md). This release isolates the body work in `b22acee` and the lab and wardrobe test fixes from `b5c2b5fd`. The newer burial, lift and tide code remains in place, including Lisuna’s first-person arms. Work on eyes, mouths and haircuts stays on [PR 12](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/12).
+
+[G] Compare the [body concept](concepts/mateo/body-sheet.png) with the new in-game [Mateo](../qa/model-sheets/Mateo-model-sheet.png) and [Lisuna](../qa/model-sheets/Lisuna-model-sheet.png) sheets. The plates use the runtime meshes, textures and neutral idle animations. [Capture instructions](production/characters.md). The shoulders remain joined at full reach. The coat can still crease high under the arms. The handoff’s sleeve inspection found the red on the doublet.
+
+- **Earlier integration checks** passed Mateo’s body, hair roots against the skin triangles, wet linen, the river, the sleeve and the dragon tree. [Body](../qa/mateo/body.jpg) · [Body hair](../qa/mateo/body-hair.jpg) · [Sleeves](../qa/mateo/lab-8.jpg) · [Linen](../qa/mateo/linen.jpg) · [River](../qa/mateo/linen-river.jpg) · [Lighting](../qa/mateo/night-fire.jpg).
+- **Isolated 1.14.13** passed the build, syntax, founder fit and pet rig checks. The mesh and both clothing buffers have valid ranges. The body has 45,596 triangles close up and 25,500 on a phone. The studio run captured eight images of each lead, confirmed Mateo’s linen and reported no drawing or page errors. Phone counts describe geometry and do not measure speed on a physical phone.
+- **Controller check**. The shared arrival test now waits for the first matching choice on the sisters panel, then chooses the answer by label. The three buttons used to make the panel wait ambiguous. Dragon-tree replay in progress.
+
+## Notes for the remaining PR 12 work
+
+On the earlier joined build, the camera checks passed through the last stroke in portrait. The hair save test restored the cut, preserved the length through a round trip and handled the old styles. After removing all four new save fields, the last Continue timed out waiting for Lisuna. Check the world picker and the old-save load in `tests/hair-length.cjs` before closing 01. The lighting lab needs the inverse view matrix set on the lead shaders before checking 08.
