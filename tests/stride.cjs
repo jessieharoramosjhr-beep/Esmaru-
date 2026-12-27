@@ -57,7 +57,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     const res = {};
     for (const [name, v, warm, n, sprint] of [['walk', -.7, 50, 150, 0], ['jog', -1, 50, 90, 0], ['sprint', -1, 60, 75, 1]]) {
       await back(); await axis(1, 0); await step(20); await axis(1, v); await run(sprint); await real(warm, rec); const l = await real(n, rec); res[name] = judge(l); console.log('    ' + name, JSON.stringify(res[name]));
-      await axis(1, 0); const end = await real(70, rec), last = end.slice(-12), still = Math.max(...last.map(q => Math.max(Math.hypot(q.m.lt[0] - last[0].m.lt[0], q.m.lt[2] - last[0].m.lt[2]), Math.hypot(q.m.rt[0] - last[0].m.rt[0], q.m.rt[2] - last[0].m.rt[2])))); res[name].still = +(still * 1000).toFixed(1);
+      await axis(1, 0); const end = await real(sprint ? 110 : 70, rec), last = end.slice(-12), still = Math.max(...last.map(q => Math.max(Math.hypot(q.m.lt[0] - last[0].m.lt[0], q.m.lt[2] - last[0].m.lt[2]), Math.hypot(q.m.rt[0] - last[0].m.rt[0], q.m.rt[2] - last[0].m.rt[2])))); res[name].still = +(still * 1000).toFixed(1);
       const gap = Math.hypot(last[0].m.la[0] - last[0].m.ra[0], last[0].m.la[2] - last[0].m.ra[2]); res[name].stance = +gap.toFixed(2);
     }
     ok(res.walk.speed > .5 && res.walk.speed < 3.6, 'walks at ' + res.walk.speed + ' m/s, stride ' + res.walk.stride + ' m');

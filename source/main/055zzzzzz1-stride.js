@@ -165,7 +165,7 @@ HH.stride16 = (() => {
     if (R && R.H === D.H && R.legLen === D.legLen && R.thigh === D.thigh && R.fa === D.fa && R.shX === D.shX && R.hipX0 === D.hipX && R.lm === !!D.lisunaMesh && R.am === !!D.alvaroMesh) return R;
     const O = rigOrigins(D), d = (a, b) => Math.hypot(O[a][0] - O[b][0], O[a][1] - O[b][1], O[a][2] - O[b][2]), hy = O[7][1] - O[0][1];
     R = { H: D.H, legLen: D.legLen, thigh: D.thigh, fa: D.fa, shX: D.shX, hipX0: D.hipX, lm: !!D.lisunaMesh, am: !!D.alvaroMesh, O, hy, leg: D.legLen + hy, ank: max(.03, D.legLen + O[22][1] - O[0][1]),
-      l1: d(7, 8), l2: d(8, 22), hipX: (abs(O[7][0]) + abs(O[9][0])) / 2, room: armSpace16(D, O), K: D.H / 1.75, old: D.elder || 0, wide: ss(.108, .132, (D.waH || .1) / D.H) };
+      fb: O[22][2] - O[23][2], fh: O[22][1] - O[23][1], l1: d(7, 8), l2: d(8, 22), hipX: (abs(O[7][0]) + abs(O[9][0])) / 2, room: armSpace16(D, O), K: D.H / 1.75, old: D.elder || 0, wide: ss(.108, .132, (D.waH || .1) / D.H) };
     if (uid != null) { if (RECS.size > 500) RECS.clear(); RECS.set(uid, R); }
     return R;
   }
@@ -410,6 +410,8 @@ HH.stride16 = (() => {
       if (F.moving) { f.gu = clamp(F.back ? (beta - g) / beta : max(g / beta, min(past, .97)), 0, 1); f.k = F.w; } else if (!f.bad) f.k *= exp(-dt * 7);   /* stopped: a raised heel stays up until that foot steps in */
       const gu = f.gu, k = f.k; sample(gu * F.beta, SN); roll(F, gu); const dxr = FO.dx * k * U, up = (FO.y - ST16.hA) * k * V + ank, c = -sin(f.pyaw), s = -cos(f.pyaw);
       ax = f.px + c * dxr; az = f.pz + s * dxr; ay = f.py + up + dxr * f.pf; p = FO.pitch * k + atan(f.pf); r = atan(f.ps); tt = FO.toe * k; yw = f.pyaw; th = SN[0] * k + .06 * (1 - k); sh = SN[1] * k - .12 * (1 - k);
+      if (FO.pitch < 0 && R.fb > .05) {   /* the heel is up: this body's own ball of the foot is what stays on the ground (Mateo's ankle sits 4 cm higher over it than the tables' foot) */
+        const a = -FO.pitch * k, q = 1 - cos(a), sa = sin(a), db = R.fb * F.sy - ST16.hb * U, dh = R.fh * F.sy - (ST16.hA - ST16.hB) * V, e = db * q + dh * sa; ax += c * e; az += s * e; ay += db * sa - dh * q + e * f.pf; }
       f.c = F.moving ? 1 - ss(.80, .99, g / beta) : 1;
     } else if (f.mode === SWING) {
       const u = clamp((g - f.g0) / max(.04, 1 - f.g0), 0, 1), gt = F.beta + (1 - F.beta) * u; sample(F.back ? F.beta - gt : gt, SN); th = SN[0]; sh = SN[1];

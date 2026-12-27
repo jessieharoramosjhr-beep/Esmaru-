@@ -327,9 +327,11 @@ HH.stand16 = (() => {
     CUR = null; if (!live() || !o || !dn) return; const uid = Number(dn.uid); if (!(uid === uid)) return;
     try {
       if (o.service66) { A.la = -A.la; A.lf = -A.lf; A.ra = -A.ra; A.rf = -A.rf; if (!SRV[o.service66]) { apart(A, o, D); return; } }   /* written for the old sign, like the gestures below */
-      const now = performance.now() / 1000, Q = poses(D, dn); if (!Q) return; const r = rec(uid, dn, o, now), again = now - r.last < .002 && r.has, anew = now - r.last > .4; r.last = now;
-      const fr = freedom(A, o, r), k = fr * (1 - ss(.04, .55, A.m || 0)); r.k = k; if (!again) decide(r, A, o, now, k);
-      const tb = o._t16 | 0, kf = tb && fr < 1 ? 1 - ss(.04, .55, A.m || 0) : k, ka = r.ka; ka[0] = tb & 1 ? k : kf; ka[1] = tb & 2 ? k : kf; if (k <= .001 && ka[0] <= .001 && ka[1] <= .001) { r.has = 0; return; }
+      const now = performance.now() / 1000, Q = poses(D, dn); if (!Q) return; const r = rec(uid, dn, o, now), again = now - r.last < .002 && r.has, anew = now - r.last > .4, dt = min(.1, now - r.last); r.last = now;
+      /* legs stop faster than arms: the swing is let run out before the arms are taken into rest (a third of a second at the least) */
+      const q = 1 - ss(.04, .55, A.m || 0); r.q = anew || !(r.q >= 0) ? q : q > r.q ? min(q, r.q + dt * 2.6) : max(q, r.q - dt * 6);
+      const fr = freedom(A, o, r), k = fr * ss(0, 1, r.q); r.k = k; if (!again) decide(r, A, o, now, k);
+      const tb = o._t16 | 0, kf = tb && fr < 1 ? ss(0, 1, r.q) : k, ka = r.ka; ka[0] = tb & 1 ? k : kf; ka[1] = tb & 2 ? k : kf; if (k <= .001 && ka[0] <= .001 && ka[1] <= .001) { r.has = 0; return; }
       if (!r.has || anew) { r.has = 0; r.t0[0] = r.t0[1] = -1e3; }   /* first seen: already standing that way */
       /* the slow swaying of the older layers rests; this body has a weight of its own */
       const old = A.wsh || 0, ro = weigh(r, A, now, k); A.P0[3] += ro - old * k; A.T1[2] += old * .75 * k - ro * .93; A.H1[2] -= ro * .07; A.wsh = lp(old, ro, k);

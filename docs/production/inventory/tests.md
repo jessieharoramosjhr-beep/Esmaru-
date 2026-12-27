@@ -117,6 +117,7 @@
 | [tests/night-score.cjs](../../../tests/night-score.cjs) | 10645 |
 | [tests/node-island.cjs](../../../tests/node-island.cjs) | 10585 |
 | [tests/npc-paths.cjs](../../../tests/npc-paths.cjs) | 9944 |
+| [tests/one-sea.cjs](../../../tests/one-sea.cjs) | 5426 |
 | [tests/only-words-mateo.cjs](../../../tests/only-words-mateo.cjs) | 14557 |
 | [tests/only-words-supper.cjs](../../../tests/only-words-supper.cjs) | 7400 |
 | [tests/only-words.cjs](../../../tests/only-words.cjs) | 11377 |
@@ -160,7 +161,7 @@
 | [tests/smoke.cjs](../../../tests/smoke.cjs) | 5401 |
 | [tests/smooth-frame.cjs](../../../tests/smooth-frame.cjs) | 6800 |
 | [tests/spoken-pages.cjs](../../../tests/spoken-pages.cjs) | 8755 |
-| [tests/standing.cjs](../../../tests/standing.cjs) | 15173 |
+| [tests/standing.cjs](../../../tests/standing.cjs) | 15322 |
 | [tests/step-clock.js](../../../tests/step-clock.js) | 2383 |
 | [tests/stone-check.cjs](../../../tests/stone-check.cjs) | 4275 |
 | [tests/story-replay-more.cjs](../../../tests/story-replay-more.cjs) | 7052 |
@@ -168,7 +169,7 @@
 | [tests/story-start.cjs](../../../tests/story-start.cjs) | 6563 |
 | [tests/story.cjs](../../../tests/story.cjs) | 11784 |
 | [tests/strays-closeup.cjs](../../../tests/strays-closeup.cjs) | 2120 |
-| [tests/stride.cjs](../../../tests/stride.cjs) | 20147 |
+| [tests/stride.cjs](../../../tests/stride.cjs) | 20162 |
 | [tests/strike-pad.cjs](../../../tests/strike-pad.cjs) | 1341 |
 | [tests/supper-controller.cjs](../../../tests/supper-controller.cjs) | 9040 |
 | [tests/supper-ground.cjs](../../../tests/supper-ground.cjs) | 25193 |
