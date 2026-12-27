@@ -23,6 +23,8 @@ So the ship sailed to be right behind Mateo's and lost its way. The lines alread
 - Battista asks why a ship would return; Gil wants "a reason to believe the next ship will find us alive". Neither knows if it will ever come.
 - It comes in the day after the opening chapter ends, as in the code now. The opening, with the canoe, the first words and the supper with the Keilan, stays quiet.
 
+**[J]** Ndambi and Yusuf come on this ship, not on Mateo's: "I like the second day, or they come the day after. You should start creating their models and their clothing as well. Do research, make sure that it's extensive and respectful." Research: [research/NDAMBI-AND-YUSUF.md](research/NDAMBI-AND-YUSUF.md).
+
 ## Proposed [G]
 1. **It shows that they were lost.** More days at sea than the water was meant for: cracked lips, salt on the clothes, somebody carried ashore, fewer people than on the list. The clothes are the most worn of any ship's.
 2. **Those who were held had the least of the water.** It is told by them, in few words, and never staged as a spectacle.

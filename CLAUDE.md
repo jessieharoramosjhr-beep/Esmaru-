@@ -6,6 +6,8 @@ This is the standard for every change, by Claude or any other agent. The rules b
 
 Open [Unfinished work and agent claims](docs/unfinished-work.md) before starting and follow [the checkpoint instructions](AGENTS.md#keep-the-unfinished-work-sheet-current). Claim the task immediately. Update and push the sheet as you work, after each meaningful change, test run or blocker, and before any pause or handover. Always leave the last working state, what failed or remains untested, the branch and checkpoint, and one concrete next step. Keep the detailed handoff too. Do not wait until the task is finished.
 
+**Every 5 minutes** (Jessie, 27 Dec 2026: "make sure to update the tracker every 5 minutes"). While you are working, your row is never older than five minutes: the time, what is done, what is running, what comes next.
+
 ## The bar
 Esmaru is a survival game on a 1400s Canary island, and it is not light-hearted. Every feature has to feel like part of
 one living world, behave the way the real thing would, and show up in gameplay, animation, dialogue and sound, not only in
@@ -25,6 +27,8 @@ to it. The full standard for faces, hair, clothes, blood, wounds, the island and
 - **Write the findings and links into `docs/`:** `docs/CANARY-YEAR.md`, or a new file for a new topic.
   - Tag each claim **[S]** (sourced) or **[G]** (a game inference from sourced facts).
   - Name the gaps where no source was found. Never present a guess as a fact.
+- **New research goes into the documents and the briefs as you find it** (Jessie, 27 Dec 2026: "as you do more research to update the documents and all the briefs"). Write it into its page in `docs/` the
+  same hour, correct older pages that it proves wrong, and give every brief it touches its dated page (section 7). Don't save it for the end.
 - **When a game does something well, study how it is done and say what we take:** RDR2's persistent world and decay,
   BG3's reactivity, approval and failing forward.
 - **Build from Jessie's own designs and references:** photos, mocap clips, transcripts.
