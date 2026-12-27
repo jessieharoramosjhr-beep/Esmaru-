@@ -21,6 +21,7 @@
 | [docs/CINEMATIC-EMOTION.md](../../CINEMATIC-EMOTION.md) | 28028 |
 | [docs/CINEMATIC-PLAY.md](../../CINEMATIC-PLAY.md) | 12299 |
 | [docs/CLIFFS.md](../../CLIFFS.md) | 4164 |
+| [docs/CLOTHES-BY-PLAY.md](../../CLOTHES-BY-PLAY.md) | 3901 |
 | [docs/CLOTHING.md](../../CLOTHING.md) | 40396 |
 | [docs/CONTROLLER-FOLLOWUP.md](../../CONTROLLER-FOLLOWUP.md) | 3925 |
 | [docs/CONTROLLER.md](../../CONTROLLER.md) | 11799 |
@@ -37,7 +38,7 @@
 | [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 188618 |
 | [docs/HANDS.md](../../HANDS.md) | 8258 |
 | [docs/HEIR-CREATOR-HANDOFF.md](../../HEIR-CREATOR-HANDOFF.md) | 5109 |
-| [docs/HEIR-CREATOR.md](../../HEIR-CREATOR.md) | 6333 |
+| [docs/HEIR-CREATOR.md](../../HEIR-CREATOR.md) | 6397 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
 | [docs/ISLAND-1495.md](../../ISLAND-1495.md) | 34247 |
@@ -75,6 +76,8 @@
 | [docs/RIVER-BATHING.md](../../RIVER-BATHING.md) | 5051 |
 | [docs/ROCKSTAR-STANDARD.md](../../ROCKSTAR-STANDARD.md) | 13780 |
 | [docs/SEA-CAVES.md](../../SEA-CAVES.md) | 19645 |
+| [docs/SECOND-SHIP.md](../../SECOND-SHIP.md) | 4370 |
+| [docs/SETTLER-SHIPS.md](../../SETTLER-SHIPS.md) | 3757 |
 | [docs/SHEPHERDS-POLE.md](../../SHEPHERDS-POLE.md) | 11916 |
 | [docs/STORY-REPLAY.md](../../STORY-REPLAY.md) | 8279 |
 | [docs/SUPPER-ON-THE-GROUND.md](../../SUPPER-ON-THE-GROUND.md) | 10870 |
@@ -94,4 +97,4 @@
 | [docs/WOUNDS.md](../../WOUNDS.md) | 14867 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 17345 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 18601 |

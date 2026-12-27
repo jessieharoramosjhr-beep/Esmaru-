@@ -143,7 +143,7 @@ def build(name, log=print, X=None, B=None, light=None):
         k = len(Q['X']); m = len(q['X']); q['W0'] = q['W']; stiff.append(np.full(m, len(stiff))); q['F'] = l['solidF'][k0:k0 + m]; k0 += m; turned(q)
         for key in Q: Q[key] = np.concatenate([Q[key], np.broadcast_to(q[key], (m, *Q[key].shape[1:]))]) if len(q[key]) != m else np.concatenate([Q[key], q[key]])
         I[0] = np.concatenate([I[0], q['I0'] + k]); I[1] = np.concatenate([I[1], q['I1'] + k])
-    flat = np.isnan(Q['F'][:, 0]); Q['F'][flat] = [.9985, .9985]; Q['W'] = fewer(B, Q, np.concatenate(stiff), [(parts.index(a), parts.index(b)) for a, b in (('doublet', 'coat'), ('shirt', 'doublet')) if a in parts and b in parts]); return M, B, st, z, l, Q, I, mats, parts
+    flat = np.isnan(Q['F'][:, 0]); Q['F'][flat] = [.9985, .9985]; Q['solid'] = np.concatenate(stiff) >= 0; Q['W'] = fewer(B, Q, np.concatenate(stiff), [(parts.index(a), parts.index(b)) for a, b in (('doublet', 'coat'), ('shirt', 'doublet')) if a in parts and b in parts]); return M, B, st, z, l, Q, I, mats, parts
 
 
 def turned(q):
@@ -228,7 +228,7 @@ def clear(B, Q, I, hd, off=.0004, rounds=4, most=.006, log=print):
 
 
 def write(name, tag='', slug=None, res=None, log=print):
-    M, B, st, z, l, Q, I, mats, parts = res or build(name, log); off = [q['name'] for q in st.parts if q['off']]; n = len(Q['X']); assert n < 65536, n; hd = hidden(B, Q, I, st.parts, getattr(M, 'JOIN', 0.), getattr(M, 'CLOSED', None), getattr(M, 'SKIN_TO', .022)); Q['X'] = clear(B, Q, I, hd, log=log); p, nm, t = back(B, Q); p, nm, t = cuffs(p, nm, t, B.O, np.isin(Q['mat'], [i for i, m in enumerate(mats) if m.name == M.CUFF])) if hasattr(M, 'CUFF') else (p, nm, t); p = __import__('layers').order(p, nm, Q, I, parts, M.LAYERS, log) if hasattr(M, 'LAYERS') else p; r = np.zeros(n, PT); r['p'] = p * G; r['n'] = np.round(nm * G * 127); r['a'] = np.round(Q['air'].clip(0, 1) * 127); r['t'][:, :3] = np.round(t * G * 127); r['t'][:, 3] = np.where(Q['hand'] < 0, -127, 127)
+    M, B, st, z, l, Q, I, mats, parts = res or build(name, log); off = [q['name'] for q in st.parts if q['off']]; n = len(Q['X']); assert n < 65536, n; hd = hidden(B, Q, I, st.parts, getattr(M, 'JOIN', 0.), getattr(M, 'CLOSED', None), getattr(M, 'SKIN_TO', .022)); Q['X'] = clear(B, Q, I, hd, log=log); p, nm, t = back(B, Q); p, nm, t = cuffs(p, nm, t, B.O, np.isin(Q['mat'], [i for i, m in enumerate(mats) if m.name == M.CUFF])) if hasattr(M, 'CUFF') else (p, nm, t); I, p = __import__('layers').order(p, nm, Q, I, parts, M.LAYERS, log) if hasattr(M, 'LAYERS') else (I, p); r = np.zeros(n, PT); r['p'] = p * G; r['n'] = np.round(nm * G * 127); r['a'] = np.round(Q['air'].clip(0, 1) * 127); r['t'][:, :3] = np.round(t * G * 127); r['t'][:, 3] = np.where(Q['hand'] < 0, -127, 127)
     u = Q['U'] - Q['U'].min(0); r['c'] = np.round((u / UV).clip(0, 1) * 65535); r['f'] = np.round(Q['F'].clip(0, 1) * 65535); r['j'], r['w'] = four(Q['W']); more = rest(Q['W'], r['j']); r['sway'] = np.round(Q['sway'].clip(0, 1) * 255); r['mat'], r['part'] = Q['mat'], Q['part']; r['wear'] = np.round(Q['wear'].clip(0, 1) * 255)
     look, I_ = None, I; T = lambda *q: np.concatenate([I[0][:0]] + [I[0][Q['part'][I[0][:, 0]] == parts.index(k)] for k in q if k in parts])      # what of a lower garment is seen past the upper one, however he holds his arms (under.seen)
     if B.girdle and 'coat' in parts and 'doublet' in parts: look = under.seen(B, Q, T('doublet', 'shirt'), T('coat'), WAYS + list(POSES.values()))

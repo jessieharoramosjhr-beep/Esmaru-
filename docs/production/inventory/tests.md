@@ -219,6 +219,8 @@
 | [tests/watch-play.cjs](../../../tests/watch-play.cjs) | 3014 |
 | [tests/water-party.cjs](../../../tests/water-party.cjs) | 3236 |
 | [tests/whistle.cjs](../../../tests/whistle.cjs) | 4299 |
+| [tests/who-came.cjs](../../../tests/who-came.cjs) | 2575 |
+| [tests/who-lands.cjs](../../../tests/who-lands.cjs) | 3391 |
 | [tests/who-wakes.cjs](../../../tests/who-wakes.cjs) | 7361 |
 | [tests/wild-arrivals.cjs](../../../tests/wild-arrivals.cjs) | 19732 |
 | [tests/wild-closeup.cjs](../../../tests/wild-closeup.cjs) | 1953 |

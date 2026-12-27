@@ -7,6 +7,7 @@ import blocks, solids
 WHO = 'one-m'
 FINE, LEARN = .85, False
 JSON = {'sweat': .35}
+LAYERS = [('shirt', 'sayo', 'shirt', 1.2)]      # tools/wear/layers.py
 
 
 def cut(S, B):

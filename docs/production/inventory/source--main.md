@@ -215,9 +215,10 @@
 | [source/main/055zzz7t-own-sleeve.js](../../../source/main/055zzz7t-own-sleeve.js) | 8936 |
 | [source/main/055zzz7u-made-clothes.js](../../../source/main/055zzz7u-made-clothes.js) | 11621 |
 | [source/main/055zzz7v-own-measures.js](../../../source/main/055zzz7v-own-measures.js) | 10766 |
-| [source/main/055zzz7w-peoples-features.js](../../../source/main/055zzz7w-peoples-features.js) | 13761 |
-| [source/main/055zzz7x-made-wear.js](../../../source/main/055zzz7x-made-wear.js) | 15129 |
+| [source/main/055zzz7w-peoples-features.js](../../../source/main/055zzz7w-peoples-features.js) | 15304 |
+| [source/main/055zzz7x-made-wear.js](../../../source/main/055zzz7x-made-wear.js) | 15939 |
 | [source/main/055zzz7y-names.js](../../../source/main/055zzz7y-names.js) | 20409 |
+| [source/main/055zzz7z-who-came.js](../../../source/main/055zzz7z-who-came.js) | 11343 |
 | [source/main/055zzz8-lisuna-home.js](../../../source/main/055zzz8-lisuna-home.js) | 6151 |
 | [source/main/055zzz9-lisuna-voice.js](../../../source/main/055zzz9-lisuna-voice.js) | 8270 |
 | [source/main/055zzzA-title-camera.js](../../../source/main/055zzzA-title-camera.js) | 6645 |
@@ -335,4 +336,4 @@
 | [source/main/055zzzzzzk-last-line-acted.js](../../../source/main/055zzzzzzk-last-line-acted.js) | 33354 |
 | [source/main/055zzzzzzl-dust.js](../../../source/main/055zzzzzzl-dust.js) | 5338 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 146710 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 146975 |

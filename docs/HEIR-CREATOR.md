@@ -10,7 +10,7 @@ Her later answers of the same day win over older plans: look-alikes built by han
 - The first face is a mix: two features of the mother, two of the father, the rest from others, never one whole person. "Stir the water" deals another mix. A chosen part stays when the water is stirred.
 - Each part (face shape, head shape, forehead, brows, eyes, ears, cheeks, nose, mouth, jaw, chin, hair) is a row of photos. Whole-head views show an anonymous composite. The other photos isolate one feature. No photo carries a name.
 - A part can be pulled with the ring beside the face, or with the same shapes as sliders. What a hand picks is never nudged.
-- Skin, hair, body, clothes and voice are pages of their own. Under 18 there is no Body page. Beards come from 16, and only when the beard files are in (`parts.json` `beards`).
+- Skin, hair, body and voice are pages of their own; clothes are not chosen here. Nobody can be a child. Beards come from 16, and only when the beard files are in (`parts.json` `beards`).
 - Until the heir's first sleep the basin at home offers the whole face again. After that, hair and beard only.
 
 ## Whose child
@@ -33,7 +33,7 @@ Her later answers of the same day win over older plans: look-alikes built by han
 | MADE16 | `055zzz7f-made-person.js` | recipe to head points; random, child, pick, pull |
 | MADEDRAW16 | `055zzz7g-made-draw.js` | made face drawn as PEOPLE16 draws our people |
 | CREATOR16 | `055zzz7h-creator.js` | the screen, the water, the photos, the ring |
-| PAGES16 | `055zzz7i-creator-pages.js` | Skin, Hair, Body, Clothes, You |
+| PAGES16 | `055zzz7i-creator-pages.js` | Skin, Hair, Body, You (no clothes page: Jessie, 27 Dec, clothes are got by playing) |
 | HEIRFACE16 | `055zzz7j-heirs-face.js` | stamp, roads, first face, Done, saves, basin |
 | HEIRVOICE16 | `055zzz7s-heir-voice.js` | how a made heir sounds (`055zzz7k` is WEAR16, `055zzz7q` is BODYJOINT16) |
 
