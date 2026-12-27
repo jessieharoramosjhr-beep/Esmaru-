@@ -4,6 +4,10 @@
 
 **Source → runtime → evidence.** Edit the source/model in its canonical home; the exported binary and textures belong to the running game. They are distinct files/purposes, not automatically redundant.
 
+## Creating an heir
+
+The [creator](../HEIR-CREATOR.md) combines features on a shared mesh. Keep the numeric IDs stable for existing saves. [Authoring steps](../../tools/creator/README.md) cover shape data, skin, roots and photo sheets in [parts](../../game/characters/parts). Check the [render comparison](../../qa/creator/draw-proof.jpg) and [handoff](../HEIR-CREATOR-HANDOFF.md) before editing.
+
 ## In-game model sheets
 
 [Mateo Arnal](../../qa/model-sheets/Mateo-model-sheet.png) · [Lisuna](../../qa/model-sheets/Lisuna-model-sheet.png) · [Original Mateo body concept](../concepts/mateo/body-sheet.png)

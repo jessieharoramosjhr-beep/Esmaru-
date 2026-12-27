@@ -4,6 +4,10 @@
 
 Start with [CLAUDE.md](../../CLAUDE.md), the applicable handoff, and [tests](../../tests). Run one heavy browser test at a time. After a code change, build, syntax-check, play the relevant virtual controller test, and inspect output images. Historical reports are not certification of a later build or physical device.
 
+## Heir creator
+
+Start with `node tests/made-person.cjs` and `node tests/creator-tiles.cjs files`. Run the browser suites one at a time. Check [the handoff](../HEIR-CREATOR-HANDOFF.md) for the release gates and [the control harness](../../tests/creator/kit.cjs) for the difference between layout and real rendering tests.
+
 ## All runnable tests
 
 - [tests/alvaro-body.cjs](../../tests/alvaro-body.cjs)
