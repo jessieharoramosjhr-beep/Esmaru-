@@ -35,6 +35,8 @@
 | [docs/HAIR-AND-LOSS.md](../../HAIR-AND-LOSS.md) | 7774 |
 | [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 188618 |
 | [docs/HANDS.md](../../HANDS.md) | 8258 |
+| [docs/HEIR-CREATOR-HANDOFF.md](../../HEIR-CREATOR-HANDOFF.md) | 5109 |
+| [docs/HEIR-CREATOR.md](../../HEIR-CREATOR.md) | 6333 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
 | [docs/ISLAND-1495.md](../../ISLAND-1495.md) | 34247 |

@@ -45,6 +45,13 @@
 | [tests/controller-gravity.cjs](../../../tests/controller-gravity.cjs) | 6567 |
 | [tests/controller-resume.cjs](../../../tests/controller-resume.cjs) | 5031 |
 | [tests/controller-world-fixes.cjs](../../../tests/controller-world-fixes.cjs) | 15638 |
+| [tests/creator-pad.cjs](../../../tests/creator-pad.cjs) | 12291 |
+| [tests/creator-pages.cjs](../../../tests/creator-pages.cjs) | 39133 |
+| [tests/creator-tiles.cjs](../../../tests/creator-tiles.cjs) | 9362 |
+| [tests/creator-touch.cjs](../../../tests/creator-touch.cjs) | 10393 |
+| [tests/creator/kit.cjs](../../../tests/creator/kit.cjs) | 6811 |
+| [tests/creator/sim.cjs](../../../tests/creator/sim.cjs) | 14301 |
+| [tests/creator/stand-in.js](../../../tests/creator/stand-in.js) | 4694 |
 | [tests/day-rates.cjs](../../../tests/day-rates.cjs) | 1560 |
 | [tests/death-save.cjs](../../../tests/death-save.cjs) | 12133 |
 | [tests/desire-lines.cjs](../../../tests/desire-lines.cjs) | 13859 |
@@ -78,7 +85,8 @@
 | [tests/hands-pad.cjs](../../../tests/hands-pad.cjs) | 2276 |
 | [tests/hands.cjs](../../../tests/hands.cjs) | 10160 |
 | [tests/heed-play.cjs](../../../tests/heed-play.cjs) | 7000 |
-| [tests/heir-roads.cjs](../../../tests/heir-roads.cjs) | 48591 |
+| [tests/heir-roads.cjs](../../../tests/heir-roads.cjs) | 50430 |
+| [tests/heirs-creator.cjs](../../../tests/heirs-creator.cjs) | 10672 |
 | [tests/her-safe-house.cjs](../../../tests/her-safe-house.cjs) | 11646 |
 | [tests/himal.cjs](../../../tests/himal.cjs) | 16237 |
 | [tests/holding-house.cjs](../../../tests/holding-house.cjs) | 13605 |
@@ -117,6 +125,8 @@
 | [tests/lisuna-warning.cjs](../../../tests/lisuna-warning.cjs) | 1371 |
 | [tests/living-web.cjs](../../../tests/living-web.cjs) | 10583 |
 | [tests/low-run.cjs](../../../tests/low-run.cjs) | 6609 |
+| [tests/made-draw.cjs](../../../tests/made-draw.cjs) | 20339 |
+| [tests/made-person.cjs](../../../tests/made-person.cjs) | 34027 |
 | [tests/mateo-body.cjs](../../../tests/mateo-body.cjs) | 24276 |
 | [tests/mateo-linen.cjs](../../../tests/mateo-linen.cjs) | 10825 |
 | [tests/mateo-model.cjs](../../../tests/mateo-model.cjs) | 30698 |
