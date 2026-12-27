@@ -19,6 +19,8 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from say import say
 import castilian_sound as castilian
+import tongue_sound as tongue
+TONGUES = ('Keilan', 'Saro', 'Tálo', 'Hiromb')   # the game's own languages: all are spelled by sound in the paste text
 ROOT = os.path.dirname(os.path.dirname(HERE))
 TEMPLATE = ROOT + '/docs/scripts/lisuna/day-01/a-place-at-supper/Esmaru_A_Place_at_Supper_Playable_Scene_and_Voice_Lines.docx'
 STYLE = dict(kick='Section Kicker', title='Title', sub='Subtitle', h='Heading 1', h2='Heading 2', n='Small Note', p='Normal', d='Direction')
@@ -89,16 +91,28 @@ def check_tags(M):
     return len(bad)
 
 
+def by_sound(lang, text): return say(text) if lang == 'Keilan' else tongue.say(lang, text)
+
+
+def bare(t):
+    """A line without its marks: {braces} and the {Saro:...} inside them are for the spelling only."""
+    return re.sub(r'\{(?:(?:' + '|'.join(TONGUES) + r'):)?(.+?)\}', r'\1', t)
+
+
+def inside(t, f):
+    """In a Castilian line, {braces} mark a word of another language: Keilan, or {Saro:...} and so on. It is spelled by sound too."""
+    return re.sub(r'\{(?:(' + '|'.join(TONGUES) + r'):)?(.+?)\}', lambda m: f(by_sound(m[1] or 'Keilan', m[2])), t)
+
+
 def paste(l):
-    # In a Castilian line, {braces} mark a Keilan word: it is spelled by sound too.
-    words = say(l['keilan']) if l['lang'] == 'Keilan' else re.sub(r'\{(.+?)\}', lambda m: say(m[1]), l['keilan'])
+    words = by_sound(l['lang'], l['keilan']) if l['lang'] in TONGUES else inside(l['keilan'], str)
     return f"[{spoken_tag(l)}] {words}".strip()
 
 
 def sounded(l):
     """A Castilian line spelled by sound, or '' (tools/scripts/castilian_sound.py; Jessie, 23 Dec)."""
     if l['lang'] != 'Castilian' or not l['keilan']: return ''
-    return f"[{spoken_tag(l)}] " + castilian.sound(re.sub(r'\{(.+?)\}', lambda m: '{' + say(m[1]) + '}', l['keilan']))
+    return f"[{spoken_tag(l)}] " + castilian.sound(inside(l['keilan'], lambda t: '{' + t + '}'))
 
 
 def plain(t):
@@ -198,7 +212,7 @@ def word_file(M, path, shots):
         if kind != 'say': P(kind, v); continue
         l = M.lines[v]; p = D.add_paragraph(style='Dialogue'); p.paragraph_format.keep_together = True
         r = p.add_run(f"{l['who'].upper()} — {l['lang']} ({l['note']})"); r.bold = True
-        if l['keilan']: r.add_break(); p.add_run(re.sub('[{}]', '', l['keilan']))
+        if l['keilan']: r.add_break(); p.add_run(bare(l['keilan']))
         r = p.add_run(); r.italic = True; r.font.size = Pt(11); r.add_break(); r.add_text(l['english'])
         r = p.add_run(); r.font.size = Pt(9); r.add_break()
         r.add_text(f"Voice: {l['id']}.mp3" + (', recorded' if l['recorded'] else ', optional' if l['optional'] else ', to record'))
@@ -222,11 +236,11 @@ def word_file(M, path, shots):
     if done:
         P('h2', 'Already recorded. Do not make these again')
         table(D, T0, [3000, 1500, 4860], [['File', 'Speaker', 'Words']] + [[l['id'], l['who'], l['english']] for l in done])
-    kei = [l for l in M.lines.values() if l['lang'] == 'Keilan' and l['keilan']]
-    if kei:
-        P('h', f'{n + 4}. The Keilan'); D.paragraphs[-1].paragraph_format.page_break_before = True
-        for t in M.keilan_notes: P('p', t)
-        table(D, T0, [1007, 2736, 2880, 2736], [['Who', 'English', 'Keilan', 'Word for word']] + [[l['who'], l['english'], l['keilan'], l['literal']] for l in kei])
+    for k, lang in enumerate(t for t in TONGUES if any(l['lang'] == t and l['keilan'] for l in M.lines.values())):
+        kei = [l for l in M.lines.values() if l['lang'] == lang and l['keilan']]
+        P('h', f'{n + 4 + k}. The {lang}'); D.paragraphs[-1].paragraph_format.page_break_before = True
+        for t in (M.keilan_notes if lang == 'Keilan' else M.tongue_notes.get(lang, [])): P('p', t)
+        table(D, T0, [1007, 2736, 2880, 2736], [['Who', 'English', lang, 'Word for word']] + [[l['who'], l['english'], l['keilan'], l['literal']] for l in kei])
     for s in D.sections:
         ts = [x for x in s.footer._element.iter(qn('w:t')) if x.text]
         for x in ts:
@@ -298,7 +312,8 @@ def phone_file(M, path):
     for t in PHONE: put(t, 15, after=8, keep=False)
     if any(sounded(l) for l in M.lines.values() if not l['recorded']):
         put('Castilian. ||Set the language to Spanish and use the brown box. If a word comes out wrong, use the blue one: the same line, spelled by sound.', 15, after=8, keep=False)
-    put('Keilan. ||Already spelled by sound in the box.', 15, after=12, keep=False)
+    own = [t for t in TONGUES if any(l['lang'] == t for l in M.lines.values())]
+    put((', '.join(own[:-1]) + ' and ' + own[-1] if len(own) > 1 else (own or ['Keilan'])[0]) + '. ||Already spelled by sound in the box.', 15, after=12, keep=False)
     put('Tap a name to jump to it', 11, grey, bold=True, after=4)
     for i, (title, about, ls) in enumerate(gs):
         p = put(('Lisuna’s thoughts, if you want them' if ls[0]['optional'] and M.optional_title.startswith('her thoughts') else title.partition(' (')[0]) + f'  ·  {len(ls)}', 16, RGBColor(0x1d, 0x4e, 0x89), after=4); link(p, f'v{i}')
@@ -330,18 +345,19 @@ def markdown(M, out, doc, phone):
     e += [x for t in M.how for x in (t.replace('||', ''), '')]
     for title, about, ls in gs:
         e += [f'## {title}', '', f'**Voice.** {about}', '', '| File | Paste this | What it means | How to say it | Keilan spelling | Keep under |', '|---|---|---|---|---|---|']
-        e += [f"| `{l['id']}` | {cell(paste(l))} | {cell(l['english'])} | {cell(l['how'])} | {l['keilan'] if l['lang'] == 'Keilan' else '(' + l['lang'] + ')'} | {l['under']} |" for l in ls] + ['']
+        e += [f"| `{l['id']}` | {cell(paste(l))} | {cell(l['english'])} | {cell(l['how'])} | {l['keilan'] if l['lang'] == 'Keilan' else l['lang'] + ': ' + l['keilan'] if l['lang'] in TONGUES else '(' + l['lang'] + ')'} | {l['under']} |" for l in ls] + ['']
         sp = [l for l in ls if sounded(l)]
         if sp: e += ['**The Castilian, sounded out.** ' + castilian.TRY, '', '| File | Sounded out: paste this instead |', '|---|---|'] + [f"| `{l['id']}` | {cell(sounded(l))} |" for l in sp] + ['', castilian.KEY, '']
     if done: e += ['## Already recorded', '', '| File | Speaker | Words |', '|---|---|---|'] + [f"| `{l['id']}` | {l['who']} | {cell(l['english'])} |" for l in done] + ['']
-    kei = [l for l in M.lines.values() if l['lang'] == 'Keilan' and l['keilan']]
-    if kei: e += ['## Check the Keilan', '', '| Who | English | Keilan | Word for word |', '|---|---|---|---|'] + [f"| {l['who']} | {cell(l['english'])} | {l['keilan']} | {l['literal']} |" for l in kei] + ['']
+    for lang in TONGUES:
+        kei = [l for l in M.lines.values() if l['lang'] == lang and l['keilan']]
+        if kei: e += [f'## Check the {lang}', '', f'| Who | English | {lang} | Word for word |', '|---|---|---|---|'] + [f"| {l['who']} | {cell(l['english'])} | {l['keilan']} | {l['literal']} |" for l in kei] + ['']
     open(out + '/elevenlabs.md', 'w', encoding='utf8').write('\n'.join(e))
     d = [f'# {M.title} · dialogue and voice sheet', '', 'In the order the player meets them. The English is the caption, word for word from the game.', '',
          '| Cue | Speaker | Keilan (or Castilian) | English | Direction | Voice file |', '|---|---|---|---|---|---|']
     for k, v in M.body:
         if k == 'say':
-            l = M.lines[v]; d.append(f"| {l['cue']} | {l['who']} | {l['keilan'] or '(no words)'} | {cell(l['english'])} | {cell(l['note'])} | `game/audio/voice/{l['folder']}/{l['id']}.mp3`{' (recorded)' if l['recorded'] else ', optional' if l['optional'] else ''} |")
+            l = M.lines[v]; d.append(f"| {l['cue']} | {l['who']} | {bare(l['keilan']) or '(no words)'} | {cell(l['english'])} | {cell(l['note'])} | `game/audio/voice/{l['folder']}/{l['id']}.mp3`{' (recorded)' if l['recorded'] else ', optional' if l['optional'] else ''} |")
     open(out + '/dialogue.md', 'w', encoding='utf8').write('\n'.join(d) + '\n')
     need = sum(len(ls) for _, _, ls in gs if ls[0]['optional'] is False); opt = sum(l['optional'] and not l['recorded'] for l in M.lines.values())
     r = [f'# {M.title}', '', f'[Word script]({doc}) · [ElevenLabs lines, laid out for a phone]({phone}) · [Dialogue and voice sheet](dialogue.md) · [ElevenLabs lines](elevenlabs.md)', '', M.status, '',
@@ -352,7 +368,7 @@ def markdown(M, out, doc, phone):
 
 
 def main():
-    name = sys.argv[1]; M = Mission(); M.name = name; M.how = []; M.frames = []; M.optional_title = 'her thoughts'; M.optional_note = ''
+    name = sys.argv[1]; M = Mission(); M.name = name; M.how = []; M.tongue_notes = {}; M.frames = []; M.optional_title = 'her thoughts'; M.optional_note = ''
     M.unbuilt = False  # a script written before the mission is made: the English is not in the game yet
     exec(compile(open(f'{HERE}/missions/{name}.py', encoding='utf8').read(), name, 'exec'), {'M': M})
     if '--lines' in sys.argv:
