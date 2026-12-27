@@ -192,6 +192,7 @@ docs/reference/trade-ui-codex.png,docs/reference,3729248,e8e9e20883feb66b184d761
 docs/research/BODY-ANATOMY.md,docs/research,39014,fa31fdfaf4db24a0a55890a7c8d2675d3972724f
 docs/research/CASTILIAN-DRESS.md,docs/research,29521,4569ee4936c3c39ccce218524f4bf886d98dcc1b
 docs/research/CASTILIAN-FACES.md,docs/research,43586,9fe897e9255c7975d3aa91c33c0bf86cde956a04
+docs/research/CASTILIAN-PEOPLE.md,docs/research,7295,18507875b19e58ea3c72c70a1b9e751c6af92ac7
 docs/research/CLOTH-MATERIALS.md,docs/research,5525,2c5a9b0464899fb28636a1ea8a3e69f107bd371a
 docs/research/DRINK-AND-HUNGER.md,docs/research,3284,1e5efeb1337df392b63dbd89f5ceaa666c2234ef
 docs/research/HAIR-LOOK.md,docs/research,11149,7008e3040adbbc426d50f1a24a0898a1cf9aba45
@@ -2853,9 +2854,14 @@ tools/creator/bare.py,tools/creator,10792,ffb2f85b7a1f580f07bd90c526b01bd1b437d0
 tools/creator/beards.py,tools/creator,7100,9ebf7abc735360745a0c3b0180117ea0613ac73a
 tools/creator/brows.py,tools/creator,7200,dea1367cfe4949195b87f379577d43280f9f6ee7
 tools/creator/check.py,tools/creator,10034,9c95af8ccd78e788dcb3421e6c3210e5b23d1d20
-tools/creator/join.py,tools/creator,4633,972a744f82b2830be8b2f81d2fe105003a054a6f
-tools/creator/kit.py,tools/creator,9706,178dc7de14560a74399ad403e677a76e8ecc5857
+tools/creator/join.py,tools/creator,4686,b726eb21f6ea966978832bf5e7c2ddab1fa4ffbc
+tools/creator/kit.py,tools/creator,10148,00fafcc0b007002a07cba04eec9ed42470c23bbf
 tools/creator/look.py,tools/creator,3524,423cb22a842091da689a0ea09ee9945125ef2946
+tools/creator/made/drover.py,tools/creator,2546,d251ee67ef9d9ead3da908e17df958667abe0e0d
+tools/creator/made/mason.py,tools/creator,2492,7fa610edb9cadfe56c78a0846878fbed8c1af0b6
+tools/creator/made/reaper.py,tools/creator,2373,3ae007c71e06bf021ff0acdc5e3ee75c04749e82
+tools/creator/made/weaver.py,tools/creator,2411,abf4b0249d2c5d5a98e54b98048a77c7d82326de
+tools/creator/made/widow.py,tools/creator,2388,418d84b461e01f79df3005a832535bec79275e04
 tools/creator/masks.py,tools/creator,6457,f1496afccf3d7aa5e8aef7954d51d6d6e5323d5b
 tools/creator/onebody.py,tools/creator,9124,c1cac81b7daf241909f507b0d83a60aec1844464
 tools/creator/parts.py,tools/creator,12257,87d943b360bfc5959b4593815bcb5f451b4b6c7e
@@ -2864,7 +2870,7 @@ tools/creator/roots.py,tools/creator,4404,7f599d4c007537b7a064504bb97f4cda68e5f8
 tools/creator/tiles-lab.js,tools/creator,55750,6bd2215301e52a5aacc09e65b80fb5b29842695b
 tools/creator/tiles-words.json,tools/creator,11389,e521b0c9e02122f950d50fa3dd38091907efb270
 tools/creator/tiles.cjs,tools/creator,17445,e75c2ec1dec05750678e22e58885e7d0affb47d8
-tools/creator/twins.py,tools/creator,4297,304857cc34ec7a397e0375c6d9ddcd10089b70f5
+tools/creator/twins.py,tools/creator,4387,12f0956f6609a0d64ba2024e2341dfde57730811
 tools/dragon-tree/export_tree.mjs,tools/dragon-tree,11404,12a8e9cbe1bdeac04e6986b8192b54a82edbbb89
 tools/hair/atlas.py,tools/hair,11505,bf3fef9e38678238d6355bb6f5d29e739c36c6f4
 tools/hair/body.py,tools/hair,12433,2b7393ac10967a13c065761bcab1e78a9e15c3c0
@@ -3436,7 +3442,7 @@ tools/wear/blocks.py,tools/wear,18469,dd095e674019a7f39e2a02406b51c649c2a07f7a
 tools/wear/body.py,tools/wear,15056,be5467e4561fa7370dbd1498789dbdb3f5fb9d7e
 tools/wear/check.py,tools/wear,4337,8a574b15602c01812a0c67a372f00c90387f39d5
 tools/wear/cloth.cpp,tools/wear,23160,f0fed0fb55c0fe1e6afda6e75e6da3b33f472910
-tools/wear/cut.py,tools/wear,58813,b5da9f537b2a043ff7266fbbc25aa31ebc59f4d5
+tools/wear/cut.py,tools/wear,59071,258713e232601ad00a3fbf7758162d8e6cd8e39a
 tools/wear/fabric.py,tools/wear,23052,b41c82e955acdf47e5b025d1b15e3fd7c380f3ae
 tools/wear/lift.py,tools/wear,5438,04146d014efadc378532146e93d5a5eedb90452b
 tools/wear/lod.mjs,tools/wear,1324,fa328fbfdac1e1439bfddbf99d5b03f6693dac82
@@ -3444,8 +3450,8 @@ tools/wear/make.sh,tools/wear,265,987580cf86b194ffea563b9c70a7c4c3d9bd5bcb
 tools/wear/pack.py,tools/wear,33548,198e933d6745095b9a88c5bc533c153919c0fffd
 tools/wear/refit.py,tools/wear,3408,8256d4cfcaa47d62f86f987dd332bf5dd3f1ca47
 tools/wear/sets/gil-day.py,tools/wear,5364,e372e6641b7d589c54978012cfe3be422ece8dc2
-tools/wear/sets/made-man.py,tools/wear,4250,bc5612cc8d702e8b2ca6a940c304e3a4bbbeb5f8
-tools/wear/sets/made-woman.py,tools/wear,3388,6b30a3864d08db2c199868c92adb97655a8d881d
+tools/wear/sets/made-man.py,tools/wear,4266,81796d265dd08385203df69860d99627a9f428ad
+tools/wear/sets/made-woman.py,tools/wear,3889,12c8371436efc3908ec58f8e9123c1b3c85281e9
 tools/wear/sets/mateo-day-hung.npz,tools/wear,439134,19b510a95b6ec09db1fac3fef72772f6872bbc41
 tools/wear/sets/mateo-day.py,tools/wear,8997,98182945b3d481e5aac208ac2aa3345358f72058
 tools/wear/sets/mateo-linen-hung.npz,tools/wear,646693,b797ea638753061823c10a7b0f35bf1fe2acfca2
@@ -3455,6 +3461,7 @@ tools/wear/sets/try-gown.py,tools/wear,1765,4353530ca094761b3f598266eb822c7a9438
 tools/wear/solids.py,tools/wear,55309,cdf525f760d90414bfd345578ac08758f902f601
 tools/wear/under.py,tools/wear,13459,9bc3c28a706e0e60131bcd5465f9427026f3d49a
 tools/wear/view.py,tools/wear,2437,642c4b2d6ba239a00a4bafecd9ab718a6369380d
+tools/wear/work/lib/cloth.so,tools/wear,101944,ded827d083dccd1ab87ebcaad9275d28a329ca34
 validation/alvaro/import-report.json,validation,970,b1320e208814f643a77b54da57d78d748ef5f753
 validation/assemblies.log,validation,373,a4fad0889a5caad14eb695d17000744c9667b49e
 validation/audio-manifest.json,validation,23345,5f9389e2356f5736a63c49bc9b8e6ef439c49350

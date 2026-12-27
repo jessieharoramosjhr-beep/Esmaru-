@@ -21,7 +21,7 @@ def main(work, folder, *new):
         G = dict(id=g, sex=s, people=PEOPLE.get(g, 'keilan'), eyes=[r(e) for e in np.c_[f[0](q['E'][:, :3]), q['E'][:, 3] * f[1]]], iris=CAST[n].LOOK['iris'], fit=round(f[1], 5))
         if g in ids: k = ids.index(g); heads[k] = h.ravel(); J['givers'][k] = {**J['givers'][k], **G}
         else: ids.append(g); heads = np.vstack([heads, h.reshape(1, -1).astype(heads.dtype)]); J['givers'].append(G)
-        for i, P in ((g, q['P']), (g + '-own', packed(folder, n)['P'])):      # nobody the game makes may come too close to them
+        for i, P in ((g, q['P']), *([(g + '-own', packed(folder, n)['P'])] if os.path.exists(f'{folder}/{n}.json') else [])):      # nobody the game makes may come too close to them
             at = next((k for k, c in enumerate(J['check']) if c['id'] == i), None); P = lay(P).astype('<i2')
             if at is None: J['check'].append({'id': i}); check.append(P)
             else: check[at] = P

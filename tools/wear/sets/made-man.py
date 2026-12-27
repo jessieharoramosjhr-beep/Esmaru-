@@ -15,7 +15,7 @@ def cut(S, B):
     lea = Fabric('cowhide', 'leatherworn', dye=(.044, .019, .008), dye2=(.092, .046, .022), wear=.7); bel = Fabric('belt leather', 'leatherworn', dye=(.030, .013, .006), dye2=(.080, .042, .021), wear=.7); sole = Fabric('sole', 'leather', dye=(.022, .014, .009)); iron = Fabric('iron', 'metal', dye=(.105, .10, .095), rough=.55); thong = Fabric('thong', 'cord', dye=(.075, .040, .018))
     w = B.waist_y; hem = 60.
     S.part('hose'); blocks.hose(S, B, hos, layer=1, ease=2.0)
-    S.skip = ('sits', 'stands', 'knee up', 'other arm', 'bends')
+    S.still = True; S.skip = ('sits', 'stands', 'knee up', 'other arm', 'bends')
     S.belt(w - 2.8, 4.5, press=1100., layers=(1, 1))              # laced to the doublet with points, as hose were
     # the shirt is seen at the neck and at the wrists only: a yoke without sleeves, and a band of linen caught in the doublet's cuff
     S.part('shirt'); f, b = blocks.bodice(S, B, lin, layer=1, ease=3, long=2, flare=0, waist=2, shoulder=-4., armhole=7., neck=1.5, front_neck=8.0, back_neck=2.0, slit=9, gape=.9, name='shirt '); blocks.collar(S, B, lin, f, b, 1, high=3.9, out=.8, name='shirt band')

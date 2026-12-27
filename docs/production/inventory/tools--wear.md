@@ -11,7 +11,7 @@
 | [tools/wear/body.py](../../../tools/wear/body.py) | 15056 |
 | [tools/wear/check.py](../../../tools/wear/check.py) | 4337 |
 | [tools/wear/cloth.cpp](../../../tools/wear/cloth.cpp) | 23160 |
-| [tools/wear/cut.py](../../../tools/wear/cut.py) | 58813 |
+| [tools/wear/cut.py](../../../tools/wear/cut.py) | 59071 |
 | [tools/wear/fabric.py](../../../tools/wear/fabric.py) | 23052 |
 | [tools/wear/lift.py](../../../tools/wear/lift.py) | 5438 |
 | [tools/wear/lod.mjs](../../../tools/wear/lod.mjs) | 1324 |
@@ -19,8 +19,8 @@
 | [tools/wear/pack.py](../../../tools/wear/pack.py) | 33548 |
 | [tools/wear/refit.py](../../../tools/wear/refit.py) | 3408 |
 | [tools/wear/sets/gil-day.py](../../../tools/wear/sets/gil-day.py) | 5364 |
-| [tools/wear/sets/made-man.py](../../../tools/wear/sets/made-man.py) | 4250 |
-| [tools/wear/sets/made-woman.py](../../../tools/wear/sets/made-woman.py) | 3388 |
+| [tools/wear/sets/made-man.py](../../../tools/wear/sets/made-man.py) | 4266 |
+| [tools/wear/sets/made-woman.py](../../../tools/wear/sets/made-woman.py) | 3889 |
 | [tools/wear/sets/mateo-day-hung.npz](../../../tools/wear/sets/mateo-day-hung.npz) | 439134 |
 | [tools/wear/sets/mateo-day.py](../../../tools/wear/sets/mateo-day.py) | 8997 |
 | [tools/wear/sets/mateo-linen-hung.npz](../../../tools/wear/sets/mateo-linen-hung.npz) | 646693 |
@@ -30,3 +30,4 @@
 | [tools/wear/solids.py](../../../tools/wear/solids.py) | 55309 |
 | [tools/wear/under.py](../../../tools/wear/under.py) | 13459 |
 | [tools/wear/view.py](../../../tools/wear/view.py) | 2437 |
+| [tools/wear/work/lib/cloth.so](../../../tools/wear/work/lib/cloth.so) | 101944 |

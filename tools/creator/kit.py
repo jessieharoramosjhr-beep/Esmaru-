@@ -20,8 +20,8 @@ OUT = ROOT + '/game/characters/parts/'
 # waits: not a giver yet, but nobody made may come too close to them either (the check). `of`: the same person at another age
 GIVERS = [('g01', 'asha-wren', 'f'), ('g02', 'oren-clay', 'm'), ('g03', 'dara-wren', 'f'), ('g04', 'toma-fen', 'm'), ('g05', 'willa-reed', 'f'), ('g06', 'ivo-reed', 'm'),
           ('g07', 'mira-vale', 'f'), ('g08', 'soren-moss', 'm'), ('g09', 'aulinai', 'f'), ('g10', 'oswin-reed', 'm'), ('g11', 'lisuna', 'f'), ('g12', 'lina-fen', 'f'),      # g12: Jessie, 25 Dec 2026: "Yes, include them"
-          ('g13', 'mateo', 'm'), ('g14', 'gil', 'm')]      # Jessie, 25 Dec 2026: "Make sure that anything you build for him or for Gil is added to the character creations"
-PEOPLE = {'g13': 'castilian', 'g14': 'castilian'}      # whose people a giver is of; everybody else is one of the islanders
+          ('g13', 'mateo', 'm'), ('g14', 'gil', 'm'), ('g15', 'reaper', 'f'), ('g16', 'weaver', 'f'), ('g17', 'widow', 'f'), ('g18', 'mason', 'm'), ('g19', 'drover', 'm')]      # Jessie, 25 Dec 2026: "Make sure that anything you build for him or for Gil is added to the character creations"
+PEOPLE = dict.fromkeys(('g13', 'g14', 'g15', 'g16', 'g17', 'g18', 'g19'), 'castilian')      # whose people a giver is of; everybody else is one of the islanders
 MEAN = 12                                           # the first so many made the mean head, and with it the frame of every made face; later givers join it and move nobody
 WAIT = []                                            # somebody of the cast whose features nobody may pick (yet): name them here
 SAME = {'ralena-young': 'mira-vale', 'aulinai-before': 'aulinai'}
@@ -39,6 +39,7 @@ srgb = lambda c: np.where(c <= .0031308, np.asarray(c) * 12.92, 1.055 * np.clip(
 def cast():
     """everyone's own file (tools/people/cast). CAST_MORE: another cast folder, for people whose files are not in this checkout yet; there the newest wins"""
     import cast as c; more = os.environ.get('CAST_MORE')
+    for f in glob.glob(HERE + '/made/*.py'): n = os.path.basename(f)[:-3]; c.CAST[n] = c._load(f)[1]      # made up for the creator only: nobody in the story, no model of their own in the game
     for f in sorted(glob.glob(more + '/*.py')) if more else ():
         if f.endswith('__init__.py'): continue
         n = os.path.basename(f)[:-3]; mine = f'{ROOT}/tools/people/cast/{n}.py'
@@ -56,7 +57,7 @@ def packed(folder, n):
     return dict(J=J, V=V, P=V['p'][:NH].astype(float) - O, I=I, F=F, E=E, eye=g('eye', EYE), eyeI=g('eyeI', '<u2')[:J['eyeIndices']], hair=g('hair', HAIR), hairI=g('hairI', '<u2')[:J['fine']['indices']], O=O)
 
 
-def people(folder): return sorted(os.path.basename(f)[:-5] for f in glob.glob(folder + '/*.json'))
+def people(folder): return sorted(os.path.basename(f)[:-5] for f in glob.glob(folder + '/*.json') if '"origins"' in open(f).read())      # clothes and spare heads in the same folder are nobody
 
 
 def sim(X, Y, w):

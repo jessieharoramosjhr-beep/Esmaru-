@@ -42,7 +42,7 @@ def average(b, sexes):
 
 
 def build(tpl, dumps, out, g):
-    t0 = time.time(); b = Base(); V = average(b, NOBODY[g]) if g in NOBODY else face(b, g); who = dict((a, n) for a, n, _ in GIVERS).get(g); d = BODY[NOBODY[g]] if g in NOBODY else 'dara-wren' if who == 'lisuna' else who
+    t0 = time.time(); b = Base(); V = average(b, NOBODY[g]) if g in NOBODY else face(b, g); who = dict((a, n) for a, n, _ in GIVERS).get(g); d = BODY[NOBODY[g]] if g in NOBODY else 'dara-wren' if who == 'lisuna' else who if os.path.exists(f'{dumps}/{who}.json') else BODY[dict((a, q) for a, _, q in GIVERS)[g]]
     make, faces.FACES['@'] = faces.make, dict(sex=.5); faces.make = lambda *_: V
     keep = maker.Body.wrists; state = {}
     def uncut(s): state.update(P0=s.P.copy(), I0=s.I.copy(), W0=s.W.copy(), UV0=s.UV.copy(), F0=s.F.copy(), part0=s.part.copy()); keep(s)
