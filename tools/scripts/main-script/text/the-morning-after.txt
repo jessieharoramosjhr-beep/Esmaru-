@@ -1,0 +1,60 @@
+source: source/main/015-story-v85.js, source/main/016-piece-01.js, source/main/017-piece-02.js, source/main/018-piece-03.js, source/main/022-piece-05b.js
+== After the first night
+@ WILLA | he slept before the latch was mended, and it still isn’t | She came through before first light. The dye stick was on the floor. You slept, and the catch still knew her hand.
+@ WILLA | he slept first and mended it after | You mended it after you slept. She had already used the old habit once. The catch is new. She will learn it.
+@ WILLA | he mended it and kept her light | The catch held. The light kept her at the edge. She said my working name through the wood. I did not open.
+@ WILLA | he mended it and left her door dark | You fixed the latch and left the shutter dark. She stood closer than she would have in light. I heard her breathe.
+@ WILLA | he mended it | The catch held long enough for her to remember my name through the wood. I did not open.
+@ WILLA | if he was cruel at her door | You called this house empty. She came home anyway.
+@ WILLA | if he crossed out the word | You struck that word. Remember it when someone asks you for a count.
+? “I’ll sit. I won’t open the pantry.”
+? “Tell me what she did at the door.”
+@ WILLA | | She comes by the path she knows. Sometimes she says my working name. I do not open. I cannot tell you how much of her is asking and how much is hungry.
+? “I’ll put a bolt on this house.”
+? “She is only hunger now.”
+== The pantry
+@ WILLA | rubbing a stain on her thumb | She complained about the smell of my dye pots. Then she asked me to do her shutters the same blue. I was going to make her ask twice. That seems a foolish thing to have saved for later.
+> She settles with her back to the pantry.
+@ WILLA | | The door stays shut. You can sit on this side with me.
+? “I’ll keep watch. The door stays shut, and I won’t call her only hunger.”
+-- If the latch is mended, she gives him a word
+@ WILLA | low, once he has stopped looking at the door | Vastarei. It means to keep. You have seen there is work in it. It is for this side of the hearth. Not for your paper.
+-- If it isn’t
+@ WILLA | watching the catch | Sit, if you mean to. When that holds, we can speak of what it means to keep.
+-- If he called her house empty
+@ WILLA | | You can keep watch without being owed anything.
+? “Lock it from the outside. I won’t pretend that is kindness.”
+@ WILLA | | Then say what you are doing. Holding a door. Not making a sick person well.
+? “A proper bolt. Two logs. Against the habit, not against her name.”
+@ WILLA | if he has the logs, trying the new bolt | That is different under the hand. Good. We will still listen.
+@ WILLA | if he doesn’t | Two logs, when you have them. I will remember the bolt when it is here.
+? “She is only hunger now. There is nobody left to remember.”
+> Willa moves the rag back onto the space beside her.
+@ WILLA | | Then you have your answer. You will not have her name from me.
+== Kellan’s count
+> Kellan Fen opens an older page and keeps his hand over the bottom of it.
+@ KELLAN | | Twelve places to sleep. They asked for thirteen bowls. That was when I stopped pretending one number would do for everything.
+@ KELLAN | | Now we need enough bread for whoever eats. I do not need to give every man who borrows this book a way to find them.
+? “Keep them off the paper. Tell me how to feed them without writing them down.”
+@ KELLAN | closing the page without filling the gap | A place is accounted for. A meal is another piece of work. Bring bread when you can. I will not put a name on the receipt.
+? Give one meal. Ask no name.
+@ KELLAN | putting it aside | Leave it with me. I will not tell you whether they thanked you.
+? “Record the thirteenth. I need the count on paper to plan winter.”
+@ KELLAN | he draws the mark and covers it with the cloth | There. Now the page is true in the way you asked. Do not confuse being recorded with being safe.
+? “If they are not on the charter list, they are not my winter.”
+@ KELLAN | turning the count face down | Then I will have to keep another.
+== Amara’s extra place
+@ AMARA | if he left the living off the count | Kellan told me whose winter you counted. We were eating here before your ship. What do you mean to do when the people your paper leaves out are hungry?
+@ AMARA | if he was cruel at supper, setting down the ladle | You called my mother a thing. If you have come to say it again, the path is behind you.
+@ AMARA | if he had the thirteenth written | You wrote a thirteenth into Kellan’s account. Do not put my mother in that gap because I keep a bowl for her. You have not learned who it belongs to. People need feeding while you work it out.
+@ AMARA | if he kept the thirteenth secret, wiping the rim of the bowl | You left a gap on Kellan’s page. I leave a place here. That does not tell you whether they are for the same person. You can respect a place without inventing who sat in it.
+@ AMARA | if he brought food | You brought food. I remember. My mother used to tell everyone she had already eaten so we would take more. Sometimes she had. I still cannot hear that sentence without checking.
+@ AMARA | otherwise, testing the broth | My mother would say it wanted salt, then steal the last piece of bread to wipe the pot. I can remember that and still keep a door shut.
+? “Keep the place. I will not write her into a hunt.”
+@ AMARA | | Keep that promise when someone asks why. And do not tell them who Kellan is hiding. I have not told you, and neither has he.
+? Bring one more bowl from the common pot.
+@ AMARA | she checks there is still something for the next person | Thank you.
+? “A count has to match the room or we starve the wrong people.”
+@ AMARA | | Then count what leaves the pot. Ask Kellan what people need. You do not have to drag a name out of the dark to know someone needs to eat.
+? “Stop setting a place for the woods.”
+@ AMARA | drawing the bowl closer | You can leave my table.

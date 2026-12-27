@@ -1,0 +1,17 @@
+source: source/main/011-phase-2c-v54-the-face-scan.js, source/main/015-story-v85.js, source/main/016-piece-01.js, source/main/017-piece-02.js
+== Supper is laid
+> Quarter past five. Amara sets bowls down. Gil counts the wood twice. At the edge of the light, a woman in a wet coat lifts her hand toward Willa’s door. Nobody waves back.
+@ AMARA | moving a bowl out of his reach, and making room beside it | That place is taken. There is room for you here. Bring something to share if you have it. And leave that bowl where it is.
+? “I’ll leave the place. Tell me who it is for.”
+@ AMARA | a hand on the bowl | My mother. You do not have to like why it is here. Just choose another place.
+? “I brought food. Put it where it will be eaten.”
+@ AMARA | taking the meal | There. Something we can use. That one. Not my mother’s.
+? “If she comes to the light, we shut the door.”
+@ AMARA | holding his look | If she comes close enough to hurt someone, we shut it. I know what hunger does. Do not make me forget who taught me to share a pot in order to keep this one safe.
+? “You are setting a place for a thing that eats people.”
+> Amara stops serving.
+@ AMARA | | I have met hunger. I have also met my mother.
+> She lifts his bowl away from the spare place.
+== What happened before landfall
+"Before you arrived, Oswin was dragged aboard a slaving ship. Dara and Oren carried him home in a coat after he washed ashore. The report that became your charter called this island abandoned."
+~ TO SETTLE | Oswin’s story is told three ways. In Lisuna’s days Dara’s ferry came back empty and Oren is hiding Oswin, bitten and tied, at the fold. Here Oswin was taken by slavers, washed ashore, and Dara and Oren carried him home together in a coat. In Oren’s quest in the valley, What Was in the Coat, only a hand is in the coat and Dara thinks he drowned whole. Lisuna’s version is the newest.

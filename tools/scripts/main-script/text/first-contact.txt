@@ -1,0 +1,85 @@
+source: source/main/055h-first-contact.js
+> A path above the landing. One of the island’s people is standing on it with an open hand up, palm out. What they know already depends on what Lisuna did on the first night.
+== The path from the shore
+-- If Ralena is the one who meets him, and Lisuna sent the cord home
+@ RALENA | | My daughter sent me a piece of cord this morning. It belongs to someone who is still missing.
+-- If Lisuna went back to the cliffs herself
+@ RALENA | | My daughter went back to the cliffs looking for her friend.
+-- If he ordered Aulinai’s tracks covered
+@ RALENA | | She watched you cover her tracks. Why did you do that?
+-- If he did not
+@ RALENA | | She heard you give orders on the path. Who gave you the right?
+-- If Lisuna warned them, and saw where the boat was going
+@ KEILAN SPEAKER | | Lisuna drew your second landing for us in the ash. We know where you brought the canoe.
+-- If Lisuna warned them about the ship
+@ KEILAN SPEAKER | | Lisuna saw your sail. We had the lamps out before you came ashore.
+-- If Lisuna kept it secret
+@ IVO | if Ivo is the one on the path | I watched your landing from the cliff path. A canoe, strangers with bundles, and no ship.
+@ KEILAN SPEAKER | if Ivo saw them land | Ivo came down from the cliff path, running. A canoe, he said, and strangers with bundles, and no ship.
+@ KEILAN SPEAKER | if nobody did | The goatherds saw your canoe from the cliffs. Strangers with bundles, they said, and no ship.
+-- Always
+@ KEILAN SPEAKER | | We have had ships. The last one anchored off the south beach seven summers ago. For two days the men on it traded knives for goats. On the third day they walked eleven of our people down to their boats on ropes. My mother’s brother was one of them. Nobody has come back.
+@ KEILAN SPEAKER | | So before you ask for anything: how many ships are behind you?
+? “I don’t know. Ours left us here, but the Crown sends more ships every year.”
+@ KEILAN SPEAKER | | You said what you know, even though it is bad. That is more than the last ones gave us.
+? “None. We came alone, to live here in peace.”
+@ KEILAN SPEAKER | | The men with the ropes also said peace. They said it very well. We will watch what you do.
+? “We are not those men. But I am sorry for what was done to your family.”
+@ KEILAN SPEAKER | | Sorry does not bring him home. But you said it to my face, and you did not smile while you said it.
+? Unbuckle your blade and lay it on the ground between you.
+> They look at the blade for a long time. Nobody picks it up.
+@ KEILAN SPEAKER | | Keep it. You will need it for wood. But we saw that.
+== The interpreter
+-- If Hesa or Tavi interprets, free
+> She speaks for them slowly, in a child’s Keilan that grows surer as she goes.
+@ HESA OR TAVI | | You are wondering how I understand them. I was born on this island. A ship took my sister and me from the goat cliffs when we were children. I did not know it was this island until I heard them speak.
+-- If she is held
+@ HESA OR TAVI | | You know that. You bought us for it.
+-- If an islander interprets
+@ THE INTERPRETER | | You are wondering why I speak your tongue. My father was taken from this coast when he was twelve and sold in Seville. Eight years later a captain bought him, gave him a saint’s name, and brought him back to talk for the ship. He talked for them until he could walk away. He taught us Castilian so that no one could ever lie to us in it again.
+-- Always
+@ THE INTERPRETER | | So understand what I am. If I carry your words, I carry them exactly. Both ways.
+? “Then carry them exactly, even when I say something you won’t like.”
+@ THE INTERPRETER | | Good. Then I will.
+? “Translating is work. I will pay you for it from our store.”
+@ THE INTERPRETER | an islander | My father was never paid. I will take it.
+@ HESA OR TAVI | free | Wages. That is what the letter is for.
+@ HESA OR TAVI | held | Pay me? You own me. Pay for my sister’s freedom.
+? “Leave out anything that would make them angry.”
+@ THE INTERPRETER | an islander | No. That is exactly what they made my father do.
+@ HESA OR TAVI | | No. In the lord’s kitchen I said only what pleased. I will not do it to my own people.
+== Whose ground
+@ KEILAN SPEAKER | pointing up the slope | Now the ground, since that is what every ship wants.
+@ KEILAN SPEAKER | | This slope is winter grazing for three households. The spring above it is shared. When it runs low the households decide together who draws first. No one here can give you ground, because it is not one person’s to give.
+@ KEILAN SPEAKER | | On the south beach the captain once read from a paper in his language. Then he planted a cross and cut a branch from a tree, and afterwards his men said the island belonged to their king. Is that what you are going to do?
+? “No. We will ask your households, and take only what they agree to.”
+? “I don’t know yet. My people need water and shelter, or some of them will die.”
+? “Our company carries a charter from the Crown. The land is already granted.”
+@ KEILAN SPEAKER | | A paper from a king who has never walked this valley. Then you are the same as the men on the south beach, only slower.
+? Say nothing.
+> They wait. When he says nothing, they nod slowly, as if that were an answer too.
+== Guest water
+-- If he did not claim the land
+@ KEILAN SPEAKER | | Here is what we can offer today. Draw water at the spring after the households have drawn, never before dawn, and never wash in it. Keep your fire at the shore. When the households eat together they will talk about homes for your people. Until then the shore camp is yours to use, not to keep.
+@ KEILAN SPEAKER | | Did you bring anything, or only questions?
+-- If he read them the charter
+@ KEILAN SPEAKER | | Here is what you get today. Water, because we do not let people die of thirst, not even you. Draw it after the households have drawn, and never wash in the spring.
+@ KEILAN SPEAKER | | The rest you will not be given. If you build on our fields you will have taken them, and everyone on this island will know it.
+@ KEILAN SPEAKER | | Did you bring anything, or only the paper?
+-- Player action: what he gives
+? Offer bread from the landing store: six loaves.
+@ KEILAN SPEAKER | | Bread is a good first word.
+? Offer an iron knife from the cargo.
+> They take it, turning it in the light.
+@ KEILAN SPEAKER | | The last knives came two days before the ropes. We will remember who gave this one, and what came after.
+? “We have very little. We will repay what we use.”
+@ KEILAN SPEAKER | | Then repay it. People will be counting.
+== Where it leaves them
+-- If he did not claim the land
+@ KEILAN SPEAKER | | Willa Reed keeps the oldest house. If you want homes, it starts with her household and the others, all together, not with me.
+-- If he read them the charter
+@ KEILAN SPEAKER | | Go back to your canoe, or walk up to the households and tell them about your paper yourself. They will listen. They will not agree.
+? “Our people need homes. When can we speak with the households?”
+? “My people still need homes. Will the households hear me?” (if he claimed the land)
+? “Show me the households and the spring.”
+? “I will think on what you have said.”

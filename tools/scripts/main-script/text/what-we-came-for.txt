@@ -1,0 +1,16 @@
+source: source/main/055zz-one-story.js
+== The unloaded canoe
+> The company has carried its cargo up the sand. One of the crew wants a word before they go inland. Which one asks depends on who is standing nearest.
+-- If Fray Tomás asks
+@ FRAY TOMÁS | | I read the charter aloud on the crossing. “An empty valley.” I can see the smoke from here. What shall I tell the people whose fires those are?
+-- If Gil asks
+@ GIL | | That last load is enough to put a roof over us tonight. Come morning, if the people up there ask who gave us leave to stay, what do I say?
+-- If Inés asks
+@ INÉS | | I counted the loaves twice on the crossing. Now I’m counting hearths. When the bread runs out, how will we go to those doors?
+== Player action: what we came for
+? We ask the households for a place among them.
+"The crew heard your promise. Ask for a place before you settle."
+? We take what the charter gives us. The valley is ours.
+~ FROM HERE | This is the start of the Dark Path. The crew follow his lead, and the island hears of it.
+? Not yet. Let me see the valley before I answer.
+"Nothing is decided. Who you become here depends on what you do."

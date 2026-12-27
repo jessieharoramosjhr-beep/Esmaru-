@@ -1,0 +1,50 @@
+source: source/main/045-the-island-atlas-one-painted-map-for-the-corner.js
+~ HOW THIS CHAPTER WORKS | Tavikeila is the hamlet of the mixed families: Castilian in church, in name and in law; Keilan in the pots on the shelf. Olvunsa is the Keilan village in the wet woods above it. These are the stories of the people who walk between the two.
+== The necklace on the shelf
+@ SENARA FEN | | “I am of Olvunsa. Tomé asked my mother for me at the fire, the old way, and then Fray Tomás married us again at Santa María, the new way. Twice married. Once was enough for my mother.”
+> She lowers her voice.
+@ SENARA FEN | | “Tomé’s mother says a wife of Tavikeila does not sing at the hearth in the woods tongue. She took my mother’s shell necklace and put it on the shelf beside Ana’s pot, so visitors see the family comes from somewhere old. She wears Castilian. She keeps the Keilan on the shelf.”
+? Teach her the Castilian prayers so the mother lets her be
+@ SENARA FEN | | “Now she will say I am a good wife.”
+> She does not sing again where the heir can hear.
+@ SENARA FEN | later | “My mother asked why I do not sing. I said I forgot. She knew I was lying.”
+? Take her up to Olvunsa to sing the names with Mira on feast days
+> On the feast of Saint John she sits at Mira’s fire, sings the names of her mother’s line and comes back down before Vespers with her eyes dry.
+@ SENARA FEN | later | “Pasco up at Olvunsa asked me which one I am. I said I am a woman who walks up and down a hill.”
+? Tell Tomé his wife is not a pot on a shelf
+> If the heir has the standing: Tomé looks at the floor. That evening the necklace is back on Senara’s neck, and Tomé’s mother does not speak to her for a week.
+@ TOMÉ FEN | if the heir has not | “Who are you, to come into my house and tell me what my wife is?”
+@ SENARA FEN | after that | “Leave it. You made it worse. Now she watches me.”
+== The door-child
+@ KERRA VALE | | “Juan made Pasco by my fire, before he made chairs for the Pinedas. Look at the boy. He has Juan’s face, the Castilian grandfather’s face, the face the law likes.”
+@ KERRA VALE | | “Now Juan wants a Castilian door with his name over it. Tobin says Juan will give me a dowry: two goats and a husband from the cane gangs, so that his wife never hears my name. And Tavikeila will take Pasco, because of his face. They would not take a darker boy.”
+? Tell Juan to own the boy before he writes his name in any book
+> Juan Moss turns a chair leg in his hands a long time.
+@ JUAN MOSS | if he listens | “Pasco. If I write him in the Book as mine, the Pinedas will count it against me for ever.”
+@ JUAN MOSS | then | “Write him. He is mine. He can learn letters with María, and go up the hill on feast days. I will not have him grow up thinking he was a goat I paid for.”
+@ JUAN MOSS | if he does not. He does not look up again. | “You come to my bench and tell me about my son? Every man at Tavikeila has a woman up the hill. The ones who want doors put the hill behind them.”
+? Help her refuse the dowry and keep Pasco at Olvunsa
+> Kerra sends the goats back down the hill with Tobin.
+@ KERRA VALE | | “Tell Juan the boy has a hearth.”
+? Tell Beatriz
+> If she has married Juan, she may walk up the woods path alone, a basket on her arm, and come back down with Pasco holding her hand.
+@ BEATRIZ PINEDA | | “He will learn his letters with María Clay. Kerra will have him at every feast.”
+? Say it is Juan’s business
+> By Martinmas Kerra is married at the chapel door to a cane cutter from the gangs, with two goats and a blanket. Pasco goes to Tobin. Juan pays for the candles.
+-- Pasco himself
+@ PASCO | if his father owns him | “At Tavikeila they call me the woods boy. At Olvunsa they call me the door-child. María says I am just a boy who can write his name.”
+@ PASCO | | “My father showed me how to fit a chair leg. My mother showed me where the spring comes out of the rock. I like the spring better. Do not tell him.”
+@ PASCO | if his mother was married off | “Mother has a new husband. He calls me ‘the little Castilian’. I am not.”
+@ PASCO | otherwise | “The big boys say my face belongs to Tavikeila. My face is mine.”
+== The alcalde’s list
+@ GORLAN CLAY | | “The alcalde’s list came up the hill. Olvunsa owes three hands to Don Gonzalo’s cane this harvest, ‘those of Castilian fathers excepted’. My cousin Ewan is excepted. His father was a soldier from Lugo’s company; you can see it in his face. Mine was Keilan. So I go to the mill and Ewan stays and courts the girl I was going to court.”
+> He splits another log.
+@ GORLAN CLAY | | “Ewan says it is not his fault. It is not. He still does not offer to go.”
+? Go to the alcalde: Olvunsa sends three, chosen by Olvunsa, faces or not
+> The alcalde turns his vara in his hand.
+@ RODRIGO ALCARAZ | if he agrees. He crosses out the line. | “The exception was written for Lugo’s soldiers’ sons, so they would not be sent to the Indies. It was not written so that Olvunsa could sort its children by colour. Three hands. Let them draw lots.”
+@ RODRIGO ALCARAZ | if he does not | “The exception is the Crown’s, not mine. A soldier’s son is a soldier’s son. Your Keilan boy will come back with a callus and a wage.”
+? Pay for a substitute from the cane gangs
+> Gorlan says nothing. Ewan avoids the heir at the spring.
+? Let the list stand
+> Gorlan goes down the hill on the first day of the harvest with a blanket and a knife. Oren watches him go and does not wave.

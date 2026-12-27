@@ -1,0 +1,37 @@
+source: source/main/011-phase-2c-v54-the-face-scan.js, source/main/015-story-v85.js, source/main/016-piece-01.js, source/main/017-piece-02.js, source/main/022-piece-05b.js
+== The word on the charter
+"The Castilian ship has gone. You carry royal gold and the charter of a man you killed. Fourteen people still live in the place it calls abandoned."
+> Willa Reed at her door. The shutter is blue. The latch is worn from both sides.
+@ WILLA | she takes the charter from him and reads it | Read that word again. Abandoned. There are fifteen of us. Start by crossing it out. Then help me mend the door before my sister comes home.
+@ WILLA | if he can’t read it himself | You cannot read your own paper? Then hear it. Abandoned. There are fifteen of us. Start by crossing it out. Then help me mend the door before my sister comes home.
+> She puts a thumb beside the word, leaving the seal visible.
+@ WILLA | | The blue shutter is mine. My sister chose the other one. Neither of us asked your king for a house.
+? “I’ll cross it out. Tell me who still lives here.”
+"I crossed out abandoned where she could see. She started telling me who still lives here, by their doors, not as a list for anyone else."
+? “The grant is lawful. I won’t deface it. I will mend the door.”
+"I would not deface the paper. I said I would still mend the door. She took the charter back without warmth."
+? “If the crown called it abandoned, that is what it is. Move aside.”
+"I told her that if the crown called it abandoned, that is what it is. She heard me. So did the house."
+? “I’ll mend the latch first. We can argue about paper after your sister is kept out.”
+"I said we could argue about paper after her sister was kept out. The blue on the shutter is hers."
+== Gil’s timber
+> The latch needs three logs. Gil carried twelve off the boat and sells them at three coins each. Nobody here may know that he and Mateo have met before.
+@ GIL | wary, until the latch is mended | Twelve logs. I carried them off the boat. Three coins each, same as anyone pays. We are two strangers doing business.
+@ GIL | wary | Say the name on that charter loud enough and we both hang. Three coins a log.
+@ GIL | wary | A dead man’s name sits better on you than I thought it would. Don’t get comfortable in it.
+@ GIL | wary | The coin spends. It also talks. Spend it slowly.
+@ GIL | after the latch is mended | Three coins, same as anyone. You have kept your end. I can keep mine.
+@ GIL | after the latch is mended | When the ship comes back, I will want to be standing beside you, not behind.
+== Before the dark
+@ WILLA | if the latch isn’t mended | The catch first. We have already had the argument. There will be time to have it again if the door holds.
+@ WILLA | if it is, running her thumb over the new catch | It is done. We still need to decide which houses take a light. And I have not forgotten what you said about the paper.
+@ WILLA | if he was cruel, staying between him and the threshold | If you came to work, the door is here. I heard what you called my house.
+-- Player action: sit with her a while
+> She shifts a dye-stained rag off the dry end of the threshold. There is room beside her.
+@ WILLA | | She used to tell me I kept this step cleaner than my pots.
+> She looks at the catch. The pantry stays shut.
+@ WILLA | | She knows this floor. She knows the catch. I am not asking you to open the pantry. I am asking you not to pretend she was never a person.
+== Leave a light
+> Every house he chooses to keep lit burns two logs from the shared pile at dusk. A dark door with nobody on watch gives way, and somebody inside gets hurt.
+"Willa’s door draws someone whatever you do. She already opened once, to a starving girl who knew Sela’s name. The knocking has not learned a new one."
+@ WILLA | when he goes to sleep | She knows this floor. If you sleep, sleep facing the door.

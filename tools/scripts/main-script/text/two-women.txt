@@ -1,0 +1,77 @@
+source: source/main/055l-two-women.js
+> Hesa and Tavi come ashore with the company. Which of the two roads plays was decided by the answer in Before You Sail.
+== The free road: Hesa
+> Her Castilian is a kitchen’s Castilian, a few words at a time.
+@ HESA | | You paid the house in Seville, and then you paid the notary to write that we are free. I made him read it twice. He wrote the Pope in it. You bought us because we are islanders, to talk for you. We will talk for you, for wages. We will not lie for you.
+@ HESA | | A ship came to the goat cliffs fourteen summers ago. I was ten. Tavi was seven and would not let go of the goat she was minding, so they took the goat too. In the lord’s kitchen on Lanzarote there were twelve of us from the islands. We spoke our own tongue at night so we would not lose it. I lost some anyway. Castilian I have only for what a kitchen needs.
+? “If anyone here questions your letter, I will stand beside you and say I paid for it.”
+@ HESA | | Battista already asked to see it. He held it upside down. Say that to him.
+@ BATTISTA | if he is near | A notary’s paper. On an island where nobody can read. Very fine.
+? “If a ship ever finds your island, I will pay your passage home.”
+@ HESA | | Ships find islands to take people off them, not to bring them home. Ask me again when that changes.
+? “Teach me how they speak here.”
+@ HESA | | Come to me each day and I will give you words. Give us two days to listen, and we can talk for you when we stand beside you.
+== The free road: Tavi
+> She says something to Hesa in their own tongue first. Hesa does not translate it. Then the Castilian.
+@ TAVI | | The paper is sewn in my skirt. Hesa sewed it. She says nobody can read a paper they cannot find.
+@ TAVI | | I remember the smoke in the round house and our grandfather’s hands. I do not remember his face. On Lanzarote a friar poured water on us and said we were Christians now. The Pope says Christians from the islands cannot be slaves. Nobody on Lanzarote had read the Pope.
+? “If anyone here questions your letter, I will stand beside you and say I paid for it.”
+@ TAVI | | Good. Then say it before they ask, not after.
+? “If a ship ever finds your island, I will pay your passage home.”
+@ TAVI | | Hesa remembers home. I remember a kitchen on Lanzarote. Ask her.
+== The held road: the bill of sale
+> He calls them Juana and Ana, as the bill of sale does. On the voyage he told the crew they were his wives. Fray Tomás married nobody. Nobody asked them.
+> Hesa stands between him and her sister.
+@ HESA | a few words at a time | You bought us because we are islanders. You tell your men I am your wife. The friar did not say any words over us. Your paper says I am yours. It does not say I am anything else. And the Pope says a Christian from the islands cannot be anybody’s.
+> Tavi stands where Hesa can see her.
+@ TAVI | | On the ship you said “wife” and the sailors laughed. I know that word. On Lanzarote I learned “mine” first.
+? “What is your name? Your own.”
+@ HESA OR TAVI | if she does not trust him | Ask me when you have earned it.
+@ HESA | if she does | Hesa. My grandfather gave it to me in a round house, on an island you think you are going to take. Say it right, or do not say it.
+? “You are my wife. Act like it.”
+> She does not answer. Later he hears the two of them talking in their own tongue, very quietly, for a long time.
+? “I will have a letter of freedom written for you.”
+@ HESA | | Hesa. Write that on it, not the other one. Then I decide where I sleep.
+? Make her speak to the islanders for him today.
+@ HESA OR TAVI | | I will say your words today, when I stand near you. They will see who is speaking. I cannot make them mean anything.
+== Fray Tomás and the bulls
+> Only on the held road. The friar has been waiting to say this.
+@ FRAY TOMÁS | | Juana and Ana are baptised. I have seen the marks in the Lanzarote book.
+@ FRAY TOMÁS | | Pope Eugene wrote it plainly in the year of our Lord fourteen hundred and thirty-five: the islanders carried off in those raids were to have their liberty and goods restored, without payment. Fifteen days from the letters being published in the place where the holder lived, on pain of excommunication. Baptism alone does not free every captive everywhere. I am speaking of this order, and these women. The lords of Lanzarote ignored it. I had hoped you were not a lord of Lanzarote.
+? “Write the letters, Fray. Both of them.”
+@ FRAY TOMÁS | | Fifteen days was the Pope’s number. You did it in one. I will write that down too.
+? “The bull is for the lords of Lanzarote. Not for me.”
+@ FRAY TOMÁS | | Then I will not give you the sacrament while they are held. I will still pray for them. And for you, which is harder.
+? Walk away.
+== That is our tongue
+> The first time one of the sisters hears a Keilan speak, she stops dead on the path.
+@ HESA OR TAVI | | That is not a cousin of our tongue. That is our tongue.
+> Her sister has her hand over her mouth. This is their island.
+> Two days of listening later, if they are free, their Keilan has come back, and they can interpret for him.
+== The goat cliffs
+> Tobin or Soren Moss drops what he is carrying and says her name. She turns at the sound of it. He looks at Mateo: come here.
+> She answers him in Keilan. It comes slowly at first, a child’s words, then all at once.
+@ SOREN MOSS | if it is their grandfather | These are my daughter’s daughters. Hesa and Tavi. Fourteen winters I have set two bowls at the treeline.
+@ TOBIN MOSS | if it is their cousin | These are my cousins. Hesa and Tavi of the Moss hearth. The ship at the goat cliffs took them fourteen summers ago. Grandfather has set two bowls at the treeline every winter since.
+-- If they are free
+@ SOREN OR TOBIN | | You brought them back. Did you know whose they were?
+? “They are free. Their home is wherever they choose.”
+@ HESA | | Then we eat at grandfather’s fire. In the day we will still talk for you. For wages.
+? “The company paid their passage. They work it off first.”
+@ HESA | | We owe you work. Not our lives. We will eat at grandfather’s fire anyway.
+? “I did not know. I swear it.”
+@ HESA | | Then the sea did it. We will thank the sea. And you, a little.
+-- If they are held
+> He looks at the marks the rope left on their wrists, then at Mateo.
+@ SOREN OR TOBIN | | You bring them home in a stranger’s dress and call them yours?
+@ SOREN OR TOBIN | if he has called her his wife | You call our cousin your wife, and nobody said any words over her.
+? “They are mine. I paid for them.”
+@ SOREN OR TOBIN | | Then everything on this island you call yours will be called that by you alone.
+? “Then take them home.”
+> He takes Hesa’s hand, then Tavi’s, and says their names again, the way they are said here.
+@ BATTISTA | watching them go | Forty doblas, walking off up the hill.
+? Say nothing and walk away.
+== If he keeps them: the night the family comes
+> In the night someone comes as far as the store, or tries his door. In the morning there are two bowls of barley on the step, one for each sister.
+~ THE MISSION | Lisuna’s side of that night is Two Steps Out.
+~ LEFT OUT | Two marriages used to be possible here, one for love and one as a bargain. You cut both on 22 December 2026: Gil is the one who marries Hesa. Only old saves still hold them.

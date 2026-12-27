@@ -1,0 +1,14 @@
+source: source/main/055zzr-sisters-ask.js
+== The question
+> The story begins with a question, before anybody is on screen.
+"Before you sail. In Seville you bought two island women, sisters, to speak to the islanders for you. Raiders took them from some island’s coast as children; they grew up in a lord’s kitchen on Lanzarote and were sold on. They are twenty-four and twenty-one."
+"Do you own slaves?"
+? “No. I paid the notary for their letters of freedom.”
+"They sail as free women of the company, hired to interpret for wages."
+? “Yes. They are mine.”
+"They sail in the hold under your name, as your property."
+> Under the two answers, small: “What you answer shapes how they, their family on the island and your own company treat you. It can change later, by what you do.”
+== What the answer opens
+|| The answer | What it changes
+|| No, they are free | Hesa and Tavi come ashore as free members of the company, for wages (Two Women, the free road). Lisuna’s meeting with them in the woods should play as The Sisters: Free on Paper, which is written and not built yet.
+|| Yes, they are mine | They come ashore in the hold as “Juana” and “Ana” (Two Women, the held road). Lisuna meets them in The Sisters, and the night their family comes for them is Two Steps Out.

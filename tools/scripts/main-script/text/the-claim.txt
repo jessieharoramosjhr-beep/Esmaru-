@@ -1,0 +1,36 @@
+source: source/main/055i-the-claim.js
+== Read it to the field
+> Mateo unrolls the charter at the edge of a household’s field. The words are Castilian and the seal is a king’s. Behind him the household’s goats go on grazing.
+-- If nobody can interpret
+> He reads it aloud in Castilian. The householder watches his mouth, not the paper. Not one word of it reaches them. On these islands claims like this were read exactly so, to people who could not understand them. They say something. He does not understand it either.
+? Post the claim anyway. Nobody here can tell them what it says.
+? Roll the charter up again.
+-- If somebody can
+@ THE HOUSEHOLDER | | Word came up the path that you mean to read us a paper. Go on, then. Read it to the field.
+? Read the charter aloud: this ground is granted to the company under the Crown.
+? Roll the charter up again.
+== The answer
+@ THE HOUSEHOLDER | the interpreter translates every word | You read a paper to my field. My field did not answer.
+@ THE HOUSEHOLDER | | My grandmother’s grandmother cleared these stones. We bury our dead on that rise. A king who has never seen this valley cannot give it to you, and you cannot take it by saying so.
+@ THE HOUSEHOLDER | | If you want it, you will have to move us. Are you going to move us?
+? “If I have to. The claim stands.”
+@ THE HOUSEHOLDER | | Then we will be here at dawn with the goats, the way we were before your ship came. Your paper can sleep in the field with us.
+? “No. I won’t.” Roll the charter up.
+-- If nobody could tell them what it said
+> He drives the claim stakes in at the corners. The householder watches every one go in. Then they sit down on the field, among the goats, and do not get up.
+== The night after
+> In the night someone pulls up the claim stakes and lays them, neatly, beside his fire.
+== The household on the field
+> At dawn they are standing on it. Nothing gets built on people.
+@ THE HOUSEHOLDER | not raising their voice; the others step closer | No.
+@ ONE OF THE HOUSEHOLD | | Ask them. Then ask the rest of us. The answer is no.
+? Have the crew drive them off the field.
+> Staves and shouting. Nobody is killed. Everybody sees.
+? Send to the Crown magistrate for a writ. Twenty coin.
+> Two days later it comes, with two soldiers. They stand at the field while the household carries its things away. On paper, it is lawful now.
+? Withdraw the claim on this field.
+? Walk away for now.
+|| How it ends | What they say about it
+|| Driven off | “The company drove us off our field with staves and shouting.”
+|| By writ | “Two soldiers stood at our field while we carried our things away. The paper said it was lawful.”
+|| Withdrawn | “The steward took the claim off our field. They had still posted it.”

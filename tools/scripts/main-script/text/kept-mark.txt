@@ -1,0 +1,34 @@
+source: source/main/041-outlaw-v119-1.js
+> When the vale is in the company’s charter and the settlers keep coming, Willa asks for the bargain to be written down. The scene is called las paces, the peace; in Keilan, the kept mark.
+== What Willa asks
+@ WILLA | | “The vale is in your charter now. Four houses, fourteen of us, and your people still coming off the boat. The young ones want the wet woods above the laurel, where the cloud sits: (she names them) and theirs. We go by agreement, not by rope. Have the friar write it in his marks, and the old ones keep their houses here.”
+? “Tell me what you want in it.”
+@ WILLA | | “Three things. Nobody of ours is taken as a captive, ever, in the vale or in the woods. The woods above the laurel are ours to cut and plant, and nobody builds on our clearing. And anyone who holds your paper of freedom may live with us, if they want to. Your people will ask for a fourth thing. They always do.”
+? “Bring Fray Tomás. We write it now.”
+? “Not yet.”
+@ WILLA | | “Then not yet. The cloud comes down every evening whether you write or not.”
+? “Let me think on it.”
+@ WILLA | | “Think. Kellan counts the days for you anyway.”
+== The fourth thing
+> Fray Tomás comes with ink, a board across his knees.
+@ FRAY TOMÁS | | “I will write it as a notary would. The governor’s men will want one clause above all others: anyone who runs from a master and comes to the woods is handed back.”
+> Willa does not look at him. She looks at you.
+? “Write it in. The pact has to hold in a Castilian court.”
+@ WILLA | | “So we turn away the ones who run. Write that we hate it.”
+? “Strike it. What the woods take in is the woods’ business.”
+@ WILLA | | “Good. A court will call that a weak paper. We will call it a paper.”
+== The friar
+@ WILLA | turning to him | “And you, mark-maker. Will you climb up to us?”
+@ FRAY TOMÁS | | “Only if I am asked. I would like to be asked.”
+? “He may come on feast days, if they invite him.”
+? “No friar in the woods. That is their hearth.”
+== The marks
+@@ WILLA | Keilan | | Kithavasta. | The kept mark.
+@ WILLA | | “Read it back to me.”
+> The friar reads: no Keilan held as a captive; the woods above the laurel theirs; the freed with papers welcome; and whatever was decided about runaways and the friar.
+? “Make the marks.”
+@@ WILLA | Keilan | She cuts three lines into the board’s edge beside your name. | Ne kitha nomiltha. | I gave my mark.
+@ WILLA | | “I gave my mark. Now keep yours.”
+? “Not today.”
+@ WILLA | | “Then the board stays blank.”
+> The young families go up that day and build Olvunsa. The elders keep their houses in the vale.

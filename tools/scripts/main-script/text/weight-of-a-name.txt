@@ -1,0 +1,28 @@
+source: tools/lisuna/alvaro.js, docs/THE-WEIGHT-OF-A-NAME.md
+== First cut: the hand
+> The first time the player is Mateo. The ship Lisuna saw from the trees, from its own deck.
+@ LISUNA (telling it) | | Aboard the ship Lisuna saw from the trees, a sailor called for Don Álvaro.
+@ LISUNA (telling it) | | He had to call twice before Mateo turned around.
+@ LISUNA (telling it) | | The sailor wanted permission to land. Every man at the oars was watching Mateo.
+@ LISUNA (telling it) | | Mateo raised a hand. He let them wait.
+== At the lookout: other people’s kitchens
+> The next piece of him arrives when he answers at the lookout.
+@ LISUNA (telling it) | | Mateo never knew his parents. He grew up in other people’s kitchens.
+@ LISUNA (telling it) | | In each house he learned where to sleep, and how to tell when his welcome was wearing thin.
+@ LISUNA (telling it) | | By thirteen he was on his own. Fernando Arnal, a thief, saved him a seat at an inn.
+@ LISUNA (telling it) | | For weeks Fernando asked nothing of him. Then one night a guest fell asleep with a full purse.
+== At the cargo: three purses
+@ LISUNA (telling it) | | Fernando told Mateo to steal the purse. Mateo brought him three.
+@ LISUNA (telling it) | | Fernando’s thieves soon found work for him. Travellers trusted a boy with a face that young.
+@ LISUNA (telling it) | | They paid him to carry their bags. He learned to tell a purse of silver by its weight.
+@ LISUNA (telling it) | | By then he wanted Fernando’s place at the fire, where he could decide who got to stay.
+== At the windbreak: two wagons
+@ LISUNA (telling it) | | At twenty-three, Mateo robbed two Crown wagons with Gil, a thief he’d known a few months.
+@ LISUNA (telling it) | | Don Álvaro, a Castilian nobleman, offered them the wagons if they’d leave him his horses.
+@ LISUNA (telling it) | | Mateo pulled him down from the wagon. He hadn’t meant to kill him. The fall did.
+@ LISUNA (telling it) | | While Mateo still held the dead man’s coat, Gil found a royal charter sewn into the lining.
+== Drawing water: the seal
+@ LISUNA (telling it) | | The Crown had given Don Álvaro authority over a valley on Lisuna’s island.
+@ LISUNA (telling it) | | At the docks, Mateo showed the captain the charter and introduced himself as Don Álvaro.
+@ LISUNA (telling it) | | The captain examined the seal. Then he stepped aside to let Mateo aboard.
+~ TWO THINGS TO SETTLE | How Don Álvaro died is told two ways. Here Mateo pulls him down from the wagon and the fall kills him. In Remember the Ford he is shoved, slips, and the wagon rolls over him while Mateo and Gil try to lift it. Also, the film is told over the picture, which was written before you asked for scenes to be seen and not told.

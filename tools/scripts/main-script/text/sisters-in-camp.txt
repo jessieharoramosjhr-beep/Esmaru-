@@ -1,0 +1,74 @@
+source: source/main/055m-sisters-story.js
+== Ask Hesa about tomorrow
+@ HESA | free, before she has found her family | I was good at counting bowls. If one broke, I could say which kitchen girl had never touched it. Sometimes they listened. I want to learn the marks in your book. Then nobody can say I remembered wrong just because I cannot write.
+@ HESA | after | Grandfather calls me the little one. I have not been the little one for fourteen years. Yesterday I told him. Today he asked how I take my barley. It is a start.
+@ HESA | if Tavi is still held | My letter is not hers. You can call me free, but I still count where my sister sleeps. Write Tavi’s letter. Then we can speak about tomorrow.
+@ HESA | held; counting the sleeping places before she answers | When Tavi was little, I told her I would get us home. I did not say I knew how. Children believe you if you sound certain.
+@ HESA | held; looking at his hands | Do not ask what I want while you can sell the answer.
+== Ask Tavi about tomorrow
+@ TAVI | free, before she has found her family | Hesa remembers the way home. I remember a tune. We argue about which is more useful. She says I put a different ending on it every night. Maybe I wanted it to end somewhere else.
+@ TAVI | after | I remembered his hands before his face. He thought I was frightened of him. I was frightened I would not know him. Now he says I laugh like our mother. Hesa says I always did.
+@ TAVI | if Hesa is still held | Hesa always stood nearest the door. This time I will wait for her.
+@ TAVI | held | Hesa says I slept through the crossing. I counted the boards above me. Twenty-three. One had a knot like an eye.
+> She taps twice against her skirt, then stops.
+@ TAVI | held | That part is mine. You did not buy it.
+? “I am listening.”
+@ HESA | | Good. You need not answer everything. Some things you can remember.
+@ TAVI | | Then stay for the end. Hesa always does.
+@ HESA OR TAVI | held | Then hear what I already said.
+== Words Kept: the first line
+> Both free. Hesa wants to read the company book. One line a day.
+@ HESA | | In Seville, the man wrote Juana. I said Hesa. He said there was no space for that in the book.
+> She draws two short lines in the dust.
+@ HESA | | Your company keeps a book. What will it call us?
+? Write: Hesa and Tavi. Free members of the company; neither owes a purchase price.
+@ HESA | following the marks with one finger | Read it back. Slowly. Hesa. Tavi. Now I know where to look.
+? Write instead: Juana and Ana. Their passage remains a debt to the company.
+== Words Kept: the second line
+@ HESA | | A sailor asked if I could tell the islanders they had agreed to your ground. He said it would make things easier. Here is what I heard: they will hear a request. That is all. What goes in the book?
+? Write: A request may be heard. No land has been granted.
+@ HESA | | A request. Not a gift. You hear the space between them now.
+? Write instead: The islanders welcome our claim.
+== Words Kept: the third line
+@ HESA | | When Tavi was seven, she would not let go of her goat. I used to leave that out. I thought people would laugh. Write it. Not just the ship and the number of people. Write what she tried to keep.
+? Write: Tavi held on to her goat. Hesa held on to Tavi. They were children taken from home.
+@ HESA | closing the book herself | Yes. That is what happened. Next time I will tell you where to put the marks.
+? Write instead: Two island girls were brought to Lanzarote for service.
+-- If he writes the false line
+@ HESA | | Those were not my words. Do not ask me for another line until you put this one right.
+@ HESA | the next time he asks | You heard me. Then you wrote something else. I know enough marks to see the difference now.
+? Cross out the false entry and read back her words.
+@ HESA | | Leave the crossing-out where people can see it. Tomorrow we try the next line.
+-- When the third line is kept
+@ HESA | | I can find both our names now. When someone reads this book aloud, I will know if they skip a line.
+== The Other Half: Hesa’s call
+@ HESA | | Tavi says I remember the tune wrong. I remember singing it so she would stop crying.
+> She taps a low, steady phrase.
+@ HESA | | Two steps out. One step home. Then she would answer.
+> The second time she puts a stiff little ending on it.
+@ HESA | | That was the kitchen on Lanzarote. They said our way was wrong. I still put it in without meaning to.
+== The Other Half: Tavi’s answer
+@ TAVI | | Hesa always finishes on the low note. I was supposed to answer from the other side of the room.
+> She tries a higher phrase, lets it rise, and leaves the last note hanging.
+@ TAVI | | The Castilian words never fitted. We had to fit the tune to them instead. Now I hear their ending before I hear ours. I want to hear it where we first sang it.
+-- Once he has heard both
+@ HESA OR TAVI | | Now you have heard both. When we are home with our people, ask us together. Not one in place of the other.
+== The Other Half: together
+> Home, with their family found. Hesa starts. Tavi answers too soon, and they both stop.
+@ HESA | | You always did that.
+@ TAVI | | You always went too slowly.
+> They try again. Tavi begins the neat kitchen ending, stops, and shakes her head. Hesa leaves a space. Tavi fills it with the small answer she remembers. For a moment they are laughing too hard to finish.
+@ TAVI | | That was the ending.
+@ HESA | | No. That was where we began it again.
+== What the others say about them
+@ BATTISTA | | Two wages now, is it? Freedom is a very expensive piece of paper.
+@ BATTISTA | when Words Kept is finished | Hesa asked me to read back the tally. Then she told me I had missed a line. Someone has been teaching her.
+@ BATTISTA | if they are held | An interpreter who will not speak. What did you pay for, exactly?
+@ FRAY TOMÁS | | Tavi asked whether the baptismal name had to go on every page. I said God could surely learn two names. She said he could learn the first one.
+@ FRAY TOMÁS | if they are held | You know what the letters require. Ask what the women require too.
+@ INÉS | | Hesa mended Tavi’s cuff and Tavi unpicked it. She wanted to do it herself. They argued all morning. I think it was a good morning.
+@ INÉS | if they are held | They stop talking when you come near. Have you noticed, or do you prefer it?
+@ SOREN OR TOBIN | before they are found | The goat cliffs took two of our children from us. If you have news, bring them here. Let them speak.
+@ SOREN OR TOBIN | after | I remember two small girls. They remember fourteen years I did not see. I must learn who came home.
+@ SOREN OR TOBIN | after the song | I heard them arguing about the tune. Their mother argued about it too. There is room at the fire for an argument.
+@ SOREN OR TOBIN | if they are held | We left bowls for children. You brought back women and a bill of sale. Do you expect us to thank the paper?

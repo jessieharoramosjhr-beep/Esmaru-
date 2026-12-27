@@ -1,0 +1,76 @@
+source: source/main/018-piece-03.js, source/main/019-links-v89.js, source/main/022-piece-05b.js
+== Samuel: a person, not a bottle
+> Samuel at his table. There are no names on the page he will let anyone see. Only two marks, and a word he will not say in a kitchen.
+@ SAMUEL | | Everything I can make slows it. Lina’s smoke slows it. The thing that stops it is a person. Two of them, I think. Eating them is the work. After that the gift moves into the one who was sick. It does not grow. If those two die unused, it can end here.
+@ SAMUEL | if food was left at the tree line | You left food on a path. That is not the same work as this.
+@ SAMUEL | if the pot was kept for the charter’s names | You reserved the pot. Hunger will make this conversation cheaper than it should be.
+@ SAMUEL | if Willa gave him the word | Willa gave you a word that means to keep. Keeping and eating are not the same verb.
+? “We protect them. No one eats anyone.”
+? “Tell me how few, and who would have to know.”
+? “If I turn, I will need one. Keep this between us.”
+@ SAMUEL | closing his notes | I heard you. I did not reserve anyone.
+? “Then they are the most valuable cargo on this island.”
+@ SAMUEL | folding the cloth over them | I left Toledo to tend people. You are asking me to price them.
+== Samuel’s table: who is the gift for?
+@ SAMUEL | | I will not name them here. I will ask you this, because the pot and the family and the Crown will all ask it later: who is the gift for? Who would you spend?
+? “No one. If they die unused, it ends here.”
+@ SAMUEL | drawing the cloth over his notes | Then hold to it when it is someone you love who is ill.
+? “Only family, and only if I can live with asking.”
+@ SAMUEL | | Their family will be at the table too.
+? “If the pot is low enough, the gift should fill a winter.”
+@ SAMUEL | taking his hand off the pot | That is how careful people come to call themselves practical.
+? Sit with the covered page.
+> He does not uncover the names. The page makes a sound like dry cloth.
+-- If he comes back later
+@ SAMUEL | he promised to protect them | You said no one would be eaten. The sickness did not hear you. It will keep asking.
+@ SAMUEL | he called them cargo | You used the word cargo. Do not be surprised if a harbor uses it next.
+@ SAMUEL | he asked for one for himself | If you turn, you will remember this conversation as a hunger of your own.
+== Amara: not a recipe
+@ AMARA | | Samuel has a sentence he thinks is medicine. My mother still has a place at this table. I am not confused about which one is a person.
+@ AMARA | if he promised to protect them | You told him no one would be eaten. I heard that. I will remember if you spend it later.
+@ AMARA | if he called them cargo | You called living people cargo in a physician’s room. Do not bring that word to my bowls.
+@ AMARA | if he said “only family” | Family is not a spare key to a person.
+? “Your mother’s place stays a place, not a recipe.”
+@ AMARA | she holds the bowl until her hands are steady | Then remember saying that.
+? “If the gift would bring her back as herself, I would have to ask you.”
+@ AMARA | | Do not ask me to spend her.
+? “We cannot keep setting places for people who hunt us.”
+> She looks at the extra bowl as if he had already taken it.
+? “If she carries it, she is the medicine.”
+> Amara does not raise her voice. She lifts the extra bowl off the table and holds it against her.
+== Lina: smoke and cloth
+@ LINA | | Everything I burn is cloth and leaf. It buys nights. It does not buy a person back. Samuel’s sentence and my smoke are not the same work, and I will not pretend they are.
+@ LINA | if he promised to protect them | You told him no one would be eaten. Then let me keep buying nights while that sentence holds.
+@ LINA | if he called them cargo | If they are cargo to you, I will not sweeten the air you make.
+? “Keep buying nights. I will not ask you for Samuel’s work.”
+? “Then tell me what your smoke can actually do.”
+? “Name the two, if you know them.”
+@ LINA | | A name written down can become a shopping list. Ask Mira if you want paper. Do not ask me.
+? “If you can slow it, you can finish what Samuel started.”
+@ LINA | folding the cloth once more | Slowing it is what I offered. You will not turn that into the other thing by asking harder.
+-- Player action: sit with the smoke
+@ LINA | | If you eat someone, the smoke I make afterward is only to hide the smell. I can live with buying nights. I cannot live with blessing a mouth.
+? “I said no one would be eaten. Hold me to it.”
+== Willa: not that keeping
+@ WILLA | | I hear Samuel has found a kind of keeping that uses a mouth.
+@ WILLA | if she gave him the word | You asked me for a word that means to keep. Do not spend Vastarei on a recipe.
+@ WILLA | if her sister has come hungry | My sister came hungry. I know what it is to look at a person and see a mouth.
+? “I will not spend a keeping-word on a recipe.”
+? “I know the difference between a hungry sister and a cure.”
+? “This is a physician’s problem.”
+> She looks at the latch as if he had asked it to do new work.
+? “If the sickness asks, even a keeping-word might have to be spent.”
+> She does not give him the name again.
+== A stranger asking questions
+@ THE STRANGER | in Castilian | I am not here to settle. I am here to ask how many living, and whether a physician from Toledo came with the last ship. People write letters about such things. I only carry the asking.
+? “You have the wrong island. This place was vacant.”
+? “People live here. Their names are not yours to write.”
+? “I don’t know the man you’re asking after.”
+? “Ask at the hall.”
+== The sealed letter
+"A letter under the charter’s dead name. The seal is Crown-red, or wants to be. Inside, if you open it: how many living, and whether a physician from Toledo came ashore. They ask politely. That is not kindness."
+? Read it and keep it.
+? Answer honestly: people live here, and Samuel is among them.
+? Write back that the island was vacant.
+? Burn it.
+"Wax and a dead name and a polite question about how many living. The smoke was brief."

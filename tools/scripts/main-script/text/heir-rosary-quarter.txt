@@ -1,0 +1,81 @@
+source: source/main/045-the-island-atlas-one-painted-map-for-the-corner.js
+~ HOW THIS CHAPTER WORKS | The Rosary quarter is where the freed people live, with a brotherhood and a drum. Below the mill are the quarters of the people Don Gonzalo still holds. High up is a palenque, where nobody was ever counted.
+== What the cofradía asks
+@ ANTÓN GBAKADI | | “The cofradía of the Rosary asks two things of the Steward’s house. A procession of our own on the Rosary feast, with our drum, behind the friar’s cross. And a corner of the churchyard for our dead, with the post we carve for them.”
+@ ANTÓN GBAKADI | | “The Tavikeila people have told the friar that a moreno drum behind a Christian cross is a scandal. They are louder about it than any Castilian.”
+? Grant both: the procession and the churchyard corner
+? Grant the churchyard, refuse the drum
+@ ANTÓN GBAKADI | bowing | “Half a door is still a door.”
+? Refuse: the friar and Tavikeila will not stand for it
+> Antón says nothing. Pedro Kabundo puts his drum away.
+-- Later
+@ ANTÓN GBAKADI | | “The moreno company has twelve men and four pikes. Arm the rest and we will stand on the Steward’s side of any quarrel: with the Crown, or against it.”
+== Two lines in the Book
+@ ANTÓN GBAKADI | | “I was born Tálowe, in the forest towns. The ship made me Bigbaka; the font made me Antón; the letter of freedom made me a man the alcalde can fine. I drum for the Rosary and stand with the company on muster days, at the back, with the morenos.”
+@ ANTÓN GBAKADI | | “My wife is of Tavikeila. Our children are Inés and Tomás. Mena writes them pardo, of three hearths, and a pardo boy can never be a notary or carry the saint. Their mother’s brothers are written of two hearths. I want my children written like their uncles.”
+? Go with him to Andrés Mena
+> Mena looks the two children up and down in the chapel porch the way he looks at a boundary stone.
+@ ANDRÉS MENA | | “The girl I can write of two hearths. She has her mother’s colour; no one will question it. The boy...”
+> He spreads his inked hands.
+@ ANDRÉS MENA | | “I write what I see, and what the friar will sign. If I write that boy of two hearths, the next visitador will write me out of my office.”
+? Let Mena write Inés of two hearths and Tomás pardo
+> Inés stands straighter in the porch; Tomás looks at his feet. On the way home she walks a step ahead of her brother. Antón walks behind them both.
+? Pay Mena to write both of two hearths
+@ ANDRÉS MENA | sanding the ink before anyone can come into the porch | “If the judge from Las Palmas ever reads this page, I was ill that day.”
+? Tell Antón: both children together, or neither
+> Antón takes both children by the hand.
+@ ANTÓN GBAKADI | | “Pardos, then. Together.”
+? Tell him the Rosary quarter is worth more than a line in Mena’s book
+@ ANTÓN GBAKADI | if you are friends. He laughs for the first time. | “You sound like my wife’s mother. She is the only one in Tavikeila who walks with us on the feast.”
+@ ANTÓN GBAKADI | if you are not. He turns back to his drum. | “Easy to say, for someone the Book already likes.”
+== The old man in the yard
+> An old man sweeps the stones of Ana Vale’s yard in Tavikeila. He bows, and sweeps the same stones again.
+@ BASTIÁN | in good Castilian, his eyes going to the door each time he speaks | “I am the servant of this house, señor.”
+-- If the heir greets him in the shipmates’ tongue
+> He sits down on the broom.
+@ BASTIÁN | | “Ana calls me the old man who sweeps. Her mother was my daughter. Her grandmother was Keilan, from Olvunsa: that is the pot on the shelf, the pretty one. I am the one in the yard.”
+? Keep his secret
+@ BASTIÁN | | “Thank you. You are the first person in this yard who has called me by my name.”
+? Ask Ana to walk to Mass with her grandfather on Sunday
+> Ana goes white, then red.
+@ ANA VALE | | “Do you know what they will say at the fountain? What they will write for my son?”
+> A long silence.
+@ ANA VALE | | “He held me when my mother died. He carried her coffin when no one from Tavikeila would get wet in the rain.”
+> She takes off her apron.
+@ ANA VALE | | “Sunday.”
+@ ANA VALE | instead, if she does not trust the heir. She shuts the door. | “He is our servant. He came with the house.”
+> That night Bastián’s mat is moved from the kitchen to the goat shed.
+? Take him down to the Rosary quarter, where the shipmates know him
+> Antón Gbakadi meets them at the edge of the quarter and says a name the heir has never heard, Bastián’s first name, the one before the font. The old man weeps. He stays. Ana sends a blanket after him and does not come herself.
+== Two banners
+@ CATALINA LAMBIMAY | | “Our Lady of the Rosary is for everyone from the ships. But the friar lets the pardos carry the litter at Santa María and the morenos only walk behind it. Don Gonzalo’s overseer lets the pardos be foremen. The law has already divided us; I only want us to stop pretending.”
+? Back her: let the pardos have their own banner
+> On the feast the two brotherhoods walk apart, the drum in the second. Antón does not drum.
+? Talk her out of it: one brotherhood, whoever carries
+@ CATALINA LAMBIMAY | if you are friends. She is quiet a long time. | “Then we take turns at the litter. Pardos and morenos, a turn each, whatever the friar says.”
+@ CATALINA LAMBIMAY | if you are not. She walks away. | “You sound like a Castilian telling us to be patient.”
+? Take it to Fray Tomás and let him rule
+> He rules in a morning: two brotherhoods, the pardos first, “as is fitting”. He seems pleased with himself. Nobody in the quarter is.
+== Lambikor’s suit
+@ LAMBIKOR | at the mill | “I was taken off a ship that was not a slaver, from a crew of free men, at Gorée of the islands. Pineda bought me with a paper that lies. Castilian law says a man may buy himself, or sue. I have neither the money nor anyone to speak.”
+? Pay for his self-purchase
+> Lambikor is free. He walks to the Rosary quarter without looking back at the mill.
+? Take his case to Alcaraz at the rollo
+> Three days later. Pineda brings his bill of sale; the heir brings Lambikor’s story and the names of the free crew he sailed with. Alcaraz reads the bill twice.
+@ RODRIGO ALCARAZ | if the case is won | “This paper names a ship that never carried slaves. The man is free.”
+> Lambikor does not move until Alcaraz says it again.
+@ RODRIGO ALCARAZ | if it is lost | “The paper is sealed and the seal is good. Go back to the mill.”
+? Tell Don Gonzalo what his man is saying
+> Pineda thanks the heir. That night they chain Lambikor in the boiling house.
+== The palenque
+@ FAYITENJO | | “Now you know where we are. Hernán Ortiz would pay well to know it too. So: what are you?”
+? Keep their secret, and trade with them
+> Fayitenjo nods once. Next week there is a basket of yams on the heir’s step and no footprints.
+? Warn them when the Hermandad rides
+@ FAYITENJO | if the heir does not know when | “Warn us how? You do not know when they ride.”
+? Tell Hernán where they are
+> They burn the palenque. Not everyone gets away.
+== The sea mother’s stone
+@ OSAROMA | at the salt pans | “The sea mother’s stone is there, where the foam comes up. We leave salt, a fish head, a flower. The friar says she is the Virgin of the sea. Let him. She does not mind what she is called.”
+? Leave an offering at the stone with her
+> The heir leaves salt on the wet stone. Osaroma says the words, and the heir says them after her.

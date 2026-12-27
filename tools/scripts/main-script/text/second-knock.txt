@@ -1,0 +1,18 @@
+source: tools/lisuna/film.js, docs/scripts/lisuna/day-01/the-second-knock/elevenlabs.md
+== The film
+> The opening film, about a minute. Lisuna tells it. Her voice is in Keilan; the English is the caption.
+@@ LISUNA | Keilan | softly, remembering | Inura: suthumin kehi aa kei, maiseli tesave silosen. | Mother says that when the wind was right, you could hear the schools from here.
+@@ LISUNA | Keilan | quietly, flat | Ilu hilirel aikilsen. Ilu kosla aikilsen. | Then came the raids. Then the sickness.
+@@ LISUNA | Keilan | quiet, careful | Thusan nuvil taloli nuvetan nera hularuu. | The people who came back hungry, we called the Pale.
+@@ LISUNA | Keilan | tired, a little proud | Nen tamaruli, Esmaru kauthes nokilsen husuha ilmilmatavi. Ne vikilsen; tale nerethu nokilsen. | My elders spent fifty years putting this island back together. They were still at it when I was born.
+@@ LISUNA | Keilan | steady, holding it in | Venatamo nen selenli kuthilsen. Himutisli husuha tavilma tavi. | The last ship took my brother and sister. Twins. Twelve years old.
+@@ LISUNA | Keilan | quieter; unsure, almost to herself | Inu ne hokilsen. Nen atho ko venatamoki tolilne? Teku ne ma tensitha. | Mother was carrying me. I still wonder if my father made it onto that ship.
+@@ LISUNA | Keilan | a small smile in her voice | Aulinai le ne, tesa kivo tavi huthin aatha. Tavi. Te: Ne tesa aatha. | Aulinai and I were the last two children here. Two knocks meant “I’m here.”
+@@ LISUNA | Keilan | softer, aching | Olmeli olsu ethonluu ta thutasilka. Tan tamo eval kei, tavi nokutha. | She went missing months ago. I still knock when I pass her house.
+@@ LISUNA | Keilan | warm, almost laughing | Tekaavi nen husuha meisilma meis aatha. Inu ne, mavi volse, vastiltha. | Today I turned eighteen. Mother saved me the crisp edge of the bread.
+@@ LISUNA | Keilan | hushed, suddenly alert | Anai molo, ne silotha. | Halfway through supper, I heard it.
+@@ LISUNA | Keilan | whispers, hopeful and afraid | Aulinai? | Aulinai?
+@@ LISUNA | Keilan | breathless, walking fast | Ta lotunki nerethu thekiltha: Si evalne? | She kept looking back to see if I was following.
+@@ LISUNA | Keilan | barely above a whisper, dread | Ilu hen ta aikil, ne thekiltha. | Then I saw what she had come to show me.
+> On the screen: “ESMARU. Those Who Come Home.”
+> The film ends where the player’s first night begins: at the table, before the knock.

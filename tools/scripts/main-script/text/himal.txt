@@ -1,0 +1,61 @@
+source: source/main/055zzzzzz-himal.js, source/main/055zzzzzzb-bury.js, source/main/055zzzzzzd-set-down.js
+~ HOW THIS CHAPTER WORKS | Himal is the Keilan's own burial ground, away from the houses, above the sea. Anyone who dies on the island can be carried there. These are the lines of whoever is with you.
+== The place
+"This is Himal. The Keilan will have nothing built here."
+"The Keilan lay their dead here, under stone and open sky, with their feet to the sea."
+@ ONE OF THE KEILAN | | There are people under those stones.
+== If you ask about it
+@ ONE OF THE KEILAN | | We used to carry our dead into the cave. My mother’s mother was carried in, sewn in goatskin.
+@ ONE OF THE KEILAN | | She died with the sickness in her, and nobody knew yet what that does. She got up in there. The ones who died without it never moved.
+@ ONE OF THE KEILAN | | So now we sit with them the first night. If they lie still till morning, they’re safe. The dead can’t catch it.
+@ ONE OF THE KEILAN | | The big mounds are older than the sickness. Nobody under them ever got up. That’s why here.
+@ ONE OF THE KEILAN | | Those rings are for the ones still walking. Don’t ask me which is whose.
+@ ONE OF THE KEILAN | | You can say the name to one of them. It doesn’t bring them back. They look at you, and they know. After that they keep away from you.
+== Carrying someone up
+@ A RELATIVE | | No. Put them down. Let me see their face.
+@ ONE OF THE KEILAN | | Walk slowly with them. They’re not in a hurry any more.
+@ A RELATIVE | finding you there | I was told you had them up here. I brought stones.
+@ ONE OF THE KEILAN | | You carried them up alone? Then you won’t build it alone.
+@ ONE OF THE KEILAN | | Feet to the sea. Good. Somebody told you.
+@ ONE OF THE KEILAN | if the sickness was in them | Wait. They had the sickness in them. Sit with them tonight before you cover them. If they lie still until morning, they’re safe.
+@ ONE OF THE KEILAN | if you close it anyway | Don’t close it yet. They died with it in them. Stones won’t hold that.
+== What you say at the grave
+> Relatives, others of the Keilan and settlers each answer in their own way.
+-- If you say their name
+@ ONE OF THE KEILAN | | Good. The name, out loud, and a stone. That’s all it ever was.
+@ ONE OF THE KEILAN | | They heard you, or they didn’t. We did.
+-- If you say something you remember
+@ A RELATIVE | | You remembered that. I’ll remember you did.
+@ A RELATIVE | | That’s who they were. Yes.
+-- If you don’t know the name
+? “I don’t know your name. Somebody does.”
+-- If it was you who killed them, and you say so
+? “I did this to you.”
+-- If you say a Christian prayer
+@@ YOU | Latin | | Requiem aeternam dona eis, Domine. | Grant them eternal rest, O Lord.
+@ A RELATIVE | | They weren’t yours to give to your God. … But you carried them.
+@ ONE OF THE KEILAN | | Those are words for your own dead. You built it well, though.
+@ A SETTLER | | Dona eis requiem. Amen.
+@ ONE OF THE KEILAN | | We’ll say the name after you’ve gone.
+-- If you say nothing
+? Say nothing. Stand with them
+@ A RELATIVE | | There isn’t anything to say. Thank you for not trying.
+@ ONE OF THE KEILAN | | Quiet is all right. The sea does the talking up here.
+@ A SETTLER | | I didn’t know what to say either.
+@ ONE OF THE KEILAN | | Good. Some people talk so they don’t have to stand here.
+== If you are the one who killed them
+@ A RELATIVE | | Get away from them. Get away from here.
+@ A RELATIVE | | You carried them up here with those hands.
+@ ONE OF THE KEILAN | if you say so out loud | You said it where they can hear it. That isn’t the same as being forgiven.
+@ ONE OF THE KEILAN | | Then you’ll come up here every day. Every day, and lay a stone.
+@ A SETTLER | if you tell one of the settlers | God help you. I have to tell someone.
+== How you put someone down
+@ LISUNA | if she is carrying one of her own | “I’ve got you. I’ve got you.”
+@ ONE OF THE KEILAN | if you throw a body down | We don’t throw our dead. Pick them up.
+@ ONE OF THE KEILAN | | Somebody carried that one when they were small.
+@ ONE OF THE KEILAN | | Their feet go to the sea. Not there. Not like that.
+@ A SETTLER | | My God. Put them down like a man, not a sack.
+@ ONE OF THE KEILAN | if you close their eyes | You closed their eyes. Thank you.
+== When the churchyard comes
+"A cross stands beside the old mounds. The friar says the newly baptised will lie under it, in rows."
+"The settlers have put a cross beside the old mounds. Kellan will not look at it."
