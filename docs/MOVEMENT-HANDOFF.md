@@ -109,7 +109,7 @@ contact (feet do not slide or sink, hands rest on something or hang, nothing pas
 Research so far is in `docs/research/movement/*-unfinished.md`.
 - **Swimming and water: started 27 Dec, see section 7b.** Still open there: canoes and things afloat, the dead in the water, loose cloth, spoken lines, the Keilan word for swim (`tiva`).
 - **The water.** Same shared surface; wind and season from `WEB16`; floating bodies tied to `ROT16`. Splashes are too white at night.
-- **Pale Ones: see 7d.** Left: `055zi-pale-performance.js` samples Jessie's takes in straight lines at 15 a second.
+- **Pale Ones: see 7d.** Jessie's takes (`055zi`) are smooth since 27 Dec: cleaned once, joined by curves instead of straight lines, no jolt where a loop starts again. Length and timing unchanged. **Built, on the side branch only; not yet looked at in motion.**
 - **Punching and stabbing: see 7e.**
 - **Preparing remains, and eating for the cure: see 7f.** Jessie on the cure: "They have to eat the whole person ... not just drink a little bit of blood."
 - No punch, stab or swimming recording by Jessie exists in the repo, and the raw videos cannot be reached. What was used is the baked data (`docs/production/animation.md`, `docs/production/mocap.md`).
@@ -158,7 +158,7 @@ a sprint boost (`043`) ignored it; no ring, splash or drop; at the waist an old 
 
 - Punch, haymaker, kick and knife, seen from outside and through your own eyes. The hips start, then chest, upper arm, forearm and fist; the fist is fastest as it arrives; feet step under the weight. The knife is held on the line of the forearm and the other hand holds the person.
 - Painter without a browser: `tools/animation/painter/blows.cjs`. Test: `node tests/blows.cjs`, pictures in `qa/blows/`. It holds the opponent still until the blow lands, because he may dodge.
-- Open: how far a punch throws somebody back (about 45 cm in a tenth of a second is a lot); the opponent's own guard when he ducks.
+- Closed 27 Dec: how far a blow throws somebody back, and the opponent when he ducks (`slip` plays on him now).
 
 ## 7f. On the knees: `055zzzzzz9b-kneeling.js` (`HH.kneel16`)
 

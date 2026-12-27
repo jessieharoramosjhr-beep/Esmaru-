@@ -11,14 +11,32 @@ const PALE_CAPTURE = (() => {
   const api = { on: true, lab, err: null, applied: 0, clips: Object.keys(data.clips) };
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
-  function at(name, time, loop) {
-    const c = data.clips[name]; if (!c) return null;
-    const duration = c.duration, t = loop ? ((time % duration) + duration) % duration : clamp(time, 0, duration);
-    const p = t * c.fps, i = Math.min(c.frames.length - 1, Math.floor(p)), j = Math.min(c.frames.length - 1, i + 1);
-    let frame = mix(c.frames[i], c.frames[j], p - i);
-    // Overlap the end of a loop with its start; no jump in head, fingers or expression at the seam.
-    if (loop && t > duration - .45) frame = mix(frame, c.frames[0], (t - duration + .45) / .45);
-    return frame;
+  /* 27 Dec 2026: the takes are tracked fifteen times a second and were joined by straight lines, so every joint changed speed fifteen times a second, with the
+     tracker's own shake on top. Each clip is cleaned once, on first use, with a five-point quadratic (Savitzky-Golay): it takes out the shake and keeps the height
+     and the moment of a strike. Between two poses the path is a curve that keeps its speed and never swings past either of them. Length and timing are unchanged. */
+  const NK = keys.length, baked = new WeakMap(), SEAM = .45;
+  function bake(c) {
+    const F = c.frames, n = F.length, X = new Float32Array(n * NK), lo = new Float32Array(NK).fill(1e9), hi = new Float32Array(NK).fill(-1e9);
+    for (let k = 0; k < NK; k++) for (let f = 0; f < n; f++) { const v = F[f][k]; if (v < lo[k]) lo[k] = v; if (v > hi[k]) hi[k] = v; }
+    for (let k = 0; k < NK; k++) for (let f = 0; f < n; f++) { let v = F[f][k];
+      if (/^eyeClose/.test(keys[k])) ; /* a blink is one or two poses long */ else if (f > 1 && f < n - 2) v = (17 * v + 12 * (F[f - 1][k] + F[f + 1][k]) - 3 * (F[f - 2][k] + F[f + 2][k])) / 35; else if (f > 0 && f < n - 1) v = .5 * v + .25 * (F[f - 1][k] + F[f + 1][k]);
+      X[f * NK + k] = clamp(v, lo[k], hi[k]); }
+    const b = { X, n, lo, hi }; baked.set(c, b); return b;
+  }
+  /* the slope at a pose: the mean of both sides, none at a turning point, never steep enough to overshoot */
+  const slope = (a, b) => a * b <= 0 ? 0 : Math.sign(a) * Math.min(Math.abs(a + b) / 2, 3 * Math.abs(a), 3 * Math.abs(b));
+  function curve(b, p, k) {
+    const X = b.X, n = b.n, i = clamp(Math.floor(p), 0, n - 1), j = Math.min(n - 1, i + 1), u = p - i, a = X[i * NK + k], z = X[j * NK + k], d = z - a; if (i === j || u <= 0) return a;
+    const m0 = i > 0 ? slope(a - X[(i - 1) * NK + k], d) : d, m1 = j < n - 1 ? slope(d, X[(j + 1) * NK + k] - z) : d, v = 1 - u;
+    return a * v * v * (1 + 2 * u) + z * u * u * (3 - 2 * u) + m0 * u * v * v - m1 * u * u * v;
+  }
+  function at(name, time, loop, out) {
+    const c = data.clips[name]; if (!c) return null; const b = baked.get(c) || bake(c); out = out || new Array(NK);
+    const duration = c.duration, t = loop ? ((time % duration) + duration) % duration : clamp(time, 0, duration), p = Math.min(t * c.fps, b.n - 1), left = duration - t;
+    let w = loop && left < SEAM ? 1 - left / SEAM : 0; w = w * w * (3 - 2 * w);
+    /* the end of a loop leans into the beginning already moving the way the beginning moves (its first moments turned about the first pose): no jolt at the seam */
+    for (let k = 0; k < NK; k++) { let v = curve(b, p, k); if (w > 0) v += (clamp(2 * b.X[k] - curve(b, left * c.fps, k), b.lo[k], b.hi[k]) - v) * w; out[k] = v; }
+    return out;
   }
   function unpack(frame) { const q = {}; keys.forEach((key, i) => { q[key] = frame[i]; }); return q; }
   function choose(pale, uid, now) {

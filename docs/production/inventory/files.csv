@@ -65,7 +65,7 @@ docs/LISUNA-VOICE-LINES-HANDOFF.md,docs,2448,9876483033445b44ca24cd71e2bbec0fef9
 docs/LISUNA.md,docs,11958,597878aab4f97d0f7d4c358befdfb7fb968ad8b3
 docs/MATEO.md,docs,39726,66072c0592cb886fe0792eb9c574a78a41c5b0ec
 docs/MISSION-CRAFT.md,docs,5649,a1b91966da6bbe8d736cf834d79d0bb1e1d52801
-docs/MOVEMENT-HANDOFF.md,docs,26876,e801f67733680ee91b6187e7b0c1ac3c7fe1c8de
+docs/MOVEMENT-HANDOFF.md,docs,27002,57abe86abe9ad298dc4a59887504d0e429262bb6
 docs/MOVEMENT.md,docs,12685,781b0d83402b7afb2e5680788cf66fc9529e978f
 docs/NIGHT-EYES.md,docs,8494,7ee69b0e3a1e20ac5484f12949bec18ceaf31b33
 docs/NIGHT-SCORE.md,docs,11261,5e4b554426ea416bc97408393d47f549171d90d9
@@ -1091,7 +1091,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,13137441,c29a53df4e91e439c646322067e735e3ccfedcc6
+game/hollow-hearth.js,game,13138761,f50512f57f02269c74b1247655d6f61e7bd5e04a
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -2175,7 +2175,7 @@ source/main/055zh-pale-performance-data.js,source/main,305704,a1aaf25ae98fd46284
 source/main/055zhb-face-take-data.js,source/main,477461,132833bde03cc85487db48893fd285f12c4d15a8
 source/main/055zhc-feeding-take-data.js,source/main,217755,c862c29811dda11498155889c74f5db6a1c6d59e
 source/main/055zhd-bath-take-data.js,source/main,17058,d61df3245eb415d898e7046b1e0ce92ca5378f0c
-source/main/055zi-pale-performance.js,source/main,13477,695a6099f4d096b36a1e1cc47795ca7c84047585
+source/main/055zi-pale-performance.js,source/main,15627,5f2badbef96b181d1e0fd8be4cdac8e0fface259
 source/main/055zj-pale-encounters.js,source/main,4329,4cb0fc474b8283e828c64cd5d2663b1e15fc0960
 source/main/055zjv-pale-voice.js,source/main,12331,ed74c99f45a2c2862fcbb6b4880e480bbbcdf73b
 source/main/055zjw-voice-hud.js,source/main,6202,ca387a8183710ed1fae52b062335e3873ce62d6a
@@ -2365,7 +2365,7 @@ source/main/055zzzzzz5-every-landing.js,source/main,12502,295a83739a39184832ca1c
 source/main/055zzzzzz6-one-sea.js,source/main,1989,a9cfe725730662a48d4d5eb33bbadc88b3d0396d
 source/main/055zzzzzz7-strokes.js,source/main,37237,d014a84f0be3df3f6b1dcfc56d6f6a25a927cd0d
 source/main/055zzzzzz8-wading.js,source/main,8460,084787ad8f2ca4bca07cb0fe7f3748923f3327a3
-source/main/055zzzzzz9-blows.js,source/main,56104,b5246734983436da6f11d82b54ec2162d7091a95
+source/main/055zzzzzz9-blows.js,source/main,56527,f0338594f628b39ee09afcd257519d53057b5c4c
 source/main/055zzzzzz9b-kneeling.js,source/main,19275,fb45831f64723491b2e35c2c364533751804547d
 source/main/055zzzzzzb-bury.js,source/main,56805,2b13489a593ae432cb1336bca065707fb772eaf9
 source/main/055zzzzzzc-lift.js,source/main,38062,1b852d31078ae72d14374c847f128d25ef9d7279
@@ -2393,7 +2393,7 @@ source/soundtrack/hearth-soundscape.js,source/soundtrack,97901,916b8ce3d84e4bd87
 source/store.js,source,8072,ff68523f75ffed75393d5360090bbf25fb2dea14
 tests/air-arms.cjs,tests,2749,88e419438ab7ff7fe30d299d303bfafe65e9cbce
 tests/alvaro-body.cjs,tests,5526,0d0f52c28475d308726a3b4346cbe53fe03e86a0
-tests/alvaro-combat-voice.cjs,tests,18517,f7399014f302dd3d9b9f9f9751eec3f04c915e06
+tests/alvaro-combat-voice.cjs,tests,19173,eafe42e8b649395806f79bffdeac9f6afc3f10e0
 tests/alvaro-life-voice.cjs,tests,16748,40b40f50662011ed3ab1e162da7a14b407fcd6c6
 tests/alvaro-outfit.cjs,tests,14552,118a11ae29225f5d3aaf57ddd81c2bc195981484
 tests/alvaro-weight.cjs,tests,8335,7b7a3fa4ce7fa16c1dbc5dcad73ef82a3fc9d914
@@ -2405,7 +2405,7 @@ tests/autosave.cjs,tests,7779,ff87fa011b3a9d546fc2e730d410a9181d981e01
 tests/avela.cjs,tests,12257,fe3df87909d9e6baf18b47b63fa513e8af5518db
 tests/beard-look.cjs,tests,7379,67c025c1d1a9648acd9d99c7c955b38483bbbbd1
 tests/beard.cjs,tests,37982,f0ec4a9b6855213943dc506dc7a9b5d5cdaa6abe
-tests/blows.cjs,tests,13400,91fe685c7b77c0f046d83c8712e3eb2277402836
+tests/blows.cjs,tests,13686,857e00b883f18f6b681b1f1f33f7412f2120e85c
 tests/blueprint-story.cjs,tests,7880,e5a25be1269160d4c3993235adfc714848f84d46
 tests/boardwalk-ruins.cjs,tests,15998,5c4ded9b5b58e5bbca0ff5849b3b8b1ed1464d3c
 tests/body-controls.cjs,tests,13011,4a5fbf4f783ab05e5dc979a5800d0a0771f73dde

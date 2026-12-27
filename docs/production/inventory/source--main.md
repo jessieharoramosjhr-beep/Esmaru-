@@ -121,7 +121,7 @@
 | [source/main/055zhb-face-take-data.js](../../../source/main/055zhb-face-take-data.js) | 477461 |
 | [source/main/055zhc-feeding-take-data.js](../../../source/main/055zhc-feeding-take-data.js) | 217755 |
 | [source/main/055zhd-bath-take-data.js](../../../source/main/055zhd-bath-take-data.js) | 17058 |
-| [source/main/055zi-pale-performance.js](../../../source/main/055zi-pale-performance.js) | 13477 |
+| [source/main/055zi-pale-performance.js](../../../source/main/055zi-pale-performance.js) | 15627 |
 | [source/main/055zj-pale-encounters.js](../../../source/main/055zj-pale-encounters.js) | 4329 |
 | [source/main/055zjv-pale-voice.js](../../../source/main/055zjv-pale-voice.js) | 12331 |
 | [source/main/055zjw-voice-hud.js](../../../source/main/055zjw-voice-hud.js) | 6202 |
@@ -311,7 +311,7 @@
 | [source/main/055zzzzzz6-one-sea.js](../../../source/main/055zzzzzz6-one-sea.js) | 1989 |
 | [source/main/055zzzzzz7-strokes.js](../../../source/main/055zzzzzz7-strokes.js) | 37237 |
 | [source/main/055zzzzzz8-wading.js](../../../source/main/055zzzzzz8-wading.js) | 8460 |
-| [source/main/055zzzzzz9-blows.js](../../../source/main/055zzzzzz9-blows.js) | 56104 |
+| [source/main/055zzzzzz9-blows.js](../../../source/main/055zzzzzz9-blows.js) | 56527 |
 | [source/main/055zzzzzz9b-kneeling.js](../../../source/main/055zzzzzz9b-kneeling.js) | 19275 |
 | [source/main/055zzzzzzb-bury.js](../../../source/main/055zzzzzzb-bury.js) | 56805 |
 | [source/main/055zzzzzzc-lift.js](../../../source/main/055zzzzzzc-lift.js) | 38062 |

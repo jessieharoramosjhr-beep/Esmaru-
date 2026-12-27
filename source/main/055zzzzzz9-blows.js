@@ -138,8 +138,11 @@
      taken over the time a step takes, and the feet take it (footwork). Animals and the thrown (055zzx) are left as they were. */
   const BACK = [0, 1, 2, 3].map(() => ({ e: null, x: 0, z: 0, d: 0, t: 0, T: 1 })), person = e => !!(e && e.def && (e.type === 'villager' || e.type === 'husk' || e.type === 'reeve' || e.outlaw || e.cop));
   function back(e, x, z, d) { let b = BACK[0]; for (let i = 0; i < 4; i++) { const q = BACK[i]; if (q.e === e) { b = q; break; } if (!q.e) b = q; } const l = hypot(x, z) || 1; b.e = e; b.x = x / l; b.z = z / l; b.d = d; b.t = 0; b.T = .28 + d * .5; M.stats.back = d; }
-  { const was = cbResolve; cbResolve = function (s) { const e = M.on && s && typeof cbTarget === 'function' ? cbTarget(s.reach) : null; if (!person(e) || e.hurl16) return was.apply(this, arguments);
-    const vx = e.vx || 0, vz = e.vz || 0, vy = e.vy || 0, b0 = e.blockT || 0, r = was.apply(this, arguments), dx = (e.vx || 0) - vx, dz = (e.vz || 0) - vz, v = hypot(dx, dz);
+  /* who the blow finds is noted as it is asked, never asked a second time: the asking itself strikes a rider (011) */
+  const MET = { open: false, e: null, vx: 0, vz: 0, vy: 0, b: 0 };
+  { const old = cbTarget; cbTarget = function () { const e = old.apply(this, arguments); if (MET.open) { MET.open = false; MET.e = e; if (e) { MET.vx = e.vx || 0; MET.vz = e.vz || 0; MET.vy = e.vy || 0; MET.b = e.blockT || 0; } } return e; }; }
+  { const was = cbResolve; cbResolve = function (s) { MET.e = null; MET.open = !!(M.on && s); let r; try { r = was.apply(this, arguments); } finally { MET.open = false; } const e = MET.e; MET.e = null; if (!person(e) || e.hurl16) return r;
+    const vx = MET.vx, vz = MET.vz, vy = MET.vy, b0 = MET.b, dx = (e.vx || 0) - vx, dz = (e.vz || 0) - vz, v = hypot(dx, dz);
     if (v > .3 && !e.hurl16) { const c = s.cls && s.cls.cls, big = s.heavy || s.master || v > 7.6; e.vx = vx; e.vz = vz; if (e.vy > vy && e.vy > 0) e.vy = vy;
       back(e, dx, dz, s.kick ? (big ? .60 : .38) : c === 'fists' ? (big ? .32 : .10) : c === 'heavy' ? (big ? .45 : .30) : big ? .22 : .10); }   /* metres [G]: a kick pushes, a fist stops the head, a blade goes in, a club does both */
     else if (s.cls && s.cls.cls === 'fists' && !s.kick && e.blockT >= .34 && !(b0 >= .34)) back(e, e.x - P.x, e.z - P.z, s.heavy ? .12 : .04);   /* on the raised arms: it rocks them */
