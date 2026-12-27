@@ -280,6 +280,12 @@
 | [game/characters/parts/plate-moon.jpg](../../../game/characters/parts/plate-moon.jpg) | 17470 |
 | [game/characters/parts/plate-noon.jpg](../../../game/characters/parts/plate-noon.jpg) | 29506 |
 | [game/characters/parts/plates.json](../../../game/characters/parts/plates.json) | 590 |
+| [game/characters/parts/root-beard-chin.jpg](../../../game/characters/parts/root-beard-chin.jpg) | 38379 |
+| [game/characters/parts/root-beard-full.jpg](../../../game/characters/parts/root-beard-full.jpg) | 73335 |
+| [game/characters/parts/root-beard-lip.jpg](../../../game/characters/parts/root-beard-lip.jpg) | 21318 |
+| [game/characters/parts/root-beard-long.jpg](../../../game/characters/parts/root-beard-long.jpg) | 73335 |
+| [game/characters/parts/root-beard-short.jpg](../../../game/characters/parts/root-beard-short.jpg) | 121377 |
+| [game/characters/parts/root-beard-stubble.jpg](../../../game/characters/parts/root-beard-stubble.jpg) | 116106 |
 | [game/characters/parts/root-close-curls.jpg](../../../game/characters/parts/root-close-curls.jpg) | 55126 |
 | [game/characters/parts/root-cropped.jpg](../../../game/characters/parts/root-cropped.jpg) | 47246 |
 | [game/characters/parts/root-drowned.jpg](../../../game/characters/parts/root-drowned.jpg) | 73222 |

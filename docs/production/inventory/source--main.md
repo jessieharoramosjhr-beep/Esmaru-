@@ -332,4 +332,4 @@
 | [source/main/055zzzzzzk-last-line-acted.js](../../../source/main/055zzzzzzk-last-line-acted.js) | 33354 |
 | [source/main/055zzzzzzl-dust.js](../../../source/main/055zzzzzzl-dust.js) | 5338 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 145591 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 145849 |

@@ -19,7 +19,10 @@ OUT = ROOT + '/game/characters/parts/'
 # the givers, by number. ONLY EVER ADD AT THE END: the numbers are in people's saves. The names stay in this folder, never in the game's files.
 # waits: not a giver yet, but nobody made may come too close to them either (the check). `of`: the same person at another age
 GIVERS = [('g01', 'asha-wren', 'f'), ('g02', 'oren-clay', 'm'), ('g03', 'dara-wren', 'f'), ('g04', 'toma-fen', 'm'), ('g05', 'willa-reed', 'f'), ('g06', 'ivo-reed', 'm'),
-          ('g07', 'mira-vale', 'f'), ('g08', 'soren-moss', 'm'), ('g09', 'aulinai', 'f'), ('g10', 'oswin-reed', 'm'), ('g11', 'lisuna', 'f'), ('g12', 'lina-fen', 'f')]      # g12: Jessie, 25 Dec 2026: "Yes, include them"
+          ('g07', 'mira-vale', 'f'), ('g08', 'soren-moss', 'm'), ('g09', 'aulinai', 'f'), ('g10', 'oswin-reed', 'm'), ('g11', 'lisuna', 'f'), ('g12', 'lina-fen', 'f'),      # g12: Jessie, 25 Dec 2026: "Yes, include them"
+          ('g13', 'mateo', 'm'), ('g14', 'gil', 'm')]      # Jessie, 25 Dec 2026: "Make sure that anything you build for him or for Gil is added to the character creations"
+PEOPLE = {'g13': 'castilian', 'g14': 'castilian'}      # whose people a giver is of; everybody else is one of the islanders
+MEAN = 12                                           # the first so many made the mean head, and with it the frame of every made face; later givers join it and move nobody
 WAIT = []                                            # somebody of the cast whose features nobody may pick (yet): name them here
 SAME = {'ralena-young': 'mira-vale', 'aulinai-before': 'aulinai'}
 REGIONS = ['brows', 'eyes', 'nose', 'mouth', 'jaw', 'chin', 'cheeks', 'ears', 'forehead']

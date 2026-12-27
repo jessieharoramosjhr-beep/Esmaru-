@@ -36,7 +36,7 @@ def face(b, g):
 
 def average(b, sexes):
     """nobody: the mean of the twins' faces, each first brought to one size and place"""
-    q = np.unique(b.quads('body')[0]); q = q[b.V[q, 1] > 6.4]; Vs = [face(b, g) for g, _, s in GIVERS if s in sexes]; M = b.V
+    q = np.unique(b.quads('body')[0]); q = q[b.V[q, 1] > 6.4]; Vs = [face(b, g) for g, _, s in GIVERS[:MEAN] if s in sexes]; M = b.V
     for _ in range(3): M = np.mean([faces.align(V, M, q) for V in Vs], 0)
     return M
 
