@@ -17,6 +17,8 @@
        Elbow, hip and knee also turn half way, as his skin does (halves; 055zzz7q), so a bent hip or knee stays under its cloth.
        Shirt and coat rise with a lifted arm (`girdle` in the json): their shoulders hang on the same twenty joints as the skin
        under them (32 to 51 here, BODYJOINT16.cloth), so sleeve, cap and back go one way and no longer through each other.
+       With the arm straight up the coat's outer cap rides the upper arm and is reckoned in front on its shaded underside, so the
+       doublet does not fleck through and the armhole does not crumple shut.
    How: WEAR16.setOf(person, age, outfit) says which set; the files are asked for when the person comes near; from then on the old body
    and its clothes are not drawn for them (the way GARB16 does it), the skin that lies hidden under the cloth is left out and the rest
    drawn in a little where cloth presses. Anybody of the shared template wears a set that has been refitted to them (<set>@<slug>.bin).
@@ -168,9 +170,9 @@ void main(){
  vE=vec4(max(1.-smoothstep(.035,.115,ax),max(.75*(1.-smoothstep(.03,.13,bk)),.55*(1.-smoothstep(.02,.10,br)))),mi,D.x*aM.w,floor(D.z*63.+.5)*2.+.5+D.y*.9);
  vN=vec4(n,bend);vT=vec4(tg,aT.w);vU=vec4(m,aU.zw);float la=floor(D.w*.1),up=0.;vM=vec4(aN.w*.5+.5,s,gap*(1.-ly)*1000.,D.w-la*10.);if(uSee.z>0.)vM.z+=3.6*uWv*(1.-smoothstep(uSee.x,uSee.x+.11,aP.y)*(1.-smoothstep(uSee.y-.13,uSee.y,aP.y)));vA=A;vB=B;vC=C;vP=vec4(p,length(p-uCam));
  if(uTop>.5&&p0.y>uO[14].y-.02)vM.x=-9.;   // from the wearer's own eyes: nothing round the neck and head
- // under a lifted arm coat, doublet and shirt are pressed on each other; four joints a point cannot keep them apart to the millimetre. There the outer one is reckoned nearer (la), so it stays the outer one; only where it faces us, or the inside of a sleeve would come through what lies in it
- {float g=dot(step(vec4(31.5),aJ)+vec4(equal(aJ,vec4(3.)))+vec4(equal(aJ,vec4(5.))),aW);if(g>.02&&la>.5){int a=p0.x<0.?9:15;up=smoothstep(.12,.7,1.-dot(vec3(uJ[a].y,uJ[a+1].y,uJ[a+2].y),vec3(uJ[3].y,uJ[4].y,uJ[5].y)))*smoothstep(.02,.35,g)*la*.0018*smoothstep(0.,.12,dot(n,normalize(uCam-p)));}}
- gl_Position=uVP*vec4(p,1.);vec3 z=p+(uCam-p)*(min(.0025+up,vP.w*.02)/max(vP.w,.05));vec4 zz=uVP*vec4(z,1.);gl_Position.z=zz.z/zz.w*gl_Position.w;}`}`;
+ // under a lifted arm coat, doublet and shirt are pressed on each other. The outer cloth is reckoned nearer (la), including the shaded underside of the coat's cap, where the old facing test let the doublet through. The outer cap rides the upper arm, so the armhole does not collapse into a hard crumple when the arm goes straight up
+ {float g=dot(step(vec4(31.5),aJ)+vec4(equal(aJ,vec4(3.)))+vec4(equal(aJ,vec4(5.))),aW);if(g>.02&&la>.5){int sj=p0.x<0.?3:5,a=sj*3;float arm=smoothstep(.12,.7,1.-dot(vec3(uJ[a].y,uJ[a+1].y,uJ[a+2].y),vec3(uJ[3].y,uJ[4].y,uJ[5].y)));float face=dot(n,normalize(uCam-p));up=arm*smoothstep(.02,.35,g)*la*.0022*smoothstep(-.42,.10,face);if(la>2.&&arm>0.){vec4 k0=r0,k1=r1,k2=r2;r0=r1=r2=vec4(0.);jt(float(sj),1.);vec3 armP=mv(p0),armN=normalize(md(n0));r0=k0;r1=k1;r2=k2;float ride=arm*smoothstep(.125,.195,abs(p0.x))*smoothstep(1.26,1.34,p0.y);p=mix(p,armP,ride);n=normalize(mix(n,armN,ride));}}}
+ vP=vec4(p,length(p-uCam));gl_Position=uVP*vec4(p,1.);vec3 z=p+(uCam-p)*(min(.0025+up,vP.w*.02)/max(vP.w,.05));vec4 zz=uVP*vec4(z,1.);gl_Position.z=zz.z/zz.w*gl_Position.w;}`}`;
   const FS = `${LS.ext}${lod_ ? '#extension GL_EXT_shader_texture_lod : enable\n' : ''}precision highp float;
 uniform sampler2D uFold,uF0,uF1,uF2,uF3,uF4;uniform vec3 uCam;uniform float uDirt,uBlood,uWet,uAlpha,uFeet,uTop,uCalm;uniform vec4 uWe,uSee;uniform vec3 uSkn;   // uWe: sweat, salt, hours in the sun, a number of their own. uSee: between which heights wet linen lets the skin through, and how much; uSkn: that skin. uSee.w: 1 on him
 varying vec4 vN,vT,vP,vU,vM,vA,vB,vC,vE;${FOGF}${LS.glsl}

@@ -4,6 +4,14 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Mateo’s coat cap, 27 Dec
+
+With the arms straight up the coat’s outer cap rides the upper arm, and the shaded underside of that cap stays in front of the doublet. Close-ups: `qa/mateo/coat-up-side.jpg`, `qa/mateo/coat-up-under.jpg`.
+
+## Mateo’s coat cap, 27 Dec
+
+With the arms straight up the coat’s outer cap rides the upper arm, and the shaded underside of that cap stays in front of the doublet. Close-ups: `qa/mateo/coat-up-side.jpg`, `qa/mateo/coat-up-under.jpg`.
+
 ## Mateo’s body and linen, 27 Dec · 1.14.13
 
 [Release and test notes](finish-five.md) · [Mateo](../qa/model-sheets/Mateo-model-sheet.png) · [Lisuna](../qa/model-sheets/Lisuna-model-sheet.png). The runtime assets and build tools come from the isolated body patch. Keep Lisuna’s lifting code and the burial changes when integrating faces and hair. See the [work sheet](unfinished-work.md) for current owners.

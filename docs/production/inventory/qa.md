@@ -470,8 +470,14 @@
 | [qa/mateo/body-hair.jpg](../../../qa/mateo/body-hair.jpg) | 531028 |
 | [qa/mateo/body.jpg](../../../qa/mateo/body.jpg) | 1025911 |
 | [qa/mateo/brief.jpg](../../../qa/mateo/brief.jpg) | 85419 |
+| [qa/mateo/coat-down-side.jpg](../../../qa/mateo/coat-down-side.jpg) | 437774 |
+| [qa/mateo/coat-down-under.jpg](../../../qa/mateo/coat-down-under.jpg) | 441915 |
+| [qa/mateo/coat-up-back.jpg](../../../qa/mateo/coat-up-back.jpg) | 456923 |
+| [qa/mateo/coat-up-front.jpg](../../../qa/mateo/coat-up-front.jpg) | 491669 |
+| [qa/mateo/coat-up-side.jpg](../../../qa/mateo/coat-up-side.jpg) | 405760 |
+| [qa/mateo/coat-up-under.jpg](../../../qa/mateo/coat-up-under.jpg) | 454623 |
 | [qa/mateo/game.jpg](../../../qa/mateo/game.jpg) | 1173542 |
-| [qa/mateo/lab-8.jpg](../../../qa/mateo/lab-8.jpg) | 52226 |
+| [qa/mateo/lab-8.jpg](../../../qa/mateo/lab-8.jpg) | 51722 |
 | [qa/mateo/lab.jpg](../../../qa/mateo/lab.jpg) | 853604 |
 | [qa/mateo/linen-river.jpg](../../../qa/mateo/linen-river.jpg) | 96463 |
 | [qa/mateo/linen.jpg](../../../qa/mateo/linen.jpg) | 368868 |

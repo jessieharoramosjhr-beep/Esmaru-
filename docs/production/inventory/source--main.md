@@ -199,7 +199,7 @@
 | [source/main/055zzz7d-dress.js](../../../source/main/055zzz7d-dress.js) | 146962 |
 | [source/main/055zzz7e-hair-set.js](../../../source/main/055zzz7e-hair-set.js) | 9866 |
 | [source/main/055zzz7j-heirs-face.js](../../../source/main/055zzz7j-heirs-face.js) | 9008 |
-| [source/main/055zzz7k-wear.js](../../../source/main/055zzz7k-wear.js) | 63558 |
+| [source/main/055zzz7k-wear.js](../../../source/main/055zzz7k-wear.js) | 64129 |
 | [source/main/055zzz7l-mateo.js](../../../source/main/055zzz7l-mateo.js) | 44701 |
 | [source/main/055zzz7m-tailor.js](../../../source/main/055zzz7m-tailor.js) | 24681 |
 | [source/main/055zzz7n-beard.js](../../../source/main/055zzz7n-beard.js) | 82972 |
@@ -316,4 +316,4 @@
 | [source/main/055zzzzzzj-reach.js](../../../source/main/055zzzzzzj-reach.js) | 6498 |
 | [source/main/055zzzzzzk-last-line-acted.js](../../../source/main/055zzzzzzk-last-line-acted.js) | 33354 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 139806 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 140015 |
