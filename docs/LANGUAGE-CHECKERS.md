@@ -68,10 +68,35 @@ animals. [G] The old Keilan order, and Keilan endings joined to the word, get LO
 - It is surest about sentences that open with “I”, “you” or another pronoun. In a long sentence with “that” or “who” in it, it only checks
   the words and the endings.
 - It cannot hear tone, idiom or a joke. RIGHT is not approval; Jessie approves.
-- It does not know whether a new word is like one in a real language. That check is still to be done, against real dictionaries.
+- It does not know whether a new word is one in a real language. `tools/tongues/against-real.py` checks that; see below.
 
 ## Found with it on the first run
 
 Two of our own new Hiromb sentences broke the brief’s rule about saying how you know. *Aninka ni anelet ni kahin kani* (my mother gave me
 this name) is now *aneletok*, “I was told”, because nobody remembers being named. *Kalum ham kabam kalum ni* (your sorrow is my sorrow)
 is now *kabamën*, “I see it”.
+
+## Against real languages
+
+The Language Brief says no word of the mainland languages is taken from a real one. On 27 December 2026 all 1,289 words of Saro, Tálo and
+Hiromb were compared with twelve real languages: Wolof, Fula, Bambara, Yoruba, Gun, Ewe, Akan, Hausa, Nupe, Swahili, Lingala and Zulu.
+**[S]** The source is Wiktionary, through [kaikki.org](https://kaikki.org/dictionary/).
+
+**None of the 147 new words is a real one.** Six from the brief have the same sound, or nearly, and the same meaning:
+
+| Ours | Meaning | The real word |
+|---|---|---|
+| Tálo *lò* | go | Yoruba *lọ* |
+| Tálo *wá* | come | Yoruba *wá*, Gun *wá* |
+| Tálo *gbè* | put | Yoruba *gbé* |
+| Hiromb *nan* | how? | Wolof *nan* |
+| Saro *fuuye* | light, not heavy | Yoruba *fúyẹ́* |
+| Saro *taange* | hot | Wolof *tàng* |
+
+These near ones may be chance, one letter apart: Saro *joro*, millet, and Yoruba *jéró*; Saro *kende*, nine, and Swahili *kenda*; Saro *dekere*,
+young, and Yoruba *kékeré*; Tálo *mátó*, woman, and Hausa *mata*; Tálo *kúsà*, die, and Lingala *kúfa*.
+
+Nothing has been changed. The words are Jessie’s, and *lò* and *wá* are in the songs, the prayers and the drum call. **Jessie decides.**
+
+**Gaps.** These dictionaries are small for some languages: Wolof has about 750 entries. No list was found there for Mandinka, Serer, Temne,
+Igbo, Fon, Soninke, Balanta or Jola, the languages of the peoples nearest to ours. Somebody who speaks them should look.
