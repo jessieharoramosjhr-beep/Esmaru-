@@ -12,10 +12,10 @@
 |---|---|---|---|---|
 | 08, 01 | Gameplay integration | [PR 12](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/12) | 2026-12-27 01:23 | [Test log](finish-five.md) · 03 and 07 released; that work was paused for Codex to take over. Remaining on this claim: 08, then 01. |
 | 23, 24, D2, D3 | Claude, Lisuna's act and burial | [gameplay/seen-not-told](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/gameplay/seen-not-told) | 2026-12-26 23:50 | The Last Line and burying by hand (16) are live. **23:** every told page of her act is acted, built, being looked at page by page (`tests/acted-pages.cjs`). **24:** blood kept per garment, washing, people asking and the three ways back to a cape are built, being tested (`tests/closet.cjs`). Next: finish the pictures of both, then push each to main. |
-| 02, 05 | Claude, movement and mission camera | [claude/kind-turing-ar6khu](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/claude/kind-turing-ar6khu) | 2026-12-27 07:16 | **02 is live in 1.14.14** (walk, run, standing). Left on 02: Lina stands too low, the old man's tunic sits out like a shelf, a boot heel through a long dress · **05 mission camera** stays on the branch: framing on Dara and Home, the sound error after ten minutes, `tests/walk-shots.cjs` |
-| 18 | Claude, movement and mission camera | [claude/kind-turing-ar6khu](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/claude/kind-turing-ar6khu) | 2026-12-27 07:16 | **Live in 1.14.14:** strokes, treading, diving, wading, swimmer and tide agree · left: floating bodies, loose wet cloth, spoken lines |
-| 19 | Claude, movement and mission camera | [claude/kind-turing-ar6khu](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/claude/kind-turing-ar6khu) | 2026-12-27 07:16 | **Live in 1.14.15:** punches, kicks, the knife, kneeling for remains and the cure, the Pale Ones' walk and body (`docs/MOVEMENT-HANDOFF.md` 7d to 7f) · left: knockback too strong, the guard of a man who ducks, smoother sampling of Jessie's takes · next: 05 mission camera |
-| 15 | Heir creator | [cursor/heir-creator-c06c](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/cursor/heir-creator-c06c) | 2026-12-27 07:16 | Made-draw hair rerun passed: all pass, worst gap 3.0 mm. Memory test passed. World test failed waiting for the title (`#newCampaign70` / The Story) after a 150-second timeout; checking whether the page failed to load or the title changed. Branch still [`1ba8bec7`](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/1ba8bec79cc7dde011719025aecf4712f08d9d87), rebased onto main `1a00e1e9`. No PR. Not pushed. Face, head and forehead tiles are still too dark. Next: diagnose the world test, then creator pad, child heirs, old saves, controller playthrough. [Handoff](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/cursor/heir-creator-c06c/docs/HEIR-CREATOR-HANDOFF.md). |
+| 02, 05, 26 | Claude, movement and mission camera | [claude/kind-turing-ar6khu](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/claude/kind-turing-ar6khu) | 2026-12-27 14:08 | **02 is live in 1.14.14**, **05 and 26 in 1.14.16.** 05: Lisuna's mission walks are filmed in shots, View switches to her own eyes (`docs/MOVEMENT-HANDOFF.md` 4, `tests/walk-shots.cjs`) · left: second half of `escape` and `escort` not filmed, only one kind of shot at a run · 26: a hand picture that decodes to nothing no longer darkens the hands (`tests/hand-map.cjs`) · next: Jessie says whether the dark hands are gone |
+| 18 | Claude, movement and mission camera | [claude/kind-turing-ar6khu](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/claude/kind-turing-ar6khu) | 2026-12-27 14:08 | **Live in 1.14.14:** strokes, treading, diving, wading, swimmer and tide agree · left: floating bodies, loose wet cloth, spoken lines |
+| 19 | Claude, movement and mission camera | [claude/kind-turing-ar6khu](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/claude/kind-turing-ar6khu) | 2026-12-27 14:08 | **Live in 1.14.15:** punches, kicks, the knife, kneeling for remains and the cure, the Pale Ones' walk and body. **In 1.14.17:** everybody uses the fight animations, not only the player, and a blow sends a person back one step (`docs/MOVEMENT-HANDOFF.md` 7d to 7f, `tests/blows.cjs`) Jessie's Pale takes play as smooth curves · left: a calf shows through a long dress in a lunge · next: keep the calf inside the skirt (`055zzzzzz2`) |
+| 15 | Codex · heir creator | [gameplay/heir-15](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/gameplay/heir-15) | 2026-12-27 13:49 | Taking over from [1ba8bec7](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/1ba8bec7/docs/HEIR-CREATOR-HANDOFF.md). Prior hair and memory checks passed. Rebuild over 1.14.16, resume the timed-out world test, fix dark face tiles and verify controller, touch, children and old saves before enabling. |
 
 **Take over one piece at a time.** The [character branch][cast] combines unfinished features and conflicts with newer house and closet work. Never merge it wholesale. The [movement branch][move] also predates newer models. Compare both against main, rebuild the game from source and preserve other agents’ work.
 
@@ -25,7 +25,7 @@
 |---|---|---|---|
 | 01 | [Lisuna’s mourning haircut][cast] §1 | Visual fixes | Show the blade and cut, light the hair menu at night and frame both heads on portrait phones. Rerun all hair-length parts after the camera edits. [Old-save timeout and camera results](finish-five.md). |
 | 02 | [Walk, run and idle][move] §§2–3 | Live in 1.14.14, leftovers | Lina Fen stands too low; the old man's tunic sits out like a shelf; a boot heel comes through a long dress. |
-| 05 | [Mission camera][move] §4 | Incomplete | Trace the non-finite audio value. Fix framing on Dara and Home, film remaining walks and test steering through cuts. Compare the [earlier shots prototype][early] before combining camera work. |
+| 05 | [Mission camera][move] §4 | Live in 1.14.16, leftovers | Film the second half of `escape` and `escort`; more than one kind of shot at a run; fewer moves into her eyes in tight woods. The [earlier shots prototype][early] uses the same name (`HH.shots16`) for still pages: rename it before joining. |
 | 06 | [Character hands][cast] §4 | Failing check | Fix the stray skin point tied to Diego’s missing finger. Preserve [his appearance](DIEGOS-HAND.md). Check forearm streaks and finish `own-hands` and `hands`. |
 
 ## Work in progress
@@ -48,7 +48,7 @@
 | ID | Task and handoff | Next action |
 |---|---|---|
 | 18 | [Swimming and water][move] §7 | Live in 1.14.14, leftovers | Floating bodies, loose wet cloth, spoken lines in the water. |
-| 19 | [Pale and combat movement][move] §7 | Live in 1.14.15, leftovers | Knockback of a punch is strong; the guard of a man who ducks; smoother sampling of Jessie's takes. |
+| 19 | [Pale and combat movement][move] §7 | Live in 1.14.17, leftovers | A calf shows through a long dress in a lunge. |
 | 20 | [Caves, terrain, sea and sky][live] | Start with sea-cave light and seams, then the time-cave transition and [approved story cuts](THE-CALLING.md). Check terrain defects on seed 905357006, glare, fog, foam and sky. |
 | 21 | [Mateo’s outfits][cast] §2 | After 07, recut his everyday clothes from the outfit sheet. The lord’s outfit is still planned. |
 | 22 | [Village and beach props][cast] | Replace oversized crates and the pale cube near the well. Check scale against the new models. |
@@ -60,7 +60,7 @@
 
 | ID | Area | Next action |
 |---|---|---|
-| 26 | [Black hands report][move] §5 | Unreproduced. Check first-person hands and lighting on a formerly failing island before changing the renderer. |
+| 26 | [Black hands report][move] §5 | Likely cause closed in 1.14.16: a blank hand picture. Forced and tested, never seen on the reporting device. Confirm with Jessie before closing. |
 | 27 | [Grooming][live] | Review beard lengths by area, crew and settler hair growth, barber interactions and missing recordings. |
 | 28 | [Named Pale Ones][live] | Check recognition in the open, keeping distance and leaving gifts. Preserve the rule that a name is no cure. |
 | 29 | [Hair and loss](HAIR-AND-LOSS.md) | Track Ralena’s cut if Lisuna disappears. Keep the “You cut it” close-up as a note until requested. |

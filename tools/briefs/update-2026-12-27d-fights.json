@@ -58,8 +58,7 @@
     ],
     [
      "What it changes in play",
-     "A foe who is hit stays in reach, one step back, so a second blow can follow and so can theirs. A kick is what makes room.",
-     "qa/blows/people-strike.jpg"
+     "A foe who is hit stays in reach, one step back, so a second blow can follow and so can theirs. A kick is what makes room."
     ],
     [
      "Reading them",
@@ -69,7 +68,7 @@
    "fixes": []
   },
   "Esmaru-v1.10-Development-Notes.pdf": {
-   "title": "Fight animations on everybody, and a step instead of a slide",
+   "title": "One step back, and fights on everybody",
    "sections": [
     [
      "The cause",
@@ -96,19 +95,25 @@
   },
   "Esmaru-v1.10-Playtest-Screenshots.pdf": {
    "title": "Fist fights, photographed on the controller",
-   "sections": [
+   "fixes": [],
+   "images": [
     [
-     "After a haymaker",
-     "The hunch, and the foot that went back.",
-     "qa/blows/people-after-a-haymaker.jpg"
+     "qa/blows/people-stand-ready.jpg",
+     "A villager stands ready."
     ],
     [
-     "A villager strikes back",
-     "The arm is out at head height, with the hips behind it.",
-     "qa/blows/people-strike.jpg"
+     "qa/blows/people-strike.jpg",
+     "She strikes: arm out, hips behind it."
+    ],
+    [
+     "qa/blows/people-guard.jpg",
+     "A blow on the raised guard."
+    ],
+    [
+     "qa/blows/people-after-a-haymaker.jpg",
+     "After a haymaker: hunched, one foot gone back."
     ]
-   ],
-   "fixes": []
+   ]
   }
  }
 }
