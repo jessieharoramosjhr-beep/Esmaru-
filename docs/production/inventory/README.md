@@ -9,17 +9,18 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | Folder | Files | Blob bytes |
 |---|---:|---:|
 | [.github](.github.md) | 1 | 2279 |
-| [docs](docs.md) | 88 | 1354705 |
+| [docs](docs.md) | 88 | 1357458 |
 | [docs/animals](docs--animals.md) | 1 | 29108 |
 | [docs/briefs](docs--briefs.md) | 12 | 97851927 |
 | [docs/concepts](docs--concepts.md) | 18 | 69387282 |
 | [docs/island](docs--island.md) | 22 | 19240188 |
+| [docs/languages](docs--languages.md) | 15 | 1099876 |
 | [docs/plans](docs--plans.md) | 20 | 413687 |
 | [docs/production](docs--production.md) | 14 | 91645 |
 | [docs/reference](docs--reference.md) | 2 | 3870966 |
 | [docs/research](docs--research.md) | 20 | 474451 |
 | [docs/scripts](docs--scripts.md) | 107 | 9590919 |
-| [game](game.md) | 23 | 29286324 |
+| [game](game.md) | 23 | 29286327 |
 | [game/audio](game--audio.md) | 1 | 680 |
 | [game/audio/amb](game--audio--amb.md) | 16 | 1572491 |
 | [game/audio/fauna](game--audio--fauna.md) | 10 | 141150 |
@@ -34,12 +35,12 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [game/soundtrack](game--soundtrack.md) | 21 | 330565 |
 | [game/story](game--story.md) | 5 | 267036 |
 | [game/vendor](game--vendor.md) | 3 | 1033246 |
-| [qa](qa.md) | 862 | 423096930 |
+| [qa](qa.md) | 862 | 423040157 |
 | [root](root.md) | 13 | 4394562 |
 | [source](source.md) | 7 | 66653 |
 | [source/characters](source--characters.md) | 28 | 306810519 |
 | [source/flora](source--flora.md) | 1 | 29263660 |
-| [source/main](source--main.md) | 323 | 16977320 |
+| [source/main](source--main.md) | 323 | 16977326 |
 | [source/models](source--models.md) | 1 | 4269908 |
 | [source/soundtrack](source--soundtrack.md) | 4 | 115722 |
 | [tests](tests.md) | 213 | 2230952 |
@@ -64,6 +65,7 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [tools/people](tools--people.md) | 56 | 551245 |
 | [tools/play](tools--play.md) | 9 | 33505 |
 | [tools/scripts](tools--scripts.md) | 21 | 397870 |
+| [tools/tongues](tools--tongues.md) | 6 | 43378 |
 | [tools/wear](tools--wear.md) | 24 | 1402837 |
 | [validation](validation.md) | 29 | 1534904 |
-| **Total** | **3326** | **1404787603** |
+| **Total** | **3347** | **1405876846** |
