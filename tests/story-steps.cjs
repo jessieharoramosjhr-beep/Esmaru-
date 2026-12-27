@@ -108,7 +108,7 @@ async function run(part){
     assert.ok(await pad.choose(page,'^Play the mission','#screen'));
     page.on('framenavigated',f=>{if(f===page.mainFrame())mark('(page loaded)')});
     page.on('console',m=>{if(/store|story16|replay/i.test(m.text()))mark('console',m.type(),m.text().slice(0,200))});
-    for(let i=0;i<15;i++){await page.waitForTimeout(2000);
+    for(let i=0;i<3;i++){await page.waitForTimeout(2000);
       mark('poll',JSON.stringify(await J('({slot:typeof curSlot!=="undefined"?curSlot:null,running:typeof running!=="undefined"&&running,ready:window.EsmaruStore?.isReady?.(),s7:localStorage.getItem(slotKey(7))?.length||0,start:localStorage.getItem(slotKey(7)+"_start16")?.length||0,raw7:Storage.prototype.hasOwnProperty.call(localStorage,slotKey(7)),auto:sessionStorage.getItem("hh_auto"),st:sessionStorage.getItem("story16"),load:document.querySelector("#loadmsg")?.textContent||""})').catch(e=>'('+e.message.slice(0,60)+')')));}
     await page.waitForTimeout(1000);mark('after Play',JSON.stringify(await J('({slot:curSlot,running,trace:HH.story16.trace(),screen:(document.querySelector("#screen:not(.hidden)")?.innerText||"").slice(0,200)})')).slice(0,900));
     await until('curSlot===7&&!!HH.twoSteps16.state()',240000);

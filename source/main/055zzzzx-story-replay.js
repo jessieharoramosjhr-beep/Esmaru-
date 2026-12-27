@@ -601,9 +601,13 @@ ${rp?`<button data-p="leave">Leave the replay<small>${from?.slot?'Back to your o
     }
     try{if(!title&&!replay()){if(act)HH.autosave16?.now?.('story');else saveGame(false)}}catch(e){note(e)}
     if(act)wait('Starting the mission…');else try{inMenu=true;showScreen('<div class="panel"><h2>Starting the mission…</h2></div>',title)}catch(_){}
+    // The title's world is a sandbox that drops every write but the settings (023, 025 demo94IsSandbox): end it first,
+    // or the copy is thrown away without a word and the reload lands back on the title.
+    if(title)try{if(typeof demo94MarkRealStart==='function')demo94MarkRealStart()}catch(e){note(e)}
     hold=true;wipe();
     setState({run:m.id,from});
-    if(!ls.set(slotKey(REPLAY),snap)||!ls.set(startKey(),snap)){setState(null);wipe();hold=false;busy=false;return false}
+    const put=(k,v)=>ls.set(k,v)&&ls.get(k)===v;
+    if(!put(slotKey(REPLAY),snap)||!put(startKey(),snap)){try{toast('story16','This mission could not be started on this device.',4200)}catch(_){}setState(null);wipe();hold=false;busy=false;return false}
     const ix=index();ix[REPLAY]={leg:null,n:0};setIndex(ix);
     await reloadInto(REPLAY,[slotKey(REPLAY),startKey()]);
     return true;
