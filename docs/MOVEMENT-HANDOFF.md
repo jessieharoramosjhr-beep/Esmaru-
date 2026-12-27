@@ -77,12 +77,16 @@ which does not run in Lisuna's act: play it, then fix it. Use the numbers in `do
 When there is no room it moves past her shoulder into her own eyes. Research and decisions: `docs/CINEMATIC-PLAY.md`. The shot list for each walk: `docs/plans/movement/shot-table.md`. Where it plugs in: `camera-hooks.md`.
 - Filmed: the chase, `lamp`, `home`, `weaver`, `ridge`, `search`, `dara`, `escort`, `longway`, `rescue`, `treeline`, `homeward`, the second part of `escape`. **Not** filmed: the crawl, the flight, Two Steps Out, free stretches, fights, Mateo's game.
 - Setting `S.shots16` ('on' or 'off'). It is **off under `__HH_TEST`** unless a test asks. The View button switches to her own eyes and is remembered.
-- **State:** played on `lamp`, `home`, `ridge`, `search`, `weaver`, `dara`. By day it looks good (`dara`). At night the picture is very dark.
-- **Seen and still wrong:** on `dara` at 17 s the lens drops low and close and looks up at her chin; on `home` she is cut off at the bottom edge once; several moves into her eyes in one walk (tight woods); one frame where she is out of the picture.
-- The last edits (lifted boom, keeping to the middle of a gap, neutral hair light, letting leaves pass between) were saved while in work: **film every walk again before trusting them.** `tools/play/shots/lib.js` films a walk into a contact sheet.
-- **A page error turned up in that running game after ten minutes:** `Failed to execute 'setTargetAtTime' on 'AudioParam': The provided float value is non-finite.` Something hands the sound a number that is not a number (a position or a distance). Not found yet. Check it before landing.
+- **State (27 Dec): live from 1.14.16.** Played on the pad and filmed: the chase, `lamp`, `home`, `weaver`, `ridge`, `search`, `dara`, `longway`, `rescue`, `treeline` (short), `homeward`, the first metres of `escort`. Pictures: `qa/walk-shots/`.
+- Close to her the lens keeps her head in the upper half (`aim`); a placed shot looks up twenty degrees at most (`sample`, `out`); a side or front shot is judged from where she really walks, not from the path (`ride`); a tree's crown no longer pushes the lens into her back (`operate`); once in her eyes it stays 3.2 s; after twelve seconds behind her there is a shot from further off ("breath").
+- **Moonlight:** `HH.shots16.moon(level)` lifts the ground light at night on these walks, in her eyes and outside (added to `amb` in `001-physics.js`). `.38` was chosen from four levels: at `.7` her skin turns orange.
+- **Failing:** MOMENT16 (her close-up when she fails) takes the picture and the shots let go of it; checked on `lamp`, `longway`, `rescue`, never both at once; a second try opens on a shot.
+- **Trap in this file:** many lines hold several statements. A `//` note put in the middle of one silences the rest. It happened twice.
+- **Test:** `node tests/walk-shots.cjs` (six walks; `LEGS="woods:1"` for one). Films with `tools/play/shots/act.cjs` and `lib.js`.
+- **The sound error** (`setTargetAtTime`, a non-finite number, seen once after ten minutes on an earlier build): SOAKLINE
+- **Another `HH.shots16` exists** on the unfinished branch `claude/intelligent-planck-7e918e` (`055zzzzzc-shots.js`): composed shots for the still pages, not the walks. The two fit together, but one needs another name when that branch is joined.
 
-**Next:** fix the above; the walks not yet filmed (chase, escort, longway, rescue, treeline, homeward, escape); steering as pushed in the picture through every cut; a clean hand-over to the close-up when she fails (MOMENT16); write `tests/walk-shots.cjs`; sheets in `qa/walk-shots/`; photos.
+**Left:** in tight woods it still goes into her eyes several times in one walk; the second part of `escape` and most of `escort` have not been filmed; at a run only the shot behind her is used.
 
 ## 5. The start, and the black hands: `055zzzzzz5-every-landing.js` (`HH.landing16`)
 

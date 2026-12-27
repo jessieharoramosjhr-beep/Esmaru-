@@ -1,0 +1,128 @@
+{
+ "label": "E S M A R U   /   27 DECEMBER 2026   •   LISUNA'S WALKS ARE FILMED WHILE YOU PLAY THEM",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Lisuna's walks are filmed while you play them",
+   "sections": [
+    [
+     "What Jessie asked",
+     "“Can you research how Until Dawn made their gameplay feel so cinematic? … I want different shots as you walk through the world. Or, obviously the first person.” “Start building it, but for now, only apply it to, like, the scenes on the missions.” “I really want this to feel, like, cinematic while still going in the same direction as the story and, like, the briefs.”"
+    ],
+    [
+     "What the player sees",
+     "On Lisuna's mission walks the picture changes while the player goes on walking. Most of the time we follow behind her shoulder. When there is space and quiet, the picture cuts to a lens that waits for her and lets her come, or walks ahead of her so that we see her face, or beside her and whoever she is with. In tight woods it moves past her shoulder into her own eyes.",
+     "qa/walk-shots/book-1.jpg"
+    ],
+    [
+     "What a shot is for",
+     "A shot from far off shows how small she is and how far there is to go. Her face is for what she has just learned. The shot behind her is for looking for the way. No shot tells the player what happened: people, places and faces do."
+    ],
+    [
+     "Where, for now",
+     "Missions only: the chase after Aulinai, the lamp, home, the spring path, the ridge, the prints, Dara, the walk with Asha, the goat fold, the treeline, the way home to Ralena. Ordinary play and Mateo's game stay in first person. The View button gives Lisuna's own eyes back at any time, and the game remembers it."
+    ]
+   ],
+   "fixes": []
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "The filmed walks: frame, lens and moonlight",
+   "sections": [
+    [
+     "The frame",
+     "She stands on one third of the picture with the way ahead open on the other side. Her head stays in the upper half; close to her she is cut at the thigh, never at the feet. A lens on the ground looks up twenty degrees at most: any more and the picture is sky and the soles of her feet."
+    ],
+    [
+     "The lens",
+     "Behind her it is a normal lens (47 degrees). Beside her and ahead of her it is longer (36 to 38), so the trees behind stand closer and softer. Her face is 30. It breathes a little, as if somebody held it, and stands still with Reduce motion on."
+    ],
+    [
+     "Night",
+     "A film's night is lit: the moon is a lamp behind the trees. On these walks the ground light is raised after dark so that a woman twelve metres off reads as a woman. It stays blue and dark. Skin must never turn orange in moonlight; orange belongs to fire.",
+     "qa/walk-shots/book-2.jpg"
+    ]
+   ],
+   "fixes": []
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Walking through a filmed shot",
+   "sections": [
+    [
+     "What Jessie asked",
+     "“Can you research how Until Dawn made their gameplay feel so cinematic? … I want different shots as you walk through the world. Or, obviously the first person.” “Start building it, but for now, only apply it to, like, the scenes on the missions.” “I really want this to feel, like, cinematic while still going in the same direction as the story and, like, the briefs.”"
+    ],
+    [
+     "The stick through a cut",
+     "Push the way you want to go in the picture. When the picture cuts, a stick that isn't moved keeps its old meaning, so she walks on the way she was walking. The new picture's directions count from the next time you move the stick."
+    ],
+    [
+     "The right stick and View",
+     "The right stick looks round a little and lets go again. View switches between the filmed shots and her own eyes, and is remembered."
+    ],
+    [
+     "When the picture does not cut",
+     "Not while somebody speaks, not in a bend, not in the last metres, and not into a place where the lens has no room. When she runs, the picture stays behind her."
+    ],
+    [
+     "Failing",
+     "Her close-up takes the picture at once. A second try opens on a shot again."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "1.14.16: the walking camera (HH.shots16)",
+   "sections": [
+    [
+     "Where",
+     "source/main/055zzzzzz4-shots.js, with hooks in 055zzzb. docs/MOVEMENT-HANDOFF.md section 4, docs/CINEMATIC-PLAY.md for the research, docs/plans/movement/shot-table.md for the shots of each walk."
+    ],
+    [
+     "How it decides",
+     "The walk is laid out once as a line every half metre. A few candidate places are tested each frame for room, a clear view of her for six seconds, tilt and a different picture from the last one. Nothing is allocated while playing; a frame costs about a tenth of a millisecond or less on average."
+    ],
+    [
+     "Moonlight",
+     "HH.shots16.moon() is added to the ambient light in 001-physics.js, only on these walks and only after dark."
+    ],
+    [
+     "Test",
+     "tests/walk-shots.cjs plays six walks on the virtual controller, steering by the picture, and leaves its sheets in qa/walk-shots."
+    ],
+    [
+     "Left",
+     "Several moves into her eyes in tight woods, the last part of the escape and most of Asha's first walk not filmed yet, only one shot at a run."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+   "title": "Lisuna's filmed walks, 27 December 2026",
+   "images": [
+    [
+     "qa/walk-shots/book-1.jpg",
+     "On the way to Dara: the lens waits for her."
+    ],
+    [
+     "qa/walk-shots/book-2.jpg",
+     "The long way home with Asha, by the fire."
+    ],
+    [
+     "qa/walk-shots/book-3.jpg",
+     "Walking ahead of them: both faces."
+    ],
+    [
+     "qa/walk-shots/book-4.jpg",
+     "The chase after Aulinai."
+    ],
+    [
+     "qa/walk-shots/book-5.jpg",
+     "The lamp walk by moonlight."
+    ],
+    [
+     "qa/walk-shots/book-6.jpg",
+     "The goat fold in the evening."
+    ]
+   ]
+  }
+ }
+}

@@ -40,7 +40,7 @@ store.film = async (o) => {   // o: k push, every s, max s, name, pics
   const run = frames => page.evaluate(([frames, code]) => { const R = [], ev = window.__fix111.ev; let prev = null, i = 0, cut = null; const c0 = ev('HH.shots16.M.nCuts+HH.shots16.M.nMoves');
     for (; i < frames; i++) { prev = ev('(()=>{const t=HH.shots16.trace();return {x:t.x,y:t.y,z:t.z,yaw:t.yaw,pitch:t.pitch,fov:t.fov,live:t.live,kind:t.kind}})()'); window.__step(1, 60, code);
       if (i % 6 === 5) R.push(ev('(()=>{const t=HH.shots16.trace(),s=t.live?window.__pl.see():null,r=window.__pl.last;return {k:t.live?(t.mix<1?"~":"")+t.kind:"Eyes("+t.eyes+")",s:t.s,b:t.k,o:t.off,orb:t.orb,ti:t.tight,cx:t.x,cy:t.y,cz:t.z,cyaw:t.yaw,cp:t.pitch,cf:t.fov,v:+Math.hypot(P.vx,P.vz).toFixed(2),see:s,m:r?[+(r.a*57.3).toFixed(0),r.in?1:0]:null,x:P.x,z:P.z}})()'));
-      const st = ev('({n:HH.shots16.M.nCuts+HH.shots16.M.nMoves,on:HH.islandNight.active&&!!HH.islandNight.leg||HH.islandNight.trace()?.mode==="chase",leg:HH.islandNight.leg?.id||"",err:window.__liteErr||HH.shots16.M.err})');
+      const st = ev('({n:HH.shots16.M.nCuts+HH.shots16.M.nMoves,on:HH.islandNight.active&&!!HH.islandNight.leg||document.body.classList.contains("pursuit16"),leg:HH.islandNight.leg?.id||"",err:window.__liteErr||HH.shots16.M.err})');
       if (st.err) return { R, i, err: st.err }; if (!st.on) return { R, i, end: 1 }; if (st.n !== c0) return { R, i: i + 1, cut: ev('JSON.parse(JSON.stringify(HH.shots16.trace().cuts.at(-1)))'), prev, leg: st.leg }; if (window.__leg0 && st.leg !== window.__leg0) return { R, i, end: 2, leg: st.leg }; }
     return { R, i }; }, [frames, 'window.__pl.tick()']);
   await page.evaluate(() => { window.__leg0 = window.__fix111.ev('HH.islandNight.leg?.id||""'); });
@@ -61,7 +61,8 @@ log('lib in');
 store.to = async (L) => {   // stand at the start of a walk, the clock running and nothing drawn
   await page.evaluate(() => { window.__pl.on = false; window.__free(); window.__blind(true); window.__lite = 1; for (const i of [0, 1, 2]) window.__padAxis(i, 0); });
   const st = await restage(L === 'woods' ? 'supperReply16' : L);
-  const ok = await page.waitForFunction(l => window.__fix111.ev('(()=>{const i=HH.islandNight;if(!i.active)return 0;const t=i.trace();return ' + (l === 'woods' ? 't&&t.mode==="chase"&&!i.leg&&!t.reveal' : '!!i.leg&&i.leg.id==="' + l + '"') + '})()'), L, { timeout: 40000 }).catch(e => 0);
+  if (L === 'woods') for (let i = 0; i < 40 && !await J('document.body.classList.contains("pursuit16")&&!HH.islandNight.leg'); i++) { await pad.press(page, pad.A, 120).catch(() => {}); await page.waitForTimeout(1000); }   // supper first, on A
+  const ok = await page.waitForFunction(l => window.__fix111.ev('(()=>{const i=HH.islandNight;if(!i.active)return 0;const t=i.trace();return ' + (l === 'woods' ? 'document.body.classList.contains("pursuit16")&&!i.leg' : '!!i.leg&&i.leg.id==="' + l + '"') + '})()'), L, { timeout: 40000 }).catch(e => 0);
   if (!ok) return 'NOT ON THE WALK ' + st + ' ' + JSON.stringify(await J('({a:HH.islandNight.active,leg:HH.islandNight.leg,mode:HH.islandNight.trace()&&HH.islandNight.trace().mode,ui:document.querySelector("#secondKnock")?.innerText?.slice(0,200)})'));
   await page.waitForTimeout(1500);
   const far = await J('(()=>{const L=HH.shots16.lab,R=L.RT;return R.leg?+Math.hypot(P.x-R.x[0],P.z-R.z[0]).toFixed(1):-1})()');

@@ -31,6 +31,15 @@ const sheet = (name, shots) => post(`const p=await ctx.newPage();await p.setView
     check(!flash.length, `${leg}: no shot is a flash (${flash.map(c => c.from + ' ' + c.lasted).join(', ') || 'none'})`);
   }
   if (!process.env.LEGS) check(kinds.size >= 3, 'different shots along the walks: ' + [...kinds].join(', '));
+  // The stick is not touched through a cut: she has to walk on the way she was walking.
+  const turn = JSON.parse((await post(`const o=[];for(const leg of ['longway','dara']){await store.to(leg);
+    o.push(await page.evaluate(()=>{const ev=window.__fix111.ev,Q=window.__pl;window.__hold();window.__blind(true);window.__lite=1;Q.k=.55;Q.on=true;Q.set=false;Q.ring.length=0;
+      const at=()=>ev('({n:HH.shots16.M.nCuts,k:HH.shots16.trace().kind,x:P.vx,z:P.vz})');let a=at();
+      for(let i=0;i<5400;i++){window.__step(1,60,'window.__pl.tick()');const b=at();if(b.n!==a.n&&i>120&&a.k!=='Eyes'&&b.k!=='Eyes'&&Math.hypot(a.x,a.z)>.5){Q.on=false;window.__step(30,60);const c=at(),w=Math.atan2(c.x,c.z)-Math.atan2(a.x,a.z);
+        return {cut:a.k+' to '+b.k,deg:Math.abs(Math.atan2(Math.sin(w),Math.cos(w))*57.3),v:Math.hypot(c.x,c.z)}}a=b}return null}))
+    ;await page.evaluate(()=>{for(const i of [0,1,2])window.__padAxis(i,0)})}return JSON.stringify(o)`)).split('\n')[0]);
+  for (const t of turn) if (t) check(t.deg < 30 && t.v > .3, `the stick held still through ${t.cut}: she turns ${t.deg.toFixed(0)} degrees`); else console.log('     no cut to hold the stick through on this one');
+  if (!process.env.LEGS) check(turn.some(Boolean), 'a cut was met with the stick held');
   await post(`await G("S.shots16='off'");await store.to('dara');await page.evaluate(()=>{window.__hold();window.__step(240,60)})`);
   const own = JSON.parse(await post(`return JSON.stringify(await J('({live:HH.shots16.live,moon:HH.shots16.moon(.3)})'))`).then(s => s.split('\n')[0])); check(!own.live && !own.moon, 'her own eyes, when they are chosen, stay hers');
   const end = await post(`return JSON.stringify([errors,await page.evaluate(()=>window.__trap)])`), [errs, trap] = JSON.parse(end.split('\n')[0]);
