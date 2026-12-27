@@ -206,6 +206,7 @@
 | [tests/tide-pools.cjs](../../../tests/tide-pools.cjs) | 2344 |
 | [tests/time-caves.cjs](../../../tests/time-caves.cjs) | 7426 |
 | [tests/title-iphone.cjs](../../../tests/title-iphone.cjs) | 14308 |
+| [tests/tongues-check.cjs](../../../tests/tongues-check.cjs) | 8525 |
 | [tests/torch.cjs](../../../tests/torch.cjs) | 12764 |
 | [tests/tree-frames.js](../../../tests/tree-frames.js) | 427 |
 | [tests/true-light.cjs](../../../tests/true-light.cjs) | 21494 |

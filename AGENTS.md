@@ -30,6 +30,8 @@ In short:
   the body model, sickness, the dead, memory and approval.
 - **Make each system show in all four places:** gameplay, animation (pose layers and Jessie's mocap), dialogue, and sound
   and look.
+- **Grow the languages while you write** (Jessie, 27 Dec 2026: "As you write the scripts for the mainland people, make sure to like develop their languages as you do that").
+  Every language has a dictionary in `docs/languages/` and a checker, `node tools/tongues/check.cjs` ([guide](docs/LANGUAGE-CHECKERS.md)). New words wait for Jessie's yes.
 - **Treat the world as mortal and serious.** Handle history (the Keilan, the enslaved, the conquest) with care.
 - **Keep Jessie's frame rules:**
   - capped pixel ratio and the resolution scaler;

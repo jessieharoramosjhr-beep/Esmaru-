@@ -19,9 +19,11 @@
 | [tools/scripts/missions/the-hungry-men.py](../../../tools/scripts/missions/the-hungry-men.py) | 50006 |
 | [tools/scripts/missions/the-last-line.py](../../../tools/scripts/missions/the-last-line.py) | 38421 |
 | [tools/scripts/missions/the-long-way.py](../../../tools/scripts/missions/the-long-way.py) | 24410 |
+| [tools/scripts/missions/the-names-on-the-list.py](../../../tools/scripts/missions/the-names-on-the-list.py) | 54690 |
 | [tools/scripts/missions/the-third-morning.py](../../../tools/scripts/missions/the-third-morning.py) | 13932 |
 | [tools/scripts/missions/the-treeline.py](../../../tools/scripts/missions/the-treeline.py) | 11881 |
 | [tools/scripts/missions/what-she-said.py](../../../tools/scripts/missions/what-she-said.py) | 41721 |
 | [tools/scripts/missions/where-have-you-been.py](../../../tools/scripts/missions/where-have-you-been.py) | 17738 |
 | [tools/scripts/say.py](../../../tools/scripts/say.py) | 2648 |
-| [tools/scripts/voice_script.py](../../../tools/scripts/voice_script.py) | 26415 |
+| [tools/scripts/tongue_sound.py](../../../tools/scripts/tongue_sound.py) | 1820 |
+| [tools/scripts/voice_script.py](../../../tools/scripts/voice_script.py) | 27458 |

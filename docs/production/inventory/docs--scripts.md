@@ -4,7 +4,7 @@
 
 | Path | Bytes |
 |---|---:|
-| [docs/scripts/README.md](../../scripts/README.md) | 4521 |
+| [docs/scripts/README.md](../../scripts/README.md) | 4902 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/Esmaru_A_Broken_Thread_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/a-broken-thread/Esmaru_A_Broken_Thread_Playable_Scene_and_Voice_Lines.docx) | 131315 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/README.md](../../scripts/lisuna/day-01/a-broken-thread/README.md) | 805 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/dialogue.md](../../scripts/lisuna/day-01/a-broken-thread/dialogue.md) | 1771 |
@@ -93,6 +93,11 @@
 | [docs/scripts/mateo/ash-vale/four-men/README.md](../../scripts/mateo/ash-vale/four-men/README.md) | 2426 |
 | [docs/scripts/mateo/ash-vale/four-men/castilian-sounds.md](../../scripts/mateo/ash-vale/four-men/castilian-sounds.md) | 10541 |
 | [docs/scripts/mateo/ash-vale/four-men/dialogue.md](../../scripts/mateo/ash-vale/four-men/dialogue.md) | 7762 |
+| [docs/scripts/mateo/ash-vale/the-names-on-the-list/Esmaru_The_Names_on_the_List_ElevenLabs_for_iPhone.docx](../../scripts/mateo/ash-vale/the-names-on-the-list/Esmaru_The_Names_on_the_List_ElevenLabs_for_iPhone.docx) | 52105 |
+| [docs/scripts/mateo/ash-vale/the-names-on-the-list/Esmaru_The_Names_on_the_List_Playable_Scene_and_Voice_Lines.docx](../../scripts/mateo/ash-vale/the-names-on-the-list/Esmaru_The_Names_on_the_List_Playable_Scene_and_Voice_Lines.docx) | 67084 |
+| [docs/scripts/mateo/ash-vale/the-names-on-the-list/README.md](../../scripts/mateo/ash-vale/the-names-on-the-list/README.md) | 5148 |
+| [docs/scripts/mateo/ash-vale/the-names-on-the-list/dialogue.md](../../scripts/mateo/ash-vale/the-names-on-the-list/dialogue.md) | 17281 |
+| [docs/scripts/mateo/ash-vale/the-names-on-the-list/elevenlabs.md](../../scripts/mateo/ash-vale/the-names-on-the-list/elevenlabs.md) | 39054 |
 | [docs/scripts/mateo/ash-vale/what-she-said/Esmaru_What_She_Said_ElevenLabs_for_iPhone.docx](../../scripts/mateo/ash-vale/what-she-said/Esmaru_What_She_Said_ElevenLabs_for_iPhone.docx) | 49696 |
 | [docs/scripts/mateo/ash-vale/what-she-said/Esmaru_What_She_Said_Playable_Scene_and_Voice_Lines.docx](../../scripts/mateo/ash-vale/what-she-said/Esmaru_What_She_Said_Playable_Scene_and_Voice_Lines.docx) | 61602 |
 | [docs/scripts/mateo/ash-vale/what-she-said/README.md](../../scripts/mateo/ash-vale/what-she-said/README.md) | 3350 |
