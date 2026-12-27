@@ -629,6 +629,9 @@
 | [qa/safe-house/4-pole-in-hand.png](../../../qa/safe-house/4-pole-in-hand.png) | 897715 |
 | [qa/safe-house/5-back-on-its-spot.png](../../../qa/safe-house/5-back-on-its-spot.png) | 899418 |
 | [qa/safe-house/6-leaning-on-its-spot.png](../../../qa/safe-house/6-leaning-on-its-spot.png) | 896871 |
+| [qa/second-ship/eight-faces.pdf](../../../qa/second-ship/eight-faces.pdf) | 772508 |
+| [qa/second-ship/men.jpg](../../../qa/second-ship/men.jpg) | 125751 |
+| [qa/second-ship/women.jpg](../../../qa/second-ship/women.jpg) | 114020 |
 | [qa/shoulder-step.png](../../../qa/shoulder-step.png) | 498716 |
 | [qa/sisters-ask/1-ashore.png](../../../qa/sisters-ask/1-ashore.png) | 1293427 |
 | [qa/sisters-wood/README.md](../../../qa/sisters-wood/README.md) | 1284 |

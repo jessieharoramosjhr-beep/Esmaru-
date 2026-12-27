@@ -76,7 +76,7 @@
 | [docs/RIVER-BATHING.md](../../RIVER-BATHING.md) | 5051 |
 | [docs/ROCKSTAR-STANDARD.md](../../ROCKSTAR-STANDARD.md) | 13780 |
 | [docs/SEA-CAVES.md](../../SEA-CAVES.md) | 19645 |
-| [docs/SECOND-SHIP.md](../../SECOND-SHIP.md) | 4370 |
+| [docs/SECOND-SHIP.md](../../SECOND-SHIP.md) | 4682 |
 | [docs/SETTLER-SHIPS.md](../../SETTLER-SHIPS.md) | 3757 |
 | [docs/SHEPHERDS-POLE.md](../../SHEPHERDS-POLE.md) | 11916 |
 | [docs/STORY-REPLAY.md](../../STORY-REPLAY.md) | 8279 |
@@ -97,4 +97,4 @@
 | [docs/WOUNDS.md](../../WOUNDS.md) | 14867 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 18601 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 19426 |

@@ -119,10 +119,10 @@ def head(P, look, long, tall, loose, full, push, fringe, cap, seed, beard=None):
     P.G = [C + np.outer(np.arange(6) * .0004, [0, -1., 0]) + [0, .06, 0]]; P.loose = {-1: 0}; P.farloose = {-1: 0}
     if len(locks) > 40:
         D = np.array([l[4] for l in locks]); y = np.array([l[6] for l in locks]); l_ = np.array([np.linalg.norm(np.diff(l[5], axis=0), axis=1).sum() for l in locks]) / K; pick = []
-        for a, t in ((-20, 46), (20, 46), (180, 34), (-95, 68), (95, 68), (180, 84)): d = direction(np.array([a * DEG]), np.array([t * DEG]))[0]; pick.append(int(np.argmax(D @ d + 2. * np.minimum(l_, .05) - .15 * np.abs(y - .9))))
+        for a, t in ((-20, 46), (20, 46), (180, 34), (-95, 68), (95, 68), (180, 84))[:5 if beard else 6]: d = direction(np.array([a * DEG]), np.array([t * DEG]))[0]; pick.append(int(np.argmax(D @ d + 2. * np.minimum(l_, .05) - .15 * np.abs(y - .9))))
         P.G += [resample(locks[k][5], 6)[0] for k in pick]; near = np.argmax(D @ D[pick].T, 1)
         for l, g, m in zip(locks, near, l_): v = (1 + int(g), float(np.clip(.10 + .55 * l[6] * S(.015, .050, m), .05, .70))); P.loose.update({k: v for k in range(l[0], l[1])}); P.farloose.update({k: v for k in range(l[2], l[3])})
-    if beard:
+    if beard:      # its own guide, so that it follows the jaw; the game moves seven at most (STRAND16), so the hair gives one up
         import importlib.util, os; q = importlib.util.spec_from_file_location('close_curls', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'close-curls.py')); cc = importlib.util.module_from_spec(q); q.loader.exec_module(cc); P.G.append(P.G[0] + [0, .001, 0]); cc.short_beard(P, beard, beard.get('hairs', 2200), guide=len(P.G) - 1)
     print('points', M.k); write(P, P.out, {'least': .032, **DARK, **look, **hat(P, cap)}, hold=9., give=(.010, .35), own=True, pic=W_.PIC, cov=W_.COVER, tight=.35, **(dict(nb=[i for i in range(len(P.G)) for _ in (0, 1)]) if len(P.G) > 1 else {}))
 

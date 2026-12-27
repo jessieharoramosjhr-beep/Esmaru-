@@ -190,11 +190,11 @@
 | [source/main/055zzz6-lisuna-night.js](../../../source/main/055zzz6-lisuna-night.js) | 31620 |
 | [source/main/055zzz6z-hair-strands.js](../../../source/main/055zzz6z-hair-strands.js) | 20880 |
 | [source/main/055zzz6za-strand-hair.js](../../../source/main/055zzz6za-strand-hair.js) | 29794 |
-| [source/main/055zzz6zb-people-hair.js](../../../source/main/055zzz6zb-people-hair.js) | 8586 |
+| [source/main/055zzz6zb-people-hair.js](../../../source/main/055zzz6zb-people-hair.js) | 8863 |
 | [source/main/055zzz6zc-beards.js](../../../source/main/055zzz6zc-beards.js) | 19287 |
 | [source/main/055zzz7-lisuna-body.js](../../../source/main/055zzz7-lisuna-body.js) | 29376 |
 | [source/main/055zzz7a-lead-skin.js](../../../source/main/055zzz7a-lead-skin.js) | 50163 |
-| [source/main/055zzz7b-people.js](../../../source/main/055zzz7b-people.js) | 22760 |
+| [source/main/055zzz7b-people.js](../../../source/main/055zzz7b-people.js) | 22857 |
 | [source/main/055zzz7c-cloth-look.js](../../../source/main/055zzz7c-cloth-look.js) | 72832 |
 | [source/main/055zzz7d-dress.js](../../../source/main/055zzz7d-dress.js) | 147570 |
 | [source/main/055zzz7e-hair-set.js](../../../source/main/055zzz7e-hair-set.js) | 9866 |

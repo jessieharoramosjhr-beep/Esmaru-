@@ -130,6 +130,10 @@ type", then "**Try to make like variants. Make sure that they don't look the sam
 - Rif Berbers, an old survey: black hair 44%, dark to medium brown 46%, the rest reddish or light brown; blond under 1%; eyes often mixed. **[S*]** [26] **No count for Granada was found. Gap.**
 
 ## The eight faces
+**The four men are not right yet.** Jessie, 27 Dec 2026, on the first pictures: "Why do the men look white?" They were built mostly from the European base head, checked only against people of southern Spain today, and coloured after one line by
+one man of the court (Ibn al-Khatib, read in a summary). Granada was a mixed kingdom: Iberian, Arab, Amazigh and West African families. Proposed, waiting for Jessie's answer: Yusuf clearly North African, B Amazigh, C as he is, D Arab-Andalusi, all
+with dark eyes and black or dark hair. The men's rows in the table below describe the first round.
+
 Jessie picks who is Ndambi and who is Yusuf; the others are other people from the same two places, for the ship, the port and later. Nobody's likeness, any of them. `tools/people/measure.py` holds each against the studies: all lie within about two
 spreads on every point but one (the men's lips measure fuller than the Spanish study's, whose way of measuring gives 13 mm for both lips together; Mateo's and Gil's do too). **[G]**
 
