@@ -118,7 +118,22 @@
         if (name === 'guard') rest(q); else if (HURT[name]) { q.legs = 1; long1(q, name, k); } else if (STAB[name]) { q.legs = 1; const dn1 = kn && kn.ol119.down || window.__long === 2; long1(q, dn1 ? 'stabDown' : name, k); q.undo = dn1 && kn ? 1 : 0; } else { const n = mirror && LEFT[name] || name; timing(o, k, B[n]); step(q, n, TM.t, TM.wind); }
         trunk(A, q, D, w); A.blow16 = q; if (o) { o._ly = 0; o._ry = 0; } M.stats.posed++; } catch (e) { M.err = e.message; return old.apply(this, arguments); } }; }
   /* a blow just taken throws the arms where the reaction wants them; the fists find their way back after it */
-  { const old = an119React; an119React = function (A) { const r = old.apply(this, arguments); if (r && A.blow16) A.blow16.arms = 0; return r; }; }
+  { const old = an119React; an119React = function (A) { const r = old.apply(this, arguments); if (r && A.blow16) { const q = A.blow16; if (!(B[q.name] && q.last > -.10 && q.last < .10)) q.arms = 0; } return r; }; }   /* a fist already on its way is not called back by a blow taken: it is too late for that */
+
+  /* ---------- stepping in ----------
+     People fight just out of reach and cover the last half metre with the blow itself. Here both stood where they were, anything up to two metres
+     apart, and the fist stopped short in the air while the other one reeled. The body now goes in with the wind-up, as far as is needed and as fast as
+     a person can, and is there at the contact. Reach, harm and timing are untouched: what was too far to land is still too far. */
+  const NEAR = { fist: .88, kick: 1.02, knife: .95 }, QUICK = 4.6;   /* metres between two standing bodies; m/s of a lunge [G, from a boxer's step of .3 to .6 m] */
+  function near(a, b, rem, want, dt) { const dx = b.x - a.x, dz = b.z - a.z, d = hypot(dx, dz), gap = d - want; if (gap < .02 || rem <= 0 || !(dt > 0)) return; const m = min(gap, dt * min(QUICK, gap / max(dt, rem - .015))), x = a.x + dx / d * m, z = a.z + dz / d * m; if (coll(x, a.y + .12, z, .28, 1.5)) return; a.x = x; a.z = z; M.stats.near = (M.stats.near || 0) + m; }
+  function stepIn(dt) { if (!M.on || typeof CB === 'undefined' || bmOn || P.hp <= 0 || CB.ex || CB.td) return; const s = CB.swing, e = CB.lock || s && s.tgt111, c = s && s.cls && s.cls.cls;
+    if (s && e && !e.dead && !s.hit && s.t < s.wind && (s.kick || c === 'fists' || c === 'dagger') && Math.abs(e.y - P.y) < 1 && !riding() && hypot(e.x - P.x, e.z - P.z) <= s.reach + .35) near(P, e, s.wind - s.t, s.kick ? NEAR.kick : c === 'fists' ? NEAR.fist : NEAR.knife, dt);
+    for (let i = 0; i < 2; i++) { const f = i ? CB.engaged : CB.lock, W = f && f._hh31Brawl; if (!W || i && f === CB.lock || W.phase !== 'wind' || f.dead || CB.dodge || W.swapK && !W.swapped) continue; const k = W.attackKind === 'kick', wd = COMBAT_TUNING.atk[k ? 'kick' : W.att || 'strike'].wind, rem = wd - W.t; if (rem < .3 && Math.abs(f.y - P.y) < 1 && hypot(f.x - P.x, f.z - P.z) < 2.25) near(f, P, rem, k ? NEAR.kick : NEAR.fist, dt); } }
+  /* a fist on somebody's raised arms: a dull knock, no clang of metal and no sparks */
+  const bare = () => { const s = typeof CB !== 'undefined' && CB.swing; return !!(M.on && s && !s.kick && s.cls && s.cls.cls === 'fists' && !CB.imp105); }, spark = c => c && c[0] > .95 && c[1] > .5 && c[2] < .7;
+  { const was = CBS.clang; CBS.clang = function () { return bare() ? CBS.blunt.apply(CBS, arguments) : was.apply(this, arguments); }; }
+  { const was = burstCol; burstCol = function (x, y, z, c) { const s = CB.swing; if (M.on && s && (s.kick || bare()) && spark(c)) return; return was.apply(this, arguments); }; }
+  HH.on('combatTick:before', dt => { try { stepIn(dt); } catch (e) { M.err = 'step in ' + e.message; } }, { id: 'blows16/step-in', owner: 'claudeA', order: 40 });
 
   /* ---------- hands and feet, solved on the finished body ---------- */
   const V = new Float64Array(3), Q = new Float64Array(3);

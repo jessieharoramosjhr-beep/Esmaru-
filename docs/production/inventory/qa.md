@@ -46,6 +46,10 @@
 | [qa/avela/9-last-look.jpg](../../../qa/avela/9-last-look.jpg) | 36541 |
 | [qa/beard/lengths.jpg](../../../qa/beard/lengths.jpg) | 345677 |
 | [qa/beard/play.jpg](../../../qa/beard/play.jpg) | 476190 |
+| [qa/blows/own-eyes-guard.jpg](../../../qa/blows/own-eyes-guard.jpg) | 122550 |
+| [qa/blows/seen-guard.jpg](../../../qa/blows/seen-guard.jpg) | 140138 |
+| [qa/blows/seen-haymaker.jpg](../../../qa/blows/seen-haymaker.jpg) | 167859 |
+| [qa/blows/seen-straight.jpg](../../../qa/blows/seen-straight.jpg) | 164679 |
 | [qa/body-controls/1-eagle-eye-in.png](../../../qa/body-controls/1-eagle-eye-in.png) | 1328955 |
 | [qa/body-controls/2-hold-y-list.png](../../../qa/body-controls/2-hold-y-list.png) | 740912 |
 | [qa/body-controls/3-menu-hub.png](../../../qa/body-controls/3-menu-hub.png) | 378262 |

@@ -395,7 +395,8 @@ HH.stand16 = (() => {
       A[nLa] += (la - n0[b]) * W; A[nLf] += (e - n0[b + 1]) * W; A[nLz] += (lz - n0[b + 2]) * W; if (!theirs) o[yk] = lp(s ? r.oy1 : r.oy0, ly, W) || 1e-6;
       r.rolls[s] = (tw - (A[nLz] * .45 - sd * .12)) * W; r.wr[s] = lp(.12 + max(0, A[nLf]) * .08 + (1 - (A.m || 0)) * .06, wr, W); r.fx[s] = lp(.13, fx, W);
     }
-    r.fresh = 0; if (!o.roll16) o.roll16 = r.rolls; if (!o.paleCaptureWrists) o.paleCaptureWrists = r.wr; if (!o.wrist16) o.wrist16 = r.fx;
+    r.fresh = 0; r.wr.ka = r.ka;   /* the walk (055zzzzzz1) reads this: these wrists hold nothing, and how far each arm has come to rest */
+    if (!o.roll16) o.roll16 = r.rolls; if (!o.paleCaptureWrists) o.paleCaptureWrists = r.wr; if (!o.wrist16) o.wrist16 = r.fx;
     try { const st = nat95State(r.uid); if ((st.stopM || 0) > 0 && (A.m || 0) < .85) { const q = .20 * st.stopM * red; A.lf += q * r.w[0] * r.ka[0]; A.rf += q * r.w[1] * r.ka[1]; } } catch (_) {}
   }
   /* the small drop of the hand on a stressed word: about one in every second or so, never on a clock */

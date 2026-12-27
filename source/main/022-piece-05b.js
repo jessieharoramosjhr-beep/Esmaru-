@@ -51,13 +51,14 @@ function dust89(dt) {
     st.x = e.x; st.z = e.z; st.t = now; st.n -= dt;
     if (sp > .8 && sp < 14 && st.n <= 0 && VX89.dust.length < 140 * few89()) { const big = sp > 3.2; st.n = (big ? .16 : .32) / few89();
       const gy = groundY(Math.floor(e.x), Math.floor(e.z)) + 1, sy = surfY(e.x, e.z), y = sy !== null ? sy : gy; if (Math.abs(y - (e.y || y)) > 1.2) { VX89.dustT.set(e, st); continue; }
-      VX89.dust.push({ x: e.x + (Math.random() - .5) * .3, y: y + .04, z: e.z + (Math.random() - .5) * .3, a: 0, life: big ? 1.2 : .85, s: big ? .26 : .16, vx: (Math.random() - .5) * .4, vz: (Math.random() - .5) * .4 }); }
+      VX89.dust.push({ x: e.x + (Math.random() - .5) * .3, y: y + .04, z: e.z + (Math.random() - .5) * .3, a: 0, foot: 1, life: big ? 1.2 : .85, s: big ? .26 : .16, vx: (Math.random() - .5) * .4, vz: (Math.random() - .5) * .4 }); }
     VX89.dustT.set(e, st);
   }
   const wind = windNow(), sk = skyState(), br = .55 + .4 * (sk.lvl || 1);
+  HH.dust16?.begin();   /* drawn as soft clouds by 055zzzzzzl */
   for (let i = VX89.dust.length - 1; i >= 0; i--) { const d = VX89.dust[i]; d.a += dt; if (d.a > d.life) { VX89.dust.splice(i, 1); continue; }
     const k = d.a / d.life; d.x += (d.vx + wind * .5) * dt; d.z += d.vz * dt; d.y += .18 * dt; const s = d.s * (.6 + k * 1.6);
-    ibAdd('ell81', d.x, d.y + s * .3, d.z, 0, s, s * .55, s, .62 * br, .55 * br, .44 * br, .45 * (1 - k) * (1 - k), 0, .5, 0); }
+    HH.dust16?.add(d, k, s, br); }
 }
 /* ---- 4. coals and smoke on every fire ---- */
 function fire89(dt) {} /* v119 claudeA: coals and smoke are part of [FIRE v119] */

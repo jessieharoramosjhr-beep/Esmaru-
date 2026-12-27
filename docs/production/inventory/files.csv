@@ -1082,7 +1082,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,12963634,42b8ebdf6821b1d2b09c417646f42b6fc1d0460b
+game/hollow-hearth.js,game,12970429,d347e920641eb78ed04cb14b3a641602a8849e42
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -1197,6 +1197,10 @@ qa/avela/8-the-cut-again.jpg,qa,42642,48cc5c3f6d2ff3bcfd80a6e5b70457130a18544d
 qa/avela/9-last-look.jpg,qa,36541,e8a5eacf6e1421c175ea4e16ee4fa5afbc5ca8d7
 qa/beard/lengths.jpg,qa,345677,93fb27cca1b341694f68d14ae014527fec255053
 qa/beard/play.jpg,qa,476190,ebccf23d72eea2ca3dddbb80e434e1bb50dfc735
+qa/blows/own-eyes-guard.jpg,qa,122550,0d2fbadfa1a4afa1c0477706e576d6f4737d48f0
+qa/blows/seen-guard.jpg,qa,140138,43e8f5489c154c4b62520a3fec144acb8258d0fa
+qa/blows/seen-haymaker.jpg,qa,167859,71d7137e412ad031105c8ad20f900815601019b7
+qa/blows/seen-straight.jpg,qa,164679,8a622de7e4a8992a14fab36f3cf6b3535b483109
 qa/body-controls/1-eagle-eye-in.png,qa,1328955,78e0bfd1e86668b23107e88404d50703b0a9f16e
 qa/body-controls/2-hold-y-list.png,qa,740912,58599331f866c2017f7226162eb2662364ca6800
 qa/body-controls/3-menu-hub.png,qa,378262,4627362b7202f7b05d6eae3296b62f48b34d72f6
@@ -2003,7 +2007,7 @@ source/main/018-piece-03.js,source/main,113082,a3e359841dad36bf1aefd82efbc007d86
 source/main/019-links-v89.js,source/main,48962,bd79aa9069f711a74f8b8f589c8b4757888f0dbe
 source/main/020-piece-04.js,source/main,53967,cab61bdf8329898c51d704c419c482d8c02e3c9b
 source/main/021-piece-05.js,source/main,59757,e38ff9f9b12cbf5b0871a379fa76fb8552a9d9ad
-source/main/022-piece-05b.js,source/main,113572,bb9a4d297441b00299034a9b428dabd3c03deea9
+source/main/022-piece-05b.js,source/main,113552,088c0f45ec6ac8a8711677990987df25af377db0
 source/main/023-visuals-v94.js,source/main,86650,558b27727ad25a190bd9d451f7f78105ed3f903a
 source/main/024-rig-97-0.js,source/main,63669,9d538917745f69af342e11a2f8eba86c87ff8496
 source/main/025-charlab-96-debug-harness.js,source/main,103751,b8da09f35dbbfaf1847739898eb9229fc0deaf0d
@@ -2073,7 +2077,7 @@ source/main/055p-controller-resume.js,source/main,2585,27f875e3f6f5671fc898f17e8
 source/main/055q-graphics-lost.js,source/main,5117,7cbc0d880d78ae829397f19f4ef689a50b44fe2f
 source/main/055r-bug-catcher.js,source/main,23635,d8cc15c884abb90f0e9ea19de35e39c5d2342fc0
 source/main/055s-heir-fixes.js,source/main,23164,cf87c8e56a3b3a8871f4dc6650c15da626212b04
-source/main/055t-hands.js,source/main,84133,95869395d6b7ce557952d20a53d0a5671cb54d1d
+source/main/055t-hands.js,source/main,84247,2ad403df2b123bb9f7f6ae8bc01ada9e38dddf97
 source/main/055u-willa-wood.js,source/main,20913,4e3cd6b0a84a1bec46e54614d8f8c17c60c916d3
 source/main/055uz-hand-mesh-data.js,source/main,424030,e5602d0abe4be7124c48552dfaa55504bc1b7135
 source/main/055v-body-hands.js,source/main,42949,174ef441c861f72cec7569bbeccf2dee42fce8bf
@@ -2175,7 +2179,7 @@ source/main/055zzz7c-cloth-look.js,source/main,72832,a67e563c153b7702f67313d7367
 source/main/055zzz7d-dress.js,source/main,146962,02c4b2a2cf023be956cb56068ac33c702e32cf77
 source/main/055zzz7e-hair-set.js,source/main,9866,9d2450878f8c5ba1eebb395c9824ae4e5652ecbf
 source/main/055zzz7j-heirs-face.js,source/main,9008,f92b7678864e93cc1a2c28d801a7442f90b4df52
-source/main/055zzz7k-wear.js,source/main,53417,1623eea8049a9f5b11a643dc249331a2905cc719
+source/main/055zzz7k-wear.js,source/main,53615,8f501caae27bcfc7866ee835b6d61c200f003ad2
 source/main/055zzz7l-mateo.js,source/main,35667,6ff0ef105a34b482181f76fa80c6a2a06d5d6a58
 source/main/055zzz7m-tailor.js,source/main,24681,b9297911399546a78ddd2c493d7afc04715d22b9
 source/main/055zzz7n-beard.js,source/main,82972,131f404b1792ab561cdb2108a03c994c62775b23
@@ -2277,15 +2281,15 @@ source/main/055zzzzzw-on-the-ground.js,source/main,59259,dc798e465d565b917a311b3
 source/main/055zzzzzx-spine-scratches.js,source/main,8124,da398e519f01cd8b1938ec80da88d1f23fc82bc4
 source/main/055zzzzzy-true-light.js,source/main,20416,76b7acd412e53f3a26c983aa5804b8d91df6226f
 source/main/055zzzzzz-himal.js,source/main,50409,40bedc2ea40496f9ee1d8f3100a455982b2db6c3
-source/main/055zzzzzz1-stride.js,source/main,78336,c3034ef08806772f8a6b8709cb9954925a2fcf1d
+source/main/055zzzzzz1-stride.js,source/main,79404,9411a12462d85efc1598117b5b4b488cd9cb09ef
 source/main/055zzzzzz2-cloth-on-legs.js,source/main,8473,554e859e0a18c1b9c70eef8114e74344991d96e1
-source/main/055zzzzzz3-standing.js,source/main,68270,b0160c1752bc0e6279ef4b03f0c303ad00f763db
+source/main/055zzzzzz3-standing.js,source/main,68397,942bf39c0bd92a6f856e8e9ae904fbbd9adc1767
 source/main/055zzzzzz4-shots.js,source/main,62500,275448a15a22dbb4a97f622c97f8c67396a82087
 source/main/055zzzzzz5-every-landing.js,source/main,12502,295a83739a39184832ca1c59e0ddca9cfdf0d339
 source/main/055zzzzzz6-one-sea.js,source/main,1989,a9cfe725730662a48d4d5eb33bbadc88b3d0396d
 source/main/055zzzzzz7-strokes.js,source/main,37237,d014a84f0be3df3f6b1dcfc56d6f6a25a927cd0d
 source/main/055zzzzzz8-wading.js,source/main,8460,084787ad8f2ca4bca07cb0fe7f3748923f3327a3
-source/main/055zzzzzz9-blows.js,source/main,46381,9f222eb4418f5bfe8d9af14285149c1ff389cc11
+source/main/055zzzzzz9-blows.js,source/main,50538,9adcb504030ed469e5514b4728830c1b40f5b0ab
 source/main/055zzzzzzb-bury.js,source/main,56805,2b13489a593ae432cb1336bca065707fb772eaf9
 source/main/055zzzzzzc-lift.js,source/main,38062,1b852d31078ae72d14374c847f128d25ef9d7279
 source/main/055zzzzzzd-last-things.js,source/main,18069,8888e8a73b519a7ab0c55b9c77a5994282e1cf3c
@@ -2296,8 +2300,9 @@ source/main/055zzzzzzg-closet.js,source/main,34651,cca02cb2fb21e55e6452f18a6a8df
 source/main/055zzzzzzh-rooms.js,source/main,72973,728d90c08e1ef9619567578670956084ec724f8c
 source/main/055zzzzzzj-reach.js,source/main,6719,456fb0e26dfaa2ba5f3b4e389bcdacccad009123
 source/main/055zzzzzzk-last-line-acted.js,source/main,33354,7236d017e62be3686e474347c03d1533528aeb60
+source/main/055zzzzzzl-dust.js,source/main,5338,5fec9126fe109752d4e3f4f4ce32be786e1af708
 source/main/056-close-and-service-worker.js,source/main,1176,03b7836807b9ba8234001f2c1dd604fafbb1dbe0
-source/main/INDEX.md,source/main,140587,286e5ef7392b3ae558ffb348a56684f48318edf1
+source/main/INDEX.md,source/main,140820,008c0d36586f8818704c77a259c0fb47cc055f4d
 source/models/craft/shepherd-pole.glb,source/models,4269908,03095c0b2ea4c6cf3531f8e5b9c970258376e656
 source/neighbourhood-stories.js,source,7641,45c19f35ac162149b3a17f49a7a223f733d09175
 source/plant-life.js,source,25880,7f8da1abf1607c8b484f07d8ee80322c8f18bdad
@@ -2322,6 +2327,7 @@ tests/autosave.cjs,tests,7779,ff87fa011b3a9d546fc2e730d410a9181d981e01
 tests/avela.cjs,tests,12257,fe3df87909d9e6baf18b47b63fa513e8af5518db
 tests/beard-look.cjs,tests,7379,67c025c1d1a9648acd9d99c7c955b38483bbbbd1
 tests/beard.cjs,tests,37982,f0ec4a9b6855213943dc506dc7a9b5d5cdaa6abe
+tests/blows.cjs,tests,10926,87e2106bf9507b128feb236720cc3ad7f8c52f83
 tests/blueprint-story.cjs,tests,7880,e5a25be1269160d4c3993235adfc714848f84d46
 tests/boardwalk-ruins.cjs,tests,15998,5c4ded9b5b58e5bbca0ff5849b3b8b1ed1464d3c
 tests/body-controls.cjs,tests,13011,4a5fbf4f783ab05e5dc979a5800d0a0771f73dde

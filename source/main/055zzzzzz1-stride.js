@@ -352,7 +352,7 @@ HH.stride16 = (() => {
     F.hl = .30 * F.wh * F.V; F.hs = .5 * F.ws * F.V; F.lat = -F.hs; F.hx = fx * F.hl - fz * F.hs; F.hz = fz * F.hl + fx * F.hs;   /* the hips move over the feet; in a curve the feet also land a little outside it */
   }
   /* arms that hold nothing hang from a body that has just changed its pace */
-  function loose(F, A, o) { const p = F.pen * (1 - .55 * F.r); if (abs(p) < .002 || o.talk || !free0(o)) return; const e = p > 0 ? .5 * p : .2 * p; A.la += p; A.ra += p; A.lf = max(.09, A.lf + e); A.rf = max(.09, A.rf + e); }
+  function loose(F, A, o) { const p = F.pen * (1 - .55 * F.r); if (abs(p) < .002 || o.talk || !free1(o)) return; const e = p > 0 ? .5 * p : .2 * p, st = o.paleCaptureWrists && o.paleCaptureWrists.ka, l = st ? 1 - st[0] : 1, r = st ? 1 - st[1] : 1; A.la += p * l; A.ra += p * r; A.lf = max(.09, A.lf + e * l); A.rf = max(.09, A.rf + e * r); }
   function slopeOf(F, dt) { const a = F.L.mode === PIN ? F.L.pf : F.Q.pf, b = F.Q.mode === PIN ? F.Q.pf : F.L.pf; F.slope += (clamp((a + b) / 2, -.55, .55) - F.slope) * min(1, dt * 5); }
   /* the foot further back takes the first step */
   function startOff(F, o) {
@@ -495,6 +495,8 @@ HH.stride16 = (() => {
   { const old = wk119Skip; wk119Skip = function () { return CUR.F && !CUR.pass ? true : old.apply(this, arguments); }; }
   { const old = runDrive16; runDrive16 = function () { if (off()) return old.apply(this, arguments); }; }
   { const old = rig106FootLock; rig106FootLock = function () { if (off()) return old.apply(this, arguments); }; }
+  /* the standing turns the arms a little as it takes them over; that alone does not make them busy */
+  function free1(o) { const st = o.paleCaptureWrists && o.paleCaptureWrists.ka; if (!st) return free0(o); const l = o._ly, r = o._ry; o._ly = o._ry = 0; const f = free0(o); o._ly = l; o._ry = r; return f; }
   const free0 = freeArms16; freeArms16 = function (o) { return CUR.F && !CUR.pass ? false : free0(o); };
   { const old = rag119Write; rag119Write = function () { CUR.rag = 1; return old.apply(this, arguments); }; }
   { const old = jc124Turn; jc124Turn = function (A, o) { const F = CUR.F; if (off() || !F.near) return old.apply(this, arguments); const T = o.turn124; if (T && !o.fight) A.T1[1] += T.chest; }; }
@@ -554,7 +556,10 @@ HH.stride16 = (() => {
     /* the body passes over the standing foot; standing about, the weight moves from leg to leg over feet that stay put */
     const side = w * ((1 - r) * (F.fem ? .030 : .022) + r * .010) * F.U * cos(ph - .31) + (1 - w) * sin(A.wsh || 0) * .6 * F.U; base[12] += rx * side; base[14] += rz * side; base[13] += F.off;
     setArms = 0;
-    if (free0(o) && !o.paleCaptureWrists) {
+    /* the wrists the standing (055zzzzzz3) sets come in with how far each arm already stands: that arm leaves the walk by as much, not all at once. Other wrists set for this body are on something they hold. */
+    const wr = o.paleCaptureWrists, st = wr && wr.ka, wl = st ? 1 - st[0] : 1, wa = st ? 1 - st[1] : 1;
+    if ((!wr || st && (wl > 0 || wa > 0)) && free1(o)) {
+      const la0 = A.la, ra0 = A.ra, lf0 = A.lf, rf0 = A.rf, lz0 = A.lz || 0, rz0 = A.rz || 0;
       const t = A.t || 0, lo = lerp(-.52, -1.15, w);
       if (D.lisunaMesh) {
         const loose = min(.145, R.room) + .024 * sin(t * 1.9) + .05 * r, sw = sin(ph - .22) * w; A.lz = -loose - .036 * max(0, sw); A.rz = loose - .036 * min(0, sw);
@@ -562,7 +567,8 @@ HH.stride16 = (() => {
       } else { A.lz = min(A.lz || 0, -R.room - .05 * r); A.rz = max(A.rz || 0, R.room + .05 * r); }
       A.la = max(lo, A.la); A.ra = max(lo, A.ra);
       A.lf = max(lerp(max(.09, -A.la + .13), .09, w), min(2.42, A.lf)); A.rf = max(lerp(max(.09, -A.ra + .13), .09, w), min(2.42, A.rf));
-      if (r > .02) { setArms = 1; const k = .26 * r * w; o._ly = -k * (.45 + .55 * walk124Key(WALK124_ARM, ph)); o._ry = k * (.45 + .55 * walk124Key(WALK124_ARM, ph + PI)); }   /* running, the fist comes in toward the breastbone */
+      if (st) { A.la = lerp(la0, A.la, wl); A.lf = lerp(lf0, A.lf, wl); A.lz = lerp(lz0, A.lz, wl); A.ra = lerp(ra0, A.ra, wa); A.rf = lerp(rf0, A.rf, wa); A.rz = lerp(rz0, A.rz, wa); }
+      if (r > .02 && !st) { setArms = 1; const k = .26 * r * w; o._ly = -k * (.45 + .55 * walk124Key(WALK124_ARM, ph)); o._ry = k * (.45 + .55 * walk124Key(WALK124_ARM, ph + PI)); }   /* running, the fist comes in toward the breastbone */
     }
   }
   /* ---------- nothing snaps ----------
@@ -587,7 +593,7 @@ HH.stride16 = (() => {
         q -= (sp - was - can) * dt; E[j] = v; E[j + 1] = was + can;   /* what no body does by itself goes into the offset */
         if (q || w) { const k = i < 9 && i > 5 ? 11 : i > 14 ? 16 : 12, z = i < 6 ? .74 : i < 9 || i > 14 ? 1 : .86, n = dt > .02 ? 2 : 1, h = dt / n; for (let m = 0; m < n; m++) { w += (-k * k * q - 2 * z * k * w) * h; q += w * h; } if (abs(q) < 2e-5 && abs(w) < 2e-4) q = w = 0; }
       }
-      if (i < 6 && o.paleCaptureWrists) q = w = 0;   /* a hand that holds something (REACH16) stays on it */
+      if (i < 6 && o.paleCaptureWrists && !o.paleCaptureWrists.ka) q = w = 0;   /* a hand that holds something (REACH16) stays on it */
       E[j + 2] = q; E[j + 3] = w; EV[i] = v + q;
     }
     if (!again) F.eT = T;

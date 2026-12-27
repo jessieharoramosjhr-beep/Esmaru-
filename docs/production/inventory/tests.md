@@ -18,6 +18,7 @@
 | [tests/avela.cjs](../../../tests/avela.cjs) | 12257 |
 | [tests/beard-look.cjs](../../../tests/beard-look.cjs) | 7379 |
 | [tests/beard.cjs](../../../tests/beard.cjs) | 37982 |
+| [tests/blows.cjs](../../../tests/blows.cjs) | 10926 |
 | [tests/blueprint-story.cjs](../../../tests/blueprint-story.cjs) | 7880 |
 | [tests/boardwalk-ruins.cjs](../../../tests/boardwalk-ruins.cjs) | 15998 |
 | [tests/body-controls.cjs](../../../tests/body-controls.cjs) | 13011 |

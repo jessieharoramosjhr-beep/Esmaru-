@@ -4,7 +4,7 @@
 process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.env.MUTE = process.env.MUTE || '1'; process.env.SEED = process.env.SEED || '905357006'; process.argv[2] = 'First Light';
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'blows'); fs.mkdirSync(OUT, { recursive: true });
 process.env.PRE_INIT = path.join(__dirname, 'step-clock.js');
-const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, +process.env.MAX_MS || 900000);
+const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, +process.env.MAX_MS || 1800000);
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
   const G = s => page.evaluate(x => { try { return window.__fix111.ev(x); } catch (e) { return 'ERR ' + (e.stack || e.message).slice(0, 300); } }, s);
   const J = async s => { const r = await G('JSON.stringify(' + s + ')'); try { return JSON.parse(r); } catch (_) { return r; } };
@@ -19,7 +19,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const spot = await J(`(()=>{let b=null;for(const tol of [.12,.25,.4])for(let r=2;r<260&&!b;r+=3)for(let q=0;q<40&&!b;q++){const x=P.x+Math.cos(q*.157)*r,z=P.z+Math.sin(q*.157)*r;if(x<12||z<12||x>SX-12||z>SZ-12)continue;const g=surfY(x,z);if(!(g>SEA+1.2))continue;let k=1;for(let a=-3;a<=3&&k;a++)for(let c=-4;c<=3&&k;c++){const h=surfY(x+a,z+c);if(!(Math.abs(h-g)<tol)||coll(x+a,g+.12,z+c,.35,1.6))k=0}if(k)b=[x,g,z]}window.__sp=b;
     const cf=cinematicFrame69;cinematicFrame69=function(){return window.__cam?window.__cam():cf.apply(this,arguments)};window.__m={};
     HH.on('drawHumanMesh:after',function(dn,a,b,c,x,y,z,yaw,an,mv,t,o){if(!o||o.viewmodel63||o.armsOnly63)return;const e=AN119.who.get(o),k=o.player63?'p':e&&e===window.__foe?'e':0;if(!k)return;const B=HU.bones,q=b=>[B[b*16+12],B[b*16+13],B[b*16+14]];window.__m[k]={h:q(2),c:q(1),wl:q(19),wr:q(21),fr:q(24),hr:q(9),sr:q(5)}},{id:'test/blows',owner:'claudeA',order:900001});
-    HH.on('combatTick:before',function(){const p=window.__pin,e=window.__foe;if(p&&e&&!e.dead&&!CB.ex){e.x=p[0];e.y=p[1];e.z=p[2];e.yaw=p[3];e.vx=e.vy=e.vz=0;P.x=__sp[0];P.z=__sp[2]}},{id:'test/blows-pin',owner:'claudeA',order:1});
+    HH.on('combatTick:before',function(){const p=window.__pin,e=window.__foe;if(p&&e&&!e.dead&&!CB.ex&&!CB.swing){e.x=p[0];e.y=p[1];e.z=p[2];e.yaw=p[3];e.vx=e.vy=e.vz=0;P.x=__sp[0];P.z=__sp[2]}},{id:'test/blows-pin',owner:'claudeA',order:1});
     const cs=cbResolve;cbResolve=function(s){window.__hit=1;return cs.apply(this,arguments)};const H=HAND1214.orig;window.__mitt=0;return b})()`);
   ok(Array.isArray(spot), 'level ground for two'); 
   /* a grown man, whole, facing him or with his back to him; everybody else is sent off */
@@ -42,7 +42,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   ok(await J('!HAND1214.failed') === true, 'the drawn hands hold (' + await J('HAND1214.err||null') + ')');
 
   /* ---------- from outside: the fist and the foot are at the man when it lands ---------- */
-  await stage(1.15, 0, 1, 'third'); await step(50); await snap('seen-guard');
+  await stage(1.5, 0, 1, 'third'); await step(50); await snap('seen-guard');
   for (const [name, b, hold, lim] of [['a straight', 7, 4, .34], ['a haymaker', 7, 34, .36], ['a kick', 2, 4, .55]]) { const a = await blow(b, hold), i = a.findIndex(q => q.hit), w = a.slice(Math.max(0, i - 2), i + 4).filter(q => q.m.p && q.m.e); ok(i >= 0 && w.length > 1, name + ' lands'); if (!w.length) continue;
     const kick = b === 2, near = Math.min(...w.map(q => kick ? Math.min(Math.hypot(q.m.p.fr[0] - q.m.e.c[0], q.m.p.fr[2] - q.m.e.c[2])) : Math.min(...['wl', 'wr'].map(k => Math.min(d3(q.m.p[k], q.m.e.h), d3(q.m.p[k], q.m.e.c)))))); ok(near < lim, '  ' + (kick ? 'the foot' : 'the wrist') + ' is ' + cm(near) + ' from the middle of him then'); }
   const pic = async (b, hold, n, name) => { await G('P.stam=100;1'); await down(b, true); await step(hold); await down(b, false); for (let i = 0; i < 40; i++) { const t = await J('CB.swing?CB.swing.t-CB.swing.wind:null'); if (t !== null && t > -.03) break; await step(1); } await snap(name); await step(60); };

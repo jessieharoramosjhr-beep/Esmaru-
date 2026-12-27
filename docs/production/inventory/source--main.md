@@ -27,7 +27,7 @@
 | [source/main/019-links-v89.js](../../../source/main/019-links-v89.js) | 48962 |
 | [source/main/020-piece-04.js](../../../source/main/020-piece-04.js) | 53967 |
 | [source/main/021-piece-05.js](../../../source/main/021-piece-05.js) | 59757 |
-| [source/main/022-piece-05b.js](../../../source/main/022-piece-05b.js) | 113572 |
+| [source/main/022-piece-05b.js](../../../source/main/022-piece-05b.js) | 113552 |
 | [source/main/023-visuals-v94.js](../../../source/main/023-visuals-v94.js) | 86650 |
 | [source/main/024-rig-97-0.js](../../../source/main/024-rig-97-0.js) | 63669 |
 | [source/main/025-charlab-96-debug-harness.js](../../../source/main/025-charlab-96-debug-harness.js) | 103751 |
@@ -97,7 +97,7 @@
 | [source/main/055q-graphics-lost.js](../../../source/main/055q-graphics-lost.js) | 5117 |
 | [source/main/055r-bug-catcher.js](../../../source/main/055r-bug-catcher.js) | 23635 |
 | [source/main/055s-heir-fixes.js](../../../source/main/055s-heir-fixes.js) | 23164 |
-| [source/main/055t-hands.js](../../../source/main/055t-hands.js) | 84133 |
+| [source/main/055t-hands.js](../../../source/main/055t-hands.js) | 84247 |
 | [source/main/055u-willa-wood.js](../../../source/main/055u-willa-wood.js) | 20913 |
 | [source/main/055uz-hand-mesh-data.js](../../../source/main/055uz-hand-mesh-data.js) | 424030 |
 | [source/main/055v-body-hands.js](../../../source/main/055v-body-hands.js) | 42949 |
@@ -199,7 +199,7 @@
 | [source/main/055zzz7d-dress.js](../../../source/main/055zzz7d-dress.js) | 146962 |
 | [source/main/055zzz7e-hair-set.js](../../../source/main/055zzz7e-hair-set.js) | 9866 |
 | [source/main/055zzz7j-heirs-face.js](../../../source/main/055zzz7j-heirs-face.js) | 9008 |
-| [source/main/055zzz7k-wear.js](../../../source/main/055zzz7k-wear.js) | 53417 |
+| [source/main/055zzz7k-wear.js](../../../source/main/055zzz7k-wear.js) | 53615 |
 | [source/main/055zzz7l-mateo.js](../../../source/main/055zzz7l-mateo.js) | 35667 |
 | [source/main/055zzz7m-tailor.js](../../../source/main/055zzz7m-tailor.js) | 24681 |
 | [source/main/055zzz7n-beard.js](../../../source/main/055zzz7n-beard.js) | 82972 |
@@ -301,15 +301,15 @@
 | [source/main/055zzzzzx-spine-scratches.js](../../../source/main/055zzzzzx-spine-scratches.js) | 8124 |
 | [source/main/055zzzzzy-true-light.js](../../../source/main/055zzzzzy-true-light.js) | 20416 |
 | [source/main/055zzzzzz-himal.js](../../../source/main/055zzzzzz-himal.js) | 50409 |
-| [source/main/055zzzzzz1-stride.js](../../../source/main/055zzzzzz1-stride.js) | 78336 |
+| [source/main/055zzzzzz1-stride.js](../../../source/main/055zzzzzz1-stride.js) | 79404 |
 | [source/main/055zzzzzz2-cloth-on-legs.js](../../../source/main/055zzzzzz2-cloth-on-legs.js) | 8473 |
-| [source/main/055zzzzzz3-standing.js](../../../source/main/055zzzzzz3-standing.js) | 68270 |
+| [source/main/055zzzzzz3-standing.js](../../../source/main/055zzzzzz3-standing.js) | 68397 |
 | [source/main/055zzzzzz4-shots.js](../../../source/main/055zzzzzz4-shots.js) | 62500 |
 | [source/main/055zzzzzz5-every-landing.js](../../../source/main/055zzzzzz5-every-landing.js) | 12502 |
 | [source/main/055zzzzzz6-one-sea.js](../../../source/main/055zzzzzz6-one-sea.js) | 1989 |
 | [source/main/055zzzzzz7-strokes.js](../../../source/main/055zzzzzz7-strokes.js) | 37237 |
 | [source/main/055zzzzzz8-wading.js](../../../source/main/055zzzzzz8-wading.js) | 8460 |
-| [source/main/055zzzzzz9-blows.js](../../../source/main/055zzzzzz9-blows.js) | 46381 |
+| [source/main/055zzzzzz9-blows.js](../../../source/main/055zzzzzz9-blows.js) | 50538 |
 | [source/main/055zzzzzzb-bury.js](../../../source/main/055zzzzzzb-bury.js) | 56805 |
 | [source/main/055zzzzzzc-lift.js](../../../source/main/055zzzzzzc-lift.js) | 38062 |
 | [source/main/055zzzzzzd-last-things.js](../../../source/main/055zzzzzzd-last-things.js) | 18069 |
@@ -320,5 +320,6 @@
 | [source/main/055zzzzzzh-rooms.js](../../../source/main/055zzzzzzh-rooms.js) | 72973 |
 | [source/main/055zzzzzzj-reach.js](../../../source/main/055zzzzzzj-reach.js) | 6719 |
 | [source/main/055zzzzzzk-last-line-acted.js](../../../source/main/055zzzzzzk-last-line-acted.js) | 33354 |
+| [source/main/055zzzzzzl-dust.js](../../../source/main/055zzzzzzl-dust.js) | 5338 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 140587 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 140820 |
