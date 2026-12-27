@@ -988,8 +988,10 @@ function an119Bounce(A, D, t, uid, w) { const K = D && D.H ? D.H / 1.75 : 1, red
 function an119React(A, o, D, H, now, upper) { if (!H) return false; const t = now - H.t, c = AN119.clips[H.kind]; if (!c || t < 0 || t > c.end) return false;
   const w = Math.min(1, t / .03) * (t > c.end - .18 ? Math.max(0, (c.end - t) / .18) : 1) * (H.heavy ? 1 : .85); let f = an119Sample(c, t); if (H.s < 0) f = an119Mirror(f);
   an119Write(A, o, D, f, w, upper ? 'upper' : c.parts); return true; }
-/* NPC: the opts that lifeOpts fills belong to one person: tag them so the pose hook knows who it is */
-{ const old = lifeOpts; lifeOpts = function (e, o) { const r = old.apply(this, arguments); try { if (o && e && typeof o === 'object') AN119.who.set(o, e); } catch (_) {} return r; }; }
+/* NPC: the opts that lifeOpts fills belong to one person: tag them so the pose hook knows who it is.
+   The opts are copied three times on their way to the pose (nat95, nat96, manner98) and a WeakMap doesn't know a copy: from the start nobody but the player had
+   a fight animation. who119 travels with the copy; only the fight reads it (27 Dec 2026) */
+{ const old = lifeOpts; lifeOpts = function (e, o) { const r = old.apply(this, arguments); try { if (o && e && typeof o === 'object') { AN119.who.set(o, e); o.who119 = e; } } catch (_) {} return r; }; }
 function an119Drive(A, D, dn, o) {
   const F = o.fight, now = br119Now(), t = A.t || now;
   if (o.player63 && !o.viewmodel63 && !o.armsOnly63) {
@@ -1008,7 +1010,7 @@ function an119Drive(A, D, dn, o) {
     if (st === 'punch' && !(k > 0)) { const mv = Math.min(1, (o.spd || 0) / 2.5); an119Apply(A, o, 'guard', 0, 1, dn, D, false, mv > .25 ? 'upper' : 'all'); if (mv <= .25) an119Bounce(A, D, t, dn && dn.uid, 1 - mv * 3); react(); return; }
     return;
   }
-  const e = AN119.who.get(o); if (!e || !F || e.type !== 'villager' || o.corpse63) return;
+  const e = o.who119 || AN119.who.get(o); if (!e || !F || e.type !== 'villager' || o.corpse63) return;
   const st = F.st, k = F.k || 0, H = e._hit119;
   if (st === 'punch' || st === 'feint') { if (!(k > 0) && st === 'punch') { an119Apply(A, o, 'guard', 0, 1, dn, D); an119Bounce(A, D, t, dn && dn.uid, 1); an119React(A, o, D, H, now, false); return; }
     if (k < .02) e._an119n = (e._an119n || 0) + 1; const n = an119NpcBlow(F, e); an119Apply(A, o, n, st === 'feint' ? Math.min(k, .99) * .55 : k, 1, dn, D, n !== 'jab' && (F.side || 1) < 0); return; }
@@ -1016,7 +1018,7 @@ function an119Drive(A, D, dn, o) {
   if (st === 'kick') { an119Apply(A, o, 'kick', Math.min(.99, k), 1, dn, D); return; }
   if (st === 'block') { an119Apply(A, o, 'cover', 0, 1, dn, D); return; }
   if (st === 'dodge' || st === 'evade') { an119Apply(A, o, 'slip', Math.min(1, k), 1, dn, D, (F.side || 1) < 0); return; }
-  if (st === 'stagger') { if (!an119React(A, o, D, H, now, true)) an119Apply(A, o, 'dazed', 0, .85, dn, D); return; }
+  if (st === 'stagger') { const u = H && H.t ? Math.max(0, Math.min(1, (now - H.t - .12) / .4)) : 1; an119Apply(A, o, 'dazed', 0, .62 * u * u * (3 - 2 * u), dn, D); an119React(A, o, D, H, now, true); return; }   /* the hunch lies under the blow and is there when it has passed: it used to fall back to a lean the other way in between */
   if (st === 'hit') { an119React(A, o, D, H, now, true); return; }
 }
 HH.on('poseBones:pose', function (A, D, dn, o) { try { if (!o || BR119.noPose || BR119.force && dn && dn.uid === BR119.force.uid) return;

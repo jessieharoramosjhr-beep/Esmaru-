@@ -65,7 +65,7 @@ docs/LISUNA-VOICE-LINES-HANDOFF.md,docs,2448,9876483033445b44ca24cd71e2bbec0fef9
 docs/LISUNA.md,docs,11958,597878aab4f97d0f7d4c358befdfb7fb968ad8b3
 docs/MATEO.md,docs,39726,66072c0592cb886fe0792eb9c574a78a41c5b0ec
 docs/MISSION-CRAFT.md,docs,5649,a1b91966da6bbe8d736cf834d79d0bb1e1d52801
-docs/MOVEMENT-HANDOFF.md,docs,25749,2a120f9e1c9ad51364a899b56b0fc257c8c50344
+docs/MOVEMENT-HANDOFF.md,docs,26876,e801f67733680ee91b6187e7b0c1ac3c7fe1c8de
 docs/MOVEMENT.md,docs,12685,781b0d83402b7afb2e5680788cf66fc9529e978f
 docs/NIGHT-EYES.md,docs,8494,7ee69b0e3a1e20ac5484f12949bec18ceaf31b33
 docs/NIGHT-SCORE.md,docs,11261,5e4b554426ea416bc97408393d47f549171d90d9
@@ -1091,7 +1091,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,13134429,4bd0ebd28f0b2fc5a57ddd62de54520497b21d6e
+game/hollow-hearth.js,game,13137441,c29a53df4e91e439c646322067e735e3ccfedcc6
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -1206,10 +1206,15 @@ qa/avela/8-the-cut-again.jpg,qa,42642,48cc5c3f6d2ff3bcfd80a6e5b70457130a18544d
 qa/avela/9-last-look.jpg,qa,36541,e8a5eacf6e1421c175ea4e16ee4fa5afbc5ca8d7
 qa/beard/lengths.jpg,qa,345677,93fb27cca1b341694f68d14ae014527fec255053
 qa/beard/play.jpg,qa,476190,ebccf23d72eea2ca3dddbb80e434e1bb50dfc735
+qa/blows/everyone-fights.jpg,qa,299485,052fd43f0fc6835d91aff3a819c4cfcaed6bd814
 qa/blows/own-eyes-guard.jpg,qa,121990,4e0190f9a4f1a6b9fb95aadd8da268c99e08cb6f
 qa/blows/own-eyes-haymaker.jpg,qa,160863,810e19873df4477187b6dd30224d8d139e101f73
 qa/blows/own-eyes-knife-behind.jpg,qa,141635,e68eb4aae1a08968fbb904dd8b6d7fa5a7d95025
 qa/blows/own-eyes-straight.jpg,qa,162377,daa2fc82352699997658de14eedbe8d6250d58dc
+qa/blows/people-after-a-haymaker.jpg,qa,66486,9fba40c971a5259039728542314682868f423939
+qa/blows/people-guard.jpg,qa,82444,578cfcfdf14a9191faa3efd59d986676cce91bc5
+qa/blows/people-stand-ready.jpg,qa,46512,901dded69b8fff5f1151510e234c1447d54e3c58
+qa/blows/people-strike.jpg,qa,46566,1ff9939d0ba5d5561ade98ec044ad896ac1ce53b
 qa/blows/seen-guard.jpg,qa,138901,bad68614e33c22081a7f27ed22fa69064c197763
 qa/blows/seen-haymaker.jpg,qa,146303,a5a8f87f4af96766cb488957136a99ef9af8f669
 qa/blows/seen-kick.jpg,qa,149055,26013968473606407d66ac48823c62a3def9f14b
@@ -2093,8 +2098,8 @@ source/main/035-peoples-v118.js,source/main,114820,27e2c23e8da60b24c9341da1cf383
 source/main/036-home-arrival-v118-6.js,source/main,182337,78d80340aeeac03fcb2b4b93ae5c3a5e5bf58aff
 source/main/037-flora-v119.js,source/main,68792,de320339857c9ee46f467924818086925d814b82
 source/main/038-human-ground-v118-9.js,source/main,160500,f976490a52c3b257a7b6f64633326b9fa8e9fd24
-source/main/039-sea-v119.js,source/main,110673,f5f8ebc1d38f78be5b0d5b71fedc57e0c5c8e642
-source/main/040-anim-v119.js,source/main,139223,0af6793f588a9ace9a4fb7f49c61e9bdaef6b332
+source/main/039-sea-v119.js,source/main,111174,31553d005aa4a168d03486809d589f52f2477291
+source/main/040-anim-v119.js,source/main,139270,5afd29fb5db8732ca84ac514212a52cdef506852
 source/main/041-outlaw-v119-1.js,source/main,369097,d7de44cdff0bc0ff858e248d22aeb76acef2759e
 source/main/042-v119-3-claude-a-nc3-the-english-and-the-french.js,source/main,254713,363178d36c627306fea4c19975bb00d96add54f7
 source/main/043-live-v119-3.js,source/main,183459,eba83d63c3682e3ece49586a2e3f3774e3048f59
@@ -2360,7 +2365,7 @@ source/main/055zzzzzz5-every-landing.js,source/main,12502,295a83739a39184832ca1c
 source/main/055zzzzzz6-one-sea.js,source/main,1989,a9cfe725730662a48d4d5eb33bbadc88b3d0396d
 source/main/055zzzzzz7-strokes.js,source/main,37237,d014a84f0be3df3f6b1dcfc56d6f6a25a927cd0d
 source/main/055zzzzzz8-wading.js,source/main,8460,084787ad8f2ca4bca07cb0fe7f3748923f3327a3
-source/main/055zzzzzz9-blows.js,source/main,51280,fe26de732ee3f331d114db5df365746a984541ab
+source/main/055zzzzzz9-blows.js,source/main,56104,b5246734983436da6f11d82b54ec2162d7091a95
 source/main/055zzzzzz9b-kneeling.js,source/main,19275,fb45831f64723491b2e35c2c364533751804547d
 source/main/055zzzzzzb-bury.js,source/main,56805,2b13489a593ae432cb1336bca065707fb772eaf9
 source/main/055zzzzzzc-lift.js,source/main,38062,1b852d31078ae72d14374c847f128d25ef9d7279
@@ -2400,7 +2405,7 @@ tests/autosave.cjs,tests,7779,ff87fa011b3a9d546fc2e730d410a9181d981e01
 tests/avela.cjs,tests,12257,fe3df87909d9e6baf18b47b63fa513e8af5518db
 tests/beard-look.cjs,tests,7379,67c025c1d1a9648acd9d99c7c955b38483bbbbd1
 tests/beard.cjs,tests,37982,f0ec4a9b6855213943dc506dc7a9b5d5cdaa6abe
-tests/blows.cjs,tests,11854,21bba9bc5aaadbde4abd025deb5931e3ed52167e
+tests/blows.cjs,tests,13400,91fe685c7b77c0f046d83c8712e3eb2277402836
 tests/blueprint-story.cjs,tests,7880,e5a25be1269160d4c3993235adfc714848f84d46
 tests/boardwalk-ruins.cjs,tests,15998,5c4ded9b5b58e5bbca0ff5849b3b8b1ed1464d3c
 tests/body-controls.cjs,tests,13011,4a5fbf4f783ab05e5dc979a5800d0a0771f73dde
@@ -2696,6 +2701,7 @@ tools/briefs/update-2026-12-26h-bury.json,tools/briefs,7473,dad23dec5b6bffabd298
 tools/briefs/update-2026-12-27-movement.json,tools/briefs,6657,5b3d8fbae49a688b366604ab93f0f6502b5a6100
 tools/briefs/update-2026-12-27b-bodies.json,tools/briefs,5903,212eb372ecb5e71d23527318e42144f86dec0030
 tools/briefs/update-2026-12-27c-walks.json,tools/briefs,6210,12a504f8b593fb326980b5bc9c6550a55372ade1
+tools/briefs/update-2026-12-27d-fights.json,tools/briefs,4115,facc225e179165807464dc1de79dd09d6ce05afc
 tools/build-sfx.py,tools,4773,1c2993284903b9083f29c67bd32c163571a8348f
 tools/catalog-repo.py,tools,5261,90ade2fefbc58b02c347c1a5bbea3247c3112541
 tools/cheto/export_model.py,tools/cheto,10198,b473cb9945cea88c8b5c5c22bcf41cbad109d6be
