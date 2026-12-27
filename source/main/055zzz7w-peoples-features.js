@@ -85,7 +85,11 @@ const FEATURES16 = (() => {
   const waiting = [];
   function give(e, d, people) {
     const M = MADE16, sex = d.sex || (typeof sexOf === 'function' ? sexOf(e) : (d.frame ?? .5) < .5 ? 'f' : 'm'), age = e.v.age ?? 30, seed = seedOf('new16:' + (typeof SEED !== 'undefined' ? SEED : 0) + ':' + d.uid) || 1, r = M.random({ people, sex, seed, age }); if (!r || !r.parts) return false;
-    api.body(d, people, sex, seed); d.face16 = r; if (!r.beard) d.beard = 'none'; if (M.shapesToGenes) M.shapesToGenes(r, d); if (typeof PAGES16 !== 'undefined' && PAGES16.genes) PAGES16.genes(r, d); d._v = (Number(d._v) || 1) + 1; api.given++; return true; }
+    if (people === 'castilian') plain(d, seed);
+    api.body(d, people, sex, seed); d.face16 = r; if (!r.beard) d.beard = 'none'; if (M.shapesToGenes) M.shapesToGenes(r, d); if (typeof PAGES16 !== 'undefined' && PAGES16.genes) PAGES16.genes(r, d); d._v = (Number(d._v) || 1) + 1; api.given++; try { if (typeof NAMES17 !== 'undefined') NAMES17.arrive(e, d, people); } catch (_) {} return true; }
+  /* what country people wore was mostly the fleece as it grew, walnut and rust; madder, weld and woad on some; nobody in purple or pink [S: docs/research/CASTILIAN-DRESS.md; the shares G]. Numbers of DYES */
+  const CLOTH = [[2, 20], [15, 17], [1, 11], [11, 11], [3, 11], [10, 8], [0, 5], [9, 4], [6, 5], [4, 4], [8, 3], [5, 1]], HOSE = [[2, 30], [10, 26], [11, 22], [15, 14], [1, 8]];
+  const plain = (d, seed) => { const rn = rng(mix(seed >>> 0, 31)), t = of(CLOTH, rn), b = of(HOSE, rn); for (const k of ['everyday', 'work', 'cold']) { const o = d.out && d.out[k]; if (o) { o.topC = t; o.botC = b; } } };
   const fits = (e, d) => !!(e && e.v && d && !d.face16 && !d.castId && !e.v.castId112 && d.uid != null && (e.v.age ?? 30) >= 16 && !d.casMade && !d.scan1193 && !d.photo && !d.cann && !(typeof FAM !== 'undefined' && FAM.dna === d));
   /* LOOKS1125 (055k) calls this once for each person, the first time it gives them their people's looks: nobody who was here before is asked again */
   api.arrive = (e, d, key) => {

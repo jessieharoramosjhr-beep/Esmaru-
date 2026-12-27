@@ -88,7 +88,7 @@
 | [source/main/055h-first-contact.js](../../../source/main/055h-first-contact.js) | 17051 |
 | [source/main/055i-the-claim.js](../../../source/main/055i-the-claim.js) | 16103 |
 | [source/main/055j-tide.js](../../../source/main/055j-tide.js) | 60865 |
-| [source/main/055k-peoples-looks.js](../../../source/main/055k-peoples-looks.js) | 17353 |
+| [source/main/055k-peoples-looks.js](../../../source/main/055k-peoples-looks.js) | 17465 |
 | [source/main/055l-two-women.js](../../../source/main/055l-two-women.js) | 33068 |
 | [source/main/055m-sisters-story.js](../../../source/main/055m-sisters-story.js) | 19376 |
 | [source/main/055n-sisters-home.js](../../../source/main/055n-sisters-home.js) | 12539 |
@@ -198,12 +198,12 @@
 | [source/main/055zzz7c-cloth-look.js](../../../source/main/055zzz7c-cloth-look.js) | 72832 |
 | [source/main/055zzz7d-dress.js](../../../source/main/055zzz7d-dress.js) | 147570 |
 | [source/main/055zzz7e-hair-set.js](../../../source/main/055zzz7e-hair-set.js) | 9866 |
-| [source/main/055zzz7f-made-person.js](../../../source/main/055zzz7f-made-person.js) | 115312 |
+| [source/main/055zzz7f-made-person.js](../../../source/main/055zzz7f-made-person.js) | 118430 |
 | [source/main/055zzz7g-made-draw.js](../../../source/main/055zzz7g-made-draw.js) | 78542 |
-| [source/main/055zzz7h-creator.js](../../../source/main/055zzz7h-creator.js) | 136177 |
-| [source/main/055zzz7i-creator-pages.js](../../../source/main/055zzz7i-creator-pages.js) | 78363 |
-| [source/main/055zzz7j-heirs-face.js](../../../source/main/055zzz7j-heirs-face.js) | 41216 |
-| [source/main/055zzz7k-wear.js](../../../source/main/055zzz7k-wear.js) | 63756 |
+| [source/main/055zzz7h-creator.js](../../../source/main/055zzz7h-creator.js) | 136979 |
+| [source/main/055zzz7i-creator-pages.js](../../../source/main/055zzz7i-creator-pages.js) | 80395 |
+| [source/main/055zzz7j-heirs-face.js](../../../source/main/055zzz7j-heirs-face.js) | 42469 |
+| [source/main/055zzz7k-wear.js](../../../source/main/055zzz7k-wear.js) | 66517 |
 | [source/main/055zzz7l-mateo.js](../../../source/main/055zzz7l-mateo.js) | 44701 |
 | [source/main/055zzz7m-tailor.js](../../../source/main/055zzz7m-tailor.js) | 24842 |
 | [source/main/055zzz7n-beard.js](../../../source/main/055zzz7n-beard.js) | 82972 |
@@ -213,9 +213,11 @@
 | [source/main/055zzz7r-body-hair.js](../../../source/main/055zzz7r-body-hair.js) | 33036 |
 | [source/main/055zzz7s-heir-voice.js](../../../source/main/055zzz7s-heir-voice.js) | 7588 |
 | [source/main/055zzz7t-own-sleeve.js](../../../source/main/055zzz7t-own-sleeve.js) | 8936 |
-| [source/main/055zzz7u-made-clothes.js](../../../source/main/055zzz7u-made-clothes.js) | 10895 |
+| [source/main/055zzz7u-made-clothes.js](../../../source/main/055zzz7u-made-clothes.js) | 11621 |
 | [source/main/055zzz7v-own-measures.js](../../../source/main/055zzz7v-own-measures.js) | 10766 |
-| [source/main/055zzz7w-peoples-features.js](../../../source/main/055zzz7w-peoples-features.js) | 12489 |
+| [source/main/055zzz7w-peoples-features.js](../../../source/main/055zzz7w-peoples-features.js) | 13233 |
+| [source/main/055zzz7x-made-wear.js](../../../source/main/055zzz7x-made-wear.js) | 15129 |
+| [source/main/055zzz7y-names.js](../../../source/main/055zzz7y-names.js) | 19328 |
 | [source/main/055zzz8-lisuna-home.js](../../../source/main/055zzz8-lisuna-home.js) | 6151 |
 | [source/main/055zzz9-lisuna-voice.js](../../../source/main/055zzz9-lisuna-voice.js) | 8270 |
 | [source/main/055zzzA-title-camera.js](../../../source/main/055zzzA-title-camera.js) | 6645 |
@@ -333,4 +335,4 @@
 | [source/main/055zzzzzzk-last-line-acted.js](../../../source/main/055zzzzzzk-last-line-acted.js) | 33354 |
 | [source/main/055zzzzzzl-dust.js](../../../source/main/055zzzzzzl-dust.js) | 5338 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 145849 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 146658 |

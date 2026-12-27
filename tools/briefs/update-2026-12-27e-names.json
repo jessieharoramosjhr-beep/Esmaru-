@@ -1,0 +1,21 @@
+{"label":"E S M A R U   /   27 DECEMBER 2026   •   NAMES, AND THE SEVEN CLANS","footer":"Current direction   /   Earlier editions follow for reference","closing":"This page leads. The pages that follow are earlier editions; where they differ, this page governs.","briefs":{
+"Esmaru-v1.10-Game-Bible.docx":{"title":"The seven clans, and how people are named","sections":[
+["What Jessie decided","“These group of people are the survivors of let's say like 10 different clans that kind of just like have to come together.” Then: “Let's just say like 7 clans since the island isn't that big.”"],
+["What it means","The Originals of the village are what is left of seven clans. They didn't grow up as one people under one roof; they had to come together."],
+["In place of a last name","“I would say mother and or clan.” Haluna Raletan is Haluna of the Ash Crane clan. Haluna Olmenan is Haluna, Olmena's child. Both can be said. The clan comes from the mother."],
+["A tradition, not a costume","Traditional names tell of the birth, a wish, the order the children came in or the family line. Many people simply have a name in the language that somebody liked. Jessie: if everyone's name were traditional it “would also just be like exoticizing them in a way”."],
+["Not decided yet","Which clan the written families belong to, what brought the seven together, who gives a name, whether a dead person's name may be given again, and whether a name can change. The seven clans' names and homes are a first proposal: docs/NAMES.md."]],"fixes":[]},
+"Esmaru-v1.10-Language-Brief.pdf":{"title":"Names of the Originals","sections":[
+["Made from the dictionary","66 traditional names and 50 plain ones, all in docs/NAMES.md with their meaning. Olmena from olme, moon. Thevolan from thevoi, river. Aanena from aan, the first child."],
+["Of","The ending -n is the language's own “of”: Olmenan, of Olmena; Raletan, of the ash crane."],
+["The seven clans (proposal)","Kesumin, sea urchin. Lasivon, dune hare. Thevoin, river. Ulumain, slope cloud. Keremin, goat. Raletan, ash crane. Loskan, ash."],
+["Endings","Women's names end in a vowel, men's in n, l or s, as the older names do. Every name passes tools/keilan/check.cjs."],
+["True names","What the game makes is always the house name, the esa. A true name, the esen, is never made, shown or chosen."]],"fixes":[]},
+"Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf":{"title":"Another name, on the creator's last page","sections":[
+["In the creator","On the page You: Another name, Another first name, The name before. Under it stands what the name means, when it means something. An heir keeps the family's name."],
+["On the pad","D-pad down and right, View and Menu now reach the creator. Before, the walking controls kept them, and nobody could get past “This is me”."],
+["Newcomers","Somebody new on the island is named once, by their people, and keeps it. All this goes live with the creator, not before."]],"fixes":[]},
+"Esmaru-v1.10-Development-Notes.pdf":{"title":"NAMES17: names for made people","sections":[
+["Where","source/main/055zzz7y-names.js. make, tell, about, first, arrive. The same number gives the same name. Nobody in the story lends theirs, and old saves keep every name."],
+["The pad","048 masks buttons while it runs what is inside it. A full-screen page has to take the pad before it: see the padTick wrapper in 055zzz7h."],
+["Test","tests/names-made.cjs: the rules in a second, then the page on the virtual controller."]],"fixes":[]}}}

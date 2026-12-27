@@ -201,6 +201,17 @@ def sewn(B, Q, r):
     top = r['j'][np.arange(len(r)), r['w'].argmax(1)]; limb = Q['W0'].argmax(1); limb = np.where(np.isin(limb, (3, 4, 18, 19, 26)), 3, np.where(np.isin(limb, (5, 6, 20, 21, 27)), 5, 1)); return dict(girdle=[int(f > .5) for f in B.girdle['f']], sleeve={str(b): np.diff(np.r_[0, np.where((top >= BD.SEWN) & (limb == b))[0]]).tolist() for b in (3, 5)})
 
 
+BIND = np.dtype([('i', '<u2', 6), ('w', 'u1', 6), ('gap', 'u1'), ('free', 'u1'), ('off', '<i2', 3)])      # 26 bytes a point
+
+
+def bound(B, p, n, k=6):
+    """for a set that everybody made in the creator can wear (055zzz7x): which six points of skin every point of cloth goes with, their weights (of 255), how far it hung off the skin (a fifth of a millimetre), how free it is of
+    the single spot beneath it (0 lies on the skin, 255 hangs), and where it stands from the middle of the six (1/40 mm). All in the game's own axes, so that place = off + sum of w x that person's skin"""
+    P, N = B.P * G, B.N * G; use = np.where(np.isin(B.part, (0, 1)))[0]; d, i = cKDTree(P[use]).query(p, k=k); i = use[i]; w = 1 / (d ** 2 + .006 ** 2); w /= w.sum(1, keepdims=True); q = np.floor(w * 255 + .5).astype(int); q[:, 0] += 255 - q.sum(1)
+    m = np.einsum('ij,ijk->ik', q / 255., P[i]); o = np.zeros(len(p), BIND); o['i'], o['w'] = i, q; g = np.einsum('ij,ij->i', p - P[i[:, 0]], N[i[:, 0]]); g = np.where(np.abs(g) > d[:, 0] * .5, g, d[:, 0]); o['gap'] = np.round(np.clip(g, 0, .051) * 5000); o['free'] = np.round(255 * step(.018, .07, d[:, 0])); v = np.round((p - m) * 40000)
+    assert np.abs(v).max() < 32767, np.abs(p - m).max(); o['off'] = v; return o
+
+
 def clear(B, Q, I, hd, off=.0004, rounds=4, most=.006, log=print):
     """by an edge the last of the cloth lies on skin that is drawn (`hidden`), and both are nets of flat triangles: here and there the skin's corner stood out through a cuff or a collar by a few tenths of a millimetre, at a wrist by
     four, another one after each fresh draping. Where it does in any of the poses the cloth is lifted off, all its layers together and softly to the sides, never by more than 4.5 mm"""
@@ -227,7 +238,7 @@ def write(name, tag='', slug=None, res=None, log=print):
     for i in order: q = I_[1][Q['part'][I_[1][:, 0]] == i]; groups[i]['far'] = [int(sum(map(len, far)) * 3), int(len(q) * 3)]; far.append(q)
     skin_n = (json.load(open(f"{GAME}people/{B.slug}.json"))['blocks']['skin'][1] // 48) if os.path.exists(f"{GAME}people/{B.slug}.json") else len(hd); hh = np.zeros(skin_n, np.uint8); k = min(len(hd), skin_n); hh[:k] = hd[:k]; hh[:k] = under.pit(hh[:k], B.P[:k] * [-1, 1, -1], M.PIT) if hasattr(M, 'PIT') else hh[:k]
     blocks, raw, at = {}, [], 0
-    for k, a in dict(points=r, near=np.concatenate(lists).astype('<u2'), far=np.concatenate(far).astype('<u2'), hide=hh, **({'more': more} if more[:, 4:].any() else {})).items(): b = a.tobytes(); b += b'\0' * (-len(b) % 4); blocks[k] = [at, len(b)]; raw.append(b); at += len(b)
+    for k, a in dict(points=r, near=np.concatenate(lists).astype('<u2'), far=np.concatenate(far).astype('<u2'), hide=hh, **({'more': more} if more[:, 4:].any() else {}), **({'bind': bound(B, p * G, nm * G)} if B.slug.startswith('one-') else {})).items(): b = a.tobytes(); b += b'\0' * (-len(b) % 4); blocks[k] = [at, len(b)]; raw.append(b); at += len(b)
     out = GAME + 'wear/'; os.makedirs(out, exist_ok=True); fn = name + (tag and '@' + tag); raw = b''.join(raw)
     if not tag: shutil.copy(f'{WORK}/{name}/{name}-fold.jpg', out + name + '-fold.jpg')
     v = hashlib.md5(raw + open(out + name + '-fold.jpg', 'rb').read()).hexdigest()[:8]; mj = [{k: x for k, x in dict(name=m.name, kind=m.kind, dye=list(m.dye), dye2=list(m.dye2) if m.dye2 else None, weave=m.weave, rough=m.rough, sheen=m.sheen, thick=round(m.thick * 1e-3, 5), wear=m.wear, **{k: getattr(m, k) for k in ('mend', 'trans', 'salt') if hasattr(m, k)}).items() if x is not None} for m in mats]

@@ -133,6 +133,7 @@
 | [tests/model-sheets.cjs](../../../tests/model-sheets.cjs) | 2928 |
 | [tests/mortal-island.cjs](../../../tests/mortal-island.cjs) | 14340 |
 | [tests/names-belong.cjs](../../../tests/names-belong.cjs) | 5276 |
+| [tests/names-made.cjs](../../../tests/names-made.cjs) | 9360 |
 | [tests/night-eyes.cjs](../../../tests/night-eyes.cjs) | 15211 |
 | [tests/night-score.cjs](../../../tests/night-score.cjs) | 10645 |
 | [tests/node-island.cjs](../../../tests/node-island.cjs) | 10585 |

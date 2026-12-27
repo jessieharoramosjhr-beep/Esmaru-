@@ -76,7 +76,7 @@ const CREATOR16 = (() => {
   /* ---------- small tools of the page ---------- */
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const btn = (text, fn, cls, aria) => { const b = el('button', cls, text); b.type = 'button'; b._f = fn; if (aria) b.setAttribute('aria-label', aria); return b; };
-  const $r = q => root.querySelector(q), shown = e => !!e && e.getClientRects().length > 0;
+  const $r = q => root.querySelector(q), shown = e => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';   /* a hidden button cannot be focused: the pad stood still on the last page's light buttons */
   const G16 = n => { try { return typeof bn === 'function' ? bn(n) : String(n); } catch (_) { return String(n); } };
   const INK = '#f6efe1', GOLD = '#e9cd9c', SH = '0 1px 2px #000,0 0 7px #000c,0 0 20px #0009';
   const CSS = `
@@ -686,7 +686,7 @@ void main(){float s=min(1.,uC.z*.73);vec2 p=(vU-uC.xy)*vec2(uC.z,1.)/s;float e=.
   }
   const AREA = { tray: '.tray', bar: '.bar,.me', top: '.top', three: '.three' };
   function zone(z) {
-    N.zone = z; N.handleOn = z === 'tray' && N.page === 'face' || !!handleOf(); hints(); if (z === 'face') { $r('.pic').focus({ preventScroll: true }); return; }
+    if (z === 'top' && !able('top').length) return; N.zone = z; N.handleOn = z === 'tray' && N.page === 'face' || !!handleOf(); hints(); if (z === 'face') { $r('.pic').focus({ preventScroll: true }); return; }
     if (z === 'tray' && N.row && N.page === 'face') { N.row.focus(); return; } const l = able(z); if (!l.length) { if (z !== 'face') { N.zone = 'face'; $r('.pic').focus({ preventScroll: true }); } return; }
     const f = z === 'top' ? l.find(b => b.getAttribute('aria-pressed') === 'true') || l[0] : z === 'tray' ? l.find(b => !b.closest('.pages')) || l[0] : l[0]; if (DEV === 'pad' || DEV === 'keys' || z === 'three') f.focus({ preventScroll: true });
   }
@@ -853,6 +853,9 @@ void main(){float s=min(1.,uC.z*.73);vec2 p=(vU-uC.xy)*vec2(uC.z,1.)/s;float e=.
 
   /* ---------- in the game: the page the old creator stood on ---------- */
   { const r0 = renderCAS; renderCAS = function () { if (N) { try { draw(); } catch (e) { oops(e, 'frame'); } return; } return r0.apply(this, arguments); }; }
+  /* 27 Dec 2026: the walking controls (048) hide D-pad down and right, View and Menu from everything that runs inside them, so on a real pad nobody could get past "This is me".
+     The creator takes the pad before them, whole; when it closes, nothing counts until every button has been let go */
+  { const old = padTick; padTick = function (dt) { if (!N) return old.apply(this, arguments); try { if (typeof padReady61 === 'function' && !padReady61(padGet())) return; pad(Math.max(.001, Math.min(.1, +dt || 1 / 60))); } catch (e) { oops(e, 'pad'); } if (!N) { try { PAD61.neutral = true; } catch (_) {} } }; }
   { const p0_ = casPad; casPad = function (dt) { if (N) { try { return pad(dt); } catch (e) { oops(e, 'pad'); return true; } } return p0_.apply(this, arguments); }; }
   { const c0 = casClose; casClose = function (ok) { if (N) return api.close(!!ok); return c0.apply(this, arguments); }; }
   { const l0 = postLvl; postLvl = function () { return N ? 0 : l0.apply(this, arguments); }; }   /* the face is judged as it is: no grain, no bloom, no night over it */

@@ -71,6 +71,10 @@ const MADECLOTHES16 = (() => {
   const take0 = PEOPLE16.take; PEOPLE16.take = function (dn, name) {
     const e = take0.apply(this, arguments); cur = null; if (!e || !ask || ask.dn !== dn || typeof name !== 'string' || !name.startsWith('made:')) return e; const r = MADEDRAW16.people.get(dn.uid); if (!r || r.e !== e) return e;
     if (!api.on || keilan(dn, ask.age)) { wear(r, null); return e; }
+    const sewn = typeof MADEWEAR16 !== 'undefined' && MADEWEAR16.state ? MADEWEAR16.state(dn, ask.age, ask.ok) : null;      /* cut and draped, 055zzz7x: these before the old ones */
+    if (sewn && sewn !== 'wait') { const c = MADEWEAR16.under(sewn), C = of(r); if (c) { C.shown = 1; wear(r, c); return e; } }
+    if (sewn === 'wait' && !of(r).now) { if (of(r).shown) return e; PEOPLE16.drop(); return null; }
+    if (of(r).now && !r.clothes16.now.m) wear(r, null);      /* the sewn ones have been put away */
     const C = of(r), key = outKey(dn, ask.ok, ask.eff), c = C.sets.get(key); if (!c || c.G !== r.G) order(r, C, dn, r.age, ask.ok, ask.eff, key);
     const on = c || C.now; if (!on) { if (C.bad || C.shown) return e; PEOPLE16.drop(); return null; }   /* seen for the first time: the old picture until everything is ready */
     C.shown = 1; on.used = performance.now(); wear(r, on); cur = { dn, m: on.m }; return e;
@@ -79,6 +83,6 @@ const MADECLOTHES16 = (() => {
   function wear(r, c) { const C = r.clothes16, was = C && C.now || null; if (was === c && (!c || r.push === c.push)) return; if (C) C.now = c; r.e.wear16 = c; MADEDRAW16.push(r, c ? c.push : null); }
   const mesh0 = meshFor; meshFor = function (dn) { return cur && cur.dn === dn && cur.m.buf ? cur.m : mesh0.apply(this, arguments); };
   const free0 = MADEDRAW16.free; MADEDRAW16.free = function (n) { const e = MADEDRAW16.entry(n); if (e) e.wear16 = null; for (const r of all) if (r.name === n) { r.push = null; api.forget(r); } return free0.apply(this, arguments); };
-  api.ready = dn => { const r = dn && MADEDRAW16.people.get(dn.uid); return !!(r && r.clothes16 && r.clothes16.now && !r.clothes16.asked) || keilan(dn, r && r.age); };
+  api.ready = dn => { const r = dn && MADEDRAW16.people.get(dn.uid); if (r && typeof MADEWEAR16 !== 'undefined' && MADEWEAR16.setOf && WEAR16.usable()) { const s = MADEWEAR16.setOf(dn, r.age, 'everyday'), q = s && WEAR16.sets.get(s + '@made:' + dn.uid); if (q) return q.state === 1; } return !!(r && r.clothes16 && r.clothes16.now && !r.clothes16.asked) || keilan(dn, r && r.age); };
   if (typeof window !== 'undefined') window.MADECLOTHES16 = api; return api;
 })();

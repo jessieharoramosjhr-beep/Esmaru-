@@ -451,6 +451,16 @@ body.pad #pg16.pg16 button:focus-visible,#pg16.keys .shots button:focus-visible,
     inp.addEventListener('input', () => send(false)); inp.addEventListener('change', () => send(true)); inp.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); inp.blur(); } });
     const r = { el: box, input: inp, look: { near: 'body' }, focus: () => null, refresh() { if (document.activeElement !== inp) inp.value = given(read()); H.v.textContent = fam ? given(read()) + ' ' + fam : read(); }, move: () => false, press() { try { if (document.body.classList.contains('pad') && HH.handheld1202 && HH.handheld1202.keyboard) { HH.handheld1202.keyboard(inp); return true; } } catch (e) { api.err = String(e && e.message || e); } inp.focus(); inp.select(); return true; } }; return add(r);
   }
+  /* a name drawn at random, and what it means (055zzz7y). One that comes with a family keeps the family's; "Go back" is the name before */
+  function dealNames() {
+    const N = typeof NAMES17 !== 'undefined' ? NAMES17 : null, o = now().opts || {}, who = N && N.people(o.people || o.kin); if (!who) return;
+    const sx = () => { const d = dna() || {}; return d.sex || ((d.frame ?? .5) < .5 ? 'f' : 'm'); }, S0 = now(), past = S0.names17 || (S0.names17 = []), p = h('p', '', ''), fam = o.familyName || ''; let q = S0.name17 || null;
+    const word = () => { const c = C(), n = String(c && c.name ? c.name() || '' : ''); p.textContent = q && (q.first === n || q.full === n) ? N.tell(q) : N.about(n + (fam ? ' ' + fam : '')); p.style.display = p.textContent ? '' : 'none'; };
+    const roll = whole => { const c = C(); if (!c || !c.name) return; past.push([c.name(), q]); if (past.length > 40) past.shift(); const was = past.slice(-12).map(x => x[0]); let n = null; for (let i = 0; i < 12; i++) { n = N.make({ people: who, sex: sx(), seed: 1 + Math.floor(Math.random() * 4e9), last: whole ? undefined : fam || '', not: N.taken(), look: N.lookOf(dna()), mother: o.mother, order: o.order, age: now().age }); if (!was.includes(whole ? n.full : n.first)) break; } q = S0.name17 = n; c.name(whole ? n.full : n.first); refresh(); word(); };
+    const L = [{ word: 'Another name', f: () => roll(!fam) }]; if (!fam) L.push({ word: 'Another first name', f: () => { const c = C(), last = q && q.last || String(c.name() || '').split(' ').slice(1).join(' '); roll(false); if (last && q) { q.last = last; q.full = q.first + ' ' + last; c.name(q.full); refresh(); word(); } } });
+    L.push({ word: 'The name before', f: () => { const b = past.pop(); if (!b) return; q = S0.name17 = b[1]; C().name(b[0]); refresh(); word(); } });
+    const b = buttons(L); b.key = 'name.deal'; b.look = { near: 'body' }; b.el.append(p); const r0 = b.refresh; b.refresh = function () { if (r0) r0.apply(this, arguments); word(); }; word();
+  }
   /* how they sound: 055zzz7s keeps and plays it */
   function voiceRows() {
     const V = typeof HEIRVOICE16 !== 'undefined' ? HEIRVOICE16 : null; if (!V) return; const of = d => V.of(d), set = k => (r, d, v) => { d.voice16 = Object.assign(of(d), { [k]: v }); }, look = { near: 'face', turn: 10 }, hear = () => { try { V.hear(dna()); } catch (_) {} };
@@ -461,6 +471,7 @@ body.pad #pg16.pg16 button:focus-visible,#pg16.keys .shots button:focus-visible,
   }
   function pYou() {
     const o = now().opts || {}; nameRow(); if (Array.isArray(o.names) && o.names.length > 1) buttons([{ word: 'Another name', f: () => { const c = C(), l = o.names, i = l.indexOf(c.name && c.name()); try { c.name(l[(i + 1) % l.length]); } catch (_) {} refresh(); } }]);
+    else dealNames();
     voiceRows();
     cells({ key: 'walk', label: 'How you carry yourself', items: WALK.map(w => ({ v: w[0], word: w[1] })), note: false, get: (r, d) => d.walk || 'normal', set: (r, d, v) => { d.walk = v; }, what: {}, look: { near: 'body', turn: 35 }, again: true, after: () => { walking(true); clearTimeout(walkT); walkT = setTimeout(() => walking(false), 9000); } });
     if (typeof document !== 'undefined' && document.querySelector('#cre16 .three')) return;   /* the creator's own page has the last words and the two choices */

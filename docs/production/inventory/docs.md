@@ -63,6 +63,7 @@
 | [docs/MISSION-CRAFT.md](../../MISSION-CRAFT.md) | 5649 |
 | [docs/MOVEMENT-HANDOFF.md](../../MOVEMENT-HANDOFF.md) | 27035 |
 | [docs/MOVEMENT.md](../../MOVEMENT.md) | 12685 |
+| [docs/NAMES.md](../../NAMES.md) | 9397 |
 | [docs/NIGHT-EYES.md](../../NIGHT-EYES.md) | 8494 |
 | [docs/NIGHT-SCORE.md](../../NIGHT-SCORE.md) | 11261 |
 | [docs/PALE-BITE.md](../../PALE-BITE.md) | 16585 |
@@ -93,4 +94,4 @@
 | [docs/WOUNDS.md](../../WOUNDS.md) | 14867 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 16315 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 16549 |
