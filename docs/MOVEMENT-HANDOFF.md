@@ -109,7 +109,7 @@ contact (feet do not slide or sink, hands rest on something or hang, nothing pas
 Research so far is in `docs/research/movement/*-unfinished.md`.
 - **Swimming and water: started 27 Dec, see section 7b.** Still open there: canoes and things afloat, the dead in the water, loose cloth, spoken lines, the Keilan word for swim (`tiva`).
 - **The water.** Same shared surface; wind and season from `WEB16`; floating bodies tied to `ROT16`. Splashes are too white at night.
-- **Pale Ones: see 7d.** Left: `055zi-pale-performance.js` samples Jessie's takes in straight lines at 15 a second.
+- **Pale Ones: see 7d.** Jessie's takes (`055zi`) are smooth since 27 Dec: cleaned once, joined by curves instead of straight lines, no jolt where a loop starts again. Length and timing unchanged. In 1.14.17; looked at frame by frame (rake, surge, watch, feeding), `tests/pale-performance.cjs`.
 - **Punching and stabbing: see 7e.**
 - **Preparing remains, and eating for the cure: see 7f.** Jessie on the cure: "They have to eat the whole person ... not just drink a little bit of blood."
 - No punch, stab or swimming recording by Jessie exists in the repo, and the raw videos cannot be reached. What was used is the baked data (`docs/production/animation.md`, `docs/production/mocap.md`).
@@ -149,9 +149,16 @@ a sprint boost (`043`) ignored it; no ring, splash or drop; at the waist an old 
 
 ## 7e. Blows and the knife: `055zzzzzz9-blows.js` (`HH.blows16`)
 
+**27 Dec, for 1.14.17: everybody fights with a body.**
+- **Cause of the stiff opponents:** `an119Drive` (039) finds the person by the options object (`AN119.who`), but `poseBones` copies that object three times (nat95, nat96, manner98). So only the player ever had the guard, punches and reactions, since v1.19. `lifeOpts` now also writes `o.who119`, which survives a copy; the fight and the victim of the knife read it. The walking layers in 040 and 043 still read the old map on purpose: with a person they would add their own gait on top of `HH.stride16`.
+- **The step back:** `back()` and `backTick()` in `055zzzzzz9` replace the 3 to 6 m/s a blow gave: straight 10 cm, haymaker 32, kick 38, on a raised guard 4 to 12, never above 1.9 m/s. Animals and thrown people are untouched.
+- **Reeling:** the `dazed` hunch lies under the hit clip, so nobody hangs backwards any more. `ease()` blends every change of state.
+- **Long skirts:** `D.strideK16` narrows the stance by how low the cloth reaches. **Left:** a calf still shows through the side of a long dress in a lunge.
+- **Check by eye:** `qa/blows/everyone-fights.jpg`.
+
 - Punch, haymaker, kick and knife, seen from outside and through your own eyes. The hips start, then chest, upper arm, forearm and fist; the fist is fastest as it arrives; feet step under the weight. The knife is held on the line of the forearm and the other hand holds the person.
 - Painter without a browser: `tools/animation/painter/blows.cjs`. Test: `node tests/blows.cjs`, pictures in `qa/blows/`. It holds the opponent still until the blow lands, because he may dodge.
-- Open: how far a punch throws somebody back (about 45 cm in a tenth of a second is a lot); the opponent's own guard when he ducks.
+- Closed 27 Dec: how far a blow throws somebody back, and the opponent when he ducks (`slip` plays on him now).
 
 ## 7f. On the knees: `055zzzzzz9b-kneeling.js` (`HH.kneel16`)
 

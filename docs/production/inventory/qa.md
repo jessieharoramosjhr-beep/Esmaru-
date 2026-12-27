@@ -46,10 +46,15 @@
 | [qa/avela/9-last-look.jpg](../../../qa/avela/9-last-look.jpg) | 36541 |
 | [qa/beard/lengths.jpg](../../../qa/beard/lengths.jpg) | 345677 |
 | [qa/beard/play.jpg](../../../qa/beard/play.jpg) | 476190 |
+| [qa/blows/everyone-fights.jpg](../../../qa/blows/everyone-fights.jpg) | 299485 |
 | [qa/blows/own-eyes-guard.jpg](../../../qa/blows/own-eyes-guard.jpg) | 121990 |
 | [qa/blows/own-eyes-haymaker.jpg](../../../qa/blows/own-eyes-haymaker.jpg) | 160863 |
 | [qa/blows/own-eyes-knife-behind.jpg](../../../qa/blows/own-eyes-knife-behind.jpg) | 141635 |
 | [qa/blows/own-eyes-straight.jpg](../../../qa/blows/own-eyes-straight.jpg) | 162377 |
+| [qa/blows/people-after-a-haymaker.jpg](../../../qa/blows/people-after-a-haymaker.jpg) | 66486 |
+| [qa/blows/people-guard.jpg](../../../qa/blows/people-guard.jpg) | 82444 |
+| [qa/blows/people-stand-ready.jpg](../../../qa/blows/people-stand-ready.jpg) | 46512 |
+| [qa/blows/people-strike.jpg](../../../qa/blows/people-strike.jpg) | 46566 |
 | [qa/blows/seen-guard.jpg](../../../qa/blows/seen-guard.jpg) | 138901 |
 | [qa/blows/seen-haymaker.jpg](../../../qa/blows/seen-haymaker.jpg) | 146303 |
 | [qa/blows/seen-kick.jpg](../../../qa/blows/seen-kick.jpg) | 149055 |

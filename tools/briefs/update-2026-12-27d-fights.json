@@ -1,0 +1,119 @@
+{
+ "label": "E S M A R U   /   27 DECEMBER 2026   •   EVERYBODY IN A FIGHT HAS A BODY NOW",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Everybody in a fight has a body now",
+   "sections": [
+    [
+     "What Jessie asked",
+     "“Oh, I do want you to level up the punching animations.” “The movements should also have realism.” “Research physics, gravity, anatomy.”"
+    ],
+    [
+     "What was wrong",
+     "The fight animations made from Jessie's clips were only ever seen on the player. Everyone else stood in an old stiff pose, was struck and slid half a metre with their feet still.",
+     "qa/blows/people-after-a-haymaker.jpg"
+    ],
+    [
+     "What people do now",
+     "They raise their fists and shift their weight, strike from the hips, and take a blow with the head first. Then they hunch over it and step back to keep their balance. A person in a long dress stands closer than one in breeches."
+    ],
+    [
+     "What it means for the story",
+     "A fist hurts and unbalances; it doesn't send people flying. When someone goes down it is because they were beaten, not thrown."
+    ]
+   ],
+   "fixes": []
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "The struck body: head, chest, feet",
+   "sections": [
+    [
+     "In this order",
+     "The head goes first and the chest follows. The hands come up to the face, the back rounds and one foot goes back. Nobody leans backwards over planted feet: a real body would fall.",
+     "qa/blows/people-guard.jpg"
+    ],
+    [
+     "How far",
+     "A jab moves a grown person about 10 centimetres, a haymaker 30, a kick 40. On raised arms a blow only rocks them, 4 to 12."
+    ],
+    [
+     "Cloth",
+     "In a dress to the ground the feet stay about 30 centimetres apart, front to back. At a full lunge a calf can still show through the side of the skirt; that is on the list."
+    ],
+    [
+     "The Pale",
+     "They move as Jessie performed them, without the small shakes of the tracking. What is strange about them is what they do, never a stutter in the picture."
+    ]
+   ],
+   "fixes": []
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Fights stay at arm's length",
+   "sections": [
+    [
+     "Controls",
+     "Nothing changed: RT taps are jabs and crosses, RT held is a haymaker, X is a kick."
+    ],
+    [
+     "What it changes in play",
+     "A foe who is hit stays in reach, one step back, so a second blow can follow and so can theirs. A kick is what makes room."
+    ],
+    [
+     "Reading them",
+     "Their shoulder and hip go back before a punch comes. That is the moment to guard, step aside or strike first."
+    ]
+   ],
+   "fixes": []
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "One step back, and fights on everybody",
+   "sections": [
+    [
+     "The cause",
+     "The pose options are copied on their way to the pose, and the copy lost the tag that says who the person is, so the animations of 039 stopped for everyone but the player. The tag now travels with the copy (who119)."
+    ],
+    [
+     "The step",
+     "Module 055zzzzzz9 (HH.blows16) takes back the 3 to 6 metres a second that a blow gave and gives one step over the time a step takes. Source for a punch: 2.9 kg at 9.1 m/s, Walilko and others 2005; the distances are ours."
+    ],
+    [
+     "Between poses",
+     "Guard, reeling, blocking and striking now ease into each other: at once when struck, in a fifth of a second when recovering."
+    ],
+    [
+     "Tests",
+     "tests/blows.cjs measures the step after a straight, a haymaker and a kick, open and on the guard."
+    ],
+    [
+     "Jessie's Pale takes, smoother",
+     "The takes were tracked fifteen times a second and joined by straight lines. They are now cleaned once and joined by curves (055zi), and a loop starts again without a jolt. Sudden changes of speed fell by about two thirds; no pose lost more than three degrees. Length and timing are the same."
+    ]
+   ],
+   "fixes": []
+  },
+  "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+   "title": "Fist fights, photographed on the controller",
+   "fixes": [],
+   "images": [
+    [
+     "qa/blows/people-stand-ready.jpg",
+     "A villager stands ready."
+    ],
+    [
+     "qa/blows/people-strike.jpg",
+     "She strikes: arm out, hips behind it."
+    ],
+    [
+     "qa/blows/people-guard.jpg",
+     "A blow on the raised guard."
+    ],
+    [
+     "qa/blows/people-after-a-haymaker.jpg",
+     "After a haymaker: hunched, one foot gone back."
+    ]
+   ]
+  }
+ }
+}

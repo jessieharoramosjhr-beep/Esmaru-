@@ -973,8 +973,8 @@ HH.on('poseBones:pose', function (A, D, dn, o) { try {
     }
     an119Write(A,o,D,f,1,'all');o._an119=true;o.ol119=1;return;
   }
+  const X = CB.ex, him = X && X.ol119 && (o.who119 || AN119.who.get(o)); if (him && X.e === him) { an119Apply(A, o, X.ol119.back ? 'stabbedBack' : 'stabbedFront', X.t, 1, dn, D); o._an119 = true; o.ol119 = 1; return; }
   const e = AN119.who.get(o); if (!e) { ol119Gait(A, dn, o, null); return; }
-  const X = CB.ex; if (X && X.ol119 && X.e === e) { an119Apply(A, o, X.ol119.back ? 'stabbedBack' : 'stabbedFront', X.t, 1, dn, D); o._an119 = true; o.ol119 = 1; return; }
   const T = CARRY63.task; if (T && T.kind === 'bind' && T.e === e && BODY63.phase === 'bind') { ol119HogPose(A, o, now + (e.seed72 || 0), true, Math.max(0, Math.min(1, (T.t - .9) / 2.2))); o._an119 = true; o.ol119 = 1; return; }
   const h = o.hold116; if (h && typeof hog118On === 'function' && hog118On(h) && o.bound63 && S.carry119 !== false) { ol119HogPose(A, o, h.str118 ? h.str118.t : now, !o.ko118, 1); o._an119 = true; o.ol119 = 1; return; }
   const R = OL119.wit.get(e); if (R && !o.fight && !o.carry63) { if (ol119WitPose(A, o, e, R, now)) o.ol119 = 1; }

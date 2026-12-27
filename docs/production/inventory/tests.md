@@ -6,7 +6,7 @@
 |---|---:|
 | [tests/air-arms.cjs](../../../tests/air-arms.cjs) | 2749 |
 | [tests/alvaro-body.cjs](../../../tests/alvaro-body.cjs) | 5526 |
-| [tests/alvaro-combat-voice.cjs](../../../tests/alvaro-combat-voice.cjs) | 18517 |
+| [tests/alvaro-combat-voice.cjs](../../../tests/alvaro-combat-voice.cjs) | 19789 |
 | [tests/alvaro-life-voice.cjs](../../../tests/alvaro-life-voice.cjs) | 16748 |
 | [tests/alvaro-outfit.cjs](../../../tests/alvaro-outfit.cjs) | 14552 |
 | [tests/alvaro-weight.cjs](../../../tests/alvaro-weight.cjs) | 8335 |
@@ -18,7 +18,7 @@
 | [tests/avela.cjs](../../../tests/avela.cjs) | 12257 |
 | [tests/beard-look.cjs](../../../tests/beard-look.cjs) | 7379 |
 | [tests/beard.cjs](../../../tests/beard.cjs) | 37982 |
-| [tests/blows.cjs](../../../tests/blows.cjs) | 11854 |
+| [tests/blows.cjs](../../../tests/blows.cjs) | 13821 |
 | [tests/blueprint-story.cjs](../../../tests/blueprint-story.cjs) | 7880 |
 | [tests/boardwalk-ruins.cjs](../../../tests/boardwalk-ruins.cjs) | 15998 |
 | [tests/body-controls.cjs](../../../tests/body-controls.cjs) | 13011 |

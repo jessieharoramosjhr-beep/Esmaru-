@@ -44,8 +44,8 @@
 | [source/main/036-home-arrival-v118-6.js](../../../source/main/036-home-arrival-v118-6.js) | 182337 |
 | [source/main/037-flora-v119.js](../../../source/main/037-flora-v119.js) | 68792 |
 | [source/main/038-human-ground-v118-9.js](../../../source/main/038-human-ground-v118-9.js) | 160500 |
-| [source/main/039-sea-v119.js](../../../source/main/039-sea-v119.js) | 110673 |
-| [source/main/040-anim-v119.js](../../../source/main/040-anim-v119.js) | 139223 |
+| [source/main/039-sea-v119.js](../../../source/main/039-sea-v119.js) | 111174 |
+| [source/main/040-anim-v119.js](../../../source/main/040-anim-v119.js) | 139270 |
 | [source/main/041-outlaw-v119-1.js](../../../source/main/041-outlaw-v119-1.js) | 369097 |
 | [source/main/042-v119-3-claude-a-nc3-the-english-and-the-french.js](../../../source/main/042-v119-3-claude-a-nc3-the-english-and-the-french.js) | 254713 |
 | [source/main/043-live-v119-3.js](../../../source/main/043-live-v119-3.js) | 183459 |
@@ -121,7 +121,7 @@
 | [source/main/055zhb-face-take-data.js](../../../source/main/055zhb-face-take-data.js) | 477461 |
 | [source/main/055zhc-feeding-take-data.js](../../../source/main/055zhc-feeding-take-data.js) | 217755 |
 | [source/main/055zhd-bath-take-data.js](../../../source/main/055zhd-bath-take-data.js) | 17058 |
-| [source/main/055zi-pale-performance.js](../../../source/main/055zi-pale-performance.js) | 13477 |
+| [source/main/055zi-pale-performance.js](../../../source/main/055zi-pale-performance.js) | 15627 |
 | [source/main/055zj-pale-encounters.js](../../../source/main/055zj-pale-encounters.js) | 4329 |
 | [source/main/055zjv-pale-voice.js](../../../source/main/055zjv-pale-voice.js) | 12331 |
 | [source/main/055zjw-voice-hud.js](../../../source/main/055zjw-voice-hud.js) | 6202 |
@@ -311,7 +311,7 @@
 | [source/main/055zzzzzz6-one-sea.js](../../../source/main/055zzzzzz6-one-sea.js) | 1989 |
 | [source/main/055zzzzzz7-strokes.js](../../../source/main/055zzzzzz7-strokes.js) | 37237 |
 | [source/main/055zzzzzz8-wading.js](../../../source/main/055zzzzzz8-wading.js) | 8460 |
-| [source/main/055zzzzzz9-blows.js](../../../source/main/055zzzzzz9-blows.js) | 51280 |
+| [source/main/055zzzzzz9-blows.js](../../../source/main/055zzzzzz9-blows.js) | 56527 |
 | [source/main/055zzzzzz9b-kneeling.js](../../../source/main/055zzzzzz9b-kneeling.js) | 19275 |
 | [source/main/055zzzzzzb-bury.js](../../../source/main/055zzzzzzb-bury.js) | 56805 |
 | [source/main/055zzzzzzc-lift.js](../../../source/main/055zzzzzzc-lift.js) | 38062 |

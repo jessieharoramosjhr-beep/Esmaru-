@@ -132,11 +132,37 @@
   function stepIn(dt) { if (!M.on || typeof CB === 'undefined' || bmOn || P.hp <= 0 || CB.ex || CB.td) return; const s = CB.swing, e = CB.lock || s && s.tgt111, c = s && s.cls && s.cls.cls;
     if (s && e && !e.dead && !s.hit && s.t < s.wind && (s.kick || c === 'fists' || c === 'dagger') && Math.abs(e.y - P.y) < 1 && !riding() && hypot(e.x - P.x, e.z - P.z) <= s.reach + .35) near(P, e, s.wind - s.t, s.kick ? NEAR.kick : c === 'fists' ? NEAR.fist : NEAR.knife, dt);
     for (let i = 0; i < 2; i++) { const f = i ? CB.engaged : CB.lock, W = f && f._hh31Brawl; if (!W || i && f === CB.lock || W.phase !== 'wind' || f.dead || CB.dodge || W.swapK && !W.swapped) continue; const k = W.attackKind === 'kick', wd = COMBAT_TUNING.atk[k ? 'kick' : W.att || 'strike'].wind, rem = wd - W.t; if (rem < .3 && Math.abs(f.y - P.y) < 1 && hypot(f.x - P.x, f.z - P.z) < 2.25) near(f, P, rem, k ? NEAR.kick : NEAR.fist, dt); } }
+  /* ---------- what a blow does to where they stand ----------
+     A trained punch carries about 26 newton seconds (2.9 kg at 9.1 m/s, Walilko and others 2005, docs/BODY-PHYSICS.md 14): a grown body takes that up as .2 to .4 m/s,
+     a sway or one step back. It was 3 to 6 m/s at once: a man slid 45 cm in a tenth of a second with his feet still, and a Pale One left the ground. Now the step is
+     taken over the time a step takes, and the feet take it (footwork). Animals and the thrown (055zzx) are left as they were. */
+  const BACK = [0, 1, 2, 3].map(() => ({ e: null, x: 0, z: 0, d: 0, t: 0, T: 1 })), person = e => !!(e && e.def && (e.type === 'villager' || e.type === 'husk' || e.type === 'reeve' || e.outlaw || e.cop));
+  function back(e, x, z, d) { let b = BACK[0]; for (let i = 0; i < 4; i++) { const q = BACK[i]; if (q.e === e) { b = q; break; } if (!q.e) b = q; } const l = hypot(x, z) || 1; b.e = e; b.x = x / l; b.z = z / l; b.d = d; b.t = 0; b.T = .28 + d * .5; M.stats.back = d; }
+  /* who the blow finds is noted as it is asked, never asked a second time: the asking itself strikes a rider (011) */
+  const MET = { open: false, e: null, vx: 0, vz: 0, vy: 0, b: 0 };
+  { const old = cbTarget; cbTarget = function () { const e = old.apply(this, arguments); if (MET.open) { MET.open = false; MET.e = e; if (e) { MET.vx = e.vx || 0; MET.vz = e.vz || 0; MET.vy = e.vy || 0; MET.b = e.blockT || 0; } } return e; }; }
+  { const was = cbResolve; cbResolve = function (s) { MET.e = null; MET.open = !!(M.on && s); let r; try { r = was.apply(this, arguments); } finally { MET.open = false; } const e = MET.e; MET.e = null; if (!person(e) || e.hurl16) return r;
+    const vx = MET.vx, vz = MET.vz, vy = MET.vy, b0 = MET.b, dx = (e.vx || 0) - vx, dz = (e.vz || 0) - vz, v = hypot(dx, dz);
+    if (v > .3 && !e.hurl16) { const c = s.cls && s.cls.cls, big = s.heavy || s.master || v > 7.6; e.vx = vx; e.vz = vz; if (e.vy > vy && e.vy > 0) e.vy = vy;
+      back(e, dx, dz, s.kick ? (big ? .60 : .38) : c === 'fists' ? (big ? .32 : .10) : c === 'heavy' ? (big ? .45 : .30) : big ? .22 : .10); }   /* metres [G]: a kick pushes, a fist stops the head, a blade goes in, a club does both */
+    else if (s.cls && s.cls.cls === 'fists' && !s.kick && e.blockT >= .34 && !(b0 >= .34)) back(e, e.x - P.x, e.z - P.z, s.heavy ? .12 : .04);   /* on the raised arms: it rocks them */
+    return r; }; }
+  function backTick(dt) { for (let i = 0; i < 4; i++) { const b = BACK[i], e = b.e; if (!e) continue; if (e.dead || e.hurl16 || e.removed || !(dt > 0)) { if (dt > 0) b.e = null; continue; } const a = b.t / b.T; b.t = min(b.T, b.t + dt); const c = b.t / b.T, m = b.d * (c * c * (3 - 2 * c) - a * a * (3 - 2 * a)); const g = e.onGround; moveBody(e, b.x * m, 0, b.z * m, e.def.w, e.def.h); if (g) e.onGround = true; if (b.t >= b.T) b.e = null; } }
   /* a fist on somebody's raised arms: a dull knock, no clang of metal and no sparks */
   const bare = () => { const s = typeof CB !== 'undefined' && CB.swing; return !!(M.on && s && !s.kick && s.cls && s.cls.cls === 'fists' && !CB.imp105); }, spark = c => c && c[0] > .95 && c[1] > .5 && c[2] < .7;
   { const was = CBS.clang; CBS.clang = function () { return bare() ? CBS.blunt.apply(CBS, arguments) : was.apply(this, arguments); }; }
   { const was = burstCol; burstCol = function (x, y, z, c) { const s = CB.swing; if (M.on && s && (s.kick || bare()) && spark(c)) return; return was.apply(this, arguments); }; }
-  HH.on('combatTick:before', dt => { try { stepIn(dt); } catch (e) { M.err = 'step in ' + e.message; } }, { id: 'blows16/step-in', owner: 'claudeA', order: 40 });
+  HH.on('combatTick:before', dt => { try { backTick(dt); stepIn(dt); } catch (e) { M.err = 'step in ' + e.message; } }, { id: 'blows16/step-in', owner: 'claudeA', order: 40 });
+
+  /* ---------- from one state to the next ----------
+     Everybody but the player went from guard to reeling to guard in one frame. A body gets there: at once when it is struck, in a fifth of a second when it gathers itself. */
+  const EASED = { guard: .20, stagger: .05, hit: .04, block: .10, dodge: .09, evade: .09, punch: .06, kick: .08, wounded: .22 }, FL = ['la', 'lf', 'lz', 'ra', 'rf', 'rz'], GO = new Map();
+  function ease(A, dn, o) { const e = o && o.who119, F = o && o.fight, d = F && EASED[F.st]; if (!M.on || !e || e.type !== 'villager' || o.corpse63 || o.player63 || !dn || dn.uid == null) return; const n = performance.now(); let g = GO.get(dn.uid);
+    if (!d) { if (g) g.st = ''; return; } if (!g) { if (GO.size > 40) for (const [k, v] of GO) if (n - v.at > 4000) GO.delete(k); GO.set(dn.uid, g = { st: '', at: 0, t: 1, d: .1, from: new Float64Array(19), v: new Float64Array(19) }); }
+    const gap = n - g.at, dt = min(.05, gap / 1000), v = g.v, f = g.from; g.at = n; if (gap > 250) { g.st = F.st; g.t = 1; } else if (g.st !== F.st) { g.st = F.st; g.t = 0; g.d = d; f.set(v); } else if (gap > 0) g.t = min(1, g.t + dt / g.d);
+    const k = g.t * g.t * (3 - 2 * g.t), L = A.legs; for (let i = 0; i < 3; i++) { v[i] = A.T1[i] = f[i] + (A.T1[i] - f[i]) * k; v[3 + i] = A.H1[i] = f[3 + i] + (A.H1[i] - f[3 + i]) * k; v[6 + i] = A.P0[1 + i] = f[6 + i] + (A.P0[1 + i] - f[6 + i]) * k; }
+    for (let i = 0; i < 6; i++) { const q = FL[i]; v[9 + i] = A[q] = f[9 + i] + (A[q] - f[9 + i]) * k; } if (L) for (let i = 0; i < 4; i++) v[15 + i] = L[i] = f[15 + i] + (L[i] - f[15 + i]) * k; }
+  HH.on('poseBones:pose', (A, D, dn, o) => { try { ease(A, dn, o); } catch (e) { M.err = 'ease ' + e.message; } }, { id: 'blows16/ease', owner: 'claudeA', order: 118.5 });
 
   /* ---------- hands and feet, solved on the finished body ---------- */
   const V = new Float64Array(3), Q = new Float64Array(3);
@@ -165,8 +191,10 @@
     X[i] += (lx + (back ? -.01 : .05) - X[5] * .8 - X[i]) * w; X[i + 1] += (ly + (back ? .055 : -.03) - (X[0] - GUARD.y) - X[i + 1]) * w; X[i + 2] += (lz + (back ? .04 : .10) - X[6] - (X[3] - GUARD.tp) * .5 - X[i + 2]) * w; }
   /* where the feet want to be, seen from the body: the left one leads */
   const SPOT = [[-.13, -.29, .10], [.16, .31, -.72]], EASY = [[-.10, -.03, .12], [.11, .06, -.16]];
-  function footwork(q, base, K, X) { const sc = hypot(base[0], base[1], base[2]) || 1, yaw = atan2(base[8], base[10]);
-    for (let i = 0; i < 2; i++) { const f = q.foot[i], s = HURT[q.name] ? EASY[i] : FEET[q.name] ? FEET[q.name][i] : SPOT[i], lx = s[0] * K, lz = (s[1] - (i ? 0 : X[I.fs])) * K, tx = base[0] * lx + base[8] * lz + base[12], tz = base[2] * lx + base[10] * lz + base[14], ta = yaw + s[2];
+  /* how far down the cloth round both legs reaches, read once from the mesh: nobody stands sixty centimetres open in a dress to the ground, and the heel came through it */
+  HH.on('buildHuman:filter', r => { try { const D = r && r.D, W = r && r.v; if (D && W && r.stride === 16) { let y = 0; for (let o = 0, e = r.n * 16; o < e; o += 16) if (W[o + 9] < .5 && W[o + 1] < y) y = W[o + 1]; D.strideK16 = 1 - .52 * ss(.50, .85, -y / (D.legLen || .9)); } } catch (e) { M.err = 'hem ' + e.message; } return r; }, { id: 'buildHuman@blows16', owner: 'claudeA', order: 33010 });
+  function footwork(q, base, K, X, D) { const open = D && D.strideK16 || 1; const sc = hypot(base[0], base[1], base[2]) || 1, yaw = atan2(base[8], base[10]);
+    for (let i = 0; i < 2; i++) { const f = q.foot[i], s = HURT[q.name] ? EASY[i] : FEET[q.name] ? FEET[q.name][i] : SPOT[i], lx = s[0] * K, lz = (s[1] - (i ? 0 : X[I.fs])) * K * open, tx = base[0] * lx + base[8] * lz + base[12], tz = base[2] * lx + base[10] * lz + base[14], ta = yaw + s[2];
       if (!q.set) { f.x = tx; f.z = tz; f.a = ta; f.u = 1; continue; }
       let da = ta - f.a; da -= Math.round(da / 6.283185) * 6.283185; const off = hypot(tx - f.x, tz - f.z);
       if (f.u < 1) { f.u = min(1, f.u + q.dt / f.d); const e = f.u * f.u * (3 - 2 * f.u); f.x = f.x0 + (tx - f.x0) * e; f.z = f.z0 + (tz - f.z0) * e; let a = ta - f.a0; a -= Math.round(a / 6.283185) * 6.283185; f.a = f.a0 + a * e; }
@@ -187,7 +215,7 @@
   function solve(L, w, base, D) { const q = CUR; if (!q) return; try { const K = D.H / 1.75, X = q.X;
       { /* the weight goes on to the front foot: the hips travel, the feet do not */ const bx = X[5] * K * q.w, bz = X[6] * K * q.w, x = base[0] * bx + base[8] * bz, z = base[2] * bx + base[10] * bz; L[0][12] += bx; L[0][14] += bz; for (let i = 0; i < 56; i++) if (w[i]) { w[i][12] += x; w[i][14] += z; } }
       q.k += ((q.arms ? 1 : 0) - q.k) * (1 - exp(-q.dt * (q.arms ? 11 : 60))); const l = q.name && (q.name === 'jab' || q.name.endsWith('L')); if (LONG[q.name]) grab(base, X, K, q); const f = !!FEET[q.name]; arm(L, w, base, K, X, 1, q.k * q.w, f || q.name && !l && !HURT[q.name]); arm(L, w, base, K, X, -1, q.k * q.w, f || l);
-      if (q.legs) { footwork(q, base, K, X); leg(L, w, base, D, K, X, q, 0); leg(L, w, base, D, K, X, q, 1); } else q.set = false; } catch (e) { M.err = e.message; } }
+      if (q.legs) { footwork(q, base, K, X, D); leg(L, w, base, D, K, X, q, 0); leg(L, w, base, D, K, X, q, 1); } else q.set = false; } catch (e) { M.err = e.message; } }
   const NOPLANT = [0, 0];
   { const old = rig97Write; rig97Write = function (base, L, D, dn, o, A) { const E = dagger(); if (E && dn && E.e && E.e.v && (dn === E.e.v.dna || dn.uid === E.e.v.dna?.uid) && !(o && o.player63) && !HELD.busy) { HELD.busy = 1; let r; try { r = rig97Write.apply(this, arguments); } finally { HELD.busy = 0; } const l = HM.w[3], m = HM.w[5]; for (let i = 0; i < 3; i++) { HELD.l[i] = l[12 + i]; HELD.r[i] = m[12 + i]; } HELD.t = performance.now(); return r; }
       const q = A && A.blow16; if (!q || !M.on || o && (o.viewmodel63 || o.armsOnly63)) return old.apply(this, arguments);
