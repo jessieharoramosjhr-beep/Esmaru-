@@ -11,7 +11,7 @@
    Research (docs/CLOTHING.md): a man of the 1490s wore his doublet close: laced to the hose at the waist, and cut to it [S]. How many millimetres [G].
    Frame rules: done once for an outfit and a body, when it is first put on; nothing while he is drawn.
    ===================================================================================================================== */
-const TAILOR16 = (() => {
+const TAILOR_WORK16 = () => {
   const api = { fits: 0, ms: 0, err: null }, CELL = .03, NA = 48, BIN = .02;
   /* where a joint belongs: 0 trunk, 1 left arm, 2 right arm, 3 left leg, 4 right leg */
   const LIMB = new Uint8Array(64); for (const b of [3, 4, 16, 18, 19]) LIMB[b] = 1; for (const b of [5, 6, 17, 20, 21]) LIMB[b] = 2; for (const b of [7, 8, 22, 23]) LIMB[b] = 3; for (const b of [9, 10, 24, 25]) LIMB[b] = 4;
@@ -123,4 +123,5 @@ const TAILOR16 = (() => {
     return hide;
   };
   if (typeof window !== 'undefined') window.TAILOR16 = api; return api;
-})();
+};
+const TAILOR16 = TAILOR_WORK16();   /* the same words are sent to a worker for the people made in the creator (055zzz7u), so it may use nothing from outside */

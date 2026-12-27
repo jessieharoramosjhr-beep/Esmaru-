@@ -145,7 +145,11 @@ const MADEDRAW16 = (() => {
   }
   /* 16 bytes a point (place, normal, open sky), then 4 bytes a point (bend, thin, shade of the hair worn, part) */
   function pack(r) { const o = one; if (!r.data) { r.data = new ArrayBuffer(o.n * 20); r.f = new Float32Array(r.data, 0, o.n * 4); r.bytes = new Uint8Array(r.data, 0, o.n * 16); r.b = new Int8Array(r.data); r.k = new Uint8Array(r.data, o.n * 16); r.nor = new Int8Array(o.n * 3); for (let i = 0; i < o.n; i++) { r.b[i * 16 + 15] = o.ao[i]; for (let c = 0; c < 4; c++) r.k[i * 4 + c] = o.fix[i * 32 + 24 + c]; } } normals(r, r.nor); put(r, 0, o.n); }
-  function put(r, a, b) { const { f, pos: P, nor: N } = r, y = r.b; for (let i = a; i < b; i++) { f[i * 4] = P[i * 3]; f[i * 4 + 1] = P[i * 3 + 1]; f[i * 4 + 2] = P[i * 3 + 2]; y[i * 16 + 12] = N[i * 3]; y[i * 16 + 13] = N[i * 3 + 1]; y[i * 16 + 14] = N[i * 3 + 2]; } }
+  function put(r, a, b) { const { f, pos: P, nor: N } = r, y = r.b; for (let i = a; i < b; i++) { f[i * 4] = P[i * 3]; f[i * 4 + 1] = P[i * 3 + 1]; f[i * 4 + 2] = P[i * 3 + 2]; y[i * 16 + 12] = N[i * 3]; y[i * 16 + 13] = N[i * 3 + 1]; y[i * 16 + 14] = N[i * 3 + 2]; } pressed(r, a, b); }
+  /* what the clothes draw in at their edges (MADECLOTHES16, 055zzz7u): { at: which points, by: how far } */
+  function pressed(r, a, b) { const c = r.push; if (!c) return; const f = r.f, q = c.at; for (let k = 0; k < q.length; k++) { const i = q[k]; if (i >= a && i < b) for (let s = 0; s < 3; s++) f[i * 4 + s] += c.by[k * 3 + s]; } }
+  api.push = function (r, c) { r.push = c; if (!r.data || !r.e || !r.e.pb) return; const P = r.glide ? r.glide.now : r.pos, f = r.f; for (let i = 0; i < one.n; i++) for (let s = 0; s < 3; s++) f[i * 4 + s] = P[i * 3 + s]; pressed(r, 0, one.n); refill(r.e.pb, 0, r.bytes); };
+  api.shared = () => one;
 
   /* ---------- eyes, lashes, brows ---------- */
   function eyes(r) {
@@ -431,7 +435,7 @@ const MADEDRAW16 = (() => {
     g.p.set(r.glide ? g.now : r.pos); const E = r.glide ? g.e : r.eyeE; g.E.set(E[0], 0); g.E.set(E[1], 4); g.ms = ms; g.t = -1; r.glide = null; r.next = g;
   }
   function glideStep(r, now) {
-    const g = r.glide, e = r.e; if (g.t < 0) g.t = now; const u0 = (now - g.t) / g.ms, u = u0 >= 1 ? 1 : ss(0, 1, u0), B = r.pos, P = g.now, f = r.f, n = one.n; for (let i = 0; i < n; i++) for (let c = 0; c < 3; c++) { const k = i * 3 + c; f[i * 4 + c] = P[k] = g.p[k] + (B[k] - g.p[k]) * u; }
+    const g = r.glide, e = r.e; if (g.t < 0) g.t = now; const u0 = (now - g.t) / g.ms, u = u0 >= 1 ? 1 : ss(0, 1, u0), B = r.pos, P = g.now, f = r.f, n = one.n; for (let i = 0; i < n; i++) for (let c = 0; c < 3; c++) { const k = i * 3 + c; f[i * 4 + c] = P[k] = g.p[k] + (B[k] - g.p[k]) * u; } pressed(r, 0, n);
     refill(e.pb, 0, r.bytes); for (let s = 0; s < 2; s++) for (let c = 0; c < 4; c++) g.e[s][c] = g.E[s * 4 + c] + (r.eyeE[s][c] - g.E[s * 4 + c]) * u; balls(r, g.e); refill(e.eyeV, 0, r.eyeV); r.pos = P; lashes(r); r.pos = B; refill(e.fineV, 0, r.lash); e.face.eyes = u >= 1 ? r.eyeE : g.e; if (u >= 1) r.glide = null;
   }
   const arrive = r => { if (r.glide) { r.glide.t = 0; r.glide.ms = 1; glideStep(r, 1e9); } };

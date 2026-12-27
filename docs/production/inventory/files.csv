@@ -13,6 +13,7 @@ build.py,root,4326,df48392887b3b623fc8cafca7da90a7ee65fb2cb
 check-assemblies.cjs,root,3917,a9f02c7e8cbb7b584d33e497ec655562559d5f45
 docs/ALVARO-APPEARANCE.md,docs,11970,ad817942175843cbec3176a98eaca8048a454c3a
 docs/ALVARO-VOICE.md,docs,7776,df7f4a7eb3ee3dfbb7716afa13abd314c2ab2ec4
+docs/ARRIVALS-NOTES.md,docs,5110,58723c9b06433688eaa44d741af3691de158eaf4
 docs/AUDIO-RESEARCH.md,docs,26409,329bf866b122754d43831a525d13189cf98727e8
 docs/BITE-NIGHT.md,docs,9562,f3f617cc26679014bdd038557fe7ea769db6f8e3
 docs/BODY-PHYSICS.md,docs,45835,76fba980ec44423e195cefb8c8db0e25a3db5a04
@@ -315,7 +316,7 @@ docs/scripts/open/feet-to-the-sea/Esmaru_Feet_to_the_Sea_Playable_Scene_and_Voic
 docs/scripts/open/feet-to-the-sea/README.md,docs/scripts,2123,4e901b5aced46cf3e3af7cf7e29f11bdd2ebf900
 docs/scripts/open/feet-to-the-sea/dialogue.md,docs/scripts,7783,72f982d2e3aa3fa864899e24525ce169600d0d3a
 docs/scripts/open/feet-to-the-sea/elevenlabs.md,docs/scripts,20027,e3009bd3ecbe07b3c1c11c8b29bbc7ee59b9065c
-docs/unfinished-work.md,docs,16066,943157571d2131dd353ebf1e2574ac14ded2100f
+docs/unfinished-work.md,docs,16315,fa45660be8acf32e64b77aff69b51b2a1f1c8f03
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
 game/audio/READ-ME.txt,game/audio,680,71571d15471c92dc8662b088adc783691a3705e8
 game/audio/amb/MANIFEST.json,game/audio/amb,17279,48549f1831865352721cb38a1ab4a3ccdf040efb
@@ -1208,7 +1209,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,13468228,d7ca6babc6b9bd9c4db673cde47d921ae89760c2
+game/hollow-hearth.js,game,13475840,d7abd7fbf64d13b9ad377ab749961d451a466a8a
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -2366,18 +2367,18 @@ source/main/055zzz6zb-people-hair.js,source/main,8586,0adf6a44dc2786a63e4577e4b1
 source/main/055zzz6zc-beards.js,source/main,19287,b15d00b0301eaed66929a9935961046ac63d2fdb
 source/main/055zzz7-lisuna-body.js,source/main,29376,c1b2e5df47fea5fa5bb572f37881cb1637ea8636
 source/main/055zzz7a-lead-skin.js,source/main,50163,6b28865f3cc2894c59c59b5beae081a29cc9ccf9
-source/main/055zzz7b-people.js,source/main,22636,4bfe42bee0cce7e7943d23b23c68e175e9385165
+source/main/055zzz7b-people.js,source/main,22760,419d6e381092d1447668b610ff35b3c626618b4f
 source/main/055zzz7c-cloth-look.js,source/main,72832,a67e563c153b7702f67313d736710d3cc2ab15b2
-source/main/055zzz7d-dress.js,source/main,147349,6ee1ee1b381336e47a51f371b2d3a676a8ab4169
+source/main/055zzz7d-dress.js,source/main,147570,09908cc604b49164bf560aba4213ca977ef06196
 source/main/055zzz7e-hair-set.js,source/main,9866,9d2450878f8c5ba1eebb395c9824ae4e5652ecbf
 source/main/055zzz7f-made-person.js,source/main,115312,a643a81c8463cec0f481955ad16b65b2c1466ddc
-source/main/055zzz7g-made-draw.js,source/main,77669,20840bb4209468f9eb78f1b6616baaba9168d4b4
+source/main/055zzz7g-made-draw.js,source/main,78343,5107c9c3e117174453249dbb8423421fd78c7571
 source/main/055zzz7h-creator.js,source/main,136177,91ec29d304465fab8b2408076771d79947b2ac35
 source/main/055zzz7i-creator-pages.js,source/main,78363,89f8fe02c3fa396526efed72392234ed105bee74
 source/main/055zzz7j-heirs-face.js,source/main,41216,0f69b2d7b4acfd3761663d1ad50eee7daab61bc2
 source/main/055zzz7k-wear.js,source/main,63756,cde4218f09c442ca8ce35d46e879c2e715bc230d
 source/main/055zzz7l-mateo.js,source/main,44701,8d98a3e0b7a7be9551fc12d6d68129072d3f9dd0
-source/main/055zzz7m-tailor.js,source/main,24681,b9297911399546a78ddd2c493d7afc04715d22b9
+source/main/055zzz7m-tailor.js,source/main,24842,1ff7806ce475d6e5a3b84884c15ef6456ce9c722
 source/main/055zzz7n-beard.js,source/main,82972,131f404b1792ab561cdb2108a03c994c62775b23
 source/main/055zzz7o-hair-grows.js,source/main,14292,e221614c349e9a20fdf9a5b760654460dc1558ba
 source/main/055zzz7p-hair-cuts.js,source/main,33829,57cd3c89973494b97d867391cbb93a26b8af9c6d
@@ -2385,6 +2386,7 @@ source/main/055zzz7q-body-joints.js,source/main,13032,9c220424139fa23a8dba826345
 source/main/055zzz7r-body-hair.js,source/main,33036,5849507d95986334e7beba88f197bdd67778235a
 source/main/055zzz7s-heir-voice.js,source/main,7588,f6c49faa8d2ab51035011d705bc9d96f544eb70f
 source/main/055zzz7t-own-sleeve.js,source/main,8936,5f2b8629ebe486470bea7547a56fc2a30d542926
+source/main/055zzz7u-made-clothes.js,source/main,10895,b8b4d1346d8ed5262cff9f1bca756b122dfd9aad
 source/main/055zzz7v-own-measures.js,source/main,10766,755ddf85e1c5bdbba5627524be96eb95fc25d0bf
 source/main/055zzz8-lisuna-home.js,source/main,6151,c106f7853a70f55d7a4944ec25240c07ecc6df88
 source/main/055zzz9-lisuna-voice.js,source/main,8270,1e65faf453f1fa0551379adecc56ed36ee3833e1
