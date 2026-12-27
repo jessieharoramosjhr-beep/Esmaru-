@@ -127,7 +127,7 @@
      People fight just out of reach and cover the last half metre with the blow itself. Here both stood where they were, anything up to two metres
      apart, and the fist stopped short in the air while the other one reeled. The body now goes in with the wind-up, as far as is needed and as fast as
      a person can, and is there at the contact. Reach, harm and timing are untouched: what was too far to land is still too far. */
-  const NEAR = { fist: .88, kick: 1.02, knife: .95 }, QUICK = 4.6;   /* metres between two standing bodies; m/s of a lunge [G, from a boxer's step of .3 to .6 m] */
+  const NEAR = { fist: .80, kick: 1.00, knife: .95 }, QUICK = 4.6;   /* metres between two standing bodies; m/s of a lunge [G, from a boxer's step of .3 to .6 m] */
   function near(a, b, rem, want, dt) { const dx = b.x - a.x, dz = b.z - a.z, d = hypot(dx, dz), gap = d - want; if (gap < .02 || rem <= 0 || !(dt > 0)) return; const m = min(gap, dt * min(QUICK, gap / max(dt, rem - .015))), x = a.x + dx / d * m, z = a.z + dz / d * m; if (coll(x, a.y + .12, z, .28, 1.5)) return; a.x = x; a.z = z; M.stats.near = (M.stats.near || 0) + m; }
   function stepIn(dt) { if (!M.on || typeof CB === 'undefined' || bmOn || P.hp <= 0 || CB.ex || CB.td) return; const s = CB.swing, e = CB.lock || s && s.tgt111, c = s && s.cls && s.cls.cls;
     if (s && e && !e.dead && !s.hit && s.t < s.wind && (s.kick || c === 'fists' || c === 'dagger') && Math.abs(e.y - P.y) < 1 && !riding() && hypot(e.x - P.x, e.z - P.z) <= s.reach + .35) near(P, e, s.wind - s.t, s.kick ? NEAR.kick : c === 'fists' ? NEAR.fist : NEAR.knife, dt);

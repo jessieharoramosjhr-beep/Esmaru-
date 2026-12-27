@@ -38,29 +38,31 @@ HH.kneel16 = (() => {
   /* ---------- where, and how far along ---------- */
   const at = K.at = new Float64Array(3), S0 = { job: '', act: null, eye: 0, yaw: 0, pitch: 0, x: 0, z: 0, x0: 0, z0: 0, y0: 0, p0: 0, side: 1, top: .27, gone: 9, tEnd: 0 };
   /* the belly of a body that lies, as it really lies; its long axis is where it is not to be knelt */
-  function find(b) { const q = HH.blood16 && HH.blood16.bones.get(Number(b.bodyDNA63 && b.bodyDNA63.uid || b.bodySource63)), B = q && q.lie && q.B; let ax = 0, az = 0;
-    if (B) { at[0] = B[12] * .62 + B[28] * .38; at[1] = B[13] * .62 + B[29] * .38; at[2] = B[14] * .62 + B[30] * .38; ax = B[28] - B[12]; az = B[30] - B[14]; } else { at[0] = b.cx; at[1] = b.y + .12; at[2] = b.cz; } const l = hypot(ax, az); K.ax = l > .05 ? ax / l : 0; K.az = l > .05 ? az / l : 0; }
+  const LIE = new Map(); /* where the bodies near you lie as they are drawn: the prop's own spot can be 60 cm from the belly */
+  HH.on('drawHumanMesh:after', function (dn, a, b, c, x, y, z, yaw, an, mv, t, o) { if (!o || !o.corpse63 || !dn || Math.abs(x - P.x) > 5 || Math.abs(z - P.z) > 5) return; const B = HU.bones; let q = LIE.get(+dn.uid); if (!q) { if (LIE.size > 24) LIE.clear(); LIE.set(+dn.uid, q = new Float64Array(6)); } for (let i = 0; i < 3; i++) { q[i] = B[12 + i]; q[3 + i] = B[28 + i]; } }, { id: 'kneel16/where', owner: 'claudeA', order: 900020 });
+  function find(b) { const B = LIE.get(Number(b.bodyDNA63 && b.bodyDNA63.uid || b.bodySource63)); let ax = 0, az = 0;
+    if (B && hypot(B[0] - b.cx, B[2] - b.cz) < 1.6) { for (let i = 0; i < 3; i++) at[i] = B[i] * .62 + B[3 + i] * .38; ax = B[3] - B[0]; az = B[5] - B[2]; } else { at[0] = b.cx; at[1] = b.y + .12; at[2] = b.cz; } const l = hypot(ax, az); K.ax = l > .05 ? ax / l : 0; K.az = l > .05 ? az / l : 0; }
   function place(tx, tz) { /* beside them, on the side you are already on, square to the belly */
-    let dx = P.x - tx, dz = P.z - tz; const along = dx * K.ax + dz * K.az; if (K.ax || K.az) { dx -= along * K.ax; dz -= along * K.az; if (hypot(dx, dz) < .08) { dx = K.az; dz = -K.ax; } } const l = hypot(dx, dz) || 1, nx = dx / l, nz = dz / l; S0.x0 = P.x; S0.z0 = P.z; S0.y0 = P.yaw; S0.p0 = P.pitch;
-    for (const s of [1, -1]) { const x = tx + nx * REACH * s, z = tz + nz * REACH * s; if (!coll(x, P.y + .12, z, .25, 1.2) && Math.abs((surfY(x, z) ?? P.y) - P.y) < .5) { S0.x = x; S0.z = z; S0.ok = 1; return; } } S0.x = P.x; S0.z = P.z; S0.ok = 0; }
+    let dx = P.x - tx, dz = P.z - tz; const along = dx * K.ax + dz * K.az; if (K.ax || K.az) { dx -= along * K.ax; dz -= along * K.az; if (hypot(dx, dz) < .08) { dx = K.az; dz = -K.ax; } } const l = hypot(dx, dz) || 1, nx = dx / l, nz = dz / l; S0.x0 = P.x; S0.z0 = P.z; S0.y0 = P.yaw; S0.p0 = P.pitch; S0.b0 = typeof BR119 !== 'undefined' && BR119.bodyYaw != null ? BR119.bodyYaw : P.yaw; S0.face = atan2(-(tx - P.x), -(tz - P.z));
+    for (const s of [1, -1]) { const x = tx + nx * REACH * s, z = tz + nz * REACH * s; if (!coll(x, P.y + .12, z, .25, 1.2) && Math.abs((surfY(x, z) ?? P.y) - P.y) < .5) { S0.x = x; S0.z = z; S0.face = atan2(-(tx - x), -(tz - z)); S0.ok = 1; return; } } S0.x = P.x; S0.z = P.z; S0.ok = 0; }
   const turn = (a, b, k) => { let d = b - a; d -= Math.round(d / 6.283185) * 6.283185; return a + d * k; };
   function look(t, tx, ty, tz, u) { /* the eyes go down to the work in the first second; after that they are the player's own */ if (u >= 1) return; const k = ss(0, 1, u), dx = tx - P.x, dz = tz - P.z; P.yaw = turn(S0.y0, atan2(-dx, -dz), k); P.pitch = S0.p0 + (atan2(ty - P.y - P.eye, hypot(dx, dz) || .3) - S0.p0) * k; }
   /* the seconds of the clip: kneeling down always takes as long as it takes; a job half done goes on from the drawing */
   function clock(a) { const d = a.dur || OPEN, k = min(1.2, d * .35), t = a.t; return t < k ? t / k * 1.2 : 1.2 + (t - k) / max(.05, d - k) * (OPEN - 1.2); }
   function tick(dt) { const a = typeof ACT !== 'undefined' && ACT.cur && ACT.cur.palePrepare ? ACT.cur : null;
     if (a) { if (S0.act !== a) { S0.act = a; S0.eye = P.eyeS || P.eye; find(a.palePrepare); place(at[0], at[2]); K.on = 'open'; K.w = 0; }
-      K.t = clock(a); K.w = 1; const u = cl(a.t / .8, 0, 1), k = ss(0, 1, u); if (S0.ok && u < 1) { P.x = S0.x0 + (S0.x - S0.x0) * k; P.z = S0.z0 + (S0.z - S0.z0) * k; } P.vx = P.vz = 0;
+      K.t = clock(a); K.w = 1; const u = cl(a.t / .8, 0, 1), k = ss(0, 1, u); if (S0.ok && u < 1) { P.x = S0.x0 + (S0.x - S0.x0) * k; P.z = S0.z0 + (S0.z - S0.z0) * k; } P.vx = P.vz = 0; if (typeof BR119 !== 'undefined') BR119.bodyYaw = turn(S0.b0, S0.face, k); /* seen from outside, the body turns to them and stays, however you look round */
       const lean = ss(1.4, 1.95, K.t) * (1 - ss(3.8, 4.3, K.t)) * .05; P.eye = S0.eye * (1 - .40 * ss(.05, .9, K.t)) - lean; look(a.t, at[0], at[1] + .1, at[2], a.t / .95); S0.gone = 0; S0.tEnd = K.t; return; }
     if (S0.act) { S0.act = null; S0.gone = 0; } const e = typeof EAT16 !== 'undefined' && EAT16.ST;
     if (e && e.on && e.e && e.ph !== 'dark' && e.ph !== 'after') { const h = e.e.hold63, low = !!(h && h.hog118); if (K.on !== 'feed') { K.on = 'feed'; S0.eye = P.eye; S0.low = low; } if (!low) { K.w = 0; return; }
-      K.t = e.t < 7.2 ? e.t : 5.5 + (e.t - 5.5) % 1.7; K.w = 1; const b = bite(K.t); P.eye = S0.eye * (1 - .42 * ss(0, .8, e.t)) - .20 * b; S0.gone = 0; S0.tEnd = K.t; return; }
+      K.t = e.t < 7.2 ? e.t : 5.5 + (e.t - 5.5) % 1.7; K.w = 1; if (typeof BR119 !== 'undefined' && BR119.bodyYaw != null) BR119.bodyYaw = turn(BR119.bodyYaw, atan2(-(e.e.x - P.x), -(e.e.z - P.z)), min(1, dt * 7)); const b = bite(K.t); P.eye = S0.eye * (1 - .42 * ss(0, .8, e.t)) - .20 * b; S0.gone = 0; S0.tEnd = K.t; return; }
     if (K.on) { /* up again: the clip lets go as the body rises, and the eyes with it */ S0.gone += dt; const k = ss(0, .6, S0.gone); if (S0.eye) P.eye += (S0.eye - P.eye) * min(1, k + dt * 2); K.w = S0.low === false && K.on === 'feed' ? 0 : 1 - k; if (S0.gone >= .6) { if (S0.eye) P.eye = S0.eye; K.on = null; K.w = 0; S0.eye = 0; S0.low = undefined; } } }
   const bite = t => { for (const [s, e] of bites) if (t > s - .3 && t < e) return ss(s - .3, s, t) * (1 - ss(e - .5, e - .1, t)); return 0; };
   HH.on('tick:filter', (r, dt) => { try { if (running && !paused && !inMenu) tick(min(dt || 0, .05)); } catch (x) { K.err = 'tick ' + x.message; } return r; }, { id: 'kneel16/tick', owner: 'claudeA', order: 99445 });
 
   /* ---------- the body as others see it ---------- */
   HH.on('poseBones:pose', (A, D, dn, o) => { if (!K.on || !(K.w > .001) || !o || !dn || o.armsOnly63 || o.viewmodel63 || !o.player63 && dn.uid !== playerDNA().uid) return;
-    try { A.legs = null; o.paleCapturePlant = null; o.paleFeedingGround = false; const f = K.on === 'feed'; M.play(A, o, dn, D, K.on, K.t, K.w, .35); K.stats.frames++;
+    try { A.legs = null; o.paleCapturePlant = null; o.paleFeedingGround = false; if (D && D.legLen) A.P0[0] += (D.legLen - A.P0[0]) * K.w; /* the older pose has already lowered the hips: once is enough */ const f = K.on === 'feed'; M.play(A, o, dn, D, K.on, K.t, K.w, .35); K.stats.frames++;
       if (!f) { /* a look away, over the shoulder and down: this is somebody */ const q = ss(3.85, 4.15, K.t) * (1 - ss(4.5, 4.8, K.t)); A.H1[1] += .62 * q; A.H1[2] += .10 * q; } } catch (x) { K.err = 'pose ' + x.message; } }, { id: 'kneel16/pose', owner: 'claudeA', order: 99450 });
 
   /* ---------- your own hands ----------
