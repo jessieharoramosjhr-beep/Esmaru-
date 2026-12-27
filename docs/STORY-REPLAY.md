@@ -115,8 +115,18 @@ ashore, Make a dry beginning, … Hear what the first night changed). They are l
   on the device only: a backup or another device does not carry them.
 - His replay starts from the player's world as it was, with their own choices so far (the household, the terms).
   It cannot start a step with different earlier choices.
-- Two Steps Out and Lisuna's later days (`HH.whoWakes16`, `HH.twoSteps16`, the other session's modules) are not
-  listed yet. Their own records could be kept the same way (a copy at the night's start).
+- Two Steps Out is listed (The Goat Cliffs) and kept the same way: a copy at the save made as the night starts
+  (`CAMP70.wakes16.live.leg` at its first leg, `HH.twoSteps16.first`); Mission complete once the night's record
+  (`CAMP70.twoSteps16`) is written and she is home. It has no pad test of its own yet. Lisuna's later days are not
+  listed: they have no single start to keep.
+- 27 Dec, moved onto main: Menu now opens the shortcuts hub (048) first, and its Save game would have made a saved
+  moment for slot 7 in any replay (055zp), counting toward the 15 moments all slots share and able to ask to replace
+  one of the player's own. A save by hand is now refused in a replay ("Nothing is saved in a replay"); the world's own
+  saves still keep the replay's slot. The pause's two-page layout (036) moved Start the mission again and Leave the
+  replay to "More" at the bottom; they now stay with Resume.
+- Earlier (27 Dec): `tests/story-mateo.cjs` failed once on a reload's loading screen over the
+  lookout scene, and the test was changed to wait it out. A name clash in the module (two `seen`) stopped the game
+  from building and was found when the work was moved onto main; fixed. Branch `claude/story-replay-17`.
 - Listed since 23 Dec (task #62, Jessie: "yes all story missions"): the first encounter's own walks after the fight,
   Find somewhere safe (flight, under The Third Day), and a new chapter, The Third Night: Return to Ralena (homeward)
   and Leave the village unseen (escape). 055zzzg resumes each from its checkpoint; its defaults stand in for the

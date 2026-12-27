@@ -48,15 +48,30 @@ const server=http.createServer((req,res)=>{
     // A reload in the middle (the island resized, or lost graphics reopened, 055q) shows "Building the landscape" over
     // the scene: wait for the world to be running again before the pad chooses.
     const settled=()=>page.waitForFunction(()=>!document.querySelector('#loadmsg')&&!document.querySelector('#boot110'),null,{timeout:300000});
+    // Menu opens the pause once the world is running and no film or scene holds the screen; a press that lands while
+    // one does is missed, so look at what is on screen and press again.
+    async function menu(sel){
+      for(let i=0;i<4;i++){
+        await until('running&&!inMenu',120000).catch(()=>{});
+        await press(pad.MENU);
+        // Menu opens the shortcuts hub (048); its "Game menu and island notebook" opens the pause.
+        if(await page.getByText('Game menu and island notebook').first().waitFor({state:'visible',timeout:8000}).then(()=>true,()=>false))await pad.choose(page,'^Game menu');
+        if(await page.waitForSelector(sel,{timeout:15000}).then(()=>true,()=>false))return;
+        console.log('  Menu missed; on screen:',JSON.stringify(await J('({running,inMenu,paused,screen:document.querySelector("#screen")?.className,film:!!document.querySelector("#secondKnock video"),scene:!!document.querySelector("#scene69"),text:document.body.innerText.replace(/\\s+/g," ").slice(0,160)})')));
+      }
+      throw new Error('Menu never opened '+sel);
+    }
     async function lookout(tag){
       await settled();
       await ev('void Object.assign(P,HH.shore18.state().watch16,{vx:0,vy:0,vz:0})');
       await page.waitForSelector('#scene69 [data-choice69]',{timeout:90000});
       await settled();await until('running',300000);await page.waitForTimeout(800);
       if(tag)await shot(tag);
-      let ok=await pad.choose(page,'^(Brush away|Nobody goes)','#scene69');
-      if(!ok){console.log('  the pad missed the order once; on screen:',await page.evaluate(()=>document.body.innerText.replace(/\s+/g,' ').slice(0,200)));
-        await settled();await page.waitForSelector('#scene69 [data-choice69]',{timeout:90000});ok=await pad.choose(page,'^(Brush away|Nobody goes)','#scene69')}
+      // The order is two buttons shown on the scene (X: brush the prints away, RB: nobody goes inland), not a list.
+      const picked=()=>page.waitForFunction(()=>!document.querySelector('#scene69 [data-choice69]'),null,{timeout:30000}).then(()=>true,()=>false);
+      await pad.press(page,pad.X);let ok=await picked();
+      if(!ok){console.log('  the pad missed the order once; on screen:',await page.evaluate(()=>document.body.innerText.replace(/\s+/g,' ').slice(0,300)));
+        await settled();await page.waitForSelector('#scene69 [data-choice69]',{timeout:90000});await pad.press(page,pad.X);ok=await picked()}
       assert.ok(ok,'the order to Gil, on the pad');
     }
     await page.goto('http://127.0.0.1:'+server.address().port+'/index.html');
@@ -83,8 +98,7 @@ const server=http.createServer((req,res)=>{
     console.log('kept',JSON.stringify(await J('HH.story16.kept()')));
     // Start → Settings → Story.
     await page.waitForFunction(()=>document.querySelector('#screen')?.classList.contains('hidden'),null,{timeout:60000}).catch(()=>{});
-    await press(pad.MENU);
-    await page.waitForSelector('#screen [data-a=resume]',{timeout:30000});
+    await menu('#screen [data-a=resume]');
     assert.ok(await pad.choose(page,'^Settings','#screen'));
     await page.waitForSelector('#screen #story16set');
     assert.ok(await pad.choose(page,'^Story','#screen'));
@@ -111,10 +125,14 @@ const server=http.createServer((req,res)=>{
     assert.equal(t.replay,true);assert.equal(t.state.run,'m19_lookout');assert.equal(t.state.from.slot,own);
     // His pause in the replay: no saves; Start the mission again and Leave the replay.
     await page.waitForTimeout(1500);
-    await press(pad.MENU);
-    await page.waitForSelector('#screen [data-a=leave19]',{timeout:30000});
+    await menu('#screen [data-a=leave19]');
     assert.equal(await page.locator('#screen [data-a=save], #screen [data-a=title]').count(),0,'no saves in a replay');
     assert.equal(await page.locator('#screen [data-a=again19]').count(),1);
+    // With Resume on the pause's left page (036's layout), not under "More"; Resume first.
+    const prim=await page.evaluate(()=>[...document.querySelectorAll('#screen .p1187prim [data-a],#screen .p1187prim #controllerSetup71')].map(b=>b.dataset.a||b.id));
+    console.log('pause left page',prim.join(' '));
+    assert.equal(prim[0],'resume');assert.ok(prim.includes('again19')&&prim.includes('leave19'),'the replay buttons are with Resume');
+    assert.equal(await ev('saveGame(true)'),false,'a save by hand is refused in a replay');
     await shot('3-replay-pause',false);
     assert.ok(await pad.choose(page,'^Resume','#screen'));
     // Played again: the order, then Mission complete as soon as his chapter moves on.
@@ -141,6 +159,7 @@ const server=http.createServer((req,res)=>{
     assert.equal(t.replay,false);assert.equal(t.state,null);
     assert.deepEqual(t.kept,keptBefore,'a replay keeps nothing');
     if(before!=null)assert.equal(await ev('dayCount'),before);
+    await settled();await until('running',120000);await page.waitForTimeout(1500);
     await shot('6-own-world');
     assert.deepEqual(errors,[]);
     console.log('PASS Mateo\'s chapter in Settings → Story: kept at each step, replayed from its copy, Mission complete, own world untouched');

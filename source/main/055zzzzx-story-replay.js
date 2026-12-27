@@ -31,7 +31,7 @@
      save of their slot in that step. The copy loads into the seventh slot and the game continues it; Mission complete
      once his chapter moves past the step; his pause there swaps the saves for Start the mission again and Leave.
    Hooks: lisunaOpening.poll (made an accessor so the act's poll is wrapped), HH.firstNight.play, HH.islandNight.begin
-   (scene, close), HH.shore18.nightSave, settingsScreen, writeSave, firstEmpty (answers 7 only while a replay starts:
+   (scene, close), HH.shore18.nightSave, settingsScreen, writeSave, saveGame (a save by hand is refused in a replay), firstEmpty (answers 7 only while a replay starts:
    startCampaign70 and 005's startGame gate after 009's resize reload both ask it), 055zzzb's skipLeg, and openPause
    (his pause in a replay). Reads HH.chapter19.stage() at each save of the player's own slot.
    Save: localStorage hh_story16 {slot:{leg,n}} (small), hh_story16_played {missionId:1}, hh_story16_snaps {missionId:time};
@@ -150,6 +150,10 @@ HH.story16=(()=>{
   let launching=false;
   const starting=()=>launching||(curSlot===REPLAY&&!!state()?.run&&!slotUsed(REPLAY));
   { const fe=firstEmpty;firstEmpty=function(){return starting()?REPLAY:fe.apply(this,arguments)}; }
+  // A save by hand in a replay (the shortcuts hub's Save game, 048) would make a saved moment for slot 7 (055zp): it
+  // counts toward the 15 moments every slot shares and could ask to replace one of the player's own. The world's own
+  // saves (saveGame(false)) still keep the replay's slot, so a reload goes on where it was.
+  { const sg=saveGame;saveGame=function(msg){if(msg&&replay()){try{toast('story16','Nothing is saved in a replay. Your own story is as you left it.',3800)}catch(_){}return false}return sg.apply(this,arguments)}; }
   function wipe(){
     const pre=slotKey(REPLAY),shot='hh_shot_'+REPLAY+'_',keys=[];
     try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&(k===pre||k.startsWith(pre+'_')||k.startsWith(shot)))keys.push(k)}}catch(_){}
@@ -639,7 +643,13 @@ ${rp?`<button data-p="leave">Leave the replay<small>${from?.slot?'Back to your o
           const t=scr.querySelector('[data-a=title]'),b=document.createElement('div');
           b.innerHTML=`<button class="btn" data-a="again19">Start the mission again<small>${esc(m.name)}</small></button>`+
             `<button class="btn" data-a="leave19">Leave the replay<small>${from?.slot?'Back to your own game':'Back to the title'}</small></button>`;
-          if(t)t.replaceWith(...b.children);else scr.querySelector('.panel')?.append(...b.children);
+          // Marked as laid out, so the pause's two-page layout (036, pauseLayout1187, run again after a tick) leaves them
+          // with Resume instead of moving them to "More".
+          for(const x of b.children)x.dataset.p1187='1';
+          if(t)t.replaceWith(...b.children);else (scr.querySelector('.p1187prim')||scr.querySelector('.panel'))?.append(...b.children);
+          // Its sort (at 0 and 160 ms) puts buttons it does not know first: put them back under Resume and Settings.
+          const down=()=>{const pr=scr.querySelector('.p1187prim');if(pr)for(const a of ['again19','leave19']){const x=pr.querySelector('[data-a='+a+']');if(x)pr.append(x)}};
+          setTimeout(down,40);setTimeout(down,220);
           const oc=scr.onclick;
           scr.onclick=function(e){
             const x=e.target.closest('[data-a=again19],[data-a=leave19]');
