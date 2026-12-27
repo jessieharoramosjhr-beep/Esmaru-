@@ -22,6 +22,7 @@
 | [tests/boardwalk-ruins.cjs](../../../tests/boardwalk-ruins.cjs) | 15998 |
 | [tests/body-controls.cjs](../../../tests/body-controls.cjs) | 13011 |
 | [tests/bowl-and-knot.cjs](../../../tests/bowl-and-knot.cjs) | 10662 |
+| [tests/bury.cjs](../../../tests/bury.cjs) | 25494 |
 | [tests/canoe-bail.cjs](../../../tests/canoe-bail.cjs) | 9100 |
 | [tests/cap.cjs](../../../tests/cap.cjs) | 2357 |
 | [tests/capture-pets-review.cjs](../../../tests/capture-pets-review.cjs) | 5671 |
@@ -88,6 +89,8 @@
 | [tests/landing-crawl.cjs](../../../tests/landing-crawl.cjs) | 19327 |
 | [tests/landing-shot.cjs](../../../tests/landing-shot.cjs) | 1231 |
 | [tests/landing-ways.cjs](../../../tests/landing-ways.cjs) | 24539 |
+| [tests/last-line-parts.cjs](../../../tests/last-line-parts.cjs) | 13175 |
+| [tests/last-line.cjs](../../../tests/last-line.cjs) | 7255 |
 | [tests/lens-plants.cjs](../../../tests/lens-plants.cjs) | 2316 |
 | [tests/lisuna-audio.cjs](../../../tests/lisuna-audio.cjs) | 1965 |
 | [tests/lisuna-body.cjs](../../../tests/lisuna-body.cjs) | 9372 |
@@ -115,6 +118,7 @@
 | [tests/night-eyes.cjs](../../../tests/night-eyes.cjs) | 15211 |
 | [tests/night-score.cjs](../../../tests/night-score.cjs) | 10645 |
 | [tests/npc-paths.cjs](../../../tests/npc-paths.cjs) | 9944 |
+| [tests/one-sea.cjs](../../../tests/one-sea.cjs) | 5542 |
 | [tests/only-words-mateo.cjs](../../../tests/only-words-mateo.cjs) | 14557 |
 | [tests/only-words-supper.cjs](../../../tests/only-words-supper.cjs) | 7400 |
 | [tests/only-words.cjs](../../../tests/only-words.cjs) | 11377 |
@@ -158,6 +162,7 @@
 | [tests/smoke.cjs](../../../tests/smoke.cjs) | 5401 |
 | [tests/smooth-frame.cjs](../../../tests/smooth-frame.cjs) | 6800 |
 | [tests/spoken-pages.cjs](../../../tests/spoken-pages.cjs) | 8755 |
+| [tests/step-clock.js](../../../tests/step-clock.js) | 2383 |
 | [tests/stone-check.cjs](../../../tests/stone-check.cjs) | 4275 |
 | [tests/story-replay-more.cjs](../../../tests/story-replay-more.cjs) | 7052 |
 | [tests/story-replay.cjs](../../../tests/story-replay.cjs) | 13008 |

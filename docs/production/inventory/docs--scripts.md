@@ -4,7 +4,7 @@
 
 | Path | Bytes |
 |---|---:|
-| [docs/scripts/README.md](../../scripts/README.md) | 4109 |
+| [docs/scripts/README.md](../../scripts/README.md) | 4521 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/Esmaru_A_Broken_Thread_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/a-broken-thread/Esmaru_A_Broken_Thread_Playable_Scene_and_Voice_Lines.docx) | 131315 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/README.md](../../scripts/lisuna/day-01/a-broken-thread/README.md) | 805 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/dialogue.md](../../scripts/lisuna/day-01/a-broken-thread/dialogue.md) | 1771 |
@@ -84,6 +84,11 @@
 | [docs/scripts/lisuna/open/the-hungry-men/README.md](../../scripts/lisuna/open/the-hungry-men/README.md) | 2628 |
 | [docs/scripts/lisuna/open/the-hungry-men/dialogue.md](../../scripts/lisuna/open/the-hungry-men/dialogue.md) | 10137 |
 | [docs/scripts/lisuna/open/the-hungry-men/elevenlabs.md](../../scripts/lisuna/open/the-hungry-men/elevenlabs.md) | 33107 |
+| [docs/scripts/lisuna/open/the-last-line/Esmaru_The_Last_Line_ElevenLabs_for_iPhone.docx](../../scripts/lisuna/open/the-last-line/Esmaru_The_Last_Line_ElevenLabs_for_iPhone.docx) | 43109 |
+| [docs/scripts/lisuna/open/the-last-line/Esmaru_The_Last_Line_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/open/the-last-line/Esmaru_The_Last_Line_Playable_Scene_and_Voice_Lines.docx) | 56261 |
+| [docs/scripts/lisuna/open/the-last-line/README.md](../../scripts/lisuna/open/the-last-line/README.md) | 4389 |
+| [docs/scripts/lisuna/open/the-last-line/dialogue.md](../../scripts/lisuna/open/the-last-line/dialogue.md) | 6410 |
+| [docs/scripts/lisuna/open/the-last-line/elevenlabs.md](../../scripts/lisuna/open/the-last-line/elevenlabs.md) | 17337 |
 | [docs/scripts/mateo/ash-vale/four-men/Esmaru_Four_Men_Playable_Scene_and_Codex_Brief.docx](../../scripts/mateo/ash-vale/four-men/Esmaru_Four_Men_Playable_Scene_and_Codex_Brief.docx) | 566689 |
 | [docs/scripts/mateo/ash-vale/four-men/README.md](../../scripts/mateo/ash-vale/four-men/README.md) | 2426 |
 | [docs/scripts/mateo/ash-vale/four-men/castilian-sounds.md](../../scripts/mateo/ash-vale/four-men/castilian-sounds.md) | 10541 |
@@ -101,3 +106,8 @@
 | [docs/scripts/mateo/voyage/what-did-he-say/README.md](../../scripts/mateo/voyage/what-did-he-say/README.md) | 2731 |
 | [docs/scripts/mateo/voyage/what-did-he-say/castilian-sounds.md](../../scripts/mateo/voyage/what-did-he-say/castilian-sounds.md) | 9840 |
 | [docs/scripts/mateo/voyage/what-did-he-say/dialogue.md](../../scripts/mateo/voyage/what-did-he-say/dialogue.md) | 5912 |
+| [docs/scripts/open/feet-to-the-sea/Esmaru_Feet_to_the_Sea_ElevenLabs_for_iPhone.docx](../../scripts/open/feet-to-the-sea/Esmaru_Feet_to_the_Sea_ElevenLabs_for_iPhone.docx) | 44229 |
+| [docs/scripts/open/feet-to-the-sea/Esmaru_Feet_to_the_Sea_Playable_Scene_and_Voice_Lines.docx](../../scripts/open/feet-to-the-sea/Esmaru_Feet_to_the_Sea_Playable_Scene_and_Voice_Lines.docx) | 55347 |
+| [docs/scripts/open/feet-to-the-sea/README.md](../../scripts/open/feet-to-the-sea/README.md) | 2123 |
+| [docs/scripts/open/feet-to-the-sea/dialogue.md](../../scripts/open/feet-to-the-sea/dialogue.md) | 7783 |
+| [docs/scripts/open/feet-to-the-sea/elevenlabs.md](../../scripts/open/feet-to-the-sea/elevenlabs.md) | 20027 |

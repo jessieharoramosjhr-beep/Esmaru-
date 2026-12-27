@@ -76,3 +76,5 @@
 | [tools/briefs/update-2026-12-26d-rooms.json](../../../tools/briefs/update-2026-12-26d-rooms.json) | 6546 |
 | [tools/briefs/update-2026-12-26e-captions.json](../../../tools/briefs/update-2026-12-26e-captions.json) | 2220 |
 | [tools/briefs/update-2026-12-26f-diegos-hand.json](../../../tools/briefs/update-2026-12-26f-diegos-hand.json) | 1792 |
+| [tools/briefs/update-2026-12-26f-last-line.json](../../../tools/briefs/update-2026-12-26f-last-line.json) | 5816 |
+| [tools/briefs/update-2026-12-26h-bury.json](../../../tools/briefs/update-2026-12-26h-bury.json) | 7473 |
