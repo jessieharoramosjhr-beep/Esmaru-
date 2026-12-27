@@ -1,71 +1,63 @@
 #!/usr/bin/env node
-// Checks sentences in Saro, Tálo or Hiromb word by word against the dictionary and the brief's rules.
-//   node tools/tongues/check.cjs                          check the brief's own sentences, sentences.txt and grown.txt
-//   node tools/tongues/check.cjs saro "Ndoli baa?" ...    check text given on the command line
-//   node tools/tongues/check.cjs --script what-name       check every such line of tools/scripts/missions/what-name.py
-// A word passes when it is in the dictionary, is a name, or is built from a dictionary word with that tongue's own endings.
-// The sound rules are the brief's too. It does not judge grammar beyond the endings, or tone of voice. Exit code 1 on a fault.
+// The word, grammar and sentence checker for every language in Esmaru. Guide: docs/LANGUAGE-CHECKERS.md
+//   node tools/tongues/check.cjs saro "Mi taa teeli ngiri. | I saw water."   one sentence, with its English after a bar
+//   node tools/tongues/check.cjs saro --file lines.txt                      a file of them, one to a line
+//   node tools/tongues/check.cjs --script the-names-on-the-list             every such line of a script in tools/scripts/missions
+//   node tools/tongues/check.cjs --word "friend"                            the word for an idea in every language, or that it is missing
+//   node tools/tongues/check.cjs                                            everything: the brief, sentences.txt, grown.txt
+//   … --short    only what needs a look        … --save    keep new forms (root + endings) for the dictionary
+//   node tools/tongues/check.cjs --approve saro wuusulende …                 Jessie has said yes to these words (or: --approve all)
+// Languages: saro talo hiromb bigbaka nasi tolvaana, and keilan, which is handed to its own checker (tools/keilan).
+// Answers: RIGHT, LOOK, WRONG or CAN'T TELL, with a word-for-word reading and the reason. Exit code 1 on WRONG, CAN'T TELL or a bad new word.
 'use strict';
-const T = require('./lib.cjs'), fs = require('fs'), path = require('path');
-const LEX = {}; const nm = {};
-for (const t of T.GROW) {
-  const S = LEX[t] = new Map(), put = (k, g) => { k = T.norm(k); if (k && !S.has(k)) S.set(k, g); };
-  for (const w of T.words(t)) { put(w.word.replace(/[?.!]/g, ''), w.gloss); }
-  for (const w of T.words(t)) for (const p of w.word.split(/\s+/)) put(p.replace(/[?.!,]/g, ''), w.gloss);
-  const N = T.NAMES[{ saro: 'ndasaro', talo: 'talowe', hiromb: 'hirombe' }[t]]; nm[t] = new Set();
-  for (const s of 'fm') for (const n of Object.keys(N[s])) nm[t].add(T.norm(n)); for (const c of N.clans) c.split('-').forEach(p => nm[t].add(T.norm(p)));
-  for (const n of ['Jessie', 'Mateo', 'Yusuf', 'Ndambi', 'Bilaad']) nm[t].add(T.norm(n));
-}
-/* place names and a few whole forms the brief itself uses inside its sentences */
-nm.talo.add(T.norm('Àsu')); ['jandor', 'lamba'].forEach(n => nm.saro.add(n)); nm.hiromb.add('pelu');
+const T = require('./lib.cjs'), G = require('./grammar.cjs'), fs = require('fs'), path = require('path');
+const TONGUES = [...G.ALL, 'keilan'];
 
-const SAROEND = { yo: 'plural', ndo: 'keeper of', ma: 'she or he of', li: 'small', be: 'rich in', ya: 'the quality of', ke: 'like', ye: 'son of', ru: 'lord of', e: 'the praise call', 'ndé': 'who always does' };
-const PREF = ['a', 'bi', 'ka', 'tu', 'ma', 'i', 'si', 'e', 'de', 'fu', 'hu', 'di', 'ho', 'ko', 'nga', 'ngu'];
-function hiro(k, S) {
-  if (S.has(k)) return S.get(k);
-  const stem = x => { if (S.has(x)) return S.get(x); if (S.has('-' + x)) return S.get('-' + x); /* the brief writes kador, “strong”, with the o of its own noun: -dar */ if (x === 'dor') return S.get('-dar'); /* a noun whose prefix changes: katon, tuton */ for (const p of PREF) if (S.has(p + x) && x.length > 2) return S.get(p + x); return null; };
-  const verb = x => { let y = x, end = []; for (const [e, g] of [['ën', 'I saw it'], ['ok', 'I heard it'], ['um', 'the ancestors say so']]) if (y.endsWith(e) && y.length > e.length + 1) { const q = y.slice(0, -e.length); const r = tense(q); if (r) return r + ' + ' + g; } return tense(y); };
-  const tense = y => { let r = stem(y); if (r) return r; for (const [e, g] of [['et', 'did'], ['ar', 'will']]) if (y.endsWith(e)) { r = stem(y.slice(0, -2)); if (r) return r + ' + ' + g; } return null; };
-  let r = verb(k); if (r) return r;
-  for (const p of PREF) if (k.startsWith(p)) { r = verb(k.slice(p.length)); if (r) return p + '- + ' + r; }
-  return null;
-}
-function word(t, w) {
-  const S = LEX[t]; let k = T.norm(w); if (S.has(k)) return S.get(k); if (nm[t].has(k)) return 'a name';
-  if (k.includes('-')) { const ps = k.split('-').map(p => p && (word(t, p) || (t === 'saro' && SAROEND[p]) || (t === 'hiromb' && PREF.includes(p) && p))); if (ps.every(Boolean)) return ps.join(' + '); }
-  if (t === 'saro') { for (const e in SAROEND) if (k.endsWith(e)) { const b = word(t, k.slice(0, -e.length)); if (b && k.length > e.length + 1) return b + ' + ' + SAROEND[e]; } if (k.startsWith('nda')) { const b = S.get(k.slice(3)); if (b) return 'people of ' + b; } }
-  if (t === 'talo') { if (k.endsWith('we')) { const b = word(t, k.slice(0, -2)); if (b) return b + ' + people'; } if (/^[àò]/.test(k)) { const b = S.get(k.slice(1)); if (b) return b + (k[0] === 'à' ? ', a thing made by it' : ', the person who does it'); } }
-  if (t === 'hiromb') return hiro(k, S);
-  return null;
-}
-/* the sounds each tongue has, and how its syllables are put together */
+/* the sounds each tongue has, and how its syllables are put together: for words made since the brief [S] */
 const SOUND = {
   saro: /^(?:(?:mb|nd|ng|nj|ny|[bdfgjklmnrstwy])?(?:aa|ee|ii|oo|uu|[aeiou])é?)+n?$/,
   talo: /^(?:(?:gb|kp|[bdfgklmnpstwy])?[aeiouàèìòùáéíóú](?:n(?=[dt]))?)+$/,
   hiromb: /^(?:(?:ng|[bdfhklmnprstwy])?[aeiouë](?:ng(?![aeiouë])|[mnlrkptsbwy](?![aeiouë]))?)+$/ };
-const soundOK = (t, w) => w.split(/[\s]+/).every(p => { p = T.norm(p).replace(/^-|[?.!,]/g, ''); return !p || p === 'ń' || p === 'ka' || SOUND[t].test(t === 'saro' ? p.replace(/é/g, 'e') : p); });
+const soundOK = (t, w) => !SOUND[t] || w.split(/\s+/).every(p => { p = T.norm(p).replace(/^-|[?.!,]/g, ''); return !p || p === 'ń' || p === 'ka' || SOUND[t].test(t === 'saro' ? p.replace(/é/g, 'e') : p); });
 
-function check(t, text) {
-  const bad = [], read = [];
-  for (const raw of text.replace(/[“”"—:;!?.,…()]/g, ' ').split(/\s+/)) { if (!raw) continue; const g = word(t, raw); read.push(raw + ' = ' + (g || '???').split(';')[0]); if (!g) bad.push(raw); }
-  return { bad, read };
+const used = new Map();
+function show(r, short) {
+  if (short && r.verdict === 'RIGHT') return; const P = r.parts;
+  console.log('\n[' + r.verdict + '] ' + T.NAME[r.tongue] + ': ' + r.say + (r.english ? '   =   ' + r.english : ''));
+  console.log('  word for word: ' + P.map(p => p.reads || '(' + p.unknown.join(', ') + '?)').join('  //  '));
+  for (const p of P) { for (const x of p.unknown) console.log('  not in the dictionary: “' + x + '”'); for (const x of p.hints) console.log('  maybe: ' + x); for (const x of p.wrong) console.log('  WRONG: ' + x); for (const x of p.look) console.log('  look: ' + x); for (const x of p.notes || []) console.log('  note: ' + x); }
+  const m = r.meaning; if (!m) return; for (const x of m.bad) console.log('  WRONG: ' + x); for (const x of m.look) console.log('  look: ' + x); for (const x of m.notes) console.log('  note: ' + x);
+  if (m.missing.length) { console.log('  only in the English: ' + m.missing.join(', ')); for (const w of m.missing) { const f = G.find(w)[r.tongue]; if (f && f.length && f.length < 4) console.log('     ' + w + ': ' + f.map(x => x.word).join(', ')); } }
+  if (m.extra.length) console.log('  only in the ' + T.NAME[r.tongue] + ': ' + m.extra.join(', '));
 }
-module.exports = { check, word, soundOK };
+function check(t, text, en) { const r = G.line(t, text, en || null); if (t !== 'keilan') for (const p of r.parts) for (const x of p.tokens) if (x.ends && x.ends.length && x.root !== T.norm(x.raw) && !x.kinds.has('name')) { const k = t + '|' + T.norm(x.raw); if (!used.has(k)) used.set(k, { t, w: T.norm(x.raw), gloss: [G.short(x.gloss[0].g), ...x.ends].join(' + '), seen: r.say, ok: r.verdict === 'RIGHT' || r.verdict === 'LOOK' }); } return r; }
+function save() { const F = T.forms, had = new Set(TONGUES.flatMap(t => (F[t] || []).map(f => t + '|' + f.word))), now = []; for (const u of used.values()) if (u.ok && !had.has(u.t + '|' + u.w)) { (F[u.t] = F[u.t] || []).push({ word: u.w, gloss: u.gloss, seen: u.seen }); now.push(u.w); }
+  for (const t in F) F[t].sort((a, b) => a.word.localeCompare(b.word)); fs.writeFileSync(path.join(__dirname, 'forms.json'), JSON.stringify(F, null, 1) + '\n'); console.log('\nsaved for the dictionary: ' + (now.length ? now.join(', ') : 'nothing new')); }
+
+/* new words: the tongue’s own sounds, one meaning each, no two alike */
+function newWords() {
+  const out = [];
+  for (const t of T.GROW) { const old = new Map(T.words(t).filter(w => !['grown', 'approved'].includes(w.from)).map(w => [T.norm(w.word), w])), seen = new Map();
+    for (const g of T.grown) { if (g.tongue !== t) continue; const k = T.norm(g.word), o = old.get(k); if (!soundOK(t, g.word)) out.push(T.NAME[t] + ' ' + g.word + ' breaks the sound rules'); if (o) out.push(T.NAME[t] + ' ' + g.word + ' is already “' + o.gloss + '”'); if (seen.has(k)) out.push(T.NAME[t] + ' ' + g.word + ' was made twice: ' + seen.get(k) + ' and ' + g.gloss); seen.set(k, g.gloss); } }
+  return out;
+}
+/* every line of a script that is in one of the tongues, with its English */
+function script(name) {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'missions', name + '.py'), 'utf8'), out = [], by = n => Object.keys(T.NAME).find(k => T.NAME[k] === n);
+  for (const l of src.split('\n')) { const c = l.split(' | '); if (c.length < 7) continue; const m = l.match(/lang=(Saro|Tálo|Hiromb|Bigbaka|Vaana Nasi|Tolvaana)/); if (m) out.push([by(m[1]), c[2].replace(/[{}]/g, ''), c[3].replace(/\*/g, '')]); else for (const q of c[2].matchAll(/\{(Saro|Tálo|Hiromb|Bigbaka|Vaana Nasi|Tolvaana):([^}]+)\}/g)) out.push([by(q[1]), q[2], null]); if (/\S/.test(c[2]) && !/lang=/.test(l)) out.push(['keilan', c[2], c[3]]); }
+  return out;
+}
+module.exports = { check, soundOK, script, newWords };
 if (require.main !== module) return;
 
-const A = process.argv.slice(2); let faults = 0, n = 0;
-const say = (t, s, en, loud) => { n++; const r = check(t, s); if (r.bad.length) { faults++; console.log('NOT IN THE DICTIONARY  ' + T.NAME[t] + ': ' + s + '  →  ' + r.bad.join(', ')); } else if (loud) console.log('ok  ' + T.NAME[t] + ': ' + s + (en ? '  (' + en + ')' : '') + '\n      ' + r.read.join(' · ')); };
-if (A[0] === '--script') {
-  const src = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'missions', A[1] + '.py'), 'utf8');
-  for (const l of src.split('\n')) { const m = l.match(/lang=(Saro|Tálo|Hiromb)/), c = l.split(' | '); if (m && c.length > 6) say(Object.keys(T.NAME).find(k => T.NAME[k] === m[1]), c[2].replace(/[{}]/g, ''), c[3], true); }
-} else if (A.length) { if (!LEX[A[0]]) throw Error('first word: saro, talo or hiromb'); A.slice(1).forEach(s => say(A[0], s, '', true)); }
-else {
-  for (const t of T.GROW) { const S = T.L.say[t]; for (const k of ['phrase', 'proverb', 'insult', 'curse']) for (const [s] of S[k]) say(t, s); for (const k of ['song', 'prayer']) for (const [s] of S[k][1]) say(t, s); }
-  const b = faults, m = n; for (const s of T.sentences) say(s.tongue, s.say, s.en, A.length);
-  /* a new word must have the tongue's sounds and must not already mean something else */
-  const old = {}; for (const t of T.GROW) old[t] = new Map(T.words(t).filter(w => w.from !== 'grown').map(w => [T.norm(w.word), w]));
-  for (const g of T.grown) { if (!soundOK(g.tongue, g.word)) { faults++; console.log('BREAKS THE SOUND RULES  ' + T.NAME[g.tongue] + ': ' + g.word); } const o = old[g.tongue].get(T.norm(g.word)); if (o) { faults++; console.log('ALREADY A WORD  ' + T.NAME[g.tongue] + ': ' + g.word + ' is “' + o.gloss + '”'); } }
-  for (const t of T.GROW) { const seen = new Map(); for (const g of T.grown) if (g.tongue === t) { const k = T.norm(g.word); if (seen.has(k)) { faults++; console.log('MADE TWICE  ' + g.word + ': ' + seen.get(k) + ' and ' + g.gloss); } seen.set(k, g.gloss); } }
-  console.log(m + ' sentences from the brief, ' + b + ' not read; ' + (n - m) + ' new sentences; ' + T.grown.length + ' new words; ' + faults + ' faults');
-}
-process.exit(faults ? 1 : 0);
+let A = process.argv.slice(2); const flag = f => { const n = A.includes(f); A = A.filter(a => a !== f); return n; }, keep = flag('--save'), short = flag('--short');
+if (A[0] === '--word') { const f = G.find(A.slice(1).join(' ')); for (const t in f) console.log(T.NAME[t].padEnd(11) + (f[t].length ? f[t].map(w => w.word + ' (' + w.gloss + (w.made ? '; ' + w.made : '') + ')').slice(0, 6).join(' · ') : '— no word yet')); process.exit(0); }
+if (A[0] === '--approve') { const P = T.approved, all = A[1] === 'all', t = A[1], want = A.slice(2).map(T.norm); if (!all && !T.GROW.includes(t)) throw Error('--approve saro|talo|hiromb word …, or --approve all'); let n = 0;
+  for (const g of T.grown) if (all || (g.tongue === t && want.includes(T.norm(g.word)))) { const L = P[g.tongue] = P[g.tongue] || []; if (!L.includes(T.norm(g.word))) { L.push(T.norm(g.word)); n++; } } fs.writeFileSync(path.join(__dirname, 'approved.json'), JSON.stringify(P, null, 1) + '\n'); console.log(n + ' words approved. Now: node tools/tongues/build.cjs --pdf'); process.exit(0); }
+let lines = [], bad = [], everything = false;
+if (A[0] === '--script') lines = script(A[1]);
+else if (A.length) { const t = A[0]; if (!TONGUES.includes(t)) throw Error('first the language: ' + TONGUES.join(', ')); lines = (A[1] === '--file' ? fs.readFileSync(A[2], 'utf8').split('\n') : A.slice(1)).filter(x => x.trim()).map(x => { const [a, b] = x.split(/\s*\|\s*/); return [t, a.trim(), b || null]; }); }
+else { everything = true; for (const t of G.ALL) { const S = T.L.say[t]; if (S) for (const k of ['phrase', 'proverb', 'insult', 'curse', 'song', 'prayer']) for (const [a, b] of k === 'song' || k === 'prayer' ? S[k][1] : S[k]) lines.push([t, a, b]); } for (const p of T.CONTACT.creole.phrases) lines.push(['tolvaana', p.k, p.en]); for (const s of T.sentences) lines.push([s.tongue, s.say, s.en]); bad = newWords(); }
+const R = lines.map(l => check(...l)).filter(r => !(everything && G.KNOWN.has(r.say))), n = {}; R.forEach(r => { n[r.verdict] = (n[r.verdict] || 0) + 1; show(r, short || everything); }); bad.forEach(b => console.log('NEW WORD: ' + b));
+console.log('\n' + R.length + ' lines: ' + Object.entries(n).map(([k, v]) => k + ' ' + v).join(', ') + (everything ? '; ' + T.grown.length + ' new words, ' + bad.length + ' faults' : '')); if (keep) save();
+process.exit(bad.length || n.WRONG || n["CAN'T TELL"] ? 1 : 0);

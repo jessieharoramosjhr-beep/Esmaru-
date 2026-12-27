@@ -30,6 +30,9 @@ function rows(f) {
 const grown = []; for (const { group, c } of rows('grown.txt')) { if (c.length !== 4) throw Error('grown.txt needs four columns: ' + c[0]); GROW.forEach((t, i) => { const k = c[i + 1].indexOf(' = '); if (k < 0) throw Error('no "= how it is made": ' + c[i + 1]); grown.push({ tongue: t, word: c[i + 1].slice(0, k), gloss: c[0], made: c[i + 1].slice(k + 3), group }); }); }
 const sentences = rows('sentences.txt').map(({ group, c }) => { if (c.length !== 4 || !NAME[c[0]]) throw Error('sentences.txt: ' + c.join(' | ')); return { group, tongue: c[0], say: c[1], en: c[2], note: c[3] }; });
 
+/* words Jessie has said yes to, and words built from a root and endings that a checked sentence has used */
+const json = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, f), 'utf8')); } catch (_) { return d; } };
+const approved = json('approved.json', {}), forms = json('forms.json', {});
 const norm = s => s.normalize('NFC').toLowerCase().replace(/[‑]/g, '-');
 /* every word of a tongue: { word, gloss, from: 'brief' | 'culture' | 'grown', made } */
 function words(t) {
@@ -40,7 +43,7 @@ function words(t) {
   for (const [w, g] of L.extra[t] || []) add(w, (FIX[t] || {})[w] || g, 'culture', '');
   /* Keilan has its own tools and more words than the brief: KEILAN72's and the ones Jessie approved since */
   if (t === 'keilan') { const K = require('../keilan/lexicon.json').words, A = require('../keilan/additions.json').words; for (const w in K) if (!seen.has(norm(w))) add(w, K[w].gloss, 'culture', ''); for (const w in A) if (!seen.has(norm(w))) add(w, A[w].gloss, A[w].status === 'approved' ? 'culture' : 'grown', A[w].made || ''); }
-  for (const g of grown) if (g.tongue === t) add(g.word, g.gloss, 'grown', g.made);
+  for (const g of grown) if (g.tongue === t) add(g.word, g.gloss, (approved[t] || []).includes(norm(g.word)) ? 'approved' : 'grown', g.made);
   return out;
 }
-module.exports = { L, NAMES, BIGN, CONTACT, GROW, NAME, grown, sentences, words, norm };
+module.exports = { approved, forms, L, NAMES, BIGN, CONTACT, GROW, NAME, grown, sentences, words, norm };

@@ -518,6 +518,14 @@ The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river: millet
 | **yoowa** | many, much |  |
 | **yoowa baa** | how many? |  |
 
+## Words with their endings
+
+Built from a word above and saved by the checker the first time a checked sentence used them.
+
+| Saro | Built from | First used in |
+|---|---|---|
+| **kooye-e** | ancestor + ! | Kooye-e, nje jorongiri: ngoo! |
+
 ## English to Saro
 
 ### A (English)

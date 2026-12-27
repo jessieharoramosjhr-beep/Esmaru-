@@ -546,6 +546,28 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **yus** | curse |  |
 | **yut** | weep |  |
 
+## Words with their endings
+
+Built from a word above and saved by the checker the first time a checked sentence used them.
+
+| Hiromb | Built from | First used in |
+|---|---|---|
+| **abënetën** | see + did + I saw it | Ambaru abënetën ay. |
+| **abënetum** | see + did + the ancestors say so | Ambaru abënetum biy. |
+| **adahetën** | put + did + I saw it | Aninka ni adahetën ipel ten hohon ay, |
+| **ahelum** | live + the ancestors say so | Hilu ahelum ten ham. |
+| **ahesar** | take + will | Ambaru ahesar ham! |
+| **ahesum** | take + the ancestors say so | Ambaru anelum, Ambaru ahesum. |
+| **akaket** | sell + did | Aleb ano akaket ni. |
+| **aneletok** | give + did + I heard it | Aninka ni aneletok ni kahin kani. |
+| **anelum** | give + the ancestors say so | Ambaru anelum, Ambaru ahesum. |
+| **bënar** | see + will | Ahoran sem bënar ham. |
+| **helar** | live + will | Hilu sem helar ten ipel ham! |
+| **ihelën** | live + I saw it | ipel ihelën ten funam. |
+| **kabamën** | be + I saw it | Kalum ham kabamën kalum ni. |
+| **kaduret** | lose + did | Kambor kano kaduret fuyektu. |
+| **solar** | sing + will | nikun solar, nikun solar. |
+
 ## English to Hiromb
 
 ### A (English)
@@ -1231,7 +1253,7 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **Rak, fëk.** | Come, sit. (welcome) |
 | **Malon kin ham.** | Calm go with you. (goodbye) |
 | **Ran dikit, ihelem.** | Speak slowly, please. *di-, because speech is a di- noun.* |
-| **Kalum ham kabam kalum ni.** | Your sorrow is my sorrow. |
+| **Kalum ham kabamën kalum ni.** | Your sorrow is my sorrow. *-ën, I see it: a thing you say about somebody else says how you know it.* |
 
 ### • The one who (a person described by what they did)
 
@@ -1256,7 +1278,7 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 
 | Hiromb | English |
 |---|---|
-| **Aninka ni anelet ni kahin kani.** | My mother gave me this name. |
+| **Aninka ni aneletok ni kahin kani.** | My mother gave me this name. *-ok, I was told: nobody remembers being named.* |
 | **Kahin ay kahë do?** | What was her name? |
 
 ## Names
