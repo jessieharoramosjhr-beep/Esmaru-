@@ -10,7 +10,6 @@
 
 | ID | Owner | Work branch or PR | Updated UTC | Last checkpoint and next action |
 |---|---|---|---|---|
-| 07 | Codex | [Release notes](finish-five.md) | 2026-12-27 01:51 | Live at eb54241a. The controller reached the island and loaded the tree. Rerun with frames on demand after the offering query timed out. |
 | 08, 01 | Gameplay integration | [PR 12](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/12) | 2026-12-27 01:23 | [Test log](finish-five.md) · 03 and 07 released; that work was paused for Codex to take over. Remaining on this claim: 08, then 01. |
 | 23, 24, D2, D3 | Claude, Lisuna's act and burial | [gameplay/seen-not-told](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/gameplay/seen-not-told) | 2026-12-26 23:50 | The Last Line and burying by hand (16) are live. **23:** every told page of her act is acted, built, being looked at page by page (`tests/acted-pages.cjs`). **24:** blood kept per garment, washing, people asking and the three ways back to a cape are built, being tested (`tests/closet.cjs`). Next: finish the pictures of both, then push each to main. |
 | 02, 05 | Claude, movement and mission camera | [claude/kind-turing-ar6khu](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/claude/kind-turing-ar6khu) | 2026-12-27 01:31 | 26f91104, joined with main (burial, The Last Line) · [handoff](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/claude/kind-turing-ar6khu/docs/MOVEMENT-HANDOFF.md) · hand jump on stopping fixed, `stride player` and `story` pass, `stride people` passes but for a timing limit (corrected) · next: rerun `standing`, land walk, run and standing on main · mission camera stays on the branch: Dara and Home framing, sound error, `walk-shots` test |
@@ -27,14 +26,13 @@
 | 01 | [Lisuna’s mourning haircut][cast] §1 | Visual fixes | Show the blade and cut, light the hair menu at night and frame both heads on portrait phones. Rerun all hair-length parts after the camera edits. [Old-save timeout and camera results](finish-five.md). |
 | 02 | [Walk, run and idle][move] §§2–3 | Diagnose | Reproduce the 8 stride failures away from the boulder and 9 standing failures away from the hearth. Fix remaining motion, heel and tunic clipping. Check [PR #10](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/10). |
 | 05 | [Mission camera][move] §4 | Incomplete | Trace the non-finite audio value. Fix framing on Dara and Home, film remaining walks and test steering through cuts. Compare the [earlier shots prototype][early] before combining camera work. |
-| 06 | [Character hands][cast] §4 | Failing check | After 07, fix the stray skin point tied to Diego’s missing finger. Preserve [his appearance](DIEGOS-HAND.md). Check forearm streaks and finish `own-hands` and `hands`. |
+| 06 | [Character hands][cast] §4 | Failing check | Fix the stray skin point tied to Diego’s missing finger. Preserve [his appearance](DIEGOS-HAND.md). Check forearm streaks and finish `own-hands` and `hands`. |
 
 ## Work in progress
 
 | ID | Task and handoff | State | Next action |
 |---|---|---|---|
-| 07 | [Mateo’s body, linen and body hair][cast] §2 | Live · replay in progress | Body and clothing shipped. [Model sheets and tests](finish-five.md). Check the remaining offering strips and far draw in the tree test. |
-| 08 | [Eyes and mouths][cast] §3 | Depends on 07 | Check Mateo’s eyes in reflection, smiling lids, mouth interiors, firelight and darkness. Run Gil’s test. |
+| 08 | [Eyes and mouths][cast] §3 | Ready for review | Check Mateo’s eyes in reflection, smiling lids, mouth interiors, firelight and darkness. Run Gil’s test. |
 | 09 | [Hesa and Tavi][cast] §6 | Separate bundle | Recover `sisters.bundle` from the handoff. Coordinate with 07 on cloth shaders. Inspect hems, seated poses, hands and Mateo’s coat. Recheck both baseline test failures. See D1 for the story. |
 | 10 | [Six crew members][cast] §5 | Heads and measures built | See D4. Rebuild bodies with 07’s tools, then dress Diego, Inés, Battista, Fray Tomás, Samuel and Arkaitz. Check distant models before enabling them. |
 | 11 | [Oswin Reed][cast] · 25 Dec | Integration needed | Restore Oswin’s model selection without duplicating Aulinai’s Pale shader. Check neck movement and run `people-look` with Oswin included. |
@@ -103,6 +101,7 @@ Copy this line into the claims table and replace the fields.
 
 | ID | Completed UTC | Result and evidence |
 |---|---|---|
+| 07 | 2026-12-27 01:58 | [Live on main](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/eb54241a0a30abcbaef4a0ecaee1f978a741fbfe) · Mateo’s model, linen, body hair and [model sheets](finish-five.md) |
 | 03 | 2026-12-27 01:28 | [Live on main](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/fcf130425fa0accad3ceaf99fad18129d6e12878) · Lisuna wakes on fallback islands · [PR 13](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/13) · [Checks](finish-five.md) |
 | 04 | 2026-12-26 19:27 | [Live on main](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/231c696a56fafe5923b5b6b793466c03ba9f5c92) · Gil’s skeleton, clothing fit and old saves · [Checks](finish-five.md) |
 | 16 | 2026-12-26 23:50 | Live on main · lift, carry, lay down (Y) or throw (B), three stones in the arms, build, the words, the morning after · all six parts of `tests/bury.cjs` pass on the virtual pad, seed 905357006, pictures in `qa/bury/` · [How it works](BURIAL.md) · not tried on a real phone |

@@ -37,7 +37,7 @@ Start with [CLAUDE.md](../../CLAUDE.md), the applicable handoff, and [tests](../
 - [tests/desire-lines.cjs](../../tests/desire-lines.cjs)
 - [tests/dev-tools.cjs](../../tests/dev-tools.cjs)
 - [tests/don-alvaro-retopo.cjs](../../tests/don-alvaro-retopo.cjs)
-- [tests/dragon-tree.cjs](../../tests/dragon-tree.cjs)
+- [tests/dragon-tree.cjs](../../tests/dragon-tree.cjs) · Use `TREE_SHOTS=1` on slow software graphics to [draw frames on demand](../../tests/tree-frames.js).
 - [tests/eagle-eye.cjs](../../tests/eagle-eye.cjs)
 - [tests/encounter-motion.cjs](../../tests/encounter-motion.cjs)
 - [tests/encounter-pad.cjs](../../tests/encounter-pad.cjs)

@@ -9,13 +9,13 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | Folder | Files | Blob bytes |
 |---|---:|---:|
 | [.github](.github.md) | 1 | 2279 |
-| [docs](docs.md) | 83 | 1246854 |
+| [docs](docs.md) | 83 | 1247625 |
 | [docs/animals](docs--animals.md) | 1 | 29108 |
 | [docs/briefs](docs--briefs.md) | 12 | 90558074 |
 | [docs/concepts](docs--concepts.md) | 18 | 69387282 |
 | [docs/island](docs--island.md) | 22 | 19240188 |
 | [docs/plans](docs--plans.md) | 12 | 212641 |
-| [docs/production](docs--production.md) | 14 | 91541 |
+| [docs/production](docs--production.md) | 14 | 91645 |
 | [docs/reference](docs--reference.md) | 2 | 3870966 |
 | [docs/research](docs--research.md) | 12 | 222274 |
 | [docs/scripts](docs--scripts.md) | 107 | 9590919 |
@@ -34,7 +34,7 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [game/soundtrack](game--soundtrack.md) | 21 | 330565 |
 | [game/story](game--story.md) | 5 | 267036 |
 | [game/vendor](game--vendor.md) | 3 | 1033246 |
-| [qa](qa.md) | 762 | 408507987 |
+| [qa](qa.md) | 762 | 407734494 |
 | [root](root.md) | 13 | 4394562 |
 | [source](source.md) | 7 | 66653 |
 | [source/characters](source--characters.md) | 28 | 306810519 |
@@ -42,7 +42,7 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [source/main](source--main.md) | 313 | 16607188 |
 | [source/models](source--models.md) | 1 | 4269908 |
 | [source/soundtrack](source--soundtrack.md) | 4 | 115722 |
-| [tests](tests.md) | 203 | 2123567 |
+| [tests](tests.md) | 204 | 2124572 |
 | [tools](tools.md) | 4 | 72562 |
 | [tools/alvaro](tools--alvaro.md) | 4 | 32805 |
 | [tools/astc](tools--astc.md) | 1 | 4012 |
@@ -64,4 +64,4 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [tools/scripts](tools--scripts.md) | 21 | 397870 |
 | [tools/wear](tools--wear.md) | 24 | 1402837 |
 | [validation](validation.md) | 29 | 1534904 |
-| **Total** | **3161** | **1381541139** |
+| **Total** | **3162** | **1380769526** |

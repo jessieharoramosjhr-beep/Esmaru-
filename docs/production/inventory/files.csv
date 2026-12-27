@@ -123,7 +123,7 @@ docs/concepts/ralena-memory/README.md,docs/concepts,1038,6b7dc445627df93c540d76f
 docs/concepts/ralena-memory/struggle-reference.jpg,docs/concepts,257901,d81faa8972182a7e7b85d0aab85b3ce57dd22e7b
 docs/concepts/the-cure/the-cure-reference.jpg,docs/concepts,230973,5f244f57cf692b63c519fa3201f2375f3066746b
 docs/don-alvaro-meshy-handoff.md,docs,2114,bf7be63ae203bb4542fc1aec9433030dc3d455d8
-docs/finish-five.md,docs,5398,768515bf0f1d4c93e44d09005fe17feb38a856fa
+docs/finish-five.md,docs,5853,0b90f5072a88a05083b7af8eabed6b697745481a
 docs/island/ART-STANDARDS.md,docs/island,5147,b737ca6e8ebafe503b7c8cb2d370bd4a8b3f0ab0
 docs/island/BRIEF.md,docs/island,2368,484fcbbca38f3db8a0a1893b034cb7885d2fe531
 docs/island/Esmaru-1440s-Island-Expansion-Brief.pdf,docs/island,8500991,80a67ee9cb1191f0fa6daae9d282fc8f67f994b4
@@ -170,7 +170,7 @@ docs/production/gameplay.md,docs/production,2277,bb0126d7173cf479d1c508158618760
 docs/production/mocap.md,docs/production,3858,d0074ccd80bbd46c05ac3a5697f15ee8095800f8
 docs/production/people-and-culture.md,docs/production,9548,becec86b73dbb07f46ca6fcf4436cf84080b4ae9
 docs/production/story.md,docs/production,6236,f1113382ff409b56045d11995c2b167fbc1df629
-docs/production/testing.md,docs/production,11056,ea5aa6982c17dc3ac10f3248812e1aaaf206c76a
+docs/production/testing.md,docs/production,11160,7ca41e5e5bc572dcd659dce731d1547b559f6347
 docs/production/world.md,docs/production,3114,1615243a3895557c36ecaf73c53e7ce6abc17e09
 docs/reference/Esmaru-Canary-Islands-Plant-Reference.pdf,docs/reference,141718,00c685dafc5a857a66edb9f830b60feb2a3b2547
 docs/reference/trade-ui-codex.png,docs/reference,3729248,e8e9e20883feb66b184d761295cca954d9f0b713
@@ -293,7 +293,7 @@ docs/scripts/open/feet-to-the-sea/Esmaru_Feet_to_the_Sea_Playable_Scene_and_Voic
 docs/scripts/open/feet-to-the-sea/README.md,docs/scripts,2123,4e901b5aced46cf3e3af7cf7e29f11bdd2ebf900
 docs/scripts/open/feet-to-the-sea/dialogue.md,docs/scripts,7783,72f982d2e3aa3fa864899e24525ce169600d0d3a
 docs/scripts/open/feet-to-the-sea/elevenlabs.md,docs/scripts,20027,e3009bd3ecbe07b3c1c11c8b29bbc7ee59b9065c
-docs/unfinished-work.md,docs,15646,1aa2bb729fe3c7817a0fe6c19be87b391e527367
+docs/unfinished-work.md,docs,15962,85fa9dbf3bb6b487c689f20239d0228daa5aa804
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
 game/audio/READ-ME.txt,game/audio,680,71571d15471c92dc8662b088adc783691a3705e8
 game/audio/amb/MANIFEST.json,game/audio/amb,17279,48549f1831865352721cb38a1ab4a3ccdf040efb
@@ -1304,9 +1304,9 @@ qa/dev-tools/3-cave-chamber.png,qa,445637,5962f40aa5956e6c1d5807d81af12837f84c50
 qa/dev-tools/4-map-crosshair.png,qa,1113407,bd69fc66f9592438e34be5a5696bb25e73253c03
 qa/dev-tools/4b-world-report.png,qa,733307,c11fd9216e8cb6d95a2543f403e66b44e361dd66
 qa/dev-tools/5-after-jump.png,qa,1268495,5ae41024adac3b53940854288f41e1c700952abd
-qa/dragon-tree/1-from-the-vale.png,qa,1344553,01ccd79c9f9e69b0d55868b4d56359341f144a1d
-qa/dragon-tree/2-under-the-crown.png,qa,1266921,6e52f961366e85e0fd01a08e1b2b045041133c4b
-qa/dragon-tree/3-far.png,qa,1381540,3f1eb7b7befc30673bd8f3bf428101e341040f36
+qa/dragon-tree/1-from-the-vale.png,qa,1015732,c8c8f1fe5e2fc89709d98ef2d23b5fdeaf0bdb77
+qa/dragon-tree/2-under-the-crown.png,qa,951543,6d71ecc34dc0caa69224bed4c73d7f8053520af0
+qa/dragon-tree/3-far.png,qa,1252246,b8b3352dc1f810423cd2c2a7f95aabec12e1025a
 qa/eagle-eye/1-level-I.png,qa,1376284,9bba338b2a186056470bba461a49ed37c49f04cf
 qa/eagle-eye/2-level-II-plants.png,qa,1356759,22faa3a7f6611b2a9752382dba8a2b2147cf91f4
 qa/eagle-eye/3-level-III-trail.png,qa,1510022,3672fcf020f46366132daf304f0f20b8f46cd1f9
@@ -2306,7 +2306,7 @@ tests/death-save.cjs,tests,12133,53561a9baac608134283a78d7d42653307db33f3
 tests/desire-lines.cjs,tests,13859,209263d64d0ee8dc25b0b6efec4cea477ccbb292
 tests/dev-tools.cjs,tests,13356,b3c71b37e434d2015ae818e2466c66e7ae13cf75
 tests/don-alvaro-retopo.cjs,tests,2297,8e98ad7b4c186f82cb7dc1358ba80c4487c4963e
-tests/dragon-tree.cjs,tests,6808,6f4ba372790f500b0d8bb3666121b1fa8472782a
+tests/dragon-tree.cjs,tests,7386,eb02c91461c904fe9630bdc44eab10f4e7905dd9
 tests/eagle-eye.cjs,tests,13123,3b472d48b53faee9035a8230282b4756e399f08f
 tests/eaten-alive.cjs,tests,11978,2f7cd354c6c72ed4aa061858a697872fd3c15961
 tests/encounter-motion.cjs,tests,2764,67a0921e248cde21105f4d016f591ef044b82dca
@@ -2446,6 +2446,7 @@ tests/tide-pools.cjs,tests,2344,d5a4fe3709ba34f7befea2f16abccba6700cc471
 tests/time-caves.cjs,tests,7426,e9cd7a582a0fcc0f50ff188e7c0c5051e1770f4b
 tests/title-iphone.cjs,tests,14308,bfdd90f101a5fad6ec4fffd99c32ee7407f8763c
 tests/torch.cjs,tests,12764,fa9ba9b817b133f73576c2af9cd8da17120cce2a
+tests/tree-frames.js,tests,427,a69c7f02cc79765c233a86fbe618cdf33035ecf1
 tests/true-light.cjs,tests,21494,2c64bd1694985c319dc70aa690df87657400edc6
 tests/two-steps-out.cjs,tests,22091,90965bd57dc6d9d6b6ac204b119e092d2dfa0f13
 tests/vale-footing.cjs,tests,5696,5350f622ef68d11519fc97a8a0d91851dd91d3bf

@@ -49,7 +49,7 @@
 | [tests/desire-lines.cjs](../../../tests/desire-lines.cjs) | 13859 |
 | [tests/dev-tools.cjs](../../../tests/dev-tools.cjs) | 13356 |
 | [tests/don-alvaro-retopo.cjs](../../../tests/don-alvaro-retopo.cjs) | 2297 |
-| [tests/dragon-tree.cjs](../../../tests/dragon-tree.cjs) | 6808 |
+| [tests/dragon-tree.cjs](../../../tests/dragon-tree.cjs) | 7386 |
 | [tests/eagle-eye.cjs](../../../tests/eagle-eye.cjs) | 13123 |
 | [tests/eaten-alive.cjs](../../../tests/eaten-alive.cjs) | 11978 |
 | [tests/encounter-motion.cjs](../../../tests/encounter-motion.cjs) | 2764 |
@@ -189,6 +189,7 @@
 | [tests/time-caves.cjs](../../../tests/time-caves.cjs) | 7426 |
 | [tests/title-iphone.cjs](../../../tests/title-iphone.cjs) | 14308 |
 | [tests/torch.cjs](../../../tests/torch.cjs) | 12764 |
+| [tests/tree-frames.js](../../../tests/tree-frames.js) | 427 |
 | [tests/true-light.cjs](../../../tests/true-light.cjs) | 21494 |
 | [tests/two-steps-out.cjs](../../../tests/two-steps-out.cjs) | 22091 |
 | [tests/vale-footing.cjs](../../../tests/vale-footing.cjs) | 5696 |
