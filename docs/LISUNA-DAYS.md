@@ -288,3 +288,64 @@ rules and next waves are in [LISUNA-MISSION-PASS.md](LISUNA-MISSION-PASS.md), an
   - A settler who has married into a hearth, or a child born on the island to settlers, could be given an *esen*. The
     build goes by the dead person's own record for now.
   - The Keilan who were baptised: name or prayer, or both?
+
+## 14. Finding Aulinai on the first strand (Jessie, 25 Dec 2026)
+
+The script is `docs/scripts/lisuna/open/the-last-line/` (a draft to discuss; built from
+`tools/scripts/missions/the-last-line.py`). In the game to try: the run, the tapping and who hears (`055zzzzzze-last-line.js`, LAST16, `HH.lastLine16`), and everything
+on the sand after it (`055zzzzzzk-last-line-acted.js`), test `tests/last-line.cjs`. The short scene in `strand` (055zzzc) is what plays if that is switched off or fails.
+
+**Nothing in it is narrated** (Jessie, 26 Dec 2026: "The only thing I don't like is that you have to read the caption to understand the story. You should be able to see it from what
+they're doing, and then the caption should only be what they're saying."). Where a page used to say it, somebody now does it:
+
+| What the page said | What you see |
+|---|---|
+| She has flour to her elbows; she doesn't say anything | Ralena goes down behind her and shuts both arms round her; Lisuna fights them, and stops |
+| She closes her eyes for her | Ralena comes forward on her knees and does it. Alone, Lisuna does, they open again, and she holds them shut |
+| The boat has gone | from above, boot prints and the groove of a keel going down into the water |
+| It is my hair | the arm is lifted into the light, the braid five times round it, and Lisuna's fingers go from the braid to her own hair |
+| Everybody stops here | in the song, both of them stop rocking, and Ralena looks up |
+| It is a sleeve, from the ship | the shut hand opens, the red strip hangs from her fingers in front of her face: "Castilian cloth." |
+| I can't leave her | "I'm not going." Ralena turns her face into her hair and waits; the player presses "Get up." |
+
+How it is built: each hand is sent to a real place on a body or a thing (`055zzzzzzj-reach.js`) and the test measures how far off it is. `HH.lastLine16.beat` names the beat; `acted.hold`
+and `acted.step(seconds, beat)` let a test or a picture stand still in one. The hour is chosen so that the sun reaches the place where they are (`sunny`).
+
+**[S] Jessie's decisions, in their words where they typed them:**
+
+- "I want when lisuan finds alunai dead to be super emotional, she runs over there screaming and breaks down". The player
+  runs her: the stick stays theirs until she drops to her knees.
+- She screams the name "and then just be like no no no, mom, mom I need help it's alunai, nooooo please wake up don't do
+  this to me". Her word for Mom is *Inu*; *Mana* is no.
+- "I want the gameplay to have you tap, depending on how much you tap the bigger the reaction, if you're not loud enough
+  ralena will not come, the crew will hear but they will already be far away." And: "she's not supposed to be close to her
+  village so she has to yell to be heard".
+- If Ralena comes she holds her and says nothing. The body is shown with nothing held back. Why Aulinai ran at the men is
+  never answered. She is found by signs, with no marker.
+- "Player chooses to take her home, cover her face and leave, or to bury her there on the shore where she died." Carried
+  home, the village argues and then says yes. In her closed hand there is a clue Lisuna keeps.
+- Lisuna finishes the harvest song. This replaces "it stops one line short" (docs/CINEMATIC-EMOTION.md 3.5).
+
+**[P] Waiting for Jessie:** the song's words and what the last line means ("The field's empty. Go home. I'll bring the
+light": you have stopped waiting for somebody); that the clue is a strip of red wool off Gil's sleeve; who stands up for her
+(Oren, Asha or Dara, by what you did for them; else Ralena, outside the wall); Asha finding out; the hand coming after the
+breakdown and not in it.
+
+**Measured on the story's island (seed 905357006):** the strand is about (118, 274) and the meeting hall (174, 179): about 110
+metres in a straight line.
+
+**Research (found by search on 25 Dec 2026, read as excerpts and not opened: this machine can't reach the pages):**
+
+- [S] A scream is told from speech by a fast roughness, 30 to 150 beats a second; rougher ones are more frightening
+  ([Arnal and others 2015, Current Biology](https://pmc.ncbi.nlm.nih.gov/articles/PMC4562283)).
+- [S, a newspaper column] A man's shout can be understood at about 180 m in good conditions and heard at about twice that
+  ([Canberra Times](https://www.canberratimes.com.au/story/6014124/ask-fuzzy-listen-and-learn/)).
+- [S] Shouting into the wind isn't harder to hear for others, it is harder to hear yourself
+  ([Aalto University](https://www.aalto.fi/en/news/its-not-as-difficult-as-you-think-to-shout-upwind)).
+- [S] Whether a hand can lock on something at the moment of death is argued over
+  ([Forensic Science, Medicine and Pathology 2013](https://link.springer.com/article/10.1007/s12024-013-9414-x)).
+- [S] Kelp gulls go for the eyes of seal pups
+  ([National Geographic](https://www.nationalgeographic.com/animals/article/150817-seals-seagulls-animals-science-predators-prey)).
+- **No source found:** how far a scream carries over surf; crabs and skin in the first two days on a beach; a Canarian
+  harvest song from the 1490s. All three are [G] in the script.
+

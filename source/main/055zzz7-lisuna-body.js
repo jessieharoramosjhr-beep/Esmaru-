@@ -48,6 +48,13 @@ const LISUNA_BODY = (() => {
     for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
     gl.bindTexture(gl.TEXTURE_2D, prior); gl.activeTexture(unit); return t;
   }
+  /* the triangles of her two arms, for when only her arms are seen, through her own eyes (LIFT16, 055zzzzzzc): every corner more than half on an arm bone */
+  function armList(v, ix) {
+    const dv = new DataView(v.buffer, v.byteOffset, v.byteLength), I = new Uint16Array(ix.buffer.slice(ix.byteOffset, ix.byteOffset + ix.byteLength)), n = v.byteLength / 48 | 0, on = new Uint8Array(n), out = [];
+    for (let i = 0; i < n; i++) { let w = 0; for (let k = 0; k < 4; k++) { const j = dv.getUint8(i * 48 + 20 + k); if (j >= 3 && j <= 6 || j >= 18 && j <= 21) w += dv.getUint8(i * 48 + 24 + k); } on[i] = w > 140 ? 1 : 0; }
+    for (let i = 0; i < I.length; i += 3) if (on[I[i]] && on[I[i + 1]] && on[I[i + 2]]) out.push(I[i], I[i + 1], I[i + 2]);
+    return new Uint16Array(out);
+  }
   function buffer(target, bytes) { const b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, bytes, gl.STATIC_DRAW); return b; }
   /* Jessie's sculpted hands, fitted to the wrists tools/leads/export.py cut and measured: the ring each forearm ends in and the
      skin's colour round it, so the hand carries on where the forearm stops (HANDSKIN, 055va). */
@@ -69,6 +76,7 @@ const LISUNA_BODY = (() => {
       const eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING), ab = gl.getParameter(gl.ARRAY_BUFFER_BINDING), V = gl.ARRAY_BUFFER, E = gl.ELEMENT_ARRAY_BUFFER;
       parts = [{ name: 'body', vb: buffer(V, at('skin')), ib: buffer(E, at('skinI')), n: data.parts.body.indices, head: data.parts.body.head, stride: 48 },
         { name: 'clothes', vb: buffer(V, cv), ib: buffer(E, ci), n: data.parts.clothes.indices, stride: data.parts.clothes.stride }, { name: 'hair', vb: buffer(V, hv), ib: buffer(E, hi), n: data.parts.hair.indices, stride: data.parts.hair.stride }];
+      { const li = armList(at('skin'), at('skinI')); parts[0].ab = buffer(E, li); parts[0].an = li.length; }
       face = { eyeV: buffer(V, at('eye')), eyeI: buffer(E, at('eyeI')), eyeN: data.eyeIndices, eyes: data.eyes.map(v => new Float32Array(v)), fineV: buffer(V, at('hair')), fineI: buffer(E, at('hairI')), fineN: data.fine.indices, lashN: data.fine.lash,
         head: new Float32Array(data.origins[2]), fineMorph: data.fineMorph, iris: [new Float32Array([.028, .0108, .0062]), new Float32Array([.058, .0235, .0118])], tones: new Float32Array([.009, .0065, .0055, .0165, .0105, .0080]), now: LEADSKIN16.face() }; api.face = face;
       if (fit) { hands = fit.hands; api.hands = fit.info; }
@@ -219,10 +227,10 @@ const LISUNA_BODY = (() => {
     if (!api.ready || !is(d)) return draw0.apply(this, arguments);
     api.calls = (api.calls || 0) + 1;
     let result; try { result = draw0.apply(this, arguments); } catch (err) { api.lastErr = String(err && err.message || err); throw err; } /* poses rig97 for her; meshFor gave it nothing to draw */
-    if (opts && opts.armsOnly63) return result;   /* first person arms: her body is not drawn over the camera */
+    const armed = !!(opts && opts.armsOnly63); if (armed && !(opts.arms16 && parts[0].an)) return result;   /* first person arms: her body is not drawn over the camera; what her hands do in LIFT16 is her own two arms */
     const B = HU.bones; for (let i = 0; i < 7; i++) { const j = SAMPLE[i] * 16; api.sample[i * 3] = B[j + 12]; api.sample[i * 3 + 1] = B[j + 13]; api.sample[i * 3 + 2] = B[j + 14]; }
     L = L || {}; if (!O26) { O26 = new Float32Array(78); for (let i = 0; i < 26; i++) O26.set(data.origins[i], i * 3); }
-    const old = huProg(), first = !!opts?.eyes16, dirt0 = old.u.uDirt ? Number(gl.getUniform(old.p, old.u.uDirt)) || 0 : 0, blood0 = old.u.uBlood ? Number(gl.getUniform(old.p, old.u.uBlood)) || 0 : 0, bathWet = old.u.uBathWet ? Number(gl.getUniform(old.p, old.u.uBathWet)) || 0 : 0;
+    const old = huProg(), first = armed || !!opts?.eyes16, dirt0 = old.u.uDirt ? Number(gl.getUniform(old.p, old.u.uDirt)) || 0 : 0, blood0 = old.u.uBlood ? Number(gl.getUniform(old.p, old.u.uBlood)) || 0 : 0, bathWet = old.u.uBathWet ? Number(gl.getUniform(old.p, old.u.uBathWet)) || 0 : 0;
     const injury = opts?.face?.encounter16 || 0, now = performance.now() / 1000, hs = hairSway(d, B, now), look = LEADSKIN16.read(face.now, d, !!(opts && opts.talk), now), hair = locks(), dist = Math.hypot(B[44] - camEx, B[45] - camEy, B[46] - camEz);
     api.sway[0] = hs.ox; api.sway[1] = hs.oy; api.sway[2] = hs.oz;
     const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE1); const prev1 = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.activeTexture(gl.TEXTURE0);
@@ -237,15 +245,18 @@ const LISUNA_BODY = (() => {
       enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW, a.aA, a.aB, a.aC, a.aK, a.aS); gl.bindBuffer(gl.ARRAY_BUFFER, p.vb);
       gl.vertexAttribPointer(a.aP, 3, gl.FLOAT, false, 48, 0); gl.vertexAttribPointer(a.aN, 4, gl.BYTE, true, 48, 12); gl.vertexAttribPointer(a.aUV, 2, gl.UNSIGNED_SHORT, true, 48, 16); gl.vertexAttribPointer(a.aJ, 4, gl.UNSIGNED_BYTE, false, 48, 20); gl.vertexAttribPointer(a.aW, 4, gl.UNSIGNED_BYTE, true, 48, 24);
       gl.vertexAttribPointer(a.aA, 4, gl.BYTE, true, 48, 28); gl.vertexAttribPointer(a.aB, 4, gl.BYTE, true, 48, 32); gl.vertexAttribPointer(a.aC, 4, gl.BYTE, true, 48, 36); gl.vertexAttribPointer(a.aK, 4, gl.UNSIGNED_BYTE, true, 48, 40); gl.vertexAttribPointer(a.aS, 4, gl.BYTE, true, 48, 44);
-      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, p.ib);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, armed ? p.ab : p.ib);
       if (!first) { gl.uniform1f(u.uKind, 0); gl.uniform1f(u.uRough, .5); gl.bindTexture(gl.TEXTURE_2D, tex[0]); gl.drawElements(gl.TRIANGLES, p.head, gl.UNSIGNED_SHORT, 0); }
-      gl.uniform1f(u.uKind, 1); gl.uniform1f(u.uRough, .5); gl.uniform1f(u.uSkin, api.skinDeep ?? 2.6); gl.bindTexture(gl.TEXTURE_2D, tex[2]); gl.drawElements(gl.TRIANGLES, p.n - p.head, gl.UNSIGNED_SHORT, p.head * 2); gl.uniform1f(u.uSkin, 0);
+      gl.uniform1f(u.uKind, 1); gl.uniform1f(u.uRough, .5); gl.uniform1f(u.uSkin, api.skinDeep ?? 2.6); gl.bindTexture(gl.TEXTURE_2D, tex[2]); if (armed) { enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW); gl.vertexAttrib4f(a.aA, 0, 0, 0, 0); gl.vertexAttrib4f(a.aB, 0, 0, 0, 0); gl.vertexAttrib4f(a.aC, 0, 0, 0, 0); gl.vertexAttrib4f(a.aK, .30, 0, 1, 0); gl.vertexAttrib4f(a.aS, 0, 1, 0, -1);   /* the shade baked in her skin is that of arms hanging at her sides, by her hips: reaching out, they take the light the hands do */
+        gl.drawElements(gl.TRIANGLES, p.an, gl.UNSIGNED_SHORT, 0); } else gl.drawElements(gl.TRIANGLES, p.n - p.head, gl.UNSIGNED_SHORT, p.head * 2); gl.uniform1f(u.uSkin, 0);
+      if (!armed) {
       enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW); gl.vertexAttrib4f(a.aA, 0, 0, 0, 0); gl.vertexAttrib4f(a.aB, 0, 0, 0, 0); gl.vertexAttrib4f(a.aC, 0, 0, 0, 0); gl.vertexAttrib4f(a.aK, 0, 0, 1, 0); /* the last one marks the inside of the mouth: at 1 the whole dress was lit by how far open it was */ gl.vertexAttrib4f(a.aS, 0, 1, 0, -1);
       const lap = typeof SUPPERMAT16 !== 'undefined' ? SUPPERMAT16.lap(d, HU.bones) : null; if (lap) { const own = HU.bones; HU.bones = lap; try { rig97Upload(pr); } finally { HU.bones = own; } }   /* cross-legged, her skirt lies over her lap (055zzzzzw) */
       gl.uniform1f(u.uKind, 2); gl.uniform1f(u.uRough, data.roughness[1]);
       /* what she has on: her pieces (CLOTHES16, 055zzzzzzf), or the outfit she has had until now, whole */
       if (!(api.dress && api.dress(pr, c, tex[3], d, age, clothAttrs, dist))) { clothAttrs(a, c.vb); gl.bindTexture(gl.TEXTURE_2D, tex[3]); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, c.ib); gl.drawElements(gl.TRIANGLES, c.n, gl.UNSIGNED_SHORT, 0); }
       if (lap) rig97Upload(pr);
+      }
       if (!first) { if (dist < 40) LEADSKIN16.drawEyes(face, look, L, B, 0); if (!hair || hair.state !== 1) drawHair(d, B, L, y, now, hs, bathWet); if (S.lash16 !== false) LEADSKIN16.drawFine(face, look, L, dist); }
       api.draws++;
     } catch (err) { api.lastErr = String(err && err.message || err); throw err;
@@ -258,7 +269,7 @@ const LISUNA_BODY = (() => {
       STRAND16.draw(hair, R, B, data.origins, y, L, { sim: dist < 22, wet: Math.max(bathWet, opts?.hairWet16 || 0), dirt: injury ? injury * .72 : dirt0, t: now });
       if (R.st && R.st.live) { api.sway[0] = R.st.tip[0]; api.sway[1] = R.st.tip[1]; api.sway[2] = R.st.tip[2]; api.hair = R.st; api.hairModel = R.st.M; }
     }
-    if (hands) HANDSKIN.draw(hands, L, y, bathWet, injury ? injury * .72 : dirt0, blood0, !!opts?.eyes16, (data.roughness || [])[0] ?? .6, B[316], B[317], B[318]);
+    if (hands) HANDSKIN.draw(hands, L, y, bathWet, injury ? injury * .72 : dirt0, blood0, first, (data.roughness || [])[0] ?? .6, B[316], B[317], B[318]);
     return result;
   };
   /* the character lab (?charlab&lisuna): her body on the native rig, for the tests and for Jessie to look at */

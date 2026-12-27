@@ -1,0 +1,46 @@
+# The Last Line
+
+[Word script](Esmaru_The_Last_Line_Playable_Scene_and_Voice_Lines.docx) · [ElevenLabs lines, laid out for a phone](Esmaru_The_Last_Line_ElevenLabs_for_iPhone.docx) · [Dialogue and voice sheet](dialogue.md) · [ElevenLabs lines](elevenlabs.md)
+
+**A draft to discuss. The beach is in the game to try** (the run, the tapping, who hears, everything on the sand up to getting up again). Taking her home, burying her there and everything after are not. **From 26 December nothing in it is narrated:** Jessie: “You should be able to see it from what they're doing, and then the caption should only be what they're saying.” Jessie, 25 December 2026: “I want when Lisuna finds Aulinai dead to be super emotional, she runs over there screaming and breaks down”.
+
+**Voices:** 46 to record.
+
+## Status
+
+A draft for Jessie, 25 December 2026: "I want you to work on a script for a side quest, for if you find aluinai dead on the shore", "I want when lisuan finds alunai dead to be super emotional, she runs over there screaming and breaks down".
+
+**In the game to try** (`source/main/055zzzzzze-last-line.js`): she sees somebody lying there, runs on a light push of the stick, falls once, and is on her knees with her hands on her; A tapped to scream, louder the faster you tap; who hears (her mother, the boat, or nobody); then everything on the sand, acted and not narrated (`055zzzzzzk-last-line-acted.js`): her mother holding her until she stops, the eyes, the boot prints, the braid lifted into the light, the two taps, the song to its last line, the strip of red wool; covering her face with a stone on every corner, or sitting with her. The older parts stay: the two knots, Ralena moving her name, Mateo finding what she was covered with.
+
+**Not built:** the signs that lead her there, carrying her home, burying her on the shore, telling the others and the argument about her mark, Asha finishing or breaking the promise, the clue on Gil's sleeve. None of the new lines are recorded yet; where a recorded take of hers fits, it stands in.
+
+## What Jessie decided (25 December 2026)
+
+| Question | Answer |
+|---|---|
+| Who controls the run | You run her |
+| What she screams | "to scream her name and then just be like no no no, mom, mom I need help it's alunai, nooooo please wake up don't do this to me" |
+| After | "Player chooses to take her home, cover her face and leave, or to bury her there on the shore where she died" |
+| How you find her | Signs, no marker |
+| Who hears | "tap, depending on how much you tap the bigger the reaction, if you're not loud enough ralena will not come, the crew will hear but they will already be far away" |
+| How far | "she's not supposed to be close to her village so she has to yell to be heard" |
+| Why Aulinai ran at the men | Never answered |
+| Her body | Nothing held back |
+| What follows | A clue she keeps |
+| If Ralena comes | Holds her, says nothing |
+| Her grave, if carried home | They argue, then yes |
+| The harvest song | She finishes it |
+| What is round her arm (asked separately, same day) | "yes to her wearing the braid"; "She cut her hair in the woods and alunai found it" |
+| Whose cape | Her father's |
+| If she gives it away | All three ways back to one: somebody gives her theirs, she makes one, or she takes it off Aulinai's face |
+
+## To discuss
+
+1. **The last line.** "The field's empty. Go home. I'll bring the light." It is the line you sing when you stop waiting for somebody. Yes, or something else?
+2. **Asha.** Finishing the song can break the promise you made her. She finds out from your voice. Is she angry, or does she let it go, as written?
+3. **What is in the hand.** A strip of red wool off Gil's sleeve. The mended sleeve then has to be on his model from the third day.
+4. **Nothing in the corner of the screen says it matters how loud you are.** The only hint is the picture of the houses, small and far up. I think that is right, and it means many players will be alone on that beach.
+5. **The same dress.** If Lisuna is wearing hers when she finds her, they are dressed alike and nobody says so. Is that right, or should Ralena say something?
+6. **At night.** One of the open times is after dark. Should the Pale hear her too? Not in the script.
+
+Made with `python3 tools/scripts/voice_script.py the-last-line`. Change the mission file in `tools/scripts/missions/`, not these pages.

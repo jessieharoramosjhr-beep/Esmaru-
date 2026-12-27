@@ -72,8 +72,10 @@ HH.himal16 = (() => {
     for (let i = 0; i < n; i++) { const u = (i - (n - 1) / 2) * .042; cut(u, .1 + h1(i, seed) * .02, u + (h1(i, seed + 1) - .5) * .02, -.01, .007); }
     cut(-.06, -.07, 0, -.15, .008); cut(.06, -.07, 0, -.15, .008); cut(-.06, -.07, .06, -.07, .007);
   }
-  function cup(s, x, z, y) { const pr = [[.03, 0], [.062, .012], [.082, .045], [.088, .075], [.08, .078], [.072, .046], [.02, .02]], S = 12, c = p => mix82([.25, .12, .07], [.36, .19, .11], vn82(p[0] * 30, p[1] * 30, p[2] * 30));
-    for (let r = 0; r < pr.length - 1; r++) for (let k = 0; k < S; k++) { const q = (i, j) => { const a = j / S * 6.2832; return [x + Math.cos(a) * pr[i][0], y + pr[i][1], z + Math.sin(a) * pr[i][0], Math.cos(a) * (r < 4 ? 1 : -1), .3, Math.sin(a) * (r < 4 ? 1 : -1)]; }, A = q(r, k), B = q(r + 1, k), C = q(r + 1, k + 1), D = q(r, k + 1); for (const p of [A, B, C, A, C, D]) s.v(...p, c(p)); } }
+  /* a small bowl of burnished clay, red where it was rubbed with ochre, smoked toward the foot. Every face looks the way its wall does: seen from the wrong side it was a black hole in the grass */
+  function cup(s, x, z, y) { const pr = [[.03, 0], [.062, .012], [.082, .045], [.088, .075], [.08, .078], [.072, .046], [.02, .02]], S = 18, c = p => { const h = Math.min(1, Math.max(0, (p[1] - y) / .078)), n = vn82(p[0] * 30, p[1] * 30, p[2] * 30); return mix82(mix82([.27, .16, .11], [.36, .21, .14], n), mix82([.55, .30, .19], [.66, .40, .26], n), h * h * (3 - 2 * h)); };
+    for (let r = 0; r < pr.length - 1; r++) for (let k = 0; k < S; k++) { const o = r < 4 ? 1 : -1, q = (i, j) => { const a = j / S * 6.2832; return [x + Math.cos(a) * pr[i][0], y + pr[i][1], z + Math.sin(a) * pr[i][0], Math.cos(a) * o * .9, r < 1 ? -.4 : r > 3 ? .62 : .3, Math.sin(a) * o * .9]; }, A = q(r, k), B = q(r + 1, k), C = q(r + 1, k + 1), D = q(r, k + 1);
+      const tri = (a, b, d) => { const u0 = b[0] - a[0], u1 = b[1] - a[1], u2 = b[2] - a[2], w0 = d[0] - a[0], w1 = d[1] - a[1], w2 = d[2] - a[2], t = (u1 * w2 - u2 * w1) * a[3] + (u2 * w0 - u0 * w2) * a[4] + (u0 * w1 - u1 * w0) * a[5]; for (const p of t < 0 ? [a, d, b] : [a, b, d]) s.v(...p, c(p)); }; tri(A, B, C); tri(A, C, D); } }
   const sticks = (s, h, w, r, y0) => { const col = (p, d, t, a) => mix82([.17, .125, .085], [.34, .27, .19], vn82(p[0] * 40, p[1] * 5, p[2] * 40)), O = { seg: 7, cap: true, col };
     tube82(s, [{ p: [0, -.12, 0], r: r * 1.1 }, { p: [.012, h * .5, .008], r }, { p: [-.006, h, 0], r: r * .82 }], O); tube82(s, [{ p: [-w, y0 - .02, r * 1.3], r: r * .85 }, { p: [0, y0 + .008, r * 1.5], r: r * .95 }, { p: [w, y0 + .015, r * 1.2], r: r * .75 }], O);
     for (let i = 0; i < 5; i++) { const q = (i - 2) * r * .42; tube82(s, [[-1.5, -1.3], [-.2, -1.7], [1.5, -1.3], [1.7, .6], [1.5, 2.6], [0, 2.9], [-1.5, 2.6], [-1.7, .6], [-1.5, -1.3]].map(c => ({ p: [c[0] * r, y0 + (i % 2 ? 1 : -1) * c[0] * r * .8 + q, c[1] * r], r: r * .2 })), { seg: 4, col: p => mix82([.42, .34, .2], [.55, .46, .3], vn82(p[0] * 60, p[1] * 60, 3)) }); } };
@@ -205,14 +207,16 @@ HH.himal16 = (() => {
     if (own) { if (own.t !== GT) own.t = GT; if (own.sea16 === undefined) own.sea16 = toSea(own); }
     M.length = 0; CEM63.cells.clear(); /* in Lisuna's own days (055zzzzz8 has the settlers' things put away) only the old mounds stand here: the three known dead are still alive, or walking */ const G = window.COMMON16 && COMMON16.hidden ? [] : CEM63.people.filter(g => g.buried && !g.cave16), solid = (x, z, y) => CEM63.cells.set(Math.floor(x) + Math.floor(z) * SX, { x, z, y });
     const st = H.st; st.mounds = st.heaps = st.stones = 0; let bi = 0, ii = 0, oi = 0;
+    const kept = G.filter(g => g.at16 && own), clear = (x, z) => { for (const g of kept) if (Math.hypot(g.at16[0] - x, g.at16[1] - z) < 1.7) return false; return true; };
     const slots = []; for (const p of built) { const cols = p.W >= 7 ? [1, 3, p.W - 4, p.W - 2] : [0, p.W - 1], rows = p.D >= 7 ? Array.from({ length: Math.floor((p.D - 2) / 2) }, (_, i) => 1 + i * 2) : [1]; for (const z of rows) for (const x of cols) slots.push([p.x + x + .5, p.z + z + .5, p.y, p]); }
-    const outside = () => { while (own && oi < OUT16.length) { const q = OUT16[oi++], w = pos(q[0], q[1]), x = w[0], z = w[1]; if (free(x, z, groundY(Math.floor(x), Math.floor(z)) + 1)) return [x, z, groundY(Math.floor(x), Math.floor(z)) + 1, own, oi - 1]; } return null; };
+    const outside = () => { while (own && oi < OUT16.length) { const q = OUT16[oi++], w = pos(q[0], q[1]), x = w[0], z = w[1]; if (clear(x, z) && free(x, z, groundY(Math.floor(x), Math.floor(z)) + 1)) return [x, z, groundY(Math.floor(x), Math.floor(z)) + 1, own, oi - 1]; } return null; };
     for (const g of G) {
       const w = way(g); let q = null, kind = '';
-      if (w === 'mound' && own) { if (ii < (big ? IN16.length : 0)) { const i = IN16[ii++], w2 = pos(i[0], i[1]); q = [w2[0], w2[1], groundY(Math.floor(w2[0]), Math.floor(w2[1])) + 1, own]; } else q = outside(); kind = walks(g) ? 'ring' : 'mound'; }
+      if (g.at16 && own) { const x = g.at16[0], z = g.at16[1]; q = [x, z, groundY(Math.floor(x), Math.floor(z)) + 1, own, 12 + Math.floor(Math.abs(x * 3 + z)) % 6]; kind = w === 'mound' ? 'mound' : 'heap'; }
+      else if (w === 'mound' && own) { while (big && ii < IN16.length) { const p2 = pos(IN16[ii][0], IN16[ii][1]); if (clear(p2[0], p2[1])) break; ii++; } if (ii < (big ? IN16.length : 0)) { const i = IN16[ii++], w2 = pos(i[0], i[1]); q = [w2[0], w2[1], groundY(Math.floor(w2[0]), Math.floor(w2[1])) + 1, own]; } else q = outside(); kind = walks(g) ? 'ring' : 'mound'; }
       else if (bi < slots.length) { q = slots[bi++]; kind = 'stone'; }
       else if (own) { q = outside(); kind = w === 'mound' ? 'mound' : H.chr ? 'stone' : 'heap'; }
-      if (!q) continue; const m = { x: q[0], z: q[1], y: q[2], p: q[3], g, kind16: kind, slot16: q[4] }; if (kind !== 'stone') m.yaw16 = (own.sea16 || 0) + (hash81(M.length, 3, 165) - .5) * .16;
+      if (!q) continue; const m = { x: q[0], z: q[1], y: q[2], p: q[3], g, kind16: kind, slot16: q[4] }; if (kind !== 'stone') m.yaw16 = g.at16 && g.yaw16 !== undefined ? g.yaw16 : (own.sea16 || 0) + (hash81(M.length, 3, 165) - .5) * .16;
       M.push(m); if (kind === 'stone') { solid(m.x, m.z, m.y); st.stones++; } else if (kind === 'heap') st.heaps++; else st.mounds++;
     }
     H.anc.length = 0; H.cross = null; list();
@@ -238,6 +242,7 @@ HH.himal16 = (() => {
         if (m.kind16 !== 'mound') { if (m.kind16 === 'heap') ibAdd(m.earth16 ??= earth(m), m.x, y, m.z, 0, 1, 1, 1, 1, 1, 1, 1, 0, s, b); bitsDraw(m.bits16 ??= pieces(m.x, m.z, m.yaw16, m.kind16), s, b); continue; }
         const nw = !m.g.historic && dayCount - (m.g.d || 0) < 10, v = nw ? 3 : (m.g.n.length + m.g.n.charCodeAt(0)) % 3; ibAdd('himal16m' + v, m.x, y - .01, m.z, m.yaw16, 1, 1, 1, 1, 1, 1, 1, 0, s, b);
         if (v !== 1 && dx * dx + dz * dz < 500) { const c = Math.cos(m.yaw16), sn = Math.sin(m.yaw16), u = .3 + v * .1, cx = m.x + u * c + .86 * sn, cz = m.z - u * sn + .86 * c; ibAdd('himal16cup', cx, m.cy16 ??= surf(cx, cz), cz, v, 1, 1, 1, 1, 1, 1, 1, 0, s, b); }
+        if (m.g.top16 !== undefined && dx * dx + dz * dz < 900) ibAdd('bury16f' + m.g.top16 + '1', m.x + .1 * Math.cos(m.yaw16), y + .43, m.z - .1 * Math.sin(m.yaw16), m.yaw16 + 1, .8, .8, .8, 1, 1, 1, 1, 0, s, b);
         const n = Math.min(9, m.g.stones16 || 0); if (n && dx * dx + dz * dz < 900) for (let i = 0; i < n; i++) { const a = i * 2.4 + 1, r = .1 + i * .035, c = Math.cos(m.yaw16), sn = Math.sin(m.yaw16), u = .12 + Math.cos(a) * r * 1.4, w = Math.sin(a) * r; ibAdd('himal16peb', m.x + u * c + w * sn, y + .415 + (i % 3) * .012, m.z - u * sn + w * c, i * 1.9, 1, 1, 1, 1, 1, 1, 1, 0, s, b); } }
       if (S.drawn > (S.drawnMax || 0)) S.drawnMax = S.drawn;
     } finally { if (R) R.hold--; }
@@ -286,6 +291,6 @@ HH.himal16 = (() => {
   HH.on('extSave:filter', d => { if (H.told || H.at || H.none) d.himal16 = { told: H.told, at: H.at, yaw: H.yaw, path: H.path, none: H.none, asked: H.asked }; return d; }, { id: 'himal16/save', owner: 'claudeA', order: 99470 }); HH.on('extLoad:filter', (r, d) => { const q = d && d.himal16 || {}; H.told = q.told || null; H.at = q.at || null; H.yaw = q.yaw || 0; H.path = q.path || []; H.none = !!q.none; H.asked = q.asked || 0; H.trod = -1; H.own = null; fresh(); H.last = null; CEM63.dirty = true; H.lay = null; H.ver = -1; return r; }, { id: 'himal16/load', owner: 'claudeA', order: 99470 });
   HH.on('startGame:before', () => { H.last = null; H.own = null; H.lay = null; H.told = null; H.ver = -1; H.chr = null; H.cross = null; H.at = null; H.yaw = 0; H.path = []; H.none = false; H.asked = 0; H.trod = -1; H.rings.length = 0; fresh(); }, { id: 'himal16/reset', owner: 'claudeA', order: 1193 });
   const loc = (x, z) => { const c = Math.cos(H.yaw), n = Math.sin(H.yaw), dx = x - H.own.cx, dz = z - H.own.cz; return [dx * c - dz * n, dx * n + dz * c]; };
-  return { arrange, draw, lay, loc, pos, settle, seek, ask, wayTo, christian, way, founding, state: H, ANC, rim };
+  return { arrange, draw, lay, loc, pos, settle, seek, ask, wayTo, christian, way, founding, pieces, bitsDraw, earth, state: H, ANC, rim };
 })();
 /* ===================== [HIMAL 16] END ===================== */

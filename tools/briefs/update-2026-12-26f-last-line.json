@@ -1,0 +1,153 @@
+{
+ "label": "E S M A R U   /   26 DECEMBER 2026   •   THE LAST LINE",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "The last line: Lisuna finds Aulinai",
+   "sections": [
+    [
+     "What Jessie asked",
+     "Jessie, 25 December 2026: \"I want when lisuan finds alunai dead to be super emotional, she runs over there screaming and breaks down\". And on 26 December, seeing it: \"You should be able to see it from what they're doing, and then the caption should only be what they're saying.\""
+    ],
+    [
+     "When it can happen",
+     "Only if Aulinai died on the strand and nobody has found her. No marker leads there. Lisuna is walking on one of her own free days and sees somebody lying on the black sand."
+    ],
+    [
+     "The run",
+     "You push the stick and she runs. She falls once, gets up, and goes down on her knees beside her.",
+     "qa/last-line/3-her-hands.jpg"
+    ],
+    [
+     "The scream",
+     "You tap, and the faster you tap the louder she is. Loud enough and her mother hears it in the village and comes. Quieter, and only the crew hear, already far out in their boat: the oars stop, then go on. A few taps and nobody hears at all."
+    ],
+    [
+     "Her mother",
+     "Ralena holds her and says nothing. Lisuna fights the arms, then stops. Ralena closes the eyes. If she is alone she closes them herself; they open again, and she holds them shut.",
+     "qa/last-line/6-held.jpg"
+    ],
+    [
+     "What Aulinai kept",
+     "Round her arm is the braid Lisuna cut off in the woods. In her closed hand is a strip of red wool: Castilian cloth.",
+     "qa/last-line/9-the-braid.jpg"
+    ],
+    [
+     "The song",
+     "Lisuna finishes the harvest song she always stopped one line short of. Its last line is still a proposal: \"The field's empty. Go home. I'll bring the light.\""
+    ],
+    [
+     "Then",
+     "Cover her face and go home, or stay with her a while. Carrying her home and burying her on the shore are written and not built."
+    ]
+   ],
+   "fixes": []
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "The last line, on the pad",
+   "sections": [
+    [
+     "What Jessie asked",
+     "\"I want the gameplay to have you tap, depending on how much you tap the bigger the reaction, if you're not loud enough ralena will not come, the crew will hear but they will already be far away.\""
+    ],
+    [
+     "The run",
+     "The left stick, any push forward. She runs flat out whatever she has eaten or carries, finds her own way round the rocks, and never runs out of breath here."
+    ],
+    [
+     "The scream",
+     "A, tapped. Nothing on the screen says that loudness matters. An even tapping reaches the boat; a fast one reaches the village."
+    ],
+    [
+     "The scene after it",
+     "Acted, with no narration. A goes on to the next moment. The press that ends a moment never takes the choice that comes up after it."
+    ],
+    [
+     "The choices",
+     "Plain words in the bottom right corner. D-pad or stick, and A."
+    ],
+    [
+     "What stays",
+     "Whether she was heard and by whom, the braid, the red wool, the song, and what she covered her with. Old saves load."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Grief without words",
+   "sections": [
+    [
+     "The rule",
+     "A picture from this scene has to be understood with the sound off and the words covered.",
+     "qa/last-line/6-held.jpg"
+    ],
+    [
+     "Hands",
+     "Every hand is really on what it holds: a cheek, a wrist, a braid, a back. The test measures the gap in centimetres.",
+     "qa/last-line/9-the-braid.jpg"
+    ],
+    [
+     "The dead",
+     "On her back, still, eyes half open until somebody closes them. Nothing held back and nothing added.",
+     "qa/last-line/7-her-eyes.jpg"
+    ],
+    [
+     "The boat",
+     "Not said: seen. Boot prints and the groove of a keel going down into the water, in black sand.",
+     "qa/last-line/7b-the-way-they-went.jpg"
+    ],
+    [
+     "The light",
+     "The latest hour of the day at which the sun still reaches the place she lies."
+    ]
+   ],
+   "fixes": []
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "LAST16: finding Aulinai",
+   "sections": [
+    [
+     "Files",
+     "055zzzzzze-last-line.js (LAST16: the run, the voice, who hears), 055zzzzzzk-last-line-acted.js (every moment after it), 055zzzzzzj-reach.js (REACH16: a hand goes to a real place on a body and stays there)."
+    ],
+    [
+     "Shared, not parallel",
+     "Free days (055zzzc) start it; the ship watch (055zzzq) moves the ship farther out while she lies there unfound; clothes, hair and lamp are the usual modules. If it is switched off or fails, the short scene on the strand plays."
+    ],
+    [
+     "Changed elsewhere",
+     "055zzz6: the press that ends an acted scene no longer takes the choice after it."
+    ],
+    [
+     "Test",
+     "tests/last-line.cjs, PART=loud, mid, low. Pictures in qa/last-line."
+    ],
+    [
+     "Not built",
+     "The signs that lead there, carrying her home, burying her on the shore, telling the others, Asha's promise, the sleeve. None of the new lines are recorded."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+   "title": "The last line, 26 December 2026",
+   "images": [
+    [
+     "qa/last-line/3-her-hands.jpg",
+     "Her hands on her, before she has understood."
+    ],
+    [
+     "qa/last-line/6-held.jpg",
+     "Her mother holds her until she stops."
+    ],
+    [
+     "qa/last-line/9-the-braid.jpg",
+     "“You kept it.”"
+    ],
+    [
+     "qa/last-line/13-red-wool.jpg",
+     "“Castilian cloth.”"
+    ]
+   ]
+  }
+ }
+}

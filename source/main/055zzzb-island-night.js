@@ -681,9 +681,10 @@ HH.islandNight=(()=>{
       inp.mx=dz(ax[0]||0)+(held.has('KeyD')?1:0)-(held.has('KeyA')?1:0);
       inp.mz=forward?1:-dz(ax[1]||0)-(held.has('KeyS')?1:0);
       // In a film shot (055zzzzzz4) she goes where the stick points in the picture; null: her own eyes, as always.
-      const shot16=HH.shots16?.steer(ax,held,b,drag,dt,trail,stop);
+      const shot16=trail?.run16?null:HH.shots16?.steer(ax,held,b,drag,dt,trail,stop);
       if(shot16){inp.mx=0;inp.mz=shot16.k}
-      if(CB.crouch){const k=lowStick16(inp.mx,inp.mz);inp.mx*=k;inp.mz*=k}P.sprint=!CB.crouch&&inp.mz>.72;
+      if(CB.crouch){const k=lowStick16(inp.mx,inp.mz);inp.mx*=k;inp.mz*=k}P.sprint=!CB.crouch&&inp.mz>(trail?.run16?.16:.72);
+      if(trail?.run16&&inp.mz>.16){const a=trail.steer16==null?0:trail.steer16-P.yaw;inp.mz=Math.cos(a);inp.mx=-Math.sin(a);CB.crouch=false}   /* run16: to Aulinai (055zzzzzze) */
       if(shot16){P.yaw=shot16.yaw;P.pitch=shot16.pitch}
       else{P.yaw-=right*dt*2.5;P.pitch=clamp(P.pitch-(dz(ax[3]||0)+(drag?clamp(drag.dy/120,-1,1):0))*dt*1.8,-1.38,1.14)}
       // The route drives the compass and actors only. Never steer the player
@@ -711,7 +712,7 @@ HH.islandNight=(()=>{
       }
       if(trail?.pace<1){inp.mx*=trail.pace;inp.mz*=trail.pace;P.sprint=false}
       if(trail?.freeze){P.vx=P.vz=0;P.sprint=false;inp.jump=false}
-      else for(let left=dt;left>0;left-=1/60)updatePlayer(Math.min(left,1/60));
+      else for(let left=trail?.run16?dt*1.55:dt;left>0;left-=1/60)updatePlayer(Math.min(left,1/60));
       // Doors: her chapter has its own loop, so nobody pushed them for her and a shut one was a wall. The same push and swing as in the rest of the game (027, 040).
       if(!trail?.freeze)try{doorAssist107(dt)}catch(_){}
       try{door119Tick(Math.min(dt,.1))}catch(_){}

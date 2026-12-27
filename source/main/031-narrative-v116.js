@@ -1116,7 +1116,7 @@ function c117DrawActors(L) {
   for (const a of C117.cast) { if (!a.dna) continue;
     // All ten memory actors keep their marks. Only skin bodies in the lens.
     if(st.marine16&&!frusSphere(a.x,a.y+.84,a.z,1.66))continue;
-    const o = { pose117: a.pose, noGround118: !!a.airborne, k117: a.k || 0, look117: a.look, tilt117: a.tilt, chase16: !!a.chase16, spd: a.spd ?? (a.mvf ? 1.2 : 0), talk: !!a.talk, face: a.face || undefined, wave: false }; if (a.held) o.held16 = a.held; if (a.swimmer16) o.swimmer16 = a.swimmer16; /* 055zzzzw: the hand that holds it closes on it */
+    const o = { pose117: a.pose, noGround118: !!a.airborne, k117: a.k || 0, look117: a.look, tilt117: a.tilt, corpse63: a.corpse16 ? true : undefined, chase16: !!a.chase16, spd: a.spd ?? (a.mvf ? 1.2 : 0), talk: !!a.talk, face: a.face || undefined, wave: false }; if (a.held) o.held16 = a.held; if (a.swimmer16) o.swimmer16 = a.swimmer16; /* 055zzzzw: the hand that holds it closes on it */
     if(a.eyes16){
       if(S.viewmodel===false)continue;
       o.eyes16=true;
@@ -1127,7 +1127,7 @@ function c117DrawActors(L) {
     try { drawHumanMesh(a.dna, a.age, a.ok || 'everyday', a.eff || null, a.x, a.y, a.z, a.yaw || 0, a.anim || 0, a.mvf || 0, t + (a.seed || 0), o, LL); } catch (err) { logErr?.(err && err.message, 'cinema117 actor ' + a.who); continue; }
     /* what the hands hold and what the head wears ride the drawn bones (rig97: 2 head, 19 left hand, 21 right hand) */
     const B = HU.bones, bm = i => B && B.length >= (i + 1) * 16 ? Float32Array.from(B.subarray(i * 16, i * 16 + 16)) : null;
-    if (a.held) for (const h of [].concat(a.held)) { const m = bm(h.belt ? 0 : h.hand === 'l' ? 19 : 21); if (!m) continue; const o2 = h.off || [0, 0, 0]; let M = mM(m, mT(o2[0], o2[1], o2[2])); if (h.rot) M = mM(M, mRx(h.rot[0] || 0), mRy(h.rot[1] || 0), mRz(h.rot[2] || 0)); if (h.s) M = mM(M, mS(h.s, h.s, h.s));
+    if (a.held) for (const h of [].concat(a.held)) { const m = bm(h.bone != null ? h.bone : h.belt ? 0 : h.hand === 'l' ? 19 : 21); if (!m) continue; const o2 = h.off || [0, 0, 0]; let M = mM(m, mT(o2[0], o2[1], o2[2])); if (h.rot) M = mM(M, mRx(h.rot[0] || 0), mRy(h.rot[1] || 0), mRz(h.rot[2] || 0)); if (h.s) M = mM(M, mS(h.s, h.s, h.s));
       // Keep liquid vessels upright while following the animated palm. The
       // vertical offset locates the grip on a handle or under a bowl.
       if (h.upright) M = c117TRS(M[12], M[13] - (h.grip || 0), M[14], a.yaw, 0, 0, h.s);
@@ -1177,7 +1177,7 @@ function c117Pt(M, p) { return [M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12],
 /* the active acted shot, if any */
 function c117Shot() { const s = typeof CINE84 !== 'undefined' && CINE84.on ? CINE84.shots[CINE84.i] : null; if (s && s.act117) return s; if (CM117.on && CM117.preview) return CM117.preview; return null; }
 function c117Begin() {
-  C117.depth++; if (C117.depth > 1) return; C117.q.length = 0; C117.cast.length = 0; C117.horses = []; C117.hid.length = 0; C117.lights = []; C117.stage = null; C117.saved = null;
+  C117.depth++; if (C117.depth > 1) return; C117.q.length = 0; C117.cast.length = 0; HH.reach16?.clear(); C117.horses = []; C117.hid.length = 0; C117.lights = []; C117.stage = null; C117.saved = null;
   if (!c117On()) return;
   try { if (typeof CINE84 !== 'undefined' && CINE84.on) c117Restage(); } catch (_) {}
   const s = c117Shot(); let st = null;

@@ -695,14 +695,16 @@ HH.lisunaDays=(()=>{
       const from=prep?.pos;
       const open=HH.openDays16?.start(ctx,id,resume,L,dest,dry,reachable);
       const makeWood=()=>HH.sistersWood?.start(ctx,id,L,dry,reachable);
+      const last={story,site:later?null:site,lies:site,home:L.start,sea:site?.sea||island.site?.sea||[0,1],id};   // finding Aulinai on the black beach (055zzzzzze)
       let wood=!open||open.sisters()?makeWood()||undefined:null;
       if(!resume)ctx.checkpoint(id);
       ctx.travel(id,dest,{from:resume?(wood?.from||from||(hunt||night||later?L.start:kept?L.gate:L.dara)):null,free:true,
         chapter:later?'LISUNA · YOUR TIME':hunt?'THE THIRD DAY · YOUR TIME':night?'THE SECOND NIGHT':'THE SECOND DAY · YOUR TIME',
         goal:later?'The day is mine':kept?'Meet Asha at the spring':hunt?'Follow the Castilian':night?'Go home to Mother':'Meet Dara at the fold',
         hint:wood?.hint||'The day is yours. Walk where you like.',tod:prep?.tod??(kept?.46:.52),reach:2.4,noPin:open&&!open.ready(),
-        hold:()=>!!open||wood?.busy(),cast(h){if(walls()&&!kept&&!night&&!hunt&&!later&&dist(P,L.fold)<26)inside(null,'tied');wood?.draw(h);if(!wood?.busy()){open?.watch?.draw();open?.village?.draw();open?.valley?.draw();if(!open?.whistle?.busy())open?.party?.draw();open?.whistle?.draw();open?.pool?.draw();open?.goats?.draw();open?.quarry?.draw();open?.after?.draw();open?.closet?.draw()}},
+        hold:()=>!!open||wood?.busy(),cast(h){HH.lastLine16?.cast(h,last);if(walls()&&!kept&&!night&&!hunt&&!later&&dist(P,L.fold)<26)inside(null,'tied');wood?.draw(h);if(!wood?.busy()){open?.watch?.draw();open?.village?.draw();open?.valley?.draw();if(!open?.whistle?.busy())open?.party?.draw();open?.whistle?.draw();open?.pool?.draw();open?.goats?.draw();open?.quarry?.draw();open?.after?.draw();open?.closet?.draw()}},
         tick(dt,P,leg,route,i,b,held){
+          if(!wood?.busy()){const r=HH.lastLine16?.tick(dt,leg,b,held,last);if(r)return r;if(HH.lastLine16?.hold)return}
           if(open){
             const result=open.tick(dt,leg,b,held,wood?.busy());
             if(result)return result;
@@ -715,7 +717,7 @@ HH.lisunaDays=(()=>{
           if(wood?.tick(dt,leg,b,held))return 'woodFail';
           if(wood?.busy())return;
           // No marker and no hint: only a player who goes back to the black sand finds her.
-          if(!site||story.strand||later)return;
+          if(!site||story.strand||later||HH.lastLine16?.on)return;
           if(Math.hypot(P.x-site.x-.5,P.z-site.z-.5)<4.2&&lawLOS(P.x,P.y+1.4,P.z,site.x+.5,site.y+.3,site.z+.5))return 'strand';
         }
       },r=>{
@@ -776,6 +778,7 @@ HH.lisunaDays=(()=>{
           if(w.failures>=3)choices.push(['Let them go',()=>{wood.skip();free(id,true)}]);
           return scene('Mission failed','Lisuna',w.defeat==='death'?'I lunged a second time. He had his blade out.':'He caught my wrist. The other man took my feet.','grief',choices);
         }
+        if(r==='last16')return HH.lastLine16.play({ctx,stage,view,at3,SEEN,T,knock,id,site,sea:last.sea,free});
         if(r==='strand')return strand(id);
         if(hunt)return encounter();
         if(night)return ending(true);
@@ -812,7 +815,7 @@ HH.lisunaDays=(()=>{
       stage(h=>{
         const x=bx,z=bz,y=by,a=c117Yaw(x-P.x,z-P.z);
         if(s.dna&&!s.dna.storyWear16)Object.assign(s.dna,{storyWear16:'Aulinai',islandBorn115:true,hhOriginalAge:19});
-        C117.cast.push({who:'Aulinai',dna:s.dna,age:19,x,y,z,yaw:a+1.2,pose:'lie',k:0,pale:{uid:s.dna?.uid??19,k:['tilt']}});
+        C117.cast.push({who:'Aulinai',dna:s.dna,age:19,x,y,z,yaw:a+1.2,pose:C117_POSE.lastLie16?'lastLie16':'lie',k:0,pale:{uid:s.dna?.uid??19,k:['tilt']}});
         c117Cast('Lisuna',P.x,P.y,P.z,a,story.strand==='sat'||story.strandKnock?'kneel':'grieve',{...h.says('Lisuna')});
         // Far enough back to hold both of them, however far from her Lisuna stopped.
         at3(SEEN[0],P.x,P.y+1.15,P.z);at3(SEEN[1],x,y+.25,z);

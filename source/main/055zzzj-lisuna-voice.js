@@ -52,7 +52,7 @@ HH.lisunaVoice=(()=>{
     if(document.hidden||!S.volume)return false;
     return scene?HH.islandNight.active:!HH.islandNight.active&&running&&!paused&&!inMenu&&!CINE84.on&&!CINE69.scene;
   }
-  function speak(key,scene,urgent=false){
+  function speak(key,scene,urgent=false,quiet=false){   /* quiet: the words are shown by whoever asked (055zzzzzze) */
     const t=now();
     if(!Object.hasOwn(lines,key)||!eligible(scene)||(!urgent&&t<until)||t<(recent.get(key)||0))return false;
     try{audioInit()}catch(_){return false}
@@ -64,13 +64,13 @@ HH.lisunaVoice=(()=>{
       src.buffer=buffer;gain.gain.value=key.startsWith('scream_')?.58:.87;
       src.connect(gain);gain.connect(master);
       src.onended=()=>{src.disconnect();gain.disconnect();if(current===src){current=null;if(label)label.hidden=true}};
-      src.start();current=src;subtitle(key);
+      src.start();current=src;if(!quiet)subtitle(key);
       recent.set(key,t+(scene?3:22));until=now()+buffer.duration+.45;
       api.last=key;api.played++;
     }).catch(e=>{api.error=key+' '+e.message});
     return true;
   }
-  const cue=(key,urgent=false)=>speak(key,true,urgent);
+  const cue=(key,urgent=false,quiet=false)=>speak(key,true,urgent,quiet);
   // The world actor must be Lisuna herself. Never borrow the founder's
   // identity while he is controlled during the ravine fight.
   function nearby(){
