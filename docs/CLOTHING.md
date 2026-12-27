@@ -236,6 +236,7 @@ real fabric would"* and *"just work on all of the clothes for the her people in 
 wears what. What changed is how it is made.
 
 - **Everything that hangs** (`055zzz7c-cloth-look.js`, CLOTH16): goatskin with the hair on, whip-stitched with thick plant cord, torn pale edges; rush skirts of hundreds of
+  Always on (27 Dec): a change of height or age, or a model of their own that comes late, no longer takes a skirt away. `tests/keilan-clothes.cjs` asks for it on every person with a model of their own who has to be covered above and below.
   stems on a plaited band; plaited capes with their painted pattern; fleece in locks. The older simulation (`032`) still moves it.
 - **Everything that lies on the body** (`055zzz7d-dress.js`, GARB16): cut to that person's own body. The hide rests on what carries it, hangs slack over the hollows, comes down onto
   the skin at every edge, leaves a soft shade beside it, and creases where the body bends.
