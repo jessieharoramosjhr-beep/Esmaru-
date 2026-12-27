@@ -106,7 +106,7 @@ Jessie, 26 Dec 2026, on the first picture of the closet: "Omg level up the insid
 - **The browser for tests:** start Chromium with `channel:'chromium'`. Playwright's plain `launch()` uses a cut-down one that keeps every finished picture it has not shown yet: 40 to 90 MB a second, 9 GB and killed on 26 Dec. In the full one
   the same scene stays level at about 1.2 GB, of which the game's own is about 285 MB (93 of script, 192 of buffers). `smoke`, `canoe-bail`, `supplied-bodies` and `boardwalk-ruins` still use the plain one.
 - **Not built (next steps):** blood and dirt on each piece, washing, hiding, what people ask; the three ways back to a cape once it is gone (somebody gives theirs, she makes one from goat hides, she takes it off Aulinai's face).
-- **Known:** frame time not measured on a real phone or graphics card. The papers for the rooms were read only as search excerpts (`mdc.ulpgc.es` and `revistas.grancanaria.com` cannot be opened from here).
+- **Known:** frame time not measured on a real phone or graphics card. Round huts, the fire in the middle, mats and sleeping skins are read in full (museum of Tenerife, see VILLAGE-REALISM.md); the ochre and mortar papers only as excerpts, because `mdc.ulpgc.es` and `revistas.grancanaria.com` turn away automated readers.
 
 ## Lisuna's body and her clothes, 26 Dec: body and outfits built
 

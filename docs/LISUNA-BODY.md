@@ -46,11 +46,12 @@ She is 1.60 m, as before.
 
 **Worth knowing, because it is a choice and not an average.** Measured with a tape, most women are wider across the shoulders than across
 the hips.
-- A summary table by the NC State Ergonomics Center, citing the US Army's survey, appears to give women 40.6 / 45.0 / 49.9 cm across the
-  shoulders and 31.1 / 35.3 / 40.0 cm across the hips for small, middle and large. **Not confirmed:** the page could not be opened from here,
-  only a search summary of it, and the column headings were not in it.
+- **[S]** The table of the NC State Ergonomics Center (from the US Army's survey of 2012; read in full on 27 Dec) gives women 40.6 / 45.0 / 49.9 cm
+  across the shoulders, arms included, and 31.1 / 35.3 / 40.0 cm across the hips. The three are the 5th, 50th and 95th in a hundred.
   <https://ergocenter.ncsu.edu/wp-content/uploads/sites/358/2026/02/01-Anthropometry-Summary-Tables.pdf>
-- If that is right, Lisuna has a small woman's shoulders and a large woman's hips. Real, and rare. **[G]**
+- So Lisuna's hips (40.0) are as wide as the widest five in a hundred, and her shoulders (38.7) are **narrower than the narrowest five**: one or two
+  women in a hundred [G, reckoned from the table's spread]. Real, and rare in one person. Her 1.60 m is ordinary: a third of those women are shorter.
+  Soldiers are fitter and broader in the shoulder than most people, so the picture is a little less rare outside the army **[G]**.
 - **[S]** A woman's pelvis goes on widening after 18 and is widest at about 25 to 30 (Huseynov and others, *PNAS* 2016:
   <https://pmc.ncbi.nlm.nih.gov/articles/PMC4868434>; a letter in reply disputes what it means, not that it widens:
   <https://pmc.ncbi.nlm.nih.gov/articles/PMC4932982>). So her hips should not be made wider still if she is to look 18.

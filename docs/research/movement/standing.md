@@ -55,8 +55,8 @@ height stay as they are.
   half of the thigh; 4 to 8 cm out as drawn [G, calc]. The same sum for 25
   degrees gives .24 to .27 m as drawn, in line with the measured .27.
 - **Height:** knuckles at 41.7% of height in men, 42.2% in women
-  [S, excerpt](https://ergocenter.ncsu.edu/wp-content/uploads/sites/358/2026/02/01-Anthropometry-Summary-Tables.pdf); fingertips at
-  about 37.5% [S, excerpt](https://www.ergocenter.ncsu.edu/wp-content/uploads/sites/18/2017/09/Anthropometric-Summary-Data-Tables.pdf).
+  and fingertips at 37.3% in men, 37.7% in women
+  [S, read 27 Dec; worked out from the middle values](https://ergocenter.ncsu.edu/wp-content/uploads/sites/358/2026/02/01-Anthropometry-Summary-Tables.pdf).
 - **Palm:** toward the body, elbows a little bent, forearms slightly forward; stiff arms and palms facing back count as faults
   (Kendall, second-hand) [S, excerpt](https://orthofixar.com/?p=6586).
 - **Carrying angle** in 600 people: men 10.97 ± 4.27, women 15.07 ± 4.95 degrees, larger on the dominant side
@@ -272,7 +272,7 @@ Values [S, repo], read and not run; rates and angles are my conversions.
 | Forearm turn | 90 deg (80 to 99), palm to thigh | [PMC9013055](https://pmc.ncbi.nlm.nih.gov/articles/PMC9013055/) | S, excerpt |
 | Finger curl, middle/end joint | 40/9, 49/14, 55/17, 47/22 deg | [Lee and Jung](https://www.tandfonline.com/doi/pdf/10.1080/10803548.2014.11077038?role=button) | S, excerpt |
 | Hand centre out from hip side | 5 to 9 cm (4 to 8 drawn) | geometry | G, calc |
-| Knuckle height | 41.7% men, 42.2% women | [NCSU](https://ergocenter.ncsu.edu/wp-content/uploads/sites/358/2026/02/01-Anthropometry-Summary-Tables.pdf) | S, excerpt |
+| Knuckle height | 41.7% men, 42.2% women | [NCSU](https://ergocenter.ncsu.edu/wp-content/uploads/sites/358/2026/02/01-Anthropometry-Summary-Tables.pdf) | S |
 | Uneven stances | 79% of 1,810 | [Smith 1953](https://actaorthop.org/actao/article/view/30890) | S, excerpt |
 | Stance length | mean about 30 s, 93% under 60 s | same | S, excerpt |
 | Hip tilt, long standing | 3.5 ± 1.7 deg | [38713086](https://www.pubmed.gov/38713086/) | S, excerpt |

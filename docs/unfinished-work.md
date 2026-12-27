@@ -50,6 +50,7 @@
 | 44 | Trade up close (Days 6) | Not started | The over-the-shoulder camera at a trade, and people who see a sale and remember it (`event71`). Build on `055zzzzd-trade.js`. |
 | 46 | Goats seen from near | Not started | The game's goats are simple shapes on four legs (`012` `goat72`) and only hold up from about six metres. They stand in Lisuna's quiet morning (`055zzzzk`), Oren's fold and the hunt. A real body, coat and head, then bring the lens in again. |
 | 47 | Voices for the lines added with 23 and 24 | Waits for Jessie | New spoken lines in the closet, at the blood and at the cape, and the thoughts on the ship watch and the hunt, have text and no recording. Lists: [Clothing](CLOTHING.md), [Lisuna's days](LISUNA-DAYS.md) §15. Jessie decides which stay. |
+| 48 | Proposal: a ring of sitting stones before each door | Waits for Jessie | Espinosa (1594) says everybody on Tenerife had one, larger or smaller by rank, where they sat in the sun and talked ([source and page](VILLAGE-REALISM.md)). In the game: where people sit and speak by day, and whose ring is larger says who counts. Nothing built. |
 
 ## Planned work
 

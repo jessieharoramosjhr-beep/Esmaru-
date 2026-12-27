@@ -163,8 +163,20 @@ Built in `055zzzzzzh-rooms.js` (ROOM16). Ruins keep the older room from `012`.
   jars. The sun's own patch on the floor is exact, and lights the room back. Shut the door and the room goes dark. People throw soft shadows away from the door.
   The fires are the island's own.
 
-**Where it comes from.** Every [S] here was read as a search excerpt only. The papers are on `mdc.ulpgc.es` and `revistas.grancanaria.com`, which this machine could not open
-(tried 26 Dec), so **which paper says which is not confirmed**. Read them before quoting any of this as fact.
+**Where it comes from.**
+
+Read in full on 27 Dec: *Los guanches desde la arqueología* (M. C. del Arco, R. González Antón and others, Museo Arqueológico de Tenerife,
+[PDF](https://www.museosdetenerife.org/assets/downloads/publication-4068eb78ea.pdf); pages are those of the file). It is about Tenerife.
+- [S, p. 14] Most people lived in caves. Where there were houses they were **round huts of dry stone with one opening**, free-standing or built against a rock, alone or
+  crowded together with shared walls, on ground that looks out over the land. The roof was of plants; none has survived. It must have been made watertight, with skins or
+  with layers of clay and plants, as the old writers describe for Gran Canaria. So our round rooms and earth roofs stand.
+- [S, p. 14] In the hut dug at Guargacho (8th century) **the fire was in the middle** and burned for a long time. Ours is in the middle too.
+- [S, pp. 30–31] From the old writers: **skins to sleep under**, and **mats to lie on**. No mat has been found on Tenerife, and few plant fibres at all; Gran Canaria has many.
+- [S, p. 15] In front of his door the king had a ring of stones where he and his people sat in the sun and talked, and everybody had one before their house, larger or
+  smaller by their rank (Espinosa, 1594). **We have none.** A proposal, not built: row 48 of the [work sheet](unfinished-work.md); it waits for Jessie's yes.
+
+The rest was read as search excerpts only. The papers are on `mdc.ulpgc.es` and `revistas.grancanaria.com`; our network lets us through since 27 Dec, but both sites turn away
+automated readers, so **which paper says which is not confirmed**. Read them in a browser before quoting any of this as fact.
 - [S, excerpt] Gran Canaria houses had floors of beaten earth, often with a coat of mortar, sometimes coloured with ochre; many keep remains of mortar and paint inside, with a red
   ochre dado round the side alcoves (Cueva Pintada:
   [1](https://mdc.ulpgc.es/files/original/8614631c42ce6d1b7557bd0a25a17b62cf41f4d1.pdf), [2](https://mdc.ulpgc.es/files/original/539ec0c80a2e2abb6e783f3d09c76fb764b5b7b5.pdf)).
@@ -176,7 +188,7 @@ Built in `055zzzzzzh-rooms.js` (ROOM16). Ruins keep the older room from `012`.
 - [S, excerpt] Rush and palm were woven and twisted into cord; the first chroniclers wrote of the smell of meat hung in the houses of Fuerteventura
   ([1](https://revistas.grancanaria.com/index.php/CHCA/article/download/8595/7829/9040)).
 - [G] The three patterns as a band at chest height, the soot, the brushwood seen from below, what hangs on the beam, the marks on the hide, every amount of light.
-- **Gaps:** no source was found for beds, for a door leaf, for the smoke hole, or for where the hearth stood in a house like this.
+- **Gaps:** no source was found for a raised bed, for a door leaf or for the smoke hole.
 
 **Cost** [measured without a graphics card, so sizes only]: about 220,000 points for a room, and under half of that (its shell) from 13 m off; nothing beyond 34 m. Built once in small
 steps as somebody comes near, about half a second in all. On Performance: smaller pictures, half the hair, half the twigs, no smoke in the beam. **Not tried on a real phone.**

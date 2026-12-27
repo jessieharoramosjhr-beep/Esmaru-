@@ -17,7 +17,8 @@
    Research (docs/VILLAGE-REALISM.md, "The rooms"): [S] floors of beaten earth, often with a coat of mortar, sometimes reddened with ochre, and a red ochre dado and coloured
    plaster on the walls of the houses at Cueva Pintada, Galdar (Universidad de Las Palmas de Gran Canaria's digital library); [S] roofs of slabs and branches under beaten
    earth at El Agujero (same). [S] meat hung in the houses of Fuerteventura (Bethencourt's chroniclers). [S] physics of light: an opening lights a surface by the angle it fills in its view; what is left bounces. [G] every pattern, the hanging things, how
-   black the soot is. The band with triangles was here before; no source says a home had this one.
+   black the soot is. [S, read in full: Museo Arqueologico de Tenerife, Los guanches desde la arqueologia] round dry-stone huts with one opening, the fire in the middle, skins to sleep
+   under and mats to lie on. The band with triangles was here before; no source says a home had this one.
    Frame rules: a room is built once, a few milliseconds a frame, and only again when its things change; three pictures of 512 made once by the graphics chip; no memory
    is taken in the loop; beyond 13 m only the shell is drawn. Phones on Performance: 256 pictures and no smoke. */
 const ROOM16 = (() => {
