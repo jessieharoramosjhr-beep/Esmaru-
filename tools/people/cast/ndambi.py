@@ -9,12 +9,12 @@ FACE = dict(eth={'african': .84, 'caucasian': .10, 'asian': .06}, sex=0., age=25
     'cheek/*cheek-bones-incr': .42, 'cheek/*cheek-volume-incr': .10,
     'eyes/*eye-scale-incr': .30, 'eyes/*eye-corner2-up': .30, 'eyes/*eye-height2-incr': .10,
     'nose/nose-scale-vert-incr': .14, 'nose/nose-width2-decr': .25, 'nose/nose-width3-decr': .30, 'nose/nose-point-width-decr': .20, 'nose/nose-scale-depth-incr': .20, 'nose/nose-hump-incr': .10,
-    'mouth/mouth-trans-in': .30, 'mouth/mouth-cupidsbow-incr': .40, 'mouth/mouth-scale-horiz-incr': .10,
+    'mouth/mouth-trans-in': .30, 'mouth/mouth-cupidsbow-incr': .40, 'mouth/mouth-scale-horiz-incr': .22,
     'chin/chin-width-decr': .20, 'chin/chin-prominent-incr': .32, 'chin/chin-height-incr': .10, 'ears/*ear-scale-decr': .25, 'neck/neck-scale-vert-incr': .25})
 
 # ---------- skin (../skin.py) ----------
-# Very deep brown with red in it where it is thin; the lower lip lighter in the middle; brows short and soft
-SKIN = dict(tone=(84, 54, 38), freckles=0., brow=dict(thick=.86, up=.0002, arch=.0006, tilt=.0010, n=640, full=.92, long=.72), hair=[.0100, .0070, .0055], root=[.0045, .0033, .0028], lips=([.066, .025, .020], [.150, .058, .044]), red=.45, lids=1.10, under=1.05)
+# Very deep brown, near L* 31, with red in it where it is thin; the lower lip lighter in the middle; brows short and soft
+SKIN = dict(tone=(94, 67, 52), freckles=0., brow=dict(thick=.86, up=.0002, arch=.0006, tilt=.0010, n=640, full=.92, long=.72), hair=[.0100, .0070, .0055], root=[.0045, .0033, .0028], lips=([.066, .025, .020], [.150, .058, .044]), red=.45, lids=1.10, under=1.05)
 
 
 def marks(M, K): K.age_lines(M, .06, brow=.5, eyes=.8, mouth=.6, neck=.7); K.weather(M, .30, 4, .3); M.R += .085 * M.a['sk'] * (1 - M.a['lip'])        # a month at sea: no oil on the skin, a little salt
