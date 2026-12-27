@@ -136,8 +136,15 @@ too **[S*]** [16], and they can turn up later among settlers and in the port. **
 
 Why it fits the story:
 - Zenata Amazigh fighters and their families, the "Volunteers of the Faith", came over from Morocco and lived in the kingdom in the 1200s and 1300s. **[S*]** [27] A family like that is B's. **[G]**
-- The people taken by raiders from the coast facing these islands were mostly Amazigh. Raids began in the middle of the 1400s; in the early 1500s they and their children were near half of Lanzarote and Fuerteventura. **[S*]** [28] So Yusuf may meet
+- Raiders from these islands took people from the coast facing them, Amazigh and probably Arab too (below). Raids began in the middle of the 1400s; in the early 1500s they and their children were near half of Lanzarote and Fuerteventura. **[S*]** [28] So Yusuf may meet
   people here who share his faith and some of his speech. **[G]**
+
+**Enslaved, or enslavers?** Jessie, 27 Dec 2026: "But they enslaved Arab people as well?" and "Or were they the enslavers?" Both, and which one depends on who held power where.
+- **Enslaved:** when Málaga fell in 1487 most of its people, Arabic-speaking Muslims, were sold: 11,000 to 15,000. **[S*]** [9] Arab tribes (Beni Hassan) had lived among the Sanhaja Amazigh in the Sahara facing the islands since the 1200s **[S*]** [29], so
+  raids there may well have taken both. **[G]** The captives of the first Portuguese raids spoke Azenegue, an Amazigh language. **[S*]** [30] **No count of Arabs and Amazigh among the captives was found. Gap.**
+- **Enslavers:** Granada held Christian captives, and Africans brought over the Sahara by merchants. **[S*]** [31] Muslims were not supposed to enslave Muslims, so they bought or took others. **[S*]** [31]
+- **In the game:** being enslaved doesn't make Yusuf's country innocent, and his country's wrongs don't make what was done to him less. Nobody is an enslaver by blood: it was people with money and power, in Castile, Portugal, Granada and in the Ndasaro
+  lords' own courts (Mainland Peoples brief). **Not decided, Jessie's:** whether Yusuf's family ever held anybody, and whether he and Ndambi speak of it. **[G]**
 
 Jessie picks who is Ndambi and who is Yusuf; the others are other people from the same two places, for the ship, the port and later. Nobody's likeness, any of them. `tools/people/measure.py` holds each against the studies: all lie within about two
 spreads on every point but one (the men's lips measure fuller than the Spanish study's, whose way of measuring gives 13 mm for both lips together; Mateo's and Gil's do too). **[G]**
@@ -189,5 +196,8 @@ Lost at sea and short of water: dry split lips, sunken eyes, salt in the hair an
 26. An old race-science survey, copied on a site that still believes in it; we use only the count, and with doubt. No link given.
 27. The Volunteers of the Faith, read only in a search summary: <https://en.wikipedia.org/wiki/Volunteers_of_the_Faith>. To read when it opens: Bilal Sarr on the Amazigh and Granada, University of Granada, <https://digibug.ugr.es/bitstream/10481/96620/1/texto_def_bilal_sarr.pdf> (the page dropped the connection).
 28. Studies of the University of Las Palmas (Lobo Cabrera; Anaya Hernández), read only in a search summary: <https://accedacris.ulpgc.es/bitstream/10553/1477/1/1965.pdf>. Torriani, late 1500s, wrote three quarters. The shares differ by year and by who is counted.
+29. Beni Hassan: <https://en.wikipedia.org/wiki/Beni_Ḥassān>. An encyclopedia, no study read.
+30. Antão Gonçalves, after Zurara's chronicle: <https://en.wikipedia.org/wiki/Antão_Gonçalves>. The chronicle itself would not open.
+31. Read only in a search summary: the Alhambra's page on enslaved Black women, <https://www.alhambra-patronato.es/wp-content/uploads/2025/05/AL-EN-FEM_Esclavas-negras.pdf>; R. González Arévalo, 2014, on captivity in Granada, <https://digibug.ugr.es/handle/10481/95839>; <https://en.wikipedia.org/wiki/Slavery_in_al-Andalus>
 
 **Not reached yet:** Weiditz's own drawings (the picture server refused us), Foreman's guide in full, Franco Silva's book, Valentim Fernandes and Pacheco Pereira on the Senegal.
