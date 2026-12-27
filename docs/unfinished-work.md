@@ -10,7 +10,7 @@
 
 | ID | Owner | Work branch or PR | Updated UTC | Last checkpoint and next action |
 |---|---|---|---|---|
-| 03, 07 | Codex | [Landing](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/13) · [Mateo](finish-five.md) | 2026-12-27 01:26 | Rebuild 03 over burial and tides, then isolate 07 from the original body commit. Capture both model sheets. |
+| 07 | Codex | [Landing](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/13) · [Mateo](finish-five.md) | 2026-12-27 01:28 | 03 integrated. Isolate the original body commit, verify the model and capture both sheets. |
 | 08, 01 | Gameplay integration | [PR 12](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/12) | 2026-12-27 01:23 | [Test log](finish-five.md) · 03 and 07 released; that work was paused for Codex to take over. Remaining on this claim: 08, then 01. |
 | 23, 24, D2, D3 | Claude, Lisuna's act and burial | [gameplay/seen-not-told](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/gameplay/seen-not-told) | 2026-12-26 23:50 | The Last Line and burying by hand (16) are live. **23:** every told page of her act is acted, built, being looked at page by page (`tests/acted-pages.cjs`). **24:** blood kept per garment, washing, people asking and the three ways back to a cape are built, being tested (`tests/closet.cjs`). Next: finish the pictures of both, then push each to main. |
 | 02, 05 | Claude, movement and mission camera | [claude/kind-turing-ar6khu](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/claude/kind-turing-ar6khu) | 2026-12-27 00:17 | e02f931a, builds · [handoff](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/claude/kind-turing-ar6khu/docs/MOVEMENT-HANDOFF.md) · Mateo's sprint slip fixed (10 mm to about 1 mm a frame), `story` passes, `eagle-eye` running · next: `standing` and `stride` again from a fresh start, then land both, then the camera |
@@ -24,7 +24,6 @@
 |---|---|---|---|
 | 01 | [Lisuna’s mourning haircut][cast] §1 | Visual fixes | Show the blade and cut, light the hair menu at night and frame both heads on portrait phones. Rerun all hair-length parts after the camera edits. |
 | 02 | [Walk, run and idle][move] §§2–3 | Diagnose | Reproduce the 8 stride failures away from the boulder and 9 standing failures away from the hearth. Fix remaining motion, heel and tunic clipping. Check [PR #10](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/10). |
-| 03 | [Story starts as Mateo][move] §5 | In progress | Passed `tests/every-landing.cjs` (17/17 scenarios) and serial `tests/story-start.cjs` (seed `292410118`) on [`gameplay/finish-five`](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/gameplay/finish-five) (`b5c2b5fd`). Standalone [PR #13](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/13) (`cursor/story-start-landing-4a6e`, commit `ddd9e249`) is open for task 03 alone. Next: rebase onto current `main` (conflicts with the burial and swimming/water commits that landed after 4:33 PM MT) and merge. Not live on main. |
 | 05 | [Mission camera][move] §4 | Incomplete | Trace the non-finite audio value. Fix framing on Dara and Home, film remaining walks and test steering through cuts. Compare the [earlier shots prototype][early] before combining camera work. |
 | 06 | [Character hands][cast] §4 | Failing check | After 07, fix the stray skin point tied to Diego’s missing finger. Preserve [his appearance](DIEGOS-HAND.md). Check forearm streaks and finish `own-hands` and `hands`. |
 
@@ -102,6 +101,7 @@ Copy this line into the claims table and replace the fields.
 
 | ID | Completed UTC | Result and evidence |
 |---|---|---|
+| 03 | 2026-12-27 01:28 | Lisuna wakes on fallback islands · [PR 13](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/13) · [Checks](finish-five.md) |
 | 04 | 2026-12-26 19:27 | [Live on main](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/231c696a56fafe5923b5b6b793466c03ba9f5c92) · Gil’s skeleton, clothing fit and old saves · [Checks](finish-five.md) |
 | 16 | 2026-12-26 23:50 | Live on main · lift, carry, lay down (Y) or throw (B), three stones in the arms, build, the words, the morning after · all six parts of `tests/bury.cjs` pass on the virtual pad, seed 905357006, pictures in `qa/bury/` · [How it works](BURIAL.md) · not tried on a real phone |
 

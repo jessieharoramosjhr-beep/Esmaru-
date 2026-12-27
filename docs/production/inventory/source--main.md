@@ -57,7 +57,7 @@
 | [source/main/049-creator-life-v120-5.js](../../../source/main/049-creator-life-v120-5.js) | 234960 |
 | [source/main/050-creative-play-v1-1.js](../../../source/main/050-creative-play-v1-1.js) | 199600 |
 | [source/main/051-resistance-v1-3.js](../../../source/main/051-resistance-v1-3.js) | 97715 |
-| [source/main/052-homes-in-a-day-v1-6.js](../../../source/main/052-homes-in-a-day-v1-6.js) | 238534 |
+| [source/main/052-homes-in-a-day-v1-6.js](../../../source/main/052-homes-in-a-day-v1-6.js) | 239867 |
 | [source/main/053-neighbours-and-common-ground-v1-10.js](../../../source/main/053-neighbours-and-common-ground-v1-10.js) | 99 |
 | [source/main/054-plant-life.js](../../../source/main/054-plant-life.js) | 39512 |
 | [source/main/054-wild-arrivals-v1-11.js](../../../source/main/054-wild-arrivals-v1-11.js) | 74990 |
@@ -185,7 +185,7 @@
 | [source/main/055zzz1-body-controls.js](../../../source/main/055zzz1-body-controls.js) | 17976 |
 | [source/main/055zzz2-torch.js](../../../source/main/055zzz2-torch.js) | 7428 |
 | [source/main/055zzz3-dev-tools.js](../../../source/main/055zzz3-dev-tools.js) | 41959 |
-| [source/main/055zzz4-lisuna.js](../../../source/main/055zzz4-lisuna.js) | 7202 |
+| [source/main/055zzz4-lisuna.js](../../../source/main/055zzz4-lisuna.js) | 7541 |
 | [source/main/055zzz5-lisuna-shore.js](../../../source/main/055zzz5-lisuna-shore.js) | 15867 |
 | [source/main/055zzz6-lisuna-night.js](../../../source/main/055zzz6-lisuna-night.js) | 31620 |
 | [source/main/055zzz6z-hair-strands.js](../../../source/main/055zzz6z-hair-strands.js) | 20880 |
@@ -301,6 +301,7 @@
 | [source/main/055zzzzzx-spine-scratches.js](../../../source/main/055zzzzzx-spine-scratches.js) | 8124 |
 | [source/main/055zzzzzy-true-light.js](../../../source/main/055zzzzzy-true-light.js) | 20416 |
 | [source/main/055zzzzzz-himal.js](../../../source/main/055zzzzzz-himal.js) | 50409 |
+| [source/main/055zzzzzz5-every-landing.js](../../../source/main/055zzzzzz5-every-landing.js) | 12502 |
 | [source/main/055zzzzzz6-one-sea.js](../../../source/main/055zzzzzz6-one-sea.js) | 1989 |
 | [source/main/055zzzzzzb-bury.js](../../../source/main/055zzzzzzb-bury.js) | 56805 |
 | [source/main/055zzzzzzc-lift.js](../../../source/main/055zzzzzzc-lift.js) | 38062 |
@@ -313,4 +314,4 @@
 | [source/main/055zzzzzzj-reach.js](../../../source/main/055zzzzzzj-reach.js) | 6498 |
 | [source/main/055zzzzzzk-last-line-acted.js](../../../source/main/055zzzzzzk-last-line-acted.js) | 33354 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 137004 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 137692 |

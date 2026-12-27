@@ -9,17 +9,17 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | Folder | Files | Blob bytes |
 |---|---:|---:|
 | [.github](.github.md) | 1 | 2279 |
-| [docs](docs.md) | 83 | 1232563 |
+| [docs](docs.md) | 83 | 1236407 |
 | [docs/animals](docs--animals.md) | 1 | 29108 |
-| [docs/briefs](docs--briefs.md) | 12 | 89346141 |
+| [docs/briefs](docs--briefs.md) | 12 | 89476100 |
 | [docs/concepts](docs--concepts.md) | 18 | 69387282 |
 | [docs/island](docs--island.md) | 22 | 19240188 |
 | [docs/plans](docs--plans.md) | 12 | 212641 |
-| [docs/production](docs--production.md) | 14 | 90328 |
+| [docs/production](docs--production.md) | 14 | 90497 |
 | [docs/reference](docs--reference.md) | 2 | 3870966 |
 | [docs/research](docs--research.md) | 11 | 180380 |
 | [docs/scripts](docs--scripts.md) | 107 | 9590919 |
-| [game](game.md) | 23 | 28904880 |
+| [game](game.md) | 23 | 28913397 |
 | [game/audio](game--audio.md) | 1 | 680 |
 | [game/audio/amb](game--audio--amb.md) | 16 | 1572491 |
 | [game/audio/fauna](game--audio--fauna.md) | 10 | 141150 |
@@ -34,19 +34,19 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [game/soundtrack](game--soundtrack.md) | 21 | 330565 |
 | [game/story](game--story.md) | 5 | 267036 |
 | [game/vendor](game--vendor.md) | 3 | 1033246 |
-| [qa](qa.md) | 754 | 401295773 |
+| [qa](qa.md) | 754 | 401356588 |
 | [root](root.md) | 13 | 4394562 |
 | [source](source.md) | 7 | 66653 |
 | [source/characters](source--characters.md) | 28 | 306810519 |
 | [source/flora](source--flora.md) | 1 | 29263660 |
-| [source/main](source--main.md) | 310 | 16406333 |
+| [source/main](source--main.md) | 311 | 16421195 |
 | [source/models](source--models.md) | 1 | 4269908 |
 | [source/soundtrack](source--soundtrack.md) | 4 | 115722 |
-| [tests](tests.md) | 197 | 2046607 |
+| [tests](tests.md) | 199 | 2064535 |
 | [tools](tools.md) | 4 | 72562 |
 | [tools/alvaro](tools--alvaro.md) | 4 | 32805 |
 | [tools/astc](tools--astc.md) | 1 | 4012 |
-| [tools/briefs](tools--briefs.md) | 74 | 358840 |
+| [tools/briefs](tools--briefs.md) | 75 | 360453 |
 | [tools/cheto](tools--cheto.md) | 1 | 10198 |
 | [tools/cloth](tools--cloth.md) | 1 | 16081 |
 | [tools/craft](tools--craft.md) | 1 | 11267 |
@@ -64,4 +64,4 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [tools/scripts](tools--scripts.md) | 21 | 397870 |
 | [tools/wear](tools--wear.md) | 19 | 246403 |
 | [validation](validation.md) | 29 | 1534904 |
-| **Total** | **3102** | **1366847650** |
+| **Total** | **3106** | **1367085357** |

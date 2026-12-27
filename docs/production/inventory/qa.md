@@ -631,10 +631,10 @@
 | [qa/story-replay/story-list-locked.png](../../../qa/story-replay/story-list-locked.png) | 67747 |
 | [qa/story-replay/story-list.png](../../../qa/story-replay/story-list.png) | 72128 |
 | [qa/story-replay/title-after.png](../../../qa/story-replay/title-after.png) | 107737 |
-| [qa/story-start/1-film.jpg](../../../qa/story-start/1-film.jpg) | 36913 |
-| [qa/story-start/2-b-skips-the-film.jpg](../../../qa/story-start/2-b-skips-the-film.jpg) | 73405 |
-| [qa/story-start/3-continue.jpg](../../../qa/story-start/3-continue.jpg) | 103686 |
-| [qa/story-start/4-touch.jpg](../../../qa/story-start/4-touch.jpg) | 42498 |
+| [qa/story-start/1-film.jpg](../../../qa/story-start/1-film.jpg) | 36653 |
+| [qa/story-start/2-b-skips-the-film.jpg](../../../qa/story-start/2-b-skips-the-film.jpg) | 103604 |
+| [qa/story-start/3-continue.jpg](../../../qa/story-start/3-continue.jpg) | 122493 |
+| [qa/story-start/4-touch.jpg](../../../qa/story-start/4-touch.jpg) | 54567 |
 | [qa/story/1-canoe-panel.png](../../../qa/story/1-canoe-panel.png) | 1297264 |
 | [qa/story/2-what-we-came-for.png](../../../qa/story/2-what-we-came-for.png) | 1002104 |
 | [qa/story/4-after.png](../../../qa/story/4-after.png) | 1362330 |

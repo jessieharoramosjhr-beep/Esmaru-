@@ -31,6 +31,8 @@ node tools/lisuna/render.cjs | ffmpeg -y -f image2pipe -framerate 12 -vcodec mjp
 
 [S] See THE-WEIGHT-OF-A-NAME.md. Mateo was alone at thirteen. Fernando Arnal recruited him. Reserve Fernando’s fate for discovery during gameplay. The hidalgo died accidentally in a later robbery. Only Gil knows the theft of the name aboard ship.
 
+Every new Story begins with Lisuna. Skipping the opening film still leaves her awake on the island, including on a shore where the old coastal start found no landing (`055zzzzzz5`). Continue brings that night back.
+
 [G] An outside narrator describes Mateo in third person. Lisuna alone tells her own story. The three purses, the charter sewn into the coat and the request about the horses are staging. The captain checking the seal at the quay is fictional staging. The inn and the travellers’ bags show how Fernando taught Mateo to steal. The only death shown is the wagon accident. The order on deck is his first taste here of having a man wait for him. B or Escape skips both chapters. Continue bypasses them.
 
 ```sh
