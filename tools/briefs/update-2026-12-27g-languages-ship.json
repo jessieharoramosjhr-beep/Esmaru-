@@ -11,7 +11,7 @@
     ["A checker for every one", "node tools/tongues/check.cjs, then the language and the sentence. It reads the words, the grammar and whether it says what the English says, and answers RIGHT, LOOK, WRONG or CAN’T TELL, with the reason. The rules are this brief’s own. Guide: docs/LANGUAGE-CHECKERS.md."],
     ["49 new meanings", "Made in Saro, Tálo and Hiromb at the same time, out of words each already has: sail, landing place, thirsty, to braid, a list of names, trader in people, longing for home, the Castilians. They carry a dot in the dictionaries and wait for Jessie’s yes."],
     ["Grown while writing", "Jessie, 27 Dec: “As you write the scripts for the mainland people, make sure to like develop their languages as you do that.” The first script to do it is The Names on the List. It adds Saro’s long greeting, which asks after the mother, the children and the field one by one, and shows that Saro has one word, kooru, for lord and for master."],
-    ["Still open", "The mainland languages are invented and must take no word from a real one. A check of every word against real dictionaries is still to be done."]
+    ["Checked against real languages", "The mainland languages are invented and must take no word from a real one. All 1,289 words were compared with twelve real languages. None of the new words is a real one. Six from this brief are, or nearly: Tálo lò (go), wá (come) and gbè (put), Saro fuuye (light) and taange (hot), Hiromb nan (how). Nothing is changed until Jessie decides. No list was found for Mandinka, Serer, Temne, Igbo, Fon or Jola."]
    ]
   },
   "Esmaru-v1.10-Game-Bible.docx": {
