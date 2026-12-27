@@ -5,15 +5,13 @@
 - **Purpose:** bring the remaining heirs' creator onto current main without merging `claude/quirky-shannon-679xsr`. Keep burial, tides, closet and every newer main module.
 - **Founder identity:** already live on main as part 1 of `055zzz7j-heirs-face.js`. This branch adds part 2 (roads, first face, saves, basin) in the same file.
 
-## Checks on the current branch
+## Current checks, 27 Dec
 
-- The simulated creator passed pad, touch, pages play and heir-roads page with jsdom. The pages simulation now loads the clothing fixture, page code and voice code. The simulation cannot check screen positions.
-- In Chromium the first phone screen hid two buttons. The burn animation registers a global percentage named `--b`. It invalidated the creator’s length and moved the choices below the screen. The creator now has its own bottom inset. A 390 × 844 layout probe puts the last button at y 776–820. Rerun the complete browser tests including the controller timeout on the first choice.
-- Browser tests use a single graphics queue. The first daughter test showed her own body in eight frames. The rest of the save and child checks, the lighting bake, world proof and controller run remain in progress. Do not open the live gate yet.
-
-- 27 Dec, next run. The daughter remained herself in eight frames and after reload. The son kept his identity across reload too, but the sample ended after seven frames. The harness now waits for frames and closes the first context. An accelerated trial with world frames suppressed stalled on First Light, so keep drawing the handover. The creator gate remains closed while the routes run.
-- The page integration check now covers age 15 (closed), 17 (no Body tab), cancellation and the basin. Those checks, founder retopology and both pet rigs pass. The controller still times out at the title in Chromium. The phone and isolated page suites need a rerun.
-- Rebuilt 104 pictures with `node tools/creator/tiles.cjs face head forehead --shots 8`. Both views of all three rows pass exposure. The initial sparse comparison flagged eight close pairs across the set. Rerun the revised comparison at display size before release.
+- Made-person, inheritance mix, page simulation, controller and touch simulations, founder fit and pet rigs passed. To run the page simulation install jsdom outside the game and run `node tests/heir-roads.cjs page`. The page covers 15, 17, adult, cancelling and hair at the basin.
+- Rebuilt 104 photos with `node tools/creator/tiles.cjs face head forehead --shots 8`. Both views of every row passed. The earlier comparison missed small local differences by sampling only sixteen lines. Full 2×2 block coverage at display size and RMS comparison now check each angle. All 735 tile checks passed.
+- Daughter and son each passed eight frames and reload. The old-save test repaired a daughter carrying founder marks and matched her again on a second load. The nine-year-old kept her parents after reloading and received the creator on turning eighteen. Dark Path showed the made face in the succession film.
+- Fixed an inherited percentage in the bottom inset, a bar clipped by the game’s meter style and conflicting photo and marker classes. Navigating past the hair colour row now preserves the chosen colour. The isolated page kit passed 174 checks at three sizes.
+- Retest pad from the title, phone touch targets, full controller play, draw modes, home, and First Light. Its scripted Crown notice follows the years screen and now has its own pad step. Different succession choices use fresh copies of the same world so the last succession film cannot obscure the next choice. Keep the creator gate closed until these pass.
 
 ## Files
 

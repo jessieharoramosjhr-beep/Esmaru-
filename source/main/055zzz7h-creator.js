@@ -89,7 +89,7 @@ const CREATOR16 = (() => {
 #cre16.far button:focus{opacity:1;outline:0}#cre16.far button:focus:not(.tile):not(.ar)::before{content:"";position:absolute;left:-.12em;top:50%;width:.34em;height:.34em;margin-top:-.17em;border-radius:50%;background:${INK};box-shadow:0 0 6px #000}
 #cre16 button:disabled{opacity:.28;cursor:default}
 #cre16.touch button{min-height:44px;display:inline-flex;align-items:center}
-#cre16 .pic{position:absolute;inset:0;touch-action:none;outline:0;cursor:grab}
+#cre16 > .pic{position:absolute;inset:0;touch-action:none;outline:0;cursor:grab}
 #cre16 .fall{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;background:linear-gradient(90deg,transparent calc(100% - var(--tray) - 9vw),rgba(7,5,4,.50) calc(100% - var(--tray) + 3vw),rgba(7,5,4,.62)),radial-gradient(ellipse 46vw 30vh at 0% 100%,rgba(0,0,0,.42),transparent 100%)}
 #cre16.port .fall{background:linear-gradient(180deg,transparent calc(100% - var(--tray) - 70px),rgba(7,5,4,.56) calc(100% - var(--tray) + 26px),rgba(7,5,4,.74))}
 #cre16.edit .fall,#cre16.last .fall{opacity:1}#cre16.edit.away .fall{opacity:0}
@@ -102,7 +102,7 @@ const CREATOR16 = (() => {
 #cre16 .ed{opacity:0;visibility:hidden;transition:opacity .35s}#cre16.edit .ed{opacity:1;visibility:visible}#cre16.last .ed.inlast{opacity:1;visibility:visible}
 #cre16 .top{position:absolute;left:max(var(--g),env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));display:flex;gap:1.6em;font-size:.88em}
 #cre16.port .top{right:var(--g);justify-content:space-between;gap:.4em;font-size:.94em}#cre16 .top>div{display:flex}#cre16 .top button{padding:.3em .55em .3em 0;margin-right:.55em}#cre16 .top button[aria-pressed=true]::after{left:0}
-#cre16 .bar{position:absolute;left:max(var(--g),env(safe-area-inset-left));bottom:var(--cre16-bottom);display:flex;gap:1.1em}#cre16 .bar button{padding-left:0;padding-right:0}
+#cre16 .bar{height:auto;margin:0;background:none;overflow:visible;border-radius:0;position:absolute;left:max(var(--g),env(safe-area-inset-left));bottom:var(--cre16-bottom);display:flex;gap:1.1em}#cre16 .bar button{padding-left:0;padding-right:0}
 #cre16.port .bar{right:var(--g);justify-content:space-between;gap:.3em;font-size:.94em}
 #cre16 .me{position:absolute;right:max(var(--g),env(safe-area-inset-right));bottom:var(--cre16-bottom);font-size:1.08em;opacity:.92!important}
 #cre16 .tray{position:absolute;right:max(var(--g),env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));bottom:calc(var(--cre16-bottom) + 2.5em);width:calc(var(--tray) - var(--g));display:flex;flex-direction:column;gap:.34em;min-height:0;transition:opacity .3s,transform .3s}
@@ -150,10 +150,10 @@ const CREATOR16 = (() => {
 #cre16 .ring .l{right:26px;top:-22px;flex-direction:row}#cre16 .ring .r{left:26px;top:-22px;flex-direction:row}
 #cre16 .ring .u{left:-60px;width:120px;bottom:24px;flex-direction:column;justify-content:flex-end}#cre16 .ring .d{left:-60px;width:120px;top:24px;flex-direction:column;justify-content:flex-start}
 #cre16 .ring.held .ar{opacity:.25!important}#cre16 .ring .ar:empty{display:none!important}#cre16 .ring .off{opacity:0!important;pointer-events:none}
-#cre16 .dots{position:absolute;left:0;top:0;pointer-events:none;transition:opacity .4s}
-#cre16 .dots button{position:absolute;left:-22px;top:-22px;width:44px;height:44px;min-height:0!important;padding:0;pointer-events:none;opacity:1}
-#cre16 .dots button::before{content:""!important;position:absolute!important;left:19.5px!important;top:19.5px!important;width:5px!important;height:5px!important;margin:0!important;border-radius:50%;background:${INK}!important;box-shadow:0 0 4px #000a!important;opacity:.62}
-#cre16 .dots button.on16::before{opacity:0}#cre16 .dots.quiet,#cre16.far .dots,#cre16.choose .dots{opacity:0}
+#cre16 > .dots{position:absolute;left:0;top:0;pointer-events:none;transition:opacity .4s}
+#cre16 > .dots button{position:absolute;left:-22px;top:-22px;width:44px;height:44px;min-height:0!important;padding:0;pointer-events:none;opacity:1}
+#cre16 > .dots button::before{content:""!important;position:absolute!important;left:19.5px!important;top:19.5px!important;width:5px!important;height:5px!important;margin:0!important;border-radius:50%;background:${INK}!important;box-shadow:0 0 4px #000a!important;opacity:.62}
+#cre16 > .dots button.on16::before{opacity:0}#cre16 > .dots.quiet,#cre16.far > .dots,#cre16.choose > .dots{opacity:0}
 #cre16 .hint{position:absolute;left:max(var(--g),env(safe-area-inset-left));bottom:calc(var(--cre16-bottom) + 2.1em);margin:0;font-size:.8em;opacity:.72;pointer-events:none;white-space:nowrap}
 #cre16 .hint i{display:inline-grid;place-items:center;min-width:1.6em;height:1.6em;padding:0 .3em;border:1.3px solid ${INK};border-radius:1em;font:700 .78em/1 system-ui,sans-serif;margin:0 .35em 0 .9em}#cre16 .hint i:first-child{margin-left:0}
 #cre16:not(.far) .hint,#cre16.water .hint{display:none}#cre16.edit .line{margin-bottom:1.4em}
@@ -692,6 +692,13 @@ void main(){float s=min(1.,uC.z*.73);vec2 p=(vU-uC.xy)*vec2(uC.z,1.)/s;float e=.
   }
   const able = z => { const l = []; for (const q of root.querySelectorAll(AREA[z] || '.none16')) { if (q.tagName === 'BUTTON') { if (shown(q) && !q.disabled) l.push(q); } else for (const b of q.querySelectorAll('button,input,.sl')) if (shown(b) && !b.disabled && b.tabIndex >= 0) l.push(b); } return l; };
   function nav(dir) {   /* the nearest button that way */
+    // The choices form one list, regardless of text width or the running focus transition.
+    if (N.zone === 'three' && (dir === 'up' || dir === 'down')) {
+      const choices = able('three'), at = choices.indexOf(document.activeElement);
+      const next = choices[at + (dir === 'up' ? -1 : 1)];
+      if (next) next.focus({ preventScroll: true });
+      return !!next;
+    }
     const f = document.activeElement, ns = f && f._s && !dir.match(/left|right/) ? [...f.parentNode.querySelectorAll('.sl')] : null; if (ns) { const n = ns[ns.indexOf(f) + (dir === 'down' ? 1 : -1)]; if (n) { n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' }); return true; } }
     const list = root.querySelector('.num'), nb = list && list.getBoundingClientRect(), l = able(N.zone).filter(b => { if (!b._s || b === f) return true; if (ns) return false; const q = b.getBoundingClientRect(); return q.top >= nb.top - 4 && q.bottom <= nb.bottom + 4; }), a = f && l.includes(f) ? f.getBoundingClientRect() : null; if (!a) { const b = l[0]; if (b) b.focus(); return !!b; } const v = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[dir]; let best = null, bv = 1e9;
     for (const b of l) { if (b === f) continue; const r = b.getBoundingClientRect(); let al, off; if (v[0]) { al = v[0] > 0 ? r.left - a.left : a.right - r.right; off = Math.max(0, Math.max(r.top, a.top) - Math.min(r.bottom, a.bottom)) + Math.abs((r.top + r.bottom - a.top - a.bottom) / 2) * .3; if (Math.min(r.bottom, a.bottom) - Math.max(r.top, a.top) < Math.min(r.height, a.height) * .35) continue; } else { al = v[1] > 0 ? r.top - a.top : a.bottom - r.bottom; off = Math.abs((r.left + r.right - a.left - a.right) / 2) * .22; if (al < Math.min(r.height, a.height) * .5) continue; } if (al < 3) continue; const c = al + off * 1.6; if (c < bv) { bv = c; best = b; } }

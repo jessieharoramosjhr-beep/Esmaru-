@@ -78,9 +78,10 @@ async function focusWord(g,re){for(let i=0;i<8;i++){const t=await g.page.evaluat
     ok(q.recipe&&JSON.stringify(q.recipe.parts)===JSON.stringify(kept.parts)&&q.recipe.sh['nose.w']===kept.sh['nose.w'],'"This is me": the face that was made is the one played '+JSON.stringify({me:q.me,nose:q.recipe&&q.recipe.parts.nose,hair:q.recipe&&q.recipe.hair&&q.recipe.hair.style}));
     ok(!q.cast&&q.sex[0]==='m'&&q.sex[1]==='m'&&q.gen>1,'still the same son, not the founder');
     ok(!q.err,'nothing went wrong '+(q.err||''));
-    await g.ev(`S.camera63='third';0`);await g.page.waitForTimeout(2500);await shot(g,'play-world');
+    await R.crown(g);await g.ev(`S.camera63='third';0`);await g.page.waitForTimeout(2500);await shot(g,'play-world');
     const drawn=await g.ev(`({ready:!!(FAM.dna.face16&&MADEDRAW16.ready(FAM.dna)),name:MADEDRAW16.name(FAM.dna),last:PEOPLE16.last,err:[MADEDRAW16.err,PEOPLE16.err,PEOPLEHAIR16.err].filter(Boolean)})`);
     console.log('  drawn',JSON.stringify(drawn));
+    ok(drawn.ready&&drawn.name&&!drawn.err.length,'the heir renderer has the chosen face in the world');
     await R.save(g);const keptFace=JSON.stringify(q.recipe);
     await R.again(g);await g.page.waitForTimeout(2500);
     const q2=await g.ev(`({recipe:FAM.dna.face16,done:P118.face16,due:P118.face16due||null,cast:FAM.dna.castId||null,me:FAM.me})`);

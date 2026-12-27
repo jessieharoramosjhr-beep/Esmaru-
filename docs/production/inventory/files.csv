@@ -42,7 +42,7 @@ docs/FIRST-ENCOUNTER.md,docs,17170,60e1f143a3900ba18987d8589819c5d8cee9f758
 docs/HAIR-AND-LOSS.md,docs,7774,824704c8bea96d89616c57505b19a3c83ee54ff1
 docs/HANDOFF-LIVE.md,docs,188618,c8b7c6fc4df4332bb32de3cf59f3443aeecd8aaf
 docs/HANDS.md,docs,8258,42370c473651fd1a9a7000243ace6c4e5633234b
-docs/HEIR-CREATOR-HANDOFF.md,docs,5356,1e25af9cd4c5043bff5f113d36456c8a30ec2be3
+docs/HEIR-CREATOR-HANDOFF.md,docs,5109,c550d8462c722e2aa9c7d6aae6c8e7858a15d38d
 docs/HEIR-CREATOR.md,docs,6333,78feafe64e02a57ba08b9e0fcf153a35c6e81255
 docs/INVASIVES.md,docs,10751,17d9b9ee4ee83da9ccddc3ba346824ef5f07b134
 docs/IPHONE.md,docs,8964,f96f2db85b5ca18855802792ad40eb2405afd96b
@@ -315,7 +315,7 @@ docs/scripts/open/feet-to-the-sea/Esmaru_Feet_to_the_Sea_Playable_Scene_and_Voic
 docs/scripts/open/feet-to-the-sea/README.md,docs/scripts,2123,4e901b5aced46cf3e3af7cf7e29f11bdd2ebf900
 docs/scripts/open/feet-to-the-sea/dialogue.md,docs/scripts,7783,72f982d2e3aa3fa864899e24525ce169600d0d3a
 docs/scripts/open/feet-to-the-sea/elevenlabs.md,docs/scripts,20027,e3009bd3ecbe07b3c1c11c8b29bbc7ee59b9065c
-docs/unfinished-work.md,docs,15770,a53b9c613f5e695666228980997999187175d222
+docs/unfinished-work.md,docs,15737,9ecc08c9bea3e6647752304a9b48d59c871ea7cf
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
 game/audio/READ-ME.txt,game/audio,680,71571d15471c92dc8662b088adc783691a3705e8
 game/audio/amb/MANIFEST.json,game/audio/amb,17279,48549f1831865352721cb38a1ab4a3ccdf040efb
@@ -1208,7 +1208,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,13463552,2f6a7d8de8fbc71bf3e0178194880bd1a4cc483b
+game/hollow-hearth.js,game,13463896,fb68a07039ce858eeb1df28807b7f00df899e1e8
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -2367,8 +2367,8 @@ source/main/055zzz7d-dress.js,source/main,147349,6ee1ee1b381336e47a51f371b2d3a67
 source/main/055zzz7e-hair-set.js,source/main,9866,9d2450878f8c5ba1eebb395c9824ae4e5652ecbf
 source/main/055zzz7f-made-person.js,source/main,115312,a643a81c8463cec0f481955ad16b65b2c1466ddc
 source/main/055zzz7g-made-draw.js,source/main,77669,20840bb4209468f9eb78f1b6616baaba9168d4b4
-source/main/055zzz7h-creator.js,source/main,135712,a7bbfe0fe7d2e2c1f8ef72a511fad292a1e108b6
-source/main/055zzz7i-creator-pages.js,source/main,78219,87e482c1de19cc0b18b4ef087fa4950094168ca4
+source/main/055zzz7h-creator.js,source/main,136177,91ec29d304465fab8b2408076771d79947b2ac35
+source/main/055zzz7i-creator-pages.js,source/main,78363,89f8fe02c3fa396526efed72392234ed105bee74
 source/main/055zzz7j-heirs-face.js,source/main,41216,0f69b2d7b4acfd3761663d1ad50eee7daab61bc2
 source/main/055zzz7k-wear.js,source/main,63756,cde4218f09c442ca8ce35d46e879c2e715bc230d
 source/main/055zzz7l-mateo.js,source/main,44701,8d98a3e0b7a7be9551fc12d6d68129072d3f9dd0
@@ -2551,7 +2551,7 @@ tests/controller-gravity.cjs,tests,6567,4de3627e1e6eb2e5ebb1a0199056c6733835f0b5
 tests/controller-resume.cjs,tests,5031,1d991bdb83edb0a8d8d4c002f08f1151a6856f75
 tests/controller-world-fixes.cjs,tests,15638,48606c376e0beb183befb5697c07b4670219fa1b
 tests/creator-pad.cjs,tests,12291,2881659d73f89d45392e8b1b14681375c53bb625
-tests/creator-pages.cjs,tests,38974,5f41d097db2b733eca7d4e966481956cabaa4189
+tests/creator-pages.cjs,tests,39133,d010c5d8025e78cc27166df668e3457950e23ce4
 tests/creator-tiles.cjs,tests,9362,053f1244b61661ef5168700ce100bf28d49ad744
 tests/creator-touch.cjs,tests,10393,bd04b2f86694e788bf5f98f28942953a15fe5455
 tests/creator/kit.cjs,tests,6811,fdc3df816e2cdd3c5c3141f6cb56e43d91ffcc70
@@ -2590,8 +2590,8 @@ tests/hand-map.cjs,tests,5822,6a7852705b7a4bca054b5d4f24d769778a387a18
 tests/hands-pad.cjs,tests,2276,81ad429d2ef193b00c4b3ac478b664a242c9c177
 tests/hands.cjs,tests,10160,96ea1db28e76db40c6db2991f63aad1710f060b9
 tests/heed-play.cjs,tests,7000,cb4d88913ebc5713c47932d2f3657d8db718b509
-tests/heir-roads.cjs,tests,49702,b732ff5c4e476ae19bfe5396e907790a100fd281
-tests/heirs-creator.cjs,tests,10550,d541e89a31880325be1194fefd2a8285304300e2
+tests/heir-roads.cjs,tests,50430,87529a383d5108e5a5ea7358e51cd4f208e0bb7b
+tests/heirs-creator.cjs,tests,10672,550b92277c472b9ca498cff782f80d1ab6bcba74
 tests/her-safe-house.cjs,tests,11646,a0d320eccaf84ee092d320ac1c66712d3eec8dbf
 tests/himal.cjs,tests,16237,ab6d7004cfa9cd9552247ea7a31e1181e4829df0
 tests/holding-house.cjs,tests,13605,4e01429637a357ab47306386fe2e479c8449c195
