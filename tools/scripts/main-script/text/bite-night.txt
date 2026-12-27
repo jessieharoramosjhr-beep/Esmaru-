@@ -1,0 +1,19 @@
+source: source/main/055zzzzv-bite-night.js, docs/BITE-NIGHT.md
+== The dream
+> The night after Oswin bites. Her sleep breaks. The edges close in, the colour drains, the world is muffled.
+> It comes in pieces, with hard cuts. Oswin over Asha at the gap in the wall, at dusk. Asha’s jar in the thorns. His head turning to her. Then the teeth closing, three times, longer and slower each time.
+> Her own scream from that evening is the one sound that gets past the muffle.
+~ HOW IT IS SEEN | Through her eyes; over her shoulder for the worst second. If she is further gone, she watches it from outside.
+== Awake
+-- If he bit her arm
+@ LISUNA (thought) | in the dark | I wake with my arm held tight against my chest. The cloth is wet through.
+-- If he bit Asha
+@ LISUNA (thought) | in the dark | I wake with my hand shut on nothing. I had her cloak. I had it.
+-- If she sleeps at home
+@ LISUNA (thought) | the sound comes back with the hum | Mother is at the hearth with her back to me, feeding the embers one stick at a time. She is humming the song from when I was small, the one with no words. She doesn’t turn round. She doesn’t stop.
+> Ralena hums. She does not speak and she does not turn round. The colour comes back with her voice.
+? “Lie down again.”
+-- If she is away from home
+@ LISUNA (thought) | no hum; the world comes back all at once | There is no fire here and nobody awake. I stay kneeling in the dark with my arms held in until the sky goes grey.
+? “Wait for first light.”
+~ OPEN FOR JESSIE | These waking lines are drafts that still wait for Jessie’s yes. The “Mother is at the hearth…” line describes the picture, and Jessie said on 26 December that her thoughts should not do that. It may want to be one small thought and let the hum do the rest.

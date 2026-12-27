@@ -624,7 +624,7 @@ function islMesh82(h) {
   lump82(s, { x: cx, y: g + 1.03, z: cz + R + .15, rx: .72, ry: .07, rz: .42, seg: 8, ring: 3, rough: .15, seed: sd + 6, col: stoneCol82(BASALT82[2], sd + 6, .3) });
   for (let j = 0; j < 4; j++) lump82(s, { x: cx + (hash81(j, h.x, 1) - .5) * .25, y: g + 1.02, z: cz + R + .95 + j * .72, rx: .32 + hash81(j, 2, h.z) * .1, ry: .05, rz: .26, yaw: hash81(j, 3, 4) * 3, seg: 8, ring: 3, rough: .2, seed: sd + 20 + j, col: stoneCol82(BASALT82[(j + 2) % 6], sd + j, .5) });
   /* the cut through the bank to the door, lined with low stone */
-  for (const sgn of [-1, 1]) for (let j = 0; j < 4; j++) { const z = cz + R + .3 + j * .5, x = cx + sgn * .92; lump82(s, { x, y: g + 1.25, z, rx: .24, ry: .26, rz: .28, seg: 7, ring: 4, rough: .25, seed: sd + j * 13 + sgn, col: stoneCol82(BASALT82[(j + 2) % 6], sd + j) }); lump82(s, { x, y: g + 1.72, z: z + .1, rx: .2, ry: .19, rz: .26, seg: 7, ring: 3, rough: .25, seed: sd + j * 7 + sgn, col: stoneCol82(BASALT82[j % 6], sd + j + 1) }); }
+  if (H16?.cheeks) H16.cheeks(s, c16); else for (const sgn of [-1, 1]) for (let j = 0; j < 4; j++) { const z = cz + R + .3 + j * .5, x = cx + sgn * .92; lump82(s, { x, y: g + 1.25, z, rx: .24, ry: .26, rz: .28, seg: 7, ring: 4, rough: .25, seed: sd + j * 13 + sgn, col: stoneCol82(BASALT82[(j + 2) % 6], sd + j) }); lump82(s, { x, y: g + 1.72, z: z + .1, rx: .2, ry: .19, rz: .26, seg: 7, ring: 3, rough: .25, seed: sd + j * 7 + sgn, col: stoneCol82(BASALT82[j % 6], sd + j + 1) }); }
   /* the living roof: an earth dome under grass, tufts and flowers (refs 01, 02) */
   let roof16 = null;
   if (broken !== 2) {
@@ -655,7 +655,7 @@ function islMesh82(h) {
     for (let i = 0; i < 9; i++) { const a = A0 + hash81(i, sd, 31) * (6.2832 - 2 * A0), rr = R + .9 + hash81(sd, i, 32) * 1.3; lump82(s, { x: cx + Math.sin(a) * rr, y: bankY(rr) + .04, z: cz + Math.cos(a) * rr, rx: .22 + hash81(i, 3, sd) * .2, ry: .14, rz: .2, seg: 8, ring: 4, rough: .25, seed: sd + i * 3, col: stoneCol82(BASALT82[i % 6], sd + i) }); }
   }
   /* things left at the door: a rush basket, a net bag on a peg, clay pots (ref 02) */
-  if (broken !== 2) {
+  if (broken !== 2 && !H16?.drawDoor) {
     const bz = cz + R + 2.35;
     tube82(s, [{ p: [cx + 1.25, g + 1.0, bz], r: .19 }, { p: [cx + 1.25, g + 1.18, bz], r: .22 }, { p: [cx + 1.25, g + 1.36, bz], r: .23 }], { seg: 12, cap: false, col: (p, n, t, a) => (Math.floor(t * 6) + Math.floor(a * 3.8)) % 2 ? [.6, .5, .3] : [.5, .4, .24] });
     lump82(s, { x: cx + 1.25, y: g + 1.02, z: bz, rx: .19, ry: .02, rz: .19, seg: 10, ring: 2, col: () => [.45, .36, .22] });

@@ -97,7 +97,7 @@ HH.mothersStone16=(()=>{
           say('Ralena','“Your father wore that hollow in it.”',3.6);
         }
       }else if(phase===2&&t>4.65){
-        phase=3;say('Lisuna','She reaches over to take the handle from me.',0);
+        phase=3;say(HH.acted16?'':'Lisuna',HH.acted16?'':'She reaches over to take the handle from me.',0);   // seen, not told (055zzzzzzl)
         control('Y · “Show me how he did it.”',()=>{pending='kind'});
         control('→ · “So now you remember him.”',()=>{pending='sharp'});
         footer.textContent='Y / E · Ask gently    → · Answer sharply';

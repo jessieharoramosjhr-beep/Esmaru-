@@ -90,3 +90,11 @@ for p in parts:
 for n, files in sorted(owners.items()):
     if len(files) > 1:
         print(f'WARNING: the pose {n} is defined in {" and ".join(files)}; the last one replaces the others everywhere.')
+# 4. The things put into scenes share one table too (C117_BUILD): twice a new prop took an old one's name and both changed.
+props = {}
+for p in parts:
+    for n in set(re.findall(r'C117_BUILD\.(\w+)\s*=[^=]', p.read_text(encoding='utf-8'))):
+        props.setdefault(n, []).append(p.name)
+for n, files in sorted(props.items()):
+    if len(files) > 1:
+        print(f'WARNING: the prop {n} is defined in {" and ".join(files)}; the last one replaces the others everywhere.')

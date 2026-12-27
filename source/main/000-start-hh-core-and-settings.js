@@ -357,7 +357,12 @@ function buildAtlas(){
   tileData('slate',(x,y,r)=>{const row=Math.floor(y/8),off=(row%2)*8;const ed=y%8===7||((x+off)%16===0);const n=hash3(x>>1,y>>1,430,SEED);let base=n>.78?[108,119,135]:n<.2?[67,76,92]:[85,96,114];if(hash3(x*3,y*7,431,SEED)>.975)base=base.map(v=>v+12);return ed?jit([43,49,60],8,r):jit(base,17,r)});
   tileData('shingle',(x,y,r)=>{const row=Math.floor(y/8),off=(row%2)*8;const ed=y%8===7||((x+off)%16===0);const n=hash3((x>>1)+row,y>>1,432,SEED);let base=n>.75?[194,111,75]:n<.18?[143,68,48]:[174,84,56];if(hash3(x*5,y*9,433,SEED)>.97)base=base.map(v=>Math.max(0,v-28));return ed?jit([102,48,35],9,r):jit(base,20,r)});
   tileData('path',(x,y,r,r2)=>r2>.9?jit([176,160,130],20,r):jit([152,118,80],22,r));
-  tileData('cpath',(x,y,r)=>{const cx=Math.floor((x+(y>>3)*3)/5),g=(cx+(y>>2))%2;const e=(x+(y>>3)*3)%5===0||y%4===0;return e?jit([84,80,72],10,r):jit(g?[132,128,118]:[150,146,134],20,r)});
+  /* flat basalt laid dry in trodden earth, no two alike: it is the threshold of a Keilan house as well as a street, and nobody on this island laid cut bricks (claudeA, 26 Dec 2026). It runs on at the edges: cells wrap round. */
+  {const N=3,W=ATILE/N,st=[];for(let j=0;j<N;j++)for(let i=0;i<N;i++)st.push([(i+.5+(hash3(i,j,41,7)-.5)*.72)*W,(j+.5+(hash3(i,j,43,7)-.5)*.72)*W,hash3(i,j,47,7),hash3(i,j,53,7)]);
+  tileData('cpath',(x,y,r,r2)=>{let a=1e9,b=1e9,q=st[0];const wx=x+(hash3(x>>2,y>>2,61,7)-.5)*2.2,wy=y+(hash3(x>>2,y>>2,67,7)-.5)*2.2;
+    for(const s of st)for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){const d=Math.hypot(wx-s[0]-u*ATILE,wy-s[1]-v*ATILE);if(d<a){b=a;a=d;q=s}else if(d<b)b=d}
+    const e=b-a,n=hash3(x>>1,y>>1,71,7),pit=hash3(x,y,73,7)>.965?-20:0;if(e<2.6)return jit(e<1.2?[40,34,28]:[52,45,37],14,r);
+    const k=62+q[2]*18+(n-.5)*13+pit-(e<4.6?12:0),w=q[3]*8;return jit([k+w*.6,k,k-3-w*.6],9,r2)})}
   const furr=(x,y)=>y%4<2;
   tileData('farm0',(x,y,r)=>furr(x,y)?jit([92,62,40],16,r):jit([70,46,30],12,r));
   tileData('farm1',(x,y,r,r2)=>furr(x,y)?(r2>.55?jit([96,170,70],20,r):jit([92,62,40],16,r)):jit([70,46,30],12,r));

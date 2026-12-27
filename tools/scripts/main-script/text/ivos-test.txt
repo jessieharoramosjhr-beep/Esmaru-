@@ -1,0 +1,22 @@
+source: source/main/022-piece-05b.js, source/main/027-ko-v105-knockouts-and-grudges.js
+== In the lane
+> The latch is mended. Ivo Reed is in the lane by Willa’s door.
+@ IVO | | The charter in your coat names this land empty. We are still here. Night will come to it. I want to know if you can keep your feet.
+? Stand and be tested.
+@ IVO | | Use your hands. Keep your feet.
+? Not here. Not now.
+@ IVO | | Then later. I will ask again before supper.
+@ IVO | if he is made to wait | Steward. The test is still waiting.
+== The test
+> Bare hands, in the lane, not across her threshold. It ends when one of them yields. Nobody is meant to be hurt.
+-- If Mateo wins
+@ IVO | | Enough. I have seen what I needed.
+@ IVO | | You can keep your feet. That will have to do.
+@ IVO | | The paper still lies. You do not. Come to supper.
+-- If Mateo yields
+@ IVO | | Then stay behind the latch tonight. I will not.
+-- If Mateo is put down
+@ IVO | | Night will not help you up. Learn it now.
+@ IVO | | I will not speak of this at the table. Be at the door tonight anyway.
+-- If it is stopped
+@ IVO | | Another time, in the lane. Not across her threshold.

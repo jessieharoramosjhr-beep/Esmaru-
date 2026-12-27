@@ -16,7 +16,7 @@ function world(){
     treeCanopies:Array.from({length:40},(_,i)=>({x:60+i*3,z:150,felled:false})),
     // Asha's round house: its berm reaches 5.35 m from the centre (rebuildHouse81), and no scene camera may stand in it.
     // Dara's house is the same, its door to the north: she comes out onto the doorstep and Lisuna stands in front.
-    VALE63:{structures:[{x:75,z:86,W:9,D:9,style81:'isl',removed:false},{x:116,z:86,W:9,D:9,style81:'isl',removed:false}]},BERMR81:5.35,
+    VALE63:{structures:[{x:75,z:86,W:9,D:9,style81:'isl',removed:false},{x:116,z:86,W:9,D:9,style81:'isl',removed:false}]},BERMR81:5.35,N81:9,inside82:(u,v)=>Math.hypot(u-4,v-4)<=3.2,
     CAMP70:{homes:[{door:{x:100,z:96},residents:[1]},{door:{x:120,z:96},residents:[2]},{door:{x:80,z:96},residents:[3]}]},
     groundY:(x,z)=>19+Math.max(0,(150-z))*0+Math.floor(Math.max(0,z-100)/10),standOK:()=>true,waterAt:()=>false,
     findPath:()=>[1,2,3],nearGoal:()=>()=>true,lawLOS:()=>true,cameraBlocked63:()=>false,mbEll(){},floraPlan90:()=>[],
@@ -27,7 +27,7 @@ function world(){
     islanderSay72:(e,id)=>(ctx.said.push(id),true),toast:(id,t)=>ctx.toasts.push(t),
     KEILAN72:{phrases:[]},memories:[],kinds:[],events:[],said:[],toasts:[],S118:{voice:{}},
     tone(){},setTimeout(){},setInterval:()=>0,clearInterval(){},clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),S:{volume:1},Audio:function(){this.play=()=>Promise.resolve();this.pause=()=>{}},Math,JSON,Float32Array,Object,Set,Array,
-    HH:{islandNight:{active:true},on:(e,f,o)=>hooks.push([e,f,o]),firstStrand:{check:s=>{if(s?.aulinai)s.aulinai.found=true}},
+    HH:{islandNight:{active:true},acted16:{lit(){},mark(){},page:'',by:new Map()},on:(e,f,o)=>hooks.push([e,f,o]),firstStrand:{check:s=>{if(s?.aulinai)s.aulinai.found=true}},
       shore18:{active:()=>true,state:()=>JSON.parse(JSON.stringify(ctx.shore))}},
     shore:{firstArrival:1,route:[{x:100,y:20,z:130}],lisuna:null,aulinai:{x:150,y:18,z:60,dna:{uid:4}}}
   };

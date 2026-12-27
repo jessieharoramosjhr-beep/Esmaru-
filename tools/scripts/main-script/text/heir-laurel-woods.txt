@@ -1,0 +1,38 @@
+source: source/main/044-customize-v119-3.js
+== The Book of Datas
+> Andrés Mena, the notary, opens the book on his knee. Each page is a name, a measure of land and a boundary drawn in words. On the newest page Don Gonzalo’s petition waits: the laurel woods above the ravine, thirty fanegas, for the fuel of his mill.
+@ ANDRÉS MENA | | “Nobody has a paper for those woods. Only the bargain your father made with the Keilan, and the dead who made it. A bargain is not a data. A voice against it is.”
+? Let it be written to Don Gonzalo
+> Mena writes the laurel to Pineda. The axes go up within the week.
+? Speak against it: ask for a hearing at the rollo
+> Alcaraz will hear it under the rollo in three days. Bring witnesses who will swear.
+? Propose an ordinance: deadfall and heath only, the laurel stands
+> Nobody is happy, which Mena says is how you know it is law.
+? Write the woods to yourself, so no grant can take them
+> Pineda cannot have them. The Keilan who live in them are your tenants now, on paper.
+== Don Gonzalo
+@ DON GONZALO PINEDA | | “The Genoese buy every loaf of sugar I can boil. Every loaf needs wood. Do the sum.”
+@ DON GONZALO PINEDA | | “I am not a cruel man. The woods people may gather under my trees as they always have. But a mill that stops is a vale that starves.”
+== Witnesses
+> Before the hearing the heir goes looking for people who will swear to what the woods are.
+@ FRAY TOMÁS | if he will come | “The woods feed the poor and the poor are God’s. I will say so under the rollo, and Don Gonzalo may complain to the bishop.”
+@ FRAY TOMÁS | if he will not | “Don Gonzalo built the chapel roof. Come to Mass more often, and ask me again.”
+@ ONE OF OLVUNSA | if they will come | “I will stand before the stone pillar and tell them whose dead are under the laurel. Tell them I come.”
+@ ONE OF OLVUNSA | if they will not | “You ask me to walk down to their stone and speak their tongue for them. Speak a little of mine first.”
+@ A CANE WORKER OF TAVIKEILA | if they will come | “My grandmother cut her firewood up there. If the alcalde asks, I will say so. Pineda will not hire me for the harvest.”
+@ A CANE WORKER OF TAVIKEILA | if they will not | “And lose a season’s wages at the mill? I barely know you.”
+== The hearing under the rollo
+> Alcaraz sits on the rollo’s lowest step with the vara across his knees. Mena reads the petition aloud. Don Gonzalo stands with his steward, his woodmen and the smell of the mill. The witnesses swear to what they know: who cut wood there, who is buried there, what the founder promised. Fray Tomás watches the crowd count heads.
+-- If enough of them swear
+> Alcaraz strikes the vara once on the stone.
+@ RODRIGO ALCARAZ | | “The woods have people who swear to them. The book will say the laurel is held in common by those who live under it, and the mill may take deadfall. Mena, write it.”
+-- If they do not
+@ RODRIGO ALCARAZ | | “The law asks who has paper and who has witnesses. Don Gonzalo has the one and you have not enough of the other. Mena, write it to the grant.”
+-- If nobody stands with the heir
+> The heir speaks alone, and the square listens politely, which is worse.
+== What the woods say after
+|| What was written | In Olvunsa
+|| The laurel was cut | “The axes started at the ravine. My mother’s tree is firewood for a Castilian mill.”
+|| Deadfall only | “An ordinance. A Castilian word for a promise somebody else has to keep.”
+|| Written to the heir | “The paper says the woods are yours. The dead say otherwise. We will see who is patient.”
+|| Written to the people who live there | “The Castilian book says the woods are ours. The first time a book has said anything true about us.”

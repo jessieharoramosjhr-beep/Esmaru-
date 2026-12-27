@@ -4,7 +4,7 @@
 
 | Path | Bytes |
 |---|---:|
-| [docs/scripts/README.md](../../scripts/README.md) | 4902 |
+| [docs/scripts/README.md](../../scripts/README.md) | 5358 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/Esmaru_A_Broken_Thread_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/a-broken-thread/Esmaru_A_Broken_Thread_Playable_Scene_and_Voice_Lines.docx) | 131315 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/README.md](../../scripts/lisuna/day-01/a-broken-thread/README.md) | 805 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/dialogue.md](../../scripts/lisuna/day-01/a-broken-thread/dialogue.md) | 1771 |
@@ -51,6 +51,7 @@
 | [docs/scripts/lisuna/day-02/the-sisters-free-on-paper/README.md](../../scripts/lisuna/day-02/the-sisters-free-on-paper/README.md) | 3436 |
 | [docs/scripts/lisuna/day-02/the-sisters-free-on-paper/castilian-sounds.md](../../scripts/lisuna/day-02/the-sisters-free-on-paper/castilian-sounds.md) | 7885 |
 | [docs/scripts/lisuna/day-02/the-sisters-free-on-paper/dialogue.md](../../scripts/lisuna/day-02/the-sisters-free-on-paper/dialogue.md) | 6241 |
+| [docs/scripts/lisuna/day-02/the-sisters/Esmaru_The_Sisters_Playable_Scene_and_Codex_Brief.docx](../../scripts/lisuna/day-02/the-sisters/Esmaru_The_Sisters_Playable_Scene_and_Codex_Brief.docx) | 4616288 |
 | [docs/scripts/lisuna/day-02/the-trade/README.md](../../scripts/lisuna/day-02/the-trade/README.md) | 9117 |
 | [docs/scripts/lisuna/day-02/the-trade/castilian-sounds.md](../../scripts/lisuna/day-02/the-trade/castilian-sounds.md) | 3612 |
 | [docs/scripts/lisuna/day-02/the-trade/dialogue.md](../../scripts/lisuna/day-02/the-trade/dialogue.md) | 5036 |
@@ -89,6 +90,9 @@
 | [docs/scripts/lisuna/open/the-last-line/README.md](../../scripts/lisuna/open/the-last-line/README.md) | 4389 |
 | [docs/scripts/lisuna/open/the-last-line/dialogue.md](../../scripts/lisuna/open/the-last-line/dialogue.md) | 6410 |
 | [docs/scripts/lisuna/open/the-last-line/elevenlabs.md](../../scripts/lisuna/open/the-last-line/elevenlabs.md) | 17337 |
+| [docs/scripts/main-script/Esmaru_Main_Script.docx](../../scripts/main-script/Esmaru_Main_Script.docx) | 430650 |
+| [docs/scripts/main-script/Esmaru_Main_Script.pdf](../../scripts/main-script/Esmaru_Main_Script.pdf) | 2178485 |
+| [docs/scripts/main-script/README.md](../../scripts/main-script/README.md) | 2353 |
 | [docs/scripts/mateo/ash-vale/four-men/Esmaru_Four_Men_Playable_Scene_and_Codex_Brief.docx](../../scripts/mateo/ash-vale/four-men/Esmaru_Four_Men_Playable_Scene_and_Codex_Brief.docx) | 566689 |
 | [docs/scripts/mateo/ash-vale/four-men/README.md](../../scripts/mateo/ash-vale/four-men/README.md) | 2426 |
 | [docs/scripts/mateo/ash-vale/four-men/castilian-sounds.md](../../scripts/mateo/ash-vale/four-men/castilian-sounds.md) | 10541 |

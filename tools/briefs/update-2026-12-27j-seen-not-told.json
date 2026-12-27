@@ -1,0 +1,144 @@
+{
+ "label": "E S M A R U   /   27 DECEMBER 2026   •   SEEN, NOT TOLD",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Seen, not told",
+   "sections": [
+    [
+     "What Jessie asked",
+     "26 December 2026, on the pictures of the beach: \"It's looking really good. The only thing I don't like is that you have to read the caption to understand the story. You should be able to see it from what they're doing, and then the caption should only be what they're saying.\" The beach was changed the same day; this is the rest of Lisuna's act."
+    ],
+    [
+     "The rule",
+     "Everything the story needs is in what people do, what they hold and what their faces do. A caption is words somebody says out loud, under their name, or a small thought of Lisuna's that you also hear. Jessie, later on 26 December: \"her thoughts can be said with captions and voice but never her describing the whole scene like the player isnt playing it, just like small thoughts to bring the scene further\"."
+    ],
+    [
+     "How much there was",
+     "246 passages in the scene pages of Lisuna's act told the player what to see or feel. Each one is a stage direction now. \"I turn the chipped side away\" is a hand turning a bowl. \"She looks at my feet\" is Ralena looking at the dirt on them.",
+     "qa/acted/before-dawn.jpg"
+    ],
+    [
+     "Who gained by it",
+     "Ralena most of all. She rarely says what she knows, and now nobody says it for her: she scrubs a bowl that is clean, puts a leaf parcel down where it will be found, breaks a crust and sees whose teeth were in it."
+    ],
+    [
+     "The first oar",
+     "The first night used to end by telling of an oar and then showing two men on the shore. Now the ship's boat comes in under the cliff: first the blade, by itself, then Gil rowing with his back to the land and Mateo in the stern with his face to it. Gil rests on his oars. \"Don Álvaro?\" Mateo turns his head.",
+     "qa/acted/the-first-oar.jpg"
+    ],
+    [
+     "What stays written",
+     "The reason under \"Mission failed\", goals and button hints, because they tell the player what to do."
+    ],
+    [
+     "For Jessie to decide",
+     "Three of her recorded thoughts on the watch describe the picture: \"His hand starts up again. I catch it.\", \"The fourth knot presses into my palm. I listen for the second knock.\" and \"Wood against wood. I nearly call out. Then the blade of an oar comes out of the water.\" All three can be seen now. They still play: cut them, or record a small thought in their place? The new lines people say where narration used to carry the story are listed in docs/LISUNA-DAYS.md 15."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Scenes without narration",
+   "sections": [
+    [
+     "What Jessie asked",
+     "26 December 2026, on the pictures of the beach: \"It's looking really good. The only thing I don't like is that you have to read the caption to understand the story. You should be able to see it from what they're doing, and then the caption should only be what they're saying.\" The beach was changed the same day; this is the rest of Lisuna's act."
+    ],
+    [
+     "On the pad",
+     "The choices come up when the action has been seen, not before. A asks for them sooner. They stand in the bottom right corner as plain words."
+    ],
+    [
+     "A scene you can't follow without reading",
+     "is a fault, and it is mended by staging, never by a caption."
+    ],
+    [
+     "The lamp for the way home",
+     "It stands on flat stones in the open, with the water before it. It used to end up against a tree, where it lit nothing.",
+     "qa/acted/the-lamp.jpg"
+    ],
+    [
+     "At a grave you built",
+     "Nobody announces the dead or the mourners. They are standing there. The only words are the ones you choose to say."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Acting, lamps and doorsteps",
+   "sections": [
+    [
+     "The rule",
+     "A viewer with the sound off and the words covered can say what happened."
+    ],
+    [
+     "Hands tell it",
+     "A palm touches what it is meant to touch, within a finger's width. Fingers take the shape of the thing: a rim, a braid, a crumb. A hand held in the air for no reason is a fault."
+    ],
+    [
+     "The lens",
+     "It comes near enough to see the thing that matters, a print, a chipped rim, a crust, and goes back out. It never looks through a stone, a trunk or somebody's back."
+    ],
+    [
+     "A lamp at night",
+     "A clay cup of fat, a flame no longer than two finger joints: blue at the wick, white-yellow in the belly, orange at the tip. No ball of light round it. What it lights grows brighter the closer it is, and skin follows the same law as stone. Faces used to stay grey beside glowing rocks.",
+     "qa/acted/the-lamp.jpg"
+    ],
+    [
+     "A doorway at night",
+     "Light comes out of the open door from the hearth and falls where it falls. The painted yellow patch on the ground and the burning orange frame are gone.",
+     "qa/acted/before-dawn.jpg"
+    ],
+    [
+     "The ground at the door",
+     "Flat pieces of the island's basalt laid dry in the earth, irregular, dark. No brick and no cut paving. The cut through the bank to the door has a cheek of broken basalt on each side, its courses stepping down with the earth. Beside it a coiled rush basket, two burnished pots, and a net bag of figs on a peg.",
+     "qa/acted/by-the-door.jpg"
+    ],
+    [
+     "A ship's boat",
+     "Lapped strakes gone grey, a tarred bottom, thwarts and frames you can count, ash oars rubbed pale where the hands go. Low in the water, because there are people in it.",
+     "qa/acted/the-first-oar.jpg"
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "ACTED16: scenes that are acted",
+   "sections": [
+    [
+     "Files",
+     "055zzzzzzl-acted.js (the engine: hands, looks, faces, the lens, the caption), 055zzzzzzm-first-night-acted.js, 055zzzzzzn-days-acted.js, 055zzzzzzo-after-acted.js (the pages). REACH16 (055zzzzzzj) puts any palm on any place."
+    ],
+    [
+     "How a page is found",
+     "By its first words. The narration stays in the source as the key, for the voices, the tests and old saves, and is not shown. A page that tells something and has no row fails the test."
+    ],
+    [
+     "Changed elsewhere",
+     "013 and 034: the painted light round doors fades out where the real lights are on. 000: the tile of the doorsteps and lanes. 055zzz7a: lamplight on skin falls off with distance the way it does on the ground. 055zzzb: where the homecoming lamp stands. 055zzzzz8: its flame."
+    ],
+    [
+     "Names",
+     "Two props with one name replace each other everywhere. The build now warns of it, as it does for poses."
+    ],
+    [
+     "Test",
+     "tests/acted-pages.cjs with LEG and PAGES. It plays on the pad and checks each caption is speech, each told page is acted and each hand arrives."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+   "title": "Seen, not told, 27 December 2026",
+   "images": [
+    [
+     "qa/acted/the-lamp.jpg",
+     "She shields the flame. The words are her mother's."
+    ],
+    [
+     "qa/acted/before-dawn.jpg",
+     "Before dawn at the door."
+    ]
+   ]
+  }
+ },
+ "fixes": []
+}

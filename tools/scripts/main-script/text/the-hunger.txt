@@ -1,0 +1,53 @@
+source: source/main/018-piece-03.js, source/main/022-piece-05b.js
+"The common pot is getting thin. Someone has to choose who eats."
+== Toma: bowls that walk home
+> Toma Fen at the kiln bench. A bowl has come back from the woods. It has his father’s green-brown glaze, a chip in the rim, and leaf mould in the foot-ring.
+@ TOMA | | My best bowls were never the straightest. If a bowl comes back from the woods with my father’s glaze, I will know who still thinks they have a place here.
+@ TOMA | if the thirteenth is being fed | Someone is already eating without being written. I am not asking you to make a list. I am asking you what to put in a bowl.
+@ TOMA | if he counted by the charter | You counted a winter that does not include us. This bowl did not hear you.
+@ TOMA | otherwise | I am not asking you to love whoever carried it. I am asking you not to pretend a place was never theirs.
+? “Then someone who knew him still thinks they have a place. Tell me what you want done.”
+? “I’ll put food in it and leave it where it was found.”
+? “A bowl is a bowl. Weather and animals move things.”
+? “Break it. The woods don’t get a place at this table.”
+"He did not break it for me. He put it behind him, out of my hands."
+== The kiln bench: who eats
+@ TOMA | | The pot is not empty yet. It will be. A bowl came back before the stores did. If I put food on the tree line, people who still remember this glaze hunt less. If I keep every bowl inside, the houses eat and the paths get hungrier. I am not going to congratulate either choice.
+? “Households eat first. The woods can wait.”
+@ TOMA | turning the bowls toward the houses | Then we start here.
+? “Leave what we can spare at the tree line. Fed people hunt less.”
+> One portion is set aside. Toma leaves the bowl where it can be carried away. The store is poorer by that meal; tonight is still ahead.
+? “Share what’s left until it is gone. No special bowls.”
+@ TOMA | drawing the bowls together | Then nobody is a special case until we have to ask again.
+? “The pot is for people on my paper.”
+@ TOMA | setting his father’s bowl behind him | I heard whose names you meant.
+-- Another day
+@ TOMA | asked if another bowl has come | Not today. I keep looking at the path anyway.
+== Kellan: the thirteenth bowl
+@ KELLAN | if he kept the secret | Bread is thinner. The thirteenth still eats. I will not write them. I am asking you to keep feeding a person you refused to number.
+@ KELLAN | if he had them written | You wrote them. Hunger makes that name expensive. People ask who the extra mouth is. A sailor can hear a name as easily as a factor can.
+@ KELLAN | if he counted by the charter | You counted a winter that does not include us. The pot heard you. My room still does not agree with your paper.
+? “I’ll keep them off every page. Tell me how long the bread lasts.”
+@ KELLAN | he does not uncover the missing line | Then come back before the bread is gone. There is no use keeping someone off a page if we forget to keep them fed.
+? “I’ll bring another meal and ask no name.”
+@ KELLAN | taking the meal | One more night, then.
+? “If stores run out, hidden mouths still count against the houses.”
+@ KELLAN | | That is why I asked you before the pot was empty.
+? “Let them starve so the count looks clean.”
+@ KELLAN | closing the book | No. I will not thank you for making a smaller number.
+> The empty hook is still there.
+== They come home
+> The first night the pot is thin, they come out of the trees.
+"They are not a wave. They are coming home."
+@ A VOICE THAT STILL HAS SPEECH | | Leave a place.
+== Willa: she came hungry
+@ WILLA | if she gave him the word | You know what that name means. Tonight keeping has a cost. She knows this floor.
+@ WILLA | if he put a bolt on the door | She knows this floor. If you put a bolt on my house you are bolting it against her, and I will remember that in the morning — if there is one.
+@ WILLA | if he locked the pantry | You locked the pantry from outside. That is not the same as leaving her a place. She came hungry anyway.
+@ WILLA | otherwise | She came hungry. She knows this floor. I am still not asking you to open the pantry. I am asking you not to call her only hunger.
+? “I will not call her only hunger.”
+? “Tell me what she did at the door tonight.”
+@ WILLA | | She used the path she remembers. Light and wood and bread only change how.
+? “I’ll leave a bowl at the tree line.”
+> The bowl is left beyond the houses. Willa stays on her side of the door. Neither of them calls that a cure.
+? “The bolt stays.”

@@ -1,0 +1,23 @@
+source: source/main/055b-unasked-ground.js
+== Whose ground
+> If the company marks out a building before anyone has spoken with the households, one of them walks into the site.
+-- If you cannot understand Keilan
+> They speak in Keilan, low and hard. You understand none of the words. They point at the marked-out ground, the stumps where the crew cut trees, and the new walls, then back along the path toward the valley. They do not need a translator to make it plain.
+? Lower your tools and gesture: you will come and ask.
+-- If you can, and nobody has met them yet
+@ ONE OF THE HOUSEHOLDS | | Those are our trees coming down, and that is our ground under your walls. Nobody here gave it to you, because nobody here has even spoken with you. Before another post goes in, come and speak with the households.
+-- If you have met them, but agreed nothing
+@ ONE OF THE HOUSEHOLDS | | You came to us, then started building before we agreed where a house could stand. This ground is worked; it has paths and owners. Stop, and talk with us first.
+-- What you do
+? Stop the work and go with them to the households.
+> The company puts down its tools and goes to ask.
+? Offer six loaves from the stores for the trees.
+> They take the bread, but do not look pleased. The building goes on.
+? Keep building.
+> The households will not work for you now. Any of them on your sites put down their tools and walk away. Ten loaves and an apology in front of the household can change it.
+== The well
+> If someone draws water from the households’ well before speaking to anyone.
+-- If someone sees
+> They call out in Keilan and point at the bucket, then at themselves. Nobody asked them.
+-- If nobody sees
+> In the morning the households find their well rope wet, and boot prints from the shore. They know someone took water without asking.

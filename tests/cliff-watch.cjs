@@ -43,29 +43,33 @@ const server=http.createServer((q,r)=>{const f=path.resolve(root,'.'+decodeURICo
     if(!MUTE){await until(`${V}.page?.take==='${first}'&&${V}.page.playing`);await page.waitForTimeout(900);
       let top=0;for(let i=0;i<12;i++){await page.evaluate(()=>window.__paint=true);await page.waitForFunction(()=>!window.__paint,null,{timeout:60000});const t=await talking();top=Math.max(top,t['Ivo Reed']?.jaw||0);if(process.env.LOG)console.log(JSON.stringify([(await J(V)).page,await ev('HH.supperVoice16.pages.lips()'),t['Ivo Reed']]));assert.ok(!(t.Lisuna?.jaw>0),'only Ivo moves his mouth')}
       console.log('  Ivo jaw peak',top);assert.ok(top>.02,'his mouth follows the take');await shot('01-ivo')}
-    console.log('2. She asks out loud');await pad.press(page,pad.A);
+    /* an answer is given once it is on offer: the scene is played first, and a press in the half second it comes up is let go by */
+    const offer=async()=>{await page.waitForSelector('#lisunaNight nav:not([hidden])',{state:'visible',timeout:40000});await page.waitForTimeout(700)};
+    console.log('2. She asks out loud');await offer();await pad.press(page,pad.A);
     if(!MUTE){await until(`${V}.page?.take==='lisuna_watch_01'`);assert.match(await text(),/Did a girl pass you/);assert.equal(await who(),'Lisuna');assert.ok(await page.locator('#lisunaNight nav').isHidden(),'the answer waits');await page.waitForTimeout(500);await shot('02-she-asks')}
     await page.waitForFunction(()=>/I heard someone/.test(document.querySelector('#lisunaNight p').textContent),null,{timeout:8000});
     if(!MUTE){await until(`${V}.page?.take==='ivo_watch_04'&&${V}.page.playing`);
-      const hid=()=>page.$$eval('#lisunaNight p span',b=>b.map(x=>x.style.opacity));assert.deepEqual(await hid(),['1','0'],'her thought is not on screen yet');
-      await until("HH.supperVoice16.pages.at('lisuna_watch_thought_01')>=0",12000);await page.waitForTimeout(120);assert.deepEqual(await hid(),['1','1']);
+      /* only what is being said is on the screen: his words, then her thought in its own turn (Jessie, 26 Dec) */const his=await text();assert.match(his,/I heard someone/,'his words while he says them');
+      await until("HH.supperVoice16.pages.at('lisuna_watch_thought_01')>=0",12000);await page.waitForTimeout(300);const hers=await text();console.log('  he:',his,'| she thinks:',hers);assert.ok(hers&&hers!==his&&!/I heard someone/.test(hers),'then her thought, and his words are gone');
       await until("HH.supperVoice16.pages.at('lisuna_watch_thought_01')>=1.1",9000);await shot('03-his-hand');
       await until("HH.supperVoice16.pages.at('lisuna_watch_thought_01')>=1.9",9000);await shot('04-she-catches-it');
       await until("HH.supperVoice16.pages.at('lisuna_watch_thought_01')>=3.2",9000);await shot('05-down');
       await page.evaluate(()=>window.__paint=true);await page.waitForFunction(()=>!window.__paint);const t=await talking();assert.equal(t.Lisuna.pose,'catch16');assert.equal(t['Ivo Reed'].pose,'handUp16');assert.ok(!t.Lisuna.talk&&!(t.Lisuna.jaw>0),'a thought moves no mouth')}
-    console.log('3. She takes his place');await pad.press(page,pad.A);
+    console.log('3. She takes his place');await offer();await pad.press(page,pad.A);
     await page.waitForFunction(()=>/first oar/i.test(document.querySelector('#lisunaNight h2').textContent));
     if(!MUTE){await until(`${V}.page?.take==='${cord==='wrist'?'lisuna_watch_thought_02':'lisuna_watch_thought_03'}'&&${V}.page.playing`);await page.waitForTimeout(1200);await shot('06-the-cord')}
-    console.log('4. The first oar');const t0=Date.now();await pad.press(page,pad.A);
-    await page.waitForFunction(()=>/Ne silotha/.test(document.querySelector('#lisunaNight p').textContent));
-    const far=()=>ev("(()=>{const g=C117.cast.find(c=>c.who==='player'),L=C117.cast.find(c=>c.who==='Lisuna'),c=HH.islandNight.trace().halt.camera;return Math.hypot(c[0]-g.x,c[2]-g.z)<Math.hypot(c[0]-L.x,c[2]-L.z)})()");
+    console.log('4. The first oar');await offer();const t0=Date.now();await pad.press(page,pad.A);
+    /* the caption is the words she is heard to say, which were recorded in English */await page.waitForFunction(()=>/^\s*“I hear it\.”/.test(document.querySelector('#lisunaNight p').textContent)).catch(async e=>{console.log('  on screen',await page.evaluate(()=>document.querySelector('#lisunaNight').innerText.replace(/\s+/g,' ')),'| the page',await ev('HH.acted16.page'),JSON.stringify(await J(V)));throw e});
+    /* the picture is down at the water when the ship's boat is drawn, with Gil in it (055zzzzzzu, 27 Dec): on her face neither is there.
+       The sound stands still while a picture is made: on a slow machine one takes longer than a whole line. */
+    const far=()=>ev("C117.cast.some(c=>c.who==='Gil')"),still=async f=>{await ev('(AC.suspend(),1)');try{return await f()}finally{await ev('(AC.resume(),1)')}},look=async()=>{await page.evaluate(()=>window.__paint=true);await page.waitForFunction(()=>!window.__paint,null,{timeout:120000})};
     if(!MUTE){const order=[];
-      for(const n of ['lisuna_watch_02','lisuna_watch_thought_04']){await until(`HH.supperVoice16.pages.at('${n}')>=.4`,15000);order.push([n,Date.now()-t0]);await page.evaluate(()=>window.__paint=true);await page.waitForFunction(()=>!window.__paint);assert.equal(await far(),false,'still on her face')}
-      await shot('07-i-hear-it');await until("HH.supperVoice16.pages.at('lisuna_watch_thought_04')>=4.6",15000);await shot('08-the-oar');
+      for(const n of ['lisuna_watch_02','lisuna_watch_thought_04']){await until(`HH.supperVoice16.pages.at('${n}')>=.4`,15000);order.push([n,Date.now()-t0]);await still(async()=>{await look();assert.equal(await far(),false,'still on her face')})}
+      await still(()=>shot('07-i-hear-it'));await until("HH.supperVoice16.pages.at('lisuna_watch_thought_04')>=4.6",15000);await still(async()=>{await shot('08-the-oar');assert.equal(await far(),true,'the blade is a picture, not words')});
       await until("HH.supperVoice16.pages.at('gil_watch_01')>=.05",15000);order.push(['gil_watch_01',Date.now()-t0]);
-      await until("HH.supperVoice16.pages.at('gil_watch_01')>=.6",15000);await shot('09-don-alvaro');await page.evaluate(()=>window.__paint=true);await page.waitForFunction(()=>!window.__paint);assert.equal(await far(),true,'the picture is down at the shore');console.log('  heard at (ms)',JSON.stringify(order))}
+      await until("HH.supperVoice16.pages.at('gil_watch_01')>=.6",15000);await still(async()=>{await shot('09-don-alvaro');await look();assert.equal(await far(),true,'the picture is down at the shore')});console.log('  heard at (ms)',JSON.stringify(order))}
     else{assert.equal(await ev('HH.supperVoice16.pages.at("gil_watch_01")'),null)}
-    await page.waitForSelector('#lisunaNight nav:not([hidden])',{timeout:20000});const took=Date.now()-t0;console.log('  choice back after',took,'ms');if(!SHOTS)assert.ok(took<(MUTE?9000:15000));
+    await page.waitForSelector('#lisunaNight nav:not([hidden])',{timeout:20000});const took=Date.now()-t0;console.log('  choice back after',took,'ms');if(MUTE)assert.ok(took<9000);
     if(!MUTE){const v=await J(V);assert.equal(v.error,'');assert.ok(v.page.done||!v.page.playing);await shot('10-mateo-turns')}
     assert.match(await page.locator('#lisunaNight [aria-current=true]').textContent(),/Stay until first light/);
     assert.deepEqual(errors,[]);console.log('ALL PASS',warning,cord,MUTE?'muted':'');

@@ -1,0 +1,151 @@
+source: source/main/055zzzp-open-days.js, source/main/055zzzt-water-party.js, source/main/055zzzc-lisuna-days.js, source/main/055zzzv-round-up.js, source/main/055zzzr-mothers-stone.js, source/main/055zzzu-tide-pools.js, source/main/055zzzzzzg-closet.js, source/main/055zzzs-valley-voices.js, source/main/055zzzq-ship-watch.js, source/main/055zzzw-whistle.js, source/main/055zzzx-open-body.js
+~ HOW THIS CHAPTER WORKS | Between her missions Lisuna's days are open. Each scene below is small, optional and hers to find. They can come in any order while she is near the people or the place.
+== A moment to myself
+> She stops and thinks. What she thinks depends on the hour and on what she has planned.
+@ LISUNA | thinking, on the day she means to go after the men | I have walked this path a hundred times. Today I count the places a man could hide.
+@ LISUNA | thinking, late | The lamps are lit. Mother will have left the door for me.
+@ LISUNA | thinking, with the day to herself | Nobody needs me until dark. That used to be the best part of a day.
+@ LISUNA | thinking, at night, near the potter’s | A lamp moves behind the potter’s door. I can hear someone outside calling for Amara.
+@ LISUNA | thinking, at night | I can find our door in the dark. It’s the third one with a stone on the roof. Mother put it there for me.
+@ LISUNA | thinking, if she promised Oren to keep quiet | Asha will come for water at dusk. I can still get there before her.
+@ LISUNA | thinking, if she told Dara | Dara wants the lamp at the fold just before first light. I know the way in the dark.
+== The water party
+> Two of the Castilians, Gil and Battista, come up to the spring with a jug. Lisuna can follow them, low and quiet.
+@ LISUNA | thinking | They’re taking our water.
+@@ GIL | Castilian | half heard | …agua… antes… | …water… before…
+@@ BATTISTA | Castilian | half heard | …la cuerda… al alba. | …the rope… at first light.
+@ LISUNA | thinking | Water. Rope. I’ll ask Mother about the last part.
+> They set the jug down. Their bundle is behind them. She reaches in.
+"I pinch the loose end of the knot. The jug rocks. I can reach one thing before he turns."
+? Take the small knife
+? Pull out a length of cord
+? Take the flint
+? Take a ship’s biscuit
+? Tip dirt into their jug
+? Leave it all
+-- If they see her
+"One of them calls out. The other blocks my way home."
+~ TO SETTLE | The two lines in quotation marks describe the scene. Jessie's rule of 26 December 2026 is that captions are only what somebody says, or a small thought of hers.
+== Al alba
+> At home, if she heard Battista. She asks her mother what the words mean.
+@ RALENA | | “At first light.”
+> She makes Lisuna say it again, softer.
+@ RALENA | | “I want to know why you were close enough to hear it.”
+? I was listening for Father’s name.
+== Watching the ship
+> From the cliffs, if she lies still long enough. By day she can count them. After dark she can see where they sleep.
+@ LISUNA | thinking | One boat. They have to come back for it.
+@ LISUNA | thinking | Two men on deck. One walks. One waits.
+@ LISUNA | thinking | The one who waits has a knife in his right hand.
+@ LISUNA | thinking | They turn their backs together when the watch changes.
+@ LISUNA | thinking, at night, seeing Mateo | His hat against the stern light. That’s where he sleeps.
+== The whistle
+> The walkers' whistle carries across the valley. She can use it, and anyone can hear it.
+@ LISUNA | thinking | Two long, one short. It goes all the way down the valley.
+@ LISUNA | thinking, if Ivo hears | Ivo answers from the ridge. Two short, one long. He knows it’s me.
+@ LISUNA | thinking, if Asha hears | Asha answers from near her door. High and quick, the way she always does.
+@ LISUNA | thinking, by the shore | Two long, one short. Too loud. Too close to the water.
+@@ GIL | Castilian | if the men at the spring hear it | ¿Qué fue eso? Allí arriba. | What was that? Up there.
+@@ MATEO | Castilian | if she whistles too near him | ¿Quién anda ahí? | Who goes there?
+== The high goats
+> Above the slope. Oren is at the rock where he pens the goats.
+@@ OREN | Keilan | to the goats | Keremili, tamoki tole. | Goats, go home.
+> He doesn’t look towards the fold.
+@ OREN | | “They won’t go in there now. They can smell him.”
+> He lifts his chin at the slope.
+@ OREN | | “From the water, the men can see them. I want them under the rock before noon. Go round above them and walk them down to me. Walk. If you run, they split, and I lose the day finding them.”
+? “I’ll go round behind them.”
+> She walks them down. How many come in is up to her.
+-- If every goat is in
+> He drags the thorn branch across the gap.
+@ OREN | | “All of them.”
+> He counts them again anyway, a hand on each back.
+-- If some are missing
+@ OREN | dragging the thorn branch across the gap | “Three. The others know the cliff better than the ship does.”
+-- If none, or only one
+> Oren looks at the empty slope for a long time.
+@ OREN | not angry, which is worse | “Then the ship eats well.”
+-- If she ran at them
+@ OREN | the way her mother says her name | “You ran at them.”
+-- Then she says one thing
+? “You shouldn’t have to do this alone.”
+@ OREN | pulling a burr out of her hair and flicking it at the goats | “I’m not alone. Not today.”
+? “You let me think it was her on the path.”
+@ OREN | He sits down with his back to the thorns, facing the fold. | “I know.”
+== The worn handle
+> At home, by day, before noon. Ralena is at the millstone.
+@ RALENA | | “Give me your hand. Feel the little hollow in the wood?”
+@ RALENA | instead, if Lisuna spoke sharply at the last supper | “I thought you’d still be angry. Here. Take my side.”
+> They grind together, turn by turn.
+@ RALENA | | “Your thumb fits it now. You used to have to put both hands round it.”
+@ RALENA | | “Your father wore that hollow in it.”
+> Ralena reaches over to take the handle from her.
+? “Show me how he did it.”
+@ RALENA | | “The other way round. He was left-handed.”
+? “So now you remember him.”
+@ RALENA | | “I remember him every time I make your bread.”
+== The smallest shell
+> On the rocks below the ridge, at low water. Ivo is gathering limpets.
+@@ IVO | Keilan | | Tesenkaili tesensa aatha. | There are limpets on the stones. I have seen them.
+@ IVO | showing her when to take them | “As the water goes back. Quickly, before they grip.”
+@ LISUNA | after the first | “You always made us put the little ones back.”
+@ IVO | | “I remember. You two used to check my basket.”
+@ IVO | after the third | “I kept the one you wanted. You know. The little one.”
+> He turns the empty shell over with a fingernail. There is a hole through the top. Aulinai used to string them on her hair.
+? “Can you help me thread it?”
+? “You were the one on watch, Ivo.”
+== Pegs
+> In the house. Ralena is holding something up to the light. It is the first time she lets Lisuna choose her own clothes.
+@ RALENA | | “You ran through half the island in leaves. Turn round, let me see.”
+@ RALENA | | “Leaves when it’s hot. Hide when it isn’t. If it rains, come home.”
+@ LISUNA | | “And Father’s?”
+@ RALENA | | “Take it when it’s cold. He wouldn’t have minded.”
+> She tries things on. What she says depends on what she puts on.
+@ LISUNA | palm leaves | “It’s cool to run in. The edges are splitting already.”
+@ LISUNA | hide | “This one keeps the rain off. For a while.”
+@ LISUNA | the dress she and Aulinai made | “Aulinai has the other one. We cut them side by side.”
+@ LISUNA | the same dress, after Aulinai is found | “She was wearing hers.”
+@ LISUNA | her father’s cape | “It comes down to my knees.”
+@ LISUNA | if the cape was laid over Aulinai | “It’s with Aulinai.”
+@ RALENA | braiding Lisuna’s hair and pinning it up | “Sit still. This was my mother’s. Watch my hands. I won’t always be here to do it.”
+-- When she is ready
+@ RALENA | if she takes the cape | “He pinned it on the left. Like that.”
+@ RALENA | if she takes the old dress | “You haven’t had that on since she went.”
+@ RALENA | if she takes the old dress after Aulinai is found | “That one.”
+@ RALENA | if she takes the hide | “Good. That one will still be yours next winter.”
+@ RALENA | if she takes the leaves | “Leaves again. Then stay out of the rain.”
+== Two braids
+> At Asha’s door, by day. Lisuna kneels and Asha braids her hair.
+@ ASHA | | “Sit. And don’t talk. You move your head when you talk.”
+@ LISUNA | | “Ow.”
+@ ASHA | | “Over, under, over. Feel it? The rest is the same all the way down.”
+@ ASHA | | “There. Now you can do it yourself.”
+== How tall we were
+> At a doorpost in the valley, where she and Aulinai used to be measured.
+"Two rows of cuts. We used to stand here back to back. The year she passed me I dug a little hole for her heels. She stood in it so I could win."
+? Tap twice
+> She puts her ear to the wood.
+-- By day
+"A little dust comes loose against my cheek. We could hear one another all the way across the cut after dark."
+-- At night
+"Two taps, somewhere down the slope. I hold my breath until it hurts. I know better than to call out."
+? Leave the marks alone
+== The lamp
+> After dark, at the potter’s house. A woman’s voice outside is calling for Amara. It is Amara’s mother, Elin, who is Pale. Amara has a hand on the bar.
+@ AMARA | | “She always called me little one. Even when I had to lift her out of bed.”
+? Stand with Amara. Hold the lamp.
+"I turn my face away so she can say it."
+> Amara says her mother’s true name through the door. The knocking stops.
+@ AMARA | | “You can put it down now.”
+"It takes me two tries. My hands are shaking."
+? Slip inside. Stay away from the bar.
+"I sit with my back to the wall. Through the wood I can hear her asking for a light."
+== If she has not eaten
+> Her people notice before she says anything.
+@ LISUNA | thinking | My stomach is talking. I haven’t eaten since the supper.
+@@ RALENA | Keilan | | Si thusantha, kivo. | You’re hungry, child. I can see it.
+@ RALENA | | “Turn it with me. Then you eat.”
+> Ivo is already prising the biggest limpet off the rock with his thumbnail.
+@@ IVO | Keilan | | Si molilne? | Did you eat?
+> Oren milks the brown nanny into a gourd and holds it out until she has drunk all of it.
+@@ OREN | Keilan | | Roluu ithe. Si thusantha. | Drink the milk. You’re hungry, I can see it.

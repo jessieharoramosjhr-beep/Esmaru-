@@ -4,6 +4,42 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Seen, not told: the rest of Lisuna's act, 26 Dec: BUILT
+
+Jessie, 26 Dec 2026: "You should be able to see it from what they're doing, and then the caption should only be what they're saying." Rules and the new spoken lines: `docs/LISUNA-DAYS.md` 15.
+- **What it does:** 246 told passages in the pages of Lisuna's act are stage directions now. Hands go to things and people, eyes to what matters, the lens comes near and goes back. The choices come up when that has been seen (A brings them up sooner).
+- **Files:** `055zzzzzzl-acted.js` (ACTED16, the engine and its words: its header lists them), `055zzzzzzm` (first night), `055zzzzzzn` (the days), `055zzzzzzo` (the days after). REACH16 (`055zzzzzzj`) puts the palms. The told text stays in the source as the
+  key a page is found by, for its voices and for the tests. `HH.acted16.turnTo(text)` turns the page from outside; `.page` is the text of the one that is on.
+- **Also changed for it:** where the homecoming lamp stands (`055zzzb`), its flame (`055zzzzz8`), lamplight on skin growing with nearness (`055zzz7a`), the doorstep tile (`000`), painted light at doors off where the real fires are (`013`, `034`), Oren's goat fold and the clay
+  bowl (`055zzzzzzq-fold.js`).
+- **Tests:** `LEG=lamp|search|dusk|rescue|escort|treeline PAGES=12 node tests/acted-pages.cjs`: every caption is speech, every told page is acted, every hand arrives, nothing throws. All six legs pass on the virtual pad, island 905357006, 27 Dec: lamp 12 pages (with 1.14.18 joined in), weaver, search, dusk, rescue, escort, treeline.
+  Passed as well: `aulinai-ravine`, `cliff-watch`, `spoken-pages`, `landing-crawl`, `bowl-and-knot`, `lisuna-days`, `PART=settler bury`, `story`, `supper-ground`, `eagle-eye`, `dragon-tree`. Pictures: `qa/acted/`.
+  `cliff-watch` and `spoken-pages` stop the sound (`AC.suspend()`) while a picture is made: where the processor draws, one picture outlasts a whole line. Not tried on a real phone or graphics card.
+- **A test picture shows half-made clothes** until `GARB16.finish()` has been called: the sewn clothes (`055zzz7d`) are cut a little per frame, and a test draws few frames. Until they are ready the stand-in clothes show, with a dark blue patch where top and skirt part (27 Dec: an hour went into looking for a fault that is not in the game).
+- **A scene in a real room, 27 Dec:** give the stage the room's own light, `{tod, grade:'none', amb:.18, sunF:.05, still16:true}`, and set `HH.rooms16.mine` each time it draws. With the usual fill for scenes (1.24) people inside are blue at night.
+- **Two people and one thing (Asha and the cord, `055zzzb` 'weaver'):** the second person comes round to level ground within .92 m, and the lens is found again when they have moved. Asha has a small clay lamp of her own when Lisuna's lamp was lit, and none when it was dark: then she says she felt her way.
+- **The first oar (`055zzzzzzu`, 27 Dec):** `HH.firstOar16.draw` is called by 055zzzb while the page with "Don Álvaro?" is told (`HH.acted16.page`), from the moment her thought reaches the oar. The page before it
+  has the same title: it used to cut to the shore after 3.4 s. `HH.sheet16(d, nu, nv, f, colour, flip)` (055zzzzzzr) is 031's grid with the colour running smoothly from point to point: use it for cloth, hide and wood seen up close.
+- **Anything put in a house's mesh (012, `islMesh82`) gets the look of stone.** What is not stone and stands by a house needs a mesh of its own (`door16things`, 055zzzzz7).
+- **Kept written on purpose:** the reason under "Mission failed", goals and button hints. **Thoughts:** Jessie, later on 26 Dec: small voiced thoughts with captions are fine, never her describing the scene. **For Jessie:** three takes on the ship watch (`lisuna_watch_thought_01`, `_02`, `_04`) describe what the picture shows now; the ship-watch hints, the hunt's thoughts and one line of the plans menu are thoughts with no voice yet.
+- **Good to know:** a scene that cuts to another place lets go of what the hands were on (over 4 m away). A name used twice, for a pose or a prop, replaces the other everywhere: `build.py` warns.
+- **Good to know, 27 Dec:** in a scene she stands on the ground as it is drawn (`c117Cast` in `055zzzzzzl`): at the height of the game's own blocks her legs folded up under her. A lamp in somebody's hand is `S.carry(who, 'r', 'aulin16')`, and `HH.acted16.lit(x, y, z, r, c, i)` puts
+  the scene's light at its flame. A stone somebody sits on goes through `055zzzzzzq` ('step16', drawn with the village's stones): a scene prop has no stone texture.
+
+## Lisuna's closet, second wave, 26 Dec: BUILT
+
+Jessie's answers of 25 Dec stand in `docs/CLOTHING.md` ("Blood on them", "When the cape is gone"): people ask about the blood and she can hide it; and once her father's cape is gone, "All of the above".
+- **What it does:** each top and skirt keeps its own blood, on her and on its peg. Six people ask, and remember the answer. Water takes it out, better while it is fresh. Her mother finds what she hides. A cape comes back in three ways: Oren's, a sewn one, or her father's from the beach.
+- **Files:** `055zzzzzzi-marks.js` (MARK16), `055zzzzzzp-marks-seen.js` (who asks), `055zzzzzzr-cape-back.js` (CAPEBACK16), `055zzzzzzs-stones.js` (where the drawn stones lie), hooks in `055zzzzzzg`, `055zzzp`, `055zzzc`, `055zzzy` (a goat over her shoulders bleeds down her back).
+- **Pitfalls found:** in a scene of hers the player is the founder, so her blood is under another number (`HH.mark16.who()`). The stone register is empty until the first picture is drawn: look again when `HH.stones16.n` changes.
+- **Good to know, 27 Dec:** the earth banked against a house reaches 6.9 m from its middle and only the house's own mesh knows it: `HH.mark16.foot(x, z)` gives the height to stand at. A lens with nowhere to stand falls back to behind her: `M.level` looks up to 10 m off for a place that has one.
+- **A skirt with shelves (found 27 Dec, fixed for everyone who wears cloth):** single points of a skirt stood 15 to 20 cm out behind the wearer. `follow` in `055zzz7c-cloth-look.js` leaves out a bone whose share is under a thousandth. The bones are measured from the island's corner, so with a thousandth
+- **A skirt that vanished (found 27 Dec by `keilan-clothes`, fixed for everyone; it was on `main` from 24 Dec):** `api.fit` in `055zzz7c-cloth-look.js` lays the slices measured on a person's own model over their present shape. When the height or the age had changed in between, there could be one row too many; the copy threw on every frame and the skirt was not drawn again. Ralena, one run in three on a busy machine, and every time her height changed. The slices are now read off at the same part of the body, and a fit that fails leaves the clothes on. The test makes her taller while she is dressed.
+  missing a point 160 m away landed 16 cm nearer to it. The shares now always add up to one (`legs`). Anything else that weighs bones in world coordinates has to do the same.
+- **Cloth in a round room:** the square blocks a house is built from reach in past the wall that is drawn. `HH.rooms16.holds(x, y, z)` says that somebody is inside such a room, and the cloth (032) then leaves the blocks out.
+- **Tests:** `PART=marks|asked|found|given|sewn|takenback node tests/closet.cjs`. All six pass on the virtual pad, island 905357006, 27 Dec. Pictures: `qa/closet/`.
+- **New spoken lines without a yes from Jessie, and with no recorded voice:** all in `docs/CLOTHING.md` and the two modules.
+
 ## Movement: walking, running, standing, swimming, wading, 27 Dec · 1.14.14
 
 - **On `main`:** walking and running (`HH.stride16`, `HH.legcloth16`), how people stand (`HH.stand16`), swimming strokes (`HH.strokes16`) and wading (`HH.wading16`). Fires no longer flash the scene white (`037`: the light was multiplied by itself every frame).
@@ -70,7 +106,7 @@ Jessie, 26 Dec 2026, on the first picture of the closet: "Omg level up the insid
 - **The browser for tests:** start Chromium with `channel:'chromium'`. Playwright's plain `launch()` uses a cut-down one that keeps every finished picture it has not shown yet: 40 to 90 MB a second, 9 GB and killed on 26 Dec. In the full one
   the same scene stays level at about 1.2 GB, of which the game's own is about 285 MB (93 of script, 192 of buffers). `smoke`, `canoe-bail`, `supplied-bodies` and `boardwalk-ruins` still use the plain one.
 - **Not built (next steps):** blood and dirt on each piece, washing, hiding, what people ask; the three ways back to a cape once it is gone (somebody gives theirs, she makes one from goat hides, she takes it off Aulinai's face).
-- **Known:** frame time not measured on a real phone or graphics card. The papers for the rooms were read only as search excerpts (`mdc.ulpgc.es` and `revistas.grancanaria.com` cannot be opened from here).
+- **Known:** frame time not measured on a real phone or graphics card. Round huts, the fire in the middle, mats and sleeping skins are read in full (museum of Tenerife, see VILLAGE-REALISM.md); the ochre and mortar papers only as excerpts, because `mdc.ulpgc.es` and `revistas.grancanaria.com` turn away automated readers.
 
 ## Lisuna's body and her clothes, 26 Dec: body and outfits built
 

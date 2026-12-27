@@ -4,6 +4,7 @@
 
 | Path | Bytes |
 |---|---:|
+| [tests/acted-pages.cjs](../../../tests/acted-pages.cjs) | 9153 |
 | [tests/air-arms.cjs](../../../tests/air-arms.cjs) | 2749 |
 | [tests/alvaro-body.cjs](../../../tests/alvaro-body.cjs) | 5526 |
 | [tests/alvaro-combat-voice.cjs](../../../tests/alvaro-combat-voice.cjs) | 19789 |
@@ -13,7 +14,7 @@
 | [tests/audio.cjs](../../../tests/audio.cjs) | 17416 |
 | [tests/aulinai-lead.cjs](../../../tests/aulinai-lead.cjs) | 502 |
 | [tests/aulinai-look.cjs](../../../tests/aulinai-look.cjs) | 12405 |
-| [tests/aulinai-ravine.cjs](../../../tests/aulinai-ravine.cjs) | 8531 |
+| [tests/aulinai-ravine.cjs](../../../tests/aulinai-ravine.cjs) | 9064 |
 | [tests/autosave.cjs](../../../tests/autosave.cjs) | 7779 |
 | [tests/avela.cjs](../../../tests/avela.cjs) | 12257 |
 | [tests/beard-look.cjs](../../../tests/beard-look.cjs) | 7379 |
@@ -23,7 +24,7 @@
 | [tests/boardwalk-ruins.cjs](../../../tests/boardwalk-ruins.cjs) | 15998 |
 | [tests/body-controls.cjs](../../../tests/body-controls.cjs) | 13011 |
 | [tests/body-hair.cjs](../../../tests/body-hair.cjs) | 11236 |
-| [tests/bowl-and-knot.cjs](../../../tests/bowl-and-knot.cjs) | 10662 |
+| [tests/bowl-and-knot.cjs](../../../tests/bowl-and-knot.cjs) | 11127 |
 | [tests/bury.cjs](../../../tests/bury.cjs) | 25494 |
 | [tests/canoe-bail.cjs](../../../tests/canoe-bail.cjs) | 9100 |
 | [tests/cap.cjs](../../../tests/cap.cjs) | 2357 |
@@ -34,11 +35,11 @@
 | [tests/caves-look.cjs](../../../tests/caves-look.cjs) | 8393 |
 | [tests/caves-play.cjs](../../../tests/caves-play.cjs) | 14728 |
 | [tests/clear-of-the-roots.cjs](../../../tests/clear-of-the-roots.cjs) | 5013 |
-| [tests/cliff-watch.cjs](../../../tests/cliff-watch.cjs) | 9564 |
+| [tests/cliff-watch.cjs](../../../tests/cliff-watch.cjs) | 10673 |
 | [tests/cliffs.cjs](../../../tests/cliffs.cjs) | 9578 |
 | [tests/close-combat.cjs](../../../tests/close-combat.cjs) | 3555 |
-| [tests/closet-parts.cjs](../../../tests/closet-parts.cjs) | 14097 |
-| [tests/closet.cjs](../../../tests/closet.cjs) | 6817 |
+| [tests/closet-parts.cjs](../../../tests/closet-parts.cjs) | 33741 |
+| [tests/closet.cjs](../../../tests/closet.cjs) | 8048 |
 | [tests/coast-hazards.cjs](../../../tests/coast-hazards.cjs) | 9791 |
 | [tests/controller-alvaro.cjs](../../../tests/controller-alvaro.cjs) | 6416 |
 | [tests/controller-carry-bath-clothing.cjs](../../../tests/controller-carry-bath-clothing.cjs) | 9083 |
@@ -94,7 +95,7 @@
 | [tests/hunger-body.cjs](../../../tests/hunger-body.cjs) | 24570 |
 | [tests/island-life.cjs](../../../tests/island-life.cjs) | 3188 |
 | [tests/keilan-check.cjs](../../../tests/keilan-check.cjs) | 5647 |
-| [tests/keilan-clothes.cjs](../../../tests/keilan-clothes.cjs) | 12107 |
+| [tests/keilan-clothes.cjs](../../../tests/keilan-clothes.cjs) | 12873 |
 | [tests/keilan-look.cjs](../../../tests/keilan-look.cjs) | 14953 |
 | [tests/keilan-sentences.cjs](../../../tests/keilan-sentences.cjs) | 6956 |
 | [tests/kill-memory.cjs](../../../tests/kill-memory.cjs) | 5480 |
@@ -110,7 +111,7 @@
 | [tests/lisuna-cinema-play.cjs](../../../tests/lisuna-cinema-play.cjs) | 152287 |
 | [tests/lisuna-cinema.cjs](../../../tests/lisuna-cinema.cjs) | 6182 |
 | [tests/lisuna-clothes.cjs](../../../tests/lisuna-clothes.cjs) | 7941 |
-| [tests/lisuna-days.cjs](../../../tests/lisuna-days.cjs) | 15950 |
+| [tests/lisuna-days.cjs](../../../tests/lisuna-days.cjs) | 16045 |
 | [tests/lisuna-film.cjs](../../../tests/lisuna-film.cjs) | 2713 |
 | [tests/lisuna-hurt.cjs](../../../tests/lisuna-hurt.cjs) | 13467 |
 | [tests/lisuna-life.cjs](../../../tests/lisuna-life.cjs) | 7882 |
@@ -182,7 +183,7 @@
 | [tests/sleep-pad.cjs](../../../tests/sleep-pad.cjs) | 8459 |
 | [tests/smoke.cjs](../../../tests/smoke.cjs) | 6260 |
 | [tests/smooth-frame.cjs](../../../tests/smooth-frame.cjs) | 6800 |
-| [tests/spoken-pages.cjs](../../../tests/spoken-pages.cjs) | 8755 |
+| [tests/spoken-pages.cjs](../../../tests/spoken-pages.cjs) | 9284 |
 | [tests/standing.cjs](../../../tests/standing.cjs) | 16559 |
 | [tests/step-clock.js](../../../tests/step-clock.js) | 2383 |
 | [tests/stone-check.cjs](../../../tests/stone-check.cjs) | 4275 |
@@ -229,5 +230,5 @@
 | [tests/worn-paths.cjs](../../../tests/worn-paths.cjs) | 13933 |
 | [tests/wounds-models.cjs](../../../tests/wounds-models.cjs) | 11879 |
 | [tests/wounds.cjs](../../../tests/wounds.cjs) | 15816 |
-| [tests/xbox-pad.cjs](../../../tests/xbox-pad.cjs) | 5146 |
+| [tests/xbox-pad.cjs](../../../tests/xbox-pad.cjs) | 5498 |
 | [tests/y-centre.cjs](../../../tests/y-centre.cjs) | 6009 |

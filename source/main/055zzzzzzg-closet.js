@@ -13,7 +13,7 @@
    Research: docs/CLOTHING.md. [S] goat hide, plaited palm, cords, bone. [G] the pegs, and every number of warmth in 055zzzzzzf.
    Frame rules: the place is worked out once a house; the branch is one baked mesh; at most seven small draws for the clothes, and
    only within nine metres of them; matrices are made when something is taken off a peg, not in a frame.
-   Saves: closet16 { taught, asha, ralena, cut }, optional.
+   Saves: closet16 { taught, asha, ralena, cut, gone, other }, optional. other: which cape hangs there when her father's is gone (055zzzzzzr).
    ===================================================================================================================== */
 const CLOSET16 = (() => {
   'use strict';
@@ -70,29 +70,31 @@ const CLOSET16 = (() => {
   /* each thing: which peg, the height and the side of the place it hangs by (measured on the pieces), how flat, and how far it swings until its weight is under the peg */
   const HANG = { palm: [1, 1.38, .34, 0, .03], hide: [2, 1.378, .34, -.076, -.36], short: [3, .955, .34, -.02, .05], oldskirt: [4, .985, .36, -.04, -.06], oldtop: [4, 1.388, .36, -.101, -.38], dress: [4, 1.388, .36, -.101, -.19] };   /* her old top and skirt share a peg: both there, they hang as the dress they are */
   const LIST = []; let nList = 0, RAIL = null, CAPE = null;
-  function arrange(up) {   /* up: her mother has the hide top in her hands */
-    const s = C.st, key = AT.key + s.top + s.skirt + (s.cape ? 1 : 0) + ST.gone + (up ? 'up' : ''); if (AT.made === key) return; AT.made = key; nList = 0;
+  function arrange(up) {   /* up: which thing her mother has in her hands */
+    const s = C.st, key = AT.key + s.top + s.skirt + (s.cape ? 1 : 0) + ST.gone + ST.other + (up ? 'up' + up + HELD.x.toFixed(3) + HELD.y.toFixed(3) + HELD.z.toFixed(3) : ''); if (AT.made === key) return; AT.made = key; nList = 0;
     const yaw = AT.a + Math.PI, c = Math.cos(yaw), n = Math.sin(yaw), c1 = c, n1 = n;   /* the branch's z looks into the room */
     RAIL = c117TRS(AT.x, AT.y + HIGH, AT.z, yaw, 0, 0, 1);
-    const put = (what, peg, how) => { const [i, top, flat, at, swing] = HANG[how || what], hand = up && what === 'hide', c = hand ? Math.cos(HELD.yaw) : c1, n = hand ? Math.sin(HELD.yaw) : n1, x = PEGS[i], w = .90, cs = Math.cos(swing), sn = Math.sin(swing), M = new Float32Array(16);
+    const put = (what, peg, how) => { const [i, top, flat, at, swing] = HANG[how || what], hand = up === what, c = hand ? Math.cos(HELD.yaw) : c1, n = hand ? Math.sin(HELD.yaw) : n1, x = PEGS[i], w = .90, cs = Math.cos(swing), sn = Math.sin(swing), M = new Float32Array(16);
       /* her front is -z, so what hangs is turned to face the room */
       const Z = [-n * flat, 0, -c * flat], ox = hand ? HELD.x : AT.x + c * x + n * .085, oz = hand ? HELD.z : AT.z - n * x + c * .085, oy = hand ? HELD.y : AT.y + HIGH + .03;
-      M[0] = -c * cs * w; M[1] = sn * w; M[2] = n * cs * w; M[4] = c * sn; M[5] = cs; M[6] = -n * sn; M[8] = Z[0]; M[10] = Z[2]; M[12] = ox - M[0] * at - M[4] * top; M[13] = oy - M[1] * at - M[5] * top; M[14] = oz - M[2] * at - M[6] * top; M[15] = 1; LIST[nList++] = peg || what; LIST[nList++] = M; };
-    if (s.top !== 'palm') put('palm'); if (s.top !== 'hide') put('hide'); const both = s.top !== 'old' && s.skirt !== 'old' ? 'dress' : null; if (s.top !== 'old') put('oldtop', null, both); if (s.skirt !== 'short') { put('short'); put('short', 'kit'); } if (s.skirt !== 'old') put('oldskirt', null, both);
-    CAPE = s.cape || ST.gone ? null : c117TRS(AT.x + c * PEGS[0] + n * .05, AT.y + HIGH + .02, AT.z - n * PEGS[0] + c * .05, yaw, 0, 0, 1);
+      const g = hand && ST.shown ? w * .62 : w;   /* gathered by its strings into one hand */ M[0] = -c * cs * g; M[1] = sn * g; M[2] = n * cs * g; M[4] = c * sn; M[5] = cs; M[6] = -n * sn; M[8] = Z[0]; M[10] = Z[2]; M[12] = ox - M[0] * at - M[4] * top; M[13] = oy - M[1] * at - M[5] * top; M[14] = oz - M[2] * at - M[6] * top; M[15] = 1; LIST[nList++] = peg || what; LIST[nList++] = M; };
+    if (s.top !== 'palm') put('palm'); if (s.top !== 'hide') put('hide'); const both = s.top !== 'old' && s.skirt !== 'old' && up !== 'oldtop' && up !== 'oldskirt' ? 'dress' : null; if (s.top !== 'old') put('oldtop', null, both); if (s.skirt !== 'short') { put('short'); put('short', 'kit'); } if (s.skirt !== 'old') put('oldskirt', null, both);
+    CAPE = s.cape || !has() ? null : c117TRS(AT.x + c * PEGS[0] + n * .05, AT.y + HIGH + .02, AT.z - n * PEGS[0] + c * .05, yaw, 0, 0, 1);
   }
   /* Until the lesson, her mother stands by the pegs with the hide top held up to the light of the door (the goal says so: 'She is in the house, holding something up to the light') */
   const HELD = { on: false, x: 0, y: 0, z: 0, yaw: 0 }, MUM = { k: 0 };
   C117_POSE.holdUp16 = (A, D, k, t) => { C117_POSE.watch(A, D, k, t); const s = Math.sin(t * .8) * .02; A.la = 1.36 + s; A.ra = 1.36 + s; A.lf = A.rf = .52; A.lz = -.03; A.rz = .03; A.T1[0] = .03; A.H1[0] = -.03 + s; A.H1[2] = .07; };
   function mother() {
-    HELD.on = false; if (!ST.leading || !ST.leading() || !C.ready || C.st.top === 'hide' || !place().ok) return; const dx = P.x - AT.x, dz = P.z - AT.z; if (dx * dx + dz * dz > 400) return;
+    if (ST.shown) return; HELD.on = false; const found = ST.mother16; if (!C.ready || !found && (!ST.leading || !ST.leading() || C.st.top === 'hide') || !place().ok) return; const dx = P.x - AT.x, dz = P.z - AT.z; if (dx * dx + dz * dz > 400) return;
     const inX = -Math.sin(AT.a), inZ = -Math.cos(AT.a), acX = Math.cos(AT.a), acZ = -Math.sin(AT.a), x = AT.sx + acX * 1.02 + inX * .05, z = AT.sz + acZ * 1.02 + inZ * .05, tx = AT.h.x + MID81 + .5 - x, tz = AT.h.z + MID81 + .5 + RL82 - z, l = Math.hypot(tx, tz) || 1;
-    HELD.on = true; HELD.yaw = Math.atan2(tx, tz); HELD.x = x + tx / l * .47; HELD.z = z + tz / l * .47; HELD.y = AT.y + 1.52; c117Cast('Mira Vale', x, AT.y, z, c117Yaw(tx, tz), 'holdUp16', MUM);
+    HELD.on = found || 'hide'; HELD.yaw = Math.atan2(tx, tz); HELD.x = x + tx / l * .47; HELD.z = z + tz / l * .47; HELD.y = AT.y + 1.52; c117Cast('Mira Vale', x, AT.y, z, c117Yaw(tx, tz), 'holdUp16', MUM);
   }
+  /* in a scene of its own (055zzzzzzp): what she holds, at this place, turned this way */
+  function show(n, x, y, z, yaw) { ST.shown = n; HELD.on = n || false; if (n) { HELD.x = x; HELD.y = y; HELD.z = z; HELD.yaw = yaw; } }
   const LIT = { vp: null, sc: null, lvl: 1, amb: .4, sunF: 0, bl: 0, fogNear: 60, fogFar: 160, fogCol: null }; let due = false;
   function draw() {
     due = false; if (!ST.on || !running || IN.on || bmOn || !hersNow() || !place().ok) return; const dx = P.x - AT.x, dz = P.z - AT.z; if (dx * dx + dz * dz > 81 || Math.abs(P.y - AT.y) > 5) return;
-    arrange(HELD.on); c117Put('pegs16', RAIL); if (CAPE) c117Put('capepeg16', CAPE); due = C.ready;
+    arrange(HELD.on); c117Put('pegs16', RAIL); if (CAPE) c117Put('capepeg16', CAPE, PEG[ST.other]); due = C.ready;
   }
   try {
     const d0 = scatterDraw82; scatterDraw82 = function () { const r = d0.apply(this, arguments); try { draw(); } catch (x) { err(x, 'draw'); } return r; };
@@ -102,6 +104,9 @@ const CLOSET16 = (() => {
   /* ---------- 2b. the cape on her: the islanders' own simulated cloth (032 and CLOTH16, 055zzz7c), hung on the body she really has. It is a man's: it reaches her knees and stands
      off her shoulders. Her outline is measured once, the first time it is put on, from the file her body is drawn from ---------- */
   const COAT = { L: { cape: { kind: 'shag', len: 'knee', c0: [.31, .222, .152], c1: [.38, .275, .19], c2: [.225, .158, .108], c3: [.27, .19, .13], fringe: .15, tatter: .05, open: .74, mend: 1 } }, name: null, kid: false, fem: true, age: 18, key: 'lisuna:father16' };
+  /* and the two she may have when his is gone (055zzzzzzr): Oren's own, lighter and mended, and the one she sews: two goats, one dark and one light, cut to her, with small stitches */
+  const COATS = [COAT, { ...COAT, L: { cape: { kind: 'shag', len: 'knee', c0: 'furT', c1: 'tan', c2: 'furD', c3: 'furD', fringe: .18, tatter: .05, open: .74, mend: 1 } }, key: 'lisuna:oren16' }, { ...COAT, L: { cape: { kind: 'shag', len: 'thigh', c0: [.205, .15, .108], c1: [.52, .40, .285], c2: [.165, .12, .088], c3: [.44, .335, .235], fringe: .12, tatter: .02, open: .62 } }, key: 'lisuna:new16' }], PEG = [{}, { tint: [1.25, 1.2, 1.12] }, { tint: [.92, .92, .94] }];
+  const has = () => !ST.gone || !!ST.other;
   let RAW = null, asked = false; const DONE = new WeakSet();
   function raw() {
     if (asked) return; asked = true; const root = (LISUNA_BODY.root || 'characters/lisuna/');
@@ -116,11 +121,11 @@ const CLOSET16 = (() => {
       if (!dn || dn.castId !== 'orig.lisuna' || !ST.on || !C.st.cape || !(age == null || age >= 18)) return look0.apply(this, arguments);
       if (!RAW) { raw(); return look0.apply(this, arguments); }
       if (!DONE.has(dn)) { DONE.add(dn); try { const D = bodyDims(dn, 18), r = { stride: 16, v: RAW.v, n: RAW.n, D }; isw117Profile(r, dn); if (typeof CLOTH16 !== 'undefined' && CLOTH16.measure) CLOTH16.measure(r, dn); } catch (x) { err(x, 'profile'); } }
-      return ISW117.prof.get(Number(dn.uid)) ? COAT : look0.apply(this, arguments);
+      return ISW117.prof.get(Number(dn.uid)) ? COATS[ST.other] || COAT : look0.apply(this, arguments);
     };
   } catch (x) { err(x, 'cape'); }
   /* it is gone when she leaves it over somebody's face (055zzzc, the first strand) */
-  function lose() { C.st.cape = 0; ST.gone = 1; }
+  function lose() { C.st.cape = 0; if (ST.other) ST.other = 0; else ST.gone = 1; }
 
   /* ---------- 3. what she may do with her hair ---------- */
   const day = () => { try { return now71() / 24; } catch (_) { return 0; } };
@@ -169,7 +174,7 @@ const CLOSET16 = (() => {
     }, { tod: p?.tod, grade: 'none', amb: .16 + .22 * day16, sunF: .05, still16: true });
     ctx.scene(lesson ? 'Pegs' : 'My things', lesson ? 'Ralena' : 'Lisuna', '', 'warm', []); { const h = el('h2'); if (h) h.textContent = ''; }
     const say = (who, line, dur = 0) => { t = 0; wait = dur; by.textContent = who; text.textContent = line; island.scene('Pegs', who || 'Lisuna', line ? Math.min(dur || 9, .7 + line.length * .055) : 0, 'warm'); };
-    const value = r => r === 0 ? NAME[s.top] : r === 1 ? NAME[s.skirt === 'old' ? 'long' : 'short'] : r === 2 ? (mayHair(story, lesson).find(([k]) => (k || null) === (HAIRSET16.worn() || null)) || [, 'Loose'])[1] : s.cape ? 'Father’s cape' : ST.gone ? 'Nothing. It’s gone.' : 'Nothing';
+    const value = r => r === 0 ? NAME[s.top] : r === 1 ? NAME[s.skirt === 'old' ? 'long' : 'short'] : r === 2 ? (mayHair(story, lesson).find(([k]) => (k || null) === (HAIRSET16.worn() || null)) || [, 'Loose'])[1] : s.cape ? ['Father’s cape', 'Oren’s cape', 'The new cape'][ST.other] : has() ? 'Nothing' : 'Nothing. It’s gone.';
     const LABEL = ['Top', 'Skirt', 'Hair', 'Shoulders'];
     function paint() { footer.textContent = sure ? 'Y · Cut it off with the knife' : '↑ ↓ Choose    ← → Change    Right stick · Turn round'; for (let i = 0; i < 4; i++) { rows[i].textContent = LABEL[i] + ' · ' + value(i); } rows.forEach((b, i) => { if (i === row) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); }
     function open() {
@@ -177,19 +182,19 @@ const CLOSET16 = (() => {
       rows[4].textContent = lesson ? 'I’m ready' : 'Done'; paint(); about();
     }
     let pinned = false;
-    function about(r = row) { if (pinned) { pinned = false; return say('Ralena', '“Sit still. This was my mother’s. Watch my hands. I won’t always be here to do it.”', 0); } if (!lesson) return say('', '', 0); const found = story.strand ? 1 : 0; say('Lisuna', r === 0 ? s.top === 'old' ? SAY.old[found] : SAY[s.top] : r === 1 ? s.skirt === 'old' ? SAY.long : SAY.short : r === 2 ? SAY.hair[HAIRSET16.worn() || ''] || '' : r === 3 ? ST.gone ? '“It’s with Aulinai.”' : SAY.cape[s.cape ? 0 : 1] : ''); }
+    function about(r = row) { if (pinned) { pinned = false; return say('Ralena', '“Sit still. This was my mother’s. Watch my hands. I won’t always be here to do it.”', 0); } if (!lesson) return say('', '', 0); const found = story.strand ? 1 : 0; say('Lisuna', r === 0 ? s.top === 'old' ? SAY.old[found] : SAY[s.top] : r === 1 ? s.skirt === 'old' ? SAY.long : SAY.short : r === 2 ? SAY.hair[HAIRSET16.worn() || ''] || '' : r === 3 ? !has() ? '“It’s with Aulinai.”' : !s.cape ? '' : ST.other === 1 ? '“Oren sleeps in the middle of them now.”' : ST.other === 2 ? '“I counted. It’s sixteen stitches.”' : SAY.cape[0] : ''); }
     function change(dir) {
       if (dark || over || phase !== 9 || row > 3) return; let what = '';
       if (row === 0) { const v = TOPS[(TOPS.indexOf(s.top) + dir + 3) % 3]; what = v; next = () => C.wear(v, null); }
       else if (row === 1) { const v = s.skirt === 'short' ? 'old' : 'short'; what = v; next = () => C.wear(null, v); }
       else if (row === 2) { const L = mayHair(story, lesson); if (L.length < 2) return about(); let i = L.findIndex(([k]) => (k || null) === (HAIRSET16.worn() || null)); const v = L[((i < 0 ? 0 : i) + dir + L.length) % L.length][0]; if (v === 'cropped' && !ST.s.cut) { sure = 1; say('', ''); paint(); return; } next = () => { HAIRSET16.wear(v); if (v === 'pinned-braid' && !ST.s.ralena) { ST.s.ralena = 1; pinned = true; } }; }
-      else { if (ST.gone) return about(); what = 'cape'; next = () => { s.cape = s.cape ? 0 : 1; }; }
+      else { if (!has()) return about(); what = 'cape'; next = () => { s.cape = s.cape ? 0 : 1; }; }
       sure = 0; dark = .30; act = row + 1; veil.style.opacity = '1'; rustle(what);
     }
     function cut() { sure = 0; next = () => { HAIRSET16.wear('cropped'); ST.s.cut = Math.max(.001, day()); }; dark = .5; act = 3; veil.style.opacity = '1'; try { fxN({ f: 5200, f2: 2600, d: .09, v: .07, g: .3 }); fxN({ f: 4800, f2: 2300, d: .1, v: .07, g: .3, dl: .24 }); } catch (_) {} }
     function end() {
       if (over || dark) return; if (!lesson) return close(); over = true; nav.replaceChildren(); footer.textContent = ''; const L = story.strand ? 1 : 0;
-      say('Ralena', s.cape && !was.cape ? '“He pinned it on the left. Like that.”' : s.top === 'old' || s.skirt === 'old' ? L ? '“That one.”' : '“You haven’t had that on since she went.”' : s.top === 'hide' ? '“Good. That one will still be yours next winter.”' : '“Leaves again. Then stay out of the rain.”', 4.6);
+      say('Ralena', s.cape && !was.cape && !ST.other ? '“He pinned it on the left. Like that.”' : s.top === 'old' || s.skirt === 'old' ? L ? '“That one.”' : '“You haven’t had that on since she went.”' : s.top === 'hide' ? '“Good. That one will still be yours next winter.”' : '“Leaves again. Then stay out of the rain.”', 4.6);
     }
     function close() {
       ST.open = null; ctx.direct(null); island.observeScene(null); veil.remove(); footer.textContent = '↑ ↓ Choose    A / Enter Act';
@@ -256,11 +261,11 @@ const CLOSET16 = (() => {
   const MARK = { x: 0, y: 0, z: 0 };
 
   try {
-    HH.on('extSave:filter', d => { try { const s = ST.s; if (d && (s.taught || s.asha || s.ralena || s.cut || s.seen || ST.gone)) d.closet16 = { taught: s.taught | 0, asha: s.asha | 0, ralena: s.ralena | 0, cut: s.cut || 0, seen: s.seen | 0, gone: ST.gone | 0 }; else if (d) delete d.closet16; } catch (_) {} return d; }, { id: 'extSave@closet16', owner: 'claudeA', order: 99565 });
-    HH.on('extLoad:after', d => { try { const c = d && d.closet16; ST.s = fresh(); ST.gone = 0; AT.ok = false; if (c && typeof c === 'object') { for (const k in ST.s) if (Number.isFinite(c[k])) ST.s[k] = c[k]; ST.gone = c.gone ? 1 : 0; } } catch (x) { err(x, 'load'); } }, { id: 'extLoad@closet16', owner: 'claudeA', order: 99566 });
-    HH.on('startGame:before', () => { ST.s = fresh(); ST.gone = 0; AT.ok = false; }, { id: 'startGame@closet16', owner: 'claudeA', order: 99567 });
+    HH.on('extSave:filter', d => { try { const s = ST.s; if (d && (s.taught || s.asha || s.ralena || s.cut || s.seen || ST.gone || ST.other)) d.closet16 = { taught: s.taught | 0, asha: s.asha | 0, ralena: s.ralena | 0, cut: s.cut || 0, seen: s.seen | 0, gone: ST.gone | 0, other: ST.other | 0 }; else if (d) delete d.closet16; } catch (_) {} return d; }, { id: 'extSave@closet16', owner: 'claudeA', order: 99565 });
+    HH.on('extLoad:after', d => { try { const c = d && d.closet16; ST.s = fresh(); ST.gone = ST.other = 0; AT.ok = false; if (c && typeof c === 'object') { for (const k in ST.s) if (Number.isFinite(c[k])) ST.s[k] = c[k]; ST.gone = c.gone ? 1 : 0; ST.other = c.other === 1 || c.other === 2 ? c.other : 0; } } catch (x) { err(x, 'load'); } }, { id: 'extLoad@closet16', owner: 'claudeA', order: 99566 });
+    HH.on('startGame:before', () => { ST.s = fresh(); ST.gone = ST.other = 0; AT.ok = false; }, { id: 'startGame@closet16', owner: 'claudeA', order: 99567 });
   } catch (x) { err(x, 'hooks'); }
-  ST.gone = 0; return Object.assign(ST, { lose, braids, place, near, felt, play, start, mayHair, spot: AT, C });
+  ST.gone = ST.other = 0; return Object.assign(ST, { mother16: null, shown: null, show, waiting: () => !!(ST.mother16 || ST.leading && ST.leading()), lose, braids, place, near, felt, play, start, mayHair, spot: AT, C });
 })();
 if (typeof window !== 'undefined') window.CLOSET16 = CLOSET16;
 HH.closet16 = CLOSET16;

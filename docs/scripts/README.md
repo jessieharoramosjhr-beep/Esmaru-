@@ -1,4 +1,11 @@
-# The scripts, one folder per mission
+# The scripts
+
+**The whole story in one book: [the Main Script](main-script/)** ([PDF](main-script/Esmaru_Main_Script.pdf),
+[Word](main-script/Esmaru_Main_Script.docx)). Every script in playing order, with numbered pages and a full contents, the
+unfinished scripts in Part Two and the concepts for later story in Part Three. It is made from the folders below, so change a
+script in its own folder and [make the book again](../../tools/scripts/main-script/README.md).
+
+## One folder per mission
 
 Jessie, 23 December: "get the scripts formatted for the other missions that don't have scripts yet ... don't put it all in
 one document, separate it so that I can do the voiceovers on separate occasions."

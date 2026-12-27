@@ -17,7 +17,8 @@
    Research (docs/VILLAGE-REALISM.md, "The rooms"): [S] floors of beaten earth, often with a coat of mortar, sometimes reddened with ochre, and a red ochre dado and coloured
    plaster on the walls of the houses at Cueva Pintada, Galdar (Universidad de Las Palmas de Gran Canaria's digital library); [S] roofs of slabs and branches under beaten
    earth at El Agujero (same). [S] meat hung in the houses of Fuerteventura (Bethencourt's chroniclers). [S] physics of light: an opening lights a surface by the angle it fills in its view; what is left bounces. [G] every pattern, the hanging things, how
-   black the soot is. The band with triangles was here before; no source says a home had this one.
+   black the soot is. [S, read in full: Museo Arqueologico de Tenerife, Los guanches desde la arqueologia] round dry-stone huts with one opening, the fire in the middle, skins to sleep
+   under and mats to lie on. The band with triangles was here before; no source says a home had this one.
    Frame rules: a room is built once, a few milliseconds a frame, and only again when its things change; three pictures of 512 made once by the graphics chip; no memory
    is taken in the loop; beyond 13 m only the shell is drawn. Phones on Performance: 256 pictures and no smoke. */
 const ROOM16 = (() => {
@@ -350,10 +351,13 @@ void main(){
   /* who is in the room stands in the room's light. The people's own light (055zzz7a) is the sky outside, and by the hearth, under a roof, they shone as if there were none. The same sum as for the walls:
      what a body sees of the open door from where it stands, half of it turned that way, and what comes back off the walls. A scene that sets its own light keeps it */
   const SC = [1, 1, 1], WALL = [1, .60, .33], SH = {}, BARE = { a: undefined, lab: undefined, bl: 0, sunF: 1 };
+  R.mine = -1e9;   /* a scene that plays in a real room says so here each time it draws, and its people take the room's light too (055zzzzv). It holds for four seconds: with less, on a slow machine, she stood lit by the night sky between two frames, her back blue in a room full of fire */
   R.within = (x, y, z) => { R.warm = 0; const L = VALE63.structures; if (!R.on || R.err || !L) return 1; for (let i = 0; i < L.length; i++) { const h = L[i], m = h && h.style82 ? R.M.get(h) : null; if (!m || !m.ok || !m.near) continue; const dx = x - m.cx, dz = z - m.cz, r = Math.sqrt(dx * dx + dz * dz); if (r > RL + .5 || Math.abs(y - m.g - 1) > 2.2) continue;
     const ex = dx, ez = RL + .5 - dz, d2 = ex * ex + ez * ez, e = R.gain * ((m.open ?? 1) * (.5 * Math.min(1, .7 / (d2 + .35)) + .0066 + .047 / (1 + .3 * d2)) + .008), k = Math.sqrt(Math.min(1, e / (1 + .42 * e))), u = cl((r - RL + .35) / .85, 0, 1) * (dz > 2.6 && Math.abs(dx) < .8 ? 1 : 0); R.warm = m.lit * .17 * (1 - u); return k + (1 - k) * u; } return 1; };   /* warm: what the clay throws back of its fire */
+  /* somebody standing in a room that is drawn round: the square blocks it was built from reach in past the wall that is seen, and a skirt used to come to rest on their corners (032 asks) */
+  R.holds = (x, y, z) => { const L = VALE63.structures; if (!R.on || R.err || !L) return false; for (let i = 0; i < L.length; i++) { const h = L[i], m = h && h.style82 ? R.M.get(h) : null; if (!m || !m.ok || !m.near) continue; const dx = x - m.cx, dz = z - m.cz; if (dx * dx + dz * dz < RL * RL && y > m.g && y < m.g + 3.4) return true; } return false; };
   { const old = drawHumanMesh; drawHumanMesh = function (d, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
-    if (!L || L.lab || C117.stage && C117.stage.amb != null || !R.M.size) return old.apply(this, arguments); const k = R.within(x, y, z); if (k > .995) return old.apply(this, arguments);
+    if (!L || L.lab || C117.stage && C117.stage.amb != null && performance.now() - R.mine > 4000 || !R.M.size) return old.apply(this, arguments); const k = R.within(x, y, z); if (k > .995) return old.apply(this, arguments);
     Object.assign(SH, BARE, L); SH.lvl = (L.lvl ?? 1) * k; SH.amb = (L.amb ?? .4) * k; if (R.warm > 0 && L.sc) { const w = R.warm / Math.max(.02, SH.lvl); for (let i = 0; i < 3; i++) SC[i] = L.sc[i] + WALL[i] * w; SH.sc = SC; } return old.call(this, d, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, SH); }; }
   return Object.assign(R, { takes, draw, bake, build, rebuild() { for (const m of R.M.values()) m.sig = -1; }, reshade() { R.prog = null; } });
 })();

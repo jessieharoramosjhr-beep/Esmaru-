@@ -2,6 +2,8 @@
 
 [Production library](README.md) · [Voice](audio.md) · [Animation](animation.md) · [People & culture](people-and-culture.md)
 
+**The whole story in one book:** [the Main Script](../../docs/scripts/main-script/) ([PDF](../../docs/scripts/main-script/Esmaru_Main_Script.pdf), [Word](../../docs/scripts/main-script/Esmaru_Main_Script.docx)): every script in playing order with page numbers and contents, the unfinished scripts and the later concepts in parts of their own. It is made from the scripts; edit those, not the book.
+
 **Canonical source for supplied drafts:** [script branch / story library](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/script/docs/scripts). Keep originals, readable dialogue, and recording material together there. The user-facing canon and implementation handoffs below are disjoint from raw scripts; do not overwrite a screenplay with a game's generated output.
 
 | Story / scene | Script / story notes | Game implementation / evidence |

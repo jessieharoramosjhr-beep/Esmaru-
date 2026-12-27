@@ -1,0 +1,29 @@
+source: source/main/034-story-v118.js
+> The friar’s book says what each person is, and what it says decides what they may do. A parent comes about their grown child. The names change with the family; here the child is a son.
+== What the book says
+@ A PARENT | | “The smith will take him at the forge if the book writes him Castilian. The friar says the book writes him mestizo, because of me. Will you help him?”
+? Why does the page matter so much?
+@ A PARENT | | “A mestizo can carry the iron. A Castilian can own the forge. It is the same child.”
+? I’ll talk to Fray Tomás.
+@ A PARENT | | “Fray Tomás walks the churchyard at dusk. Go gently. He was kind to us once.”
+? The book should tell the truth.
+@ A PARENT | | “The truth is that he is mine. The book only tells the half that hurts him.”
+== The friar’s lie
+@ FRAY TOMÁS | | “You want me to write a lie in a book that God reads. For a child I baptised.”
+@ FRAY TOMÁS | if you are friends | “I would do it for you for less than I should.”
+@ FRAY TOMÁS | if you are not | “It will cost you, and it will cost me more.”
+-- If he writes it
+@ FRAY TOMÁS | | “God reads every book. I hope He reads slowly.”
+-- If you buy a grace from the Crown instead
+@ FRAY TOMÁS | | “Grace, bought. It is still grace, I suppose.”
+-- If you write it yourself
+@ FRAY TOMÁS | | “You did not hear me say I knew.”
+? You are right. Forget it.
+@ FRAY TOMÁS | | “Tell his mother I am sorry. I am. It does not change the page.”
+== Telling the parent
+-- If it was forged
+@ A PARENT | | “He starts at the forge tomorrow. If they ever find it, it was me who asked. Not him.”
+-- If it was a grace
+@ A PARENT | | “The Crown’s own seal. Nobody can take that from him.”
+-- If it was refused
+@ A PARENT | | “Then he carries the iron. He will carry it well.”

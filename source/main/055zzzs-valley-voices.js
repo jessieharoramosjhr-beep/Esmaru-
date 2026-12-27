@@ -106,7 +106,7 @@ HH.valley16=(()=>{
         view(h,'bar',target,2.42,.47,a+1.43,.24);
       },p.tod);
       island.mix.hit(outside,true);
-      ctx.scene('The lamp','Outside the potter’s house','“'+caller.lines[0]+'”\n\nAmara has a hand on the bar. “She always called me little one. Even when I had to lift her out of bed.”','fear',[
+      ctx.scene('The lamp',HH.acted16?'Outside':'Outside the potter’s house','“'+caller.lines[0]+'”\n\nAmara has a hand on the bar. “She always called me little one. Even when I had to lift her out of bed.”','fear',[
         ['Stand with Amara. Hold the lamp.',()=>{
           hold=true;ctx.scene('The lamp','Lisuna','I turn my face away so she can say it.','grief',[]);
           listen(4.7,(old,t)=>{if(old<2.6&&t>=2.6)island.mix.hit(outside,true)},()=>{

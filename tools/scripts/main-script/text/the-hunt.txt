@@ -1,0 +1,53 @@
+source: source/main/055zzzy-open-hunt.js, source/main/055zzzzc-unravel.js, source/main/055zzzzn-kill-memory.js
+~ HOW THIS CHAPTER WORKS | Lisuna can hunt goats and lizards in her open days. What she kills, what she wastes and who she sells it to comes back at the family's supper the next night, in her sleep, and later in what the island remembers. The lines below play only if they are true.
+== Bringing it home
+@@ RALENA | Keilan | taking the goat by the horns and finding the mark of the stone | Keremi thunsiltha. Kehi, kivo. | A goat, killed. I see it. Good, child.
+@ RALENA | turning a lizard over in her hand | “Your brother will want the tail.”
+@ RALENA | giving her a tool in return, without looking | “Take the flint. Bring the next one home too.”
+@ RALENA | if there is nothing to give, looking at the empty shelf | “There is nothing to spare, kivo. Next time.”
+== The supper after
+-- If she fed the house
+"She sent a leg to Willa’s hearth before she let anyone eat. Oren cracked a bone for the marrow and looked at me like I was someone new."
+@@ TOBIN | Keilan | He says it twice, to make her laugh. | Lauve. | Full.
+-- If she brought nothing
+"Supper was gofio and water and nothing in it. Mother made mine thicker than hers and thought I didn’t see."
+-- If she left a goat to rot
+@ RALENA | not looking up from the bread | “Oren came past before it was light.”
+@@ RALENA | Keilan | repeating what Oren said | Keremi thunsilsen. Tolesaali molilsen. Hensi? | A goat killed, he says. The guirres ate. Why?
+@ RALENA | after waiting | “He asked me if my daughter throws stones at things she doesn’t want.”
+-- If she left a lizard dead on a stone
+@@ TOBIN | Keilan | He found it, its head broken, and put it under the stone. | Tesumal thunsilsen. | A tesumal, killed, they say.
+"He didn’t say anything to me about it, which is worse."
+-- If she sold a goat to Dara
+@ DARA | at first light, with a jug of milk, to Ralena | “For the goat.”
+"Mother thanked her. Then she looked at me, because the goat never came to the flat stone, and Willa never had her leg."
+-- If she sold a goat to the Castilians
+@ RALENA | quietly | “Ivo saw you at the landing. With a goat on your shoulders, and you came back without it.”
+@ RALENA | after waiting | “The island isn’t ours to sell, kivo. Not to them. Not to anyone.”
+== What it does to her
+> Killing changes her in named stages. When one begins, its name comes up in Keilan with the English under it, once. The fifth stage is hidden until she reaches it.
+|| Stage | Keilan | English | What she thinks
+|| 1 | Kosvu | The Break | 
+|| 2 | Humen | The Dark | His hand was still warm. I keep looking at mine.
+|| 3 | Silvu | The Cold | It was quicker this time. I didn’t look at his face.
+|| 4 | Olsamel | The Unkept Hearth | The lamp is lit. It isn’t for me.
+|| 5 (hidden) | Loska | Ash | 
+-- At supper, as it gets worse
+@@ RALENA | Keilan | stage two. She puts the bowl in front of Lisuna and doesn’t let go of it. | Kivo, molo. | Child, eat.
+"Mother put meat in my bowl. I ate it. I don’t know what it tasted of."
+@@ RALENA | Keilan | stage four. She looks at her across the fire for a long time. | Hai aane? | Who are you?
+-- When she comes back a little
+@ LISUNA | thinking, after giving her kill away at the door | I gave it up at the door and it stopped being mine. It felt like putting something down.
+@ LISUNA | thinking, seeing the lamp | Mother’s lamp is lit. She left it for me.
+@ LISUNA | thinking, after telling Willa what she did | I told Willa. She didn’t say it was all right. She stayed.
+-- If she kills the last of something
+@ LISUNA | thinking | There are none left on the high slope. Not one. I did that.
+@ LISUNA | thinking | No tesumal on the warm stones any more. I keep looking for them.
+== Asleep
+> The first and second nights after a killing she dreams it, and the player plays the dream. The words when she wakes change as it goes on.
+|| | First time | Later | Later still | At the end
+|| A goat | I woke up with my hands shut tight. The goat again, under my knee. It kicked, the way it did. | The goat again. I didn’t wake until it stopped kicking. | I watched a girl kneel on a goat, from up high, the way a guirre would. I knew it was me. I didn’t wake. | The goat again. I know how it ends.
+|| A kid | I woke up with my hands shut tight. The little one again. It was so light on my knee. | The little one again. I didn’t wake until it was still. | I watched a girl kneel on a kid, from up high, the way a guirre would. I knew it was me. I didn’t wake. | The little one again. I know how it ends.
+|| A lizard | I woke up. The stone, and the lizard on the warm rock. It didn’t even run. | The lizard again. The stone. I didn’t wake. | I saw myself throw it, from above. A girl, a stone and a lizard. | The lizard again. It’s only a lizard.
+|| A person | I woke up and I couldn’t breathe. (The name) again. He was looking at me the whole time. | (The name) again. I didn’t wake until it was over. | I watched it from above, like a guirre. The girl doing it was me. | (The name) again. I know how it ends.
+~ SEE ALSO | The full plan for Lisuna losing herself, with what is approved and what is still a proposal, is in Part Three.

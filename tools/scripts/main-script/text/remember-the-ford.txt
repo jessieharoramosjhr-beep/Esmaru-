@@ -1,0 +1,30 @@
+source: source/main/055zz-one-story.js
+> Whenever Mateo stops at his own reflection in the water, he can let it come. Four memories. Nobody else ever hears them.
+== The knocking
+@ MATEO (remembering) | | Water under the boards. Three knocks. For a moment the canoe is gone. The second wagon lies on its side in the ford. A man underneath it is knocking with his ring.
+? Put your ear to the boards.
+@ MATEO (remembering) | | “Mind my hand,” he says. Very politely. As if you were helping him down from a horse.
+? Look for Gil.
+@ MATEO (remembering) | | Gil is waist deep in the ford, counting the sacks that got away. He has always been quick at sums. It is almost all you know about him.
+? Let it pass.
+== Before it tipped
+@ MATEO (remembering) | | The wheel catches in a rut. Don Álvaro reaches past you for the reins. You shove him out of your way. His heel slips. The wagon rolls over him. You meant to get past him.
+? Remember the weight.
+@ MATEO (remembering) | | You and Gil lift until your fingers bleed. When the axle finally rises, the knocking has stopped.
+? Remember the silence.
+@ MATEO (remembering) | | You keep shouting for Gil to lift with you. He already is. The voice you can no longer hear is the one under the wagon.
+? Let it pass.
+== The first order
+@ MATEO (remembering) | | At the gate a boy holds out his hand for the toll. You know that hand. At eight you stood outside a kitchen with yours out until the cook tipped the scraps into the mud. You show the boy the dead man’s seal.
+? Remember what you said.
+@ MATEO (remembering) | | “Open it.” He opens the gate. You make him shut it and open it again.
+? Remember what Gil said.
+@ MATEO (remembering) | | “It was open, Mateo. Why make him do it twice?” You let Gil wait for an answer all the way to the coast.
+? Let it pass.
+== Your usual place
+@ MATEO (remembering) | | The boy at the gate has your hands at thirteen. By then you slept wherever you could. For weeks a man at the inn kept a stool for you by the fire. One evening he asked you to steal a purse from a sleeping guest.
+? Remember the people who took you in.
+@ MATEO (remembering) | | You never knew your parents. You remember a woman who warmed your shirt by the fire. A man who cut your hair with his sheep shears. In every house you slept with your shoes beside you.
+? Remember the next evening.
+@ MATEO (remembering) | | You brought him the purse. He put it away without counting. “Where were you yesterday, lad? Your supper went cold.” Ten years later you can still hear it. Somebody had noticed you were gone.
+? Let it pass.

@@ -1,0 +1,30 @@
+source: docs/plans/LISUNA-UNRAVELING.md
+~ ALREADY IN THE GAME | The four stage names, the hidden fifth, her suppers and her dreams are built and stand in Part One, in the chapter The Hunt, and What It Does to Her. What follows is not built.
+== Two points of no return
++ A grave betrayal: giving up where her people are while they are being hunted, or anything of that weight. "If she gives up the location and they're already being persecuted, then that is a point of no return."
++ Killing one of her own people. "That's literally her family, the people, that's her people right there. She shouldn't be killing them." Later chapters only, never in her first three days.
++ A small deal costs her people's trust, and she can still come back from it. "They're all gonna look down on her, but it's not necessarily like she can't go back from it."
++ It is never one fixed scene. It is the first time she makes a deal with the Castilians for her people, without them.
++ It is optional and it pays: coin, goods, protection, standing, power over others. "She's doing it for money and for power and all of that. But she doesn't have to be like that."
+== Who she can tell
++ Anyone who thinks well enough of her. Her people start out on her side, and it drops only if the player is cruel. Telling somebody is what pulls her back.
+== Ralena's limit
++ After a point of no return, only her mother still sees her the same.
++ Several confrontations, each worse than the last. Early: worried, asking questions. Middle: pleading, or furious. Last: she walks away.
++ What sets them off: the first Castilian killed, a deal, a point of no return, killing somebody Ralena knew, killing one of their own.
++ A hidden limit: about fifty people killed, her own among them. Past it, Ralena finally gives up on her. The game never shows it.
+o The confrontations have no lines, no places, and nobody has decided what "gives up" looks like: the door, the lamp, the hum stopping.
+== What the eye shows
++ Her own people look white to her, and turn red if she starts killing her family.
+o All of them at once, or person by person?
+== Lines waiting for Jessie
+@ LISUNA | thinking, after her first killing. Proposed. | I lit the lamp. My hands wouldn’t hold the flint.
+@ LISUNA | thinking, after the betrayal. Proposed. | I said a kind thing to Asha. She thanked me like a stranger.
+@@ RALENA | Keilan | when Lisuna brings a kill home after a human death. Proposed. | Thunsilsen. Moloilne? | Killed, I was told. Did you eat?
+@@ WILLA | Keilan | of the Keeping, the debts owed to the dead. Proposed. | Aanve. | A broken Keeping.
+@ WILLA | Proposed. | You carry one. I can see it on you.
+@ OREN | Proposed. | You throw like Ivo now. I don’t like it.
+@@ ANYONE WHO LOVED HER | Keilan | as she passes, after the betrayal. Proposed. | Veste. | Stranger.
+== Open
+o What Ash, the hidden fifth stage, changes in play beyond its name on the screen.
+o The betrayal scene itself.

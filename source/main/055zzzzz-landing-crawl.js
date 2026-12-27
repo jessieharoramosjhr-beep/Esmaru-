@@ -505,17 +505,19 @@ HH.landingCrawl16 = (() => {
       : 'Her prints go into the water. They don’t come out.\n\nThe tide is already filling them. The sea is black.', 'fear', []);
     api.direct({ input, tick, key, locked: () => true });
   }
+  // Jessie, 26 Dec 2026: the caption is only what somebody says. The lamps, the boat and the drop are there to be seen; without the acted scenes (055zzzzzzl) the old words come back.
+  function caption16(who, text) { const say = !HH.acted16 || who; api.el('small').textContent = say ? who || 'Lisuna' : ''; api.el('p').textContent = say ? text : ''; }
   function reveal() {
     revealAt = st.t; seaT = 0;
     const N = night();
     if (N) { N.cut('tide'); N.sting('boat'); N.dread = .62; N.beat(1); }
     sound('creak', .7, pan(start.x + sea0 * 26, start.z + sea1 * 26));
-    api.el('p').textContent = 'Lamps. Out on the water. Then a boat under them, rowing in.\n\nMen.';
+    caption16('', 'Lamps. Out on the water. Then a boat under them, rowing in.\n\nMen.');
   }
   function offer() {
     if (st.phase !== 'tide' || st.offered) return;
     st.offered = true;
-    api.el('p').textContent += '\n\n“' + LINES.here + '”';
+    if (HH.acted16) caption16('Lisuna', '“' + LINES.here + '”'); else api.el('p').textContent += '\n\n“' + LINES.here + '”';
     const nav = api.el('nav'); nav.replaceChildren();
     const b = document.createElement('button'); b.textContent = 'Get down.'; b.setAttribute('aria-current', 'true');
     b.onclick = e => { e.stopPropagation(); down(); }; nav.appendChild(b); nav.hidden = false;
@@ -526,7 +528,7 @@ HH.landingCrawl16 = (() => {
     timers++;
     st.phase = 'drop'; dropT = 0;
     api.el('nav').replaceChildren(); api.el('footer').textContent = '';
-    api.el('p').textContent = st.t - revealAt > 9.5 ? 'My legs fold before I tell them to. Sand in my mouth.' : 'Down. Belly to the sand.';
+    caption16('', st.t - revealAt > 9.5 ? 'My legs fold before I tell them to. Sand in my mouth.' : 'Down. Belly to the sand.');
     sound('sand1', .9); sound('sand3', .7);
     const N = night();
     if (N) { N.bed('crawl'); N.layer('crawl-tension', .12); }

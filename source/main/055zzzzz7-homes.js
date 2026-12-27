@@ -64,6 +64,14 @@ HH.homes16 = (() => {
     for (let i = 0; i < 38; i++) { const m = (i + .3 + hash81(i, sd, 34) * .4) / 38 * 6.2832; if (!wallAt(m, g + 3.5)) continue; const q = r => [cx + Math.sin(m) * r, g + 4.055 + (R - r) * .1, cz + Math.cos(m) * r], r1 = R + .3 + hash81(sd, i, 35) * .13, k = .05 + hash81(i, 5, sd) * .02;
       tube82(s, [{ p: q(R - .5), r: k }, { p: q(r1), r: k * .92 }], { seg: 6, cap: true, col: (p, n) => { const e = Math.abs(n[0] * Math.sin(m) + n[2] * Math.cos(m)) > .8; return e ? [.33, .235, .14] : [.2, .135, .085]; } }); }
   }
+  /* the cut through the bank to the door: a cheek of dry stone on each side, its courses stepping down with the earth it holds back (it was two rows of round stones, one standing on the other in the air) */
+  function cheeks(s, c) {
+    const { cx, cz, g, R, sd, bankY } = c, X = .90;
+    for (const sg of [-1, 1]) for (let j = 0, y = g + .98; j < 6; j++) { const h = .17 + hash81(j, sd, 41) * .06; let z = cz + R + .30 - hash81(sg + 2, j, sd) * .14, n = 0;
+      while (n++ < 12) { const w = .24 + hash81(n + j * 13, sd, 42 + sg) * .24, m = z + w / 2, top = bankY(Math.hypot(X, m - cz)); if (y + h * .55 > Math.max(top + .05, g + 1.16) || m > cz + R + 2.35) break;
+        const q = sd + sg * 7 + j * 3.1 + n * 1.7; block(s, cx + sg * (X + .11 + hash81(n, j, sd) * .03), y + h / 2, m, -sg * Math.PI / 2 + (hash81(j, n, sd) - .5) * .08, w / 2 - .005, h / 2 + .003, .15, q, tone(q, j)); z += w; }
+      y += h; }
+  }
   /* the sod's torn edge: grass above, dark soil and roots under it, tucked in over the slabs */
   function sod(s, c, SG, edgeAt) {
     const { cx, cz, g, R } = c, soil = [.135, .108, .084], P = (a, r, y) => [cx + Math.sin(a) * r, y, cz + Math.cos(a) * r], T = (A, B, D, col) => { let n = nrm82(cross82([B[0] - A[0], B[1] - A[1], B[2] - A[2]], [D[0] - A[0], D[1] - A[1], D[2] - A[2]])); const mx = (A[0] + B[0] + D[0]) / 3 - cx, mz = (A[2] + B[2] + D[2]) / 3 - cz; if (n[0] * mx + n[2] * mz < 0) n = [-n[0], -n[1], -n[2]]; for (const p of [A, B, D]) s.v(p[0], p[1], p[2], n[0], n[1], n[2], col); };
@@ -80,9 +88,29 @@ HH.homes16 = (() => {
     const q = S.quality ?? 1, fx = bmOn ? bm.fx : camEx, fz = bmOn ? bm.fz : camEz, far = bmOn ? 80 : q ? 58 : 40, skip = q ? 1 : 2;
     for (const [k, t] of HOME16.tufts) { if (t.h.removed || t.h.x + MID81 + .5 !== t.x) { HOME16.tufts.delete(k); continue; } const dx = t.x - fx, dz = t.z - fz, d = Math.hypot(dx, dz); if (d > far + 7 || !frusSphere(t.x, t.y, t.z, 7.6)) continue; for (let i = 0; i < t.L.length; i += d > 34 ? skip * 2 : skip) { const b = t.L[i]; ibAdd(b.m, b.x, b.y, b.z, b.a, b.s, b.sy, b.s, 1, 1, 1, 1, 0, 1, 0); } }
   }
-  return { block, tone, wall, eave, sod, grass, drawGrass, state: HOME16 };
+  /* what stands by a door: a coiled rush basket, a net bag on a peg, two clay pots. A mesh of its own, because everything in the house's mesh gets the look of stone (the basket was a cracked yellow bucket). Origin: the wall's face
+     over the doorstep, on the ground */
+  ib82Def('door16things', s => {
+    const N = (x, y, z, k) => vn82(x * k, y * k, z * k), TAU = 6.2832;
+    { const bx = 1.42, bz = 2.42; for (let c = 0; c < 11; c++) { const y = .016 + c * .031, r = .150 + .052 * Math.sin(Math.min(1, c / 7) * 1.571) - (c > 8 ? (c - 8) * .006 : 0), band = c === 5 || c === 7, L = [];
+        for (let i = 0; i <= 44; i++) { const a = i / 44 * TAU; L.push({ p: [bx + Math.cos(a) * r, y + .004 * Math.sin(a * 2 + c), bz + Math.sin(a) * r], r: .0185 }); }
+        tube82(s, L, { seg: 6, cap: false, col: (p, n) => { const a = Math.atan2(p[2] - bz, p[0] - bx), st = Math.sin(a * 44 + c * 2.1) > 0, k = .62 + .5 * N(p[0], p[1], p[2], 37), e = n[1] < -.4 ? .55 : 1, q = band ? (st ? [.20, .10, .06] : [.27, .19, .105]) : st ? [.37, .285, .165] : [.285, .21, .115]; return [q[0] * k * e, q[1] * k * e, q[2] * k * e]; } }); }
+      for (let i = 0; i < 20; i++) { const a = i / 20 * TAU, b = (i + 1) / 20 * TAU; for (const [q, w] of [[a, .15], [b, .15], [0, 0]]) s.v(bx + Math.cos(q) * w, .05, bz + Math.sin(q) * w, 0, 1, 0, [.10, .07, .045]); } }
+    { const nx = 1.30, nz = .12, top = 1.60, R0 = v => .035 + .118 * Math.pow(Math.sin(Math.PI * Math.pow(v, .62)), .8), Y = v => top - .06 - v * .44, at = (u, v, o) => { const r = Math.max(.002, R0(v) + o); return [nx + Math.cos(u * TAU) * r, Y(v), nz + .10 + Math.sin(u * TAU) * r * .72]; };
+      tube82(s, [{ p: [nx, top + .04, nz - .12], r: .014 }, { p: [nx, top + .055, nz + .10], r: .011 }], { seg: 6, cap: true, col: () => [.17, .12, .08] }); tube82(s, [{ p: [nx, top + .05, nz + .07], r: .006 }, { p: at(0, .02, -.02), r: .008 }], { seg: 5, col: () => [.24, .18, .11] });
+      const P = []; for (let j = 0; j <= 14; j++) { const c = at(0, j / 14, 0); P.push({ p: [nx, c[1], nz + .10], r: Math.max(.004, R0(j / 14) * .86) }); } tube82(s, P, { seg: 14, cap: true, col: p => { const k = .55 + .6 * N(p[0], p[1], p[2], 26); return [.36 * k, .235 * k, .14 * k]; } });   /* what is in it: dried figs */
+      for (const d of [-1, 1]) for (let h = 0; h < 9; h++) { const L = []; for (let j = 0; j <= 16; j++) { const v = .01 + j / 16 * .98; L.push({ p: at(h / 9 + d * v * .42, v, .004), r: .0042 }); } tube82(s, L, { seg: 4, cap: false, col: p => { const k = .7 + .5 * N(p[0], p[1], p[2], 60); return [.36 * k, .275 * k, .165 * k]; } }); } }
+    for (const [x, z, r, h, sd] of [[-1.38, 2.38, .165, .29, 3], [-1.68, 2.66, .12, .21, 9]]) { const prof = [[0, .50], [.06, .66], [.18, .86], [.34, .985], [.48, 1], [.62, .93], [.74, .78], [.83, .62], [.90, .56], [.965, .60], [1, .63], [.985, .57], [.90, .50], [.70, .66]];
+      tube82(s, prof.map(([y, q]) => ({ p: [x, y * h, z], r: q * r })), { seg: 26, cap: false, col: p => { const f = N(p[0] + sd, p[1] * 1.4, p[2], 5.2), g = N(p[0], p[1] * 9, p[2], 21), y = p[1] / h, cl = Math.max(0, Math.min(1, (f - .52) * 5)), k = (.80 + .30 * g) * (y < .12 ? .7 : 1), c = [.275 * (1 - cl) + .075 * cl, .150 * (1 - cl) + .060 * cl, .098 * (1 - cl) + .052 * cl]; return [c[0] * k, c[1] * k, c[2] * k]; } }); }
+  });
+  function drawDoor() {
+    const fx = bmOn ? bm.fx : camEx, fz = bmOn ? bm.fz : camEz; for (const h of VALE63.structures || []) { if (!h.style82 || h.removed || h.broken81) continue; const c = h.at16 || (h.at16 = { x: h.x + MID81 + .5, z: h.z + MID81 + .5 + 4.75, ver: -1, sun: 1, bl: 0, ok: true }), d = Math.hypot(c.x - fx, c.z - fz); if (d > 46 || !frusSphere(c.x, h.y + 1.8, c.z + 1.4, 3)) continue;
+      if (c.ver !== worldVer) { c.ver = worldVer; const X = Math.floor(c.x), Z = Math.floor(c.z + 2.2); c.sun = sunFrac(X, h.y + 2, Z); c.bl = blight[IDX(clamp(X, 0, SX - 1), clamp(h.y + 1, 0, SY - 1), clamp(Z, 0, SZ - 1))] / 10; let n = 0, t = 0; for (const [x, y, z, b] of h.blocks) if (y === h.y + 2) { t++; if (get(x, y, z) === b) n++; } c.ok = n > t * .8; }
+      if (c.ok) ib82Add('door16things', c.x, h.y + 1, c.z, 0, 1, 1, 1, 1, 1, 1, c.sun, c.bl); }
+  }
+  return { block, tone, wall, eave, cheeks, sod, grass, drawGrass, drawDoor, state: HOME16 };
 })();
-{ const old = scatterDraw82; scatterDraw82 = function () { const r = old.apply(this, arguments); if (!IN.on && LW16.ready) try { HH.homes16.drawGrass(); } catch (e) { HOME16.err = e && e.message; } return r; }; }
+{ const old = scatterDraw82; scatterDraw82 = function () { const r = old.apply(this, arguments); if (!IN.on && LW16.ready) try { HH.homes16.drawGrass(); HH.homes16.drawDoor(); } catch (e) { HOME16.err = e && e.message; } return r; }; }
 /* a save made under the tall roof keeps its hidden earth, and you would bump into it: take off what stands above the low one */
 HH.on('extLoad:after', () => {
   for (const h of VALE63.structures || []) { if (!h.style82 || h.removed || !h.blocks) continue; let cut = 0;

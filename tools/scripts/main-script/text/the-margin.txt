@@ -1,0 +1,66 @@
+source: source/main/017-piece-02.js, source/main/018-piece-03.js
+> Mira Vale, whom Lisuna calls Mother, is the one islander who can read Fray’s page. She wants something written beside it.
+== The old account
+-- What she says first, by what he did with Fray’s page
+@ MIRA | he had them write “inhabited” | Inhabited. You had him put that down without the names. Better than empty. A man across the water may still read it as something to be cleared. What will we keep here, for the people who have to live with it?
+@ MIRA | he had them write the names | You asked for the names. They can support a family’s claim. They can also lead soldiers to a door. We cannot pretend the first use cancels the second. A new page will not unsay the old one.
+@ MIRA | he signed it; she does not lower her voice | You signed a page that says we were not here. I will speak to you because we still have to live beside one another. Do not mistake that for agreement. What do you want written now?
+@ MIRA | he kept it unsigned for her | You kept this unsigned for me. Good. Now hear the people whose lives fill the space it calls empty. I can read his words. I cannot give their consent for them.
+@ MIRA | Fray died | Fray did not live to write the supper account. That does not leave you with an empty island. We can still keep what people say. We must not put a dead man’s agreement underneath it.
+? “What can we put beside the old account?”
+@ MIRA | | Here is what leaves the chest. Here is what a household asks for. Fray’s account is for men across the water. They do not need the same page we use to feed a neighbour. What are you asking the households to put on ours?
+? “Tell me what you know, and how you know it.”
+@ MIRA | tapping the margin | I can read this page. I have seen the households it leaves out. Dara and Oren brought Oswin home in a coat. Ask them about the shore. Do not turn what I was told into something I saw.
+? “Who should I hear before I write?”
+@ MIRA | | Willa can tell you what keeping a door costs. Amara can answer for her table. Kellan can tell you what a tally is missing. You will not get one neat answer from all three.
+== What he proposes
+? “A household account kept here. No names for an outward copy.”
+@ MIRA | | Then start with what they need. Let them tell you what belongs on a page. If they refuse, bring me the refusal. Do not smooth it out.
+? “I still want an open census. Let them hear that and object.”
+@ MIRA | | I will put down that you want it. I will not put down that they agreed. Go and hear the answer.
+? “I will hear them, but I still stand by the charter’s claim.”
+@ MIRA | | That is your claim. Now hear theirs. I will keep both where the next person can see the disagreement.
+== Willa: what a door keeps
+@ WILLA | looking at the blue paint | Before she was sick, she could never leave a crooked shutter alone. Mine annoyed her for years. I liked that I could tell when she had been by.
+@ WILLA | if he was cruel to her | If the page needs my answer, put down that I refused you. I will tell you if the wood needs replacing. I am not giving you my sister to explain.
+? “Tell me one thing about her from before.”
+@ WILLA | she almost smiles | She would straighten it, then complain I had put her to work on a visit. I used to leave it crooked. Put that in your own memory. It does not tell you it is safe to open the door.
+? “I will write that you refused. I won’t invent an answer.” (if he was cruel)
+@ WILLA | | Good. Let a refusal look like one.
+? “May I record what the household needs, without names?”
+@ WILLA | testing the catch | You can put down the wood, here. Ask me again before that goes anywhere. That is the answer I am giving. Not a place to find her.
+? “A record should include everyone. Even when the family objects.”
+@ WILLA | | Then put my objection beside it, in the same size hand. Do not tell Mira that silence meant yes.
+== Amara: before the broth cools
+@ AMARA | | My mother liked the broth thick enough to stand a spoon in. She would say mine was water with things passing through. I was angry with her about that for years. It is an odd thing to miss.
+@ AMARA | if he was cruel at her table | Mira wants my answer? Here it is: the place stays. You do not have to be welcome at this table to hear that.
+? “Was she ever pleased with it?”
+@ AMARA | she laughs once | Never where I could hear. She always came back for seconds. There. You can take that story without taking her place.
+? “I was cruel at your table. I won’t ask you to excuse it.”
+@ AMARA | turning the spare bowl a little | Then do not ask. I heard you. I will decide what to do with that.
+? “What can Kellan count without taking the place away?”
+@ AMARA | holding up the empty bowl | A bowl set is not always a bowl served. Count the portions leaving the pot. Ask what we need for the next one. Leave me to answer for why I keep a place. Do not charge the store for a meal nobody gave.
+? “I still think the empty place should be cleared.”
+@ AMARA | | Then write that you asked, and I said no. You can be exact about that much.
+== Kellan: two different tallies
+@ KELLAN | he gave a meal | You gave a meal. Good. It is one meal, not winter solved. I need to know what leaves the chest without handing someone a list of doors.
+@ KELLAN | he kept the gap | You kept the gap. That made room; it did not put bread in it. I can count portions without writing who takes the path to collect them.
+@ KELLAN | he had the mark added | You added the mark. We cannot make everyone who saw it forget. For the next page, decide what the store actually needs to know.
+@ KELLAN | he counted by the charter | Your count left people outside the winter. Mine still has to feed them. I will explain how the pot is kept. I will not say they agreed to your account.
+? “Record provisions separately. Names stay with the households.”
+@ KELLAN | a finger on the store column | And if the numbers do not add up, come back and ask. Do not fill the gap with somebody’s name because you are tired. This one is for bread.
+? “Before I agree, tell me who the thirteenth is.”
+@ KELLAN | his hand stays on the page | No. You found what happened to a loaf. You saw a woman keep a place. That does not make the next person yours to uncover.
+? “Keep my official count. Write down that you objected.”
+@ KELLAN | | In the same hand. Where they will read it. My objection will not be the part you lose at sea.
+== Read it back
+> Mira reads back the answers without improving them.
+@ MIRA | | There is no single yes hidden in those answers. We can still keep what they actually said.
+@ MIRA | if the names went abroad | The names you put in the old account are still there. This will not make that exposure undone.
+@ MIRA | if he signed | Your signature under the old account still happened. This addition will not turn it into their agreement.
+? Keep their answers here. Any outward copy says inhabited, without names.
+@ MIRA | folding the page inside the old one, its edge showing | We keep this here. If there is a copy for the mainland, it says inhabited. Before a ship takes it, we ask again. Amara will have let the broth catch while we argued. Come and see if there is any left.
+? Keep my open-census proposal, with their objections attached.
+@ MIRA | tying the pages together | Your proposal on one side. Their answers on the other. No names sent because you wanted the page finished. They will have to read where we disagreed.
+? Withdraw my new account. Keep the answers; claim no consent.
+@ MIRA | | Withdrawn. You heard them. That part still happened. Go and see whether there is anything in the pot.

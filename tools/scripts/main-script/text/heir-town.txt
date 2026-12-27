@@ -1,0 +1,62 @@
+source: source/main/044-customize-v119-3.js, source/main/045-the-island-atlas-one-painted-map-for-the-corner.js
+~ HOW THIS CHAPTER WORKS | In Santa María de Lerma, the Castilian villa, each person has something they want. The heir hears it by asking about their life.
+== Beatriz and the chair-maker
+> Beatriz Pineda checks the square before she speaks.
+@ BEATRIZ PINEDA | | “There is a man at Tavikeila, Juan Moss. He cuts cane for my father in the season and makes chairs out of season. He asked the friar to read banns. The friar asked my father. My father asked who Juan’s mother was.”
+@ BEATRIZ PINEDA | | “The book writes Juan of both hearths. Father says a Pineda does not marry down the casta. The law says marrying a free settler raises a man. It does not say what it does to the settler.”
+? Promise to speak to Don Gonzalo for her
+> Beatriz squeezes the heir’s hand once, quickly, where nobody sees.
+? Tell her to go to Tavikeila and let the friar marry them there
+> Beatriz is gone by morning. Don Gonzalo rides to Tavikeila and comes back alone.
+? “Your father is right. Stay in the villa.”
+> Beatriz nods as if she expected nothing else.
+-- Speaking to Don Gonzalo
+@ DON GONZALO PINEDA | if the heir has been fair to his grant. He is quiet a long time. | “Juan Moss. A chair-maker of both hearths. You have been fair to my grant. I will be fair to my daughter. The friar may read the banns. If the boy beats her I will hang him from the rollo myself.”
+@ DON GONZALO PINEDA | if the heir fought him. He laughs without anything in it. | “You fought my data and now you ask for my daughter’s hand on behalf of a cane cutter? Seville has cousins. She will go to one.”
+-- After
+@ BEATRIZ PINEDA | married | “I am happy. Write that in Mena’s book, so somebody has.”
+@ BEATRIZ PINEDA | refused | “Seville. I have seen the ship that will take me. It smells of sugar.”
+== The high ravine
+> Hernán Ortiz watches the heir over his crossbow.
+@ HERNÁN ORTIZ | | “There are three in the high ravine above Olvunsa: a man and two women who ran from the Adeje mill last winter. The Hermandad pays six doblas a head. I need to know which path the woods people use to bring them food.”
+@ HERNÁN ORTIZ | | “You know the paths. Everyone knows you know the paths.”
+? Tell him the path
+> Two days later Hernán brings two of them down roped. The woods go quiet when the heir passes.
+? Send him up the wrong ravine
+> Hernán limps home after two days on the wrong ravine and says nothing to the heir at all.
+? Pay him to forget them
+> Hernán counts it twice and goes to drink it.
+? Report him to the alcalde: they may be of a peace band, and free
+> Alcaraz writes to La Laguna for the old lists of the peace bands. Until they come, nobody may take the three.
+-- Oren, about the same three
+@ OREN | | “Three of them in the high ravine, eating roots. I take barley up when Hernán is drinking. Barley costs.”
+? Pay for barley to go up the ravine
+> Oren takes the coins without thanks, which is the thanks.
+== The midwife’s song
+@ CATALINA ORTIZ | | “The Keilan woman who taught me is Olvunsa’s oldest. She sings the mother through it, a song with the names of every woman of the line. Fray Tomás came to a lying-in at Tavikeila, heard it and said if I sing it again he will have the bishop examine me.”
+@ CATALINA ORTIZ | | “The mothers ask for the song. Castilian mothers too, now. What would the Steward’s house say?”
+? “Sing it. The Steward’s house stands behind you.”
+@ CATALINA ORTIZ | She laughs, then covers her mouth. | “Then I will sing it quietly.”
+? “Teach her the Ave and keep the friar happy.”
+> Catalina nods. She does not look at the heir.
+-- Mira Vale, about the same song
+@ MIRA (RALENA) | | “The birth song is the names of the women of the line, mother to mother, back to the first fire. A child born hearing them knows whose it is. Catalina learned the tune. She does not know the names; they are not hers.”
+@ MIRA (RALENA) | if the heir’s mother is Keilan | “You are of the line on your mother’s side. Sit, and I will give you the first seven. Come back, and I will give you seven more. When you know them, you may speak for these woods in any court you like.”
+@ MIRA (RALENA) | if not | “You are not of the line, but you asked, and nobody of yours ever has.”
+? Sit by her fire and learn the first names
+== Leonor’s book of debts
+> Leonor Alcaraz turns the shop book around. Page after page of Tavikeila names, each with a cross beside it and a sum: salt, a needle, a pot, salt.
+@ LEONOR ALCARAZ | | “They pay at harvest. The harvest pays in barley. Barley does not pay salt. So the sum grows.”
+@ LEONOR ALCARAZ | | “I could forgive it. Rodrigo would call me a saint and then a fool. Or you could buy the debts from me, and they would owe the Steward’s house instead of a shopkeeper. Debt to a great house is a kind of rank.”
+? Buy Tavikeila’s debts
+> Tavikeila owes the Steward’s house now. What the heir does with that is theirs to decide.
+? Ask her to forgive them, for the soul’s sake
+@ LEONOR ALCARAZ | if she will not | “For my soul? My soul has never bought salt.”
+> If she will: she draws a line through the Tavikeila pages. Her hand shakes a little.
+== The alcalde
+@ RODRIGO ALCARAZ | | “My father was a tailor in Écija. I was a soldier, then a vecino, then the Cabildo made me alcalde because I can count and do not drink before noon. I judge the villa’s quarrels: stolen goats, moved boundary stones, a slap at the fountain.”
+@ RODRIGO ALCARAZ | | “Bring me a case with witnesses and I will judge it as the law says. Bring me a case without, and I will judge it as the law says, which you will like less.”
+== One word
+@ MARÍA CLAY | | “One word. Write it in the dust and say it. I will remember it; I remember everything.”
+? Teach her to write her own name
+> María writes MARIA in the dust four times, then rubs it out before anyone can see.

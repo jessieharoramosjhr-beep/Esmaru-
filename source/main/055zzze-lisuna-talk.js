@@ -125,7 +125,7 @@ HH.lisunaTalk=(()=>{
       const site=live?.island?.site,watch=HH.shore18?.state?.()?.watch16;
       const L=live.L;
       return [
-        ...(HH.closet16?.leading?.()?[]:[T('Mother is grinding. She grinds when she can’t sleep, and she hasn’t slept.',{place:L.start,r:10})]),
+        ...(HH.closet16?.waiting?.()?[]:[T('Mother is grinding. She grinds when she can’t sleep, and she hasn’t slept.',{place:L.start,r:10})]),
         // She watched Mother's hand go to her stomach at "Veiso si." (055zzzk story.belly16). It feeds her
         // misreading, that he left because of her; she never learns what Ralena saw.
         ...(id==='spring'&&s.belly16===true?[T('“Because of you.” And her hand went to her stomach when she said it. Like I was still in there.',{place:L.start,r:14})]:[]),

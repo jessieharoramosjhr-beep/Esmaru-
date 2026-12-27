@@ -45,6 +45,8 @@ HH.lisunaDays=(()=>{
     A.la=.46+.35*k;A.ra=.53+.29*k;A.lf=1.45-.48*k;A.rf=1.23-.4*k;
     A.lz=-.14;A.rz=.16;A.T1[0]=-.08-.2*k;A.H1[0]=-.25+.12*k+.025*Math.sin(t*3);
   };
+  // Down on the ground against the wall, where the rope has pulled him: knees half up, feet flat, hands lying where they fell.
+  C117_POSE.pulled16=(A,D,k,t)=>{const u=clamp(k,0,1),e=u*u*(3-2*u);A.P0[0]=D.legLen*(.62-.45*e);A.P0[1]=.16*(1-e)+.10*e;A.legs=[1.1+.98*e,-1.25-.22*e,.95+1.0*e,-1.2-.16*e];A.la=.9-1.02*e;A.ra=.8-.88*e;A.lf=.5-.1*e;A.rf=.45;A.lz=.16;A.rz=-.18;A.T1[0]=-.12*(1-e)+.12*e;A.H1[0]=.10+.10*Math.sin(e*3.14);A.H1[1]=Math.sin(t*.6)*.3*e};
   C117_POSE.tied16=(A,D,k,t)=>{C117_POSE.sit(A,D);A.la=A.ra=-.32;A.lf=A.rf=.45;A.lz=.1;A.rz=-.1;A.T1[0]=.08;A.H1[0]=.12;A.H1[1]=Math.sin(t*.6)*.35};
   C117_POSE.bite16=(A,D,k,t)=>{A.P0[0]=D.legLen*.7;A.legs=[.9,-1.4,.1,-.5];A.T1[0]=-.7;A.la=A.ra=1.2;A.lf=A.rf=.9;A.lz=-.15;A.rz=.15;A.H1[0]=.25+Math.sin(t*11)*.05};
   C117_POSE.ferry16=(A,D,k,t)=>{
@@ -97,14 +99,25 @@ HH.lisunaDays=(()=>{
     A.ra=.39+.21*reach;A.rf=1.12-.93*reach;A.rz=-.18;
     A.T1[1]=-.1*reach+.13*listen;
   };
-  // A single baked mesh per foot. Only the nearby dry section of the trail is drawn.
+  // A bare foot pressed into a thin spill of ash: one mesh per foot, baked once. Only the nearby dry section of the trail is drawn.
+  // Until 27 Dec it was ten ovals and a cream sliver. Now one skin of ash that dips: heel, the outer edge, the ball, five toes; the
+  // pressed ash is packed and darker, pushed up a little round the foot, and the spill thins out into the ground [G]. She walks on the
+  // outside edge of her feet (Ivo says so), so that side goes deepest.
   function sole(d,side){
-    const ash=[.14,.105,.085],lip=[.42,.33,.24];
-    mbEll(d,[0,0,.09],[.043,.012,.055],ash,6);
-    mbEll(d,[side*.024,0,.018],[.024,.011,.065],ash,5);
-    mbEll(d,[0,0,-.052],[.055,.013,.053],ash,6);
-    mbEll(d,[side*.053,0,-.035],[.009,.017,.056],lip,5);
-    for(let i=0;i<5;i++)mbEll(d,[side*(i*.021-.042),0,-.13+i*.006],[.014-i*.001,.012,.018-i*.002],ash,5);
+    if(!HH.sheet16)return;
+    const oval=(x,z,cx,cz,rx,rz)=>{const u=(x-cx)/rx,v=(z-cz)/rz,l=Math.hypot(u,v);return (l-1)*Math.min(rx,rz)},   // near enough a distance, in metres
+      join=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25},
+      TOE=[[-.036,-.122,.0135,.017],[-.013,-.131,.0095,.012],[.006,-.127,.0088,.011],[.022,-.118,.0082,.010],[.036,-.106,.0078,.009]];
+    const foot=(x,z)=>{let a=join(oval(x,z,.004,.086,.029,.037),oval(x,z,.020,.022,.020,.060),.030);a=join(a,oval(x,z,-.004,-.052,.044,.036),.034);for(const t of TOE)a=Math.min(a,oval(x,z,...t));return a},
+      n=(x,z,k)=>vn82(x*k+31,2.7,z*k+7),ss=(a,b,v)=>{v=Math.max(0,Math.min(1,(v-a)/(b-a)));return v*v*(3-2*v)};
+    const at=(u,v)=>{const a=(u-.5)*2,b=(v-.5)*2,w=Math.atan2(b,a),r=1+.34*(vn82(Math.cos(w)*1.7+9,4.4,Math.sin(w)*1.7+3)-.5)+.14*(vn82(Math.cos(w)*6+2,8.1,Math.sin(w)*6)-.5);
+      return[-a*Math.sqrt(1-b*b/2)*.135*r,b*Math.sqrt(1-a*a/2)*.225*r-.018,Math.max(Math.abs(a),Math.abs(b))]};
+    const pt=(u,v)=>{const [x,z,e]=at(u,v),q=foot(x*side,z),down=ss(.002,-.011,q),deep=.0085+.004*ss(-.02,.035,x*side)+.002*ss(.05,.09,z);
+      return[x,.011-deep*down+.0032*Math.exp(-Math.pow((q-.006)/.006,2))+(n(x,z,95)-.5)*.0028*(1-.6*down)+(n(x,z,24)-.5)*.005-.036*Math.pow(e,5),z]};
+    const tone=(u,v)=>{const [x,z,e]=at(u,v),q=foot(x*side,z),down=ss(.003,-.007,q),wall=Math.exp(-Math.pow((q+.003)/.0045,2)),g=.80+.30*n(x,z,150)+.22*(n(x,z,38)-.5),coal=ss(.70,.80,n(x+5,z,210))*(1-down*.5),
+      out=ss(.42,.86,e+.55*(n(x,z,60)-.5)),A=[.205,.182,.163],B=[.088,.073,.063],D=[.070,.058,.050];
+      return[0,1,2].map(i=>{let c=A[i]+(B[i]-A[i])*down;c*=g*(1-.34*wall);c+=(.045-c)*coal*.8;return c+(D[i]*g-c)*out})};
+    HH.sheet16(d,60,92,pt,tone);
   }
   C117_BUILD.ashLeft16=d=>sole(d,-1);
   C117_BUILD.ashRight16=d=>sole(d,1);
@@ -152,21 +165,19 @@ HH.lisunaDays=(()=>{
       mbBox(d,Math.sin(a)*R,(y0+y1)/2,Math.cos(a)*R,T+.04,(y1-y0)-.016,.3,col(seed,c),a-Math.PI/2,0,(H(seed,1,1)-.5)*.05,seed);
     }
   };
-  C117_BUILD.post16=d=>{
-    mbEll(d,[0,.13,.29],[.34,.28,.32],[.24,.21,.2],5,.19,42);
-    mbEll(d,[0,.33,.29],[.35,.107,.32],[.33,.29,.27],6,.16,23);
-    mbCyl(d,[0,0,0],[0,1.25,0],.075,.06,7,[.31,.22,.14],true);mbCyl(d,[0,.42,0],[0,.46,0],.09,.09,7,[.62,.52,.36])};
+  // post16, the tethering post, and the stone by it: 055zzzzzzq.
   C117_BUILD.band16=d=>{
-    mbCyl(d,[0,-.02,0],[0,.12,0],.06,.068,9,[.77,.62,.47],true);
-    mbCyl(d,[0,.008,0],[0,.065,0],.064,.07,9,[.42,.085,.055],false);
-    mbEll(d,[0,.058,-.055],[.041,.035,.037],[.64,.39,.27],5,.3);
+    // Strips of worn cloth wound round the wrist, each turn over the edge of the last, a little uneven; the blood has come
+    // up through the middle of it, dark and brown at its edges, and the end is tucked under. Drawn as a surface 40 round.
+    const lay=(u,v)=>{const t=(v*5.2+u)%1;return .0012+.0034*Math.min(1,t*5)*(1-.35*t)};
+    const at=(u,v)=>{const a=u*6.28319,rr=.0365+.0055*v+lay(u,v)+.0012*vn82(u*9,3.1,v*14);return[Math.sin(a)*rr*1.12,-.015+.125*v,Math.cos(a)*rr*.94]};
+    const col=(u,v)=>{const a=u*6.28319,t=(v*5.2+u)%1,e=t<.10?.62:1,w=(.86+.22*vn82(u*46,1.3,v*60))*e,
+      s=Math.max(0,Math.min(1,1.35-Math.hypot((((a-3.1+9.4248)%6.28319)-3.14159)*.62,(v-.50)*2.7)*1.35+.9*(vn82(u*7,8.2,v*7)-.5))),q=s*s*(3-2*s),rim=q>.12&&q<.55?.82:1;
+      return[(.255*(1-q)+.110*q)*w*rim,(.205*(1-q)+.022*q)*w*rim,(.145*(1-q)+.016*q)*w*rim]};   // unwashed wool, not bleached linen: it was the brightest thing at dawn
+    mbGrid(d,40,26,at,col);
+    for(let i=0;i<2;i++){const z=-.030-.008*i,x=.012-.02*i;mbCyl(d,[x,.030+.02*i,z],[x+.010,.004+.018*i,z-.014],.0050,.0022,5,[.34,.28,.20],true)}
   };
-  C117_BUILD.bowl16=d=>{
-    mbCyl(d,[0,0,0],[0,.095,0],.074,.15,14,[.6,.285,.12],true);
-    mbCyl(d,[0,.084,0],[0,.102,0],.152,.152,14,[.78,.53,.28],true);
-    mbCyl(d,[0,.102,0],[0,.104,0],.133,.133,14,[.23,.075,.046],true);
-    mbEll(d,[.015,.107,0],[.092,.037,.071],[.35,.075,.05],5,.24);
-  };
+  // bowl16, the clay bowl Oren feeds him from: 055zzzzzzq, with the fold's wall.
   // A plant's gather prompt ("Dig bracken root") is world UI; it has no place over Lisuna's scenes.
   if(typeof findGather119==='function'){const g=findGather119;findGather119=function(){if(HH.islandNight?.active)return null;return g.apply(this,arguments)}}
   const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z),yaw=(a,b)=>c117Yaw(b.x-a.x,b.z-a.z);
@@ -200,7 +211,12 @@ HH.lisunaDays=(()=>{
     }
     return false;
   }
+  // A lens in somebody's house looks out through the door leaf at nothing (found 26 Dec: she sat on the step outside and the
+  // picture was an empty room). It may stand indoors only when what it looks at is in the same house.
+  function house(x,z){const L=typeof VALE63!=='undefined'&&VALE63.structures||[];for(const h of L){if(!h||h.removed||!(h.style82||h.style81))continue;const u=Math.floor(x)-h.x,v=Math.floor(z)-h.z;if(u>=0&&v>=0&&u<=N81&&v<=N81&&inside82(u,v))return h}return null}
   function clearView(x,y,z,t,seen,props){
+    const in16=house(x,z);if(in16&&in16!==house(t.x,t.z))return false;
+    if(HH.stones16&&(HH.stones16.at(x,y,z,.22)||HH.stones16.between(x,y,z,t.x,t.y,t.z)))return false;   // the village's drawn stones (055zzzzzzs)
     if(cameraBlocked63(x,y,z)||!lawLOS(x,y,z,t.x,t.y,t.z)||(props&&propsInWay(x,z,t)))return false;
     for(let i=0;i<seen;i++)if(!lawLOS(x,y,z,SEEN[i].x,SEEN[i].y,SEEN[i].z))return false;
     // The stone wall is a drawn mesh, not terrain: a lens near it must look over it (wall top about 0.95 m).
@@ -258,7 +274,21 @@ HH.lisunaDays=(()=>{
           }
         }
       }
-      if(!v){const x=t.x+Math.sin(prefer)*d*.6,z=t.z+Math.cos(prefer)*d*.6;v={x,y:Math.max(t.y+hgt,c117Gy(x,z)+1.2),z}}
+      // Nothing passed: the best of what is left, going round once more. Out of any house and out of the rock comes first, then
+      // seeing whom it is about, then the side that was asked for. (The step at first light ended in a neighbour's room.)
+      if(!v){
+        let best=-1e9;
+        for(let k=0;k<18;k++)for(let j=0;j<3;j++){
+          const o=(k%2?1:-1)*Math.ceil(k/2)*.35,r=d*(1-.27*j),x=t.x+Math.sin(prefer+o)*r,z=t.z+Math.cos(prefer+o)*r,g=c117Gy(x,z),y=Math.max(t.y+hgt,g+.9),in16=house(x,z);
+          let c=-Math.abs(o)*.5-j*.35-Math.max(0,y-t.y-hgt)*.6;
+          if(in16&&in16!==house(t.x,t.z))c-=9;if(cameraBlocked63(x,y,z))c-=9;if(!lawLOS(x,y,z,t.x,t.y,t.z))c-=5;
+          if(HH.stones16){if(HH.stones16.at(x,y,z,.22))c-=7;if(HH.stones16.between(x,y,z,t.x,t.y,t.z))c-=4}
+          for(let i=0;i<seen;i++)if(!lawLOS(x,y,z,SEEN[i].x,SEEN[i].y,SEEN[i].z))c-=1.4;
+          if(typeof lisunaLensInTree==='function'&&lisunaLensInTree(x,y,z))c-=2;
+          if(C117.cast)for(const w of C117.cast)if(Math.hypot(w.x-x,w.z-z)<1.1)c-=3;
+          if(c>best){best=c;v={x,y,z}}
+        }
+      }
       views.set(key,v);
     }
     h.camera(v.x,v.y,v.z,drop?at3(LOOK,t.x,t.y-drop,t.z):t);
@@ -423,7 +453,7 @@ HH.lisunaDays=(()=>{
         const sx=a.x+u*(.6-.44*pull+.09*lunge-.62*ye),sz=a.z+v*(.6-.44*pull+.09*lunge-.62*ye);
         c117Cast('Asha Wren',a.x+u*(1.6+.06*lunge)+v*pull*.43,ay,a.z+v*(1.6+.06*lunge)-u*pull*.43,back,
           clear||calling?'drawBack16':story.asha==='lisuna'?'kneel':'clutch16',{k:calling?turn:pull,...h.says('Asha')});
-        pale(sx,ay,sz,back+Math.PI-turn*1.5,calling?'hear16':story.asha&&!clear&&ye<.9?'bite16':story.asha?'tied16':'bite16',{k:turn});
+        pale(sx,ay,sz,back+Math.PI-turn*1.5,calling?'hear16':story.asha&&!clear&&ye<.35?'bite16':story.asha?'pulled16':'bite16',{k:story.asha&&!calling?(clear?clamp(h.beat/1.1,0,1):clamp((ye-.35)/.6,0,1)):turn});
         if(story.asha){
           // Oren behind him on the rope: leaning back to haul, then holding it.
           const ox=sx-u*.75,oz=sz-v*.75;
@@ -550,7 +580,7 @@ HH.lisunaDays=(()=>{
       // Lisuna's hands (055zzzzh, HANDS16): first she clears the blown ash off the heel with her thumb, stroke by stroke.
       const H=typeof HANDS16!=='undefined'&&HANDS16.on?HANDS16:null;let brushing=!!H;
       stage(h=>{
-        print(q,a,1);
+        print(q,a,1);if(HH.acted16){const w=.09,hx=q.x+w*Math.cos(a),hz=q.z-w*Math.sin(a);HH.acted16.mark('heel',hx+Math.sin(a)*.10,ground+.03,hz+Math.cos(a)*.10);HH.acted16.mark('past heel',hx+Math.sin(a)*.17,ground+.03,hz+Math.cos(a)*.17)}
         if(brushing){
           const e=H.name==='ash'?H.k:0,cx=q.x+.09*Math.cos(a),cz=q.z-.09*Math.sin(a);
           if(e<.97)c117Put('ashCover16',c117TRS(cx,c117Gy(cx,cz)+.02,cz,a,0,0,1.08*(1-.8*e)));
@@ -746,6 +776,8 @@ HH.lisunaDays=(()=>{
         if(r==='herded')return HH.roundUp16.finish(ctx,open.goats,stage,view,()=>{open.save();free(id,true)});
         if(r==='closet:asha')return HH.closet16.braids(ctx,stage,view,()=>{open.save();free(id,true)});
         if(r==='closet'||r==='closet:lesson'||r==='closet:knows')return HH.closet16.play(ctx,stage,view,r==='closet:knows'?'knows':r==='closet:lesson',()=>{open.save();free(id,true)});   // 055zzzzzzg
+        if(typeof r==='string'&&r.startsWith('cape:'))return HH.capeBack16.play(r,{ctx,stage,view,at3,SEEN,T,knock,id,site,sea:last.sea,free},()=>{open.save();free(id,true)});   // her father's cape is gone: three ways to be warm again (055zzzzzzr)
+        if(typeof r==='string'&&r.startsWith('mark:'))return HH.mark16.play(r,ctx,stage,()=>{open.save();free(id,true)});   // blood on what she wears (055zzzzzzi, 055zzzzzzp)
         if(r==='mill')return HH.mothersStone16.play(ctx,HH.birthday16.clearing(L.start),stage,view,()=>{open.save();free(id,true)});
         if(r==='seen'){
           const again=skip=>{
@@ -1009,6 +1041,7 @@ HH.lisunaDays=(()=>{
       ]);
       if(!cin?.prepHold?.(ARM))return;
       ctx.onFrame(dt=>{
+        if(fought)return;
         panic+=dt;
         if(holdT>=0){
           if(cin.held()){holdT+=dt;cin.fill(holdT/1.25);if(holdT>=1.25){story.armHeld=+panic.toFixed(1);return bitten('lisuna')}}
@@ -1020,6 +1053,7 @@ HH.lisunaDays=(()=>{
     }
     // The player bets on Oswin still remembering his work. One attempt, no reload of the scene.
     function ferry(){
+      unwarn();
       callAge=0;knock();stage(h=>fold(h,'call'),.642);
       scene('One back','Lisuna','Two for the ferry. Wait for him to turn. If I move too soon he’ll take my arm.','guard',[
         ['Pull Asha clear.',()=>{
@@ -1032,16 +1066,20 @@ HH.lisunaDays=(()=>{
           ]);
         }]
       ]);
-      const prompt=ctx.el('p');
+      const prompt=ctx.el('p');if(HH.acted16)ctx.el('footer').textContent='Wait until he turns to you.';
       ctx.onFrame(dt=>{
         callAge+=dt;
         if(callAge>=3.8)return bitten('asha');
         if(callAge>=1.25&&callAge-dt<1.25){
-          island.mix?.hit(L.post,true);prompt.textContent='One back. He’s looking at me. Pull her clear now!';
+          island.mix?.hit(L.post,true);if(HH.acted16)ctx.el('footer').textContent='He has turned. Pull her clear now!';else prompt.textContent='One back. He’s looking at me. Pull her clear now!';
         }
       });
     }
+    /* what the button does in the fight is no longer said once the fight is over */
+    let fought=false;   // the clock of the fight stops with it: it went on under the next pages, wrote its hint there and could bite twice
+    function unwarn(){fought=true;const f=ctx.el('footer');if(f&&/^He won’t let go/.test(f.textContent))f.textContent='↑ ↓ Choose    A / Enter Act'}
     function bitten(who){
+      unwarn();
       stage(h=>fold(h,'attack'),.642);
       story.asha=who;
       if(typeof AFTER16!=='undefined'){AFTER16.fright(1,'attack');if(who==='lisuna')AFTER16.bitten()}
@@ -1085,7 +1123,7 @@ HH.lisunaDays=(()=>{
       span(p.x+u*.3,py+.55,p.z+v*.3,cx,ky,cz);
       const dxx=cx+sx*1.25-ox*.2,dzz=cz+sz*1.25-oz*.2,dy=c117Gy(dxx,dzz);
       c117Cast('Dara Wren',dxx,dy,dzz,c117Yaw(cx-dxx,cz-dzz),'lamp16',{...h.says('Dara')});
-      c117Light(dxx,dy+1.05,dzz,4.2,[1,.55,.25],.9,true);
+      HH.acted16.lit(dxx,dy+1.05,dzz,5,[1,.55,.25],1.25);   // from the lamp in her hand
       at3(SEEN[0],lx,ly+1.4,lz);at3(SEEN[1],rx,ry+1.4,rz);
       view(h,'knot',at3(T,cx,ky-.05,cz),2.5,.3,Math.atan2(ox-sx*.45,oz-sz*.45),.12,2);
     }
@@ -1160,10 +1198,10 @@ HH.lisunaDays=(()=>{
         if(bowl){
           // Lisuna's hands (055zzzzh): she kneels and sets Oren's bowl on a root, a little way into the light.
           const e=bowl==='hand'&&HANDS16.name==='bowl'?HANDS16.k:1;
-          c117Cast('Lisuna',P.x,P.y,P.z,a,'setBowl16',{k:e,...h.says('Lisuna'),held:e<.97?FEED_HELD[1]:null});
+          c117Cast('Lisuna',P.x,c117Gy(P.x,P.z),P.z,a,'setBowl16',{k:e,...h.says('Lisuna'),held:e<.97?FEED_HELD[1]:null});
           if(e>=.97){const bx=P.x+fx*.62,bz=P.z+fz*.62,by=c117Gy(bx,bz);c117Put('root16',c117TRS(bx,by,bz,a+.4,0,0,1));c117Put('bowl16',c117TRS(bx,by+.19,bz,a,0,0,1))}
-        }else c117Cast('Lisuna',P.x,P.y,P.z,a,'lamp16',{...h.says('Lisuna')});
-        c117Light(P.x,P.y+1,P.z,4,[1,.5,.2],.8,true);
+        }else c117Cast('Lisuna',P.x,c117Gy(P.x,P.z),P.z,a,'lamp16',{...h.says('Lisuna')});
+        HH.acted16.lit(P.x+fx*.36,c117Gy(P.x,P.z)+1,P.z+fz*.36,5,[1,.5,.2],.95);
         at3(SEEN[0],ox,qy+1.4,oz);at3(SEEN[1],P.x,P.y+1.4,P.z);
         view(h,'edge',at3(T,q.x+fx*.75,qy+1.1,q.z+fz*.75),3.6,.45,a+Math.PI/2-.5,.3,2);
       },.004);
@@ -1197,18 +1235,20 @@ HH.lisunaDays=(()=>{
         c117Put('step16',c117TRS(q.x,y,q.z,f,0,0,1));
         c117Cast('Lisuna',q.x,y,q.z,f,'stepSit16',{...h.says('Lisuna')});
         Q.draw(goats,h.beat);
-        // The lens stands out past the goats, looking back up at her on the step: the goats in front, her face beyond.
-        at3(SEEN[0],q.x,y+1.05,q.z);at3(SEEN[1],goats.mx,goats.my+.6,goats.mz);
-        view(h,'still',at3(T,q.x+ox*1.1,y+.75,q.z+oz*1.1),4.8,.35,Math.atan2(ox+sx*.3,oz+sz*.3),.2,2);
-      },.014);
+        // First the place: her on the stone, a goat in the thorn at the edge of it. When it calls, the lens is on her face (055zzzzzzn).
+        at3(SEEN[0],q.x,y+1.05,q.z);at3(SEEN[1],q.x+ox*.3,y+.55,q.z+oz*.3);
+        // Near enough to read it, and high enough to see over the stones of the yard to her knees (26 Dec: she was hidden to the chin).
+        view(h,'still',at3(T,q.x+ox*.3-sx*.15,y+.90,q.z+oz*.3-sz*.15),3.1,.55,Math.atan2(ox+sx*.42,oz+sz*.42),.12,1);
+      },{tod:goats.tod,grade:'none',amb:.42});   // the light of that hour, and not the strong fill the darker pages have: she and the goats glowed in the shade
       scene('Morning','Lisuna',Q.text(story),'grief',[]);
       let t=0,bleat=false;
       ctx.onFrame(dt=>{
         t+=dt;if(!bleat&&t>2.6){bleat=true;Q.bleat()}
         if(t<8)return;
         Q.shown++;const card=Q.kept(story);
-        if(card)scene('What I didn’t tell Mother','Lisuna',card,'grief',[['Go in.',then]]);
-        else scene('Morning','Lisuna',Q.text(story),'grief',[['Go in.',then]]);
+        const go=()=>{Q.clear();then()};
+        if(card)scene('What I didn’t tell Mother','Lisuna',card,'grief',[['Go in.',go]]);
+        else scene('Morning','Lisuna',Q.text(story),'grief',[['Go in.',go]]);
       });
     }
     function ending(home=false){
@@ -1221,7 +1261,6 @@ HH.lisunaDays=(()=>{
         for(let i=0;i<H.near.length;i++)C117.hid.push(H.near[i]);
         c117Cast('Lisuna',x-rx*.58,c117Gy(x-rx*.58,z-rz*.58),z-rz*.58,c117Yaw(rx,rz),'kneel',{...h.says('Lisuna'),look:.12});
         c117Cast('Mira Vale',x+rx*.58,c117Gy(x+rx*.58,z+rz*.58),z+rz*.58,c117Yaw(-rx,-rz),'kneel',{...h.says('Ralena')});
-        c117Light(x+H.sx*.5,y+.5,z+H.sz*.5,5,[1,.51,.21],1,true);
         h.camera(x+H.sx*H.d+rx*.18,y+1.32,z+H.sz*H.d+rz*.18,{x,y:y+.72,z});
       },.055);
       const fold=story.fold==='told'?(story.account==='seen'?'“Dara came to me after. She said you told it with the right endings. She didn’t say anything else. From Dara that is a great deal.”':'“Dara says you told her he asked for her. Did he?”'):
@@ -1367,7 +1406,7 @@ HH.lisunaDays=(()=>{
   const check=HH.firstStrand.check;
   HH.firstStrand.check=function(shore){
     const before=!!shore?.aulinai?.found,r=check.apply(this,arguments);
-    if(!before&&shore?.aulinai?.found&&shore.lisuna?.strand==='cape')toast('firstStrand2',shore.lisuna.strandWith==='leaves'?'Someone has laid palm leaves over her face, with a stone on every corner.':'Someone has laid a goatskin cape over her face. It has been weighted at the corners with stones.',7000);
+    if(!before&&shore?.aulinai?.found&&shore.lisuna?.strand==='cape'&&shore.lisuna.strandWith!=='none')toast('firstStrand2',shore.lisuna.strandWith==='leaves'?'Someone has laid palm leaves over her face, with a stone on every corner.':'Someone has laid a goatskin cape over her face. It has been weighted at the corners with stones.',7000);
     return r;
   };
   HH.on('extLoad:after',()=>{cacheDay=-1},{id:'lisuna-days/load',owner:'claudeA',order:180298});

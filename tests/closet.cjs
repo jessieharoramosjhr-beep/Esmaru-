@@ -5,6 +5,12 @@
                   shoulders one at a time; what she wears is gone from its peg; the save has it, and an old save keeps her old outfit
      PART=cold    the same cold rain with and without the hide and the cape: the body of FIRE16 loses less in them, more when they are wet
      PART=knows   a player who already knows opens the pegs with Y before anybody has shown them; the short cuts are not offered without a loss
+     PART=marks   blood stays with each garment, on her and on its peg; washing takes out most of what is fresh
+     PART=asked   whoever sees it asks; the truth, "It's goat" or nothing, and what they remember of it
+     PART=found   hung up stained, her mother finds it
+     PART=given   the cape is gone and she shivers: Oren gives her his; and once more, she gives it back
+     PART=sewn    two hides pegged out by the door, sewn with her mother, a stitch for every A
+     PART=takenback  she takes it back off Aulinai's face
    node tests/closet.cjs   (PART=lesson by default). Pictures: qa/closet. Look at them. */
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright'),pad=require('./xbox-pad.cjs');
 const root=path.resolve('game'),OUT=path.resolve(process.env.OUT||'qa/closet'),PART=process.env.PART||'lesson';fs.mkdirSync(OUT,{recursive:true});
@@ -37,8 +43,11 @@ const kill=setTimeout(()=>{console.log('FAIL out of time');process.exit(2)},(+pr
     /* she is set down at the door's side of the pegs, and the last steps are played */
     const go=async(d=0,e=0)=>{await G(`(()=>{const q=CLOSET16.place(),s=Math.sin(q.a),c=Math.cos(q.a);P.x=q.sx-s*${d}+c*${e};P.z=q.sz-c*${d}-s*${e};P.y=q.y+.02;P.vx=P.vy=P.vz=0;P.yaw=Math.atan2(-(q.x-P.x),-(q.z-P.z));P.pitch=-.12;return 1})()`)};
     const hint=()=>page.evaluate(()=>[...document.querySelectorAll('#obj837,#hint16,#footer16')].map(e=>e.textContent).join(' ')),row=()=>J('CLOSET16.open&&{row:CLOSET16.open.row,phase:CLOSET16.open.phase,rows:CLOSET16.open.rows()}'),said=()=>page.evaluate(()=>[document.querySelector('#lisunaNight small')?.textContent,document.querySelector('#lisunaNight p')?.textContent]);
-    const X={G,J,press,wait,paint,shot,page,pad,at,go,hint,row,said,ok,errors,free};
-    if(process.env.LIVE){const D=process.env.LIVE;let n=0;console.log('LIVE');const AF=Object.getPrototypeOf(async function(){}).constructor;while(!fs.existsSync(D+'/stop')){const f=D+'/cmd-'+n+'.js';if(fs.existsSync(f)){let r;try{r=await new AF('X','with(X){'+'return await (async()=>{'+fs.readFileSync(f,'utf8')+'})()}')(X)}catch(e){r='ERR '+(e.stack||e)}fs.writeFileSync(D+'/out-'+n+'.txt',typeof r==='string'?r:JSON.stringify(r)??'');n++}else await wait(120)}}
+    /* an answer in the corner: down until the words wanted are the lit ones, then A */
+    const pick=async re=>{const at=()=>page.evaluate(()=>{const n=document.querySelector('#lisunaNight nav');if(!n||n.hidden)return null;const b=[...n.querySelectorAll('button')].filter(b=>b.getClientRects().length);return{t:b.map(b=>b.textContent.trim()),i:b.findIndex(b=>b.getAttribute('aria-current')==='true')}});
+      for(let k=0;k<12;k++){const q=await at();if(!q||!q.t.some(t=>re.test(t))){await paint();await wait(300);continue}if(q.i>=0&&re.test(q.t[q.i])){await press(pad.A);return true}await press(pad.DOWN)}console.log('     on offer',JSON.stringify(await at()));return false};
+    const X={G,J,pick,press,wait,paint,shot,page,pad,at,go,hint,row,said,ok,errors,free};
+    if(process.env.LIVE){const D=process.env.LIVE;let n=0;console.log('LIVE');const AF=Object.getPrototypeOf(async function(){}).constructor;while(!fs.existsSync(D+'/stop')){const f=D+'/cmd-'+n+'.js';if(fs.existsSync(f)){let r;try{r=await new AF("X","require",'with(X){'+'return await (async()=>{'+fs.readFileSync(f,'utf8')+'})()}')(X,require)}catch(e){r='ERR '+(e.stack||e)}fs.writeFileSync(D+'/out-'+n+'.txt',typeof r==='string'?r:JSON.stringify(r)??'');n++}else await wait(120)}}
     else await require('./closet-parts.cjs')[PART](X);
     ok(!errors.length,'no page errors '+errors.slice(0,3).join(' | '));
   }catch(e){bad++;console.log('FAIL',e.stack)}

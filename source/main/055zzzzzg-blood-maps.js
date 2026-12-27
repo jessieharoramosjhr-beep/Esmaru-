@@ -84,6 +84,7 @@ HH.blood16 = (() => {
       else { const y = R.t - (r + .5) / R.h * R.r; m = ri === 0 ? (y > .52 ? 0 : y > -.10 ? 1 : 255) : ri === 1 ? (c > 40 && c < 88 && r > 12 ? 0 : 3) : ri < 4 ? (y > -.24 ? 1 : 0) : y > -.80 ? 1 : 2; }
       if (ri > 0 && m === 255) m = ri === 1 ? 0 : ri < 4 ? 0 : 0; mf[(R.y + r) * N + R.x + c] = m; } }
     try { const st = typeof ISW117 !== 'undefined' && ISW117.st.get(Number(u)); if (st) for (const pc of st.pieces) { const g = pieceOf(pc, o); if (!g) continue; pc.bm16 = 1; const code = pc.mat === 'hide' ? 2 : pc.mat === 'fur' ? 3 : pc.mat === 'rush' || pc.mat === 'palm' || pc.mat === 'plait' ? 4 : 1, R = REG[0], r0 = Math.max(0, Math.floor(g.top)), r1 = Math.min(R.h - 1, Math.floor(g.end)); for (let c = 0; c < R.w; c++) { const th = thOf(R, c), t2 = ((Math.PI - th - g.th0) % TAU + TAU) % TAU; if (g.span < TAU - .01 && t2 > g.span) continue; for (let r = r0; r <= r1; r++) mf[r * N + c] = code; } } } catch (e) { M.err = 'cover ' + (e && e.message); }
+    if (HH.mark16) HH.mark16.mats(u, mf);   /* Lisuna's own tops and skirts (055zzzzzzi) */
   }
 
   /* ---------- loose cloth: which part of the map each piece shows ---------- */
@@ -219,6 +220,10 @@ void wqSet(){vec3 a,b;float w=0.;if(vRq.w>.5){if(vRq.x<0.){a=uO[3];b=uO[19];w=3.
   const isSkirt = pc => pc.kind === 'skirt' || pc.kind === 'over' || pc.kind === 'cape';
   /* between frames: the flow, then the changed rows to the graphics card, two people a frame */
   let acc = 0, turn = 0;
+  /* a stained thing that hangs on its peg (055zzzzzzi): a map of its own, shown on whatever is drawn next with the skin's shader */
+  function fill(t, px) { const act = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0 + unit()); const was = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, px); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.bindTexture(gl.TEXTURE_2D, was); gl.activeTexture(act); }
+  function hang(pr, t, D, age) { if (!pr.u.uBm) return; slot(t); gl.uniform4f(pr.u.uBm, 1, D.H / 1.75, age, 0); gl.uniform1i(pr.u.uBmT, unit()); uni(pr, { o: ofs(D), D }); }
+  function unhang(pr) { if (pr.u.uBm) gl.uniform4f(pr.u.uBm, 0, 1, 0, 0); if (prev !== undefined) back(); bound = null; }
   HH.on('render:before', function () { try { if (!BY.size) return; let n = 0, i = 0; const N0 = BY.size; turn = (turn + 1) % N0; for (let lap = 0; lap < 2; lap++) { i = 0; for (const r of BY.values()) { if ((lap === 0) === (i++ >= turn) && (!r.tex || r.d1 >= r.d0) && (n < 3 || !r.tex)) { push(r); n++; } } } M.maps = BY.size; } catch (e) { M.err = 'push ' + (e && e.message); } }, { id: 'claudeA/blood16:push', owner: 'claudeA', order: 6 });
   function tick(dt) { acc += dt; if (acc < .09 || !BY.size) return; const d = Math.min(acc, .16); acc = 0; let n = 0; for (const r of BY.values()) if (r.g && (r.q || r.ff > 0 && (POOL.length || used < MAXB) && awake(r))) { if (r.ff > 0) { for (let k = 0; k < 4 && r.ff > 0; k++) { r.ff--; r.fresh = Math.max(r.fresh, 6); if (r.src) r.src(r, .1); step(r, .1); if (!r.q) break; } } else { step(r, d * .5); if (r.q) step(r, d * .5); } if (++n > 5) break; } }
 
@@ -249,7 +254,7 @@ void wqSet(){vec3 a,b;float w=0.;if(vRq.w>.5){if(vRq.x<0.){a=uO[3];b=uO[19];w=3.
     FP.r = R = Math.min(1, R * 1.9); FP.l = L = Math.min(1, L * 1.9); FP.wet = all ? Math.min(1, nw / all * 1.6) : 0; FP.old = r ? clamp((now16() - r.base) * 3, 0, 1) * (1 - FP.wet) : 0; const k = R.toFixed(2) + L.toFixed(2) + FP.old.toFixed(2) + FP.wet.toFixed(2); if (k === FP.k) return; FP.k = k; const was = gl.getParameter(gl.CURRENT_PROGRAM); gl.useProgram(H.p); gl.uniform4f(H.u.uHB, R, L, FP.old, FP.wet); gl.useProgram(was); }
   HH.on('render:before', function () { try { mineOnHands(); } catch (e) { M.err = 'hands ' + (e && e.message); } }, { id: 'claudeA/blood16:hands', owner: 'claudeA', order: 180344 });
 
-  const api = { fp: FP, sum: u => { const r = BY.get(u); if (!r) return 0; let s = 0; for (let i = 0; i < r.px.length; i += 4) s += r.px[i] + r.px[i + 1] + r.px[i + 2]; return s; }, state: M, by: BY, bones: BN, hitOut: H, ofs, rec, pour, speck, smear, step, settle, rinse, where, hit, front, tick, drop, pack, unpack, patch, EX, REG, onDrip: null, need: v => { need = v; }, clear, awake };
+  const api = { fp: FP, sum: u => { const r = BY.get(u); if (!r) return 0; let s = 0; for (let i = 0; i < r.px.length; i += 4) s += r.px[i] + r.px[i + 1] + r.px[i + 2]; return s; }, state: M, by: BY, bones: BN, hitOut: H, ofs, rec, pour, speck, smear, step, settle, rinse, where, hit, front, tick, drop, pack, unpack, patch, EX, REG, onDrip: null, need: v => { need = v; }, clear, awake, fill, hang, unhang };
   return api;
 })();
 window.BLOOD16 = BLOOD16;

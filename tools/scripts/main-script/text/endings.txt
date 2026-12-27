@@ -1,0 +1,41 @@
+source: source/main/028-hygiene-v108-prompts-and-the-clean-readout.js, source/main/029-city-law-v112.js, game/story/cast.json
+> Years on. Valle de la Ceniza has grown toward five hundred people. Mateo dies one of three ways, and it comes from how he lived.
+~ TO SETTLE | These endings are told in captions under pictures. They were written in November, before Jessie said on 26 December that captions are only what somebody says. They will want to be shown instead.
+== The Pale
+"The last night, the knocking comes to his door in a voice he knows."
+"In the morning the witnesses see only the open door."
+"His household searches. Nobody can say he is dead until something is found."
+"At home his place stays set."
+-- If he fed them, or loved the one who knocks
+"The knock comes in a voice he fed, or loved. He opens the door himself."
+"He sets the lantern down and goes with them."
+"In the morning there is only the open door."
+"At home his place stays set."
+== The islanders
+> One of them comes for the Steward. Who it is, and how, depends on what he did to them.
+"Some would not stand with them. The town learns only what the witnesses saw."
+|| Who | How they do it
+|| Willa | At dawn, at her own threshold, with the hearth knife, in front of witnesses so it is a judgement and not a murder.
+|| Ivo | On a night route, with the staff, alone; he lets Mateo see him first.
+|| Toma | He does not strike. He lets the Pale through the kiln yard on the night Mateo is there.
+|| Nessa | Poison in a gift of salt or hide-cured meat. Nobody sees it; she makes sure he knows.
+|| Lina | Sleeping herbs in a cup she hands him herself. He goes to sleep.
+|| Amara | At her table. A supper where only Mateo’s bowl is different.
+|| Soren | He walks Mateo inland on a path that does not come back, and comes back alone.
+|| Dara | She drowns him at the landing, as they drowned her brother.
+|| Oren | Not with his own hands. He leads Mateo to Dara and stands aside.
+|| Mira | She writes him out: a forged mainland order that brings soldiers to arrest Álvaro de Lerma, who never existed.
+|| Tobin | A roof beam that gives way under Mateo during a raising.
+|| Asha | She sings the last line under his window.
+|| Kellan | He removes Mateo from the count: a tally of one, carved on a fed stone. Then lets the night take him.
+|| Bram | An accident on the road: a horse spooked on the cliff path.
+== The sickness
+"He dies in his bed." (If he was loved: who nursed him is named.)
+"Before dawn the lamp goes out."
+-- If he dies with the infection in him
+"Nights later the heir hears a knock, and his voice, wrong in small ways."
+== Who comes after
+-- If he leaves an heir
+"The heir takes up what the Steward left. The city looks to them now."
+-- If he leaves nobody
+"A newcomer steps off the boat into a city of five hundred. Nobody treats them as the Steward."

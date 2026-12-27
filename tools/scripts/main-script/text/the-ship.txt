@@ -1,0 +1,65 @@
+source: source/main/020-piece-04.js, source/main/019-links-v89.js
+== A Crown boat
+> A small boat at the landing. Not a fishing boat. Later it may be a hunting party, or a whole expedition: how many come depends on how loudly the island has been heard.
+@ THE ASKER | a small boat | A small Crown boat is at the landing. Not a fishing boat. Someone has come to ask how many living, and whether a physician from Toledo is among them.
+@ THE ASKER | a hunting party | A hunting party from the Crown is on the water. They are not here to settle.
+@ THE ASKER | an expedition | Sails enough for more than a question. They have come in force, under a warrant that still uses a dead name.
+-- What he did with the letter
+|| He answered it | “They have your letter. You wrote that people live here, and that Samuel is among them.”
+|| He lied in it | “They came to test a vacant-island sentence. Paper does not hold a lie for long.”
+|| He burned it | “Burning the letter did not burn the asking. Another copy found the same shore.”
+|| He kept it | “The letter you kept has a twin. They brought it.”
+? “I’ll go aboard.”
+? “They don’t leave this landing.”
+? “Keep everyone out of sight.”
+? Sit down and decide how to meet them.
+== Aboard the ship
+> A small cabin. A chart of a shore that still uses a dead name. A ledger that asks how many living, and whether a physician from Toledo came with the last ship. If he answered the letter, a copy of it sits under a weight.
+? “I will answer what is already known, and nothing more.”
+? “This ship should never report.”
+? “Take gold and forget this shore.”
+"I paid them to leave. Gold buys a departure, not a friendship, and not a forgotten map."
+? Sit with the chart and the ledger.
+== Out of sight
+"A boat at the landing counts what it can see. Doors can be empty. A physician can be elsewhere. People a page refused to number can stay unwritten a little longer. Or someone can walk down and say the island is vacant."
+? Keep the houses out of sight.
+? Keep the physician out of their ledger.
+? Hide the people a page refused to number.
+? Send word that the island is vacant.
+== How to meet them
+"Weather and night help an ambush. A trap spends timber. The pot they might be offered is the same pot the houses use. The hungry paths will not ask your permission."
+? Ambush them on the path.
+? Set a trap at the rocks.
+? Poison the pot they will be offered.
+"I offered the Crown the common pot and put a death in it. The houses will taste that decision longer than the visitors did."
+? Lead them toward the hungry paths.
+? Wait until after dark. A quiet killing.
+? Stop them at the landing.
+? Walk inland. Do not meet them.
+"It remained at the landing. Asking does not get tired as quickly as I do."
+== After the asking
+"A missing scout writes a louder letter than a living one, unless the body and the ship are hidden, or a story is planted where they had been."
+? Hide the bodies and the ship.
+? Plant a story: they left. Wrong island.
+? Take what they carried.
+"Coin. A little gear. Letters about how many living, and a physician from Toledo. Some of it is marked. Marked things know the way home."
+? Leave them where they fell.
+== What Amara says
+@ AMARA | | A boat came asking who still lives here. I keep an extra place for a person, not for a warrant.
+@ AMARA | if he poisoned the pot | You put a death in the pot the houses eat from. Do not ask me to bless that bowl.
+@ AMARA | if he killed them and hid it | You hid what you did. Hidden is not the same as undone.
+@ AMARA | if he left them on the sand | The landing is a grave now. Children will not be the ones I walk past it with.
+@ AMARA | if he led the Pale to them | You aimed the hungry paths at living men. I know what those paths are for, and it is not that.
+@ AMARA | if he paid them | Gold sent them off the sand. It did not send them out of the map.
+? “Your table is not for their warrant.”
+? “I know the pot and the extra place are the same work.”
+? “The landing required what it required.”
+? “If keeping costs a grave at the sand, so be it.”
+== What Willa says
+@ WILLA | | I hear a boat came looking, and that looking can be ended with a knife.
+@ WILLA | if he led the Pale to them | You aimed the hungry ones at living men. That is not the keeping I named for you.
+@ WILLA | if he hid the bodies | You hid a door’s worth of work. A bolt is against a habit. A hidden body is another habit.
+? “I did not spend your keeping-word on this.”
+? “The paths were already hungry.”
+? “I will see to our door. The landing is mine to answer.”
+? “If they come back larger, the door will have to do more.”

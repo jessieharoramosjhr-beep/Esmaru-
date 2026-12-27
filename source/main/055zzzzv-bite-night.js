@@ -234,9 +234,14 @@ HH.biteNight16=(()=>{
       R.x=E.x+dx*.55;R.z=E.z+dz*.55;R.y=c117Gy(R.x,R.z);R.yaw=c117Yaw(E.x-R.x,E.z-R.z);
       LOOK.x=R.x;LOOK.y=R.y+.62;LOOK.z=R.z;
       c.fireM=c117TRS(E.x,E.y,E.z,0,0,0,.15);
+      /* since the houses have real rooms (055zzzzzzh) she wakes in her own bed: the lens is her eyes from the mat, her mother between her and the hearth */
+      const h=HH.rooms16&&HH.closet16?.place?.().h,ps=h?roomProps82(h):[],fire=ps.find(p=>p.tid==='hearth');c.room=null;
+      if(fire){let bed=null,m=-9;for(const p of ps){if(p.tid!=='bed')continue;const d=Math.hypot(p.cx-fire.cx,p.cz-fire.cz),dr=Math.hypot(p.cx-h.x-MID81-.5,p.cz-h.z-MID81-.5-RL82),v=Math.min(dr,3)*.4-Math.abs(d-2.1);if(v>m){m=v;bed=p}}
+        if(bed){const y=h.y+1,l=Math.hypot(bed.cx-fire.cx,bed.cz-fire.cz)||1,ux=(bed.cx-fire.cx)/l,uz=(bed.cz-fire.cz)/l;c.room=h;E.x=fire.cx;E.z=fire.cz;E.y=y;EYEP.x=bed.cx+ux*.12-uz*.28;EYEP.z=bed.cz+uz*.12+ux*.28;EYEP.y=y+.62;R.x=E.x+ux*.74;R.z=E.z+uz*.74;R.y=y;R.yaw=c117Yaw(-ux,-uz);LOOK.x=R.x-uz*.05;LOOK.y=y+.66;LOOK.z=R.z+ux*.05}}
       for(const e of ents)if(e&&e!==P&&Math.abs(e.x-cl.x)<7&&Math.abs(e.z-cl.z)<7)c.hid2.push(e);
     }
-    c.ctx.island.setStage(draw,NIGHT);
+    /* in her own room the night sky gives next to nothing: with a scene's usual fill (1.24) her mother's back was blue beside the fire */
+    c.ctx.island.setStage(draw,c.room?{tod:NIGHT,grade:'none',amb:.18,sunF:.05,still16:true}:NIGHT);
     document.body.classList.remove('mem16on');
     B.woke=WOKE[c.who]+(c.home?HEARTH:ALONE);
     c.ctx.scene('Awake','Lisuna',B.woke,'grief',[[c.home?'Lie down again.':'Wait for first light.',()=>settle(c)]]);
@@ -259,8 +264,8 @@ HH.biteNight16=(()=>{
   }
   function hearth(h,c){
     for(let i=0;i<c.hid2.length;i++)C117.hid.push(c.hid2[i]);
-    c117Put('fireBig',c.fireM,EMBERS);
-    c117Light(E.x,E.y+.25,E.z,4.6,EMBER,1.05,true);
+    if(!c.room)c117Put('fireBig',c.fireM,EMBERS);else HH.rooms16.mine=performance.now();
+    c117Light(E.x,E.y+.42,E.z,4.6,EMBER,c.room?.8:1.05,true);
     c117Cast('Mira Vale',R.x,R.y,R.z,R.yaw,'feed16');
     h.camera(EYEP.x,EYEP.y,EYEP.z,LOOK);
     B.view='hearth';

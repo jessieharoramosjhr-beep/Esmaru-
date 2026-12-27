@@ -1,0 +1,42 @@
+source: source/main/055n-sisters-home.js
+== What Hesa wants
+@ HESA | | I can find our names in the book now. I want to find my wages there too. If I carry words for you, I choose the walk, and I come back before dark. Tavi wants a place where nobody asks her to speak. We need not want the same thing.
+? “Your work is yours to agree to. I will pay for each walk.”
+@ HESA | | Two coins for a day’s interpreting. I can say no tomorrow. Put that in your book.
+== What Tavi wants
+@ TAVI | | Grandfather asks for the old song every evening. I love him. Sometimes I want an evening without remembering. If the neighbours come, I want to sing something we made here. The old one can stay at our fire.
+? “Then the old song stays with your family.”
+@ TAVI | | Good. Come to the fire when we ask. Not every silence needs filling.
+? “Would you like the neighbours to hear a new tune, when you choose?”
+@ TAVI | if she trusts him | A new one. And I choose when it is ready.
+@ TAVI | if she doesn’t yet | I will decide when I know them better. For now, our own fire.
+== A walk for wages
+@ HESA | | Two coins. I carry what each person says, not what either wants to hear. We stop at dusk. If there is fighting, I find safety.
+? Agree and pay Hesa.
+@ HESA | if he asks again the same day | That was the walk we agreed. Tomorrow is another agreement.
+== The invitation
+@ HESA | | Grandfather has set two bowls out for fourteen winters. We are here now. Let us bring the food ourselves.
+@ TAVI | | Four loaves. And an evening without a speech about who brought us home.
+? Accept their invitation and walk together to the Moss family.
+== Supper with the Moss family
+> Tavi counts the places. Hesa counts the loaves.
+@ HESA AND TAVI | together, then annoyed at each other | Four.
+> Soren sets a bowl before Tavi, then waits.
+@ TAVI | | What?
+@ SOREN MOSS | | How do you take it?
+> Hesa laughs so suddenly she spills her water. Later, she opens her little book.
+@ HESA | | I will work with the company. For wages.
+> Tavi puts her hand over the page.
+@ TAVI | | I may not. There must be room for that too.
+? “There is room for both. Each of you chooses.”
+> Soren puts the book aside to make room for the bread.
+@ SOREN MOSS | | Tomorrow. You can write tomorrow.
+> For once, Hesa lets him.
+== A new phrase
+@ TAVI | tapping Hesa’s low phrase on the table | If you want to answer, first hear where she stops.
+> Hesa leaves her hand above the table. There is a space where another note could go. Tavi watches him.
+? Listen through Hesa’s whole phrase. Leave the space open. Answer softly with Tavi.
+@ TAVI | if she chose the neighbours | That one we can take outside. Not the old one. This one.
+@ TAVI | if she chose the family fire | That can stay here too. We do not have to give every good thing away.
+? Play loudly over the other part.
+@ TAVI | she stops, then grins | Were you planning to leave any for us? Try listening first.

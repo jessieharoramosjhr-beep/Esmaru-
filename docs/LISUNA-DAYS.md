@@ -65,6 +65,8 @@ From docs/LISUNA-HANDOFF.md ("Story constraints from Jessie"):
   house centres (12 m) and the spring, level to a block out to 3.6 m (so no built wall or terrace hides it), clear of
   shrubs, and reachable by the pathfinder, so a reload finds the same place. The treeline for day three is a standing
   tree well away from doors; the group stops 3 m short of it on ground level enough for four people.
+- **How it looks since 26 Dec (`055zzzzzzq-fold.js`):** broken basalt laid dry in two faces, the biggest stones low, each across the joint under it, wedges in the gaps, rubble between the faces, flat stones in two rows on top,
+  and bare trodden earth with droppings and straw inside [G]. Before, it was smooth boxes with grey and orange faces. The bowl is dark burnished clay [G].
 - **Gap:** no source found for the size of a single household's goat pen, or for tethering posts.
 
 ## 4. The days, as played [G]
@@ -349,3 +351,42 @@ metres in a straight line.
 - **No source found:** how far a scream carries over surf; crabs and skin in the first two days on a beach; a Canarian
   harvest song from the 1490s. All three are [G] in the script.
 
+
+## 15. Seen, not told (Jessie, 26 Dec 2026)
+
+> "It's looking really good. The only thing I don't like is that you have to read the caption to understand the story.
+> You should be able to see it from what they're doing, and then the caption should only be what they're saying."
+
+That was said of the beach, and it holds for the whole act.
+
+- **How many there were:** 246 passages in the scene pages of Lisuna's act told the player what to see or feel. The
+  pages keep those words in the source, because a page is known by them (voices, tests, old saves). They are not shown.
+- **What does the telling now** (`055zzzzzzl` to `o`): each of them is a stage direction. Somebody scrubs a bowl too
+  hard, turns a chipped rim away, can't find the word for water and opens and shuts a hand, looks at a foot that has
+  left a print. The lens comes close enough to see it and finds its own clear spot.
+- **What a caption may be:** words somebody says out loud, under that person's name. Words in Keilan keep their meaning
+  beside them.
+- **Light a hand carries, 27 Dec:** in the two pages before dawn Dara and Lisuna hold the clay lamp, and the light comes from
+  its flame. Before, there was light and no lamp. In every scene she stands on the ground as it is drawn; she was 20 cm
+  in it in many of them, and her legs folded up under her.
+- **The morning after, 27 Dec:** she sits on a broken boulder where the first sun reaches her, not in the shade of the house,
+  looks at what she has in her hand, closes it when the door moves, and lifts her face to the light. [G] the place and the hour
+  are chosen by the way to the sun: hills, houses and the crowns of the trees are in it or not.
+- **The first oar, 27 Dec** (`055zzzzzzu-first-oar.js`): the page said an oar's blade came out of the water and then showed two men who already stood on
+  the shore, beside seven beds. Now the ship's boat comes in under the cliff: first the blade by itself, then Gil rowing with his back to the land and
+  Mateo in the stern with his face to it, looking up at the cliff. Gil rests on his oars and says his name, and he turns. [S] People who row with
+  proper oars sit facing aft ([Wikipedia, "Galley"](https://en.wikipedia.org/wiki/Galley), on paddled hulls against rowed ones). [G] One man with a pair of oars, the boat's
+  build, and the stroke: no source was found for the boats of a caravel.
+- **The crew's camp is not there before the crew, 27 Dec:** seven beds, Gil's timber and the canoe's cargo are laid by the landing when the world is made. They are
+  kept out of her whole act, like the settlers' barrel and torch (`055zzzzz8`).
+- **Asha's cord, 27 Dec:** she brings it with a lamp of her own in her hand if Lisuna's lamp was lit, and by feel if it was not. The two stand within reach, on level ground.
+- **What stays written:** "Mission failed" pages, and the three pages of cover on the ship watch, because they tell the
+  player what to do. Goals and button hints too.
+- **Her small thoughts stay.** Jessie, later on 26 Dec: "her thoughts can be said with captions and voice but never her
+  describing the whole scene like the player isnt playing it, just like small thoughts to bring the scene further". So the
+  five recorded takes in which she thinks (`lisuna_watch_thought_01` to `04`, `lisuna_thread_thought_01`) play and are
+  captioned. Short thoughts elsewhere (the ship watch, the hunt, water and food) are still text with no voice.
+- **Test:** `tests/acted-pages.cjs` plays the pages on the pad and fails if a caption is anything but speech, if a page
+  that tells something has no actions, or if a hand misses what it reaches for.
+- **The print on the second morning (27 Dec):** a bare foot pressed in a spill of ash lies beside Lisuna's own foot, and her hand comes down over it. `sole` in `055zzzc` is one skin of ash that dips at the heel, the outer edge, the ball and the toes [G: how ash takes a foot; the outer edge is deepest because Ivo says so].
+- **The quiet morning (27 Dec):** the place first, with a goat in the thorn at the edge of it; when it calls she turns her head, and then the lens is on her face. The herd's goats hold up from about six metres and no nearer (work sheet 46).
