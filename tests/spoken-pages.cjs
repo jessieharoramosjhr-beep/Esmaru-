@@ -51,17 +51,18 @@ const server=http.createServer((q,r)=>{const f=path.resolve(root,'.'+decodeURICo
         if(p.take!==last&&p.t>=0){last=p.take;await page.waitForTimeout(500);await shot(name+'-'+p.take);
           const spans=await page.$$eval('#lisunaNight p span',b=>b.map(x=>+x.style.opacity));assert.ok(spans.length===0||spans[0]===1);}
         if(p.done)break;
-        const was=(await J('HH.supperVoice16.trace()')).page?.who;await paint();
+        /* the sound stands still while the picture is made: on a slow machine one picture takes longer than a whole line */await ev('(AC.suspend(),1)');const was=(await J('HH.supperVoice16.trace()')).page?.who;await paint();
         const s=await J("(()=>{const v=HH.supperVoice16.trace().page,o={who:v&&v.who,lips:HH.supperVoice16.pages.lips(),m:{}};for(const c of C117.cast)o.m[c.who]=c.face?c.face.jaw||0:c.talk?-1:0;return o})()");
         const full={Ralena:'Mira Vale',Asha:'Asha Wren',Lisuna:'Lisuna'}[s.who];
         for(const k in s.m)if(k!==full&&was===s.who)assert.ok(!s.m[k],k+' is silent while '+(s.who||'nobody')+' speaks: '+JSON.stringify(s));
-        if(full&&s.m[full]>top)top=s.m[full];await page.waitForTimeout(60)}
+        if(full&&s.m[full]>top)top=s.m[full];await ev('(AC.resume(),1)');await page.waitForTimeout(160)}
       const lips=await page.evaluate(()=>window.__lips),heard=await page.evaluate(()=>window.__heard);
       if(by)assert.ok(lips>.15,name+': the take moves a mouth ('+lips+')');if(by===true)assert.ok(top>.02,name+': the mouth is drawn moving ('+top+')');
       const spans=await page.$$eval('#lisunaNight p span',b=>b.map(x=>+x.style.opacity));assert.ok(spans.every(v=>v===1),'every paragraph is up at the end');
       console.log(' ',name,'jaw',top.toFixed(2),'heard',heard.slice(-3).join(', '))};
     const go=async down=>{/* once the answers are on offer: a press in the half second they come up is let go by */await page.waitForSelector('#lisunaNight nav:not([hidden])',{state:'visible',timeout:40000});await page.waitForTimeout(700);if(down)await pad.press(page,pad.DOWN);await page.waitForTimeout(120);await pad.press(page,pad.A)};
-    const words=re=>page.waitForFunction(s=>new RegExp(s).test(document.querySelector('#lisunaNight p').textContent)&&!document.querySelector('#lisunaNight nav').hidden,re.source,{timeout:15000});
+    // what a page tells is acted now and not written (27 Dec): the page is known by HH.acted16.page, and listened to from its beginning: its answers come only when it has been seen (`go` waits for them)
+    const words=re=>until(`${re}.test(HH.acted16.page||'')||${re}.test(document.querySelector('#lisunaNight p').textContent)`,90000);
     console.log('1. the lamp');await arrive('lamp');await words(/holding the lamp/);await listen('lamp',false);await go(picks[0]);
     console.log('2. home');await arrive('home');await page.waitForTimeout(200);if(await J('!!HH.supperVoice16.trace().page'))await listen('hearth','first frame');await go(0);
     await words(/turned the lamp|light go out/);await listen('missing',true);await go(picks[1]);

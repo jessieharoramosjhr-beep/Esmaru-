@@ -388,3 +388,5 @@ That was said of the beach, and it holds for the whole act.
   captioned. Short thoughts elsewhere (the ship watch, the hunt, water and food) are still text with no voice.
 - **Test:** `tests/acted-pages.cjs` plays the pages on the pad and fails if a caption is anything but speech, if a page
   that tells something has no actions, or if a hand misses what it reaches for.
+- **The print on the second morning (27 Dec):** a bare foot pressed in a spill of ash lies beside Lisuna's own foot, and her hand comes down over it. `sole` in `055zzzc` is one skin of ash that dips at the heel, the outer edge, the ball and the toes [G: how ash takes a foot; the outer edge is deepest because Ivo says so].
+- **The quiet morning (27 Dec):** the place first, with a goat in the thorn at the edge of it; when it calls she turns her head, and then the lens is on her face. The herd's goats hold up from about six metres and no nearer (work sheet 46).

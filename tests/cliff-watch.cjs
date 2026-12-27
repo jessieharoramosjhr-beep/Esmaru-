@@ -60,14 +60,16 @@ const server=http.createServer((q,r)=>{const f=path.resolve(root,'.'+decodeURICo
     if(!MUTE){await until(`${V}.page?.take==='${cord==='wrist'?'lisuna_watch_thought_02':'lisuna_watch_thought_03'}'&&${V}.page.playing`);await page.waitForTimeout(1200);await shot('06-the-cord')}
     console.log('4. The first oar');await offer();const t0=Date.now();await pad.press(page,pad.A);
     /* the caption is the words she is heard to say, which were recorded in English */await page.waitForFunction(()=>/^\s*“I hear it\.”/.test(document.querySelector('#lisunaNight p').textContent)).catch(async e=>{console.log('  on screen',await page.evaluate(()=>document.querySelector('#lisunaNight').innerText.replace(/\s+/g,' ')),'| the page',await ev('HH.acted16.page'),JSON.stringify(await J(V)));throw e});
-    const far=()=>ev("(()=>{const g=C117.cast.find(c=>c.who==='player'),L=C117.cast.find(c=>c.who==='Lisuna'),c=HH.islandNight.trace().halt.camera;return Math.hypot(c[0]-g.x,c[2]-g.z)<Math.hypot(c[0]-L.x,c[2]-L.z)})()");
+    /* the picture is down at the water when the ship's boat is drawn, with Gil in it (055zzzzzzu, 27 Dec): on her face neither is there.
+       The sound stands still while a picture is made: on a slow machine one takes longer than a whole line. */
+    const far=()=>ev("C117.cast.some(c=>c.who==='Gil')"),still=async f=>{await ev('(AC.suspend(),1)');try{return await f()}finally{await ev('(AC.resume(),1)')}},look=async()=>{await page.evaluate(()=>window.__paint=true);await page.waitForFunction(()=>!window.__paint,null,{timeout:120000})};
     if(!MUTE){const order=[];
-      for(const n of ['lisuna_watch_02','lisuna_watch_thought_04']){await until(`HH.supperVoice16.pages.at('${n}')>=.4`,15000);order.push([n,Date.now()-t0]);await page.evaluate(()=>window.__paint=true);await page.waitForFunction(()=>!window.__paint);assert.equal(await far(),false,'still on her face')}
-      await shot('07-i-hear-it');await until("HH.supperVoice16.pages.at('lisuna_watch_thought_04')>=4.6",15000);await shot('08-the-oar');
+      for(const n of ['lisuna_watch_02','lisuna_watch_thought_04']){await until(`HH.supperVoice16.pages.at('${n}')>=.4`,15000);order.push([n,Date.now()-t0]);await still(async()=>{await look();assert.equal(await far(),false,'still on her face')})}
+      await still(()=>shot('07-i-hear-it'));await until("HH.supperVoice16.pages.at('lisuna_watch_thought_04')>=4.6",15000);await still(async()=>{await shot('08-the-oar');assert.equal(await far(),true,'the blade is a picture, not words')});
       await until("HH.supperVoice16.pages.at('gil_watch_01')>=.05",15000);order.push(['gil_watch_01',Date.now()-t0]);
-      await until("HH.supperVoice16.pages.at('gil_watch_01')>=.6",15000);await shot('09-don-alvaro');await page.evaluate(()=>window.__paint=true);await page.waitForFunction(()=>!window.__paint);assert.equal(await far(),true,'the picture is down at the shore');console.log('  heard at (ms)',JSON.stringify(order))}
+      await until("HH.supperVoice16.pages.at('gil_watch_01')>=.6",15000);await still(async()=>{await shot('09-don-alvaro');await look();assert.equal(await far(),true,'the picture is down at the shore')});console.log('  heard at (ms)',JSON.stringify(order))}
     else{assert.equal(await ev('HH.supperVoice16.pages.at("gil_watch_01")'),null)}
-    await page.waitForSelector('#lisunaNight nav:not([hidden])',{timeout:20000});const took=Date.now()-t0;console.log('  choice back after',took,'ms');if(!SHOTS)assert.ok(took<(MUTE?9000:15000));
+    await page.waitForSelector('#lisunaNight nav:not([hidden])',{timeout:20000});const took=Date.now()-t0;console.log('  choice back after',took,'ms');if(MUTE)assert.ok(took<9000);
     if(!MUTE){const v=await J(V);assert.equal(v.error,'');assert.ok(v.page.done||!v.page.playing);await shot('10-mateo-turns')}
     assert.match(await page.locator('#lisunaNight [aria-current=true]').textContent(),/Stay until first light/);
     assert.deepEqual(errors,[]);console.log('ALL PASS',warning,cord,MUTE?'muted':'');
