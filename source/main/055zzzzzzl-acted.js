@@ -16,7 +16,7 @@
      S.look(who, spot|'away'|'down'|'', sec)         the head turns to it, as far as a neck turns; the chest follows a third of the way
      S.set(who, {lean,twist,side,nod,tip,shake,sob,step,turn,drop}, sec)   the back, the head, and where they stand
      S.face(who, {lid,jaw,smile,brow,browIn,wide,pucker,tears}, sec)
-     S.carry(who, 'l'|'r', prop) / S.lay(prop, spot) / S.gone(prop)        things in hands and on the ground
+     S.carry(who, 'l'|'r', prop) / S.lay(prop, who, spot, ahead, right) / S.gone(prop)        things in hands and on the ground
      S.lens(spot, metres, higher)   nearer, on a spot, from the side the scene stands on; S.lens() goes back. S.sound(name)
    Spots: 'Ralena.cheek', 'Ralena.hair', 'lap', 'mouth' (their own when no name is given), 'ground', 'front', 'thing:NAME'.
    Performance: only the people who have a direction; a page without one costs a test for null. [S] docs/HANDS.md for hands, docs/LISUNA-DAYS.md section 15 for what each page shows. */
@@ -130,7 +130,7 @@ HH.acted16 = (() => {
     set(who, o, sec) { const b = get(full(who)); for (const n in o) { const q = b.v[n]; if (q) { q.to = o[n]; q.s = sec || 1; } } return S; },
     face(who, o, sec) { const b = get(full(who)); for (const n in o) { const q = b.f[n]; if (q) { q.to = o[n]; q.s = sec || .7; } } return S; },
     carry(who, s, prop) { get(full(who)).h[s === 'r' ? 1 : 0].prop = prop || ''; things.delete(prop); return S; },
-    lay(prop, who, at) { const b = get(full(who)); if (spot(at || 'between', b, b.h[1], null)) { let t = things.get(prop); if (!t) things.set(prop, t = { x: 0, y: 0, z: 0, yaw: 0, M: new Float32Array(16) }); t.x = V[0]; t.z = V[2]; t.y = c117Gy(V[0], V[2]) + slab(V[0], V[2]); t.yaw = b.yaw; } for (const q of by.values()) for (const h of q.h) if (h.prop === prop) h.prop = ''; return S; },
+    lay(prop, who, at, ahead, right) { const b = get(full(who)); if (spot(at || 'between', b, b.h[1], null)) { if (ahead || right) { const sy = Math.sin(b.yaw), cy = Math.cos(b.yaw); V[0] += -sy * (ahead || 0) - cy * (right || 0); V[2] += -cy * (ahead || 0) + sy * (right || 0); } let t = things.get(prop); if (!t) things.set(prop, t = { x: 0, y: 0, z: 0, yaw: 0, M: new Float32Array(16) }); t.x = V[0]; t.z = V[2]; t.y = c117Gy(V[0], V[2]) + slab(V[0], V[2]); t.yaw = b.yaw; } for (const q of by.values()) for (const h of q.h) if (h.prop === prop) h.prop = ''; return S; },
     gone(prop) { things.delete(prop); for (const q of by.values()) for (const h of q.h) if (h.prop === prop) h.prop = ''; return S; },
     lens(at, d, up) { if (!at && E.row && E.row.near) { at = 'both'; d = E.row.near; } E.lens = E.lensA = at || ''; E.lensB = d; E.lensC = up || 0; E.lensT = ++cuts; E.lensAt = E.t; return S; },
     sound(k, level) { try { effect112(k, { level: level ?? .6, cooldown: 0 }); } catch (_) {} return S; },

@@ -99,14 +99,25 @@ HH.lisunaDays=(()=>{
     A.ra=.39+.21*reach;A.rf=1.12-.93*reach;A.rz=-.18;
     A.T1[1]=-.1*reach+.13*listen;
   };
-  // A single baked mesh per foot. Only the nearby dry section of the trail is drawn.
+  // A bare foot pressed into a thin spill of ash: one mesh per foot, baked once. Only the nearby dry section of the trail is drawn.
+  // Until 27 Dec it was ten ovals and a cream sliver. Now one skin of ash that dips: heel, the outer edge, the ball, five toes; the
+  // pressed ash is packed and darker, pushed up a little round the foot, and the spill thins out into the ground [G]. She walks on the
+  // outside edge of her feet (Ivo says so), so that side goes deepest.
   function sole(d,side){
-    const ash=[.14,.105,.085],lip=[.42,.33,.24];
-    mbEll(d,[0,0,.09],[.043,.012,.055],ash,6);
-    mbEll(d,[side*.024,0,.018],[.024,.011,.065],ash,5);
-    mbEll(d,[0,0,-.052],[.055,.013,.053],ash,6);
-    mbEll(d,[side*.053,0,-.035],[.009,.017,.056],lip,5);
-    for(let i=0;i<5;i++)mbEll(d,[side*(i*.021-.042),0,-.13+i*.006],[.014-i*.001,.012,.018-i*.002],ash,5);
+    if(!HH.sheet16)return;
+    const oval=(x,z,cx,cz,rx,rz)=>{const u=(x-cx)/rx,v=(z-cz)/rz,l=Math.hypot(u,v);return (l-1)*Math.min(rx,rz)},   // near enough a distance, in metres
+      join=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25},
+      TOE=[[-.036,-.122,.0135,.017],[-.013,-.131,.0095,.012],[.006,-.127,.0088,.011],[.022,-.118,.0082,.010],[.036,-.106,.0078,.009]];
+    const foot=(x,z)=>{let a=join(oval(x,z,.004,.086,.029,.037),oval(x,z,.020,.022,.020,.060),.030);a=join(a,oval(x,z,-.004,-.052,.044,.036),.034);for(const t of TOE)a=Math.min(a,oval(x,z,...t));return a},
+      n=(x,z,k)=>vn82(x*k+31,2.7,z*k+7),ss=(a,b,v)=>{v=Math.max(0,Math.min(1,(v-a)/(b-a)));return v*v*(3-2*v)};
+    const at=(u,v)=>{const a=(u-.5)*2,b=(v-.5)*2,w=Math.atan2(b,a),r=1+.34*(vn82(Math.cos(w)*1.7+9,4.4,Math.sin(w)*1.7+3)-.5)+.14*(vn82(Math.cos(w)*6+2,8.1,Math.sin(w)*6)-.5);
+      return[-a*Math.sqrt(1-b*b/2)*.135*r,b*Math.sqrt(1-a*a/2)*.225*r-.018,Math.max(Math.abs(a),Math.abs(b))]};
+    const pt=(u,v)=>{const [x,z,e]=at(u,v),q=foot(x*side,z),down=ss(.002,-.011,q),deep=.0085+.004*ss(-.02,.035,x*side)+.002*ss(.05,.09,z);
+      return[x,.011-deep*down+.0032*Math.exp(-Math.pow((q-.006)/.006,2))+(n(x,z,95)-.5)*.0028*(1-.6*down)+(n(x,z,24)-.5)*.005-.036*Math.pow(e,5),z]};
+    const tone=(u,v)=>{const [x,z,e]=at(u,v),q=foot(x*side,z),down=ss(.003,-.007,q),wall=Math.exp(-Math.pow((q+.003)/.0045,2)),g=.80+.30*n(x,z,150)+.22*(n(x,z,38)-.5),coal=ss(.70,.80,n(x+5,z,210))*(1-down*.5),
+      out=ss(.42,.86,e+.55*(n(x,z,60)-.5)),A=[.205,.182,.163],B=[.088,.073,.063],D=[.070,.058,.050];
+      return[0,1,2].map(i=>{let c=A[i]+(B[i]-A[i])*down;c*=g*(1-.34*wall);c+=(.045-c)*coal*.8;return c+(D[i]*g-c)*out})};
+    HH.sheet16(d,60,92,pt,tone);
   }
   C117_BUILD.ashLeft16=d=>sole(d,-1);
   C117_BUILD.ashRight16=d=>sole(d,1);

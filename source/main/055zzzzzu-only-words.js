@@ -160,7 +160,7 @@ const WORDS16 = (() => {
   setInterval(() => { const h = document.getElementById('canoe18hud'); if (h && h.style.display !== 'none') try { key(); } catch (_) {} }, 700);   // the words beside the canoe stand in the corner, but in the middle for fingers, clear of the buttons on the glass
   /* ---------- Lisuna's card: what kind of page is it ---------- */
   let wrap = null, eye = null;
-  const PLAIN = /^\s*↑ ↓\s*Choose\s+A \/ Enter\s+Act\s*(B \/ C\s+Crouch\s*)?$/;   // the hint that only names the buttons; anything else in the footer is an instruction and stays
+  const PLAIN = /^\s*(↑ ↓\s*Choose\s+A \/ Enter\s+Act\s*(B \/ C\s+Crouch\s*)?|A \/ Enter\s+Continue when ready\s*)$/;   // the hint that only names the buttons; anything else in the footer is an instruction and stays
   function look() {
     if (!wrap || !wrap.isConnected) return;
     const h = wrap.querySelector('h2'), nav = wrap.querySelector('nav'), foot = wrap.querySelector('footer'), fail = /^Mission failed/.test(h ? h.textContent : '');
