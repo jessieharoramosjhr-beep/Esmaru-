@@ -134,6 +134,9 @@ square flecks on the sand need to become fine grains.
 
 **The light** (`055zzzzz9-village-light.js`, hooks in `031`, night haze in `013`) [G, amounts judged by eye]
 - The houses cast shadows by sun and moon. The ground is darker in the crook of a wall and round a trunk.
+- By each door, 27 Dec 2026 (`055zzzzz7`): the cut through the bank has a cheek of dry stone on each side, its courses stepping down with the earth. It was two
+  rows of round stones, one standing on the other in the air. The basket, the net bag of figs on its peg and the two pots are a mesh of their own: inside the
+  house's mesh they got the look of stone. [G] that a home here kept these things outside its door.
 - Firelight stops at a house wall and leaves by the door. A home's light stands at its hearth, not in the doorway.
 - Shade is lit by the sky, about a third brighter than before, so a shaded bank is no longer nearly black at 15:24.
 - Dusk is less violet, and far trees fade into the sky behind them instead of one flat colour.

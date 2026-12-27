@@ -194,7 +194,7 @@ HH.acted16 = (() => {
   const LOW = /^(ground|between|feet|foot)$/;
   function short(b, h) {
     const M = b.bones, a = h.s ? 80 : 48, c = a + 16, d = h.s ? 336 : 304, L = Math.hypot(M[c + 12] - M[a + 12], M[c + 13] - M[a + 13], M[c + 14] - M[a + 14]) + Math.hypot(M[d + 12] - M[c + 12], M[d + 13] - M[c + 13], M[d + 14] - M[c + 14]) + .06;
-    const q = Math.hypot(V[0] - M[a + 12], V[1] - M[a + 13], V[2] - M[a + 14]) - L * .95; if (q > b.far) b.far = q; if (LOW.test(h.at)) b.farT = 1.15;
+    const q = Math.hypot(V[0] - M[a + 12], V[1] - M[a + 13], V[2] - M[a + 14]) - L * .95; if (q > b.far) b.far = q; if (LOW.test(h.at) || h.at.startsWith('thing:') && V[1] < b.y + .15) b.farT = 1.15;   /* a print on the ground is as low as the ground: her back stopped short of it (27 Dec) */
   }
   function move(b, dt) {
     b.clock += dt; const c = b.ent; for (const n of VAL) { const g = b.v[n], f = 1 - Math.exp(-dt * 4.4 / g.s); g.a += (g.to - g.a) * f; g.b += (g.a - g.b) * f; }

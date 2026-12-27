@@ -1250,7 +1250,6 @@ HH.lisunaDays=(()=>{
         for(let i=0;i<H.near.length;i++)C117.hid.push(H.near[i]);
         c117Cast('Lisuna',x-rx*.58,c117Gy(x-rx*.58,z-rz*.58),z-rz*.58,c117Yaw(rx,rz),'kneel',{...h.says('Lisuna'),look:.12});
         c117Cast('Mira Vale',x+rx*.58,c117Gy(x+rx*.58,z+rz*.58),z+rz*.58,c117Yaw(-rx,-rz),'kneel',{...h.says('Ralena')});
-        c117Light(x+H.sx*.5,y+.5,z+H.sz*.5,5,[1,.51,.21],1,true);
         h.camera(x+H.sx*H.d+rx*.18,y+1.32,z+H.sz*H.d+rz*.18,{x,y:y+.72,z});
       },.055);
       const fold=story.fold==='told'?(story.account==='seen'?'“Dara came to me after. She said you told it with the right endings. She didn’t say anything else. From Dara that is a great deal.”':'“Dara says you told her he asked for her. Did he?”'):

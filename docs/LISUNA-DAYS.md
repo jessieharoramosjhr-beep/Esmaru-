@@ -372,6 +372,14 @@ That was said of the beach, and it holds for the whole act.
 - **The morning after, 27 Dec:** she sits on a broken boulder where the first sun reaches her, not in the shade of the house,
   looks at what she has in her hand, closes it when the door moves, and lifts her face to the light. [G] the place and the hour
   are chosen by the way to the sun: hills, houses and the crowns of the trees are in it or not.
+- **The first oar, 27 Dec** (`055zzzzzzu-first-oar.js`): the page said an oar's blade came out of the water and then showed two men who already stood on
+  the shore, beside seven beds. Now the ship's boat comes in under the cliff: first the blade by itself, then Gil rowing with his back to the land and
+  Mateo in the stern with his face to it, looking up at the cliff. Gil rests on his oars and says his name, and he turns. [S] People who row with
+  proper oars sit facing aft ([Wikipedia, "Galley"](https://en.wikipedia.org/wiki/Galley), on paddled hulls against rowed ones). [G] One man with a pair of oars, the boat's
+  build, and the stroke: no source was found for the boats of a caravel.
+- **The crew's camp is not there before the crew, 27 Dec:** seven beds, Gil's timber and the canoe's cargo are laid by the landing when the world is made. They are
+  kept out of her whole act, like the settlers' barrel and torch (`055zzzzz8`).
+- **Asha's cord, 27 Dec:** she brings it with a lamp of her own in her hand if Lisuna's lamp was lit, and by feel if it was not. The two stand within reach, on level ground.
 - **What stays written:** "Mission failed" pages, and the three pages of cover on the ship watch, because they tell the
   player what to do. Goals and button hints too.
 - **Her small thoughts stay.** Jessie, later on 26 Dec: "her thoughts can be said with captions and voice but never her

@@ -147,6 +147,7 @@ Jessie, 25 Dec, asked what happens then: "All of the above". Until one of these 
 - **Given.** Shivering near Oren, she is asked where her father's is. He takes his own off and puts it round her. She keeps it, or says no by handing it back. While she has his he goes without, and he says he will sleep in the middle of the goats.
 - **Made.** Two goat hides she brought home herself are pegged out to dry on level ground near the door, skin side up. She and Ralena sew them, a stitch for every A. It is new and stiff, dark on the hair side with pale cut edges, and it doesn't smell of him.
 - **Taken back.** She goes to the beach, lifts the stones off and takes her father's cape from Aulinai's face. She can lay palm leaves there instead, or not. Her mother sees it on her and knows.
+- **A cape held in two hands** (27 Dec) is gathered between the fists and falls from them in folds, hair side out, ragged at the rim (`C117_BUILD.capeHeld16`). It was a stiff board with a square of colour for each cell.
 - **In the closet** the three hang on the same peg and have their own look: her father's dark hide, Oren's big fleece, the new sewn one.
 - **What is known and what is a guess.** [S] The tamarco was sewn from goat or sheep hide worked very soft, with goat gut or thongs, using bone awls (source under "History behind it" below). [G] Pegging the hides out on the ground to dry, two hides to a cape, how long
   it takes, who gives what to whom, and every line said.
