@@ -69,11 +69,11 @@ const PAGES16 = (() => {
     { word: 'brown-black', root: [31, 20, 15], tip: [40, 29, 23], old: 0 },
     { word: 'dark brown', root: [44, 29, 20], tip: [62, 43, 30], old: 1 },
     { word: 'brown', root: [66, 44, 29], tip: [92, 64, 43], old: 2 },
-    { word: 'red-brown', root: [70, 34, 21], tip: [100, 52, 31], old: 7 },
+    { word: 'red-brown', root: [62, 36, 24], tip: [90, 55, 37], old: 7 },
     { word: 'light brown', root: [98, 72, 48], tip: [130, 99, 67], old: 3 },
     { word: 'dark blond', root: [122, 95, 61], tip: [158, 127, 84], old: 4 },
     { word: 'blond', root: [156, 125, 80], tip: [192, 162, 112], old: 5 },
-    { word: 'copper', root: [116, 55, 28], tip: [150, 80, 42], old: 8 } ];
+    { word: 'copper', root: [104, 58, 34], tip: [140, 84, 50], old: 8 } ];
   const EYES_OF = { keilan: [6, 0, 5, 1, 2], nasi: [6, 0, 5, 1], boats: [6, 0, 1], two: [6, 0, 5, 1, 2, 4], settler: [6, 0, 5, 1, 2, 4, 3] };
   const EYEWORD = ['brown', 'hazel', 'green', 'blue', 'grey', 'amber', 'very dark'];
   /* sun and salt take the pigment out of the ends: what is left is warm and light, less so in black hair */

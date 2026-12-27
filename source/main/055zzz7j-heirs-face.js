@@ -165,7 +165,10 @@ const HEIRFACE16 = (() => {
   /* the first face: MADE16.child lays in two parts from each parent, five from other people, and keeps it away from everybody's whole face, the parents' too */
   api.start = (d, par, stir) => {
     const m = M(); if (!m || typeof m.random !== 'function' || m.ready === false) return null; const self = Number(d.uid) === uidNow(), k = kin(d, self), name = 'face16:' + (typeof SEED !== 'undefined' ? SEED : 0) + ':' + d.uid + ':' + (stir || 0), seed = 1 + Math.floor(LIN119.rng(name)() * 2147483646), P = sources(par), o = { sex: sexOf16(d), people: k === 'nasi' ? 'boats' : k, seed };
-    let r = null; if (P.m || P.f) o.parents = P; for (let t = 0; t < 6; t++) { o.seed = seed + t * 7919; r = m.random(o); if (!r || !r.parts) return null; if (r.parts.eyes !== r.parts.brows) break; } return dress(r, d, k, LIN119.rng('give16:' + seed)); };
+    let r = null; if (P.m || P.f) o.parents = P; for (let t = 0; t < 6; t++) { o.seed = seed + t * 7919; r = m.random(o); if (!r || !r.parts) return null; if (r.parts.eyes !== r.parts.brows) break; }
+    /* nobody's child: all of them from the table of their people (FEATURES16, 055zzz7w), body too */
+    if (!P.m && !P.f && typeof FEATURES16 !== 'undefined' && (FEATURES16.row(k) || FEATURES16.mixed(k))) { d.beard = r.beard ? d.beard : 'none'; return r; }
+    return dress(r, d, k, LIN119.rng('give16:' + seed)); };
   /* "your mother's" on a part, picked by hand: her real one, whole */
   api.give = (r, part, slot, par) => { const m = M(), q = source((par || parentsOf(playerDNA(), null))[slot]), o = JSON.parse(JSON.stringify(r)); if (!q || !o.parts) return r; const t = q.parts ? q.parts[part] : null; let n;
     if (t && t !== 'm' && t !== 'f') { n = m.pick(o, part, t); for (const k in q.sh || {}) if (m.SHAPES[k] && m.SHAPES[k].part === part) n.sh[k] = JSON.parse(JSON.stringify(q.sh[k])); }
@@ -201,11 +204,11 @@ const HEIRFACE16 = (() => {
     const g = startGeneration105, par = parentsOf(d, null), k = kin(d, self), m = M(), wait = ms => new Promise(r => setTimeout(r, ms));
     try { C().fetch && C().fetch(); } catch (_) {}
     try { if (m && m.load && !m.ready) await Promise.race([Promise.resolve(m.load()).catch(() => 0), wait(6000)]); } catch (_) {}
-    const recipe = d.face16 || (road === 'mirror' ? null : api.start(d, par)), adult = (age ?? 30) >= 18, words = api.lines;
+    const fresh = !d.face16 && road !== 'mirror' && !par.m && !par.f && typeof FEATURES16 !== 'undefined' && (FEATURES16.row(k) || FEATURES16.mixed(k)), look = fresh ? FEATURES16.body(JSON.parse(JSON.stringify(d)), k, sexOf16(d), FEATURES16.seedOf('body16:' + (typeof SEED !== 'undefined' ? SEED : 0) + ':' + d.uid)) : d, recipe = d.face16 || (road === 'mirror' ? null : api.start(look, par)), adult = (age ?? 30) >= 18, words = api.lines;
     let end; const gone = new Promise(r => end = r); let seen = 0, off = 0; const t0 = performance.now();
     /* it is given 14 s to appear (files on a slow line); once it is there it may stay for hours; when it is gone without a word, the story goes on after 3 s */
     const eye = setInterval(() => { if (g !== startGeneration105 || !running) return end({ done: false, why: 'left the world' }); if (CAS.on) { seen = 1; off = 0; } else if (seen ? ++off > 5 : performance.now() - t0 > 14000) end({ done: false, why: seen ? 'closed' : 'it did not come' }); }, 500);
-    let r; try { r = await Promise.race([Promise.resolve(C().open({ dna: d, age, recipe, parents: sources(par), kin: k, people: k === 'nasi' ? 'boats' : k, tone: tones(k, par), give: (q, part, slot) => api.give(q, part, slot, par), kept: road !== 'mirror', lines: words ? [firstLine(road, k), recipe ? api.secondLine(recipe, par) : ''] : ['', ''], sexFixed: true, water: road !== 'mirror',
+    let r; try { r = await Promise.race([Promise.resolve(C().open({ dna: look, age, recipe, parents: sources(par), kin: k, people: k === 'nasi' ? 'boats' : k, tone: tones(k, par), give: (q, part, slot) => api.give(q, part, slot, par), kept: road !== 'mirror', lines: words ? [firstLine(road, k), recipe ? api.secondLine(recipe, par) : ''] : ['', ''], sexFixed: true, water: road !== 'mirror',
       pages: road === 'mirror' ? ['hair'] : adult ? null : ['face', 'skin', 'hair', 'clothes', 'voice', 'you'], name: String(holder.name() || '').split(' ')[0], familyName: String(holder.name() || '').split(' ').slice(1).join(' ') })), gone]); } finally { clearInterval(eye); }
     if (g !== startGeneration105) return { done: false, why: 'another world' };
     if (r && r.done && r.dna) { const ok = api.finish(holder, r.dna, r.name, road); return { done: ok, why: ok ? '' : 'could not be written' }; }

@@ -215,6 +215,7 @@
 | [source/main/055zzz7t-own-sleeve.js](../../../source/main/055zzz7t-own-sleeve.js) | 8936 |
 | [source/main/055zzz7u-made-clothes.js](../../../source/main/055zzz7u-made-clothes.js) | 10895 |
 | [source/main/055zzz7v-own-measures.js](../../../source/main/055zzz7v-own-measures.js) | 10766 |
+| [source/main/055zzz7w-peoples-features.js](../../../source/main/055zzz7w-peoples-features.js) | 12489 |
 | [source/main/055zzz8-lisuna-home.js](../../../source/main/055zzz8-lisuna-home.js) | 6151 |
 | [source/main/055zzz9-lisuna-voice.js](../../../source/main/055zzz9-lisuna-voice.js) | 8270 |
 | [source/main/055zzzA-title-camera.js](../../../source/main/055zzzA-title-camera.js) | 6645 |

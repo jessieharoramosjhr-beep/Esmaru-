@@ -110,7 +110,7 @@ const LOOKS1125 = {
     if (G.fr != null) d.freckles = r('fr') < G.fr ? +(.3 + r('fa') * .5).toFixed(2) : 0;
     for (const k in (G.face || {})) if (k in d || FACE_KEYS.includes(k) || k === 'browThick') d[k] = clamp01(.5 + ((d[k] ?? .5) - .5) * .75 + G.face[k]);
     for (const k in (G.body || {})) { d[k] = clamp01(.5 + ((d[k] ?? .5) - .5) * .8 + G.body[k]); if (k === 'fat') d.baseFat = d.fat; if (k === 'fit') d.baseFit = d.fit; }
-    d.look1125 = key === 'keilan' ? 'keilan16' : key; seen16.add(d); d._v = (Number(d._v) || 0) + 1; return true; }
+    d.look1125 = key === 'keilan' ? 'keilan16' : key; seen16.add(d); if (typeof FEATURES16 !== 'undefined') FEATURES16.arrive(e, d, key); /* a face of their own, once (055zzz7w) */ d._v = (Number(d._v) || 0) + 1; return true; }
   /* a few people a second: each one redrawn is a new mesh, and phones have little room */
   function sweep(max) { let n = 0; try { for (const e of villagers()) { if (e.dead) continue; if (apply(e) && ++n >= (max || 6)) break; } } catch (err) { L.err = String(err && err.message || err); } return n; }
   /* children made in the game inherit their parents' looks: mark them so the sweep leaves them be */

@@ -371,10 +371,24 @@ const OUTL = { faces: [['f1', 'round', { 'face.oval': -60 }], ['f2', 'square', {
 
   /* ---------- build: a recipe into a head ---------- */
   api.newHead = () => { const h = { P: new Float32Array(nh * 3), N: new Int8Array(nh * 4), eyes: [new Float32Array(4), new Float32Array(4)], move: new Float32Array(63), rim: new Float32Array(rimIx.length * 3), folds: 0, size: new Float32Array(9), home: new Float64Array(20), gap: gapU.map(l => new Float32Array(l.length)), bowl: bowl.map(l => new Float32Array(l.length * 3)), deep: new Float32Array(inAt.length) }; for (let i = 0; i < nh; i++) h.N[i * 4 + 3] = ao ? ao[i] : 127; for (let p = 0; p < 9; p++) h.move[p * 7 + 3] = 1; return h; };
+  /* Between the brows two people meet: one's heavy brow over another's deep root of the nose made a shelf of fifty degrees, and its shadow drew the brows into one bar (27 Dec 2026).
+     None of our own people has more than thirty-one there. So where it is steeper, the depth alone is evened out, a little wider each time, until it is as steep as a real face. */
+  let lv = null; const STEEP = Math.tan(27 * Math.PI / 180);
+  function levelOf() {
+    const mid = [], at = new Map(), list = [], w = [], near = []; for (let i = 0; i < nh; i++) { const o = i * 3, x = mean[o] * U, y = mean[o + 1] * U, z = mean[o + 2] * U; if (kind[i] || weld[i] !== i || z > -.07 || Math.abs(x) > .026 || y < .096 || y > .146) continue; if (Math.abs(x) < .0012) mid.push(i); const q = Math.exp(-((x / .012) ** 4) - ((y - .119) / .017) ** 4); if (q > .02) { at.set(i, list.length); list.push(i); w.push(q); near.push(new Set()); } }
+    for (let t = 0; t < tri.length; t += 3) for (let c = 0; c < 3; c++) { const a = at.get(weld[tri[t + c]]); if (a === undefined) continue; for (let d = 0; d < 3; d++) if (d !== c) near[a].add(weld[tri[t + d]]); }
+    mid.sort((a, b) => mean[b * 3 + 1] - mean[a * 3 + 1]); const twins = []; for (let i = 0; i < nh; i++) if (weld[i] !== i && at.has(weld[i])) twins.push(i, weld[i]); return { mid, list, w, near: near.map(s => [...s]), z: new Float32Array(list.length), twins };
+  }
+  function level(P) {
+    if (!lv) lv = levelOf(); const { mid, list, w, near, z, twins } = lv; let n = 0;
+    for (; n < 50; n++) { let steep = 0; for (let k = 2; k < mid.length - 2; k++) { const a = mid[k - 1] * 3, b = mid[k + 1] * 3, dy = P[a + 1] - P[b + 1]; steep = Math.max(steep, (P[b + 2] - P[a + 2]) / Math.max(dy, 5e-4)); } if (steep <= STEEP) break;
+      for (let k = 0; k < list.length; k++) { let s = 0; const l = near[k]; for (const j of l) s += P[j * 3 + 2]; z[k] = P[list[k] * 3 + 2] + (s / l.length - P[list[k] * 3 + 2]) * .9 * w[k]; } for (let k = 0; k < list.length; k++) P[list[k] * 3 + 2] = z[k]; }
+    if (n) for (let k = 0; k < twins.length; k += 2) P[twins[k] * 3 + 2] = P[twins[k + 1] * 3 + 2]; api.levelled = n; return n;
+  }
   let lidAt, lidN = 0, lidMin, near4 = [];
   api.build = (r, age, h) => {
-    h = h || api.newHead(); const g = FULL, P = h.P, a = readRecipe(r); skull(g, P); before(r, a.own); spread(g, P, 1); sources(g, r); lay(g, P, a.own, h.move); h.size.set(got.s);
-    eyesOn(r, h); homeOf(h, P); gapsOf(h, P); inside(P, h.deep, true); g.P0 = P; if (after(g, r, age)) { const S = g.S; g.B0 = g.B0 || new Float32Array(P.length); g.B0.set(P); for (let i = 0; i < P.length; i++) P[i] += S[i]; ballsOn(h, P); tidy(h); normals(h); h.folds = folds(P);
+    h = h || api.newHead(); const g = FULL, P = h.P, a = readRecipe(r); skull(g, P); before(r, a.own); spread(g, P, 1); sources(g, r); lay(g, P, a.own, h.move); level(P); h.size.set(got.s);
+    eyesOn(r, h); homeOf(h, P); gapsOf(h, P); if (inside(P, h.deep, true)) inside(P, h.deep); g.P0 = P; if (after(g, r, age)) { const S = g.S; g.B0 = g.B0 || new Float32Array(P.length); g.B0.set(P); for (let i = 0; i < P.length; i++) P[i] += S[i]; ballsOn(h, P); tidy(h); normals(h); h.folds = folds(P);
       h.fell = 0; if (h.folds > 2) { normals(g.B0, null); folds(g.B0, null, 1); for (let i = 0; i < P.length; i++) P[i] = g.B0[i] + S[i]; unfold(g.B0, S, P); ballsOn(h, P); tidy(h); normals(h); h.folds = folds(P); h.fell = badOf(P, uf.bad); normals(h); } inside(P, h.deep); rideOn(h, S); }
     else { tidy(h); normals(h); h.folds = folds(P); } for (let k = 0; k < rimIx.length; k++) { const i = rimIx[k] * 3; h.rim[k * 3] = P[i]; h.rim[k * 3 + 1] = P[i + 1]; h.rim[k * 3 + 2] = P[i + 2]; } return h;
   };
@@ -402,7 +416,8 @@ const OUTL = { faces: [['f1', 'round', { 'face.oval': -60 }], ['f2', 'square', {
     for (let k = 0; k < inAt.length; k++) { const o = inOf[k]; if (!o) continue; const i = inAt[k] * 3; holN[o]++; hol[o * 3] += P[i]; hol[o * 3 + 1] += P[i + 1]; hol[o * 3 + 2] += P[i + 2]; } for (let o = 1; o < 3; o++) if (holN[o]) for (let c = 0; c < 3; c++) hol[o * 3 + c] /= holN[o];
   }
   function inside(P, D, home) {        // whatever comes nearer to the skin than that is drawn back toward the middle of the hollow. home: only write down in D how deep each lies before anything is pulled
-    hollows(P); for (let k = 0; k < inAt.length; k++) { const o = inOf[k] * 3, x = hol[o], y = hol[o + 1], z = hol[o + 2], i = inAt[k] * 3; let t = 1e9; for (let j = k * 4, e = j + 4; j < e; j++) { const q = inBy[j] * 3, d = Math.sqrt((P[q] - x) ** 2 + (P[q + 1] - y) ** 2 + (P[q + 2] - z) ** 2); if (d < t) t = d; } const a = P[i] - x, b = P[i + 1] - y, c = P[i + 2] - z, d = Math.sqrt(a * a + b * b + c * c); if (home) { t = (t - d) * .9; D[k] = t < inOff[k] ? t : inOff[k]; continue; } t -= D[k]; if (d > t) { const f = t > 0 ? t / d : 0; P[i] = x + a * f; P[i + 1] = y + b * f; P[i + 2] = z + c * f; } }
+    let out = 0; hollows(P); for (let k = 0; k < inAt.length; k++) { const o = inOf[k] * 3, x = hol[o], y = hol[o + 1], z = hol[o + 2], i = inAt[k] * 3; let t = 1e9; for (let j = k * 4, e = j + 4; j < e; j++) { const q = inBy[j] * 3, d = Math.sqrt((P[q] - x) ** 2 + (P[q + 1] - y) ** 2 + (P[q + 2] - z) ** 2); if (d < t) t = d; } const a = P[i] - x, b = P[i + 1] - y, c = P[i + 2] - z, d = Math.sqrt(a * a + b * b + c * c); if (home) { t = (t - d) * .9; D[k] = t < inOff[k] ? t : inOff[k]; if (t < .0015 && inOff[k] > t) { D[k] = Math.min(.0022, inOff[k]); out++; } if (inOff[k] > .0012) { const f = 1 - Math.min(.35, .0034 / d); P[i] = x + a * f; P[i + 1] = y + b * f; P[i + 2] = z + c * f; } continue; } t -= D[k]; if (d > t) { const f = t > 0 ? t / d : 0; P[i] = x + a * f; P[i + 1] = y + b * f; P[i + 2] = z + c * f; } }
+return out;      // a narrow nose laid over a wide one's hollow: its inside stood out beside the nostrils as black flakes. So what lies deep lies three millimetres deeper
   }
   function rideOn(h, S) {              // lashes, teeth and brow hairs ride on their part: its shift takes along what was pulled
     for (let p = 0; p < 9; p++) { const I = core[p]; if (!I.length) continue; let x = 0, y = 0, z = 0; for (const i of I) { x += S[i * 3]; y += S[i * 3 + 1]; z += S[i * 3 + 2]; } h.move[p * 7 + 4] += x / I.length; h.move[p * 7 + 5] += y / I.length; h.move[p * 7 + 6] += z / I.length; }
@@ -518,7 +533,7 @@ const OUTL = { faces: [['f1', 'round', { 'face.oval': -60 }], ['f2', 'square', {
   /* a face the game makes: at most two parts from one person, eyes and brows never from the same, three or four people in the head, head, jaw, chin and brows from the person's own sex */
   const OWNSEX = new Set(['brows', 'jaw', 'chin']), CARRY = ['cheeks', 'nose', 'mouth', 'eyes', 'chin', 'jaw', 'brows', 'ears', 'forehead'];
   function draw(o, rn, fixed) {        // fixed: parts already settled {part: id}
-    const G = api.GIVERS, sex = o.sex === 'm' ? 'm' : o.sex === 'f' ? 'f' : null, w = G.map(g => g.people && o.people && g.people !== o.people ? .25 : 1), same = G.map((g, k) => k).filter(k => !sex || G[k].sex === sex), all = G.map((g, k) => k), own = same.length > 3 ? same : all, some = (l, n) => { let t = 0; for (const k of l) t += w[k]; let u = rn() * t; for (const k of l) if ((u -= w[k]) <= 0) return k; return l[l.length - 1]; };
+    const G = api.GIVERS, sex = o.sex === 'm' ? 'm' : o.sex === 'f' ? 'f' : null, w = G.map(g => typeof FEATURES16 !== 'undefined' && (FEATURES16.row(o.people) || FEATURES16.mixed(o.people)) ? FEATURES16.weigh(o.people, g) : g.people && o.people && g.people !== o.people ? .25 : 1), same = G.map((g, k) => k).filter(k => !sex || G[k].sex === sex), all = G.map((g, k) => k), own = same.length > 3 ? same : all, some = (l, n) => { let t = 0; for (const k of l) t += w[k]; let u = rn() * t; for (const k of l) if ((u -= w[k]) <= 0) return k; return l[l.length - 1]; };
     for (let t = 0; t < 400; t++) {
       const parts = {}, c = {}, use = id => { if (id === 'm' || id === 'f') return; c[id] = (c[id] || 0) + 1; }; for (const p of P9) if (fixed[p]) { parts[p] = fixed[p]; use(fixed[p]); } const free = { ...c }; let ok = true;
       for (const p of P9) if (!parts[p]) { const id = idOf(some(OWNSEX.has(p) || rn() < .6 ? own : all)); parts[p] = id; use(id); if (c[id] > 2 && !(free[id] > 2)) { ok = false; break; } if (c[id] > 2) { ok = false; break; } }
@@ -530,6 +545,7 @@ const OUTL = { faces: [['f1', 'round', { 'face.oval': -60 }], ['f2', 'square', {
   }
   const HOMES = { keilan: [640, 1250, 5, 95], settler: [120, 760, 10, 95], boats: [120, 1250, 5, 95], two: [380, 1000, 10, 95] };      // skin [G]: the Keilan only browns, columns six to thirteen of the table
   function looks(o, rn) {
+    if (typeof FEATURES16 !== 'undefined') { const q = FEATURES16.looks({ people: o.people, sex: o.sex, seed: o.seed, age: o.age, styles: Object.keys(api.styles).filter(s => !api.styles[s].sex || api.styles[s].sex === o.sex), beards: typeof MADEDRAW16 !== 'undefined' && MADEDRAW16.parts() ? (MADEDRAW16.parts().beards || []).map(b => b.id) : null }); if (q) return q; }      /* what this people looks like: 055zzz7w */
     const H = HOMES[o.people] || HOMES.keilan, m = Math.round(H[0] + rn() * (H[1] - H[0])), dark = o.people === 'settler' ? rn() : rn() * .55, root = [24 + dark * 34, 18 + dark * 22, 14 + dark * 14].map(Math.round), st = Object.keys(api.styles).filter(s => !api.styles[s].sex || api.styles[s].sex === o.sex), e = o.people === 'settler' ? rn.of([0, 0, 0, 1, 1, 5, 6]) : rn.of([0, 0, 0, 6, 6, 5]);
     return { skin: { m, b: Math.round(H[2] + rn() * (H[3] - H[2])), base: o.sex === 'm' ? 's2' : 's1', fr: rn() < .18 ? Math.round(10 + rn() * 25) : 0, su: Math.round(rn() * 35), mo: rn() < .5 ? 0 : 1 + (rn() * 3 | 0), lip: 0, tired: 0 }, eye: [e, e], browCol: -1, hair: { style: st.length ? rn.of(st) : 'tied-back', root, tip: root.map(v => Math.round(v * 1.55)), grey: 0 } };
   }
