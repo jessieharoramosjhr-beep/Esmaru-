@@ -117,8 +117,19 @@ ashore, Make a dry beginning, … Hear what the first night changed). They are l
   It cannot start a step with different earlier choices.
 - Two Steps Out is listed (The Goat Cliffs) and kept the same way: a copy at the save made as the night starts
   (`CAMP70.wakes16.live.leg` at its first leg, `HH.twoSteps16.first`); Mission complete once the night's record
-  (`CAMP70.twoSteps16`) is written and she is home. It has no pad test of its own yet. Lisuna's later days are not
-  listed: they have no single start to keep.
+  (`CAMP70.twoSteps16`) is written and she is home. Lisuna's later days are not listed: they have no single start to
+  keep.
+- 27 Dec, found by `tests/story-steps.cjs` (Two Steps Out on the pad): a kept mission started from the title never
+  started. The title's background world is a sandbox that drops every write but the settings (023, 025
+  `demo94IsSandbox`), so the copy into the seventh slot was thrown away without a word and the reload came back to the
+  title. Mateo's test started from inside a world and never met it. It now ends the title world first
+  (`demo94MarkRealStart`, as a real start does), checks that the copy reads back, and says the mission could not be
+  started if it doesn't. Replays also wait for the copy to be written before reloading (`EsmaruStore.flushStrict`).
+  The test then plays Two Steps Out's replay at the bar, checks the player's own save is untouched, that the replay's
+  memory stays flat (JS heap, textures, nothing written over and over), photographs its pause and leaves it.
+  Not photographed by default: the world itself (`WORLDSHOT=1`). Two of this machine's software-browser runs ran out
+  of memory drawing a still of the freshly loaded replay world (14 GB), while the same world played at about 3 GB with
+  nothing growing; it looks like the software renderer, not the game, but it has not been checked on a phone [G].
 - 27 Dec, moved onto main: Menu now opens the shortcuts hub (048) first, and its Save game would have made a saved
   moment for slot 7 in any replay (055zp), counting toward the 15 moments all slots share and able to ask to replace
   one of the player's own. A save by hand is now refused in a replay ("Nothing is saved in a replay"); the world's own

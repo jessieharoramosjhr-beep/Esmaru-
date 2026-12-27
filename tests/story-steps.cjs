@@ -23,6 +23,9 @@ async function run(part){
     const ctx=await browser.newContext({viewport:{width:1040,height:620},serviceWorkers:'block'});await pad.install(ctx);
     // The picture is taken by the game itself and shown as a still while the page is photographed: the software browser
     // runs out of memory photographing the live canvas.
+    // What the replay writes (a world written over and over would show here), and what it makes on the GPU.
+    await ctx.addInitScript(()=>{window.__gl={};for(const C of [window.WebGL2RenderingContext,window.WebGLRenderingContext])if(C)for(const n of ['createTexture','deleteTexture','createBuffer','deleteBuffer','createFramebuffer','deleteFramebuffer','createRenderbuffer','deleteRenderbuffer','createProgram','deleteProgram','createVertexArray','deleteVertexArray','texImage2D','bufferData','texStorage2D','texImage3D']){const o=C.prototype[n];if(o)C.prototype[n]=function(){window.__gl[n]=(window.__gl[n]||0)+1;return o.apply(this,arguments)}}});
+    await ctx.addInitScript(()=>{const P=Storage.prototype,o=P.setItem;window.__w={};P.setItem=function(k,v){if(this===window.localStorage){const e=window.__w[k]||(window.__w[k]=[0,0]);e[0]++;e[1]+=String(v).length}return o.apply(this,arguments)}});
     await ctx.addInitScript(()=>{
       window.__HH_TEST=1;window.__seed=905357006;
       const raf=requestAnimationFrame.bind(window),q=[];window.requestAnimationFrame=f=>window.__hold?(q.push(f),0):raf(f);window.__go=()=>{window.__hold=0;for(const f of q.splice(0))raf(f)};
@@ -89,6 +92,7 @@ async function run(part){
     await until('HH.story16.kept().includes("steps16")',60000);mark('kept',JSON.stringify(await J('HH.story16.kept()')));
     assert.equal(await G('HH.story16.played("steps16")'),true,'Two Steps Out opens in the list');
     const own=await G('curSlot');let mine;
+    if(process.env.MEMCHECK)for(let i=0;i<4;i++){await wait(5000);console.log('mem (own game)',JSON.stringify(await J('({heap:Math.round((performance.memory?.usedJSHeapSize||0)/1e6),beat:HH.twoSteps16.state()?.beat,running,paused,gl:__gl})')))}
     // 2. Back to the title (a reload: the night is saved where it was), then Settings → Story on the pad.
     await page.goto(url,{timeout:120000});
     await page.waitForFunction(()=>window.__fix111&&!document.getElementById('boot110'),null,{timeout:180000});
@@ -109,19 +113,33 @@ async function run(part){
     page.on('framenavigated',f=>{if(f===page.mainFrame())mark('(page loaded)')});
     page.on('console',m=>{if(/store|story16|replay/i.test(m.text()))mark('console',m.type(),m.text().slice(0,200))});
     for(let i=0;i<3;i++){await page.waitForTimeout(2000);
-      mark('poll',JSON.stringify(await J('({slot:typeof curSlot!=="undefined"?curSlot:null,running:typeof running!=="undefined"&&running,ready:window.EsmaruStore?.isReady?.(),s7:localStorage.getItem(slotKey(7))?.length||0,start:localStorage.getItem(slotKey(7)+"_start16")?.length||0,raw7:Storage.prototype.hasOwnProperty.call(localStorage,slotKey(7)),auto:sessionStorage.getItem("hh_auto"),st:sessionStorage.getItem("story16"),load:document.querySelector("#loadmsg")?.textContent||""})').catch(e=>'('+e.message.slice(0,60)+')')));}
+      mark('poll',JSON.stringify(await J('({slot:typeof curSlot!=="undefined"?curSlot:null,running:typeof running!=="undefined"&&running,ready:window.EsmaruStore?.isReady?.(),s7:localStorage.getItem(slotKey(7))?.length||0,start:localStorage.getItem(slotKey(7)+"_start16")?.length||0,raw7:Storage.prototype.hasOwnProperty.call(localStorage,slotKey(7)),auto:sessionStorage.getItem("hh_auto"),st:sessionStorage.getItem("story16"),load:document.querySelector("#loadmsg")?.textContent||"",heap:Math.round((performance.memory?.usedJSHeapSize||0)/1e6),big:Object.entries(__w).filter(e=>e[1][1]>1e5).map(e=>e[0]+":"+e[1][0])})').catch(e=>'('+e.message.slice(0,60)+')')));}
     await page.waitForTimeout(1000);mark('after Play',JSON.stringify(await J('({slot:curSlot,running,trace:HH.story16.trace(),screen:(document.querySelector("#screen:not(.hidden)")?.innerText||"").slice(0,200)})')).slice(0,900));
     await until('curSlot===7&&!!HH.twoSteps16.state()',240000);
     s=await S();assert.equal(s.beat,'bar16','the replay starts at the bar');
     let t=await J('HH.story16.trace()');mark('replay',JSON.stringify({slot:t.slot,run:t.state?.run,from:t.state?.from}));
     assert.equal(t.replay,true);assert.equal(t.state.run,'steps16');
     assert.equal(await G(`localStorage.getItem(slotKey(${own}))`)===mine,true,'her own story is not touched by the replay');
-    await wait(1200);await shot('2-the-bar-in-the-replay');
+    // Memory over twenty seconds of the replayed night, once it has loaded (it stays near its first figure; a world written over and over, or
+    // a GPU leak, would climb).
+    await wait(20000);   // the world finishes loading (about 60 textures in all, as in her own game)
+    const m0=await J('({heap:Math.round((performance.memory?.usedJSHeapSize||0)/1e6),gl:__gl})');await wait(20000);
+    const m1=await J('({heap:Math.round((performance.memory?.usedJSHeapSize||0)/1e6),gl:__gl,writes:Object.entries(__w).filter(e=>e[1][1]>1e5).map(e=>e[0]+":"+e[1][0])})');
+    mark('memory',JSON.stringify({heap:[m0.heap,m1.heap],buffers:[m0.gl.createBuffer,m1.gl.createBuffer],textures:[m0.gl.createTexture,m1.gl.createTexture],writes:m1.writes}));
+    assert.ok(m1.heap<m0.heap*1.25+40,'the replay does not grow its memory');
+    assert.ok((m1.gl.createTexture||0)-(m0.gl.createTexture||0)<8,'no textures made frame after frame');
+    // A picture of the world itself only on request: the software browser can run out of memory drawing a still of a
+    // freshly loaded world (WORLDSHOT=1).
+    if(process.env.WORLDSHOT){await wait(1200);await shot('2-the-bar-in-the-replay')}
     // 4. Leave the replay from her act's pause: back to the title, slot 7 gone, her own story as it was.
     await pad.press(page,pad.MENU);
     await page.waitForSelector('#pause16:not([hidden]) nav button',{timeout:30000});
     const b=await page.$$eval('#pause16 nav button',a=>a.map(x=>x.textContent));mark('pause',b.join(' | '));
     assert.ok(b.some(x=>/^Leave the replay/.test(x)));
+    // Her act's pause in the replay, the world hidden behind it (a menu: a plain screenshot).
+    await page.evaluate(()=>{for(const c of document.querySelectorAll('canvas'))c.style.visibility='hidden'});
+    await page.screenshot({path:OUT+'/2-replay-pause.png',timeout:120000});
+    await page.evaluate(()=>{for(const c of document.querySelectorAll('canvas'))c.style.visibility=''});
     assert.ok(await pad.choose(page,'^Leave the replay','#pause16'));
     await page.waitForFunction(()=>window.__fix111&&!document.getElementById('boot110')&&document.querySelector('#m94'),null,{timeout:180000});
     await wait(1500);
