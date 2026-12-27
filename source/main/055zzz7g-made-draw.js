@@ -216,6 +216,7 @@ const MADEDRAW16 = (() => {
  c*=exp(-fr*deep*(.55+.45*uDo.x)*(1.-lip)*vec3(.36,.62,.80));c*=exp(-ss*deep*(1.-lip)*vec3(.34,.56,.72));
  for(int i=0;i<6;i++){vec4 q=uMole[i];if(q.w>0.){vec2 o=(v-q.xy)/q.z;float e=1.-smoothstep(.62,1.08,length(o)*(1.+.10*sin(o.x*5.+q.x*90.)+.08*sin(o.y*7.)));c=mix(c,c*vec3(.30,.21,.17)+uTone*.012,e*q.w);}}
  if(uCut>0.){float s=mark(v).x*(1.-own);vec3 sk=uTone*vec3(1.30,1.10,1.08)+vec3(.012,.004,.004);c=mix(c,sk,s*.62);}
+ c*=mix(vec3(1.),vec3(1.10,.80,.70),lip*mix(.35,1.,smoothstep(.04,.14,uTone.g)));
  vec3 red=c*vec3(1.05,.72,.74),pale=mix(c,uTone*vec3(1.02,.86,.88),.55);c=mix(c,uLip>0.?red:pale,lip*abs(uLip));
  c=mix(c,b,own);gl_FragColor=vec4(toS(c)+dn(gl_FragCoord.xy)/255.,1.);}`];
     /* the body: tone, sun, a few spots where the sun gets; uH.g is linen painted on it, which keeps its colour */
@@ -270,7 +271,7 @@ const MADEDRAW16 = (() => {
   }
   const RGB = new Float32Array(3), rnd = s => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   /* tone: linear, never so blue that the shader would take it for linen (055zzz7a tells the two apart by blue against red) */
-  function toneOf(m, b, out) { const M = maker(), t = out || RGB; if (M && M.tone) M.tone(m, b, t); else { t[0] = .19; t[1] = .085; t[2] = .04; } const most = lin(.60 * srgb(t[0])); if (t[2] > most) t[2] = most; return t; }
+  function toneOf(m, b, out) { const M = maker(), t = out || RGB; if (M && M.tone) M.tone(m, b, t); else { t[0] = .19; t[1] = .085; t[2] = .04; } const most = lin((.60 + .06 * cl((600 - m) / 400, 0, 1)) * srgb(t[0]));      /* brown skin holds little blue; fair skin holds more, or it turns green */ if (t[2] > most) t[2] = most; return t; }
   const baseOf = r => { const b = parts.bases || {}, k = r.dn.face16.skin && r.dn.face16.skin.base; return k && (b[k] || !Object.keys(b).length) ? k : Object.keys(b).find(q => b[q].sex === (r.dn.frame >= .5 ? 'm' : 'f')) || (r.dn.frame >= .5 ? 's2' : 's1'); };
   const giver = id => id && parts.givers.find(g => g.id === id) || null, partOf = (of, k) => of.parts && of.parts[k];
   /* whose brows: those picked by themselves (parts.json brows, on nobody's head) or the giver's */

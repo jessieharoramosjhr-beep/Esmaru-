@@ -17,7 +17,7 @@
 | [tools/hair/people.py](../../../tools/hair/people.py) | 3183 |
 | [tools/hair/ringlets.py](../../../tools/hair/ringlets.py) | 19279 |
 | [tools/hair/roots.py](../../../tools/hair/roots.py) | 4359 |
-| [tools/hair/strips.py](../../../tools/hair/strips.py) | 16769 |
+| [tools/hair/strips.py](../../../tools/hair/strips.py) | 16939 |
 | [tools/hair/styles/close-curls.py](../../../tools/hair/styles/close-curls.py) | 10942 |
 | [tools/hair/styles/collar-curls.py](../../../tools/hair/styles/collar-curls.py) | 6438 |
 | [tools/hair/styles/cropped.py](../../../tools/hair/styles/cropped.py) | 2463 |

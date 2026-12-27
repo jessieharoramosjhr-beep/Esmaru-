@@ -10,7 +10,7 @@ hair of the head, so it could not be worn with another style. What the chronicle
 After the hairs in the .bin: `tie` in the json = [where, how many]: for every point, near then far, the number (u16) of the head point it stands on, so the
 beard can follow a face exactly. The lengths are of the size of nobody's head. Colour and grey are the wearer's own."""
 import sys; sys.dont_write_bytecode = True
-import tempfile, time
+import shutil, tempfile, time
 from kit import *
 # id, word, how: paint = short hairs painted one by one (long m, how many, how dark the skin between), under = the dark skin under a full beard; hairs = real hairs
 AREA = dict(x=[0, .012, .022, .030, .040, .050, .058, .063, .069, .075], y=[1.4630, 1.4622, 1.4598, 1.4540, 1.4520, 1.4570, 1.4700, 1.4900, 1.5140, 1.5180], soft=(.0030, .0210), low=1.392, long=.0080)
@@ -44,7 +44,7 @@ def paint(lis, wk):
 
 def ready(wk, dumps, tpl, slug):
     """nobody's head on the workbench of tools/hair: its own folder with the names the kit looks for"""
-    d = tempfile.mkdtemp(); [os.symlink(os.path.abspath(a), f'{d}/{b}') for a, b in ((f'{wk}/nobody-m.npz', slug + '.npz'), (tpl, 'template.npz'), (f'{dumps}/oren-clay.json', slug + '.json'))]; return d
+    d = tempfile.mkdtemp(); [shutil.copy(a, f'{d}/{b}') for a, b in ((f'{wk}/nobody-m.npz', slug + '.npz'), (tpl, 'template.npz'), (f'{dumps}/oren-clay.json', slug + '.json'))]; return d      # copies: the kit writes its own file under the same name
 
 
 def beard(wk, dumps, tpl, i, how):

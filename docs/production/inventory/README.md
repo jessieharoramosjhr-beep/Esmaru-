@@ -19,14 +19,14 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [docs/reference](docs--reference.md) | 2 | 3870966 |
 | [docs/research](docs--research.md) | 21 | 481746 |
 | [docs/scripts](docs--scripts.md) | 107 | 9590919 |
-| [game](game.md) | 23 | 29623403 |
+| [game](game.md) | 23 | 29623511 |
 | [game/audio](game--audio.md) | 1 | 680 |
 | [game/audio/amb](game--audio--amb.md) | 16 | 1572491 |
 | [game/audio/fauna](game--audio--fauna.md) | 10 | 141150 |
 | [game/audio/music](game--audio--music.md) | 138 | 100278041 |
 | [game/audio/sfx](game--audio--sfx.md) | 67 | 1910789 |
 | [game/audio/voice](game--audio--voice.md) | 231 | 18442131 |
-| [game/characters](game--characters.md) | 427 | 257739289 |
+| [game/characters](game--characters.md) | 463 | 261540029 |
 | [game/flora](game--flora.md) | 2 | 1101981 |
 | [game/icons](game--icons.md) | 3 | 81408 |
 | [game/images](game--images.md) | 18 | 1747676 |
@@ -39,7 +39,7 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [source](source.md) | 7 | 66653 |
 | [source/characters](source--characters.md) | 28 | 306810519 |
 | [source/flora](source--flora.md) | 1 | 29263660 |
-| [source/main](source--main.md) | 329 | 17439505 |
+| [source/main](source--main.md) | 329 | 17439704 |
 | [source/models](source--models.md) | 1 | 4269908 |
 | [source/soundtrack](source--soundtrack.md) | 4 | 115722 |
 | [tests](tests.md) | 223 | 2394814 |
@@ -51,9 +51,9 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [tools/cheto](tools--cheto.md) | 1 | 10198 |
 | [tools/cloth](tools--cloth.md) | 1 | 16081 |
 | [tools/craft](tools--craft.md) | 1 | 11267 |
-| [tools/creator](tools--creator.md) | 22 | 202467 |
+| [tools/creator](tools--creator.md) | 22 | 202522 |
 | [tools/dragon-tree](tools--dragon-tree.md) | 1 | 11404 |
-| [tools/hair](tools--hair.md) | 38 | 460770 |
+| [tools/hair](tools--hair.md) | 38 | 460940 |
 | [tools/hands](tools--hands.md) | 1 | 43155 |
 | [tools/keilan](tools--keilan.md) | 6 | 132527 |
 | [tools/leads](tools--leads.md) | 384 | 5858708 |
@@ -67,4 +67,4 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [tools/scripts](tools--scripts.md) | 21 | 397870 |
 | [tools/wear](tools--wear.md) | 27 | 1513194 |
 | [validation](validation.md) | 29 | 1534904 |
-| **Total** | **3492** | **1422360998** |
+| **Total** | **3528** | **1426162270** |

@@ -199,7 +199,7 @@
 | [source/main/055zzz7d-dress.js](../../../source/main/055zzz7d-dress.js) | 147570 |
 | [source/main/055zzz7e-hair-set.js](../../../source/main/055zzz7e-hair-set.js) | 9866 |
 | [source/main/055zzz7f-made-person.js](../../../source/main/055zzz7f-made-person.js) | 115312 |
-| [source/main/055zzz7g-made-draw.js](../../../source/main/055zzz7g-made-draw.js) | 78343 |
+| [source/main/055zzz7g-made-draw.js](../../../source/main/055zzz7g-made-draw.js) | 78542 |
 | [source/main/055zzz7h-creator.js](../../../source/main/055zzz7h-creator.js) | 136177 |
 | [source/main/055zzz7i-creator-pages.js](../../../source/main/055zzz7i-creator-pages.js) | 78363 |
 | [source/main/055zzz7j-heirs-face.js](../../../source/main/055zzz7j-heirs-face.js) | 41216 |

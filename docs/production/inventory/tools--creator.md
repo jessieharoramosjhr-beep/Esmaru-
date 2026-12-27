@@ -6,7 +6,7 @@
 |---|---:|
 | [tools/creator/README.md](../../../tools/creator/README.md) | 3147 |
 | [tools/creator/bare.py](../../../tools/creator/bare.py) | 10792 |
-| [tools/creator/beards.py](../../../tools/creator/beards.py) | 7100 |
+| [tools/creator/beards.py](../../../tools/creator/beards.py) | 7155 |
 | [tools/creator/brows.py](../../../tools/creator/brows.py) | 7200 |
 | [tools/creator/check.py](../../../tools/creator/check.py) | 10034 |
 | [tools/creator/join.py](../../../tools/creator/join.py) | 4686 |
