@@ -175,8 +175,9 @@
 | [tests/standing.cjs](../../../tests/standing.cjs) | 16559 |
 | [tests/step-clock.js](../../../tests/step-clock.js) | 2383 |
 | [tests/stone-check.cjs](../../../tests/stone-check.cjs) | 4275 |
+| [tests/story-mateo.cjs](../../../tests/story-mateo.cjs) | 11618 |
 | [tests/story-replay-more.cjs](../../../tests/story-replay-more.cjs) | 7052 |
-| [tests/story-replay.cjs](../../../tests/story-replay.cjs) | 13008 |
+| [tests/story-replay.cjs](../../../tests/story-replay.cjs) | 13095 |
 | [tests/story-start.cjs](../../../tests/story-start.cjs) | 7470 |
 | [tests/story.cjs](../../../tests/story.cjs) | 11784 |
 | [tests/strays-closeup.cjs](../../../tests/strays-closeup.cjs) | 2120 |
