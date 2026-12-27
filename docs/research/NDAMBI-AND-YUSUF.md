@@ -144,7 +144,8 @@ Why it fits the story:
   raids there may well have taken both. **[G]** The captives of the first Portuguese raids spoke Azenegue, an Amazigh language. **[S*]** [30] **No count of Arabs and Amazigh among the captives was found. Gap.**
 - **Enslavers:** Granada held Christian captives, and Africans brought over the Sahara by merchants. **[S*]** [31] Muslims were not supposed to enslave Muslims, so they bought or took others. **[S*]** [31]
 - **In the game:** being enslaved doesn't make Yusuf's country innocent, and his country's wrongs don't make what was done to him less. Nobody is an enslaver by blood: it was people with money and power, in Castile, Portugal, Granada and in the Ndasaro
-  lords' own courts (Mainland Peoples brief). **Not decided, Jessie's:** whether Yusuf's family ever held anybody, and whether he and Ndambi speak of it. **[G]**
+  lords' own courts (Mainland Peoples brief). **[J]** Jessie, 27 Dec 2026: Yusuf's family held somebody enslaved back in Granada, and Ndambi finds out later. How she finds out is in the draft script [The Names on the List](../scripts/mateo/ash-vale/the-names-on-the-list/README.md).
+- **The girl in his father's house [G]:** called Mubaraka by his father, from across the desert, about eight, carried the water. Enslaved women from across the Sahara did the housework in Nasrid Granada from the 1200s to the 1400s. **[S*]** [32] Enslaved women's names on record in al-Andalus were often plain words with a pleasant meaning. **[S*]** [33] That a girl was called Mubaraka is our choice; no such name was found in a record. **Gap.**
 
 Jessie picks who is Ndambi and who is Yusuf; the others are other people from the same two places, for the ship, the port and later. Nobody's likeness, any of them. `tools/people/measure.py` holds each against the studies: all lie within about two
 spreads on every point but one (the men's lips measure fuller than the Spanish study's, whose way of measuring gives 13 mm for both lips together; Mateo's and Gil's do too). **[G]**
@@ -199,5 +200,7 @@ Lost at sea and short of water: dry split lips, sunken eyes, salt in the hair an
 29. Beni Hassan: <https://en.wikipedia.org/wiki/Beni_Ḥassān>. An encyclopedia, no study read.
 30. Antão Gonçalves, after Zurara's chronicle: <https://en.wikipedia.org/wiki/Antão_Gonçalves>. The chronicle itself would not open.
 31. Read only in a search summary: the Alhambra's page on enslaved Black women, <https://www.alhambra-patronato.es/wp-content/uploads/2025/05/AL-EN-FEM_Esclavas-negras.pdf>; R. González Arévalo, 2014, on captivity in Granada, <https://digibug.ugr.es/handle/10481/95839>; <https://en.wikipedia.org/wiki/Slavery_in_al-Andalus>
+32. Patronato de la Alhambra, *Esclavas negras* (AL EN FEM), https://www.alhambra-patronato.es/wp-content/uploads/2025/05/AL-EN-FEM_Esclavas-negras.pdf (search summary; the page could not be opened).
+33. Women's names from al-Andalus, after Manuela Marín, https://s-gabriel.org/names/juliana/alandalus/femism.html (search summary).
 
 **Not reached yet:** Weiditz's own drawings (the picture server refused us), Foreman's guide in full, Franco Silva's book, Valentim Fernandes and Pacheco Pereira on the Senegal.

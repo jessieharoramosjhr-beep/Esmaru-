@@ -1,6 +1,6 @@
 # A second ship, right behind Mateo's
 
-**Nothing built.** The idea is Jessie's, 27 December 2026, and Jessie asked for the briefs to be read first. This page says what they hold and what follows. **[J]** said by Jessie · **[S]** in the briefs or the code · **[G]** proposed, waiting for a yes.
+**Nothing built.** A first draft of the script is [The Names on the List](scripts/mateo/ash-vale/the-names-on-the-list/README.md) (27 December), for Jessie to read. The idea is Jessie's, 27 December 2026, and Jessie asked for the briefs to be read first. This page says what they hold and what follows. **[J]** said by Jessie · **[S]** in the briefs or the code · **[G]** proposed, waiting for a yes.
 
 ## The idea
 The Castilians already know of the island, so a ship comes in directly behind Mateo's, the day after. It brings the first settlers and about four enslaved people, who are characters with a story and not background.
@@ -25,7 +25,12 @@ So the ship sailed to be right behind Mateo's and lost its way. The lines alread
 
 **[J]** Ndambi and Yusuf come on this ship, not on Mateo's: "I like the second day, or they come the day after. You should start creating their models and their clothing as well. Do research, make sure that it's extensive and respectful." Research: [research/NDAMBI-AND-YUSUF.md](research/NDAMBI-AND-YUSUF.md).
 
+**[J]** Jessie, 27 December 2026: Yusuf's family held somebody enslaved in Granada, and Ndambi finds out later.
+
+**[S*]** (search summaries) The crossing from the mouth of the Guadalquivir took about six days by one sailing guide; pilots worked out their place by course and speed, and the error grew until they sighted land; fog was common near the islands. The links are in the script's README. **Gap:** nothing was found on how water was shared out aboard.
+
 ## Proposed [G]
+The draft script uses all six. What it adds, and what needs Jessie's yes, is listed in its README.
 1. **It shows that they were lost.** More days at sea than the water was meant for: cracked lips, salt on the clothes, somebody carried ashore, fewer people than on the list. The clothes are the most worn of any ship's.
 2. **Those who were held had the least of the water.** It is told by them, in few words, and never staged as a spectacle.
 3. **It is a danger to Mateo.** Somebody aboard could have known the real Don Álvaro. (The ship's master who did is in the unapproved script *What Did He Say*.)
@@ -36,6 +41,7 @@ So the ship sailed to be right behind Mateo's and lost its way. The lines alread
 **[J]** Hesa and Tavi are not among the four: "they are from the original people, not from the enslaved groups that we made up." They came on Mateo's own ship and have their own story ([THE-SISTERS.md](THE-SISTERS.md)).
 
 ## Before anything is built
+- Jessie reads the draft script and says what stays.
 - Jessie decides: who holds the four if the player holds nobody, and who the two new people are.
 - Models, coiled hair and clothes for these peoples do not exist yet ([ARRIVALS-NOTES.md](ARRIVALS-NOTES.md)).
 - Research to do: how ships missed the Canaries (current, wind, haze) and what they did then; what a caravel crossing with captives in the 1490s was like; who in the conquest-era Canaries held people, by the records; Granadans sold after Málaga fell in 1487.

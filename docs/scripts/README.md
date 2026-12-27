@@ -34,6 +34,12 @@ The new ones are made by `tools/scripts/voice_script.py` from `tools/scripts/mis
 |---|---|---|
 | [Feet to the Sea](open/feet-to-the-sea/) | Whenever you bury somebody at Himal. **A draft to discuss** (Jessie, 25 Dec) | 51 to record |
 
+## Mateo, whichever route
+
+| Script | When | Voices |
+|---|---|---|
+| [The Names on the List](mateo/ash-vale/the-names-on-the-list/) | the day after the opening chapter: the ship that got lost comes in, with Ndambi and Yusuf. Two later scenes between them. **A draft to discuss** (Jessie, 27 Dec) | 119 to record, laid out for a phone; Castilian, Saro, Tálo, Hiromb and Keilan |
+
 ## Mateo, the freed route, in story order
 
 Scripts only; none of these is built, and each waits for Jessie's read.

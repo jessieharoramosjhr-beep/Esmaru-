@@ -211,7 +211,7 @@ def word_file(M, path, shots):
     for kind, v in M.body:
         if kind != 'say': P(kind, v); continue
         l = M.lines[v]; p = D.add_paragraph(style='Dialogue'); p.paragraph_format.keep_together = True
-        r = p.add_run(f"{l['who'].upper()} — {l['lang']} ({l['note']})"); r.bold = True
+        r = p.add_run(f"{l['who'].upper()} — {l['lang']}" + (f" ({l['note']})" if l['note'] else '')); r.bold = True
         if l['keilan']: r.add_break(); p.add_run(bare(l['keilan']))
         r = p.add_run(); r.italic = True; r.font.size = Pt(11); r.add_break(); r.add_text(l['english'])
         r = p.add_run(); r.font.size = Pt(9); r.add_break()
