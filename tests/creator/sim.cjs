@@ -31,7 +31,11 @@ module.exports=(o,ROOT,SRC)=>{
   w.eval(`(()=>{const S={volume:0,quality:1};const CAS={on:false};let inMenu=true,paused=true,camEx=0,camEy=0,camEz=0;const cv=document.querySelector('#gl');cv.width=${o.w};cv.height=${o.h};const gl=window.__gl||new Proxy({},{get:(t,k)=>/^[A-Z_0-9]+$/.test(String(k))?1:()=>({})}),quadBuf=window.__quad||{};let on=[];function enableAttrs(...l){if(!window.__gl)return;for(const i of on)if(!l.includes(i))gl.disableVertexAttribArray(i);for(const i of l)gl.enableVertexAttribArray(i);on=l}function restoreProgE(){}function mkProg(a,b){return window.__mk?window.__mk(a,b):{p:{},u:{},a:{}}}
     ${line('function persp(')}\n${line('function mmul(')}\n${viewm}\n${body}\nconst HU={cache:new Map(),res:1};function disposeHumanMesh66(){}let drawHumanMesh=function(){window.__draws=(window.__draws||0)+1};let renderCAS=()=>{},casPad=()=>false,casClose=()=>{},postLvl=()=>0,padGet=()=>${o.pad?'window.__pad':'null'};const rumble=()=>{},setHud=()=>{},PAD={idx:0,on:true},P={};const MHMAP=${/const MHMAP=(\[\[.*?\]\]);/.exec(old)[1]};
     const castDNA112=(id,x)=>({castId:id,sex:x,frame:.1,height:.5,fat:.35,fit:.4,legs:.5,shoulders:.5,chest:.5,hips:.5,headL:.5,hair:3,_v:1,uid:9});const playerDNA=()=>castDNA112('x','f');
+    // The island-born fixture needs the island clothing rows, as in creator-pages' isolated kit.
+    const iswFixture = d => d.islandBorn115 ? {L:{top:'band',belt:'dark',skirt:{mat:'rush'}},fem:d.frame<.5,key:'g'+d.uid} : null;
+    let isw117LookOf = iswFixture;
     ${fs.readFileSync(path.join(ROOT,'mh-data.js'),'utf8')}
+;${SRC.pages ? fs.readFileSync(path.join(path.dirname(SRC.pages),'055zzz7s-heir-voice.js'),'utf8') : ''}
 ;${fs.readFileSync(SRC.made,'utf8')}\n${fs.readFileSync(SRC.creator,'utf8')}\n${SRC.pages&&fs.existsSync(SRC.pages)?fs.readFileSync(SRC.pages,'utf8'):''}
     window.__fix111={ev:s=>eval(s)};window.__loop=dt=>{if(CAS.on){casPad(dt);renderCAS()}}})()`);
   const errs=[];const oops=e=>{errs.push(e);console.log('SIM ERROR',String(e&&e.stack||e).slice(0,600))},breathe=()=>new Promise(r=>setImmediate(r));

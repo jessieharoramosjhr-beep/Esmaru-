@@ -5,6 +5,12 @@
 - **Purpose:** bring the remaining heirs' creator onto current main without merging `claude/quirky-shannon-679xsr`. Keep burial, tides, closet and every newer main module.
 - **Founder identity:** already live on main as part 1 of `055zzz7j-heirs-face.js`. This branch adds part 2 (roads, first face, saves, basin) in the same file.
 
+## Checks on the current branch
+
+- The simulated creator passed pad, touch, pages play and heir-roads page with jsdom. The pages simulation now loads the clothing fixture, page code and voice code. The simulation cannot check screen positions.
+- In Chromium the first phone screen hid two buttons. The burn animation registers a global percentage named `--b`. It invalidated the creator’s length and moved the choices below the screen. The creator now has its own bottom inset. A 390 × 844 layout probe puts the last button at y 776–820. Rerun the complete browser tests including the controller timeout on the first choice.
+- Browser tests use a single graphics queue. The first daughter test showed her own body in eight frames. The rest of the save and child checks, the lighting bake, world proof and controller run remain in progress. Do not open the live gate yet.
+
 ## Files
 
 - New modules: `055zzz7f-made-person.js`, `055zzz7g-made-draw.js`, `055zzz7h-creator.js`, `055zzz7i-creator-pages.js`, `055zzz7s-heir-voice.js` (heir-voice moved off `055zzz7k` and `055zzz7q`: wear and body joints keep those numbers).

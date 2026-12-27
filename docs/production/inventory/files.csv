@@ -42,7 +42,7 @@ docs/FIRST-ENCOUNTER.md,docs,17170,60e1f143a3900ba18987d8589819c5d8cee9f758
 docs/HAIR-AND-LOSS.md,docs,7774,824704c8bea96d89616c57505b19a3c83ee54ff1
 docs/HANDOFF-LIVE.md,docs,188618,c8b7c6fc4df4332bb32de3cf59f3443aeecd8aaf
 docs/HANDS.md,docs,8258,42370c473651fd1a9a7000243ace6c4e5633234b
-docs/HEIR-CREATOR-HANDOFF.md,docs,3555,c3e1fbca11d00c016d60f1e4aaeaf5ec49f0588b
+docs/HEIR-CREATOR-HANDOFF.md,docs,4432,7e13e648440a6d1037e379ac0c69a67d6be307fa
 docs/HEIR-CREATOR.md,docs,6103,8e3d1c3751419da0cbea5a5351a9ebc300f1624b
 docs/INVASIVES.md,docs,10751,17d9b9ee4ee83da9ccddc3ba346824ef5f07b134
 docs/IPHONE.md,docs,8964,f96f2db85b5ca18855802792ad40eb2405afd96b
@@ -315,7 +315,7 @@ docs/scripts/open/feet-to-the-sea/Esmaru_Feet_to_the_Sea_Playable_Scene_and_Voic
 docs/scripts/open/feet-to-the-sea/README.md,docs/scripts,2123,4e901b5aced46cf3e3af7cf7e29f11bdd2ebf900
 docs/scripts/open/feet-to-the-sea/dialogue.md,docs/scripts,7783,72f982d2e3aa3fa864899e24525ce169600d0d3a
 docs/scripts/open/feet-to-the-sea/elevenlabs.md,docs/scripts,20027,e3009bd3ecbe07b3c1c11c8b29bbc7ee59b9065c
-docs/unfinished-work.md,docs,15803,ae8145b1682f5e4c47cd048744b33d0bf2b2db02
+docs/unfinished-work.md,docs,15754,9a4027800f413d2ff0380d5877cd6e00965457bc
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
 game/audio/READ-ME.txt,game/audio,680,71571d15471c92dc8662b088adc783691a3705e8
 game/audio/amb/MANIFEST.json,game/audio/amb,17279,48549f1831865352721cb38a1ab4a3ccdf040efb
@@ -1208,7 +1208,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,13463409,1fcdf553d214856232d4ddbb344371f33ab996b9
+game/hollow-hearth.js,game,13463552,2f6a7d8de8fbc71bf3e0178194880bd1a4cc483b
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -2367,7 +2367,7 @@ source/main/055zzz7d-dress.js,source/main,147349,6ee1ee1b381336e47a51f371b2d3a67
 source/main/055zzz7e-hair-set.js,source/main,9866,9d2450878f8c5ba1eebb395c9824ae4e5652ecbf
 source/main/055zzz7f-made-person.js,source/main,115312,a643a81c8463cec0f481955ad16b65b2c1466ddc
 source/main/055zzz7g-made-draw.js,source/main,77669,20840bb4209468f9eb78f1b6616baaba9168d4b4
-source/main/055zzz7h-creator.js,source/main,135569,bd1b2d8d5539e69cea7bf2b53c08c245c235cbb9
+source/main/055zzz7h-creator.js,source/main,135712,a7bbfe0fe7d2e2c1f8ef72a511fad292a1e108b6
 source/main/055zzz7i-creator-pages.js,source/main,78219,87e482c1de19cc0b18b4ef087fa4950094168ca4
 source/main/055zzz7j-heirs-face.js,source/main,41216,0f69b2d7b4acfd3761663d1ad50eee7daab61bc2
 source/main/055zzz7k-wear.js,source/main,63756,cde4218f09c442ca8ce35d46e879c2e715bc230d
@@ -2551,11 +2551,11 @@ tests/controller-gravity.cjs,tests,6567,4de3627e1e6eb2e5ebb1a0199056c6733835f0b5
 tests/controller-resume.cjs,tests,5031,1d991bdb83edb0a8d8d4c002f08f1151a6856f75
 tests/controller-world-fixes.cjs,tests,15638,48606c376e0beb183befb5697c07b4670219fa1b
 tests/creator-pad.cjs,tests,12291,2881659d73f89d45392e8b1b14681375c53bb625
-tests/creator-pages.cjs,tests,38933,3770c24efd82beff15c2cbd2e901d833532a9c98
+tests/creator-pages.cjs,tests,38960,887606cfd94e0007bcef5a027657f546c4e81515
 tests/creator-tiles.cjs,tests,8194,4fc20d73ac840acc3b741d270dcdb49a841b9ece
 tests/creator-touch.cjs,tests,10393,bd04b2f86694e788bf5f98f28942953a15fe5455
-tests/creator/kit.cjs,tests,6732,06b38d226e09097afb6c264c4825f1ee6f592557
-tests/creator/sim.cjs,tests,13932,99a5cb59bfb22ca9da180f3ce315d6e899f0d7fb
+tests/creator/kit.cjs,tests,6811,fdc3df816e2cdd3c5c3141f6cb56e43d91ffcc70
+tests/creator/sim.cjs,tests,14301,9f5c8a7f159fde267faa5f6de48c10e8fa98ec0b
 tests/creator/stand-in.js,tests,4694,b7a77a81e639f6a82dcaefbb3e57a1bb1384c349
 tests/day-rates.cjs,tests,1560,a539adb5cd13b86cc0dce38e07e03c2f587a5efa
 tests/death-save.cjs,tests,12133,53561a9baac608134283a78d7d42653307db33f3

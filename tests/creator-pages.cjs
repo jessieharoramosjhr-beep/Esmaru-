@@ -176,7 +176,7 @@ async function real(K,modes){
     for(const [w,g] of half(W)){await set(T,(r,d,a)=>{if(a)d.wear16=a;else delete d.wear16},g);for(const t of [20,170]){await look(T,{near:'body',turn:t,light:'door'},8);await T.wait(700);list.push(await snapAt(T));words.push(w)}}
     await sheet(T,list,6,'clothes'+(HALF||''),words);eq(await faults(T),[],'clothes: no fault');await T.ctx.close()}
 }
-(async()=>{const args=process.argv.slice(2),deep=['play','tones','styles','bodies','clothes'].filter(m=>args.includes(m));if(deep.length){clearTimeout(kill);if(!process.env.SIM)process.env.REAL='1';process.env.OUT=OUT;const K=require('./creator/kit.cjs');return K.main(()=>real(K,deep))}
+(async()=>{const args=process.argv.slice(2),deep=['play','tones','styles','bodies','clothes'].filter(m=>args.includes(m));if(deep.length){clearTimeout(kill);if(!process.env.SIM)process.env.REAL='1';else process.env.PAGES=SRC;process.env.OUT=OUT;const K=require('./creator/kit.cjs');return K.main(()=>real(K,deep))}
   const browser=await chromium.launch({channel:'chromium',args:ARGS});
   try{await kit(browser)}catch(e){console.log('FAIL',String(e&&e.stack||e).slice(0,1600));process.exitCode=1}finally{clearTimeout(kill);await browser.close()}
 })();

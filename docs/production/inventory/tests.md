@@ -46,11 +46,11 @@
 | [tests/controller-resume.cjs](../../../tests/controller-resume.cjs) | 5031 |
 | [tests/controller-world-fixes.cjs](../../../tests/controller-world-fixes.cjs) | 15638 |
 | [tests/creator-pad.cjs](../../../tests/creator-pad.cjs) | 12291 |
-| [tests/creator-pages.cjs](../../../tests/creator-pages.cjs) | 38933 |
+| [tests/creator-pages.cjs](../../../tests/creator-pages.cjs) | 38960 |
 | [tests/creator-tiles.cjs](../../../tests/creator-tiles.cjs) | 8194 |
 | [tests/creator-touch.cjs](../../../tests/creator-touch.cjs) | 10393 |
-| [tests/creator/kit.cjs](../../../tests/creator/kit.cjs) | 6732 |
-| [tests/creator/sim.cjs](../../../tests/creator/sim.cjs) | 13932 |
+| [tests/creator/kit.cjs](../../../tests/creator/kit.cjs) | 6811 |
+| [tests/creator/sim.cjs](../../../tests/creator/sim.cjs) | 14301 |
 | [tests/creator/stand-in.js](../../../tests/creator/stand-in.js) | 4694 |
 | [tests/day-rates.cjs](../../../tests/day-rates.cjs) | 1560 |
 | [tests/death-save.cjs](../../../tests/death-save.cjs) | 12133 |

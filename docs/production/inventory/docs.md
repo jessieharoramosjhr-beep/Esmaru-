@@ -35,7 +35,7 @@
 | [docs/HAIR-AND-LOSS.md](../../HAIR-AND-LOSS.md) | 7774 |
 | [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 188618 |
 | [docs/HANDS.md](../../HANDS.md) | 8258 |
-| [docs/HEIR-CREATOR-HANDOFF.md](../../HEIR-CREATOR-HANDOFF.md) | 3555 |
+| [docs/HEIR-CREATOR-HANDOFF.md](../../HEIR-CREATOR-HANDOFF.md) | 4432 |
 | [docs/HEIR-CREATOR.md](../../HEIR-CREATOR.md) | 6103 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
@@ -92,4 +92,4 @@
 | [docs/WOUNDS.md](../../WOUNDS.md) | 14867 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 15803 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 15754 |
