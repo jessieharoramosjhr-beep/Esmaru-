@@ -10,11 +10,18 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
   steps) and Two Steps Out (The Goat Cliffs). Each replays from a copy of the player's own world kept at the first save
   in that step (IndexedDB `esmaru-story16`). Fixed on the way: a name clash that stopped the build; a save by hand in
   any replay (the shortcuts hub, 048) made a saved moment for slot 7; the pause layout (036) hid the replay buttons
-  under "More". Pad: `story-mateo` PASS, `story-replay` PASS, `story` ALL PASS. `story-steps` (Two Steps Out) in work.
+  under "More"; a kept mission started from the title was silently thrown away (the title world drops every write).
+  Pad: `story-mateo`, `story-steps` (Two Steps Out), `story-replay` PASS; regressions `story`, `eagle-eye`,
+  `dragon-tree`, `smooth-frame` ALL PASS. Ready for Jessie; main is fast-forwarded only when asked. Briefs page
+  written (`tools/briefs/update-2026-12-27i-story-night.json`), to apply with `lead_page.py` once it is on main.
   Read `docs/STORY-REPLAY.md`.
 - **`claude/night-look-41` (work sheet 41):** `055zzzzz3b-night-look.js` (NIGHTLOOK16): through Lisuna's night the colour
   drains, the fog comes in and her heartbeat pulses the edges, a look per part, including the 24 Dec chase.
-  `tests/night-look.cjs` PASS on the pad. Read `docs/NIGHT-LOOK.md`.
+  `tests/night-look.cjs` and `smooth-frame` PASS on the pad. `night-eyes` stalls after the caught scene in the
+  software browser, on main too and with the look off. Read `docs/NIGHT-LOOK.md`.
+- **Work sheet 43 (Aulinai's Pale movement):** already done on main by the movement session (`055zzzzzzd-pale-body.js`).
+- **Next for this pair of branches:** 42, the crawl rig on a steep bank (knees sink across a slope; the hip roll `HROLL`
+  is off in `055zzzzz2`); a debug-only copy is in the agent worktree `agent-a14638a8b1490e559` (not pushed).
 
 ## Movement: walking, running, standing, swimming, wading, 27 Dec · 1.14.14
 
