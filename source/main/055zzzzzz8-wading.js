@@ -20,7 +20,7 @@ HH.wading16 = (() => {
   API.slow = v => {
     if (!API.on || SW119.surf == null) return P.inWater ? .55 : 1; const d = API.depth(); if (d < .04 || SW119.swim) return 1;
     const D = min(d, 1.35), r = min(1, max(0, (v - 1.9) / .7)), k = (1 - r) * max(.42, (.64 - .25 * D) / .64) + r * max(.22, (1.28 - .85 * D) / 1.28);
-    return min(k, max(.75, 8.8 * exp(-2.3 * D)) / max(.1, v));   /* the drag grows with the square of the speed, so however hard you run the water sets a limit: about 5.5 m/s at the shin, 3 at the knee, 1 at the waist [G] */
+    return min(k, max(1.05, 8.8 * exp(-2.3 * D)) / max(.1, v));   /* the drag grows with the square of the speed, so however hard you run the water sets a limit: about 5.5 m/s at the shin, 3 at the knee, 1 at the waist [G] */
   };
   /* how deep anybody stands, asked by their walk (055zzzzzz1) as they come near; looked up six times a second */
   const WET = new Map();
