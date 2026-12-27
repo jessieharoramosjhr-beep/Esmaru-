@@ -300,10 +300,10 @@
 | [game/characters/parts/tiles-chin.jpg](../../../game/characters/parts/tiles-chin.jpg) | 111206 |
 | [game/characters/parts/tiles-ears.jpg](../../../game/characters/parts/tiles-ears.jpg) | 170478 |
 | [game/characters/parts/tiles-eyes.jpg](../../../game/characters/parts/tiles-eyes.jpg) | 166410 |
-| [game/characters/parts/tiles-face.jpg](../../../game/characters/parts/tiles-face.jpg) | 249530 |
-| [game/characters/parts/tiles-forehead.jpg](../../../game/characters/parts/tiles-forehead.jpg) | 159323 |
+| [game/characters/parts/tiles-face.jpg](../../../game/characters/parts/tiles-face.jpg) | 235137 |
+| [game/characters/parts/tiles-forehead.jpg](../../../game/characters/parts/tiles-forehead.jpg) | 199199 |
 | [game/characters/parts/tiles-hair.jpg](../../../game/characters/parts/tiles-hair.jpg) | 195908 |
-| [game/characters/parts/tiles-head.jpg](../../../game/characters/parts/tiles-head.jpg) | 233578 |
+| [game/characters/parts/tiles-head.jpg](../../../game/characters/parts/tiles-head.jpg) | 253705 |
 | [game/characters/parts/tiles-jaw.jpg](../../../game/characters/parts/tiles-jaw.jpg) | 83937 |
 | [game/characters/parts/tiles-mouth.jpg](../../../game/characters/parts/tiles-mouth.jpg) | 141682 |
 | [game/characters/parts/tiles-nose.jpg](../../../game/characters/parts/tiles-nose.jpg) | 122172 |

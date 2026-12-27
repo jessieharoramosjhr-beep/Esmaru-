@@ -8,7 +8,7 @@ Her later answers of the same day win over older plans: look-alikes built by han
 
 - A child heir, a new person, A Life on the Island, a free world and Creative all open the same page, once, at the water. The founder and people of the cast keep their own faces.
 - The first face is a mix: two features of the mother, two of the father, the rest from others, never one whole person. "Stir the water" deals another mix. A chosen part stays when the water is stirred.
-- Each part (face shape, head shape, forehead, brows, eyes, ears, cheeks, nose, mouth, jaw, chin, hair) is a row of photos. No photo shows a whole face. No photo carries a name.
+- Each part (face shape, head shape, forehead, brows, eyes, ears, cheeks, nose, mouth, jaw, chin, hair) is a row of photos. Whole-head views show an anonymous composite. The other photos isolate one feature. No photo carries a name.
 - A part can be pulled with the ring beside the face, or with the same shapes as sliders. What a hand picks is never nudged.
 - Skin, hair, body, clothes and voice are pages of their own. Under 18 there is no Body page. Beards come from 16, and only when the beard files are in (`parts.json` `beards`).
 - Until the heir's first sleep the basin at home offers the whole face again. After that, hair and beard only.
@@ -51,6 +51,7 @@ Tools: `tools/creator/tiles.cjs`, `tiles-lab.js`, `tiles-words.json`. Test: `tes
 - The lens stands 1.2 m away. [S] Ward and others 2018, "Nasal Distortion in Short-Distance Photographs".
 - After each photograph, an eye together with a mouth, or more than 30 in a hundred of the face, and the picture is refused. Face shape and hair, and the shapes h1 to h8 of head shape, are photographed on the averaged head, which is nobody. [G]
 - Forehead, cheeks, nose, jaw and chin are framed close enough that the watchman lets them pass: the forehead sits above the eyes, the cheek is the cheek alone, the jaw and chin leave the neck out. Face-shape photos are lit so the averaged head can be read, and the shoulders are left out of those pictures; hair photos leave the shoulders out as well.
+- [G] Face, head and forehead views share a fixed exposure per row, with a gentle roll-off in highlights. Check both angles at selection size and keep each JPEG under 250 KB.
 - Each photo has a line that tells what is seen: no names, no praise.
 
 ## Into the picture

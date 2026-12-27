@@ -26,6 +26,9 @@ async function open(browser,url='/index.html',view={width:480,height:300},stand=
   const until=async(s,what,ms=90000)=>{const t=Date.now();for(;;){const v=await ev(`(()=>{try{return ${s}}catch(_){return false}})()`);if(v)return v;if(Date.now()-t>ms){console.log('  what stands there: '+await ev(WHERE).catch(e=>e.message));throw Error('waited in vain for '+what)};await page.waitForTimeout(400)}};
   await page.goto('http://127.0.0.1:'+server.address().port+url,{timeout:120000});
   await page.waitForFunction(()=>!document.getElementById('boot110')&&document.querySelector('#screen button')&&window.__fix111,null,{timeout:120000});
+  // The founder and old-save tests need a world from before the editor was offered.
+  // Use only a runtime switch so the same saved world can exercise the basin later.
+  if(!stand)await ev('HEIRFACE16.live=false;0');
   return {ctx,page,errors,ev,until}}
 
 /* The page itself is not tested here (tests/creator-pad.cjs, heirs-creator.cjs): a stand-in answers in its place after a second and a half, with
@@ -62,7 +65,9 @@ const SAME=['frame','height','headW','headL','jaw','chin','browThick','browY','n
 const near=(a,b)=>SAME.filter(k=>Math.abs((a[k]??.5)-(b[k]??.5))>1e-6),rgb=(a,b)=>Array.isArray(a)===Array.isArray(b)&&(!a||a.every((v,i)=>Math.abs(v-b[i])<.002));
 async function drawn(g){ // third person, some pictures of the heir in the world: is it his body that is drawn?
   return g.ev(`(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));for(let i=0;i<20&&(inMenu||CINE84.on);i++){for(const b of [...document.querySelectorAll('#hr3madeOk,#hr3YearsOk')])b.click();if(CINE84.on)cine84Stop('test');await w(300)}
-    S.camera63='third';const a=ALVARO_MESH.draws,p=CAMERA63.draws;for(let i=0;i<60&&CAMERA63.draws-p<8;i++){if(CINE84.on)cine84Stop('test');S.camera63='third';S.viewmodel=true;if(i%6===5){P.yaw+=.9;P.pitch=-.35}/* a wall behind them pushes the camera into their head: turn */await w(250)}return {his:ALVARO_MESH.draws-a,pictures:CAMERA63.draws-p,why:CAMERA63.draws-p<8?{third:thirdPerson63(),dist:CAMERA63.dist,indoors:!!IN.on,look:!!CAS.on,menu:inMenu,paused,run:running}:0}})()`)}
+    S.camera63='third';const a=ALVARO_MESH.draws,p=CAMERA63.draws;for(let i=0;i<60&&CAMERA63.draws-p<8;i++){if(CINE84.on)cine84Stop('test');S.camera63='third';S.viewmodel=true;if(i%6===5){P.yaw+=.9;P.pitch=-.35}/* A wall behind them pushes the camera into their head. Turn, then wait for a frame even on a slow renderer. */
+      if('__treePaint' in window)window.__treePaint=true;
+      await Promise.all([w(250),new Promise(r=>requestAnimationFrame(r))])}return {his:ALVARO_MESH.draws-a,pictures:CAMERA63.draws-p,why:CAMERA63.draws-p<8?{third:thirdPerson63(),dist:CAMERA63.dist,indoors:!!IN.on,look:!!CAS.on,menu:inMenu,paused,run:running}:0}})()`)}
 async function portrait(g,name){ // from the front, dressed, in the look panel the game has today
   await g.ev(`(()=>{for(const b of [...document.querySelectorAll('#hr3madeOk,#hr3YearsOk')])b.click();if(typeof CINE84!=='undefined'&&CINE84.on)cine84Stop('test');openCAS(holderPlayer(),{limited:true});CAS.focus='body';return 0})()`).catch(()=>{});
   await g.page.setViewportSize({width:900,height:600});await g.page.waitForTimeout(3500);await g.page.screenshot({path:path.join(OUT,name+'.jpg'),type:'jpeg',quality:88,timeout:90000}).catch(e=>console.log('  no picture: '+e.message.split('\n')[0]));
@@ -84,11 +89,11 @@ async function heirPart(browser,name,answers,sex){
   herself(q,kid,name,sex);const d=await drawn(g);ok(d.his===0&&d.pictures>=8,name+': '+d.pictures+' pictures of the heir in the world and '+d.his+' of them his body'+(d.why?' '+JSON.stringify(d.why):''));
   await portrait(g,name);await save(g);q=await again(g);console.log('  loaded again',sec());herself(q,kid,name+', saved and loaded',sex);
   await keepWorld(g,name,kid);
-  ok(!g.errors.length,name+': no page errors');return {g,kid}}
+  ok(!g.errors.length,name+': no page errors');await g.ctx.close()}
 /* a world with an heir in it takes two minutes to make: the parts daughter and son leave theirs for the parts that begin with one (outside the repo) */
 const WORLDS=process.env.WORLDS||path.join(require('node:os').tmpdir(),'heir-roads');
 async function keepWorld(g,name,kid){fs.mkdirSync(WORLDS,{recursive:true});const d=await g.page.evaluate(()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^hh_/.test(k)&&k!=='hh_settings')o[k]=localStorage.getItem(k)}return o});fs.writeFileSync(path.join(WORLDS,name+'.json'),JSON.stringify(d));if(kid)fs.writeFileSync(path.join(WORLDS,name+'-born.json'),JSON.stringify(kid));console.log('  world kept: '+name+', '+Math.round(JSON.stringify(d).length/1024)+' KB')}
-async function world(browser,name,mode='done',stand=true){const f=path.join(WORLDS,name+'.json');if(!fs.existsSync(f)){console.log('  no world '+name+' yet: making it');const r=await heirPart(browser,name,...KINDS[name]);await r.g.ctx.close()}
+async function world(browser,name,mode='done',stand=true){const f=path.join(WORLDS,name+'.json');if(!fs.existsSync(f)){console.log('  no world '+name+' yet: making it');await heirPart(browser,name,...KINDS[name])}
   const g=await open(browser,'/index.html',undefined,stand);await g.page.evaluate(async([d,m])=>{sessionStorage.mode=m;window.__mode=m;for(const k in d)localStorage.setItem(k,d[k]);await EsmaruStore.flush(8000)},[JSON.parse(fs.readFileSync(f,'utf8')),mode]);
   /* the browser of someone who played this world before: it opens at the world's own size, as again() does, without a resize in the middle */
   await g.page.reload({timeout:120000});await g.page.waitForFunction(()=>!document.getElementById('boot110')&&document.querySelector('#screen button')&&window.__fix111,null,{timeout:120000});await g.ev('startGame(null,true);0');
@@ -136,6 +141,15 @@ async function page(){let has=true;try{require('jsdom')}catch(_){has=false}if(!h
   C.P118.face16.slept=1;got=null;p=H.open('mirror');for(let i=0;i<80&&!got;i++)await new Promise(q=>setTimeout(q,25));ok(got&&JSON.stringify(got.pages)==='["hair"]','after the first sleep: hair and beard only');for(let i=0;i<40;i++){const w=await T.where();if(w&&w.shown&&(w.phase==='edit'||w.phase==='choose'))break;await T.wait(250)}
   const w=await T.where(),names=await tabs();console.log('  the mirror: page '+w.page+', '+w.phase+', tabs '+names.join(' | '));ok(w.phase==='edit'&&w.page==='hair'&&names.length<=1,'it opens on the hair and has no other page');
   e=await ends();e.put(p);await press(X.MENU);await T.wait(900);for(let i=0;i<3&&T.window.eval('!!CREATOR16.now');i++){await press(X.A);await T.wait(700)}r=await e.wait();ok(r&&r.done&&JSON.stringify(C.FAM.dna.face16.parts)===JSON.stringify(d.face16.parts),'and closes with the same face '+JSON.stringify(r));
+  // A younger heir can inherit a face without being offered the adult editor.
+  const teen=person(9710,'m'),holder={get:()=>teen,age:()=>15,name:()=>'Lope de Lerma'};
+  got=null;r=await H.open('again',holder);
+  ok(r.why==='too young'&&!got&&!teen.face16,'at fifteen the editor stays closed');
+  holder.age=()=>17;p=H.open('again',holder);
+  for(let i=0;i<80&&!got;i++)await new Promise(q=>setTimeout(q,25));
+  ok(got&&got.pages.includes('face')&&!got.pages.includes('body'),'at seventeen the face can be changed without an adult body page');
+  e=await ends();e.put(p);await T.wait(800);T.window.eval('CREATOR16.close(false)');r=await e.wait();
+  ok(r&&!r.done&&!teen.face16&&C.FAM.dna.uid===kid.uid,'leaving the page preserves both identities');
   ok(!H.err&&!K.errors.length,'nothing went wrong '+(H.err||'')+K.errors.join(' ').slice(0,200))}
 
 // ---------- without a browser: the first face, "your mother's", and whose features are whose ----------

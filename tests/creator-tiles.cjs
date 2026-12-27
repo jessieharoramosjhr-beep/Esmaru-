@@ -33,10 +33,61 @@ console.log(`files: ${n - bad} of ${n}`);
       /* the watchman: a whole face is refused, and so is an eye with a mouth; a nose passes */
       const c = { px: 96, own: T.own(), light: T.DOOR, who: [givers[0]], shots: [{ on: 'nasion+chin', yaw: 0, mm: 260, shots: 1 }, { on: 'tip', yaw: 0, mm: 95, shots: 1 }, { on: 'nasion+subnas', off: [6, 0, 0], yaw: -1.5, mm: 60, shots: 1 }] }, u = await lab.run('c=>TILELAB.row(c)', c); ok(u.out[0][0].no, 'a whole face is refused: ' + u.out[0][0].no); ok(u.out[0][1].no, 'an eye with a mouth is refused: ' + u.out[0][1].no); ok(!u.out[0][2].no, 'a nose from the side passes ' + u.out[0][2].no);
       /* the photographs themselves */
-      const S = await lab.run(async function (q) { const o = {}; for (const [row, r] of Object.entries(q)) { const i = new Image(); i.src = 'characters/parts/' + r.file; await i.decode(); const p = r.px, c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(i, 0, 0); o[row] = r.views.map((_, y) => r.order.map((_, x) => { const d = g.getImageData(x * p, y * p, p, p).data; let e = 0, m = [0, 0, 0], k = 0; const a = p >> 2, b = p - a, f = []; for (let v = a; v < b; v++) for (let u = a; u < b; u++) { const j = (v * p + u) * 4, l = 4 * d[j + 1] - d[j - 3] - d[j + 5] - d[j + 1 - p * 4] - d[j + 1 + p * 4]; e += l * l; for (let z = 0; z < 3; z++) m[z] += d[j + z]; k++; } for (let v = 0; v < 16; v++) for (let u = 0; u < 16; u++) { let s = 0; for (let w = 0; w < 4; w++) s += d[(((v + .5) * p / 16 | 0) * p + ((u + .5) * p / 16 | 0) + w) * 4 + 1]; f.push(s / 4); } return { sharp: Math.sqrt(e / k), mean: m.map(v => v / k), f }; })); } return o; }.toString(), t);
-      const mid = a => a.slice().sort((x, y) => x - y)[a.length >> 1]; for (const row in S) for (let y = 0; y < S[row].length; y++) { const L = S[row][y], s = L.map(v => v.sharp); console.log(`  ${row} ${t[row].views[y]}: sharp ${Math.min(...s).toFixed(1)} to ${Math.max(...s).toFixed(1)}`); ok(Math.min(...s) > (row === 'face' ? .8 : 1.2), `${row} ${t[row].views[y]}: sharp`);
-        if (row !== 'hair' && row !== 'face') { const lum = L.map(v => v.mean[1]), m = mid(lum); ok(L.every(v => v.mean[0] > v.mean[2] * 1.25), `${row}: brown skin everywhere`); }
-        let near = 1e9, w = ''; for (let a = 0; a < L.length; a++) for (let b = a + 1; b < L.length; b++) { let d = 0; for (let k = 0; k < 256; k++) d += Math.abs(L[a].f[k] - L[b].f[k]) / 256; if (d < near) { near = d; w = t[row].order[a] + ' ' + t[row].order[b]; } } ok(near > (row === 'face' ? .8 : 1.2), `${row} ${t[row].views[y]}: no two alike (nearest ${w}, ${near.toFixed(1)})`); }
+      const S = await lab.run(async function (sheets) {
+        const results = {};
+        for (const [row, r] of Object.entries(sheets)) {
+          const i = new Image();
+          i.src = 'characters/parts/' + r.file;
+          await i.decode();
+          const p = r.px, c = document.createElement('canvas');
+          c.width = i.width;
+          c.height = i.height;
+          const g = c.getContext('2d', { willReadFrequently: true });
+          g.drawImage(i, 0, 0);
+          results[row] = r.views.map((view, y) => {
+            const tiles = r.order.map((id, x) => {
+              const d = g.getImageData(x * p, y * p, p, p).data;
+              let e = 0, k = 0;
+              const m = [0, 0, 0], a = p >> 2, b = p - a;
+              for (let v = a; v < b; v++) for (let u = a; u < b; u++) {
+                const j = (v * p + u) * 4;
+                const l = 4 * d[j + 1] - d[j - 3] - d[j + 5] - d[j + 1 - p * 4] - d[j + 1 + p * 4];
+                e += l * l;
+                for (let z = 0; z < 3; z++) m[z] += d[j + z];
+                k++;
+              }
+              // At tile size a profile can move only a few pixels. Average every 2x2 block
+              // instead of sampling 16 isolated rows that can miss a brow or a chin entirely.
+              const f = new Float32Array(p * p / 4);
+              let n = 0;
+              for (let v = 0; v < p; v += 2) for (let u = 0; u < p; u += 2) {
+                const j = (v * p + u) * 4 + 1, h = j + p * 4;
+                f[n++] = (d[j] + d[j + 4] + d[h] + d[h + 4]) / 4;
+              }
+              return { id, sharp: Math.sqrt(e / k), mean: m.map(v => v / k), f };
+            });
+            // RMS retains local contour changes even when most of the backdrop is identical.
+            let near = Infinity, pair = '';
+            for (let a = 0; a < tiles.length; a++) for (let b = a + 1; b < tiles.length; b++) {
+              const A = tiles[a], B = tiles[b];
+              let sum = 0;
+              for (let z = 0; z < A.f.length; z++) sum += (A.f[z] - B.f[z]) ** 2;
+              const diff = Math.sqrt(sum / A.f.length);
+              if (diff < near) { near = diff; pair = A.id + ' ' + B.id; }
+            }
+            return { view, near, pair, samples: tiles.map(({ mean, sharp }) => ({ mean, sharp })) };
+          });
+        }
+        return results;
+      }.toString(), t);
+      for (const row in S) for (const { view, near, pair, samples } of S[row]) {
+        const sharp = samples.map(v => v.sharp), threshold = row === 'face' ? .8 : 1.2;
+        console.log(`  ${row} ${view}: sharp ${Math.min(...sharp).toFixed(1)} to ${Math.max(...sharp).toFixed(1)}, nearest ${pair} RMS ${near.toFixed(2)}`);
+        ok(Math.min(...sharp) > threshold, `${row} ${view}: sharp`);
+        if (['face', 'head', 'forehead'].includes(row)) ok(samples.every(v => v.mean[1] > 45 && v.mean[1] < 150), `${row} ${view}: readable exposure across the sheet`);
+        if (row !== 'hair' && row !== 'face') ok(samples.every(v => v.mean[0] > v.mean[2] * 1.25), `${row}: brown skin everywhere`);
+        ok(near > threshold, `${row} ${view}: no two alike (nearest ${pair}, ${near.toFixed(2)})`);
+      }
       ok(!lab.errs.length, 'no page errors ' + lab.errs.slice(0, 3)); console.log(`pictures: ${n - had - (bad)} of ${n - had}`);
     } finally { await lab.close(); } }
   console.log(bad ? `creator-tiles: ${bad} of ${n} NOT as they should be` : `creator-tiles: all ${n} hold`); process.exit(bad ? 1 : 0);

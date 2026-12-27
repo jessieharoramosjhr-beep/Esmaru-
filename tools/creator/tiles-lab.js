@@ -193,7 +193,13 @@
       gl.clearColor(.055, .045, .038, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); if (api.behind) room(o, dx * 1.2, dy * 1.2); people(m, o); gl.readPixels(0, 0, R, R, gl.RGBA, gl.UNSIGNED_BYTE, px); for (let i = 0, k = 0; i < px.length; i += 4, k += 3) { acc[k] += LIN[px[i]]; acc[k + 1] += LIN[px[i + 1]]; acc[k + 2] += LIN[px[i + 2]]; } }
     /* down to the size asked for, every point of the big picture counted by how much of it falls into the small one */
     const n = o.px, q = R / n, one = (A, W, H) => { const B = new Float32Array(n * H * 3); for (let y = 0; y < H; y++) for (let x = 0; x < n; x++) { const u = x * q, v = u + q; for (let i = Math.floor(u); i < v - 1e-6 && i < W; i++) { const w = Math.min(i + 1, v) - Math.max(i, u), k = (y * W + i) * 3, j = (y * n + x) * 3; B[j] += A[k] * w; B[j + 1] += A[k + 1] * w; B[j + 2] += A[k + 2] * w; } } return B; }, turn = (A, W, H) => { const B = new Float32Array(A.length); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) for (let c = 0; c < 3; c++) B[(x * H + y) * 3 + c] = A[(y * W + x) * 3 + c]; return B; };
-    const a1 = one(acc, R, R), a2 = turn(one(turn(a1, n, R), R, n), n, n), out = new Float32Array(n * n * 3), z = 1 / (S * q * q); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) for (let c = 0; c < 3; c++) out[(y * n + x) * 3 + c] = a2[((n - 1 - y) * n + x) * 3 + c] * z; return out;
+    const a1 = one(acc, R, R), a2 = turn(one(turn(a1, n, R), R, n), n, n), out = new Float32Array(n * n * 3), z = 1 / (S * q * q); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) for (let c = 0; c < 3; c++) out[(y * n + x) * 3 + c] = a2[((n - 1 - y) * n + x) * 3 + c] * z;
+    // Raise shadows in linear light, tapering the gain near white to keep the highlights.
+    if (o.exposure > 1) for (let i = 0; i < out.length; i++) {
+      const v = out[i];
+      out[i] = v * o.exposure / (1 + v * (o.exposure - 1));
+    }
+    return out;
   };
   /* ---------- the watchman ---------- */
   let ip = null;
