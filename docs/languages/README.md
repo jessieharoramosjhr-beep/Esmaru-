@@ -4,12 +4,12 @@ A dictionary for each language, both ways, with how it works, things to say and 
 
 | Language | Who speaks it | Words | New, waiting for Jessie | |
 |---|---|---|---|---|
-| [Saro](saro.md) | The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river | 468 | 48 | [PDF](saro.pdf) |
-| [Tálo](talo.md) | The tongue of the Tálowe of Asunde | 480 | 48 | [PDF](talo.pdf) |
-| [Hiromb](hiromb.md) | The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers meet the sea | 475 | 48 | [PDF](hiromb.pdf) |
+| [Saro](saro.md) | The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river | 467 |  | [PDF](saro.pdf) |
+| [Tálo](talo.md) | The tongue of the Tálowe of Asunde | 479 |  | [PDF](talo.pdf) |
+| [Hiromb](hiromb.md) | The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers meet the sea | 474 |  | [PDF](hiromb.pdf) |
 | [Keilan](keilan.md) | The island’s own tongue, spoken by the Keilan | 555 |  | [PDF](keilan.pdf) |
-| [Bigbaka](bigbaka.md) | The creole of the quarters, made by the children of the shipmates out of all three mainland tongues, with Castilian filler words | 438 |  | [PDF](bigbaka.pdf) |
-| [Vaana Nasi](vaana-nasi.md) | Vaana Nasi, “the speech of we-with-you”, the Afro-Keilan creole | 374 |  | [PDF](vaana-nasi.pdf) |
+| [Bigbaka](bigbaka.md) | The creole of the quarters, made by the children of the shipmates out of all three mainland tongues, with Castilian filler words | 437 |  | [PDF](bigbaka.pdf) |
+| [Vaana Nasi](vaana-nasi.md) | Vaana Nasi, “the speech of we-with-you”, the Afro-Keilan creole | 373 |  | [PDF](vaana-nasi.pdf) |
 | [Tolvaana](tolvaana.md) | “Half speech” | 113 |  | [PDF](tolvaana.pdf) |
 
 ## Growing them

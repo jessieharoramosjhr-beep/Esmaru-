@@ -2,7 +2,7 @@
 
 The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river: millet, cotton and cattle, lords on horseback, and crafts passed down by birth. Ndambi’s language.
 
-**468 words.** 48 of them, marked •, are new since the Language Brief and wait for Jessie’s yes. [PDF for a phone](saro.pdf) · [All the languages](README.md)
+**467 words.** [PDF for a phone](saro.pdf) · [All the languages](README.md)
 
 ## How it works
 
@@ -27,10 +27,10 @@ The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river: millet
 | **baa** | question word, ends a yes/no question |  |
 | **baabe** | have |  |
 | **baari** | mouth |  |
-| • **baarifende** | lips | baari (mouth) + fende (skin) |
+| **baarifende** | lips | baari (mouth) + fende (skin) |
 | **baasu** | sibling |  |
-| • **baasu saaku** | older sister or brother | baasu (sibling) + saaku (elder) |
-| • **baasuli** | younger sister or brother | baasu (sibling) + -li, small |
+| **baasu saaku** | older sister or brother | baasu (sibling) + saaku (elder) |
+| **baasuli** | younger sister or brother | baasu (sibling) + -li, small |
 | **baayi** | enemy |  |
 | **baruu** | to choose | new root |
 | **-be** | rich in: Jorobe |  |
@@ -49,7 +49,7 @@ The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river: millet
 | **boodo** | mud |  |
 | **boolo** | belly |  |
 | **booro** | cloud |  |
-| • **boorobiiri** | fog, low cloud | booro (cloud) + biiri (under): the cloud that is under you |
+| **boorobiiri** | fog, low cloud | booro (cloud) + biiri (under): the cloud that is under you |
 | **booti** | fear |  |
 | **booyi** | bowl |  |
 | **bowo** | dog |  |
@@ -63,7 +63,7 @@ The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river: millet
 | Saro | English | How it is made |
 |---|---|---|
 | **daamo** | father |  |
-| • **daamobaasu** | father’s sister | daamo (father) + baasu (sibling) |
+| **daamobaasu** | father’s sister | daamo (father) + baasu (sibling) |
 | **daasa** | grandparent |  |
 | **dé** | indeed; sung high; also "very" |  |
 | **debe** | leaf |  |
@@ -71,11 +71,11 @@ The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river: millet
 | **dii** | to, toward |  |
 | **dime** | slow |  |
 | **dina** | to put |  |
-| • **dina ndaari duu** | to trust | dina (put) + ndaari (heart) + duu (in): put your heart in |
+| **dina ndaari duu** | to trust | dina (put) + ndaari (heart) + duu (in): put your heart in |
 | **dolaja** | enough |  |
 | **dooba** | place |  |
 | **dooba baa** | where? |  |
-| • **doobandaawu** | landing place, harbour | dooba (place) + ndaawu (ship) |
+| **doobandaawu** | landing place, harbour | dooba (place) + ndaawu (ship) |
 | **doobe** | big |  |
 | **duu** | in, at |  |
 | **duunu** | thing |  |
@@ -98,7 +98,9 @@ The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river: millet
 | **faanyoya** | medicine |  |
 | **faaye** | burn |  |
 | **faayi** | fire |  |
-| • **faayibindo** | volcano | faayi (fire) + bindo (hill) |
+| **faayibindo** | volcano | faayi (fire) + bindo (hill) |
+| **faayike** | hot |  |
+| **faayikeya** | fever | faayike (hot) + -ya, the quality of |
 | **faayina** | cook |  |
 | **faayiye** | angry |  |
 | **fende** | skin |  |
@@ -112,8 +114,7 @@ The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river: millet
 | **fuuda** | make |  |
 | **fuusa** | smoke |  |
 | **fuuso** | breath |  |
-| • **fuusombuu** | tired | fuuso (breath) + mbuu (empty) |
-| **fuuye** | light (not heavy) |  |
+| **fuusombuu** | tired | fuuso (breath) + mbuu (empty) |
 | **fuuyi** | lie, tell a lie; false |  |
 
 ### G
@@ -145,13 +146,13 @@ The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river: millet
 | **jiime** | run |  |
 | **joki** | if |  |
 | **joobe** | buy |  |
-| • **joobendo** | buyer | joobe (buy) + -ndo, keeper of |
+| **joobendo** | buyer | joobe (buy) + -ndo, keeper of |
 | **joolo** | far |  |
 | **joosi** | town |  |
 | **joro** | millet |  |
 | **jorokemi** | seed |  |
 | **jorondi** | bread |  |
-| • **jorondi jaaka** | ship’s biscuit | jorondi (bread) + jaaka (dry) |
+| **jorondi jaaka** | ship’s biscuit | jorondi (bread) + jaaka (dry) |
 | **jorondo** | farmer |  |
 | **jorondumo** | granary |  |
 | **jorongiri** | palm wine, beer |  |
@@ -164,13 +165,13 @@ The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river: millet
 | **ka** | of: toro ka mi, name of me |  |
 | **kaaba** | hand |  |
 | **kaaba ka loobuyo** | the hand row (hotbar) | hand of things |
-| • **kaabali** | finger | kaaba (hand) + -li, small |
+| **kaabali** | finger | kaaba (hand) + -li, small |
 | **kaadi** | scar, brand |  |
 | **kaaru** | bitter |  |
 | **kaasa** | pay |  |
 | **kaasi** | market |  |
 | **kaasindo** | trader |  |
-| • **kaasindo ka ndayiyo** | trader in people | kaasindo (trader) + ka + ndayiyo (people) |
+| **kaasindo ka ndayiyo** | trader in people | kaasindo (trader) + ka + ndayiyo (people) |
 | **kaasiya** | price |  |
 | **kaasu** | oyster, shellfish |  |
 | **kaaye** | teach |  |
@@ -200,7 +201,7 @@ The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river: millet
 | **kooye** | ancestor |  |
 | **kumbu** | short |  |
 | **kunde** | pot |  |
-| • **kundeluunu** | barrel, cask | kunde (pot) + luunu (tree): a wooden pot |
+| **kundeluunu** | barrel, cask | kunde (pot) + luunu (tree): a wooden pot |
 | **kuta** | one |  |
 | **kutali** | alone |  |
 | **kuuku** | owl |  |
@@ -221,7 +222,7 @@ The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river: millet
 | **lemingiri** | tears |  |
 | **lende** | cloth |  |
 | **lende ka seetu** | bandage | cloth of binding |
-| • **lendekiiso** | needle | lende (cloth) + kiiso (arrow) |
+| **lendekiiso** | needle | lende (cloth) + kiiso (arrow) |
 | **lendendo** | weaver |  |
 | **lendewa** | wear |  |
 | **lera** | pain |  |
@@ -237,17 +238,17 @@ The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river: millet
 | **loome** | call |  |
 | **loongi** | help |  |
 | **loongo** | friend |  |
-| • **loongo ka ndaawu** | friend made on a ship | loongo (friend) + ka + ndaawu (ship) |
+| **loongo ka ndaawu** | friend made on a ship | loongo (friend) + ka + ndaawu (ship) |
 | **loosi** | know |  |
 | **loosiya** | skill | loosi know + -ya |
 | **lowe** | to explain |  |
 | **ludimbo** | net | new root |
 | **lumbu** | hide |  |
 | **luunu** | tree |  |
-| • **luunu jaaro** | the cross | luunu (tree) + jaaro (two): two trees |
+| **luunu jaaro** | the cross | luunu (tree) + jaaro (two): two trees |
 | **luunu ka ndoko** | keyboard | wood of marks |
 | **luunu ka nduuli** | workbench | tree of work |
-| • **luunundaawu** | mast | luunu (tree) + ndaawu (ship) |
+| **luunundaawu** | mast | luunu (tree) + ndaawu (ship) |
 | **luuse** | sell |  |
 
 ### M
@@ -276,10 +277,11 @@ The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river: millet
 | **mbuta** | take |  |
 | **mbuu** | empty |  |
 | **mbuudi** | close |  |
+| **mbuuke** | light (not heavy) |  |
 | **mbuure** | curse |  |
 | **mbuusi** | hair |  |
-| • **mbuusindo** | one who braids hair | mbuusi (hair) + -ndo, keeper of |
-| • **mbuusiseetu** | to braid | mbuusi (hair) + seetu (bind) |
+| **mbuusindo** | one who braids hair | mbuusi (hair) + -ndo, keeper of |
+| **mbuusiseetu** | to braid | mbuusi (hair) + seetu (bind) |
 | **mbuuso** | captive, enslaved person |  |
 | **mbuyo** | ten |  |
 | **mbuyo jaaro** | twenty |  |
@@ -298,25 +300,25 @@ The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river: millet
 | **ndaa** | the sky-father; the sky |  |
 | **ndaabo** | a thousand |  |
 | **ndaagunda** | thunder |  |
-| • **ndaagundali** | hand gun | ndaagunda (thunder) + -li, small |
-| • **ndaajowa** | edge of the sky, horizon | ndaa (sky) + jowa (side) |
+| **ndaagundali** | hand gun | ndaagunda (thunder) + -li, small |
+| **ndaajowa** | edge of the sky, horizon | ndaa (sky) + jowa (side) |
 | **ndaakambo** | storm |  |
 | **ndaali** | on top of |  |
 | **ndaangiri** | rain |  |
 | **ndaari** | heart |  |
 | **ndaasaa** | swear an oath |  |
 | **ndaasi** | prayer; to pray |  |
-| • **ndaasifende** | amulet | ndaasi (prayer) + fende (skin): a prayer in leather |
-| • **ndaasindo** | friar, one who prays for others | ndaasi (prayer) + -ndo, keeper of |
+| **ndaasifende** | amulet | ndaasi (prayer) + fende (skin): a prayer in leather |
+| **ndaasindo** | friar, one who prays for others | ndaasi (prayer) + -ndo, keeper of |
 | **ndaawe** | bless |  |
 | **ndaawu** | ship |  |
 | **ndaawuli** | canoe |  |
-| • **ndaawundo** | sailor | ndaawu (ship) + -ndo, keeper of |
-| • **Ndakasatila** | the Castilians | nda-, people of + Castile, in Saro’s open syllables |
-| • **Ndakeyilan** | the Keilan | nda-, people of + Keilan |
+| **ndaawundo** | sailor | ndaawu (ship) + -ndo, keeper of |
+| **Ndakasatila** | the Castilians | nda-, people of + Castile, in Saro’s open syllables |
+| **Ndakeyilan** | the Keilan | nda-, people of + Keilan |
 | **ndambo** | year |  |
 | **ndamu** | we (with you) |  |
-| • **ndandumo** | household, the people of one house | nda-, people of + ndumo (house) |
+| **ndandumo** | household, the people of one house | nda-, people of + ndumo (house) |
 | **ndawii** | to press | new root |
 | **ndayi** | person |  |
 | **ndayi baa** | who? |  |
@@ -326,7 +328,7 @@ The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river: millet
 | **nde wuro** | never |  |
 | **ndee** | no |  |
 | **ndeela** | face |  |
-| • **ndeelambuu** | shame | ndeela (face) + mbuu (empty) |
+| **ndeelambuu** | shame | ndeela (face) + mbuu (empty) |
 | **ndeemi** | bronze, brass |  |
 | **ndeere** | stone |  |
 | **ndeere ka faayi** | brick | stone of fire |
@@ -344,8 +346,8 @@ The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river: millet
 | **ndoko** | to write, to mark |  |
 | **ndoko ka ndoo** | bookmark | mark of keeping |
 | **ndoko ka soodiya** | code | marks of the game |
-| • **ndokolende** | paper | ndoko (write) + lende (cloth) |
-| • **ndokotoro** | a list of names | ndoko (write) + toro (name) |
+| **ndokolende** | paper | ndoko (write) + lende (cloth) |
+| **ndokotoro** | a list of names | ndoko (write) + toro (name) |
 | **ndokoya** | a book, a written thing |  |
 | **ndoli** | peace; well, healthy |  |
 | **ndoli baa?** | are you at peace? (the greeting) |  |
@@ -363,14 +365,14 @@ The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river: millet
 | **ndulu** | ash |  |
 | **ndumo** | house |  |
 | **ndumobaari** | door |  |
-| • **ndumondiiru** | longing for home | ndumo (house) + ndiiru (sorrow) |
+| **ndumondiiru** | longing for home | ndumo (house) + ndiiru (sorrow) |
 | **nduubo** | debt |  |
 | **nduuli** | work |  |
 | **nduusa** | basket |  |
 | **nduuyo** | sleep |  |
 | **ngaa** | night |  |
-| • **ngaalende** | dark blue cloth, indigo | ngaa (night) + lende (cloth): night cloth |
-| • **ngaali** | shade | ngaa (night) + -li, small: a little night |
+| **ngaalende** | dark blue cloth, indigo | ngaa (night) + lende (cloth): night cloth |
+| **ngaali** | shade | ngaa (night) + -li, small: a little night |
 | **ngaami** | bone |  |
 | **ngaandumo** | grave |  |
 | **ngaataa** | dawn |  |
@@ -379,17 +381,17 @@ The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river: millet
 | **ngeesi** | break |  |
 | **ngilu** | rush, the reed cut for fibre | new root |
 | **ngiri** | water |  |
-| • **ngiri mbiise** | sea water | ngiri (water) + mbiise (salt) |
-| • **ngiri nyaamu** | fresh water, sweet water | ngiri (water) + nyaamu (sweet) |
-| • **ngirimbiiri** | ink | ngiri (water) + mbiiri (black) |
-| • **ngirimbuu** | thirsty | ngiri (water) + mbuu (empty), as nyirimbuu, hungry, is food + empty |
+| **ngiri mbiise** | sea water | ngiri (water) + mbiise (salt) |
+| **ngiri nyaamu** | fresh water, sweet water | ngiri (water) + nyaamu (sweet) |
+| **ngirimbiiri** | ink | ngiri (water) + mbiiri (black) |
+| **ngirimbuu** | thirsty | ngiri (water) + mbuu (empty), as nyirimbuu, hungry, is food + empty |
 | **ngirindo** | fisher |  |
 | **ngiriru** | crocodile |  |
 | **ngiriye** | wet |  |
 | **ngoli** | strong |  |
 | **ngoo** | drink |  |
 | **ngoomi** | lose |  |
-| • **ngoomi nyende** | to lose the way | ngoomi (lose) + nyende (road) |
+| **ngoomi nyende** | to lose the way | ngoomi (lose) + nyende (road) |
 | **ngooye** | flower |  |
 | **ngooyi** | crab |  |
 | **ngumi** | steal |  |
@@ -401,7 +403,7 @@ The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river: millet
 | **nooki** | ear |  |
 | **nooko** | hear |  |
 | **noore** | near |  |
-| • **noorendo** | neighbour | noore (near) + -ndo, keeper of |
+| **noorendo** | neighbour | noore (near) + -ndo, keeper of |
 | **nsee** | but |  |
 | **nyaa** | woman |  |
 | **nyaalo** | gold |  |
@@ -411,11 +413,11 @@ The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river: millet
 | **nyaaru** | walk |  |
 | **nyaasa** | mother |  |
 | **nyele** | word, speech |  |
-| • **nyele ngoli** | a promise | nyele (word) + ngoli (strong) |
+| **nyele ngoli** | a promise | nyele (word) + ngoli (strong) |
 | **nyeme** | five |  |
 | **nyende** | road, path |  |
 | **nyende ka fuuda** | recipe | road of making |
-| • **nyende ka mbaalo** | the sea crossing | nyende (road) + ka + mbaalo (sea): the sea’s road |
+| **nyende ka mbaalo** | the sea crossing | nyende (road) + ka + mbaalo (sea): the sea’s road |
 | **nyiibe** | dream |  |
 | **nyiise** | late |  |
 | **nyiisi** | wash |  |
@@ -431,7 +433,6 @@ The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river: millet
 
 | Saro | English | How it is made |
 |---|---|---|
-| **riso** | to play |  |
 | **-ru** | lord of: Kembaru |  |
 | **ruuya** | own |  |
 
@@ -457,7 +458,7 @@ The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river: millet
 | **seeru** | island |  |
 | **seesi** | sand |  |
 | **seeto** | rope |  |
-| • **seetoli** | thread | seeto (rope) + -li, small |
+| **seetoli** | thread | seeto (rope) + -li, small |
 | **seetu** | bind, chain |  |
 | **sele** | wake |  |
 | **semidee** | to send | new root |
@@ -476,7 +477,7 @@ The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river: millet
 | **sooto** | field |  |
 | **sooye** | dance |  |
 | **sooyo** | wait |  |
-| • **sooyoya** | patience | sooyo (wait) + -ya, the quality of |
+| **sooyoya** | patience | sooyo (wait) + -ya, the quality of |
 | **sumba** | horse |  |
 | **suule** | new |  |
 | **suuli** | moon |  |
@@ -487,8 +488,6 @@ The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river: millet
 | Saro | English | How it is made |
 |---|---|---|
 | **taa** | did (past, before the verb) |  |
-| **taange** | hot |  |
-| • **taangeya** | fever | taange (hot) + -ya, the quality of |
 | **taanyi** | only |  |
 | **taara** | village |  |
 | **taaru** | go |  |
@@ -511,7 +510,7 @@ The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river: millet
 | **tooru** | three |  |
 | **toro** | name |  |
 | **toro ka daamoyo** | the father-chain: a praise lineage |  |
-| • **toro kumbu** | a name somebody else gave you | toro (name) + kumbu (short) |
+| **toro kumbu** | a name somebody else gave you | toro (name) + kumbu (short) |
 | **tunge** | to show |  |
 | **tunu** | head |  |
 | **tuubo** | event |  |
@@ -544,8 +543,8 @@ The tongue of the Ndasaro of Jandor, a savanna kingdom on the Saro river: millet
 | **wuruma** | to change |  |
 | **wutiinu** | wound | new root |
 | **wuusu** | wind |  |
-| • **wuusu seesi** | dust wind | wuusu (wind) + seesi (sand) |
-| • **wuusulende** | sail | wuusu (wind) + lende (cloth) |
+| **wuusu seesi** | dust wind | wuusu (wind) + seesi (sand) |
+| **wuusulende** | sail | wuusu (wind) + lende (cloth) |
 | **wuuyo** | life; live |  |
 
 ### Y
@@ -583,7 +582,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | alone | **kutali** |
 | also | **sii** |
 | always | **wuroyo** |
-| amulet | • **ndaasifende** |
+| amulet | **ndaasifende** |
 | ancestor | **kooye** |
 | and | **boo** |
 | angry | **faayiye** |
@@ -603,7 +602,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | bad | **mbooso** |
 | bag | **mbiwa** |
 | bandage | **lende ka seetu** |
-| barrel | • **kundeluunu** |
+| barrel | **kundeluunu** |
 | basket | **nduusa** |
 | be | **yee** |
 | be born | **kuumi** |
@@ -629,7 +628,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | bookmark | **ndoko ka ndoo** |
 | bow | **seeba** |
 | bowl | **booyi** |
-| braid | • **mbuusiseetu** |
+| braid | **mbuusiseetu** |
 | brand | **kaadi** |
 | brass | **ndeemi** |
 | bread | **jorondi** |
@@ -644,7 +643,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | the bush | **kemba** |
 | but | **nsee** |
 | buy | **joobe** |
-| buyer | • **joobendo** |
+| buyer | **joobendo** |
 
 ### C (English)
 
@@ -654,8 +653,8 @@ Built from a word above and saved by the checker the first time a checked senten
 | canoe | **ndaawuli** |
 | captive | **mbuuso** |
 | carry | **beende** |
-| cask | • **kundeluunu** |
-| the Castilians | • **Ndakasatila** |
+| cask | **kundeluunu** |
+| the Castilians | **Ndakasatila** |
 | cattle | **ndooyi** |
 | chain | **tenjoseeto**, **seetu** |
 | change | **wuruma** |
@@ -678,7 +677,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | cowrie | **mbeye** |
 | crab | **ngooyi** |
 | crocodile | **ngiriru** |
-| the cross | • **luunu jaaro** |
+| the cross | **luunu jaaro** |
 | curse | **mbuure** |
 | cut | **jaasa** |
 
@@ -688,7 +687,7 @@ Built from a word above and saved by the checker the first time a checked senten
 |---|---|
 | dance | **sooye** |
 | dark | **ngaaya** |
-| dark blue cloth | • **ngaalende** |
+| dark blue cloth | **ngaalende** |
 | dawn | **ngaataa** |
 | day | **wuro** |
 | death | **ngaayi** |
@@ -704,7 +703,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | dry | **jaaka** |
 | the dry season | **faamo** |
 | dusk | **faalotaa** |
-| dust wind | • **wuusu seesi** |
+| dust wind | **wuusu seesi** |
 
 ### E (English)
 
@@ -713,7 +712,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | ear | **nooki** |
 | earth | **bingi** |
 | eat | **nyiri** |
-| edge of the sky | • **ndaajowa** |
+| edge of the sky | **ndaajowa** |
 | eight | **sagi** |
 | elder | **saaku** |
 | empty | **mbuu** |
@@ -736,14 +735,14 @@ Built from a word above and saved by the checker the first time a checked senten
 | farmer | **jorondo** |
 | father | **daamo** |
 | the father-chain: a praise lineage | **toro ka daamoyo** |
-| father’s sister | • **daamobaasu** |
+| father’s sister | **daamobaasu** |
 | fear | **booti** |
-| fever | • **taangeya** |
+| fever | **faayikeya** |
 | few | **mbiili** |
 | field | **sooto** |
 | fight | **kambo** |
 | find | **sooro** |
-| finger | • **kaabali** |
+| finger | **kaabali** |
 | fire | **faayi** |
 | fish | **mbeeri** |
 | fisher | **ngirindo** |
@@ -751,7 +750,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | fix | **ndoola** |
 | flee | **saaye** |
 | flower | **ngooye** |
-| fog | • **boorobiiri** |
+| fog | **boorobiiri** |
 | food | **nyiri** |
 | foot | **toonde** |
 | forest | **kemba** |
@@ -759,10 +758,10 @@ Built from a word above and saved by the checker the first time a checked senten
 | four | **gaaye** |
 | free | **lambi** |
 | freedom | **lambiya** |
-| fresh water | • **ngiri nyaamu** |
-| friar | • **ndaasindo** |
+| fresh water | **ngiri nyaamu** |
+| friar | **ndaasindo** |
 | friend | **loongo** |
-| friend made on a ship | • **loongo ka ndaawu** |
+| friend made on a ship | **loongo ka ndaawu** |
 | from | **jee** |
 | full | **teefe** |
 
@@ -795,9 +794,9 @@ Built from a word above and saved by the checker the first time a checked senten
 |---|---|
 | hair | **mbuusi** |
 | hand | **kaaba** |
-| hand gun | • **ndaagundali** |
+| hand gun | **ndaagundali** |
 | the hand row (hotbar) | **kaaba ka loobuyo** |
-| harbour | • **doobandaawu** |
+| harbour | **doobandaawu** |
 | harvest | **teeka** |
 | hate | **jaaye** |
 | have | **baabe** |
@@ -815,11 +814,11 @@ Built from a word above and saved by the checker the first time a checked senten
 | a hit | **soki** |
 | hold | **nyoomi** |
 | honey | **wondi** |
-| horizon | • **ndaajowa** |
+| horizon | **ndaajowa** |
 | horse | **sumba** |
-| hot | **taange** |
+| hot | **faayike** |
 | house | **ndumo** |
-| household | • **ndandumo** |
+| household | **ndandumo** |
 | how many? | **yoowa baa** |
 | how? | **ndeke** |
 | a hundred | **kemu** |
@@ -834,8 +833,8 @@ Built from a word above and saved by the checker the first time a checked senten
 | if | **joki** |
 | in | **duu** |
 | indeed | **dé** |
-| indigo | • **ngaalende** |
-| ink | • **ngirimbiiri** |
+| indigo | **ngaalende** |
+| ink | **ngirimbiiri** |
 | iron | **tenjo** |
 | island | **seeru** |
 
@@ -851,7 +850,7 @@ Built from a word above and saved by the checker the first time a checked senten
 |---|---|
 | keep | **ndoo** |
 | keeper of the song (born to the craft) | **woyindo** |
-| the Keilan | • **Ndakeyilan** |
+| the Keilan | **Ndakeyilan** |
 | keyboard | **luunu ka ndoko** |
 | kill | **ndeki** |
 | king | **jandoru** |
@@ -862,7 +861,7 @@ Built from a word above and saved by the checker the first time a checked senten
 
 | English | Saro |
 |---|---|
-| landing place | • **doobandaawu** |
+| landing place | **doobandaawu** |
 | late | **nyiise** |
 | laugh | **jeewa** |
 | law | **ndolisa** |
@@ -871,17 +870,17 @@ Built from a word above and saved by the checker the first time a checked senten
 | leopard | **faamba** |
 | lie, tell a lie | **fuuyi** |
 | life | **wuuyo** |
-| light (not heavy) | **fuuye** |
-| lips | • **baarifende** |
-| a list of names | • **ndokotoro** |
+| light (not heavy) | **mbuuke** |
+| lips | **baarifende** |
+| a list of names | **ndokotoro** |
 | a little | **mbiili** |
 | live | **wuuyo** |
 | long | **toolo** |
-| longing for home | • **ndumondiiru** |
+| longing for home | **ndumondiiru** |
 | loop | **gotu** |
 | lord, chief | **kooru** |
 | lose | **ngoomi** |
-| to lose the way | • **ngoomi nyende** |
+| to lose the way | **ngoomi nyende** |
 | love | **nyaame** |
 
 ### M (English)
@@ -894,7 +893,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | mark | **ndoko** |
 | market | **kaasi** |
 | mask | **mbirondeela** |
-| mast | • **luunundaawu** |
+| mast | **luunundaawu** |
 | master | **kooru** |
 | me | **mi** |
 | meat | **tuuli** |
@@ -918,11 +917,11 @@ Built from a word above and saved by the checker the first time a checked senten
 |---|---|
 | name | **toro** |
 | name of me | **ka** |
-| a name somebody else gave you | • **toro kumbu** |
+| a name somebody else gave you | **toro kumbu** |
 | near | **noore** |
 | neck | **mbaku** |
-| needle | • **lendekiiso** |
-| neighbour | • **noorendo** |
+| needle | **lendekiiso** |
+| neighbour | **noorendo** |
 | net | **ludimbo** |
 | never | **nde wuro** |
 | new | **dekere**, **suule** |
@@ -939,11 +938,11 @@ Built from a word above and saved by the checker the first time a checked senten
 |---|---|
 | of: toro ka mi | **ka** |
 | old | **saake** |
-| older sister or brother | • **baasu saaku** |
+| older sister or brother | **baasu saaku** |
 | on top of | **ndaali** |
 | one | **kuta** |
-| one who braids hair | • **mbuusindo** |
-| one who prays for others | • **ndaasindo** |
+| one who braids hair | **mbuusindo** |
+| one who prays for others | **ndaasindo** |
 | only | **taanyi** |
 | open | **jaagi** |
 | or | **tiyo** |
@@ -963,23 +962,23 @@ Built from a word above and saved by the checker the first time a checked senten
 | the Pale | **mbiro fooyo** |
 | palm oil | **seeme** |
 | palm wine | **jorongiri** |
-| paper | • **ndokolende** |
+| paper | **ndokolende** |
 | part | **fesa** |
 | partner | **mbiye** |
 | path | **nyende** |
-| patience | • **sooyoya** |
+| patience | **sooyoya** |
 | pay | **kaasa** |
 | peace | **ndoli** |
 | peace indeed (the reply) | **ndoli dé** |
 | people | **ndayiyo** |
-| the people of one house | • **ndandumo** |
+| the people of one house | **ndandumo** |
 | person | **ndayi** |
 | picture | **ndiisa** |
 | pine nut | **fukoo ka luunu** |
 | place | **dooba** |
 | plant | **suuta** |
 | plant fibre | **midaju** |
-| play | **soodi**, **riso** |
+| play | **soodi** |
 | player | **soodindo** |
 | please | **njaaka** |
 | pot | **kunde** |
@@ -996,7 +995,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | press | **ndawii** |
 | price | **kaasiya** |
 | problem | **wirendi** |
-| a promise | • **nyele ngoli** |
+| a promise | **nyele ngoli** |
 | put | **dina** |
 
 ### Q (English)
@@ -1035,15 +1034,15 @@ Built from a word above and saved by the checker the first time a checked senten
 | English | Saro |
 |---|---|
 | sad | **ndiiru** |
-| sail | • **wuusulende** |
-| sailor | • **ndaawundo** |
+| sail | **wuusulende** |
+| sailor | **ndaawundo** |
 | salt | **mbiise** |
 | sand | **seesi** |
 | say | **wule** |
 | scar | **kaadi** |
 | sea | **mbaalo** |
-| the sea crossing | • **nyende ka mbaalo** |
-| sea water | • **ngiri mbiise** |
+| the sea crossing | **nyende ka mbaalo** |
+| sea water | **ngiri mbiise** |
 | see | **teeli** |
 | seed | **jorokemi** |
 | sell | **luuse** |
@@ -1051,11 +1050,11 @@ Built from a word above and saved by the checker the first time a checked senten
 | set free | **lambi** |
 | seven | **bisa** |
 | shackle | **tenjoseeto** |
-| shade | • **ngaali** |
-| shame | • **ndeelambuu** |
+| shade | **ngaali** |
+| shame | **ndeelambuu** |
 | shellfish | **kaasu** |
 | ship | **ndaawu** |
-| ship’s biscuit | • **jorondi jaaka** |
+| ship’s biscuit | **jorondi jaaka** |
 | shore | **kinde** |
 | short | **kumbu** |
 | show | **tunge** |
@@ -1100,7 +1099,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | sun | **faalo** |
 | swear an oath | **ndaasaa** |
 | sweet | **nyaamu** |
-| sweet water | • **ngiri nyaamu** |
+| sweet water | **ngiri nyaamu** |
 | swim | **fiiye** |
 | sword | **ndekere** |
 
@@ -1121,15 +1120,15 @@ Built from a word above and saved by the checker the first time a checked senten
 | they (several) | **leyo** |
 | thing | **loobu**, **duunu** |
 | think | **naasa** |
-| thirsty | • **ngirimbuu** |
+| thirsty | **ngirimbuu** |
 | this | **nje** |
 | a thousand | **ndaabo** |
-| thread | • **seetoli** |
+| thread | **seetoli** |
 | three | **tooru** |
 | thunder | **ndaagunda** |
 | tide | **yaaya** |
 | time | **seeli** |
-| tired | • **fuusombuu** |
+| tired | **fuusombuu** |
 | to | **dii** |
 | today | **wuro nje** |
 | tomorrow | **wuro bula** |
@@ -1140,10 +1139,10 @@ Built from a word above and saved by the checker the first time a checked senten
 | toward | **dii** |
 | town | **joosi** |
 | trader | **kaasindo** |
-| trader in people | • **kaasindo ka ndayiyo** |
+| trader in people | **kaasindo ka ndayiyo** |
 | tree | **luunu** |
 | true | **seebi** |
-| trust | • **dina ndaari duu** |
+| trust | **dina ndaari duu** |
 | try | **nyufi** |
 | twenty | **mbuyo jaaro** |
 | twin | **jaariyo** |
@@ -1162,7 +1161,7 @@ Built from a word above and saved by the checker the first time a checked senten
 |---|---|
 | village | **taara** |
 | voice | **woyiya** |
-| volcano | • **faayibindo** |
+| volcano | **faayibindo** |
 | vulture | **beeri** |
 
 ### W (English)
@@ -1218,7 +1217,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | you (one person) | **wo** |
 | you (several) | **wole** |
 | young | **dekere** |
-| younger sister or brother | • **baasuli** |
+| younger sister or brother | **baasuli** |
 
 ## Things to say
 

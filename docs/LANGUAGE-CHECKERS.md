@@ -89,7 +89,7 @@ from them all along: `CRAFT11` (crafting and bandages, `049`), `NEWW` (begging f
 They are read now, 198 words that were missing in the five languages: *wound, bag, deer, nut, mercy, please, enough, slow, late, pain*.
 
 - **Wound** had been made a second time. *Woorebaari*, *kpòsúáyu* and *hobi homup* are taken out; the game already says *wutiinu*, *kpúné* and *hongil*.
-  So 48 new meanings wait for Jessie, 144 words, not 49 and 147. The checker now catches a double like that.
+  So there are 48 new meanings, 144 words, not 49 and 147. The checker now catches a double like that.
 - **Tálo *wá*** read “comecall” in the game's book. It reads “come”.
 - **What people already say** in the five languages, 127 lines in each, is checked by the test. Six lines broke a rule and are mended:
 
@@ -102,21 +102,28 @@ They are read now, 198 words that were missing in the five languages: *wound, ba
 | Saro | *Wuro teeni, joki wuusu duu.* | *Wuro teeni, joki wuusu siira.* | *duu*, in, had nothing after it; *siira* is remain |
 | Tálo | *Àsálè… Àsálè…* | *Àbòle… Àbòle…* | *Àsálè* is in no list; *Àbòle* is the brief's word for the ancestors |
 
-**For Jessie.** The game has two words for one thing in places, from lists made at different times. Nothing is changed:
+**Decided, 27 December 2026.** Jessie, on the new words, the six that sound real and the doubles: “You can make the call”. So:
 
-| | Saro | Tálo | Hiromb | Bigbaka | Keilan |
-|---|---|---|---|---|---|
-| to play | *soodi*, *riso* | *sàyò*, *megbà* | *mëwa*, *talam* | *sodi*, *riso* | *rarel*, *aslu* |
-| thing | *loobu*, *duunu* | *nùkà*, *sóbó* | | | |
-| new | *dekere*, *suule* | | *-kës*, *-miyi* | *dekere*, *kpatu* | *kivon*, *reihau* |
+- **All 48 new meanings are approved,** 144 words. They stand in the game's book (`055zzzzzzv-words.js`, written by `build.cjs`), with the words of `NEWW` and
+  `TOPNEW13` that were spoken and not listed.
+- **Four of the six words that sounded real are changed.** *Lò* and *wá* stay: they are in the songs, the prayers and the drum call.
 
-*Dekere*, *-kës* and *kivon* are also “young”, so those may be meant.
+| | Was | Is | How it is made |
+|---|---|---|---|
+| Saro, Bigbaka: hot | *taange* | *faayike* | *faayi* (fire) + *-ke*, like |
+| Saro, Bigbaka: light, not heavy | *fuuye* | *mbuuke* | *mbuu* (empty) + *-ke*, like |
+| Hiromb: how? | *nan* | *kin kahë* | *kin* (with) + *kahë* (what) |
+| Tálo: put | *gbè* | *dùkpí* | new root |
+
+- **One word for “to play”:** Saro *soodi*, Tálo *megbà*, Hiromb *mëwa*, Bigbaka *sodi*, Vaana Nasi and Keilan *rarel*. Tálo's game and player are now *àmegbà* and
+  *òmegbà*. The Keilan word *aslu* is no longer said, but the game still knows it, because an old save may hold it.
+- **A dying line said the wrong light.** “Mother… the light is dark” used the word for *not heavy* in every language but Hiromb. It says sun in Saro, Bigbaka and
+  Tálo (*faalo*, *lúmà*, as in “in this light”), and the kept light in Keilan, Vaana Nasi and Meisvaana (*aulin*, *kaisola*). The mourning line, “the lamp is kept”, too.
+- **Left as it is:** two words for *thing* in Saro (*loobu*, *duunu*) and Tálo (*nùkà*, *sóbó*), and two for *new* in several, where one also means *young*.
 
 **Keilan** was not mended. Nine words the game uses (*noka, sanva, thonu, ethu, hoinul, sonkin, aslu, reihau, liisai*) are now known to its checker.
 Of its 127 lines, 11 still break a rule and 6 hold a word or form it does not know; most are begging, such as *Ne ma veken*, where the verb does not say how the
 speaker knows. A person begging may well drop it. `node tools/tongues/check.cjs --game` lists them.
-
-**Not in the game's book yet:** the words of `NEWW` and `TOPNEW13` are spoken but do not stand on the book's pages.
 
 ## Against real languages
 
@@ -124,7 +131,7 @@ The Language Brief says no word of the mainland languages is taken from a real o
 Hiromb were compared with twelve real languages: Wolof, Fula, Bambara, Yoruba, Gun, Ewe, Akan, Hausa, Nupe, Swahili, Lingala and Zulu.
 **[S]** The source is Wiktionary, through [kaikki.org](https://kaikki.org/dictionary/).
 
-**None of the new words is a real one.** Six from the brief have the same sound, or nearly, and the same meaning:
+**None of the new words is a real one.** Six from the brief had the same sound, or nearly, and the same meaning:
 
 | Ours | Meaning | The real word |
 |---|---|---|
@@ -138,11 +145,10 @@ Hiromb were compared with twelve real languages: Wolof, Fula, Bambara, Yoruba, G
 These near ones may be chance, one letter apart: Saro *joro*, millet, and Yoruba *jéró*; Saro *kende*, nine, and Swahili *kenda*; Saro *dekere*,
 young, and Yoruba *kékeré*; Tálo *mátó*, woman, and Hausa *mata*; Tálo *kúsà*, die, and Lingala *kúfa*.
 
-Nothing has been changed. The words are Jessie’s, and *lò* and *wá* are in the songs, the prayers and the drum call. **Jessie decides.**
+*Lò* and *wá* stay; the other four are changed (see “Decided” above). The changed ones were compared again and are not real words.
 
-**[S] The second pass was compared too,** all 1,423 words, later the same day. None of the 137 words it brought in is a real one. Two are one letter off: Tálo *sàyò*, to
-play, and Yoruba *ayò*, a board game; Hiromb *talam*, to play, and Wolof *xalam*, to play the lute of that name. Both languages have a second
-word for “to play” (*megbà*, *mëwa*), if Jessie would rather keep that one.
+**[S] The second pass was compared too,** all 1,423 words, later the same day. None of the 137 words it brought in is a real one. Two were one letter off, Tálo *sàyò* and Hiromb *talam*, both “to play”; they are no
+longer used.
 
 **Gaps.** These dictionaries are small for some languages: Wolof has about 750 entries. No list was found there for Mandinka, Serer, Temne,
 Igbo, Fon, Soninke, Balanta or Jola, the languages of the peoples nearest to ours. Somebody who speaks them should look.

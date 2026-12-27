@@ -2,7 +2,7 @@
 
 Vaana Nasi, “the speech of we-with-you”, the Afro-Keilan creole. Only somebody who is part Bigbaka and part Keilan grows up in it. It belongs to the heirs’ time.
 
-**374 words.** [PDF for a phone](vaana-nasi.pdf) · [All the languages](README.md)
+**373 words.** [PDF for a phone](vaana-nasi.pdf) · [All the languages](README.md)
 
 ## How it works
 
@@ -333,7 +333,6 @@ Vaana Nasi, “the speech of we-with-you”, the Afro-Keilan creole. Only somebo
 | **reihau** | new | from Keilan |
 | **remo** | oyster, shellfish |  |
 | **rethau** | well, healthy |  |
-| **riso** | to play | from Bigbaka |
 | **rokol** | scar, brand |  |
 | **roluu** | milk |  |
 | **roma** | bind, chain |  |
@@ -833,7 +832,6 @@ Vaana Nasi, “the speech of we-with-you”, the Afro-Keilan creole. Only somebo
 | people | **taloli** |
 | person | **talo** |
 | plant | **ulu** |
-| play | **riso** |
 | please | **noka** |
 | plural of people and animals (kivoli, children) | **li** |
 | pot | **kuleno** |

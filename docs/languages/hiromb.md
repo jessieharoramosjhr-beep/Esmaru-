@@ -2,7 +2,7 @@
 
 The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers meet the sea: rice in walled tidal fields, salt and oysters. No kings: elders’ councils, age-sets, and masked spirits who keep the law. Women own the rice seed.
 
-**475 words.** 48 of them, marked •, are new since the Language Brief and wait for Jessie’s yes. [PDF for a phone](hiromb.pdf) · [All the languages](README.md)
+**474 words.** [PDF for a phone](hiromb.pdf) · [All the languages](README.md)
 
 ## How it works
 
@@ -28,35 +28,35 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **abëm** | enemy |  |
 | **aboror** | king |  |
 | **adël** | father |  |
-| • **adihor** | friar, one who prays for others | a-, a person + dihor (prayer) |
+| **adihor** | friar, one who prays for others | a-, a person + dihor (prayer) |
 | **adiwes** | healer |  |
 | **afëp** | god |  |
 | **ahë** | who? |  |
-| • **ahohon** | one who braids hair | a-, a person + hohon (hair) |
+| **ahohon** | one who braids hair | a-, a person + hohon (hair) |
 | **ahor** | grandparent |  |
 | **ahoran** | ancestor |  |
-| • **akal** | buyer | a-, a person + kal (buy) |
+| **akal** | buyer | a-, a person + kal (buy) |
 | **akalum** | widow, widower |  |
-| • **akambor** | sailor | a-, a person + kambor (boat) |
+| **akambor** | sailor | a-, a person + kambor (boat) |
 | **akas** | mother's brother |  |
 | **akasol** | praise-singer, keeper of songs |  |
 | **akawer** | smith |  |
 | **akel** | captive, enslaved person |  |
 | **akelër** | master, owner of a person |  |
 | **akor** | sibling |  |
-| • **akor akës** | younger sister or brother | akor (sibling) + a- + -kës (young) |
-| • **akor asek** | older sister or brother | akor (sibling) + a- + -sek (old) |
-| • **akow** | neighbour | a-, a person + kow (near) |
+| **akor akës** | younger sister or brother | akor (sibling) + a- + -kës (young) |
+| **akor asek** | older sister or brother | akor (sibling) + a- + -sek (old) |
+| **akow** | neighbour | a-, a person + kow (near) |
 | **aleb** | person |  |
 | **aleb kador** | lord, chief |  |
 | **alun** | friend |  |
-| • **alun kambor** | friend made on a ship | alun (friend) + kambor (boat) |
+| **alun kambor** | friend made on a ship | alun (friend) + kambor (boat) |
 | **amabal** | fisher |  |
 | **amapel** | farmer |  |
 | **Ambaru** | the tide, who gives the fields and takes them back |  |
 | **amëwa** | player | a- person + mëwa; plural bimëwa |
 | **ango** | hunter |  |
-| • **anikas** | father’s sister | anis (woman) + akas (mother’s brother) |
+| **anikas** | father’s sister | anis (woman) + akas (mother’s brother) |
 | **aninka** | mother |  |
 | **anis** | woman |  |
 | **-ar** | will (future) |  |
@@ -66,7 +66,7 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **atëk** | weaver |  |
 | **awal** | guest, stranger |  |
 | **awon** | trader |  |
-| • **awon bileb** | trader in people | awon (trader) + bileb (people) |
+| **awon bileb** | trader in people | awon (trader) + bileb (people) |
 | **ay** | he, she, they (one person) |  |
 | **ayon** | child |  |
 | **ayon sem aninka** | orphan |  |
@@ -85,10 +85,10 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **bes** | only |  |
 | **bi-** | of the mother-line: Hilen bi-Apel |  |
 | **bihoran** | the ancestors (plural of ahoran) |  |
-| • **Bikastil** | the Castilians | bi-, people + Castile |
-| • **Bikelan** | the Keilan | bi-, people + Keilan |
+| **Bikastil** | the Castilians | bi-, people + Castile |
+| **Bikelan** | the Keilan | bi-, people + Keilan |
 | **bileb** | people |  |
-| • **bilëm** | household, the people of one house | bi-, people + -lëm, from kalëm (house) |
+| **bilëm** | household, the people of one house | bi-, people + -lëm, from kalëm (house) |
 | **bir** | kill |  |
 | **biy** | they (several) |  |
 | **-bok** | all, every |  |
@@ -108,10 +108,10 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **dër** | find |  |
 | **di** | it (for a di- class noun) |  |
 | **dibën** | evidence |  |
-| • **dibës** | fever | di-, a state + -bës (hot) |
+| **dibës** | fever | di-, a state + -bës (hot) |
 | **dibul** | an age-set: everyone initiated in the same rains |  |
 | **didabo** | dusk |  |
-| • **didum** | shade | di-, a state + dum (under) |
+| **didum** | shade | di-, a state + dum (under) |
 | **difal** | freedom |  |
 | **dihal** | story |  |
 | **dihë** | when? |  |
@@ -128,7 +128,7 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **dikum** | argument |  |
 | **dilanbe** | storm |  |
 | **dilanë** | wind |  |
-| • **dilanë mabap** | dust wind | dilanë (wind) + mabap (sand) |
+| **dilanë mabap** | dust wind | dilanë (wind) + mabap (sand) |
 | **dile** | price |  |
 | **dilot** | sun |  |
 | **dilur** | a blow, a hit | di- events + new root |
@@ -142,7 +142,7 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **dimuma** | star |  |
 | **din** | fight |  |
 | **dinëp** | part, chapter | di- + new root |
-| • **dingëp** | shame | di-, a feeling + ngëp (hide) |
+| **dingëp** | shame | di-, a feeling + ngëp (hide) |
 | **dingi** | war |  |
 | **dingin** | thunder |  |
 | **dinu** | the dry season |  |
@@ -159,9 +159,9 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **dirolar** | tomorrow |  |
 | **diroro** | pain | di- class |
 | **disafës** | cloud |  |
-| • **disafës fuhe** | fog, low cloud | disafës (cloud) + fuhe (shore) |
+| **disafës fuhe** | fog, low cloud | disafës (cloud) + fuhe (shore) |
 | **disëk** | work |  |
-| • **disel** | patience | di-, an idea + sel (wait) |
+| **disel** | patience | di-, an idea + sel (wait) |
 | **disëp dimëwa** | code | writing of the game |
 | **diyenhe** | sound | di- + new root |
 | **do** | ends a question |  |
@@ -169,7 +169,7 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **dum** | under |  |
 | **dun** | remember |  |
 | **dur** | lose |  |
-| • **dur fuyektu** | to lose the way | dur (lose) + fuyektu (road) |
+| **dur fuyektu** | to lose the way | dur (lose) + fuyektu (road) |
 
 ### E
 
@@ -181,15 +181,15 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **eho** | root |  |
 | **ekep** | flower |  |
 | **ekos** | tree |  |
-| • **ekos esib** | the cross | ekos (tree) + e- + -sib (two) |
+| **ekos esib** | the cross | ekos (tree) + e- + -sib (two) |
 | **ekos kalor** | keyboard | wood of signs |
-| • **ekos kambor** | mast | ekos (tree) + kambor (boat): the boat’s tree |
+| **ekos kambor** | mast | ekos (tree) + kambor (boat): the boat’s tree |
 | **emirak** | nut | e- plants + new root; plural demirak |
 | **emirak ekos** | pine nut | nut of the tree |
 | **-ën** | I saw it (evidence) |  |
 | **ëno** | after |  |
 | **epë** | leaf |  |
-| • **epësëp** | paper | epë (leaf) + sëp (write): a leaf for writing |
+| **epësëp** | paper | epë (leaf) + sëp (write): a leaf for writing |
 | **-et** | did (past) |  |
 | **etëlën** | plant fibre | e- plants + new root; plural detëlën |
 
@@ -213,7 +213,7 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **fuhe** | shore |  |
 | **fuhë** | where? |  |
 | **fuhoran** | grave |  |
-| • **fukambor** | landing place, harbour | fu-, a place + kambor (boat) |
+| **fukambor** | landing place, harbour | fu-, a place + kambor (boat) |
 | **fulok** | place |  |
 | **funam** | island |  |
 | **funi** | here |  |
@@ -222,11 +222,11 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **-fur** | short |  |
 | **fusike** | town |  |
 | **fusok** | side |  |
-| • **fusok fupël** | edge of the sky, horizon | fusok (side) + fupël (sky) |
+| **fusok fupël** | edge of the sky, horizon | fusok (side) + fupël (sky) |
 | **fuyë** | hill |  |
-| • **fuyë kawer** | volcano | fuyë (hill) + kawer (fire) |
+| **fuyë kawer** | volcano | fuyë (hill) + kawer (fire) |
 | **fuyektu** | road, path |  |
-| • **fuyektu mabal** | the sea crossing | fuyektu (road) + mabal (sea) |
+| **fuyektu mabal** | the sea crossing | fuyektu (road) + mabal (sea) |
 
 ### H
 
@@ -253,7 +253,7 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **hodi** | tooth |  |
 | **hofë** | bone |  |
 | **hofën** | skin |  |
-| • **hofën hobi** | lips | hofën (skin) + hobi (mouth) |
+| **hofën hobi** | lips | hofën (skin) + hobi (mouth) |
 | **hofo** | foot |  |
 | **hohap** | head |  |
 | **hohëp** | breath |  |
@@ -281,14 +281,14 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **ifar** | crab |  |
 | **ihelem** | thanks |  |
 | **ika** | fish |  |
-| • **ikun** | finger | i-, a small living thing + -kun, from hokun (hand) |
+| **ikun** | finger | i-, a small living thing + -kun, from hokun (hand) |
 | **imonë** | oyster, shellfish |  |
 | **ingap** | cowrie, money |  |
 | **ingap ilal** | coin | white cowrie; plural singap silal |
-| • **ingin** | hand gun | i-, a small thing + -ngin, from dingin (thunder) |
-| • **ining** | needle | i-, a small thing + -ning, from kaning (arrow): a little arrow |
+| **ingin** | hand gun | i-, a small thing + -ngin, from dingin (thunder) |
+| **ining** | needle | i-, a small thing + -ning, from kaning (arrow): a little arrow |
 | **ipel** | seed |  |
-| • **ipo** | thread | i-, a small thing + -po, from kapo (rope) |
+| **ipo** | thread | i-, a small thing + -po, from kapo (rope) |
 | **iyon** | baby |  |
 
 ### K
@@ -300,10 +300,10 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **kabe** | chain, shackle |  |
 | **kabum** | drum |  |
 | **kadek** | field |  |
-| • **kadihor** | amulet | ka-, a held or sacred thing + dihor (prayer) |
+| **kadihor** | amulet | ka-, a held or sacred thing + dihor (prayer) |
 | **kahë** | what? |  |
 | **kahin** | name |  |
-| • **kahin kapus** | a name somebody else gave you | kahin (name) + ka- + -pus (hollow) |
+| **kahin kapus** | a name somebody else gave you | kahin (name) + ka- + -pus (hollow) |
 | **kahor** | the carved ancestor post by the door, where the ancestors (bihoran) are fed |  |
 | **kak** | sell |  |
 | **kakos** | door |  |
@@ -316,7 +316,7 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **kalor** | a sign; a button | ka- + lor show |
 | **kalor sës** | bookmark | sign of keeping |
 | **kalum** | sorrow |  |
-| • **kalum kalëm** | longing for home | kalum (sorrow) + kalëm (house) |
+| **kalum kalëm** | longing for home | kalum (sorrow) + kalëm (house) |
 | **kalum-o** | the refrain of the mourning song |  |
 | **kalup** | spear |  |
 | **kamayi** | net | ka- + new root; plural tumayi |
@@ -332,7 +332,7 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **kaning** | arrow |  |
 | **kanop** | thing |  |
 | **kanul** | word, speech |  |
-| • **kanul kador** | a promise | kanul (word) + kador (strong) |
+| **kanul kador** | a promise | kanul (word) + kador (strong) |
 | **kapo** | rope |  |
 | **kar** | hold |  |
 | **kari** | sword |  |
@@ -340,17 +340,17 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **karu nom** | bedroll | mat of sleep; plural turu nom |
 | **kasëk** | tool | ka- + sëk, from disëk work; plural tusëk |
 | **kasëp** | book |  |
-| • **kasëp tuhin** | a list of names | kasëp (book) + tuhin, names, plural of kahin |
+| **kasëp tuhin** | a list of names | kasëp (book) + tuhin, names, plural of kahin |
 | **kasol** | song |  |
 | **kate** | knife |  |
 | **katë** | bread |  |
-| • **katë kapat** | ship’s biscuit | katë (bread) + ka- + -pat (dry) |
+| **katë kapat** | ship’s biscuit | katë (bread) + ka- + -pat (dry) |
 | **katet** | basket |  |
 | **kati** | pot |  |
-| • **kati ekos** | barrel, cask | kati (pot) + ekos (tree) |
+| **kati ekos** | barrel, cask | kati (pot) + ekos (tree) |
 | **katon** | cloth |  |
-| • **katon dilanë** | sail | katon (cloth) + dilanë (wind): cloth of the wind |
-| • **katon dimepnu** | dark blue cloth, indigo | katon (cloth) + dimepnu (night) |
+| **katon dilanë** | sail | katon (cloth) + dilanë (wind): cloth of the wind |
+| **katon dimepnu** | dark blue cloth, indigo | katon (cloth) + dimepnu (night) |
 | **katon sam** | bandage | cloth of binding; plural tuton sam |
 | **kawan** | gift |  |
 | **kawer** | fire |  |
@@ -362,6 +362,7 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **kër** | harvest |  |
 | **-kës** | young, new |  |
 | **kin** | and; with |  |
+| **kin kahë** | how? |  |
 | **kis** | know |  |
 | **-kit** | a little, few; small |  |
 | **kok** | help |  |
@@ -399,9 +400,9 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **malat** | millet |  |
 | **maler** | palm oil |  |
 | **malo** | water |  |
-| • **malo makëng** | ink | malo (water) + ma- + -këng (black) |
-| • **malo mapol** | fresh water, sweet water | malo (water) + ma- + -pol (sweet) |
-| • **malo masanë** | sea water | malo (water) + masanë (salt) |
+| **malo makëng** | ink | malo (water) + ma- + -këng (black) |
+| **malo mapol** | fresh water, sweet water | malo (water) + ma- + -pol (sweet) |
+| **malo masanë** | sea water | malo (water) + masanë (salt) |
 | **malon** | peace; calm |  |
 | **Malon do?** | is the water calm? (the greeting) |  |
 | **Malon.** | calm (the reply) |  |
@@ -435,13 +436,12 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | Hiromb | English | How it is made |
 |---|---|---|
 | **-nak** | four |  |
-| **nan** | how? |  |
 | **nas** | own |  |
 | **nat** | come home, return |  |
 | **-nëk** | sick |  |
 | **nek** | because |  |
 | **nel** | give |  |
-| • **nel hokun** | to trust | nel (give) + hokun (hand) |
+| **nel hokun** | to trust | nel (give) + hokun (hand) |
 | **neng** | run |  |
 | **nes** | pay |  |
 | **ngabër** | cow, cattle |  |
@@ -465,7 +465,7 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **ngëm** | answer |  |
 | **ngëp** | hide |  |
 | **-ngol** | hungry |  |
-| • **-ngolmalo** | thirsty | -ngol (hungry) + malo (water): hungry for water |
+| **-ngolmalo** | thirsty | -ngol (hungry) + malo (water): hungry for water |
 | **-ngon** | light (not heavy) |  |
 | **ngor** | laugh |  |
 | **ngos** | flee, run away |  |
@@ -518,7 +518,7 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | Hiromb | English | How it is made |
 |---|---|---|
 | **sam** | bind, chain |  |
-| • **sam hohon** | to braid | sam (bind) + hohon (hair) |
+| **sam hohon** | to braid | sam (bind) + hohon (hair) |
 | **sas** | close |  |
 | **-sasë** | slow | takes the class prefix |
 | **sat** | but |  |
@@ -528,7 +528,7 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 | **sem** | not |  |
 | **sem dirol** | never |  |
 | **-sëng** | heavy |  |
-| • **-sëngfo** | tired | -sëng (heavy) + -fo, from hofo (foot): heavy-footed |
+| **-sëngfo** | tired | -sëng (heavy) + -fo, from hofo (foot): heavy-footed |
 | **sëp** | write |  |
 | **-ser** | some |  |
 | **sës** | keep, guard |  |
@@ -545,7 +545,6 @@ The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers me
 |---|---|---|
 | **tak** | again |  |
 | **-tal** | three |  |
-| **talam** | to play |  |
 | **tam** | touch |  |
 | **tel** | wake |  |
 | **tëm** | remain |  |
@@ -625,7 +624,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | alone | **-non** |
 | also | **mo** |
 | always | **dirol dibok** |
-| amulet | • **kadihor** |
+| amulet | **kadihor** |
 | ancestor | **ahoran** |
 | the ancestors (plural of ahoran) | **bihoran** |
 | the ancestors say it | **-um** |
@@ -647,7 +646,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | bad | **-sok** |
 | bag | **kawes** |
 | bandage | **katon sam** |
-| barrel | • **kati ekos** |
+| barrel | **kati ekos** |
 | basket | **katet** |
 | be | **bam** |
 | be born | **wul** |
@@ -672,7 +671,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | bookmark | **kalor sës** |
 | bow | **kabal** |
 | bowl | **kamem** |
-| braid | • **sam hohon** |
+| braid | **sam hohon** |
 | brand | **homo** |
 | brass | **madëp** |
 | bread | **katë** |
@@ -687,7 +686,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | but | **sat** |
 | a button | **kalor** |
 | buy | **kal** |
-| buyer | • **akal** |
+| buyer | **akal** |
 
 ### C (English)
 
@@ -699,8 +698,8 @@ Built from a word above and saved by the checker the first time a checked senten
 | canoe | **kambor** |
 | captive | **akel** |
 | carry | **wes** |
-| cask | • **kati ekos** |
-| the Castilians | • **Bikastil** |
+| cask | **kati ekos** |
+| the Castilians | **Bikastil** |
 | cattle | **ngabër** |
 | chain | **kabe**, **sam** |
 | change | **wil** |
@@ -725,7 +724,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | cowrie | **ingap** |
 | crab | **ifar** |
 | crocodile | **ngangë** |
-| the cross | • **ekos esib** |
+| the cross | **ekos esib** |
 | curse | **yus** |
 | custom, law, definitions (evidence) | **-um** |
 | cut | **ngat** |
@@ -736,7 +735,7 @@ Built from a word above and saved by the checker the first time a checked senten
 |---|---|
 | dance | **dikërut**, **kor** |
 | dark | **-tul** |
-| dark blue cloth | • **katon dimepnu** |
+| dark blue cloth | **katon dimepnu** |
 | dawn | **dirikrom** |
 | day | **dirol** |
 | death | **dimanë** |
@@ -752,7 +751,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | dry | **-pat** |
 | the dry season | **dinu** |
 | dusk | **didabo** |
-| dust wind | • **dilanë mabap** |
+| dust wind | **dilanë mabap** |
 
 ### E (English)
 
@@ -761,7 +760,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | ear | **hoba** |
 | earth | **mabis** |
 | eat | **pel** |
-| edge of the sky | • **fusok fupël** |
+| edge of the sky | **fusok fupël** |
 | eight | **-fëytal** |
 | elder | **abak** |
 | empty | **-pus** |
@@ -783,13 +782,13 @@ Built from a word above and saved by the checker the first time a checked senten
 | far | **wëy** |
 | farmer | **amapel** |
 | father | **adël** |
-| father’s sister | • **anikas** |
+| father’s sister | **anikas** |
 | fear | **wën** |
-| fever | • **dibës** |
+| fever | **dibës** |
 | field | **kadek** |
 | fight | **din** |
 | find | **dër** |
-| finger | • **ikun** |
+| finger | **ikun** |
 | fire | **kawer** |
 | fish | **ika** |
 | fisher | **amabal** |
@@ -797,17 +796,17 @@ Built from a word above and saved by the checker the first time a checked senten
 | fix | **bëng** |
 | flee | **ngos** |
 | flower | **ekep** |
-| fog | • **disafës fuhe** |
+| fog | **disafës fuhe** |
 | food | **mapel** |
 | foot | **hofo** |
 | forest | **fufisa** |
 | forget | **nos** |
 | four | **-nak** |
 | freedom | **difal** |
-| fresh water | • **malo mapol** |
-| friar | • **adihor** |
+| fresh water | **malo mapol** |
+| friar | **adihor** |
 | friend | **alun** |
-| friend made on a ship | • **alun kambor** |
+| friend made on a ship | **alun kambor** |
 | from | **su** |
 | full | **-wos** |
 
@@ -839,8 +838,8 @@ Built from a word above and saved by the checker the first time a checked senten
 |---|---|
 | hair | **hohon** |
 | hand | **hokun** |
-| hand gun | • **ingin** |
-| harbour | • **fukambor** |
+| hand gun | **ingin** |
+| harbour | **fukambor** |
 | harvest | **kër** |
 | hate | **ngang** |
 | have | **som** |
@@ -858,13 +857,13 @@ Built from a word above and saved by the checker the first time a checked senten
 | a hit | **dilur** |
 | hold | **kar** |
 | honey | **idak** |
-| horizon | • **fusok fupël** |
+| horizon | **fusok fupël** |
 | horse | **ngake** |
 | hot | **-bës** |
 | house | **kalëm** |
-| household | • **bilëm** |
+| household | **bilëm** |
 | how many? | **-hë** |
-| how? | **nan** |
+| how? | **kin kahë** |
 | a hundred | **kawon** |
 | hungry | **-ngol** |
 | hunter | **ango** |
@@ -878,8 +877,8 @@ Built from a word above and saved by the checker the first time a checked senten
 | I saw it (evidence) | **-ën** |
 | if | **mak** |
 | in | **ten** |
-| indigo | • **katon dimepnu** |
-| ink | • **malo makëng** |
+| indigo | **katon dimepnu** |
+| ink | **malo makëng** |
 | insult: animal-person | **ngaleb** |
 | insult: thing-person | **kaleb** |
 | iron | **mayus** |
@@ -893,7 +892,7 @@ Built from a word above and saved by the checker the first time a checked senten
 |---|---|
 | keep | **sës** |
 | keeper of songs | **akasol** |
-| the Keilan | • **Bikelan** |
+| the Keilan | **Bikelan** |
 | keyboard | **ekos kalor** |
 | kill | **bir** |
 | king | **aboror** |
@@ -904,7 +903,7 @@ Built from a word above and saved by the checker the first time a checked senten
 
 | English | Hiromb |
 |---|---|
-| landing place | • **fukambor** |
+| landing place | **fukambor** |
 | late | **-dukan** |
 | laugh | **ngor** |
 | law | **dimohak** |
@@ -914,16 +913,16 @@ Built from a word above and saved by the checker the first time a checked senten
 | lie | **yas** |
 | life | **dipafa** |
 | light (not heavy) | **-ngon** |
-| lips | • **hofën hobi** |
-| a list of names | • **kasëp tuhin** |
+| lips | **hofën hobi** |
+| a list of names | **kasëp tuhin** |
 | a little, few | **-kit** |
 | live | **hel** |
 | long | **-hem** |
-| longing for home | • **kalum kalëm** |
+| longing for home | **kalum kalëm** |
 | loop | **kalëwo** |
 | lord | **aleb kador** |
 | lose | **dur** |
-| to lose the way | • **dur fuyektu** |
+| to lose the way | **dur fuyektu** |
 | love | **mur** |
 
 ### M (English)
@@ -936,7 +935,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | many | **-wol** |
 | market | **fudet** |
 | mask | **kalëkis** |
-| mast | • **ekos kambor** |
+| mast | **ekos kambor** |
 | master | **akelër** |
 | me | **ni** |
 | meat | **masis** |
@@ -959,11 +958,11 @@ Built from a word above and saved by the checker the first time a checked senten
 | English | Hiromb |
 |---|---|
 | name | **kahin** |
-| a name somebody else gave you | • **kahin kapus** |
+| a name somebody else gave you | **kahin kapus** |
 | near | **kow** |
 | neck | **hoseng** |
-| needle | • **ining** |
-| neighbour | • **akow** |
+| needle | **ining** |
+| neighbour | **akow** |
 | net | **kamayi** |
 | never | **sem dirol** |
 | new | **-kës**, **-miyi** |
@@ -983,11 +982,11 @@ Built from a word above and saved by the checker the first time a checked senten
 | of: Kahoran | **ka- in names** |
 | often | **hëmwol** |
 | old | **-sek** |
-| older sister or brother | • **akor asek** |
+| older sister or brother | **akor asek** |
 | on top of | **por** |
 | one | **-mon** |
-| one who braids hair | • **ahohon** |
-| one who prays for others | • **adihor** |
+| one who braids hair | **ahohon** |
+| one who prays for others | **adihor** |
 | only | **bes** |
 | open | **wak** |
 | or | **ol** |
@@ -1006,22 +1005,22 @@ Built from a word above and saved by the checker the first time a checked senten
 | the Pale | **kandes kalal** |
 | palm oil | **maler** |
 | palm wine | **marong** |
-| paper | • **epësëp** |
+| paper | **epësëp** |
 | part | **dinëp** |
 | partner | **aram** |
 | path | **fuyektu** |
-| patience | • **disel** |
+| patience | **disel** |
 | pay | **nes** |
 | peace | **malon** |
 | people | **bileb** |
-| the people of one house | • **bilëm** |
+| the people of one house | **bilëm** |
 | person | **aleb** |
 | picture | **kanal** |
 | pine nut | **emirak ekos** |
 | place | **fulok** |
 | plant | **sop** |
 | plant fibre | **etëlën** |
-| play | **mëwa**, **talam** |
+| play | **mëwa** |
 | player | **amëwa** |
 | please | **mefel** |
 | pot | **kati** |
@@ -1031,7 +1030,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | press | **tëp** |
 | price | **dile** |
 | problem | **dikik** |
-| a promise | • **kanul kador** |
+| a promise | **kanul kador** |
 | put | **dah** |
 
 ### Q (English)
@@ -1069,15 +1068,15 @@ Built from a word above and saved by the checker the first time a checked senten
 | English | Hiromb |
 |---|---|
 | sad | **-fing** |
-| sail | • **katon dilanë** |
-| sailor | • **akambor** |
+| sail | **katon dilanë** |
+| sailor | **akambor** |
 | salt | **masanë** |
 | sand | **mabap** |
 | say | **ran** |
 | scar | **homo** |
 | sea | **mabal** |
-| the sea crossing | • **fuyektu mabal** |
-| sea water | • **malo masanë** |
+| the sea crossing | **fuyektu mabal** |
+| sea water | **malo masanë** |
 | see | **bën** |
 | seed | **ipel** |
 | sell | **kak** |
@@ -1085,11 +1084,11 @@ Built from a word above and saved by the checker the first time a checked senten
 | set free | **fal** |
 | seven | **-fëysib** |
 | shackle | **kabe** |
-| shade | • **didum** |
-| shame | • **dingëp** |
+| shade | **didum** |
+| shame | **dingëp** |
 | shellfish | **imonë** |
 | ship | **kambor** |
-| ship’s biscuit | • **katë kapat** |
+| ship’s biscuit | **katë kapat** |
 | shore | **fuhe** |
 | short | **-fur** |
 | show | **lor** |
@@ -1134,7 +1133,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | sun | **dilot** |
 | swear an oath | **lël** |
 | sweet | **-pol** |
-| sweet water | • **malo mapol** |
+| sweet water | **malo mapol** |
 | swim | **hëng** |
 | sword | **kari** |
 
@@ -1155,15 +1154,15 @@ Built from a word above and saved by the checker the first time a checked senten
 | they (several) | **biy** |
 | thing | **kanop** |
 | think | **dek** |
-| thirsty | • **-ngolmalo** |
+| thirsty | **-ngolmalo** |
 | this | **-ni** |
 | a thousand | **mabil** |
-| thread | • **ipo** |
+| thread | **ipo** |
 | three | **-tal** |
 | thunder | **dingin** |
 | a tidal rice paddy (in names: Kadekën) | **dekën** |
 | the tide | **Ambaru** |
-| tired | • **-sëngfo** |
+| tired | **-sëngfo** |
 | to | **ri** |
 | today | **dirol dini** |
 | tomorrow | **dirolar** |
@@ -1175,10 +1174,10 @@ Built from a word above and saved by the checker the first time a checked senten
 | toward | **ri** |
 | town | **fusike** |
 | trader | **awon** |
-| trader in people | • **awon bileb** |
+| trader in people | **awon bileb** |
 | tree | **ekos** |
 | true | **-fël** |
-| trust | • **nel hokun** |
+| trust | **nel hokun** |
 | try | **lëme** |
 | twenty | **dihun disib** |
 | twin | **asibël** |
@@ -1198,7 +1197,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | very | **dëm** |
 | village | **fubadin** |
 | voice | **howu** |
-| volcano | • **fuyë kawer** |
+| volcano | **fuyë kawer** |
 | vulture | **ngangëm** |
 
 ### W (English)
@@ -1255,7 +1254,7 @@ Built from a word above and saved by the checker the first time a checked senten
 | you (one person) | **ham** |
 | you (several) | **hamun** |
 | young | **-kës** |
-| younger sister or brother | • **akor akës** |
+| younger sister or brother | **akor akës** |
 
 ## Things to say
 

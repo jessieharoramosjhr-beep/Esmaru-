@@ -21,12 +21,15 @@ const kill = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 2400
   ok(!/comecall/.test(await ev(`JSON.stringify(LANG11)`)), 'no run-together word is left');
   const said = {}; for (const s of T.said) if (s.where === 'everyday') (said[s.tongue] = said[s.tongue] || {})[s.en] = s.say;
   for (const [t, en] of [['hiromb', 'Is there bread at the hearth yet?'], ['hiromb', 'Something on your mind?'], ['nasi', 'God keep you.'], ['saro', 'A good day, if the wind holds.']]) { const v = await ev(`HH.heard13.topLine(${JSON.stringify(t)},${JSON.stringify(en)})`); ok(v === said[t][en], T.NAME[t] + ' says “' + v + '” for “' + en + '”'); }
-  for (const t of ['saro', 'talo', 'hiromb', 'bigbaka', 'nasi']) { const h = await ev(`HH.tongues11.state.page(${JSON.stringify(t)})`), W = T.words(t).filter(w => w.from === 'game' && !w.made.startsWith('new root; takes')), miss = W.filter(w => !h.includes('<b>' + w.word + '</b>')).map(w => w.word); console.log('     ' + T.NAME[t] + ': ' + (W.length - miss.length) + ' of ' + W.length + ' of the game’s own words stand on its page' + (miss.length ? '; not there: ' + miss.join(', ') : '')); }
+  ok(await ev('LANG11 && typeof LANG11') === 'object' && await ev('HH.words16.err') === null, 'the new words are in');
+  for (const t of ['saro', 'talo', 'hiromb', 'bigbaka', 'nasi']) { const h = await ev(`HH.tongues11.state.page(${JSON.stringify(t)})`), W = T.words(t).filter(w => w.from === 'game' || w.from === 'approved'), miss = W.filter(w => !h.includes('<b>' + w.word + '</b>')).map(w => w.word); ok(W.length && !miss.length, T.NAME[t] + ': all ' + W.length + ' of the game’s own and the approved words stand on its page' + (miss.length ? '; not there: ' + miss.join(', ') : '')); }
   /* the page a player reads, opened from the list on the pad */
   await ev('HH.tongues11.l11Story();0'); await page.waitForTimeout(500);
   ok(await pad.choose(page, '^Tálo'), 'the pad opens the Tálo page'); await page.waitForTimeout(600);
   await page.evaluate(() => { const b = [...document.querySelectorAll('b')].filter(b => b.textContent === 'wá' && b.getClientRects().length).pop(); if (b) b.scrollIntoView({ block: 'center' }); }); await page.waitForTimeout(300);
   await page.screenshot({ path: path.join(OUT, 'talo.png'), timeout: 60000 });
+  await page.evaluate(() => { const b = [...document.querySelectorAll('b')].filter(b => b.textContent === 'íkégbègbìlé' && b.getClientRects().length).pop(); if (b) b.scrollIntoView({ block: 'center' }); }); await page.waitForTimeout(300);
+  await page.screenshot({ path: path.join(OUT, 'talo-new.png'), timeout: 60000 });
   ok(!errors.length, 'no page errors' + (errors.length ? ': ' + errors.join(' | ') : ''));
   clearTimeout(kill); await B.close(); server.close(); console.log(fails ? fails + ' FAILED' : 'ALL PASS'); process.exit(fails ? 1 : 0);
 })().catch(e => { console.log('FAIL ' + e.stack); process.exit(1); });

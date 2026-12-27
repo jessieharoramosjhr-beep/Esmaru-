@@ -21,6 +21,7 @@ const CRAFT = literal(file('049-'), 'const CRAFT11 = '), PLEAD = literal(file('0
    the English (its plural, where it is from, its class) belongs to how it is made */
 const GAMEW = {}; for (const t of ['saro', 'talo', 'hiromb', 'bigbaka', 'nasi', 'keilan']) { const v = t === 'nasi' ? 'vaananasi' : t;
   GAMEW[t] = [...(CRAFT.words[t] || []), ...(CRAFT.words2[t] || []), ...(PLEADW[v] || []), ...(TOPW[v] || [])].map(([w, g, how]) => { const b = g.match(/^(.*?) \(((?:plural|from|takes|di- class|newer|the older|vastakitha).*)\)$/); return { word: w, gloss: b ? b[1] : g, made: [how, b && b[2]].filter(Boolean).join('; ') }; }); }
+const inBook = new Set(['saro', 'talo', 'hiromb', 'bigbaka', 'nasi'].flatMap(t => [...(CRAFT.words[t] || []), ...(CRAFT.words2[t] || [])].map(w => t + w[0])));   // CRAFT11 has a page of its own there
 /* what people already say in the game in each tongue: the hundred everyday lines, begging, last words and mourning, the crafting guide */
 const WHO = { ndasaro: 'saro', talowe: 'talo', hirombe: 'hiromb' }, said = [];
 for (const t in TOP) for (const en in TOP[t]) said.push({ tongue: t, say: TOP[t][en], en, where: 'everyday' });
@@ -58,4 +59,4 @@ function words(t) {
   for (const g of grown) if (g.tongue === t) add(g.word, g.gloss, (approved[t] || []).includes(norm(g.word)) ? 'approved' : 'grown', g.made);
   return out;
 }
-module.exports = { approved, forms, L, NAMES, BIGN, CONTACT, GROW, NAME, grown, sentences, said, guideWords, words, norm };
+module.exports = { approved, forms, L, NAMES, BIGN, CONTACT, GROW, NAME, grown, sentences, said, inBook, guideWords, words, norm };

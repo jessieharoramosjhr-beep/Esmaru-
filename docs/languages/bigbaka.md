@@ -2,7 +2,7 @@
 
 The creole of the quarters, made by the children of the shipmates out of all three mainland tongues, with Castilian filler words. It takes a generation: nobody speaks it in Mateo’s time.
 
-**438 words.** [PDF for a phone](bigbaka.pdf) · [All the languages](README.md)
+**437 words.** [PDF for a phone](bigbaka.pdf) · [All the languages](README.md)
 
 ## How it works
 
@@ -111,6 +111,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | **faalotaa** | dusk |  |
 | **faamo** | the dry season |  |
 | **faanyo** | healer |  |
+| **faayike** | hot |  |
 | **faayiye** | angry |  |
 | **fasi** | be |  |
 | **fayipapel** | a written pass, real or forged (T Fayi the messenger + papel) |  |
@@ -124,7 +125,6 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | **funam** | island |  |
 | **fuuda** | make |  |
 | **fuuso** | breath |  |
-| **fuuye** | light (not heavy) |  |
 | **fuuyi** | lie, tell a lie; false |  |
 
 ### G
@@ -316,6 +316,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | **mbooso** | bad |  |
 | **mbuta** | take |  |
 | **mbuu** | empty |  |
+| **mbuuke** | light (not heavy) |  |
 | **mbuure** | curse |  |
 | **mbuusi** | hair |  |
 | **mes** | taste (Hiromb mës) |  |
@@ -448,7 +449,6 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 |---|---|---|
 | **rak** | come |  |
 | **rei** | king |  |
-| **riso** | to play | from Saro |
 | **rup** | wear |  |
 
 ### S
@@ -490,7 +490,6 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | Bigbaka | English | How it is made |
 |---|---|---|
 | **ta** | is doing (Castilian está) |  |
-| **taange** | hot |  |
 | **taara** | village |  |
 | **tadi** | late | from Castilian tarde |
 | **tal** | three |  |
@@ -791,7 +790,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | hollow (Hiromb, frozen ka-) | **kapus** |
 | honey | **idak** |
 | horse | **ngake** |
-| hot | **taange** |
+| hot | **faayike** |
 | house | **ndumo** |
 | how many? | **kuantu** |
 | how? | **komo** |
@@ -838,7 +837,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | leopard | **ngadong** |
 | lie, tell a lie | **fuuyi** |
 | life | **wuuyo** |
-| light (not heavy) | **fuuye** |
+| light (not heavy) | **mbuuke** |
 | a little | **tita** |
 | live | **wuuyo** |
 | long | **toolo** |
@@ -936,7 +935,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | place (Saro) | **dooba** |
 | plant | **sop** |
 | plant fibre | **etelen** |
-| play | **sodi**, **riso** |
+| play | **sodi** |
 | player | **sodindo** |
 | please | **dugbe** |
 | pot | **ono** |
