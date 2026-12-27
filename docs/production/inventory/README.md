@@ -19,7 +19,7 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [docs/reference](docs--reference.md) | 2 | 3870966 |
 | [docs/research](docs--research.md) | 20 | 474451 |
 | [docs/scripts](docs--scripts.md) | 107 | 9590919 |
-| [game](game.md) | 23 | 29279991 |
+| [game](game.md) | 23 | 29281027 |
 | [game/audio](game--audio.md) | 1 | 680 |
 | [game/audio/amb](game--audio--amb.md) | 16 | 1572491 |
 | [game/audio/fauna](game--audio--fauna.md) | 10 | 141150 |
@@ -39,7 +39,7 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [source](source.md) | 7 | 66653 |
 | [source/characters](source--characters.md) | 28 | 306810519 |
 | [source/flora](source--flora.md) | 1 | 29263660 |
-| [source/main](source--main.md) | 323 | 16965128 |
+| [source/main](source--main.md) | 323 | 16967239 |
 | [source/models](source--models.md) | 1 | 4269908 |
 | [source/soundtrack](source--soundtrack.md) | 4 | 115722 |
 | [tests](tests.md) | 211 | 2214358 |
@@ -62,8 +62,8 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [tools/mocap](tools--mocap.md) | 9 | 24438 |
 | [tools/music](tools--music.md) | 5 | 59167 |
 | [tools/people](tools--people.md) | 56 | 551245 |
-| [tools/play](tools--play.md) | 8 | 25272 |
+| [tools/play](tools--play.md) | 9 | 33239 |
 | [tools/scripts](tools--scripts.md) | 21 | 397870 |
 | [tools/wear](tools--wear.md) | 24 | 1402837 |
 | [validation](validation.md) | 29 | 1534904 |
-| **Total** | **3298** | **1398158821** |
+| **Total** | **3299** | **1398169935** |

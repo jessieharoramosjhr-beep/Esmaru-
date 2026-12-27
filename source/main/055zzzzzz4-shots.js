@@ -293,10 +293,10 @@ HH.shots16 = (() => {
       const y = max(c117Gy(x, z) + 1.1, lerpAt(RT.y, s) + up); if (y - lerpAt(RT.y, s) > 9.5) return false;
       T.x = x; T.y = y; T.z = z; T.s = s; T.fov = clip(2 * atan2(1.36 / .15 / 2, r) / RAD, 27, 40);
     } else {
-      const ahead = min(13, 3.4 + v * 1.7 + (n * 3 % 5) * .9), sd = n & 1 ? -D.side : D.side, off = 2.1 + v * .28 + (n * 5 % 6) * .5, hh = opt?.prints ? .62 : [1, .72, 1.35, .5][(n >> 1) % 4], s = s0 + ahead;
+      const ahead = min(13, 3.4 + v * 1.7 + (n * 3 % 5) * .9), sd = n & 1 ? -D.side : D.side, off = 2.1 + v * .28 + (n * 5 % 6) * .5, hh = opt?.prints ? .62 : [1, .72, 1.35, 1.75, .5, 2.1][(n >> 1) % 6], s = s0 + ahead;
       if (s > RT.len - .5) return false; const p = lerpAt(RT.yaw, s), x = lerpAt(RT.x, s) + cos(p) * off * sd, z = lerpAt(RT.z, s) - sin(p) * off * sd;
       T.side = sd; T.x = x; T.z = z; T.y = c117Gy(x, z) + hh; T.s = s; T.fov = kind === THROUGH ? 46 : 42 + n % 3 * 3;
-      if (T.y - lerpAt(RT.y, s) > 2.6 || lerpAt(RT.y, s) - T.y > 1.2) return false;
+      if (T.y - lerpAt(RT.y, s) > 3.2 || lerpAt(RT.y, s) - T.y > 1.2) return false;
     }
     if (!standRoom(T.x, T.y, T.z, .3, kind === THROUGH ? .12 : .45)) return false;
     if (kind === THROUGH && room(T.x, T.y, T.z) > .9) return false;
@@ -306,7 +306,9 @@ HH.shots16 = (() => {
   const STEPS = 11, stride = () => max(1.05, W.pace * .54);   // eleven places she will be on in the first six seconds
   function sample(j) {
     const T = TRY, s = min(RT.len, T.from + j * stride()), x = lerpAt(RT.x, s), y = lerpAt(RT.y, s), z = lerpAt(RT.z, s), d = hypot(x - T.x, z - T.z);
-    if (d < 1.6 || T.kind !== FAR && s > T.s && d > 9.5 || T.kind === FAR && d > 32) return false; return sees(T.x, T.y, T.z, x, y + 1.15, z) && (j & 1 || sees(T.x, T.y, T.z, x, y + .55, z));
+    if (d < 1.6 || T.kind !== FAR && s > T.s && d > 9.5 || T.kind === FAR && d > 32) return false;
+    if (y + max(0, P.y - lerpAt(RT.y, W.s)) * .5 + .75 - T.y > d * .36) return false;   // twenty degrees up at most: any steeper and the picture is sky and the soles of her feet
+    return sees(T.x, T.y, T.z, x, y + 1.15, z) && (j & 1 || sees(T.x, T.y, T.z, x, y + .55, z));
   }
   function judge(opt) {   // the whole offer: how good is it
     const T = TRY, s = min(RT.len, T.from + 3), x = lerpAt(RT.x, s), y = lerpAt(RT.y, s) + .8, z = lerpAt(RT.z, s), b = backdrop(T.x, T.y, T.z, x, y, z); let q = D.good / STEPS * 2 + b * (opt?.back ? 1.6 : 1.1);
@@ -369,13 +371,15 @@ HH.shots16 = (() => {
       fresh4(i, false); const h = min(14, holds(i, W.s) / W.pace) + (GROUP[i].side === D.side ? 1.5 : 0); if (h > best) { best = h; g = i; }
     }
     if (g < 0 || holds(g, W.s) / W.pace < need) return null; const T = TRK[g], N = RIDE; N.kind = kind; N.orb = along(T.o, T, W.s + .4); N.side = N.orb >= 0 ? 1 : -1; N.d = min(W.run ? R.run : R.d, along(T.r, T, W.s)); N.h = R.h; N.fov = R.fov; N.score = best; N.s = W.s; N.ok = true;
-    const o = pathYaw() + N.orb; if (kind === BEHIND) N.h += LIFT * along(T.h, T, W.s); if (need > 0) { const b = min(boom(P.x, P.y, P.z, o, N.d, N.h), boom(P.x + P.vx * .6, P.y, P.z + P.vz * .6, o, N.d, N.h)); if (b < (kind === BEHIND ? 1.7 : N.d * .85)) return null; N.d = b; } N.x = P.x + sin(o) * N.d; N.z = P.z + cos(o) * N.d; N.y = P.y + R.h; return N;
+    const o = pathYaw() + N.orb; if (kind === BEHIND) N.h += LIFT * along(T.h, T, W.s); if (need > 0) { const b = min(boom(P.x, P.y, P.z, o, N.d, N.h), boom(P.x + P.vx * .6, P.y, P.z + P.vz * .6, o, N.d, N.h)); if (b < (kind === BEHIND ? 1.7 : N.d * .85)) return null; N.d = b;
+      if (kind !== BEHIND) { const ax = P.x - lerpAt(RT.x, W.s), az = P.z - lerpAt(RT.z, W.s); for (let t = 1.2; t < 4; t += 1.2) { const s = min(RT.len, W.s + W.pace * t); if (boom(lerpAt(RT.x, s) + ax, lerpAt(RT.y, s), lerpAt(RT.z, s) + az, lerpAt(RT.cam, s) + along(T.o, T, s), N.d, N.h) < 1.9) return null; } } }
+    /* the track was measured on the path; she walks beside it */ N.x = P.x + sin(o) * N.d; N.z = P.z + cos(o) * N.d; N.y = P.y + R.h; return N;
   }
   function behind() { const N = ride(BEHIND, 0); if (N) return N; const R = RIG[BEHIND]; RIDE.kind = BEHIND; RIDE.side = D.side; RIDE.orb = R.orb * D.side * RAD; RIDE.d = R.d; RIDE.h = R.h; RIDE.fov = R.fov; RIDE.score = 0; RIDE.ok = true; return RIDE; }
   function eyes() { LOOK.kind = EYES; LOOK.side = D.side; LOOK.score = 0; return LOOK; }
   function check(N) { return hypot(P.x - N.x, P.z - N.z) > 2.2 && sees(N.x, N.y, N.z, P.x, P.y + 1.15, P.z) && sees(N.x, N.y, N.z, P.x, P.y + .55, P.z); }
   // Out of a placed shot: well past it and small, or too close to it.
-  function out() { const d = hypot(P.x - CUR.x, P.z - CUR.z); if (CUR.kind === FAR) return d > 34; return d < 1.15 || W.s > CUR.s + 2 && d > 10; }
+  function out() { const d = hypot(P.x - CUR.x, P.z - CUR.z); if (CUR.kind === FAR) return d > 34; return d < 1.15 || P.y + .75 - CUR.y > max(1.2, d) * .5 || W.s > CUR.s + 2 && d > 10; }
   // Which cue comes next. One she would run through in under five seconds is left out, unless it is one the story needs.
   function following(u) {
     const plan = PLANS[RT.leg], q = plan.cues, n = q.length, sec = RT.len / W.pace;
@@ -395,6 +399,7 @@ HH.shots16 = (() => {
       if (g >= 0 && hold < 8 && !plan.tightEyes) { want = plan.bridge || HELD; s0 = W.s + max(0, hold - .9) * W.pace; opt = null; }
       else if (c && (placed(c[1]) || placed(c[2]))) { const at = plan.loop ? W.s + max(.4, (W.run ? 7 : 10) - D.t) * W.pace : max(W.s + .4 * W.pace, c[0] * RT.len); if (at - W.s < W.pace * 4.5) { want = placed(c[1]) && !(c[2] && D.n > 60) ? c[1] : c[2] || c[1]; s0 = at; opt = c[4]; } }
       else if (CUR.kind === EYES && D.t > .4 && plan.cues[D.cue][1] !== EYES) { want = HELD; s0 = W.s + W.pace * .8; }
+      else if (g >= 0 && D.t > 10 && !W.run) { want = HELD; s0 = W.s + W.pace * 1.4; }   // over her shoulder for ten seconds: time to see where she is
     }
     if (want) look4(want, s0, opt);
     const ready = NXT.ok && W.s >= NXT.from - 1.2 && W.s <= NXT.from + 3.5;
@@ -405,13 +410,14 @@ HH.shots16 = (() => {
         const R = due && rig(c[1]) && ride(c[1], 4) || ride(BEHIND, 2.5) || ride(AHEAD, 4); if (R) { if (due) D.cue = next; cutTo(R, 'left'); } else if (D.lost > .7 || out()) cutTo(eyes(), 'left'); return;
       }
     } else if (CUR.kind === EYES) {
-      if (cues[D.cue][1] === EYES && !due) return; D.eyesT += dt; if (D.eyesT < 1.4 || speaking() && D.eyesT < 4) return;
+      if (cues[D.cue][1] === EYES && !due) return; D.eyesT += dt; if (D.eyesT < 3.2 || speaking() && D.eyesT < 4) return;
       if (ready && check(NXT) && W.turn > .6) { cutTo(NXT, 'open'); return; }
       const R = due && rig(c[1]) && ride(c[1], 5) || ride(BEHIND, min(MIX.k ? 5 : 3, left() / W.pace - .3)); if (R) { if (due) D.cue = next; cutTo(R, 'open'); } return;
     } else if (hold < .55 && (CUR.kind !== BEHIND || D.tight > .05)) {   // the track ends here
       if (ready && check(NXT) && D.t > 3) { if (due) D.cue = next; cutTo(NXT, 'over'); return; }
       if (CUR.kind !== BEHIND) { const R = ride(BEHIND, 2.5); if (R) { cutTo(R, 'over'); return; } }
     }
+    if (!due && g >= 0 && D.t > 12 && !W.run && ready && quiet() && left() > 14 && NXT.kind === HELD && check(NXT)) { cutTo(NXT, 'breath'); return; }
     if (!due || D.t < 5 || !quiet() || left() < 10 && !(plan.loop && CUR.kind !== BEHIND)) return;
     if (c[1] === EYES) { D.cue = next; cutTo(eyes(), 'cue'); return; }
     if (c[1] === CUR.kind && rig(CUR.kind)) { D.cue = next; return; }
@@ -445,30 +451,32 @@ HH.shots16 = (() => {
     // Height: look at her middle; the ground rising or falling ahead tips it a little.
     const Y = floorY(); let e = atan2(Y + h - O.y, d); if (CUR.kind === BEHIND) e = e * .55 + .45 * atan2(lerpAt(RT.y, min(RT.len, W.s + 5)) + .95 - O.y, d + 5);
     // Her head and her feet stay in it, by where she really is; the closer she is to leaving, the firmer the hand.
-    const dr = max(.3, hypot(P.x - O.x, P.z - O.z)), top = atan2(P.y + 1.42 - O.y, dr) - Math.atan(.86 * tv), near = clip((2.7 - dr) / 1, 0, 1), foot = atan2(P.y - .02 + .62 * near - O.y, dr) + Math.atan(.95 * tv), e0 = e; if (foot > top) e = clip(e, top, foot); else e = top;
+    const dr = max(.3, hypot(P.x - O.x, P.z - O.z)), top = atan2(P.y + 1.42 - O.y, dr) - Math.atan(.86 * tv), near = clip((2.7 - dr) / 1, 0, 1), foot = min(atan2(P.y - .02 + .55 * near - O.y, dr) + Math.atan(.95 * tv), atan2(P.y + 1.36 - O.y, dr) - Math.atan((.12 + .2 * near) * tv)); if (foot > top) e = clip(e, top, foot); else e = top;   // close to her she is cut at the thigh and her head stays in the upper half: a lens that looks at her back has lost her
     if (snap) { set(YAW, want); set(PIT, e); return; }
     const bx = atan2(-(P.x - O.x), -(P.z - O.z)), off = abs(wrap(bx - Z[YAW])) / Math.atan(th), hot = clip((off - .55) / .4, 0, 1), up = max(0, Z[PIT] - foot, top - Z[PIT]);
     turnTo(YAW, want + wrap(b + clip(wrap(bx - b), -.5, .5) - b) * hot, (placed(CUR.kind) ? 4.2 : 6) + 12 * hot * hot, dt); spring(PIT, e, 3.6 + min(12, up * 50), dt);
+    { const v = Z[PIT], w = v > foot + .05 ? foot + .05 : v < top - .05 ? top - .05 : v; if (foot > top && w !== v) Z[PIT] = w + (v - w) * Math.exp(-dt * 14); }   // she drops off a step faster than a hand follows: here it has to
   }
   function lensFov(asp) { return (Z[FOV] + (asp < 1 ? 13 : 0)) * RAD; }
   // The plan was made for the walk; she may stand beside it. Then the operator steps aside or lifts the camera: the nearest
   // place round her with room, tried where she is and where she will be in a moment.
-  function aroundHer(R, d, now) {
+  function aroundHer(R, d, now, g) {
     const q = .3, x = P.x + P.vx * q, z = P.z + P.vz * q, p = Z[PATH]; let best = (d - now) / d * 4 - .35, bi = -1;
-    for (let i = 0; i < 18; i++) {
-      const a = FAN[i % 9], c = abs(a - Z[ORB]) / (40 * RAD) + (i > 8 ? .25 : 0); if (c >= best) continue; const h = R.h + (i > 8 ? LIFT : 0), r = min(boom(P.x, P.y, P.z, p + a, d, h), boom(x, P.y, z, p + a, d, h)), t = c + (d - r) / d * 4;
+    const i0 = g > 0 ? GROUP[g].a : 0, i1 = g > 0 ? GROUP[g].b : 18;   // from the side and from in front it keeps to its own side of her
+    for (let i = i0; i < i1; i++) {
+      const up = !(g > 0) && i > 8, a = FAN[up ? i % 9 : i], c = abs(a - Z[ORB]) / (40 * RAD) + (up ? .25 : 0); if (c >= best) continue; const h = R.h + (up ? LIFT : 0), r = min(boom(P.x, P.y, P.z, p + a, d, h), boom(x, P.y, z, p + a, d, h)), t = c + (d - r) / d * 4;
       if (t < best) { best = t; bi = i; }
     }
-    if (bi >= 0) { D.away = 1.4; D.orb = FAN[bi % 9]; D.up = bi > 8 ? 1 : 0; }
+    if (bi >= 0) { D.away = 1.4; const up = !(g > 0) && bi > 8; D.orb = FAN[up ? bi % 9 : bi]; D.up = up ? 1 : 0; }
   }
   function sweep() {   // ten times a second: is the track right where she really is, and is she still in sight
     const g = groupOf(CUR.kind, CUR.side), R = RIG[CUR.kind];
     if (R) {
       const d = W.run ? R.run : R.d, o = Z[PATH] + Z[ORB], h = Z[HIGH], near = CUR.kind === BEHIND || CUR.kind === CLOSE, q = near ? .35 : .7, now = boom(P.x, P.y, P.z, o, d, h), soon = boom(P.x + P.vx * q, P.y, P.z + P.vz * q, o, d, h), m = min(now, soon);
       D.k = max(near ? min(1.05, now) : 0, m) / d; if (now < d - .05 && now * 1.02 < Z[DIST] * Z[BOOM]) D.k = min(D.k, (now - .06) / d);
-      if (CUR.kind === BEHIND && m < d * .78 && D.away < .9) aroundHer(R, d, m);
-      D.tight = near ? now < 1 ? D.tight + .3 : now < 1.25 ? D.tight + .1 : 0 : m < d * .72 ? D.tight + .2 : 0;   // from the side or from in front the lens doesn't crowd her: it leaves
-      if (now > 1.5 && cameraBlocked104(SHOT.x, SHOT.y, SHOT.z, .16)) D.k = min(D.k, Z[BOOM] * .86);
+      if (CUR.kind !== CLOSE && m < d * .78 && D.away < .9) aroundHer(R, d, m, g);
+      const is = near && D.t > 1 ? min(now, Z[DIST] * Z[BOOM] + .12) : now; D.tight = near ? is < 1 ? D.tight + (now < 1 ? .3 : .06) : now < 1.25 ? D.tight + .1 : 0 : m < (D.t < 5 ? 1.55 : 2) ? D.tight + .06 : max(0, D.tight - .06);   // from the side or from in front it may come a step nearer; crowded for good, it leaves (a shot of under a second was a flash)
+      if (now > 1.5 && Z[DIST] * Z[BOOM] > 1.3 && (coll(SHOT.x, SHOT.y - .16, SHOT.z, .16, .32) || typeof camSolid106 === 'function' && camSolid106(SHOT.x, SHOT.y, SHOT.z, .16))) D.k = min(D.k, Z[BOOM] * .86);   // walls, rock, turf: a whole crown is no wall, room() knows its leaves (under a tree the lens crept into her back)
     }
     lensAt(); D.seen = sees(O.x, O.y, O.z, P.x, P.y + 1.15, P.z) || sees(O.x, O.y, O.z, P.x, P.y + .6, P.z); D.lost = D.seen ? 0 : D.lost + .1;
   }
@@ -477,7 +485,7 @@ HH.shots16 = (() => {
     if (R) {
       const T = g >= 0 ? TRK[g] : null, near = CUR.kind === CLOSE && !calm() ? min(1, D.t / 9) : 0, d = (W.run ? R.run : R.d) - .35 * near * near * (3 - 2 * near), on = T && T.n > 1 && abs(W.off) < 2.5; D.away = max(0, D.away - dt); if (on && !D.away) { const s = W.s + .3 + W.v * .62; D.orb = along(T.o, T, s); D.up = GROUP[g].up ? along(T.h, T, s) : 0; }
       const k = min(D.k, on && !D.away ? along(T.r, T, W.s + W.v * .5) / d : 1, 1);
-      swing(PATH, pathYaw(), 3.4, 1.15, dt); spring(ORB, D.orb, D.away ? 3.8 : 3, dt); spring(DIST, d, 1.4, dt); spring(BOOM, k, k < Z[BOOM] ? 6 : 1.5, dt);
+      swing(PATH, pathYaw(), 3.4, 1.15, dt); spring(ORB, D.orb, D.away ? 3.8 : 3, dt); spring(DIST, d, 1.4, dt); spring(BOOM, k, k < Z[BOOM] ? 6 : 1.5 + 1.6 * clip(1.6 - Z[DIST] * Z[BOOM], 0, 1), dt);
       spring(HIGH, CUR.kind === BEHIND ? (CB.crouch ? .66 : R.h) + LIFT * D.up : R.h, D.away ? 3.8 : 3, dt); spring(AIM, CB.crouch ? R.aim - .34 : R.aim, 2.4, dt);
     }
     aim(dt);

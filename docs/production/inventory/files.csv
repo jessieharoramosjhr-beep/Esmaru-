@@ -1091,7 +1091,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,13132428,87f783396f95d3c7e425e3cb097d2e6ab46016e5
+game/hollow-hearth.js,game,13133464,78b433676e567f6d9de27f846528947de8f02b3c
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -2338,7 +2338,7 @@ source/main/055zzzzzz-himal.js,source/main,50409,40bedc2ea40496f9ee1d8f3100a4559
 source/main/055zzzzzz1-stride.js,source/main,80396,e34b803773a951ee3cde2851df8da5184dca62bf
 source/main/055zzzzzz2-cloth-on-legs.js,source/main,8473,554e859e0a18c1b9c70eef8114e74344991d96e1
 source/main/055zzzzzz3-standing.js,source/main,68397,942bf39c0bd92a6f856e8e9ae904fbbd9adc1767
-source/main/055zzzzzz4-shots.js,source/main,62500,275448a15a22dbb4a97f622c97f8c67396a82087
+source/main/055zzzzzz4-shots.js,source/main,64611,7fdadd632eb8fa0d1f8e8d41c78231dc9492a1af
 source/main/055zzzzzz5-every-landing.js,source/main,12502,295a83739a39184832ca1c59e0ddca9cfdf0d339
 source/main/055zzzzzz6-one-sea.js,source/main,1989,a9cfe725730662a48d4d5eb33bbadc88b3d0396d
 source/main/055zzzzzz7-strokes.js,source/main,37237,d014a84f0be3df3f6b1dcfc56d6f6a25a927cd0d
@@ -3218,6 +3218,7 @@ tools/people/unlap.py,tools/people,4124,d3fc939f464ed994682ac9c5824e55bc3fb5fe8a
 tools/play/README.md,tools/play,2083,6ef5f5ccebb207d605654bcb0a3abe15b6024f85
 tools/play/in-live.js,tools/play,1838,774bd5064a94e0e068dacccd4e33c61b6f451967
 tools/play/live.cjs,tools/play,2257,faac76f73e537139644a218037aed2c57b5a5908
+tools/play/shots/act.cjs,tools/play,7967,b023090a7db89b3ac2559230f640e1df5d99b3b4
 tools/play/shots/lib.js,tools/play,12568,e0abc9bcf8a062e54c9cf22fbbb6e26fd1ca51b6
 tools/play/shots/probe.js,tools/play,827,48d0041ee35cf86fac949b823029d1992f6e658a
 tools/play/shots/relib.js,tools/play,265,f2fda12400d2dcf7978107c7409ad1aa469315f5
