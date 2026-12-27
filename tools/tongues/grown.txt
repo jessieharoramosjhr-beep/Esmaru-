@@ -1,0 +1,59 @@
+# Words made after the Language Brief. One meaning on each line, in the three mainland tongues.
+# meaning | Saro = how it is made | Tálo = how it is made | Hiromb = how it is made
+# Every word here waits for Jessie's yes. Where a tongue has a rule for making words, the word is built with it from words
+# already in the dictionary; "new root" marks the few that are not. A # line with a name starts a group.
+# group: The ship and the crossing
+sail | wuusulende = wuusu (wind) + lende (cloth) | íkégbègbìlé = íké (cloth) + gbègbìlé (wind) | katon dilanë = katon (cloth) + dilanë (wind): cloth of the wind
+mast | luunundaawu = luunu (tree) + ndaawu (ship) | lútogbàka = lúto (tree) + gbàka (ship) | ekos kambor = ekos (tree) + kambor (boat): the boat’s tree
+sailor | ndaawundo = ndaawu (ship) + -ndo, keeper of | ògbàka = ò-, the person who does it + gbàka (ship) | akambor = a-, a person + kambor (boat)
+landing place, harbour | doobandaawu = dooba (place) + ndaawu (ship) | dòkógbàka = dòkó (place) + gbàka (ship) | fukambor = fu-, a place + kambor (boat)
+barrel, cask | kundeluunu = kunde (pot) + luunu (tree): a wooden pot | ònolúto = òno (pot) + lúto (tree) | kati ekos = kati (pot) + ekos (tree)
+the sea crossing | nyende ka mbaalo = nyende (road) + ka + mbaalo (sea): the sea’s road | lo Osàme = lo (road) + Osàme (the sea, the sea mother) | fuyektu mabal = fuyektu (road) + mabal (sea)
+to lose the way | ngoomi nyende = ngoomi (lose) + nyende (road) | letì lo = letì (lose) + lo (road) | dur fuyektu = dur (lose) + fuyektu (road)
+friend made on a ship | loongo ka ndaawu = loongo (friend) + ka + ndaawu (ship) | àdòkpé gbàka = àdòkpé (friend) + gbàka (ship). The children cut it to gbaka, the Bigbaka word for a shipmate | alun kambor = alun (friend) + kambor (boat)
+fog, low cloud | boorobiiri = booro (cloud) + biiri (under): the cloud that is under you | nèlòbákùté = nèlòbá (cloud) + kùté (under) | disafës fuhe = disafës (cloud) + fuhe (shore)
+dust wind | wuusu seesi = wuusu (wind) + seesi (sand) | gbègbìlé sùkpí = gbègbìlé (wind) + sùkpí (sand) | dilanë mabap = dilanë (wind) + mabap (sand)
+edge of the sky, horizon | ndaajowa = ndaa (sky) + jowa (side) | kòsé àlìtá = kòsé (side) + àlìtá (sky) | fusok fupël = fusok (side) + fupël (sky)
+# group: Water and the body
+thirsty | ngirimbuu = ngiri (water) + mbuu (empty), as nyirimbuu, hungry, is food + empty | ùlokpàmú = ùlo (want) + kpàmú (drink) | -ngolmalo = -ngol (hungry) + malo (water): hungry for water
+fresh water, sweet water | ngiri nyaamu = ngiri (water) + nyaamu (sweet) | ìmi tèlu = ìmi (water) + tèlu (sweet) | malo mapol = malo (water) + ma- + -pol (sweet)
+sea water | ngiri mbiise = ngiri (water) + mbiise (salt) | ìmi òpù = ìmi (water) + òpù (salt) | malo masanë = malo (water) + masanë (salt)
+lips | baarifende = baari (mouth) + fende (skin) | pègbo kpòsú = pègbo (skin) + kpòsú (mouth) | hofën hobi = hofën (skin) + hobi (mouth)
+finger | kaabali = kaaba (hand) + -li, small | gbìgútèntè = gbìgú (hand) + tèntè (small) | ikun = i-, a small living thing + -kun, from hokun (hand)
+wound | woorebaari = woore (blood) + baari (mouth): a blood-mouth | kpòsúáyu = kpòsú (mouth) + áyu (blood) | hobi homup = hobi (mouth) + homup (blood)
+fever | taangeya = taange (hot) + -ya, the quality of | ugùnabédé = ugù (hot) + nabédé (sickness) | dibës = di-, a state + -bës (hot)
+tired | fuusombuu = fuuso (breath) + mbuu (empty) | kúsàsùlé = kúsà (die) + sùlé (work): dead of work | -sëngfo = -sëng (heavy) + -fo, from hofo (foot): heavy-footed
+shade | ngaali = ngaa (night) + -li, small: a little night | kùtélúmà = kùté (under) + lúmà (sun) | didum = di-, a state + dum (under)
+# group: Kin and house
+household, the people of one house | ndandumo = nda-, people of + ndumo (house) | lòkpewe = lòkpe (house) + -we, people | bilëm = bi-, people + -lëm, from kalëm (house)
+older sister or brother | baasu saaku = baasu (sibling) + saaku (elder) | àbílò àbàlé = àbílò (sibling) + àbàlé (elder) | akor asek = akor (sibling) + a- + -sek (old)
+younger sister or brother | baasuli = baasu (sibling) + -li, small | àbílòtèntè = àbílò (sibling) + tèntè (small) | akor akës = akor (sibling) + a- + -kës (young)
+father’s sister | daamobaasu = daamo (father) + baasu (sibling) | máyòlé = máyo (mother) + the -òlé of bàdòlé, mother’s brother | anikas = anis (woman) + akas (mother’s brother)
+neighbour | noorendo = noore (near) + -ndo, keeper of | òdèdé = ò-, the person who does it + dèdé (near) | akow = a-, a person + kow (near)
+one who braids hair | mbuusindo = mbuusi (hair) + -ndo, keeper of | òmayù = ò- + mayù (hair) | ahohon = a-, a person + hohon (hair)
+to braid | mbuusiseetu = mbuusi (hair) + seetu (bind) | gbùfe mayù = gbùfe (bind) + mayù (hair) | sam hohon = sam (bind) + hohon (hair)
+needle | lendekiiso = lende (cloth) + kiiso (arrow) | úyuíké = úyu (arrow) + íké (cloth) | ining = i-, a small thing + -ning, from kaning (arrow): a little arrow
+thread | seetoli = seeto (rope) + -li, small | kítoíké = kíto (rope) + íké (cloth) | ipo = i-, a small thing + -po, from kapo (rope)
+amulet | ndaasifende = ndaasi (prayer) + fende (skin): a prayer in leather | fàlòpègbo = fàlò (prayer) + pègbo (skin) | kadihor = ka-, a held or sacred thing + dihor (prayer)
+dark blue cloth, indigo | ngaalende = ngaa (night) + lende (cloth): night cloth | íkétifí = íké (cloth) + tifí (night) | katon dimepnu = katon (cloth) + dimepnu (night)
+# group: Paper and the trade
+paper | ndokolende = ndoko (write) + lende (cloth) | íkétàmí = íké (cloth) + tàmí (write) | epësëp = epë (leaf) + sëp (write): a leaf for writing
+ink | ngirimbiiri = ngiri (water) + mbiiri (black) | ìmikpéyi = ìmi (water) + kpéyi (black) | malo makëng = malo (water) + ma- + -këng (black)
+a list of names | ndokotoro = ndoko (write) + toro (name) | àtàmítèle = àtàmí (a written thing) + tèle (name) | kasëp tuhin = kasëp (book) + tuhin, names, plural of kahin
+trader in people | kaasindo ka ndayiyo = kaasindo (trader) + ka + ndayiyo (people) | òdèsí gbèdíwe = òdèsí (trader) + gbèdíwe (people) | awon bileb = awon (trader) + bileb (people)
+buyer | joobendo = joobe (buy) + -ndo, keeper of | òlàgì = ò- + làgì (buy) | akal = a-, a person + kal (buy)
+a name somebody else gave you | toro kumbu = toro (name) + kumbu (short) | tèle fòfó = tèle (name) + fòfó (hollow): a name with its tones gone | kahin kapus = kahin (name) + ka- + -pus (hollow)
+# group: What is felt
+patience | sooyoya = sooyo (wait) + -ya, the quality of | àgákú = à-, a thing made by the action + gákú (wait) | disel = di-, an idea + sel (wait)
+shame | ndeelambuu = ndeela (face) + mbuu (empty) | àgógbàgi = àgó (hide) + gbàgi (face): the hidden face | dingëp = di-, a feeling + ngëp (hide)
+longing for home | ndumondiiru = ndumo (house) + ndiiru (sorrow) | kpàduÀsu = kpàdu (sorrow) + Àsu (home town) | kalum kalëm = kalum (sorrow) + kalëm (house)
+to trust | dina ndaari duu = dina (put) + ndaari (heart) + duu (in): put your heart in | gbè kpe pè = gbè (put) + kpe (cowries) + pè (with): leave your cowries with | nel hokun = nel (give) + hokun (hand)
+a promise | nyele ngoli = nyele (word) + ngoli (strong) | mìságbàdí = mìsá (word) + gbàdí (strong) | kanul kador = kanul (word) + kador (strong)
+# group: The island and its peoples
+the Castilians | Ndakasatila = nda-, people of + Castile, in Saro’s open syllables | Kàsàtílàwe = Castile + -we, people | Bikastil = bi-, people + Castile
+the Keilan | Ndakeyilan = nda-, people of + Keilan | Kèyílàwe = Keilan + -we, people | Bikelan = bi-, people + Keilan
+friar, one who prays for others | ndaasindo = ndaasi (prayer) + -ndo, keeper of | òfàlò = ò- + fàlò (pray) | adihor = a-, a person + dihor (prayer)
+the cross | luunu jaaro = luunu (tree) + jaaro (two): two trees | lútodò = lúto (tree) + dò (two) | ekos esib = ekos (tree) + e- + -sib (two)
+volcano | faayibindo = faayi (fire) + bindo (hill) | dubòfúla = dubò (hill) + fúla (fire) | fuyë kawer = fuyë (hill) + kawer (fire)
+hand gun | ndaagundali = ndaagunda (thunder) + -li, small | fúlatékpú = fúla (fire) + tékpú (spear): never called thunder, because Lùnde would hear | ingin = i-, a small thing + -ngin, from dingin (thunder)
+ship’s biscuit | jorondi jaaka = jorondi (bread) + jaaka (dry) | gbódè úsé = gbódè (bread) + úsé (dry) | katë kapat = katë (bread) + ka- + -pat (dry)
