@@ -9,7 +9,7 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | Folder | Files | Blob bytes |
 |---|---:|---:|
 | [.github](.github.md) | 1 | 2279 |
-| [docs](docs.md) | 87 | 1349346 |
+| [docs](docs.md) | 88 | 1354705 |
 | [docs/animals](docs--animals.md) | 1 | 29108 |
 | [docs/briefs](docs--briefs.md) | 12 | 97851927 |
 | [docs/concepts](docs--concepts.md) | 18 | 69387282 |
@@ -66,4 +66,4 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [tools/scripts](tools--scripts.md) | 21 | 397870 |
 | [tools/wear](tools--wear.md) | 24 | 1402837 |
 | [validation](validation.md) | 29 | 1534904 |
-| **Total** | **3325** | **1404782244** |
+| **Total** | **3326** | **1404787603** |

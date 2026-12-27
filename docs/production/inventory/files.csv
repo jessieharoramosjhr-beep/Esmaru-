@@ -13,6 +13,7 @@ build.py,root,4326,df48392887b3b623fc8cafca7da90a7ee65fb2cb
 check-assemblies.cjs,root,3917,a9f02c7e8cbb7b584d33e497ec655562559d5f45
 docs/ALVARO-APPEARANCE.md,docs,11970,ad817942175843cbec3176a98eaca8048a454c3a
 docs/ALVARO-VOICE.md,docs,7776,df7f4a7eb3ee3dfbb7716afa13abd314c2ab2ec4
+docs/ARRIVALS-NOTES.md,docs,5110,58723c9b06433688eaa44d741af3691de158eaf4
 docs/AUDIO-RESEARCH.md,docs,26409,329bf866b122754d43831a525d13189cf98727e8
 docs/BITE-NIGHT.md,docs,9562,f3f617cc26679014bdd038557fe7ea769db6f8e3
 docs/BODY-PHYSICS.md,docs,45835,76fba980ec44423e195cefb8c8db0e25a3db5a04
@@ -313,7 +314,7 @@ docs/scripts/open/feet-to-the-sea/Esmaru_Feet_to_the_Sea_Playable_Scene_and_Voic
 docs/scripts/open/feet-to-the-sea/README.md,docs/scripts,2123,4e901b5aced46cf3e3af7cf7e29f11bdd2ebf900
 docs/scripts/open/feet-to-the-sea/dialogue.md,docs/scripts,7783,72f982d2e3aa3fa864899e24525ce169600d0d3a
 docs/scripts/open/feet-to-the-sea/elevenlabs.md,docs/scripts,20027,e3009bd3ecbe07b3c1c11c8b29bbc7ee59b9065c
-docs/unfinished-work.md,docs,16066,943157571d2131dd353ebf1e2574ac14ded2100f
+docs/unfinished-work.md,docs,16315,fa45660be8acf32e64b77aff69b51b2a1f1c8f03
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
 game/audio/READ-ME.txt,game/audio,680,71571d15471c92dc8662b088adc783691a3705e8
 game/audio/amb/MANIFEST.json,game/audio/amb,17279,48549f1831865352721cb38a1ab4a3ccdf040efb

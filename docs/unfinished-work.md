@@ -64,6 +64,7 @@
 | 27 | [Grooming][live] | Review beard lengths by area, crew and settler hair growth, barber interactions and missing recordings. |
 | 28 | [Named Pale Ones][live] | Check recognition in the open, keeping distance and leaving gifts. Preserve the rule that a name is no cure. |
 | 29 | [Hair and loss](HAIR-AND-LOSS.md) | Track Ralena’s cut if Lisuna disappears. Keep the “You cut it” close-up as a note until requested. |
+| 36 | [Settlers, enslaved people and other peoples in the creator](ARRIVALS-NOTES.md) | For later: Jessie wants the Originals and the Castilians first. Notes only, nothing built. Needs story, models, hair and clothes; ask Jessie before starting. |
 | 30 | [Phone and browser QA][live] | Measure on a real phone and GPU. Check browser memory in smoke, canoe-bail, supplied-bodies and boardwalk-ruins. |
 | 31 | [Older unfinished work][older] | Compare hunger, hands, swimming exits and later days against [live work][live]. Two Steps Out and the water exit fixes already landed. Preserve newer voices. |
 | 32 | [Earlier clothing and lighting][early] | Compare skirt guides and body lighting with current clothing and true light. Identify any missing pieces before porting. Coordinate shots with 05. |
