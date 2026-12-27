@@ -18,7 +18,7 @@
 | [tests/avela.cjs](../../../tests/avela.cjs) | 12257 |
 | [tests/beard-look.cjs](../../../tests/beard-look.cjs) | 7379 |
 | [tests/beard.cjs](../../../tests/beard.cjs) | 37982 |
-| [tests/blows.cjs](../../../tests/blows.cjs) | 10926 |
+| [tests/blows.cjs](../../../tests/blows.cjs) | 11854 |
 | [tests/blueprint-story.cjs](../../../tests/blueprint-story.cjs) | 7880 |
 | [tests/boardwalk-ruins.cjs](../../../tests/boardwalk-ruins.cjs) | 15998 |
 | [tests/body-controls.cjs](../../../tests/body-controls.cjs) | 13011 |
@@ -89,7 +89,7 @@
 | [tests/keilan-look.cjs](../../../tests/keilan-look.cjs) | 14953 |
 | [tests/keilan-sentences.cjs](../../../tests/keilan-sentences.cjs) | 6956 |
 | [tests/kill-memory.cjs](../../../tests/kill-memory.cjs) | 5480 |
-| [tests/kneeling.cjs](../../../tests/kneeling.cjs) | 9359 |
+| [tests/kneeling.cjs](../../../tests/kneeling.cjs) | 10368 |
 | [tests/landing-crawl.cjs](../../../tests/landing-crawl.cjs) | 19327 |
 | [tests/landing-shot.cjs](../../../tests/landing-shot.cjs) | 1231 |
 | [tests/landing-ways.cjs](../../../tests/landing-ways.cjs) | 24539 |
@@ -141,6 +141,7 @@
 | [tests/pale-household.cjs](../../../tests/pale-household.cjs) | 1010 |
 | [tests/pale-performance.cjs](../../../tests/pale-performance.cjs) | 27164 |
 | [tests/pale-voice.cjs](../../../tests/pale-voice.cjs) | 16575 |
+| [tests/pale-walk.cjs](../../../tests/pale-walk.cjs) | 9513 |
 | [tests/paths-check.cjs](../../../tests/paths-check.cjs) | 10227 |
 | [tests/people-look.cjs](../../../tests/people-look.cjs) | 13708 |
 | [tests/pet-rigs.cjs](../../../tests/pet-rigs.cjs) | 1326 |
@@ -175,7 +176,7 @@
 | [tests/stone-check.cjs](../../../tests/stone-check.cjs) | 4275 |
 | [tests/story-replay-more.cjs](../../../tests/story-replay-more.cjs) | 7052 |
 | [tests/story-replay.cjs](../../../tests/story-replay.cjs) | 13008 |
-| [tests/story-start.cjs](../../../tests/story-start.cjs) | 7128 |
+| [tests/story-start.cjs](../../../tests/story-start.cjs) | 7470 |
 | [tests/story.cjs](../../../tests/story.cjs) | 11784 |
 | [tests/strays-closeup.cjs](../../../tests/strays-closeup.cjs) | 2120 |
 | [tests/stride.cjs](../../../tests/stride.cjs) | 20181 |

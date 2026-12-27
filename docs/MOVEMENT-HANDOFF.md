@@ -156,6 +156,8 @@ a sprint boost (`043`) ignored it; no ring, splash or drop; at the waist an old 
 - Pitfall: the water's mirror draws the first-person hands a second time from under the ground. A hand that has a place in the world then seems to move at 12 m/s and the arm code throws the elbow up. Skip that pass (`camEy < P.y - .3`).
 - Test: `node tests/kneeling.cjs`, pictures in `qa/kneeling/`. For photographs let nine frames be drawn first: the arms need them to settle.
 
+**If a test's page dies ("Target crashed") or stops drawing for minutes:** look at its memory. While one software-drawn frame takes many seconds, the test browser can send itself made-up mouse moves without end and fill 8 GB. It is not the game. A test that plays on the controller alone can tell the browser to take no mouse: `Input.setIgnoreInputEvents`, as in `tests/story-start.cjs`.
+
 ## 8. Tests of the joined build
 
 25 Dec, on the joined build `257fc82`:
