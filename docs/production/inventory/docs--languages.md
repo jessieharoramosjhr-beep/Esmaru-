@@ -4,15 +4,15 @@
 
 | Path | Bytes |
 |---|---:|
-| [docs/languages/README.md](../../languages/README.md) | 2440 |
+| [docs/languages/README.md](../../languages/README.md) | 2723 |
 | [docs/languages/bigbaka.md](../../languages/bigbaka.md) | 29742 |
 | [docs/languages/bigbaka.pdf](../../languages/bigbaka.pdf) | 122962 |
-| [docs/languages/hiromb.md](../../languages/hiromb.md) | 34890 |
-| [docs/languages/hiromb.pdf](../../languages/hiromb.pdf) | 137398 |
-| [docs/languages/keilan.md](../../languages/keilan.md) | 42312 |
-| [docs/languages/keilan.pdf](../../languages/keilan.pdf) | 153379 |
-| [docs/languages/saro.md](../../languages/saro.md) | 36368 |
-| [docs/languages/saro.pdf](../../languages/saro.pdf) | 141026 |
+| [docs/languages/hiromb.md](../../languages/hiromb.md) | 36177 |
+| [docs/languages/hiromb.pdf](../../languages/hiromb.pdf) | 140552 |
+| [docs/languages/keilan.md](../../languages/keilan.md) | 42227 |
+| [docs/languages/keilan.pdf](../../languages/keilan.pdf) | 152900 |
+| [docs/languages/saro.md](../../languages/saro.md) | 36608 |
+| [docs/languages/saro.pdf](../../languages/saro.pdf) | 142100 |
 | [docs/languages/talo.md](../../languages/talo.md) | 37401 |
 | [docs/languages/talo.pdf](../../languages/talo.pdf) | 141188 |
 | [docs/languages/tolvaana.md](../../languages/tolvaana.md) | 12471 |

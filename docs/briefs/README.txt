@@ -205,3 +205,6 @@ with a page on Hesa's bargain with Gil (a script, not built), why he chose her, 
 27 December update · Lisuna wakes on every island. Game Bible, Gameplay and Controller, and Development Notes. See tools/briefs/update-2026-12-26-story-start.json and docs/finish-five.md.
 
 27 December update · Mateo’s body, linen and body hair. See tools/briefs/update-2026-12-26-mateo-body.json. Current portraits and turnarounds for both leads are in qa/model-sheets/.
+
+27 December update · The Main Script (Jessie: "Make a main script, it should be the full script with all of the scripts compiled into one story"). Every script
+in one numbered book, docs/scripts/main-script. The Game Bible, Language Brief and Development Notes open with it (tools/briefs/update-2026-12-27h-main-script.json).

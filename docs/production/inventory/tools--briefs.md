@@ -84,3 +84,7 @@
 | [tools/briefs/update-2026-12-27b-bodies.json](../../../tools/briefs/update-2026-12-27b-bodies.json) | 5903 |
 | [tools/briefs/update-2026-12-27c-walks.json](../../../tools/briefs/update-2026-12-27c-walks.json) | 6210 |
 | [tools/briefs/update-2026-12-27d-fights.json](../../../tools/briefs/update-2026-12-27d-fights.json) | 4696 |
+| [tools/briefs/update-2026-12-27e-names.json](../../../tools/briefs/update-2026-12-27e-names.json) | 6287 |
+| [tools/briefs/update-2026-12-27f-ndambi-yusuf.json](../../../tools/briefs/update-2026-12-27f-ndambi-yusuf.json) | 5242 |
+| [tools/briefs/update-2026-12-27g-languages-ship.json](../../../tools/briefs/update-2026-12-27g-languages-ship.json) | 5396 |
+| [tools/briefs/update-2026-12-27h-main-script.json](../../../tools/briefs/update-2026-12-27h-main-script.json) | 5634 |
