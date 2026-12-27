@@ -1,0 +1,46 @@
+// The six tongues of Esmaru in one place. Nothing here is typed twice: the brief's words are read from the game's own copy of
+// the Language Brief (LANG11 in source/main/049), the names from NAMES118 (034), Tolvaana from CONTACT72 (011), and the words
+// made since then from grown.txt and sentences.txt next to this file.
+'use strict';
+const fs = require('fs'), path = require('path');
+const SRC = path.join(__dirname, '..', '..', 'source', 'main');
+const file = n => fs.readFileSync(path.join(SRC, fs.readdirSync(SRC).find(f => f.startsWith(n))), 'utf8');
+
+/* the object literal that follows a marker, brackets matched, strings skipped */
+function literal(text, marker) {
+  let i = text.indexOf(marker); if (i < 0) throw Error('not found: ' + marker); i = text.indexOf('{', i);
+  let d = 0, q = ''; for (let j = i; ; j++) { const c = text[j]; if (q) { if (c === '\\') j++; else if (c === q) q = ''; continue; }
+    if (c === '"' || c === "'" || c === '`') q = c; else if (c === '{') d++; else if (c === '}' && !--d) return (0, eval)('(' + text.slice(i, j + 1) + ')'); }
+}
+const L = literal(file('049-'), 'const LANG11 = '), NAMES = literal(file('034-'), 'const NAMES118 = '), BIGN = literal(file('034-'), 'const NAMES118_BIGBAKA = '), CONTACT = literal(file('011-'), 'const CONTACT72=');
+
+/* the game's own table has one slip in it: the gloss of Tálo wá runs two words together */
+const FIX = { talo: { 'wá': 'come' } };
+const GROW = ['saro', 'talo', 'hiromb'];
+const NAME = { saro: 'Saro', talo: 'Tálo', hiromb: 'Hiromb', keilan: 'Keilan', bigbaka: 'Bigbaka', nasi: 'Vaana Nasi', tolvaana: 'Tolvaana' };
+
+function rows(f) {
+  let group = ''; const out = [];
+  for (const line of fs.readFileSync(path.join(__dirname, f), 'utf8').split('\n')) {
+    const g = line.match(/^# group: (.+)/); if (g) { group = g[1]; continue; } if (!line.trim() || line[0] === '#') continue;
+    out.push({ group, c: line.split('|').map(s => s.trim()) });
+  }
+  return out;
+}
+const grown = []; for (const { group, c } of rows('grown.txt')) { if (c.length !== 4) throw Error('grown.txt needs four columns: ' + c[0]); GROW.forEach((t, i) => { const k = c[i + 1].indexOf(' = '); if (k < 0) throw Error('no "= how it is made": ' + c[i + 1]); grown.push({ tongue: t, word: c[i + 1].slice(0, k), gloss: c[0], made: c[i + 1].slice(k + 3), group }); }); }
+const sentences = rows('sentences.txt').map(({ group, c }) => { if (c.length !== 4 || !NAME[c[0]]) throw Error('sentences.txt: ' + c.join(' | ')); return { group, tongue: c[0], say: c[1], en: c[2], note: c[3] }; });
+
+const norm = s => s.normalize('NFC').toLowerCase().replace(/[‑]/g, '-');
+/* every word of a tongue: { word, gloss, from: 'brief' | 'culture' | 'grown', made } */
+function words(t) {
+  const out = [], seen = new Map();
+  const add = (word, gloss, from, made) => { word = word.normalize('NFC').replace(/[‑]/g, '-').trim(); const k = norm(word), o = seen.get(k); if (o) { /* keep the fuller of two glosses that say the same */ const said = (a, b) => (' ' + norm(a).replace(/[^\p{L}' -]/gu, ' ') + ' ').includes(' ' + norm(b).replace(/^to |\s*\(.*\)$/g, '') + ' '); if (said(o.gloss, gloss)) return; o.gloss = said(gloss, o.gloss) ? gloss : o.gloss + '; ' + gloss; return; } const w = { word, gloss, from, made: made || '' }; seen.set(k, w); out.push(w); };
+  if (t === 'tolvaana') { for (const w of CONTACT.creole.lexicon) add(w.w, w.gloss, 'brief', w.from ? w.origin + ' ' + w.from : w.origin || ''); return out; }
+  L.words[t].forEach((w, i) => add(w, L.gloss[i], 'brief', ''));
+  for (const [w, g] of L.extra[t] || []) add(w, (FIX[t] || {})[w] || g, 'culture', '');
+  /* Keilan has its own tools and more words than the brief: KEILAN72's and the ones Jessie approved since */
+  if (t === 'keilan') { const K = require('../keilan/lexicon.json').words, A = require('../keilan/additions.json').words; for (const w in K) if (!seen.has(norm(w))) add(w, K[w].gloss, 'culture', ''); for (const w in A) if (!seen.has(norm(w))) add(w, A[w].gloss, A[w].status === 'approved' ? 'culture' : 'grown', A[w].made || ''); }
+  for (const g of grown) if (g.tongue === t) add(g.word, g.gloss, 'grown', g.made);
+  return out;
+}
+module.exports = { L, NAMES, BIGN, CONTACT, GROW, NAME, grown, sentences, words, norm };

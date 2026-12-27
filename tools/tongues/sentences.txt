@@ -1,0 +1,59 @@
+# New sentences, checked word by word. tongue | sentence | English | what it shows
+# group: The long greeting
+saro | Ndoli baa? | Are you at peace? | The first question. You do not ask for anything until all of them are answered.
+saro | Ndoli dé. | Peace indeed. | The answer never says that anything is wrong. That is told afterwards.
+saro | Nyaasa ka wo duu ndoli baa? | Is your mother at peace? | Then the house: mother first.
+saro | Kemiyo ka wo duu ndoli baa? | Are your children at peace? |
+saro | Joro ka wo duu ndoli baa? | Is your millet at peace? | A field, a herd or a boat is asked after like a person.
+saro | Bebe duu ndoli, mbari. | All are at peace, thank you. | Closes the greeting. Now you can speak.
+talo | Àlóbe, Bá Máyo? | Did you come through the day, honoured mother? | To an elder.
+talo | Lòkpewe wàwe dè wàlé àlóbe? | Did the people of your house come through the day? |
+talo | Yèwe gbàdà, àlóbe gbà. | All of them came through it. |
+hiromb | Malon do? | Is the water calm? |
+hiromb | Bilëm ham bilon do? | Are the people of your house calm? | The describing word takes the people prefix: bi-lon.
+hiromb | Malon. Bilon bibok. | Calm. All of them are calm. |
+# group: Water
+saro | Toobi mi ngiri, mbari. | Give me water, thank you. |
+talo | Wèná ń ìmi, kpéyo. | Give me water, thank you. |
+hiromb | Nel ni malo, ihelem. | Give me water, thank you. |
+saro | Mi ngirimbuu. | I am thirsty. |
+talo | Ń ùlokpàmú. | I am thirsty. |
+hiromb | Ni angolmalo. | I am thirsty. | The describing word takes the person prefix a-.
+saro | Kemi jiima. | The child first. |
+talo | Kíti kpàsà. | The child first. |
+hiromb | Ayon lëm. | The child first. |
+# group: Coming and going
+saro | Jende, loodo. | Come, sit. (welcome) |
+talo | Wá, tókí. | Come, sit. (welcome) |
+hiromb | Rak, fëk. | Come, sit. (welcome) |
+saro | Ndoli boo wo. | Peace be with you. (goodbye) |
+talo | Fàyi pè wà. | Fàyi go with you. (goodbye) |
+hiromb | Malon kin ham. | Calm go with you. (goodbye) |
+saro | Wule siili, mbari. | Speak slowly, please. | Small, as in a small fire.
+talo | Kàlá tèntè, kpéyo. | Speak slowly, please. |
+hiromb | Ran dikit, ihelem. | Speak slowly, please. | di-, because speech is a di- noun.
+saro | Ndiiru ka wo yee ndiiru ka mi. | Your sorrow is my sorrow. | To somebody who has lost a person.
+talo | Kpàdu wà fàsi kpàdu ń. | Your sorrow is my sorrow. |
+hiromb | Kalum ham kabam kalum ni. | Your sorrow is my sorrow. |
+# group: The one who (a person described by what they did)
+saro | Ndayi njo taa luuse mi. | The person who sold me. | njo, that, opens the description.
+talo | Gbèdí nò dè ísú ń. | The person who sold me. | nò, that, opens it.
+hiromb | Aleb ano akaket ni. | The person who sold me. | -no, that, takes the person’s prefix, and so does the verb.
+saro | Ndaawu njo taa ngoomi nyende. | The ship that lost its way. |
+talo | Gbàka nò dè letì lo. | The ship that lost its way. |
+hiromb | Kambor kano kaduret fuyektu. | The ship that lost its way. |
+# group: More than
+saro | Mbaalo doobe jiima saro. | The sea is bigger than the river. | jiima, before: big ahead of the river.
+talo | Osàme gbàlà kpàsà gígbé. | The sea is bigger than the river. | kpàsà, before.
+hiromb | Mabal mambal lëm mapol. | The sea is bigger than the river. | lëm, before.
+# group: If
+saro | Joki wo taaru, mi taaru. | If you go, I go. |
+talo | Kpàlé wà lò, ń lò. | If you go, I go. |
+hiromb | Mak ham bun, ni bun. | If you go, I go. |
+# group: Names
+saro | Nyaasa ka mi taa toobi mi toro nje. | My mother gave me this name. |
+talo | Máyo ń dè wèná ń tèle nà. | My mother gave me this name. |
+hiromb | Aninka ni anelet ni kahin kani. | My mother gave me this name. |
+saro | Toro ka le loobu baa? | What was her name? | Le is he, she and it: Saro has one word for all three.
+talo | Tèle yè bé? | What was her name? |
+hiromb | Kahin ay kahë do? | What was her name? |
