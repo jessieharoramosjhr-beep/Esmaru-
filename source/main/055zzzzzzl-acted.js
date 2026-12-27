@@ -153,7 +153,7 @@ HH.acted16 = (() => {
     for (let i = 0; i < cast.length; i++) { const c = cast[i], n = first(c.who); if (!n || !c.dna) continue; let b = by.get(n); if (!b) { if (!E.row) continue; b = mkBody(n); } if (b.on) continue; /* the scene has cut to another place: whatever they were doing there is over */ if (b.seen && Math.hypot(c.x - b.cx, c.z - b.cz) > 1.2) still(b); b.cx = c.x; b.cz = c.z; b.on = true; b.ent = c; b.dna = c.dna; b.x = c.x; b.y = c.y; b.z = c.z; b.yaw = c.yaw; R.watch(c.dna); b.bones = R.of(c.dna); byUid.set(+c.dna.uid, b); }
     E.t += dt; if (E.row && E.row.act) for (; q < E.row.act.length && E.row.act[q][0] <= E.t; q++) E.row.act[q][1](S, E.page);
     for (const b of by.values()) { if (!b.on) { if (b.seen && (b.gone = (b.gone || 0) + dt) > 1) { still(b); b.seen = false; } continue; } b.seen = true; b.gone = 0; move(b, dt); }
-    for (const [k, t] of things) { c117Put(k, c117TRS(t.x, t.y, t.z, t.yaw)); }
+    for (const [k, t] of things) { if (k === 'aulin16') lamp(t.x, t.y, t.z, t.yaw); else c117Put(k, c117TRS(t.x, t.y, t.z, t.yaw)); }
   }
   /* ---------- the camera: from the side the scene already stands on, nearer to what matters ---------- */
   /* lens(name, spot, distance): 'close' looks at the spot from that far; it goes there with a cut and drifts in a little. Blocked by anything, the scene's own picture stays. */
@@ -210,16 +210,22 @@ HH.acted16 = (() => {
   const point = n => { const m = MARK[n]; if (!m) return false; V[0] = m[0]; V[1] = m[1]; V[2] = m[2]; return true; };
 
 
+  /* In a scene she is put where the player left off, at the height the game's own blocks give. The ground is drawn a little higher or lower than that, so she stood 23 cm deep and her
+     legs folded up under her to keep her feet on the grass (the treeline, 27 Dec). A scene stands her on the ground as it is drawn; while she walks (chase16) nothing changes. */
+  { const c0 = c117Cast; c117Cast = function (n, x, y, z, yaw, pose, o) { if (n === 'Lisuna' && x === P.x && z === P.z && y === P.y && !(o && o.chase16) && !P.inW) { const g = c117Gy(x, z); if (Math.abs(g - y) < .6) y = g; } return c0.call(this, n, x, y, z, yaw, pose, o); }; }
   /* a thing in a hand: across the palm, turning with it */
   const HOLD = {};
+  /* the fat lamp, in a hand or on the ground: with its flame, and where the flame was last, so the scene's light can come from it: A.lit(x, y, z) gives that place, or the one asked with when no lamp is out */
+  const FL = { x: 0, y: 0, z: 0, t: -1e9 }; const lamp = (x, y, z, a) => { aulin16(x, y, z, a, 1, 1); FL.x = x; FL.y = y + .10; FL.z = z; FL.t = performance.now(); };
+  E.lit = (x, y, z, r, c, i) => { const k = performance.now() - FL.t < 900; c117Light(k ? FL.x : x, k ? FL.y : y, k ? FL.z : z, r, c, i, true); };
   E.grip = HOLD;   /* prop: [off x, y, z, pitch, yaw, roll, scale] in the hand's own axes */
   function held(b, h) {
     const o = (h.s ? 21 : 19) * 16, M = b.bones, g = HOLD[h.prop] || HOLD.any; let m = h.M || (h.M = new Float32Array(16)); const sx = Math.hypot(M[o], M[o + 1], M[o + 2]) || 1, sy = Math.hypot(M[o + 4], M[o + 5], M[o + 6]) || 1, sz = Math.hypot(M[o + 8], M[o + 9], M[o + 10]) || 1;
-    on(M, h.s ? 21 : 19, g[0] * (h.s ? 1 : -1), g[1], g[2]); const q = g[6]; if (g.length > 7) { c117Put(h.prop, c117TRS(V[0], V[1] - g[7], V[2], b.yaw, 0, 0, q)); return; }   /* a bowl stays level, a cord hangs */
+    on(M, h.s ? 21 : 19, g[0] * (h.s ? 1 : -1), g[1], g[2]); const q = g[6]; if (h.prop === 'aulin16') return lamp(V[0], V[1] - g[7], V[2], b.yaw); if (g.length > 7) { c117Put(h.prop, c117TRS(V[0], V[1] - g[7], V[2], b.yaw, 0, 0, q)); return; }   /* a bowl stays level, a cord hangs */
     /* column by column: the thing's x along the palm, y out of it, z along the fingers */
     for (let i = 0; i < 3; i++) { m[i] = M[o + i] / sx * q; m[4 + i] = -M[o + 8 + i] / sz * q * g[3]; m[8 + i] = M[o + 4 + i] / sy * q * g[3]; } m[3] = m[7] = m[11] = 0; m[12] = V[0]; m[13] = V[1]; m[14] = V[2]; m[15] = 1; c117Put(h.prop, m);
   }
-  HOLD.any = [0, -.085, -.035, 1, 0, 0, 1];
+  HOLD.any = [0, -.085, -.035, 1, 0, 0, 1]; HOLD.aulin16 = [0, -.085, -.02, 1, 0, 0, 1, -.012];
 
   /* ---------- the body under it ---------- */
   HH.on('poseBones:pose', function (A, D, dn, o) {

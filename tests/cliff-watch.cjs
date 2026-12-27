@@ -47,8 +47,8 @@ const server=http.createServer((q,r)=>{const f=path.resolve(root,'.'+decodeURICo
     if(!MUTE){await until(`${V}.page?.take==='lisuna_watch_01'`);assert.match(await text(),/Did a girl pass you/);assert.equal(await who(),'Lisuna');assert.ok(await page.locator('#lisunaNight nav').isHidden(),'the answer waits');await page.waitForTimeout(500);await shot('02-she-asks')}
     await page.waitForFunction(()=>/I heard someone/.test(document.querySelector('#lisunaNight p').textContent),null,{timeout:8000});
     if(!MUTE){await until(`${V}.page?.take==='ivo_watch_04'&&${V}.page.playing`);
-      const hid=()=>page.$$eval('#lisunaNight p span',b=>b.map(x=>x.style.opacity));assert.deepEqual(await hid(),['1','0'],'her thought is not on screen yet');
-      await until("HH.supperVoice16.pages.at('lisuna_watch_thought_01')>=0",12000);await page.waitForTimeout(120);assert.deepEqual(await hid(),['1','1']);
+      /* only what is being said is on the screen: his words, then her thought in its own turn (Jessie, 26 Dec) */const his=await text();assert.match(his,/I heard someone/,'his words while he says them');
+      await until("HH.supperVoice16.pages.at('lisuna_watch_thought_01')>=0",12000);await page.waitForTimeout(300);const hers=await text();console.log('  he:',his,'| she thinks:',hers);assert.ok(hers&&hers!==his&&!/I heard someone/.test(hers),'then her thought, and his words are gone');
       await until("HH.supperVoice16.pages.at('lisuna_watch_thought_01')>=1.1",9000);await shot('03-his-hand');
       await until("HH.supperVoice16.pages.at('lisuna_watch_thought_01')>=1.9",9000);await shot('04-she-catches-it');
       await until("HH.supperVoice16.pages.at('lisuna_watch_thought_01')>=3.2",9000);await shot('05-down');

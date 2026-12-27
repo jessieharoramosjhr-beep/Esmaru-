@@ -79,7 +79,7 @@ const server=http.createServer((q,r)=>{const f=path.resolve(root,'.'+decodeURICo
     else{await page.waitForTimeout(1200);await pad.press(page,pad.X)}
     await words(/peg came out/);console.log('2. his answer');await read('answer','first frame');
     await go(R===1||R===2);
-    if(R===0||R===3){if(R===0){await words(/We drive it/);const t=await page.$$eval('#lisunaNight p span',b=>b.map(x=>+x.style.opacity));if(!MUTE)assert.deepEqual(t,[1,0,0],'the hammer first, then his voice');console.log('3. the peg');await read('peg',true)}}
+    if(R===0||R===3){if(R===0){await words(/We drive it/);/* the hammering is seen and heard, not written (Jessie, 26 Dec) */const t=(await page.locator('#lisunaNight p').textContent()).trim();if(!MUTE)assert.equal(t,'','the hammer first, then his voice');console.log('3. the peg');await read('peg',true)}}
     else{
       await words(/long time/);console.log('3. then you tell her');await read('tell',true);await go(0);
       await arrive('dara');await words(/face people bring/);console.log('4. the ferry knot');await read('dara','first frame');

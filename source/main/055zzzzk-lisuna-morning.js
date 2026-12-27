@@ -44,18 +44,42 @@ HH.lisunaMorning=(()=>{
   // (seaward first), the one whose ground stays most level out to 6 m: a wall or a bank shows as a jump in the ground
   // height, so the goats never stand on a wall and the lens, out past them, never looks up a bank at her.
   const solid=(x,y,z)=>{for(const h of(typeof VLIGHT16!=='undefined'?VLIGHT16.homes:[]))if((x-h.x)**2+(z-h.z)**2<41)return true;return !!(HH.stones16&&HH.stones16.in(x,y,z,.3))};
-  const TURNS=[0,.785,-.785,1.571,-1.571,2.356,-2.356,3.142];
-  function place(s,ox0,oz0,dry){
-    let q=s,ox=ox0,oz=oz0,best=-1e9;const a0=Math.atan2(ox0,oz0);
-    // Not into a house and not among the stones round it (26 Dec: seaward from her door led back through her own room, so she
-    // sat with her face to the hearth and a goat stood in it). A little further off, if there is no room close by.
-    for(const far of [1.6,2.6,3.8,5.2])for(const d of TURNS){
-      const dx=Math.sin(a0+d),dz=Math.cos(a0+d),p=dry(s.x+dx*far,s.z+dz*far);
-      if(!p||solid(p.x,p.y,p.z))continue;
-      let score=-Math.abs(d)*.15-far*.25;
-      for(let f=1;f<=6;f++){const x=p.x+dx*f,z=p.z+dz*f,y=c117Gy(x,z);score-=Math.abs(y-p.y)+(solid(x,y,z)?f<3?2.5:1.2:0)}
-      if(score>best){best=score;q=p;ox=dx;oz=dz}
+  // How much of the low sun reaches somebody sitting there, 0 to 1: the hills, the houses and the crowns of the trees stand in its way.
+  // The way to the sun at an hour is the renderer's own (skyState).
+  const sunAt=T=>{const p=phaseOf(T)*6.2832,l=Math.hypot(Math.cos(p),Math.sin(p),.3);return[Math.cos(p)/l,Math.sin(p)/l,.3/l]};
+  function sunOn(x,y,z,T){
+    const [dx,dy,dz]=sunAt(T),H=typeof VLIGHT16!=='undefined'?VLIGHT16.homes:[],C=typeof treeCanopies!=='undefined'?treeCanopies:[];let n=0;
+    for(const up of [.35,.8,1.15]){
+      let v=1;
+      for(let t=.8;t<60&&v;t+=.8){
+        const X=x+dx*t,Y=y+up+dy*t,Z=z+dz*t;if(X<1||Z<1||X>=SX-1||Z>=SZ-1)break;
+        if(terrainHeights[(X|0)+(Z|0)*SX]+1>Y){v=0;break}
+        for(const h of H)if((X-h.x)**2+(Z-h.z)**2<27&&Y<h.g+4.6){v=0;break}
+        if(v)for(const c of C){if(c.felled||Math.abs(c.x-X)>2.4||Math.abs(c.z-Z)>2.4)continue;const q=treeTall(c);if(Y>c.y+q*.55&&Y<c.y+q+.8||Math.hypot(c.x-X,c.z-Z)<.7&&Y<c.y+q){v=0;break}}
+      }
+      n+=v;
     }
+    return n/3;
+  }
+  const HOURS=[.022,.034,.046,.058];
+  function place(s,ox0,oz0,dry){
+    let q=s,ox=ox0,oz=oz0,best=-1e9,tod=HOURS[1],sun=0;
+    // Not into a house and not among the stones round it (26 Dec: seaward from her door led back through her own room, so she
+    // sat with her face to the hearth and a goat stood in it). And where the sun comes first (27 Dec: she sat in the black of the house's own shade): she
+    // looks at it coming up. A little further off, if there is no room close by.
+    const [ex,,ez]=sunAt(HOURS[1]),a0=Math.atan2(ex,ez);
+    for(const far of [1.6,2.6,3.8,5.2,7,9])for(let k=0;k<8;k++){
+      const w=k*.7854,p=dry(s.x+Math.sin(w)*far,s.z+Math.cos(w)*far);
+      if(!p||solid(p.x,p.y,p.z))continue;const py=c117Gy(p.x,p.z);
+      let T=HOURS[3],lit=0;for(const h of HOURS){const v=sunOn(p.x,py,p.z,h);if(v>lit+.2){lit=v;T=h}if(lit>.9)break}
+      for(const d of [0,.6,-.6]){
+        const dx=Math.sin(a0+d),dz=Math.cos(a0+d);
+        let score=lit*2.6-(T-HOURS[0])*9-Math.abs(d)*.35-far*.12;
+        for(let f=1;f<=6;f++){const x=p.x+dx*f,z=p.z+dz*f,y=c117Gy(x,z);score-=Math.abs(y-py)+(solid(x,y,z)?f<3?2.5:1.2:0)}
+        if(score>best){best=score;q=p;ox=dx;oz=dz;tod=T;sun=lit}
+      }
+    }
+    M.sun=+sun.toFixed(2);M.tod=tod;
     const sx=-oz,sz=ox,list=[];let mx=0,my=0,mz=0;
     for(const [f,side,turn] of [[2.5,-1.6,.9],[3.4,1.5,-2.1],[4.5,-2.3,2.6]]){
       let x=q.x+ox*f+sx*side,z=q.z+oz*f+sz*side,y=c117Gy(x,z);
@@ -67,7 +91,7 @@ HH.lisunaMorning=(()=>{
     }
     M.goats=list.length;M.level=+best.toFixed(2);
     const n=list.length||1;
-    return {q,ox,oz,list,mx:list.length?mx/n:q.x+ox*3,my:list.length?my/n:q.y,mz:list.length?mz/n:q.z+oz*3};
+    return {q,ox,oz,list,tod,mx:list.length?mx/n:q.x+ox*3,my:list.length?my/n:q.y,mz:list.length?mz/n:q.z+oz*3};
   }
   // The herd's own goats (012 goat72, as in the round-up): spawned for this one scene and gone with it. updateEnt leaves
   // anything marked lisuna16 alone, so only this scene moves them. The built ones above stay as the fallback.
@@ -127,6 +151,6 @@ HH.lisunaMorning=(()=>{
     M.card=l.slice(0,3).join('\n\n');
     return M.card;
   }
-  function debug(){return {shown:M.shown,card:M.card,goats:M.goats,level:M.level,err:M.err}}
+  function debug(){return {shown:M.shown,card:M.card,goats:M.goats,level:M.level,sun:M.sun,tod:M.tod,err:M.err}}
   return Object.assign(M,{place,draw,clear,bleat,text,kept,debug});
 })();

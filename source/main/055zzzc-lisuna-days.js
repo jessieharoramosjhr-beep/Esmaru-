@@ -156,9 +156,15 @@ HH.lisunaDays=(()=>{
   };
   // post16, the tethering post, and the stone by it: 055zzzzzzq.
   C117_BUILD.band16=d=>{
-    mbCyl(d,[0,-.02,0],[0,.12,0],.06,.068,9,[.77,.62,.47],true);
-    mbCyl(d,[0,.008,0],[0,.065,0],.064,.07,9,[.42,.085,.055],false);
-    mbEll(d,[0,.058,-.055],[.041,.035,.037],[.64,.39,.27],5,.3);
+    // Strips of worn cloth wound round the wrist, each turn over the edge of the last, a little uneven; the blood has come
+    // up through the middle of it, dark and brown at its edges, and the end is tucked under. Drawn as a surface 40 round.
+    const lay=(u,v)=>{const t=(v*5.2+u)%1;return .0012+.0034*Math.min(1,t*5)*(1-.35*t)};
+    const at=(u,v)=>{const a=u*6.28319,rr=.0365+.0055*v+lay(u,v)+.0012*vn82(u*9,3.1,v*14);return[Math.sin(a)*rr*1.12,-.015+.125*v,Math.cos(a)*rr*.94]};
+    const col=(u,v)=>{const a=u*6.28319,t=(v*5.2+u)%1,e=t<.10?.62:1,w=(.86+.22*vn82(u*46,1.3,v*60))*e,
+      s=Math.max(0,Math.min(1,1.35-Math.hypot((((a-3.1+9.4248)%6.28319)-3.14159)*.62,(v-.50)*2.7)*1.35+.9*(vn82(u*7,8.2,v*7)-.5))),q=s*s*(3-2*s),rim=q>.12&&q<.55?.82:1;
+      return[(.40*(1-q)+.155*q)*w*rim,(.335*(1-q)+.030*q)*w*rim,(.245*(1-q)+.022*q)*w*rim]};
+    mbGrid(d,40,26,at,col);
+    for(let i=0;i<2;i++){const z=-.030-.008*i,x=.012-.02*i;mbCyl(d,[x,.030+.02*i,z],[x+.010,.004+.018*i,z-.014],.0050,.0022,5,[.34,.28,.20],true)}
   };
   // bowl16, the clay bowl Oren feeds him from: 055zzzzzzq, with the fold's wall.
   // A plant's gather prompt ("Dig bracken root") is world UI; it has no place over Lisuna's scenes.
@@ -1106,7 +1112,7 @@ HH.lisunaDays=(()=>{
       span(p.x+u*.3,py+.55,p.z+v*.3,cx,ky,cz);
       const dxx=cx+sx*1.25-ox*.2,dzz=cz+sz*1.25-oz*.2,dy=c117Gy(dxx,dzz);
       c117Cast('Dara Wren',dxx,dy,dzz,c117Yaw(cx-dxx,cz-dzz),'lamp16',{...h.says('Dara')});
-      c117Light(dxx,dy+1.05,dzz,4.2,[1,.55,.25],.9,true);
+      HH.acted16.lit(dxx,dy+1.05,dzz,5,[1,.55,.25],1.25);   // from the lamp in her hand
       at3(SEEN[0],lx,ly+1.4,lz);at3(SEEN[1],rx,ry+1.4,rz);
       view(h,'knot',at3(T,cx,ky-.05,cz),2.5,.3,Math.atan2(ox-sx*.45,oz-sz*.45),.12,2);
     }
@@ -1181,10 +1187,10 @@ HH.lisunaDays=(()=>{
         if(bowl){
           // Lisuna's hands (055zzzzh): she kneels and sets Oren's bowl on a root, a little way into the light.
           const e=bowl==='hand'&&HANDS16.name==='bowl'?HANDS16.k:1;
-          c117Cast('Lisuna',P.x,P.y,P.z,a,'setBowl16',{k:e,...h.says('Lisuna'),held:e<.97?FEED_HELD[1]:null});
+          c117Cast('Lisuna',P.x,c117Gy(P.x,P.z),P.z,a,'setBowl16',{k:e,...h.says('Lisuna'),held:e<.97?FEED_HELD[1]:null});
           if(e>=.97){const bx=P.x+fx*.62,bz=P.z+fz*.62,by=c117Gy(bx,bz);c117Put('root16',c117TRS(bx,by,bz,a+.4,0,0,1));c117Put('bowl16',c117TRS(bx,by+.19,bz,a,0,0,1))}
-        }else c117Cast('Lisuna',P.x,P.y,P.z,a,'lamp16',{...h.says('Lisuna')});
-        c117Light(P.x,P.y+1,P.z,4,[1,.5,.2],.8,true);
+        }else c117Cast('Lisuna',P.x,c117Gy(P.x,P.z),P.z,a,'lamp16',{...h.says('Lisuna')});
+        HH.acted16.lit(P.x+fx*.36,c117Gy(P.x,P.z)+1,P.z+fz*.36,5,[1,.5,.2],.95);
         at3(SEEN[0],ox,qy+1.4,oz);at3(SEEN[1],P.x,P.y+1.4,P.z);
         view(h,'edge',at3(T,q.x+fx*.75,qy+1.1,q.z+fz*.75),3.6,.45,a+Math.PI/2-.5,.3,2);
       },.004);
@@ -1222,7 +1228,7 @@ HH.lisunaDays=(()=>{
         at3(SEEN[0],q.x,y+1.05,q.z);at3(SEEN[1],goats.mx,goats.my+.6,goats.mz);
         // Near enough to read it, and high enough to see over the stones of the yard to her knees (26 Dec: she was hidden to the chin).
         view(h,'still',at3(T,q.x+ox*.45,y+.92,q.z+oz*.45),3.3,.62,Math.atan2(ox+sx*.42,oz+sz*.42),.12,1);
-      },.014);
+      },{tod:goats.tod,grade:'none',amb:.42});   // the light of that hour, and not the strong fill the darker pages have: she and the goats glowed in the shade
       scene('Morning','Lisuna',Q.text(story),'grief',[]);
       let t=0,bleat=false;
       ctx.onFrame(dt=>{

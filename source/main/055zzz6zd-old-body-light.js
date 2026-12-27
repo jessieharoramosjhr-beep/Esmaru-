@@ -9,7 +9,7 @@
    It sits inside the models' own drawing (they are later files), so it only ever sees who is really on the old body.
    Only in a scene that sets its own fill, and only by night. [G]: a rule for the picture, no source. */
 HH.oldBody16 = (() => {
-  const api = { on: true, err: null, sky: 1, lamp: .75, floor: .15, tint: 1.55 }, T = {}, SC = [1, 1, 1], was = drawHumanMesh;
+  const api = { on: true, err: null, sky: .55, lamp: .75, floor: .15, tint: 1.55 }, T = {}, SC = [1, 1, 1], was = drawHumanMesh;
   drawHumanMesh = function (d, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
     const st = C117.stage; if (!api.on || !L || !L.sc || L.lab || !st || st.amb == null || L.amb !== st.amb || !(L.lvl < .72)) return was.apply(this, arguments);
     try {

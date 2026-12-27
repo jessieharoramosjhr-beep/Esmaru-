@@ -112,7 +112,8 @@ HH.lastLine16 = (() => {
   function tap() { L.taps++; L.quiet = 0; L.force = Math.min(1, L.force + L.add); L.peak = Math.max(L.peak, L.force); L.jolt = 1; L.shake = Math.min(1.4, L.shake + .16 + L.force * .3); buzz(.08 + .5 * L.force, .1 + .3 * L.force, 70 + 90 * L.force); if (L.taps > 5) keyT = Math.min(keyT, .1); }
   function cry(i) { const c = CRY[i]; L.cried = Math.max(L.cried, i + 1); L.next = i + 1; L.cryT = c[3]; say(c[1], c[3] + .3); voice(c[2], true); L.sob = i > 1 ? 1 : .35; L.shake = Math.max(L.shake, .4 + i * .22); if (i === 5) buzz(1, 1, 900); }
   /* hungry, tired or loaded, she runs */ { const was = carrySpeed78; carrySpeed78 = function () { return L.live && (L.ph === 'run' || L.ph === 'no') ? 1 : was.apply(this, arguments); }; }
-  let Q = null; const waiting = () => L.on && !!Q && !!Q.site && !Q.story.strand;   /* she lies there and nobody has found her yet (the ship keeps away: 055zzzq) */
+  let Q = null; const waiting = () => L.on && !!Q && !!Q.site && !Q.story.strand;   /* she lies there and nobody has found her yet */
+  const there = () => waiting() || L.on && !!Q && !!Q.story.strand && !Q.story.strandMoved && !!(Q.site || Q.lies);   /* and as long as she lies there at all, the ship keeps away (055zzzq) */
   function tick(dt, leg, b, held, q) {
     Q = q;
     if (!L.on || !q.site || q.story.strand) { if (L.live) reset(); return; }
@@ -166,6 +167,6 @@ HH.lastLine16 = (() => {
   /* room for a lens: nothing between it and what it looks at */
   function open(x, y, z, tx, ty, tz, low) { if (y < SEA + .3 || y < c117Gy(x, z) + (low || .28) || cameraBlocked63(x, y, z)) return false; for (let k = 1; k <= 8; k++) { const u = k / 9; if (c117Gy(x + (tx - x) * u, z + (tz - z) * u) + .05 > y + (ty - y) * u) return false; } for (let u = 0; u < .8; u += .2) if (loose(x + (tx - x) * u, z + (tz - z) * u, .42)) return false; for (const p of props) { if (!p.t || !(p.t.hc > .3)) continue; const dx = p.cx - x, dz = p.cz - z; if (dx * dx + dz * dz < 9 && Math.hypot(p.cx - (x + tx) / 2, p.cz - (z + tz) / 2) < .9) return false; } return true; }
   /* what comes after this is played out in 055zzzzzzk */
-  return Object.assign(L, { tick, cast, reset, clear, waiting, sees, lies, kneelAt, open, put: body, CRY, kneel: K, body: HER, way: W, stays });
+  return Object.assign(L, { tick, cast, reset, clear, waiting, there, sees, lies, kneelAt, open, put: body, CRY, kneel: K, body: HER, way: W, stays });
 })();
 /* ===================== [THE LAST LINE 16] END ===================== */
