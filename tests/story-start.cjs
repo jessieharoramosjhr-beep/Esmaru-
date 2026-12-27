@@ -33,7 +33,10 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},900000);
         __fix111.ev('const draw=render;render=function(){if(window.__paint){window.__paint=false;draw()}}');
       }},10);
       if(!localStorage.getItem('hh_settings'))localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:true,dist:0,quality:1,reduce:true}))},seed);
-    const page=await ctx.newPage();page.on('pageerror',e=>errors.push(name+': '+(e.stack||e.message)));
+    const page=await ctx.newPage();
+    // A frame can take 20 seconds in this software renderer, and meanwhile the test browser sends itself made-up mouse moves without
+    // end: gigabytes of them, until the page dies. The controller needs no mouse, so the page takes none.
+    if(usePad)await(await ctx.newCDPSession(page)).send('Input.setIgnoreInputEvents',{ignore:true});page.on('pageerror',e=>errors.push(name+': '+(e.stack||e.message)));
     const until=(c,ms=180000)=>page.waitForFunction(s=>{try{return !!window.__fix111&&!!__fix111.ev(s)}catch(_){return false}},c,{timeout:ms,polling:500});
     const title=async()=>{await page.goto(url,{timeout:120000});
       await page.waitForFunction(()=>window.__fix111&&!document.getElementById('boot110')&&/The Story/.test(document.body.innerText),null,{timeout:180000})};

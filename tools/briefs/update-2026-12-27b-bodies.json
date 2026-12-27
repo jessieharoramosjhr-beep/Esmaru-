@@ -1,0 +1,149 @@
+{
+ "label": "E S M A R U   /   27 DECEMBER 2026   •   THE PALE ONES' WALK, BLOWS AND THE KNIFE, ON ONE KNEE",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "The Pale Ones walk like the sick, and what hands do",
+   "sections": [
+    [
+     "What Jessie asked",
+     "“I want you to really level up the walking and the running and also just like the pale one animations.” “I do want you to level up the punching animations and also the stabbing animations.” “And also like the animations for when you're like cutting the people open to offer to the pale ones … I feel like you should also be able to use that animation for when you're eating people like for the cure.”"
+    ],
+    [
+     "The Pale Ones",
+     "They were people, and the sickness is in how they move. The feet go wide to keep the body up. No step is the same as the last. The trunk falls over the leg that carries it and the head rolls the other way. The hands shake, more when they reach. Something sudden close by makes them start, and less each time.",
+     "qa/pale-walk/coming-2.jpg"
+    ],
+    [
+     "Preparing remains",
+     "You go down on one knee beside them. One palm steadies them, the other hand works, and once you stop and look away: this was somebody. It is done slowly and nobody enjoys it.",
+     "qa/kneeling/remains-4.jpg"
+    ],
+    [
+     "Eating for the cure",
+     "The same knee and the same hands. Now they are holding someone who is alive and fights, and your hands ride on them as they do. The red edge, the bar and B to stop are as before."
+    ]
+   ],
+   "fixes": []
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Force you can see in a still",
+   "sections": [
+    [
+     "The rule",
+     "Stop any frame of a blow, a thrust or a kneel and you can tell where the weight is, where the force came from and what it meets. A hand that holds touches what it holds."
+    ],
+    [
+     "A blow",
+     "It starts in the back foot and hip; the chest follows, then the arm, and the fist comes last and fastest. At the hit the wrist is straight and the body is still going forward.",
+     "qa/blows/seen-haymaker.jpg"
+    ],
+    [
+     "The knife",
+     "Held on the line of the forearm. The free hand holds the person by the shoulder or the collar. No flourish.",
+     "qa/blows/seen-knife-front.jpg"
+    ],
+    [
+     "Kneeling",
+     "One knee on the ground, the other foot flat, hips over the heel, the back bent over the hands.",
+     "qa/kneeling/remains-4.jpg"
+    ],
+    [
+     "Your own hands",
+     "Both forearms come up from your own shoulders. A hand that works on something stays on it when you look away.",
+     "qa/kneeling/own-hands-3.jpg"
+    ],
+    [
+     "The Pale Ones",
+     "Feet wide and bare, flat on the ground; shoulders uneven; hands never quite still.",
+     "qa/pale-walk/coming-2.jpg"
+    ]
+   ],
+   "fixes": []
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Blows, the knife, preparing remains, the cure",
+   "sections": [
+    [
+     "Punch and kick",
+     "RT tapped is a punch, the other hand next. RT held is the haymaker. X is a kick. The hit counts when the fist or the foot is there, and you step in to reach."
+    ],
+    [
+     "The knife",
+     "RT close up, from behind or from the front. Buttons and harm are unchanged."
+    ],
+    [
+     "Preparing remains",
+     "Offered beside a body with a blade, as before. You kneel, and you can look round while your hands stay at their work."
+    ],
+    [
+     "The cure",
+     "As before: they must be tied, it takes the whole person, B stops it. You now see your own hands holding them."
+    ],
+    [
+     "A Pale One near you",
+     "A sudden blow or noise within seven metres makes it start. That is half a second of yours. Do it again and it hardly notices."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "PALEBODY16, BLOWS16, KNEEL16",
+   "sections": [
+    [
+     "Files",
+     "055zzzzzz1-stride (the Pale walk), 055zzzzzzd-pale-body, 055zzzzzz9-blows, 055zzzzzz9b-kneeling; first-person hands in 055t-hands."
+    ],
+    [
+     "Research",
+     "docs/BODY-PHYSICS.md, section 14 for the Pale; docs/research/movement for blows. Sources are marked [S], game choices [G]."
+    ],
+    [
+     "To use from other features",
+     "HH.blows16.play(...) plays a long movement written as hands, feet and spine in places round the body. HH.kneel16.on says that the player is on their knees; the walk leaves the legs alone then."
+    ],
+    [
+     "A trap",
+     "The water's mirror draws the first-person hands again from under the ground. Hands with a place in the world must skip that pass, or the arm code reads the jump as speed."
+    ],
+    [
+     "Tests",
+     "blows, kneeling and pale-walk, all on the virtual controller; painter for blows without a browser in tools/animation/painter/blows.cjs."
+    ],
+    [
+     "Still open",
+     "How far a punch throws somebody back, the guard of a man who ducks, and smoother sampling of Jessie's takes. See docs/MOVEMENT-HANDOFF.md."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+   "title": "The Pale Ones, blows, on one knee, 27 December 2026",
+   "images": [
+    [
+     "qa/pale-walk/coming-2.jpg",
+     "A Pale One comes on foot."
+    ],
+    [
+     "qa/pale-walk/own-eyes-3.jpg",
+     "Close, through your own eyes."
+    ],
+    [
+     "qa/blows/seen-haymaker.jpg",
+     "The haymaker as it lands."
+    ],
+    [
+     "qa/blows/seen-knife-front.jpg",
+     "The knife, the other hand holding."
+    ],
+    [
+     "qa/kneeling/remains-4.jpg",
+     "On one knee, preparing remains."
+    ],
+    [
+     "qa/kneeling/own-hands-3.jpg",
+     "The same through your own eyes."
+    ]
+   ]
+  }
+ }
+}

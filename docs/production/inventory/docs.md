@@ -8,7 +8,7 @@
 | [docs/ALVARO-VOICE.md](../../ALVARO-VOICE.md) | 7776 |
 | [docs/AUDIO-RESEARCH.md](../../AUDIO-RESEARCH.md) | 26409 |
 | [docs/BITE-NIGHT.md](../../BITE-NIGHT.md) | 9562 |
-| [docs/BODY-PHYSICS.md](../../BODY-PHYSICS.md) | 44159 |
+| [docs/BODY-PHYSICS.md](../../BODY-PHYSICS.md) | 45835 |
 | [docs/BODY-SHAPE.md](../../BODY-SHAPE.md) | 26223 |
 | [docs/BURIAL.md](../../BURIAL.md) | 15218 |
 | [docs/CANARY-YEAR.md](../../CANARY-YEAR.md) | 16273 |
@@ -58,7 +58,7 @@
 | [docs/LISUNA.md](../../LISUNA.md) | 11958 |
 | [docs/MATEO.md](../../MATEO.md) | 39726 |
 | [docs/MISSION-CRAFT.md](../../MISSION-CRAFT.md) | 5649 |
-| [docs/MOVEMENT-HANDOFF.md](../../MOVEMENT-HANDOFF.md) | 22207 |
+| [docs/MOVEMENT-HANDOFF.md](../../MOVEMENT-HANDOFF.md) | 24498 |
 | [docs/MOVEMENT.md](../../MOVEMENT.md) | 12685 |
 | [docs/NIGHT-EYES.md](../../NIGHT-EYES.md) | 8494 |
 | [docs/NIGHT-SCORE.md](../../NIGHT-SCORE.md) | 11261 |
@@ -66,7 +66,7 @@
 | [docs/PALE-CHILDREN.md](../../PALE-CHILDREN.md) | 3969 |
 | [docs/PALE-FACES.md](../../PALE-FACES.md) | 6307 |
 | [docs/PALE-FEEDING.md](../../PALE-FEEDING.md) | 7788 |
-| [docs/PALE-PERFORMANCE.md](../../PALE-PERFORMANCE.md) | 9680 |
+| [docs/PALE-PERFORMANCE.md](../../PALE-PERFORMANCE.md) | 10066 |
 | [docs/PLANTS.md](../../PLANTS.md) | 49153 |
 | [docs/RIVER-BATHING.md](../../RIVER-BATHING.md) | 5051 |
 | [docs/ROCKSTAR-STANDARD.md](../../ROCKSTAR-STANDARD.md) | 13780 |
@@ -90,4 +90,4 @@
 | [docs/WOUNDS.md](../../WOUNDS.md) | 14867 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 15679 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 15758 |

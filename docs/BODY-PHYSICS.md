@@ -252,6 +252,23 @@ slip       = 18 mm                most a standing foot may slide in one stance, 
 blend      = 0.2, 0.4, 0.9 s      small shift, setting off, sitting or kneeling
 ```
 
+## 14. The Pale
+
+The Pale are people with an illness of the brain. The nearest real ones are the prion diseases (kuru, CJD), with ataxia. Links: `docs/research/movement/pale-unfinished.md`. Used in `055zzzzzzd-pale-body.js` (`HH.paleBody16`) and, for the feet, `055zzzzzz1-stride.js`.
+
+| What | Numbers | In the game |
+|---|---|---|
+| Feet wide apart | step width 18.4 cm against 11.6 cm in healthy people [S, Stolze 2002] | half as wide again walking, less so at a run |
+| Every step different | step length varies 10.9 % against 5.5 %; stride time 5.5 % against 2.2 % [S, Stolze 2002; Buckley 2018] | each step's length and width drawn afresh, more than twice the usual spread |
+| Kuru's own walk | "hesitant, wide-based, and staggering, with irregular placement of the feet and lurching to either side" [S, Alpers] | the trunk goes over the standing foot and is caught late |
+| Trembling | head and trunk about 3 a second, small [S]; "kuru" is the Fore word for shivering | swells and dies away; never a constant buzz [G] |
+| Reaching | the tremor is worst at the end of a reach, under 5 a second [S] | the raking hand shakes more the nearer it gets |
+| Jumps and lapses | a muscle jumps for about 60 ms, or lets go for 50 to 200 ms [S] | one every 4 to 14 seconds, one limb at a time [G] |
+| A start | neck 60 to 120 ms, arms 120 to 195, legs 145 to 395 [S]; fades when repeated | at a blow swung within 7 m |
+| The head stays | people keep the head's pitch within 20 degrees whatever the body does [S, Pozzo 1990] | the body lurches, the face stays on you [G] |
+
+No source was found for how people with ataxia run. The rush is a guess: the same feet, faster, less wide.
+
 ## 13. Not found
 - **No paper was opened.** `pmc.ncbi.nlm.nih.gov`, `pubmed.ncbi.nlm.nih.gov` and `www.ebi.ac.uk` are outside this session's network
   settings. If they are allowed, read first the rows marked disputed, one source or likely.
