@@ -149,7 +149,19 @@ const SUPPERMAT16 = (() => {
     const kn = KN[(right ? 1 : 0) ^ (h.ot ? 1 : 0)], ax = mix(h.at[0], kn[0] + h.ko[0], h.kn), ay = mix(h.at[1], kn[1] + h.ko[1], h.kn), az = mix(h.at[2], kn[2] + h.ko[2], h.kn), H = W[2];
     for (let i = 0; i < 3; i++) { let q = base[i] * ax + base[4 + i] * ay + base[8 + i] * az + base[12 + i]; if (h.m > 0) q += (H[12 + i] + H[4 + i] * lip[1] + H[8 + i] * lip[2] + base[i] * h.mo[0] + base[4 + i] * h.mo[1] + base[8 + i] * h.mo[2] - q) * h.m;
       T0[i] += (q - T0[i]) * w; P0[i] += ((base[i] * h.el[0] + base[4 + i] * h.el[1] + base[8 + i] * h.el[2]) / sc - P0[i]) * w; }
-    for (let i = 0; i < 3; i++) U[i] = T0[i] - S0[i]; const D = cl(unit(U), Math.abs(l1 - l2) + .02 * sc, (l1 + l2) * .995), k = dot(P0, U); for (let i = 0; i < 3; i++) P0[i] -= U[i] * k; unit(P0);
+    /* a forearm need not stand straight on its elbow: Mateo's leaves it nine degrees outwards, as a living man's does, and his wrist came to lie 4 to 8 cm beside its place. So it is asked where the wrist really is
+       and aimed again by what is missing; whoever has straight arms is there the first time */
+    const was = Math.atan2(L[tw][8], L[tw][0]); for (let i = 0; i < 3; i++) { W0[i] = T0[i]; P2[i] = P0[i]; }
+    for (let turn = 0; turn < 5; turn++) {
+      if (!aim(L, W, base, h, ba, l1, l2, sc, w, right, was)) break; let far = 0; hMul(M1, W[cl_], L[ba]); hMul(M2, M1, L[lo]); hMul(M1, M2, L[tw]); const q = L[wr];
+      for (let i = 0; i < 3; i++) { const d = W0[i] - (M1[i] * q[12] + M1[4 + i] * q[13] + M1[8 + i] * q[14] + M1[12 + i]); far += d * d; T0[i] += d; P0[i] = P2[i]; } if (far < 4e-7 * sc * sc) break;
+    }
+  }
+  const W0 = v3(), P2 = v3(), M1 = new Float32Array(16), M2 = new Float32Array(16);
+  /* one try: the arm set so that a straight one would reach T0. False when that is out of its reach */
+  function aim(L, W, base, h, ba, l1, l2, sc, w, right, was) {
+    const cl_ = right ? 17 : 16, lo = ba + 1, tw = right ? 20 : 18;
+    for (let i = 0; i < 3; i++) U[i] = T0[i] - S0[i]; const way = unit(U), D = cl(way, Math.abs(l1 - l2) + .02 * sc, (l1 + l2) * .995), k = dot(P0, U); for (let i = 0; i < 3; i++) P0[i] -= U[i] * k; unit(P0);
     const a = (l1 * l1 - l2 * l2 + D * D) / (2 * D), r = Math.sqrt(Math.max(0, l1 * l1 - a * a));
     for (let i = 0; i < 3; i++) { V[i] = U[i] * D; Y[i] = (U[i] * a + P0[i] * r) / l1; } for (let i = 0; i < 3; i++) V[i] = (V[i] - Y[i] * l1) / l2;   /* Y down the upper arm, V down the forearm */
     const c = cl(dot(Y, V), -1, 1); for (let i = 0; i < 3; i++) Z[i] = -(V[i] - Y[i] * c); if (unit(Z) < 1e-4) for (let i = 0; i < 3; i++) Z[i] = W[ba][8 + i] / sc; for (let i = 0; i < 3; i++) Y[i] = -Y[i]; cross(X, Y, Z);
@@ -157,8 +169,10 @@ const SUPPERMAT16 = (() => {
     const f = Math.acos(c), F = L[lo]; hTRS(F, F[12], F[13], F[14], f, 0, 0);
     { /* the palm looks to the body's middle when the forearm is not turned: how far must it turn to look where it should */
       for (let i = 0; i < 3; i++) N0[i] = (base[i] * h.pn[0] + base[4 + i] * h.pn[1] + base[8 + i] * h.pn[2]) / sc; const cf = Math.cos(f), sf = Math.sin(f); for (let i = 0; i < 3; i++) U[i] = Z[i] * cf - Y[i] * sf;
-      const m = L[tw], was = Math.atan2(m[8], m[0]); let to = right ? Math.atan2(dot(N0, U), -dot(N0, X)) : Math.atan2(-dot(N0, U), dot(N0, X)); if (right ? to > 2.6 : to < -2.6) to += right ? -6.2831853 : 6.2831853; to = cl(to, right ? -1.9 : -1.7, right ? 1.7 : 1.9); hTRS(m, m[12], m[13], m[14], 0, was + (to - was) * w, 0); }
+      const m = L[tw]; let to = right ? Math.atan2(dot(N0, U), -dot(N0, X)) : Math.atan2(-dot(N0, U), dot(N0, X)); if (right ? to > 2.6 : to < -2.6) to += right ? -6.2831853 : 6.2831853; to = cl(to, right ? -1.9 : -1.7, right ? 1.7 : 1.9); hTRS(m, m[12], m[13], m[14], 0, was + (to - was) * w, 0); }
+    return way === D;
   }
+  api.arm = arm;   /* one arm put somewhere exact, for other scenes too (his palms on his own skin when he washes: 055zn) */
   const reach = (L, W, base, D) => { const q = cur; if (!q) return; try { lip[1] = (D.headH || .22) * .26; lip[2] = -(D.headH || .22) * .40; if (q.l.w > .001) arm(L, W, base, q.l, 3); if (q.r.w > .001) arm(L, W, base, q.r, 5); } catch (e) { api.err = api.err || String(e && e.stack || e).slice(0, 400); } };
   if (typeof HH !== 'undefined' && HH.on) {
     HH.on('poseBones:pose', (A, D, dn) => { api.sit = 0; api.low = false; api.uid = dn ? dn.uid : null; }, { id: 'suppermat16-clear', owner: 'claude1', order: 8990 });

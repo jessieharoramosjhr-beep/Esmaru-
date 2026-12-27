@@ -163,7 +163,7 @@ function hog118Pose(A, h, o) {
   A.P0[0] = .17; A.P0[1] = .1 * sq; A.P0[2] = 0; A.P0[3] = sd * (1.48 + .12 * sq + .15 * hit);
   A.T1[0] = .28 + .16 * jk + .35 * hit; A.T1[1] = .18 * sq; A.T1[2] = 0;
   A.H1[0] = aw ? -.25 - .3 * jk : .25; A.H1[1] = aw ? .5 * Math.sin(t * 1.1) : .15; A.H1[2] = aw ? -sd * .35 : 0;
-  A.la = A.ra = .25 + .08 * jk; A.lf = A.rf = -1.45; A.lz = .4 - .08 * jk; A.rz = -.4 + .08 * jk; o._ly = 1.75; o._ry = -1.75;
+  A.la = A.ra = -.28 - .06 * jk; A.lf = A.rf = 1; A.lz = .43 + .03 * jk; A.rz = -.49 - .03 * jk; o._ly = -1.23; o._ry = 1.3; // elbows back and out, the forearms over the small of the back, the right wrist on the left one (they lay through the belly before)
   const kn = -1.75 - .35 * kick; A.legs = [-.12 + .08 * sq + .12 * kick, kn, -.12 + .08 * sq + .12 * kick, kn]; A.kL = A.kR = 0;
   if (o.face) { o.face.brow = aw ? .55 : 0; o.face.wide = aw ? .3 + .25 * jk : 0; o.face.lid = aw ? 0 : .9; } else o.face = aw ? { brow: .55, wide: .4, jaw: .1 + .2 * jk } : { lid: .9, jaw: .1 };
 }

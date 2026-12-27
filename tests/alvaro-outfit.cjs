@@ -68,10 +68,16 @@ const T=setTimeout(()=>{console.log('TIMEOUT');process.exit(2);},Number(process.
  await button(2);assert.equal(await ev(`ALVARO_WEAR.state().hat`),false);
  await button(1);assert.equal(await ev(`ALVARO_WEAR.active`),false);assert.equal(await ev(`cv.style.transform`),'');pass('Xbox B leaves the water');
  await ev(`closePanel();paused=inMenu=false;`);await frames(10);await shot('6-third-person-no-cap');
+ // how dirty he is is what is drawn: the default of the oldest light (45 %) used to win over it. What has stuck to him stays until he washes: at the end of the bathing scene (finishing), for the call by itself only begins it (055zn)
+ await ev(`(HH.on('drawHumanMesh:after',d=>{if(d&&d.uid===playerDNA().uid)window.__dirt16=gl.getUniform(HU.prog.p,HU.prog.u.uDirt)},{id:'outfitTest:dirt',owner:'claudeB',order:9}),window.__keep16=law.dirt,1)`);
+ for(const [d,lo,hi] of [[80,.7,.9],[0,0,.08]]){await ev(d?`(law.dirt=${d},1)`:`(RIVER_BATH.finishing=true,hyg107Wash(P,'water'),RIVER_BATH.finishing=false,1)`);await frames(3);const got=await page.evaluate(()=>window.__dirt16);assert.ok(got>=lo&&got<=hi,'dirt '+d+' is drawn as '+got);}await ev(`(law.dirt=__keep16,1)`);pass('his dirt is drawn as much as there is');
 
- // river bathing still puts the outfit back on
- if(await ev(`RIVER_BATH.canStart()`)){await ev(`RIVER_BATH.begin()`);assert.equal(await ev(`law.outfit`),'bathRiver1');await ev(`RIVER_BATH.end(true)`);assert.equal(await ev(`law.outfit`),'alvaroMedieval1');pass('a river bath restores the medieval outfit');}
- else console.log('SKIP bath restore: not standing in water here');
+ // river bathing: he wades in, washes in his own linen, and the outfit is back on afterwards
+ if(!await ev(`RIVER_BATH.canStart()`))await ev(`(()=>{let at=null,best=Infinity;for(let x=3;x<SX-3;x++)for(let z=3;z<SZ-3;z++){const dd=(x-P.x)**2+(z-P.z)**2;if(dd>=best||dd>9000)continue;const y=groundY(x,z)+1;if(!waterAt(x+.5,y+.1,z+.5))continue;const s=sw119Surface(x+.5,y+.35,z+.5);if(s==null||s-y<.15||s-y>1.4)continue;best=dd;at=[x+.5,y,z+.5]}if(at){P.x=at[0];P.y=at[1]+.02;P.z=at[2];P.vx=P.vy=P.vz=0}return !!at})()`),await frames(4);
+ if(await ev(`RIVER_BATH.canStart()`)){await ev(`RIVER_BATH.begin()`);assert.equal(await ev(`RIVER_BATH.active`),true);assert.equal(await ev(`law.outfit`),'bathRiver1');
+  await page.waitForFunction(()=>__fix111.ev(`MATEO16.last==='mateo-linen@mateo'`),null,{timeout:60000}).catch(()=>{});assert.equal(await ev(`MATEO16.last`),'mateo-linen@mateo');await shot('7-in-the-river');pass('in the river he washes in his own linen');
+  await ev(`RIVER_BATH.end(true)`);assert.equal(await ev(`law.outfit`),'alvaroMedieval1');pass('a river bath restores the medieval outfit');}
+ else console.log('SKIP bath: no water to stand in near here');
 
  // save and reload keep the cap choice and the outfit
  await button(9);await choose('Save game');await page.waitForFunction(()=>__fix111.ev('HH.points1122.list(curSlot).length>0&&!HH.manualSavePending()'),null,{timeout:400000});

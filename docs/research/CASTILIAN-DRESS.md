@@ -44,6 +44,20 @@ sections 2 to 5 against her.
   (http://opusincertumhispanicus.blogspot.com/2014/09/los-zaraguelles-zaraguel-greguescos.html).
   - **[J]** Mateo's own linen breeches on Jessie's sheet are of this kind: gathered at the waist and below the knee. **[G]** A man who drove
     mules on the roads to Seville could well have bought a pair there.
+  - **What they were like.** The word is the Arabic *sarāwīl*. A study of Moorish dress in Castile gives Córdoba de la Llave's words for them:
+    breeches very roomy and heavily gathered, "like bellows" ([S], read only as a search result, 26 Dec 2026: Follana,
+    https://www.ehumanista.ucsb.edu/sites/default/files/sitefiles/ivitra/volume15/5.%20Follana.pdf). Common people in Spain wore them from the
+    Middle Ages on, with legs that ended below the knee, some at the ankle ([S], weak, search result,
+    https://en.wikipedia.org/wiki/Zarag%C3%BCelles). In Mamluk Egypt most people wore such trousers under their clothes ([S], search result,
+    https://en.wikipedia.org/wiki/Sirwal); a silk pair, thought to be of the 1100s to 1300s, is sewn from whole widths of cloth, selvage to
+    selvage, and tied at the waist with a drawstring ([S], search result, https://www-4.collection.cooperhewitt.org/objects/18133665).
+  - **How his are cut [G, from that].** One width of linen, about 60 cm, round each leg; no shaping at waist or knee, only gathers; a deep seat, so
+    that a man can squat in them; two legs joined before and behind; a cord round the waist in the gathers, over the hip bones, tied in front with
+    two hanging ends; a doubled band under each knee and some 8 cm too much length above it, which falls over the band in rolls.
+- **Undressed down to the linen.** Shirt and *bragas* were the innermost layer at the court of Juan II of Castile about 1454, and doublet and hose with
+  nothing over them already counted as clothes "to go undressed in" (*prendas de ir desnudo*) ([S], Vegas Sobrino 2013, read only as a search
+  result, https://revistas.ucm.es/index.php/ANHA/article/download/41904/39917/58822). **[G]** So a man in his linen breeches alone was, for his time, as good
+  as naked: right in the river or in his own room, and nowhere else.
 - **Hose (*calzas*).** Wool cloth, *cordellate* or *estameña*, lined with linen or canvas; very tight, though the cloth does not stretch;
   the fashionable ones went from foot to waist. A flap in front (*bragueta*) appears from the middle of the century. At its end the two
   legs were sewn together for good and tied up with leather or braided cords through eyelets [S, blog]
@@ -230,7 +244,12 @@ They are granddaughters of Soren Moss, taken at ten and seven, fourteen years in
   The numbers for linen in the sources contradict each other, so none is used.
 - **[G]** Wet, therefore: linen darkens at once, goes flat on the skin and dries first; wool beads the first rain, then drinks, gets heavy,
   pulls the hem and the belt down, and stays wet for a day. Leather goes dark, soft and slack, and dries hard with a white salt edge.
-  Linen on a person's body stays opaque in the game, wet or dry.
+  Linen on a person's body stays opaque in the game, wet or dry, with one exception:
+- **Wet linen on the thigh.** **[S]** Water between the threads bends light almost as much as the thread itself does, so less of it is thrown back and more goes
+  through: wet cloth is darker, and what lies behind it shows (https://wtamu.edu/~cbaird/sq/2013/11/06/why-does-water-make-a-shirt-darker; the paper
+  behind it is Lekner and Dorf 1988; both read as search results). No measurement for linen was found. **[G]** So Mateo's own breeches, soaked, take on
+  a little of his skin's colour where they stick to the front, the side and the back of the thigh, and stay cream on the ridges between. Never at the seat, the
+  groin or above: there the cloth is opaque, wet or dry (`see` in `tools/wear/sets/mateo-linen.py`).
 
 ## 8. What the tailors were told, kept short
 
@@ -267,6 +286,8 @@ They are granddaughters of Soren Moss, taken at ten and seven, fourteen years in
 
 ## 10. Gaps
 
+- *Paños menores*: the words are later than the thing; no document of the 1400s that uses them was found. No breeches of the *zaragüelles* kind
+  survive from Castile before 1500, and Covarrubias's entry (1611) could not be read here, only studies that quote him.
 - The dress of mule drivers, of woodcutters and of enslaved women: nothing found.
 - Any doublet, sayo, saya or hose from Castile itself, 1440 to 1495: none found that survives. The cut rests on finds from London, Tyrol and
   Greenland and on the pattern book of Juan de Alcega (1580), whose pages could not be read here (https://hdl.loc.gov/loc.wdl/wdl.7333).

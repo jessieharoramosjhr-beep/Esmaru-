@@ -4,6 +4,10 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Mateo’s body, linen and body hair, 27 Dec: landing
+
+His bare body, shoulder joints, body hair and linen are isolated on `cursor/mateo-body-linen-4a6e` from current main. With the arms straight up the coat’s outer cap rides the upper arm, and the shaded underside of that cap stays in front of the doublet. Eyes and mouths, and the mourning haircut, stay unfinished. Notes: `docs/finish-five.md` §07, `docs/MATEO.md`, `docs/CLOTHING.md`. Pictures: `qa/mateo/`.
+
 ## Every island gives Lisuna a landing, 26 Dec: 1.14.12
 
 Jessie, 24 Dec 2026: "when I start the game, it starts as Mateo again ... we literally have the whole first 3 days as Lisuna." On some islands the coastal start found no place for the canoe and the beds, and the player was left in the village as Mateo.

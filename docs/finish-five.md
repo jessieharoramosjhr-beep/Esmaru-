@@ -10,6 +10,12 @@ Isolated LANDING16, the 052 search fallback, stale heir selection cleanup and th
 
 27 Dec · Integrated [PR 13](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/13) over the new burial and tide changes. The local controller run on the earlier combined build timed out after Continue. Both the isolated landing branch and the second integration run recorded a pass, including phone seed 292410118. [Controller](../qa/story-start/2-b-skips-the-film.jpg) · [Continue](../qa/story-start/3-continue.jpg) · [Phone](../qa/story-start/4-touch.jpg). The updated 1.14.12 build passed syntax, retopology, pet rigs and all 17 landing scenarios.
 
+## 07 · Mateo’s body, linen and body hair
+
+Isolated from `gameplay/finish-five` onto current `main`. Kept main’s `055zzz7-lisuna-body.js`. Left eyes-and-mouths checks and the mourning haircut on the integration branch. The coat’s outer cap now rides the upper arm when the arms go straight up, and the shaded underside of that cap is reckoned in front of the doublet.
+
+27 Dec · On this landing branch, `node tests/mateo-body.cjs` passed, including washing with the wrists 1.8 to 2.5 cm off the skin. `node tests/body-hair.cjs` passed: roots sit on the skin as he is, fat and starved (0.0 mm). `node tests/mateo-linen.cjs` passed in the lab and at the river. `ROWS=8 node tests/mateo-model.cjs lab` found 0.00 % red through the side of the coat. `node tests/dragon-tree.cjs` passed; three screenshots timed out in software drawing. Close-ups with the arms straight up: `qa/mateo/coat-up-side.jpg`, `qa/mateo/coat-up-under.jpg`, `qa/mateo/coat-up-front.jpg`. `python3 build.py --release 1.14.13` and `node --check game/hollow-hearth.js` passed. `node tests/don-alvaro-retopo.cjs` and `node tests/pet-rigs.cjs` passed. `node tests/smoke.cjs` opened The Story and Empty Sandbox. `tools/play/smoke.cjs` is not in the repository. Tasks 08 and 01 stay unfinished.
+
 ## 04 · Gil’s skeleton
 
 [S] The [measurements handoff](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/claude/quirky-shannon-679xsr/handoff/2026-12-26/crew/REPORT-measures.md) traces the mismatch to a race in tools/people/dump.cjs. Gil was exported before the supplied body loaded. His clothes and mesh agree with each other. The live skeleton was longer in the leg.
