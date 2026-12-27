@@ -421,16 +421,20 @@ ${rp?`<button data-p="leave">Leave the replay<small>${from?.slot?'Back to your o
     if(k==='leave')return leave();
     if(k==='again')return again();
   }
-  async function reloadInto(n){
+  // keys: the saves the next page needs. store.js writes a world to IndexedDB in the background (gzip first); a reload
+  // before it lands leaves only its marker, and the slot reads as empty. A day-12 world took longer than the old 4 s on
+  // the test machine, so Two Steps Out's replay came back to the title (27 Dec). Wait for those keys to land.
+  async function reloadInto(n,keys){
     try{if(n)sessionStorage.setItem('hh_auto',JSON.stringify({cont:true,mode:null,slot:n}))}catch(_){}
-    try{await window.EsmaruStore?.flush?.(4000)}catch(_){}
+    const S=window.EsmaruStore;
+    try{if(keys&&S?.flushStrict)await S.flushStrict(keys,30000);else await S?.flush?.(4000)}catch(e){note(e);try{await S?.flush?.(8000)}catch(_){}}
     location.reload();
   }
   async function restart(){
     const n=curSlot,cp=ls.get(cpKey(n));if(!cp)return;
     tried();hold=true;wait('Back to the checkpoint…');
     if(!ls.set(slotKey(n),cp)){hold=false;return resume()}
-    await reloadInto(n);
+    await reloadInto(n,[slotKey(n)]);
   }
   function skip(){
     if(!canSkip())return;
@@ -453,7 +457,7 @@ ${rp?`<button data-p="leave">Leave the replay<small>${from?.slot?'Back to your o
     if(!m||!s){setState(m?{go:m.id,from:st?.from}:null);wipe();restoreLast(st?.from);return reloadInto(null)}
     ls.set(slotKey(REPLAY),s);ls.set(cpKey(REPLAY),s);
     const ix=index();ix[REPLAY]={leg:m.leg??null,n:0};setIndex(ix);
-    await reloadInto(REPLAY);
+    await reloadInto(REPLAY,[slotKey(REPLAY),cpKey(REPLAY)]);
   }
   // Settings inside her act: the one Settings screen, lifted into her act's dialog (the top layer) and back.
   function settings(){
@@ -601,7 +605,7 @@ ${rp?`<button data-p="leave">Leave the replay<small>${from?.slot?'Back to your o
     setState({run:m.id,from});
     if(!ls.set(slotKey(REPLAY),snap)||!ls.set(startKey(),snap)){setState(null);wipe();hold=false;busy=false;return false}
     const ix=index();ix[REPLAY]={leg:null,n:0};setIndex(ix);
-    await reloadInto(REPLAY);
+    await reloadInto(REPLAY,[slotKey(REPLAY),startKey()]);
     return true;
   }
   // A kept mission is over once his chapter has moved past the step, or her night has its record (055zzzzq after() at

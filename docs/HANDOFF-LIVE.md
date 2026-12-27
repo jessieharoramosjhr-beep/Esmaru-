@@ -4,6 +4,18 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Story list and the night's look, 27 Dec (side branches, not on main)
+
+- **`claude/story-replay-17` (work sheet 17):** Settings → Story lists Mateo's chapter (A Place at the Fire, his 15
+  steps) and Two Steps Out (The Goat Cliffs). Each replays from a copy of the player's own world kept at the first save
+  in that step (IndexedDB `esmaru-story16`). Fixed on the way: a name clash that stopped the build; a save by hand in
+  any replay (the shortcuts hub, 048) made a saved moment for slot 7; the pause layout (036) hid the replay buttons
+  under "More". Pad: `story-mateo` PASS, `story-replay` PASS, `story` ALL PASS. `story-steps` (Two Steps Out) in work.
+  Read `docs/STORY-REPLAY.md`.
+- **`claude/night-look-41` (work sheet 41):** `055zzzzz3b-night-look.js` (NIGHTLOOK16): through Lisuna's night the colour
+  drains, the fog comes in and her heartbeat pulses the edges, a look per part, including the 24 Dec chase.
+  `tests/night-look.cjs` PASS on the pad. Read `docs/NIGHT-LOOK.md`.
+
 ## Movement: walking, running, standing, swimming, wading, 27 Dec · 1.14.14
 
 - **On `main`:** walking and running (`HH.stride16`, `HH.legcloth16`), how people stand (`HH.stand16`), swimming strokes (`HH.strokes16`) and wading (`HH.wading16`). Fires no longer flash the scene white (`037`: the light was multiplied by itself every frame).
