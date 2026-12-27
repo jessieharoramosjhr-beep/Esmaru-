@@ -344,9 +344,15 @@ HH.landingCrawl16 = (() => {
     A.legs[0] = A.legs[2] = .1 + .5 * (1 - kick) * (1 - out); A.legs[1] = A.legs[3] = -.15 - 1.1 * (1 - kick) * (1 - out);
   };
   try { HANDMOTION16.table.swim16 = { l: 'flat', r: 'flat', w: null, clip: '', amp: 0, shake: .1, roll: Object.freeze([-1.3, 1.3]) }; } catch (_) {}
+  const SWIMS = { mode: 'tread', ph: 0, t: 0, s: null, native: 1, tilt: 0, eye: [0, 0, 0], seen: 0 };
   function actor() {
     if (W.way === 'climb' && CLIFF16.a.on) {   // against the rock, whichever way she looks
       const q = CLIFF16.seat(); O.climb.k = CLIFF16.a.ph % 1; me = c117Cast('Lisuna', q.x, q.y, q.z, CLIFF16.a.yaw, 'climb16', O.climb); return;
+    }
+    // Her stroke is 055zzzzzz7's: the breaststroke with nothing over the water but her head, long pulls when she is under.
+    if (W.way === 'swim' && HH.strokes16?.on) {
+      SWIMS.mode = SW119.mode === 'tread' ? 'tread' : P.headWater ? 'under' : 'breast'; SWIMS.ph = SW119.ph; SWIMS.t = SW119.t; SWIMS.tilt = HH.strokes16.tilt();
+      O.swim.swimmer16 = SWIMS; me = c117Cast('Lisuna', P.x, P.y, P.z, P.yaw, null, O.swim); return;
     }
     if (W.way === 'swim') { O.swim.k = SW119.ph; me = c117Cast('Lisuna', P.x, P.y, P.z, P.yaw, 'swim16', O.swim); return; }
     if (W.way !== 'crawl') {
@@ -396,7 +402,8 @@ HH.landingCrawl16 = (() => {
         const top = s + .17 + .03 * Math.sin(st.t * 1.3);
         if (!P.headWater || L.y > s - .1) L.y = W.dive && P.headWater ? Math.min(L.y, s - .22) : Math.max(L.y, top);
       }
-      if (W.way === 'swim' && me) { me.x = L.x + Math.sin(me.yaw) * EYE_F; me.z = L.z + Math.cos(me.yaw) * EYE_F; me.y = L.y - EYE_U; }
+      if (W.way === 'swim' && me && me.swimmer16 && SWIMS.seen) { me.x = L.x - SWIMS.eye[0]; me.y = L.y - SWIMS.eye[1]; me.z = L.z - SWIMS.eye[2]; }   // where her drawn eyes were a frame ago
+      else if (W.way === 'swim' && me) { me.x = L.x + Math.sin(me.yaw) * EYE_F; me.z = L.z + Math.cos(me.yaw) * EYE_F; me.y = L.y - EYE_U; }
       // On the rock the lens is at her eyes a little back from it, so the stone and her hands are in front of them. Eased in
       // and out (W.cl), so taking hold and standing up are no cut.
       if (W.way === 'climb' && CLIFF16.a.on) { const q = CLIFF16.seat(); W.lx = q.ex - L.x; W.ly = q.ey - L.y; W.lz = q.ez - L.z; }

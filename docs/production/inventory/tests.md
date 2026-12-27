@@ -171,7 +171,7 @@
 | [tests/strays-closeup.cjs](../../../tests/strays-closeup.cjs) | 2120 |
 | [tests/stride.cjs](../../../tests/stride.cjs) | 20162 |
 | [tests/strike-pad.cjs](../../../tests/strike-pad.cjs) | 1341 |
-| [tests/strokes.cjs](../../../tests/strokes.cjs) | 10266 |
+| [tests/strokes.cjs](../../../tests/strokes.cjs) | 11042 |
 | [tests/supper-controller.cjs](../../../tests/supper-controller.cjs) | 9040 |
 | [tests/supper-ground.cjs](../../../tests/supper-ground.cjs) | 25193 |
 | [tests/supper-skip.cjs](../../../tests/supper-skip.cjs) | 399 |

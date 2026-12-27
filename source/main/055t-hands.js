@@ -550,7 +550,9 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     const g = pz.k === 'grip' ? pz.g : null; let solved = null, fr;
     if (pz.k === 'grip') solved = solveGrip(g || { id: 'bare', yc: 0, r: [[-1, .018], [1, .018]] }, S, th); else if (pz.k === 'fist') solved = solveFist(S, th);
     if (g && !g.id) for (const k in GRIPS) GRIPS[k].id = k;
-    if (pz.swim && job.el) { const el = job.el, Fh = nrm(scl(el, -1)), pull = typeof SW119 !== 'undefined' && SW119.mode !== 'tread' ? clamp01(Math.sin((SW119.ph || 0) * Math.PI * 2) * .5 + .5) : .3;
+    const own16 = pz.swim && HH.strokes16?.own?.[side > 0 ? 1 : 0];
+    if (own16?.on) { const Fh = nrm(own16.F), Dh = orth(nrm(own16.D), Fh); fr = { O: ma(G.p, Fh, -.02 * S), L: scl(crs(Fh, Dh), side), F: Fh, D: Dh }; }   /* the stroke says how the hand lies (055zzzzzz7) */
+    else if (pz.swim && job.el) { const el = job.el, Fh = nrm(scl(el, -1)), pull = typeof SW119 !== 'undefined' && SW119.mode !== 'tread' ? clamp01(Math.sin((SW119.ph || 0) * Math.PI * 2) * .5 + .5) : .3;
       const Dh = orth(nrm([-side * .45 * pull, 1, .12]), Fh); let Lh = nrm(crs(Fh, Dh)); if (Lh[0] * side > 0) Lh = scl(Lh, -1); fr = { O: ma(G.p, Fh, -.055 * S), L: Lh, F: Fh, D: Dh }; }
     else { const ca = Math.cos(GA), sa = Math.sin(GA), R = G.R, toC = v => { const x = v[0] * side; return [R[0][0] * x + R[1][0] * v[1] + R[2][0] * v[2], R[0][1] * x + R[1][1] * v[1] + R[2][1] * v[2], R[0][2] * x + R[1][2] * v[1] + R[2][2] * v[2]]; };
       const gs = pz.k === 'grip' ? solved : null, tpc = gs ? gs.tpc : .0128 * S, r0 = gs ? gs.r0 : .011, yc = gs ? gs.yc : 0, vc = GVC * S;

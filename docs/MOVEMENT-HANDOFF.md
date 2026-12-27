@@ -4,7 +4,7 @@ Handed over 25 Dec 2026, about 05:00 UTC, unfinished, because Jessie asked: "Sta
 it's unfinished. Just put it onto the side branch with instructions for another agent to take over your work."
 
 - **Branch: `claude/kind-turing-ar6khu`.** Everything is on it, joined and built. `main` was merged in at `4ba966b`.
-- **`main` holds only the finished first half of the start fix** (`f35e3f1`: a new Story starts as Lisuna). Nothing else below is on `main`.
+- **`main` holds only the finished first half of the start fix** (`f35e3f1`: a new Story starts as Lisuna) and the tide fix (`b5ba9939`).
 - Read `CLAUDE.md`, then this page, then only the notes you need (list at the end). Search the code for the quoted names; line numbers drift.
 
 ## 1. What Jessie asked for, newest first
@@ -20,8 +20,8 @@ it's unfinished. Just put it onto the side branch with instructions for another 
 | "when I start the game, it starts as Mateo again" | Main cause live on `main`. Second cause fixed here. Section 5 |
 | "the hands are like black" | Never reproduced. Section 5 |
 | "remember to test with the controller" | Every piece, on the virtual Xbox controller |
-| "improve the swimming ... where it's lacking the most", "Improve the water physics as well" | Not started. Research in part. Section 7 |
-| "level up ... the pale one animations", "the punching animations and also the stabbing animations", "when you're cutting the people open to offer to the pale ones ... use that animation for when you're eating people like for the cure" | Not started. Research in part. Section 7 |
+| "improve the swimming ... where it's lacking the most", "Improve the water physics as well" | The tide fix is on `main`; strokes, first person and ripples built, in test (27 Dec). Section 7b |
+| "level up ... the pale one animations", "the punching animations and also the stabbing animations", "when you're cutting the people open to offer to the pale ones ... use that animation for when you're eating people like for the cure" | The tide fix is on `main`; strokes, first person and ripples built, in test (27 Dec). Section 7b |
 
 Jessie wants pieces built side by side and each finished piece on `main` at once: "Literally anything. Don't wait for everything."
 Nothing here has passed that bar yet except the start fix, so none of the rest was pushed to `main`.
@@ -100,14 +100,30 @@ contact (feet do not slide or sink, hands rest on something or hang, nothing pas
 ## 7. Not started
 
 Research so far is in `docs/research/movement/*-unfinished.md`.
-- **Swimming.** Treading water, the body sits wholly under the drawn surface with the arms straight out; the breaststroke has no whip kick; half of the crawl stroke is missing. Likely cause of the first: the tide moves the drawn sea but not the swimmer. Plan: one shared height of the water for the sea, swimmers, waders,
-  canoes, things and the dead; a full crawl with recovery and roll; a real breaststroke; an eggbeater kick when treading; loose cloth. Keilan word for swim: `tiva`. Code: `038` (`SW119`), `040` (`pk119WaterOut`, `swimIn`).
+- **Swimming and water: started 27 Dec, see section 7b.** Still open there: canoes and things afloat, the dead in the water, loose cloth, spoken lines, the Keilan word for swim (`tiva`).
 - **The water.** Same shared surface; wind and season from `WEB16`; floating bodies tied to `ROT16`. Splashes are too white at night.
 - **Pale Ones.** `055zi-pale-performance.js` plays Jessie's takes in straight lines at 15 a second: sample them smoothly, add weight and the late head. Clips `055zh`, `055zhb`, `055zhc`, `055zhd`. Tests pin code: `tests/pale-performance.cjs`.
 - **Punching and stabbing.** `039`:796 to 1014 (`an119Def`), `040`:340 to 430 and 928 to 1000 (`OL119_STAB`). `tests/encounter-motion.cjs` cuts the text between `const AN119 =` and `/* ---------- the clips`, and between `an119Def('stab',` and `/* ---------- 4. the lasso`.
   Order hips, chest, upper arm, forearm, fist, each 30 to 50 ms after the last; no slowing before contact.
 - **Preparing remains, and eating for the cure.** `055zl-pale-feeding.js` (`prepare`, `startAct`, `phCut`), `055zzzzm-eaten-alive.js`. Its red edge, B to stop and the black screen follow Jessie's own reference and must stay. Jessie on the cure: "They have to eat the whole person ... not just drink a little bit of blood."
 - No punch, stab or swimming recording by Jessie exists in the repo, and the raw videos cannot be reached. What was used is the baked data (`docs/production/animation.md`, `docs/production/mocap.md`).
+
+## 7b. Swimming: `055zzzzzz6-one-sea.js` (`HH.oneSea16`), `055zzzzzz7-strokes.js` (`HH.strokes16`)
+**What was lacking** (Jessie asked twice): the tide moved the drawn sea but not the swimmer, so at low water the body hung up to 92 cm over it; the head
+was bowed under; the arms were sticks and the knees hardly bent; one stroke took .6 s; splashes were white balls and circles on the glass of the screen,
+as bright by night as by day; in first person the two hands met inside each other.
+
+- **One sea** is on `main` (27 Dec). Everything that asks for the height of the water gets the drawn height. Lisuna's landing keeps the height it was built for.
+- **Strokes.** The body is posed from the water: it hangs from the surface by its shoulders and leans about its hips. Each arm is a table of wrist, elbow,
+  palm and finger directions in the water's own axes (`OVER`, `BREAST`, `PULLOUT`), solved by `HH.stand16.handAt`; the legs are `FROG` or a kick that runs
+  from hip to knee to ankle. Change over between strokes takes .62 s. The stroke sets the speed (`PACE`) and the speed surges with it.
+  - Mateo: breaststroke with the head up; arm over arm with the head up when he hurries (L3). [S] what Europeans of his time swam.
+  - Lisuna's people: arm over arm, shoulders rolling 100 degrees, a breath to the side, a look ahead every sixth stroke; circling legs when treading.
+  - Hiding from the men (her landing): breaststroke, nothing over the water but her head. Any cast member swims with `swimmer16: { mode, ph, t, s, native, tilt }`.
+- **First person** (`sw119Arms` wrapped): the same tables measured from the eye. Under water the arms reach where the player looks.
+- **Water** (`stir`, `spray`): ripples are slopes on the sea that bend the sky's picture; foam where air was beaten in; drops lit by the sky. `HH.strokes16.stir(x, z, height, foam)`
+  can be called for anything that touches the sea.
+- See it without a browser: `tools/animation/painter/swim.cjs`. Test: `tests/strokes.cjs`, pictures in `qa/strokes/`.
 
 ## 8. Tests of the joined build
 

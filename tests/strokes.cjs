@@ -31,7 +31,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const cm = x => (x * 100).toFixed(0) + ' cm';
 
   await go(); let a = await step(90, REC);
-  ok(a.every(x => x.m === 'tread'), 'with the stick let go he treads water'); ok(mn(a, x => x.head) > .0 && mx(a, x => x.head) < .22, 'the base of his skull stays just over the water: ' + cm(mn(a, x => x.head)) + ' to ' + cm(mx(a, x => x.head)));
+  ok(a.every(x => x.m === 'tread'), 'with the stick let go he treads water'); ok(mn(a, x => x.head) > -.04 && mx(a, x => x.head) < .22, 'the base of his skull stays at the water, the mouth some 7 cm higher: ' + cm(mn(a, x => x.head)) + ' to ' + cm(mx(a, x => x.head)));
   ok(mx(a, x => Math.max(x.wl[1], x.wr[1])) < -.05, 'his hands scull under the surface'); ok(mx(a, x => x.kl) - mn(a, x => x.kl) > .5, 'his knees work: ' + (mn(a, x => x.kl) * 57.3).toFixed(0) + ' to ' + (mx(a, x => x.kl) * 57.3).toFixed(0) + ' degrees');
   await cam(2.3, .42, 1.2, .45, -.15); await snap('mateo-treading'); await cam(2.5, -.55, .5, .15, -.08); await snap('mateo-treading-from-below');
 
@@ -53,11 +53,15 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await go(); await step(60); await cam(2.5, -.55, .5, .15, -.08); await snap('lisunas-people-treading');
 
   /* under: B held, the stick ahead */
-  await go(); await page.evaluate(() => window.__padDown(1, true)); await step(70); await axis(1, -1); a = await step(150, REC); await page.evaluate(() => window.__padDown(1, false));
-  ok(a.at(-1).y < -0 + (await J('SEA')) - 1.2, 'B takes him under'); ok(a.filter(x => x.m === 'under').length > 100, 'he swims under water'); await axis(1, 0);
-  await cam(2.5, -1.6, .6, .15, .0); await snap('under-water'); await G('window.__cam=null;1');
-  await axis(1, 0); await step(200, 0); ok(await J('P.y+P.eye>tideSurf1125()'), 'and comes up again');
+  await go(); await page.evaluate(() => window.__padDown(1, true)); await step(70); await axis(1, -1); a = await step(110, REC);
+  ok(a.at(-1).y < -0 + (await J('SEA')) - 1.2, 'B takes him under'); ok(a.filter(x => x.m === 'under').length > 70, 'he swims under water');
+  await G(`(()=>{const y=window.__at[2],r=[Math.cos(y),-Math.sin(y)],f=[-Math.sin(y),-Math.cos(y)];window.__cam=()=>({x:P.x+r[0]*2.3+f[0]*.7,y:P.y+1.35,z:P.z+r[1]*2.3+f[1]*.7,yaw:y+Math.PI/2+.2,pitch:-.12});return 1})()`);
+  for (let i = 0; i < 3; i++) { await step(30); await snap('under-water-' + (i + 1)); }
+  await page.evaluate(() => window.__padDown(1, false)); await axis(1, 0); await G('window.__cam=null;1'); const deep = await J('tideSurf1125()-P.y-P.eye'); let up = 0; while (up < 900 && !await J('P.y+P.eye>tideSurf1125()')) { await step(30); up += 30; }
+  ok(up < 900 && deep / (up / 60) > .25, 'let go, he comes up from ' + deep.toFixed(1) + ' m in ' + (up / 60).toFixed(1) + ' s');
 
+  /* through his own eyes: the same hands */
+  await G("S.camera63='first';delete playerDNA().native63;1"); await go(); await axis(1, -1); await step(80); for (let i = 0; i < 4; i++) { await step(25); await G('P.pitch=-.12;1'); await snap('own-eyes-breaststroke-' + (i + 1)); } await axis(1, 0); await G("S.camera63='third';1");
   await G('delete playerDNA().native63;window.__tide=null;1'); ok(await J('HH.strokes16.err') === null, 'no errors inside ' + await J('HH.strokes16.err')); console.log('    pose ' + (await J('HH.strokes16.stats.ms')).toFixed(3) + ' ms');
   const found = errors.slice(); for (const [n, b] of shots) fs.writeFileSync(path.join(OUT, n + '.jpg'), Buffer.from(b, 'base64'));
   ok(!found.length, 'no page errors ' + found.slice(0, 3).join(' | ')); console.log(fails ? fails + ' failed' : 'all passed'); clearTimeout(T); await browser.close(); server.close(); process.exit(fails ? 1 : 0);

@@ -134,10 +134,12 @@ HH.strokes16 = (() => {
   }
   function swimmer(o, dn) {
     if (!live() || !o || o.armsOnly63 || o.viewmodel63 || o.fight || o.pose117 || o.corpse63) return null;
-    if (o.player63) { if (!SW119.swim) return null; const q = ME; q.mode = SW119.mode; q.ph = SW119.ph; q.t = SW119.t; q.cyc = SW119.cyc || 0; q.native = nativeOf(dn); q.s = SW119.surf != null ? SW119.surf - P.y : null; q.pull = SW119.duck > 0 ? ss(0, .2, SW119.duck) : 0; q.tilt = q.pull ? -1.15 : sinkOf(); return q; }
+    if (o.player63) { if (!SW119.swim) return null; const q = ME; q.mode = SW119.mode; q.ph = SW119.ph; q.t = SW119.t; q.cyc = SW119.cyc || 0; q.native = nativeOf(playerDNA()); q.s = SW119.surf != null ? SW119.surf - P.y : null; q.pull = SW119.duck > 0 ? ss(0, .2, SW119.duck) : 0; q.tilt = q.pull ? -1.15 : sinkOf(); return q; }
     return o.swimmer16 || null;
   }
-  let sink = 0; function sinkOf() { return sink; }
+  let sink = 0; function sinkOf() { return sink; } API.tilt = sinkOf;
+  /* where such a body's eyes came out, from its own point: a scene seen through them can put them at the lens */
+  HH.on('drawHumanMesh:after', function (dn, a, b, c, x, y, z, yaw, an, mv, t, o) { const q = o && o.swimmer16; if (!q || !q.eye) return; const B = HU.bones; if (!B) return; q.eye[0] = B[44] + B[36] * .085 - B[40] * .085 - x; q.eye[1] = B[45] + B[37] * .085 - B[41] * .085 - y; q.eye[2] = B[46] + B[38] * .085 - B[42] * .085 - z; q.seen = 1; }, { id: 'strokes16@eyes', owner: 'claudeA', order: 60 });
   const nativeOf = dn => dn && (dn.native63 || /^orig\./.test(String(dn.castId || ''))) ? 1 : 0;
 
   /* ---------- 4. small rotations, as in the standing layer (055zzzzzz3) ---------- */
@@ -263,9 +265,30 @@ HH.strokes16 = (() => {
     if (n) { const u = DRP.u, a = DRP.a; gl.useProgram(DRP.p); enableAttrs(a.aP, a.aK); gl.bindBuffer(gl.ARRAY_BUFFER, db); gl.bufferSubData(gl.ARRAY_BUFFER, 0, DB); gl.vertexAttribPointer(a.aP, 3, gl.FLOAT, false, 20, 0); gl.vertexAttribPointer(a.aK, 2, gl.FLOAT, false, 20, 12); gl.uniformMatrix4fv(u.uVP, false, mVP); gl.uniform1f(u.uH, gl.drawingBufferHeight * .5 * abs(mProj[5])); gl.uniform3f(u.uHor, hor[0], hor[1], hor[2]); gl.uniform3f(u.uSky, top[0], top[1], top[2]); gl.uniform3f(u.uLt, LT[0], LT[1], LT[2]); gl.drawArrays(gl.POINTS, 0, n); }
     gl.depthMask(true); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); if (!wasB) gl.disable(gl.BLEND); if (wasC) gl.enable(gl.CULL_FACE);
   }
-  /* seen from outside, the body is drawn late and the water over it later still: the ripples go on top of that. Through her own eyes they go down with the sea */
+  /* ---------- 8. through the swimmer's own eyes: the same arms in the same places ----------
+     Before, the first-person hands had a path of their own: they met inside each other in front of the breast, and arm over arm there was
+     often nothing to see. The wrist, the elbow, the palm and the fingers are now the stroke's, measured from the eye; the sea is drawn over
+     whatever is under it. */
+  const HP = [[0, 0, 0], [0, 0, 0]], EL = [[0, 0, 0], [0, 0, 0]], OWN = API.own = [{ on: false, F: [0, 0, 1], D: [0, 1, 0] }, { on: false, F: [0, 0, 1], D: [0, 1, 0] }], FLAT = [[1, 0, 0], [0, 1, 0], [0, 0, 1]], SL = [.42, .32, .22], CF = [.3, .22, .15], SK = [0, 0, 0], MEO = { player63: true }, UA = .285, FA = .265;
+  const VH = [{ p: HP[0], R: FLAT }, { p: HP[1], R: FLAT }]; let ct = 1, st = 0;
+  function toEye(o, vb, x, y0, z0) { const y = y0 * ct + z0 * st, z = z0 * ct - y0 * st, sy = sin(P.yaw), cy = cos(P.yaw), X = cy * x - sy * z, Z = -sy * x - cy * z; o[0] = vb.r[0] * X + vb.r[1] * y + vb.r[2] * Z; o[1] = vb.u[0] * X + vb.u[1] * y + vb.u[2] * Z; o[2] = vb.f[0] * X + vb.f[1] * y + vb.f[2] * Z; return o; }
+  { const old = sw119Arms; sw119Arms = function (vb, sk, amb, fogCol) {
+      if (!live()) { OWN[0].on = OWN[1].on = false; return old.apply(this, arguments); } const dn = playerDNA(), q = swimmer(MEO, dn); if (!q) return; const c = advance(MINE, q, performance.now() / 1000), prone = cos(c[TAU_]); { const w = (1 - cl(c[TOP], 0, 1)) * P.pitch; ct = cos(w); st = sin(w); }   /* under water the arms reach where he looks */
+      gl.clear(gl.DEPTH_BUFFER_BIT); restoreEyes(sk, amb, fogCol); const skin = skinCol(dn), uw = P.headWater ? 1 : 0; SK[0] = skin[0] * (uw ? .75 : 1); SK[1] = skin[1] * (uw ? .88 : 1); SK[2] = skin[2] * (uw ? .95 : 1);
+      for (let s = 0; s < 2; s++) {
+        const at = s * 12, sd = s ? 1 : -1, L = UA + FA;
+        /* between the shoulders, from the eye: below it upright; below and a little behind when he lies with his head up */
+        const sx = sd * (.165 - .03 * c[CL + s]), sy = -.23 + .05 * c[CL + s] + .05 * prone, sz = .02 - .13 * prone + .10 * c[CL + s]; let x = sd * c[at] * L, y = c[at + 1] * L, z = c[at + 2] * L; x -= sx; const d0 = hypot(x, y, z) || 1, dm = L * .985, k = d0 > dm ? dm / d0 : 1; x *= k; y *= k; z *= k; const d = d0 * k, ux = x / d, uy = y / d, uz = z / d;
+        const m = (UA * UA - FA * FA + d * d) / (2 * d), h = sqrt(max(0, UA * UA - m * m)); let ex = sd * c[at + 3], ey = c[at + 4], ez = c[at + 5], w = ex * ux + ey * uy + ez * uz; ex -= w * ux; ey -= w * uy; ez -= w * uz; w = hypot(ex, ey, ez) || 1; ex *= h / w; ey *= h / w; ez *= h / w;
+        const H = HP[s], E = EL[s]; toEye(H, vb, sx + x, sy + y, sz + z); toEye(E, vb, sx + ux * m + ex, sy + uy * m + ey, sz + uz * m + ez); E[0] -= H[0]; E[1] -= H[1]; E[2] -= H[2];
+        const O = OWN[s]; toEye(O.F, vb, sd * c[at + 9], c[at + 10], c[at + 11]); toEye(O.D, vb, -sd * c[at + 6], -c[at + 7], -c[at + 8]); O.on = true; if (H[2] < .07 && H[2] + E[2] < .07) { O.on = false; continue; }
+        vmArm(H, sd, E, SK, SL, CF, vb); vmHand105(VH[s], sd, SK, vb); O.on = false; }
+      if (!uw) sw119FilmDraw();
+    }; }
+  function restoreEyes(sk, amb, fogCol) { gl.useProgram(progE.p); enableAttrs(progE.a.aPos, progE.a.aNor); gl.bindBuffer(gl.ARRAY_BUFFER, cubeBuf); gl.vertexAttribPointer(progE.a.aPos, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribPointer(progE.a.aNor, 3, gl.FLOAT, false, 24, 12); gl.uniformMatrix4fv(progE.u.uVP, false, mVP); gl.uniform3f(progE.u.uCam, camEx, camEy, camEz); gl.uniform3fv(progE.u.uSkyCol, sk.sc); gl.uniform1f(progE.u.uSkyLevel, sk.lvl); gl.uniform1f(progE.u.uAmb, amb); gl.uniform1f(progE.u.uSunF, P.headWater ? .55 : 1); gl.uniform1f(progE.u.uBL, 0); setFogU(progE, 200, 400, fogCol); }
+  /* seen from outside, the body is drawn late and the water over it later still: the ripples go on top of that. Through the swimmer's own eyes, over the arms */
   { const old = sw119FilmDraw; sw119FilmDraw = function () { const r = old.apply(this, arguments); try { water(); } catch (e) { fail(e); } return r; }; }
-  HH.on('drawAmbient:after', function () { try { if (SW119.swim && thirdPerson63() && CAMERA63.dist >= .55 && S.viewmodel !== false) return; water(); } catch (e) { fail(e); } }, { id: 'strokes16@water', owner: 'claudeA', order: 41 });
+  HH.on('drawAmbient:after', function () { try { if (SW119.swim && S.viewmodel !== false) return; water(); } catch (e) { fail(e); } }, { id: 'strokes16@water', owner: 'claudeA', order: 41 });
   API.moment = moment; API.stir = stir; API.spray = spray; API.sources = SRC; API.me = ME; API.mine = MINE; API.N = N; try { if (QA102) window.STROKES16 = API; } catch (_) {}
   return API;
 })();
