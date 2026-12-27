@@ -101,6 +101,7 @@ HH.shots16 = (() => {
   // in twelve directions, turned the way it is turned on the island. A juniper bent by the wind is open on one side.
   const NC = 1400, BANDS = 12, SECT = 12, MESHES = 170, PCELL = BANDS * SECT;
   const G = { n: 0, x: new Float32Array(NC), z: new Float32Array(NC), y: new Float32Array(NC), h: new Float32Array(NC), w: new Float32Array(NC), c: new Float32Array(NC), s: new Float32Array(NC), m: new Int16Array(NC), next: new Int16Array(NC), head: new Int16Array(4096), prof: new Float32Array(PCELL * MESHES), names: new Map() };
+  G.head.fill(-1);   // empty until a walk is laid: a list of zeros points at itself, and asking for room then never ended
   const PTOP = new Float32Array(MESHES), PMAX = new Float32Array(MESHES);
   const cell = (x, z) => ((floor(x / 5) & 63) << 6) | (floor(z / 5) & 63), bandOf = v => { const b = floor(sqrt(max(0, v)) * BANDS); return b >= BANDS ? BANDS - 1 : b; };
   const sector = (x, z) => { const a = floor((atan2(z, x) + PI) / TAU * SECT); return a >= SECT ? SECT - 1 : a; };
