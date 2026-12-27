@@ -4,13 +4,17 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
-## Movement, standing, the walking camera, swimming, 27 Dec: IN WORK
+## Movement: walking, running, standing, swimming, wading, 27 Dec · 1.14.14
 
-- Branch `claude/kind-turing-ar6khu`, joined with `main` at `b5ba9939`. **Read `docs/MOVEMENT-HANDOFF.md`**: what Jessie asked, state of each piece, tests, what to do next, what to ask them.
-- In work: how people stand (`HH.stand16`), walking and running (`HH.stride16`, `HH.legcloth16`), shots on Lisuna's mission walks (`HH.shots16`). Closest to ready: every island gives a landing, so no new Story starts as Mateo (`HH.landing16`).
-- New to use at once: `docs/BODY-PHYSICS.md` (how a body moves, in numbers with sources), `tools/animation/painter/` (look at a pose in ten seconds, no browser), `tools/play/` (drive one running game with small scripts).
-- Swimming and wading: the tide fix is on `main`; strokes (`HH.strokes16`) and wading (`HH.wading16`) are built, landing next (handoff, section 7b).
-- Not started: the Pale Ones, punching, stabbing, preparing remains and eating for the cure.
+- **On `main`:** walking and running (`HH.stride16`, `HH.legcloth16`), how people stand (`HH.stand16`), swimming strokes (`HH.strokes16`) and wading (`HH.wading16`). Fires no longer flash the scene white (`037`: the light was multiplied by itself every frame).
+- **Read `docs/MOVEMENT-HANDOFF.md`** for what Jessie asked, the state of each piece, the tests and the next steps.
+- Tools: `docs/BODY-PHYSICS.md` (how a body moves, in numbers with sources), `tools/animation/painter/` (a pose in ten seconds, no browser), `tools/play/` (one running game driven by small scripts).
+- **On the side branch `claude/kind-turing-ar6khu`, in work:** punches and the knife (`HH.blows16`), the mission walking camera (`HH.shots16`). Not started: the Pale Ones, preparing remains and eating for the cure.
+
+## Mateo’s body and linen, 27 Dec · 1.14.13
+
+[Release and test notes](finish-five.md) · [Mateo](../qa/model-sheets/Mateo-model-sheet.png) · [Lisuna](../qa/model-sheets/Lisuna-model-sheet.png). The runtime assets and build tools come from the isolated body patch. Keep Lisuna’s lifting code and the burial changes when integrating faces and hair. See the [work sheet](unfinished-work.md) for current owners.
+
 ## Every island gives Lisuna a landing, 26 Dec: 1.14.12
 
 Jessie, 24 Dec 2026: "when I start the game, it starts as Mateo again ... we literally have the whole first 3 days as Lisuna." On some islands the coastal start found no place for the canoe and the beds, and the player was left in the village as Mateo.

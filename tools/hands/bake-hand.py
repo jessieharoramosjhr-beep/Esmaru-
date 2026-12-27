@@ -4,13 +4,15 @@
     pip install numpy scipy scikit-image fast-simplification xatlas pillow
     python3 tools/hands/bake-hand.py            # writes source/main/055uz-hand-mesh-data.js and game/characters/hands/*.jpg
     python3 tools/hands/bake-hand.py --preview DIR [--quick]
+    python3 tools/hands/bake-hand.py --again [--preview DIR]     # keeps the sculpt that is there: only skin, creases and nails anew (needs numpy, scipy, pillow)
 
 The hand is a signed distance field on the skeleton 055v already uses (measured from Jessie's photos and videos), so the
 fingers, webs, thenar pad and wrist are one skin. It is modelled with the fingers a little apart and a little bent, then
 unposed to the rig's straight bind pose through the same two-bone skinning the game applies. Two sculpts come out of one
 description: `f`, Jessie's own, and `m`, a masculine version (broader palm and joints, thicker fingers, heavier knuckles,
 tendons and veins, squarer tips and nails). Fine skin (creases, knuckle folds, nail edges, palm lines, pores, veins) is a
-height map, so a close-up reads as skin and a far body costs nothing.
+height map, so a close-up reads as skin and a far body costs nothing. The nails of the close hand are plates of their own (plates()):
+curved over the finger, their root and sides sunk under the skin, so the fold round a nail is a real edge, and free at the tip.
 Coordinates: a right hand hanging down, fingers -y, palm toward -x, thumb forward (-z). The left hand is its mirror.
 """
 import argparse, base64, json, os, sys, time
@@ -189,10 +191,11 @@ def curve(P, pts):
 def folds(P, a, c, r, gap, seed):
     """the loose skin over a joint: lines across it, bowed to meet at the sides, no two alike"""
     ring = np.abs(a + (noise(P, 330, seed) - .5) * .0016) + .30 * c * c / r; line = np.cos(ring / gap * np.pi + (noise(P, 700, seed + 9) - .5) * 1.6)
-    line = np.sign(line) * np.abs(line)**.8 * (.25 + .75 * noise(P, 520, seed + 21)); return line * sm(r * 1.05, r * .25, np.hypot(a, c * .75)), ring
+    line = np.where(line < 0, -np.abs(line)**1.7, .45 * line) * (.15 + .85 * noise(P, 520, seed + 21)) * sm(.18, .62, noise(P, 260, seed + 33)); return line * sm(r * 1.05, r * .25, np.hypot(a, c * .75)), ring   # narrow furrows between broad soft folds, broken off here and there
 
 
-def skin(P, N, dg, s):
+def skin(P, N, dg, s, plate=False):
+    """plate: the nails are plates of their own (plates()), so here is only their bed: the furrow and the roll of skin round it"""
     x, y, z = P[:, 0], P[:, 1], P[:, 2]; own = np.argmin(np.stack(dg, 1), 1); dmin = np.min(np.stack(dg, 1), 1)
     palmar = -N[:, 0].copy(); H = np.zeros(len(P)); dark = np.zeros(len(P)); nail = np.zeros(len(P)); red = np.zeros(len(P))
     onfinger = np.zeros(len(P)); g = lambda v, w: np.exp(-(v / w)**2)
@@ -204,15 +207,19 @@ def skin(P, N, dg, s):
             o, d, u, v = FR[f][k]; q = pp - o; a, b, c = q @ d, q @ u, q @ v; r0, r1, L = RAD[f][k], RAD[f][k + 1], PH[f][k]
             pu = nn @ u; inb = sm(-.006, .002, a) * sm(L + .006, L - .002, a); pal += pu * inb; wsum += inb
             onfinger[m] = np.maximum(onfinger[m], near * sm(.2 * L if k == 0 else -1, .5 * L if k == 0 else -.9, a))
-            ps, ds = sm(.05, .55, pu), sm(-.05, -.6, pu); wob = (noise(pp, 420, f + k * 7) - .5) * .0011
+            ps, ds = sm(.05, .55, pu), sm(-.05, -.6, pu); wob = (noise(pp, 170, f + k * 7) - .5) * .0011 + (noise(pp, 420, f + k * 7) - .5) * .0004
             if k == 0 and f:   # the crease where the finger leaves the palm
-                e = a - L * .43 + wob; h -= ps * .00042 * g(e, .00055); dk += ps * g(e, .0010) * .8
+                e = a - L * .43 + wob; h -= ps * .00040 * g(e, .00085); dk += ps * g(e, .0011) * .55
             if k:              # flexion creases under the joint, folds over it
                 for off, w in ((0, 1.), (-.0021 if k == 1 else -.0016, .55 if k == 1 else .3)):
-                    e = a - off + wob; h -= ps * .00040 * w * g(e, .0005); dk += ps * g(e, .0009) * .8 * w
-                rr = r0 * 1.0; fold, ring = folds(pp, a, c, rr, .0013 if k == 1 else .0011, f * 3 + k); amp = .00030 if k == 1 else .00014
-                h += ds * amp * fold; dk += ds * np.clip(-fold, 0, 1) * (.26 if k == 1 else .15); rd += ds * sm(rr * 1.5, rr * .1, ring) * (.42 if k == 1 else .22)
-            if k == 2:
+                    e = a - off + wob; h -= ps * .00038 * w * g(e, .0008); dk += ps * g(e, .0010) * .55 * w
+                rr = r0 * 1.0; fold, ring = folds(pp, a, c, rr, .0013 if k == 1 else .0011, f * 3 + k); amp = .00026 if k == 1 else .00013
+                h += ds * amp * fold; dk += ds * np.clip(-fold, 0, 1) * (.20 if k == 1 else .12); rd += ds * sm(rr * 1.5, rr * .1, ring) * (.42 if k == 1 else .22)
+            if k == 2 and plate:
+                hw, n0, n1, e0, w = nailed(s, f, c); ins = np.minimum((1 - w) * hw, a - e0); back = sm(.10, -.25, pu) * (a > n0 - .006) * sm(n1 + .0004, n1 - .0022, a)
+                h += back * (.00020 * g(ins + .0016, .0009) - .00022 * g(ins + .0002, .00045)); dk += back * .30 * g(ins, .0006); rd += back * .55 * g(ins + .0010, .0014)
+                pad = ps * sm(L * .2, L * .5, a); rd += pad * .55; h += pad * .00004 * np.cos(np.hypot(a - L * .55, c * 1.1) / .00026 * 1.0) * .6
+            elif k == 2:
                 rt = r1 * (s['tip']); hw = rt * s['nail'] * (1.12 if f == 0 else 1.0); n0 = L * (.43 if s['square'] else .40); n1 = L * (.985 if s['nlen'] < 1 else 1.03)
                 w = np.abs(c) / hw; e0 = n0 + (.0016 * (w**2)); top = sm(-.02, -.22, pu)
                 inside = np.minimum(np.minimum((1 - w) * hw, a - e0), n1 - a + .0009 * 0) ; pl = sm(-.00005, .00025, inside) * top
@@ -224,14 +231,14 @@ def skin(P, N, dg, s):
                 h += pad * .00004 * np.cos(np.hypot(a - L * .55, c * 1.1) / .00026 * 1.0) * .6
         H[m] += h; dark[m] += dk; nail[m] = nl; red[m] += rd; pal /= wsum; palmar[m] = palmar[m] * (1 - onfinger[m]) + pal * onfinger[m]
     off = 1 - onfinger; ps, ds = sm(.15, .7, -N[:, 0]) * off, sm(.1, .6, N[:, 0]) * off
-    wob = (noise(P, 260, 3) - .5) * .0016; q = P.copy(); q[:, 0] = 0
+    wob = (noise(P, 110, 3) - .5) * .0020 + (noise(P, 260, 3) - .5) * .0005; q = P.copy(); q[:, 0] = 0
     lines = [([[0, -.078, -.031], [0, -.066, -.020], [0, -.050, -.0085], [0, -.032, -.0035], [0, -.014, -.0045]], .0006, 1.),      # round the thumb pad
              ([[0, -.0765, -.0315], [0, -.069, -.018], [0, -.0615, -.002], [0, -.051, .014], [0, -.0455, .024]], .0005, .85),    # across the middle
              ([[0, -.0905, -.0165], [0, -.0815, -.009], [0, -.0735, .004], [0, -.0675, .019], [0, -.0655, .0335]], .0005, .85),  # under the fingers
              ([[0, -.030, .0015], [0, -.048, .0025], [0, -.066, .0015]], .0003, .35)]
     for pts, depth, w in lines:
         e, at = curve(q + np.stack([wob * 0, wob, wob], 1), pts); fade = sm(0, .1, at) * sm(1, .8, at) * .8 + .2
-        H -= ps * depth * .8 * g(e, .0006) * fade * w; dark += ps * g(e, .0011) * fade * w * .85
+        H -= ps * depth * .8 * g(e, .0009) * fade * w; dark += ps * g(e, .0013) * fade * w * .60
     for yy, w in ((.0035, 1.), (.0085, .6)):   # the wrist's own creases
         e = y - yy + wob + z * z * 3; H -= sm(.1, .6, -N[:, 0]) * .0003 * w * g(e, .0006); dark += sm(.1, .6, -N[:, 0]) * g(e, .001) * .5 * w
     H += ps * .00004 * (noise(P, 900, 9) - .5) * 2
@@ -242,11 +249,72 @@ def skin(P, N, dg, s):
     vein = np.zeros(len(P))
     for pts in ([[0, .012, -.012], [0, -.018, -.013], [0, -.036, -.019], [0, -.056, -.0185], [0, -.074, -.0195]], [[0, -.030, -.017], [0, -.046, -.004], [0, -.062, .0005], [0, -.078, .0005]],
                 [[0, .010, .012], [0, -.020, .013], [0, -.043, .0115], [0, -.060, .0185], [0, -.072, .0185]], [[0, -.043, .0115], [0, -.052, .003], [0, -.062, .0005]]):
-        e, at = curve(q + np.stack([wob * 0, (noise(P, 55, 31) - .5) * .005, (noise(P, 60, 32) - .5) * .006], 1), pts); w = ds * g(e, .0016) * sm(0, .12, at) * sm(1, .85, at); H += s['vein'] * w * (1 - vein); vein = np.maximum(vein, w)
+        e, at = curve(q + np.stack([wob * 0, (noise(P, 55, 31) - .5) * .005, (noise(P, 60, 32) - .5) * .006], 1), pts); w = ds * g(e, .0019) * sm(0, .12, at) * sm(1, .85, at); H += s['vein'] * w * (1 - vein); vein = np.maximum(vein, w)
     # the fine diamond grain on the back, pores
     c1, c2 = np.sin((y * .8 + z * 1.0) * 5200 + noise(P, 500, 5) * 5), np.sin((y * .8 - z * 1.0) * 5000 + noise(P, 480, 6) * 5)
     H += (1 - nail) * sm(.2, -.4, palmar) * .000035 * (np.minimum(c1, c2)) + (1 - nail) * .00003 * (noise(P, 1500, 11) - .5)
     return dict(H=H, dark=np.clip(dark, -1, 1), nail=nail, red=np.clip(red, 0, 1), palmar=palmar, vein=vein)
+
+
+def nailed(s, f, c):
+    """one nail on its finger's last bone: half its width, where it leaves the skin at the root, where it ends, the curve of the root at c across, and how far out c is (1 at the side).
+    A man's thumbnail is 13.6 mm wide and 13.7 long, his index 10.6 and 12.3, 18 men [S: a table read only as a search result, https://pmc.ncbi.nlm.nih.gov/articles/PMC5702813/]"""
+    L, rt = PH[f][2], RAD[f][3] * s['tip']; hw = rt * s['nail'] * (.985 if s['square'] else 1.) * (1.0 if f == 0 else .95); n0 = L * (.45 if s['square'] else .42); n1 = L * (.955 if s['nlen'] < 1 else 1.02); w = np.abs(c) / hw; return hw, n0, n1, n0 + .0019 * w**3, w
+
+
+def plates(m, s, rect, size):
+    """five nails, laid on the finished hand: a plate a quarter of a millimetre above the bed, more bent across than the finger, its sides and root under the skin, its end free and as thick as a nail is.
+    rect: where in the picture their own small picture lies"""
+    A, B_ = 11, 13; out = {k: [] for k in ('P', 'PN', 'b', 'b2', 'w', 'uv', 'F', 'pal', 'dark', 'nail', 'red')}; n = len(m['P'])
+    for f in range(5):
+        o, d, u, v = FR[f][2]; cs = np.sin(np.linspace(-1, 1, B_) * np.pi / 2 * .97) / np.sin(np.pi / 2 * .97)
+        hw, n0, n1, _, _ = nailed(s, f, np.zeros(1)); up = -u; tri3 = m['P'][m['F'][:len(m['F'])]]; tri3 = tri3[np.linalg.norm(tri3.mean(1) - (o + d * PH[f][2] * .6), axis=1) < .020]; X0, E1, E2 = tri3[:, 0], tri3[:, 1] - tri3[:, 0], tri3[:, 2] - tri3[:, 0]; NT = np.cross(E1, E2); fr = np.abs(NT @ up) > 1e-12; X0, E1, E2, NT = X0[fr], E1[fr], E2[fr], NT[fr]
+        def flesh(a, c):   # how high the finger stands there, above its bone
+            q = o + np.outer(a, d) + np.outer(c, v); t = np.full(len(a), RAD[f][2] * 1.9)
+            for _ in range(40): t = t - np.clip(body(q + np.outer(t, up), s), -.0006, .0012) * .9
+            # what is drawn is the net of triangles, not the smooth form it was cut from: a nail has to clear that
+            w = q[:, None] - X0; det = -(NT @ up); u1 = np.einsum('ijk,jk->ij', w, np.cross(E2, -up)[:, :]) / det; v1 = np.einsum('ijk,jk->ij', w, np.cross(-up, E1)) / det; h = np.einsum('ijk,jk->ij', w, NT) / det; ok = (u1 >= -1e-3) & (v1 >= -1e-3) & (u1 + v1 <= 1.001) & (h < .03) & (h > -.03); hit = np.where(ok, h, -9.).max(1); return np.maximum(t, hit)
+        aa = np.linspace(n0 - .002, L_ - RAD[f][3] * .30, 9) if (L_ := PH[f][2]) else None; cf = np.polyfit(aa, flesh(aa, aa * 0), 2); cf[0] = min(cf[0], -2.)      # the line down its middle: always a little hollow-side down
+        rows = np.r_[np.linspace(-.0014, .0014, 4), np.linspace(.0014, 1, A - 3)[1:]]; Q = np.zeros((A + 2, B_, 3)); W = np.abs(cs); tv = np.zeros((A + 2, B_, 2))
+        for i in range(A):
+            c = cs * hw; end = n1 - (.0027 * W**3.2 if s['square'] else .0040 * W**2.4); a0 = n0 + .0019 * W**3
+            a = a0 + rows[i] if i < 4 else a0 + .0014 + (end - a0 - .0014) * (i - 3) / (A - 4); mid = np.polyval(cf, a); lim = min(n1 * .94, L_ - RAD[f][3] * .55)
+            am = np.full(B_, min(a[B_ // 2], lim)); under = flesh(np.minimum(a, lim), cs * hw); sl, sr = flesh(am[:1], np.array([-hw]))[0] - .00022, flesh(am[:1], np.array([hw]))[0] - .00022; root = sm(-.0002, .0011, a - a0); top = mid + .00026 * root - .00065 * sm(.0004, -.0014, a - a0)
+            # from the middle down to each side, no two sides alike, as flat across as it must be to stand clear of the flesh between them
+            for e in np.arange(2.0, 7.1, .25):
+                t = top - np.where(cs < 0, top[B_ // 2] - sl, top[B_ // 2] - sr).clip(.0003) * W**e; low = (under + .00016 - t)[(W < .965)]
+                if low.max() < 0 or i < 3: break
+            t = np.where((W < .965) & (i >= 4) | (W < .72) & (i == 3), np.maximum(t, under + .00016), t if i in (3, 4) else np.minimum(t, under - (.00050 if i < 2 else .00012)))      # its outline is the edge of the plate itself, not where two surfaces happen to cross
+            Q[i] = o + np.outer(a, d) + np.outer(c, v) + np.outer(t, up); tv[i] = np.stack([(cs + 1) / 2, np.clip((a - n0) / (n1 - n0), 0, 1)], 1)
+        Q[A] = Q[A - 1] - .00050 * up - .0001 * d; tv[A] = tv[A - 1]; Q[A + 1] = Q[A] - .0022 * d - .0003 * up; tv[A + 1] = tv[A] * [1, 1]      # the end is as thick as a nail, and hollow under it
+        gi, gj = np.gradient(Q, axis=0), np.gradient(Q, axis=1); N = np.cross(gi, gj); N /= np.linalg.norm(N, axis=2, keepdims=True) + 1e-12; N *= np.where((N * up).sum(2, keepdims=True) < 0, -1, 1)
+        N[A - 1] = N[A - 2] * .8 + d * .2; N[A] = d * .9 + up * .2; N[A + 1] = d * .3 - up; N /= np.linalg.norm(N, axis=2, keepdims=True); R_, C_ = A + 2, B_; at = n + sum(len(p) for p in out['P'])
+        ii, jj = np.meshgrid(np.arange(R_ - 1), np.arange(C_ - 1), indexing='ij'); q0 = (at + ii * C_ + jj).ravel(); q = np.stack([q0, q0 + 1, q0 + C_, q0 + 1, q0 + C_ + 1, q0 + C_], 1).reshape(-1, 3)
+        PP, NN = Q.reshape(-1, 3), N.reshape(-1, 3); allP = np.concatenate([m['P'], *out['P'], PP]); fn = np.cross(allP[q[:, 1]] - allP[q[:, 0]], allP[q[:, 2]] - allP[q[:, 0]]); NA = np.concatenate([m['PN'], *out['PN'], NN]); q = np.where(((fn * NA[q].sum(1)).sum(1) < 0)[:, None], q[:, ::-1], q)
+        k = len(PP); x0, y0, w0 = rect; uv = (np.array([x0, y0]) + 1.5 + tv.reshape(-1, 2) * (w0 - 3)) / size
+        for key, val in (('P', PP), ('PN', NN), ('b', np.full(k, 2 + f * 3 + 2)), ('b2', np.full(k, 2 + f * 3 + 2)), ('w', np.zeros(k)), ('uv', uv), ('F', q), ('pal', np.zeros(k)), ('dark', np.zeros(k)), ('nail', np.ones(k)), ('red', np.zeros(k))): out[key].append(val)
+    c = {k: np.concatenate(v) for k, v in out.items()}; V, N = unpose(c['P'], c['PN'], c['b'], c['b2'], c['w']); m['base'] = [n, len(m['F'])]
+    for k in ('P', 'PN', 'b', 'b2', 'w', 'uv', 'F'): m[k] = np.concatenate([m[k], c[k]])
+    m['V'], m['N'] = np.concatenate([m['V'], V]), np.concatenate([m['N'], N])
+    for k, q in (('palmar', 'pal'), ('dark', 'dark'), ('nail', 'nail'), ('red', 'red')): m['k'][k] = np.concatenate([m['k'][k], c[q]])
+    return m
+
+
+def free_square(cov):
+    """the largest square of the picture no skin uses, with a little room round it: the nails' own small picture goes there"""
+    size = len(cov); S = np.zeros((size + 1, size + 1), int)
+    for y in range(size):
+        for x in np.where(~cov[y])[0]: S[y + 1, x + 1] = 1 + min(S[y, x + 1], S[y + 1, x], S[y, x])
+    w = S.max(); y, x = np.unravel_index(S.argmax(), S.shape); return int(x - w + 3), int(y - w + 3), int(min(w - 6, 96))
+
+
+def nail_picture(w, s):
+    """tone, height, mask: a pale half moon at the root, pink over the bed, a paler rim where it leaves the bed, then the free end, worn and not quite clean; fine ridges along it"""
+    r = np.random.default_rng(5); y, x = np.mgrid[0:w, 0:w] / (w - 1.); c = np.abs(x - .5) * 2; from scipy.ndimage import gaussian_filter
+    grow = gaussian_filter(r.normal(size=(w, w)), (w * .25, w * .012)); grow /= grow.std(); soft = gaussian_filter(r.normal(size=(w, w)), w * .10); soft /= soft.std(); free = .87 - .045 * c**2 + .012 * soft if s['square'] else .80 - .05 * c**2 + .008 * soft
+    moon = sm(.03, -.03, y - (.24 - .24 * c**2 * 1.5)); edge = sm(-.012, .012, y - free); line = np.exp(-((y - free + .02) / .022)**2)
+    tone = .64 + .030 * soft + .010 * grow + .16 * moon - .08 * sm(.72, 1, c) - .09 * sm(.10, .0, y) - (.16 if s['square'] else .05) * edge * sm(.012, .05, y - free + .03 * soft) * (.6 + .4 * soft).clip(0, 1.4) + .05 * line; mask = .76 + .10 * moon + .17 * edge
+    return np.stack([tone.clip(0, 1), (.55 + .010 * grow * .5).clip(0, 1), mask.clip(0, 1)], 2)
 
 
 def grad(P, fn, e=2.5e-4):
@@ -354,12 +422,14 @@ def finish(v, f, N, s):
     _, dg, _ = body(v, s, True); b, b2, w = relax(f, *weights(v, dg)); V, n = unpose(v, N, b, b2, w); k = skin(v, N, dg, s); return dict(V=V, F=f, N=n, b=b, b2=b2, w=w, k=k, P=v, PN=N)
 
 
-def bake_map(m, s, size):
+def bake_map(m, s, size, old=None):
     """height and masks at every texel, evaluated on the sculpted surface itself"""
-    import xatlas
-    vm, idx, uv = xatlas.parametrize(m['P'].astype(np.float32), m['F'].astype(np.uint32), m['PN'].astype(np.float32))
-    for k in ('V', 'N', 'b', 'b2', 'w', 'P', 'PN'): m[k] = m[k][vm]
-    m['k'] = {k: v[vm] for k, v in m['k'].items()}; m['F'] = idx.astype(int); m['uv'] = uv
+    if 'uv' not in m:
+        import xatlas
+        vm, idx, uv = xatlas.parametrize(m['P'].astype(np.float32), m['F'].astype(np.uint32), m['PN'].astype(np.float32))
+        for k in ('V', 'N', 'b', 'b2', 'w', 'P', 'PN'): m[k] = m[k][vm]
+        m['k'] = {k: v[vm] for k, v in m['k'].items()}; m['F'] = idx.astype(int); m['uv'] = uv
+    uv = m['uv']
     pos = np.zeros((size, size, 3)); nor = np.zeros((size, size, 3)); cov = np.zeros((size, size), bool); U = uv * size - .5
     for t in m['F']:
         p = U[t]; x0, y0 = np.maximum(np.floor(p.min(0)).astype(int) - 1, 0); x1, y1 = np.minimum(np.ceil(p.max(0)).astype(int) + 2, size)
@@ -368,15 +438,18 @@ def bake_map(m, s, size):
         q = np.linalg.inv(A) @ np.stack([X.ravel() - p[2, 0], Y.ravel() - p[2, 1]]); B = np.stack([q[0], q[1], 1 - q[0] - q[1]], 1); e = -.75 / max(np.sqrt(abs(det)), 1.)
         ok = (B > min(e, -.02)).all(1); xs, ys, B = X.ravel()[ok], Y.ravel()[ok], B[ok]; new = ~cov[ys, xs] | (B > 0).all(1)
         xs, ys, B = xs[new], ys[new], B[new]; pos[ys, xs] = B @ m['P'][t]; nor[ys, xs] = B @ m['PN'][t]; cov[ys, xs] = True
+    if old is not None: rect = free_square(cov); old[rect[1]:rect[1] + rect[2], rect[0]:rect[0] + rect[2]] = nail_picture(rect[2], s); plates(m, s, rect, size); return old      # only the nails anew
     P = pos[cov]; N = nor[cov]
     for _ in range(2):
         N = grad(P, lambda q: body(q, s)); P = P - N * np.clip(body(P, s), -.001, .001)[:, None]
-    _, dg, _ = body(P, s, True); k = skin(P, N, dg, s); out = np.zeros((size, size, 3))
-    out[cov, 0] = np.clip(.5 + .5 * sm(.0, .75, k['palmar']) - .42 * np.clip(k['dark'], -1, 1) * 1.0, 0, 1)     # tone: back .5, palm 1, creases lower
+    _, dg, _ = body(P, s, True); k = skin(P, N, dg, s, True); out = np.zeros((size, size, 3))
+    out[cov, 0] = np.clip(.5 + .5 * sm(.0, .75, k['palmar']) - .42 * np.clip(k['dark'], -1, 1) - .035 * k['vein'], 0, 1)     # tone: back .5, palm 1, creases lower
     out[cov, 1] = np.clip(.55 + k['H'] / .0022, 0, 1)                                                             # height, 2.2 mm full scale
     out[cov, 2] = np.where(k['nail'] > .5, .78 + .22 * np.clip(-k['dark'], 0, 1), .46 * k['red'] * (1 - k['vein'] * .0))
     from scipy.ndimage import distance_transform_edt
-    i = distance_transform_edt(~cov, return_distances=False, return_indices=True); return out[i[0], i[1]]
+    i = distance_transform_edt(~cov, return_distances=False, return_indices=True); out = out[i[0], i[1]]
+    rect = free_square(cov); w0 = rect[2]; print('   nails in the picture at', rect); out[rect[1]:rect[1] + w0, rect[0]:rect[0] + w0] = nail_picture(w0, s)
+    plates(m, s, rect, size); return out
 
 
 # ---------- a small picture of it, for the eye ----------
@@ -425,7 +498,24 @@ def pack(m):
     n = len(m['V']); q = lambda a, d: np.asarray(a).astype(d).tobytes(); k = m['k']
     cols = np.stack([sm(0, .75, k['palmar']), np.clip(k['dark'] * .5 + .5, 0, 1), k['nail'], k['red']], 1)
     raw = q(np.round(m['V'] / 1e-5), '<i2') + (q(np.round(m['uv'] * 65535), '<u2') if 'uv' in m else b'') + q(m['F'].ravel(), '<u2') + q(np.round(m['N'] * 127), 'i1') + q(np.round(cols * 255), 'u1') + q(m['b'], 'u1') + q(m['b2'], 'u1') + q(np.round(m['w'] * 255), 'u1')
-    return dict(n=n, t=len(m['F']), uv=int('uv' in m), d=base64.b64encode(raw).decode())
+    return dict(n=n, t=len(m['F']), uv=int('uv' in m), **({'base': m['base']} if 'base' in m else {}), d=base64.b64encode(raw).decode())
+
+
+def back(d, s):
+    """a hand as it lies in the game's file: its close size without its nails, in the pose it was modelled in"""
+    raw = base64.b64decode(d['d']); n, t = d['n'], d['t']; o = 0
+    def cut(c, k, ty): nonlocal o; a = np.frombuffer(raw, ty, c * k, o).reshape(c, k) if k > 1 else np.frombuffer(raw, ty, c, o); o += a.nbytes; return a
+    V = cut(n, 3, '<i2') * 1e-5; uv = cut(n, 2, '<u2') / 65535; F = cut(t, 3, '<u2').astype(int); N = cut(n, 3, 'i1') / 127; cut(n, 4, 'u1'); b, b2 = cut(n, 1, 'u1').astype(int), cut(n, 1, 'u1').astype(int); w = cut(n, 1, 'u1') / 255; n, t = d.get('base', [n, t])
+    m = dict(V=V[:n], uv=uv[:n], F=F[:t], N=N[:n], b=b[:n], b2=b2[:n], w=w[:n]); m['P'], m['PN'] = pose_pts(m['V'], m['b'], m['b2'], m['w'], R0, T0, m['N']); _, dg, _ = body(m['P'], s, True); m['k'] = skin(m['P'], m['PN'], dg, s, True); return m
+
+
+def again(preview, nails=False):
+    from PIL import Image
+    path = f'{ROOT}/source/main/055uz-hand-mesh-data.js'; t = open(path).read(); a = t.index('= {') + 2; D = json.loads(t[a:t.rindex(';')])
+    for key in 'fm':
+        s = SEX[key]; m = back(D[key][0], s); pic = f'{ROOT}/game/characters/hands/{key}.jpg'; tex = bake_map(m, s, 1024, np.asarray(Image.open(pic)).astype(float) / 255 if nails else None); Image.fromarray(np.round(tex * 255).astype(np.uint8)).save(f'{ROOT}/game/characters/hands/{key}.jpg', quality=88, subsampling=0); D[key][0] = pack(m); print(key, m['base'], '->', len(m['V']), len(m['F']), flush=True)
+        if preview: os.makedirs(preview, exist_ok=True); sheet(m, tex, f'{preview}/hand-{key}-0.jpg')
+    open(path, 'w').write(t[:a] + json.dumps(D, separators=(',', ':')) + ';\n')
 
 
 def one(job):
@@ -444,7 +534,8 @@ def one(job):
 
 def main():
     from multiprocessing import Pool
-    ap = argparse.ArgumentParser(); ap.add_argument('--preview'); ap.add_argument('--quick', action='store_true', help='rough, pictures only'); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--preview'); ap.add_argument('--quick', action='store_true', help='rough, pictures only'); ap.add_argument('--again', action='store_true', help='the sculpt stays: skin and nails anew'); ap.add_argument('--nails', action='store_true', help='only the nails anew'); a = ap.parse_args()
+    if a.again or a.nails: return again(a.preview, a.nails)
     with Pool(2) as p: data = dict(p.map(one, [(k, a.preview, a.quick, .0014 if a.quick else .0010, 512 if a.quick else 1024) for k in 'fm']))
     if a.quick: return
     with open(f'{ROOT}/source/main/055uz-hand-mesh-data.js', 'w') as o:

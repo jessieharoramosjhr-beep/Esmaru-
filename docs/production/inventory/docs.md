@@ -20,7 +20,7 @@
 | [docs/CINEMATIC-EMOTION.md](../../CINEMATIC-EMOTION.md) | 28028 |
 | [docs/CINEMATIC-PLAY.md](../../CINEMATIC-PLAY.md) | 12299 |
 | [docs/CLIFFS.md](../../CLIFFS.md) | 4164 |
-| [docs/CLOTHING.md](../../CLOTHING.md) | 36521 |
+| [docs/CLOTHING.md](../../CLOTHING.md) | 40396 |
 | [docs/CONTROLLER-FOLLOWUP.md](../../CONTROLLER-FOLLOWUP.md) | 3925 |
 | [docs/CONTROLLER.md](../../CONTROLLER.md) | 11799 |
 | [docs/COOKING.md](../../COOKING.md) | 9348 |
@@ -33,8 +33,8 @@
 | [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 17170 |
 | [docs/HAIR-AND-LOSS.md](../../HAIR-AND-LOSS.md) | 7774 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 188301 |
-| [docs/HANDS.md](../../HANDS.md) | 6581 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 188618 |
+| [docs/HANDS.md](../../HANDS.md) | 8258 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
 | [docs/ISLAND-1495.md](../../ISLAND-1495.md) | 34247 |
@@ -56,9 +56,9 @@
 | [docs/LISUNA-PLAN.md](../../LISUNA-PLAN.md) | 3323 |
 | [docs/LISUNA-VOICE-LINES-HANDOFF.md](../../LISUNA-VOICE-LINES-HANDOFF.md) | 2448 |
 | [docs/LISUNA.md](../../LISUNA.md) | 11958 |
-| [docs/MATEO.md](../../MATEO.md) | 37875 |
+| [docs/MATEO.md](../../MATEO.md) | 39726 |
 | [docs/MISSION-CRAFT.md](../../MISSION-CRAFT.md) | 5649 |
-| [docs/MOVEMENT-HANDOFF.md](../../MOVEMENT-HANDOFF.md) | 21843 |
+| [docs/MOVEMENT-HANDOFF.md](../../MOVEMENT-HANDOFF.md) | 22207 |
 | [docs/MOVEMENT.md](../../MOVEMENT.md) | 12685 |
 | [docs/NIGHT-EYES.md](../../NIGHT-EYES.md) | 8494 |
 | [docs/NIGHT-SCORE.md](../../NIGHT-SCORE.md) | 11261 |
@@ -89,5 +89,5 @@
 | [docs/WORN-PATHS.md](../../WORN-PATHS.md) | 11643 |
 | [docs/WOUNDS.md](../../WOUNDS.md) | 14867 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
-| [docs/finish-five.md](../../finish-five.md) | 2663 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 16280 |
+| [docs/finish-five.md](../../finish-five.md) | 7091 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 15679 |

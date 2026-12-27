@@ -2,7 +2,8 @@
 
 The same skin as their face: one tone and the same slow changes, matched to the head's picture all the way round the neck, so no
 line shows. Browner where the sun reaches, worn at elbows and knees, dust and callus on bare feet, and the neck's own lines.
-  python tools/people/body.py <person.npz> <slug> <folder with skin.png>"""
+Whoever has a `BODY` in cast/<name>.py is painted by paint_body.py instead, with relief of their own; form.npy is the relief that comes with the body.
+  python tools/people/body.py <person.npz> <slug> <folder with skin.png> [form.npy]"""
 import sys, os
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, '..', 'leads'))
 import skin
@@ -11,7 +12,8 @@ g3 = lambda P, c, r: np.exp(-(((P - np.array(c)) / np.array(r)) ** 2).sum(1))
 G = np.array([-1., 1., -1.])
 
 
-def main(me, slug, out, W=2048):
+def main(me, slug, out, form=None, W=2048):
+    if hasattr(skin.CAST.get(slug), 'BODY'): import paint_body; return paint_body.main(me, slug, out, form)      # one of those whose skin is painted finer, with relief of its own
     z = np.load(me, allow_pickle=True); P0, I, UV, N0, ao0, O, nh, seam, wt = z['P'], z['I'], z['UV'], z['N'], z['ao'], z['O'] * G, int(z['nh']), z['seam'], z['W']; L = skin.person(slug); w = skin.WHO[slug]; age, sun = w.get('age', .3), w.get('sun', .7); T = I[(I >= nh).all(1)]; r = np.random.default_rng(L.seed + 5); armw = wt[:, [3, 4, 5, 6, 18, 19, 20, 21]].sum(1)
     im, m = raster(UV, T, W, W, np.concatenate([P0, N0, ao0[:, None], armw[:, None]], 1)); Q = im[m].astype(float); P, N, ao, arm = Q[:, :3], Q[:, 3:6], Q[:, 6], Q[:, 7]; N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-9; x, y, zz = P.T; ax = np.abs(x); Pn = P + L.spread
     blood, pig = noise3(Pn, .011, 1) * .6 + noise3(Pn, .0045, 2) * .4, noise3(Pn, .016, 3) * .5 + noise3(Pn, .0025, 4) * .3 + noise3(Pn, .0011, 5) * .2; col = np.log(lin(L.tone)) + blood[:, None] * [.018, -.030, -.026] + pig[:, None] * [-.020, -.034, -.045] + noise3(Pn, .07, 31)[:, None] * [-.018, -.035, -.045] + [-.035, -.045, -.05]
@@ -43,4 +45,4 @@ def main(me, slug, out, W=2048):
     C = np.zeros((W, W, 3)); C[m] = np.exp(col); Image.fromarray((np.clip(srgb(grow(C, m)), 0, 1) * 255 + .5).astype('u1')).resize((1024, 1024), Image.BOX).save(out + '/body.png'); print('body picture', m.mean().round(2), 'of the square used, mean skin', (srgb(np.exp(col).mean(0)) * 255).round())
 
 
-if __name__ == '__main__': main(*sys.argv[1:4])
+if __name__ == '__main__': main(*sys.argv[1:5])

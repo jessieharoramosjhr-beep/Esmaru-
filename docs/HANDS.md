@@ -76,3 +76,15 @@ The climb uses its own finger shape, `reach` in `FP` (`source/main/055v-body-han
 different, the thumb held away. It was set after reference photographs Jessie supplied of their own arms reaching up. The wrists lean back
 (`w`) and part of the turn is taken in the shoulder (`turn` in the hand table, `source/main/055zzzzw-hand-motion.js`), so the forearm is never
 asked to twist alone.
+
+## Close up (26 Dec 2026)
+- **Nails are plates.** `plates()` in `tools/hands/bake-hand.py` lays five nails on the finished hand (width and length from a table of 18 men, see `docs/research/BODY-ANATOMY.md`, section D), with a small picture of their own in a free corner of
+  the hand's picture. Everybody's hands have them near the camera, first person too; the light mesh has the old tone.
+- **`--again`** keeps the sculpt and bakes only skin and nails anew (about 3 minutes; numpy, scipy, Pillow); **`--nails`** only the nails (under a minute).
+- **The wrist** of a lead without hands of his own (Mateo) is shaped to the real edge of his forearm: `HANDSKIN.rim` reads that edge in 36 steps (how far out, which way it faces, how much of it goes with the hand) and `fit` takes the hand's wrist to it, so it
+  bends as one piece. In the fold of a strongly bent wrist the skin darkens (`vK`). People whose own forearm carries the join (`share`: Lisuna and hers) are as they were.
+- No light comes through a lead's hand any more: in the shade it glowed red.
+- A clock that runs backwards (tests, photographs) no longer swings the wrists away: 055v starts them afresh.
+- **First person (055t, everybody):** the skin of hand and forearm has patches of more and less brown and blood and fine crossed lines, and a finger throws no hard-edged shadow on the hand it grows out of. Mateo alone (`his16`)
+  has the tone of his own hand and the hairs of his forearm and hand (`BODYHAIR16.arm`); an heir keeps his own tone and has no hairs yet.
+- **Still short:** tendons and veins of the back are flatter in the shade than in life, and there are no creases that come and go with the grip.

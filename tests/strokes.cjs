@@ -25,7 +25,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const REC = `(()=>({...window.__j,m:SW119.mode,u:SW119.ph,v:Math.hypot(P.vx,P.vz),y:P.y,ne:HH.strokes16.mine.cur[42],roll:Math.atan2(window.__j.sr[1]-window.__j.sl[1],Math.hypot(window.__j.sr[0]-window.__j.sl[0],window.__j.sr[2]-window.__j.sl[2]))}))()`;
   const go = async () => { await axis(1, 0); await G(`(()=>{const b=window.__at;P.x=b[0];P.z=b[1];P.yaw=b[2];P.y=SEA+.74-1.4;P.vx=P.vy=P.vz=0;P.pitch=0;P.stam=100;P.sprint=false;tod=.42;return 1})()`); await step(50); };
   const shots = []; const cam = (side, up, back, turn, pitch) => G(`(()=>{const y=window.__at[2],r=[Math.cos(y),-Math.sin(y)],f=[-Math.sin(y),-Math.cos(y)];window.__cam=()=>({x:P.x+r[0]*${side}+f[0]*${back},y:tideSurf1125()+${up},z:P.z+r[1]*${side}+f[1]*${back},yaw:y+Math.PI/2+${turn},pitch:${pitch}});return 1})()`);
-  const snap = async name => { await page.evaluate(() => { window.__blind(false); window.__fix111.ev('DR.level=0'); window.__step(1, 60); window.__blind(true); }); shots.push([name, (await page.screenshot({ type: 'jpeg', quality: 84 })).toString('base64')]); };
+  /* four frames, not one: the mirror under the surface is drawn a frame behind, and right after a cut it still shows him from the last camera */
+  const snap = async name => { await page.evaluate(() => { window.__blind(false); window.__fix111.ev('DR.level=0'); window.__step(4, 60); window.__blind(true); }); shots.push([name, (await page.screenshot({ type: 'jpeg', quality: 84 })).toString('base64')]); };
   const mx = (a, f) => Math.max(...a.map(f)), mn = (a, f) => Math.min(...a.map(f)), mean = (a, f) => a.reduce((s, x) => s + f(x), 0) / a.length;
   const leap = a => { let m = 0; for (let i = 1; i < a.length; i++) for (const k of ['wl', 'wr', 'al', 'ar', 'hd']) m = Math.max(m, Math.hypot(...[0, 1, 2].map(j => a[i][k][j] - a[i - 1][k][j]))); return m * 100; };
   const cm = x => (x * 100).toFixed(0) + ' cm';

@@ -10,12 +10,12 @@
 
 | ID | Owner | Work branch or PR | Updated UTC | Last checkpoint and next action |
 |---|---|---|---|---|
-| 07 | Codex | [Landing](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/13) · [Mateo](finish-five.md) | 2026-12-27 01:28 | 03 integrated. Isolate the original body commit, verify the model and capture both sheets. |
 | 08, 01 | Gameplay integration | [PR 12](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/12) | 2026-12-27 01:23 | [Test log](finish-five.md) · 03 and 07 released; that work was paused for Codex to take over. Remaining on this claim: 08, then 01. |
 | 23, 24, D2, D3 | Claude, Lisuna's act and burial | [gameplay/seen-not-told](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/gameplay/seen-not-told) | 2026-12-26 23:50 | The Last Line and burying by hand (16) are live. **23:** every told page of her act is acted, built, being looked at page by page (`tests/acted-pages.cjs`). **24:** blood kept per garment, washing, people asking and the three ways back to a cape are built, being tested (`tests/closet.cjs`). Next: finish the pictures of both, then push each to main. |
-| 02, 05 | Claude, movement and mission camera | [claude/kind-turing-ar6khu](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/claude/kind-turing-ar6khu) | 2026-12-27 01:31 | 26f91104, joined with main (burial, The Last Line) · [handoff](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/claude/kind-turing-ar6khu/docs/MOVEMENT-HANDOFF.md) · hand jump on stopping fixed, `stride player` and `story` pass, `stride people` passes but for a timing limit (corrected) · next: rerun `standing`, land walk, run and standing on main · mission camera stays on the branch: Dara and Home framing, sound error, `walk-shots` test |
-| 18 | Claude, movement and mission camera | [claude/kind-turing-ar6khu](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/claude/kind-turing-ar6khu) | 2026-12-27 01:31 | Tide fix is on main · strokes pass on the pad (`tests/strokes.cjs`) · wading built (`055zzzzzz8-wading.js`: speed by depth, the sea over the legs, rings and drops), `tests/wading.cjs` running · next: land strokes and wading together with 02 · then floating bodies, wet cloth, spoken lines |
-| 19 | Claude, movement and mission camera | [claude/kind-turing-ar6khu](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/claude/kind-turing-ar6khu) | 2026-12-27 01:36 | Started: punches first (order hips, chest, arm, fist; no stop before the blow), then the knife, preparing remains and eating for the cure, the Pale Ones · nothing built yet · next: new clips in a module of their own, seen in the painter, then `tests/blows.cjs` |
+| 02, 05 | Claude, movement and mission camera | [claude/kind-turing-ar6khu](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/claude/kind-turing-ar6khu) | 2026-12-27 03:42 | **02 is live in 1.14.14** (walk, run, standing). Left on 02: Lina stands too low, the old man's tunic sits out like a shelf, a boot heel through a long dress · **05 mission camera** stays on the branch: framing on Dara and Home, the sound error after ten minutes, `tests/walk-shots.cjs` |
+| 18 | Claude, movement and mission camera | [claude/kind-turing-ar6khu](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/claude/kind-turing-ar6khu) | 2026-12-27 03:42 | **Live in 1.14.14:** strokes, treading, diving, wading, swimmer and tide agree · left: floating bodies, loose wet cloth, spoken lines |
+| 19 | Claude, movement and mission camera | [claude/kind-turing-ar6khu](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/claude/kind-turing-ar6khu) | 2026-12-27 03:42 | Punches, kicks and the knife are built on the branch (`055zzzzzz9-blows.js`), being tested with `tests/blows.cjs` · next: preparing remains and eating for the cure, then the Pale Ones |
+| 15 | Heir creator | [cursor/heir-creator-c06c](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/cursor/heir-creator-c06c) | 2026-12-27 03:32 | Photo run reached g08 with no refusals, and g01 eyes, nose, cheeks and jaw crops looked right. At 03:30 UTC the watchman refused one photo, g09 cheeks front (eye 0.11 and lip 0.07). Tightening that crop and retaking it. Still on `becc7a13`; no PR. Next: finish remaining giver photos, extra brows and hair, inspect sheets, then made-draw, creator pad, child heirs, old saves, controller playthrough. [Handoff](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/cursor/heir-creator-c06c/docs/HEIR-CREATOR-HANDOFF.md). |
 
 **Take over one piece at a time.** The [character branch][cast] combines unfinished features and conflicts with newer house and closet work. Never merge it wholesale. The [movement branch][move] also predates newer models. Compare both against main, rebuild the game from source and preserve other agents’ work.
 
@@ -23,17 +23,16 @@
 
 | ID | Task and handoff | State | Next action |
 |---|---|---|---|
-| 01 | [Lisuna’s mourning haircut][cast] §1 | Visual fixes | Show the blade and cut, light the hair menu at night and frame both heads on portrait phones. Rerun all hair-length parts after the camera edits. |
-| 02 | [Walk, run and idle][move] §§2–3 | Diagnose | Reproduce the 8 stride failures away from the boulder and 9 standing failures away from the hearth. Fix remaining motion, heel and tunic clipping. Check [PR #10](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/10). |
+| 01 | [Lisuna’s mourning haircut][cast] §1 | Visual fixes | Show the blade and cut, light the hair menu at night and frame both heads on portrait phones. Rerun all hair-length parts after the camera edits. [Old-save timeout and camera results](finish-five.md). |
+| 02 | [Walk, run and idle][move] §§2–3 | Live in 1.14.14, leftovers | Lina Fen stands too low; the old man's tunic sits out like a shelf; a boot heel comes through a long dress. |
 | 05 | [Mission camera][move] §4 | Incomplete | Trace the non-finite audio value. Fix framing on Dara and Home, film remaining walks and test steering through cuts. Compare the [earlier shots prototype][early] before combining camera work. |
-| 06 | [Character hands][cast] §4 | Failing check | After 07, fix the stray skin point tied to Diego’s missing finger. Preserve [his appearance](DIEGOS-HAND.md). Check forearm streaks and finish `own-hands` and `hands`. |
+| 06 | [Character hands][cast] §4 | Failing check | Fix the stray skin point tied to Diego’s missing finger. Preserve [his appearance](DIEGOS-HAND.md). Check forearm streaks and finish `own-hands` and `hands`. |
 
 ## Work in progress
 
 | ID | Task and handoff | State | Next action |
 |---|---|---|---|
-| 07 | [Mateo’s body, linen and body hair][cast] §2 | In progress | Passed `tests/mateo-body.cjs`, `tests/body-hair.cjs` (root check updated to measure the skin triangle: `0.0 mm`), `tests/mateo-linen.cjs`, `ROWS=8 node tests/mateo-model.cjs lab` and `tests/dragon-tree.cjs` on [`gameplay/finish-five`](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/gameplay/finish-five) (`b5c2b5fd`), with the lab inverse view fixed for night/firelight. Follow-up close-up crops of the coat shoulder/sleeve underside were inspected and looked clean (red confined to doublet, olive-brown cloth/shadow on sleeve underside). Next for Codex: isolate task 07 cleanly onto `main` (keep `main`’s `055zzz7-lisuna-body.js`, which has newer burial/lift changes, and keep unfinished tasks 08 and 01 out), re-verify with release checks, and land on `main`. Playwright 1.66 hit a strict-mode timeout in `tests/wild-arrivals.cjs` where `#screen [data-own16]` matched 3 buttons on the sisters choice screen. Not live on main. |
-| 08 | [Eyes and mouths][cast] §3 | Depends on 07 | Check Mateo’s eyes in reflection, smiling lids, mouth interiors, firelight and darkness. Run Gil’s test. |
+| 08 | [Eyes and mouths][cast] §3 | Ready for review | Check Mateo’s eyes in reflection, smiling lids, mouth interiors, firelight and darkness. Run Gil’s test. |
 | 09 | [Hesa and Tavi][cast] §6 | Separate bundle | Recover `sisters.bundle` from the handoff. Coordinate with 07 on cloth shaders. Inspect hems, seated poses, hands and Mateo’s coat. Recheck both baseline test failures. See D1 for the story. |
 | 10 | [Six crew members][cast] §5 | Heads and measures built | See D4. Rebuild bodies with 07’s tools, then dress Diego, Inés, Battista, Fray Tomás, Samuel and Arkaitz. Check distant models before enabling them. |
 | 11 | [Oswin Reed][cast] · 25 Dec | Integration needed | Restore Oswin’s model selection without duplicating Aulinai’s Pale shader. Check neck movement and run `people-look` with Oswin included. |
@@ -48,8 +47,8 @@
 
 | ID | Task and handoff | Next action |
 |---|---|---|
-| 18 | [Swimming and water][move] §7 | Align tide and swimmer height. Improve treading, crawl, breaststroke, floating bodies and night splashes. |
-| 19 | [Pale and combat movement][move] §7 | Review the existing takes. Work through Pale movement, punches, knife work and feeding as separate passes. |
+| 18 | [Swimming and water][move] §7 | Live in 1.14.14, leftovers | Floating bodies, loose wet cloth, spoken lines in the water. |
+| 19 | [Pale and combat movement][move] §7 | In progress | Punches, kicks and knife built on the branch, in test. Then preparing remains, feeding and the Pale Ones. |
 | 20 | [Caves, terrain, sea and sky][live] | Start with sea-cave light and seams, then the time-cave transition and [approved story cuts](THE-CALLING.md). Check terrain defects on seed 905357006, glare, fog, foam and sky. |
 | 21 | [Mateo’s outfits][cast] §2 | After 07, recut his everyday clothes from the outfit sheet. The lord’s outfit is still planned. |
 | 22 | [Village and beach props][cast] | Replace oversized crates and the pale cube near the well. Check scale against the new models. |
@@ -102,7 +101,8 @@ Copy this line into the claims table and replace the fields.
 
 | ID | Completed UTC | Result and evidence |
 |---|---|---|
-| 03 | 2026-12-27 01:28 | Lisuna wakes on fallback islands · [PR 13](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/13) · [Checks](finish-five.md) |
+| 07 | 2026-12-27 01:58 | [Live on main](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/eb54241a0a30abcbaef4a0ecaee1f978a741fbfe) · Mateo’s model, linen, body hair and [model sheets](finish-five.md) · [60 controller checks](finish-five.md#controller-regression-results--27-dec) |
+| 03 | 2026-12-27 01:28 | [Live on main](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/fcf130425fa0accad3ceaf99fad18129d6e12878) · Lisuna wakes on fallback islands · [PR 13](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/13) · [Checks](finish-five.md) |
 | 04 | 2026-12-26 19:27 | [Live on main](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/231c696a56fafe5923b5b6b793466c03ba9f5c92) · Gil’s skeleton, clothing fit and old saves · [Checks](finish-five.md) |
 | 16 | 2026-12-26 23:50 | Live on main · lift, carry, lay down (Y) or throw (B), three stones in the arms, build, the words, the morning after · all six parts of `tests/bury.cjs` pass on the virtual pad, seed 905357006, pictures in `qa/bury/` · [How it works](BURIAL.md) · not tried on a real phone |
 

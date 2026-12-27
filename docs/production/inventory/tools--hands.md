@@ -4,4 +4,4 @@
 
 | Path | Bytes |
 |---|---:|
-| [tools/hands/bake-hand.py](../../../tools/hands/bake-hand.py) | 31923 |
+| [tools/hands/bake-hand.py](../../../tools/hands/bake-hand.py) | 43155 |

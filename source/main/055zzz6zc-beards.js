@@ -46,8 +46,11 @@ const BEARDLOOK16 = (() => {
   const PX = new Float64Array(3 * 12), WD = t => 1 - .22 * t * t;   /* a tuft: some eight hairs side by side, a little closer at their ends */
   /* every hair cut to today's length. A hair that stops growing at some length (stop) nears it slowly */
   /* and each part of the beard to its own: MM is moustache, chin, cheeks (jaw and throat too). Under half a millimetre there is no hair, only its root in the skin */
-  const MM = new Float32Array(3);
+  const MM = new Float32Array(3), FLESH = new Float32Array(3);
+  /* a fat man's cheeks and throat fill out, a starved one's fall in, and the hairs stand where the skin has gone (ALVARO_BODY.soft, 055zzp; Mateo only). A new number: his shape has changed */
+  const flesh = e => e.name.startsWith('mateo-') && typeof ALVARO_BODY !== 'undefined' && ALVARO_BODY.soft ? ALVARO_BODY.built : 0;
   function build(e, mm, parts) {
+    const fat = e.flesh = flesh(e);
     const most = e.J.mm[1]; for (let i = 0; i < 3; i++) { const v = parts ? cl(parts[i], 0, most) : cl(mm, e.J.mm[0] * .8, most); MM[i] = v < .5 ? 0 : v; e.part[i] = parts ? parts[i] : mm; }
     const t0 = performance.now(), old = gl.getParameter(gl.ARRAY_BUFFER_BINDING);
     for (const [g, third] of [[e.near, 1], [e.far, 3]]) {
@@ -57,6 +60,7 @@ const BEARDLOOK16 = (() => {
         for (let c = 0; c < count; c++) {
           const i = third === 1 ? c : Math.min(q.n - 1, c * third + 1), T = q.stop[i], m = MM[Math.min(2, q.code[i] >> 6)], s = T ? m / Math.sqrt(1 + m * m / (T * T)) / (most / Math.sqrt(1 + most * most / (T * T))) : m / most, code = q.code[i], P = q.p, b = i * R * 3;
           for (let j = 0; j < R; j++) { const f = s * j, k = Math.min(R - 2, Math.floor(f)), w = f - k, o = b + k * 3; PX[j * 3] = (P[o] + (P[o + 3] - P[o]) * w) * sx; PX[j * 3 + 1] = (P[o + 1] + (P[o + 4] - P[o + 1]) * w) * sy; PX[j * 3 + 2] = (P[o + 2] + (P[o + 5] - P[o + 2]) * w) * sz; }
+          if (fat) { FLESH[0] = FLESH[1] = FLESH[2] = 0; ALVARO_BODY.soft(e.lo[0] + PX[0], e.lo[1] + PX[1], e.lo[2] + PX[2], FLESH, 0); for (let j = 0; j < R; j++) for (let k = 0; k < 3; k++) PX[j * 3 + k] += FLESH[k]; }
           const nx = q.nn[i * 3], ny = q.nn[i * 3 + 1], nz = q.nn[i * 3 + 2], a = q.roll[i] / 127 * 1.5, ca = Math.cos(a), sa = Math.sin(a), wide = q.w[i] / 255 * q.wide * (card ? (third > 1 ? 1.75 : .72 + .28 * s) : 1);
           const part = card && third === 1 ? cl(q.w[i] / 255 * 1.3, .2, 1) : 1, from = (1 - part) * (q.lock[i] + 127) / 254;   /* a narrow tuft is a part of the picture, not the whole of it squeezed: fewer hairs, each as thick as any */
           for (let j = 0; j < R; j++) {
@@ -87,7 +91,7 @@ const BEARDLOOK16 = (() => {
     if (w.next && w.next.kind !== kind) { if (w.next.state === 1) free(w.next); else if (w.next.state === 0) w.next.state = -2; w.next = null; }
     if (!(w.now && w.now.kind === kind) && !w.next) w.next = load(name, kind);
     if (w.next && w.next.state === 1) { const old = w.now; w.now = w.next; w.next = null; build(w.now, mm, parts); free(old); }
-    const e = w.now; if (!e || e.state !== 1) return null; if (e.kind === kind && (Math.abs(mm - e.at) > .012 * e.J.mm[1] || moved(e, mm, parts))) build(e, mm, parts); api.kind = e.kind; api.mm = e.at; e.w = w; return e;
+    const e = w.now; if (!e || e.state !== 1) return null; if (e.kind === kind && (Math.abs(mm - e.at) > .012 * e.J.mm[1] || moved(e, mm, parts) || e.flesh !== flesh(e))) build(e, mm, parts); api.kind = e.kind; api.mm = e.at; e.w = w; return e;
   };
   function moved(e, mm, parts) { const d = .012 * e.J.mm[1]; for (let i = 0; i < 3; i++) if (Math.abs((parts ? parts[i] : mm) - e.part[i]) > d) return true; return false; }
   api.drop = function (name) { const w = worn.get(name); if (w) { free(w.now); if (w.next && w.next.state === 1) free(w.next); else if (w.next) w.next.state = -2; worn.delete(name); } };

@@ -115,7 +115,7 @@ function fpBare1214() { return HAND1214.bare ? HAND1214.bare.apply(null, argumen
   const archW = (i, cup) => FING[i].w - cup * [.0016, 0, .0032, .0078][i];
 
   /* ---------- the vertex buffer: position, normal, colour, (occlusion, material, u, v), s ---------- */
-  const ST = 14, MAXV = 6400, VB = new Float32Array(MAXV * ST), CEN = new Float32Array(MAXV * 3), PART = new Uint8Array(MAXV);
+  const ST = 14, MAXV = 7600, VB = new Float32Array(MAXV * ST), CEN = new Float32Array(MAXV * 3), PART = new Uint8Array(MAXV);
   let nv = 0; const grids = [];
   function vput(p, c, col, ao, mat, u, v, s, part) {
     if (nv >= MAXV) return; const o = nv * ST; VB[o] = p[0]; VB[o + 1] = p[1]; VB[o + 2] = p[2]; VB[o + 6] = col[0]; VB[o + 7] = col[1]; VB[o + 8] = col[2];
@@ -309,9 +309,14 @@ uniform sampler2D uHMap;uniform float uHOn;uniform vec3 uHSkin;${typeof BHANDS !
 float ln(float x,float c,float w){float d=(x-c)/w;return exp(-d*d);}
 float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1.,0.)),f.x),mix(hs(i+vec2(0.,1.)),hs(i+vec2(1.,1.)),f.x),f.y);}
-float shad(vec3 p,vec3 L,float pt){float s=1.;for(int i=0;i<14;i++){if(float(i)>=uNC)break;vec4 A=uCaps[i*2];vec4 B4=uCaps[i*2+1];vec3 B=B4.xyz;vec3 d2=B-A.xyz,r0=p-A.xyz;float e=max(dot(d2,d2),1e-8),b=dot(L,d2),c=dot(L,r0),f=dot(d2,r0);if(abs(B4.w-pt)<.5&&length(r0-d2*clamp(f/e,0.,1.))<A.w*1.5)continue;float dn=e-b*b;float t=dn>1e-9?max((b*f-c*e)/dn,0.):0.;float u=clamp((b*t+f)/e,0.,1.);vec3 q=A.xyz+d2*u;t=max(dot(q-p,L),0.);s=min(s,smoothstep(A.w*.88,A.w*1.06,length(p+L*t-q)));}return s;}
+// real skin close to the eye (26 Dec 2026, docs/research/BODY-ANATOMY.md): patches of brown and, apart from them, of blood, from a centimetre down to a pinhead; and the crossed fine lines, a millimetre apart, faded before they could shimmer
+float n2(vec2 p){return vn(p)*2.-1.;}
+float l16(vec2 w){float a=dot(w,vec2(.86,.51))+.55*n2(w*.55)+.2*n2(w*1.7),b=dot(w,vec2(-.42,.91))+.55*n2(w*.55+9.)+.2*n2(w*1.7+5.);return max(1.-abs(fract(a)-.5)*7.,0.)*(.7+.3*n2(w*.3+3.))+max(1.-abs(fract(b)-.5)*7.,0.)*(.7+.3*n2(w*.3+6.));}
+vec3 tone16(vec2 w,float pm){float b=.5*n2(w*.112)+.4*n2(w*.284+3.)+.4*n2(w*.76+7.),r=.5*n2(w*.084+11.)+.4*n2(w*.22+5.)+.35*n2(w*.6+9.);return 1.+(b*(1.-.6*pm))*vec3(-.055,-.085,-.12)+(r*(1.+.5*pm)+.25)*vec3(.004,-.052,-.036);}
+${der ? `vec3 line16(vec2 w,vec3 N,float k,out float c){float f=(1.-smoothstep(.12,.42,length(abs(dFdx(w))+abs(dFdy(w)))))*k,h=f>0.?-l16(w)*f*.000028:0.;c=1.+h*4200.;vec3 px=dFdx(vP),py=dFdy(vP),r1=cross(py,N),r2=cross(N,px);float d=dot(px,r1);return normalize(abs(d)*N-sign(d)*(dFdx(h)*r1+dFdy(h)*r2));}` : ''}
+float shad(vec3 p,vec3 L,float pt){float s=1.;for(int i=0;i<14;i++){if(float(i)>=uNC)break;vec4 A=uCaps[i*2];vec4 B4=uCaps[i*2+1];vec3 B=B4.xyz;vec3 d2=B-A.xyz,r0=p-A.xyz;float e=max(dot(d2,d2),1e-8),b=dot(L,d2),c=dot(L,r0),f=dot(d2,r0);float ds=length(r0-d2*clamp(f/e,0.,1.))/A.w;if(abs(B4.w-pt)<.5&&ds<1.5)continue;float jn=min(B4.w,pt)<.5&&max(B4.w,pt)<5.5?smoothstep(1.15,1.9,ds):1.;float dn=e-b*b;float t=dn>1e-9?max((b*f-c*e)/dn,0.):0.;float u=clamp((b*t+f)/e,0.,1.);vec3 q=A.xyz+d2*u;t=max(dot(q-p,L),0.);s=min(s,mix(1.,smoothstep(A.w*.80,A.w*1.10,length(p+L*t-q)),jn));}return s;}   // jn: a finger throws no hard edge on the hand it grows out of
 void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX.x,u=vX.z,v=vX.w,s=vS;vec3 al=vC;float hd=step(150.,vX.y);if(hd>.5){m=2.;pt=floor(vX.y-199.5);}float skin=1.-step(2.5,m);float spP=18.,spI=.06;
- if(hd>.5){if(uHOn>.5){vec3 q=texture2D(uHMap,vec2(u,v)).rgb;float nl=smoothstep(.55,.72,q.b);al=mix(handTone(uHSkin,q),vC,s);${der ? 'N=handBump(uHMap,vec2(u,v),N,vP,1.-s);' : ''}spP=mix(18.,60.,nl);spI=mix(.06,.30,nl);}}
+ if(hd>.5){if(uHOn>.5){vec3 q=texture2D(uHMap,vec2(u,v)).rgb;float nl=smoothstep(.55,.72,q.b);float pm=smoothstep(.55,.85,q.r)*(1.-s);al=mix(handTone(uHSkin,q),vC,s);vec2 w16=vec2(u,v)*250.;al*=mix(tone16(w16,pm),vec3(1.),nl);${der ? 'N=handBump(uHMap,vec2(u,v),N,vP,1.-s);{float c16;N=line16(w16,N,(1.-pm)*(1.-smoothstep(.1,.5,q.b)),c16);al*=c16;}' : ''}spP=mix(18.,60.,nl);spI=mix(.06,.30,nl);}}
  else if(m<.5){float th=step(9.5,u);float uu=u-10.*th;float pal=smoothstep(-.12,-.55,s),dor=smoothstep(.25,.8,s);
   float cr=(1.-th)*(ln(uu,.40,.016)+.75*ln(uu,.45,.012))+ln(uu,.975,.014)+.85*ln(uu,1.03,.012)+.85*ln(uu,1.975,.014);
   float cu=uu+.035*v*v;float wr=.5+.5*cos(cu*6.2832*26.);float kw=wr*(ln(uu,1.,.065)+.8*ln(uu,2.,.05)+(1.-th)*.5*ln(uu,0.,.07));
@@ -324,7 +329,7 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
   al*=1.-pal*(.3*hrt+.3*hd+.32*lf+.22*wc);al=mix(al,al*vec3(1.05,1.02,.9),pal*cal*.5);
   float td=0.;td+=ln(u,.72,.05)+ln(u,.24,.05)+ln(u,-.26,.05)+ln(u,-.72,.05);al*=1.+dor*.045*td*smoothstep(.25,.85,v);
   al*=.97+.05*vn(vec2(u*14.,v*40.));}
- else if(m<2.5){al*=.97+.05*vn(vec2(u*60.,v*7.));}
+ else if(m<2.5){vec2 w16=vec2(v*21.,u*109.);al*=tone16(w16,0.);${der ? 'float c16;N=line16(w16,N,1.,c16);al*=c16;' : ''}}
  else if(m<3.5){float bed=1.-smoothstep(.97,1.02,u);float lun=(1.-smoothstep(.14,.2,u+.06*v*v))*bed;float cut=1.-smoothstep(.02,.06,u);
   al=mix(vec3(.93,.89,.81),al,bed);al=mix(al,al*1.07+.03,lun*.6);al*=1.-.25*cut;al*=.96+.04*sin(v*24.);spP=60.;spI=.38;}
  else if(m<4.5){float g=fract(v*23.+.35*vn(vec2(u*5.,v*7.))+.15*sin(u*9.));al*=.86+.16*smoothstep(.0,.25,g)*smoothstep(1.,.6,g)+.05*vn(vec2(u*40.,v*90.));spP=14.;spI=.05;}
@@ -377,7 +382,7 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
        the elbow, the brachioradialis swelling on the thumb side, flatter and narrower at the wrist */
     const M = 24, ad = J.ad, Za = scl(ad, -1), Xa = orth(L, Za), Ya = orth(orth(D, Za), Xa), pf = { X: L, Y: D, Z: F }, af = { X: Xa, Y: Ya, Z: Za };
     const armR = (d, c0, s0) => { const e = 2 / (2 + .7 * (1 - sm(0, .07, d))), c = Math.sign(c0) * Math.pow(Math.abs(c0), e), s = Math.sign(s0) * Math.pow(Math.abs(s0), e), k = clamp01(d / .2), W = (.0262 + .0075 * Math.pow(k, 1.2)) * th * (1 + .1 * sm(.08, .2, d) * Math.max(0, c) * (.6 + .4 * s)), Td = (.0152 + .0085 * Math.pow(k, 1.3)) * th, Tp = (.0162 + .009 * Math.pow(k, 1.3)) * th; return [W * c, (s > 0 ? Td : Tp) * s]; };
-    const o = nv; let R = 0; const skR = []; if (sculpt) sculptArm(J, af);
+    H.armR = armR; const o = nv; let R = 0; const skR = []; if (sculpt) sculptArm(J, af);
     for (const d of sculpt ? ARMS : ARMT) { if (own && d > SLV0 + .05) continue; const inn = sculpt && d < .004 ? .90 : 1; const fr = d < .06 ? fbl(af, pf, Math.pow(1 - d / .06, 2) * .92) : af, Cc = ma(O, ad, d * S), rr = new Float64Array(M);
       for (let j = 0; j < M; j++) { const ph = j / M * TAU, c = Math.cos(ph), s = Math.sin(ph), a2 = armR(d, c, s), lat = a2[0] * inn, ver = a2[1] * inn; rr[j] = Math.hypot(lat, ver);
         vput(sculpt && d < .06 ? armPoint(d, lat, ver, th) : add(Cc, add(scl(fr.X, lat * S), scl(fr.Y, ver * S))), Cc, lrp(T.palm, T.dors, sm(-.4, .4, s)), own ? 1 : 1 - .5 * sm(SLV0 - .014, SLV0 + .004, d), 2, d * 8, ph, s, 0); } R++; skR.unshift({ d, r: rr }); }
@@ -458,6 +463,9 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     return { nv };
   }
   const CAPU = new Float32Array(28 * 4), OCC = new Float64Array(24 * 9), SHADE = [0, 1].map(() => ({ v: new Float32Array(MAXV), n: 0, f: 0, key: '' }));
+  /* Mateo's own arm in first person is the arm he has in the world: its tone, and the hairs of its forearm and the back of its hand (055zzz7r) */
+  const SOON = { name: 'mateo', J: { hands: { sk: [.54, .354, .237] } } };   /* until his files are here: the same tone, so it does not jump */
+  const his16 = () => { if (typeof MATEO16 === 'undefined' || !MATEO16.on || MATEO16.err || S.people16 === false || H.sexOv || H.skinOv) return null; const d = playerDNA(); return MATEO16.is(d) && BHANDS.sexOf(d) === 'm' ? MATEO16.entry && MATEO16.entry.J ? MATEO16.entry : SOON : null; };
   function draw(J, Lt) {
     const pr = prog(); gl.useProgram(pr.p); const at = [pr.a.aPos, pr.a.aNor, pr.a.aCol, pr.a.aX, pr.a.aS].filter(x => x !== undefined && x >= 0); enableAttrs(...at);
     if (!H.vbo) { H.vbo = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, H.vbo); gl.bufferData(gl.ARRAY_BUFFER, VB.byteLength, gl.DYNAMIC_DRAW); }
@@ -475,7 +483,9 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     const unit = gl.getParameter(gl.ACTIVE_TEXTURE), map = sculpt ? BHANDS.map(sculpt.sex) : null; gl.activeTexture(gl.TEXTURE0); const oldT = gl.getParameter(gl.TEXTURE_BINDING_2D); if (map) gl.bindTexture(gl.TEXTURE_2D, map); gl.uniform1i(u.uHMap, 0); gl.uniform1f(u.uHOn, map ? 1 : 0); gl.uniform3fv(u.uHSkin, J.T.dors);
     const cull = gl.isEnabled(gl.CULL_FACE); if (cull) gl.disable(gl.CULL_FACE);
     gl.drawElements(gl.TRIANGLES, ib.n, gl.UNSIGNED_SHORT, 0);
-    if (cull) gl.enable(gl.CULL_FACE); gl.bindTexture(gl.TEXTURE_2D, oldT); gl.activeTexture(unit); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, null); restoreProgE();
+    if (cull) gl.enable(gl.CULL_FACE); gl.bindTexture(gl.TEXTURE_2D, oldT); gl.activeTexture(unit); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, null);
+    if (sculpt && J.his && typeof BODYHAIR16 !== 'undefined') BODYHAIR16.arm(J.his, sculpt.M, H.armR, J.thick, BM, Mm, Lt, A[5], J.own ? J.own.at : 1);
+    restoreProgE();
   }
 
   /* ---------- character size ---------- */
@@ -578,7 +588,7 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     /* the sleeve's slack swings against the arm's acceleration and settles */
     { if (!st.cl || fresh) { st.cl = [0, 0, 0]; st.clv = [0, 0, 0]; } let tg = scl(st.acc, -.0011); const tl = len(tg); if (tl > .005) tg = scl(tg, .005 / tl);
       let t = dt; while (t > 1e-6) { const h = Math.min(t, 1 / 120); t -= h; for (let c = 0; c < 3; c++) { const a = 81 * (tg[c] - st.cl[c]) - 2 * .32 * 9 * st.clv[c]; st.clv[c] += a * h; st.cl[c] += st.clv[c] * h; } } }
-    const J = { side, key: pz.key + (fresh ? "+" : ""), O: fr.O, L: fr.L, F: fr.F, D: fr.D, S, thick: th, T: tones(H.skinOv || job.skin), ang: st.a, cup: st.cup, sp: st.sp, thd: st.thd, thr: st.thr, ad, vb: job.vb, G, grip: g && pz.k === 'grip' ? g : null,
+    const his = his16(), J = { his, side, key: pz.key + (fresh ? "+" : ""), O: fr.O, L: fr.L, F: fr.F, D: fr.D, S, thick: th, T: tones(H.skinOv || (his && his.J.hands && his.J.hands.sk) || job.skin), ang: st.a, cup: st.cup, sp: st.sp, thd: st.thd, thr: st.thr, ad, vb: job.vb, G, grip: g && pz.k === 'grip' ? g : null,
       Ed: Edist, up: [job.vb.r[1], job.vb.u[1], job.vb.f[1]], clv: st.cl, slv: job.sleeve || [.42, .32, .22], cuf: job.cuff || [.3, .22, .15] };
     J.own = typeof OWNSLEEVE16 !== 'undefined' ? OWNSLEEVE16.on(J) : null; build(J); const Lt = H.light || (H.light = frameLight(job.vb)); draw(J, Lt); if (J.own) { OWNSLEEVE16.draw(J, H.Mm); restoreProgE(); }
     if (H.debug) { let mn = [9, 9, 9], mx = [-9, -9, -9]; for (let k = 0; k < nv; k++) if (PART[k] !== 6) for (let c = 0; c < 3; c++) { mn[c] = Math.min(mn[c], VB[k * ST + c]); mx[c] = Math.max(mx[c], VB[k * ST + c]); }

@@ -3,6 +3,10 @@
 Handed over 25 Dec 2026, about 05:00 UTC, unfinished, because Jessie asked: "Start wrapping up whatever you were doing, even if
 it's unfinished. Just put it onto the side branch with instructions for another agent to take over your work."
 
+**27 Dec, release 1.14.14: walking, running, standing, swimming and wading are on `main`.** Still on the side branch: blows and the knife
+(`055zzzzzz9-blows.js`) and the mission camera (`055zzzzzz4-shots.js`). The sections below were written before that landing; where they say
+"not pushed" about sections 2, 3, 7b and 7c, this line wins.
+
 - **Branch: `claude/kind-turing-ar6khu`.** Everything is on it, joined and built. `main` was merged in at `4ba966b`.
 - **`main` holds only the finished first half of the start fix** (`f35e3f1`: a new Story starts as Lisuna) and the tide fix (`b5ba9939`).
 - Read `CLAUDE.md`, then this page, then only the notes you need (list at the end). Search the code for the quoted names; line numbers drift.
@@ -13,18 +17,17 @@ it's unfinished. Just put it onto the side branch with instructions for another 
 |---|---|
 | "Tell all the agents to send photos of their work and push to main as soon as they finish anything" | Standing order. Photos go to Jessie as one PDF |
 | "Make the movements extremly natural" / "The movements should also have realism" | The bar for every body, camera and cloth that moves. Checklist in section 6 |
-| "Research physics, gravity, anatomy" | Written: `docs/BODY-PHYSICS.md`. **Not yet used in the code** |
-| "do better for them, like, idling, because I feel like their arms are always just, like, sticking up, and that looks weird" | Built, not yet seen in the running game. Section 2 |
-| "start on the walking and running animations" | Built, needs its last fixes. Section 3 |
+| "Research physics, gravity, anatomy" | Written: `docs/BODY-PHYSICS.md`. Used by the walk, the stand, the strokes and the wading (27 Dec) |
+| "do better for them, like, idling, because I feel like their arms are always just, like, sticking up, and that looks weird" | **Live, 1.14.14.** Section 2 |
+| "start on the walking and running animations" | **Live, 1.14.14.** Left over: Lina Fen's crouch, the old man's tunic like a shelf, a boot heel through a long dress. Section 3 |
 | "do the mission camera at the same time" / "for now, only apply it to, like, the scenes on the missions" | Playable first version. Section 4 |
 | "when I start the game, it starts as Mateo again" | Main cause live on `main`. Second cause fixed here. Section 5 |
 | "the hands are like black" | Never reproduced. Section 5 |
 | "remember to test with the controller" | Every piece, on the virtual Xbox controller |
-| "improve the swimming ... where it's lacking the most", "Improve the water physics as well" | The tide fix is on `main`; strokes, first person and ripples built, in test (27 Dec). Section 7b |
+| "improve the swimming ... where it's lacking the most", "Improve the water physics as well" | **Live, 1.14.14:** strokes, first person, ripples, wading. Left over: floating bodies, loose wet cloth. Sections 7b, 7c |
 | "level up ... the pale one animations", "the punching animations and also the stabbing animations", "when you're cutting the people open to offer to the pale ones ... use that animation for when you're eating people like for the cure" | The tide fix is on `main`; strokes, first person and ripples built, in test (27 Dec). Section 7b |
 
 Jessie wants pieces built side by side and each finished piece on `main` at once: "Literally anything. Don't wait for everything."
-Nothing here has passed that bar yet except the start fix, so none of the rest was pushed to `main`.
 
 ## 2. Standing still: `source/main/055zzzzzz3-standing.js` (`HH.stand16`)
 
