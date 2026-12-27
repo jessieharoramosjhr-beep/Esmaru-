@@ -32,13 +32,13 @@ def coiled(P, r, b, dr, l, R, turns, half=(.000016, .000028), rows=8):
     s = np.linspace(0, 1, rows)[:, None]; e1 = unit(np.cross(dr, [.3, .8, .5])); e2 = np.cross(dr, e1); f = s * TAU * turns + r.uniform(0, 6); wire(P.M, b + dr * l * s + (e1 * np.cos(f) + e2 * np.sin(f)) * R * np.minimum(s * 2.5, 1), r.uniform(*half), rows, H=P.H, out=dr)
 
 
-def grow(P, look={}, rows=6, wide=.0125, gap=.0017, tail=.085, squeeze=.50, worn=.55, **opt):
+def grow(P, look={}, rows=6, wide=.0118, gap=.0024, tail=.085, squeeze=.50, worn=.55, **opt):
     H, K, C, r = P.H, P.K, P.C, P.rng; O = P.O * FLIP; sh = O[3]; half = 76. / (rows * 2); mids = np.array([(2 * i + 1) * half for i in range(rows)]); A = H.on_scalp(direction(np.array([0.]), np.array([47 * DEG])))[0]; B0 = H.on_scalp(direction(np.array([np.pi]), np.array([118 * DEG])))[0]
-    P.groom = dict(part=(A, B0), mid=True); G = []; own, fown = {}, {}; nape = -118 * DEG; tie = H.on_scalp(direction(np.array([np.pi]), np.array([121 * DEG])))[0] + np.array([0, -.004, -.0150]) * K; heads = []
+    low = lambda a: nape - abs(a) * .20 * DEG; nape = -116 * DEG; P.groom = dict(part=(A, B0), mid=True, rows=[H.on_scalp(lane(H, b * sd, begins(H, b * sd), low(b), squeeze)) for b in 2 * half * np.arange(rows) for sd in ((1, -1) if b else (1,))], gap=gap * K); G = []; own, fown = {}, {}; tie = H.on_scalp(direction(np.array([np.pi]), np.array([121 * DEG])))[0] + np.array([0, -.004, -.0150]) * K; heads = []
     for sd in (1, -1):
         for i, a in enumerate(mids):
-            a = a * sd; crook = r.normal(0, .45); f0 = begins(H, a); d = lane(H, a + crook, f0, nape + abs(a) * .10 * DEG, squeeze); wob = gaussian_filter1d(r.normal(0, 1, len(d)), 14) * .012; d = unit(d + np.stack([wob * np.abs(d[:, 1]), 0 * wob, 0 * wob], 1)); s = np.linspace(0, 1, len(d))
-            x = H.on_scalp(d); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(x, axis=0), axis=1))]; W = wide * K * np.interp(L / L[-1], [0, .05, .16, .45, .85, 1.], [.34, .55, .82, 1., .98, .86]) * (1 - .04 * (i == rows - 1)); x = H.C + d * (np.linalg.norm(x - C, axis=1) + W * .20 + .0006 * K)[:, None]; n = unit(x - C)
+            a = a * sd; crook = r.normal(0, .45); f0 = begins(H, a); d = lane(H, a + crook, f0, low(a), squeeze); wob = gaussian_filter1d(r.normal(0, 1, len(d)), 14) * .012; d = unit(d + np.stack([wob * np.abs(d[:, 1]), 0 * wob, 0 * wob], 1)); s = np.linspace(0, 1, len(d))
+            x = H.on_scalp(d); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(x, axis=0), axis=1))]; W = wide * K * np.interp(L / L[-1], [0, .05, .16, .45, .85, 1.], [.34, .55, .82, 1., .92, .74]); x = H.C + d * (np.linalg.norm(x - C, axis=1) + W * .20 + .0006 * K)[:, None]; n = unit(x - C)
             # below the nape: every braid leaves the skin, comes to the tie and hangs from it with the rest
             j = i * 2 + (sd < 0); q = np.array([sd * (.0035 + .0052 * (i % 3)), .0045 * ((j % 4) - 1.5) * .6, -.0040 * (i // 3)]) * K; fall_ = tail * K * r.uniform(.82, 1.12); y = spline([x[-1], mix(x[-1], tie + q, .55) + np.array([0, .001, -.004]) * K, tie + q, tie + q * 1.5 + np.array([0, -.35 * fall_, -.004 * K]), tie + q * 2.1 + np.array([0, -fall_, .002 * K])], 60)[1:]; ny = unit(np.stack([y[:, 0] * .6, 0 * y[:, 0], y[:, 2] * 0 - .05], 1) + [0, 0, -.6]); path = np.concatenate([x, y]); nrm = unit(gaussian_filter1d(np.concatenate([n, ny]), 4, axis=0, mode='nearest'))
             Ly = np.linalg.norm(np.diff(y, axis=0), axis=1).sum(); tot = L[-1] + Ly; g = np.r_[L, L[-1] + np.linspace(0, Ly, len(y) + 1)[1:]] / tot; Wp = np.r_[W, W[-1] * np.interp(np.linspace(0, 1, len(y)), [0, .5, 1], [1, .86, .52])]; lin = np.linspace(0, 1, 200); Wl = np.interp(lin, g, Wp); l0, m0 = P.M.nl, P.far.nl
@@ -51,16 +51,16 @@ def grow(P, look={}, rows=6, wide=.0125, gap=.0017, tail=.085, squeeze=.50, worn
         for side in (1, -1):
             m = int(L[-1] / K / .0066)
             for k in range(m):
-                u = (k + r.uniform(.1, .9)) / m; h = int(np.interp(u * L[-1], L, np.arange(len(x)))); out = 1 if (cross[h] * [1, 0, 0]).sum() * sgn > 0 else -1; al = a + side * sgn * half * (1 if not (side > 0 and i == rows - 1) else 1.55); s = h / (len(x) - 1); sq = 1 - squeeze * S(.62, 1., s); w_ = np.arcsin(np.clip(d[h][0], -1, 1)) / DEG; dl = (side * sgn * (half if not (side > 0 and i == rows - 1) else half * 1.9) * sq) * DEG                  # the parting beside this place
+                u = (k + r.uniform(.1, .9)) / m; h = int(np.interp(u * L[-1], L, np.arange(len(x)))); out = 1 if (cross[h] * [1, 0, 0]).sum() * sgn > 0 else -1; al = a + side * sgn * half * (1 if not (side > 0 and i == rows - 1) else 2.); s = h / (len(x) - 1); sq = 1 - squeeze * S(.62, 1., s); w_ = np.arcsin(np.clip(d[h][0], -1, 1)) / DEG; dl = (side * sgn * (half if not (side > 0 and i == rows - 1) else half * 2.3) * sq) * DEG                  # the parting beside this place
                 t = np.arctan2(d[h][2], d[h][1]); lean = r.uniform(.045, .075) + .02 * (u < .06); back = 1 if u > .04 else .3; t0 = t + lean * back; an = np.arcsin(np.clip(d[h][0], -1, 1)); edge = gap * .5 * K / .1 * (1 + .5 * r.normal(0, .35)); tgt = an + dl - np.sign(dl) * edge; v = np.linspace(0, 1, 9); aa = tgt + (an - tgt) * v; tt = t0 + (t - t0) * v ** 1.25; q = np.stack([np.sin(aa), np.cos(aa) * np.cos(tt), np.cos(aa) * np.sin(tt)], 1); az, th = angles(q[:1])
                 if th[0] > H.hairline(az)[0] + 1.0 * DEG:                                    # it would start on the brow or the neck: only from where hair grows
                     ok = angles(q)[1] < H.hairline(angles(q)[0]) + .4 * DEG
                     if ok.sum() < 4: continue
                     q = q[np.argmax(ok):]
-                lift = np.interp(np.linspace(0, 1, len(q)), [0, .25, .75, 1], [.0003, .0011, .0026, .0030]) * K; p = H.on_scalp(unit(q)); p = C + unit(p - C) * (np.linalg.norm(p - C, axis=1) + lift)[:, None]; w = r.uniform(.8, 1.2) * K
-                P.lock(p, (.0044 * w, .0092 * w, .0056 * w), r.choice([0, 1, 4]), 5, 3, layer=0 + r.uniform(0, .6), side=r.choice([-1, 1]), v=(0, .86), bulge=.10, smooth=0, bias=0, far=k % 3 == 0)
+                lift = np.interp(np.linspace(0, 1, len(q)), [0, .25, .75, 1], [.0002, .0007, .0018, .0026]) * K; p = H.on_scalp(unit(q)); p = C + unit(p - C) * (np.linalg.norm(p - C, axis=1) + lift)[:, None]; w = r.uniform(.8, 1.2) * K
+                P.lock(p, (.0016 * w, .0034 * w, .0030 * w), r.choice([0, 1, 4]), 5, 3, layer=0 + r.uniform(0, .6), side=r.choice([-1, 1]), v=(0, .80), bulge=.22, smooth=0, bias=0, far=k % 3 == 0)
     # ---- the edges: short soft hairs that were never long enough for a braid, and what has worked loose since
-    o = P.groom; edge_hairs(P, o, int(420 + 200 * worn), long=(.004, .013), back=.75, half=(.000014, .000024))
+    o = P.groom; edge_hairs(P, o, int(380 + 180 * worn), long=(.004, .013), back=.75, half=(.000014, .000024))
     nap = np.random.default_rng(12); az = nap.uniform(-104, 104, int(420 + 300 * worn)) * DEG; q = direction(az, H.hairline(az) + nap.uniform(-1.6, .7, len(az)) * DEG)
     for z in q: coiled(P, nap, H.on_scalp(z[None], .0004)[0], unit(z * .30 + np.array([0, .7, -.6]) + nap.normal(0, .3, 3)), nap.uniform(.003, .009) * K, nap.uniform(.0005, .0013) * K, nap.uniform(.8, 1.8))
     for x, n, W, a, d, y in heads:
