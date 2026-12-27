@@ -13,9 +13,12 @@
    Drawn by 055zzzzzz7's water. Cost: nothing on dry ground. HH.wading16.on = false turns it off.  Test: tests/wading.cjs */
 HH.wading16 = (() => {
   const { sin, cos, abs, min, max, hypot, exp } = Math, API = { on: true, err: null, steps: 0 }, fail = e => { API.err = String(e && e.stack || e).slice(0, 300); };
+  /* how deep they stand: from the water down to the ground you see their feet on. The ground they collide with is made of steps and can be
+     40 cm over the drawn one; the feet follow the drawn one (055zzzzzz1), so the water has to as well */
+  API.depth = () => { const w = SW119.surf; if (w == null) return 0; let g = null; try { g = rig97GroundY(P.x, P.z, P.y); } catch (_) {} return max(SW119.s || 0, g != null && P.onGround && P.y - g > 0 && P.y - g < .62 ? w - g : 0); };
   /* the share of the dry speed left at this depth (001 asks before it moves the player) */
   API.slow = v => {
-    const d = SW119.s || 0; if (!API.on || SW119.surf == null) return P.inWater ? .55 : 1; if (d < .04 || SW119.swim) return 1;
+    if (!API.on || SW119.surf == null) return P.inWater ? .55 : 1; const d = API.depth(); if (d < .04 || SW119.swim) return 1;
     const D = min(d, 1.35), r = min(1, max(0, (v - 1.9) / .7)), k = (1 - r) * max(.42, (.64 - .25 * D) / .64) + r * max(.22, (1.28 - .85 * D) / 1.28);
     return min(k, max(.75, 8.8 * exp(-2.3 * D)) / max(.1, v));   /* the drag grows with the square of the speed, so however hard you run the water sets a limit: about 5.5 m/s at the shin, 3 at the knee, 1 at the waist [G] */
   };
@@ -23,7 +26,7 @@ HH.wading16 = (() => {
      the sides, and the hands ride just clear of the water, the shoulders turning against the hips to push the legs through it */
   API.arms = (A, w) => { const k = min(1, max(0, (w - .22) / .5)), q = k * k * (3 - 2 * k), keep = 1 - .55 * w, s = sin(A.ph || 0); A.la = A.la * keep * (1 - q) + (.12 + .16 * s) * q; A.ra = A.ra * keep * (1 - q) + (.12 - .16 * s) * q; A.lf = A.lf * (1 - q) + (1.28 + .10 * s) * q; A.rf = A.rf * (1 - q) + (1.28 - .10 * s) * q; A.lz = A.lz * (1 - q) - .42 * q; A.rz = A.rz * (1 - q) + .42 * q; };
   /* a body seen from outside is drawn after the sea: the sea has to go over its legs again */
-  API.over = () => API.on && !SW119.swim && SW119.surf != null && SW119.s > .03 && running && !bmOn && !IN.on && thirdPerson63() && CAMERA63.dist >= .55;
+  API.over = () => API.on && !SW119.swim && SW119.surf != null && API.depth() > .03 && running && !bmOn && !IN.on && thirdPerson63() && CAMERA63.dist >= .55;
   { const old = drawViewModel; drawViewModel = function () { const r = old.apply(this, arguments); try { if (API.over()) sw119FilmDraw(); } catch (e) { fail(e); } return r; }; }
   /* one foot goes into the water at x, z. d: depth, v: speed, fx fz: the way they go, side: -1 left, 1 right */
   function foot(x, z, y, d, v, fx, fz, side) {
@@ -34,10 +37,10 @@ HH.wading16 = (() => {
   }
   API.foot = foot;
   let side = 1, bow = 0;
-  { const old = sfx.step; sfx.step = function () { const r = old.apply(this, arguments); try { if (API.on && SW119.surf != null && !SW119.swim && !P.flying && !riding()) { const v = hypot(P.vx, P.vz), d = SW119.s || 0; const G = HH.stride16?.player; side = G ? (G.lastFall ? 1 : -1) : -side; if (v > .15 && d > .02) foot(P.x, P.z, SW119.surf, d, v, P.vx / v, P.vz / v, side); } } catch (e) { fail(e); } return r; }; }
+  { const old = sfx.step; sfx.step = function () { const r = old.apply(this, arguments); try { if (API.on && SW119.surf != null && !SW119.swim && !P.flying && !riding()) { const v = hypot(P.vx, P.vz), d = API.depth(); const G = HH.stride16?.player; side = G ? (G.lastFall ? 1 : -1) : -side; if (v > .15 && d > .02) foot(P.x, P.z, SW119.surf, d, v, P.vx / v, P.vz / v, side); } } catch (e) { fail(e); } return r; }; }
   { const old = updatePlayer; updatePlayer = function (dt) {
       const r = old.apply(this, arguments);
-      try { if (API.on && SW119.wade && SW119.surf != null && SW119.s > .55) { const v = hypot(P.vx, P.vz); bow -= dt * max(.25, v); if (v > .12 && bow <= 0) { bow = .22; HH.strokes16?.stir(P.x + P.vx / v * .24, P.z + P.vz / v * .24, .22 + .34 * min(1.4, v), .03 + .07 * min(1.4, v)); } } } catch (e) { fail(e); }
+      try { if (API.on && !SW119.swim && SW119.surf != null && API.depth() > .55) { const v = hypot(P.vx, P.vz); bow -= dt * max(.25, v); if (v > .12 && bow <= 0) { bow = .22; HH.strokes16?.stir(P.x + P.vx / v * .24, P.z + P.vz / v * .24, .22 + .34 * min(1.4, v), .03 + .07 * min(1.4, v)); } } } catch (e) { fail(e); }
       return r;
     }; }
   /* the others: each half turn of their walk is a foot coming down */
