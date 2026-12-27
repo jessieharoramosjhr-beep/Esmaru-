@@ -72,12 +72,15 @@ const server=http.createServer((req,res)=>{
     await page.keyboard.press('Shift');   // the player's first tap after the island loads (unlocks the music pool)
     await until('MUSICPOOL16.size>=12',8000);
     await until('/^[0-9.]+ [0-9.]+$/.test(NIGHT16.debug().levels.tide||"")',15000);   // the tide cue plays, not blocked or paused
+    if(process.env.NOLOOK)await ev('HH.nightLook16&&(HH.nightLook16.L.on=false)');
     console.log('island seed',await J('HH.islandNight.trace().seed'));
 
     const NE=()=>J('HH.nightEyes16.trace()');
     const live=async on=>ev('window.__live='+(on?'true':'false'));
     // Draw frame by frame until a check holds (this machine draws about one frame a second; the game's steps are 0.1 s).
-    const drawUntil=async(js,ms=60000)=>{await live(true);try{await until(js,ms)}finally{await live(false)}};
+    // Checked between frames from here, not polled inside the page: an in-page poll every 250 ms on this slow machine kept
+    // the frames from being drawn at all, and a 0.7 s glide never finished.
+    const drawUntil=async(js,ms=60000)=>{await live(true);try{const end=Date.now()+ms;for(;;){let ok=false;try{ok=!!(await J('!!('+js+')'))}catch(_){}if(ok)return;if(Date.now()>end)throw new Error("timed out drawing until "+js);await page.waitForTimeout(2000)}}finally{await live(false)}};
     await until('HH.landingCrawl16.trace().offered',45000);
     await pad.press(page,pad.A,95);
     await phase('crawl');
@@ -154,8 +157,14 @@ const server=http.createServer((req,res)=>{
     await drawUntil('HH.landingCrawl16.trace().glide.done>=1',60000);
     await shot('3-caught');
     await page.waitForSelector('#lisunaNight nav button',{timeout:10000});
-    await pad.press(page,pad.A,95);
-    await phase('crawl');
+    // The scene's buttons are read on the game's frames: the D-pad to Retry, then A, while it draws.
+    await live(true);assert.ok(await pad.choose(page,'^Retry','#lisunaNight'),'Retry from the tide line is offered');await live(false);
+    // A retry starts on the sand at the tide line with the boat already rowing in (055zzzzz again()): down again on A.
+    // (The same press can already take her down off the tide line, as the player's A does.)
+    await drawUntil('HH.landingCrawl16.trace().phase!=="caught"',20000);
+    if(await J('HH.landingCrawl16.trace().phase')==='tide'){await drawUntil('HH.landingCrawl16.trace().offered',30000);await pad.press(page,pad.A,95)}
+    console.log('retry',await J('HH.landingCrawl16.trace().phase'));
+    await drawUntil('HH.landingCrawl16.trace().phase==="crawl"',60000);
     console.log('PASS caught: the view dragged up from where her eyes were');
 
     // To the trees, on the sticks, still when the light is near.
@@ -170,7 +179,7 @@ const server=http.createServer((req,res)=>{
       else if(s.ph==='crawl'&&(s.lit>.03||s.x>.42))await stick(0,0);
       else if(s.ph==='crawl')await stick(Math.max(-1,Math.min(1,-s.d*2)),Math.abs(s.d)>1.2?-.3:-1);
       else if(s.ph==='held'){await stick(0,0);await until('HH.landingCrawl16.trace().phase!=="held"',9000)}
-      else if(s.ph==='caught'){await stick(0,0);await page.waitForTimeout(600);await pad.press(page,pad.A,95);await phase('crawl')}
+      else if(s.ph==='caught'){await stick(0,0);await page.waitForTimeout(600);await pad.press(page,pad.A,95);await until('HH.landingCrawl16.trace().phase!=="caught"',20000);if(await J('HH.landingCrawl16.trace().phase')==='tide'){await until('HH.landingCrawl16.trace().offered',30000);await pad.press(page,pad.A,95)}await phase('crawl')}
       else break;
       await page.waitForTimeout(200);
     }
