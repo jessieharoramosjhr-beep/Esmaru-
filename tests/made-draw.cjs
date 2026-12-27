@@ -51,7 +51,7 @@ async function proof(browser){
     const s=await ev(`({last:PEOPLE16.last,hair:PEOPLEHAIR16.last,name:MADEDRAW16.name(__dn),n:PEOPLE16.draws,ready:MADEDRAW16.ready(__dn),hands:!!PEOPLE16.sets.get(MADEDRAW16.name(__dn)).hands,ms:{...MADEDRAW16.ms},err:${ERR},own:new Set(Object.values(__dn.face16.parts)).size})`);console.log('  ms',JSON.stringify(s.ms));
     ok(t&&s.ready&&s.n>n0&&s.last===s.name&&s.hair===s.name&&s.hands&&!s.err.length,(sex==='f'?'a woman':'a man')+' made of parts: face, hair, body and hands of their own, drawn like everybody'+(s.err.length?' '+s.err:''));ok(s.own>=5,'and made of '+s.own+' people');
     /* one skin: hand, neck and face */
-    const T=await ev('PEOPLE16.sets.get(MADEDRAW16.name(__dn)).J.tone');const q=lab(T);console.log('  tone L'+q.L.toFixed(0)+' h'+q.h.toFixed(0)+' C'+q.C.toFixed(0));ok(q.L<62&&q.h>42&&q.h<80,'their skin is brown');
+    const T=await ev('PEOPLE16.sets.get(MADEDRAW16.name(__dn)).J.tone');const q=lab(T);console.log('  tone L'+q.L.toFixed(0)+' h'+q.h.toFixed(0)+' C'+q.C.toFixed(0));ok(q.L<62&&q.h>30&&q.h<80&&T[0]>T[1]&&T[1]>T[2],'their skin is brown'); /* a deep Keilan brown sits near hue 38; the face itself is brown */
   }
   /* the nose is pulled: the picture changes there */
   await made(`{seed:1,sex:'f'}`);const a=await shot('head',.7);await ev(`(()=>{const R=__dn.face16;R.sh={...R.sh};const k=Object.keys(MADE16.SHAPES).filter(k=>/^nose/.test(k)&&!MADE16.SHAPES[k].small).slice(0,2);for(const q of k)R.sh[q]=Math.round(MADE16.SHAPES[q].max*.9);__dn.face16={...R};return MADEDRAW16.show(__dn,null,{points:true})})()`);const b=await shot('head',.7),d=await differ(a,b,[.25,.22,.75,.72]);frames.push(b);

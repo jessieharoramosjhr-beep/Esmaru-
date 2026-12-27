@@ -57,6 +57,7 @@ Start with [CLAUDE.md](../../CLAUDE.md), the applicable handoff, and [tests](../
 - [tests/fog-lite.cjs](../../tests/fog-lite.cjs)
 - [tests/gravity.cjs](../../tests/gravity.cjs)
 - [tests/heir-roads.cjs](../../tests/heir-roads.cjs)
+- [tests/heirs-creator.cjs](../../tests/heirs-creator.cjs)
 - [tests/ground-combat.cjs](../../tests/ground-combat.cjs)
 - [tests/heed-play.cjs](../../tests/heed-play.cjs)
 - [tests/holding-house.cjs](../../tests/holding-house.cjs)

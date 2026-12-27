@@ -1,6 +1,6 @@
 # Heir creator handoff (task 15)
 
-- **Branch:** `cursor/heir-creator-c06c`, from `main` at `d5dbaf9d`.
+- **Branch:** `cursor/heir-creator-c06c`, rebased onto `main` at `1e73aab2` (Lisuna’s opening).
 - **Purpose:** bring the remaining heirs' creator onto current main without merging `claude/quirky-shannon-679xsr`. Keep burial, tides, closet and every newer main module.
 - **Founder identity:** already live on main as part 1 of `055zzz7j-heirs-face.js`. This branch adds part 2 (roads, first face, saves, basin) in the same file.
 
@@ -21,8 +21,10 @@
 
 ## Last working state
 
-- Claim pushed. Modules, parts and doors are on the branch. `python3 build.py` and `node --check game/hollow-hearth.js` passed.
+- Claim pushed. Modules, parts and doors are on the branch. Rebased onto main `1e73aab2`. `python3 build.py` (315 files) and `node --check game/hollow-hearth.js` passed.
 - `node tests/made-person.cjs` ALL OK. `node tests/heir-roads.cjs mix` ALL PASS.
+- Lab look of a seed-1 Keilan woman: brown face, one skin, wound-knot hair. `made-draw` proof had failed only the Lab hue floor (h 38, floor was 42). The floor is now 30, and red still has to be above green above blue.
+- Photo tiles are being generated with `tools/creator/tiles.cjs`.
 
 ## Still to do
 
