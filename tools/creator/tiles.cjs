@@ -31,18 +31,18 @@ const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--
    doorway's plate lies behind. One scale for a whole row: what looks broader in the row is broader. */
 const DOOR = { key: [.55, .45, -.70], sun: .70, amb: .82, sky: [1, 1, 1], bounce: .10 };
 const ROWS = {
-  face: { word: 'Face shape', more: 'faces', shots: [{ id: 'front', on: 'nasion+chin', off: [0, 8, 0], yaw: 0, mm: 262 }, { id: 'quarter', on: 'nasion+chin', off: [0, 8, 0], yaw: -.62, mm: 262 }], light: { key: [.75, .55, .42], sun: 1.5, amb: .17, sky: [1, 1, 1], bounce: .05 }, wig: 'cropped' },
+  face: { word: 'Face shape', more: 'faces', shots: [{ id: 'front', on: 'nasion+chin', off: [0, 8, 0], yaw: 0, mm: 230, body: false }, { id: 'quarter', on: 'nasion+chin', off: [0, 8, 0], yaw: -.62, mm: 230, body: false }], light: { key: [.75, .55, .42], sun: 1.25, amb: .62, sky: [1, 1, 1], bounce: .12 }, wig: 'cropped' },
   head: { word: 'Head shape', more: 'skulls', shots: [{ id: 'behind', on: 'earL+back', off: [0, 12, 0], yaw: -2.25, mm: 245 }, { id: 'back', on: 'back', off: [0, -10, 0], yaw: -3.14, mm: 245 }], wig: 'cropped' },
   forehead: { word: 'Forehead', shots: [{ id: 'front', on: 'fore', off: [0, 28, 0], yaw: 0, mm: 96 }, { id: 'side', on: 'fore+templeL', off: [0, 28, 0], yaw: -1.35, mm: 96 }], wig: 'cropped' },
   brows: { word: 'Brows', more: 'brows', shots: [{ id: 'front', on: 'browL', off: [0, 4, 0], yaw: 0, mm: 62 }, { id: 'quarter', on: 'browL', off: [0, 4, 0], yaw: -.75, mm: 62 }] },
   eyes: { word: 'Eyes', shots: [{ id: 'front', on: 'eyeL', off: [0, 1, 0], yaw: 0, mm: 50 }, { id: 'side', on: 'eyeL', off: [0, 1, 0], yaw: -.95, mm: 50 }] },
   ears: { word: 'Ears', shots: [{ id: 'side', on: 'earL', yaw: -1.42, mm: 84 }, { id: 'behind', on: 'earL', yaw: -2.3, mm: 84 }], wig: 'cropped' },
-  cheeks: { word: 'Cheeks', shots: [{ id: 'quarter', on: 'cheekL', off: [4, -4, 2], yaw: -.55, mm: 52 }, { id: 'front', on: 'cheekL', off: [2, -4, 0], yaw: -.08, mm: 52 }] },
+  cheeks: { word: 'Cheeks', shots: [{ id: 'quarter', on: 'cheekL', off: [4, 0, 2], yaw: -.55, mm: 48 }, { id: 'front', on: 'cheekL', off: [2, 0, 0], yaw: -.08, mm: 48 }] },
   nose: { word: 'Nose', shots: [{ id: 'quarter', on: 'tip', off: [2, 2, 0], yaw: -.7, mm: 42 }, { id: 'side', on: 'tip', off: [4, 2, 0], yaw: -1.45, mm: 48 }] },
   mouth: { word: 'Mouth', shots: [{ id: 'front', on: 'cornerL+cornerR', off: [0, -2, 0], yaw: 0, mm: 56 }, { id: 'side', on: 'cornerL+cornerR', yaw: -.95, mm: 66 }] },
   jaw: { word: 'Jaw', shots: [{ id: 'quarter', on: 'gonionL+menton', off: [-2, 14, 10], yaw: -.9, mm: 78 }, { id: 'side', on: 'gonionL+menton', off: [0, 14, 6], yaw: -1.5, mm: 78 }] },
   chin: { word: 'Chin', shots: [{ id: 'front', on: 'chin', off: [0, 10, 0], yaw: 0, mm: 48 }, { id: 'side', on: 'chin', off: [0, 8, 0], yaw: -1.45, mm: 52 }] },
-  hair: { word: 'Hair', shots: [{ id: 'behind', on: 'earL+back', off: [0, 0, 0], yaw: -2.4, mm: 330 }, { id: 'bowed', on: 'fore', off: [0, 10, 0], yaw: -.35, pitch: .95, mm: 300 }] }
+  hair: { word: 'Hair', shots: [{ id: 'behind', on: 'earL+back', off: [0, 18, 0], yaw: -2.4, mm: 250, body: false }, { id: 'bowed', on: 'crown', off: [0, 0, 0], yaw: -.2, pitch: 1.05, mm: 190, body: false }] }
 };
 
 /* who gives brow hairs until parts.json has the giver's own (kit.py keeps who is who; nothing of it goes into the game) */

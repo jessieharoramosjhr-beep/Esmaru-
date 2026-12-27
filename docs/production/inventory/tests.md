@@ -84,6 +84,7 @@
 | [tests/hands.cjs](../../../tests/hands.cjs) | 10160 |
 | [tests/heed-play.cjs](../../../tests/heed-play.cjs) | 7000 |
 | [tests/heir-roads.cjs](../../../tests/heir-roads.cjs) | 48591 |
+| [tests/heirs-creator.cjs](../../../tests/heirs-creator.cjs) | 10550 |
 | [tests/her-safe-house.cjs](../../../tests/her-safe-house.cjs) | 11646 |
 | [tests/himal.cjs](../../../tests/himal.cjs) | 16237 |
 | [tests/holding-house.cjs](../../../tests/holding-house.cjs) | 13605 |
@@ -121,7 +122,7 @@
 | [tests/lisuna-warning.cjs](../../../tests/lisuna-warning.cjs) | 1371 |
 | [tests/living-web.cjs](../../../tests/living-web.cjs) | 10583 |
 | [tests/low-run.cjs](../../../tests/low-run.cjs) | 6609 |
-| [tests/made-draw.cjs](../../../tests/made-draw.cjs) | 18799 |
+| [tests/made-draw.cjs](../../../tests/made-draw.cjs) | 20314 |
 | [tests/made-person.cjs](../../../tests/made-person.cjs) | 34027 |
 | [tests/mateo-body.cjs](../../../tests/mateo-body.cjs) | 24276 |
 | [tests/mateo-linen.cjs](../../../tests/mateo-linen.cjs) | 10825 |

@@ -180,7 +180,7 @@
   },
   "hair": {
    "slick-braid": "Combed back tight into one braid down the back.",
-   "two-braids": "Parted to the nape, a braid over each shoulder.",
+   "two-braids": "Parted to the nape, a braid hanging at each side.",
    "pinned-braid": "A braid wound at the nape and held with a bone pin.",
    "wound-knot": "Wound up at the nape under a plaited band.",
    "temple-plaits": "Loose, a narrow plait with small shells at each temple.",
@@ -194,5 +194,57 @@
    "drowned": "Long, wet and thin, hanging in strands."
   }
  },
- "seen": {}
+ "seen": {
+  "face": {
+   "g01": [-1.82, -6.57, -4.68, -0.36, 2.7, 2.67, 2.39, 5.47],
+   "g02": [-2.86, 5.72, 3.64, -6.08, -1.01, -4.36, -5.33, -3.57],
+   "g03": [0.68, -1.21, -1.73, 1.79, 0.62, 1.29, 1.33, -1.39],
+   "g04": [-1.79, 3.41, 1.41, -3.98, -1.36, -2.03, -3.45, -1.96],
+   "g05": [-1.8, -5.4, -4.82, -1.64, 1.46, -0.63, 1.99, 2.16],
+   "g06": [2.79, 8.82, 5.52, 4.01, -2.6, -0.47, -0.27, -6.54],
+   "g07": [0.25, -4.3, -0.01, -2.64, 0.25, 0.08, 0.4, 7.37],
+   "g08": [3.16, 6.3, 2.64, 4.52, -2.98, -0.92, 0.93, -4.68],
+   "g09": [0.44, -8.74, -6.19, 6.51, 3.95, 5.01, 8.09, 2.8],
+   "g10": [3.96, 9.53, 4.73, 3.48, -4.08, -1.7, -2.41, -7.84],
+   "g11": [-1.96, -3.04, 0.79, -4.32, -0.37, 1.59, -3.55, 6.46],
+   "g12": [-1.16, -7.01, -4.14, 0.48, 4.3, 1.86, 1.01, 0.82],
+   "f1": "{\"head/head-oval\":0.6}",
+   "f2": "{\"head/head-round\":0.7,\"head/head-fat-incr\":0.12}",
+   "f3": "{\"head/head-square\":0.75}",
+   "f4": "{\"head/head-rectangular\":0.6,\"head/head-scale-vert-incr\":0.14}",
+   "f5": "{\"head/head-invertedtriangular\":0.75,\"chin/chin-width-decr\":0.25}",
+   "f6": "{\"head/head-triangular\":0.42,\"chin/chin-width-incr\":0.3,\"head/head-square\":0.15}",
+   "f7": "{\"head/head-diamond\":0.4,\"cheek/*cheek-bones-incr\":0.6,\"forehead/forehead-temple-decr\":0.3}",
+   "f8": "{\"head/head-fat-decr\":0.45,\"cheek/*cheek-volume-decr\":0.35,\"head/head-scale-horiz-decr\":0.1}"
+  },
+  "cheeks": {
+   "g01": [-0.26, -0.01, 4.39, -4.19, 0.06, 0.18, 0.87, 4.51],
+   "g02": [-4.75, 2.46, 1.39, -3.65, 2.91, -1.47, -5.05, -0.44],
+   "g03": [0.64, 0.18, -1.61, 2.96, -1.53, -0.34, 0.03, -1.91],
+   "g04": [-4.99, 3.8, 2.95, -4.1, 3, -0.03, -2.31, 1.89],
+   "g05": [1.7, -0.62, 3, -2.08, -0.63, -1.38, 2.78, 4.14],
+   "g06": [-2.65, 2.86, -5.04, 6.99, 0.03, -1.41, -2.14, -8.64],
+   "g07": [4.06, -4.28, 4.16, -5.24, -0.84, 1.1, 2.93, 8.07],
+   "g08": [-0.75, 1.84, -5.61, 6.64, -0.58, -1.89, 0.55, -8.75],
+   "g09": [1.54, -0.54, -0.24, 0.92, -0.67, -1.08, 1.83, 0.27],
+   "g10": [-0.97, 1.88, -7.54, 8.9, -1.16, -1.03, -1.73, -11.02],
+   "g11": [2.87, -5.27, 2.68, -6.48, -1.18, 6.63, -0.95, 8.23],
+   "g12": [2.91, -2.03, -0.44, 0.52, -0.33, 1.61, 2.53, 1.01]
+  },
+  "hair": {
+   "slick-braid": "",
+   "two-braids": "",
+   "pinned-braid": "",
+   "wound-knot": "",
+   "temple-plaits": "",
+   "tied-back": "",
+   "loose-long": "",
+   "close-curls": "",
+   "short-curls": "",
+   "cropped": "",
+   "own-long": "",
+   "thin-curls": "",
+   "drowned": ""
+  }
+ }
 }

@@ -1,4 +1,4 @@
-// node tests/creator-pages.cjs [kit|play|tones|styles|bodies]...: the pages Skin, Hair, Body, Clothes and You of the heirs' creator (PAGES16, 055zzz7i; the voice is 055zzz7q).
+// node tests/creator-pages.cjs [kit|play|tones|styles|bodies]...: the pages Skin, Hair, Body, Clothes and You of the heirs' creator (PAGES16, 055zzz7i; the voice is 055zzz7s).
 // The author, 25 Dec 2026: "reuse the hair styles, and facial features of all models in the game, interchangeably. Also different skin tones and
 // yea basically level what have up tremendously". 24 Dec: "Make sure none of these people look white."
 // kit: the pages alone, in a tray of three sizes (phone on its side, phone upright, television), with a small creator in place of the real one, so
@@ -10,7 +10,7 @@
 //   The real modes run one at a time (HALF=1|2 cuts styles and bodies in two, so that each run stays near a minute). QUIET=1 with tones: numbers only.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {chromium}=require('playwright');
-const HERE=path.join(__dirname,'..'),ROOT=path.resolve(process.env.GAME||path.join(HERE,'game')),SRC=process.env.PAGES||path.join(HERE,'source/main/055zzz7i-creator-pages.js'),VOICE=path.join(path.dirname(SRC),'055zzz7q-heir-voice.js'),OUT=process.env.OUT||path.join(HERE,'qa/creator');fs.mkdirSync(OUT,{recursive:true});
+const HERE=path.join(__dirname,'..'),ROOT=path.resolve(process.env.GAME||path.join(HERE,'game')),SRC=process.env.PAGES||path.join(HERE,'source/main/055zzz7i-creator-pages.js'),VOICE=path.join(path.dirname(SRC),'055zzz7s-heir-voice.js'),OUT=process.env.OUT||path.join(HERE,'qa/creator');fs.mkdirSync(OUT,{recursive:true});
 const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},Number(process.env.MAX_MS||240000));
 const ok=(v,what)=>{assert.ok(v,what);console.log('PASS',what)},eq=(a,b,what)=>{assert.deepEqual(a,b,what);console.log('PASS',what)};
 const ARGS=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required'];

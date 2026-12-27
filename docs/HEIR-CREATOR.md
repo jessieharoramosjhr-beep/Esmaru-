@@ -35,7 +35,7 @@ Her later answers of the same day win over older plans: look-alikes built by han
 | CREATOR16 | `055zzz7h-creator.js` | the screen, the water, the photos, the ring |
 | PAGES16 | `055zzz7i-creator-pages.js` | Skin, Hair, Body, Clothes, You |
 | HEIRFACE16 | `055zzz7j-heirs-face.js` | stamp, roads, first face, Done, saves, basin |
-| HEIRVOICE16 | `055zzz7q-heir-voice.js` | how a made heir sounds (`055zzz7k` is WEAR16) |
+| HEIRVOICE16 | `055zzz7s-heir-voice.js` | how a made heir sounds (`055zzz7k` is WEAR16, `055zzz7q` is BODYJOINT16) |
 
 Doors on current main: `PEOPLEHAIR16.fileOf` names a made face before the player is shut out; `PEOPLE16` never frees a made person to make room and binds their own places; `GARB16` cuts clothes to `MADEDRAW16.bodyOf`.
 
@@ -50,7 +50,7 @@ Tools: `tools/creator/tiles.cjs`, `tiles-lab.js`, `tiles-words.json`. Test: `tes
 - Everybody is their young twin at 25, in nobody's skin and one middle brown, before the same doorway. [G]
 - The lens stands 1.2 m away. [S] Ward and others 2018, "Nasal Distortion in Short-Distance Photographs".
 - After each photograph, an eye together with a mouth, or more than 30 in a hundred of the face, and the picture is refused. Face shape and hair, and the shapes h1 to h8 of head shape, are photographed on the averaged head, which is nobody. [G]
-- Forehead, cheeks, nose, jaw and chin are framed close enough that the watchman lets them pass: the forehead sits above the eyes, the cheek is the cheek alone, the jaw and chin leave the neck out.
+- Forehead, cheeks, nose, jaw and chin are framed close enough that the watchman lets them pass: the forehead sits above the eyes, the cheek is the cheek alone, the jaw and chin leave the neck out. Face-shape photos are lit so the averaged head can be read, and the shoulders are left out of those pictures; hair photos leave the shoulders out as well.
 - Each photo has a line that tells what is seen: no names, no praise.
 
 ## Into the picture

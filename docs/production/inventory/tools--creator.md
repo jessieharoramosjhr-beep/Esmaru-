@@ -17,6 +17,6 @@
 | [tools/creator/plates.cjs](../../../tools/creator/plates.cjs) | 12413 |
 | [tools/creator/roots.py](../../../tools/creator/roots.py) | 4404 |
 | [tools/creator/tiles-lab.js](../../../tools/creator/tiles-lab.js) | 55502 |
-| [tools/creator/tiles-words.json](../../../tools/creator/tiles-words.json) | 8922 |
-| [tools/creator/tiles.cjs](../../../tools/creator/tiles.cjs) | 17128 |
+| [tools/creator/tiles-words.json](../../../tools/creator/tiles-words.json) | 11389 |
+| [tools/creator/tiles.cjs](../../../tools/creator/tiles.cjs) | 17187 |
 | [tools/creator/twins.py](../../../tools/creator/twins.py) | 4290 |

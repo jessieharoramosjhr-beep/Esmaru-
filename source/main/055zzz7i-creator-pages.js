@@ -9,7 +9,7 @@
    - Body: height, weight, muscle, shoulders, hips, arms, legs and the rest, thirteen parts, by the creator's ring and by sliders
      beside it that show the same numbers.
    - Clothes: what they put on this first morning, piece by piece, out of what the house that raised them wears.
-   - You: the whole figure in the doorway, the name, how they sound (055zzz7q), how they carry themselves.
+   - You: the whole figure in the doorway, the name, how they sound (055zzz7s), how they carry themselves.
    Why, in the author's words (25 Dec 2026): "reuse the hair styles, and facial features of all models in the game,
    interchangeably. Also different skin tones and yea basically level what have up tremendously"; (24 Dec) "save any
    hairstyle, like, even if I don't end up using it, save it, because what if I wanna reuse it?"; (24 Dec) "Make sure none
@@ -450,7 +450,7 @@ body.pad #pg16.pg16 button:focus-visible,#pg16.keys .shots button:focus-visible,
     inp.addEventListener('input', () => send(false)); inp.addEventListener('change', () => send(true)); inp.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); inp.blur(); } });
     const r = { el: box, input: inp, look: { near: 'body' }, focus: () => null, refresh() { if (document.activeElement !== inp) inp.value = given(read()); H.v.textContent = fam ? given(read()) + ' ' + fam : read(); }, move: () => false, press() { try { if (document.body.classList.contains('pad') && HH.handheld1202 && HH.handheld1202.keyboard) { HH.handheld1202.keyboard(inp); return true; } } catch (e) { api.err = String(e && e.message || e); } inp.focus(); inp.select(); return true; } }; return add(r);
   }
-  /* how they sound: 055zzz7q keeps and plays it */
+  /* how they sound: 055zzz7s keeps and plays it */
   function voiceRows() {
     const V = typeof HEIRVOICE16 !== 'undefined' ? HEIRVOICE16 : null; if (!V) return; const of = d => V.of(d), set = k => (r, d, v) => { d.voice16 = Object.assign(of(d), { [k]: v }); }, look = { near: 'face', turn: 10 }, hear = () => { try { V.hear(dna()); } catch (_) {} };
     const deg = (lo, hi) => v => Math.abs(v) < 8 ? 'in the middle' : (Math.abs(v) < 38 ? 'a little ' : Math.abs(v) > 78 ? 'much ' : '') + (v < 0 ? lo : hi);
