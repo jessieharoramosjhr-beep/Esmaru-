@@ -71,13 +71,13 @@ const CLOSET16 = (() => {
   const HANG = { palm: [1, 1.38, .34, 0, .03], hide: [2, 1.378, .34, -.076, -.36], short: [3, .955, .34, -.02, .05], oldskirt: [4, .985, .36, -.04, -.06], oldtop: [4, 1.388, .36, -.101, -.38], dress: [4, 1.388, .36, -.101, -.19] };   /* her old top and skirt share a peg: both there, they hang as the dress they are */
   const LIST = []; let nList = 0, RAIL = null, CAPE = null;
   function arrange(up) {   /* up: which thing her mother has in her hands */
-    const s = C.st, key = AT.key + s.top + s.skirt + (s.cape ? 1 : 0) + ST.gone + ST.other + (up ? 'up' + up + HELD.x.toFixed(2) : ''); if (AT.made === key) return; AT.made = key; nList = 0;
+    const s = C.st, key = AT.key + s.top + s.skirt + (s.cape ? 1 : 0) + ST.gone + ST.other + (up ? 'up' + up + HELD.x.toFixed(3) + HELD.y.toFixed(3) + HELD.z.toFixed(3) : ''); if (AT.made === key) return; AT.made = key; nList = 0;
     const yaw = AT.a + Math.PI, c = Math.cos(yaw), n = Math.sin(yaw), c1 = c, n1 = n;   /* the branch's z looks into the room */
     RAIL = c117TRS(AT.x, AT.y + HIGH, AT.z, yaw, 0, 0, 1);
     const put = (what, peg, how) => { const [i, top, flat, at, swing] = HANG[how || what], hand = up === what, c = hand ? Math.cos(HELD.yaw) : c1, n = hand ? Math.sin(HELD.yaw) : n1, x = PEGS[i], w = .90, cs = Math.cos(swing), sn = Math.sin(swing), M = new Float32Array(16);
       /* her front is -z, so what hangs is turned to face the room */
       const Z = [-n * flat, 0, -c * flat], ox = hand ? HELD.x : AT.x + c * x + n * .085, oz = hand ? HELD.z : AT.z - n * x + c * .085, oy = hand ? HELD.y : AT.y + HIGH + .03;
-      M[0] = -c * cs * w; M[1] = sn * w; M[2] = n * cs * w; M[4] = c * sn; M[5] = cs; M[6] = -n * sn; M[8] = Z[0]; M[10] = Z[2]; M[12] = ox - M[0] * at - M[4] * top; M[13] = oy - M[1] * at - M[5] * top; M[14] = oz - M[2] * at - M[6] * top; M[15] = 1; LIST[nList++] = peg || what; LIST[nList++] = M; };
+      const g = hand && ST.shown ? w * .62 : w;   /* gathered by its strings into one hand */ M[0] = -c * cs * g; M[1] = sn * g; M[2] = n * cs * g; M[4] = c * sn; M[5] = cs; M[6] = -n * sn; M[8] = Z[0]; M[10] = Z[2]; M[12] = ox - M[0] * at - M[4] * top; M[13] = oy - M[1] * at - M[5] * top; M[14] = oz - M[2] * at - M[6] * top; M[15] = 1; LIST[nList++] = peg || what; LIST[nList++] = M; };
     if (s.top !== 'palm') put('palm'); if (s.top !== 'hide') put('hide'); const both = s.top !== 'old' && s.skirt !== 'old' && up !== 'oldtop' && up !== 'oldskirt' ? 'dress' : null; if (s.top !== 'old') put('oldtop', null, both); if (s.skirt !== 'short') { put('short'); put('short', 'kit'); } if (s.skirt !== 'old') put('oldskirt', null, both);
     CAPE = s.cape || !has() ? null : c117TRS(AT.x + c * PEGS[0] + n * .05, AT.y + HIGH + .02, AT.z - n * PEGS[0] + c * .05, yaw, 0, 0, 1);
   }

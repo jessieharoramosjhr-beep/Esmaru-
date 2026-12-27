@@ -10,8 +10,8 @@ if (HH.acted16) (() => {
   A.add([
     /* ---------- the second morning ---------- */
     [/^The boat is drawn up under the cliff/, { near: 0, hold: 7.4, say: [], act: [
-      [0, S => S.look('Lisuna', 'sea', .5).lens('Lisuna.face', 1.15).face('Lisuna', { browIn: .5, wide: .2 })], [2.2, S => S.look('Lisuna', 'home', .9).face('Lisuna', SAD)], [4.0, S => S.lens().lay('ashRight16', 'Lisuna', 'ground').look('Lisuna', 'thing:ashRight16', .6)],
-      [4.8, S => S.hand('Lisuna', 'r', 'thing:ashRight16', .9, 'flat').set('Lisuna', { lean: -.30 }, .9).lens('thing:ashRight16', .95, .35)], [6.4, S => S.rub('Lisuna', 'r', .02, .6)]] }],
+      [0, S => S.look('Lisuna', 'sea', .5).lens('Lisuna.face', 1.15).face('Lisuna', { browIn: .5, wide: .2 })], [2.2, S => S.look('Lisuna', 'home', .9).face('Lisuna', SAD)], [4.0, S => S.pose('Lisuna', 'kneel').lay('ashRight16', 'Lisuna', 'ground').look('Lisuna', 'thing:ashRight16', .1).lens('thing:ashRight16', 1.05, .4)],   /* down on her knee on the cut: standing, her hand stayed a third of a metre above the print */
+      [4.8, S => S.hand('Lisuna', 'r', 'thing:ashRight16', .9, 'flat').set('Lisuna', { lean: -.30 }, .9)], [6.4, S => S.rub('Lisuna', 'r', .02, .6)]] }],
     [/Her heel always fitted inside mine/, { near: 0, hold: 7.6, say: [], act: [
       [0, S => S.hand('Lisuna', 'r', 'heel', .6, 'pinch').look('Lisuna', 'heel', .4)], [1.2, S => S.hand('Lisuna', 'r', 'heel', .1, 'spread')], [2.0, S => S.hand('Lisuna', 'r', 'Lisuna.foot', .9, 'spread').look('Lisuna', 'Lisuna.foot', .6)],
       [3.6, S => S.hand('Lisuna', 'r', 'heel', .9, 'spread').look('Lisuna', 'heel', .6)], [4.9, S => S.hand('Lisuna', 'r', 'past heel', .5, 'point').face('Lisuna', { browIn: .7, wide: .35 }, .4)], [6.2, S => S.look('Lisuna', 'post', .7).hand('Lisuna', 'r', 'lap', .9, 'fist')]] }],

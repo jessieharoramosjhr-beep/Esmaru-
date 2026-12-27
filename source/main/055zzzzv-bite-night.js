@@ -240,7 +240,8 @@ HH.biteNight16=(()=>{
         if(bed){const y=h.y+1,l=Math.hypot(bed.cx-fire.cx,bed.cz-fire.cz)||1,ux=(bed.cx-fire.cx)/l,uz=(bed.cz-fire.cz)/l;c.room=h;E.x=fire.cx;E.z=fire.cz;E.y=y;EYEP.x=bed.cx+ux*.12-uz*.28;EYEP.z=bed.cz+uz*.12+ux*.28;EYEP.y=y+.62;R.x=E.x+ux*.74;R.z=E.z+uz*.74;R.y=y;R.yaw=c117Yaw(-ux,-uz);LOOK.x=R.x-uz*.05;LOOK.y=y+.66;LOOK.z=R.z+ux*.05}}
       for(const e of ents)if(e&&e!==P&&Math.abs(e.x-cl.x)<7&&Math.abs(e.z-cl.z)<7)c.hid2.push(e);
     }
-    c.ctx.island.setStage(draw,NIGHT);
+    /* in her own room the night sky gives next to nothing: with a scene's usual fill (1.24) her mother's back was blue beside the fire */
+    c.ctx.island.setStage(draw,c.room?{tod:NIGHT,grade:'none',amb:.18,sunF:.05,still16:true}:NIGHT);
     document.body.classList.remove('mem16on');
     B.woke=WOKE[c.who]+(c.home?HEARTH:ALONE);
     c.ctx.scene('Awake','Lisuna',B.woke,'grief',[[c.home?'Lie down again.':'Wait for first light.',()=>settle(c)]]);

@@ -4,7 +4,8 @@
 
    What it does
      before the ships  while the player is Lisuna in her own days, the founding kit of 002 (barrel, torch, second fire, the flag), the crate
-                       of 000, and the written records of 011 are not there: not drawn, not in the way, no light. They come back when her
+                       of 000, the written records of 011 and the crew's camp by
+                       the landing (beds, timber, cargo) are not there: not drawn, not in the way, no light. They come back when her
                        act ends. (The burial ground stands in her days too: it is the Keilan's own, 055zzzzzz-himal.) Later, when she is played inside Mateo's story (055zzzzo), the settlers have come and their
                        things stand.
      the spring        the well the campaign puts in the village (placeWell70) was a masonry well with a roof, there from the first day. It is
@@ -89,11 +90,14 @@ void main(){vec3 V=normalize(uCam-vW);if(vK>.5){float x=vK-1.5,y=vL.y*7.+uT*5.5,
   HALL.parts = HALL.parts.filter(q => !white(q[6])); BON.parts = BON.parts.filter(q => !white(q[6]) && q[6] !== K.wood && q[6] !== K.woodD);
   const flagless = t => Object.assign({}, t, { n: 'Village Hearth', parts: t.parts.filter(q => q[7] || q[1] < .25 && q[4] < .2) }), SPRING = Object.assign({}, PROP_TYPES.well, { n: 'Spring', desc: 'Water that comes out of the rock. The Keilan drank here long before anyone cut a well.', parts: [] });
   const before = () => !!HH.islandNight?.active && !HH.whoWakes16?.awake;
-  const founding = p => { const c = spawn.cx, z = spawn.cz; return p.tid === 'barrel' && p.x === c + 2 && p.z === z + 1 || p.tid === 'torch' && p.x === c - 1 && p.z === z + 2 || p.tid === 'bonfire' && p.x === c + 3 && p.z === z + 6 || p.tid === 'graveyard' && Math.hypot(p.x - c - 8, p.z - z - 8) < 3 || p.tid === 'vale_record' || p.tid === 'vale_clue'; };
+  /* the crew's own camp by the landing (seven beds, Gil's timber, the canoe's cargo) is laid when the world is made: nobody has landed yet in her act */
+  const camp = p => p.tid === 'shorecache18' || p.tid === 'timber70' || p.tid === 'bed' && !p.lot && !islStructure81(p) && outdoors837(p);
+  const founding = p => { const c = spawn.cx, z = spawn.cz; return p.tid === 'barrel' && p.x === c + 2 && p.z === z + 1 || p.tid === 'torch' && p.x === c - 1 && p.z === z + 2 || p.tid === 'bonfire' && p.x === c + 3 && p.z === z + 6 || p.tid === 'graveyard' && Math.hypot(p.x - c - 8, p.z - z - 8) < 3 || p.tid === 'vale_record' || p.tid === 'vale_clue' || camp(p); };
   function solid(p, on) { for (const [x, z] of propCells(p.t, p.x, p.z, p.rot)) for (let k = 0; k < p.t.hc; k++) { const i = IDX(x, p.y + k, z); if (on) { pcell.set(i, p); if (p.t.block) psolid[i] = 1; } else { pcell.delete(i); psolid[i] = 0; } } }
+  const bare = t => Object.assign({}, t, { parts: [], emit: 0, light: 0, warm: false });
   function hide() {
     if (C.hidden) return; C.hidden = { props: [], crate: -1 };
-    for (const p of props) { if (p.tid === 'hall') { C.hidden.props.push({ p, t: p.t, hall: true }); p.t = flagless(p.t); continue; } if (!founding(p)) continue; const h = { p, t: p.t, L: lights.get(p.lightKey) }; solid(p, false); if (h.L) { lights.delete(p.lightKey); relight(h.L.x, h.L.y, h.L.z, h.L.r); } p.t = Object.assign({}, p.t, { parts: [], emit: 0, light: 0, warm: false }); C.hidden.props.push(h); }
+    for (const p of props) { if (p.tid === 'hall') { C.hidden.props.push({ p, t: p.t, hall: true }); p.t = flagless(p.t); continue; } if (!founding(p)) continue; const h = { p, t: p.t, L: lights.get(p.lightKey) }; solid(p, false); if (h.L) { lights.delete(p.lightKey); relight(h.L.x, h.L.y, h.L.z, h.L.r); } p.t = bare(p.t); C.hidden.props.push(h); }
     const i = IDX(spawn.cx - 2, spawn.gy + 1, spawn.cz - 2); if (world[i] === BID.crate) { world[i] = AIR; C.hidden.crate = i; markBox(spawn.cx - 3, spawn.gy, spawn.cz - 3, spawn.cx - 1, spawn.gy + 2, spawn.cz - 1); } CEM63.dirty = true; syncCemetery63(); worldVer++;
   }
   function back() {
@@ -109,6 +113,7 @@ void main(){vec3 V=normalize(uCam-vW);if(vK>.5){float x=vK-1.5,y=vL.y*7.+uT*5.5,
   }
   function draw() {
     if (C.hidden && !before()) back(); else if (!C.hidden && before()) hide();
+    else if (C.hidden) for (const h of C.hidden.props) if (!h.hall && h.p.t.parts.length) { h.t = h.p.t; h.p.t = bare(h.t); }   // 013 rolls the beds up while she plays: keep that for later, still out of sight
     const fx = bmOn ? bm.fx : camEx, fz = bmOn ? bm.fz : camEz; let ns = 0, nf = 0;
     for (const p of list()) { const d = Math.hypot(p.cx - fx, p.cz - fz); if (d > 90 || !frusSphere(p.cx, p.y + .5, p.cz, 2.2)) continue;
       if (p.t === SPRING) { ns++; ib82Add('rock82spring', p.cx, p.y, p.cz, p.yaw16, 1, 1, 1, 1, 1, 1, p._sun16, p._bl16); if (d < 60) drawWater(p);

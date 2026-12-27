@@ -173,14 +173,21 @@ HH.acted16 = (() => {
   /* the flat stones of the way to a door (012: one every .72 m, 7 cm thick): what is laid down there lies on them */
   const slab = (x, z) => { for (const h of (typeof VLIGHT16 !== 'undefined' ? VLIGHT16.homes : [])) { const w = z - h.z - 5.4; if (Math.abs(x - h.x) < .36 && w > -.28 && w < 2.44 && Math.abs(w - Math.round(w / .72) * .72) < .25) return .062; } return 0; };
   E.air = clear; E.stones = stones;   /* for the scenes that choose where people stand (055zzzzzzp level) */
-  let camAt = -1, camOk = false, camA = 0, lensT = 0; const C = new Float64Array(3);
+  /* of two people the lens sees both: standing in line with them, one has the other's back in front of the face (Ralena behind what she held up, 27 Dec). V2: the line from the one nearest the spot to the next */
+  const V2 = new Float64Array(2); function pair(X, Z) { let a = null, b = null, da = 9, db = 9; for (const p of by.values()) { if (!p.on || !p.bones) continue; const q = Math.hypot(p.x - X, p.z - Z); if (q < da) { b = a; db = da; a = p; da = q; } else if (q < db) { b = p; db = q; } } V2[0] = V2[1] = 0; if (!b || db > 2) return; const l = Math.hypot(b.x - a.x, b.z - a.z) || 1; V2[0] = (b.x - a.x) / l; V2[1] = (b.z - a.z) / l; }
+  let camAt = -1, camX = 0, camZ = 0, camOk = false, camA = 0, camD = 1, lensT = 0; const C = new Float64Array(3);
   function shoot(cam) {
     const n = E.lensA; if (!n) return; const b0 = get(LEAD(n)); if (!b0.bones || !spot(n, b0, b0.h[1], null)) return; const X = V[0], Y = V[1], Z = V[2], d = (E.lensB || .8) * (1 - .06 * Math.min(1, (E.t - E.lensAt) / 5));
     let dx = cam.x - X, dy = (cam.y - Y) * .75 + (E.lensC || 0), dz = cam.z - Z; const m = Math.hypot(dx, dy, dz) || 1; dx /= m; dy /= m; dz /= m;
     /* where it can stand: the scene's own side if there is room, or as little round from it as there has to be, and nearer their face than their back */
-    if (camAt !== E.lensT) { camAt = E.lensT; camOk = false; const two = /both$/.test(n); let best = -9; for (let i = 0; i < SIDES.length; i++) { const a = SIDES[i], c = Math.cos(a), k = Math.sin(a), ux = dx * c + dz * k, uz = dz * c - dx * k, x = X + ux * d, y = Y + dy * d, z = Z + uz * d, r = clear(x, y, z, X, Y, Z); if (r <= 0) continue; const see = -(ux * Math.sin(b0.yaw) + uz * Math.cos(b0.yaw)), w = r - Math.abs(a) * .25 + (two ? 0 : see * .5) - (i ? .04 : 0) + leaves(x, y, z, X, Y, Z) - (two ? 0 : crowd(x, y, z, X, Y, Z, LEAD(n))); if (w > best) { best = w; camA = a; camOk = true; } } if (!camOk) E.lensNo = (E.lensNo || 0) + 1; }
-    if (!camOk) return; const c = Math.cos(camA), k = Math.sin(camA), x = X + (dx * c + dz * k) * d, y = Y + dy * d, z = Z + (dz * c - dx * k) * d;
-    /* a little under it: the words have the bottom of the picture */ const ax = X, ay = Y - d * .10, az = Z; cam.x = x; cam.y = y; cam.z = z; cam.yaw = c117Yaw(ax - x, az - z); cam.pitch = Math.atan2(ay - y, Math.hypot(ax - x, az - z));
+    if (camAt !== E.lensT || Math.abs(X - camX) + Math.abs(Z - camZ) > .30 && /both$/.test(n)) { camX = X; camZ = Z; camAt = E.lensT;   /* and again when they have come to stand somewhere else since */
+      camOk = false; camD = 1; const two = /both$/.test(n); if (two) pair(X, Z); let best = -9;
+      for (let near = 0; near < (two ? 2 : 1); near++) { const q = near ? .84 : 1;   /* two people in a small room: a step nearer before going round behind one of them */
+        for (let i = 0; i < SIDES.length; i++) { const a = SIDES[i], c = Math.cos(a), k = Math.sin(a), ux = dx * c + dz * k, uz = dz * c - dx * k, x = X + ux * d * q, y = Y + dy * d * q, z = Z + uz * d * q, r = clear(x, y, z, X, Y, Z); if (r <= 0) continue; const see = -(ux * Math.sin(b0.yaw) + uz * Math.cos(b0.yaw)), line = Math.max(0, Math.abs(ux * V2[0] + uz * V2[1]) - .5) * 1.5;
+          const w = (two ? r * .5 - Math.abs(a) * .35 - line - near * .06 : r - Math.abs(a) * .25 + see * .5 - crowd(x, y, z, X, Y, Z, LEAD(n))) - (i ? .04 : 0) + leaves(x, y, z, X, Y, Z); if (w > best) { best = w; camA = a; camD = q; camOk = true; } } }
+      if (!camOk) E.lensNo = (E.lensNo || 0) + 1; }
+    if (!camOk) return; const c = Math.cos(camA), k = Math.sin(camA), x = X + (dx * c + dz * k) * d * camD, y = Y + dy * d * camD, z = Z + (dz * c - dx * k) * d * camD;
+    /* a little under it: the words have the bottom of the picture */ const ax = X, ay = /both$/.test(n) ? Y + .05 : Y - d * .10, az = Z;   /* of two people standing, their heads are in it (they were cut off at the eyes, 27 Dec) */ cam.x = x; cam.y = y; cam.z = z; cam.yaw = c117Yaw(ax - x, az - z); cam.pitch = Math.atan2(ay - y, Math.hypot(ax - x, az - z));
   }
   const LEAD = n => { const p = part(n); return p[0] ? full(p[0]) : 'Lisuna'; };
   /* how much too far the place V is for this arm: from the shoulder, along an arm that is nearly straight */
@@ -217,7 +224,8 @@ HH.acted16 = (() => {
   const HOLD = {};
   /* the fat lamp, in a hand or on the ground: with its flame, and where the flame was last, so the scene's light can come from it: A.lit(x, y, z) gives that place, or the one asked with when no lamp is out */
   const FL = { x: 0, y: 0, z: 0, t: -1e9 }; const lamp = (x, y, z, a) => { aulin16(x, y, z, a, 1, 1); FL.x = x; FL.y = y + .10; FL.z = z; FL.t = performance.now(); };
-  E.lit = (x, y, z, r, c, i) => { const k = performance.now() - FL.t < 900; c117Light(k ? FL.x : x, k ? FL.y : y, k ? FL.z : z, r, c, i, true); };
+  E.flame = () => performance.now() - FL.t < 4000;   /* four seconds, as a room holds its light: on a slow machine a frame can take one */
+  E.lit = (x, y, z, r, c, i) => { const k = performance.now() - FL.t < 4000 && Math.abs(FL.x - x) + Math.abs(FL.z - z) < 5; c117Light(k ? FL.x : x, k ? FL.y : y, k ? FL.z : z, r, c, i, true); };
   E.grip = HOLD;   /* prop: [off x, y, z, pitch, yaw, roll, scale] in the hand's own axes */
   function held(b, h) {
     const o = (h.s ? 21 : 19) * 16, M = b.bones, g = HOLD[h.prop] || HOLD.any; let m = h.M || (h.M = new Float32Array(16)); const sx = Math.hypot(M[o], M[o + 1], M[o + 2]) || 1, sy = Math.hypot(M[o + 4], M[o + 5], M[o + 6]) || 1, sz = Math.hypot(M[o + 8], M[o + 9], M[o + 10]) || 1;

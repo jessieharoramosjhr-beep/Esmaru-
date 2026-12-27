@@ -3,6 +3,7 @@
 // Plays Lisuna's act page by page on the virtual controller, from the leg asked for, and on every page checks what is on the screen while the picture runs:
 //   - every caption is something somebody says, under the name of the person who says it
 //   - a page with something told in it has its actions (055zzzzzzl to o): what is told is done by somebody
+//     (Ivo's hand going up on the watch, and hers catching it, are done by 055zzzb itself; tests/cliff-watch.cjs checks that they touch)
 //   - no hand misses what it reaches for by more than a hand, and nothing throws.
 // Between the pages the walk is skipped (tests/lisuna-night.cjs, tests/lisuna-days.cjs walk it). PICK: a pattern of options to prefer. NAME: what the pictures are called, in qa/acted/.
 // Legs of the first night: lamp, home, weaver, ridge. Of the days: search, dara, spring, dusk, escort, longway, rescue, treeline.
@@ -35,7 +36,7 @@ setTimeout(() => { console.log('FAIL ran out of time'); process.exit(2); }, +(pr
     const s = await see(), w = await what(); if (!s) { console.log('the chapter is over'); break; }
     if (s.hidden || !w.page || w.page === last) { still++; if (w.stop && still % 6 === 5) await ev('HH.islandNight.skipLeg()'); else if (!s.hidden && !s.navHidden && s.nav.length && still % 20 === 19) await pad.press(page, pad.A); await page.waitForTimeout(250); continue; }
     still = 0; last = w.page; n++; const id = NAME + '-' + String(n).padStart(2, '0'), told = w.page.split(/\n\n/).some(p => p.replace(/“[^”]*”?/g, '').trim().length > 14 && !/\S\s{2,}\S/.test(p)); names.push(id);
-    console.log('---', id, s.title, '|', w.page.replace(/\n+/g, ' / ').slice(0, 150)); if (s.title !== 'Mission failed') ok(!told || w.row, id + (told ? ' what is told is done' : ' nobody tells the story'));
+    console.log('---', id, s.title, '|', w.page.replace(/\n+/g, ' / ').slice(0, 150)); if (s.title !== 'Mission failed') ok(!told || w.row || /I catch it\.$/.test(w.page), id + (told ? ' what is told is done' : ' nobody tells the story'));
     /* the captions run on the real clock, the actions on the drawn one: walk both, and photograph twice */
     const hold = Math.max(2.4, w.hold || 0), at = [hold * .42, hold * .98]; let shot = 0, bad = null, miss = 0;
     for (let i = 0; i < 160; i++) { const c = await see(), q = await what(); if (!c || q.page !== last) break; if (c.says && s.title !== 'Mission failed') { const key = c.who + ' ' + c.says; if (!heard.has(key)) { heard.add(key); console.log('   ', c.who + ':', c.says.slice(0, 110)); if (!/^“/.test(c.says) || !PEOPLE.test(c.who.split(' ')[0])) bad = key; } }

@@ -13,6 +13,8 @@ Jessie, 26 Dec 2026: "You should be able to see it from what they're doing, and 
 - **Also changed for it:** where the homecoming lamp stands (`055zzzb`), its flame (`055zzzzz8`), lamplight on skin growing with nearness (`055zzz7a`), the doorstep tile (`000`), painted light at doors off where the real fires are (`013`, `034`), Oren's goat fold and the clay
   bowl (`055zzzzzzq-fold.js`).
 - **Tests:** `LEG=lamp|search|dusk|rescue|escort|treeline PAGES=12 node tests/acted-pages.cjs`: every caption is speech, every told page is acted, every hand arrives, nothing throws. ACT_RESULTS
+- **A scene in a real room, 27 Dec:** give the stage the room's own light, `{tod, grade:'none', amb:.18, sunF:.05, still16:true}`, and set `HH.rooms16.mine` each time it draws. With the usual fill for scenes (1.24) people inside are blue at night.
+- **Two people and one thing (Asha and the cord, `055zzzb` 'weaver'):** the second person comes round to level ground within .92 m, and the lens is found again when they have moved. Asha has a small clay lamp of her own when Lisuna's lamp was lit, and none when it was dark: then she says she felt her way.
 - **Kept written on purpose:** the reason under "Mission failed", goals and button hints. **For Jessie:** five recorded takes are thoughts, not speech, and still play with their words; the ship-watch hints, the hunt's thoughts and one line of the plans menu are thoughts too.
 - **Good to know:** a scene that cuts to another place lets go of what the hands were on (over 4 m away). A name used twice, for a pose or a prop, replaces the other everywhere: `build.py` warns.
 - **Good to know, 27 Dec:** in a scene she stands on the ground as it is drawn (`c117Cast` in `055zzzzzzl`): at the height of the game's own blocks her legs folded up under her. A lamp in somebody's hand is `S.carry(who, 'r', 'aulin16')`, and `HH.acted16.lit(x, y, z, r, c, i)` puts
@@ -25,6 +27,9 @@ Jessie's answers of 25 Dec stand in `docs/CLOTHING.md` ("Blood on them", "When t
 - **Files:** `055zzzzzzi-marks.js` (MARK16), `055zzzzzzp-marks-seen.js` (who asks), `055zzzzzzr-cape-back.js` (CAPEBACK16), `055zzzzzzs-stones.js` (where the drawn stones lie), hooks in `055zzzzzzg`, `055zzzp`, `055zzzc`, `055zzzy` (a goat over her shoulders bleeds down her back).
 - **Pitfalls found:** in a scene of hers the player is the founder, so her blood is under another number (`HH.mark16.who()`). The stone register is empty until the first picture is drawn: look again when `HH.stones16.n` changes.
 - **Good to know, 27 Dec:** the earth banked against a house reaches 6.9 m from its middle and only the house's own mesh knows it: `HH.mark16.foot(x, z)` gives the height to stand at. A lens with nowhere to stand falls back to behind her: `M.level` looks up to 10 m off for a place that has one.
+- **A skirt with shelves (found 27 Dec, fixed for everyone who wears cloth):** single points of a skirt stood 15 to 20 cm out behind the wearer. `follow` in `055zzz7c-cloth-look.js` leaves out a bone whose share is under a thousandth. The bones are measured from the island's corner, so with a thousandth
+  missing a point 160 m away landed 16 cm nearer to it. The shares now always add up to one (`legs`). Anything else that weighs bones in world coordinates has to do the same.
+- **Cloth in a round room:** the square blocks a house is built from reach in past the wall that is drawn. `HH.rooms16.holds(x, y, z)` says that somebody is inside such a room, and the cloth (032) then leaves the blocks out.
 - **Tests:** `PART=marks|asked|found|given|sewn|takenback node tests/closet.cjs`. CLOSET_RESULTS
 - **New spoken lines without a yes from Jessie, and with no recorded voice:** all in `docs/CLOTHING.md` and the two modules.
 

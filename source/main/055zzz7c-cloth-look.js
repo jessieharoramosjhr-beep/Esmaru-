@@ -358,6 +358,8 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
   function legs(pc, P) {
     const K = P.K, O = P.O, N = pc.N, rm = pc.restM, zc = P.core.cmz, G = pc.leg16 = new Float32Array(N * 24), B5 = [0, 7, 9, 8, 10], y0 = O[0][1] + .078 * K, H = y0 - rm[(pc.R - 1) * 3 + 1];
     for (let i = 0; i < N; i++) { const x = rm[i * 3], y = rm[i * 3 + 1], z = rm[i * 3 + 2], o = i * 24, t = cl((x * (O[7][0] < 0 ? -1 : 1)) / (Math.abs(O[7][0]) * .9), -1, 1), L = .5 + .5 * (t * (1.5 - .5 * t * t)), fr = cl(.5 - (z - zc) / (.10 * K), 0, 1), a = cl((O[7][1] + .03 * K - y) / (.17 * K), 0, 1) * (.38 + .62 * fr), k = cl((O[8][1] + .05 * K - y) / (.12 * K), 0, 1) * (.45 + .5 * fr), W = [1 - a, a * (1 - k) * L, a * (1 - k) * (1 - L), a * k * L, a * k * (1 - L)];
+      /* a sliver under a thousandth is not worth a bone, but its share goes to the others: the bones are measured from the island's corner, and with a thousandth missing the point landed 16 cm nearer to it, 160 m away. Single points of a skirt stood out like shelves (27 Dec) */
+      { let sum = 0; for (let b = 0; b < 5; b++) { if (W[b] < .0011) W[b] = 0; sum += W[b]; } for (let b = 0; b < 5; b++) W[b] /= sum; }
       for (let b = 0; b < 5; b++) { G[o + b * 4] = W[b]; for (let c = 0; c < 3; c++) G[o + b * 4 + 1 + c] = [x, y, z][c] - O[B5[b]][c]; } const l = Math.hypot(x, z - zc) || 1, v = cl((y0 - y) / H, 0, 1); G[o + 20] = x / l; G[o + 21] = (z - zc) / l; G[o + 22] = (.006 + .22 * Math.pow(v, 1.3) * (1.3 - .5 * fr)) * K; G[o + 23] = (.004 + .042 * v) * K; }
   }
   const LEG = [0, 7, 9, 8, 10];

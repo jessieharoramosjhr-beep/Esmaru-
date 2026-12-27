@@ -102,15 +102,20 @@
     SIDE = out[5] || 1; return out;
   }
   let SIDE = 1;
+  /* what she found hangs from her right hand by its strings, between the two of them; her left turns the stain to the light. (It hung in the air before her face, 27 Dec.) (c, s): away from the lens */
+  const STRING = { roll: .4, out: .25, wrist: .1 }, UNDER = { roll: 1.2, out: .2, wrist: .15 }, GRIP = new Float64Array(3);
+  function inHand(x, y, z, c, s) { GRIP[0] = x; GRIP[1] = y; GRIP[2] = z; const b = HH.acted16 && HH.acted16.by.get('Ralena'), R16 = HH.reach16; if (!b || !b.dna || !R16) return; R16.hand(b.dna, 1, x, y, z, 1, STRING); R16.fingers(b.dna, 1, 'half', 'grip', 1);
+    const w = R16.of(b.dna), h = 21 * 16; if (w && w[h + 15]) { GRIP[0] = w[h + 12] - w[h + 4] * .045; GRIP[1] = w[h + 13] - w[h + 5] * .045; GRIP[2] = w[h + 14] - w[h + 6] * .045; }   /* the thing hangs from where the hand is, and not the hand reaching for where the thing hangs */
+    R16.hand(b.dna, 0, GRIP[0] - c * .02, GRIP[1] - .33, GRIP[2] - s * .02, 1, UNDER); R16.fingers(b.dna, 0, 'half', 'half', 1); }
   function talk(ctx, stage, who, done, held) {
     const { island, story } = ctx, p = story.prep16, e = person(who); if (!e) return done(); const n = held || null, k = n && M.kept[n] && M.kept[n].how ? M.kept[n].how.k : kind(), full = FULL[who], again = M.log && M.log[who];
-    let x = P.x, z = P.z, y = c117Gy(P.x, P.z), ax, az, dx = e.x - x, dz = e.z - z; if (held) { /* her mother on the side where the wrap covers her shoulder to the lens */ const A = K.place(); x = A.sx + Math.cos(A.a) * .30; z = A.sz - Math.sin(A.a) * .30; y = A.y; dx = -Math.cos(A.a); dz = Math.sin(A.a); } const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l; if (!held) { const q = level(x, y, z, dx, dz); x = q[0]; z = q[1]; y = foot(x, z); dx = q[3]; dz = q[4]; } ax = x + dx * .98; az = z + dz * .98; const ay = held ? y : foot(ax, az), yl = c117Yaw(dx, dz), ya = c117Yaw(-dx, -dz);
+    let x = P.x, z = P.z, y = c117Gy(P.x, P.z), ax, az, dx = e.x - x, dz = e.z - z; if (held) { /* her mother on the side where the wrap covers her shoulder to the lens */ const A = K.place(); x = A.sx + Math.cos(A.a) * .58; z = A.sz - Math.sin(A.a) * .58;   /* .30: her mother's skirt caught on the firewood behind her and stood out like shelves */ y = A.y; dx = -Math.cos(A.a); dz = Math.sin(A.a); } const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l; if (!held) { const q = level(x, y, z, dx, dz); x = q[0]; z = q[1]; y = foot(x, z); dx = q[3]; dz = q[4]; } ax = x + dx * .98; az = z + dz * .98; const ay = held ? y : foot(ax, az), yl = c117Yaw(dx, dz), ya = c117Yaw(-dx, -dz);
     if (!held) { P.x = x; P.z = z; P.y = Math.max(P.y - .6, y + .02); e.y = Math.max(ay + .02, e.y - 1.2); e.x = ax; e.z = az; e.vx = e.vz = 0; e.yaw = ya; }
     const mid = { x: (x + ax) / 2, y: y + 1.16, z: (z + az) / 2 }, day = p.tod < .56 || p.tod > .97, A = held ? K.place() : null;
     M.holding = held || null;
     stage(h => {
       c117Cast('Lisuna', x, y, z, yl, 'watch', { ...h.says('Lisuna') }); c117Cast(full, ax, ay, az, ya, held ? 'hold16' : 'watch', { ...h.says(who) });
-      if (held) { const c = Math.sin(A.a), s = Math.cos(A.a), hx = ax - dx * .34 - c * .26, hz = az - dz * .34 - s * .26; K.show(n, hx, y + (n === 'short' || n === 'oldskirt' ? 1.16 : 1.36), hz, A.a + Math.PI);
+      if (held) { const c = Math.sin(A.a), s = Math.cos(A.a); inHand(ax - dx * .40 + c * .04, y + 1.30, az - dz * .40 + s * .04, c, s); K.show(n, GRIP[0], GRIP[1], GRIP[2], A.a + Math.PI - .3);
         const d = day ? .95 : 0; if (d) c117Light(A.h.x + MID81 + .5, y + 1.55, A.h.z + MID81 + .5 + RL82 - .35, 5.2, [1, .93, .82], d, false); else c117Light(A.h.x + MID81 + .5, y + .55, A.h.z + MID81 + .5, 4.6, [1, .60, .28], .9, false); h.camera(mid.x - c * 1.95, y + 1.34, mid.z - s * 1.95, { x: mid.x, y: y + 1.10, z: mid.z }); }
       else h.camera(mid.x + dz * 2.1 * SIDE, y + 1.34, mid.z - dx * 2.1 * SIDE, mid);
     }, held ? { tod: p.tod, grade: 'none', amb: day ? .38 : .16, sunF: .05, still16: true } : p.tod);
@@ -164,8 +169,8 @@
     stage(h => {
       c117Cast('Lisuna', x, y, z, yaw, 'scrub16', { k, face: { browIn: man ? .7 : .3, lid: .25, brow: -.1 } });
       for (let i = 0; i < 6; i++) { const a = CL[i].a; if (a > 4) continue; for (let q = 0; q < 3; q++) { const t = a - q * .22; if (t <= 0 || t > 1.9) continue; c117Put('wetRing16', c117TRS(w.x - fx * .06 + fz * CL[i].o * .3, w.y + .004 + q * .0008, w.z - fz * .06 - fx * CL[i].o * .3, 0, 0, 0, .07 + t * .42), { a: .34 * (1 - t / 1.9) * (1 - q * .28) }); } }
-      for (let i = 0; i < 6; i++) { const v = CL[i], a = v.a; if (v.k <= 0 || a > 7) continue; const e = 1 - Math.exp(-a * .55), s = .34 + e * 1.25, o = e * .42, d = v.k * Math.min(1, a / .35) * Math.pow(1 - a / 7, 1.6) / (1 + e * 1.4);
-        c117Put('washRed16' + i % 3, c117TRS(w.x + fx * (o - .02) + fz * v.o * e, w.y + .008 + i * .0026, w.z + fz * (o - .02) - fx * v.o * e, yaw + v.y + a * .05, 0, 0, s), { a: .058 * d }); }
+      for (let i = 0; i < 6; i++) { const v = CL[i], a = v.a; if (v.k <= 0 || a > 7) continue; const e = 1 - Math.exp(-a * .55), s = .24 + e * .46, o = .04 + e * .24, d = v.k * Math.min(1, a / .35) * Math.pow(1 - a / 7, 1.9) / (1 + e * 1.8);   /* a cloud no wider than her two hands, going out from the bank: over a metre wide it was a red wedge cut off along the edge of the shore (27 Dec) */
+        c117Put('washRed16' + i % 3, c117TRS(w.x + fx * (o - .02) + fz * v.o * e, w.y + .020 + i * .0026, w.z + fz * (o - .02) - fx * v.o * e, yaw + v.y + a * .05, 0, 0, s), { a: .058 * d }); }
       const sx = Math.cos(yaw), sz = -Math.sin(yaw); hands(x, y, z, fx, fz, sx, sz, w.y, n, go); eye ??= lens(x, y, z, fx, fz, sx, sz, w.y); if (eye) h.camera(LENS[0], LENS[1], LENS[2], { x: x + fx * .40, y: y + .40, z: z + fz * .40 }); else h.camera(x + fx * .95 + sx * 1.35, y + .98, z + fz * .95 + sz * 1.35, { x: x + fx * .22, y: y + .62, z: z + fz * .22 });
     }, p.tod);
     ctx.scene('Water', 'Lisuna', '', 'guard', []); { const h2 = el('h2'); if (h2) h2.textContent = ''; } const nav = el('nav'), foot = el('footer'); nav.replaceChildren(); nav.hidden = false; const b = document.createElement('button'); b.textContent = 'Scrub'; b.setAttribute('aria-current', 'true'); nav.appendChild(b); foot.textContent = '';

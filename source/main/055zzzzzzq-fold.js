@@ -56,6 +56,12 @@ HH.fold16 = FOLD16;
   }, cl01 = v => Math.max(0, Math.min(1, v));
   ib82Def('rock82fold16', s => seat(s, .30, .400, .1, 61), { yaw: false });
   ib82Def('rock82step16', s => seat(s, 0, .427, .06, 83), { yaw: false });
+  /* the flat stones piled up for the lamp that calls Aulinai home (055zzzb): five slabs of the same broken basalt, each lying on the last, the top one level. Heights as the prop had them: the lamp stands .66 over the foot */
+  ib82Def('rock82lamp16', s => {
+    const T = [[0, .00, .33, .13, .29, .3, .05], [.035, .165, .285, .088, .25, 1.4, -.03], [-.03, .315, .25, .082, .235, 2.6, .025], [.02, .455, .225, .074, .205, .8, -.02], [-.008, .588, .205, .064, .19, 2.0, 0]];
+    T.forEach(([x, y, rx, ry, rz, yaw, tilt], n) => { const top = y + ry * .92, foot = y - ry * .92, last = n === 4, w = { v: (X, Y, Z, nx, ny, nz, k) => { const t = top - (last ? 0 : .010) + (vn82(X * 11 + n * 7, 2, Z * 11) - .5) * (last ? .006 : .016), u = cl01((Y - t + .022) / .03); if (Y > t) Y = t + (Y - t) * .05; if (Y < foot) Y = foot + (Y - foot) * .15; s.v(X, Y, Z, nx * (1 - u * .9), ny * (1 - u) + u, nz * (1 - u * .9), k); } };
+      rock(w, { x, y, z: .01 * Math.sin(n * 2.3), rx, ry: ry * 1.25, rz, yaw, tilt, seed: n * 13.7 + 211, seg: 22, ring: 12, cuts: 14, edge: 24, col: stoneCol82(scl82([.25, .23, .205], .70 + .09 * (n % 3)), 60 + n * 8, .3) }); });
+  }, { yaw: false });
   /* only if this module is switched off: see LAID below */
   C117_BUILD.step16 = d => { mbEll(d, [0, .2, 0], [.36, .22, .28], [.14, .13, .12], 7); };
   /* the post: a trunk with its bark off, rubbed smooth where ropes have run, and the turns of the rope on it */
@@ -75,7 +81,7 @@ HH.fold16 = FOLD16;
   const surfaceAt = (x, z) => { let y = NaN; try { y = HH.rooted16.at(x, z); } catch (_) {} return y === y && y !== undefined ? y : groundY(Math.floor(x), Math.floor(z)) + 1; };
   /* things of stone that a scene asks for as a prop, drawn instead with the village's own stones, which have the rock's texture and stand in its light: her seat in the morning (055zzzzk)
      and the graves she digs above the goat cliffs in the days after (055zzzzt), which were 34 smooth eggs. The burial ground's fresh mound lies across, theirs along: a quarter turn */
-  const LAID = { step16: ['rock82step16', 0], cairn16: ['himal16m3', Math.PI / 2] }, NOW = []; for (let i = 0; i < 6; i++) NOW.push({ n: '', x: 0, y: 0, z: 0, a: 0, left: 0 });
+  const LAID = { step16: ['rock82step16', 0], cairn16: ['himal16m3', Math.PI / 2], lampStones16: ['rock82lamp16', 0] }, NOW = []; for (let i = 0; i < 6; i++) NOW.push({ n: '', x: 0, y: 0, z: 0, a: 0, left: 0 });
   function lay(L, m) { let e = null; for (const q of NOW) { if (q.left > 0 && q.n === L[0] && Math.abs(q.x - m[12]) + Math.abs(q.z - m[14]) < .02) { e = q; break; } if (q.left <= 0 && !e) e = q; } if (!e) return; e.n = L[0]; e.x = m[12]; e.y = m[13]; e.z = m[14]; e.a = Math.atan2(m[8], m[10]) + L[1]; e.left = 3; }
   function laid() { const G = HH.rooted16 && HH.rooted16.state; for (const q of NOW) { if (q.left-- <= 0) { q.left = 0; continue; } if (G) G.hold++; try { const X = clamp(Math.floor(q.x), 0, SX - 1), Y = clamp(Math.floor(q.y) + 1, 0, SY - 1), Z = clamp(Math.floor(q.z), 0, SZ - 1); ibAdd(q.n, q.x, q.y, q.z, q.a, 1, 1, 1, 1, 1, 1, 1, 0, sunFrac(X, Math.min(SY - 1, Y + 1), Z), blight[IDX(X, Y, Z)] / 10); } catch (e) { F.err = String(e && e.stack || e).slice(0, 260); } finally { if (G) G.hold--; } } }
   /* the day and the dream both ask for the old ring: from here on it is this one */
