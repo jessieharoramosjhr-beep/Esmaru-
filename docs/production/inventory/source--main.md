@@ -42,7 +42,7 @@
 | [source/main/034-story-v118.js](../../../source/main/034-story-v118.js) | 339205 |
 | [source/main/035-peoples-v118.js](../../../source/main/035-peoples-v118.js) | 114820 |
 | [source/main/036-home-arrival-v118-6.js](../../../source/main/036-home-arrival-v118-6.js) | 182337 |
-| [source/main/037-flora-v119.js](../../../source/main/037-flora-v119.js) | 68368 |
+| [source/main/037-flora-v119.js](../../../source/main/037-flora-v119.js) | 68792 |
 | [source/main/038-human-ground-v118-9.js](../../../source/main/038-human-ground-v118-9.js) | 160500 |
 | [source/main/039-sea-v119.js](../../../source/main/039-sea-v119.js) | 110673 |
 | [source/main/040-anim-v119.js](../../../source/main/040-anim-v119.js) | 139174 |
@@ -97,7 +97,7 @@
 | [source/main/055q-graphics-lost.js](../../../source/main/055q-graphics-lost.js) | 5117 |
 | [source/main/055r-bug-catcher.js](../../../source/main/055r-bug-catcher.js) | 23635 |
 | [source/main/055s-heir-fixes.js](../../../source/main/055s-heir-fixes.js) | 23164 |
-| [source/main/055t-hands.js](../../../source/main/055t-hands.js) | 83726 |
+| [source/main/055t-hands.js](../../../source/main/055t-hands.js) | 84133 |
 | [source/main/055u-willa-wood.js](../../../source/main/055u-willa-wood.js) | 20913 |
 | [source/main/055uz-hand-mesh-data.js](../../../source/main/055uz-hand-mesh-data.js) | 424030 |
 | [source/main/055v-body-hands.js](../../../source/main/055v-body-hands.js) | 42949 |
@@ -282,7 +282,7 @@
 | [source/main/055zzzzze-wounds.js](../../../source/main/055zzzzze-wounds.js) | 31662 |
 | [source/main/055zzzzzf-wound-motion.js](../../../source/main/055zzzzzf-wound-motion.js) | 19437 |
 | [source/main/055zzzzzg-blood-maps.js](../../../source/main/055zzzzzg-blood-maps.js) | 47338 |
-| [source/main/055zzzzzh-bleeding.js](../../../source/main/055zzzzzh-bleeding.js) | 49934 |
+| [source/main/055zzzzzh-bleeding.js](../../../source/main/055zzzzzh-bleeding.js) | 49935 |
 | [source/main/055zzzzzi-blood-on-things.js](../../../source/main/055zzzzzi-blood-on-things.js) | 16862 |
 | [source/main/055zzzzzj-avela.js](../../../source/main/055zzzzzj-avela.js) | 8962 |
 | [source/main/055zzzzzk-cave-mouths.js](../../../source/main/055zzzzzk-cave-mouths.js) | 21908 |
@@ -301,7 +301,7 @@
 | [source/main/055zzzzzx-spine-scratches.js](../../../source/main/055zzzzzx-spine-scratches.js) | 8124 |
 | [source/main/055zzzzzy-true-light.js](../../../source/main/055zzzzzy-true-light.js) | 20416 |
 | [source/main/055zzzzzz-himal.js](../../../source/main/055zzzzzz-himal.js) | 50409 |
-| [source/main/055zzzzzz1-stride.js](../../../source/main/055zzzzzz1-stride.js) | 78159 |
+| [source/main/055zzzzzz1-stride.js](../../../source/main/055zzzzzz1-stride.js) | 78336 |
 | [source/main/055zzzzzz2-cloth-on-legs.js](../../../source/main/055zzzzzz2-cloth-on-legs.js) | 8473 |
 | [source/main/055zzzzzz3-standing.js](../../../source/main/055zzzzzz3-standing.js) | 68270 |
 | [source/main/055zzzzzz4-shots.js](../../../source/main/055zzzzzz4-shots.js) | 62500 |
@@ -309,7 +309,7 @@
 | [source/main/055zzzzzz6-one-sea.js](../../../source/main/055zzzzzz6-one-sea.js) | 1989 |
 | [source/main/055zzzzzz7-strokes.js](../../../source/main/055zzzzzz7-strokes.js) | 37237 |
 | [source/main/055zzzzzz8-wading.js](../../../source/main/055zzzzzz8-wading.js) | 8460 |
-| [source/main/055zzzzzz9-blows.js](../../../source/main/055zzzzzz9-blows.js) | 24557 |
+| [source/main/055zzzzzz9-blows.js](../../../source/main/055zzzzzz9-blows.js) | 42370 |
 | [source/main/055zzzzzzb-bury.js](../../../source/main/055zzzzzzb-bury.js) | 56805 |
 | [source/main/055zzzzzzc-lift.js](../../../source/main/055zzzzzzc-lift.js) | 38062 |
 | [source/main/055zzzzzzd-last-things.js](../../../source/main/055zzzzzzd-last-things.js) | 18069 |
@@ -318,7 +318,7 @@
 | [source/main/055zzzzzzf-her-clothes.js](../../../source/main/055zzzzzzf-her-clothes.js) | 14510 |
 | [source/main/055zzzzzzg-closet.js](../../../source/main/055zzzzzzg-closet.js) | 34651 |
 | [source/main/055zzzzzzh-rooms.js](../../../source/main/055zzzzzzh-rooms.js) | 72973 |
-| [source/main/055zzzzzzj-reach.js](../../../source/main/055zzzzzzj-reach.js) | 6498 |
+| [source/main/055zzzzzzj-reach.js](../../../source/main/055zzzzzzj-reach.js) | 6719 |
 | [source/main/055zzzzzzk-last-line-acted.js](../../../source/main/055zzzzzzk-last-line-acted.js) | 33354 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
 | [source/main/INDEX.md](../../../source/main/INDEX.md) | 140587 |

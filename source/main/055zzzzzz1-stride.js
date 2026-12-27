@@ -554,7 +554,7 @@ HH.stride16 = (() => {
     /* the body passes over the standing foot; standing about, the weight moves from leg to leg over feet that stay put */
     const side = w * ((1 - r) * (F.fem ? .030 : .022) + r * .010) * F.U * cos(ph - .31) + (1 - w) * sin(A.wsh || 0) * .6 * F.U; base[12] += rx * side; base[14] += rz * side; base[13] += F.off;
     setArms = 0;
-    if (free0(o)) {
+    if (free0(o) && !o.paleCaptureWrists) {
       const t = A.t || 0, lo = lerp(-.52, -1.15, w);
       if (D.lisunaMesh) {
         const loose = min(.145, R.room) + .024 * sin(t * 1.9) + .05 * r, sw = sin(ph - .22) * w; A.lz = -loose - .036 * max(0, sw); A.rz = loose - .036 * min(0, sw);
@@ -587,6 +587,7 @@ HH.stride16 = (() => {
         q -= (sp - was - can) * dt; E[j] = v; E[j + 1] = was + can;   /* what no body does by itself goes into the offset */
         if (q || w) { const k = i < 9 && i > 5 ? 11 : i > 14 ? 16 : 12, z = i < 6 ? .74 : i < 9 || i > 14 ? 1 : .86, n = dt > .02 ? 2 : 1, h = dt / n; for (let m = 0; m < n; m++) { w += (-k * k * q - 2 * z * k * w) * h; q += w * h; } if (abs(q) < 2e-5 && abs(w) < 2e-4) q = w = 0; }
       }
+      if (i < 6 && o.paleCaptureWrists) q = w = 0;   /* a hand that holds something (REACH16) stays on it */
       E[j + 2] = q; E[j + 3] = w; EV[i] = v + q;
     }
     if (!again) F.eT = T;
@@ -642,7 +643,7 @@ HH.stride16 = (() => {
         if (!F) { const r = old.apply(this, arguments), l = rigUid != null ? PEOPLE.get(rigUid) : null; if (l && now() - l[0].t < .3) { shadow(l[0], base); keep(l[0], A); } return r; }
         CUR.rag = 0;
         if (A.legs || (o && o.air124)) { CUR.pass = 1; F.off = F.offV = 0; F.drop = F.dropV = 0; API.stats.pass++; keep(F, A); const r = old.apply(this, arguments); CUR.pass = 0; if (F.near && !CUR.rag) seen(F); else { F.L.mode = F.Q.mode = GONE; F.tAnk = -9; } return r; }
-        const bx = base[12], bz = base[14]; write(F, CUR.R, base, D, dn, o, A); loose(F, A, o); if (F.near && CFG.ease) ease(F, A, o, base, bx + F.hx, bz + F.hz);
+        const bx = base[12], bz = base[14]; write(F, CUR.R, base, D, dn, o, A); loose(F, A, o); if (HH.reach16?.solving()) keep(F, A); else if (F.near && CFG.ease) ease(F, A, o, base, bx + F.hx, bz + F.hz);
         const r = old.apply(this, arguments);
         if (setArms) { o._ly = o._ry = 0; setArms = 0; }
         if (F.L.mode !== GONE && !CUR.rag) { solveLeg(L, CUR.R, 0, F.L); solveLeg(L, CUR.R, 1, F.Q); F.tAnk = F.t; API.stats.full++; } else API.stats.far++;

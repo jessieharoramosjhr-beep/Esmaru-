@@ -513,14 +513,17 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     const now = performance.now() / 1000, st = stateOf(job.side), pz = poseOf(job), side = job.side, sz = H.sz || (H.sz = sizeOf()), S = sz.S, th = sz.th; sculpt = sculptOf();
     const dt = cl(now - (st.t || now), 0, .1); st.t = now; const fresh = st.seenF < H.f - 2 && now - st.seen > .25; st.seen = now; st.seenF = H.f; /* hidden for a frame or more and a quarter second */
     let G = { p: job.G.p.slice(), R: job.G.R.map(c => c.slice()) };
-    if (!job.pose && pz.k !== 'grip') { const nk = H.near ?? .8; G.p = [G.p[0] * nk, G.p[1] * nk + .01, G.p[2] * nk]; } /* nearer the eye, as for tools (vmPose) */
+    const bl = H.blow && !job.pose && pz.k === 'fist' && pz.key !== 'block' ? H.blow(side) : null;   /* 055zzzzzz9: a blow brings its own path for the fist, the shoulder and the elbow */
+    if (!bl && !job.pose && pz.k !== 'grip') { const nk = H.near ?? .8; G.p = [G.p[0] * nk, G.p[1] * nk + .01, G.p[2] * nk]; } /* nearer the eye, as for tools (vmPose) */
     /* the guard up and in, fists about a third of a metre out at mid height as Jessie's boxing clip holds them; the remap fades out
        with reach, so a jab or cross still lands where it did and the hooks still swing across */
-    if (pz.k === 'fist' && (pz.key === 'guard' || pz.key === 'punch')) { const o = side < 0 ? [-.12, -.11, .48] : [.136, -.142, .424], gN = H.guardP || [.105, -.055, .40, .115, -.07, .37],
+    if (bl) { G.p = bl.p.slice(); G.R = vmEuler(bl.r[0], bl.r[1], bl.r[2]); }
+    else if (pz.k === 'fist' && (pz.key === 'guard' || pz.key === 'punch')) { const o = side < 0 ? [-.12, -.11, .48] : [.136, -.142, .424], gN = H.guardP || [.105, -.055, .40, .115, -.07, .37],
       n = side < 0 ? [-gN[0], gN[1], gN[2]] : [gN[3], gN[4], gN[5]], w = clamp01(1 - Math.max(0, G.p[2] - o[2]) / .35); G.p = add(G.p, scl(sub(n, o), w)); }
     /* fists, claws and the swimming hand blend between moments and rise into view; tools blend in vmPose so the tool follows */
     if (pz.k !== 'grip') {
       if (fresh) st.blend = { p: add(G.p, [side * .03, -.24, -.06]), R: G.R, t0: now, T: .26, rise: 1 };
+      else if (bl) st.blend = st.blend && st.blend.rise ? st.blend : null;
       else if (pz.key !== st.key && st.disp) st.blend = { p: st.disp.p, R: st.disp.R, t0: now, T: pz.key === 'punch' || st.key === 'punch' ? .1 : .2 };
       if (st.blend) { const k = (now - st.blend.t0) / st.blend.T; if (k >= 1) st.blend = null; else { const e = st.blend.rise ? backOut(k) : easeIO(k); G = { p: lrp(st.blend.p, G.p, e), R: Rblend(st.blend.R, G.R, clamp01(e)) }; } }
       const sw = H.sway; G.p = add(G.p, [sw[0] * .3, sw[1] * .25, 0]);
@@ -528,13 +531,13 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
       const s = CB.swing && !CB.swing.kick ? CB.swing : null;
       /* a fist in guard is turned over part way, the back of the hand up and out (as Jessie holds one); a straight punch and a hook
          finish palm down, an uppercut palm in */
-      if (pz.k === 'fist') { let rot = H.guardRot ?? 1.3; if (s && s.side === side) { const pre = s.t < s.wind, k = pre ? 0 : Math.min(1, (s.t - s.wind) / Math.max(.05, s.dur - s.wind)), ex = Math.sin(Math.min(1, k * 1.8) * Math.PI / 2), back = k > .55 ? easeIO((k - .55) / .45) : 0;
+      if (pz.k === 'fist') { let rot = H.guardRot ?? 1.3; if (bl) rot = bl.rot; else if (s && s.side === side) { const pre = s.t < s.wind, k = pre ? 0 : Math.min(1, (s.t - s.wind) / Math.max(.05, s.dur - s.wind)), ex = Math.sin(Math.min(1, k * 1.8) * Math.PI / 2), back = k > .55 ? easeIO((k - .55) / .45) : 0;
           rot += ((s.straight ? 1.55 : s.dir === 0 ? -.2 : 1.45) - rot) * ex * (1 - back); }
         st.rot = st.rot == null || fresh ? rot : st.rot + (rot - st.rot) * (1 - Math.exp(-dt / .045)); const tw = side * st.rot, c = Math.cos(tw), sn = Math.sin(tw); G.R = Rmul(G.R, [[c, sn, 0], [-sn, c, 0], [0, 0, 1]]); }
       /* a fist's elbow from the shoulder (upper arm and forearm, the elbow hanging down and out), and the wrist kept nearly
          straight along the forearm, as a fist is held to punch; a bent wrist read as a claw */
-      if (pz.k === 'fist' && !job.el) { const Sh = H.shoulder ? [side * H.shoulder[0], H.shoulder[1], H.shoulder[2]] : [side * .15, -.21, -.02], a = .24, b = .21, v = sub(G.p, Sh),
-          d = cl(len(v), .08, a + b - .002), u = nrm(v), x = (a * a - b * b + d * d) / (2 * d), h = Math.sqrt(Math.max(0, a * a - x * x)), pole = orth(nrm([side * .55, -1, -.2]), u);
+      if (pz.k === 'fist' && !job.el) { const Sh = bl ? bl.sh : H.shoulder ? [side * H.shoulder[0], H.shoulder[1], H.shoulder[2]] : [side * .15, -.21, -.02], a = .24, b = .21, v = sub(G.p, Sh),
+          d = cl(len(v), .08, a + b - .002), u = nrm(v), x = (a * a - b * b + d * d) / (2 * d), h = Math.sqrt(Math.max(0, a * a - x * x)), pole = orth(nrm(bl ? bl.pole : [side * .55, -1, -.2]), u);
         st.elb = add(add(Sh, scl(u, x)), scl(pole, h));
         const Fc = nrm(add(scl(G.R[1], Math.sin(GA)), scl(G.R[2], Math.cos(GA)))), Tg = nrm(sub(G.p, st.elb)), ax = crs(Fc, Tg), sA = len(ax);
         if (sA > 1e-5) { const k = scl(ax, 1 / sA), th2 = Math.atan2(sA, dot(Fc, Tg)) * (H.wristK ?? .85), cs = Math.cos(th2), sn2 = Math.sin(th2);

@@ -6,7 +6,7 @@
 |---|---:|
 | [tools/animation/measure-stance.cjs](../../../tools/animation/measure-stance.cjs) | 4106 |
 | [tools/animation/painter/README.md](../../../tools/animation/painter/README.md) | 1803 |
-| [tools/animation/painter/blows.cjs](../../../tools/animation/painter/blows.cjs) | 4188 |
+| [tools/animation/painter/blows.cjs](../../../tools/animation/painter/blows.cjs) | 4301 |
 | [tools/animation/painter/face-outline.cjs](../../../tools/animation/painter/face-outline.cjs) | 1582 |
 | [tools/animation/painter/film.cjs](../../../tools/animation/painter/film.cjs) | 1410 |
 | [tools/animation/painter/game.cjs](../../../tools/animation/painter/game.cjs) | 13241 |

@@ -644,6 +644,7 @@
 | [qa/story/4-after.png](../../../qa/story/4-after.png) | 1362330 |
 | [qa/story/5-title.png](../../../qa/story/5-title.png) | 1344887 |
 | [qa/story/8-ford.png](../../../qa/story/8-ford.png) | 264110 |
+| [qa/stride/stride-people.jpg](../../../qa/stride/stride-people.jpg) | 562425 |
 | [qa/stride/stride-player.jpg](../../../qa/stride/stride-player.jpg) | 616389 |
 | [qa/stride/stride.jpg](../../../qa/stride/stride.jpg) | 711949 |
 | [qa/strokes/lisunas-people-1.jpg](../../../qa/strokes/lisunas-people-1.jpg) | 97974 |
@@ -769,6 +770,13 @@
 | [qa/village-realism/2026-12-23-before-after.jpg](../../../qa/village-realism/2026-12-23-before-after.jpg) | 673507 |
 | [qa/village-realism/2026-12-23-cliffs.jpg](../../../qa/village-realism/2026-12-23-cliffs.jpg) | 327342 |
 | [qa/village-realism/2026-12-23-needs-work.jpg](../../../qa/village-realism/2026-12-23-needs-work.jpg) | 363042 |
+| [qa/wading/knee-running.jpg](../../../qa/wading/knee-running.jpg) | 86190 |
+| [qa/wading/knee-walking.jpg](../../../qa/wading/knee-walking.jpg) | 73175 |
+| [qa/wading/own-eyes-running.jpg](../../../qa/wading/own-eyes-running.jpg) | 57625 |
+| [qa/wading/shin-running.jpg](../../../qa/wading/shin-running.jpg) | 85266 |
+| [qa/wading/shin-walking.jpg](../../../qa/wading/shin-walking.jpg) | 61746 |
+| [qa/wading/waist-running.jpg](../../../qa/wading/waist-running.jpg) | 127745 |
+| [qa/wading/waist-walking.jpg](../../../qa/wading/waist-walking.jpg) | 112414 |
 | [qa/walk-shots/dara.jpg](../../../qa/walk-shots/dara.jpg) | 334244 |
 | [qa/walk-shots/home.jpg](../../../qa/walk-shots/home.jpg) | 216683 |
 | [qa/who-wakes/01-who-wakes.png](../../../qa/who-wakes/01-who-wakes.png) | 462991 |
