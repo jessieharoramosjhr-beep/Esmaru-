@@ -54,6 +54,6 @@ hiromb | Mak ham bun, ni bun. | If you go, I go. |
 saro | Nyaasa ka mi taa toobi mi toro nje. | My mother gave me this name. |
 talo | Máyo ń dè wèná ń tèle nà. | My mother gave me this name. |
 hiromb | Aninka ni anelet ni kahin kani. | My mother gave me this name. |
-saro | Toro ka le loobu baa? | What was her name? | Saro has no word for he or she. It asks about the person.
+saro | Toro ka le loobu baa? | What was her name? | Le is he, she and it: Saro has one word for all three.
 talo | Tèle yè bé? | What was her name? |
 hiromb | Kahin ay kahë do? | What was her name? |

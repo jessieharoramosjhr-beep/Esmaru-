@@ -42,7 +42,7 @@ ink | ngirimbiiri = ngiri (water) + mbiiri (black) | ìmikpéyi = ìmi (water) +
 a list of names | ndokotoro = ndoko (write) + toro (name) | àtàmítèle = àtàmí (a written thing) + tèle (name) | kasëp tuhin = kasëp (book) + tuhin, names, plural of kahin
 trader in people | kaasindo ka ndayiyo = kaasindo (trader) + ka + ndayiyo (people) | òdèsí gbèdíwe = òdèsí (trader) + gbèdíwe (people) | awon bileb = awon (trader) + bileb (people)
 buyer | joobendo = joobe (buy) + -ndo, keeper of | òlàgì = ò- + làgì (buy) | akal = a-, a person + kal (buy)
-one half of a name, a name somebody else gave | toro kumbu = toro (name) + kumbu (short) | tèle fòfó = tèle (name) + fòfó (hollow): a name with its tones gone | kahin kapus = kahin (name) + ka- + -pus (hollow)
+a name somebody else gave you | toro kumbu = toro (name) + kumbu (short) | tèle fòfó = tèle (name) + fòfó (hollow): a name with its tones gone | kahin kapus = kahin (name) + ka- + -pus (hollow)
 # group: What is felt
 patience | sooyoya = sooyo (wait) + -ya, the quality of | àgákú = à-, a thing made by the action + gákú (wait) | disel = di-, an idea + sel (wait)
 shame | ndeelambuu = ndeela (face) + mbuu (empty) | àgógbàgi = àgó (hide) + gbàgi (face): the hidden face | dingëp = di-, a feeling + ngëp (hide)

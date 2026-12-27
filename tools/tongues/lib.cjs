@@ -34,10 +34,12 @@ const norm = s => s.normalize('NFC').toLowerCase().replace(/[‑]/g, '-');
 /* every word of a tongue: { word, gloss, from: 'brief' | 'culture' | 'grown', made } */
 function words(t) {
   const out = [], seen = new Map();
-  const add = (word, gloss, from, made) => { word = word.normalize('NFC').replace(/[‑]/g, '-').trim(); const k = norm(word), o = seen.get(k); if (o) { if (!o.gloss.split('; ').some(g => norm(g) === norm(gloss))) o.gloss += '; ' + gloss; return; } const w = { word, gloss, from, made: made || '' }; seen.set(k, w); out.push(w); };
+  const add = (word, gloss, from, made) => { word = word.normalize('NFC').replace(/[‑]/g, '-').trim(); const k = norm(word), o = seen.get(k); if (o) { /* keep the fuller of two glosses that say the same */ const said = (a, b) => (' ' + norm(a).replace(/[^\p{L}' -]/gu, ' ') + ' ').includes(' ' + norm(b).replace(/^to |\s*\(.*\)$/g, '') + ' '); if (said(o.gloss, gloss)) return; o.gloss = said(gloss, o.gloss) ? gloss : o.gloss + '; ' + gloss; return; } const w = { word, gloss, from, made: made || '' }; seen.set(k, w); out.push(w); };
   if (t === 'tolvaana') { for (const w of CONTACT.creole.lexicon) add(w.w, w.gloss, 'brief', w.from ? w.origin + ' ' + w.from : w.origin || ''); return out; }
-  L.words[t].forEach((w, i) => add(w.replace(/\s*\((?:[STHCKB]|C, .*?)\)$/, ''), L.gloss[i], 'brief', ''));
+  L.words[t].forEach((w, i) => add(w, L.gloss[i], 'brief', ''));
   for (const [w, g] of L.extra[t] || []) add(w, (FIX[t] || {})[w] || g, 'culture', '');
+  /* Keilan has its own tools and more words than the brief: KEILAN72's and the ones Jessie approved since */
+  if (t === 'keilan') { const K = require('../keilan/lexicon.json').words, A = require('../keilan/additions.json').words; for (const w in K) if (!seen.has(norm(w))) add(w, K[w].gloss, 'culture', ''); for (const w in A) if (!seen.has(norm(w))) add(w, A[w].gloss, A[w].status === 'approved' ? 'culture' : 'grown', A[w].made || ''); }
   for (const g of grown) if (g.tongue === t) add(g.word, g.gloss, 'grown', g.made);
   return out;
 }
