@@ -5,6 +5,7 @@
 ## Controls, interactions and accessibility
 
 - [docs/CONTROLLER.md](../../docs/CONTROLLER.md)
+- [docs/HEIR-CREATOR.md](../../docs/HEIR-CREATOR.md): heirs' character creator, pad and touch
 - [docs/CONTROLLER-FOLLOWUP.md](../../docs/CONTROLLER-FOLLOWUP.md)
 - [docs/plans/BODY-CONTROLS.md](../../docs/plans/BODY-CONTROLS.md)
 - [docs/IPHONE.md](../../docs/IPHONE.md)

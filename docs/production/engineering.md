@@ -23,6 +23,7 @@
 - [tools/mocap](../../tools/mocap)
 - [tools/lisuna](../../tools/lisuna)
 - [tools/astc](../../tools/astc)
+- [tools/creator](../../tools/creator): givers, parts, photo tiles for the heirs' creator
 - [tools/meshy-body](../../tools/meshy-body)
 - [tools/keilan](../../tools/keilan)
 - [docs/KEILAN-CHECKER.md](../../docs/KEILAN-CHECKER.md)

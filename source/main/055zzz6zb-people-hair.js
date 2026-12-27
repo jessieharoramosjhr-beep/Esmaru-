@@ -24,15 +24,18 @@ const PEOPLEHAIR16 = (() => {
     slugs.set(dn.uid, { id: dn.castId, wear: dn.storyWear16, was: dn.before16, slug: n }); return n;
   }
   /* the head of hair a person wears, or null: not for the leads (their own modules), nor for the pale, who are drawn as they are */
-  function fileOf(dn) {
-    if (!api.on || !S16.on() || !dn || dn.cann || dn.castId === 'orig.lisuna' || dn.castId === 'pc.founder') return null; if (typeof FAM !== 'undefined' && dn === FAM.dna) return null;
+  function fileOf(dn, age) {
+    if (!api.on || !S16.on() || !dn || dn.cann || dn.castId === 'orig.lisuna' || dn.castId === 'pc.founder') return null;
+    /* a made face (055zzz7g) comes before the player is shut out of the people's hair: the heir is FAM.dna */
+    if (dn.face16 && typeof MADEDRAW16 !== 'undefined' && MADEDRAW16.wants(dn, age)) return MADEDRAW16.name(dn);
+    if (typeof FAM !== 'undefined' && dn === FAM.dna) return null;
     const s = slug(dn); return s && OWN.has(s) ? s : null;
   }
   api.fileOf = fileOf; api.own = OWN; S16.takes = dn => { const f = fileOf(dn); if (!f) return false; const e = S16.sets.get(f); return !e || e.state >= 0; };
   /* what is on the head, noted as the mesh is built */
   if (typeof phase3Hair === 'function') {
     const hair0 = phase3Hair;
-    phase3Hair = function (M, D, dn, age, out) { try { if (dn && fileOf(dn)) wear.set(dn.uid, out && out.head || 'none'); } catch (_) {} return hair0.apply(this, arguments); };
+    phase3Hair = function (M, D, dn, age, out) { try { if (dn && fileOf(dn, age)) wear.set(dn.uid, out && out.head || 'none'); } catch (_) {} return hair0.apply(this, arguments); };
   }
   /* the body's program learns to leave the old hair out (1), or skin, face and hair for someone with a model of their own (2,
      PEOPLE16, 055zzz7b): those triangles are sent off the picture */
@@ -52,7 +55,7 @@ const PEOPLEHAIR16 = (() => {
   HH.on('drawHumanMesh:before', function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
     mine = null; const u = HU.prog && HU.prog.u; if (!u || !u.uBare16) return;
     try {
-      const f = dn && !skip(opts) && (age ?? 30) > 12 ? fileOf(dn) : null, d = f ? Math.hypot(x - camEx, z - camEz) : 0; let bare = 0;
+      const f = dn && !skip(opts) && (age ?? 30) > 12 ? fileOf(dn, age) : null, d = f ? Math.hypot(x - camEx, z - camEz) : 0; let bare = 0;
       if (f) {   /* their own face and their own hair come together: the hair is groomed on that head */
         const P = typeof PEOPLE16 !== 'undefined' ? PEOPLE16.take(dn, f, d, opts) : undefined;
         if (P !== null && d < FAR) { const e = S16.set(f), hood = COVER.has(wear.get(dn.uid)); if (e.state === 1 && S16.pictured()) { if (!hood) mine = e; bare = P ? 2 : hood ? 0 : 1; } else if (P) PEOPLE16.drop(); if (bare) api.bare++; }

@@ -41,6 +41,7 @@ To make new plates, set `CHROMIUM_PATH` to the browser executable and run `node 
 - [LISUNA-VOICE-LINES-HANDOFF.md](../../docs/LISUNA-VOICE-LINES-HANDOFF.md)
 - [LISUNA.md](../../docs/LISUNA.md)
 - [PALE-FACES.md](../../docs/PALE-FACES.md)
+- [HEIR-CREATOR.md](../../docs/HEIR-CREATOR.md): the heirs' character creator (parts, photos, roads, saves)
 - [don-alvaro-meshy-handoff.md](../../docs/don-alvaro-meshy-handoff.md)
 
 ## Raw originals vs fitted exports

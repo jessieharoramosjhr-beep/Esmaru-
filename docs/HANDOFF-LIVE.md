@@ -254,7 +254,7 @@ terrain, sea and sky, the mission shots (see "Still to do, in the order planned"
   `stockAdd` was a constant that `011` replaces). The first is checked in `tests/alvaro-outfit.cjs`; the second only by reading the code.
 - **Test:** `node tests/heir-roads.cjs daughter son oldsave` (each about four minutes; they can run side by side, two at once). `daughter` leaves its world in the temp folder and `oldsave` starts from it if it is there. The other parts
   of that file (`roads`, `saves`, `page`, `mix`, `trueold`) belong to the character creator, which is **not built here**: they need its files and stop or skip without them.
-- **Next:** this is the first piece of the heirs' character creator (Jessie, 25 Dec). The rest lies in `handoff/2026-12-25/creator` on `claude/quirky-shannon-679xsr`, not on `main`.
+- **Next:** this is the first piece of the heirs' character creator (Jessie, 25 Dec). The rest is being brought onto `cursor/heir-creator-c06c` from that handoff, without merging the character branch. See `docs/HEIR-CREATOR.md` and `docs/HEIR-CREATOR-HANDOFF.md`. Not live on main until that PR lands.
 
 ## The controller at his reflection and in the river, 25 Dec: MENDED
 
