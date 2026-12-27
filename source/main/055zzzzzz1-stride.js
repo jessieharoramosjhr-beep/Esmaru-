@@ -637,6 +637,7 @@ HH.stride16 = (() => {
   function take(base, D, dn, anim, mvf, t, o) {
     if (!live() || !o || !base || !D || !dn || dn.uid == null || !D.thigh || !(D.legLen > 0)) return null;
     if (o.viewmodel63 || o.armsOnly63 || o.fight || o.corpse63 || o.seat || o.ride || o.hang110 || o.livingCarried63 || o.shoulder119 || o.pale && !paleWalk(o.pale) || o.paleCapturePlant || o.paleFeedingGround || o.pose117 === 'crawl16') return null;
+    if (HH.kneel16 && HH.kneel16.on && (o.player63 || dn.uid === playerDNA().uid)) return null; /* on the knees: 055zzzzzz9b has the legs */
     if (o.player63) { if (P.riding || P.flying) return null; try { if (SW119.swim || PK119.a) return null; } catch (_) {} }
     const R = recOf(dn.uid, D), F = find(dn.uid, base[12], base[13], base[14], now()); CUR.R = R;
     advance(F, R, base, dn, anim, mvf, t, o); upper(F, dn, o); F.print = !mine(o) && !IN.on && F.near ? 1 : 0; return F;
