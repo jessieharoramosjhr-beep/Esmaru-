@@ -1,0 +1,47 @@
+/* ===================== [WADING v1.0] BEGIN · claudeA · walking into the water =====================
+   Jessie, 23 Dec 2026: "Improve the water physics as well." "Make the movements extremly natural." "Research physics, gravity, anatomy."
+
+   What was lacking: the water slowed everyone to one fixed share of their speed as soon as it reached the knee, not before and not more
+   after; the legs went through it without a ring, a splash or a drop.
+   Research: docs/research/movement/water-unfinished.md ("wading speed", "foot entry").
+     [S] Postacchini 2020, over 200 people: walking speed = (.64 - .25 D) of the dry speed's scale, running = (1.28 - .85 D), D the depth in
+         metres. So water to the shin takes a tenth of a walk and a seventh of a run, to the waist a third and more than half.
+     [S] Fantozzi 2015: steps about 10 cm shorter in water, knee and hip bent more as the foot lands (040 has the high knees).
+     [G] how much water a foot throws: by its speed and the depth. Ankle deep a runner throws most; over the knee the leg only pushes.
+   How it works: at each footfall (055zzzzzz1 tells) a ring, a little foam and some drops where the foot goes in, and one behind where the
+   other comes out; past the thigh a bow ripple off the body instead. Others who wade within a few metres do the same.
+   Drawn by 055zzzzzz7's water. Cost: nothing on dry ground. HH.wading16.on = false turns it off.  Test: tests/wading.cjs */
+HH.wading16 = (() => {
+  const { sin, cos, abs, min, max, hypot } = Math, API = { on: true, err: null, steps: 0 }, fail = e => { API.err = String(e && e.stack || e).slice(0, 300); };
+  /* the share of the dry speed left at this depth (001 asks before it moves the player) */
+  API.slow = v => {
+    const d = SW119.s || 0; if (!API.on || SW119.surf == null) return P.inWater ? .55 : 1; if (d < .04 || SW119.swim) return 1;
+    const D = min(d, 1.35), r = min(1, max(0, (v - 1.9) / .7)); return (1 - r) * max(.42, (.64 - .25 * D) / .64) + r * max(.22, (1.28 - .85 * D) / 1.28);
+  };
+  /* one foot goes into the water at x, z. d: depth, v: speed, fx fz: the way they go, side: -1 left, 1 right */
+  function foot(x, z, y, d, v, fx, fz, side) {
+    const W = HH.strokes16; if (!W?.on || !(d > .02)) return; API.steps++; const run = min(1, max(0, (v - 1.9) / 2.6)), shin = min(1, d / .16), sheet = d < .5 ? 1 - max(0, d - .22) / .28 : 0, rx = -fz, rz = fx, X = x + rx * side * .10, Z = z + rz * side * .10, a = .30 + .25 * min(1.4, v) + .7 * run;
+    W.stir(X + fx * .16, Z + fz * .16, a * (.5 + .5 * shin), (.05 + .16 * min(1.4, v) + .75 * run) * (d > .7 ? .4 : 1));
+    if (d < .75) W.stir(x - fx * (.32 + .2 * run) - rx * side * .1, z - fz * (.32 + .2 * run) - rz * side * .1, a * .55, .05 + .3 * run);
+    const n = sheet > .02 ? (3 + 5 * min(1.4, v) + 26 * run) * sheet * (.35 + .65 * shin) | 0 : 0; if (n > 0) W.spray(X + fx * .12, y, Z + fz * .12, n, (.55 + .35 * v) * (.6 + .4 * shin), .35 + .28 * v, fx * v * .35, fz * v * .35, .006 + .004 * run);
+  }
+  API.foot = foot;
+  let side = 1, bow = 0;
+  { const old = sfx.step; sfx.step = function () { const r = old.apply(this, arguments); try { if (API.on && SW119.surf != null && !SW119.swim && !P.flying && !riding()) { const v = hypot(P.vx, P.vz), d = SW119.s || 0; const G = HH.stride16?.player; side = G ? (G.lastFall ? 1 : -1) : -side; if (v > .15 && d > .02) foot(P.x, P.z, SW119.surf, d, v, P.vx / v, P.vz / v, side); } } catch (e) { fail(e); } return r; }; }
+  { const old = updatePlayer; updatePlayer = function (dt) {
+      const r = old.apply(this, arguments);
+      try { if (API.on && SW119.wade && SW119.surf != null && SW119.s > .55) { const v = hypot(P.vx, P.vz); bow -= dt * max(.25, v); if (v > .12 && bow <= 0) { bow = .22; HH.strokes16?.stir(P.x + P.vx / v * .24, P.z + P.vz / v * .24, .22 + .34 * min(1.4, v), .03 + .07 * min(1.4, v)); } } } catch (e) { fail(e); }
+      return r;
+    }; }
+  /* the others: each half turn of their walk is a foot coming down */
+  const SEEN = new Map();
+  HH.on('drawHumanMesh:after', function (dn, a, b, c, x, y, z, yaw, an, mv, t, o) {
+    try {
+      if (!API.on || !dn || o && (o.player63 || o.viewmodel63 || o.armsOnly63 || o.corpse63 || o.swimmer16) || !(mv > .15)) return; const dx = x - P.x, dz = z - P.z; if (dx * dx + dz * dz > 14) return;
+      const k = Math.floor((an || 0) / Math.PI), was = SEEN.get(dn.uid); if (was === k) return; if (SEEN.size > 60) SEEN.clear(); SEEN.set(dn.uid, k); if (was === undefined) return;
+      const s = sw119Surface(x, y + .3, z); if (s == null || s - y < .03) return; const fx = -sin(yaw), fz = -cos(yaw); foot(x, z, s, s - y, o && o.spd > .1 ? min(4, o.spd) : 1.2, fx, fz, k & 1 ? 1 : -1);
+    } catch (e) { fail(e); }
+  }, { id: 'wading16@others', owner: 'claudeA', order: 70 });
+  return API;
+})();
+/* ===================== [WADING v1.0] END ===================== */
