@@ -261,7 +261,7 @@ function sw119Particles(dt) {
 function sw119Overlay() {
   let cv = SW119.ov; if (!cv) { cv = SW119.ov = document.createElement('canvas'); cv.id = 'sw119ov'; cv.setAttribute('aria-hidden', 'true'); cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0'; const g = document.getElementById('gl'); (g && g.parentNode || document.body).insertBefore(cv, g ? g.nextSibling : null); }
   const under = !!P.headWater && running && !IN.on && !bmOn && !(typeof CAS !== 'undefined' && CAS.on);
-  const low = SW119.o2 < 35 && SW119.under > 0, show = under || SW119.gaspT > 0 || (SW119.bub.length > 0 || SW119.rings.length > 0 || SW119.drops.length > 0) && SW119.swim;
+  const low = SW119.o2 < 35 && SW119.under > 0, show = under || SW119.gaspT > 0 || (SW119.bub.length > 0 || !HH.strokes16?.on && (SW119.rings.length > 0 || SW119.drops.length > 0)) && SW119.swim;   /* rings and drops: drawn in the water itself by 055zzzzzz7 */
   if (!show) { if (cv.style.display !== 'none') { cv.style.display = 'none'; } return; }
   cv.style.display = ''; const k = innerWidth > 900 ? 3 : 2; const W = Math.max(64, Math.round(innerWidth / k)), H = Math.max(48, Math.round(innerHeight / k)); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
   const c = cv.getContext('2d'); c.clearRect(0, 0, W, H); const t = SW119.t;
@@ -282,7 +282,7 @@ function sw119Overlay() {
   /* world-space motes and bubbles, projected with the frame's own view-projection */
   const M = mVP, proj = (x, y, z) => { const X = M[0] * x + M[4] * y + M[8] * z + M[12], Y = M[1] * x + M[5] * y + M[9] * z + M[13], Wc = M[3] * x + M[7] * y + M[11] * z + M[15]; if (Wc < .05) return null; return [(X / Wc * .5 + .5) * W, (1 - (Y / Wc * .5 + .5)) * H, Wc]; };
   if (under) { c.fillStyle = `rgba(215,230,215,${.35 * day + .1})`; for (const p of SW119.snow) { const q = proj(p.x, p.y, p.z); if (!q) continue; const r = Math.max(.4, p.s * 2.2 / q[2]); c.globalAlpha = Math.min(1, 2.5 / q[2]); c.fillRect(q[0], q[1], r, r); } c.globalAlpha = 1; }
-  if (!under) { c.lineCap = 'round'; for (const r of SW119.rings) { const rad = .25 + r.t * 1.05, a = (1 - r.t / 2.2) * .32 * r.k; let first = true; c.beginPath();
+  if (!under && !HH.strokes16?.on) { c.lineCap = 'round'; for (const r of SW119.rings) { const rad = .25 + r.t * 1.05, a = (1 - r.t / 2.2) * .32 * r.k; let first = true; c.beginPath();
       for (let i = 0; i <= 28; i++) { const an = i / 28 * 6.283, q = proj(r.x + Math.cos(an) * rad, r.y + .01, r.z + Math.sin(an) * rad); if (!q) { first = true; continue; } if (first) { c.moveTo(q[0], q[1]); first = false; } else c.lineTo(q[0], q[1]); }
       c.strokeStyle = `rgba(240,250,250,${a})`; c.lineWidth = 1.2; c.stroke(); c.strokeStyle = `rgba(20,40,45,${a * .35})`; c.lineWidth = .6; c.stroke(); }
     for (const d of SW119.drops) { const q = proj(d.x, d.y, d.z); if (!q || q[2] < .3) continue; const rr = Math.max(.6, Math.min(3, d.r * H * 1.2 / q[2])); c.fillStyle = 'rgba(245,252,255,.85)'; c.beginPath(); c.arc(q[0], q[1], rr, 0, 6.283); c.fill(); c.strokeStyle = 'rgba(20,40,45,.35)'; c.lineWidth = .5; c.stroke(); } }

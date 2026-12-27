@@ -163,6 +163,10 @@ HH.stand16 = (() => {
   /* ---------- 3. where a hand can rest ----------
      Each place is given on this body: at its own waist, in front of its own belly, behind its own back. */
   function put(Q, D, P, s, wx, wy, wz, hint, g, n) { const J = Q.Js[s], sd = s ? 1 : -1, i = s * NK, e = reach(RM, J, v3(W3, wx, wy, wz), hint, UO, FO); toQ(P, i, RM); P[i + 4] = e; handTo(P, i, RM, e, sd, nrm(g), nrm(n)); asRig(P, i, D, sd); }
+  /* for other layers (swimming, 055zzzzzz7): the wrist at w from between the shoulders in arm lengths, elbow towards h, fingers along g, palm towards n,
+     all as the chest sees them. Gives the turn of the upper arm in R, and [elbow, forearm twist, wrist, wrist sideways]. */
+  const HP = new Float32Array(NK), HO = [0, 0, 0, 0];
+  API.handAt = (D, dn, s, w, h, g, n, R) => { const Q = poses(D, dn); if (!Q) return null; const J = Q.Js[s], L = J.l1 + J.l2; v3(W3, w[0] * L, J.S[1] + w[1] * L, J.S[2] + w[2] * L); const e = reach(R, J, W3, h, UO, FO); handTo(HP, 0, R, e, s ? 1 : -1, nrm(g), nrm(n)); HO[0] = e; HO[1] = HP[5]; HO[2] = HP[6]; HO[3] = HP[7]; return HO; };
   /* the same turn of the shoulder as the rig's own three numbers (chest upright, collarbone as it hangs) */
   function asRig(P, i, D, sd) { ofQ(MA, P, i); const x = asin(cl(-MA[7], -1, 1)), c = -.018; P[i + 8] = x + c >= 0 ? (x + c) / .86 : (x + c) / .92; P[i + 9] = atan2(MA[1], MA[4]) - sd * spread(D); P[i + 10] = atan2(MA[6], MA[8]); }
   const spread = D => D.mbS && !D.lisunaMesh && typeof HMB !== 'undefined' ? HMB.ab : 0;

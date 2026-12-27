@@ -19,7 +19,7 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [docs/reference](docs--reference.md) | 2 | 3870966 |
 | [docs/research](docs--research.md) | 19 | 432557 |
 | [docs/scripts](docs--scripts.md) | 97 | 9333492 |
-| [game](game.md) | 23 | 28913278 |
+| [game](game.md) | 23 | 28933993 |
 | [game/audio](game--audio.md) | 1 | 680 |
 | [game/audio/amb](game--audio--amb.md) | 16 | 1572491 |
 | [game/audio/fauna](game--audio--fauna.md) | 10 | 141150 |
@@ -34,18 +34,18 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [game/soundtrack](game--soundtrack.md) | 21 | 330565 |
 | [game/story](game--story.md) | 5 | 267036 |
 | [game/vendor](game--vendor.md) | 3 | 1033246 |
-| [qa](qa.md) | 714 | 397496352 |
+| [qa](qa.md) | 714 | 397488101 |
 | [root](root.md) | 13 | 4394562 |
 | [source](source.md) | 7 | 66653 |
 | [source/characters](source--characters.md) | 28 | 306810519 |
 | [source/flora](source--flora.md) | 1 | 29263660 |
-| [source/main](source--main.md) | 308 | 16434291 |
+| [source/main](source--main.md) | 309 | 16469241 |
 | [source/models](source--models.md) | 1 | 4269908 |
 | [source/soundtrack](source--soundtrack.md) | 4 | 115722 |
-| [tests](tests.md) | 198 | 2052555 |
+| [tests](tests.md) | 199 | 2062937 |
 | [tools](tools.md) | 4 | 72562 |
 | [tools/alvaro](tools--alvaro.md) | 4 | 32805 |
-| [tools/animation](tools--animation.md) | 9 | 34120 |
+| [tools/animation](tools--animation.md) | 10 | 36914 |
 | [tools/astc](tools--astc.md) | 1 | 4012 |
 | [tools/briefs](tools--briefs.md) | 72 | 345551 |
 | [tools/cheto](tools--cheto.md) | 1 | 10198 |
@@ -66,4 +66,4 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [tools/scripts](tools--scripts.md) | 19 | 327153 |
 | [tools/wear](tools--wear.md) | 19 | 246403 |
 | [validation](validation.md) | 29 | 1534904 |
-| **Total** | **3084** | **1359361090** |
+| **Total** | **3087** | **1359421680** |

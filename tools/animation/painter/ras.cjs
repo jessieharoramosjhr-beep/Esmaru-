@@ -25,7 +25,7 @@ module.exports = G => {
       const li = .30 + .52 * Math.max(0, nx * .45 + ny * .55 - nz * .70) + .18 * Math.max(0, -nz), q = i * 16; let r = V[q + 6], g = V[q + 7], bl = V[q + 8]; const mxc = Math.max(r, g, bl, .001); if (mxc < .12) { r += .10; g += .10; bl += .10; }
       const cr = Math.min(255, Math.sqrt(Math.max(0, r)) * li * 330), cg = Math.min(255, Math.sqrt(Math.max(0, g)) * li * 330), cb = Math.min(255, Math.sqrt(Math.max(0, bl)) * li * 330);
       for (let y = my; y <= My; y++) for (let x = mx; x <= Mx; x++) { const fx = x + .5, fy = y + .5, e0 = ((x1 - fx) * (y2 - fy) - (x2 - fx) * (y1 - fy)) / ar, e1 = ((x2 - fx) * (y0 - fy) - (x0 - fx) * (y2 - fy)) / ar, e2 = 1 - e0 - e1; if (e0 < -.001 || e1 < -.001 || e2 < -.001) continue; const z = e0 * P[A + 2] + e1 * P[C + 2] + e2 * P[E + 2], j = y * w + x; if (z < zb[j]) { zb[j] = z; px[j * 3] = cr; px[j * 3 + 1] = cg; px[j * 3 + 2] = cb; } } }
-    return { w, h, px };
+    return { w, h, px, k };
   }
   /* rows: arrays of shots of the same size */
   function sheet(name, rows) { const cw = Math.max(...rows.flat().map(s => s.w)), W = Math.max(...rows.map(r => r.length)) * (cw + 3), H = rows.reduce((a, r) => a + r[0].h + 5, 0), px = new Uint8Array(W * H * 3).fill(16); let Y = 0; for (const r of rows) { r.forEach((s, i) => { for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x++) { const a = (y * s.w + x) * 3, b = ((Y + y) * W + i * (cw + 3) + x) * 3; px[b] = s.px[a]; px[b + 1] = s.px[a + 1]; px[b + 2] = s.px[a + 2]; } }); Y += r[0].h + 5; } fs.mkdirSync(OUT, { recursive: true }); const f = path.join(OUT, name + '.png'); png(f, W, H, px); return f; }

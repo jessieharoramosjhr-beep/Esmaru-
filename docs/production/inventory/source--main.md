@@ -28,7 +28,7 @@
 | [source/main/020-piece-04.js](../../../source/main/020-piece-04.js) | 53967 |
 | [source/main/021-piece-05.js](../../../source/main/021-piece-05.js) | 59757 |
 | [source/main/022-piece-05b.js](../../../source/main/022-piece-05b.js) | 113572 |
-| [source/main/023-visuals-v94.js](../../../source/main/023-visuals-v94.js) | 86397 |
+| [source/main/023-visuals-v94.js](../../../source/main/023-visuals-v94.js) | 86650 |
 | [source/main/024-rig-97-0.js](../../../source/main/024-rig-97-0.js) | 63669 |
 | [source/main/025-charlab-96-debug-harness.js](../../../source/main/025-charlab-96-debug-harness.js) | 103751 |
 | [source/main/026-talking-to-people-v104.js](../../../source/main/026-talking-to-people-v104.js) | 73295 |
@@ -43,7 +43,7 @@
 | [source/main/035-peoples-v118.js](../../../source/main/035-peoples-v118.js) | 114820 |
 | [source/main/036-home-arrival-v118-6.js](../../../source/main/036-home-arrival-v118-6.js) | 182337 |
 | [source/main/037-flora-v119.js](../../../source/main/037-flora-v119.js) | 68368 |
-| [source/main/038-human-ground-v118-9.js](../../../source/main/038-human-ground-v118-9.js) | 160340 |
+| [source/main/038-human-ground-v118-9.js](../../../source/main/038-human-ground-v118-9.js) | 160449 |
 | [source/main/039-sea-v119.js](../../../source/main/039-sea-v119.js) | 110673 |
 | [source/main/040-anim-v119.js](../../../source/main/040-anim-v119.js) | 139174 |
 | [source/main/041-outlaw-v119-1.js](../../../source/main/041-outlaw-v119-1.js) | 369097 |
@@ -303,12 +303,13 @@
 | [source/main/055zzzzzz-himal.js](../../../source/main/055zzzzzz-himal.js) | 48959 |
 | [source/main/055zzzzzz1-stride.js](../../../source/main/055zzzzzz1-stride.js) | 77927 |
 | [source/main/055zzzzzz2-cloth-on-legs.js](../../../source/main/055zzzzzz2-cloth-on-legs.js) | 8473 |
-| [source/main/055zzzzzz3-standing.js](../../../source/main/055zzzzzz3-standing.js) | 67502 |
+| [source/main/055zzzzzz3-standing.js](../../../source/main/055zzzzzz3-standing.js) | 68175 |
 | [source/main/055zzzzzz4-shots.js](../../../source/main/055zzzzzz4-shots.js) | 62500 |
 | [source/main/055zzzzzz5-every-landing.js](../../../source/main/055zzzzzz5-every-landing.js) | 12502 |
-| [source/main/055zzzzzz6-one-sea.js](../../../source/main/055zzzzzz6-one-sea.js) | 1541 |
+| [source/main/055zzzzzz6-one-sea.js](../../../source/main/055zzzzzz6-one-sea.js) | 1989 |
+| [source/main/055zzzzzz7-strokes.js](../../../source/main/055zzzzzz7-strokes.js) | 32943 |
 | [source/main/055zzzzzzf-her-clothes.js](../../../source/main/055zzzzzzf-her-clothes.js) | 14510 |
 | [source/main/055zzzzzzg-closet.js](../../../source/main/055zzzzzzg-closet.js) | 34651 |
 | [source/main/055zzzzzzh-rooms.js](../../../source/main/055zzzzzzh-rooms.js) | 72973 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1176 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 136644 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 137168 |

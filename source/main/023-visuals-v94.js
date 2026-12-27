@@ -1311,10 +1311,11 @@ function rig97Write(base, L, D, dn, o, A) {
   }
   const breath = Math.sin(t * 1.7);
   const clavLift = breath * .03 * red + (face.wide || 0) * .03 - .045;
-  const lClavRx = Math.max(-.12, Math.min(.38, la * .14 + Math.max(0, -la) * .06 + clavLift * .4));
-  const rClavRx = Math.max(-.12, Math.min(.38, ra * .14 + Math.max(0, -ra) * .06 + clavLift * .4));
-  const lClavRz = .04 * clavLift + Math.max(0, la) * .04;
-  const rClavRz = -.04 * clavLift - Math.max(0, ra) * .04;
+  /* A.clav16 = [left, right]: a pose may give the collarbones itself (a swimmer's arm goes all the way round, 055zzzzzz7). Optional. */
+  const lClavRx = A.clav16 ? A.clav16[0] : Math.max(-.12, Math.min(.38, la * .14 + Math.max(0, -la) * .06 + clavLift * .4));
+  const rClavRx = A.clav16 ? A.clav16[1] : Math.max(-.12, Math.min(.38, ra * .14 + Math.max(0, -ra) * .06 + clavLift * .4));
+  const lClavRz = .04 * clavLift + (A.clav16 ? A.clav16[0] * .28 : Math.max(0, la) * .04);
+  const rClavRz = -.04 * clavLift - (A.clav16 ? A.clav16[1] * .28 : Math.max(0, ra) * .04);
 
   function loc(i) {
     const p = RIG97.par[i];

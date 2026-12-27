@@ -148,9 +148,9 @@
 | [qa/dragon-tree/1-from-the-vale.png](../../../qa/dragon-tree/1-from-the-vale.png) | 1344553 |
 | [qa/dragon-tree/2-under-the-crown.png](../../../qa/dragon-tree/2-under-the-crown.png) | 1266921 |
 | [qa/dragon-tree/3-far.png](../../../qa/dragon-tree/3-far.png) | 1381540 |
-| [qa/eagle-eye/1-level-I.png](../../../qa/eagle-eye/1-level-I.png) | 1376284 |
-| [qa/eagle-eye/2-level-II-plants.png](../../../qa/eagle-eye/2-level-II-plants.png) | 1356759 |
-| [qa/eagle-eye/3-level-III-trail.png](../../../qa/eagle-eye/3-level-III-trail.png) | 1510022 |
+| [qa/eagle-eye/1-level-I.png](../../../qa/eagle-eye/1-level-I.png) | 1368355 |
+| [qa/eagle-eye/2-level-II-plants.png](../../../qa/eagle-eye/2-level-II-plants.png) | 1363033 |
+| [qa/eagle-eye/3-level-III-trail.png](../../../qa/eagle-eye/3-level-III-trail.png) | 1503426 |
 | [qa/first-touch/1-tap-to-begin.png](../../../qa/first-touch/1-tap-to-begin.png) | 472549 |
 | [qa/first-touch/2-title.png](../../../qa/first-touch/2-title.png) | 425489 |
 | [qa/first-touch/2b-tap-for-sound.png](../../../qa/first-touch/2b-tap-for-sound.png) | 422356 |

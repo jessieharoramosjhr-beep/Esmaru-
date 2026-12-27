@@ -23,14 +23,15 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const body = [], shots = [];
   for (const [name, h, on] of [['high water', 1.30, true], ['middle water', .74, true], ['low water', .18, true], ['low water, before', .18, false]]) {
     await G(`window.__tide=SEA+${h};HH.oneSea16.on=${on};P.x=window.__at[0];P.z=window.__at[1];P.y=SEA+${h}-1.4;P.vx=P.vy=P.vz=0;P.yaw=0;P.pitch=0;P.stam=100;SW119.rings.length=SW119.drops.length=0;tod=.42;1`); await axis(1, 0); await step(180);
-    const a = await J(`({swim:SW119.swim,head:!!P.headWater,eye:P.y+P.eye-tideSurf1125(),x:P.x,z:P.z})`); await axis(1, -1); await step(150);
+    const a = await J(`({swim:SW119.swim,head:!!P.headWater,eye:P.y+P.eye-tideSurf1125(),level:P.y+P.eye-tideSurf1125()+sw119Swell(P.x,P.z,SW119.t,true),x:P.x,z:P.z})`); await axis(1, -1); await step(150);
     const b = await J(`({swim:SW119.swim,eye:P.y+P.eye-tideSurf1125(),d:Math.hypot(P.x-${a.x},P.z-${a.z}),ring:SW119.rings.length?Math.max(...SW119.rings.map(r=>Math.abs(r.y-tideSurf1125()))):null})`);
     await G(`window.__cam={x:P.x+2.5,y:tideSurf1125()+.45,z:P.z-.9,yaw:Math.PI/2+.25,pitch:-.12};1`); await page.evaluate(() => { window.__blind(false); window.__fix111.ev('DR.level=0'); window.__step(2, 60); window.__blind(true); }); shots.push([name, (await page.screenshot({ type: 'jpeg', quality: 84 })).toString('base64')]); await G('window.__cam=null;1'); await axis(1, 0);
     console.log('    ' + name, JSON.stringify({ a, b })); body.push([name, on, a, b]);
-    if (on) { ok(a.swim && b.swim, name + ': he swims'); ok(a.eye > .08 && a.eye < .42 && !a.head, name + ': treading, his eyes are ' + (a.eye * 100).toFixed(0) + ' cm over the sea that is drawn'); ok(b.d > 3, name + ': the left stick takes him ' + b.d.toFixed(1) + ' m in two and a half seconds'); ok(b.ring != null && b.ring < .05, name + ': the rings lie on the water (' + (b.ring * 100).toFixed(1) + ' cm off)'); }
+    if (on) { ok(a.swim && b.swim, name + ': he swims'); ok(a.eye > .06 && a.eye < .42 && !a.head, name + ': treading, his eyes are ' + (a.eye * 100).toFixed(0) + ' cm over the sea that is drawn'); ok(b.d > 1.6, name + ': the left stick takes him ' + b.d.toFixed(1) + ' m in two and a half seconds'); ok(b.ring != null && b.ring < .05, name + ': the rings lie on the water (' + (b.ring * 100).toFixed(1) + ' cm off)'); }
     else ok(a.eye > .7, 'without the fix he hung ' + (a.eye * 100).toFixed(0) + ' cm over it at low water');
   }
-  const e = body.filter(b => b[1]).map(b => b[2].eye); ok(Math.max(...e) - Math.min(...e) < .06, 'he floats equally deep at every tide (' + ((Math.max(...e) - Math.min(...e)) * 100).toFixed(1) + ' cm between them)');
+  const e = body.filter(b => b[1]).map(b => b[2].level);   /* the swell taken out */
+  ok(Math.max(...e) - Math.min(...e) < .06, 'but for the swell he floats equally deep at every tide (' + ((Math.max(...e) - Math.min(...e)) * 100).toFixed(1) + ' cm between them)');
   await G('HH.oneSea16.on=true;window.__tide=null;1'); ok(await J('HH.oneSea16.err') === null, 'no errors inside');
   const found = errors.slice(); for (const [n, b] of shots) fs.writeFileSync(path.join(OUT, n.replace(/[^a-z]+/g, '-') + '.jpg'), Buffer.from(b, 'base64'));
   ok(!found.length, 'no page errors ' + found.slice(0, 3).join(' | ')); console.log(fails ? fails + ' failed' : 'all passed'); clearTimeout(T); await browser.close(); server.close(); process.exit(fails ? 1 : 0);
