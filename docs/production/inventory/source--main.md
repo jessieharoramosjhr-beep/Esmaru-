@@ -303,7 +303,7 @@
 | [source/main/055zzzzzz-himal.js](../../../source/main/055zzzzzz-himal.js) | 48959 |
 | [source/main/055zzzzzz1-stride.js](../../../source/main/055zzzzzz1-stride.js) | 77466 |
 | [source/main/055zzzzzz2-cloth-on-legs.js](../../../source/main/055zzzzzz2-cloth-on-legs.js) | 8473 |
-| [source/main/055zzzzzz3-standing.js](../../../source/main/055zzzzzz3-standing.js) | 67260 |
+| [source/main/055zzzzzz3-standing.js](../../../source/main/055zzzzzz3-standing.js) | 67233 |
 | [source/main/055zzzzzz4-shots.js](../../../source/main/055zzzzzz4-shots.js) | 62500 |
 | [source/main/055zzzzzz5-every-landing.js](../../../source/main/055zzzzzz5-every-landing.js) | 12502 |
 | [source/main/055zzzzzzf-her-clothes.js](../../../source/main/055zzzzzzf-her-clothes.js) | 14510 |

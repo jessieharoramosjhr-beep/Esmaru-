@@ -302,7 +302,7 @@ docs/scripts/mateo/voyage/what-did-he-say/Esmaru_What_Did_He_Say_Playable_Scene_
 docs/scripts/mateo/voyage/what-did-he-say/README.md,docs/scripts,2731,f2fdee6eb7eaec3798bf73a238ced2196fa8af25
 docs/scripts/mateo/voyage/what-did-he-say/castilian-sounds.md,docs/scripts,9840,19638509bbe655d7b230b0d233c0d7ebea245b68
 docs/scripts/mateo/voyage/what-did-he-say/dialogue.md,docs/scripts,5912,e7f65401fc95b3ca626d51bf73ae788b9ac3d425
-docs/unfinished-work.md,docs,13384,b8776e1eea303ec185e62907de7b896f95f0c836
+docs/unfinished-work.md,docs,13856,de74bd49f2002d8d21ff244e39e7536e60e5c2cf
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
 game/audio/READ-ME.txt,game/audio,680,71571d15471c92dc8662b088adc783691a3705e8
 game/audio/amb/MANIFEST.json,game/audio/amb,17279,48549f1831865352721cb38a1ab4a3ccdf040efb
@@ -1072,7 +1072,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,12765173,b6fbfb2a4aeaf1d7bd386e37cfa30ac6fb0243bc
+game/hollow-hearth.js,game,12765147,96154e5ad34d11022acaacc42386007817cc42d7
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -2190,7 +2190,7 @@ source/main/055zzzzzy-true-light.js,source/main,20416,76b7acd412e53f3a26c983aa58
 source/main/055zzzzzz-himal.js,source/main,48959,08f05db0eca3dc381716aa4e86b763f955c18b9e
 source/main/055zzzzzz1-stride.js,source/main,77466,0d59c83d2ccdd428ce1a816c857134687e2ce78c
 source/main/055zzzzzz2-cloth-on-legs.js,source/main,8473,554e859e0a18c1b9c70eef8114e74344991d96e1
-source/main/055zzzzzz3-standing.js,source/main,67260,18eaf22cb63756a0ae50d2d4a6a2d5900807441b
+source/main/055zzzzzz3-standing.js,source/main,67233,f973d4289a7332c7ccfb5f7dcb378b14dfa239da
 source/main/055zzzzzz4-shots.js,source/main,62500,275448a15a22dbb4a97f622c97f8c67396a82087
 source/main/055zzzzzz5-every-landing.js,source/main,12502,295a83739a39184832ca1c59e0ddca9cfdf0d339
 source/main/055zzzzzzf-her-clothes.js,source/main,14510,a4eecb20635469eb8c53d28921919e24bb924a12
@@ -2364,7 +2364,7 @@ tests/sleep-pad.cjs,tests,8459,e914a90865134ba9ee8a9025b3d22a4b227fdd69
 tests/smoke.cjs,tests,5401,42a01de604fe91cb9bb65a3cf1f5dd9fb09c1d81
 tests/smooth-frame.cjs,tests,6800,ebd8cb789aa25933b0b10fedd2ba147c51a7d55e
 tests/spoken-pages.cjs,tests,8755,ca46dbdadce31394c0c939c3351fd3d4b82248f9
-tests/standing.cjs,tests,13833,caf94cb98611f19835d80215923fe3c1d589e2ac
+tests/standing.cjs,tests,15173,ce0d98e8b913a949fd2a5ac42d6d825d0d3e990d
 tests/step-clock.js,tests,2383,0b063e10b66d66ca53a6e4e3f4f8ee8bf2f37d16
 tests/stone-check.cjs,tests,4275,f8f7af078e05cfd63a2e2f23433ee2806fd57f74
 tests/story-replay-more.cjs,tests,7052,bb73430b2226ac0eb06bd6f04ede10716cb0e02d
@@ -2372,7 +2372,7 @@ tests/story-replay.cjs,tests,13008,c41a34e5e8f820a42b8e45ee3fe9367c9a6b4479
 tests/story-start.cjs,tests,6563,46a4ebbd169d81e87368f9ea5a5b6fd85a43c97d
 tests/story.cjs,tests,11784,4fb9ec9a5a358f4384f398a9a4b76ffe78eecfdb
 tests/strays-closeup.cjs,tests,2120,c0e489d3595646e3f22ac608b29eb4712abe2005
-tests/stride.cjs,tests,19819,bd7032aa1f1051de7b4ab5858e81c335a31c0631
+tests/stride.cjs,tests,20147,c6aad42ac6916d1ac61f169093761fbb7ead6941
 tests/strike-pad.cjs,tests,1341,4b4e79f058ebed2bad818a0ac6efc33449bd6c5b
 tests/supper-controller.cjs,tests,9040,128d76ab13a7d76dd0a3e170038c17cc5c2d4165
 tests/supper-ground.cjs,tests,25193,f8ac77f0eba0b2f7e35c693412296b5a0ed5f040
@@ -2410,7 +2410,7 @@ tools/alvaro/export_hair.py,tools/alvaro,3817,631403de0e244c109e992c934902fc7c1e
 tools/alvaro/export_model.py,tools/alvaro,4460,aff26f5a38d2b1b1bd3cecc0f033bb74eb4c497e
 tools/alvaro/export_outfit.py,tools/alvaro,22822,674cbed8b5c5fd531184a0f181b5c23eb59c66cc
 tools/alvaro/inspect_model.py,tools/alvaro,1706,59768098fcaf950ce6d2e220e2e7d60a7e6fce84
-tools/animation/measure-stance.cjs,tools/animation,3873,c71dc3c4ccf2b7e3c2215078bb3956c6e20276f1
+tools/animation/measure-stance.cjs,tools/animation,4106,7c82e2fae71403e041eb17d44a3abbc7863a12a0
 tools/animation/painter/README.md,tools/animation,1570,db2d950b7b4f07c443a4cc7f8c653e623e0652c7
 tools/animation/painter/face-outline.cjs,tools/animation,1582,b3935e7f69c3dadca50c5448c0a552c599b5d6ca
 tools/animation/painter/film.cjs,tools/animation,1410,da0e73dd8005f4ba6d7734215e85f52c01369196
@@ -3006,7 +3006,8 @@ tools/people/sculpt.py,tools/people,12894,1bbaf2de77509e0c72db2172ac94e50f82e295
 tools/people/skin.py,tools/people,15944,b5a1161ad5cba033a1ec5736f2dc28800fe433d5
 tools/people/template.py,tools/people,13560,d2fc643b61abd02813170fced015c6af60ad10b1
 tools/people/unlap.py,tools/people,4124,d3fc939f464ed994682ac9c5824e55bc3fb5fe8a
-tools/play/README.md,tools/play,1512,07e87cbd466bd1905ba0379ec959e5b71a005f9a
+tools/play/README.md,tools/play,2083,6ef5f5ccebb207d605654bcb0a3abe15b6024f85
+tools/play/in-live.js,tools/play,1838,774bd5064a94e0e068dacccd4e33c61b6f451967
 tools/play/live.cjs,tools/play,2257,faac76f73e537139644a218037aed2c57b5a5908
 tools/play/shots/lib.js,tools/play,12568,e0abc9bcf8a062e54c9cf22fbbb6e26fd1ca51b6
 tools/play/shots/probe.js,tools/play,827,48d0041ee35cf86fac949b823029d1992f6e658a

@@ -11,3 +11,11 @@
 `shots/`: the tools the walking camera (`HH.shots16`) was made with. Send `lib.js` first; it puts a player who steers by the picture and a filming loop into `store`
 (`store.to('dara')` jumps to a walk, `store.film({name, ...})` makes a contact sheet in `<temporary folder>/esmaru-shots/<name>/`). `relib.js`, `tight.js` and `probe.js` ask why the lens had no room.
 They were working tools: read them before use.
+
+## `in-live.js`: a test inside the game that is already open
+
+Starting the game takes about three minutes on a small machine. While a test in `tests/` is being repaired it can run in the game `live.cjs` has open:
+
+    (echo "const TEST='standing.cjs',ARGS=[];"; cat tools/play/in-live.js) | curl -s --data-binary @- http://localhost:7801
+
+Lines also go to `/tmp/in-live.log` as they come. What one run leaves in the page is still there for the next (a villager still angry, a player still squared up), so the result that counts is the test's own run from a fresh start.

@@ -4,7 +4,7 @@
 
 | Path | Bytes |
 |---|---:|
-| [tools/animation/measure-stance.cjs](../../../tools/animation/measure-stance.cjs) | 3873 |
+| [tools/animation/measure-stance.cjs](../../../tools/animation/measure-stance.cjs) | 4106 |
 | [tools/animation/painter/README.md](../../../tools/animation/painter/README.md) | 1570 |
 | [tools/animation/painter/face-outline.cjs](../../../tools/animation/painter/face-outline.cjs) | 1582 |
 | [tools/animation/painter/film.cjs](../../../tools/animation/painter/film.cjs) | 1410 |
