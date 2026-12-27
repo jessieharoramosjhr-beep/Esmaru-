@@ -6,15 +6,15 @@ from cast.gil import beard
 
 # ---------- the shape of the face (../faces.py) ----------
 # A round open face, a broad low-bridged nose, full lips, large eyes with thick lashes, a short rounded chin
-FACE = dict(eth={'caucasian': .42, 'african': .58}, sex=.88, age=26, size=1.08, own={
-    'head/head-round': .35, 'head/head-scale-vert-decr': .25, 'head/head-fat-incr': .08, 'eyebrows/eyebrows-trans-up': .30,
-    'cheek/*cheek-bones-incr': .30, 'cheek/*cheek-volume-incr': .22, 'eyes/*eye-scale-incr': .45, 'eyes/*eye-height2-incr': .15,
-    'nose/nose-width2-decr': .15, 'nose/nose-width3-decr': .10, 'nose/nose-scale-vert-incr': .16, 'nose/nose-scale-depth-incr': .08,
+FACE = dict(eth={'caucasian': .32, 'african': .68}, sex=.88, age=26, size=1.08, own={
+    'head/head-round': .65, 'head/head-scale-vert-decr': .25, 'head/head-fat-incr': .08, 'eyebrows/eyebrows-trans-up': .30,
+    'cheek/*cheek-bones-incr': .30, 'cheek/*cheek-volume-incr': .35, 'eyes/*eye-scale-incr': .60, 'eyes/*eye-height2-incr': .30,
+    'nose/nose-width2-decr': .15, 'nose/nose-scale-vert-incr': .16, 'nose/nose-scale-depth-incr': .08,
     'mouth/mouth-trans-in': .10, 'mouth/mouth-scale-horiz-incr': .25, 'mouth/mouth-angles-up': .22, 'mouth/mouth-lowerlip-volume-decr': .12, 'chin/chin-width-incr': .10, 'chin/chin-prominent-incr': .25, 'chin/chin-height-incr': .40, 'ears/*ear-scale-decr': .20})
 
 # ---------- skin (../skin.py) ----------
-# Brown, near L* 43
-SKIN = dict(tone=(129, 94, 73), freckles=0., brow=dict(thick=1.25, up=.0002, arch=.0004, tilt=.0002, n=900, full=1.0, long=.95), hair=[.0098, .0070, .0056], root=[.0044, .0033, .0028], lips=([.105, .045, .037], [.165, .070, .055]), red=.55, lids=1.15, under=1.2)
+# Dark brown, near L* 38
+SKIN = dict(tone=(113, 80, 60), freckles=0., brow=dict(thick=1.25, up=.0002, arch=.0004, tilt=.0002, n=900, full=1.0, long=.95), hair=[.0098, .0070, .0056], root=[.0044, .0033, .0028], lips=([.105, .045, .037], [.165, .070, .055]), red=.55, lids=1.15, under=1.2)
 
 
 # young, and thin on the cheeks still

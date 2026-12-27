@@ -37,9 +37,9 @@
 | [tools/people/cast/aulinai.py](../../../tools/people/cast/aulinai.py) | 8367 |
 | [tools/people/cast/dara-wren.py](../../../tools/people/cast/dara-wren.py) | 1841 |
 | [tools/people/cast/gil.py](../../../tools/people/cast/gil.py) | 15647 |
-| [tools/people/cast/granada-b.py](../../../tools/people/cast/granada-b.py) | 2772 |
-| [tools/people/cast/granada-c.py](../../../tools/people/cast/granada-c.py) | 2466 |
-| [tools/people/cast/granada-d.py](../../../tools/people/cast/granada-d.py) | 2164 |
+| [tools/people/cast/granada-b.py](../../../tools/people/cast/granada-b.py) | 2920 |
+| [tools/people/cast/granada-c.py](../../../tools/people/cast/granada-c.py) | 2441 |
+| [tools/people/cast/granada-d.py](../../../tools/people/cast/granada-d.py) | 2384 |
 | [tools/people/cast/ivo-reed.py](../../../tools/people/cast/ivo-reed.py) | 1917 |
 | [tools/people/cast/mateo.py](../../../tools/people/cast/mateo.py) | 24097 |
 | [tools/people/cast/mira-vale.py](../../../tools/people/cast/mira-vale.py) | 2504 |
@@ -52,9 +52,9 @@
 | [tools/people/cast/soren-moss.py](../../../tools/people/cast/soren-moss.py) | 6881 |
 | [tools/people/cast/toma-fen.py](../../../tools/people/cast/toma-fen.py) | 9118 |
 | [tools/people/cast/willa-reed.py](../../../tools/people/cast/willa-reed.py) | 5451 |
-| [tools/people/cast/yusuf.py](../../../tools/people/cast/yusuf.py) | 2782 |
+| [tools/people/cast/yusuf.py](../../../tools/people/cast/yusuf.py) | 3022 |
 | [tools/people/dress.py](../../../tools/people/dress.py) | 44361 |
-| [tools/people/dump.cjs](../../../tools/people/dump.cjs) | 9167 |
+| [tools/people/dump.cjs](../../../tools/people/dump.cjs) | 9168 |
 | [tools/people/faces.py](../../../tools/people/faces.py) | 3230 |
 | [tools/people/heads.py](../../../tools/people/heads.py) | 4474 |
 | [tools/people/lisuna_outfits.py](../../../tools/people/lisuna_outfits.py) | 47411 |

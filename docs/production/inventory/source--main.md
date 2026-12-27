@@ -88,7 +88,7 @@
 | [source/main/055h-first-contact.js](../../../source/main/055h-first-contact.js) | 17051 |
 | [source/main/055i-the-claim.js](../../../source/main/055i-the-claim.js) | 16103 |
 | [source/main/055j-tide.js](../../../source/main/055j-tide.js) | 60865 |
-| [source/main/055k-peoples-looks.js](../../../source/main/055k-peoples-looks.js) | 17465 |
+| [source/main/055k-peoples-looks.js](../../../source/main/055k-peoples-looks.js) | 17440 |
 | [source/main/055l-two-women.js](../../../source/main/055l-two-women.js) | 33068 |
 | [source/main/055m-sisters-story.js](../../../source/main/055m-sisters-story.js) | 19376 |
 | [source/main/055n-sisters-home.js](../../../source/main/055n-sisters-home.js) | 12539 |

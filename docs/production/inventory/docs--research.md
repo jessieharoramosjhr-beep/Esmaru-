@@ -12,7 +12,7 @@
 | [docs/research/DRINK-AND-HUNGER.md](../../research/DRINK-AND-HUNGER.md) | 3284 |
 | [docs/research/HAIR-LOOK.md](../../research/HAIR-LOOK.md) | 11149 |
 | [docs/research/HAIR-MOTION.md](../../research/HAIR-MOTION.md) | 7283 |
-| [docs/research/NDAMBI-AND-YUSUF.md](../../research/NDAMBI-AND-YUSUF.md) | 22564 |
+| [docs/research/NDAMBI-AND-YUSUF.md](../../research/NDAMBI-AND-YUSUF.md) | 23824 |
 | [docs/research/NOSE-ANATOMY.md](../../research/NOSE-ANATOMY.md) | 22869 |
 | [docs/research/PEOPLE-LOOK.md](../../research/PEOPLE-LOOK.md) | 12667 |
 | [docs/research/captivity-and-survival.md](../../research/captivity-and-survival.md) | 14144 |
@@ -24,5 +24,5 @@
 | [docs/research/movement/standing.md](../../research/movement/standing.md) | 29002 |
 | [docs/research/movement/swimming-unfinished.md](../../research/movement/swimming-unfinished.md) | 32431 |
 | [docs/research/movement/water-unfinished.md](../../research/movement/water-unfinished.md) | 21264 |
-| [docs/research/peoples-appearance.md](../../research/peoples-appearance.md) | 11499 |
+| [docs/research/peoples-appearance.md](../../research/peoples-appearance.md) | 11524 |
 | [docs/research/two-sisters.md](../../research/two-sisters.md) | 22214 |

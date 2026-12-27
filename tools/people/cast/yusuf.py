@@ -1,20 +1,21 @@
 """Yusuf, 31, from the Kingdom of Granada, taken at sea off Málaga; he comes on the second ship (docs/SECOND-SHIP.md). Nobody's likeness.
 Jessie, 27 Dec 2026: "You should start creating their models and their clothing as well. Do research, make sure that it's extensive and respectful."
+Jessie on the first round, 27 Dec 2026: "Why do the men look white?" It was too much of the European base head; all four are clearly brown now.
 The research, the sources and what is still a guess: docs/research/NDAMBI-AND-YUSUF.md."""
 
 from cast.gil import beard
 
 # ---------- the shape of the face (../faces.py) ----------
 # A man who has listened for ten years more than he has spoken: a narrow face, heavy straight brows low over deep-set eyes, a long straight nose, hollow cheeks, a square chin under the beard
-FACE = dict(eth={'caucasian': .74, 'african': .26}, sex=1., age=33, size=1.10, own={
-    'head/head-oval': .15, 'head/head-scale-vert-decr': .15, 'head/head-fat-decr': .40, 'cheek/*cheek-bones-incr': .45, 'cheek/*cheek-volume-decr': .45, 'cheek/*cheek-inner-decr': .20,
-    'eyebrows/eyebrows-trans-down': .15, 'eyes/*eye-push1-in': .20, 'eyes/*eye-corner2-down': .12, 'eyes/*eye-scale-incr': .30,
-    'nose/nose-scale-vert-incr': .25, 'nose/nose-width1-decr': .10, 'nose/nose-scale-depth-incr': .05,
+FACE = dict(eth={'caucasian': .50, 'african': .42, 'asian': .08}, sex=1., age=33, size=1.10, own={
+    'head/head-oval': .45, 'head/head-scale-horiz-decr': .20, 'head/head-scale-vert-decr': .05, 'head/head-fat-decr': .45, 'cheek/*cheek-bones-incr': .50, 'cheek/*cheek-volume-decr': .32, 'cheek/*cheek-inner-decr': .10,
+    'eyebrows/eyebrows-trans-down': .15, 'eyes/*eye-push1-in': .20, 'eyes/*eye-corner2-down': .12, 'eyes/*eye-scale-incr': .45, 'eyes/*eye-corner1-up': .15,
+    'nose/nose-scale-vert-incr': .55, 'nose/nose-width2-decr': .15, 'nose/nose-scale-depth-incr': .12,
     'mouth/mouth-lowerlip-volume-incr': .08, 'mouth/mouth-scale-horiz-incr': .35, 'chin/chin-bones-incr': .20, 'chin/chin-height-incr': .35, 'chin/chin-prominent-incr': .15, 'ears/*ear-scale-decr': .05})
 
 # ---------- skin (../skin.py) ----------
-# Olive, burnt by years of outdoor work and a month of open sea: nose, cheekbones and forehead darker and redder
-SKIN = dict(tone=(144, 106, 82), freckles=.06, brow=dict(thick=1.45, up=-.0006, arch=-.0010, tilt=.0004, n=980, full=1.0, long=1.10), hair=[.0105, .0074, .0058], root=[.0045, .0034, .0028], lips=([.150, .060, .046], [.205, .088, .066]), red=.75, lids=1.35, under=1.7)
+# Warm brown, near L* 42, darkened by years of outdoor work and a month of open sea: nose, cheekbones and forehead darker and redder
+SKIN = dict(tone=(128, 90, 65), freckles=0., brow=dict(thick=1.45, up=-.0006, arch=-.0010, tilt=.0004, n=980, full=1.0, long=1.10), hair=[.0105, .0074, .0058], root=[.0045, .0034, .0028], lips=([.112, .047, .037], [.165, .070, .052]), red=.55, lids=1.35, under=1.7)
 
 
 # a full short beard, the cheek line kept with scissors and the jaw's own edge followed (x, y: its upper line; Gil's numbers explained in gil.py). Almost nothing grey yet

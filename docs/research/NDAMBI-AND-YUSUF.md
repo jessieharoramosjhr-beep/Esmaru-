@@ -74,7 +74,7 @@ his father wore it, which he takes off when the friar comes.
 - People buried in Granada in the 1400s and 1500s had more North African ancestry than people there today (a median near 18%), most of it local. **[S*]** [11] No study of their colouring was found. **Gap.**
 - Olive to tan skin, black or dark brown hair, often curly, brown eyes. **[B]** ([peoples-appearance.md](peoples-appearance.md))
 
-**His:** olive skin burnt by work outdoors, black wavy hair cropped short, a full short beard shaped along the jaw, heavy straight brows, deep-set brown eyes, a long straight nose. Middling height, wiry, thin from the crossing. **[G]**
+**His:** warm brown skin, darker where the sun has been, thick black wavy hair kept short, a full short beard shaped along the jaw, heavy straight brows, deep-set brown eyes, a long straight nose. Middling height, wiry, thin from the crossing. **[G]**
 
 ## What real people measure: faces, bodies, skin, hair
 Jessie, 27 Dec 2026: "Research what the facial features would look like, research what the body types would look like, research literally all of it extensively. So that we can be accurate and respectful", then "Research skin tones [...] And hair
@@ -109,7 +109,7 @@ type", then "**Try to make like variants. Make sure that they don't look the sam
   In Europeans the sitting share is usually near 0.52. **[G]** "Tallest people of West Africa" is said of the Wolof everywhere on the internet; **no measured table was found.** **Gap.**
 - An eyewitness of 1455 calls the people beyond the Senegal very black, tall, large and **well formed of body**, and those of the Gambia most handsome in body. **[S]** [5]
 - **Granada**, from graves (men / women): La Torrecilla 1.64 / 1.51 m, La Xarea 1.67 / 1.57, Murcia 1.66 / 1.54, Ávila's Muslims 1.70 / 1.59. Castilian graves of the time: 1.64 / 1.53. **[S]** [18] So Yusuf is no taller or shorter than a Castilian.
-- **Heights here:** Ndambi 1.70 m (tall among her people, as the brief says, and possible), Yusuf 1.66 m. They were 1.78 and 1.76 before this was read, which was too much. **[G]**
+- **Heights here:** Ndambi 1.69 m (tall among her people, as the brief says, and possible), Yusuf 1.66 m. They were 1.78 and 1.76 before this was read, which was too much. **[G]**
 
 ### Skin
 - Measured on the inner arm with red light (how much comes back): Sara of Chad 25%, Yoruba 27, Igbo 28, Kurumba of Burkina Faso 29, Liberia 29, Dogon of Mali 34; **Morocco 55, Aurès mountains of Algeria 58, León 65, Basques 66.** **[S*]** [19] None from Senegal. **Gap.**
@@ -130,9 +130,14 @@ type", then "**Try to make like variants. Make sure that they don't look the sam
 - Rif Berbers, an old survey: black hair 44%, dark to medium brown 46%, the rest reddish or light brown; blond under 1%; eyes often mixed. **[S*]** [26] **No count for Granada was found. Gap.**
 
 ## The eight faces
-**The four men are not right yet.** Jessie, 27 Dec 2026, on the first pictures: "Why do the men look white?" They were built mostly from the European base head, checked only against people of southern Spain today, and coloured after one line by
-one man of the court (Ibn al-Khatib, read in a summary). Granada was a mixed kingdom: Iberian, Arab, Amazigh and West African families. Proposed, waiting for Jessie's answer: Yusuf clearly North African, B Amazigh, C as he is, D Arab-Andalusi, all
-with dark eyes and black or dark hair. The men's rows in the table below describe the first round.
+**The men, second round.** Jessie, 27 Dec 2026, on the first pictures: "Why do the men look white?" They had been built mostly from the European base head, checked only against people of southern Spain today, and coloured after one line by one man of
+the court (Ibn al-Khatib, read in a summary). **Jessie's decision: all four are clearly brown**, with dark eyes and black or black-brown hair. That is a choice inside what is known, not a count of what Granada looked like: there were lighter people
+too **[S*]** [16], and they can turn up later among settlers and in the port. **[G]**
+
+Why it fits the story:
+- Zenata Amazigh fighters and their families, the "Volunteers of the Faith", came over from Morocco and lived in the kingdom in the 1200s and 1300s. **[S*]** [27] A family like that is B's. **[G]**
+- The people taken by raiders from the coast facing these islands were mostly Amazigh. Raids began in the middle of the 1400s; in the early 1500s they and their children were near half of Lanzarote and Fuerteventura. **[S*]** [28] So Yusuf may meet
+  people here who share his faith and some of his speech. **[G]**
 
 Jessie picks who is Ndambi and who is Yusuf; the others are other people from the same two places, for the ship, the port and later. Nobody's likeness, any of them. `tools/people/measure.py` holds each against the studies: all lie within about two
 spreads on every point but one (the men's lips measure fuller than the Spanish study's, whose way of measuring gives 13 mm for both lips together; Mateo's and Gil's do too). **[G]**
@@ -142,11 +147,11 @@ spreads on every point but one (the men's lips measure fuller than the Spanish s
 | **Ndambi**, 24 | long oval, high round forehead, middle nose, straight look | very deep brown, L* 31 | narrow rows of braids, gathered at the nape | tall, long legs, lean and strong |
 | **Ndasaro B**, 22 | round and wide, broad cheekbones, short nose, small full mouth | the deepest, L* 29, cool | short coils | small, softer |
 | **Ndasaro C**, 28 | long and angular, strong jaw, high narrow nose, wide mouth | warm red-brown, L* 40 | four broad braids each side, some weeks old | the tallest, spare |
-| **Ndasaro D**, 26 | heart-shaped, arched brows, eyes that turn up, round-tipped nose, wide mouth | deep brown with gold, L* 35 | cropped close | middling |
-| **Yusuf**, 31 | narrow, hollow cheeks, long straight nose, deep-set eyes | olive, burnt, L* 48 | black waves, full short beard | wiry |
-| **Granada B**, 34 | broad and square, short nose, cleft chin, grey-green eyes | light olive, reddened, L* 58 | brown waves with red in them, beard cut to show the chin | broad |
-| **Granada C**, 29 | round and open, broad low nose, full lips, large eyes | brown, L* 43 | tight black curls, thin young beard | short, rounder |
-| **Granada D**, 37 | long, soft sloping brows, long nose with a round tip, laugh lines, hazel eyes | olive, freckled, L* 53 | chestnut curls, shaved | tall and thin |
+| **Ndasaro D**, 26 | heart-shaped, arched brows, eyes that turn up, round-tipped nose, wide mouth | deep brown with gold, L* 35 | tight coils, close to the head | middling |
+| **Yusuf**, 31 | long and narrow, high cheekbones, hollow cheeks, long straight nose, deep-set dark eyes | warm brown, L* 42 | thick black waves, full short beard | wiry |
+| **Granada B**, 34, Amazigh family | broad and square, high wide cheekbones, broad nose, eyes that turn up a little | tan brown, L* 46 | shorter black-brown waves, beard cut to show the chin | broad |
+| **Granada C**, 29, a father from south of the desert | round and open, broad low nose, full lips, large eyes | dark brown, L* 38 | tight black curls, thin young beard | short, rounder |
+| **Granada D**, 37, Arab-Andalusi family | very long, soft sloping brows, long nose with a round tip, laugh lines | deep olive brown, L* 44 | loose black curls, shaved | tall and thin |
 
 ## What the crossing did, both of them [G]
 Lost at sea and short of water: dry split lips, sunken eyes, salt in the hair and cloth, sunburn on his nose and cheeks. It eases over days with water and food, through the body system the game already has.
@@ -182,5 +187,7 @@ Lost at sea and short of water: dry split lips, sunken eyes, salt in the hair an
 24. Loussouarn and others, 2007 (abstract): <https://onlinelibrary.wiley.com/doi/10.1111/j.1365-4632.2007.03453.x>
 25. Shapes of single hairs, 191 people: <https://pmc.ncbi.nlm.nih.gov/articles/PMC12319500/>
 26. An old race-science survey, copied on a site that still believes in it; we use only the count, and with doubt. No link given.
+27. The Volunteers of the Faith, read only in a search summary: <https://en.wikipedia.org/wiki/Volunteers_of_the_Faith>. To read when it opens: Bilal Sarr on the Amazigh and Granada, University of Granada, <https://digibug.ugr.es/bitstream/10481/96620/1/texto_def_bilal_sarr.pdf> (the page dropped the connection).
+28. Studies of the University of Las Palmas (Lobo Cabrera; Anaya Hernández), read only in a search summary: <https://accedacris.ulpgc.es/bitstream/10553/1477/1/1965.pdf>. Torriani, late 1500s, wrote three quarters. The shares differ by year and by who is counted.
 
 **Not reached yet:** Weiditz's own drawings (the picture server refused us), Foreman's guide in full, Franco Silva's book, Valentim Fernandes and Pacheco Pereira on the Senegal.
