@@ -12,7 +12,7 @@ def thick(q, b):
     return d * np.where(z > .03, S(1.02, 1.30, lip), 1) * (1 - .60 * np.exp(-(((ax - .0175) / .0050) ** 2 + ((y - 1.4285) / .0042) ** 2))) * (1 - .45 * np.exp(-((ax / .0024) ** 2)) * S(1.4495, 1.452, y))
 
 
-def short_beard(P, b, hairs=3150, seed=71):
+def short_beard(P, b, hairs=3150, seed=71, guide=1):
     """a beard kept to a finger's breadth or less with a blade: single coarse hairs, each standing off the skin at its own slant and bending back to it.
     Down the cheeks, forward off the jaw, outward from under the nose. The lower jaw carries what grows on it. No bands of hair: this short, one reads as a scale"""
     H, K, r = P.H, P.K, np.random.default_rng(seed); X, N, I, J, A = (P.face[k] for k in ('P', 'N', 'I', 'jaw', 'at')); g = thick(A, b); t = X[I]; area = np.linalg.norm(np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]), axis=1) / 2; tree = cKDTree(X[g > .001]); near = np.where(g > .001)[0]; P.jaw = J[np.argmin(((A - [0, 1.412, .068]) ** 2).sum(1))]; chin = P.jaw; P.farloose = getattr(P, 'farloose', {})
@@ -23,7 +23,7 @@ def short_beard(P, b, hairs=3150, seed=71):
         v = np.array([sg * .95, -.62, .10]) if lip else np.array([sg * .10 - x * 2.5, -1., .20 + .55 * chinny + .35 * low - .30 * burn]); L = K * b['long'] * (.92 if lip else np.interp(y, [1.385, 1.40, 1.425, 1.455, 1.50], [.55, .95, 1. + .35 * chinny, .74, .52])) * r.uniform(.62, 1.18) * big * (.55 + .45 * d); v = unit(v); v = unit(v - nn * (v @ nn) * .85 + nn * r.uniform(.22, .62) * (.7 if lip else 1 - .4 * burn) + r.normal(0, wild, 3)); side = np.cross(v, nn) * r.normal(0, .35); c = [q - nn * .0004]
         for i in range(1, m): s = i / (m - 1); w = unit(v - nn * .55 * s + side * s); e = c[-1] + w * L / (m - 1); k = near[tree.query(e)[1]]; c.append(e + N[k] * max(0, .0005 + .0004 * s - (e - X[k]) @ N[k]))
         return np.array(c)
-    def carry(l0, f0, j): k = (1, float(np.clip((j @ chin) / (chin @ chin), 0, 1.1))); P.loose.update({l: k for l in range(l0, P.M.nl)}); P.farloose.update({l: k for l in range(f0, P.far.nl)})
+    def carry(l0, f0, j): k = (guide, float(np.clip((j @ chin) / (chin @ chin), 0, 1.1))); P.loose.update({l: k for l in range(l0, P.M.nl)}); P.farloose.update({l: k for l in range(f0, P.far.nl)})
     for q, a, nn, j, d in roots(hairs): c = way(q, a, nn, d); l0, f0 = P.M.nl, P.far.nl; wire(P.M, c, r.uniform(.000050, .000080), 3, H=H, layer=8, out=np.broadcast_to(nn, (3, 3))); carry(l0, f0, j)
 
 

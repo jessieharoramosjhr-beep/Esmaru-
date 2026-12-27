@@ -4,13 +4,13 @@ Round where Ndambi is long. The research, and what the measures say about how fa
 
 # ---------- the shape of the face (../faces.py) ----------
 # A round, wide face with broad cheekbones and full cheeks, a short nose with a wide base and an open bridge, big eyes far apart, a small very full mouth, a soft round chin
-FACE = dict(eth={'african': .78, 'asian': .22}, sex=0., age=25, own={
+FACE = dict(eth={'african': .78, 'asian': .22}, sex=0., age=25, size=1.04, own={
     'head/head-round': .40, 'head/head-scale-vert-decr': .40, 'head/head-fat-incr': .10,
     'cheek/*cheek-bones-incr': .50, 'cheek/*cheek-volume-incr': .35, 'cheek/*cheek-trans-up': .20, 'eyebrows/eyebrows-trans-up': .35,
     'eyes/*eye-scale-incr': .30, 'eyes/*eye-height2-incr': .25, 'eyes/*eye-corner2-up': .10,
     'nose/nose-scale-vert-decr': .22, 'nose/nose-width2-decr': .20, 'nose/nose-width3-decr': .30, 'nose/nose-point-up': .22, 'nose/nose-point-width-decr': .10,
     'mouth/mouth-trans-in': .25, 'mouth/mouth-scale-horiz-decr': .12, 'mouth/mouth-cupidsbow-incr': .55, 'mouth/mouth-angles-up': .25, 'mouth/mouth-lowerlip-volume-decr': .20,
-    'chin/chin-width-decr': .05, 'chin/chin-height-incr': .15, 'chin/chin-prominent-incr': .30, 'ears/*ear-scale-decr': .20, 'neck/neck-scale-vert-incr': .10})
+    'chin/chin-width-decr': .05, 'chin/chin-height-incr': .15, 'chin/chin-prominent-incr': .30, 'ears/*ear-scale-decr': .20, 'neck/neck-scale-vert-incr': 0.})
 
 # ---------- skin (../skin.py) ----------
 # The deepest of the four, near L* 29, with the blue-black shine such skin has; a dark beauty mark on the left cheek
