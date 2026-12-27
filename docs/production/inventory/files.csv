@@ -1082,7 +1082,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,12960733,f98c20f1097c1803275de0c9f593e1151c3e802e
+game/hollow-hearth.js,game,12963634,42b8ebdf6821b1d2b09c417646f42b6fc1d0460b
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -2285,7 +2285,7 @@ source/main/055zzzzzz5-every-landing.js,source/main,12502,295a83739a39184832ca1c
 source/main/055zzzzzz6-one-sea.js,source/main,1989,a9cfe725730662a48d4d5eb33bbadc88b3d0396d
 source/main/055zzzzzz7-strokes.js,source/main,37237,d014a84f0be3df3f6b1dcfc56d6f6a25a927cd0d
 source/main/055zzzzzz8-wading.js,source/main,8460,084787ad8f2ca4bca07cb0fe7f3748923f3327a3
-source/main/055zzzzzz9-blows.js,source/main,42370,f2d51e72e8993d86f8fd4798a30244b400fb8bfb
+source/main/055zzzzzz9-blows.js,source/main,46381,9f222eb4418f5bfe8d9af14285149c1ff389cc11
 source/main/055zzzzzzb-bury.js,source/main,56805,2b13489a593ae432cb1336bca065707fb772eaf9
 source/main/055zzzzzzc-lift.js,source/main,38062,1b852d31078ae72d14374c847f128d25ef9d7279
 source/main/055zzzzzzd-last-things.js,source/main,18069,8888e8a73b519a7ab0c55b9c77a5994282e1cf3c
@@ -2468,7 +2468,7 @@ tests/sleep-pad.cjs,tests,8459,e914a90865134ba9ee8a9025b3d22a4b227fdd69
 tests/smoke.cjs,tests,6260,c771653cfcb67e7f4d796272df98521478403cba
 tests/smooth-frame.cjs,tests,6800,ebd8cb789aa25933b0b10fedd2ba147c51a7d55e
 tests/spoken-pages.cjs,tests,8755,ca46dbdadce31394c0c939c3351fd3d4b82248f9
-tests/standing.cjs,tests,16540,538b838111aac282ae584a9c29ad018bb4111fab
+tests/standing.cjs,tests,16559,5ac719743b366d7e5cebd041383439ab8609b57e
 tests/step-clock.js,tests,2383,0b063e10b66d66ca53a6e4e3f4f8ee8bf2f37d16
 tests/stone-check.cjs,tests,4275,f8f7af078e05cfd63a2e2f23433ee2806fd57f74
 tests/story-replay-more.cjs,tests,7052,bb73430b2226ac0eb06bd6f04ede10716cb0e02d
