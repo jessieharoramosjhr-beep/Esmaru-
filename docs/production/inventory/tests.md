@@ -49,7 +49,7 @@
 | [tests/desire-lines.cjs](../../../tests/desire-lines.cjs) | 13859 |
 | [tests/dev-tools.cjs](../../../tests/dev-tools.cjs) | 13356 |
 | [tests/don-alvaro-retopo.cjs](../../../tests/don-alvaro-retopo.cjs) | 2297 |
-| [tests/dragon-tree.cjs](../../../tests/dragon-tree.cjs) | 6808 |
+| [tests/dragon-tree.cjs](../../../tests/dragon-tree.cjs) | 7386 |
 | [tests/eagle-eye.cjs](../../../tests/eagle-eye.cjs) | 13123 |
 | [tests/eaten-alive.cjs](../../../tests/eaten-alive.cjs) | 11978 |
 | [tests/encounter-motion.cjs](../../../tests/encounter-motion.cjs) | 2764 |
@@ -117,6 +117,7 @@
 | [tests/mateo-body.cjs](../../../tests/mateo-body.cjs) | 24276 |
 | [tests/mateo-linen.cjs](../../../tests/mateo-linen.cjs) | 10825 |
 | [tests/mateo-model.cjs](../../../tests/mateo-model.cjs) | 30698 |
+| [tests/model-sheets.cjs](../../../tests/model-sheets.cjs) | 2928 |
 | [tests/mortal-island.cjs](../../../tests/mortal-island.cjs) | 14340 |
 | [tests/names-belong.cjs](../../../tests/names-belong.cjs) | 5276 |
 | [tests/night-eyes.cjs](../../../tests/night-eyes.cjs) | 15211 |
@@ -188,6 +189,7 @@
 | [tests/time-caves.cjs](../../../tests/time-caves.cjs) | 7426 |
 | [tests/title-iphone.cjs](../../../tests/title-iphone.cjs) | 14308 |
 | [tests/torch.cjs](../../../tests/torch.cjs) | 12764 |
+| [tests/tree-frames.js](../../../tests/tree-frames.js) | 427 |
 | [tests/true-light.cjs](../../../tests/true-light.cjs) | 21494 |
 | [tests/two-steps-out.cjs](../../../tests/two-steps-out.cjs) | 22091 |
 | [tests/vale-footing.cjs](../../../tests/vale-footing.cjs) | 5696 |
@@ -198,7 +200,7 @@
 | [tests/water-party.cjs](../../../tests/water-party.cjs) | 3236 |
 | [tests/whistle.cjs](../../../tests/whistle.cjs) | 4299 |
 | [tests/who-wakes.cjs](../../../tests/who-wakes.cjs) | 7361 |
-| [tests/wild-arrivals.cjs](../../../tests/wild-arrivals.cjs) | 19743 |
+| [tests/wild-arrivals.cjs](../../../tests/wild-arrivals.cjs) | 19732 |
 | [tests/wild-closeup.cjs](../../../tests/wild-closeup.cjs) | 1953 |
 | [tests/wild-voices.cjs](../../../tests/wild-voices.cjs) | 2345 |
 | [tests/worn-paths.cjs](../../../tests/worn-paths.cjs) | 13933 |

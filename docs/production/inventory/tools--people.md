@@ -31,6 +31,7 @@
 | [tools/people/mateo.sh](../../../tools/people/mateo.sh) | 2544 |
 | [tools/people/mateo_body.cjs](../../../tools/people/mateo_body.cjs) | 639 |
 | [tools/people/mateo_body.py](../../../tools/people/mateo_body.py) | 13349 |
+| [tools/people/model-sheets.py](../../../tools/people/model-sheets.py) | 3401 |
 | [tools/people/nose.py](../../../tools/people/nose.py) | 12773 |
 | [tools/people/outline.py](../../../tools/people/outline.py) | 4393 |
 | [tools/people/pack.py](../../../tools/people/pack.py) | 20351 |

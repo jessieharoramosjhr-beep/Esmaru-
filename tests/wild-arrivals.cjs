@@ -87,7 +87,7 @@ module.exports = (async () => {
       const pad = require('./xbox-pad.cjs');
       if (process.env.PAD !== '0') await pad.asMateo(page);
       else { await page.evaluate(() => { window.__asMateo16 = true; }); await page.keyboard.press('Escape'); }
-      await page.waitForFunction(() => !!document.querySelector('#screen [data-own16]'), null, { timeout: 45000 });
+      await page.locator('#screen [data-own16]').first().waitFor({ state: "attached", timeout: 45000 });
     }
   }
   /* The Story asks first whether you own slaves (055zzr): answer with the pad; SISTERS=held answers yes */

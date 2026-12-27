@@ -31,7 +31,7 @@
 | [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 17170 |
 | [docs/HAIR-AND-LOSS.md](../../HAIR-AND-LOSS.md) | 7774 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 186533 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 186959 |
 | [docs/HANDS.md](../../HANDS.md) | 8258 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
@@ -85,5 +85,5 @@
 | [docs/WORN-PATHS.md](../../WORN-PATHS.md) | 11643 |
 | [docs/WOUNDS.md](../../WOUNDS.md) | 14867 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
-| [docs/finish-five.md](../../finish-five.md) | 3929 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 15611 |
+| [docs/finish-five.md](../../finish-five.md) | 8444 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 16117 |

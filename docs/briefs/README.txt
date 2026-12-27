@@ -204,4 +204,4 @@ with a page on Hesa's bargain with Gil (a script, not built), why he chose her, 
 
 27 December update · Lisuna wakes on every island. Game Bible, Gameplay and Controller, and Development Notes. See tools/briefs/update-2026-12-26-story-start.json and docs/finish-five.md.
 
-27 December update · Mateo’s body. The Reference Art brief, the Gameplay and Controller brief and the Development Notes open with the bare body, the river wash, the shoulder joints, the body hair and the linen (tools/briefs/update-2026-12-26-mateo-body.json; docs/MATEO.md, docs/CLOTHING.md, pictures in qa/mateo).
+27 December update · Mateo’s body, linen and body hair. See tools/briefs/update-2026-12-26-mateo-body.json. Current portraits and turnarounds for both leads are in qa/model-sheets/.

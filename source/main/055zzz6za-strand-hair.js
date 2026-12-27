@@ -126,7 +126,7 @@ uniform float uGore;float bH(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)
 float bNo(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(bH(i),bH(i+vec2(1.,0.)),f.x),mix(bH(i+vec2(0.,1.)),bH(i+vec2(1.,1.)),f.x),f.y)*2.-1.;}
 const float SQ=.48;/* so near black that the light handed on from hair to hair would turn it grey in the sun */const float WQ=3.2;/* wet, it goes darker, and a few hairs in it shine */
 #else
-const float SQ=.55/* dark hair only: white hair hands on all of it */,WQ=0.;
+const float SQ=1.,WQ=0.;
 #endif
 ${FOGF}${LEADSKIN16.glsl}
 #ifndef CURL16
@@ -184,17 +184,8 @@ float gw=.05+far,gs=uGrey*(1.+.55*smoothstep(.045,.070,abs(vH.x))*smoothstep(.10
 #ifdef CURL16
 gs=gs*mix(.93,1.15,smoothstep(.05,.50,oc))+(vK.y-.5)*.16*uGrey;/* the darkest hair is left deepest in, and in some locks more than in others */
 #endif
-float gr=smoothstep(id-gw,id+gw,mix(-gw,1.+gw,min(gs,1.)))*step(.001,uGrey);c=mix(c,uWhite*(DK.z+DK.w*tone),gr);float gh=max(gr,smoothstep(.15,.5,uGrey));/* a white head (Ralena is .55, Willa .66): the few dark hairs in it too */
-float gore=0.,sq=SQ,hi=1.;vec3 lf=vec3(1.);
-#ifndef BEARD16
-sq=mix(SQ,1.,gh);
-/* Dark brown hair in the sun came out a pale grey taupe, brighter for its colour than the skin beside it. Most of what enters a dark hair is kept in it, and what comes out again is warm. */
-su*=mix(vec3(1.),vec3(.41,.355,.305),(1.-gh)*(1.-min(1.,uLk.x*1.6)));
-/* and in its own shade by day it keeps the brown and the strands, and is not one black shape */
-lf=mix(vec3(2.,1.78,1.6),lf,max(gh,min(1.,uLk.x*1.6)));
-/* what is thrown back at the outside of a hair never went into it: the band of light on dark hair keeps more than the rest does */
-hi=mix(1.5,1.,max(gh,min(1.,uLk.x*1.6)));
-#endif
+float gr=smoothstep(id-gw,id+gw,mix(-gw,1.+gw,min(gs,1.)))*step(.001,uGrey);c=mix(c,uWhite*(DK.z+DK.w*tone),gr);
+float gore=0.;
 #ifdef BEARD16
 if(vK.w>1.5)c=uCord*(.55+.55*tone)*(.75+.5*vK.y);
 /* blood: it comes from the nose and the mouth, runs down along the hairs in thin threads, soaks the chin, and dries nearly black */
@@ -219,35 +210,24 @@ float r=mix(.36,.23,uWetH);
 vec3 s=fibre(c,T2,V,lsD,r,see*.6,smoothstep(-.25,.35,dot(n,lsD)));
 if(uEye*uWetH>.01)s=mix(s,s/(1.+12.*s),uWetH);   // wet hair hangs together in locks and shines along them in a band: without this single hairs stood there as white specks
 // light passed from hair to hair: soft, and in the hair's own colour
-float kj=1.-abs(dot(T,lsD)),wr=clamp((dot(normalize(V-T*dot(V,T)),lsD)+1.)*.25,0.,1.);vec3 sc=sqrt(c)*(mix(.085,.13,gr)*sq*mix(wr,kj,.33));
+float kj=1.-abs(dot(T,lsD)),wr=clamp((dot(normalize(V-T*dot(V,T)),lsD)+1.)*.25,0.,1.);vec3 sc=sqrt(c)*(mix(.085,.13,gr)*SQ*mix(wr,kj,.33));
 #ifdef CURL16
-float tl=dot(T,lsD);sc+=c*(mix(.75,.56,gr)*clamp(dot(n,lsD)*.72+.36,0.,1.)*(.62+.42*sqrt(max(0.,1.-tl*tl))));o=su*(s*hi*hole*mix(.27,.55,gr)*(1.+(2.-1.4*uEye)*uWetH)+sc)*mix(.55,1.,ao);
+float tl=dot(T,lsD);sc+=c*(mix(.75,.56,gr)*clamp(dot(n,lsD)*.72+.36,0.,1.)*(.62+.42*sqrt(max(0.,1.-tl*tl))));o=su*(s*hole*mix(.27,.55,gr)*(1.+(2.-1.4*uEye)*uWetH)+sc)*mix(.55,1.,ao);
 #else
-sc+=c*.7*clamp(dot(n,lsD)+.3,0.,1.);o=su*(s*hi*hole*mix(.27,.42,max(gr,uWetH))*(1.+WQ*max(uWetH,gore*.7)*(smoothstep(.62,.95,id)*1.6-.22))+sc)*mix(.55,1.,ao);
+sc+=c*.7*clamp(dot(n,lsD)+.3,0.,1.);o=su*(s*hole*mix(.27,.42,max(gr,uWetH))*(1.+WQ*max(uWetH,gore*.7)*(smoothstep(.62,.95,id)*1.6-.22))+sc)*mix(.55,1.,ao);
 #endif
 // a fire or a lamp: the same two things, more simply
-if(lsU>0.){vec3 lq=(2.*lsHem(n.y)+lsE)*lsE*(lsU*clamp(dot(n,lsQ)*.65+.35,0.,1.));
-#ifndef BEARD16
-lq*=mix(vec3(.56,.41,.30),vec3(1.),gh);/* a lamp the same: brown, not pale */
-#endif
-float lt=dot(T2,normalize(lsQ+V)),lw=sqrt(max(0.,1.-lt*lt));o+=lq*(c*.55+sqrt(c)*.030+(vec3(.012,.010,.008)+sqrt(c)*.14)*pow(lw,34.)*hole)*ao*smoothstep(.0,.35,oc+.2*dot(n,lsQ));}
+if(lsU>0.){vec3 lq=(2.*lsHem(n.y)+lsE)*lsE*(lsU*clamp(dot(n,lsQ)*.65+.35,0.,1.));float lt=dot(T2,normalize(lsQ+V)),lw=sqrt(max(0.,1.-lt*lt));o+=lq*(c*.55+sqrt(c)*.030+(vec3(.012,.010,.008)+sqrt(c)*.14)*pow(lw,34.)*hole)*ao*smoothstep(.0,.35,oc+.2*dot(n,lsQ));}
 // the sky and the ground: soft, and as a sheen along the crests
 float sv=dot(T2,V),cv=sqrt(max(0.,1.-sv*sv));vec3 R=normalize(-T2*sv+n*cv*.75+vec3(0.,.12,0.)),e=mix(lsG,lsF,smoothstep(-.30,.55,R.y));
-o+=am*lf*(sqrt(c)*mix(.050,.075,gr)*sq+c*KA)*ao+(e*e*vec3(1.05,.97,.90)+lsP*lsP*.5)*((mix(vec3(.0072,.0060,.0050),vec3(.0125,.0115,.0105),max(gr,uWetH))*uSh*(1.+(4.-3.*uEye)*uWetH)+c*.34)*pow(max(R.y*.5+.5,0.),2.)*ao*ao*(1.+gr*.5));
+o+=am*(sqrt(c)*mix(.050,.075,gr)*SQ+c*KA)*ao+(e*e*vec3(1.05,.97,.90)+lsP*lsP*.5)*((mix(vec3(.0072,.0060,.0050),vec3(.0125,.0115,.0105),max(gr,uWetH))*uSh*(1.+(4.-3.*uEye)*uWetH)+c*.34)*pow(max(R.y*.5+.5,0.),2.)*ao*ao*(1.+gr*.5));
 // (the game's last colour step cools greys: dark hair would come out blue)
-vec3 wa=mix(vec3(1.17,.95,.81),vec3(1.10,.955,.90),max(gh,smoothstep(.02,.16,dot(o,vec3(.3,.59,.11)))));
+vec3 wa=vec3(1.10,.955,.90);
 #ifdef BEARD16
 wa=mix(vec3(1.24,.94,.75),vec3(1.06,.97,.93),smoothstep(.02,.30,dot(o,vec3(.3,.59,.11))));
 #endif
 #ifdef CURL16
 float lu=dot(o,vec3(.3,.59,.11));wa=mix(mix(vec3(1.22,.94,.76),vec3(1.28,.96,.72),gr),vec3(1.01,.995,1.03),smoothstep(.015,.24,lu))*(1.+.6*gr*(1.-smoothstep(.015,.09,lu)));/* that step cools dark greys far more than light ones: so white stays white, and the grey under it grey; and by the moon or a lamp white hair is what one sees first */
-#endif
-#ifndef BEARD16
-/* By night that step takes a third of the colour out of whatever is dark and gives it blue: on dark brown hair, which is all dark, nothing but the slate grey was left (Jessie: "her dark brown hair reads grey"),
-   while her skin beside it, mended the same way in lsSkin, stayed brown. So dark hair keeps its own hue by night too, less of it by a flame, which is warm already. White and grey heads are left alone.
-   By day the same, but only in its deep shade, where all that comes back from dark hair is the blue of the sky. */
-float nh=(1.-uEye)*(1.-gh)*smoothstep(1.,1.7,c.r/max(c.b,1e-4));if(nh>0.){const vec3 Y=vec3(.3,.59,.11);float yo=dot(o,Y),dy=nh*.5*(1.-smoothstep(.015,.10,yo));nh*=min(1.,uLk.x*1.6);if(nh>0.){float fl=dot(lsE,Y)*smoothstep(.95,1.2,lsE.r/max(lsE.b,1e-4));nh*=1.-.3*smoothstep(.12,.42,fl/(fl+.5*dot(lsF+lsG,Y)+.5*dot(lsC,Y)*lsS+1e-4));}
- o=mix(o,c*(yo/max(dot(c,Y),1e-4)),max(dy,nh*.7)*smoothstep(0.,.6,1.-o.r*c.b/max(o.b*c.r,1e-6)))*(1.-.32*nh);lsBr=.6*nh;wa=mix(wa,vec3(1.30,.92,.60),nh);}
 #endif
 if(uEye>.5){float le=dot(o,vec3(.3,.59,.11)),dk=1.-smoothstep(.0,.055,le);wa=mix(wa,mix(vec3(1.06,.97,.90),vec3(1.50,.95,.52),dk),.9);}   // that step also adds blue to everything dark: by a fire and at dusk his brown hair stood there navy over a brown beard
 gl_FragColor=vec4(post(lsOut(o*wa),vD),(uPass>.5?co/uCut:1.)*uAl);}`);
