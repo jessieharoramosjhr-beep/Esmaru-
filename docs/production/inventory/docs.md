@@ -21,7 +21,7 @@
 | [docs/CINEMATIC-EMOTION.md](../../CINEMATIC-EMOTION.md) | 28028 |
 | [docs/CINEMATIC-PLAY.md](../../CINEMATIC-PLAY.md) | 12299 |
 | [docs/CLIFFS.md](../../CLIFFS.md) | 4164 |
-| [docs/CLOTHING.md](../../CLOTHING.md) | 40396 |
+| [docs/CLOTHING.md](../../CLOTHING.md) | 44920 |
 | [docs/CONTROLLER-FOLLOWUP.md](../../CONTROLLER-FOLLOWUP.md) | 3925 |
 | [docs/CONTROLLER.md](../../CONTROLLER.md) | 11799 |
 | [docs/COOKING.md](../../COOKING.md) | 9348 |
@@ -34,7 +34,7 @@
 | [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 17170 |
 | [docs/HAIR-AND-LOSS.md](../../HAIR-AND-LOSS.md) | 7774 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 188618 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 196139 |
 | [docs/HANDS.md](../../HANDS.md) | 8258 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
@@ -49,7 +49,7 @@
 | [docs/LIGHT.md](../../LIGHT.md) | 10271 |
 | [docs/LISUNA-BODY-MEMORY.md](../../LISUNA-BODY-MEMORY.md) | 11046 |
 | [docs/LISUNA-BODY.md](../../LISUNA-BODY.md) | 6264 |
-| [docs/LISUNA-DAYS.md](../../LISUNA-DAYS.md) | 31202 |
+| [docs/LISUNA-DAYS.md](../../LISUNA-DAYS.md) | 35790 |
 | [docs/LISUNA-FIRST-NIGHT.md](../../LISUNA-FIRST-NIGHT.md) | 12638 |
 | [docs/LISUNA-HANDOFF.md](../../LISUNA-HANDOFF.md) | 29402 |
 | [docs/LISUNA-MISSION-PASS.md](../../LISUNA-MISSION-PASS.md) | 9212 |
@@ -84,7 +84,7 @@
 | [docs/THE-SISTERS.md](../../THE-SISTERS.md) | 20039 |
 | [docs/THE-WEIGHT-OF-A-NAME.md](../../THE-WEIGHT-OF-A-NAME.md) | 5730 |
 | [docs/VILLAGE-DAY.md](../../VILLAGE-DAY.md) | 6029 |
-| [docs/VILLAGE-REALISM.md](../../VILLAGE-REALISM.md) | 26144 |
+| [docs/VILLAGE-REALISM.md](../../VILLAGE-REALISM.md) | 26562 |
 | [docs/VOICE-LINES-WANTED.md](../../VOICE-LINES-WANTED.md) | 14375 |
 | [docs/WATER-FOOD.md](../../WATER-FOOD.md) | 7545 |
 | [docs/WHISTLE-HEARD.md](../../WHISTLE-HEARD.md) | 4120 |
@@ -93,4 +93,4 @@
 | [docs/WOUNDS.md](../../WOUNDS.md) | 14867 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 21465 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 22562 |

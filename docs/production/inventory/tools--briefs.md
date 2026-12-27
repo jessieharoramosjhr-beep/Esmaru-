@@ -80,6 +80,7 @@
 | [tools/briefs/update-2026-12-26f-diegos-hand.json](../../../tools/briefs/update-2026-12-26f-diegos-hand.json) | 1792 |
 | [tools/briefs/update-2026-12-26f-last-line.json](../../../tools/briefs/update-2026-12-26f-last-line.json) | 5816 |
 | [tools/briefs/update-2026-12-26h-bury.json](../../../tools/briefs/update-2026-12-26h-bury.json) | 7473 |
+| [tools/briefs/update-2026-12-26i-marks.json](../../../tools/briefs/update-2026-12-26i-marks.json) | 4762 |
 | [tools/briefs/update-2026-12-27-movement.json](../../../tools/briefs/update-2026-12-27-movement.json) | 6657 |
 | [tools/briefs/update-2026-12-27b-bodies.json](../../../tools/briefs/update-2026-12-27b-bodies.json) | 5903 |
 | [tools/briefs/update-2026-12-27c-walks.json](../../../tools/briefs/update-2026-12-27c-walks.json) | 6210 |
@@ -88,3 +89,5 @@
 | [tools/briefs/update-2026-12-27f-ndambi-yusuf.json](../../../tools/briefs/update-2026-12-27f-ndambi-yusuf.json) | 5242 |
 | [tools/briefs/update-2026-12-27g-languages-ship.json](../../../tools/briefs/update-2026-12-27g-languages-ship.json) | 5396 |
 | [tools/briefs/update-2026-12-27h-main-script.json](../../../tools/briefs/update-2026-12-27h-main-script.json) | 5634 |
+| [tools/briefs/update-2026-12-27i-marks.json](../../../tools/briefs/update-2026-12-27i-marks.json) | 6996 |
+| [tools/briefs/update-2026-12-27j-seen-not-told.json](../../../tools/briefs/update-2026-12-27j-seen-not-told.json) | 7474 |
