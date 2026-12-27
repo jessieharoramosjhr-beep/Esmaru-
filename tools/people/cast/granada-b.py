@@ -6,11 +6,11 @@ from cast.gil import beard
 
 # ---------- the shape of the face (../faces.py) ----------
 # A broad square face, a short straight nose, wide-set eyes under low even brows, full cheeks, a heavy jaw, a wide mouth
-FACE = dict(eth={'caucasian': .92, 'african': .08}, sex=1., age=34, own={
-    'head/head-square': .35, 'head/head-scale-horiz-incr': .12, 'head/head-fat-incr': .10, 'head/head-scale-vert-incr': .15,
-    'cheek/*cheek-bones-incr': .20, 'cheek/*cheek-volume-incr': .15, 'eyes/*eye-trans-out': .18, 'eyes/*eye-scale-incr': .15, 'eyes/*eye-corner2-down': .20, 'eyebrows/eyebrows-trans-down': .20,
-    'nose/nose-scale-vert-incr': .10, 'nose/nose-width2-incr': .20, 'nose/nose-width3-incr': .25, 'nose/nose-hump-decr': .25, 'nose/nose-point-up': .12,
-    'mouth/mouth-scale-horiz-incr': .40, 'mouth/mouth-lowerlip-volume-incr': .15, 'chin/chin-bones-incr': .45, 'chin/chin-width-incr': .35, 'chin/chin-height-incr': .30, 'ears/*ear-scale-incr': .15})
+FACE = dict(eth={'caucasian': .92, 'african': .08}, sex=1., age=34, size=1.07, own={
+    'head/head-square': .35, 'head/head-scale-horiz-incr': .10, 'head/head-scale-vert-decr': .20, 'head/head-fat-incr': .12,
+    'cheek/*cheek-bones-incr': .20, 'cheek/*cheek-volume-incr': .20, 'eyes/*eye-trans-out': .10, 'eyes/*eye-scale-incr': .30, 'eyes/*eye-corner2-down': .25, 'eyebrows/eyebrows-trans-down': .10,
+    'nose/nose-scale-vert-incr': .15, 'nose/nose-width2-incr': .20, 'nose/nose-width3-incr': .25, 'nose/nose-hump-decr': .30, 'nose/nose-point-up': .20, 'nose/nose-scale-depth-decr': .15,
+    'mouth/mouth-scale-horiz-incr': .40, 'mouth/mouth-lowerlip-volume-incr': .15, 'chin/chin-bones-incr': .35, 'chin/chin-width-incr': .30, 'chin/chin-cleft-incr': .25, 'chin/chin-height-incr': .35, 'ears/*ear-scale-decr': .10})
 
 # ---------- skin (../skin.py) ----------
 # Light olive, near L* 58, reddened by the sun over nose and cheeks

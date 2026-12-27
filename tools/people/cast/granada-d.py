@@ -4,11 +4,11 @@ A long kind face with hazel eyes and chestnut curls. The research, and what the 
 
 # ---------- the shape of the face (../faces.py) ----------
 # A long narrow face with a high forehead, soft brows that slope down outward, a long nose with a rounded tip, thin lips, lines from laughing, big ears
-FACE = dict(eth={'caucasian': .84, 'african': .10, 'asian': .06}, sex=1., age=40, own={
-    'head/head-oval': .40, 'head/head-scale-horiz-decr': .15, 'head/head-scale-vert-incr': .25, 'forehead/forehead-scale-vert-incr': .15, 'cheek/*cheek-bones-decr': .15, 'cheek/*cheek-volume-decr': .15,
-    'eyes/*eye-corner2-down': .40, 'eyes/*eye-bag-incr': .20, 'eyes/*eye-scale-incr': .05, 'eyebrows/eyebrows-angle-down': .35,
-    'nose/nose-scale-vert-incr': .40, 'nose/nose-point-width-incr': .25, 'nose/nose-volume-incr': .15, 'nose/nose-width3-incr': .10,
-    'mouth/mouth-scale-horiz-incr': .30, 'mouth/mouth-laugh-lines-in': .25, 'mouth/mouth-angles-up': .15, 'chin/chin-width-decr': .12, 'chin/chin-height-incr': .30, 'ears/*ear-scale-incr': .35})
+FACE = dict(eth={'caucasian': .86, 'african': .08, 'asian': .06}, sex=1., age=40, size=1.09, own={
+    'head/head-oval': .35, 'head/head-scale-vert-decr': .05, 'cheek/*cheek-bones-decr': .15, 'cheek/*cheek-volume-decr': .20,
+    'eyes/*eye-corner2-down': .55, 'eyes/*eye-bag-incr': .25, 'eyes/*eye-scale-incr': .20, 'eyebrows/eyebrows-angle-up': .55, 'eyebrows/eyebrows-trans-up': .15,
+    'nose/nose-scale-vert-incr': .35, 'nose/nose-point-width-incr': .30, 'nose/nose-volume-incr': .20, 'nose/nose-width3-incr': .25,
+    'mouth/mouth-scale-horiz-incr': .45, 'mouth/mouth-laugh-lines-in': .30, 'mouth/mouth-angles-up': .30, 'chin/chin-width-decr': .15, 'chin/chin-height-incr': .40, 'ears/*ear-scale-incr': .15})
 
 # ---------- skin (../skin.py) ----------
 # Olive, near L* 53, freckled by the sun

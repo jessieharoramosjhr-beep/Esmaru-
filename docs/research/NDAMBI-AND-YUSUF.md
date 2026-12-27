@@ -74,7 +74,75 @@ his father wore it, which he takes off when the friar comes.
 - People buried in Granada in the 1400s and 1500s had more North African ancestry than people there today (a median near 18%), most of it local. **[S*]** [11] No study of their colouring was found. **Gap.**
 - Olive to tan skin, black or dark brown hair, often curly, brown eyes. **[B]** ([peoples-appearance.md](peoples-appearance.md))
 
-**His:** olive skin burnt by work outdoors, black wavy hair cropped short, a full short beard shaped along the jaw, heavy straight brows, deep-set brown eyes, a high narrow nose. Middling height, wiry, thin from the crossing. **[G]**
+**His:** olive skin burnt by work outdoors, black wavy hair cropped short, a full short beard shaped along the jaw, heavy straight brows, deep-set brown eyes, a long straight nose. Middling height, wiry, thin from the crossing. **[G]**
+
+## What real people measure: faces, bodies, skin, hair
+Jessie, 27 Dec 2026: "Research what the facial features would look like, research what the body types would look like, research literally all of it extensively. So that we can be accurate and respectful", then "Research skin tones [...] And hair
+type", then "**Try to make like variants. Make sure that they don't look the same, that it's not stereotyped or like racist.**"
+
+### The one rule all of it leads to
+**A people is a range, never a type.** In every table below, two people of the same town differ by more than the averages of two peoples do. So:
+- several faces for each people, and none of them "the" face; every feature that a caricature would push stays inside what was measured;
+- nobody gets all the "typical" features at once. Wide noses and narrow ones, dark skin and lighter, are in every group;
+- nobody is villain, saint, servant or wise elder by their looks. **[G]** Writers on games warn of exactly that: when all Black characters share one build, the build becomes what Black means. **[S*]** [12]
+- **Dark skin does not mean an African, light skin does not mean a Castilian.** Granada had both.
+
+### Faces (millimetres; middle, and the usual spread)
+| | Women, Dakar **[S]** [8] | Men, Dakar **[S]** [8] | Women, south of Spain **[S]** [13] | Men, south of Spain **[S]** [13] |
+|---|---|---|---|---|
+| width of the nose | 37.2 ± 3.3 | 41.0 ± 3.2 | 31.2 ± 2.2 | 36.6 ± 3.3 |
+| height of the nose | 48.6 ± 3.2 | 50.2 ± 3.9 | 56.2 ± 2.8 | 56.9 ± 4.5 |
+| between the eyes | 32.7 ± 2.8 | 33.5 ± 5.1 | 31.4 ± 2.8 | 32.5 ± 4.5 |
+| outer corner to outer corner | 87.9 ± 3.2 | 89.4 ± 4.1 | 86.6 ± 3.2 | 90.4 ± 4.7 |
+| width of the mouth | 46.9 ± 4.0 | 49.9 ± 5.3 | 47.3 ± 3.7 | 51.1 ± 4.8 |
+| red of both lips | 23.6 | 25.3 | 11.8 ± 2.5 | 13.1 ± 3.8 |
+| root of the nose to chin | 107.1 ± 8.1 | 111.7 ± 6.9 | 119.7 ± 4.3 | 120.4 ± 8.2 |
+
+- The two studies used different cameras and slightly different points, so only the large differences between them mean something: a nose shorter for its width, and lips about twice as high. Widths of mouth and eyes are the same. **[G]**
+- Moroccans measured for their noses: 33.8 wide, 49.6 high (men about 35.4 and 53.3, women 32.8 and 47.1), between the two. **[S*]** [14]
+- X-rays of 105 people in Dakar gave **three different kinds of profile** within the one city. **[S*]** [15]
+- Ibn al-Khatib, a minister of Granada in the 1300s, on his own people: handsome faces, noses **of middle size and not sharp**, black smooth hair, middling height leaning to short, colour **white mixed with red**. **[S*]** [16] So the hooked nose and
+  the swarthy skin of the "Moor" on stage are an outsider's cartoon. Yusuf's nose was made with a bend at first; it is straight now.
+
+### Bodies
+- **Gambia, country people**, near the Saro's model: women 1.59 m ± 0.06, men 1.71 m ± 0.06 (aged 40 to 50). Legs are **half of the height** (sitting height 0.50 to 0.51 of standing). Women of that age 58 to 61 kg, men 61 to 67. **[S]** [17]
+  In Europeans the sitting share is usually near 0.52. **[G]** "Tallest people of West Africa" is said of the Wolof everywhere on the internet; **no measured table was found.** **Gap.**
+- An eyewitness of 1455 calls the people beyond the Senegal very black, tall, large and **well formed of body**, and those of the Gambia most handsome in body. **[S]** [5]
+- **Granada**, from graves (men / women): La Torrecilla 1.64 / 1.51 m, La Xarea 1.67 / 1.57, Murcia 1.66 / 1.54, Ávila's Muslims 1.70 / 1.59. Castilian graves of the time: 1.64 / 1.53. **[S]** [18] So Yusuf is no taller or shorter than a Castilian.
+- **Heights here:** Ndambi 1.70 m (tall among her people, as the brief says, and possible), Yusuf 1.66 m. They were 1.78 and 1.76 before this was read, which was too much. **[G]**
+
+### Skin
+- Measured on the inner arm with red light (how much comes back): Sara of Chad 25%, Yoruba 27, Igbo 28, Kurumba of Burkina Faso 29, Liberia 29, Dogon of Mali 34; **Morocco 55, Aurès mountains of Algeria 58, León 65, Basques 66.** **[S*]** [19] None from Senegal. **Gap.**
+  Dogon and Kurumba are neighbours, and still a fifth apart.
+- 2,092 people in Ethiopia, Tanzania and Botswana: skin "is highly variable within Africa", from nearly as light as East Asians to the darkest in the world. **[S]** [20]
+- Foreheads of a few Africans measured in a study in South Africa: L* 43 ± 5, cheeks 48 ± 4; a* 12, b* 17 to 20. **[S*]** [21] L* is lightness, 0 black to 100 white. **Even deep brown skin is L* 30 and more**, so a skin painted near black is wrong. Ndambi's was
+  26 and is now 31.
+- The darkest skin is less yellow, with a cooler shine; brown skin has more gold and red. **[G]** from the numbers above.
+- Palms, soles and the inside of the lower lip are lighter; the creases of the knuckles and the lids are darker. **[G]**, from photographs; no measures found.
+- Dry dark skin looks ashy: pale dead flakes over dark skin scatter the light. **[S*]** [22] After a month at sea without oil she would have it on shins, elbows and hands. It goes with oil and fresh water. **[G]**
+- Sunburn shows as red on the lighter men. On her it doesn't show as red. **[G]**
+- Enslavers wrote colours down in bills of sale, "leonado", "pardo", "de membrillo cocido" (cooked quince). **[S]** [23] These are their words for goods. **We don't use them**, or any food word, for anybody's skin.
+
+### Hair
+- Scientists sort hair from I (straight) to VIII (tightest) by the width of its curve and its waves, on purpose without naming peoples; 2,449 people in 22 countries. **[S*]** [24] People who are called one group cover four types and more: in a study in the USA, Black people had
+  types IV to VII, Hispanic people II to IV. **[S]** [25] Tighter hair is **flatter** in cross-section. **[S]** [25]
+- African hair stands less densely (about 160 to 190 hairs a square centimetre against about 226) and grows more slowly (256 against 396 thousandths of a millimetre a day). It breaks more easily when combed. **[S*]** So short hair on her says nothing about care. **[G]**
+- Rif Berbers, an old survey: black hair 44%, dark to medium brown 46%, the rest reddish or light brown; blond under 1%; eyes often mixed. **[S*]** [26] **No count for Granada was found. Gap.**
+
+## The eight faces
+Jessie picks who is Ndambi and who is Yusuf; the others are other people from the same two places, for the ship, the port and later. Nobody's likeness, any of them. `tools/people/measure.py` holds each against the studies: all lie within about two
+spreads on every point but one (the men's lips measure fuller than the Spanish study's, whose way of measuring gives 13 mm for both lips together; Mateo's and Gil's do too). **[G]**
+
+| | Face | Skin | Hair and beard | Build |
+|---|---|---|---|---|
+| **Ndambi**, 24 | long oval, high round forehead, middle nose, straight look | very deep brown, L* 31 | narrow rows of braids, gathered at the nape | tall, long legs, lean and strong |
+| **Ndasaro B**, 22 | round and wide, broad cheekbones, short nose, small full mouth | the deepest, L* 29, cool | short coils | small, softer |
+| **Ndasaro C**, 28 | long and angular, strong jaw, high narrow nose, wide mouth | warm red-brown, L* 40 | four broad braids each side, some weeks old | the tallest, spare |
+| **Ndasaro D**, 26 | heart-shaped, arched brows, eyes that turn up, round-tipped nose, wide mouth | deep brown with gold, L* 35 | cropped close | middling |
+| **Yusuf**, 31 | narrow, hollow cheeks, long straight nose, deep-set eyes | olive, burnt, L* 48 | black waves, full short beard | wiry |
+| **Granada B**, 34 | broad and square, short nose, cleft chin, grey-green eyes | light olive, reddened, L* 58 | brown waves with red in them, beard cut to show the chin | broad |
+| **Granada C**, 29 | round and open, broad low nose, full lips, large eyes | brown, L* 43 | tight black curls, thin young beard | short, rounder |
+| **Granada D**, 37 | long, soft sloping brows, long nose with a round tip, laugh lines, hazel eyes | olive, freckled, L* 53 | chestnut curls, shaved | tall and thin |
 
 ## What the crossing did, both of them [G]
 Lost at sea and short of water: dry split lips, sunken eyes, salt in the hair and cloth, sunburn on his nose and cheeks. It eases over days with water and food, through the body system the game already has.
@@ -95,5 +163,20 @@ Lost at sea and short of water: dry split lips, sunken eyes, salt in the hair an
 9. M. Cabrera Sánchez, the captives brought to Córdoba after Málaga: <https://medievalistas.es/wp-content/uploads/2024/03/08.pdf>. The total comes from Ladero Quesada, *Hispania* 105, 1967.
 10. M. E. Díez Jorge, "Under the Same Mantle", pages 59 to 71, on the pictures of Weiditz (1529), Hoefnagel and the Royal Chapel: <https://rivisteopen.unimc.it/index.php/cap-cult/article/download/1710/1233>
 11. Medieval genomes from eastern Iberia, 2025 (summary): <https://pmc.ncbi.nlm.nih.gov/articles/PMC12036142/>
+12. On Black characters in games (read in summaries): <https://electronicbookreview.com/essay/games-racial-equity/> · <https://stars.library.ucf.edu/gradstudies_etd_2026/311/> · <https://www.onkodex.com/cultural-representation-in-games-dos-and-donts/>
+13. Facial soft tissue in 3D, 100 young adults, University of Granada: <https://pmc.ncbi.nlm.nih.gov/articles/PMC6714104/>. The Dakar numbers of [8] in full: Soumboundou and others, 2023, <https://pmc.ncbi.nlm.nih.gov/articles/PMC10285636/>
+14. Noses in Morocco (summary; the page did not open): <https://www.scirp.org/journal/paperinformation?paperid=136652>
+15. Profiles of 105 people in Dakar (summary): <http://www.panafprehistory.org/en/resources/entry/approche-trigeminale-de-la-morphologie-faciale-sagittale-dune-population-se>
+16. Ibn al-Khatib on the people of Granada, as given by the University of Granada, <https://digibug.ugr.es/handle/10481/17710>, and in nearly the same words by F. J. Simonet, *Descripción del reino de Granada*, 1860: <https://archive.org/details/descripcion-del-reino-de-granada-bajo-la-dominacion-de-los-naseritas-sacada-de-l>. Both read only in a search summary: the pages refused us
+17. Rural Gambia, men and women over 40: <https://pmc.ncbi.nlm.nih.gov/articles/PMC5583153/>; adults of all ages in the same villages: <https://pmc.ncbi.nlm.nih.gov/articles/PMC4453496/>
+18. Heights from Spanish medieval graves, table 7: <https://www.seaf.es/images/seaf/papers/vol38/4-Barrio.pdf>
+19. Jablonski and Chaplin, 2000, table as copied in <https://en.wikipedia.org/wiki/Skin_reflectance>
+20. Crawford and others, *Science* 2017: <https://pmc.ncbi.nlm.nih.gov/articles/PMC5759959/>
+21. Coetzee and Perrett, 2014 (summary; seven people finished it): <https://repository.up.ac.za/handle/2263/37255>
+22. Dry dark skin (summary; the closest source is a clinic's blog, so weak): <https://worldofasaya.com/blogs/hyperpigmentation/why-does-dark-skin-look-ashy-your-questions-answered>
+23. Placido Barrios, notaries' books of Granada: <https://www.rah.es/wp-content/uploads/2024/06/2_Los-protocolos-notariales-como-fuente-para-la-historia-de-la-marginalidad.-Algunos-ejemplos-esclavos-ninos-expositos-y-huerfanos-en-Granada_Placido-Barrios.pdf>
+24. Loussouarn and others, 2007 (abstract): <https://onlinelibrary.wiley.com/doi/10.1111/j.1365-4632.2007.03453.x>
+25. Shapes of single hairs, 191 people: <https://pmc.ncbi.nlm.nih.gov/articles/PMC12319500/>
+26. An old race-science survey, copied on a site that still believes in it; we use only the count, and with doubt. No link given.
 
 **Not reached yet:** Weiditz's own drawings (the picture server refused us), Foreman's guide in full, Franco Silva's book, Valentim Fernandes and Pacheco Pereira on the Senegal.

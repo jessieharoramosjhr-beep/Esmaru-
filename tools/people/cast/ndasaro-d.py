@@ -4,13 +4,13 @@ Heart-shaped, with a strong brow and a wide smile. The research, and what the me
 
 # ---------- the shape of the face (../faces.py) ----------
 # A heart-shaped face, a broad high forehead running down to a narrow pointed chin, brows with a clear arch, almond eyes that turn up, a broad nose with a rounded tip, a wide full mouth
-FACE = dict(eth={'african': .88, 'caucasian': .12}, sex=0., age=27, own={
-    'head/head-invertedtriangular': .45, 'head/head-scale-vert-decr': .30, 'forehead/forehead-temple-incr': .30, 'forehead/forehead-nubian-incr': .10, 'head/head-fat-decr': .10,
-    'cheek/*cheek-bones-incr': .30, 'cheek/*cheek-volume-decr': .10, 'cheek/*cheek-trans-up': .30,
-    'eyes/*eye-corner2-up': .50, 'eyes/*eye-corner1-down': .20, 'eyes/*eye-height2-decr': .10, 'eyes/*eye-scale-incr': .30, 'eyebrows/eyebrows-angle-up': .30,
-    'nose/nose-width3-incr': .02, 'nose/nose-width1-decr': .20, 'nose/nose-point-width-incr': .20, 'nose/nose-scale-vert-incr': .08, 'nose/nose-scale-depth-incr': .10,
-    'mouth/mouth-trans-in': .28, 'mouth/mouth-scale-horiz-incr': .32, 'mouth/mouth-angles-up': .15, 'mouth/mouth-lowerlip-volume-incr': .10,
-    'chin/chin-triangle': .35, 'chin/chin-width-decr': .30, 'chin/chin-prominent-incr': .30, 'ears/*ear-scale-decr': .30, 'neck/neck-scale-vert-incr': .20})
+FACE = dict(eth={'african': .88, 'caucasian': .12}, sex=0., age=27, size=1.02, own={
+    'head/head-invertedtriangular': .50, 'head/head-scale-vert-decr': .30, 'forehead/forehead-temple-incr': .30, 'head/head-fat-decr': .10,
+    'cheek/*cheek-bones-incr': .35, 'cheek/*cheek-volume-decr': .15, 'cheek/*cheek-trans-up': .30, 'eyebrows/eyebrows-angle-up': .45, 'eyebrows/eyebrows-trans-up': .15,
+    'eyes/*eye-corner2-up': .55, 'eyes/*eye-corner1-down': .25, 'eyes/*eye-scale-incr': .35, 'eyes/*eye-trans-in': .10,
+    'nose/nose-width1-decr': .25, 'nose/nose-width3-decr': .05, 'nose/nose-point-width-incr': .20, 'nose/nose-scale-vert-incr': .15, 'nose/nose-scale-depth-incr': .15,
+    'mouth/mouth-trans-in': .28, 'mouth/mouth-scale-horiz-incr': .55, 'mouth/mouth-angles-up': .30, 'mouth/mouth-lowerlip-volume-decr': .28, 'mouth/mouth-dimples-in': .25,
+    'chin/chin-triangle': .35, 'chin/chin-width-decr': .30, 'chin/chin-height-incr': .30, 'chin/chin-prominent-incr': .35, 'ears/*ear-scale-decr': .30, 'neck/neck-scale-vert-incr': .20})
 
 # ---------- skin (../skin.py) ----------
 # Deep brown with gold in it, near L* 35

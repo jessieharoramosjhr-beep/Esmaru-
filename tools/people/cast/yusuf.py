@@ -6,12 +6,11 @@ from cast.gil import beard
 
 # ---------- the shape of the face (../faces.py) ----------
 # A man who has listened for ten years more than he has spoken: a narrow face, heavy straight brows low over deep-set eyes, a long straight nose, hollow cheeks, a square chin under the beard
-FACE = dict(eth={'caucasian': .74, 'african': .26}, sex=1., age=33, own={
-    'head/head-rectangular': .28, 'head/head-scale-horiz-decr': .20, 'head/head-fat-decr': .45, 'head/head-scale-vert-incr': .40,
-    'cheek/*cheek-bones-incr': .45, 'cheek/*cheek-volume-decr': .50, 'cheek/*cheek-inner-decr': .25, 'eyebrows/eyebrows-trans-down': .30,
-    'eyes/*eye-push1-in': .25, 'eyes/*eye-height2-decr': .18, 'eyes/*eye-corner2-down': .12, 'eyes/*eye-scale-incr': .10,
-    'nose/nose-scale-vert-incr': .30, 'nose/nose-width1-decr': .10, 'nose/nose-width2-decr': .05, 'nose/nose-scale-depth-incr': .10,
-    'mouth/mouth-lowerlip-volume-incr': .10, 'mouth/mouth-scale-vert-decr': .15, 'mouth/mouth-scale-horiz-incr': .50, 'chin/chin-bones-incr': .30, 'chin/chin-height-incr': .25, 'chin/chin-prominent-incr': .15, 'ears/*ear-scale-incr': .12})
+FACE = dict(eth={'caucasian': .74, 'african': .26}, sex=1., age=33, size=1.08, own={
+    'head/head-oval': .15, 'head/head-scale-vert-decr': .15, 'head/head-fat-decr': .40, 'cheek/*cheek-bones-incr': .45, 'cheek/*cheek-volume-decr': .45, 'cheek/*cheek-inner-decr': .20,
+    'eyebrows/eyebrows-trans-down': .15, 'eyes/*eye-push1-in': .20, 'eyes/*eye-corner2-down': .12, 'eyes/*eye-scale-incr': .30,
+    'nose/nose-scale-vert-incr': .25, 'nose/nose-width1-decr': .10, 'nose/nose-scale-depth-incr': .05,
+    'mouth/mouth-lowerlip-volume-incr': .08, 'mouth/mouth-scale-horiz-incr': .35, 'chin/chin-bones-incr': .20, 'chin/chin-height-incr': .35, 'chin/chin-prominent-incr': .15, 'ears/*ear-scale-decr': .05})
 
 # ---------- skin (../skin.py) ----------
 # Olive, burnt by years of outdoor work and a month of open sea: nose, cheekbones and forehead darker and redder

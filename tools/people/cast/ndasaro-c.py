@@ -4,13 +4,13 @@ Angular, with a high narrow nose: narrow noses are common on this coast too. The
 
 # ---------- the shape of the face (../faces.py) ----------
 # A long angular face, a strong square jaw, hollow under the cheekbones, a high narrow nose with a straight bridge, heavy-lidded eyes that turn down a little, a wide mouth with thinner lips
-FACE = dict(eth={'african': .66, 'caucasian': .34}, sex=.12, age=30, own={
-    'head/head-rectangular': .35, 'head/head-scale-horiz-decr': .12, 'head/head-fat-decr': .35, 'head/head-back-scale-depth-incr': .20,
-    'cheek/*cheek-bones-incr': .60, 'cheek/*cheek-volume-decr': .30,
-    'eyes/*eye-corner2-down': .25, 'eyes/*eye-height2-decr': .28, 'eyes/*eye-scale-incr': .20, 'eyes/*eye-eyefold-down': .30, 'eyebrows/eyebrows-trans-down': .15,
-    'nose/nose-scale-vert-incr': .28, 'nose/nose-width1-decr': .20, 'nose/nose-width2-decr': .25, 'nose/nose-width3-decr': .15, 'nose/nose-scale-depth-incr': .35, 'nose/nose-greek-incr': .15,
-    'mouth/mouth-trans-in': .10, 'mouth/mouth-scale-horiz-incr': .30, 'mouth/mouth-upperlip-volume-incr': .10,
-    'chin/chin-bones-incr': .30, 'chin/chin-width-incr': .20, 'chin/chin-prominent-incr': .25, 'ears/*ear-scale-incr': .10, 'neck/neck-scale-vert-incr': .30})
+FACE = dict(eth={'african': .60, 'caucasian': .40}, sex=.10, age=30, own={
+    'head/head-rectangular': .30, 'head/head-scale-horiz-decr': .15, 'head/head-fat-decr': .35, 'head/head-back-scale-depth-incr': .10,
+    'cheek/*cheek-bones-incr': .60, 'cheek/*cheek-volume-decr': .30, 'eyebrows/eyebrows-angle-up': .10, 'eyebrows/eyebrows-trans-up': .10,
+    'eyes/*eye-corner2-down': .25, 'eyes/*eye-height2-decr': .15, 'eyes/*eye-scale-incr': .20, 'eyes/*eye-eyefold-down': .30,
+    'nose/nose-scale-vert-incr': .15, 'nose/nose-width1-decr': .20, 'nose/nose-width2-decr': .30, 'nose/nose-width3-decr': .25, 'nose/nose-scale-depth-incr': .15, 'nose/nose-hump-incr': .12,
+    'mouth/mouth-scale-horiz-incr': .30, 'mouth/mouth-lowerlip-volume-decr': .25, 'mouth/mouth-upperlip-volume-decr': .15, 'mouth/mouth-angles-up': .08,
+    'chin/chin-bones-incr': .22, 'chin/chin-height-incr': .15, 'chin/chin-prominent-incr': .25, 'ears/*ear-scale-incr': .10, 'neck/neck-scale-vert-incr': .30})
 
 # ---------- skin (../skin.py) ----------
 # Warm red-brown, near L* 40: the lightest of the four

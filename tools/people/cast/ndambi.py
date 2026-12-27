@@ -4,13 +4,13 @@ The research, the sources and what is still a guess: docs/research/NDAMBI-AND-YU
 
 # ---------- the shape of the face (../faces.py) ----------
 # Senegalese faces measured in 3D are long and narrow, the nose of middle width. Hers: a long oval, a high round forehead, clear cheekbones, a straight steady look, full lips well shaped, a neat firm chin
-FACE = dict(eth={'african': .84, 'caucasian': .10, 'asian': .06}, sex=0., age=25, own={
+FACE = dict(eth={'african': .84, 'caucasian': .10, 'asian': .06}, sex=0., age=25, size=1.03, own={
     'head/head-oval': .22, 'head/head-scale-vert-decr': .20, 'head/head-scale-horiz-decr': .10, 'head/head-back-scale-depth-incr': .10, 'head/head-fat-decr': .15,
-    'cheek/*cheek-bones-incr': .42, 'cheek/*cheek-volume-incr': .10,
+    'cheek/*cheek-bones-incr': .42, 'cheek/*cheek-volume-incr': .10, 'eyebrows/eyebrows-trans-up': .15, 'eyebrows/eyebrows-angle-up': .12,
     'eyes/*eye-scale-incr': .30, 'eyes/*eye-corner2-up': .30, 'eyes/*eye-height2-incr': .10,
-    'nose/nose-scale-vert-incr': .14, 'nose/nose-width2-decr': .25, 'nose/nose-width3-decr': .30, 'nose/nose-point-width-decr': .20, 'nose/nose-scale-depth-incr': .20, 'nose/nose-hump-incr': .10,
-    'mouth/mouth-trans-in': .30, 'mouth/mouth-cupidsbow-incr': .40, 'mouth/mouth-scale-horiz-incr': .22,
-    'chin/chin-width-decr': .20, 'chin/chin-prominent-incr': .32, 'chin/chin-height-incr': .10, 'ears/*ear-scale-decr': .25, 'neck/neck-scale-vert-incr': .25})
+    'nose/nose-scale-vert-incr': .14, 'nose/nose-width2-decr': .25, 'nose/nose-width3-decr': .25, 'nose/nose-point-width-decr': .20, 'nose/nose-scale-depth-incr': .20, 'nose/nose-hump-incr': .06,
+    'mouth/mouth-trans-in': .25, 'mouth/mouth-cupidsbow-incr': .40, 'mouth/mouth-scale-horiz-incr': .25, 'mouth/mouth-angles-up': .20, 'mouth/mouth-lowerlip-volume-decr': .15, 'mouth/mouth-trans-down': .12,
+    'chin/chin-width-decr': .20, 'chin/chin-prominent-incr': .32, 'chin/chin-height-incr': .30, 'ears/*ear-scale-decr': .25, 'neck/neck-scale-vert-incr': .25})
 
 # ---------- skin (../skin.py) ----------
 # Very deep brown, near L* 31, with red in it where it is thin; the lower lip lighter in the middle; brows short and soft
