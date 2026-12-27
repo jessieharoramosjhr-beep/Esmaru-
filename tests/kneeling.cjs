@@ -12,13 +12,13 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const spot = await J(`(()=>{let b=null;for(const tol of [.12,.25,.4])for(let r=2;r<260&&!b;r+=3)for(let q=0;q<40&&!b;q++){const x=P.x+Math.cos(q*.157)*r,z=P.z+Math.sin(q*.157)*r;if(x<12||z<12||x>SX-12||z>SZ-12)continue;const g=surfY(x,z);if(!(g>SEA+1.2))continue;let k=1;for(let a=-3;a<=3&&k;a++)for(let c=-4;c<=3&&k;c++){const h=surfY(x+a,z+c);if(!(Math.abs(h-g)<tol)||coll(x+a,g+.12,z+c,.35,1.6))k=0}if(k)b=[x,g,z]}window.__sp=b;
     const cf=cinematicFrame69;cinematicFrame69=function(){return window.__cam?window.__cam():cf.apply(this,arguments)};window.__m=null;
     HH.on('drawHumanMesh:after',function(dn,a,b,c,x,y,z,yaw,an,mv,t,o){if(!o||o.viewmodel63||o.armsOnly63||!o.player63)return;const B=HU.bones,q=b=>[B[b*16+12],B[b*16+13],B[b*16+14]];window.__m={hd:q(2),hip:q(0),wl:q(19),wr:q(21),kr:q(10),kl:q(8),fl:q(22)}},{id:'test/kneeling',owner:'claudeA',order:900001});return b})()`); ok(Array.isArray(spot), 'level ground');
-  const snap = async n => { await page.evaluate(() => { window.__blind(false); window.__fix111.ev('DR.level=0'); window.__step(1, 60); window.__fix111.ev('DR.level=9'); window.__blind(true); }); fs.writeFileSync(path.join(OUT, n + '.jpg'), await page.screenshot({ type: 'jpeg', quality: 84 })); };
+  const snap = async n => { await page.evaluate(() => { window.__blind(false); window.__fix111.ev('DR.level=0;perfApply()'); window.__step(1, 60); window.__fix111.ev('DR.level=2;perfApply()'); window.__blind(true); }); fs.writeFileSync(path.join(OUT, n + '.jpg'), await page.screenshot({ type: 'jpeg', quality: 84 })); };
   const REC = `(()=>({m:window.__m&&JSON.parse(JSON.stringify(window.__m)),p:[P.x,P.y,P.z],eye:P.eye,yaw:P.yaw,pitch:P.pitch,k:HH.kneel16.on,t:HH.kneel16.t,w:HH.kneel16.w,a:!!ACT.cur,b:[...HH.kneel16.at],e:EAT16.ST.on&&EAT16.ST.ph}))()`, d3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), cm = x => (x * 100).toFixed(0) + ' cm';
   const who = `ents.filter(e=>e.type==='villager'&&!e.dead&&!e.hidden&&e._dyT===undefined&&e.v&&e.v.age>20&&e.v.age<60&&e.v.g!=='f'&&!e.cop&&!e.used16).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0]`;
   const cam = `()=>{const s=Math.sin(P.yaw+1.9),c=Math.cos(P.yaw+1.9);return{x:P.x+s*2.3,y:P.y+1.15,z:P.z+c*2.3,yaw:P.yaw+1.9,pitch:-.22}}`;
   const alone = `for(const q of ents)if(q.type==='villager'&&q!==e&&Math.hypot(q.x-__sp[0],q.z-__sp[2])<12)q.x+=40;`;
 
-  await page.evaluate(() => window.__fix111.ev('DR.level=9'));
+  await page.evaluate(() => window.__fix111.ev('DR.level=2;perfApply()'));
 
   /* ---------- the remains ---------- */
   const laid = await J(`(()=>{const e=${who};if(!e)return 0;window.__sp[1]=surfY(__sp[0],__sp[2]);${alone}e.x=__sp[0];e.y=__sp[1]+.02;e.z=__sp[2];P.x=__sp[0]+1.7;P.y=__sp[1]+.02;P.z=__sp[2]+1.2;P.hp=100;P.vx=P.vz=0;tod=.42;e.used16=1;e.hp=0;villagerDies(e,'test');return e.v.name})()`); await step(260);

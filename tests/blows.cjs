@@ -19,7 +19,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const spot = await J(`(()=>{let b=null;for(const tol of [.12,.25,.4])for(let r=2;r<260&&!b;r+=3)for(let q=0;q<40&&!b;q++){const x=P.x+Math.cos(q*.157)*r,z=P.z+Math.sin(q*.157)*r;if(x<12||z<12||x>SX-12||z>SZ-12)continue;const g=surfY(x,z);if(!(g>SEA+1.2))continue;let k=1;for(let a=-3;a<=3&&k;a++)for(let c=-4;c<=3&&k;c++){const h=surfY(x+a,z+c);if(!(Math.abs(h-g)<tol)||coll(x+a,g+.12,z+c,.35,1.6))k=0}if(k)b=[x,g,z]}window.__sp=b;
     const cf=cinematicFrame69;cinematicFrame69=function(){return window.__cam?window.__cam():cf.apply(this,arguments)};window.__m={};
     HH.on('drawHumanMesh:after',function(dn,a,b,c,x,y,z,yaw,an,mv,t,o){if(!o||o.viewmodel63||o.armsOnly63)return;const e=AN119.who.get(o),k=o.player63?'p':e&&e===window.__foe?'e':0;if(!k)return;const B=HU.bones,q=b=>[B[b*16+12],B[b*16+13],B[b*16+14]];window.__m[k]={h:q(2),c:q(1),wl:q(19),wr:q(21),fr:q(24),hr:q(9),sr:q(5)}},{id:'test/blows',owner:'claudeA',order:900001});
-    HH.on('combatTick:before',function(){const p=window.__pin,e=window.__foe;if(e&&e._hh31Brawl){e._hh31Brawl.stam=0;e._hh31Brawl.evade=1e9}if(p&&e&&!e.dead&&!CB.ex&&!CB.swing){e.x=p[0];e.y=p[1];e.z=p[2];e.yaw=p[3];e.vx=e.vy=e.vz=0;P.x=__sp[0];P.z=__sp[2]}},{id:'test/blows-pin',owner:'claudeA',order:1});
+    HH.on('combatTick:before',function(){const p=window.__pin,e=window.__foe;if(e&&e._hh31Brawl){e._hh31Brawl.evade=1e9}if(p&&e&&!e.dead&&!CB.ex&&!CB.swing){e.x=p[0];e.y=p[1];e.z=p[2];e.yaw=p[3];e.vx=e.vy=e.vz=0;P.x=__sp[0];P.z=__sp[2]}},{id:'test/blows-pin',owner:'claudeA',order:1});
     const cs=cbResolve;cbResolve=function(s){window.__hit=1;return cs.apply(this,arguments)};const H=HAND1214.orig;window.__mitt=0;return b})()`);
   ok(Array.isArray(spot), 'level ground for two'); 
   /* he may not duck here: what is looked at is where the blow arrives */
@@ -28,12 +28,12 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     const e=window.__foe=ents.filter(e=>e.type==='villager'&&!e.dead&&!e.hidden&&e._dyT===undefined&&e.v&&e.v.age>20&&e.v.age<55&&e.v.g!=='f'&&!e.cop&&!e.used16).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];S.camera63='${cam}';tod=.42;P.x=w[0];P.y=w[1]+.02;P.z=w[2];P.vx=P.vy=P.vz=0;P.yaw=0;P.pitch=-.08;P.hp=100;P.stam=100;
     e.x=w[0];e.y=w[1]+.02;e.z=w[2]-${d};e.yaw=${back ? 0 : 'Math.PI'};e.v.sleeping=false;window.__pin=[e.x,e.y,e.z,e.yaw];if(${brawl}){CB.holster=true;cbBrawl(e,'player');if(e.brawl)e.brawl.hp=e.brawl.hpMax=9999;CB.lock=e}else e.used16=1;
     window.__cam=${cam === 'third' ? `()=>({x:P.x+2.6,y:P.y+1.2,z:P.z-.5,yaw:Math.PI/2,pitch:-.1})` : 'null'};return e.v.name})()`);
-  const snap = async name => { await page.evaluate(() => { window.__blind(false); window.__fix111.ev('DR.level=0'); window.__step(1, 60); window.__blind(true); }); fs.writeFileSync(path.join(OUT, name + '.jpg'), await page.screenshot({ type: 'jpeg', quality: 84 })); };
+  const snap = async name => { await page.evaluate(() => { window.__blind(false); window.__fix111.ev('DR.level=0;perfApply()'); window.__step(1, 60); window.__blind(true); }); fs.writeFileSync(path.join(OUT, name + '.jpg'), await page.screenshot({ type: 'jpeg', quality: 84 })); };
   const REC = `(()=>{const s=CB.swing,H=HAND1214.st&&HAND1214.st[1],V=HH.blows16.v1(),hit=window.__hit;window.__hit=0;return{m:JSON.parse(JSON.stringify(window.__m)),t:s?s.t-s.wind:null,k:s&&s.kind,heavy:!!(s&&s.heavy),side:s&&s.side,hit,v:V.on?[...V.X].slice(0,3):null,ex:CB.ex&&CB.ex.t}})()`;
   const d3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), cm = x => (x * 100).toFixed(0) + ' cm';
   /* one blow on the pad: the frames of it, each drawn so that the bones and the view model are real */
   const blow = async (b, hold) => { await G('P.stam=100;P.hp=100;window.__hit=0;1'); await down(b, true); let a = []; for (let i = 0; i < hold + 44; i++) { if (i === hold) await down(b, false); await page.evaluate(() => window.__blind(false)); const q = await step(1, REC); await page.evaluate(() => window.__blind(true)); a.push(q[0]); if (a.length > 6 && a.some(q => q.hit) && !q[0].k) break; } await step(50); return a; };
-  await page.evaluate(() => window.__fix111.ev('DR.level=9'));
+  await page.evaluate(() => window.__fix111.ev('DR.level=2;perfApply()'));
 
   /* ---------- through his own eyes ---------- */
   console.log('    his man:', await stage(1.15, 0, 1, 'first')); await step(50); await snap('own-eyes-guard');
