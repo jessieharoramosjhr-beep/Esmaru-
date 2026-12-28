@@ -1,0 +1,78 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   CLOTH THAT LIES STILL",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Rooms, seated clothes and daylight without stops (1.14.35)",
+   "sections": [
+    [
+     "What Jessie asked",
+     "28 December 2026: \"I want the game to run extremely smoothly.\" 24 December: \"Make sure clothing looks like it fits right now it looks like it's floating closely around their bodies instead of interacting with the skin the way real fabric would.\" This page answers both."
+    ],
+    [
+     "People who sit",
+     "At the first supper six people sit on the ground, and every point of their skirts and shawls jumped a centimetre from one picture to the next. Now the cloth falls, comes to rest on the real thighs and shins, and lies there: three hundredths of a millimetre a picture. If they shift, the same pose gives the same folds. It costs a quarter of the time: 1.5 thousandths of a second instead of 6.2 in every picture."
+    ],
+    [
+     "Coming near a house",
+     "The room of a round house was made in one go when you came near it, a stop of about 0.3 seconds. Now it is made a little in every picture while you walk toward it, the nearest house first: 14 thousandths of a second at the most, and ready six metres before the door. The hearth, the mill, the mats, the beds and the pots can be seen through the door from farther off. They used to jump into the picture at 13 metres."
+    ],
+    [
+     "Light",
+     "Shade and open sky for the whole island are worked out a little in every picture. Near the water, on computers, the sharp shadows of the sun shrank from 44 metres to ten centimetres within a minute; they keep their reach now. A fire whose clock ran backwards gave black light to everything near it; it cannot any more."
+    ],
+    [
+     "Smaller things",
+     "The first-person hands are built in half the time, the same to the last digit that matters. Style rules no longer search the whole page in every picture. A pale jagged patch on a clay pot is gone: it was the neighbour's house drawing the same jars a second time."
+    ],
+    [
+     "Rules for everything new",
+     "Cloth of somebody who sits goes through HH.stillCloth16; nothing may push it in every picture. A room is a list in the order in which one makes things out through its door: add new things in that order (055zzzzzzh). Whatever is made near the player is made in steps, nearest first."
+    ],
+    [
+     "What we do not know yet",
+     "All of it was measured on this computer with the profiles of an iPhone and a Chromebook, not on a real one. Next: the light on hands and people under the edge of a roof, the first seconds after the island's loading picture, people's bodies made before they are needed, and every mission walked through."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Walking up to a house without a stop",
+   "sections": [
+    [
+     "Controls",
+     "Unchanged. The same buttons do the same things."
+    ],
+    [
+     "Houses",
+     "Walk or run up to any round house and the picture keeps moving. The room stands ready before you reach the door, and standing in the doorway all at once still shows it in the first picture."
+    ],
+    [
+     "At the table",
+     "People who sit are quieter to look at: nothing on them trembles while they talk, eat and turn to each other."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Cloth that rests on the body, and shadows at the shore",
+   "sections": [
+    [
+     "Cloth on somebody who sits",
+     "It lies on the thighs and shins and sinks between them, hide with room at the hem, rush stiff along its stalks. A knee that is drawn up holds it, the ground holds the rest. It does not hover and it does not tremble; a fold stays until the person moves. Places where cloth went into the body are half as many as before."
+    ],
+    [
+     "Shadows at the shore",
+     "People, houses, plants and rocks near the water throw a sharp shadow again, as they do inland."
+    ],
+    [
+     "Through an open door",
+     "From the path one sees the fire, the mill, the mats, the beds and the pots, from as far as an eye would make them out, and nothing appears in the doorway as one comes nearer."
+    ],
+    [
+     "Still short of the photograph",
+     "The corner of Ralena's shawl behind her right shoulder while her arms are back. The light on hands and faces close under the eaves of a round house, which is next. The nine people of the raid and the five Pale still wear the old body."
+    ]
+   ]
+  }
+ }
+}

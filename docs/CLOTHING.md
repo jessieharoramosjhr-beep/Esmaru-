@@ -336,6 +336,40 @@ Jessie, 25 Dec 2026: *"Why does he look so big whenever he has clothes on? I fee
 - **His arms** made him look wide too: they were held 25 to 28 degrees from his sides, to clear clothes that thick. The room they need is now measured on his own body (`MATEO16.hang`, `armRoom16` in `023`): 3 to 9 degrees, his hands 6 to 14 cm further in.
 - **For everyone else:** the same module can take in anybody's old clothes; only Mateo's go through it so far. Whoever has sewn clothes (Gil, and Mateo in his usual ones) needs none of it.
 
+## How clothes lie on somebody who sits (28 Dec, STILLCLOTH16)
+
+Jessie, 24 Dec 2026: *"Make sure clothing looks like it fits right now it looks like it's floating closely around their bodies instead of interacting with the skin the way real fabric
+would"*. At the first supper six people sit on the ground, and their skirts stood over the lap like a dome or a board. Every place on them jumped 5 to 17 mm from one picture to the next.
+
+**What real cloth does**
+- **[S, summary]** It lies in stable folds because threads hold on to each other and to what they lie on: resting friction and sliding friction, worked out for cloth in
+  [Bridson, Fedkiw and Anderson 2002](https://www.cs.ubc.ca/~rbridson/docs/cloth2002.pdf); friction inside the yarn gives folds it likes to come back to
+  ([Bridson and others 2003](https://www.cs.ubc.ca/~rbridson/docs/cloth2003.pdf)); creases that stay need inner friction and a little lasting change
+  ([Gong and others 2025](https://arxiv.org/pdf/2502.13491)).
+- **[S, summary]** Cotton holds on to skin: resting friction .90 ± .19 on the chest, .31 ± .07 on the back of the forearm
+  ([2021](https://link.springer.com/article/10.1007/s11249-021-01560-5)); .27 to .71 in a review ([2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8948776)).
+- **Gap:** nothing found for rush or hide on a lap. That it sinks until body or ground holds it, and how stiff a stalk is, is **[G]**.
+- "Summary" means that only a search summary could be read from here, not the paper itself.
+
+**What the game does now, only for people who sit on the ground** (`055zzzzzzzh-still-cloth.js`)
+1. The cloth falls without speed: every place sinks a little, the weave pulls it together, the body pushes it out where it went in, and what touches keeps half of its sideways movement back.
+2. Where it came to rest is its home. As long as the body under it stays within 1.2 cm of that pose, it lies there and only breathes with them.
+3. If the body goes further, the skirt is worked out again from its home, so the same pose always gives the same folds and nothing builds up.
+   An arm that reaches far takes a shawl along, and it comes back with the arm.
+4. Somebody who really sits differently gets a new home, and the cloth goes over to it gently.
+5. Knees and the roots of the thighs are closed now. Before, a drawn-up knee was open to the cloth.
+6. A skirt has room: hide is cut wider at the hem, stalks of rush fan out and are stiff along themselves. Between the thighs it may sink to the shins.
+7. While they sit the piece is finer (24 by 11 places instead of a phone's 12 by 7), or a knee comes through between two places.
+
+| Measured at the first supper, iPhone profile **[M]** | Before | Now |
+|---|---|---|
+| How far a place goes from one picture to the next | 10.4 mm | .03 mm |
+| Places inside the body, of a hundred | 7.0 | 3.5 |
+| Cost in every picture, this computer | 6.2 ms | 1.5 ms |
+
+Off with `?stillcloth=old`. Test: `tests/still-cloth.cjs`. People who stand or walk are worked out as before (`032`). The rule "always covered" (top of this page) is checked for the
+young and for women by `tests/keilan-clothes.cjs`, sitting too.
+
 ## What fell short on 24 Dec
 
 This is the list as it stood that day; the last two rows are done (the section above). A try at all of it is saved, unfinished and untested, on the branch
@@ -392,6 +426,7 @@ own body). It stays. The number of islanders simulated in full at once is limite
 ## Where the code is
 
 - `055zzz7c-cloth-look.js` what everything is made of, and what hangs; `055zzz7d-dress.js` what is cut to the body (tops, sash, sandals, beads, cuffs).
+- `055zzzzzzzh-still-cloth.js` how what hangs lies on somebody who sits on the ground.
 - `032-cinema-v117…` from `[ISLANDWEAR v117]`: who wears what (`ISW117.looks`), cloth simulation, and the old drawing kept as a fallback. (`033-islandwear-v117.js` holds
   only its closing line and the rope system, in spite of its name.)
 - `012-v82…` `originalGarmentsFitted`, `originalHeadDress`: the 2 Nov version, with the chest cover, cap and red band.

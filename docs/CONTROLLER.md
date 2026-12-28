@@ -18,7 +18,7 @@ everything went").
 | LT | left hand | Focus or lock on; bow: draw; lit torch: raise it | Guard (perfect block on timing) |
 | LB / RB | shoulders | Step left or right. Both step back. With the wheel open, cycle gear. | Same |
 | A | legs | Jump, vault; Creative flight: rise | Jump |
-| X | foot | Kick; with the lasso: reel | Kick; hold: strong. With the shepherd’s pole: stab with its point; hold: strong stab (1.14.35) |
+| X | foot | Kick; with the lasso: reel | Kick; hold: strong. With the shepherd’s pole: stab with its point; hold: strong stab (1.14.36) |
 | B | low | Crouch, back, cancel | Break free, let go |
 | Y | reach | Tap: the obvious action (YPICK16). Hold: every action | Grab; tap: throw; hold: choke |
 | L3 / R3 | | Sprint / lock on, switch target | Same |

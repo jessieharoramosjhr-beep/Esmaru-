@@ -349,7 +349,7 @@ function l116Lights(st) {
   const nightK = 1 - smooth(.1, .45, st.s) * .75;
   for (const L of list) L.d2 = (L.x - camEx) ** 2 + (L.z - camEz) ** 2; list.sort((a, b) => a.d2 - b.d2);
   const N = L116.NL, PL = L116.pl, PC = L116.pc; let n = 0;
-  for (const L of list) { if (n >= N) break; if (L.d2 > 60 * 60) break; const ph = L.ph || 0, fl = .8 + .13 * Math.sin(now * 9.3 + ph) * Math.sin(now * 5.1 + ph * 2) + .07 * Math.sin(now * 23 + ph * 3) + .05 * Math.sin(now * 2.1 + ph);
+  for (const L of list) { if (n >= N) break; if (L.d2 > 60 * 60) break; if (!(L.d2 >= 0) || L.c && !(L.c[0] + L.c[1] + L.c[2] >= 0)) continue;   /* one that is not a number turns all it reaches black */ const ph = L.ph || 0, fl = .8 + .13 * Math.sin(now * 9.3 + ph) * Math.sin(now * 5.1 + ph * 2) + .07 * Math.sin(now * 23 + ph * 3) + .05 * Math.sin(now * 2.1 + ph);
     const k = (L.i || 1) * fl * nightK, o = n * 4; PL[o] = L.x; PL[o + 1] = L.y; PL[o + 2] = L.z; PL[o + 3] = L.r || 5; const c = L.c || [1, .55, .22]; PC[o] = c[0] * k; PC[o + 1] = c[1] * k; PC[o + 2] = c[2] * k; PC[o + 3] = 1; n++; }
   for (let i = n; i < N; i++) PL[i * 4 + 3] = 0; if (HH.light16) HH.light16.walls(PL, L116.ph, n); L116.np = n; L116.stat.lights = n;
   L116.flick = .92 + .05 * Math.sin(now * 7.1) * Math.sin(now * 3.3) + .03 * Math.sin(now * 17.3);

@@ -167,7 +167,7 @@ Plan and task handoff. Written 28 December 2026, task 63 in [the tracker](unfini
 - **Lisuna's Eye** and her watch over the ship slow her days to half as well, with the same sound and steps.
 - **Not there yet:** people murmuring in the distance (no recording of it exists), mouths moving at the slowed speed, scent, Lisuna's weak spots (her pole and her bone knife).
 
-**In the game since 1.14.35 (28 December), step 6 and the pole:**
+**In the game since 1.14.36 (28 December), step 6 and the pole:**
 - **Weak spots** (`055zzzzzzzj`, `HH.weak16`). Every spot is a share of the body's height, a side and a depth, so it is right on a tall man, a Pale One and a goat alike. An arrow is followed through the body, not only to where it touches; a rib turns one from a bow hardly drawn. Heart: 3 to 6 seconds, and they may still come on; a deer runs and is found dead. Brain: down at once. Throat 7 to 10 s, inner thigh 11 to 16 s, belly 34 to 48 s and bent. [G] for all times.
 - **Seen** with the Eye open: the heart, dark, in time with its beat. Spots that only stop glow steadily and do not beat. Only on somebody who fights you, on Pale Ones and on hunted animals; never on a child, never on people at peace.
 - **A clean hit** fills the focus and opens the Eye for two seconds, for nothing; not again for a while.

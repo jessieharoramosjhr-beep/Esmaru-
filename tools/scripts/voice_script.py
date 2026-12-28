@@ -30,7 +30,7 @@ class Mission:
     """What a mission file talks to. M.lines holds every voice line once, by file name."""
     def __init__(self):
         self.body, self.lines, self.voices, self.keilan_notes, self.new_words, self.sec = [], {}, {}, [], [], 0
-        self.act, self.takes, self.wait, self.setup, self.sounds, self.phone_sub, self.order = {}, {}, {}, [], [], '', []   # see ACTED, takes(), and copy_page.py
+        self.act, self.takes, self.wait, self.setup, self.sounds, self.phone_sub, self.order, self.board, self.build = {}, {}, {}, [], [], '', [], [], []   # see ACTED, takes(), and copy_page.py; board: a storyboard with no pictures yet; build: word_file()
 
     def line(self, id, who, keilan, english, tag, how, literal='', note='', under='Free', lang='Keilan', folder=None, optional=False, recorded=False, cue='', joined=False, say=''):
         self.lines[id] = dict(id=id, who=who, keilan=keilan, english=english, tag=tag, how=how, literal=literal, note=note or tag, under=under,
@@ -264,10 +264,15 @@ def word_file(M, path, shots):
     table(D, T0, [1224, 4464, 3671], [['Beat', 'What the player perceives', 'Player control']] + M.beats)
     if M.frames:
         P('h2', 'Storyboard'); table(D, T0, [1584, 7776], [['Frame', 'Composition']] + [[f'{i}', c] for i, (_, c) in enumerate(M.frames, 1)])
+    elif M.board: P('h2', 'Storyboard'); table(D, T0, [1584, 7776], [['Frame', 'Composition']] + M.board)
     P('h', f'{n + 1}. What the game remembers'); table(D, T0, [3600, 5760], [['Saved', 'What it changes']] + M.remembers)
     P('h', f'{n + 2}. Keep these true')
     for t in M.true: P('p', t)
-    part('PART III — VOICE LINES BY PERSON')
+    for i, (title, items) in enumerate(M.build):                   # a brief for whoever builds it, for a mission that isn't in the game: (section, [('p' or 'h2', text) or ('t', widths, rows)])
+        if not i: part('PART III — BUILD BRIEF')
+        P('h', f'{n + 3}. {title}'); n += 1
+        for it in items: table(D, T0, *it[1:]) if it[0] == 't' else P(*it)
+    part(f"PART {'IV' if M.build else 'III'} — VOICE LINES BY PERSON")
     P('h', f'{n + 3}. Lines for ElevenLabs')
     for t in HOW + M.how: P('p', t)
     if any(sounded(l) for l in M.lines.values() if not l['recorded']):
