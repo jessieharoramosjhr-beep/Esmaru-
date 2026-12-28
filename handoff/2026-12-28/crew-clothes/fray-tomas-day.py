@@ -39,9 +39,9 @@ def over_head(cone, z, r0, wide=1.35, fore=2.5):
     return f
 
 
-def round_neck(S, B, cloth, layer, inner, long, name, up=12., sector=330., steep=66., back=None, **o):
-    """cut from a circle with a hole for the neck, in two halves sewn on the shoulders: `inner` cm round the neck, `long` cm from there to the edge in front, `back` behind"""
-    half = np.radians(sector / 4); r0 = inner / np.radians(sector); P = B.put(BD.SEW); q = P[(abs(P[:, 1] * 100 - B.neck_y) < 1.) & (abs(P[:, 0]) < .07)]; z = (q[:, 2].max() + q[:, 2].min()) * 50; top = B.neck_y + up + r0 * np.cos(np.radians(steep)); out = []; back = back or long; mid = (long + back) / 2
+def round_neck(S, B, cloth, layer, inner, long, name, up=12., sector=330., steep=66., back=None, side=None, **o):
+    """cut from a circle with a hole for the neck, in two halves sewn on the shoulders: `inner` cm round the neck, `long` cm from there to the edge in front, `back` behind, `side` on the shoulders (as good as between the two)"""
+    half = np.radians(sector / 4); r0 = inner / np.radians(sector); P = B.put(BD.SEW); q = P[(abs(P[:, 1] * 100 - B.neck_y) < 1.) & (abs(P[:, 0]) < .07)]; z = (q[:, 2].max() + q[:, 2].min()) * 50; top = B.neck_y + up + r0 * np.cos(np.radians(steep)); out = []; back = back or long; mid = side or (long + back) / 2
     at = lambda r, a: (r * np.sin(a), r * np.cos(a)); A = np.linspace(1, -1, 9)
     for nm, turn, L in (('front', 0., long), ('back', 180., back)):
         edge = [at(r0 + L + (mid - L) * abs(t) ** 1.6, t * half) for t in A]; hole = [at(r0, t * half) for t in A[::-1]]
@@ -88,7 +88,7 @@ def cut(S, B):
     cap = Fabric('cape', 'fulled', dye=(.069, .053, .040), dye2=(.118, .095, .073), wear=.7, weight=500, bend=4., hem=1.6, mend=.3)
     grey = Fabric('greyer cloth', 'twill', dye=(.155, .130, .105), wear=.7); sack = Fabric('sackcloth', 'linen', dye=(.225, .165, .095), dye2=(.30, .23, .14), wear=.75); yarn = Fabric('pale yarn', 'cord', dye=(.30, .24, .165)); boiled = Fabric('boiled leather', 'leatherworn', dye=(.040, .020, .010), dye2=(.085, .046, .024), wear=.7); iron = Fabric('iron', 'metal', dye=(.105, .10, .095), rough=.55)
     rope = Fabric('rope', 'cord', dye=(.36, .31, .22), dye2=(.22, .18, .12), wear=.7); wood = Fabric('olive wood', 'horn', dye=(.085, .050, .026)); lea = Fabric('sandal leather', 'leatherworn', dye=(.060, .030, .014), dye2=(.110, .062, .032), wear=.8)
-    w = B.waist_y; S.learn, S.slow, S.wear = w - 14., 130, (); S.calm = {3: 9., 4: 7.}; S.girt, S.robe = (0, 2), w - 4.          # girt: what hangs from the rope hangs on the habit, under the cape
+    w = B.waist_y; S.learn, S.slow, S.wear, S.still = w - 14., 130, (), True; S.even = {3: 9., 4: 7.}; S.girt, S.robe = (0, 2), w - 4.          # girt: what hangs from the rope hangs on the habit, under the cape
              # what hangs below the hips learns to walk, kneel and climb from his legs; the rest stays as it was sewn
     # no second tunic: the Rule lets those have one who wish it, the island is warm, and next to nothing of it would show. It was tried, and each time the habit rolled its front up under the chest
     # two and a half metres round the hem, and nothing taken in at the waist: from shoulder to ground it hangs straight
@@ -101,7 +101,7 @@ def cut(S, B):
     S.solid(solids.patch, 'habit back', (3., B.crotch_y + 13.), (17., 13.), grey, 'habit', yarn, turn=-3., seed=7); S.solid(solids.patch, 'habit sleeve R', (0., el), (8.5, 11.), sack, 'habit', yarn, turn=5., seed=9)
     S.solid(solids.stitches, 'habit front', [[(19.5, k + 33.), (20.6, k + 24.), (19.8, k + 14.)]], yarn, 'habit', long=.7, gap=.45, uneven=.25, seed=11)
     S.solid(solids.pouch, y, -52, boiled, 'habit', width=4.2, high=16., deep=2.6, flap=.30); S.solid(solids.dagger, y, 58, boiled, 'habit', grip=wood, metal=iron, long=11., tilt=8., pommel=False)
-    S.part('cape', off=True); nk = B.neck + 13.; round_neck(S, B, cap, 3, nk, 37., 'cape '); round_neck(S, B, cap, 4, nk + 1., 9., 'hood ', up=15., back=25.)
+    S.part('cape', off=True); nk = B.neck + 13.; round_neck(S, B, cap, 3, nk, 37., 'cape '); round_neck(S, B, cap, 4, nk + 1., 8., 'hood ', up=15., back=25., side=8.)          # side: a hood that went over the ends of the shoulders stood up there like two wings as soon as his arms hung down
     n = B.neck_y; S.solid(toggle, n - 6., wood, rope, 'cape'); S.solid(cross, n - 3., n - 21., 7., wood, rope, 'cape')
     S.part('sandals')
     for q in 'LR': S.solid(sandal, q, wood, lea, 'sandals')

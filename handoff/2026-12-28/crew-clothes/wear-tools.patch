@@ -1,5 +1,5 @@
 --- /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear-branch/pack.py	2026-12-26 18:34:07.000000000 +0000
-+++ /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear/pack.py	2026-12-28 17:35:36.758972363 +0000
++++ /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear/pack.py	2026-12-28 18:05:14.853580534 +0000
 @@ -42,7 +42,14 @@
      held = (D < .010); s = np.zeros(n); y = x[:, 1]; dist = np.where(held, 0., 9.); L = {}; ed = np.linalg.norm(x[i] - x[j], axis=1)
      for _ in range(int(130 / h)): c = dist[j] + ed; m = np.full(n, 9.); np.minimum.at(m, i, c); new = np.minimum(dist, m); done = np.abs(new - dist).max() < 1e-5; dist = new; 
@@ -11,7 +11,7 @@
 +        W = W1
 +    if getattr(st, 'robe', None):       # S.robe = height of the waist (cm): what hangs below it hangs from the hips alone; the game lays it over his knees (055zzz7k, uRb)
 +        f = ((1 - step(st.robe * .01 - .06, st.robe * .01 + .02, x[:, 1])) * ((reg != 1) & (reg != 2)))[:, None]; lay_ = np.zeros(n, int); lay_[of[::-1]] = lay[::-1]; f = f * np.isin(lay_, getattr(st, 'robed', None) or np.unique(lay_))[:, None]; W = W * (1 - f); W[:, 0] += f[:, 0]          # S.robed = layers this is true of (a gown over hose: the hose, marked snug, stay with the legs)
-+    for l_, n_ in getattr(st, 'calm', {}).items():       # S.calm = {layer: cm}: a cape lies over chest, shoulders and arms at once. It goes with the skin beneath it, but evened out over that many cm, so that its hem stays one line when an arm goes up
++    for l_, n_ in getattr(st, 'even', {}).items():       # S.even = {layer: cm}: a cape lies over chest, shoulders and arms at once. It goes with the skin beneath it, but evened out over that many cm, so that its hem stays one line when an arm goes up
 +        lay_ = np.zeros(n, int); lay_[of[::-1]] = lay[::-1]; m = lay_ == l_; r_ = 4 * int((n_ / h) ** 2 / 4 + 1); lock = np.where(m, 0., 1.)[:, None]; W = even_out(A, W, min(r_, 900), lock=lock)
      if getattr(st, 'holds', None):       # S.hold: what is tied fast goes with the skin under it, point for point, and what is within a finger's breadth of it very nearly so
          pin = np.zeros(n, bool); names = {p.name: i for i, p in enumerate(st.pieces)}; pc, U = z['pc'], z['U']
@@ -47,7 +47,7 @@
      json.dump(j, open(out + fn + '.json', 'w'), separators=(',', ':'), default=float); f = out + 'sets.json'; a = json.load(open(f)) if os.path.exists(f) else {}; e = a.setdefault(name, {'on': [], 'v': v}); e['v'] = v; e['on'] = ([B.slug] + [s for s in e['on'] if s != B.slug]) if not tag else e['on'] + [B.slug] * (B.slug not in e['on']); e.update({'cap': 1} if getattr(st, 'hat', None) else {}); e.update({'for': M.FOR} if hasattr(M, 'FOR') else {}); json.dump(a, open(f, 'w'), indent=1); log(f'  {fn}: {n} points, {len(I[0])} near and {len(I[1])} far triangles, {len(raw) // 1024} kB; skin hidden {round(100 * (hd == 255).mean())} percent'); return j, Q, I, B, st, hd
  
 --- /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear-branch/solids.py	2026-12-26 18:34:07.000000000 +0000
-+++ /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear/solids.py	2026-12-28 17:33:37.842941160 +0000
++++ /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear/solids.py	2026-12-28 18:05:32.203725842 +0000
 @@ -2,6 +2,7 @@
  button sits where its place on the pattern has come to lie. A tailor asks for them with S.solid(solids.belt, ...), see README.md.
  
@@ -91,11 +91,40 @@
  
  
  def _down(s, y, angle, p, long):
-@@ -278,11 +281,15 @@
+@@ -257,7 +260,7 @@
+     s = Scene(st, B, z, X, W, mats, parts); A, Bp = [s.on(piece_a, *q) for q in places_a], [s.on(piece_b, *q) for q in places_b]; out = []; r *= 1e-3; pts, ws = [], []; n = len(A)
+     for i in range(n):
+         for j, q in enumerate((A[i], Bp[i]) if i % 2 == 0 or spiral else (Bp[i], A[i])): e = [q[0] - q[1] * (.0032 if spiral else .0012), q[0] + q[1] * r * 1.6]; pts += e[::-1] if spiral and j else e; ws += [q[3], q[3]]
+-    pts, ws = np.array(pts), np.array(ws); e = np.arange(len(pts)); f = np.linspace(0, len(pts) - 1, (len(pts) - 1) * 4 + 1); C = np.stack([np.interp(f, e, pts[:, k]) for k in range(3)], 1); Wc = np.stack([np.interp(f, e, ws[:, k]) for k in range(26)], 1); t, w, d = cut.nearest(C, s.X, z['T'], .03); m = unit(np.einsum('ij,ijk->ik', w, s.N[z['T'][t]])); lift = np.where((f % 2 > .01) & (np.floor(f).astype(int) % (4 if spiral else 2) == 1), np.maximum(r * 1.1 - d, 0), 0); C = C + m * lift[:, None]; x, t, uv = tube(C, r, 5); out.append(shape(x, t, uv, np.repeat(Wc, 6, 0), s.mat(cloth), s.part(part), wear=.5)); flat = flat_cord(x.reshape(-1, 6, 3), m)
++    pts, ws = np.array(pts), np.array(ws); e = np.arange(len(pts)); f = np.linspace(0, len(pts) - 1, (len(pts) - 1) * 4 + 1); C = np.stack([np.interp(f, e, pts[:, k]) for k in range(3)], 1); Wc = np.stack([np.interp(f, e, ws[:, k]) for k in range(ws.shape[1])], 1); t, w, d = cut.nearest(C, s.X, z['T'], .03); m = unit(np.einsum('ij,ijk->ik', w, s.N[z['T'][t]])); lift = np.where((f % 2 > .01) & (np.floor(f).astype(int) % (4 if spiral else 2) == 1), np.maximum(r * 1.1 - d, 0), 0); C = C + m * lift[:, None]; x, t, uv = tube(C, r, 5); out.append(shape(x, t, uv, np.repeat(Wc, 6, 0), s.mat(cloth), s.part(part), wear=.5)); flat = flat_cord(x.reshape(-1, 6, 3), m)
+     q = 0 if bow_at == 'top' else n - 1; k0 = (A[q][0] + Bp[q][0]) / 2 + unit(A[q][1] + Bp[q][1]) * r * 2; o_ = unit(A[q][1] + Bp[q][1]); sd = unit(np.cross([0, 1., 0], o_)); up = np.cross(o_, sd); w = (A[q][3] + Bp[q][3]) / 2
+     for x, t, uv, e in bow(k0, sd, up, o_, loop * .01, end * .01, r): out.append(shape(x, t, uv, w, s.mat(cloth), s.part(part), wear=.5, sway=e * .6))
+     for q in A + Bp: x, t, uv = lathe([(.0032, 0), (.0030, .0009), (.0016, .0011), (.0011, .0002)], 8); out.append(shape(x @ frame(q[1], q[2]) + q[0] + q[1] * .0003, t, uv, q[3], s.mat(eyelets or cloth), s.part(part), wear=.4))
+@@ -278,11 +281,35 @@
      return join(*out)
  
  
 -def patch(st, B, z, X, W, mats, parts, piece, at, size, cloth, part, thread, turn=0., n=9, high=1.3, seed=3):
++def underhem(st, B, z, X, W, mats, parts, gores, cloth, part, drop=9., up=6., step_=1.1, inside=9., even=9.):
++    """what shows of a second skirt under a gown: a band of it, hung inside the gown's hem all round, `drop` cm longer than the gown. gores: the names of the gown's skirt pieces in their order round
++    the body. Cut and sewn whole, the second skirt crept up between the gown and the legs in every drape, and the gown with it (two skirts rubbing on each other, neither held). So only the band is made, from where the gown
++    already hangs: behind it by `inside` mm, in the same folds; below the hem it falls straight and its folds open out (`even`: over how many cm they are evened). It goes with the gown's hem in every pose, so the two can never cross."""
++    s = Scene(st, B, z, X, W, mats, parts); E = []
++    for g in gores:
++        p = next(q for q in st.pieces if q.name == g); e = np.asarray(p.edges['a-b'], float); l = np.r_[0, np.linalg.norm(np.diff(e, axis=0), axis=1).cumsum()]; n = int(round(l[-1] / step_)); t = (np.arange(n) + .5) / n * l[-1]; E.append((g, np.stack([np.interp(t, l, e[:, i]) for i in (0, 1)], 1)))
++    n = sum(len(e) for _, e in E); hs = np.array([up, up * .5, 1.2, .3]); rows = []; ctr = None
++    for h in hs:
++        q = [s.ons(g, e + [0, h]) for g, e in E]; P, N, Wt = (np.concatenate([a[i] for a in q]) for i in range(3)); ctr = P[:, [0, 2]].mean(0) if ctr is None else ctr; out = P[:, [0, 2]] - ctr; N = np.where(((N[:, [0, 2]] * out).sum(1) < 0)[:, None], -N, N); rows.append([P - N * inside * 1e-3 * (1 if h > 1 else .9), Wt, P])
++    def soft(a, w): k = np.arange(-int(3 * w), int(3 * w) + 1); f = np.exp(-.5 * (k / w) ** 2); f /= f.sum(); return sum(c * np.roll(a, i, 0) for i, c in zip(k, f))
++    P0, Wh = rows[-1][0], soft(rows[-1][1], 2.); base = soft(P0, 1.2); wide_ = soft(P0, even / step_); fall = unit(soft(rows[-1][2] - rows[0][2], 6.)); fall[:, 1] = -np.abs(fall[:, 1]).clip(.93); fall = unit(fall); m = int(np.ceil(drop / 1.6)); L = [(r[0], h, r[1]) for r, h in zip(rows, hs)]
++    lap = 2 * np.pi * np.arange(n) / n; wob = .35 * np.sin(5 * lap + 1.) + .25 * np.sin(11 * lap + 2.2)      # its own hem is not a drawn line
++    for i in range(1, m + 1):
++        f = i / m; k = step(0, 1, f) * .55; y = f * (drop + wob); q = base * (1 - k) + wide_ * k; q[:, 1] = base[:, 1]; L.append((q + fall * (y * .01)[:, None], -y, Wh))
++    V = np.stack([a[0] for a in L]); k = len(L); U = np.stack([np.stack([np.arange(n + 1) * step_, np.broadcast_to(a[1] if np.ndim(a[1]) == 0 else np.r_[a[1], a[1][0]], n + 1)], 1) for a in L]); V = np.concatenate([V, V[:, :1]], 1); Wa = np.stack([np.concatenate([a[2], a[2][:1]]) for a in L])
++    i, j = np.meshgrid(np.arange(k - 1), np.arange(n), indexing='ij'); a = (i * (n + 1) + j).ravel(); T = np.concatenate([np.stack([a, a + n + 1, a + 1], 1), np.stack([a + 1, a + n + 1, a + n + 2], 1)]); P = V.reshape(-1, 3); c = P[T].mean(1); nr = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]); T = T if (nr[:, [0, 2]] * (c[:, [0, 2]] - ctr)).sum() > 0 else T[:, ::-1]
++    low = X[:, 1] < X[:, 1].min() + .35; return shape(P, T, U.reshape(-1, 2) * .01, Wa.reshape(len(P), -1), s.mat(cloth), s.part(part), wear=.6, sway=st.swayed[np.where(low)[0][cKDTree(X[low]).query(P)[1]]] if getattr(st, 'swayed', None) is not None else 0.)
++
++
 +def patch(st, B, z, X, W, mats, parts, piece, at, size, cloth, part, thread, turn=0., n=19, high=3.4, seed=3):
      """a piece of other cloth sewn over a worn place: at (x, y) and size (wide, high) cm in the pattern of the piece, its corners cut a little round, its edge turned under and stitched down"""
      s = Scene(st, B, z, X, W, mats, parts); g = np.random.default_rng(seed); a = np.linspace(-1, 1, n); u, v = np.meshgrid(a, a, indexing='ij'); k = 1 - .10 * (np.abs(u) * np.abs(v)) ** 3; wob = lambda t, f: .035 * np.sin(3.1 * t + f); x, y = (u * k + wob(v, 1) * u) * size[0] / 2, (v * k + wob(u, 2) * v) * size[1] / 2; c, d = np.cos(np.radians(turn)), np.sin(np.radians(turn)); Q_ = np.stack([at[0] + x * c - y * d, at[1] + x * d + y * c], -1)
@@ -110,7 +139,7 @@
  
  
  def grid(n): i, j = np.meshgrid(np.arange(n - 1), np.arange(n - 1), indexing='ij'); a, b = (i * n + j).ravel(), ((i + 1) * n + j).ravel(); return np.concatenate([np.stack([a, b, a + 1], 1), np.stack([b, b + 1, a + 1], 1)])
-@@ -327,6 +334,35 @@
+@@ -327,6 +354,35 @@
      return shape(B.put(IDLE, ring, wl), T1, U, wl, s.mat(cloth), s.part(part), wear=(.35 + .28 * np.exp(-((U[:, 1] - gy[9]) / .009) ** 2) + .3 * np.exp(-(e / .006) ** 2)).clip(0, 1), air=.95, rel=rel, dark=dark)
  
  
@@ -146,8 +175,15 @@
  def bonnet(st, B, z, X, W, mats, parts, cloth, part, front=4.2, slope=.42, band=2.2, over=(3.0, 4.2), sag=(1.0, 3.0), high=2.8, to=(-.75, -.66), tilt=.10, room=1.5, tucks=((-.62, 1.5, .19), (.30, 1.9, .17), (1.10, 1.3, .22), (2.05, 2.1, .20), (2.75, 1.4, .17), (3.75, 2.2, .22), (4.75, 1.7, .19)), around=60, seed=4):
      """the wide soft cap (bonete) of the late 1400s: a narrow band low on the brow and, sewn to it, a crown much too wide for the head, that puffs out over the band all round and hangs lowest on one side and behind.
      front = cm from the eyes up to the band's edge on the brow, slope = how much lower it sits at the back, band = its height, over = cm the crown stands out past the band (least, most), sag = cm its lip hangs below
+@@ -360,4 +416,5 @@
+     return shape(B.put(IDLE, ring, wl), T1, U, wl, s.mat(cloth), s.part(part), far=far, wear=(.35 + .30 * np.exp(-((U[:, 1] - brim) / .012) ** 2) + .3 * np.exp(-((U[:, 1] - e) / .006) ** 2)).clip(0, 1), air=.95, rel=rel, dark=dark)
+ 
+ 
+-def make(st, B, z, X, W, mats, parts, log): return [f(st, B, z, X, W, mats, parts, *a, **o) for f, a, o in st.solids]
++def make(st, B, z, X, W, mats, parts, log):
++    out = [f(st, B, z, X, W, mats, parts, *a, **o) for f, a, o in st.solids]; return [q for r in out for q in (r if isinstance(r, list) else [r])]          # a maker may give several things at once
 --- /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear-branch/cut.py	2026-12-26 18:34:07.000000000 +0000
-+++ /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear/cut.py	2026-12-28 17:52:33.686372263 +0000
++++ /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear/cut.py	2026-12-28 18:02:49.666500815 +0000
 @@ -9,7 +9,7 @@
    hang    weight, friction on the skin and between the layers, belts and cords drawn tight; then the arms come down
    wear    a finer net; they sit down, lift a knee, bend their arms, reach, stand up again. Folds that were held for a while stay a little
@@ -193,9 +229,10 @@
      skip = getattr(st, 'skip', ())      # poses this person's clothes do not come through (a set may name them: S.skip)
      def slid(Y): d = [(np.median(np.linalg.norm(Y[N.pc == i] - was[i], axis=1) if len(Y) == len(X0) and 'folds' not in p.o else abs(np.median(Y[N.pc == i][:, 1]) - was[i][:, 1].mean())), p.name) for i, p in enumerate(st.pieces)]; d = [f'{n} {v * 1000:.0f} mm' for v, n in d if v > .06]; return 'SLID: ' + ', '.join(d) if d else ''
 -    m = D_.make(N, X, True); D_.go(m, SEW, 40, damp=3, slip=.25); D_.go(m, SEW, 30, damp=3); say('hangs'); stage('hangs', m.X()); [(D_.go(m, mix(SEW, IDLE, (i + 1) / 5), 10, damp=3, slip=getattr(st, 'shake', 1.)), stage(f'arms{i}', m.X())) for i in range(5)]; D_.go(m, IDLE, 40, damp=3, slip=getattr(st, 'shake', 1.)); D_.go(m, IDLE, 30 if hasattr(st, 'shake') else 0, damp=3); X = m.X(); X0 = X; was = [X[N.pc == i] for i in range(len(st.pieces))]; say('arms down'); st.taught = None
+-    if teach:
 +    m = D_.make(N, X, True); m.press = not getattr(st, 'late', False)      # S.late: he puts it on, lets his arms down and only then ties the belt. Tied with his arms up, all the cloth his shoulders give when they drop is caught above it, in a roll across the chest
 +    D_.go(m, SEW, 40, damp=3, slip=.25); D_.go(m, SEW, 30, damp=3); say('hangs'); stage('hangs', m.X()); [(D_.go(m, mix(SEW, IDLE, (i + 1) / 5), 10, damp=3, slip=getattr(st, 'shake', 1.)), stage(f'arms{i}', m.X())) for i in range(5)]; D_.go(m, IDLE, 40 if getattr(st, 'late', False) else 0, damp=3, slip=.1); m.press = True; D_.go(m, IDLE, 40, damp=3, slip=getattr(st, 'shake', 1.)); D_.go(m, IDLE, 30 if hasattr(st, 'shake') else 0, damp=3); X = m.X(); X0 = X; stage('worn', X); was = [X[N.pc == i] for i in range(len(st.pieces))]; say('arms down'); st.taught = None
-     if teach:
++    if teach and not getattr(st, 'still', False):      # S.still: nothing to learn. A long skirt that has S.robe is laid over the legs by the game itself (055zzz7k, uRb), and in the poses an unbelted gown only crept off
          Y = []; low = getattr(st, 'learn', None); TEACH_ = [q for q in TEACH if q not in skip and not (low and q in ('arms up', 'reach'))]; arms = {k: IDLE[k] for k in (3, 4, 5, 6, 16, 17)} if low else {}      # a skirt learns from the legs and the back: the arms stay down, so no sleeve pulls at the waist
 -        for q in TEACH_: D_.go(m, {**BD.POSES[q], **arms}, getattr(st, 'slow', 40), damp=3, hold=12 if not hasattr(st, 'slow') else 30); Y.append(m.X())      # S.slow = 130: a knee that comes up fast goes through a long skirt instead of lifting it
 -        D_.go(m, IDLE, 30, damp=3); D_.go(m, IDLE, 20, damp=4); say(len(TEACH_), 'poses learned', slid(m.X())); st.taught = dict(tpose=np.array(TEACH_), tU=N.U, tT=N.T, tof=m.of, tstart=np.array(N.start), tX=X, tY=np.array(Y), tregion=N.region, tlayer=N.layer, th=N.h); X = X0 if getattr(st, 'learn', None) else m.X()      # S.learn = height (cm): the nine poses teach only what hangs below it (a long skirt); sleeves and bodice stay as they were, else they slip in the poses and learn that

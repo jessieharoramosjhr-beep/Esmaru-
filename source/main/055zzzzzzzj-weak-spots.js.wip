@@ -46,10 +46,13 @@ HH.weak16 = (() => {
   }
   const hpOf = e => e.hp ?? (e.def.hp || 20), bleed = (e, secs, inner) => { const hp = Math.max(.5, hpOf(e)); e.bleed = { t: secs * 1.6, dps: hp / secs, in16: inner }; };
   const SAY = { brain: 'Through the skull', heart: 'Through the heart', throat: 'Through the throat', belly: 'In the belly', hand: 'Through the hand', thigh: 'In the thigh', knee: 'In the knee', jaw: 'In the jaw', pit: 'Under the ribs' };
+  /* an arrow took the last of the strength of a Pale One or an animal, and nobody noticed: the older code let them die at the next drop of blood, so one that did not bleed (a clean shot in the head) stood there dead on their feet.
+     The law's men, outlaws and villagers have their own ends (008, 009, murder); in a volley the end waits for the last arrow (_kcHold, 010) */
+  function fell(e) { try { if (e && !e.dead && e._dyT === undefined && e.hp <= 0 && !e.carcass72 && !e._kcHold && !e.v && !e.outlaw && !e.cop) killEnt(e); } catch (x) { A.err = String(x && x.stack || x).slice(0, 300); } }
   { const old = cbArrowHit; cbArrowHit = function (e, a) {
     let q = null, dmg = 0; const speed = Math.hypot(a.vx, a.vy, a.vz);
     try { if (A.on && e && !e.dead && e._dyT === undefined && a.dmg > 0) q = struck(e, a); } catch (x) { A.err = String(x && x.stack || x).slice(0, 300); }
-    if (!q) return old.apply(this, arguments);
+    if (!q) { const r = old.apply(this, arguments); fell(e); return r; }
     const spot = q[0].replace(/[LR]$/, ''), hard = spot === 'brain' || spot === 'heart', weak = hard && speed < 20 && a.dmg < 7;
     /* a half drawn bow does not get through bone */
     if (weak) { A.turned++; cbMsg(spot === 'brain' ? 'It slid off the bone' : 'A rib turned it', 'bad'); return old.apply(this, arguments); }
@@ -58,7 +61,7 @@ HH.weak16 = (() => {
     /* the older rules (007, 008, 009) tell the head from the chest by height alone, as if everybody were of one size and stood upright: in somebody tall the heart counted as the head, was paid double and killed on the spot. They get a height inside the right part */
     const h = e.def && e.def.h || 1.8, y = a.y, hi = spot === 'brain' || spot === 'jaw' ? 1 : spot === 'thigh' || spot === 'knee' ? .44 : spot === 'belly' || spot === 'pit' ? .59 : .79, lo = hi === 1 ? .83 : hi === .44 ? .05 : hi === .59 ? .46 : .61; a.y = e.y + h * cl((y - e.y) / h, lo, hi);
     let r; try { r = old.apply(this, arguments); } finally { a.dmg = dmg; a.y = y; }
-    try { land(e, spot, q, a, hp0); } catch (x) { A.err = String(x && x.stack || x).slice(0, 300); } return r; }; }
+    fell(e); try { land(e, spot, q, a, hp0); } catch (x) { A.err = String(x && x.stack || x).slice(0, 300); } return r; }; }
   /* what an open wound in each spot does. point: from a hand that holds the weapon; there the jaw, the pit of the stomach, a hand and a knee are only spots that stop, and still bleed (Jessie: "could still kill them") */
   function wound(e, spot, point) {
     if (spot === 'heart') { bleed(e, 3 + Math.random() * 3, 1); e.lastHitBy = 'player'; } else if (spot === 'throat') bleed(e, 7 + Math.random() * 3); else if (spot === 'thigh') { bleed(e, 11 + Math.random() * 5); cbWound(e, 'leg'); }

@@ -8,6 +8,7 @@ from cut import Fabric
 import blocks, solids
 WHO = 'diego'
 FINE = .85
+CLOSED, JOIN, SKIN_TO = (.20, .95), .004, .012          # m: from the calf up to the belt his hose are closed all round, so no skin is drawn there and no knee can come through
 JSON = {'sweat': .5}
 
 
@@ -16,7 +17,7 @@ def cut(S, B):
     bur = Fabric('buriel', 'fulled', dye=(.088, .056, .023), dye2=(.205, .140, .066), wear=.8, weight=470, bend=3.8, hem=1.8, mend=.3, salt=.6); red = Fabric('plaited belt', 'cord', dye=(.165, .026, .016), dye2=(.235, .070, .045), wear=.7)
     twine = Fabric('tarred twine', 'cord', dye=(.016, .012, .009)); brown = Fabric('brown piece', 'twill', dye=(.055, .034, .019), wear=.6); raw = Fabric('rawhide', 'leatherworn', dye=(.150, .098, .050), dye2=(.23, .165, .095), wear=.7); horn = Fabric('horn', 'horn', dye=(.20, .15, .085)); iron = Fabric('iron', 'metal', dye=(.105, .10, .095), rough=.55)
     w = B.waist_y
-    S.slow, S.fresh = 130, True; S.skip = ('sits', 'stands', 'knee up', 'other arm', 'bends')          # slow: a knee that came up fast went through the hose. skip: as Gil's: taken through these, shirt and sayo creep up under the arms and stay there
+    S.slow, S.fresh, S.under = 130, True, 1.6; S.skip = ('sits', 'stands', 'knee up', 'other arm', 'bends', 'kneel', 'climb', 'crouch')          # under: the shirt is kept a finger's breadth in under the sayo's neck, no farther: whole, it came through all over his breast. slow: a knee that came up fast went through the hose. skip: as Gil's: taken through these, shirt and sayo creep up under the arms and stay there. Kneeling, climbing and crouching his knee came out through the hose, and the hose learned it: sitting and running teach the same bends whole
     S.part('hose'); blocks.hose(S, B, hos, layer=2, ease=5.6, knee=11.); S.belt(w - 3.4, 4.0, press=1100., layers=(2, 2))          # the shirt is only what the neck shows: it ends above the hose. Whole, it lay in rolls under the belt and came through the sayo
     S.part('shirt'); f, b = blocks.bodice(S, B, lin, layer=1, ease=2.2, long=-3., flare=0, waist=.4, shoulder=-3., armhole=6., neck=1.9, front_neck=8.4, back_neck=2.2, slit=13, gape=2.0, name='shirt ')
     # the sayo hangs straight from the shoulders to the middle of the thigh, and the belt alone draws it in
