@@ -1,4 +1,5 @@
-"""Lisuna heavy and Lisuna thin: her own body, at two other weights.   python tools/leads/body_states.py <mhb.json> <folder with lead.json/lead.bin> <out.npz>
+"""Lisuna heavy and Lisuna thin: her own body, at two other weights.
+    node tools/people/mateo_body.cjs <mhb.json>;  python tools/leads/body_states.py <mhb.json> <folder with lead.json/lead.bin> <out.npz>;  python tools/leads/body_states.py pack <folder> <out.npz>
 
 Why (Jessie, 28 Dec 2026): "There's different body types in the game for like when you're skinny and when you're fat [...] can you level those up and make sure that they have the realism that
 we're going for?", then "make specific fat and skinny models for Lisuna fitting her body type". Plan and sources: docs/plans/BODY-TYPES.md; docs/BODY-SHAPE.md (where fat goes on a woman).
@@ -143,4 +144,30 @@ HAND = dict(fat=heavy, thin=lean)
 FACE = dict(fat=[((.049, 1.458, -.036), (.022, .026, .030), (.0098, -.0016, -.0048)), ((.054, 1.426, -.004), (.024, .022, .036), (.0080, -.0030, -.0006)), ((0, 1.398, -.012), (.040, .016, .030), (0, -.0130, -.0030)), ((.042, 1.478, -.052), (.019, .017, .022), (.0040, 0, -.0038)), ((.044, 1.370, .005), (.034, .032, .048), (.0100, 0, 0)), ((0, 1.372, -.028), (.034, .018, .030), (0, 0, -.0090)), ((0, 1.413, -.066), (.024, .012, .016), (.0010, 0, -.0016))],
             thin=[((.044, 1.450, -.044), (.018, .022, .026), (-.0082, 0, .0052)), ((.064, 1.516, -.022), (.015, .019, .022), (-.0052, 0, .0010)), ((.031, 1.493, -.057), (.018, .009, .014), (0, 0, .0026)), ((.052, 1.476, -.045), (.015, .009, .018), (.0022, 0, -.0014)), ((.034, 1.375, -.030), (.018, .032, .028), (-.0046, 0, .0034)), ((.050, 1.424, -.006), (.016, .010, .022), (.0012, 0, 0)), ((0, 1.396, -.030), (.030, .014, .030), (0, .0030, .0030))])
 
-if __name__ == '__main__': main(*sys.argv[1:4])
+def pack(folder, made):
+    """weight.bin and weight.json beside lead.bin: how far every point goes at each weight, for her skin, her lashes and brows, her new clothes and her old outfit, and how each one's light turns with it.
+    Six signed bytes a point for the way, six for the light, in the order of the files they belong to. Only fetched when she is not at the weight she was made with (055zzzzzzzm)"""
+    import hashlib, zlib
+    L, raw, V, I = B.read(folder); z = np.load(made); P, D = z['P'], [z['fat'], z['thin']]; join = lambda P: np.unique(np.round(P / 2e-5).astype(np.int64), axis=0, return_index=True, return_inverse=True)[1:]; first, one = join(P); one = one.ravel()
+    at = lambda C: C[:, :12].copy().view('<f4').astype(float); w = json.load(open(folder + '/wear.json')); wb = open(folder + '/wear.bin', 'rb').read(); cw = np.frombuffer(wb, 'u1', w['points'] * 32).reshape(-1, 32); c0 = np.fromfile(folder + '/clothes.bin', 'u1').reshape(-1, 32); hb = L['blocks']['hair']; hr = np.frombuffer(raw, 'u1', hb[1], hb[0]).reshape(-1, 32)
+    wi = np.frombuffer(wb, '<u2', w['indices'], w['points'] * 32).astype(int).reshape(-1, 3); oi = np.fromfile(folder + '/clothes.idx', '<u2').astype(int).reshape(-1, 3); wide = cKDTree(P[first]); sets = []
+
+    def turned(P, T, D):
+        """how the light on it turns: its own shape before and after"""
+        f, one = join(P); t = one.ravel()[T]; t = t[(t[:, 0] != t[:, 1]) & (t[:, 1] != t[:, 2]) & (t[:, 0] != t[:, 2])]; return [(B.normals((P + d)[f], t) - B.normals(P[f], t))[one.ravel()] for d in D]
+
+    def cloth(C, tri, stiff):
+        """a cloth goes along with the skin under it, a little evened out; what is hard goes as one piece with what it hangs on"""
+        X = at(C); d, j = wide.query(X, k=24); q = 1 / (d ** 2 + 3e-4); q /= q.sum(1)[:, None]; out = [(x[first][j] * q[..., None]).sum(1) for x in D]
+        for a in stiff:
+            for o in out: o[a] = o[a].mean(0)
+        return out, turned(X, tri, out)
+    sets.append(('skin', D, turned(P, I, D))); d, j = wide.query(at(hr), k=4); q = 1 / (d ** 2 + 1e-7); q /= q.sum(1)[:, None]; sets.append(('hair', [(x[first][j] * q[..., None]).sum(1) for x in D], None))
+    ids = lambda n: np.unique(wi[w['parts'][n][0] // 3:(w['parts'][n][0] + w['parts'][n][1]) // 3]); sets.append(('wear', *cloth(cw, wi, [ids('knife')]))); sets.append(('clothes', *cloth(c0, oi, []))); js = dict(version=1, kg=[54, 88.8, 41], sets={}); blob, k = [], 0
+    for nm, d, n in sets:
+        sc = [max(float(np.abs(x).max()), 1e-6) / 127 for x in d]; a = np.concatenate([np.round(x / c) for x, c in zip(d, sc)] + ([np.round((x * 63.5).clip(-127, 127)) for x in n] if n else []), 1).astype('i1'); js['sets'][nm] = dict(at=k, n=len(a), step=[round(c, 9) for c in sc], width=a.shape[1])
+        b = a.tobytes(); b += b'\0' * (-len(b) % 4); blob.append(b); k += len(b); print(nm, len(a), 'points,', a.shape[1], 'bytes each; goes at most', [round(float(np.abs(x).max()) * 1e3, 1) for x in d], 'mm')
+    b = b''.join(blob); open(folder + '/weight.bin', 'wb').write(b); js['v'] = hashlib.md5(b).hexdigest()[:8]; json.dump(js, open(folder + '/weight.json', 'w'), separators=(',', ':')); print(k // 1024, 'KB;', len(zlib.compress(b)) // 1024, 'KB packed')
+
+
+if __name__ == '__main__': pack(*sys.argv[2:]) if sys.argv[1] == 'pack' else main(*sys.argv[1:4])
