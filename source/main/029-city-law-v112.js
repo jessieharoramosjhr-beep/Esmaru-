@@ -484,7 +484,7 @@ HH.on('startGame:before',()=>{clearTapReset112();clearDisplay112(false)},{id:'co
 const st112=document.createElement('style');st112.id='codex-rope-clear112';st112.textContent=`
 #ropeGuide112{position:fixed;z-index:6;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 88px);transform:translateX(-50%);max-width:min(80vw,600px);padding:8px 14px;border:1px solid #c9a24f;border-radius:10px;background:#17120eeb;color:#f3ead2;font:16px/1.35 Georgia,serif;text-align:center;pointer-events:none}
 #ropeGuide112[hidden]{display:none!important}
-body.clearDisplay112 > :not(#gl):not(#look):not(#screen):not(#cas):not(#cine84):not(#gate72):not(#dlg):not(#pie):not(#padGuide):not(#stw):not(#mg):not(#capture64):not(#captureBlack64):not(#cbWheel):not(#padWheel){visibility:hidden!important;pointer-events:none!important}
+body.clearDisplay112 > :not(#gl):not(dialog):not(#look):not(#screen):not(#cas):not(#cine84):not(#gate72):not(#dlg):not(#pie):not(#padGuide):not(#stw):not(#mg):not(#capture64):not(#captureBlack64):not(#cbWheel):not(#padWheel){visibility:hidden!important;pointer-events:none!important}
 `;document.head.appendChild(st112);
 /* ===== [CODEX v112.0] DIRECT WEAPONS, PREPARED ROPE AND CLEAR DISPLAY END ===== */
 

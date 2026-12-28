@@ -6,9 +6,12 @@
      - on every page at the mat the lens stands off her and she is whole
      - when the walk begins the lens is hers: at her eyes, or one of the walk's own shots; and with the stick held forward she gets somewhere
      - in no picture at all is she without a head while the lens is further from her than she is long
-   node tests/first-steps.cjs   Pictures: qa/first-steps. Look at them. TOUCH=1: an iPhone 13 on its side. */
+   node tests/first-steps.cjs   Pictures: qa/first-steps. Look at them. TOUCH=1: an iPhone 13 on its side, and she is walked by touch.
+   CLEAN=1: the same with Clean view on, as it was on Jessie's phone that day (two thumbs landing together had switched it on, and the game remembers it). It hid the whole
+   dialog her days are played in: no captions, no answers, no pause button, the settlers' crate where the dark sheet should have been, and no touch reached the game.
+   Pictures: qa/clean-view. */
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), { chromium, devices } = require('playwright'), pad = require('./xbox-pad.cjs');
-const root = path.resolve('game'), OUT = path.resolve(process.env.OUT || 'qa/first-steps'); fs.mkdirSync(OUT, { recursive: true });
+const root = path.resolve('game'), OUT = path.resolve(process.env.OUT || (process.env.CLEAN ? 'qa/clean-view' : 'qa/first-steps')); fs.mkdirSync(OUT, { recursive: true });
 const TYPE = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.mp4': 'video/mp4' };
 const server = http.createServer((q, r) => { const f = path.resolve(root, '.' + decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (!f.startsWith(root + path.sep)) { r.writeHead(403); return r.end(); }
   fs.readFile(f, (e, b) => { if (e) { r.writeHead(404); return r.end(); }
@@ -23,6 +26,7 @@ const kill = setTimeout(() => { console.log('FAIL out of time'); process.exit(2)
   try {
     const ctx = await browser.newContext(process.env.TOUCH ? { ...devices['iPhone 13 landscape'], deviceScaleFactor: 1, serviceWorkers: 'block' } : { viewport: { width: 844, height: 390 }, serviceWorkers: 'block' }); await pad.install(ctx);
     if (process.env.ISLAND_SEED) await ctx.addInitScript(v => { window.__seed = v; }, Number(process.env.ISLAND_SEED));
+    if (process.env.CLEAN) await ctx.addInitScript(() => { if (!localStorage.getItem('hh_settings')) localStorage.setItem('hh_settings', JSON.stringify({ clean118: true })); });
     /* painted when asked for (software drawing), and free once she walks; every picture that is drawn is looked at */
     await ctx.addInitScript(() => { window.__LOOK = 1; const id = setInterval(() => { if (!window.__fix111) return; clearInterval(id); __fix111.ev(`{const r0=render;render=function(){if(window.__free||window.__paint){window.__paint=false;r0()}};
       const d0=c117DrawActors;globalThis.LOOKS16={n:0,none:[],last:null};c117DrawActors=function(){try{const a=C117.cast.find(c=>c.who==='Lisuna');if(a){const L=LOOKS16,d=Math.hypot(camEx-a.x,camEz-a.z);L.n++;L.last=[+d.toFixed(2),!!a.eyes16];if(a.eyes16&&d>1.6&&L.none.length<9)L.none.push([+d.toFixed(1),a.pose||'on her feet',HH.acted16.page.slice(0,40)])}}catch(e){LOOKS16.err=String(e)}return d0.apply(this,arguments)}}`); }, 10); });
@@ -35,6 +39,8 @@ const kill = setTimeout(() => { console.log('FAIL out of time'); process.exit(2)
     await page.waitForFunction(() => !document.querySelector('#boot110') && document.querySelector('#newCampaign70')?.innerText.includes('The Story'), null, { timeout: 200000 });
     await pad.choose(page, 'The Story', '#screen'); await page.waitForSelector('#secondKnock'); await press(pad.A); await page.waitForSelector('#screen [data-own16]'); await pad.choose(page, '^No', '#screen');
     await page.waitForFunction(() => /Skip supper/.test(document.querySelector('dialog[open]')?.innerText || ''), null, { timeout: 200000 }); ok(true, 'the supper, from the title');
+    const seen = q => page.evaluate(q => { const e = document.querySelector(q); return !!e && e.checkVisibility({ visibilityProperty: true, opacityProperty: true }); }, q), clean = () => J('({on:document.body.classList.contains("clean118"),want:!!S.clean118,note:CLEAN118.note&&CLEAN118.note.checkVisibility({visibilityProperty:true})?CLEAN118.note.textContent:""})');
+    if (process.env.CLEAN) { const c = await clean(); ok(c.on, 'Clean view is on'); ok(!await page.$('#arriving16') || await seen('#arriving16'), 'the dark sheet is there while the place is built'); if (process.env.TOUCH) ok(await seen('#pause16btn'), 'the pause button is there');   /* a controller has Menu */ ok(/Clean view/.test(c.note), 'and she is told how to leave it: ' + c.note); }
     for (let i = 0; i < 40 && await page.$('#arriving16'); i++) { await paint(); await wait(600); } await shot('1-supper');
     let y = false, off = false, pages = 0, foot = false; const PAGES = [[/Give Mother the other half/, '2-bread'], [/Pass the bowl/, '3-side-by-side'], [/Keep the lamp lit/, '4-two-knocks']], hold = async v => { if (v !== y) { y = v; await page.evaluate(v => __padDown(3, v), v); } };
     for (const t0 = Date.now(); Date.now() - t0 < 260000;) {
@@ -44,11 +50,17 @@ const kill = setTimeout(() => { console.log('FAIL out of time'); process.exit(2)
     }
     await hold(false); ok(pages === 3, 'three pages at the mat (' + pages + ')'); ok(foot, 'she gets up and goes after Aulinai');
     /* she stands up, and sees Aulinai between the trees: about six seconds, then the stick is hers */
-    await page.evaluate(() => { window.__free = true; __padAxis(1, -1); }); const at = () => J("({x:P.x,z:P.z,reveal:HH.islandNight.trace?.()?.reveal??null,d:LOOKS16.last,shot:HH.shots16.live,lens:HH.acted16.lens,look:Math.hypot(camEx-P.x,camEz-P.z)})");
+    const cdp = process.env.TOUCH ? await ctx.newCDPSession(page) : null, touch = (type, ...p) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: p.map(([x, y], id) => ({ x, y, id })) });
+    if (cdp) { ok(await page.evaluate(() => !!document.elementFromPoint(200, 260)?.closest('dialog')), 'a finger on the picture reaches her walk'); await touch('touchStart', [200, 260]); await touch('touchMove', [200, 236]); await touch('touchMove', [200, 170]); }
+    await page.evaluate(touching => { window.__free = true; if (!touching) __padAxis(1, -1); }, !!cdp); const at = () => J("({x:P.x,z:P.z,reveal:HH.islandNight.trace?.()?.reveal??null,d:LOOKS16.last,shot:HH.shots16.live,lens:HH.acted16.lens,look:Math.hypot(camEx-P.x,camEz-P.z)})");
     let a = await at(), far = 0, n = 0, left = 0, worst = 0; const x0 = a.x, z0 = a.z; await page.screenshot({ path: path.join(OUT, '5-up.jpg'), type: 'jpeg', quality: 84 });
     for (const t0 = Date.now(); Date.now() - t0 < 120000 && far < 14;) { await wait(400); a = await at(); far = Math.max(far, Math.hypot(a.x - x0, a.z - z0)); if (far < .5) continue; n++; if (!a.shot) { worst = Math.max(worst, a.look); if (a.look > .8) left++; } }
     await page.screenshot({ path: path.join(OUT, '6-in-the-dark.jpg'), type: 'jpeg', quality: 84 });
     ok(far >= 14, `the stick held forward takes her somewhere (${far.toFixed(1)} m)`); ok(n > 2 && !left, `and the picture goes with her: ${n} looks, at most ${worst.toFixed(2)} m from her eyes, left behind ${left} times`); ok(!a.lens, 'the lens of the page at the mat has let go');
+    await page.evaluate(() => { window.__free = false; }); await wait(1500);   /* a picture takes longer than a tap here */
+    if (cdp) { await touch('touchEnd'); const was = (await clean()).want, tap = async (...p) => { await touch('touchStart', ...p); await touch('touchEnd'); await wait(500); return (await clean()).want; };
+      ok(await tap([110, 280], [700, 280]) === was, 'two thumbs landing together leave the display as it is'); ok(await tap([400, 200], [470, 190]) === !was, 'two fingers of one hand change it'); await tap([400, 200], [470, 190]); }
+    else if (process.env.CLEAN) { const was = (await clean()).want, shots = await J('S.shots16??null'); await press(8, 1100); await wait(500); ok((await clean()).want === !was, 'View held brings the display back, as she was told'); ok(await J('S.shots16??null') === shots, 'and the walk keeps its shots'); }
     const L = await J('LOOKS16'); ok(L.n > 20 && !L.none.length && !L.err, `in ${L.n} pictures of her she has a head whenever she is seen from outside ${L.none.length ? JSON.stringify(L.none) : ''}${L.err || ''}`);
     ok(!errors.length, 'no page errors ' + errors.slice(0, 3).join(' | '));
   } catch (e) { bad++; console.log('FAIL', e.stack); }

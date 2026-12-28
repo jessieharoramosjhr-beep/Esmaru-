@@ -1,0 +1,49 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   CLEAN VIEW NEVER HIDES THE STORY",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Clean view never hides the story",
+   "sections": [
+    [
+     "What Jessie saw",
+     "On the recording of 28 December 2026 (“It’s urgent I can’t even play the game”) there are no captions, no answers and no pause button from the supper on, and for eight seconds a crate stands where Ralena sits."
+    ],
+    [
+     "What it was",
+     "Clean view was on: the setting that leaves only the compass. Two thumbs landing on the screen together had been enough to switch it on, and the game remembers it. It also hid the layer Lisuna’s days are played in, with every word, the dark sheet a scene opens behind, and the touches she walks by."
+    ],
+    [
+     "What it is now (1.14.34)",
+     "Speech, answers and the pause button show whatever the setting. Clean view still takes the objective card and the rest away. The game says how to bring the display back where it can be seen. Two thumbs no longer count, only two fingers of one hand. In her walks a tap on View changes the shots, and holding it is Clean view; before, a hold did both."
+    ],
+    [
+     "The rule from here",
+     "A display setting never hides what somebody says or a choice the player has to make. Anything new on the page is tried once with Clean view on: CLEAN=1 with tests/first-steps.cjs."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Clean view never hides the story",
+   "sections": [
+    [
+     "What Jessie saw",
+     "On the recording of 28 December 2026 (“It’s urgent I can’t even play the game”) there are no captions, no answers and no pause button from the supper on, and for eight seconds a crate stands where Ralena sits."
+    ],
+    [
+     "What it was",
+     "Clean view was on: the setting that leaves only the compass. Two thumbs landing on the screen together had been enough to switch it on, and the game remembers it. It also hid the layer Lisuna’s days are played in, with every word, the dark sheet a scene opens behind, and the touches she walks by."
+    ],
+    [
+     "What it is now (1.14.34)",
+     "Speech, answers and the pause button show whatever the setting. Clean view still takes the objective card and the rest away. The game says how to bring the display back where it can be seen. Two thumbs no longer count, only two fingers of one hand. In her walks a tap on View changes the shots, and holding it is Clean view; before, a hold did both."
+    ],
+    [
+     "The rule from here",
+     "A display setting never hides what somebody says or a choice the player has to make. Anything new on the page is tried once with Clean view on: CLEAN=1 with tests/first-steps.cjs."
+    ]
+   ]
+  }
+ }
+}
