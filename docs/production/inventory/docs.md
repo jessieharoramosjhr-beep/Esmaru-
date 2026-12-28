@@ -20,8 +20,8 @@
 | [docs/CAVES.md](../../CAVES.md) | 6742 |
 | [docs/CINEMATIC-EMOTION.md](../../CINEMATIC-EMOTION.md) | 28028 |
 | [docs/CINEMATIC-PLAY.md](../../CINEMATIC-PLAY.md) | 12299 |
-| [docs/CLIFFS.md](../../CLIFFS.md) | 4164 |
-| [docs/CLOTHING.md](../../CLOTHING.md) | 44920 |
+| [docs/CLIFFS.md](../../CLIFFS.md) | 4789 |
+| [docs/CLOTHING.md](../../CLOTHING.md) | 45551 |
 | [docs/CONTROLLER-FOLLOWUP.md](../../CONTROLLER-FOLLOWUP.md) | 3925 |
 | [docs/CONTROLLER.md](../../CONTROLLER.md) | 11799 |
 | [docs/COOKING.md](../../COOKING.md) | 9348 |
@@ -38,8 +38,8 @@
 | [docs/FOLLOWING-HER.md](../../FOLLOWING-HER.md) | 3445 |
 | [docs/GOING-HOME.md](../../GOING-HOME.md) | 8819 |
 | [docs/HAIR-AND-LOSS.md](../../HAIR-AND-LOSS.md) | 7774 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 205797 |
-| [docs/HANDS.md](../../HANDS.md) | 8258 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 206066 |
+| [docs/HANDS.md](../../HANDS.md) | 10251 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 11303 |
 | [docs/ISLAND-1495.md](../../ISLAND-1495.md) | 34247 |
@@ -77,7 +77,7 @@
 | [docs/PALE-FACES.md](../../PALE-FACES.md) | 6307 |
 | [docs/PALE-FEEDING.md](../../PALE-FEEDING.md) | 7788 |
 | [docs/PALE-PERFORMANCE.md](../../PALE-PERFORMANCE.md) | 10066 |
-| [docs/PERFORMANCE.md](../../PERFORMANCE.md) | 19087 |
+| [docs/PERFORMANCE.md](../../PERFORMANCE.md) | 27312 |
 | [docs/PLACE-SOUND.md](../../PLACE-SOUND.md) | 4631 |
 | [docs/PLANTS.md](../../PLANTS.md) | 51879 |
 | [docs/RIVER-BATHING.md](../../RIVER-BATHING.md) | 5051 |
@@ -103,4 +103,4 @@
 | [docs/WOUNDS.md](../../WOUNDS.md) | 15179 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 48026 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 49660 |

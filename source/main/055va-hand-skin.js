@@ -145,7 +145,7 @@ ${lead && der && LEADSKIN16.water ? '\n#define LWHAND\n' : ''} ${lead ? LEADSKIN
   api.draw = function (h, L, y, wet, dirt, blood, eyes, rough, hx, hy, hz) {
     if (!h) return false;
     try {
-      const pr = program(h.lead ? 1 : 0), u = pr.u, a = pr.a, near = eyes || Math.hypot(hx - camEx, hy - camEy, hz - camEz) < (HU.res < .7 ? 2.6 : 5), g = h.lod[near ? 0 : 1], map = near && g.uv ? BHANDS.map(h.sex) : null;
+      const pr = program(h.lead ? 1 : 0), u = pr.u, a = pr.a, far = Math.hypot(hx - camEx, hy - camEy, hz - camEz), Z = HH.bySize16, near = eyes || (Z && Z.on ? Z.point(L.vp || mVP, far) < Z.hand : far < (HU.res < .7 ? 2.6 : 5)), g = h.lod[near ? 0 : 1], map = near && g.uv ? BHANDS.map(h.sex) : null;
       gl.useProgram(pr.p); gl.uniformMatrix4fv(u.uVP, false, L.vp || mVP); rig97Upload(pr); gl.uniform3f(u.uCam, camEx, camEy, camEz);
       if (h.lead) { LEADSKIN16._pr = pr; LEADSKIN16.lamp(u, L); }
       else { gl.uniform3fv(u.uLight, (L.lab && L.lab.key) || skyState().sd || KEY0); gl.uniform3fv(u.uSky, L.sc || ONE); gl.uniform1f(u.uAmbient, L.amb ?? .4); gl.uniform1f(u.uLevel, L.lvl ?? 1); gl.uniform1f(u.uKeyStrength, L.sunF ?? 1); }

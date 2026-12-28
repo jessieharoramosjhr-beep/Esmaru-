@@ -59,10 +59,10 @@ const SAFE16 = (() => {
   function hers() {
     try {
       if (HH.whoWakes16 && HH.whoWakes16.awake) return true;
-      const t = (typeof now71 === 'function' ? now71() * 3600 : (performance && performance.now ? performance.now() / 1000 : 0));
-      if (t - ST.hersAt < 1) return ST.hersWas;
+      const t = performance.now() / 1000;   /* seconds of the player, not of the island: its day runs so much faster that the copy was taken in every picture after all (28 Dec 2026) */
+      if (t - ST.hersAt < 1 && t >= ST.hersAt) return ST.hersWas;
       ST.hersAt = t;
-      const s = HH.shore18 && HH.shore18.state && HH.shore18.state();
+      const s = HH.shore18 && HH.shore18.view && HH.shore18.view();
       ST.hersWas = !!(s && s.lisuna && s.lisuna.leg);
       return ST.hersWas;
     } catch (_) { return false; }

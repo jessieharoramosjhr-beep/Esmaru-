@@ -456,10 +456,10 @@
 | [qa/last-line/4-toward-the-houses.jpg](../../../qa/last-line/4-toward-the-houses.jpg) | 136469 |
 | [qa/last-line/41-a-whisper.jpg](../../../qa/last-line/41-a-whisper.jpg) | 166435 |
 | [qa/last-line/5-her-mother-comes.jpg](../../../qa/last-line/5-her-mother-comes.jpg) | 151106 |
-| [qa/last-line/6-held.jpg](../../../qa/last-line/6-held.jpg) | 93970 |
+| [qa/last-line/6-held.jpg](../../../qa/last-line/6-held.jpg) | 150675 |
 | [qa/last-line/61-a-rock-above-the-beach.jpg](../../../qa/last-line/61-a-rock-above-the-beach.jpg) | 176447 |
 | [qa/last-line/63-my-knot.jpg](../../../qa/last-line/63-my-knot.jpg) | 227534 |
-| [qa/last-line/7-her-eyes.jpg](../../../qa/last-line/7-her-eyes.jpg) | 96277 |
+| [qa/last-line/7-her-eyes.jpg](../../../qa/last-line/7-her-eyes.jpg) | 124096 |
 | [qa/last-line/72-her-feet-in-the-eye.jpg](../../../qa/last-line/72-her-feet-in-the-eye.jpg) | 189911 |
 | [qa/last-line/74-birds-in-the-eye.jpg](../../../qa/last-line/74-birds-in-the-eye.jpg) | 185406 |
 | [qa/last-line/76-somebody-lying-there.jpg](../../../qa/last-line/76-somebody-lying-there.jpg) | 114584 |

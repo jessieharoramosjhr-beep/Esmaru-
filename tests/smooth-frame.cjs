@@ -1,5 +1,5 @@
 /* Smooth frame rules (055zzc) on the virtual Xbox controller: pixel ratio cap, the dynamic resolution scaler (down under
-   50 fps, up when quick, detail levels only at the floor), the fixed entity step and the blend between steps, phone passes
+   50 fps, up when quick, detail levels only at the floor, and sharp again where fewer points don't help), the fixed entity step and the blend between steps, phone passes
    (no post, lazy sun shadow, 60 fps pacing), and play without page errors. Run: node tests/smooth-frame.cjs */
 process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.argv[2] = 'First Light';
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'smooth-frame'); fs.mkdirSync(OUT, { recursive: true });
@@ -18,12 +18,21 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   /* the scaler, driven directly: slow frames lower the resolution first, quick frames raise it */
   const sc = await J(`(()=>{const Z=SMOOTH16.Z;const lv0=DR.level;SMOOTH16.setScale(SMOOTH16.state().max);DR.level=0;perfApply();const top=Z.s,w0=cv.width;
     for(let i=0;i<8;i++){Z.ema=24;perfTick(.1)}const down=Z.s,w1=cv.width,lvDown=DR.level;
-    for(let i=0;i<60;i++){Z.ema=24;perfTick(.1)}const floor=Z.s;for(let i=0;i<30;i++){Z.ema=40;perfTick(.1)}const lvFloor=DR.level;
-    DR.level=0;perfApply();for(let i=0;i<40;i++){Z.ema=15;perfTick(.1)}const up=Z.s;DR.level=lv0;perfApply();return{top,w0,down,w1,lvDown,floor,min:SMOOTH16.state().min,lvFloor,up}})()`);
+    /* devices made up of what a picture costs them, r being the share of the full resolution: one whose chip has too many points to paint, even at the floor; one a little too slow; and two that lose their time elsewhere */
+    const max=SMOOTH16.state().max,min=SMOOTH16.state().min,clean=()=>{Object.assign(Z,{tryT:0,keepT:0,badT:0,floorT:0,waitT:0,waitN:45,lowT:0,hiT:0,slowT:0,pace30:false});DR.level=0;perfApply();SMOOTH16.setScale(max)},play=(cost,sec)=>{let blur=0,n=0;for(let i=0;i<sec*10;i++){Z.ema=cost(Z.s/max);perfTick(.1);n++;if(Z.s<max-.01)blur++}return blur/n};
+    clean();play(r=>14+110*r*r,12);const floor=Z.s,lvFloor=DR.level;const tried=play(r=>14+110*r*r,40);const still=Z.s;
+    clean();play(r=>8+20*r*r,20);const some=Z.s;clean();play(r=>24,14);const cpu=Z.s,cpuLv=DR.level,kept=SMOOTH16.state().kept;const later=play(r=>24,120);clean();play(r=>34,14);const slow=Z.s,slowLv=DR.level;
+    play(r=>14+110*r*r,12);const again=Z.s;
+    clean();SMOOTH16.setScale(min);for(let i=0;i<40;i++){Z.ema=15;perfTick(.1)}const up=Z.s;clean();DR.level=lv0;perfApply();return{top,w0,down,w1,lvDown,floor,min,max,lvFloor,up,tried,still,some,cpu,cpuLv,kept,later,slow,slowLv,again}})()`);
   console.log('   ', JSON.stringify(sc));
   ok(sc.down < sc.top && sc.w1 < sc.w0, 'under 50 fps the resolution drops (' + sc.top + ' → ' + sc.down + ', ' + sc.w0 + ' → ' + sc.w1 + ' px wide)');
   ok(sc.lvDown === 0, 'detail is kept while the resolution can still drop');
   ok(Math.abs(sc.floor - sc.min) < .01 && sc.lvFloor > 0, 'at the floor (' + sc.floor + ') detail steps in (level ' + sc.lvFloor + ')');
+  ok(Math.abs(sc.still - sc.min) < .01 && sc.tried > .95, 'a chip that has too many points to paint stays at the floor and is asked again only now and then (sharp ' + Math.round((1 - sc.tried) * 100) + ' % of 40 s)');
+  ok(sc.some > sc.min + .05 && sc.some <= sc.max, 'a device a little too slow settles in between (' + sc.some + ')');
+  ok(sc.cpu === sc.max && sc.kept && sc.cpuLv === 0 && sc.later < .02, 'where fewer points do not help the picture is sharp again and stays so (' + sc.cpu + ', soft ' + Math.round(sc.later * 100) + ' % of the next two minutes)');
+  ok(sc.slow === sc.max && sc.slowLv > 0, 'and detail gives way instead (level ' + sc.slowLv + ')');
+  ok(Math.abs(sc.again - sc.min) < .01, 'a place that is heavy to paint takes it down again (' + sc.again + ')');
   ok(sc.up > sc.floor, 'quick frames raise the resolution again (' + sc.up + ')');
   /* the fixed step and the blend */
   const fx = await J(`(()=>{const far=ents.find(e=>!e.dead&&(e.x-P.x)**2+(e.z-P.z)**2>16&&!SMOOTH16.every(e,(e.x-P.x)**2+(e.z-P.z)**2));if(!far)return{none:true,n:ents.length};

@@ -18,7 +18,7 @@
   const LATER = [], later = (t, fn) => LATER.push({ t, fn }), flush = () => { while (LATER.length) LATER.shift().fn(); };
   /* ---------- the slow numbers: each goes where it is sent and gets there softly ---------- */
   const G = {}, slow = (n, v) => { G[n] = { a: v, b: v, to: v, s: 1 }; }, to = (n, v, s) => { G[n].to = v; G[n].s = s || 1; }, g = n => G[n].b;
-  const START = { lean: -.62, nod: -.18, turn: 0, tip: 0, mdown: 0, mlean: -.30, mnod: -.10, mtip: 0, fight: 0, lids: 0, bring: 0, fist: 1, hush: 0, low: 1, head: 0, face: 1, sway: 0, brow: .48, knit: 1, down: -.62, cry: 1, clench: 0, lid: .16, wide: 0, mlid: .22, mlook: -.5, near: 0, laid: 0, rise: 0 };
+  const START = { lean: -.62, nod: -.18, turn: 0, tip: 0, mdown: 0, mlean: -.30, mnod: -.10, mtip: 0, fight: 0, lids: 0, bring: 0, fist: 1, hush: 0, low: 1, head: 0, face: 1, sway: 0, brow: .48, knit: 1, down: -.62, cry: 1, clench: 0, lid: .16, wide: 0, mlid: .22, mlook: -.5, near: 0, mup: 0, mclose: 0, laid: 0, rise: 0 };
   /* ---------- the hands. Each has a place it is at or on its way to ---------- */
   const mk = (w, s) => ({ w, s, at: '', was: new Float64Array(3), p: new Float64Array(3), u: 1, sec: 1, k: 0, kt: 0, arc: .05, o: { roll: 0, out: 0, wrist: .1 }, fr: 'rest', ft: 'rest', fu: 1 });
   const H = { l: mk('me', 0), r: mk('me', 1), ml: mk('mum', 0), mr: mk('mum', 1) }, V = new Float64Array(3), Q = new Float64Array(3);
@@ -51,7 +51,7 @@
       /* her mother's: across the front of her, each hand to the other side */
       case 'roundR': if (!m) return false; on(m, 1, h.s ? -.03 : .03, .02, -.150); o.roll = .5; o.out = .9; o.wrist = -.1; return true;   /* across the front, the elbow out round her */
       case 'roundL': if (!m) return false; on(m, 1, h.s ? -.05 : .05, -.10, -.150); o.roll = .5; o.out = .9; o.wrist = -.1; return true;   /* the other one under it */
-      case 'mlap': if (!b) return false; on(b, h.s ? 9 : 7, 0, -.22, -.075); o.roll = 1.0; o.wrist = -.15; return true;
+      case 'mlap': if (!b) return false; on(b, h.s ? 9 : 7, 0, -.22 + .13 * cl(1.1 + g('mlean') + g('mup') * 2, 0, 1), -.075); /* the straighter her back, the higher up her thigh it lies */ o.roll = 1.0; o.wrist = -.15; return true;
       case 'head': if (!m) return false; on(m, 2, 0, .12, .10); o.roll = .3; o.out = .4; o.wrist = -.2; return true;
       case 'open': if (!m) return false; on(m, 1, h.s ? .30 : -.30, .05, -.02); o.roll = .2; o.out = .3; return true;
       case 'edgeL': case 'edgeR': { const q = cloth(), s = h.at === 'edgeR' ? 1 : -1, c = Math.cos(K.yaw), i = Math.sin(K.yaw); V[0] = q.x + c * s * .19 + n * .10; V[1] = q.y + .05; V[2] = q.z - i * s * .19 + z * .10; o.roll = .7; o.out = .2; return true; }
@@ -70,12 +70,22 @@
     for (const n in H) { const h = H[n]; if (h.u < 1) h.u = Math.min(1, h.u + dt / h.sec); if (h.k !== h.kt) h.k = h.kt ? Math.min(1, h.k + dt / h.sec) : Math.max(0, h.k - dt / h.sec); if (h.fu < 1) h.fu = Math.min(1, h.fu + dt / .55); }
   }
 
+  /* ---------- where her mother kneels, and how far she bends there ---------- */
+  const MP = { x: 0, z: 0 }; function mumAt(down, by) { const d = .92 - .70 * down - .38 * by, e = side() * (.10 + .10 * (1 - down) + (.27 - g('mclose')) * by); MP.x = K.x + nx() * d + Math.cos(K.yaw) * e; MP.z = K.z + nz() * d - Math.sin(K.yaw) * e; return MP; }
+  /* 28 Dec 2026, "Fix ralenas hand": she always bent by 1.30, which is right on level sand. Where the ground under her knees was 24 cm lower than under Aulinai (island 4242) that put her shoulder level with
+     the face she was reaching down to, and no arm goes there: it stood up behind her with the hand open in the air. A shoulder has to stay above what the hand is laid on. So the bend comes from the ground: the
+     shoulder ends .37 over the face whatever she kneels on (measured on two islands, seven bends each: .31 to .45 puts the palm within a centimetre and a half; the old .30 on level sand was already 4 cm off); lower down she bends less, and when that is not enough she comes up off her heels. Shoulder over the ground, measured on her: .32 + .046 cos(.62 b) + .331 cos(b). */
+  function bend() {
+    const q = mumAt(1, 1), want = .51 + cl(B.y - c117Gy(q.x, q.z), -.5, .7); let lo = .30, hi = 1.50; const h = b => .32 + .046 * Math.cos(.62 * b) + .331 * Math.cos(b);
+    for (let i = 0; i < 12; i++) { const m = (lo + hi) / 2; if (h(m) > want) lo = m; else hi = m; } const b = (lo + hi) / 2; to('mlean', -b, 1.3); to('mclose', cl(h(hi) - want - .06, 0, .15), 1.2); /* the sand higher under her than under Aulinai: her arm is too short from there, so she kneels nearer */ to('mup', cl((want - h(b) - .01) / .82, 0, .14), 1.2); return b;
+  }
+
   /* ---------- the bodies ---------- */
   const LG = [0, 0, 0, 0], LM = [0, 0, 0, 0];
   /* Bending over somebody on your knees is mostly done at the hips: the pelvis tips with the back, and whatever is tied round it goes along. (Bent in the back alone, the waist of a skirt stands open behind.) */
   const hinge = (A, L4, by, share) => { const p = by * share; A.P0[1] = p; L4[0] -= p; L4[2] -= p; return by - p; };
   C117_POSE.lastMe16k = (A, D) => { A.P0[0] = D.legLen * .29; A.legs = LG; LG[0] = LG[2] = 1.10; LG[1] = LG[3] = -2.66; const f = g('fight'), s = Math.sin(clock * 1.35) * .016 * (1 - g('hush')), w = g('sway') * Math.sin(clock * 1.05); A.T1[0] = hinge(A, LG, g('lean'), .42) + s - .10 * f + .13 * f * Math.sin(fightT * 7.9); A.T1[1] = f * .34 * Math.sin(fightT * 5.3) + w * .04; A.T1[2] = f * .13 * Math.sin(fightT * 6.7 + 1) + w * .06; A.H1[0] = g('nod') + s - f * .25 * Math.sin(fightT * 6.1); A.H1[1] = g('turn') + f * .3 * Math.sin(fightT * 4.4); A.H1[2] = g('tip') + w * .05; A.la = .62; A.lf = .95; A.lz = -.10; A.ra = .62; A.rf = .95; A.rz = .10; };
-  C117_POSE.lastMum16k = (A, D) => { const d = g('mdown'), a = ss(d * 1.5), b = ss(d * 1.5 - .5), f = g('fight'), s = Math.sin(clock * 1.2 + 1) * .012; A.P0[0] = D.legLen * (1 - .62 * ss(d)); A.legs = LM; LM[0] = .78 * a + .20 * Math.sin(Math.PI * a); LM[1] = -.05 - 2.32 * a; LM[2] = .78 * b + .45 * Math.sin(Math.PI * b); LM[3] = -.05 - 2.32 * b - .3 * Math.sin(Math.PI * b); A.T1[0] = hinge(A, LM, g('mlean') * ss(d), .62) + s + .05 * f * Math.sin(fightT * 7.9 - .5); A.T1[1] = f * .16 * Math.sin(fightT * 5.3 - .5); A.T1[2] = f * .07 * Math.sin(fightT * 6.7 + .5) + g('sway') * .045 * Math.sin(clock * 1.05 - .3); A.H1[0] = g('mnod') + s; A.H1[2] = g('mtip'); A.la = .35; A.lf = .6; A.lz = -.2; A.ra = .35; A.rf = .6; A.rz = .2; };
+  C117_POSE.lastMum16k = (A, D) => { const d = g('mdown'), a = ss(d * 1.5), b = ss(d * 1.5 - .5), f = g('fight'), s = Math.sin(clock * 1.2 + 1) * .012; const u = g('mup'), th = u > .001 ? .78 - Math.acos(Math.min(1, .711 + u * 2)) : 0; A.P0[0] = D.legLen * (1 - (.62 - u) * ss(d)); A.legs = LM; LM[0] = (.78 - th) * a + .20 * Math.sin(Math.PI * a); LM[1] = -.05 - (2.32 - th) * a; LM[2] = (.78 - th) * b + .45 * Math.sin(Math.PI * b); LM[3] = -.05 - (2.32 - th) * b - .3 * Math.sin(Math.PI * b); /* mup: up off her heels, the thighs nearer upright and the shins still flat */ A.T1[0] = hinge(A, LM, g('mlean') * ss(d), .62) + s + .05 * f * Math.sin(fightT * 7.9 - .5); A.T1[1] = f * .16 * Math.sin(fightT * 5.3 - .5); A.T1[2] = f * .07 * Math.sin(fightT * 6.7 + .5) + g('sway') * .045 * Math.sin(clock * 1.05 - .3); A.H1[0] = g('mnod') + s; A.H1[2] = g('mtip'); A.la = .35; A.lf = .6; A.lz = -.2; A.ra = .35; A.rf = .6; A.rz = .2; };
   const LIE = C117_POSE.lastLie16; C117_POSE.lastLie16k = (A, D, k, t) => { LIE(A, D, k, t); const u = ss(g('bring')); A.H1[1] += g('head') * .2; if (u > 0 && near >= 0) { if (near) { A.lz += .5 * u; } else A.rz -= .2 * u; } };
 
   /* ---------- what they carry ---------- */
@@ -140,7 +150,7 @@
       if (cover) { const q = cloth(), on1 = g('low') > .96 && !aside; c117Put(cover === 'cape' ? 'lastCape16' : 'lastLeaves16', c117TRS(q.x, q.y, q.z, K.yaw)); if (on1) for (let i = 0; i < 4; i++) { if (i === 3 && stones < 2) continue; const u = i & 1 ? .27 : -.27, v = i > 1 ? .25 : -.27, c = Math.cos(K.yaw), s = Math.sin(K.yaw), X = FACE.x + c * u + s * v, Z = FACE.z - s * u + c * v; T16.stone(i % 3, X, c117Gy(X, Z) + .025, Z, i * 1.7, .44); } }
       if (aside) for (let i = 0; i < 4; i++) { const u = i & 1 ? .40 : -.40, v = i > 1 ? .33 : -.36, c = Math.cos(K.yaw), s = Math.sin(K.yaw), X = FACE.x + c * u + s * v, Z = FACE.z - s * u + c * v; T16.stone(i % 3, X, c117Gy(X, Z) + .025, Z, i * 1.7 + .6, .44); }   /* the stones she took off, lying where she put them */
       if (G16) G16.hands(dna.me); else { reach(H.l, dna.me); reach(H.r, dna.me); } SAYS.k = up16; c117Cast('Lisuna', K.x, c117Gy(K.x, K.z), K.z, K.yaw, G16 ? 'home16rise' : 'lastMe16k', (faces(h), SAYS.held = wool === 3 ? MYBELT : null, SAYS)); if (wool === 2 && W.me) { on(W.me, H.l.s ? 21 : 19, H.l.s ? -.028 : .028, -.122, -.012); c117Put('lastStrip16', c117TRS(V[0], V[1], V[2], K.yaw + .25 * Math.sin(clock * 1.7) + .1 * Math.sin(clock * 4.1))); }   /* it hangs from her fingers, whatever her hand does */ if (stones === 1 && W.me) { on(W.me, H.r.s ? 21 : 19, 0, -.10, 0); T16.stone(0, V[0], V[1] - .035, V[2], 5.1, .44); }
-      if (mum) { const N1 = ss(g('near')), d = .92 - .70 * ss(g('mdown')) - .38 * N1, c = Math.cos(K.yaw), q = -Math.sin(K.yaw), e = side() * (.10 + .10 * (1 - ss(g('mdown'))) + .27 * N1), X = K.x + nx() * d + c * e, Z = K.z + nz() * d + q * e; reach(H.ml, dna.mum); reach(H.mr, dna.mum); c117Cast('Mira Vale', X, c117Gy(X, Z), Z, K.yaw, 'lastMum16k', SAYM); }
+      if (mum) { const q = mumAt(ss(g('mdown')), ss(g('near'))), X = q.x, Z = q.z; reach(H.ml, dna.mum); reach(H.mr, dna.mum); c117Cast('Mira Vale', X, c117Gy(X, Z), Z, K.yaw, 'lastMum16k', SAYM); }
       const y = (K.y + B.y) / 2; at3(SEEN[0], K.x, y + 1.0, K.z); at3(SEEN[1], B.x, B.y + .3, B.z); if (shoot(h, dt)) return; NOW.lens16 = 1; view(h, 'strand', at3(T, (K.x + B.x) / 2, y + .58, (K.z + B.z) / 2), 2.9, .74, c117Yaw(sea[0], sea[1]), .42, 2);
     }, NOW);
     /* beats that go on by themselves; A goes on sooner. who, what they say, seconds, what starts then */
@@ -155,9 +165,9 @@
       ['', '', 3.4, () => { to('fight', 1, .35); to('lean', -.78, .6); to('nod', .05, .5); go(H.l, 'mumArm', .4, 'claw'); go(H.r, 'toward', .4, 'open'); try { HH.lisunaVoice.cue('fearful', true, true); } catch (_) {} }, 'fights'],
       ['', '', 2.8, () => { to('fight', 0, .9); to('lean', -.48, 1.3); /* drawn back against her: bent as far as before, her mother's arms could not reach round */ to('nod', -.30, 1.6); to('tip', .20, 1.7); to('mnod', -.30, 1.4); to('mtip', -.24, 1.5); shape(H.l, 'half'); go(H.r, 'cheek', 1.5, 'half'); }, 'stops'],
       ['Lisuna', '“Mom. She’s cold.”', 4.0, () => { cut('two'); to('nod', -.22, 1); }, 'cold'],
-      ['', '', 2.2, () => { cut('face'); to('face', 0, 1.1); to('near', 1, 1.1); to('mlean', -1.30, 1.3); to('mtip', 0, 1); to('mnod', -.1, 1); to('lean', -.40, 1.3); go(H.r, 'lap', 1.0, 'half'); go(H.ml, 'lids', 1.6, 'flat', .10); go(H.mr, 'mlap', 1.2, 'half'); }, 'hand'],
+      ['', '', 2.2, () => { cut('face'); to('face', 0, 1.1); to('near', 1, 1.1); bend(); to('mtip', 0, 1); to('mnod', -.1, 1); to('lean', -.40, 1.3); go(H.r, 'lap', 1.0, 'half'); go(H.ml, 'lids', 1.6, 'flat', .10); go(H.mr, 'mlap', 1.2, 'half'); }, 'hand'],
       ['', '', 4.6, () => { to('lids', 1, .75); }, 'lids'],
-      ['', '', 2.6, () => { go(H.ml, 'roundL', 1.5, 'half', .10); go(H.mr, 'roundR', 1.5, 'half', .06); to('near', 0, 1.6); to('face', .35, 2); to('mlean', -.72, 1.6); to('mtip', -.24, 1.6); to('mnod', -.30, 1.4); to('lean', -.50, 1.6); go(H.r, 'cheek', 1.7, 'half'); }, 'shut']];
+      ['', '', 2.6, () => { /* straight back to where they were, both arms went up through Lisuna's face: they open first and close round her from the sides, as when she first held her */ go(H.ml, 'open', .8, 'open', .06); go(H.mr, 'open', .8, 'open'); later(.95, () => { go(H.mr, 'roundR', .75, 'half'); go(H.ml, 'roundL', .85, 'half'); }); to('near', 0, 1.6); to('face', .35, 2); to('mlean', -.72, 1.6); to('mup', 0, 1.4); to('mtip', -.24, 1.6); to('mnod', -.30, 1.4); to('lean', -.50, 1.6); go(H.r, 'cheek', 1.7, 'half'); }, 'shut']];
     /* nobody comes: she has to do it herself, and they do not stay shut the first time */
     const alone = [
       ['', '', 4.4, () => { cut('wide'); }, 'nobody'],
@@ -236,6 +246,6 @@
     return true;
   };
   /* hold: the beats wait, and step(seconds, beat) moves them on by hand (tests, pictures) */
-  L.acted = { hold: false, step: null, G, H, W, SH, LIDS, FACE, SPOT, NOW: () => NOW, get cam() { return cam; }, get near() { return near; }, get taps() { return tapN; }, get wool() { return wool; }, cut, to, go, g };
+  L.acted = { hold: false, step: null, G, H, W, SH, LIDS, FACE, SPOT, NOW: () => NOW, get cam() { return cam; }, get near() { return near; }, get taps() { return tapN; }, get wool() { return wool; }, cut, to, go, g, bend, mumAt };
 })();
 /* ===================== [THE LAST LINE, ACTED 16] END ===================== */
