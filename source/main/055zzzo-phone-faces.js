@@ -88,8 +88,8 @@
   };
   HH.on('render:before', function () {
     if (!Q.length) return; const B = HH.bodySteps16;
-    if (B && B.free()) {   /* a little in every picture: no still moment and no cut has to be waited for (055zzzzzzzk) */
-      const q0 = Q[0]; if (q0.when && !q0.when()) { Q.shift(); api.waiting = Q.length; return; } const q = q0.make ? Object.assign(q0, q0.make()) : q0; q0.make = null; if (!q.dna || B.take(q)) { Q.shift(); api.waiting = Q.length; } return; }
+    if (B && B.free() && !B.room()) return; if (B && B.free()) {   /* a little in every picture: no still moment and no cut has to be waited for (055zzzzzzzk) */
+      const q0 = Q[0]; if (q0.when && !q0.when()) { Q.shift(); api.waiting = Q.length; return; } const q = q0.make ? Object.assign(q0, q0.make()) : q0; q0.make = null; if (!q.dna || B.take(q)) { Q.shift(); api.waiting = Q.length; return; } }
     const t = performance.now(), moved = Math.abs(mVP[0] - ey) + Math.abs(mVP[9] - ep) > .004, cut = Math.abs(camEx - lx) + Math.abs(camEy - ly) + Math.abs(camEz - lz) > 1.2; ey = mVP[0]; ep = mVP[9]; lx = camEx; ly = camEy; lz = camEz; still = moved ? 0 : still + 1;
     if (HU.builds > 0 || !(cut && t - last > 300) && (t - last < 1000 || still < 3 && t - last < 5000)) return; if (!last) { last = t - 700; return; }
     if (api.next(!cut)) { HU.builds++; last = performance.now(); if (cut) api.cuts = (api.cuts || 0) + 1; }

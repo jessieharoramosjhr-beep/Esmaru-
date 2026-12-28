@@ -20,8 +20,8 @@ HH.bodySteps16 = (() => {
   const STOP = { stop: 'body16' }, now = () => performance.now(), keys = o => Object.assign({}, o);
   const api = { on: !/[?&]bodysteps=0/.test(location.search), ms: 5, jobs: 0, slices: 0, worst: 0, worstAt: '', dropped: 0, err: null, log: null };
   const wipe = (o, s) => { for (const k in o) if (!(k in s)) delete o[k]; Object.assign(o, s); };
-  const state = () => ({ h: keys(HMH), b: keys(HMB), r: keys(HHEAD), k: HH.bodyKeep.map(q => q[0]()), s: MH.scalp ? MH.scalp.slice() : null });
-  const put = s => { wipe(HMH, s.h); wipe(HMB, s.b); wipe(HHEAD, s.r); HH.bodyKeep.forEach((q, i) => q[1](s.k[i])); if (s.s) MH.scalp.set(s.s); };
+  const state = () => ({ h: keys(HMH), b: keys(HMB), r: keys(HHEAD), k: HH.bodyKeep.map(q => q[0]()), s: MH.scalp ? MH.scalp.slice() : null, y: MH.hlY });
+  const put = s => { wipe(HMH, s.h); wipe(HMB, s.b); wipe(HHEAD, s.r); HH.bodyKeep.forEach((q, i) => q[1](s.k[i])); if (s.s) MH.scalp.set(s.s); MH.hlY = s.y; };   /* where the hair grows on this head (011) */
   /* ---------- one body on its way ---------- */
   let end = 0, t0 = 0, last = '';
   function job(dn, age, ok, eff, res) {
@@ -83,7 +83,7 @@ HH.bodySteps16 = (() => {
   { let casting = false; const a0 = c117DrawActors; c117DrawActors = function () { const was = casting; casting = true; try { return a0.apply(this, arguments); } finally { casting = was; } };
     const mesh0 = meshFor; meshFor = function (dn, age, ok, eff) { if (!casting || phone() || !dn) return mesh0.apply(this, arguments); const o = api.instead(dn, age, ok, eff, HU.res || 1, true); if (!(o > 0)) return mesh0.apply(this, arguments); const was = HU.res; HU.res = o; try { return mesh0.apply(this, arguments); } finally { HU.res = was; } }; }
   /* what a scene is going to need soon (055zzzo ahead). true: it is taken care of here */
-  api.free = () => !idle(); api.take = q => { if (idle() || !q.dna || played(q.dna) || back.length > 3) return false; const ok = q.ok || 'everyday', l = q.detail || (phone() || q.measures ? .9 : 1.3); if (!has(l, q.dna, q.age, ok, q.eff) && !measured(q.dna, q.age, ok, q.eff)) ask(back, q.dna, q.age, ok, q.eff, l, null, q); return true; };
+  api.free = () => !idle(); api.room = () => back.length < 4; api.take = q => { if (idle() || !q.dna || played(q.dna)) return false; const ok = q.ok || 'everyday', l = q.detail || (phone() || q.measures ? .9 : 1.3); if (!has(l, q.dna, q.age, ok, q.eff) && !measured(q.dna, q.age, ok, q.eff)) ask(back, q.dna, q.age, ok, q.eff, l, null, q); return true; };
   /* the nearest of the people round you who have none yet, seen or not: once in half a second */
   function look(t) {
     const R = phone() ? 46 : Math.min(60, HU.lod), rc = reach(); let b = null, bd = R;
