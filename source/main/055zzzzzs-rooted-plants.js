@@ -67,7 +67,8 @@ HH.rooted16 = (() => {
     const q = find(x, z); if (q < 0) return false; if (!q) return k[3] !== 0;
     const s = Math.sqrt(A.gx * A.gx + A.gz * A.gz);
     if (k[3] < 2 && (s > k[2] || A.y < SEA + .3) || k[3] === 0 && A.k > .2 || k[3] === 3 && A.y < SEA) { M.hid++; return false; }
-    F.y = A.y - (k[3] === 3 ? .02 : .03) - Math.min(k[3] === 2 ? .6 : .3, s * k[1] * Math.min(1.6, sx)); if (k[3] === 2 && F.y > A.lo + .05) F.y = A.lo - (s > 6 ? .22 : -.05);   /* on a face that is almost upright a trunk stands on the lower side of it, and sunk a little: the ground is read every half metre or so, and on a cliff it can lie lower between two readings */
+    F.y = A.y - (k[3] === 3 ? .02 : .03) - Math.min(k[3] === 2 ? .6 : .3, s * k[1] * Math.min(1.6, sx)); if (k[3] === 2 && F.y > A.lo + .05) F.y = A.lo - (s > 6 ? .22 : s > .8 ? .06 : -.05);   /* on a face that is almost upright a trunk stands on the lower side of it, and sunk a little: the ground is read every half metre or so, and on a cliff it can lie lower between two readings */
+    if (k[3] < 2 && F.y < SEA + .12) { M.hid++; return false; }   /* a tuft let into a slope just above the water would stand in it */
     return true;
   }
   const old = ib82Add, cast = l116Add;

@@ -56,14 +56,49 @@ const STRAND16 = (() => {
     }
     return cut;
   }
+  /* A lock is drawn as rows of points, and in the files they stand 2 to 5 cm apart where the hair hangs long: over a shoulder it showed corners. When a head of hair is loaded, rows are
+     put between them on a smooth curve (Catmull-Rom), never more than FINE apart; the movement of the guides is worked out at each new row as well, so what bends in the wind bends round.
+     Near version only, once per head, a few milliseconds. The triangles keep their order (from the outside in, the runs), each becoming as many as its gap has steps */
+  const FINE = .013;
+  function refine(b, at, n, ni, e, runs) {
+    const W = STRIDE / 2, u16 = new Uint16Array(b, at, n * W), u8 = new Uint8Array(b, at, n * STRIDE), I = new Uint16Array(b, at + n * STRIDE, ni), sx = e.sz[0] / 65535, sy = e.sz[1] / 65535, sz = e.sz[2] / 65535;
+    const row = new Int32Array(n).fill(-1), R0 = [], K = [], INS = [], WD = []; let v = 0, extra = 0;
+    while (v < n) {
+      const a0 = u16[v * W + 9]; let w = 1; while (v + w < n && u16[(v + w) * W + 9] === a0 && w < 17) w++;
+      let rows = 1; for (let last = a0; v + (rows + 1) * w <= n && rows < 256; rows++) { const a = u16[(v + rows * w) * W + 9]; if (a <= last || u16[(v + rows * w + w - 1) * W + 9] !== a) break; last = a; }
+      if (w > 2 && w < 17 && rows > 2 && u8[v * STRIDE + 23] === 0) for (let j = 0; j < rows; j++) {
+        let x = 0, y = 0, z = 0; if (j < rows - 1) for (let c = 0; c < w; c++) { const p = (v + j * w + c) * W, q = p + w * W; x += u16[q] - u16[p]; y += u16[q + 1] - u16[p + 1]; z += u16[q + 2] - u16[p + 2]; }
+        const L = Math.hypot(x * sx, y * sy, z * sz) / w, k = Math.min(4, Math.max(1, Math.ceil(L / FINE - .15))); for (let c = 0; c < w; c++) row[v + j * w + c] = R0.length;
+        R0.push(v + j * w); WD.push(w); K.push(j < rows - 1 ? k : 1); INS.push(j ? j < rows - 2 ? 0 : 2 : 1); if (j < rows - 1) extra += (k - 1) * w;
+      }
+      v += w * rows;
+    }
+    if (!extra || n + extra > 65535) return null;
+    const N = n + extra, V = new Uint8Array(N * STRIDE), V16 = new Uint16Array(V.buffer), Vi = new Int8Array(V.buffer), i8 = new Int8Array(b, at, n * STRIDE), AT = new Int32Array(R0.length); V.set(u8); let o = n;
+    for (let r = 0; r < R0.length; r++) {
+      AT[r] = o; const k = K[r], w = WD[r]; if (k < 2) continue; const a = R0[r], first = INS[r] === 1, last = INS[r] === 2;
+      for (let t = 1; t < k; t++) { const f = t / k, f2 = f * f, f3 = f2 * f, h0 = -.5 * f3 + f2 - .5 * f, h1 = 1.5 * f3 - 2.5 * f2 + 1, h2 = -1.5 * f3 + 2 * f2 + .5 * f, h3 = .5 * f3 - .5 * f2;
+        for (let c = 0; c < w; c++, o++) {
+          const p1 = a + c, p2 = p1 + w, A = p1 * STRIDE, B = p2 * STRIDE, O = o * STRIDE, near = f < .5 ? A : B;
+          for (let i = 0; i < 3; i++) { const y1 = u16[p1 * W + i], y2 = u16[p2 * W + i], y0 = first ? 2 * y1 - y2 : u16[(p1 - w) * W + i], y3 = last ? 2 * y2 - y1 : u16[(p2 + w) * W + i], q = h0 * y0 + h1 * y1 + h2 * y2 + h3 * y3; V16[o * W + i] = q < 0 ? 0 : q > 65535 ? 65535 : q + .5; }
+          for (const i of [6, 7]) V[O + i] = u8[A + i] + (u8[B + i] - u8[A + i]) * f + .5; for (let i = 8; i < 16; i++) Vi[O + i] = Math.round(i8[A + i] + (i8[B + i] - i8[A + i]) * f);
+          for (const i of [8, 9]) V16[o * W + i] = u16[p1 * W + i] + (u16[p2 * W + i] - u16[p1 * W + i]) * f + .5; for (let i = 20; i < 24; i++) V[O + i] = u8[near + i]; if (u8[A + 20] === u8[B + 20] && u8[A + 21] === u8[B + 21]) V[O + 22] = u8[A + 22] + (u8[B + 22] - u8[A + 22]) * f + .5;
+        } }
+    }
+    const step = (r, t, c) => t === 0 ? R0[r] + c : t === K[r] ? R0[r + 1] + c : AT[r] + (t - 1) * WD[r] + c, lowOf = q => { const a = row[I[q]], c = row[I[q + 1]], d = row[I[q + 2]]; if (a < 0 || c < 0 || d < 0) return -1; const lo = Math.min(a, c, d), hi = Math.max(a, c, d); return hi === lo + 1 && K[lo] > 1 && WD[lo] === WD[hi] ? lo : -1; };
+    let total = 0; for (let q = 0; q < ni; q += 3) { const r = lowOf(q); total += r < 0 ? 3 : 3 * K[r]; } const J = new Uint16Array(total), out = [0]; let p = 0;
+    for (let g = 0; g < runs.length - 1; g++) { for (let q = runs[g]; q < runs[g + 1]; q += 3) { const r = lowOf(q); if (r < 0) { J[p++] = I[q]; J[p++] = I[q + 1]; J[p++] = I[q + 2]; continue; } for (let t = 0; t < K[r]; t++) for (let i = 0; i < 3; i++) { const x = I[q + i], up = row[x]; J[p++] = step(r, up === r ? t : t + 1, x - R0[up]); } } out.push(p); }
+    return { V, I: J, n: N, ni: p, runs: out };
+  }
   /* a head of hair by name (and, where it has grown less than the file holds, how much of its length is there: f, 0 to 1). state: 0 on its way, 1 ready, -1 not there (the caller keeps what it drew before) */
   function set(name, f) {
     f = f > 0 && f < .985 ? Math.round(f * 50) / 50 : 1; const key = f < 1 ? name + '@' + f : name; let e = sets.get(key); if (e) return e; e = { name, key, f, state: 0, J: null, near: null, far: null, model: null }; sets.set(key, e); picture();
     e.wait = Promise.all([fetch(ROOT + name + '.json').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }), fetch(ROOT + name + '.bin').then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); })]).then(([J, b]) => J.pic ? picture(J.pic.n).wait.then(x => { if (!x.t) throw Error(J.pic.n); e.pic = x; return [J, b]; }) : [J, b]).then(([J, b]) => {
       e.lo = J.box[0]; e.sz = J.box[1].map((v, i) => v - J.box[0][i]); const t0 = performance.now(), ab = gl.getParameter(gl.ARRAY_BUFFER_BINDING), eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING); let at = 0;
       for (const k of ['near', 'far']) if (J[k]) {
-        const [n, m] = J[k]; if (f < 1) e.cut = (e.cut || 0) + shorten(b, at, n, e, f, J.least || .05); const G = { n, ni: m, runs: J[k + 'Runs'] || [0, m], vb: gl.createBuffer(), ib: gl.createBuffer() }; gl.bindBuffer(gl.ARRAY_BUFFER, G.vb); gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(b, at, n * STRIDE), gl.STATIC_DRAW); at += n * STRIDE;
-        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, G.ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(b, at, m * 2), gl.STATIC_DRAW); at += m * 2; e[k] = G;
+        const [n, m] = J[k]; if (f < 1) e.cut = (e.cut || 0) + shorten(b, at, n, e, f, J.least || .05); const G = { n, ni: m, runs: J[k + 'Runs'] || [0, m], vb: gl.createBuffer(), ib: gl.createBuffer() }, r = k === 'near' && !J.pic && api.fine !== false ? refine(b, at, n, m, e, G.runs) : null; if (r) { G.n = r.n; G.ni = r.ni; G.runs = r.runs; }   /* bends without corners */
+        gl.bindBuffer(gl.ARRAY_BUFFER, G.vb); gl.bufferData(gl.ARRAY_BUFFER, r ? r.V : new Uint8Array(b, at, n * STRIDE), gl.STATIC_DRAW); at += n * STRIDE;
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, G.ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, r ? r.I : new Uint8Array(b, at, m * 2), gl.STATIC_DRAW); at += m * 2; e[k] = G;
       }
       gl.bindBuffer(gl.ARRAY_BUFFER, ab); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb); e.J = J; const L = J.look || {}; e.ms = +(performance.now() - t0).toFixed(1);
       e.col = { root: L.root || [.0125, .0082, .0062], tip: L.tip || [.0245, .015, .01], grey: L.grey || 0, white: L.white || [.34, .33, .31], sheen: L.sheen || null, a: L.a || [.030, .034, .060], b: L.b || [.30, .22, .13], cord: L.cord || [.20, .15, .09] };
@@ -106,6 +141,9 @@ void main(){/* between the guides' points the move is a smooth curve, not a chai
  vD=length(p.xyz-uCam);vA=-1.;float w=aO.y*uGd.w;
  if(w>0.&&aG.w<212.){vec3 s=normalize(cross(t,uCam-p.xyz)),v=normalize(uCam-p.xyz);float least=vD*uGd.z*.55,h=max(w,least);vA=min(1.,w/h);p.xyz+=s*((aU.x*2.-1.)*h);}
  vUV=vec2(aU.x,aU.y*4.);vK=vec4(aO.x,aT.w*.5+.5,al,aG.w/85.);
+#if !defined(CURL16)&&!defined(BEARD16)
+ if(vA<0.&&aG.w<1.)vUV.x+=.0042*smoothstep(0.,.2,al)*(sin(al*17.+aT.w*40.)+.6*sin(al*37.+aT.w*83.));/* the picture sways a little within each lock, in each differently: no lock's outline is ruled with a ruler */
+#endif
 #ifdef CURL16
  float cd=floor(vUV.y*2.+.0005),mi=cd>1.5?-1.:1.;vUV.y-=cd*.5;vB=vec4(cross(t,n)*mi,0.);vC=vec2(mod(cd,2.),0.);vK.w=mi;if(aG.w>100.&&aG.w<200.)vK.w=3.;/* a cord that ties curls */
  if(aG.w>212.){float kb=floor(aG.w+.5),sd=mod(kb,2.)*2.-1.,lv=floor((kb-213.5)*.5),hw=aO.y*uCard.y;vec3 v=normalize(uCam-p.xyz),s=cross(t,v);float l=length(s);s/=max(l,.001);if(uLean>0.){vec3 hu=normalize((uHd*vec4(vH,0.)).xyz);float up=abs(dot(s,hu))*uLean*smoothstep(.015,.065,vH.y);hw*=1.-.40*up;p.xyz-=hu*(up*hw*.90);}p.xyz+=s*(sd*mi*hw)+v*((sd*mi*aT.w+.5*abs(aT.w))*hw*uLean);vB=vec4(s*mi,sd);vA=-2.;
@@ -200,12 +238,18 @@ float hole=mix(mix(.35,.42,gr),1.,smoothstep(.20,.80,h.r)),ao=mix(mix(.20,.24,gr
 #else
 float hole=mix(.35,1.,smoothstep(.25,.85,h.r)),ao=mix(AM,1.,smoothstep(0.,.75,oc))*hole;
 #endif
-float j=((id-.5)*.16+(vK.y-.5)*.10)*(1.-.65*uWetH*uEye);vec3 T2=normalize(T+n*j);
+
+#ifdef CURL16
+float j=((id-.5)*.16+(vK.y-.5)*.10)*(1.-.65*uWetH*uEye);
+#else
+float j=((id-.5)*.26+(vK.y-.5)*.10)*(1.-.65*uWetH*uEye);
+#endif
+vec3 T2=normalize(T+n*j);
 
 #ifdef CURL16
 float r=mix(.42,.23,uWetH);
 #else
-float r=mix(.36,.23,uWetH);
+float r=mix(.24,.23,uWetH);
 #endif
 vec3 s=fibre(c,T2,V,lsD,r,see*.6,smoothstep(-.25,.35,dot(n,lsD)));
 if(uEye*uWetH>.01)s=mix(s,s/(1.+12.*s),uWetH);   // wet hair hangs together in locks and shines along them in a band: without this single hairs stood there as white specks
@@ -214,7 +258,8 @@ float kj=1.-abs(dot(T,lsD)),wr=clamp((dot(normalize(V-T*dot(V,T)),lsD)+1.)*.25,0
 #ifdef CURL16
 float tl=dot(T,lsD);sc+=c*(mix(.75,.56,gr)*clamp(dot(n,lsD)*.72+.36,0.,1.)*(.62+.42*sqrt(max(0.,1.-tl*tl))));o=su*(s*hole*mix(.27,.55,gr)*(1.+(2.-1.4*uEye)*uWetH)+sc)*mix(.55,1.,ao);
 #else
-sc+=c*.7*clamp(dot(n,lsD)+.3,0.,1.);o=su*(s*hole*mix(.27,.42,max(gr,uWetH))*(1.+WQ*max(uWetH,gore*.7)*(smoothstep(.62,.95,id)*1.6-.22))+sc)*mix(.55,1.,ao);
+sc+=c*.7*clamp(dot(n,lsD)+.3,0.,1.);/* in the sun dark hair shines in bands, and in a band some hairs shine and others do not (28 Dec 2026: with a wide even shine her locks were dusty grey) */
+s*=smoothstep(.25,.95,id*.6+h.r*.55-.1)*1.5;o=su*(s*hole*mix(.35,.42,max(gr,uWetH))*(1.+WQ*max(uWetH,gore*.7)*(smoothstep(.62,.95,id)*1.6-.22))+sc)*mix(.55,1.,ao);
 #endif
 // a fire or a lamp: the same two things, more simply
 if(lsU>0.){vec3 lq=(2.*lsHem(n.y)+lsE)*lsE*(lsU*clamp(dot(n,lsQ)*.65+.35,0.,1.));float lt=dot(T2,normalize(lsQ+V)),lw=sqrt(max(0.,1.-lt*lt));o+=lq*(c*.55+sqrt(c)*.030+(vec3(.012,.010,.008)+sqrt(c)*.14)*pow(lw,34.)*hole)*ao*smoothstep(.0,.35,oc+.2*dot(n,lsQ));}
@@ -268,5 +313,5 @@ gl_FragColor=vec4(post(lsOut(o*wa),vD),(uPass>.5?co/uCut:1.)*uAl);}`);
     gl.bindTexture(gl.TEXTURE_2D, prev); gl.activeTexture(unit); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb); if (cull) gl.enable(gl.CULL_FACE);
     api.last = e.info || (e.info = { name: e.name, verts: e.near.n, tris: e.near.ni / 3, far: e.far ? e.far.n : 0 }); return true;
   }
-  Object.assign(api, { set, drop, draw, picture, sets, on, modelOf, pictured: () => !!(tex && tex.t), takes: () => false }); if (typeof window !== 'undefined') window.STRAND16 = api; return api;
+  Object.assign(api, { set, drop, draw, refine, picture, sets, on, modelOf, pictured: () => !!(tex && tex.t), takes: () => false }); if (typeof window !== 'undefined') window.STRAND16 = api; return api;
 })();

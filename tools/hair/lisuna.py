@@ -59,7 +59,7 @@ def locks(H, log=print):
             j = r.integers(12, 26); q = X[k][j:] + N[k][j:] * (.004 + .004 * r.random()) + B[k][j:] * (np.linspace(0, r.normal(0, .010), 48 - j)[:, None] + r.normal(0, .005)); strip(M, H, q, (.004, .012, .004), 3, 14, 3, roll=roll[k][j:], out=N[k][j:], layer=3, side=-sd, v=(.05, .988))
     # under them, hair lying flat on the scalp: what you see down the parting and between locks
     inside = lambda d: angles(d)[1] < H.hairline(angles(d)[0]) - 2.5 * DEG; q = spread(120, inside, 31, hi=1.72); sd = np.where(q[:, 0] * .1 * H.K > np.interp(q[:, 2] * .1, [-.034, .078], [PART[1], PART[0]]), 1., -1.); q[:, 0] += sd * .012; q = unit(q); flat = dict(o, thick=np.array([[0, .0008], [.03, .0018], [.6, .0030]]), skin=.0008); U, _, _ = trace(H, q, sd, flat, np.full(len(q), .105), 24)
-    for x in U: strip(M, H, x, (.022, .027, .018), r.choice([0, 1, 4]), 8, 3, bulge=.10, layer=0, side=r.choice([-1, 1]), v=(.0, .60)); strip(F, H, x, (.026, .030, .022), 4, 5, 3, bulge=.10, layer=0, v=(.0, .60))
+    for x in U: strip(M, H, x, (.022, .027, .018), r.choice([0, 1, 0]), 8, 3, bulge=.10, layer=0, side=r.choice([-1, 1]), v=(.0, .30, .99)); strip(F, H, x, (.026, .030, .022), 1, 5, 3, bulge=.10, layer=0, v=(.0, .30, .99))   # they end in points: at the neck nothing covers them (tips.py)
     return M, F, X, N, m
 
 

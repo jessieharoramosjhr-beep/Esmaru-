@@ -31,7 +31,7 @@
 const LISUNA_BODY = (() => {
   const api = { ready: false, error: null, draws: 0, meta: null, id: 'orig.lisuna' }, root = 'characters/lisuna/';
   const is = d => d && d.castId === api.id;
-  let data = null, prog = null, parts = null, face = null, hands = null, tex = null, empty = null, hairM = null, strands = 0;
+  let data = null, prog = null, parts = null, face = null, hands = null, tex = null, grain = null, empty = null, hairM = null, strands = 0;
   const poseMesh = new Map();
   function image(name) {
     return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(Error(name)); im.src = root + name; });
@@ -82,6 +82,7 @@ const LISUNA_BODY = (() => {
       if (fit) { hands = fit.hands; api.hands = fit.info; }
       gl.bindBuffer(E, eb); gl.bindBuffer(V, ab);
       const sharp = gl.getExtension('EXT_texture_filter_anisotropic'); tex = ims.map((im, i) => texture(im, i < 4 ? sharp : null)); empty = gl.createBuffer();
+      image('../people/skin-grain.jpg').then(im => { const t = texture(im, sharp), was = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.bindTexture(gl.TEXTURE_2D, t); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.REPEAT); gl.bindTexture(gl.TEXTURE_2D, was); grain = t; }).catch(e => { api.grainErr = String(e && e.message || e); });   /* the finest grain of skin; without it the pores of her face stand in, as before */
       if (typeof HAIR16 !== 'undefined') try { hairM = HAIR16.build(new Float32Array(hv), 8, data.parts.hair.vertices, data.origins); api.hairModel = hairM; } catch (e) { api.hairErr = String(e && e.message || e); }
       locks();
       api.origins = data.origins; api.ready = true;
@@ -247,8 +248,8 @@ const LISUNA_BODY = (() => {
       gl.vertexAttribPointer(a.aA, 4, gl.BYTE, true, 48, 28); gl.vertexAttribPointer(a.aB, 4, gl.BYTE, true, 48, 32); gl.vertexAttribPointer(a.aC, 4, gl.BYTE, true, 48, 36); gl.vertexAttribPointer(a.aK, 4, gl.UNSIGNED_BYTE, true, 48, 40); gl.vertexAttribPointer(a.aS, 4, gl.BYTE, true, 48, 44);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, armed ? p.ab : p.ib);
       if (!first) { gl.uniform1f(u.uKind, 0); gl.uniform1f(u.uRough, .5); gl.bindTexture(gl.TEXTURE_2D, tex[0]); gl.drawElements(gl.TRIANGLES, p.head, gl.UNSIGNED_SHORT, 0); }
-      gl.uniform1f(u.uKind, 1); gl.uniform1f(u.uRough, .5); gl.uniform1f(u.uSkin, api.skinDeep ?? 2.6); gl.bindTexture(gl.TEXTURE_2D, tex[2]); if (armed) { enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW); gl.vertexAttrib4f(a.aA, 0, 0, 0, 0); gl.vertexAttrib4f(a.aB, 0, 0, 0, 0); gl.vertexAttrib4f(a.aC, 0, 0, 0, 0); gl.vertexAttrib4f(a.aK, .30, 0, 1, 0); gl.vertexAttrib4f(a.aS, 0, 1, 0, -1);   /* the shade baked in her skin is that of arms hanging at her sides, by her hips: reaching out, they take the light the hands do */
-        gl.drawElements(gl.TRIANGLES, p.an, gl.UNSIGNED_SHORT, 0); } else gl.drawElements(gl.TRIANGLES, p.n - p.head, gl.UNSIGNED_SHORT, p.head * 2); gl.uniform1f(u.uSkin, 0);
+      gl.uniform1f(u.uKind, 1); gl.uniform1f(u.uRough, .5); gl.uniform1f(u.uSkin, api.skinDeep ?? 2.6); const fine = grain && u.uBody16 && dist < 4 && S.skin16 !== false; let old3 = null; if (fine) { gl.uniform4f(u.uBody16, 0, 1, api.grain ?? 1.9, 0); gl.uniform1i(u.uBrdT, 3); gl.activeTexture(gl.TEXTURE3); old3 = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.bindTexture(gl.TEXTURE_2D, grain); gl.activeTexture(gl.TEXTURE0); } gl.bindTexture(gl.TEXTURE_2D, tex[2]); if (armed) { enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW); gl.vertexAttrib4f(a.aA, 0, 0, 0, 0); gl.vertexAttrib4f(a.aB, 0, 0, 0, 0); gl.vertexAttrib4f(a.aC, 0, 0, 0, 0); gl.vertexAttrib4f(a.aK, .30, 0, 1, 0); gl.vertexAttrib4f(a.aS, 0, 1, 0, -1);   /* the shade baked in her skin is that of arms hanging at her sides, by her hips: reaching out, they take the light the hands do */
+        gl.drawElements(gl.TRIANGLES, p.an, gl.UNSIGNED_SHORT, 0); } else gl.drawElements(gl.TRIANGLES, p.n - p.head, gl.UNSIGNED_SHORT, p.head * 2); gl.uniform1f(u.uSkin, 0); if (fine) { gl.uniform4f(u.uBody16, 0, 1, 0, 0); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, old3); gl.activeTexture(gl.TEXTURE0); }
       if (!armed) {
       enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW); gl.vertexAttrib4f(a.aA, 0, 0, 0, 0); gl.vertexAttrib4f(a.aB, 0, 0, 0, 0); gl.vertexAttrib4f(a.aC, 0, 0, 0, 0); gl.vertexAttrib4f(a.aK, 0, 0, 1, 0); /* the last one marks the inside of the mouth: at 1 the whole dress was lit by how far open it was */ gl.vertexAttrib4f(a.aS, 0, 1, 0, -1);
       const lap = typeof SUPPERMAT16 !== 'undefined' ? SUPPERMAT16.lap(d, HU.bones) : null; if (lap) { const own = HU.bones; HU.bones = lap; try { rig97Upload(pr); } finally { HU.bones = own; } }   /* cross-legged, her skirt lies over her lap (055zzzzzw) */

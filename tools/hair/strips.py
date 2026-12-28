@@ -41,13 +41,14 @@ def along(x, a, r, bias):
 def strip(M, H, x, width, col, rows=20, across=5, bulge=.28, roll=0., out=None, lift=0., v=(.0, .988), layer=0., bias=.35, side=1., kind=HAIR, smooth=2., mass=0.):
     """one lock as a curved strip. width: (root, middle, tip) in metres; roll: lean of the strip about the lock, radians; out:
     which way is outward, at the points of x (the head's own way out if not given); mass: how much it is lit as part of the whole head
-    or beard and not as a strip of its own (short hair whose every strip catches the light by itself looks like scales)"""
+    or beard and not as a strip of its own (short hair whose every strip catches the light by itself looks like scales); v: from where
+    to where down the picture, or (start, halfway, end): a short lock that still has to end in points must reach the picture's end"""
     roll = np.full(rows, roll) if np.ndim(roll) == 0 else along(x, roll, rows, bias); out = None if out is None else along(x, out, rows, bias); x, t, L = resample(x, rows, bias); T = unit(np.gradient(x, axis=0)); c = H.C; o = x - c; low = S(.02, -.05, o[:, 1])[:, None]; o = unit(o * np.concatenate([np.ones_like(low), 1 - low, np.ones_like(low)], 1)) if out is None else out
     if smooth: o = gaussian_filter1d(o, smooth, axis=0, mode='nearest')
     N = unit(o - T * dot(o, T)); N0 = N; B = np.cross(T, N); a = roll[:, None]; N, B = N * np.cos(a) + B * np.sin(a), B * np.cos(a) - N * np.sin(a)
     w = np.interp(t, [0, .04, .30, .70, 1], [width[0], mix(width[0], width[1], .35), width[1], mix(width[1], width[2], .35), width[2]]); u = np.linspace(-1, 1, across)
     P = x[:, None] + B[:, None] * (u[None, :, None] * w[:, None, None] * .5) + N[:, None] * ((1 - u[None, :, None] ** 2) * bulge * w[:, None, None] * .5 + lift - bulge * .25 * w[:, None, None]); Nn = unit((N * (1 - mass) + N0 * mass)[:, None] + B[:, None] * (u[None, :, None] * bulge * 1.7 * (1 - mass)))
-    U = (col + .02 + .96 * (u * side * .5 + .5)) / COLS; M.add(P, np.broadcast_to(T[:, None], P.shape), Nn, np.broadcast_to(U, P.shape[:2]), np.broadcast_to((v[0] + (v[1] - v[0]) * t)[:, None], P.shape[:2]), t[:, None], grid(rows, across), kind=kind, layer=layer); return L
+    U = (col + .02 + .96 * (u * side * .5 + .5)) / COLS; M.add(P, np.broadcast_to(T[:, None], P.shape), Nn, np.broadcast_to(U, P.shape[:2]), np.broadcast_to((v[0] + (v[1] - v[0]) * t if len(v) == 2 else np.interp(t, [0, .5, 1], v))[:, None], P.shape[:2]), t[:, None], grid(rows, across), kind=kind, layer=layer); return L
 
 
 def wire(M, x, half, rows=6, out=None, H=None, layer=9., bias=0.):
