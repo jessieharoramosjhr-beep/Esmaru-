@@ -29,7 +29,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     window.__clearWay=(right,front)=>{let n=0;for(let i=0;i<8;i++){const a=i*Math.PI/4,x=P.x+Math.cos(P.yaw)*right-Math.sin(P.yaw)*front+Math.cos(a)*1.2,z=P.z-Math.sin(P.yaw)*right-Math.cos(P.yaw)*front+Math.sin(a)*1.2,y=surfaceY(x,z);if(!lawLOS(P.x,P.y+1.5,P.z,x,y+.5,z)||HH.placeSound16.cut&&HH.placeSound16.cut(x,y,z))n++}return n};
     /* turn to where the three open places are open; remember a place that something really stands before */
     let best=1e9,to=[P.x,P.z,P.yaw];window.__wall=null;const x0=P.x,z0=P.z;
-    for(let r=0;r<=80&&best;r+=5)for(let k=0;k<(r?12:1)&&best;k++){const a=k*Math.PI/6+r,x=x0+Math.sin(a)*r,z=z0+Math.cos(a)*r,y=surfaceY(x,z);if(!(y>SEA+1.5)||waterAt(x,y+.3,z))continue;P.x=x;P.z=z;P.y=y+.02;
+    for(let r=0;r<=240&&best;r+=5)for(let k=0;k<(r?12:1)&&best;k++){const a=k*Math.PI/6+r,x=x0+Math.sin(a)*r,z=z0+Math.cos(a)*r,y=surfaceY(x,z);if(!(y>SEA+1.5)||waterAt(x,y+.3,z))continue;P.x=x;P.z=z;P.y=y+.02;
       for(let i=0;i<16&&best;i++){P.yaw=i*Math.PI/8;const n=__clearWay(7,3)+__clearWay(-7,-3)+__clearWay(0,24);if(n<best){best=n;to=[x,z,P.yaw]}}}
     P.x=to[0];P.z=to[1];P.y=surfaceY(P.x,P.z)+.02;P.vx=P.vy=P.vz=0;P.yaw=to[2];window.__best=best;
     for(let i=0;i<72&&!__wall;i++){const a=i*Math.PI/12,d=6+Math.floor(i/24)*5,q=[Math.sin(a)*d,Math.cos(a)*d];if(__clearWay(...q)===8)__wall=q}return 1})()`);
