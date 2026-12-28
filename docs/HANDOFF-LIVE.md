@@ -4,6 +4,14 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## Taking Aulinai home, 28 Dec: BUILT on a side branch, NOT on main (the song waits for Jessie's yes)
+Work sheet row 59. Branch `claude/magical-goldberg-t1gneo`. Jessie, 28 Dec: "You pick what you think is best for both, and begin, make a song to convey the emotion", then "Send me the music for approval before it's pushed to main". **So nothing of this branch goes to `main` before Jessie has said yes to the song and to one of its two mixes.**
+- **What it does and where it comes from:** [GOING-HOME.md](GOING-HOME.md). The song: [LAST-LINE-SONG.md](LAST-LINE-SONG.md); the game plays the mix without her voice (`G.voice = false` in `055zzzzzzz3`) until Jessie chooses.
+- **Files:** `055zzzzzzz3-going-home.js` (the shared part), `055zzzzzzz4-going-home-played.js` (each scene), `tests/going-home.cjs` with its parts.
+- **Tests:** PART=home, alone, shore, asha, save all pass on the virtual pad, island 36366325; pictures in `qa/going-home`, looked at. Not played on a real phone or a real pad, and nobody has listened to the song in the game.
+- **Not built:** the strip of red wool off Gil's sleeve in Aulinai's hand (his model needs a mended sleeve first), and Lisuna's hoarse voice that evening.
+- **Good to know:** a scene on the black sand at dusk is nearly black without a light of its own; Asha's lamp (`aulin`) is that light. `M.swept` in ROOTED16 (055zzzzzs) keeps a round patch free of plants for a scene. The stone skin (055zzzzz1) goes by the mesh's name: begin it with `rock82`.
+
 ## Daylight photorealism, 28 Dec: GRASS BUILT (1.14.23), skin and hair PAUSED on a side branch
 Jessie, 28 Dec: "fix the photorealism". Work sheet row 51. Skin, hair and outlines are on `gameplay/daylight-51`, not in the game: [DAYLIGHT-51.md](DAYLIGHT-51.md).
 - **Grass:** `055zzzzzzw-sward.js` (SWARD16, `HH.sward16`) stands tufts round the lens; the leaf shader (`055zzzzz5`, `uPk9.w>0`) sinks them at the rim and lays their foot along the slope, which is packed in `iB.w`; the ground shader (`038`, just after `g9grass`) darkens the ground between them and breaks up the far field. Tune with `SWARD16.h`, `.w`, `.t`; `SWARD16.on=false` shows the ground without it. Sources, cost, gaps: `docs/VILLAGE-REALISM.md`, "Grass". Test: `tests/sward.cjs`, all pass, 28 Dec, pictures looked at. Not tried on a real phone.
