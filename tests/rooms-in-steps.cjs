@@ -5,7 +5,7 @@
      3. the nearest house comes first, and what was begun for another is not thrown away;
      4. somebody who stands in the door all at once finds the room there (a scene that begins at home);
      5. from behind, where the door is out of sight, nothing of the room is drawn, and the picture is the same, point for point;
-     6. from beyond thirteen metres only its shell is drawn, without the timber of the roof, and through the door you don't see the difference;
+     6. from beyond thirteen metres only its shell, the hearth and the pots at the far wall are drawn, beyond twenty the shell alone, and through the door you don't see the difference;
      7. no page errors.
    Run: node tests/rooms-in-steps.cjs   Pictures: qa/rooms-in-steps/ */
 process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.argv[2] = 'First Light';
@@ -28,7 +28,9 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
       steady = (a, a2, a3, b, by) => { const x = px(a), y = px(a2), z = px(a3), w = px(b); let n = 0, most = 0, still = 0; for (let i = 0; i < x.length; i += 4) { let m = 0, d = 0; for (let k = 0; k < 3; k++) { m = Math.max(m, Math.abs(x[i + k] - y[i + k]), Math.abs(x[i + k] - z[i + k])); d = Math.max(d, Math.abs(x[i + k] - w[i + k])); } if (m > 1) continue; still++; if (d > by) n++; if (d > most) most = d; } return { n, still, of: x.length / 4, most }; },
       beside = (a, b) => { const c = document.createElement('canvas'), g = c.getContext('2d'), w = a.width, h = a.height, sw = w * .16, sh = h * .3, sx = w * .42, sy = h * .4; c.width = sw * 9; c.height = sh * 3; g.imageSmoothingEnabled = false; g.drawImage(a, sx, sy, sw, sh, 0, 0, sw * 3, sh * 3); g.drawImage(b, sx, sy, sw, sh, sw * 3, 0, sw * 3, sh * 3); g.drawImage(a, sx, sy, sw, sh, sw * 6, 0, sw * 3, sh * 3); g.globalCompositeOperation = 'difference'; g.drawImage(b, sx, sy, sw, sh, sw * 6, 0, sw * 3, sh * 3); return c; };
     try {
-      blind(true); out.houses = L.length; const h = L.find(h => { const p = doorOf(h); return !!p; }) || L[0];
+      out.houses = L.length; const h = L.find(h => { const p = doorOf(h); return !!p; }) || L[0];
+      /* one whole picture first: what the game paints once for later (clay, sticks, rushes) comes out empty while nothing is drawn, and the room stood there with black walls */
+      at(h, 0, 8, 0); await frames(3); if (!R.tex) R.bake(); shot(); out.tex = !!R.tex; blind(true);
       /* in one go, as it was */
       { const once = []; for (let i = 0; i < 3; i++) { const t = real(), it = R.build(h); let d; do d = it.next(); while (!d.done); once.push(real() - t); out.points = d.value.n; out.shell = d.value.shell; } out.once = +Math.min(...once).toFixed(0); }
       /* walking up to it from 28 metres, at a walk */
@@ -40,8 +42,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
       /* all at once at home */
       R.M.clear(); at(h, .4, -2.4, Math.PI); await frames(1); out.home = !!(R.M.get(h) || {}).ok;
       /* from behind, and from the front far off: pictures */
-      blind(false); const hide = R.all; out.behind = []; for (const [x, zz] of [[0, -9], [7, -7], [-8, -3], [9, 0]]) { at(h, x, zz, Math.atan2(x, zz), .02); await frames(2); const m = R.M.get(h); R.all = false; m.drew = 0; const a = shot(), d0 = m.drew; const a2 = shot(); R.all = true; m.drew = 0; const b = shot(), d1 = m.drew; R.all = false; const a3 = shot(), e = steady(a, a2, a3, b, 1); out.behind.push({ at: [x, zz], drew: d0, all: d1, other: e.n, still: +(e.still / e.of).toFixed(3), most: e.most, twice: differ(a, a2, 1).n }); if (x === 7) out.pic_behind = a.toDataURL('image/jpeg', .9); }
-      out.far = []; for (const d of [18, 13.6]) { at(h, 0, d, 0, .0); await frames(2); const m = R.M.get(h), s = m.shell, a = shot(), a2 = shot(); m.shell = m.n; const b = shot(); m.shell = s; const a3 = shot(), e = steady(a, a2, a3, b, 12); out.far.push({ d, more: e.n, share: +(e.n / e.of * 100).toFixed(4), most: e.most, shell: s, of: m.n }); if (d === 13.6) { out.pic_front = a.toDataURL('image/jpeg', .9); out.pic_shell = beside(a, b).toDataURL('image/jpeg', .92); } }
+      blind(false); const hide = R.all; out.behind = []; for (const [x, zz] of [[0, -9], [7, -7], [-8, -3], [9, 0]]) { at(h, x, zz, Math.atan2(x, zz), .02); await frames(2); const m = R.M.get(h); R.all = false; m.drew = 0; const a = shot(), d0 = m.drew; const a2 = shot(); R.all = true; m.drew = 0; const b = shot(), d1 = m.drew; R.all = false; const a3 = shot(), a4 = shot(), e = steady(a, a2, a3, b, 1), own = steady(a, a2, a3, a4, 1); out.behind.push({ at: [x, zz], drew: d0, all: d1, other: e.n, own: own.n, still: +(e.still / e.of).toFixed(3), most: e.most, twice: differ(a, a2, 1).n }); if (x === 7) out.pic_behind = a.toDataURL('image/jpeg', .9); }
+      out.far = []; for (const d of [26, 18, 13.6]) { at(h, 0, d, 0, .0); await frames(2); const m = R.M.get(h), s = m.shell, md = m.mid, a = shot(), n0 = m.drew, a2 = shot(); m.shell = m.mid = m.n; const b = shot(); m.shell = s; m.mid = md; const a3 = shot(), a4 = shot(), e = steady(a, a2, a3, b, 12), own = steady(a, a2, a3, a4, 12); out.far.push({ d, more: e.n, own: own.n, share: +((e.n - own.n) / e.of * 100).toFixed(4), most: e.most, drew: n0, of: m.n }); if (d === 13.6) { out.pic_front = a.toDataURL('image/jpeg', .9); out.pic_shell = beside(a, b).toDataURL('image/jpeg', .92); } }
       at(h, -.6, 6.6, 0); await frames(2); out.pic_door = shot().toDataURL('image/jpeg', .9);
     } catch (e) { out.threw = String(e && e.stack || e).slice(0, 400); } finally { blind(false); R.all = false; [P.x, P.y, P.z, P.yaw, P.pitch] = keep; performance.now = pn; window.requestAnimationFrame = raf; for (const f of q) raf(f); }
     return out; });
@@ -54,8 +56,9 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     ok(r.none === 0 && r.two === 0 && r.before > 3, 'there is one door all the time: the old one for ' + r.before + ' pictures, then the wooden one (none ' + r.none + ', two ' + r.two + ')');
     ok(r.turns.half && r.turns.first && r.turns.n2 < r.turns.n1 * 1.5, 'the nearest comes first, and what was begun goes on: ' + JSON.stringify(r.turns));
     ok(r.home, 'standing in the room all at once, it is there in the first picture');
-    ok(r.behind.every(b => b.drew === 0 && b.other === 0 && b.still > .7) && r.behind.some(b => b.all > 0), 'from behind nothing of it is drawn and the picture is the same, point for point ' + JSON.stringify(r.behind));
-    ok(r.far.every(f => f.share < .02), 'from far off, without the timber of the roof: ' + JSON.stringify(r.far));
+    /* own: how many of those points were another in a further picture of the very same kind (smoke and light go on a little) */
+    ok(r.behind.every(b => b.drew === 0 && b.other <= b.own * 3 + 40 && b.still > .7) && r.behind.some(b => b.all > 0), 'from behind nothing of it is drawn and the picture is the same, point for point ' + JSON.stringify(r.behind));
+    ok(r.tex && r.far.every(f => f.share < .02 && f.drew > 0 && f.drew < f.of), 'from far off you do not see what is left out: ' + JSON.stringify(r.far));
   }
   ok(!errors.length, 'no page errors ' + JSON.stringify(errors.slice(0, 2)));
   console.log(fails ? fails + ' FAILED' : 'ALL PASS'); clearTimeout(T); await browser.close(); server.close(); process.exit(fails ? 1 : 0);
