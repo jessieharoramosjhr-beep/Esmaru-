@@ -16,7 +16,7 @@
    ===================================================================================================================== */
 const PEOPLE16 = (() => {
   const LS = LEADSKIN16, api = { on: true, err: null, draws: 0, far: 0, last: null, sets: new Map() }, root = 'characters/people/';
-  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen', 'aulinai', 'aulinai-before', 'gil', 'arkaitz', 'samuel', 'battista', 'ines', 'diego', 'fray-tomas']); api.own = OWN;
+  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen', 'aulinai', 'aulinai-before', 'gil', 'arkaitz', 'samuel', 'battista', 'ines', 'diego', 'fray-tomas', 'avela', 'ralena-sister', 'sisters-husband', 'raider']); api.own = OWN;
   /* Drawn as broad as they are made. The world draws everybody 7 % narrower (006, `_hsc`, since v25), and whoever was made before 26 Dec 2026 was judged with that. The ship's company after Gil was sculpted at true width, like Mateo
      (055zzz7l does the same for him). It holds for the old figure far off too, so nobody changes width at the distance where the models change */
   const BROAD = new Set(['arkaitz', 'samuel', 'battista', 'ines', 'diego', 'fray-tomas']); api.broad = BROAD;
@@ -89,7 +89,7 @@ const PEOPLE16 = (() => {
      for as long as her act lasts. If they are still on their way when a scene opens, it stays dark a moment longer: nobody is
      seen to change face in front of her. Nine seconds at most; then the scene goes on with whoever is there. */
   /* LATER: met only once supper is under way (Ralena at thirty-two, in her memory of the raid; Aulinai at the edge of the firelight, close enough to touch a moment later): last in the queue, no scene waits for her */
-  const CAST = ['mira-vale', 'asha-wren', 'ivo-reed', 'dara-wren', 'oren-clay'], LATER = ['ralena-young', 'aulinai'], hairOf = n => typeof STRAND16 !== 'undefined' ? STRAND16.sets.get(n) : null; let coming = null;
+  const CAST = ['mira-vale', 'asha-wren', 'ivo-reed', 'dara-wren', 'oren-clay'], LATER = ['ralena-young', 'avela', 'ralena-sister', 'sisters-husband', 'raider', 'aulinai'], hairOf = n => typeof STRAND16 !== 'undefined' ? STRAND16.sets.get(n) : null; let coming = null;
   const here = n => { const e = api.sets.get(n), h = hairOf(n); return !!e && (e.state === 1 || e.state === -1) && (!h || h.state !== 0); }, wanted = () => api.on && S.people16 !== false;
   api.cast = CAST; api.ready = () => !wanted() || CAST.every(here);
   api.preload = function () {
