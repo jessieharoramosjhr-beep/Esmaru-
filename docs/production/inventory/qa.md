@@ -221,9 +221,9 @@
 | [qa/dragon-tree/1-from-the-vale.png](../../../qa/dragon-tree/1-from-the-vale.png) | 1416333 |
 | [qa/dragon-tree/2-under-the-crown.png](../../../qa/dragon-tree/2-under-the-crown.png) | 1322259 |
 | [qa/dragon-tree/3-far.png](../../../qa/dragon-tree/3-far.png) | 1450484 |
-| [qa/eagle-eye/1-level-I.png](../../../qa/eagle-eye/1-level-I.png) | 1209981 |
-| [qa/eagle-eye/2-level-II-plants.png](../../../qa/eagle-eye/2-level-II-plants.png) | 1219517 |
-| [qa/eagle-eye/3-level-III-trail.png](../../../qa/eagle-eye/3-level-III-trail.png) | 1395763 |
+| [qa/eagle-eye/1-level-I.png](../../../qa/eagle-eye/1-level-I.png) | 1187932 |
+| [qa/eagle-eye/2-level-II-plants.png](../../../qa/eagle-eye/2-level-II-plants.png) | 1118354 |
+| [qa/eagle-eye/3-level-III-trail.png](../../../qa/eagle-eye/3-level-III-trail.png) | 1182068 |
 | [qa/first-touch/1-tap-to-begin.png](../../../qa/first-touch/1-tap-to-begin.png) | 472549 |
 | [qa/first-touch/2-title.png](../../../qa/first-touch/2-title.png) | 425489 |
 | [qa/first-touch/2b-tap-for-sound.png](../../../qa/first-touch/2b-tap-for-sound.png) | 422356 |
@@ -702,7 +702,7 @@
 | [qa/sisters-wood/iphone-S03.png](../../../qa/sisters-wood/iphone-S03.png) | 2545892 |
 | [qa/sisters-wood/iphone-S07.png](../../../qa/sisters-wood/iphone-S07.png) | 2685111 |
 | [qa/sisters-wood/iphone-S12.png](../../../qa/sisters-wood/iphone-S12.png) | 2602746 |
-| [qa/smooth-frame/1-playing.png](../../../qa/smooth-frame/1-playing.png) | 1231211 |
+| [qa/smooth-frame/1-playing.png](../../../qa/smooth-frame/1-playing.png) | 1141694 |
 | [qa/spoken-pages/0-1-lamp-ralena_home_01.png](../../../qa/spoken-pages/0-1-lamp-ralena_home_01.png) | 695439 |
 | [qa/spoken-pages/0-2-missing-ralena_home_03.png](../../../qa/spoken-pages/0-2-missing-ralena_home_03.png) | 688127 |
 | [qa/spoken-pages/0-3-answer-ralena_home_05.png](../../../qa/spoken-pages/0-3-answer-ralena_home_05.png) | 759174 |
@@ -753,10 +753,10 @@
 | [qa/story-start/2-b-skips-the-film.jpg](../../../qa/story-start/2-b-skips-the-film.jpg) | 115613 |
 | [qa/story-start/3-continue.jpg](../../../qa/story-start/3-continue.jpg) | 121290 |
 | [qa/story-start/4-touch.jpg](../../../qa/story-start/4-touch.jpg) | 53673 |
-| [qa/story/1-canoe-panel.png](../../../qa/story/1-canoe-panel.png) | 1297205 |
-| [qa/story/2-what-we-came-for.png](../../../qa/story/2-what-we-came-for.png) | 1046854 |
-| [qa/story/4-after.png](../../../qa/story/4-after.png) | 1119519 |
-| [qa/story/5-title.png](../../../qa/story/5-title.png) | 1225603 |
+| [qa/story/1-canoe-panel.png](../../../qa/story/1-canoe-panel.png) | 1089926 |
+| [qa/story/2-what-we-came-for.png](../../../qa/story/2-what-we-came-for.png) | 784189 |
+| [qa/story/4-after.png](../../../qa/story/4-after.png) | 1112353 |
+| [qa/story/5-title.png](../../../qa/story/5-title.png) | 967128 |
 | [qa/story/8-ford.png](../../../qa/story/8-ford.png) | 264110 |
 | [qa/stride/stride-people.jpg](../../../qa/stride/stride-people.jpg) | 528916 |
 | [qa/stride/stride-player.jpg](../../../qa/stride/stride-player.jpg) | 618938 |

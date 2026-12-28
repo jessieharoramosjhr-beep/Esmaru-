@@ -202,3 +202,5 @@ The live tool placed Mateo, Lisuna and Mira Vale in the same frame. They use the
 **2026-12-28 06:09 UTC** · gameplay/light-53 from 965ee6d · Build, shader and group shots done. Mesa run after a SwiftShader timeout. Passed skin, fire, fog, sun, eye, story, eagle-eye. Unsuccessful shade, lisuna-night, night-eyes. Running smooth-frame since 06:09:01 UTC. Next, dragon-tree.
 
 **2026-12-28 06:12 UTC** · gameplay/light-53 from 2e3e9dd · Build, shader and group shots done. Mesa run after a SwiftShader timeout. Passed skin, fire, fog, sun, eye, story, eagle-eye, smooth-frame. Unsuccessful shade, lisuna-night, night-eyes. Running dragon-tree since 06:12:31 UTC. Next, review and document results.
+
+**2026-12-28 06:14 UTC** · gameplay/light-53 from 721974e · Story, eagle-eye and smooth-frame passed with no page errors. Checked the story, vision and frame screenshots. Dragon-tree running, followed by the optimized shade timing check. Night failures documented above.

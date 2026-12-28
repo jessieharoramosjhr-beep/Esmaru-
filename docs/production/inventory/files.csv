@@ -53,7 +53,7 @@ docs/KILL-MEMORY.md,docs,9614,e496ead6b11f1578c6ed470074ee6376f6cbf538
 docs/LANDING-CRAWL.md,docs,33271,50ca585146706933f627f0bc422e87a85396807d
 docs/LANGUAGE-CHECKERS.md,docs,11548,c81f5f24061addfc8fdcf7ff295b6a62ad6f116c
 docs/LEADS-LOOK.md,docs,11712,b8848ab25403b5c98b94b4bd2a2da0ecd3b6d660
-docs/LIGHT-IN-SHADE.md,docs,19050,7449d700f9c464c8766041d64b4e1417218cde7e
+docs/LIGHT-IN-SHADE.md,docs,20507,15dac033e00130c8fc9c5d8f0b159fc08181c9e1
 docs/LIGHT.md,docs,14930,0ca938bdb447dcc2c59c569903471208e9f98a19
 docs/LISUNA-BODY-MEMORY.md,docs,11046,aaf44fb47cea2f2bed3250c4fc564a5efa28a5fa
 docs/LISUNA-BODY.md,docs,6518,8ca1f5aee6b54c534ce5b32740bc50e95a25ae23
@@ -342,7 +342,7 @@ docs/scripts/open/feet-to-the-sea/Esmaru_Feet_to_the_Sea_Playable_Scene_and_Voic
 docs/scripts/open/feet-to-the-sea/README.md,docs/scripts,2123,4e901b5aced46cf3e3af7cf7e29f11bdd2ebf900
 docs/scripts/open/feet-to-the-sea/dialogue.md,docs/scripts,7783,72f982d2e3aa3fa864899e24525ce169600d0d3a
 docs/scripts/open/feet-to-the-sea/elevenlabs.md,docs/scripts,20027,e3009bd3ecbe07b3c1c11c8b29bbc7ee59b9065c
-docs/unfinished-work.md,docs,28216,19375cacaa5eb6b901afe71c887d4e15002b5c23
+docs/unfinished-work.md,docs,28210,1d24cd894df08b98cb0a01625194bda329c96c07
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
 game/audio/READ-ME.txt,game/audio,680,71571d15471c92dc8662b088adc783691a3705e8
 game/audio/amb/MANIFEST.json,game/audio/amb,17279,48549f1831865352721cb38a1ab4a3ccdf040efb
@@ -1426,9 +1426,9 @@ qa/dev-tools/5-after-jump.png,qa,1268495,5ae41024adac3b53940854288f41e1c700952ab
 qa/dragon-tree/1-from-the-vale.png,qa,1416333,16df1ce9eac87c460e1ad3fef9a88fb26a6dee72
 qa/dragon-tree/2-under-the-crown.png,qa,1322259,0198419b88357c9af1237a00ffa6142bf20b55ce
 qa/dragon-tree/3-far.png,qa,1450484,634e5bb7bc038340642a684a0c0e73ba1cff7b3b
-qa/eagle-eye/1-level-I.png,qa,1209981,f01fc4422ac20ebdf43596ec8a2c934f69fc3d33
-qa/eagle-eye/2-level-II-plants.png,qa,1219517,3287765bbed128e780fe31f6b8ae75db7d617eb9
-qa/eagle-eye/3-level-III-trail.png,qa,1395763,269fbeb73cbf3cf4dbdb42cd1cda872a995b79b5
+qa/eagle-eye/1-level-I.png,qa,1187932,802f89b16118ccf4f9a288584c75314adab5a673
+qa/eagle-eye/2-level-II-plants.png,qa,1118354,d3f1141988c83e8649f2256712776689f63b5c5a
+qa/eagle-eye/3-level-III-trail.png,qa,1182068,3d17df2d68a93373162edb44d6a22ea5e7185743
 qa/first-touch/1-tap-to-begin.png,qa,472549,85f9cfbcc51282b764702c245d076eca01592814
 qa/first-touch/2-title.png,qa,425489,864bb7c2131d1d3d71fe56f7dad1104524c223db
 qa/first-touch/2b-tap-for-sound.png,qa,422356,030e7b13701f4ef37dbd2e632b9c7c779c8e7a53
@@ -1907,7 +1907,7 @@ qa/sisters-wood/S12.png,qa,892015,1818a281b5af70ccfb63ed8d8342cfa6f063f905
 qa/sisters-wood/iphone-S03.png,qa,2545892,ff1ad4bdca4b141ebaf4e001b9590c7f3e277c8e
 qa/sisters-wood/iphone-S07.png,qa,2685111,16cf3b741c0984b60c06a9bc87bcf7cf15e355ff
 qa/sisters-wood/iphone-S12.png,qa,2602746,a4042e7ec45e26afd453735cd8b99c7c19cee75d
-qa/smooth-frame/1-playing.png,qa,1231211,2954bb1c4016d93cbe463c04bfe21264b08638b1
+qa/smooth-frame/1-playing.png,qa,1141694,f1ed85e7ce8e7d6c80a95afc11508cbb61834b25
 qa/spoken-pages/0-1-lamp-ralena_home_01.png,qa,695439,54fe7765e72310933e14deeecc83b2f764a4432a
 qa/spoken-pages/0-2-missing-ralena_home_03.png,qa,688127,a22de2f6704727fa93c3c9b99b90e532ac187dde
 qa/spoken-pages/0-3-answer-ralena_home_05.png,qa,759174,d2a10eb7187ff709fef4d01d01ef22b899a1f6a2
@@ -1958,10 +1958,10 @@ qa/story-start/1-film.jpg,qa,36793,3ca7bf3ff65de0a4a0a59d191516a0b77d390ac1
 qa/story-start/2-b-skips-the-film.jpg,qa,115613,131cf5402401b9b76e07219707709ab60f974b8d
 qa/story-start/3-continue.jpg,qa,121290,50c18df5e6dfe6b32c6afa6d5e41dde673e9ed58
 qa/story-start/4-touch.jpg,qa,53673,3d896a31cc9f6800013e30d370d5bf9f3c15f267
-qa/story/1-canoe-panel.png,qa,1297205,e67948a587d9374e49b663df7694435f290af606
-qa/story/2-what-we-came-for.png,qa,1046854,48a29c7b14e80793f3772039527162ccb6ccbf66
-qa/story/4-after.png,qa,1119519,ca6738a2854a665fedda3b56833014d371eab515
-qa/story/5-title.png,qa,1225603,2cdb048cc277d9fe599bdd6d1dbd2c198cff7586
+qa/story/1-canoe-panel.png,qa,1089926,fab5a166b47f8a72941eb27d28e10c77b04667f1
+qa/story/2-what-we-came-for.png,qa,784189,9ed610c617c48ba8e266b6d60315172f4189d986
+qa/story/4-after.png,qa,1112353,a233ca636b38cd2df62c23c525a524332752fea8
+qa/story/5-title.png,qa,967128,e9f4e6771f95fad25eb95dc60fec2a33aeb6c41f
 qa/story/8-ford.png,qa,264110,90991512e4660accfa74244479dbf9693cc52562
 qa/stride/stride-people.jpg,qa,528916,c1b6ae1bbfe78ff5995e2a2bc9be08498a256baf
 qa/stride/stride-player.jpg,qa,618938,f9e53aca560b35365bf4cf5484d823e7b218db5f
