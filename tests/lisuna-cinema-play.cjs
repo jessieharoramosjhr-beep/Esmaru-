@@ -540,6 +540,8 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         console.log('drawn at the pen',t.drawn,'canvas',t.canvas,'slots',JSON.stringify(t.slots));
         assert.ok(t.slots.some(s=>s[0]==='Oren Clay'&&s[1]==='white'),'Oren is white');
         assert.ok(t.drawn.caps>0,'an outline was drawn');
+        // whatever lies over the picture (a loading curtain on this slow machine) has to be gone first: a black picture proves nothing about the look
+        {const over=()=>page.evaluate(()=>document.elementsFromPoint(innerWidth/2,innerHeight*.887).slice(0,4).map(e=>e.tagName+'#'+e.id+'.'+String(e.className).slice(0,40)+' '+getComputedStyle(e).backgroundColor+' '+getComputedStyle(e).opacity));console.log('over the picture',await over())}
         await shot('eye-oren');
         assert.ok(await page.evaluate(()=>document.body.classList.contains('stalk16')),'the world is muted');
         for(let i=0;i<120&&(await T()).on;i++)await page.waitForTimeout(400);   /* 14 real seconds (one Eye, 28 Dec 2026) */
@@ -550,16 +552,17 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         await page.waitForFunction(()=>__fix111.ev('!!HH.openHunt16.trace()?.band'),null,{timeout:10000});
         // 22 m from the nearest goat with no trunk between, eyes on it.
         // A goat still on the slope, from downwind first (so it does not smell her and go), then round it.
-        const standBy=()=>J(`(()=>{const g=HH.openHunt16.debug().band.goats.find(e=>!e.dead&&!e.hidden&&!e.kill16);if(!g)return null;
+        const standBy=()=>J(`(()=>{for(const g of HH.openHunt16.debug().band.goats.filter(e=>!e.dead&&!e.hidden&&!e.kill16)){
           const W=WEB16.W,a0=Math.atan2(-Math.sin(W.dirFrom),Math.cos(W.dirFrom));
           for(const R of [22,16,12])for(const da of [0,.4,-.4,.8,-.8,1.2,-1.2,1.6,-1.6,2,-2,2.4,-2.4,2.8,-2.8]){const o=a0+da,x=g.x+Math.sin(o)*R,z=g.z+Math.cos(o)*R,y=c117Gy(x,z)+.02;
             if(Math.abs(y-g.y)>5||lisunaTrunkBetween(x,z,g.x,g.z)||lisunaGrowthBetween(x,y+1.6,z,g.x,g.y+.4,g.z))continue;
             let rise=false;for(let u=.1;u<.95;u+=.1){if(c117Gy(x+(g.x-x)*u,z+(g.z-z)*u)>y+1.6+(g.y+.4-y-1.6)*u-.15){rise=true;break}}if(rise)continue;
-            P.x=x;P.z=z;P.y=y;P.vx=P.vz=0;P.yaw=Math.atan2(-(g.x-x),-(g.z-z));P.pitch=Math.atan2(g.y+.3-(y+1.6),R);return [R,+o.toFixed(2)]}return null})()`);
+            P.x=x;P.z=z;P.y=y;P.vx=P.vz=0;P.yaw=Math.atan2(-(g.x-x),-(g.z-z));P.pitch=Math.atan2(g.y+.3-(y+1.6),R);return [R,+o.toFixed(2)]}}return null})()`);
         console.log('stand',await standBy());
         // Let them graze a while so they leave prints, then walk her a few steps nearer to stir them.
         await page.waitForTimeout(9000);
-        console.log('stand again',await standBy());await page.waitForTimeout(300);
+        /* the band moves while it grazes: look on, at every goat, until one stands free of trunk, bush and rise */
+        {let at=null;for(let i=0;i<20&&!(at=await standBy());i++)await page.waitForTimeout(1500);console.log('stand again',at);assert.ok(at,'a goat stands in plain sight within half a minute')}await page.waitForTimeout(300);
         await chord();await page.waitForTimeout(1500);await paint();await paint();
         t=await T();console.log('eye at the goats',JSON.stringify(t));
         console.log('why',await J('HH.stalkEye16.why()'));
