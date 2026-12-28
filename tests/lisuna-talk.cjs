@@ -99,6 +99,17 @@ const text=w=>w.T.debug()?.cur?.[1];
   assert.equal(w.T.coda('ending',w.story),'','no lie, nothing for Ralena');
   console.log('PASS the long way home: Aulinai, keyboard answer');
 }
+// 3c. She found Aulinai first and sang her the last line (055zzzzzzk): Asha asks for the promise, and there is a third answer.
+for(const [strand,line] of [['cape',/Promise me/],['home',/Nobody gets the last line/]]){
+  const w=world();Object.assign(w.story,{strandSong:true,strand});w.live.pal.z=1;w.travel('longway');
+  assert.ok(until(w,()=>w.T.debug().ask==='sang',60),'the third answer opens: '+strand);
+  assert.match(w.T.shown.at(-1)[2],line);assert.equal(w.T.shown.some(l=>/If you ever see her/.test(l[2])),strand!=='home','nobody who stood at the wall says "if you ever see her"');
+  w.pad.buttons[2].pressed=true;w.tick(.1);w.pad.buttons[2].pressed=false;
+  assert.ok(until(w,()=>text(w)==='I already did, Asha.'),'Lisuna says it');
+  assert.ok(until(w,()=>text(w)==='Then you know what it’s for.'),'and Asha knows');
+  w.finish();assert.ok(w.memories.some(m=>m[0]==='Asha Wren'&&/sang Aulinai the last line/.test(m[2])),'Asha remembers it');
+}
+console.log('PASS the third answer: “I already did, Asha.”');
 // 3b. Played on seed 905357006: the walk to the wide path ends before Asha's question opens. The talk carries across the
 // join (her question is still open on the long way), and at Asha's door an open question holds the arrival.
 {

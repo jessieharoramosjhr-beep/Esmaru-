@@ -12,7 +12,7 @@
 
    Research (docs/VILLAGE-REALISM.md): [S] houses of the time were round or oval, of dry unhewn stone, half sunk, with a roof of
    beams under earth. [S] the island's rock is dark basalt, full of gas holes. [G] how much lichen and how dry the turf. */
-const SKIN16 = { miss: [], done: {}, loc: null, STONE: /^(rock82|cairn835|spiral834)/, OLD: /^dragold82/, SAND: /^home16pit/ };
+const SKIN16 = { miss: [], done: {}, loc: null, STONE: /^(rock82|cairn835|spiral834)/, OLD: /^dragold82/, SAND: /^home16(pit|heap)/ };
 const SKIN16_WORDS = `
 vec3 gSk=vec3(0.);float gSkO=1.;
 /* a stone: its colour, how open its cracks are, and the leaning of its broken face */
