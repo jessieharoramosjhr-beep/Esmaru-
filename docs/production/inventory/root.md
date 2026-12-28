@@ -4,7 +4,7 @@
 
 | Path | Bytes |
 |---|---:|
-| [.gitignore](../../../.gitignore) | 78 |
+| [.gitignore](../../../.gitignore) | 147 |
 | [AGENTS.md](../../../AGENTS.md) | 5949 |
 | [CHANGES.md](../../../CHANGES.md) | 106700 |
 | [CLAUDE.md](../../../CLAUDE.md) | 9540 |

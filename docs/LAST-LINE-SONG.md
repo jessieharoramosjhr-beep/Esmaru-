@@ -41,6 +41,7 @@ What was wrong with it: a breath flute and an ocarina leading, a running harp, h
 **In play.** The walk is not always the same length. At the end of a phrase of the lament the game looks at how far it still is: a long way, and the lament comes round again; nearly home, and it goes on to the part that breaks (`steer()` in `055zzzzzzz3-going-home.js`).
 
 ## What it is built on
+The papers below were read through search summaries and abstracts, not in full.
 - **[S] Mourning songs of these islands made people weep.** Abreu Galindo (written about 1590 to 1602) says the old Canarians' songs were sorrowful, sad, amorous or funereal, "which we call *endechas*", and short; of the people of El Hierro, that they sang endechas "weeping bitterly". The first known here is the lament for Guillén Peraza, 1440s. ([ULPGC, study of the endechas](https://mdc.ulpgc.es/files/original/2644c9c908e20f4aa263c62d178267eefaa1de41.pdf), [ULPGC](https://mdc.ulpgc.es/files/original/ac6c7c64f22b81f5d20f31333e751aa50796939d.pdf), [RAE, *herreño*](https://www.rae.es/tdhle/herre%C3%B1o), [RAE, *endecha*](https://www.rae.es/tdhle/endecha))
 - **Gap: no source found gives a melody for them.** This is not a rebuilt Canarian lament and must never be called one. Its tunes are ours.
 - **[S] Grief and melancholy are two things in music.** Listeners call melancholy music sad, thoughtful and calm; grieving music gives them tension, unease, crying, distress and loss. ([Warrenburg](https://openaccess.library.uitm.edu.my/Record/doaj-aede9a69869446f58586ca0dc66d16e7/Details), [dissertation](https://mtosmt.org/docs/diss-index.php?id=573)) The first version was the first kind. This one has to be the second.
@@ -53,7 +54,7 @@ What was wrong with it: a breath flute and an ocarina leading, a running harp, h
 ## Checked
 - Every bow stroke of every player sounds the pitch written, screams and slides included, within a tenth of a semitone (71 strokes, tracked with Praat).
 - Her cello is about 6 dB above everything under it in the lament and the climb, and 11 dB above it in the scream. Nothing in the song is louder than the scream.
-- Loudness: -18.2 LUFS (`carry`), -25.9 (`light`). From the first line to the scream, about 14 dB. A fifth to a third of the opening is silence, and nearly half of the end.
+- Loudness: -18.2 LUFS (`carry`), -25.9 (`light`). From the first line to the scream, about 14 dB. Between a sixth and a third of the opening is silence, and nearly half of the end.
 
 **Nobody has judged it by ear yet: that is Jessie's.**
 

@@ -69,7 +69,7 @@
 | [tests/first-touch.cjs](../../../tests/first-touch.cjs) | 11756 |
 | [tests/fog-lite.cjs](../../../tests/fog-lite.cjs) | 8783 |
 | [tests/gil.cjs](../../../tests/gil.cjs) | 14403 |
-| [tests/going-home-parts.cjs](../../../tests/going-home-parts.cjs) | 23578 |
+| [tests/going-home-parts.cjs](../../../tests/going-home-parts.cjs) | 24222 |
 | [tests/going-home.cjs](../../../tests/going-home.cjs) | 8456 |
 | [tests/gravity.cjs](../../../tests/gravity.cjs) | 7073 |
 | [tests/ground-combat.cjs](../../../tests/ground-combat.cjs) | 4229 |
