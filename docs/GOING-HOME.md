@@ -1,0 +1,62 @@
+# Taking Aulinai home
+
+The second half of The Last Line (`docs/scripts/lisuna/open/the-last-line`, F08 to F10): everything after Lisuna finds Aulinai dead on the beach. Jessie, 28 Dec 2026: "You pick what you think is best
+for both, and begin, make a song to convey the emotion". The song is [LAST-LINE-SONG.md](LAST-LINE-SONG.md). The rest of her days is [LISUNA-DAYS.md](LISUNA-DAYS.md).
+
+**The song waits for Jessie.** Jessie, 28 Dec 2026: "Send me the music for approval before it's pushed to main". Until they have heard it and said yes, nothing on this branch goes to `main`.
+
+## What was chosen, and why
+- **The song keeps its last line** ("The field’s empty. Go home. I’ll bring the light."). It is the line Aulinai never sang, and it is what Lisuna then does: she takes her home and brings the light.
+- **Asha is not angry.** She had a promise that Lisuna would not sing the last line. She hears the voice and knows. "That’s who it’s for. She isn’t coming home." is the most anybody can say, and
+  both are recorded that way.
+
+## What you play
+| Part | What happens | On the pad |
+|---|---|---|
+| The choice, on her knees | Take her home. / Cover her face. / Sit with her until the tide turns. / Bury her here. | Down, Up, A |
+| The lift | Both arms under her. The first heave doesn’t make it off the sand | |
+| The way | Lisuna carries her at the pace somebody can. The weight sinks in her arms; hold her up again, or Lisuna goes down on a knee and has to get up. Whoever she passes stops working | Stick, A |
+| Her mother | If she came to the beach she walks at Aulinai’s head with a hand under it. If nobody came she is at the quern. “Mom.” The stone stops | |
+| The wall of Himal | The neighbours stand in the gap. Lisuna’s arms start to shake. One of them moves | Hold A |
+| The stones | Fifteen. You carry up to three at a time and set them; the others carry too, and the last one is always yours | Stick, A |
+| Bury her here | Find level black sand above the tide, dig with your hands while it runs back in, lay her down (“Here. Hold on.”), and every stone is yours | A |
+| Asha | If she had her promise she comes at dusk with the water jar, wherever Aulinai lies, and puts it down | |
+
+**Who speaks at the wall** comes from the last two days: Dara if Lisuna told her about her brother and said she had seen it; Asha if she was walked round the fold safely; Oren if Lisuna kept what he
+hides. If nobody has a reason, her mother walks past them all and kneels outside the wall: “Here, then. I’ll carry with you.”
+
+**What stays.** Where she lies is kept (`story.grave16`) and drawn on every later day, and in Mateo’s days too: he can walk up to a mound of stones and nobody tells him. Outside the wall, on the third
+day, somebody has put a stone on it. Too low on the beach, one tide takes the top stones; they can be put back (Y). The people at the wall remember what they did there. On the long way home, somebody who
+already sang can say so: “I already did, Asha.”
+
+## From the real world
+[S] = found in a source. [G] = our own step from it. The first two groups were read as search summaries; the pages themselves were not opened.
+
+- **The jar Asha carries.** [S] The islanders made pots by hand, without a wheel, from coils of clay, and fired them in open fires with no kiln
+  ([Gobierno de Canarias](https://www3.gobiernodecanarias.org/medusa/ecoescuela/recursosdigitales/2024/01/10/la-ceramica-canario-amazigh/)). [S] On Lanzarote: clay mixed with sand, coiled, hollowed
+  and drawn up ([El menaje doméstico en Lanzarote](https://bk.memoriadelanzarote.com/media/docs/items/13C_El_menaje_doméstico_en_Lanzarote_durante_el_seiscientos.pdf)). [S] Direct fire colours a pot
+  unevenly (said of La Gomera’s pots; the search summary did not say in which paper, so check it before quoting). So the jar is a little uneven, rubbed smooth, with dark clouds where the
+  smoke lay [G]. No source was found in this search for the rubbing (burnishing), or for the shape of a jar for carrying water.
+- **The hole in the sand.** [S] Dry sand lies at about 34 to 35 degrees and no steeper; damp sand holds up to about 45, and sand full of water less than either
+  ([angle of repose](https://en.wikipedia.org/wiki/Angle_of_repose), [wet granular materials](https://arxiv.org/pdf/cond-mat/0601660)). So the hollow has damp dark walls, a loose dry bank round it, and
+  what is dug runs back in while she rests [G]. Nobody was found who measured a hole filling up again; that speed is ours [G].
+- **The lift, the box of stones on edge, feet to the sea.** [BURIAL.md](BURIAL.md) has the sources. An islander’s grave on a beach was not found in a source; it is Lisuna’s own choice [G].
+- **Not found:** how neighbours were told of a death, or who had the right to say no at a burial ground. The wall scene is Jessie’s script.
+
+## How it is built
+| File | What |
+|---|---|
+| `source/main/055zzzzzzz3-going-home.js` | `HH.goingHome16`: Aulinai in her arms (weight, sway, hands), the people who walk with her, the song, the words in the corner, the mound, the jar |
+| `source/main/055zzzzzzz4-going-home-played.js` | The parts you play, one after the other, their lenses, saving and coming back |
+| `055zzzzzzk-last-line-acted.js` | The four choices, the lift, that evening’s Asha when she was only covered |
+| `055zzzc-lisuna-days.js`, `055zzze-lisuna-talk.js` | Her free day around it, the third answer on the long way, the third morning |
+| `055zzzzz1-stone-skins.js` | Black sand for the hollow and the heap |
+
+- **The way** is found by `dry16`: over dry ground, and no drop where there is any other way. The game’s own search walks along the sea floor when that is shorter, and she went into the sea with her in her arms.
+- **A long way is cut**: after 30 m the picture goes dark and they are 46 m from the place; the day has gone on as long as that takes.
+- **Lenses** choose a clear side by themselves: nothing between them and the face, not inside a trunk or the wide feet of a dead tree, not under the ground.
+- **Saves**: `story.home16` while it goes on (at which part, whose side, which stones), `story.grave16` after. Both optional.
+- **Cost**: some numbers, fifteen stones, a dozen people at most. Meshes of the hollow are built once for each place.
+
+## Tests
+`PART=home|alone|shore|asha|save node tests/going-home.cjs` (virtual Xbox pad, pictures in `qa/going-home`), `node tests/lisuna-talk.cjs`, `node tests/lisuna-days.cjs`, `tests/last-line.cjs` for the beach before it.

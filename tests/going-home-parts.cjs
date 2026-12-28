@@ -10,15 +10,15 @@ const KIT=X=>{
     await J('(HH.lastLine16.lies(HH.lisunaDays.live().L.aulinai),1)');const b=await put(6)||await put(9)||await put(12);await wait(400);
     await G(`(()=>{const L=HH.lastLine16,t=L.tick,b=L.spot;L.kneelAt(P.x,P.z);L.heard=${mum?"'ralena'":"''"};L.tick=function(){L.tick=t;return 'last16'};return 1})()`);
     for(let i=0;i<80&&!await J('!!HH.lastLine16.args');i++)await wait(100);await wait(300);
-    await G(`(()=>{Object.assign(HH.lastLine16.args.ctx.story,${JSON.stringify({strandCloth:true,strandBraid:true,strandSong:true,strandSide:1,...extra})});HH.lastVoice16.warm('home');return 1})()`);return b};
+    await G(`(()=>{Object.assign(HH.lastLine16.args.ctx.story,${JSON.stringify({strandCloth:true,strandBraid:true,strandSong:true,strandSide:1,...extra})});HH.lastVoice16.warm('home');HH.goingHome16.hold=true;return 1})()`);return b};   /* hold: a scene moves only when it is stepped. Walking, digging and the stones are played as they are */
   const go=how=>G(`(HH.goingHome16.start({...HH.lastLine16.args,mum:HH.lastLine16.heard==='ralena'},'${how}'),1)`);
   /* one scene: L = [beat, seconds into it, picture] */
-  const scene=async(live,L,then)=>{
-    let q=await until(q=>q.live===live&&!!q.beat,'the scene '+live,90000);await G('(HH.goingHome16.hold=true,1)');const got=[];
+  const scene=async(live,L)=>{
+    let q=await until(q=>q.live===live&&!!q.beat,'the scene '+live,90000);const got=[];
     for(const[b,sec,pic,want]of L){for(let i=0;i<40&&(await st()).beat!==b;i++)await step(1,b);q=await st();got.push(q.beat);if(q.page){seen.push(q.page);if(!SPEECH.test(q.page))ok(false,'a caption nobody says: '+q.page)}if(want&&!want.test(q.page||''))ok(false,b+': says '+q.page);
       if(pic){await step(sec);await shot(pic,3);q=await st();if(q.beat!==b)ok(false,pic+' is a picture of '+q.beat)}}
     ok(JSON.stringify(got)===JSON.stringify(L.map(l=>l[0])),live+': '+got.join(', '));
-    if(then)await then();await G('(HH.goingHome16.hold=false,1)');for(let i=0;i<30&&(await st()).live===live&&!(await X.said())[2].length;i++)await step(1);beats.push(...got);return st()};
+    for(let i=0;i<30&&(await st()).live===live&&!(await X.said())[2].length;i++)await step(1);beats.push(...got);return st()};
   /* along the way on the stick, looking where it goes. n: what is left when to stop */
   const walk=async(stop,ms,each)=>{const t=Date.now();let q;while(Date.now()-t<ms){q=await st();if(q.live!=='carry'||stop(q))break;await G('(()=>{const n=HH.islandNight.trace()?.near,p=n&&n[Math.min(2,n.length-1)];if(p)P.yaw=Math.atan2(-(p.x-P.x),-(p.z-P.z));P.pitch=-.34;return 1})()');await stick(-1);if(each)await each(q);await wait(110)}await stick(0);return q};
   const face=(x,z,r,ms)=>(async()=>{const t=Date.now();let d=9;while(Date.now()-t<ms){d=await J(`(()=>{const dx=${x}-P.x,dz=${z}-P.z;P.yaw=Math.atan2(-dx,-dz);P.pitch=-.55;return Math.hypot(dx,dz)})()`);if(d<r)break;await stick(-1);await wait(90)}await stick(0);return d})();
