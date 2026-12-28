@@ -20,6 +20,8 @@
 
 ## Music, score and recording tools
 
+- [Two Taps for Aulinai](../AULINAI-MUSIC.md) · [one-shot AAC](../../game/audio/music/night/two-taps.m4a) · [cue metadata](../../game/audio/music/night/manifest.json)
+
 - [game/audio/music](../../game/audio/music)
 - [game/audio/music/sisters](../../game/audio/music/sisters)
 - [source/soundtrack](../../source/soundtrack)

@@ -16,7 +16,7 @@ docs/ALVARO-APPEARANCE.md,docs,11970,ad817942175843cbec3176a98eaca8048a454c3a
 docs/ALVARO-VOICE.md,docs,7776,df7f4a7eb3ee3dfbb7716afa13abd314c2ab2ec4
 docs/ARRIVALS-NOTES.md,docs,5110,58723c9b06433688eaa44d741af3691de158eaf4
 docs/AUDIO-RESEARCH.md,docs,26409,329bf866b122754d43831a525d13189cf98727e8
-docs/AULINAI-MUSIC.md,docs,1718,579195216d4d3c647a98623eb91c9e780a51c6b8
+docs/AULINAI-MUSIC.md,docs,2588,96f475a6c775ce5dca8e61f557d4bd0a23042dd8
 docs/BITE-NIGHT.md,docs,9562,f3f617cc26679014bdd038557fe7ea769db6f8e3
 docs/BODY-PHYSICS.md,docs,45835,76fba980ec44423e195cefb8c8db0e25a3db5a04
 docs/BODY-SHAPE.md,docs,26223,98b03a2513cc5a68406ffae27df2dc9e2b915e44
@@ -203,7 +203,7 @@ docs/production/HANDOFF.md,docs/production,1156,c98fdd36ca0dd77548923080ad3a0062
 docs/production/README.md,docs/production,4234,c4f1519a29afa944e637e3000947e2795533d548
 docs/production/animation.md,docs/production,4626,3923b7ab078e70d2df9e64bee3b56c89b7184d9b
 docs/production/archive.md,docs/production,7515,3559ef3b7bc1e5aa852d4d06217924286d1a4616
-docs/production/audio.md,docs/production,2188,3e066475530a3caa0bb2aa0adb27be3ec54b3cbf
+docs/production/audio.md,docs/production,2358,38eef4861711156229affd713121bac953073ad1
 docs/production/characters.md,docs/production,5084,7dc67b40060560f9ede2048044d563011be5ce37
 docs/production/engineering.md,docs/production,1657,93e1272cdac64fb1d64643bb0f9e22f90be3ab64
 docs/production/gameplay.md,docs/production,2277,bb0126d7173cf479d1c508158618760b73470194
@@ -352,7 +352,7 @@ docs/scripts/open/feet-to-the-sea/Esmaru_Feet_to_the_Sea_Playable_Scene_and_Voic
 docs/scripts/open/feet-to-the-sea/README.md,docs/scripts,2123,4e901b5aced46cf3e3af7cf7e29f11bdd2ebf900
 docs/scripts/open/feet-to-the-sea/dialogue.md,docs/scripts,7783,72f982d2e3aa3fa864899e24525ce169600d0d3a
 docs/scripts/open/feet-to-the-sea/elevenlabs.md,docs/scripts,20027,e3009bd3ecbe07b3c1c11c8b29bbc7ee59b9065c
-docs/unfinished-work.md,docs,43505,24f1feab532a703c1843c2a4497fd7e9a1a5a2d3
+docs/unfinished-work.md,docs,43494,d0124c7c7107dd93ef70a5ab19b39b6a45f75530
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
 game/audio/READ-ME.txt,game/audio,680,71571d15471c92dc8662b088adc783691a3705e8
 game/audio/amb/MANIFEST.json,game/audio/amb,17279,48549f1831865352721cb38a1ab4a3ccdf040efb
@@ -408,7 +408,7 @@ game/audio/music/current/manifest.json,game/audio/music,75727,f865e4c4e970082493
 game/audio/music/night/boat.m4a,game/audio/music,292146,fbf1188e832efd6936f09b3b31128789191e3051
 game/audio/music/night/crawl-bed.m4a,game/audio/music,778184,b2121718791c6d65a35c8a7383376a7283bb8b1f
 game/audio/music/night/crawl-tension.m4a,game/audio/music,778872,facab95acf9be73e07165bcf35859342f0d572b2
-game/audio/music/night/manifest.json,game/audio/music,23132,93eadcffd21a97797ff62c6179dc1b9dc21cb5ad
+game/audio/music/night/manifest.json,game/audio/music,23550,73c67dcb0887d1680bfa1bcb01e5bf4665aecdcf
 game/audio/music/night/rage.m4a,game/audio/music,300268,e91ea04ba2933db42e7dd816ce2feea65ee473e0
 game/audio/music/night/ralena-fight.m4a,game/audio/music,1002906,e1ec57c1ed73b39a63b308c4a19643f72f96cc07
 game/audio/music/night/ralena-letgo.m4a,game/audio/music,672558,12fa87ca753541722db35c411967dd7872971eca
@@ -419,6 +419,7 @@ game/audio/music/night/sting-light.m4a,game/audio/music,72863,38a3fb697bb292303f
 game/audio/music/night/sting-safe.m4a,game/audio/music,147655,391f11e613a6680126ab846fefcc0babbb8c2fe2
 game/audio/music/night/sting-voice.m4a,game/audio/music,113183,bb17862f5209f70ddc295f64c7dccdd21c677a62
 game/audio/music/night/tide.m4a,game/audio/music,203546,3e28e6f5d28bf2c812014d728428685fa51622a1
+game/audio/music/night/two-taps.m4a,game/audio/music,847952,201ac5db46424973da79c480cd40b8c26d3e0efa
 game/audio/music/night/woods.m4a,game/audio/music,745964,eac3db94b19cb26a5469cf07580a33e815f947d4
 game/audio/music/polished2/RESEARCH-AND-CREDITS.md,game/audio/music,7861,bdc2202ab5880d9c1d4069647352b66c6cd4efb6
 game/audio/music/polished2/bigbaka-children.m4a,game/audio/music,1728260,1de3b07bec476b3b15553e88818380de5c550dbc
