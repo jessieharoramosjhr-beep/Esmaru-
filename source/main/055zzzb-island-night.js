@@ -183,6 +183,43 @@ HH.islandNight=(()=>{
     const F=live&&still16&&WX.fly;if(F)for(let o=0;o<F.length;o+=4){F[o]=camEx;F[o+1]=600;F[o+2]=camEz}
     return old.apply(this,arguments);
   } }
+  // Where she stands when Lisuna sees her from the supper: a real opening on the forest side of the village, six to thirteen metres off, and her way from there to the strand.
+  // 28 Dec (tests/first-sight.cjs): the opening was chosen without asking where the strand lies. On some islands it lay behind Lisuna, and Aulinai ran back over the supper and straight through her;
+  // and from the opening on she took the shortest way, not the one round the cliffs. Now it lies towards her way, that way is firstStrand's, and if it would still come back past the seat she stands on the way itself.
+  function meeting16(seat,beach,points){
+    const F=HH.firstStrand,e=F.edges(),flat=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z),cells=p=>p?.map(i=>({x:i%SX+.5,z:Math.floor(i/SX)%SZ+.5,y:Math.floor(i/(SX*SZ))+.02}));
+    const link=to=>{const x=to.x|0,y=to.y|0,z=to.z|0;return cells(findPath(seat.x|0,seat.y|0,seat.z|0,i=>i===IDX(x,y,z),x,y,z,30000))};
+    /* which way that is: where the way from the houses leaves the supper behind */let k0=points.length-1;while(k0>0&&flat(points[k0],seat)>12)k0--;
+    const m=points[Math.min(k0+1,points.length-1)],ml=flat(m,seat)||1,ux=(m.x-seat.x)/ml,uz=(m.z-seat.z)/ml;
+    const lens=(x,z,sx,sz)=>({x:x-sx*1.32+sz*.21,z:z-sz*1.32-sx*.21});
+    let best=-Infinity,spot=null,close=null;
+    for(let k=0;k<32;k++){
+      const a=Math.PI*2*k/32,sx=Math.sin(a),sz=Math.cos(a);
+      for(let r=13;r>=6;r-=3){
+        const x=Math.floor(seat.x+sx*r),z=Math.floor(seat.z+sz*r),y=groundY(x,z)+1;
+        if(y<=SEA+1||Math.abs(y-seat.y)>3||!standOK(x,y,z)||!lawLOS(seat.x,seat.y+1.25,seat.z,x+.5,y+1.17,z+.5))continue;
+        const {x:u,z:v}=lens(x+.5,z+.5,sx,sz);
+        if(cameraBlocked63(u,y+1.15,v)||lisunaTrunkBetween(seat.x,seat.z,x+.5,z+.5))continue;
+        let canopy=9;
+        for(const tr of treeCanopies)if(!tr.felled)canopy=Math.min(canopy,Math.hypot(x+.5-tr.x,z+.5-tr.z));
+        let house=30;
+        for(const h of VALE63.structures)if(!h.removed)house=Math.min(house,Math.hypot(x-h.x-MID81,z-h.z-MID81));
+        const score=r-4*Math.max(0,10-house)-Math.abs(3-canopy)*1.2-6*(1-sx*ux-sz*uz)
+          -Math.max(0,-sz)*5+(lisunaLensRoom(u,y+1.15,v)<0?-6:0);
+        if(score<best||lisunaGrowthBetween(seat.x,seat.y+1.25,seat.z,x+.5,y+1.17,z+.5))continue;
+        spot={x:x+.5,y:y+.02,z:z+.5};best=score;close={x:u,y:y+1.18,z:v};
+      }
+    }
+    let first=spot&&link(spot),second=first&&cells(F.way(spot,beach,e)),how='opening';
+    if(!first?.length||!second?.length||second.some(q=>flat(q,seat)<Math.min(5,flat(spot,seat)*.6))){
+      how='way';let n=0,home=cells(F.way(seat,beach,e));if(!home?.length)home=points;
+      for(let i=Math.min(16,home.length-2);i>4&&!n;i--){const q=home[i],d=flat(q,seat);if(d>=6&&d<=13&&lawLOS(seat.x,seat.y+1.25,seat.z,q.x,q.y+1.15,q.z)&&!lisunaTrunkBetween(seat.x,seat.z,q.x,q.z))n=i+1}
+      n=n||Math.min(10,home.length-1);first=home.slice(0,n);second=home.slice(n);spot=first.at(-1);
+      const d=flat(spot,seat)||1,q=lens(spot.x,spot.z,(spot.x-seat.x)/d,(spot.z-seat.z)/d);close=first[Math.max(0,first.length-3)];
+      close=cameraBlocked63(q.x,spot.y+1.13,q.z)?{x:close.x,y:spot.y+1.23,z:close.z}:{x:q.x,y:spot.y+1.16,z:q.z};
+    }
+    return {first,second,spot,close,how};
+  }
   function begin(root,knock){
     const shore=HH.shore18.state(),site=shore.aulinai||shore.land;
     const girl=LISUNA_HOME.entity(),mother=LISUNA_HOME.mother();
@@ -571,39 +608,7 @@ HH.islandNight=(()=>{
       wrap.hidden=on;root.style.touchAction=on?'none':'auto';release();
     }
     function reveal16(supper){
-      const seat=supper.seat;
-      let best=-Infinity,spot=null,close=null;
-      // Find a real opening on the forest side of the village, on the same
-      // island as supper. Test both the seated line and the reverse close-up.
-      for(let k=0;k<32;k++){
-        const a=Math.PI*2*k/32,sx=Math.sin(a),sz=Math.cos(a);
-        for(let r=13;r>=6;r-=3){
-          const x=Math.floor(seat.x+sx*r),z=Math.floor(seat.z+sz*r),y=groundY(x,z)+1;
-          if(y<=SEA+1||Math.abs(y-seat.y)>3||!standOK(x,y,z)||!lawLOS(seat.x,seat.y+1.25,seat.z,x+.5,y+1.17,z+.5))continue;
-          const u=x+.5-sx*1.32+sz*.21,v=z+.5-sz*1.32-sx*.21;
-          if(cameraBlocked63(u,y+1.15,v)||lisunaTrunkBetween(seat.x,seat.z,x+.5,z+.5))continue;
-          let canopy=9;
-          for(const tr of treeCanopies)if(!tr.felled)canopy=Math.min(canopy,Math.hypot(x+.5-tr.x,z+.5-tr.z));
-          let house=30;
-          for(const h of VALE63.structures)if(!h.removed)house=Math.min(house,Math.hypot(x-h.x-MID81,z-h.z-MID81));
-          const score=r-4*Math.max(0,10-house)-Math.abs(3-canopy)*1.2-.085*Math.hypot(x-beach.x,z-beach.z)
-            -Math.max(0,-sz)*5+(lisunaLensRoom(u,y+1.15,v)<0?-6:0);
-          if(score<best||lisunaGrowthBetween(seat.x,seat.y+1.25,seat.z,x+.5,y+1.17,z+.5))continue;
-          spot={x:x+.5,y:y+.02,z:z+.5};best=score;close={x:u,y:y+1.18,z:v};
-        }
-      }
-      function link(from,to){
-        const x=to.x|0,y=to.y|0,z=to.z|0;
-        const path=findPath(from.x|0,from.y|0,from.z|0,i=>i===IDX(x,y,z),x,y,z,30000);
-        return path?.map(i=>({x:i%SX+.5,z:Math.floor(i/(SX))%SZ+.5,y:Math.floor(i/(SX*SZ))+.02}));
-      }
-      let first=spot&&link(seat,spot),second=first&&link(spot,beach);
-      if(!first?.length||!second?.length){
-        const path=link(seat,beach)||points;
-        first=path.slice(0,10);second=path.slice(10);
-        spot=first.at(-1);close=first[Math.max(0,first.length-3)];
-        close={x:close.x,y:spot.y+1.23,z:close.z};
-      }
+      const seat=supper.seat,{first,second,spot,close}=meeting16(seat,beach,points);
       route=[seat,...first,...second];end=route.length-1;
       Object.assign(runner,spot,{i:first.length+1,anim:0,mvf:0,v:0,wait:false,done:false,gaveUp:false});
       Object.assign(seen,runner);
@@ -735,8 +740,12 @@ HH.islandNight=(()=>{
       runner.yaw+=Math.atan2(Math.sin(turn),Math.cos(turn))*Math.min(1,dt*4);
     }
     // Waiting out of sight: she comes back along her own path until Lisuna can see her.
+    // The way goes from block to block, square by square. A person runs the slant: each step is drawn towards the ones before and after it (one point, used again).
+    const EASED={x:0,y:0,z:0};
+    function eased16(i){const q=route[i],a=route[i-1]||q,b=route[i+1]||q;EASED.x=(a.x+2*q.x+b.x)/4;EASED.y=q.y;EASED.z=(a.z+2*q.z+b.z)/4;return EASED}
     function comeBack(dt,visible){
-      if(visible||runner.i<2||dist(P,runner)<3.1){runner.mvf=0;lookBack(dt);return}
+      if(visible||runner.i<2||dist(P,runner)<(runner.done?3.1:6.5)){   // on the way she comes back to six steps off, not to Lisuna's side: from there she had no room left to run (28 Dec)
+        runner.mvf=0;lookBack(dt);return}
       const goal=route[runner.i-1],d=dist(runner,goal),k=Math.min(1,dt*2.6/Math.max(.001,d));
       runner.yaw=yaw(runner,goal);runner.anim+=dt*7;runner.mvf=1;
       runner.x+=(goal.x-runner.x)*k;runner.y+=(goal.y-runner.y)*k;runner.z+=(goal.z-runner.z)*k;
@@ -836,7 +845,7 @@ HH.islandNight=(()=>{
       const gap16=dist(P,runner),closing16=(P.vx*(runner.x-P.x)+P.vz*(runner.z-P.z))/Math.max(.1,gap16)>1.2;
       if(!lost&&visible)Object.assign(seen,runner);
       if(runner.gaveUp&&visible&&gap16<10)runner.gaveUp=false;
-      if(!lost&&visible&&(gap16<13||closing16)&&!runner.gaveUp)blind=0;else blind+=dt*(runner.wait?.5:1);
+      if(!lost&&visible&&(gap16<13||closing16)&&!runner.gaveUp)blind=0;else blind+=dt*(runner.wait?gap16<7?0:.5:1);   // waiting this near she is not lost, even behind a trunk
       if(!lost&&!runner.done&&blind>3&&visible)runner.gaveUp=true;
       if(!lost&&((blind>3&&!visible)||gap16>26)&&!HH.shots16?.shows(runner))lost=true;   // never while a film shot still shows her (055zzzzzz4)
       const limit=Math.max(6,end-6);
@@ -851,14 +860,14 @@ HH.islandNight=(()=>{
         // Hidden by a bend or a trunk, she stops and looks back for Lisuna; comeBack steps her into view.
         if(!runner.gaveUp&&!visible&&blind>.6)want=0;
         // Lisuna runs close to 9 m/s now, faster than the 8.2 above, so she used to gain on her until 3.5 m and got within 2 (28 Dec, tests/aulinai-ravine.cjs).
-        // From 6.5 m Aulinai runs as fast as she does, and faster the nearer she comes; also where a trunk hides them from each other for a moment.
-        const v16=Math.hypot(P.vx,P.vz);if(gap<6.5&&v16>1)want=Math.max(want,v16+(6-gap)*.8);
+        // From 8 m Aulinai runs as fast as she does, and faster the nearer she comes: enough in hand for a corner Lisuna cuts. Also where a trunk hides them from each other for a moment.
+        const v16=Math.hypot(P.vx,P.vz);if(gap<8&&v16>1)want=Math.max(want,v16+(7-gap)*.9);
         if(gap<3.5)want=Math.max(want,v16+1.5);
         // When she chooses to stop she stops within about a metre, not drifting on away from Lisuna.
         runner.v+=(want-runner.v)*Math.min(1,dt*(want>runner.v?6:want===0?7:2.2));
         runner.mvf=runner.v>.3?1:0;
         if(runner.mvf){
-          const goal=route[runner.i],d=dist(runner,goal),k=Math.min(1,dt*runner.v/Math.max(.001,d));
+          const goal=eased16(runner.i),d=dist(runner,goal),k=Math.min(1,dt*runner.v/Math.max(.001,d));
           runner.yaw=yaw(runner,goal);runner.anim+=dt*12*Math.min(1.6,runner.v/4.6);
           runner.x+=(goal.x-runner.x)*k;runner.y+=(goal.y-runner.y)*k;runner.z+=(goal.z-runner.z)*k;
           if(k===1)runner.i++;
@@ -927,6 +936,6 @@ HH.islandNight=(()=>{
       get site(){return {start,beach,ridge:ridge.at(-1),land:shore.land,aulinai:site===shore.aulinai?site:null,sea}},setLamp(on){lamp=on},key:keysDown,observing:()=>Math.abs(look)<.28&&Math.abs(tilt)<.23,look:lookAround,releaseLook:()=>controls(false),resetSea(){seaTime=gaze=0;CB.crouch=false},paint(){delta();draw()},get mode(){return mode}};
   }
   // The walk she is on, and the pause menu's skip, from outside the act too (tests and other modules).
-  return {begin,trace:()=>live?.trace?.(),get active(){return !!live},get marker(){return live?.marker},
+  return {begin,meeting:meeting16,trace:()=>live?.trace?.(),get active(){return !!live},get marker(){return live?.marker},
     get leg(){return live?.api?.leg||null},skipLeg:()=>!!live?.api&&live.api.skipLeg()};
 })();
