@@ -145,6 +145,14 @@ Full strides pushed the legs out through long dresses, and the short tunic alrea
 - The same rule carries it over the lap when someone kneels, sits or crouches. People lying down and riders keep the old hold.
 - Each person's leg thickness is measured once from their mesh. No new draw calls and no per-frame work on the CPU beyond two
   uniforms per person.
+- **The foot, 28 Dec.** The heel stood out behind the ankle further than the old "heel" term (a disc round the ankle joint), so a heel kicked up
+  in a run came through the back of a long dress. Now the heel (5.5 cm behind the ankle, 4 cm down the shin) and the toes (12 cm ahead, 5 cm
+  down) hold the cloth too, square to the shin, and each is flat across for 4 cm either side of its middle, so it cannot slip between two
+  columns of the skirt's points (that is why the first try, with round ones, still let it through). The sizes are **[G]**, from ordinary
+  adult foot proportions; no source was looked up for them in this piece.
+- **Known, not fixed (seen 28 Dec):** a thin pale line down the side of a running long dress, now and then. It shows with this
+  shader switched off and with the waist fix off, so it was there before; a blend of front and back at the side did not remove it
+  and was taken out again. Not yet found.
 - **Not covered:** the leads' own meshes (Lisuna, Álvaro) have their own shaders. The Keilan wraps are simulated cloth (`032`) and
   were measured: no more cloth inside the body than with the old walk (worst 53 to 74 mm on 0.1% of points).
 

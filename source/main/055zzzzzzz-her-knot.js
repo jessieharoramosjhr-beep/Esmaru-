@@ -61,9 +61,9 @@ HH.herKnot16 = (() => {
     clock.t += dt; const story = q.story; if (!K.ph) {
       if (!K.on || !q.site || story.strand || story.strandKnot || !K.ok) return; const dx = K.x - P.x, dz = K.z - P.z, d = Math.hypot(dx, dz); K.d = d; if (d > 2.5 || Math.abs(P.y - K.y) > 1.3) return;
       const front = (-Math.sin(P.yaw) * dx - Math.cos(P.yaw) * dz) / (d || 1), v = Math.hypot(P.vx, P.vz), press = !!b[0] || held.has('KeyE'); if (front < .2 || !(press && d < 2.4 || d < 1.75 && v < 3.3)) return;
-      K.ph = 'down'; K.t = 0; K.yaw0 = Math.atan2(-dx, -dz); K.x0 = P.x; K.z0 = P.z; K.a = true; K.said = false; L.hold = true; bareIt(true); const s = d > .92 ? (d - .92) / d : 0; K.x1 = P.x + dx * s; K.z1 = P.z + dz * s; try { L.voice().warm('near'); } catch (_) {}
+      K.ph = 'down'; K.t = 0; K.lyT = 0; K.yaw0 = Math.atan2(-dx, -dz); K.x0 = P.x; K.z0 = P.z; K.a = true; K.said = false; L.hold = true; bareIt(true); const s = d > .92 ? (d - .92) / d : 0; K.x1 = P.x + dx * s; K.z1 = P.z + dz * s; try { L.voice().warm('near'); } catch (_) {}
     }
-    K.t += dt; leg.freeze = true; P.vx = P.vz = 0; const t = K.t, press = !!b[0] || held.has('Enter') || held.has('KeyE'), A = press && !K.a; K.a = press; const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw), sx = Math.cos(P.yaw), sz = -Math.sin(P.yaw), eye = P.y + 1.5 - .60 * K.low;
+    K.t += dt; leg.freeze = true; P.vx = P.vz = 0; const t = K.t, press = !!b[0] || held.has('Enter') || held.has('KeyE'), A = press && !K.a; K.a = press; const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw), sx = Math.cos(P.yaw), sz = -Math.sin(P.yaw), eye = K.lyT > 0 ? K.ly : P.y + 1.5 - .60 * K.low;   /* where her eyes really are: her own body stands lower on a slope than a plain height says */
     if (K.ph === 'down') { const k = ss(t / .8); P.x = K.x0 + (K.x1 - K.x0) * k; P.z = K.z0 + (K.z1 - K.z0) * k; P.y = groundY(Math.floor(P.x), Math.floor(P.z)) + 1.02; K.low = .80 * ss((t - .1) / .9); look(K.yaw0, -.78, 1 - Math.exp(-dt * 5)); const u = ss((t - .45) / .75); mid(K.x, K.top + .02, K.z, fx, fz, sx, sz, eye, u); R.hand = u; if (t > 1.35) { K.ph = 'holds'; K.t = 0; K.held = true; try { effect112('stepSand', { level: .12, cooldown: 0 }); } catch (_) {} } return; }
     if (K.ph === 'holds') {
       const u = ss(t / 1.1); K.low = .80 - .28 * u; look(K.yaw0, -.78 + .40 * u, 1 - Math.exp(-dt * 4)); const w = ss((t - .9) / .9); near(fx, fz, sx, sz, eye, u); R.two = w; R.turn = .5 * Math.sin(t * .9) * w + .2;
@@ -72,7 +72,7 @@ HH.herKnot16 = (() => {
     /* into her belt, up, and her eyes go to where the beach is */
     const u = ss(t / .7); K.low = .52 * (1 - ss((t - .3) / 1.0)); R.two = 1 - u; R.x += (P.x + sx * .20 + fx * .06 - R.x) * u; R.z += (P.z + sz * .20 + fz * .06 - R.z) * u; R.y += (P.y + .62 - .3 * K.low - R.y) * u; if (t > .75 && K.held) { K.held = false; q.story.strandKnot = true; } R.hand = 1 - ss((t - .7) / .5); look(t > .6 ? K.down : K.yaw0, -.12, 1 - Math.exp(-dt * 2.4)); if (t > 2.3) end(leg, q);
   }
-  function end(leg, q) { K.ph = ''; K.low = R.hand = R.two = 0; K.held = false; q.story.strandKnot = true; leg.freeze = false; L.hold = false; bareIt(false); }
+  function end(leg, q) { K.ph = ''; K.lyT = 0; K.low = R.hand = R.two = 0; K.held = false; q.story.strandKnot = true; leg.freeze = false; L.hold = false; bareIt(false); }
   /* her right hand on its way to a place (u), from beside her */
   function mid(x, y, z, fx, fz, sx, sz, eye, u) { const x0 = P.x + sx * .26 + fx * .18, z0 = P.z + sz * .26 + fz * .18, y0 = eye - .62; R.x = x0 + (x - x0) * u; R.y = y0 + (y - y0) * u + .05 * Math.sin(Math.PI * u); R.z = z0 + (z - z0) * u; }
   /* held up between the eyes and the ground, a little to the right */
@@ -80,7 +80,7 @@ HH.herKnot16 = (() => {
   let bared = false; function bareIt(on) { if (on === bared) return; bared = on; L.bare(on); }
 
   /* ---------- her eyes and her two hands ---------- */
-  if (HH.firstBody16?.apply) { const was = HH.firstBody16.apply; HH.firstBody16.apply = function (lens, a) { const r = was.apply(this, arguments); if (K.ph) { lens.y -= .60 * K.low; lens.x -= Math.sin(P.yaw) * .08 * K.low; lens.z -= Math.cos(P.yaw) * .08 * K.low; K.ly = lens.y; } return r; }; }
+  if (HH.firstBody16?.apply) { const was = HH.firstBody16.apply; HH.firstBody16.apply = function (lens, a) { const r = was.apply(this, arguments); if (K.ph) { lens.y -= .60 * K.low; lens.x -= Math.sin(P.yaw) * .08 * K.low; lens.z -= Math.cos(P.yaw) * .08 * K.low; K.ly = lens.y; K.lyT = 1; } return r; }; }
   const O = { hand: 'pinch', roll: 1.1, out: .20, back: .05, low: .2, wrist: .15, clear: false, rollL: -.9, rollR: 1.15 };
   { const was = drawViewModel; drawViewModel = function (vb, sk, amb, fogNear, fogFar, fogCol) {
     if (!K.ph || !K.ly || S.viewmodel === false) return was.apply(this, arguments); if (R.hand < .02) return;

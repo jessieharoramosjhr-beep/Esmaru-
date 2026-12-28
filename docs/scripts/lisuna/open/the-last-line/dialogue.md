@@ -30,10 +30,10 @@ In the order the player meets them. The English is the caption, word for word fr
 | F08 | Lisuna | Si koro aatha. | You don’t weigh anything. | surprised, breathless | `game/audio/voice/lisuna/lisuna_last_22.mp3` |
 | F08 | Lisuna | Si nerethu ranolruu. Ne naurol hokaruu. | You always ran ahead. I always got the heavy end. | walking, out of breath | `game/audio/voice/lisuna/lisuna_last_23.mp3` |
 | F08 | Lisuna | Inu. | Mom. | barely a whisper | `game/audio/voice/lisuna/lisuna_last_26.mp3` |
-| F09 | Keilan neighbour | Ta nuvetan aatha. Tamoki ma hoka. | She’s one of the Pale. Don’t bring her to the houses. | frightened, low | `game/audio/voice/keilan neighbour/neighbour_last_01.mp3` |
-| F09 | Keilan neighbour | Himal nasin aatha. | Himal is for our own. | quiet, ashamed | `game/audio/voice/keilan neighbour/neighbour_last_02.mp3` |
+| F09 | Keilan neighbour | Ta nuvetan aatha. Tamoki ma hoka. | She’s one of the Pale. Don’t bring her to the houses. | frightened, low | `game/audio/voice/neighbour/neighbour_last_01.mp3` |
+| F09 | Keilan neighbour | Himal nasin aatha. | Himal is for our own. | quiet, ashamed | `game/audio/voice/neighbour/neighbour_last_02.mp3` |
 | F09 | Lisuna | Tan esen Aulinai aatha. | Her name is Aulinai. | hoarse, level | `game/audio/voice/lisuna/lisuna_last_27.mp3` |
-| F09 | Keilan elder | Nuvetan henta kei, ta ma nuvonka. | When the Pale die, they don’t come back. | certain, kind | `game/audio/voice/keilan elder/elder_last_01.mp3` |
+| F09 | Keilan elder | Nuvetan henta kei, ta ma nuvonka. | When the Pale die, they don’t come back. | certain, kind | `game/audio/voice/elder/elder_last_01.mp3` |
 | F09 | Oren | Ne tesen hokontha. | I’ll carry the stones. | low, quick | `game/audio/voice/oren/oren_last_01.mp3` |
 | F09 | Asha | Ne taki laume hetiltha. Ta nen aailtha. | I taught her to sing. She was mine too. | plain, moving | `game/audio/voice/asha/asha_last_01.mp3` |
 | F09 | Dara | Ta nerethu nasin aailtha. | She was ours first. | dry, final | `game/audio/voice/dara/dara_last_01.mp3` |

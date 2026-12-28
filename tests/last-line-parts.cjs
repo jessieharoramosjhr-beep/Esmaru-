@@ -68,8 +68,8 @@ module.exports={
   },
   async loud(X){
     const{J,press,wait,shot,until,st,ok}=X;if(!await down(X,true))return;
-    const heard=[],takes=[];let q,pic=false;for(let i=0;i<130;i++){q=await st();if(q.take&&q.take!==takes[takes.length-1])takes.push(q.take);if(q.said!==heard[heard.length-1])heard.push(q.said);if(q.ph!=='cry')break;if(!pic&&/It’s Aulinai/.test(q.said||'')){pic=true;await shot('4-toward-the-houses')}await press(pad.A);await wait(30)}
-    q=await st();ok(takes.length>=5&&takes.every(t=>/d$|_10$/.test(t)),'every one of them screamed: '+takes.join(', '));ok(q.cried===6&&q.peak>=.8,'A as fast as it goes: every cry to the last. '+heard.join(' | ')+' (peak '+q.peak+', '+q.taps+' taps)');
+    const heard=[],takes=[];let q,pic=false;/* her own recordings: five lines screamed take about 28 seconds */const t0=Date.now();while(Date.now()-t0<75000){q=await st();if(q.take&&q.take!==takes[takes.length-1])takes.push(q.take);if(q.said!==heard[heard.length-1])heard.push(q.said);if(q.ph!=='cry')break;if(!pic&&/It’s Aulinai/.test(q.said||'')){pic=true;await shot('4-toward-the-houses')}await press(pad.A);await wait(30)}
+    q=await st();ok(takes.length>=5&&takes.every(t=>/d$|_10$/.test(t)),'every one of them screamed: '+takes.join(', '));ok(q.cried===6&&q.peak>=.8,'A as fast as it goes: every cry to the last. '+heard.join(' | ')+' (peak '+q.peak+', '+q.taps+' taps, '+((Date.now()-t0)/1000).toFixed(0)+' s)');
     /* Jessie, 28 Dec 2026: "the yelling is supposed to get the moms attention if she's already there it should stay the same" */
     const b4=await st();for(let i=0;i<5&&(await st()).ph==='last';i++){await press(pad.A);await wait(30)}const af=await st();ok(b4.ph==='last'&&af.cries===b4.cries&&af.taps===b4.taps&&/_1[01]$/.test(af.take),'she has been heard: tapping on changes nothing ('+b4.ph+' to '+af.ph+', '+af.take+')');
     q=await until(q=>q.ph==='mother'||q.ph==='','her mother',90000);ok(q.ph==='mother'&&q.take==='lisuna_last_12','her mother comes running, and what Lisuna says now has one recording: '+q.take);if(q.ph==='mother'){await wait(1500);await shot('5-her-mother-comes')}
