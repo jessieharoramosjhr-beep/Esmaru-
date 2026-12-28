@@ -242,7 +242,7 @@ wears what. What changed is how it is made.
   the skin at every edge, leaves a soft shade beside it, and creases where the body bends.
 - **Under 18:** a sleeveless shift from shoulder to knee, small at the armhole. Each half of it goes with its own thigh, so it stays over the knee when they kneel, sit or climb.
   In a long step the two halves part, and until 28 Dec 2026 the inner side of the farther thigh showed between them, above the knee: **[M]** in 10 of 40 pictures of a walking
-  child seen from behind and 3 of 40 from the front, on every build since the shift was made. The test had looked at one picture of the walk. Now what the shift hangs over is hide
+  child seen from behind and 3 of 40 from the front, in both builds measured (1.14.27 and 1.14.29). The test had looked at one picture of the walk. Now what the shift hangs over is hide
   down to the knee (`lining`, `055zzz7d`), painted on the body itself as the hips under everybody's clothes already are, so no pose can part it.
 - **While the new clothes are being made** (a moment, once a person) the old ones stay on. Nobody is ever seen without.
 - **The check:** `tests/keilan-clothes.cjs` paints everyone's skin a colour no garment has and looks for it at the chest, the hips and (under 18) down to the thigh, standing, walking,

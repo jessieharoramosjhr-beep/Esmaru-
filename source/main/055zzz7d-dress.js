@@ -789,7 +789,7 @@ const GARB16 = (() => {
       for (const [a, b, m] of HMB.mats) { if (m !== 0 && m !== 15) continue; if (m === 15 && a > HMB.r[0] + (HMB.surf ? 1e9 : 0)) continue; for (let i = a; i < b; i++) { const o = i * 16; const bn = Math.floor(v[o + 9] + .02), y = v[o + 1] + (O[bn] || O[0])[1], up = y > O[1][1] + .10 * r.D.H / 1.75; if (!(up && m === 15 && y < O[13][1]) && (v[o + 7] < .5 || v[o + 8] < v[o + 6] * q)) continue; if (up) { v[o + 6] = sk[0]; v[o + 7] = sk[1]; v[o + 8] = sk[2]; v[o + 12] = 0; } else { v[o + 6] = h[0] * .7; v[o + 7] = h[1] * .7; v[o + 8] = h[2] * .7; } } }
     }
     /* Anyone under eighteen is covered from shoulder to knee (Jessie), and a shift has two halves, each going with its own thigh (laps): in a long step the inner side of the farther thigh
-       stood bare between them, in about one picture in ten, on every build since the shift was made (found by tests/keilan-clothes.cjs, 28 Dec 2026). So what it hangs over is hide too, down to
+       stood bare between them, in about one picture in ten, in 1.14.27 and 1.14.29 alike (found by tests/keilan-clothes.cjs, 28 Dec 2026). So what it hangs over is hide too, down to
        the knee (the hem hangs 2 cm lower), like the hips above: no step, no way of sitting and no wind can show skin there */
     function lining(r, dn, l) {
       const v = r.v, K = r.D.H / 1.75, h = isw117Col(l.skirt && l.skirt.c0, 'dark'), O = rig97Origins(r.D), y0 = O[8][1] - .001 * K;
