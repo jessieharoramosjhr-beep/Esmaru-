@@ -17,7 +17,7 @@ starving does), `docs/research/BODY-ANATOMY.md`.
 | Who | What happens when they eat too much, starve or work | Where |
 |---|---|---|
 | Mateo | His new model has three sculpted states, laid over him once a night: fat (soft belly and breasts that sink, folds at the flanks), starved (ribs, collar bones, blades, hip bones), strong | `055zzp`, `layers` in his file, made by `tools/people/anatomy.py` |
-| Lisuna | Energy, hunger and thirst are counted, but **her body keeps one shape** | `055zzz7`, `055zzzx` |
+| Lisuna | Energy, hunger and thirst are counted, but **her body keeps one shape** (being changed: see "What moves her weight") | `055zzz7`, `055zzzx` |
 | Her family, Gil, the crew, everyone with a model of their own (`PEOPLE16`) | **One shape** | `055zzz7b` |
 | Settlers, villagers, the old creator | The old bodies: ten regions swell and shrink (`BODYCOMP16`), towards the sculpts of December's start | `055zzh`, `055zzi` |
 | The Pale Ones | The old bodies made thin | `055zzq`, task 79 |
@@ -77,6 +77,30 @@ She is a triangle: narrow shoulders, wide hips, a lean waist, a little soft low 
 - **Thin:** belly and chest go first, hips and thighs last, but the bone under them stays wide: hip bones stand out, the thighs part, the seat flattens. Collar bones, shoulder points, elbows, knees and wrists
   show; cheeks and temples hollow, the eyes look larger. Further on, starving: ribs, spine, cords in the neck.
 - Her face stays hers and eighteen at every weight.
+
+## What moves her weight [J]
+
+Jessie, 28 Dec 2026: "Make it so that running and walking will make her lose weight, as well as eating regularly, however not running, or walking (like using horses) and excessively eating will make her gain weight".
+
+A book of her day is kept while she is played (`055zzzzzzzn`), and when she sleeps it is closed, 1.2 kg a night at most:
+
+| What she does | What it does to her | Source |
+|---|---|---|
+| Walks | An ordinary day on her feet (eight hours) takes what an ordinary day's food puts on | walking 3.5 METs, sitting 1.3 **[S, Compendium]**; the kilos **[G]** |
+| Runs | An hour counts almost four times an hour walked, and more of it gives less and less | 9.8 METs **[S, Compendium]**; what the body spends rises with activity and then levels off **[S, [Pontzer 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4803033)]** (the model is debated) |
+| Rides, sits, waits | Nothing comes off, however fast the horse goes | **[J]**; a real rider spends a little more than somebody sitting, left out |
+| Eats regularly: three times or more, hours apart, never past full | What is over her own 54 kg comes off sooner | women on regular meals ate less and burned more after eating **[S, [Farshchi 2005](https://pubmed.ncbi.nlm.nih.gov/15640455/), ten women; [2004](https://pubmed.ncbi.nlm.nih.gov/15085170/)]** |
+| Eats past full | All of it is stored | **[S, BODY-SHAPE 4]**; the rate **[G]** |
+| Goes hungry, empty, weak | It comes off, down to 40 kg | **[S, Keys]**; the rate **[G]** |
+
+A heavier body costs more to carry, a thin one less, so each way of living has a weight where it settles. Worked out over sixty nights **[G]**: walking with regular meals 54; running most of the day 49; riding and never past
+full about 65; riding and gorging, as heavy as she gets.
+
+**Food she can take herself** (`055zzzzzzzo`): before, each meal came once a day from somebody's work, so she could starve but never overeat. Now the barley jar in the Reed House is hers in her free hours: a handful is 160 kcal, she can go
+on past full until her stomach is tight (900 kcal; it empties at 3 kcal a minute, **[S](https://pmc.ncbi.nlm.nih.gov/articles/PMC9667910/)** gives 1 to 4), and the jar has sixteen handfuls a day.
+
+**Horses:** Lisuna can't ride yet. The rule is ready for the day she can: on a horse she counts as sitting, for weight, hunger and thirst.
+**Mateo** has lived by the same rule since December (`055zzj`, HUNGER16): overeating and little movement make him fat; sprinting, climbing and fighting take it off; riding doesn't count as movement.
 
 ## What the skin does (searched 28 Dec 2026)
 

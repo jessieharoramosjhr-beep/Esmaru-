@@ -149,7 +149,7 @@ ARM = (3, 4, 5, 6, 18, 19, 20, 21)      # the bones of her arms, down to the wri
 
 def pack(folder, made):
     """weight.bin and weight.json beside lead.bin: how far every point goes at each weight, for her skin, her lashes and brows, her new clothes and her old outfit, and how each one's light turns with it.
-    Six signed bytes a point for the way, six for the light, in the order of the files they belong to. Only fetched when she is not at the weight she was made with (055zzzzzzzm)"""
+    Six signed bytes a point for the way, six for the light, in the order of the files they belong to. Only fetched when she is not at the weight she was made with (055zzzzzzzn)"""
     import hashlib, zlib
     L, raw, V, I = B.read(folder); z = np.load(made); P, D = z['P'], [z['fat'], z['thin']]; join = lambda P: np.unique(np.round(P / 2e-5).astype(np.int64), axis=0, return_index=True, return_inverse=True)[1:]; first, one = join(P); one = one.ravel()
     at = lambda C: C[:, :12].copy().view('<f4').astype(float); w = json.load(open(folder + '/wear.json')); wb = open(folder + '/wear.bin', 'rb').read(); cw = np.frombuffer(wb, 'u1', w['points'] * 32).reshape(-1, 32); c0 = np.fromfile(folder + '/clothes.bin', 'u1').reshape(-1, 32); hb = L['blocks']['hair']; hr = np.frombuffer(raw, 'u1', hb[1], hb[0]).reshape(-1, 32)
