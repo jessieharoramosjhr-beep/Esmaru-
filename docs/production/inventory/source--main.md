@@ -347,9 +347,9 @@
 | [source/main/055zzzzzzz-warm-up.js](../../../source/main/055zzzzzzz-warm-up.js) | 6119 |
 | [source/main/055zzzzzzz1-open-air.js](../../../source/main/055zzzzzzz1-open-air.js) | 11230 |
 | [source/main/055zzzzzzz2-signs-down.js](../../../source/main/055zzzzzzz2-signs-down.js) | 13420 |
-| [source/main/055zzzzzzz3-going-home.js](../../../source/main/055zzzzzzz3-going-home.js) | 31203 |
+| [source/main/055zzzzzzz3-going-home.js](../../../source/main/055zzzzzzz3-going-home.js) | 33103 |
 | [source/main/055zzzzzzz3-place-sound.js](../../../source/main/055zzzzzzz3-place-sound.js) | 17010 |
-| [source/main/055zzzzzzz4-going-home-played.js](../../../source/main/055zzzzzzz4-going-home-played.js) | 76288 |
+| [source/main/055zzzzzzz4-going-home-played.js](../../../source/main/055zzzzzzz4-going-home-played.js) | 76559 |
 | [source/main/055zzzzzzz4-how-it-ran.js](../../../source/main/055zzzzzzz4-how-it-ran.js) | 4921 |
 | [source/main/055zzzzzzz5-red-sleeve.js](../../../source/main/055zzzzzzz5-red-sleeve.js) | 5668 |
 | [source/main/055zzzzzzz6-same-body.js](../../../source/main/055zzzzzzz6-same-body.js) | 2107 |

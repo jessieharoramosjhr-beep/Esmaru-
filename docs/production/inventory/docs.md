@@ -38,7 +38,7 @@
 | [docs/FOLLOWING-HER.md](../../FOLLOWING-HER.md) | 3445 |
 | [docs/GOING-HOME.md](../../GOING-HOME.md) | 8819 |
 | [docs/HAIR-AND-LOSS.md](../../HAIR-AND-LOSS.md) | 7774 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 204472 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 205587 |
 | [docs/HANDS.md](../../HANDS.md) | 8258 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 11303 |
@@ -103,4 +103,4 @@
 | [docs/WOUNDS.md](../../WOUNDS.md) | 15179 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 46818 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 47165 |

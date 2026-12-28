@@ -103,3 +103,4 @@
 | [tools/briefs/update-2026-12-28f-smooth.json](../../../tools/briefs/update-2026-12-28f-smooth.json) | 3783 |
 | [tools/briefs/update-2026-12-28g-eagle-eye-senses.json](../../../tools/briefs/update-2026-12-28g-eagle-eye-senses.json) | 2496 |
 | [tools/briefs/update-2026-12-28h-no-freezes.json](../../../tools/briefs/update-2026-12-28h-no-freezes.json) | 5248 |
+| [tools/briefs/update-2026-12-28i-held.json](../../../tools/briefs/update-2026-12-28i-held.json) | 2853 |
