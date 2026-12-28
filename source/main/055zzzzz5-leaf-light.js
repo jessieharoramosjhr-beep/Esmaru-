@@ -7,7 +7,7 @@
      and glow yellow-green when you look toward it; waxy ones (laurel, palm, dragon tree) flash; the inside of a crown is dark because
      less sky gets in. Sun, sky, cast shadow, cloud shadow, firelight and mist are the ones the ground uses (031, 039), not a second set.
    - Bark. Relief from the bark tile: pine plates, a palm's leaf scars, the twisted grain of a sabina, moss on old laurels on the side
-     that faces the trade wind, spines and pale ribs on a cardon, bleached grey wood on the dead.
+     that faces the trade wind, hollow faces and dark marks at the edges of a cardon, bleached grey wood on the dead.
    - Wind, by each plant's row in plant-life.js (PlantLifeRules.WIND, from the atlas). Gusts travel across the land with the real wind of
      the day (WEB16), so a bank of bracken or a field of barley bends in waves. A palm's fronds sweep and twist while its trunk stands; a
      pine's limbs ride slowly; heath shivers; a cardon does not move. Every branch keeps its own time, and after a gust it swings back late.
@@ -33,7 +33,7 @@ const PLANT16 = {
   laurel: { mv: [.6, 1.6, 0, .28], ls: [.72, .55, 34, .34], ln: .62, sp: .34, dry: '#A58A4E', yg: '#9BAF63', bk: { s: [0, 0, 1, 0], a: '#454036', b: '#8b8272', r: .016, m: .85 } },
   heath: { mv: [.8, 1.6, 0, .18], ls: [.42, .05, 14, .06], ln: .5, sp: .26, dry: '#8E7B52', yg: '#A9B77F', bk: { s: [.15, .85, 0, 0], a: '#4a382e', b: '#9a7f6b', r: .02, m: .35 } },
   sabina: { mv: [.3, 1.4, 0, .3], ls: [.25, .07, 16, .05], ln: .5, sp: .24, dry: '#7F6B45', bk: { s: [0, 1, 0, 0], a: '#54443a', b: '#ab9683', r: .025 } },
-  cardon: { mv: [1, 0, 0, 0], eg: -1, g: 1.3, ls: [0, .4, 26, .1], ln: .4, sp: .05, dry: '#C3B49C', bk: { s: [0, 0, 1, 0], a: '#516243', b: '#98a672', r: .004, k: 1 } },
+  cardon: { mv: [1, 0, 0, 0], eg: -1, g: 1.3, ls: [0, .4, 26, .1], ln: .4, sp: .05, dry: '#C3B49C', bk: { s: [0, 0, 1, 0], a: '#6d7a58', b: '#99a37c', r: .003, k: 1 } },
   tabaiba: { g: 1.32, mv: [.3, 1.6, 0, .4], ls: [.34, .07, 14, .1], ln: .55, sp: .1, dry: '#C4AB88', bk: { s: [.08, .32, .6, 0], a: '#48433a', b: '#918876', r: .018 } },
   rush: { mv: [0, 2, 0, .3], ls: [.3, .14, 22, .06], ln: .45, sp: .08, dry: '#C5AF83', bk: { s: [0, 0, 1, 0], a: '#3F5840', b: '#6f8052', r: .002 } },
   bracken: { g: 1.25, mv: [.15, 1.1, .05, .3], ls: [.6, .05, 12, .1], ln: .55, sp: .07, dry: '#9A7444', yg: '#93A84E', bk: { s: [0, 0, 1, 0], a: '#5a4a30', b: '#8d7449', r: .002 } },
@@ -95,14 +95,14 @@ vec3 move16(vec3 p,float h,float w,float ph,float ty,float v,float inst,out floa
 const LEAFVS16 = `precision highp float;attribute vec3 aPos,aNor,aCol;attribute vec4 iA,iB,iC;uniform mat4 uVP;uniform vec3 uCam,uLkF;uniform vec4 uHt,uPk9,uSw,uTip;uniform vec2 uPu9[4];
 varying vec3 vUv;varying vec4 vK,vTi,vMo;
 ${MOVE16}void main(){float c=cos(iA.w),s=sin(iA.w);vec3 ci=floor(aCol+.0005),cf=clamp((aCol-ci)/.96,0.,1.);float w=max(length(aNor)-1.,0.),inst=rnd16(iA.xz);
- vec3 q=aPos*iB.xyz;float h=max(q.y,0.);vec3 wp=vec3(c*q.x+s*q.z,q.y,-s*q.x+c*q.z)+iA.xyz;float gu;wp+=move16(wp,h,w,cf.z,ci.z,ci.y,inst,gu);wp+=spring16(iA.xz,h,uMo.w*iB.y);if(uRn16>0.)wp.y+=drop16(cf.z,w*step(.5,ci.z),inst);
+ vec3 q=aPos*iB.xyz;if(uPk9.w>0.)q.y*=1.-smoothstep(uPk9.w*.62,uPk9.w,length(iA.xz-uCam.xz));/* the sward (055zzzzzzw) sinks into the ground picture at its rim */float h=max(q.y,0.);vec3 wp=vec3(c*q.x+s*q.z,q.y,-s*q.x+c*q.z)+iA.xyz;float gu,li=iB.w;if(uPk9.w>0.){float ga=floor(iB.w/64.);wp.y+=dot(wp.xz-iA.xz,(vec2(ga,iB.w-ga*64.)-32.)/24.);li=1.;}wp+=move16(wp,h,w,cf.z,ci.z,ci.y,inst,gu);wp+=spring16(iA.xz,h,uMo.w*iB.y);if(uRn16>0.)wp.y+=drop16(cf.z,w*step(.5,ci.z),inst);
  if(uPk9.x>0.){for(int k9=0;k9<4;k9++){vec2 dp9=wp.xz-uPu9[k9];float dd9=length(dp9);float r9=uPk9.y*max(iB.x,.7);if(dd9<r9){float f9=(r9-dd9)/r9;f9=f9*f9*(3.-2.*f9);float hh9=clamp(q.y/uPk9.z,0.,1.);wp.xz+=dp9/(dd9+.05)*f9*uPk9.x*hh9;wp.y-=f9*uPk9.x*.3*hh9*hh9;}}}
  if(uHt.x>0.){vec2 to=uCam.xz-iA.xz;float dl=length(to)+.001;float seen=dot(normalize(iA.xyz+vec3(0.,2.,0.)-uCam),uLkF);float lean=uHt.x*smoothstep(.86,.3,seen)*smoothstep(46.,8.,dl);float tw=step(.9,fract(sin(floor(uTime*2.3+iA.x*1.7)*12.9898+iA.z*.31)*43758.5453));wp.xz+=to/dl*h*h*.022*lean+vec2(.7,.45)*h*h*.012*tw*uHt.x*sin(uTime*31.+iA.x);}
  vec3 nq=aNor/max(abs(iB.xyz),vec3(.001));vec3 n=normalize(vec3(c*nq.x+s*nq.z,nq.y,-s*nq.x+c*nq.z));
  if(uTip.z!=0.){vec3 r9=wp-iA.xyz;float a9=dot(r9.xz,uTip.xy),b9=r9.y;r9.xz+=uTip.xy*(a9*uTip.w+b9*uTip.z-a9);r9.y=b9*uTip.w-a9*uTip.z;wp=iA.xyz+r9;a9=dot(n.xz,uTip.xy);b9=n.y;n.xz+=uTip.xy*(a9*uTip.w+b9*uTip.z-a9);n.y=b9*uTip.w-a9*uTip.z;}
  float leaf=step(.5,ci.z)*(1.-step(1.5,ci.z))+step(2.5,ci.z),r1=fract(cf.y*7.31+cf.z*3.17+inst);
  vUv=leaf>.5?vec3(ci.xy/vec2(2048.,1024.)+vec2(step(r1,uSw.y)*uSw.x*(1.-step(1535.5,ci.x)*step(639.5,ci.y)),0.),h):vec3(ci.xy/256.,h);
- vK=ci.z<.5?vec4(aCol*iC.rgb,0.):vec4(cf.x,cf.y,cf.z,ci.z);vTi=iC;vMo=vec4(gu,iB.w,inst,length(uCam-wp));gl_Position=uVP*vec4(wp,1.);}`;
+ vK=ci.z<.5?vec4(aCol*iC.rgb,0.):vec4(cf.x,cf.y,cf.z,ci.z);vTi=iC;vMo=vec4(gu,li,inst,length(uCam-wp));gl_Position=uVP*vec4(wp,1.);}`;
 const LEAFHEAD16 = `precision mediump float;
 #ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
@@ -162,10 +162,17 @@ const BARKMAIN16 = cloud => `void main(){
   op=vK.x;float tip=vK.y,h=dot(t0,uBs),bz=bl.b,hy=vUv.z,nd=smoothstep(9.,2.,D);if(uBr.w<.5){vec4 t3=texture2D(uBark16,vUv.xy*vec2(2.7,3.3)+.37);h=mix(h,h*.72+.28*dot(t3,mix(uBs,vec4(0.,.5,.5,0.),.5)),nd);}vec3 gr=vec3(0.);
   if(on){vec3 dX=dFdx(vL116W),dY=dFdy(vL116W),r1=cross(dY,N),r2=cross(N,dX);float dt=dot(dX,r1);gr=sign(dt)*((dot(t1,uBs)-h)*r1+(dot(t2,uBs)-h)*r2);N=normalize(max(abs(dt),1e-9)*N-gr*uBr.x/(1.+D*.06));}
   if(uBr.w>.5){
-   /* cardon: hollow faces between hard brown edges, a dark pair of spines at every shield (real ones close by, 055zzzzz4; from here on their marks), new growth lighter, the foot gone to cork */
-   float a5=vUv.x*5.,fa=fract(a5)-.5,e=abs(fract(a5+.5)-.5)*2.,rim=smoothstep(.17,.05,e),nr=smoothstep(26.,5.,D);if(on){vec3 Tu=(dFdx(vL116W)*dV.y-dFdy(vL116W)*dU.y)*sign(dU.x*dV.y-dU.y*dV.x);N=normalize(N-Tu/max(length(Tu),1e-6)*fa*2.1*smoothstep(40.,10.,D));}al=mix(uBa,uBb,.25+.6*bz)*mix(.72,1.12,smoothstep(0.,1.,e)*.35+.65*smoothstep(.1,1.,tip));
-   al=mix(al,vec3(.15,.105,.066)*(.7+.6*t0.g),rim*(.35+.5*nr));float yy=fract(vUv.y*30.)-.5,s5=step(e,.46)*smoothstep(.15,.06,abs(yy-e*.55)+e*.17);al=mix(al,vec3(.045,.03,.022),s5*.9*nr);float sc=smoothstep(.60,.70,bl.r)*smoothstep(.5,.2,abs(fa))*smoothstep(.1,.3,tip);al=mix(al,vec3(.17,.14,.105)*(.7+.6*t0.g),sc*.75);
-   float ck=smoothstep(.34,.05,tip+.1*(bz-.5));al=mix(al,mix(vec3(.1,.085,.06),vec3(.24,.21,.17),t0.g),ck);cav=1.-.30*e*e;shn=.1*(1.-ck);
+   /* cardon (055zzzzz4). e is 0 on an edge and 1 in the middle of a face; tip 0 is dead wood, .14 the old foot, 1 the growing end.
+      Hollow faces, a thin hard edge with a dark mark at every pair of spines, faint seams across, grey-green with patches of grey bark where it is old, yellow where it is new */
+   float a5=vUv.x*4.,fa=fract(a5)-.5,e=abs(fract(a5+.5)-.5)*2.,nr=smoothstep(20.,4.,D),fr=smoothstep(60.,16.,D),dead=step(tip,.05);
+   if(on&&dead<.5){vec3 Tu=(dFdx(vL116W)*dV.y-dFdy(vL116W)*dU.y)*sign(dU.x*dV.y-dU.y*dV.x);N=normalize(N-Tu/max(length(Tu),1e-6)*fa*3.*smoothstep(.02,.2,e)*fr);}
+   float yy=fract(vUv.y*34.6+.35*bz)-.5,nw=smoothstep(.70,1.,tip+.34*(bz-.5)),pt=smoothstep(.50,.62,mix(bl.r,bz,.4)+.16*(t0.g-.5)+.10*(.6-tip))*(1.-nw);
+   al=mix(mix(uBa,uBb,.1+.9*bz),vec3(.33,.36,.07),nw*.8);al*=mix(.86,1.08,smoothstep(0.,1.,e))*(1.-.13*nr*smoothstep(.13,.03,abs(yy))*smoothstep(1.,.3,e));
+   al=mix(al,mix(vec3(.20,.192,.18),vec3(.41,.395,.365),t0.g),pt*.85);
+   float rm=smoothstep(.12,.02,e);al=mix(al,mix(vec3(.23,.17,.115),vec3(.36,.30,.13),nw),rm*.6*fr);al=mix(al,vec3(.05,.032,.024),smoothstep(.17,.05,abs(yy)+e*1.1)*nr*.9);
+   al=mix(al,mix(vec3(.1,.088,.07),vec3(.27,.245,.21),t0.g),smoothstep(.32,.15,tip+.1*(bz-.5))*.8);
+   if(dead>.5){vec4 w=texture2D(uBark16,vUv.xy*vec2(2.,.55)+.31);al=mix(vec3(.040,.029,.020),vec3(.215,.150,.088),smoothstep(.15,.8,w.g*.65+t0.g*.35))*(.7+.55*bz);al=mix(al,vec3(.27,.25,.225),smoothstep(.55,.75,bl.r)*.6);}
+   cav=mix(1.-.34*e*e,.55+.45*smoothstep(0.,.5,h),dead);shn=mix(.07,.02,dead)*(1.-pt);
   }else{
    cav=.5+.5*smoothstep(0.,.55,h);al=mix(uBa,uBb,smoothstep(.02,.9,h))*mix(.74,1.24,bz);
    /* [S] the pine that sprouts again after fire: some stand black at the foot */

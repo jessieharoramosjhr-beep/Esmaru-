@@ -212,3 +212,6 @@ in one numbered book, docs/scripts/main-script. The Game Bible, Language Brief a
 27 December update · Seen, not told, and the closet's second wave (Jessie: "You should be able to see it from what they're doing, and then the caption should only be what
 they're saying."). Game Bible, Gameplay and Controller, Reference Art, Development Notes and Playtest Screenshots open with them: tools/briefs/update-2026-12-27i-marks.json
 (blood kept on each garment, who asks, washing, three ways back to a cape) and tools/briefs/update-2026-12-27j-seen-not-told.json (scenes acted, lamps, doorsteps, the first oar).
+
+27 December update · The languages, second pass: the dictionaries read every word list in the game, and what people already say is checked. The Language Brief and the
+Development Notes open with it (tools/briefs/update-2026-12-27k-languages-game-words.json; docs/LANGUAGE-CHECKERS.md, pictures in qa/tongues-book).

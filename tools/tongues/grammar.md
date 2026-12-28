@@ -26,7 +26,7 @@ who: The tongue of the Tálowe of Asunde: walled forest market towns behind the 
 - **The four-day week.** Lùndeyí, Ekóroyí, Osàmeyí and Ìdè, the market day, when nobody works the fields.
 - NEW **The one who.** *Nò* (that) opens it: *Gbèdí nò dè ísú ń*, the person who sold me.
 - NEW **More than.** *Kpàsà* (before): *Osàme gbàlà kpàsà gígbé*, the sea is bigger than the river.
-- NEW **Trust is a trader’s word.** *Gbè kpe pè*: leave your cowries with somebody.
+- NEW **Trust is a trader’s word.** *Dùkpí kpe pè*: leave your cowries with somebody.
 ## hiromb
 who: The tongue of the Hirombe of Pelu, the mangrove rice islands where the rivers meet the sea: rice in walled tidal fields, salt and oysters. No kings: elders’ councils, age-sets, and masked spirits who keep the law. Women own the rice seed.
 - **Sounds.** b d f h k l m n ng p r s t w y. Vowels a e i o u and ë, a short “uh”.

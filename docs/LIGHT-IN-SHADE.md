@@ -1,0 +1,94 @@
+# LIGHT: light in the shade and at night
+
+**Start here if Jessie gave you "the lighting task".** Its name on the [work sheet](unfinished-work.md) is **LIGHT**. It has a name and not a number, because the number it had for an hour (53) is also the number of an older, finished task in another list. See the checkpoint log below for current status.
+
+Handed over on 28 December 2026 by the session that built the true light. Nothing for this task has been changed in the game yet; this page is what was found.
+
+## What Jessie asked (28 Dec 2026)
+
+> "Create a task in the tracker specifically for lighting. Like in shading and stuff like that. Like the lighting within the shades. 'Cause I feel like whenever it's nighttime or say the characters in shaded areas, the realism kind of goes away. So I want that to be its own task. And not just part of something else."
+
+> "Either only work on that or stop working on it and work on what you were doing."
+
+So: do only this until it is done. The look is photorealism: a still should be taken for a photograph ([CLAUDE.md](../CLAUDE.md), "The bar"; the Reference Art brief in [briefs](briefs/)).
+
+**In it:** people and things under trees, beside walls and cliffs, indoors, at dusk, by moon and stars, by fire and lamp.
+**Not in it:** skin's own grain and hair edges by day (51, another session), the night's grade and fog that build with her fear (41, branch `claude/night-look-41`: look at it first, it changes the same nights), the time caves (20).
+
+## Read first
+
+1. [LIGHT.md](LIGHT.md): how the island is lit, the research, what was mended and must not be mended back. "Skin in the light" above all.
+2. [HANDOFF-LIVE.md](HANDOFF-LIVE.md), "True light".
+3. [LEADS-LOOK.md](LEADS-LOOK.md): how skin takes light.
+
+## What was found
+
+Pictures: [her face in tree shade](../qa/light-in-shade/1-tree-shade-face.jpg), [her arm in tree shade](../qa/light-in-shade/2-tree-shade-arm.jpg), [her face with the sun on it](../qa/light-in-shade/3-sun-on-her-face.jpg).
+
+**With the sun on her it works:** the shadow of her hair falls across her cheek, the skin has depth. **In tree shade it goes flat and orange.** Measured on those pictures (linear light, small patches, one picture each, so take them as a direction and not as exact):
+
+| Patch | How bright | Red against blue | How much it varies inside the patch |
+|---|---|---|---|
+| Cheek, sun | .146 | 7.4 | .024 |
+| Cheek, tree shade | .073 | 4.2 | .008 |
+| Upper arm, tree shade | .072 | 6.6 | .003 |
+| Shoulder, tree shade | .069 | 2.4 | .002 |
+| Grass in the deep shade beside her | .005 | | |
+
+- She is far brighter than the shaded grass beside her. Skin is lighter than grass, but not by that much.
+- Her shaded arm is about as orange as her sunlit cheek. In open shade most light comes from the blue sky, so it should be cooler than in the sun **[S: LIGHT.md, "What the real thing does"]**.
+- Across an arm or a shoulder the light hardly changes, so there is no form. In a photograph in shade the top is lit by the sky, the underside is darker and warmer, and where arm meets body, under the chin, under hair and inside clothes it goes dark.
+- Night was **not** looked at again in this round. Older night pictures: `qa/true-light/4-night.jpg`, `look-land-night.jpg`.
+
+**Suspicions, none proven:**
+1. The sky's share on people is not cut down by the tree above them as much as it is on the ground (`l116open` against `lsHem`, `lsF`, `lsG` in `055zzz7a`).
+2. The light from below (`lsG`) is strong and warm even when the ground there is itself in shade.
+3. The opened eye (`TLIGHT16.M.ex`) lifts skin more than ground. It was mended once, on 26 Dec; check it again in deep shade.
+4. In scenes, a simple stand-in body that throws people's shadows (`c117ActorShadow` in 031, the mesh `pcap`) may put a person in their own shadow. An earlier claim that no sun reached her was wrong: the meter was broken.
+
+## Where the code is
+
+| What | Where |
+|---|---|
+| Shade far off, open sky, fire shadows, haze, the eye | `055zzzzzy-true-light.js` (`HH.trueLight16`; values to try live in `TLIGHT16.M`) |
+| The sums every lit thing shares | `031-narrative-v116.js`: `l116open`, `l116stand`, `l116pts`, `l116eye`, `l116air` |
+| Skin, cloth and eyes on people | `055zzz7a-lead-skin.js`: `lsHem` (sky above, ground below), `lsSpec`, `lsSkin`, `lsCloth`, `lsOut` |
+| Leaves in shade | `055zzzzz5-leaf-light.js` |
+| Rooms | `055zzzzzzh`, `HH.rooms16` |
+| Lamps and torches | `055zzz2`, `055zzzzz8` |
+
+Session 51 is adding a few lines about the grain of skin in `055zzz7a`, in the branch that starts `else if(uKind<1.5){cl=`. Leave those lines; the light functions above them are yours.
+
+## How to look
+
+```sh
+python3 build.py
+LIVE=/tmp/look OUT=/tmp/look/pic- node tools/light/look-live.cjs
+```
+
+Make the folder first. The game starts once and then waits for small command files; the list is at the top of the tool. Stand the same person in sun, in tree shade, by a wall, indoors, at .48 (sunset) and .72 (night), and by a fire. Read a patch with `o.px`, so "too bright" becomes a number.
+
+## Do it in this order
+
+1. Claim **LIGHT** on the sheet and push the claim.
+2. Take the "before" pictures: Lisuna, Mateo and one villager in each of the places above, at 4 hours. Look at them beside real photographs of brown skin in open shade, under trees, by moonlight and by one flame.
+3. Research and write it into `docs/LIGHT.md` with links, tagged [S] or [G]: how much darker shade is than sun, its colour under leaves and beside a wall, how the eye sees by moon and by fire.
+4. Find out which suspicion is true by switching one thing off at a time. Change nothing before that.
+5. Fix the shade by day first, then dusk, then moon, then fire and indoors. One at a time, with the same pictures again after each.
+6. Give the form back: sky from above, ground from below in the ground's own shaded colour, darkness in the folds.
+7. Test, look at the pictures, update `LIGHT.md`, the handoff and the briefs, and push.
+
+## Rules that will bite
+
+- No second shadow map, no pass over the whole screen, no allocation in a frame; phones first ([CLAUDE.md](../CLAUDE.md) section 5).
+- Picture slots 9 to 15 are taken. A new picture on a lit program in one of them turned everybody orange once.
+- Don't "repair" flat light by making everything darker. Players must still see where they walk at night.
+- Lisuna's shape is settled. Leave it.
+
+## Done when
+
+- The same person holds as a photograph in sun, tree shade, beside a wall, indoors, at dusk, by moon and by fire, in pictures Jessie has seen.
+- `tests/true-light.cjs` passes with PART=shade, fire, sun, fog, eye and skin, and new checks compare skin with the ground beside it in shade and at night.
+- `lisuna-night`, `night-eyes` (it stalled after the caught scene on 27 Dec, before this task), `story`, `eagle-eye`, `smooth-frame` and `dragon-tree` have been run and their results written down.
+
+**2026-12-28 04:23 UTC** · gameplay/light-53 from e2ed9f0 · Claimed from 1.14.23. No tests yet. Capture baseline portraits and isolate sky, bounce and exposure.

@@ -2,7 +2,7 @@
 
 The creole of the quarters, made by the children of the shipmates out of all three mainland tongues, with Castilian filler words. It takes a generation: nobody speaks it in Mateo’s time.
 
-**388 words.** [PDF for a phone](bigbaka.pdf) · [All the languages](README.md)
+**437 words.** [PDF for a phone](bigbaka.pdf) · [All the languages](README.md)
 
 ## How it works
 
@@ -30,6 +30,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | **amu** | master, owner of a person |  |
 | **amu-e** | praise call on "amu", used in bolunde |  |
 | **ante** | before |  |
+| **asule** | tool | Tálo àsùlé |
 | **awal** | guest, stranger |  |
 | **ay** | he, she, they (one person) |  |
 | **aybu** | they (several) |  |
@@ -43,6 +44,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | **baasu** | sibling |  |
 | **baayi** | enemy |  |
 | **bal** | stand |  |
+| **basta** | enough | from Castilian |
 | **bes** | time, occasion (Castilian vez) |  |
 | **bi-** | plural of people and things (Hiromb people-plural bi-): bikemi, children |  |
 | **biiri** | under |  |
@@ -65,6 +67,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 |---|---|---|
 | **daamo** | father |  |
 | **daasa** | grandparent |  |
+| **dege** | part, chapter | Tálo degé (counting) |
 | **dekenbu** | the small food plot the enslaved work for themselves (H deken field + bu ours) |  |
 | **dekere** | young, new |  |
 | **depue** | after |  |
@@ -72,11 +75,14 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | **deuda** | debt |  |
 | **dibe** | evidence, the seen (Hiromb dibën) |  |
 | **dikpi** | granary |  |
+| **dina** | to put | Saro dina |
 | **do** | two; ends a question (Hiromb) |  |
 | **dola** | nine |  |
 | **domi** | remember |  |
 | **dooba** | place (Saro) |  |
 | **doobe** | big |  |
+| **doso** | to choose | Tálo dosò |
+| **dugbe** | please | from Tálo dúgbé |
 | **dur** | lose |  |
 
 ### E
@@ -84,14 +90,18 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | Bigbaka | English | How it is made |
 |---|---|---|
 | **edak** | grass |  |
+| **edeng** | rush | Hiromb edeng |
 | **eho** | root |  |
 | **ekep** | flower |  |
 | **ekorobun** | the escape road, under Ekoro who owns iron and roads (T Ekoro + H bun) |  |
 | **ekos** | tree |  |
 | **ekpo** | basket |  |
+| **emirak** | nut | Hiromb emirak (plants) |
+| **emirak ka luto** | pine nut | nut of the tree |
 | **en** | I saw it (Hiromb -ën) |  |
 | **entonces** | then (Castilian filler) |  |
 | **epe** | leaf |  |
+| **etelen** | plant fibre | Hiromb etëlën |
 
 ### F
 
@@ -101,6 +111,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | **faalotaa** | dusk |  |
 | **faamo** | the dry season |  |
 | **faanyo** | healer |  |
+| **faayike** | hot |  |
 | **faayiye** | angry |  |
 | **fasi** | be |  |
 | **fayipapel** | a written pass, real or forged (T Fayi the messenger + papel) |  |
@@ -110,10 +121,10 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | **fifo** | teach |  |
 | **fuhe** | where? |  |
 | **fula** | fire |  |
+| **fulok** | place | Hiromb fulok |
 | **funam** | island |  |
 | **fuuda** | make |  |
 | **fuuso** | breath |  |
-| **fuuye** | light (not heavy) |  |
 | **fuuyi** | lie, tell a lie; false |  |
 
 ### G
@@ -126,6 +137,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | **gbawo** | ten |  |
 | **gbesi** | know |  |
 | **gbikpe** | white, pale |  |
+| **gbokpu** | ring, loop | Tálo gbòkpu (tools) |
 | **gbukpi** | think |  |
 | **gofa** | knife |  |
 
@@ -147,6 +159,8 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | **ihelembari** | double thanks, for someone who risked something for you (H ihelem + S mbari) |  |
 | **ika** | fish |  |
 | **ike** | cloth |  |
+| **ike ka seetu** | bandage | Tálo íké cloth + Saro seetu bind |
+| **ikpolu** | bundle | Tálo ìkpólù (trade) |
 | **imone** | oyster, shellfish |  |
 | **ipel** | seed |  |
 | **isu** | sell |  |
@@ -181,11 +195,15 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | **kadena** | chain, shackle; chain/chains: Castilian cadena heard as a Hiromb ka- word, so it took the tu- plural |  |
 | **kador** | strong (Hiromb, frozen ka-) |  |
 | **kala** | say, speak; tell (Tálo) |  |
+| **kalor** | a sign; a button | Hiromb kalor, the ka- fossil kept |
+| **kalor ka ndoo** | bookmark | sign of keeping |
+| **kamayi** | net | Hiromb kamayi (water) |
 | **kambo** | fight; quarrel (Saro) |  |
 | **kambode** | war |  |
 | **kambor** | canoe |  |
 | **kanal** | picture (Hiromb) |  |
 | **kanop** | thing (Hiromb) |  |
+| **kanop ka sodiya** | controller | thing of the game |
 | **kapus** | hollow (Hiromb, frozen ka-) |  |
 | **kar** | hold |  |
 | **kase** | bow |  |
@@ -216,7 +234,9 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | **kose** | side (Tálo kòsé) |  |
 | **kow** | near |  |
 | **kpana** | four |  |
+| **kpatu** | new | from Tálo kpàtú |
 | **kpe** | one |  |
+| **kpede** | to fix, to mend | Tálo kpèdé (tools) |
 | **kpekpe** | cowrie, money |  |
 | **kpekpo** | keep, guard |  |
 | **kpendumo** | the quarters, all nations under one roof (T kpe one + S ndumo house) |  |
@@ -241,14 +261,19 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | **lemingiri** | tears |  |
 | **lendendo** | weaver |  |
 | **lep** | cook |  |
+| **lera** | pain | from Saro |
 | **ley** | law |  |
 | **lok** | hear (Hiromb) |  |
 | **lon** | burn |  |
 | **loongi** | help |  |
+| **loosiya** | skill | Saro loosiya |
 | **loto** | field |  |
 | **lowe** | explain (Saro) |  |
 | **lugi** | pay |  |
 | **lulo** | sleeping mat |  |
+| **lulo ka nom** | bedroll | Tálo lúlò mat + Hiromb nom sleep |
+| **luto ka kalor** | keyboard | wood of signs |
+| **luto ka trabu** | workbench | Tálo lúto tree + Castilian trabu work |
 
 ### M
 
@@ -272,6 +297,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | **manyana** | tomorrow |  |
 | **mapel** | food; rice |  |
 | **marong** | palm wine, beer |  |
+| **mas** | more | Castilian más |
 | **masane** | salt |  |
 | **masis** | meat |  |
 | **mater** | mud |  |
@@ -284,10 +310,13 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | **mbari** | thanks (Saro) |  |
 | **mbelo** | beautiful |  |
 | **mbiro** | spirit |  |
+| **mbiro gbikpe** | the Pale | twin word: Saro mbiro spirit + Tálo gbíkpè white; newer; olambiro is the older word, both are said |
+| **mbiwa** | bag | Saro mbiwa (adukpe already means a thousand) |
 | **mbiye** | spouse, partner |  |
 | **mbooso** | bad |  |
 | **mbuta** | take |  |
 | **mbuu** | empty |  |
+| **mbuuke** | light (not heavy) |  |
 | **mbuure** | curse |  |
 | **mbuusi** | hair |  |
 | **mes** | taste (Hiromb mës) |  |
@@ -295,9 +324,11 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | **minyi** | star |  |
 | **mogbu** | call |  |
 | **mol** | drink |  |
+| **moole** | mercy | from Saro moolee |
 | **mose** | touch (Tálo mòsè) |  |
 | **mucho** | much (Castilian) |  |
 | **muchu** | very |  |
+| **muneda** | coin | Castilian moneda |
 
 ### N
 
@@ -314,12 +345,14 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | **ndaawu** | ship |  |
 | **ndai** | person |  |
 | **ndambo** | year |  |
+| **ndawi** | to press | Saro ndawii |
 | **ndayiyo** | people |  |
 | **ndeela** | face |  |
 | **ndeesa** | sickness; sick |  |
 | **ndeki** | kill |  |
 | **ndii** | weep |  |
 | **ndiiru** | sad |  |
+| **ndoko ka sodiya** | code | marks of the game |
 | **ndoli** | peace; well, healthy |  |
 | **ndolimalon** | deep peace, safe at last (S ndoli + H malon) |  |
 | **ndoliya** | quiet |  |
@@ -348,6 +381,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | **ngarop** | bird |  |
 | **ngases** | monkey |  |
 | **ngat** | cut |  |
+| **ngayol** | deer | Hiromb ngayol |
 | **ngeesi** | break |  |
 | **ngep** | hide |  |
 | **ngirindo** | fisher |  |
@@ -375,6 +409,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | **nyiibe** | dream |  |
 | **nyirimbuu** | hungry |  |
 | **nyoosi** | weak |  |
+| **nyuri** | to use | Saro nyurii |
 
 ### O
 
@@ -388,6 +423,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | **osame-lao** | across the sea (replaces osame-sayd) |  |
 | **osarokiti** | a child born on the crossing, belongs to Ma Osaro (Osaro + T kiti child) |  |
 | **otrabe** | again |  |
+| **otro** | other | Castilian otro |
 | **oy** | today |  |
 
 ### P
@@ -400,8 +436,10 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | **pel** | eat |  |
 | **pem** | walk |  |
 | **pero** | but |  |
+| **poblema** | problem | Castilian problema |
 | **porke** | because |  |
 | **presu** | price |  |
+| **pueba** | to try; a test | Castilian prueba |
 | **pues, bueno, entonces, ya, nomás, nadie, pa** | Castilian filler words |  |
 | **pueta** | door |  |
 
@@ -425,18 +463,24 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | **santu** | saint |  |
 | **saro** | river |  |
 | **sas** | close |  |
-| **sase** | ask |  |
+| **sase** | ask; slow |  |
 | **sawa** | five |  |
 | **seebi** | true |  |
+| **seeli** | time, a while | Saro seeli |
 | **seeri** | tooth |  |
 | **seetu** | bind, chain |  |
 | **sek** | build |  |
 | **sel** | wait |  |
+| **semide** | to send | Saro semidee |
 | **senyo** | lord, chief |  |
 | **si** | if |  |
 | **siempe** | always |  |
 | **siili** | small |  |
 | **siiwa** | story |  |
+| **sodi** | to play | Saro soodi |
+| **sodindo** | player | Saro soodindo |
+| **sodiya** | a game | Saro soodiya |
+| **soki** | a blow, a hit | Saro soki |
 | **sooye** | dance |  |
 | **sop** | plant, sow |  |
 | **suuli** | moon |  |
@@ -446,20 +490,22 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | Bigbaka | English | How it is made |
 |---|---|---|
 | **ta** | is doing (Castilian está) |  |
-| **taange** | hot |  |
 | **taara** | village |  |
+| **tadi** | late | from Castilian tarde |
 | **tal** | three |  |
 | **tambe** | also |  |
 | **teefe** | full |  |
 | **teeli** | see |  |
 | **teeni** | good |  |
 | **tego** | stone |  |
+| **tego ka fula** | brick | stone of fire, Tálo |
 | **tekpu** | spear |  |
 | **tel** | wake |  |
 | **tenjo** | iron |  |
 | **tenjondo** | smith |  |
 | **tit** | wash |  |
 | **tita** | a little, few |  |
+| **todabia** | still, yet | Castilian todavía |
 | **toobi** | gift; give |  |
 | **toolo** | long |  |
 | **toonde** | foot |  |
@@ -488,15 +534,18 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 |---|---|---|
 | **wa** | you (one person); yes |  |
 | **wabu** | you (several) |  |
+| **weju** | sound | Saro weeju |
 | **wele** | speech (Tálo) |  |
 | **wes** | carry |  |
 | **wey** | far |  |
+| **wil** | to change | Hiromb wil |
 | **wimi** | red |  |
 | **woore** | blood |  |
 | **woyindo** | praise-singer, keeper of songs |  |
 | **woyiya** | voice |  |
 | **woyiye** | glad |  |
 | **wuro** | day |  |
+| **wutinu** | wound | Saro wutiinu |
 | **wuusu** | wind |  |
 | **wuuyo** | life; live |  |
 
@@ -536,12 +585,15 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | baby | **kemili** |
 | back | **jaasi** |
 | bad | **mbooso** |
+| bag | **mbiwa** |
+| bandage | **ike ka seetu** |
 | the baptism name the Crown writes down (S toro name + papel) | **toropapel** |
 | basket | **ekpo** |
 | be | **fasi** |
 | be born | **kuumi** |
 | beautiful | **mbelo** |
 | because | **porke** |
+| bedroll | **lulo ka nom** |
 | bee | **idak** |
 | beer | **marong** |
 | before | **ante** |
@@ -553,9 +605,11 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | black | **kpeyi** |
 | bless | **ndaawe** |
 | blood | **woore** |
+| a blow | **soki** |
 | blue | **kode** |
 | bone | **ngaami** |
 | book (Hiromb kasëp) | **kasep** |
+| bookmark | **kalor ka ndoo** |
 | bow | **kase** |
 | bowl | **abe** |
 | brand | **kaadi** |
@@ -563,11 +617,14 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | bread | **pan** |
 | break | **ngeesi** |
 | breath | **fuuso** |
+| brick | **tego ka fula** |
 | bring | **ngar** |
 | bronze | **madep** |
 | build | **sek** |
+| bundle | **ikpolu** |
 | burn | **lon** |
 | but | **pero** |
+| a button | **kalor** |
 | buy | **lagi** |
 
 ### C (English)
@@ -584,16 +641,22 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | chain | **seetu** |
 | chain, shackle | **kadena** |
 | chain/chains: Castilian cadena heard as a Hiromb ka- word | **kadena**, **tudena** |
+| change | **wil** |
+| chapter | **dege** |
 | chicken | **ngana** |
 | chief | **senyo** |
 | child | **kemi** |
 | a child of two nations, said fondly (S joro + H mapel) | **joromapel** |
+| choose | **doso** |
 | close | **sas** |
 | cloth | **ike** |
 | cloud | **booro** |
+| code | **ndoko ka sodiya** |
+| coin | **muneda** |
 | cold time of year | **yeele** |
 | come | **rak** |
 | come home | **buelbe** |
+| controller | **kanop ka sodiya** |
 | cook | **lep** |
 | count | **abo** |
 | cow | **ngaber** |
@@ -614,6 +677,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | death | **ngaayi** |
 | debt | **deuda** |
 | deep peace, safe at last (S ndoli + H malon) | **ndolimalon** |
+| deer | **ngayol** |
 | did (Castilian ya) | **ja** |
 | die | **ngaayi** |
 | dog | **ngamung** |
@@ -637,6 +701,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | empty | **mbuu** |
 | ends a question (Hiromb) | **do** |
 | enemy | **baayi** |
+| enough | **basta** |
 | enslaved person | **kautibu** |
 | event (Saro tuubo) | **tubo** |
 | every | **gbada** |
@@ -663,6 +728,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | fish | **ika** |
 | fisher | **ngirindo** |
 | five | **sawa** |
+| fix | **kpede** |
 | flee | **ngos** |
 | flower | **ekep** |
 | food | **mapel** |
@@ -680,6 +746,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 
 | English | Bigbaka |
 |---|---|
+| a game | **sodiya** |
 | gift | **toobi** |
 | give | **toobi** |
 | glad | **woyiye** |
@@ -718,11 +785,12 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | here | **njaa** |
 | hide | **ngep** |
 | hill | **bindo** |
+| a hit | **soki** |
 | hold | **kar** |
 | hollow (Hiromb, frozen ka-) | **kapus** |
 | honey | **idak** |
 | horse | **ngake** |
-| hot | **taange** |
+| hot | **faayike** |
 | house | **ndumo** |
 | how many? | **kuantu** |
 | how? | **komo** |
@@ -750,6 +818,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | keep | **kpekpo** |
 | keeper of songs | **woyindo** |
 | the Keilan, hearth people (K keila hearth + T -we people) | **keilawe** |
+| keyboard | **luto ka kalor** |
 | kill | **ndeki** |
 | king | **rei** |
 | knife | **gofa** |
@@ -760,6 +829,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | English | Bigbaka |
 |---|---|
 | lambi alone = freed by paper | **lambifal** |
+| late | **tadi** |
 | laugh | **jeewa** |
 | law | **ley** |
 | leaf | **epe** |
@@ -767,10 +837,11 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | leopard | **ngadong** |
 | lie, tell a lie | **fuuyi** |
 | life | **wuuyo** |
-| light (not heavy) | **fuuye** |
+| light (not heavy) | **mbuuke** |
 | a little | **tita** |
 | live | **wuuyo** |
 | long | **toolo** |
+| loop | **gbokpu** |
 | lord | **senyo** |
 | lose | **dur** |
 | love | **nyaame** |
@@ -788,12 +859,15 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | me | **mi** |
 | meat | **masis** |
 | medicine | **mangal** |
+| mend | **kpede** |
+| mercy | **moole** |
 | milk | **mawol** |
 | millet | **malat** |
 | millet and rice | **joromapel** |
 | money | **kpekpe** |
 | monkey | **ngases** |
 | moon | **suuli** |
+| more | **mas** |
 | mother | **nyaa** |
 | mother's brother | **bunda** |
 | mouth | **baari** |
@@ -808,8 +882,9 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | name | **toro** |
 | near | **kow** |
 | neck | **mbaku** |
+| net | **kamayi** |
 | never | **nunka** |
-| new | **dekere** |
+| new | **dekere**, **kpatu** |
 | night | **ngaa** |
 | nine | **dola** |
 | no | **tum** |
@@ -817,6 +892,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | no one at all (H tum + nadie, a double no) | **tumnadie** |
 | not | **tum** |
 | now | **ora** |
+| nut | **emirak** |
 
 ### O (English)
 
@@ -830,6 +906,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | open | **jaagi** |
 | or | **o** |
 | orphan | **kemi ka ndee** |
+| other | **otro** |
 | owl | **ngamer** |
 | own | **nekpo** |
 | owner of a person | **amu** |
@@ -839,10 +916,13 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 
 | English | Bigbaka |
 |---|---|
+| pain | **lera** |
 | pale | **gbikpe** |
+| the Pale | **mbiro gbikpe** |
 | the Pale (K ola pale + S mbiro spirit) | **olambiro** |
 | palm oil | **maler** |
 | palm wine | **marong** |
+| part | **dege** |
 | partner | **mbiye** |
 | path | **nyende** |
 | pay | **lugi** |
@@ -850,12 +930,21 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | people | **ndayiyo** |
 | person | **ndai** |
 | picture (Hiromb) | **kanal** |
+| pine nut | **emirak ka luto** |
+| place | **fulok** |
 | place (Saro) | **dooba** |
 | plant | **sop** |
+| plant fibre | **etelen** |
+| play | **sodi** |
+| player | **sodindo** |
+| please | **dugbe** |
 | pot | **ono** |
 | praise-singer | **woyindo** |
 | pray | **ndaasi** |
+| press | **ndawi** |
 | price | **presu** |
+| problem | **poblema** |
+| put | **dina** |
 
 ### Q (English)
 
@@ -875,6 +964,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | remember | **domi** |
 | return | **buelbe** |
 | rice | **mapel** |
+| ring | **gbokpu** |
 | river | **saro** |
 | road | **nyende** |
 | root | **eho** |
@@ -883,6 +973,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | run away | **ngos** |
 | to run for freedom | **bunlambi** |
 | a runaway (H bun go + S lambi free) | **bunlambi** |
+| rush | **edeng** |
 
 ### S (English)
 
@@ -901,6 +992,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | seed | **ipel** |
 | seize, take by force (Hiromb hes) | **hes** |
 | sell | **isu** |
+| send | **semide** |
 | set free | **lambi** |
 | seven | **noda** |
 | shellfish | **imone** |
@@ -916,13 +1008,16 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | sick | **ndeesa** |
 | sickness | **ndeesa** |
 | side (Tálo kòsé) | **kose** |
+| a sign | **kalor** |
 | sing | **kasol** |
 | sit | **fek** |
 | six | **felu** |
+| skill | **loosiya** |
 | skin | **fende** |
 | sky | **ndaa** |
 | sleep | **nom** |
 | sleeping mat | **lulo** |
+| slow | **sase** |
 | small | **siili** |
 | smith | **tenjondo** |
 | smoke | **mawar** |
@@ -933,6 +1028,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | some | **unu** |
 | song | **kasol** |
 | a song sung in every tongue at once (H kasol + S woyi) | **kasolwoyi** |
+| sound | **weju** |
 | sow | **sop** |
 | spear | **tekpu** |
 | speech | **nyele** |
@@ -942,6 +1038,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | stand | **bal** |
 | star | **minyi** |
 | steal | **ngumi** |
+| still | **todabia** |
 | stone | **tego** |
 | storm | **ndaakambo** |
 | story | **siiwa** |
@@ -964,6 +1061,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | tears | **lemingiri** |
 | tell (Tálo) | **kala** |
 | ten | **gbawo** |
+| a test | **pueba** |
 | thanks (Saro) | **mbari** |
 | that | **njo** |
 | then (Castilian filler) | **entonces** |
@@ -976,11 +1074,13 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | three | **tal** |
 | thunder | **ndaagunda** |
 | tide | **Ambaru** |
+| time | **seeli** |
 | time, occasion (Castilian vez) | **bes** |
 | to | **pa** |
 | today | **oy** |
 | tomorrow | **manyana** |
 | tongue | **laako** |
+| tool | **asule** |
 | tooth | **seeri** |
 | touch (Tálo mòsè) | **mose** |
 | toward | **pa** |
@@ -988,6 +1088,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | trader | **kaasindo** |
 | tree | **ekos** |
 | true | **seebi** |
+| try | **pueba** |
 | twenty | **akpo** |
 | twin | **jaariyo** |
 | two | **do** |
@@ -997,6 +1098,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | English | Bigbaka |
 |---|---|
 | under | **biiri** |
+| use | **nyuri** |
 | used as a warning code | **malondo** |
 | used in bolunde | **amu-e** |
 
@@ -1032,6 +1134,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | what? | **ke** |
 | when? | **sabe** |
 | where? | **fuhe** |
+| a while | **seeli** |
 | white | **gbikpe** |
 | who? | **ahe** |
 | why? | **bosa** |
@@ -1044,6 +1147,8 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | womb | **kemindumo** |
 | word | **nyele** |
 | work | **trabu** |
+| workbench | **luto ka trabu** |
+| wound | **wutinu** |
 
 ### Y (English)
 
@@ -1053,6 +1158,7 @@ The creole of the quarters, made by the children of the shipmates out of all thr
 | year | **ndambo** |
 | yes | **wa** |
 | yesterday | **aye** |
+| yet | **todabia** |
 | you (one person) | **wa** |
 | you (several) | **wabu** |
 | young | **dekere** |

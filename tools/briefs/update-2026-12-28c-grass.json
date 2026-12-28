@@ -1,0 +1,71 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   GRASS",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Grass you stand in",
+   "sections": [
+    [
+     "What Jessie asked",
+     "“Fix the photorealism.” 28 December 2026, of the scenes by day still looking like a game. The ground gave them away first: a flat picture of grass, one green to the top of the hill."
+    ],
+    [
+     "What a field is",
+     "Standing tufts all the way, 8 to 25 centimetres where goats graze, in patches, taller where nobody goes. Living green and dead straw side by side, more straw on the dry side of the island. Bare earth between them, dark because it lies in their shade."
+    ],
+    [
+     "At your feet and far off",
+     "You stand in it: blades cross in front of the stones, and it bends where you walk. Farther off the tufts run together into broken light and dark with straw tips. There is never a line where one becomes the other."
+    ],
+    [
+     "Never",
+     "One flat green. A tuft on a level foot on a hillside. Grass on black sand, on rock, on a floor or in a trodden path."
+    ]
+   ],
+   "fixes": []
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "SWARD16: the grass round the lens",
+   "sections": [
+    [
+     "Files",
+     "055zzzzzzw-sward (HH.sward16), the leaf shader in 055zzzzz5, the ground shader in 038. Sources and gaps: docs/VILLAGE-REALISM.md, “Grass”."
+    ],
+    [
+     "How",
+     "One buffer of tufts fixed to the world that wraps round as you walk; only new rows are worked out. Heights from rooted16.at, slope packed beside them, colour and straw from the ground shader’s own noise. Drawn at the end of the leaf pass with its light."
+    ],
+    [
+     "Cost",
+     "About 53,000 triangles in three draws, 12,000 on a phone; 0.04 ms a frame to follow. Not measured on a real phone or a machine with a graphics chip."
+    ],
+    [
+     "Test",
+     "tests/sward.cjs, on the pad: feet on the drawn ground, none on sand, rock or paths, tufts keep their place while she walks. Pictures in qa/sward."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+   "title": "Grass, 28 December 2026",
+   "images": [
+    [
+     "qa/sward/1-by-day.jpg",
+     "By the goat pen, mid-morning. Every tuft stands on the slope."
+    ],
+    [
+     "qa/sward/2-the-other-way.jpg",
+     "From inside the pen: trodden earth, grass at its edge."
+    ],
+    [
+     "qa/sward/6-without-it.jpg",
+     "The same place without it."
+    ],
+    [
+     "qa/sward/3-early.jpg",
+     "Soon after sunrise."
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   CONCEPT, NOT BUILT",
+ "footer": "A concept, nothing built   /   Earlier editions follow for reference",
+ "closing": "A concept only.",
+ "briefs": {
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Movie mode: a concept",
+   "sections": [
+    [
+     "Where it stands",
+     "Jessie, 28 December 2026: “I just want you to start planning the concept, I don't want you necessarily to start working on it yet.” Nothing is built. That it plays with nothing touched is decided; most of the rest is a proposal. The page below this one is still the current direction."
+    ],
+    [
+     "What it is",
+     "Lisuna’s act, from the birthday supper to the third night, playing itself as a film, live in the game. Not the open island and not Mateo’s game. The model is the movie mode of The Quarry (Supermassive Games, 2022)."
+    ],
+    [
+     "Nothing to touch",
+     "“I want it to be so that the player can watch it fully without having to touch anything.” Press Play and the whole act runs to its end. Pages turn by themselves, chapters run into each other, and Lisuna makes every choice and does every hold, walk and fight, the arm at the bite too. Open from the start. Three optional questions can shape how she chooses."
+    ],
+    [
+     "The extra: watch, but you choose",
+     "The same film, turned on by choice, that waits at the big decisions, as plain words in the bottom right corner. Built after the main one."
+    ],
+    [
+     "The controller",
+     "Proposed: pause, chapters, and take over, where one press puts you in her place from that moment. Nobody needs any of them to reach the end."
+    ],
+    [
+     "What is missing",
+     "Natural walking, staging and shots for the fights, shorter free afternoons, and a list of every choice in the act with a rule for each. Research, sources and decisions: docs/MOVIE-MODE.md."
+    ]
+   ]
+  }
+ }
+}

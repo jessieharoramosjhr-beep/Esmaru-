@@ -193,6 +193,31 @@ automated readers, so **which paper says which is not confirmed**. Read them in 
 **Cost** [measured without a graphics card, so sizes only]: about 220,000 points for a room, and under half of that (its shell) from 13 m off; nothing beyond 34 m. Built once in small
 steps as somebody comes near, about half a second in all. On Performance: smaller pictures, half the hair, half the twigs, no smoke in the beam. **Not tried on a real phone.**
 
+## Grass (28 Dec 2026)
+Jessie, of the scenes by day still looking like a game: "fix the photorealism". The first thing that gave them away was the ground: a
+flat picture of grass, the same green to the hill, with a tuft here and there.
+
+**What is known**
+- [S, excerpt] Where the summer is dry, annual grasses take over, the more so the harder the drought
+  ([Clary 2008, 50 sites in Iberia](https://link.springer.com/doi/10.1007/s11258-007-9294-9)). [G] So a good part of what stands is dead straw,
+  and more of it on the dry side of the island and late in the dry season.
+- [S, excerpt] Grazing keeps a natural pasture shorter and leaves less of the ground covered; left alone it stands higher and keeps more dead
+  stuff at the end of spring ([Sardinia](https://agris.fao.org/search/en/records/6472272477fd37171a72fd62)). [G] The village keeps goats: tufts
+  of 8 to 25 cm in patches, bare earth between, taller where nobody goes.
+- [S, excerpt] *Hyparrhenia hirta*, the tall grass of dry slopes (cerrillo), stands half a metre to a metre, and up to 1.8 m in flower
+  ([Feedipedia](https://feedipedia.review.fao.org/node/25043)). The taller tufts already in the game are at the short end of that.
+- **Gap:** no source was found for how tall or how thick grass stands in the Canaries themselves, month by month. All three pages above were
+  read as search excerpts, not whole.
+
+**What was built** (`055zzzzzzw-sward.js`, and the ground's own shader in `038`)
+- Standing tufts all round you, 9 m each way, sinking into the ground picture at the edge so no ring shows. Each takes its colour and its
+  share of straw from the same sums as the ground under it, bends under feet and in the wind, and is lit, shaded and wet like every plant.
+- Its foot follows the slope. The first try drew every tuft on a level foot, and on a hill half of it was under the earth.
+- Between the tufts the ground is darker, because it lies in their shade. Past them the ground picture breaks up into tufts a hand wide
+  with straw tips, so the near field and the far one are the same field.
+- 53,000 triangles and one draw for each of three shapes; a phone gets 5.5 m and about 12,000. Following you costs 0.04 ms a frame.
+- **Not checked:** a real phone, and a machine with a graphics chip.
+
 ## The order proposed
 Finish one place first, the common with Ralena's steps and the spring, at noon, golden hour and night. Then the landing
 cove and its cliffs, where the black sand, the bodies and two missions meet. Then the other mission places.

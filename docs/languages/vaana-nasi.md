@@ -2,7 +2,7 @@
 
 Vaana Nasi, “the speech of we-with-you”, the Afro-Keilan creole. Only somebody who is part Bigbaka and part Keilan grows up in it. It belongs to the heirs’ time.
 
-**363 words.** [PDF for a phone](vaana-nasi.pdf) · [All the languages](README.md)
+**373 words.** [PDF for a phone](vaana-nasi.pdf) · [All the languages](README.md)
 
 ## How it works
 
@@ -40,6 +40,7 @@ Vaana Nasi, “the speech of we-with-you”, the Afro-Keilan creole. Only somebo
 | Vaana Nasi | English | How it is made |
 |---|---|---|
 | **baayi** | enemy |  |
+| **basta** | enough | from Bigbaka |
 | **booti** | fear |  |
 
 ### D
@@ -62,6 +63,7 @@ Vaana Nasi, “the speech of we-with-you”, the Afro-Keilan creole. Only somebo
 | **Esmaru** | island |  |
 | **esutha** | hunter |  |
 | **ethonluu** | before |  |
+| **ethu** | thanks | from Keilan |
 | **eval** | walk |  |
 
 ### F
@@ -87,6 +89,7 @@ Vaana Nasi, “the speech of we-with-you”, the Afro-Keilan creole. Only somebo
 | **hensi** | why? |  |
 | **heti** | teach |  |
 | **hirail** | sleeping mat |  |
+| **hoinul** | slow | from Keilan |
 | **hoka** | carry |  |
 | **hotal** | green, blue |  |
 | **huke** | bronze, brass |  |
@@ -108,6 +111,7 @@ Vaana Nasi, “the speech of we-with-you”, the Afro-Keilan creole. Only somebo
 |---|---|---|
 | **ide** | market |  |
 | **ihel** | the rains |  |
+| **ikpolu** | bundle | the Bigbaka trade word; everything else new here is Keilan (rarel, thukin, viiken, solvas...) |
 | **il** | did (Keilan -il-, now a free word; before or after the verb) |  |
 | **ilma** | five |  |
 | **ilmaan** | six |  |
@@ -202,6 +206,7 @@ Vaana Nasi, “the speech of we-with-you”, the Afro-Keilan creole. Only somebo
 | **laveruun** | town |  |
 | **lemai** | tongue |  |
 | **lenu** | say, speak |  |
+| **lera** | pain | from Bigbaka |
 | **lerata** | the dry season |  |
 | **letheen** | dry |  |
 | **leve** | also |  |
@@ -249,6 +254,7 @@ Vaana Nasi, “the speech of we-with-you”, the Afro-Keilan creole. Only somebo
 | **mome** | mask |  |
 | **muchu** | very |  |
 | **muhaa** | short |  |
+| **muneda** | coin | from Bigbaka, trade word |
 | **muvu** | black |  |
 
 ### N
@@ -277,6 +283,7 @@ Vaana Nasi, “the speech of we-with-you”, the Afro-Keilan creole. Only somebo
 | **ngos** | flee, run away |  |
 | **ngumi** | steal |  |
 | **noisun** | white, pale |  |
+| **noka** | please | from Keilan |
 | **noku** | make |  |
 | **noma** | give |  |
 | **nomás** | only |  |
@@ -323,6 +330,7 @@ Vaana Nasi, “the speech of we-with-you”, the Afro-Keilan creole. Only somebo
 | **ranol** | run |  |
 | **rasau** | crab |  |
 | **rei** | king |  |
+| **reihau** | new | from Keilan |
 | **remo** | oyster, shellfish |  |
 | **rethau** | well, healthy |  |
 | **rokol** | scar, brand |  |
@@ -342,6 +350,7 @@ Vaana Nasi, “the speech of we-with-you”, the Afro-Keilan creole. Only somebo
 | **sa** | in, at; on top of; at, in (after the noun: kadek sa, in the field) |  |
 | **sailautho** | after |  |
 | **santohoran** | shrine |  |
+| **sanva** | mercy | from Keilan |
 | **sasil** | strong |  |
 | **selen** | sibling |  |
 | **selvis** | wash |  |
@@ -358,6 +367,7 @@ Vaana Nasi, “the speech of we-with-you”, the Afro-Keilan creole. Only somebo
 | **sitel** | grass |  |
 | **sive** | false |  |
 | **sohethu** | leopard |  |
+| **sonkin** | late | from Keilan |
 | **sooye** | dance |  |
 | **soro** | shore |  |
 | **sotoin** | sand |  |
@@ -542,6 +552,7 @@ Vaana Nasi, “the speech of we-with-you”, the Afro-Keilan creole. Only somebo
 | bring | **rosnun** |
 | bronze | **huke** |
 | build | **othii** |
+| bundle | **ikpolu** |
 | burn | **volse** |
 | but | **pero** |
 | buy | **lagi** |
@@ -564,6 +575,7 @@ Vaana Nasi, “the speech of we-with-you”, the Afro-Keilan creole. Only somebo
 | close | **tulme** |
 | cloth | **veel** |
 | cloud | **ekumas** |
+| coin | **muneda** |
 | cold | **silvu** |
 | cold time of year | **silvel** |
 | come | **aiko** |
@@ -610,6 +622,7 @@ Vaana Nasi, “the speech of we-with-you”, the Afro-Keilan creole. Only somebo
 | empty | **ensu** |
 | ends a question (Bigbaka) | **do** |
 | enemy | **baayi** |
+| enough | **basta** |
 | enslaved person | **kautibu** |
 | every | **huse** |
 | eye | **ainul** |
@@ -727,6 +740,7 @@ Vaana Nasi, “the speech of we-with-you”, the Afro-Keilan creole. Only somebo
 
 | English | Vaana Nasi |
 |---|---|
+| late | **sonkin** |
 | laugh | **jeewa** |
 | law | **ley** |
 | leaf | **nule** |
@@ -758,6 +772,7 @@ Vaana Nasi, “the speech of we-with-you”, the Afro-Keilan creole. Only somebo
 | me | **ne** |
 | meat | **masis** |
 | medicine | **mangal** |
+| mercy | **sanva** |
 | milk | **roluu** |
 | millet | **malat** |
 | money | **kpekpe** |
@@ -777,7 +792,7 @@ Vaana Nasi, “the speech of we-with-you”, the Afro-Keilan creole. Only somebo
 | near | **thethel** |
 | neck | **katu** |
 | never | **nunka** |
-| new | **kivon** |
+| new | **kivon**, **reihau** |
 | night | **humei** |
 | the night lamp set at the water's edge | **kaisolavena** |
 | a night song sung for both kinds of dead | **humeikasol** |
@@ -806,6 +821,7 @@ Vaana Nasi, “the speech of we-with-you”, the Afro-Keilan creole. Only somebo
 
 | English | Vaana Nasi |
 |---|---|
+| pain | **lera** |
 | pale | **noisun** |
 | palm oil | **maler** |
 | palm wine | **marong** |
@@ -816,6 +832,7 @@ Vaana Nasi, “the speech of we-with-you”, the Afro-Keilan creole. Only somebo
 | people | **taloli** |
 | person | **talo** |
 | plant | **ulu** |
+| please | **noka** |
 | plural of people and animals (kivoli, children) | **li** |
 | pot | **kuleno** |
 | praise-singer | **woyindo** |
@@ -877,6 +894,7 @@ Vaana Nasi, “the speech of we-with-you”, the Afro-Keilan creole. Only somebo
 | sky | **hulil** |
 | sleep | **huva** |
 | sleeping mat | **hirail** |
+| slow | **hoinul** |
 | small | **tasin** |
 | smith | **tenjondo** |
 | smoke | **havun** |
@@ -915,6 +933,7 @@ Vaana Nasi, “the speech of we-with-you”, the Afro-Keilan creole. Only somebo
 | tears | **othon** |
 | tell a lie | **fuuyi** |
 | ten | **tavilma** |
+| thanks | **ethu** |
 | that | **ko** |
 | there | **kosa** |
 | they (several) | **tale** |

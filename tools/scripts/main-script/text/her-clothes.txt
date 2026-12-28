@@ -1,0 +1,119 @@
+source: source/main/055zzzzzzk-last-line-acted.js, source/main/055zzzzzzg-closet.js, source/main/055zzzzzzp-marks-seen.js, source/main/055zzzzzzr-cape-back.js
+~ HOW THIS CHAPTER WORKS | Her clothes hang on pegs in the Reed House. She can change there any day, and what happens to the clothes comes back: people see the blood on them, and a cape that is given away has to be got back from somebody.
+== Turn round, let me see
+> The morning after the supper. Ralena stands her by the pegs and shows her what is hers now.
+@ RALENA | | You ran through half the island in leaves. Turn round, let me see.
+> She changes. Ralena looks, and says what she thinks of it.
+-- If she takes the goat hide
+@ RALENA | | Good. That one will still be yours next winter.
+-- If she stays in the palm leaves
+@ RALENA | | Leaves again. Then stay out of the rain.
+-- If she puts on the dress she made with Aulinai
+@ RALENA | | You haven’t had that on since she went.
+@ RALENA | once Aulinai has been found | That one.
+-- If she takes her father’s cape down
+@ RALENA | | He pinned it on the left. Like that.
+> Then they stand a moment longer.
+@ RALENA | | Leaves when it’s hot. Hide when it isn’t. If it rains, come home.
+@ LISUNA | | And Father’s?
+@ RALENA | | Take it when it’s cold. He wouldn’t have minded.
+== What she says at the pegs
+> On her own she holds each thing up and says one small thing about it.
+@ LISUNA | the palm leaves | It’s cool to run in. The edges are splitting already.
+@ LISUNA | the goat hide | This one keeps the rain off. For a while.
+@ LISUNA | the dress like Aulinai’s | Aulinai has the other one. We cut them side by side.
+@ LISUNA | the same dress, once she has found her | She was wearing hers.
+@ LISUNA | the short skirt | I can run in this one.
+@ LISUNA | the long skirt | It takes a whole day to dry.
+@ LISUNA | the cape | It comes down to my knees.
+@ LISUNA | the cape, when it is on the beach | It’s with Aulinai.
+== Asha’s braids
+> At Asha’s door, if Lisuna asks her to show her.
+@ ASHA | | Sit. And don’t talk. You move your head when you talk.
+@ LISUNA | | Ow.
+@ ASHA | | Over, under, over. Feel it? The rest is the same all the way down.
+@ ASHA | | There. Now you can do it yourself.
+== Whose is that?
+> There is blood on her clothes, and somebody she knows sees it. She can tell the truth, tell a lie, or say nothing.
+-- If it is her mother
+@ RALENA | | Whose is that?
+@ RALENA | another day, more blood | Goat again?
+? “It’s goat.”
+? “It’s mine.”
+? “It’s a man’s. He came off the ship.”
+? “It’s only goat.”
+? Say nothing.
+@ RALENA | if it was a goat | Then wash it before it dries.
+@ RALENA | if it is hers | Sit down. Show me where.
+@ RALENA | if it is a man’s | Did anybody see you?
+@ RALENA | if she lies | Then wash it like goat.
+@ RALENA | if she says nothing | You don’t have to tell me. You have to wash.
+-- If it is Asha
+@ ASHA | | Is that yours? Lisuna. Is that yours?
+@ ASHA | another day | Again? Lisuna.
+@ ASHA | if it was a goat | You could have said that first!
+@ ASHA | if it is hers | Give me your arm. Come on. Up.
+@ ASHA | if it is a man’s | Are there more of them?
+@ ASHA | if she lies | You smell like one.
+@ ASHA | if she says nothing | Fine. But I’m walking you home.
+-- If it is Oren
+@ OREN | | That’s a lot of red.
+@ OREN | another day | More of it.
+@ OREN | if it was a goat | Then you’ll want salt for the hide.
+@ OREN | if it is hers | Where? Can you walk?
+@ OREN | if it is a man’s | Then somebody will come looking for him.
+@ OREN | if she lies | I counted them this morning. I count them every morning.
+@ OREN | if she says nothing | All right. I didn’t see it.
+-- If it is Dara
+@ DARA | | Stand still. Let me see it.
+@ DARA | another day | And this one?
+@ DARA | if it was a goat | Low down, on your knees. Yes. That’s goat.
+@ DARA | if it is hers | Hold still. I’ll tie it.
+@ DARA | if it is a man’s | How many were there?
+@ DARA | if she lies | Goat runs down. That went up.
+@ DARA | if she says nothing | Then I’ll sharpen mine.
+-- If it is Ivo
+@ IVO | | You’re bleeding. No. That isn’t yours.
+@ IVO | another day | You should wear red. It would save you washing.
+@ IVO | if it was a goat, or she says it was | Did you keep the horns?
+@ IVO | if it is hers | Sit. I’ll get your mother.
+@ IVO | if it is a man’s | Where? Show me where.
+@ IVO | if she says nothing | I’m on watch till dark. If you want to say it.
+-- If it is Nessa
+@ NESSA | | Who else has seen that?
+@ NESSA | another day | Twice, now.
+@ NESSA | if it was a goat | Ash and cold water. Not warm.
+@ NESSA | if it is hers | Let me see how deep.
+@ NESSA | if it is a man’s, or she says nothing | Give it to me tonight. I’ll say it was one of mine.
+@ NESSA | if she lies | I skin goats, Lisuna. Give it to me tonight.
+-- If she hid it at home instead
+> Ralena is waiting with the bloody thing in her hands.
+@ RALENA | | This was behind the others.
+== The cape
+> Only if she laid her father’s cape over Aulinai. She is cold now, and there are three ways back to a cape.
+-- If Oren gives her his
+@ OREN | | You’re shaking. Where’s your father’s?
+? “With Aulinai.”
+? Say nothing.
+> He takes his own off and puts it round her.
+@ OREN | | It smells of them. You get used to it.
+? “What will you wear?”
+@ OREN | | I have goats. I’ll sleep in the middle.
+? Give it back.
+@ OREN | | Then walk faster.
+-- If she sews a new one with her mother
+> They sit side by side with the hides between them, Lisuna pushing the needle.
+@ RALENA | | Small stitches. The rain looks for the big ones.
+@ LISUNA | | His weren’t small.
+@ RALENA | | He sewed the way he talked. Fast, and then he had to do it again.
+> It is done. Ralena settles it on her shoulders.
+@ LISUNA | | It doesn’t smell of him.
+@ RALENA | | No.
+-- If she goes back to the beach and takes it off Aulinai’s face
+@ LISUNA | shivering, on the sand | I’m so cold.
+> She comes in at the door with it on.
+@ RALENA | | You went back for it.
+? “I was cold.”
+@ RALENA | | I know.
+? Say nothing.
+@ RALENA | | Come here. It’s on crooked.

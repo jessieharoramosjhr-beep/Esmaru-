@@ -1,0 +1,46 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   PLANT BRIEF",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads.",
+ "briefs": {
+  "Esmaru-v1.10-Plant-Brief.pdf": {
+   "title": "The cardón, looked at again",
+   "sections": [
+    [
+     "What Jessie asked",
+     "“Fix the cardón.” 28 December 2026. The spines of 25 December were right; the plant under them was not: a dozen fat arms round a thin foot, all one lime green."
+    ],
+    [
+     "What it is",
+     "A spurge, never a cactus. A stand of straight stems from one woody base, 2 to 4 m tall: sixteen when young, more than a hundred when old. Stems are 6 to 7 cm across, life size now, mostly four hollow faces, now and then five."
+    ],
+    [
+     "What gives it away as real",
+     "Every stem leaves low, leans out, then stands up. New ends are yellow-green, old stems grey-green with pale bark patches, the foot corky. Some stems are dead, brown and still standing, and pieces lie on the ground."
+    ],
+    [
+     "The edge",
+     "A hard brown edge with pairs of dark, curved spines a centimetre and more long, close together. They stand out of the outline from any side. Pushing into it scratches, bleeds and leaves the burning milk on her arms."
+    ],
+    [
+     "Never",
+     "The word cactus. A smooth pipe, one green all over, arms that branch high up like a candelabra on a table."
+    ],
+    [
+     "Where the rest is",
+     "Sources, figures and gaps: docs/PLANTS.md, “The cardón, looked at again”. Test: PART=cardon and PART=look, tests/plant-feel.cjs."
+    ]
+   ],
+   "images": [
+    [
+     "qa/plant-feel/cardon-one-pace.jpg",
+     "From one pace, by day, on the virtual controller."
+    ],
+    [
+     "qa/plant-feel/cardon-in-the-spines.jpg",
+     "In the spines. Island 905357006."
+    ]
+   ]
+  }
+ }
+}

@@ -82,7 +82,7 @@
   const HELD = [{ m: 'lastCord16', bone: 19 }, { m: 'lastBraid16', bone: 21 }, { m: 'lastWool16', bone: 19, off: [.022, -.078, 0], rot: [0, 0, 1.5708] }], MYBELT = [{ m: 'lastWool16', bone: 0, off: [.10, .062, -.118], rot: [1.45, .1, 1.35], s: .8 }], TWO = [HELD[0], HELD[1]], ALL3 = HELD;
   /* their faces, over the small movements the engine gives them: brows drawn up and together, the corners of the mouth down; crying comes and goes with the breath */
   const MINE = { brow: 0, browIn: 0, wide: 0, jaw: 0, smile: 0, lid: 0, lx: 0, ly: 0, pucker: 0, tears: 0 }, HERS = { brow: .1, browIn: .7, wide: 0, jaw: 0, smile: -.42, lid: 0, lx: 0, ly: 0, pucker: 0, tears: .5 }, SAYS = { talk: false, look: 0, face: null, held: null }, SAYM = { talk: false, look: 0, face: null };
-  function faces(h) { const c = g('cry'), b = Math.max(0, Math.sin(clock * 2.1)) * c, f = g('fight'), a = h.says('Lisuna'), m = h.says('Ralena'), bl = Math.max(0, 1 - Math.abs((clock * .41 % 1) - .5) * 26); MINE.brow = g('brow') + b * .1; MINE.browIn = g('knit'); MINE.wide = f * .5 + g('wide'); MINE.jaw = Math.max(a.face ? a.face.jaw : 0, f * (.42 + .16 * Math.sin(fightT * 5)), .06 + b * .12); MINE.smile = -.46 - f * .1 - b * .10; MINE.pucker = -.12 - f * .25; MINE.lid = Math.max(g('lid') * (1 - f), bl); MINE.ly = g('down') * (1 - f * .5); MINE.tears = 1.3 * c; SAYS.face = MINE; SAYS.talk = a.talk && !a.face; HERS.lid = Math.max(g('mlid'), Math.max(0, 1 - Math.abs((clock * .33 + .3) % 1 - .5) * 26)); HERS.ly = g('mlook'); HERS.jaw = m.face ? m.face.jaw : .02; SAYM.face = HERS; SAYM.talk = m.talk && !m.face; }
+  function faces(h) { const c = g('cry'), b = Math.max(0, Math.sin(clock * 2.1)) * c, f = g('fight'), a = h.says('Lisuna'), m = h.says('Ralena'), bl = Math.max(0, 1 - Math.abs((clock * .41 % 1) - .5) * 26); MINE.brow = g('brow') + b * .1; MINE.browIn = g('knit'); MINE.wide = f * .5 + g('wide'); const vj = HH.lastVoice16 ? HH.lastVoice16.jaw() : -1; MINE.jaw = Math.max(vj >= 0 ? vj * .62 : a.face ? a.face.jaw : 0, f * (.42 + .16 * Math.sin(fightT * 5)), .06 + b * .12); MINE.smile = -.46 - f * .1 - b * .10; MINE.pucker = -.12 - f * .25; MINE.lid = Math.max(g('lid') * (1 - f), bl); MINE.ly = g('down') * (1 - f * .5); MINE.tears = 1.3 * c; SAYS.face = MINE; SAYS.talk = a.talk && !a.face && vj < 0; HERS.lid = Math.max(g('mlid'), Math.max(0, 1 - Math.abs((clock * .33 + .3) % 1 - .5) * 26)); HERS.ly = g('mlook'); HERS.jaw = m.face ? m.face.jaw : .02; SAYM.face = HERS; SAYM.talk = m.talk && !m.face; }
   let seen = -9; if (typeof LEADSKIN16 !== 'undefined' && LEADSKIN16.drawEyes) { const old = LEADSKIN16.drawEyes; LEADSKIN16.drawEyes = function (m, f, l, b, a) { return old.call(this, m, f, l, b, performance.now() * .001 - seen < .4 ? Math.max(a || 0, MINE.tears) : a); }; }   /* wet eyes, as in THE MOMENT */
   const FC = { dead: 1, lid: .55, jaw: .2, lx: 0, ly: 0 };
 
@@ -119,7 +119,7 @@
 
   /* ---------- the scene ---------- */
   L.play = x => {
-    L.args = x;
+    L.args = x; try { HH.lastVoice16?.warm('after'); } catch (_) {}
     const { ctx, stage, view, at3, SEEN, T, id, site, sea, free } = x, { story, el, island } = ctx; mum = L.heard === 'ralena'; B = L.lies(site); if (!K.y) L.kneelAt(P.x, P.z); L.clear(); if (x.back) { mum = false; L.kneelAt(P.x, P.z); } else story.strandHeard = L.heard; knock = x.knock;
     { const l = Math.hypot(sea[0], sea[1]) || 1; L.sx = sea[0] / l; L.sz = sea[1] / l; L.seaBack = Math.atan2(-L.sx, -L.sz); } NOW = { tod: id === 'spring' ? .46 : .52, grade: 'none', amb: 1.1, lens16: 1 }; NOW.tod = sunny(NOW.tod); const tod0 = NOW.tod; let passing = 0;
     for (const n in START) slow(n, START[n]); for (const n in H) { const h = H[n]; h.k = h.kt = 0; h.u = h.fu = 1; h.at = ''; h.fr = h.ft = 'rest'; h.p.fill(0); h.was.fill(0); } clock = 0; last = 0; near = -1; { const q = side() > 0 ? 1 : 0; H.r.s = H.mr.s = q; H.l.s = H.ml.s = 1 - q; MYBELT[0].off[0] = q ? -.10 : .10; } cam = mum ? 'hold' : 'two'; camT = 0; tapT = 9; wool = 0; cover = ''; stones = 0; aside = 0; LATER.length = 0; SH.key = ''; SH.c = 0; HER.turn = K.n * .42; FC.lid = .36;
@@ -141,7 +141,7 @@
     }, NOW);
     /* beats that go on by themselves; A goes on sooner. who, what they say, seconds, what starts then */
     function run(P16, then) { let i = -1, t = 0, wait = 0; ctx.scene('', '', '', 'grief', []); el('nav').replaceChildren(); el('footer').textContent = ''; acting = true;
-      const page = () => { flush(); i++; if (i >= P16.length) { acting = false; last = 0; ctx.direct(null); el('footer').textContent = '↑ ↓ Choose    A / Enter Act'; return then(); } const [who, s, sec, fn] = P16[i]; t = 0; wait = sec; if (fn) fn(); el('small').textContent = who; el('p').textContent = s; try { island.scene('The first strand', who || 'Lisuna', who ? Math.min(sec, 2.6) : 0, 'grief'); } catch (_) {} L.page = s; L.beat = P16[i][4] || ''; };
+      const page = () => { flush(); i++; if (i >= P16.length) { acting = false; last = 0; ctx.direct(null); el('footer').textContent = '↑ ↓ Choose    A / Enter Act'; return then(); } const [who, s, sec, fn] = P16[i]; t = 0; wait = sec; if (fn) fn(); /* her recording, when there is one: the beat holds for it, and her mouth goes with it */ const v = HH.lastVoice16 ? HH.lastVoice16.line(who === 'Lisuna' ? s : '') : 0; if (v) wait = Math.max(sec, v + .7); el('small').textContent = who; el('p').textContent = s; try { island.scene('The first strand', who || 'Lisuna', who ? v || Math.min(sec, 2.6) : 0, 'grief'); } catch (_) {} L.page = s; L.beat = P16[i][4] || ''; };
       ctx.direct({ locked: () => true, input(b, prev) { if (b[0] && !prev[0] && t > .7) page(); }, key(e) { if ((e.code === 'Enter' || e.code === 'Space') && t > .7) page(); return true; }, tick(dt) { if (!document.hidden && !L.acted.hold) go1(dt); } }); const go1 = dt => { t += dt; advance(Math.min(dt, .1)); if (t >= wait) page(); }; L.acted.step = (sec, beat) => { for (let q = 0; q < sec - 1e-6 && acting && (!beat || L.beat !== beat); q += .05) go1(.05); return L.beat; }; page(); }
     const ask = O => ctx.scene('', '', '', 'grief', O);
 
@@ -180,7 +180,7 @@
       () => ask([['Cover her with palm leaves.', () => { HH.capeBack16.regain(story, 'leaves'); run([
         ['', '', 3.6, () => { cover = 'leaves'; slow('low', 0); go(H.l, 'edgeL', .5, 'half', 0); go(H.r, 'edgeR', .5, 'half', 0); cut('two'); to('lean', -.52, .6); later(1.1, () => { to('low', 1, 1.6); to('lean', -.72, 1.6); }); }, 'covers'],
         ['', '', 3.2, () => { aside = 0; stones = 1; go(H.r, 'corner', 1.2, 'cup', .10); go(H.l, 'hair', 1.4, 'fist'); later(1.7, () => { stones = 2; go(H.r, 'lap', 1.2, 'half'); }); }, 'stones']], up); }],
-        ['Get up.', () => { R.clear(); free(id, true); }]])); }
+        ['Get up.', () => { R.clear(); HH.lastVoice16?.free(); free(id, true); }]])); }
     function braid() { story.strandBraid = true; run([
       ['', '', 2.3, () => { cut('arm'); to('lean', -.98, 1.1); to('nod', .02, 1); go(H.r, 'arm', 1.1, 'half', .08); go(H.l, 'shoulder', 1.2, 'half'); }, 'takes it'],
       ['', '', 4.0, () => { to('bring', 1, 1.3); to('lean', -.80, 1.5); later(1.9, () => go(H.r, 'braid', .8, 'half')); }, 'turns it'],
@@ -208,7 +208,7 @@
       ['', '', 2.4, () => { cut('two'); go(H.l, 'belt', 1.1, 'pinch', .02); to('lean', -.30, 1.1); later(1.5, () => { wool = 3; shape(H.l, 'half'); }); }, 'belt']], leave); }
     function leave() { go(H.r, 'cheek', 1.4, 'half'); go(H.l, mum ? 'mumArm' : 'shoulder', 1.4, 'half'); to('lean', -.56, 1.4); to('nod', -.24, 1.2); const worn = !!(typeof CLOTHES16 !== 'undefined' && CLOTHES16.st?.cape);
       ask([[worn ? 'Cover her face with your cape.' : 'Cover her face with palm leaves.', () => { story.strand = 'cape'; story.strandWith = worn ? 'cape' : 'leaves'; story.strandSide = K.n; if (worn) HH.closet16?.lose?.(); covers(); }], ['Sit with her until the tide turns.', () => { story.strand = 'sat'; story.strandSide = K.n; sits(); }]]); }
-    const up = () => ask([['Get up.', () => { R.clear(); free(id, false); }]]);
+    const up = () => ask([['Get up.', () => { R.clear(); HH.lastVoice16?.free(); free(id, false); }]]);
     function covers() { run([
       ['', '', 3.6, () => { cover = story.strandWith; slow('low', 0); go(H.l, 'edgeL', .5, 'half', 0); go(H.r, 'edgeR', .5, 'half', 0); cut('two'); to('lean', -.52, .6); later(1.1, () => { to('low', 1, 1.6); to('lean', -.72, 1.6); }); }, 'covers'],
       ...(story.strandWith === 'cape' ? [['Lisuna', '“You said I look like a goat.”', 4.6, null, 'the goat']] : []),   /* her father's cape: Aulinai always laughed at it */

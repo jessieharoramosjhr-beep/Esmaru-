@@ -1,6 +1,6 @@
 # Words made after the Language Brief. One meaning on each line, in the three mainland tongues.
 # meaning | Saro = how it is made | Tálo = how it is made | Hiromb = how it is made
-# Every word here waits for Jessie's yes. Where a tongue has a rule for making words, the word is built with it from words
+# A new word waits for Jessie's yes; approved.json holds the approved ones (27 Dec 2026: the first 48 meanings). Where a tongue has a rule for making words, the word is built with it from words
 # already in the dictionary; "new root" marks the few that are not. A # line with a name starts a group.
 # group: The ship and the crossing
 sail | wuusulende = wuusu (wind) + lende (cloth) | íkégbègbìlé = íké (cloth) + gbègbìlé (wind) | katon dilanë = katon (cloth) + dilanë (wind): cloth of the wind
@@ -20,8 +20,7 @@ fresh water, sweet water | ngiri nyaamu = ngiri (water) + nyaamu (sweet) | ìmi 
 sea water | ngiri mbiise = ngiri (water) + mbiise (salt) | ìmi òpù = ìmi (water) + òpù (salt) | malo masanë = malo (water) + masanë (salt)
 lips | baarifende = baari (mouth) + fende (skin) | pègbo kpòsú = pègbo (skin) + kpòsú (mouth) | hofën hobi = hofën (skin) + hobi (mouth)
 finger | kaabali = kaaba (hand) + -li, small | gbìgútèntè = gbìgú (hand) + tèntè (small) | ikun = i-, a small living thing + -kun, from hokun (hand)
-wound | woorebaari = woore (blood) + baari (mouth): a blood-mouth | kpòsúáyu = kpòsú (mouth) + áyu (blood) | hobi homup = hobi (mouth) + homup (blood)
-fever | taangeya = taange (hot) + -ya, the quality of | ugùnabédé = ugù (hot) + nabédé (sickness) | dibës = di-, a state + -bës (hot)
+fever | faayikeya = faayike (hot) + -ya, the quality of | ugùnabédé = ugù (hot) + nabédé (sickness) | dibës = di-, a state + -bës (hot)
 tired | fuusombuu = fuuso (breath) + mbuu (empty) | kúsàsùlé = kúsà (die) + sùlé (work): dead of work | -sëngfo = -sëng (heavy) + -fo, from hofo (foot): heavy-footed
 shade | ngaali = ngaa (night) + -li, small: a little night | kùtélúmà = kùté (under) + lúmà (sun) | didum = di-, a state + dum (under)
 # group: Kin and house
@@ -47,7 +46,7 @@ a name somebody else gave you | toro kumbu = toro (name) + kumbu (short) | tèle
 patience | sooyoya = sooyo (wait) + -ya, the quality of | àgákú = à-, a thing made by the action + gákú (wait) | disel = di-, an idea + sel (wait)
 shame | ndeelambuu = ndeela (face) + mbuu (empty) | àgógbàgi = àgó (hide) + gbàgi (face): the hidden face | dingëp = di-, a feeling + ngëp (hide)
 longing for home | ndumondiiru = ndumo (house) + ndiiru (sorrow) | kpàduÀsu = kpàdu (sorrow) + Àsu (home town) | kalum kalëm = kalum (sorrow) + kalëm (house)
-to trust | dina ndaari duu = dina (put) + ndaari (heart) + duu (in): put your heart in | gbè kpe pè = gbè (put) + kpe (cowries) + pè (with): leave your cowries with | nel hokun = nel (give) + hokun (hand)
+to trust | dina ndaari duu = dina (put) + ndaari (heart) + duu (in): put your heart in | dùkpí kpe pè = dùkpí (put) + kpe (cowries) + pè (with): leave your cowries with | nel hokun = nel (give) + hokun (hand)
 a promise | nyele ngoli = nyele (word) + ngoli (strong) | mìságbàdí = mìsá (word) + gbàdí (strong) | kanul kador = kanul (word) + kador (strong)
 # group: The island and its peoples
 the Castilians | Ndakasatila = nda-, people of + Castile, in Saro’s open syllables | Kàsàtílàwe = Castile + -we, people | Bikastil = bi-, people + Castile

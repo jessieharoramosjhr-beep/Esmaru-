@@ -66,6 +66,21 @@ fs.writeFileSync(path.join(OUT, 'README.md'), ['# The languages of Esmaru', '', 
   '1. Write it in their own language first, with the words in their dictionary. `node tools/tongues/check.cjs --word "friend"` finds a word in every language at once.', '2. When a word is missing, make it in all three mainland languages at once, in `tools/tongues/grown.txt`: out of words they already have, with that language’s own endings. Say how it was made.', '3. Put sentences other people could use in `tools/tongues/sentences.txt`.', '4. Check the words, the grammar and the sense: `node tools/tongues/check.cjs saro "Mi taa teeli ngiri. | I saw water."`, or `--script <name>` for a whole script. It says RIGHT, LOOK, WRONG or CAN’T TELL, and why. [How the checkers work](../LANGUAGE-CHECKERS.md).', '5. `node tools/tongues/build.cjs --pdf` writes the dictionaries again. Give the Language Brief its dated page.', '',
   'The three mainland languages are invented and must take no word from a real one. Every new word waits for Jessie’s yes; `node tools/tongues/check.cjs --approve saro <word>` takes its dot away.', '',
   '## Not here yet', '', '- **Abla** and **Meisvaana**, two later mixed languages, have a handful of lines in the game (`TONGUES118`, `source/main/034-story-v118.js`) and no word list.', '- **Shore talk**, the first trade jargon, is six phrases (`CONTACT72`, `source/main/011`).', '- **Yusuf’s Arabic and the Castilian of 1495** are real languages. They need sources, not invention.', ''].join('\n'));
+/* the game's own book gets every word it lacks: the ones people already say (NEWW, TOPNEW13) and the new ones Jessie approved */
+{ const G = {}; for (const t of ['saro', 'talo', 'hiromb', 'bigbaka', 'nasi']) { const W = T.words(t).filter(w => w.from === 'approved' || (w.from === 'game' && !T.inBook.has(t + w.word))); if (W.length) G[t] = W.map(w => [w.word, w.gloss]); }
+  fs.writeFileSync(path.join(__dirname, '..', '..', 'source', 'main', '055zzzzzzv-words.js'), `/* ===================== [WORDS 16] BEGIN · owner claudeA · HH.words16 =====================
+   Words for the book of tongues (Languages in the town; Faith & culture): what people already say but the book did not list, and the
+   words made for the scripts since the Language Brief, once approved. Jessie, 27 Dec 2026: "You can make the call".
+   Written by node tools/tongues/build.cjs from tools/tongues/grown.txt and approved.json. Change those, not this file.
+   How the words were made, and what they were checked against: docs/LANGUAGE-CHECKERS.md. Nothing here runs per frame. */
+HH.words16 = (() => {
+  const W = ${JSON.stringify(G)};
+  const api = { n: 0, err: null };
+  try { for (const t in W) { const L = LANG11.extra[t] || (LANG11.extra[t] = []); for (const w of W[t]) if (!L.some(x => x[0] === w[0])) { L.push(w); api.n++; } } } catch (x) { api.err = x.message; }
+  return api;
+})();
+/* ===================== [WORDS 16] END ===================== */
+`); }
 console.log(books.map(b => `${b.name} ${b.W.length} words, ${b.en.length} English entries, ${b.fresh.length} new`).join('\n'));
 if (process.argv.includes('--pdf')) (async () => {
   const { chromium } = require('playwright'), B = await chromium.launch(), p = await B.newPage();

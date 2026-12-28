@@ -50,6 +50,17 @@ def say(text):
     return re.sub(r"[A-Za-z]+", lambda m: word(m.group(0)), text)
 
 
+IPA = {'aa': 'aː', 'ee': 'eː', 'ii': 'iː', 'oo': 'oː', 'uu': 'uː', 'th': 'θ', 'r': 'ɾ', 'y': 'j', 'sh': 'ʃ', 'ch': 'tʃ'}
+
+
+def ipa(w):
+    """One word in the sounds of the International Phonetic Alphabet, between slashes, as Eleven v4 reads them. The weight falls where
+    voice_script.py says it does: second to last, or last when that one is held or is ai, ei, au or oi."""
+    ss = syllables(w.lower()); k = len(ss) - 1 if len(ss[-1][1]) == 2 or len(ss) == 1 else len(ss) - 2
+    put = lambda t: re.sub('aa|ee|ii|oo|uu|th|sh|ch|[ry]', lambda m: IPA[m.group(0)], t)
+    return '/' + ''.join(('ˈ' if i == k and len(ss) > 1 else '') + put(o) + put(n) + put(c) for i, (o, n, c) in enumerate(ss)) + '/'
+
+
 if __name__ == '__main__':
     bad = n = 0
     norm = lambda t: re.sub(r'\[[^\]]*\]|[^a-z ]', '', t.lower().replace('-', '')).split()

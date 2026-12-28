@@ -14,13 +14,13 @@ In the order the player meets them. The English is the caption, word for word fr
 | F05 | Lisuna | Inu, neki remus! Ta Aulinai! | Mom, I need help! It’s Aulinai! | screaming, far off | `game/audio/voice/lisuna/lisuna_last_08.mp3` |
 | F05 | Lisuna | Mana! Mimi, Aulinai! Neki te ma noku! | Nooo! Please wake up! Don’t do this to me! | screaming, crying | `game/audio/voice/lisuna/lisuna_last_09.mp3` |
 | F05 | Lisuna | Inu! | MOM! | full scream, breaking | `game/audio/voice/lisuna/lisuna_last_10.mp3` |
-| F06 | Lisuna | Inu… | Mom… | no voice left | `game/audio/voice/lisuna/lisuna_last_11.mp3` |
+| F06 | Lisuna | Inu… | Mom… | hardly any voice | `game/audio/voice/lisuna/lisuna_last_11.mp3` |
 | F06 | Lisuna | Aulinai hentil… | Aulinai is… | trying, stopping | `game/audio/voice/lisuna/lisuna_last_12.mp3` |
 | F06 | Lisuna | Inu. Ta silvu aatha. | Mom. She’s cold. | hoarse, small | `game/audio/voice/lisuna/lisuna_last_13.mp3` |
-| F06 | Lisuna | Ne nuviltha. Si… mana. | I got home. You… didn’t. | hoarse, slow | `game/audio/voice/lisuna/lisuna_last_14.mp3` |
+| F06 | Lisuna | Ne nuviltha. Si… mana. | I got home. You… didn’t. | slow, worn out | `game/audio/voice/lisuna/lisuna_last_14.mp3` |
 | F06 | Lisuna | Ne tesa ma aailtha. | I wasn’t here. | flat | `game/audio/voice/lisuna/lisuna_last_15.mp3` |
-| F07 | Lisuna | Nen thauto. | That’s my hair. | hoarse, stopped | `game/audio/voice/lisuna/lisuna_last_30.mp3` |
-| F07 | Lisuna | Si ko vastiltha. | You kept it. | hoarse, breaking | `game/audio/voice/lisuna/lisuna_last_31.mp3` |
+| F07 | Lisuna | Nen thauto. | That’s my hair. | very quiet, stopped | `game/audio/voice/lisuna/lisuna_last_30.mp3` |
+| F07 | Lisuna | Si ko vastiltha. | You kept it. | quiet, breaking | `game/audio/voice/lisuna/lisuna_last_31.mp3` |
 | F07 | Lisuna | Kesa, kesa. Taaren thotatha. | Cut, cut. The sun’s still up. | singing, almost no voice | `game/audio/voice/lisuna/lisuna_last_16.mp3` |
 | F07 | Lisuna | Roma, roma. Ne sira evaltha. | Tie, tie. I’m right beside you. | singing, steadier | `game/audio/voice/lisuna/lisuna_last_17.mp3` |
 | F07 | Lisuna | Hoka, hoka. Humei aikotha. | Carry, carry. The dark’s coming. | singing, slowing | `game/audio/voice/lisuna/lisuna_last_18.mp3` |
@@ -42,8 +42,8 @@ In the order the player meets them. The English is the caption, word for word fr
 | F09 | Lisuna | Ne ma tolontha. | I’m not going. | quiet, stubborn | `game/audio/voice/lisuna/lisuna_last_32.mp3` |
 | F09 | Lisuna | Ne si ma hokontha. | I can’t carry you. | low, ashamed | `game/audio/voice/lisuna/lisuna_last_33.mp3` |
 | F09 | Lisuna | Ne nuvontha. | I’ll come back. | almost no voice | `game/audio/voice/lisuna/lisuna_last_34.mp3` |
-| F09 | Lisuna | Mauhas aailtha. Ne ma toliltha. | There was a boat. I didn’t follow it. | hoarse, slow | `game/audio/voice/lisuna/lisuna_last_35.mp3` |
-| F09 | Lisuna | Ne teku tesa aatha. | I’m here now. | hoarse, close | `game/audio/voice/lisuna/lisuna_last_36.mp3` |
+| F09 | Lisuna | Mauhas aailtha. Ne ma toliltha. | There was a boat. I didn’t follow it. | slow, worn out | `game/audio/voice/lisuna/lisuna_last_35.mp3` |
+| F09 | Lisuna | Ne teku tesa aatha. | I’m here now. | worn out, close | `game/audio/voice/lisuna/lisuna_last_36.mp3` |
 | F09 | Lisuna | Tesa. Ma kosvu. | Here. Hold on. | to herself, straining | `game/audio/voice/lisuna/lisuna_last_25.mp3` |
 | F10 | Asha | Si te lasonilka. | You sang it to her. | very quiet | `game/audio/voice/asha/asha_last_02.mp3` |
 | F10 | Lisuna | Huse. | All of it. | hoarse | `game/audio/voice/lisuna/lisuna_last_28.mp3` |

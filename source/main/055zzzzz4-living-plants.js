@@ -6,7 +6,7 @@
 
    What it does: builds each plant at each age out of real wood (tubes in bark) and the leaf sprays of 055zzzzz3, set where that plant
    carries them: a palm's fronds arch from one point, a pine's needles hang from whorled limbs, a sabina streams away from the trade
-   wind, a cardon is forty bare five-edged stems. It keeps every mesh name, height and distance the game already uses, so what grows
+   wind, a cardon is a clump of bare four-sided arms. It keeps every mesh name, height and distance the game already uses, so what grows
    where, how it ages, what you can gather and what it hides stay exactly as they were (036, 054, plant-life.js).
 
    Why it is cheaper as well: one full-grown pine close by was 28,500 triangles and 3 MB, a heath 30,800. These are 1,000 to 3,000.
@@ -28,14 +28,14 @@ function side16(d, roll) { const a = Math.abs(d[1]) > .97 ? [1, 0, 0] : nrm82(cr
 /* one corner. w how freely it swings; u v in sheet pixels; sh how open to the sky; dr its age, 1 is dead; ty 0 plain colour, 1 leaf, 2 bark, 3 a frond's other half; ph whose swing it shares */
 function corner16(s, p, n, w, u, v, sh, dr, ty, ph) { const k = 1 + cl119(w), l = Math.hypot(n[0], n[1], n[2]) || 1; PK16[0] = Math.max(0, Math.min(2047, Math.round(u))) + cl119(sh) * .96; PK16[1] = Math.max(0, Math.min(1023, Math.round(v))) + cl119(dr) * .96; PK16[2] = ty + (ph - Math.floor(ph)) * .96; s.v(p[0], p[1], p[2], n[0] / l * k, n[1] / l * k, n[2] / l * k, PK16); }
 /* wood. pts [{p, r}]; o: seg sides, rep times the bark goes round, tile its height, sh openness (a number or a function of the place),
-   w0 w1 the swing at its two ends, ph, tip what the skin should know of the end (cardon), rf shape round the trunk */
+   w0 w1 the swing at its two ends, ph, tip what the skin should know of the end (cardon), rf shape round the trunk, roll tw how far it is turned and twists */
 function limb16(s, pts, o) {
   const n = pts.length, S = o.seg || 6, T = [], R = []; if (n < 2) return; const rep = o.rep || 1, tile = o.tile || .5, sh = typeof o.sh === 'function' ? o.sh : () => o.sh ?? 1;
   for (let i = 0; i < n; i++) T.push(nrm82(sub119(pts[Math.min(n - 1, i + 1)].p, pts[Math.max(0, i - 1)].p)));
   let nv = nrm82(cross82(T[0], Math.abs(T[0][1]) < .9 ? U16 : [1, 0, 0])), v = o.v0 || 0; const V = [v];
   for (let i = 1; i < n; i++) V.push(V[i - 1] + Math.min(2.9, Math.hypot(...sub119(pts[i].p, pts[i - 1].p)) / tile));
   for (let i = 0; i < n; i++) { if (i) { const t = T[i], d = nv[0] * t[0] + nv[1] * t[1] + nv[2] * t[2]; nv = nrm82([nv[0] - t[0] * d, nv[1] - t[1] * d, nv[2] - t[2] * d]); } const bv = cross82(T[i], nv), row = [], f = i / (n - 1);
-    for (let k = 0; k <= S; k++) { const a = k / S * 6.2832, c = Math.cos(a), q = Math.sin(a), r = pts[i].r * (o.rf ? o.rf(a, f) : 1), d = [nv[0] * c + bv[0] * q, nv[1] * c + bv[1] * q, nv[2] * c + bv[2] * q], p = at16(pts[i].p, d, r); row.push([p, d, sh(p)]); }
+    for (let k = 0; k <= S; k++) { const a = k / S * 6.2832, a1 = a + (o.roll || 0) + (o.tw || 0) * f, c = Math.cos(a1), q = Math.sin(a1), r = pts[i].r * (o.rf ? o.rf(a, f) : 1), d = [nv[0] * c + bv[0] * q, nv[1] * c + bv[1] * q, nv[2] * c + bv[2] * q], p = at16(pts[i].p, d, r); row.push([p, d, sh(p)]); }
     R.push(row); }
   const w = i => (o.w0 || 0) + ((o.w1 ?? o.w0 ?? 0) - (o.w0 || 0)) * i / (n - 1), tip = i => o.tip ? o.tip[0] + (o.tip[1] - o.tip[0]) * i / (n - 1) : 0;
   for (let i = 0; i < n - 1; i++) { const b = Math.floor(V[i]), v0 = (V[i] - b) * 256, v1 = (V[i + 1] - b) * 256; for (let k = 0; k < S; k++) for (const [j, m] of [[0, k], [1, k], [1, k + 1], [0, k], [1, k + 1], [0, k + 1]]) { const q = R[i + j][m]; corner16(s, q[0], q[1], w(i + j), m / S * rep * 256, j ? v1 : v0, q[2], tip(i + j), 2, o.ph || 0); } }
@@ -213,28 +213,46 @@ function sabina16(s, st, l, sd) {
 }
 
 /* ---------- the shrubs and herbs ---------- */
-/* Cardon. [S] a woody foot and many upright stems 5 to 6 cm thick with four to six edges; the edges hard and brown, with a pair of dark shining spines every
-   centimetre or so, 5 to 14 mm, standing out to both sides like a cow's horns; small flowers near the top; no leaves at all.
-   Jessie, 25 Dec 2026: "Make sure the cacti actually looks like it would hurt, not just some cute aesthetic". The spines were paint on a smooth pipe.
-   Now close by every edge you can see carries them, standing out of the outline (the stems are drawn twice as thick as life, so the spines are too [G]) */
-function spines16(s, R, rows, out, sc, all, R1) {
-  const c = CELL16.spine, x0 = c[0] + 64, bot = c[1] + c[3] - 1, W = .027 * sc, tl = .15, less = (S.quality ?? 1) === 0;
-  for (let k = 0; k < rows[0].length - 1; k++) { const m = rows[2][k][1], f = m[0] * out[0] + m[2] * out[1]; if (f < (all ? -2 : less ? .4 : -.05)) continue;
+/* Cardon, Euphorbia canariensis: a spurge, not a cactus. [S] many upright arms from one woody foot, up to 150 and more, 5 to 8 cm thick, four edges and now and
+   then five or six, slightly twisted; pairs of dark spines 5 to 14 mm along the edges; no leaves (docs/PLANTS.md, "The cardon, looked at again").
+   Jessie, 28 Dec 2026: "fix the cardon". It was a brush of five-sided pipes in one green. From the photograph in docs/island/refs/07-cardon-scrub.jpg: four broad
+   hollow faces, blunt ends, arms that spring off halfway up and turn to the sky, grey-green where they are old and yellow where they are new, the dead ones rust-brown
+   and leaning, and spines you only see when you are near. The arms and spines are now close to life size [G: spines a fifth longer] */
+function spines16(s, R, rows, out, sc, all, R1, st) {
+  const c = CELL16.spine, x0 = c[0] + 64, bot = c[1] + c[3] - 1, W = .017 * sc, tl = .13, less = (S.quality ?? 1) === 0; st = st || 1;
+  for (let k = 0; k < rows[0].length - 1; k += st) { const m = rows[2][k][1], f = m[0] * out[0] + m[2] * out[1]; if (f < (all ? -2 : less ? .4 : -.05)) continue;
     for (let j = 1; j < rows.length - 1; j++) { const A = rows[j][k], B = rows[j + 1][k], L = Math.hypot(...sub119(B[0], A[0])); if (L < .02) continue; const ax = nrm82(sub119(B[0], A[0])), n = Math.max(1, Math.round(L / tl)), top = j === rows.length - 2;
       for (let i = 0; i < n; i++) { const a = i / n, b = (i + 1) / n, p = mix82(A[0], B[0], a), q = mix82(A[0], B[0], b), d = nrm82(mix82(A[1], B[1], (a + b) / 2)), y = (p[1] + q[1]) / 2; if (y < .1 || all === 2 && y < R1) continue;
-        const T = cross82(ax, d), sh = A[2] + (B[2] - A[2]) * a, cut = top ? .55 : 1, dr = R() * .9;
-        for (const g of [-1, 1]) { const w = nrm82([d[0] * .68 + T[0] * g * .73, d[1] * .68 + T[1] * g * .73, d[2] * .68 + T[2] * g * .73]), N = [d[0] - T[0] * g * .8, d[1] - T[1] * g * .8, d[2] - T[2] * g * .8], P = at16(p, d, -.002), Q = at16(q, d, -.002), P1 = at16(P, w, W), Q1 = at16(Q, w, W * (top ? .7 : 1)), u = x0 + g * 63, v0 = bot, v1 = bot - 255 * cut;
+        const T = cross82(ax, d), sh = A[2] + (B[2] - A[2]) * a, cut = Math.min(1, L / n / tl), dr = R() * .9;
+        for (const g of [-1, 1]) { const w = nrm82([d[0] * .68 + T[0] * g * .73, d[1] * .68 + T[1] * g * .73, d[2] * .68 + T[2] * g * .73]), N = [d[0] - T[0] * g * .8, d[1] - T[1] * g * .8, d[2] - T[2] * g * .8], P = at16(p, d, -.0012), Q = at16(q, d, -.0012), P1 = at16(P, w, W), Q1 = at16(Q, w, W * (top ? .7 : 1)), u = x0 + g * 63, v0 = bot, v1 = bot - 255 * cut;
           for (const e of [[P, x0, v0], [P1, u, v0], [Q1, u, v1], [P, x0, v0], [Q1, u, v1], [Q, x0, v1]]) corner16(s, e[0], N, 0, e[1], e[2], sh, dr, 1, 0); } } } }
 }
 function cardon16(s, st, l, sd) {
-  const R = rng16(sd + 61), Rs = rng16(sd * 3 + 62), H = [.5, 1, 1.7, 2.4, 3.1][st], W = [.14, .32, .72, 1.12, 1.55][st], N = Math.round([5, 13, 32, 58, 84][st] * [1, .62, .34][l]), sr = [.042, .045, .046, .048, .05][st] * (l === 2 ? 1.55 : l ? 1.15 : 1), sd5 = [5, 5, 4][l];
-  for (let i = 0; i < N; i++) { const q = Math.sqrt((i + .2) / N), a = i * 2.39996 + (R() - .5) * .7, h = H * (1 - .42 * q * q) * (.8 + .2 * R()), x = q * W * (.92 + .16 * R()), b = [Math.cos(a) * x * .3, -.08, Math.sin(a) * x * .3], k = [Math.cos(a) * x * .92, h * (.1 + .16 * q), Math.sin(a) * x * .92], m = [Math.cos(a) * x, h * .55, Math.sin(a) * x], e = [Math.cos(a) * x * 1.03, h, Math.sin(a) * x * 1.03], dark = .34 + .66 * sm16(.15, .9, q), sh = p => (.3 + .7 * sm16(0, .55, p[1] / H)) * (dark + (1 - dark) * sm16(.45, .9, p[1] / H)), P = l === 2 ? [{ p: b, r: sr }, { p: k, r: sr }, { p: e, r: sr * .9 }] : l ? [{ p: b, r: sr * .9 }, { p: k, r: sr }, { p: m, r: sr * 1.03 }, { p: at16(m, sub119(e, m), .93), r: sr }, { p: e, r: sr * .34 }] : [{ p: b, r: sr * .9 }, ...[.3, .55, .8].map(t => ({ p: bez119(b, [k[0] * 1.03, k[1] * .55, k[2] * 1.03], m, t), r: sr * (.94 + .09 * t) })), { p: m, r: sr * 1.03 }, { p: at16(m, sub119(e, m), .93), r: sr }, { p: e, r: sr * .34 }]; /* close by an arm sweeps up out of the foot, with no elbow */
-    const gone = st > 1 && Rs() < .07; /* an arm here and there has died and stands grey, spines and all */
-    const row = limb16(s, P, { seg: sd5, rep: 1, tile: .5, sh, tip: gone ? [0, .04] : [0, 1], v0: R(), cap: l === 2 });
-    if (l === 0) spines16(s, Rs, row, [Math.cos(a), Math.sin(a)], sr / .05, q < .12 ? 1 : q < .5 ? 2 : 0, h * .5); }
-  /* young arms leave the foot low, lie along the ground and turn up beyond the others */
-  if (st > 1 && l < 2) for (let i = 0; i < N * (l ? .2 : .3); i++) { const a = R() * 6.28, x = W * (.84 + .3 * R()), h = H * (.14 + .22 * R()), g = (r, y) => [Math.cos(a) * r, y, Math.sin(a) * r];
-    const row = limb16(s, [{ p: g(W * .3, -.03), r: sr * .8 }, { p: g(x * .66, .035), r: sr * .88 }, { p: g(x * .9, .06 + h * .06), r: sr * .9 }, { p: g(x, h * .3), r: sr * .9 }, ...(l ? [] : [{ p: g(x * 1.02, h * .62), r: sr * .9 }]), { p: g(x * 1.03, h * .93), r: sr * .85 }, { p: g(x * 1.03, h), r: sr * .3 }], { seg: 5, rep: 1, tile: .5, sh: .8, tip: [.2, 1] }); if (l === 0) spines16(s, Rs, row, [Math.cos(a), Math.sin(a)], sr / .05, 0, 0); }
+  const R = rng16(sd + 61), Rs = rng16(sd * 3 + 62), H = [.5, 1, 1.7, 2.4, 3.1][st], W = [.16, .36, .8, 1.2, 1.6][st], N = Math.round([5, 16, 44, 76, 104][st] * [1, .74, .42][l]), sr = [.030, .032, .033, .034, .035][st] * (l === 2 ? 1.75 : l ? 1.18 : 1);
+  /* one arm along a path of points; young 0..1 is how new its foot is; the end is blunt */
+  const arm = (path, r0, young, sh, out, all, y1, dead, plain) => {
+    const n = path.length, e = path[n - 1], d = nrm82(sub119(e, path[n - 2])), P = path.map((p, i) => ({ p, r: r0 * (dead ? .7 + .3 * R() : i ? .96 + .08 * R() : .8) }));
+    if (!dead && l < 2) { P[n - 1] = { p: at16(e, d, -r0 * 1.5), r: r0 * .97 }; P.push({ p: at16(e, d, -r0 * .5), r: r0 * .74 }, { p: e, r: r0 * .26 }); }
+    const five = !l && R() < .1, c = five ? 5 : 4, half = l || plain ? 1 : 2, mid = five ? .7 : .6;
+    const row = limb16(s, P, { seg: c * half, rep: five ? 1.25 : 1, tile: .5, sh, tip: dead ? [0, 0] : [.14 + .86 * young, 1], v0: R(), roll: R() * 6.28, tw: (R() - .5) * .9, cap: 1, rf: half < 2 ? null : a => mid + (1 - mid) * Math.abs(Math.cos(a * c / 2)) });
+    if (!l && !dead) spines16(s, Rs, row, out, r0 / .034, all, y1, half);
+  };
+  for (let i = 0; i < N; i++) {
+    const q = Math.sqrt((i + .2) / N), a = i * 2.39996 + (R() - .5) * .7, ca = Math.cos(a), sa = Math.sin(a), h = H * (1 - .34 * q * q) * (.62 + .38 * Math.sqrt(R())), x = q * W * (.9 + .2 * R()), dead = st > 1 && Rs() < .08, bend = R() * 6.28, bw = .035 * H * (.4 + R()), lean = dead ? .1 + .3 * R() : 0, la = R() * 6.28, top = dead ? h * (.35 + .5 * R()) : h;
+    /* up out of the foot in one long curve, then straight to the light, never quite plumb */
+    const at = t => { const y = -.08 + (top + .08) * t, k = Math.min(1, Math.max(0, y) / (.1 * H + .3 * x)), g = x * (.7 + .3 * Math.sin(k * 1.5708)), b = bw * Math.sin(t * 4.2 + bend) * t; return [ca * g - sa * b + Math.cos(la) * lean * y, y, sa * g + ca * b + Math.sin(la) * lean * y]; };
+    const dark = .16 + .84 * sm16(.2, .92, q), sh = p => (.22 + .78 * sm16(0, .5, p[1] / H)) * (dark + (1 - dark) * sm16(.42, .86, p[1] / H));
+    arm((l === 2 ? [0, .22, 1] : l ? [0, .12, .3, .66, 1] : q < .42 ? [0, .12, .34, .66, 1] : [0, .08, .18, .34, .56, .78, 1]).map(at), sr * (.9 + .2 * R()), 0, sh, [ca, sa], q < .12 ? 1 : q < .5 ? 2 : 0, h * .6, dead, q < .42);
+    /* [photograph] about every second arm has thrown another from its side: a narrow joint, out, and up again. Short ones are this year's */
+    if (st > 1 && !dead && l < 2 && Rs() < (l ? .3 : .5)) for (let j = Rs() < .3 ? 2 : 1; j; j--) {
+      const t0 = .18 + .5 * R(), p = at(t0), b = a + (R() - .5) * (1.2 + 3 * (1 - q)), g = (d, y) => [p[0] + Math.cos(b) * d, p[1] + y, p[2] + Math.sin(b) * d], o = sr * (2.6 + 2.4 * R()), L = Math.max(.14, (h - p[1]) * (.2 + .85 * R() * R())), yo = L < .5 ? .55 + .3 * R() : .3;
+      arm(l ? [g(0, -.02), g(o, o * .7), g(o * 1.15, L)] : [g(0, -.03), g(o * .55, o * .12), g(o * .94, o * .75), g(o * 1.08, Math.max(o * 1.7, L * .5)), g(o * 1.12, Math.max(o * 2.4, L))], sr * (.8 + .16 * R()), yo, sh, [Math.cos(b), Math.sin(b)], q < .4 ? 2 : 0, h * .5); }
+  }
+  /* new arms at the rim leave the foot low, lie along the ground and turn up beyond the others; and what died years ago lies round it */
+  if (st > 1 && l < 2) {
+    for (let i = 0; i < N * (l ? .14 : .2); i++) { const a = R() * 6.28, x = W * (.9 + .24 * R()), h = H * (.1 + .2 * R()), g = (r, y) => [Math.cos(a) * r, y, Math.sin(a) * r]; arm([g(x * .6, -.05), g(x * .8, .02), g(x * .95, .05 + h * .12), g(x, h * .4), g(x * 1.03, h)], sr * .92, .5, () => .8, [Math.cos(a), Math.sin(a)], 0, 0); }
+    for (let i = 0; i < st - 1; i++) { const a = R() * 6.28, b = a + 1 + R(), x = W * (.7 + .5 * R()), L = .18 + .3 * R(), p = [Math.cos(a) * x, .025, Math.sin(a) * x]; arm([p, [p[0] + Math.cos(b) * L * .5, .035, p[2] + Math.sin(b) * L * .5], [p[0] + Math.cos(b) * L, .02, p[2] + Math.sin(b) * L]], sr * .8, 0, () => .6, [1, 0], 0, 0, 1); }
+  }
 }
 /* Sweet tabaiba. [S] a cushion on thick greyish stems; leaves up to 4 cm in small rosettes only at the ends, dropped in the dry season (055zzzzz5 swaps the sprays) */
 function tabaiba16(s, st, l, sd) {
