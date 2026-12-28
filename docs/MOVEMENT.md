@@ -16,6 +16,7 @@ physics as well", and "As soon as you finish with anything... push it to the sid
 | Audit of the animations | Done, below |
 | Research: walking and running | Done, below |
 | Walking and running | Built (`source/main/055zzzzzz1-stride.js`). See "How people walk and run now" |
+| Lisuna's own run: ground, wind, hills, breath, her rhythm, bare steps | Built 28 Dec (`055zzzzzzz7`, `055zzzzzzz8`): [RUNNING.md](RUNNING.md) |
 | Skirts and tunics on the new legs | Built (`source/main/055zzzzzz2-cloth-on-legs.js`). See "Cloth on the legs" |
 | Feet on the ground you see | Slopes work. Stairs still clip the step edges: known issues, below |
 | Swimming, then the water | Not started |

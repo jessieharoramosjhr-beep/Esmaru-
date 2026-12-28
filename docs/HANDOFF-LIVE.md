@@ -16,6 +16,20 @@ Work sheet row 59, built on `claude/magical-goldberg-t1gneo`. Jessie, 28 Dec: "Y
 - **Play every new scene on at least two more islands:** 36366325 showed none of these. `ISLAND_SEED=905357006`, `385149162` and `83948794` did.
 - **Good to know:** a scene on the black sand at dusk is nearly black without a light of its own; Asha's lamp (`aulin`) is that light. `M.swept` in ROOTED16 (055zzzzzs) keeps a round patch free of plants for a scene. The stone skin (055zzzzz1) goes by the mesh's name: begin it with `rock82`.
 
+## How Lisuna runs, 28 Dec
+Jessie: "there's no resistance from the ground, wind, hills, she just runs fast as hell and it sounds like Minecraft"; "if it's low she can't run as fast"; "Look at how professional runners and the indigenous runners do it I feel like that could be her thing". Everything about it, with sources: [RUNNING.md](RUNNING.md).
+- **Files:** `055zzzzzzz7-her-run.js` (`HH.effort16`), `055zzzzzzz8-her-steps.js` (`HH.steps16`); asked by `001`, `038`, `043`, `055zzzzi` (her breath), `055zzzzzz1` (length of step), `055zzzb` (Aulinai keeps a pace Lisuna can follow).
+- **Tests:** `node tests/her-run.cjs` (10 s, no browser), `node tests/her-run-played.cjs` (the pad, pictures in `qa/her-run`). `?run=old` compares.
+- **Only Lisuna has it.** For anybody else, `HH.effort16.on()` is the one place to change; their numbers (`CFG`) would have to be their own.
+- **Nobody has listened to the steps** but the test that counts them: Jessie should, on a phone, on sand, grass and rock.
+
+## Aulinai runs to a flat shore, 28 Dec: 1.14.36
+Jessie: "make sure that in the mission where lisuna runs after auilinai, make sure that aulinai always runs to a more flat area of the shores it keeps taking me to the cliffs."
+- **Why it did:** `055zzza` chose her place by how far it lay from the canoe and by its open sea; nobody asked about the ground. On most islands it lay under a hillside and the way there followed the edge of a drop.
+- **Now:** `HH.firstStrand` weighs how flat the shore is above the distance, and `way()` goes round everything that drops four blocks or more (used by `055zzzb` for the run itself). A story saved before the run gets the flat strand; one where she has already run keeps its own (`052`).
+- **Test:** `node tests/flat-shore.cjs` (eight islands without a browser, 45 s; `MORE=20` for random ones), then `aulinai-ravine` and `aulinai-lead` on the pad.
+- **The bowl of milk** that evening was held with left and right changed over, by her and by her mother. It follows Jessie's own take now: [GOING-HOME.md](GOING-HOME.md#her-voice-that-evening).
+
 ## Daylight photorealism, 28 Dec: GRASS BUILT (1.14.23), skin and hair PAUSED on a side branch
 Jessie, 28 Dec: "fix the photorealism". Work sheet row 51. Skin, hair and outlines are on `gameplay/daylight-51`, not in the game: [DAYLIGHT-51.md](DAYLIGHT-51.md).
 - **Grass:** `055zzzzzzw-sward.js` (SWARD16, `HH.sward16`) stands tufts round the lens; the leaf shader (`055zzzzz5`, `uPk9.w>0`) sinks them at the rim and lays their foot along the slope, which is packed in `iB.w`; the ground shader (`038`, just after `g9grass`) darkens the ground between them and breaks up the far field. Tune with `SWARD16.h`, `.w`, `.t`; `SWARD16.on=false` shows the ground without it. Sources, cost, gaps: `docs/VILLAGE-REALISM.md`, "Grass". Test: `tests/sward.cjs`, all pass, 28 Dec, pictures looked at. Not tried on a real phone.

@@ -1,0 +1,49 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   HOW LISUNA RUNS",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "How Lisuna runs",
+   "sections": [
+    [
+     "Jessie, 28 December 2026",
+     "“She runs really fast which is good but there’s no resistance from the ground, wind, hills, she just runs fast as hell and it sounds like Minecraft.” And: “if it’s low she can’t run as fast as, starts panting, she’ll run almost at a walking pace.”"
+    ],
+    [
+     "On the pad",
+     "The buttons are the same. Fresh, on level ground, she still sprints at 8.8 metres a second. A hill of 17 per cent brings her down to about 4.7, loose black sand to 7, a storm in her face to 7. Flat out she lasts about 40 seconds. Spent, a run is about 2 metres a second and she pants; standing still brings her breath back in about 11 seconds."
+    ],
+    [
+     "Her rhythm",
+     "Jessie: “Look at how professional runners and the indigenous runners do it I feel like that could be her thing.” Push the stick without sprinting, hold an even pace, and after some seconds she finds her rhythm: short, quick, quiet steps, one breath to two strides, and she can keep going. A sprint, a stop or a hard turn loses it. Nothing on the screen says so: it is seen in her body and heard in her steps and breath."
+    ],
+    [
+     "Who",
+     "Lisuna only, on her own feet. In the last run to Aulinai fear carries her: her own tiredness is left out, the hills and the sand are not."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Lisuna’s run and her steps",
+   "sections": [
+    [
+     "Where",
+     "055zzzzzzz7-her-run.js (HH.effort16) and 055zzzzzzz8-her-steps.js (HH.steps16). ?run=old gives the old run back. Research, sources and gaps: docs/RUNNING.md."
+    ],
+    [
+     "How",
+     "One number says what a metre costs here against firm, level ground in still air: Minetti’s curve for hills, 1.55 for loose sand, the square of the wind she runs into, heavy earth in rain. She pays part in speed and part in breath. The ground is looked up six times a second; a step of the game costs the same as before."
+    ],
+    [
+     "Her steps",
+     "Recordings only, no made sounds: the ground, a bare foot, grass at a run, a twig, a drag when tired. No recording comes back within four steps. New clips: tools/build-sfx.py --only, which now keeps recordings that were cut by hand."
+    ],
+    [
+     "Written with care",
+     "The Rarámuri are the best-studied long runners. Their endurance is learnt from work, walking and dancing; the researchers warn against calling it blood. Lisuna’s running is written the same way: goat paths, every day, since she was small."
+    ]
+   ]
+  }
+ }
+}
