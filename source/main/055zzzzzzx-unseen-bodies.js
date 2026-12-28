@@ -64,6 +64,8 @@ HH.unseen16 = (() => {
     const now = performance.now(), drawn = HU.now16 === dn, over = drawn && HU.over16 === dn, r = find(dn, age, ok, eff), fresh = r && now - r.t < HOLD;
     if (over && r) { r.t = now; if (r.L.loose && now - r.L.loose > 3000) { r.L.loose = 0; free(dn.uid); } return use(r); }
     if (!drawn && fresh) return use(r);   /* somebody wants the measures: a blade in the hand, a rope round the wrists */
+    /* 055zzzzzzzk makes bodies a little in every picture: until the wanted one is ready they are drawn, or measured, with the one that is there */
+    const B = HH.bodySteps16, o = B ? B.instead(dn, age, ok, eff, HU.res || 1, true, over ? 'measures' : 'body') : 0; if (o > 0) { const b = HU.res; HU.res = o; try { return mesh0.apply(this, arguments); } finally { HU.res = b; } }
     if (over) {
       const m = built(dn, age, ok, eff); if (!m || !m.D || !m.n || !mine(m)) return m; const L = REC.get(dn.uid);
       if (L && L.length > 2 && now - L[L.length - 3].born < 4000) { api.again++; LEFT.add(dn.uid); return m; }   /* three new bodies in four seconds: something about this person changes all the time. Leave them as they were */

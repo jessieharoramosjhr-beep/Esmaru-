@@ -24,13 +24,17 @@ HH.bodySteps16 = (() => {
   const state = () => ({ h: keys(HMH), b: keys(HMB), r: keys(HHEAD), k: HH.bodyKeep.map(q => q[0]()), s: MH.scalp ? MH.scalp.slice() : null, y: MH.hlY });
   const put = s => { wipe(HMH, s.h); wipe(HMB, s.b); wipe(HHEAD, s.r); HH.bodyKeep.forEach((q, i) => q[1](s.k[i])); if (s.s) MH.scalp.set(s.s); MH.hlY = s.y; };   /* where the hair grows on this head (011) */
   /* ---------- one body on its way ---------- */
-  let end = 0, t0 = 0, last = '';
+  let end = 0, t0 = 0;
+  const note = (t, what) => { if (api.log) api.log.push([what, +(t - t0).toFixed(2)]); if (t - t0 > api.worst) { api.worst = t - t0; api.worstAt = what; } };
   function job(dn, age, ok, eff, res) {
     const src = eff ? Object.assign({}, dn, { out: Object.assign({}, dn.out, { [ok]: eff }) }) : dn, ab = ageBucket(age);
-    const J = { dn, v: dn._v, src, ab, ok, res, n: 0, save: null, made: null,
+    const J = { dn, v: dn._v, src, ab, ok, res, n: 0, save: null, made: null, parts: null, list: null, len: 0,
       /* what an earlier picture left at this place */
       at(id) { const q = J.save; if (!q || q.id !== id) return null; J.save = null; put(q.state); return q; },
-      stop(id, i, value, what) { const t = now(); if (api.log) api.log.push([what, +(t - t0).toFixed(2)]); if (t - t0 > api.worst) { api.worst = t - t0; api.worstAt = what; } last = what; if (t < end) return; J.save = { id, i, value, state: state() }; throw STOP; } };
+      stop(id, i, value, what) { const t = now(); note(t, what); if (t < end) return; J.save = { id, i, value, state: state() }; throw STOP; },
+      /* the trunk's own parts (011): what is worked out, and the list of points as it was before the trunk */
+      part(id) { return J.parts[id] || null; },
+      done(id, value) { const t = now(); J.parts[id] = value; note(t, 'trunk: ' + id); if (t < end) return; J.save = { id: 'trunk0', value: J.list, state: state() }; throw STOP; } };
     J.step = until => {   /* true: ready */
       if (J.made) return true; end = until; t0 = now(); J.n++; api.slices++; const was = HU.res, own = J.src.out; HU.res = J.res; let fx = HFX;
       try {
@@ -40,13 +44,18 @@ HH.bodySteps16 = (() => {
       } catch (e) { if (e !== STOP) throw e; HFX = fx; if (J.src._isw117Out) { J.src.out = J.src._isw117Out; delete J.src._isw117Out; } else if (J.src.out !== own) J.src.out = own; return false; }
       finally { HH.bodyJob = null; HU.res = was; }
     };
-    J.stop1 = what => { const t = now(); if (api.log) api.log.push([what, +(t - t0).toFixed(2)]); if (t >= end) throw STOP; };
+    J.stop1 = what => { const t = now(); note(t, what); if (t >= end) throw STOP; };
     return J;
   }
   /* head and trunk lie inside the first of the hosts: they are asked for again on the way back in, and answer with what they made */
-  { const h0 = hHead; hHead = function (M, D, dn, faceCol) { const J = HH.bodyJob, q = J && J.save; if (!q || q.id !== 'head' && q.id !== 'trunk') { h0.apply(this, arguments); if (J) J.stop('head', 0, M.v, 'head'); return; }
-      put(q.state); if (q.id === 'head') { M.v = q.value; J.save = null; } else for (const k in HMH) if (Array.isArray(HMH[k])) HMH[k] = HMH[k].slice(); };   /* on the way back to the trunk whatever lies between the two is made once more, for nothing: into a list and lists of its own */
-    const b0 = mhbBuild; mhbBuild = function (M) { const J = HH.bodyJob, q = J && J.save; if (!q || q.id !== 'trunk') { const r = b0.apply(this, arguments); if (J) { J.ret = r; J.stop('trunk', 0, M.v, 'trunk'); } return r; } J.save = null; put(q.state); M.v = q.value; return J.ret; }; }
+  { const h0 = hHead; hHead = function (M, D, dn, faceCol) {
+      const J = HH.bodyJob, q = J && J.save; if (!q || q.id !== 'head' && q.id !== 'trunk' && q.id !== 'trunk0') { h0.apply(this, arguments); if (J) J.stop('head', 0, M.v, 'head'); return; }
+      put(q.state); if (q.id === 'head') { M.v = q.value; J.save = null; } };
+    /* on the way back to the trunk nobody needs the hair again: it is in the list already. What little else lies between the two goes into a list nobody looks at */
+    const back = J => !!J && !!J.save && (J.save.id === 'trunk' || J.save.id === 'trunk0'), hair0 = phase3Hair; phase3Hair = function () { return back(HH.bodyJob) ? undefined : hair0.apply(this, arguments); };
+    const b0 = mhbBuild; mhbBuild = function (M) {
+      const J = HH.bodyJob, q = J && J.save; if (!J) return b0.apply(this, arguments); if (q) { J.save = null; put(q.state); M.v = q.value; if (q.id === 'trunk') return J.ret; M.v.length = J.len; } else { J.parts = {}; J.list = M.v; J.len = M.v.length; }
+      const r = b0.apply(this, arguments); J.parts = J.list = null; J.ret = r; J.stop('trunk', 0, M.v, 'trunk'); return r; }; }
   const build0 = buildHuman, READY = [];
   buildHuman = function (dn, age, ok) {
     if (READY.length) for (let i = 0; i < READY.length; i++) { const J = READY[i]; if (J.src.uid === dn.uid && J.v === dn._v && J.ok === ok && J.ab === ageBucket(age) && J.res === (HU.res || 1) && (J.src === dn || J.js === JSON.stringify(dn.out[ok]))) { READY.splice(i, 1); return J.made; } }
@@ -71,11 +80,12 @@ HH.bodySteps16 = (() => {
     for (let i = 0; i < back.length; i++) if (same(back[i], dn, ok, l)) { if (list === front) { const w = back.splice(i, 1)[0]; w.asked = now(); w.d = far(seen); front.push(w); } return; }
     if (list.length < 16) list.push({ dn, v: dn._v, age, ok, eff: eff || null, l, e: e || null, measures: !!(q && q.measures), front: false, J: null, asked: now(), d: far(seen) });
   }
-  /* asked while somebody is drawn. 0: nothing is missing, or it has to be made now. More: how finely they are drawn until the wanted body is ready. -1: not in this picture; their turn comes in a few */
-  api.instead = (dn, age, ok, eff, l, must) => {
-    if (idle() || played(dn) || has(l, dn, age, ok, eff)) return 0; const m = model(dn, age) && far(seen) < reach(); if (m && measured(dn, age, ok, eff)) return 0;
-    if (m && phone() && l > .9) { l = .9; if (has(l, dn, age, ok, eff)) return 0; }
-    const o = other(l, dn, age, ok, eff); if (o && m) return o; if (!o && must) return 0; ask(front, dn, age, ok, eff, l, null, m ? { measures: true } : null); return o || -1;
+  /* asked while somebody is drawn. 0: nothing is missing, or it has to be made now. More: how finely they are drawn until the wanted body is ready. -1: not in this picture; their turn comes in a few.
+     how: 'measures' and 'body' come from 055zzzzzzx, which knows whether a model covers them in this very picture. Whoever turns out to be seen after all and has no body at all gets the plain one at once: better than a hole */
+  api.instead = (dn, age, ok, eff, l, must, how) => {
+    if (idle() || played(dn)) return 0; const m = how !== 'body' && model(dn, age) && (!!how || far(seen) < reach()); if (m && phone() && l > .9) l = .9;
+    if (has(l, dn, age, ok, eff) || m && !how && measured(dn, age, ok, eff)) return 0; let o = other(l, dn, age, ok, eff);
+    if (!o && how === 'body' && l > detail(0) + .01) o = detail(0); if (!o && must) return 0; ask(front, dn, age, ok, eff, l, null, m ? { measures: true } : null); return o || -1;
   };
   { const h0 = humanDraw; humanDraw = function (e) { seen = e; try { return h0.apply(this, arguments); } finally { seen = null; } };
     const c0 = cannibalDraw; cannibalDraw = function (e) { seen = e; try { return c0.apply(this, arguments); } finally { seen = null; } };
