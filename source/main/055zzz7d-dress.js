@@ -787,10 +787,17 @@ const GARB16 = (() => {
       const v = r.v, sk = skinCol(dn), q = sk[2] / sk[0] * 1.06 + .012, h = isw117Col(l.skirt && l.skirt.c0, 'dark'), O = rig97Origins(r.D); if (!HMB.built || !HMB.mats) return;
       for (const [a, b, m] of HMB.mats) { if (m !== 0 && m !== 15) continue; if (m === 15 && a > HMB.r[0] + (HMB.surf ? 1e9 : 0)) continue; for (let i = a; i < b; i++) { const o = i * 16; const bn = Math.floor(v[o + 9] + .02), y = v[o + 1] + (O[bn] || O[0])[1], up = y > O[1][1] + .10 * r.D.H / 1.75; if (!(up && m === 15 && y < O[13][1]) && (v[o + 7] < .5 || v[o + 8] < v[o + 6] * q)) continue; if (up) { v[o + 6] = sk[0]; v[o + 7] = sk[1]; v[o + 8] = sk[2]; v[o + 12] = 0; } else { v[o + 6] = h[0] * .7; v[o + 7] = h[1] * .7; v[o + 8] = h[2] * .7; } } }
     }
+    /* Anyone under eighteen is covered from shoulder to knee (Jessie), and a shift has two halves, each going with its own thigh (laps): in a long step the inner side of the farther thigh
+       stood bare between them, in about one picture in ten, in 1.14.27 and 1.14.29 alike (found by tests/keilan-clothes.cjs, 28 Dec 2026). So what it hangs over is hide too, down to
+       the knee (the hem hangs 2 cm lower), like the hips above: no step, no way of sitting and no wind can show skin there */
+    function lining(r, dn, l) {
+      const v = r.v, K = r.D.H / 1.75, h = isw117Col(l.skirt && l.skirt.c0, 'dark'), O = rig97Origins(r.D), y0 = O[8][1] - .001 * K;
+      for (let i = 0; i < r.n; i++) { const o = i * 16; if (v[o + 12] >= .2) continue; const b = Math.floor(v[o + 9] + .02); if (b !== 7 && b !== 9 && b !== 0) continue; const y = v[o + 1] + O[b][1]; if (y < y0 || b === 0 && y > O[1][1]) continue; v[o + 6] = h[0] * .7; v[o + 7] = h[1] * .7; v[o + 8] = h[2] * .7; }
+    }
     /* beads and small things were built as part of the body: remember which points they are */
     let bits = null; if (typeof isw117Details === 'function') { const d0 = isw117Details; isw117Details = function (M, D, dn, age, look) { const a = M.v.length / 10, r = d0.apply(this, arguments); if (look && !look.main && !look.mix && look.L && !look.L.forest && !look.L.meis) bits = [dn.uid, a, M.v.length / 10]; return r; }; }
     HH.on('buildHuman:before', function () { bits = null; }, { id: 'buildHuman@garb16-before', owner: 'claudeB', order: -900001 });
-    HH.on('buildHuman:filter', function (r, dn, age) { try { if (dn && api.usable() && r && r.stride === 16 && lookOf(dn, age)) { if (bits && bits[0] === dn.uid) for (let i = bits[1]; i < bits[2]; i++) r.v[i * 16 + 12] = Math.floor(r.v[i * 16 + 12]) + .25; unlinen(r, dn, lookOf(dn, age).L);
+    HH.on('buildHuman:filter', function (r, dn, age) { try { if (dn && api.usable() && r && r.stride === 16 && lookOf(dn, age)) { if (bits && bits[0] === dn.uid) for (let i = bits[1]; i < bits[2]; i++) r.v[i * 16 + 12] = Math.floor(r.v[i * 16 + 12]) + .25; const k = lookOf(dn, age); unlinen(r, dn, k.L); if (k.age < 18) lining(r, dn, k.L);
       const f = PEOPLEHAIR16.fileOf(dn); if (!(f && PEOPLE16.own.has(f))) take(r, dn, age); } } catch (x) { api.err = 'body ' + String(x && x.stack || x).slice(0, 300); } bits = null; return r; }, { id: 'buildHuman@garb16', owner: 'claudeB', order: 900001 });
     /* anyone under eighteen is covered from shoulder to knee, near and far (Jessie) */
     if (typeof isw117Generic === 'function') { const g0 = isw117Generic; isw117Generic = function (dn, role, fem, kid, age) { const L = g0.apply(this, arguments); if (kid || age < 18) { L.top = 'shift'; L.sleeves = 1; if (L.skirt) L.skirt.len = L.skirt.len === 'calf' ? 'calf' : 'knee'; } return L; }; }

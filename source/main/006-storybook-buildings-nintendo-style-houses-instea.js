@@ -172,7 +172,7 @@ function drawHouses(sk,amb,fogNear,fogFar,fogCol){if(typeof lots==='undefined'||
   gl.useProgram(pr.p);{const uw=gl.getUniformLocation(pr.p,'uTmV');if(uw)gl.uniform1f(uw,(performance.now()/1000)%1000);}enableAttrs(pr.a.aPos,pr.a.aNor,pr.a.aCol,pr.a.aE);gl.bindBuffer(gl.ARRAY_BUFFER,HS.buf);
   gl.vertexAttribPointer(pr.a.aPos,3,gl.FLOAT,false,40,0);gl.vertexAttribPointer(pr.a.aNor,3,gl.FLOAT,false,40,12);gl.vertexAttribPointer(pr.a.aCol,3,gl.FLOAT,false,40,24);gl.vertexAttribPointer(pr.a.aE,1,gl.FLOAT,false,40,36);
   gl.uniformMatrix4fv(pr.u.uVP,false,mVP);gl.uniform3f(pr.u.uCam,camEx,camEy,camEz);gl.uniform3fv(pr.u.uSkyCol,sk.sc);gl.uniform1f(pr.u.uSkyLevel,sk.lvl);gl.uniform1f(pr.u.uAmb,amb);gl.uniform1f(pr.u.uSunF,1);
-  gl.uniform1f(pr.u.uGlow,clamp(1-skyDay()*1.7,0,1));try{hsLitBind(pr)}catch(_){}setFogU(pr,fogNear,fogFar,fogCol);gl.disable(gl.CULL_FACE);gl.drawArrays(gl.TRIANGLES,0,HS.n);gl.enable(gl.CULL_FACE)}
+  gl.uniform1f(pr.u.uGlow,clamp(1-skyDay()*1.7,0,1));try{hsLitBind(pr)}catch(_){}setFogU(pr,fogNear,fogFar,fogCol);gl.disable(gl.CULL_FACE);if(HS.draw)HS.draw(fogFar);else gl.drawArrays(gl.TRIANGLES,0,HS.n);/* 055zzzzzzz5: only the houses in the picture */gl.enable(gl.CULL_FACE)}
 /* ---------- homes of every size, from a one cell hut to a four by four manor ---------- */
 /* Cities: Skylines grows buildings of every footprint from 1x1 to 4x4 cells. A cell here is 2 by 2 blocks. */
 defLin('nook',{name:'Nook family',plot:[2,2],zone:1,cat:'home'},[

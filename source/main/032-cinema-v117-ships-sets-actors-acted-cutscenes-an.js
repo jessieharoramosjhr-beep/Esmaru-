@@ -174,19 +174,21 @@ function isw117LookOf(dn, age) {
 const ISW117_BONES = [0, 11, 12, 1, 13, 14, 2, 16, 17, 3, 4, 5, 6, 18, 20, 19, 21, 7, 8, 9, 10, 22, 24];
 const ISW117_CORE = new Set([0, 11, 12, 1, 13, 14, 2, 16, 17, 7, 8, 9, 10, 22, 24]), ISW117_ARMS = new Set([3, 4, 5, 6, 18, 20, 19, 21]);
 const ISW117_POUCH = [.231, .161, .102];
-function isw117Slices(pts, NA, step, minNS, maxNS) {
+/* keep: lists to use again (isw117Hull): for every garment of everybody near this was asked in every picture and threw ten lists away each time, which is what the short stops for tidying memory are made of (28 Dec 2026, docs/PERFORMANCE.md) */
+function isw117Slices(pts, NA, step, minNS, maxNS, keep) {
+  const list = keep ? (k, n, v) => { let a = keep[k]; if (!a) a = keep[k] = new Float32Array(maxNS * NA); a.fill(v, 0, n); return a; } : (k, n, v) => v ? new Float32Array(n).fill(v) : new Float32Array(n);
   let y0 = Infinity, y1 = -Infinity; for (let i = 1; i < pts.length; i += 3) { const y = pts[i]; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   if (!(y1 > y0)) return null;
   const NS = Math.max(minNS, Math.min(maxNS, Math.round((y1 - y0) / step) + 1)), dy = (y1 - y0) / Math.max(1, NS - 1);
-  const bx0 = new Float32Array(NS).fill(1e9), bx1 = new Float32Array(NS).fill(-1e9), bz0 = new Float32Array(NS).fill(1e9), bz1 = new Float32Array(NS).fill(-1e9);
+  const bx0 = list('bx0', NS, 1e9), bx1 = list('bx1', NS, -1e9), bz0 = list('bz0', NS, 1e9), bz1 = list('bz1', NS, -1e9);
   for (let i = 0; i < pts.length; i += 3) { const s = Math.min(NS - 1, Math.max(0, Math.round((pts[i + 1] - y0) / dy))), x = pts[i], z = pts[i + 2]; if (x < bx0[s]) bx0[s] = x; if (x > bx1[s]) bx1[s] = x; if (z < bz0[s]) bz0[s] = z; if (z > bz1[s]) bz1[s] = z; }
-  const cx = new Float32Array(NS), cz = new Float32Array(NS); let lastX = 0, lastZ = 0, found = false;
+  const cx = list('cx', NS, 0), cz = list('cz', NS, 0); let lastX = 0, lastZ = 0, found = false;
   for (let s = 0; s < NS; s++) { if (bx1[s] > -1e8) { cx[s] = (bx0[s] + bx1[s]) / 2; cz[s] = (bz0[s] + bz1[s]) / 2; lastX = cx[s]; lastZ = cz[s]; found = true; } else { cx[s] = lastX; cz[s] = lastZ; } }
   if (!found) return null;
   for (let s = NS - 1; s >= 0; s--) if (!(bx1[s] > -1e8) && s + 1 < NS) { cx[s] = cx[s + 1]; cz[s] = cz[s + 1]; }
-  const r = new Float32Array(NS * NA); const TAU = 6.283185;
+  const r = list('r', NS * NA, 0); const TAU = 6.283185;
   for (let i = 0; i < pts.length; i += 3) { const yy = (pts[i + 1] - y0) / dy, s0 = Math.floor(yy), f = yy - s0;
-    for (const s of [s0, s0 + 1]) { if (s < 0 || s >= NS) continue; if (s === s0 + 1 && f < .25) continue; if (s === s0 && f > .75) continue;
+    for (let s = s0; s < s0 + 2; s++) { if (s < 0 || s >= NS) continue; if (s === s0 + 1 && f < .25) continue; if (s === s0 && f > .75) continue;
       const dx = pts[i] - cx[s], dz = pts[i + 2] - cz[s], d = Math.hypot(dx, dz); let a = Math.atan2(dz, dx) / TAU; if (a < 0) a += 1; const k = Math.floor(a * NA) % NA, o = s * NA + k; if (d > r[o]) r[o] = d; } }
   /* empty sectors: from their neighbours, so a slice never has a hole the cloth could fall into */
   let rmax = 0;
@@ -196,10 +198,10 @@ function isw117Slices(pts, NA, step, minNS, maxNS) {
   for (let s = 0; s < NS; s++) { let any = false; for (let k = 0; k < NA; k++) if (r[s * NA + k] > 0) { any = true; break; }
     if (!any) { const t = s > 0 ? s - 1 : s + 1; if (t >= 0 && t < NS) for (let k = 0; k < NA; k++) r[s * NA + k] = r[t * NA + k]; } }
   /* the convex fill of each slice: radial max between neighbouring sectors, so a sector that only caught the edge of a curve still covers it */
-  const tmp = new Float32Array(NA);
+  const tmp = list('tmp', NA, 0);
   for (let s = 0; s < NS; s++) { for (let k = 0; k < NA; k++) tmp[k] = Math.max(r[s * NA + k], (r[s * NA + (k + 1) % NA] + r[s * NA + (k + NA - 1) % NA]) * .5 * Math.cos(Math.PI / NA)); for (let k = 0; k < NA; k++) r[s * NA + k] = tmp[k]; }
   let mx = 0, mz = 0; for (let s = 0; s < NS; s++) { mx += cx[s]; mz += cz[s]; }
-  return { y0, y1, dy, NS, NA, cx, cz, r, rmax, ymid: (y0 + y1) / 2, cmx: mx / NS, cmz: mz / NS, half: (y1 - y0) / 2 };
+  const H = keep ? keep.out || (keep.out = {}) : {}; H.y0 = y0; H.y1 = y1; H.dy = dy; H.NS = NS; H.NA = NA; H.cx = cx; H.cz = cz; H.r = r; H.rmax = rmax; H.ymid = (y0 + y1) / 2; H.cmx = mx / NS; H.cmz = mz / NS; H.half = (y1 - y0) / 2; return H;
 }
 /* radius of a slice set at a height and angle (bilinear between slices and sectors) */
 function isw117Rad(P, y, ang) {
@@ -358,9 +360,9 @@ const ISW117_TMP = { a: [0, 0, 0], w: [0, 0, 0], m: new Float32Array(16) };
 function isw117Xf(B, o, x, y, z, out) { out[0] = B[o] * x + B[o + 4] * y + B[o + 8] * z + B[o + 12]; out[1] = B[o + 1] * x + B[o + 5] * y + B[o + 9] * z + B[o + 13]; out[2] = B[o + 2] * x + B[o + 6] * y + B[o + 10] * z + B[o + 14]; return out; }
 /* hull of a hanging piece in the hips' space: the layers above it collide with it */
 function isw117Hull(pc, st) {
-  const inv = st.invA, pts = new Array(pc.N * 3), t = ISW117_TMP.a;
+  const inv = st.invA, keep = pc.keep117 || (pc.keep117 = {}), pts = keep.pts && keep.pts.length === pc.N * 3 ? keep.pts : (keep.pts = new Float64Array(pc.N * 3)), t = ISW117_TMP.a;
   for (let i = 0; i < pc.N; i++) { isw117Xf(inv, st.k0 * 16, pc.p[i * 3], pc.p[i * 3 + 1], pc.p[i * 3 + 2], t); pts[i * 3] = t[0]; pts[i * 3 + 1] = t[1]; pts[i * 3 + 2] = t[2]; }
-  const H = isw117Slices(pts, 20, .045 * st.P.K, 3, 10); if (!H) return null; H.b = 0; return H;
+  const H = isw117Slices(pts, 20, .045 * st.P.K, 3, 10, keep); if (!H) return null; H.b = 0; return H;
 }
 /* push one point (p[o..o+2], world) out of a slice set that rides bone b; inv is that bone's inverse at offset io. No allocation. */
 function isw117CollideAt(P, bo, B, inv, io, p, o, m, sc) {
@@ -388,13 +390,14 @@ function isw117Sided(P, bo, B, inv, io, p, o, m, sc, pc, i, k) {
   const x = p[o], y0 = p[o + 1], z = p[o + 2];
   const lx = inv[io] * x + inv[io + 4] * y0 + inv[io + 8] * z + inv[io + 12], ly = inv[io + 1] * x + inv[io + 5] * y0 + inv[io + 9] * z + inv[io + 13], lz = inv[io + 2] * x + inv[io + 6] * y0 + inv[io + 10] * z + inv[io + 14];
   if (ly < P.y0 - P.dy * .3 || ly > P.y1 + P.dy * .3) return 0;
-  const c = isw117Center(P, ly), dx = lx - c[0], dz = lz - c[1], d = Math.hypot(dx, dz), mm = m / sc, here = Math.atan2(dz, dx);
+  let c0 = P.cx[0], c1 = P.cz[0]; if (P.NS > 1) { const yy = Math.max(0, Math.min(P.NS - 1, (ly - P.y0) / P.dy)), s = Math.min(P.NS - 2, Math.floor(yy)); if (s >= 0) { const f = yy - s; c0 = P.cx[s] * (1 - f) + P.cx[s + 1] * f; c1 = P.cz[s] * (1 - f) + P.cz[s + 1] * f; } }   /* isw117Center */
+  const dx = lx - c0, dz = lz - c1, d = Math.hypot(dx, dz), mm = m / sc, here = Math.atan2(dz, dx);
   const has = i >= 0 && pc.sideT[i] > 0 && pc.sideK[i] === k, A = has ? pc.sideA[i] : here, ca = Math.cos(A), sa = Math.sin(A);
   const R = isw117Rad(P, ly, A) + mm, along = dx * ca + dz * sa;
   /* inside, or crossed to the far side while still within reach of the limb: back out on the remembered side */
   const inside = d < isw117Rad(P, ly, here) + mm, crossed = has && along < 0 && d < R * 1.6;
   if (!inside && !crossed) { if (has && d < R + mm * 3) { pc.sideA[i] = here; pc.sideT[i] = 12; } else if (!has && i >= 0 && d < R + mm * 2) { pc.sideK[i] = k; pc.sideA[i] = here; pc.sideT[i] = 12; } return 0; }
-  const nx = c[0] + ca * R, nz = c[1] + sa * R;
+  const nx = c0 + ca * R, nz = c1 + sa * R;
   p[o] = B[bo] * nx + B[bo + 4] * ly + B[bo + 8] * nz + B[bo + 12]; p[o + 1] = B[bo + 1] * nx + B[bo + 5] * ly + B[bo + 9] * nz + B[bo + 13]; p[o + 2] = B[bo + 2] * nx + B[bo + 6] * ly + B[bo + 10] * nz + B[bo + 14];
   if (i >= 0) { pc.sideK[i] = k; pc.sideA[i] = A; pc.sideT[i] = 12; }
   return 1;
@@ -510,7 +513,7 @@ function isw117Cells(st, pc, B, sc, hulls) {
     if (!pc.inv[i0] || !pc.inv[i1]) continue;
     const x = (p[i0 * 3] + p[i1 * 3] + p[i2 * 3] + p[i3 * 3]) * .25, y = (p[i0 * 3 + 1] + p[i1 * 3 + 1] + p[i2 * 3 + 1] + p[i3 * 3 + 1]) * .25, z = (p[i0 * 3 + 2] + p[i1 * 3 + 2] + p[i2 * 3 + 2] + p[i3 * 3 + 2]) * .25;
     cp[0] = x; cp[1] = y; cp[2] = z; let hit = 0;
-    for (let c = 0; c < nc; c++) { const k = cand[c], dx = cp[0] - S[k * 4], dy = cp[1] - S[k * 4 + 1], dz = cp[2] - S[k * 4 + 2], Rr = S[k * 4 + 3] + m; if (dx * dx + dy * dy + dz * dz > Rr * Rr) continue; if (ISW117_LIMBS.has(L[k].b) && S.side117 !== false) { /* a cell against a limb takes the side its corners remember */ const src = [i0, i1, i2, i3].find(q => pc.sideT[q] > 0 && pc.sideK[q] === k) ?? -1;
+    for (let c = 0; c < nc; c++) { const k = cand[c], dx = cp[0] - S[k * 4], dy = cp[1] - S[k * 4 + 1], dz = cp[2] - S[k * 4 + 2], Rr = S[k * 4 + 3] + m; if (dx * dx + dy * dy + dz * dz > Rr * Rr) continue; if (ISW117_LIMBS.has(L[k].b) && S.side117 !== false) { /* a cell against a limb takes the side its corners remember */ const T = pc.sideT, W = pc.sideK, src = T[i0] > 0 && W[i0] === k ? i0 : T[i1] > 0 && W[i1] === k ? i1 : T[i2] > 0 && W[i2] === k ? i2 : T[i3] > 0 && W[i3] === k ? i3 : -1;
         if (src >= 0) { const keep = pc.sideA[src]; ISW117_CELLSIDE.sideK[0] = k; ISW117_CELLSIDE.sideA[0] = keep; ISW117_CELLSIDE.sideT[0] = 1; hit |= isw117Sided(L[k].P, L[k].b * 16, B, inv, k * 16, cp, 0, m, sc, ISW117_CELLSIDE, 0, k); }
         else hit |= isw117CollideAt(L[k].P, L[k].b * 16, B, inv, k * 16, cp, 0, m, sc); }
       else hit |= isw117CollideAt(L[k].P, L[k].b * 16, B, inv, k * 16, cp, 0, m, sc); }
