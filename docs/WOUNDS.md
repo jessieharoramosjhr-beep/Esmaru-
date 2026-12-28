@@ -60,6 +60,8 @@ supper (`055zzzl-ralena-memory.js`). It showed the blade, his hands at his throa
 - **What kills.** [S*] Blood loss, air drawn into the opened veins, and breathing in blood.
 - **When.** [G] His hands hold it for about three seconds and let go as he goes still, some seven seconds into the memory. The heart goes on, weaker, and stops
   just before the Pale reach him. No source was found for either time, and a review of neck wounds says such times can hardly be fixed without a film of it.
+- **He stays who he is** (corrected 28 Dec 2026). The wound asked `dnaOf` who he was, and that gives a villager the look of their people the first time it is
+  asked; a man of a memory has none on file, so he turned Castilian, skin, hair and build, in the moment of the cut. The stand-in is marked `asis16` now.
 - **Who carries it.** His chest, hands and cloak. The raider's hands and the arm with the steel, which drips as he walks off down the waterline. Then the Pale:
   hands first, mouths after.
 - **The sand.** It is black, so what shows is the wet, not the red: a dark shine that grows under him while Ralena runs to him.

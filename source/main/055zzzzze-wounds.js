@@ -65,6 +65,9 @@ BODYGL16.fHead += WOUND16_GL;   /* the skins of the people with models of their 
 BODYGL16.fSkin += `if(uWd.w>0.&&vWq.w>6.5&&skin+leather>.5&&vWq.y>-uWd.w)discard;if(uWn>.5||uWd.x>0.||uWd.z>0.)wounds(cc,skin,cloth,leather,hair,n);`;
 BODYGL16.fSpec += `if(wWet>.001){spec=mix(spec,pow(sp,70.)*.8+pow(1.-max(dot(n,V),0.),4.)*.10,clamp(wWet,0.,1.));}`;
 
+/* A stand-in that a scene makes for one of its own people (asis16) keeps the look it came with. dnaOf gives a villager theirs when it first meets them (012, 055k), and
+   asked about the man in Ralena's memory it made a Castilian of him, skin, hair and build, in the very moment he was cut, and his body was built again (28 Dec 2026). */
+{ const old = dnaOf; dnaOf = function (e) { return e && e.asis16 && e.v && e.v.dna ? e.v.dna : old.apply(this, arguments); }; }
 HH.wounds16 = (() => {
   const M = WOUND16, clamp = (v, a, b) => v < a ? a : v > b ? b : v, TAU = Math.PI * 2;
   /* people by the number their body is drawn with: the marks, when they died, how much they lost, water */

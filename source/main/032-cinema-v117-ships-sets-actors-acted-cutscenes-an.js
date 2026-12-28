@@ -213,15 +213,20 @@ function isw117Profile(r, dn) {
   if (!r || r.stride !== 16 || !r.v || !r.D) return;
   const V = r.v, n = r.n, D = r.D, O = rig97Origins(D), K = D.H / 1.75;
   const per = new Map(), core = [], full = [];
+  /* A body is a list of loose triangles, so every point stands in it about six times. A slice keeps only the farthest point on each side, so the second copy
+     tells it nothing: a short table of the points met last leaves the copies out (same slices, a quarter of the time; 28 Dec 2026). L.seen counts them all, for the 30 below. */
+  const HN = 4096, hx = new Float64Array(HN).fill(NaN), hy = new Float64Array(HN), hz = new Float64Array(HN), hb = new Uint8Array(HN), hf = new Float32Array(1), hu = new Uint32Array(hf.buffer);
   for (let i = 0; i < n; i++) { const o = i * 16, b0 = Math.floor(V[o + 9] + .02), w2 = V[o + 11], b2 = Math.round(V[o + 10]);
     /* skin that bends with two bones rides the one carrying most of its weight (its position in that bone's space) */
     const sec = w2 > .5 && b2 !== b0 && b2 >= 0 && b2 < 56, b = sec ? b2 : b0;
     if (Math.abs(V[o + 6] - ISW117_POUCH[0]) < .002 && Math.abs(V[o + 7] - ISW117_POUCH[1]) < .002 && Math.abs(V[o + 8] - ISW117_POUCH[2]) < .002) continue;
-    const x = V[o] + (sec ? V[o + 13] : 0), y = V[o + 1] + (sec ? V[o + 14] : 0), z = V[o + 2] + (sec ? V[o + 15] : 0); let L = per.get(b); if (!L) per.set(b, L = []); L.push(x, y, z);
+    const x = V[o] + (sec ? V[o + 13] : 0), y = V[o + 1] + (sec ? V[o + 14] : 0), z = V[o + 2] + (sec ? V[o + 15] : 0); let L = per.get(b); if (!L) { per.set(b, L = []); L.seen = 0; } L.seen += 3;
+    hf[0] = x; let q = hu[0]; hf[0] = y; q = Math.imul(q ^ hu[0], 16777619); hf[0] = z; q = Math.imul(q ^ hu[0], 16777619) ^ b; q = (q ^ q >>> 13) & HN - 1;
+    if (hx[q] === x && hy[q] === y && hz[q] === z && hb[q] === b) continue; hx[q] = x; hy[q] = y; hz[q] = z; hb[q] = b; L.push(x, y, z);
     const Ob = O[b] || O[0], mx = x + Ob[0], my = y + Ob[1], mz = z + Ob[2];
     if (ISW117_CORE.has(b)) { core.push(mx, my, mz); full.push(mx, my, mz); } else if (ISW117_ARMS.has(b) && b !== 19 && b !== 21) full.push(mx, my, mz); }
   const bones = new Map();
-  for (const b of ISW117_BONES) { const L = per.get(b); if (!L || L.length < 30) continue; const P = isw117Slices(L, b === 0 || b === 1 || b === 11 || b === 12 || b === 2 ? 20 : 12, .028 * K, 3, 16); if (P) bones.set(b, P); }
+  for (const b of ISW117_BONES) { const L = per.get(b); if (!L || L.seen < 30) continue; const P = isw117Slices(L, b === 0 || b === 1 || b === 11 || b === 12 || b === 2 ? 20 : 12, .028 * K, 3, 16); if (P) bones.set(b, P); }
   const coreP = isw117Slices(core, 32, .02 * K, 8, 96), fullP = isw117Slices(full, 32, .02 * K, 8, 96);
   if (!coreP || !fullP) return;
   const list = [...bones].map(([b, Pp]) => ({ b, P: Pp })), k0 = Math.max(0, list.findIndex(e => e.b === 0));

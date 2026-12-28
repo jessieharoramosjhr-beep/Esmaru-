@@ -23,7 +23,7 @@ const AVELA16 = { on: true, err: null, live: false, wounds: 0, drips: 0, fed: 0,
 HH.avela16 = (() => {
   const M = AVELA16, W16 = HH.wounds16, B16 = HH.blood16, BL = HH.bleed16, CUT = 3.98, SLACK = 7.2, HEART = 26.4;
   const who = Object.create(null); let mem = null, was = 0, step = 0, tally = 0, next = 0, feedAt = 0, arm = false, stash = null;
-  const NONE = [0, 0], body = { type: 'villager', x: 0, y: 0, z: 0, yaw: 0, v: { name: '', age: 27, dna: null } };
+  const NONE = [0, 0], body = { type: 'villager', asis16: true, x: 0, y: 0, z: 0, yaw: 0, v: { name: '', age: 27, dna: null } };
   const as = a => { body.x = a.x; body.y = a.y; body.z = a.z; body.yaw = a.yaw; body.v.age = a.age; body.v.dna = a.dna; return body; };
   /* where he was cut: across the front of the neck, both sides open */
   function cut(a) {

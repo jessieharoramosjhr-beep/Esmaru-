@@ -1,0 +1,310 @@
+{
+"about": "made by tools/astc/press.py: the fingerprint of the JPG, block size, bytes on the graphics chip",
+"pictures": {
+"hands/f": [
+"b8464195a98bcbe0",
+8,
+349716
+],
+"hands/m": [
+"8ccd980b52e6f80a",
+8,
+349716
+],
+"lisuna/base-1k": [
+"d8ce9541eb96c80c",
+8,
+349716
+],
+"lisuna/body-skin-1k": [
+"48cca7de9292d056",
+8,
+349716
+],
+"lisuna/skin-1k": [
+"2a90f3ef4d7cd7bf",
+8,
+349716
+],
+"lisuna/skin-n-1k": [
+"75c319cafd5045d5",
+8,
+349716
+],
+"lisuna/wear-1k": [
+"65bbea17d86b1eb5",
+6,
+626436
+],
+"people/asha-wren-bend": [
+"75e436d0cda7ab13",
+8,
+349716
+],
+"people/asha-wren-body": [
+"2145d3add7e6fe17",
+8,
+349716
+],
+"people/asha-wren-skin": [
+"f086eb8e8ab4589a",
+8,
+349716
+],
+"people/aulinai-before-bend": [
+"9567a98b9cec3c3d",
+8,
+349716
+],
+"people/aulinai-before-body": [
+"b98c0093e79dd821",
+8,
+349716
+],
+"people/aulinai-before-dress": [
+"7ac6e33d8a8135db",
+5,
+1797648
+],
+"people/aulinai-before-skin": [
+"aa3ae9fa37e1266e",
+8,
+349716
+],
+"people/aulinai-bend": [
+"5cdbae4dcc74da85",
+8,
+349716
+],
+"people/aulinai-body": [
+"5126ce954ba95add",
+8,
+349716
+],
+"people/aulinai-dress": [
+"29dd261478c18360",
+6,
+1250864
+],
+"people/aulinai-skin": [
+"5bb83dca9512627b",
+8,
+349716
+],
+"people/beard-roots": [
+"fcae65b98dd7732a",
+6,
+40220
+],
+"people/dara-wren-bend": [
+"0e5fca41ef78a95f",
+8,
+349716
+],
+"people/dara-wren-body": [
+"6988cc226083da42",
+8,
+349716
+],
+"people/dara-wren-skin": [
+"c6bdbfc57c5f1e68",
+8,
+349716
+],
+"people/gil-bend": [
+"90bdbc87bc3acb17",
+8,
+349716
+],
+"people/gil-body": [
+"a73d727497e52490",
+8,
+349716
+],
+"people/gil-skin": [
+"1c00441fccafd7db",
+8,
+349716
+],
+"people/ivo-reed-bend": [
+"3a426c31213a143d",
+8,
+349716
+],
+"people/ivo-reed-body": [
+"cdbb5f0496a09cda",
+8,
+349716
+],
+"people/ivo-reed-skin": [
+"d90d3b4cda1ce161",
+8,
+349716
+],
+"people/mateo-bend": [
+"ed7b341a493c6538",
+8,
+349716
+],
+"people/mateo-bend-2k": [
+"8164501a68121d1e",
+8,
+1398304
+],
+"people/mateo-body": [
+"4e68cdfec887d5e3",
+8,
+349716
+],
+"people/mateo-body-2k": [
+"369d3394680524f2",
+8,
+1398304
+],
+"people/mateo-bodybend": [
+"686350dcdecbe22b",
+8,
+349716
+],
+"people/mateo-bodybend-2k": [
+"8a515e440fa1c2fa",
+8,
+1398304
+],
+"people/mateo-shorn-bend": [
+"642953fef1070a50",
+8,
+349716
+],
+"people/mateo-shorn-bend-2k": [
+"b4d2018a60f28397",
+8,
+1398304
+],
+"people/mateo-shorn-skin": [
+"0f69591f97c0bbce",
+8,
+349716
+],
+"people/mateo-shorn-skin-2k": [
+"a8caea0a5d516abc",
+8,
+1398304
+],
+"people/mateo-skin": [
+"cc08c3e7e3311ec5",
+8,
+349716
+],
+"people/mateo-skin-2k": [
+"1debc2266d489715",
+8,
+1398304
+],
+"people/mira-vale-bend": [
+"966abf77dd949854",
+8,
+349716
+],
+"people/mira-vale-body": [
+"fd77b1d1850d5978",
+8,
+349716
+],
+"people/mira-vale-skin": [
+"920dc405c4f8537c",
+8,
+349716
+],
+"people/oren-clay-bend": [
+"b14018a9351a1b0a",
+8,
+349716
+],
+"people/oren-clay-body": [
+"00e798eec99d487d",
+8,
+349716
+],
+"people/oren-clay-skin": [
+"7dd51cbbe02a4b9a",
+8,
+349716
+],
+"people/ralena-young-bend": [
+"55a5079adbcbf007",
+8,
+349716
+],
+"people/ralena-young-body": [
+"234f1569cb26144f",
+8,
+349716
+],
+"people/ralena-young-skin": [
+"5f0d24f2459ef266",
+8,
+349716
+],
+"people/soren-moss-bend": [
+"1d020df533390185",
+6,
+626436
+],
+"people/soren-moss-body": [
+"cabd87703b4ff90d",
+8,
+349716
+],
+"people/soren-moss-skin": [
+"0ee6c6685796ca05",
+8,
+349716
+],
+"people/toma-fen-bend": [
+"3880fe9a897953ef",
+8,
+349716
+],
+"people/toma-fen-body": [
+"89e828d147ce8340",
+8,
+349716
+],
+"people/toma-fen-skin": [
+"72ec222cc2bc3d50",
+8,
+349716
+],
+"people/willa-reed-bend": [
+"532c03396585b53f",
+6,
+626436
+],
+"people/willa-reed-body": [
+"a0c248934ea45a62",
+8,
+349716
+],
+"people/willa-reed-skin": [
+"c97c90924241545a",
+8,
+349716
+],
+"wear/gil-day-fold": [
+"cd88753df166d553",
+6,
+2497872
+],
+"wear/mateo-day-fold": [
+"daad8339aa5a80e5",
+6,
+2497872
+],
+"wear/mateo-linen-fold": [
+"cee461f4dd39ba11",
+6,
+2497872
+]
+}
+}

@@ -34,7 +34,7 @@ const LISUNA_BODY = (() => {
   let data = null, prog = null, parts = null, face = null, hands = null, tex = null, empty = null, hairM = null, strands = 0;
   const poseMesh = new Map();
   function image(name) {
-    return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(Error(name)); im.src = root + name; });
+    return ASTC1500.image(root + name);   /* pressed for the chip where it can be (000z) */
   }
   function texture(im, sharp) {
     const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0);
@@ -55,6 +55,15 @@ const LISUNA_BODY = (() => {
     for (let i = 0; i < I.length; i += 3) if (on[I[i]] && on[I[i + 1]] && on[I[i + 2]]) out.push(I[i], I[i + 1], I[i + 2]);
     return new Uint16Array(out);
   }
+  /* 28 Dec 2026 (docs/PERFORMANCE.md): two of her pictures are hardly ever drawn with, the relief of the hair she had before (21 MB on the graphics chip) and the outfit of before (6 MB). They come
+     when something first draws with them; for that moment one plain dot of the same colour stands in. */
+  const LATE = { 3: ['clothes.jpg', 178, 158, 145], 4: ['hair-normal.jpg', 128, 128, 255] };
+  function pic(i) {
+    if (tex[i]) return tex[i]; const q = LATE[i], prior = gl.getParameter(gl.TEXTURE_BINDING_2D), t = tex[i] = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([q[1], q[2], q[3], 255]));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.bindTexture(gl.TEXTURE_2D, prior);
+    image(q[0]).then(im => { tex[i] = texture(im, i < 4 ? gl.getExtension('EXT_texture_filter_anisotropic') : null); gl.deleteTexture(t); }).catch(e => { api.lateErr = String(e && e.message || e); }); return t;
+  }
+  api.pic = pic;
   function buffer(target, bytes) { const b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, bytes, gl.STATIC_DRAW); return b; }
   /* Jessie's sculpted hands, fitted to the wrists tools/leads/export.py cut and measured: the ring each forearm ends in and the
      skin's colour round it, so the hand carries on where the forearm stops (HANDSKIN, 055va). */
@@ -71,7 +80,7 @@ const LISUNA_BODY = (() => {
       const get = async u => { const r = await fetch(root + u); if (!r.ok) throw Error(u + ' ' + r.status); return r; }, raw = u => get(u).then(r => r.arrayBuffer()), k = small() ? '-1k' : '';
       data = await (await get('lead.json')).json(); api.meta = data;
       const [lead, cv, ci, hv, hi] = await Promise.all(['lead.bin', 'clothes.bin', 'clothes.idx', 'hair.bin', 'hair.idx'].map(raw)), at = n => new Uint8Array(lead, data.blocks[n][0], data.blocks[n][1]);
-      const ims = await Promise.all(['skin' + k + '.jpg', 'skin-n' + k + '.jpg', 'body-skin' + k + '.jpg', 'clothes.jpg', 'hair-normal.jpg'].map(image));
+      const ims = await Promise.all(['skin' + k + '.jpg', 'skin-n' + k + '.jpg', 'body-skin' + k + '.jpg'].map(image));
       let fit = null; if (typeof BHANDS !== 'undefined' && BHANDS.on && typeof HANDSKIN !== 'undefined') try { fit = fitHands(); } catch (e) { fit = null; api.handErr = String(e && e.stack || e).slice(0, 400); }
       const eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING), ab = gl.getParameter(gl.ARRAY_BUFFER_BINDING), V = gl.ARRAY_BUFFER, E = gl.ELEMENT_ARRAY_BUFFER;
       parts = [{ name: 'body', vb: buffer(V, at('skin')), ib: buffer(E, at('skinI')), n: data.parts.body.indices, head: data.parts.body.head, stride: 48 },
@@ -81,7 +90,7 @@ const LISUNA_BODY = (() => {
         head: new Float32Array(data.origins[2]), fineMorph: data.fineMorph, iris: [new Float32Array([.028, .0108, .0062]), new Float32Array([.058, .0235, .0118])], tones: new Float32Array([.009, .0065, .0055, .0165, .0105, .0080]), now: LEADSKIN16.face() }; api.face = face;
       if (fit) { hands = fit.hands; api.hands = fit.info; }
       gl.bindBuffer(E, eb); gl.bindBuffer(V, ab);
-      const sharp = gl.getExtension('EXT_texture_filter_anisotropic'); tex = ims.map((im, i) => texture(im, i < 4 ? sharp : null)); empty = gl.createBuffer();
+      const sharp = gl.getExtension('EXT_texture_filter_anisotropic'); tex = ims.map(im => texture(im, sharp)); empty = gl.createBuffer();
       if (typeof HAIR16 !== 'undefined') try { hairM = HAIR16.build(new Float32Array(hv), 8, data.parts.hair.vertices, data.origins); api.hairModel = hairM; } catch (e) { api.hairErr = String(e && e.message || e); }
       locks();
       api.origins = data.origins; api.ready = true;
@@ -202,7 +211,7 @@ const LISUNA_BODY = (() => {
       gl.uniform3fv(u['uHD[0]'], live ? st.disp : zeroHD); gl.uniform1fv(u['uHYt[0]'], hairM.yt);
     }
     gl.uniform1f(u.uStrands, live); const hc = data.hairColor; gl.uniform3f(u.uHairC, hc[0], hc[1], hc[2]); setFogU(pr, L.fogNear ?? 40, L.fogFar ?? 200, L.fogCol || FOG);
-    gl.uniform1i(u.uAlbedo, 0); gl.uniform1f(u.uRough, data.roughness[2]); gl.bindTexture(gl.TEXTURE_2D, tex[4]); enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW); gl.bindBuffer(gl.ARRAY_BUFFER, p.vb);
+    gl.uniform1i(u.uAlbedo, 0); gl.uniform1f(u.uRough, data.roughness[2]); gl.bindTexture(gl.TEXTURE_2D, pic(4)); enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW); gl.bindBuffer(gl.ARRAY_BUFFER, p.vb);
     gl.vertexAttribPointer(a.aP, 3, gl.FLOAT, false, s, 0); gl.vertexAttribPointer(a.aN, 3, gl.BYTE, true, s, 12); gl.vertexAttribPointer(a.aUV, 2, gl.FLOAT, false, s, 16); gl.vertexAttribPointer(a.aJ, 4, gl.UNSIGNED_BYTE, false, s, 24); gl.vertexAttribPointer(a.aW, 4, gl.UNSIGNED_BYTE, true, s, 28);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, p.ib); gl.drawElements(gl.TRIANGLES, p.n, gl.UNSIGNED_SHORT, 0);
   }
@@ -218,7 +227,7 @@ const LISUNA_BODY = (() => {
       const pr = LEADSKIN16.skin(), u = pr.u, a = pr.a; LEADSKIN16._pr = pr; gl.useProgram(pr.p); gl.uniform3fv(u['uO[0]'], O26); gl.uniformMatrix4fv(u.uVP, false, L.vp || mVP); gl.uniform3f(u.uCam, camEx, camEy, camEz); LEADSKIN16.lamp(u, L);
       gl.uniform1f(u.uAlpha, 1); gl.uniform1f(u.uFeet, -99); for (const q of ['uDirt', 'uBlood', 'uEyes16', 'uPale16', 'uInjury', 'uWet', 'uSkin', 'uLift']) if (u[q]) gl.uniform1f(u[q], 0); if (u.uRot) gl.uniform4f(u.uRot, 0, 0, 0, 0); gl.uniform1f(u.uKind, 2); gl.uniform1i(u.uMap, 0); gl.uniform1i(u.uNrm, 1); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[1]); gl.activeTexture(gl.TEXTURE0);
       enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW); gl.vertexAttrib4f(a.aA, 0, 0, 0, 0); gl.vertexAttrib4f(a.aB, 0, 0, 0, 0); gl.vertexAttrib4f(a.aC, 0, 0, 0, 0); gl.vertexAttrib4f(a.aK, 0, 0, 1, 0); gl.vertexAttrib4f(a.aS, 0, 1, 0, -1);
-      for (let i = 0; i < n; i += 2) if (CLOTHES16.hang(pr, list[i], list[i + 1], parts[1], tex[3], clothAttrs)) k++;
+      for (let i = 0; i < n; i += 2) if (CLOTHES16.hang(pr, list[i], list[i + 1], parts[1], pic, clothAttrs)) k++;
     } finally { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, prev1); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, prevT); gl.activeTexture(unit); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb); if (cull) gl.enable(gl.CULL_FACE); }
     return k;
   };
@@ -254,7 +263,7 @@ const LISUNA_BODY = (() => {
       const lap = typeof SUPPERMAT16 !== 'undefined' ? SUPPERMAT16.lap(d, HU.bones) : null; if (lap) { const own = HU.bones; HU.bones = lap; try { rig97Upload(pr); } finally { HU.bones = own; } }   /* cross-legged, her skirt lies over her lap (055zzzzzw) */
       gl.uniform1f(u.uKind, 2); gl.uniform1f(u.uRough, data.roughness[1]);
       /* what she has on: her pieces (CLOTHES16, 055zzzzzzf), or the outfit she has had until now, whole */
-      if (!(api.dress && api.dress(pr, c, tex[3], d, age, clothAttrs, dist))) { clothAttrs(a, c.vb); gl.bindTexture(gl.TEXTURE_2D, tex[3]); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, c.ib); gl.drawElements(gl.TRIANGLES, c.n, gl.UNSIGNED_SHORT, 0); }
+      if (!(api.dress && api.dress(pr, c, pic, d, age, clothAttrs, dist))) { clothAttrs(a, c.vb); gl.bindTexture(gl.TEXTURE_2D, pic(3)); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, c.ib); gl.drawElements(gl.TRIANGLES, c.n, gl.UNSIGNED_SHORT, 0); }
       if (lap) rig97Upload(pr);
       }
       if (!first) { if (dist < 40) LEADSKIN16.drawEyes(face, look, L, B, 0); if (!hair || hair.state !== 1) drawHair(d, B, L, y, now, hs, bathWet); if (S.lash16 !== false) LEADSKIN16.drawFine(face, look, L, dist); }

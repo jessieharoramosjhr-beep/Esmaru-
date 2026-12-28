@@ -18,7 +18,7 @@ var GLMEM16 = { on: false, stats: { answered: 0, dropped: 0, asked: 0, made: 0 }
   let unit = 0, ab = null, eb = null, fb = null, rb = null, prog = null;
   const o = {}; for (const n of ['getParameter', 'isEnabled', 'getUniform', 'getUniformLocation', 'activeTexture', 'bindTexture', 'bindBuffer', 'bindFramebuffer', 'bindRenderbuffer', 'useProgram',
     'enable', 'disable', 'depthMask', 'colorMask', 'depthFunc', 'blendFunc', 'blendFuncSeparate', 'blendEquation', 'blendEquationSeparate', 'blendColor', 'cullFace', 'frontFace', 'viewport', 'scissor', 'clearColor',
-    'clearDepth', 'polygonOffset', 'lineWidth', 'deleteTexture', 'deleteBuffer', 'deleteFramebuffer', 'deleteRenderbuffer', 'linkProgram', 'uniform1f', 'uniform1i', 'uniform2f', 'uniform3f', 'uniform4f',
+    'clearDepth', 'polygonOffset', 'lineWidth', 'deleteTexture', 'deleteBuffer', 'deleteFramebuffer', 'deleteRenderbuffer', 'isBuffer', 'linkProgram', 'uniform1f', 'uniform1i', 'uniform2f', 'uniform3f', 'uniform4f',
     'uniform1fv', 'uniform2fv', 'uniform3fv', 'uniform4fv', 'uniform1iv', 'uniform2i', 'uniform3i', 'uniform4i', 'uniform2iv', 'uniform3iv', 'uniform4iv', 'uniformMatrix2fv', 'uniformMatrix3fv', 'uniformMatrix4fv']) o[n] = raw(n);
   const T2 = G.TEXTURE_2D, TC = G.TEXTURE_CUBE_MAP, T0 = G.TEXTURE0, AB = G.ARRAY_BUFFER, EB = G.ELEMENT_ARRAY_BUFFER;
   gl.activeTexture = function (u) { const i = u - T0; if (i === unit) { N.dropped++; return; } if (i >= 0 && i < units) unit = i; o.activeTexture(u); };
@@ -32,6 +32,9 @@ var GLMEM16 = { on: false, stats: { answered: 0, dropped: 0, asked: 0, made: 0 }
   gl.deleteBuffer = function (x) { o.deleteBuffer(x); if (x) { x.dead16 = true; if (ab === x) ab = null; if (eb === x) eb = null; } };
   gl.deleteFramebuffer = function (x) { o.deleteFramebuffer(x); if (x) { x.dead16 = true; if (fb === x) fb = null; } };
   gl.deleteRenderbuffer = function (x) { o.deleteRenderbuffer(x); if (x) { x.dead16 = true; if (rb === x) rb = null; } };
+  /* "is this still a buffer?": every piece of hanging cloth is asked twice, up to three times a picture (032, 049, 055zzz7c), 2.7 % of the supper's time on 28 Dec. Yes from the first time it was
+     bound until it is deleted (WebGL 1); so a yes is noted on the buffer itself, and a no is asked again */
+  gl.isBuffer = function (b) { if (!b || b.dead16) return false; if (b.real16) { N.answered++; return true; } N.asked++; return b.real16 = o.isBuffer(b); };
   /* how much has been made so far: while that number still grows, the picture is not all there yet (WARM16, 055zzzzzzz) */
   for (const n of ['createTexture', 'createBuffer', 'createFramebuffer']) { const f = raw(n); gl[n] = function () { N.made++; return f(); }; }
   /* switches */

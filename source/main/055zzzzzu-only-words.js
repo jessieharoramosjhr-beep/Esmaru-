@@ -103,6 +103,7 @@ const WORDS16 = (() => {
   #table16#table16 b{background:none;border:0;padding:0 0 5px;border-radius:0;right:${R};text-shadow:${SH}}
   #table16#table16:has(#choose16:not([hidden])) output{bottom:calc(${LOW} + 6em);left:8%;width:84%}   /* her two hands are named in the corner: the line stands above them */
   :root.fingers16 #table16#table16 b{top:max(22px,calc(env(safe-area-inset-top) + 14px));right:calc(max(8px,env(safe-area-inset-right)) + 54px)}   /* clear of the pause button */
+  :root:has(#pause16btn:not([hidden])) #table16#table16 b{top:max(22px,calc(env(safe-area-inset-top) + 14px));right:calc(max(8px,env(safe-area-inset-right)) + 54px)}   /* also with a controller on a phone: the button is up then too (28 Dec 2026) */
   /* ---- what you can do with the person or thing in front of you ---- */
   #pie#pie.card105.card105:not(.hidden),#pie#pie.list837:not(.hidden){background:radial-gradient(ellipse 62vw 52vh at 100% 100%,rgba(0,0,0,.55),transparent 100%);backdrop-filter:none;-webkit-backdrop-filter:none}
   #pie#pie.card105 .pk105{position:fixed;right:${R};bottom:${LOW};width:min(52vw,640px);max-height:86vh;padding:0;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
