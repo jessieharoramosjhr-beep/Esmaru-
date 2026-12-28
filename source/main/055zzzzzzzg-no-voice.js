@@ -37,11 +37,11 @@ HH.noVoice16 = (() => {
   /* ---------- her hand to her throat, on her own feet (REACH16, as in 055zzzzzzz5) ---------- */
   const NECK = { roll: .55, out: .55, wrist: -.45 }, T = { t: -1, at: 0, next: 0, last: 0 }, v3 = [0, 0, 0]; V.sore = -99;
   const on = (M, b, x, y, z) => { const o = b * 16; v3[0] = M[o + 12] + M[o] * x + M[o + 4] * y + M[o + 8] * z; v3[1] = M[o + 13] + M[o + 1] * x + M[o + 5] * y + M[o + 9] * z; v3[2] = M[o + 14] + M[o + 2] * x + M[o + 6] * y + M[o + 10] * z; return v3; };
-  function throat(dna, k, side) { const w = R.watch(dna).w; if (!w || !w[26 * 0 + 15]) return; on(w, 2, side ? .014 : -.014, -.118, -.086); { /* up in front of her and then in: from her own eyes you see it pass */ const e = Math.sin(Math.PI * k) * .17; v3[0] -= w[40] * e; v3[1] += .03 * Math.sin(Math.PI * k); v3[2] -= w[42] * e; } R.hand(dna, side, v3[0], v3[1], v3[2], k, NECK); R.fingers(dna, side, 'open', 'half', k); }
+  function throat(dna, k, side) { const w = R.watch(dna).w; if (!w || !w[26 * 0 + 15]) return; on(w, 2, side ? .014 : -.014, -.118, -.086); const h = ss(cl(k / .45, 0, 1)); { /* up in front of her and then in: only so do you see it from her own eyes, the throat itself is out of sight */ const e = 1 - ss(cl((k - .45) / .55, 0, 1)); v3[0] -= w[40] * .30 * e; v3[1] += .05 * e; v3[2] -= w[42] * .30 * e; } R.hand(dna, side, v3[0], v3[1], v3[2], h, NECK); R.fingers(dna, side, 'open', 'half', k); }
   function walking(me) {
     const t = now(), dt = Math.min(.1, t - T.last); T.last = t; if (me.pose || V.busy) { T.t = -1; return; }
     if (T.t < 0) { if (t - T.at < .5) return; T.at = t; if (!V.gone()) return; if (!T.next) T.next = t + 12; const fast = Math.hypot(P.vx || 0, P.vz || 0) > 2.6; if (t - V.sore < .8 || t > T.next && !fast) { T.t = 0; T.next = t + 42 + 30 * Math.abs(Math.sin(t)); V.touches++; } else return; }
-    T.t += dt; const u = ss(cl(T.t / .55, 0, 1)), d = ss(cl((T.t - 2.4) / .8, 0, 1)); V.hand = u * (1 - d); if (d >= 1) { T.t = -1; V.hand = 0; return; } throat(me.dna, V.hand, 1);
+    T.t += dt; const u = cl(T.t / 1.1, 0, 1), d = cl((T.t - 3.0) / 1.2, 0, 1); V.hand = u * (1 - d); if (d >= 1) { T.t = -1; V.hand = 0; return; } throat(me.dna, V.hand, 1);
   }
   { const draw = c117DrawActors; c117DrawActors = function () { if (V.on && C117.cast.length && story()?.hoarse16) try { for (const a of C117.cast) if (a.who === 'Lisuna') { walking(a); break; } } catch (e) { bad(e, 'hand'); } return draw.apply(this, arguments); }; }
 
