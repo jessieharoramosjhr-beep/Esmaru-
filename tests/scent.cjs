@@ -23,7 +23,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     HH.on('tick:after',()=>{WEB16.W.dirFrom=__a[0];WEB16.W.spd=__a[1];WX.r=0;P.hp=100;const q=window.__s;if(q&&q.hold){q.e.x=q.x;q.e.z=q.z;q.e.y=surfaceY(q.x,q.z)}},{id:'test/air',owner:'claudeA',order:999998});
     window.__dir=()=>{HH.scent16.wind();return HH.scent16.dir};
     window.__put=(type,side,d)=>{if(window.__s)__s.e.dead=true;const w=__dir(),x=P.x+w[0]*d*side,z=P.z+w[1]*d*side,e=spawnMob(type,x,surfaceY(x,z),z);e.state='wander';window.__s={e,x,z,hold:false};return e};
-    window.__notice=(type,side,d)=>{const e=__put(type,side,d);let far=0;updateEnt(e,.05);return{state:e.state,sm:e.sm,nose:+HH.scent16.nose(e).toFixed(2)}};return 1})()`);
+    window.__notice=(type,side,d)=>{const e=__put(type,side,d);/* 055zzc lets whoever is further off think every few steps only */for(let i=0;i<16&&e.state!=='flee';i++)updateEnt(e,.05);return{state:e.state,sm:e.sm,nose:+HH.scent16.nose(e).toFixed(2)}};return 1})()`);
   s = await J(`(()=>{HH.scent16.wind();const d=HH.scent16.dir,c=HH.scent16.carry;return{l:+Math.hypot(d[0],d[1]).toFixed(2),down:c(0,0,d[0]*20,d[1]*20),up:c(0,0,-d[0]*20,-d[1]*20),across:c(0,0,d[1]*20,-d[0]*20),spd:d[2]}})()`); console.log('   the wind', JSON.stringify(s)); ok(s.l === 1 && s.down > .9 && s.up === 0 && s.across === 0, 'the wind carries it down, not up and not across');
   const see = async (type, side, d) => { const r = await J(`__notice('${type}',${side},${d})`); console.log('   ' + type + (side > 0 ? ' downwind ' : ' upwind ') + d + ' m', JSON.stringify(r)); return r; };
   await G(`(hyg107Set(P,60,10),1)`).catch(() => {});
