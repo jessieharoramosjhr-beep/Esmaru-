@@ -107,3 +107,4 @@
 | [tools/briefs/update-2026-12-28i-held.json](../../../tools/briefs/update-2026-12-28i-held.json) | 2853 |
 | [tools/briefs/update-2026-12-28i-open-world.json](../../../tools/briefs/update-2026-12-28i-open-world.json) | 4693 |
 | [tools/briefs/update-2026-12-28j-song.json](../../../tools/briefs/update-2026-12-28j-song.json) | 2649 |
+| [tools/briefs/update-2026-12-28k-no-voice.json](../../../tools/briefs/update-2026-12-28k-no-voice.json) | 4413 |

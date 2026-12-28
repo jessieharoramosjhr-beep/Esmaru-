@@ -70,7 +70,7 @@
 | [tests/first-touch.cjs](../../../tests/first-touch.cjs) | 11756 |
 | [tests/fog-lite.cjs](../../../tests/fog-lite.cjs) | 8783 |
 | [tests/gil.cjs](../../../tests/gil.cjs) | 14403 |
-| [tests/going-home-parts.cjs](../../../tests/going-home-parts.cjs) | 30775 |
+| [tests/going-home-parts.cjs](../../../tests/going-home-parts.cjs) | 31705 |
 | [tests/going-home.cjs](../../../tests/going-home.cjs) | 8605 |
 | [tests/gravity.cjs](../../../tests/gravity.cjs) | 7073 |
 | [tests/ground-combat.cjs](../../../tests/ground-combat.cjs) | 4229 |
@@ -98,8 +98,8 @@
 | [tests/landing-crawl.cjs](../../../tests/landing-crawl.cjs) | 19327 |
 | [tests/landing-shot.cjs](../../../tests/landing-shot.cjs) | 1231 |
 | [tests/landing-ways.cjs](../../../tests/landing-ways.cjs) | 24539 |
-| [tests/last-line-parts.cjs](../../../tests/last-line-parts.cjs) | 30807 |
-| [tests/last-line.cjs](../../../tests/last-line.cjs) | 7952 |
+| [tests/last-line-parts.cjs](../../../tests/last-line-parts.cjs) | 33262 |
+| [tests/last-line.cjs](../../../tests/last-line.cjs) | 8084 |
 | [tests/lens-plants.cjs](../../../tests/lens-plants.cjs) | 2316 |
 | [tests/lisuna-audio.cjs](../../../tests/lisuna-audio.cjs) | 1965 |
 | [tests/lisuna-body.cjs](../../../tests/lisuna-body.cjs) | 9372 |
@@ -214,6 +214,7 @@
 | [tests/tree-frames.js](../../../tests/tree-frames.js) | 427 |
 | [tests/true-light.cjs](../../../tests/true-light.cjs) | 21494 |
 | [tests/two-steps-out.cjs](../../../tests/two-steps-out.cjs) | 22091 |
+| [tests/two-taps.cjs](../../../tests/two-taps.cjs) | 2046 |
 | [tests/unseen-bodies.cjs](../../../tests/unseen-bodies.cjs) | 13708 |
 | [tests/vale-footing.cjs](../../../tests/vale-footing.cjs) | 5696 |
 | [tests/valley-voices.cjs](../../../tests/valley-voices.cjs) | 2014 |
