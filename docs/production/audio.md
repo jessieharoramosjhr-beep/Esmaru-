@@ -20,6 +20,8 @@
 
 ## Music, score and recording tools
 
+- [Two Taps](../../game/audio/music/night/two-taps.m4a) · [Task 59 integration notes](../GOING-HOME.md#two-taps)
+
 - [game/audio/music](../../game/audio/music)
 - [game/audio/music/sisters](../../game/audio/music/sisters)
 - [source/soundtrack](../../source/soundtrack)

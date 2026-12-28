@@ -36,7 +36,7 @@
 | [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 17170 |
 | [docs/FOLLOWING-HER.md](../../FOLLOWING-HER.md) | 3445 |
-| [docs/GOING-HOME.md](../../GOING-HOME.md) | 8819 |
+| [docs/GOING-HOME.md](../../GOING-HOME.md) | 10520 |
 | [docs/HAIR-AND-LOSS.md](../../HAIR-AND-LOSS.md) | 7774 |
 | [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 206066 |
 | [docs/HANDS.md](../../HANDS.md) | 10251 |
@@ -49,7 +49,7 @@
 | [docs/KILL-MEMORY.md](../../KILL-MEMORY.md) | 9614 |
 | [docs/LANDING-CRAWL.md](../../LANDING-CRAWL.md) | 33271 |
 | [docs/LANGUAGE-CHECKERS.md](../../LANGUAGE-CHECKERS.md) | 11548 |
-| [docs/LAST-LINE-SONG.md](../../LAST-LINE-SONG.md) | 12150 |
+| [docs/LAST-LINE-SONG.md](../../LAST-LINE-SONG.md) | 12409 |
 | [docs/LEADS-LOOK.md](../../LEADS-LOOK.md) | 11712 |
 | [docs/LIGHT-IN-SHADE.md](../../LIGHT-IN-SHADE.md) | 7821 |
 | [docs/LIGHT.md](../../LIGHT.md) | 10392 |
@@ -103,4 +103,4 @@
 | [docs/WOUNDS.md](../../WOUNDS.md) | 15179 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 49660 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 50455 |
