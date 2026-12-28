@@ -31,7 +31,10 @@ HH.weak16 = (() => {
   { const old = poseBones; poseBones = function (base, D, dn, anim, mvf, t, o) { const r = old.apply(this, arguments);
     if (A.on && dn && dn.uid != null && !(o && (o.armsOnly63 || o.viewmodel63))) for (let i = 0; i < 8; i++) { const K = KEEP[i]; if (K.u !== dn.uid) continue; const now = performance.now(); if (now - K.asked > 2000 && pic - K.a > 60) break; K.t = now; K.p = pic; K.k = D.H / 1.75; K.torso = D.torso; for (let j = 0; j < NJ.length; j++) { const w = HM.w[NJ[j]]; if (w) for (let c = 0; c < 16; c++) K.m[j * 16 + c] = w[c]; } break; }
     return r; }; }
-  let pic = 0; HH.on('drawAmbient:after', () => { pic++; }, { id: 'weak16@picture', owner: 'claudeA', order: 9990 });      /* pictures, not ticks: a slow picture has several ticks */
+  /* Pictures are counted, not ticks (a slow picture has several). And whoever fights you within five steps, or is under your bow, is kept before anybody asks: a joint is only written down once it has
+     been asked for, so the first blow of a fight went by the height table and missed a jaw it was looking straight at (28 Dec 2026). One look round every fifth of a second, distance first */
+  let pic = 0, faced = -1e9; HH.on('drawAmbient:after', () => { pic++; if (!running || paused || inMenu || !A.on) return; const now = performance.now(); if (now - faced < 200) return; faced = now;
+    const h = AIM.hov && AIM.hov.e; if (h && table(h) === MAN) seek(h); for (const e of ents) { const dx = e.x - camEx, dz = e.z - camEz; if (dx * dx + dz * dz < 30 && e !== h && table(e) === MAN && shows(e)) seek(e); } }, { id: 'weak16@picture', owner: 'claudeA', order: 9990 });
   let lastE = null, lastK = null, lastT = -1e9;          /* the eleven spots of one body are asked for one after the other: found once */
   function drawn(e) { const at0 = performance.now(); if (e === lastE && at0 - lastT < 3) return lastK; lastE = e; lastT = at0; return lastK = seek(e); }
   function seek(e) { let u = null; try { u = st116Uid(e); } catch (_) {} if (u == null) return null; const now = performance.now(); let free = KEEP[0]; for (let i = 0; i < 8; i++) { const K = KEEP[i]; if (K.u === u) { K.asked = now; K.a = pic; return now - K.t < 340 || pic - K.p < 4 ? K : null; } if (K.asked < free.asked) free = K; } free.u = u; free.t = -1e9; free.p = -9; free.asked = now; free.a = pic; return null; }
