@@ -1,0 +1,74 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   NO FREEZES INSIDE THE SCENES",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "No freezes inside the scenes",
+   "sections": [
+    [
+     "What Jessie asked",
+     "28 December 2026: \"I want the game to run extremely smoothly. You should be able to play every mission from everything that we've done should be able to show clearly and the performance should be working well right now.\""
+    ],
+    [
+     "What was wrong",
+     "After 1.14.27 the supper opened well, but Ralena's memory of the raid stood still for up to three seconds a picture. Nine people in it have no model of their own yet. Each was asked for at the finest detail, however far off, and together they were larger than the room kept for bodies, so in every picture each one threw another out and all nine were made again."
+    ],
+    [
+     "What happens now",
+     "How finely somebody is made follows how large they are in the picture. Nobody on the screen is ever thrown out. Whoever is wholly covered by their own model and clothes keeps no old body underneath. The people a scene will need are made behind the dark, their clothes in the first minutes of it, a thousandth of a second at a time. A body takes a third less time to make, and comes out the same to the last number. Blood on several people is worked out one person a picture."
+    ],
+    [
+     "Less memory",
+     "People's pictures at the supper took 308 MB of graphics memory, more than half of it never drawn with. They take 47 MB now. This corrects the page below, which says they still had to be compressed."
+    ],
+    [
+     "Rules for everything new",
+     "A scene says beforehand whom it will need (phoneFaces16.ahead and GARB16.early), where it is created. After painting a person's picture anew, run tools/astc/press.py. A guard that switches a part off has to be asked: tests check that it is still on. All of it is in docs/PERFORMANCE.md."
+    ],
+    [
+     "What we do not know yet",
+     "Still no real iPhone or Chromebook has been measured. The game now measures itself: Settings, \"How smoothly it ran here\", for the last eight places played. A photo of that line is the measurement. Still to do: fewer triangles on phones, the first blood on somebody, and the save at the end of the supper."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "The raid plays without stopping, and the game says how it ran",
+   "sections": [
+    [
+     "Controls",
+     "Unchanged."
+    ],
+    [
+     "Ralena's memory of the raid",
+     "It keeps moving from the canoe to the last of the Pale. Nobody pops in half made: everybody in it stands ready, dressed, before the picture opens."
+    ],
+    [
+     "Settings: How smoothly it ran here",
+     "One line for each of the last eight places played on this device: how many pictures a second, the longest stop, how sharp the picture was and how long the dark lasted. Nothing is sent anywhere. If a scene feels slow, a photo of this line says more than any test here."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Brown stays brown by lamp and moon, for everybody",
+   "sections": [
+    [
+     "What was wrong",
+     "People who have no model of their own yet stood black as ink by a lamp and mauve under the moon, Ralena's husband and sister in the raid among them, beside a brown Ralena. None of the Keilan may look white, and none may turn into a shadow with clothes."
+    ],
+    [
+     "What it is now",
+     "Their skin takes the lamp and the night the way the models' skin does. On one spot, in one light, the sister's skin measures almost the same as young Ralena's. The Pale stay pale and do not glow. Hair stays black, cloth keeps its own level."
+    ],
+    [
+     "Pictures of people",
+     "Paint them as before, as JPGs. A phone gets a pressed twin that takes a fifteenth of the memory; skin and cloth hold, side by side, up close. Weaves and hair stay JPGs, because pressing smears them. After painting anew, run tools/astc/press.py."
+    ],
+    [
+     "Still short of the photograph",
+     "The nine people of the raid and the five Pale are on the old body: smooth faces, painted eyes, a hairline with holes. They need models of their own, and get the same care as the leads."
+    ]
+   ]
+  }
+ }
+}

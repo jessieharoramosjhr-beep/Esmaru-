@@ -77,12 +77,18 @@ HH.blood16 = (() => {
       MATS.set(dn.uid, A); if (MATS.size > 400) MATS.delete(MATS.keys().next().value); } catch (e) { M.err = 'mat ' + (e && e.message); } return r;
   }, { id: 'claudeA/blood16:cover', owner: 'claudeA', order: 910000 });
   /* the full-size cover map: the coarse one, holes closed, then the loose skirt and cape over it */
+  /* which place of the coarse map each square reads (torn a little at the edges) is the same for everybody: worked out once. Until 28 Dec it was
+     worked out again, holes and all, for each of the 65,536 squares at a person's first drop, and that picture took a tenth of a second */
+  const CI = new Uint16Array(N * N), CL = new Uint8Array(6 * MR * MC);
+  for (let ri = 0; ri < 6; ri++) { const R = REG[ri]; for (let r = 0; r < R.h; r++) for (let c = 0; c < R.w; c++) { const ji = ((r >> 1) * 337 + (c >> 1) * 13 + ri * 5000) & 65535, mr = clamp(Math.floor(r / R.h * MR + (NZ[ji] - .5) * 1.5), 0, MR - 1), mc = ((Math.floor(c / R.w * MC + (NZ[(ji + 9001) & 65535] - .5) * 1.5)) % MC + MC) % MC; CI[(R.y + r) * N + R.x + c] = (ri * MR + mr) * MC + mc; } }
   function cover(mf, u, dn, o) {
-    const A = MATS.get(u); mf.fill(255);
-    for (let ri = 0; ri < 6; ri++) { const R = REG[ri]; for (let r = 0; r < R.h; r++) for (let c = 0; c < R.w; c++) { let m = 255; const ji = ((r >> 1) * 337 + (c >> 1) * 13 + ri * 5000) & 65535, mr = clamp(Math.floor(r / R.h * MR + (NZ[ji] - .5) * 1.5), 0, MR - 1), mc = ((Math.floor(c / R.w * MC + (NZ[(ji + 9001) & 65535] - .5) * 1.5)) % MC + MC) % MC;
-      if (A) { m = A[(ri * MR + mr) * MC + mc]; for (let k = 1; m === 255 && k < 6; k++) { m = A[(ri * MR + mr) * MC + (mc + k) % MC]; if (m === 255) m = A[(ri * MR + mr) * MC + (mc - k + MC) % MC]; if (m === 255 && k === 1) { if (mr > 0) m = A[(ri * MR + mr - 1) * MC + mc]; if (m === 255 && mr < MR - 1) m = A[(ri * MR + mr + 1) * MC + mc]; } } }
-      else { const y = R.t - (r + .5) / R.h * R.r; m = ri === 0 ? (y > .52 ? 0 : y > -.10 ? 1 : 255) : ri === 1 ? (c > 40 && c < 88 && r > 12 ? 0 : 3) : ri < 4 ? (y > -.24 ? 1 : 0) : y > -.80 ? 1 : 2; }
-      if (ri > 0 && m === 255) m = ri === 1 ? 0 : ri < 4 ? 0 : 0; mf[(R.y + r) * N + R.x + c] = m; } }
+    const A = MATS.get(u);
+    if (A) {
+      for (let ri = 0, j = 0; ri < 6; ri++) for (let mr = 0; mr < MR; mr++) for (let mc = 0; mc < MC; mc++, j++) {
+        const at = (ri * MR + mr) * MC; let m = A[j]; for (let k = 1; m === 255 && k < 6; k++) { m = A[at + (mc + k) % MC]; if (m === 255) m = A[at + (mc - k + MC) % MC]; if (m === 255 && k === 1) { if (mr > 0) m = A[at - MC + mc]; if (m === 255 && mr < MR - 1) m = A[at + MC + mc]; } }
+        CL[j] = m === 255 && ri > 0 ? 0 : m; }
+      for (let i = 0; i < 65536; i++) mf[i] = CL[CI[i]];
+    } else for (let ri = 0; ri < 6; ri++) { const R = REG[ri]; for (let r = 0; r < R.h; r++) { const y = R.t - (r + .5) / R.h * R.r; for (let c = 0; c < R.w; c++) { let m = ri === 0 ? (y > .52 ? 0 : y > -.10 ? 1 : 255) : ri === 1 ? (c > 40 && c < 88 && r > 12 ? 0 : 3) : ri < 4 ? (y > -.24 ? 1 : 0) : y > -.80 ? 1 : 2; mf[(R.y + r) * N + R.x + c] = m; } } }
     try { const st = typeof ISW117 !== 'undefined' && ISW117.st.get(Number(u)); if (st) for (const pc of st.pieces) { const g = pieceOf(pc, o); if (!g) continue; pc.bm16 = 1; const code = pc.mat === 'hide' ? 2 : pc.mat === 'fur' ? 3 : pc.mat === 'rush' || pc.mat === 'palm' || pc.mat === 'plait' ? 4 : 1, R = REG[0], r0 = Math.max(0, Math.floor(g.top)), r1 = Math.min(R.h - 1, Math.floor(g.end)); for (let c = 0; c < R.w; c++) { const th = thOf(R, c), t2 = ((Math.PI - th - g.th0) % TAU + TAU) % TAU; if (g.span < TAU - .01 && t2 > g.span) continue; for (let r = r0; r <= r1; r++) mf[r * N + c] = code; } } } catch (e) { M.err = 'cover ' + (e && e.message); }
     if (HH.mark16) HH.mark16.mats(u, mf);   /* Lisuna's own tops and skirts (055zzzzzzi) */
   }
