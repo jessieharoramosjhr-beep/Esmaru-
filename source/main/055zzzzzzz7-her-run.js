@@ -24,7 +24,7 @@ HH.effort16 = (() => {
   'use strict';
   const { abs, min, max, exp, pow, hypot, sin, cos } = Math, clamp = (x, a, b) => x < a ? a : x > b ? b : x, ss = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
   const CFG = { use: !/[?&]run=old\b/.test(typeof location !== 'undefined' ? location.search : ''), top: 8.8, tired: 4.6, spent: 2.2, steady: 4.5, rhythm: .5, drain: 1, floor: 2, back: 1.9 };
-  const E = { cfg: CFG, err: null, cost: 1, hill: 1, soil: 1, air: 1, grade: 0, loose: 0, mud: 0, head: 0, wind: 0, tiredness: 0, flow: 0, want: 0, v: 0, run: 0, cap: CFG.top, step: 1, pace: 0 };
+  const E = { cfg: CFG, err: null, cost: 1, hill: 1, soil: 1, air: 1, grade: 0, loose: 0, mud: 0, head: 0, wind: 0, tiredness: 0, flow: 0, want: 0, v: 0, run: 0, slog: 0, cap: CFG.top, step: 1, pace: 0 };
   let mine = false, whoAt = -1e9, soilAt = 0, airAt = 0, soilTo = 1, looseTo = 0, mudTo = 0, headTo = 0, x0 = 0, y0 = 0, z0 = 0, seen = false, wet = 1;
   const fail = e => { if (!E.err) { E.err = String(e && e.stack || e).slice(0, 300); console.warn('effort16', e); } };
   function her() { const t = performance.now(); if (t - whoAt > 250 || t < whoAt) { whoAt = t; try { mine = playerDNA()?.castId === 'orig.lisuna'; } catch (_) { mine = false; } } return mine; }
@@ -58,7 +58,7 @@ HH.effort16 = (() => {
   }
   /* after each step: what she really climbed over the last metre or so, and what she stands on */
   function after(dt) {
-    if (!E.on()) { seen = false; E.v = 0; E.flow = 0; E.run = 0; E.step = 1; return; }
+    if (!E.on()) { seen = false; E.v = 0; E.flow = 0; E.run = 0; E.slog = 0; E.step = 1; return; }
     const v = hypot(P.vx, P.vz); if (!seen) { seen = true; x0 = P.x; y0 = P.y; z0 = P.z; E.grade = 0; }
     if (P.onGround) { const ds = hypot(P.x - x0, P.z - z0), dy = P.y - y0;
       if (ds > 3 || abs(dy) > 3) { E.grade = 0; } else if (ds > .001) E.grade += (clamp(dy / ds, -6, 6) - E.grade) * (1 - exp(-ds / 1.1));
@@ -67,10 +67,12 @@ HH.effort16 = (() => {
     const k = 1 - exp(-dt * 5); E.soil += (soilTo - E.soil) * k; E.loose += (looseTo - E.loose) * k; E.mud += (mudTo - E.mud) * k; E.head += (headTo - E.head) * (1 - exp(-dt * 3));
     wet = 1; try { if (HH.wading16 && SW119.surf != null) wet = 1 + 2 * min(1, HH.wading16.depth()); } catch (_) {}
     E.hill += (hillCost(E.grade) - E.hill) * k; E.air = airCost(max(v, 2), E.head); E.cost = max(.4, (E.hill * E.soil + E.air) * wet);
-    const s = clamp(P.stam / 100, 0, 1); E.tiredness = 1 - ss(.02, .72, s); E.cap = slowed(topFor(s), E.cost, E.tiredness) * brake(E.grade); E.v = v; E.run = ss(2.1, 3, v);
+    const s = clamp(P.stam / 100, 0, 1); E.tiredness = 1 - ss(.02, .72, s); E.cap = slowed(topFor(s), E.cost, E.tiredness) * brake(E.grade); E.v = v; E.run = ss(2.1, 3, v); E.slog = E.tiredness * ss(.6, 1.7, v);   /* spent she is too slow to be running, and that is when it has to show most */
     /* her rhythm: an even pace that she can hold, kept for some seconds. A burst or a stop breaks it, a hill only slows it */
     const even = !E.hard && v > 2.9 && E.pace < CFG.steady + 1.3 && abs(v - E.want) < 1.2 && P.onGround; E.pace = v * E.cost; E.flow = clamp(E.flow + dt * (even ? (1 - E.tiredness * .7) / 7 : v < 1 ? -.7 : -.35), 0, 1);
-    E.step += (1 - .06 * E.run - .05 * E.flow * E.run - .14 * E.tiredness * E.run - .08 * E.loose * E.run - E.step) * k;
+    /* the length of her step. Her graceful walk and her people's manner of walking shorten every step of hers by a tenth (055zzzzzz1, reachOf), and that
+       went for running too: 7 steps a second flat out, a patter. A runner's step is as long as her leg can reach: 5.6 flat out, as in Jessie's clip */
+    E.step += (1 + (.20 + .06 * ss(5, 8.5, v)) * E.run - .06 * E.flow * E.run - .14 * E.slog - .08 * E.loose * E.run - E.step) * k;
   }
 
   /* ---------- asked by 001, before it moves her ---------- */
@@ -98,9 +100,9 @@ HH.effort16 = (() => {
   /* ---------- her body ---------- */
   HH.on('poseBones:pose', function (A, D, dn, o) {
     try {
-      if (!o || !(o.player63 || o.chase16) || !dn || dn.castId !== 'orig.lisuna' || !(E.run > .02) || o.viewmodel63 || o.armsOnly63 || o.fight || o.carry63 || o.corpse63 || o.bound63 || o.aim || !E.on() || S.walk119 === false) return;
-      const r = E.run * (S.reduce ? .5 : 1), up = clamp(E.grade / .35, 0, 1), dn1 = clamp(-E.grade / .35, 0, 1), T = E.tiredness * r, f = E.flow * (1 - E.tiredness) * r, h = clamp(E.head / 9, 0, 1), sn = sin(A.ph || 0);
-      A.T1[0] += r * (-.15 * up + .10 * dn1 - .09 * h - .10 * E.loose * .5) + .035 * f - .13 * T; A.H1[0] += r * (.07 * up - .06 * h) - .02 * f - .10 * T;
+      if (!o || !(o.player63 || o.chase16) || !dn || dn.castId !== 'orig.lisuna' || !(E.run > .02 || E.slog > .02) || o.viewmodel63 || o.armsOnly63 || o.fight || o.carry63 || o.corpse63 || o.bound63 || o.aim || !E.on() || S.walk119 === false) return;
+      const q = S.reduce ? .5 : 1, r = E.run * q, up = clamp(E.grade / .35, 0, 1), dn1 = clamp(-E.grade / .35, 0, 1), T = E.slog * q, f = E.flow * (1 - E.tiredness) * r, h = clamp(E.head / 9, 0, 1), sn = sin(A.ph || 0);
+      A.T1[0] += r * (-.15 * up + .10 * dn1 - .17 * h - .10 * E.loose * .5) + .035 * f - .13 * T; A.H1[0] += r * (.07 * up - .06 * h) - .02 * f - .10 * T;
       A.T1[1] += .07 * T * sn; A.T1[2] += .045 * T * sn; A.P0[3] += .02 * T * sn;
       const la = .22 * up * r, sw = 1 - .30 * T - .12 * f; A.la = A.la * sw * (1 + la) - .02 * T; A.ra = A.ra * sw * (1 + la) - .02 * T; A.lf = A.lf * (1 - .28 * T); A.rf = A.rf * (1 - .28 * T);
       A.lz -= .30 * dn1 * r; A.rz += .30 * dn1 * r;   /* downhill the arms come out for balance */
@@ -108,7 +110,7 @@ HH.effort16 = (() => {
   }, { id: 'effort16@body', owner: 'claudeA', order: 9510 });
   /* through her own eyes: each foot in loose sand gives a little, and tired she rolls from foot to foot and looks at the ground before her */
   if (HH.firstBody16?.apply) { const old = HH.firstBody16.apply; HH.firstBody16.apply = function (lens, a) { const r = old.apply(this, arguments);
-    try { if (lens && a?.who === 'Lisuna' && !S.reduce && E.run > .02 && E.on()) { const ph = HH.stride16?.on?.() ? HH.stride16.player.ph : P.bob || 0, sn = sin(ph), T = E.tiredness * E.run, fall = max(0, -cos(2 * (ph - 1.95)));
+    try { if (lens && a?.who === 'Lisuna' && !S.reduce && (E.run > .02 || E.slog > .02) && E.on()) { const ph = HH.stride16?.on?.() ? HH.stride16.player.ph : P.bob || 0, sn = sin(ph), T = E.slog, fall = max(0, -cos(2 * (ph - 1.95)));
       lens.x += cos(lens.yaw) * .022 * T * sn; lens.z -= sin(lens.yaw) * .022 * T * sn; lens.y -= .035 * T + .020 * E.loose * E.run * fall + .010 * T * fall; lens.pitch -= .035 * T + .008 * T * fall + .02 * clamp(E.grade / .35, 0, 1) * E.run; } } catch (e) { fail(e); } return r; }; }
   E.after = after; E.trace = () => ({ v: +E.v.toFixed(2), want: +E.want.toFixed(2), cap: +E.cap.toFixed(2), stam: +P.stam.toFixed(1), cost: +E.cost.toFixed(2), hill: +E.hill.toFixed(2), soil: +E.soil.toFixed(2), air: +E.air.toFixed(3), grade: +E.grade.toFixed(3), loose: +E.loose.toFixed(2), mud: +E.mud.toFixed(2), head: +E.head.toFixed(1), flow: +E.flow.toFixed(2), tired: +E.tiredness.toFixed(2), step: +E.step.toFixed(2), err: E.err });
   return E;

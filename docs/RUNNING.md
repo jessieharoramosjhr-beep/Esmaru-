@@ -30,6 +30,8 @@ Jessie, 28 Dec 2026: "she runs really fast which is good but there's no resistan
 - **Flat out** she is as fast as before, for about 40 seconds and not for 6.
 - **Low on breath** her top speed falls all the time, without a step in it: about 4.6 m/s at a quarter, 2.2 when it is gone, which is hardly more than a walk, and she pants. Standing, she has it back in about 11 seconds.
 - **The run after Aulinai** is made on fear: her own tiredness is left out of it, the hills and the sand are not.
+- **Her step.** She took 7 steps a second flat out: a patter, and part of what sounded wrong. Her graceful walk and her people's manner of walking each shorten a step, and that went for running too. The aim is 5.6 steps a second flat out and 4 in her rhythm. **Not working yet (28 Dec, 19:34):** `HH.effort16.step` rises to 1.24, but on the pad the reach she runs by stays at .473 and she still takes 7 a second; the lengthening does not get from `F.step` (`055zzzzzz1`, `write`) to `GAIT104_T`'s `R`. Jessie's reference clips have 5.5 and 3.85 ([MOVEMENT.md](MOVEMENT.md)). These are quicker than a full-size runner's, because people are drawn at 85% of life size and run at full-size speeds.
+- **Spent, she is too slow to be "running",** so tiredness has a measure of its own (`slog`): the sunk trunk, the dragging foot and the short step show at 2 m/s too.
 - **Nobody else has it yet.** Mateo and everybody else run as before.
 
 ## What it does (seed 36366325, `tests/her-run.cjs`)

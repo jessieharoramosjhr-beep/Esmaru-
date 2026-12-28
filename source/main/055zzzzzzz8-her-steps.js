@@ -27,7 +27,7 @@ HH.steps16 = (() => {
   }
   function step() {
     const kind = materialSound112(P.x, P.y, P.z, false); if (!(kind in HARD)) return false;
-    const v = hypot(P.vx, P.vz), u = clamp(v / 8.8, 0, 1), run = E.run, T = E.tiredness * run, side = HH.stride16?.player?.lastFall ? 1 : -1, down = clamp(-E.grade / .35, 0, 1), up = clamp(E.grade / .35, 0, 1), light = 1 - .28 * E.flow * (1 - T);
+    const v = hypot(P.vx, P.vz), u = clamp(v / 8.8, 0, 1), run = E.run, T = E.slog, side = HH.stride16?.player?.lastFall ? 1 : -1, down = clamp(-E.grade / .35, 0, 1), up = clamp(E.grade / .35, 0, 1), light = 1 - .28 * E.flow * (1 - T);
     const force = (.10 + .62 * Math.pow(u, .85)) * (1 + .35 * down * run - .10 * up) * (1 + .22 * T) * light, any = (.90 + .20 * Math.random());
     OPT.level = clamp(force * any, .06, 1.1); OPT.rate = (.95 + .10 * Math.random()) * (1 - .05 * T) * (side > 0 ? 1.012 : .988); OPT.pan = .11 * side;
     const grass = kind === 'stepGrass' ? clamp((v - 2.2) / 1.6, 0, 1) : 0; OPT.sampleLevel = 1 - .72 * grass; GRASS.sampleLevel = grass * (.9 + .3 * Math.random()); GRASS.rate = (.94 + .12 * Math.random()) * (1 - .04 * T);
