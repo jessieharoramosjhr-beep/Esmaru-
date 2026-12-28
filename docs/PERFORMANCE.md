@@ -209,6 +209,19 @@ Her time stands still meanwhile. Chromebook profile, a saved island opened with 
 | After that: the middle picture, the longest | 26 ms, 134 ms | 14 ms, 62 ms |
 | How long the loading picture stays because of it | | 10.7 s here; a device with a graphics chip needs less, not measured |
 
+**People's bodies in steps (`HH.bodySteps16`, `055zzzzzzzk`; `?bodysteps=0`).** **[M]** The longest stops left in the missions of 1.14.30 were bodies made in one picture when somebody appeared: 426 ms once on the
+way home, 150 to 350 ms eleven times more in five missions (iPhone profile). A body goes through some forty hands (its shape, the head, the trunk with its clothes, then the hosts of `buildHuman`), and
+between any two of them it can now lie still until the next picture.
+
+- *The same body.* What is needed to go on (`HMH`, `HMB`, `HHEAD`, the scalp and the hairline, and whatever a module puts into `HH.bodyKeep`) is kept with it, so others may be made in between. 32 bodies
+  made in steps with other people in between, against the same 32 made in one go: 18,172,368 numbers, none different.
+- *The trunk itself is faster:* 58 → 42 ms for the plainest, 123 → 77 for the middle one, 321 → 213 for the finest (`011`, lists of numbers instead of lists of lists). 56,781,648 numbers, none different.
+- *Who is drawn meanwhile:* with the plainer or finer body they have; if they have none they are left out for a few pictures. Whoever lives within reach and has none gets one while nobody sees them, so
+  that is rare. When several come into the picture at once, the nearest is first and a picture gives up to four times the usual 5 ms.
+- *In one go as before:* behind the dark before a scene, on a loading picture, in the creator, and for a figure a scene needs at once.
+- **A module that keeps something between the two halves of a body** (a variable set at the head and read at the trunk) must say so: `HH.bodyKeep.push([() => mine, v => { mine = v; }])`. Without it the next person's value is
+  taken; that is how the hairline of one person got onto another while this was written.
+
 ## Rules for everything new
 1. **Never ask the chip** (`getParameter`, `isEnabled`, `getUniform`, `getError`, `readPixels`, `checkFramebufferStatus`)
    while playing. The layer answers the common ones; the others still stop the game.
