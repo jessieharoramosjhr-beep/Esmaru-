@@ -15,7 +15,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     window.requestAnimationFrame = f => { q.push(f); return q.length; }; await new Promise(r => setTimeout(r, 1500)); performance.now = () => still ? T : T + real() - r0;
     /* only the pictures that are looked at are painted: without a graphics chip each takes a second or more, and six hundred of them on the way to the house took twenty minutes */
     const gl = F('gl'), P0 = {}, X = gl.getExtension('ANGLE_instanced_arrays') || {}, nothing = () => {}, blind = v => { for (const k of ['drawArrays', 'drawElements', 'clear']) { P0[k] = P0[k] || gl[k]; gl[k] = v ? nothing : P0[k]; } for (const k of ['drawArraysInstancedANGLE', 'drawElementsInstancedANGLE']) { P0[k] = P0[k] || X[k]; X[k] = v ? nothing : P0[k]; } };
-    const frames = async (n, each) => { for (let i = 0; i < n && q.length; i++) { const a = q; q = []; T = Math.max(T + 1000 / 30, T + real() - r0); r0 = real(); for (const f of a) f(T); if (each && each(i)) break; if (i % 6 === 5) await new Promise(r => setTimeout(r, 0)); } };
+    const frames = async (n, each, even) => { for (let i = 0; i < n && q.length; i++) { const a = q; q = []; T = even ? T + 1000 / 30 : Math.max(T + 1000 / 30, T + real() - r0); r0 = real(); still = !!even; try { for (const f of a) f(T); } finally { still = false; } if (each && each(i)) break; if (i % 6 === 5) await new Promise(r => setTimeout(r, 0)); } };
     const O = F('HH.oneLight16'), HD = F('HAND1214'), P = F('P'), MID = F('MID81') + .5, ground = F('(x,z)=>c117Gy(x,z)'), old = F('(x,y,z)=>sunFrac(Math.floor(x),Math.floor(y+1.6),Math.floor(z))'), hs = F('VALE63.structures.filter(h=>h&&h.style82&&ROOM16.takes(h))'), h = hs.find(h => F('h=>props.some(p=>p.tid==="door"&&islStructure81(p)===h)')(h)) || hs[0], cx = h.x + MID, cz = h.z + MID;
     const keep = [P.x, P.y, P.z, P.yaw, P.pitch, F('tod')], god = P.hp, lum = c => c[0] * .3 + c[1] * .59 + c[2] * .11, hand = () => { const l = HD.light; return l ? lum(l.sky) + lum(l.sunC) * .5 : -1; }, r2 = v => +v.toFixed(3);
     const at = (x, y, z, yaw = 0, pitch = -.12) => { P.x = x; P.y = y + .02; P.z = z; P.vx = P.vy = P.vz = 0; P.yaw = yaw; P.pitch = pitch; P.hp = god; };
@@ -32,17 +32,18 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
         for (let i = 0; i < m2.length; i++) { const x = i % W2, y = i / W2 | 0; if (m[i] || !box.some(b => x >= b[0] && x <= b[1] && y >= b[2] && y <= b[3])) m2[i] = 0; }   /* only where they stand: the fire and its smoke move from picture to picture */
         res.people = { points: m2.reduce((a, b) => a + b, 0), old: r2(mean(C.false, m2)), neu: r2(mean(C.true, m2)) }; }
       const w = O.own(); Object.assign(res, { f: r2(w.f), k: r2(w.k), was: old(x, y, z) }); out.pics[name] = pair(C.false, C.true); return res; };
+    F('()=>{window.__die16=death63;death63=()=>{}}')();   /* he is put down along the way: a fall, a hearth or the sea would end him, and the rest of the pictures were the next heir's ship (28 Dec) */
     blind(true); try {
       F('tod=.25'); const fy = h.y + 1, open = { x: cx, z: cz + 12 };
       /* 1. with the stick up to the house and in */
       at(open.x, Math.max(fy, ground(open.x, open.z)), open.z, 0); await frames(40); const inOpen = hand(); let last = inOpen, sky = O.own().f, sunny = 0, jump = 0, low = 9, lowAt = 0, n = 0, oldZero = 0, oldJump = 0, oL = 1, stuck = 0, pz = P.z; const track = [];
-      window.__padAxis(1, -1); await frames(600, i => { const v = hand(), q = old(P.x, P.y, P.z), z = P.z - cz; P.yaw += (0 - P.yaw) * .3; P.x += (cx - P.x) * .08; if (i) { const own = O.own().f; if (Math.abs(own - sky) > jump) jump = Math.abs(own - sky); if (Math.abs(v - last) > sunny) sunny = Math.abs(v - last); sky = own; if (Math.abs(q - oL) > oldJump) oldJump = Math.abs(q - oL); } last = v; oL = q; n++; if (q === 0) oldZero++; if (z > 4 && v < low) { low = v; lowAt = z; } if (i % 10 === 0) track.push([r2(z), r2(v), q, r2(O.own().f)]); stuck = Math.abs(P.z - pz) < .002 ? stuck + 1 : 0; pz = P.z; return z < 1.6 || stuck > 45; });
+      window.__padAxis(1, -1); await frames(600, i => { const v = hand(), q = old(P.x, P.y, P.z), z = P.z - cz; P.yaw += (0 - P.yaw) * .3; P.x += (cx - P.x) * .08; if (i) { const own = O.own().f; if (Math.abs(own - sky) > jump) jump = Math.abs(own - sky); if (Math.abs(v - last) > sunny) sunny = Math.abs(v - last); sky = own; if (Math.abs(q - oL) > oldJump) oldJump = Math.abs(q - oL); } last = v; oL = q; n++; if (q === 0) oldZero++; if (z > 4 && v < low) { low = v; lowAt = z; } if (i % 10 === 0) track.push([r2(z), r2(v), q, r2(O.own().f)]); stuck = Math.abs(P.z - pz) < .002 ? stuck + 1 : 0; pz = P.z; return z < 1.6 || stuck > 45; }, true);   /* thirty pictures a second by his own clock, however long each takes here: how far the light goes in one picture depends on it */
       window.__padAxis(1, 0); await frames(4); out.walk = { pictures: n, open: r2(inOpen), jump: r2(jump), sunny: r2(sunny / inOpen), low: r2(low / inOpen), lowAt: r2(lowAt), end: r2(P.z - cz), oldZero, oldJump, track };
       /* 2. all round the wall, on the ground */
       { let zero = 0, lo = 9, hi = 0, m = 0; for (let i = 0; i < 48; i++) { const a = i / 48 * 6.2832, x = cx + Math.sin(a) * 5, z = cz + Math.cos(a) * 5, q = O.at(x, fy, z); m++; if (old(x, fy, z) === 0) zero++; lo = Math.min(lo, q.f); hi = Math.max(hi, q.f); } out.ring = { places: m, wereBlack: zero, lo: r2(lo), hi: r2(hi) }; }
       const V = F('ents').filter(e => e.type === 'villager' && e.v && (e.v.age ?? 30) > 17 && !e.dead && !e.down).slice(0, 2);
       out.back = await both('behind-the-house', cx, fy, cz - 5.05, 1.57); out.door = await both('in-the-door', cx + .1, fy, cz + 4.1, 0); out.open = await both('in-the-open', open.x, Math.max(fy, ground(open.x, open.z)), open.z, 3.14);
-      out.room = await both('people-in-a-room', cx + 1.8, fy, cz - 1.2, 2.2, { people: V, pitch: -.3 });
+      out.room = await both('people-in-a-room', cx - 1.6, fy, cz - 2.5, -1.57, { people: V, pitch: -.3 });   /* beside the hearth, not in it: its flames stood in front of them (28 Dec) */
       /* what the sleeve and the people are lit by, beside the hand */
       { const W = F('WEAR16'), d = W.draw, own = F('OWNSLEEVE16'); let L0 = null; W.draw = function (e, p, L, opt) { if (L && L.sc && L.sunF != null && L.lvl != null) L0 = { f: L.sunF, lvl: L.lvl }; else if (L && !Object.keys(L).length) L0 = { none: 1 }; return d.apply(this, arguments); }; at(cx, fy, cz - 5.05, 1.57); await frames(8); W.draw = d; out.sleeve = L0; out.handF = r2(O.own().f + (1 - O.own().f) * HD.vis); }
       /* 3. a cave: somewhere with stone overhead all round */
@@ -50,7 +51,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
       /* 4. night */
       F('tod=.72'); out.night = await both('by-night', open.x, Math.max(fy, ground(open.x, open.z)), open.z, 0);
       out.err = O.err;
-    } catch (e) { out.threw = String(e && e.stack || e).slice(0, 500); } finally { blind(false); O.on = true; [P.x, P.y, P.z, P.yaw, P.pitch] = keep; F('t=>{tod=t}')(keep[5]); performance.now = pn; window.requestAnimationFrame = raf; for (const f of q) raf(f); }
+    } catch (e) { out.threw = String(e && e.stack || e).slice(0, 500); } finally { F('()=>{death63=window.__die16}')(); blind(false); O.on = true; [P.x, P.y, P.z, P.yaw, P.pitch] = keep; F('t=>{tod=t}')(keep[5]); performance.now = pn; window.requestAnimationFrame = raf; for (const f of q) raf(f); }
     return out; });
   for (const k of Object.keys(r.pics)) fs.writeFileSync(path.join(QA, k + '.jpg'), Buffer.from(r.pics[k].split(',')[1], 'base64')); delete r.pics;
   console.log('    ', JSON.stringify(r)); if (r.threw) ok(false, r.threw);
@@ -65,6 +66,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     ok(Math.abs(r.open.neu.hand / r.open.old.hand - 1) < .35 && Math.abs(r.open.f - 1) < .03, 'in the open nothing is another: ' + JSON.stringify([r.open.old, r.open.neu]));
     ok(r.room.people && r.room.people.neu > r.room.people.old * 1.15, 'people in a room are lit by it and no black shapes: ' + JSON.stringify(r.room.people));
     ok(r.sleeve && Math.abs(r.sleeve.f - r.handF) < .12, 'the sleeve has the light of the hand: ' + JSON.stringify([r.sleeve, r.handF]));
+    ok(r.night.points > 4000 && (!r.cave || r.cave.points > 4000), 'the hand is in every picture ' + JSON.stringify([r.night.points, r.cave && r.cave.points]));
     if (r.cave) ok(r.cave.neu.seen < r.open.neu.seen * .6 && r.cave.f < .3, 'in a cave hand and sleeve are dark, but not black: ' + JSON.stringify(r.cave)); else console.log('     no cave found on this island');
     ok(r.night.neu.blue < 1.5 && r.night.neu.blue < r.night.old.blue * .85, 'by night the hand is not blue: ' + r.night.neu.blue + ' (before ' + r.night.old.blue + ')');
   }
