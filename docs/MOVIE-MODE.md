@@ -5,22 +5,30 @@ Research and task handoff. Started 28 Dec 2026, task 56. Branch: `claude/inspiri
 Jessie, 28 Dec: "Would it be possible to create a movie mode of this game? Where somebody could just watch the game being
 played", then, about The Quarry (Supermassive Games, 2022): "Research that and see how they did it."
 
-**How the sources were read.** The sites are blocked from this environment, so the findings come from search results that quote
-or summarise the pages, not from the opened pages. They are tagged **[S, excerpt]**. Much of the coverage is from April 2022,
-before release. **[G]** marks our own reading or a decision for our game.
+**How the sources were read.** Three pages were opened and read, tagged **[S]**: the Quarry wiki (written by players, not the
+studio), GamesRadar and TechRadar. The rest come from search results that quote or summarise the pages, tagged **[S, excerpt]**.
+Much of the coverage is from April 2022, before release. **[G]** marks our own reading or a decision for our game.
 
-## 1. How The Quarry's movie mode works [S, excerpt]
+## 1. How The Quarry's movie mode works
 
 **What you pick before it starts**
 - It sits under New Game on the main menu, and the whole story plays without a button pressed
   ([Push Square](https://www.pushsquare.com/news/2022/04/the-quarrys-movie-mode-lets-you-beat-the-game-without-pressing-a-button)).
 - **Everyone Lives** and **Everyone Dies** play a set version of the story
   ([GamesRadar](https://www.gamesradar.com/the-quarry-has-a-movie-mode-so-you-can-watch-the-entire-game-without-having-to-play-it-yourself/)).
-- **Director's Chair:** you set how each of the nine playable characters behaves, then watch what comes of it. There are four
-  situations: under pressure, in conversation, in fight or flight, and looking around. Examples given are Erratic, Clumsy or Adept
-  under pressure. A randomiser can set them for you
-  ([PC Gamer](https://www.pcgamer.com/the-quarry-has-a-movie-mode-so-you-can-watch-it-instead-of-playing-it/),
-  [Push Square](https://www.pushsquare.com/news/2022/04/the-quarrys-movie-mode-lets-you-beat-the-game-without-pressing-a-button)).
+- **Director's Chair:** you set how each of the nine playable characters behaves, and the story follows from it. Each trait has
+  three settings, and the middle one is a mix [S] ([The Quarry wiki](https://thequarry.fandom.com/wiki/Movie_Mode),
+  [GamesRadar](https://www.gamesradar.com/the-quarry-has-a-movie-mode-so-you-can-watch-the-entire-game-without-having-to-play-it-yourself/)).
+  A randomiser can set them for you
+  ([PC Gamer](https://www.pcgamer.com/the-quarry-has-a-movie-mode-so-you-can-watch-it-instead-of-playing-it/)).
+
+  | Trait | Settings | What it decides [S, the wiki] |
+  |---|---|---|
+  | Under pressure | Adept, Erratic, Clumsy | Whether the timed presses are hit: always, sometimes, almost never |
+  | In conversation | Sympathetic, Inconsistent, Antagonistic | Which lines they pick: the kinder ones, a mix, the meaner ones |
+  | Fight or flight | Composed, Conflicted, Flustered | Whether they get through the Don't Breathe moments: always, sometimes, usually not |
+  | Looking around | Vigilant, Distracted, Oblivious | How many clues they find: almost all, some, almost none |
+
 - **Gorefest**, in the Deluxe Edition, is described as the bloodiest version
   ([Business Wire](https://www.businesswire.com/news/home/20220610005008/en)). Players dispute it: one says the deaths are the same
   as in the main game ([GameFAQs](https://gamefaqs.gamespot.com/boards/361618-the-quarry/80059693)).
@@ -28,30 +36,33 @@ before release. **[G]** marks our own reading or a decision for our game.
   ([TheGamer](https://www.thegamer.com/the-quarry-movie-mode-guide/)).
 
 **What happens while you watch**
-- The choice prompts are gone, and the game does the timed button presses itself
+- The choice prompts are gone, and the timed presses are hit or missed for you, depending on the style you picked [S]
   ([The Quarry wiki](https://thequarry.fandom.com/wiki/Movie_Mode)). Button mashing and shooting are off
   ([Pro Game Guides](https://progameguides.com/the-quarry/what-is-movie-mode-in-the-quarry/)).
 - **Sources disagree on the exploring.** A player on Metacritic calls it the whole game "without the walking around"
-  ([Metacritic](https://www.metacritic.com/game/the-quarry/)). A playtime guide says it still picks up most of the collectibles.
-  Not settled.
+  ([Metacritic](https://www.metacritic.com/game/the-quarry/)). The wiki has a trait for how much they find while looking around, so
+  they do still search. How much of the walking is shown is not settled.
 - Reports of its length run from about 6 to 10 hours. No official figure was found.
 
 ## 2. How they made it
 
-- **No source was found that explains the code.** Nobody from the studio, in anything the searches returned, says how the game
-  decides or moves by itself. This is the biggest gap.
+- **One rule for each kind of input [S, the wiki].** The four traits line up with the four things a player does in that game: hit
+  the timed presses, choose what to say, keep still, and search. The trait answers in the player's place.
+- **[G] So it looks like the normal game with every input answered by a rule,** not a separate film.
 - **The normal game can already play its own hard parts [S, excerpt].** Its settings let the timed presses, the aiming and the
   Don't Breathe moments succeed by themselves ([Can I Play That?](https://caniplaythat.com/2022/08/11/the-quarry-accessibility-review-can-i-play-that/),
   [SpecialEffect GameAccess](https://gameaccess.info/the-quarry-motor-accessibility-related-options/)).
 - **The director describes it as the same dial turned all the way [S, excerpt].** Will Byles: gamers can play, or grandparents can,
   and "by turning all of the extra settings off, you've ultimately got a movie"
   ([ComicBook.com](https://comicbook.com/gaming/news/the-quarry-movie-options-playstation-ps4-ps5-xbox-series-x/), quoting GamesRadar).
-- **[G] So movie mode looks like the normal game with every input answered by a rule,** not a separate film. The traits are
-  the rules. This is our inference from the two points above.
-- **It was written as a film first [S, excerpt].** The team writes a screenplay, then breaks it into a playable storyboard in their
-  own software ([TechRadar](https://www.techradar.com/news/the-quarry-interview-chatting-horror-and-relationships-with-the-games-director)),
-  then grows the branches, past a thousand pages
-  ([Bloody Disgusting](https://bloody-disgusting.com/video-games/3712839/supermassive-explains-script-process-for-the-quarry-and-its-186-endings/)).
+- **It carries on when somebody fails.** Byles: "Everyone can live, everyone can die, as you play them through the game. If you
+  die, you stay dead." [S] ([TechRadar](https://www.techradar.com/news/the-quarry-interview-chatting-horror-and-relationships-with-the-games-director)).
+  [G] That is what lets a Clumsy character still make a whole film.
+- **It was written as a film first [S].** Until Dawn was written in Excel sheets. For The Quarry the team wrote a script in Final
+  Draft, then broke it down into "a playable storyboard mode" with software they built over the Dark Pictures games ([TechRadar](https://www.techradar.com/news/the-quarry-interview-chatting-horror-and-relationships-with-the-games-director)),
+  and grew the branches past a thousand pages
+  ([Bloody Disgusting](https://bloody-disgusting.com/video-games/3712839/supermassive-explains-script-process-for-the-quarry-and-its-186-endings/)) [S, excerpt].
+- **Still not found:** anybody from the studio explaining the code, or how a character walks a room by themselves.
 
 ## 3. What people thought of it [S, excerpt]
 
@@ -67,7 +78,8 @@ before release. **[G]** marks our own reading or a decision for our game.
 |---|---|
 | The same game, answered by rules | The same act, live, never a recorded video, so it keeps every later improvement |
 | Hard parts can succeed by themselves | Those come first, as settings anybody can turn on. All of them on is the movie |
-| Traits for nine characters | One person, Lisuna, so the traits are hers |
+| Traits for nine characters | One person, Lisuna, so the traits are hers. Three settings each, the middle one a mix |
+| A clumsy character fails and the film goes on | Not here yet: several failures in her act stop at "Mission failed". So her traits cover choices, not skill, until a failure leads somewhere |
 | Everyone Lives, Everyone Dies | Doesn't fit: her act turns on what she tells and who she trusts |
 | All choices removed | The main complaint. **Watch, but you choose** comes first |
 | Opens after one finish | Open question (section 7) |
@@ -93,7 +105,7 @@ Mateo's game: gathering, building and surviving don't make a film.
 | Does she reach out, or hold back? | Bread for Aulinai, knocking on the bark, shielding the flame or pinching it out |
 | Who does she lean on? | The cord to Mother or on her own wrist, Ivo sent to the houses or asked to stay |
 
-Choices outside these three need a rule of their own. The full list has not been made yet.
+Each has three settings, as in The Quarry: one way, the other, or a mix. Choices outside these three need a rule of their own. The full list has not been made yet.
 
 **What each part of the act needs**
 
