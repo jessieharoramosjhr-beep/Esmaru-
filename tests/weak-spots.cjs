@@ -12,6 +12,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const press = async () => { await page.evaluate(() => { window.__padDown(10, true); window.__padDown(11, true); return new Promise(r => { let k = 0; const f = () => ++k >= 3 ? r() : requestAnimationFrame(f); requestAnimationFrame(f); }); }); await page.evaluate(() => { window.__padDown(10, false); window.__padDown(11, false); }); await page.waitForTimeout(900); };
   /* SwiftShader draws a few frames a second: wait for the result */
   const until = async (expr, ms = 25000) => { const t = Date.now(); while (Date.now() - t < ms) { if (await J(expr) === true) return true; await page.waitForTimeout(250); } console.log('   waited in vain for', expr.slice(0, 90)); return false; };
+/* the long waits need no pictures: without the drawing the island keeps the clock's pace on this slow machine */
+  const quick = async (expr, ms) => { await G(`(window.__draw=window.__draw||render,render=function(){},1)`); const r = await until(expr, ms); await G(`(render=window.__draw,1)`); return r; };
   const clear = async () => { for (let i = 0; i < 8; i++) { const open = await page.evaluate(async () => { const b = [...document.querySelectorAll('button')].find(b => b.getClientRects().length && /^(Return to the island|Resume|Close|Go on|Continue|Carry on|Later|OK|Skip opening|Skip)/i.test(b.textContent.trim())); if (!b) return false; if (!(await window.__padChoose('^' + b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))) b.click(); return true; }).catch(() => false); if (!open) return; await page.waitForTimeout(900); } };
   const shot = n => page.screenshot({ path: path.join(OUT, n + '.jpg'), type: 'jpeg', quality: 80 });
   const run = () => J(`running&&!inMenu&&!paused&&!CINE84.on&&!CINE69.scene`);
@@ -25,12 +27,12 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     window.__st=()=>{const e=__hold.e;return{hp:+(e.hp||0).toFixed(1),dead:!!e.dead||e._dyT!==undefined||!!e.carcass72,bleed:e.bleed&&+(e.hp/e.bleed.dps).toFixed(1),down:e.knT>0,spot:HH.weak16.last&&HH.weak16.last.spot,wound:e.wound&&e.wound.zone,slow:!!e.slow16}};return 1})()`);
   const shoot = async (type, spot, sp = 34, dmg = 12) => { await G(`(__new('${type}',8),HH.weak16.last=null,__shoot('${spot}',${sp},${dmg}),1)`); const r = await J(`__st()`); console.log('   ' + type + ' ' + spot, JSON.stringify(r)); return r; };
   s = await shoot('husk', 'brain'); ok(s.dead && s.spot === 'brain', 'the brain: down at once');
-  s = await shoot('husk', 'heart'); ok(!s.dead && s.bleed >= 2.5 && s.bleed <= 6.5, 'the heart: still up, with seconds left'); ok(await until(`__st().dead`, 60000), 'and then they fall');
+  s = await shoot('husk', 'heart'); ok(!s.dead && s.bleed >= 2.5 && s.bleed <= 6.5, 'the heart: still up, with seconds left'); ok(await quick(`__st().dead`, 60000), 'and then they fall');
   s = await shoot('husk', 'throat'); ok(!s.dead && s.bleed > 6.5 && s.bleed < 10.5, 'the throat: bleeding hard');
   s = await shoot('husk', 'thighL'); ok(!s.dead && s.bleed > 10 && s.wound === 'leg', 'the thigh: bleeding, and a hurt leg'); s = await shoot('husk', 'belly'); ok(!s.dead && s.bleed > 30 && s.slow, 'the belly: slow, and fatal much later');
   s = await shoot('husk', 'kneeR'); ok(!s.dead && s.down && !s.bleed, 'the knee: they go down and do not bleed out'); s = await shoot('husk', 'hand'); ok(!s.dead && s.wound === 'arm', 'the hand: hurt, alive');
   s = await shoot('husk', 'heart', 14, 4); ok(!s.dead && !s.spot && !s.bleed, 'a bow hardly drawn: a rib turns it');
-  s = await shoot('deer', 'heart'); ok(!s.dead && s.bleed, 'a deer hit in the heart still runs'); ok(await until(`__st().dead&&!!__hold.e.carcass72`, 60000), 'and is found dead');
+  s = await shoot('deer', 'heart'); ok(!s.dead && s.bleed, 'a deer hit in the heart still runs'); ok(await quick(`__st().dead&&!!__hold.e.carcass72`, 60000), 'and is found dead');
   /* an arrow that passes no spot is an ordinary one */
   await G(`(__new('husk',8),HH.weak16.last=null,(()=>{const e=__hold.e;cbArrowHit(e,{x:e.x+.3,y:e.y+1.0,z:e.z,vx:-Math.sin(P.yaw)*30,vy:0,vz:-Math.cos(P.yaw)*30,dmg:3,life:4})})(),1)`); s = await J(`__st()`); ok(!s.spot && !s.dead, 'an arrow in the side by the arm is an ordinary hit ' + JSON.stringify(s));
   /* the Eye */
