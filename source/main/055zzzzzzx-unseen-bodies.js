@@ -20,7 +20,7 @@
    Off with ?oldbodies=1 or HH.unseen16.on = false (tools/perf/same-picture.cjs proves that the picture stays the same).
    ===================================================================================================================== */
 HH.unseen16 = (() => {
-  const api = { on: !/[?&]oldbodies=1/.test(location.search), kept: 0, freed: 0, freedMB: 0, again: 0, put: 0, err: null }, HOLD = 1500, HEAVY = 2e6;
+  const api = { on: !/[?&]oldbodies=1/.test(location.search), kept: 0, freed: 0, freedMB: 0, again: 0, put: 0, waits: 0, err: null }, HOLD = 1500, HEAVY = 2e6;
   const NONE = new Float32Array(0), DOT = new Float32Array(16), REC = new Map(), LEFT = new Set(), C = HU.cache, r20 = x => Math.round(x * 20);
   let pretend = false; { const has = Map.prototype.has; C.has = function (k) { return pretend || has.call(this, k); }; }   /* set once: whether somebody still has to be built is asked in three places (011, 051, 055zzzo) */
   const played = dn => { try { return !!FAM.dna && FAM.dna.uid === dn.uid; } catch (_) { return true; } }, bytes = m => (m.n || 0) * (m.stride || 16) * 4;
@@ -48,6 +48,13 @@ HH.unseen16 = (() => {
   function free(uid) { const p = uid + ':'; for (const [k, m] of C) if (!m.unseen16 && bytes(m) > HEAVY && k.startsWith(p)) { api.freed++; api.freedMB += bytes(m) / 1e6; disposeHumanMesh66(m); C.delete(k); } }
   const mine = m => { for (const q of C.values()) if (q === m) return true; return false; };   /* only bodies of the shared list; the leads and the scenes keep their own */
 
+  /* how finely a real body of theirs is in the list already; 0: not at all. Until 28 Dec one exact fineness was asked for here, and in a scene never the one it takes in the end: of two people who
+     walked off at the same moment the second had nothing to be drawn with for a second and a half */
+  const FINE = [1.3, .9, .48];
+  function there(dn, age, ok, eff) {
+    const b = HU.res; if (C.has(huKey(dn, age, ok, eff))) return b; let l = 0;
+    try { for (let i = 0; i < 6 && !l; i++) { HU.res = i < 3 ? FINE[i] : Math.max(.3, b * HU_TIERS[i - 3]); if (C.has(huKey(dn, age, ok, eff))) l = HU.res; } } finally { HU.res = b; } return l;
+  }
   const built = (dn, age, ok, eff) => { const was = HU.measure16; HU.measure16 = true; try { return mesh0(dn, age, ok, eff); } finally { HU.measure16 = was; } };   /* on a phone the plainer body is measured (055zzzo) */
   /* the measures of somebody who is about to come into a scene, taken beforehand (055zzzo ahead). Whether their model really covers them is seen when they are drawn */
   api.measure = (dn, age, ok, eff) => { if (!api.on || !dn || LEFT.has(dn.uid) || played(dn) || find(dn, age, ok, eff)) return false; const m = built(dn, age, ok, eff); if (!m || !m.D || !m.n || !mine(m)) return false; keep(dn, age, ok, eff, m); free(dn.uid); return true; };
@@ -61,8 +68,11 @@ HH.unseen16 = (() => {
       if (L && L.length > 2 && now - L[L.length - 3].born < 4000) { api.again++; LEFT.add(dn.uid); return m; }   /* three new bodies in four seconds: something about this person changes all the time. Leave them as they were */
       const q = keep(dn, age, ok, eff, m); q.t = now; free(dn.uid); return use(q);
     }
-    /* seen again after all, and nothing here to see: their turn comes when nobody else is being built in this picture */
-    if (drawn && fresh && !C.has(huKey(dn, age, ok, eff))) { if (HU.builds >= (S.phone1202 === true ? 1 : HU.budget || 1)) return use(r); HU.builds++; }
+    /* seen again after all. With a body of theirs in the list they are drawn with that one; with none, their turn comes when nobody else is being built in this picture */
+    if (drawn && fresh) {
+      const l = there(dn, age, ok, eff); if (l) { r.L.loose = now; const b = HU.res; HU.res = l; try { return mesh0.apply(this, arguments); } finally { HU.res = b; } }
+      if (HU.builds >= (S.phone1202 === true ? 1 : HU.budget || 1)) { api.waits++; return use(r); } HU.builds++;
+    }
     if (r) r.L.loose = now;   /* drawn for real: a body of its own is in the list again. It goes once they have been covered for three seconds */
     return mesh0.apply(this, arguments);
   };
@@ -73,6 +83,6 @@ HH.unseen16 = (() => {
   };
   HH.on('drawHumanMesh:after', function () { HU.now16 = HU.over16 = null; }, { id: 'drawHumanMesh@unseen16', owner: 'claudeB', order: 900090 });
   /* covered: big bodies still there of people who have measures here; none, once they have been in the picture for a moment */
-  api.state = () => { let n = 0, mb = 0, covered = 0; for (const [k, m] of C) { if (!m.unseen16) { n++; mb += bytes(m) / 1e6; if (bytes(m) > HEAVY) for (const u of REC.keys()) if (k.startsWith(u + ':')) covered++; } } return { on: api.on, people: REC.size, covered, kept: api.kept, freed: api.freed, freedMB: +api.freedMB.toFixed(1), put: api.put, left: [...LEFT], bodies: n, bodiesMB: +mb.toFixed(1), err: api.err }; };
+  api.state = () => { let n = 0, mb = 0, covered = 0; for (const [k, m] of C) { if (!m.unseen16) { n++; mb += bytes(m) / 1e6; if (bytes(m) > HEAVY) for (const u of REC.keys()) if (k.startsWith(u + ':')) covered++; } } return { on: api.on, people: REC.size, covered, kept: api.kept, freed: api.freed, freedMB: +api.freedMB.toFixed(1), put: api.put, waits: api.waits, left: [...LEFT], bodies: n, bodiesMB: +mb.toFixed(1), err: api.err }; };
   return api;
 })();
