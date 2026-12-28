@@ -53,7 +53,7 @@ HH.offline16=(()=>{
     at.insertAdjacentHTML('afterend','<div class="row"><label>Playing without a signal<small id="offline16line"></small></label></div><div class="row"><label>Keep the whole game on this device<small>Every place, voice and film, also what you have not reached yet.<span id="offline16size"></span></small></label><button class="tog" id="offline16whole" aria-label="Keep the whole game on this device"></button></div>');
     document.getElementById('offline16whole').onclick=e=>{e.stopPropagation();const on=!(api.state&&api.state.whole);if(api.state)api.state.whole=on;show();send({whole:on,fill:on?20000:0})};
     show();send({});
-  }catch(e){api.err=String(e)}},{id:'claude1-offline16-setting',owner:'claude1'});
+  }catch(e){api.err=String(e)}},{id:'claude1-offline16-setting',owner:'claude1',order:2000,stage:'settingsScreen#menu94'});
   navigator.serviceWorker.ready.then(r=>{worker=r.active;tick()}).catch(()=>{});
   setInterval(tick,3000);
   api.send=send;api.text=text;

@@ -153,7 +153,7 @@ HH.on('titleScreen:after', function () {
 }, { id:'titleScreen@v105:demo-boot', owner:'codex', stage:'titleScreen#demo94' });
 /* v105 codex: reuse the canonical HUD list when the title chrome is hidden. */
 { const st=document.createElement('style');st.textContent=CINEMATIC_HUD105.concat('#gate72').flatMap(id=>['body.menu94world '+id,'body.menu105live '+id]).join(',')/* v106 claudeA: the live title scene uses the one cinematic HUD list too */+'{display:none!important}';document.head.appendChild(st); }
-settingsScreen=HH.host('settingsScreen',settingsScreen,'settingsScreen#menu94');
+settingsScreen=HH.host('settingsScreen',settingsScreen,'settingsScreen#menu94',true);   /* 28 Dec 2026: open to hooks that name no stage. Without it the corner map's switch (028), "Cinematic camera and lighting" (052) and the offline rows (055zzzzzzy) were never shown */
 HH.on('settingsScreen:after',function(){
   if(scr.querySelector('[data-t=menuWorld94]'))return;
   const rows=[...scr.querySelectorAll('.row')],at=rows.find(x=>/Cinematic moments/.test(x.textContent))||rows[rows.length-1];

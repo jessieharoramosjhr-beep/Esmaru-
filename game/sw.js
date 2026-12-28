@@ -32,14 +32,14 @@ const setServe = v => { if (serve !== v) { serve = v; write('__serve', v).catch(
 const saveWant = () => write('__want', { used: [...want], whole });
 /* a player's saves live in the same storage: copies beyond the core stop at 60% of what the browser grants */
 let roomAt = 0, roomLeft = Infinity, full = false;
-const room = async size => { if (!(self.navigator && navigator.storage && navigator.storage.estimate)) return true;
+const room = async (size, look) => {   /* look: only ask, set nothing aside */ if (!(self.navigator && navigator.storage && navigator.storage.estimate)) return true;
   if (Date.now() - roomAt > 5000) { try { const e = await navigator.storage.estimate(); roomLeft = e.quota ? e.quota * .6 - (e.usage || 0) : Infinity; } catch (_) { roomLeft = Infinity; } roomAt = Date.now(); }
-  full = size > roomLeft; if (full) return false; roomLeft -= size; return true; };
+  if (size > roomLeft) return false; if (!look) roomLeft -= size; return true; };
 const print = async buf => [...new Uint8Array(await crypto.subtle.digest('SHA-1', buf))].slice(0, 8).map(b => b.toString(16).padStart(2, '0')).join('');
 const CORE_SET = new Set(CORE.map(bare));
 async function put(p, L, res) {
   const f = L.files[p]; if (!f) return false; const buf = await res.arrayBuffer(); if (await print(buf) !== f[0]) return false;
-  if (!CORE_SET.has(p) && !await room(f[1])) return false;
+  if (!CORE_SET.has(p) && !await room(f[1])) { full = true; return false; }
   const h = new Headers({ 'Content-Type': res.headers.get('Content-Type') || 'application/octet-stream', 'Content-Length': String(buf.byteLength) });
   const save = () => store.put(keyOf(p, f[0]), new Response(buf, { headers: h }));
   try { await save(); } catch (_) { await dropOld(); try { await save(); } catch (_) { return false; } } return true;
@@ -85,9 +85,10 @@ async function fill(ms, gentle) {
   return filling = (async () => { const L = next || now; if (!L) return; const end = Date.now() + ms, have = await kept();
     const todo = needed(L).filter(p => !have.has(keyOf(p, L.files[p][0])));
     /* the core first; three at a time in a menu, one in play */
-    todo.sort((a, b) => CORE_SET.has(b) - CORE_SET.has(a)); let i = 0;
-    const one = async () => { while (i < todo.length && Date.now() < end) { const p = todo[i++]; try { const r = await fetch(at(p) + (/\.js$|\.json$/.test(p) ? '?hh_build=' + L.build : ''), { cache: 'no-cache' }); if (r.ok) await put(p, L, r); } catch (_) {} } };
-    await Promise.all(gentle ? [one()] : [one(), one(), one()]);
+    todo.sort((a, b) => CORE_SET.has(b) - CORE_SET.has(a)); let i = 0, tight = 0;
+    const one = async () => { while (i < todo.length && Date.now() < end) { const p = todo[i++]; if (!CORE_SET.has(p) && !await room(L.files[p][1], true)) { tight++; continue; }   /* no room for it: then it isn't downloaded either */
+      try { const r = await fetch(at(p) + (/\.js$|\.json$/.test(p) ? '?hh_build=' + L.build : ''), { cache: 'no-cache' }); if (r.ok) await put(p, L, r); } catch (_) {} } };
+    await Promise.all(gentle ? [one()] : [one(), one(), one()]); full = tight > 0;
     /* what is really in the store decides, not what this round managed: a file may have come in by being played */
     const got = await kept();
     if (L === next && [...CORE_SET].every(p => !L.files[p] || got.has(keyOf(p, L.files[p][0])))) { now = next; next = null; await write('__now', now); await store.delete(at('__next')); if (serve === 'next') setServe('now'); await dropOld(); }

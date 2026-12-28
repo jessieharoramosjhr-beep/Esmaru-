@@ -19,9 +19,12 @@ Jessie, 28 Dec 2026: "The offline version of the game is also not up to date lik
   and the fingerprint is checked before anything is kept, so a kept file can't be the wrong version.
 - **The working copy is safe.** A newer build waits beside it until everything needed to start is here, and only then
   takes over. Half an update never costs the working copy.
-- **What is kept:** the start of the game, whatever this player has met (faces, voices, films), and all of that again
-  whenever it changes. With "Keep the whole game on this device" in Settings, every file.
-- **When:** while a menu is up. In play it is one file now and then.
+- **What is kept:** the start of the game, every recorded sound (found by its folder, so a new one is never left out),
+  whatever this player has met (faces, voices, films), and all of that again whenever it changes. With "Keep the whole
+  game on this device" in Settings, every file.
+- **When:** while a menu is up, from the title on. In play it is one file now and then.
+- **When the phone has no room:** a file that doesn't fit isn't downloaded at all, and Settings says so. The start of the
+  game comes first, so that always has the room there is.
 - **Kept files open without asking the network,** so an installed game also starts faster.
 - **Sound and film** are asked for in pieces on an iPhone. A kept file is cut to the piece asked for (answer 206).
 - **The build tag changes only when the game does** (`build.py --release` keeps a fingerprint of the content beside it,

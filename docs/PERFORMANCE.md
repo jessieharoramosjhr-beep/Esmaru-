@@ -109,3 +109,32 @@ search results say of them. Read the pages before building further on them.
 - The warm-up runs when a mission opens. Cuts to another place inside the act, and the ordinary loading screen, do not
   have it yet.
 - The Chromebook profile has not had its tour.
+
+## Handoff
+Work sheet row 58. Branch `claude/kind-turing-ar6khu`; everything named under "The parts" is on main from 1.14.27 on.
+
+**Decisions to keep**
+- The graphics memory layer must not change the picture. `tools/perf` can compare the same moment with it on and off: at
+  the supper 0 of 329,160 picture points differed.
+- Never render from the 32 ms timer of the supper (`pollSupper`): it exists only so a talk goes on while the page is busy.
+- The offline copy keeps the old game whole until the new one is complete. Anything that shortens the wait must not break that.
+- Settings rows are added with `HH.on('settingsScreen:after', …)`. Name the stage `settingsScreen#menu94`. Rows without a
+  stage were silently never shown until 28 Dec (the corner map's switch and the cinematic one among them); that host is
+  now open to them as well, but others are not. `HH.on` for something nobody hosts does nothing and says nothing.
+
+**Tests**
+| Test | What it shows |
+|---|---|
+| `tests/offline-copy.cjs` (`PART=update`, `settings`, `play`) | An update fetches only what changed; the two Settings rows with the controller; the supper played with no signal |
+| `tests/title-iphone.cjs` | A new version arriving while the opening plays, little storage, and the start without a signal |
+| `tests/audio.cjs` | Every recorded sound is in the copy |
+| `node tools/perf/tour.cjs` | Every mission: first picture, processor cost, draws, memory |
+
+**Not measured on a real phone or Chromebook.** The milliseconds above are a computer's.
+
+**Next, in this order**
+1. Compress the people's pictures for iPhones. On the chip a 1024 picture takes a ninth of what it does now; the download
+   is three to four times larger, so the smaller 8x8 blocks are worth a look for skin that is never seen close.
+2. Fewer triangles for hair and hanging cloth on phones (list above).
+3. The warm-up behind the dark at cuts inside the act, and after the ordinary loading screen.
+4. The tour with `DEVICE=chromebook`, and its shaders into the book.
