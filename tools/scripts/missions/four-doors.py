@@ -70,15 +70,21 @@ M.d('EXT. THE SHORE BELOW THE VILLAGE. LAST LIGHT. This is the main menu. Lisuna
 M.cue('B00', 'The title screen and the opening are one shot. [S Jessie, 28 December, on the menu] “I want her to be sitting on a rock on the shore with the wind blowing on her hair.” [S Jessie] “These two tasks could coincide.” The buttons and the name sit to one side and never cover her. Only the sea and the wind.')
 M.shot('C00 / The menu (storyboard 1)', 'Wide and still, a little behind her and to one side, with more sea than land. Her hair and the water are the only things that move. Now and then her thumb rubs her bare wrist.')
 M.h2('Player action: choose The Story')
-M.d('The buttons fade, and then the name. She lifts her head as if she has just noticed how late it is. She looks over her shoulder toward home, with her hair across her face. She gets up, brushes the sand off her skirt and walks out of the picture.')
-M.d('The rock. The sea. Nobody there.')
-M.note('Loading. ||The empty rock is the loading picture. It stays up, with no bar and no words, for as long as the island takes. When everything is ready the picture cuts on a footstep to the path.')
+M.d('The buttons fade, and then the name. She lifts her head as if she has just noticed how late it is. She looks over her shoulder toward home, with her hair across her face. She gets up, brushes the sand off her skirt and starts for home.')
+M.cue('B00a', 'Her walk home is the loading screen. [S Jessie, 28 December] “Her walking should be like the loading thing, but have it look natural.” There is no bar, no message and no spinner, and nothing that says the game is busy. The player watches her go along the shore until the island is ready, and then the next footstep is theirs.')
+M.shot('C00a / Along the shore (storyboard 2)', 'One walk in four unhurried shots, about a minute long, and most players will only see the start of it. (1) She steps off the rock onto black sand, and her footprints begin. (2) Beside her, with the sea beyond. The foam comes up to her feet and she steps round it without looking. (3) Behind her and closer: hair, shoulders, her thumb on her wrist, a hand on a boulder as she climbs over the rocks. (4) Far off, she is small under the slope, and there is smoke above her.')
+M.note('What makes it natural. ||She never takes the same step twice and nothing ever loops. She slows on soft sand and lengthens on hard. She looks at the sea once, at the smoke once, and at her feet on the rocks. Her feet press into the sand and stay where they land. Her skirt and hair answer the wind that the water answers. She is late, and she isn’t rushing.')
+M.note('The hand-over. ||When the island is ready the walk doesn’t stop and doesn’t fade. It goes on to her next footfall, and the cut to the path lands on that same foot, at the same pace, with the sea and the wind running straight through. Never before she has taken six steps, however fast the phone is.')
+M.cue('B00b', 'If the game starts to lag, she pauses. [S Jessie, 28 December] “If it’s starts lagging, she pauses naturally and the wind blow than she continues walking.” The pause always comes before the player can see a stutter. She slows over two steps, stops, and a gust comes in off the sea: hair first, then her skirt, then the grass behind her. When the game has caught up the gust drops, and she walks on.')
+M.d('Each time she stops for a reason of her own. Once she turns her face to the water and listens. Once she catches her hair and holds it out of her eyes. Once she looks back at the rock, as if she had left something there.')
+M.note('Rules for a pause. ||It is never the same one twice. It lasts as long as it has to: one gust, or two or three with a quiet moment between them, and never less than about three seconds, so it doesn’t look like a hitch. She breathes, shifts her weight and blinks the whole time. The wind and the sea never stop. On a fast phone there may be no pause at all.')
+M.note('If a slow phone needs longer than the whole walk. ||The last pause is on the last of the sand, looking at the sea, and she can stand there as long as it takes. When it is ready she turns for home, and that turn is the cut.')
 M.note('If the live menu is turned off, or the game starts from a replay. ||BLACK, with the sea and the wind, and then the path.')
 
 M.h('The sun going home')
 M.d('Bare feet on a path. The sea is behind her now, and goats are somewhere up the slope.')
 M.cue('B01', 'The picture comes up with the player already in control and Lisuna already walking. No menu, no title, no “press to start”, no objective in the corner. A small stick shows at the bottom of the screen for two seconds and goes. The left stick walks her, the right stick looks. Pushing the stick all the way gives a quicker walk and not a run. She has no pole and no knife: they are at home, and she picks the pole up later tonight.')
-M.shot('C01 / The path (storyboard 2)', 'Behind her, low, at walking pace. The village is ahead and above, round stone houses with grass on their roofs, with the last sun on their walls. Her own shadow goes up the path in front of her. Smoke stands over some of the roofs. Over most of them there isn’t any.')
+M.shot('C01 / The path (storyboard 3)', 'Behind her, low, at walking pace. The village is ahead and above, round stone houses with grass on their roofs, with the last sun on their walls. Her own shadow goes up the path in front of her. Smoke stands over some of the roofs. Over most of them there isn’t any.')
 M.d('EXT. THE PATH UP FROM THE SHORE. LAST LIGHT. Lisuna, eighteen today, has been watching the sea again and is late. Her hair stops at the middle of her back. One wrist is bare, with a paler band round it where she has worn a cord for years.')
 M.note('Animation. ||A tired, easy walk uphill, leaning into it where it is steep. Now and then her thumb rubs the bare place on her wrist, looking for the cord that isn’t there. She does it three times before the end and nobody mentions it.')
 M.note('Sound, no words. ||`lisuna_doors_walk` once, under the first steps.')
@@ -91,14 +97,14 @@ M.note('Implementation: ||the late words start when the take reaches its catch, 
 
 M.h('The first door')
 M.cue('B02', 'The path narrows between two houses, so the player passes close to the first without being told to. Coming within about ten feet starts the line. There is no prompt. The door can still be knocked on, once or as often as they like, and nothing comes of it.')
-M.shot('C02 / The open roof (storyboard 3)', 'From inside the ruin, looking out through the doorway as she goes by. The roof has fallen in and grass grows on the floor. On the ledge by the door, at the height a small child can reach, stands a goat made of clay. It has been there for a long time. Nobody has moved it.')
+M.shot('C02 / The open roof (storyboard 4)', 'From inside the ruin, looking out through the doorway as she goes by. The roof has fallen in and grass grows on the floor. On the ledge by the door, at the height a small child can reach, stands a goat made of clay. It has been there for a long time. Nobody has moved it.')
 M.d('Lisuna’s fingers trail along the wall as she goes by. They lift over the goat without touching it.')
 M.say('lisuna_doors_03')
 M.note('Animation. ||The near hand reaches for the wall by itself when she is an arm’s length away, whichever side the player walks on. If they keep to the middle of the path, she only turns her head to the goat.')
 M.note('If the player knocks here. ||A hollow sound that goes on a little too long, because there is no roof to hold it. She waits half a second and walks on.')
 
 M.h('The second door')
-M.shot('C03 / The rope (storyboard 4)', 'Beside her, with the door behind. This house is whole. Its door is tied shut from the outside, three turns of rope and a good knot. The boards are gray with age. The rope is new.')
+M.shot('C03 / The rope (storyboard 5)', 'Beside her, with the door behind. This house is whole. Its door is tied shut from the outside, three turns of rope and a good knot. The boards are gray with age. The rope is new.')
 M.d('She changes sides. She doesn’t hurry, but she crosses to the far edge of the path, and her hand comes off the wall.')
 M.cue('B02a', 'The stick gets heavier toward the tied door and lighter away from it, so the player feels her not wanting to. They can push through it. The goats have gone quiet, and the wind drops with them.')
 M.say('lisuna_doors_04')
@@ -111,7 +117,7 @@ M.note('Memory: ||save that she reached for it. A second try moves her hand less
 
 M.h('The third door')
 M.cue('B03', 'Lisuna slows down by herself and stops, facing the door. On the screen: the knock button, X, and nothing else. One press is one knock. The game waits for the second. It doesn’t ask for it and it doesn’t do it for them. A tap on the door does the same on a touch screen.')
-M.shot('C04 / Aulinai’s door (storyboard 5)', 'Close on the door over her shoulder. In the wood, at the height of a child’s fist, are two worn dents side by side. There are two more higher up, and two more above those, as high as Lisuna’s hand is now.')
+M.shot('C04 / Aulinai’s door (storyboard 6)', 'Close on the door over her shoulder. In the wood, at the height of a child’s fist, are two worn dents side by side. There are two more higher up, and two more above those, as high as Lisuna’s hand is now.')
 M.d('Swept step. No smoke. Somebody has kept the grass off the path here, and there is only one person it could be.')
 M.h2('Player action: knock, and knock again')
 M.d('Knuckles, then the same knuckles. They fit the dents. This is the same sound the player will hear at supper.')
@@ -125,7 +131,7 @@ M.d('Nothing. She leans her forehead on the boards. She talks to the door.')
 M.say('lisuna_doors_07')
 M.d('She straightens up. Whatever she was going to say next, she says it to the path.')
 M.say('lisuna_doors_08')
-M.shot('C05 / From inside (storyboard 6)', 'The one shot nobody’s eyes could have. From inside the dark house, through the gap between two boards: Lisuna’s back, going away. Hold for three seconds on the empty path. Nothing moves, nothing breathes, nothing is there. The player can wonder.')
+M.shot('C05 / From inside (storyboard 7)', 'The one shot nobody’s eyes could have. From inside the dark house, through the gap between two boards: Lisuna’s back, going away. Hold for three seconds on the empty path. Nothing moves, nothing breathes, nothing is there. The player can wonder.')
 M.cue('B03a', 'If the player leaves early, she goes when they go. The lines they walked away from are not said, and they don’t come back. Only “She isn’t coming back” is always said, over her shoulder if it has to be. Supper needs it.')
 M.h2('If the player walks straight past')
 M.d('Six steps beyond the door she stops on her own and looks back at it.')
@@ -139,7 +145,7 @@ M.note('Rules for that line. ||Once in the scene, after 25 seconds of standing s
 
 M.h('The fourth door')
 M.cue('B04', 'The Reed House. Its door is open and the light comes out along the ground to meet her. The voices get clearer with every step, so the player hears the room before they see it. Ivo’s line starts about thirty feet out, on its own.')
-M.shot('C06 / Home (storyboard 7)', 'Ahead of her, looking back up the path with the lit doorway at the edge of the frame, then behind her as she comes into the light. After three dark doors, a warm one. Shadows of people moving about. A good deal of smoke, and it isn’t coming out of the roof.')
+M.shot('C06 / Home (storyboard 8)', 'Ahead of her, looking back up the path with the lit doorway at the edge of the frame, then behind her as she comes into the light. After three dark doors, a warm one. Shadows of people moving about. A good deal of smoke, and it isn’t coming out of the roof.')
 M.say('ivo_doors_01', 'ralena_doors_01')
 M.d('Ivo and Asha both go off laughing.')
 M.note('Sound, no words. ||`ivo_doors_laugh`, `asha_doors_laugh`, one over the other. Then `lisuna_doors_laugh`, outside, close. The people inside are muffled by the wall and open up as she reaches the door.')
@@ -156,12 +162,12 @@ M.p('On the screen: “ESMARU. Those Who Come Home.”')
 M.cue('B05', 'The title holds for five seconds and fades. The player is sitting at supper with her mouth full. A Place at Supper begins, and Ivo is telling Ralena to count the pieces.')
 
 M.experience = 'A quiet walk in good light that keeps getting lonelier, and then a warm room. The player should want to go in as much as she does. By the time they sit down to eat they know what two knocks mean, they know nobody answered, and they have half learned a rule of a language without noticing. It takes about eighty seconds if they keep moving and as long as they like if they don’t.'
-M.beats = [['B00', 'A girl on a rock, looking at the sea. Then only the rock.', 'Choose The Story.'], ['B01', 'Who she is, by how she talks. One thing we both can see: the sun.', 'Left stick walks, right stick looks. No running, nothing to press.'], ['B02', 'A house the sea emptied. A house somebody keeps tied.', 'Walk past, or knock. The stick is heavier toward the tied door.'],
+M.beats = [['B00', 'A girl on a rock, looking at the sea. She gets up and walks home, and stops once or twice when the wind blows.', 'Choose The Story. Then watch, until the next step is theirs.'], ['B01', 'Who she is, by how she talks. One thing we both can see: the sun.', 'Left stick walks, right stick looks. No running, nothing to press.'], ['B02', 'A house the sea emptied. A house somebody keeps tied.', 'Walk past, or knock. The stick is heavier toward the tied door.'],
     ['B03', 'Two dents in a door. Nobody comes.', 'X knocks. X again. Then wait, or go.'], ['B04', 'Light, smoke, family, and a lie about bread.', 'Walk in. She won’t take the last step for them.'], ['B05', 'A song with its end missing. The title.', 'Nothing. Listen.']]
 M.frames = []
-M.board = [['1 / B00', 'The menu. Lisuna on the rock, small, her back to us, hair in the wind, the sun above the sea. Then the same picture without her.'], ['2 / B01', 'Behind Lisuna, low. The path going up, the round roofs with the last sun on them. Smoke over three roofs out of a dozen.'], ['3 / B02', 'From inside the fallen house: her shape crossing the bright doorway, the clay goat on the ledge.'],
-    ['4 / B02', 'Beside her. The gray boards, the new rope, and Lisuna on the far edge of the path.'], ['5 / B03', 'Over her shoulder: six dents in pairs, climbing the door, and her knuckles in the top two.'],
-    ['6 / B03', 'Black, with one upright slit of evening. Her back in it, getting smaller.'], ['7 / B04', 'Warm light on the ground, smoke rolling out of the door, Lisuna stopped just short of it.'], ['8 / B05', 'Black. ESMARU. Those Who Come Home.']]
+M.board = [['1 / B00', 'The menu. Lisuna on the rock, small, her back to us, hair in the wind, the sun above the sea. '], ['2 / B00a', 'Lisuna walking home along the black sand, sea beside her, a line of her own footprints behind. This is the loading screen. In the small picture beside it she has stopped, and the wind has her hair.'], ['3 / B01', 'Behind Lisuna, low. The path going up, the round roofs with the last sun on them. Smoke over three roofs out of a dozen.'], ['4 / B02', 'From inside the fallen house: her shape crossing the bright doorway, the clay goat on the ledge.'],
+    ['5 / B02', 'Beside her. The gray boards, the new rope, and Lisuna on the far edge of the path.'], ['6 / B03', 'Over her shoulder: six dents in pairs, climbing the door, and her knuckles in the top two.'],
+    ['7 / B03', 'Black, with one upright slit of evening. Her back in it, getting smaller.'], ['8 / B04', 'Warm light on the ground, smoke rolling out of the door, Lisuna stopped just short of it.'], ['9 / B05', 'Black. ESMARU. Those Who Come Home.']]
 M.remembers = [['doors16.gap: the time between the two knocks', '[P] The knocks at supper come with the same gap. Nobody needs to notice.'], ['doors16.stayed: how long they waited at Aulinai’s door', '[P] If they waited to the end, the first page after supper opens with her hand on the mat, tapping twice.'],
     ['doors16.tied: reached for the tied door', '[P] Ivo has seen her do it: one look from him at supper, no words.'], ['doors16.done', 'The walk is over. Loading goes to supper. Skipping sets it too, with the gap at 0.34 s.']]
 M.true = ['She doesn’t know. ||Lisuna says Aulinai isn’t coming back, and never says she is dead or Pale. She worked it out, and she worked it out wrong.',
@@ -176,6 +182,8 @@ W3, W2 = [1500, 4300, 3560], [2700, 6660]
 M.build = [
   ('Every way a player might play it', [
     ('t', W2, [['What they do', 'What happens'],
+      ['Pushes the stick while she is on the shore', 'Nothing happens and nothing scolds them. The small picture of a stick comes up when control does.'],
+      ['Leaves the game open on the menu', 'She sits there. Her hair moves, the sun stays where it is.'],
       ['Walks straight through', 'Every main line plays. About eighty seconds.'],
       ['Stands still', 'The world goes on. After 25 seconds she says her mother’s waiting, once.'],
       ['Tries to run', 'A quicker walk. No message about it.'],
@@ -190,7 +198,9 @@ M.build = [
   ('Runtime fields and state machine', [
     ('p', 'Saved fields. ||`story.doors16 = { done, gap, stayed, tied, third, back }`. All of it is optional: a save without it loads as before and starts where it always did.'),
     ('t', [1800, 7560], [['State', 'What it does, and what ends it'],
-      ['ROCK', 'The menu. The Story: she gets up and leaves, about 6 s. Then the empty rock holds while the island, her model, the three doors and the first six takes load. Everything ready goes to PATH. With the live menu off this is BLACK with the sea under it, never less than 3 s.'],
+      ['ROCK', 'The menu. The Story: she gets up. Goes to SHORE.'],
+      ['SHORE', 'She walks home while the island, her model, the three doors and the first six takes load behind the picture. Ready, and at least six steps taken: her next footfall goes to PATH. If the loading falls behind or a heavy part is coming, she goes to PAUSE. With the live menu off, this is BLACK with the sea under it, never less than 3 s.'],
+      ['PAUSE', 'She stops, the wind blows, she breathes. Caught up, and at least 3 s: back to SHORE from the same foot. At the end of the sand she stays in PAUSE until everything is ready, then turns, and that goes to PATH.'],
       ['PATH', 'The walk has begun. Lines 01 and 02. Near the first house goes to RUIN.'],
       ['RUIN', 'Line 03. Near the second house goes to TIED.'],
       ['TIED', 'Line 04. Reaching for the door: line 10, tied = true. Past it goes to DOOR.'],
@@ -203,8 +213,8 @@ M.build = [
     ('p', 'Read ||docs/PERFORMANCE-MISTAKES.md, docs/CINEMATIC-PLAY.md and docs/SUPPER-ON-THE-GROUND.md. Everything named below was found by reading the code on 28 December 2026 (1.14.35), and nothing has been tried.'),
     ('t', W2, [['What', 'Where it is today'],
       ['The menu', '`DEMO94` in 023 runs a live village (seed 93093) behind the buttons, and `MENU_SCENES_94` in 025 films it. The rock is a new scene there. Everything else about the menu’s layout is in task 61.'],
-      ['The hand-over', 'A new Story reloads the page to change the size of the island (`hhResize`), and `__bootCover16` in index.html and 055zzzB puts up a loading picture first. The empty rock goes there, drawn from the menu’s last frame. Find out: after a reload an iPhone may refuse sound until the next tap, and then the sea stops. If it does, keep the wave moving in the picture and bring the sound back on the first touch.'],
-      ['The question before the voyage', '“Do you own slaves?” (055zzr) comes between the menu and the island today. It is Mateo’s question and it breaks this shot. **To settle with Jessie:** ask it when Mateo first appears. It has to be answered before Lisuna meets the sisters on day two.'],
+      ['The hand-over', 'Today a new Story reloads the page, because the menu’s island is the small one (`hhResize` in 009). `__bootCover16` in index.html covers it with the painted loading picture, and on an iPhone it ends with “Tap to continue”, because a reload puts the sound to sleep. Both would break this shot. Best answer: no reload. The rock needs very little island, so the menu can already run at the Story’s size, or the size can change without a new page. If neither works, the film carries on from the same picture after the reload, silent until the first touch, and the tap is asked for on the menu and never in the middle.'],
+      ['The question before the voyage', '“Do you own slaves?” (055zzr) comes between the menu and the island today. It is Mateo’s question and it breaks this shot. Asked whether it can move to where Mateo first appears, Jessie said “Yes I love it” (28 December). It has to be answered before Lisuna meets the sisters on day two, and today `SISTERS16.take()` spends the answer when the campaign is made, so that has to wait for it.'],
       ['The film it replaces', '`lisunaOpening()` in 055zzz4 plays `lisuna-opening.mp4` before the island is made. Its second call, from 052, starts her night on the island.'],
       ['Where her night starts', 'The end of `play()` in 055zzz6: with no saved leg it calls `HH.birthday16.start(...)`. The walk goes in front of that.'],
       ['Walking', '`island.travelTo(id, dest, o, done)` in 055zzzb: route, `tick`, `cast`, `noJump`, `noPin`, `tod`, `reach`.'],
@@ -220,7 +230,7 @@ M.build = [
     ('p', '1. Walk it bare. ||A new module, `HH.fourDoors16`, and a new leg `doors16`. Choose the path and three houses on island 905357006: 230 to 300 feet, uphill from the shore side, ending at the clearing. It doesn’t have to reach the water: the cut from the rock covers the rest. No resident loses a home: use houses nobody lives in, or raise empty ones. Then do the same on 4242 and two more islands. If an island has no such path, it starts nearer home with the doors closer together.'),
     ('p', '2. The three doors. ||The fallen roof, the grass inside and the clay goat; the rope; the dents. They stay in the world afterwards, so Aulinai’s door is there on every later day.'),
     ('p', '3. The knock and the states. ||The table above, with captions only and no voices. Play it on the pad until every row of “Every way a player might play it” is true.'),
-    ('p', '4. The rock ||(task 61, ideas a, b, c and e). The menu picture, her getting up, and the empty rock while the island loads. Steps 1 to 3 don’t need it, so the two can be built side by side.'),
+    ('p', '4. The rock and the shore ||(task 61, ideas a, b, c and e). First, on a real iPhone and before any picture is made: can a new Story start without reloading the page? That decides how the rest is done. Then the menu picture, her getting up, and the walk. The walk is a film recorded out of the game itself, with the game’s own Lisuna, water, sand and light, so it goes on playing smoothly while the phone is busy building the island. A live walk would freeze. 30 pictures a second (the old film is 12), about a minute, with every footfall’s time written down beside it so the cut can land on one. It has a pause about every ten seconds that is played only when it is needed: each is a short film of its own that begins and ends in the same stance, so a second gust can follow the first without a seam. The loader tells the walk when a heavy part is coming, so she stops before it and not after. Aim for no more than the film it replaces, 4.5 MB. Steps 1 to 3 don’t need any of this, so the two can be built side by side.'),
     ('p', '5. The shots. ||C01 to C06 in PLANS. C05 can be two dark planes just inside the door with a slit between them. The room behind does not have to be built.'),
     ('p', '6. The voices. ||Bring in the 21 files as the README says, with their lengths, their loudness and the five catch times. Then the late words in ochre.'),
     ('p', '7. Her body. ||The hand on the wall, the hand that closes, the knuckles on the dents, the forehead on the boards, the thumb on the wrist. Pose layers through `poseBones:pose`.'),
@@ -240,8 +250,11 @@ M.build = [
       ['Music', 'None.', 'The night score starts after the title, not before.']])]),
   ('It is done when', [
     ('t', [5400, 3960], [['Check', 'How it is shown']] + [
-      ['A new game goes from the menu to the path as one shot: the rock, the empty rock, the path. No film, no bar, no black', '`tests/four-doors.cjs` from the title, as `tests/first-steps.cjs` does it'],
-      ['The empty rock holds under 8 s on the slowest target phone, or something moves and is heard the whole time', 'Timed on an iPhone 13, written in the handoff'],
+      ['A new game goes from the menu to the path as one shot: the rock, her walk, the path. No bar, no message, no “Tap to continue”, no black', '`tests/four-doors.cjs` from the title, as `tests/first-steps.cjs` does it'],
+      ['The walk never stutters or loops, every stop looks like her own idea, and the sea is heard the whole time', 'Filmed off the screen of a real iPhone 13 and watched by Jessie'],
+      ['The cut lands on her footfall, on the same foot and at the same pace', 'Within 0.05 s, ten loads in a row'],
+      ['With the loading slowed down on purpose she pauses, the wind blows, and she walks on; made fast, she never stops', 'The test holds the loader back 0, 5 and 40 seconds'],
+      ['The island is ready before the walk runs out on every target phone', 'Timed on an iPhone 13, written in the handoff'],
       ['Every row of “Every way a player might play it” happens', 'One pad run each, on the virtual controller'],
       ['The late words land within 0.1 s of the catch in her voice, all five', 'Measured from the take'],
       ['The knock gap comes back at supper', 'The test presses 0.34 s apart, then 1.1 s apart'],
