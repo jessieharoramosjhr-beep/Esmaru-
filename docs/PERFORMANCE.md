@@ -35,6 +35,7 @@ now. The rest is mostly people and their cloth.
 | Shader book (`SHADE16`) | `000-b-shader-book.js`, `game/story/shader-book.json` | The text of every shader the missions use, sent to the chip a few at a time while the title and film show. A device adds the ones it needed that the book lacks | `?book=0` |
 | Building behind the dark (`HH.warm16`) | `055zzzzzzz-warm-up.js` | Before a mission's first picture, the lens turns through four sides until nothing new has to be made. Her evening stands still meanwhile. A thin gold line shows how far it is. At most 14 seconds | `?warm=0` |
 | Remembered plants | `055zzzzz5`, `036`, `034` | See the table above. Not all at once when the hour turns: each plant has its own moment | |
+| How it really ran (`HH.pace16`) | `055zzzzzzz4-how-it-ran.js` | Counts the pictures of every scene on the device itself and says it in Settings, "How smoothly it ran here": pictures a second, the slowest hundredth, the longest stop, how sharp the picture was and how long the dark lasted, for the last eight places. Kept on the device; nothing is sent. A photo of that line is the measurement nobody has yet | |
 | Resolution governor | `055zzc-smooth-frame.js` | One long picture (a file coming in) no longer counts as a slow chip and drops the sharpness; two in a row do | |
 
 ## Pictures on the graphics chip (1.14.29)
@@ -90,6 +91,9 @@ What was done, each on its own useful:
   people at three details in two builds of the game and compares every number: all 84 the same.
 - `isBuffer` was asked of the chip whenever hair was drawn, and each answer waits for the chip. The memory layer (`000-a`) knows it.
 - `innerHeight` was asked for every person in every picture; the browser lays the page out anew to answer. Once a second is enough.
+- **Blood** (`055zzzzzg`) runs ten times a second on everybody who bleeds or is stained. It did so for all of them in the same
+  picture: with five of the Pale feeding, up to a tenth of a second. Now whoever has waited longest is worked out, and a second person in
+  the same picture only while the first cost little. Everybody still gets their ten times.
 
 **Lessons, both from builds that never went out:**
 - Letting an old body go also threw away the outline young Ralena's skirt hangs on, and she stood without one. If a thing is
@@ -118,7 +122,12 @@ What was done, each on its own useful:
 node tools/perf/tour.cjs                                   every mission of Settings → Story as an iPhone
 DEVICE=chromebook MISSIONS=supper,lamp node tools/perf/tour.cjs
 node tools/perf/shader-book.cjs <the tour's output folder> makes game/story/shader-book.json from what the tour saw
+node tools/perf/shader-book.cjs --check used.json           what a single visit used and the book lacks; --add puts it in
+GAME=game node tools/perf/same-picture.cjs                 one frozen moment, a part switched on and off: how many points differ
+GAME=game OUT=a node tools/perf/same-bodies.cjs             every number of 21 people's bodies, to compare two builds
 ```
+On a real phone or Chromebook: play a scene, then Settings, "How smoothly it ran here".
+
 For each mission the tour writes the longest first pictures, the processor's cost, draws, triangles, questions, graphics
 memory, the shaders and a picture.
 
@@ -164,7 +173,8 @@ search results say of them. Read the pages before building further on them.
 - **Gap:** how much graphics memory an iPhone 13 (4 GB) lets a web page use before closing it. Apple publishes no number.
 
 ## Still open
-- The people's pictures take about 300 MB at the supper. They will be compressed for iPhones.
+- Nine people of the raid, and others farther off in the story, have no model of their own yet. Their bodies are the dearest thing a
+  scene can ask for, and the plainest to look at.
 - The supper draws up to 2 million triangles: hair about 450,000; clothes 320,000 (half cut to the body, `GARB16`, half
   hanging free, `CLOTH16`); the houses 220,000; bodies 170,000; faces and hands about 200,000. The mat and the meal on it
   are only 32,000.
@@ -192,13 +202,15 @@ Work sheet row 58. Branch `claude/kind-turing-ar6khu`; everything named under "T
 | `tests/offline-copy.cjs` (`PART=update`, `settings`, `play`) | An update fetches only what changed; the two Settings rows with the controller; the supper played with no signal |
 | `tests/title-iphone.cjs` | A new version arriving while the opening plays, little storage, and the start without a signal |
 | `tests/audio.cjs` | Every recorded sound is in the copy |
+| `tests/unseen-bodies.cjs` | Nobody is built twice and nothing is missing: the supper with old bodies let go and with all of them drawn is the same picture; hanging outlines come back after being thrown away; the raid with everybody dressed |
 | `node tools/perf/tour.cjs` | Every mission: first picture, processor cost, draws, memory |
 
 **Not measured on a real phone or Chromebook.** The milliseconds above are a computer's.
 
 **Next, in this order**
-1. Compress the people's pictures for iPhones. On the chip a 1024 picture takes a ninth of what it does now; the download
-   is three to four times larger, so the smaller 8x8 blocks are worth a look for skin that is never seen close.
-2. Fewer triangles for hair and hanging cloth on phones (list above).
-3. The warm-up behind the dark at cuts inside the act, and after the ordinary loading screen.
-4. The tour with `DEVICE=chromebook`, and its shaders into the book.
+1. Fewer triangles on phones: houses are all drawn wherever one looks (219,000 triangles, one buffer), hair in two passes within 7 m,
+   and cloth that hangs free.
+2. The first blood on somebody fills their whole map at once (a tenth of a second here). Only the part that is touched is needed.
+3. The supper's last second saves the island, up to 0.8 s here.
+4. The warm-up behind the dark at cuts inside the act, and after the ordinary loading screen.
+5. The tour again on the new build, with `DEVICE=chromebook` too, and its shaders into the book.
