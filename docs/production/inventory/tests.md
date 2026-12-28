@@ -69,6 +69,8 @@
 | [tests/first-touch.cjs](../../../tests/first-touch.cjs) | 11756 |
 | [tests/fog-lite.cjs](../../../tests/fog-lite.cjs) | 8783 |
 | [tests/gil.cjs](../../../tests/gil.cjs) | 14403 |
+| [tests/going-home-parts.cjs](../../../tests/going-home-parts.cjs) | 17337 |
+| [tests/going-home.cjs](../../../tests/going-home.cjs) | 8110 |
 | [tests/gravity.cjs](../../../tests/gravity.cjs) | 7073 |
 | [tests/ground-combat.cjs](../../../tests/ground-combat.cjs) | 4229 |
 | [tests/hair-cuts.cjs](../../../tests/hair-cuts.cjs) | 25801 |
@@ -95,15 +97,15 @@
 | [tests/landing-crawl.cjs](../../../tests/landing-crawl.cjs) | 19327 |
 | [tests/landing-shot.cjs](../../../tests/landing-shot.cjs) | 1231 |
 | [tests/landing-ways.cjs](../../../tests/landing-ways.cjs) | 24539 |
-| [tests/last-line-parts.cjs](../../../tests/last-line-parts.cjs) | 13175 |
-| [tests/last-line.cjs](../../../tests/last-line.cjs) | 7255 |
+| [tests/last-line-parts.cjs](../../../tests/last-line-parts.cjs) | 28176 |
+| [tests/last-line.cjs](../../../tests/last-line.cjs) | 7857 |
 | [tests/lens-plants.cjs](../../../tests/lens-plants.cjs) | 2316 |
 | [tests/lisuna-audio.cjs](../../../tests/lisuna-audio.cjs) | 1965 |
 | [tests/lisuna-body.cjs](../../../tests/lisuna-body.cjs) | 9372 |
 | [tests/lisuna-cinema-play.cjs](../../../tests/lisuna-cinema-play.cjs) | 152287 |
 | [tests/lisuna-cinema.cjs](../../../tests/lisuna-cinema.cjs) | 6182 |
 | [tests/lisuna-clothes.cjs](../../../tests/lisuna-clothes.cjs) | 7941 |
-| [tests/lisuna-days.cjs](../../../tests/lisuna-days.cjs) | 16045 |
+| [tests/lisuna-days.cjs](../../../tests/lisuna-days.cjs) | 16605 |
 | [tests/lisuna-film.cjs](../../../tests/lisuna-film.cjs) | 2713 |
 | [tests/lisuna-hurt.cjs](../../../tests/lisuna-hurt.cjs) | 13467 |
 | [tests/lisuna-life.cjs](../../../tests/lisuna-life.cjs) | 7882 |
@@ -113,7 +115,7 @@
 | [tests/lisuna-route.cjs](../../../tests/lisuna-route.cjs) | 4708 |
 | [tests/lisuna-shore.cjs](../../../tests/lisuna-shore.cjs) | 3544 |
 | [tests/lisuna-talk-play.cjs](../../../tests/lisuna-talk-play.cjs) | 9212 |
-| [tests/lisuna-talk.cjs](../../../tests/lisuna-talk.cjs) | 11352 |
+| [tests/lisuna-talk.cjs](../../../tests/lisuna-talk.cjs) | 12375 |
 | [tests/lisuna-vigil.cjs](../../../tests/lisuna-vigil.cjs) | 4275 |
 | [tests/lisuna-warning.cjs](../../../tests/lisuna-warning.cjs) | 1371 |
 | [tests/living-web.cjs](../../../tests/living-web.cjs) | 10583 |
@@ -180,6 +182,7 @@
 | [tests/story-replay.cjs](../../../tests/story-replay.cjs) | 13008 |
 | [tests/story-start.cjs](../../../tests/story-start.cjs) | 7470 |
 | [tests/story.cjs](../../../tests/story.cjs) | 11784 |
+| [tests/straight-fists.cjs](../../../tests/straight-fists.cjs) | 17371 |
 | [tests/strays-closeup.cjs](../../../tests/strays-closeup.cjs) | 2120 |
 | [tests/stride.cjs](../../../tests/stride.cjs) | 20181 |
 | [tests/strike-pad.cjs](../../../tests/strike-pad.cjs) | 1341 |
@@ -189,6 +192,7 @@
 | [tests/supper-skip.cjs](../../../tests/supper-skip.cjs) | 399 |
 | [tests/supper-voices.cjs](../../../tests/supper-voices.cjs) | 534 |
 | [tests/supplied-bodies.cjs](../../../tests/supplied-bodies.cjs) | 9060 |
+| [tests/sward.cjs](../../../tests/sward.cjs) | 9309 |
 | [tests/the-company.cjs](../../../tests/the-company.cjs) | 14200 |
 | [tests/the-dead.cjs](../../../tests/the-dead.cjs) | 11428 |
 | [tests/the-knock.cjs](../../../tests/the-knock.cjs) | 7933 |
@@ -196,7 +200,8 @@
 | [tests/tide-pools.cjs](../../../tests/tide-pools.cjs) | 2344 |
 | [tests/time-caves.cjs](../../../tests/time-caves.cjs) | 7426 |
 | [tests/title-iphone.cjs](../../../tests/title-iphone.cjs) | 14308 |
-| [tests/tongues-check.cjs](../../../tests/tongues-check.cjs) | 8525 |
+| [tests/tongues-book.cjs](../../../tests/tongues-book.cjs) | 5038 |
+| [tests/tongues-check.cjs](../../../tests/tongues-check.cjs) | 10178 |
 | [tests/torch.cjs](../../../tests/torch.cjs) | 12764 |
 | [tests/tree-frames.js](../../../tests/tree-frames.js) | 427 |
 | [tests/true-light.cjs](../../../tests/true-light.cjs) | 21494 |

@@ -5,8 +5,10 @@
 | Path | Bytes |
 |---|---:|
 | [tools/scripts/castilian_sound.py](../../../tools/scripts/castilian_sound.py) | 7886 |
+| [tools/scripts/copy_page.html](../../../tools/scripts/copy_page.html) | 18824 |
+| [tools/scripts/copy_page.py](../../../tools/scripts/copy_page.py) | 4873 |
 | [tools/scripts/main-script/README.md](../../../tools/scripts/main-script/README.md) | 2476 |
-| [tools/scripts/main-script/book.py](../../../tools/scripts/main-script/book.py) | 31446 |
+| [tools/scripts/main-script/book.py](../../../tools/scripts/main-script/book.py) | 31743 |
 | [tools/scripts/main-script/text/a-page-in-the-book.txt](../../../tools/scripts/main-script/text/a-page-in-the-book.txt) | 1849 |
 | [tools/scripts/main-script/text/before-you-sail.txt](../../../tools/scripts/main-script/text/before-you-sail.txt) | 1295 |
 | [tools/scripts/main-script/text/bite-night.txt](../../../tools/scripts/main-script/text/bite-night.txt) | 1786 |
@@ -40,6 +42,7 @@
 | [tools/scripts/main-script/text/heir-town.txt](../../../tools/scripts/main-script/text/heir-town.txt) | 5996 |
 | [tools/scripts/main-script/text/heir-whose-hand.txt](../../../tools/scripts/main-script/text/heir-whose-hand.txt) | 3620 |
 | [tools/scripts/main-script/text/heir-years-between.txt](../../../tools/scripts/main-script/text/heir-years-between.txt) | 4012 |
+| [tools/scripts/main-script/text/her-clothes.txt](../../../tools/scripts/main-script/text/her-clothes.txt) | 6109 |
 | [tools/scripts/main-script/text/her-own-time.txt](../../../tools/scripts/main-script/text/her-own-time.txt) | 10503 |
 | [tools/scripts/main-script/text/himal.txt](../../../tools/scripts/main-script/text/himal.txt) | 4543 |
 | [tools/scripts/main-script/text/ivos-test.txt](../../../tools/scripts/main-script/text/ivos-test.txt) | 1138 |
@@ -80,13 +83,15 @@
 | [tools/scripts/missions/the-ferry-knot.py](../../../tools/scripts/missions/the-ferry-knot.py) | 9647 |
 | [tools/scripts/missions/the-first-encounter.py](../../../tools/scripts/missions/the-first-encounter.py) | 13192 |
 | [tools/scripts/missions/the-hungry-men.py](../../../tools/scripts/missions/the-hungry-men.py) | 50006 |
-| [tools/scripts/missions/the-last-line.py](../../../tools/scripts/missions/the-last-line.py) | 38421 |
+| [tools/scripts/missions/the-last-line.py](../../../tools/scripts/missions/the-last-line.py) | 52423 |
 | [tools/scripts/missions/the-long-way.py](../../../tools/scripts/missions/the-long-way.py) | 24410 |
 | [tools/scripts/missions/the-names-on-the-list.py](../../../tools/scripts/missions/the-names-on-the-list.py) | 54690 |
 | [tools/scripts/missions/the-third-morning.py](../../../tools/scripts/missions/the-third-morning.py) | 13932 |
 | [tools/scripts/missions/the-treeline.py](../../../tools/scripts/missions/the-treeline.py) | 11881 |
 | [tools/scripts/missions/what-she-said.py](../../../tools/scripts/missions/what-she-said.py) | 41721 |
 | [tools/scripts/missions/where-have-you-been.py](../../../tools/scripts/missions/where-have-you-been.py) | 17738 |
-| [tools/scripts/say.py](../../../tools/scripts/say.py) | 2648 |
+| [tools/scripts/say.py](../../../tools/scripts/say.py) | 3362 |
+| [tools/scripts/take_in.py](../../../tools/scripts/take_in.py) | 2119 |
 | [tools/scripts/tongue_sound.py](../../../tools/scripts/tongue_sound.py) | 1820 |
-| [tools/scripts/voice_script.py](../../../tools/scripts/voice_script.py) | 27458 |
+| [tools/scripts/voice_script.py](../../../tools/scripts/voice_script.py) | 31481 |
+| [tools/scripts/voice_table.py](../../../tools/scripts/voice_table.py) | 2526 |
