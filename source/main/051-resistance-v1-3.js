@@ -486,7 +486,7 @@
   };
   const piece0 = isw117MakePiece;
   isw117MakePiece = function (kind, spec, P, opt) {
-    if (enabled()) opt = Object.assign({}, opt, { C: Math.min(opt?.C || 18, 12), R: Math.min(opt?.R || 11, 7) });
+    if (enabled() && !opt?.fine16) opt = Object.assign({}, opt, { C: Math.min(opt?.C || 18, 12), R: Math.min(opt?.R || 11, 7) });   /* fine16: the lap of somebody who sits (055zzzzzzzh) */
     return piece0.call(this, kind, spec, P, opt);
   };
   const clothStep0 = isw117Step;

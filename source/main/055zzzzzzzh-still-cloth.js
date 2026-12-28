@@ -1,49 +1,164 @@
 /* =====================================================================================================================
-   055zzzzzzzh STILLCLOTH16: the clothes of somebody who sits on the ground lie still. Work sheet 58, docs/CLOTHING.md, docs/PERFORMANCE.md.
+   055zzzzzzzh STILLCLOTH16: the clothes of somebody who sits on the ground fall into place, and then lie there. Work sheet 58,
+   docs/CLOTHING.md, docs/PERFORMANCE.md.
    Jessie, 24 Dec 2026: "Make sure clothing looks like it fits right now it looks like it's floating closely around their bodies instead of
    interacting with the skin the way real fabric would"; 28 Dec: "Like I want the game to run extremely smoothly."
-   Why: at the first supper every place on a skirt, a shawl or a cape jumped 5 to 17 mm from one picture to the next, forwards and back, for
-   as long as people sat there, and it cost a fifth of the picture's time. Measured (28 Dec 2026), it had four causes:
-     - a push out of the body left most of its own speed in the cloth (032), so what lay on a thigh kept bouncing off it;
-     - the pushes on the squares between the points were added up at every corner, up to four times what was needed;
-     - an outer layer was kept off the inner one by a ring measured round an upright waist. Round somebody who sits, the ring at the height of
-       the lap reaches out to the knees: a plait over a skirt, the edge of a shawl, were thrown out half an arm's length, and pulled back;
-     - a place that strayed too far was put back in one go (055zzz7c).
+   Why: at the first supper every place on a skirt, a shawl or a cape jumped 5 to 17 mm from one picture to the next, forwards and back, for as
+   long as people sat there. A skirt stood over the lap like a dome or a board, and it all cost a fifth of the picture's time. 032 works cloth
+   out for people who walk: it has speed, it swings, and a push out of the body leaves most of its speed behind, so what lies on a thigh keeps
+   bouncing off it. Cloth on a lap does something else. It sinks under its own weight until the body or the ground holds it, rubbing keeps it
+   there, and it stays until what is under it moves. [G]
    What, only for people who sit on the ground (SUPPERMAT16.lap):
-     1. a push leaves no speed behind, and the squares' pushes are shared, not added (isw117Bodies and isw117Cells ask st.calm16);
-     2. what lies over a skirt is laid on it, at the distance it was cut with, and goes where the skirt goes;
-     3. the cloth is worked out only while the body moves, and then less and less of each step counts, so it comes to rest where it was going
-        on average; then it is not worked out at all: every place on it goes with the bones it lies on, breath included;
-     4. it wakes when what is under it has moved by about a centimetre: a hand that reaches, a lean, a turn.
-   A real skirt on a lap does not move either. [G]
-   Cost: nothing is made in a picture; a sleeping skirt is one pass over its points. Off with ?stillcloth=old. Test: tests/still-cloth.cjs
+     1. no speed. In each round every place sinks a little, the weave pulls it together again, it is put out of the body wherever it went in, and
+        what touches keeps half its sideways movement back. The step grows while the cloth is really falling and shrinks when it lies;
+     2. when it has come to rest, not before, it is not worked out at all: every place goes with the bones it lies on, breath included. It wakes
+        when what is under it has moved by a centimetre: a hand that reaches, a lean, a turn. Then it settles anew, a few rounds a picture;
+     3. the body it lies on is closed: the measured outlines of thigh and shin end at the joints, so a drawn-up knee and the root of a thigh were
+        open. Knees are balls here, and thighs go on to the hip;
+     4. a skirt has room: hide is cut wider at the hem than the tube 032 hangs round straight legs, stalks of rush fan out, stiff along and free
+        of one another. Between the thighs it may sink to the shins;
+     5. a finer piece (24 by 11 places in place of a phone's 12 by 7) for as long as they sit, or a knee comes through between two places. It
+        costs little, for it lies still nearly all the time. When they stand up the coarse one takes over, lying as this one lay;
+     6. what lies over a skirt is laid on it, at the distance it was cut with, and goes where the skirt goes.
+   Cost: nothing new is made in a picture (only the finer piece, once, when somebody sits down near by). A sleeping skirt is one pass over its
+   points. What is awake shares a fixed number of rounds in each picture, those that waited longest first.
+   Off with ?stillcloth=old. Test: tests/still-cloth.cjs
    ===================================================================================================================== */
-const STILLCLOTH16 = { on: true, err: null, solved: 0, slept: 0, laid: 0, woke: 0, moved: 0, ms: 0 };
+const STILLCLOTH16 = { on: true, err: null, solved: 0, slept: 0, waited: 0, laid: 0, woke: 0, rounds: 0, finer: 0, ms: 0 };
 HH.stillCloth16 = (() => {
   const M = STILLCLOTH16; try { if (/[?&]stillcloth=old/.test(location.search)) M.on = false; } catch (_) {}
   const parts = typeof CLOTH16 !== 'undefined' && CLOTH16.parts; if (!parts) { M.on = false; return M; }
-  const { follow, carry, LEG } = parts, one = [null], cl = (v, a, b) => v < a ? a : v > b ? b : v;
-  /* the bones a piece minds: what hangs from the hips the hips' neighbours, thighs and shins; what hangs from the shoulders the trunk and both arms */
-  const LOWER = [1, 7, 9, 8, 10], UPPER = [0, 11, 13, 3, 5, 4, 6], WAKE = .010, REST = .03, SLOW = .05, FAST = .26, TAU16 = .45, HOLD = .25;
-  let keep = new Float32Array(3 * 400);
+  const { carry, LEG } = parts, cl = (v, a, b) => v < a ? a : v > b ? b : v;
+  /* the bones a piece minds: what hangs from the hips the trunk, thighs and shins; what hangs from the shoulders the hips and both arms */
+  const LOWER = [1, 7, 9, 8, 10], UPPER = [0, 11, 13, 3, 5, 4, 6];
+  /* metres and rounds. wake: how far a bone goes before the cloth on it is worked out again. sagLow, sagHigh: how far a place sinks in one round. start, more: rounds for somebody who is there all at once,
+     and how many more may follow; far: the same from more than NEAR metres; again: after waking; per: in one picture; ease: how much of a picture's change is let in. wide, fan: extra room at the hem, hide and stalks;
+     sink: how far under the legs' own surface the middle of a skirt may go, lie: the same on the legs; rub: how much of its sideways movement what touches keeps back. thigh, chest, cap: how far the cloth keeps off
+     thighs and shins, off the trunk, off the middle of a knee; root, knee: how far a thigh goes on past its outline, at the hip and at the knee. stalk: how stiff a stalk is along itself */
+  const T = M.tune = { wake: .010, sagLow: .0014, sagHigh: .013, start: 60, more: 70, far: 14, again: 22, per: 3, ease: .34, wide: .7, fan: .5, sink: .36, lie: .16, rub: .5, thigh: .026, chest: .016, cap: .094, root: .14, knee: .07, stalk: .3 };
+  const NEAR = 7, budget = () => S.phone1202 === true ? 1100 : 2600;   /* places times rounds in one picture, for everybody together */
+  let keep = new Float32Array(3 * 300), frame = -1, spent = 0, made = -1, calls = 0;
+
+  /* ---------- 1. where the bones have gone, and how a place goes with them ---------- */
   /* how a bone lies against the piece's own: where it begins and two of its directions, nine numbers */
   function pose(B, pin, b, o, A) {
     const p = pin * 16, m = b * 16, x = B[m + 12] - B[p + 12], y = B[m + 13] - B[p + 13], z = B[m + 14] - B[p + 14];
     for (let k = 0; k < 3; k++) { const a = B[p + k * 4], c = B[p + k * 4 + 1], d = B[p + k * 4 + 2], s2 = a * a + c * c + d * d || 1; A[o + k] = (a * x + c * y + d * z) / s2; A[o + 3 + k] = (a * B[m + 4] + c * B[m + 5] + d * B[m + 6]) / s2; A[o + 6 + k] = (a * B[m] + c * B[m + 1] + d * B[m + 2]) / s2; }
   }
-  /* the farthest anything on those bones has gone since A was written, in metres: a place 25 cm along the limb, 8 cm beside it */
+  /* the farthest anything on those bones has gone since A was written: a place 25 cm along the limb, 8 cm beside it */
   function gone(now, A, n) { let most = 0; for (let i = 0; i < n; i += 9) { const d = Math.hypot(now[i] - A[i], now[i + 1] - A[i + 1], now[i + 2] - A[i + 2]) + .25 * Math.hypot(now[i + 3] - A[i + 3], now[i + 4] - A[i + 4], now[i + 5] - A[i + 5]) + .08 * Math.hypot(now[i + 6] - A[i + 6], now[i + 7] - A[i + 7], now[i + 8] - A[i + 8]); if (d > most) most = d; } return most; }
-  /* where the bones alone would have each place: a skirt between hips, thighs and shins as it was cut, everything else with the bone it hangs from */
-  function base(pc, B, lap, i, o) {
-    const G = pc.leg16; if (!G) { const m = pc.pinB * 16; o[0] = B[m + 12]; o[1] = B[m + 13]; o[2] = B[m + 14]; return; }
-    let x = 0, y = 0, z = 0; const g = i * 24; for (let b = 0; b < 5; b++) { const w = G[g + b * 4]; if (w < .001) continue; const m = LEG[b] * 16, u = G[g + b * 4 + 1], v = G[g + b * 4 + 2], t = G[g + b * 4 + 3]; x += w * (lap[m] * u + lap[m + 4] * v + lap[m + 8] * t + lap[m + 12]); y += w * (lap[m + 1] * u + lap[m + 5] * v + lap[m + 9] * t + lap[m + 13]); z += w * (lap[m + 2] * u + lap[m + 6] * v + lap[m + 10] * t + lap[m + 14]); }
-    o[0] = x; o[1] = y; o[2] = z;
+  /* where the bones alone would have a place, and which way is out there: a skirt between hips, thighs and shins as it was cut, everything else with the bone it hangs from */
+  const at = new Float64Array(6);
+  function base(pc, B, lap, i) {
+    const G = pc.leg16; if (!G) { const m = pc.pinB * 16; at[0] = B[m + 12]; at[1] = B[m + 13]; at[2] = B[m + 14]; return; }
+    let x = 0, y = 0, z = 0, nx = 0, ny = 0, nz = 0; const g = i * 24, ax = G[g + 20], az = G[g + 21];
+    for (let b = 0; b < 5; b++) { const w = G[g + b * 4]; if (w < .001) continue; const m = LEG[b] * 16, u = G[g + b * 4 + 1], v = G[g + b * 4 + 2], t = G[g + b * 4 + 3]; x += w * (lap[m] * u + lap[m + 4] * v + lap[m + 8] * t + lap[m + 12]); y += w * (lap[m + 1] * u + lap[m + 5] * v + lap[m + 9] * t + lap[m + 13]); z += w * (lap[m + 2] * u + lap[m + 6] * v + lap[m + 10] * t + lap[m + 14]);
+      nx += w * (lap[m] * ax + lap[m + 8] * az); ny += w * (lap[m + 1] * ax + lap[m + 9] * az); nz += w * (lap[m + 2] * ax + lap[m + 10] * az); }
+    at[0] = x; at[1] = y; at[2] = z; at[3] = nx; at[4] = ny; at[5] = nz;
   }
-  const at = new Float64Array(3);
   /* how far each place lies from there, in the piece's own bone, so it can be found again wherever the body has gone */
-  function bind(pc, B, lap, D) { const p = pc.p, m = pc.pinB * 16; for (let i = 0; i < pc.N; i++) { const o = i * 3; base(pc, B, lap, i, at); const x = p[o] - at[0], y = p[o + 1] - at[1], z = p[o + 2] - at[2]; for (let k = 0; k < 3; k++) { const a = B[m + k * 4], c = B[m + k * 4 + 1], d = B[m + k * 4 + 2]; D[o + k] = (a * x + c * y + d * z) / (a * a + c * c + d * d || 1); } } }
-  function find(pc, B, lap, D, still) { const p = pc.p, q = pc.q, m = pc.pinB * 16; for (let i = 0; i < pc.N; i++) { const o = i * 3; base(pc, B, lap, i, at); const x = D[o], y = D[o + 1], z = D[o + 2]; for (let k = 0; k < 3; k++) { const v = still ? 0 : p[o + k] - q[o + k], n = at[k] + B[m + k] * x + B[m + 4 + k] * y + B[m + 8 + k] * z; p[o + k] = n; q[o + k] = n - v; } } }
-  /* ---------- what lies over a skirt: every place on it keeps to the place on the skirt that was under it when both were cut ---------- */
+  function bind(pc, B, lap, D) { const p = pc.p, m = pc.pinB * 16; for (let i = 0; i < pc.N; i++) { const o = i * 3; base(pc, B, lap, i); const x = p[o] - at[0], y = p[o + 1] - at[1], z = p[o + 2] - at[2]; for (let k = 0; k < 3; k++) { const a = B[m + k * 4], c = B[m + k * 4 + 1], d = B[m + k * 4 + 2]; D[o + k] = (a * x + c * y + d * z) / (a * a + c * c + d * d || 1); } } }
+  function find(pc, B, lap, D) { const p = pc.p, q = pc.q, m = pc.pinB * 16; for (let i = 0; i < pc.N; i++) { const o = i * 3; base(pc, B, lap, i); const x = D[o], y = D[o + 1], z = D[o + 2]; for (let k = 0; k < 3; k++) p[o + k] = q[o + k] = at[k] + B[m + k] * x + B[m + 4 + k] * y + B[m + 8 + k] * z; } }
+  function pins(pc, B) { const m = pc.pinB * 16, p = pc.p, q = pc.q, L = pc.pinL; for (let a = 0; a < pc.C; a++) { const o = pc.pinIdx[a] * 3, x = L[a * 3], y = L[a * 3 + 1], z = L[a * 3 + 2]; for (let k = 0; k < 3; k++) p[o + k] = q[o + k] = B[m + k] * x + B[m + 4 + k] * y + B[m + 8 + k] * z + B[m + 12 + k]; } }
+
+  /* ---------- 2. the body it lies on ---------- */
+  const sph = [0, 0, 0], off = new Float32Array(64), root = new Float32Array(64), end = new Float32Array(64), cap = new Float32Array(8), one = new Float32Array(16);
+  /* only when something is worked out: what sleeps needs none of it */
+  function bones(st, B, sc) { if (st.bones16 === calls) return; st.bones16 = calls; const L = st.P.list; if (!st.invA || st.invA.length !== L.length * 16) { st.invA = new Float32Array(L.length * 16); st.sphA = new Float32Array(L.length * 4); }
+    for (let k = 0; k < L.length; k++) { const b = L[k].b, P = L[k].P; for (let c = 0; c < 16; c++) one[c] = B[b * 16 + c]; isw117Inv(one, ISW117_TMP.m); st.invA.set(ISW117_TMP.m, k * 16); isw117Xf(B, b * 16, P.cmx, P.ymid, P.cmz, sph); st.sphA[k * 4] = sph[0]; st.sphA[k * 4 + 1] = sph[1]; st.sphA[k * 4 + 2] = sph[2]; st.sphA[k * 4 + 3] = (P.half + P.rmax) * sc * 1.05 + .04 * sc; } st.k0 = st.P.k0; }
+  /* how far this piece keeps off each part, and how far each part goes on. A top lies between a shawl and the chest, and a shawl lies on the skirt */
+  function gaps(st, pc, B, sc) {
+    const L = st.P.list, K = pc.K16 || 1, low = !!pc.leg16; for (let k = 0; k < L.length; k++) { const b = L[k].b, thigh = b === 7 || b === 9, leg = b > 6 && b < 11, dy = L[k].P.dy * .3; off[k] = (pc.margin + (low ? leg ? T.thigh : 0 : leg || b === 0 ? .018 : T.chest) * K) * sc; root[k] = thigh ? T.root * K : leg ? T.knee * K : dy; end[k] = thigh ? T.knee * K : dy; }
+    if (low) for (let c = 0; c < 2; c++) { const b = (c ? 10 : 8) * 16; cap[c * 4] = B[b + 12]; cap[c * 4 + 1] = B[b + 13]; cap[c * 4 + 2] = B[b + 14]; cap[c * 4 + 3] = (T.cap * K + pc.margin) * sc; }
+  }
+  /* one place out of one part of the body, as isw117CollideAt (032) does it; here the outline goes on past where it was measured */
+  function push(P, bo, B, V, io, p, o, m, sc, past, below) {
+    const x = p[o], y0 = p[o + 1], z = p[o + 2], ly = V[io + 1] * x + V[io + 5] * y0 + V[io + 9] * z + V[io + 13]; if (ly > P.y1 + past || ly < P.y0 - below) return 0; const lx = V[io] * x + V[io + 4] * y0 + V[io + 8] * z + V[io + 12], lz = V[io + 2] * x + V[io + 6] * y0 + V[io + 10] * z + V[io + 14];
+    const NS = P.NS, NA = P.NA; let yy = (ly - P.y0) / P.dy; yy = yy < 0 ? 0 : yy > NS - 1 ? NS - 1 : yy; const s = NS < 2 ? 0 : Math.min(NS - 2, Math.floor(yy)), fy = NS < 2 ? 0 : yy - s, s1 = NS < 2 ? s : s + 1, cx = P.cx[s] + (P.cx[s1] - P.cx[s]) * fy, cz = P.cz[s] + (P.cz[s1] - P.cz[s]) * fy, dx = lx - cx, dz = lz - cz, d2 = dx * dx + dz * dz, mm = m / sc, rq = P.rmax + mm; if (d2 >= rq * rq) return 0;
+    let a = Math.atan2(dz, dx) * .15915494; a -= Math.floor(a); const ak = a * NA - .5, k0 = Math.floor(ak), fa = ak - k0, ka = ((k0 % NA) + NA) % NA, kb = ka + 1 === NA ? 0 : ka + 1, r = P.r, r0 = r[s * NA + ka] * (1 - fa) + r[s * NA + kb] * fa, r1 = r[s1 * NA + ka] * (1 - fa) + r[s1 * NA + kb] * fa, R = r0 + (r1 - r0) * fy + mm;
+    if (d2 >= R * R) return 0; const d = Math.sqrt(d2), k = d > 1e-5 ? R / d : 0, nx = d > 1e-5 ? cx + dx * k : cx + R, nz = d > 1e-5 ? cz + dz * k : cz; p[o] = B[bo] * nx + B[bo + 4] * ly + B[bo + 8] * nz + B[bo + 12]; p[o + 1] = B[bo + 1] * nx + B[bo + 5] * ly + B[bo + 9] * nz + B[bo + 13]; p[o + 2] = B[bo + 2] * nx + B[bo + 6] * ly + B[bo + 10] * nz + B[bo + 14]; return 1;
+  }
+  function knees(p, o) { let h = 0; for (let c = 0; c < 8; c += 4) { const x = p[o] - cap[c], y = p[o + 1] - cap[c + 1], z = p[o + 2] - cap[c + 2], R = cap[c + 3], d2 = x * x + y * y + z * z; if (d2 >= R * R || d2 < 1e-8) continue; const k = R / Math.sqrt(d2); p[o] = cap[c] + x * k; p[o + 1] = cap[c + 1] + y * k; p[o + 2] = cap[c + 2] + z * k; h = 1; } return h; }
+  /* every place out of the body. Arms and hands remember which side the cloth was on (isw117Sided, 032) */
+  function touch(st, pc, B, sc) {
+    const L = st.P.list, Q = st.sphA, I = st.invA, cand = pc.cand, nc = pc.nc, p = pc.p, hit = pc.hit, inv = pc.inv, low = !!pc.leg16;
+    for (let i = 0; i < pc.N; i++) { if (!inv[i]) continue; const o = i * 3; let h = 0;
+      for (let c = 0; c < nc; c++) { const k = cand[c], m = off[k], x = p[o] - Q[k * 4], y = p[o + 1] - Q[k * 4 + 1], z = p[o + 2] - Q[k * 4 + 2], R = Q[k * 4 + 3] + m; if (x * x + y * y + z * z > R * R) continue; const b = L[k].b; h |= ISW117_LIMBS.has(b) ? isw117Sided(L[k].P, b * 16, B, I, k * 16, p, o, m, sc, pc, i, k) : push(L[k].P, b * 16, B, I, k * 16, p, o, m, sc, root[k], end[k]); }
+      if (low) h |= knees(p, o); if (h) hit[i] = 1; }
+  }
+  /* and the cloth between the places: the middle of every square, and the middles of two of its sides for what hangs from the shoulders (its squares are wide) and round the knees. A corner takes the mean of what is asked of it */
+  let sum = new Float32Array(4 * 300); const mid = new Float32Array(3), side = { sideK: new Int16Array(1), sideA: new Float32Array(1), sideT: new Uint8Array(1) };
+  function between(st, pc, B, sc) {
+    const L = st.P.list, Q = st.sphA, I = st.invA, cand = pc.cand, nc = pc.nc, p = pc.p, inv = pc.inv, R = pc.R, C = pc.C, n = pc.closed ? C : C - 1, low = !!pc.leg16, Z = pc.sideT, W = pc.sideK; if (sum.length < pc.N * 4) sum = new Float32Array(pc.N * 4); sum.fill(0, 0, pc.N * 4);
+    for (let a = 0; a < n; a++) { const a1 = a + 1 === C ? 0 : a + 1; for (let r = 0; r < R - 1; r++) for (let w = 0; w < 3; w++) {
+      const i0 = a * R + r, i1 = w === 2 ? i0 + 1 : a1 * R + r, i2 = w ? i1 : i1 + 1, i3 = w ? i0 : i0 + 1, free = inv[i0] + inv[i1] + inv[i2] + inv[i3]; if (!free) continue; const x = (p[i0 * 3] + p[i1 * 3] + p[i2 * 3] + p[i3 * 3]) * .25, y = (p[i0 * 3 + 1] + p[i1 * 3 + 1] + p[i2 * 3 + 1] + p[i3 * 3 + 1]) * .25, z = (p[i0 * 3 + 2] + p[i1 * 3 + 2] + p[i2 * 3 + 2] + p[i3 * 3 + 2]) * .25; mid[0] = x; mid[1] = y; mid[2] = z; let h = 0;
+      if (!low || !w) for (let c = 0; c < nc; c++) { const k = cand[c], m = off[k], dx = mid[0] - Q[k * 4], dy = mid[1] - Q[k * 4 + 1], dz = mid[2] - Q[k * 4 + 2], q = Q[k * 4 + 3] + m; if (dx * dx + dy * dy + dz * dz > q * q) continue; const P = L[k].P, b = L[k].b;
+        if (ISW117_LIMBS.has(b)) { const e = Z[i0] > 0 && W[i0] === k ? i0 : Z[i1] > 0 && W[i1] === k ? i1 : Z[i2] > 0 && W[i2] === k ? i2 : Z[i3] > 0 && W[i3] === k ? i3 : -1; if (e >= 0) { side.sideK[0] = k; side.sideA[0] = pc.sideA[e]; side.sideT[0] = 1; h |= isw117Sided(P, b * 16, B, I, k * 16, mid, 0, m, sc, side, 0, k); continue; } }
+        h |= push(P, b * 16, B, I, k * 16, mid, 0, m, sc, root[k], end[k]); }
+      if (low) h |= knees(mid, 0); if (!h) continue; let dx = mid[0] - x, dy = mid[1] - y, dz = mid[2] - z; const l = Math.sqrt(dx * dx + dy * dy + dz * dz), g = (l > .035 * sc ? .035 * sc / l : 1) * Math.min(2, 4 / free); dx *= g; dy *= g; dz *= g;
+      for (let c = 0; c < 4; c++) { const i = c === 0 ? i0 : c === 1 ? i1 : c === 2 ? i2 : i3, o = i * 4; if (!inv[i]) continue; sum[o] += dx; sum[o + 1] += dy; sum[o + 2] += dz; sum[o + 3]++; } } }
+    for (let i = 0; i < pc.N; i++) { const o = i * 4, w = sum[o + 3]; if (!w) continue; p[i * 3] += sum[o] / w; p[i * 3 + 1] += sum[o + 1] / w; p[i * 3 + 2] += sum[o + 2] / w; pc.hit[i] = 1; }
+  }
+  /* a skirt stays by its legs: no farther from where they would carry it than its length allows, and not inside them; between them it may sink, down to the shins. Nothing goes under the ground */
+  function guide(pc, B, lap, sc, floor) {
+    const G = pc.leg16, p = pc.p, K = pc.K16 || 1; for (let i = 0; i < pc.N; i++) { if (!pc.inv[i]) continue; const o = i * 3, g = i * 24; base(pc, B, lap, i); if (at[1] < floor) at[1] = floor;
+      const L = G[g + 4] + G[g + 12], R = G[g + 8] + G[g + 16], t = L + R, both = t > .01 ? 4 * L * R / t : 0, lim = (G[g + 22] * 1.9 + both * T.sink * K) * sc, back = (G[g + 23] + (t * T.lie + both * T.sink) * K) * sc;
+      let dx = p[o] - at[0], dy = p[o + 1] - at[1], dz = p[o + 2] - at[2]; const d = Math.sqrt(dx * dx + dy * dy + dz * dz); if (d > lim) { const k = lim / d; dx *= k; dy *= k; dz *= k; }
+      const l = Math.sqrt(at[3] * at[3] + at[4] * at[4] + at[5] * at[5]) || 1, s = (dx * at[3] + dy * at[4] + dz * at[5]) / l; if (s < -back) { const k = (-back - s) / l; dx += at[3] * k; dy += at[4] * k; dz += at[5] * k; }
+      p[o] = at[0] + dx; p[o + 1] = at[1] + dy; p[o + 2] = at[2] + dz; if (p[o + 1] < floor) p[o + 1] = floor; }
+  }
+
+  /* ---------- 3. how it falls into place ---------- */
+  /* what holds it together while it lies: which places, how long, how stiff, and whether it may be shorter. Made once a piece */
+  function grip(pc) {
+    if (pc.grip16) return pc.grip16; const n = pc.cR.length, R = pc.R, C = pc.C, rm = pc.restM, stem = pc.mat === 'rush' || pc.mat === 'palm', mat = pc.mat === 'plait', wide = pc.leg16 ? stem ? T.fan : T.wide : 0, k = new Float32Array(n), l = new Float32Array(n), both = new Uint8Array(n);
+    for (let c = 0; c < n; c++) { const i = pc.cI[c * 2], j = pc.cI[c * 2 + 1], ra = i % R, rb = j % R; let da = Math.abs(Math.floor(j / R) - Math.floor(i / R)); if (pc.closed) da = Math.min(da, C - da); const dr = Math.abs(rb - ra), s = 1 + wide * (ra + rb) / 2 / (R - 1), dx = Math.hypot(rm[i * 3] - rm[j * 3], rm[i * 3 + 2] - rm[j * 3 + 2]), dy = rm[i * 3 + 1] - rm[j * 3 + 1];
+      l[c] = da ? Math.hypot(dx * s, dy) : pc.cR[c]; both[c] = da + dr === 1 || !da && (stem || mat) ? 1 : 0;
+      k[c] = !da ? dr === 1 ? 1 : stem ? T.stalk : mat || pc.mat === 'fur' ? .5 : .32 : da === 1 ? dr ? stem ? .06 : mat ? .4 : .34 : stem ? .35 : .9 : stem ? .02 : mat ? .25 : .12; }
+    return pc.grip16 = { k, l, both };
+  }
+  function round(st, pc, B, lap, sc, floor, s) {
+    const N = pc.N, R = pc.R, p = pc.p, inv = pc.inv, G = grip(pc), k = G.k, l = G.l, both = G.both, cI = pc.cI, nC = k.length, P0 = keep, hit = pc.hit, sag = s.sag; for (let i = 0; i < N; i++) { const o = i * 3; P0[o] = p[o]; P0[o + 1] = p[o + 1]; P0[o + 2] = p[o + 2]; hit[i] = 0; if (inv[i]) p[o + 1] -= sag; }
+    for (let it = 0; it < 3; it++) {
+      for (let c = 0; c < nC; c++) { const i = cI[c * 2], j = cI[c * 2 + 1], wi = inv[i], wj = inv[j], ws = wi + wj; if (!ws) continue; const i3 = i * 3, j3 = j * 3, dx = p[j3] - p[i3], dy = p[j3 + 1] - p[i3 + 1], dz = p[j3 + 2] - p[i3 + 2], d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-6, rest = l[c] * sc; let f = (d - rest) / d * k[c] / ws; if (d < rest && !both[c]) f *= .25; const fi = f * wi, fj = f * wj; p[i3] += dx * fi; p[i3 + 1] += dy * fi; p[i3 + 2] += dz * fi; p[j3] -= dx * fj; p[j3 + 1] -= dy * fj; p[j3 + 2] -= dz * fj; }
+      /* never farther from where it hangs than the cloth between allows */
+      for (let a = 0; a < pc.C; a++) { const i0 = pc.pinIdx[a], o0 = i0 * 3; for (let r = 1; r < R; r++) { const i = i0 + r, o = i * 3, dx = p[o] - p[o0], dy = p[o + 1] - p[o0 + 1], dz = p[o + 2] - p[o0 + 2], d2 = dx * dx + dy * dy + dz * dz, m = pc.teth[i] * sc; if (inv[i] && d2 > m * m) { const q = m / Math.sqrt(d2); p[o] = p[o0] + dx * q; p[o + 1] = p[o0 + 1] + dy * q; p[o + 2] = p[o0 + 2] + dz * q; } } } }
+    touch(st, pc, B, sc); between(st, pc, B, sc); touch(st, pc, B, sc); if (pc.leg16) guide(pc, B, lap, sc, floor);
+    let fall = 0, free = 0, go = 0; const slip = 1 - T.rub; for (let i = 0; i < N; i++) { if (!inv[i]) continue; const o = i * 3; if (hit[i] > .5) { p[o] = P0[o] + (p[o] - P0[o]) * slip; p[o + 2] = P0[o + 2] + (p[o + 2] - P0[o + 2]) * slip; } const dy = P0[o + 1] - p[o + 1]; go += Math.abs(p[o] - P0[o]) + Math.abs(dy) + Math.abs(p[o + 2] - P0[o + 2]); free++; fall += dy; }
+    s.fall = fall / Math.max(1, free) / sag; s.go = go / Math.max(1, free); M.rounds++;
+  }
+  /* n rounds, fewer if it has come to rest: six in a row in which a place moves a millimetre in all */
+  function rounds(st, pc, B, lap, sc, floor, s, n) {
+    if (keep.length < pc.N * 3) keep = new Float32Array(pc.N * 3); bones(st, B, sc); isw117Cand(st, pc, sc); gaps(st, pc, B, sc);
+    for (let q = 0; q < n && s.left > 0; q++) { if (q % 8 === 7) isw117Cand(st, pc, sc); round(st, pc, B, lap, sc, floor, s); s.left--; s.sag = s.fall > .35 ? Math.min(T.sagHigh, s.sag * 1.22) : Math.max(T.sagLow, s.sag * .78); if (s.go < .0011 && s.sag <= T.sagLow) { if (++s.calm > 5) s.left = 0; } else s.calm = 0; }
+    pc.q.set(pc.p);
+  }
+  /* where it begins, for somebody who is there all at once: a skirt as the legs carry it; what hangs from the shoulders as it was cut, its front gathered above the lap */
+  function begin(st, pc, B, lap, sc, floor) {
+    const p = pc.p, N = pc.N; pc.sideT.fill(0); pc.fresh = false; if (pc.leg16) { for (let i = 0; i < N; i++) { base(pc, B, lap, i); const o = i * 3; p[o] = at[0]; p[o + 1] = Math.max(at[1], floor); p[o + 2] = at[2]; } return; }
+    const m = pc.pinB * 16, O = st.P.O[pc.pinB], rm = pc.restM, K = pc.K16 || 1, zc = st.P.core.cmz, top = Math.max(B[7 * 16 + 13], B[9 * 16 + 13]) + .085 * K * sc;
+    for (let i = 0; i < N; i++) { const o = i * 3, x = rm[o] - O[0], y = rm[o + 1] - O[1], z = rm[o + 2] - O[2]; for (let k = 0; k < 3; k++) p[o + k] = B[m + k] * x + B[m + 4 + k] * y + B[m + 8 + k] * z + B[m + 12 + k]; if (rm[o + 2] - zc < .03 * K) { const t = top + .004 * (pc.R - 1 - i % pc.R) * sc; if (p[o + 1] < t) p[o + 1] = t; } }
+  }
+  const now9 = new Float32Array(9 * 8), note = A => { for (let i = A.length; i--;) A[i] = now9[i]; };
+  /* one piece, one picture */
+  function piece(st, pc, B, lap, floor, sc, fresh) {
+    let s = pc.still16; const minds = pc.pinB === 0 ? LOWER : UPPER, n = minds.length * 9, near = !(st.dist > NEAR); for (let i = 0; i < minds.length; i++) pose(B, pc.pinB, minds[i], i * 9, now9);
+    if (!s) { s = pc.still16 = { D: new Float32Array(pc.N * 3), was: new Float32Array(pc.N * 3), ref: new Float32Array(n), left: 0, sag: 0, fall: 1, go: 1, calm: 0, wait: 0, asleep: false, bound: false, first: true }; fresh = fresh || 1; }
+    if (fresh) { s.left = near ? T.start + T.more : T.start; s.sag = .006; s.calm = s.wait = 0; s.asleep = s.bound = false; s.first = true; note(s.ref); }
+    if (fresh === true) { begin(st, pc, B, lap, sc, floor); pins(pc, B); carry(pc, B); rounds(st, pc, B, lap, sc, floor, s, near ? T.start : T.far); carry(pc, B); bind(pc, B, lap, s.D); s.bound = true; M.solved++; return; }
+    const d = gone(now9, s.ref, n);
+    if (s.asleep) { if (d <= T.wake) { find(pc, B, lap, s.D); pins(pc, B); carry(pc, B); M.slept++; return; } s.asleep = s.first = false; s.left = T.again; s.calm = 0; s.sag = T.sagLow * 1.5; note(s.ref); M.woke++; }
+    else if (d > T.wake) { s.left = Math.max(s.left, T.again); note(s.ref); }
+    if (s.bound) find(pc, B, lap, s.D); pins(pc, B); carry(pc, B);
+    /* what is awake shares a fixed number of rounds in every picture; whoever has waited two pictures gets one all the same. Meanwhile it goes with the bones */
+    let turns = Math.min(s.first ? T.per + 1 : T.per, Math.floor((budget() - spent) / pc.N)); if (turns < 1) { if (s.wait++ < 2) { M.waited++; return; } turns = 1; } s.wait = 0; spent += turns * pc.N;
+    for (let i = 0; i < pc.N; i++) if (pc.sideT[i]) pc.sideT[i]--; const W = s.was, p = pc.p; W.set(p); rounds(st, pc, B, lap, sc, floor, s, turns); carry(pc, B);
+    /* what a picture changes is let in little by little, more of it when the body goes fast */
+    const e = s.first ? 1 : cl(T.ease + d * 12, T.ease, 1); if (e < 1) for (let i = pc.N * 3; i--;) p[i] = W[i] + (p[i] - W[i]) * e; pc.q.set(p);
+    bind(pc, B, lap, s.D); s.bound = true; M.solved++; if (s.left <= 0) { s.asleep = true; s.first = false; note(s.ref); }
+  }
+
+  /* ---------- 4. what lies over a skirt: every place on it keeps to the place on the skirt that was under it when both were cut ---------- */
   function lay(pc, sk) {
     let L = pc.lay16; const C = sk.C, R = sk.R, p = sk.p, O = pc.p, Q = pc.q;
     if (!L || L.sk !== sk) { const rm = pc.restM, sm = sk.restM; L = pc.lay16 = { sk, at: new Int32Array(pc.N * 2), f: new Float32Array(pc.N * 3) };
@@ -58,31 +173,29 @@ HH.stillCloth16 = (() => {
       O[o] = Q[o] = p[A] + ux * f + vx * g + nx * l; O[o + 1] = Q[o + 1] = p[A + 1] + (p[E + 1] - p[A + 1]) * f + vy * g + ny * l; O[o + 2] = Q[o + 2] = p[A + 2] + (p[E + 2] - p[A + 2]) * f + vz * g + nz * l; }
     M.laid++;
   }
-  function pins(pc, B) { const m = pc.pinB * 16, p = pc.p, q = pc.q, L = pc.pinL; for (let a = 0; a < pc.C; a++) { const o = pc.pinIdx[a] * 3, x = L[a * 3], y = L[a * 3 + 1], z = L[a * 3 + 2]; for (let k = 0; k < 3; k++) p[o + k] = q[o + k] = B[m + k] * x + B[m + 4 + k] * y + B[m + 8 + k] * z + B[m + 12 + k]; } }
-  const now9 = new Float32Array(9 * 8);
-  /* one piece, one picture. true: it was worked out */
-  function piece(st, pc, B, lap, dt, lod, floor, sc, fresh, x, z) {
-    let s = pc.still16; const minds = pc.pinB === 0 ? LOWER : UPPER, n = minds.length * 9; for (let i = 0; i < minds.length; i++) pose(B, pc.pinB, minds[i], i * 9, now9);
-    if (!s || s.N !== pc.N) { s = pc.still16 = { N: pc.N, D: new Float32Array(pc.N * 3), ref: new Float32Array(72), last: new Float32Array(72), w: 1, hold: HOLD, asleep: false, bound: false }; s.ref.set(now9); s.last.set(now9); }
-    const v = fresh ? 0 : gone(now9, s.last, n) / Math.max(dt, 1 / 240); s.last.set(now9);
-    if (fresh) { s.w = 1; s.hold = HOLD; s.asleep = false; s.bound = false; s.ref.set(now9); }
-    else if (s.asleep) { const d = gone(now9, s.ref, n); if (d > WAKE) { s.asleep = false; s.w = cl(d / REST, .3, 1); s.hold = .1; s.ref.set(now9); M.woke++; if (d > .3) { s.w = 1; s.hold = HOLD; } } else { find(pc, B, lap, s.D, true); pins(pc, B); carry(pc, B); M.slept++; return false; } }
-    const go = cl((v - SLOW) / (FAST - SLOW), 0, 1); if (go > s.w) { s.w = go; s.hold = .1; } else if (s.hold > 0) s.hold -= dt; else s.w *= Math.exp(-dt / TAU16);
-    if (s.w < .02 && s.bound) { s.asleep = true; s.ref.set(now9); find(pc, B, lap, s.D, true); pins(pc, B); carry(pc, B); M.slept++; return false; }
-    if (s.bound && !fresh) find(pc, B, lap, s.D, false); if (keep.length < pc.N * 3) keep = new Float32Array(pc.N * 3); const K = keep, p = pc.p, q = pc.q; for (let i = pc.N * 3; i--;) K[i] = p[i];
-    if (st.last) { st.last[0] = B[12]; st.last[1] = B[13]; st.last[2] = B[14]; }
-    one[0] = pc; carry(pc, B); isw117Step(st, B, fresh ? dt : Math.min(dt, 1 / 46), lod, null); carry(pc, B); follow(pc, lap, sc, false, floor);
-    if (!fresh && s.w < 1) { const w = s.w; for (let i = 0; i < pc.N; i++) { if (!pc.inv[i]) continue; const o = i * 3; for (let k = 0; k < 3; k++) { const e = p[o + k], u = e - q[o + k], a = K[o + k] + (e - K[o + k]) * w; p[o + k] = a; q[o + k] = a - u * w; } } }
-    bind(pc, B, lap, s.D); s.bound = true; M.solved++; return true;
+
+  /* ---------- 5. a finer piece for as long as somebody sits ---------- */
+  function sample(from, to) {
+    const p = from.p, q = to.p, C = from.C, R = from.R; for (let a = 0; a < to.C; a++) { const u = from.closed ? a / to.C * C : a / Math.max(1, to.C - 1) * (C - 1), a0 = Math.min(C - 1, Math.floor(u)), f = u - a0, a1 = from.closed ? (a0 + 1) % C : Math.min(C - 1, a0 + 1);
+      for (let r = 0; r < to.R; r++) { const v = r / (to.R - 1) * (R - 1), r0 = Math.min(R - 2, Math.floor(v)), g = v - r0, A = (a0 * R + r0) * 3, D = (a1 * R + r0) * 3, o = (a * to.R + r) * 3; for (let k = 0; k < 3; k++) q[o + k] = (p[A + k] * (1 - g) + p[A + 3 + k] * g) * (1 - f) + (p[D + k] * (1 - g) + p[D + 3 + k] * g) * f; } } to.q.set(q);
   }
-  /* everything somebody who sits wears. false: not for us (far off and never seen near, or switched off) */
-  M.step = (st, dn, B, lap, dt, lod, y, x, z, wet, off) => {
-    if (!M.on) { st.calm16 = false; return false; } const all = st.pieces; if (lod >= 2 && !st.calm16) return false;
-    const t0 = performance.now(), sc = Math.hypot(B[0], B[1], B[2]) || 1, floor = y + .022, fresh = !st.init; let sk = null, asked = false; st.calm16 = true;
-    try { st.pieces = one;
-      for (const pc of st.sim16) { if (off && pc.pinB === 0) continue; pc.sc16 = sc; if (pc.dp16) pc.damp = Math.min(.93, pc.dp16 * (1 - .035 * wet)); if (pc.kind === 'over' && sk) { pins(pc, B); if (fresh) isw117Orient(sk, B); lay(pc, sk); continue; }
-        if (!asked) { asked = true; isw118Gather(st, Number(dn.uid), x, z); } piece(st, pc, B, lap, dt, Math.min(lod, 1), floor, sc, fresh, x, z); if (pc.kind === 'skirt') sk = pc; }
-    } finally { st.pieces = all; one[0] = null; }
+  function swap(st, from, to) { sample(from, to); to.flip = from.flip; to.fresh = false; to.still16 = null; to.sideT.fill(0); for (const l of [st.pieces, st.sim16]) { const i = l.indexOf(from); if (i >= 0) l[i] = to; } }
+  /* made once a piece, near by, and never two in one picture but behind a cut (5 to 9 ms each here, 28 Dec 2026) */
+  function fine(st, fresh) {
+    if (st.dist > NEAR) return; const all = st.sim16; for (let i = 0; i < all.length; i++) { const pc = all[i]; if (!pc.leg16 || pc.C >= 20 || pc.rough16 || pc.fine16 === null) continue; let f = pc.fine16;
+      if (!f) { if (!fresh && made === ISW117.frame) return; made = ISW117.frame; f = isw117MakePiece(pc.kind, pc.spec, st.P, { C: 24, R: st.look && st.look.kid ? 7 : 11, layer: pc.layer, fine16: true }); if (!f || !f.leg16 || f.C <= pc.C) { pc.fine16 = null; continue; } pc.fine16 = f; f.K16 = pc.K16; f.und16 = pc.und16; f.rough16 = pc; M.finer++; }
+      swap(st, pc, f); }
+  }
+  /* they stand up, or this is switched off: 032's way again, from where everything lies now */
+  M.leave = st => { st.calm16 = false; if (st.sim16) for (const pc of st.sim16.slice()) { pc.still16 = null; if (pc.rough16) swap(st, pc, pc.rough16); } };
+  /* everything somebody who sits wears; no hips: what a small child's shift covers is left out. false: not for us (far off and never seen near, or switched off) */
+  M.step = (st, B, lap, lod, y, nohips) => {
+    if (!M.on) { if (st.calm16) M.leave(st); return false; } if (lod >= 2 && !st.calm16) return false;
+    const t0 = performance.now(), sc = Math.hypot(B[0], B[1], B[2]) || 1, floor = y + .022, fresh = !st.init; let sk = null; if (frame !== ISW117.frame) { frame = ISW117.frame; spent = 0; } st.calm16 = true; calls++;
+    try { if (!nohips) fine(st, fresh);
+      for (const pc of st.sim16) { if (nohips && pc.pinB === 0) continue; pc.sc16 = sc; if (pc.kind === 'over' && sk) { pins(pc, B); if (fresh) isw117Orient(sk, B); lay(pc, sk); continue; } piece(st, pc, B, lap, floor, sc, fresh); if (pc.kind === 'skirt') sk = pc; }
+      if (!st.last) st.last = [0, 0, 0]; st.last[0] = B[12]; st.last[1] = B[13]; st.last[2] = B[14];
+    } catch (e) { M.err = String(e && e.stack || e).slice(0, 400); M.on = false; M.leave(st); return false; }   /* rather the old way than none */
     M.ms += performance.now() - t0; return true;
   };
   return M;

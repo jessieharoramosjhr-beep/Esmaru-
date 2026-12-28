@@ -8,8 +8,9 @@
      4. an arm that is lifted under a shawl or a cape wakes it, it goes along, nothing jumps, and it lies still again two seconds later;
      5. no more of the cloth is inside the body than before;
      6. it costs less than half of what it did;
-     7. somebody who stands up has the clothes of somebody who stands (032), and nothing is left of this;
-     8. no page errors.  Pictures: qa/still-cloth/ */
+     7. somebody who stands up has the clothes of somebody who stands (032), and nothing is left of this. Nothing jumps when they get up;
+     8. somebody who is there all at once has clothes that lie by the first picture: they go less than two centimetres after it;
+     9. no page errors.  Pictures: qa/still-cloth/ */
 const L=require('../tools/perf/lib.cjs'),{chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path');
 const ROOT=path.resolve(__dirname,'..'),QA=path.join(ROOT,'qa/still-cloth'),t0=Date.now(),log=(...a)=>console.log(((Date.now()-t0)/1000).toFixed(0)+'s',...a),bad=[],ok=(v,w)=>{console.log(v?'PASS':'FAIL',w);if(!v)bad.push(w)};fs.mkdirSync(QA,{recursive:true});
 setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},Number(process.env.MAX_MS||900000)).unref();
@@ -33,7 +34,7 @@ setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},Number(process.env.MAX_M
     F(`(()=>{const d=isw117Draw,B=window.__bones16=new Map();isw117Draw=function(dn){const r=d.apply(this,arguments);for(const s of ISW117.st.values())if(s.sat16&&s.uid===Number(dn.uid)&&s.f===ISW117.frame)B.set(s,HU.bones.slice(0,896));return r};window.__lift=0;HH.on('poseBones:pose',(A,D,dn)=>{if(window.__lift&&dn&&dn.uid===window.__who){A.la+=window.__lift;A.ra+=window.__lift}},{id:'test/lift',owner:'claudeB',order:9040});return 0})()`);
     const shot=n=>{window.__blind=false;try{F('HU').builds=0;F('render')();out['pic_'+n]=F('cv').toDataURL('image/jpeg',.92)}finally{window.__blind=true}};
     try{
-      M.on=false;for(const s of W.st.values())if(s.calm16){s.calm16=false;for(const p of s.pieces)p.still16=null}
+      M.on=false;for(const s of W.st.values())if(s.calm16)M.leave(s);
       await frames(90);let w=watch(),a=stats(),t=real();await frames(120,()=>w.look());let c=stats();out.old=say(w);out.oldMs=(c[3]-a[3]);out.inOld=inside();out.who=sits().map(s=>s.uid);shot('before');
       /* the time is taken with the real clock */
       const cost=async n=>{const st0=F('isw117Step'),s0=M.step;let ms=0;F(`window.__t16=0;(()=>{const a=isw117Draw,r=window.__real16;isw117Draw=function(){const b=r();try{return a.apply(this,arguments)}finally{window.__t16+=r()-b}};window.__undo16=()=>{isw117Draw=a}})()`);await frames(n);ms=window.__t16/n;window.__undo16();return +ms.toFixed(3)};window.__real16=real;
@@ -44,7 +45,9 @@ setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},Number(process.env.MAX_M
         await frames(20,i=>{window.__lift=-.5*(i+1)/20;w.look()});await frames(20,()=>w.look());shot('arm');for(let i=0;i<pc.N;i++)far=Math.max(far,Math.hypot(pc.p[i*3]-was[i*3],pc.p[i*3+1]-was[i*3+1],pc.p[i*3+2]-was[i*3+2]));c=stats();const e=say(w).by[nm+' '+pc.kind];
         out.arm={who:nm,kind:pc.kind,woke:c[2]-a[2],far:+far.toFixed(3),most:e&&e.most};await frames(100);w=watch();await frames(30,()=>w.look());out.arm.after=say(w).by[nm+' '+pc.kind];window.__lift=0;await frames(100)}
       /* somebody gets up: the lap is gone */
-      F(`window.__lap16=SUPPERMAT16.lap;SUPPERMAT16.lap=()=>null;0`);await frames(30);out.up=[...W.st.values()].filter(s=>T-s.seen<300).map(s=>[!!s.calm16,s.pieces.filter(p=>p.still16).length]);F(`SUPPERMAT16.lap=window.__lap16;0`);await frames(20);
+      F(`window.__lap16=SUPPERMAT16.lap;SUPPERMAT16.lap=()=>null;0`);const seats=sits(),w0=new Map();for(const s of seats)for(const p of s.sim16)w0.set(s.uid+p.kind,[p.p.slice(),p.C,p.R,p.closed]);await frames(1);let jump=0;for(const s of seats)for(const p of s.sim16){const o=w0.get(s.uid+p.kind);if(!o)continue;for(let i=0;i<p.N;i++){const x=p.p[i*3],y=p.p[i*3+1],z=p.p[i*3+2];let d=9;for(let j=0;j<o[0].length;j+=3)d=Math.min(d,Math.hypot(o[0][j]-x,o[0][j+1]-y,o[0][j+2]-z));jump=Math.max(jump,d)}}out.jump=+jump.toFixed(3);await frames(30);out.up=[...W.st.values()].filter(s=>T-s.seen<300).map(s=>[!!s.calm16,s.pieces.filter(p=>p.still16||p.rough16).length]);F(`SUPPERMAT16.lap=window.__lap16;0`);await frames(60);
+      /* a cut: everybody there all at once */
+      for(const s of sits()){s.init=false;for(const p of s.pieces)p.still16=null}await frames(1);{const p0=[];for(const s of sits())for(const p of s.sim16)if(p.still16)p0.push([p,p.p.slice()]);await frames(60);const all=[];for(const [p,o] of p0)for(let i=0;i<p.N;i++)if(p.inv[i])all.push(Math.hypot(p.p[i*3]-o[i*3],p.p[i*3+1]-o[i*3+1],p.p[i*3+2]-o[i*3+2]));all.sort((a,b)=>a-b);out.cut={places:all.length,mean:+(all.reduce((a,b)=>a+b,0)/Math.max(1,all.length)).toFixed(4),p95:+(all[Math.floor(all.length*.95)]||0).toFixed(3)}}shot('cut');
       out.err=[M.err,W.stat.err||null,F('CLOTH16.err||null')];
     }finally{performance.now=pn;window.requestAnimationFrame=raf;window.__blind=false;for(const f of q)raf(f)}
     return out});
@@ -57,6 +60,8 @@ setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},Number(process.env.MAX_M
   ok(r.inNow.n<=r.inOld.n+r.inOld.of*.01,'no more of it is inside the body than before: '+JSON.stringify([r.inOld,r.inNow]));
   ok(r.costNow<r.costOld*.5,'it costs '+r.costNow+' ms a picture instead of '+r.costOld);
   ok(r.arm&&r.arm.woke>0&&r.arm.far>.02&&r.arm.most<120&&r.arm.after&&r.arm.after.mean<1.5,'an arm that is lifted takes it along, and it lies still again: '+JSON.stringify(r.arm));
+  ok(r.jump<.09,'nothing jumps when they get up: '+r.jump+' m at most from where the cloth lay');
+  ok(r.cut.places>300&&r.cut.mean<.02,'after a cut it lies by the first picture: '+JSON.stringify(r.cut));
   ok(r.up.length>=4&&r.up.every(x=>!x[0]&&!x[1]),'nothing of this is left on somebody who stands up: '+JSON.stringify(r.up));
   ok(r.err.every(x=>!x)&&!errs.length,'no errors '+JSON.stringify([r.err,errs]));
   console.log(bad.length?bad.length+' FAILED':'ALL PASS');await b.close();process.exit(bad.length?1:0)})().catch(e=>{console.log('FAIL',e.stack||e);process.exit(1)});
