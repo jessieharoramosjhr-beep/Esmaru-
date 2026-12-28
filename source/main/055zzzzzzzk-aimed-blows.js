@@ -1,11 +1,12 @@
 /* ===================== [AIMED BLOWS 16] BEGIN · owner claudeA · HH.aimed16 =====================
    Jessie, 28 Dec 2026: "Also the Shepards pole and the knifes and stuff like that should also have that aim"; "I want the Shepards pole to have different buttons for hitting, stabbing, and jumping, also I want
    their to be weak spots that would just knock them out or slow them down but not kill them, if you hit those you won't get penalized for killing enemies"; "obviously hitting x in those knock out spots
-   could still kill them".
+   could still kill them"; "For the Shepards pole and knife I want the aiming and hitting those spots to be a general combat thing, however eagle eye will highlight those spots and slow them down so it's
+   easier to get those spots".
 
      the pole   RT hits with the shaft, blunt. X stabs with the point; held in a fight it is the strong stab (it is the kick without the pole). A jumps or crosses a gap, as before (055zzzzzn).
-     aiming     a blow goes to the spot you look at: high, middle or low as you look up or down (the lock only turns you sideways, so the right stick is free for it), with the Eye open the exact spot.
-                Aim at none and it lands as it always did.
+     aiming     part of every fight, the Eagle Eye open or shut: a blow goes to the spot you look at, high, middle or low as you look up or down (the lock only turns you sideways, so the right stick is free for
+                it). The Eye shows the spots, slows everybody down and forgives a wider miss. Aim at none and it lands as it always did.
      the shaft, a club, a stone, a fist      jaw: out cold. Pit of the stomach: bent double. Weapon hand: the blow they were making is lost. Knee, thigh: they fall, then limp. None of these kills. A quick
                 blow of the shaft never kills at all: whoever has no strength left goes down senseless. A strong one (RT held) to the head can.
      the point, a blade                      heart, throat, belly, thigh as an arrow does (055zzzzzzzj); on a spot that only stops it still opens a wound that can kill. A knife finds the heart or the throat
@@ -31,7 +32,7 @@ HH.aimed16 = (() => {
   const given = (e, s) => s.rip || s.master || e.stunT > 0 || CB.grap && CB.grap.e === e || CB.dodge || behind(e) || e.brawl && (e.brawl.st === 'stagger' || e.brawl.st === 'grappled');
   function spot(s, e) {
     if (!A.on || !e || !W16.table(e) || !up(e) || e.knT > 0 || e.ko72) return null; const L = blunt(s) ? BLUNT : sharp(s) ? SHARP : null; if (!L) return null;
-    const ld = lookDir(), wide = HH.oneEye16.on ? 2.1 : 1.35; let best = null, bs = 1;
+    const ld = lookDir(), wide = HH.oneEye16.on ? 2.2 : 1.6; let best = null, bs = 1;
     for (const n of L) { const q = W16.find(e, n); if (!q) continue; W16.at(e, q, PT); const x = PT[0] - camEx, y = PT[1] - camEy, z = PT[2] - camEz, t = x * ld[0] + y * ld[1] + z * ld[2]; if (t < .2) continue; const k = Math.hypot(x - ld[0] * t, y - ld[1] * t, z - ld[2] * t) / (q[4] * wide); if (k < bs) { bs = k; best = n; } }
     if (best && s.cls.cls === 'dagger' && (best === 'heart' || best === 'throat') && !given(e, s)) return null;   /* a knife needs an opening */
     return best && bare(best);
@@ -99,7 +100,7 @@ HH.aimed16 = (() => {
   /* what the screen and the guide say of it */
   { const old = promptContext70; promptContext70 = function () { const c = old.apply(this, arguments); if (A.on && c && c.fight && c.rows) for (const r of c.rows) if (r[1] === 'Kick' && isPole(cbWeapon())) r[1] = 'Stab'; return c; }; }
   { const old = rdGuideFight; rdGuideFight = function (row) { const b = bnP; return old.apply(this, arguments) + `<h3>The shepherd's pole</h3>${row(b(7), 'Hit with the shaft. Quick blows never kill: they knock down and knock out. Hold for a strong blow.')}${row(b(2), 'Stab with the point, in place of a kick. It can kill. Hold for a strong stab.')}${row(b(0), 'Jump, or cross a gap on it.')}
-  <h3>Weak spots</h3><ol><li><b>Aim.</b> A blow or an arrow goes where you look. Look up or down while you are locked on.</li><li><b>Spots that stop.</b> Jaw: knocked out. Under the ribs: bent double. The hand with the weapon: their blow is lost. Knee or thigh: they fall, then limp. Hit them with the shaft, a club, a stone or your fists.</li><li><b>Spots that kill.</b> Heart, head, throat, belly, inner thigh: with an arrow, the point or a blade. A knife finds the heart or the throat only when they are held, staggering, turned away, or just after you stepped aside.</li><li><b>The Eagle Eye.</b> It shows where the heart beats. A clean hit in a fight opens it for a moment by itself.</li><li><b>Afterwards.</b> Whoever you only stopped wakes up, and remembers you.</li></ol>`; }; }
+  <h3>Weak spots</h3><ol><li><b>Aim.</b> In any fight a blow or an arrow goes where you look. Look up or down while you are locked on.</li><li><b>Spots that stop.</b> Jaw: knocked out. Under the ribs: bent double. The hand with the weapon: their blow is lost. Knee or thigh: they fall, then limp. Hit them with the shaft, a club, a stone or your fists.</li><li><b>Spots that kill.</b> Heart, head, throat, belly, inner thigh: with an arrow, the point or a blade. A knife finds the heart or the throat only when they are held, staggering, turned away, or just after you stepped aside.</li><li><b>The Eagle Eye.</b> You don’t need it to hit them. It shows them and slows everybody down, so they are easier to hit. A clean hit in a fight opens it for a moment by itself.</li><li><b>Afterwards.</b> Whoever you only stopped wakes up, and remembers you.</li></ol>`; }; }
   return Object.assign(A, { spot, POINT, SHAFT, BLUNT, SHARP, view: V, point: G16 ? point : null });
 })();
 /* ===================== [AIMED BLOWS 16] END ===================== */
