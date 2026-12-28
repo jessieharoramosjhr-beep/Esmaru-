@@ -1,0 +1,129 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   FISTS OF THEIR TIME",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Fists of their time",
+   "sections": [
+    [
+     "What Jessie asked",
+     "28 December 2026: \"Fix the punching, my punches tend to be crooked lol so improve my performance lol while keeping in mind they didn't have the fighting techniques of today.\" And, watching a fight: \"Why do they step back like that they look they are dancing sensually lmao\"."
+    ],
+    [
+     "What was wrong",
+     "The fists went to fixed points in front of the body, not at anybody: a straight could land 20 degrees off the face, and a haymaker could stop 40 cm short, at the shoulder. Everybody stood like a boxer of the 1900s: crouched, side on, fists at the chin. In the guard they bobbed on the knees and rolled the hips from side to side; a dodge was a low dip with the hips rolling; and a man who was hit was carried back over feet that stayed put, legs opening into a split. Together, that was the dance."
+    ],
+    [
+     "How people fought then",
+     "Around 1400, fighting without weapons was mostly taking hold and throwing, with blows mixed in (Fiore dei Liberi, c. 1409). An art of the fist came three centuries later, and the boxer's tight guard later still, with gloves. On the islands, the islanders' wrestling is older than the conquest."
+    ],
+    [
+     "What people do now",
+     "They stand up, knees soft, both hands out in front at the chest, ready to shove or take hold. They swing with the shoulder and the trunk and a short step, and the fist goes where they are looking: on the face. Untrained is not crooked. In the guard they hold still, breathe and watch. Hit hard, they take a quick step back to catch themselves, the foot behind first. To get out of the way they pull the head and chest back and step away; nobody ducks and weaves like a boxer."
+    ],
+    [
+     "Still to come",
+     "The islanders' own way of fighting (taking hold, throwing, sticks and stones) and the Castilians' grappling are a fuller step, proposed on the work sheet."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "A fight of 1490, not a boxing match",
+   "sections": [
+    [
+     "Stance",
+     "Upright, knees soft, weight a little forward; feet a short pace apart, the back heel down; both hands out in front at chest height, the front one open enough to take hold. No crouch, no fists at the chin, no bouncing."
+    ],
+    [
+     "The blow",
+     "Shoulder and trunk go with the arm; the fist lands on the face (or the belly, or under the chin), knuckles first, the wrist in line, the elbow under the arm on a straight blow. The haymaker swings wide with the elbow up."
+    ],
+    [
+     "The guard between blows",
+     "Still. A breath, the chest a little forward and back, the eyes on the other one. Hips level."
+    ],
+    [
+     "Hit, and getting out of the way",
+     "Hit hard: the head goes first, then the chest, and a foot steps back under them, the foot behind first; the feet never stay while the hips go on. A foot in the air is carried level, not pointed. Getting out of the way: chest and head back and turned away, knees a little soft, a step out of reach. No ducking low, no rolling hips."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Fists land where you look",
+   "sections": [
+    [
+     "Controls",
+     "Unchanged: RT tapped is a straight blow from either hand, RT held a haymaker, X a kick."
+    ],
+    [
+     "What changes",
+     "Your fist goes to the face of the one you are locked on to, a man or a shorter woman. Theirs comes at yours. How hard and how far is unchanged."
+    ],
+    [
+     "Reading them",
+     "Nobody bounces any more: a body that moves in a fight is stepping in or out, so the movement itself is the warning."
+    ],
+    [
+     "Dodging",
+     "Unchanged on the pad. The body now leans back and steps away instead of ducking low, which reads as of the time; how long it takes and what it avoids are unchanged."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Aimed fists, a guard of 1490, no bounce",
+   "sections": [
+    [
+     "Aim",
+     "055zzzzzz9: each drawn body leaves where its face and belly are (MARK, drawHumanMesh:after); the striking fist bends its path toward the one it is thrown at from the start of the strike (target, toward, in solve), at most 42 cm off its written path, nobody behind or beyond 1.25 m."
+    ],
+    [
+     "Guard and step",
+     "GUARD upright and less side on, hands out at the chest, back heel down; feet 44 cm apart, not 60; the step into a blow two thirds as long and less drive off the back foot (soften). Elbow under the arm on the straights. Your own guard lower and further out."
+    ],
+    [
+     "Bounce",
+     "039's an119Bounce (knees twice a second, hips rolling once a second) is wrapped: soft still knees, a breath, no roll."
+    ],
+    [
+     "Feet when hit, and the dodge",
+     "Knocked back (back/backTick), the foot behind now steps at once and the front one follows, each to where the body will be (pushed, in footwork). In the hit and stagger states nobody placed the feet before, so the old planting held them while the body slid: they get feet now, legs only (blows16/struck-feet). A foot in the air is level. The dodge (039's slip clip) is replaced by a lean back and away on top of the guard, which steps the feet (lean). Research: Maki and McIlroy 1997 on the change-in-support step."
+    ],
+    [
+     "Standing up, and the foot after a haymaker",
+     "Under the guard lay the first fight pose (006, after Red Dead), hips 7 cm down and bobbing: trunk now lifts the hips to 2 cm under standing (not for long clips). After a haymaker the front foot waited until it was 13 cm off, the leg could not reach and the solver raised the heel (30 cm up, toes pointed): it now comes back with the blow's step (out). Moving feet aim where the body will be (velocity lead)."
+    ],
+    [
+     "Tests",
+     "tests/straight-fists.cjs measures the aim, elbow, wrist, stance, the guard's roll and the step back, on a man and a woman; BEFORE=1 only measures. Pictures and numbers: qa/straight-fists/. Research: docs/research/movement/fists-of-their-time.md."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+   "title": "Fists of their time, photographed on the controller",
+   "fixes": [],
+   "images": [
+    [
+     "qa/straight-fists/stand-ready.jpg",
+     "Standing ready: upright, hands out in front."
+    ],
+    [
+     "qa/straight-fists/man-straight.jpg",
+     "A straight, on the face."
+    ],
+    [
+     "qa/straight-fists/man-haymaker.jpg",
+     "A haymaker, on the face, not the shoulder."
+    ],
+    [
+     "qa/straight-fists/step-back.jpg",
+     "Taking a haymaker and stepping back, from the side."
+    ],
+    [
+     "qa/straight-fists/live-haymaker.jpg",
+     "A haymaker seen from the side in the live game: he reels with his feet under him; your feet stay flat."
+    ]
+   ]
+  }
+ }
+}
