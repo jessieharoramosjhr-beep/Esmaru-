@@ -95,6 +95,17 @@ module.exports={STORY:{home:{...TOLD},alone:{fold:'kept',warning:'silent'},shore
     /* and if she was only covered, that evening beside her */
     const k2=KIT(X);await k2.kneel(false);const e=await G("(()=>{const x=HH.lastLine16.args,s=x.ctx.story;s.home16=undefined;s.grave16=undefined;s.strand='cape';s.strandWith='leaves';s.strandSide=1;s.strandSong=true;s.talk16.asks.aulinai='yes';return HH.goingHome16.evening({...x,mum:0})})()");ok(e===true,'Asha finds her on the beach that evening too');
     await k2.scene('asha',L.map(l=>[l[0],l[1],l[2].replace('asha-','beach-'),l[3]]));for(let i=0;i<4&&(await X.said())[2].length;i++){await wait(500);await X.press(pad.A);await wait(500)}ok(await X.free(),'and the day goes on');await k.clean()},
+  /* the morning after: the men are at the spring, and one of them has a red sleeve sewn up with the wrong thread */
+  async sleeve(X){
+    const{J,G,wait,shot,ok}=X;
+    const go=(age,d)=>J(`(()=>{const l=HH.lisunaDays.live(),s=l.story,w=s.prep16.water,L=l.L,road=HH.shore18.state().route;let e=road.length-1;while(e>0&&Math.hypot(road[e].x-L.spring.x,road[e].z-L.spring.z)>.8)e--;const k=Object.keys(w||{}).pop();if(!k)return null;w[k].age=${age};w[k].grace=60;const m=road[e-4],n=road[e-2],vx=n.x-m.x,vz=n.z-m.z,q=Math.hypot(vx,vz)||1;for(const[a,b]of[[-vz/q,vx/q],[vz/q,-vx/q],[vx/q,vz/q]]){const x=m.x+a*${d},z=m.z+b*${d},y=groundY(Math.floor(x),Math.floor(z))+1.02;if(Math.abs(y-m.y)<1.6){P.x=x;P.z=z;P.y=y;P.vx=P.vy=P.vz=0;P.yaw=Math.atan2(-(m.x-x),-(m.z-z));P.pitch=-.12;return[m.x,m.z]}}return null})()`);
+    const by=(side,r,up)=>J(`(()=>{const c=C117.cast.find(c=>c.who==='Gil');if(!c)return null;const a=c.yaw+${side},x=c.x-Math.sin(a)*${r},z=c.z-Math.cos(a)*${r};P.x=x;P.z=z;P.y=groundY(Math.floor(x),Math.floor(z))+1.02;P.vx=P.vy=P.vz=0;P.yaw=Math.atan2(-(c.x-x),-(c.z-z));P.pitch=${up};return Array.isArray(c.held)&&c.held.some(h=>h.m==='redSleeve16')&&h117(c)})()`);
+    await G("(window.h117=c=>C117.cast.filter(a=>a!==c&&Array.isArray(a.held)&&a.held.some(h=>h.m==='redSleeve16')).length===0,HH.lisunaDays.live().story.strandCloth=false,1)");
+    ok(await go(26,2.6),'the men rest at the spring in the morning');await wait(1200);await shot('sleeve-1-at-the-spring',2);
+    ok(await by(1.3,1.15,-.75)===true,'Gil wears it, and nobody else');await wait(700);await shot('sleeve-2-the-wrong-thread',3);
+    await by(.7,3.2,-.2);await wait(900);await shot('sleeve-3-from-a-little-way',2);ok(await J('HH.redSleeve16.seen')===0,'without the strip in her belt it is only a sleeve');
+    await G('(HH.lisunaDays.live().story.strandCloth=true,1)');for(let i=0;i<8&&await J('HH.redSleeve16.k')<.9;i++){await go(26,2.6);await by(.7,3.2,-.6);await wait(400);await shot('sleeve-4-her-hand',1)}
+    const r=await J("(()=>{const u=c117Dna('Lisuna').dna.uid,e=HH.reach16.each().find(e=>e[0]===u);return[HH.redSleeve16.seen,HH.redSleeve16.k,e?e[2][0]:9]})()");ok(r[0]===1&&r[1]>.8,'with it, her hand goes to her belt, once: '+r[1].toFixed(2));ok(r[2]<.06,'and gets there: '+(r[2]*100).toFixed(1)+' cm off')},
   /* the game closed at every stage, and opened again: the save alone brings her back there */
   async save(X){
     const{J,G,wait,shot,ok,st}=X,k=KIT(X);await k.kneel(true);

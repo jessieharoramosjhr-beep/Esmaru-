@@ -8,8 +8,9 @@ unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HA
 Work sheet row 59. Branch `claude/magical-goldberg-t1gneo`. Jessie, 28 Dec: "You pick what you think is best for both, and begin, make a song to convey the emotion", then "Send me the music for approval before it's pushed to main". **So nothing of this branch goes to `main` before Jessie has said yes to the song and to one of its two mixes.**
 - **What it does and where it comes from:** [GOING-HOME.md](GOING-HOME.md). The song: [LAST-LINE-SONG.md](LAST-LINE-SONG.md); the game plays the mix without her voice (`G.voice = false` in `055zzzzzzz3`) until Jessie chooses.
 - **Files:** `055zzzzzzz3-going-home.js` (the shared part), `055zzzzzzz4-going-home-played.js` (each scene), `tests/going-home.cjs` with its parts.
-- **Tests:** PART=home, alone, shore, asha, save all pass on the virtual pad, island 36366325; pictures in `qa/going-home`, looked at. Not played on a real phone or a real pad, and nobody has listened to the song in the game.
-- **Not built:** the other half of the clue: the red wool is in Aulinai's shut hand, but the sleeve it was torn from is not mended or missing on Gil from the third day; and Lisuna's hoarse voice that evening.
+- **Tests:** PART=home, alone, shore, asha, save, sleeve all pass on the virtual pad, island 36366325; pictures in `qa/going-home`, looked at. Not played on a real phone or a real pad, and nobody has listened to the song in the game.
+- **The clue's other half:** `055zzzzzzz5-red-sleeve.js`: Gil's left sleeve, sewn up with the wrong thread, on the mornings he comes for water; Lisuna's hand goes to the strip in her belt (PART=sleeve).
+- **Not built:** Lisuna's hoarse voice that evening.
 - **Good to know:** a scene on the black sand at dusk is nearly black without a light of its own; Asha's lamp (`aulin`) is that light. `M.swept` in ROOTED16 (055zzzzzs) keeps a round patch free of plants for a scene. The stone skin (055zzzzz1) goes by the mesh's name: begin it with `rock82`.
 
 ## Daylight photorealism, 28 Dec: GRASS BUILT (1.14.23), skin and hair PAUSED on a side branch

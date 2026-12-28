@@ -10,7 +10,7 @@
      her hand       if she has the strip in her belt and can see him from close by, her left hand goes to it, and stays there for a breath or two. Once a morning.
    Nobody says anything about it, no lens turns to it, and nothing on the screen points at it.
 
-   Research (docs/GOING-HOME.md): [S] late in the 1400s men's sleeves were often a piece of their own, laced to the doublet. [G] That a sailor of this ship has a red one,
+   Research (docs/GOING-HOME.md): [S] by the end of the 1400s a man's sleeves could be a piece of their own, that came off the doublet. [G] That a sailor of this ship has a red one,
    and that he sewed it up himself. No source was found for what these crews wore.
    Cost: one small mesh, only when he is drawn. Saves: nothing new is kept. */
 (() => {
@@ -26,19 +26,21 @@
     const e = at((SEAM + .13) / T, .80, .002); mbCyl(d, e, [e[0] - .004, e[1] - .017, e[2] - .008], .0011, .0008, 4, [.68, .60, .45]);
   };
   /* her hand: to the strip in her belt, when she has it and he is there in front of her */
-  const A16 = { day: null, k: 0, t: -1, last: 0 };
+  const A16 = { day: null, t: -1, last: 0, chk: 0 };
   function near() { for (const a of C117.cast) if (a.who === 'Gil') { const dx = a.x - P.x, dz = a.z - P.z, d = Math.hypot(dx, dz); if (d > 1.5 && d < 11 && (-Math.sin(P.yaw) * dx - Math.cos(P.yaw) * dz) / d > .62 && lawLOS(P.x, P.y + 1.2, P.z, a.x, a.y + 1, a.z)) return true; } return false; }
-  HH.on('poseBones:pose', function (A, D, dn, o) {
-    if (!G.on || !A || !o || !dn || dn.castId !== 'orig.lisuna' || o.fight || o.pose117) return; const l = days(), s = l && l.story; if (!s || !s.strandCloth) return;
-    const now = performance.now() * .001, dt = Math.min(.1, now - A16.last); A16.last = now; if (A16.t < 0) { if (A16.day === s.prep16 || now - (A16.chk || 0) < .5) return; A16.chk = now; if (!near()) return; A16.t = 0; A16.day = s.prep16; G.seen++; }
-    A16.t += dt; const u = Math.min(1, A16.t / .8), v = Math.max(0, Math.min(1, (A16.t - 4.2) / 1.1)), k = u * u * (3 - 2 * u) * (1 - v * v * (3 - 2 * v)); G.k = k; if (v >= 1) { A16.t = -1; return; }
-    A.la = mix(A.la || 0, .16, k); A.lf = mix(A.lf || 0, 1.62, k); A.lz = mix(A.lz || 0, -.46, k); A.H1[0] = (A.H1[0] || 0) - .10 * k;
-  }, { id: 'claudeA/redsleeve16:hand', owner: 'claudeA', order: 99490 });
+  const TOUCH = { roll: .9, out: .5, wrist: -.3 };
+  /* the palm is put there by REACH16 (055zzzzzzj): just left of the knot of her belt, a hand's breadth in front of her */
+  function hand(me) {
+    const l = days(), s = l && l.story; if (!s || !s.strandCloth || me.pose) return; const now = performance.now() * .001, dt = Math.min(.1, now - A16.last); A16.last = now;
+    if (A16.t < 0) { if (A16.day === s.prep16 || now - A16.chk < .5) return; A16.chk = now; if (!near()) return; A16.t = 0; A16.day = s.prep16; G.seen++; }
+    A16.t += dt; const u = Math.min(1, A16.t / .9), v = Math.max(0, Math.min(1, (A16.t - 4.6) / 1.2)), k = u * u * (3 - 2 * u) * (1 - v * v * (3 - 2 * v)); G.k = k; if (v >= 1) { A16.t = -1; return; }
+    const c = Math.cos(me.yaw), n = Math.sin(me.yaw), R = HH.reach16; R.hand(me.dna, 0, me.x - n * .20 - c * .07, me.y + (me.hh || 1.6) * .635, me.z - c * .20 + n * .07, k, TOUCH); R.fingers(me.dna, 0, 'open', 'half', k);
+  }
   const SLEEVE = { m: 'redSleeve16', bone: 18 }, WITH = [null, SLEEVE], ONLY = [SLEEVE];
   const days = () => { try { return HH.lisunaDays?.live?.() || null; } catch (_) { return null; } };
   G.hand = A16;
   const draw = c117DrawActors; c117DrawActors = function () {
-    if (G.on && C117.cast.length && days()) for (const a of C117.cast) if (a.who === 'Gil' && a.held !== WITH && a.held !== ONLY) { if (Array.isArray(a.held)) { if (!a.held.includes(SLEEVE)) a.held.push(SLEEVE); } else if (a.held) { WITH[0] = a.held; a.held = WITH; } else a.held = ONLY; }
+    if (G.on && C117.cast.length && days()) for (const a of C117.cast) if (a.who === 'Lisuna') hand(a); else if (a.who === 'Gil' && a.held !== WITH && a.held !== ONLY) { if (Array.isArray(a.held)) { if (!a.held.includes(SLEEVE)) a.held.push(SLEEVE); } else if (a.held) { WITH[0] = a.held; a.held = WITH; } else a.held = ONLY; }
     return draw.apply(this, arguments);
   };
 })();

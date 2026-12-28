@@ -32,6 +32,11 @@ already sang can say so: “I already did, Asha.”
 ## From the real world
 [S] = found in a source. [G] = our own step from it. The first two groups were read as search summaries; the pages themselves were not opened.
 
+- **The sleeve.** Gil's left sleeve, from the elbow down, is red wool with a strip gone out of it and the hole pulled shut with pale thread. It is the strip from Aulinai's shut hand. He wears it on the
+  mornings he comes for water, whether Lisuna ever found her or not. If she has the strip, her hand goes to her belt when she sees him. Nobody says anything and no lens turns to it (`055zzzzzzz5-red-sleeve.js`).
+  [S] Men's doublets had sleeves that came off by the end of the 1400s ([doublet](https://www.encyclopedia.com/fashion/encyclopedias-almanacs-transcripts-and-maps/doublet-0)); in Spain
+  separate sleeves were laced on already in the 1470s, there of women's dress ([FIT, 1470 to 1479](https://fashionhistory.fitnyc.edu/1470-1479/)). Both read as search summaries, not as whole pages. [G] That a sailor of this ship had one, that it was red, and that he sewed it himself.
+  Gap: no source was found for what Castilian crews of that time wore.
 - **The lamp Asha carries.** [G] *Aulin* is the Keilan word for a lamp, a kept light, and it is inside Aulinai's name. Their saying is *Aulin aa kei, talo nuveruu*: where there is a lamp,
   a person comes home ([the dictionary](languages/keilan.md)). The song ends on "I'll bring the light". So Asha brings one, a clay cup of fat with a wick, and sets it down beside her. Nobody says anything about it.
   Gap: no source was found that says how a home on these islands was lit ([VILLAGE-REALISM.md](VILLAGE-REALISM.md)).
@@ -66,4 +71,4 @@ already sang can say so: “I already did, Asha.”
 - **Cost**: some numbers, fifteen stones, a dozen people at most. Meshes of the hollow are built once for each place.
 
 ## Tests
-`PART=home|alone|shore|asha|save node tests/going-home.cjs` (virtual Xbox pad, pictures in `qa/going-home`), `node tests/lisuna-talk.cjs`, `node tests/lisuna-days.cjs`, `tests/last-line.cjs` for the beach before it.
+`PART=home|alone|shore|asha|sleeve|save node tests/going-home.cjs` (virtual Xbox pad, pictures in `qa/going-home`), `node tests/lisuna-talk.cjs`, `node tests/lisuna-days.cjs`, `tests/last-line.cjs` for the beach before it.

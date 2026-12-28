@@ -330,7 +330,7 @@ and `acted.step(seconds, beat)` let a test or a picture stand still in one. The 
 
 **The second half is in the game (28 Dec 2026):** taking her home, the wall, the stones, a grave on the beach, Asha that evening, the third answer on the long way, and what the third morning and Mateo's
 days keep of it. How it plays, what it saves and its sources: [GOING-HOME.md](GOING-HOME.md). Jessie left two questions to us ("You pick what you think is best for both, and begin"): the song keeps its last
-line, and Asha lets it go. **Still open:** the strip of red wool as a clue to Gil's sleeve, which is not built; and the new song, which waits for Jessie to hear it ([LAST-LINE-SONG.md](LAST-LINE-SONG.md)).
+line, and Asha lets it go. The strip of red wool has its other half now: Gil's sleeve, sewn up with the wrong thread (`055zzzzzzz5`). **Still open:** the new song, which waits for Jessie to hear it ([LAST-LINE-SONG.md](LAST-LINE-SONG.md)).
 
 **Measured on the story's island (seed 905357006):** the strand is about (118, 274) and the meeting hall (174, 179): about 110
 metres in a straight line.

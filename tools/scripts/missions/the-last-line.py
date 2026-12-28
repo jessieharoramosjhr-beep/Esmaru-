@@ -5,7 +5,7 @@ M.all_in = 'all recorded by Jessie (62 files, 28 December 2026), and all of them
 M.title = 'The Last Line'
 M.folder = 'lisuna/open/the-last-line'
 M.sub = 'Lisuna, from the second day, optional. If she goes back to the first strand and finds Aulinai. Playable screenplay, shot sequence and voice lines for Lisuna, Asha, Oren, Dara, Ralena and two from the village'
-M.status = '**In the game to try, all of it but the clue on Gil’s sleeve**: the beach, taking her home, the wall at Himal, the stones, burying her on the shore, and Asha (28 December, `docs/GOING-HOME.md`). **From 26 December nothing in it is narrated:** Jessie: “You should be able to see it from what they\'re doing, and then the caption should only be what they\'re saying.” Jessie, 25 December 2026: “I want when Lisuna finds Aulinai dead to be super emotional, she runs over there screaming and breaks down”.'
+M.status = '**In the game to try, all of it**: the beach, taking her home, the wall at Himal, the stones, burying her on the shore, and Asha (28 December, `docs/GOING-HOME.md`). **From 26 December nothing in it is narrated:** Jessie: “You should be able to see it from what they\'re doing, and then the caption should only be what they\'re saying.” Jessie, 25 December 2026: “I want when Lisuna finds Aulinai dead to be super emotional, she runs over there screaming and breaks down”.'
 M.intro = [
     'Nobody sends you here. Gulls are going round over the beach where the boat came in, and one of Lisuna’s own knots is caught on a rock. You go down to see. Then you see her, and you run.',
     'Scene contract. ||What Jessie decided on 25 and 26 December is marked [S]. The words under the picture are only ever words somebody is saying; everything else on these pages is something you see or hear. What is my idea is marked [P] and waits for a yes or a no: the words of the song, what its last line means, what is in her hand, and who says what at the wall.',
@@ -380,7 +380,7 @@ A draft for Jessie, 25 December 2026: "I want you to work on a script for a side
 
 **The second half** (28 December 2026, `source/main/055zzzzzzz3-going-home.js`, `055zzzzzzz4-going-home-played.js`, `docs/GOING-HOME.md`): the lift; carrying her on the stick while the weight sinks in Lisuna's arms; her mother at her head, or at the quern ("Mom."); the wall at Himal and the one who moves; the stones, carried and set by hand; a grave dug in the black sand and what one tide does to it; Asha with the jar at dusk; the third answer on the long way home ("I already did, Asha."); the third morning; and the mound Mateo can walk up to. The song is `docs/LAST-LINE-SONG.md`, and it waits for Jessie to hear it.
 
-**Not built:** the clue on Gil's sleeve (3 below), and her voice being hoarse that evening. All 62 recordings are in the game's files. The beach sounds like a beach, and her cries come back off that island's own cliffs (`docs/OPEN-AIR-SOUND.md`).
+The clue on Gil's sleeve (3 below) is built too (`055zzzzzzz5-red-sleeve.js`). **Not built:** her voice being hoarse that evening. All 62 recordings are in the game's files. The beach sounds like a beach, and her cries come back off that island's own cliffs (`docs/OPEN-AIR-SOUND.md`).
 
 ## What Jessie decided (25 December 2026)
 
@@ -406,7 +406,7 @@ A draft for Jessie, 25 December 2026: "I want you to work on a script for a side
 
 1. **The last line.** Settled, 28 December 2026. Jessie: "You pick what you think is best for both, and begin". It stays: "The field's empty. Go home. I'll bring the light." It is what Lisuna then does.
 2. **Asha.** Settled the same way. She lets it go, as written and as recorded: "That's who it's for. She isn't coming home."
-3. **What is in the hand.** A strip of red wool off Gil's sleeve. The mended sleeve then has to be on his model from the third day.
+3. **What is in the hand.** A strip of red wool off Gil's sleeve. The mended sleeve is on his arm from the morning after (28 December).
 4. **Nothing in the corner of the screen says it matters how loud you are.** The only hint is the picture of the houses, small and far up. I think that is right, and it means many players will be alone on that beach.
 5. **The same dress.** If Lisuna is wearing hers when she finds her, they are dressed alike and nobody says so. Is that right, or should Ralena say something?
 6. **At night.** One of the open times is after dark. Should the Pale hear her too? Not in the script.

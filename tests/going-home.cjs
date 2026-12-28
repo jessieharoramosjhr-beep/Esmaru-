@@ -3,6 +3,7 @@
      PART=alone  nobody came: "You don't weigh anything.", the way home to the quern, "Mom.", then both of them to Himal; nobody has a reason, and her mother kneels outside the wall
      PART=shore  buried on the black beach: a place above the tide line, dug by hand, "Here. Hold on.", her stones; too low, the sea takes the top ones and they can be put back
      PART=asha   Asha had her promise: she comes with the jar, and lets it go
+     PART=sleeve the morning after: Gil's red sleeve sewn up with the wrong thread (055zzzzzzz5), and her hand to the strip in her belt
      PART=save   the game closed on the way, at the wall and at the stones, and opened again
    node tests/going-home.cjs   Pictures: qa/going-home. Look at them. */
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright'),pad=require('./xbox-pad.cjs');
