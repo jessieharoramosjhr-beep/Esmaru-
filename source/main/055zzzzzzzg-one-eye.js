@@ -5,7 +5,7 @@
    What was wrong: there were two powers. The Eagle Eye (055zjx, L3 + R3) showed what matters and slowed nothing. Battle Focus (010; R3 with the bow, R3 held, V, FOCUS) slowed the world and marked for
    the bow, on a meter of its own.
 
-   What it does: there is one, the Eagle Eye, on L3 + R3, V and the EYE button.
+   What it does: there is one, the Eagle Eye, on L3 + R3, V, and the EYE button that comes up in a fight for a mouse.
      nobody is fighting    the world goes to half speed and the Eye lasts longest.
      in a fight            a third, a hard heart, a flash over whoever is about to strike; its time runs out twice as fast.
      either way            you look, aim and strike at your own speed; with the bow drawn, what you rest on is marked, up to five, and one loosing sends an arrow to each, which ends the Eye.
@@ -80,9 +80,8 @@ HH.oneEye16 = (() => {
   E.herSlow = 1; let hers = 0;
   E.her = function (dt) { const S16 = HH.stalkEye16, open = !!(S16 && S16.open || CB.eagle > 0), want = open ? CALM : 1; E.herSlow += (want - E.herSlow) * (1 - Math.exp(-dt * (open ? 7 : 9))); if (Math.abs(want - E.herSlow) < .006) E.herSlow = want; if (!open) hers = .7; else if ((hers -= dt) <= 0) { hers = 1.35; if (E.beat) E.beat(false); } return E.herSlow; };
 
-  /* ---------- the button on a touch screen: there was none for the Eye, and FOCUS only came up in a fight ---------- */
-  const touch = window.matchMedia && matchMedia('(pointer:coarse)');
-  { const old = focusUI; focusUI = function () { const r = old.apply(this, arguments); if (focBtn) { if (!focBtn.eye16) { focBtn.eye16 = 1; focBtn.firstChild.nodeValue = 'EYE'; focBtn.setAttribute('aria-label', 'Eagle Eye'); } if (touch && touch.matches && !PAD.on && running && !bmOn && !IN.on && !paused && !inMenu) focBtn.classList.remove('hidden'); } return r; }; }
+  /* ---------- the button that comes up in a fight (mouse and keyboard; a phone is played with a controller) ---------- */
+  { const old = focusUI; focusUI = function () { const r = old.apply(this, arguments); if (focBtn && !focBtn.eye16) { focBtn.eye16 = 1; focBtn.firstChild.nodeValue = 'EYE'; focBtn.setAttribute('aria-label', 'Eagle Eye'); } return r; }; }
   return Object.assign(E, { close, lend, threat });
 })();
 /* ===================== [ONE EYE 16] END ===================== */

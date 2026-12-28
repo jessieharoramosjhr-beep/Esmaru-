@@ -161,7 +161,7 @@ Plan and task handoff. Written 28 December 2026, task 63 in [the tracker](unfini
 
 ## 7. What is built
 **In the game (28 December), steps 1 to 3:**
-- **One Eye** (`055zzzzzzzg`, `HH.oneEye16`): Battle Focus is gone as a thing of its own. L3 + R3, V, or the EYE button on a touch screen. Half speed in calm, a third when somebody attacks, and back by itself 2.5 s after the last sign of the fight. 14 s at the start and 2 s more with each level; a fight spends them twice as fast. One store of focus, the third ring. In an old save the fuller of its two stores is kept.
+- **One Eye** (`055zzzzzzzg`, `HH.oneEye16`): Battle Focus is gone as a thing of its own. L3 + R3, V, or the EYE button that comes up in a fight for a mouse (on a phone the game is played with a controller). Half speed in calm, a third when somebody attacks, and back by itself 2.5 s after the last sign of the fight. 14 s at the start and 2 s more with each level; a fight spends them twice as fast. One store of focus, the third ring. In an old save the fuller of its two stores is kept.
 - **The slowed sound** (`055zzzzzzzh`, `HH.eyeSound16`), clip 1's numbers. The island runs as slow as the world and goes dull, music falls to a fifth, speech goes at 80% from the same word, short sounds at 72% of their pitch, one breath, then the heart. A recorded voice from further off comes forward.
 - **Others' steps** (`055zzzzzzzi`, `HH.eyeClues16`): three at most, from their true side, duller behind you or through a wall.
 - **Lisuna's Eye** and her watch over the ship slow her days to half as well, with the same sound and steps.
