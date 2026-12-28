@@ -51,6 +51,62 @@ HH.bodySteps16 = (() => {
     if (READY.length) for (let i = 0; i < READY.length; i++) { const J = READY[i]; if (J.src.uid === dn.uid && J.v === dn._v && J.ok === ok && J.ab === ageBucket(age) && J.res === (HU.res || 1) && (J.src === dn || J.js === JSON.stringify(dn.out[ok]))) { READY.splice(i, 1); return J.made; } }
     return build0.apply(this, arguments);
   };
-  api.job = job; api.STOP = STOP; api.ready = J => { J.js = JSON.stringify(J.src.out[J.ok]); READY.push(J); };
+  api.job = job;
+  /* ---------- who waits for one ---------- */
+  const phone = () => S.phone1202 === true, C = HU.cache, FINE = [.48, .9, 1.3], front = [], back = [], rest = new Map(); let one = null, looked = 0, seen = null;
+  const idle = () => !api.on || !running || inMenu || HU.singleActorDetail > 0 || CAS.on || (typeof CHARLAB !== 'undefined' && CHARLAB.on) || !!(HH.warm16 && HH.warm16.busy);
+  const has = (l, dn, age, ok, eff) => { const b = HU.res; HU.res = l; try { return C.has(huKey(dn, age, ok, eff)); } finally { HU.res = b; } };
+  const detail = i => phone() ? FINE[i] : i > 1 ? Math.max(1.3, HU.res || 1) : Math.max(.3, (HU.res || 1) * HU_TIERS[2 - i]);
+  const played = dn => { try { return !!FAM.dna && FAM.dna.uid === dn.uid; } catch (_) { return true; } };
+  const same = (w, dn, ok, l) => w.dn.uid === dn.uid && w.v === dn._v && w.ok === ok && w.l === l;
+  /* a body of theirs that is there already: the plainest one that is finer, or else the finest one that is plainer */
+  function other(l, dn, age, ok, eff) { let q = 0; for (let i = 0; i < 3; i++) { const d = detail(i); if (Math.abs(d - l) < .001 || !has(d, dn, age, ok, eff)) continue; if (d > l) return d; q = d; } return q; }
+  /* somebody with a model and clothes of their own, near enough to be drawn with them (055zzz7b): of the old body only the measures are wanted, and those are let go of as points at once (055zzzzzzx) */
+  const reach = () => S.quality === 0 || (HU.res || 1) < .7 || phone() ? 26 : 46, far = e => e ? Math.hypot(e.x - camEx, e.z - camEz) : 0;
+  const model = (dn, age) => { try { const f = PEOPLEHAIR16.fileOf(dn, age); return !!f && PEOPLE16.own.has(f); } catch (_) { return false; } };
+  const measured = (dn, age, ok, eff) => !!(HH.unseen16 && HH.unseen16.has && HH.unseen16.has(dn, age, ok, eff));
+  function ask(list, dn, age, ok, eff, l, e, q) {
+    if (one && same(one, dn, ok, l)) { one.asked = now(); if (list === front) one.front = true; return; } for (const w of front) if (same(w, dn, ok, l)) { w.asked = now(); return; }
+    for (let i = 0; i < back.length; i++) if (same(back[i], dn, ok, l)) { if (list === front) { const w = back.splice(i, 1)[0]; w.asked = now(); front.push(w); } return; }
+    if (list.length < 16) list.push({ dn, v: dn._v, age, ok, eff: eff || null, l, e: e || null, measures: !!(q && q.measures), front: false, J: null, asked: now() });
+  }
+  /* asked while somebody is drawn. 0: nothing is missing, or it has to be made now. More: how finely they are drawn until the wanted body is ready. -1: not in this picture; their turn comes in a few */
+  api.instead = (dn, age, ok, eff, l, must) => {
+    if (idle() || played(dn) || has(l, dn, age, ok, eff)) return 0; const m = model(dn, age) && far(seen) < reach(); if (m && measured(dn, age, ok, eff)) return 0;
+    if (m && phone() && l > .9) { l = .9; if (has(l, dn, age, ok, eff)) return 0; }
+    const o = other(l, dn, age, ok, eff); if (o && m) return o; if (!o && must) return 0; ask(front, dn, age, ok, eff, l, null, m ? { measures: true } : null); return o || -1;
+  };
+  { const h0 = humanDraw; humanDraw = function (e) { seen = e; try { return h0.apply(this, arguments); } finally { seen = null; } };
+    const c0 = cannibalDraw; cannibalDraw = function (e) { seen = e; try { return c0.apply(this, arguments); } finally { seen = null; } };
+    const pick0 = huPick; huPick = function (dn, age, ok, eff) { const l = pick0.apply(this, arguments); if (!(l > 0) || !dn) return l; const o = api.instead(dn, age, ok, eff, l); if (!o) return l; if (o > 0) return o; HU.skipE = true; return 0; }; }
+  /* a scene on a computer draws everybody at 1.3 without asking (031); on a phone 055zzzo asks */
+  { let casting = false; const a0 = c117DrawActors; c117DrawActors = function () { const was = casting; casting = true; try { return a0.apply(this, arguments); } finally { casting = was; } };
+    const mesh0 = meshFor; meshFor = function (dn, age, ok, eff) { if (!casting || phone() || !dn) return mesh0.apply(this, arguments); const o = api.instead(dn, age, ok, eff, HU.res || 1, true); if (!(o > 0)) return mesh0.apply(this, arguments); const was = HU.res; HU.res = o; try { return mesh0.apply(this, arguments); } finally { HU.res = was; } }; }
+  /* what a scene is going to need soon (055zzzo ahead). true: it is taken care of here */
+  api.free = () => !idle(); api.take = q => { if (idle() || !q.dna || played(q.dna) || back.length > 3) return false; const ok = q.ok || 'everyday', l = q.detail || (phone() || q.measures ? .9 : 1.3); if (!has(l, q.dna, q.age, ok, q.eff) && !measured(q.dna, q.age, ok, q.eff)) ask(back, q.dna, q.age, ok, q.eff, l, null, q); return true; };
+  /* the nearest of the people round you who have none yet, seen or not: once in half a second */
+  function look(t) {
+    const R = phone() ? 46 : Math.min(60, HU.lod), rc = reach(); let b = null, bd = R;
+    for (let i = 0; i < ents.length; i++) { const e = ents[i]; if (!e || e.dead || e.hidden || !(e.v || e.type === 'cannibal')) continue; const d = far(e); if (d >= bd || rest.get(e) > t) continue;
+      const c = !e.v, dn = c ? cannibalDNA(e) : dnaOf(e), ok = c ? 'everyday' : outfitKeyFor(e), age = c ? 30 : e.v.age ?? 30, eff = ok === 'work' ? workOutfit(dn, e) : null, m = !c && model(dn, age); let need = 0;
+      if (!played(dn)) { if (m && d < rc + 8 && !measured(dn, age, ok, eff)) need = 2; else if (!m || d > rc - 3) { need = 1; for (let k = 0; k < 3 && need; k++) if (has(detail(k), dn, age, ok, eff)) need = 0; } }
+      if (!need) { rest.set(e, t + 2000); continue; } b = { e, dn, age, ok, eff, need }; bd = d; }
+    if (rest.size > 300) rest.clear(); if (!b) return; rest.set(b.e, t + 1500); ask(back, b.dn, b.age, b.ok, b.eff, b.need > 1 && phone() ? .9 : detail(0), b.e, b.need > 1 ? { measures: true } : null);
+  }
+  function hand(w) {   /* into the list, by the way every body goes */
+    const J = w.J, ab = gl.getParameter(gl.ARRAY_BUFFER_BINDING), was = HU.res, o = HU.singleActorDetail; J.js = JSON.stringify(J.src.out[J.ok]); READY.push(J); HU.res = w.l; if (phone()) HU.singleActorDetail = w.l;
+    try { if (w.measures && HH.unseen16) HH.unseen16.measure(w.dn, w.age, w.ok, w.eff); else meshFor(w.dn, w.age, w.ok, w.eff); } finally { HU.res = was; HU.singleActorDetail = o; READY.length = 0; gl.bindBuffer(gl.ARRAY_BUFFER, ab); }
+    api.jobs++;
+  }
+  HH.on('render:before', function () {
+    if (idle()) { if (one || front.length || back.length) { one = null; front.length = back.length = 0; } return; } const t = now();
+    if (t - looked > 500 && !back.length) { looked = t; try { look(t); } catch (x) { api.err = String(x && x.stack || x).slice(0, 300); } }
+    while (front.length && t - front[0].asked > 1500) front.shift();   /* gone from the picture before their turn came */
+    if (front.length && !(one && one.front)) { if (one) back.unshift(one); one = front.shift(); one.front = true; } else if (!one && back.length) one = back.shift();
+    const w = one; if (!w) return; if (w.dn._v !== w.v || w.e && (w.e.dead || w.e.hidden)) { one = null; api.dropped++; return; }
+    try { if (!w.J) { if (has(w.l, w.dn, w.age, w.ok, w.eff) && !w.measures) { one = null; return; } w.J = job(w.dn, w.age, w.ok, w.eff, w.l); }
+      if (w.J.made) { one = null; hand(w); } else w.J.step(t + api.ms); } catch (x) { api.err = String(x && x.stack || x).slice(0, 300); one = null; }
+  }, { id: 'render@bodysteps16', owner: 'claudeA', order: 9, stage: 'render#light116' });
+  api.state = () => ({ on: api.on, jobs: api.jobs, slices: api.slices, worst: +api.worst.toFixed(1), worstAt: api.worstAt, dropped: api.dropped, front: front.length, back: back.length, now: one && [one.dn.uid, one.l, one.J && one.J.n], err: api.err });
   return api;
 })();

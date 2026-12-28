@@ -57,6 +57,7 @@ HH.unseen16 = (() => {
   }
   const built = (dn, age, ok, eff) => { const was = HU.measure16; HU.measure16 = true; try { return mesh0(dn, age, ok, eff); } finally { HU.measure16 = was; } };   /* on a phone the plainer body is measured (055zzzo) */
   /* the measures of somebody who is about to come into a scene, taken beforehand (055zzzo ahead). Whether their model really covers them is seen when they are drawn */
+  api.has = (dn, age, ok, eff) => !!find(dn, age, ok, eff);
   api.measure = (dn, age, ok, eff) => { if (!api.on || !dn || LEFT.has(dn.uid) || played(dn) || find(dn, age, ok, eff)) return false; const m = built(dn, age, ok, eff); if (!m || !m.D || !m.n || !mine(m)) return false; keep(dn, age, ok, eff, m); free(dn.uid); return true; };
   const mesh0 = meshFor; meshFor = function (dn, age, ok, eff) {
     if (!api.on || !dn || LEFT.has(dn.uid) || played(dn)) return mesh0.apply(this, arguments);
