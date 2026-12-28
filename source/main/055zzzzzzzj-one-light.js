@@ -35,12 +35,15 @@ const ONELIGHT16 = (() => {
     f *= 1 - .38 * leaf; const R = HH.rooms16; if (R && R.within) { const k = R.within(x, y, z); if (k < .995) { o.k = k; o.warm = R.warm || 0; f = k * (1 - (1 - f) * sm((k - .55) / .45)); } }
     o.f = f; return o; };
   /* her own hands: once a picture, and eased over a fifth of a second, for they are close and stay in view while she turns a corner */
-  const OWN = { f: 1, k: 1, warm: 0, sc: [1, 1, 1], lvl: 1, amb: .3, sunF: 1, bl: 0 }, WARM = [1, .60, .33]; let last = 0;
+  const OWN = { f: 1, k: 1, warm: 0, bl: 0 }, WARM = [1, .60, .33]; let last = 0;
   api.own = function () {
     const now = performance.now(); if (now === last) return OWN; const dt = (now - last) / 1000, c = last && dt >= 0 && dt < .5 ? 1 - Math.exp(-dt / .12) : 1, q = api.at(P.x, P.y, P.z); last = now; OWN.f += (q.f - OWN.f) * c; OWN.k += (q.k - OWN.k) * c; OWN.warm += (q.warm - OWN.warm) * c;
     OWN.bl += (blight[IDX(clamp(Math.floor(P.x), 0, SX - 1), clamp(Math.floor(P.y + 1), 0, SY - 1), clamp(Math.floor(P.z), 0, SZ - 1))] / 10 - OWN.bl) * c; return OWN; };   /* bl: the fires and lamps that reach her square, as everybody round her has it. Without it the sleeve was black before a fire */
   /* the same, as the light a drawing of somebody asks for (WEAR16.draw's L): sky, level, floor */
-  api.lamp = function (sk, amb, vis) { const o = api.own(); o.lvl = sk.lvl; o.amb = amb * o.k; o.sunF = o.f + (1 - o.f) * cl(vis || 0, 0, 1); const w = o.warm / Math.max(.02, o.lvl * o.sunF); for (let i = 0; i < 3; i++) o.sc[i] = sk.sc[i] + WARM[i] * w; return o; };
+  const LAMP = { sc: [1, 1, 1], lvl: 1, amb: .3, sunF: 1, bl: 0 };
+  api.lamp = function (sk, amb, vis) {
+    const o = api.own(), L = LAMP; L.sunF = o.f + (1 - o.f) * cl(vis || 0, 0, 1); const g = 1 + .5 * (1 - cl(sk.lvl * L.sunF, 0, 1));   /* a sewn cloth takes little light harder than her hand's own drawing does: beside a hand that could be made out by the fire the cuff was too dim by half and brown wool black. In full day it is 1 [G], set by hand, cuff and wool side by side, by day and by the fire */
+    L.lvl = sk.lvl * g; L.amb = amb * o.k * g; L.bl = o.bl * g; const w = o.warm / Math.max(.02, sk.lvl * L.sunF); for (let i = 0; i < 3; i++) L.sc[i] = sk.sc[i] + WARM[i] * w; return L; };
   /* everybody who walks the island. The room takes its share off their light itself (055zzzzzzh), so it is not taken twice */
   { const old = drawHumanoid63; drawHumanoid63 = function (e, mvf, fadeA, sunF, bl) { if (!api.on || api.err) return old.apply(this, arguments); let f = sunF; try { const q = api.at(e.x, e.y, e.z, 1); f = q.k < .995 ? Math.min(1, q.f / Math.max(.05, q.k)) : q.f; } catch (x) { api.err = String(x && x.stack || x).slice(0, 300); } return old.call(this, e, mvf, fadeA, f, bl); }; }
   return api;
