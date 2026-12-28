@@ -25,7 +25,7 @@
 | [validation/pwa.json](../../../validation/pwa.json) | 227 |
 | [validation/save-controller.json](../../../validation/save-controller.json) | 587 |
 | [validation/sfx-smoke.log](../../../validation/sfx-smoke.log) | 269 |
-| [validation/sfx.json](../../../validation/sfx.json) | 376 |
+| [validation/sfx.json](../../../validation/sfx.json) | 377 |
 | [validation/sisters-performances.json](../../../validation/sisters-performances.json) | 2130 |
 | [validation/sisters-story.json](../../../validation/sisters-story.json) | 1234 |
 | [validation/sites-crowds-controller.json](../../../validation/sites-crowds-controller.json) | 1430 |
