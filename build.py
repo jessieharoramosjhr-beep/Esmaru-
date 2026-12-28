@@ -5,11 +5,12 @@
 
 Needs esbuild: put it on PATH (npm i -g esbuild) or set ESBUILD to its path.
 Run:  python build.py
-      python build.py --release 1.10.2   also gives this build a new version tag. Do this for every change you
-                                         publish: installed copies only update when the tag changes.
+      python build.py --release 1.10.2   also gives this build its version tag: the version, and the time if the game has
+                                         changed since the last tag. Do this for every change you publish, before you
+                                         commit: installed copies only update when the tag changes.
 """
 from pathlib import Path
-import subprocess, os, shutil, sys, re, time
+import subprocess, os, shutil, sys, re, json, hashlib, datetime
 
 B = Path(__file__).parent
 D = B / 'game'
@@ -20,15 +21,35 @@ if not e:
 # 0. Optional: stamp a new build tag everywhere it appears (index.html, sw.js, the main source).
 if '--release' in sys.argv:
     version = sys.argv[sys.argv.index('--release') + 1]
-    old = re.search(r"const BUILD = '(esmaru-[^']+)'", (D / 'sw.js').read_text(encoding='utf-8')).group(1)
-    new = 'esmaru-' + version + '-' + time.strftime('%Y%m%d%H%M')
+    worker = (D / 'sw.js').read_text(encoding='utf-8')
+    old = re.search(r"const BUILD = '(esmaru-[^']+)'", worker).group(1)
+    # The tag is the version and the time it was made, and it changes only when the game does. Every push to main publishes
+    # again, tracker notes included, and a new tag each time made phones fetch the game anew (28 Dec 2026). So a fingerprint
+    # of the content is kept beside the tag (PRINT in sw.js): the same content keeps the tag, and the title screen goes on
+    # telling when this game was really made.
+    tagged = re.compile(r"(esmaru-v?)[\d.]+-\d{12}|(const PRINT = ')[0-9a-f]*")
+    made = {D / m.name for m in (B / 'source').glob('*.js')} | {D / 'soundtrack' / m.name for m in (B / 'source/soundtrack').glob('*.js')}
+    made |= {D / 'hollow-hearth.js', D / 'files.json'}   # written by this script, out of the sources
+    print_ = hashlib.sha256(version.encode())
+    for f in [*sorted(q for q in (B / 'source').rglob('*.js') if q.is_file()), *sorted(q for q in D.rglob('*') if q.is_file())]:
+        if f in made or f.name.startswith('.'):
+            continue
+        data = f.read_bytes()
+        if f.suffix in ('.js', '.html'):
+            data = tagged.sub(lambda m: (m.group(1) or m.group(2)) + 'TAG', data.decode('utf-8')).encode('utf-8')
+        print_.update(f.relative_to(B).as_posix().encode() + b'\0' + hashlib.sha256(data).digest())
+    print_ = print_.hexdigest()[:16]
+    same = f"const PRINT = '{print_}'" in worker and old.startswith(f'esmaru-{version}-')
+    new = old if same else 'esmaru-' + version + '-' + datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d%H%M')
     olds, news = old[len('esmaru-'):], new[len('esmaru-'):]
     for f in [D / 'index.html', D / 'sw.js', *sorted((B / 'source/main').glob('*.js'))]:
         text = f.read_text(encoding='utf-8')
         changed = text.replace('esmaru-v' + olds, 'esmaru-v' + news).replace('esmaru-' + olds, 'esmaru-' + news)
+        if f.name == 'sw.js':
+            changed = re.sub(r"const PRINT = '[0-9a-f]*'", f"const PRINT = '{print_}'", changed)
         if changed != text:
             f.write_text(changed, encoding='utf-8', newline='')
-    print(f'Build tag {old} -> {new}')
+    print(f'Build tag {old} -> {new}' if not same else f'Build tag {old} stays: nothing in the game has changed')
 
 # 1. Join the main pieces in order into one readable script.
 parts = sorted((B / 'source/main').glob('*.js'))
@@ -68,6 +89,18 @@ for module in (B / 'source/soundtrack').glob('*.js'):
     subprocess.run([e, str(module), '--minify-whitespace', '--legal-comments=none',
                     '--charset=utf8', '--log-level=error',
                     '--outfile=' + str(D / 'soundtrack' / module.name)], check=True)
+
+# 5. The list the offline copy goes by (game/sw.js): every file of this build, a fingerprint of its content and its size.
+#    After everything else is written: a file whose fingerprint is not the listed one is never kept.
+build = re.search(r"const BUILD = '(esmaru-[^']+)'", (D / 'sw.js').read_text(encoding='utf-8')).group(1)
+files = {}
+for q in sorted(D.rglob('*')):
+    rel = q.relative_to(D).as_posix()
+    if q.is_file() and rel not in ('sw.js', 'files.json') and not q.name.startswith('.'):
+        data = q.read_bytes()
+        files[rel] = [hashlib.sha1(data).hexdigest()[:16], len(data)]
+(D / 'files.json').write_text(json.dumps({'build': build, 'files': files}, separators=(',', ':')), encoding='utf-8')
+print(f'Listed {len(files)} files, {sum(f[1] for f in files.values()) / 1048576:.0f} MB, in game/files.json.')
 
 # 3. Story poses live in one shared table (C117_POSE), so a second one of the same name silently replaces the first, in the
 #    older scene too. That happened eight times before 23 Dec 2026. Say so; give the newer pose another name.

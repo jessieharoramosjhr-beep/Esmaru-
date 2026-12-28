@@ -1,8 +1,9 @@
 /* Title on an iPhone: the way Jessie plays, from the Home Screen app.
    iPhone 13 landscape (844x390, touch, mobile), the live title world ON (the default), the service worker ON.
    1. First visit: the offline copy installs. Then a second launch runs under it, as the Home Screen app does.
-   2. A deploy lands (the server's sw.js gets a new build tag) while the title is up, and the new worker
-      installs and takes over in the background while the player taps The Story.
+   2. A deploy lands (the server's page, script, worker and file list get a new build tag) while the title is up, and
+      the new worker installs and takes over in the background while the player taps The Story. The game in hand goes on
+      as it was and its copy stays whole; the new build is taken at the next launch (tests/offline-copy.cjs).
    3. Checks: the menu offers The Story and no old Dark Path / First Light buttons; the title camera never sits
       inside a tree (the dragon tree filled the screen in Jessie's IMG_2659); tapping The Story reaches the opening
       (#secondKnock), Skip goes on, and the game ends up running, not back on the title.
@@ -12,14 +13,17 @@ const { chromium, devices } = require('playwright');
 const ROOT = path.join(__dirname, '..', 'game'), QA = path.join(__dirname, '..', 'qa', 'title-iphone');
 fs.mkdirSync(QA, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4', '.css': 'text/css', '.bin': 'application/octet-stream' };
-let deployed = '';   /* set to a suffix: the server now hands out a "newer" sw.js, as after a Pages deploy */
+let deployed = '';   /* set to a suffix: the server now hands out a newer build, as after a Pages deploy */
+const LIST = JSON.parse(fs.readFileSync(path.join(ROOT, 'files.json'))), sha = b => require('crypto').createHash('sha1').update(b).digest('hex').slice(0, 16);   /* game/files.json is made by build.py */
+const newer = (p, b) => /^\/(index\.html|hollow-hearth\.js|sw\.js)$/.test(p) ? Buffer.from(String(b).split(LIST.build).join(LIST.build + deployed)) : b;
+function newerList() { const L = { build: LIST.build + deployed, files: { ...LIST.files } }; for (const f of ['index.html', 'hollow-hearth.js']) { const b = newer('/' + f, fs.readFileSync(path.join(ROOT, f))); L.files[f] = [sha(b), b.length]; } return Buffer.from(JSON.stringify(L)); }
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html';
   const f = path.join(ROOT, path.normalize(p)); if (!f.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
   fs.readFile(f, (err, data) => {
     if (err) { res.writeHead(404); return res.end(); }
     if (p === '/sw.js' && process.env.SWFILE) data = fs.readFileSync(process.env.SWFILE);   /* SWFILE: serve another sw.js (the old one, to show the bug) */
-    if (deployed && p === '/sw.js') data = Buffer.from(String(data).replace(/const BUILD = '([^']+)'/, (m, b) => "const BUILD = '" + b + deployed + "'"));
+    if (deployed) data = p === '/files.json' ? newerList() : newer(p, data);
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }); res.end(data);
   });
 });
@@ -50,8 +54,11 @@ const fails = [], ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + m);
   const tapIn = async () => { for (let i = 0; i < 400; i++) { const st = await page.evaluate(() => { const b = document.getElementById('boot110'); return !b ? 'gone' : b.classList.contains('tap16') ? 'tap' : 'wait'; }).catch(() => 'wait'); if (st === 'gone') return; if (st === 'tap') { await page.tap('#boot110').catch(() => {}); } await page.waitForTimeout(450); } };
   const title = async () => { await tapIn(); await page.waitForFunction(() => !document.getElementById('boot110') && /The Story/.test(document.body.innerText), null, { timeout: 180000 });
     const old = await page.evaluate(() => window.__oldMenu16); ok(!old, 'the old First Light / Dark Path menu never showed while loading (' + old + ' times)'); };
-  const swState = () => page.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); const ks = await caches.keys();
-    return { ctl: !!navigator.serviceWorker.controller, active: r && r.active && r.active.state, waiting: !!(r && r.waiting), installing: !!(r && r.installing), caches: ks.filter(k => /^esmaru-v|^hollow-hearth-v/.test(k)) }; });
+  /* the offline copy is one store, and the worker says which build in it is complete (game/sw.js) */
+  const swState = () => page.evaluate(async () => { const kept = () => new Promise(r => { const c = navigator.serviceWorker.controller; if (!c) return r(''); const on = e => { if (e.data && e.data.offline16) { navigator.serviceWorker.removeEventListener('message', on); r(e.data.offline16.now || ''); } };
+    navigator.serviceWorker.addEventListener('message', on); c.postMessage({ offline16: 1, fill: 2500 }); setTimeout(() => r('?'), 6000); });
+    const r = await navigator.serviceWorker.getRegistration(); const ks = await caches.keys();
+    return { ctl: !!navigator.serviceWorker.controller, active: r && r.active && r.active.state, waiting: !!(r && r.waiting), installing: !!(r && r.installing), caches: ks.filter(k => /^esmaru-|^hollow-hearth-v/.test(k)), build: await kept() }; });
 
   /* 1. first visit installs the offline copy; then launch again under it */
   await page.goto(url, { waitUntil: 'load', timeout: 180000 }); await title();
@@ -102,13 +109,15 @@ const fails = [], ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + m);
   await pad.choose(page, 'The Story', '#screen');
   await page.waitForSelector('#secondKnock', { state: 'attached', timeout: 60000 }).then(() => ok(true, 'The Story opens Lisuna\'s opening'), () => ok(false, 'The Story opens Lisuna\'s opening'));
   await page.screenshot({ path: path.join(QA, '3-opening.png') });
-  /* let the new worker finish installing and take over while the opening is up */
-  for (let i = 0; i < 60; i++) { const s = await swState().catch(() => null); if (s && s.caches.some(k => /-next$/.test(k)) && !s.installing && !s.waiting) break; await page.waitForTimeout(1000); }
+  /* let the new worker finish installing while the opening is up. It may stay "waiting" as long as the old one is still handing out the film: that is fine.
+     The film lasts 94 s and closes by itself, so the look has to come well before that */
+  for (let i = 0; i < 12; i++) { const s = await swState().catch(() => null); if (s && !s.installing && i > 3) break; await page.waitForTimeout(1000); }
   await page.waitForTimeout(3000);
-  const s2 = await swState().catch(() => ({})); console.log('after the deploy', JSON.stringify(s2), 'reloads since the tap', loads - loads0);
-  ok(await page.evaluate(() => !!document.getElementById('secondKnock')), 'the opening is still up: no reload threw the player back to the title');
+  const s2 = await swState().catch(() => ({})), up = await page.evaluate(() => { const k = document.getElementById('secondKnock'), v = k && k.querySelector('video'); return { up: !!k, film: v ? +v.currentTime.toFixed(1) : null }; }); console.log('after the deploy', JSON.stringify(s2), 'reloads since the tap', loads - loads0, JSON.stringify(up));
+  ok(loads === loads0, 'the page did not reload while the opening was up');
+  ok(up.up, 'the opening is still up: nothing threw the player back to the title');
   ok((s2.caches || []).length === 1, 'only one offline copy is kept');
-  ok((s2.caches || []).length === 1 && /-next$/.test(s2.caches[0]), 'the new version installed (an old copy did not crowd it out)');
+  ok((s2.caches || []).length === 1 && s2.build === LIST.build, 'the copy of the game in hand is still whole (' + s2.build + ')');
   await pad.press(page, pad.B);
   /* the Story then asks about slaves, may reload once to size the island, and lands at the canoe */
   let running = false;
@@ -118,13 +127,18 @@ const fails = [], ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + m);
       const own = document.querySelector('#screen [data-own16="freed"]'); if (own) { own.click(); return false; }
       const b = document.querySelector('#hr3madeOk') || [...document.querySelectorAll('#screen button')].find(b => /^(Go on|Continue|Begin|Close|OK|Carry on|Later|Skip)/i.test(b.textContent.trim()) && b.getClientRects().length);
       if (b) { b.click(); return false; }
-      const H = window.HG; return !!(H && H.running && !document.getElementById('release836'));
+      /* her night, not "the world runs": the title has a live world of its own, and that used to pass here */
+      return !!document.getElementById('lisunaNight');
     }).catch(() => false);
   }
+  await page.waitForFunction(() => !document.getElementById('arriving16'), null, { timeout: 60000, polling: 500 }).catch(() => {});   /* the dark she arrives behind (055zzz7b) */
   await page.waitForTimeout(3000);
-  await page.screenshot({ path: path.join(QA, '4-story-running.png') });
-  ok(running, 'the Story is running after The Story was tapped');
-  /* 4. no signal: the Home Screen app still opens from its offline copy */
+  /* her evening is drawn in full here, and without a graphics chip one picture of it can take many seconds */
+  const t4 = Date.now(); await page.screenshot({ path: path.join(QA, '4-story-running.png'), timeout: 180000 }); console.log('her evening: the screenshot took', Math.round((Date.now() - t4) / 1000), 's');
+  ok(running, 'the Story is running after The Story was tapped: it opens with Lisuna\'s night');
+  /* 4. no signal: the Home Screen app still opens from its offline copy. The player has closed it before (about:blank): a phone
+     throws the old page away at once, while here the pictures still waiting to be drawn would hold up the new one */
+  const t5 = Date.now(); await page.goto('about:blank', { timeout: 180000 }); console.log('the game was closed after', Math.round((Date.now() - t5) / 1000), 's');
   const nErr = errors.length; await ctx.setOffline(true);
   const offline = await page.goto(url, { waitUntil: 'load', timeout: 120000 }).then(() => title()).then(() => true, e => { console.log('offline launch:', e.message.slice(0, 120)); return false; });
   ok(offline, 'offline, the app opens to the title from its offline copy');

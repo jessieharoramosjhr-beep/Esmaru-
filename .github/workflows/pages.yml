@@ -32,8 +32,8 @@ jobs:
           npm install --global esbuild@0.25.12
           node tests/don-alvaro-retopo.cjs
           node tests/pet-rigs.cjs
-          # Re-stamp with the version already in game/sw.js, so each deploy gets a fresh cache tag
-          # without rolling the published version back to a hard-coded number.
+          # Stamp with the version already in game/sw.js. The tag stays as it is while the game's content does: a push
+          # that changes only documents publishes the same tag, and players download nothing again (docs/IPHONE.md).
           version=$(grep -oP "const BUILD = 'esmaru-\K[0-9.]+(?=-)" game/sw.js)
           test -n "$version"
           python build.py --release "$version"

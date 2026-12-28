@@ -803,7 +803,9 @@ function p118On() { try { return running && !bmOn && campaignOn70(); } catch (_)
 /* v118.3: the mixed peoples and their creoles take a generation. Under the founder (First Light, the Dark Path) everyone is meeting for
    the first time: no Bigbaka, no Abla, Vaana Nasi, Tolvaana or Meisvaana, no mixed dress, and the forest village stays a few Keilan
    houses. All of it opens in the heir's time (the founder's child or a new person). */
-function mix118On() { try { return idn118Gen() >= 2; } catch (_) { return false; } }
+/* asked for every person in every picture, and the city hands over a full copy of its line of heirs each time: the answer holds a tenth of a second (28 Dec 2026) */
+let mix118At = -1e9, mix118Was = false;
+function mix118On() { const n = performance.now(); if (n - mix118At < 100) return mix118Was; mix118At = n; try { return mix118Was = idn118Gen() >= 2; } catch (_) { return mix118Was = false; } }
 function p118H(s) { let h = 0; s = String(s); for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h >>> 0; }
 function p118Pick(arr, seed) { return arr[p118H(seed) % arr.length]; }
 function p118Wpick(list, seed) { let tot = 0; for (const [, w] of list) tot += w; let r = (p118H(seed) % 10000) / 10000 * tot; for (const [k, w] of list) { r -= w; if (r <= 0) return k; } return list[0][0]; }

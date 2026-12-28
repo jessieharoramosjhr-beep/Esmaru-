@@ -43,7 +43,8 @@ def chrome(upd, title):
         c.saveState()
         c.setFillColor(TEAL); c.rect(0, H - BAND, W, BAND, stroke=0, fill=1)
         c.setFillColor(GOLD); c.setFont('DejaVuSans-Bold', 7.2); c.drawString(48, H - 46, upd['label'])
-        c.setFillColor(CREAM); c.setFont('DejaVuSerif', 22); c.drawString(48, H - 86, title)
+        size = min(22, 22 * (W - 96) / pdfmetrics.stringWidth(title, 'DejaVuSerif', 22))   # a long title gets smaller, never off the page
+        c.setFillColor(CREAM); c.setFont('DejaVuSerif', size); c.drawString(48, H - 86, title)
         c.setStrokeColor(RULE); c.setLineWidth(.7); c.line(48, 52, W - 48, 52)
         c.setFillColor(GREY); c.setFont('DejaVuSans', 6.8); c.drawString(48, 38, upd['footer'])
         c.restoreState()
