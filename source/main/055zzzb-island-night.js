@@ -867,10 +867,14 @@ HH.islandNight=(()=>{
         runner.v+=(want-runner.v)*Math.min(1,dt*(want>runner.v?6:want===0?7:2.2));
         runner.mvf=runner.v>.3?1:0;
         if(runner.mvf){
-          const goal=eased16(runner.i),d=dist(runner,goal),k=Math.min(1,dt*runner.v/Math.max(.001,d));
-          runner.yaw=yaw(runner,goal);runner.anim+=dt*12*Math.min(1.6,runner.v/4.6);
-          runner.x+=(goal.x-runner.x)*k;runner.y+=(goal.y-runner.y)*k;runner.z+=(goal.z-runner.z)*k;
-          if(k===1)runner.i++;
+          runner.anim+=dt*12*Math.min(1.6,runner.v/4.6);
+          // The whole way of this picture, over as many steps as it covers. It was one step a picture at most, so with few pictures a second (a slow phone) she could not get away from Lisuna.
+          for(let left=dt*runner.v;left>1e-4&&runner.i<=limit;){
+            const goal=eased16(runner.i),d=dist(runner,goal),k=Math.min(1,left/Math.max(.001,d));
+            if(d>.02)runner.yaw=yaw(runner,goal);
+            runner.x+=(goal.x-runner.x)*k;runner.y+=(goal.y-runner.y)*k;runner.z+=(goal.z-runner.z)*k;
+            if(k<1)break;left-=d;runner.i++;
+          }
         }else comeBack(dt,visible);
         runner.wait=want===0;
       }else if(!lost){

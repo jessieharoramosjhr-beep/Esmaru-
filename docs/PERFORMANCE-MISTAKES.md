@@ -97,6 +97,7 @@ Every plant asked its age when the hour turned; five of the Pale bled in the sam
 - **Look whether it is in view first.** 38 houses were drawn and up to 35 of them stood behind the player.
 - **Every new shader goes in the book** (`tools/perf/shader-book.cjs`), or it is built in the middle of play.
 - **The quality setting is not the device.** An iPhone on Balanced loaded pictures of a computer's size, 182 MB that were never seen. Ask `iosGpu131` or `deviceMemory`.
+- **Something that moves by at most one step a picture is slower on a slow device.** Aulinai went to the next step of her path and threw away what was left of the picture's time; Lisuna's own walk is worked out in sixtieths and loses nothing. With 8 pictures a second Lisuna caught up with her (3.08 m, 1.14.40). Use up the whole time of the picture in a loop (`left` in `055zzzb`, 1.14.41), and play a chase once with few pictures a second.
 
 ## 6. Shared values
 - **`HU.res` belongs to whoever is being drawn at that moment.** Read inside a draw it is not the device's quality; one figure far off made the store of clothes shrink for everybody.
