@@ -5,14 +5,14 @@
 | Path | Bytes |
 |---|---:|
 | [docs/briefs/.gitattributes](../../briefs/.gitattributes) | 28 |
-| [docs/briefs/Esmaru-v1.10-Development-Notes.pdf](../../briefs/Esmaru-v1.10-Development-Notes.pdf) | 5668666 |
-| [docs/briefs/Esmaru-v1.10-Game-Bible.docx](../../briefs/Esmaru-v1.10-Game-Bible.docx) | 8361766 |
-| [docs/briefs/Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf](../../briefs/Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf) | 4223117 |
+| [docs/briefs/Esmaru-v1.10-Development-Notes.pdf](../../briefs/Esmaru-v1.10-Development-Notes.pdf) | 5733843 |
+| [docs/briefs/Esmaru-v1.10-Game-Bible.docx](../../briefs/Esmaru-v1.10-Game-Bible.docx) | 8362038 |
+| [docs/briefs/Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf](../../briefs/Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf) | 4288151 |
 | [docs/briefs/Esmaru-v1.10-Language-Brief.pdf](../../briefs/Esmaru-v1.10-Language-Brief.pdf) | 2233673 |
 | [docs/briefs/Esmaru-v1.10-Mainland-Peoples-Brief.pdf](../../briefs/Esmaru-v1.10-Mainland-Peoples-Brief.pdf) | 1358020 |
-| [docs/briefs/Esmaru-v1.10-Music-Brief.pdf](../../briefs/Esmaru-v1.10-Music-Brief.pdf) | 1857644 |
+| [docs/briefs/Esmaru-v1.10-Music-Brief.pdf](../../briefs/Esmaru-v1.10-Music-Brief.pdf) | 1922950 |
 | [docs/briefs/Esmaru-v1.10-Plant-Brief.pdf](../../briefs/Esmaru-v1.10-Plant-Brief.pdf) | 1474373 |
 | [docs/briefs/Esmaru-v1.10-Playtest-Screenshots.pdf](../../briefs/Esmaru-v1.10-Playtest-Screenshots.pdf) | 61712203 |
 | [docs/briefs/Esmaru-v1.10-Reference-Art-Brief.docx](../../briefs/Esmaru-v1.10-Reference-Art-Brief.docx) | 18042082 |
 | [docs/briefs/PLAYTEST-LOG.md](../../briefs/PLAYTEST-LOG.md) | 9481 |
-| [docs/briefs/README.txt](../../briefs/README.txt) | 21616 |
+| [docs/briefs/README.txt](../../briefs/README.txt) | 21910 |

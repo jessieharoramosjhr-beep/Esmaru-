@@ -16,7 +16,7 @@ docs/ALVARO-APPEARANCE.md,docs,11970,ad817942175843cbec3176a98eaca8048a454c3a
 docs/ALVARO-VOICE.md,docs,7776,df7f4a7eb3ee3dfbb7716afa13abd314c2ab2ec4
 docs/ARRIVALS-NOTES.md,docs,5110,58723c9b06433688eaa44d741af3691de158eaf4
 docs/AUDIO-RESEARCH.md,docs,26409,329bf866b122754d43831a525d13189cf98727e8
-docs/AULINAI-MUSIC.md,docs,3893,fac1e820cd4349de09c58b5d5f36348e6deb1166
+docs/AULINAI-MUSIC.md,docs,4132,3770c0d9c81e54fb6990375ad0e33c60c4d7052e
 docs/BITE-NIGHT.md,docs,9562,f3f617cc26679014bdd038557fe7ea769db6f8e3
 docs/BODY-PHYSICS.md,docs,45835,76fba980ec44423e195cefb8c8db0e25a3db5a04
 docs/BODY-SHAPE.md,docs,26223,98b03a2513cc5a68406ffae27df2dc9e2b915e44
@@ -78,7 +78,7 @@ docs/MOVEMENT.md,docs,13619,f232c64410891e034824de0b9c72d932d173ca1c
 docs/MOVIE-MODE.md,docs,13177,d44c79856e2ec60854b0817c3534048d7d509d01
 docs/NIGHT-EYES.md,docs,8494,7ee69b0e3a1e20ac5484f12949bec18ceaf31b33
 docs/NIGHT-SCORE.md,docs,11261,5e4b554426ea416bc97408393d47f549171d90d9
-docs/OPEN-AIR-SOUND.md,docs,5607,0ad750c40d415842db06ccbec23fd71e4c159ddb
+docs/OPEN-AIR-SOUND.md,docs,5649,7b36440fb14db25639d9de696a11436951900b52
 docs/PALE-BITE.md,docs,16585,f95990843eac8ff4b6ce5d58103a6408e194da04
 docs/PALE-CHILDREN.md,docs,3969,a13d677e14fa1af99454b10bd4385e794a636fb6
 docs/PALE-FACES.md,docs,6307,9127b1d8872bf9159b74d4a912cf1b66d1dc2657
@@ -110,17 +110,17 @@ docs/WORN-PATHS.md,docs,11643,4477636c4e409282ca0eadf136ff04bd6e8f7e9a
 docs/WOUNDS.md,docs,15179,ebc9804cf8f0bcd777f6850da2d077d52b610712
 docs/animals/WILD-ARRIVALS-RESEARCH.md,docs/animals,29108,2f5032f068809d72012b98c3bdb558e0a2ae7f38
 docs/briefs/.gitattributes,docs/briefs,28,61e72f926a14785d5fb34b4092624434cf273f3f
-docs/briefs/Esmaru-v1.10-Development-Notes.pdf,docs/briefs,5668666,8202606c59e0b6002f0810f9db417347a1b14b4a
-docs/briefs/Esmaru-v1.10-Game-Bible.docx,docs/briefs,8361766,7a2edfd261b012a4ba846c94e3841cea9c4b64c4
-docs/briefs/Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf,docs/briefs,4223117,21ca1a5e05f5b3281f60943f0fee15cd7f3c06f1
+docs/briefs/Esmaru-v1.10-Development-Notes.pdf,docs/briefs,5733843,ab74d00634f578646a1909dc27d15680dc901b8f
+docs/briefs/Esmaru-v1.10-Game-Bible.docx,docs/briefs,8362038,1cbf8d0fadbf36cef710c91379cf6e4b26bbbbd6
+docs/briefs/Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf,docs/briefs,4288151,6b78fa7c8595899a05cdf15f9aad6adc5813799c
 docs/briefs/Esmaru-v1.10-Language-Brief.pdf,docs/briefs,2233673,845ec2dcc56658ecf8fee3517e0208583bce066c
 docs/briefs/Esmaru-v1.10-Mainland-Peoples-Brief.pdf,docs/briefs,1358020,46b09a8b9c90869eb3c64f30d58e0c331e9b93e0
-docs/briefs/Esmaru-v1.10-Music-Brief.pdf,docs/briefs,1857644,83937b2cc5373f6955597d7822d1e6c846ce5d60
+docs/briefs/Esmaru-v1.10-Music-Brief.pdf,docs/briefs,1922950,f27f8457bd6072afabb27514f99e9bbb8ba26b20
 docs/briefs/Esmaru-v1.10-Plant-Brief.pdf,docs/briefs,1474373,e2d64f16f334d3d15fd6f326f9d0e3970f4fe9e3
 docs/briefs/Esmaru-v1.10-Playtest-Screenshots.pdf,docs/briefs,61712203,901bda26e608d7988bd6e1f599e00fc3c2d11791
 docs/briefs/Esmaru-v1.10-Reference-Art-Brief.docx,docs/briefs,18042082,12b649024a4c69fa1a4acef86605a93d25622b55
 docs/briefs/PLAYTEST-LOG.md,docs/briefs,9481,7c0e47181be96a35816356269ed3eab0b3f65692
-docs/briefs/README.txt,docs/briefs,21616,4157b3c3ee03bbb6591aa8b0c36c7131b0d9a355
+docs/briefs/README.txt,docs/briefs,21910,6385c937cc1d2644ef176984fc677ace07625e44
 docs/concepts/keilan/fifteen-sheet.png,docs/concepts,3153702,86a85186472d07bd67257bfd4a91c5a4c1123843
 docs/concepts/keilan/hide-and-rush-detail.png,docs/concepts,2814317,b0e8d95cdd9659106300628b490f8125131cd4c6
 docs/concepts/lisuna-birthday-outfit.png,docs/concepts,2634800,9e3b47af15851bee5b9c6f0d024e95aa26a183b9
@@ -210,7 +210,7 @@ docs/production/gameplay.md,docs/production,2277,bb0126d7173cf479d1c508158618760
 docs/production/mocap.md,docs/production,3858,d0074ccd80bbd46c05ac3a5697f15ee8095800f8
 docs/production/people-and-culture.md,docs/production,9548,becec86b73dbb07f46ca6fcf4436cf84080b4ae9
 docs/production/story.md,docs/production,6635,bfc25fcdaeec6f3d2ffc76fab16fe2acf3018ffa
-docs/production/testing.md,docs/production,11260,42cc9bd79191414914463ed265d1dbf946f78b98
+docs/production/testing.md,docs/production,11497,e16d0593bc0eb0ed169d4565e9aa0459400c8bba
 docs/production/world.md,docs/production,3114,1615243a3895557c36ecaf73c53e7ce6abc17e09
 docs/reference/Esmaru-Canary-Islands-Plant-Reference.pdf,docs/reference,141718,00c685dafc5a857a66edb9f830b60feb2a3b2547
 docs/reference/trade-ui-codex.png,docs/reference,3729248,e8e9e20883feb66b184d761295cca954d9f0b713
@@ -352,7 +352,7 @@ docs/scripts/open/feet-to-the-sea/Esmaru_Feet_to_the_Sea_Playable_Scene_and_Voic
 docs/scripts/open/feet-to-the-sea/README.md,docs/scripts,2123,4e901b5aced46cf3e3af7cf7e29f11bdd2ebf900
 docs/scripts/open/feet-to-the-sea/dialogue.md,docs/scripts,7783,72f982d2e3aa3fa864899e24525ce169600d0d3a
 docs/scripts/open/feet-to-the-sea/elevenlabs.md,docs/scripts,20027,e3009bd3ecbe07b3c1c11c8b29bbc7ee59b9065c
-docs/unfinished-work.md,docs,43527,c736dc08014d96ebf61dab11dcc9b940efef4b7c
+docs/unfinished-work.md,docs,43504,6853d4333f301247942d8732ac71a7fe27f20ed9
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
 game/audio/READ-ME.txt,game/audio,680,71571d15471c92dc8662b088adc783691a3705e8
 game/audio/amb/MANIFEST.json,game/audio/amb,17279,48549f1831865352721cb38a1ab4a3ccdf040efb
@@ -3002,6 +3002,7 @@ tools/briefs/update-2026-12-27h-main-script.json,tools/briefs,5634,0ef748544bf54
 tools/briefs/update-2026-12-27i-marks.json,tools/briefs,6996,106f90e137166278a816daabb855ba6c07033507
 tools/briefs/update-2026-12-27j-seen-not-told.json,tools/briefs,7474,88b3dc551eb2a1f3d72e35876ea87fd727f256f8
 tools/briefs/update-2026-12-27k-languages-game-words.json,tools/briefs,3633,aaadceebb9b49d2156957dc33411343158f43d09
+tools/briefs/update-2026-12-28-two-taps.json,tools/briefs,3461,77f8702d7cb001a5f302d61195b59d58d6951d27
 tools/briefs/update-2026-12-28a-cardon.json,tools/briefs,1852,9f3ec4944f9b8c1b9e4063fd540eb5988395251f
 tools/briefs/update-2026-12-28a-fists.json,tools/briefs,7222,a8e10abe812428d13dad5dd1a1f3c856659df259
 tools/briefs/update-2026-12-28b-tapping.json,tools/briefs,2125,36b3036dcac03d8e32ed071dd2c4337a4d56b93b

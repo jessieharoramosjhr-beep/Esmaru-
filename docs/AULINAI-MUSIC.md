@@ -29,3 +29,5 @@ Original instrumental created for Esmaru with Sound. Two soft plucks, a pause, a
 Run node tests/two-taps.cjs for boundaries. Run PART=music ISLAND_SEED=905357006 OUT=qa/two-taps node tests/last-line.cjs for the virtual controller. The latter moves the fixture to dry ground after Get up, then uses the stick and checks the audio element.
 
 **2026-12-28 15:18 UTC** · gameplay/aulinai-music-57 from 9c85987 · Connected first Get up to the inland walk. Bundle, syntax and node tests/two-taps.cjs pass. Controller run started on seed 905357006. Next verify stream playback and publish the brief pages.
+
+**2026-12-28 15:21 UTC** · gameplay/aulinai-music-57 from aa0f0f6 · Verified all four brief updates. Controller passed the approach, song, Get up and silence while standing. Capturing the beach now. Next check inland playback and mute.

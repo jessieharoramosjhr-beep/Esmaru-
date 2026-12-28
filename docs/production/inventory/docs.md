@@ -8,7 +8,7 @@
 | [docs/ALVARO-VOICE.md](../../ALVARO-VOICE.md) | 7776 |
 | [docs/ARRIVALS-NOTES.md](../../ARRIVALS-NOTES.md) | 5110 |
 | [docs/AUDIO-RESEARCH.md](../../AUDIO-RESEARCH.md) | 26409 |
-| [docs/AULINAI-MUSIC.md](../../AULINAI-MUSIC.md) | 3893 |
+| [docs/AULINAI-MUSIC.md](../../AULINAI-MUSIC.md) | 4132 |
 | [docs/BITE-NIGHT.md](../../BITE-NIGHT.md) | 9562 |
 | [docs/BODY-PHYSICS.md](../../BODY-PHYSICS.md) | 45835 |
 | [docs/BODY-SHAPE.md](../../BODY-SHAPE.md) | 26223 |
@@ -70,7 +70,7 @@
 | [docs/MOVIE-MODE.md](../../MOVIE-MODE.md) | 13177 |
 | [docs/NIGHT-EYES.md](../../NIGHT-EYES.md) | 8494 |
 | [docs/NIGHT-SCORE.md](../../NIGHT-SCORE.md) | 11261 |
-| [docs/OPEN-AIR-SOUND.md](../../OPEN-AIR-SOUND.md) | 5607 |
+| [docs/OPEN-AIR-SOUND.md](../../OPEN-AIR-SOUND.md) | 5649 |
 | [docs/PALE-BITE.md](../../PALE-BITE.md) | 16585 |
 | [docs/PALE-CHILDREN.md](../../PALE-CHILDREN.md) | 3969 |
 | [docs/PALE-FACES.md](../../PALE-FACES.md) | 6307 |
@@ -102,4 +102,4 @@
 | [docs/WOUNDS.md](../../WOUNDS.md) | 15179 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 43527 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 43504 |

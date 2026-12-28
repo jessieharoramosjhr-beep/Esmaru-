@@ -4,6 +4,10 @@
 
 Start with [CLAUDE.md](../../CLAUDE.md), the applicable handoff, and [tests](../../tests). Run one heavy browser test at a time. After a code change, build, syntax-check, play the relevant virtual controller test, and inspect output images. Historical reports are not certification of a later build or physical device.
 
+## The Last Line and Two Taps
+
+- [Controller run](../../tests/last-line.cjs) · [beach and walk cases](../../tests/last-line-parts.cjs) · [fast music checks](../../tests/two-taps.cjs) · [instructions and results](../AULINAI-MUSIC.md)
+
 ## All runnable tests
 
 - [tests/alvaro-body.cjs](../../tests/alvaro-body.cjs)
