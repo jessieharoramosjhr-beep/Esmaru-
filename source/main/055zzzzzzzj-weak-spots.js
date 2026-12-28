@@ -85,7 +85,8 @@ HH.weak16 = (() => {
 
   /* ---------- what is seen ---------- */
   const st = document.createElement('style');
-  st.textContent = '#weak16{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}#weak16 i{position:absolute;left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;opacity:0;will-change:transform,opacity}' +
+  /* a fight that locks on hides every layer of the page that 039 does not know (body.br119>*); the spots belong to the fight, so they answer for themselves */
+  st.textContent = 'body.br119 #weak16 i{visibility:visible}#weak16{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}#weak16 i{position:absolute;left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;opacity:0;will-change:transform,opacity}' +
     '#weak16 .beat{background:radial-gradient(circle,#4a0507e6 0,#5c0a0ab0 34%,#6b12104d 62%,#0000 76%)}#weak16 .still{background:radial-gradient(circle,#efe2c480 0,#d8c39a59 40%,#0000 72%)}#weak16 .warm{background:radial-gradient(circle,#e08a5a80 0,#c8643c4d 45%,#0000 74%)}';
   document.head.appendChild(st); let box = null; const EL = [], SEEN = [null, null], CAN = [false, false]; let lookT = 0, shown = false, lastBeat = 0;
   { const E = HH.oneEye16; if (E) { const b = E.beat; E.beat = function (f) { lastBeat = performance.now(); if (b) b(f); }; } }
