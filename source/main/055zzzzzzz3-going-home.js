@@ -1,0 +1,140 @@
+/* ===================== [GOING HOME 16] BEGIN · owner claudeA · HH.goingHome16 =====================
+   The second half of The Last Line (docs/scripts/lisuna/open/the-last-line, F08 to F10), from Jessie's script and recordings. Jessie, 28 Dec 2026: "You pick what you think is
+   best for both, and begin, make a song to convey the emotion". docs/GOING-HOME.md.
+   What you play:
+     take her home     Lisuna gets her arms under Aulinai; the first heave does not make it. Then she carries her, on your stick, at the pace somebody can. The weight sinks in her
+                       arms: you hold her up again, or Lisuna goes down on a knee and has to get up. If her mother came to the beach she walks at Aulinai's head with a hand under it.
+                       If nobody came, her mother is at the quern outside the house. "Mom." The stone stops.
+     at Himal          the neighbours stand in the gap of the wall. She stands there with her in her arms and her arms start to shake; you hold her. One person moves, and who it is
+                       comes from the last two days (speaks()). If nobody has a reason, it is her mother, on the wrong side of the wall.
+     the stones        you carry them and set them, the others with you. Feet to the sea.
+     bury her here     the same on the black beach, in sand that runs back in, above the tide line; too low, and the sea takes the top stones and you can put them back.
+     Asha              had her promise not to sing the last line: she hears Lisuna's voice and knows. She lets it go.
+   The song, "I'll bring the light" (docs/LAST-LINE-SONG.md), starts when she lifts her and never on the sand before that. It gives way to nothing at all at the wall.
+   Cause and effect: where she lies is kept (story.grave16) and drawn on every later day; the one who spoke and the ones who did not remember it.
+   Research: docs/BURIAL.md (lifting, the Keilan mound), docs/RESEARCH-CINEMA-ANIMATION.md (the hand that matters, then a face), docs/GOING-HOME.md.
+   Performance: a handful of numbers, twenty stones, one dozen people at most; nothing is made per frame that the act's own cast does not already make. Saves: story.home16 while it
+   goes on, story.grave16 after; both optional. */
+HH.goingHome16 = (() => {
+  const G = { on: true, err: null, live: '', page: '', beat: '', voice: false, hold: false, step: null, log: [], sag: 0, grip: 1 }, TAU = 6.28318, FOV = { v: 1 };
+  const bad = (e, w) => { G.err = w + ' ' + String(e && e.stack || e).slice(0, 400); }, cl = (v, a, b) => v < a ? a : v > b ? b : v, ss = t => { t = cl(t, 0, 1); return t * t * (3 - 2 * t); }, wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), mix = (a, b, k) => a + (b - a) * k, gy = (x, z) => c117Gy(x, z);
+  const LL = () => HH.lastLine16, R = () => HH.reach16, VO = () => HH.lastVoice16, snd = (k, v) => { try { effect112(k, { level: v, cooldown: 0 }); } catch (_) {} }, buzz = (a, b, ms) => { try { rumble(a, b, ms); } catch (_) {} }, person = n => { try { const e = campaignPerson70(n); return e && !e.dead ? e : null; } catch (_) { return null; } };
+
+  /* ---------- the slow numbers: each goes where it is sent and gets there softly (as in 055zzzzzzk) ---------- */
+  const N = {}, to = (n, v, s) => { const q = N[n]; q.to = v; q.s = s || 1; }, slow = (n, v) => { N[n] = { a: v, b: v, to: v, s: 1 }; }, g = n => N[n].b;
+  const START = { up: 1, sink: 0, nod: -.10, turn: 0, lean: 0, shake: 0, lay: 0, cry: .7, down: -.5, lid: .2, brow: .45, knit: .9, mum: 0, stone: 0, dig: 0, bend: 0, reach: 0 }; for (const n in START) slow(n, START[n]);
+  let clock = 0, last = 0;
+  const LATER = [], later = (t, fn) => LATER.push({ t, fn }), flush = () => { while (LATER.length) LATER.shift().fn(); };
+  function advance(dt) { clock += dt; for (let i = 0; i < LATER.length; i++) if ((LATER[i].t -= dt) <= 0) LATER.splice(i--, 1)[0].fn(); for (const n in N) { const q = N[n], f = 1 - Math.exp(-dt * 4.4 / q.s); q.a += (q.to - q.a) * f; q.b += (q.a - q.b) * f; } walkers(dt); }
+
+  /* ---------- the song. Streamed; the beach has none, and neither has the wall ---------- */
+  const M = { p: null, q: null, name: '', want: 0, v: 0, vq: 0, sec: 1, seen: 0 }, SECT = { hers: 68.86, both: 93.26, top1: 117.13, comes: 140.36, stop: 159.17 }, LEVEL = .34;
+  function song(name, sec) { if (typeof MUSICPOOL16 === 'undefined') return; if (M.name === name) return; hushSong(1.2); try { M.p = MUSICPOOL16.take('audio/music/lastline/' + name + (G.voice ? '-voice' : '') + '.m4a', false); M.name = name; M.v = 0; M.want = 1; M.sec = sec || 1.5; MUSICPOOL16.play(M.p); G.log.push('song ' + name); } catch (e) { bad(e, 'song'); } }
+  function hushSong(sec) { if (!M.p) return; if (M.q) MUSICPOOL16.give(M.q); M.q = M.p; M.vq = M.v; M.qs = sec || 1; M.p = null; M.name = ''; M.v = 0; }
+  const vol = (p, v) => { v = v * (S.music ? S.volume : 0) * LEVEL; if (p.g) p.g.gain.value = v; else p.a.volume = cl(v, 0, 1); };
+  const at = () => M.p ? M.p.a.currentTime || 0 : 0;
+  function musicTick(dt) {
+    if (M.p || M.q) { try { window.HearthSoundtrack?.hush(2.6); } catch (_) {} if (typeof SCORE16 !== 'undefined') SCORE16.silentUntil = Math.max(SCORE16.silentUntil || 0, performance.now() + 4000); }
+    if (M.p) { M.v += cl(M.want - M.v, -dt / M.sec, dt / M.sec); vol(M.p, M.v); if (!document.hidden) MUSICPOOL16.play(M.p); if (M.p.a.ended) { MUSICPOOL16.give(M.p); M.p = null; M.name = ''; } }
+    if (M.q) { M.vq -= dt / M.qs; if (M.vq <= 0) { MUSICPOOL16.give(M.q); M.q = null; } else vol(M.q, M.vq); }
+  }
+  /* The walk is as long as this island makes it; the song is not. Too long a way: her own tune comes round once more. Nearly there: it goes on to the part where the others come. Both
+     joins are on the first beat of a part of the song, one file fading into itself. */
+  function steer(left) { if (M.name !== 'carry' || !M.p || M.p.a.seeking) return; const t = at(); if (left < 24 && t > 24 && t < SECT.comes - 4) jump(SECT.comes); else if (t > SECT.top1 - .15 && t < SECT.top1 + .4 && left > 66) jump(SECT.hers); }
+  function jump(s) { const v = M.v; hushSong(1.6); M.p = MUSICPOOL16.take('audio/music/lastline/carry' + (G.voice ? '-voice' : '') + '.m4a', false); M.name = 'carry'; M.v = v * .3; M.want = 1; M.sec = 1.4; const p = M.p, go = () => { try { p.a.currentTime = s; } catch (_) {} }; if (p.a.readyState > 0) go(); else p.a.addEventListener('loadedmetadata', go, { once: true }); MUSICPOOL16.play(p); G.log.push('song to ' + s); }
+  let mT = 0; setInterval(() => { const n = performance.now() * .001, dt = Math.min(.5, n - mT || .05); mT = n; if (!M.p && !M.q) return; if (!HH.islandNight?.active) { if (M.p) hushSong(.6); } try { musicTick(dt); } catch (e) { bad(e, 'music'); M.p = M.q = null; } }, 50);
+
+  /* ---------- words: theirs low in the picture, the one button in the corner. Text only (as on the beach, 055zzzzzze) ---------- */
+  let box = null, line = null, key = null, lineT = 0, keyS = '';
+  function ui() {
+    if (box) return; box = document.createElement('div'); box.id = 'home16'; box.style.cssText = 'position:fixed;inset:0;z-index:2147483000;pointer-events:none;font-family:Georgia,"Iowan Old Style",serif;color:#f6efe1;text-shadow:0 1px 2px #000,0 0 7px #000d,0 0 20px #000a';
+    line = document.createElement('div'); line.setAttribute('role', 'status'); line.style.cssText = 'position:absolute;left:12%;right:12%;bottom:max(8vh,calc(env(safe-area-inset-bottom) + 20px));text-align:center;font-size:clamp(17px,3vh,25px);line-height:1.34;opacity:0;transition:opacity .22s';
+    key = document.createElement('div'); key.style.cssText = 'position:absolute;right:max(4.5vw,env(safe-area-inset-right));bottom:max(5vh,calc(env(safe-area-inset-bottom) + 14px));display:flex;align-items:center;gap:.6em;font-size:clamp(16px,2.7vh,22px);opacity:0;transition:opacity .5s;touch-action:none;user-select:none;-webkit-user-select:none';
+    key.innerHTML = '<span></span><i style="display:inline-grid;place-items:center;min-width:1.55em;height:1.55em;box-sizing:border-box;border-radius:1em;border:1.5px solid #f6efe1;font:700 .72em/1 system-ui,sans-serif">A</i>'; box.append(line, key); document.body.append(box);
+    key.addEventListener('pointerdown', e => { G.touch = 1; G.tap = 1; e.stopPropagation(); }); for (const k of ['pointerup', 'pointercancel', 'pointerleave']) key.addEventListener(k, () => { G.touch = 0; });
+  }
+  const say = (s, sec) => { ui(); line.textContent = s; line.style.opacity = '1'; lineT = sec; G.said = s; };
+  function prompt(s) { ui(); if (keyS === s) return; keyS = s; G.key = s; if (s) key.firstChild.textContent = s; key.style.opacity = s ? '1' : '0'; key.style.pointerEvents = s ? 'auto' : 'none'; }
+  function clear() { if (!box) return; line.style.opacity = '0'; lineT = 0; prompt(''); G.touch = G.tap = 0; }
+  /* on her way there is nothing on the picture but the picture; the compass comes back for a while if somebody has plainly lost the way */
+  const bare = on => { try { LL().bare(on); } catch (_) {} };
+  let was = false; const press = (b, held) => { const d = !!b[0] || held.has('Enter') || held.has('Space') || !!G.touch, r = d && !was || !!G.tap; was = d; G.tap = 0; G.down = d; return r; };
+
+  /* ---------- the two of them ---------- */
+  /* C: who carries, on her feet. s: 1 Aulinai's head is on her right, -1 on her left */
+  const C = { x: 0, y: 0, z: 0, yaw: 0, s: 1 }, HER = { who: 'Aulinai', dna: null, age: 19, x: 0, y: 0, z: 0, yaw: 0, pose: 'home16held', k: 1, corpse16: true, kin16: true, airborne: true, face: null, held: null, pale: { uid: 19, k: ['tilt'] } }, SHUT = { dead: 1, lid: 1, jaw: .10, lx: 0, ly: 0 };
+  const BK = new Float64Array(3), KN = new Float64Array(3), HD = new Float64Array(3), THINGS = [{ m: 'lastCord16', bone: 19 }, { m: 'lastBraid16', bone: 21 }];
+  const LEAN = .30, FWD = .335, HGT = .80, HEAD = .60; let bump = 0, gait = 0, swing = 0, near = 0;
+  function dead(site) { const o = LL().body; if (!HER.dna) { HER.dna = o.dna || site.dna || c117Dna('Aulinai').dna; if (!HER.dna.storyWear16) Object.assign(HER.dna, { storyWear16: 'Aulinai', islandBorn115: true, hhOriginalAge: 19 }); HER.pale.uid = HER.dna.uid ?? 19; HER.face = SHUT; if (!o.aged16) { o.aged16 = 1; try { ROT16.decay({ tid: 'body', victim: 'Aulinai', bodyDNA63: HER.dna, cx: site.x, cz: site.z, y: site.y, dayDied: Math.max(1, (dayCount || 2) - 1) }, 20); } catch (e) { bad(e, 'dead'); } } } near = L_near(); THINGS[0].bone = near ? 21 : 19; THINGS[1].bone = near ? 19 : 21; HER.held = THINGS; return HER; }
+  const L_near = () => { const n = LL().acted?.near; return n === 0 || n === 1 ? n : near; };
+  /* across her front, the back higher than the hips, the knees over one arm: where that puts her, and where the two hands have to be */
+  function hold(sag) {
+    const s = C.s, c = Math.cos(C.yaw), n = Math.sin(C.yaw), ax = s * c, az = -s * n, fx = -n, fz = -c, a = LEAN - .06 * sag, ca = Math.cos(a), sa = Math.sin(a), h = HGT - .10 * sag + bump, y = C.y + h * (1 - .52 * g('sink')), f = FWD + .03 * sag + .06 * g('sink'), px = C.x + fx * f - ax * .10, pz = C.z + fz * f - az * .10;
+    HER.yaw = Math.atan2(ax, az); HER.x = px; HER.z = pz; HER.y = y - .115; HER.k = 1; HER.pose = 'home16held';
+    const nx = -ax * sa, ny = ca, nz = -az * sa, ux = ax * ca, uy = sa, uz = az * ca, q = .92;   /* n: out of her chest. u: up her spine */
+    BK[0] = px + ux * .33 - nx * .055 + fx * .075; BK[1] = y + uy * .33 - ny * .085; BK[2] = pz + uz * .33 - nz * .055 + fz * .075;
+    const tx = -ux * Math.cos(q) + nx * Math.sin(q), ty = -uy * Math.cos(q) + ny * Math.sin(q), tz = -uz * Math.cos(q) + nz * Math.sin(q); KN[0] = px + tx * .285 + fx * .070; KN[1] = y + ty * .285 - .075; KN[2] = pz + tz * .285 + fz * .070;
+    HD[0] = px + ux * HEAD; HD[1] = y + uy * HEAD - .04; HD[2] = pz + uz * HEAD;
+  }
+  C117_POSE.home16held = (A, D, k, t) => {
+    const s = C.s, w = swing, l = 1 - .25 * k * 0; A.P0[0] = .115; A.P0[1] = 1.53 - (LEAN - .06 * G.sag) * k; A.legs = LH; LH[0] = .92 + w * .05; LH[1] = -1.52 + w * .10; LH[2] = .80 - w * .05; LH[3] = -1.38 - w * .08; A.T1[0] = -.10; A.T1[1] = -s * .16; A.T1[2] = w * .05;
+    const m = g('mum'); A.H1[0] = mix(.44 + w * .06, .06, m); A.H1[1] = -s * mix(.30, .42, m); A.H1[2] = -s * .08;
+    /* the arm away from Lisuna has slipped off and hangs; the other lies on her own belly */
+    const far = s > 0 ? 0 : 1; if (far) { A.ra = -1.02 + w * .20; A.rz = .22; A.rf = .16; A.la = .42; A.lz = .26; A.lf = 1.15; } else { A.la = -1.02 + w * .20; A.lz = -.22; A.lf = .16; A.ra = .42; A.rz = -.26; A.rf = 1.15; }
+  }; const LH = [0, 0, 0, 0], LS = [0, 0, 0, 0], LC = [0, 0, 0, 0], LM = [0, 0, 0, 0];
+  /* laid straight in the place that is hers: arms along her, the head level */
+  C117_POSE.home16laid = A => { A.P0[0] = .105; A.P0[1] = 1.55; A.legs = LS; LS[0] = .03; LS[1] = -.05; LS[2] = .0; LS[3] = -.05; A.la = A.ra = .10; A.lf = A.rf = .20; A.lz = -.05; A.rz = .05; A.T1[0] = A.T1[1] = A.T1[2] = 0; A.H1[0] = .02; A.H1[1] = C.s * .10; A.H1[2] = 0; };
+  /* from one to the other: hold() above and laid below, k of the way down */
+  const W = { x: 0, y: 0, z: 0, yaw: 0, A: null, kind: 'mound' };
+  C117_POSE.home16down = (A, D, k, t) => { C117_POSE.home16held(A, D, 1, t); const a = [A.P0[1], A.la, A.lf, A.lz, A.ra, A.rf, A.rz, A.H1[0], A.H1[1], A.H1[2], A.T1[0], A.T1[1]], l0 = LH[0], l1 = LH[1], l2 = LH[2], l3 = LH[3]; C117_POSE.home16laid(A); const u = ss(k); A.P0[1] = mix(a[0], A.P0[1], u); A.la = mix(a[1], A.la, u); A.lf = mix(a[2], A.lf, u); A.lz = mix(a[3], A.lz, u); A.ra = mix(a[4], A.ra, u); A.rf = mix(a[5], A.rf, u); A.rz = mix(a[6], A.rz, u); A.H1[0] = mix(a[7], A.H1[0], u); A.H1[1] = mix(a[8], A.H1[1], u); A.H1[2] = mix(a[9], A.H1[2], u); A.T1[0] = mix(a[10], A.T1[0], u); A.T1[1] = mix(a[11], A.T1[1], u); LS[0] = mix(l0, LS[0], u); LS[1] = mix(l1, LS[1], u); LS[2] = mix(l2, LS[2], u); LS[3] = mix(l3, LS[3], u); };
+  function lower(u) { hold(G.sag); if (u <= 0) return; const e = ss(u), yaw = W.yaw - Math.PI / 2, x = mix(HER.x, W.x, e), z = mix(HER.z, W.z, e); HER.x = x; HER.z = z; HER.y = mix(HER.y, W.y + (g('dig') > .5 ? -.10 : 0), e); HER.yaw += wrap(yaw - HER.yaw) * e; HER.k = u; HER.pose = 'home16down'; const d = e; BK[1] = mix(BK[1], HER.y + .10, d); KN[1] = mix(KN[1], HER.y + .12, d); BK[0] += (x - C.x) * 0; }
+
+  /* Lisuna. Her legs are the walk's own; her back leans away from the weight, her arms are where the weight is */
+  let own = false;   /* the picture is out of her own eyes: her arms are drawn for themselves (LIFT16) */
+  C117_POSE.home16me = (A, D, k, t) => {
+    const q = g('sink'), b = g('bend'), sh = g('shake'), tr = sh * (.012 * Math.sin(clock * 47) + .010 * Math.sin(clock * 61 + 1)), br = Math.sin(clock * (1.6 + 1.2 * sh)) * .018, load = k;
+    A.T1[0] = (A.T1[0] || 0) * .5 + (.10 + .05 * G.sag) * load * (1 - q) + br - .34 * q - .9 * b + g('lean'); A.T1[1] = (A.T1[1] || 0) * .35; A.T1[2] = (A.T1[2] || 0) * .5 + tr * .6; A.H1[0] = g('nod') + br - .12 * G.sag; A.H1[1] = g('turn') + C.s * .16 * load; A.H1[2] = tr;
+    if (q > .01 || b > .01) { A.P0[0] = D.legLen * (1 - .46 * q - .42 * b * (1 - q)); A.legs = LC; const e = Math.max(q, b); LC[0] = .35 * q + 1.35 * b * (1 - q); LC[1] = -.05 - 2.25 * q - 2.0 * b * (1 - q); LC[2] = 1.55 * q + 1.05 * b * (1 - q); LC[3] = -.05 - 1.55 * q - 1.85 * b * (1 - q); }
+    if (own) { A.la = A.ra = -1.1; A.lf = A.rf = .1; A.lz = -.1; A.rz = .1; } else if (load > .1) { A.la = A.ra = .72; A.lf = A.rf = 1.25; A.lz = -.08; A.rz = .08; } else { A.la = .14 + .9 * b; A.ra = .14 + .9 * b; A.lf = A.rf = .34; A.lz = -.03; A.rz = .03; }
+  };
+  const FACE = { brow: 0, browIn: 0, wide: 0, jaw: 0, smile: 0, lid: 0, lx: 0, ly: 0, pucker: 0, tears: 0 }, ME = { chase16: false, spd: 0, anim: 0, mvf: 0, k: 1, face: FACE, held: null }, BELT = [{ m: 'lastWool16', bone: 0, off: [.10, .062, -.118], rot: [1.45, .1, 1.35], s: .8 }], HO = { roll: .75, out: .12, wrist: -.25 };
+  let story = null, seen = -9;
+  if (typeof LEADSKIN16 !== 'undefined' && LEADSKIN16.drawEyes) { const old = LEADSKIN16.drawEyes; LEADSKIN16.drawEyes = function (m, f, l, b, a) { return old.call(this, m, f, l, b, performance.now() * .001 - seen < .4 ? Math.max(a || 0, FACE.tears) : a); }; }
+  function face() { const c = g('cry'), b = Math.max(0, Math.sin(clock * 1.9)) * c, sh = g('shake'), v = VO()?.cur && /^lisuna/.test(VO().cur) ? VO().jaw() : -1, bl = Math.max(0, 1 - Math.abs((clock * .37 % 1) - .5) * 26); FACE.brow = g('brow') + b * .08; FACE.browIn = g('knit'); FACE.jaw = Math.max(v >= 0 ? v * .62 : 0, .05 + .10 * G.sag + .08 * sh + b * .06); FACE.smile = -.40 - b * .08; FACE.pucker = -.10 - .12 * sh; FACE.lid = Math.max(g('lid'), bl); FACE.ly = g('down'); FACE.tears = .5 + .7 * c; }
+  /* her two hands on the weight, whoever looks */
+  function hands(dna) { if (own) return; const q = R(), b = C.s > 0 ? 1 : 0; HO.roll = .95; HO.out = .16; HO.wrist = -.2; q.hand(dna, b, BK[0], BK[1], BK[2], 1, HO); q.hand(dna, 1 - b, KN[0], KN[1], KN[2], 1, HO); q.fingers(dna, 0, 'half', 'half', 1); q.fingers(dna, 1, 'half', 'half', 1); }
+  function lisuna(load) { face(); seen = performance.now() * .001; ME.k = load; ME.held = story && story.strandCloth ? BELT : null; const d = c117Dna('Lisuna').dna; if (load > .5) hands(d); return d; }
+
+  /* ---------- the others ---------- */
+  /* one row each: where, which way, what they are doing. k is the row's number, so a pose finds its own row */
+  const ACT = [], TALK = { jaw: 0 }; let speaking = '';
+  function add(who, x, z, yaw, o) { const a = Object.assign({ who, x, z, y: gy(x, z), yaw, face: null, nod: 0, nodT: 0, look: 0, lookT: 0, bend: 0, bendT: 0, sp: .9, an: 0, mv: 0, path: null, then: null, stone: -1, hand: 0, handT: 0, kneel: 0, kneelT: 0, id: ACT.length, seed: ACT.length * 1.7, opt: null }, o || {}); a.opt = { k: a.id + 1, chase16: true, spd: 0, anim: 0, mvf: 0, look: 0, talk: false, face: null, seed: a.seed, hide: true }; a.F = { brow: .1, browIn: .5, wide: 0, jaw: 0, smile: -.22, lid: .16, lx: 0, ly: 0, pucker: 0, tears: 0 }; ACT.push(a); return a; }
+  const who = n => ACT.find(a => a.who === n);
+  C117_POSE.home16man = (A, D, k, t) => {
+    const a = ACT[k - 1]; if (!a) return; const b = ss(a.bend), q = ss(a.kneel), s = Math.sin(clock * .9 + a.seed); A.T1[0] = (A.T1[0] || 0) - 1.02 * b - .22 * q + s * .010; A.T1[2] = (A.T1[2] || 0) + s * .012; A.H1[0] = a.nod + .25 * b; A.H1[1] = a.look; const full = a.stone >= 0 ? 1 : 0;
+    A.la = mix(.10, .86, Math.max(b, full)); A.ra = mix(.10, .86, Math.max(b, full)); A.lf = A.rf = mix(.26, mix(.55, 1.32, full), Math.max(b, full)); A.lz = -.04 - .10 * full; A.rz = .04 + .10 * full;
+    if (b > .02 || q > .02) { A.P0[0] = D.legLen * (1 - .30 * b * (1 - q) - .46 * q); A.legs = LM; LM[0] = mix(1.05 * b, .35, q); LM[1] = mix(-.05 - 1.25 * b, -2.3, q); LM[2] = mix(.85 * b, 1.55, q); LM[3] = mix(-.05 - 1.15 * b, -1.6, q); }
+  };
+  function walkers(dt) {
+    for (const a of ACT) { const e = 1 - Math.exp(-dt * 3.2); a.nod += (a.nodT - a.nod) * e; a.look += (a.lookT - a.look) * e; a.bend += cl(a.bendT - a.bend, -dt / .62, dt / .62); a.kneel += cl(a.kneelT - a.kneel, -dt / .9, dt / .9); a.hand += cl(a.handT - a.hand, -dt / .9, dt / .9);
+      let v = 0; if (a.path) { const p = a.path[0], d = Math.hypot(p[0] - a.x, p[1] - a.z); if (d < .10) { a.path.shift(); if (!a.path.length) { a.path = null; const f = a.then; a.then = null; if (f) f(a); } } else { v = Math.min(a.sp, d * 3 + .15) * (1 - .8 * a.bend); const y1 = c117Yaw(p[0] - a.x, p[1] - a.z); a.yaw += wrap(y1 - a.yaw) * (1 - Math.exp(-dt * 6)); a.x += (p[0] - a.x) / d * v * dt; a.z += (p[1] - a.z) / d * v * dt; } } else if (a.turn !== undefined) a.yaw += wrap(a.turn - a.yaw) * (1 - Math.exp(-dt * 3.4));
+      a.mv += (v - a.mv) * (1 - Math.exp(-dt * 8)); a.an += a.mv * dt * 4.6; a.y = gy(a.x, a.z); }
+  }
+  const go = (a, x, z, then, sp) => { if (!a) return; a.path = [[x, z]]; a.then = then || null; if (sp) a.sp = sp; }, look = (a, x, z) => { if (a) a.turn = c117Yaw(x - a.x, z - a.z); };
+  function people() { const j = VO()?.jaw() ?? -1; for (const a of ACT) { if (a.off) continue; const o = a.opt, F = a.F, on = speaking === a.who; o.spd = a.mv; o.mvf = Math.min(1, a.mv / 1.1); o.anim = a.an; F.lid = Math.max(a.nod < -.2 ? .42 : .14, Math.max(0, 1 - Math.abs(((clock * .31 + a.seed) % 1) - .5) * 28)); F.ly = a.nod < -.2 ? -.6 : 0; F.jaw = on ? j >= 0 ? j * .6 : .12 : 0; o.face = F; o.talk = false;
+      if (a.hand > .01 && a.at) { const d = c117Dna(a.who).dna, p = a.at; a.at === HD && R().hand(d, a.hs ?? 1, p[0], p[1] - .035, p[2], ss(a.hand), HO); } c117Cast(a.who, a.x, a.y, a.z, a.yaw, 'home16man', o); if (a.stone >= 0) stoneAt(1, a.stone, a.id % 3, a.x - Math.sin(a.yaw) * .30, a.y + mix(.80, .24, ss(a.bend)), a.z - Math.cos(a.yaw) * .30, a.yaw + a.id, .92); } }
+
+  /* ---------- stones: hers, the loose ones, the ones in somebody's arms. Drawn with the island's own (BURY16) ---------- */
+  const ST = { n: 0, m: new Array(80).fill(''), d: new Float32Array(80 * 5), t: 0 }, NAME = [0, 1].map(f => [0, 1, 2].map(k => [0, 1, 2].map(v => 'bury16' + 'ef'[f] + k + v)));
+  function stoneAt(flat, k, v, x, y, z, yaw, s) { if (ST.n >= 80) return; const i = ST.n++; ST.m[i] = NAME[flat][k][v]; const j = i * 5; ST.d[j] = x; ST.d[j + 1] = y; ST.d[j + 2] = z; ST.d[j + 3] = yaw; ST.d[j + 4] = s; }
+  { const old = scatterDraw82; scatterDraw82 = function () { const r = old.apply(this, arguments); if (ST.n) { const q = HH.rooted16 && HH.rooted16.state; if (q) q.hold++; try { for (let i = 0; i < ST.n; i++) { const j = i * 5, d = ST.d; ibAdd(ST.m[i], d[j], d[j + 1], d[j + 2], d[j + 3], d[j + 4], d[j + 4], d[j + 4], 1, 1, 1, 1, 0, 1, 0); } } catch (e) { bad(e, 'stones'); } finally { if (q) q.hold--; } } return r; }; }
+  if (typeof l116Casters === 'function') { const old = l116Casters; l116Casters = function (cx, cz) { const r = old.apply(this, arguments); try { for (let i = 0; i < ST.n; i++) { const j = i * 5, d = ST.d; if (Math.hypot(d[j] - cx, d[j + 2] - cz) < 40) l116Add(ST.m[i], d[j], d[j + 1], d[j + 2], d[j + 3], d[j + 4], d[j + 4], d[j + 4]); } } catch (e) { bad(e, 'shade'); } return r; }; }
+  /* the mound itself: what has been set so far */
+  const plan = () => { if (!W.A || W.ax !== W.x || W.az !== W.z || W.ay !== W.yaw) { W.y = gy(W.x, W.z); W.A = HH.bury16.plan(W); W.ax = W.x; W.az = W.z; W.ay = W.yaw; } return W.A; }, FULL = 15;
+  function mound(set) { const A = plan(); for (let i = 0; i < set.length && i < FULL; i++) { const j = i * 5; if (set[i] >= 0) stoneAt(A[j], set[i], i % 3, A[j + 1], A[j + 2], A[j + 3], A[j + 4], 1); } }
+
+  Object.assign(G, { N, to, g, C, HER, ACT, W, M, FOV, song, hushSong, steer, clear, hold, add, who, go, look, mound, plan, stoneAt, people, lisuna, hands, lower, person, say, prompt, press, bare, FULL, dead, advance, later, flush, START, slow, ST, BK, KN, HD,
+    get clock() { return clock; }, set clock(v) { clock = v; }, frame() { ST.n = 0; }, setBump(v) { bump = v; }, setSwing(v) { swing = v; }, setOwn(v) { own = v; }, setStory(s) { story = s; }, setSpeaking(s) { speaking = s; }, tickLine(dt) { if (lineT > 0 && (lineT -= dt) <= 0) line.style.opacity = '0'; }, bad, ss, cl, wrap, mix, gy, snd, buzz, ME });
+  return G;
+})();
+/* ===================== [GOING HOME 16] END ===================== */

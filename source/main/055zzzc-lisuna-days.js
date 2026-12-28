@@ -719,7 +719,9 @@ HH.lisunaDays=(()=>{
     function free(id,resume){
       const kept=id==='spring',hunt=id==='hunt16',night=id==='night16',later=id==='later16';
       const site=L.aulinai;
+      const home16=()=>({ctx,stage,view,at3,SEEN,T,knock,id,site,sea:site?.sea||island.site?.sea||[0,1],free,L,dry,reachable});
       const prep=HH.openDays16?.prepare(story,id,resume);
+      if(site&&HH.goingHome16?.owns(story))return HH.goingHome16.resume(home16());   // on the way home with her when the game was closed (055zzzzzzz4)
       if(hunt&&!prep.places)prep.places=story.wood?.refugePlan||HH.firstEncounter.locate(island,L,dry,reachable);
       const dest=hunt?prep.places.approach:night||later?L.start:kept?L.spring:L.gate;
       const from=prep?.pos;
@@ -810,7 +812,8 @@ HH.lisunaDays=(()=>{
           if(w.failures>=3)choices.push(['Let them go',()=>{wood.skip();free(id,true)}]);
           return scene('Mission failed','Lisuna',w.defeat==='death'?'I lunged a second time. He had his blade out.':'He caught my wrist. The other man took my feet.','grief',choices);
         }
-        if(r==='last16')return HH.lastLine16.play({ctx,stage,view,at3,SEEN,T,knock,id,site,sea:last.sea,free});
+        if(r==='last16')return HH.lastLine16.play(home16());
+        if(r==='home16:back')return HH.goingHome16.back(home16());   // too low on the beach: the sea took the top stones (055zzzzzzz4)
         if(r==='strand')return strand(id);
         if(hunt)return encounter();
         if(night)return ending(true);
