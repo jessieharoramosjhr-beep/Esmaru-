@@ -69,6 +69,7 @@ HH.scent16 = (() => {
     gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uLit, LIT[0], LIT[1], LIT[2]); gl.uniform3fv(pr.u['uCol[0]'] || pr.u.uCol, COL); const cu = gl.isEnabled(gl.CULL_FACE); gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.drawArrays(gl.TRIANGLES, 0, o / 8); gl.depthMask(true); gl.disable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); if (cu) gl.enable(gl.CULL_FACE); A.drawn = o / 48; restoreProgE();
   }
   { const old = bloodDraw; bloodDraw = function () { const r = old.apply(this, arguments); const t = performance.now(); try { draw(); } catch (e) { A.err = String(e && e.stack || e).slice(0, 400); } A.ms += (performance.now() - t - A.ms) * .1; return r; }; }
-  return Object.assign(A, { carry, nose, wind, sources, SRC, get n() { return ns; }, get dir() { return [wx, wz, ws]; } });
+  Object.defineProperties(A, { n: { get: () => ns }, dir: { get: () => [wx, wz, ws] } });   /* not in the line below: Object.assign copies what a getter says once, and the wind stood at 0 for ever */
+  return Object.assign(A, { carry, nose, wind, sources, SRC });
 })();
 /* ===================== [SCENT 16] END ===================== */
