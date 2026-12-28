@@ -47,7 +47,7 @@ HH.stalkEye16=(()=>{
       let s=null,free=null;
       for(const q of SLOTS){if(q.name===who){s=q;break}if(!free&&q.seen<rf-120)free=q}
       if(!s&&free){s=free;s.name=who;s.lx=s.lz=NaN;s.vis=false;s.visT=0;s.red=!KEI.has(who)&&!a.kin16||!!HH.unravel16?.kinRed()}   // [G] her people turn red once she kills one of them (all at once: open question for Jessie)
-      if(s){s.x=a.x;s.y=a.y;s.z=a.z;s.yaw=a.yaw||0;s.seen=rf}
+      if(s){s.x=a.x;s.y=a.y;s.z=a.z;s.yaw=a.yaw||0;s.lie=!!a.corpse16;s.seen=rf}
     }
   }
   function print(x,y,z,kind,yaw,side){
@@ -115,6 +115,22 @@ HH.stalkEye16=(()=>{
     c.globalCompositeOperation='destination-out';c.strokeStyle='#000';c.lineWidth=px*2;c.stroke();
     c.globalCompositeOperation='source-over';
   }
+  // Somebody lying on the ground: head, trunk, two legs and an arm flung out, one outline round all of them.
+  // Along the body (hips to head), across it, the same for the other end, half the thickness.
+  const LIE=[.70,0,.74,0,.10,.44,0,-.02,0,.155,-.02,.07,-.82,.17,.075,-.02,-.07,-.80,-.10,.075,.42,.14,.52,.60,.05,.40,-.15,-.08,-.24,.05];
+  function lying(s,col){
+    const X=Math.sin(s.yaw),Z=Math.cos(s.yaw),c=ctx2,y=s.y+.14;c.lineCap='round';
+    for(let pass=0;pass<3;pass++){
+      c.globalCompositeOperation=pass<2?'source-over':'destination-out';c.strokeStyle=pass===0?col+'.10)':pass===1?col+'.95)':'#000';
+      for(let i=0;i<LIE.length;i+=5){
+        const a=LIE[i],b=LIE[i+1],e=LIE[i+2],f=LIE[i+3];
+        if(!proj(s.x+X*a-Z*b,y,s.z+Z*a+X*b,SC)||!proj(s.x+X*e-Z*f,y,s.z+Z*e+X*f,SD))continue;
+        const w=Math.max(1.2*dpr,LIE[i+4]*innerHeight*dpr/Math.max(.5,(SC[2]+SD[2])*.5)*1.1)*2;
+        c.lineWidth=w+(pass===0?9*dpr:pass===1?3*dpr:0);c.beginPath();c.moveTo(SC[0],SC[1]);c.lineTo(SD[0]+.01,SD[1]);c.stroke();
+      }
+    }
+    c.globalCompositeOperation='source-over';N16.caps++;
+  }
   // Right after each render: the cast list and mVP are the ones of the picture just drawn, so the outlines sit on the
   // bodies with no frame of lag. (The open day's tick runs inside the stage, before this frame's cast is pushed.)
   {const r0=render;render=function(){const r=r0.apply(this,arguments);if(cur){try{people();if(on||wasOn)draw()}catch(_){}}return r}}
@@ -142,8 +158,8 @@ HH.stalkEye16=(()=>{
     for(const s of SLOTS){
       if(s.seen<rf-3||!s.name)continue;
       const d=Math.hypot(s.x-P.x,s.z-P.z);if(d>R)continue;
-      if((s.visT-=1/60)<=0){s.visT=.25;s.vis=sees(s.x,s.y+1.2,s.z)}
-      if(s.vis){capsule(s.x,s.y+.35,s.z,s.x,s.y+1.45,s.z,.3,s.red?RED:WHITE);seen(s.name,d)}
+      if((s.visT-=1/60)<=0){s.visT=.25;s.vis=sees(s.x,s.y+(s.lie?.32:1.2),s.z)}
+      if(s.vis){if(s.lie)lying(s,s.red?RED:WHITE);else capsule(s.x,s.y+.35,s.z,s.x,s.y+1.45,s.z,.3,s.red?RED:WHITE);seen(s.name,d)}   // somebody lying dead is outlined lying
     }
     for(const e of ents){
       if(!e.lisuna16||e.dead||e.hidden||e.kill16)continue;N16.ents[0]++;
@@ -154,7 +170,10 @@ HH.stalkEye16=(()=>{
       capsule(e.x-fx*L2,e.y+h,e.z-fz*L2,e.x+fx*L2,e.y+h,e.z+fz*L2,(lz?.07:.26)*(e.sz111||1),beast);
       seen(e,d);
     }
+    // What other modules know about the ground (the signs down to the beach, 055zzzzzzz2): drawn with the same hand.
+    if(MORE.length){const w=performance.now()/1000;TOOL.c=c;TOOL.R=R;TOOL.dpr=dpr;TOOL.dt=Math.min(.2,w-(TOOL.at||w));TOOL.at=w;TOOL.open=openT;for(const f of MORE)f(TOOL)}
   }
+  const MORE=[],TOOL={c:null,R:0,dpr:1,dt:0,at:0,open:0,proj,capsule,sees,SC,SD,WHITE,RED};
   // Practice: the first sight of each thing in an opening earns a little.
   const spotted=new Set();
   function seen(k,d){if(spotted.has(k)||!cur)return;spotted.add(k);gain(d>20?3:2)}
@@ -191,7 +210,7 @@ HH.stalkEye16=(()=>{
       if(sp<.2&&!on){still+=min;if(still>3){p.focus=Math.min(100,(p.focus??100)+min*10/60);if(still>60){E.chain=0}}}else still=0;
       if(p.flags?.rested){E.chain=0;p.flags.rested=false}
       if(on){
-        t-=dt;if(t<=0||busy)close();
+        t-=dt;openT+=dt;if(t<=0||busy)close();
       }else if(edge&&!busy&&p.route!=='watch'){
         const cost=Math.round(COST*(1+.1*E.chain));
         if((p.focus??100)<cost){line='My eyes won’t hold anything. I need to rest, or sleep.';lineT=4}
@@ -219,7 +238,7 @@ HH.stalkEye16=(()=>{
       let trunk=false;try{trunk=!!lisunaTrunkBetween(ex,ez,e.x,e.z)}catch(_){}
       out.push({k:e.kind16||e.type,d:+d.toFixed(1),dy:+(e.y-c117Gy(e.x,e.z)).toFixed(2),ground:+worst.toFixed(2),trunk})}
     return out}
-  return {start,why,stop:()=>{on=false;cur=null;curP=null;try{document.body.classList.remove('stalk16')}catch(_){}},trace:()=>cur&&{xp:cur.xp,lvl:cur.lvl,chain:cur.chain,on,prints:count,wild:+(curP?wanton(curP):0).toFixed(2),beast,drawn:{...N16},
+  return {start,why,more:MORE,get open(){return on},shut:()=>{on=false;try{document.body.classList.remove('stalk16')}catch(_){}},think:s=>{if(cur)cur.say=s},stop:()=>{on=false;cur=null;curP=null;try{document.body.classList.remove('stalk16')}catch(_){}},trace:()=>cur&&{xp:cur.xp,lvl:cur.lvl,chain:cur.chain,on,prints:count,wild:+(curP?wanton(curP):0).toFixed(2),beast,drawn:{...N16},
     canvas:canvas&&[canvas.width,canvas.height,getComputedStyle(canvas).zIndex],
     slots:SLOTS.filter(s=>s.name&&s.seen>rf-90).map(s=>[s.name,s.red?'red':'white',s.vis,+Math.hypot(s.x-P.x,s.z-P.z).toFixed(1)])}};
 })();

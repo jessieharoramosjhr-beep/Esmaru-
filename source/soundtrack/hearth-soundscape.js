@@ -2529,7 +2529,8 @@
           src.stop(now + 0.05);
         } catch (_) {}
       a.out.disconnect();
-      a.out = null;
+      a.pan?.disconnect();
+      a.out = a.pan = null;
       a.srcs.clear();
     }
     function ambTargets(now) {
@@ -2569,6 +2570,16 @@
       if (st.zone === "well" || st.zone === "cave" || st.cave) t.drips = 0.3;
       if (now - fireAt < 4) t.fire = clamp(fireLvl, 0, 1) * 0.6;
       if (out && st.forest) t.leaves = 0.24 * dry;
+      /* down by the water (OPEN AIR 16): strand 0..1 is how near. The surf leads, the wind has nothing in its way, the wood falls back */
+      const q = out ? clamp(st.strand || 0, 0, 1) : 0;
+      if (q > 0.02) {
+        t.surf = 0.10 + 0.70 * q * q + 0.35 * q;
+        t.wind = (t.wind || 0) + 0.12 * q;
+        if (t.gulls) t.gulls = 0.04 + 0.05 * q;
+        for (const s of ["insectsDay", "insectsNight", "birdsDawn", "leaves"])
+          if (t[s]) t[s] *= 1 - 0.8 * q;
+        delete t.stream;
+      }
       if (!sea && out && (st.water || 0) > .15) t.stream = Math.min(.4, st.water * .4);
       site110Targets(t, st, out, night);
       const hush = 1 - clamp(st.hush || 0, 0, 1) * 0.45;
@@ -2610,10 +2621,16 @@
         if (want > 0.01 && !a.out) {
           a.out = ctx.createGain();
           a.out.gain.value = 0;
-          a.out.connect(worldInput);
+          a.pan = slot === "surf" && ctx.createStereoPanner ? ctx.createStereoPanner() : null; // the sea is on one side of you
+          if (a.pan) {
+            a.out.connect(a.pan);
+            a.pan.connect(worldInput);
+          } else a.out.connect(worldInput);
           ambSource(a, now + 0.05);
         }
         if (a.out) {
+          if (a.pan)
+            a.pan.pan.setTargetAtTime(clamp(state.strandPan || 0, -0.8, 0.8), now, 0.35);
           a.out.gain.setTargetAtTime(
             want * AMB_LEVEL * (AMB_TRIM[slot] || 1),
             now,

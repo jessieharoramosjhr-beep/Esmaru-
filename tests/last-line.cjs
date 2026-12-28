@@ -5,6 +5,8 @@
      PART=mid   tapped at an even pace: the crew hear it, their oars stop; nobody comes
      PART=speeds barely, steadily, flat out: the words come in order, and how fast you tap is how loud she says them
      PART=low   two or three taps: nobody hears; she is alone; the song still gets its last line
+     PART=knot  on the way down: her own knot on a rock; running past it, and stopping
+     PART=signs in her ordinary free time: the birds, her bare feet, the Eagle Eye; the scene begins only when she sees her
    node tests/last-line.cjs   Pictures: qa/last-line. Look at them. */
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright'),pad=require('./xbox-pad.cjs');
 const root=path.resolve('game'),OUT=path.resolve(process.env.OUT||'qa/last-line'),PART=process.env.PART||'loud';fs.mkdirSync(OUT,{recursive:true});

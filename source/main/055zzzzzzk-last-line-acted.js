@@ -126,8 +126,9 @@
     if (x.back) { cover = 'cape'; stones = 2; slow('lids', 1); FC.lid = 1; if (story.strandCloth) slow('fist', .12); wool = story.strandCloth ? 3 : 0; cam = 'two'; }
     FACE.x = B.x + B.ax * .54; FACE.z = B.z + B.az * .54; FACE.y = c117Gy(FACE.x, FACE.z); SPOT.stone.x = B.x + B.ax * .80 + nx() * .36; SPOT.stone.z = B.z + B.az * .80 + nz() * .36;
     go(H.r, x.back ? 'lap' : 'cheek', .01, 'half'); H.r.k = 1; go(H.l, x.back ? 'lap' : 'shoulder', .01, 'half'); H.l.k = 1; island.place({ x: K.x, y: K.y, z: K.z }, { x: B.x, z: B.z });
+    if (HH.openAir16) HH.openAir16.at = K;   /* the island goes on being heard from where she kneels */
     stage(h => {
-      const now = performance.now() * .001, dt = last ? cl(now - last, 0, .1) : .016; last = seen = now; if (!acting) advance(dt); if (passing) { NOW.tod = Math.min(tod0 + .20, NOW.tod + dt * .030); }
+      const now = performance.now() * .001, dt = last ? cl(now - last, 0, .1) : .016; last = seen = L.acted.on16 = now; if (!acting) advance(dt); if (passing) { NOW.tod = Math.min(tod0 + .20, NOW.tod + dt * .030); }
       dna.me = c117Dna('Lisuna').dna; dna.mum = c117Dna('Mira Vale').dna; const wh = R.watch(HER.dna || c117Dna('Aulinai').dna), wm = R.watch(dna.me); W.her = R.of(HER.dna) || null; W.me = R.of(dna.me) || null; if (mum) { R.watch(dna.mum); W.mum = R.of(dna.mum) || null; }
       if (near < 0 && W.her) { const a = Math.hypot(W.her[19 * 16 + 12] - K.x, W.her[19 * 16 + 14] - K.z), b = Math.hypot(W.her[21 * 16 + 12] - K.x, W.her[21 * 16 + 14] - K.z); near = a < b ? 0 : 1; HELD[0].bone = HELD[2].bone = near ? 21 : 19; HELD[1].bone = near ? 19 : 21; HELD[2].off[0] = near ? -.022 : .022; }
       L.put(site, FC); HER.jolt = 0; HER.turn = K.n * (.42 * g('face') - .22 * (1 - g('face'))); HER.pose = 'lastLie16k'; HER.held = wool < 2 ? ALL3 : TWO;   /* a little red shows between her fingers from the start, for whoever looks */ FC.lid = .36 + .64 * g('lids'); FC.jaw = .2 - .1 * g('lids');
