@@ -19,7 +19,7 @@ const server = http.createServer((q, r) => { const f = path.resolve(root, '.' + 
     if (path.basename(f) === 'hollow-hearth.js') b = Buffer.from(b.toString().replace(/window\.__HH_TEST(\)window\.__fix111=)/g, 'window.__LOOK$1'));
     r.setHeader('Content-Type', TYPE[path.extname(f)] || (/m4a$/.test(f) ? 'audio/mp4' : /mp3$/.test(f) ? 'audio/mpeg' : 'application/octet-stream')); const m = /bytes=(\d+)-(\d*)/.exec(q.headers.range || ''); if (m) { const a = +m[1], z = m[2] ? Math.min(+m[2], b.length - 1) : b.length - 1; r.writeHead(206, { 'Content-Range': `bytes ${a}-${z}/${b.length}`, 'Content-Length': z - a + 1 }); return r.end(b.subarray(a, z + 1)); } r.end(b); }); });
 let bad = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) bad++; };
-const kill = setTimeout(() => { console.log('FAIL out of time'); process.exit(2); }, (+process.env.LIMIT || 600) * 1000);
+const kill = setTimeout(() => { console.log('FAIL out of time'); process.exit(2); }, (+process.env.LIMIT || 1300) * 1000);
 (async () => {
   await new Promise(k => server.listen(0, '127.0.0.1', k));
   const browser = await chromium.launch({ channel: 'chromium', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
@@ -49,12 +49,12 @@ const kill = setTimeout(() => { console.log('FAIL out of time'); process.exit(2)
       else if (/Say nothing/.test(s.t)) await press(pad.B); await wait(300);
     }
     await hold(false); ok(pages === 3, 'three pages at the mat (' + pages + ')'); ok(foot, 'she gets up and goes after Aulinai');
-    /* she stands up, and sees Aulinai between the trees: about six seconds, then the stick is hers */
+    /* she stands up, and sees Aulinai between the trees: about seven seconds of the story, then the stick is hers. With a second browser on the machine that is 150 pictures at one a second: two minutes were too few, live version or not (28 Dec) */
     const cdp = process.env.TOUCH ? await ctx.newCDPSession(page) : null, touch = (type, ...p) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: p.map(([x, y], id) => ({ x, y, id })) });
     if (cdp) { ok(await page.evaluate(() => !!document.elementFromPoint(200, 260)?.closest('dialog')), 'a finger on the picture reaches her walk'); await touch('touchStart', [200, 260]); await touch('touchMove', [200, 236]); await touch('touchMove', [200, 170]); }
     await page.evaluate(touching => { window.__free = true; if (!touching) __padAxis(1, -1); }, !!cdp); const at = () => J("({x:P.x,z:P.z,reveal:HH.islandNight.trace?.()?.reveal??null,d:LOOKS16.last,shot:HH.shots16.live,lens:HH.acted16.lens,look:Math.hypot(camEx-P.x,camEz-P.z)})");
     let a = await at(), far = 0, n = 0, left = 0, worst = 0; const x0 = a.x, z0 = a.z; await page.screenshot({ path: path.join(OUT, '5-up.jpg'), type: 'jpeg', quality: 84 });
-    for (const t0 = Date.now(); Date.now() - t0 < 120000 && far < 14;) { await wait(400); a = await at(); far = Math.max(far, Math.hypot(a.x - x0, a.z - z0)); if (far < .5) continue; n++; if (!a.shot) { worst = Math.max(worst, a.look); if (a.look > .8) left++; } }
+    for (const t0 = Date.now(); Date.now() - t0 < 420000 && far < 14;) { await wait(400); a = await at(); far = Math.max(far, Math.hypot(a.x - x0, a.z - z0)); if (far < .5) continue; n++; if (!a.shot) { worst = Math.max(worst, a.look); if (a.look > .8) left++; } }
     await page.screenshot({ path: path.join(OUT, '6-in-the-dark.jpg'), type: 'jpeg', quality: 84 });
     ok(far >= 14, `the stick held forward takes her somewhere (${far.toFixed(1)} m)`); ok(n > 2 && !left, `and the picture goes with her: ${n} looks, at most ${worst.toFixed(2)} m from her eyes, left behind ${left} times`); ok(!a.lens, 'the lens of the page at the mat has let go');
     await page.evaluate(() => { window.__free = false; }); await wait(1500);   /* a picture takes longer than a tap here */

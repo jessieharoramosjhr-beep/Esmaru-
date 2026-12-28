@@ -285,7 +285,7 @@ void main(){float fi=mod(aI,uN);vec4 F=uF[0],G=uG[0];for(int j=1;j<8;j++){if(flo
   function clearAll() { for (const id of [...FX119.sims.keys()]) kill(FX119.sims, id); O.nt = 0; O.nsp = 0; O.nsm = 0; FX119.n = 0; O.haze = 0; }
   function follow(map) { for (const s of map.values()) { const e = s.e; if (!e || !s.body) continue; const y = e === P ? P.y : e.y; s.dx += e.x - s.x; s.dz += e.z - s.z; s.x = e.x; s.y = y; s.z = e.z; } }
   function tick() {
-    const t0 = performance.now(), now = t0 / 1000, dt = Math.min(.05, now - (O.lt || now)); O.lt = now;
+    const t0 = performance.now(), now = t0 / 1000, dt = Math.max(0, Math.min(.05, now - (O.lt || now))); O.lt = now;   /* never less than nought: a flame of less than no age has no heat, for good, and its light turns black whatever it reaches (28 Dec) */
     if (IN.on) return; if (O.IS.size) for (const id of [...O.IS.keys()]) kill(O.IS, id);
     if (S.flames84 === false || CAS.on || !running) { if (FX119.sims.size || O.nt || O.nsm) clearAll(); return; }
     O.gT -= dt; if (O.gT <= 0) { O.gT = .25; gather(); try { O.pu = pushers89(); } catch (_) { O.pu = null; } }
