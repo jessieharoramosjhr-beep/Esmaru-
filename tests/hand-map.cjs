@@ -1,6 +1,7 @@
 /* The black hands (Jessie, 24 Dec 2026). A phone short of memory can hand the game a hand picture that decoded to nothing: all black, and no error. The hand's
    shader reads it as "darken". Here every hand picture arrives black at first: the hands must keep their own colour, and take the real picture when it comes.
    Pictures: qa/hand-map/. Run: node tests/hand-map.cjs */
+process.env.QS = process.env.QS || '?pressed=0';   /* since 1.14.29 a chip that can reads the pressed twin, which nothing has to unpack: this is about the devices that still get the JPG */
 process.env.START_ONLY = '1'; process.env.PAD = '1'; process.env.MUTE = '1'; process.env.SEED = process.env.SEED || '905357006'; process.argv[2] = 'First Light';
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'hand-map'); fs.mkdirSync(OUT, { recursive: true });
 const PRE = path.join(require('os').tmpdir(), 'hand-map-pre-' + process.pid + '.js');

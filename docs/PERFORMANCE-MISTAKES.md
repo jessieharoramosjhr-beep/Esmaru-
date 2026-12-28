@@ -97,7 +97,7 @@ picture, what it was doing, and every body made. Read its header first.
 - **Alone on the machine.** Two other browsers made everything 1.3 to 2 times slower. Compare only runs made in the same way, best one right after the other.
 - **A computer without a graphics chip paints with the processor,** and the page waits for it for up to 31 seconds. That is not the game. Leave out drawing, `clear`, `generateMipmap`, `copyTexImage2D` and instanced drawing while you time (PERFORMANCE.md, "Measuring").
 - **A test paints only the pictures it looks at.** Ours for the light on her hands painted all six hundred steps up to a house and ran out of time after twenty minutes, twice. Switch the drawing calls off while she walks and on for the
-  picture; draw that one twice, for the first fills what the second needs (`blind` in `tests/one-light.cjs`, `__blind` in `tests/step-clock.js`).
+  picture; draw that one twice, for the first fills what the second needs (`__blind` in `tests/step-clock.js`; from 1.14.33 `blind` in `tests/one-light.cjs`).
 - **Both builds, the same place, the same moment.** Two pictures of the shore turned out to be two different shores, and one comparison read the same picture twice and found "no difference".
 - **A test that fails may be wrong itself.** Two of ours gave the game less time than a busy machine needs. Find out which before you change the game, and never make a test softer without saying why in it.
 - **Count as well as time.** How many bodies, questions, new things and triangles is the same on every machine; milliseconds are not.
