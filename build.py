@@ -71,17 +71,6 @@ t.write_text(s, encoding='utf-8')
 os.replace(t, D / 'hollow-hearth.js')
 print(f'Built game/hollow-hearth.js from {len(parts)} files in source/main/.')
 
-# 2b. The list the offline copy goes by (game/sw.js): every file of this build, a fingerprint of its content and its size.
-build = re.search(r"const BUILD = '(esmaru-[^']+)'", (D / 'sw.js').read_text(encoding='utf-8')).group(1)
-files = {}
-for q in sorted(D.rglob('*')):
-    rel = q.relative_to(D).as_posix()
-    if q.is_file() and rel not in ('sw.js', 'files.json') and not q.name.startswith('.'):
-        data = q.read_bytes()
-        files[rel] = [hashlib.sha1(data).hexdigest()[:16], len(data)]
-(D / 'files.json').write_text(json.dumps({'build': build, 'files': files}, separators=(',', ':')), encoding='utf-8')
-print(f'Listed {len(files)} files, {sum(f[1] for f in files.values()) / 1048576:.0f} MB, in game/files.json.')
-
 # 3. Copy the standalone modules.
 for module in (B / 'source').glob('*.js'):
     shutil.copy2(module, D / module.name)
@@ -91,6 +80,18 @@ for module in (B / 'source/soundtrack').glob('*.js'):
     subprocess.run([e, str(module), '--minify-whitespace', '--legal-comments=none',
                     '--charset=utf8', '--log-level=error',
                     '--outfile=' + str(D / 'soundtrack' / module.name)], check=True)
+
+# 5. The list the offline copy goes by (game/sw.js): every file of this build, a fingerprint of its content and its size.
+#    After everything else is written: a file whose fingerprint is not the listed one is never kept.
+build = re.search(r"const BUILD = '(esmaru-[^']+)'", (D / 'sw.js').read_text(encoding='utf-8')).group(1)
+files = {}
+for q in sorted(D.rglob('*')):
+    rel = q.relative_to(D).as_posix()
+    if q.is_file() and rel not in ('sw.js', 'files.json') and not q.name.startswith('.'):
+        data = q.read_bytes()
+        files[rel] = [hashlib.sha1(data).hexdigest()[:16], len(data)]
+(D / 'files.json').write_text(json.dumps({'build': build, 'files': files}, separators=(',', ':')), encoding='utf-8')
+print(f'Listed {len(files)} files, {sum(f[1] for f in files.values()) / 1048576:.0f} MB, in game/files.json.')
 
 # 3. Story poses live in one shared table (C117_POSE), so a second one of the same name silently replaces the first, in the
 #    older scene too. That happened eight times before 23 Dec 2026. Say so; give the newer pose another name.

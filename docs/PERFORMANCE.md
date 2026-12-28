@@ -1,0 +1,109 @@
+# How Esmaru stays smooth on a phone and a Chromebook
+
+Work sheet 58. Jessie, 28 Dec 2026:
+- "Can you make sure that the performance on iPhone 13 and 14 and Chromebook and like everything is like really good? … I
+  want the game to run extremely smoothly. You should be able to play every mission from everything that we've done."
+- "I can't even play the first supper without it like glitching out … it moves so slowly and you can't even move the
+  camera without it like taking like 4 seconds like lagging."
+- "The offline version of the game is also not up to date like at all." (That half is in [IPHONE.md](IPHONE.md).)
+
+**[S]** = sourced, **[M]** = measured here, **[G]** = our inference. Gaps are named.
+
+**Measured here means:** an iPhone 13, 14 or Chromebook profile in a test browser on a computer without a graphics chip.
+Counts (things built, questions asked, triangles, memory) are the same as on a phone. Milliseconds are this computer's,
+not a phone's. Nobody has yet measured a real iPhone with these changes.
+
+## What made the supper stop
+
+**[M]** Four things, all at once, in the first picture and again at every turn of the camera:
+
+| What happened | How often at the supper | What it is now |
+|---|---|---|
+| The page asked the graphics chip a question and stood still until it had finished everything before | 148 to 176 times in every picture | 0 |
+| Shaders (the small programs that paint skin, cloth, hair, rock) were built in the middle of play | 66 in the first pictures, more at each turn | sent ahead from the title and the film; whatever is left is built behind the dark |
+| Clothes, trees, ground and rocks were made the first time they came into the picture | about 640 things | built behind the dark before the scene opens; 0 while turning all the way round |
+| Every plant and tree of the island was asked how old, how tall and how worn it is | every one, in every picture | an answer holds half a second close by and about four seconds farther off |
+
+**[M]** What one picture costs the processor at the supper, with drawing switched off: about 90 ms before, 20 to 27 ms
+now. The rest is mostly people and their cloth.
+
+## The parts
+
+| Part | File | What it does | Off for a comparison |
+|---|---|---|---|
+| Graphics memory layer (`GLMEM16`) | `000-a-gl-memory.js` | Remembers what the page last told the chip, so asking it back never leaves the page; drops calls that change nothing. 14,000 remembered answers were compared with the chip's own: none was wrong | `?glmem=0` |
+| Shader book (`SHADE16`) | `000-b-shader-book.js`, `game/story/shader-book.json` | The text of every shader the missions use, sent to the chip a few at a time while the title and film show. A device adds the ones it needed that the book lacks | `?book=0` |
+| Building behind the dark (`HH.warm16`) | `055zzzzzzz-warm-up.js` | Before a mission's first picture, the lens turns through four sides until nothing new has to be made. Her evening stands still meanwhile. A thin gold line shows how far it is. At most 14 seconds | `?warm=0` |
+| Remembered plants | `055zzzzz5`, `036`, `034` | See the table above. Not all at once when the hour turns: each plant has its own moment | |
+| Resolution governor | `055zzc-smooth-frame.js` | One long picture (a file coming in) no longer counts as a slow chip and drops the sharpness; two in a row do | |
+
+## Rules for everything new
+1. **Never ask the chip** (`getParameter`, `isEnabled`, `getUniform`, `getError`, `readPixels`, `checkFramebufferStatus`)
+   while playing. The layer answers the common ones; the others still stop the game.
+2. **A new or changed shader goes in the book.** Run the tour and make the book again (below). One that is missing still
+   works, it is only built in the middle of play.
+3. **Make it before it is seen.** What a scene needs should be in place when the dark lifts. If it is made on first
+   sight, the warm-up finds it only if turning the lens shows it.
+4. **An answer about something that does not change is kept,** not worked out in every picture. Give each thing its own
+   moment to ask again, or they all ask in the same picture.
+5. **Pictures (textures) for people and rooms are compressed** (`tools/astc/build_astc.py`): on the chip a 1024 PNG takes
+   about nine times what the compressed one does.
+6. **Every push to main publishes the game.** The build tag is a fingerprint of the content, so a push that changes only
+   documents costs players nothing.
+
+## Measuring
+```
+node tools/perf/tour.cjs                                   every mission of Settings → Story as an iPhone
+DEVICE=chromebook MISSIONS=supper,lamp node tools/perf/tour.cjs
+node tools/perf/shader-book.cjs <the tour's output folder> makes game/story/shader-book.json from what the tour saw
+```
+For each mission the tour writes the longest first pictures, the processor's cost, draws, triangles, questions, graphics
+memory, the shaders and a picture.
+
+### Every mission before the warm-up (28 Dec, iPhone 13 profile) **[M]**
+No mission had a page error, and none asks the chip anything while playing. "First picture" is how long the game stood
+still when the scene opened.
+
+| Mission | First picture, s | Processor, ms a picture | Draws | Triangles, thousands | Pictures, MB | Meshes, MB | Shaders built in play |
+|---|---|---|---|---|---|---|---|
+| supper | 12.7 | 103 | 419 | 1581 | 256 | 249 | 66 |
+| supperReply16 | 13.1 | 88 | 253 | 758 | 272 | 223 | 68 |
+| crawl16 | 7.0 | 37 | 64 | 280 | 270 | 204 | 46 |
+| lamp | 10.6 | 50 | 197 | 510 | 276 | 209 | 51 |
+| home | 10.4 | 63 | 196 | 483 | 264 | 206 | 52 |
+| weaver | 13.1 | 144 | 366 | 939 | 265 | 227 | 73 |
+| ridge | 10.9 | 71 | 245 | 509 | 264 | 207 | 54 |
+| search | 9.0 | 56 | 300 | 701 | 264 | 209 | 51 |
+| dara | 13.4 | 82 | 285 | 525 | 264 | 213 | 58 |
+| spring | 13.1 | 75 | 299 | 587 | 296 | 240 | 64 |
+| dusk | 12.2 | 100 | 403 | 933 | 277 | 239 | 80 |
+| escort | 13.4 | 96 | 304 | 856 | 264 | 224 | 67 |
+| rescue | 10.8 | 134 | 308 | 547 | 264 | 222 | 62 |
+| night16 | 11.5 | 117 | 365 | 875 | 264 | 228 | 68 |
+| treeline | 12.0 | 95 | 298 | 1039 | 260 | 234 | 64 |
+| hunt16 | 10.9 | 122 | 373 | 666 | 296 | 243 | 68 |
+| ambush | 9.8 | 69 | 287 | 640 | 265 | 212 | 63 |
+| paleFight | 14.8 | 88 | 240 | 502 | 264 | 217 | 60 |
+| flight | 9.8 | 73 | 202 | 496 | 264 | 207 | 59 |
+| homeward | 13.1 | 105 | 292 | 491 | 264 | 214 | 58 |
+| escape | 13.8 | 93 | 185 | 543 | 282 | 245 | 80 |
+
+## Research
+The pages themselves could not be opened from this machine (its network settings refuse them), so these are what the
+search results say of them. Read the pages before building further on them.
+- **[S]** Asking WebGL for its state or an error (`getError`, `getParameter`) can stop the page until the graphics process
+  has caught up; keep the values yourself. [MDN, WebGL best practices](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices)
+- **[S]** `KHR_parallel_shader_compile` lets a page ask whether a shader is finished without waiting for it.
+  [Khronos](https://registry.khronos.org/webgl/extensions/KHR_parallel_shader_compile)
+- **[G]** An iPhone's graphics run in a process of their own, so each question costs a round trip there. That fits the
+  supper's stalls, and it is why the questions went first.
+- **Gap:** whether Safari on iOS 17 and later offers `KHR_parallel_shader_compile` was only seen in a mirrored support
+  table. Without it the book still sends the shaders early, but cannot tell when one is done.
+- **Gap:** how much graphics memory an iPhone 13 (4 GB) lets a web page use before closing it. Apple publishes no number.
+
+## Still open
+- The people's pictures take about 300 MB at the supper. They will be compressed for iPhones.
+- The supper draws up to 2 million triangles: hair about 450,000, the houses 220,000, the table and food 160,000.
+- The warm-up runs when a mission opens. Cuts to another place inside the act, and the ordinary loading screen, do not
+  have it yet.
+- The Chromebook profile has not had its tour.

@@ -3,16 +3,40 @@
 Jessie plays on an iPhone 13 from the Home Screen icon. This file collects what the browser does there and what the game
 does about it. **[S]** = sourced, **[G]** = our inference from sourced facts. Gaps are named.
 
-## Updates and the offline copy (1.14.12, `game/sw.js`, `056`, `055zzzA`)
-- **[G] How the old version got stuck.** An update failed partway when the old copy and the new one did not both fit in
-  the storage the phone gives a Home Screen app. The old copy then kept serving the old game.
-  - The repo's own earlier note (`sw.js`, 1.14.8): "a full cache … made cache.put throw" on an iPhone Home Screen app.
-  - **Reproduced** in `tests/title-iphone.cjs` with a 45 MB storage cap.
-  - **Gap:** Apple publishes no fixed quota for Home Screen apps. The cap in the test is a stand-in.
-- **The fix:**
-  - The worker deletes old copies before installing, and no single file can fail the install.
-  - The page, scripts and data come from the network first.
-  - Copies made during play stop at 60% of the granted storage, so saves keep room.
+## Updates and the offline copy (1.14.27, `game/sw.js`, `056`, `055zzzzzzy`)
+Jessie, 28 Dec 2026: "The offline version of the game is also not up to date like at all." Test: `tests/offline-copy.cjs`.
+
+**What was wrong**
+- **Most of the game was never kept.** A file loaded while playing was copied only after the page had already read it,
+  which fails without a word. Every newer face, head of hair, outfit and voice was missing without a signal.
+- **Every update threw the whole copy away,** and every push to main counted as an update, notes included.
+- **[G]** Before 1.14.12 an update could also fail partway when the old and the new copy did not both fit in the storage
+  the phone gives, and the old game then stayed. Reproduced in `tests/title-iphone.cjs` with a 45 MB storage cap.
+
+**How it works now**
+- **`game/files.json`** (made by `build.py`) lists every file of a build with a fingerprint of its content.
+- **One store, `esmaru-files`.** A file is kept under its path and fingerprint. An update downloads only what changed,
+  and the fingerprint is checked before anything is kept, so a kept file can't be the wrong version.
+- **The working copy is safe.** A newer build waits beside it until everything needed to start is here, and only then
+  takes over. Half an update never costs the working copy.
+- **What is kept:** the start of the game, whatever this player has met (faces, voices, films), and all of that again
+  whenever it changes. With "Keep the whole game on this device" in Settings, every file.
+- **When:** while a menu is up. In play it is one file now and then.
+- **Kept files open without asking the network,** so an installed game also starts faster.
+- **Sound and film** are asked for in pieces on an iPhone. A kept file is cut to the piece asked for (answer 206).
+- **The build tag is a fingerprint of the content** (`build.py --release`), no longer the time. A push that changes only
+  documents leaves the tag as it was, and phones download nothing.
+- Settings says in words whether the copy is complete: "Playing without a signal".
+
+**Room on the phone**
+- **[S]** From iOS 17 a site may use up to 60% of the disk, and Home Screen apps the same.
+  [WebKit, Updates to Storage Policy](https://webkit.org/?p=14403) (read in search results only; the page could not be opened from here)
+- **[S]** A worker that serves kept sound or film has to answer requests for a piece with 206.
+  [web.dev](https://web.dev/articles/sw-range-requests) (search results only)
+- Copies beyond the start of the game stop at 60% of what the browser grants, so saves keep room.
+- **Gap:** what an iOS before 17 grants a Home Screen app, and whether it clears the copy after some days without playing.
+  The reports disagree. The game asks for lasting storage; an iPhone may say no.
+
 - **[G] The old First Light / Dark Path menu** showed while loading because the first title was drawn before later
   modules wrapped `titleScreen`. It is now drawn again once everything has loaded.
 
