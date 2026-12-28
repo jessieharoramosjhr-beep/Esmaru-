@@ -10,6 +10,7 @@ import numpy as np
 WHO = 'ines'
 FINE = .85
 JSON = {'sweat': .4}
+STANCE = 1.5
 CLOSED = (.24, .95)          # m: two skirts closed all round
 
 
@@ -21,13 +22,15 @@ def cut(S, B):
     w = B.waist_y; S.learn, S.robe, S.slow = w - 12., w - 3., 110
     # the shift: seen at the neck and on the upper arms only
     S.part('shift'); f1, b1 = blocks.bodice(S, B, lin, layer=1, ease=4., long=0., flare=0., waist=B.chest - B.waist - 4., up=1.2, neck=3.0, front_neck=10.2, back_neck=4.0, shoulder=0., armhole=3.5, name='shift '); blocks.sleeves(S, B, lin, f1, b1, layer=1, ease=9., cuff=B.elbow - B.wrist + 5., long=-(B.arm * .42), name='shift sleeve')
-    # the underskirt: straight gores from the waist to the ankle bone
-    S.part('underskirt'); u = blocks.skirt(S, B, wool, w - 1.5, 9.5, 228., panels=4, layer=1, full=1.0, waist=B.waist + 3.5, seam_at=45, name='under gore'); S.belt(w - 2.6, 2.6, press=700., layers=(1, 1))
-    # the gown, laced over both; its skirt ends a hand higher
+    # the gown, laced over the shift
     S.part('gown'); f, b, g, ys = blocks.saya(S, B, gown, hem=19., wide=235., layer=2, ease=2.5, waist=4., neck=3.6, front_neck=11.6, back_neck=5., shoulder=.4, folds=9); blocks.tuck_in(S, (f1, b1), (f, b))
-    end = max(q[1] for p in g for q in p.edges['a-b']) + .5; round_ = lambda y: sum((lambda v: v[1] - v[0])(p.width(float(np.clip(y, end, w - .3)))) for p in g)
-    for p in g: p.o['inner'] = -1.0
-    for p in u: p.o.update(folds=9, inner=1.6, outer=round_)          # the underskirt stands inside the gown's folds
+    # the underskirt a hand longer than the gown. Only what the gown lets show is cut, hung inside it all round a hand above its hem: two whole skirts crushed each other into rolls about the hips
+    S.part('underskirt'); gy = 33.; end = max(q[1] for p in g for q in p.edges['a-b']) + .5; round_ = lambda y: sum((lambda v: v[1] - v[0])(p.width(float(np.clip(y, end, w - .3)))) for p in g); u = []
+    for i, p in enumerate(g):
+        p.o['inner'] = -1.; lo, hi = p.width(gy); a, b_ = p.width(end + 1.); t = (gy - 9.5) / (gy - end - 1.); k = max(-(lo + (a - lo) * t), hi + (b_ - hi) * t) * .97
+        u.append(S.piece(f'under gore {i + 1}', wool, [('a', -k, 9.5), (0, 9.5 - k * .03), ('b', k, 9.5), ('c', hi * .985, gy), ('d', lo * .985, gy)], at=p.at, layer=1, folds=9, low=p.o['low'], inner=1.6, outer=round_)); S.lace(u[i], p, [((x * .985, gy - .8), (x, gy - .8)) for x in np.linspace(lo + 1.2, hi - 1.2, 11)], .5)
+    for a, c in zip(u, u[1:] + u[:1]): S.sew(a['b-c'], c['d-a'])
+    S.part('gown')
     S.solid(solids.lacing, 'gown front', 'gown front', [(-.9, y) for y in ys], [(.9, y) for y in ys], cord, 'gown', r=1.4, loop=2.6, end=8., spiral=True)
     S.part('apron', off=True); a, band = blocks.apron(S, B, tow, w - 2.4, g, to=(f, b), layer=3, wide=60., long=w - 34., front=40.)
     y = w - .6; S.belt(y, 2.4, press=420., layers=(1, 3)); S.solid(solids.belt, y, lea, 'gown', width=2.1, thick=2.3, tail=17, tail_at=11, metal=iron)

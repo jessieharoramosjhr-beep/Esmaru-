@@ -147,7 +147,7 @@
      """the wide soft cap (bonete) of the late 1400s: a narrow band low on the brow and, sewn to it, a crown much too wide for the head, that puffs out over the band all round and hangs lowest on one side and behind.
      front = cm from the eyes up to the band's edge on the brow, slope = how much lower it sits at the back, band = its height, over = cm the crown stands out past the band (least, most), sag = cm its lip hangs below
 --- /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear-branch/cut.py	2026-12-26 18:34:07.000000000 +0000
-+++ /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear/cut.py	2026-12-28 17:45:31.790295209 +0000
++++ /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear/cut.py	2026-12-28 17:52:33.686372263 +0000
 @@ -9,7 +9,7 @@
    hang    weight, friction on the skin and between the layers, belts and cords drawn tight; then the arms come down
    wear    a finer net; they sit down, lift a knee, bend their arms, reach, stand up again. Folds that were held for a while stay a little
@@ -157,7 +157,7 @@
  from scipy.spatial import ConvexHull, Delaunay, cKDTree
  from scipy.interpolate import CubicSpline
  import body as BD
-@@ -291,13 +291,14 @@
+@@ -291,13 +291,19 @@
  
  def skirted(W, U, p, B, tot):
      """a long wide skirt stands in upright folds before it is sewn: the ring of a body's waist, only bigger, is flat from front to back, and cloth laid flat stays flat. p.o['folds'] = how many; 0: what hangs in
@@ -165,16 +165,21 @@
 +    front of such a skirt (an apron), smooth, outside its folds: then p.o['skirt'] = the skirt's girth at a height, cm. p.o['outer'] = the same girth, for a skirt worn under another: it stands in the
 +    outer one's folds, p.o['inner'] cm inside them (two skirts folded each in its own way start out through one another, and end in a roll about the hips)"""
      tb = W.tab['torso']; wy = B.waist_y; hy = B.hip_y; n = p.o['folds']; th = np.linspace(0, 2 * np.pi, 721); X = np.zeros((len(U), 3)); lv = np.linspace(U[:, 1].min() - .1, max(U[:, 1].max(), wy) + .1, 40); out = []; amp0 = (1 + .30 * np.sin(3 * th + 2.1)) * (1 - .38 * np.cos(th)); wave = np.cos(max(n, 11) * th + .9 * np.sin(2 * th + 1) + .6 * np.sin(3 * th))
++    stand = B.put(SEW)[~np.isin(np.arange(len(B.put(SEW))), np.where(B.put(SEW)[:, 1] * 100 > wy)[0])] if 'inner' in p.o else None
++    def feet(y, m):      # how far out the legs stand, as they stand while it is sewn: the tables of the body end above the knee, and a skirt laid out narrower than the calves began with a leg outside it
++        q = stand[np.abs(stand[:, 1] * 100 - y) < 3.5][:, [0, 2]]
++        if len(q) < 8 or y > B.crotch_y: return np.zeros(len(th))      # above the crotch the hands hang in the same slice
++        c = np.array([m[0], m[1] * (1 - .6 * np.clip((hy - y) / hy, 0, 1))]); h = q[ConvexHull(q).vertices]; h = np.concatenate([h + (np.roll(h, -1, 0) - h) * t for t in np.linspace(0, 1, 60)[:-1]]) - c; g = np.arctan2(h[:, 0], h[:, 1]); o = np.argsort(g); return np.interp(th, np.r_[g[o] - 2 * np.pi, g[o], g[o] + 2 * np.pi, g[o] + 4 * np.pi], np.tile(np.hypot(*h[o].T), 4))
      for y in lv:
          j = int(np.abs(tb[4] - max(y, hy - 6)).argmin()); f = np.clip((hy - y) / hy, 0, 1)
          def tape(j): m, R, _ = tb[5][j]; ang = np.arctan2(R[:, 0] - m[0], R[:, 1] - m[1]); o = np.argsort(ang); rad = np.hypot(*(R - m).T) + .022; return m, np.interp(th, np.r_[ang[o] - 2 * np.pi, ang[o], ang[o] + 2 * np.pi, ang[o] + 4 * np.pi], np.tile(rad[o], 4))
          m, body = tape(j); legs = tape(int(np.abs(tb[4] - y).argmin()))[1]
 -        rnd = 1 / np.hypot(np.sin(th) / .305, np.cos(th) / .275); base = body * (1 - f ** .8) + rnd * f ** .8; base = np.maximum(base, legs); want = (tot(y) if n else p.o['skirt'](y)) * .01; line = lambda a: np.stack([np.sin(th), np.cos(th)], 1) * (base * (1 + a * amp0 * wave))[:, None]; ln = lambda q: np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; lo, hi = 0., .32
-+        rnd = 1 / np.hypot(np.sin(th) / .305, np.cos(th) / .275); base = body * (1 - f ** .8) + rnd * f ** .8; base = np.maximum(base, legs); want = (p.o['outer'](y) if 'outer' in p.o else tot(y) if n else p.o['skirt'](y)) * .01; line = lambda a: np.stack([np.sin(th), np.cos(th)], 1) * (base * (1 + a * amp0 * wave) - p.o.get('inner', 0.) * .01)[:, None]; ln = lambda q: np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; lo, hi = 0., .32
++        rnd = 1 / np.hypot(np.sin(th) / .305, np.cos(th) / .275); base = body * (1 - f ** .8) + rnd * f ** .8; base = np.maximum(base, legs); want = (p.o['outer'](y) if 'outer' in p.o else tot(y) if n else p.o['skirt'](y)) * .01; line = lambda a: np.stack([np.sin(th), np.cos(th)], 1) * np.maximum(base * (1 + a * amp0 * wave) - p.o.get('inner', 0.) * .01, feet(y, m) + (.013 if 'outer' in p.o else .030) if 'inner' in p.o else 0.)[:, None]; ln = lambda q: np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; lo, hi = 0., .32
          for _ in range(24): a = (lo + hi) / 2; lo, hi = (a, hi) if ln(line(a))[-1] < want else (lo, a)
          q = line(a) * max(1., want / ln(line(a))[-1]) if n else np.stack([np.sin(th), np.cos(th)], 1) * (base * (1 + a * amp0) + .040)[:, None]; d = ln(q); out.append((q + [m[0], m[1] * (1 - .6 * f)], d))
      i = np.clip(np.searchsorted(lv, U[:, 1]) - 1, 0, len(lv) - 2); u = (U[:, 1] - lv[i]) / (lv[1] - lv[0])
-@@ -334,7 +335,7 @@
+@@ -334,7 +340,7 @@
                  ht = W.tab['torso']; hg = lift('torso', y, np.interp(y, ht[4], [r[2] * 100 for r in ht[5]]) + 6.28 * gap); hi = y > cr - 4; new.append(('torso', y[hi], hg[hi])); high = W.spot('torso', y, sg * .25 + U[:, 0] / hg, hg, gap); f = step(cr - 4, cr + 7, y)[:, None]; X[a:b] = low * (1 - f) + high * f; continue
              low = U[:, 1] <= B.waist_y if 'folds' in p.o else None
              tb = W.tab[k]; g = np.maximum(girth, np.interp(np.clip(y, bot, top), tb[4], [r[2] * 100 for r in tb[5]]) + 6.28 * gap); g = lift(k, y, g); new.append((k, y, g)); yc = np.clip(y, bot, top); X[a:b] = W.spot(k, yc, U[:, 0] / g + p.at / 360, g, gap) + tb[1] * ((y - yc) * .01)[:, None]
@@ -183,13 +188,13 @@
          worn(new)
      return X
  
-@@ -549,11 +550,22 @@
+@@ -549,11 +555,22 @@
      D_.go(m, SEW, 90, g=0., damp=6, seam=lambda t: max(0, 1 - 1.15 * t), reach=.09, slip=.12); X = m.X(); stage('sewn', X); g = [(np.linalg.norm(X[a] - X[b], axis=1).max() * 1000, f'{p[0].name} {p[1]} to {q[0].name} {q[1]}') for (a, b, _, _), (p, q, _, _) in zip(N.pairs, st.seams)]; say('sewn; widest seams still open (mm):', '; '.join(f'{d:.0f} {n}' for d, n in sorted(g)[::-1][:3])); m.free()
      skip = getattr(st, 'skip', ())      # poses this person's clothes do not come through (a set may name them: S.skip)
      def slid(Y): d = [(np.median(np.linalg.norm(Y[N.pc == i] - was[i], axis=1) if len(Y) == len(X0) and 'folds' not in p.o else abs(np.median(Y[N.pc == i][:, 1]) - was[i][:, 1].mean())), p.name) for i, p in enumerate(st.pieces)]; d = [f'{n} {v * 1000:.0f} mm' for v, n in d if v > .06]; return 'SLID: ' + ', '.join(d) if d else ''
 -    m = D_.make(N, X, True); D_.go(m, SEW, 40, damp=3, slip=.25); D_.go(m, SEW, 30, damp=3); say('hangs'); stage('hangs', m.X()); [(D_.go(m, mix(SEW, IDLE, (i + 1) / 5), 10, damp=3, slip=getattr(st, 'shake', 1.)), stage(f'arms{i}', m.X())) for i in range(5)]; D_.go(m, IDLE, 40, damp=3, slip=getattr(st, 'shake', 1.)); D_.go(m, IDLE, 30 if hasattr(st, 'shake') else 0, damp=3); X = m.X(); X0 = X; was = [X[N.pc == i] for i in range(len(st.pieces))]; say('arms down'); st.taught = None
 +    m = D_.make(N, X, True); m.press = not getattr(st, 'late', False)      # S.late: he puts it on, lets his arms down and only then ties the belt. Tied with his arms up, all the cloth his shoulders give when they drop is caught above it, in a roll across the chest
-+    D_.go(m, SEW, 40, damp=3, slip=.25); D_.go(m, SEW, 30, damp=3); say('hangs'); stage('hangs', m.X()); [(D_.go(m, mix(SEW, IDLE, (i + 1) / 5), 10, damp=3, slip=getattr(st, 'shake', 1.)), stage(f'arms{i}', m.X())) for i in range(5)]; D_.go(m, IDLE, 40 if getattr(st, 'late', False) else 0, damp=3, slip=.1); m.press = True; D_.go(m, IDLE, 40, damp=3, slip=getattr(st, 'shake', 1.)); D_.go(m, IDLE, 30 if hasattr(st, 'shake') else 0, damp=3); X = m.X(); X0 = X; was = [X[N.pc == i] for i in range(len(st.pieces))]; say('arms down'); st.taught = None
++    D_.go(m, SEW, 40, damp=3, slip=.25); D_.go(m, SEW, 30, damp=3); say('hangs'); stage('hangs', m.X()); [(D_.go(m, mix(SEW, IDLE, (i + 1) / 5), 10, damp=3, slip=getattr(st, 'shake', 1.)), stage(f'arms{i}', m.X())) for i in range(5)]; D_.go(m, IDLE, 40 if getattr(st, 'late', False) else 0, damp=3, slip=.1); m.press = True; D_.go(m, IDLE, 40, damp=3, slip=getattr(st, 'shake', 1.)); D_.go(m, IDLE, 30 if hasattr(st, 'shake') else 0, damp=3); X = m.X(); X0 = X; stage('worn', X); was = [X[N.pc == i] for i in range(len(st.pieces))]; say('arms down'); st.taught = None
      if teach:
          Y = []; low = getattr(st, 'learn', None); TEACH_ = [q for q in TEACH if q not in skip and not (low and q in ('arms up', 'reach'))]; arms = {k: IDLE[k] for k in (3, 4, 5, 6, 16, 17)} if low else {}      # a skirt learns from the legs and the back: the arms stay down, so no sleeve pulls at the waist
 -        for q in TEACH_: D_.go(m, {**BD.POSES[q], **arms}, getattr(st, 'slow', 40), damp=3, hold=12 if not hasattr(st, 'slow') else 30); Y.append(m.X())      # S.slow = 130: a knee that comes up fast goes through a long skirt instead of lifting it
@@ -209,3 +214,14 @@
      if fine < coarse:
          m.free(); F = Net(st, fine); F.tied = []; X = refine(N, X, F); gap = lambda a, b: np.linalg.norm(X[a] - X[b], axis=1)
          was_ = [b[::-1] if n[1][0] > n[1][-1] else b for (a, b, k, o), n in zip(F.pairs, N.pairs)]; F.pairs = [(a, min((b, b[::-1]), key=lambda q: gap(a, q).sum()), k, o) for a, b, k, o in F.pairs]      # the cloth is sewn by now: the way round that lies together is the right one
+@@ -569,7 +586,9 @@
+ 
+ 
+ def load(name):
+-    p = f'{ME}/sets/{name}.py'; sp = importlib.util.spec_from_file_location('set_' + name.replace('-', '_'), p); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
++    p = f'{ME}/sets/{name}.py'; sp = importlib.util.spec_from_file_location('set_' + name.replace('-', '_'), p); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
++    if hasattr(m, 'STANCE'): SEW.update(limbs(armL=52, armR=52, legL=m.STANCE, legR=m.STANCE))      # degrees: long skirts are put on with the feet together. With the legs apart, as for hose, one of them came through the skirt while it was sewn, and all of it crept up over the hips
++    return m
+ 
+ 
+ def inwards(B, pose, X, T):
