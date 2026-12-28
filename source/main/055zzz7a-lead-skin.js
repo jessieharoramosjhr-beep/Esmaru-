@@ -90,7 +90,13 @@ void lsLight(float thin){lsOil=1.;lsBr=0.;lsT=1.;lsBy=-9.;lsQ=vec3(0.,1.,0.);lsE
 #else
  f*=mix(1.,lsHide(vL116W,p.xyz)*(p.w<uLsM.y?2.2/(1.+r2*1.7):1.),lsNr);
 #endif
- }vec3 c=uL116PC[i].rgb*f;c*=1.-.5*smoothstep(1.05,1.45,c.b/max(c.r,1e-4));lsE+=c;q+=d*(c.r*inversesqrt(r2+1e-4));s+=c.r;}}}
+ }
+ // The same walls and fire shadow rows as l116pts (031). At the supper the close bodies and hands
+ // already cast detailed shadows. Fade between the two estimates instead of multiplying them.
+ f*=l116wall(vL116W,p.xyz,uL116PH[i]);
+ if(lsNr<1. && i<${LAMPS > 4 ? 4 : 2} && uL116XS.w>float(i)+.5 && f>.01)
+   f*=mix(l116stand(vL116W,p.xyz,p.w,float(i)),1.,lsNr);
+ vec3 c=uL116PC[i].rgb*f;c*=1.-.5*smoothstep(1.05,1.45,c.b/max(c.r,1e-4));lsE+=c;q+=d*(c.r*inversesqrt(r2+1e-4));s+=c.r;}}}
   if(s>1e-4){float l=length(q);lsQ=q/max(l,1e-4);lsU=l/s;}
   float co=smoothstep(1.,1.4,lsE.b/max(lsE.r,1e-4)),te=mix(.30,1.,co);lsP=lsTone(lsE*.20+L116B*uBounce,te);lsE=lsTone(lsE,te)*mix(mix(1.15,.92,lsNr),.80,co);lsL=lsE*lsE;l116Pz=lsE;
   if(thin>.02)lsT=l116sh(vL116W+uL116D*.06,uL116D);

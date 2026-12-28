@@ -4,6 +4,10 @@
 
 Start with [CLAUDE.md](../../CLAUDE.md), the applicable handoff, and [tests](../../tests). Run one heavy browser test at a time. After a code change, build, syntax-check, play the relevant virtual controller test, and inspect output images. Historical reports are not certification of a later build or physical device.
 
+## Character lighting
+
+Run [light-in-shade.cjs](../../tests/light-in-shade.cjs) for controlled skin, ground and fire comparisons at both lamp budgets. Pair it with the six [true-light.cjs](../../tests/true-light.cjs) controller runs and the [portrait checklist](../LIGHT-IN-SHADE.md).
+
 ## All runnable tests
 
 - [tests/alvaro-body.cjs](../../tests/alvaro-body.cjs)

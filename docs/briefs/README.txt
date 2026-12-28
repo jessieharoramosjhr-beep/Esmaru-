@@ -215,3 +215,6 @@ they're saying."). Game Bible, Gameplay and Controller, Reference Art, Developme
 
 27 December update · The languages, second pass: the dictionaries read every word list in the game, and what people already say is checked. The Language Brief and the
 Development Notes open with it (tools/briefs/update-2026-12-27k-languages-game-words.json; docs/LANGUAGE-CHECKERS.md, pictures in qa/tongues-book).
+
+28 December · LIGHT · gameplay/light-53
+The Reference Art and Development briefs open with the shade and fire changes on the work branch. See docs/LIGHT-IN-SHADE.md for review status. Generated from tools/briefs/update-2026-12-28-light.json.

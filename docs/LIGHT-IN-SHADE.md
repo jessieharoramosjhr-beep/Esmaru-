@@ -98,3 +98,5 @@ Make the folder first. The game starts once and then waits for small command fil
 **2026-12-28 04:30 UTC** · gameplay/light-53 from fc7834b · Reviewed task 41 and the three original portraits. Baseline browser has spent six minutes starting on two CPU cores. No shader edits yet. Next capture the fixed pose and test the minimum ambient term separately.
 
 **2026-12-28 04:33 UTC** · gameplay/light-53 from 4d7881a · Bound ground reflection by the shaded sky and made the ambient minimum follow cover. Build, syntax and isolated WebGL comparison passed. Full portrait capture running. Next check flame occlusion and moonlight, then the controller suite.
+
+**2026-12-28 04:37 UTC** · gameplay/light-53 from d2f1a8a · Build and syntax pass. New WebGL checks pass for 4 and 8 lamps including blocked hearths. Early screenshot timeouts. Retrying matched shade, night and fire frames with a longer wait. Remaining controller runs and portrait review pending.

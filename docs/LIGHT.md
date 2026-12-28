@@ -90,3 +90,9 @@ picture is no longer rebuilt while this light is on. Phones on Performance get t
 [G] In `lsLight` the maximum for each channel previously chose between an attenuated sky and a minimum independent of cover. The lower hemisphere also received the sunlight built into `l116State().G` even when the upper hemisphere saw only a patch of sky. On a synthetic brown surface with 65% sky opening, the shader gave the underside more red than the top (60 vs 51, square-root encoded bytes before grading). Removing only ground reflection cut that 60 to 31. Removing the minimum alone left 60. With 35% sky, the top barely differed from the underside.
 
 [G] The minimum now follows sky opening with a small residual for scattered light. In shadow, bound the lower hemisphere by a warm fraction of the available sky. Blend back to the original under direct light with the existing sun or moon visibility. This is a local estimate of nearby ground, without tracing another ray. In the same probe the underside reads 32 against 47 above. The directly lit samples were identical. The camera, world exposure, fear grade and path visibility are unchanged.
+
+### At the hearth
+
+[G] The material's lamp loop used its own distance and colour response, but skipped the wall and blocker tests in `l116pts`. Use the same `l116wall` and `l116stand` before adding up light colours and directions. The supper's close hand and body shadows keep precedence. The nearest two or four lights use the existing table, with no new sampler or screen pass. This adds a shadow lookup per eligible light on the affected materials. Physical phone performance remains unmeasured.
+
+[G] `tests/light-in-shade.cjs` compiles the actual character shader and world light header with both budgets. Its five pixels represent upward and downward skin, cheek, fold and a neutral ground reference. The reference is synthetic. The test exercises the shader before camera grading and cannot certify how a whole scene looks.
