@@ -13,8 +13,7 @@
       localStorage.setItem('hh_clean_launch_1205','2');
     }
   } catch(e) {}
-  /* 1.14.12: the offline copy is no longer unregistered here; sw.js keeps one version and serves the newest page */
-  if(window.caches)caches.keys().then(ks=>Promise.all(ks.filter(k=>(k.startsWith('hollow-hearth-v')||k.startsWith('esmaru-v'))&&k!=='esmaru-v1.14.25-202612280604').map(k=>caches.delete(k)))).catch(()=>{});
+  /* the offline copy looks after itself: sw.js drops an older one only when the new one is complete (1.14.26) */
 })();
 </script>
 

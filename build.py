@@ -9,7 +9,7 @@ Run:  python build.py
                                          publish: installed copies only update when the tag changes.
 """
 from pathlib import Path
-import subprocess, os, shutil, sys, re, time
+import subprocess, os, shutil, sys, re, json, hashlib
 
 B = Path(__file__).parent
 D = B / 'game'
@@ -21,7 +21,19 @@ if not e:
 if '--release' in sys.argv:
     version = sys.argv[sys.argv.index('--release') + 1]
     old = re.search(r"const BUILD = '(esmaru-[^']+)'", (D / 'sw.js').read_text(encoding='utf-8')).group(1)
-    new = 'esmaru-' + version + '-' + time.strftime('%Y%m%d%H%M')
+    # The tag is a fingerprint of the content, not the time: the same game always gets the same tag. Every push to main
+    # publishes again, tracker notes included, and a new tag each time made phones fetch the whole game anew (28 Dec 2026).
+    tagged = re.compile(r'(esmaru-v?)[\d.]+-\d{12}')
+    print_ = hashlib.sha256(version.encode())
+    for f in [*sorted((B / 'source/main').glob('*.js')), *sorted(q for q in D.rglob('*') if q.is_file())]:
+        rel = f.relative_to(B).as_posix()
+        if rel in ('game/hollow-hearth.js', 'game/files.json') or f.name.startswith('.'):
+            continue
+        data = f.read_bytes()
+        if f.suffix in ('.js', '.html'):
+            data = tagged.sub(r'\1TAG', data.decode('utf-8')).encode('utf-8')
+        print_.update(rel.encode() + b'\0' + hashlib.sha256(data).digest())
+    new = 'esmaru-' + version + '-' + str(int(print_.hexdigest(), 16) % 10**12).zfill(12)
     olds, news = old[len('esmaru-'):], new[len('esmaru-'):]
     for f in [D / 'index.html', D / 'sw.js', *sorted((B / 'source/main').glob('*.js'))]:
         text = f.read_text(encoding='utf-8')
@@ -58,6 +70,17 @@ if i >= 0:
 t.write_text(s, encoding='utf-8')
 os.replace(t, D / 'hollow-hearth.js')
 print(f'Built game/hollow-hearth.js from {len(parts)} files in source/main/.')
+
+# 2b. The list the offline copy goes by (game/sw.js): every file of this build, a fingerprint of its content and its size.
+build = re.search(r"const BUILD = '(esmaru-[^']+)'", (D / 'sw.js').read_text(encoding='utf-8')).group(1)
+files = {}
+for q in sorted(D.rglob('*')):
+    rel = q.relative_to(D).as_posix()
+    if q.is_file() and rel not in ('sw.js', 'files.json') and not q.name.startswith('.'):
+        data = q.read_bytes()
+        files[rel] = [hashlib.sha1(data).hexdigest()[:16], len(data)]
+(D / 'files.json').write_text(json.dumps({'build': build, 'files': files}, separators=(',', ':')), encoding='utf-8')
+print(f'Listed {len(files)} files, {sum(f[1] for f in files.values()) / 1048576:.0f} MB, in game/files.json.')
 
 # 3. Copy the standalone modules.
 for module in (B / 'source').glob('*.js'):

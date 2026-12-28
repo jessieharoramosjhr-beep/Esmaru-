@@ -319,7 +319,7 @@ const GARB16 = (() => {
       for (let r0 = rl; r0 < R - rl;) { if (!alive[id(c, r0)]) { r0++; continue; } let r1 = r0; while (r1 + 1 < R - rl && alive[id(c, r1 + 1)]) r1++; let m = 0;
         for (let r = r0; r <= r1; r++) { const o = id(c, r) * ST; cU[r] = -(v[o + 2] - zc); cH[r] = v[o + 1] - yA; while (m > 1) { const p = cM[m - 2], n = cM[m - 1]; if ((cU[n] - cU[p]) * (cH[r] - cH[n]) - (cH[n] - cH[p]) * (cU[r] - cU[n]) <= 0) m--; else break; } cM[m++] = r; }
         for (let p = 0; p + 1 < m; p++) { const A = cM[p], B = cM[p + 1], oa = id(c, A) * ST, ob = id(c, B) * ST; for (let r = A + 1; r < B; r++) { const o = id(c, r) * ST; let f;
-          if (r < RT || r >= RT + NK - 1) { f = Math.abs(cH[B] - cH[A]) < 1e-6 ? 0 : cl((cH[r] - cH[A]) / (cH[B] - cH[A]), 0, 1); const e = mix(cU[A], cU[B], f), front = r < RT, k = front ? cf : cb, rad = Math.max(front ? e / k : -e / k, 0), a = (front ? gf[c] : gb[c]) / NA * TAU, was = Math.hypot(v[o], v[o + 2] - zc); if (rad > was) { v[o] = Math.sin(a) * rad; v[o + 2] = zc + Math.cos(a) * rad; } }
+          if (r < RT || r >= RT + NK - 1) { f = Math.abs(cH[B] - cH[A]) < 1e-6 ? 0 : cl((cH[r] - cH[A]) / (cH[B] - cH[A]), 0, 1); const e = mix(cU[A], cU[B], f), front = r < RT, k = front ? cf : cb, was = Math.hypot(v[o], v[o + 2] - zc), rad = k > .2   /* a column at the very side of the ribs looks sideways: what it lacks in depth, divided by almost nothing, was a metre (seen on bodies made in the creator) */ ? Math.min(Math.max(front ? e / k : -e / k, 0), was + .05 * K) : 0, a = (front ? gf[c] : gb[c]) / NA * TAU; if (rad > was) { v[o] = Math.sin(a) * rad; v[o + 2] = zc + Math.cos(a) * rad; } }
           else { const a = Math.PI * (r - RT + 1) / NK, sa = Math.sin(a), ca = Math.cos(a), c1 = ca * cH[A] - sa * cU[A], c2 = ca * cH[B] - sa * cU[B]; f = cl(c1 / ((c1 - c2) || 1e-9), 0, 1); v[o + 1] = yA + mix(cH[A], cH[B], f); v[o + 2] = zc - mix(cU[A], cU[B], f); }
           for (let b = WT; b < ST; b++) v[o + b] = mix(v[oa + b], v[ob + b], f); } }
         r0 = r1 + 1; } if (late()) yield; }
@@ -718,7 +718,7 @@ const GARB16 = (() => {
   const caught = new Map(), skins = api.sets; let job = null, frame = 0, clock = 0, mine = null, kids = null, taken = null;
   api.usable = () => api.on && S.garb16 !== false && S.dress16 !== false && S.cloth16 !== false && S.cloth117 !== false && CM.on !== false && !!CM.glsl && !(prog && !prog.p);
   /* whose clothes these are: the Keilan, in the hide and rush of 032. The mixed and mainland dress is not cut here */
-  const lookAt = new WeakMap(); function lookOf(dn, age) { const k = (dn._v || 0) * 1000 + (age ?? 30); let c = lookAt.get(dn); if (c && c.k === k && c.f > frame - 200) return c.l; let l = isw117LookOf(dn, age); if (l && (l.main || l.mix || !l.L || l.L.forest || l.L.meis || l.L.main || l.L.mix || dn.cann)) l = null; lookAt.set(dn, { k, f: frame, l }); return l; }
+  const lookAt = new WeakMap(); function lookOf(dn, age) { const k = (dn._v || 0) * 1000 + (age ?? 30); let c = lookAt.get(dn); if (c && c.k === k && c.f > frame - 200) return c.l; let l = isw117LookOf(dn, age); if (l && (l.main || l.mix || !l.L || l.L.forest || l.L.meis || l.L.main || l.L.mix || dn.cann)) l = null; lookAt.set(dn, { k, f: frame, l }); return l; } api.lookOf = lookOf;
   const keyOf = (dn, age) => dn.uid + ':' + (dn._v || 0) + ':' + ageBucket(age) + ':' + Math.round(dn.fat * 20) + ':' + Math.round(dn.fit * 20);
   /* a body without a model of its own: taken from the build of the old one, as it is drawn. Only pointers to its places and a few bytes a point are kept */
   function take(r, dn, age) {
@@ -755,6 +755,7 @@ const GARB16 = (() => {
     skins.set(key, e = { key, dn, look, model, state: 0, used: clock, d: dist, vb: null, ib: null, lod: null, body: null, O: null }); return e;
   }
   function start(e) {
+    if (e.model && String(e.model).startsWith('made:')) { e.body = typeof MADEDRAW16 !== 'undefined' ? MADEDRAW16.bodyOf(e.model) : null; if (!e.body) { skins.delete(e.key); return; } e.spot = e.body.spot; e.state = 2; return; }   /* made in the creator (055zzz7g) */
     if (e.model) { e.state = 3; const J = PEOPLE16.sets.get(e.model)?.J; if (!J) { e.state = 0; return; } fetch('characters/people/' + e.model + '.bin').then(r => { if (!r.ok) throw Error('bin ' + r.status); return r.arrayBuffer(); }).then(ab => { e.body = modelBody(J, ab); e.spot = e.body.spot; e.state = 2; }).catch(x => { e.state = -1; api.err = String(x && x.message || x); }); return; }
     const c = caught.get(e.key); if (!c) { skins.delete(e.key); return; } c.t = clock; e.body = bodyOf(c); e.state = 2;
   }
@@ -785,7 +786,7 @@ const GARB16 = (() => {
     let bits = null; if (typeof isw117Details === 'function') { const d0 = isw117Details; isw117Details = function (M, D, dn, age, look) { const a = M.v.length / 10, r = d0.apply(this, arguments); if (look && !look.main && !look.mix && look.L && !look.L.forest && !look.L.meis) bits = [dn.uid, a, M.v.length / 10]; return r; }; }
     HH.on('buildHuman:before', function () { bits = null; }, { id: 'buildHuman@garb16-before', owner: 'claudeB', order: -900001 });
     HH.on('buildHuman:filter', function (r, dn, age) { try { if (dn && api.usable() && r && r.stride === 16 && lookOf(dn, age)) { if (bits && bits[0] === dn.uid) for (let i = bits[1]; i < bits[2]; i++) r.v[i * 16 + 12] = Math.floor(r.v[i * 16 + 12]) + .25; unlinen(r, dn, lookOf(dn, age).L);
-      const f = PEOPLEHAIR16.fileOf(dn); if (!(f && PEOPLE16.own.has(f))) take(r, dn, age); } } catch (x) { api.err = 'body ' + String(x && x.stack || x).slice(0, 300); } bits = null; return r; }, { id: 'buildHuman@garb16', owner: 'claudeB', order: 900001 });
+      const f = PEOPLEHAIR16.fileOf(dn, age); if (!(f && PEOPLE16.own.has(f))) take(r, dn, age); } } catch (x) { api.err = 'body ' + String(x && x.stack || x).slice(0, 300); } bits = null; return r; }, { id: 'buildHuman@garb16', owner: 'claudeB', order: 900001 });
     /* anyone under eighteen is covered from shoulder to knee, near and far (Jessie) */
     if (typeof isw117Generic === 'function') { const g0 = isw117Generic; isw117Generic = function (dn, role, fem, kid, age) { const L = g0.apply(this, arguments); if (kid || age < 18) { L.top = 'shift'; L.sleeves = 1; if (L.skirt) L.skirt.len = L.skirt.len === 'calf' ? 'calf' : 'knee'; } return L; }; }
     /* under a sewn dress the old skirt goes. It is taken out as the state is asked for, not before: whoever takes a new pose gets a new state in the middle of a drawing
@@ -804,7 +805,7 @@ const GARB16 = (() => {
          rags, but not the ones the story knows by name: Aulinai has her own dress, Lisuna's cord and Lisuna's braid */
       const m = taken, no = opts && (opts.eyes16 || opts.armsOnly63 || opts.legsOnly1411 || opts.corpse63 && PEOPLE16.gone(dn)), sewn = !no && !!dn && !!m && !!PEOPLE16.sewn(m.name); if (sewn) { hide = 2; kids = dn; }
       try { if (dn && !no && api.usable() && !(opts && opts.pale && !sewn && !dn.storyWear16)) { const look = lookOf(dn, age); if (look) {
-        const d = Math.hypot(x - camEx, z - camEz), f = m ? m.name : null, own_ = !m && (() => { const q = PEOPLEHAIR16.fileOf(dn); return !!q && PEOPLE16.own.has(q); })(), e = own_ ? null : ask(m ? (sewn ? 'sewn:' : 'model:') + f : keyOf(dn, age), dn, look, f, d);
+        const d = Math.hypot(x - camEx, z - camEz), f = m ? m.name : null, own_ = !m && (() => { const q = PEOPLEHAIR16.fileOf(dn, age); return !!q && PEOPLE16.own.has(q); })(), e = own_ ? null : (q => !m || !m.pb ? q : q && q.state === 1 ? m.garb = q : m.garb && m.garb.vb ? m.garb : q)(ask(m ? (sewn ? 'sewn:' : 'model:') + f + (m.cut || '') : keyOf(dn, age), dn, look, f, d));
         if (e && e.state === 1 && d < reach() * 1.15) { mine = e; own.set(dn, e); hide = m ? 2 : 1; if (m) under(e); if (look.age < 18) kids = dn; } } } } catch (q) { mine = null; hide = 0; api.err = 'before ' + String(q && q.stack || q).slice(0, 300); }
       gl.useProgram(HU.prog.p); gl.uniform1f(u.uGarb16, hide);
     }, { id: 'drawHumanMesh@garb16', owner: 'claudeB', order: 900001 });

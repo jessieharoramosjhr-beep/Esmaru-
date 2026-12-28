@@ -212,6 +212,7 @@
 | [qa/closet/t9-i-know.jpg](../../../qa/closet/t9-i-know.jpg) | 158388 |
 | [qa/craft/pole-horn.png](../../../qa/craft/pole-horn.png) | 93386 |
 | [qa/craft/pole-tips-horn-iron.png](../../../qa/craft/pole-tips-horn-iron.png) | 33920 |
+| [qa/creator/draw-proof.jpg](../../../qa/creator/draw-proof.jpg) | 332218 |
 | [qa/dev-tools/1-panel-story.png](../../../qa/dev-tools/1-panel-story.png) | 461500 |
 | [qa/dev-tools/2-typed-coordinates.png](../../../qa/dev-tools/2-typed-coordinates.png) | 1503135 |
 | [qa/dev-tools/3-cave-chamber.png](../../../qa/dev-tools/3-cave-chamber.png) | 445637 |

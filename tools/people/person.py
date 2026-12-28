@@ -24,10 +24,11 @@ def affine(X, Y):
     a = np.c_[X, np.ones(len(X))]; M = np.linalg.lstsq(a, Y, rcond=None)[0]; return lambda P: np.c_[P, np.ones(len(P))] @ M, M[:3].T
 
 
-def place(V, J, base_of, hv, ring):
+def place(V, J, base_of, hv, ring, size=1.):
     """A face from faces.py (the base's units) set on this person: the size the game gives their head, the chin at the head bone, and the
-    neck, which grows out of it, over the game's own neck ring. ring: where that ring is in the game (its clothes start from there)"""
-    O, D = np.array(J['O'], float), J['D']; f = np.arange(NBODY); f = f[V[f, 1] > V[base_of[hv[hv >= 0]], 1].mean()]; mid = f[np.abs(V[f, 0]) < .12]; chin = V[mid[(V[mid, 2] > V[f, 2].max() - .55) & (V[mid, 1] < V[f, 1].max() - 1.6)], 1].min(); s = D['headH'] * .985 / (V[f, 1].max() - chin)
+    neck, which grows out of it, over the game's own neck ring. ring: where that ring is in the game (its clothes start from there).
+    size: FACE['size'], for a head larger than the game's own rule makes it for somebody of that height (the game makes short people's heads too small)"""
+    O, D = np.array(J['O'], float), J['D']; f = np.arange(NBODY); f = f[V[f, 1] > V[base_of[hv[hv >= 0]], 1].mean()]; mid = f[np.abs(V[f, 0]) < .12]; chin = V[mid[(V[mid, 2] > V[f, 2].max() - .55) & (V[mid, 1] < V[f, 1].max() - 1.6)], 1].min(); s = D['headH'] * .985 * size / (V[f, 1].max() - chin)
     P = V * s; r = base_of[hv[hv >= 0]]; P[:, 1] += O[2][1] - chin * s; P[:, 2] += ring[:, 2].mean() - P[r, 2].mean(); return P, s, chin
 
 
@@ -47,7 +48,7 @@ class Body:
         if who not in faces.FACES: d = (Q[hv[k]] - W[k]).mean(0); y1 = (6. - ft) * sc; W = W + d * smoothstep(y1 - .4 * sc, y1, W[:, 1])[:, None]; W[k] = Q[hv[k]]
         W = W * G; s.W0 = W
         if who in faces.FACES:   # their own face, on the game's neck ring: what lies between is drawn out evenly over the neck
-            V, s.size, s.chin = place(faces.make(b, who), J, base_of, hv, W[k]); r = base_of[hv[k]]; BQ = b.quads('body')[0]; inM = np.zeros(len(b.V), bool); inM[base_of] = True; BQ = BQ[inM[BQ].all(1)]; f = np.unique(BQ); T = tri(BQ); jaw = f[V[f, 1] > O[2][1] - .012 + np.maximum(0, -(V[f, 2] - W[k][:, 2].mean())) * .55]; jaw = np.setdiff1d(jaw, r); fix = np.r_[r, jaw]; s.stretch = W[k] - V[r]; print('neck ring moved (mm): mean', (s.stretch.mean(0) * 1000).round(1).tolist(), 'most', (np.abs(s.stretch).max(0) * 1000).round(1).tolist()); V = V + np.where(inM[:, None], even(len(V), T, fix, np.concatenate([s.stretch, np.zeros((len(jaw), 3))])), 0)
+            V, s.size, s.chin = place(faces.make(b, who), J, base_of, hv, W[k], faces.FACES[who].get('size', 1.)); r = base_of[hv[k]]; BQ = b.quads('body')[0]; inM = np.zeros(len(b.V), bool); inM[base_of] = True; BQ = BQ[inM[BQ].all(1)]; f = np.unique(BQ); T = tri(BQ); jaw = f[V[f, 1] > O[2][1] - .012 + np.maximum(0, -(V[f, 2] - W[k][:, 2].mean())) * .55]; jaw = np.setdiff1d(jaw, r); fix = np.r_[r, jaw]; s.stretch = W[k] - V[r]; print('neck ring moved (mm): mean', (s.stretch.mean(0) * 1000).round(1).tolist(), 'most', (np.abs(s.stretch).max(0) * 1000).round(1).tolist()); V = V + np.where(inM[:, None], even(len(V), T, fix, np.concatenate([s.stretch, np.zeros((len(jaw), 3))])), 0)
             keep = np.zeros(len(V), bool); keep[base_of] = True; V[~keep] = np.nan
         else: V = np.full((len(b.V), 3), np.nan); V[base_of] = Q * G
         s.V = V

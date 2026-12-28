@@ -35,7 +35,7 @@ const LOOKS1125 = {
     face: { noseLen: .07, noseW: -.03 }, body: {} },
   sephardic: { name: 'Sephardic', skin: [[.87, .71, .57], [.71, .52, .38]], hair: [[0, 40], [1, 44], [2, 14], [7, 2]], eye: [[0, 60], [6, 12], [1, 16], [2, 8], [3, 4]], fr: .04, curly: .45,
     face: { noseLen: .06, browThick: .06 }, body: {} },
-  granada: { name: 'Granadan', skin: [[.80, .62, .47], [.60, .42, .30]], hair: [[0, 56], [1, 40], [2, 4]], eye: [[0, 60], [6, 26], [1, 12], [2, 2]], fr: .02, curly: .4,
+  granada: { name: 'Granadan', skin: [[.62, .45, .32], [.42, .29, .21]], hair: [[0, 72], [1, 28]], eye: [[0, 74], [6, 26]], fr: .01, curly: .6,
     face: { noseLen: .05, browThick: .08, lipFull: .04 }, body: {} },
   english: { name: 'English', skin: [[.99, .87, .79], [.90, .74, .62]], hair: [[1, 20], [2, 28], [3, 20], [4, 12], [5, 8], [7, 6], [8, 6]], eye: [[3, 34], [4, 14], [2, 10], [1, 14], [0, 28]], fr: .35,
     face: { noseW: -.1, noseLen: .04, lipFull: -.06 }, body: { height: .02 } },
@@ -110,7 +110,7 @@ const LOOKS1125 = {
     if (G.fr != null) d.freckles = r('fr') < G.fr ? +(.3 + r('fa') * .5).toFixed(2) : 0;
     for (const k in (G.face || {})) if (k in d || FACE_KEYS.includes(k) || k === 'browThick') d[k] = clamp01(.5 + ((d[k] ?? .5) - .5) * .75 + G.face[k]);
     for (const k in (G.body || {})) { d[k] = clamp01(.5 + ((d[k] ?? .5) - .5) * .8 + G.body[k]); if (k === 'fat') d.baseFat = d.fat; if (k === 'fit') d.baseFit = d.fit; }
-    d.look1125 = key === 'keilan' ? 'keilan16' : key; seen16.add(d); d._v = (Number(d._v) || 0) + 1; return true; }
+    d.look1125 = key === 'keilan' ? 'keilan16' : key; seen16.add(d); if (typeof FEATURES16 !== 'undefined') FEATURES16.arrive(e, d, key); /* a face of their own, once (055zzz7w) */ d._v = (Number(d._v) || 0) + 1; return true; }
   /* a few people a second: each one redrawn is a new mesh, and phones have little room */
   function sweep(max) { let n = 0; try { for (const e of villagers()) { if (e.dead) continue; if (apply(e) && ++n >= (max || 6)) break; } } catch (err) { L.err = String(err && err.message || err); } return n; }
   /* children made in the game inherit their parents' looks: mark them so the sweep leaves them be */
