@@ -76,7 +76,7 @@ module.exports={STORY:{home:{...TOLD},alone:{fold:'kept',warning:'silent'},shore
   async shore(X){
     const{G,J,press,wait,shot,stick,ok,st,said}=X,k=KIT(X);await k.kneel(false);
     /* a ledge under a cliff has no sand to dig in: there it is not one of the ways, or she would look for a place for ever (island 83948794) */
-    if(!await J('!!HH.goingHome16.sands(HH.lastLine16.spot)')){let nav=[];for(let i=0;i<160&&!nav.some(t=>/Take her home/.test(t));i++){nav=(await said())[2];if(nav.some(t=>/Take her home/.test(t)))break;if(nav.length){await wait(450);await press(pad.A);await wait(200)}else await J('(HH.lastLine16.acted.step(4),1)');await wait(60)}for(let i=0;i<80&&!await J('!HH.warm16||!HH.warm16.on||!!HH.warm16.last');i++)await wait(250);await wait(1600);await shot('shore-0-only-rock');ok(nav.length===3&&!nav.some(t=>/Bury/.test(t)),'only rock here, and burying her is not offered: '+nav.join(' | '));return}
+    if(!await J('!!HH.goingHome16.sands(HH.lastLine16.spot)')){let nav=[];for(let i=0;i<160&&!nav.some(t=>/Take her home/.test(t));i++){nav=(await said())[2];if(nav.some(t=>/Take her home/.test(t)))break;if(nav.length){await wait(450);await press(pad.A);await wait(200)}else await J('(HH.lastLine16.acted.step(4),1)');await wait(60)}await shot('shore-0-only-rock');ok(nav.length===3&&!nav.some(t=>/Bury/.test(t)),'only rock here, and burying her is not offered: '+nav.join(' | '));return}
     await k.go('shore');
     let q=await k.until(q=>q.live==='dig','looking for a place',60000);
     /* she looks toward the nearest sand as she sets off; when it is some way along the shore she walks there */
