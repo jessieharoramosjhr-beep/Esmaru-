@@ -16,7 +16,7 @@ def cut(S, B):
     bur = Fabric('buriel', 'fulled', dye=(.088, .056, .023), dye2=(.205, .140, .066), wear=.8, weight=470, bend=3.8, hem=1.8, mend=.3, salt=.6); red = Fabric('plaited belt', 'cord', dye=(.165, .026, .016), dye2=(.235, .070, .045), wear=.7)
     twine = Fabric('tarred twine', 'cord', dye=(.016, .012, .009)); brown = Fabric('brown piece', 'twill', dye=(.055, .034, .019), wear=.6); raw = Fabric('rawhide', 'leatherworn', dye=(.150, .098, .050), dye2=(.23, .165, .095), wear=.7); horn = Fabric('horn', 'horn', dye=(.20, .15, .085)); iron = Fabric('iron', 'metal', dye=(.105, .10, .095), rough=.55)
     w = B.waist_y
-    S.slow = 130; S.skip = ('sits', 'stands', 'knee up', 'other arm', 'bends')          # slow: a knee that came up fast went through the hose. skip: as Gil's: taken through these, shirt and sayo creep up under the arms and stay there
+    S.slow, S.fresh = 130, True; S.skip = ('sits', 'stands', 'knee up', 'other arm', 'bends')          # slow: a knee that came up fast went through the hose. skip: as Gil's: taken through these, shirt and sayo creep up under the arms and stay there
     S.part('hose'); blocks.hose(S, B, hos, layer=2, ease=5.6, knee=11.); S.belt(w - 3.4, 4.0, press=1100., layers=(0, 2))          # the shirt goes into the hose and is held there: loose, it rolled itself up under the sayo as far as the chest
     S.part('shirt'); f, b = blocks.bodice(S, B, lin, layer=1, ease=2.6, long=11, flare=0, waist=1, shoulder=-3., armhole=6., neck=1.9, front_neck=8.4, back_neck=2.2, slit=13, gape=2.0, name='shirt ')
     # the sayo hangs straight from the shoulders to the middle of the thigh, and the belt alone draws it in

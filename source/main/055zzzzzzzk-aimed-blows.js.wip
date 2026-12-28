@@ -37,14 +37,18 @@ HH.aimed16 = (() => {
     return best && bare(best);
   }
   let now = null;   /* { s, e, spot, met } while a blow is being dealt */
-  { const old = cbZone; cbZone = function (s, e) { const r = old.apply(this, arguments); if (now && now.s === s) { now.met = true; now.e = e; now.spot = spot(s, e); if (now.spot) { r.zone = ZONE[now.spot]; r.chin = now.spot === 'jaw'; } } return r; }; }
+  /* a blade in a spot: the wound is what kills, in its own time, so the blow itself takes only a part (as with an arrow, 055zzzzzzzj). Without this the strong stab in the belly killed on the spot.
+     Not for the brain, nor for somebody nearly spent, who may well fall to it. Lawmen and outlaws keep their own reckoning of what a blow takes. */
+  const SHARE = { heart: .55, throat: .45 };
+  function spare(m, s, e) { if (blunt(s) || m.spot === 'brain' || e.type === 'reeve' || e.outlaw) return; const full = e.def && e.def.hp || 20, hp = e.hp ?? full; if (hp < full * .25) return; m.hp0 = hp; m.most = hp * Math.min(.8, (SHARE[m.spot] || .3) * (s.heavy ? 1.5 : 1)); e.hp = hp + 1000; }
+  { const old = cbZone; cbZone = function (s, e) { const r = old.apply(this, arguments); if (now && now.s === s) { now.met = true; now.e = e; now.spot = spot(s, e); if (now.spot) { r.zone = ZONE[now.spot]; r.chin = now.spot === 'jaw'; if (now.hp0 === undefined) spare(now, s, e); } } return r; }; }
 
   const senseless = (e, why) => { if (!ko72(e, 'beaten')) return false; A.kos++; cbMsg(why, 'good'); return true; };
   { const old = cbResolve; cbResolve = function (s) {
-    if (!A.on || !s || s.kick) return old.apply(this, arguments); const mine = now = { s, e: null, spot: null, met: false }, t = cbTarget(s.reach), soft = t && s.cls === SHAFT && !s.heavy && up(t) && t.type !== 'reeve' && !t.outlaw && !t.brawl; let hp0 = 0;
+    if (!A.on || !s || s.kick) return old.apply(this, arguments); const mine = now = { s, e: null, spot: null, met: false, hp0: undefined, most: 0 }, t = cbTarget(s.reach), soft = t && s.cls === SHAFT && !s.heavy && up(t) && t.type !== 'reeve' && !t.outlaw && !t.brawl; let hp0 = 0;
     /* a quick blow of the shaft: the strength it takes is taken, the life is not */
     if (soft) { hp0 = t.hp ?? (t.def.hp || 20); t.hp = hp0 + 1000; }
-    let r; try { r = old.apply(this, arguments); } finally { now = null; if (soft && t.hp !== undefined) { const left = hp0 - Math.max(0, hp0 + 1000 - t.hp) * .5; t.hp = Math.max(1, left); if (mine.met && left <= 1 && up(t)) senseless(t, 'Down, but breathing'); } }
+    let r; try { r = old.apply(this, arguments); } finally { now = null; if (mine.hp0 !== undefined) mine.e.hp = mine.hp0 - Math.min(mine.most, Math.max(0, mine.hp0 + 1000 - mine.e.hp)); if (soft && t.hp !== undefined) { const left = hp0 - Math.max(0, hp0 + 1000 - t.hp) * .5; t.hp = Math.max(1, left); if (mine.met && left <= 1 && up(t)) senseless(t, 'Down, but breathing'); } }
     try { if (mine.met && mine.e) after(mine); } catch (x) { oops(x); } return r; }; }
 
   function after(m) {

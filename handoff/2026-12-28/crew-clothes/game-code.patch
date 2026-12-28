@@ -80,7 +80,7 @@ index 4335d82b..30424c45 100644
    HH.on('drawHumanMesh:after', function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
      const e = mine; mine = null; if (!e || !dn) return; L = L || {};
 diff --git a/source/main/055zzz7k-wear.js b/source/main/055zzz7k-wear.js
-index 393d9131..e1cf0e8f 100644
+index 393d9131..344747f0 100644
 --- a/source/main/055zzz7k-wear.js
 +++ b/source/main/055zzz7k-wear.js
 @@ -50,7 +50,7 @@ const WEAR16 = (() => {
@@ -106,7 +106,7 @@ index 393d9131..e1cf0e8f 100644
        const wool = kind === 'fulled' || kind === 'felt' || kind === 'wool' || kind === 'twill', flag = kind === 'velvet' ? 2 : kind === 'brocade' ? 3 : /leather/.test(kind) ? 4 : slot === 7 ? 5 : kind === 'wood' || kind === 'horn' ? 6 : wool ? 1 : 0, w = q.weave || size[pic || (slot > 3 && slot < 8 ? ['leather', 'leatherworn', 'cord', 'brass'][slot - 4] : '')] || .1;
        A.set([q.dye[0], q.dye[1], q.dye[2], slot], i * 4); const d2 = q.dye2 || [q.dye[0] * .5 + .12, q.dye[1] * .5 + .10, q.dye[2] * .5 + .07]; Bm.set([d2[0], d2[1], d2[2], 1 / w], i * 4);
 -      Cm.set([q.rough ?? [.72, .92, .80, .62, .52, .34, .45][flag], q.sheen ?? [.25, 1, .6, .15, .05, 0, 0][flag], q.trans ?? (kind === 'linen' ? .5 : 0), flag], i * 4); D.set([q.wear ?? 1, q.mend || 0, q.salt ?? J.salt ?? .35, (q.relief ?? 1) + 10 * Math.min(14, offN[i] > 20 ? Math.round(offBy[i] / offN[i] * (kind === 'linen' ? 500 : 1500)) : 0)], i * 4); });   /* D.w: relief, and ten times how many millimetres nearer this cloth is reckoned when an arm is up (VS, up) */
-+      Cm.set([q.rough ?? [.72, .92, .80, .62, .52, .34, .45][flag], q.sheen ?? [.25, 1, .6, .15, .05, 0, 0][flag], q.trans ?? (kind === 'linen' ? .5 : 0), flag], i * 4); D.set([q.wear ?? 1, q.mend || 0, q.salt ?? J.salt ?? .35, (q.over ? 200 : 0) + (q.relief ?? 1) + 10 * Math.min(14, offN[i] > 20 ? Math.round(offBy[i] / offN[i] * (kind === 'linen' ? 500 : 1500)) : 0)], i * 4); });   /* D.w: relief, and ten times how many millimetres nearer this cloth is reckoned when an arm is up (VS, up) */
++      Cm.set([q.rough ?? [.72, .92, .80, .62, .52, .34, .45][flag], q.sheen ?? [.25, 1, .6, .15, .05, 0, 0][flag], q.trans ?? (kind === 'linen' ? .5 : 0), flag], i * 4); D.set([q.wear ?? 1, q.mend || 0, q.salt ?? J.salt ?? .35, (q.over ? 200 : 0) + (q.snug ? 400 : 0) + (q.relief ?? 1) + 10 * Math.min(14, offN[i] > 20 ? Math.round(offBy[i] / offN[i] * (kind === 'linen' ? 500 : 1500)) : 0)], i * 4); });   /* D.w: relief, and ten times how many millimetres nearer this cloth is reckoned when an arm is up (VS, up) */
      e.pics = P; e.groups = J.groups.map(q => ({ bit: 1 << q.part, name: J.parts[q.part] && J.parts[q.part].name, un: q.unless ? 1 << Math.max(0, J.parts.findIndex(p => p.name === q.unless)) : 0, near: q.near, far: q.far })); e.head = 0; e.cap = 0; J.parts.forEach((p, i) => { if (/^(cap|hat|hood|coif|veil)$/.test(p.name)) e.cap |= 1 << i; });
    }
    function free(e) { for (const b of e.gpu) gl.deleteBuffer(b); e.gpu.length = 0; if (e.fold) gl.deleteTexture(e.fold); if (e.state === 1) { for (const n of e.pics) if (n && PIC.get(n)) PIC.get(n).n--; if (PIC.get('trim')) PIC.get('trim').n--; } e.fold = null; e.vb = e.ib = e.mb = null; e.skin = null; e.near = e.joint = e.limb = e.hide = e.rest = null; e.grown16 = undefined; e.arms = e.legs = null; e.J = null; e.state = 0; }
@@ -138,7 +138,7 @@ index 393d9131..e1cf0e8f 100644
 - if(s>.004){
 -  float ch=step(12.5,aJ.x)*step(aJ.x,17.5)+step(.5,aJ.x)*step(aJ.x,6.5)+step(25.5,aJ.x)*step(aJ.x,27.5)+step(31.5,aJ.x),j=ch>.5?13.:0.,y0=ch>.5?uO[13].y:uO[11].y,hg=(ch>.5?uHg.y:uHg.x)*smoothstep(0.,.55,s);
 + float kr=0.;
-+ if(uRb>0.&&p0.y<uRb){kr=dot(vec4(equal(aJ,vec4(0.))),aW)*(1.-smoothstep(uRb-.09,uRb,p0.y));if(kr>.004){
++ if(uRb>0.&&p0.y<uRb&&D.w<399.5){kr=dot(vec4(equal(aJ,vec4(0.))),aW)*(1.-smoothstep(uRb-.09,uRb,p0.y));if(kr>.004){
 +  r0=r1=r2=vec4(0.);jt(0.,1.);float l=uRb-p0.y,hg=uHg.x,z=uO[0].z-p0.z,xl=uO[8].x,xr=uO[10].x,a=smoothstep(.18,.82,(p0.x-xr)/(xl-xr));vec3 A=mv(vec3(p0.x,uRb,p0.z)),bz=vec3(r0.z,0.,r2.z),sd=vec3(r0.x,0.,r2.x);bz/=max(length(bz),.05);sd/=max(length(sd),.05);
 +  vec3 H=mix(mv(p0),A-vec3(0.,l,0.),hg),T=vec3(0.,-1.,0.),o=sd*(p0.x-mix(xr,xl,a))*.85;float r=mix(uLg[4].w,uLg[1].w,a)+.012;
 +  vec3 K=mix(uLg[4].xyz,uLg[1].xyz,a)-bz*r*.85+vec3(0.,r*.8,0.)+o,G=mix(mix(uLg[4].xyz,uLg[5].xyz,.80),mix(uLg[1].xyz,uLg[2].xyz,.80),a)+bz*r*.8+vec3(0.,r*.5,0.)+o;
@@ -159,7 +159,7 @@ index 393d9131..e1cf0e8f 100644
   float ax=min(length((p0-uO[3]-vec3(.035,-.075,.01))*vec3(1.,.72,1.)),length((p0-uO[5]-vec3(-.035,-.075,.01))*vec3(1.,.72,1.))),bk=length(vec2(p0.x*1.5,(p0.y-mix(uO[13].y,uO[11].y,.35))*.42))+step(n0.z,.2)*.5,br=length(vec2(p0.x*1.3,(p0.y-uO[13].y+.12)*.8))+step(-.2,n0.z)*.5;
   vE=vec4(max(1.-smoothstep(.035,.115,ax),max(.75*(1.-smoothstep(.03,.13,bk)),.55*(1.-smoothstep(.02,.10,br)))),mi,D.x*aM.w,floor(D.z*63.+.5)*2.+.5+D.y*.9);
 - vN=vec4(n,bend);vT=vec4(tg,aT.w);vU=vec4(m,aU.zw);float la=floor(D.w*.1),up=0.;vM=vec4(aN.w*.5+.5,s,gap*(1.-ly)*1000.,D.w-la*10.);if(uSee.z>0.)vM.z+=3.6*uWv*(1.-smoothstep(uSee.x,uSee.x+.11,aP.y)*(1.-smoothstep(uSee.y-.13,uSee.y,aP.y)));vA=A;vB=B;vC=C;vP=vec4(p,length(p-uCam));
-+ vN=vec4(n,bend);vT=vec4(tg,aT.w);vU=vec4(m,aU.zw);float ov=step(199.5,D.w),dw=D.w-200.*ov,la=floor(dw*.1),up=ov*.007;vM=vec4(aN.w*.5+.5,s,gap*(1.-ly)*1000.,dw-la*10.);if(uSee.z>0.)vM.z+=3.6*uWv*(1.-smoothstep(uSee.x,uSee.x+.11,aP.y)*(1.-smoothstep(uSee.y-.13,uSee.y,aP.y)));vA=A;vB=B;vC=C;vP=vec4(p,length(p-uCam));
++ vN=vec4(n,bend);vT=vec4(tg,aT.w);vU=vec4(m,aU.zw);float dw=mod(D.w,400.),ov=step(199.5,dw);dw-=200.*ov;float la=floor(dw*.1),up=ov*.007;vM=vec4(aN.w*.5+.5,s,gap*(1.-ly)*1000.,dw-la*10.);if(uSee.z>0.)vM.z+=3.6*uWv*(1.-smoothstep(uSee.x,uSee.x+.11,aP.y)*(1.-smoothstep(uSee.y-.13,uSee.y,aP.y)));vA=A;vB=B;vC=C;vP=vec4(p,length(p-uCam));
   if(uTop>.5&&p0.y>uO[14].y-.02)vM.x=-9.;   // from the wearer's own eyes: nothing round the neck and head
   // under a lifted arm coat, doublet and shirt are pressed on each other; four joints a point cannot keep them apart to the millimetre. There the outer one is reckoned nearer (la), so it stays the outer one; only where it faces us, or the inside of a sleeve would come through what lies in it
 - {float g=dot(step(vec4(31.5),aJ)+vec4(equal(aJ,vec4(3.)))+vec4(equal(aJ,vec4(5.))),aW);if(g>.02&&la>.5){int a=p0.x<0.?9:15;up=smoothstep(.12,.7,1.-dot(vec3(uJ[a].y,uJ[a+1].y,uJ[a+2].y),vec3(uJ[3].y,uJ[4].y,uJ[5].y)))*smoothstep(.02,.35,g)*la*.0018*smoothstep(0.,.12,dot(n,normalize(uCam-p)));}}
