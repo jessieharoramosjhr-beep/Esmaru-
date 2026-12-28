@@ -40,12 +40,13 @@ const LENSPLANT16 = { on: true, shapes: new Map() };
     let room = old.apply(this, arguments);
     if (!LENSPLANT16.on) return room;
     try {
-      if (typeof plFloraDress === 'function' && typeof lisunaPlants === 'function') for (const f of lisunaPlants()) {
+      const near = lisunaNear16(x, z);   // what grows round here, gathered once (055zzzb)
+      if (typeof plFloraDress === 'function') for (const f of near.plants) {
         if (Math.abs(f.x - x) > 9 || Math.abs(f.z - z) > 9) continue;
         const D = plFloraDress(f); if (!D || D.hide || !D.mesh || D.mesh.startsWith('fall11')) continue;
         const S = shapeOf(D.mesh); if (S) room = roomOf(x, y, z, S, f.x, f.y, f.z, D.sx, D.sy, D.sz, room);
       }
-      if (typeof treeCanopies !== 'undefined') for (const tr of treeCanopies) {
+      for (const tr of near.trees) {
         if (tr.felled || typeof tr._lk !== 'string' || Math.abs(tr.x - x) > 9 || Math.abs(tr.z - z) > 9) continue;
         const p = tr._lk.split(':'); if (p.length < 4 || p[0].startsWith('fall11')) continue;
         const S = shapeOf(p[0]); if (S) room = roomOf(x, y, z, S, tr.x, tr.y + 1, tr.z, +p[1], +p[2], +p[3], room);

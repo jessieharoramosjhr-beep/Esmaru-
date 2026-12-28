@@ -359,12 +359,15 @@
     for(const h of all)if(Number.isFinite(h.x+h.z+h.y))for(let z=Math.max(1,Math.ceil(h.z));z<=Math.min(SZ-1,Math.floor(h.z+h.d));z++)for(let x=Math.max(1,Math.ceil(h.x));x<=Math.min(SX-1,Math.floor(h.x+h.w));x++)P[x+z*(SX+1)]=h.y;
   }
   const oldCorner=naturalCornerY;naturalCornerY=function(x,z,fb){ensurePads();const y=R.pads?.[x+z*(SX+1)];return Number.isFinite(y)?y:oldCorner.apply(this,arguments);};
-  function invalidatePads(){R.padVer=-1;R.padWorld=null;R.groundKey='';}
+  function invalidatePads(){R.padVer=-1;R.padWorld=null;R.groundKey='';R.sent=null;}
   const oldFinish=planFinish;planFinish=function(){try{return oldFinish.apply(this,arguments);}finally{invalidatePads();RF.ver='';HS.sig='';}};
   const oldLoad=townLoad;townLoad=function(){const r=oldLoad.apply(this,arguments);invalidatePads();return r;};
   /* Build terrain buffers after the shared road profile and rigid pads are ready.
      Previously the first road render changed RF after the terrain had been meshed. */
-  function ground(){const k=SEED+':'+worldVer+':'+net.ver+':'+lots.length;if(R.groundKey===k&&R.groundWorld===world)return;R.groundKey=k;R.groundWorld=world;ensurePads();HH.city1205.ensure();rfBuild();
+  /* 28 Dec 2026: every change of the world (a lamp lit, a stool put down) sent the ground under every finished building to be built again, one dear piece a picture for
+     seconds on end. Roads send what they change themselves (rfBuild); so when neither the roads nor the number of buildings changed, only the corners go whose pad is another one. */
+  function ground(){const k=SEED+':'+worldVer+':'+net.ver+':'+lots.length,all=SEED+':'+net.ver+':'+lots.length;if(R.groundKey===k&&R.groundWorld===world)return;const whole=R.groundWorld!==world||R.allKey!==all||!R.sent;R.groundKey=k;R.allKey=all;R.groundWorld=world;ensurePads();HH.city1205.ensure();rfBuild();
+    const A=R.sent,B=R.pads;R.sent=B;if(!whole){if(A!==B)for(let i=0;i<B.length;i++){const p=A[i],q=B[i];if(p===q||p!==p&&q!==q)continue;const x=i%(SX+1),z=(i/(SX+1))|0;for(let cz=Math.max(0,z-2)>>4;cz<=Math.min(SZ-1,z+1)>>4;cz++)for(let cx=Math.max(0,x-2)>>4;cx<=Math.min(SX-1,x+1)>>4;cx++)dirtyChunks.add(cx+cz*NCX);}return;}
     for(const l of lots){if(!BP_DEF[l.plan]||!['done','site'].includes(l.state))continue;const [w,d]=bpDims(BP_DEF[l.plan],bpRotOfLot(l));for(let z=Math.max(0,l.z-2)>>4;z<=(Math.min(SZ-1,l.z+d+2)>>4);z++)for(let x=Math.max(0,l.x-2)>>4;x<=(Math.min(SX-1,l.x+w+2)>>4);x++)dirtyChunks.add(x+z*NCX);}}
   const oldBudget=buildBudget;buildBudget=function(){ground();return oldBudget.apply(this,arguments);};
 

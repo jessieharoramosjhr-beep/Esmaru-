@@ -555,7 +555,13 @@ HH.ralenaMemory=(()=>{
       }catch(e){error=e.message}
       finally{pending.delete(i)}
     }
-    function warm(){scout();prime();load(0);load(1)}
+    /* Her people, made behind the dark the supper opens with, and asked for once more while the table still talks, should any have been let go: until 28 Dec 2026 a phone made all nine of them again in every picture of
+       the raid (055zzzo, docs/PERFORMANCE.md). First whoever is seen first */
+    const near=()=>!closed;
+    function meet(){const A=HH.phoneFaces16;if(!A||!A.ahead)return;A.ahead([father,raider,sister,brother,...pale].map(p=>({dna:p.dna,age:p.age,when:near})).concat({dna:ralena.dna,age:ralena.age,measures:true,when:near}));dress()}
+    /* and what they wear is cut in the first minutes of the supper, a thousandth or two a picture: until it is, the clothes they had before show, and a body nobody needs is made to wear them */
+    function dress(){const G=typeof GARB16!=='undefined'?GARB16:null;if(G&&G.early){for(const p of [father,raider,sister,brother])G.early(p.dna,p.age);G.early(ralena.dna,ralena.age,PEOPLEHAIR16.fileOf(ralena.dna,ralena.age))}}
+    function warm(){scout();prime();load(0);load(1);meet()}
     function silence(){if(source){source.stop();source.disconnect();source=null}}
     function play(){
       silence();
@@ -912,7 +918,7 @@ HH.ralenaMemory=(()=>{
     // so the supper picks up at Ralena's refusal exactly as it does after the full memory.
     function skip(){if(!started||finished)return;skipped=true;finished=true;index=clips.length;stopLayers();silence();water.pause();cicada.pause();caption='';flash='';dropEdges();duck(1)}
     function close(){closed=true;stopLayers();layers.length=0;fx.length=0;clearTimeout(job);water.pause();cicada.pause();silence();dropEdges();document.removeEventListener('visibilitychange',visibility);voices.length=0}
-    return {warm,begin,step,frame,close,skip,whisperAtTable,
+    return {warm,meet,begin,step,frame,close,skip,whisperAtTable,
       // NIGHT16 (055zzzzz1) scores the memory on its own clock: read every frame, so plain values, no trace object.
       get clock(){return clock},get force(){return force},get released(){return released},get finished(){return finished},get closed(){return closed},get flashing(){return flash},
       get result(){return skipped?'skipped':released<0?'fought':'yielded'},

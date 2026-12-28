@@ -150,7 +150,7 @@ ${der ? ` vec2 mx=dFdx(m),my=dFdy(m);px=clamp(sqrt(max(dot(mx,mx),dot(my,my))),.
     const G = gpu(f, ix); G.per = seg * 6; G.count = n; G.pv = (seg + 1) * 2; return G;
   }
   let SH = null;
-  const shapes = () => SH || (SH = { near: sheet(132, 34, 2), mid: sheet(66, 17, 1), far: sheet(26, 8, 0), bit: sheet(10, 12, 2), bitFar: sheet(4, 6, 0), stem: stems(640, 7), stemMid: stems(260, 3) });
+  const shapes = () => SH || (SH = { near: sheet(132, 34, 2), mid: sheet(66, 17, 1), far: sheet(26, 8, 0), bit: sheet(10, 12, 2), bitFar: sheet(4, 6, 0), stem: stems(640, 7), stemLean: stems(640, 4), stemMid: stems(260, 3) });
 
   /* ---------- 3. the program: a smooth surface through the particles, with folds, lips and stems ---------- */
   const VS = shadow => `precision highp float;
@@ -273,10 +273,11 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
      Someone with a model of their own (PEOPLE16) is measured on that model, with what the old one wears; once GARB16 dresses them, without it ---------- */
   const NAMES = new Map(), OWNB = new Map(), CLOTH = new Set([1, 3, 4, 15]), SA = 64;
   const slices = P => { const K = P.K, y0 = P.O[22][1] + .02 * K, dy = .011 * K, n = Math.ceil((P.O[2][1] + .06 * K - y0) / dy); return { y0, dy, n, zc: P.core.cmz, core: new Float32Array(n * SA), full: new Float32Array(n * SA) }; };
-  function cutTri(M, F, ax, ay, az, bx, by, bz, cx, cy, cz) {
+  /* into one to four outlines at once (they share one grid): the cut itself is the dear part, and a skirt's went through it four times */
+  function cutTri(M, F, F2, F3, F4, ax, ay, az, bx, by, bz, cx, cy, cz) {
     const lo = Math.max(0, Math.ceil((Math.min(ay, by, cy) - M.y0) / M.dy)), hi = Math.min(M.n - 1, Math.floor((Math.max(ay, by, cy) - M.y0) / M.dy));
     for (let s = lo; s <= hi; s++) { const y = M.y0 + s * M.dy; let k = 0, x0 = 0, z0 = 0, x1 = 0, z1 = 0; for (let e = 0; e < 3; e++) { const px = e ? e < 2 ? bx : cx : ax, py = e ? e < 2 ? by : cy : ay, pz = e ? e < 2 ? bz : cz : az, qx = e ? e < 2 ? cx : ax : bx, qy = e ? e < 2 ? cy : ay : by, qz = e ? e < 2 ? cz : az : bz; if ((py <= y) === (qy <= y)) continue; const f = (y - py) / (qy - py), x = px + (qx - px) * f, z = pz + (qz - pz) * f - M.zc; if (!k++) { x0 = x; z0 = z; } else { x1 = x; z1 = z; } } if (k < 2) continue;
-      const m = 1 + Math.min(12, Math.ceil(Math.hypot(x1 - x0, z1 - z0) / .006)); for (let i = 0; i <= m; i++) { const x = x0 + (x1 - x0) * i / m, z = z0 + (z1 - z0) * i / m, d = Math.sqrt(x * x + z * z); let u = Math.atan2(x, z) / 6.2831853; if (u < 0) u++; const o = s * SA + (Math.round(u * SA) % SA); if (d > F[o]) F[o] = d; } }
+      const m = 1 + Math.min(12, Math.ceil(Math.hypot(x1 - x0, z1 - z0) / .006)); for (let i = 0; i <= m; i++) { const x = x0 + (x1 - x0) * i / m, z = z0 + (z1 - z0) * i / m, d = Math.sqrt(x * x + z * z); let u = Math.atan2(x, z) / 6.2831853; if (u < 0) u++; const o = s * SA + (Math.round(u * SA) % SA); if (d > F[o]) F[o] = d; if (F2 && d > F2[o]) F2[o] = d; if (F3) { if (d > F3[o]) F3[o] = d; if (F4 && d > F4[o]) F4[o] = d; } } }
   }
   const at = (M, F, y, th) => { let q = cl((y - M.y0) / M.dy, 0, M.n - 1.001), u = th / 6.2831853; u = (u - Math.floor(u)) * SA; const s = q | 0, f = q - s, k = u | 0, g = u - k, a = s * SA + k % SA, b = s * SA + (k + 1) % SA; return (F[a] * (1 - g) + F[b] * g) * (1 - f) + (F[a + SA] * (1 - g) + F[b + SA] * g) * f; };
   function close(M, F) { for (let s = 0; s < M.n; s++) { const o = s * SA; let any = 0; for (let k = 0; k < SA; k++) any += F[o + k] > 0; if (!any) { if (s) F.copyWithin(o, o - SA, o); continue; } if (any < SA) for (let k = 0; k < SA; k++) if (!(F[o + k] > 0)) { let a = 1, b = 1; while (!(F[o + (k + SA - a) % SA] > 0)) a++; while (!(F[o + (k + b) % SA] > 0)) b++; F[o + k] = -(Math.abs(F[o + (k + SA - a) % SA]) * b + F[o + (k + b) % SA] * a) / (a + b); } for (let k = 0; k < SA; k++) F[o + k] = Math.abs(F[o + k]); } }
@@ -286,13 +287,13 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
     const key = id + name; let b = OWNB.get(key); if (b) return b.core ? b : null; const e = PEOPLE16.sets.get(name); if (!e || !e.J) return null; OWNB.set(key, b = {}); if (OWNB.size > 40) OWNB.delete(OWNB.keys().next().value); const J = e.J, O = P.O;
     fetch('characters/people/' + name + '.bin').then(q => q.arrayBuffer()).then(bin => { const t = J.blocks.skin[0], n = J.blocks.skin[1] / 48 | 0, F = new Float32Array(bin, t, n * 12), U = new Uint8Array(bin, t, n * 48), V = new Float32Array(n * 3), I = new Uint8Array(n), T = new Uint16Array(bin, J.blocks.skinI[0], J.blocks.skinI[1] / 2);
       for (let i = 0; i < n; i++) { let m = 0, w = 0; for (let j = 0; j < 4; j++) { const g = U[i * 48 + 24 + j], q = U[i * 48 + 20 + j], o = J.origins[q], h = O[q]; if (g > U[i * 48 + 24 + m]) m = j; if (!g || !o || !h) continue; w += g; for (let c = 0; c < 3; c++) V[i * 3 + c] += g * (F[i * 12 + c] - o[c] + h[c]); } for (let c = 0; c < 3; c++) V[i * 3 + c] /= w || 1; I[i] = U[i * 48 + 20 + m]; }
-      const M = slices(P); for (let q = 0; q < T.length; q += 3) { const a = T[q] * 3, c = T[q + 1] * 3, d = T[q + 2] * 3, j = I[T[q]], K1 = ISW117_CORE.has(j); if (!K1 && (!ISW117_ARMS.has(j) || j === 19 || j === 21)) continue; cutTri(M, M.full, V[a], V[a + 1], V[a + 2], V[c], V[c + 1], V[c + 2], V[d], V[d + 1], V[d + 2]); if (K1) cutTri(M, M.core, V[a], V[a + 1], V[a + 2], V[c], V[c + 1], V[c + 2], V[d], V[d + 1], V[d + 2]); }
+      const M = slices(P); for (let q = 0; q < T.length; q += 3) { const a = T[q] * 3, c = T[q + 1] * 3, d = T[q + 2] * 3, j = I[T[q]], K1 = ISW117_CORE.has(j); if (!K1 && (!ISW117_ARMS.has(j) || j === 19 || j === 21)) continue; cutTri(M, M.full, K1 ? M.core : null, null, null, V[a], V[a + 1], V[a + 2], V[c], V[c + 1], V[c + 2], V[d], V[d + 1], V[d + 2]); }
       Object.assign(b, M); }).catch(x => { api.err = 'body ' + String(x && x.message || x); });
     return null;
   }
   const measure = api.measure = function (r, dn) { try { const P = on16() && dn && ISW117.prof.get(Number(dn.uid)); if (P && r && r.v && r.stride === 16) { const V = r.v, O = P.O, M = slices(P), W = slices(P), q = new Float32Array(9);   /* M: all of it but the hair; W: its clothes alone */
     for (let t = 0; t + 2 < r.n; t += 3) { const tag = Math.round(V[t * 16 + 12]) % 32; if (tag === 2) continue; let j = 0; for (let e = 0; e < 3; e++) { const o = (t + e) * 16, b0 = Math.floor(V[o + 9] + .02), b2 = Math.round(V[o + 10]), s = V[o + 11] > .5 && b2 !== b0 && b2 >= 0 && b2 < 56, b = s ? b2 : b0, h = O[b] || O[0]; if (!e) j = b; for (let c = 0; c < 3; c++) q[e * 3 + c] = V[o + c] + (s ? V[o + 13 + c] : 0) + h[c]; }
-      const K1 = ISW117_CORE.has(j); if (!K1 && (!ISW117_ARMS.has(j) || j === 19 || j === 21)) continue; for (const X of CLOTH.has(tag) ? [M, W] : [M]) { cutTri(X, X.full, q[0], q[1], q[2], q[3], q[4], q[5], q[6], q[7], q[8]); if (K1) cutTri(X, X.core, q[0], q[1], q[2], q[3], q[4], q[5], q[6], q[7], q[8]); } }
+      const K1 = ISW117_CORE.has(j); if (!K1 && (!ISW117_ARMS.has(j) || j === 19 || j === 21)) continue; const w = CLOTH.has(tag); cutTri(M, M.full, K1 ? M.core : null, w ? W.full : null, w && K1 ? W.core : null, q[0], q[1], q[2], q[3], q[4], q[5], q[6], q[7], q[8]); }
     close(M, M.core); close(M, M.full); P.m16 = M; P.wear16 = W; P.kept16 = 'old'; } } catch (x) { api.err = 'slices ' + String(x && x.message || x); } return r; };   /* also for a lead, whose body is a file of its own (055zzzzzzg) */
   HH.on('buildHuman:filter', measure, { id: 'buildHuman@cloth16', owner: 'claudeB', order: 900010 });
   /* slices measured on a body whose proportions have changed since: one row more or less, or a little higher. Read off at the same part of the body and
@@ -439,7 +440,8 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
     let M = people.get(dn); if (!M) { M = { n: 0, wet: 0, dirt: 0, blood: 0, rain: 0 }; people.set(dn, M); }
     if ((M.n++ & 15) === 0) { M.wet = read(HU.prog, 'uBathWet'); M.dirt = read(HU.prog, 'uDirt'); M.blood = read(HU.prog, 'uBlood'); }
     M.rain = cl(M.rain + (typeof WX !== 'undefined' && WX && WX.r > .25 && !(L && L.vp === mIn) ? .004 : -.0009), 0, 1); const wet = Math.max(M.wet, M.rain * .9);
-    const lo = low(), lod = cine ? 0 : dist > (lo ? 9 : 17) ? 2 : dist > (lo ? 1.6 : 5.2) || (st.tier || 0) > 0 && dist > 2.4 ? 1 : 0; st.lod16 = lod;
+    const Z = HH.bySize16, pz = Z && Z.on ? Z.point(vp, dist) : 0, lo = low(), lod = cine && !pz ? 0 : dist > (lo ? 9 : 17) ? 2 : (pz ? pz > Z.cloth : dist > (lo ? 1.6 : 5.2)) || (st.tier || 0) > 0 && dist > 2.4 ? 1 : 0; st.lod16 = lod;
+    const lean = lod === 1 && pz > 0 && pz < Z.stems;   /* on a phone, in between: as many stems as close by, each bent in fewer places */
     LS._pr = pr; gl.useProgram(pr.p); gl.uniformMatrix4fv(u.uVP, false, vp); gl.uniform3f(u.uCam, camEx, camEy, camEz); LS.lamp(u, L); gl.uniform4f(u.uKb, wet, M.dirt, M.blood, y); gl.uniform1f(u.uKa, L.a ?? 1);
     const px = 2 / (Math.hypot(vp[1], vp[5], vp[9]) * (gl.drawingBufferHeight || 720)), bl = gl.isEnabled(gl.BLEND), cull = gl.isEnabled(gl.CULL_FACE), eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING); if (!bl) gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); if (cull) gl.disable(gl.CULL_FACE);
     api.bind(pr); enableAttrs(a.aA, a.aB);
@@ -450,7 +452,7 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
       try { isw117Uniforms(pr, pc, look, dn, age); if (u.uJb && pc.g16) gl.uniform3f(u.uJb, pc.g16.top, pc.g16.end - pc.g16.top, d.u[1]); } catch (_) {}
       gl.uniform4f(u.uJg, pc.C, pc.r16, pc.closed ? 1 : 0, 0); f4(u.uJs, d.s); gl.uniform4f(u.uJu, d.u[0], d.u[1], d.u[2], pc.flip); f4(u.uJf, d.f); f4(u.uJe, d.e); gl.uniform4f(u.uJx, d.x[0], d.x[1], d.x[2], px); gl.uniform4f(u.uJk, d.kind, d.inn, pc.kind === 'skirt' && look.L && look.L.cord ? 2 : 0, d.band); f4(u.uKl, d.look); gl.uniform3fv(u.uK0, d.c0); gl.uniform3fv(u.uK1, d.c1); gl.uniform3fv(u.uK2, d.c2); gl.uniform3fv(u.uKi, d.ci);
       const G = d.small ? lod ? S3.bitFar : S3.bit : lod === 0 ? S3.near : lod === 1 ? S3.mid : S3.far; put(G, a); gl.drawElements(gl.TRIANGLES, G.n, gl.UNSIGNED_SHORT, 0); count(G.n, G.nv);
-      if (lod < 2) for (const q of d.sets) { const T = lod ? S3.stemMid : S3.stem, n = Math.floor(T.count * q.n), from = Math.floor(T.count * (q.from || 0)); put(T, a); gl.uniform4f(u.uJg, pc.C, pc.r16, pc.closed ? 1 : 0, 1); gl.uniform4f(u.uJk, q.kind, q.kind, 1, 0); f4(u.uJt, q.t); gl.uniform4f(u.uJw, q.w[0] * (lod ? 1.7 : 1), q.w[1], q.w[2], q.w[3]);
+      if (lod < 2) for (const q of d.sets) { const T = lean ? S3.stemLean : lod ? S3.stemMid : S3.stem, n = Math.floor(T.count * q.n), from = Math.floor(T.count * (q.from || 0)); put(T, a); gl.uniform4f(u.uJg, pc.C, pc.r16, pc.closed ? 1 : 0, 1); gl.uniform4f(u.uJk, q.kind, q.kind, 1, 0); f4(u.uJt, q.t); gl.uniform4f(u.uJw, q.w[0] * (lod && !lean ? 1.7 : 1), q.w[1], q.w[2], q.w[3]);
         gl.drawElements(gl.TRIANGLES, n * T.per, gl.UNSIGNED_SHORT, from * T.per * 2); count(n * T.per, n * T.pv); }
     }
     api.unbind(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb); if (cull) gl.enable(gl.CULL_FACE); if (!bl) gl.disable(gl.BLEND); return true;
