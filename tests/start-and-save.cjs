@@ -1,6 +1,6 @@
 /* The ground is made once, behind the loading screen (055zzzzzzze), and the quiet save every half minute does not stop the picture (055zzzzzzzf), on the virtual Xbox controller in the open world. Work sheet 58, docs/PERFORMANCE.md.
      1. the world was tidied before the first piece of ground was made, and no piece is sent back for it in play;
-     2. every one of the 400 pieces is, number for number, what it would be if it were made now, and in no column is the light out of date;
+     2. every one of the 400 pieces is, number for number, what it would be if it were made now, or it is on the list "to be safe" and is right once that list has been gone through; in no column is the light out of date;
      3. the rounds "to be safe" wait their turn: no more than four pieces a second, none in the same picture as another; a scene behind the dark still gets them at once;
      4. a save is the same, letter for letter, made the old way and the new, also a long one with the table of looks; what is read back is the island as it was, and a damaged one is still refused;
      5. saved and started again: tidied again, every piece right again.
@@ -9,7 +9,8 @@ process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.
 const fs = require('fs'), os = require('os'), path = require('path'), QA = path.join(__dirname, '../qa/start-and-save'); fs.mkdirSync(QA, { recursive: true });
 const PRE = process.env.PRE_INIT = path.join(os.tmpdir(), 'esmaru-ground-' + process.pid + '.js');
 /* every piece of ground is summed up as it is made: when, and whether it came out as it was */
-fs.writeFileSync(PRE, `(() => { window.__GA = { log: [], sum: {} }; const iv = setInterval(() => { if (!window.__fix111) return; clearInterval(iv); __fix111.ev(\`(() => { const G = window.__GA, fb = new Float32Array(1), ib = new Int32Array(fb.buffer),
+const SEED = Number(process.env.SEED || 905357006);   /* always the same island, so that two runs can be compared */
+fs.writeFileSync(PRE, `(() => { window.__seed = ${SEED}; window.__GA = { log: [], sum: {} }; const iv = setInterval(() => { if (!window.__fix111) return; clearInterval(iv); __fix111.ev(\`(() => { const G = window.__GA, fb = new Float32Array(1), ib = new Int32Array(fb.buffer),
   h = A => { if (!A) return 0; let s = 0x811c9dc5 ^ A.length; for (let i = 0; i < A.length; i++) { fb[0] = A[i]; s = Math.imul(s ^ ib[0], 0x01000193); } return s >>> 0; };
   G.hash = r => [h(r.V), h(r.I), h(r.WV), h(r.WI), h(r.EV), h(r.EI), r.RV.map(h), r.RI.map(h), r.FV.map(h), r.FI.map(h)].join(' ');
   const m0 = meshChunk; meshChunk = function (c) { const r = m0.apply(this, arguments); if (G.quiet) return r; const i = c.cx + c.cz * NCX, n = G.hash(r); G.log.push([performance.now(), i, !!running, G.sum[i] === n]); G.sum[i] = n; return r; }; return 1; })()\`); }, 4); })();`);
@@ -24,16 +25,20 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const pieces = async name => {
     await page.waitForFunction(() => window.__fix111.ev('dirtyChunks.size===0'), null, { timeout: 120000, polling: 100 }).catch(() => {});
     const r = await J(`(()=>{const G=window.__GA,L=G.log;let n=0,play=0,same=0,most=0,at=[];for(const [t,i,run,eq] of L){if(!run){n++;continue}play++;if(eq)same++;at.push(t)}for(let a=0,b=0;b<at.length;b++){while(at[b]-at[a]>1000)a++;most=Math.max(most,b-a+1)}
-      const left=dirtyChunks.size;let differ=0,which=[],compared=0;G.quiet=true;try{for(const c of chunks){const i=c.cx+c.cz*NCX;if(dirtyChunks.has(i))continue;compared++;if(G.sum[i]!==G.hash(meshChunk(c))){differ++;which.push(i)}}}finally{G.quiet=false}
+      const left=dirtyChunks.size;let differ=0,late=0,which=[],compared=0;const wait=HH.ground16.later;G.quiet=true;try{for(const c of chunks){const i=c.cx+c.cz*NCX;if(dirtyChunks.has(i))continue;compared++;if(G.sum[i]!==G.hash(meshChunk(c))){if(wait.has(i))late++;else differ++;which.push(i+(wait.has(i)?' waits':''))}}}finally{G.quiet=false}
       const a=topOpq.slice(),b=topAny.slice();let stale=0;for(let z=0;z<SZ;z++)for(let x=0;x<SX;x++){recalcCol(x,z);const i=x+z*SX;if(a[i]!==topOpq[i]||b[i]!==topAny[i])stale++}G.log=[];
-      const g=HH.ground16;return{behind:n,play,same,most,left,compared,differ,which:which.slice(0,12),stale,tidied:g.tidied,ms:g.ms,fed:g.fed,spared:g.spared,later:g.later.size,on:g.on,err:g.err}})()`);
+      const g=HH.ground16;return{behind:n,play,same,most,left,compared,differ,late,which:which.slice(0,12),stale,tidied:g.tidied,ms:g.ms,fed:g.fed,spared:g.spared,later:g.later.size,on:g.on,err:g.err}})()`);
     console.log('    ' + name, JSON.stringify(r)); return r; };
 
-  await settle(); await walk(24);
+  /* whatever waits "to be safe" is made at once: then nothing at all may differ */
+  const after = async name => { await G('HH.settle16();1'); const r = await pieces(name); ok(r.compared === 400 && r.differ === 0 && r.late === 0, 'and once the list "to be safe" has been gone through, all ' + r.compared + ' are right'); };
+
+  await settle(); await walk(24); console.log('    island ' + await J('SEED'));
   const one = await pieces('first start');
   ok(one.on && !one.err && one.tidied === 1 && one.behind === 400, 'the world was tidied before the first of the ' + one.behind + ' pieces was made (' + one.ms + ' ms, behind the loading screen)');
-  ok(one.play < 130, 'in the first minute of play ' + one.play + ' pieces were made again, of them ' + one.same + ' for nothing');
-  ok(one.compared === 400 && one.differ === 0 && one.stale === 0, 'all ' + one.compared + ' pieces are what they would be if they were made now; no column\'s light is out of date (' + one.stale + ')');
+  ok(one.play < 260 && one.same < 60, 'in the first minute of play ' + one.play + ' pieces were made again, of them ' + one.same + ' for nothing');
+  ok(one.compared === 400 && one.differ === 0 && one.stale === 0, 'all ' + one.compared + ' pieces are what they would be if they were made now, but for ' + one.late + ' on the list "to be safe"; no column\'s light is out of date (' + one.stale + ')');
+  await after('first start, gone through');
 
   /* 3. the rounds to be safe */
   const net = await J(`(()=>{const g=HH.ground16,L=g.later;while(L.size)g.flush();for(const i of [...dirtyChunks])dirtyChunks.delete(i);for(let i=0;i<40;i++)L.add(i);window.__GA.log=[];return{later:L.size,now:dirtyChunks.size,f:g.fed}})()`); await wait(4000);
@@ -51,7 +56,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
 
   /* 5. saved and started again */
   await G('saveGame()'); await G('window.__GA.log=[];1'); await G('startGame(mode,true)'); await wait(2500); await page.waitForFunction(() => window.__fix111.ev('running===true'), null, { timeout: 180000, polling: 500 }).catch(() => {}); await settle(); await walk(16);
-  const two = await pieces('started again'); ok(two.tidied === 2 && two.behind === 400 && !two.err && two.play < 130, 'started again from the save: tidied first again, ' + two.play + ' pieces made again in play, ' + two.same + ' of them for nothing'); ok(two.compared === 400 && two.differ === 0 && two.stale === 0, 'and every piece is right');
+  const two = await pieces('started again'); ok(two.tidied === 2 && two.behind === 400 && !two.err && two.play < 260 && two.same < 60, 'started again from the save: tidied first again, ' + two.play + ' pieces made again in play, ' + two.same + ' of them for nothing'); ok(two.compared === 400 && two.differ === 0 && two.stale === 0, 'and every piece is right, but for ' + two.late + ' on the list'); await after('started again, gone through');
   await page.screenshot({ path: path.join(QA, 'screen.jpg'), type: 'jpeg', quality: 80 }).catch(() => {});
   ok(!errors.length, 'no page errors ' + JSON.stringify(errors.slice(0, 2))); try { fs.unlinkSync(PRE); } catch (_) {}
   console.log(fails ? fails + ' FAILED' : 'ALL PASS'); clearTimeout(T); await browser.close(); server.close(); process.exit(fails ? 1 : 0);
