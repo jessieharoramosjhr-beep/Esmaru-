@@ -34,6 +34,9 @@ Tags: **[S]** sourced, **[G]** a game inference from sourced facts. Pages were r
 ## How it is built
 - `source/main/055zzzzzl-crags.js` (`HH.crags16`): wherever the ground drops three metres or more in one step, and on the two metre steps within four metres of such a drop, the skin is one closed rock surface made
   from the same blocks. `source/main/055zzzzzk-cave-mouths.js` (`HH.mouths16`): the same round the lava tubes' mouths.
+- **A cliff takes in the ground up to nine metres past its own piece** of the island (three for the smoothing, four for the steps round a drop, two for the skin). Until 28 Dec 2026 a change of the
+  ground sent back only the pieces within one block of it, so where a tree or a hollow had changed the ground near a seam, the two halves of a cliff no longer met: **[M]** a slit of up to three centimetres,
+  in 2 of the 400 pieces of the test island. Now a piece remembers which cliffs it was made from, and is made again if they are others (`CRAG16.beside` counts them). In a start and a minute of walking that was one piece.
 - Both are baked into the chunk once and drawn by the island's own ground shader. Nothing runs per frame except a short list of boulders. A boulder lies only where the drawn rock is nearly level, about a third sunk in.
 - The rock round a tube's mouth reaches 6.6 m into the tube, where the tube's own shell takes over. At 5.2 m a wedge of sea showed at the edge of one mouth.
 - Walking and digging are unchanged: the blocks underneath are the same.
