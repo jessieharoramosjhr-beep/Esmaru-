@@ -107,7 +107,7 @@ const STORY1 = (() => {
     try {
       if (api.asked || dark() || !campaignOn70() || demo94IsSandbox()) return false;
       const S = HH.shore18; if (!S || !S.active()) return false;
-      const st = S.state(); if (!st.unloaded || st.met) return false;
+      const st = (S.view || S.state)(); if (!st.unloaded || st.met) return false;
       return true;
     } catch (_) { return false; }
   }

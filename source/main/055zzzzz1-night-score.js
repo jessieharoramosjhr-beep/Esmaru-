@@ -48,7 +48,7 @@ const MUSICPOOL16 = (() => {
     get unlocked() { let n = 0; for (const p of pool) n += p.unlocked; return n; } };
   function route(p) {
     if (p.g || typeof AC === 'undefined' || !AC || typeof master === 'undefined' || !master || !AC.createMediaElementSource) return;
-    try { const g = AC.createGain(); g.gain.value = 0; const s = AC.createMediaElementSource(p.a); s.connect(g); g.connect(master); p.g = g; p.s = s; p.a.volume = 1; } catch (_) {}
+    try { const g = AC.createGain(); g.gain.value = 0; const s = AC.createMediaElementSource(p.a); s.connect(g); g.dry16 = true; g.connect(master); p.g = g; p.s = s; p.a.volume = 1; } catch (_) {}
   }
   function entry() {
     const a = new Audio(); a.preload = 'auto';

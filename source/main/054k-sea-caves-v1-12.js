@@ -146,22 +146,26 @@ function scCull112(r, c) { const M = SC112.mask, V = r.V, I = r.I; if (!M || !I 
 /* the island smooths its ground by averaging the heights round each corner; next to a cliff that makes a ramp of sand up the
    rock (in front of a cave mouth it closed the mouth). Round the caves each column keeps its own height */
 { const old = naturalCornerY; naturalCornerY = function (vx, vz, fb) { const M = SC112.mask; if (M && vx >= 1 && vz >= 1 && vx < SX && vz < SZ) { const i = vx + vz * SX; if (M[i] || M[i - 1] || M[i - SX] || M[i - SX - 1]) return fb; } return old(vx, vz, fb); }; }
-function scField112(c) { const b = scBox112(c, 0), H = SC_H112, X0 = b.x0, Z0 = b.z0; let ytop = c.g + 4;
+/* 28 Dec 2026 (work sheet 58): a cave's field, its surface and the light on it took a quarter to half a second in one picture, the first time the cave came near. The three are written as steps now
+   (function*): run to the end they are what they always were, and scMake112 runs them a few thousandths of a second at a time while the cave is still out of sight. docs/PERFORMANCE.md */
+function scRun112(steps) { let r; do r = steps.next(); while (!r.done); return r.value; }
+function scField112(c) { return scRun112(scFieldG112(c)); }
+function* scFieldG112(c) { const b = scBox112(c, 0), H = SC_H112, X0 = b.x0, Z0 = b.z0; let ytop = c.g + 4;
   for (let X = b.x0; X <= b.x1; X++) for (let Z = b.z0; Z <= b.z1; Z++) ytop = Math.max(ytop, terrainHeights[X + Z * SX] + 1);
   const Y0 = Math.max(1, SEA - 3), Y1 = Math.min(SY, ytop + 2), NX = Math.round((b.x1 + 1 - X0) / H), NY = Math.round((Y1 - Y0) / H), NZ = Math.round((b.z1 + 1 - Z0) / H), N = NX * NY * NZ, NXY = NX * NY;
   const occ = new Float32Array(N);
-  for (let l = 0; l < NZ; l++) { const Z = Math.floor(Z0 + (l + .5) * H); for (let j = 0; j < NY; j++) { const Y = Math.floor(Y0 + (j + .5) * H), o = NX * (j + NY * l); for (let i = 0; i < NX; i++) { const X = Math.floor(X0 + (i + .5) * H);
+  for (let l = 0; l < NZ; l++) { yield; const Z = Math.floor(Z0 + (l + .5) * H); for (let j = 0; j < NY; j++) { const Y = Math.floor(Y0 + (j + .5) * H), o = NX * (j + NY * l); for (let i = 0; i < NX; i++) { const X = Math.floor(X0 + (i + .5) * H);
     occ[o + i] = inB(X, Y, Z) && TC_GROUND112.has(world[IDX(X, Y, Z)]) ? 1 : 0; } } }
   const line = (a, t, base, st, n, r, w) => { let s = 0; for (let q = -r; q <= r; q++) s += a[base + st * Math.min(n - 1, Math.max(0, q))];
     for (let q = 0; q < n; q++) { t[base + st * q] = s * w; s += a[base + st * Math.min(n - 1, q + r + 1)] - a[base + st * Math.max(0, q - r)]; } };
-  const blur = (src, r, passes) => { let a = Float32Array.from(src), t = new Float32Array(N); const w = 1 / (2 * r + 1);
-    for (let p = 0; p < passes; p++) { for (let l = 0; l < NZ; l++) for (let j = 0; j < NY; j++) line(a, t, NX * (j + NY * l), 1, NX, r, w); [a, t] = [t, a];
-      for (let l = 0; l < NZ; l++) for (let i = 0; i < NX; i++) line(a, t, i + NXY * l, NX, NY, r, w); [a, t] = [t, a];
-      for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) line(a, t, i + NX * j, NXY, NZ, r, w); [a, t] = [t, a]; } return a; };
-  const F = blur(occ, 2, 2), Wd = blur(occ, 4, 2);
+  const blur = function* (src, r, passes) { let a = Float32Array.from(src), t = new Float32Array(N); const w = 1 / (2 * r + 1);
+    for (let p = 0; p < passes; p++) { for (let l = 0; l < NZ; l++) { yield; for (let j = 0; j < NY; j++) line(a, t, NX * (j + NY * l), 1, NX, r, w); } [a, t] = [t, a];
+      for (let l = 0; l < NZ; l++) { yield; for (let i = 0; i < NX; i++) line(a, t, i + NXY * l, NX, NY, r, w); } [a, t] = [t, a];
+      for (let j = 0; j < NY; j++) { yield; for (let i = 0; i < NX; i++) line(a, t, i + NX * j, NXY, NZ, r, w); } [a, t] = [t, a]; } return a; };
+  const F = yield* blur(occ, 2, 2), Wd = yield* blur(occ, 4, 2);
   /* the relief, only near the surface: none on the cave floor where it is walked, none where the grass begins on top */
   const gcl = (X, Z) => terrainHeights[Math.max(0, Math.min(SX - 1, X)) + Math.max(0, Math.min(SZ - 1, Z)) * SX] + 1;
-  for (let l = 0; l < NZ; l++) { const pz = Z0 + (l + .5) * H; for (let i = 0; i < NX; i++) { const px = X0 + (i + .5) * H, top = gcl(Math.floor(px), Math.floor(pz));
+  for (let l = 0; l < NZ; l++) { yield; const pz = Z0 + (l + .5) * H; for (let i = 0; i < NX; i++) { if (i && !(i & 15)) yield; const px = X0 + (i + .5) * H, top = gcl(Math.floor(px), Math.floor(pz));
     for (let j = 0; j < NY; j++) { const q = i + NX * (j + NY * l), v = F[q]; if (v < .2 || v > .8) continue; const py = Y0 + (j + .5) * H;
       const fade = Math.max(0, Math.min(1, (top - py - .35) / .9)); if (fade <= 0) continue; const kq = c.dx ? (px - c.mx) * c.dx : (pz - c.mz) * c.dz, sq = c.dx ? pz - c.mz : px - c.mx, inC = kq > (c.kF || 0) - 1.2 && Math.abs(sq) < 3.6 && py < c.g + 6;
       const free = inC ? Math.max(0, Math.min(1, (py - c.g - 2.2) / .9)) : Math.max(0, Math.min(1, (py - c.g - .8) / 1.2));
@@ -173,16 +177,16 @@ function scField112(c) { const b = scBox112(c, 0), H = SC_H112, X0 = b.x0, Z0 = 
     return (c00 * (1 - v) + c10 * v) * (1 - w) + (c01 * (1 - v) + c11 * v) * w; };
   return { F, Wd, NX, NY, NZ, X0, Y0, Z0, H, at: (x, y, z) => at(F, x, y, z), ao: (x, y, z) => at(Wd, x, y, z), solid: (x, y, z) => at(F, x, y, z) > .5 }; }
 /* the surface where the field crosses one half, each triangle given to the cave or left to the island */
-function scNets112(fld, emit) { const { F, NX, NY, NZ, X0, Y0, Z0, H } = fld, NXY = NX * NY, iso = .5, CX = NX - 1, CY = NY - 1, CZ = NZ - 1, vid = new Int32Array(CX * CY * CZ).fill(-1), P = [];
+function* scNetsG112(fld, emit) { const { F, NX, NY, NZ, X0, Y0, Z0, H } = fld, NXY = NX * NY, iso = .5, CX = NX - 1, CY = NY - 1, CZ = NZ - 1, vid = new Int32Array(CX * CY * CZ).fill(-1), P = [];
   const E = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]], v = new Float32Array(8);
-  for (let l = 0; l < CZ; l++) for (let j = 0; j < CY; j++) for (let i = 0; i < CX; i++) { let m = 0; for (let q = 0; q < 8; q++) { const a = F[(i + (q & 1)) + NX * ((j + (q >> 1 & 1)) + NY * (l + (q >> 2 & 1)))]; v[q] = a; if (a > iso) m |= 1 << q; }
+  for (let l = 0; l < CZ; l++) { yield; for (let j = 0; j < CY; j++) for (let i = 0; i < CX; i++) { let m = 0; for (let q = 0; q < 8; q++) { const a = F[(i + (q & 1)) + NX * ((j + (q >> 1 & 1)) + NY * (l + (q >> 2 & 1)))]; v[q] = a; if (a > iso) m |= 1 << q; }
     if (m === 0 || m === 255) continue; let sx = 0, sy = 0, sz = 0, n = 0;
     for (const [e0, e1] of E) { const a = v[e0], bb = v[e1]; if ((a > iso) === (bb > iso)) continue; const t = (iso - a) / (bb - a);
       sx += (e0 & 1) + ((e1 & 1) - (e0 & 1)) * t; sy += (e0 >> 1 & 1) + ((e1 >> 1 & 1) - (e0 >> 1 & 1)) * t; sz += (e0 >> 2 & 1) + ((e1 >> 2 & 1) - (e0 >> 2 & 1)) * t; n++; }
-    vid[i + CX * (j + CY * l)] = P.length / 3; P.push(i + sx / n, j + sy / n, l + sz / n); }
+    vid[i + CX * (j + CY * l)] = P.length / 3; P.push(i + sx / n, j + sy / n, l + sz / n); } }
   /* each point: where it is, which way it faces (down the slope of the field), how shut in it is */
   const NV = P.length / 3, pos = new Float32Array(NV * 3), nor = new Float32Array(NV * 3), ao = new Float32Array(NV), sw = new Float32Array(NV), g = (i, j, l) => F[Math.max(0, Math.min(NX - 1, i)) + NX * (Math.max(0, Math.min(NY - 1, j)) + NY * Math.max(0, Math.min(NZ - 1, l)))];
-  for (let u = 0; u < NV; u++) { const fx = P[u * 3], fy = P[u * 3 + 1], fz = P[u * 3 + 2], x = X0 + (fx + .5) * H, y = Y0 + (fy + .5) * H, z = Z0 + (fz + .5) * H; pos[u * 3] = x; pos[u * 3 + 1] = y; pos[u * 3 + 2] = z;
+  for (let u = 0; u < NV; u++) { if (!(u & 127)) yield; const fx = P[u * 3], fy = P[u * 3 + 1], fz = P[u * 3 + 2], x = X0 + (fx + .5) * H, y = Y0 + (fy + .5) * H, z = Z0 + (fz + .5) * H; pos[u * 3] = x; pos[u * 3 + 1] = y; pos[u * 3 + 2] = z;
     const i = Math.round(fx), j = Math.round(fy), l = Math.round(fz); let gx = 0, gy = 0, gz = 0;
     for (let a = 0; a <= 1; a++) for (let b2 = 0; b2 <= 1; b2++) for (let c2 = 0; c2 <= 1; c2++) { const I = Math.floor(fx) + a, J = Math.floor(fy) + b2, L = Math.floor(fz) + c2, w = (a ? fx - Math.floor(fx) : 1 - fx + Math.floor(fx)) * (b2 ? fy - Math.floor(fy) : 1 - fy + Math.floor(fy)) * (c2 ? fz - Math.floor(fz) : 1 - fz + Math.floor(fz));
       gx += w * (g(I + 1, J, L) - g(I - 1, J, L)); gy += w * (g(I, J + 1, L) - g(I, J - 1, L)); gz += w * (g(I, J, L + 1) - g(I, J, L - 1)); }
@@ -190,12 +194,12 @@ function scNets112(fld, emit) { const { F, NX, NY, NZ, X0, Y0, Z0, H } = fld, NX
     ao[u] = Math.max(.32, Math.min(1, 1.6 - 1.2 * fld.ao(x, y, z)));
     { const bx = Math.floor(x - nor[u * 3] * .3), by = Math.floor(y - nor[u * 3 + 1] * .3), bz = Math.floor(z - nor[u * 3 + 2] * .3); sw[u] = inB(bx, by, bz) && world[IDX(bx, by, bz)] === SAND ? 1 : 0; } }
   const quad = (a, b, c, d) => { if (a < 0 || b < 0 || c < 0 || d < 0) return; emit(a, b, c, pos, nor, ao, sw); emit(a, c, d, pos, nor, ao, sw); };
-  for (let l = 1; l < NZ - 1; l++) for (let j = 1; j < NY - 1; j++) for (let i = 1; i < NX - 1; i++) { const o = i + NX * (j + NY * l), s0 = F[o] > iso, ci = (a, b, c) => vid[a + CX * (b + CY * c)];
+  for (let l = 1; l < NZ - 1; l++) for (let j = 1; j < NY - 1; j++) { if (!(j & 7)) yield; for (let i = 1; i < NX - 1; i++) { const o = i + NX * (j + NY * l), s0 = F[o] > iso, ci = (a, b, c) => vid[a + CX * (b + CY * c)];
     if (i < NX - 1 && s0 !== (F[o + 1] > iso)) quad(ci(i, j - 1, l - 1), ci(i, j, l - 1), ci(i, j, l), ci(i, j - 1, l));
     if (j < NY - 1 && s0 !== (F[o + NX] > iso)) quad(ci(i - 1, j, l - 1), ci(i, j, l - 1), ci(i, j, l), ci(i - 1, j, l));
-    if (l < NZ - 1 && s0 !== (F[o + NXY] > iso)) quad(ci(i - 1, j - 1, l), ci(i, j - 1, l), ci(i, j, l), ci(i - 1, j, l)); }
+    if (l < NZ - 1 && s0 !== (F[o + NXY] > iso)) quad(ci(i - 1, j - 1, l), ci(i, j - 1, l), ci(i, j, l), ci(i - 1, j, l)); } }
   return NV; }
-function scCave112(c, rm, M, R) {
+function* scCaveG112(c, rm, M, R) {
   const { x, z, d, g, len } = c, dx = c.dx, dz = c.dz, clamp01 = v => Math.max(0, Math.min(1, v));
   const W = (k, s, y) => scW112(c, k, s, y), kOf = p => dx ? (p[0] - c.mx) * dx : (p[2] - c.mz) * dz, sOf = p => dx ? p[2] - c.mz : p[0] - c.mx;
   const blk = (kk, ss, y) => { const [a, b] = tcCell112(x, z, d, kk, ss); return inB(a, y, b) ? world[IDX(a, y, b)] : STONE; };
@@ -263,7 +267,7 @@ function scCave112(c, rm, M, R) {
   rm.cand = [];
 
   /* ----- the rock: the headland as one surface (scField112); the island's own faces here are not drawn ----- */
-  const fld = scField112(c), solidKS = (k, s, y) => { const w = W(k, s, y); return fld.solid(w[0], w[1], w[2]); };
+  const fld = yield* scFieldG112(c), solidKS = (k, s, y) => { const w = W(k, s, y); return fld.solid(w[0], w[1], w[2]); };
   { const MK = SC112.mask, own = (x, z) => { const X = Math.floor(x), Z = Math.floor(z); return X >= 0 && Z >= 0 && X < SX && Z < SZ ? MK[X + Z * SX] : 0; };
     const emit = (a, b, cc, pos, nor, ao, sw) => { const A = [pos[a * 3], pos[a * 3 + 1], pos[a * 3 + 2]], B = [pos[b * 3], pos[b * 3 + 1], pos[b * 3 + 2]], C = [pos[cc * 3], pos[cc * 3 + 1], pos[cc * 3 + 2]];
       const ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2], vx = C[0] - A[0], vy = C[1] - A[1], vz = C[2] - A[2]; let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const l = Math.hypot(nx, ny, nz); if (l < 1e-9) return;
@@ -275,7 +279,7 @@ function scCave112(c, rm, M, R) {
       if (!own(cx - nx * .35, cz - nz * .35) && !own(cx + nx * .6, cz + nz * .6)) return;
       if (ny > .4) scHgAdd112(A, B, C);
       const I3 = flip ? [a, cc, b] : [a, b, cc]; rm.triS(I3.map(u => [pos[u * 3], pos[u * 3 + 1], pos[u * 3 + 2]]), I3.map(u => [nor[u * 3], nor[u * 3 + 1], nor[u * 3 + 2]]), I3.map(u => ao[u]), [nx, ny, nz], I3.map(u => -sw[u])); };
-    scNets112(fld, emit); }
+    yield* scNetsG112(fld, emit); }
   /* the skylight: the light shaft's box, and the ladder up it */
   if (sky) { let top = g + 2; for (let kk = len - 2; kk <= len; kk++) for (let ss = -1; ss <= 2; ss++) { const [a, b] = tcCell112(x, z, d, kk, ss); if (inB(a, 0, b)) top = Math.max(top, terrainHeights[a + b * SX] + 1); }
     const ck0 = (sky.k0 + sky.k1) / 2, cs0 = (sky.s0 + sky.s1) / 2, C = W(ck0, cs0, 0);
@@ -286,7 +290,7 @@ function scCave112(c, rm, M, R) {
     const lip = (() => { let h = g + 1; for (const ss of [0, 1]) { const [a, b] = tcCell112(x, z, d, len, ss); if (inB(a, 0, b)) h = Math.max(h, terrainHeights[a + b * SX] + 1); } return h; })();
     const r0 = .06, sR = [.26, .74], yb = g + 1, clear = (kb, t) => { for (let y = yb + .15; y <= lip + .55; y += .1) { const k = kb + (y - yb) * t; for (const s of sR) if (solidKS(k + r0, s, y) || solidKS(k - r0, s, y) || solidKS(k, s - r0, y) || solidKS(k, s + r0, y)) return false; } return true; };
     let best = null;
-    for (let kb = len - 3.6; kb <= len - .6; kb += .1) { if (solidKS(kb, .5, yb + .3)) continue; let tOK = -1; for (let t = .06; t <= .8; t += .02) { if (clear(kb, t)) tOK = t; else if (tOK > 0) break; }
+    for (let kb = len - 3.6; kb <= len - .6; kb += .1) { yield; if (solidKS(kb, .5, yb + .3)) continue; let tOK = -1; for (let t = .06; t <= .8; t += .02) { if (clear(kb, t)) tOK = t; else if (tOK > 0) break; }
       if (tOK > .08 && tOK < .76 && (!best || Math.abs(tOK - .3) < Math.abs(best.t - .3))) best = { kb, t: tOK }; }
     c.ladder = null;
     if (best) { const { kb, t } = best, ax = dx ? [0, 0, 1] : [1, 0, 0], wood = [.43, .33, .23], dark = [.25, .2, .15], yTop = lip + .55, b0 = W(kb, .5, yb - .04), b1 = W(kb + (yTop - yb) * t, .5, yTop);
@@ -304,7 +308,7 @@ function scCave112(c, rm, M, R) {
   const footK = ss => { for (let k = -10; k <= kF + 1; k += .25) if (solidKS(k, ss, g + 1.3)) return k - .1; return 1e9; };
   const placed = c.ladder ? [{ x: c.ladder.b0[0], z: c.ladder.b0[2], r: .9 }] : [];
   const bedOver = (p) => scBedT112(Math.floor(scBedU112(p[0], g + 2.5 + R() * 3, p[2])));
-  const nb = 5 + Math.floor(R() * 3); for (let i = 0, tries = 0; i < nb && tries < 60; tries++) { const inside = i < nb * .55;
+  const nb = 5 + Math.floor(R() * 3); for (let i = 0, tries = 0; i < nb && tries < 60; tries++) { yield; const inside = i < nb * .55;
     const r = inside ? .25 + R() * .35 : .22 + R() * .38, /* small: a big slab in front of the mouth read as a dome from the sea */ sx = r * (1.1 + R() * .5), sz = r * (.8 + R() * .4), sy = r * (.35 + R() * .25), rh = Math.max(sx, sz) * 1.15;
     let k, s, yaw;
     if (inside) { k = kF + .8 + R() * (len - kF - 1.8); const sl = slAt(Math.max(kF, Math.min(len, k))), side = R() < .5 ? -1 : 1; if (sl.s1 - sl.s0 < 2 * rh + 1.6) continue;
@@ -316,7 +320,7 @@ function scCave112(c, rm, M, R) {
     if (lo <= SEA + .55 || hi - lo > sy * 1.2) continue;
     rm.mat = bedOver(p0) + 1; scBlock112(rm, p0[0], lo + sy * .3, p0[2], sx, sy, sz, yaw, inside ? .85 : 1, .3, 5, 5); rm.mat = 0; placed.push({ x: p0[0], z: p0[2], r: rh }); i++; }
   /* cobbles where the sea reaches: rounded and grey, ground smooth by the surf that throws them (they do the scouring) */
-  const nc = 30 + Math.floor(R() * 24); for (let i = 0, tries = 0; i < nc && tries < 260; tries++) {
+  const nc = 30 + Math.floor(R() * 24); for (let i = 0, tries = 0; i < nc && tries < 260; tries++) { if (!(tries & 3)) yield;
     const k = kF - 4.5 + R() * 6.2, s = (R() - .5) * 9, r = .05 + R() * R() * .2, sx = r * (1 + R() * .4), sz = r * (.8 + R() * .3), sy = r * (.55 + R() * .3), rh = Math.max(sx, sz) * 1.1, inside = k > kF - .45, p0 = W(k, s, 0);
     if (inside) { const sl = slAt(Math.max(kF, Math.min(len, k))); if (s - rh < sl.s0 + .06 || s + rh > sl.s1 - .06) continue; } else if (footK(s - rh) < k + rh + .05 || footK(s + rh) < k + rh + .05) continue;
     const nearGully = gul && Math.abs(s - gul.s) < 1.7 && k < gul.k1 + .8;
@@ -374,9 +378,9 @@ function scLimpet112(M, q, r, h, R) { const n = [q[3], q[4], q[5]], u0 = Math.ab
 
 /* ---------- build every sea cave once per island: a part per cave, drawn only when near ---------- */
 function scBuild112() { const k = SEED + ':' + TC112.caves.length + ':' + TC112.caves.map(c => c.closed ? 0 : 1).join(''); if (SC112.key === k) return; SC112.key = k;
-  for (const pt of SC112.parts) for (const b of [pt.rock, pt.prop, pt.sbuf]) if (b) gl.deleteBuffer(b); SC112.parts = []; SC112.job = null; SC112.hg.clear();
+  for (const pt of SC112.parts) for (const b of [pt.rock, pt.prop, pt.sbuf]) if (b) gl.deleteBuffer(b); SC112.parts = []; SC112.job = SC112.part = SC112.wait = null; SC112.hg.clear();
   TC112.caves.forEach((c, i) => { if (!c.closed && c.sea) SC112.parts.push({ c, i, vis: null, built: false }); }); }
-/* a cave's meshes, made the first time it comes near (a quarter of a second or so for the field and its surface) */
+/* a cave's meshes, made before it comes near (a quarter of a second or so for the field and its surface, in small steps: scMake112) */
 /* The watch's two sleeping places. Built once with the cave scenery.
    Narrow, uneven ends, a thread of ochre and a hollow rim catch side light.
    See docs/SEA-CAVES.md. */
@@ -408,19 +412,29 @@ function scWatch112(c,M) {
     }
   }
 }
-function scPart112(pt) { const c = pt.c; pt.built = true; let sd = ((SEED | 0) ^ 0x5ea112 ^ (pt.i * 7919)) >>> 0; const R = () => { sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0; return sd / 4294967296; };
-  const t0 = performance.now(), rm = scRM112(), M = tcMB112(); try { scCave112(c, rm, M, R); } catch (e) { tcErr112('seacave', e); return; } if (!rm.V.length) return;
+function* scPartG112(pt) { const c = pt.c; pt.built = true; let sd = ((SEED | 0) ^ 0x5ea112 ^ (pt.i * 7919)) >>> 0; const R = () => { sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0; return sd / 4294967296; };
+  const t0 = performance.now(), rm = scRM112(), M = tcMB112(); try { yield* scCaveG112(c, rm, M, R); } catch (e) { tcErr112('seacave', e); return; } if (!rm.V.length) return;
   const up = arr => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW); return b; };
   pt.baseN=M.V.length/10;
   if(c===TC112.caves.find(q=>q.sea&&!q.closed&&q.len>=6))scWatch112(c,M);
   const ra = new Float32Array(rm.V), pa = new Float32Array(M.V), n = ra.length / 12;
   /* the points the sun is traced from: one per distinct position (to 5 cm), with the mean of the normals there */
   const vi = new Uint32Array(n), map = new Map(), U = [];
-  for (let i = 0; i < n; i++) { const o = i * 12, kk = (Math.round(ra[o] * 20) * 8192 + Math.round(ra[o + 2] * 20)) * 2048 + Math.round(ra[o + 1] * 20); let u = map.get(kk);
+  for (let i = 0; i < n; i++) { if (!(i & 1023)) yield; const o = i * 12, kk = (Math.round(ra[o] * 20) * 8192 + Math.round(ra[o + 2] * 20)) * 2048 + Math.round(ra[o + 1] * 20); let u = map.get(kk);
     if (u === undefined) { u = U.length / 6; map.set(kk, u); U.push(ra[o], ra[o + 1], ra[o + 2], 0, 0, 0); } U[u * 6 + 3] += ra[o + 3]; U[u * 6 + 4] += ra[o + 4]; U[u * 6 + 5] += ra[o + 5]; vi[i] = u; }
   const Uf = new Float32Array(U); for (let u = 0; u < Uf.length; u += 6) { const l = Math.hypot(Uf[u + 3], Uf[u + 4], Uf[u + 5]) || 1; Uf[u + 3] /= l; Uf[u + 4] /= l; Uf[u + 5] /= l; }
   let ymax = 0; for (let a = -18; a <= 18; a++) for (let b = -18; b <= 18; b++) { const X = Math.floor(c.mx) + a, Z = Math.floor(c.mz) + b; if (X >= 0 && Z >= 0 && X < SX && Z < SZ) ymax = Math.max(ymax, terrainHeights[X + Z * SX] + 1); }
-  Object.assign(pt, { rock: up(ra), rockN: n, prop: pa.length ? up(pa) : null, propN: pa.length / 10, U: Uf, nU: Uf.length / 6, vi, vis: null, sDone: null, sbuf: gl.createBuffer(), ymax: ymax + 6, ms: Math.round(performance.now() - t0) }); }
+  /* the sun on it, before it is seen: scSunTick112 would trace all of it in the picture it comes near */
+  const s0 = sunDir(), sl = Math.hypot(s0[0], s0[1], s0[2]) || 1, s = [s0[0] / sl, s0[1] / sl, s0[2] / sl], nU = Uf.length / 6, v = new Float32Array(nU); Object.assign(pt, { U: Uf, nU, ymax: ymax + 6 });
+  for (let u = 0; u < nU; u += 200) { yield; scSunRun112(pt, s, v, u, Math.min(nU, u + 200)); }
+  if (!SC112.parts.includes(pt)) return;   /* another island by now */
+  Object.assign(pt, { rock: up(ra), rockN: n, prop: pa.length ? up(pa) : null, propN: pa.length / 10, vi, vis: v, sDone: s, sbuf: gl.createBuffer(), ms: Math.round(performance.now() - t0) }); scSunUp112(pt); }
+/* the next cave is begun well before it can be seen and made a little in every picture. One that is in sight already (a game loaded beside it, a cut to it) is finished at once, one cave a picture, as it always was */
+const SC_AHEAD112 = 75, SC_SIGHT112 = 14;   /* m beyond the end of sight; the island's own ground is drawn to 14 m beyond it */
+function scMake112(ff) { let J = SC112.part; const far = pt => Math.hypot(pt.c.mx - camEx, pt.c.mz - camEz);
+  if (J && far(J.pt) > ff + SC_SIGHT112) for (const pt of SC112.parts) if (!pt.built && far(pt) <= ff + SC_SIGHT112) { SC112.wait = J; J = SC112.part = null; break; }   /* one that can be seen goes before one that cannot */
+  if (!J) { let best = null, bd = ff + SC_AHEAD112; for (const pt of SC112.parts) if (!pt.built) { const d = far(pt); if (d < bd) { bd = d; best = pt; } } if (best && (!SC112.wait || bd <= ff + SC_SIGHT112)) J = { pt: best, run: scPartG112(best) }; else { J = SC112.wait; SC112.wait = null; } if (!J) return; SC112.part = J; }
+  const d = far(J.pt), end = performance.now() + (d < ff + 30 ? 8 : S.phone1202 === true ? 2 : 3); do if (J.run.next().done) { SC112.part = null; return; } while (d <= ff + SC_SIGHT112 || performance.now() < end); }
 /* is there rock (or a tree) between this point and the sun? Ground stops the light; leaves let some through */
 function scSunRun112(pt, s, out, from, to) { const U = pt.U, ym = pt.ymax;
   for (let u = from; u < to; u++) { const o = u * 6, nx = U[o + 3], ny = U[o + 4], nz = U[o + 5]; if (nx * s[0] + ny * s[1] + nz * s[2] < -.3) { out[u] = 0; continue; }
@@ -590,7 +604,7 @@ function scExpo112() { const now = performance.now() / 1000, dt = Math.min(.25, 
   const tgt = 1 + 1.3 * inside, e = SC112.ex || 1; SC112.ex = e + (tgt - e) * Math.min(1, dt * 1.6); return SC112.ex; }
 function scDraw112(sk, amb, fn, ff, fc, vision) {
   if (!TC112.caves.some(c => c.sea && !c.closed)) return; scBuild112(); if (!SC112.parts.length) return;
-  let any = false, made = false; for (const pt of SC112.parts) { pt.near = Math.hypot(pt.c.mx - camEx, pt.c.mz - camEz) < ff + 30; if (pt.near && !pt.built && !made) { made = true; scPart112(pt); } pt.near = pt.near && !!pt.rock; any = any || pt.near; } if (!any) return;
+  scMake112(ff); let any = false; for (const pt of SC112.parts) { pt.near = !!pt.rock && Math.hypot(pt.c.mx - camEx, pt.c.mz - camEz) < ff + 30; any = any || pt.near; } if (!any) return;
   const s0 = sunDir(), sl = Math.hypot(s0[0], s0[1], s0[2]) || 1, s = [s0[0] / sl, s0[1] / sl, s0[2] / sl];
   try { scSunTick112(s); } catch (e) { tcErr112('seasun', e); }
   const fog = vision ? tcFogU112 : setFogU, w = clamp((s[1] - .05) * 4, 0, 1) * clamp(skyDay() * 1.4, 0, 1), ex = scExpo112();

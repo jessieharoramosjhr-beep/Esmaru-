@@ -46,6 +46,13 @@ Pictures: [her face in tree shade](../qa/light-in-shade/1-tree-shade-face.jpg), 
 3. The opened eye (`TLIGHT16.M.ex`) lifts skin more than ground. It was mended once, on 26 Dec; check it again in deep shade.
 4. In scenes, a simple stand-in body that throws people's shadows (`c117ActorShadow` in 031, the mesh `pcap`) may put a person in their own shadow. An earlier claim that no sun reached her was wrong: the meter was broken.
 
+**Done beside this task on 28 December (session 58, `055zzz6zd`):** people without a model of their own, by lamp and by moon only. Two
+faults: the share of sky a scene lets in (7 % in Ralena's memory) was taken off the lamps as well, so their skin was black as ink beside
+clothes that glowed; and their skin turned mauve under a blue moon where the models' skin keeps its brown. In one spot, pose and light a
+sister with the old body now measures 59.6, 37.3, 37.8 of 255 beside young Ralena's 63.2, 40, 35.3 (before: 30.5, 28.3, 41.4) **[measured
+here]**. Models, daylight and shade are untouched, so everything above still stands. The sign that it is night is the floor of the light,
+.1501 instead of .15: keep that number if you change the floor.
+
 ## Where the code is
 
 | What | Where |
@@ -216,3 +223,9 @@ Merged main at 70118c5 into the work branch. Its only LIGHT change was the claim
 **2026-12-28 06:20 UTC** · gameplay/light-53 from eb54063 · Merged 70118c5 on work branch only, retained shared QA, reapplied brief pages and rebuilt. Bundle syntax passes. Optimized shade timing still running on the pre-merge build, then check merged shaders.
 
 **2026-12-28 15:03 UTC** · gameplay/light-53 from de6b22f · Resumed after environment interruption. Verified de6b22f on GitHub. Optimized shade retry matched 97.3% and 97.9% but took 7.61 ms vs 6 ms. Next profile CPU cost and reconcile newer daylight changes.
+
+### Resumed 28 December
+
+The work branch now also incorporates 1e1f11c. The daylight edit to the face and the other session's lighting changes for older bodies remain intact. The new shared dragon tree pictures replace our earlier ones, which are [available here](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/eb54063/qa/dragon-tree). Results recorded before this merge belong to the previous build.
+
+**2026-12-28 15:05 UTC** · gameplay/light-53 from 1c92a94 · Rebuilt on main 1e1f11c, kept later daylight and old-body changes and restored current shared QA. Running shade on the merged build with CPU timings, then verifying both lamp budgets.

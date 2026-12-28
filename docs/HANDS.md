@@ -88,3 +88,13 @@ asked to twist alone.
 - **First person (055t, everybody):** the skin of hand and forearm has patches of more and less brown and blood and fine crossed lines, and a finger throws no hard-edged shadow on the hand it grows out of. Mateo alone (`his16`)
   has the tone of his own hand and the hairs of his forearm and hand (`BODYHAIR16.arm`); an heir keeps his own tone and has no hairs yet.
 - **Still short:** tendons and veins of the back are flatter in the shade than in life, and there are no creases that come and go with the grip.
+
+## Reaching down to somebody on the ground (28 Dec 2026)
+Jessie: "Fix ralenas hand". In The Last Line Ralena closes Aulinai's eyes. On some islands her hand stood open in the air behind her instead.
+- **[S]** An arm held out to the side goes only about 45 degrees further back than the line of the shoulders ([Physiopedia, shoulder horizontal abduction](https://www.physio-pedia.com/Goniometry:_Shoulder_Horizontal_Abduction), after Norkin and White). It is hard to measure well: two people measuring the same shoulder often disagree ([Riddle and others, 1987](https://pubmed.ncbi.nlm.nih.gov/3575423/)).
+- **[G]** So a hand is laid on something from above. When the back is flat and the shoulder is level with the face, the face is out to the side and slightly behind the arm, and there is no natural way there.
+- **Cause:** she always bent by 1.30 rad. On island 4242 the sand under her was 24 cm lower than under Aulinai, so her shoulder ended 7 cm over the face, 14 cm short. On level sand it ended 30 cm over it, and the palm was still 4 cm off.
+- **Measured, seven bends on each of two islands:** the palm is within 1.5 cm when the shoulder ends 31 to 49 cm above the head bone.
+- **Now:** `bend()` in `source/main/055zzzzzzk-last-line-acted.js` works the bend out from the ground, so the shoulder ends 37 cm over the face. When bending less is not enough she comes up off her heels (`mup`).  Her other hand rests higher on her thigh the straighter her back is, and where the sand is much higher under her she kneels nearer (`mclose`).
+- **The way back:** a hand sent straight from one place to the next goes through whoever is between. Taking Lisuna in her arms again, both hands went up through her face for half a second. Now they open beside her first and close from the sides. Look at the frames between two places, not only at the ends.
+- **Gap:** no source was found for how far a kneeling person of 50 bends to reach the ground; the numbers are measured on the game's own body.

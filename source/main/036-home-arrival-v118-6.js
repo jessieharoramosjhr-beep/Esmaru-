@@ -1357,11 +1357,14 @@ function colonyAnchors119() {
   const now = performance.now() / 1000; if (now - F119.anchT < 2) return F119.anch; F119.anchT = now; const A = [];
   try { for (const l of lots) if (l && (l.state === 'done' || l.state === 'site')) { const W = l.rot & 1 ? l.D : l.W, D = l.rot & 1 ? l.W : l.D; A.push([l.x + W / 2, l.z + D / 2]); } } catch (_) {}
   try { if (town.hall) A.push([town.hall.x + 1, town.hall.z + 1]); } catch (_) {}
-  F119.anch = A; return A;
+  const W = F119.anch; if (W.length === A.length && A.every((a, i) => a[0] === W[i][0] && a[1] === W[i][1])) return W; F119.anch = A; return A;   /* the same list as long as nothing was built: what is worked out from it can be kept */
 }
 function heir119() { try { return typeof mix118On === 'function' ? mix118On() : idn118Gen() >= 2; } catch (_) { return false; } }
 function colonyEU119(tr) {
-  const A = colonyAnchors119(); if (!A.length) return false; const heir = heir119(), R = heir ? 46 : 22, R2 = R * R;
+  const A = colonyAnchors119(); if (!A.length) return false; const heir = heir119(); if (tr.euA === A && tr.euH === heir) return tr.euR; tr.euA = A; tr.euH = heir; return tr.euR = euNear119(tr, A, heir);
+}
+function euNear119(tr, A, heir) {
+  const R = heir ? 46 : 22, R2 = R * R;
   if (hash81(Math.floor(tr.x * 5), Math.floor(tr.z * 5), 1191) > (heir ? .82 : .62)) return false;
   for (const a of A) if ((a[0] - tr.x) ** 2 + (a[1] - tr.z) ** 2 < R2) return true; return false;
 }
@@ -1462,8 +1465,9 @@ function drawFlora119() {
   const eyes = ownEyes82(), F = floraPlan119(), C = cropPlan119(), now = performance.now() / 1000, R = bmOn ? 100 : (S.dist === 0 ? 50 : S.dist === 1 ? 62 : 76) * (typeof FOG119 !== 'undefined' ? FOG119.k : 1), R2 = R * R, RS = Math.min(R, (S.quality ?? 1) >= 2 ? 44 : 34), RS2 = RS * RS;
   F119.st.drawn = 0;
   const one = f => {
-    if (!cityPlant1205(f)) return; /* codex 120.5: full plant radius clears streets and door approaches */
     const dx = f.x - camEx, dz = f.z - camEz, d2 = dx * dx + dz * dz; if (d2 > R2 || (d2 > RS2 && SMALL119.has(f.kind))) return;
+    /* codex 120.5: full plant radius clears streets and door approaches. 28 Dec 2026: asked about once a second and only for plants in reach; it was asked for every plant of the island in every picture (docs/PERFORMANCE.md) */
+    if (!(f.askAt > now) || f.askV !== worldVer) { f.clear = !!cityPlant1205(f); f.askV = worldVer; f.askAt = now + .9 + Math.abs(f.x * 7.919) % 1 * .6; } if (!f.clear) return;
     if (f.crop && (f.kind === 'onion' || f.kind === 'cabbage' || f.kind === 'wheat') && gone119(f)) return;
     let dress = null; try { if (typeof plFloraDress === 'function') dress = plFloraDress(f); } catch (_) {}
     if (dress && dress.hide) return;

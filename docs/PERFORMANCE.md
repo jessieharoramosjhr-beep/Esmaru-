@@ -1,0 +1,302 @@
+# How Esmaru stays smooth on a phone and a Chromebook
+
+Work sheet 58. Jessie, 28 Dec 2026:
+- "Can you make sure that the performance on iPhone 13 and 14 and Chromebook and like everything is like really good? … I
+  want the game to run extremely smoothly. You should be able to play every mission from everything that we've done."
+- "I can't even play the first supper without it like glitching out … it moves so slowly and you can't even move the
+  camera without it like taking like 4 seconds like lagging."
+- "The offline version of the game is also not up to date like at all." (That half is in [IPHONE.md](IPHONE.md).)
+
+**[S]** = sourced, **[M]** = measured here, **[G]** = our inference. Gaps are named.
+
+**Measured here means:** an iPhone 13, 14 or Chromebook profile in a test browser on a computer without a graphics chip.
+Counts (things built, questions asked, triangles, memory) are the same as on a phone. Milliseconds are this computer's,
+not a phone's. Nobody has yet measured a real iPhone with these changes.
+
+## What made the supper stop
+
+**[M]** Four things, all at once, in the first picture and again at every turn of the camera:
+
+| What happened | How often at the supper | What it is now |
+|---|---|---|
+| The page asked the graphics chip a question and stood still until it had finished everything before | 148 to 176 times in every picture | 0 |
+| Shaders (the small programs that paint skin, cloth, hair, rock) were built in the middle of play | 66 in the first pictures, more at each turn | sent ahead from the title and the film; whatever is left is built behind the dark |
+| Clothes, trees, ground and rocks were made the first time they came into the picture | about 640 things | built behind the dark before the scene opens; 0 while turning all the way round |
+| Every plant and tree of the island was asked how old, how tall and how worn it is | every one, in every picture | an answer holds half a second close by and about four seconds farther off |
+
+**[M]** What one picture costs the processor at the supper, with drawing switched off: about 90 ms before, 20 to 27 ms
+now. The rest is mostly people and their cloth.
+
+## The parts
+
+| Part | File | What it does | Off for a comparison |
+|---|---|---|---|
+| Graphics memory layer (`GLMEM16`) | `000-a-gl-memory.js` | Remembers what the page last told the chip, so asking it back never leaves the page; drops calls that change nothing. 14,000 remembered answers were compared with the chip's own: none was wrong | `?glmem=0` |
+| Shader book (`SHADE16`) | `000-b-shader-book.js`, `game/story/shader-book.json` | The text of every shader the missions use, sent to the chip a few at a time while the title and film show. A device adds the ones it needed that the book lacks | `?book=0` |
+| Building behind the dark (`HH.warm16`) | `055zzzzzzz-warm-up.js` | Before a mission's first picture, the lens turns through four sides until nothing new has to be made. Her evening stands still meanwhile. A thin gold line shows how far it is. At most 14 seconds | `?warm=0` |
+| Remembered plants | `055zzzzz5`, `036`, `034` | See the table above. Not all at once when the hour turns: each plant has its own moment | |
+| How it really ran (`HH.pace16`) | `055zzzzzzz4-how-it-ran.js` | Counts the pictures of every scene on the device itself and says it in Settings, "How smoothly it ran here": pictures a second, the slowest hundredth, the longest stop, how sharp the picture was and how long the dark lasted, for the last eight places. Kept on the device; nothing is sent. A photo of that line is the measurement nobody has yet | |
+| Resolution governor | `055zzc-smooth-frame.js` | One long picture (a file coming in) no longer counts as a slow chip and drops the sharpness; two in a row do | |
+
+## Pictures on the graphics chip (1.14.29)
+**[M]** At the supper, iPhone 13 profile, after one full turn of the lens: 308 MB of pictures, of which **182 MB were never
+drawn with**. An iPhone has no memory of its own for graphics; it all comes out of the 4 GB the whole phone shares.
+
+| What lay there for nothing | MB | Why | Now |
+|---|---|---|---|
+| Mateo's skin, at a computer's size | 85 | The quality setting chose the size, so an iPhone on Balanced counted as a computer. He is loaded from the start, also where he isn't in the scene | What the device can hold decides |
+| His clothes and their weaves | 42 | The same | The same |
+| The relief of the hair Lisuna had before, and her dress of before | 27 | Loaded in case the new ones fail | Come when something first draws with them |
+
+**Pressed pictures.** Beside each picture of a person's skin, of Lisuna's clothes, of the hands and of the folds in sewn
+clothes lies a twin (`NAME.astz`) that goes to the chip as it is (ASTC, 8x8 blocks for skin, 6x6 where that isn't good
+enough). A 1024 picture takes 0.34 MB there instead of 5.3, and nothing is unpacked while playing, which is a small stop
+each time somebody new comes near. The download is about 1.5 times the JPG's.
+- **[M]** The same frozen moment with the pressed pictures and with the JPGs, twice: 1.2 % and 9.4 % of the points differ
+  (another seat and another light), nine in ten of them by one step of 255; 9 of 708,143 and 42 of 605,111 by eight or more, the
+  most by 33. The faces look the same side by side.
+- Made by `tools/astc/press.py`; used by `ASTC1500.image` (`000z`). Devices that can't read them get the JPG. `?pressed=0`
+  in the address turns them off for a comparison.
+- **After painting a picture anew, run `press.py` again.** Until then `build.py` leaves its twin out and says so.
+- Weaves and hair stay JPGs: they pack several pictures into the three colours, and the blocks would smear them (28 to 34 dB
+  against 40 and more for skin).
+- **[G]** The hands that once turned black on Jessie's iPhone fit a phone short of memory, which hands over pictures that
+  decoded to nothing (`055v`). Pressed ones aren't decoded at all.
+
+## Freezes inside a scene (1.14.29)
+**[M]** The whole supper, played with the controller as an iPhone 13, drawing switched off, Ralena's memory of the raid
+included. Milliseconds of this computer's processor; what matters is the last three columns.
+
+| Build | Half the pictures under | 99 of 100 under | Longest | Pictures over 0.1 s |
+|---|---|---|---|---|
+| 1.14.27 | 22 ms | 1,927 ms | 3,129 ms | 46 |
+| 1.14.29 | 23 ms | 105 ms | 211 ms | 12 |
+
+*Corrected 28 Dec: this row first said 108 and 325 ms. Those came from the side branch's build with the same changes; these are the
+played-through numbers of the version that went out.*
+
+**Why her memory stood still for three seconds a picture.** Nine people of the raid have no model of their own yet. A scene
+asked for each of them at the finest detail (110,000 to 137,000 points, 7 to 9 MB, up to a third of a second to make),
+however far off they stood. That is 70 MB where the budget was 40, so in every picture each one threw somebody else out,
+and all nine were made again.
+
+What was done, each on its own useful:
+- **How finely somebody is made follows how large they are in the picture** (`HH.phoneFaces16`, `055zzzo`). The finest body only for a
+  face that fills the picture, inside it, for longer than 0.7 s. **[M]** At a phone's size the middle one can't be told
+  apart from it farther off than about 0.9 m; the plain one can, close by.
+- **The budget never throws out somebody who is on the screen** (`051`): 64 MB, at most 112 MB, nobody used in the last 2.5 s.
+- **Whoever is wholly covered by their own model and clothes keeps no old body** (`HH.unseen16`, `055zzzzzzx`; `?oldbodies=1`
+  turns it off). It is made once for its measures and let go. What hangs on it (the outline a skirt swings from) stays.
+  Seen again, somebody is drawn with whatever body of theirs is still in the list; with none, one person a picture is made.
+- **People a scene is going to need are made behind the dark** (`phoneFaces16.ahead`, `HH.warm16`), and their clothes are cut in
+  the first minutes, a thousandth or two a picture (`GARB16.early`). Ask for both where the scene is created
+  (`meet()` in `055zzzl`).
+- **A body is made in a third less time or better** (`023`, `032`, `055v`, `055zzz7c`). `tools/perf/same-bodies.cjs` builds 21
+  people at three details in two builds of the game and compares every number: all 84 the same.
+- **An islander's body is made once** (`HH.sameBody16`, `055zzzzzzz6`). Bodies are filed under who, what they wear (everyday, work, cold,
+  sleep) and how finely. Whoever wears hide and rush wears the same in all four, so when night fell over the supper everybody near was
+  made again for nothing, up to a tenth of a second each. **[M]** 15 islanders, four kinds of clothes: not one number differs.
+- `isBuffer` was asked of the chip whenever hair was drawn, and each answer waits for the chip. The memory layer (`000-a`) knows it.
+- `innerHeight` was asked for every person in every picture; the browser lays the page out anew to answer. Once a second is enough.
+- **Blood** (`055zzzzzg`) runs ten times a second on everybody who bleeds or is stained. It did so for all of them in the same
+  picture: with five of the Pale feeding, up to a tenth of a second. Now whoever has waited longest is worked out, and a second person in
+  the same picture only while the first cost little. Everybody still gets their ten times.
+
+- **Clothes cut to somebody are kept five minutes** (`055zzz7d`, `055zzz7k`), not one: the memory lasts a minute and a half, and when the
+  supper went on everybody had to be dressed anew. How many are kept no longer depends on `HU.res` either: inside a draw that number belongs to
+  the person being drawn, so one figure far off made the room shrink to nine for all.
+- **A stand-in keeps its look** (`asis16`, `055zzzzze`). A wound asks who somebody is with `dnaOf`, and that gives a villager the look of their
+  people the first time. A scene's own person has no people on file, so Avela, Ralena's husband, became a Castilian as he was cut: pale, other hair,
+  another build, and a new body in the worst moment. Mark an object made only to stand for somebody with `asis16: true`.
+
+**Lessons, the first three from builds that never went out:**
+- Letting an old body go also threw away the outline young Ralena's skirt hangs on, and she stood without one. If a thing is
+  let go, look for everything else that was filed under its name. `tests/unseen-bodies.cjs` watches this now.
+- Of two people who walked out of their models' reach at the same moment, the second would have been drawn with nothing for a second and
+  a half. Every number of the test was right; the picture it saved showed clothes with nobody in them. Look at the pictures a test saves.
+- A slip (`const k`, then `k *= …`) threw inside a guard, the guard switched the whole module off, and the picture was
+  only a little darker. A guard has to be asked: tests check `.err === null` and `.on === true`. And the build
+  now stops when a constant is assigned to (`build.py`, `assign-to-constant`).
+
+## The open world (1.14.30)
+**[M]** Ninety seconds on foot round the landing with the controller, Chromebook profile, drawing switched off. Milliseconds of this
+computer's processor.
+
+| Build | Half the pictures under | 9 of 10 under | 99 of 100 under | Longest | Pictures over 0.1 s |
+|---|---|---|---|---|---|
+| 1.14.29 | 19 ms | 41 ms | 210 ms | 468 ms | 40 |
+| 1.14.30 | 17 ms | 26 ms | 61 ms | 286 ms | 9 |
+
+Both on the same walk with the same tool, 28 Dec. Six of the nine that are left are somebody's body being made when they come near.
+
+**Why it stuttered.** Things that belong to the whole island were worked out in one go whenever one thing on it had changed, and plants grow,
+fires are lit and trees fall all the time: in ninety seconds the island counted 1,680 changes. Nine causes, each with its cure:
+
+| What stopped the picture | How long, in one picture | Now | Off for a comparison |
+|---|---|---|---|
+| How open the sky is over each place, the height picture for the light, and the fog, for the whole island | 80 to 160 ms | A little in each picture, nearest first; only for what changed (`HH.slow16`, `055zzzzzzza`) | `?slowwork=old` |
+| The road round the hall counted as new each time it was looked at | everything above, over again | An equal road stays the old one (the same) | |
+| A sea cave, made when you came near | 270 to 420 ms | In steps while it is still out of sight, 2 to 3 ms a picture; the rock is the same, number for number (`049`, `054k`) | |
+| The rock of the lava tubes, and the picture that lies on it | 140 to 374 ms | A little in every picture, 2 to 3 ms, the nearest first; the texture behind the loading screen. All 29 pieces and the texture are the same, number for number (`055zzs`); standing in a tube already, as when a save is read back there, it is made at once as before | |
+| The painted map behind the corner map, whenever anything had changed | 80 to 166 ms | Painted only when something on it is another, a few rows a picture (`HH.mapRows16`, `055zzzzzzzc`) | `?maprows=old` |
+| The ground, made a second time after every start: 204 pieces, 157 of them for nothing | 12 ms in each picture of the first minute | The world is tidied before the first piece is made; the rounds "to be safe" (`009`, `010`) take one piece every half second, the nearest first, and stop once sixteen in a row came out as they were (`HH.ground16`, `055zzzzzzze`) | `?groundonce=old` |
+| The save every half minute | 75 to 122 ms | The same save, letter for letter. Packing the changed blocks, the dearest part of it, is about eight times quicker (`HH.quickSave16`, `055zzzzzzzf`); a whole save still takes 40 to 65 ms in one picture | `?quicksave=old` |
+| Every body asked every tree on the island whether it stood inside its trunk (1,578 trees); the list of what can be done here was made three times where once is enough | 2 to 4 ms in every picture | Trees by squares of eight metres: a body asks three. The list is kept a tenth of a second (`HH.once16`, `055zzzzzzzb`) | `?askonce=old` |
+| The page itself: rings, dark rim, card, compass and hints written anew in every picture, and five places that then asked how wide something is | styles worked out 5 times a picture (3.6 ms), sizes 4 times | Styles 3 times (1.9 ms), sizes 0.4 times. Written only when they are others (`HH.once16`, `HH.quietHud16`, `055zzzzzzzd`) | `?quiethud=old` |
+
+**Every piece of ground is right the first time** (`tests/start-and-save.cjs` lays all 400 beside what they would be if they were made now, after the start and after a
+save is read back). Two were not, and that was older than this work: a cliff's rock (`055zzzzzl`) takes in the ground up to nine metres past its own piece, but digging sent back
+only the pieces within one, so between the two halves of a cliff stayed a slit of up to three centimetres. Now a piece whose ground changed asks the pieces round it, and whoever was
+made from other cliffs than there are now is made again (`CRAG16.beside` counts them).
+
+## The supper's ordinary picture (1.14.30)
+**[M]** The whole supper with Ralena's memory in it, played with the controller as an iPhone 13 at thirty pictures a second, drawing switched off, on the same
+computer:
+
+| Build | Half the pictures under | 9 of 10 under | 99 of 100 under | Longest | Over 0.04 s | Over 0.1 s |
+|---|---|---|---|---|---|---|
+| 1.14.29 (9,931 pictures) | 20 ms | 36 ms | 65 ms | 319 ms | 622 | 27 |
+| 1.14.30 (10,568 pictures) | 17 ms | 27 ms | 41 ms | 244 ms | 133 | 5 |
+
+- **Cloth that hangs free** (`032`) was the dearest thing at the table, 5.3 of 27.7 ms for six people. Its lists are used again instead of made
+  anew (300 made-up scenes: not one number differs), which spares the short stops for tidying memory. *Tried and taken out:* half as many steps for people
+  who sit. In pictures side by side a hide skirt then stood out like a plank, because in a step twice as long gravity carries the cloth four times as far before
+  the leg pushes it back.
+- **Found while trying it, not mended yet:** the clothes of people who sit never lie still, in every version so far. Every point of their skirts, shawls and capes goes
+  5 to 16 mm from one picture to the next. A push from the leg under it moves a point out and leaves four fifths of the push behind as speed (`isw117Bodies`, `032`), so what
+  lies on a thigh keeps bouncing. It is work for the next version, and saves time as well: cloth that lies still need not be worked out.
+- **Houses are drawn when they are in view** (`HH.houses16`, `055zzzzzzz5`; `?houses=all`): 3 to 24 of 38 instead of all, 27,000 to 532,000
+  points instead of 656,000.
+- **The corner map** rests while a scene hides it, and while nobody moves (`HH.smallMap16`, `055zzzzzzz9`; `?smallmap=old`). A harbour that is not
+  built yet was looked for along the whole shore twice a second, 15 ms each time.
+- **Asking how her story stands copied the whole of it** (`HH.shore18.state()`, several times a picture). To look at it use `HH.shore18.view()`; it is not
+  to be written to.
+- **Villagers a cut is going to show are made while the picture is dark** (`055zzzo`, `HH.warm16`), the sixteen nearest within 60 m on phones.
+- **A child's shift has a lining** (`055zzz7d`): under it hips and thighs are painted in the colour of hide down to the knee, so a long step never
+  shows a bare place. For everyone under 18.
+
+## Rules for everything new
+1. **Never ask the chip** (`getParameter`, `isEnabled`, `getUniform`, `getError`, `readPixels`, `checkFramebufferStatus`)
+   while playing. The layer answers the common ones; the others still stop the game.
+2. **A new or changed shader goes in the book.** Run the tour and make the book again (below). One that is missing still
+   works, it is only built in the middle of play.
+3. **Make it before it is seen.** What a scene needs should be in place when the dark lifts. If it is made on first
+   sight, the warm-up finds it only if turning the lens shows it.
+4. **An answer about something that does not change is kept,** not worked out in every picture. Give each thing its own
+   moment to ask again, or they all ask in the same picture.
+5. **Pictures (textures) for people are pressed** (`tools/astc/press.py`, see above). And what a device can hold is asked with
+   `iosGpu131` or `deviceMemory`, not with the quality setting: an iPhone on Balanced is still a phone.
+6. **A scene says beforehand whom it will need** (`HH.phoneFaces16.ahead`, `GARB16.early`), where it is created and not where it starts.
+7. **What belongs to the whole island is worked out a little in every picture** (`HH.slow16`), nearest first, and only where something changed.
+   `worldVer` rises about 19 times a second: never do anything large just because it is another.
+8. **Write to the page only what is another,** and ask for sizes (`offsetWidth`, `getBoundingClientRect`, `getComputedStyle`) before writing, not after.
+   Each write followed by a question makes the browser work out the page again.
+9. **A round "to be safe" is not free.** Let it wait its turn (`HH.ground16.later`), and count how often it finds something.
+10. **Every push to main publishes the game.** Run `python build.py --release <version>` before the commit. The build tag
+   changes only when the game's content does, so a push that changes only documents costs players nothing.
+
+## Measuring
+**What a test browser on a computer without a graphics chip gets wrong.** It paints with the processor and falls behind; the page then waits for it, up
+to 31 seconds, and that looks like a stop of the game. Leaving out `drawArrays` and `drawElements` is not enough: also leave out `clear`, `generateMipmap`,
+`copyTexImage2D`, `copyTexSubImage2D` and the instanced draws, or read only the processor's profile.
+
+```
+node tools/perf/tour.cjs                                   every mission of Settings → Story as an iPhone
+DEVICE=chromebook MISSIONS=supper,lamp node tools/perf/tour.cjs
+node tools/perf/shader-book.cjs <the tour's output folder> makes game/story/shader-book.json from what the tour saw
+node tools/perf/shader-book.cjs --check used.json           what a single visit used and the book lacks; --add puts it in
+GAME=game node tools/perf/same-picture.cjs                 one frozen moment, a part switched on and off: how many points differ
+GAME=game OUT=a node tools/perf/same-bodies.cjs             every number of 21 people's bodies, to compare two builds
+```
+On a real phone or Chromebook: play a scene, then Settings, "How smoothly it ran here".
+
+For each mission the tour writes the longest first pictures, the processor's cost, draws, triangles, questions, graphics
+memory, the shaders and a picture.
+
+### Every mission before the warm-up (28 Dec, iPhone 13 profile) **[M]**
+No mission had a page error, and none asks the chip anything while playing. "First picture" is how long the game stood
+still when the scene opened.
+
+| Mission | First picture, s | Processor, ms a picture | Draws | Triangles, thousands | Pictures, MB | Meshes, MB | Shaders built in play |
+|---|---|---|---|---|---|---|---|
+| supper | 12.7 | 103 | 419 | 1581 | 256 | 249 | 66 |
+| supperReply16 | 13.1 | 88 | 253 | 758 | 272 | 223 | 68 |
+| crawl16 | 7.0 | 37 | 64 | 280 | 270 | 204 | 46 |
+| lamp | 10.6 | 50 | 197 | 510 | 276 | 209 | 51 |
+| home | 10.4 | 63 | 196 | 483 | 264 | 206 | 52 |
+| weaver | 13.1 | 144 | 366 | 939 | 265 | 227 | 73 |
+| ridge | 10.9 | 71 | 245 | 509 | 264 | 207 | 54 |
+| search | 9.0 | 56 | 300 | 701 | 264 | 209 | 51 |
+| dara | 13.4 | 82 | 285 | 525 | 264 | 213 | 58 |
+| spring | 13.1 | 75 | 299 | 587 | 296 | 240 | 64 |
+| dusk | 12.2 | 100 | 403 | 933 | 277 | 239 | 80 |
+| escort | 13.4 | 96 | 304 | 856 | 264 | 224 | 67 |
+| rescue | 10.8 | 134 | 308 | 547 | 264 | 222 | 62 |
+| night16 | 11.5 | 117 | 365 | 875 | 264 | 228 | 68 |
+| treeline | 12.0 | 95 | 298 | 1039 | 260 | 234 | 64 |
+| hunt16 | 10.9 | 122 | 373 | 666 | 296 | 243 | 68 |
+| ambush | 9.8 | 69 | 287 | 640 | 265 | 212 | 63 |
+| paleFight | 14.8 | 88 | 240 | 502 | 264 | 217 | 60 |
+| flight | 9.8 | 73 | 202 | 496 | 264 | 207 | 59 |
+| homeward | 13.1 | 105 | 292 | 491 | 264 | 214 | 58 |
+| escape | 13.8 | 93 | 185 | 543 | 282 | 245 | 80 |
+
+## Research
+The pages themselves could not be opened from this machine (its network settings refuse them), so these are what the
+search results say of them. Read the pages before building further on them.
+- **[S]** Asking WebGL for its state or an error (`getError`, `getParameter`) can stop the page until the graphics process
+  has caught up; keep the values yourself. [MDN, WebGL best practices](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices)
+- **[S]** `KHR_parallel_shader_compile` lets a page ask whether a shader is finished without waiting for it.
+  [Khronos](https://registry.khronos.org/webgl/extensions/KHR_parallel_shader_compile)
+- **[G]** An iPhone's graphics run in a process of their own, so each question costs a round trip there. That fits the
+  supper's stalls, and it is why the questions went first.
+- **Gap:** whether Safari on iOS 17 and later offers `KHR_parallel_shader_compile` was only seen in a mirrored support
+  table. Without it the book still sends the shaders early, but cannot tell when one is done.
+- **Gap:** how much graphics memory an iPhone 13 (4 GB) lets a web page use before closing it. Apple publishes no number.
+
+## Still open
+- Nine people of the raid, and others farther off in the story, have no model of their own yet. Their bodies are the dearest thing a
+  scene can ask for, and the plainest to look at.
+- The supper draws up to 2 million triangles: hair about 450,000; clothes 320,000 (half cut to the body, `GARB16`, half
+  hanging free, `CLOTH16`); the houses 220,000; bodies 170,000; faces and hands about 200,000. The mat and the meal on it
+  are only 32,000.
+- The warm-up runs when a mission opens. Cuts to another place inside the act, and the ordinary loading screen, do not
+  have it yet.
+- The Chromebook profile has not had its tour.
+
+## Handoff
+Work sheet row 58. Branch `claude/kind-turing-ar6khu`; everything named under "The parts" is on main from 1.14.27 on.
+
+**Decisions to keep**
+- The graphics memory layer must not change the picture. `tools/perf/same-picture.cjs` draws one frozen moment of the
+  supper with it on and off: of the 708,143 points that stand still, 5 differed (hanging cloth swings a little in every
+  picture and is left out). Two pictures drawn the same way differ by as much, or more. *Corrected 28 Dec: this page said "0 of 329,160" for a few hours. That
+  comparison could read the same picture twice, so it proved nothing.*
+- Never render from the 32 ms timer of the supper (`pollSupper`): it exists only so a talk goes on while the page is busy.
+- The offline copy keeps the old game whole until the new one is complete. Anything that shortens the wait must not break that.
+- Settings rows are added with `HH.on('settingsScreen:after', …)`. Name the stage `settingsScreen#menu94`. Rows without a
+  stage were silently never shown until 28 Dec (the corner map's switch and the cinematic one among them); that host is
+  now open to them as well, but others are not. `HH.on` for something nobody hosts does nothing and says nothing.
+
+**Tests**
+| Test | What it shows |
+|---|---|
+| `tests/offline-copy.cjs` (`PART=update`, `settings`, `play`) | An update fetches only what changed; the two Settings rows with the controller; the supper played with no signal |
+| `tests/title-iphone.cjs` | A new version arriving while the opening plays, little storage, and the start without a signal |
+| `tests/audio.cjs` | Every recorded sound is in the copy |
+| `tests/unseen-bodies.cjs` | Nobody is built twice and nothing is missing: the supper with old bodies let go and with all of them drawn is the same picture; hanging outlines come back after being thrown away; the raid with everybody dressed |
+| `tests/slow-work.cjs` | The sky over each place, the light's height picture and the fog are the same made in one go and in steps; a road that is equal stays |
+| `tests/asked-once.cjs` | 18,000 places: the same answer as by asking every tree; the lines on the screen say what they said |
+| `tests/quiet-screen.cjs` | The painted map, point for point; rings and rim as before; how often the browser works out the page |
+| `tests/start-and-save.cjs` | Every one of the 400 pieces of ground is right the first time; the save is the same, letter for letter |
+| `tests/small-map.cjs` | The corner map rests and comes back |
+| `node tools/perf/tour.cjs` | Every mission: first picture, processor cost, draws, memory |
+
+**Not measured on a real phone or Chromebook.** The milliseconds above are a computer's.
+
+**Next, in this order**
+1. Fewer triangles on phones: hair in two passes within 7 m, and cloth that hangs free (written, `055zzzzzzz8` on the side branch; not looked at yet).
+2. In the open world: rooms made at once when you are close (0.07 to 0.11 s), a whole save (0.04 to 0.07 s every half minute), what the town works out every three seconds (up to 0.03 s).
+3. The supper's last second saves the island, up to 0.8 s here.
+4. The warm-up behind the dark at cuts inside the act, and after the ordinary loading screen.
+5. The tour again on the new build, with `DEVICE=chromebook` too, and its shaders into the book.

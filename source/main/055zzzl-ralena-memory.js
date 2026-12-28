@@ -340,7 +340,7 @@ HH.ralenaMemory=(()=>{
     function emit(buf,gain,offset,length,rate,out){
       if(document.hidden||!S.volume||!buf||AC.state!=='running')return;
       const node=AC.createBufferSource(),vol=AC.createGain();
-      vol.gain.value=gain;node.buffer=buf;if(rate)node.playbackRate.value=rate;node.connect(vol);vol.connect(out===true?master:out||bus||master);   // true: past the voice bus
+      vol.gain.value=gain;node.buffer=buf;if(rate)node.playbackRate.value=rate;node.connect(vol);vol.dry16=true;vol.connect(out===true?master:out||bus||master);   // true: past the voice bus
       node.onended=()=>{active.delete(node);node.disconnect();vol.disconnect()};
       active.add(node);
       if(length)node.start(0,offset,length);else node.start(0,offset);
@@ -376,8 +376,8 @@ HH.ralenaMemory=(()=>{
       audioInit();if(!AC||typeof AC.createGain!=='function')return;
       layers.length=extras.length;
       try{
-        bus=AC.createGain();fireGain=AC.createGain();fireGain.gain.value=0;fireGain.connect(master);
-        if(typeof AC.createBiquadFilter==='function'){lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=20000;lp.Q.value=.5;bus.connect(lp);lp.connect(master)}
+        bus=AC.createGain();fireGain=AC.createGain();fireGain.gain.value=0;fireGain.dry16=bus.dry16=true;fireGain.connect(master);
+        if(typeof AC.createBiquadFilter==='function'){lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=20000;lp.Q.value=.5;bus.connect(lp);lp.dry16=true;lp.connect(master)}
         else bus.connect(master);
         if(typeof AC.createBuffer==='function')heart=heartBuffer();
       }catch(e){bus=fireGain=lp=null;error=e.message}
@@ -555,12 +555,18 @@ HH.ralenaMemory=(()=>{
       }catch(e){error=e.message}
       finally{pending.delete(i)}
     }
-    function warm(){scout();prime();load(0);load(1)}
+    /* Her people, made behind the dark the supper opens with, and asked for once more while the table still talks, should any have been let go: until 28 Dec 2026 a phone made all nine of them again in every picture of
+       the raid (055zzzo, docs/PERFORMANCE.md). First whoever is seen first */
+    const near=()=>!closed;
+    function meet(){const A=HH.phoneFaces16;if(!A||!A.ahead)return;A.ahead([father,raider,sister,brother,...pale].map(p=>({dna:p.dna,age:p.age,when:near})).concat({dna:ralena.dna,age:ralena.age,measures:true,when:near}));dress()}
+    /* and what they wear is cut in the first minutes of the supper, a thousandth or two a picture: until it is, the clothes they had before show, and a body nobody needs is made to wear them */
+    function dress(){const G=typeof GARB16!=='undefined'?GARB16:null;if(G&&G.early){for(const p of [father,raider,sister,brother])G.early(p.dna,p.age);G.early(ralena.dna,ralena.age,PEOPLEHAIR16.fileOf(ralena.dna,ralena.age))}}
+    function warm(){scout();prime();load(0);load(1);meet()}
     function silence(){if(source){source.stop();source.disconnect();source=null}}
     function play(){
       silence();
       if(document.hidden||!S.volume||!voices[index]||!master||AC.state!=='running')return;
-      source=AC.createBufferSource();source.buffer=voices[index];source.connect(bus||master);
+      source=AC.createBufferSource();source.buffer=voices[index];source.dry16=true;source.connect(bus||master);
       startedAt=AC.currentTime;anchor=local;source.start(0,local);spoken|=1<<index;
     }
     function visibility(){
@@ -912,7 +918,7 @@ HH.ralenaMemory=(()=>{
     // so the supper picks up at Ralena's refusal exactly as it does after the full memory.
     function skip(){if(!started||finished)return;skipped=true;finished=true;index=clips.length;stopLayers();silence();water.pause();cicada.pause();caption='';flash='';dropEdges();duck(1)}
     function close(){closed=true;stopLayers();layers.length=0;fx.length=0;clearTimeout(job);water.pause();cicada.pause();silence();dropEdges();document.removeEventListener('visibilitychange',visibility);voices.length=0}
-    return {warm,begin,step,frame,close,skip,whisperAtTable,
+    return {warm,meet,begin,step,frame,close,skip,whisperAtTable,
       // NIGHT16 (055zzzzz1) scores the memory on its own clock: read every frame, so plain values, no trace object.
       get clock(){return clock},get force(){return force},get released(){return released},get finished(){return finished},get closed(){return closed},get flashing(){return flash},
       get result(){return skipped?'skipped':released<0?'fought':'yielded'},

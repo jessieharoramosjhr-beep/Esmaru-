@@ -116,7 +116,7 @@ function voice111(e, n, o = {}) {
     src.buffer=buf;src.playbackRate.value=(o.rate||1)*(.94+Math.random()*.12);
     lp.type='lowpass';placeCall111(v,t,true);
     src.connect(lp);lp.connect(g);
-    if(pan){g.connect(pan);pan.connect(master)}else g.connect(master);
+    (pan||g).outside16=!!HH.placeSound16?.cut(e.x,e.y+1,e.z);if(pan){g.connect(pan);pan.connect(master)}else g.connect(master);
     src.onended=()=>{
       if(VOICE111.slots[slot]!==v)return;
       VOICE111.slots[slot]=null;VOICE111.voices--;

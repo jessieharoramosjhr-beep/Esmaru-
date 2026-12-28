@@ -194,7 +194,7 @@ function tcFogTarget112() { if (!TC112.caves.length || bmOn || IN.on) return 0; 
 { const old = skyState; skyState = function () { const s = old.apply(this, arguments); const k = TC112.rk; if (k > .01 && s) { const day = skyDay(), g = .2 + .62 * day, m = (a) => a ? [a[0] + (g * .96 - a[0]) * k, a[1] + (g * .98 - a[1]) * k, a[2] + (g - a[2]) * k] : a; return Object.assign({}, s, { top: m(s.top), hor: m(s.hor) }); } return s; }; }
 function tcHum112(k, swell) {
   if (!AC || !master) return; let H = TC112.hum;
-  if (!H) { try { H = TC112.hum = { g: AC.createGain() }; H.g.gain.value = 0; H.g.connect(master);
+  if (!H) { try { H = TC112.hum = { g: AC.createGain() }; H.g.gain.value = 0; H.g.dry16 = true; H.g.connect(master);
     for (const [f, ty, v] of [[55, 'sine', .55], [82.6, 'sine', .32], [110.4, 'triangle', .12], [164.9, 'sine', .05]]) { const o = AC.createOscillator(), gg = AC.createGain(); o.type = ty; o.frequency.value = f; gg.gain.value = v; o.connect(gg); gg.connect(H.g); o.start(); }
     const l = AC.createOscillator(), lg = AC.createGain(); l.frequency.value = .13; lg.gain.value = .25; l.connect(lg); lg.connect(H.g.gain); l.start(); } catch (e) { tcErr112('hum', e); return; } }
   const want = S.volume > 0 ? Math.min(.16, .045 * k + (swell || 0)) : 0; try { H.g.gain.setTargetAtTime(want, AC.currentTime, .4); } catch (_) {}

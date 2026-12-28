@@ -19,7 +19,8 @@ const server = http.createServer((req, res) => {
   for (const [id,a] of Object.entries(manifest.assets)) {
     const source=manifest.sources[a.source]; assert(source?.evidence && source.research_note && source.author && source.source_url && source.license_url, 'Research/credit missing: '+id);
     assert.equal(require('crypto').createHash('sha256').update(fs.readFileSync(path.join(root,a.file))).digest('hex'),a.sha256);
-    assert(a.slices.every(([offset,duration])=>offset>=0 && duration>0 && offset+duration<=a.duration));
+    /* a sound that is played whole (the quern, her breath) has no slices */
+    assert((a.slices||[]).every(([offset,duration])=>offset>=0 && duration>0 && offset+duration<=a.duration));
   }
   const base = 'http://127.0.0.1:' + server.address().port;
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required'] });
@@ -166,18 +167,20 @@ const server = http.createServer((req, res) => {
     // The real service worker must install all new files and serve one when network is unavailable.
     const context = await browser.newContext(); const offline = await context.newPage();
     await offline.goto(base + '/index.html', {timeout:120000});
-    const BUILD = 'esmaru-v' + fs.readFileSync(path.join(root, 'sw.js'), 'utf8').match(/const BUILD = 'esmaru-([^']+)'/)[1]; /* the current release, not a fixed one */
-    const cache = await offline.evaluate(async (BUILD) => { await navigator.serviceWorker.ready;
+    /* the offline copy keeps everything in one store, by path and fingerprint; the worker says when it is complete (game/sw.js, docs/IPHONE.md) */
+    const cache = await offline.evaluate(async () => { await navigator.serviceWorker.ready;
       if(!navigator.serviceWorker.controller) await new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}));
-      const keys=await caches.keys(), name=keys.find(k=>k===BUILD); const c=await caches.open(name);
-      return {name, files:(await c.keys()).map(r=>new URL(r.url).pathname)}; }, BUILD);
+      const ask=()=>new Promise(r=>{const c=new MessageChannel(),on=e=>{if(e.data&&e.data.offline16){navigator.serviceWorker.removeEventListener('message',on);r(e.data.offline16)}};navigator.serviceWorker.addEventListener('message',on);navigator.serviceWorker.controller.postMessage({offline16:1,build:/hh_build=(esmaru-[\w.-]+)/.exec(document.querySelector('link[rel=manifest]').href)[1],fill:4000});setTimeout(()=>r(null),9000)});
+      for(let i=0;i<30;i++){const s=await ask();if(s&&s.now&&s.have>=s.need)break;await new Promise(r=>setTimeout(r,1000))}
+      const name=(await caches.keys()).find(k=>k==='esmaru-files'); const c=await caches.open(name);
+      return {name, files:(await c.keys()).map(r=>new URL(r.url).pathname)}; });
     const expected=Object.values(manifest.assets).map(a=>'/'+a.file);
-    assert(expected.every(file=>cache.files.includes(file)));
+    const gone=expected.filter(file=>!cache.files.includes(file)); assert(!gone.length,'not kept for playing offline: '+gone.join(' '));
     await context.setOffline(true);
     const fetched=await offline.evaluate(async () => { const r=await fetch('./audio/sfx/water-hand.mp3'); return {ok:r.ok,size:(await r.arrayBuffer()).byteLength}; });
     assert(fetched.ok && fetched.size>1000); await context.close();
     console.log('PASS service worker precaches all new sounds; swimming sample is available offline');
-    const result={version:manifest.version,assets:Object.keys(manifest.assets).length,slices:Object.values(manifest.assets).reduce((n,a)=>n+a.slices.length,0),bytes:manifest.total_bytes,decodedBytes:decoded.status.bytes,renderedLevels:levels,checks:['decode','recorded routing','variation','mute','voice cleanup','missing assets','menu deduplication','species routing','offline']};
+    const result={version:manifest.version,assets:Object.keys(manifest.assets).length,slices:Object.values(manifest.assets).reduce((n,a)=>n+(a.slices||[]).length,0),bytes:manifest.total_bytes,decodedBytes:decoded.status.bytes,renderedLevels:levels,checks:['decode','recorded routing','variation','mute','voice cleanup','missing assets','menu deduplication','species routing','offline']};
     fs.writeFileSync(path.resolve(__dirname,'../validation/sfx.json'),JSON.stringify(result,null,2)+'\n');
   } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1;}).finally(()=>server.close());

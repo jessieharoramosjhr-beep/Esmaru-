@@ -187,7 +187,7 @@ HH.supperVoice16=(()=>{
   function voice(t,offset){
     const b=bufs.get(t[1]);if(!b||!ok()||document.hidden||AC.state!=='running')return null;
     const src=AC.createBufferSource(),g=AC.createGain(),p=typeof AC.createStereoPanner==='function'?AC.createStereoPanner():null;
-    src.buffer=b;g.gain.value=gainOf(t);src.connect(g);if(p){g.connect(p);p.connect(master)}else g.connect(master);
+    src.buffer=b;g.gain.value=gainOf(t);src.connect(g);if(thought(t[1]))(p||g).dry16=true;/* in her head: no room round it (PLACE SOUND 16) */if(p){g.connect(p);p.connect(master)}else g.connect(master);
     const n={src,g,p,at:AC.currentTime-offset,ended:false};
     src.onended=()=>{n.ended=true;try{src.disconnect();g.disconnect();p&&p.disconnect()}catch(_){}};
     src.start(0,Math.max(0,offset));V.played++;return n;
@@ -392,7 +392,7 @@ HH.supperVoice16=(()=>{
         try{
           const g=q.n.g,f=AC.createBiquadFilter(),d=AC.createDelay(.5),w=AC.createGain(),fb=AC.createGain(),out=q.n.p||master;
           f.type='lowpass';f.frequency.value=2400;d.delayTime.value=.13;w.gain.value=.35;fb.gain.value=.38;
-          g.disconnect();g.connect(f);f.connect(out);f.connect(d);d.connect(w);w.connect(out);d.connect(fb);fb.connect(d);g.gain.value*=.7;
+          f.dry16=w.dry16=true;g.disconnect();g.connect(f);f.connect(out);f.connect(d);d.connect(w);w.connect(out);d.connect(fb);fb.connect(d);g.gain.value*=.7;
           setTimeout(()=>{try{fb.disconnect();d.disconnect();w.disconnect();f.disconnect()}catch(_){}},(t[4]+1.6)*1000);
         }catch(_){}
       }

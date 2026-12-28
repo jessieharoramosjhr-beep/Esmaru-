@@ -399,7 +399,8 @@
     ai: new WeakMap(), rendered: 0, skipped: 0, aiRun: 0, aiSkip: 0, frameMs: 1000 / 30 };
   const enabled = () => S.phone1202 === true;
   const now = () => performance.now();
-  const budget = { people: 24, meshes: 36, meshBytes: 40 * 1024 * 1024, heads: 24, cloth: 36 };
+  /* bodies: 40 MB until 28 Dec 2026. The people's pictures take 260 MB less since they are pressed (000z), and a scene with nine people in it needs the room */
+  const budget = { people: 24, meshes: 72, meshBytes: 64 * 1024 * 1024, mostBytes: 112 * 1024 * 1024, heads: 24, cloth: 36 };
   function acceptFrame(ts) {
     if (!enabled()) { F.frameAt = null; return true; }
     const step = 1000 / 30;
@@ -444,11 +445,13 @@
     if (all) { MHC.clear(); ISW118_OTH.clear(); ISW117.shadowQ.length = 0; if (ISW117.shadowPrev) ISW117.shadowPrev.length = 0; }
   }
   function trimMeshes(keep) {
-    let bytes = 0;
+    let bytes = 0; const t = now();
     for (const m of HU.cache.values()) bytes += (m.n || 0) * (m.stride || 16) * 4 + (m.armVerts63?.byteLength || 0) * 2;
     for (const [k, m] of HU.cache) {
       if (HU.cache.size <= budget.meshes && bytes <= budget.meshBytes) break;
-      if (m === keep) continue;
+      if (m === keep || m.unseen16 && HU.cache.size <= budget.meshes) continue;   /* the measures of somebody covered (055zzzzzzx) weigh nothing */
+      /* never somebody who was in the picture a moment ago: they would be built again in the next one, throw out the next in turn, and so on, every body in every picture. That was three seconds a picture in Ralena's memory of the raid (28 Dec 2026, docs/PERFORMANCE.md) */
+      if (t - m.used < 2500 && bytes <= budget.mostBytes && HU.cache.size <= budget.meshes * 2) continue;
       bytes -= (m.n || 0) * (m.stride || 16) * 4 + (m.armVerts63?.byteLength || 0) * 2;
       disposeHumanMesh66(m); HU.cache.delete(k);
     }

@@ -592,12 +592,13 @@ function texFit1411(im,max=1024){try{if(!iosGpu131||!(im.width>max||im.height>ma
 const glOptions131={antialias:!iosGpu131,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:false};
 let gl=cv.getContext('webgl',glOptions131)||cv.getContext('experimental-webgl',glOptions131);
 if(!gl){$('#wglfail').style.display='grid';throw new Error('no webgl')}
+GLMEM16.install(gl);SHADE16.start(gl);   /* 000-a: the page remembers the graphics state, so asking for it never waits for the chip */
 const u32=gl.getExtension('OES_element_index_uint');
-function mkProg(vs,fs){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(sh));gl.attachShader(p,sh)}
+function mkProg(vs,fs){const warm16=SHADE16.take(vs,fs);if(warm16)return warm16;const t16=performance.now();const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(sh));gl.attachShader(p,sh)}
   gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
   const u={};const n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name)}
   const na=gl.getProgramParameter(p,gl.ACTIVE_ATTRIBUTES);const at={};for(let i=0;i<na;i++){const a=gl.getActiveAttrib(p,i);at[a.name]=gl.getAttribLocation(p,a.name)}
-  return{p,u,a:at}}
+  SHADE16.note(vs,fs,performance.now()-t16);return{p,u,a:at}}
 const FOGF=`
 uniform vec3 uFogCol;uniform float uFogNear,uFogFar,uSat,uShd;uniform vec4 uLk;
 vec3 post(vec3 c,float dist){c*=1.-uShd;float g=dot(c,vec3(.3,.59,.11));float n=uLk.x,k=uLk.y;if(uLk.z>.5){c=mix(vec3(g),c,uSat*.72);c*=vec3(.965,.975,1.015);float L=dot(c,vec3(.3,.59,.11));c+=vec3(-.02,-.005,.024)*(1.-smoothstep(0.,.42,L))+vec3(.026,.015,-.012)*smoothstep(.45,1.,L);c=clamp(c,0.,1.);c*=1.05;}else{float d=1.-n;float leaf=smoothstep(.02,.25,c.g-max(c.r,c.b));

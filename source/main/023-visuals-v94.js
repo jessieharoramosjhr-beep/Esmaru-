@@ -153,7 +153,7 @@ HH.on('titleScreen:after', function () {
 }, { id:'titleScreen@v105:demo-boot', owner:'codex', stage:'titleScreen#demo94' });
 /* v105 codex: reuse the canonical HUD list when the title chrome is hidden. */
 { const st=document.createElement('style');st.textContent=CINEMATIC_HUD105.concat('#gate72').flatMap(id=>['body.menu94world '+id,'body.menu105live '+id]).join(',')/* v106 claudeA: the live title scene uses the one cinematic HUD list too */+'{display:none!important}';document.head.appendChild(st); }
-settingsScreen=HH.host('settingsScreen',settingsScreen,'settingsScreen#menu94');
+settingsScreen=HH.host('settingsScreen',settingsScreen,'settingsScreen#menu94',true);   /* 28 Dec 2026: open to hooks that name no stage. Without it the corner map's switch (028), "Cinematic camera and lighting" (052) and the offline rows (055zzzzzzy) were never shown */
 HH.on('settingsScreen:after',function(){
   if(scr.querySelector('[data-t=menuWorld94]'))return;
   const rows=[...scr.querySelectorAll('.row')],at=rows.find(x=>/Cinematic moments/.test(x.textContent))||rows[rows.length-1];
@@ -992,13 +992,13 @@ function rig97Skin(r, dn) {
   const Oold = restOrigins(D);
   const O = rig97Origins(D);
   const skin = (typeof skinCol === 'function') ? skinCol(dn) : [.86, .7, .58];
-  const out = [];
+  const out = new Float32Array(n * 16), p = [0, 0, 0], world = [0, 0, 0], na = [0, 0, 0];   /* one body is 40,000 to 140,000 points: nothing made anew for each */
   for (let i = 0; i < n; i++) {
     const o = i * 16;
     const ab = V[o + 9];
     const b = Math.floor(ab + .02);
     const fx = ab - b;
-    const p = [V[o], V[o + 1], V[o + 2]];
+    p[0] = V[o]; p[1] = V[o + 1]; p[2] = V[o + 2];
     const wOld = V[o + 11];
     let nb;
     if (b === 2 && wOld < .001) {
@@ -1007,13 +1007,13 @@ function rig97Skin(r, dn) {
       nb = rig97PickBone(b, p, D);
     }
     const Oo = Oold[b] || Oold[0];
-    const world = [p[0] + Oo[0], p[1] + Oo[1], p[2] + Oo[2]];
+    world[0] = p[0] + Oo[0]; world[1] = p[1] + Oo[1]; world[2] = p[2] + Oo[2];
     /* v104 Claude #2 · mitten hand (ANIMATION-LOCK 3, D1). The MakeHuman bind hand is curled about 90 degrees toward
        the thigh and the old split sent most finger verts to the thumb bones, so every curl setting read as a claw.
        Uncurl the finger mass about the knuckle line once here, close the gaps, and skin it to one three-joint chain. */
     let nrm = null;
     if ((b === 4 || b === 6) && (nb === 19 || nb === 21 || (nb >= 26 && nb <= 55))) {
-      const mh = rig104Mitten(world, [V[o + 3], V[o + 4], V[o + 5]], b === 6 ? 1 : 0, O, D);
+      na[0] = V[o + 3]; na[1] = V[o + 4]; na[2] = V[o + 5]; const mh = rig104Mitten(world, na, b === 6 ? 1 : 0, O, D);
       if (mh) {
         world[0] = mh.p[0]; world[1] = mh.p[1]; world[2] = mh.p[2];
         nrm = mh.n; nb = mh.bone;
@@ -1056,11 +1056,10 @@ function rig97Skin(r, dn) {
       if (wl > .02) { b2 = th; w = wl; const Ob = O[th]; ox = On[0] - Ob[0]; oy = On[1] - Ob[1]; oz = On[2] - Ob[2]; }
     }
     if (b2 === nb) { w = 0; ox = oy = oz = 0; }
-    out.push(px, py, pz, nrm ? nrm[0] : V[o + 3], nrm ? nrm[1] : V[o + 4], nrm ? nrm[2] : V[o + 5], V[o + 6], V[o + 7], V[o + 8], nb + fx,
-      b2, w, V[o + 12], ox, oy, oz);
+    out[o] = px; out[o + 1] = py; out[o + 2] = pz; out[o + 3] = nrm ? nrm[0] : V[o + 3]; out[o + 4] = nrm ? nrm[1] : V[o + 4]; out[o + 5] = nrm ? nrm[2] : V[o + 5]; out[o + 6] = V[o + 6]; out[o + 7] = V[o + 7]; out[o + 8] = V[o + 8]; out[o + 9] = nb + fx;
+    out[o + 10] = b2; out[o + 11] = w; out[o + 12] = V[o + 12]; out[o + 13] = ox; out[o + 14] = oy; out[o + 15] = oz;
   }
-  r.v = new Float32Array(out);
-  r.n = out.length / 16;
+  r.v = out;
   return r;
 }
 

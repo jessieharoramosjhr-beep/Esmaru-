@@ -1,0 +1,74 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   THE ISLAND KEEPS MOVING",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "The open island without stops (1.14.30)",
+   "sections": [
+    [
+     "What Jessie asked",
+     "28 December 2026: \"I want the game to run extremely smoothly.\" The supper and Ralena's memory came first (the pages below). This is the island between the missions."
+    ],
+    [
+     "What was wrong",
+     "Whatever belongs to the whole island was worked out in one go whenever one thing on it had changed: how open the sky is, the fog, the painted map, the rock of a cave. And something always changes: plants grow, fires are lit, trees fall, nineteen times a second. After every start the ground was made half a time over, most of it for nothing."
+    ],
+    [
+     "What happens now",
+     "A little in every picture, nearest first, and only what changed. The ground is made once, behind the loading screen, and every one of its 400 pieces is right the first time. The rock of the sea caves and of the lava tubes is made while it is still out of sight, the same number for number. What stands on the screen is written only when it is another. The save is the same, letter for letter, and a little quicker."
+    ],
+    [
+     "Measured",
+     "Ninety seconds on foot as a Chromebook, on this computer: 99 of 100 pictures in 61 thousandths of a second or less (210 before), the longest 286 (468), nine over a tenth of a second (40). The whole supper as an iPhone: five of 10,568 pictures over a tenth of a second (27 of 9,931 before)."
+    ],
+    [
+     "At the table",
+     "Cloth that hangs free is the dearest thing at the supper. Its lists are used again. Houses outside the picture are not drawn. The corner map rests while a scene hides it. Tried and taken out: working out the clothes of people who sit in half as many steps. In pictures side by side the hides stood out like planks. Found on the way, and next: those clothes never lie quite still, in every version so far; every point of them goes about a centimetre from one picture to the next."
+    ],
+    [
+     "Rules for everything new",
+     "Work for the whole island goes through HH.slow16, a little a picture. The world's number rises about nineteen times a second: never do anything large only because it is another. Ask for sizes before writing to the page, not after. To look at how her story stands use HH.shore18.view(), not state(), which copies all of it. All of it is in docs/PERFORMANCE.md."
+    ],
+    [
+     "What we do not know yet",
+     "Still no real iPhone or Chromebook has been measured. Settings, \"How smoothly it ran here\", says it for the last eight places. Next: every mission walked through as an iPhone and as a Chromebook, and the dearest thing in each made cheaper."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Walking the island without stops",
+   "sections": [
+    [
+     "Controls",
+     "Unchanged. The same buttons do the same things, and the lines on the screen say what they said."
+    ],
+    [
+     "Walking, building, felling, saving",
+     "None of them makes the whole island be worked out again in one picture any more. What you change yourself, a block, a tree, a wall, still shows at once; only the far-off light and the painted map follow a moment later."
+    ],
+    [
+     "Coming near a cave",
+     "The rock of a sea cave or a lava tube is made while it is still out of sight, so it stands ready when you round the point."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "A shift with a lining, and houses that come and go unseen",
+   "sections": [
+    [
+     "Everyone under 18 stays covered",
+     "Under a child's knee-long shift the hips and thighs are painted in the colour of hide down to the knee, like a lining. However long the step or high the wind, no bare place shows."
+    ],
+    [
+     "Nothing changes in the picture",
+     "Houses outside the picture are no longer drawn, the rock of the caves is made in steps, the light over the ground is worked out a little at a time. Each was compared with the old picture, point for point or number for number. One thing is better than before: the thin dark slits of up to three centimetres between the two halves of some cliffs are closed."
+    ],
+    [
+     "Still short of the photograph",
+     "The nine people of the raid and the five Pale still wear the old body and need models of their own."
+    ]
+   ]
+  }
+ }
+}

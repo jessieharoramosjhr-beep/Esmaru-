@@ -1,0 +1,91 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   HOUSES SOUND LIKE HOUSES",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Houses sound like houses",
+   "sections": [
+    [
+     "In a house",
+     "Voices, steps and blows are close and short in a hut, a little livelier between planks, and ring in stone. The game finds the room from its real walls, so a house the player builds sounds like what it is built of."
+    ],
+    [
+     "At the door",
+     "The island comes in through the door. It fades toward the back of the room, and shutting the door makes it dull and far. It never goes silent, so somebody at the wall can still be heard."
+    ],
+    [
+     "In the open",
+     "There is no room at all. Only a shout comes back, and only from a real slope."
+    ],
+    [
+     "Controls",
+     "Nothing new. Next are the caves, then ravines, woods and water."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Houses sound like houses",
+   "sections": [
+    [
+     "The rule",
+     "Every place on the island sounds like itself. A round house of stone, clay and brushwood is close and nearly dry. The land outside has no echo of its own."
+    ],
+    [
+     "What it is for",
+     "Inside, the island is still there: birds, wind and rain at the door. When it is shut, they are dull and far, and whoever is out there is harder to make out."
+    ],
+    [
+     "The limit",
+     "If the player notices the effect, it is too strong."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Music-Brief.pdf": {
+   "title": "Houses sound like houses",
+   "sections": [
+    [
+     "Music stays out of it",
+     "The score, the menus, dreams and what is in Lisuna’s own head are never put in a room. Only what is really there is."
+    ],
+    [
+     "No long reverb outdoors",
+     "The island’s soundscape had a reverb of 1.7 seconds on it everywhere. It is now kept for caves."
+    ],
+    [
+     "The room",
+     "A Keilan house rings for about half a second, 13 dB under the voice. Rain drums on the roof."
+    ],
+    [
+     "Not heard yet",
+     "The levels were measured. Jessie has not listened to them yet."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Houses sound like houses",
+   "sections": [
+    [
+     "New module",
+     "055zzzzzzz3-place-sound (HH.placeSound16). It wraps what is connected to master. Mark a node dry16 for music and dreams, outside16 for what is out of doors, or use dry(fn) and outside(fn)."
+    ],
+    [
+     "The look",
+     "Four times a second it spreads through the free cells round the player to walls, doors and sky, about .05 ms. Size and materials give the length by Sabine’s rule."
+    ],
+    [
+     "Soundscape",
+     "hearth-soundscape.js sends what the land does by itself through a way in (outGain, outHz) and takes the room as options.room. Its own long reverb runs only in caves."
+    ],
+    [
+     "Tests",
+     "tests/place-sound.cjs on the virtual controller, with a picture of the walk out of the door."
+    ],
+    [
+     "Read",
+     "docs/PLACE-SOUND.md, docs/OPEN-AIR-SOUND.md."
+    ]
+   ]
+  }
+ }
+}

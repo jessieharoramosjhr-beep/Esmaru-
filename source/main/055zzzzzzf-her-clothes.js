@@ -41,7 +41,7 @@ const CLOTHES16 = (() => {
   api.loading = (async () => {
     try {
       const get = async u => { const r = await fetch(ROOT + u); if (!r.ok) throw Error(u + ' ' + r.status); return r; };
-      const j = await (await get('wear.json')).json(), k = '?' + j.pic, [bin, im] = await Promise.all([get('wear.bin' + k).then(r => r.arrayBuffer()), new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(Error('wear.jpg')); i.src = ROOT + (small() ? 'wear-1k.jpg' : 'wear.jpg') + k; })]);
+      const j = await (await get('wear.json')).json(), k = '?' + j.pic, [bin, im] = await Promise.all([get('wear.bin' + k).then(r => r.arrayBuffer()), ASTC1500.image(ROOT + (small() ? 'wear-1k.jpg' : 'wear.jpg') + k)]);
       const V = gl.ARRAY_BUFFER, E = gl.ELEMENT_ARRAY_BUFFER, eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING), ab = gl.getParameter(gl.ARRAY_BUFFER_BINDING), pt = gl.getParameter(gl.TEXTURE_BINDING_2D);
       vb = gl.createBuffer(); gl.bindBuffer(V, vb); gl.bufferData(V, new Uint8Array(bin, 0, j.points * 32), gl.STATIC_DRAW); ib = gl.createBuffer(); gl.bindBuffer(E, ib); gl.bufferData(E, new Uint8Array(bin, j.points * 32), gl.STATIC_DRAW);
       tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
@@ -80,7 +80,7 @@ const CLOTHES16 = (() => {
     /* cloth lies over cloth and over skin: drawn as if a little nearer than it is, more the more she bends, whatever is under it can't come through where she bends. The undercloth itself keeps its place; the sash and what hangs from it lie over all */
     const z = Math.max(.35, dist || 2), pull = -Math.min(60000, (.003 + .011 * (api.st.skirt === 'short' ? api.give : 0)) * .08 * 16777216 / (z * z));
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); attrs(a, vb); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1f(u.uRough, J.rough); for (let i = 0; i < p.under.length; i++) one(p.under[i]); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(0, pull);
-    if (p.old.length) { attrs(a, c.vb); gl.bindTexture(gl.TEXTURE_2D, oldTex); for (let i = 0; i < p.old.length; i++) one(p.old[i]); }
+    if (p.old.length) { attrs(a, c.vb); gl.bindTexture(gl.TEXTURE_2D, oldTex(3)); for (let i = 0; i < p.old.length; i++) one(p.old[i]); }   /* oldTex: asks for the picture of that outfit (055zzz7 pic) */
     attrs(a, vb); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1f(u.uRough, J.rough); for (let i = 0; i < p.mine.length; i++) one(p.mine[i]); gl.polygonOffset(0, pull * 2); for (let i = 0; i < p.kit.length; i++) one(p.kit[i]); if (p.knife && api.knife()) one(J.parts.knife); gl.polygonOffset(0, 0); gl.disable(gl.POLYGON_OFFSET_FILL); api.draws++; return true;
   }
   /* its handle shows when the knife is hers and not in her hand */
@@ -97,7 +97,7 @@ const CLOTHES16 = (() => {
     const O = LISUNA_BODY.origins, own = HU.bones, L = ON[what]; if (!api.ready || !O || !own || !L) return false; if (!hung || hung.length !== own.length) hung = new Float32Array(own.length);
     for (let i = 0; i < O.length; i++) { const k = i * 16, o = O[i]; for (let q = 0; q < 12; q++) hung[k + q] = M[q]; for (let q = 0; q < 3; q++) hung[k + 12 + q] = M[12 + q] + M[q] * o[0] + M[4 + q] * o[1] + M[8 + q] * o[2]; hung[k + 15] = 1; }
     const isOld = what === 'oldtop' || what === 'oldskirt', P = isOld ? J.oldparts : J.parts; HU.bones = hung; try { rig97Upload(pr); } finally { HU.bones = own; }
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); attrs(pr.a, isOld ? c.vb : vb); gl.bindTexture(gl.TEXTURE_2D, isOld ? oldTex : tex); gl.uniform1f(pr.u.uRough, J.rough); for (let i = 0; i < L.length; i++) { const q = P[L[i]]; gl.drawElements(gl.TRIANGLES, q[1], gl.UNSIGNED_SHORT, q[0] * 2); } return true;
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); attrs(pr.a, isOld ? c.vb : vb); gl.bindTexture(gl.TEXTURE_2D, isOld ? oldTex(3) : tex); gl.uniform1f(pr.u.uRough, J.rough); for (let i = 0; i < L.length; i++) { const q = P[L[i]]; gl.drawElements(gl.TRIANGLES, q[1], gl.UNSIGNED_SHORT, q[0] * 2); } return true;
   };
   api.reset = () => { Object.assign(api.st, fresh()); };
   api.wear = (top, skirt) => { if (top && TOPS[top]) api.st.top = top; if (skirt && SKIRTS[skirt]) api.st.skirt = skirt; };
