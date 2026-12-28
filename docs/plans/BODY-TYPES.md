@@ -9,7 +9,7 @@ Then, of Lisuna: "Actually no make specific fat and skinny models for Lisuna fit
 **So it is for whoever is played and for everybody made in the creator, not for each named person on the island. Lisuna gets a fat and a skinny model of her own, sculpted from her own body,
 not the general woman's laid over her.**
 
-**State: claimed 28 Dec 2026 by Claude, `claude/serene-gauss-3elky8`. Plan only, nothing built.** Research that this stands on: [BODY-SHAPE.md](../BODY-SHAPE.md) (where fat goes, hunger, what
+**State: claimed 28 Dec 2026 by Claude, `claude/serene-gauss-3elky8`. Lisuna's two weights have a first shape (`tools/leads/body_states.py`: heavy 88 kg, thin 41 kg, from her own 54); not in the game yet.** Research that this stands on: [BODY-SHAPE.md](../BODY-SHAPE.md) (where fat goes, hunger, what
 starving does), `docs/research/BODY-ANATOMY.md`.
 
 ## What there is today (read in the code, 28 Dec)
