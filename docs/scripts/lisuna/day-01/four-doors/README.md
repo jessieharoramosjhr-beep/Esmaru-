@@ -14,12 +14,9 @@
 - **Asha’s hum is 24.6 s**, longer than the end of the scene was written for. Let it start before Lisuna is through the door and run under the black, or cut it at a breath. Its last note has to be followed by silence.
 - `lisuna_doors_listen` is very quiet (-36 LUFS) and `ralena_doors_01` is the loudest (-16). Level them when they go in.
 
-## What it needs to be built [G]
+## Building it
 
-- **Three houses dressed for it** on the way to the Reed House: one with its roof in, one tied shut, and one for Aulinai, which has to be chosen. Nothing in the game marks her house yet.
-- **The walk** on the real island with the player in control, which no part of the opening does today. The film also hides loading: the supper's recordings load while it plays (docs/HANDOFF-LIVE.md), so the walk has to cover that.
-- **The knock** on a button, one press for one knock, with the sound the supper uses.
-- **Captions** that bring the last words up late and in the ochre of her cord.
+The Word script is the brief: the scene, every way a player might play it, the states and saved fields, where everything is in the code, the order to build it in, camera and sound, and the list of checks that say it is done. The task is 71 on [the sheet](../../../../unfinished-work.md#planned-work), and it includes 72, the two small cups at supper.
 
 ## If it replaces the film
 
