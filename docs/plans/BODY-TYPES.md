@@ -46,7 +46,11 @@ The December shapes come from sculpts Jessie supplied on 15 and 16 December (`ga
 - *Faults in the old fit:* a false dent under the breastbone and three in the back, in both starved shapes. They come from where the sculpt was laid on the net, not from the sculpt. To be smoothed out.
 - Mateo's own fine layer (at most 1 cm, `055zzp`) laid over it hardly shows: this body has 10,219 points, a third of his.
 
-**So:** the folds, ribs and tendons are sculpted on a fine net from Jessie's shapes, and what the shared body's net can't hold goes into two relief pictures (heavy, starved) beside `bend-s1/2.jpg`, mixed in by the same share as the shape.
+**Found at 19:48: the surface is all there, in Jessie's own files.** `source/characters/{man,woman}-base/*.blend` are the sculpts as supplied, 166,000 to 253,000 points each. In clay they show ribs, collar bones, hip bones and cords
+on the starved man, a hanging belly, breasts with weight, flank rolls and a navel on the heavy one. December's fit pressed them onto the coarse body (`tools/meshy-body/fit_body.py`) and kept the mass only.
+
+**So:** nothing is invented. The surface of Jessie's sculpts is baked into relief pictures laid out for the creator's shared body (heavy, half starved, starved, for a man and a woman), beside `bend-s1/2.jpg`, and mixed in by the same share as
+the shape; what the net can carry (the belly's fold, the breast, the hip bones) moves the points themselves. The false dents go.
 
 ## Frame rules
 
