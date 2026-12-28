@@ -98,7 +98,14 @@ What was done, each on its own useful:
   picture: with five of the Pale feeding, up to a tenth of a second. Now whoever has waited longest is worked out, and a second person in
   the same picture only while the first cost little. Everybody still gets their ten times.
 
-**Lessons, both from builds that never went out:**
+- **Clothes cut to somebody are kept five minutes** (`055zzz7d`, `055zzz7k`), not one: the memory lasts a minute and a half, and when the
+  supper went on everybody had to be dressed anew. How many are kept no longer depends on `HU.res` either: inside a draw that number belongs to
+  the person being drawn, so one figure far off made the room shrink to nine for all.
+- **A stand-in keeps its look** (`asis16`, `055zzzzze`). A wound asks who somebody is with `dnaOf`, and that gives a villager the look of their
+  people the first time. A scene's own person has no people on file, so Avela, Ralena's husband, became a Castilian as he was cut: pale, other hair,
+  another build, and a new body in the worst moment. Mark an object made only to stand for somebody with `asis16: true`.
+
+**Lessons, the first two from builds that never went out:**
 - Letting an old body go also threw away the outline young Ralena's skirt hangs on, and she stood without one. If a thing is
   let go, look for everything else that was filed under its name. `tests/unseen-bodies.cjs` watches this now.
 - A slip (`const k`, then `k *= …`) threw inside a guard, the guard switched the whole module off, and the picture was

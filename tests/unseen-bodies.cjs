@@ -9,7 +9,8 @@
      5. their hanging skirts: whose outline was thrown away while they were out of the picture has it again in the next picture (it took Ralena's
         skirt off her in a build that never went out, 28 Dec 2026);
      6. Ralena's memory of the raid: all ten of its people were made behind the dark, nobody is made again while it plays, everybody has the outline
-        their skirts hang on, and the light on people without a model of their own (055zzz6zd) works;
+        their skirts hang on, and the light on people without a model of their own (055zzz6zd) works. Her husband stays who he is when he is cut (he
+        turned into a Castilian, skin, hair and build, until 28 Dec 2026), and when the supper goes on everybody still has their clothes on;
      7. no page errors.  Pictures: qa/unseen-bodies/ */
 const L=require('../tools/perf/lib.cjs'),{chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const ROOT=path.resolve(__dirname,'..'),QA=path.join(ROOT,'qa/unseen-bodies'),t0=Date.now(),log=(...a)=>console.log(((Date.now()-t0)/1000).toFixed(0)+'s',...a);fs.mkdirSync(QA,{recursive:true});
@@ -41,7 +42,9 @@ const ROOT=path.resolve(__dirname,'..'),QA=path.join(ROOT,'qa/unseen-bodies'),t0
   ['left-out','sent-as-before','without-models'].forEach((n,i)=>fs.writeFileSync(path.join(QA,n+'.jpg'),Buffer.from(r.pics[i].split(',')[1],'base64')));delete r.pics;log(JSON.stringify(r));
   assert.equal(r.bodies[0],0,'no old body of anybody covered is on the chip');assert.ok(r.bodies[1]>=4,'sent as before: '+r.bodies[1]);
   for(const k of ['away','back'])assert.ok(r[k].differ<r[k].of*.004&&r[k].seen<r[k].of*.0006,'the picture is the same '+k+': '+JSON.stringify(r[k]));
-  assert.ok(r.bodies[3]>=4,'without their models the old bodies are there: '+r.bodies[3]);assert.ok(r.old.seen>2000,'and they show');assert.ok(r.again.seen<r.again.of*.002,'the same people as before: '+JSON.stringify(r.again));
+  assert.ok(r.bodies[3]>=4,'without their models the old bodies are there: '+r.bodies[3]);assert.ok(r.old.seen>2000,'and they show');
+  /* at least 95 of 100 points that changed are back as they were. The rest is hanging cloth: it lay on the old bodies for eight pictures, and with the clock standing still it can't settle again (looked up point by point, 28 Dec 2026) */
+  assert.ok(r.again.seen<r.old.seen*.05,'the same people as before: '+JSON.stringify(r.again));
   /* the clock runs again: three seconds covered, and they are let go once more */
   await page.waitForFunction(()=>__fix111.ev('HH.unseen16.state()').covered===0,null,{timeout:60000,polling:300});log('let go again');
   /* 5. the outline a skirt hangs on */
@@ -51,10 +54,14 @@ const ROOT=path.resolve(__dirname,'..'),QA=path.join(ROOT,'qa/unseen-bodies'),t0
   /* 6. the raid */
   const ahead=await J('({waiting:HH.phoneFaces16.waiting,made:HH.phoneFaces16.made,err:HH.phoneFaces16.err,warm:HH.warm16.last})');log('made beforehand',JSON.stringify(ahead));assert.equal(ahead.waiting,0);assert.ok(ahead.made>=9,'the people of the raid are there before the supper begins: '+ahead.made);assert.equal(ahead.err,null);
   await page.evaluate(()=>{window.__blind=true});await ev('S.volume=0');await ev('HH.birthday16.advanceTo(223.7)');await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().inside'),null,{timeout:60000,polling:50});const n0=await J('window.__made.length');
+  const him=`(()=>{const a=C117.cast.find(a=>a.who==='Husband'),d=a&&a.dna;return d?{v:d._v,skin:d.skinRGB,hair:d.hair,eye:d.eye,fat:d.fat,fit:d.fit,look:d.look1125||null}:null})()`,cut0=await J('GARB16.made');let he=null;
   for(const [T,name] of [[3.2,'raid-blade'],[28,'raid-oars'],[50,'raid-pull']]){await page.waitForFunction(T=>{const m=__fix111.ev('HH.birthday16.trace().memory');return m.finished||m.clock>=T},T,{timeout:200000,polling:16});
     const q=await page.evaluate(()=>{const F=x=>__fix111.ev(x);window.__blind=false;F('HU').builds=0;F('render')();const u=F('cv').toDataURL('image/jpeg',.9);window.__blind=true;return {u,bare:F('C117.cast.filter(a=>a.dna&&isw117LookOf(a.dna,a.age)&&!ISW117.prof.has(Number(a.dna.uid))).map(a=>a.who)'),light:F('[HH.oldBody16.on,HH.oldBody16.err]')}});
-    fs.writeFileSync(path.join(QA,name+'.jpg'),Buffer.from(q.u.split(',')[1],'base64'));assert.deepEqual(q.bare,[],'everybody in the raid has what their skirts hang on, at '+T);assert.deepEqual(q.light,[true,null],'the light on old bodies works, at '+T)}
+    fs.writeFileSync(path.join(QA,name+'.jpg'),Buffer.from(q.u.split(',')[1],'base64'));assert.deepEqual(q.bare,[],'everybody in the raid has what their skirts hang on, at '+T);assert.deepEqual(q.light,[true,null],'the light on old bodies works, at '+T);
+    const now=await J(him);if(!he)he=now;assert.ok(he&&now,'her husband is there, at '+T);assert.deepEqual(now,he,'he stays who he is, at '+T);assert.ok(await J(`HH.wounds16.by.has(C117.cast.find(a=>a.who==='Husband').dna.uid)`)||T<4,'and he is cut, at '+T)}
   const more=(await J('window.__made')).slice(n0);log('made during the raid',JSON.stringify(more));assert.ok(more.length<=4,'nobody is made over and over while the raid plays: '+more);assert.equal(new Set(more).size,more.length,'nobody twice');
+  await page.waitForFunction(()=>!__fix111.ev('HH.birthday16.trace().inside'),null,{timeout:200000,polling:50});await page.waitForTimeout(1200);
+  const after=await J(near),cut1=await J('GARB16.made');log('back at the supper',JSON.stringify(after),'clothes cut meanwhile',cut1-cut0);assert.ok(after.filter(x=>x[1]===1).length>=lit.length,'everybody at the table still has their clothes: '+JSON.stringify(after));assert.ok(cut1-cut0<=1,'nobody had to be dressed anew: '+(cut1-cut0));
   /* what Settings will say of how it ran here (055zzzzzzz4) */
   const ran=await J('({text:HH.pace16.text(),err:HH.pace16.err,n:HH.pace16.now.n})');log('Settings:',JSON.stringify(ran));assert.equal(ran.err,null);assert.ok(ran.n>60&&/\d+ pictures a second, 1 in 100 over [\d.]+ s, longest [\d.]+ s, sharpness \d+ %/.test(ran.text[0]),ran.text[0]);
   assert.deepEqual(errs,[]);log('ALL PASS unseen-bodies');process.exit(0)})().catch(e=>{console.error('FAIL',String(e&&e.message||e).slice(0,900));process.exit(1)});
