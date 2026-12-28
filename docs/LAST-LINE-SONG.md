@@ -4,6 +4,12 @@
 
 **28 Dec, 15:40: this cello song is not played any more.** The song of the scene is [Two Taps](GOING-HOME.md#two-taps) now. What follows is kept in case Jessie wants the cello back. The release hold still applies.
 
+## Acoustic render
+
+Jessie asked to resume the original cello score and keep Two Taps available too. Work from ca142c9 on music/last-line-57. Keep the scene and its playback on task 59 unchanged. Send one continuous listening file before release. The earlier handoff below records the starting point.
+
+**2026-12-28 16:25 UTC** · From ca142c9 · Reopened the original cello arrangement. Read the handoff. Fetching the CC0 instruments, then fixing missing quiet strokes and checking the complete render.
+
 ## Take over here
 **What is asked.** The music is right, the sound is not: "It sounds good however the sounds sounds too electronic". So **keep every note, the order of the parts and the silences, and make it sound like a real cello in a real room.** Everything Jessie said before still holds: nothing like the Avatar score, and you feel Lisuna's pain for her best friend.
 

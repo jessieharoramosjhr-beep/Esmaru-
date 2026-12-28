@@ -83,7 +83,7 @@
 | [tools/scripts/missions/the-ferry-knot.py](../../../tools/scripts/missions/the-ferry-knot.py) | 9647 |
 | [tools/scripts/missions/the-first-encounter.py](../../../tools/scripts/missions/the-first-encounter.py) | 13192 |
 | [tools/scripts/missions/the-hungry-men.py](../../../tools/scripts/missions/the-hungry-men.py) | 50006 |
-| [tools/scripts/missions/the-last-line.py](../../../tools/scripts/missions/the-last-line.py) | 52463 |
+| [tools/scripts/missions/the-last-line.py](../../../tools/scripts/missions/the-last-line.py) | 55494 |
 | [tools/scripts/missions/the-long-way.py](../../../tools/scripts/missions/the-long-way.py) | 24410 |
 | [tools/scripts/missions/the-names-on-the-list.py](../../../tools/scripts/missions/the-names-on-the-list.py) | 54690 |
 | [tools/scripts/missions/the-third-morning.py](../../../tools/scripts/missions/the-third-morning.py) | 13932 |

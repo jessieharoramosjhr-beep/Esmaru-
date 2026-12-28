@@ -85,11 +85,11 @@
 | [docs/scripts/lisuna/open/the-hungry-men/README.md](../../scripts/lisuna/open/the-hungry-men/README.md) | 2628 |
 | [docs/scripts/lisuna/open/the-hungry-men/dialogue.md](../../scripts/lisuna/open/the-hungry-men/dialogue.md) | 10137 |
 | [docs/scripts/lisuna/open/the-hungry-men/elevenlabs.md](../../scripts/lisuna/open/the-hungry-men/elevenlabs.md) | 33107 |
-| [docs/scripts/lisuna/open/the-last-line/Esmaru_The_Last_Line_ElevenLabs_for_iPhone.docx](../../scripts/lisuna/open/the-last-line/Esmaru_The_Last_Line_ElevenLabs_for_iPhone.docx) | 45531 |
-| [docs/scripts/lisuna/open/the-last-line/Esmaru_The_Last_Line_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/open/the-last-line/Esmaru_The_Last_Line_Playable_Scene_and_Voice_Lines.docx) | 58774 |
-| [docs/scripts/lisuna/open/the-last-line/README.md](../../scripts/lisuna/open/the-last-line/README.md) | 5279 |
-| [docs/scripts/lisuna/open/the-last-line/dialogue.md](../../scripts/lisuna/open/the-last-line/dialogue.md) | 6401 |
-| [docs/scripts/lisuna/open/the-last-line/elevenlabs.md](../../scripts/lisuna/open/the-last-line/elevenlabs.md) | 26150 |
+| [docs/scripts/lisuna/open/the-last-line/Esmaru_The_Last_Line_ElevenLabs_for_iPhone.docx](../../scripts/lisuna/open/the-last-line/Esmaru_The_Last_Line_ElevenLabs_for_iPhone.docx) | 46127 |
+| [docs/scripts/lisuna/open/the-last-line/Esmaru_The_Last_Line_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/open/the-last-line/Esmaru_The_Last_Line_Playable_Scene_and_Voice_Lines.docx) | 60291 |
+| [docs/scripts/lisuna/open/the-last-line/README.md](../../scripts/lisuna/open/the-last-line/README.md) | 5530 |
+| [docs/scripts/lisuna/open/the-last-line/dialogue.md](../../scripts/lisuna/open/the-last-line/dialogue.md) | 7344 |
+| [docs/scripts/lisuna/open/the-last-line/elevenlabs.md](../../scripts/lisuna/open/the-last-line/elevenlabs.md) | 28202 |
 | [docs/scripts/main-script/Esmaru_Main_Script.docx](../../scripts/main-script/Esmaru_Main_Script.docx) | 434777 |
 | [docs/scripts/main-script/Esmaru_Main_Script.pdf](../../scripts/main-script/Esmaru_Main_Script.pdf) | 2208074 |
 | [docs/scripts/main-script/README.md](../../scripts/main-script/README.md) | 2655 |
