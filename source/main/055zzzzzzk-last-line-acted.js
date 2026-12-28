@@ -74,9 +74,9 @@
   const MP = { x: 0, z: 0 }; function mumAt(down, by) { const d = .92 - .70 * down - .38 * by, e = side() * (.10 + .10 * (1 - down) + .27 * by); MP.x = K.x + nx() * d + Math.cos(K.yaw) * e; MP.z = K.z + nz() * d - Math.sin(K.yaw) * e; return MP; }
   /* 28 Dec 2026, "Fix ralenas hand": she always bent by 1.30, which is right on level sand. Where the ground under her knees was 24 cm lower than under Aulinai (island 4242) that put her shoulder level with
      the face she was reaching down to, and no arm goes there: it stood up behind her with the hand open in the air. A shoulder has to stay above what the hand is laid on. So the bend comes from the ground: the
-     shoulder ends .30 over the face whatever she kneels on; lower down she bends less, and when that is not enough she comes up off her heels. Shoulder over the ground, measured on her: .32 + .046 cos(.62 b) + .331 cos(b). */
+     shoulder ends .37 over the face whatever she kneels on (measured on two islands, seven bends each: .31 to .45 puts the palm within a centimetre and a half; the old .30 on level sand was already 4 cm off); lower down she bends less, and when that is not enough she comes up off her heels. Shoulder over the ground, measured on her: .32 + .046 cos(.62 b) + .331 cos(b). */
   function bend() {
-    const q = mumAt(1, 1), want = .44 + cl(B.y - c117Gy(q.x, q.z), -.5, .7); let lo = .30, hi = 1.50; const h = b => .32 + .046 * Math.cos(.62 * b) + .331 * Math.cos(b);
+    const q = mumAt(1, 1), want = .51 + cl(B.y - c117Gy(q.x, q.z), -.5, .7); let lo = .30, hi = 1.50; const h = b => .32 + .046 * Math.cos(.62 * b) + .331 * Math.cos(b);
     for (let i = 0; i < 12; i++) { const m = (lo + hi) / 2; if (h(m) > want) lo = m; else hi = m; } const b = (lo + hi) / 2; to('mlean', -b, 1.3); to('mup', cl((want - h(b) - .01) / .82, 0, .14), 1.2); return b;
   }
 
