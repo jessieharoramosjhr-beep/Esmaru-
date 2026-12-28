@@ -8,7 +8,7 @@
 | [docs/ALVARO-VOICE.md](../../ALVARO-VOICE.md) | 7776 |
 | [docs/ARRIVALS-NOTES.md](../../ARRIVALS-NOTES.md) | 5110 |
 | [docs/AUDIO-RESEARCH.md](../../AUDIO-RESEARCH.md) | 26409 |
-| [docs/AULINAI-MUSIC.md](../../AULINAI-MUSIC.md) | 4132 |
+| [docs/AULINAI-MUSIC.md](../../AULINAI-MUSIC.md) | 5631 |
 | [docs/BITE-NIGHT.md](../../BITE-NIGHT.md) | 9562 |
 | [docs/BODY-PHYSICS.md](../../BODY-PHYSICS.md) | 45835 |
 | [docs/BODY-SHAPE.md](../../BODY-SHAPE.md) | 26223 |
@@ -102,4 +102,4 @@
 | [docs/WOUNDS.md](../../WOUNDS.md) | 15179 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 43504 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 43120 |

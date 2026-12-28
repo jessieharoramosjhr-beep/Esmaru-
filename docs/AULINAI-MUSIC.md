@@ -31,3 +31,13 @@ Run node tests/two-taps.cjs for boundaries. Run PART=music ISLAND_SEED=905357006
 **2026-12-28 15:18 UTC** · gameplay/aulinai-music-57 from 9c85987 · Connected first Get up to the inland walk. Bundle, syntax and node tests/two-taps.cjs pass. Controller run started on seed 905357006. Next verify stream playback and publish the brief pages.
 
 **2026-12-28 15:21 UTC** · gameplay/aulinai-music-57 from aa0f0f6 · Verified all four brief updates. Controller passed the approach, song, Get up and silence while standing. Capturing the beach now. Next check inland playback and mute.
+
+## Review on the side branch
+
+[Draft PR 16](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/16) · [Controller log](../qa/two-taps/controller.txt) · [Standing on the beach](../qa/two-taps/01-on-the-beach.jpg) · [Inland](../qa/two-taps/02-away.jpg)
+
+On build aa0f0f6, the virtual Xbox run in Chromium on island 905357006 passed 29 checks including the live audio probe, with no page errors. In the LIVE harness the player ran down, tapped slowly, turned the hand, tapped the stone, heard Lisuna finish the song, covered Aulinai with leaves and chose Get up. No music cue there. After moving the fixture inland and walking with the stick, the survey put the water 27 m away. One stream advanced at gain 0.16 with looping off. A separate live check on the same island attached an analyser to the cue gain, measured peak 0.0293 and switched music off before the end. The level fell below 0.004 and stayed down when re-enabled. Both pictures inspected. Build, syntax, boundary tests and all four brief text checks passed.
+
+Next review on a physical iPhone 13 with the surf and footsteps at normal settings. Try the sitting choice too. The full release regression wave and that second route were not run on this branch. No change to main.
+
+**2026-12-28 15:23 UTC** · gameplay/aulinai-music-57 from 398dab0 · Review in PR 16. Controller, stream and live mute checks passed, 29 passes and no page errors. Pictures reviewed. Next listen on iPhone 13 and check the sitting route. Claim released.

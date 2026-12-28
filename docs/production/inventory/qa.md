@@ -892,6 +892,9 @@
 | [qa/two-steps-out/12-low-water.png](../../../qa/two-steps-out/12-low-water.png) | 612797 |
 | [qa/two-steps-out/13-her-cloak.png](../../../qa/two-steps-out/13-her-cloak.png) | 593932 |
 | [qa/two-steps-out/14-the-tune.png](../../../qa/two-steps-out/14-the-tune.png) | 703057 |
+| [qa/two-taps/01-on-the-beach.jpg](../../../qa/two-taps/01-on-the-beach.jpg) | 164078 |
+| [qa/two-taps/02-away.jpg](../../../qa/two-taps/02-away.jpg) | 148779 |
+| [qa/two-taps/controller.txt](../../../qa/two-taps/controller.txt) | 2074 |
 | [qa/unseen-bodies/left-out.jpg](../../../qa/unseen-bodies/left-out.jpg) | 201777 |
 | [qa/unseen-bodies/raid-blade.jpg](../../../qa/unseen-bodies/raid-blade.jpg) | 15209 |
 | [qa/unseen-bodies/raid-oars.jpg](../../../qa/unseen-bodies/raid-oars.jpg) | 15342 |

@@ -16,7 +16,7 @@ docs/ALVARO-APPEARANCE.md,docs,11970,ad817942175843cbec3176a98eaca8048a454c3a
 docs/ALVARO-VOICE.md,docs,7776,df7f4a7eb3ee3dfbb7716afa13abd314c2ab2ec4
 docs/ARRIVALS-NOTES.md,docs,5110,58723c9b06433688eaa44d741af3691de158eaf4
 docs/AUDIO-RESEARCH.md,docs,26409,329bf866b122754d43831a525d13189cf98727e8
-docs/AULINAI-MUSIC.md,docs,4132,3770c0d9c81e54fb6990375ad0e33c60c4d7052e
+docs/AULINAI-MUSIC.md,docs,5631,9dfacc20b5acab24e1876dc4e2efc22e6c62938b
 docs/BITE-NIGHT.md,docs,9562,f3f617cc26679014bdd038557fe7ea769db6f8e3
 docs/BODY-PHYSICS.md,docs,45835,76fba980ec44423e195cefb8c8db0e25a3db5a04
 docs/BODY-SHAPE.md,docs,26223,98b03a2513cc5a68406ffae27df2dc9e2b915e44
@@ -352,7 +352,7 @@ docs/scripts/open/feet-to-the-sea/Esmaru_Feet_to_the_Sea_Playable_Scene_and_Voic
 docs/scripts/open/feet-to-the-sea/README.md,docs/scripts,2123,4e901b5aced46cf3e3af7cf7e29f11bdd2ebf900
 docs/scripts/open/feet-to-the-sea/dialogue.md,docs/scripts,7783,72f982d2e3aa3fa864899e24525ce169600d0d3a
 docs/scripts/open/feet-to-the-sea/elevenlabs.md,docs/scripts,20027,e3009bd3ecbe07b3c1c11c8b29bbc7ee59b9065c
-docs/unfinished-work.md,docs,43504,6853d4333f301247942d8732ac71a7fe27f20ed9
+docs/unfinished-work.md,docs,43120,4ee000e8df46b8154b71648418b798f0afa34d3d
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
 game/audio/READ-ME.txt,game/audio,680,71571d15471c92dc8662b088adc783691a3705e8
 game/audio/amb/MANIFEST.json,game/audio/amb,17279,48549f1831865352721cb38a1ab4a3ccdf040efb
@@ -2217,6 +2217,9 @@ qa/two-steps-out/11-i-saw-your-hands.png,qa,732029,f1186e37a1241add1f3add1dc9e2a
 qa/two-steps-out/12-low-water.png,qa,612797,9ee347f56d9ee8928a9a1568503000c8675e50e8
 qa/two-steps-out/13-her-cloak.png,qa,593932,54e5bbaacb422acbd20d1d5e679578c1e5e226cf
 qa/two-steps-out/14-the-tune.png,qa,703057,98ec0066e7c5e003a91458b382161a4e7101c8ab
+qa/two-taps/01-on-the-beach.jpg,qa,164078,d55d9d4061cad431fb3e88ddde56a69201fda2f0
+qa/two-taps/02-away.jpg,qa,148779,825d047737f23ef5d15e9c29e0f532cf3d8f4827
+qa/two-taps/controller.txt,qa,2074,6e3bc936a05bee7b3073d3c957cf5d12027fb51a
 qa/unseen-bodies/left-out.jpg,qa,201777,8f376c759aff9fd2338b9a7420c613763f426ad1
 qa/unseen-bodies/raid-blade.jpg,qa,15209,5f710b5ba2845661490db1fe67d35228f552b65f
 qa/unseen-bodies/raid-oars.jpg,qa,15342,672d9f0ca958b9e1153f7aefe5209a72131c9b65
