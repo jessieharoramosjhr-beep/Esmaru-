@@ -241,9 +241,13 @@ wears what. What changed is how it is made.
 - **Everything that lies on the body** (`055zzz7d-dress.js`, GARB16): cut to that person's own body. The hide rests on what carries it, hangs slack over the hollows, comes down onto
   the skin at every edge, leaves a soft shade beside it, and creases where the body bends.
 - **Under 18:** a sleeveless shift from shoulder to knee, small at the armhole. Each half of it goes with its own thigh, so it stays over the knee when they kneel, sit or climb.
+  In a long step the two halves part, and until 28 Dec 2026 the inner side of the farther thigh showed between them, above the knee: **[M]** in 10 of 40 pictures of a walking
+  child seen from behind and 3 of 40 from the front, on every build since the shift was made. The test had looked at one picture of the walk. Now what the shift hangs over is hide
+  down to the knee (`lining`, `055zzz7d`), painted on the body itself as the hips under everybody's clothes already are, so no pose can part it.
 - **While the new clothes are being made** (a moment, once a person) the old ones stay on. Nobody is ever seen without.
 - **The check:** `tests/keilan-clothes.cjs` paints everyone's skin a colour no garment has and looks for it at the chest, the hips and (under 18) down to the thigh, standing, walking,
-  running, kneeling and with the hands up, from the front and behind. Run it after any change to a garment or a body. Two at once: `PART=0/2` and `PART=1/2`; the young alone: `YOUNG=1`.
+  running, kneeling and with the hands up, from the front and behind. For the two under 18 it also counts thirty pictures of a walk from the front and behind: no point of thigh above the
+  knee. Run it after any change to a garment or a body. Two at once: `PART=0/2` and `PART=1/2`; the young alone: `YOUNG=1`.
 - **Still to do:** short fleece capes bunch at a raised arm; the ends of a sash and a pouch sit a little stiffly; a thin wavy line where sash and skirt meet; sitting, strong wind, blood
   and wet hide on the tops have not been looked at close; the cost on a real phone is not measured. The villagers get the same cloth but have not been looked at one by one. Lisuna's
   own outfit and the other Castilians come next (Gil and Mateo are done, see below).
