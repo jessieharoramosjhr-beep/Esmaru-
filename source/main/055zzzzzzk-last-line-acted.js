@@ -164,7 +164,7 @@
       ['Lisuna', '“Mom. She’s cold.”', 4.0, () => { cut('two'); to('nod', -.22, 1); }, 'cold'],
       ['', '', 2.2, () => { cut('face'); to('face', 0, 1.1); to('near', 1, 1.1); bend(); to('mtip', 0, 1); to('mnod', -.1, 1); to('lean', -.40, 1.3); go(H.r, 'lap', 1.0, 'half'); go(H.ml, 'lids', 1.6, 'flat', .10); go(H.mr, 'mlap', 1.2, 'half'); }, 'hand'],
       ['', '', 4.6, () => { to('lids', 1, .75); }, 'lids'],
-      ['', '', 2.6, () => { go(H.ml, 'roundL', 1.5, 'half', .10); go(H.mr, 'roundR', 1.5, 'half', .06); to('near', 0, 1.6); to('face', .35, 2); to('mlean', -.72, 1.6); to('mup', 0, 1.4); to('mtip', -.24, 1.6); to('mnod', -.30, 1.4); to('lean', -.50, 1.6); go(H.r, 'cheek', 1.7, 'half'); }, 'shut']];
+      ['', '', 2.6, () => { /* straight back to where they were, both arms went up through Lisuna's face: they open first and close round her from the sides, as when she first held her */ go(H.ml, 'open', .8, 'open', .06); go(H.mr, 'open', .8, 'open'); later(.95, () => { go(H.mr, 'roundR', .75, 'half'); go(H.ml, 'roundL', .85, 'half'); }); to('near', 0, 1.6); to('face', .35, 2); to('mlean', -.72, 1.6); to('mup', 0, 1.4); to('mtip', -.24, 1.6); to('mnod', -.30, 1.4); to('lean', -.50, 1.6); go(H.r, 'cheek', 1.7, 'half'); }, 'shut']];
     /* nobody comes: she has to do it herself, and they do not stay shut the first time */
     const alone = [
       ['', '', 4.4, () => { cut('wide'); }, 'nobody'],
