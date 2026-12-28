@@ -96,6 +96,7 @@ The script, F10: "Her voice is gone until the next morning: everything she says 
 | `055zzzzz1-stone-skins.js` | Black sand for the hollow and the heap |
 
 - **The way** is found by `dry16`: over dry ground, and no drop where there is any other way. The game’s own search walks along the sea floor when that is shorter, and she went into the sea with her in her arms.
+- **Bending down to a stone or the sand** lowers the lens by up to 44 cm, and it sank into her own body: for half a second her arm swung across the picture, or her uncovered chest lay along its lower edge. `bent()` moves the body back out of the lens; the two arms that carry the stone are drawn apart from it. Look at pictures from the middle of a movement, not only from its end.
 - **A long way is cut**: after 30 m the picture goes dark and they are 46 m from the place; the day has gone on as long as that takes.
 - **Lenses** choose a clear side by themselves: nothing between them and the face, not inside a trunk or the wide feet of a dead tree, not under the ground.
 - **Saves**: `story.home16` while it goes on (at which part, whose side, which stones), `story.grave16` after. Both optional.
