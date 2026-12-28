@@ -162,9 +162,8 @@ computer:
   anew (300 made-up scenes: not one number differs), which spares the short stops for tidying memory. *Tried and taken out:* half as many steps for people
   who sit. In pictures side by side a hide skirt then stood out like a plank, because in a step twice as long gravity carries the cloth four times as far before
   the leg pushes it back.
-- **Found while trying it, not mended yet:** the clothes of people who sit never lie still, in every version so far. Every point of their skirts, shawls and capes goes
-  5 to 16 mm from one picture to the next. A push from the leg under it moves a point out and leaves four fifths of the push behind as speed (`isw117Bodies`, `032`), so what
-  lies on a thigh keeps bouncing. It is work for the next version, and saves time as well: cloth that lies still need not be worked out.
+- **Found while trying it, mended in 1.14.32 (next section):** the clothes of people who sit never lay still, in any version before that. A push from the leg under it moves a
+  point out and leaves four fifths of the push behind as speed (`isw117Bodies`, `032`), so what lay on a thigh kept bouncing off it.
 - **Houses are drawn when they are in view** (`HH.houses16`, `055zzzzzzz5`; `?houses=all`): 3 to 24 of 38 instead of all, 27,000 to 532,000
   points instead of 656,000.
 - **The corner map** rests while a scene hides it, and while nobody moves (`HH.smallMap16`, `055zzzzzzz9`; `?smallmap=old`). A harbour that is not
@@ -174,6 +173,26 @@ computer:
 - **Villagers a cut is going to show are made while the picture is dark** (`055zzzo`, `HH.warm16`), the sixteen nearest within 60 m on phones.
 - **A child's shift has a lining** (`055zzz7d`): under it hips and thighs are painted in the colour of hide down to the knee, so a long step never
   shows a bare place. For everyone under 18.
+
+## Rooms, clothes that lie still, and daylight (1.14.32)
+**[M]** All on the same computer, drawing switched off where a time is given.
+
+| What stopped or slowed the picture | Before | Now | Where |
+|---|---|---|---|
+| The room of a round house, made in one go when you came within 10.5 m of it | 299 to 326 ms in one picture | From 34 m off, nearest first, 3 to 7 ms a picture. The longest a picture waits for a room is 13 to 18 ms; it is ready 7 m before the door | `055zzzzzzh` (`HH.rooms16.waiting`, `make`) |
+| The light in that room: what each place sees of the door and of the smoke hole | half of the room's time | Half as long, and the same number for number in 12 rooms of 12 | the same |
+| Skirts, shawls and capes of people who sit | 6.2 ms in every picture at the first supper, and every place jumped 10 mm from one picture to the next | 1.5 ms, and .03 mm: they fall, come to rest and lie there ([CLOTHING.md](CLOTHING.md#how-clothes-lie-on-somebody-who-sits-28-dec-stillcloth16)) | `055zzzzzzzh`, `?stillcloth=old` |
+| Shade and open sky for the whole island | 8 to 18 ms in one picture every six seconds, then 24 rows in every picture | A little in every picture, 1 ms on phones; only rows whose ground changed are looked at again | `055zzzzzy` |
+| Style rules that ask the whole page a question (`:has(#menu:not(.hidden))`) | 1.4 ms in every picture | .65 ms: they ask for a class that is set when the answer changes | `055zzzzzzzg`, `?plainrules=old` |
+| The first-person hands, built anew in every picture | 1.36 ms | .71 ms. 3,570 hands built both ways: the largest difference is .00000012 | `055t` |
+
+**In a room the hearth and the pots across from the door show from 20 m off** instead of 13. At 13 m they used to jump into the picture, seen through the open door.
+
+**Found on the way, older than this work, mended:**
+- *The sun's close shadows ran out near water on computers.* Each mirrored picture of the water shortened their reach by a tenth and never gave it back: from 44 m to ten centimetres within a
+  minute at the shore (`039`). A Chromebook with little memory and every phone have no mirrored picture, so they never had this.
+- *A fire whose clock ran backwards* (a page that slept) filled with numbers that are none, and a lamp without a number is black light for whatever it reaches. The clock only goes forward now
+  (`055zzj`), and a lamp without a number is left out (`031`).
 
 ## Rules for everything new
 1. **Never ask the chip** (`getParameter`, `isEnabled`, `getUniform`, `getError`, `readPixels`, `checkFramebufferStatus`)
@@ -290,13 +309,18 @@ Work sheet row 58. Branch `claude/kind-turing-ar6khu`; everything named under "T
 | `tests/quiet-screen.cjs` | The painted map, point for point; rings and rim as before; how often the browser works out the page |
 | `tests/start-and-save.cjs` | Every one of the 400 pieces of ground is right the first time; the save is the same, letter for letter |
 | `tests/small-map.cjs` | The corner map rests and comes back |
+| `tests/still-cloth.cjs` | Seated people's clothes lie still, keep out of the body, go with an arm and come back to the same folds; after a cut they lie in place in the first picture |
+| `tests/rooms-in-steps.cjs` | No picture waits long for a room; the room is there before you are; the shell never gives way to nothing; the same light |
+| `tests/plain-rules.cjs` | Seven states of the page look the same with the old rules and the new |
+| `tests/true-light.cjs` (`PART=reach`) | Close shadows keep their reach beside water; lights without numbers are left out |
 | `node tools/perf/tour.cjs` | Every mission: first picture, processor cost, draws, memory |
 
 **Not measured on a real phone or Chromebook.** The milliseconds above are a computer's.
 
 **Next, in this order**
-1. Fewer triangles on phones: hair in two passes within 7 m, and cloth that hangs free (written, `055zzzzzzz8` on the side branch; not looked at yet).
-2. In the open world: rooms made at once when you are close (0.07 to 0.11 s), a whole save (0.04 to 0.07 s every half minute), what the town works out every three seconds (up to 0.03 s).
-3. The supper's last second saves the island, up to 0.8 s here.
-4. The warm-up behind the dark at cuts inside the act, and after the ordinary loading screen.
-5. The tour again on the new build, with `DEVICE=chromebook` too, and its shaders into the book.
+1. The first fifteen seconds of the open world after its loading picture: one picture of 5 s, then 16 of more than a tenth of a second (Chromebook profile, this computer). Written on the side
+   branch: the loading picture stays until all of it is there (`055zzzzzzzi`).
+2. Bodies made when somebody comes near: eight in ninety seconds of walking, .04 to .18 s each. In slices, and before they are needed.
+3. Trees and ground plants: 3.2 ms in every picture. Hold each one's numbers and ask again only when something about it changed.
+4. A whole save (.04 to .07 s every half minute, .18 s at the end of the supper), the town's round every three seconds (up to .065 s).
+5. Fewer triangles on phones: hair in two passes within 7 m, and cloth that hangs free (written, `055zzzzzzz8` on the side branch; not looked at yet).

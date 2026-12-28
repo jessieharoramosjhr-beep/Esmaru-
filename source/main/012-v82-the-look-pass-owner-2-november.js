@@ -665,7 +665,7 @@ function islMesh82(h) {
     lump82(s, { x: nx, y: g + 2.18, z: nz + .06, rx: .16, ry: .3, rz: .07, seg: 10, ring: 6, rough: .15, seed: 5, col: (p) => (Math.abs(Math.sin(p[0] * 40 + p[1] * 40)) < .25 || Math.abs(Math.sin(p[0] * 40 - p[1] * 40)) < .25) ? [.42, .34, .22] : [.68, .58, .4] });
   }
   /* the island's things around the house (rounded, from v81), in this buffer */
-  for (const p of props) { const f = ROUND81[p.tid]; if (!f || Math.hypot(p.cx - cx, p.cz - cz) > 13) continue; if (inRoom82(p) === h) continue; if (p.tid === 'hearth' && !islStructure81(p)) continue; if (p.tid === 'jars81' && Math.hypot(p.cx - cx, p.cz - cz) < RL82 + .3 && HH.rooms16?.takes(h)) continue; f(V, p); }   /* jars against the inside of the wall belong to the room (055zzzzzzh) */
+  for (const p of props) { const f = ROUND81[p.tid]; if (!f || Math.hypot(p.cx - cx, p.cz - cz) > 13) continue; const own = islStructure81(p); if (p.tid === 'hearth' && !own) continue; if (own && own.style82 && !own.removed && Math.hypot(p.cx - (own.x + MID81 + .5), p.cz - (own.z + MID81 + .5)) < RL82 + (p.tid === 'jars81' && HH.rooms16?.takes(own) ? .3 : 0)) continue; f(V, p); }   /* what stands in a room, jars against the inside of its wall too, belongs to that room (055zzzzzzh), whichever house is being made: until 28 Dec 2026 only this one's was left out, and a neighbour's pale round jars were drawn once more inside the clay pots of the room */
   return V;
 }
 { const old = islMesh81; islMesh81 = function (h) { if (h && h.style82) return islMesh82(h); return old.apply(this, arguments); }; }

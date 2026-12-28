@@ -77,3 +77,9 @@ extremely photo realistic on the water".
 
 Two or three extra texture reads for each pixel, one texture of the island (320 by 328), no pass over the screen and no second shadow map. The old top-down shadow
 picture is no longer rebuilt while this light is on. Phones on Performance get two fires with shadows, others four. Nothing here has been tried on a real phone.
+
+**28 Dec 2026 (1.14.32).** Three things on the performance page touch this light:
+- The tables for far shade and open sky are made a little in every picture instead of all at once every six seconds, and only rows whose ground changed are looked at again.
+- Near water, on computers, the sharp shadow map lost its reach picture by picture (44 m to 10 cm within a minute), because each mirrored picture of the water shortened it and never gave it
+  back. It keeps its 44 m now (`039`; `PART=reach node tests/true-light.cjs`).
+- A fire's clock only goes forward (`055zzj`), and a lamp whose numbers are none never reaches a shader (`031`): it made black light for everything near it.
