@@ -12,11 +12,15 @@ const KIT=X=>{
     for(let i=0;i<80&&!await J('!!HH.lastLine16.args');i++)await wait(100);await wait(300);
     await G(`(()=>{Object.assign(HH.lastLine16.args.ctx.story,${JSON.stringify({strandCloth:true,strandBraid:true,strandSong:true,strandSide:1,...extra})});HH.lastVoice16.warm('home');HH.goingHome16.hold=true;return 1})()`);return b};   /* hold: a scene moves only when it is stepped. Walking, digging and the stones are played as they are */
   const go=how=>G(`(HH.goingHome16.start({...HH.lastLine16.args,mum:HH.lastLine16.heard==='ralena'},'${how}'),1)`);
+  /* what hangs from a shoulder hangs down. On one island a cape stood straight up over a woman's head: the block under her was higher than the ground that is drawn (28 Dec 2026) */
+  const hangs=async w=>{const r=await J(`(()=>{const I=HH.islandWear117.ISW117,o=[];let n=0;for(const c of C117.cast){if(c.off||!c.dna)continue;const id=Number(c.dna.uid),s=I.st.get(id+':act')||I.st.get(id);if(!s||!s.init)continue;for(const p of s.pieces){if(p.kind!=='cape'&&p.kind!=='shawl')continue;let b=-1e9,y=0;for(let i=0;i<p.N;i++)b=Math.max(b,p.p[i*3+1]);for(let i=0;i<p.C;i++)y+=p.p[p.pinIdx[i]*3+1]/p.C;n++;if(b-y>.2)o.push(c.who+' '+p.kind+' '+(b-y).toFixed(2)+' m up')}}return [n,o.join(', ')]})()`);ok(!r[1],w+': capes and shawls hang down ('+r[0]+') '+r[1])};
+  /* at the last stone: her hand is on it, and nobody has turned to go yet */
+  const last=async(all)=>{const r=await J("(()=>{const u=c117Dna('Lisuna').dna.uid,e=HH.reach16.each().find(e=>e[0]===u),A=HH.goingHome16.ACT.filter(a=>!a.off);return[e?Math.max(...e[2]):9,A.length,A.filter(a=>a.path).length]})()");ok(r[0]<.05,'her hand is on the stone: '+(r[0]*100).toFixed(1)+' cm off');if(all)ok(r[2]===0,'and nobody goes before it is down ('+r[1]+' there)')};
   /* one scene: L = [beat, seconds into it, picture] */
   const scene=async(live,L)=>{
     let q=await until(q=>q.live===live&&!!q.beat,'the scene '+live,90000);const got=[];
-    for(const[b,sec,pic,want]of L){for(let i=0;i<40&&(await st()).beat!==b;i++)await step(1,b);q=await st();got.push(q.beat);if(q.page){seen.push(q.page);if(!SPEECH.test(q.page))ok(false,'a caption nobody says: '+q.page)}if(want&&!want.test(q.page||''))ok(false,b+': says '+q.page);
-      if(pic){await step(sec);await shot(pic,3);q=await st();if(q.beat!==b)ok(false,pic+' is a picture of '+q.beat)}}
+    for(const[b,sec,pic,want,then]of L){for(let i=0;i<40&&(await st()).beat!==b;i++)await step(1,b);q=await st();got.push(q.beat);if(q.page){seen.push(q.page);if(!SPEECH.test(q.page))ok(false,'a caption nobody says: '+q.page)}if(want&&!want.test(q.page||''))ok(false,b+': says '+q.page);
+      if(pic){await step(sec);await shot(pic,3);q=await st();if(q.beat!==b)ok(false,pic+' is a picture of '+q.beat);if(then)await then()}}
     ok(JSON.stringify(got)===JSON.stringify(L.map(l=>l[0])),live+': '+got.join(', '));
     for(let i=0;i<30&&(await st()).live===live&&!(await X.said())[2].length;i++)await step(1);beats.push(...got);return st()};
   /* along the way on the stick, looking where it goes. n: what is left when to stop */
@@ -34,7 +38,7 @@ const KIT=X=>{
   const up=async()=>{for(let i=0;i<40&&!(await X.said())[2].length;i++){await step(1).catch(()=>0);await wait(150)}const n=(await X.said())[2];ok(n.length===1&&n[0]==='Get up.','one thing left to do: '+n.join(' | '));for(let i=0;i<4&&(await X.said())[2].length;i++){await wait(500);await press(pad.A);await wait(500)}
     ok(await X.free(),'and the day is hers again');const s=await story();ok(!s.home16&&!!s.grave16,'the save keeps where she lies and nothing of the way: '+JSON.stringify(s.grave16));return s};
   const clean=async()=>{const q=await st();ok(!q.err&&!q.verr,'nothing went wrong inside '+(q.err||q.verr||''))};
-  return{step,until,kneel,go,scene,walk,face,stones,story,up,clean,seen,beats};
+  return{step,until,kneel,go,scene,hangs,last,walk,face,stones,story,up,clean,seen,beats};
 };
 const TOLD={knocked:true,fold:'kept'};
 module.exports={STORY:{home:{...TOLD},alone:{fold:'kept',warning:'silent'},shore:{},asha:{},save:{}},
@@ -48,10 +52,10 @@ module.exports={STORY:{home:{...TOLD},alone:{fold:'kept',warning:'silent'},shore
     /* her weight: she sinks in her arms, A holds her up again; left alone, Lisuna goes down */
     const p0=q.p;q=await k.walk(q=>q.key==='Hold her up',40000);await X.stick(0);ok(q.key==='Hold her up'&&q.sag>.3,'she grows heavy: '+q.sag);await shot('home-2-heavy');await press(pad.A);await wait(700);q=await st();ok(q.hoists===1&&q.grip>.9,'A holds her up again');ok(Math.hypot(q.p[0]-p0[0],q.p[2]-p0[2])>3,'the stick walks her: '+Math.hypot(q.p[0]-p0[0],q.p[2]-p0[2]).toFixed(1)+' m');
     await G('(HH.goingHome16.skip=1,1)');q=await k.until(q=>q.left!==undefined&&q.left<60&&q.live==='carry','most of the way later',60000);await wait(1500);let pic=0;q=await k.walk(q=>q.live!=='carry',150000,async q=>{if(q.key==='Hold her up')await press(pad.A);if(!pic&&/always ran ahead/.test(q.said)){pic=1;await shot('home-3-the-heavy-end')}});ok(pic===1,'“You always ran ahead. I always got the heavy end.”');
-    q=await k.scene('wall',[['the wall',2.4,'home-4-the-wall'],['one of the Pale',1.8,'home-5-one-of-the-pale',/one of the Pale/],['our own',1],['her name',1.8,'home-6-her-name',/Her name is Aulinai/],['do not come back',1.6,'home-7-they-dont-come-back',/don’t come back/],['her arms',1.6,'home-8-her-arms'],['nobody moves',2.5,'home-9-nobody-moves'],['somebody',1.5],['speaks',1.6,'home-10-somebody-does',/carry the stones|mine too|ours first/],['one after the other',4.6,'home-11-one-after-the-other']]);
+    q=await k.scene('wall',[['the wall',2.4,'home-4-the-wall',null,()=>k.hangs('at the wall')],['one of the Pale',1.8,'home-5-one-of-the-pale',/one of the Pale/],['our own',1],['her name',1.8,'home-6-her-name',/Her name is Aulinai/],['do not come back',1.6,'home-7-they-dont-come-back',/don’t come back/],['her arms',1.6,'home-8-her-arms'],['nobody moves',2.5,'home-9-nobody-moves'],['somebody',1.5],['speaks',1.6,'home-10-somebody-does',/carry the stones|mine too|ours first/],['one after the other',4.6,'home-11-one-after-the-other',null,()=>k.hangs('with the stones')]]);
     q=await k.scene('lay',[['kneels',1],['lays her down',2.6,'home-12-down'],['her face',2.8,'home-13-her-face'],['gets up',1]]);
     const r=await k.stones(200000,{4:'home-14-the-stones',11:'home-15-most-of-them',arms:'home-16-three-at-the-most'});ok(r.q.live==='after'&&r.q.set>=9,'she and the others set '+r.q.set+' stones, '+r.mine+' of them hers');ok(r.mine>0&&r.mine<r.q.set,'the others carried too');
-    q=await st();ok(q.song==='light','at the last stone the song opens: '+q.song+' '+q.songAt);await k.scene('after',[['the last stone',3,'home-17-the-last-stone'],['they go',5,'home-18-they-go'],['the sea',4,'home-19-the-sea']]);
+    q=await st();ok(q.song==='light','at the last stone the song opens: '+q.song+' '+q.songAt);await k.scene('after',[['the last stone',3.6,'home-17-the-last-stone',null,()=>k.last(true)],['they go',5,'home-18-they-go'],['the sea',4,'home-19-the-sea']]);
     const s=await k.up();ok(s.strand==='home'&&s.grave16.on==='himal'&&!!s.grave16.who,'she lies at Himal, inside, because '+s.grave16.who+' spoke');await k.clean()},
   /* nobody came, and nobody has a reason: she walks home with her, finds her mother at the quern, and the two of them bury her outside the wall */
   async alone(X){
