@@ -99,9 +99,10 @@ HH.weak16 = (() => {
 
   /* ---------- what is seen ---------- */
   const st = document.createElement('style');
+  /* the steady spots (jaw, pit, hand, knee) were cream on a pale body and could not be seen: warm in the middle with a dark rim, they read on pale skin and on dark cloth alike */
   /* a fight that locks on hides every layer of the page that 039 does not know (body.br119>*); the spots belong to the fight, so they answer for themselves */
   st.textContent = 'body.br119 #weak16 i{visibility:visible}#weak16{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}#weak16 i{position:absolute;left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;opacity:0;will-change:transform,opacity}' +
-    '#weak16 .beat{background:radial-gradient(circle,#4a0507e6 0,#5c0a0ab0 34%,#6b12104d 62%,#0000 76%)}#weak16 .still{background:radial-gradient(circle,#efe2c480 0,#d8c39a59 40%,#0000 72%)}#weak16 .warm{background:radial-gradient(circle,#e08a5a80 0,#c8643c4d 45%,#0000 74%)}';
+    '#weak16 .beat{background:radial-gradient(circle,#4a0507e6 0,#5c0a0ab0 34%,#6b12104d 62%,#0000 76%)}#weak16 .still{background:radial-gradient(circle,#ffe0a0d9 0,#e8a850a6 26%,#4a240e8c 48%,#2a14085c 58%,#0000 74%)}#weak16 .warm{background:radial-gradient(circle,#e08a5a80 0,#c8643c4d 45%,#0000 74%)}';
   document.head.appendChild(st); let box = null; const EL = [], SEEN = [null, null], CAN = [false, false]; let lookT = 0, shown = false, lastBeat = 0;
   { const E = HH.oneEye16; if (E) { const b = E.beat; E.beat = function (f) { lastBeat = performance.now(); if (b) b(f); }; } }
   function build() { box = document.createElement('div'); box.id = 'weak16'; for (let i = 0; i < 22; i++) { const el = document.createElement('i'); box.appendChild(el); EL.push({ el, c: '', o: -1 }); } document.body.appendChild(box); }
@@ -114,7 +115,7 @@ HH.weak16 = (() => {
     const now = performance.now(); if (now - lookT > 200) { lookT = now; pick(); } let n = 0; const w = CB.aim ? null : cbWeapon(), t0 = w && w.tool.type === 'pole' ? 3 : !w || CB.aim ? cbBow() ? 1 : 2 : WC[w.tool.type].dt === 'blunt' ? 2 : 1, k = HH.oneEye16.k, lv = level(), cx = innerWidth / 2, cy = innerHeight / 2, beat = Math.exp(-(now - lastBeat) / 170), m = mVP, pxm = Math.hypot(m[1], m[5], m[9]) * innerHeight / 2;
     for (let i = 0; i < 2; i++) { const e = SEEN[i]; if (!e || !CAN[i] || !shows(e)) continue; const full = (e.def && e.def.hp) || 20, left = cl(hpOf(e) / full, .15, 1);
       for (const q of table(e)) { if (q[5] > lv || n >= EL.length) continue; const stop = q[6] || q[0] === 'hand' || q[0][0] === 'k'; if (t0 === 1 ? q[6] : t0 === 2 && !stop && q[0] !== 'brain') continue; at(e, q, PT); const s = toScreen(PT[0], PT[1], PT[2]); if (!s) continue; const d = Math.hypot(PT[0] - camEx, PT[1] - camEy, PT[2] - camEz), size = Math.max(7, 2.6 * q[4] * pxm / d), near = cl(1 - (Math.hypot(s[0] - cx, s[1] - cy) - size) / Math.max(90, size * 3), 0, 1);
-        if (q[0] === 'heart') put(n++, 'beat', s[0], s[1], size * (.92 + .22 * beat), k * (.42 + .4 * beat * left)); else if (stop && t0 > 1) put(n++, 'still', s[0], s[1], size, k * (.2 + .4 * near)); else put(n++, 'warm', s[0], s[1], size, k * (q[0] === 'brain' ? .16 + .4 * near : .5 * near)); } }
+        if (q[0] === 'heart') put(n++, 'beat', s[0], s[1], size * (.92 + .22 * beat), k * (.42 + .4 * beat * left)); else if (stop && t0 > 1) put(n++, 'still', s[0], s[1], size, k * (.5 + .42 * near)); else put(n++, 'warm', s[0], s[1], size, k * (q[0] === 'brain' ? .16 + .4 * near : .5 * near)); } }
     for (; n < EL.length; n++) put(n, EL[n].c, 0, 0, 0, 0);
   }
   { const old = eagleTick; eagleTick = function () { const r = old.apply(this, arguments); try { draw(); } catch (e) { A.err = String(e && e.stack || e).slice(0, 300); } return r; }; }
