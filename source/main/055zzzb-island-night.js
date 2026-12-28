@@ -848,7 +848,10 @@ HH.islandNight=(()=>{
         let want=runner.gaveUp?6.2:gap>(runner.wait?10:13)?0:clamp(4.6+(9-gap)*.7,2.4,8.2);
         // Hidden by a bend or a trunk, she stops and looks back for Lisuna; comeBack steps her into view.
         if(!runner.gaveUp&&!visible&&blind>.6)want=0;
-        if(gap<3.5)want=Math.max(want,Math.hypot(P.vx,P.vz)+1.5);
+        // Lisuna runs close to 9 m/s now, faster than the 8.2 above, so she used to gain on her until 3.5 m and got within 2 (28 Dec, tests/aulinai-ravine.cjs).
+        // From 6.5 m Aulinai runs as fast as she does, and faster the nearer she comes; also where a trunk hides them from each other for a moment.
+        const v16=Math.hypot(P.vx,P.vz);if(gap<6.5&&v16>1)want=Math.max(want,v16+(6-gap)*.8);
+        if(gap<3.5)want=Math.max(want,v16+1.5);
         // When she chooses to stop she stops within about a metre, not drifting on away from Lisuna.
         runner.v+=(want-runner.v)*Math.min(1,dt*(want>runner.v?6:want===0?7:2.2));
         runner.mvf=runner.v>.3?1:0;

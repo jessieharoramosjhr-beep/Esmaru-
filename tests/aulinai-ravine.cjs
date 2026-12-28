@@ -13,7 +13,8 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},Number(proces
 (async()=>{await new Promise(k=>server.listen(0,'127.0.0.1',k));let bad=false;
   const browser=await chromium.launch({...(process.env.CHROME?{executablePath:process.env.CHROME}:{channel:'chromium'}),args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   let where=null;try{const ctx=await browser.newContext({viewport:{width:1040,height:620},serviceWorkers:'block'}),errors=[];await pad.install(ctx);
-    await ctx.addInitScript(seed=>{window.__HH_TEST=1;localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,dist:0,quality:1,reduce:true,music:false,volume:0}));
+    if(process.env.ISLAND_SEED)await ctx.addInitScript(v=>{window.__seed=v},Number(process.env.ISLAND_SEED));   // the same island again
+    await ctx.addInitScript(()=>{window.__HH_TEST=1;localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,dist:0,quality:1,reduce:true,music:false,volume:0}));
       /* drawn only when a picture is asked for: drawing in software is slow, and the game's own clocks run on */
       const id=setInterval(()=>{if(window.__fix111){clearInterval(id);__fix111.ev('const originalRender=render;render=function(){if(window.__paint){window.__paint--;originalRender()}}')}},10)});
     const page=await ctx.newPage();where=page;page.on('pageerror',e=>{console.log('PAGE ERROR',e.message);errors.push(e.message)});
@@ -32,9 +33,10 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},Number(proces
     /* who stands where is worked out as a picture is drawn, so she is looked for in pictures only */
     await until('+(HH.islandNight.trace().reveal||0)>=3.3||!!HH.islandNight.marker',60000);await look('scene-edge-of-the-light','at the edge of the light');await until('!!HH.islandNight.marker',90000);ok(true,'the evening opens on the woods');
     // after her on the stick, a few steps along her path at a time, as a player follows the compass
-    const lead=()=>J('HH.islandNight.trace().lead'),aim=()=>ev('(()=>{const n=HH.islandNight.trace().near,q=n[n.length-1];if(q)P.yaw=c117Yaw(q.x-P.x,q.z-P.z);return 1})()');await pad.axis(page,1,-1);let l=await lead();
-    for(const end=Date.now()+150000;Date.now()<end;){l=await lead();if(l.lost||l.done&&l.gap<3.1)break;await aim();const st=await ev('HH.islandNight.trace().stuck');if(st>1&&st<2.4)await pad.press(page,pad.A,90);else if(st>2.6)await pad.press(page,pad.Y,300);await page.waitForTimeout(110)}
+    const lead=()=>J('HH.islandNight.trace().lead'),aim=()=>ev('(()=>{const n=HH.islandNight.trace().near,q=n[n.length-1];if(q)P.yaw=c117Yaw(q.x-P.x,q.z-P.z);return 1})()');await pad.axis(page,1,-1);let l=await lead(),near=99,at='',top=0,own=0,n=0;
+    for(const end=Date.now()+150000;Date.now()<end;){l=await lead();if(!l.done){if(l.gap<near){near=l.gap;at=l.i+' of '+l.limit+', she at '+l.v.toFixed(1)+' m/s'}top=Math.max(top,l.v);n++}const v=await ev('Math.hypot(P.vx,P.vz)');own=Math.max(own,v);if(process.env.LOG)console.log('   ',l.i,l.gap.toFixed(2),'her',l.v.toFixed(1),'Lisuna',v.toFixed(1),l.done?'done':l.wait?'waits':'');if(l.lost||l.done&&l.gap<3.1)break;await aim();const st=await ev('HH.islandNight.trace().stuck');if(st>1&&st<2.4)await pad.press(page,pad.A,90);else if(st>2.6)await pad.press(page,pad.Y,300);await page.waitForTimeout(110)}
     await pad.axis(page,1,0);console.log('  meeting',JSON.stringify(l));ok(!l.lost&&l.done&&l.gap<3.3,'Lisuna reaches her where she stops');
+    ok(n>10&&near>=3.2,'and never catches her on the way: '+near.toFixed(2)+' m at the nearest (step '+at+') in '+n+' looks, her top '+top.toFixed(1)+' m/s, Lisuna '+own.toFixed(1));
     const text=()=>page.locator('#lisunaNight p').textContent(),has=re=>page.waitForFunction(s=>new RegExp(s).test((document.querySelector('#lisunaNight p')?.textContent||'')+' '+(__fix111.ev('HH.acted16&&HH.acted16.page||""')||'')),re,{timeout:40000});
     await has('rope round her other arm');await page.waitForTimeout(1500);await look('scene-hold-still','in the ravine');
     assert.deepEqual(await page.locator('#lisunaNight nav button').allTextContents(),['Hold still.']);/* the answer is given once it is on offer: the scene is played first, and a press in the half second it comes up is let go by */for(let i=0;i<30&&await ev("/^Hold still|holding still|rope round her other arm/.test(HH.acted16.page||'')");i++){if(await page.isVisible('#lisunaNight nav')){await page.waitForTimeout(700);await pad.press(page,pad.A,95)}await page.waitForTimeout(900)}
