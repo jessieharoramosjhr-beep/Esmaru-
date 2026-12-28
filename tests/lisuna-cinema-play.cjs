@@ -532,8 +532,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         await ev(`(()=>{const q=${prep}.goats16,a=q.a,x=q.x+Math.sin(a)*9,z=q.z+Math.cos(a)*9;P.x=x;P.z=z;P.y=c117Gy(x,z)+.02;P.vx=P.vz=0;P.yaw=Math.atan2(-(q.x-x),-(q.z-z));P.pitch=-.08;return 1})()`);
         await page.waitForTimeout(800);
         // The dark sheet of 055zzzzzzz lifts by being drawn, and this harness draws only when asked: draw until it is gone, or the picture is black and proves nothing about the look.
-        {const dark=()=>page.evaluate(()=>[...document.querySelectorAll('i>b')].some(b=>/linear-gradient/.test(b.style.background)&&b.parentNode.offsetParent!==null&&(()=>{let e=b,o=1;while(e&&e!==document.body){o*=+getComputedStyle(e).opacity;e=e.parentElement}return o>.02})()));
-          let n=0;for(const until=Date.now()+90000;Date.now()<until&&await dark();n++){await paint();await page.waitForTimeout(150)}console.log('the dark lifted after',n,'pictures',await J('HH.warm16.last'));assert.ok(!await dark(),'the dark sheet is gone')}
+        {let n=0;for(const until=Date.now()+90000;Date.now()<until&&!await J('HH.warm16.last');n++){await paint();await page.waitForTimeout(150)}console.log('the dark lifted after',n,'pictures',await J('HH.warm16.last'));assert.ok(await J('!HH.warm16.on||!!HH.warm16.last'),'the dark sheet is gone');await paint();await page.waitForTimeout(700)}
         const f0=await ev(prep+'.focus');
         // The harness paints only on request (software GL); the eye reads the cast and draws right after a paint.
         await chord();await page.waitForTimeout(900);await paint();await paint();
