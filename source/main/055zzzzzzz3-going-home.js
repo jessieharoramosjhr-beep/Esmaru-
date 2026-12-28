@@ -119,7 +119,7 @@ HH.goingHome16 = (() => {
     const a = ACT[k - 1]; if (!a) return; a.hh = D.H; const b = ss(a.bend), q = ss(a.kneel), s = Math.sin(clock * .9 + a.seed); A.T1[0] = (A.T1[0] || 0) - 1.02 * b - .22 * q + s * .010; A.T1[2] = (A.T1[2] || 0) + s * .012; A.H1[0] = a.nod + .25 * b; A.H1[1] = a.look; const full = a.stone >= 0 ? 1 : 0;
     A.la = mix(.10, .86, Math.max(b, full)); A.ra = mix(.10, .86, Math.max(b, full)); A.lf = A.rf = mix(.26, mix(.55, 1.32, full), Math.max(b, full)); A.lz = -.04 - .10 * full; A.rz = .04 + .10 * full;
     /* a full jar on her hip, and down to the ground: the knees first, the arm last (055zzzzh setDown16) */
-    if (a.jar === 1) { const m = ss((a.jarK - .35) / .65); A.T1[0] += .42 * b; A.ra = .38 + .32 * m; A.rf = 1.28 - 1.0 * m; A.rz = .27 - .12 * m; A.la = .16 + .5 * m; A.lf = .4 + .3 * m; A.lz = -.09; }
+    if (a.jar === 1) { const m = ss((a.jarK - .35) / .65); A.T1[0] += .42 * b; A.ra = .38 + .14 * m; A.rf = 1.28 - 1.05 * m; A.rz = .27 - .12 * m; A.la = .16 + .5 * m; A.lf = .4 + .3 * m; A.lz = -.09; }
     if (b > .02 || q > .02) { A.P0[0] = D.legLen * (1 - .30 * b * (1 - q) - .46 * q); A.legs = LM; LM[0] = mix(1.05 * b, .35, q); LM[1] = mix(-.05 - 1.25 * b, -2.3, q); LM[2] = mix(.85 * b, 1.55, q); LM[3] = mix(-.05 - 1.15 * b, -1.6, q); }
   };
   function walkers(dt) {
@@ -127,6 +127,12 @@ HH.goingHome16 = (() => {
       let v = 0; if (a.path) { const p = a.path[0], d = Math.hypot(p[0] - a.x, p[1] - a.z); if (d < .10) { a.path.shift(); if (!a.path.length) { a.path = null; const f = a.then; a.then = null; if (f) f(a); } } else { v = Math.min(a.sp, d * 3 + .15) * (1 - .8 * a.bend); const y1 = c117Yaw(p[0] - a.x, p[1] - a.z); a.yaw += wrap(y1 - a.yaw) * (1 - Math.exp(-dt * 6)); a.x += (p[0] - a.x) / d * v * dt; a.z += (p[1] - a.z) / d * v * dt; } } else if (a.turn !== undefined) a.yaw += wrap(a.turn - a.yaw) * (1 - Math.exp(-dt * 3.4));
       a.mv += (v - a.mv) * (1 - Math.exp(-dt * 8)); a.an += a.mv * dt * 4.6; a.y = gy(a.x, a.z); }
   }
+  /* the water jar everybody carries (052 workJug19, the same size): it was nine flat orange sides. [S] the islands' pots were built up by hand without a wheel, rubbed
+     smooth with a pebble and fired in an open fire, so they are brown and red with black clouds where the smoke lay (docs/GOING-HOME.md) */
+  C117_BUILD.workJug19 = d => { const Y = [.080, .082, .10, .14, .19, .24, .285, .32, .35, .375, .395, .415, .432, .442, .438, .415, .38], K = [0, .070, .092, .122, .140, .144, .134, .114, .088, .068, .060, .060, .066, .066, .054, .048, .046], S = 30, L = Y.length, P = [], Q = [], M = [];
+    for (let i = 0; i <= S; i++) { const a = i / S * TAU, c = Math.cos(a), n = Math.sin(a); for (let j = 0; j < L; j++) { const o = j > 1 && j < 14 ? 1 + (vn82(c * 1.6 + 4, Y[j] * 9, n * 1.6 + 2) - .5) * .055 : 1, x = c * K[j] * o, z = n * K[j] * o; P.push([x, Y[j], z]); const A = j ? j - 1 : 0, B = Math.min(L - 1, j + 1), dy = Y[B] - Y[A], dr = K[B] - K[A], l = Math.hypot(dy, dr) || 1; M.push(j ? [c * dy / l, -dr / l, n * dy / l] : [0, -1, 0]);
+      const f = ss((vn82(c * 1.3 + 9, Y[j] * 5 + 1, n * 1.3 + 5) - .46) / .30), g = .86 + .26 * vn82(c * 5, Y[j] * 60, n * 5), w = j > 13 ? .30 : 1; Q.push([mix(.262, .098, f) * g * w, mix(.156, .074, f) * g * w, mix(.100, .062, f) * g * w]); } }
+    for (let i = 0; i < S; i++) for (let j = 0; j < L - 1; j++) for (const [p, q] of [[0, 0], [0, 1], [1, 1], [0, 0], [1, 1], [1, 0]]) { const k = (i + p) * L + j + q; mbV(d, P[k], M[k], Q[k]); } };
   const JAR = { hand: 'r', m: 'workJug19', off: [0, -.085, 0], upright: true, grip: .36 };
   const go = (a, x, z, then, sp) => { if (!a) return; a.path = [[x, z]]; a.then = then || null; if (sp) a.sp = sp; }, look = (a, x, z) => { if (a) a.turn = c117Yaw(x - a.x, z - a.z); };
   function people() { const j = VO()?.jaw() ?? -1; for (const a of ACT) { if (a.off) continue; const o = a.opt, F = a.F, on = speaking === a.who; o.chase16 = a.mv > .06; o.spd = a.mv; o.mvf = Math.min(1, a.mv / 1.1); o.anim = a.an; F.lid = Math.max(a.nod < -.2 ? .42 : .14, Math.max(0, 1 - Math.abs(((clock * .31 + a.seed) % 1) - .5) * 28)); F.ly = a.nod < -.2 ? -.6 : 0; F.jaw = on ? j >= 0 ? j * .6 : .12 : 0; o.face = F; o.talk = false;
