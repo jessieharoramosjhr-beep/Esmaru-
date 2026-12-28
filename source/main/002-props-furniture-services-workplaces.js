@@ -137,7 +137,7 @@ function paintZone(cells,kind){let n=0;
     if(zone[i]!==kind){zone[i]=kind;n++}}
   if(n){ovDirty=true;G.zone=1;if(kind===2)G.post=1;checkGoals()}return n}
 /* ---- land value and coverage ---- */
-const LV_N=SX/4;const landV=new Float32Array(LV_N*LV_N);const waterNear=new Uint8Array(LV_N*LV_N);const treeValue=new Float32Array(LV_N*LV_N);
+const LV_N=SX/4;const landV=new Float32Array(LV_N*LV_N);const waterNear=new Uint8Array(LV_N*LV_N);const treeValue=new Float32Array(LV_N*LV_N),roadNear=new Uint8Array(LV_N*LV_N),svcAsked=[];
 function calcWaterNear(){for(let cz=0;cz<LV_N;cz++)for(let cx=0;cx<LV_N;cx++){let n=0;for(let dz=-8;dz<=8;dz+=4)for(let dx=-8;dx<=8;dx+=4){const x=cx*4+2+dx,z=cz*4+2+dz;if(x>=0&&z>=0&&x<SX&&z<SZ&&world[IDX(x,SEA,z)]===WATER)n++}waterNear[cx+cz*LV_N]=n>0?1:0}}
 function services(t){const a=[];if(town.coin<0)return a;for(const p of props)if(p.t.svc&&p.t.svc.t===t&&svcLinked(p)&&svcWorks(p))a.push(p);return a}
 let svcCache={};function rebuildSvcCache(){svcCache={};for(const t of['water','market','faith','social','safety','health','fire','learn','trade','refuse','green','deathcare','stable','school'])svcCache[t]=services(t)}
@@ -149,9 +149,12 @@ function computeLandValue(){rebuildSvcCache();const hx=town.hall?town.hall.cx:SX
   for(const tr of treeCanopies){if(!treeHasCrown(tr))continue;const minX=clamp(Math.floor((tr.x-14)/4),0,LV_N-1),maxX=clamp(Math.floor((tr.x+14)/4),0,LV_N-1),minZ=clamp(Math.floor((tr.z-14)/4),0,LV_N-1),maxZ=clamp(Math.floor((tr.z+14)/4),0,LV_N-1);
     const scenicFactor=tr.pine?1:deciduousFactor;
     for(let cz=minZ;cz<=maxZ;cz++)for(let cx=minX;cx<=maxX;cx++){const d=Math.hypot(cx*4+2-tr.x,cz*4+2-tr.z);if(d<14)treeValue[cx+cz*LV_N]+=3.2*(1-d/14)*scenicFactor}}
+  // Where roads are at all, in squares of four by four, asked once: the look over the 81 squares round a place is only taken where one of them can hold a road (28 Dec 2026, same numbers, docs/PERFORMANCE.md).
+  roadNear.fill(0);for(let z=0,i=0;z<SZ;z++)for(let x=0;x<SX;x++,i++)if(roadG[i])for(let dz=-1,bx=x>>2,bz=z>>2;dz<=1;dz++)for(let dx=-1;dx<=1;dx++)if(bx+dx>=0&&bx+dx<LV_N&&bz+dz>=0&&bz+dz<LV_N)roadNear[bx+dx+(bz+dz)*LV_N]=1;
+  svcAsked.length=0;for(const t in svcCache)if(svcCache[t].length||t==='safety')svcAsked.push(t);
   for(let cz=0;cz<LV_N;cz++)for(let cx=0;cx<LV_N;cx++){const x=cx*4+2,z=cz*4+2,vi=cx+cz*LV_N;let v=28;if(waterNear[vi])v+=10;v+=Math.min(16,treeValue[vi]);
-    for(const t in svcCache)if(covered(t,x,z))v+=9;
-    let roadBonus=0;for(let dz=-4;dz<=4;dz++)for(let dx=-4;dx<=4;dx++){const rx=x+dx,rz=z+dz;if(rx<0||rz<0||rx>=SX||rz>=SZ||!roadG[rx+rz*SX])continue;const h=!!(roadG[rx-1+rz*SX]||roadG[rx+1+rz*SX]),vRoad=!!(roadG[rx+(rz-1)*SX]||roadG[rx+(rz+1)*SX]);let cross=0;if(h)cross+=(roadG[rx+(rz-1)*SX]?1:0)+(roadG[rx+(rz+1)*SX]?1:0);if(vRoad)cross+=(roadG[rx-1+rz*SX]?1:0)+(roadG[rx+1+rz*SX]?1:0);const dist=Math.abs(dx)+Math.abs(dz);const bonus=(cross>=4?9:cross>=2?7:6)*(1-dist/10);if(bonus>roadBonus)roadBonus=bonus}v+=Math.max(0,roadBonus);
+    for(const t of svcAsked)if(covered(t,x,z))v+=9;
+    let roadBonus=0;if(roadNear[vi])for(let dz=-4;dz<=4;dz++)for(let dx=-4;dx<=4;dx++){const rx=x+dx,rz=z+dz;if(rx<0||rz<0||rx>=SX||rz>=SZ||!roadG[rx+rz*SX])continue;const h=!!(roadG[rx-1+rz*SX]||roadG[rx+1+rz*SX]),vRoad=!!(roadG[rx+(rz-1)*SX]||roadG[rx+(rz+1)*SX]);let cross=0;if(h)cross+=(roadG[rx+(rz-1)*SX]?1:0)+(roadG[rx+(rz+1)*SX]?1:0);if(vRoad)cross+=(roadG[rx-1+rz*SX]?1:0)+(roadG[rx+1+rz*SX]?1:0);const dist=Math.abs(dx)+Math.abs(dz);const bonus=(cross>=4?9:cross>=2?7:6)*(1-dist/10);if(bonus>roadBonus)roadBonus=bonus}v+=Math.max(0,roadBonus);
     if(Math.hypot(x-hx,z-hz)<26)v+=10;landV[cx+cz*LV_N]=Math.min(100,v+wardLandBonus(x,z)-pollPenalty(x,z)+lotLVAt(x,z)+roadTypeLV(x,z)+civicLV(x,z))}}
 const landAt=(x,z)=>landV[clamp(x>>2,0,LV_N-1)+clamp(z>>2,0,LV_N-1)*LV_N];
 /* ---- materials ---- */
