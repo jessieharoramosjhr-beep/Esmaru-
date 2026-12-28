@@ -134,6 +134,7 @@ HH.goingHome16 = (() => {
     /* a full jar on her hip, and down to the ground: the knees first, the arm last (055zzzzh setDown16) */
     if (a.jar === 1) { const m = ss((a.jarK - .35) / .65); A.T1[0] += .42 * b; A.ra = .38 + .14 * m; A.rf = 1.28 - 1.05 * m; A.rz = .27 - .12 * m; A.la = .16 + .5 * m; A.lf = .4 + .3 * m; A.lz = -.09; }
     if (b > .02 || q > .02) { A.P0[0] = D.legLen * (1 - .30 * b * (1 - q) - .46 * q); A.legs = LM; LM[0] = mix(1.05 * b, .35, q); LM[1] = mix(-.05 - 1.25 * b, -2.3, q); LM[2] = mix(.85 * b, 1.55, q); LM[3] = mix(-.05 - 1.15 * b, -1.6, q); }
+    if (a.low) { A.P0[0] = D.legLen * .29; A.legs = LM; for (let i = 0; i < 4; i++) LM[i] = MK[i]; A.T1[0] -= .06; } /* down on both knees, sitting on her heels */
   };
   function walkers(dt) {
     for (const a of ACT) { const e = 1 - Math.exp(-dt * 3.2); a.nod += (a.nodT - a.nod) * e; a.look += (a.lookT - a.look) * e; a.bend += cl(a.bendT - a.bend, -dt / .62, dt / .62); a.kneel += cl(a.kneelT - a.kneel, -dt / .9, dt / .9); a.hand += cl(a.handT - a.hand, -dt / .9, dt / .9);

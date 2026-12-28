@@ -363,6 +363,7 @@
   { const F = HH.firstStrand, was = F.check; F.check = function (shore) { const s = shore?.lisuna, v = s?.grave16; AFT.v = null; if (!G.on || !v || !Array.isArray(v.set) || s.strand !== 'home' && s.strand !== 'shore') return was.apply(this, arguments); if (!shore.on || !shore.aulinai) return; if (v.low === 1) { v.low = 2; v.set = v.set.slice(0, 9); } AFT.v = v; }; }
   G.world = () => { const v = AFT.v; if (!v || G.live || HH.lisunaDays?.live?.() || Math.hypot(P.x - v.x, P.z - v.z) > 70) return; G.frame(); stands(v, true); };
   G.back = x => { open(x); const s = story(), v = s.grave16; s.home16 = { at: 'stones', on: v.on, x: v.x, z: v.z, yaw: v.yaw, set: v.set.slice(), mum: 0, asha: 1, heap: 1, who: v.who }; W.x = v.x; W.z = v.z; W.yaw = v.yaw; W.A = null; G.plan(); set = s.home16.set; ACT.length = 0; stones(v.on); };
+  G.film = { open, show, run, ask, cut, LENS, TG, alive, get X() { return X; }, get now() { return NOW; } };   /* for the scenes that belong to it (055zzzzzzzg) */
   Object.defineProperties(G, Object.getOwnPropertyDescriptors({ himal, cut, LENS, get cam() { return cam; }, get set16() { return set; }, get arms() { return ARM; }, PILE, get act() { return A; }, SHOT: SH, get X() { return X; }, get now() { return NOW; } }));
 })();
 /* ===================== [GOING HOME 16, PLAYED] END ===================== */

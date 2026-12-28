@@ -39,14 +39,14 @@ HH.lisunaVoice=(()=>{
     if(current){const src=current;current=null;try{src.stop()}catch(_){}}
     if(label)label.hidden=true;
   }
-  function subtitle(key){
+  function subtitle(key,text){
     if(S.captions===false)return;
     if(!label){
       label=document.createElement('div');label.id='lisunaReaction';label.setAttribute('role','status');
       label.style.cssText='position:fixed;z-index:2147483000;pointer-events:none;top:19%;left:50%;transform:translateX(-50%);max-width:80vw;padding:.28em .7em;background:#0c100ed9;color:#fff5de;font:italic clamp(15px,2vw,21px) Georgia,serif;text-align:center;border-radius:5px';
       document.body.append(label);
     }
-    label.textContent='Lisuna · '+lines[key];label.hidden=false;
+    label.textContent='Lisuna · '+(text||lines[key]);label.hidden=false;
   }
   function eligible(scene){
     if(document.hidden||!S.volume)return false;
@@ -58,14 +58,16 @@ HH.lisunaVoice=(()=>{
     try{audioInit()}catch(_){return false}
     if(!AC||!master)return false;
     stop();const id=ticket;scope=scene?'chapter':'world';until=t+.9;
-    load(key).then(buffer=>{
+    const lost=scene&&HH.noVoice16?.cut?.(key)||null;   // [take, from, seconds, caption]: her voice is gone that evening, and this is what comes out (055zzzzzzzg)
+    load(lost?lost[0]:key).then(buffer=>{
       if(id!==ticket||!buffer||!eligible(scene)||now()-t>.95)return;
       const src=AC.createBufferSource(),gain=AC.createGain();
-      src.buffer=buffer;gain.gain.value=key.startsWith('scream_')?.58:.87;
+      src.buffer=buffer;gain.gain.value=!lost&&key.startsWith('scream_')?.58:.87;
       src.connect(gain);gain.connect(master);
       src.onended=()=>{src.disconnect();gain.disconnect();if(current===src){current=null;if(label)label.hidden=true}};
-      src.start();current=src;if(!quiet)subtitle(key);
-      recent.set(key,t+(scene?3:22));until=now()+buffer.duration+.45;
+      if(lost){const c=AC.currentTime,z=c+lost[2];gain.gain.setValueAtTime(0,c);gain.gain.linearRampToValueAtTime(1,c+.02);gain.gain.setValueAtTime(1,z-.09);gain.gain.linearRampToValueAtTime(0,z);src.start(0,lost[1],lost[2]+.02)}else src.start();
+      current=src;if(!quiet)subtitle(key,lost&&lost[3]);
+      recent.set(key,t+(scene?3:22));until=now()+(lost?lost[2]:buffer.duration)+.45;
       api.last=key;api.played++;
     }).catch(e=>{api.error=key+' '+e.message});
     return true;

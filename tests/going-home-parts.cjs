@@ -1,4 +1,4 @@
-/* The five ways tests/going-home.cjs goes (PART=home | alone | shore | asha | save). The stick walks her, A does what stands in the corner of the picture, and the pages turn on A.
+/* The ways tests/going-home.cjs goes (PART=home | alone | shore | asha | sleeve | voice | save). The stick walks her, A does what stands in the corner of the picture, and the pages turn on A.
    A scene is beats (HH.goingHome16.beat). On this machine a frame is slow, so between two pictures the scene is stepped forward by hand: every beat still runs, with everything it sets off. */
 const pad=require('./xbox-pad.cjs'),SPEECH=/^“[^“”]+”$/;
 const KIT=X=>{
@@ -122,6 +122,38 @@ module.exports={STORY:{home:{...TOLD},alone:{fold:'kept',warning:'silent'},shore
     await by(.7,3.2,-.2);await wait(900);await shot('sleeve-3-from-a-little-way',2);ok(await J('HH.redSleeve16.seen')===0,'without the strip in her belt it is only a sleeve');
     await G('(HH.lisunaDays.live().story.strandCloth=true,1)');for(let i=0;i<8&&await J('HH.redSleeve16.k')<.9;i++){await go(26,2.6);await by(.7,3.2,-.6);await wait(400);await shot('sleeve-4-her-hand',1)}
     const r=await J("(()=>{const u=c117Dna('Lisuna').dna.uid,e=HH.reach16.each().find(e=>e[0]===u);return[HH.redSleeve16.seen,HH.redSleeve16.k,e?e[2][0]:9]})()");ok(r[0]===1&&r[1]>.8,'with it, her hand goes to her belt, once: '+r[1].toFixed(2));ok(r[2]<.06,'and gets there: '+(r[2]*100).toFixed(1)+' cm off')},
+  /* that evening: her voice is gone. A shout comes out as air, her hand goes to her throat, her mother is still up, and by the next morning it is back (055zzzzzzzg) */
+  async voice(X){
+    const{J,G,press,wait,shot,ok,st,said,page}=X,k=KIT(X),N='HH.noVoice16',L='HH.lisunaDays.live()';
+    /* a day clock on this island at that hour */
+    const at=h=>J(`(()=>{const p=${L}.story.prep16;let b=0,d=99;for(let i=0;i<600;i++){const e=Math.abs(phaseOf(i/600)*24-${h});if(e<d){d=e;b=i/600}}p.tod=b;return phaseOf(p.tod)*24})()`);
+    ok(await J(N+'.gone()')===false,'an old save: she has her voice');
+    await G(`(${L}.story.hoarse16={h:0,d:1},1)`);ok(await J(N+'.gone()')===true,'after the beach she has not');
+    /* what comes out */
+    await G("(HH.lisunaVoice.stop(),HH.lisunaVoice.cue('hurt_stab',true),1)");await wait(900);ok((await J(N+'.log')).some(l=>/^hurt_stab > gasp/.test(l)),'a cry of pain is only a breath');await shot('voice-1-only-air',1);
+    await G("(HH.lisunaVoice.stop(),HH.lisunaVoice.cue('combat_angry',true),1)");await wait(700);ok((await J(N+'.log')).some(l=>/^combat_angry > air/.test(l)),'and so is a shout');
+    let m=0;for(let i=0;i<24;i++){await G(`(${N}.sore=performance.now()*.001,1)`);await X.paint();const h=await J(N+'.hand');if(h>m)m=h;if(h>.95)break;await wait(120)}ok(m>.9,'her hand goes to her throat: '+m.toFixed(2));await shot('voice-2-her-hand',1);
+    const e=await J("(()=>{const u=c117Dna('Lisuna').dna.uid,e=HH.reach16.each().find(e=>e[0]===u);return e?[e[1],e[2]]:null})()");ok(e&&e[1][1]<.07,'and gets there: '+JSON.stringify(e));
+    /* who hears it */
+    const lines=await J(`[${N}.lines('escort',${L}.story).map(l=>l.text),${N}.lines('treeline',${L}.story).map(l=>l.text),${N}.lines('escort',{...${L}.story,strand:'home'}).map(l=>l.text)]`);ok(lines[0].length===2&&lines[1].length===1&&/both of us/.test(lines[2][0]),'Asha and Dara hear it');ok(!lines.flat().some(l=>/Aulinai|dead|died/.test(l)),'and nobody is told who it was for');
+    /* home that evening */
+    const home=async()=>{await G('(HH.goingHome16.hold=true,1)');ok(Math.abs(await at(19)-19)<.3,'seven in the evening');await G(`(()=>{const s=${L}.L.start;P.x=s.x;P.z=s.z;P.y=c117Gy(s.x,s.z)+.05;P.vx=P.vy=P.vz=0;return 1})()`);for(let i=0;i<200&&await J('HH.goingHome16.live')!=='milk';i++)await wait(100);ok(await J('HH.goingHome16.live')==='milk','her mother is still up')};
+    const beat=async(b,sec,pic,want)=>{for(let i=0;i<40&&(await st()).beat!==b;i++)await k.step(1,b);let q=await st();ok(q.beat===b,'beat: '+b+(q.beat===b?'':' and not '+q.beat));if(want&&!want.test(q.page||''))ok(false,b+' says '+q.page);await k.step(sec);if(pic){for(let i=0;i<8;i++)await X.paint();await shot(pic,2)}return st()};
+    const hands=async w=>{const r=await J(`(()=>{const E=HH.reach16.each(),f=n=>E.find(e=>e[0]===c117Dna(n).dna.uid),o=[];for(const n of['Lisuna','Mira Vale']){const e=f(n);if(e)for(const s of[0,1])if(e[1][s]>.9)o.push(+(e[2][s]*100).toFixed(1))}return o})()`);ok(r.length&&Math.max(...r)<6,w+': hands where they belong, cm off: '+r.join(' '))};
+    const choose=async t=>{let n=[];for(let i=0;i<40&&!n.length;i++){n=(await said())[2];if(!n.length){await k.step(1);await wait(80)}}ok(n.some(x=>t.test(x)),'she can: '+n.join(' | '));const to=n.findIndex(x=>t.test(x));for(let j=0;j<5;j++){const c=await page.evaluate(()=>[...document.querySelectorAll('#lisunaNight nav button')].findIndex(b=>b.getAttribute('aria-current')==='true'));if(c===to)break;await press(c<to?13:12);await wait(160)}await wait(450);await press(pad.A);await wait(400)};
+    /* the bowl on the pad: held, she lifts it and swallows; let go, she lowers it */
+    const drink=async pic=>{await G('(HH.goingHome16.hold=false,1)');for(let i=0;i<60&&await J(N+'.beat')!=='drink';i++){await k.step(1);await wait(60)}ok((await st()).key==='Drink','the one thing in the corner: '+(await st()).key);const hold=on=>page.evaluate(([b,on])=>__padDown(b,on),[pad.A,on]);await hold(true);let one=pic;for(let i=0;i<900&&await J(N+'.beat')==='drink';i++){const n=await J(N+'.n');
+      /* let go after the first: she lowers it, and nothing is drunk */ if(n===1&&one!==null){if(one){await shot(one+'-swallow',1)}await hold(false);await wait(2600);ok(await J(N+'.n')===1&&await J('HH.goingHome16.N.lift.b')<.4,'let go, and she lowers the bowl');await hold(true);one=null}
+      if(pic&&n===1&&one===null&&await J('HH.goingHome16.N.lift.b')>.8){await shot(pic,1);pic=''}await wait(40)}await hold(false);ok(await J(N+'.n')===3,'three swallows: '+await J(N+'.n'))};
+    await home();await beat('she is still up',2.2,'voice-3-still-up');await k.step(3);await shot('voice-4-down-in-front-of-her',3);await choose(/^Tell her/);
+    await beat('mom',1.2,'voice-5-mom',/^“Mom…”$/);await beat('nothing comes',1.6,'voice-6-nothing-comes');await beat('the sand on her knees',2.6,'voice-7-the-sand');await beat('the bowl',3.6,'voice-8-the-bowl');await hands('the bowl');
+    await drink('voice-9-drinks');await G('(HH.goingHome16.hold=true,1)');await beat('empty',2);await beat('her hand',2.4,'voice-10-her-hand');await hands('her hand');await k.step(3);await shot('voice-11-closer',3);
+    await choose(/^(Get up|Lie down)/);ok(await X.free(),'and the evening is hers again');let s=await J(`${L}.story.hoarse16`);ok(s.milk===1&&s.told===1,'it is kept: '+JSON.stringify(s));ok(await J(`${N}.home(${L}.story,'spring',${L}.L)`)===false,'and it is only once');ok(await J(N+'.gone()')===true,'the milk does not bring it back');
+    /* she knew already */
+    await G(`(()=>{const s=${L}.story;delete s.hoarse16.milk;s.strandHeard='ralena';return 1})()`);await home();await beat('she is still up',1);await beat('she knows',2,'voice-12-she-knows');await beat('the bowl',3);await drink();await G('(HH.goingHome16.hold=true,1)');await beat('empty',1);await beat('her hand',1);await choose(/^(Get up|Lie down)/);ok(await X.free(),'and goes on');
+    /* the next morning */
+    await at(8);const g=await J(`[${N}.gone(),${L}.story.hoarse16.h]`);ok(g[0]===false,'the next morning it is back, '+g[1].toFixed(1)+' hours of rest later');const n=await J(N+'.log.length');await G("(HH.lisunaVoice.stop(),HH.lisunaVoice.cue('hurt_stab',true),1)");await wait(300);ok(await J(N+'.log.length')===n,'and she can shout');
+    ok(!await J(N+'.err'),'nothing went wrong in her voice '+(await J(N+'.err')||''));await G('(HH.goingHome16.hold=false,1)');await k.clean()},
   /* the game closed at every stage, and opened again: the save alone brings her back there */
   async save(X){
     const{J,G,wait,shot,ok,st}=X,k=KIT(X);await k.kneel(true);

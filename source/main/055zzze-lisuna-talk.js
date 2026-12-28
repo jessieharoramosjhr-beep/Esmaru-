@@ -52,6 +52,7 @@ HH.lisunaTalk=(()=>{
       '#lisunaTalk.on{opacity:1}#lisunaTalk b{display:block;font:600 11px/1.7 system-ui;letter-spacing:.17em;text-transform:uppercase}'+
       '#lisunaTalk.thought span{font-style:italic;color:#eadbc4}#lisunaTalk.hum span{font-style:italic;color:#d8cfbf}'+
       '#lisunaTalk.far span{font-size:.9em;letter-spacing:.02em}#lisunaTalk.far b::after{content:" · calling";opacity:.7}'+
+      '#lisunaTalk.low span{font-size:.86em;opacity:.8}'+   // her voice is gone (055zzzzzzzg)
       '#lisunaTalk i{display:block;margin:9px auto 0;width:max-content;max-width:90%;padding:5px 12px;font:normal 14px/1.4 system-ui;color:#ffe2ae;background:#120f0ccc;border:1px solid #e4c39766;border-radius:3px;pointer-events:auto;cursor:pointer;position:relative}'+
       '#lisunaTalk i[hidden]{display:none}#lisunaTalk i u{position:absolute;left:0;bottom:-1px;height:2px;background:#ffdca0;text-decoration:none}'+
       '</style><b></b><span></span><i hidden><em></em><u></u></i>';
@@ -155,6 +156,7 @@ HH.lisunaTalk=(()=>{
   function start(id,ctx,live){
     const lines=script(id,ctx.story,{...live,island:ctx.island});
     if(!lines){R=null;carry=null;return}
+    const hoarse=HH.noVoice16?.lines?.(id,ctx.story);if(hoarse)lines.unshift(...hoarse);   // whoever walks with her hears that her voice is gone (055zzzzzzzg)
     ui();
     // The walk to the wide path and the long way are one walk to the player: the talk carries across the join, so a
     // question asked near the spring is still open (and still answerable) on the long way. Played on seed 905357006, the
@@ -188,7 +190,7 @@ HH.lisunaTalk=(()=>{
   function show(l,far){
     R.cur=l;R.t=0;R.dur=dur(l);R.far=!!far;api.speaker=l.who;
     if(l.vo&&HH.lastVoice16){const v=HH.lastVoice16.play(l.vo);if(v)R.dur=Math.max(R.dur,v+.5)}   // the recorded ones (055zzzzzzx)
-    el.className='on'+(l.who?'':' thought')+(l.hum?' hum':'')+(far?' far':'');
+    el.className='on'+(l.who?'':' thought')+(l.who==='Lisuna'&&HH.noVoice16?.gone?.(R.story)?' low':'')+(l.hum?' hum':'')+(far?' far':'');
     nameEl.textContent=l.who&&!l.hum?l.who:'';nameEl.style.color=COLOR[l.who]||'#f2cdb8';
     textEl.textContent=l.text;
     api.shown.push([R.id,l.who,l.text]);if(api.shown.length>60)api.shown.shift();
@@ -353,6 +355,7 @@ HH.lisunaTalk=(()=>{
     const note=(name,kind,text)=>{try{const e=campaignPerson70(name);if(e)remember68(e,kind,text,0)}catch(_){}};
     if(t.asks.why==='yes')note('Asha Wren','lisunaTalk','Lisuna lied to me about the path under the fold.');
     if(t.asks.aulinai==='yes')note('Asha Wren','lisunaTalk2','Lisuna asked me if Aulinai is still herself. I made her promise about the last line.');
+    if(t.asks.voice)note('Asha Wren','lisunaTalk5',t.asks.voice==='yes'?'Lisuna had no voice left. She said she had been shouting at the sea.':'Lisuna had no voice left. She wouldn’t say who she’d been shouting at.');
     if(t.asks.sang==='yes')note('Asha Wren','lisunaTalk4','Lisuna sang Aulinai the last line. She told me on the way home.');
     if(t.asks.wall)note('Asha Wren','lisunaTalk3','Lisuna kept looking up at Oren’s wall on the walk home.');
     try{event71('lisunaTalk',{asks:{...t.asks},cuts:t.cuts,dropped:t.dropped.length,heard:t.heard})}catch(_){}

@@ -727,6 +727,7 @@ HH.lisunaDays=(()=>{
       const from=prep?.pos;
       const open=HH.openDays16?.start(ctx,id,resume,L,dest,dry,reachable);
       const makeWood=()=>HH.sistersWood?.start(ctx,id,L,dry,reachable);
+      if(HH.noVoice16)HH.noVoice16.here=home16;
       const last={story,site:later?null:site,lies:site,home:L.start,sea:site?.sea||island.site?.sea||[0,1],id};   // finding Aulinai on the black beach (055zzzzzze)
       let wood=!open||open.sisters()?makeWood()||undefined:null;
       if(!resume)ctx.checkpoint(id);
@@ -746,6 +747,7 @@ HH.lisunaDays=(()=>{
             if(open.sisters()&&wood===null&&!story.wood?.terminalReason)wood=makeWood()||undefined;
             if(!open.sisters()&&wood&&!wood.busy()){wood.close(false);wood=null}
           }
+          if(!wood?.busy()&&!open?.whistle?.busy()&&HH.noVoice16?.home?.(story,id,L))return 'milk16';
           if(wood?.tick(dt,leg,b,held))return 'woodFail';
           if(wood?.busy())return;
           // No marker and no hint: only a player who goes back to the black sand finds her.
@@ -814,6 +816,7 @@ HH.lisunaDays=(()=>{
         }
         if(r==='last16')return HH.lastLine16.play(home16());
         if(r==='home16:back')return HH.goingHome16.back(home16());   // too low on the beach: the sea took the top stones (055zzzzzzz4)
+        if(r==='milk16')return HH.noVoice16.milk(home16(),()=>{open?.save();if(night)ending(true);else free(id,true)});   // home that evening with no voice left (055zzzzzzzg)
         if(r==='strand')return strand(id);
         if(hunt)return encounter();
         if(night)return ending(true);
