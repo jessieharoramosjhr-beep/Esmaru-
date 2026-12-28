@@ -69,7 +69,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await until(`document.querySelectorAll('#eagleMarks span.beast').length>0`, 20000);
   let s = await J(`{eagle:+CB.eagle.toFixed(1),body:document.body.classList.contains('eagle'),f:Math.round(CORE.f),pale:document.querySelectorAll('#eagleMarks span.pale').length,beast:document.querySelectorAll('#eagleMarks span.beast').length,arrow:document.querySelectorAll('#eagleMarks u').length,labels:[...document.querySelectorAll('#eagleMarks b')].map(b=>b.textContent).slice(0,6),vig:getComputedStyle(document.getElementById('eagleVig')).opacity}`);
   console.log('   open', JSON.stringify(s));
-  ok(await J('__dx.duration')===8 && s.eagle>0 && s.eagle<=8 && s.body, 'both sticks open Eagle Eye for 8 s');
+  ok(await J('__dx.duration')===14 && s.eagle>0 && s.eagle<=14 && s.body, 'both sticks open Eagle Eye for 14 s');
   ok(s.f === 85, 'it costs 15 focus (100 -> ' + s.f + ')');
   ok(s.pale >= 1 && s.beast >= 1, 'the Pale One (red) and the deer (gold) are marked');
   ok(s.labels.some(t => / (m|ft)$/.test(t)), 'marks carry a distance (in the units you chose)');
