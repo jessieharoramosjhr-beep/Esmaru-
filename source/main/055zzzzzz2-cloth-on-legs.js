@@ -83,8 +83,35 @@ vec2 legHold(vec2 best,vec3 q,float wy,vec3 H,vec3 K,vec3 A,vec2 f,float sc,floa
       try { const u = pr && pr.u; if (!u || !u.uLegR) return r; const D = D16, on = API.on && D && D.thigh && !ride ? 1 : 0; if (pr.cl16 === D && pr.cl16on === on) return r; pr.cl16 = D; pr.cl16on = on;
         if (!on) { gl.uniform4f(u.uLegR, 0, 0, 0, 0); return r; }
         const K = D.H / 1.75, R = D.legR16; if (R) gl.uniform4f(u.uLegR, R[0], R[1], R[2], R[3]); else gl.uniform4f(u.uLegR, .088 * K, .066 * K, .068 * K, .05 * K);
-        gl.uniform4f(u.uLegH, max(.05, D.hipH || .19 * K), max(.05, (D.waD || .13 * K) * 1.1), 0, R ? R[4] : .1 * K); } catch (err) { API.err = String(err); }
+        gl.uniform4f(u.uLegH, max(.05, D.hipH || .19 * K), max(.05, (D.waM16 || D.waD || .13 * K) * 1.1), D.waZ16 || 0, R ? R[4] : .1 * K); } catch (err) { API.err = String(err); }
       return r; }; }
+  /* The waist from the front and from the back. Jessie's sheet of 25 Dec showed an old man whose tunic "sits out like a shelf"
+     behind. The girths taken on the made body (011) keep the point furthest from the middle of the body, front or back, and every
+     tube round the waist used it on both sides, so a man with a belly got a back as deep as his belly and his tunic stood out
+     behind him by a hand's breadth. A belly is in front: here the front and the back are measured apart once per person, the front
+     stays where it is, and the back of the lower torso, the pelvis, belts, sashes and skirts comes in to the real back. */
+  API.waist = true; const WAIST = new Map(); let inBuild = 0, curD = null;
+  { const old = bodyDims; bodyDims = function (d, age) {
+      const D = old.apply(this, arguments);
+      try { if (D && d && d.uid && D.mbS && D.waD > 0) { const key = d.uid + ':' + d._v + ':' + ageBucket(age); let w = WAIST.get(key);
+          if (!w) { w = { m: 1, z: 0 }; const S = mhbShape(d, age);
+            if (S && S.J && S.P && MB && MB.gc) { const J = S.J, P = S.P, g = MB.gc, zc = (J.shL[2] + J.hpL[2]) / 2, hy = J.hpL[1]; let f = 0, b = 0;
+              for (let i = 0; i < MB.n; i++) { const k = g[i]; if (k !== 0 && k !== 1 && k !== 7) continue; const y = P[i * 3 + 1]; if (y < hy - .3 || y > hy + .8) continue; const z = P[i * 3 + 2] - zc; if (z > f) f = z; if (-z > b) b = -z; }
+              if (f > b * 1.04 && b > 0) w = { m: (f + b) / (2 * f), z: (b - f) / (2 * f), f, b }; }
+            WAIST.set(key, w); if (WAIST.size > 400) WAIST.delete(WAIST.keys().next().value); }
+          if (w.z) { D.waM16 = D.waD * w.m; D.waZ16 = D.waD * w.z; } }
+        if (inBuild && !curD) curD = D; } catch (err) { API.err = String(err); }
+      return D; }; }
+  { const old = buildHuman; buildHuman = function () { inBuild++; const was = curD; curD = null; try { return old.apply(this, arguments); } finally { inBuild--; curD = was; } }; }
+  /* each ring that goes round the waist: the same front, a back that comes in. Rings well above the waist (the chest) are left alone */
+  { const old = hTube, NR = [];
+    hTube = function (M, b, rings, colFn, o) {
+      const D = HFX && HFX.D || curD;
+      if (!API.waist || !D || !D.waZ16 || (b !== 0 && b !== 1) || !rings || !rings.length) return old.apply(this, arguments);
+      const dz = D.waZ16, dr = D.waD - D.waM16, top = (D.torso || .5) * .5; NR.length = 0;
+      for (let i = 0; i < rings.length; i++) { const r = rings[i]; let w = b === 0 ? 1 : max(0, 1 - max(0, r.y) / top); w *= min(1, max(0, (r.rz / D.waD - .45) / .45));
+        NR.push(w > .001 ? Object.assign({}, r, { rz: max(r.rz * .5, r.rz - dr * w), cz: (r.cz || 0) + dz * w }) : r); }
+      return old.call(this, M, b, NR.slice(), colFn, o); }; }
   try { if (QA102) window.LEGCLOTH16 = API; } catch (_) {}
   return API;
 })();

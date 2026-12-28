@@ -65,7 +65,9 @@ braking steps, no two steps the same, a limp on the hurt leg, leaning into a pus
 (0 m/s in rows "walk", "sprint", "the man you may also play"); on the sheet `qa/stride/stride.jpg` she stands beside a boulder in the same place for four rows. Not looked into: either the test
 starts her against the rock, or something holds her. **Find out which first.** A stride in a long dress, an old man, a child and Asha with her own model passed: a planted foot moves 0.2 to 0.4 mm a frame.
 
-**Seen on the sheet and still wrong:** the old man's tunic stands out behind like a shelf; the long dress shows the boot heel through the hem when running.
+**Seen on the sheet and still wrong:** the long dress shows the boot heel through the hem when running.
+
+**The tunic shelf, fixed 28 Dec** (`055zzzzzz2`, `API.waist`): the girths taken on the made body (`011`, `bodyDims`) keep the point furthest from the middle of the body, front or back, and every tube round the waist used it on both sides, so a man with a belly got a back as deep as his belly (the stride test's old man: 24 cm both ways, front 24, back about 11). Now the front and back are measured apart once per person (`WAIST`), the front stays, and the back of the lower torso, pelvis, belts, sashes and skirts comes in (`hTube` wrapped while `buildHuman` runs). Only when the front is deeper; a body deeper behind is left as it was. Before and after, old man, man, woman: `qa/stride/waist-before-after.jpg`. The painter does not load the made body, so it does not show this.
 
 **Next:** the list in `docs/plans/movement/clashes.md` (ranked), what is left of it: no vault, climb or pole pose when a scene draws Lisuna; footsteps while crawling; crag edges; fight sway;
 four poses that give up when `A.legs` is null (`055zzzzm`, `055zzn`, `055zzm`, `055zzk`). Stairs and downhill (known issues in `docs/MOVEMENT.md`). The head turn to the shepherd's pole at the start of the chase hangs on `tick:filter`,
