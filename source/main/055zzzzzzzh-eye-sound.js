@@ -47,7 +47,7 @@ HH.eyeSound16 = (() => {
     SP.start = function (when, off, dur) {
       const b = this.buffer; if (mine || !A.on || !b || this.context !== AC || LIVE.size >= 48) return start0.apply(this, arguments);
       const kind = IS.get(b) || '', r = start0.apply(this, arguments); if (kind === 'music') return r;
-      const q = { n: this, b, kind, base: this.playbackRate.value, t: Math.max(when || 0, AC.currentTime), off: off || 0, dur, short: !this.loop && b.duration < 2, now: null, slow: false }; LIVE.add(q); A.kept = LIVE.size; this.addEventListener('ended', () => { if (!q.now) LIVE.delete(q); });
+      const q = { n: this, b, kind, base: this.playbackRate.value, t: Math.max(when || 0, AC.currentTime), off: off || 0, dur, short: !this.loop && (dur === undefined ? b.duration - (off || 0) : dur) < 2, now: null, slow: false }; LIVE.add(q); A.kept = LIVE.size; this.addEventListener('ended', () => { if (!q.now) LIVE.delete(q); });
       if (A.k > .3) try { if (kind === 'voice') swap(q, true); else this.playbackRate.value = q.base * rateOf(q); } catch (e) { oops(e); }
       return r;
     };
@@ -56,9 +56,10 @@ HH.eyeSound16 = (() => {
   function swap(q, slow) {
     if (q.slow === slow || q.n.loop || q.dur !== undefined || !q.n.to16) return; const t = AC.currentTime, done = q.slow ? q.off + Math.max(0, t - q.t) * VOICE * q.base : q.off + Math.max(0, t - q.t) * q.base; if (q.b.duration - done < .3) return;
     const s = AC.createBufferSource(), at = Math.max(t, q.t), old = q.now || q.n; if (slow) { s.buffer = longer(q.b); s.playbackRate.value = PITCH * q.base; } else { s.buffer = q.b; s.playbackRate.value = q.base; }
-    AudioNode.prototype.connect.call(s, q.n.to16);
+    /* a voice from further off comes forward while the Eye is open, a near one is loud enough already */
+    const g = AC.createGain(), v = q.n.to16.gain ? q.n.to16.gain.value : 1, up = v > .04 ? Math.min(2.4, Math.max(1, .8 / v)) : 1; g.gain.value = slow ? 1 : q.up || 1; g.gain.setTargetAtTime(slow ? up : 1, at, .18); q.up = up; AudioNode.prototype.connect.call(s, g); AudioNode.prototype.connect.call(g, q.n.to16);
     if (!q.now) { const n = q.n; q.end = n.onended; n.onended = null; n.stop = function (w) { try { stop0.call(q.now, w || 0); } catch (_) {} }; }
-    old.onended = null; q.now = s; q.slow = slow; q.off = done; q.t = at; s.onended = ev => { LIVE.delete(q); if (q.end) q.end.call(q.n, ev); };
+    old.onended = null; q.now = s; q.slow = slow; q.off = done; q.t = at; s.onended = ev => { g.disconnect(); LIVE.delete(q); if (q.end) q.end.call(q.n, ev); };
     start0.call(s, at, slow ? done / (VOICE / PITCH) : done); stop0.call(old, at); if (slow) A.swapped++; else A.back++;
   }
   /* <audio> players: speech keeps its pitch, everything else sinks */
@@ -80,9 +81,11 @@ HH.eyeSound16 = (() => {
   function beat(fight) { if (!canPlay()) return; A.beats++; if (GOT.heart) own(GOT.heart, 0, .9, fight ? .95 : .82, fight ? .8 : .38); else try { tone(52, .11, fight ? .32 : .16, 'sine'); } catch (_) {} }
 
   /* ---------- how far in the Eye is: called every picture by whoever's Eye it is ---------- */
-  let last = 0, said = -1;
+  let idle = 0, said = -1, watching = false;
+  /* the Eye's own world has stopped being drawn (a scene, a menu): the sound must not stay sunk. Counted in pictures, not seconds: a phone that stutters must not flicker */
+  function watch() { if (A.k > 0 && ++idle > 12) drive(0, 1); if (A.k > 0) requestAnimationFrame(watch); else watching = false; }
   function drive(k, slow) {
-    last = performance.now(); if (!A.on) k = 0, slow = 1; if (Math.abs(k - said) < .008 && !(k === 0 && said !== 0) && !(k === 1 && said !== 1)) return; said = k; A.k = k; A.slow = slow;
+    idle = 0; if (!A.on) k = 0, slow = 1; if (Math.abs(k - said) < .008 && !(k === 0 && said !== 0) && !(k === 1 && said !== 1)) return; said = k; A.k = k; A.slow = slow; if (k > 0 && !watching) { watching = true; requestAnimationFrame(watch); }
     if (typeof AC === 'undefined' || !AC) return;
     try {
       for (const q of LIVE) if (q.kind === 'voice') { if (k > .3 && !q.slow) swap(q, true); else if (k < .5 && q.slow && k < was) swap(q, false); } else q.n.playbackRate.value = q.base * rateOf(q);
@@ -91,9 +94,9 @@ HH.eyeSound16 = (() => {
     } catch (e) { oops(e); } was = k;
   }
   let was = 0;
-  /* the Eye's own world has stopped being drawn (a scene, a menu of another kind): the sound must not stay sunk */
-  setInterval(() => { if (typeof running !== 'undefined' && running) fetchOwn(); if (A.k > 0 && performance.now() - last > 600) drive(0, 1); }, 300);
-  { const E = HH.oneEye16; if (E) { E.onOpen.push(e => breath(e.why === 'hit' ? '' : 'his')); E.beat = beat; const f = focusTick; focusTick = function () { const r = f.apply(this, arguments); drive(E.slow >= .995 ? 0 : E.k, E.slow); return r; }; } }
+  setInterval(() => { if (typeof running !== 'undefined' && running) fetchOwn(); }, 1000);
+  { const E = HH.oneEye16; if (E) { E.onOpen.push(e => breath(e.why === 'hit' ? '' : 'his')); E.beat = beat; const f = focusTick; focusTick = function () { const r = f.apply(this, arguments); drive(E.slow >= .995 ? 0 : E.k, E.slow); return r; };
+      const h = E.her; E.her = function (dt) { const s = h(dt); drive(s >= .995 ? 0 : (1 - s) / (1 - E.CALM), s); return s; }; } }
   return Object.assign(A, { drive, breath, beat, stretch, longer, LIVE, PLAY, fetchOwn, VOICE, PITCH, DULL });
 })();
 /* ===================== [EYE SOUND 16] END ===================== */

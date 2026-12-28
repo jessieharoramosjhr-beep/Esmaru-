@@ -736,7 +736,7 @@ HH.islandNight=(()=>{
       if(k===1)runner.i--;
     }
     function follow(g,b){
-      const dt=delta(),ax=g?.axes||[];
+      const real=delta(),dt=real*(HH.oneEye16?.her(real)||1),ax=g?.axes||[];   // while her Eye is open the world goes slower and her own looking about does not (055zzzzzzzg)
       if(reveal){
         if(!document.hidden)reveal.t+=dt;
         // The last shot already uses eyes(). Release on the same transform.
@@ -752,7 +752,7 @@ HH.islandNight=(()=>{
       if(CB.crouch){const k=lowStick16(inp.mx,inp.mz);inp.mx*=k;inp.mz*=k}P.sprint=!CB.crouch&&inp.mz>(trail?.run16?.16:.72);
       if(trail?.run16&&inp.mz>.16){const a=trail.steer16==null?0:trail.steer16-P.yaw;inp.mz=Math.cos(a);inp.mx=-Math.sin(a);CB.crouch=false}   /* run16: to Aulinai (055zzzzzze) */
       if(shot16){P.yaw=shot16.yaw;P.pitch=shot16.pitch}
-      else{P.yaw-=right*dt*2.5;P.pitch=clamp(P.pitch-(dz(ax[3]||0)+(drag?clamp(drag.dy/120,-1,1):0))*dt*1.8,-1.38,1.14)}
+      else{P.yaw-=right*real*2.5;P.pitch=clamp(P.pitch-(dz(ax[3]||0)+(drag?clamp(drag.dy/120,-1,1):0))*real*1.8,-1.38,1.14)}
       // The route drives the compass and actors only. Never steer the player
       // back to a cell centre, even at slow walking or crouching speeds.
       const ahead=Math.min(end,progress+3);

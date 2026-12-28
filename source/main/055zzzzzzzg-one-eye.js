@@ -9,6 +9,7 @@
      nobody is fighting    the world goes to half speed and the Eye lasts longest.
      in a fight            a third, a hard heart, a flash over whoever is about to strike; its time runs out twice as fast.
      either way            you look, aim and strike at your own speed; with the bow drawn, what you rest on is marked, up to five, and one loosing sends an arrow to each, which ends the Eye.
+   Lisuna's Eye and her watch over the ship slow her days to half as well.
    It goes from one to the other by itself. The world sinks and comes back over about half a second. A kill no longer shuts it. A scene, a menu that ends play, or resting does.
    One store: focus. Opening costs what it did (15, or 8 at level V); hits and kills give some back; sleep, ale and a Bitter Draught fill it. What an old save had in the other meter goes into it.
 
@@ -74,6 +75,10 @@ HH.oneEye16 = (() => {
     FOC.fx = (FOC.fx || 0) + ((E.on && E.fight ? 1 : 0) - (FOC.fx || 0)) * Math.min(1, rdt * 5);
     volleyTick(rdt);
   };
+
+  /* ---------- Lisuna's Eye (055zzzz), and her watch over the ship (055zzzq): her days have their own frame (055zzzb, follow), which asks here how fast the world goes ---------- */
+  E.herSlow = 1; let hers = 0;
+  E.her = function (dt) { const S16 = HH.stalkEye16, open = !!(S16 && S16.open || CB.eagle > 0), want = open ? CALM : 1; E.herSlow += (want - E.herSlow) * (1 - Math.exp(-dt * (open ? 7 : 9))); if (Math.abs(want - E.herSlow) < .006) E.herSlow = want; if (!open) hers = .7; else if ((hers -= dt) <= 0) { hers = 1.35; if (E.beat) E.beat(false); } return E.herSlow; };
 
   /* ---------- the button on a touch screen: there was none for the Eye, and FOCUS only came up in a fight ---------- */
   const touch = window.matchMedia && matchMedia('(pointer:coarse)');

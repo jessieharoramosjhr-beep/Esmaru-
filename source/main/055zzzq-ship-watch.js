@@ -64,7 +64,7 @@ HH.shipWatch16=(()=>{
       age+=dt;leg.deck16=null;leg.lens16=1;
       const selecting=p.route==='watch';
       const d=near(P,p.watch),on=d<6&&Math.abs(P.y-p.watch.y)<3;
-      if(eye){CB.eagle-=dt;if(CB.eagle<=0)stop()}
+      if(eye){CB.eagle-=dt/(HH.oneEye16?.herSlow||1);if(CB.eagle<=0)stop()}
       if(d<14){
         const range=near(P,ship);
         scope.near=Math.max(23,range*.77);scope.far=Math.max(55,range+35);
