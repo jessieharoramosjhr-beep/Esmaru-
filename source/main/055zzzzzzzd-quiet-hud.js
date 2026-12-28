@@ -9,12 +9,13 @@
        a fade of six tenths of a second anew;
      - the line of the canoe (052) and the hidden notice of the sickness (011) were written again in every picture, the same as before.
    Everybody who then asked how wide or where something is (the card, the corner map, the notices) made the browser work it all out once more.
+     - and where the notice and the small card stand was asked in every picture (035).
    What: the rings' numbers are gathered while the four write and put on the screen once, if they are others; the rim moves in steps of a
    fiftieth, which its own fade joins up; the same words and the same "hidden" are not written again. What is seen is the same.
    Nothing is allocated in a picture. Off with ?quiethud=old. Test: tests/quiet-screen.cjs
    ===================================================================================================================== */
 HH.quietHud16 = (() => {
-  const api = { on: !/[?&]quiethud=old/.test(location.search), err: null, asked: 0, wrote: 0, rim: 0 };
+  const api = { on: !/[?&]quiethud=old/.test(location.search), err: null, asked: 0, wrote: 0, rim: 0, rests: 0, looks: 0 };
   let deep = 0;
 
   /* an element whose attributes several modules write: they read back what they wrote; the page gets the last word, once */
@@ -45,6 +46,14 @@ HH.quietHud16 = (() => {
     /* 3. the same words, the same "hidden" */
     quiet(document.querySelector('#canoe18hud .status'), 'textContent', Node.prototype);
     quiet(document.getElementById('infection63'), 'hidden', HTMLElement.prototype);
+    /* 4. where the notice and the small card stand (035, hud1184): it asked the page in every picture, and each answer made the browser lay everything out anew: a thirtieth of an ordinary picture (28 Dec 2026).
+       The browser says when one of the three, or the page's own class, is another; then it is asked at the next picture, as before. Whatever fades or grows by itself is seen at the look four tenths of a second later */
+    const IDS = ['toast', 'obj837', 'hyg108'], seen = [null, null, null]; let other = true, at = 0;
+    const eye = typeof MutationObserver === 'function' ? new MutationObserver(() => { other = true; }) : null;
+    if (eye) { eye.observe(document.body, { attributes: true, attributeFilter: ['class'] }); addEventListener('resize', () => { other = true; });
+      api.rest = () => { if (!api.on) return false; const t = performance.now(); if (!other && t < at) { api.rests++; return true; }
+        for (let i = 0; i < 3; i++) if (!seen[i] || !seen[i].isConnected) { const e = document.getElementById(IDS[i]); if (e && e !== seen[i]) eye.observe(e, { attributes: true, childList: true, characterData: true, subtree: true }); seen[i] = e; }
+        other = false; at = t + 400; api.looks++; return false; }; }
   } catch (e) { api.err = String(e && e.stack || e).slice(0, 300); }
   return api;
 })();
