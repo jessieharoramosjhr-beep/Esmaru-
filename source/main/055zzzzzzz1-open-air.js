@@ -12,7 +12,7 @@
                  reverb of nearly two seconds behind them, 5 dB under her voice. That is a cave.
      the sea     never goes away under her: it only gives a little. When the last cry is over it is all there is.
      no music    from the moment she sees her until she gets up (the script: "No music from here to the end of the beach"): the island's score is hushed while it
-                 lasts, and her act's own (SCORE16) keeps its 45 s of silence after it. Music made for this is task 57 in docs/unfinished-work.md.
+                 lasts, and her act's own (SCORE16) keeps its 45 s of silence after it. Two Taps belongs to the walk away (docs/AULINAI-MUSIC.md).
      the birds   the first scream puts the gulls up.
    Research: docs/OPEN-AIR-SOUND.md. [S] 343 m a second, there and back; under about 17 m an echo runs into the voice; 6 dB for every doubling; highs go first. [G] the island is drawn some
    hundred times smaller than it is, so the times are stretched (STRETCH); how loud each part is.
@@ -69,6 +69,34 @@ HH.openAir16 = (() => {
   }
   function wrap(e) { if (!e || e.__air16 || typeof e.update !== 'function') return; const up = e.update; e.update = function (q) { return up.call(this, edit(q)); }; e.__air16 = true; A.wraps++; }
   { const H = window.HearthSoundscape; if (H && !H.__air16) { const c = H.create; H.create = function () { const e = c.apply(this, arguments); wrap(e); return e; }; H.__air16 = true; } }
+  // L02 and L06, The Last Line. The walk belongs only to this free interval.
+  // Keep both ordinary scores out even if she waits beside Aulinai for minutes.
+  function walk(q, dt, stop) {
+    const c = q.tapsCue;
+    if (stop || !q.site) {
+      if (c) c.t = 0;
+      return false;
+    }
+    if ((q.tapsPoll = (q.tapsPoll || 0) - dt) > 0) return true;
+    q.tapsPoll = .25;
+    const d = Math.hypot(P.x - q.site.x, P.z - q.site.z);
+    if (c && (!c.p.busy || c.a.ended || c.a.error || c.p.blocked || !c.t || !S.music || d < 9)) {
+      c.t = 0;
+      return false;
+    }
+    if ((q.hush = (q.hush || 0) - .25) <= 0) {
+      q.hush = 1;
+      try { window.HearthSoundtrack?.hush(2.6); } catch (_) {}
+      SCORE16.silentUntil = Math.max(SCORE16.silentUntil, performance.now() + 2600);
+    }
+    // Clear of her, clear of the water and off the sand. Use the island's existing shore survey.
+    if (!c && !A.acted && d >= 16 && A.near >= 15 && P.y > SEA + 1.5 &&
+        get(P.x | 0, terrainHeights[(P.x | 0) + (P.z | 0) * SX], P.z | 0) !== SAND) {
+      if (!S.music || !S.volume || !NIGHT16.on) return false;
+      try { q.tapsCue = NIGHT16.sting('two-taps', { level: .64, rise: .06, fall: .5 }); } catch (e) { A.err = String(e); return false; }
+    }
+    return true;
+  }
   /* twice a second where the shore is; ten times a second how loud the sea may be */
   let last = 0; A.tick = () => {
     if (typeof running === 'undefined' || !running || typeof AC === 'undefined' || !AC || document.hidden) return; const now = performance.now() * .001, dt = Math.min(.5, now - last || .1); last = now;
@@ -77,6 +105,6 @@ HH.openAir16 = (() => {
     if ((A.duckT = (A.duckT || 0) - dt) <= 0) A.want = L && L.live ? L.ph === 'still' && L.cried ? 1.45 : 1.2 : 1; A.level += (A.want - A.level) * (1 - Math.exp(-dt * (A.want < A.level ? 5 : .75)));
   };
   setInterval(() => { try { A.tick(); } catch (e) { A.err = String(e && e.message || e); } }, 100);
-  return Object.assign(A, { faces, build, tune, voice, shore, edit, STRETCH, SENDS });
+  return Object.assign(A, { faces, build, tune, voice, shore, edit, STRETCH, SENDS, walk });
 })();
 /* ===================== [OPEN AIR 16] END ===================== */

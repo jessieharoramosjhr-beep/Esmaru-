@@ -716,7 +716,7 @@ HH.lisunaDays=(()=>{
       ]);
     }
     // ---------- the free interval ----------
-    function free(id,resume){
+    function free(id,resume,leavingBeach=false){
       const kept=id==='spring',hunt=id==='hunt16',night=id==='night16',later=id==='later16';
       const site=L.aulinai;
       const home16=()=>({ctx,stage,view,at3,SEEN,T,knock,id,site,sea:site?.sea||island.site?.sea||[0,1],free,L,dry,reachable});
@@ -737,6 +737,8 @@ HH.lisunaDays=(()=>{
         hint:wood?.hint||'The day is yours. Walk where you like.',tod:prep?.tod??(kept?.46:.52),reach:2.4,noPin:open&&!open.ready(),
         hold:()=>!!open||wood?.busy(),cast(h){HH.lastLine16?.cast(h,last);if(walls()&&!kept&&!night&&!hunt&&!later&&dist(P,L.fold)<26)inside(null,'tied');wood?.draw(h);if(!wood?.busy()){open?.watch?.draw();open?.village?.draw();open?.valley?.draw();if(!open?.whistle?.busy())open?.party?.draw();open?.whistle?.draw();open?.pool?.draw();open?.goats?.draw();open?.quarry?.draw();open?.after?.draw();open?.closet?.draw()}},
         tick(dt,P,leg,route,i,b,held){
+          // Only the first Get up arms this walk. Reloading or coming back for the cape cannot replay it.
+          if(leavingBeach)leavingBeach=HH.openAir16.walk(last,dt,wood?.busy());
           if(!wood?.busy()){const r=HH.lastLine16?.tick(dt,leg,b,held,last);if(r)return r;if(HH.lastLine16?.hold)return}
           if(open){
             const result=open.tick(dt,leg,b,held,wood?.busy());
@@ -755,6 +757,7 @@ HH.lisunaDays=(()=>{
           if(Math.hypot(P.x-site.x-.5,P.z-site.z-.5)<4.2&&lawLOS(P.x,P.y+1.4,P.z,site.x+.5,site.y+.3,site.z+.5))return 'strand';
         }
       },r=>{
+        if(leavingBeach)HH.openAir16.walk(last,0,true);
         open?.watch?.stop();open?.after?.stop();open?.closet?.stop();
         wood?.close(!r||r==='begin');
         if(r==='caughtWater'||r==='bundle')return open.party.resolve(r,stage,view,()=>{open.save();free(id,true)});

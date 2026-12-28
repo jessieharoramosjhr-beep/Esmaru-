@@ -29,7 +29,12 @@ HH.goingHome16 = (() => {
 
   /* ---------- the song. Streamed; the beach has none, and neither has the wall ---------- */
   const M = { p: null, q: null, name: '', want: 0, v: 0, vq: 0, sec: 1, seen: 0 }, SECT = { out: [68.45, 82.39, 96.61], climb: 104.01, over: 133.3 } /* seconds, from game/audio/music/lastline/manifest.json */, LEVEL = .42;
-  function song(name, sec) { if (typeof MUSICPOOL16 === 'undefined') return; if (M.name === name) return; hushSong(1.2); try { M.p = MUSICPOOL16.take('audio/music/lastline/' + name + '.m4a', false); M.name = name; M.v = 0; M.want = 1; M.sec = sec || 1.5; MUSICPOOL16.play(M.p); G.log.push('song ' + name); } catch (e) { bad(e, 'song'); } }
+  /* Two Taps (52 s, Jessie and Codex, 28 Dec 2026) is the song of this now. It is played by HH.openAir16.walk, as when Lisuna leaves her there: once, on the first way inland off that beach, whether or
+     not she has Aulinai in her arms. The cello made before it ("the sounds sounds too electronic", Jessie) stays in the files and is not played: G.cello turns it on again for comparing. */
+  G.cello = false; G.taps = null;
+  function tapsStep(dt) { const q = G.taps; if (!q) return; const c = q.tapsCue; if (c && c.t) c.t = G.said ? .28 : .64;   /* under her words, not over them */ if (!HH.openAir16?.walk?.(q, dt)) { G.log.push('two taps over'); G.taps = null; } else if (!c && q.tapsCue) G.log.push('two taps'); }
+  function tapsEnd(sec) { const q = G.taps; if (!q || !q.tapsCue) return; q.tapsCue.fall = sec || 1.5; HH.openAir16.walk(q, 0, true); G.taps = null; G.log.push('two taps fades'); }
+  function song(name, sec) { if (!G.cello || typeof MUSICPOOL16 === 'undefined') return; if (M.name === name) return; hushSong(1.2); try { M.p = MUSICPOOL16.take('audio/music/lastline/' + name + '.m4a', false); M.name = name; M.v = 0; M.want = 1; M.sec = sec || 1.5; MUSICPOOL16.play(M.p); G.log.push('song ' + name); } catch (e) { bad(e, 'song'); } }
   function hushSong(sec) { if (!M.p) return; if (M.q) MUSICPOOL16.give(M.q); M.q = M.p; M.vq = M.v; M.qs = sec || 1; M.p = null; M.name = ''; M.v = 0; }
   const vol = (p, v) => { v = v * (S.music ? S.volume : 0) * LEVEL; if (p.g) p.g.gain.value = v; else p.a.volume = cl(v, 0, 1); };
   const at = () => M.p ? M.p.a.currentTime || 0 : 0;
@@ -46,7 +51,7 @@ HH.goingHome16 = (() => {
     if (here(SECT.climb) && left > SECT.climb - SECT.out[0] + rest) jump(SECT.out[0]);
   }
   function jump(s) { const v = M.v; hushSong(.5); M.p = MUSICPOOL16.take('audio/music/lastline/carry.m4a', false); M.name = 'carry'; M.v = v * .3; M.want = 1; M.sec = .25; const p = M.p, go = () => { try { p.a.currentTime = s; } catch (_) {} }; if (p.a.readyState > 0) go(); else p.a.addEventListener('loadedmetadata', go, { once: true }); MUSICPOOL16.play(p); G.log.push('song to ' + s); }
-  let mT = 0; setInterval(() => { const n = performance.now() * .001, dt = Math.min(.5, n - mT || .05); mT = n; if (!M.p && !M.q) return; if (!HH.islandNight?.active) { if (M.p) hushSong(.6); } try { musicTick(dt); } catch (e) { bad(e, 'music'); M.p = M.q = null; } }, 50);
+  let mT = 0; setInterval(() => { const n = performance.now() * .001, dt = Math.min(.5, n - mT || .05); mT = n; if (G.live && n > (G.quietT || 0)) { G.quietT = n + 1; /* the island's own score keeps out of all of it */ try { window.HearthSoundtrack?.hush(2.6); } catch (_) {} if (typeof SCORE16 !== 'undefined') SCORE16.silentUntil = Math.max(SCORE16.silentUntil || 0, performance.now() + 2600); } if (!M.p && !M.q) return; if (!HH.islandNight?.active) { if (M.p) hushSong(.6); } try { musicTick(dt); } catch (e) { bad(e, 'music'); M.p = M.q = null; } }, 50);
 
   /* ---------- words: theirs low in the picture, the one button in the corner. Text only (as on the beach, 055zzzzzze) ---------- */
   let box = null, line = null, key = null, dark = null, lineT = 0, keyS = '';
@@ -174,7 +179,7 @@ HH.goingHome16 = (() => {
   const plan = () => { if (!W.A || W.ax !== W.x || W.az !== W.z || W.ay !== W.yaw) { W.y = gy(W.x, W.z); W.A = HH.bury16.plan(W); W.ax = W.x; W.az = W.z; W.ay = W.yaw; } return W.A; }, FULL = 15;
   function mound(set) { const A = plan(); for (let i = 0; i < set.length && i < FULL; i++) { const j = i * 5; if (set[i] >= 0) stoneAt(A[j], set[i], i % 3, A[j + 1], A[j + 2], A[j + 3], A[j + 4], 1); } }
 
-  Object.defineProperties(G, Object.getOwnPropertyDescriptors({ N, to, g, C, HER, ACT, W, M, FOV, song, hushSong, steer, clear, cradle, add, who, go, look, mound, plan, stoneAt, people, lisuna, hands, limp, lower, person, say, prompt, press, bare, FULL, dead, advance, later, flush, START, slow, ST, BK, KN, HD, BL, OB,
+  Object.defineProperties(G, Object.getOwnPropertyDescriptors({ N, to, g, C, HER, ACT, W, M, FOV, song, hushSong, steer, tapsStep, tapsEnd, clear, cradle, add, who, go, look, mound, plan, stoneAt, people, lisuna, hands, limp, lower, person, say, prompt, press, bare, FULL, dead, advance, later, flush, START, slow, ST, BK, KN, HD, BL, OB,
     MO, beside, SIDE: .90, get clock() { return clock; }, set clock(v) { clock = v; }, frame() { ST.n = 0; ST.pit = ST.heap = 0; }, setBump(v) { bump = v; }, setSwing(v) { swing = v; }, setOwn(v) { own = v; }, setStory(s) { story = s; }, setSpeaking(s) { speaking = s; }, tickLine(dt) { if (lineT > 0 && (lineT -= dt) <= 0) line.style.opacity = '0'; }, black, bad, ss, cl, wrap, mix, gy, snd, buzz, ME }));
   return G;
 })();

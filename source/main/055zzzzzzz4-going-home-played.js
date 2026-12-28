@@ -97,7 +97,7 @@
     P.pitch = -.42;   /* she looks at who she is carrying */
   }
   function walk(dt, leg, route, i, b, held, where) {
-    G.shown = performance.now() * .001; G.advance(dt); G.tickLine(dt); const v = Math.hypot(P.vx, P.vz), press = G.press(b, held), p = story().prep16; if (p) { p.tod = (p.tod + dt / (60 * S.dayLen)) % 1; leg.tod = cl(p.tod, .04, .57); try { HH.village16?.tick(dt, p); } catch (_) {} } HH.firstBody16?.step();
+    G.shown = performance.now() * .001; G.advance(dt); G.tickLine(dt); G.taps && G.tapsStep(dt); const v = Math.hypot(P.vx, P.vz), press = G.press(b, held), p = story().prep16; if (p) { p.tod = (p.tod + dt / (60 * S.dayLen)) % 1; leg.tod = cl(p.tod, .04, .57); try { HH.village16?.tick(dt, p); } catch (_) {} } HH.firstBody16?.step();
     /* turning swings what hangs, late */
     const dy = wrap(P.yaw - K.prevYaw); K.prevYaw = P.yaw; K.sw += (cl(dy / Math.max(.01, dt) * .5, -1, 1) - K.sw) * (1 - Math.exp(-dt * 3)); G.setSwing(K.sw + .22 * Math.sin(P.bob * 1.8) * Math.min(1, v));
     /* her weight. Up a slope it goes faster; standing, slower. The button holds her up again */
@@ -111,7 +111,7 @@
     /* whoever she passes stops what they are doing */
     if ((K.stand -= dt) <= 0) K.stand = .1; if (K.stand === .1) for (const e of ents) if (e && e.type === 'villager' && e.v && !e.dead && !e.hidden && Math.abs(e.x - P.x) < 11 && Math.abs(e.z - P.z) < 11 && !(where === 'mother' && e.v.name === 'Mira Vale')) { e.wait16 = performance.now() + 900; e.vx = e.vz = 0; e.yaw += wrap(Math.atan2(e.x - P.x, e.z - P.z) - e.yaw) * .24; }
     /* the way: how much is left of it, for the song; and the compass, only for somebody who has plainly lost it */
-    const end = route.length - 1, left = (end - i) * 1.02 + Math.hypot(P.x - route[i].x, P.z - route[i].z); K.left = left; if (i > K.best) { K.best = i; K.lost = 0; } else if (v > .3) K.lost += dt; G.bare(K.lost < 14 || left < 8); if (where === 'himal') { G.steer(left / SPEED + (!K.on && left > SKIP ? 30 : 0)); if (left < 6) G.hushSong(3.4); }
+    const end = route.length - 1, left = (end - i) * 1.02 + Math.hypot(P.x - route[i].x, P.z - route[i].z); K.left = left; if (i > K.best) { K.best = i; K.lost = 0; } else if (v > .3) K.lost += dt; G.bare(K.lost < 14 || left < 8); if (left < 6) G.tapsEnd(3.4); if (where === 'himal') { G.steer(left / SPEED + (!K.on && left > SKIP ? 30 : 0)); if (left < 6) G.hushSong(3.4); }
     /* a long way: after the first part of it the picture goes dark, and they are most of the way there. The day has gone on as long as that takes */
     if (K.px === K.px) K.way += Math.min(1, Math.hypot(P.x - K.px, P.z - K.pz)); K.px = P.x; K.pz = P.z;
     if (K.cut) { leg.freeze = true; K.cut += dt; if (K.cut > 2.3) { let n = end, m = 0; while (n > i + 2 && m < REST) { n--; m += Math.hypot(route[n].x - route[n + 1].x, route[n].z - route[n + 1].z); } while (n > i + 2 && !standOK(Math.floor(route[n].x), Math.floor(route[n].y + .1), Math.floor(route[n].z))) n--; K.next = { x: route[n].x, y: route[n].y, z: route[n].z }; if (p) p.tod = Math.min(Math.max(p.tod, .56), p.tod + (left - m) / SPEED / (60 * S.dayLen)); return 'further'; } return; }
@@ -147,7 +147,7 @@
 
   /* ---------- the wall ---------- */
   function wall() {
-    const s = story(), h = himal() || { c: { x: C.x - Math.sin(C.yaw) * 8, z: C.z - Math.cos(C.yaw) * 8 }, gx: C.x - Math.sin(C.yaw) * 2.6, gz: C.z - Math.cos(C.yaw) * 2.6, ox: Math.sin(C.yaw), oz: Math.cos(C.yaw), sea: Math.atan2(-X.sea[1], X.sea[0]), at: { x: C.x, y: C.y, z: C.z } }; G.live = 'wall'; s.home16.at = 'wall'; X.save(); G.hushSong(2.4); G.bare(true);
+    const s = story(), h = himal() || { c: { x: C.x - Math.sin(C.yaw) * 8, z: C.z - Math.cos(C.yaw) * 8 }, gx: C.x - Math.sin(C.yaw) * 2.6, gz: C.z - Math.cos(C.yaw) * 2.6, ox: Math.sin(C.yaw), oz: Math.cos(C.yaw), sea: Math.atan2(-X.sea[1], X.sea[0]), at: { x: C.x, y: C.y, z: C.z } }; G.live = 'wall'; s.home16.at = 'wall'; X.save(); G.hushSong(2.4); G.tapsEnd(2.4); G.bare(true);
     C.x = h.at.x; C.z = h.at.z; C.y = gy(C.x, C.z); C.yaw = c117Yaw(h.gx - C.x, h.gz - C.z); X.ctx.island.place({ x: C.x, y: C.y + .04, z: C.z }, { x: h.gx, z: h.gz }); for (const n in G.START) slow(n, G.START[n]); G.sag = .4; ACT.length = 0; const tx = h.oz, tz = -h.ox, D = h.d, pt = (o, t) => [h.gx + h.ox * o + tx * t, h.gz + h.oz * o + tz * t];
     /* they stand where the wall is open. Nobody has a weapon and nobody shouts */
     const put = (n, o, t, x) => { if (!alive(n)) return null; let [px, pz] = pt(o, t); for (let k = 0; k < 6 && Math.abs(gy(px, pz) - C.y) > .7; k++) { px += (C.x - px) * .15; pz += (C.z - pz) * .15; } const a = G.add(n, px, pz, c117Yaw(C.x - px, C.z - pz), Object.assign({ nodT: -.04 }, x)); return a; };
@@ -269,7 +269,7 @@
     show(() => { const o = G.ME; G.lisuna(0); const d = c117Dna('Lisuna').dna; if (g('reach') > .01) { const tx = C.x - A0[J0 + 1], tz = C.z - A0[J0 + 3], tl = .067 / (Math.hypot(tx, tz) || 1); R.hand(d, 1, A0[J0 + 1] + tx * tl, A0[J0 + 2] + (J0 ? .10 : .18), A0[J0 + 3] + tz * tl, g('reach'), FLAT); } o.chase16 = false; o.spd = o.mvf = o.anim = 0; c117Cast('Lisuna', C.x, C.y, C.z, C.yaw, 'home16me', o); if (on === 'shore') pit(1, 1); G.mound(set); }, hour(.02)); cut('hand');
     run([['', '', 6.0, () => later(.4, () => { to('reach', 1, .9); to('bend', .6, 1.1); }), 'the last stone'], ['', '', 7.4, () => { cut('done'); part(); to('cry', 1.1, 2); to('nod', -.4, 2); }, 'they go'], ['', '', 8.4, () => { cut('far'); later(1, () => { to('reach', 0, 1.4); to('bend', 0, 1.4); }); }, 'the sea']], () => asked ? asha(on) : leave());
   }
-  function leave() { X.save(); ask([['Get up.', () => { const s = story(); G.hushSong(7); s.home16 = undefined; G.live = ''; ACT.length = 0; R.clear(); VO()?.free(); G.bare(false); X.free(X.id, false); }]]); }
+  function leave() { X.save(); ask([['Get up.', () => { const s = story(); G.hushSong(7); s.home16 = undefined; G.live = ''; ACT.length = 0; R.clear(); VO()?.free(); G.bare(false); const q = !!G.taps; G.taps = null; X.free(X.id, false, q); /* not heard yet: then on the way from here */ }]]); }
 
   /* ---------- Asha, who had her promise. She hears the voice and knows ---------- */
   /* I'll bring the light: an aulin, a kept light, in her free hand, and then on the ground between them. "Where there is a lamp, a person comes home." Nobody says it */
@@ -296,7 +296,7 @@
   }
 
   /* that evening, whatever she chose: if she only covered her or sat with her, Asha finds her there, still beside her */
-  G.evening = x => { open(x); const s = story(); if (s.talk16?.asks?.aulinai !== 'yes' || s.home16 || s.strandSong !== true || !alive('Asha Wren')) return false; const S0 = HH.lastLine16.lies(x.site), q = x.dry(S0.x + S0.ax * .3 - S0.az * .85, S0.z + S0.az * .3 + S0.ax * .85) || { x: S0.x, y: S0.y, z: S0.z }; s.home16 = {}; set = []; VO()?.warm?.('home');
+  G.evening = x => { open(x); const s = story(); if (s.talk16?.asks?.aulinai !== 'yes' || s.home16 || s.strandSong !== true || !alive('Asha Wren')) return false; const S0 = HH.lastLine16.lies(x.site), q = x.dry(S0.x + S0.ax * .3 - S0.az * .85, S0.z + S0.az * .3 + S0.ax * .85) || { x: S0.x, y: S0.y, z: S0.z }; s.home16 = {}; set = []; G.taps = { site: S0 }; VO()?.warm?.('home');
     W.x = S0.x; W.z = S0.z; W.yaw = Math.atan2(S0.az, -S0.ax); W.A = null; W.y = gy(W.x, W.z); C.x = q.x; C.z = q.z; C.y = gy(C.x, C.z); C.yaw = c117Yaw(S0.x + S0.ax * .3 - C.x, S0.z + S0.az * .3 - C.z); for (const k in G.START) slow(k, G.START[k]); G.ME.held = null; slow('nod', -.28);
     X.ctx.island.place({ x: C.x, y: C.y + .04, z: C.z }, { x: W.x, z: W.z }); G.bare(true); G.black(1, 0); later(.7, () => G.black(0, 2.4)); asha('beach'); return true; };
 
@@ -345,9 +345,9 @@
 
   /* ---------- in, and back in ---------- */
   const open = x => { X = x; X.save = () => { try { X.ctx.checkpoint(X.id); } catch (_) {} }; G.setStory(X.ctx.story); return X; };
-  G.start = (x, how) => { open(x); const s = story(); s.home16 = { at: how, mum: x.mum ? 1 : 0, s: C.s, set: [] }; if (how === 'shore') return shore(); return carry(x.mum ? 'himal' : 'mother'); };
+  G.start = (x, how) => { open(x); const s = story(); G.taps = { site: HH.lastLine16.spot }; s.home16 = { at: how, mum: x.mum ? 1 : 0, s: C.s, set: [] }; if (how === 'shore') return shore(); return carry(x.mum ? 'himal' : 'mother'); };
   G.owns = s => !!(G.on && s && s.home16 && s.home16.at);
-  G.resume = x => { open(x); const h = story().home16; C.s = h.s || 1; const S0 = HH.lastLine16.lies(x.site), near = x.dry(S0.x + S0.ax * .2 - S0.az * .8, S0.z + S0.az * .2 + S0.ax * .8) || { x: S0.x, y: S0.y, z: S0.z }; VO()?.warm?.('home');
+  G.resume = x => { open(x); G.taps = null; /* never again because a save was opened */ const h = story().home16; C.s = h.s || 1; const S0 = HH.lastLine16.lies(x.site), near = x.dry(S0.x + S0.ax * .2 - S0.az * .8, S0.z + S0.az * .2 + S0.ax * .8) || { x: S0.x, y: S0.y, z: S0.z }; VO()?.warm?.('home');
     if (h.at === 'stones') { set = h.set || []; const q = x.dry(h.x + 1.6, h.z + 1.2) || { x: h.x, y: gy(h.x, h.z), z: h.z }; x.ctx.island.place(q, { x: h.x, z: h.z }); if (h.who !== undefined && h.on !== 'shore') { ACT.length = 0; for (const n of h.who ? ['Oren Clay', 'Toma Fen', 'Nessa Clay', ELDER()] : ['Mira Vale']) if (alive(n)) G.add(n, h.x + Math.sin(ACT.length * 1.4) * 2.3, h.z + Math.cos(ACT.length * 1.4) * 2.3, 0, {}); } W.x = h.x; W.z = h.z; W.yaw = h.yaw; W.A = null; G.plan(); return stones(h.on || 'himal'); }
     if (h.at === 'wall') { const q = himal(); if (q) { x.ctx.island.place(q.at, { x: q.gx, z: q.gz }); return wall(); } } if (h.at === 'shore') { x.ctx.island.place(near, S0); P.x = near.x; P.z = near.z; return shore(); } return carry(h.at === 'himal' ? 'himal' : 'mother', h.at === 'himal' && h.mum && !h.beach ? x.L.start : near); };
 

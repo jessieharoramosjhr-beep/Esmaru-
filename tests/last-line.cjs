@@ -4,13 +4,14 @@
      PART=loud  she walks down, sees her, runs on a light push, falls, kneels; A tapped fast: every cry to the last; her mother comes; the pages to the end; what the days keep
      PART=mid   tapped at an even pace: the crew hear it, their oars stop; nobody comes
      PART=speeds barely, steadily, flat out: the words come in order, and how fast you tap is how loud she says them
+     PART=music the beach, the song, getting up, the first steps inland and the music switch
      PART=low   two or three taps: nobody hears; she is alone; the song still gets its last line
      PART=knot  on the way down: her own knot on a rock; running past it, and stopping
      PART=signs in her ordinary free time: the birds, her bare feet, the Eagle Eye; the scene begins only when she sees her
    node tests/last-line.cjs   Pictures: qa/last-line. Look at them. */
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright'),pad=require('./xbox-pad.cjs');
 const root=path.resolve('game'),OUT=path.resolve(process.env.OUT||'qa/last-line'),PART=process.env.PART||'loud';fs.mkdirSync(OUT,{recursive:true});
-const TYPE={'.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.jpg':'image/jpeg','.png':'image/png'};
+const TYPE={'.m4a':'audio/mp4','.mp3':'audio/mpeg','.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.jpg':'image/jpeg','.png':'image/png'};
 const server=http.createServer((q,r)=>{const f=path.resolve(root,'.'+decodeURIComponent(new URL(q.url,'http://x').pathname));if(!f.startsWith(root+path.sep)){r.writeHead(403);return r.end()}
   fs.readFile(f,(e,b)=>{if(e){r.writeHead(404);return r.end()}r.setHeader('Content-Type',TYPE[path.extname(f)]||'application/octet-stream');r.end(b)})});
 let bad=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)bad++};
