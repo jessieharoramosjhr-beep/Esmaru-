@@ -402,6 +402,13 @@
 | [qa/light-in-shade/before-night.jpg](../../../qa/light-in-shade/before-night.jpg) | 15050 |
 | [qa/light-in-shade/before-shade.jpg](../../../qa/light-in-shade/before-shade.jpg) | 35353 |
 | [qa/light-in-shade/flame.jpg](../../../qa/light-in-shade/flame.jpg) | 23778 |
+| [qa/light-in-shade/group-dusk.jpg](../../../qa/light-in-shade/group-dusk.jpg) | 42454 |
+| [qa/light-in-shade/group-fire.jpg](../../../qa/light-in-shade/group-fire.jpg) | 30911 |
+| [qa/light-in-shade/group-night.jpg](../../../qa/light-in-shade/group-night.jpg) | 18593 |
+| [qa/light-in-shade/group-room.jpg](../../../qa/light-in-shade/group-room.jpg) | 20479 |
+| [qa/light-in-shade/group-sun.jpg](../../../qa/light-in-shade/group-sun.jpg) | 46642 |
+| [qa/light-in-shade/group-tree.jpg](../../../qa/light-in-shade/group-tree.jpg) | 31907 |
+| [qa/light-in-shade/group-wall.jpg](../../../qa/light-in-shade/group-wall.jpg) | 41858 |
 | [qa/light-in-shade/night.jpg](../../../qa/light-in-shade/night.jpg) | 15197 |
 | [qa/light-in-shade/shade.jpg](../../../qa/light-in-shade/shade.jpg) | 36030 |
 | [qa/lisuna-body/0-idle-neutral.png](../../../qa/lisuna-body/0-idle-neutral.png) | 237981 |

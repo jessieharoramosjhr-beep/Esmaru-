@@ -53,7 +53,7 @@ docs/KILL-MEMORY.md,docs,9614,e496ead6b11f1578c6ed470074ee6376f6cbf538
 docs/LANDING-CRAWL.md,docs,33271,50ca585146706933f627f0bc422e87a85396807d
 docs/LANGUAGE-CHECKERS.md,docs,11548,c81f5f24061addfc8fdcf7ff295b6a62ad6f116c
 docs/LEADS-LOOK.md,docs,11712,b8848ab25403b5c98b94b4bd2a2da0ecd3b6d660
-docs/LIGHT-IN-SHADE.md,docs,10880,f59b905f3b42c68ec4a3cd59e5a778f1a446e5fd
+docs/LIGHT-IN-SHADE.md,docs,11959,8d3bd44e5a03f6b42f6f9d494385f5d092e75911
 docs/LIGHT.md,docs,14145,e9807055badcc019d27c83a8d4b87a03a87318a6
 docs/LISUNA-BODY-MEMORY.md,docs,11046,aaf44fb47cea2f2bed3250c4fc564a5efa28a5fa
 docs/LISUNA-BODY.md,docs,6518,8ca1f5aee6b54c534ce5b32740bc50e95a25ae23
@@ -342,7 +342,7 @@ docs/scripts/open/feet-to-the-sea/Esmaru_Feet_to_the_Sea_Playable_Scene_and_Voic
 docs/scripts/open/feet-to-the-sea/README.md,docs/scripts,2123,4e901b5aced46cf3e3af7cf7e29f11bdd2ebf900
 docs/scripts/open/feet-to-the-sea/dialogue.md,docs/scripts,7783,72f982d2e3aa3fa864899e24525ce169600d0d3a
 docs/scripts/open/feet-to-the-sea/elevenlabs.md,docs/scripts,20027,e3009bd3ecbe07b3c1c11c8b29bbc7ee59b9065c
-docs/unfinished-work.md,docs,28195,1ed6dd5e3156e187f518d22e3de20e87ec479587
+docs/unfinished-work.md,docs,28187,1cd878eb725291fa6f346b2e49401e0e5757a0e0
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
 game/audio/READ-ME.txt,game/audio,680,71571d15471c92dc8662b088adc783691a3705e8
 game/audio/amb/MANIFEST.json,game/audio/amb,17279,48549f1831865352721cb38a1ab4a3ccdf040efb
@@ -1607,6 +1607,13 @@ qa/light-in-shade/before-flame.jpg,qa,24052,753cd87c80fc8db594ac3bb443c73c6423e5
 qa/light-in-shade/before-night.jpg,qa,15050,92c958c138ff9a33a9d6125f6b9fc698d62ba7b2
 qa/light-in-shade/before-shade.jpg,qa,35353,c631e79b91db5de3c78968684c06ade16f6522c9
 qa/light-in-shade/flame.jpg,qa,23778,c16d20e8c566e9cc148e9b1debd969e60dc1f080
+qa/light-in-shade/group-dusk.jpg,qa,42454,8c0e4dafb6a07c9a6a682ccf69bd4490f40fe6dc
+qa/light-in-shade/group-fire.jpg,qa,30911,e66162c28846907f54d724a12c7dfb9676edb45f
+qa/light-in-shade/group-night.jpg,qa,18593,9fbedf40091b45910fd9faaa14ab1f94a5888598
+qa/light-in-shade/group-room.jpg,qa,20479,54fa7155d0b04b811d433e083868b093de4ec41e
+qa/light-in-shade/group-sun.jpg,qa,46642,45bff4b894b65d394c710674a2059ab79970ed98
+qa/light-in-shade/group-tree.jpg,qa,31907,250d06c0847de1b4c6596353715ea2ed9d247de2
+qa/light-in-shade/group-wall.jpg,qa,41858,3db0a7a2a69879a4122440e38cecc2a7061611c8
 qa/light-in-shade/night.jpg,qa,15197,c2abb52b8630118ac91b81919eb4fc92c6108811
 qa/light-in-shade/shade.jpg,qa,36030,d544879c661e71c1643fe7de35e6269040ce1b23
 qa/lisuna-body/0-idle-neutral.png,qa,237981,e676fe0dace2feee1f1b61cba5a398bd35aa66cb

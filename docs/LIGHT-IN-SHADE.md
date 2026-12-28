@@ -124,3 +124,11 @@ Make the folder first. The game starts once and then waits for small command fil
 [S] Sources and [G] design choices are in [LIGHT.md](LIGHT.md#light--shade-and-night-28-december-2026). The isolated WebGL test holds pose and sky still and checks that the top is brighter than the underside, creases stay dark and the lamp does not shine through an opaque blocker or house wall. Run `CHROME=/usr/bin/chromium node tests/light-in-shade.cjs`. Neither a phone nor the physical controller has been tried.
 
 **2026-12-28 04:43 UTC** · gameplay/light-53 from f6130f1 · Before and after portraits and measurements in handoff. Recompiled nine materials with no GL error. Capturing group shots next, then running regressions one at a time. Visual review still needed.
+
+### Three people in the same light
+
+The live tool placed Mateo, Lisuna and Mira Vale in the same frame. They use the founder, Lisuna and Mira character records. The line follows the slope, so their feet and heads are at different heights. These low-resolution frames check the direction and colour of light. A branch obscures part of the tree shot and the wall shot catches direct sunlight. A clearer wall-shadow comparison and close photographs for art review are still needed.
+
+[Sun](../qa/light-in-shade/group-sun.jpg) · [Trees](../qa/light-in-shade/group-tree.jpg) · [Outside the house](../qa/light-in-shade/group-wall.jpg) · [Inside](../qa/light-in-shade/group-room.jpg) · [Dusk](../qa/light-in-shade/group-dusk.jpg) · [Night](../qa/light-in-shade/group-night.jpg) · [Firelight](../qa/light-in-shade/group-fire.jpg)
+
+**2026-12-28 04:49 UTC** · gameplay/light-53 from 6ae6fc5 · Captured seven group views in Chromium with no GL error. Wall is lit, tree partly obscured. Serial controller tests starting with true-light shade. Review portraits and test results next.
