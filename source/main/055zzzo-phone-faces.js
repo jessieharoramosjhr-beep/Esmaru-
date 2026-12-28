@@ -1,33 +1,86 @@
-/* PHONEFACE16 · close faces on phones (Jessie, 20 Dec: "fix the scary iPhone faces").
-   What was wrong: phone mode (051, S.phone1202) builds every person at crowd detail .48. At that detail the head uses
-   the lowest face mesh (lod 3 in 010's head build), which drops the eye and mouth shapes. Up close, at Lisuna's supper,
-   the guests then showed white slits and dots for eyes. Desktop builds people within 7 m at 1.3 (011 huPick, tier 0).
-   What this does: on phones, the nearest few people inside tier 0 (closer than 7 m, at most CLOSE_MAX a frame) are
-   built at 1.3 like desktop, through 051's own HU.singleActorDetail hatch. Everyone further away keeps the .48 crowd
-   mesh. While a close body is being built (one build a frame, HU.builds), the crowd mesh stands in, so nobody blinks
-   out. 051's mesh budget (36 meshes, 40 MB) still trims the cache, so memory stays bounded.
-   Frame rules: no allocations per frame (a counter reset in flushHumans), no new shaders, no change off the phone. */
+/* PHONEFACE16 · how finely somebody is made on a phone (Jessie, 20 Dec: "fix the scary iPhone faces"; 28 Dec: "I can't
+   even play the first supper without it like glitching out ... you can't even move the camera without it like taking like
+   4 seconds").
+   20 Dec: phone mode (051, S.phone1202) builds every person at crowd detail .48. At that detail the head uses the lowest
+   face mesh (lod 3 in 010's head build), which drops the eye and mouth shapes. Up close, at Lisuna's supper, the guests then
+   showed white slits and dots for eyes. So people within 7 m were built at 1.3, as on a desktop (011 huPick, tier 0).
+   28 Dec: 1.3 is 110,000 to 137,000 points, 7 to 9 MB and a quarter to a third of a second each. In Ralena's memory of the raid
+   nine people without a model of their own stand about; every one was made that finely, however far off, 70 MB where 051 allows
+   40, so in every picture each one threw somebody else out, and all nine were built again: three seconds a picture
+   (docs/PERFORMANCE.md). And whoever stood nearer than 3.2 m (tier 3, 010) had been left out: the closest face was the crudest.
+   What this does: on phones the detail follows how many picture points a metre of somebody takes up.
+     CLOSE 1.3 for a face that fills the picture; MID .9, the same body, face, eyes and mouth on a third of the triangles, for
+     anybody one can make out; FAR .48, the crowd body, beyond that.
+   In play one new body a picture, a plainer one standing in until then, so nobody blinks out. In a scene (031 c117DrawActors)
+   the first one a picture is made as finely as it is wanted, the others start plain and get finer one a picture; whoever is
+   already finer than needed stays as they are.
+   api.ahead(list): people a scene is about to need, made one at a time beforehand, while the lens is still.
+   Frame rules: no new shaders, no change off the phone; a few short keys a person a picture. */
 (function () {
   'use strict';
-  const CLOSE = 1.3, CLOSE_MAX = 6;
+  const CLOSE = 1.3, MID = .9, FAR = .48, CLOSE_MAX = 6;
   const on = () => S.phone1202 === true;
-  let n = 0;
+  const api = HH.phoneFaces16 = { CLOSE, MID, FAR, CLOSE_MAX, close: 420, mid: 80, only: 0, waiting: 0, made: 0, ms: 0, worst: 0, err: null };
+  let n = 0, px = 0, casting = false;
+  /* picture points to a metre at that distance, for the sharpest picture this screen can have, so that the changing sharpness (055zzc) never changes who is made how. A long lens counts like coming closer */
+  const size = (x, y, z) => { const f = Math.hypot(mVP[1], mVP[5], mVP[9]) || 1.4, d = Math.hypot(x - camEx, y + 1 - camEy, z - camEz); return innerHeight * Math.min(window.devicePixelRatio || 1, 1.5) * .5 * f / Math.max(.3, d); };
+  const wants = p => p > api.close ? CLOSE : p > api.mid ? MID : FAR;
+  function has(l, dn, age, ok, eff) { const b = HU.res; HU.res = l; try { return HU.cache.has(huKey(dn, age, ok, eff)); } finally { HU.res = b; } }
+  /* ---------- people in play: 007, 010 and the others ask huPick, then draw with what it says ---------- */
+  let seen = null;
+  { const h0 = humanDraw; humanDraw = function (e) { seen = e; try { return h0.apply(this, arguments); } finally { seen = null; } };
+    const c0 = cannibalDraw; cannibalDraw = function (e) { seen = e; try { return c0.apply(this, arguments); } finally { seen = null; } }; }
   const pick0 = huPick;
   huPick = function (dn, age, ok, eff, tier) {
-    if (!on() || tier !== 0 || HU.singleActorDetail > 0 || n >= CLOSE_MAX) return pick0.apply(this, arguments);
-    n++;
-    const base = HU.res; HU.res = CLOSE; let ready;
-    try { ready = HU.cache.has(huKey(dn, age, ok, eff)); } finally { HU.res = base; }
-    if (ready || HU.builds < 1) { if (!ready) HU.builds++; HU.skipE = false; return CLOSE; }
+    if (!on() || tier !== 0 && tier !== 3 || HU.singleActorDetail > 0) return pick0.apply(this, arguments);
+    let want = seen ? wants(size(seen.x, seen.y, seen.z)) : MID; if (want === FAR) want = MID;   /* inside 7 m a face is a face */
+    if (want === CLOSE && n >= CLOSE_MAX) want = MID;
+    HU.skipE = false; n++;
+    if (has(want, dn, age, ok, eff)) return want;
+    if (want === MID && has(CLOSE, dn, age, ok, eff)) return CLOSE;
+    if (HU.builds < 1) { HU.builds++; return want; }
+    if (want === CLOSE && has(MID, dn, age, ok, eff)) return MID;
     return pick0.apply(this, arguments);
   };
+  /* ---------- people in a scene ---------- */
+  { const a0 = c117DrawActors; c117DrawActors = function () { const was = casting; casting = on(); try { return a0.apply(this, arguments); } finally { casting = was; } }; }
+  HH.on('drawHumanMesh:before', function (dn, age, ok, eff, x, y, z) { px = casting ? size(x, y, z) : 0; }, { id: 'drawHumanMesh@phonefaces16', owner: 'claudeB', order: 899996 });
+  function inScene(dn, age, ok, eff) {
+    if (api.only) return api.only; const want = wants(px); if (has(want, dn, age, ok, eff)) return want;
+    if (want < CLOSE && has(CLOSE, dn, age, ok, eff)) return CLOSE; if (want < MID && has(MID, dn, age, ok, eff)) return MID;
+    if (HU.builds < 1) { HU.builds++; return want; }
+    return want > MID && has(MID, dn, age, ok, eff) ? MID : FAR;
+  }
   const mesh0 = meshFor;
-  meshFor = function () {
-    if (!on() || HU.res !== CLOSE || HU.singleActorDetail > 0) return mesh0.apply(this, arguments);
-    HU.singleActorDetail = CLOSE;
+  meshFor = function (dn, age, ok, eff) {
+    if (!on() || HU.singleActorDetail > 0) return mesh0.apply(this, arguments);
+    let l = HU.res; if (l === CLOSE && casting && px > 0) l = HU.measure16 ? MID : inScene(dn, age, ok, eff); else if (HU.measure16 && l > MID) l = MID;   /* only their measures are wanted (055zzzzzzx): the plainer body has the same ones */
+    if (l !== CLOSE && l !== MID && !(casting && l === FAR)) return mesh0.apply(this, arguments);
+    HU.singleActorDetail = l;
     try { return mesh0.apply(this, arguments); } finally { HU.singleActorDetail = 0; }
   };
   const flush0 = flushHumans;
   flushHumans = function () { try { return flush0.apply(this, arguments); } finally { n = 0; } };
-  HH.phoneFaces16 = { CLOSE, CLOSE_MAX, closeKeys: () => [...HU.cache.keys()].filter(k => k.includes(':' + CLOSE + ':')).length };
+  /* ---------- people a scene is about to need ----------
+     One at a time, at least a second apart, in a picture in which nobody else is made and the lens has been still for a moment;
+     after five seconds of a lens that never rests, all the same. */
+  const Q = []; let last = 0, still = 0, ey = 0, ep = 0;
+  api.ahead = list => { if (on()) for (const q of list) if (q && q.dna) Q.push(q); api.waiting = Q.length; return Q.length; };
+  api.forget = () => { Q.length = api.waiting = 0; };
+  api.next = () => {   /* true: one was made */
+    while (Q.length) {
+      const q = Q.shift(), l = q.detail || MID; api.waiting = Q.length; if (q.when && !q.when()) continue; if (has(l, q.dna, q.age, q.ok || 'everyday', q.eff || null)) continue;
+      const t = performance.now(), ab = gl.getParameter(gl.ARRAY_BUFFER_BINDING), was = HU.res, one = HU.singleActorDetail; HU.res = l; HU.singleActorDetail = l;
+      try { if (q.measures && HH.unseen16) HH.unseen16.measure(q.dna, q.age, q.ok || 'everyday', q.eff || null); else meshFor(q.dna, q.age, q.ok || 'everyday', q.eff || null); } catch (x) { api.err = String(x && x.message || x); }
+      finally { HU.res = was; HU.singleActorDetail = one; gl.bindBuffer(gl.ARRAY_BUFFER, ab); }
+      const ms = performance.now() - t; api.made++; api.ms += ms; api.worst = Math.max(api.worst, ms); return true;
+    }
+    return false;
+  };
+  HH.on('render:before', function () {
+    if (!Q.length) return; const t = performance.now(), moved = Math.abs(mVP[0] - ey) + Math.abs(mVP[9] - ep) > .004; ey = mVP[0]; ep = mVP[9]; still = moved ? 0 : still + 1;
+    if (t - last < 1000 || HU.builds > 0 || still < 3 && t - last < 5000) return; if (!last) { last = t - 700; return; }
+    if (api.next()) { HU.builds++; last = performance.now(); }
+  }, { id: 'render@phonefaces16', owner: 'claudeB', order: 8, stage: 'render#light116' });
+  api.closeKeys = () => [...HU.cache.keys()].filter(k => k.includes(':' + CLOSE + ':') || k.includes(':' + MID + ':')).length;
 })();

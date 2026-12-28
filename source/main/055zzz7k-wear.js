@@ -338,7 +338,7 @@ ${'\n#define step(a,b) 1.\n'}float bz=uBlood*smoothstep(.4,.9,h)*(1.-smoothstep(
       try { const p = api.setOf(dn, age ?? 30, ok, plan); if (!p || p.slug === 'mateo' && typeof MATEO16 !== 'undefined' || p.slug === 'lisuna') return; const d = Math.hypot(x - camEx, z - camEz); if (d > api.range() * 1.9) return; const e = api.take(p.set, p.slug, d, dn.face16 ? dn : null); if (e && e.state === 1 && d < api.range()) { dress = e; cur = dn; bare = null; } } catch (q) { fail('before', q); }
     }, { id: 'drawHumanMesh@wear16-first', owner: 'claudeB', order: 899998 });
     HH.on('drawHumanMesh:before', function () {
-      if (!dress) return; if (!taken) { cur = dress = null; return; } const u = HU.prog && HU.prog.u; body = taken; if (!api.under(dress, body)) body = null; if (u && u.uGarb16) { gl.useProgram(HU.prog.p); gl.uniform1f(u.uGarb16, 2); }
+      if (!dress) return; if (!taken) { cur = dress = null; return; } const u = HU.prog && HU.prog.u; body = taken; if (!api.under(dress, body)) body = null; if (u && u.uGarb16) { gl.useProgram(HU.prog.p); gl.uniform1f(u.uGarb16, 2); HU.now16 = HU.over16 = cur; }
     }, { id: 'drawHumanMesh@wear16', owner: 'claudeB', order: 900002 });
     HH.on('drawHumanMesh:after', function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
       const e = dress, b = body, E = taken; dress = body = null; cur = null; if (b) api.back(b); if (!e || !dn) return; let R = people.get(dn); if (!R) people.set(dn, R = fresh()); if ((R.n++ & 15) === 0) { R.wet = rd('uBathWet'); R.dirt = rd('uDirt'); R.blood = rd('uBlood'); }

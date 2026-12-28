@@ -555,7 +555,10 @@ HH.ralenaMemory=(()=>{
       }catch(e){error=e.message}
       finally{pending.delete(i)}
     }
-    function warm(){scout();prime();load(0);load(1)}
+    /* Her people, made while the table still talks: until 28 Dec 2026 a phone made all nine of them again in every picture of the raid (055zzzo, docs/PERFORMANCE.md). First whoever is seen first */
+    const near=()=>!closed;
+    function meet(){const A=HH.phoneFaces16;if(!A||!A.ahead)return;A.ahead([father,raider,sister,brother,...pale].map(p=>({dna:p.dna,age:p.age,when:near})).concat({dna:ralena.dna,age:ralena.age,measures:true,when:near}))}
+    function warm(){scout();prime();load(0);load(1);meet()}
     function silence(){if(source){source.stop();source.disconnect();source=null}}
     function play(){
       silence();

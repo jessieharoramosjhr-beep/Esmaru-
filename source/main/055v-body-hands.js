@@ -267,26 +267,26 @@ const BHANDS = { on: true, built: 0, failed: 0, err: null, st: new Map(), lastPr
       return { cx: clamp((s ? -1 : 1) * mx, -.01 * K, .01 * K), cz: clamp(mz, -.01 * K, .01 * K), rx: clamp(ax, .013 * K, .028 * K), rz: clamp(az, .018 * K, .036 * K) }; });
     /* every triangle of the old hand goes (no draw call uses a range inside a body mesh: they all draw 0..n). One that crosses the cut
        is drawn in to the wrist, just inside the new hand, and bends with it: the arm used to end in a torn edge there */
-    const outV = [], SH = B.foreShare(.006); let cut = 0;
+    const outV = new Float32Array(n * 16), SH = B.foreShare(.006); let cut = 0, w0 = 0;   /* what is kept goes straight into place; only the new hands are gathered in a list (28 Dec 2026) */
     for (let t = 0; t + 2 < n; t += 3) {
       const low = (keep[t] === 2) + (keep[t + 1] === 2) + (keep[t + 2] === 2);
       if (low === 3) { cut++; continue; }
       for (let i = t; i < t + 3; i++) {
-        const j = i * 16; if (keep[i] !== 2) { for (let q = 0; q < 16; q++) outV.push(V[j + q]); continue; }
+        const j = i * 16; if (keep[i] !== 2) { for (let q = 0; q < 16; q++) outV[w0++] = V[j + q]; continue; }
         const b = Math.floor(V[j + 9] + .02), s = b === 20 || b === 21 || b >= 41 ? 1 : 0, h = s ? 21 : 19, w = WR[s], mx = s ? -w.cx : w.cx, dx = V[j] + O[b][0] - O[h][0] - mx, dz = V[j + 2] + O[b][2] - O[h][2] - w.cz, k = Math.min(1, .93 / (Math.hypot(dx / w.rx, dz / w.rz) || 1));
-        outV.push(mx + dx * k, .006 * K, w.cz + dz * k); for (let q = 3; q < 9; q++) outV.push(V[j + q]); outV.push(h, h - 1, SH, V[j + 12], O[h][0] - O[h - 1][0], O[h][1] - O[h - 1][1], O[h][2] - O[h - 1][2]);
+        outV[w0++] = mx + dx * k; outV[w0++] = .006 * K; outV[w0++] = w.cz + dz * k; for (let q = 3; q < 9; q++) outV[w0++] = V[j + q]; outV[w0++] = h; outV[w0++] = h - 1; outV[w0++] = SH; outV[w0++] = V[j + 12]; outV[w0++] = O[h][0] - O[h - 1][0]; outV[w0++] = O[h][1] - O[h - 1][1]; outV[w0++] = O[h][2] - O[h - 1][2];
       }
     }
     /* a kept vertex blended toward a finger bone keeps only its own bone, or the new fingers would drag it */
-    for (let o = 0; o < outV.length; o += 16) { const b2 = Math.floor(outV[o + 10] + .02); if (b2 >= 26 && b2 <= 55 && outV[o + 11] > 0) { outV[o + 10] = Math.floor(outV[o + 9] + .02); outV[o + 11] = 0; } }
-    const N = (HU.res || 1) >= 1.2 ? 8 : (HU.res || 1) >= .8 ? 6 : 5;
+    for (let o = 0; o < w0; o += 16) { const b2 = Math.floor(outV[o + 10] + .02); if (b2 >= 26 && b2 <= 55 && outV[o + 11] > 0) { outV[o + 10] = Math.floor(outV[o + 9] + .02); outV[o + 11] = 0; } }
+    const N = (HU.res || 1) >= 1.2 ? 8 : (HU.res || 1) >= .8 ? 6 : 5, hands = [];
     for (let s = 0; s < 2; s++) {
       const c = col[s], sk = [c[0] / c[3], c[1] / c[3], c[2] / c[3]], T = tones(sk);
       let mc = 0, best = -1; for (const [k, v] of mcs[s]) if (v > best) { best = v; mc = k; }
       const wr = WR[s], a = arm[s]; wr.col = a[3] ? [a[0] / a[3], a[1] / a[3], a[2] / a[3]] : sk;
-      if (!sculpted(outV, O, D, s, T, mc, wr, N, B.sexOf(dn))) buildHand(outV, O, D, s, T, mc, wr, N);
+      if (!sculpted(hands, O, D, s, T, mc, wr, N, B.sexOf(dn))) buildHand(hands, O, D, s, T, mc, wr, N);
     }
-    r.v = new Float32Array(outV); r.n = outV.length / 16; r.bhands1216 = { cut, n0: n, n: r.n }; B.built++; B.info = r.bhands1216; B.n0 = (B.n0 || 0) + n; B.n1 = (B.n1 || 0) + r.n;
+    const all = new Float32Array(w0 + hands.length); all.set(outV.subarray(0, w0)); all.set(hands, w0); r.v = all; r.n = all.length / 16; r.bhands1216 = { cut, n0: n, n: r.n }; B.built++; B.info = r.bhands1216; B.n0 = (B.n0 || 0) + n; B.n1 = (B.n1 || 0) + r.n;
   }
   HH.on('buildHuman:filter', function (r, dn, age, ok) { try { rebuild(r, dn); } catch (e) { fail(e); } return r; }, { id: 'buildHuman@bodyhands1216', owner: 'claudeA', order: 950000 });
 

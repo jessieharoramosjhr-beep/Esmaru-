@@ -35,9 +35,13 @@ HH.warm16 = (() => {
     if (now - t0 > LIMIT) return end('time');
     /* the shaders first: they are being built beside the game, and a picture that needs one would have to stop and wait for it */
     const left = typeof SHADE16 !== 'undefined' && SHADE16.on ? SHADE16.left() : 0;
-    if (side < 0) { if (left && now - t0 < 8000) { line(dark, .5 * (1 - left / Math.max(left, W.shaders))); return false; } side = 0; turn = tries = quiet = 0; W.waited = Math.round(now - t0); }
+    const dress = ms => typeof GARB16 !== 'undefined' && GARB16.hurry ? GARB16.hurry(ms, 14) : 0;
+    if (side < 0) { if (left && now - t0 < 8000) { dress(40); line(dark, .5 * (1 - left / Math.max(left, W.shaders))); return false; } side = 0; turn = tries = quiet = 0; W.waited = Math.round(now - t0); }
     /* the ground too: every piece still waiting, and the one rebuild the game does when things have settled (010), which came two seconds into play */
     if (!W.settled) { W.settled = true; HH.settle16?.(); W.ground = dirtyChunks.size; } while (dirtyChunks.size && performance.now() - now < 90) if (!processDirty(1)) break;
+    /* and whoever is near is dressed: their clothes are cut to them here (GARB16), 1 to 4 seconds for a whole table. In play that took a few
+       thousandths a picture, and until it was done the clothes they had before showed in patches on the new bodies (28 Dec) */
+    { const n = dress(70); if (n) { W.dressed = Math.max(W.dressed || 0, n); line(dark, .5 + .5 * side / SIDES); return false; } }
     const m0 = made(); looking = true; try { HU.builds = 0; buildBudget(); render(); } catch (e) { W.err = String(e && e.message || e); } finally { looking = false; }
     const n = made() - m0, ms = performance.now() - now; W.shots++; W.made += n || 0; if (ms > W.long) W.long = Math.round(ms);
     quiet = n > 0 || dirtyChunks.size && side === SIDES - 1 ? 0 : quiet + 1; line(dark, .5 + .5 * (side + Math.min(1, ++tries / 6)) / SIDES);

@@ -766,6 +766,8 @@ const GARB16 = (() => {
     try { while (performance.now() < until) if (job.g.next().done) { job = null; break; } } catch (x) { api.err = String(x && x.stack || x).slice(0, 500); if (job) { job.e.state = -1; job.e.body = null; } job = null; } api.worst = Math.max(api.worst, performance.now() - t);
   }
   api.tick = () => { frame++; clock = performance.now(); work(); };   /* the lab has no frame of the game's own */
+  /* behind a dark (WARM16, 055zzzzzzz): whoever is within so many metres and not dressed yet, with ms to do something about it. Says how many still wait */
+  api.hurry = (ms, within) => { if (!api.usable()) return 0; clock = performance.now(); let n = 0; for (const e of skins.values()) if (e.d < within && (e.state === 0 || e.state > 1)) { n++; if (e.state === 0) start(e); } if (n && ms) work(ms); return n; };
   /* until everything asked for is there (tests, the lab) */
   api.finish = () => { let n = 0; while (n++ < 4000 && [...skins.values()].some(e => e.state === 0 || e.state === 2)) work(); return api.last; };
   if (typeof HH !== 'undefined' && typeof huProg === 'function') {
@@ -798,7 +800,7 @@ const GARB16 = (() => {
       isw117Draw = function (dn) { if (kids !== dn || !dn || bare) return w0.apply(this, arguments); bare = true;
         try { return w0.apply(this, arguments); } finally { bare = false; for (let i = 0; i < back.length; i += 2) { const st = back[i]; st.g16sim = st.sim16; st.sim16 = back[i + 1]; st.pieces = st.g16of; } back.length = 0; } }; }
     const take0 = PEOPLE16.take, drop0 = PEOPLE16.drop; PEOPLE16.take = function () { return taken = take0.apply(this, arguments) || null; }; PEOPLE16.drop = function () { taken = null; return drop0.apply(this, arguments); };
-    HH.on('drawHumanMesh:before', function () { taken = null; mine = null; kids = null; }, { id: 'drawHumanMesh@garb16-first', owner: 'claudeB', order: 899999 });
+    HH.on('drawHumanMesh:before', function () { taken = null; mine = null; kids = null; HU.now16 = HU.over16 = null; }, { id: 'drawHumanMesh@garb16-first', owner: 'claudeB', order: 899999 });
     HH.on('drawHumanMesh:before', function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
       const u = HU.prog && HU.prog.u; if (!u || !u.uGarb16) return; let hide = 0;
       /* a dress sewn for someone (055zzz7b) is all they wear: the old clothes and the old skirt go, whatever the cloth settings say. The Pale keep their old
@@ -807,7 +809,7 @@ const GARB16 = (() => {
       try { if (dn && !no && api.usable() && !(opts && opts.pale && !sewn && !dn.storyWear16)) { const look = lookOf(dn, age); if (look) {
         const d = Math.hypot(x - camEx, z - camEz), f = m ? m.name : null, own_ = !m && (() => { const q = PEOPLEHAIR16.fileOf(dn, age); return !!q && PEOPLE16.own.has(q); })(), e = own_ ? null : (q => !m || !m.pb ? q : q && q.state === 1 ? m.garb = q : m.garb && m.garb.vb ? m.garb : q)(ask(m ? (sewn ? 'sewn:' : 'model:') + f + (m.cut || '') : keyOf(dn, age), dn, look, f, d));
         if (e && e.state === 1 && d < reach() * 1.15) { mine = e; own.set(dn, e); hide = m ? 2 : 1; if (m) under(e); if (look.age < 18) kids = dn; } } } } catch (q) { mine = null; hide = 0; api.err = 'before ' + String(q && q.stack || q).slice(0, 300); }
-      gl.useProgram(HU.prog.p); gl.uniform1f(u.uGarb16, hide);
+      gl.useProgram(HU.prog.p); gl.uniform1f(u.uGarb16, hide); HU.now16 = dn; HU.over16 = hide > 1 ? dn : null;   /* nothing of the old body shows: 055zzzzzzx need not send it */
     }, { id: 'drawHumanMesh@garb16', owner: 'claudeB', order: 900001 });
     /* while a scene is still behind its first dark (055zzz7b), whoever is near gets dressed there, where a pause is not seen; that dark ends by itself after nine seconds */
     if (PEOPLE16.ready) { const r0 = PEOPLE16.ready; PEOPLE16.ready = function () { if (!r0.apply(this, arguments)) return false; if (!api.usable() || !document.getElementById('arriving16')) return true; clock = performance.now(); let wait = false; for (const e of skins.values()) if (e.d < 9 && (e.state === 0 || e.state > 1)) { wait = true; if (e.state === 0) start(e); } if (wait) work(60); return !wait; }; }
