@@ -52,6 +52,7 @@ if (require.main === module) require('./wild-arrivals.cjs').then(async ({ page, 
     /* who was asked for and not drawn in a picture because nothing of theirs was ready: how many pictures long, and how far off they were */
     const wait = new Map(), in0 = B.instead; B.instead = function (dn) { const r = in0.apply(this, arguments); if (r === -1) { const w = wait.get(dn.uid) || [0, 0, 99]; if (w[1] !== W.frame) { w[1] = W.frame; w[0]++; } const e = folk().find(e => uid(e) === dn.uid); if (e) w[2] = Math.min(w[2], +Math.hypot(e.x - P.x, e.z - P.z).toFixed(1)); wait.set(dn.uid, w); } return r; };
     const waits = () => { const l = [...wait.values()].map(w => [w[0], w[2]]).sort((a, b) => b[0] - a[0]); wait.clear(); return l; };
+    F('()=>{window.__die16=death63;death63=()=>{}}')();   /* he is put down along the way: a fall or the sea on it would end the game, and behind that screen the island is drawn every fourth picture only */
     try {
       /* the most people within twelve metres of one another */
       const L = folk(); let mid = null, most = 0; for (const e of L) { const n = L.filter(o => Math.hypot(o.x - e.x, o.z - e.z) < 12).length; if (n > most) { most = n; mid = e; } } out.near = most; out.at = mid.v.name; for (const e of L) if (e._lod !== undefined) e._lod = e._lod;
@@ -67,7 +68,7 @@ if (require.main === module) require('./wild-arrivals.cjs').then(async ({ page, 
       /* 4: at once where it has to be */
       { const e = L[0], dn = Object.assign({}, F('e=>dnaOf(e)')(e), { _v: 99001 }), m = F('(dn)=>{const o=HU.singleActorDetail;HU.singleActorDetail=1.3;try{return meshFor(dn,30,"everyday",null)}finally{HU.singleActorDetail=o}}')(dn); out.whole = !!(m && m.n > 100); }
       out.state = B.state();
-    } catch (e) { out.threw = String(e && e.stack || e).slice(0, 500); } finally { B.instead = in0; blind(false); [P.x, P.y, P.z, P.yaw, P.pitch] = keep; performance.now = pn; window.requestAnimationFrame = raf; for (const f of q) raf(f); }
+    } catch (e) { out.threw = String(e && e.stack || e).slice(0, 500); } finally { F('()=>{death63=window.__die16}')(); B.instead = in0; blind(false); [P.x, P.y, P.z, P.yaw, P.pitch] = keep; performance.now = pn; window.requestAnimationFrame = raf; for (const f of q) raf(f); }
     function HH_(x) { try { return F(x); } catch (_) { return null; } }
     return out; });
   for (const k of Object.keys(r)) if (k.startsWith('pic_')) { fs.writeFileSync(path.join(QA, k.slice(4) + '.jpg'), Buffer.from(r[k].split(',')[1], 'base64')); delete r[k]; }
