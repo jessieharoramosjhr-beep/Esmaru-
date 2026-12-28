@@ -415,6 +415,13 @@ function mbPaint(dn,c,i,P,J,g,t){const x=P[i*3],y=P[i*3+1],z=P[i*3+2];const pc=d
     if(g===4||g===5)k=Math.max(k,Math.abs(Math.sin(t*22+u))>.9?1:0);if(k)c=mix3(c,pc,.82)}
   if(g===8||g===9){const d=g===9?1:mhS(.55,.95,t);c=mix3(c,[.3,.24,.17],.6*d)}if(g===6&&t>1.2)c=mix3(c,[.25,.12,.1],.5);return c}
 /* ---------- build ---------- */
+/* who lies next to whom in the body's net: worked out once for each level of detail and kept, where it used to be worked out anew for every garment of every body (28 Dec 2026, work sheet 58).
+   rs, rl: every point's neighbours, each once, in the order in which the triangles name them. cs, ct, cv: every point's corners: which triangle, and the other two points of it. The order is the one the sums below always had, so
+   the bodies are the same to the last figure */
+function mbNet(lod){const K=MB.net||(MB.net=[]);if(K[lod])return K[lod];const n=MB.n,X=MB.idx,[r0,rn]=MB.R['b'+lod],cs=new Uint32Array(n+1);for(let t=r0;t<r0+rn;t++)cs[X[t]+1]++;for(let i=0;i<n;i++)cs[i+1]+=cs[i];
+  const at=cs.slice(),ct=new Uint32Array(rn),cv=new Uint16Array(rn*2),L=[];for(let t=r0,q=0;t<r0+rn;t+=3,q++){const a=X[t],b=X[t+1],c=X[t+2];let k=at[a]++;ct[k]=q;cv[k*2]=b;cv[k*2+1]=c;k=at[b]++;ct[k]=q;cv[k*2]=a;cv[k*2+1]=c;k=at[c]++;ct[k]=q;cv[k*2]=b;cv[k*2+1]=a}
+  const rs=new Uint32Array(n+1),R=[];for(let t=r0;t<r0+rn;t+=3){const a=X[t],b=X[t+1],c=X[t+2];for(const[u,v]of[[a,b],[b,c],[c,a],[b,a],[c,b],[a,c]]){const l=L[u]||(L[u]=[]);if(!l.includes(v))l.push(v)}}for(let i=0;i<n;i++){if(L[i])for(const v of L[i])R.push(v);rs[i+1]=R.length}
+  return K[lod]={rs,rl:Uint16Array.from(R),cs,ct,cv,tris:rn/3}}
 function mhbBuild(M,D,dn,age,out,skin,kid){const S=mhbShape(dn,age);if(!S)return false;const res=HU.res||1;const lod=res>=1.3?0:res>=.9?1:res>=.55?2:3;const RG=MB.R['b'+lod];
   const s=D.mbS||.1,zc=D.mbZ||0,f=S.foot;const O=restOrigins(D);const P=S.P,N=S.N,n=MB.n;const J=S.J;
   /* world rest positions: MakeHuman turned to face -z, x mirrored, feet on the ground */
@@ -439,44 +446,46 @@ function mhbBuild(M,D,dn,age,out,skin,kid){const S=mhbShape(dn,age);if(!S)return
   /* v105 claudeB: skin well inside a shirt, tunic or dress is never drawn, so it is smoothed before the cloth is lifted off it:
      nipples, navel and ribs no longer print through the cloth. Edges (neck, cuffs, hems) keep the real body. */
   {const kt=GA.findIndex(q=>q.k==='top'||q.k==='island-hide');if(kt>=0){const F=FV[kt];const deep=new Uint8Array(n);let c=0;for(let i=0;i<n;i++){const g=MB.gc[i];if((g===0||g===1)&&F[i]>.05){deep[i]=1;c++}}
-    if(c>50){const nb=new Map();for(let t=RG[0];t<RG[0]+RG[1];t+=3){const a=MB.idx[t],b=MB.idx[t+1],cc=MB.idx[t+2];for(const[u,v]of[[a,b],[b,cc],[cc,a],[b,a],[cc,b],[a,cc]]){if(!deep[u])continue;let L=nb.get(u);if(!L){L=[];nb.set(u,L)}if(!L.includes(v))L.push(v)}}
-      const T=new Float32Array(W);for(let r=0;r<10;r++){for(const[u,L]of nb){let x=0,y=0,z=0;for(const v of L){x+=W[v*3];y+=W[v*3+1];z+=W[v*3+2]}const m=L.length;T[u*3]=W[u*3]*.5+x/m*.5;T[u*3+1]=W[u*3+1]*.5+y/m*.5;T[u*3+2]=W[u*3+2]*.5+z/m*.5}
-        for(const[u]of nb){W[u*3]=T[u*3];W[u*3+1]=T[u*3+1];W[u*3+2]=T[u*3+2]}}}}}
-  const start=M.v.length/10;const VX=[];const put=(i,p,nn,c,b)=>{VX.push(i);hpush(M,[p[0]-O[b][0],p[1]-O[b][1],p[2]-O[b][2]],nn,c,b)};
+    if(c>50){const {rs,rl}=mbNet(lod),who=new Uint16Array(n);let w=0;for(let i=0;i<n;i++)if(deep[i]&&rs[i+1]>rs[i])who[w++]=i;
+      const T=new Float32Array(W);for(let r=0;r<10;r++){for(let q=0;q<w;q++){const u=who[q],o=u*3,k0=rs[u],k1=rs[u+1],m=k1-k0;let x=0,y=0,z=0;for(let k=k0;k<k1;k++){const v=rl[k]*3;x+=W[v];y+=W[v+1];z+=W[v+2]}T[o]=W[o]*.5+x/m*.5;T[o+1]=W[o+1]*.5+y/m*.5;T[o+2]=W[o+2]*.5+z/m*.5}
+        for(let q=0;q<w;q++){const o=who[q]*3;W[o]=T[o];W[o+1]=T[o+1];W[o+2]=T[o+2]}}}}}
+  const start=M.v.length/10;const VX=[],MV=M.v,OB=new Float64Array(33);for(let b=0;b<11;b++)if(O[b]){OB[b*3]=O[b][0];OB[b*3+1]=O[b][1];OB[b*3+2]=O[b][2]}
+  const put=(i,x,y,z,nx,ny,nz,r,g,l,b)=>{VX.push(i);const o=MV.length,q=b*3;MV[o]=x-OB[q];MV[o+1]=y-OB[q+1];MV[o+2]=z-OB[q+2];MV[o+3]=nx;MV[o+4]=ny;MV[o+5]=nz;MV[o+6]=r;MV[o+7]=g;MV[o+8]=l;MV[o+9]=b};
   /* skin, except where a garment fully covers it (a sliver stays under every hem) */
   for(let t=RG[0];t<RG[0]+RG[1];t+=3){const a=MB.idx[t],b=MB.idx[t+1],c=MB.idx[t+2];const cl=lod>=2?0:.012;if(cov[a]>cl&&cov[b]>cl&&cov[c]>cl)continue;
-    for(const i of[a,b,c])put(i,[W[i*3],W[i*3+1],W[i*3+2]],[WN[i*3],WN[i*3+1],WN[i*3+2]],col[i],BN[i])}
+    for(let j=0;j<3;j++){const i=j===0?a:j===1?b:c,o=i*3,q=col[i];put(i,W[o],W[o+1],W[o+2],WN[o],WN[o+1],WN[o+2],q[0],q[1],q[2],BN[i])}}
   HMB.skin=[start,M.v.length/10];HMB.mats=[[start,M.v.length/10,0]];
   /* garments hang over the body instead of painting it: smoothed (no navel, ribs or nipples), never inside the skin */
   const smoothG=(m,off,it,pre)=>{const GP=new Float32Array(n*3);for(let i=0;i<n;i++){GP[i*3]=W[i*3]+WN[i*3]*off;GP[i*3+1]=W[i*3+1]+WN[i*3+1]*off;GP[i*3+2]=W[i*3+2]+WN[i*3+2]*off}const G0=pre?new Float32Array(GP):null;if(pre)pre(GP);if(!it)return GP;
     /* v105 claudeB: where the hang (drape, toe box) lifted the cloth, that is a floor: smoothing may round it off but not
-       shrink-wrap the cloth back into the hollows. Points the hang left alone (a nipple, a knuckle of toe) still smooth away. */let D0=null;if(pre){D0=new Float32Array(GP);for(let i=0;i<n;i++){if(Math.hypot(GP[i*3]-G0[i*3],GP[i*3+1]-G0[i*3+1],GP[i*3+2]-G0[i*3+2])<.001){D0[i*3]=NaN}}}
-    const nb=new Map();const edge=new Uint8Array(n);for(let t=RG[0];t<RG[0]+RG[1];t+=3){const a=MB.idx[t],b=MB.idx[t+1],c=MB.idx[t+2];const inA=m[a]&&m[b]&&m[c];for(const[u,v]of[[a,b],[b,c],[c,a],[b,a],[c,b],[a,c]]){if(!m[u])continue;if(!inA||!m[v]){edge[u]=1;continue}let L=nb.get(u);if(!L){L=[];nb.set(u,L)}if(!L.includes(v))L.push(v)}}
-    const T2=new Float32Array(GP);for(let r=0;r<it;r++){for(const[u,L]of nb){if(edge[u])continue;let x=0,y=0,z=0;for(const v of L){x+=GP[v*3];y+=GP[v*3+1];z+=GP[v*3+2]}const c=L.length;T2[u*3]=GP[u*3]*.4+x/c*.6;T2[u*3+1]=GP[u*3+1]*.4+y/c*.6;T2[u*3+2]=GP[u*3+2]*.4+z/c*.6}
-      for(const[u]of nb){if(edge[u])continue;const dx=T2[u*3]-W[u*3],dy=T2[u*3+1]-W[u*3+1],dz=T2[u*3+2]-W[u*3+2];const d=dx*WN[u*3]+dy*WN[u*3+1]+dz*WN[u*3+2];const g0=MB.gc[u];const lo=g0===0||g0===1?Math.min(off*.9,-.012+off*.5*(1-mhS(.0,.5,WN[u*3+1]*WN[u*3+1]))):off*.9;if(d<lo){T2[u*3]+=WN[u*3]*(lo-d);T2[u*3+1]+=WN[u*3+1]*(lo-d);T2[u*3+2]+=WN[u*3+2]*(lo-d)}if(D0&&D0[u*3]===D0[u*3]){const e=(T2[u*3]-D0[u*3])*WN[u*3]+(T2[u*3+1]-D0[u*3+1])*WN[u*3+1]+(T2[u*3+2]-D0[u*3+2])*WN[u*3+2];if(e<-.0015){const k=-.0015-e;T2[u*3]+=WN[u*3]*k;T2[u*3+1]+=WN[u*3+1]*k;T2[u*3+2]+=WN[u*3+2]*k}}GP[u*3]=T2[u*3];GP[u*3+1]=T2[u*3+1];GP[u*3+2]=T2[u*3+2]}}return GP};
+       shrink-wrap the cloth back into the hollows. Points the hang left alone (a nipple, a knuckle of toe) still smooth away. */let D0=null;if(pre){D0=new Float32Array(GP);for(let i=0;i<n;i++){const x=GP[i*3]-G0[i*3],y=GP[i*3+1]-G0[i*3+1],z=GP[i*3+2]-G0[i*3+2];if(x*x+y*y+z*z<1e-6){D0[i*3]=NaN}}}
+    /* a point of the rim stays where it is; every other one has all its neighbours in the cloth, so its ring is the net's own */const X=MB.idx,{rs,rl}=mbNet(lod),edge=new Uint8Array(n),who=new Uint16Array(n);let w=0;for(let t=RG[0],e=RG[0]+RG[1];t<e;t+=3){const a=X[t],b=X[t+1],c=X[t+2];if(!(m[a]&&m[b]&&m[c]))edge[a]=edge[b]=edge[c]=1}for(let i=0;i<n;i++)if(m[i]&&!edge[i]&&rs[i+1]>rs[i])who[w++]=i;
+    const gcA=MB.gc,T2=new Float32Array(GP);for(let r=0;r<it;r++){for(let q=0;q<w;q++){const u=who[q],o=u*3,k0=rs[u],k1=rs[u+1],c=k1-k0;let x=0,y=0,z=0;for(let k=k0;k<k1;k++){const v=rl[k]*3;x+=GP[v];y+=GP[v+1];z+=GP[v+2]}T2[o]=GP[o]*.4+x/c*.6;T2[o+1]=GP[o+1]*.4+y/c*.6;T2[o+2]=GP[o+2]*.4+z/c*.6}
+      for(let q=0;q<w;q++){const u=who[q],dx=T2[u*3]-W[u*3],dy=T2[u*3+1]-W[u*3+1],dz=T2[u*3+2]-W[u*3+2];const d=dx*WN[u*3]+dy*WN[u*3+1]+dz*WN[u*3+2];const g0=gcA[u];const lo=g0===0||g0===1?Math.min(off*.9,-.012+off*.5*(1-mhS(.0,.5,WN[u*3+1]*WN[u*3+1]))):off*.9;if(d<lo){T2[u*3]+=WN[u*3]*(lo-d);T2[u*3+1]+=WN[u*3+1]*(lo-d);T2[u*3+2]+=WN[u*3+2]*(lo-d)}if(D0&&D0[u*3]===D0[u*3]){const e=(T2[u*3]-D0[u*3])*WN[u*3]+(T2[u*3+1]-D0[u*3+1])*WN[u*3+1]+(T2[u*3+2]-D0[u*3+2])*WN[u*3+2];if(e<-.0015){const k=-.0015-e;T2[u*3]+=WN[u*3]*k;T2[u*3+1]+=WN[u*3+1]*k;T2[u*3+2]+=WN[u*3+2]*k}}GP[u*3]=T2[u*3];GP[u*3+1]=T2[u*3+1];GP[u*3+2]=T2[u*3+2]}}return GP};
   GA.forEach((q,k)=>{const F=FV[k];const m=new Uint8Array(n);for(let i=0;i<n;i++)m[i]=F[i]>0?1:0;const s0=M.v.length/10;const ofs=q.off*[1,1.25,1.7,2.4][lod];
     const it=q.k==='belt'?0:q.k==='top'?({tunic:12,robe:13,surcoat:12,dress:12,gown:12,kirtle:11,vest:10,shirt:10,chemise:11,cotehardie:7}[out.top]??4):q.k==='bot'?(out.bottom==='hose'?4:3):q.k==='shoe'?9:2;/* v105 claudeB: shoes and boots smooth over the toes (one toe box, no bare-foot read); hose no longer cling to every muscle */let GP=smoothG(m,ofs,lod>=2?Math.min(3,it):it,q.k==='top'||q.k==='bot'?G2=>mbDrape(G2,m,W,WN,P,J,q.k==='top'?out.top:out.bottom,!!out.belt,s,f):q.k==='shoe'?G2=>mbToeBox(G2,m,W):null);if(q.k==='top'||q.k==='bot')HMB['_gp_'+q.k]=GP;
     if(q.k==='belt'){const B2=HMB._gp_top||HMB._gp_bot;if(B2){const G2=new Float32Array(B2);const dd=.0035*[1,1.25,1.7,2.4][lod];for(let i=0;i<n;i++){G2[i*3]+=WN[i*3]*dd;G2[i*3+1]+=WN[i*3+1]*dd;G2[i*3+2]+=WN[i*3+2]*dd}GP=G2}}
     /* the garment's own normals, so light shows the cloth and not the muscles under it */const GN=new Float32Array(WN);if(it>1){const A=new Float32Array(n*3);for(let t=RG[0];t<RG[0]+RG[1];t+=3){const a=MB.idx[t]*3,b=MB.idx[t+1]*3,c=MB.idx[t+2]*3;
-      const ux=GP[b]-GP[a],uy=GP[b+1]-GP[a+1],uz=GP[b+2]-GP[a+2],vx=GP[c]-GP[a],vy=GP[c+1]-GP[a+1],vz=GP[c+2]-GP[a+2];const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;for(const k of[a,b,c]){A[k]+=nx;A[k+1]+=ny;A[k+2]+=nz}}
-      for(let i=0;i<n;i++){if(!m[i])continue;let x=A[i*3],y=A[i*3+1],z=A[i*3+2];const l=Math.hypot(x,y,z);if(l<1e-12)continue;x/=l;y/=l;z/=l;if(x*WN[i*3]+y*WN[i*3+1]+z*WN[i*3+2]<0){x=-x;y=-y;z=-z}GN[i*3]=x;GN[i*3+1]=y;GN[i*3+2]=z}}
+      const ux=GP[b]-GP[a],uy=GP[b+1]-GP[a+1],uz=GP[b+2]-GP[a+2],vx=GP[c]-GP[a],vy=GP[c+1]-GP[a+1],vz=GP[c+2]-GP[a+2];const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;A[a]+=nx;A[a+1]+=ny;A[a+2]+=nz;A[b]+=nx;A[b+1]+=ny;A[b+2]+=nz;A[c]+=nx;A[c+1]+=ny;A[c+2]+=nz}
+      for(let i=0;i<n;i++){if(!m[i])continue;let x=A[i*3],y=A[i*3+1],z=A[i*3+2];const l=Math.sqrt(x*x+y*y+z*z);if(l<1e-12)continue;x/=l;y/=l;z/=l;if(x*WN[i*3]+y*WN[i*3+1]+z*WN[i*3+2]<0){x=-x;y=-y;z=-z}GN[i*3]=x;GN[i*3+1]=y;GN[i*3+2]=z}}
     /* v105 claudeB: cloth normals are smoothed over their neighbours: a millimetre of body left under the cloth (nipples, navel,
        ribs, toes) still printed as a hard highlight, which is what read as a bust on men and bare feet in boots. */
-    if(it>1&&q.k!=='belt'){const nb=new Map();for(let t=RG[0];t<RG[0]+RG[1];t+=3){const a=MB.idx[t],b=MB.idx[t+1],c=MB.idx[t+2];if(!(m[a]&&m[b]&&m[c]))continue;for(const[u,v]of[[a,b],[b,c],[c,a]]){let L=nb.get(u);if(!L){L=[];nb.set(u,L)}L.push(v);let L2=nb.get(v);if(!L2){L2=[];nb.set(v,L2)}L2.push(u)}}
-      const T=new Float32Array(GN);for(let r=0;r<6;r++){for(const[u,L]of nb){let x=GN[u*3]*2,y=GN[u*3+1]*2,z=GN[u*3+2]*2;for(const v of L){x+=GN[v*3];y+=GN[v*3+1];z+=GN[v*3+2]}const l=Math.hypot(x,y,z)||1;T[u*3]=x/l;T[u*3+1]=y/l;T[u*3+2]=z/l}for(const[u]of nb){GN[u*3]=T[u*3];GN[u*3+1]=T[u*3+1];GN[u*3+2]=T[u*3+2]}}}
+    if(it>1&&q.k!=='belt'){const X=MB.idx,{cs,ct,cv,tris}=mbNet(lod),inT=new Uint8Array(tris),who=new Uint16Array(n),st=new Uint32Array(n+1),ls=new Uint16Array(tris*6);let w=0,e=0;for(let t=RG[0],j=0;j<tris;t+=3,j++)inT[j]=m[X[t]]&&m[X[t+1]]&&m[X[t+2]]?1:0;
+      for(let u=0;u<n;u++){if(!m[u])continue;const e0=e;for(let k=cs[u];k<cs[u+1];k++)if(inT[ct[k]]){ls[e++]=cv[k*2];ls[e++]=cv[k*2+1]}if(e>e0){st[w]=e0;who[w++]=u;st[w]=e}}
+      const T=new Float32Array(GN);for(let r=0;r<6;r++){for(let q=0;q<w;q++){const o=who[q]*3;let x=GN[o]*2,y=GN[o+1]*2,z=GN[o+2]*2;for(let k=st[q],k1=st[q+1];k<k1;k++){const v=ls[k]*3;x+=GN[v];y+=GN[v+1];z+=GN[v+2]}const l=Math.sqrt(x*x+y*y+z*z)||1;T[o]=x/l;T[o+1]=y/l;T[o+2]=z/l}for(let q=0;q<w;q++){const o=who[q]*3;GN[o]=T[o];GN[o+1]=T[o+1];GN[o+2]=T[o+2]}}}
     const gc=i=>{let c=q.colorAt?q.colorAt(i):q.col;const g=MB.gc[i],t=lt(i),y=P[i*3+1];if(q.vest&&g===0&&WN[i*3+2]<-.35)c=q.acc;
       
       if(q.k==='shoe'){if(g===9&&WN[i*3+1]<-.6)c=sc3(c,.55);if(q.boot&&g===8&&t<.66)c=sc3(c,.82)}
       const v=.97+.05*Math.sin(P[i*3]*31+P[i*3+1]*17)*Math.sin(P[i*3+2]*23);return sc3(c,v)};
     /* a vertex of the garment: its surface point, lifted a little more along the hem (a rolled edge), darker there */
-    const V=(i,f)=>{const h=q.hem;const e=h>0&&f<h?1-Math.max(0,f)/h:0;let ex=ofs*.45*e;if(q.k==='shoe'&&MB.gc[i]===9&&WN[i*3+1]<-.6)ex+=ofs*1.2;
-      return{i,p:[GP[i*3]+WN[i*3]*ex,GP[i*3+1]+WN[i*3+1]*ex,GP[i*3+2]+WN[i*3+2]*ex],n:[GN[i*3],GN[i*3+1],GN[i*3+2]],c:e>0?sc3(gc(i),1-.07*e):gc(i),b:BN[i]}};
+    const VK=new Array(n),V=(i,f)=>{if(VK[i])return VK[i];const h=q.hem;const e=h>0&&f<h?1-Math.max(0,f)/h:0;let ex=ofs*.45*e;if(q.k==='shoe'&&MB.gc[i]===9&&WN[i*3+1]<-.6)ex+=ofs*1.2;
+      return VK[i]={i,p:[GP[i*3]+WN[i*3]*ex,GP[i*3+1]+WN[i*3+1]*ex,GP[i*3+2]+WN[i*3+2]*ex],n:[GN[i*3],GN[i*3+1],GN[i*3+2]],c:e>0?sc3(gc(i),1-.07*e):gc(i),b:BN[i]}};
     const lerp=(A,B,fa,fb)=>{const t=fa/(fa-fb);const L=(x,y)=>[x[0]+(y[0]-x[0])*t,x[1]+(y[1]-x[1])*t,x[2]+(y[2]-x[2])*t];const nn=L(A.n,B.n);const l=Math.hypot(...nn)||1;const keep=fa>0?A:B;
       return{i:keep.i,p:L(A.p,B.p),n:nn.map(v=>v/l),c:sc3(L(A.c,B.c),.93),b:keep.b}};
-    const emit=v=>put(v.i,v.p,v.n,v.c,v.b);
-    for(let t=RG[0];t<RG[0]+RG[1];t+=3){const ids=[MB.idx[t],MB.idx[t+1],MB.idx[t+2]];const f=ids.map(i=>F[i]);if(f[0]<=0&&f[1]<=0&&f[2]<=0)continue;const vs=ids.map((i,j)=>V(i,f[j]));
-      if(f[0]>0&&f[1]>0&&f[2]>0){vs.forEach(emit);continue}
-      /* clip the triangle at the hem line */const poly=[];for(let j=0;j<3;j++){const A=vs[j],B=vs[(j+1)%3],fa=f[j],fb=f[(j+1)%3];if(fa>0)poly.push(A);if((fa>0)!==(fb>0))poly.push(lerp(A,B,fa,fb))}
+    const emit=v=>{const p=v.p,k=v.n,c=v.c;put(v.i,p[0],p[1],p[2],k[0],k[1],k[2],c[0],c[1],c[2],v.b)};
+    for(let t=RG[0];t<RG[0]+RG[1];t+=3){const i0=MB.idx[t],i1=MB.idx[t+1],i2=MB.idx[t+2],f0=F[i0],f1=F[i1],f2=F[i2];if(f0<=0&&f1<=0&&f2<=0)continue;
+      if(f0>0&&f1>0&&f2>0){emit(V(i0,f0));emit(V(i1,f1));emit(V(i2,f2));continue}
+      /* clip the triangle at the hem line */const f=[f0,f1,f2],vs=[V(i0,f0),V(i1,f1),V(i2,f2)],poly=[];for(let j=0;j<3;j++){const A=vs[j],B=vs[(j+1)%3],fa=f[j],fb=f[(j+1)%3];if(fa>0)poly.push(A);if((fa>0)!==(fb>0))poly.push(lerp(A,B,fa,fb))}
       for(let j=1;j+1<poly.length;j++){emit(poly[0]);emit(poly[j]);emit(poly[j+1])}}
     HMB.mats.push([s0,M.v.length/10,(q.k==='shoe'?3:15)+(q.over16?.25:0)]);if(q.k==='top')HMB.topR=[s0,M.v.length/10]});
   /* buttons down the front of open tops, a belt at the waist */

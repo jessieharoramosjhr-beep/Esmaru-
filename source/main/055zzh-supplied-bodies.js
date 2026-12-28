@@ -179,7 +179,7 @@ const SUPPLIED_BODY = (() => {
     }
     return (L.offS = A);
   }
-  let PEND = null;
+  let PEND = null; HH.bodyKeep.push([() => PEND, v => { PEND = v; }]);
   { const _b = mhbBuild; mhbBuild = function (M, D, dn, age, out, skin, kid) {
     const r = _b.apply(this, arguments); PEND = null;
     try {
