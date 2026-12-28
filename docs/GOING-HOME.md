@@ -5,6 +5,15 @@ for both, and begin, make a song to convey the emotion". The song is [LAST-LINE-
 
 **The song waits for Jessie.** Jessie, 28 Dec 2026: "Send me the music for approval before it's pushed to main". Until they have heard it and said yes, nothing on this branch goes to `main`.
 
+## Two Taps
+
+**Task 59 music handoff · 2026-12-28 15:28 UTC** · Jessie asked to give the scene agent the new instrumental from task 57. [Listen to Two Taps](../game/audio/music/night/two-taps.m4a) · [cue metadata](../game/audio/music/night/manifest.json) · [reference implementation and tests in PR 16](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/16). The 52-second AAC is in this branch. Playback on this branch is still up to the scene agent. The earlier cello files and the release hold are unchanged.
+
+- Keep the discovery, two taps on stone, harvest song and time sitting beside her unscored. On the cover and sit routes, arm the cue on the first Get up and play it once when Lisuna walks inland. The [tested example](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/37269190a2996d0bbdf9b0fabaccb523d31ee68c/source/main/055zzzzzzz1-open-air.js#L72-L99) uses the shore survey and the existing music pool. Take just the needed changes into the four-choice scene.
+- Use `NIGHT16.sting('two-taps', { level: .64, rise: .06, fall: .5 })` when music is enabled. Keep both ordinary scores quiet through the walk. Fade the cue on returning to her, muting or changing scenes. Avoid restarting it on load.
+- For a carry or burial route, choose one cue at a time. Keep clear of speech and the wall. The existing `G.song('carry')` uses a different directory and seeks past 68 seconds. Two Taps ends at 52 seconds, so keep it separate from those timed jumps and from `light.m4a`.
+- Check the new playback with the pad on this branch, including music off and save/resume. PR 16 tested covering her on the earlier scene. Jessie’s approval is still needed before any music goes to main.
+
 ## What was chosen, and why
 - **The song keeps its last line** ("The field’s empty. Go home. I’ll bring the light."). It is the line Aulinai never sang, and it is what Lisuna then does: she takes her home and brings the light.
 - **Asha is not angry.** She had a promise that Lisuna would not sing the last line. She hears the voice and knows. "That’s who it’s for. She isn’t coming home." is the most anybody can say, and
