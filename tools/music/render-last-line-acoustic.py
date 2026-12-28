@@ -1,10 +1,6 @@
 #!/usr/bin/env python3
-"""UNFINISHED, handed to Codex on 28 Dec 2026 (work sheet 57). It stops with an error in touch(). What is wrong and what is left:
-docs/LAST-LINE-SONG.md, "Take over here".
-
-The third version of "I'll Bring the Light", the song of The Last Line: the notes of the second (render-last-line.py, which works and made the files
-in the game), played with a real bow, because Jessie said of the second: "It sounds good however the sounds sounds too electronic". When it is
-finished it replaces render-last-line.py.
+"""Acoustic version of I’ll Bring the Light for review. See docs/LAST-LINE-SONG.md.
+Use an explicit scratch output directory to keep the current game recordings intact.
 
     python3 -I tools/music/render-last-line-acoustic.py <samples-dir> <out-dir>      (without an out-dir it writes over the song in the game)
 
@@ -19,9 +15,8 @@ Writes, in game/audio/music/lastline/ (or out-dir):
 and, for listening, <samples-dir>/listen/Ill-Bring-the-Light.mp3 : both parts in one piece.
 
 What it is made of
-  One cello   recorded close and dry, without vibrato (Karoryfer x bigcat, played by Kamila Borowiak, CC0 1.0). Everything
-              here is that cello, its strings and its wood, with a double bass (VSCO 2 CE, CC0 1.0) under the two worst
-              minutes. No flute, harp, horn, choir, drum, gong or hall. The knocks are knuckles on the cello's own body.
+  Lead cello  recorded close and dry, without vibrato (Karoryfer x bigcat, played by Kamila Borowiak, CC0 1.0). Everything
+              heard behind it in the lament, climb and cry comes from VSCO 2 CE (CC0 1.0) string sections and double bass. No flute, harp, horn, choir, drum, gong or hall. The knocks are knuckles on the cello's own body.
   Lisuna      is the lead. It plays at the pitch Jessie's takes sing at (A3 to C4), and it does what a voice does when it
               cries: starts and can't, breaks upward, shakes, sobs, slides down instead of stepping.
   Her screams are not written. They are takes 07c, 07c again and 10 from the beach, both syllables of "Inu", Mom, pitch and loudness measured with
@@ -36,8 +31,8 @@ Deterministic: the same samples give the same files.
 """
 import glob, importlib.util, json, math, os, subprocess, sys, wave, hashlib
 import numpy as np
-from scipy.ndimage import map_coordinates, spline_filter1d
-from scipy.signal import butter, sosfilt, sosfiltfilt, fftconvolve, hilbert
+from scipy.ndimage import map_coordinates, spline_filter1d, uniform_filter1d
+from scipy.signal import butter, sosfilt, sosfiltfilt, oaconvolve, hilbert
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SAMPLES = os.path.abspath(sys.argv[1]); REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -69,8 +64,8 @@ def bow(root, layer, way):
     """One recorded bow stroke, whole: a spline of it, where the bow is on the string, where it leaves, and how far from in tune it is."""
     key = (root, layer, way)
     if key not in _note:
-        x = N.decode(os.path.join(CELLO, 'sus', '%s_%s_%s.wav' % (nname(root), layer, way))).mean(axis=1); w = int(.05 * SR); e = np.sqrt(np.convolve(x * x, np.ones(w) / w, 'same')); mid = np.median(e[int(.3 * SR):int(.7 * len(e))]); on = np.where(e > mid * .55)[0]; lift = int(on[-1]) - int(.05 * SR)
-        w = int(.8 * SR); slow_e = np.sqrt(np.convolve(np.pad(x * x, w // 2, mode='edge'), np.ones(w) / w, 'same'))[w // 2:w // 2 + len(x)]; k = np.ones(len(x)); k[:lift] = np.clip(mid / np.maximum(slow_e[:lift], 1e-9), .5, 2) ** .55; k[lift:] = k[lift - 1]   # only the slow swell of the stroke is half levelled
+        x = N.decode(os.path.join(CELLO, 'sus', '%s_%s_%s.wav' % (nname(root), layer, way))).mean(axis=1); w = int(.05 * SR); e = np.sqrt(np.maximum(0, uniform_filter1d(x * x, w, mode='constant'))); mid = np.median(e[int(.3 * SR):int(.7 * len(e))]); on = np.where(e > mid * .55)[0]; lift = int(on[-1]) - int(.05 * SR)
+        w = int(.8 * SR); slow_e = np.sqrt(np.maximum(0, uniform_filter1d(x * x, w, mode='nearest'))); k = np.ones(len(x)); k[:lift] = np.clip(mid / np.maximum(slow_e[:lift], 1e-9), .5, 2) ** .55; k[lift:] = k[lift - 1]   # only the slow swell of the stroke is half levelled
         f = inst_f(x[int(.5 * SR):max(int(1.6 * SR), int(lift * .8))], hz(root)); fine = 12 * math.log2(np.median(f) / hz(root)); fine = fine if abs(fine) < .2 else .02
         _note[key] = (spline_filter1d(x * k * (.1 / mid)), lift, len(x), fine)
     return _note[key]
@@ -84,7 +79,7 @@ def slow(n, f, seed):
 
 _vib = []
 def vibrato(n, seed):
-    """Somebody's real vibrato: the pitch of notes played by the violinist and the bass player of VSCO 2, in semitones, one unit wide."""
+    """Somebody's real vibrato: the pitch of notes played by the solo violinist of VSCO 2, in semitones, one unit wide."""
     if not _vib:
         V = os.path.join(SAMPLES, 'vsco', 'Strings')
         for f, m in (('Solo Violin/Arco Vib/LLVln_ArcoVib_A3_p.wav', 57), ('Solo Violin/Arco Vib/LLVln_ArcoVib_E4_f.wav', 64), ('Solo Violin/Arco Vib/LLVln_ArcoVib_C5_f.wav', 72), ('Solo Violin/Arco Vib/LLVln_ArcoVib_G4_p.wav', 67), ('Solo Violin/Arco Vib/LLVln_ArcoVib_A4_f.wav', 69), ('Solo Violin/Arco Vib/LLVln_ArcoVib_C4_p.wav', 60)):
@@ -119,9 +114,21 @@ def play(p, d, way, soft=.0, end='lift', seed=0):
     return y
 
 _st = {}
+def short_takes(r, layer):
+    # The library uses both C2_p_1.wav and Eb2_p1.wav. Keep the true quiet
+    # recordings and match the dynamic exactly, including mp versus mf.
+    prefix = os.path.join(CELLO, 'staccato', '%s_%s' % (nname(r), layer))
+    takes = sorted(glob.glob(prefix + '_[0-9].wav') + glob.glob(prefix + '[0-9].wav'))
+    if not takes:
+        raise FileNotFoundError('No short bow takes for ' + prefix)
+    return takes
+
 def touch(m, hard, k):
-    """One short stroke, whole, as recorded (staccato, four takes of each)."""
-    lay = min(LAYERS, key=lambda l: abs(l[1] - hard))[0]; r = near(m); f = sorted(glob.glob(os.path.join(CELLO, 'staccato', '%s_%s_*.wav' % (nname(r), lay)))); key = f[k % len(f)]
+    """One recorded short stroke, rotating through the available takes."""
+    layer = min(LAYERS, key=lambda l: abs(l[1] - hard))[0]
+    r = near(m)
+    takes = short_takes(r, layer)
+    key = takes[k % len(takes)]
     if key not in _st: x = N.decode(key).mean(axis=1); _st[key] = spline_filter1d(x * (.22 / np.abs(x).max()))
     sp = _st[key]; inc = 2 ** ((m - r) / 12); return read(sp, np.arange(int((len(sp) - 2) / inc)) * inc) * 10 ** (-33 * (1 - hard) / 20)
 
@@ -233,11 +240,21 @@ class Desk:
         if y.ndim == 1: y = np.repeat(y[:, None], 2, 1)
         i = int(round(t * SR)); y = y[-i:] if i < 0 else y; i = max(0, i); y = y[:self.n - i]; self.bus[who][i:i + len(y)] += y * g * np.array([math.cos((pan + 1) * math.pi / 4), math.sin((pan + 1) * math.pi / 4)]) * math.sqrt(2)
     def mix(self):
-        R = hut(); out = np.zeros((self.n, 2)); C = lambda x, l, r: np.stack([fftconvolve(x[:, 0], l)[:self.n], fftconvolve(x[:, 1], r)[:self.n]], 1)
+        room = hut()
+        out = np.zeros((self.n, 2))
+        def convolve(x, left, right):
+            return np.stack([oaconvolve(x[:, c], ir)[:self.n] for c, ir in enumerate((left, right))], axis=1)
         for k, x in self.bus.items():
-            if k in self.WOOD: a, b = (wood(q) for q in self.WOOD[k]); x = .42 * x + .80 * C(x, a, b)
-            out += x + C(x, R[:, 0], R[:, 1]) * {'far': .75, 'knock': .5}.get(k, .42)
+            if k in self.WOOD:
+                a, b = (wood(q) for q in self.WOOD[k])
+                x = .70 * x + .50 * convolve(x, a, b)
+            if k == 'friend':
+                # Aulinai sits just to the right. Keep her tone round, her release close.
+                x = .62 * x + .38 * N.filt(x, 'low', 3200)
+            send = {'far': .55, 'friend': .18, 'knock': .28}.get(k, .30)
+            out += x + convolve(x, room[:, 0], room[:, 1]) * send
         return N.filt(out, 'high', 32)
+
 def tune(desk, who, sec, strokes, g=1.0, pan=0.0, body='her'):
     """strokes: one list per bow. (bar, beat, note, beats, hard, {how})"""
     for st in strokes:
@@ -353,8 +370,8 @@ if __name__ == '__main__':
     files['light'] = save(fade(m[cut:], .05, 1.5), os.path.join(OUT, 'light.m4a'), 'I’ll Bring the Light (the last line)')
     marks = {s: round(float(EDGE[START[s] - 1]), 2) for s in START}
     marks.update({'lament5': round(float(at('lament', 5)), 2), 'lament9': round(float(at('lament', 9)), 2)})
-    json.dump({'title': 'I’ll Bring the Light', 'about': 'The song of The Last Line, rendered by tools/music/render-last-line.py. One cello. Starts when Lisuna lifts Aulinai; nothing plays on the beach.',
-               'sources': {'cello': 'https://github.com/sfzinstruments/karoryfer-bigcat.cello (Karoryfer x bigcat, played by Kamila Borowiak, CC0 1.0)', 'vsco': 'https://github.com/sgossner/VSCO-2-CE (double bass, CC0 1.0)', 'cries': 'pitch and loudness of game/audio/voice/lisuna/lisuna_last_07c, 10, 05d and 06, played on the cello'},
+    json.dump({'title': 'I’ll Bring the Light', 'about': 'The song of The Last Line, acoustic arrangement rendered by tools/music/render-last-line-acoustic.py for review.',
+               'sources': {'cello': 'https://github.com/sfzinstruments/karoryfer-bigcat.cello (Karoryfer x bigcat, played by Kamila Borowiak, CC0 1.0)', 'vsco': 'https://github.com/sgossner/VSCO-2-CE (violin vibrato, cello and viola sections, double bass, CC0 1.0)', 'cries': 'pitch and loudness of game/audio/voice/lisuna/lisuna_last_07c, 10, 05d and 06, played on the cello'},
                'sections': marks, 'split': round(SPLIT, 3), 'cues': files, 'samples': {k: N.USED[k] for k in sorted(N.USED)}}, open(os.path.join(OUT, 'manifest.json'), 'w'), indent=1, ensure_ascii=False)
     # to listen to: both parts in one piece, a little louder than the game plays it
     k = 10 ** ((-16.5 - N.lufs(m)) / 20); y = m * k; y *= limiter(y, 10 ** (-1 / 20))[:, None]

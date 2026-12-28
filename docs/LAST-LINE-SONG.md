@@ -10,6 +10,8 @@ Jessie asked to resume the original cello score and keep Two Taps available too.
 
 **2026-12-28 16:25 UTC** · From ca142c9 · Reopened the original cello arrangement. Read the handoff. Fetching the CC0 instruments, then fixing missing quiet strokes and checking the complete render.
 
+**2026-12-28 16:28 UTC** · From b8745e1 · Reread the scene and score instructions. Fixed take lookup for both filenames. All 270 short recordings matched across 68 combinations. First complete mix running, then measure and listen.
+
 ## Take over here
 **What is asked.** The music is right, the sound is not: "It sounds good however the sounds sounds too electronic". So **keep every note, the order of the parts and the silences, and make it sound like a real cello in a real room.** Everything Jessie said before still holds: nothing like the Avatar score, and you feel Lisuna's pain for her best friend.
 
@@ -38,7 +40,7 @@ What caused it: every recorded note was evened out in loudness; the vibrato was 
 - Real sections (VSCO 2 cellos, violas, a solo bass) play under her in the lament, the climb and the scream.
 
 **Next steps**
-1. **Fix the error.** `touch()` looks for quiet short strokes that were never recorded: Eb and Gb in octaves 2, 3 and 4 have only `mf` and `f`. Take the nearest loudness that exists and turn it down.
+1. **Corrected on the cello branch.** [S] The [sample library](https://github.com/sfzinstruments/karoryfer-bigcat.cello/tree/6fd75fbfc1dbb3109bf26220ba1adea46188a18b/Samples/staccato) contains the quiet Eb and Gb takes. Some take numbers follow the dynamic directly, as in `Eb2_p1.wav`. The old pattern required an underscore. Read both spellings at the written dynamic.
 2. Render to a scratch folder and balance it again. The levels in `RIDE` and of the players were set for the old sound. The scream stays the loudest moment, and her cello about 6 dB above what is under it in the lament and the climb.
 3. **Listen to it.** Claude could not. If it still sounds made by a computer, say so to Jessie plainly: the honest next step is then a real cellist playing these notes, not a better script.
 4. Send Jessie one file with the whole song, and wait for their yes.

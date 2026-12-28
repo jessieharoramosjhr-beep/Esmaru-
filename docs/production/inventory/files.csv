@@ -57,7 +57,7 @@ docs/KEILAN-DICTIONARY.md,docs,23167,70a9e3f8b865db1ceff67fd75ed68398da39c37a
 docs/KILL-MEMORY.md,docs,9614,e496ead6b11f1578c6ed470074ee6376f6cbf538
 docs/LANDING-CRAWL.md,docs,33271,50ca585146706933f627f0bc422e87a85396807d
 docs/LANGUAGE-CHECKERS.md,docs,11548,c81f5f24061addfc8fdcf7ff295b6a62ad6f116c
-docs/LAST-LINE-SONG.md,docs,12869,a66a38089bbee141f2f10c29f7d06628d71a9c70
+docs/LAST-LINE-SONG.md,docs,13274,5bb7aa039fc8a1ca6af828c924b0e10a5122278b
 docs/LEADS-LOOK.md,docs,11712,b8848ab25403b5c98b94b4bd2a2da0ecd3b6d660
 docs/LIGHT-IN-SHADE.md,docs,7821,d82f3c09e601722defaeaf0d6ef91c955265b593
 docs/LIGHT.md,docs,10392,465b0b7b5b3e68f2ae0ba7c568a1838120e5e40e
@@ -353,7 +353,7 @@ docs/scripts/open/feet-to-the-sea/Esmaru_Feet_to_the_Sea_Playable_Scene_and_Voic
 docs/scripts/open/feet-to-the-sea/README.md,docs/scripts,2123,4e901b5aced46cf3e3af7cf7e29f11bdd2ebf900
 docs/scripts/open/feet-to-the-sea/dialogue.md,docs/scripts,7783,72f982d2e3aa3fa864899e24525ce169600d0d3a
 docs/scripts/open/feet-to-the-sea/elevenlabs.md,docs/scripts,20027,e3009bd3ecbe07b3c1c11c8b29bbc7ee59b9065c
-docs/unfinished-work.md,docs,51460,45f861a498eeb251dbfc7c89a6ae54af3baa78a4
+docs/unfinished-work.md,docs,51524,c1b5795f5ce7c1d619dc75809734230daf14a9be
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
 game/audio/READ-ME.txt,game/audio,680,71571d15471c92dc8662b088adc783691a3705e8
 game/audio/amb/MANIFEST.json,game/audio/amb,17279,48549f1831865352721cb38a1ab4a3ccdf040efb
@@ -3577,7 +3577,7 @@ tools/music/how-alive.py,tools/music,1874,8065a5fe9742d8655d1ded88b07609b4662898
 tools/music/night-qa/chroma.py,tools/music,1100,4fbb8afb50476f7424b57d5226cee10c67e567ff
 tools/music/night-qa/levels.py,tools/music,1269,81d9befda461b79ae9846618a439b4fbaffec964
 tools/music/night-qa/sheet.py,tools/music,2007,91d131e27735cedd0d3909ff6440cf406058d23f
-tools/music/render-last-line-acoustic.py,tools/music,40645,da07be43f96be694005a41a1e406e049814fe8fb
+tools/music/render-last-line-acoustic.py,tools/music,41001,403d861062abf3f50f798eeec90e1d5ca4d76922
 tools/music/render-last-line.py,tools/music,31654,80e9cbacc1545e11017770e3edf92a985fedb788
 tools/music/render-night.py,tools/music,47255,6623fbb4fe6893438b5d0753cb4ef05ed998c8e1
 tools/music/render-sisters.cjs,tools/music,7536,f2ac25f67dceb2b76fd2b9259eca570b8eb176fb

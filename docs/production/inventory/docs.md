@@ -49,7 +49,7 @@
 | [docs/KILL-MEMORY.md](../../KILL-MEMORY.md) | 9614 |
 | [docs/LANDING-CRAWL.md](../../LANDING-CRAWL.md) | 33271 |
 | [docs/LANGUAGE-CHECKERS.md](../../LANGUAGE-CHECKERS.md) | 11548 |
-| [docs/LAST-LINE-SONG.md](../../LAST-LINE-SONG.md) | 12869 |
+| [docs/LAST-LINE-SONG.md](../../LAST-LINE-SONG.md) | 13274 |
 | [docs/LEADS-LOOK.md](../../LEADS-LOOK.md) | 11712 |
 | [docs/LIGHT-IN-SHADE.md](../../LIGHT-IN-SHADE.md) | 7821 |
 | [docs/LIGHT.md](../../LIGHT.md) | 10392 |
@@ -103,4 +103,4 @@
 | [docs/WOUNDS.md](../../WOUNDS.md) | 15179 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 51460 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 51524 |
