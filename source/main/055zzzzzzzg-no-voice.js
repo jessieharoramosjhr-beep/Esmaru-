@@ -7,7 +7,7 @@
                    "the sounds sounds too electronic", so no effect is put on her voice. They are pieces of Jessie's own recordings of Lisuna in which there is breath and no tone (CUT). What she
                    whispers anyway she still whispers. Her whistle is as loud as ever: a whistle needs no voice.
      her hand      goes to her throat when it hurts, and now and then by itself.
-     who hears it  Asha at the spring ("Who were you shouting at?" ... "The sea."), or, if the village stood at the wall that day, she does the talking for both of them; Dara at the fold.
+     who hears it  Asha at the spring ("Who were you calling?" ... "The sea." "Did it answer?"), or, if the village stood at the wall that day, she does the talking for both of them; Dara at the fold.
      the bowl      the first time she comes home that evening her mother is up, with a lamp and a bowl of warm goat's milk with dark honey in it. If she wasn't on the beach you can try to tell her.
                    "Mom..." is all that comes. Her mother looks at the sand on her knees and asks nothing. Then you drink: hold A, three swallows, and each one hurts.
    Research (docs/GOING-HOME.md, "Her voice that evening"): [S] a voice worn out by two hours of loud reading is back to itself in 12 to 18 hours (Hunter and Titze 2009). [S] chacerquén, the dark
@@ -37,7 +37,7 @@ HH.noVoice16 = (() => {
   /* ---------- her hand to her throat, on her own feet (REACH16, as in 055zzzzzzz5) ---------- */
   const NECK = { roll: .55, out: .55, wrist: -.45 }, T = { t: -1, at: 0, next: 0, last: 0 }, v3 = [0, 0, 0]; V.sore = -99;
   const on = (M, b, x, y, z) => { const o = b * 16; v3[0] = M[o + 12] + M[o] * x + M[o + 4] * y + M[o + 8] * z; v3[1] = M[o + 13] + M[o + 1] * x + M[o + 5] * y + M[o + 9] * z; v3[2] = M[o + 14] + M[o + 2] * x + M[o + 6] * y + M[o + 10] * z; return v3; };
-  function throat(dna, k, side) { const w = R.watch(dna).w; if (!w || !w[26 * 0 + 15]) return; on(w, 2, side ? .012 : -.012, -.050, -.118); R.hand(dna, side, v3[0], v3[1], v3[2], k, NECK); R.fingers(dna, side, 'open', 'half', k); }
+  function throat(dna, k, side) { const w = R.watch(dna).w; if (!w || !w[26 * 0 + 15]) return; on(w, 2, side ? .014 : -.014, -.118, -.086); { /* up in front of her and then in: from her own eyes you see it pass */ const e = Math.sin(Math.PI * k) * .17; v3[0] -= w[40] * e; v3[1] += .03 * Math.sin(Math.PI * k); v3[2] -= w[42] * e; } R.hand(dna, side, v3[0], v3[1], v3[2], k, NECK); R.fingers(dna, side, 'open', 'half', k); }
   function walking(me) {
     const t = now(), dt = Math.min(.1, t - T.last); T.last = t; if (me.pose || V.busy) { T.t = -1; return; }
     if (T.t < 0) { if (t - T.at < .5) return; T.at = t; if (!V.gone()) return; if (!T.next) T.next = t + 12; const fast = Math.hypot(P.vx || 0, P.vz || 0) > 2.6; if (t - V.sore < .8 || t > T.next && !fast) { T.t = 0; T.next = t + 42 + 30 * Math.abs(Math.sin(t)); V.touches++; } else return; }
@@ -48,8 +48,8 @@ HH.noVoice16 = (() => {
   /* ---------- who hears it, while they walk (055zzze asks for these) ---------- */
   V.lines = (id, s) => {
     if (!V.gone(s)) return null; const A = (who, text, o) => Object.assign({ who, text }, o);
-    if (id === 'escort') return s.strand === 'home' ? [A('Asha', 'Don’t talk. You’ve nothing left to talk with. I’ll do it for both of us.', { near: 1, id: 'voice' })] : [A('Asha', 'Say that again? I didn’t hear you.', { near: 1 }), A('Asha', 'Your voice is gone. Who were you shouting at?', { near: 1, id: 'voice', ask: { key: 'voice', label: 'Say · “The sea.”', yes: [A('Lisuna', 'The sea.', { low: 1 }), A('Asha', 'And did it answer?', { near: 1 })], no: [A('Asha', 'All right. You walk. I’ll talk.', { near: 1 })] } })];
-    if (id === 'treeline') return [A('Dara', 'You’ve screamed yourself raw. I won’t ask. Hold the lamp up.')];
+    if (id === 'escort') return s.strand === 'home' ? [A('Asha', 'Don’t talk. I’ll talk.', { near: 1 })] : [A('Asha', 'I didn’t hear you. Say it again.', { near: 1 }), A('Asha', 'Your voice is gone. Who were you calling?', { near: 1, ask: { key: 'voice', label: 'Say · “The sea.”', yes: [A('Lisuna', 'The sea.'), A('Asha', 'Did it answer?', { near: 1 })], no: [A('Asha', 'All right. Walk. I’ll talk.', { near: 1 })] } })];
+    if (id === 'treeline') return [A('Dara', 'You’ve no voice left. I won’t ask. Hold the lamp.')];
     return null;
   };
 
@@ -57,13 +57,15 @@ HH.noVoice16 = (() => {
   /* a gánigo: built up by hand without a wheel, so no two sides of it are the same height, rubbed smooth with a pebble while it dried, blackened on one side by the fire it was baked in */
   const lathe = (d, prof, S, f, col, two) => mbGrid(d, S, prof.length - 1, (u, v) => { const a = u * 6.28318, j = Math.min(prof.length - 1, Math.round(v * (prof.length - 1))), p = prof[j], w = 1 + f * (vn82(Math.cos(a) * 1.7 + 3, Math.sin(a) * 1.7 + 5, 2) - .5); return [Math.cos(a) * p[0] * w, p[1] * (1 + f * .8 * (vn82(Math.cos(a) * 1.3 + 9, Math.sin(a) * 1.3, 7) - .5)), Math.sin(a) * p[0] * w]; }, col, two);
   C117_BUILD.ganigo16 = d => {
-    const clay = (u, v, i, j) => { const a = u * 6.28318, soot = ss((vn82(Math.cos(a) * 1.1 + 2, v * 1.6 + Math.sin(a) * 1.1, 11) - .42) / .3), rub = .90 + .16 * vn82(a * 3, v * 26, 4), m = [.33, .185, .115]; return [mix(m[0], .085, soot * .82) * rub, mix(m[1], .062, soot * .82) * rub, mix(m[2], .050, soot * .82) * rub]; };
+    const clay = (u, v, i, j) => { const a = u * 6.28318, soot = cl(ss((Math.cos(a - .9) + .9 * (vn82(Math.cos(a) * 2.1 + 2, v * 2.6 + Math.sin(a) * 2.1, 11) - .5) - .05) / .7) + .35 * ss((.28 - Math.abs(v - .5)) / .1) * vn82(a * 1.3 + 7, v * 3, 3), 0, 1), rub = .88 + .20 * vn82(Math.cos(a) * 9, v * 30 + Math.sin(a) * 9, 4), m = [.215, .118, .072]; return [mix(m[0], .046, soot * .86) * rub, mix(m[1], .034, soot * .86) * rub, mix(m[2], .028, soot * .86) * rub]; };
     lathe(d, [[.004, .000], [.030, .001], [.046, .006], [.062, .017], [.076, .033], [.085, .051], [.089, .068], [.0885, .080], [.0865, .0865], [.0835, .0865], [.0815, .080], [.081, .067], [.077, .050], [.068, .032], [.054, .018], [.036, .011], [.003, .010]].reverse(), 40, .075, clay, true);
   };
+  /* the flat stone by the door that things are put down on: its top is at 0 */
+  C117_BUILD.stepStone16 = d => mbGrid(d, 22, 9, (u, v) => { const a = u * 6.28318, t = v, w = 1 + .16 * Math.sin(a * 2 + .7) + .09 * Math.sin(a * 3 + 2) + .04 * Math.sin(a * 7), r = t < .5 ? t / .5 * .185 : .185 + .045 * Math.sin((t - .5) / .5 * 2.2); return [Math.cos(a) * r * w * 1.12, t < .5 ? .004 * (vn82(Math.cos(a) * t * 9 + 4, Math.sin(a) * t * 9, 5) - 1) - .010 * ss((t - .3) / .2) : -.010 - .26 * ((t - .5) / .5), Math.sin(a) * r * w * .86]; }, (u, v) => { const a = u * 6.28318, n = .55 + .7 * vn82(Math.cos(a) * v * 14 + 3, Math.sin(a) * v * 14, 8), k = v > .62 ? .7 : 1; return [.120 * n * k, .112 * n * k, .104 * n * k]; }, true);
   /* goat's milk, whiter than a cow's, and the honey not quite stirred in */
-  C117_BUILD.milkIn16 = d => { mbGrid(d, 30, 8, (u, v) => { const a = u * 6.28318, r = v; return [Math.cos(a) * r, .0022 * ss((r - .86) / .14) / .08, Math.sin(a) * r]; }, (u, v) => { const a = u * 6.28318, s = ss((Math.sin(a * 1 + v * 7.5) - .55) / .4) * ss((v - .12) / .3) * (1 - ss((v - .72) / .2)); return [mix(.80, .47, s * .7), mix(.765, .33, s * .7), mix(.69, .18, s * .7)]; }, true); };
-  const RAD = [.050, .066, .078, .0815], bowl = { x: 0, y: 0, z: 0, tilt: 0, lv: 1, yaw: 0 };
-  function putBowl() { const l = bowl.lv; c117Put('ganigo16', c117TRS(bowl.x, bowl.y, bowl.z, bowl.yaw, bowl.tilt, 0, 1)); if (l > .02) { const h = mix(.018, .066, l), r = mix(RAD[0], RAD[3], Math.pow(l, .6)) * .985, c = Math.cos(bowl.yaw), n = Math.sin(bowl.yaw), s = Math.sin(bowl.tilt), q = Math.cos(bowl.tilt); /* the milk lies level, whatever the bowl does, and runs to the low side */ const e = -s * .022; c117Put('milkIn16', c117TRS(bowl.x + n * (s * h + e), bowl.y + q * h, bowl.z + c * (s * h + e), bowl.yaw, bowl.tilt * .15, 0, r)); } }
+  C117_BUILD.milkIn16 = d => { mbGrid(d, 30, 8, (u, v) => { const a = u * 6.28318, r = v; return [Math.cos(a) * r, .0022 * ss((r - .86) / .14) / .08, Math.sin(a) * r]; }, (u, v) => { const a = u * 6.28318, s = ss((Math.sin(a * 1 + v * 7.5) - .55) / .4) * ss((v - .12) / .3) * (1 - ss((v - .72) / .2)); return [mix(.60, .36, s * .7), mix(.55, .235, s * .7), mix(.455, .11, s * .7)]; }, true); };
+  const BIG = .80, RAD = [.050, .066, .078, .0815], bowl = { x: 0, y: 0, z: 0, tilt: 0, lv: 1, yaw: 0 };
+  function putBowl() { const l = bowl.lv; c117Put('ganigo16', c117TRS(bowl.x, bowl.y, bowl.z, bowl.yaw, bowl.tilt, 0, BIG)); if (l > .02) { const h = mix(.018, .066, l) * BIG, r = mix(RAD[0], RAD[3], Math.pow(l, .6)) * .985 * BIG, c = Math.cos(bowl.yaw), n = Math.sin(bowl.yaw), s = Math.sin(bowl.tilt), q = Math.cos(bowl.tilt); /* the milk lies level, whatever the bowl does, and runs to the low side */ const e = -s * .022; c117Put('milkIn16', c117TRS(bowl.x + n * (s * h + e), bowl.y + q * h, bowl.z + c * (s * h + e), bowl.yaw, bowl.tilt * .15, 0, r)); } }
 
   const Q = { x: 0, y: 0, z: 0, id: null }; let dir = 0;
   const spot = L => { if (Q.id !== L.start) { const q = HH.birthday16.clearing(L.start); Q.x = q.x; Q.y = q.y; Q.z = q.z; Q.id = L.start; } return Q; };
@@ -80,13 +82,13 @@ HH.noVoice16 = (() => {
     F.open(x); V.busy = true; const s = x.ctx.story, p = s.prep16 || {}, q = spot(x.L), knew = s.strandHeard === 'ralena' || s.strand === 'home', night = x.id === 'night16'; G.live = 'milk'; ACT.length = 0; VO()?.warm?.('after');
     dir = which(q.x, q.z); const dx = Math.sin(dir), dz = Math.cos(dir), m = G.add('Mira Vale', q.x - dx * .40, q.z - dz * .40, 0, { low: 1 }); m.yaw = c117Yaw(dx, dz); m.turn = m.yaw; m.nod = m.nodT = -.34;
     const from = 2.5, end = .44; let walk = 0, came = 0, v = 0, an = 0; C.x = q.x + dx * from; C.z = q.z + dz * from; C.y = gy(C.x, C.z); C.yaw = c117Yaw(-dx, -dz); C.s = 1; for (const k in G.START) slow(k, G.START[k]); for (const k of ['bowl', 'lift', 'thr', 'cheek', 'mouth']) slow(k, 0); G.ME.held = null; slow('nod', -.22); slow('cry', .25); slow('low', 0);
-    lamp.x = q.x + dz * .62 - dx * .10; lamp.z = q.z - dx * .62 - dz * .10; lamp.y = gy(lamp.x, lamp.z); bowl.lv = 1; bowl.tilt = 0;
+    lamp.x = q.x + dz * .74 - dx * .34; lamp.z = q.z - dx * .74 - dz * .34; lamp.y = gy(lamp.x, lamp.z) + .20; bowl.lv = 1; bowl.tilt = 0;
     x.ctx.island.place({ x: C.x, y: C.y + .04, z: C.z }, { x: q.x, z: q.z }); P.x = q.x + dx * end; P.z = q.z + dz * end; G.bare(true); G.black(1, 0); later(.7, () => G.black(0, 2.2));
-    const L = F.LENS, TG = F.TG, my = () => mix(1.42, .98, g('low')), side = dir + Math.PI / 2, near = h => { TG.x = mix(C.x, m.x, h); TG.z = mix(C.z, m.z, h); };
+    const L = F.LENS, TG = F.TG, my = () => mix(1.42, .80, g('low')), side = dir + Math.PI / 2, near = h => { TG.x = mix(C.x, m.x, h); TG.z = mix(C.z, m.z, h); };
     L.mcome = () => { near(.35); TG.y = q.y + .80; return [side, [.35, -.35, .7, -.7, 0, Math.PI, Math.PI + .4, Math.PI - .4, Math.PI + .8, Math.PI - .8], [3.3, 2.8, 4.0], .22, .85, .05]; };
     L.mtwo = () => { near(.5); TG.y = q.y + .74; return [side, [.2, -.2, .5, -.5, Math.PI, Math.PI + .3, Math.PI - .3, .9, -.9, Math.PI + .8, Math.PI - .8], [2.1, 1.8, 2.5], .10, .66, .08]; };
     L.mher = () => { TG.x = C.x; TG.z = C.z; TG.y = C.y + my() - .06; return [dir + Math.PI, [.55, -.55, .85, -.85, 1.15, -1.15, .3, -.3], [1.35, 1.15, 1.6], .02, .52, .06]; };
-    L.mmum = () => { TG.x = m.x; TG.z = m.z; TG.y = m.y + .98; return [dir, [.55, -.55, .85, -.85, 1.15, -1.15, .3, -.3], [1.35, 1.15, 1.6], .04, .52, .06]; };
+    L.mmum = () => { TG.x = m.x; TG.z = m.z; TG.y = m.y + .74; return [dir, [.55, -.55, .85, -.85, 1.15, -1.15, .3, -.3], [1.35, 1.15, 1.6], .04, .52, .06]; };
     L.mbowl = () => { TG.x = bowl.x; TG.z = bowl.z; TG.y = bowl.y + .06; return [side, [.35, -.35, .7, -.7, 0, Math.PI, Math.PI + .5, Math.PI - .5], [1.05, .9, 1.3], .34, .56, .04]; };
     const dna = () => c117Dna('Lisuna').dna, mum = c117Dna('Mira Vale').dna;
     F.show((h, dt) => {
@@ -95,12 +97,12 @@ HH.noVoice16 = (() => {
       const me = dna(), b = g('bowl'), l = ss(g('lift')), wm = R.watch(me).w, c = Math.cos(dir), n = Math.sin(dir);
       /* where the bowl is: in her mother's lap, between them, in her own lap, at her mouth */
       const ax = m.x + dx * .30, az = m.z + dz * .30, bx = C.x - dx * .27, bz = C.z - dz * .27, mx = (m.x + C.x) / 2, mz = (m.z + C.z) / 2, u = ss(cl(b, 0, 1)), w = ss(cl(b - 1, 0, 1)); bowl.x = mix(mix(ax, mx, u), bx, w); bowl.z = mix(mix(az, mz, u), bz, w); bowl.y = q.y + mix(mix(.34, .56, u), .36, w); bowl.yaw = dir; bowl.tilt = 0;
-      if (l > .001 && wm && wm[15]) { on(wm, 2, 0, -.012, -.150); bowl.x = mix(bowl.x, v3[0], l); bowl.z = mix(bowl.z, v3[2], l); bowl.y = mix(bowl.y, v3[1] - .080, l) + .05 * Math.sin(Math.PI * l); bowl.tilt = V.tilt = (.10 + .62 * (1 - bowl.lv * .6)) * ss((l - .55) / .45); }
-      const kM = 1 - ss(cl((b - 1.25) / .5, 0, 1)), kL = ss(cl((b - .62) / .38, 0, 1)), r = .092, hy = bowl.y + .036; if (kM > .01) { R.hand(mum, 0, bowl.x - c * r, hy, bowl.z + n * r, kM, CUP); R.hand(mum, 1, bowl.x + c * r, hy, bowl.z - n * r, kM * (1 - g('cheek')), CUP); R.fingers(mum, 0, 'half', 'half', kM); R.fingers(mum, 1, 'half', 'half', kM); }
+      if (l > .001 && wm && wm[15]) { on(wm, 2, 0, -.012, -.150); bowl.x = mix(bowl.x, v3[0], l); bowl.z = mix(bowl.z, v3[2], l); bowl.y = mix(bowl.y, v3[1] - .066, l) + .05 * Math.sin(Math.PI * l); bowl.tilt = V.tilt = (.10 + .62 * (1 - bowl.lv * .6)) * ss((l - .55) / .45); }
+      const kM = 1 - ss(cl((b - 1.25) / .5, 0, 1)), kL = ss(cl((b - .62) / .38, 0, 1)), r = .076, hy = bowl.y + .030; if (kM > .01) { R.hand(mum, 0, bowl.x - c * r, hy, bowl.z + n * r, kM, CUP); R.hand(mum, 1, bowl.x + c * r, hy, bowl.z - n * r, kM * (1 - g('cheek')), CUP); R.fingers(mum, 0, 'half', 'half', kM); R.fingers(mum, 1, 'half', 'half', kM); }
       if (kL > .01) { R.hand(me, 0, bowl.x + c * r, hy, bowl.z - n * r, kL, CUP); R.hand(me, 1, bowl.x - c * r, hy, bowl.z + n * r, kL * (1 - g('cheek')), CUP); R.fingers(me, 0, 'half', 'half', kL); R.fingers(me, 1, 'half', 'half', kL); }
       if (g('thr') > .01 && kL < .01) throat(me, ss(g('thr')), 1);
       /* her mother's palm against her cheek, and her own hand over it */ if (g('cheek') > .01 && wm && wm[15]) { const k = ss(g('cheek')); on(wm, 2, .098, .030, -.040); R.hand(mum, 0, v3[0], v3[1], v3[2], k, FACEH); R.fingers(mum, 0, 'half', 'open', k); const k2 = ss(cl((g('cheek') - .55) / .45, 0, 1)); if (k2 > 0) { on(wm, 2, .150, .000, -.050); R.hand(me, 1, v3[0], v3[1], v3[2], k2, OVER); } }
-      c117Cast('Lisuna', C.x, C.y, C.z, C.yaw, 'home16me', o); putBowl(); const f = 1 + .05 * Math.sin(G.clock * 9.1) + .04 * Math.sin(G.clock * 23.7); aulin16(lamp.x, lamp.y, lamp.z, .4, 1, f); c117Light(lamp.x, lamp.y + .30, lamp.z, 5.2, WARM, 1.2 * f, false);
+      c117Cast('Lisuna', C.x, C.y, C.z, C.yaw, 'home16me', o); putBowl(); const f = 1 + .05 * Math.sin(G.clock * 9.1) + .04 * Math.sin(G.clock * 23.7); c117Put('stepStone16', c117TRS(lamp.x, lamp.y, lamp.z, dir + .5, 0, 0, 1)); aulin16(lamp.x, lamp.y - .004, lamp.z, .4, 1, f); c117Light(lamp.x, lamp.y + .26, lamp.z, 5.2, WARM, 1.2 * f, false);
     }, Number.isFinite(p.tod) ? p.tod : .642); F.now.amb = 1.0; F.cut('mcome');
     const mumSees = ['', '', 5.4, () => { F.cut('mmum'); m.nodT = -.12; later(1.2, () => { m.nodT = -.50; }); later(3.7, () => { m.nodT = -.10; }); }, 'the sand on her knees'];
     const give = pre => F.run([...pre, ['', '', 4.6, () => { F.cut('mbowl'); to('bowl', 1, 1.3); to('thr', 0, .7); m.nodT = -.26; later(1.7, () => to('bowl', 2, 1.1)); }, 'the bowl']], () => drink(after));

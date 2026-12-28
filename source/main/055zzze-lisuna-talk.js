@@ -355,7 +355,7 @@ HH.lisunaTalk=(()=>{
     const note=(name,kind,text)=>{try{const e=campaignPerson70(name);if(e)remember68(e,kind,text,0)}catch(_){}};
     if(t.asks.why==='yes')note('Asha Wren','lisunaTalk','Lisuna lied to me about the path under the fold.');
     if(t.asks.aulinai==='yes')note('Asha Wren','lisunaTalk2','Lisuna asked me if Aulinai is still herself. I made her promise about the last line.');
-    if(t.asks.voice)note('Asha Wren','lisunaTalk5',t.asks.voice==='yes'?'Lisuna had no voice left. She said she had been shouting at the sea.':'Lisuna had no voice left. She wouldn’t say who she’d been shouting at.');
+    if(t.asks.voice)note('Asha Wren','lisunaTalk5',t.asks.voice==='yes'?'Lisuna had no voice left. She said she had been calling the sea.':'Lisuna had no voice left. She wouldn’t say who she had been calling.');
     if(t.asks.sang==='yes')note('Asha Wren','lisunaTalk4','Lisuna sang Aulinai the last line. She told me on the way home.');
     if(t.asks.wall)note('Asha Wren','lisunaTalk3','Lisuna kept looking up at Oren’s wall on the walk home.');
     try{event71('lisunaTalk',{asks:{...t.asks},cuts:t.cuts,dropped:t.dropped.length,heard:t.heard})}catch(_){}
