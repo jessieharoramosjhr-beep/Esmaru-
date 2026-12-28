@@ -76,9 +76,12 @@ module.exports={STORY:{home:{...TOLD},alone:{fold:'kept',warning:'silent'},shore
   async shore(X){
     const{G,J,press,wait,shot,stick,ok,st,said}=X,k=KIT(X);await k.kneel(false);
     /* a ledge under a cliff has no sand to dig in: there it is not one of the ways, or she would look for a place for ever (island 83948794) */
-    if(!await J('!!HH.goingHome16.sands(HH.lastLine16.spot)')){let nav=[];for(let i=0;i<160&&!nav.some(t=>/Take her home/.test(t));i++){nav=(await said())[2];if(nav.some(t=>/Take her home/.test(t)))break;if(nav.length){await wait(450);await press(pad.A);await wait(200)}else await J('(HH.lastLine16.acted.step(4),1)');await wait(60)}await shot('shore-0-only-rock');ok(nav.length===3&&!nav.some(t=>/Bury/.test(t)),'only rock here, and burying her is not offered: '+nav.join(' | '));return}
+    if(!await J('!!HH.goingHome16.sands(HH.lastLine16.spot)')){let nav=[];for(let i=0;i<160&&!nav.some(t=>/Take her home/.test(t));i++){nav=(await said())[2];if(nav.some(t=>/Take her home/.test(t)))break;if(nav.length){await wait(450);await press(pad.A);await wait(200)}else await J('(HH.lastLine16.acted.step(4),1)');await wait(60)}for(let i=0;i<80&&!await J('!HH.warm16||!HH.warm16.on||!!HH.warm16.last');i++)await wait(250);await wait(1600);await shot('shore-0-only-rock');ok(nav.length===3&&!nav.some(t=>/Bury/.test(t)),'only rock here, and burying her is not offered: '+nav.join(' | '));return}
     await k.go('shore');
-    let q=await k.until(q=>q.live==='dig','looking for a place',60000);for(let i=0;i<70;i++){q=await st();if(q.key==='Here')break;await G('(P.yaw+=.5,P.pitch=-.6,1)');if(i%4===3){await stick(-.8);await wait(600);await stick(0)}await wait(180)}
+    let q=await k.until(q=>q.live==='dig','looking for a place',60000);
+    /* she looks toward the nearest sand as she sets off; when it is some way along the shore she walks there */
+    const far=await J("(()=>{const a=HH.goingHome16.sands(HH.lastLine16.spot),d=Math.hypot(a.x-P.x,a.z-P.z),w=Math.atan2(-(a.x-P.x),-(a.z-P.z))-P.yaw;return[a.x,a.z,d,Math.abs(Math.atan2(Math.sin(w),Math.cos(w)))]})()");if(far[2]>2.2){ok(far[3]<.5,'she sets off looking toward the sand, '+far[2].toFixed(1)+' m off');const d=await k.face(far[0],far[1],1.2,30000);console.log('     walked to '+d.toFixed(1)+' m from it')}
+    for(let i=0;i<70;i++){q=await st();if(q.key==='Here')break;await G('(P.yaw+=.5,P.pitch=-.6,1)');if(i%4===3){await stick(-.8);await wait(600);await stick(0)}await wait(180)}
     ok(q.key==='Here','a place on the black sand');await shot('shore-1-here');await press(pad.A);await wait(300);
     for(let i=0;i<70;i++){await press(pad.A);await wait(60);const d=await J('[HH.goingHome16.dug,HH.goingHome16.live]');if(i===7)await shot('shore-2-by-hand',1);if(i===15)await shot('shore-3-deeper',1);if(d[1]==='lay')break}
     const n=await J("(HH.lastLine16.args.ctx.story.home16||{}).dug");ok(n>17,'dug by hand: '+n+' times, because the sand runs back in');
