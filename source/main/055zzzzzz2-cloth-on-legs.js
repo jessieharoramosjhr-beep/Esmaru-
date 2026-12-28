@@ -24,9 +24,11 @@ vec3 jointAt(float id){${tex ? 'return texture2D(uBoneTex,vec2(.875,(floor(id+.5
 float legCos(vec3 H,vec3 K){vec3 d=H-K;return d.y/max(length(d),.001);}
 /* how far along f the leg stands out past this point of the cloth, at the cloth's own height */
 float legOut(vec3 q,vec3 L,float r,vec2 f){vec2 d=L.xz-q.xz;float e=abs(d.x*f.y-d.y*f.x);return dot(d,f)+(e<r?sqrt(r*r-e*e):(r-e)*1.25);}
+/* the same for a foot, which is wider across than the gap between two columns of the cloth: flat for w each side of its middle */
+float footOut(vec3 q,vec3 L,float r,vec2 f,float w){vec2 d=L.xz-q.xz;float e=max(0.,abs(d.x*f.y-d.y*f.x)-w);return dot(d,f)+(e<r?sqrt(r*r-e*e):(r-e)*1.25);}
 /* cloth of length h from the waist, pulled tight to a point E out and D down, and hanging straight from there: how far out, how far down */
 vec2 hold16(float h,float E,float D){if(E<=0.)return vec2(0.,h);float L=max(length(vec2(E,D)),.04);return h<L?vec2(E,D)*(h/L):vec2(E-(h-L)*.16,D+(h-L)*.985);}
-vec2 legHold(vec2 best,vec3 q,float wy,vec3 H,vec3 K,vec3 A,vec2 f,float sc,float gap){
+vec2 legHold(vec2 best,vec3 q,float wy,vec3 H,vec3 K,vec3 A,vec2 f,float sc,float gap,vec2 fw){
   vec4 R=uLegR*sc+gap;float c=clamp(legCos(H,K),0.,1.),h=max(wy-q.y,.02*sc),u=clamp((H.y-q.y)/max(H.y-K.y,.02),0.,1.),v=clamp((K.y-q.y)/max(K.y-A.y,.02),0.,1.);
   /* the leg at the cloth's own height */
   float t=q.y>K.y?legOut(q,mix(H,K,u),u<.5?mix(uLegH.w*sc+gap,R.x,u*2.):mix(R.x,R.y,u*2.-1.),f):legOut(q,mix(K,A,v),mix(mix(R.y,R.z,min(v*3.,1.)),R.w,max(0.,v*1.5-.5)),f);
@@ -34,12 +36,17 @@ vec2 legHold(vec2 best,vec3 q,float wy,vec3 H,vec3 K,vec3 A,vec2 f,float sc,floa
   /* pulled over the knee, and over the heel behind */
   vec2 g=hold16(h,legOut(q,K,R.y,f),wy-K.y-(R.y+.02*sc)*(1.-c));if(g.x>best.x)best=g;
   g=hold16(h,legOut(q,A,R.w+.045*sc*(1.-clamp(legCos(K,A),0.,1.)),f),wy-A.y);if(g.x>best.x)best=g;
+  /* the foot (28 Dec): the heel stands 5.5 cm behind the ankle and the toes 12 cm before it, square to the shin, flat across (footOut), so a heel kicked up in a run lifts the back
+     of a long hem and a foot swung forward the front, instead of coming through it */
+  vec3 s=normalize(A-K),F3=vec3(fw.x,0.,fw.y),ft=F3*(-s.y)+vec3(0.,dot(s,F3),0.);
+  vec3 P3=A-ft*(.055*sc)+s*(.04*sc);g=hold16(h,footOut(q,P3,.04*sc+gap,f,.04*sc),wy-P3.y);if(g.x>best.x)best=g;
+  P3=A+ft*(.12*sc)+s*(.05*sc);g=hold16(h,footOut(q,P3,.042*sc+gap,f,.04*sc),wy-P3.y);if(g.x>best.x)best=g;
   return best;}
 `;
   const BEFORE = A0 + 'float cl16=aB-floor(aB+.02),hang16=0.;if(bn<.5&&cl16>.012&&uLegR.x>0.)hang16=smoothstep(.55,.8,normalize(M1[1].xyz).y);';   /* only while the hips are upright: lying down keeps the old hold */
   const AFTER = A1 + 'if(hang16>0.){float sc=length(M1[0].xyz),fs=aPos.z<uLegH.z?-1.:1.,wy=M1[3].y+.09*sc;vec2 f=normalize(M1[2].xz)*fs,o=vec2(aPos.x/uLegH.x,(aPos.z-uLegH.z)/uLegH.y);' +
     'float gap=(.008+clamp(length(o)-1.,0.,.5)*.05)*sc;vec2 h16=vec2(0.,max(wy-wp.y,0.));' +
-    'h16=legHold(h16,wp.xyz,wy,jointAt(7.),jointAt(8.),jointAt(22.),f,sc,gap);h16=legHold(h16,wp.xyz,wy,jointAt(9.),jointAt(10.),jointAt(24.),f,sc,gap);' +
+    'vec2 fw16=-normalize(M1[2].xz);h16=legHold(h16,wp.xyz,wy,jointAt(7.),jointAt(8.),jointAt(22.),f,sc,gap,fw16);h16=legHold(h16,wp.xyz,wy,jointAt(9.),jointAt(10.),jointAt(24.),f,sc,gap,fw16);' +
     'float k=hang16*smoothstep(-.03,.03,-aPos.y);if(h16.x>0.){wp.xz+=f*h16.x*k;wp.y+=(wy-h16.y-wp.y)*k;push16=h16.x*k/max(sc,.001);}}';
 
   function patch(vs) {

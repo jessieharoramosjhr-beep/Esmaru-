@@ -19,7 +19,7 @@ it's unfinished. Just put it onto the side branch with instructions for another 
 | "Make the movements extremly natural" / "The movements should also have realism" | The bar for every body, camera and cloth that moves. Checklist in section 6 |
 | "Research physics, gravity, anatomy" | Written: `docs/BODY-PHYSICS.md`. Used by the walk, the stand, the strokes and the wading (27 Dec) |
 | "do better for them, like, idling, because I feel like their arms are always just, like, sticking up, and that looks weird" | **Live, 1.14.14.** Section 2 |
-| "start on the walking and running animations" | **Live, 1.14.14.** Left over: Lina Fen's crouch, the old man's tunic like a shelf, a boot heel through a long dress. Section 3 |
+| "start on the walking and running animations" | **Live, 1.14.14.** The old man's tunic shelf and the boot heel through a long dress fixed on the branch (28 Dec); Lina Fen's crouch not reproduced, asked of Jessie. Section 3 |
 | "do the mission camera at the same time" / "for now, only apply it to, like, the scenes on the missions" | Playable first version. Section 4 |
 | "when I start the game, it starts as Mateo again" | Main cause live on `main`. Second cause fixed here. Section 5 |
 | "the hands are like black" | Likely cause found and closed in 1.14.16, not confirmed by Jessie. Section 5 |
@@ -65,7 +65,9 @@ braking steps, no two steps the same, a limp on the hurt leg, leaning into a pus
 (0 m/s in rows "walk", "sprint", "the man you may also play"); on the sheet `qa/stride/stride.jpg` she stands beside a boulder in the same place for four rows. Not looked into: either the test
 starts her against the rock, or something holds her. **Find out which first.** A stride in a long dress, an old man, a child and Asha with her own model passed: a planted foot moves 0.2 to 0.4 mm a frame.
 
-**Seen on the sheet and still wrong:** the long dress shows the boot heel through the hem when running.
+**The boot heel through the long dress, fixed 28 Dec** (`055zzzzzz2`, `footOut` in `legHold`): the heel and the toes now hold the cloth, flat across so they cannot slip between two columns of points. Filmed in the running game from both sides. **Still seen:** now and then a thin pale line down the side of the running dress; it shows with this shader off and with the waist fix off, so it was there before, cause not found. Details: `docs/MOVEMENT.md`, "Cloth on the legs".
+
+**Lina Fen "too low", not reproduced 28 Dec.** In the running game (seed 7) she stands right on level ground and on the raised stone floor of her house: pelvis 75 to 77 cm above her feet, ankles 7 cm up, her stoop as written. The only low readings came while she stepped down off that floor (73 cm), when the body follows the foot down. Where the crouch was seen is not written anywhere; asked of Jessie. Also found: when the same person is drawn twice (a test copy of her), both share one cloth state, so her rush skirt jumps to the other copy; a test artefact, not a game fault.
 
 **The tunic shelf, fixed 28 Dec** (`055zzzzzz2`, `API.waist`): the girths taken on the made body (`011`, `bodyDims`) keep the point furthest from the middle of the body, front or back, and every tube round the waist used it on both sides, so a man with a belly got a back as deep as his belly (the stride test's old man: 24 cm both ways, front 24, back about 11). Now the front and back are measured apart once per person (`WAIST`), the front stays, and the back of the lower torso, pelvis, belts, sashes and skirts comes in (`hTube` wrapped while `buildHuman` runs). Only when the front is deeper; a body deeper behind is left as it was. Before and after, old man, man, woman: `qa/stride/waist-before-after.jpg`. The painter does not load the made body, so it does not show this.
 
