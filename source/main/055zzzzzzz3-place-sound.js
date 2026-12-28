@@ -41,6 +41,8 @@ HH.placeSound16 = (() => {
   function scan(x, y, z) {
     const t0 = performance.now(); A.scans++; X0 = Math.floor(x); Z0 = Math.floor(z); Y0 = cl(Math.floor(y), 2, SY - 3); mark++; A.inRoom = false; A.kind = 'open'; A.enclosed = A.cells = A.vol = A.area = 0; A.holes = A.shut = 0; A.near = 99;
     if (!inIsland(X0, Z0)) return done(t0);
+    /* at the height of a standing head over the floor of the room, whether you stand on the bed, sit or jump: any higher and the lintel hides the door */
+    { let f = Y0; while (f > 1 && f > Y0 - 6 && !wall(X0, f - 1, Z0)) f--; if (f > Y0 - 6) Y0 = wall(X0, f + 1, Z0) ? f : f + 1; }
     if (typeof CAVESND16 !== 'undefined' && CAVESND16.under || terrainHeights[X0 + Z0 * SX] > Y0 + 1) { A.kind = 'cave'; return done(t0); }
     if (!roofAt(X0, Z0) && !ringed(X0, Z0)) return done(t0);
     const thatch = lookThatch(); let head = 0, tail = 0, high = 0, soft = 0, softH = 0, area = 0, edge = 0, open = thatch ? .2 : 0, shut = 0, doors = 0; const c0 = R * W + R; seen[c0] = mark; D[c0] = 0; Q[tail++] = c0;
@@ -86,9 +88,9 @@ HH.placeSound16 = (() => {
     if (KEPT.size > 7) KEPT.delete(KEPT.keys().next().value); KEPT.set(key, b); b.key16 = key; A.made++; return b;
   }
   function build(ac, out) {
-    const g = { ac, in: ac.createGain(), hp: ac.createBiquadFilter(), out: ac.createGain(), far: ac.createBiquadFilter(), farG: ac.createGain(), r: [], at: -1, live: false, idle: 0 }; g.hp.type = 'highpass'; g.hp.frequency.value = 140; g.hp.Q.value = .5; g.out.gain.value = 0; native.call(g.out, out);
+    const g = { ac, in: ac.createGain(), hp: ac.createBiquadFilter(), out: ac.createGain(), far: ac.createBiquadFilter(), farG: ac.createGain(), r: [], at: -1, live: false, idle: 0 }; g.hp.type = 'highpass'; g.hp.frequency.value = 140; g.hp.Q.value = -3; g.out.gain.value = 0; native.call(g.out, out);
     for (let i = 0; i < 2; i++) { const send = ac.createGain(), cv = ac.createConvolver(); send.gain.value = 0; cv.normalize = false; native.call(g.hp, send); native.call(send, cv); native.call(cv, g.out); g.r.push({ send, cv, key: '' }); }
-    g.far.type = 'lowpass'; g.far.Q.value = .5; g.far.frequency.value = 20000; native.call(g.far, g.farG); native.call(g.farG, out); return g;
+    g.far.type = 'lowpass'; g.far.Q.value = -4; /* in dB: above -3 it would lift the note at its own edge */ g.far.frequency.value = 20000; native.call(g.far, g.farG); native.call(g.farG, out); return g;
   }
   const graph = () => { if (!G || G.ac !== AC) G = build(AC, master); return G; };
   /* give the reverb the room that was found; the second one takes over while the first dies away */

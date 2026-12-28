@@ -81,7 +81,7 @@ function islandMix16(){
         const gain=AC.createGain(),lp=AC.createBiquadFilter(),pan=AC.createStereoPanner();
         gain.gain.value=0;lp.type='lowpass';
         const src=AC.createMediaElementSource(audio);
-        src.connect(lp);lp.connect(pan);pan.connect(gain);gain.outside16=true;gain.connect(master);
+        src.connect(lp);lp.connect(pan);pan.connect(gain);gain.outside16=!/fire/.test(audio.src||'');gain.connect(master);
         Object.assign(v,{gain,lp,pan,src});audio.volume=1;
       }catch(_){/* Native media volume if Web Audio is unavailable. */}
     }

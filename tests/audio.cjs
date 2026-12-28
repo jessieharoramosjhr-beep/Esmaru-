@@ -19,7 +19,7 @@ const server = http.createServer((req, res) => {
   for (const [id,a] of Object.entries(manifest.assets)) {
     const source=manifest.sources[a.source]; assert(source?.evidence && source.research_note && source.author && source.source_url && source.license_url, 'Research/credit missing: '+id);
     assert.equal(require('crypto').createHash('sha256').update(fs.readFileSync(path.join(root,a.file))).digest('hex'),a.sha256);
-    assert(a.slices.every(([offset,duration])=>offset>=0 && duration>0 && offset+duration<=a.duration));
+    assert(a.duration>0 && (a.slices||[[0,a.duration]]).every(([offset,duration])=>offset>=0 && duration>0 && offset+duration<=a.duration)); /* no slices: the whole file is one take (quern, breath_blown) */
   }
   const base = 'http://127.0.0.1:' + server.address().port;
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required'] });

@@ -543,7 +543,7 @@
       const f = ctx.createBiquadFilter(),
         g = ctx.createGain();
       f.type = "lowpass";
-      f.Q.value = 0.5;
+      f.Q.value = -4; // in dB: no lift at its edge
       f.frequency.value = 2e4;
       f.connect(g);
       g.connect(into);
