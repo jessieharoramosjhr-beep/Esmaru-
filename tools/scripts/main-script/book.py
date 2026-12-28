@@ -193,8 +193,8 @@ STORY = [
 
 UNFINISHED = [
     dict(id="u-lisuna", title="Lisuna", chapters=[
-        doc("four-doors", "Four Doors", D1 + "four-doors", "The opening, before the birthday supper. In place of the film.", "Lisuna", DRAFT, "21 to record: 15 lines and 6 sounds.",
-            after="second-knock", need="Jessie's read of the words, then building. If the film goes, the raids, the elders' fifty years and the twins need a line somewhere later."),
+        doc("four-doors", "Four Doors", D1 + "four-doors", "The opening, before the birthday supper. In place of the film.", "Lisuna", DRAFT, "Recorded: 15 lines and 6 sounds, not in the game.",
+            after="second-knock", need="Building. If the film goes, the raids, the elders' fifty years and the twins need a line somewhere later."),
         doc("the-sisters-free-on-paper", "The Sisters: Free on Paper", D2 + "the-sisters-free-on-paper", "Day two. In place of The Sisters.", "Lisuna", DRAFT, "Not recorded.",
             only="The letters of freedom were paid for.", after="the-sisters", need="To be built. Until then the original scene plays for both answers."),
         txt("trade-landing", "The Trade: At the Landing", "Day two, and the next morning.", "Lisuna",

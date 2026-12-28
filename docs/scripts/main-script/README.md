@@ -21,7 +21,7 @@ How: [tools/scripts/main-script/README.md](../../../tools/scripts/main-script/RE
 
 ## Added since
 
-- **28 December:** U1, *Four Doors*: a new opening that would take the place of the film before supper. Written, not built. 447 pages.
+- **28 December:** U1, *Four Doors*: a new opening that would take the place of the film before supper. Written and recorded, not built. 447 pages.
 - **28 December:** chapter 13, *Her Clothes, and Who Sees the Blood*: her pegs, the six people who ask about blood, and the three ways back to a
   cape. Those lines went into the game (055zzzzzzg, 055zzzzzzp, 055zzzzzzr) after the book was first made. Now 61 text files and 435 pages.
 

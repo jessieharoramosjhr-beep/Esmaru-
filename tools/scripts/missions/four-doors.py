@@ -1,10 +1,11 @@
 # A new opening. Jessie, 28 December 2026: "How can we level up the intro for the game where lisuna introduces the game?" She chose the walk home told
 # with how each thing is known ("Let's do your pick", then "Perfect let's do it"). It would take the place of the film in tools/lisuna/film.js. Nothing is built.
 M.unbuilt = True
+M.all_in = 'all recorded by Jessie (21 files, 28 December 2026: 15 lines and 6 sounds). They are on her page, not in the game yet'
 M.title = 'Four Doors'
 M.folder = 'lisuna/day-01/four-doors'
 M.sub = 'Lisuna, the evening she turns eighteen. The opening of the game. Playable screenplay, shot sequence and voice lines for Lisuna, Ralena, Ivo and Asha'
-M.status = '**Written, not built.** It would take the place of the opening film, *The Second Knock*, and lead straight into *A Place at Supper*. Jessie chose the idea and its six steps on 28 December 2026. The exact words, the Keilan and everything marked [P] are proposed and wait for her read.'
+M.status = '**Written, not built.** It would take the place of the opening film, *The Second Knock*, and lead straight into *A Place at Supper*. Jessie chose the idea and its six steps on 28 December 2026. She has recorded all 21. What is marked [P] is still a proposal.'
 M.intro = [
     'Lisuna is late for her own birthday supper. She walks home past three doors that nobody opens, and stops at one of them. Then she comes to the fourth, where the light is on and her mother is burning the bread. It takes about eighty seconds, and the player walks every step of it.',
     'Scene contract. ||[S Jessie] The walk, the four doors, the rule about how you know a thing, the two knocks, the burning bread and Asha humming before the title. [P] The wording, the things you can see at each door, Ivo and Ralena shouting inside, and the four lines that only play if the player does something unusual.',
@@ -146,7 +147,13 @@ M.how = ['Where three dots sit inside a word, that is one word with a small catc
 M.keilan_notes = ['Every line was run through the Keilan checker on 28 December 2026. It reads them as right, and asks for a second look at the first one, because the Keilan says “you also say: how *I* know it”, in the speaker’s own words.',
     'The catch. ||*Nuve…tha, aikil…sen, kaala…ruu, nuvon…ka, volse…tha*: the break always comes before the piece that says how she knows.',
     '“The dead told us.” ||*-ruu* is used for what comes down from the dead and for custom. The caption takes it at its word.']
-M.readme = '''**Record from:** [Four Doors voice lines](https://claude.ai/artifact/T53Nvg6vBQvqRLM4xsyda9), Jessie's private page, with the 15 lines as exact sounds and 6 little sounds. Recordings can be added there, as on The Long Way.
+M.readme = '''**Record from:** [Four Doors voice lines](https://claude.ai/artifact/T53Nvg6vBQvqRLM4xsyda9), Jessie's private page, with the 15 lines as exact sounds and 6 little sounds. All 21 are there.
+
+## The recordings [G]
+
+- Checked 28 December: 21 files, all whole, all open; nobody but Jessie has listened to them. 106 seconds in all, of which 81 belong to the voices and small sounds and 25 to Asha’s hum.
+- **Asha’s hum is 24.6 s**, longer than the end of the scene was written for. Let it start before Lisuna is through the door and run under the black, or cut it at a breath. Its last note has to be followed by silence.
+- `lisuna_doors_listen` is very quiet (-36 LUFS) and `ralena_doors_01` is the loudest (-16). Level them when they go in.
 
 ## What it needs to be built [G]
 
