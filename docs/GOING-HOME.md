@@ -1,18 +1,19 @@
 # Taking Aulinai home
 
 The second half of The Last Line (`docs/scripts/lisuna/open/the-last-line`, F08 to F10): everything after Lisuna finds Aulinai dead on the beach. Jessie, 28 Dec 2026: "You pick what you think is best
-for both, and begin, make a song to convey the emotion". The song is [LAST-LINE-SONG.md](LAST-LINE-SONG.md). The rest of her days is [LISUNA-DAYS.md](LISUNA-DAYS.md).
+for both, and begin, make a song to convey the emotion". The song is [Two Taps](#two-taps). The rest of her days is [LISUNA-DAYS.md](LISUNA-DAYS.md).
 
 **The song waits for Jessie.** Jessie, 28 Dec 2026: "Send me the music for approval before it's pushed to main". Until they have heard it and said yes, nothing on this branch goes to `main`.
 
 ## Two Taps
 
-**Task 59 music handoff · 2026-12-28 15:28 UTC** · Jessie asked to give the scene agent the new instrumental from task 57. [Listen to Two Taps](../game/audio/music/night/two-taps.m4a) · [cue metadata](../game/audio/music/night/manifest.json) · [reference implementation and tests in PR 16](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/16). The 52-second AAC is in this branch. Playback on this branch is still up to the scene agent. The earlier cello files and the release hold are unchanged.
+**This is the song now** (Jessie, 28 Dec 2026, asked where the new song is: "No it's should be on yours 59"). [Listen](../game/audio/music/night/two-taps.m4a) · [its page and tests, on the music branch](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/gameplay/aulinai-music-57/docs/AULINAI-MUSIC.md). An instrumental of 52 seconds: two plucked notes, a wait, a falling phrase, a low bowed string that comes in late. **It does not go to `main` before Jessie says yes.**
 
-- Keep the discovery, two taps on stone, harvest song and time sitting beside her unscored. On the cover and sit routes, arm the cue on the first Get up and play it once when Lisuna walks inland. The [tested example](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/37269190a2996d0bbdf9b0fabaccb523d31ee68c/source/main/055zzzzzzz1-open-air.js#L72-L99) uses the shore survey and the existing music pool. Take just the needed changes into the four-choice scene.
-- Use `NIGHT16.sting('two-taps', { level: .64, rise: .06, fall: .5 })` when music is enabled. Keep both ordinary scores quiet through the walk. Fade the cue on returning to her, muting or changing scenes. Avoid restarting it on load.
-- For a carry or burial route, choose one cue at a time. Keep clear of speech and the wall. The existing `G.song('carry')` uses a different directory and seeks past 68 seconds. Two Taps ends at 52 seconds, so keep it separate from those timed jumps and from `light.m4a`.
-- Check the new playback with the pad on this branch, including music off and save/resume. PR 16 tested covering her on the earlier scene. Jessie’s approval is still needed before any music goes to main.
+- **One rule for every ending:** it plays once, the first time Lisuna walks inland off that beach. That is so whether she covered Aulinai, sat with her, carries her home, or has buried her there. Off the sand, above the tide, 16 m from where Aulinai lay and 15 m from the water (`HH.openAir16.walk`).
+- **Under words it steps back**, and it fades before "Mom." and before the wall. If the way was too short for it, it comes when she walks away from the grave.
+- **Everything else is without music:** the beach, the wall, the laying, the stones, the last stone, Asha. Only the sea and the wind.
+- **The cello** ("I'll Bring the Light") is not played any more, because Jessie found that it "sounds too electronic". Its files are still here; `HH.goingHome16.cello = true` plays it again for comparing. If Jessie doesn't want it back, take `game/audio/music/lastline/` out before `main`: it is a download nobody hears.
+- A saved game that is opened again never starts it. Music switched off means no music.
 
 ## What was chosen, and why
 - **The song keeps its last line** ("The field’s empty. Go home. I’ll bring the light."). It is the line Aulinai never sang, and it is what Lisuna then does: she takes her home and brings the light.
@@ -64,10 +65,26 @@ already sang can say so: “I already did, Asha.”
 - **The lift, the box of stones on edge, feet to the sea.** [BURIAL.md](BURIAL.md) has the sources. An islander’s grave on a beach was not found in a source; it is Lisuna’s own choice [G].
 - **Not found:** how neighbours were told of a death, or who had the right to say no at a burial ground. The wall scene is Jessie’s script.
 
+## Her voice that evening
+The script, F10: "Her voice is gone until the next morning: everything she says is hoarse, and everybody hears it."
+
+- **What comes out.** A cry of pain is a breath, a shout is air. No effect is put on her voice, because of what Jessie said about the song ("too electronic"). They are pieces of Jessie's own recordings of Lisuna that have breath in them and no tone,
+  found by measuring how much of each one is voiced. Her whistle is as loud as ever: a whistle needs no voice.
+- **What you see.** Her hand goes to her throat when it hurts, and now and then by itself.
+- **Who hears it.** Asha at the start of the long way (“Your voice is gone. Who were you calling?”: “The sea.”, or say nothing); if the village stood at the wall that day she talks for both of them; Dara at the treeline.
+- **The bowl.** The first time she comes home that evening, her mother is up with a lamp and a bowl of warm goat's milk with dark honey. Tell her, and “Mom…” is all that comes. Hold the button to drink: three swallows, and each one hurts.
+- **How long.** [S] After two hours of loud reading, people's voices were most of the way back in 4 to 6 hours and fully back in 12 to 18
+  ([Hunter and Titze 2009](https://pmc.ncbi.nlm.nih.gov/articles/PMC3311979); the search summary was read, the page could not be opened from here). [S] Yelling can make the vocal folds bleed, and rest is the care
+  ([BIDMC](https://bidmc.org/conditions-and-treatments/ear-nose-throat-and-mouth/vocal-fold-hemorrhage), read as a search summary). [G] So she is hoarse until she has slept: a night mends it, and a day of talking hardly does.
+- **The bowl of milk.** [S] *Chacerquén*, the dark honey made from the berries of the mocán (*yoya*), was used as a medicine as well as food; the dictionary quotes Viera y Clavijo, 1772, for it
+  ([RAE, historical dictionary of Canarian Spanish](https://www.rae.es/tdhle/chacerquen), read as a search summary). [S] Goat's milk was drunk from *gánigos*, hand-built clay bowls. [G] Giving the two together, warm, for a sore throat.
+  **Gap:** no source was found for a throat remedy on these islands. The game never says that it brings the voice back, and it doesn't: she is still hoarse after it.
+- `source/main/055zzzzzzzg-no-voice.js`, `HH.noVoice16`. Save: `story.hoarse16`, optional. Test: `PART=voice`.
+
 ## How it is built
 | File | What |
 |---|---|
-| `source/main/055zzzzzzz3-going-home.js` | `HH.goingHome16`: Aulinai in her arms (weight, sway, hands), the people who walk with her, the song, the words in the corner, the mound, the jar |
+| `source/main/055zzzzzzz3-going-home.js` | `HH.goingHome16`: Aulinai in her arms (weight, sway, hands), the people who walk with her, Two Taps on the way (`tapsStep`), the words in the corner, the mound, the jar |
 | `source/main/055zzzzzzz4-going-home-played.js` | The parts you play, one after the other, their lenses, saving and coming back |
 | `055zzzzzzk-last-line-acted.js` | The four choices, the lift, that evening’s Asha when she was only covered |
 | `055zzzc-lisuna-days.js`, `055zzze-lisuna-talk.js` | Her free day around it, the third answer on the long way, the third morning |
@@ -80,4 +97,4 @@ already sang can say so: “I already did, Asha.”
 - **Cost**: some numbers, fifteen stones, a dozen people at most. Meshes of the hollow are built once for each place.
 
 ## Tests
-`PART=home|alone|shore|asha|sleeve|save node tests/going-home.cjs` (virtual Xbox pad, pictures in `qa/going-home`), `node tests/lisuna-talk.cjs`, `node tests/lisuna-days.cjs`, `tests/last-line.cjs` for the beach before it.
+`PART=home|alone|shore|asha|sleeve|voice|save node tests/going-home.cjs` (virtual Xbox pad, pictures in `qa/going-home`), `node tests/lisuna-talk.cjs`, `node tests/lisuna-days.cjs`, `tests/last-line.cjs` for the beach before it.

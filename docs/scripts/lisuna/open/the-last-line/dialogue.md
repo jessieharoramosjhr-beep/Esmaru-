@@ -45,6 +45,13 @@ In the order the player meets them. The English is the caption, word for word fr
 | F09 | Lisuna | Mauhas aailtha. Ne ma toliltha. | There was a boat. I didn’t follow it. | slow, worn out | `game/audio/voice/lisuna/lisuna_last_35.mp3` |
 | F09 | Lisuna | Ne teku tesa aatha. | I’m here now. | worn out, close | `game/audio/voice/lisuna/lisuna_last_36.mp3` |
 | F09 | Lisuna | Tesa. Ma kosvu. | Here. Hold on. | to herself, straining | `game/audio/voice/lisuna/lisuna_last_25.mp3` |
+| F10 | Asha | Ne si ma sililtha. Kauthes lenu. | I didn’t hear you. Say it again. | easy, half turned away | `game/audio/voice/asha/asha_last_05.mp3` |
+| F10 | Asha | Sin vuha ma aatha. Si hai hulilne? | Your voice is gone. Who were you calling? | stopped, quieter | `game/audio/voice/asha/asha_last_06.mp3` |
+| F10 | Lisuna | Vena. | The sea. | almost no voice | `game/audio/voice/lisuna/lisuna_last_37.mp3` |
+| F10 | Asha | Ta elvilne? | Did it answer? | gentle | `game/audio/voice/asha/asha_last_07.mp3` |
+| F10 | Asha | Kehi. Eval. Ne lenontha. | All right. Walk. I’ll talk. | kind, plain | `game/audio/voice/asha/asha_last_08.mp3` |
+| F10 | Asha | Ma lenu. Ne lenontha. | Don’t talk. I’ll talk. | low, close | `game/audio/voice/asha/asha_last_09.mp3` |
+| F10 | Dara | Sin vuha ma aatha. Ne ma kulontha. Aulin nala. | You’ve no voice left. I won’t ask. Hold the lamp. | dry, tired | `game/audio/voice/dara/dara_last_02.mp3` |
 | F10 | Asha | Si te lasonilka. | You sang it to her. | very quiet | `game/audio/voice/asha/asha_last_02.mp3` |
 | F10 | Lisuna | Huse. | All of it. | hoarse | `game/audio/voice/lisuna/lisuna_last_28.mp3` |
 | F10 | Asha | Ko laume taki aatha. Ta kauthes ma nuvonka. | That’s who it’s for. She isn’t coming home. | slow, letting go | `game/audio/voice/asha/asha_last_03.mp3` |

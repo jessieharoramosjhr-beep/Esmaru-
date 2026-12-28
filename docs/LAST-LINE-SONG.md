@@ -2,7 +2,7 @@
 
 **Its own task: 57 on the [work sheet](unfinished-work.md), handed to Codex** (Jessie, 28 Dec 2026: "Make the song it's own task, stop right there so codex can take over"). **It does not go to main before Jessie's yes** ("Send me the music for approval before it's pushed to main"). Jessie passes the finished song back to Claude for the scene (task 59).
 
-**Task 59 update.** Jessie requested [Two Taps](GOING-HOME.md#two-taps) for the scene agent. The [52-second instrumental](../game/audio/music/night/two-taps.m4a) is available alongside the existing cello work described below. The release hold still applies.
+**28 Dec, 15:40: this cello song is not played any more.** The song of the scene is [Two Taps](GOING-HOME.md#two-taps) now. What follows is kept in case Jessie wants the cello back. The release hold still applies.
 
 ## Take over here
 **What is asked.** The music is right, the sound is not: "It sounds good however the sounds sounds too electronic". So **keep every note, the order of the parts and the silences, and make it sound like a real cello in a real room.** Everything Jessie said before still holds: nothing like the Avatar score, and you feel Lisuna's pain for her best friend.
