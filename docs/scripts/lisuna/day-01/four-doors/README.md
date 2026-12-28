@@ -16,7 +16,7 @@
 
 ## Building it
 
-The Word script is the brief: the scene, every way a player might play it, the states and saved fields, where everything is in the code, the order to build it in, camera and sound, and the list of checks that say it is done. The task is 71 on [the sheet](../../../../unfinished-work.md#planned-work), and it includes 72, the two small cups at supper.
+The Word script is the brief: the scene, every way a player might play it, the states and saved fields, where everything is in the code, the order to build it in, camera and sound, and the list of checks that say it is done. The task is 71 on [the sheet](../../../../unfinished-work.md#planned-work). It includes 72, the two small cups at supper, and its first section, the rock and the walk along the shore, is built by task 73: [the plan](../../../../plans/ROCK-AND-WALK-HOME.md).
 
 ## If it replaces the film
 

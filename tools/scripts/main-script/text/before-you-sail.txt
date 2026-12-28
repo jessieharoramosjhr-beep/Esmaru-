@@ -1,5 +1,6 @@
 source: source/main/055zzr-sisters-ask.js
 == The question
+~ AGREED | 28 December 2026, not built: this question moves to where Mateo first appears, so that nothing comes between the menu and Lisuna’s walk home (Four Doors).
 > The story begins with a question, before anybody is on screen.
 "Before you sail. In Seville you bought two island women, sisters, to speak to the islanders for you. Raiders took them from some island’s coast as children; they grew up in a lord’s kitchen on Lanzarote and were sold on. They are twenty-four and twenty-one."
 "Do you own slaves?"
