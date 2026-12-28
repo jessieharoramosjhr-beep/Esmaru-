@@ -37,6 +37,10 @@ already sang can say so: “I already did, Asha.”
   and drawn up ([El menaje doméstico en Lanzarote](https://bk.memoriadelanzarote.com/media/docs/items/13C_El_menaje_doméstico_en_Lanzarote_durante_el_seiscientos.pdf)). [S] Direct fire colours a pot
   unevenly (said of La Gomera’s pots; the search summary did not say in which paper, so check it before quoting). So the jar is a little uneven, rubbed smooth, with dark clouds where the
   smoke lay [G]. No source was found in this search for the rubbing (burnishing), or for the shape of a jar for carrying water.
+- **The mill her mother is at.** [S] Two round stones; the grain goes in at the hole in the middle and the upper one turns on the lower
+  ([El Museo Canario](https://www.elmuseocanario.com/images/documentospdf/recursos/emc_contenido_alumnado.pdf)). [S] Basalt full of bubbles, and tuff, were the stones chosen
+  ([ULPGC](https://accedacris.ulpgc.es/bitstream/10553/24229/3/Las_canteras_de_molinos.pdf); [CRAFTING.md](CRAFTING.md) has the quarry). [S] It ground roasted cereal for gofio. [S] One in the museum is 30 cm across;
+  no source gave a usual size, and ours is bigger, near 60 [G]. The wooden peg in the top and kneeling on both knees to it are [G].
 - **The hole in the sand.** [S] Dry sand lies at about 34 to 35 degrees and no steeper; damp sand holds up to about 45, and sand full of water less than either
   ([angle of repose](https://en.wikipedia.org/wiki/Angle_of_repose), [wet granular materials](https://arxiv.org/pdf/cond-mat/0601660)). So the hollow has damp dark walls, a loose dry bank round it, and
   what is dug runs back in while she rests [G]. Nobody was found who measured a hole filling up again; that speed is ours [G].

@@ -22,7 +22,7 @@ HH.goingHome16 = (() => {
 
   /* ---------- the slow numbers: each goes where it is sent and gets there softly (as in 055zzzzzzk) ---------- */
   const N = {}, to = (n, v, s) => { const q = N[n]; q.to = v; q.s = s || 1; }, slow = (n, v) => { N[n] = { a: v, b: v, to: v, s: 1 }; }, g = n => N[n].b;
-  const START = { up: 1, sink: 0, nod: -.10, turn: 0, lean: 0, shake: 0, lay: 0, cry: .7, down: -.5, lid: .2, brow: .45, knit: .9, mum: 0, stone: 0, dig: 0, bend: 0, reach: 0 }; for (const n in START) slow(n, START[n]);
+  const START = { up: 1, sink: 0, nod: -.10, turn: 0, lean: 0, shake: 0, lay: 0, cry: .7, down: -.5, lid: .2, brow: .45, knit: .9, mum: 0, stone: 0, dig: 0, bend: 0, reach: 0, low: 0 }; for (const n in START) slow(n, START[n]);
   let clock = 0, last = 0;
   const LATER = [], later = (t, fn) => LATER.push({ t, fn }), flush = () => { while (LATER.length) LATER.shift().fn(); };
   function advance(dt) { clock += dt; for (let i = 0; i < LATER.length; i++) if ((LATER[i].t -= dt) <= 0) LATER.splice(i--, 1)[0].fn(); for (const n in N) { const q = N[n], f = 1 - Math.exp(-dt * 4.4 / q.s); q.a += (q.to - q.a) * f; q.b += (q.a - q.b) * f; } walkers(dt); }
@@ -102,6 +102,7 @@ HH.goingHome16 = (() => {
     const q = g('sink'), b = g('bend'), sh = g('shake'), tr = sh * (.012 * Math.sin(clock * 47) + .010 * Math.sin(clock * 61 + 1)), br = Math.sin(clock * (1.6 + 1.2 * sh)) * .018, load = k;
     A.T1[0] = (A.T1[0] || 0) * .5 + (.10 + .05 * G.sag) * load * (1 - q) + br - .34 * q - .9 * b + g('lean'); A.T1[1] = (A.T1[1] || 0) * .35; A.T1[2] = (A.T1[2] || 0) * .5 + tr * .6; A.H1[0] = g('nod') + br - .12 * G.sag; A.H1[1] = g('turn') + C.s * .16 * load; A.H1[2] = tr;
     if (q > .01 || b > .01) { A.P0[0] = D.legLen * (1 - .46 * q - .42 * b * (1 - q)); A.legs = LC; const e = Math.max(q, b); LC[0] = .35 * q + 1.35 * b * (1 - q); LC[1] = -.05 - 2.25 * q - 2.0 * b * (1 - q); LC[2] = 1.55 * q + 1.05 * b * (1 - q); LC[3] = -.05 - 1.55 * q - 1.85 * b * (1 - q); }
+    const lo = g('low'); if (lo > .01) { /* down on both knees, sitting back, to get her face over her */ A.P0[0] = mix(A.legs === LC ? A.P0[0] : D.legLen, D.legLen * .29, lo); if (A.legs !== LC) LC[0] = LC[1] = LC[2] = LC[3] = 0; A.legs = LC; for (let i = 0; i < 4; i++) LC[i] = mix(LC[i], MK[i], lo); }
     if (own) { A.la = A.ra = -1.1; A.lf = A.rf = .1; A.lz = -.1; A.rz = .1; } else if (load > .1) { A.la = A.ra = .72; A.lf = A.rf = 1.25; A.lz = -.08; A.rz = .08; } else { A.la = .14 + .9 * b; A.ra = .14 + .9 * b; A.lf = A.rf = .34; A.lz = -.03; A.rz = .03; }
   };
   const FACE = { brow: 0, browIn: 0, wide: 0, jaw: 0, smile: 0, lid: 0, lx: 0, ly: 0, pucker: 0, tears: 0 }, ME = { chase16: false, spd: 0, anim: 0, mvf: 0, k: 1, face: FACE, held: null }, BELT = [{ m: 'lastWool16', bone: 0, off: [.10, .062, -.118], rot: [1.45, .1, 1.35], s: .8 }], HO = { roll: .75, out: .12, wrist: -.25 };
