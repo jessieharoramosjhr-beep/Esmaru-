@@ -34,6 +34,9 @@ playing as Mateo or male heir".
 - `055va-hand-skin.js` fits it to a supplied body and draws it: the full hand with its map near the camera, a light one beyond.
 - Villagers use the light mesh, inside their own body mesh, so they cost no extra draws.
 
+**28 Dec 2026 (1.14.35): the same hand in half the time.** It is built anew in every picture. The rings of the arm and the fingers now keep the sums that never change, and nothing is
+allocated on the way: .71 ms instead of 1.36 on this computer. 3,570 hands were built both ways, every grip and pose; the largest difference is .00000012 (`tests/hands.cjs` and its parts).
+
 ## Motion
 | What | Basis |
 |---|---|

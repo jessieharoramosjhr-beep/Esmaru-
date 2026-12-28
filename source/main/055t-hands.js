@@ -122,16 +122,14 @@ function fpBare1214() { return HAND1214.bare ? HAND1214.bare.apply(null, argumen
     VB[o + 9] = ao; VB[o + 10] = mat + 10 * part; VB[o + 11] = u; VB[o + 12] = v; VB[o + 13] = s; CEN[nv * 3] = c[0]; CEN[nv * 3 + 1] = c[1]; CEN[nv * 3 + 2] = c[2]; PART[nv] = part; nv++; }
   const grid = (o, R, M, closed) => grids.push({ o, R, M, closed });
   function normals() {
-    for (const g of grids) { const { o, R, M, closed } = g;
-      for (let i = 0; i < R; i++) for (let j = 0; j < M; j++) { const id = o + i * M + j;
-        const jm = o + i * M + (closed ? (j + M - 1) % M : Math.max(0, j - 1)), jp = o + i * M + (closed ? (j + 1) % M : Math.min(M - 1, j + 1));
-        const im = o + Math.max(0, i - 1) * M + j, ip = o + Math.min(R - 1, i + 1) * M + j;
-        const tx = VB[jp * ST] - VB[jm * ST], ty = VB[jp * ST + 1] - VB[jm * ST + 1], tz = VB[jp * ST + 2] - VB[jm * ST + 2];
-        const lx = VB[ip * ST] - VB[im * ST], ly = VB[ip * ST + 1] - VB[im * ST + 1], lz = VB[ip * ST + 2] - VB[im * ST + 2];
+    for (let q = 0; q < grids.length; q++) { const g = grids[q], o = g.o, R = g.R, M = g.M, closed = g.closed, row = M * ST;
+      for (let i = 0; i < R; i++) for (let j = 0; j < M; j++) { const id = o + i * M + j, at = id * ST, ce = id * 3, line = (o + i * M) * ST;
+        const jm = line + (closed ? (j + M - 1) % M : Math.max(0, j - 1)) * ST, jp = line + (closed ? (j + 1) % M : Math.min(M - 1, j + 1)) * ST, im = i > 0 ? at - row : at, ip = i < R - 1 ? at + row : at;
+        const tx = VB[jp] - VB[jm], ty = VB[jp + 1] - VB[jm + 1], tz = VB[jp + 2] - VB[jm + 2], lx = VB[ip] - VB[im], ly = VB[ip + 1] - VB[im + 1], lz = VB[ip + 2] - VB[im + 2];
         let nx = ly * tz - lz * ty, ny = lz * tx - lx * tz, nz = lx * ty - ly * tx;
-        const ox = VB[id * ST] - CEN[id * 3], oy = VB[id * ST + 1] - CEN[id * 3 + 1], oz = VB[id * ST + 2] - CEN[id * 3 + 2];
-        let l = Math.hypot(nx, ny, nz); if (l < 1e-12) { nx = ox; ny = oy; nz = oz; l = Math.hypot(nx, ny, nz) || 1; }
-        if (nx * ox + ny * oy + nz * oz < 0) l = -l; VB[id * ST + 3] = nx / l; VB[id * ST + 4] = ny / l; VB[id * ST + 5] = nz / l; } } }
+        const ox = VB[at] - CEN[ce], oy = VB[at + 1] - CEN[ce + 1], oz = VB[at + 2] - CEN[ce + 2];
+        let l = Math.sqrt(nx * nx + ny * ny + nz * nz); if (l < 1e-12) { nx = ox; ny = oy; nz = oz; l = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1; }
+        if (nx * ox + ny * oy + nz * oz < 0) l = -l; VB[at + 3] = nx / l; VB[at + 4] = ny / l; VB[at + 5] = nz / l; } } }
   function indexBuf() {
     const key = grids.map(g => g.R + ',' + g.M + (g.closed ? 'c' : 'o')).join(';') + (sculpt ? sculpt.sex + sculpt.at : ''); let ib = H.ibos.get(key); if (ib) return ib;
     const I = []; for (const g of grids) { const { o, R, M, closed } = g; const J = closed ? M : M - 1;
@@ -165,21 +163,24 @@ function fpBare1214() { return HAND1214.bare ? HAND1214.bare.apply(null, argumen
   }
   const bset = (b, x, y, z, t) => { const o = b * 12; for (let i = 0; i < 3; i++) { BM[o + i] = x[i]; BM[o + 3 + i] = y[i]; BM[o + 6 + i] = z[i]; BM[o + 9 + i] = t[i]; } };
   function sculptArm(J, af) { const { O, L, F, D, S, thick: th } = J; bset(0, scl(af.Y, S * th), scl(af.Z, -S), scl(af.X, -S * th), O); bset(1, scl(D, S * th), scl(F, -S * 1.047), scl(L, -S * sculpt.wide), O); }
-  /* a point of the forearm (d up the arm from the wrist, lat to the thumb side, ver to the back), bent the way the sculpt bends there */
-  function armPoint(d, lat, ver, th) { const x = ver / th, z = -lat / th, u = BHANDS.foreShare(d), v = 1 - u, p = [0, 0, 0]; for (let k = 0; k < 3; k++) p[k] = u * (BM[k] * x + BM[3 + k] * d + BM[6 + k] * z + BM[9 + k]) + v * (BM[12 + k] * x + BM[15 + k] * d + BM[18 + k] * z + BM[21 + k]); return p; }
   function sculptPut(J, chains, tch, af) {
     const { O, L, F, D, S, T, thick: th } = J, C = sculpt, M = C.M, sk = J.T.dors, key = sk[0] + ',' + sk[1] + ',' + sk[2];
     for (let f = 0; f < 5; f++) { const ch = f ? chains[f - 1] : tch, len = f ? FING[f - 1].L : THUMB.L;
       for (let k = 0; k < 3; k++) { const R = ch.R[k + 1], y = len[k] / BPH[f][k] * S, t = S * th; if (f) bset(2 + f * 3 + k, scl(R.Y, t), scl(R.Z, -y), scl(R.X, -t), ch.p[k]);
         else { const col = j => [0, 1, 2].map(i => (R.X[i] * BTA.X[j] + R.Y[i] * BTA.Y[j]) * t + R.Z[i] * BTA.Z[j] * y); bset(2 + k, col(0), col(1), col(2), ch.p[k]); } } }
-    if (C.skin !== key) { C.skin = key; const tn = BHANDS.tones(sk); for (let i = 0; i < M.n; i++) { BHANDS.skinAt(M, i, tn, QV); const c = lrp(T.palm, T.dors, sm(-.4, .4, M.N[i * 3])), u = C.up[i]; for (let k = 0; k < 3; k++) C.col[i * 3 + k] = QV[k] + (c[k] - QV[k]) * u; } }
-    C.at = nv; const { P, P2, w } = C;
-    for (let i = 0; i < M.n; i++) { const o = (nv + i) * ST, q = i * 3, a = M.b[i] * 12, b = M.b2[i] * 12, u = w[i], v = 1 - u, x = P[q], y = P[q + 1], z = P[q + 2], x2 = P2[q], y2 = P2[q + 1], z2 = P2[q + 2], nx = M.N[q], ny = M.N[q + 1], nz = M.N[q + 2];
-      for (let k = 0; k < 3; k++) { VB[o + k] = v * (BM[a + k] * x + BM[a + 3 + k] * y + BM[a + 6 + k] * z + BM[a + 9 + k]) + u * (BM[b + k] * x2 + BM[b + 3 + k] * y2 + BM[b + 6 + k] * z2 + BM[b + 9 + k]);
-        VB[o + 3 + k] = v * (BM[a + k] * nx + BM[a + 3 + k] * ny + BM[a + 6 + k] * nz) + u * (BM[b + k] * nx + BM[b + 3 + k] * ny + BM[b + 6 + k] * nz); VB[o + 6 + k] = C.col[q + k]; }
-      const l = 1 / (Math.hypot(VB[o + 3], VB[o + 4], VB[o + 5]) || 1); VB[o + 3] *= l; VB[o + 4] *= l; VB[o + 5] *= l;
-      VB[o + 9] = 1; VB[o + 10] = 200 + C.part[i]; VB[o + 11] = M.UV[i * 2] / 65535; VB[o + 12] = M.UV[i * 2 + 1] / 65535; VB[o + 13] = C.up[i]; PART[nv + i] = C.part[i]; }
-    const E = C.extra; for (let k = 0; k < E.length; k += 2) { const to = nv + M.n + k / 2, o = to * ST, f = (nv + E[k]) * ST; VB.copyWithin(o, f, f + ST); VB[o + 10] = 200 + E[k + 1]; PART[to] = E[k + 1]; }
+    if (C.skin !== key) {   /* all that doesn't change from picture to picture: colour, part, place in the picture. Laid down in one go below, and only place and normal are worked out anew (28 Dec 2026) */
+      C.skin = key; const tn = BHANDS.tones(sk), n = M.n, E = C.extra, all = n + E.length / 2, W = C.still || (C.still = new Float32Array(all * ST)), Q = C.parts || (C.parts = new Uint8Array(all));
+      for (let i = 0; i < n; i++) { BHANDS.skinAt(M, i, tn, QV); const c = lrp(T.palm, T.dors, sm(-.4, .4, M.N[i * 3])), u = C.up[i], o = i * ST; for (let k = 0; k < 3; k++) W[o + 6 + k] = QV[k] + (c[k] - QV[k]) * u;
+        W[o + 9] = 1; W[o + 10] = 200 + C.part[i]; W[o + 11] = M.UV[i * 2] / 65535; W[o + 12] = M.UV[i * 2 + 1] / 65535; W[o + 13] = C.up[i]; Q[i] = C.part[i]; }
+      for (let k = 0; k < E.length; k += 2) { const to = n + k / 2, o = to * ST, f = E[k] * ST; W.copyWithin(o, f, f + ST); W[o + 10] = 200 + E[k + 1]; Q[to] = E[k + 1]; } }
+    C.at = nv; const { P, P2, w } = C, E = C.extra, N = M.N, b1 = M.b, b2 = M.b2, n = M.n; VB.set(C.still, nv * ST); PART.set(C.parts, nv);
+    for (let i = 0, o = nv * ST, q = 0; i < n; i++, o += ST, q += 3) { const a = b1[i] * 12, u = w[i], x = P[q], y = P[q + 1], z = P[q + 2], nx = N[q], ny = N[q + 1], nz = N[q + 2], a0 = BM[a], a1 = BM[a + 1], a2 = BM[a + 2], a3 = BM[a + 3], a4 = BM[a + 4], a5 = BM[a + 5], a6 = BM[a + 6], a7 = BM[a + 7], a8 = BM[a + 8];
+      let X = a0 * x + a3 * y + a6 * z + BM[a + 9], Y = a1 * x + a4 * y + a7 * z + BM[a + 10], Z = a2 * x + a5 * y + a8 * z + BM[a + 11], mx = a0 * nx + a3 * ny + a6 * nz, my = a1 * nx + a4 * ny + a7 * nz, mz = a2 * nx + a5 * ny + a8 * nz;
+      if (u !== 0) { const v = 1 - u, b = b2[i] * 12, x2 = P2[q], y2 = P2[q + 1], z2 = P2[q + 2], c0 = BM[b], c1 = BM[b + 1], c2 = BM[b + 2], c3 = BM[b + 3], c4 = BM[b + 4], c5 = BM[b + 5], c6 = BM[b + 6], c7 = BM[b + 7], c8 = BM[b + 8];
+        X = v * X + u * (c0 * x2 + c3 * y2 + c6 * z2 + BM[b + 9]); Y = v * Y + u * (c1 * x2 + c4 * y2 + c7 * z2 + BM[b + 10]); Z = v * Z + u * (c2 * x2 + c5 * y2 + c8 * z2 + BM[b + 11]);
+        mx = v * mx + u * (c0 * nx + c3 * ny + c6 * nz); my = v * my + u * (c1 * nx + c4 * ny + c7 * nz); mz = v * mz + u * (c2 * nx + c5 * ny + c8 * nz); }
+      const l = 1 / (Math.sqrt(mx * mx + my * my + mz * mz) || 1); VB[o] = X; VB[o + 1] = Y; VB[o + 2] = Z; VB[o + 3] = mx * l; VB[o + 4] = my * l; VB[o + 5] = mz * l; }
+    for (let k = 0, o = (nv + n) * ST; k < E.length; k += 2, o += ST) { const f = (nv + E[k]) * ST; for (let c = 0; c < 6; c++) VB[o + c] = VB[f + c]; }
     nv += M.n + E.length / 2;
   }
 
@@ -374,6 +375,9 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
   /* ---------- one hand: frames, joints, mesh, contact, occlusion, draw ---------- */
   const caps = [], ROLLED = .166; /* where the rolled sleeve begins, up the forearm from the wrist */
   const ARMT = [.206, .186, .166, .148, .128, .104, .08, .056, .036, .02, .008], ARMS = [.206, .186, .166, .148, .128, .104, .08, .056, .040, .028, .018, .010, .002];
+  /* round the arm in 24, round a handle in 16: the same angles in every picture */
+  const CJ = new Float64Array(24), SJ = new Float64Array(24), FJ = new Float64Array(24), CH16 = new Float64Array(16), SH16 = new Float64Array(16); const SKIN16 = [{ key: '' }, { key: '' }];
+  for (let j = 0; j < 24; j++) { const ph = j / 24 * TAU; CJ[j] = Math.cos(ph); SJ[j] = Math.sin(ph); FJ[j] = sm(-.4, .4, SJ[j]); } for (let j = 0; j < 16; j++) { const ph = j / 16 * TAU; CH16[j] = Math.cos(ph); SH16[j] = Math.sin(ph); }
   function build(J) {
     nv = 0; grids.length = 0; caps.length = 0; const own = J.own || null, SLV0 = own ? own.at : ROLLED; /* own: the sewn sleeve he wears (OWNSLEEVE16, 055zzz7t); the skin ends a little way inside it */
     const { O, L, F, D, S, T, ang, cup } = J, th = J.thick, fl = [0, 1, 2, 3].map(i => clamp01(ang[i * 3] / 1.4));
@@ -383,9 +387,19 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     const M = 24, ad = J.ad, Za = scl(ad, -1), Xa = orth(L, Za), Ya = orth(orth(D, Za), Xa), pf = { X: L, Y: D, Z: F }, af = { X: Xa, Y: Ya, Z: Za };
     const armR = (d, c0, s0) => { const e = 2 / (2 + .7 * (1 - sm(0, .07, d))), c = Math.sign(c0) * Math.pow(Math.abs(c0), e), s = Math.sign(s0) * Math.pow(Math.abs(s0), e), k = clamp01(d / .2), W = (.0262 + .0075 * Math.pow(k, 1.2)) * th * (1 + .1 * sm(.08, .2, d) * Math.max(0, c) * (.6 + .4 * s)), Td = (.0152 + .0085 * Math.pow(k, 1.3)) * th, Tp = (.0162 + .009 * Math.pow(k, 1.3)) * th; return [W * c, (s > 0 ? Td : Tp) * s]; };
     H.armR = armR; const o = nv; let R = 0; const skR = []; if (sculpt) sculptArm(J, af);
-    for (const d of sculpt ? ARMS : ARMT) { if (own && d > SLV0 + .05) continue; const inn = sculpt && d < .004 ? .90 : 1; const fr = d < .06 ? fbl(af, pf, Math.pow(1 - d / .06, 2) * .92) : af, Cc = ma(O, ad, d * S), rr = new Float64Array(M);
+    if (sculpt) {   /* the same rings as below, without a new object for every point: the cross-sections are the same in every picture, so they are kept (armR's numbers for this build of person), and only turned into place */
+      const key = th + ':' + SLV0 + ':' + !!own; const w16 = J.side < 0 ? 0 : 1; let A = SKIN16[w16]; if (A.key !== key) { A = SKIN16[w16] = { key, d: [], q: [], ao: [], u: [], r: [] };
+        for (const d of ARMS) { if (own && d > SLV0 + .05) continue; const inn = d < .004 ? .90 : 1, q = new Float64Array(M * 2), rr = new Float64Array(M); for (let j = 0; j < M; j++) { const a2 = armR(d, CJ[j], SJ[j]); q[j * 2] = a2[0] * inn; q[j * 2 + 1] = a2[1] * inn; rr[j] = Math.hypot(q[j * 2], q[j * 2 + 1]); } A.d.push(d); A.q.push(q); A.r.push(rr); A.ao.push(own ? 1 : 1 - .5 * sm(SLV0 - .014, SLV0 + .004, d)); A.u.push(BHANDS.foreShare(d)); } }
+      const X = af.X, Y = af.Y, pa = T.palm, dr = T.dors;
+      for (let k = 0; k < A.d.length; k++) { const d = A.d[k], q = A.q[k], ao = A.ao[k], u = A.u[k], v = 1 - u, cx = O[0] + ad[0] * (d * S), cy = O[1] + ad[1] * (d * S), cz = O[2] + ad[2] * (d * S), bend = d < .06;
+        for (let j = 0; j < M; j++) { const lat = q[j * 2], ver = q[j * 2 + 1], o2 = nv * ST, c3 = nv * 3, f = FJ[j];
+          if (bend) { const x = ver / th, z = -lat / th; for (let c = 0; c < 3; c++) VB[o2 + c] = u * (BM[c] * x + BM[3 + c] * d + BM[6 + c] * z + BM[9 + c]) + v * (BM[12 + c] * x + BM[15 + c] * d + BM[18 + c] * z + BM[21 + c]); }
+          else { const x = lat * S, y = ver * S; VB[o2] = cx + (X[0] * x + Y[0] * y); VB[o2 + 1] = cy + (X[1] * x + Y[1] * y); VB[o2 + 2] = cz + (X[2] * x + Y[2] * y); }
+          VB[o2 + 6] = pa[0] + (dr[0] - pa[0]) * f; VB[o2 + 7] = pa[1] + (dr[1] - pa[1]) * f; VB[o2 + 8] = pa[2] + (dr[2] - pa[2]) * f; VB[o2 + 9] = ao; VB[o2 + 10] = 2; VB[o2 + 11] = d * 8; VB[o2 + 12] = j / M * TAU; VB[o2 + 13] = SJ[j]; CEN[c3] = cx; CEN[c3 + 1] = cy; CEN[c3 + 2] = cz; PART[nv] = 0; nv++; }
+        R++; if (!own) skR.unshift({ d, r: A.r[k] }); } }
+    else for (const d of ARMT) { const inn = 1; if (own && d > SLV0 + .05) continue; const fr = d < .06 ? fbl(af, pf, Math.pow(1 - d / .06, 2) * .92) : af, Cc = ma(O, ad, d * S), rr = new Float64Array(M);
       for (let j = 0; j < M; j++) { const ph = j / M * TAU, c = Math.cos(ph), s = Math.sin(ph), a2 = armR(d, c, s), lat = a2[0] * inn, ver = a2[1] * inn; rr[j] = Math.hypot(lat, ver);
-        vput(sculpt && d < .06 ? armPoint(d, lat, ver, th) : add(Cc, add(scl(fr.X, lat * S), scl(fr.Y, ver * S))), Cc, lrp(T.palm, T.dors, sm(-.4, .4, s)), own ? 1 : 1 - .5 * sm(SLV0 - .014, SLV0 + .004, d), 2, d * 8, ph, s, 0); } R++; skR.unshift({ d, r: rr }); }
+        vput(add(Cc, add(scl(fr.X, lat * S), scl(fr.Y, ver * S))), Cc, lrp(T.palm, T.dors, sm(-.4, .4, s)), own ? 1 : 1 - .5 * sm(SLV0 - .014, SLV0 + .004, d), 2, d * 8, ph, s, 0); } R++; skR.unshift({ d, r: rr }); }
     if (!sculpt) { const TS = [0, .1, .22, .35, .48, .6, .71, .8, .88, .94, .98, 1, 1.02, 1.035, 1.045];
     for (const t of TS) { const cap = t > 1 ? [1, .85, .58, .22][Math.round((t - 1) / .015)] || .22 : 1, Cc = Pl(0, vAtLat(0) * Math.min(1, t), 0);
       for (let j = 0; j < M; j++) { const ph = j / M * TAU, s = Math.sin(ph); const q = palmPt(Math.min(1, t), ph, cup, fl); let lat = q[0] * th, ver = q[1] * th, vv = q[2];
@@ -403,14 +417,17 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     const handEnd = nv;
     /* the handle */
     let hg = null;
-    if (J.grip) { const g = J.grip, G = J.G, b = G.R[1], a = G.R[0], c = G.R[2], ho = nv, HM = 16, ys = [];
-      const endK = new Map([[g.y0, .06], [g.y0 + .0007, .72], [g.y0 + .003, .97], [g.y1, .06], [g.y1 - .0007, .72], [g.y1 - .003, .97]]);
-      for (const y of endK.keys()) ys.push(y); for (let y = g.y0 + .008; y < g.y1 - .006; y += (Math.abs(y - g.yc) < .075 ? .0055 : .045)) ys.push(y);
-      if (g.bind) for (const yb of [g.bind[0] - .0003, g.bind[0] + .0003, g.bind[1] - .0003, g.bind[1] + .0003]) ys.push(yb); ys.sort((p, q) => p - q);
-      ys.forEach((y, k) => { const r = rAt(g, y) * (endK.get(y) || 1), Cc = ma(G.p, b, y), inB = g.bind && y > g.bind[0] && y < g.bind[1];
-        for (let j = 0; j < HM; j++) { const ph = j / HM * TAU, dir = add(scl(a, Math.cos(ph)), scl(c, Math.sin(ph)));
-          vput(ma(Cc, dir, r), Cc, inB ? g.bind[3] : g.col, 1, inB ? 6 : g.mat, y, j / HM, 0, 6); } });
-      grid(ho, ys.length, HM, true); hg = { g, G, b }; }
+    if (J.grip) { const g = J.grip, G = J.G, b = G.R[1], a = G.R[0], c = G.R[2], ho = nv, HM = 16;
+      let W = g.rings16; if (!W) {   /* where the rings lie and how thick each is: the same for a tool in every picture */
+        const ys = [], endK = new Map([[g.y0, .06], [g.y0 + .0007, .72], [g.y0 + .003, .97], [g.y1, .06], [g.y1 - .0007, .72], [g.y1 - .003, .97]]);
+        for (const y of endK.keys()) ys.push(y); for (let y = g.y0 + .008; y < g.y1 - .006; y += (Math.abs(y - g.yc) < .075 ? .0055 : .045)) ys.push(y);
+        if (g.bind) for (const yb of [g.bind[0] - .0003, g.bind[0] + .0003, g.bind[1] - .0003, g.bind[1] + .0003]) ys.push(yb); ys.sort((p, q) => p - q);
+        W = g.rings16 = ys.map(y => ({ y, r: rAt(g, y) * (endK.get(y) || 1), b: !!(g.bind && y > g.bind[0] && y < g.bind[1]) })); }
+      const px = G.p[0], py = G.p[1], pz = G.p[2];
+      for (let k = 0; k < W.length && nv + HM <= MAXV; k++) { const y = W[k].y, r = W[k].r, inB = W[k].b, col = inB ? g.bind[3] : g.col, mat = (inB ? 6 : g.mat) + 60, cx = px + b[0] * y, cy = py + b[1] * y, cz = pz + b[2] * y;
+        for (let j = 0; j < HM; j++) { const x = CH16[j], z = SH16[j], o2 = nv * ST, c3 = nv * 3; VB[o2] = cx + (a[0] * x + c[0] * z) * r; VB[o2 + 1] = cy + (a[1] * x + c[1] * z) * r; VB[o2 + 2] = cz + (a[2] * x + c[2] * z) * r;
+          VB[o2 + 6] = col[0]; VB[o2 + 7] = col[1]; VB[o2 + 8] = col[2]; VB[o2 + 9] = 1; VB[o2 + 10] = mat; VB[o2 + 11] = y; VB[o2 + 12] = j / HM; VB[o2 + 13] = 0; CEN[c3] = cx; CEN[c3 + 1] = cy; CEN[c3 + 2] = cz; PART[nv] = 6; nv++; } }
+      grid(ho, W.length, HM, true); hg = { g, G, b }; }
     /* the sleeve, rolled to mid-forearm: cloth round the arm and never through it. Each ring is the forearm's own cross-section
        pushed outward along its radius: a rolled cuff with a lip that turns in toward the skin, then the sleeve with slack that
        hangs to the ground side and swings a little after the arm moves, and folds that bunch toward the elbow. All offsets are
@@ -434,11 +451,11 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
       for (const q of skR) if (q.d >= s0) for (let j = 0; j < M; j++) qa.sleeve = Math.min(qa.sleeve, (radAt(slR, q.d, j) - q.r[j]) * S);
       for (const q of slR) if (q.d <= k1) for (let j = 0; j < M; j++) qa.sleeve = Math.min(qa.sleeve, (q.r[j] - radAt(skR, q.d, j)) * S); } }
     if (hg) { const { g, G, b } = hg;
-      const gx = G.p[0], gy = G.p[1], gz = G.p[2];
-      for (let k = 0; k < handEnd; k++) { const o2 = k * ST, q0 = VB[o2] - gx, q1 = VB[o2 + 1] - gy, q2 = VB[o2 + 2] - gz, y = q0 * b[0] + q1 * b[1] + q2 * b[2];
-        if (y < g.y0 - .004 || y > g.y1 + .004) continue; const r0 = q0 - b[0] * y, r1 = q1 - b[1] * y, r2 = q2 - b[2] * y, d = Math.hypot(r0, r1, r2); if (d > .05) continue; const r = rAt(g, y), gap = d - r, part = PART[k];
-        if (VB[o2 + 10] >= 200 || VB[o2 + 10] % 10 !== 3) { if (part >= 2 && part <= 5) qa.fingers[part - 2] = Math.min(qa.fingers[part - 2], gap); else if (part === 1) qa.thumb = Math.min(qa.thumb, gap); else qa.palm = Math.min(qa.palm, gap); }
-        if (gap < -qa.press && d > 1e-6) { const nd = (r - qa.press) / d; VB[o2] = gx + b[0] * y + r0 * nd; VB[o2 + 1] = gy + b[1] * y + r1 * nd; VB[o2 + 2] = gz + b[2] * y + r2 * nd; } } }
+      const gx = G.p[0], gy = G.p[1], gz = G.p[2], b0 = b[0], b1 = b[1], b2 = b[2], lo = g.y0 - .004, hi = g.y1 + .004;
+      for (let k = 0, o2 = 0; k < handEnd; k++, o2 += ST) { const q0 = VB[o2] - gx, q1 = VB[o2 + 1] - gy, q2 = VB[o2 + 2] - gz, y = q0 * b0 + q1 * b1 + q2 * b2;
+        if (y < lo || y > hi) continue; const r0 = q0 - b0 * y, r1 = q1 - b1 * y, r2 = q2 - b2 * y, dd = r0 * r0 + r1 * r1 + r2 * r2; if (dd > .0025) continue; const d = Math.sqrt(dd), r = rAt(g, y), gap = d - r, part = PART[k];
+        if (VB[o2 + 10] >= 200 || VB[o2 + 10] % 10 !== 3) { if (part >= 2 && part <= 5) { if (gap < qa.fingers[part - 2]) qa.fingers[part - 2] = gap; } else if (part === 1) { if (gap < qa.thumb) qa.thumb = gap; } else if (gap < qa.palm) qa.palm = gap; }
+        if (gap < -qa.press && d > 1e-6) { const nd = (r - qa.press) / d; VB[o2] = gx + b0 * y + r0 * nd; VB[o2 + 1] = gy + b1 * y + r1 * nd; VB[o2 + 2] = gz + b2 * y + r2 * nd; } } }
     J.qa = qa;
     normals();
     /* casters: the palm, the thumb, each finger's proximal and middle phalanx, the handle */

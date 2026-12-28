@@ -5,6 +5,7 @@
      PART=fog    night: the fire falls off, the glow round it in fog; night is not blue
      PART=eye    the lens opens in the shade and closes in the sun and toward it, without a jump, while you walk on the left stick
      PART=skin   people with a model of their own stand in the real light: at every single draw the light's table is in its own slot (26 Dec: skin read its own relief as the shade of the hills and came out orange)
+     PART=reach  at the shore the sun's close shadows keep their reach, picture after picture (28 Dec: they shrank to nothing on computers); a fire whose clock steps back, or a lamp without a number, never turns what it lights black
      PART=look   pictures: dawn, noon, evening and night on land, and the sea
    node tests/true-light.cjs   (PART=shade by default; each two to five minutes on a machine with no graphics card). Pictures in qa/true-light. */
 const path = require('path'), fs = require('fs'), PART = process.env.PART || 'shade', OUT = path.join(__dirname, '../qa/true-light'); fs.mkdirSync(OUT, { recursive: true });
@@ -119,6 +120,26 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     const r = await G('({n:__slot.n,bad:__slot.bad,skin:[...__slot.progs.values()].filter(c=>c.n&&/^lsLight/.test(c.name)).reduce((s,c)=>s+c.n,0),kinds:[...__slot.progs.values()].filter(c=>c.n).map(c=>c.name+' + "' '" + '+c.n)})'); console.log('     ' + r.kinds.join(', '));
     ok(r.skin > 0 && r.n > r.skin, 'draws looked at in the light: ' + r.n + ', of people\'s skin, hair and clothes ' + r.skin); ok(!Object.keys(r.bad).length, 'and every one of them finds the shade of the hills in its own slot ' + JSON.stringify(r.bad));
     await page.setViewportSize({ width: 1280, height: 720 }); await frames(3); await shot('skin-noon'); await G('clearInterval(__keep);1'); const p = await G('[TLIGHT16.M.err,gl.getError()]'); ok(!p[0] && p[1] === 0, 'no error in the light');
+  }
+
+  if (PART === 'reach') {
+    /* near water its mirror picture is drawn from inside the picture (031). The fog's wrapper (039) shortened the reach of the sun's close shadows in both and put back only one of the two */
+    await G('FOG119.on=true;S.reflect116=true;S.quality=1;window.__tod=.16;1');
+    const v = await G(`(()=>{let b=null,bs=1e9;for(let z=24;z<SZ-24;z+=2)for(let x=24;x<SX-24;x+=2){const h=terrainHeights[x+z*SX];if(h<=SEA+.5||h>SEA+4)continue;let s=0,wet=0;for(let a=-5;a<=5;a+=2)for(let c=-5;c<=5;c+=2)s+=Math.abs(terrainHeights[x+a+(z+c)*SX]-h);for(let k=8;k<26;k+=3)for(let q=0;q<8;q++){const X=Math.floor(x+Math.cos(q*.785)*k),Z=Math.floor(z+Math.sin(q*.785)*k);if(X>0&&Z>0&&X<SX&&Z<SZ&&terrainHeights[X+Z*SX]<SEA)wet++}if(wet<10)continue;let tree=9;for(const t of treeCanopies)tree=Math.min(tree,Math.hypot(t.x-x,t.z-z)*.4);for(const p of props)if(Math.hypot(p.cx-x,p.cz-z)<6)s+=9;s+=tree;if(s<bs){bs=s;b=[x+.5,z+.5]}}return b})()`);
+    ok(v, 'a level place at the shore: ' + JSON.stringify(v)); const R0 = await G('L116.R');
+    const D = await G('L116.st.D'), yaw = Math.atan2(D[2], -D[0]);   /* the sun from the side: shadows lie across the picture */
+    await G(`(()=>{const l=ents.filter(e=>e.type==='villager'&&e.v&&(e.v.age??30)>15).slice(0,3);window.__keep=setInterval(()=>{l.forEach((e,i)=>{const s=(i-1)*1.7,d=4.4,x=${v[0]}-Math.sin(${yaw})*d+Math.cos(${yaw})*s,z=${v[1]}-Math.cos(${yaw})*d-Math.sin(${yaw})*s;e.x=x;e.z=z;e.y=terrainHeights[Math.floor(x)+Math.floor(z)*SX]+1})},20);return l.length})()`);
+    await stand(v[0], v[1], yaw, -.16); await frames(14); await G('window.__rf16=0;{const r0=l116Reflect;l116Reflect=function(){const t=L116.rfLast,r=r0.apply(this,arguments);if(L116.rfLast!==t)window.__rf16++;return r}}1');
+    const n0 = await G('__n16'), t0 = Date.now(); while (Date.now() - t0 < 150000 && await G('__rf16') < 24) await page.waitForTimeout(400);
+    const e = await G('({R:L116.R,rf:__rf16,ok:L116.rfOk,casters:L116.stat.casters,shR0:FOG119.shR0,n:__n16})');
+    ok(e.rf >= 24 && e.ok, 'the water mirrored the world in ' + e.rf + ' of ' + (e.n - n0) + ' pictures'); ok(e.R >= R0 * .99, 'the sun\'s close shadows still reach ' + e.R.toFixed(2) + ' m of ' + R0 + ', ' + e.casters + ' things that throw one'); await shot('reach-shore');
+    /* fires */
+    await G(`window.__tod=.8;window.__bad16=0;HH.on('light116:lights',l=>window.__bad16?[{x:P.x,y:P.y+1,z:P.z-1,r:9,c:[1,NaN,NaN],i:1,ph:0},{x:NaN,y:P.y,z:P.z,r:9,c:[1,.5,.2],i:1,ph:0},...l]:l,{id:'test-true-light-none',owner:'claudeA'});FIRE119.test('fire',3);1`); await frames(10);
+    const whole = '[L116.np,FX119.sims.size,[...FX119.sims.values()].every(s=>Number.isFinite(s.heat)&&Number.isFinite(s.cx)),[...L116.pl,...L116.pc,...L116.ph].every(Number.isFinite)]';
+    const f0 = await G(whole); ok(f0[0] > 0 && f0[1] > 0 && f0[2] && f0[3], 'a fire burns and gives light: ' + JSON.stringify(f0));
+    await G('(()=>{const pn=performance.now,t=pn.call(performance);performance.now=()=>t-300;try{tickFire119()}finally{performance.now=pn}return 1})()'); await frames(4); const f1 = await G(whole); ok(f1[0] > 0 && f1[2] && f1[3], 'the clock once back by .3 s: every flame and lamp still has its numbers ' + JSON.stringify(f1));
+    await G('window.__bad16=1;1'); await frames(4); const f2 = await G(whole); ok(f2[0] > 0 && f2[3], 'two lamps without a number are left out, the others shine: ' + JSON.stringify(f2)); await shot('reach-fire'); await G('window.__bad16=0;clearInterval(__keep);1');
+    const p = await G('[TLIGHT16.M.err,gl.getError(),L116.fail||null]'); ok(!p[0] && p[1] === 0 && !p[2], 'no error in the light');
   }
 
   if (PART === 'look') {

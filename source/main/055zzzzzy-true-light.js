@@ -22,31 +22,38 @@
    rebuilt any more while this light is on, which gives the time back. */
 const TLIGHT16 = (() => {
   const X = SX, Z = SZ, ROWS = 8, H = Z + ROWS, FAR = new Uint8Array(X * Z * 4), FIRE = new Uint8Array(X * 4 * ROWS), B = X - 2;
-  const M = { on: true, err: null, tex: null, ex: 1, haze: .0016, dim: 0, glow: 0, fires: 0, ms: 0, sweeps: 0, FAR, FIRE };
+  const M = { on: true, err: null, tex: null, ex: 1, haze: .0016, dim: 0, glow: 0, fires: 0, ms: 0, sweeps: 0, made: 0, up: 0, rows: 0, FAR, FIRE };
   /* heights: bare ground, and with what stands on it. View of the sky: baked when the world changes */
-  const G = new Float32Array(X * Z), O = new Float32Array(X * Z), CV = new Float32Array(X * Z), Sg = new Float32Array(X * Z), So = new Float32Array(X * Z);
+  let G = new Float32Array(X * Z), O = new Float32Array(X * Z), CV = new Float32Array(X * Z); const Sg = new Float32Array(X * Z), So = new Float32Array(X * Z);
   let verG = -1, tG = -99, rowV = 1e9, sweep = null, dirKey = '', dirty = false;
   const cl = (v, a, b) => v < a ? a : v > b ? b : v;
-  function ground() {
-    for (let i = 0; i < X * Z; i++) { const h = terrainHeights[i]; O[i] = G[i] = h > SEA && h < SY ? h + 1 : SEA + .88; }
+  /* 28 Dec 2026, Jessie: "I want the game to run extremely smoothly". Every six seconds while anything in the world changes (and plants always grow) these three tables were made in one picture, 8 to 18 thousandths
+     of a second, and then the open sky of the whole island again, 24 rows a picture. The sums are the same, but they are written into three other tables, a little in every picture; then the two are laid side by
+     side, and only what is another counts: the open sky is looked at again within 24 metres of ground that rose or fell, and a new sweep begins only if something stands higher or lower. docs/PERFORMANCE.md, tests/slow-work.cjs */
+  let G2 = new Float32Array(X * Z), O2 = new Float32Array(X * Z), C2 = new Float32Array(X * Z), making = null; const need = new Uint8Array(Z), limit = () => S.phone1202 === true ? 1 : 1.6;
+  function ground() { const g = remake(); while (!g.next().done); making = null; take(true); }
+  function take(all) { let up = all, any = all; if (all) need.fill(1);   /* (rows still waiting from the last time go on waiting) */
+    if (!all) for (let z = 0; z < Z; z++) { let g = false, c = false; for (let i = z * X, e = i + X; i < e; i++) { if (G[i] !== G2[i]) { g = true; break; } if (O[i] !== O2[i]) up = true; if (CV[i] !== C2[i]) c = true; } if (g) { up = true; for (let q = Math.max(0, z - 24); q <= Math.min(Z - 1, z + 24); q++) need[q] = 1; } if (c) need[z] = 1; any = any || g || c; }
+    let t = G; G = G2; G2 = t; t = O; O = O2; O2 = t; t = CV; CV = C2; C2 = t; if (up) { sweep = null; dirKey = ''; } M.made++; if (up) M.up++; if (any) rowV = 0; }
+  function* remake() { const G = G2, O = O2, CV = C2; let n = 0;
+    for (let i = 0; i < X * Z; i++) { if (!(i & 16383)) yield; const h = terrainHeights[i]; O[i] = G[i] = h > SEA && h < SY ? h + 1 : SEA + .88; }
     const disc = (x0, z0, r, h) => { for (let z = Math.max(0, Math.floor(z0 - r)); z <= Math.min(Z - 1, z0 + r); z++) for (let x = Math.max(0, Math.floor(x0 - r)); x <= Math.min(X - 1, x0 + r); x++) { const d = Math.hypot(x + .5 - x0, z + .5 - z0); if (d > r) continue; const y = h - 1.4 * (d / r) * (d / r), i = x + z * X; if (y > O[i]) O[i] = y; } };
-    try { for (const h of HH.light16.homes()) disc(h.x, h.z, 5.1, h.g + (h.open ? 3.2 : 5.9)); } catch (_) {}
-    try { for (const l of lots) if (l.state === 'done') { const W = l.rot & 1 ? l.D : l.W, D = l.rot & 1 ? l.W : l.D; for (let z = Math.max(0, l.z); z < Math.min(Z, l.z + D); z++) for (let x = Math.max(0, l.x); x < Math.min(X, l.x + W); x++) O[x + z * X] = Math.max(O[x + z * X], l.y + 6); } } catch (_) {}
-    for (const t of treeCanopies) { if (t.felled || t._fell) continue; const h = treeTall(t); if (h > 1) disc(t.x, t.z, t.pine ? 1.9 : 2.4, t.y + h + .6); }
+    yield; try { for (const h of HH.light16.homes()) disc(h.x, h.z, 5.1, h.g + (h.open ? 3.2 : 5.9)); } catch (_) {}
+    yield; try { for (const l of lots) if (l.state === 'done') { const W = l.rot & 1 ? l.D : l.W, D = l.rot & 1 ? l.W : l.D; for (let z = Math.max(0, l.z); z < Math.min(Z, l.z + D); z++) for (let x = Math.max(0, l.x); x < Math.min(X, l.x + W); x++) O[x + z * X] = Math.max(O[x + z * X], l.y + 6); } } catch (_) {}
+    for (const t of treeCanopies) { if (!(++n & 31)) yield; if (t.felled || t._fell) continue; const h = treeTall(t); if (h > 1) disc(t.x, t.z, t.pine ? 1.9 : 2.4, t.y + h + .6); }
     /* what grows keeps the sky off the ground under it: most under a crown, some beside a bush. No plant stands on evenly lit ground */
-    CV.fill(0); const veil = (x0, z0, r, k) => { for (let z = Math.max(0, Math.floor(z0 - r)); z <= Math.min(Z - 1, z0 + r); z++) for (let x = Math.max(0, Math.floor(x0 - r)); x <= Math.min(X - 1, x0 + r); x++) { const d = Math.hypot(x + .5 - x0, z + .5 - z0) / r; if (d < 1) { const i = x + z * X; CV[i] = 1 - (1 - CV[i]) * (1 - k * (1 - d * d)); } } };
-    for (const t of treeCanopies) if (!t.felled && !t._fell && treeTall(t) > 1) veil(t.x, t.z, t.pine ? 2.6 : 3.4, .42);
-    try { for (const f of F119.plan || []) { const k = VEIL[f.kind]; if (k) veil(f.x, f.z, k[0] * (f.s || 1) + .55, k[1]); } } catch (_) {}
-    rowV = 0;
+    yield; CV.fill(0); const veil = (x0, z0, r, k) => { for (let z = Math.max(0, Math.floor(z0 - r)); z <= Math.min(Z - 1, z0 + r); z++) for (let x = Math.max(0, Math.floor(x0 - r)); x <= Math.min(X - 1, x0 + r); x++) { const d = Math.hypot(x + .5 - x0, z + .5 - z0) / r; if (d < 1) { const i = x + z * X; CV[i] = 1 - (1 - CV[i]) * (1 - k * (1 - d * d)); } } };
+    for (const t of treeCanopies) { if (!(++n & 31)) yield; if (!t.felled && !t._fell && treeTall(t) > 1) veil(t.x, t.z, t.pine ? 2.6 : 3.4, .42); }
+    try { for (const f of F119.plan || []) { if (!(++n & 63)) yield; const k = VEIL[f.kind]; if (k) veil(f.x, f.z, k[0] * (f.s || 1) + .55, k[1]); } } catch (_) {}
   }
   const VEIL = { bracken: [.9, .34], cardon: [1.2, .5], tabaiba: [.8, .38], rushb: [.6, .34], rush: [.6, .34], sabina: [1.4, .45], heath: [1, .4], shrub: [.7, .34], tajinaste: [.6, .3], mocan: [.8, .4], vine: [.8, .3], palm: [1.2, .3] };
   /* open sky: the height of the skyline in eight directions, at 2, 5, 11 and 24 m */
   const DIR = [[1, 0], [.707, .707], [0, 1], [-.707, .707], [-1, 0], [-.707, -.707], [0, -1], [.707, -.707]], RAD = [2, 5, 11, 24];
-  function views(rows) { const z1 = Math.min(Z, rowV + rows);
-    for (let z = rowV; z < z1; z++) for (let x = 0; x < X; x++) { const i = x + z * X, y = G[i] + .4; let s = 0;
+  function views(rows) { let z = rowV; const end = performance.now() + (rows < Z ? limit() : 1e9);
+    for (; z < Z && rows > 0; z++) { if (!need[z]) continue; if (performance.now() > end) break; rows--; need[z] = 0; M.rows++; for (let x = 0; x < X; x++) { const i = x + z * X, y = G[i] + .4; let s = 0;
       for (let k = 0; k < 8; k++) { let t = 0; for (let j = 0; j < 4; j++) { const r = RAD[j], a = Math.round(x + DIR[k][0] * r), b = Math.round(z + DIR[k][1] * r); if (a < 0 || b < 0 || a >= X || b >= Z) break; const q = (G[a + b * X] - y) / r; if (q > t) t = q; } s += 1 / (1 + t * t); }
-      const o = i * 4; FAR[o + 2] = Math.round(255 * (.30 + .70 * s / 8) * (1 - CV[i])); FAR[o + 3] = Math.round(cl(G[i] / SY, 0, 1) * 255); }
-    rowV = z1; if (rowV >= Z) dirty = true; }
+      const o = i * 4; FAR[o + 2] = Math.round(255 * (.30 + .70 * s / 8) * (1 - CV[i])); FAR[o + 3] = Math.round(cl(G[i] / SY, 0, 1) * 255); } }
+    rowV = z; if (rowV >= Z) dirty = true; }
   /* one sweep of the light over the island, starting on the side it comes from. S: how high the shadow stands here, thrown by everything upstream */
   function startSweep(D) { const m = Math.max(Math.abs(D[0]), Math.abs(D[2])) || 1, xM = Math.abs(D[0]) >= Math.abs(D[2]), dx = D[0] / m, dz = D[2] / m;
     sweep = { xM, dx, dz, drop: Math.max(.045, D[1] / Math.hypot(D[0], D[2])) * Math.hypot(dx, dz), i: 0, n: xM ? X : Z }; }
@@ -98,9 +105,10 @@ const TLIGHT16 = (() => {
   let last = 0; const RX = [0, 2, -2, 0, 0, 4, -4, 3, -3], RZ = [0, 0, 0, 2, -2, 3, -3, -4, 4];
   function frame(st) {
     if (!M.on) return; const t0 = performance.now(), now = t0 / 1000, dt = Math.min(.1, last ? now - last : .1), first = !last; last = now;
-    if (verG !== worldVer && now - tG > 6 || verG < 0) { verG = worldVer; tG = now; ground(); if (sweep) sweep = null; dirKey = ''; }
+    if (verG < 0) { verG = worldVer; tG = now; ground(); } else if (!making && verG !== worldVer && now - tG > 6) { verG = worldVer; tG = now; making = remake(); }
+    if (making) { const end = t0 + limit(); do if (making.next().done) { making = null; take(false); break; } while (performance.now() < end); }
     const D = st.D, key = Math.round(D[0] * 90) + ':' + Math.round(D[1] * 90) + ':' + Math.round(D[2] * 90); if (!sweep && key !== dirKey) { dirKey = key; startSweep(D); }
-    if (rowV < Z) views(first ? Z : 24); if (sweep) runSweep(first ? 1e9 : 40); tables(L116.pl, L116.np); upload();
+    if (rowV < Z) { if (first) views(Z); else if (!making) views(24); } if (sweep) runSweep(first ? 1e9 : 40); tables(L116.pl, L116.np); upload();
     /* the eye: how much sun and sky reach the place it stands in */
     const x = cl(Math.floor(camEx), 0, X - 1), z = cl(Math.floor(camEz), 0, Z - 1), i = x + z * X; let open = 1; try { open = HH.light16.open(x, z) / 255; } catch (_) {}
     const shade = cl((So[i] - camEy) * .8, 0, 1), day = cl(st.s * 4 + .2, 0, 1), sun = (1 - shade) * day * (1 - (st.wet || 0) * .8), dark = 1 - day;
@@ -120,9 +128,12 @@ const TLIGHT16 = (() => {
   /* the three nearest fires, for the mist of the screen pass (014): by day they are lost in it */
   function mist(u) { const k = M.on && L116.st && !P.headWater ? cl(1.1 - (L116.st.s || 0) * 4, 0, 1) : 0; for (let i = 0; i < 3; i++) { const o = i * 4, on = k > 0 && i < L116.np && L116.pl[o + 3] > 0; ML[o] = L116.pl[o] - camEx; ML[o + 1] = L116.pl[o + 1] - camEy; ML[o + 2] = L116.pl[o + 2] - camEz; ML[o + 3] = Math.max(3, L116.pl[o + 3] * .6); MC[o] = L116.pc[o]; MC[o + 1] = L116.pc[o + 1]; MC[o + 2] = L116.pc[o + 2]; MC[o + 3] = on ? k : 0; }
     const a = u['uGl[0]'] || u.uGl, b = u['uGc[0]'] || u.uGc; if (a) gl.uniform4fv(a, ML); if (b) gl.uniform4fv(b, MC); }
-  const api = { M, SLOT, frame, tables, mist, row: i => ({ n: nS, on: [...S16.subarray(0, Math.min(nS, 12) * 6)].map(v => +v.toFixed(2)), a: Array.from({ length: X }, (_, c) => FIRE[(c + i * 2 * X) * 4 + 3]).filter(v => v > 0).length }), send(u) { send(u); }, sky(u) { if (!u.uL116E) return; U[0] = M.on ? M.ex : 1; U[1] = 0; U[2] = M.on ? M.dim : 0; U[3] = M.on ? M.glow : 0; gl.uniform4fv(u.uL116E, U); for (let i = 0; i < 2; i++) { const o = i * 4, on = L116.pl[o + 3] > 0; GL[o] = L116.pl[o] - camEx; GL[o + 1] = L116.pl[o + 1] - camEy; GL[o + 2] = L116.pl[o + 2] - camEz; GL[o + 3] = L116.pl[o + 3] * .6; GC[o] = L116.pc[o]; GC[o + 1] = L116.pc[o + 1]; GC[o + 2] = L116.pc[o + 2]; GC[o + 3] = on ? 1 : 0; } const a = u['uGl[0]'] || u.uGl, b = u['uGc[0]'] || u.uGc; if (a) gl.uniform4fv(a, GL); if (b) gl.uniform4fv(b, GC); } };
+  /* for the test: all of it in one go as it was, or to the end of what has begun */
+  const whole = () => { ground(); views(Z); finish(); }, finish = () => { if (making) { while (!making.next().done); making = null; take(false); } if (rowV < Z) views(Z); if (!sweep && L116.st) { dirKey = ''; startSweep(L116.st.D); } if (sweep) runSweep(1e9); };
+  const api = { M, SLOT, whole, finish, begin: () => { making = remake(); }, fresh: () => { verG = -1; last = 0; making = null; }, frame, tables, mist, row: i => ({ n: nS, on: [...S16.subarray(0, Math.min(nS, 12) * 6)].map(v => +v.toFixed(2)), a: Array.from({ length: X }, (_, c) => FIRE[(c + i * 2 * X) * 4 + 3]).filter(v => v > 0).length }), send(u) { send(u); }, sky(u) { if (!u.uL116E) return; U[0] = M.on ? M.ex : 1; U[1] = 0; U[2] = M.on ? M.dim : 0; U[3] = M.on ? M.glow : 0; gl.uniform4fv(u.uL116E, U); for (let i = 0; i < 2; i++) { const o = i * 4, on = L116.pl[o + 3] > 0; GL[o] = L116.pl[o] - camEx; GL[o + 1] = L116.pl[o + 1] - camEy; GL[o + 2] = L116.pl[o + 2] - camEz; GL[o + 3] = L116.pl[o + 3] * .6; GC[o] = L116.pc[o]; GC[o + 1] = L116.pc[o + 1]; GC[o + 2] = L116.pc[o + 2]; GC[o + 3] = on ? 1 : 0; } const a = u['uGl[0]'] || u.uGl, b = u['uGc[0]'] || u.uGc; if (a) gl.uniform4fv(a, GL); if (b) gl.uniform4fv(b, GC); } };
   return api;
 })();
+HH.on('startGame:before', () => TLIGHT16.fresh(), { id: 'truelight16-another-world', owner: 'claudeA' });   /* another world: its first picture makes all of it at once */
 /* the lights are known: make the tables. The old top-down shadow picture (009) is drawn by nobody while this light is on */
 { const old = l116Lights; l116Lights = function (st) { const r = old.apply(this, arguments); try { TLIGHT16.frame(st); } catch (e) { TLIGHT16.M.err = String(e && e.stack || e); } return r; }; }
 { const old = shBuild; shBuild = function () { if (L116.active) return; return old.apply(this, arguments); }; }
