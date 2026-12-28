@@ -6,7 +6,7 @@
     donkey: 'A donkey brays', wolf: 'A wolf howls', lynx: 'A lynx huffs', cattle: 'Cattle lowing',
     shearwater: 'A shearwater calls at night', crane: 'A crane calls', reedhen: 'A reedhen calls',
     eagle: 'An eagle calls', insectBuzz: 'An insect flies past',
-    stepGrass: 'Footsteps on grass', stepGrassRun: 'Running through grass', stepStone: 'Footsteps on stone',
+    stepGrass: 'Footsteps on grass', stepGrassRun: 'Running through grass', runGrass: 'Running through tall grass', bareFoot: 'A bare foot comes down', twigSnap: 'A twig snaps underfoot', stepStone: 'Footsteps on stone',
     stepWood: 'Footsteps on timber', stepSand: 'Footsteps on sand', stepGravel: 'Footsteps on gravel',
     stepMud: 'Footsteps in mud', stepLeaves: 'Footsteps in leaves', stepWater: 'Wading through water', stepHoof: 'Hooves on the path',
     swimStroke: 'Swimming strokes', swimEnter: 'A splash into water', swimDuck: 'A dive beneath water',
@@ -1726,9 +1726,11 @@
       src.buffer = clip.buffer;
       // Preserve species pitch. Small variation is limited to material foley.
       const animal = NATURE.has(options.kind);
-      const rate = animal ? 1 : 0.98 + rnd() * 0.04;
+      const rate = options.rate > 0 ? options.rate : animal ? 1 : 0.98 + rnd() * 0.04; // a footstep brings its own (HH.steps16)
       src.playbackRate.value = rate;
-      const duration = Math.min(clip.duration, clip.buffer.duration - clip.offset, options.maxDuration ?? (options.item === "knife" || options.item === "dagger" ? .22 : Infinity));
+      const skip = Math.min(options.skip || 0, clip.duration * .5); // start a little way into the clip, so its blow falls when the foot does
+      t += options.delay || 0;
+      const duration = Math.min(clip.duration - skip, clip.buffer.duration - clip.offset - skip, options.maxDuration ?? (options.item === "knife" || options.item === "dagger" ? .22 : Infinity));
       const level = .55 * (options.sampleLevel ?? 1);
       const end = t + duration / rate;
       gain.gain.setValueAtTime(0, t);
@@ -1736,7 +1738,7 @@
       gain.gain.setValueAtTime(level, Math.max(t + .008, end - .025));
       gain.gain.linearRampToValueAtTime(0, end);
       src.connect(gain); gain.connect(r.gain);
-      src.start(t, clip.offset, duration); src.stop(end + .01);
+      src.start(t, clip.offset + skip, duration); src.stop(end + .01);
       r.sources.push(src); r.nodes.push(src, gain); r.end = r.recording ? Math.max(r.end, end + .1) : end + .1;
       r.recording = r.recording ? r.recording + "+" + clip.asset : clip.asset;
     }
@@ -1819,6 +1821,11 @@
         recorded = shotSlot && shotBuf(shotSlot);
       if (fieldRecording) {
         recordedEffect(r, t, fieldRecording, { ...options, kind });
+        // one event made of several recordings: a footstep is the ground, and the weight of the body on it
+        if (options.layers) for (const l of options.layers) if (l.sampleLevel > .01) {
+          const more = sfxBank.pick(l.kind, l);
+          if (more) recordedEffect(r, t, more, l);
+        }
         if (kind === "hitBlade" && options.item === "axe") {
           const edge = sfxBank.pick("hitBlade");
           if (edge) recordedEffect(r, t, edge, { kind, maxDuration: .18, sampleLevel: .3 });

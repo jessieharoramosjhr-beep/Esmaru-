@@ -687,6 +687,7 @@ HH.playfix1194 = PF1194;
   const REF = { jog: 4.4, sprint: 8.8, sprint0: 6.4, swim: .75, swimSpr: 1.07, swimHz: 1.67, kickWind: .2, lean: .05, turnW: Math.PI / .65, shuffle: 1.3, stamPerM: 16 / 6.4 };
   MV.REF = REF;
   function mvSprintAdd(dt) { try {
+      if (HH.effort16?.on()) return null; /* Lisuna's whole run is worked out in one place (055zzzzzzz7) */
       if (!MV.cfg.ref || !P.sprint || !P.onGround || P.inWater || P.flying || P.dead || (typeof riding === 'function' && riding())) return null;
       const carry = typeof carrySpeed78 === 'function' ? carrySpeed78() : 1; if (carry < .89) return null; /* as in 001 */ if (typeof isCreative === 'function' && !isCreative() && !(P.stam > 4)) return null;
       if ((typeof PK119 !== 'undefined' && PK119.a) || (typeof CB !== 'undefined' && (CB.grap || CB.dodge)) || (typeof body106Recovering === 'function' && body106Recovering(P))) return null;

@@ -66,9 +66,12 @@
       const ready = ids.map(id => [id, load(id)]).filter(([, a]) => a?.buffer);
       if (!ready.length) return null;
       const all = ready.flatMap(([id, a]) => catalog.assets[id].slices.map((slice, i) => ({ id, a, slice, i })));
-      const previous = last.get(kind), pool = all.filter(v => v.id + ':' + v.i !== previous);
+      // Not the last few again: with five steps to choose from, the same one every other time is heard as a machine.
+      let past = last.get(kind); if (!past) last.set(kind, past = []);
+      const keep = Math.min(4, Math.floor(all.length / 2)); while (past.length > keep) past.shift();
+      const pool = all.filter(v => !past.includes(v.id + ':' + v.i));
       const chosen = (pool.length ? pool : all)[Math.floor(Math.random() * (pool.length || all.length))];
-      last.set(kind, chosen.id + ':' + chosen.i);
+      past.push(chosen.id + ':' + chosen.i);
       return { buffer: chosen.a.buffer, offset: chosen.slice[0], duration: chosen.slice[1], asset: chosen.id };
     }
     return { prime, pick, has: key => entries(key).length > 0,

@@ -758,7 +758,7 @@ function g119Frame() {
 { const _r = render; render = function () { try { g119Frame(); } catch (e) { G119.err = 'frame: ' + (e && e.message || e); } return _r.apply(this, arguments); }; }
 
 /* ---------- 5. walking: soft sand and loose cinder slow you, rough lava more ---------- */
-function g119Walk(x, z) { const g = g119At(x, z); if (!g || P.inWater) return 1; let f = 1; f -= Math.max(g.sand, g.black) * .12 + g.picon * .1 + g.lava * (1 - g.rope) * .26 + g.lava * g.rope * .1 + g.pebble * .18; return Math.max(.66, f); }
+function g119Walk(x, z) { const g = g119At(x, z); if (!g || P.inWater || HH.effort16?.on()) return 1; /* for Lisuna the ground is in what a metre costs (055zzzzzzz7) */ let f = 1; f -= Math.max(g.sand, g.black) * .12 + g.picon * .1 + g.lava * (1 - g.rope) * .26 + g.lava * g.rope * .1 + g.pebble * .18; return Math.max(.66, f); }
 { const _kb = kbMove; kbMove = function () { const r = _kb.apply(this, arguments); const f = G119.kbF || 1; if (f >= .999) return r; const l = Math.hypot(r[0], r[1]); const n = l > 1 ? 1 / l : 1; return [r[0] * n * f, r[1] * n * f]; }; }
 { const _up = updatePlayer; updatePlayer = function (dt) {
     if (P.inWater || P.flying || (typeof riding === 'function' && riding()) || IN.on || bmOn) { G119.kbF = 1; return _up.apply(this, arguments); }

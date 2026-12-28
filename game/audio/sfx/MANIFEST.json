@@ -690,6 +690,45 @@
         "docs/LISUNA.md section 2 (dress)"
       ]
     },
+    "bare-foot": {
+      "title": "Footsteps (barefoot on wooden stairs)",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/footsteps-barefoot-on-wooden-stairs-s0181.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/bwf-en/0181.wav",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "15 steps from a man climbing wooden stairs barefoot.",
+      "sha256": "09f1e26a2ae86e0c67f98f296b7691379f5faeb3f089d85a8bd84e131fad05e5",
+      "retrieved": "2026-12-28",
+      "research_note": "Bare feet and body weight. Everything over 480 Hz (the wood) is taken off, so only the weight of a heel and sole coming down is left, to lie under the sound of the ground.",
+      "supporting_references": []
+    },
+    "run-grass": {
+      "title": "Running in the tall grass",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/running-in-the-tall-grass-s1843.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/bwf-en/1843.wav",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "A human is running in the tall grass.",
+      "sha256": "8e37390e7ab120413ed468d21f6b37d4ade35540ceab7ad88962e5dcf2803c6d",
+      "retrieved": "2026-12-28",
+      "research_note": "A real run, about three steps a second, with the weight of the runner in it. Each clip is one whole footfall.",
+      "supporting_references": []
+    },
+    "twig-snap": {
+      "title": "Steps on the twigs",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/steps-on-the-twigs-s1301.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/bwf-en/1301.wav",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Steps on twigs, outdoors.",
+      "sha256": "aaef4d93d72f5a1e54690918b063c660c485c3f26c96256fc21302a5697d764a",
+      "retrieved": "2026-12-28",
+      "research_note": "One twig at a time, now and then, where trees drop them.",
+      "supporting_references": []
+    },
     "quern": {
       "title": "quern1.aif",
       "author": "neilg",
@@ -2427,6 +2466,294 @@
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "changes": "Cuts, mono conversion, filters, normalization, fades and MP3 encoding; see processing."
     },
+    "bare-foot": {
+      "file": "audio/sfx/bare-foot.mp3",
+      "source": "bare-foot",
+      "slices": [
+        [
+          0.0,
+          0.26
+        ],
+        [
+          0.32,
+          0.26
+        ],
+        [
+          0.64,
+          0.26
+        ],
+        [
+          0.96,
+          0.26
+        ],
+        [
+          1.28,
+          0.26
+        ],
+        [
+          1.6,
+          0.26
+        ],
+        [
+          1.92,
+          0.26
+        ],
+        [
+          2.24,
+          0.26
+        ],
+        [
+          2.56,
+          0.26
+        ],
+        [
+          2.88,
+          0.26
+        ]
+      ],
+      "source_cuts": [
+        [
+          0.64,
+          0.26
+        ],
+        [
+          1.65,
+          0.26
+        ],
+        [
+          2.13,
+          0.26
+        ],
+        [
+          4.82,
+          0.26
+        ],
+        [
+          5.15,
+          0.26
+        ],
+        [
+          5.58,
+          0.26
+        ],
+        [
+          6.05,
+          0.26
+        ],
+        [
+          6.7,
+          0.26
+        ],
+        [
+          7.3,
+          0.26
+        ],
+        [
+          9.36,
+          0.26
+        ]
+      ],
+      "duration": 3.24,
+      "sample_rate": 32000,
+      "channels": 1,
+      "bytes": 32805,
+      "sha256": "2debd57b739ee5a053caaf3f0bf4c41a97f0ba834df8fc8c8641d7ef5b2e70b0",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Cuts, mono conversion, filters, normalization, fades and MP3 encoding; see processing."
+    },
+    "run-grass": {
+      "file": "audio/sfx/run-grass.mp3",
+      "source": "run-grass",
+      "slices": [
+        [
+          0.0,
+          0.33
+        ],
+        [
+          0.39,
+          0.33
+        ],
+        [
+          0.78,
+          0.33
+        ],
+        [
+          1.17,
+          0.33
+        ],
+        [
+          1.56,
+          0.33
+        ],
+        [
+          1.95,
+          0.33
+        ],
+        [
+          2.34,
+          0.33
+        ],
+        [
+          2.73,
+          0.33
+        ],
+        [
+          3.12,
+          0.33
+        ],
+        [
+          3.51,
+          0.33
+        ],
+        [
+          3.9,
+          0.33
+        ],
+        [
+          4.29,
+          0.33
+        ],
+        [
+          4.68,
+          0.33
+        ],
+        [
+          5.07,
+          0.33
+        ]
+      ],
+      "source_cuts": [
+        [
+          5.25,
+          0.33
+        ],
+        [
+          5.61,
+          0.33
+        ],
+        [
+          5.96,
+          0.33
+        ],
+        [
+          6.32,
+          0.33
+        ],
+        [
+          6.69,
+          0.33
+        ],
+        [
+          7.03,
+          0.33
+        ],
+        [
+          7.37,
+          0.33
+        ],
+        [
+          7.7,
+          0.33
+        ],
+        [
+          8.07,
+          0.33
+        ],
+        [
+          8.41,
+          0.33
+        ],
+        [
+          8.78,
+          0.33
+        ],
+        [
+          9.11,
+          0.33
+        ],
+        [
+          9.51,
+          0.33
+        ],
+        [
+          9.83,
+          0.33
+        ]
+      ],
+      "duration": 5.508,
+      "sample_rate": 32000,
+      "channels": 1,
+      "bytes": 55485,
+      "sha256": "409649da5f241ee6734bfdf0aa7777c68274846aaca77db87507c369d98fe002",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Cuts, mono conversion, filters, normalization, fades and MP3 encoding; see processing."
+    },
+    "twig-snap": {
+      "file": "audio/sfx/twig-snap.mp3",
+      "source": "twig-snap",
+      "slices": [
+        [
+          0.0,
+          0.2
+        ],
+        [
+          0.26,
+          0.2
+        ],
+        [
+          0.52,
+          0.2
+        ],
+        [
+          0.78,
+          0.2
+        ],
+        [
+          1.04,
+          0.2
+        ],
+        [
+          1.3,
+          0.2
+        ]
+      ],
+      "source_cuts": [
+        [
+          0.23,
+          0.2
+        ],
+        [
+          0.59,
+          0.2
+        ],
+        [
+          2.14,
+          0.2
+        ],
+        [
+          3.03,
+          0.2
+        ],
+        [
+          4.04,
+          0.2
+        ],
+        [
+          5.2,
+          0.2
+        ]
+      ],
+      "duration": 1.62,
+      "sample_rate": 32000,
+      "channels": 1,
+      "bytes": 16605,
+      "sha256": "6cd9550e70b371ea10980d54a8817c4a27179321371c1be2e2cff8c9c90595cf",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Cuts, mono conversion, filters, normalization, fades and MP3 encoding; see processing."
+    },
     "quern": {
       "file": "audio/sfx/quern.mp3",
       "source": "quern",
@@ -2651,8 +2978,17 @@
     ],
     "rooster": [
       "rooster"
+    ],
+    "bareFoot": [
+      "bare-foot"
+    ],
+    "runGrass": [
+      "run-grass"
+    ],
+    "twigSnap": [
+      "twig-snap"
     ]
   },
   "processing": "Reviewed cuts; mono 32 kHz, high/low-pass, per-clip peak -6 dBFS, 5 ms attack / 20 ms release, 60 ms gaps, MP3 80 kbps. No animal pitch shifts. Sources may themselves be lossy; no mastering claim.",
-  "total_bytes": 1373770
+  "total_bytes": 1623532
 }

@@ -542,7 +542,7 @@ HH.stride16 = (() => {
       F.uneven = clamp((F.gr - F.gl) * .18, -.09, .09); if (mine(o)) PG.uneven = F.uneven;   /* off a hurt leg in a hurry: the good foot comes down early, so its step is the short one (antalgic gait) */
       /* a dress to the ankle shortens every step; a Keilan skirt is a wrap that ends at the knee and opens in front: it hardly does */
       F.dress = o.longSkirt && !D.lisunaMesh && !dn.hhOriginalWear && !o.native63 ? 1 : 0;
-      F.step = (F.dress ? .80 : o.longSkirt ? lerp(.95, 1, r) : 1) * (1 - .12 * R.old - .06 * R.wide) * clamp((F.gl + F.gr) / 2, .45, 1.15) * clamp(1 - .6 * (F.grade - .12), .6, 1); }
+      F.step = (F.dress ? .80 : o.longSkirt ? lerp(.95, 1, r) : 1) * (1 - .12 * R.old - .06 * R.wide) * clamp((F.gl + F.gr) / 2, .45, 1.15) * clamp(1 - .6 * (F.grade - .12), .6, 1) * (mine(o) && HH.effort16?.on() ? HH.effort16.step : 1); }   /* her rhythm, loose sand and tired legs shorten it too (055zzzzzzz7) */
     F.hip = hipH(F); A.P0[0] += (F.hip - 1) * R.leg - .06 * (o.gKb || 0) * R.leg - w * (1 - r) * (clamp(W[2], .3, 2.2) - 1) * .009 * cos(2 * (ph - PI / 2 - TAU * .07));
     const gap = max(0, (F.gl + F.gr) / 2 - min(F.gl, F.gr)); if (gap > .02) { const g = frac((ph - PI / 2) / TAU + (F.gr < F.gl ? .5 + F.uneven : 0)); A.P0[0] -= gap * .09 * w * ss(0, .12, g) * (1 - ss(.35, .60, g)); }   /* a limp dips over the hurt leg */
     if (on) {

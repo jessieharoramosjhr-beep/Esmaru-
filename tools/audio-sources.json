@@ -689,6 +689,45 @@
       "supporting_references": [
         "docs/LISUNA.md section 2 (dress)"
       ]
+    },
+    "bare-foot": {
+      "title": "Footsteps (barefoot on wooden stairs)",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/footsteps-barefoot-on-wooden-stairs-s0181.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/bwf-en/0181.wav",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "15 steps from a man climbing wooden stairs barefoot.",
+      "sha256": "09f1e26a2ae86e0c67f98f296b7691379f5faeb3f089d85a8bd84e131fad05e5",
+      "retrieved": "2026-12-28",
+      "research_note": "Bare feet and body weight. Everything over 480 Hz (the wood) is taken off, so only the weight of a heel and sole coming down is left, to lie under the sound of the ground.",
+      "supporting_references": []
+    },
+    "run-grass": {
+      "title": "Running in the tall grass",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/running-in-the-tall-grass-s1843.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/bwf-en/1843.wav",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "A human is running in the tall grass.",
+      "sha256": "8e37390e7ab120413ed468d21f6b37d4ade35540ceab7ad88962e5dcf2803c6d",
+      "retrieved": "2026-12-28",
+      "research_note": "A real run, about three steps a second, with the weight of the runner in it. Each clip is one whole footfall.",
+      "supporting_references": []
+    },
+    "twig-snap": {
+      "title": "Steps on the twigs",
+      "author": "Joseph SARDIN",
+      "source_url": "https://bigsoundbank.com/steps-on-the-twigs-s1301.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/bwf-en/1301.wav",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "Steps on twigs, outdoors.",
+      "sha256": "aaef4d93d72f5a1e54690918b063c660c485c3f26c96256fc21302a5697d764a",
+      "retrieved": "2026-12-28",
+      "research_note": "One twig at a time, now and then, where trees drop them.",
+      "supporting_references": []
     }
   },
   "assets": {
@@ -1647,6 +1686,158 @@
       "peak_dbfs": -6,
       "file": "audio/sfx/leather-grab.mp3",
       "raw_name": "fs-399540.mp3"
+    },
+    "bare-foot": {
+      "source": "bare-foot",
+      "clips": [
+        [
+          0.64,
+          0.26
+        ],
+        [
+          1.65,
+          0.26
+        ],
+        [
+          2.13,
+          0.26
+        ],
+        [
+          4.82,
+          0.26
+        ],
+        [
+          5.15,
+          0.26
+        ],
+        [
+          5.58,
+          0.26
+        ],
+        [
+          6.05,
+          0.26
+        ],
+        [
+          6.7,
+          0.26
+        ],
+        [
+          7.3,
+          0.26
+        ],
+        [
+          9.36,
+          0.26
+        ]
+      ],
+      "highpass_hz": 45,
+      "lowpass_hz": 480,
+      "peak_dbfs": -6,
+      "file": "audio/sfx/bare-foot.mp3",
+      "raw_name": "0181.wav"
+    },
+    "run-grass": {
+      "source": "run-grass",
+      "clips": [
+        [
+          5.25,
+          0.33
+        ],
+        [
+          5.61,
+          0.33
+        ],
+        [
+          5.96,
+          0.33
+        ],
+        [
+          6.32,
+          0.33
+        ],
+        [
+          6.69,
+          0.33
+        ],
+        [
+          7.03,
+          0.33
+        ],
+        [
+          7.37,
+          0.33
+        ],
+        [
+          7.7,
+          0.33
+        ],
+        [
+          8.07,
+          0.33
+        ],
+        [
+          8.41,
+          0.33
+        ],
+        [
+          8.78,
+          0.33
+        ],
+        [
+          9.11,
+          0.33
+        ],
+        [
+          9.51,
+          0.33
+        ],
+        [
+          9.83,
+          0.33
+        ]
+      ],
+      "highpass_hz": 50,
+      "lowpass_hz": 9000,
+      "peak_dbfs": -6,
+      "level": "together",
+      "file": "audio/sfx/run-grass.mp3",
+      "raw_name": "1843.wav"
+    },
+    "twig-snap": {
+      "source": "twig-snap",
+      "clips": [
+        [
+          0.23,
+          0.2
+        ],
+        [
+          0.59,
+          0.2
+        ],
+        [
+          2.14,
+          0.2
+        ],
+        [
+          3.03,
+          0.2
+        ],
+        [
+          4.04,
+          0.2
+        ],
+        [
+          5.2,
+          0.2
+        ]
+      ],
+      "highpass_hz": 200,
+      "lowpass_hz": 8000,
+      "peak_dbfs": -6,
+      "level": "together",
+      "file": "audio/sfx/twig-snap.mp3",
+      "raw_name": "1301.wav"
     }
   },
   "cues": {
@@ -1836,6 +2027,15 @@
     ],
     "rooster": [
       "rooster"
+    ],
+    "bareFoot": [
+      "bare-foot"
+    ],
+    "runGrass": [
+      "run-grass"
+    ],
+    "twigSnap": [
+      "twig-snap"
     ]
   }
 }

@@ -754,7 +754,7 @@ HH.islandNight=(()=>{
       // In a film shot (055zzzzzz4) she goes where the stick points in the picture; null: her own eyes, as always.
       const shot16=trail?.run16?null:HH.shots16?.steer(ax,held,b,drag,dt,trail,stop);
       if(shot16){inp.mx=0;inp.mz=shot16.k}
-      if(CB.crouch){const k=lowStick16(inp.mx,inp.mz);inp.mx*=k;inp.mz*=k}P.sprint=!CB.crouch&&inp.mz>(trail?.run16?.16:.72);
+      if(CB.crouch){const k=lowStick16(inp.mx,inp.mz);inp.mx*=k;inp.mz*=k}P.sprint=!CB.crouch&&inp.mz>(trail?.run16?.16:.72);if(HH.effort16)HH.effort16.scared=!!trail?.run16;
       if(trail?.run16&&inp.mz>.16){const a=trail.steer16==null?0:trail.steer16-P.yaw;inp.mz=Math.cos(a);inp.mx=-Math.sin(a);CB.crouch=false}   /* run16: to Aulinai (055zzzzzze) */
       if(shot16){P.yaw=shot16.yaw;P.pitch=shot16.pitch}
       else{P.yaw-=right*real*2.5;P.pitch=clamp(P.pitch-(dz(ax[3]||0)+(drag?clamp(drag.dy/120,-1,1):0))*real*1.8,-1.38,1.14)}
@@ -845,7 +845,9 @@ HH.islandNight=(()=>{
         // Lisuna can run, fall back and she slows, then stops and looks back for her.
         const gap=dist(P,runner);
         // She stops past 13 m and only moves on once Lisuna is inside 10 m, so she never flickers at the edge.
-        let want=runner.gaveUp?6.2:gap>(runner.wait?10:13)?0:clamp(4.6+(9-gap)*.7,2.4,8.2);
+        // She has run the same way: up a hill, in the sand and out of breath she is no faster than Lisuna can be (055zzzzzzz7).
+        const hers=HH.effort16?.on()?HH.effort16.cap:8.8;
+        let want=runner.gaveUp?Math.min(6.2,hers+.6):gap>(runner.wait?10:13)?0:clamp(Math.min(4.6,hers*.92)+(9-gap)*.7,Math.min(2.4,hers*.7),Math.min(8.2,hers+.8));
         // Hidden by a bend or a trunk, she stops and looks back for Lisuna; comeBack steps her into view.
         if(!runner.gaveUp&&!visible&&blind>.6)want=0;
         if(gap<3.5)want=Math.max(want,Math.hypot(P.vx,P.vz)+1.5);

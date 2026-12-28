@@ -23,7 +23,7 @@
 const AFTER16 = { on: true, shake: 0, why: '', exert: 0, breath: 0, caught: false, bitAt: -1, applied: 0, err: null, log: [] };
 {
   const A16 = AFTER16, TAU_SHAKE = 22, TAU_EXERT = 35, CLUTCH = 120;
-  let last = 0, t = 0;
+  let last = 0, t = 0, lastPh = null;
   function live() { try { return !!HH.islandNight?.active; } catch (_) { return false; } }
   function story() { try { return HH.lisunaDays?.live?.()?.story || null; } catch (_) { return null; } }
   function update() {
@@ -34,13 +34,18 @@ const AFTER16 = { on: true, shake: 0, why: '', exert: 0, breath: 0, caught: fals
     if (A16.shake < .01) A16.shake = 0;
     let v = 0;
     try { if (typeof playerDNA === 'function' && playerDNA().castId === 'orig.lisuna') v = Math.hypot(P.vx, P.vz); } catch (_) {}
-    // Running (over 3.2 m/s) fills it in about 14 s; a jog slowly; walking and standing let it fall.
-    if (v > 3.2) A16.exert = Math.min(1, A16.exert + dt / 14);
+    // Her stamina leads (055zzzzzzz7): spent, she pants, and goes on panting a while after it has come back.
+    // Without it: running (over 3.2 m/s) fills it in about 14 s; a jog slowly; walking and standing let it fall.
+    const E16 = HH.effort16?.on() ? HH.effort16 : null;
+    if (E16) { const to = E16.pant(); A16.exert += (to - A16.exert) * (1 - Math.exp(-dt / (to > A16.exert ? 2.2 : 11))); }
+    else if (v > 3.2) A16.exert = Math.min(1, A16.exert + dt / 14);
     else if (v > 2.2) A16.exert = Math.min(1, A16.exert + dt / 40);
     else A16.exert *= Math.exp(-dt / TAU_EXERT);
     // One breath to two strides while running; at rest it slows toward 0.25 Hz as she recovers.
-    const rate = v > 3.2 ? .75 : .25 + .5 * A16.exert;
-    A16.breath += dt * rate * 6.2832;
+    // With her own stride at hand the breath is locked to the steps themselves; spent and standing she pants, about one a second.
+    const rate = v > 3.2 ? .75 : .25 + (E16 ? .75 : .5) * A16.exert, ph16 = E16 && v > 2.4 && HH.stride16?.on() ? HH.stride16.player.ph : null;
+    if (ph16 != null && lastPh != null && ph16 >= lastPh && ph16 - lastPh < 3) A16.breath += (ph16 - lastPh) * .5; else A16.breath += dt * rate * 6.2832;
+    lastPh = ph16;
     if (A16.breath > 6.2832) A16.breath -= 6.2832;
     if (A16.exert > .6 && v < .6 && !A16.caught) {
       A16.caught = true;
