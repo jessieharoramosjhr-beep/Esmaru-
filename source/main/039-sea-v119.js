@@ -213,15 +213,16 @@ function fog9Draw() {
 { const _render = render; render = function () {
     const F = FOG119; if (!F.on || IN.on || (typeof CAS !== 'undefined' && CAS.on) || typeof FARS === 'undefined') { F.inside = 0; F.fac = 1; F.camSh = 0; return _render.apply(this, arguments); }
     const now = performance.now() / 1000, dt = Math.min(.25, Math.max(0, now - (F.lt || now))); F.lt = now; const t = now - F.t0;
-    let saved = null;
+    let saved = null, mine = false;
     try { fog9Tex(); fog9Amount(); const sp = .45 + Math.max(0, (typeof windNow === 'function' ? windNow() : .5) - .3) * .5; F.w = [F.wd[0] * t * sp, F.wd[1] * t * sp]; fog9Camera(dt);
       const k = fog9Q().k * (1 - .7 * F.inside); F.k = Math.max(.3, k);
       if (!bmOn && F.k < .999) { saved = FARS.slice(); for (let i = 0; i < FARS.length; i++) FARS[i] = Math.round(saved[i] * F.k); }
       F.treeK = bmOn ? 1 : Math.max(.3, fog9Q().tree * (1 - .6 * F.inside)); F.treeD = ((FARS[S.dist] || 66) * F.treeK) + 8;
-      if (!bmOn && typeof L116 !== 'undefined' && L116.R) { F.shR0 = L116.R; L116.R = L116.R * fog9Q().shad * (1 - .45 * Math.max(F.inside, F.lit ? F.camSh * .8 : 0)); }
+      /* the water's mirror picture (031) is drawn from inside this drawing: only the outer one shortens the reach of the sun's shadows and puts it back. Both did, and in every picture near water it stayed a tenth shorter: after a minute nobody and no tree near you had a shadow (28 Dec) */
+      if (!bmOn && !F.shR0 && typeof L116 !== 'undefined' && L116.R) { F.shR0 = L116.R; mine = true; L116.R = L116.R * fog9Q().shad * (1 - .45 * Math.max(F.inside, F.lit ? F.camSh * .8 : 0)); }
       fog9LitAll();
     } catch (e) { F.err = String(e && e.message || e); }
-    try { return _render.apply(this, arguments); } finally { if (saved) for (let i = 0; i < FARS.length; i++) FARS[i] = saved[i]; if (F.shR0) { L116.R = F.shR0; F.shR0 = 0; } }
+    try { return _render.apply(this, arguments); } finally { if (saved) for (let i = 0; i < FARS.length; i++) FARS[i] = saved[i]; if (mine) { L116.R = F.shR0; F.shR0 = 0; } }
   }; }
 { const _setFogU = setFogU; setFogU = function (p, near, far, col) {
     const F = FOG119; if (!F.on || IN.on || P.headWater || far < 30) return _setFogU(p, near, far, col);

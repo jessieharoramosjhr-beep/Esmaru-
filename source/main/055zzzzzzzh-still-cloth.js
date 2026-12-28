@@ -9,19 +9,28 @@
    bouncing off it. Cloth on a lap does something else. It sinks under its own weight until the body or the ground holds it, rubbing keeps it
    there, and it stays until what is under it moves. [G]
    What, only for people who sit on the ground (SUPPERMAT16.lap):
-     1. no speed. In each round every place sinks a little, the weave pulls it together again, it is put out of the body wherever it went in, and
-        what touches keeps half its sideways movement back. The step grows while the cloth is really falling and shrinks when it lies;
-     2. when it has come to rest, not before, it is not worked out at all: every place goes with the bones it lies on, breath included. It wakes
-        when what is under it has moved by a centimetre: a hand that reaches, a lean, a turn. Then it settles anew, a few rounds a picture;
-     3. the body it lies on is closed: the measured outlines of thigh and shin end at the joints, so a drawn-up knee and the root of a thigh were
+     1. it falls without speed. In each round every place sinks a little, the weave pulls it together again, it is put out of the body wherever it
+        went in, and what touches keeps half its sideways movement back. The step grows while the cloth is really falling and shrinks when it lies;
+     2. where it came to rest is its home: every place is remembered against the bones it lies on, with the way back worked out exactly (a hip is
+        higher than it is wide and breathes, so its directions are not square; the short way let the skirts creep off the thighs within a minute);
+     3. in every picture one question: how far has the body gone from the pose the cloth came to rest in? Less than 1.2 cm: it lies at home, one
+        pass over its points, breath included. Further: a skirt, always, and a cape or shawl up to 6 cm, are worked out from home, two rounds, so
+        the same pose always gives the same folds and nothing builds up; then they sleep again. An arm that goes far takes a cape or a shawl along
+        from where it is, and home draws it back as the arm comes down;
+     4. somebody who really sits differently (8 cm, for 25 pictures) gets another home: a hidden copy falls in the course of the next pictures and
+        the cloth goes over to it gently. Homes are kept (48 pieces, five each) longer than the piece itself: after a cut, or when 051 has let go of
+        what nobody saw for four seconds, the cloth lies in its folds in the first picture;
+     5. the body it lies on is closed: the measured outlines of thigh and shin end at the joints, so a drawn-up knee and the root of a thigh were
         open. Knees are balls here, and thighs go on to the hip;
-     4. a skirt has room: hide is cut wider at the hem than the tube 032 hangs round straight legs, stalks of rush fan out, stiff along and free
+     6. a skirt has room: hide is cut wider at the hem than the tube 032 hangs round straight legs, stalks of rush fan out, stiff along and free
         of one another. Between the thighs it may sink to the shins;
-     5. a finer piece (24 by 11 places in place of a phone's 12 by 7) for as long as they sit, or a knee comes through between two places. It
+     7. a finer piece (24 by 11 places in place of a phone's 12 by 7) for as long as they sit, or a knee comes through between two places. It
         costs little, for it lies still nearly all the time. When they stand up the coarse one takes over, lying as this one lay;
-     6. what lies over a skirt is laid on it, at the distance it was cut with, and goes where the skirt goes.
-   Cost: nothing new is made in a picture (only the finer piece, once, when somebody sits down near by). A sleeping skirt is one pass over its
-   points. What is awake shares a fixed number of rounds in each picture, those that waited longest first.
+     8. what lies over a skirt is laid on it, at the distance it was cut with, and goes where the skirt goes.
+   Measured at the first supper as an iPhone (28 Dec, this machine): a place on the four people's clothes went 10.4 mm from one picture to the next
+   and goes .03 mm now; 1.5 ms a picture in place of 6.2; 3.5 of a hundred places inside the body, before 7.
+   Cost: nothing new is made in a picture (only the finer piece, once, when somebody sits down near by). What is awake shares a fixed number of
+   rounds in each picture, those that waited longest first.
    Off with ?stillcloth=old. Test: tests/still-cloth.cjs
    ===================================================================================================================== */
 const STILLCLOTH16 = { on: true, err: null, solved: 0, slept: 0, waited: 0, laid: 0, woke: 0, rounds: 0, finer: 0, homes: 0, known: 0, ms: 0 };
