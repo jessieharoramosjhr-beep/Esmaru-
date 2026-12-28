@@ -18,5 +18,46 @@
    "mateo"
   ],
   "v": "94311545"
+ },
+ "fray-tomas-day": {
+  "on": [
+   "fray-tomas"
+  ],
+  "v": "cf729582"
+ },
+ "diego-day": {
+  "on": [
+   "diego"
+  ],
+  "v": "7b9700eb"
+ },
+ "ines-day": {
+  "on": [
+   "ines"
+  ],
+  "v": "69ef3c38",
+  "cap": 1
+ },
+ "battista-day": {
+  "on": [
+   "battista"
+  ],
+  "v": "b5608977",
+  "cap": 1
+ },
+ "samuel-day": {
+  "on": [
+   "samuel"
+  ],
+  "v": "e689e467",
+  "cap": 1
+ },
+ "arkaitz-day": {
+  "on": [
+   "arkaitz",
+   "raider"
+  ],
+  "v": "a0cd4edb",
+  "cap": 1
  }
 }

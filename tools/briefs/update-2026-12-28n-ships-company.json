@@ -1,0 +1,33 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   THE SHIP'S COMPANY",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "The ship's company: six new people",
+   "sections": [
+    ["What Jessie asked", "25 December 2026: \"Start making models for the Castilian crew and Mateo now\". 28 December: \"Yes do the crew as you work on the eagle eye\"."],
+    ["Who is new", "Fray Tomás, Diego, Inés, Battista, Samuel and Arkaitz have their own face, hair, body, hands and sewn clothes. Mateo and Gil were done before."],
+    ["Told apart from far off", "Fray Tomás is a bell to the ground. Battista is a square blue block. Samuel is a narrow black line to mid-calf. Arkaitz is a box of plates on long legs. Diego is a white bare head. Inés is a wine-brown skirt with a pale apron. No two wear the same cap."],
+    ["Hands", "Diego's left hand has lost its little finger and half the ring finger, long healed. Inés has an old burn on the right. The friar has ink on his writing finger, Samuel ink and herbs, Battista the pale band of a missing ring, Arkaitz a crossbowman's calluses. They are part of the person, never lit or framed for their own sake."],
+    ["Clothes", "Sewn from patterns and hung on each body, worn and mended the way that person would mend them. Hose are laced to the doublet, as they were in the 1490s. Undyed or cheaply dyed cloth, faded by sun and salt."],
+    ["Still to come", "Arkaitz's crossbow, hook, cloak and helmet. Fray Tomás's second tunic. Finer eyes and mouths for close-ups."]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "The ship's company, as they look now",
+   "sections": [
+    ["The six", "Fray Tomás, 45, broad and rosy, keeps the Book. Diego, 52, fisherman, white crop, three whole fingers on the left counting the thumb. Inés, 31, baker and builder, gown laced in front. Battista, 42, Genoese pilot, blue coat ruined by salt. Samuel, 46, physician, black gown and no badge. Arkaitz, 35, Basque crossbowman, brigandine."],
+    ["Diego's hand", "It is simply who he is: no scene to explain it, and nobody pities him. The story note is docs/DIEGOS-HAND.md."]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "The ship's company, in code",
+   "sections": [
+    ["Where", "tools/people/cast, tools/hair/styles and tools/wear/sets hold one file for each of them. In the game: 055zzz7b-people, 055vb-own-hands, 055zzz7k-wear, 055k-peoples-looks. The whole of it: docs/SHIPS-COMPANY.md."],
+    ["To know", "A set of clothes takes 12 cloths at most. Lace the hose to the doublet, or they slide in the fine sewing. The person comes in their old body until all of their files are there, never half dressed. Face and body pictures are pressed for phones."],
+    ["Tests", "tests/crew-look.cjs looks at each of them, dressed, moving, near and far. tests/own-hands.cjs looks at the hands."]
+   ]
+  }
+ }
+}

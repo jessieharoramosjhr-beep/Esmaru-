@@ -46,9 +46,9 @@ const BHANDS = { on: true, built: 0, failed: 0, err: null, st: new Map(), lastPr
   function thumbDir(sd) { return nrm([-sd * .34, -.80, -.50]); }
   /* offsets[f][k] from the wrist for each digit's three joints, plus the tip */
   function layout(D, sd) {
-    const S = scales(D), K = S.K, out = [];
-    { const d = thumbDir(sd); let p = [-sd * .006 * K, -.020 * K, -.021 * K * S.w]; const j = [p]; for (let k = 0; k < 3; k++) { p = add(p, d, PH[0][k] * K); j.push(p); } out.push(j); }
-    for (let f = 1; f < 5; f++) { let p = [0, -KNY[f] * K, KNZ[f] * K * S.w]; const j = [p]; for (let k = 0; k < 3; k++) { p = [p[0], p[1] - PH[f][k] * K, p[2]]; j.push(p); } out.push(j); }
+    const S = scales(D), K = S.K, G = D.finger16 || 1, out = [];   /* finger16: this person's fingers against the common length (055vb) */
+    { const d = thumbDir(sd); let p = [-sd * .006 * K, -.020 * K, -.021 * K * S.w]; const j = [p]; for (let k = 0; k < 3; k++) { p = add(p, d, PH[0][k] * K * G); j.push(p); } out.push(j); }
+    for (let f = 1; f < 5; f++) { let p = [0, -KNY[f] * K, KNZ[f] * K * S.w]; const j = [p]; for (let k = 0; k < 3; k++) { p = [p[0], p[1] - PH[f][k] * K * G, p[2]]; j.push(p); } out.push(j); }
     return out;
   }
   B.layout = layout;
@@ -208,33 +208,22 @@ const BHANDS = { on: true, built: 0, failed: 0, err: null, st: new Map(), lastPr
  vec3 a=mix(mix(s*vec3(1.06,1.,1.02),vec3(.80,.56,.50),.20+.14*(1.-dk)),vec3(.86,.78,.66),smoothstep(.84,.97,m.b)*(.40+.2*(1.-dk)));a*=1.+clamp(m.r-.5,-.5,.5)*vec3(.55,.75,.85);return mix(c,a,nl);}`;   // a nail's own tone: paler at the half moon, darker where it runs under the skin (tools/hands/bake-hand.py, nail_picture)
   B.glslBump = `vec3 handBump(sampler2D t,vec2 uv,vec3 n,vec3 p,float k){vec2 dx=dFdx(uv),dy=dFdy(uv);float h=texture2D(t,uv).g;float hx=texture2D(t,uv+dx).g-h,hy=texture2D(t,uv+dy).g-h;
  vec3 px=dFdx(p),py=dFdy(p),r1=cross(py,n),r2=cross(n,px);float d=dot(px,r1);return normalize(abs(d)*n-sign(d)*(hx*r1+hy*r2)*.0022*k);}`;
-  /* one look at a texture that has just been filled: five places on it, all of them black? Whatever can't be read counts as good. */
-  function isBlank(t) {
-    const was = gl.getParameter(gl.FRAMEBUFFER_BINDING), f = gl.createFramebuffer(), q = new Uint8Array(4); let sum = 0, read = false;
-    try { gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
-      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE) { read = true; for (const [x, y] of [[512, 512], [200, 300], [800, 300], [300, 800], [750, 750]]) { gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, q); sum += q[0] + q[1] + q[2]; } } } catch (_) { read = false; }
-    gl.bindFramebuffer(gl.FRAMEBUFFER, was); gl.deleteFramebuffer(f); return read && sum < 15;
-  }
-  B.mapState = () => MAPS;
   /* the height map, for the close hands. Lazy: a phone that never shows one never loads it. */
   const MAPS = {};
   B.map = function (sex) {
     const m = MAPS[sex] || (MAPS[sex] = { tex: null, on: 0 }); if (m.on) return m.tex; m.on = 1;
-    const lay = im => { try { const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const old = gl.getParameter(gl.TEXTURE_BINDING_2D), t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); const blank = !im.pressed16 && isBlank(t); gl.bindTexture(gl.TEXTURE_2D, old); gl.activeTexture(unit);
-      /* A phone short of memory can hand over a picture that decoded to nothing, and says no word about it: all black. This map darkens the skin where it is black, so the hands went nearly black and the rest of the
-         body did not (Jessie, 24 Dec 2026: "the hands are like black"). Without a map a hand is only smoother: so a blank one is thrown away and asked for again, after four seconds, then eight, and at last once a minute. */
-      if (blank) { gl.deleteTexture(t); m.blank = (m.blank || 0) + 1; setTimeout(() => { m.on = 0; }, Math.min(60000, 4000 * Math.pow(2, m.blank - 1))); return; } m.tex = t; } catch (e) { fail(e); } };
-    ASTC1500.image('characters/hands/' + sex + '.jpg').then(lay, () => { m.err = 1; }); return null;   /* pressed where the chip reads that (000z): nothing to unpack, so never a blank one */
+    const im = new Image(); im.onload = () => { try { const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const old = gl.getParameter(gl.TEXTURE_BINDING_2D), t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.bindTexture(gl.TEXTURE_2D, old); gl.activeTexture(unit); m.tex = t; } catch (e) { fail(e); } };
+    im.onerror = () => { m.err = 1; }; im.src = 'characters/hands/' + sex + '.jpg'; return null;
   };
   /* how much of a wrist's skin goes with the forearm, by height above the joint: the native arm's own measured weights */
   B.foreShare = y => sm(-.012, .020, y);
   /* into a native body's own vertices (non-indexed, 16 floats) */
-  function sculpted(out, O, D, side, T, mc, wr, N, sex) {
-    const M = B.tape(sex, N >= 8 ? 1 : 2); if (!M) return false;
+  function sculpted(out, O, D, side, T, mc, wr, N, sex, dn) {
+    const lod = N >= 8 ? 1 : 2, M0 = B.tape(sex, lod); if (!M0) return false; const own = typeof OWNHANDS16 !== 'undefined' ? OWNHANDS16.of(dn) : null, M = own ? OWNHANDS16.tape(own, M0, sex, lod, side) : M0;
     const P = B.place(M, D, side, wr), sd = side ? 1 : -1, base = side ? 41 : 26, hand = side ? 21 : 19, fore = side ? 20 : 18, Oh = O[hand], bone = b => b === 0 ? fore : b === 1 ? hand : base + b - 2, c = [0, 0, 0]; let l1 = 1;
     for (let t = 0; t < M.F.length; t += 3) for (let k = 0; k < 3; k++) {
-      const i = M.F[t + (sd > 0 ? k : 2 - k)], ar = M.b[i] < 2 && M.b2[i] < 2, b = ar ? hand : bone(M.b[i]), w = ar ? B.foreShare(M.P[i * 3 + 1]) : M.w[i], b2 = w > .004 ? ar ? fore : bone(M.b2[i]) : b, o = O[b], q = O[b2], k1 = 1 - .14 * sm(.004, .018, M.P[i * 3 + 1]) /* the top slips under the forearm's skin */, x = P[i * 3] * k1 + Oh[0], y = P[i * 3 + 1] + Oh[1], z = P[i * 3 + 2] * k1 + Oh[2], y0 = M.P[i * 3 + 1], e = sm(-.034, .002, y0), g = sm(-.012, .006, y0); skinAt(M, i, T, c);
+      const i = M.F[t + (sd > 0 ? k : 2 - k)], ar = M.b[i] < 2 && M.b2[i] < 2, b = ar ? hand : bone(M.b[i]), w = ar ? B.foreShare(M.P[i * 3 + 1]) : M.w[i], b2 = w > .004 ? ar ? fore : bone(M.b2[i]) : b, o = O[b], q = O[b2], k1 = 1 - .14 * sm(.004, .018, M.P[i * 3 + 1]) /* the top slips under the forearm's skin */, x = P[i * 3] * k1 + Oh[0], y = P[i * 3 + 1] + Oh[1], z = P[i * 3 + 2] * k1 + Oh[2], y0 = M.P[i * 3 + 1], e = sm(-.034, .002, y0), g = sm(-.012, .006, y0); skinAt(M, i, T, c); if (own) OWNHANDS16.tint(own, M, i, side, c);
       /* over the last 3 cm the hand takes the forearm's colour and its roundness, so no line shows where they meet */
       if (e > 0) for (let q2 = 0; q2 < 3; q2++) c[q2] += (wr.col[q2] - c[q2]) * e;
       let nx = sd * M.N[i * 3], ny = M.N[i * 3 + 1], nz = M.N[i * 3 + 2]; if (g > 0) { const u = P[i * 3] / wr.rx / wr.rx, v = P[i * 3 + 2] / wr.rz / wr.rz, l = Math.hypot(u, v) || 1; nx += (u / l - nx) * g; ny *= 1 - g; nz += (v / l - nz) * g; l1 = Math.hypot(nx, ny, nz) || 1; nx /= l1; ny /= l1; nz /= l1; }
@@ -267,26 +256,26 @@ const BHANDS = { on: true, built: 0, failed: 0, err: null, st: new Map(), lastPr
       return { cx: clamp((s ? -1 : 1) * mx, -.01 * K, .01 * K), cz: clamp(mz, -.01 * K, .01 * K), rx: clamp(ax, .013 * K, .028 * K), rz: clamp(az, .018 * K, .036 * K) }; });
     /* every triangle of the old hand goes (no draw call uses a range inside a body mesh: they all draw 0..n). One that crosses the cut
        is drawn in to the wrist, just inside the new hand, and bends with it: the arm used to end in a torn edge there */
-    const outV = new Float32Array(n * 16), SH = B.foreShare(.006); let cut = 0, w0 = 0;   /* what is kept goes straight into place; only the new hands are gathered in a list (28 Dec 2026) */
+    const outV = [], SH = B.foreShare(.006); let cut = 0;
     for (let t = 0; t + 2 < n; t += 3) {
       const low = (keep[t] === 2) + (keep[t + 1] === 2) + (keep[t + 2] === 2);
       if (low === 3) { cut++; continue; }
       for (let i = t; i < t + 3; i++) {
-        const j = i * 16; if (keep[i] !== 2) { for (let q = 0; q < 16; q++) outV[w0++] = V[j + q]; continue; }
+        const j = i * 16; if (keep[i] !== 2) { for (let q = 0; q < 16; q++) outV.push(V[j + q]); continue; }
         const b = Math.floor(V[j + 9] + .02), s = b === 20 || b === 21 || b >= 41 ? 1 : 0, h = s ? 21 : 19, w = WR[s], mx = s ? -w.cx : w.cx, dx = V[j] + O[b][0] - O[h][0] - mx, dz = V[j + 2] + O[b][2] - O[h][2] - w.cz, k = Math.min(1, .93 / (Math.hypot(dx / w.rx, dz / w.rz) || 1));
-        outV[w0++] = mx + dx * k; outV[w0++] = .006 * K; outV[w0++] = w.cz + dz * k; for (let q = 3; q < 9; q++) outV[w0++] = V[j + q]; outV[w0++] = h; outV[w0++] = h - 1; outV[w0++] = SH; outV[w0++] = V[j + 12]; outV[w0++] = O[h][0] - O[h - 1][0]; outV[w0++] = O[h][1] - O[h - 1][1]; outV[w0++] = O[h][2] - O[h - 1][2];
+        outV.push(mx + dx * k, .006 * K, w.cz + dz * k); for (let q = 3; q < 9; q++) outV.push(V[j + q]); outV.push(h, h - 1, SH, V[j + 12], O[h][0] - O[h - 1][0], O[h][1] - O[h - 1][1], O[h][2] - O[h - 1][2]);
       }
     }
     /* a kept vertex blended toward a finger bone keeps only its own bone, or the new fingers would drag it */
-    for (let o = 0; o < w0; o += 16) { const b2 = Math.floor(outV[o + 10] + .02); if (b2 >= 26 && b2 <= 55 && outV[o + 11] > 0) { outV[o + 10] = Math.floor(outV[o + 9] + .02); outV[o + 11] = 0; } }
-    const N = (HU.res || 1) >= 1.2 ? 8 : (HU.res || 1) >= .8 ? 6 : 5, hands = [];
+    for (let o = 0; o < outV.length; o += 16) { const b2 = Math.floor(outV[o + 10] + .02); if (b2 >= 26 && b2 <= 55 && outV[o + 11] > 0) { outV[o + 10] = Math.floor(outV[o + 9] + .02); outV[o + 11] = 0; } }
+    const N = (HU.res || 1) >= 1.2 ? 8 : (HU.res || 1) >= .8 ? 6 : 5;
     for (let s = 0; s < 2; s++) {
       const c = col[s], sk = [c[0] / c[3], c[1] / c[3], c[2] / c[3]], T = tones(sk);
       let mc = 0, best = -1; for (const [k, v] of mcs[s]) if (v > best) { best = v; mc = k; }
       const wr = WR[s], a = arm[s]; wr.col = a[3] ? [a[0] / a[3], a[1] / a[3], a[2] / a[3]] : sk;
-      if (!sculpted(hands, O, D, s, T, mc, wr, N, B.sexOf(dn))) buildHand(hands, O, D, s, T, mc, wr, N);
+      if (!sculpted(outV, O, D, s, T, mc, wr, N, B.sexOf(dn), dn)) buildHand(outV, O, D, s, T, mc, wr, N);
     }
-    const all = new Float32Array(w0 + hands.length); all.set(outV.subarray(0, w0)); all.set(hands, w0); r.v = all; r.n = all.length / 16; r.bhands1216 = { cut, n0: n, n: r.n }; B.built++; B.info = r.bhands1216; B.n0 = (B.n0 || 0) + n; B.n1 = (B.n1 || 0) + r.n;
+    r.v = new Float32Array(outV); r.n = outV.length / 16; r.bhands1216 = { cut, n0: n, n: r.n }; B.built++; B.info = r.bhands1216; B.n0 = (B.n0 || 0) + n; B.n1 = (B.n1 || 0) + r.n;
   }
   HH.on('buildHuman:filter', function (r, dn, age, ok) { try { rebuild(r, dn); } catch (e) { fail(e); } return r; }, { id: 'buildHuman@bodyhands1216', owner: 'claudeA', order: 950000 });
 
@@ -395,6 +384,7 @@ const BHANDS = { on: true, built: 0, failed: 0, err: null, st: new Map(), lastPr
           const cap = o.paleCaptureHands && o.paleCaptureHands[s];
           if (cap && cap.length === 20 && cap.every(Number.isFinite)) { const w = o.paleCaptureWeight == null ? 1 : o.paleCaptureWeight; captured(cap, CAP); for (let i = 0; i < 20; i++) goal[i] += (CAP[i] - goal[i]) * w; }
         }
+        if ((kind === 'rest' || kind === 'point') && !far && typeof OWNHANDS16 !== 'undefined') OWNHANDS16.habit(dn, goal, kind, s);   /* a rower's hands stay half closed, a baker's never quite lie open (055vb) */
         let a = goal, flex = 0;
         if (st) {
           const dt = now - st.t, fresh = !st.on || dt > .5 || dt < 0;
