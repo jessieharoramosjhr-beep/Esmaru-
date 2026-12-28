@@ -15,7 +15,7 @@
    Off with ?book=0. SHADE16.state() reports. */
 var SHADE16 = { on: false, list: [], pool: new Map(), used: [], stats: { sent: 0, ready: 0, hits: 0, waits: 0, misses: 0, missMs: 0 } };
 (function (A) {
-  const off = /[?&]book=0/.test(location.search), N = A.stats; let gl = null, ext = null, queue = [], flight = [], db = null, saveT = 0, game = 0, hold = false;
+  const off = /[?&]book=0/.test(location.search), N = A.stats; let gl = null, ext = null, queue = [], flight = [], db = null, saveT = 0, game = 0, hold = false, fast = false;
   const key = (v, f) => v + '\u0001' + f;
   function build(v, f) { const p = gl.createProgram(), s = []; for (const [t, x] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const h = gl.createShader(t); gl.shaderSource(h, x); gl.compileShader(h); gl.attachShader(p, h); s.push(h); } gl.linkProgram(p); return { p, s, v, f, done: false }; }
   function names(p) { const u = {}, a = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS), m = gl.getProgramParameter(p, gl.ACTIVE_ATTRIBUTES);
@@ -33,12 +33,14 @@ var SHADE16 = { on: false, list: [], pool: new Map(), used: [], stats: { sent: 0
   A.fresh = [];
   /* a few at a time, so the title and the film stay smooth; faster while the loading screen covers everything */
   function pump() {
-    if (!gl || document.hidden) return; const boot = !!document.getElementById('boot110'), max = boot ? 8 : hold ? 0 : 3;
-    for (let i = flight.length - 1; i >= 0; i--) { const e = flight[i]; if (e.taken) { flight.splice(i, 1); continue; } if (ext ? gl.getProgramParameter(e.p, ext.COMPLETION_STATUS_KHR) : performance.now() - e.at > 700) { e.done = true; N.ready++; flight.splice(i, 1); } }
+    if (!gl || document.hidden) return; const max = fast || document.getElementById('boot110') ? 8 : hold ? 0 : 3;
+    for (let i = flight.length - 1; i >= 0; i--) { const e = flight[i]; if (e.taken) { flight.splice(i, 1); continue; } if (!ext || gl.getProgramParameter(e.p, ext.COMPLETION_STATUS_KHR)) { e.done = true; N.ready++; flight.splice(i, 1); } }
     while (queue.length && flight.length < max) { const [v, f, k] = queue.shift(); if (A.skip && A.skip.has(k)) continue; const e = build(v, f); e.at = performance.now(); A.pool.set(k, e); flight.push(e); N.sent++; }
   }
   /* a scene can hold the warm-up back while it needs every frame */
   A.hold = v => { hold = !!v; };
+  /* behind a dark screen nothing has to be smooth: as many at once as while loading */
+  A.fast = v => { fast = !!v; };
   A.left = () => queue.length + flight.length;
   A.take = function (v, f) {
     if (!A.on) return null; const k = key(v, f); if (A.used.length < 600) A.used.push([v, f]);

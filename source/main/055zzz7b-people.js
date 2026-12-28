@@ -103,6 +103,8 @@ const PEOPLE16 = (() => {
     const go = chapter.frame, dark = document.createElement('div'), until = performance.now() + 9000; let from = -1, late = 0; dark.id = 'arriving16'; dark.style.cssText = 'position:absolute;inset:0;z-index:4;background:#050403;pointer-events:none;transition:opacity .9s'; root.appendChild(dark); api.held = 0;
     chapter.frame = function () { const now = performance.now(); if (!api.ready() && now < until) { api.held++; return; } if (from < 0) { from = painted; late = now + 2600; }
       const n = painted - from; while (n && raw() && performance.now() - now < 2500) if (!processDirty(1)) break;
+      /* 28 Dec: and everything she can turn to is built behind the dark as well (WARM16, 055zzzzzzz), not the first time the lens gets there */
+      if (n && HH.warm16 && !HH.warm16.step(dark)) return;
       if ((n >= 3 || n && now > late) && !raw() || now > late + 6000) { api.first = { pictures: n, raw: raw() }; chapter.frame = go; dark.style.opacity = 0; setTimeout(() => dark.remove(), 1000); }
       return go.apply(this, arguments); }; return chapter;
   }

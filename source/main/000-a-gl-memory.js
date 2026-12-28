@@ -9,7 +9,7 @@
    dropped, which also saves the call. Whatever is not noted (limits, extensions, arrays of uniforms) still asks.
    Installed on the game's own context straight after it is made (000), before anything is drawn or compiled.
    GLMEM16.stats counts what was answered and dropped; ?glmem=0 in the address turns it off for a comparison. */
-var GLMEM16 = { on: false, stats: { answered: 0, dropped: 0, asked: 0 }, install: function (gl) {
+var GLMEM16 = { on: false, stats: { answered: 0, dropped: 0, asked: 0, made: 0 }, install: function (gl) {
   if (!gl || gl.__mem16 || /[?&]glmem=0/.test(location.search)) return gl;
   gl.__mem16 = true; GLMEM16.on = true;
   const N = GLMEM16.stats, G = gl, raw = n => gl[n].bind(gl);
@@ -32,6 +32,8 @@ var GLMEM16 = { on: false, stats: { answered: 0, dropped: 0, asked: 0 }, install
   gl.deleteBuffer = function (x) { o.deleteBuffer(x); if (x) { x.dead16 = true; if (ab === x) ab = null; if (eb === x) eb = null; } };
   gl.deleteFramebuffer = function (x) { o.deleteFramebuffer(x); if (x) { x.dead16 = true; if (fb === x) fb = null; } };
   gl.deleteRenderbuffer = function (x) { o.deleteRenderbuffer(x); if (x) { x.dead16 = true; if (rb === x) rb = null; } };
+  /* how much has been made so far: while that number still grows, the picture is not all there yet (WARM16, 055zzzzzzz) */
+  for (const n of ['createTexture', 'createBuffer', 'createFramebuffer']) { const f = raw(n); gl[n] = function () { N.made++; return f(); }; }
   /* switches */
   const caps = new Map(); for (const c of [G.BLEND, G.CULL_FACE, G.DEPTH_TEST, G.SCISSOR_TEST, G.STENCIL_TEST, G.POLYGON_OFFSET_FILL, G.DITHER, G.SAMPLE_ALPHA_TO_COVERAGE, G.SAMPLE_COVERAGE]) caps.set(c, o.isEnabled(c));
   gl.enable = function (c) { if (caps.get(c) === true) { N.dropped++; return; } o.enable(c); if (caps.has(c)) caps.set(c, true); };
@@ -76,7 +78,7 @@ var GLMEM16 = { on: false, stats: { answered: 0, dropped: 0, asked: 0 }, install
   /* uniforms: each place in a program is one object, and it carries its last value (only while its own program is in use:
      a value sent to a place of another program is an error the chip ignores, so it is not noted). Places inside arrays, and values longer
      than four numbers that are not matrices, are left to the chip. */
-  gl.linkProgram = function (p) { if (p) { if (p.loc16) for (const l of p.loc16.values()) if (l) { l.gone16 = true; l.prog16 = null; } p.loc16 = null; } o.linkProgram(p); };
+  gl.linkProgram = function (p) { if (p) { if (p.loc16) for (const l of p.loc16.values()) if (l) { l.gone16 = true; l.prog16 = null; } p.loc16 = null; } N.made++; o.linkProgram(p); };
   gl.getUniformLocation = function (p, n) {
     if (!p) return o.getUniformLocation(p, n); let m = p.loc16; if (!m) m = p.loc16 = new Map(); const k = n.endsWith('[0]') ? n.slice(0, -3) : n;
     let l = m.get(k); if (l !== undefined) return l; l = o.getUniformLocation(p, n); if (l) { l.arr16 = n.indexOf('[') >= 0; l.n16 = 0; l.v16 = null; l.kind16 = ''; l.gone16 = false; l.prog16 = p; } m.set(k, l); return l;

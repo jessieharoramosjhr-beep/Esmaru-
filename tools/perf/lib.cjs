@@ -15,7 +15,7 @@ exports.profile=D=>D==='iphone'?{viewport:{width:844,height:390},deviceScaleFact
 exports.ARGS=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required'];
 // ---- GPU meter: per frame draws, triangles, uploads, and calls that make the CPU wait for the GPU, with callers
 exports.meter=()=>{
-  const M=window.__gm={on:false,frames:[],cur:null,sync:{},prog:{},up:{},tex:new Map(),buf:new Map(),rb:0,texBytes:0,bufBytes:0,made:0};
+  const M=window.__gm={on:false,frames:[],cur:null,sync:{},prog:{},up:{},tex:new Map(),buf:new Map(),rb:0,texBytes:0,bufBytes:0,made:0,by:new Map()};
   const fresh=()=>({draws:0,tris:0,inst:0,texUp:0,bufUp:0,sync:0,prog:0,links:0,pass:{},t:0});M.cur=fresh();
   const who=()=>{const s=(new Error().stack||'').split('\n').slice(3,9).map(l=>l.replace(/^\s*at /,'').replace(/\(?https?:[^)]*\/([^/?]+)\?*[^:)]*:(\d+):(\d+)\)?/,'$1:$2:$3')).join(' < ');return s};
   const BPP={0x8058:4,0x1908:4,0x1907:3,0x881A:8,0x8814:16,0x8229:1,0x822B:2,0x8CAC:4,0x81A6:3,0x88F0:4,0x8C43:4,0x1909:1,0x1906:1,0x81A5:2,0x8D62:2};
@@ -34,7 +34,7 @@ exports.meter=()=>{
     wrap('linkProgram',(o,a)=>{M.cur.links++});
     wrap('drawArrays',(o,a)=>draw(a[2]));wrap('drawElements',(o,a)=>draw(a[1]));wrap('drawArraysInstanced',(o,a)=>draw(a[2],0,a[3]));wrap('drawElementsInstanced',(o,a)=>draw(a[1],0,a[4]));
     const up=(kind,b)=>{if(!M.on||b<65536)return;const w=kind+' '+who();const q=M.up[w]||(M.up[w]={n:0,b:0});q.n++;q.b+=b};
-    const setT=(t,lvl,b)=>{if(!t)return;let m=M.tex.get(t);if(!m){m={};M.tex.set(t,m)}M.texBytes+=b-(m[lvl]||0);m[lvl]=b;};
+    const by=(o,k,b)=>{if(b>=65536&&!M.by.has(o))M.by.set(o,k+' '+who())};const setT=(t,lvl,b)=>{if(!t)return;by(t,'tex',b);let m=M.tex.get(t);if(!m){m={};M.tex.set(t,m)}M.texBytes+=b-(m[lvl]||0);m[lvl]=b;};
     const tb=a=>{let w,h,f=a[2];if(typeof a[3]==='number'&&a.length>=9){w=a[3];h=a[4]}else{const s=a[a.length-1];if(!s)return 0;w=s.width||s.videoWidth;h=s.height||s.videoHeight}return w*h*(BPP[f]||4)};
     wrap('texImage2D',(o,a)=>{const b=tb(a);M.cur.texUp+=b;const k=(a[0]>=34069&&a[0]<=34074)?34067:a[0];setT(bound[unit+'|'+k],a[0]+'.'+a[1],b);up('texImage2D '+(typeof a[3]==='number'?a[3]+'x'+a[4]:''),b)});
     wrap('texSubImage2D',(o,a)=>{const b=typeof a[4]==='number'&&typeof a[5]==='number'&&a.length>=9?a[4]*a[5]*4:0;M.cur.texUp+=b;up('texSubImage2D',b)});
@@ -43,7 +43,7 @@ exports.meter=()=>{
     wrap('texStorage3D',(o,a)=>{let w=a[3],h=a[4],b=0;for(let i=0;i<a[1];i++){b+=w*h*a[5]*(BPP[a[2]]||4);w=Math.max(1,w>>1);h=Math.max(1,h>>1)}setT(bound[unit+'|'+a[0]],'s3',b)});
     wrap('generateMipmap',(o,a)=>{const t=bound[unit+'|'+a[0]],m=t&&M.tex.get(t);if(m&&!m.mip){let b=0;for(const k in m)b+=m[k];m.mip=b/3;M.texBytes+=b/3}});
     wrap('deleteTexture',(o,a)=>{const m=M.tex.get(a[0]);if(m){for(const k in m)M.texBytes-=m[k];M.tex.delete(a[0])}});
-    wrap('bufferData',(o,a)=>{const b=typeof a[1]==='number'?a[1]:a[1]?(a.length>3?(a[4]||a[1].length-a[3])*(a[1].BYTES_PER_ELEMENT||1):a[1].byteLength):0;M.cur.bufUp+=b;const t=a[0]===34962?ab:a[0]===34963?eb:last['b'+a[0]];if(t){M.bufBytes+=b-(M.buf.get(t)||0);M.buf.set(t,b)}up('bufferData',b)});
+    wrap('bufferData',(o,a)=>{const b=typeof a[1]==='number'?a[1]:a[1]?(a.length>3?(a[4]||a[1].length-a[3])*(a[1].BYTES_PER_ELEMENT||1):a[1].byteLength):0;M.cur.bufUp+=b;const t=a[0]===34962?ab:a[0]===34963?eb:last['b'+a[0]];if(t){by(t,'buf',b);M.bufBytes+=b-(M.buf.get(t)||0);M.buf.set(t,b)}up('bufferData',b)});
     wrap('bufferSubData',(o,a)=>{const b=a[2]?a[2].byteLength:0;M.cur.bufUp+=b;up('bufferSubData',b)});
     wrap('deleteBuffer',(o,a)=>{const b=M.buf.get(a[0]);if(b!==undefined){M.bufBytes-=b;M.buf.delete(a[0])}});
     for(const n of ['getError','getUniform','getParameter','getProgramParameter','getShaderParameter','getUniformLocation','getAttribLocation','readPixels','checkFramebufferStatus','finish','getShaderInfoLog','getProgramInfoLog','isEnabled','getFramebufferAttachmentParameter','getTexParameter','getBufferSubData','clientWaitSync','getVertexAttrib','getActiveUniform'])
@@ -55,11 +55,16 @@ exports.meter=()=>{
 exports.report=()=>{const M=window.__gm,F=M.frames,q=(k,p)=>{const b=F.map(f=>f[k]).sort((x,y)=>x-y);return +(b[Math.min(b.length-1,Math.floor(p*b.length))]||0).toFixed(1)};
   const S=o=>Object.entries(o).sort((a,b)=>(b[1].b||b[1])-(a[1].b||a[1])).slice(0,14).map(([k,v])=>[k,v.n?v.n+'x '+(v.b/1048576).toFixed(2)+'MB':v]);
   const f=F[F.length-1]||{};return{frames:F.length,ms:[q('t',.5),q('t',.9),q('t',1)],draws:[q('draws',.5),q('draws',1)],tris:[q('tris',.5),q('tris',1)],inst:q('inst',.5),prog:q('prog',.5),links:F.reduce((a,b)=>a+b.links,0),sync:[q('sync',.5),q('sync',1)],texUpKB:[+(q('texUp',.5)/1024).toFixed(0),+(q('texUp',1)/1024).toFixed(0)],bufUpKB:[+(q('bufUp',.5)/1024).toFixed(0),+(q('bufUp',1)/1024).toFixed(0)],texMB:+(M.texBytes/1048576).toFixed(0),texN:M.tex.size,bufMB:+(M.bufBytes/1048576).toFixed(0),pass:f.pass,syncBy:S(M.sync),upBy:S(M.up)}};
+/* who holds the graphics memory: totals by the code that made each thing */
+exports.memory=()=>{const M=window.__gm,o={};const add=(m,size)=>{for(const [k,v] of m){const b=size(v),w=(M.by.get(k)||'small ones').split(' < ').filter(l=>!/getContext|^wrap|<anonymous>/.test(l)).slice(0,4).join(' < ');const e=o[w]||(o[w]={n:0,b:0});e.n++;e.b+=b}};add(M.tex,v=>Object.values(v).reduce((a,b)=>a+b,0));add(M.buf,v=>v);return Object.entries(o).sort((a,b)=>b[1].b-a[1].b).slice(0,40).map(([k,v])=>v.n+'x '+(v.b/1048576).toFixed(1)+'MB '+k)};
 exports.reset=()=>{const M=window.__gm;M.frames=[];M.sync={};M.up={};M.prog={}};
 exports.toTitle=async(page,ios)=>{
   if(ios){await page.waitForFunction(()=>!document.querySelector('#boot110')||document.querySelector('#boot110.tap16'),null,{timeout:200000});if(await page.locator('#boot110.tap16').count())await page.tap('#boot110')}
   await page.waitForFunction(()=>!document.querySelector('#boot110')&&document.querySelector('#newCampaign70')?.innerText.includes('The Story'),null,{timeout:200000})};
-exports.toSupper=async page=>{await pad.choose(page,'The Story','#screen');await page.waitForSelector('#secondKnock');await pad.press(page,pad.A,95);await page.waitForSelector('#screen [data-own16]');await pad.choose(page,'^No','#screen');
+exports.toSupper=async page=>{await pad.choose(page,'The Story','#screen');
+  /* the first time: the film and the question. With her night already saved it goes straight on with it. */
+  await page.waitForFunction(()=>document.querySelector('#secondKnock video:not([hidden])')||document.querySelector('#lisunaNight')||/Preparing your world/.test(document.querySelector('#screen')?.innerText||''),null,{timeout:60000});
+  if(await page.evaluate(()=>!!document.querySelector('#secondKnock')&&!document.querySelector('#lisunaNight'))){await pad.press(page,pad.A,95);await page.waitForSelector('#screen [data-own16]');await pad.choose(page,'^No','#screen')}
   await page.waitForSelector('#lisunaNight',{state:'attached',timeout:200000});await page.waitForSelector('#table16',{timeout:300000})};
 exports.top=(pr,n=30)=>{const self=new Map(),tot=new Map(),node=new Map(pr.nodes.map(n=>[n.id,n]));let total=0;const parent=new Map();for(const n of pr.nodes)for(const c of n.children||[])parent.set(c,n.id);
   const key=f=>(f.functionName||'(anon)')+' @'+(f.lineNumber+1)+':'+f.columnNumber+(f.url&&!/hollow-hearth/.test(f.url)?' '+f.url.split('/').pop().split('?')[0]:'');
