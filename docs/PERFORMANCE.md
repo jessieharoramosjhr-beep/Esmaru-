@@ -89,6 +89,9 @@ What was done, each on its own useful:
   (`meet()` in `055zzzl`).
 - **A body is made in a third less time or better** (`023`, `032`, `055v`, `055zzz7c`). `tools/perf/same-bodies.cjs` builds 21
   people at three details in two builds of the game and compares every number: all 84 the same.
+- **An islander's body is made once** (`HH.sameBody16`, `055zzzzzzz6`). Bodies are filed under who, what they wear (everyday, work, cold,
+  sleep) and how finely. Whoever wears hide and rush wears the same in all four, so when night fell over the supper everybody near was
+  made again for nothing, up to a tenth of a second each. **[M]** 15 islanders, four kinds of clothes: not one number differs.
 - `isBuffer` was asked of the chip whenever hair was drawn, and each answer waits for the chip. The memory layer (`000-a`) knows it.
 - `innerHeight` was asked for every person in every picture; the browser lays the page out anew to answer. Once a second is enough.
 - **Blood** (`055zzzzzg`) runs ten times a second on everybody who bleeds or is stained. It did so for all of them in the same

@@ -714,7 +714,7 @@ const GARB16 = (() => {
   }
 
   /* ================= 10. made, kept and freed ================= */
-  const low = () => { try { return (S.quality ?? 1) === 0 || HU.res < .7; } catch (_) { return false; } }, room = () => low() ? 9 : 24, reach = () => low() ? 10 : 24;
+  const low = () => { try { return (S.quality ?? 1) === 0 || HU.res < .7; } catch (_) { return false; } }, room = () => (S.quality ?? 1) === 0 ? 9 : 24, reach = () => low() ? 10 : 24;   /* a cut set of clothes is 0.4 MB. low() also follows how finely the person now being drawn is made (HU.res): asked there, the room shrank to nine whenever somebody far off was drawn, and others lost their clothes */
   const caught = new Map(), skins = api.sets; let job = null, frame = 0, clock = 0, mine = null, kids = null, taken = null;
   api.usable = () => api.on && S.garb16 !== false && S.dress16 !== false && S.cloth16 !== false && S.cloth117 !== false && CM.on !== false && !!CM.glsl && !(prog && !prog.p);
   /* whose clothes these are: the Keilan, in the hide and rush of 032. The mixed and mainland dress is not cut here */
@@ -823,7 +823,7 @@ const GARB16 = (() => {
       try { if (!draw(e, y, L, e.model ? .006 : .012, R, Math.hypot(x - camEx, z - camEz))) e.state = -1; } catch (q) { e.state = -1; CM.unbind(); api.err = 'draw ' + String(q && q.stack || q).slice(0, 400); }
       PEOPLEHAIR16.handBack(dn, age, ok, eff);
     }, { id: 'drawHumanMesh@garb16after', owner: 'claudeB', order: 900020 });
-    HH.on('render:before', function () { frame++; clock = performance.now(); pace += (Math.min(60, clock - was) - pace) * .1; was = clock; crowd = api.tris > (low() ? 150e3 : 420e3) ? Math.max(.3, crowd * .94) : Math.min(1, crowd * 1.01); api.crowd = crowd; api.lastDraws = api.draws; api.lastTris = api.tris; api.draws = api.tris = 0; if (!api.usable()) { if (S.garb16 === false && skins.size) for (const e of [...skins.values()]) free(e); return; } work(); if ((frame & 127) === 0) for (const e of [...skins.values()]) if (clock - e.used > 60000 && e.state !== 3) free(e); }, { id: 'render@garb16', owner: 'claudeB', order: 9, stage: 'render#light116' });
+    HH.on('render:before', function () { frame++; clock = performance.now(); pace += (Math.min(60, clock - was) - pace) * .1; was = clock; crowd = api.tris > (low() ? 150e3 : 420e3) ? Math.max(.3, crowd * .94) : Math.min(1, crowd * 1.01); api.crowd = crowd; api.lastDraws = api.draws; api.lastTris = api.tris; api.draws = api.tris = 0; if (!api.usable()) { if (S.garb16 === false && skins.size) for (const e of [...skins.values()]) free(e); return; } work(); if ((frame & 127) === 0) for (const e of [...skins.values()]) if (clock - e.used > 3e5 && e.state !== 3) free(e);   /* five minutes: Ralena's memory of the raid lasts a minute and a half, and after one minute everybody at the supper had to be dressed anew (28 Dec 2026) */ }, { id: 'render@garb16', owner: 'claudeB', order: 9, stage: 'render#light116' });
   }
   api._ = { near, skinG, HIT, settle, runs, wearOf, stuffOf, make, caught, dress, girdle, cap, frontMap, beads, tucked, packer, pack, fewer, cutter, tops, waist, cuffs, feet, BRIEF, measure, limb, coat, piece, wind, onChart, arc, ribbon, bead, sheet, normals, path, ST, WT, NB, NA, NX, NK, chR, chW, fanR, noise, slice(ms) { until = performance.now() + ms; } };
   try { window.GARB16 = api; } catch (_) {} return api;
