@@ -25,7 +25,7 @@ HH.weak16 = (() => {
      glow stood in the air above its head (28 Dec 2026). So the bodies asked about keep their joints from the moment they are drawn (HM.w); eight places, nothing made in play. Joint, then
      metres to their right, up and back for somebody of 1.75 m; `t`: up is a share of the trunk; `to`: that far on the way to the next joint. Not drawn for a third of a second and three pictures: the table again (time
      alone was wrong where a picture takes longer than that: after a hitch the glow jumped off the head and back). */
-  const BONE = { brain: { j: 2, x: 0, y: .125, z: -.02 }, jaw: { j: 2, x: 0, y: .035, z: -.065 }, throat: { j: 2, x: 0, y: -.03, z: -.045 }, heart: { j: 1, x: -.03, y: .64, z: -.07, t: 1 }, pit: { j: 1, x: 0, y: .4, z: -.09, t: 1 }, belly: { j: 1, x: 0, y: .18, z: -.1, t: 1 },
+  const BONE = { brain: { j: 2, x: 0, y: .135, z: -.02 }, jaw: { j: 2, x: 0, y: .018, z: -.065 }, throat: { j: 2, x: 0, y: -.03, z: -.045 }, heart: { j: 1, x: -.03, y: .64, z: -.07, t: 1 }, pit: { j: 1, x: 0, y: .4, z: -.09, t: 1 }, belly: { j: 1, x: 0, y: .18, z: -.1, t: 1 },
     hand: { j: 21, x: 0, y: -.06, z: 0 }, thighL: { j: 7, x: 0, y: 0, z: 0, to: 8 }, thighR: { j: 9, x: 0, y: 0, z: 0, to: 10 }, kneeL: { j: 8, x: 0, y: 0, z: -.03 }, kneeR: { j: 10, x: 0, y: 0, z: -.03 } };
   const NJ = [1, 2, 7, 8, 9, 10, 21], KEEP = []; for (let i = 0; i < 8; i++) KEEP.push({ u: null, t: -1e9, k: 1, torso: .5, m: new Float32Array(16 * NJ.length), asked: -1e9, p: -9, a: -99 }); for (const n in BONE) { BONE[n].j = NJ.indexOf(BONE[n].j); if (BONE[n].to) BONE[n].to = NJ.indexOf(BONE[n].to); }
   { const old = poseBones; poseBones = function (base, D, dn, anim, mvf, t, o) { const r = old.apply(this, arguments);
