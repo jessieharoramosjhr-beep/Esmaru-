@@ -11,7 +11,7 @@
 | [tests/alvaro-life-voice.cjs](../../../tests/alvaro-life-voice.cjs) | 16748 |
 | [tests/alvaro-outfit.cjs](../../../tests/alvaro-outfit.cjs) | 14552 |
 | [tests/alvaro-weight.cjs](../../../tests/alvaro-weight.cjs) | 8335 |
-| [tests/audio.cjs](../../../tests/audio.cjs) | 17416 |
+| [tests/audio.cjs](../../../tests/audio.cjs) | 18105 |
 | [tests/aulinai-lead.cjs](../../../tests/aulinai-lead.cjs) | 502 |
 | [tests/aulinai-look.cjs](../../../tests/aulinai-look.cjs) | 12405 |
 | [tests/aulinai-ravine.cjs](../../../tests/aulinai-ravine.cjs) | 9064 |
@@ -38,7 +38,7 @@
 | [tests/cliff-watch.cjs](../../../tests/cliff-watch.cjs) | 10673 |
 | [tests/cliffs.cjs](../../../tests/cliffs.cjs) | 9578 |
 | [tests/close-combat.cjs](../../../tests/close-combat.cjs) | 3555 |
-| [tests/closet-parts.cjs](../../../tests/closet-parts.cjs) | 33741 |
+| [tests/closet-parts.cjs](../../../tests/closet-parts.cjs) | 33850 |
 | [tests/closet.cjs](../../../tests/closet.cjs) | 8048 |
 | [tests/coast-hazards.cjs](../../../tests/coast-hazards.cjs) | 9791 |
 | [tests/controller-alvaro.cjs](../../../tests/controller-alvaro.cjs) | 6416 |
@@ -52,7 +52,7 @@
 | [tests/dev-tools.cjs](../../../tests/dev-tools.cjs) | 13356 |
 | [tests/don-alvaro-retopo.cjs](../../../tests/don-alvaro-retopo.cjs) | 2297 |
 | [tests/dragon-tree.cjs](../../../tests/dragon-tree.cjs) | 7386 |
-| [tests/eagle-eye.cjs](../../../tests/eagle-eye.cjs) | 13123 |
+| [tests/eagle-eye.cjs](../../../tests/eagle-eye.cjs) | 13247 |
 | [tests/eaten-alive.cjs](../../../tests/eaten-alive.cjs) | 11978 |
 | [tests/encounter-motion.cjs](../../../tests/encounter-motion.cjs) | 2764 |
 | [tests/encounter-pad.cjs](../../../tests/encounter-pad.cjs) | 5642 |
@@ -69,8 +69,8 @@
 | [tests/first-touch.cjs](../../../tests/first-touch.cjs) | 11756 |
 | [tests/fog-lite.cjs](../../../tests/fog-lite.cjs) | 8783 |
 | [tests/gil.cjs](../../../tests/gil.cjs) | 14403 |
-| [tests/going-home-parts.cjs](../../../tests/going-home-parts.cjs) | 17337 |
-| [tests/going-home.cjs](../../../tests/going-home.cjs) | 8110 |
+| [tests/going-home-parts.cjs](../../../tests/going-home-parts.cjs) | 22759 |
+| [tests/going-home.cjs](../../../tests/going-home.cjs) | 8246 |
 | [tests/gravity.cjs](../../../tests/gravity.cjs) | 7073 |
 | [tests/ground-combat.cjs](../../../tests/ground-combat.cjs) | 4229 |
 | [tests/hair-cuts.cjs](../../../tests/hair-cuts.cjs) | 25801 |
@@ -97,8 +97,8 @@
 | [tests/landing-crawl.cjs](../../../tests/landing-crawl.cjs) | 19327 |
 | [tests/landing-shot.cjs](../../../tests/landing-shot.cjs) | 1231 |
 | [tests/landing-ways.cjs](../../../tests/landing-ways.cjs) | 24539 |
-| [tests/last-line-parts.cjs](../../../tests/last-line-parts.cjs) | 28176 |
-| [tests/last-line.cjs](../../../tests/last-line.cjs) | 7857 |
+| [tests/last-line-parts.cjs](../../../tests/last-line-parts.cjs) | 28768 |
+| [tests/last-line.cjs](../../../tests/last-line.cjs) | 7952 |
 | [tests/lens-plants.cjs](../../../tests/lens-plants.cjs) | 2316 |
 | [tests/lisuna-audio.cjs](../../../tests/lisuna-audio.cjs) | 1965 |
 | [tests/lisuna-body.cjs](../../../tests/lisuna-body.cjs) | 9372 |
@@ -130,6 +130,7 @@
 | [tests/night-score.cjs](../../../tests/night-score.cjs) | 10645 |
 | [tests/node-island.cjs](../../../tests/node-island.cjs) | 10585 |
 | [tests/npc-paths.cjs](../../../tests/npc-paths.cjs) | 9944 |
+| [tests/offline-copy.cjs](../../../tests/offline-copy.cjs) | 11045 |
 | [tests/one-sea.cjs](../../../tests/one-sea.cjs) | 5542 |
 | [tests/only-words-mateo.cjs](../../../tests/only-words-mateo.cjs) | 14557 |
 | [tests/only-words-supper.cjs](../../../tests/only-words-supper.cjs) | 7400 |
@@ -149,6 +150,8 @@
 | [tests/paths-check.cjs](../../../tests/paths-check.cjs) | 10227 |
 | [tests/people-look.cjs](../../../tests/people-look.cjs) | 13708 |
 | [tests/pet-rigs.cjs](../../../tests/pet-rigs.cjs) | 1326 |
+| [tests/place-sound-part.cjs](../../../tests/place-sound-part.cjs) | 8880 |
+| [tests/place-sound.cjs](../../../tests/place-sound.cjs) | 1095 |
 | [tests/plant-feel.cjs](../../../tests/plant-feel.cjs) | 13922 |
 | [tests/plant-life.cjs](../../../tests/plant-life.cjs) | 7467 |
 | [tests/plant-voice.cjs](../../../tests/plant-voice.cjs) | 2618 |
@@ -199,13 +202,14 @@
 | [tests/the-moment.cjs](../../../tests/the-moment.cjs) | 19358 |
 | [tests/tide-pools.cjs](../../../tests/tide-pools.cjs) | 2344 |
 | [tests/time-caves.cjs](../../../tests/time-caves.cjs) | 7426 |
-| [tests/title-iphone.cjs](../../../tests/title-iphone.cjs) | 14308 |
+| [tests/title-iphone.cjs](../../../tests/title-iphone.cjs) | 16748 |
 | [tests/tongues-book.cjs](../../../tests/tongues-book.cjs) | 5038 |
 | [tests/tongues-check.cjs](../../../tests/tongues-check.cjs) | 10178 |
 | [tests/torch.cjs](../../../tests/torch.cjs) | 12764 |
 | [tests/tree-frames.js](../../../tests/tree-frames.js) | 427 |
 | [tests/true-light.cjs](../../../tests/true-light.cjs) | 21494 |
 | [tests/two-steps-out.cjs](../../../tests/two-steps-out.cjs) | 22091 |
+| [tests/unseen-bodies.cjs](../../../tests/unseen-bodies.cjs) | 12418 |
 | [tests/vale-footing.cjs](../../../tests/vale-footing.cjs) | 5696 |
 | [tests/valley-voices.cjs](../../../tests/valley-voices.cjs) | 2014 |
 | [tests/village-homes.cjs](../../../tests/village-homes.cjs) | 10520 |

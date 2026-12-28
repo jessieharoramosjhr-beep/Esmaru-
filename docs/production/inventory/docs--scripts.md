@@ -86,12 +86,12 @@
 | [docs/scripts/lisuna/open/the-hungry-men/dialogue.md](../../scripts/lisuna/open/the-hungry-men/dialogue.md) | 10137 |
 | [docs/scripts/lisuna/open/the-hungry-men/elevenlabs.md](../../scripts/lisuna/open/the-hungry-men/elevenlabs.md) | 33107 |
 | [docs/scripts/lisuna/open/the-last-line/Esmaru_The_Last_Line_ElevenLabs_for_iPhone.docx](../../scripts/lisuna/open/the-last-line/Esmaru_The_Last_Line_ElevenLabs_for_iPhone.docx) | 45531 |
-| [docs/scripts/lisuna/open/the-last-line/Esmaru_The_Last_Line_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/open/the-last-line/Esmaru_The_Last_Line_Playable_Scene_and_Voice_Lines.docx) | 58760 |
-| [docs/scripts/lisuna/open/the-last-line/README.md](../../scripts/lisuna/open/the-last-line/README.md) | 5267 |
+| [docs/scripts/lisuna/open/the-last-line/Esmaru_The_Last_Line_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/open/the-last-line/Esmaru_The_Last_Line_Playable_Scene_and_Voice_Lines.docx) | 58774 |
+| [docs/scripts/lisuna/open/the-last-line/README.md](../../scripts/lisuna/open/the-last-line/README.md) | 5279 |
 | [docs/scripts/lisuna/open/the-last-line/dialogue.md](../../scripts/lisuna/open/the-last-line/dialogue.md) | 6401 |
 | [docs/scripts/lisuna/open/the-last-line/elevenlabs.md](../../scripts/lisuna/open/the-last-line/elevenlabs.md) | 26150 |
-| [docs/scripts/main-script/Esmaru_Main_Script.docx](../../scripts/main-script/Esmaru_Main_Script.docx) | 434766 |
-| [docs/scripts/main-script/Esmaru_Main_Script.pdf](../../scripts/main-script/Esmaru_Main_Script.pdf) | 2208051 |
+| [docs/scripts/main-script/Esmaru_Main_Script.docx](../../scripts/main-script/Esmaru_Main_Script.docx) | 434777 |
+| [docs/scripts/main-script/Esmaru_Main_Script.pdf](../../scripts/main-script/Esmaru_Main_Script.pdf) | 2208074 |
 | [docs/scripts/main-script/README.md](../../scripts/main-script/README.md) | 2655 |
 | [docs/scripts/mateo/ash-vale/four-men/Esmaru_Four_Men_Playable_Scene_and_Codex_Brief.docx](../../scripts/mateo/ash-vale/four-men/Esmaru_Four_Men_Playable_Scene_and_Codex_Brief.docx) | 566689 |
 | [docs/scripts/mateo/ash-vale/four-men/README.md](../../scripts/mateo/ash-vale/four-men/README.md) | 2426 |
