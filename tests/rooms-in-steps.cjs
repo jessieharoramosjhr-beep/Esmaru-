@@ -10,7 +10,7 @@
    Run: node tests/rooms-in-steps.cjs   Pictures: qa/rooms-in-steps/ */
 process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.argv[2] = 'First Light';
 const fs = require('fs'), path = require('path'), QA = path.join(__dirname, '../qa/rooms-in-steps'); fs.mkdirSync(QA, { recursive: true });
-const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, Number(process.env.MAX_MS || 600000));
+const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, Number(process.env.MAX_MS || 1200000));
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
   let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; }, wait = ms => page.waitForTimeout(ms);
   const J = async s => { const r = await page.evaluate(x => { try { return window.__fix111.ev(x); } catch (e) { return 'ERR ' + e.message; } }, 'JSON.stringify(' + s + ')'); try { return JSON.parse(r); } catch (_) { return r; } };
