@@ -6,27 +6,60 @@
   "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
    "title": "The Eagle Eye hears and smells: a plan",
    "sections": [
-    ["Not built", "Jessie has asked for a plan and for nobody to start yet. Read docs/EAGLE-EYE-SENSES.md."],
-    ["What Jessie asked for", "The Eye has its own effects and sounds. It slows every sound, speech included. Clues, voices and footsteps come forward, and scent can be seen."],
-    ["Proposed", "The world slows with the sound, to about half, while looking and aiming stay quick. Scent goes where the wind goes, your own too. The Eye closes when you strike or are struck."],
-    ["Controls", "Nothing new: L3 and R3, as now."]
+    [
+     "Not built",
+     "Jessie has asked for a plan and for nobody to start yet. Read docs/EAGLE-EYE-SENSES.md."
+    ],
+    [
+     "What Jessie asked for",
+     "The Eye has its own effects and sounds. It slows every sound, speech included. Clues, voices and footsteps come forward, and scent can be seen. Battle Focus is not a separate power: it is the Eagle Eye."
+    ],
+    [
+     "Proposed",
+     "The world slows with the sound: about half when it is calm, a third in a fight, where the marks for the bow and the red flash stay. Looking, aiming and blows stay quick. Scent goes where the wind goes, your own too."
+    ],
+    [
+     "Controls",
+     "One set of buttons, L3 and R3, and one store of focus. Held R3 and the FOCUS button go."
+    ]
    ]
   },
   "Esmaru-v1.10-Music-Brief.pdf": {
    "title": "The Eagle Eye hears and smells: a plan",
    "sections": [
-    ["Not built", "A plan only. Read docs/EAGLE-EYE-SENSES.md."],
-    ["What Jessie asked for", "All sound slows while the Eye is open, speech included, and the sounds that are clues stand out."],
-    ["Proposed", "One breath in, the island slows and goes dull, a low heart under it. Three clues at most, each from something really there. Speech at about 70 per cent so that it can be followed."],
-    ["The limit", "Story scenes and recorded performances keep their own speed."]
+    [
+     "Not built",
+     "A plan only. Read docs/EAGLE-EYE-SENSES.md."
+    ],
+    [
+     "What Jessie asked for",
+     "All sound slows while the Eye is open, speech included, and the sounds that are clues stand out."
+    ],
+    [
+     "Proposed",
+     "One breath in, the island slows and goes dull, a low heart under it that beats harder when a fight starts. Three clues at most, each from something really there. Speech at about 70 per cent so that it can be followed."
+    ],
+    [
+     "The limit",
+     "Story scenes and recorded performances keep their own speed."
+    ]
    ]
   },
   "Esmaru-v1.10-Development-Notes.pdf": {
    "title": "The Eagle Eye hears and smells: a plan",
    "sections": [
-    ["Not started", "Task 61. Nobody begins until Jessie says so. Plan, sources, order of work and open questions: docs/EAGLE-EYE-SENSES.md."],
-    ["What to know first", "Battle Focus already slows the world through VB.slow, and two other modules set it back to 0. Lisuna's days run their own frame and never see it."],
-    ["The hard part", "Sounds start in about 25 modules. They need one shared place that slows them."]
+    [
+     "Not started",
+     "Task 61. Nobody begins until Jessie says so. Plan, sources, order of work and open questions: docs/EAGLE-EYE-SENSES.md."
+    ],
+    [
+     "What to know first",
+     "Battle Focus and the Eagle Eye become one. Battle Focus already slows the world through VB.slow, and two other modules set it back to 0. Lisuna’s days run their own frame and never see it."
+    ],
+    [
+     "The hard part",
+     "Sounds start in about 25 modules. They need one shared place that slows them."
+    ]
    ]
   }
  }
