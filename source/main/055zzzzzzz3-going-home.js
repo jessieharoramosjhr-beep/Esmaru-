@@ -16,7 +16,7 @@
    Performance: a handful of numbers, twenty stones, one dozen people at most; nothing is made per frame that the act's own cast does not already make. Saves: story.home16 while it
    goes on, story.grave16 after; both optional. */
 HH.goingHome16 = (() => {
-  const G = { on: true, err: null, live: '', page: '', beat: '', voice: false, hold: false, step: null, log: [], sag: 0, grip: 1 }, TAU = 6.28318, FOV = { v: 1 };
+  const G = { on: true, err: null, live: '', page: '', beat: '', hold: false, step: null, log: [], sag: 0, grip: 1 }, TAU = 6.28318, FOV = { v: 1 };
   const bad = (e, w) => { G.err = w + ' ' + String(e && e.stack || e).slice(0, 400); }, cl = (v, a, b) => v < a ? a : v > b ? b : v, ss = t => { t = cl(t, 0, 1); return t * t * (3 - 2 * t); }, wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), mix = (a, b, k) => a + (b - a) * k, gy = (x, z) => c117Gy(x, z);
   const LL = () => HH.lastLine16, R = () => HH.reach16, VO = () => HH.lastVoice16, snd = (k, v) => { try { effect112(k, { level: v, cooldown: 0 }); } catch (_) {} }, buzz = (a, b, ms) => { try { rumble(a, b, ms); } catch (_) {} }, person = n => { try { const e = campaignPerson70(n); return e && !e.dead ? e : null; } catch (_) { return null; } };
 
@@ -28,8 +28,8 @@ HH.goingHome16 = (() => {
   function advance(dt) { clock += dt; for (let i = 0; i < LATER.length; i++) if ((LATER[i].t -= dt) <= 0) LATER.splice(i--, 1)[0].fn(); for (const n in N) { const q = N[n], f = 1 - Math.exp(-dt * 4.4 / q.s); q.a += (q.to - q.a) * f; q.b += (q.a - q.b) * f; } walkers(dt); }
 
   /* ---------- the song. Streamed; the beach has none, and neither has the wall ---------- */
-  const M = { p: null, q: null, name: '', want: 0, v: 0, vq: 0, sec: 1, seen: 0 }, SECT = { hers: 68.86, both: 93.26, top1: 117.13, comes: 140.36, stop: 159.17 }, LEVEL = .34;
-  function song(name, sec) { if (typeof MUSICPOOL16 === 'undefined') return; if (M.name === name) return; hushSong(1.2); try { M.p = MUSICPOOL16.take('audio/music/lastline/' + name + (G.voice ? '-voice' : '') + '.m4a', false); M.name = name; M.v = 0; M.want = 1; M.sec = sec || 1.5; MUSICPOOL16.play(M.p); G.log.push('song ' + name); } catch (e) { bad(e, 'song'); } }
+  const M = { p: null, q: null, name: '', want: 0, v: 0, vq: 0, sec: 1, seen: 0 }, SECT = { out: [68.45, 82.39, 96.61], climb: 104.01, over: 133.3 } /* seconds, from game/audio/music/lastline/manifest.json */, LEVEL = .42;
+  function song(name, sec) { if (typeof MUSICPOOL16 === 'undefined') return; if (M.name === name) return; hushSong(1.2); try { M.p = MUSICPOOL16.take('audio/music/lastline/' + name + '.m4a', false); M.name = name; M.v = 0; M.want = 1; M.sec = sec || 1.5; MUSICPOOL16.play(M.p); G.log.push('song ' + name); } catch (e) { bad(e, 'song'); } }
   function hushSong(sec) { if (!M.p) return; if (M.q) MUSICPOOL16.give(M.q); M.q = M.p; M.vq = M.v; M.qs = sec || 1; M.p = null; M.name = ''; M.v = 0; }
   const vol = (p, v) => { v = v * (S.music ? S.volume : 0) * LEVEL; if (p.g) p.g.gain.value = v; else p.a.volume = cl(v, 0, 1); };
   const at = () => M.p ? M.p.a.currentTime || 0 : 0;
@@ -38,10 +38,14 @@ HH.goingHome16 = (() => {
     if (M.p) { M.v += cl(M.want - M.v, -dt / M.sec, dt / M.sec); vol(M.p, M.v); if (!document.hidden) MUSICPOOL16.play(M.p); if (M.p.a.ended) { MUSICPOOL16.give(M.p); M.p = null; M.name = ''; } }
     if (M.q) { M.vq -= dt / M.qs; if (M.vq <= 0) { MUSICPOOL16.give(M.q); M.q = null; } else vol(M.q, M.vq); }
   }
-  /* The walk is as long as this island makes it; the song is not. Too long a way: her own tune comes round once more. Nearly there: it goes on to the part where the others come. Both
-     joins are on the first beat of a part of the song, one file fading into itself. */
-  function steer(left) { if (M.name !== 'carry' || !M.p || M.p.a.seeking) return; const t = at(); if (left < 24 && t > 24 && t < SECT.comes - 4) jump(SECT.comes); else if (t > SECT.top1 - .15 && t < SECT.top1 + .4 && left > 66) jump(SECT.hers); }
-  function jump(s) { const v = M.v; hushSong(1.6); M.p = MUSICPOOL16.take('audio/music/lastline/carry' + (G.voice ? '-voice' : '') + '.m4a', false); M.name = 'carry'; M.v = v * .3; M.want = 1; M.sec = 1.4; const p = M.p, go = () => { try { p.a.currentTime = s; } catch (_) {} }; if (p.a.readyState > 0) go(); else p.a.addEventListener('loadedmetadata', go, { once: true }); MUSICPOOL16.play(p); G.log.push('song to ' + s); }
+  /* The walk is as long as this island makes it; the song is not. left: seconds of walking still to go. The lament under her tune can be left at the end of a phrase (it goes straight on to the part
+     that climbs and breaks, so that is over when she is home), or come round once more. Never in the middle of anything: a short way simply ends where it ends. */
+  function steer(left) {
+    if (M.name !== 'carry' || !M.p || M.p.a.seeking) return; const t = at(), here = e => t > e - .12 && t < e + .3, rest = SECT.over - SECT.climb;
+    for (let i = 0; i < SECT.out.length; i++) if (here(SECT.out[i])) { if (left < (SECT.out[i + 1] || SECT.climb) - SECT.out[i] + rest) jump(SECT.climb); return; }
+    if (here(SECT.climb) && left > SECT.climb - SECT.out[0] + rest) jump(SECT.out[0]);
+  }
+  function jump(s) { const v = M.v; hushSong(.5); M.p = MUSICPOOL16.take('audio/music/lastline/carry.m4a', false); M.name = 'carry'; M.v = v * .3; M.want = 1; M.sec = .25; const p = M.p, go = () => { try { p.a.currentTime = s; } catch (_) {} }; if (p.a.readyState > 0) go(); else p.a.addEventListener('loadedmetadata', go, { once: true }); MUSICPOOL16.play(p); G.log.push('song to ' + s); }
   let mT = 0; setInterval(() => { const n = performance.now() * .001, dt = Math.min(.5, n - mT || .05); mT = n; if (!M.p && !M.q) return; if (!HH.islandNight?.active) { if (M.p) hushSong(.6); } try { musicTick(dt); } catch (e) { bad(e, 'music'); M.p = M.q = null; } }, 50);
 
   /* ---------- words: theirs low in the picture, the one button in the corner. Text only (as on the beach, 055zzzzzze) ---------- */
