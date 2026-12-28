@@ -1,7 +1,10 @@
 # Body types at the level of the new models
 
 Jessie, 28 Dec 2026: "There's different body types in the game for like when you're skinny and when you're fat and stuff like that, but they were made kind of a long time ago. So can you level
-those up and make sure that they have the realism that we're going for?"
+those up and make sure that they have the realism that we're going for?" And, right after: "the models that are there are just like general and are supposed to be mostly for the player. And
+yeah, for like the custom characters."
+
+**So it is for whoever is played and for everybody made in the creator, not for each named person on the island.**
 
 **State: claimed 28 Dec 2026 by Claude, `claude/serene-gauss-3elky8`. Plan only, nothing built.** Research that this stands on: [BODY-SHAPE.md](../BODY-SHAPE.md) (where fat goes, hunger, what
 starving does), `docs/research/BODY-ANATOMY.md`.
@@ -20,7 +23,8 @@ So the numbers (kilograms of fat and muscle, a famine's scar, inheritance) are g
 
 ## What to build
 
-1. **The same three states for every new model, women's of their own.** All of them were made on one template, so the states are made by the same tool and packed as `layers` beside each file.
+1. **One man's set and one woman's set of states: fat, starved, strong.** For the body that everybody made in the creator shares (`parts/one.bin`, `MADEDRAW16`, task 15's branch), which still follows
+   the old December shapes, and for Lisuna, who is played and keeps one shape. Mateo has his; they are the measure. Made people settle on the island too, so settlers get them for nothing.
    - *Fat, a woman:* hips, thighs, buttocks and the backs of the arms first, breasts, a soft lower belly later. *Fat, a man:* belly and flanks, chest; hips hardly **[S, BODY-SHAPE 1]**.
    - *Starved:* what Mateo has, and the face with it: hollow temples and cheeks, eyes deep in their sockets, cords in the neck, thin forearms with big wrists and knees, swollen ankles late **[S, Keys]**.
    - *Strong:* the work decides where. A herder's calves and thighs, a rower's back and forearms, no gym body **[G]**.
@@ -37,12 +41,23 @@ The ten questions of [PERFORMANCE-MISTAKES.md](../PERFORMANCE-MISTAKES.md) are a
 
 ## How it is judged
 
-Beside photographs, bare to the breeches, front, side, back and sitting: one lean, one heavy, one starving, one strong, a woman and a man each. A sheet for Jessie before it goes live.
+Beside photographs, bare to the breeches, front, side, back and sitting: lean, heavy, starving, strong, a woman and a man of the creator's, and Lisuna. A sheet for Jessie before it goes live.
 
 ## Order
 
-After 63 (weak spots), 10 (the crew) and 75 (the four of the raid). **Before 74:** the Pale Ones are starved people, and take this starved state.
+After 63 (weak spots), 10 (the crew) and 75 (the four of the raid). **Before 74:** the Pale Ones are starved people, and take this starved state. Task 15 (the creator) is another session's and not live: its files are read, not changed; the states go in as files of their own beside `one.bin`.
+
+## What the skin does (searched 28 Dec 2026)
+
+- **[S]** After a very large loss the collagen of the skin is thinner in both its layers and the elastic net is damaged: it stays slack. Biopsies of three groups,
+  [PubMed 25671051](https://pubmed.ncbi.nlm.nih.gov/25671051/); bariatric patients, [PMC10899414](https://pmc.ncbi.nlm.nih.gov/articles/PMC10899414).
+- **[S, weak]** What will tighten has done so after about half a year to a year at the new weight ([University of Rochester](https://www.urmc.rochester.edu/news/publications/health-matters/loose-skin-after-weight-loss)).
+  **[G]** On the island's clock that is 16 to 32 days; about half of the slack stays for good.
+- **[S]** Stretch marks begin raised and red or purple and fade over months or years to pale, thin, finely wrinkled lines ([StatPearls NBK436005](https://www.ncbi.nlm.nih.gov/books/NBK436005/)).
+  In darker skin the fresh ones are often brown to black instead of red, and the old ones pale or skin-coloured
+  ([PMC5418956](https://pmc.ncbi.nlm.nih.gov/articles/PMC5418956), [Arch Dermatol Res 2025](https://link.springer.com/article/10.1007/s00403-025-04050-z)).
+  **[G]** So on Keilan, West African and Granadan skin: dark brown when fresh, then a little lighter than the skin; never white stripes.
 
 ## Gaps
 
-- No source yet for how fast skin tightens after a large loss, nor for stretch marks in darker skin. To be searched before step 2.
+- No source that measures month by month how skin tightens.
