@@ -24,7 +24,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     window.__clear=()=>{for(const w of __w){w.gone=true;w.e.dead=true}__w.length=0;return 1};HearthSfxBank.shared(AC).prime(['stepGrass','stepSand','stepStone','stepGravel','stepMud','stepLeaves','stepWood','stepHoof','stepWater']);
     
     /* nobody looks while it listens: without the drawing the island keeps the clock's pace here too, as it does on a phone */
-    window.__draw=render;render=function(){};
+    window.__draw=render;render=function(){};window.__fr={n:0,gap:0,w:0,t:performance.now(),t0:0};HH.on('tick:after',dt=>{const n=performance.now();__fr.gap=Math.max(__fr.gap,n-__fr.t);__fr.t=n;__fr.n++;__fr.w+=dt},{id:'test/pace',owner:'claudeA',order:999999});
     /* is the way from a walker's whole ring to the player's ear clear? the same two questions the module asks */
     window.__clearWay=(right,front)=>{let n=0;for(let i=0;i<8;i++){const a=i*Math.PI/4,x=P.x+Math.cos(P.yaw)*right-Math.sin(P.yaw)*front+Math.cos(a)*1.2,z=P.z-Math.sin(P.yaw)*right-Math.cos(P.yaw)*front+Math.sin(a)*1.2,y=surfaceY(x,z);if(!lawLOS(P.x,P.y+1.5,P.z,x,y+.5,z)||HH.placeSound16.cut&&HH.placeSound16.cut(x,y,z))n++}return n};
     /* turn to where the three open places are open; remember a place that something really stands before */
@@ -35,7 +35,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     for(let i=0;i<72&&!__wall;i++){const a=i*Math.PI/12,d=6+Math.floor(i/24)*5,q=[Math.sin(a)*d,Math.cos(a)*d];if(__clearWay(...q)===8)__wall=q}return 1})()`);
   ok(await until(`AC.state==='running'&&!!HearthSfxBank.shared(AC).pick('stepGrass')`), 'the sound is running and the steps are loaded');
   const K = `HH.eyeClues16`, last = () => J(`(()=>{const L=${K}.last;return L&&{type:L.o.type,kind:L.kind,gain:+L.gain.toFixed(2),pan:+L.pan.toFixed(2),hz:Math.round(L.hz),d:+L.d.toFixed(1),rate:+L.rate.toFixed(2)}})()`);
-  const hear = async (n, ms = 20000) => { const a = await J(`${K}.steps`); await G(`(HH.oneEye16.on?HH.oneEye16.left=CB.eagle=9:HH.oneEye16.lend(9),1)`); const r = await until(`(HH.oneEye16.left=CB.eagle=9,${K}.steps>=${a + n})`, ms); return r; };
+  const hear = async (n, ms = 20000) => { const a = await J(`${K}.steps`); await G(`(HH.oneEye16.on?HH.oneEye16.left=CB.eagle=9:HH.oneEye16.lend(9),1)`); await G(`(__fr={n:0,gap:0,w:0,t:performance.now(),t0:performance.now()},1)`); const r = await until(`(HH.oneEye16.left=CB.eagle=9,${K}.steps>=${a + n})`, ms);
+    console.log('   pace', JSON.stringify(await J(`({s:+((performance.now()-__fr.t0)/1000).toFixed(1),pictures:__fr.n,longest:Math.round(__fr.gap),island:+__fr.w.toFixed(2),steps:${K}.steps-${a},slow:HH.oneEye16.slow,v:${K}.C.map(c=>c.o?+c.v.toFixed(2):0)})`))); return r; };
   s = await J(`({blocked:__best,wall:__wall})`); console.log('   the place', JSON.stringify(s)); ok(s.blocked === 0, 'an open place to listen in');
   await G(`(__put('husk',7,3,1.9),1)`); await page.waitForTimeout(2500); ok(await J(`${K}.steps`) === 0, 'the Eye shut: only your own steps, as ever');
   ok(await hear(3), 'the Eye open: a Pale One walking to the right is heard'); const R = await last(); console.log('   right', JSON.stringify(R)); ok(R.pan > .3 && /^step/.test(R.kind) && R.gain > .3, 'from the right');
