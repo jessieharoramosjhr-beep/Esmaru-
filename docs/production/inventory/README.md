@@ -9,14 +9,14 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | Folder | Files | Blob bytes |
 |---|---:|---:|
 | [.github](.github.md) | 1 | 2337 |
-| [docs](docs.md) | 100 | 1559179 |
+| [docs](docs.md) | 100 | 1560904 |
 | [docs/animals](docs--animals.md) | 1 | 29108 |
-| [docs/briefs](docs--briefs.md) | 12 | 106692942 |
+| [docs/briefs](docs--briefs.md) | 12 | 106823650 |
 | [docs/concepts](docs--concepts.md) | 18 | 69387282 |
 | [docs/island](docs--island.md) | 22 | 19240188 |
 | [docs/languages](docs--languages.md) | 15 | 1152510 |
 | [docs/plans](docs--plans.md) | 20 | 413687 |
-| [docs/production](docs--production.md) | 14 | 92259 |
+| [docs/production](docs--production.md) | 14 | 92456 |
 | [docs/reference](docs--reference.md) | 2 | 3870966 |
 | [docs/research](docs--research.md) | 22 | 507636 |
 | [docs/scripts](docs--scripts.md) | 116 | 17058915 |
@@ -43,12 +43,12 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [source/main](source--main.md) | 360 | 17681095 |
 | [source/models](source--models.md) | 1 | 4269908 |
 | [source/soundtrack](source--soundtrack.md) | 4 | 119579 |
-| [tests](tests.md) | 230 | 2467644 |
+| [tests](tests.md) | 231 | 2469929 |
 | [tools](tools.md) | 4 | 72620 |
 | [tools/alvaro](tools--alvaro.md) | 4 | 32805 |
 | [tools/animation](tools--animation.md) | 11 | 41215 |
 | [tools/astc](tools--astc.md) | 2 | 9090 |
-| [tools/briefs](tools--briefs.md) | 104 | 494112 |
+| [tools/briefs](tools--briefs.md) | 105 | 496291 |
 | [tools/cheto](tools--cheto.md) | 1 | 10198 |
 | [tools/cloth](tools--cloth.md) | 1 | 16081 |
 | [tools/craft](tools--craft.md) | 1 | 11267 |
@@ -62,7 +62,7 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [tools/mantecas](tools--mantecas.md) | 1 | 2061 |
 | [tools/meshy-body](tools--meshy-body.md) | 3 | 21205 |
 | [tools/mocap](tools--mocap.md) | 9 | 24438 |
-| [tools/music](tools--music.md) | 8 | 133696 |
+| [tools/music](tools--music.md) | 8 | 133974 |
 | [tools/people](tools--people.md) | 56 | 551245 |
 | [tools/perf](tools--perf.md) | 5 | 33605 |
 | [tools/play](tools--play.md) | 9 | 33505 |
@@ -70,4 +70,4 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [tools/tongues](tools--tongues.md) | 10 | 96383 |
 | [tools/wear](tools--wear.md) | 24 | 1402837 |
 | [validation](validation.md) | 29 | 1534905 |
-| **Total** | **3806** | **1486462407** |
+| **Total** | **3808** | **1486599779** |

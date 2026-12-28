@@ -20,6 +20,8 @@
 
 ## Music, score and recording tools
 
+- [I’ll Bring the Light review](../LAST-LINE-SONG.md#acoustic-render) · [acoustic renderer](../../tools/music/render-last-line-acoustic.py) · [audio checks](../../tests/last-line-acoustic.py)
+
 - [Two Taps](../../game/audio/music/night/two-taps.m4a) · [Task 59 integration notes](../GOING-HOME.md#two-taps)
 
 - [game/audio/music](../../game/audio/music)

@@ -248,6 +248,8 @@ class Desk:
             if k in self.WOOD:
                 a, b = (wood(q) for q in self.WOOD[k])
                 x = .70 * x + .50 * convolve(x, a, b)
+            if k == 'knock':
+                x = x * .43  # leave headroom for the cries, even on the first and last knocks
             if k == 'friend':
                 # Aulinai sits just to the right. Keep her tone round, her release close.
                 x = .62 * x + .38 * N.filt(x, 'low', 3200)
@@ -274,6 +276,8 @@ def music():
         for i, (b, nt, l) in enumerate(rows): T = upto(sec, b, 1, l) + (.10 if i < len(rows) - 1 else 0); k.put(who.phrase([(0, T, nt, hard[i] if isinstance(hard, list) else hard, dict(vib=vib, soft=.16, cut=cut and i == len(rows) - 1))]), at(sec, b) - (.05 if i else 0), g, pan, 'ground')
     def players(name, sec, rows, hard, g, pan, cut=0):
         """The same, by a section: real players, a bow to the bar."""
+        # Keep the lead about 6 dB above the other players through the rising line.
+        g *= 10 ** ((-4.8 if sec == 'lament' else -3.1) / 20)
         for i, (b, nt, l) in enumerate(rows): h = hard[i]; lay = {'Cello Section/susvib': (r'_v1_', r'_v3_'), 'Viola Section/susvib': (r'_v1_', r'_v2_'), 'Solo Contrabass/SusVib': (r'_v1_', r'_v3_')}[name][h > .55]; last = i == len(rows) - 1; k.put(section(name, lay, midi(nt), upto(sec, b, 1, l) + (0 if last and cut else .12), g * 10 ** (-33 * (1 - h) / 20), i, None, .06 if last and cut else .45), at(sec, b) - .12, 1.0, pan, 'far')
     VC, VA, CB = 'Cello Section/susvib', 'Viola Section/susvib', 'Solo Contrabass/SusVib'
     # ---- she lifts her. Two knocks, nobody. She starts, and can't. She starts again
@@ -319,7 +323,7 @@ def music():
     k.put(her.curve(SCREAM['inu1'], 1.75, 1.3, .55, .92), c, 1.5, -.05); k.put(her.curve(SCREAM['inu2'], 1.65, 1.1, .6, .97, vib=.10), c + 2.55, 1.6, -.05)
     t3 = c + 4.95; T3 = 3.3; k.put(her.curve(SCREAM['inu3'], T3, 8.4, .62, 1.0, 'cut', .40), t3, 1.65, -.05)
     for nm, lay, n, pan, g in ((VC, r'_v3_', 'D2', -.3, .75), (VC, r'_v3_', 'A2', -.44, .58), (VC, r'_v3_', 'Eb3', .2, .58), (VA, r'_v2_', 'Bb3', .4, .52), (VA, r'_v2_', 'C#4', .5, .40), (CB, r'_v3_', 'D1', .05, .62)):
-        k.put(section(nm, lay, midi(n), T3 - .9, g, 0, (.16, 1.0), .06), t3 + .9, 1.0, pan, 'far')
+        k.put(section(nm, lay, midi(n), T3 - .9, g * .50, 0, (.16, 1.0), .06), t3 + .9, 1.0, pan, 'far')
     #      nothing. Then what is left in her comes out by itself
     k.put(her.curve(SCREAM['sob1'], .85, -7, .30, .52), t3 + T3 + 1.7, .9, -.05); k.put(her.curve(SCREAM['sob2'], 1.05, 0, .28, .50), t3 + T3 + 3.0, .9, -.05)
     # ---- spent. Falling by the smallest step there is, each one shorter of breath
@@ -339,7 +343,7 @@ def music():
     knuckles(k, at('after', 5, 1.5), .11)
     return k
 
-RIDE = [('lift', 1, 7.5), ('line1', 1, 8.0), ('line2', 1, 6.5), ('line2', 5, 6.5), ('two', 1, 3.0), ('two', 6, 3.5), ('gone', 1, 7.0), ('gone', 3, 5.0), ('lament', 1, 2.0), ('lament', 7, 1.0), ('lament', 10, 2.0), ('climb', 1, -1.0), ('climb', 6, -2.0), ('cry', 1, 0), ('cry', 4, 0), ('cry', 5, 6.0), ('spent', 1, 8.0), ('last', 1, 10.0), ('last', 6, 8.0), ('after', 1, 10.5), ('after', 7, 10.5)]
+RIDE = [('lift', 1, 8.5), ('line1', 1, 8.0), ('line2', 1, 6.5), ('line2', 5, 6.5), ('two', 1, 3.0), ('two', 6, 3.5), ('gone', 1, 7.0), ('gone', 3, 5.0), ('lament', 1, 2.0), ('lament', 7, 1.0), ('lament', 10, 2.0), ('climb', 1, -1.5), ('climb', 6, -3.5), ('cry', 1, 0), ('cry', 4, 1), ('cry', 5, 6.0), ('spent', 1, 8.0), ('last', 1, 10.0), ('last', 6, 8.0), ('after', 1, 11.5), ('after', 7, 10.5)]
 def ride(n): return 10 ** (np.interp(np.arange(n) / SR, [at(s, b) for s, b, _ in RIDE], [g for _, _, g in RIDE]) / 20)[:, None]
 
 def limiter(y, ceil=10 ** (-1.5 / 20), B=32):
@@ -374,7 +378,7 @@ if __name__ == '__main__':
                'sources': {'cello': 'https://github.com/sfzinstruments/karoryfer-bigcat.cello (Karoryfer x bigcat, played by Kamila Borowiak, CC0 1.0)', 'vsco': 'https://github.com/sgossner/VSCO-2-CE (violin vibrato, cello and viola sections, double bass, CC0 1.0)', 'cries': 'pitch and loudness of game/audio/voice/lisuna/lisuna_last_07c, 10, 05d and 06, played on the cello'},
                'sections': marks, 'split': round(SPLIT, 3), 'cues': files, 'samples': {k: N.USED[k] for k in sorted(N.USED)}}, open(os.path.join(OUT, 'manifest.json'), 'w'), indent=1, ensure_ascii=False)
     # to listen to: both parts in one piece, a little louder than the game plays it
-    k = 10 ** ((-16.5 - N.lufs(m)) / 20); y = m * k; y *= limiter(y, 10 ** (-1 / 20))[:, None]
+    k = 10 ** ((-16.5 - N.lufs(m)) / 20); y = m * k; y *= limiter(y, 10 ** (-1.8 / 20))[:, None]
     print(save(fade(y, 0, 1.5), os.path.join(SAMPLES, 'listen', 'Ill-Bring-the-Light.mp3'), 'I’ll Bring the Light')); np.save(os.path.join(SAMPLES, 'listen', 'm.npy'), m.astype(np.float32))
     for k, f in files.items(): print(k, f['seconds'], f['lufs'], f['peak'], f['bytes'])
     print(marks, len(N.USED), 'samples')

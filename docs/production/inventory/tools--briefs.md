@@ -92,6 +92,7 @@
 | [tools/briefs/update-2026-12-27i-marks.json](../../../tools/briefs/update-2026-12-27i-marks.json) | 6996 |
 | [tools/briefs/update-2026-12-27j-seen-not-told.json](../../../tools/briefs/update-2026-12-27j-seen-not-told.json) | 7474 |
 | [tools/briefs/update-2026-12-27k-languages-game-words.json](../../../tools/briefs/update-2026-12-27k-languages-game-words.json) | 3633 |
+| [tools/briefs/update-2026-12-28-cello-review.json](../../../tools/briefs/update-2026-12-28-cello-review.json) | 2179 |
 | [tools/briefs/update-2026-12-28a-cardon.json](../../../tools/briefs/update-2026-12-28a-cardon.json) | 1852 |
 | [tools/briefs/update-2026-12-28a-fists.json](../../../tools/briefs/update-2026-12-28a-fists.json) | 7222 |
 | [tools/briefs/update-2026-12-28b-tapping.json](../../../tools/briefs/update-2026-12-28b-tapping.json) | 2125 |

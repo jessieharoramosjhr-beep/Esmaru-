@@ -1,0 +1,25 @@
+{
+  "label": "E S M A R U   /   28 DECEMBER 2026   •   THE LAST LINE",
+  "footer": "Listening copy   /   Earlier editions follow for reference",
+  "closing": "For review on music/last-line-57. Earlier editions follow.",
+  "briefs": {
+    "Esmaru-v1.10-Music-Brief.pdf": {
+      "title": "I’ll Bring the Light, acoustic preview",
+      "sections": [
+        ["A listening copy for Jessie", "The original cello piece returns for review alongside Two Taps. Listen to the walk and the grave as one continuous piece. The active game still uses Two Taps."],
+        ["Where the second cello stops", "At about 40 seconds Aulinai plays with Lisuna. Her warmer line cuts off just before 58 seconds. Lisuna carries on alone. Listen for the gap that follows."],
+        ["Where the voice breaks", "The three calls for her mother follow the pitch and pressure of Lisuna’s recorded cries. The supporting strings recede so the close bow can break through. Later Lisuna plays her friend’s tune alone. She leaves the last note out."],
+        ["In the scene", "The script leaves the beach to the island and Lisuna’s voice. The argument at the wall needs silence too. This review does not change any scene cue. Jessie hears the whole piece before any release."]
+      ]
+    },
+    "Esmaru-v1.10-Development-Notes.pdf": {
+      "title": "The acoustic cello render",
+      "sections": [
+        ["Task 57", "The soft short strokes existed in the library. Some files put the take number directly after the dynamic while others use an underscore. The renderer now reads both forms and rotates through the available takes."],
+        ["The clock", "The original section markers stay in place. The walk and grave split at 156.438 seconds. The listening MP3 runs continuously for 215.648 seconds."],
+        ["Reproduce and check", "See docs/LAST-LINE-SONG.md for the sample revisions, scratch render command and tests/last-line-acoustic.py. Check the loudest passage in mono as well as the stereo peaks. The scene and game files stay with task 59."],
+        ["Release", "Approval is pending. Keep the review audio out of main until Jessie has listened and approved it."]
+      ]
+    }
+  }
+}

@@ -12,14 +12,31 @@ Jessie asked to resume the original cello score and keep Two Taps available too.
 
 **2026-12-28 16:28 UTC** · From b8745e1 · Reread the scene and score instructions. Fixed take lookup for both filenames. All 270 short recordings matched across 68 combinations. First complete mix running, then measure and listen.
 
+### Reproduce the listening copy
+
+[S] Read the [playable scene](../tools/scripts/missions/the-last-line.py) L02 and L06 and the [current playback](GOING-HOME.md#two-taps). Lisuna sings her goodbye alone on the beach. At the quern her call for her mother has become a whisper. The wall and the stones currently have no score. The old cue map below describes the arrangement, not a request to change the scene.
+
+[G] Keep Aulinai close and a little warmer in the duet, shorten her room sound and let Lisuna carry on alone. Preserve the timing of the three calls and the empty space after them. The pieces should never overlap in gameplay.
+
+The sample root contains the [Karoryfer cello](https://github.com/sfzinstruments/karoryfer-bigcat.cello/tree/6fd75fbfc1dbb3109bf26220ba1adea46188a18b) in `cello` and [VSCO 2 CE](https://github.com/sgossner/VSCO-2-CE/tree/52ceb8232052f43e60090dbdccc6eff7d0252ac2) in `vsco`. This score only uses those two libraries. With NumPy, SciPy and FFmpeg installed, run from the repo root in a scratch destination.
+
+```sh
+python3 -I tools/music/render-last-line-acoustic.py "$SAMPLES" "$OUT"
+python3 -I tests/last-line-acoustic.py "$SAMPLES" "$OUT"
+```
+
+The continuous file is `$SAMPLES/listen/Ill-Bring-the-Light.mp3`. The scratch output contains the two AAC cues and their manifest. The existing in-game recordings remain unchanged during review.
+
+**2026-12-28 16:31 UTC** · From 0b47151 · First full 215.648 s render passed section, AAC and source checks. Corrected mono test to average both channels. Reduced the backing strings and knocks. Checking the second mix before sending one file for approval.
+
 ## Take over here
 **What is asked.** The music is right, the sound is not: "It sounds good however the sounds sounds too electronic". So **keep every note, the order of the parts and the silences, and make it sound like a real cello in a real room.** Everything Jessie said before still holds: nothing like the Avatar score, and you feel Lisuna's pain for her best friend.
 
 **Start from** branch `claude/magical-goldberg-t1gneo`, on a branch of your own. Claim 57 on the work sheet first and keep the row less than five minutes old. Leave `055zzzzzzz3` and `055zzzzzzz4` to Claude (task 59), except the two settings named under "Into the game".
 
-**Where it stands**
+**Original handoff before the acoustic fix**
 - In the game on this branch: the second version, made by `tools/music/render-last-line.py`. It works. Listen to `game/audio/music/lastline/carry.m4a`, then `light.m4a`: that is what Jessie heard.
-- `tools/music/render-last-line-acoustic.py`: the same notes with a new way of playing them. **Unfinished: it stops with an error and has never made a whole song, so nobody has heard it.**
+- `tools/music/render-last-line-acoustic.py`: the same notes with a new way of playing them. The original failure in the short strokes is resolved above.
 
 **Why the second one sounds electronic (measured with `tools/music/how-alive.py`)**
 
@@ -116,6 +133,6 @@ The papers below were read through search summaries and abstracts, not in full.
 - Her cello is about 6 dB above everything under it in the lament and the climb, and 11 dB above it in the scream. Nothing in the song is louder than the scream.
 - Loudness: -18.2 LUFS (`carry`), -25.9 (`light`). From the first line to the scream, about 14 dB. Between a sixth and a third of the opening is silence, and nearly half of the end.
 
-**Nobody has judged it by ear yet: that is Jessie's.**
+These earlier measurements describe the second version. Jessie reviews the new recording separately.
 
 Samples: a solo cello by Karoryfer and bigcat, played by Kamila Borowiak, and the double bass of VSCO 2 CE. Both CC0 1.0, listed with their hashes in the manifest. To render: put a clone of [karoryfer-bigcat.cello](https://github.com/sfzinstruments/karoryfer-bigcat.cello) in the samples folder as `cello`.

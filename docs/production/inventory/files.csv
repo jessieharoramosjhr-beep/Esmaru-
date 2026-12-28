@@ -57,7 +57,7 @@ docs/KEILAN-DICTIONARY.md,docs,23167,70a9e3f8b865db1ceff67fd75ed68398da39c37a
 docs/KILL-MEMORY.md,docs,9614,e496ead6b11f1578c6ed470074ee6376f6cbf538
 docs/LANDING-CRAWL.md,docs,33271,50ca585146706933f627f0bc422e87a85396807d
 docs/LANGUAGE-CHECKERS.md,docs,11548,c81f5f24061addfc8fdcf7ff295b6a62ad6f116c
-docs/LAST-LINE-SONG.md,docs,13274,5bb7aa039fc8a1ca6af828c924b0e10a5122278b
+docs/LAST-LINE-SONG.md,docs,14947,530107837cb0e1d80409a2cc12bdb2f07dc76e52
 docs/LEADS-LOOK.md,docs,11712,b8848ab25403b5c98b94b4bd2a2da0ecd3b6d660
 docs/LIGHT-IN-SHADE.md,docs,7821,d82f3c09e601722defaeaf0d6ef91c955265b593
 docs/LIGHT.md,docs,10392,465b0b7b5b3e68f2ae0ba7c568a1838120e5e40e
@@ -111,17 +111,17 @@ docs/WORN-PATHS.md,docs,11643,4477636c4e409282ca0eadf136ff04bd6e8f7e9a
 docs/WOUNDS.md,docs,15179,ebc9804cf8f0bcd777f6850da2d077d52b610712
 docs/animals/WILD-ARRIVALS-RESEARCH.md,docs/animals,29108,2f5032f068809d72012b98c3bdb558e0a2ae7f38
 docs/briefs/.gitattributes,docs/briefs,28,61e72f926a14785d5fb34b4092624434cf273f3f
-docs/briefs/Esmaru-v1.10-Development-Notes.pdf,docs/briefs,5864225,b23d68e2421e735fdd5e86ad12b6eb4977e35ef9
+docs/briefs/Esmaru-v1.10-Development-Notes.pdf,docs/briefs,5929383,baffa727209ca521eda7e408ab9fd3426776bb0f
 docs/briefs/Esmaru-v1.10-Game-Bible.docx,docs/briefs,8362885,d25aafe3b470dd1a7f8c92f504e2a1b409befb0a
 docs/briefs/Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf,docs/briefs,4419476,14b17b1721257d7cfc2ae0f57f74dc42d01b50ed
 docs/briefs/Esmaru-v1.10-Language-Brief.pdf,docs/briefs,2233673,845ec2dcc56658ecf8fee3517e0208583bce066c
 docs/briefs/Esmaru-v1.10-Mainland-Peoples-Brief.pdf,docs/briefs,1358020,46b09a8b9c90869eb3c64f30d58e0c331e9b93e0
-docs/briefs/Esmaru-v1.10-Music-Brief.pdf,docs/briefs,2054595,c2f8ae1e5bc734bfbcc49881b506d34f67eddcde
+docs/briefs/Esmaru-v1.10-Music-Brief.pdf,docs/briefs,2119881,904415c151ecc28ce62926939a886b948ee138da
 docs/briefs/Esmaru-v1.10-Plant-Brief.pdf,docs/briefs,1474373,e2d64f16f334d3d15fd6f326f9d0e3970f4fe9e3
 docs/briefs/Esmaru-v1.10-Playtest-Screenshots.pdf,docs/briefs,62851650,8dc127bbe0552075fdc4551952491cd49234c7f9
 docs/briefs/Esmaru-v1.10-Reference-Art-Brief.docx,docs/briefs,18042920,ff2efb141ccffcb1a059bcc4347b7e567065d052
 docs/briefs/PLAYTEST-LOG.md,docs/briefs,9481,7c0e47181be96a35816356269ed3eab0b3f65692
-docs/briefs/README.txt,docs/briefs,21616,4157b3c3ee03bbb6591aa8b0c36c7131b0d9a355
+docs/briefs/README.txt,docs/briefs,21880,d8e0974881bc8ea6b98a87e9dc8c79695f9badc7
 docs/concepts/keilan/fifteen-sheet.png,docs/concepts,3153702,86a85186472d07bd67257bfd4a91c5a4c1123843
 docs/concepts/keilan/hide-and-rush-detail.png,docs/concepts,2814317,b0e8d95cdd9659106300628b490f8125131cd4c6
 docs/concepts/lisuna-birthday-outfit.png,docs/concepts,2634800,9e3b47af15851bee5b9c6f0d024e95aa26a183b9
@@ -204,7 +204,7 @@ docs/production/HANDOFF.md,docs/production,1156,c98fdd36ca0dd77548923080ad3a0062
 docs/production/README.md,docs/production,4234,c4f1519a29afa944e637e3000947e2795533d548
 docs/production/animation.md,docs/production,4626,3923b7ab078e70d2df9e64bee3b56c89b7184d9b
 docs/production/archive.md,docs/production,7515,3559ef3b7bc1e5aa852d4d06217924286d1a4616
-docs/production/audio.md,docs/production,2303,f1d48bca672f911904bb9b56e889ba96431df848
+docs/production/audio.md,docs/production,2500,39bea4e49e25638eea449d672c5d0f56b8582d3f
 docs/production/characters.md,docs/production,5084,7dc67b40060560f9ede2048044d563011be5ce37
 docs/production/engineering.md,docs/production,1657,93e1272cdac64fb1d64643bb0f9e22f90be3ab64
 docs/production/gameplay.md,docs/production,2277,bb0126d7173cf479d1c508158618760b73470194
@@ -353,7 +353,7 @@ docs/scripts/open/feet-to-the-sea/Esmaru_Feet_to_the_Sea_Playable_Scene_and_Voic
 docs/scripts/open/feet-to-the-sea/README.md,docs/scripts,2123,4e901b5aced46cf3e3af7cf7e29f11bdd2ebf900
 docs/scripts/open/feet-to-the-sea/dialogue.md,docs/scripts,7783,72f982d2e3aa3fa864899e24525ce169600d0d3a
 docs/scripts/open/feet-to-the-sea/elevenlabs.md,docs/scripts,20027,e3009bd3ecbe07b3c1c11c8b29bbc7ee59b9065c
-docs/unfinished-work.md,docs,51524,c1b5795f5ce7c1d619dc75809734230daf14a9be
+docs/unfinished-work.md,docs,51576,81329dc2ca9299f54263455062532c33d0d29459
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
 game/audio/READ-ME.txt,game/audio,680,71571d15471c92dc8662b088adc783691a3705e8
 game/audio/amb/MANIFEST.json,game/audio/amb,17279,48549f1831865352721cb38a1ab4a3ccdf040efb
@@ -2835,6 +2835,7 @@ tests/kneeling.cjs,tests,10368,42ff91d79ae1d30d79de27f3dcd31c005f988ad9
 tests/landing-crawl.cjs,tests,19327,e61ba4b95d21a08291ef4f873f73ecb66b129547
 tests/landing-shot.cjs,tests,1231,1b3d6b32cb878445570a0184d764894c1d680046
 tests/landing-ways.cjs,tests,24539,2696bc6e676a3b586af8b63dd5604e957dc53b58
+tests/last-line-acoustic.py,tests,2285,4bfcee6999e9e1f0cc3fd68a98144a282fab8221
 tests/last-line-parts.cjs,tests,33262,2d5ec9ca9d269d6f55703b59f9503d909fa03b67
 tests/last-line.cjs,tests,8084,52f9e572bc23bd3409f2a349f7f5007cebf96911
 tests/lens-plants.cjs,tests,2316,de110320eed5508cb85fd7326aabd7d0db763401
@@ -3078,6 +3079,7 @@ tools/briefs/update-2026-12-27h-main-script.json,tools/briefs,5634,0ef748544bf54
 tools/briefs/update-2026-12-27i-marks.json,tools/briefs,6996,106f90e137166278a816daabb855ba6c07033507
 tools/briefs/update-2026-12-27j-seen-not-told.json,tools/briefs,7474,88b3dc551eb2a1f3d72e35876ea87fd727f256f8
 tools/briefs/update-2026-12-27k-languages-game-words.json,tools/briefs,3633,aaadceebb9b49d2156957dc33411343158f43d09
+tools/briefs/update-2026-12-28-cello-review.json,tools/briefs,2179,ee6d286e1dff5f38b84551f8e5d1615c6a417afd
 tools/briefs/update-2026-12-28a-cardon.json,tools/briefs,1852,9f3ec4944f9b8c1b9e4063fd540eb5988395251f
 tools/briefs/update-2026-12-28a-fists.json,tools/briefs,7222,a8e10abe812428d13dad5dd1a1f3c856659df259
 tools/briefs/update-2026-12-28b-tapping.json,tools/briefs,2125,36b3036dcac03d8e32ed071dd2c4337a4d56b93b
@@ -3577,7 +3579,7 @@ tools/music/how-alive.py,tools/music,1874,8065a5fe9742d8655d1ded88b07609b4662898
 tools/music/night-qa/chroma.py,tools/music,1100,4fbb8afb50476f7424b57d5226cee10c67e567ff
 tools/music/night-qa/levels.py,tools/music,1269,81d9befda461b79ae9846618a439b4fbaffec964
 tools/music/night-qa/sheet.py,tools/music,2007,91d131e27735cedd0d3909ff6440cf406058d23f
-tools/music/render-last-line-acoustic.py,tools/music,41001,403d861062abf3f50f798eeec90e1d5ca4d76922
+tools/music/render-last-line-acoustic.py,tools/music,41279,e6cf10b3bdc6dcb83483a38a6a4e012293b7e929
 tools/music/render-last-line.py,tools/music,31654,80e9cbacc1545e11017770e3edf92a985fedb788
 tools/music/render-night.py,tools/music,47255,6623fbb4fe6893438b5d0753cb4ef05ed998c8e1
 tools/music/render-sisters.cjs,tools/music,7536,f2ac25f67dceb2b76fd2b9259eca570b8eb176fb

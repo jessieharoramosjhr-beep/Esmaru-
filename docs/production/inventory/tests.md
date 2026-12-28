@@ -98,6 +98,7 @@
 | [tests/landing-crawl.cjs](../../../tests/landing-crawl.cjs) | 19327 |
 | [tests/landing-shot.cjs](../../../tests/landing-shot.cjs) | 1231 |
 | [tests/landing-ways.cjs](../../../tests/landing-ways.cjs) | 24539 |
+| [tests/last-line-acoustic.py](../../../tests/last-line-acoustic.py) | 2285 |
 | [tests/last-line-parts.cjs](../../../tests/last-line-parts.cjs) | 33262 |
 | [tests/last-line.cjs](../../../tests/last-line.cjs) | 8084 |
 | [tests/lens-plants.cjs](../../../tests/lens-plants.cjs) | 2316 |

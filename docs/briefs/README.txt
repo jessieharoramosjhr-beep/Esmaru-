@@ -219,3 +219,5 @@ Development Notes open with it (tools/briefs/update-2026-12-27k-languages-game-w
 28 December update, Finding Aulinai (tools/briefs/update-2026-12-28e-finding-aulinai.json). Five briefs open with a page
 on the signs that lead to her, the Eagle Eye in free play, the recorded voices, how the beach sounds and that no music
 plays there for now: Bible, Gameplay and Controller, Music, Reference Art and Development Notes. The others are untouched.
+
+28 December 2026 · I’ll Bring the Light, task 57 listening copy. Music and Development Notes cover the acoustic recording and the sample lookup fix. The task 59 scene is unchanged. See ../LAST-LINE-SONG.md and tools/briefs/update-2026-12-28-cello-review.json.
