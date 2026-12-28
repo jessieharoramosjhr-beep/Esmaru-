@@ -6,7 +6,7 @@ Work on `gameplay/first-light-landing`. Local worktree /workspace/lisuna-days, l
 
 [S] Jessie asks for Ralena’s memory first, then a verified fast-forward to main, then open days on the side branch. Starting from 6d7292a, which contains the new supper skip, phone faces, Aulinai chase, all delivered recordings and the approved [memory](plans/RALENA-FLASHBACK.md) and [open days](plans/LISUNA-OPEN-DAYS.md) instructions. On docs/repository-organization read the latest docs/briefs/current/GAMEPLAY-BRIEF.md "Sharp tongue" and DECISIONS.md. Keep that library separate.
 
-[S] Avela died before Lisuna was born. A raider cut his throat. He never turned. Only Ralena sees this recollection. See LISUNA.md §1. Preserve the seven original cue offsets and the two separate ten-second skip holds. [G] Let the older sister’s double tap echo the safe signal taught at the table. A sudden release must read as a choice to protect the unborn child. Use the two supplied whispers. The broken edit and additional sound pass are unconfirmed.
+[S] Avela died before Lisuna was born. A raider cut his throat. He never turned. Only Ralena sees this recollection. See LISUNA.md §1. Preserve the seven original cue offsets and the two separate skip holds (four seconds each since 28 Dec). [G] Let the older sister’s double tap echo the safe signal taught at the table. A sudden release must read as a choice to protect the unborn child. Use the two supplied whispers. The broken edit and additional sound pass are unconfirmed.
 
 ## Original work order
 
