@@ -8,7 +8,9 @@ It hangs from the shoulders and touches him again only at the belly: from behind
 import numpy as np
 from cut import Fabric
 import body as BD
+import cut as cut_
 import blocks, solids
+from solids import Scene, shape, join, strip, tube, unit
 import os
 WHO = os.environ.get('WEAR_WHO', 'fray-tomas')
 FINE = .95
@@ -46,6 +48,40 @@ def round_neck(S, B, cloth, layer, inner, long, name, up=12., sector=330., steep
     f, b = out; S.sew(f['oR-nR'], b['nL-oL']); S.sew(f['nL-oL'], b['oR-nR']); return f, b
 
 
+def toggle(st, B, z, X, W, mats, parts, y, wood, cord, part):
+    """one wooden peg through a loop of cord at the throat: all the closing there is"""
+    s = Scene(st, B, z, X, W, mats, parts); p, n, w, hit = s.cloth_at(np.array([[.0, y * .01, .5]]), np.array([[0, 0, -1.]]), .5); p, n, w = p[0], n[0], w[0]; up = unit(np.array([0, 1., 0]) - n * n[1]); sd = np.cross(up, n); e = np.linspace(-1, 1, 9)[:, None]
+    x, t, u = tube(p + n * .0062 + (sd + up * .22) * e * .017, .0052 * np.sqrt(np.clip(1.06 - e[:, 0] ** 8, .02, 1)) * (1 - .12 * e[:, 0] ** 2), 7); a = np.linspace(-.9, .9, 9)[:, None] * np.pi / 2
+    L = p + n * (.0014 + .0105 * np.cos(a) ** .5) + up * np.sin(a) * .012; x2, t2, u2 = tube(L, .0012, 5); mt = s.part(part); return join(shape(x, t, u, w, s.mat(wood), mt, wear=.7), shape(x2, t2, u2, w, s.mat(cord), mt, wear=.6))
+
+
+def cross(st, B, z, X, W, mats, parts, y0, y1, wide, wood, cord, part, high=7.2):
+    """two pieces of olive wood pegged together, on a cord round the neck, lying on the cape; its edges rounded by his thumb"""
+    s = Scene(st, B, z, X, W, mats, parts); e = np.linspace(0, 1, 15); out = []; mt = s.part(part); from scipy.ndimage import gaussian_filter1d
+    o, n, w, hit = s.cloth_at(np.array([[0, y1 * .01 - high * .004, .5]]), np.array([[0, 0, -1.]]), .5); o, n, w = o[0], unit(n[0] * [.3, 1, 1]), w[0]; up = unit(np.array([0, 1., 0]) - n * n[1]); sd = np.cross(up, n)
+    for q in (-1, 1):
+        x = q * wide * .01 * (1 - e) ** .85; yy = (y0 + (y1 - y0) * e) * .01; P, N, w_, h = s.cloth_at(np.stack([x, yy, np.full(15, .5)], 1), np.repeat([[0, 0, -1.]], 15, 0), .5); d = gaussian_filter1d(P[:, 2], 1.2, mode='nearest'); P[:, 2] = np.maximum(d, P[:, 2]) + .0016; P[-1] = o + up * high * .0052 + n * .004
+        a, t, u = tube(P, .0013, 5); out.append(shape(a, t, u, np.repeat(w_, 6, 0), s.mat(cord), mt, wear=.6))
+    for c, d, sd_, long, lift in ((0., up, sd, high, .0010), (.17, sd, -up, high * .62, .0024)):
+        k = np.linspace(-.5, .5, 5)[:, None]; C = o + up * c * high * .01 + d * k * long * .01 + n * lift; a, t, u, i = strip(C, np.repeat(n[None], 5, 0), np.repeat(sd_[None], 5, 0), .0095, .0062); m = a.mean(0); out.append(shape(a, t, u, w, s.mat(wood), mt, wear=.75))
+        for j in (0, 4): b = a[i == j]; f = np.arange(1, len(b) - 1); T = np.stack([np.zeros_like(f), f, f + 1], 1); T = T if np.cross(b[1] - b[0], b[2] - b[0]) @ (b.mean(0) - m) > 0 else T[:, ::-1]; out.append(shape(b, T, np.c_[b @ sd_, b @ n], w, s.mat(wood), mt, wear=.9))
+    return join(*out)
+
+
+def sandal(st, B, z, X, W, mats, parts, side, wood, lea, part, thick=1.2):
+    """a wooden sole cut to the foot and two straps nailed to its sides: one behind the toes, one round the instep"""
+    s = Scene(st, B, z, X, W, mats, parts); keep = B.legged[side]; P = B.p; T = B.T[keep[B.T].all(1)]; F = P[keep & (P[:, 1] < .06)]; z0, z1 = F[:, 2].min() - .004, F[:, 2].max() + .006; zz = np.linspace(z0, z1, 26); half = lambda v, f: np.array([f(F[abs(F[:, 2] - q) < .012][:, 0]) for q in np.clip(v, z0 + .012, z1 - .014)]); from scipy.ndimage import gaussian_filter1d as gf
+    xl, xr = gf(half(zz, np.min), 1.6) - .003, gf(half(zz, np.max), 1.6) + .003; m = (xl + xr) / 2; h = (xr - xl) / 2 * np.clip(1 - (abs(np.linspace(-1, 1, 26)) ** 7), .02, 1) ** .5; mt = s.part(part); low = F[:, 1].min(); y1, y0 = low + .0015, low + .0015 - thick * .01
+    L = np.r_[np.c_[m - h, zz], np.c_[m + h, zz][::-1]]; n = len(L); c = np.array([L[:, 0].mean(), L[:, 1].mean()]); R = []
+    for q, y in ((.0, y1), (.965, y1), (1., y1 - .002), (1., y0 + .002), (.97, y0), (.0, y0)): v = c + (L - c) * q; R.append(np.stack([v[:, 0], np.full(n, y), v[:, 1]], 1))
+    X_ = np.concatenate(R); i, j = np.meshgrid(np.arange(5), np.arange(n), indexing='ij'); a, b = (i * n + j).ravel(), (i * n + (j + 1) % n).ravel(); T_ = np.concatenate([np.stack([a, a + n, b], 1), np.stack([b, a + n, b + n], 1)]); v = X_[T_]; nn = np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0]); mid = np.array([c[0], (y0 + y1) / 2, c[1]]); big = np.linalg.norm(nn, axis=1) > 1e-12; T_ = T_[big]; nn = nn[big]; T_ = T_ if ((X_[T_].mean(1) - mid) * nn).sum() > 0 else T_[:, ::-1]
+    bone = lambda Q: np.einsum('ij,ijk->ik', cut_.nearest(Q, P, T, .3)[1], B.w[T[cut_.nearest(Q, P, T, .3)[0]]]); wf = bone(np.array([[c[0], low + .01, c[1] - .02]])); out = [shape(B.put(BD.IDLE, X_, np.repeat(wf, len(X_), 0)), T_, X_[:, [0, 2]] + X_[:, 1:2], np.repeat(wf, len(X_), 0), s.mat(wood), mt, wear=.75)]
+    for f, lean, wide in ((.70, 0., .026), (.36, .75, .022)):
+        zc = z0 + (z1 - z0) * f; k = int(np.argmin(abs(zz - zc))); o = np.array([m[k], y1 + .004, zc]); a = np.linspace(-1, 1, 25) * np.pi * .5; up = unit(np.array([0, 1., lean])); D = np.sin(a)[:, None] * np.array([1., 0, 0]) + np.cos(a)[:, None] * up; t, w, l = cut_.rays(o + D * .16, -D, P, T, .16); r = np.where(t >= 0, .16 - l, 0); r = np.maximum(gf(r, 1.2, mode='nearest'), r) + .0008; r[[0, -1]] = np.maximum(r[[0, -1]], h[k] + .0004); C = o + D * r[:, None]
+        C = np.concatenate([[C[0] - [0, .009, 0]], C, [C[-1] - [0, .009, 0]]]); D = np.concatenate([D[:1], D, D[-1:]]); ax = unit(np.cross(np.array([1., 0, 0]), up)); Q, t, u, i = strip(C, D, np.repeat(ax[None], len(C), 0), wide, .0022); w = np.einsum('ij,ijk->ik', cut_.nearest(C, P, T, .2)[1], B.w[T[cut_.nearest(C, P, T, .2)[0]]]); w[[0, 1, -2, -1]] = wf; w = w[i]; out.append(shape(B.put(BD.IDLE, Q, w), t, u, w, s.mat(lea), mt, wear=.7))
+    return join(*out)
+
+
 def cut(S, B):
     tun = Fabric('second tunic', 'twill', dye=(.180, .150, .120), wear=.7, hem=1.4)
     hab = Fabric('habit', 'fulled', dye=(.079, .060, .045), dye2=(.135, .109, .084), wear=.8, weight=520, bend=4., hem=2., mend=.6, salt=.35)
@@ -57,5 +93,8 @@ def cut(S, B):
     # two and a half metres round the hem, and nothing taken in at the waist: from shoulder to ground it hangs straight
     S.part('habit'); f, b = robe(S, B, hab, 2, 22., 2.5, 5., 52., w - 6., 2.4, 9.0, 3.0, 1.5, 6., 'habit '); blocks.sleeves(S, B, hab, f, b, layer=2, ease=22, cuff=17., long=3., name='habit sleeve')
     y = w + 2.; S.belt(y, 1.8, press=750)
-    S.solid(solids.drawcord, y, rope, 'habit', thick=12., ends=((26., 46.), (31., 58.)), knot=1.3, turns=.030)
+    S.solid(solids.drawcord, y, rope, 'habit', thick=12., ends=((26., 40.), (31., 56., 3)), knot=1.3, turns=.030)
     S.part('cape', off=True); nk = B.neck + 13.; round_neck(S, B, cap, 3, nk, 37., 'cape '); round_neck(S, B, cap, 4, nk + 1., 9., 'hood ', up=15., back=25.)
+    n = B.neck_y; S.solid(toggle, n - 6., wood, rope, 'cape'); S.solid(cross, n - 3., n - 21., 7., wood, rope, 'cape')
+    S.part('sandals')
+    for q in 'LR': S.solid(sandal, q, wood, lea, 'sandals')
