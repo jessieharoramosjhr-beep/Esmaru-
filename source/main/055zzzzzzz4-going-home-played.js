@@ -274,7 +274,7 @@
   function aulin(a, down) {
     const fx = -Math.sin(a.yaw), fz = -Math.cos(a.yaw), k = a.jar === 2 ? 1 : ss(a.jarK), u = k < 1 ? k : 1, f = mix(.36, .66, u), l = mix(.20, .16, u); if (a.jar !== 2 || !AU.set) { AU.x = a.x + fx * f + fz * l; AU.z = a.z + fz * f - fx * l; const y = gy(AU.x, AU.z); AU.y = mix(a.y + 1.02 + Math.sin(G.clock * 1.7) * .006, y, u); AU.set = a.jar === 2; }
     if (!AU.set) R.hand(c117Dna(a.who).dna, 0, AU.x, AU.y + .015, AU.z, 1, PALM); const q = 1 + .05 * Math.sin(G.clock * 9.1) + .04 * Math.sin(G.clock * 23.7);
-    aulin16(AU.x, AU.y, AU.z, .4, 1, q); c117Light(AU.x, AU.y + .22, AU.z, 5.2, WARM, 1.5 * q, false);
+    aulin16(AU.x, AU.y, AU.z, .4, 1, q); c117Light(AU.x, AU.y + .30, AU.z, 5.2, WARM, 1.2 * q, false);
   }
   function asha(on) {
     AU.set = false;
@@ -282,7 +282,8 @@
     const a = G.add('Asha Wren', ax + (ax - W.x) * .9, az + (az - W.z) * .9, 0, { jar: 1, jarK: 0, jx: 0, jy: 0, jz: 0, jyaw: 0 }); G.go(a, ax, az, q => G.look(q, C.x, C.z), .8); let down = 0; slow('sink', 1); to('cry', .25, 1); to('nod', -.1, 1);
     LENS.asha = () => { TG.x = a.x; TG.z = a.z; TG.y = top(a) - .36; return [Math.atan2(C.x - a.x, C.z - a.z), [.4, -.4, .75, -.75, 1.1, -1.1], [1.9, 1.6, 2.3], .16, .66, .05]; };
     LENS.pair = () => { TG.x = (a.x + C.x) / 2; TG.z = (a.z + C.z) / 2; TG.y = C.y + .7; /* from the land, so what light is left on the sea is behind them */ const e = Math.atan2(a.x - C.x, a.z - C.z) + Math.PI / 2, w = Math.atan2(-X.sea[0], -X.sea[1]), f = Math.abs(wrap(e - w)) < Math.PI / 2 ? e : e + Math.PI, t = wrap(w - f), o = Math.abs(t) < 1.1 ? t : Math.sign(t) * 1.1; return [f, [o * .6, o * .3, o, 0, -.35, .35, Math.PI, Math.PI + .35, Math.PI - .35], [3.2, 2.7, 3.9], .22, .85, .04]; };
-    LENS.jar = () => { TG.x = a.x - Math.sin(a.yaw) * .2; TG.z = a.z - Math.cos(a.yaw) * .2; TG.y = a.y + .60 + .30 * (1 - ss(a.kneel)); return [Math.atan2(C.x - a.x, C.z - a.z), [1.1, .8, 1.4, .5, -.8, -1.1], [2.2, 1.9, 2.6], .10, .74, .05]; };
+    /* the jar and the lamp put down: from just past the lamp, low, so the flame is nearest */
+    LENS.jar = () => { TG.x = a.x - Math.sin(a.yaw) * .34; TG.z = a.z - Math.cos(a.yaw) * .34; TG.y = a.y + .56 + .22 * (1 - ss(a.kneel)); return [Math.atan2(C.x - a.x, C.z - a.z), [-.25, .25, -.6, .6, -1, 1, 1.4, -1.4], [2.0, 1.7, 2.4], .10, .74, .05]; };
     LENS.all16 = () => { TG.x = C.x; TG.z = C.z; TG.y = C.y + .72; return [C.yaw + Math.PI + wrap(Math.atan2(a.x - C.x, a.z - C.z) - C.yaw - Math.PI) * .6, [.3, -.3, .6, -.6, 1, -1], [1.5, 1.3, 1.9], .02, .62, .05]; };
     show(() => { const o = G.ME; if (on === 'beach') { HH.lastLine16.cast(null, { story: s, site: X.site, sea: X.sea, id: X.id }); } G.lisuna(0); o.chase16 = false; o.spd = o.mvf = o.anim = 0; c117Cast('Lisuna', C.x, C.y, C.z, C.yaw, 'home16me', o); if (on === 'shore') pit(1, 1); if (on !== 'beach') G.mound(set); aulin(a, down); }, .575); NOW.amb = 1.15; cut('pair');
     /* it takes her a long time to put it down */

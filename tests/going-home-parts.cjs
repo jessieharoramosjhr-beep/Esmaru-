@@ -85,10 +85,10 @@ module.exports={STORY:{home:{...TOLD},alone:{fold:'kept',warning:'silent'},shore
     await k.scene('after',[['the last stone',1],['they go',1],['the sea',4,'shore-11-put-back']]);await k.up();await k.clean()},
   /* Asha had her promise */
   async asha(X){
-    const{J,G,wait,shot,ok,st}=X,k=KIT(X);await k.kneel(false,{talk16:{asks:{aulinai:'yes'}}});
+    const{J,G,wait,shot,ok,st,press,stick}=X,k=KIT(X);await k.kneel(false,{talk16:{asks:{aulinai:'yes'}}});
     /* at the stones: the last one of a grave on the beach, and Asha comes with the water */
-    const at=await J("(()=>{const b=HH.lastLine16.spot,sea=HH.lastLine16.args.sea,x0=b.x-sea[0]*2,z0=b.z-sea[1]*2;let best=null,c=1e9;for(let r=0;r<9;r+=.7)for(let i=0;i<12;i++){const x=x0+Math.sin(i*.5236)*r,z=z0+Math.cos(i*.5236)*r,y=c117Gy(x,z);if(y<SEA+1.05)continue;const e=Math.abs(c117Gy(x+1,z)-y)+Math.abs(c117Gy(x-1,z)-y)+Math.abs(c117Gy(x,z+1)-y)+Math.abs(c117Gy(x,z-1)-y)+r*.05;if(e<c){c=e;best=[x,z]}}return best})()");
-    await G(`(()=>{const G=HH.goingHome16,s=HH.lastLine16.args.ctx.story;s.home16={mum:0,s:1,at:'stones',beach:1,on:'shore',x:${at[0]},z:${at[1]},yaw:Math.atan2(-HH.lastLine16.args.sea[1],HH.lastLine16.args.sea[0]),set:[0,1,2,1,1,0,2,2,2,2,1,0,2,2]};G.resume(HH.lastLine16.args);return 1})()`);
+    await k.go('shore');let h;await k.until(q=>q.live==='dig','looking for a place',60000);for(let i=0;i<70;i++){h=await st();if(h.key==='Here')break;await G('(P.yaw+=.5,P.pitch=-.6,1)');if(i%4===3){await stick(-.8);await wait(600);await stick(0)}await wait(180)}ok(h.key==='Here','a place on the black sand');await press(pad.A);await wait(300);
+    await G(`(()=>{const G=HH.goingHome16,s=HH.lastLine16.args.ctx.story,W=G.W;s.home16={mum:0,s:1,at:'stones',beach:1,on:'shore',x:W.x,z:W.z,yaw:W.yaw,set:[0,1,2,1,1,0,2,2,2,2,1,0,2,2]};G.resume(HH.lastLine16.args);return 1})()`);
     const r=await k.stones(60000);ok(r.q.live==='after','the last stone');await k.scene('after',[['the last stone',1],['they go',1],['the sea',1]]);
     const L=[['she comes',3.4,'asha-1-she-comes'],['you sang it',1.8,'asha-2-you-sang-it',/^“You sang it to her.”$/],['all of it',1.6,'asha-3-all-of-it',/^“All of it.”$/],['the jar',4.4,'asha-4-the-jar'],['who it is for',2.4,'asha-5-who-its-for',/She isn’t coming home/],['they stay',4.2,'asha-6-they-stay']];
     await k.scene('asha',L);await k.up();
