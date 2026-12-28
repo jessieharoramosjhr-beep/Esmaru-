@@ -167,6 +167,14 @@ def pack(folder, made):
     for nm, d, n in sets:
         sc = [max(float(np.abs(x).max()), 1e-6) / 127 for x in d]; a = np.concatenate([np.round(x / c) for x, c in zip(d, sc)] + ([np.round((x * 63.5).clip(-127, 127)) for x in n] if n else []), 1).astype('i1'); js['sets'][nm] = dict(at=k, n=len(a), step=[round(c, 9) for c in sc], width=a.shape[1])
         b = a.tobytes(); b += b'\0' * (-len(b) % 4); blob.append(b); k += len(b); print(nm, len(a), 'points,', a.shape[1], 'bytes each; goes at most', [round(float(np.abs(x).max()) * 1e3, 1) for x in d], 'mm')
+    # how much further out she reaches, in millimetres for every 4 cm of height: so that her arms hang clear of her (HH.stand16, 055zzzzzz3: W0 W1 W2 sides, F F2 front, B back)
+    J, W4 = V[:, 20:24].astype(int), V[:, 24:28].astype(float); trunk = np.isin(J[np.arange(len(J)), W4.argmax(1)], (0, 1, 7, 8, 9, 10, 11, 12)); Q = [np.r_[P[trunk], at(cw)], *(np.r_[P[trunk] + d[trunk], at(cw) + c] for d, c in zip(D, sets[2][1]))]
+
+    def outline(X):
+        ax, b, zz = np.abs(X[:, 0]), (X[:, 1] / .04).astype(int), X[:, 2]; side = np.where(zz < -.06, 0, np.where(zz < .05, 1, 2)); o = {k: np.zeros(50) for k in ('W0', 'W1', 'W2', 'F', 'F2', 'B')}; ok = (b >= 0) & (b < 50)
+        for k in range(3): m = ok & (side == k); np.maximum.at(o['W%d' % k], b[m], ax[m])
+        m = ok & (ax < .07); np.maximum.at(o['F'], b[m], -zz[m]); np.maximum.at(o['B'], b[m], zz[m]); m = ok & (ax >= .07) & (ax < .19); np.maximum.at(o['F2'], b[m], -zz[m]); return o
+    o0 = outline(Q[0]); js['outline'] = [{k: [int(round(v * 1000)) for v in (o[k] - o0[k])[:36]] for k in o} for o in (outline(Q[1]), outline(Q[2]))]
     b = b''.join(blob); open(folder + '/weight.bin', 'wb').write(b); js['v'] = hashlib.md5(b).hexdigest()[:8]; json.dump(js, open(folder + '/weight.json', 'w'), separators=(',', ':')); print(k // 1024, 'KB;', len(zlib.compress(b)) // 1024, 'KB packed')
 
 
