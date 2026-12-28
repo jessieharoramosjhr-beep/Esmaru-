@@ -2,7 +2,14 @@
 
 **Start here if Jessie gave you "the lighting task".** Its name on the [work sheet](unfinished-work.md) is **LIGHT**. It has a name and not a number, because the number it had for an hour (53) is also the number of an older, finished task in another list. See the checkpoint log below for current status.
 
-Handed over on 28 December 2026 by the session that built the true light. Nothing for this task has been changed in the game yet; this page is what was found.
+## Resume LIGHT
+
+Paused at Jessie’s request on 28 December. The claim is released. Start on [gameplay/light-53](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/gameplay/light-53) at or after 52bfbb5. Only the original claim reached main. Claim LIGHT again on the latest shared tracker before resuming.
+
+1. Build with `python3 build.py`, then `node --check game/hollow-hearth.js`. Run `CHROME=/usr/bin/chromium node tests/light-in-shade.cjs` for the two lamp budgets and the slow-frame test. These passed at 52bfbb5.
+2. Run `CHROME=/usr/bin/chromium SEED=905357006 PART=shade node tests/true-light.cjs` first, alone. Jessie stopped the rerun before any result. Before 52bfbb5 the measured cost was 7.61 ms against 6 ms. Verify that sweeps keep advancing as the world changes and retain the timing threshold. The last fix finishes pending sky rows and shadows before reading newer edits.
+3. Recheck skin, fire, fog, sun and eye individually on the new build. Those five, story, eagle-eye, smooth-frame and dragon-tree passed on the earlier branch. Investigate the two earlier failures separately. Lisuna-night line 190 read the caption immediately while Aulinai’s line was scheduled at 2.9 seconds. Night-eyes line 148 timed out waiting for the caught glide.
+4. Review the [comparisons](#fixed-camera-comparison--gameplaylight-53) with Jessie. Get clearer close shots of all three people in actual wall shadow and dense tree shade, plus dusk, night and a single lamp. The earlier wall shot caught sun and a branch obscured the tree shot. Check on a phone. Leave task 51 and the fear effects alone. No release has been made.
 
 ## What Jessie asked (28 Dec 2026)
 
@@ -231,3 +238,5 @@ The work branch now also incorporates 1e1f11c. The daylight edit to the face and
 **2026-12-28 15:05 UTC** · gameplay/light-53 from 1c92a94 · Rebuilt on main 1e1f11c, kept later daylight and old-body changes and restored current shared QA. Running shade on the merged build with CPU timings, then verifying both lamp budgets.
 
 **2026-12-28 15:09 UTC** · gameplay/light-53 from 9012aee · Found world edits repeatedly cancelling sky and shadow updates. Stopped the diagnostic run after 30 frames without a second sweep. New slow-frame regression failed before the fix and now passes. Both lamp budgets and build pass. Full island shade rerun active.
+
+**2026-12-28 15:09 UTC** · gameplay/light-53 from 52bfbb5 · Paused by Jessie. Stopped the shade test before a result, released LIGHT and left restart instructions above. No gameplay edits pending.
