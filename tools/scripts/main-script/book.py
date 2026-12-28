@@ -47,7 +47,8 @@ STORY = [
              txt("second-knock", "The Second Knock", "The opening film.", "Nobody. A film.",
                  "Lisuna and Aulinai, from when they were small to the night one of them knocks twice.",
                  live="In the game.", voice="Lisuna's narration is recorded."),
-             here("what-did-he-say", "A memory of the voyage, from Mateo's side. Only if the letters of freedom were paid for."),
+             here("four-doors", "A new opening that would take this film's place: she walks home to her birthday supper, past three doors nobody opens."),
+            here("what-did-he-say", "A memory of the voyage, from Mateo's side. Only if the letters of freedom were paid for."),
          ]),
     dict(id="day1", title="Lisuna: The Night of Her Birthday", play="Lisuna, 18",
          about="A supper, two knocks, and a girl who should not be alive. Lisuna follows her to the water, sees the boats come in, and gets home before the sun with a secret.",
@@ -192,6 +193,8 @@ STORY = [
 
 UNFINISHED = [
     dict(id="u-lisuna", title="Lisuna", chapters=[
+        doc("four-doors", "Four Doors", D1 + "four-doors", "The opening, before the birthday supper. In place of the film.", "Lisuna", DRAFT, "21 to record: 15 lines and 6 sounds.",
+            after="second-knock", need="Jessie's read of the words, then building. If the film goes, the raids, the elders' fifty years and the twins need a line somewhere later."),
         doc("the-sisters-free-on-paper", "The Sisters: Free on Paper", D2 + "the-sisters-free-on-paper", "Day two. In place of The Sisters.", "Lisuna", DRAFT, "Not recorded.",
             only="The letters of freedom were paid for.", after="the-sisters", need="To be built. Until then the original scene plays for both answers."),
         txt("trade-landing", "The Trade: At the Landing", "Day two, and the next morning.", "Lisuna",

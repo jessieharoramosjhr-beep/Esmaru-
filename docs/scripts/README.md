@@ -17,6 +17,7 @@ The new ones are made by `tools/scripts/voice_script.py` from `tools/scripts/mis
 
 | Mission | In the game's Story list | Voices |
 |---|---|---|
+| [Four Doors](lisuna/day-01/four-doors/) | The opening, in place of the film. **Not built**: the script came first (Jessie, 28 Dec) | 21 to record: 15 lines, 6 sounds |
 | [A Place at Supper](lisuna/day-01/a-place-at-supper/) | The birthday supper | recorded, playing |
 | [Follow Aulinai](lisuna/day-01/follow-aulinai/) | Follow Aulinai | 2 recorded, 3 to record, 3 optional |
 | [Crawl to the Trees](lisuna/day-01/crawl-to-the-trees/) | Crawl to the trees | 12 recorded, 3 to record, 1 optional |
