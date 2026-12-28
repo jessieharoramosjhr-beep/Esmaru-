@@ -35,13 +35,17 @@ const ROOT=path.resolve(__dirname,'..'),QA=path.join(ROOT,'qa/unseen-bodies'),t0
     const pic=q=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),m=x.createImageData(W,H),w=W*4;for(let y=0;y<H;y++)m.data.set(q.subarray((H-1-y)*w,(H-y)*w),y*w);for(let k=3;k<m.data.length;k+=4)m.data[k]=255;x.putImageData(m,0,0);return c.toDataURL('image/jpeg',.9)};
     const big=()=>U.state().covered,Q=F('PEOPLE16'),CL=F('CLOTH16'),half=CL.sitHalf;CL.sitHalf=false;let o;   /* who sits has their hanging clothes worked out in every other picture on a phone (055zzz7c): with the clock standing still they would settle half as fast, and this is about bodies */
     try{for(let i=0;i<4;i++)take();const A=[take(),take(),take()],b0=big();U.on=false;for(let i=0;i<8;i++)take();const B=[take(),take(),take()],b1=big();U.on=true;for(let i=0;i<4;i++)take();const C=[take(),take()],b2=big();
-      for(const X of [A,B,C])for(let i=1;i<X.length;i++)mark(X[i-1],X[i]);const away=cmp(A[2],B[0]),back=cmp(B[2],C[0]),drift=cmp(A[2],C[0]);   /* drift: the same setting before and after: what eases from picture to picture (the light, a glance) also with the clock standing still */
+      for(const X of [A,B,C])for(let i=1;i<X.length;i++)mark(X[i-1],X[i]);
+      /* drift: the same setting before and after. What is another there has nothing to do with the bodies: hanging cloth goes on settling, a little in every picture, also with the clock standing still. Those points are left out as well,
+         and counted: a body that made a difference would show where before and after are alike (28 Dec 2026: 3,100 points of the skirts' edges, at the same places both ways) */
+      const drift=cmp(A[2],C[0]),where=new Uint8Array(W*H*4);for(let i=0,k=0;i<where.length;i+=4,k++){const e=!mask[k]&&Math.max(Math.abs(A[2][i]-C[0][i]),Math.abs(A[2][i+1]-C[0][i+1]),Math.abs(A[2][i+2]-C[0][i+2]));for(let j=0;j<3;j++)where[i+j]=mask[k]?A[2][i+j]>>2:A[2][i+j]>>1;if(e>8)where[i]=255;else if(e)where[i+1]=200}
+      mark(A[2],C[0]);const away=cmp(A[2],B[2]),back=cmp(B[2],C[0]);
       Q.on=false;const w0=U.state().waits;for(let i=0;i<8;i++)take();const w1=U.state().waits,D=take(),w2=U.state().waits,b3=big();Q.on=true;for(let i=0;i<4;i++)take();const E=take(),b4=big();
-      o={waited:[w1-w0,w2-w1],moving:mask.reduce((a,b)=>a+b,0),away,back,drift,old:cmp(C[1],D),again:cmp(C[1],E),bodies:[b0,b1,b2,b3,b4],pics:[pic(C[1]),pic(B[2]),pic(D)]}}
+      o={waited:[w1-w0,w2-w1],moving:mask.reduce((a,b)=>a+b,0),away,back,drift,old:cmp(C[1],D),again:cmp(C[1],E),bodies:[b0,b1,b2,b3,b4],pics:[pic(C[1]),pic(B[2]),pic(D),pic(where)]}}
     finally{performance.now=pn;Date.now=dn;Math.random=mr;S0.autoPerf=ap;CL.sitHalf=half}return o});
-  ['left-out','sent-as-before','without-models'].forEach((n,i)=>fs.writeFileSync(path.join(QA,n+'.jpg'),Buffer.from(r.pics[i].split(',')[1],'base64')));delete r.pics;log(JSON.stringify(r));
+  ['left-out','sent-as-before','without-models','settling'].forEach((n,i)=>fs.writeFileSync(path.join(QA,n+'.jpg'),Buffer.from(r.pics[i].split(',')[1],'base64')));delete r.pics;log(JSON.stringify(r));
   assert.equal(r.bodies[0],0,'no old body of anybody covered is on the chip');assert.ok(r.bodies[1]>=4,'sent as before: '+r.bodies[1]);
-  for(const k of ['away','back'])assert.ok(r[k].differ<r[k].of*.004+(k==='away'?r.drift.differ*1.2:0)&&r[k].seen<r[k].of*.0006,'the picture is the same '+k+': '+JSON.stringify([r[k],r.drift]));
+  assert.ok(r.drift.differ<r.drift.of*.02,'what settles is little: '+JSON.stringify(r.drift));for(const k of ['away','back'])assert.ok(r[k].differ<r[k].of*.004&&r[k].seen<r[k].of*.0006,'the picture is the same '+k+': '+JSON.stringify([r[k],r.drift]));
   assert.ok(r.bodies[3]>=4,'without their models the old bodies are there: '+r.bodies[3]);assert.ok(r.old.seen>2000,'and they show');assert.equal(r.waited[1],0,'and everybody has one again within eight pictures, though all of them lost their models in the same moment: '+r.waited);
   /* at least 95 of 100 points that changed are back as they were. The rest is hanging cloth: it lay on the old bodies for eight pictures, and with the clock standing still it can't settle again (looked up point by point, 28 Dec 2026) */
   assert.ok(r.again.seen<r.old.seen*.05,'the same people as before: '+JSON.stringify(r.again));
