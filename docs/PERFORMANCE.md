@@ -195,6 +195,20 @@ picture at 13 m, seen through the open door.
 - *A fire whose clock ran backwards* (a page that slept) filled with numbers that are none, and a lamp without a number is black light for whatever it reaches. The clock only goes forward now
   (`055zzj`), and a lamp without a number is left out (`031`).
 
+## The island behind its loading picture, and people's bodies in steps (1.14.33)
+**The first seconds on the island (`HH.warmIsland16`, `055zzzzzzzi`; `?warm=0`).** **[M]** The loading picture went as soon as the land had its shape, and everything that stands on it was made in the
+first picture of play. It now stays until shaders, ground, clothes, the view all the way round and whoever lives near are there, and until two pictures of play in a row came quickly; at most 16 seconds.
+Her time stands still meanwhile. Chromebook profile, a saved island opened with "Continue", on this computer:
+
+| | 1.14.30 | 1.14.33 |
+|---|---|---|
+| Longest picture in the first 5 s | 4,974 ms | 182 ms |
+| 5 to 15 s: the middle picture | 48 ms | 21 ms |
+| 5 to 15 s: the longest | 546 ms | 128 ms |
+| 5 to 15 s: over a tenth of a second | 16 | 2 |
+| After that: the middle picture, the longest | 26 ms, 134 ms | 14 ms, 62 ms |
+| How long the loading picture stays because of it | | 10.7 s here; a device with a graphics chip needs less, not measured |
+
 ## Rules for everything new
 1. **Never ask the chip** (`getParameter`, `isEnabled`, `getUniform`, `getError`, `readPixels`, `checkFramebufferStatus`)
    while playing. The layer answers the common ones; the others still stop the game.
