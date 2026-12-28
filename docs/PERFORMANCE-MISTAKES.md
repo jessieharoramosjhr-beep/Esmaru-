@@ -38,6 +38,8 @@ This was the commonest one, and it is what Jessie felt as a freeze.
 - Begin well before it can be seen (rooms at 34 m, ready 7 m before the door), nearest first.
 - Until it is ready show what was there before (the shell, the plainer body). Never a hole.
 - What a scene needs is asked for where the scene is created, not where it starts: `HH.phoneFaces16.ahead`, `GARB16.early`. Then it is made behind the dark (`HH.warm16`).
+- **Whoever was in the picture a moment ago stays in it.** People who put on other clothes were gone for up to a third of a second while their new body was made. Show the old one until then. Waiting unseen is only for
+  somebody who was not there yet, and far off.
 - A step has to be small in the worst case too. One of the forty steps of a body was still 120 ms, because it was one loop over everything.
 - **The same result, proven.** Make it both ways and compare every number (`tools/perf/same-bodies.cjs`). A difference means something is shared between the steps (section 6).
 
@@ -56,6 +58,8 @@ Every plant asked its age when the hour turned; five of the Pale bled in the sam
 **Prevent it:**
 - Give each its own moment to ask again (from its number or place), or take one a picture, whoever has waited longest.
 - **A budget in time covers all of them together,** not each one. "One a picture" is no budget when one takes .2 s.
+- **A distance that follows the sharpness changes for everybody at once.** People have their fine model up to 22 m, and up to 10 m once the sharpness drops: five of them lost it in the same picture, and none had
+  a plain body ready. Have both ready from the shorter distance on, and don't make anything anew for a step of the sharpness that changes nothing you can see.
 - Try it with the most people the story ever puts together, after a cut, with nothing made yet.
 
 ## 4. Work that never comes to an end
