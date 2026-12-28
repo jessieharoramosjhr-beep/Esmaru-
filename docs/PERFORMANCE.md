@@ -186,7 +186,8 @@ computer:
 | Style rules that ask the whole page a question (`:has(#menu:not(.hidden))`) | 1.4 ms in every picture | .65 ms: they ask for a class that is set when the answer changes | `055zzzzzzzg`, `?plainrules=old` |
 | The first-person hands, built anew in every picture | 1.36 ms | .71 ms. 3,570 hands built both ways: the largest difference is .00000012 | `055t` |
 
-**In a room the hearth and the pots across from the door show from 20 m off** instead of 13. At 13 m they used to jump into the picture, seen through the open door.
+**In a room the hearth shows from as far off as the room is drawn at all (34 m); the mill, the mats, the beds and the pots across from the door from 20 m.** All of it used to jump into the
+picture at 13 m, seen through the open door.
 
 **Found on the way, older than this work, mended:**
 - *The sun's close shadows ran out near water on computers.* Each mirrored picture of the water shortened their reach by a tenth and never gave it back: from 44 m to ten centimetres within a
