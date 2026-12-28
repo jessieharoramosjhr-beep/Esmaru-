@@ -102,3 +102,25 @@ Make the folder first. The game starts once and then waits for small command fil
 **2026-12-28 04:37 UTC** · gameplay/light-53 from d2f1a8a · Build and syntax pass. New WebGL checks pass for 4 and 8 lamps including blocked hearths. Early screenshot timeouts. Retrying matched shade, night and fire frames with a longer wait. Remaining controller runs and portrait review pending.
 
 **2026-12-28 04:41 UTC** · gameplay/light-53 from b1fd07e · Added overhead fill after dark portraits. WebGL checks, build and syntax pass. Early in-game shadow comparison captured with no GL error, hot reload hit a later material. Next check the final portraits, then the controller suite.
+
+## Fixed camera comparison · gameplay/light-53
+
+| | Original | Revised |
+|---|---|---|
+| Tree shade | [Before](../qa/light-in-shade/before-shade.jpg) | [After](../qa/light-in-shade/shade.jpg) |
+| Moon | [Before](../qa/light-in-shade/before-night.jpg) | [After](../qa/light-in-shade/night.jpg) |
+| Warm point light | [Before](../qa/light-in-shade/before-flame.jpg) | [After](../qa/light-in-shade/flame.jpg) |
+
+[G] On seed 905357006, stand Lisuna at (185.1, 127.9), yaw −2.08, with the live tool's lens (1.32, .29, 1.39, .08, .8). Hours .16 and .72, with a light .85 east and 1.1 south for the last pair. The camera stays put while she breathes and the grass moves. The captures use a live shader reload in Chromium with SwiftShader at 480 × 288. The skin program reloaded before a newly loaded material interrupted the second swap. A subsequent reload applied all changes to all nine programs with no GL error. Use the rebuilt bundle to verify the whole scene.
+
+[G] Nine-pixel squares about (238,185) on the cheek, (259,231) on the arm and (300,245) in the grass. Approximate linear luminance from RGB raised to 2.2, weighted .2126, .7152, .0722. These compare frames, not incident lux. The cheek went from RGB (55,37,27) to (47,34,32) in shade, visibly less orange. By moonlight the cheek stayed near (17,18,20) while the arm gained a little light. The face is still difficult to read under this tree.
+
+| Light | Cheek before → after | Arm before → after | Grass before → after |
+|---|---|---|---|
+| Shade | .0178 → .0144 | .0160 → .0154 | .0073 → .0098 |
+| Moon | .0029 → .0030 | .0029 → .0035 | .0015 → .0014 |
+| Flame | .1428 → .1464 | .1619 → .1781 | .0094 → .0092 |
+
+[S] Sources and [G] design choices are in [LIGHT.md](LIGHT.md#light--shade-and-night-28-december-2026). The isolated WebGL test holds pose and sky still and checks that the top is brighter than the underside, creases stay dark and the lamp does not shine through an opaque blocker or house wall. Run `CHROME=/usr/bin/chromium node tests/light-in-shade.cjs`. Neither a phone nor the physical controller has been tried.
+
+**2026-12-28 04:43 UTC** · gameplay/light-53 from f6130f1 · Before and after portraits and measurements in handoff. Recompiled nine materials with no GL error. Capturing group shots next, then running regressions one at a time. Visual review still needed.

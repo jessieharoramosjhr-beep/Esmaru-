@@ -6,17 +6,64 @@
     "Esmaru-v1.10-Reference-Art-Brief.docx": {
       "title": "A face under the trees",
       "sections": [
-        ["In shade", "Look for the open sky on the bridge of the nose and the top of the shoulder. The underside of an arm should receive a weaker, warmer reflection. Compare the colour of that arm with the same skin in the sun. A wood with open sky can look cool even when the grass in a clearing is golden."],
-        ["At the hearth", "Watch a person go behind a post or pass the doorway. The light of the fire should fall away on their face and clothes where it falls away on the ground. Look for the light that remains on the shaded side."],
-        ["By moonlight", "Check the face against the path beside it. The shape of a cheek should survive as the colours fade. Keep the night walkable. Compare the same shot with and without a lamp."]
+        [
+          "In shade",
+          "Look for the open sky on the bridge of the nose and the top of the shoulder. The underside of an arm should receive a weaker, warmer reflection. Compare the colour of that arm with the same skin in the sun. A wood with open sky can look cool even when the grass in a clearing is golden."
+        ],
+        [
+          "At the hearth",
+          "Watch a person go behind a post or pass the doorway. The light of the fire should fall away on their face and clothes where it falls away on the ground. Look for the light that remains on the shaded side."
+        ],
+        [
+          "By moonlight",
+          "Check the face against the path beside it. The shape of a cheek should survive as the colours fade. Keep the night walkable. Compare the same shot with and without a lamp."
+        ]
       ]
     },
     "Esmaru-v1.10-Development-Notes.pdf": {
       "title": "What reaches a face in shadow",
       "sections": [
-        ["Sky and reflected light", "The shared character shader in 055zzz7a uses the local sky opening for the minimum ambient light. Where the direct source is hidden, the sky now limits how much warm light comes back from below. The change is local to the material. The camera exposure and fear effects keep their own settings."],
-        ["Walls and people", "The shader reads the round house geometry and the existing shadow rows for nearby fires. The supper keeps its detailed shadows from hands and bodies. The same texture slots and lamp budgets apply."],
-        ["Verification", "Run tests/light-in-shade.cjs for the controlled WebGL comparison at four and eight lamps. Follow with the controller checks in tests/true-light.cjs. The research is in docs/LIGHT.md. See docs/LIGHT-IN-SHADE.md for results and work still under review."]
+        [
+          "Sky and reflected light",
+          "The shared character shader in 055zzz7a uses the local sky opening for the minimum ambient light. Where the direct source is hidden, the sky now limits how much warm light comes back from below. The change is local to the material. The camera exposure and fear effects keep their own settings."
+        ],
+        [
+          "Walls and people",
+          "The shader reads the round house geometry and the existing shadow rows for nearby fires. The supper keeps its detailed shadows from hands and bodies. The same texture slots and lamp budgets apply."
+        ],
+        [
+          "Verification",
+          "Run tests/light-in-shade.cjs for the controlled WebGL comparison at four and eight lamps. Follow with the controller checks in tests/true-light.cjs. The research is in docs/LIGHT.md. See docs/LIGHT-IN-SHADE.md for results and work still under review."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+      "title": "Lisuna under the trees",
+      "images": [
+        [
+          "qa/light-in-shade/before-shade.jpg",
+          "Daylight · Before"
+        ],
+        [
+          "qa/light-in-shade/shade.jpg",
+          "Daylight · Revised"
+        ],
+        [
+          "qa/light-in-shade/before-night.jpg",
+          "Moonlight · Before"
+        ],
+        [
+          "qa/light-in-shade/night.jpg",
+          "Moonlight · Revised"
+        ],
+        [
+          "qa/light-in-shade/before-flame.jpg",
+          "Firelight · Before"
+        ],
+        [
+          "qa/light-in-shade/flame.jpg",
+          "Firelight · Revised"
+        ]
       ]
     }
   }

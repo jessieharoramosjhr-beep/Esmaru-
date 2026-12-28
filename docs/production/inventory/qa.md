@@ -398,6 +398,12 @@
 | [qa/light-in-shade/1-tree-shade-face.jpg](../../../qa/light-in-shade/1-tree-shade-face.jpg) | 227305 |
 | [qa/light-in-shade/2-tree-shade-arm.jpg](../../../qa/light-in-shade/2-tree-shade-arm.jpg) | 198936 |
 | [qa/light-in-shade/3-sun-on-her-face.jpg](../../../qa/light-in-shade/3-sun-on-her-face.jpg) | 229077 |
+| [qa/light-in-shade/before-flame.jpg](../../../qa/light-in-shade/before-flame.jpg) | 24052 |
+| [qa/light-in-shade/before-night.jpg](../../../qa/light-in-shade/before-night.jpg) | 15050 |
+| [qa/light-in-shade/before-shade.jpg](../../../qa/light-in-shade/before-shade.jpg) | 35353 |
+| [qa/light-in-shade/flame.jpg](../../../qa/light-in-shade/flame.jpg) | 23778 |
+| [qa/light-in-shade/night.jpg](../../../qa/light-in-shade/night.jpg) | 15197 |
+| [qa/light-in-shade/shade.jpg](../../../qa/light-in-shade/shade.jpg) | 36030 |
 | [qa/lisuna-body/0-idle-neutral.png](../../../qa/lisuna-body/0-idle-neutral.png) | 237981 |
 | [qa/lisuna-body/1-idle-neutral.png](../../../qa/lisuna-body/1-idle-neutral.png) | 227054 |
 | [qa/lisuna-body/10-hair-run.png](../../../qa/lisuna-body/10-hair-run.png) | 237792 |

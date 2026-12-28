@@ -53,7 +53,7 @@ docs/KILL-MEMORY.md,docs,9614,e496ead6b11f1578c6ed470074ee6376f6cbf538
 docs/LANDING-CRAWL.md,docs,33271,50ca585146706933f627f0bc422e87a85396807d
 docs/LANGUAGE-CHECKERS.md,docs,11548,c81f5f24061addfc8fdcf7ff295b6a62ad6f116c
 docs/LEADS-LOOK.md,docs,11712,b8848ab25403b5c98b94b4bd2a2da0ecd3b6d660
-docs/LIGHT-IN-SHADE.md,docs,8502,799f8e8f79c3104db174fe47a6ada3f0a194cf9d
+docs/LIGHT-IN-SHADE.md,docs,10880,f59b905f3b42c68ec4a3cd59e5a778f1a446e5fd
 docs/LIGHT.md,docs,14145,e9807055badcc019d27c83a8d4b87a03a87318a6
 docs/LISUNA-BODY-MEMORY.md,docs,11046,aaf44fb47cea2f2bed3250c4fc564a5efa28a5fa
 docs/LISUNA-BODY.md,docs,6518,8ca1f5aee6b54c534ce5b32740bc50e95a25ae23
@@ -108,10 +108,10 @@ docs/briefs/Esmaru-v1.10-Language-Brief.pdf,docs/briefs,2233673,845ec2dcc56658ec
 docs/briefs/Esmaru-v1.10-Mainland-Peoples-Brief.pdf,docs/briefs,1358020,46b09a8b9c90869eb3c64f30d58e0c331e9b93e0
 docs/briefs/Esmaru-v1.10-Music-Brief.pdf,docs/briefs,1662069,01aca8a19c0cffb817c5ab3a9144fda208d91316
 docs/briefs/Esmaru-v1.10-Plant-Brief.pdf,docs/briefs,1474373,e2d64f16f334d3d15fd6f326f9d0e3970f4fe9e3
-docs/briefs/Esmaru-v1.10-Playtest-Screenshots.pdf,docs/briefs,59854584,9c19f96851f679a3808832e7da33fa550a4bc28b
+docs/briefs/Esmaru-v1.10-Playtest-Screenshots.pdf,docs/briefs,60107065,fce17523f689433390698602e4a42276e7987eaa
 docs/briefs/Esmaru-v1.10-Reference-Art-Brief.docx,docs/briefs,18040814,51b05a1ca394b7935e8154fc230bf3d3542a5b6c
 docs/briefs/PLAYTEST-LOG.md,docs/briefs,9481,7c0e47181be96a35816356269ed3eab0b3f65692
-docs/briefs/README.txt,docs/briefs,21497,c59231598af30033725775d9380e920c04adf821
+docs/briefs/README.txt,docs/briefs,21519,340bf991df4cbf9fea502a1ab35fe64edc434bc1
 docs/concepts/keilan/fifteen-sheet.png,docs/concepts,3153702,86a85186472d07bd67257bfd4a91c5a4c1123843
 docs/concepts/keilan/hide-and-rush-detail.png,docs/concepts,2814317,b0e8d95cdd9659106300628b490f8125131cd4c6
 docs/concepts/lisuna-birthday-outfit.png,docs/concepts,2634800,9e3b47af15851bee5b9c6f0d024e95aa26a183b9
@@ -342,7 +342,7 @@ docs/scripts/open/feet-to-the-sea/Esmaru_Feet_to_the_Sea_Playable_Scene_and_Voic
 docs/scripts/open/feet-to-the-sea/README.md,docs/scripts,2123,4e901b5aced46cf3e3af7cf7e29f11bdd2ebf900
 docs/scripts/open/feet-to-the-sea/dialogue.md,docs/scripts,7783,72f982d2e3aa3fa864899e24525ce169600d0d3a
 docs/scripts/open/feet-to-the-sea/elevenlabs.md,docs/scripts,20027,e3009bd3ecbe07b3c1c11c8b29bbc7ee59b9065c
-docs/unfinished-work.md,docs,28229,60424700e3f770322a7682d8d6a4681d4863a484
+docs/unfinished-work.md,docs,28195,1ed6dd5e3156e187f518d22e3de20e87ec479587
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
 game/audio/READ-ME.txt,game/audio,680,71571d15471c92dc8662b088adc783691a3705e8
 game/audio/amb/MANIFEST.json,game/audio/amb,17279,48549f1831865352721cb38a1ab4a3ccdf040efb
@@ -1603,6 +1603,12 @@ qa/last-line/9-the-braid.jpg,qa,135610,d9e7fe9137974e5ace82b6a6e67bc351487104fc
 qa/light-in-shade/1-tree-shade-face.jpg,qa,227305,2f03a036d2ab2717e7f535bde1e515b8ef9bbc84
 qa/light-in-shade/2-tree-shade-arm.jpg,qa,198936,b5a6a4599dbbccf70ff69a8a08a06510ccda52fb
 qa/light-in-shade/3-sun-on-her-face.jpg,qa,229077,9cd2334bfdec1a9fcde78010a420834c77ef66f4
+qa/light-in-shade/before-flame.jpg,qa,24052,753cd87c80fc8db594ac3bb443c73c6423e59795
+qa/light-in-shade/before-night.jpg,qa,15050,92c958c138ff9a33a9d6125f6b9fc698d62ba7b2
+qa/light-in-shade/before-shade.jpg,qa,35353,c631e79b91db5de3c78968684c06ade16f6522c9
+qa/light-in-shade/flame.jpg,qa,23778,c16d20e8c566e9cc148e9b1debd969e60dc1f080
+qa/light-in-shade/night.jpg,qa,15197,c2abb52b8630118ac91b81919eb4fc92c6108811
+qa/light-in-shade/shade.jpg,qa,36030,d544879c661e71c1643fe7de35e6269040ce1b23
 qa/lisuna-body/0-idle-neutral.png,qa,237981,e676fe0dace2feee1f1b61cba5a398bd35aa66cb
 qa/lisuna-body/1-idle-neutral.png,qa,227054,f3dcc75354c830f012005846b49f254c123214c1
 qa/lisuna-body/10-hair-run.png,qa,237792,cf95ee4a16a06ddaf053b521fe2b90c4f01e57ea
@@ -2828,7 +2834,7 @@ tools/briefs/update-2026-12-27h-main-script.json,tools/briefs,5634,0ef748544bf54
 tools/briefs/update-2026-12-27i-marks.json,tools/briefs,6996,106f90e137166278a816daabb855ba6c07033507
 tools/briefs/update-2026-12-27j-seen-not-told.json,tools/briefs,7474,88b3dc551eb2a1f3d72e35876ea87fd727f256f8
 tools/briefs/update-2026-12-27k-languages-game-words.json,tools/briefs,3633,aaadceebb9b49d2156957dc33411343158f43d09
-tools/briefs/update-2026-12-28-light.json,tools/briefs,2079,2ccf6212ab4e3e3f1d5e847efb48f6cda64ac3e3
+tools/briefs/update-2026-12-28-light.json,tools/briefs,2965,a3e5f835650467d5d4d48c608971a87d4c78e0b8
 tools/briefs/update-2026-12-28a-cardon.json,tools/briefs,1852,9f3ec4944f9b8c1b9e4063fd540eb5988395251f
 tools/briefs/update-2026-12-28b-tapping.json,tools/briefs,2125,36b3036dcac03d8e32ed071dd2c4337a4d56b93b
 tools/briefs/update-2026-12-28c-grass.json,tools/briefs,2678,bdb7b199190c4cd4d2c5efb3681d156702293f0c
