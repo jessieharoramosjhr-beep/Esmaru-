@@ -351,7 +351,10 @@ HH.islandNight=(()=>{
         if(mode==='home'){const H=homeSide(start);A.mark('door',H.x-H.sx*3,H.y+1.1,H.z-H.sz*3)}
         const c=route.length&&stop==='weaver'?beach:P;A.mark('cliff',c.x,c117Gy(c.x,c.z)+4,c.z);
       }
-      A.apply(C117.cast,act,observer);return r;
+      A.apply(C117.cast,act,observer);
+      // Her head is left out of the picture for her own eyes only. A lens further from her than she is long sees all of her, whoever put it there.
+      const q=act.camera;if(q)for(let i=0;i<C117.cast.length;i++){const c=C117.cast[i];if(c.eyes16&&Math.hypot(q.x-c.x,q.z-c.z)>1.6)c.eyes16=false}
+      return r;
     }   // what they do in it, laid over the scene (055zzzzzzl)
     function stageScene(){
       for(const e of crew)C117.hid.push(e);
@@ -610,9 +613,12 @@ HH.islandNight=(()=>{
       reveal={t:0,face,close,turn:Math.atan2(Math.sin(turn),Math.cos(turn)),pitch:supper.look.pitch+(supper.eye?.pitch??-.2)};
       table=supper;table.bystanders=villagers();
     }
+    // A walk begins: the page before it is over, and its people, hands and picture are let go (055zzzzzzl). Its lens stayed at the
+    // supper table while she ran into the dark, and the game could not be played (Jessie's recording, 28 Dec).
+    function onFoot(){HH.acted16?.close()}
     function chase(done,supper){
       custom=null;observer=null;
-      document.body.classList.add('pursuit16');mode='chase';sound();control=done;controls(true);if(!supper)knock();
+      onFoot();document.body.classList.add('pursuit16');mode='chase';sound();control=done;controls(true);if(!supper)knock();
       FAM.dna=girl?dnaOf(girl):castDNA112('orig.lisuna','f');FAM.age=18;
       S.camera63='first';act.camera=null;place(route[0]);P.yaw=yaw(P,runner);
       if(supper)reveal16(supper);
@@ -672,7 +678,7 @@ HH.islandNight=(()=>{
       end=route.length-1;progress=0;stop=id;custom=null;
       chapter=toward?'THE CLIFF WATCH':'A LIGHT TO COME HOME TO';
       trail={goal,hint,done,exposure:0};
-      document.body.classList.add('pursuit16');mode='chase';sound();controls(true);
+      onFoot();document.body.classList.add('pursuit16');mode='chase';sound();controls(true);
       FAM.dna=girl?dnaOf(girl):castDNA112('orig.lisuna','f');FAM.age=18;
       place(from||route[0]);P.yaw=yaw(P,route[Math.min(2,end)]);last=performance.now();
       guide(route[Math.min(5,end)]);
@@ -703,7 +709,7 @@ HH.islandNight=(()=>{
       end=route.length-1;progress=0;stop=id;custom=null;
       chapter=o.chapter||'';
       trail={actor:o.actor,pace:o.pace,goal:o.goal,hint:o.hint,done,exposure:0,free:!!o.free,tod:o.tod,held:o.held,tick:o.tick,cast:o.cast,hold:o.hold,reach:o.reach||1.95,noJump:!!o.noJump};
-      document.body.classList.add('pursuit16');mode='chase';sound();controls(true);
+      onFoot();document.body.classList.add('pursuit16');mode='chase';sound();controls(true);
       if(!o.founder){FAM.dna=girl?dnaOf(girl):castDNA112('orig.lisuna','f');FAM.age=18}
       if(o.from)place(from);else{furthest=0;stuck=0}
       P.yaw=yaw(P,route[Math.min(2,end)]);last=performance.now();
@@ -736,7 +742,7 @@ HH.islandNight=(()=>{
       if(k===1)runner.i--;
     }
     function follow(g,b){
-      const dt=delta(),ax=g?.axes||[];
+      const real=delta(),dt=real*(HH.oneEye16?.her(real)||1),ax=g?.axes||[];   // while her Eye is open the world goes slower and her own looking about does not (055zzzzzzzg)
       if(reveal){
         if(!document.hidden)reveal.t+=dt;
         // The last shot already uses eyes(). Release on the same transform.
@@ -752,7 +758,7 @@ HH.islandNight=(()=>{
       if(CB.crouch){const k=lowStick16(inp.mx,inp.mz);inp.mx*=k;inp.mz*=k}P.sprint=!CB.crouch&&inp.mz>(trail?.run16?.16:.72);
       if(trail?.run16&&inp.mz>.16){const a=trail.steer16==null?0:trail.steer16-P.yaw;inp.mz=Math.cos(a);inp.mx=-Math.sin(a);CB.crouch=false}   /* run16: to Aulinai (055zzzzzze) */
       if(shot16){P.yaw=shot16.yaw;P.pitch=shot16.pitch}
-      else{P.yaw-=right*dt*2.5;P.pitch=clamp(P.pitch-(dz(ax[3]||0)+(drag?clamp(drag.dy/120,-1,1):0))*dt*1.8,-1.38,1.14)}
+      else{P.yaw-=right*real*2.5;P.pitch=clamp(P.pitch-(dz(ax[3]||0)+(drag?clamp(drag.dy/120,-1,1):0))*real*1.8,-1.38,1.14)}
       // The route drives the compass and actors only. Never steer the player
       // back to a cell centre, even at slow walking or crouching speeds.
       const ahead=Math.min(end,progress+3);

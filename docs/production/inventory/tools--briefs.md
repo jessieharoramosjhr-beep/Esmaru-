@@ -106,5 +106,8 @@
 | [tools/briefs/update-2026-12-28h-ralenas-hand.json](../../../tools/briefs/update-2026-12-28h-ralenas-hand.json) | 1270 |
 | [tools/briefs/update-2026-12-28i-held.json](../../../tools/briefs/update-2026-12-28i-held.json) | 2853 |
 | [tools/briefs/update-2026-12-28i-open-world.json](../../../tools/briefs/update-2026-12-28i-open-world.json) | 4693 |
+| [tools/briefs/update-2026-12-28j-one-eye.json](../../../tools/briefs/update-2026-12-28j-one-eye.json) | 4270 |
 | [tools/briefs/update-2026-12-28j-song.json](../../../tools/briefs/update-2026-12-28j-song.json) | 2649 |
 | [tools/briefs/update-2026-12-28k-no-voice.json](../../../tools/briefs/update-2026-12-28k-no-voice.json) | 4413 |
+| [tools/briefs/update-2026-12-28l-first-steps.json](../../../tools/briefs/update-2026-12-28l-first-steps.json) | 2532 |
+| [tools/briefs/update-2026-12-28m-clean-view.json](../../../tools/briefs/update-2026-12-28m-clean-view.json) | 3005 |

@@ -5,6 +5,7 @@
 | Path | Bytes |
 |---|---:|
 | [tests/acted-pages.cjs](../../../tests/acted-pages.cjs) | 9153 |
+| [tests/aimed-blows.cjs](../../../tests/aimed-blows.cjs) | 9462 |
 | [tests/air-arms.cjs](../../../tests/air-arms.cjs) | 2749 |
 | [tests/alvaro-body.cjs](../../../tests/alvaro-body.cjs) | 5526 |
 | [tests/alvaro-combat-voice.cjs](../../../tests/alvaro-combat-voice.cjs) | 19789 |
@@ -53,12 +54,14 @@
 | [tests/dev-tools.cjs](../../../tests/dev-tools.cjs) | 13356 |
 | [tests/don-alvaro-retopo.cjs](../../../tests/don-alvaro-retopo.cjs) | 2297 |
 | [tests/dragon-tree.cjs](../../../tests/dragon-tree.cjs) | 7386 |
-| [tests/eagle-eye.cjs](../../../tests/eagle-eye.cjs) | 13247 |
+| [tests/eagle-eye.cjs](../../../tests/eagle-eye.cjs) | 13345 |
 | [tests/eaten-alive.cjs](../../../tests/eaten-alive.cjs) | 11978 |
 | [tests/encounter-motion.cjs](../../../tests/encounter-motion.cjs) | 2764 |
 | [tests/encounter-pad.cjs](../../../tests/encounter-pad.cjs) | 5642 |
 | [tests/encounter-whistle.cjs](../../../tests/encounter-whistle.cjs) | 3593 |
 | [tests/every-landing.cjs](../../../tests/every-landing.cjs) | 5559 |
+| [tests/eye-clues.cjs](../../../tests/eye-clues.cjs) | 9836 |
+| [tests/eye-sound.cjs](../../../tests/eye-sound.cjs) | 7138 |
 | [tests/fallen-rest.cjs](../../../tests/fallen-rest.cjs) | 3535 |
 | [tests/fire-bite.cjs](../../../tests/fire-bite.cjs) | 10085 |
 | [tests/fire-hands.cjs](../../../tests/fire-hands.cjs) | 30677 |
@@ -66,11 +69,12 @@
 | [tests/fire.cjs](../../../tests/fire.cjs) | 28782 |
 | [tests/first-encounter.cjs](../../../tests/first-encounter.cjs) | 6489 |
 | [tests/first-light-budget.cjs](../../../tests/first-light-budget.cjs) | 2028 |
+| [tests/first-steps.cjs](../../../tests/first-steps.cjs) | 11513 |
 | [tests/first-strand.cjs](../../../tests/first-strand.cjs) | 1203 |
 | [tests/first-touch.cjs](../../../tests/first-touch.cjs) | 11756 |
 | [tests/fog-lite.cjs](../../../tests/fog-lite.cjs) | 8783 |
 | [tests/gil.cjs](../../../tests/gil.cjs) | 14403 |
-| [tests/going-home-parts.cjs](../../../tests/going-home-parts.cjs) | 31705 |
+| [tests/going-home-parts.cjs](../../../tests/going-home-parts.cjs) | 33120 |
 | [tests/going-home.cjs](../../../tests/going-home.cjs) | 8605 |
 | [tests/gravity.cjs](../../../tests/gravity.cjs) | 7073 |
 | [tests/ground-combat.cjs](../../../tests/ground-combat.cjs) | 4229 |
@@ -103,7 +107,7 @@
 | [tests/lens-plants.cjs](../../../tests/lens-plants.cjs) | 2316 |
 | [tests/lisuna-audio.cjs](../../../tests/lisuna-audio.cjs) | 1965 |
 | [tests/lisuna-body.cjs](../../../tests/lisuna-body.cjs) | 9372 |
-| [tests/lisuna-cinema-play.cjs](../../../tests/lisuna-cinema-play.cjs) | 152287 |
+| [tests/lisuna-cinema-play.cjs](../../../tests/lisuna-cinema-play.cjs) | 153774 |
 | [tests/lisuna-cinema.cjs](../../../tests/lisuna-cinema.cjs) | 6182 |
 | [tests/lisuna-clothes.cjs](../../../tests/lisuna-clothes.cjs) | 7941 |
 | [tests/lisuna-days.cjs](../../../tests/lisuna-days.cjs) | 16605 |
@@ -132,6 +136,7 @@
 | [tests/node-island.cjs](../../../tests/node-island.cjs) | 10585 |
 | [tests/npc-paths.cjs](../../../tests/npc-paths.cjs) | 9944 |
 | [tests/offline-copy.cjs](../../../tests/offline-copy.cjs) | 11045 |
+| [tests/one-eye.cjs](../../../tests/one-eye.cjs) | 9440 |
 | [tests/one-sea.cjs](../../../tests/one-sea.cjs) | 5542 |
 | [tests/only-words-mateo.cjs](../../../tests/only-words-mateo.cjs) | 14557 |
 | [tests/only-words-supper.cjs](../../../tests/only-words-supper.cjs) | 7400 |
@@ -165,6 +170,7 @@
 | [tests/rooms.cjs](../../../tests/rooms.cjs) | 868 |
 | [tests/rooted-plants.cjs](../../../tests/rooted-plants.cjs) | 9726 |
 | [tests/round-up.cjs](../../../tests/round-up.cjs) | 4580 |
+| [tests/scent.cjs](../../../tests/scent.cjs) | 7207 |
 | [tests/ship-watch.cjs](../../../tests/ship-watch.cjs) | 1588 |
 | [tests/shore-rest.cjs](../../../tests/shore-rest.cjs) | 2373 |
 | [tests/sickness.cjs](../../../tests/sickness.cjs) | 7732 |
@@ -224,6 +230,7 @@
 | [tests/watch-care.cjs](../../../tests/watch-care.cjs) | 1608 |
 | [tests/watch-play.cjs](../../../tests/watch-play.cjs) | 3014 |
 | [tests/water-party.cjs](../../../tests/water-party.cjs) | 3236 |
+| [tests/weak-spots.cjs](../../../tests/weak-spots.cjs) | 8471 |
 | [tests/whistle.cjs](../../../tests/whistle.cjs) | 4299 |
 | [tests/who-wakes.cjs](../../../tests/who-wakes.cjs) | 7361 |
 | [tests/wild-arrivals.cjs](../../../tests/wild-arrivals.cjs) | 19732 |

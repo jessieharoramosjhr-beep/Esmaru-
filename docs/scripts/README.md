@@ -25,7 +25,7 @@ The new ones are made by `tools/scripts/voice_script.py` from `tools/scripts/mis
 | [The Cliff Watch](lisuna/day-01/the-cliff-watch/) | Reach Ivo below the skyline | 11 recorded and hooked up |
 | [Follow the Bare Prints](lisuna/day-02/follow-the-bare-prints/) | Follow the bare prints | 13 recorded and hooked up, 5 optional |
 | [The Ferry Knot](lisuna/day-02/the-ferry-knot/) | Find Dara at the Potter’s House | 7 recorded and hooked up, 4 optional |
-| [The Long Way](lisuna/day-02/the-long-way/) | Meet Asha at the spring; Walk Asha home the long way | 52 to record, 6 optional |
+| [The Long Way](lisuna/day-02/the-long-way/) | Meet Asha at the spring; Walk Asha home the long way | recorded (48, 28 Dec), not in the game yet: [task 66](../unfinished-work.md#planned-work). The other 21 lines stay captions |
 | [Get to Asha](lisuna/day-02/get-to-asha/) | Get to Asha | 5 to record, 3 optional |
 | [The Treeline](lisuna/day-03/the-treeline/) | Meet Dara at the fold; Lead Oswin to the treeline | 12 to record, 5 optional |
 | [The Third Morning](lisuna/day-03/the-third-morning/) | Go home to Mother | 25 to record |

@@ -8,6 +8,8 @@ Open [Unfinished work and agent claims](docs/unfinished-work.md) before starting
 
 **Every 5 minutes** (Jessie, 27 Dec 2026: "make sure to update the tracker every 5 minutes"). While you are working, your row is never older than five minutes: the time, what is done, what is running, what comes next.
 
+**Other people's rows too** (Jessie, 28 Dec 2026: "Push to main as you finish anything, check to see to if you're changed have anything to with other task and if so add notes for them, off if you did it take it off"). Before each push to main go through the whole sheet: whatever your change touches gets a short note in that task's row (what changed, which file, what to watch), and what you finished moves to the completion log.
+
 ## The bar
 Esmaru is a survival game on a 1400s Canary island, and it is not light-hearted. Every feature has to feel like part of
 one living world, behave the way the real thing would, and show up in gameplay, animation, dialogue and sound, not only in
@@ -78,6 +80,8 @@ Each system shows in all four of these:
   - grief and loss carry weight.
 
 ## 5. Performance: Jessie's frame rules, always
+- **Before you write anything that runs in play, read [Performance mistakes we made](docs/PERFORMANCE-MISTAKES.md)** and answer its ten questions. **Each performance bug you fix goes in there the same hour,** with how to prevent it
+  (Jessie, 28 Dec 2026: "As you fix performance bugs write notes for the agents on how to prevent these mistakes again"). How the parts work: [PERFORMANCE.md](docs/PERFORMANCE.md).
 - **Resolution:** pixel ratio capped (1.5 on iOS); the dynamic resolution scaler from `055zzc` stays on.
 - **No allocations in loops:** nothing new per frame (objects, arrays, vectors, particles). Use pools and typed arrays.
 - **Culling:** skip work for anything off screen or out of range: drawing, collisions and AI.

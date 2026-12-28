@@ -1,0 +1,67 @@
+/* ===================== [AIMED BLOWS 16] BEGIN · owner claudeA · HH.aimed16 =====================
+   Jessie, 28 Dec 2026: "Also the Shepards pole and the knifes and stuff like that should also have that aim"; "I want the Shepards pole to have different buttons for hitting, stabbing, and jumping, also I want
+   their to be weak spots that would just knock them out or slow them down but not kill them, if you hit those you won't get penalized for killing enemies"; "obviously hitting x in those knock out spots
+   could still kill them".
+
+     the pole   RT hits with the shaft, blunt. X stabs with the point; held in a fight it is the strong stab (it is the kick without the pole). A jumps or crosses a gap, as before (055zzzzzn).
+     aiming     a blow goes to the spot you look at: high, middle or low as you look up or down (the lock only turns you sideways, so the right stick is free for it), with the Eye open the exact spot.
+                Aim at none and it lands as it always did.
+     the shaft, a club, a stone, a fist      jaw: out cold. Pit of the stomach: bent double. Weapon hand: the blow they were making is lost. Knee, thigh: they fall, then limp. None of these kills. A quick
+                blow of the shaft never kills at all: whoever has no strength left goes down senseless. A strong one (RT held) to the head can.
+     the point, a blade                      heart, throat, belly, thigh as an arrow does (055zzzzzzzj); on a spot that only stops it still opens a wound that can kill. A knife finds the heart or the throat
+                only on somebody held, staggered, from behind, or just after you slipped a blow.
+     after      whoever is only stopped wakes, and remembers (011, 027). Hitting somebody peaceful is still seen as an assault. A child is never a target (008).
+
+   Research: docs/EAGLE-EYE-SENSES.md, docs/WOUNDS.md. [G] how often a strong blow to the head kills (one in three), and all times.
+   Performance: nothing outside a blow. Saves: nothing. Test: tests/aimed-blows.cjs. */
+HH.aimed16 = (() => {
+  const W16 = HH.weak16, A = { on: true, err: null, stops: 0, kos: 0, wounds: 0, last: null }, PT = [0, 0, 0], POINT = { ...WC.pole, dt: 'stab' }, SHAFT = { ...WC.pole, dt: 'blunt' };
+  const isPole = w => !!(w && w.tool && w.tool.type === 'pole'), up = e => !(e.dead || e._dyT !== undefined || e.carcass72);
+  const BLUNT = ['jaw', 'brain', 'pit', 'hand', 'thighL', 'thighR', 'kneeL', 'kneeR'], SHARP = ['heart', 'throat', 'belly', 'thighL', 'thighR', 'jaw', 'pit', 'hand', 'kneeL', 'kneeR'], ZONE = { jaw: 'head', brain: 'head', throat: 'head', heart: 'chest', pit: 'gut', belly: 'gut', hand: 'arm', thigh: 'leg', knee: 'leg' };
+  const oops = x => { A.err = String(x && x.stack || x).slice(0, 300); }, bare = n => n.replace(/[LR]$/, '');
+
+  /* ---------- the pole's three buttons ---------- */
+  { const old = cbStart; cbStart = function (kind) {
+    const w = cbWeapon(), pole = A.on && isPole(w), kick = pole && kickKind112(kind), strong = kind === 'heavykick'; const r = old.call(this, kick ? 'thrust' : kind), s = CB.swing;
+    if (r && pole && s && s.w === w) { s.cls = s.kind === 'thrust' ? POINT : SHAFT; if (kick && strong) { s.heavy = true; s.wind *= 1.5; s.dur *= 1.3; } } return r; }; }
+
+  /* ---------- which spot the blow goes to ---------- */
+  const blunt = s => !s.kick && s.kind !== 'thrust' && s.cls.dt === 'blunt' || s.cls.cls === 'fists' && !s.kick, sharp = s => s.kind === 'thrust' || s.cls.cls === 'dagger';
+  const behind = e => { const d = Math.hypot(P.x - e.x, P.z - e.z) || 1; return (-Math.sin(e.yaw || 0) * (P.x - e.x) - Math.cos(e.yaw || 0) * (P.z - e.z)) / d < -.3; };
+  const given = (e, s) => s.rip || s.master || e.stunT > 0 || CB.grap && CB.grap.e === e || CB.dodge || behind(e) || e.brawl && (e.brawl.st === 'stagger' || e.brawl.st === 'grappled');
+  function spot(s, e) {
+    if (!A.on || !e || !W16.table(e) || !up(e) || e.knT > 0 || e.ko72) return null; const L = blunt(s) ? BLUNT : sharp(s) ? SHARP : null; if (!L) return null;
+    const ld = lookDir(), wide = HH.oneEye16.on ? 2.1 : 1.35; let best = null, bs = 1;
+    for (const n of L) { const q = W16.find(e, n); if (!q) continue; W16.at(e, q, PT); const x = PT[0] - camEx, y = PT[1] - camEy, z = PT[2] - camEz, t = x * ld[0] + y * ld[1] + z * ld[2]; if (t < .2) continue; const k = Math.hypot(x - ld[0] * t, y - ld[1] * t, z - ld[2] * t) / (q[4] * wide); if (k < bs) { bs = k; best = n; } }
+    if (best && s.cls.cls === 'dagger' && (best === 'heart' || best === 'throat') && !given(e, s)) return null;   /* a knife needs an opening */
+    return best && bare(best);
+  }
+  let now = null;   /* { s, e, spot, met } while a blow is being dealt */
+  { const old = cbZone; cbZone = function (s, e) { const r = old.apply(this, arguments); if (now && now.s === s) { now.met = true; now.e = e; now.spot = spot(s, e); if (now.spot) { r.zone = ZONE[now.spot]; r.chin = now.spot === 'jaw'; } } return r; }; }
+
+  const senseless = (e, why) => { if (!ko72(e, 'beaten')) return false; A.kos++; cbMsg(why, 'good'); return true; };
+  { const old = cbResolve; cbResolve = function (s) {
+    if (!A.on || !s || s.kick) return old.apply(this, arguments); const mine = now = { s, e: null, spot: null, met: false }, t = cbTarget(s.reach), soft = t && s.cls === SHAFT && !s.heavy && up(t) && t.type !== 'reeve' && !t.outlaw && !t.brawl; let hp0 = 0;
+    /* a quick blow of the shaft: the strength it takes is taken, the life is not */
+    if (soft) { hp0 = t.hp ?? (t.def.hp || 20); t.hp = hp0 + 1000; }
+    let r; try { r = old.apply(this, arguments); } finally { now = null; if (soft && t.hp !== undefined) { const left = hp0 - Math.max(0, hp0 + 1000 - t.hp) * .5; t.hp = Math.max(1, left); if (mine.met && left <= 1 && up(t)) senseless(t, 'Down, but breathing'); } }
+    try { if (mine.met && mine.e) after(mine); } catch (x) { oops(x); } return r; }; }
+
+  function after(m) {
+    const e = m.e, s = m.s, n = m.spot; if (!n) return; A.last = { e, spot: n, blunt: blunt(s), heavy: !!s.heavy }; const live = up(e) && !(e.hp <= 0) && !e.ko72;
+    if (live) if (blunt(s)) {
+      A.stops++;
+      if (n === 'jaw' || n === 'brain') {
+        const hard = s.cls.cls !== 'fists' && s.heavy;
+        if (hard && Math.random() < .34) { e.hp = 0; if (e.type === 'villager') murder(e); else killEnt(e); cbMsg('Too hard', 'bad'); }
+        else if (s.cls.cls !== 'fists' || s.heavy && n === 'jaw' && (!e.brawl || e.brawl.hp < e.brawl.hpMax * .5)) { if (e.brawl && !e.brawl.ko) cbKO(e); else senseless(e, 'Out cold'); }
+        else cbStagger(e, .7);
+      } else if (n === 'pit') { cbStagger(e, 2.1); e.slow16 = Math.max(e.slow16 || 0, cbNow() + 6); cbMsg('Winded', 'good'); }
+      else if (n === 'hand') { cbStagger(e, .9); cbMsg('On the hand', 'good'); }
+      else if (n === 'knee' || n === 'thigh') { cbWound(e, 'leg'); if (e.type !== 'deer' && e.type !== 'rabbit') { e.knT = e.knD = n === 'knee' ? 1.5 : 1; e.stunT = e.knT; e.wind = 0; } cbMsg('The leg goes', 'good'); }
+    } else { A.wounds++; W16.wound(e, n, true); }
+    W16.reward(e);
+  }
+  return Object.assign(A, { spot, POINT, SHAFT, BLUNT, SHARP });
+})();
+/* ===================== [AIMED BLOWS 16] END ===================== */

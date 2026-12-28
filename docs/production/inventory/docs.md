@@ -23,13 +23,13 @@
 | [docs/CLIFFS.md](../../CLIFFS.md) | 4789 |
 | [docs/CLOTHING.md](../../CLOTHING.md) | 45551 |
 | [docs/CONTROLLER-FOLLOWUP.md](../../CONTROLLER-FOLLOWUP.md) | 3925 |
-| [docs/CONTROLLER.md](../../CONTROLLER.md) | 11799 |
+| [docs/CONTROLLER.md](../../CONTROLLER.md) | 12121 |
 | [docs/COOKING.md](../../COOKING.md) | 9348 |
 | [docs/CRAFTING.md](../../CRAFTING.md) | 15764 |
 | [docs/DAYLIGHT-51.md](../../DAYLIGHT-51.md) | 4913 |
 | [docs/DEV-TOOLS.md](../../DEV-TOOLS.md) | 4591 |
 | [docs/DIEGOS-HAND.md](../../DIEGOS-HAND.md) | 3376 |
-| [docs/EAGLE-EYE-SENSES.md](../../EAGLE-EYE-SENSES.md) | 11291 |
+| [docs/EAGLE-EYE-SENSES.md](../../EAGLE-EYE-SENSES.md) | 22120 |
 | [docs/EAT16-VOICE-LINES.md](../../EAT16-VOICE-LINES.md) | 8380 |
 | [docs/ENCOUNTER-MOTION.md](../../ENCOUNTER-MOTION.md) | 4050 |
 | [docs/FIRE.md](../../FIRE.md) | 16040 |
@@ -38,7 +38,7 @@
 | [docs/FOLLOWING-HER.md](../../FOLLOWING-HER.md) | 3445 |
 | [docs/GOING-HOME.md](../../GOING-HOME.md) | 12685 |
 | [docs/HAIR-AND-LOSS.md](../../HAIR-AND-LOSS.md) | 7774 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 206368 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 209603 |
 | [docs/HANDS.md](../../HANDS.md) | 11346 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 11303 |
@@ -77,6 +77,7 @@
 | [docs/PALE-FACES.md](../../PALE-FACES.md) | 6307 |
 | [docs/PALE-FEEDING.md](../../PALE-FEEDING.md) | 7788 |
 | [docs/PALE-PERFORMANCE.md](../../PALE-PERFORMANCE.md) | 10066 |
+| [docs/PERFORMANCE-MISTAKES.md](../../PERFORMANCE-MISTAKES.md) | 10710 |
 | [docs/PERFORMANCE.md](../../PERFORMANCE.md) | 27312 |
 | [docs/PLACE-SOUND.md](../../PLACE-SOUND.md) | 4631 |
 | [docs/PLANTS.md](../../PLANTS.md) | 51879 |
@@ -103,4 +104,4 @@
 | [docs/WOUNDS.md](../../WOUNDS.md) | 15179 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 51895 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 65299 |

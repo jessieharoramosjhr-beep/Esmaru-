@@ -13,7 +13,7 @@
      runs, so the frame that cuts searches nothing.
    - In a shot the left stick pushes her the way she should go in the picture. Across a cut the stick keeps its old
      meaning until it is let go or clearly moved.
-   - View (or T, or the small button on a touch screen) is one press between the shots and her own eyes, remembered.
+   - View (or T, or the small button on a touch screen) tapped is one press between the shots and her own eyes, remembered.
    Rules kept [docs/CINEMATIC-PLAY.md section 5]: 5 s or more a shot, no cut in a turn, during a line or in the last metres
    before a meeting, same side of the path unless Behind or Ahead comes between, no bars, no zoom while she walks.
    Runs from two hooks in 055zzzb: steer() in follow(), stage() after her body is placed. Her act never runs tick:filter.
@@ -510,7 +510,7 @@ HH.shots16 = (() => {
   const upOf = () => rig(CUR.kind) ? Z[PATH] + (CUR.kind === CLOSE ? Z[ORB] : RIG[CUR.kind].pan * RAD * (Z[ORB] >= 0 ? 1 : -1)) : CUR.kind ? Z[YAW] : P.yaw;
   let path0 = 0;
   const stick = {
-    on: false, live: true, ref: 0, off: 0, kept: false, a0: 0, view: true, last: 0, a: 0,
+    on: false, live: true, ref: 0, off: 0, kept: false, a0: 0, view: true, viewAt: -1e9, last: 0, a: 0,
     take() { this.kept = false; this.live = rig(CUR.kind); if (this.live) this.off = upOf() - Z[PATH]; else this.ref = upOf(); },
     now() { return this.live ? Z[PATH] + this.off : this.ref; },
     cut() { if (this.on) { if (!this.kept) this.a0 = this.a; this.kept = true; } }
@@ -518,8 +518,8 @@ HH.shots16 = (() => {
   function flip() { S.shots16 = wanted() ? 'off' : 'on'; try { saveSettings(); } catch (_) {} D.leg = ''; }
   function steer(ax, held, b, drag, dt, trail, leg) {
     try {
-      const now = performance.now(), press = !!(b[8] && !b[10]) || held.has('KeyT'), plan = PLANS[trail ? leg : 'woods']; if (now - stick.last > 400) { stick.view = true; stick.on = false; }
-      stick.last = now; if (press && !stick.view && plan) flip(); stick.view = press; const live = M.live && !!CUR.kind && wanted();
+      const now = performance.now(), press = !!(b[8] && !b[10]) || held.has('KeyT'), plan = PLANS[trail ? leg : 'woods']; if (now - stick.last > 400) { stick.view = true; stick.viewAt = -1e9; stick.on = false; }
+      stick.last = now; if (press && !stick.view) stick.viewAt = now; else if (!press && stick.view && plan && now - stick.viewAt < 450) flip(); stick.view = press;   /* a tap: held, View is the clean view (055zzz1), and once it did both */ const live = M.live && !!CUR.kind && wanted();
       const mx = dead(ax[0] || 0) + (held.has('KeyD') ? 1 : 0) - (held.has('KeyA') ? 1 : 0), mz = (held.has('KeyW') || held.has('ArrowUp') || b[12] || drag ? 1 : -dead(ax[1] || 0)) - (held.has('KeyS') || held.has('ArrowDown') ? 1 : 0);
       const lx = dead(ax[2] || 0) + (drag ? clip(drag.dx / 100, -1, 1) : 0) + (held.has('ArrowRight') ? 1 : 0) - (held.has('ArrowLeft') ? 1 : 0), ly = dead(ax[3] || 0) + (drag ? clip(drag.dy / 120, -1, 1) : 0);
       const k = trail?.freeze || trail?.busy ? 0 : min(1, hypot(mx, mz)), a = atan2(mx, mz), film = wanted() && plan && (live || D.leg === (trail ? leg : 'woods') && M.eyes !== 'start');

@@ -9,6 +9,7 @@ Codex or any other agent.
 2. **Update the sheet while you work.** Update your row after each meaningful step, test run (including failures), blocker or change of direction. Record the last working state, what changed, tests passed or failed, anything untested and the exact next step. Link the detailed handoff and latest pushed commit or PR. Commit and push these updates at each checkpoint, even when the feature is unfinished. Never wait for the end of the session. **At least every 5 minutes while you work** (Jessie, 27 Dec 2026): the row carries the time, what is done, what is running and what comes next.
 3. **Before pausing, handing off or reaching a context limit**, save and push a final checkpoint on the work branch. Mark the task Paused, Blocked or Review, record any uncommitted work or push failure and release your claim when you stop. Leave enough detail for another agent to resume without the chat.
 4. **When finished**, verify the result on its intended branch, link the evidence and move the row to the completion log. Distinguish side-branch work from what is live on main. Preserve other agents’ edits and the existing release rules.
+5. **Before each push to main, go through the whole sheet** (Jessie, 28 Dec 2026). If your change touches another task, by its file, its look or its tests, add a short note to that task’s row: what changed, where, and what to watch. If your work finished a task, take it off and log it. To see which unmerged branches collide with yours: `git merge-tree --write-tree --name-only HEAD origin/BRANCH`.
 
 On branches missing the sheet, use [the shared documentation branch](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/docs/agent-workboard/docs/unfinished-work.md). Until the sheet lands on main, keep shared claims and progress there. After it lands, use the latest main copy and surface work-branch updates through linked PRs. Keep gameplay changes on their own branch.
 
@@ -40,6 +41,8 @@ In short:
   - a fixed logic step;
   - light phone passes;
   - cheap illusions over heavy work.
+- **Before you write anything that runs in play, read [Performance mistakes we made](docs/PERFORMANCE-MISTAKES.md)** and answer its ten questions. **Each performance bug you fix goes in there the same hour,** with how to prevent it
+  (Jessie, 28 Dec 2026: "As you fix performance bugs write notes for the agents on how to prevent these mistakes again"). How the parts work: [PERFORMANCE.md](docs/PERFORMANCE.md).
 - **Test as you play on the virtual Xbox controller,** with checks, screenshots in `qa/`, no page errors, and one heavy
   browser test at a time.
 - **Keep model identifiers out of the repo.** Old saves must keep loading.
