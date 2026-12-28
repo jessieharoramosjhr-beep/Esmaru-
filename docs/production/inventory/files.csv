@@ -53,7 +53,7 @@ docs/KILL-MEMORY.md,docs,9614,e496ead6b11f1578c6ed470074ee6376f6cbf538
 docs/LANDING-CRAWL.md,docs,33271,50ca585146706933f627f0bc422e87a85396807d
 docs/LANGUAGE-CHECKERS.md,docs,11548,c81f5f24061addfc8fdcf7ff295b6a62ad6f116c
 docs/LEADS-LOOK.md,docs,11712,b8848ab25403b5c98b94b4bd2a2da0ecd3b6d660
-docs/LIGHT-IN-SHADE.md,docs,13569,14fa40ef304c016a085dc958a2ec3d4fd190dab6
+docs/LIGHT-IN-SHADE.md,docs,14900,223c87b6cc1dd03b16abe3569ac1426c2c366d5a
 docs/LIGHT.md,docs,14930,0ca938bdb447dcc2c59c569903471208e9f98a19
 docs/LISUNA-BODY-MEMORY.md,docs,11046,aaf44fb47cea2f2bed3250c4fc564a5efa28a5fa
 docs/LISUNA-BODY.md,docs,6518,8ca1f5aee6b54c534ce5b32740bc50e95a25ae23
@@ -342,7 +342,7 @@ docs/scripts/open/feet-to-the-sea/Esmaru_Feet_to_the_Sea_Playable_Scene_and_Voic
 docs/scripts/open/feet-to-the-sea/README.md,docs/scripts,2123,4e901b5aced46cf3e3af7cf7e29f11bdd2ebf900
 docs/scripts/open/feet-to-the-sea/dialogue.md,docs/scripts,7783,72f982d2e3aa3fa864899e24525ce169600d0d3a
 docs/scripts/open/feet-to-the-sea/elevenlabs.md,docs/scripts,20027,e3009bd3ecbe07b3c1c11c8b29bbc7ee59b9065c
-docs/unfinished-work.md,docs,28229,0247a20bcda5c2e434b86759484df7b5c1a9affc
+docs/unfinished-work.md,docs,28216,c6b0b94c08f55bd31a7bde35e99cfc1ecfcd2fc8
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
 game/audio/READ-ME.txt,game/audio,680,71571d15471c92dc8662b088adc783691a3705e8
 game/audio/amb/MANIFEST.json,game/audio/amb,17279,48549f1831865352721cb38a1ab4a3ccdf040efb
@@ -2061,7 +2061,7 @@ qa/torch/2-torch-lit.png,qa,1210038,a0bdca62ca9ae9f42bf89284c46ccee1d44df639
 qa/torch/3-torch-raised.png,qa,1206797,c996f5cb431729cf72dd971a65cb6c3be993247f
 qa/torch/4-torch-arson.png,qa,1348591,81bae089edbfb7cfdecb7bfa6a747fbec6641d6c
 qa/true-light/0-first-look.jpg,qa,337492,7311cb0107c5a464d779e3cca2415d4f1dc099c9
-qa/true-light/1-her-own-shadow.jpg,qa,69530,dc5505e78a7aa531d4a5805d0a29384696846f39
+qa/true-light/1-her-own-shadow.jpg,qa,72218,cff5b50ff902f26b1c913d2b2dc8bf9159261790
 qa/true-light/2-the-fire.jpg,qa,72884,5a722a8c5960312874884b9ae07853753c7e58c1
 qa/true-light/3-the-fire-in-fog.jpg,qa,50644,a17dc0089216a2e21ae94be8ef470ddbe34da5fb
 qa/true-light/4-night.jpg,qa,92879,a5866af59b89e69de7a2ef7840161ccc9941534c
@@ -2075,7 +2075,7 @@ qa/true-light/look-sea-dawn.jpg,qa,113721,e3eda046fb5f7a32b74ba834a8949aa1587763
 qa/true-light/look-sea-evening.jpg,qa,132127,a1bb2ee109efc852948217f6c76854bbbbba6555
 qa/true-light/look-sea-night.jpg,qa,49064,cdc1fc83b564a8ae1d4ed4b1fa2eecb5a26d7bc5
 qa/true-light/look-sea-noon.jpg,qa,126699,45b70fea33bda8fcef920ea6c5c1704a67f60ff1
-qa/true-light/skin-noon.jpg,qa,169254,7967cf7f0f155a4bff3f1f0ad2324c3bbd2cea5e
+qa/true-light/skin-noon.jpg,qa,169926,813641c65d5a9c695d63ba529073215e408cfa5e
 qa/two-steps-out/01-the-bar.png,qa,164410,db42acf879f37025de071279a3064c3cc259811d
 qa/two-steps-out/02-the-shore.png,qa,340812,23b3ad529868fbfc2ebe1dfbc4852ca72deb0b7f
 qa/two-steps-out/03-her-foot.png,qa,378425,94cce23a835e05891ce4963b4b6d538937e4e196

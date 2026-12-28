@@ -856,7 +856,7 @@
 | [qa/torch/3-torch-raised.png](../../../qa/torch/3-torch-raised.png) | 1206797 |
 | [qa/torch/4-torch-arson.png](../../../qa/torch/4-torch-arson.png) | 1348591 |
 | [qa/true-light/0-first-look.jpg](../../../qa/true-light/0-first-look.jpg) | 337492 |
-| [qa/true-light/1-her-own-shadow.jpg](../../../qa/true-light/1-her-own-shadow.jpg) | 69530 |
+| [qa/true-light/1-her-own-shadow.jpg](../../../qa/true-light/1-her-own-shadow.jpg) | 72218 |
 | [qa/true-light/2-the-fire.jpg](../../../qa/true-light/2-the-fire.jpg) | 72884 |
 | [qa/true-light/3-the-fire-in-fog.jpg](../../../qa/true-light/3-the-fire-in-fog.jpg) | 50644 |
 | [qa/true-light/4-night.jpg](../../../qa/true-light/4-night.jpg) | 92879 |
@@ -870,7 +870,7 @@
 | [qa/true-light/look-sea-evening.jpg](../../../qa/true-light/look-sea-evening.jpg) | 132127 |
 | [qa/true-light/look-sea-night.jpg](../../../qa/true-light/look-sea-night.jpg) | 49064 |
 | [qa/true-light/look-sea-noon.jpg](../../../qa/true-light/look-sea-noon.jpg) | 126699 |
-| [qa/true-light/skin-noon.jpg](../../../qa/true-light/skin-noon.jpg) | 169254 |
+| [qa/true-light/skin-noon.jpg](../../../qa/true-light/skin-noon.jpg) | 169926 |
 | [qa/two-steps-out/01-the-bar.png](../../../qa/two-steps-out/01-the-bar.png) | 164410 |
 | [qa/two-steps-out/02-the-shore.png](../../../qa/two-steps-out/02-the-shore.png) | 340812 |
 | [qa/two-steps-out/03-her-foot.png](../../../qa/two-steps-out/03-her-foot.png) | 378425 |
