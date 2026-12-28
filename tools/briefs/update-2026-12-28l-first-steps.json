@@ -1,0 +1,49 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   HER FIRST STEPS",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "The lens lets go when she walks",
+   "sections": [
+    [
+     "What Jessie saw",
+     "“When I start playing it won’t let move I think it has to do with cinematic camera, also lisunas head won’t show above her shoulders, the camera angles look amazing tho.” 28 December 2026, with a recording from the phone."
+    ],
+    [
+     "What it was",
+     "She did walk: the compass turned and the distance grew. The picture stayed at the supper table, because the lens of the last page there was never let go. And that lens looked from outside at a body drawn without a head, for her own eyes."
+    ],
+    [
+     "What it is now (1.14.32)",
+     "Where a walk begins, the page before it is over, and its lens with it. Whoever a lens looks at from outside has a head. The angles at the table are the ones Jessie likes, unchanged."
+    ],
+    [
+     "The rule from here",
+     "A scene that takes the lens gives it back. The first night is tested from the title, as a player plays it, with tests/first-steps.cjs, before anything of it goes to main."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "The lens lets go when she walks",
+   "sections": [
+    [
+     "What Jessie saw",
+     "“When I start playing it won’t let move I think it has to do with cinematic camera, also lisunas head won’t show above her shoulders, the camera angles look amazing tho.” 28 December 2026, with a recording from the phone."
+    ],
+    [
+     "What it was",
+     "She did walk: the compass turned and the distance grew. The picture stayed at the supper table, because the lens of the last page there was never let go. And that lens looked from outside at a body drawn without a head, for her own eyes."
+    ],
+    [
+     "What it is now (1.14.32)",
+     "Where a walk begins, the page before it is over, and its lens with it. Whoever a lens looks at from outside has a head. The angles at the table are the ones Jessie likes, unchanged."
+    ],
+    [
+     "The rule from here",
+     "A scene that takes the lens gives it back. The first night is tested from the title, as a player plays it, with tests/first-steps.cjs, before anything of it goes to main."
+    ]
+   ]
+  }
+ }
+}

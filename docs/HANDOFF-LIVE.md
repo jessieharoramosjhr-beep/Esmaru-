@@ -88,6 +88,14 @@ Written with Jessie, 25 and 26 Dec 2026 (questions and answers: `docs/scripts/li
 - **Waiting for Jessie's yes:** the last line of the song, who Asha is in it, the red wool pointing at Gil (his mended sleeve is not on his model yet), and the new spoken lines (list in the README).
 - **Not built:** at night the Pale do not hear her yet.
 
+## She could not leave the supper table, 28 Dec: FIXED in 1.14.32
+
+Jessie, 28 Dec 2026, with a recording from the phone: "when I start playing it won't let move I think it has to do with cinematic camera, also lisunas head won't show above her shoulders, the camera angles look amazing tho", "It's urgent I can't even play the game".
+- **What it was.** She did walk: on the recording the compass turns and the diamond goes from 13 to 49 ft. The picture stayed at the table. ACTED16 (`055zzzzzzl`) puts a lens of its own on a page with `near`, over whatever the scene set, and keeps it until `close()`. "Two knocks" goes straight into `island.chase()`, and nobody closed it. The head: the supper (`055zzzk`) casts Lisuna with `eyes16`, a body without a head for her own eyes, and that lens looked at her from outside.
+- **What it is now.** `onFoot()` in `055zzzb` closes the page at all three places where a walk begins. When the page's lens takes the picture, `eyes16` is taken off. And one rule at the end of `stage()` for every scene: a lens more than 1.6 m from her sees her whole. The angles at the mat are the same as before.
+- **Why no test saw it.** The tests begin a scene in the middle, from a checkpoint; there the mat is another scene, which draws her whole, and they measured where she was and not where the picture was. `tests/first-steps.cjs` plays from the title with no test flag and looks at every picture. **Run it before anything of Lisuna's first night goes to `main`.**
+- **On the same recording, not fixed here:** for the first eight seconds a big crate stands where Ralena sits (a block of the island not yet built when the dark lifts on a slow phone; `hold()` in `055zzz7b`, WARM16), and no captions, answers or pause button are on the picture from the supper on, though the compass is. In the test browser at the phone's size they are all there. Asked Jessie.
+
 ## Burying somebody yourself, and lifting them, 25 and 26 Dec: BUILT
 
 Jessie, 25 Dec 2026: "Add gameplay so that you have to pick the body up, bury them, find stones on the island to do the burial, and small word ceremony"; "it should look like like you're actually picking the person up from your point of view not arms on the screen"; "Make y to be to put them down peacefully and B to throw them disrespectfully". Research, gaps and what is made up: `docs/BURIAL.md`.
