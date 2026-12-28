@@ -93,7 +93,7 @@ HH.bodySteps16 = (() => {
   };
   /* somebody who was in the picture a moment ago and has other clothes on now: until the new body is ready they keep the old one, instead of being gone for those pictures */
   let standFor = null, stand = null;
-  function before(dn) { const p = dn.uid + ':', t = now(); let b = null; for (const [k, m] of C) if (m.used > t - 500 && (!b || m.used > b.used) && k.startsWith(p)) b = m; return b; }
+  function before(dn) { const p = dn.uid + ':', t = now(); let b = null; for (const [k, m] of C) if (m.used > t - 1000 && (!b || m.used > b.used) && k.startsWith(p)) b = m; return b; }
   { const mesh0 = meshFor; meshFor = function (dn) { if (stand && standFor === dn && !handing) { if (stand.buf) { stand.used = now(); return stand; } stand = null; } return mesh0.apply(this, arguments); }; }
   { const h0 = humanDraw; humanDraw = function (e) { seen = e; try { return h0.apply(this, arguments); } finally { seen = null; } };
     const c0 = cannibalDraw; cannibalDraw = function (e) { seen = e; try { return c0.apply(this, arguments); } finally { seen = null; } };
