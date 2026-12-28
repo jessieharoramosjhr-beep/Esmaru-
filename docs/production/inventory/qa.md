@@ -857,11 +857,11 @@
 | [qa/torch/4-torch-arson.png](../../../qa/torch/4-torch-arson.png) | 1348591 |
 | [qa/true-light/0-first-look.jpg](../../../qa/true-light/0-first-look.jpg) | 337492 |
 | [qa/true-light/1-her-own-shadow.jpg](../../../qa/true-light/1-her-own-shadow.jpg) | 72218 |
-| [qa/true-light/2-the-fire.jpg](../../../qa/true-light/2-the-fire.jpg) | 72884 |
-| [qa/true-light/3-the-fire-in-fog.jpg](../../../qa/true-light/3-the-fire-in-fog.jpg) | 50644 |
-| [qa/true-light/4-night.jpg](../../../qa/true-light/4-night.jpg) | 92879 |
+| [qa/true-light/2-the-fire.jpg](../../../qa/true-light/2-the-fire.jpg) | 91022 |
+| [qa/true-light/3-the-fire-in-fog.jpg](../../../qa/true-light/3-the-fire-in-fog.jpg) | 54440 |
+| [qa/true-light/4-night.jpg](../../../qa/true-light/4-night.jpg) | 77728 |
 | [qa/true-light/5-under-the-trees.jpg](../../../qa/true-light/5-under-the-trees.jpg) | 182536 |
-| [qa/true-light/6-into-the-sun.jpg](../../../qa/true-light/6-into-the-sun.jpg) | 118533 |
+| [qa/true-light/6-into-the-sun.jpg](../../../qa/true-light/6-into-the-sun.jpg) | 120362 |
 | [qa/true-light/look-land-dawn.jpg](../../../qa/true-light/look-land-dawn.jpg) | 131972 |
 | [qa/true-light/look-land-evening.jpg](../../../qa/true-light/look-land-evening.jpg) | 180225 |
 | [qa/true-light/look-land-night.jpg](../../../qa/true-light/look-land-night.jpg) | 56752 |

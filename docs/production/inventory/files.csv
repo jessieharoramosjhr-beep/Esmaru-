@@ -53,7 +53,7 @@ docs/KILL-MEMORY.md,docs,9614,e496ead6b11f1578c6ed470074ee6376f6cbf538
 docs/LANDING-CRAWL.md,docs,33271,50ca585146706933f627f0bc422e87a85396807d
 docs/LANGUAGE-CHECKERS.md,docs,11548,c81f5f24061addfc8fdcf7ff295b6a62ad6f116c
 docs/LEADS-LOOK.md,docs,11712,b8848ab25403b5c98b94b4bd2a2da0ecd3b6d660
-docs/LIGHT-IN-SHADE.md,docs,14900,223c87b6cc1dd03b16abe3569ac1426c2c366d5a
+docs/LIGHT-IN-SHADE.md,docs,16494,c64dfbdcb13781ac547132ee7b9d8453ee12f6e4
 docs/LIGHT.md,docs,14930,0ca938bdb447dcc2c59c569903471208e9f98a19
 docs/LISUNA-BODY-MEMORY.md,docs,11046,aaf44fb47cea2f2bed3250c4fc564a5efa28a5fa
 docs/LISUNA-BODY.md,docs,6518,8ca1f5aee6b54c534ce5b32740bc50e95a25ae23
@@ -342,7 +342,7 @@ docs/scripts/open/feet-to-the-sea/Esmaru_Feet_to_the_Sea_Playable_Scene_and_Voic
 docs/scripts/open/feet-to-the-sea/README.md,docs/scripts,2123,4e901b5aced46cf3e3af7cf7e29f11bdd2ebf900
 docs/scripts/open/feet-to-the-sea/dialogue.md,docs/scripts,7783,72f982d2e3aa3fa864899e24525ce169600d0d3a
 docs/scripts/open/feet-to-the-sea/elevenlabs.md,docs/scripts,20027,e3009bd3ecbe07b3c1c11c8b29bbc7ee59b9065c
-docs/unfinished-work.md,docs,28216,c6b0b94c08f55bd31a7bde35e99cfc1ecfcd2fc8
+docs/unfinished-work.md,docs,28182,3c73fc0a068e690877797d7aba8fac50879358f0
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
 game/audio/READ-ME.txt,game/audio,680,71571d15471c92dc8662b088adc783691a3705e8
 game/audio/amb/MANIFEST.json,game/audio/amb,17279,48549f1831865352721cb38a1ab4a3ccdf040efb
@@ -2062,11 +2062,11 @@ qa/torch/3-torch-raised.png,qa,1206797,c996f5cb431729cf72dd971a65cb6c3be993247f
 qa/torch/4-torch-arson.png,qa,1348591,81bae089edbfb7cfdecb7bfa6a747fbec6641d6c
 qa/true-light/0-first-look.jpg,qa,337492,7311cb0107c5a464d779e3cca2415d4f1dc099c9
 qa/true-light/1-her-own-shadow.jpg,qa,72218,cff5b50ff902f26b1c913d2b2dc8bf9159261790
-qa/true-light/2-the-fire.jpg,qa,72884,5a722a8c5960312874884b9ae07853753c7e58c1
-qa/true-light/3-the-fire-in-fog.jpg,qa,50644,a17dc0089216a2e21ae94be8ef470ddbe34da5fb
-qa/true-light/4-night.jpg,qa,92879,a5866af59b89e69de7a2ef7840161ccc9941534c
+qa/true-light/2-the-fire.jpg,qa,91022,a2245fa325a5f4399e93ca78a3c78f369604f98b
+qa/true-light/3-the-fire-in-fog.jpg,qa,54440,2552402b76e90020215c1d3b1421d8f5c65ae11f
+qa/true-light/4-night.jpg,qa,77728,b3678e8878d79d35b50e338a6eeada1281df80f3
 qa/true-light/5-under-the-trees.jpg,qa,182536,0262c5a8e54d268f0e31f01a34ec171974a9b534
-qa/true-light/6-into-the-sun.jpg,qa,118533,ef99b7dc183d7742688e03cea74ef277dc0b82f3
+qa/true-light/6-into-the-sun.jpg,qa,120362,9bb19cef1e0c048984f041f7ed44661d0253a28b
 qa/true-light/look-land-dawn.jpg,qa,131972,dfd35db39ad0ff3e1c458117dfe57a3301f4c465
 qa/true-light/look-land-evening.jpg,qa,180225,375c4b90593b2f487b716c42bf97baaecf084450
 qa/true-light/look-land-night.jpg,qa,56752,ebac3fdccac7c3966cea08dd89b3b041d548043f
