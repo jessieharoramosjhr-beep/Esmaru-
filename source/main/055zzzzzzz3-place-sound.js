@@ -21,7 +21,7 @@
    Performance: one look is under a tenth of a millisecond, four times a second; two reverbs for the whole game, and none is connected in the open; their sounds are made once for each kind of
    room and kept. Saves: nothing. */
 HH.placeSound16 = (() => {
-  const A = { on: true, err: null, kind: 'open', inside: 0, door: 1, near: 9, cells: 0, area: 0, vol: 0, walls: 0, holes: 0, shut: 0, enclosed: 0, rt: 0, rtHigh: 0, wet: 0, out: 1, hz: 20000, scans: 0, ms: 0, made: 0, sent: 0, past: 0, dried: 0, level: .22 };
+  const A = { on: true, err: null, kind: 'open', inside: 0, door: 1, near: 9, cells: 0, area: 0, vol: 0, walls: 0, holes: 0, shut: 0, enclosed: 0, rt: 0, rtHigh: 0, wet: 0, out: 1, hz: 20000, scans: 0, ms: 0, made: 0, sent: 0, past: 0, dried: 0, level: .22, dull: 0, music: 1 };
   const cl = (v, a, b) => v < a ? a : v > b ? b : v, ss = (a, b, v) => { v = cl((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
 
   /* ---------- 1. what is round you ---------- */
@@ -88,9 +88,9 @@ HH.placeSound16 = (() => {
     if (KEPT.size > 7) KEPT.delete(KEPT.keys().next().value); KEPT.set(key, b); b.key16 = key; A.made++; return b;
   }
   function build(ac, out) {
-    const g = { ac, in: ac.createGain(), hp: ac.createBiquadFilter(), out: ac.createGain(), far: ac.createBiquadFilter(), farG: ac.createGain(), r: [], at: -1, live: false, idle: 0 }; g.hp.type = 'highpass'; g.hp.frequency.value = 140; g.hp.Q.value = -3; g.out.gain.value = 0; native.call(g.out, out);
+    const g = { ac, in: ac.createGain(), hp: ac.createBiquadFilter(), out: ac.createGain(), far: ac.createBiquadFilter(), farG: ac.createGain(), tune: ac.createGain(), r: [], at: -1, live: false, idle: 0 }; g.hp.type = 'highpass'; g.hp.frequency.value = 140; g.hp.Q.value = -3; g.out.gain.value = 0; native.call(g.out, out);
     for (let i = 0; i < 2; i++) { const send = ac.createGain(), cv = ac.createConvolver(); send.gain.value = 0; cv.normalize = false; native.call(g.hp, send); native.call(send, cv); native.call(cv, g.out); g.r.push({ send, cv, key: '' }); }
-    g.far.type = 'lowpass'; g.far.Q.value = -4; /* in dB: above -3 it would lift the note at its own edge */ g.far.frequency.value = 20000; native.call(g.far, g.farG); native.call(g.farG, out); return g;
+    g.far.type = 'lowpass'; g.far.Q.value = -4; /* in dB: above -3 it would lift the note at its own edge */ g.far.frequency.value = 20000; native.call(g.far, g.farG); native.call(g.farG, out); native.call(g.tune, out); return g;
   }
   const graph = () => { if (!G || G.ac !== AC) G = build(AC, master); return G; };
   /* give the reverb the room that was found; the second one takes over while the first dies away */
@@ -101,14 +101,16 @@ HH.placeSound16 = (() => {
   if (native) AudioNode.prototype.connect = function (to) {
     if (to !== master || !to || !A.on || this.context !== AC) return native.apply(this, arguments);
     const w = this.dry16 ? 'dry' : this.outside16 ? 'outside' : how; if (w === 'dry') { A.dried++; return native.apply(this, arguments); }
-    try { const g = graph(); if (w === 'outside') { native.call(this, g.far); A.past++; return to; } const r = native.apply(this, arguments); native.call(this, g.in); A.sent++; return r; } catch (e) { A.err = String(e && e.message || e); return native.apply(this, arguments); }
+    try { const g = graph(); if (w === 'music') { native.call(this, g.tune); A.dried++; return to; } if (w === 'outside') { native.call(this, g.far); A.past++; return to; } const r = native.apply(this, arguments); native.call(this, g.in); A.sent++; return r; } catch (e) { A.err = String(e && e.message || e); return native.apply(this, arguments); }
   };
-  const as = w => fn => { const o = how; how = w; try { return fn(); } finally { how = o; } }, dry = as('dry'), outside = as('outside');
+  const as = w => fn => { const o = how; how = w; try { return fn(); } finally { how = o; } }, dry = as('dry'), outside = as('outside'), tune = as('music');
   const wrap = (f, w) => typeof f === 'function' ? function () { const o = how; how = w; try { return f.apply(this, arguments); } finally { how = o; } } : f;   /* no closure: two of these run every frame */
-  muBus = wrap(muBus, 'dry'); fxMusic = wrap(fxMusic, 'dry'); menuSound112 = wrap(menuSound112, 'dry'); thunder = wrap(thunder, 'outside'); ambInit = wrap(ambInit, 'outside');
-  { const H = window.HearthScore; if (H && H.create) { const c = H.create; H.create = function () { return dry(() => c.apply(this, arguments)); }; } }
+  muBus = wrap(muBus, 'music'); fxMusic = wrap(fxMusic, 'music'); menuSound112 = wrap(menuSound112, 'dry'); thunder = wrap(thunder, 'outside'); ambInit = wrap(ambInit, 'outside');
+  { const H = window.HearthScore; if (H && H.create) { const c = H.create; H.create = function () { return tune(() => c.apply(this, arguments)); }; } }
   { const H = window.HearthSoundscape; if (H && H.create) { const c = H.create; H.create = function (ac, to, o) { const mine = native && A.on && ac === AC && to === master; const e = dry(() => c.call(this, ac, to, mine ? Object.assign({}, o, { room: graph().in }) : o)); const up = e.update; if (typeof up === 'function') e.update = function (q) { return up.call(this, edit(q)); }; return e; }; } }
-  function edit(q) { if (!q) return q; q.room = A.on && !q.inside ? A.inside : 0; q.outGain = A.on ? A.out : 1; q.outHz = A.on ? A.hz : 20000; return q; }
+  /* the Eagle Eye (055zzzzzzzh): the island goes dull (dull 0..1, down to 850 Hz) and the music falls back (music 1..0) */
+  const sunk = () => A.dull ? Math.pow(850 / 20000, A.dull) : 1;
+  function edit(q) { if (!q) return q; q.room = A.on && !q.inside ? A.inside : 0; q.outGain = A.on ? A.out : 1; q.outHz = (A.on ? A.hz : 20000) * sunk(); return q; }
 
   /* ---------- 3. four times a second where you are; ten times a second how it sounds ---------- */
   const S0 = { x: 0, y: 0, z: 0 };
@@ -133,7 +135,8 @@ HH.placeSound16 = (() => {
     apply(dt); const g = graph(), t = AC.currentTime;
     if (A.wet > .002) { if (A.rt) furnish(g, t); if (!g.live) { native.call(g.in, g.hp); g.live = true; } g.idle = 0; } else if (g.live && (g.idle += dt) > 2.2) { g.in.disconnect(); g.live = false; }
     if (Math.abs(A.wet - (g.wet ?? -1)) > .002) { g.wet = A.wet; g.out.gain.setTargetAtTime(A.wet, t, .09); }
-    if (Math.abs(A.out - (g.o ?? 1)) > .004 || Math.abs(A.hz / (g.h || 20000) - 1) > .02) { g.o = A.out; g.h = A.hz; g.farG.gain.setTargetAtTime(A.out, t, .12); g.far.frequency.setTargetAtTime(A.hz, t, .12); }
+    const hz = Math.max(200, A.hz * sunk()); if (Math.abs(A.music - (g.m ?? 1)) > .01) { g.m = A.music; g.tune.gain.setTargetAtTime(A.music, t, .15); }
+    if (Math.abs(A.out - (g.o ?? 1)) > .004 || Math.abs(hz / (g.h || 20000) - 1) > .02) { g.o = A.out; g.h = hz; g.farG.gain.setTargetAtTime(A.out, t, .12); g.far.frequency.setTargetAtTime(hz, t, .12); }
   }
   setInterval(() => { try { tick(); } catch (e) { A.err = String(e && e.stack || e).slice(0, 400); } }, 100);
   return Object.assign(A, { scan, cut, dry, outside, answer, build, tick, edit, graph });

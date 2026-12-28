@@ -88,7 +88,7 @@ Written with Jessie, 25 and 26 Dec 2026 (questions and answers: `docs/scripts/li
 - **Waiting for Jessie's yes:** the last line of the song, who Asha is in it, the red wool pointing at Gil (his mended sleeve is not on his model yet), and the new spoken lines (list in the README).
 - **Not built:** at night the Pale do not hear her yet.
 
-## She could not leave the supper table, 28 Dec: FIXED in 1.14.32
+## She could not leave the supper table, 28 Dec: FIXED in 1.14.33
 
 Jessie, 28 Dec 2026, with a recording from the phone: "when I start playing it won't let move I think it has to do with cinematic camera, also lisunas head won't show above her shoulders, the camera angles look amazing tho", "It's urgent I can't even play the game".
 - **What it was.** She did walk: on the recording the compass turns and the diamond goes from 13 to 49 ft. The picture stayed at the table. ACTED16 (`055zzzzzzl`) puts a lens of its own on a page with `near`, over whatever the scene set, and keeps it until `close()`. "Two knocks" goes straight into `island.chase()`, and nobody closed it. The head: the supper (`055zzzk`) casts Lisuna with `eyes16`, a body without a head for her own eyes, and that lens looked at her from outside.

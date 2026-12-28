@@ -23,7 +23,7 @@
    and cleared only while the eye is open or was open last frame; the stage's cast is read after render() too; line-of-sight is checked four times a second per target, not every frame.
    Saves: prep16.eye16 = {xp, lvl, chain, wild} (optional; wild marks the thought as said). Owner claudeA. */
 HH.stalkEye16=(()=>{
-  const LV=[{xp:0,range:30,dur:10},{xp:40,range:38,dur:12},{xp:110,range:46,dur:14}];
+  const LV=[{xp:0,range:30,dur:14},{xp:40,range:38,dur:17},{xp:110,range:46,dur:20}];   // real seconds; the world goes at half speed meanwhile (055zzzzzzzg)
   const COST=12,N=480,F=7;                          // prints: x y z t kind yaw side
   const PR=new Float32Array(N*F);let head=0,count=0;
   const KEI=new Set(['Willa Reed','Ivo Reed','Toma Fen','Nessa Clay','Lina Fen','Amara Vale','Soren Moss','Dara Wren','Oren Clay',
@@ -210,13 +210,13 @@ HH.stalkEye16=(()=>{
       if(sp<.2&&!on){still+=min;if(still>3){p.focus=Math.min(100,(p.focus??100)+min*10/60);if(still>60){E.chain=0}}}else still=0;
       if(p.flags?.rested){E.chain=0;p.flags.rested=false}
       if(on){
-        t-=dt;openT+=dt;if(t<=0||busy)close();
+        const real=dt/(HH.oneEye16?.herSlow||1);t-=real;openT+=real;if(t<=0||busy)close();
       }else if(edge&&!busy&&p.route!=='watch'){
         const cost=Math.round(COST*(1+.1*E.chain));
         if((p.focus??100)<cost){line='My eyes won’t hold anything. I need to rest, or sleep.';lineT=4}
         else{
           p.focus=(p.focus??100)-cost;E.chain++;on=true;t=LV[E.lvl].dur;openT=0;spotted.clear();
-          document.body.classList.add('stalk16');breath();N16.prints=N16.caps=N16.miss=N16.casts=N16.kept=0;N16.ents=[0,0,0];
+          document.body.classList.add('stalk16');if(HH.eyeSound16)HH.eyeSound16.breath('her');else breath();N16.prints=N16.caps=N16.miss=N16.casts=N16.kept=0;N16.ents=[0,0,0];
           tint(p);wildT=1;
           line=wild>=.5&&!E.wild?'The goats burn in my eyes now, like the strangers do. I didn’t use to see them like this.':
             E.lvl?'I slow my breath. The ground tells me who walked on it.':'I slow my breath, the way Oren does before he looks for a lost goat. Everything that moves leaves a mark.';lineT=wild>=.5&&!E.wild?6:4;
@@ -238,7 +238,7 @@ HH.stalkEye16=(()=>{
       let trunk=false;try{trunk=!!lisunaTrunkBetween(ex,ez,e.x,e.z)}catch(_){}
       out.push({k:e.kind16||e.type,d:+d.toFixed(1),dy:+(e.y-c117Gy(e.x,e.z)).toFixed(2),ground:+worst.toFixed(2),trunk})}
     return out}
-  return {start,why,more:MORE,get open(){return on},shut:()=>{on=false;try{document.body.classList.remove('stalk16')}catch(_){}},think:s=>{if(cur)cur.say=s},stop:()=>{on=false;cur=null;curP=null;try{document.body.classList.remove('stalk16')}catch(_){}},trace:()=>cur&&{xp:cur.xp,lvl:cur.lvl,chain:cur.chain,on,prints:count,wild:+(curP?wanton(curP):0).toFixed(2),beast,drawn:{...N16},
+  return {start,why,more:MORE,who:SLOTS,frame:()=>rf,get open(){return on},shut:()=>{on=false;try{document.body.classList.remove('stalk16')}catch(_){}},think:s=>{if(cur)cur.say=s},stop:()=>{on=false;cur=null;curP=null;try{document.body.classList.remove('stalk16')}catch(_){}},trace:()=>cur&&{xp:cur.xp,lvl:cur.lvl,chain:cur.chain,on,prints:count,wild:+(curP?wanton(curP):0).toFixed(2),beast,drawn:{...N16},
     canvas:canvas&&[canvas.width,canvas.height,getComputedStyle(canvas).zIndex],
     slots:SLOTS.filter(s=>s.name&&s.seen>rf-90).map(s=>[s.name,s.red?'red':'white',s.vis,+Math.hypot(s.x-P.x,s.z-P.z).toFixed(1)])}};
 })();
