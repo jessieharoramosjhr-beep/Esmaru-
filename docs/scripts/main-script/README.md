@@ -9,7 +9,7 @@ find", and "have a specific area for the unfinished scripts or the concepts for 
 
 | Part | What is in it |
 |---|---|
-| One, The Story | 79 chapters in twelve acts, in playing order: what is in the game |
+| One, The Story | 80 chapters in twelve acts, in playing order: what is in the game |
 | Two, Unfinished Scripts | 11 scripts, U1 to U11, each with where it belongs and what it still needs |
 | Three, Concepts for Later Story | 15 ideas, C1 to C15. Every line is marked Decided, Proposed or Open |
 | Four, Find Anything | who speaks where, where every script stands, what still clashes, what was left out |
@@ -18,6 +18,11 @@ At the front: the contents (chapters, then every scene), the story on one page, 
 
 **Don't edit the book.** It is made from the scripts by `tools/scripts/main_script.py`; change a script and make it again.
 How: [tools/scripts/main-script/README.md](../../../tools/scripts/main-script/README.md).
+
+## Added since
+
+- **28 December:** chapter 13, *Her Clothes, and Who Sees the Blood*: her pegs, the six people who ask about blood, and the three ways back to a
+  cape. Those lines went into the game (055zzzzzzg, 055zzzzzzp, 055zzzzzzr) after the book was first made. Now 61 text files and 435 pages.
 
 ## Handoff
 

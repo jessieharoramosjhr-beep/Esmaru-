@@ -69,6 +69,8 @@ STORY = [
                  live=OPEN),
              txt("the-hunt", "The Hunt, and What It Does to Her", "Any open day, then the supper after.", "Lisuna",
                  "What she kills comes back: at the table, in her sleep, and in how her own people look at her.", live=OPEN),
+             txt("her-clothes", "Her Clothes, and Who Sees the Blood", "Any day she is at home, from the morning after the supper.", "Lisuna",
+                 "What hangs on her pegs, who notices the blood on it, and how she comes by a cape again after she gives her father's away.", live=OPEN),
              here("the-hungry-men", "Any open day, once she has listened to the men on the spring path. Optional."),
              here("her-people", "How the fourteen people of the valley talk to Lisuna on her open days."),
              doc("the-sisters", "The Sisters", D2 + "the-sisters", "The second day, at her hangout in the woods.", "Lisuna",
