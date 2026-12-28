@@ -328,10 +328,9 @@ and `acted.step(seconds, beat)` let a test or a picture stand still in one. The 
   home, the village argues and then says yes. In her closed hand there is a clue Lisuna keeps.
 - Lisuna finishes the harvest song. This replaces "it stops one line short" (docs/CINEMATIC-EMOTION.md 3.5).
 
-**[P] Waiting for Jessie:** the song's words and what the last line means ("The field's empty. Go home. I'll bring the
-light": you have stopped waiting for somebody); that the clue is a strip of red wool off Gil's sleeve; who stands up for her
-(Oren, Asha or Dara, by what you did for them; else Ralena, outside the wall); Asha finding out; the hand coming after the
-breakdown and not in it.
+**The second half is in the game (28 Dec 2026):** taking her home, the wall, the stones, a grave on the beach, Asha that evening, the third answer on the long way, and what the third morning and Mateo's
+days keep of it. How it plays, what it saves and its sources: [GOING-HOME.md](GOING-HOME.md). Jessie left two questions to us ("You pick what you think is best for both, and begin"): the song keeps its last
+line, and Asha lets it go. **Still open:** the strip of red wool as a clue to Gil's sleeve, which is not built; and the new song, which waits for Jessie to hear it ([LAST-LINE-SONG.md](LAST-LINE-SONG.md)).
 
 **Measured on the story's island (seed 905357006):** the strand is about (118, 274) and the meeting hall (174, 179): about 110
 metres in a straight line.
