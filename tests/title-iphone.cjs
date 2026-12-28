@@ -133,9 +133,12 @@ const fails = [], ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + m);
   }
   await page.waitForFunction(() => !document.getElementById('arriving16'), null, { timeout: 60000, polling: 500 }).catch(() => {});   /* the dark she arrives behind (055zzz7b) */
   await page.waitForTimeout(3000);
-  await page.screenshot({ path: path.join(QA, '4-story-running.png') });
+  /* her evening is drawn in full here, and without a graphics chip one picture of it can take many seconds */
+  const t4 = Date.now(); await page.screenshot({ path: path.join(QA, '4-story-running.png'), timeout: 180000 }); console.log('her evening: the screenshot took', Math.round((Date.now() - t4) / 1000), 's');
   ok(running, 'the Story is running after The Story was tapped: it opens with Lisuna\'s night');
-  /* 4. no signal: the Home Screen app still opens from its offline copy */
+  /* 4. no signal: the Home Screen app still opens from its offline copy. The player has closed it before (about:blank): a phone
+     throws the old page away at once, while here the pictures still waiting to be drawn would hold up the new one */
+  const t5 = Date.now(); await page.goto('about:blank', { timeout: 180000 }); console.log('the game was closed after', Math.round((Date.now() - t5) / 1000), 's');
   const nErr = errors.length; await ctx.setOffline(true);
   const offline = await page.goto(url, { waitUntil: 'load', timeout: 120000 }).then(() => title()).then(() => true, e => { console.log('offline launch:', e.message.slice(0, 120)); return false; });
   ok(offline, 'offline, the app opens to the title from its offline copy');

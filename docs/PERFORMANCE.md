@@ -37,6 +37,30 @@ now. The rest is mostly people and their cloth.
 | Remembered plants | `055zzzzz5`, `036`, `034` | See the table above. Not all at once when the hour turns: each plant has its own moment | |
 | Resolution governor | `055zzc-smooth-frame.js` | One long picture (a file coming in) no longer counts as a slow chip and drops the sharpness; two in a row do | |
 
+## Pictures on the graphics chip (1.14.28)
+**[M]** At the supper, iPhone 13 profile, after one full turn of the lens: 308 MB of pictures, of which **182 MB were never
+drawn with**. An iPhone has no memory of its own for graphics; it all comes out of the 4 GB the whole phone shares.
+
+| What lay there for nothing | MB | Why | Now |
+|---|---|---|---|
+| Mateo's skin, at a computer's size | 85 | The quality setting chose the size, so an iPhone on Balanced counted as a computer. He is loaded from the start, also where he isn't in the scene | What the device can hold decides |
+| His clothes and their weaves | 42 | The same | The same |
+| The relief of the hair Lisuna had before, and her dress of before | 27 | Loaded in case the new ones fail | Come when something first draws with them |
+
+**Pressed pictures.** Beside each picture of a person's skin, of Lisuna's clothes, of the hands and of the folds in sewn
+clothes lies a twin (`NAME.astz`) that goes to the chip as it is (ASTC, 8x8 blocks for skin, 6x6 where that isn't good
+enough). A 1024 picture takes 0.34 MB there instead of 5.3, and nothing is unpacked while playing, which is a small stop
+each time somebody new comes near. The download is about 1.5 times the JPG's.
+- **[M]** The same frozen moment with the pressed pictures and with the JPGs: 1.2% of the points differ, nearly all by one
+  step of 255; 9 of 708,143 by more than eight. The faces look the same side by side.
+- Made by `tools/astc/press.py`; used by `ASTC1500.image` (`000z`). Devices that can't read them get the JPG. `?pressed=0`
+  in the address turns them off for a comparison.
+- **After painting a picture anew, run `press.py` again.** Until then `build.py` leaves its twin out and says so.
+- Weaves and hair stay JPGs: they pack several pictures into the three colours, and the blocks would smear them (28 to 34 dB
+  against 40 and more for skin).
+- **[G]** The hands that once turned black on Jessie's iPhone fit a phone short of memory, which hands over pictures that
+  decoded to nothing (`055v`). Pressed ones aren't decoded at all.
+
 ## Rules for everything new
 1. **Never ask the chip** (`getParameter`, `isEnabled`, `getUniform`, `getError`, `readPixels`, `checkFramebufferStatus`)
    while playing. The layer answers the common ones; the others still stop the game.
@@ -46,8 +70,8 @@ now. The rest is mostly people and their cloth.
    sight, the warm-up finds it only if turning the lens shows it.
 4. **An answer about something that does not change is kept,** not worked out in every picture. Give each thing its own
    moment to ask again, or they all ask in the same picture.
-5. **Pictures (textures) for people and rooms are compressed** (`tools/astc/build_astc.py`): on the chip a 1024 PNG takes
-   about nine times what the compressed one does.
+5. **Pictures (textures) for people are pressed** (`tools/astc/press.py`, see above). And what a device can hold is asked with
+   `iosGpu131` or `deviceMemory`, not with the quality setting: an iPhone on Balanced is still a phone.
 6. **Every push to main publishes the game.** Run `python build.py --release <version>` before the commit. The build tag
    changes only when the game's content does, so a push that changes only documents costs players nothing.
 
@@ -114,8 +138,10 @@ search results say of them. Read the pages before building further on them.
 Work sheet row 58. Branch `claude/kind-turing-ar6khu`; everything named under "The parts" is on main from 1.14.27 on.
 
 **Decisions to keep**
-- The graphics memory layer must not change the picture. `tools/perf` can compare the same moment with it on and off: at
-  the supper 0 of 329,160 picture points differed.
+- The graphics memory layer must not change the picture. `tools/perf/same-picture.cjs` draws one frozen moment of the
+  supper with it on and off: of the 708,143 points that stand still, 5 differed (hanging cloth swings a little in every
+  picture and is left out). Two pictures drawn the same way differ by as much, or more. *Corrected 28 Dec: this page said "0 of 329,160" for a few hours. That
+  comparison could read the same picture twice, so it proved nothing.*
 - Never render from the 32 ms timer of the supper (`pollSupper`): it exists only so a talk goes on while the page is busy.
 - The offline copy keeps the old game whole until the new one is complete. Anything that shortens the wait must not break that.
 - Settings rows are added with `HH.on('settingsScreen:after', …)`. Name the stage `settingsScreen#menu94`. Rows without a

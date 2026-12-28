@@ -220,12 +220,12 @@ const BHANDS = { on: true, built: 0, failed: 0, err: null, st: new Map(), lastPr
   const MAPS = {};
   B.map = function (sex) {
     const m = MAPS[sex] || (MAPS[sex] = { tex: null, on: 0 }); if (m.on) return m.tex; m.on = 1;
-    const im = new Image(); im.onload = () => { try { const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const old = gl.getParameter(gl.TEXTURE_BINDING_2D), t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); const blank = isBlank(t); gl.bindTexture(gl.TEXTURE_2D, old); gl.activeTexture(unit);
+    const lay = im => { try { const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const old = gl.getParameter(gl.TEXTURE_BINDING_2D), t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); const blank = !im.pressed16 && isBlank(t); gl.bindTexture(gl.TEXTURE_2D, old); gl.activeTexture(unit);
       /* A phone short of memory can hand over a picture that decoded to nothing, and says no word about it: all black. This map darkens the skin where it is black, so the hands went nearly black and the rest of the
          body did not (Jessie, 24 Dec 2026: "the hands are like black"). Without a map a hand is only smoother: so a blank one is thrown away and asked for again, after four seconds, then eight, and at last once a minute. */
       if (blank) { gl.deleteTexture(t); m.blank = (m.blank || 0) + 1; setTimeout(() => { m.on = 0; }, Math.min(60000, 4000 * Math.pow(2, m.blank - 1))); return; } m.tex = t; } catch (e) { fail(e); } };
-    im.onerror = () => { m.err = 1; }; im.src = 'characters/hands/' + sex + '.jpg'; return null;
+    ASTC1500.image('characters/hands/' + sex + '.jpg').then(lay, () => { m.err = 1; }); return null;   /* pressed where the chip reads that (000z): nothing to unpack, so never a blank one */
   };
   /* how much of a wrist's skin goes with the forearm, by height above the joint: the native arm's own measured weights */
   B.foreShare = y => sm(-.012, .020, y);

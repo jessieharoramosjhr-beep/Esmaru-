@@ -18,7 +18,20 @@ e = os.environ.get('ESBUILD') or shutil.which('esbuild')
 if not e:
     raise SystemExit('Install esbuild on PATH or set ESBUILD to its executable.')
 
-# 0. Optional: stamp a new build tag everywhere it appears (index.html, sw.js, the main source).
+# 0. A pressed picture (tools/astc/press.py) goes to the phone's graphics chip in place of a JPG. It is used only while that
+#    JPG is still the one it was made from, so an old picture is never shown on a phone after a new one was painted.
+pressed = D / 'characters/pressed.json'
+if pressed.exists():
+    P = json.loads(pressed.read_text(encoding='utf-8'))
+    same_jpg = lambda n, v: (j := D / f'characters/{n}.jpg').exists() and (D / f'characters/{n}.astz').exists() and hashlib.sha1(j.read_bytes()).hexdigest()[:16] == v[0]
+    old_ones = [n for n, v in P['pictures'].items() if not same_jpg(n, v)]
+    if old_ones:
+        for n in old_ones:
+            del P['pictures'][n]
+        pressed.write_text(json.dumps(P, indent=0), encoding='utf-8')
+        print('Phones get the plain JPG for ' + ', '.join(old_ones) + ': press them again with tools/astc/press.py')
+
+# 0b. Optional: stamp a new build tag everywhere it appears (index.html, sw.js, the main source).
 if '--release' in sys.argv:
     version = sys.argv[sys.argv.index('--release') + 1]
     worker = (D / 'sw.js').read_text(encoding='utf-8')
