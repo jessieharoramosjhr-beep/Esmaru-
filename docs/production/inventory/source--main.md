@@ -302,7 +302,7 @@
 | [source/main/055zzzzzv-clear-of-the-roots.js](../../../source/main/055zzzzzv-clear-of-the-roots.js) | 3957 |
 | [source/main/055zzzzzw-on-the-ground.js](../../../source/main/055zzzzzw-on-the-ground.js) | 60546 |
 | [source/main/055zzzzzx-spine-scratches.js](../../../source/main/055zzzzzx-spine-scratches.js) | 8124 |
-| [source/main/055zzzzzy-true-light.js](../../../source/main/055zzzzzy-true-light.js) | 20416 |
+| [source/main/055zzzzzy-true-light.js](../../../source/main/055zzzzzy-true-light.js) | 21297 |
 | [source/main/055zzzzzz-himal.js](../../../source/main/055zzzzzz-himal.js) | 50409 |
 | [source/main/055zzzzzz1-stride.js](../../../source/main/055zzzzzz1-stride.js) | 80396 |
 | [source/main/055zzzzzz2-cloth-on-legs.js](../../../source/main/055zzzzzz2-cloth-on-legs.js) | 8473 |

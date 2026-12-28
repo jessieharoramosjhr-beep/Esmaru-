@@ -53,8 +53,8 @@ docs/KILL-MEMORY.md,docs,9614,e496ead6b11f1578c6ed470074ee6376f6cbf538
 docs/LANDING-CRAWL.md,docs,33271,50ca585146706933f627f0bc422e87a85396807d
 docs/LANGUAGE-CHECKERS.md,docs,11548,c81f5f24061addfc8fdcf7ff295b6a62ad6f116c
 docs/LEADS-LOOK.md,docs,11712,b8848ab25403b5c98b94b4bd2a2da0ecd3b6d660
-docs/LIGHT-IN-SHADE.md,docs,11959,8d3bd44e5a03f6b42f6f9d494385f5d092e75911
-docs/LIGHT.md,docs,14145,e9807055badcc019d27c83a8d4b87a03a87318a6
+docs/LIGHT-IN-SHADE.md,docs,13569,14fa40ef304c016a085dc958a2ec3d4fd190dab6
+docs/LIGHT.md,docs,14930,0ca938bdb447dcc2c59c569903471208e9f98a19
 docs/LISUNA-BODY-MEMORY.md,docs,11046,aaf44fb47cea2f2bed3250c4fc564a5efa28a5fa
 docs/LISUNA-BODY.md,docs,6518,8ca1f5aee6b54c534ce5b32740bc50e95a25ae23
 docs/LISUNA-DAYS.md,docs,35790,9afc4b64f2f6954bf1e305e9e1f3cebc631dc945
@@ -342,7 +342,7 @@ docs/scripts/open/feet-to-the-sea/Esmaru_Feet_to_the_Sea_Playable_Scene_and_Voic
 docs/scripts/open/feet-to-the-sea/README.md,docs/scripts,2123,4e901b5aced46cf3e3af7cf7e29f11bdd2ebf900
 docs/scripts/open/feet-to-the-sea/dialogue.md,docs/scripts,7783,72f982d2e3aa3fa864899e24525ce169600d0d3a
 docs/scripts/open/feet-to-the-sea/elevenlabs.md,docs/scripts,20027,e3009bd3ecbe07b3c1c11c8b29bbc7ee59b9065c
-docs/unfinished-work.md,docs,28187,1cd878eb725291fa6f346b2e49401e0e5757a0e0
+docs/unfinished-work.md,docs,28229,0247a20bcda5c2e434b86759484df7b5c1a9affc
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
 game/audio/READ-ME.txt,game/audio,680,71571d15471c92dc8662b088adc783691a3705e8
 game/audio/amb/MANIFEST.json,game/audio/amb,17279,48549f1831865352721cb38a1ab4a3ccdf040efb
@@ -1136,7 +1136,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,13351473,e259421094d6a950b188c6982546e723241aafd3
+game/hollow-hearth.js,game,13351853,17b5067a99935fa25d81295351a5e77c35fa56b5
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -2468,7 +2468,7 @@ source/main/055zzzzzu-only-words.js,source/main,28520,50dbcf097059254e50e238f45f
 source/main/055zzzzzv-clear-of-the-roots.js,source/main,3957,044904a8e6c2bb470ff55912afd3153844ba28e5
 source/main/055zzzzzw-on-the-ground.js,source/main,60546,e619457417150751abbc04270b09399add3f5b53
 source/main/055zzzzzx-spine-scratches.js,source/main,8124,da398e519f01cd8b1938ec80da88d1f23fc82bc4
-source/main/055zzzzzy-true-light.js,source/main,20416,76b7acd412e53f3a26c983aa5804b8d91df6226f
+source/main/055zzzzzy-true-light.js,source/main,21297,5b1cb3a24afaf42aa836969670eeccd2a53ee6b8
 source/main/055zzzzzz-himal.js,source/main,50409,40bedc2ea40496f9ee1d8f3100a455982b2db6c3
 source/main/055zzzzzz1-stride.js,source/main,80396,e34b803773a951ee3cde2851df8da5184dca62bf
 source/main/055zzzzzz2-cloth-on-legs.js,source/main,8473,554e859e0a18c1b9c70eef8114e74344991d96e1
@@ -2506,7 +2506,7 @@ source/main/055zzzzzzv-words.js,source/main,6082,57ca5679c4625c560cfd36f5bd88125
 source/main/055zzzzzzw-sward.js,source/main,9841,4bf87e8b6533125144de22a8174c8f0e7137a538
 source/main/055zzzzzzx-last-voice.js,source/main,7386,2c7c034371cde9c4da01a8bc66395dcdb6b157d5
 source/main/056-close-and-service-worker.js,source/main,1176,03b7836807b9ba8234001f2c1dd604fafbb1dbe0
-source/main/INDEX.md,source/main,148577,7207c8cd541e1ffdcd6b87cb301ab90a372af10a
+source/main/INDEX.md,source/main,148577,bb83561d87f3def05a4846407c40b40abd1706e1
 source/models/craft/shepherd-pole.glb,source/models,4269908,03095c0b2ea4c6cf3531f8e5b9c970258376e656
 source/neighbourhood-stories.js,source,7641,45c19f35ac162149b3a17f49a7a223f733d09175
 source/plant-life.js,source,25880,7f8da1abf1607c8b484f07d8ee80322c8f18bdad

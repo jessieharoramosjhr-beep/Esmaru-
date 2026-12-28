@@ -29,22 +29,45 @@ const TLIGHT16 = (() => {
   const cl = (v, a, b) => v < a ? a : v > b ? b : v;
   function ground() {
     for (let i = 0; i < X * Z; i++) { const h = terrainHeights[i]; O[i] = G[i] = h > SEA && h < SY ? h + 1 : SEA + .88; }
-    const disc = (x0, z0, r, h) => { for (let z = Math.max(0, Math.floor(z0 - r)); z <= Math.min(Z - 1, z0 + r); z++) for (let x = Math.max(0, Math.floor(x0 - r)); x <= Math.min(X - 1, x0 + r); x++) { const d = Math.hypot(x + .5 - x0, z + .5 - z0); if (d > r) continue; const y = h - 1.4 * (d / r) * (d / r), i = x + z * X; if (y > O[i]) O[i] = y; } };
+    const disc = (x0, z0, r, h) => { for (let z = Math.max(0, Math.floor(z0 - r)); z <= Math.min(Z - 1, z0 + r); z++) for (let x = Math.max(0, Math.floor(x0 - r)); x <= Math.min(X - 1, x0 + r); x++) { const dx = x + .5 - x0, dz = z + .5 - z0, d2 = dx * dx + dz * dz; if (d2 > r * r) continue; const y = h - 1.4 * d2 / (r * r), i = x + z * X; if (y > O[i]) O[i] = y; } };
     try { for (const h of HH.light16.homes()) disc(h.x, h.z, 5.1, h.g + (h.open ? 3.2 : 5.9)); } catch (_) {}
     try { for (const l of lots) if (l.state === 'done') { const W = l.rot & 1 ? l.D : l.W, D = l.rot & 1 ? l.W : l.D; for (let z = Math.max(0, l.z); z < Math.min(Z, l.z + D); z++) for (let x = Math.max(0, l.x); x < Math.min(X, l.x + W); x++) O[x + z * X] = Math.max(O[x + z * X], l.y + 6); } } catch (_) {}
     for (const t of treeCanopies) { if (t.felled || t._fell) continue; const h = treeTall(t); if (h > 1) disc(t.x, t.z, t.pine ? 1.9 : 2.4, t.y + h + .6); }
     /* what grows keeps the sky off the ground under it: most under a crown, some beside a bush. No plant stands on evenly lit ground */
-    CV.fill(0); const veil = (x0, z0, r, k) => { for (let z = Math.max(0, Math.floor(z0 - r)); z <= Math.min(Z - 1, z0 + r); z++) for (let x = Math.max(0, Math.floor(x0 - r)); x <= Math.min(X - 1, x0 + r); x++) { const d = Math.hypot(x + .5 - x0, z + .5 - z0) / r; if (d < 1) { const i = x + z * X; CV[i] = 1 - (1 - CV[i]) * (1 - k * (1 - d * d)); } } };
+    CV.fill(0); const veil = (x0, z0, r, k) => { for (let z = Math.max(0, Math.floor(z0 - r)); z <= Math.min(Z - 1, z0 + r); z++) for (let x = Math.max(0, Math.floor(x0 - r)); x <= Math.min(X - 1, x0 + r); x++) { const dx = x + .5 - x0, dz = z + .5 - z0, d2 = (dx * dx + dz * dz) / (r * r); if (d2 < 1) { const i = x + z * X; CV[i] = 1 - (1 - CV[i]) * (1 - k * (1 - d2)); } } };
     for (const t of treeCanopies) if (!t.felled && !t._fell && treeTall(t) > 1) veil(t.x, t.z, t.pine ? 2.6 : 3.4, .42);
     try { for (const f of F119.plan || []) { const k = VEIL[f.kind]; if (k) veil(f.x, f.z, k[0] * (f.s || 1) + .55, k[1]); } } catch (_) {}
     rowV = 0;
   }
   const VEIL = { bracken: [.9, .34], cardon: [1.2, .5], tabaiba: [.8, .38], rushb: [.6, .34], rush: [.6, .34], sabina: [1.4, .45], heath: [1, .4], shrub: [.7, .34], tajinaste: [.6, .3], mocan: [.8, .4], vine: [.8, .3], palm: [1.2, .3] };
   /* open sky: the height of the skyline in eight directions, at 2, 5, 11 and 24 m */
-  const DIR = [[1, 0], [.707, .707], [0, 1], [-.707, .707], [-1, 0], [-.707, -.707], [0, -1], [.707, -.707]], RAD = [2, 5, 11, 24];
+  // Round the 32 skyline offsets once. The diagonals sample the same grid cells as .707 times
+  // the radius. Inside the 24 m border none of these addresses can fall outside the island.
+  const DIR = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+  const RAD = [2, 5, 11, 24], AX = new Int8Array(32), AZ = new Int8Array(32), STEP = new Int32Array(32);
+  for (let k = 0; k < 8; k++) for (let j = 0; j < 4; j++) {
+    const p = k * 4 + j, d = k & 1 ? Math.round(.707 * RAD[j]) : RAD[j];
+    AX[p] = DIR[k][0] * d; AZ[p] = DIR[k][1] * d; STEP[p] = AX[p] + AZ[p] * X;
+  }
   function views(rows) { const z1 = Math.min(Z, rowV + rows);
     for (let z = rowV; z < z1; z++) for (let x = 0; x < X; x++) { const i = x + z * X, y = G[i] + .4; let s = 0;
-      for (let k = 0; k < 8; k++) { let t = 0; for (let j = 0; j < 4; j++) { const r = RAD[j], a = Math.round(x + DIR[k][0] * r), b = Math.round(z + DIR[k][1] * r); if (a < 0 || b < 0 || a >= X || b >= Z) break; const q = (G[a + b * X] - y) / r; if (q > t) t = q; } s += 1 / (1 + t * t); }
+      if (x >= 24 && z >= 24 && x < X - 24 && z < Z - 24) {
+        for (let p = 0; p < 32; p += 4) {
+          const t = Math.max(0, (G[i + STEP[p]] - y) / 2, (G[i + STEP[p + 1]] - y) / 5,
+            (G[i + STEP[p + 2]] - y) / 11, (G[i + STEP[p + 3]] - y) / 24);
+          s += 1 / (1 + t * t);
+        }
+      } else {
+        for (let p = 0; p < 32; p += 4) {
+          let t = 0;
+          for (let j = 0; j < 4; j++) {
+            const a = x + AX[p + j], b = z + AZ[p + j];
+            if (a < 0 || b < 0 || a >= X || b >= Z) break;
+            t = Math.max(t, (G[i + STEP[p + j]] - y) / RAD[j]);
+          }
+          s += 1 / (1 + t * t);
+        }
+      }
       const o = i * 4; FAR[o + 2] = Math.round(255 * (.30 + .70 * s / 8) * (1 - CV[i])); FAR[o + 3] = Math.round(cl(G[i] / SY, 0, 1) * 255); }
     rowV = z1; if (rowV >= Z) dirty = true; }
   /* one sweep of the light over the island, starting on the side it comes from. S: how high the shadow stands here, thrown by everything upstream */

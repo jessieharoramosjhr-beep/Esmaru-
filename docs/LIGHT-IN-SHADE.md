@@ -146,3 +146,5 @@ The live tool placed Mateo, Lisuna and Mira Vale in the same frame. They use the
 **2026-12-28 05:05 UTC** · gameplay/light-53 from eaefbb6 · Build, shader and group shots done. Mesa run after a SwiftShader timeout. Running shade since 04:59:26 UTC. Next, skin.
 
 **2026-12-28 05:06 UTC** · gameplay/light-53 from f7724f2 · Build, shader and group shots done. Mesa run after a SwiftShader timeout. Unsuccessful shade. Running skin since 05:05:53 UTC. Next, fire.
+
+**2026-12-28 05:08 UTC** · gameplay/light-53 from 94dcd93 · Shade matched 97.3% and 97.9%, but 10.77 ms exceeded 6 ms. Precomputed skyline samples and simplified canopy distances. Three synthetic comparisons byte-identical, build and syntax pass. Skin running, retry shade after the suite.
