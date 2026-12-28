@@ -78,6 +78,8 @@ Each system shows in all four of these:
   - grief and loss carry weight.
 
 ## 5. Performance: Jessie's frame rules, always
+- **Before you write anything that runs in play, read [Performance mistakes we made](docs/PERFORMANCE-MISTAKES.md)** and answer its ten questions. **Each performance bug you fix goes in there the same hour,** with how to prevent it
+  (Jessie, 28 Dec 2026: "As you fix performance bugs write notes for the agents on how to prevent these mistakes again"). How the parts work: [PERFORMANCE.md](docs/PERFORMANCE.md).
 - **Resolution:** pixel ratio capped (1.5 on iOS); the dynamic resolution scaler from `055zzc` stays on.
 - **No allocations in loops:** nothing new per frame (objects, arrays, vectors, particles). Use pools and typed arrays.
 - **Culling:** skip work for anything off screen or out of range: drawing, collisions and AI.
