@@ -1,6 +1,6 @@
 # The Eagle Eye: slowed world, clues you can hear, scent you can see
 
-Plan and task handoff. Written 28 December 2026, task 63 in [the tracker](unfinished-work.md). **A plan only. Nothing is built, and nobody starts until Jessie says so** (Jessie, 28 Dec: "Ok now that we have a plan make a doc and put it in tracker don't start tho").
+Plan and task handoff. Written 28 December 2026, task 63 in [the tracker](unfinished-work.md). **Started 28 December on Jessie's yes** (it had been held: "Ok now that we have a plan make a doc and put it in tracker don't start tho"). What is built so far is in section 7.
 
 **[J]** Jessie's words or decision. **[P]** proposed by Claude, not confirmed by Jessie. **[S, by search]** sourced, read in the search engine's summary of the page and not on the page itself. **[G]** a game inference. **[code]** read in the code on 28 December.
 
@@ -10,6 +10,8 @@ Plan and task handoff. Written 28 December 2026, task 63 in [the tracker](unfini
 - [J] On being told what Battle Focus is (the world slowed to a third, a heartbeat, marking targets with the bow): "That is supposed to be the eagle eye lol". Read as: **they are one power, the Eagle Eye. Battle Focus stops being a separate thing.**
 - [J] "Add the enemies hearts, brains, weak spots that the player can aim at and hit, hitting it can bring the eagle eye up"
 - [J] "Also the Shepards pole and the knifes and stuff like that should also have that aim where they could hair those spots" (read as "hit those spots")
+- [J] "I want the Shepards pole to have different buttons for hitting, stabbing, and jumping, also I want their to be weak spots that would just knock them out or slow them down but not kill them, if you hit those you won't get penalized for killing enemies"
+- [J] To the pole's buttons, the stopping spots and the three rules below: "Yes and also obviously hitting x in those knock out spots could still kill them"
 - [J] On when: "Ok let's discuss the eagle eye then you can begin". Read as: settle this plan first, then build it, before the caves of task 60.
 
 ## 2. What is there today [code]
@@ -109,6 +111,14 @@ Plan and task handoff. Written 28 December 2026, task 63 in [the tracker](unfini
 | Knife | Heart, throat, belly, thigh, but only up close: after a dodge, in a hold, or from behind. |
 | Axe, club, stone, fists | Head, hand, knee. |
 
+- **The pole's buttons** [J asked for three, and said yes to these]: **RT** hits with the shaft, **X** stabs with the point, **A** jumps, or crosses a gap with the pole as it does now. X is the kick without the pole, so there is no kick while it is in hand. The button is the choice between sparing and killing.
+- **Spots that stop and do not kill** [J asked, and said yes to these]: the jaw knocks out; the pit of the stomach winds and doubles them over; the weapon hand drops the weapon; the knee or thigh makes them fall, or limp and unable to chase. With the Eye open these glow softly and steadily, with no beat. Only what kills beats.
+- **The point is a point wherever it lands** [J]: X, or any blade or arrow, on a stopping spot can still kill, mostly by bleeding.
+- **No penalty for killing** when somebody is only stopped [J]. With it [J said yes]:
+  1. They wake and remember (`027`, grudges). Some come back angry, some remember that they were let live.
+  2. A strong hit to the head (RT held) can still kill. A quick one knocks out.
+  3. Attacking somebody peaceful is still a crime if it is seen, even if they live. Defending yourself is not.
+  4. Somebody left lying whom a Pale One or the tide then finds is not counted as your kill. People who saw you leave them there remember.
 - **Aiming a blow.** Locked on, a small move of the right stick chooses high, middle or low, and with the Eye open the exact spot. The blow, the arm and the wound all go there. With no aim given, blows land as they do now. The right stick turns the camera and R3 changes target today, so this has to be tried on the pad.
 - **It must be earned.** A raised guard covers head and chest, thick hide or iron turns a weak blow, ribs can stop a knife, and people move. Openings come after they strike, miss, stumble or tire.
 - **Bringing the Eye up.** A clean hit on a weak spot fills the focus. In a fight it also opens the Eye by itself for about two seconds, free, so one good hit sets up the next. It cannot chain for ever: the same person gives it once every few seconds.
@@ -144,4 +154,7 @@ Plan and task handoff. Written 28 December 2026, task 63 in [the tracker](unfini
 5. ~~After the caves of task 60, or before them?~~ Before them, as Claude reads "Ok let's discuss the eagle eye then you can begin".
 6. Does a clean hit open the Eye by itself for a moment, or only fill it? Claude's pick: both.
 
-Claude's picks for the rest, told to Jessie on 28 December and not answered yet: 1, half when calm and a third in a fight; 2, about 70%, chosen from a clip; 4, yes. Also: the calm Eye should last longer than now (about 14 s at the start), because at half speed 8 s shows only 4 s of what happens.
+**Settled 28 December.** Jessie was told Claude's picks and answered "Yes": 1, half when calm and a third in a fight; 2, about 70%, and Jessie hears a clip of several speeds first; 3, Lisuna gets the weak spots with her pole and bone knife, not the volley; 4, yes; 5, before the caves; 6, both. The calm Eye lasts longer than now (about 14 s at the start), because at half speed 8 s shows only 4 s of what happens.
+
+## 7. What is built
+Nothing yet. First: a clip of slowed wind, one voice and one pair of feet, for Jessie to choose the speed of speech.
