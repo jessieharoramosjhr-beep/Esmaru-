@@ -83,7 +83,7 @@ Plan and task handoff. Written 28 December 2026, task 61 in [the tracker](unfini
 
 ## 5. How it would be built, in order
 1. **Look up the gaps** in section 3 and write them here.
-2. **One Eye.** Battle Focus (`010`) and the Eagle Eye (`055zjx`) share one switch, one store and one meter on screen. V opens both today.
+2. **One Eye.** Battle Focus (`010`) and the Eagle Eye (`055zjx`) share one switch, one store and one meter on screen. On a keyboard V opens Battle Focus in the main game and her own Eye in Lisuna's days; it would open the one Eye everywhere.
 3. **One slow clock.** `VB.slow` in the main frame (`001`) already slows the world. Battle Focus and the killcam write it, and `008` and `010` set it to 0, so it needs one owner that picks the slowest. Lisuna's days run their own frame (`lisunaOpening.poll` in `055zzz4`) and never see it: her Eye needs the same thing there.
 4. **One slow place for sound.** Sounds start in about 25 modules, as recordings in memory, as `<audio>` players, and as notes made on the spot. Recordings and players can have their speed changed while they play; notes already set out in time cannot, so they are dulled and faded instead. Browser speech cannot change speed once it has begun. The module that already sees everything that goes to `master` (`055zzzzzzz3-place-sound.js`) is where this belongs. **This is the hard part.** Try it first on wind, one voice and one pair of feet.
 5. **Voices and footsteps.** Clues picked four times a second from what the Eye already marks. Send Jessie a clip.
