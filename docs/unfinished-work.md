@@ -73,7 +73,7 @@
 | 22 | [Village and beach props][cast] | Replace oversized crates and the pale cube near the well. Check scale against the new models. |
 | 25 | [Remaining villagers][cast] | Plan Amara, Kellan, Bram, Nessa and Tobin individually. Check Willa and Soren’s pending face reviews and remaining fitted clothing. |
 | 45 | The watch at the landing (Days 7): Tavi and Hesa, branches C1–C6 | Waits for Jessie to read the trade script before building. |
-| 56 | [Movie mode: watch Lisuna’s act as a film](MOVIE-MODE.md) | **Concept only, do not build yet.** Jessie, 28 Dec: "I just want you to start planning the concept, I don't want you necessarily to start working on it yet", "but do put it on the tracker just in case." The research on The Quarry and the plan are written. Jessie agreed to the four decisions in section 7 on 28 Dec. Next: nothing until Jessie says to build; then list every choice in the act. Building waits for Jessie’s word, and is planned after LIGHT and the fights. |
+| 56 | [Movie mode: watch Lisuna’s act as a film](MOVIE-MODE.md) | **Concept only, do not build yet.** Jessie, 28 Dec: "I just want you to start planning the concept, I don't want you necessarily to start working on it yet", "but do put it on the tracker just in case." The research on The Quarry and the plan are written. Decided 28 Dec: "I want it to be so that the player can watch it fully without having to touch anything" (section 7). Next: nothing until Jessie says to build; then list every choice in the act. Building waits for Jessie’s word, and is planned after LIGHT and the fights. |
 
 ## Other follow-ups
 

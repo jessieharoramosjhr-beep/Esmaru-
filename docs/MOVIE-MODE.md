@@ -81,8 +81,8 @@ Much of the coverage is from April 2022, before release. **[G]** marks our own r
 | Traits for nine characters | One person, Lisuna, so the traits are hers. Three settings each, the middle one a mix |
 | A clumsy character fails and the film goes on | Not here yet: several failures in her act stop at "Mission failed". So her traits cover choices, not skill, until a failure leads somewhere |
 | Everyone Lives, Everyone Dies | Doesn't fit: her act turns on what she tells and who she trusts |
-| All choices removed | The main complaint. **Watch, but you choose** comes first (decided) |
-| Opens after one finish | Only "Just watch" waits for one playthrough (decided) |
+| All choices removed | The same: the whole act plays with nothing touched (decided). Choosing along the way is an extra |
+| Opens after one finish | Open from the start |
 
 ## 5. The concept [G]
 
@@ -92,13 +92,19 @@ to start working on it yet."
 **What it is.** Lisuna's act, from the birthday supper to the third night, playing itself as a film. Not the open island and not
 Mateo's game: gathering, building and surviving don't make a film.
 
-**Two ways to watch**
-1. **Watch, but you choose.** Built first, and open from the start. She walks, hides and fights by herself. The film waits at each decision, as plain words in the
-   bottom right corner.
-2. **Just watch.** Opens after the act has been played once. You set who she is first, and she decides from that.
+**It plays from start to end with nothing touched** (Jessie, 28 Dec: "I want it to be so that the player can watch it fully without
+having to touch anything"). After Play:
+- Every page turns by itself, every choice is made by Lisuna, and every hold, hand movement, walk and fight is done by her.
+- Each chapter runs into the next, with no menu between them.
+- Nothing waits for a button, ever. If something goes wrong (she is stuck, a line has no recording), the film moves on by itself.
+- Pause, chapters and taking over are there for whoever wants them. Nobody needs them.
 
-**Who she is.** Three questions before "Just watch" starts, or "Surprise me". They must not give the story away, so the first is
-reworded: "Does she tell, or keep it?" says there is a secret. The wording below is a draft until every choice is listed. Each one answers choices that are already in the act:
+**The extra: "Watch, but you choose".** The same film, turned on by choice, that waits at the big decisions. Built after the
+main one.
+
+**Who she is.** Three questions decide how she chooses. They are optional: Play without them and she chooses as she would by
+herself. They must not give the story away. The wording below is a draft until every choice is listed. Each one answers choices
+that are already in the act:
 
 | Question | Choices it answers today |
 |---|---|
@@ -127,7 +133,7 @@ Each has three settings, as in The Quarry: one way, the other, or a mix. Choices
 - The film never holds anything the game doesn't have.
 
 **What it can lose.** Moments built on the player's own hands are weaker when watched, above all offering the arm at the
-bite. So in "Watch, but you choose" the player still holds the button. Only in "Just watch" does she do it alone (decided).
+bite. The film has to carry that one with her face, her breath and the time it takes, because no hand is on the button.
 
 **What it is also good for.** People who can't use a controller, and Jessie looking over the whole act without playing it.
 
@@ -141,24 +147,26 @@ player steers bend by bend and is not good enough to film. The route code says n
 1. After **LIGHT** and the fights: a film has nothing to do but be looked at. Suggested to Jessie on 28 Dec, before the film too:
    failures in her act that lead somewhere instead of stopping at "Mission failed". It helps the normal game either way.
 2. List every choice in the act, with the rule that answers it. Then check that the three questions cover them.
-3. One chapter as a test: "A Light to Come Home To", two walks with planned shots and no fight. Jessie watches it and
-   decides whether to go on.
-4. The settings: walk by itself, scenes that go on by themselves, the holds and hands.
+3. One chapter as a test: "A Light to Come Home To", two walks with planned shots and no fight, started once and watched to its
+   end with nothing touched. Jessie decides whether to go on.
+4. The parts that play themselves: walking, pages, holds and hands, each also a setting for the normal game.
 5. The other walks and the shortened afternoons.
 6. The crawl, the ambush and the Pale One.
-7. "Just watch", with the three questions.
+7. The whole act in one sitting. The test: press Play, touch nothing, and it reaches the end, on several islands.
+8. The extra: "Watch, but you choose".
 
 ## 7. Decided
 
-Jessie, 28 Dec, to the four answers Claude suggested: "I agree with all four, add them to the plan".
+**The film can be watched from start to end without touching anything.** Jessie, 28 Dec: "I want it to be so that the player can
+watch it fully without having to touch anything". This came after the four answers below and leads over them.
 
-1. **"Watch, but you choose" comes first.** Without the choices it is only a long cutscene.
-2. **It is open from the start.** Locking it would shut out people who can't use a controller. "Just watch" opens after one
-   playthrough.
-3. **The three questions about Lisuna stay, reworded** so they give nothing away. Every choice in the act is listed first, to
-   check that three are enough.
-4. **The player still holds the button when she offers her arm at the bite.** Only in "Just watch" does she do it alone.
-   - [G] Still open: this clashes a little with 2, for somebody who can't hold a button. Proposed: the hold is on by default, and the
-     setting that does holds for you (section 6, step 4) covers it.
+The four answers, from earlier the same day ("I agree with all four, add them to the plan"), and what is left of them:
 
-Agreeing to these is not a go-ahead to build: that still waits for Jessie's word.
+| Answer | Now |
+|---|---|
+| "Watch, but you choose" comes first | **Changed.** The hands-off film comes first. That one is an extra, later |
+| Open from the start; "Just watch" after one playthrough | **Changed [G].** Open from the start. A lock would mean playing the act before you can watch it |
+| Three questions about Lisuna, reworded, once every choice is listed | Stands, but optional |
+| The player holds the button at the bite | **Changed.** She offers her arm by herself. The hold stays in the normal game and may stay in the extra |
+
+None of this is a go-ahead to build: that still waits for Jessie's word.
