@@ -468,13 +468,11 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
     const dist = Math.hypot(x - camEx, z - camEz), q0 = (S.quality ?? 1) === 0 || !!window.EsmaruPerf131?.enabled(); st.dist = dist;
     const cine = !!(opts.cine69 || opts.viewmodel63); let lod = dist > (q0 ? 18 : 34) ? 2 : (st.tier || 0) >= 1 || dist > (q0 ? 10 : 16) ? 1 : 0; if (cine) lod = 0;
     const lap = typeof SUPPERMAT16 !== 'undefined' ? SUPPERMAT16.lap(dn, B) : null; st.sat16 = !!lap;   /* sitting on the ground (055zzzzzw): a skirt goes by thighs that are swung but not twisted, and what is long goes into the ground instead of standing up on it */
-    /* every other picture for whoever is far down the list; on a phone or a Chromebook also for whoever sits on the ground: what lies over their legs hardly moves, and the six at the birthday table cost 5.3 of the
-       27.7 thousandths of a second of a picture (28 Dec 2026, docs/PERFORMANCE.md). 032 takes one longer step then, not two */
-    const half = (!cine && (st.tier || 0) >= 2 || !!lap && S.phone1202 === true && api.sitHalf !== false) && (ISW117.frame & 1) === (st.uid & 1); st.ground = lap ? y - .9 : y; st.seen = t0;
+    const half = !cine && (st.tier || 0) >= 2 && (ISW117.frame & 1) === (st.uid & 1); st.ground = lap ? y - .9 : y; st.seen = t0;
     if ((st.f !== ISW117.frame && !half) || t0 - (st.tStep || 0) > 55) {
       const dt = st.tStep ? Math.min(.6, (t0 - st.tStep) / 1000) : 1 / 60; st.tStep = t0; st.f = ISW117.frame; const ts = performance.now(); try { isw118Gather(st, Number(dn.uid), x, z); const all = st.pieces; st.pieces = st.sim16; { const M = people.get(dn), w = M ? Math.max(M.wet, M.rain * .9) : 0; for (const pc of all) { carry(pc, B); if (pc.dp16) pc.damp = pc.dp16 * (1 - .035 * w); } } try { isw117Step(st, B, dt, lod, null); } finally { st.pieces = all; const sc = Math.hypot(B[0], B[1], B[2]) || 1; for (const pc of all) { carry(pc, B); follow(pc, lap || B, sc, lod >= 2 || !st.init && !lap, lap ? y + .022 : undefined); } } st.dt16 = dt; } catch (err) { ISW117.stat.err = String(err && err.message || err); return; }
       ISW117.stat.simMs = (ISW117.stat.simMs || 0) + performance.now() - ts; ISW117.stat.steps = (ISW117.stat.steps || 0) + 1; if (!st.init) { for (const pc of st.pieces) isw117Orient(pc, B); st.init = true; }
-    } else if (lap && st.f !== ISW117.frame) for (const pc of st.pieces) carry(pc, B);   /* in the picture between two steps, what lies on shoulders and arms still goes with them */
+    }
     let ours = 0, theirs = 0; for (const pc of st.pieces) if (takes(pc)) ours++; else theirs++;
     if (theirs) old(st, look, dn, age, x, z, L, B, dist, q0, lod);
     if (ours) try { if (!pieces(st, look, dn, age, x, y, z, L, B, dist, cine, opts)) { api.on = false; } } catch (e) { api.err = String(e && e.stack || e).slice(0, 500); api.on = false; api.unbind(); }

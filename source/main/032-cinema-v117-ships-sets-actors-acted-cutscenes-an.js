@@ -421,7 +421,7 @@ function isw117Step(st, B, dt, lod, ent) {
   st.k0 = P.k0;
   const g = -9.81, air = [0, 0, 0];
   /* one fixed step per 60th of a second, two at most: a slow frame is spread over a longer step, never piled up */
-  let steps = dt > (st.sat16 && S.phone1202 === true ? 1 / 27 : 1 / 45) ? 2 : 1; if (lod >= 2) steps = 0; const h = Math.max(1 / 90, Math.min(1 / 30, dt / Math.max(1, steps)));
+  let steps = dt > 1 / 45 ? 2 : 1; if (lod >= 2) steps = 0; const h = Math.max(1 / 90, Math.min(1 / 30, dt / Math.max(1, steps)));
   const pin = [0, 0, 0], ground = st.ground;
   /* a teleport, a cut or a long absence: start again from the rest drape on the current pose */
   let jump = !st.init; if (!jump && st.last) { isw117Xf(B, 0, 0, 0, 0, pin); if (Math.hypot(pin[0] - st.last[0], pin[1] - st.last[1], pin[2] - st.last[2]) > .9 * sc || dt > .5 && !st.sat16) jump = true; } /* someone sitting still (055zzzzzw) has gone nowhere in a slow frame */
