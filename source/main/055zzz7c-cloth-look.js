@@ -150,7 +150,7 @@ ${der ? ` vec2 mx=dFdx(m),my=dFdy(m);px=clamp(sqrt(max(dot(mx,mx),dot(my,my))),.
     const G = gpu(f, ix); G.per = seg * 6; G.count = n; G.pv = (seg + 1) * 2; return G;
   }
   let SH = null;
-  const shapes = () => SH || (SH = { near: sheet(132, 34, 2), mid: sheet(66, 17, 1), far: sheet(26, 8, 0), bit: sheet(10, 12, 2), bitFar: sheet(4, 6, 0), stem: stems(640, 7), stemMid: stems(260, 3) });
+  const shapes = () => SH || (SH = { near: sheet(132, 34, 2), mid: sheet(66, 17, 1), far: sheet(26, 8, 0), bit: sheet(10, 12, 2), bitFar: sheet(4, 6, 0), stem: stems(640, 7), stemLean: stems(640, 4), stemMid: stems(260, 3) });
 
   /* ---------- 3. the program: a smooth surface through the particles, with folds, lips and stems ---------- */
   const VS = shadow => `precision highp float;
@@ -440,7 +440,8 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
     let M = people.get(dn); if (!M) { M = { n: 0, wet: 0, dirt: 0, blood: 0, rain: 0 }; people.set(dn, M); }
     if ((M.n++ & 15) === 0) { M.wet = read(HU.prog, 'uBathWet'); M.dirt = read(HU.prog, 'uDirt'); M.blood = read(HU.prog, 'uBlood'); }
     M.rain = cl(M.rain + (typeof WX !== 'undefined' && WX && WX.r > .25 && !(L && L.vp === mIn) ? .004 : -.0009), 0, 1); const wet = Math.max(M.wet, M.rain * .9);
-    const lo = low(), lod = cine ? 0 : dist > (lo ? 9 : 17) ? 2 : dist > (lo ? 1.6 : 5.2) || (st.tier || 0) > 0 && dist > 2.4 ? 1 : 0; st.lod16 = lod;
+    const Z = HH.bySize16, pz = Z && Z.on ? Z.point(vp, dist) : 0, lo = low(), lod = cine && !pz ? 0 : dist > (lo ? 9 : 17) ? 2 : (pz ? pz > Z.cloth : dist > (lo ? 1.6 : 5.2)) || (st.tier || 0) > 0 && dist > 2.4 ? 1 : 0; st.lod16 = lod;
+    const lean = lod === 1 && pz > 0 && pz < Z.stems;   /* on a phone, in between: as many stems as close by, each bent in fewer places */
     LS._pr = pr; gl.useProgram(pr.p); gl.uniformMatrix4fv(u.uVP, false, vp); gl.uniform3f(u.uCam, camEx, camEy, camEz); LS.lamp(u, L); gl.uniform4f(u.uKb, wet, M.dirt, M.blood, y); gl.uniform1f(u.uKa, L.a ?? 1);
     const px = 2 / (Math.hypot(vp[1], vp[5], vp[9]) * (gl.drawingBufferHeight || 720)), bl = gl.isEnabled(gl.BLEND), cull = gl.isEnabled(gl.CULL_FACE), eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING); if (!bl) gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); if (cull) gl.disable(gl.CULL_FACE);
     api.bind(pr); enableAttrs(a.aA, a.aB);
@@ -451,7 +452,7 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
       try { isw117Uniforms(pr, pc, look, dn, age); if (u.uJb && pc.g16) gl.uniform3f(u.uJb, pc.g16.top, pc.g16.end - pc.g16.top, d.u[1]); } catch (_) {}
       gl.uniform4f(u.uJg, pc.C, pc.r16, pc.closed ? 1 : 0, 0); f4(u.uJs, d.s); gl.uniform4f(u.uJu, d.u[0], d.u[1], d.u[2], pc.flip); f4(u.uJf, d.f); f4(u.uJe, d.e); gl.uniform4f(u.uJx, d.x[0], d.x[1], d.x[2], px); gl.uniform4f(u.uJk, d.kind, d.inn, pc.kind === 'skirt' && look.L && look.L.cord ? 2 : 0, d.band); f4(u.uKl, d.look); gl.uniform3fv(u.uK0, d.c0); gl.uniform3fv(u.uK1, d.c1); gl.uniform3fv(u.uK2, d.c2); gl.uniform3fv(u.uKi, d.ci);
       const G = d.small ? lod ? S3.bitFar : S3.bit : lod === 0 ? S3.near : lod === 1 ? S3.mid : S3.far; put(G, a); gl.drawElements(gl.TRIANGLES, G.n, gl.UNSIGNED_SHORT, 0); count(G.n, G.nv);
-      if (lod < 2) for (const q of d.sets) { const T = lod ? S3.stemMid : S3.stem, n = Math.floor(T.count * q.n), from = Math.floor(T.count * (q.from || 0)); put(T, a); gl.uniform4f(u.uJg, pc.C, pc.r16, pc.closed ? 1 : 0, 1); gl.uniform4f(u.uJk, q.kind, q.kind, 1, 0); f4(u.uJt, q.t); gl.uniform4f(u.uJw, q.w[0] * (lod ? 1.7 : 1), q.w[1], q.w[2], q.w[3]);
+      if (lod < 2) for (const q of d.sets) { const T = lean ? S3.stemLean : lod ? S3.stemMid : S3.stem, n = Math.floor(T.count * q.n), from = Math.floor(T.count * (q.from || 0)); put(T, a); gl.uniform4f(u.uJg, pc.C, pc.r16, pc.closed ? 1 : 0, 1); gl.uniform4f(u.uJk, q.kind, q.kind, 1, 0); f4(u.uJt, q.t); gl.uniform4f(u.uJw, q.w[0] * (lod && !lean ? 1.7 : 1), q.w[1], q.w[2], q.w[3]);
         gl.drawElements(gl.TRIANGLES, n * T.per, gl.UNSIGNED_SHORT, from * T.per * 2); count(n * T.per, n * T.pv); }
     }
     api.unbind(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb); if (cull) gl.enable(gl.CULL_FACE); if (!bl) gl.disable(gl.BLEND); return true;

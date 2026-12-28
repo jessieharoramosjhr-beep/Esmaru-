@@ -2,7 +2,8 @@
 /* 15 Dec 2026. Jessie's frame rules, applied together (owner claude):
    1. Pixel ratio is capped (1.5 on iPhone and iPad, 2 elsewhere) and a dynamic resolution scaler lowers the render
       resolution as soon as the frame rate holds under 50 fps, and raises it again when frames are quick. Resolution goes
-      first; the older detail governor (DR levels) only steps in once the resolution is at its floor.
+      first; the older detail governor (DR levels) only steps in once the resolution is at its floor. If the lowest
+      resolution is still too slow, the full one is tried again for a moment, and stays if it is no slower (28 Dec 2026).
    2. Phones aim for 60 fps. Only when the lowest resolution still cannot hold 40 fps do they fall back to the steady
       30 fps pacing of v1.3.1, and they try 60 again later.
    3. People and animals think on a fixed step: 30 Hz near and on screen, 10 Hz off screen or past 40 m, 4 Hz past 80 m.
@@ -69,21 +70,42 @@
   if (window.EsmaruPerf131) { const acc0 = EsmaruPerf131.acceptFrame;
     EsmaruPerf131.acceptFrame = function (ts) { if (on() && phone() && !Z.pace30) return true; return acc0.call(this, ts); }; }
 
+  /* Fewer points in the picture only help a chip that has too many of them to paint. Where the time goes into people, trees or the game itself, the picture
+     went soft for nothing. Jessie, 28 Dec 2026: "every mission … should be able to show clearly". So a second after the lowest resolution turned out to be too slow
+     as well, the full one is tried for a second and a half (less, if it is far worse). No slower: it stays, and detail gives way instead, as it did at the floor.
+     Slower: back, and tried again after 45 s, then 90, at most every five minutes. True: the resolution is not to be touched now */
+  Object.assign(Z, { tryT: 0, tryE: 0, tryFrom: 0, keepT: 0, keepE: 0, badT: 0, floorT: 0, waitT: 0, waitN: 45 });
+  function leave(dt) {
+    if (Z.keepT > 0) {
+      Z.keepT -= dt; if (Z.ema > Z.keepE * 1.5) { if ((Z.badT += dt) > 1) Z.keepT = 0; } else { Z.badT = 0; if (Z.keepT <= 0 && Z.ema > 17.6 && Z.ema < Z.keepE * 1.2) Z.keepT = 30; }
+      return Z.keepT > 0;
+    }
+    if (Z.tryT > 0) {
+      Z.tryT += dt; const bad = Z.tryT > .4 && Z.ema > Z.tryE * 1.6; if (!bad && Z.tryT < 1.5) return true;
+      const good = !bad && Z.ema <= Z.tryE * 1.12; Z.tryT = 0;
+      if (good) { Z.keepT = 30; Z.keepE = Math.max(Z.ema, 18); Z.badT = 0; Z.waitN = 45; } else { Z.waitT = Z.waitN; Z.waitN = Math.min(300, Z.waitN * 2); setScale(Z.tryFrom); }
+      return true;
+    }
+    if (Z.waitT > 0) Z.waitT -= dt;
+    if (Z.ema > 20 && Z.s <= minScale() + .001 && maxScale() > minScale() + .1) { if ((Z.floorT += dt) > 1 && !(Z.waitT > 0)) { Z.floorT = 0; Z.tryE = Z.ema; Z.tryFrom = Z.s; Z.tryT = 1e-6; setScale(maxScale()); return true; } } else Z.floorT = 0;
+    return false;
+  }
   const perfTick0 = perfTick;
   perfTick = function (dt) {
     if (!on()) return perfTick0.apply(this, arguments);
     if (S.autoPerf === false || ((!running || inMenu) && !HH.islandNight?.active)) return;
-    const floor = Z.s <= minScale() + .001;
     if (Z.pace30) {
       /* steady 30: keep the older phone governor, and try 60 again when the frames are light */
       perfTick0.apply(this, arguments);
       if ((Z.tried60 += dt) > 30 && Z.work < 12) { Z.pace30 = false; Z.tried60 = 0; Z.ema = 16.7; }
       return;
     }
+    const left = leave(dt), floor = Z.keepT > 0 || !(Z.tryT > 0) && Z.s <= minScale() + .001;
+    if (left) Z.lowT = Z.hiT = 0;
     /* under 50 fps for half a second: lower the resolution a step */
-    if (Z.ema > 20) { Z.lowT += dt; if (Z.lowT > .5) { Z.lowT = 0; setScale(Z.s * .88); } } else Z.lowT = Math.max(0, Z.lowT - dt);
+    else if (Z.ema > 20) { Z.lowT += dt; if (Z.lowT > .5) { Z.lowT = 0; setScale(Z.s * .88); } } else Z.lowT = Math.max(0, Z.lowT - dt);
     /* quick frames for 2.5 s: raise it a little */
-    if (Z.ema < 17.6 && Z.s < maxScale()) { Z.hiT += dt; if (Z.hiT > 2.5) { Z.hiT = 0; setScale(Z.s * 1.07); } } else Z.hiT = 0;
+    if (!left && Z.ema < 17.6 && Z.s < maxScale()) { Z.hiT += dt; if (Z.hiT > 2.5) { Z.hiT = 0; setScale(Z.s * 1.07); } } else Z.hiT = 0;
     /* detail: only once the resolution is at its floor (the old 27 ms rule), back up when frames are quick */
     DR.ema = Z.ema;
     if (floor && Z.ema > 27 && DR.level < 2) { DR.lowT += dt; if (DR.lowT > 1.2) { DR.level++; DR.lowT = 0; perfApply(); } } else DR.lowT = Math.max(0, DR.lowT - dt);
@@ -170,7 +192,7 @@
 
   window.SMOOTH16 = {
     state: () => ({ on: on(), phone: phone(), ios, scale: Z.s, min: minScale(), max: maxScale(), canvas: cv.width + 'x' + cv.height, fpsEma: +(1000 / Z.ema).toFixed(1),
-      workMs: +Z.work.toFixed(1), pace30: Z.pace30, detail: DR.level, steps: Z.steps, everyFrame: Z.everyF, blended: Z.lerped, snapped: Z.snapped,
+      workMs: +Z.work.toFixed(1), kept: Z.keepT > 0, pace30: Z.pace30, detail: DR.level, steps: Z.steps, everyFrame: Z.everyF, blended: Z.lerped, snapped: Z.snapped,
       shadowRun: Z.shRun, shadowSkip: Z.shSkip, resChanges: Z.resChanges, post: typeof postLvl === 'function' ? postLvl() : null }),
     setScale, Z, every, ivOf, rec, blendIn, blendOut
   };

@@ -13,10 +13,10 @@ const LENS_KIND16={islpine:[4.3,1.5,.3,10],pine:[4.3,1.5,.3,10],dragon:[3.3,1.2,
   olive:[2.6,.5,.3,3.5],vine:[1.2,1.2,0,1.6],cane:[1,1,0,3.4],wheat:[.6,.6,0,1.3]};
 // Wild plants (floraPlan119) and the cultivated plots (cropPlan119: vines, olives, cane, wheat). One shared list, rebuilt
 // when either plan changes.
-const LENS_PLANTS16={key:'',list:[]};
+const LENS_PLANTS16={key:'',list:[],none:[]};   // none: a plan with nothing in it comes as a new empty list every time (045), and the shared list was then made anew at each question
 function lisunaPlants(){
   try{
-    const f=typeof floraPlan90==='function'?floraPlan90()||[]:[],c=typeof cropPlan119==='function'?cropPlan119()||[]:[];
+    let f=typeof floraPlan90==='function'?floraPlan90()||[]:[],c=typeof cropPlan119==='function'?cropPlan119()||[]:[];if(!f.length)f=LENS_PLANTS16.none;if(!c.length)c=LENS_PLANTS16.none;
     if(LENS_PLANTS16.key!==f.length+':'+c.length||LENS_PLANTS16.f!==f||LENS_PLANTS16.c!==c){LENS_PLANTS16.key=f.length+':'+c.length;LENS_PLANTS16.f=f;LENS_PLANTS16.c=c;LENS_PLANTS16.list=f.concat(c)}
     return LENS_PLANTS16.list;
   }catch(_){return []}
@@ -26,13 +26,23 @@ function lensRoomOf(x,y,z,k,fx,fy,fz,h,s,room){
   const H=Math.max(h,k[3]*s);if(y<fy-.3||y>fy+H+1)return room;
   return Math.min(room,d-(y>fy+k[2]*H?k[0]*s:k[1]*s));
 }
+// What grows near a place: every tree and plant within 12 m of anywhere in its square of 8 m, gathered once and kept while nothing is planted or felled out of the list.
+// A shot asks for room hundreds of times, and each asking went through the whole island: a tenth of a second at the end of the birthday supper (work sheet 58, 28 Dec 2026).
+const LENS_NEAR16={t:null,n:-1,last:null,p:null,cells:new Map()};
+function lisunaNear16(x,z){
+  const N=LENS_NEAR16,T=treeCanopies,p=lisunaPlants(),last=T[T.length-1];
+  if(N.t!==T||N.n!==T.length||N.last!==last||N.p!==p){N.t=T;N.n=T.length;N.last=last;N.p=p;N.cells.clear()}
+  const i=Math.floor(x/8),j=Math.floor(z/8),key=i*4096+j;let c=N.cells.get(key);
+  if(!c){const X=i*8+4,Z=j*8+4,near=q=>Math.abs(q.x-X)<=16.1&&Math.abs(q.z-Z)<=16.1;if(N.cells.size>96)N.cells.clear();N.cells.set(key,c={trees:T.filter(near),plants:p.filter(near)})}
+  return c;
+}
 function lisunaLensRoom(x,y,z){
-  let room=8;
-  for(const tr of treeCanopies){
+  let room=8;const near=lisunaNear16(x,z);
+  for(const tr of near.trees){
     if(tr.felled||Math.abs(tr.x-x)>7||Math.abs(tr.z-z)>7)continue;
     room=lensRoomOf(x,y,z,LENS_KIND16[tr.sp]||LENS_KIND16[tr.pine?'pine':'tree'],tr.x,tr.y+1,tr.z,(tr.h||5)+2,1,room);
   }
-  for(const f of lisunaPlants()){
+  for(const f of near.plants){
     const k=LENS_KIND16[f.kind];if(!k||Math.abs(f.x-x)>7||Math.abs(f.z-z)>7)continue;
     room=lensRoomOf(x,y,z,k,f.x,f.y,f.z,0,Math.max(.7,f.s||1),room);
   }
@@ -56,7 +66,7 @@ function lisunaGrowthBetween(x0,y0,z0,x1,y1,z1){
 // A trunk near the ground line between the lens and an actor, whatever its height: the 3D samples above can pass over
 // or under a drawn trunk's flare (on seed 905357006 they passed a lamp lens that saw only bark and rock).
 function lisunaTrunkBetween(x0,z0,x1,z1){
-  for(const tr of treeCanopies){
+  for(const tr of lisunaNear16(x0,z0).trees){
     if(tr.felled||Math.abs(tr.x-x0)>12||Math.abs(tr.z-z0)>12)continue;
     for(let u=0;u<=.85;u+=.17){const px=x0+(x1-x0)*u,pz=z0+(z1-z0)*u;if(Math.abs(tr.x-px)<1.1&&Math.abs(tr.z-pz)<1.1)return true}
   }
