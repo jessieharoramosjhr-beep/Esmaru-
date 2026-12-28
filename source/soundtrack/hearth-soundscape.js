@@ -426,7 +426,10 @@
     for (const c of String(value)) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
     return (h >>> 0) / 4294967296;
   }
-  function create(ctx, destination) {
+  /* what sounds inside the room itself; everything else the engine makes by itself is the world out of doors (055zzzzzzz3) */
+  const ROOM_SLOTS = new Set(["fire", "windDoor", "drips"]),
+    ROOM_KINDS = new Set(["roofRain", "roomCreak", "doorDraught", "fireCrackle"]);
+  function create(ctx, destination, options = {}) {
     const sfxBank = root.HearthSfxBank?.shared(ctx);
     const mix = ctx.createGain(),
       limiter = ctx.createDynamicsCompressor();
@@ -486,7 +489,26 @@
     }
     const verb = ctx.createConvolver();
     verb.buffer = ir;
-    verb.connect(mix);
+    /* a tail of 1.7 s belongs to a cave. Out of doors there is none, and a room has its own (options.room, PLACE SOUND 16) */
+    const verbOut = ctx.createGain();
+    verbOut.gain.value = 0;
+    verb.connect(verbOut);
+    verbOut.connect(mix);
+    let caveOn = false,
+      caveOff = 0;
+    function caveVerb(on, now) {
+      if (on === caveOn) {
+        if (!on && caveOff && now > caveOff) {
+          caveOff = 0;
+          for (const g of Object.values(groups)) g.wet.disconnect(); // a sleeping reverb costs a phone nothing
+        }
+        return;
+      }
+      caveOn = on;
+      if (on) for (const g of Object.values(groups)) g.wet.connect(verb);
+      caveOff = on ? 0 : now + 4;
+      verbOut.gain.setTargetAtTime(on ? 1 : 0, now, 0.4);
+    }
     function group(wetLevel) {
       const input = ctx.createGain(),
         filter = ctx.createBiquadFilter(),
@@ -499,7 +521,6 @@
       filter.connect(fader);
       fader.connect(mix);
       fader.connect(wet);
-      wet.connect(verb);
       return { input, filter, fader, wet };
     }
     groups = { nature: group(0.08), pale: group(0.21), story: group(0.1) };
@@ -508,6 +529,29 @@
     nature = groups.nature.fader;
     pale = groups.pale.fader;
     story = groups.story.fader;
+    if (options.room) {
+      story.connect(options.room);
+      pale.connect(options.room);
+    }
+    /* the way in from outside: whole in the open, through the door and the walls when you are in a room */
+    const outs = {};
+    for (const [name, into] of [
+      ["nature", worldInput],
+      ["pale", groups.pale.input],
+      ["story", groups.story.input],
+    ]) {
+      const f = ctx.createBiquadFilter(),
+        g = ctx.createGain();
+      f.type = "lowpass";
+      f.Q.value = 0.5;
+      f.frequency.value = 2e4;
+      f.connect(g);
+      g.connect(into);
+      outs[name] = { f, g };
+    }
+    let outGain = 1,
+      outHz = 2e4,
+      fromSky = false;
     const active = new Set(),
       cooldowns = new Map(),
       history = [];
@@ -541,7 +585,7 @@
       );
       gain.connect(filter);
       filter.connect(pan);
-      pan.connect(groups[category].input);
+      pan.connect(position.outside ? outs[category].f : groups[category].input);
       const r = {
         gain,
         pan,
@@ -1754,6 +1798,7 @@
           : 0.92 + hash(identity) * 0.16;
       const pos = { ...position };
       if (Number.isFinite(options.pan)) pos.pan = options.pan;
+      if (fromSky && !options.entityCue && !ROOM_KINDS.has(kind) && state.zone !== "house") pos.outside = true;
       if (
         category === "nature" &&
         !options.authored &&
@@ -2453,6 +2498,7 @@
         pan: pos.pan ?? 0,
         distance: position.distance || 0,
         occluded: !!position.occluded,
+        outside: !!pos.outside,
       });
       if (history.length > 120) history.shift();
       cleanup();
@@ -2545,6 +2591,7 @@
       )
         return t;
       const out = !st.inside,
+        room = !out || (st.room || 0) > 0.5,
         night = (st.daylight ?? 1) < 0.35 || st.night106 > 0,
         rain = clamp(st.rain || 0, 0, 1),
         dry = 1 - rain * 0.7,
@@ -2565,7 +2612,7 @@
           0.12 +
           rain * 0.3 +
           (st.zone === "churchyard" || st.zone === "landing" ? 0.12 : 0);
-      if (!out && (k || rain > 0.3)) t.windDoor = 0.25 + k * 0.35 + rain * 0.15;
+      if (room && (k || rain > 0.3)) t.windDoor = 0.25 + k * 0.35 + rain * 0.15;
       if (rain > 0.1) t.rain = rain * (out ? 0.75 : 0.45);
       if (st.zone === "well" || st.zone === "cave" || st.cave) t.drips = 0.3;
       if (now - fireAt < 4) t.fire = clamp(fireLvl, 0, 1) * 0.6;
@@ -2624,8 +2671,8 @@
           a.pan = slot === "surf" && ctx.createStereoPanner ? ctx.createStereoPanner() : null; // the sea is on one side of you
           if (a.pan) {
             a.out.connect(a.pan);
-            a.pan.connect(worldInput);
-          } else a.out.connect(worldInput);
+            a.pan.connect(outs.nature.f);
+          } else a.out.connect(ROOM_SLOTS.has(slot) ? worldInput : outs.nature.f);
           ambSource(a, now + 0.05);
         }
         if (a.out) {
@@ -2724,6 +2771,7 @@
         const r = route(
           "nature",
           {
+            outside: true,
             pan: rnd() * 1.6 - 0.8,
             distance: slot === "goats" ? 40 + rnd() * 30 : 8 + rnd() * 20,
           },
@@ -2784,6 +2832,19 @@
         now,
         0.18,
       );
+      caveVerb(state.zone === "cave" || !!state.cave, now);
+      {
+        const g = clamp(state.outGain ?? 1, 0, 1),
+          hz = clamp(state.outHz ?? 2e4, 200, 2e4);
+        if (Math.abs(g - outGain) > 0.004 || Math.abs(hz / outHz - 1) > 0.02) {
+          outGain = g;
+          outHz = hz;
+          for (const q of Object.values(outs)) {
+            q.g.gain.setTargetAtTime(g, now, 0.12);
+            q.f.frequency.setTargetAtTime(hz, now, 0.12);
+          }
+        }
+      }
       if ((state.rain || 0) > 0.15) dripUntil = now + 35;
       ambUpdate(now);
       shotLayer(now);
@@ -2798,6 +2859,16 @@
         lastAnimal = now + 4;
       }
       last = now;
+      fromSky = true;
+      try {
+        themselves(now);
+      } finally {
+        fromSky = false;
+      }
+      if (cooldowns.size > 200) cooldowns.clear();
+    }
+    /* what the land does by itself: leaves, birds, frogs, the sea at night, the sounds of a named place */
+    function themselves(now) {
       if (!state.inside && !state.overhead && !state.authoredFilm) {
         if (now >= lastLeaf) {
           lastLeaf = now + 5 + rnd() * 8;
@@ -2856,7 +2927,7 @@
       }
       if (
         !state.authoredFilm &&
-        state.inside &&
+        (state.inside || (state.room || 0) > 0.5) &&
         (state.rain || 0) > 0.2 &&
         now >= lastRoof
       ) {
@@ -2941,7 +3012,6 @@
             );
         }
       }
-      if (cooldowns.size > 200) cooldowns.clear();
     }
     function dispose() {
       if (disposed) return;
@@ -2953,7 +3023,12 @@
       for (const group2 of Object.values(groups))
         for (const n of Object.values(group2)) n.disconnect();
       worldInput.disconnect();
+      for (const q of Object.values(outs)) {
+        q.f.disconnect();
+        q.g.disconnect();
+      }
       verb.disconnect();
+      verbOut.disconnect();
       mix.disconnect();
       limiter.disconnect();
     }
@@ -2972,7 +3047,7 @@
           }
       },
       input: (category) =>
-        category === "nature" ? worldInput : groups[category]?.input,
+        category === "nature" ? outs.nature.f : groups[category]?.input,
       get status() {
         return {
           version: "2.1",
@@ -2986,6 +3061,7 @@
             story: state.story === false ? 0 : (state.storyLevel ?? 1),
           },
           history: history.slice(-32),
+          place: { outGain, outHz, room: state.room || 0, cave: caveOn },
           amb: Object.fromEntries(
             Object.values(amb).map((a) => [
               a.slot,
@@ -3015,7 +3091,7 @@
   function ownedCreate(ctx, destination, options = {}) {
     return owner && options.owner !== owner
       ? dormant
-      : create(ctx, destination);
+      : create(ctx, destination, options);
   }
   root.HearthSoundscape = {
     claim(name) {

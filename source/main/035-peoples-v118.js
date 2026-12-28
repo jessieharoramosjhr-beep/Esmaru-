@@ -41,7 +41,7 @@ function dr118Camps() { const out = []; let P1 = null; try { P1 = typeof P118 !=
   return out; }
 /* ---------- the sound: one bus per camp (gain, air, pan) into the game's master ---------- */
 function dr118Bus(c) { if (c.bus || !AC || !master) return c.bus; const g = AC.createGain(), lp = AC.createBiquadFilter(), pan = AC.createStereoPanner ? AC.createStereoPanner() : null; g.gain.value = 0; lp.type = 'lowpass'; lp.frequency.value = 16000;
-  g.connect(lp); if (pan) { lp.connect(pan); pan.connect(master); } else lp.connect(master); const rv = AC.createDelay(.5), fb = AC.createGain(), rl = AC.createBiquadFilter(); rv.delayTime.value = .11; fb.gain.value = .22; rl.type = 'lowpass'; rl.frequency.value = 2400; g.connect(rv); rv.connect(rl); rl.connect(fb); fb.connect(rv); rl.connect(lp); /* a short room of trees and huts */
+  g.connect(lp); (pan || lp).outside16 = true; if (pan) { lp.connect(pan); pan.connect(master); } else lp.connect(master); const rv = AC.createDelay(.5), fb = AC.createGain(), rl = AC.createBiquadFilter(); rv.delayTime.value = .11; fb.gain.value = .22; rl.type = 'lowpass'; rl.frequency.value = 2400; g.connect(rv); rv.connect(rl); rl.connect(fb); fb.connect(rv); rl.connect(lp); /* a short room of trees and huts */
   return c.bus = { g, lp, pan }; }
 function dr118Env(o, t, a, d, v) { o.gain.setValueAtTime(0.0001, t); o.gain.linearRampToValueAtTime(v, t + a); o.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
 function dr118Osc(c, t, type, f0, f1, dur, v, att, fq) { const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + Math.min(dur, fq || dur)); dr118Env(g, t, att || .003, dur, v); o.connect(g); g.connect(c.bus.g); o.start(t); o.stop(t + dur + .05); DR118.stat.notes++; }
@@ -281,7 +281,7 @@ const RECORDED191=(()=>{
   music:S.music!==false&&S.volume>0&&S.musicLevel!==0,hidden:document.hidden,menu:menu(),
   blocked:!!window.WEIGHT12?.music?.src,
   heir:!!(typeof ST114!=='undefined'&&ST114.flags?.heirTime),mourning:!!window.HearthCultures?.context?.()?.mourning,liveMusic:!!window.HearthCultures?.context?.()?.drumming}));
- function current(){if(!music||!AC||!master)return null;return player=music.forDestination(AC,master);}
+ function current(){if(!music||!AC||!master)return null;return player=HH.placeSound16?HH.placeSound16.dry(()=>music.forDestination(AC,master)):music.forDestination(AC,master);}
  return {menu,current,state:()=>({...player?.state(),loopStart:0,loopEnd:300}),stopAll:()=>music?.stopAll()};
 })();
 function psong118Play(){if(!RECORDED191.menu()||S.music===false||!(S.volume>0))return;try{if(!AC)audioInit();RECORDED191.current()?.setPause(true);}catch(e){PSONG118.err=String(e);}}

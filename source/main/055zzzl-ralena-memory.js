@@ -340,7 +340,7 @@ HH.ralenaMemory=(()=>{
     function emit(buf,gain,offset,length,rate,out){
       if(document.hidden||!S.volume||!buf||AC.state!=='running')return;
       const node=AC.createBufferSource(),vol=AC.createGain();
-      vol.gain.value=gain;node.buffer=buf;if(rate)node.playbackRate.value=rate;node.connect(vol);vol.connect(out===true?master:out||bus||master);   // true: past the voice bus
+      vol.gain.value=gain;node.buffer=buf;if(rate)node.playbackRate.value=rate;node.connect(vol);vol.dry16=true;vol.connect(out===true?master:out||bus||master);   // true: past the voice bus
       node.onended=()=>{active.delete(node);node.disconnect();vol.disconnect()};
       active.add(node);
       if(length)node.start(0,offset,length);else node.start(0,offset);
@@ -376,8 +376,8 @@ HH.ralenaMemory=(()=>{
       audioInit();if(!AC||typeof AC.createGain!=='function')return;
       layers.length=extras.length;
       try{
-        bus=AC.createGain();fireGain=AC.createGain();fireGain.gain.value=0;fireGain.connect(master);
-        if(typeof AC.createBiquadFilter==='function'){lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=20000;lp.Q.value=.5;bus.connect(lp);lp.connect(master)}
+        bus=AC.createGain();fireGain=AC.createGain();fireGain.gain.value=0;fireGain.dry16=bus.dry16=true;fireGain.connect(master);
+        if(typeof AC.createBiquadFilter==='function'){lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=20000;lp.Q.value=.5;bus.connect(lp);lp.dry16=true;lp.connect(master)}
         else bus.connect(master);
         if(typeof AC.createBuffer==='function')heart=heartBuffer();
       }catch(e){bus=fireGain=lp=null;error=e.message}
@@ -560,7 +560,7 @@ HH.ralenaMemory=(()=>{
     function play(){
       silence();
       if(document.hidden||!S.volume||!voices[index]||!master||AC.state!=='running')return;
-      source=AC.createBufferSource();source.buffer=voices[index];source.connect(bus||master);
+      source=AC.createBufferSource();source.buffer=voices[index];source.dry16=true;source.connect(bus||master);
       startedAt=AC.currentTime;anchor=local;source.start(0,local);spoken|=1<<index;
     }
     function visibility(){

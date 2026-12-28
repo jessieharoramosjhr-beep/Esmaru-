@@ -176,10 +176,10 @@ if(window.HearthScore){
     if(!entity)return{gain:.8,pan:0,distance:0};
     const x=entity.x??entity.cx,y=entity.y??P.y,z=entity.z??entity.cz;
     if(!Number.isFinite(x)||!Number.isFinite(z)||!Number.isFinite(y))return{gain:0,pan:0,distance:999};
-    const dx=x-camEx,dy=y+1-camEy,dz=z-camEz,d=Math.hypot(dx,dy,dz),horizontal=Math.hypot(dx,dz),occluded=d>4&&!IN.on&&!lawLOS(camEx,camEy,camEz,x,y+1,z);
+    const dx=x-camEx,dy=y+1-camEy,dz=z-camEz,d=Math.hypot(dx,dy,dz),horizontal=Math.hypot(dx,dz),outside=!!HH.placeSound16?.cut(x,y+1,z),occluded=!outside&&d>4&&!IN.on&&!lawLOS(camEx,camEy,camEz,x,y+1,z);/* outside: past the wall of the room you are in, and it comes in by the door (PLACE SOUND 16) */
     // mView's right vector follows the actual cinematic/third-person camera.
     const rendered=Math.hypot(mView[0],mView[8])>.5,rx=rendered?mView[0]:Math.cos(P.yaw),rz=rendered?mView[8]:-Math.sin(P.yaw);
-    return{gain:1/(1+Math.pow(d/12,1.7))*(occluded?.45:1),pan:clamp((dx*rx+dz*rz)/Math.max(1,horizontal),-.92,.92),distance:d,occluded,id:entity.id??entity.cdna?.uid??entity.v?.name??entity.rnd};
+    return{gain:1/(1+Math.pow(d/12,1.7))*(occluded?.45:1),pan:clamp((dx*rx+dz*rz)/Math.max(1,horizontal),-.92,.92),distance:d,occluded,outside,id:entity.id??entity.cdna?.uid??entity.v?.name??entity.rnd};
   }
   function scan(){
     if(!AC||AC.currentTime<scanAt)return;scanAt=AC.currentTime+.5;

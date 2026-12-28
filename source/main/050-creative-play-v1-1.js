@@ -119,7 +119,7 @@
           setTimeout(() => { try { oldSource.stop(); } catch (_) {} }, 1600); } catch (_) {}
       }
       const src = AC.createBufferSource(); src.buffer = buf; src.loop = true; src.loopStart = 0; src.loopEnd = Math.min(30, buf.duration);
-      const g = AC.createGain(); g.gain.value = 0; src.connect(g); g.connect(master);
+      const g = AC.createGain(); g.gain.value = 0; src.connect(g); g.dry16 = true; g.connect(master);
       const lvl = .95 * (Number.isFinite(Number(S.musicLevel)) ? Math.max(0, Math.min(1, Number(S.musicLevel))) : 1);
       const t = AC.currentTime + .7; /* a half-second hush in the score first */
       g.gain.setValueAtTime(0, AC.currentTime); g.gain.linearRampToValueAtTime(lvl, t + 1.2); src.start(t);
