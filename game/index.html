@@ -552,7 +552,9 @@ body.killcam #kcBars{display:block}body.killcam #hud,body.killcam #touch,body.ki
     /* a cover over a load inside the game: it fades once the world has drawn, the same as the first loading screen */
     var t0=Date.now(),iv=setInterval(function(){if(!c.isConnected){clearInterval(iv);return}var r=false;try{r=ready()}catch(_){}
       if(!r){var lm=document.getElementById('loadmsg');if(lm&&m&&lm.textContent)m.textContent=lm.textContent.replace(/…$/,'');if(b&&lm)b.style.transform='scaleX(.7)'}
-      if(r||Date.now()-t0>30000){clearInterval(iv);if(b)b.style.transform='scaleX(1)';setTimeout(function(){c.classList.add('done');setTimeout(function(){c.remove()},950)},260)}},150)};
+      if(r||Date.now()-t0>30000&&!busy()){clearInterval(iv);if(b)b.style.transform='scaleX(1)';setTimeout(function(){c.classList.add('done');setTimeout(function(){c.remove()},950)},260)}},150)};
+  /* somebody is still building behind the picture (055zzzzzzzi, which has a limit of its own): the limits here wait for it */
+  function busy(){try{return !!(window.__bootBusy16&&window.__bootBusy16())}catch(_){return false}}
   /* the hairline moves only on real stages, never backwards */
   function stage(p,text){if(p>lvl){lvl=p;bar.style.transform='scaleX('+p+')'}if(text&&!gone&&!msg.classList.contains('long'))msg.textContent=text}
   window.__bootStage16=stage;
@@ -584,7 +586,7 @@ body.killcam #kcBars{display:block}body.killcam #hud,body.killcam #touch,body.ki
   var t=setInterval(function(){if(ready()){clearInterval(t);done()}},150);
   setTimeout(function(){if(!gone){msg.classList.add('long');msg.textContent='The first visit downloads the island. After that it opens much faster.'}},9000);
   setTimeout(function(){if(!gone){msg.classList.add('long');msg.innerHTML='This is taking longer than it should. Check your connection, then <a href="">reload</a>.'}},60000);
-  window.addEventListener('load',function(){setTimeout(function(){if(!gone&&document.getElementById('screen')){clearInterval(t);done()}},25000)});
+  window.addEventListener('load',function(){setTimeout(function late(){if(gone)return;if(busy()){setTimeout(late,400);return}if(document.getElementById('screen')){clearInterval(t);done()}},25000)});
 })();
 </script>
 <canvas id="gl"></canvas>
