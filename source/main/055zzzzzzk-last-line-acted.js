@@ -100,6 +100,7 @@
     stone: () => { TG.x = SPOT.stone.x; TG.z = SPOT.stone.z; TG.y = B.y + .12; return [Math.PI, [[.5, -.5, .9, -.9, 1.3, -1.3, .1]], [1.05, .9, 1.25], .20, .60, .03]; },
     hands: () => { if (W.me) { on(W.me, 2, 0, 0, -.12); TG.x = V[0]; TG.y = V[1] - .06; TG.z = V[2]; } return [Math.PI, [[.6, -.6, .95, -.95, .25, 1.3, -1.3]], [1.15, 1.0, 1.35], -.10, .60, .04]; }
   };
+  LENS.lift = () => { TG.x = (K.x + B.x) / 2; TG.z = (K.z + B.z) / 2; TG.y = K.y + .62; return [Math.PI, [[.8, 1.1, .5], [-.8, -1.1, -.5], [1.5, -1.5, .2]], [3.4, 2.9, 2.5, 4.2], -.12, .86, .03]; };
   LENS.risen = () => { TG.x = K.x; TG.z = K.z; TG.y = K.y + 1.0; return [Math.PI, [[.42, .72, .2], [-.42, -.72], [1.05, -1.05, 1.4, -1.4]], [1.8, 1.55, 2.2], -.04, .66, .05]; };
   function shoot(h, dt) {
     const q = LENS[cam](), a0 = Math.atan2(nx(), nz()) + q[0], hs = Math.cos(a0) * B.ax - Math.sin(a0) * B.az > 0 ? 1 : -1 /* toward her head */, first = SH.key !== cam;
@@ -217,7 +218,7 @@
     function lifts(how) { const q = HH.goingHome16, k0 = HER.k; q.START && Object.keys(q.START).forEach(n => q.slow(n, q.START[n])); q.setStory(story); q.sag = 0; q.setSwing(0); if (HH.lastVoice16) HH.lastVoice16.warm('home'); story.strandWith = undefined; run([
       ['', '', 2.8, () => { cut('two'); to('sway', 0, 1); to('lean', -.86, 1.4); to('nod', -.18, 1.2); to('face', 0, 1.2); go(H.r, 'cheek', 1.0, 'half'); if (mum) { go(H.ml, 'mlap', 1.2, 'half'); go(H.mr, 'mlap', 1.2, 'half'); to('mlean', -.40, 1.2); } }, 'under her'],
       ['', '', 2.4, () => { lift = 1; slow('rise', .001); to('rise', .30, .8); later(.7, () => { try { HH.lisunaVoice.cue('fearful', false, true); } catch (_) {} }); later(1.0, () => to('rise', .10, .45)); if (mum) to('mdown', 0, 1.6); }, 'too heavy'],
-      ['', '', 3.4, () => { cut('wide'); to('rise', 1, 1.7); q.song('carry', .6); later(1.2, () => { try { effect112('stepSand', { level: .6, cooldown: 0 }); } catch (_) {} }); }, 'the lift'],
+      ['', '', 3.4, () => { cut('lift'); to('rise', 1, 1.7); q.song('carry', .6); later(1.2, () => { try { effect112('stepSand', { level: .6, cooldown: 0 }); } catch (_) {} }); }, 'the lift'],
       ['Lisuna', '“You don’t weigh anything.”', 4.4, () => { cut('risen'); }, 'does not weigh']], () => { lift = 0; HER.pose = 'lastLie16'; HER.k = k0; HER.airborne = false; R.clear(); q.start({ ...x, mum }, how); }); }
     const up = () => ask([['Get up.', () => { R.clear(); HH.lastVoice16?.free(); free(id, false); }]]);
     function covers() { run([
