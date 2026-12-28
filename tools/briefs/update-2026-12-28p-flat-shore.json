@@ -1,0 +1,41 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   A FLAT SHORE",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Aulinai runs to a flat shore",
+   "sections": [
+    [
+     "Jessie, 28 December 2026",
+     "“Make sure that aulinai always runs to a more flat area of the shores it keeps taking me to the cliffs.”"
+    ],
+    [
+     "What changed",
+     "From 1.14.36 the place she runs to is chosen for its flat ground before its distance, and her way there goes round every drop of four blocks or more. Eight islands are checked in the test, with no drop beside the last 58 steps of the run."
+    ],
+    [
+     "Drinking the milk",
+     "Hold A and Lisuna lifts the bowl with both hands, elbows out, and her head goes further back as it empties. It follows a take Jessie filmed for it. Three swallows, as before."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "A flat shore, and hands on their own sides",
+   "sections": [
+    [
+     "The shore",
+     "HH.firstStrand in 055zzza weighs flat ground above distance; way() goes round the cliffs and is used for the run itself. An old save from before the run gets the flat strand. Test: tests/flat-shore.cjs."
+    ],
+    [
+     "The bowl",
+     "In the milk scene left and right were changed over, so both women’s arms crossed. In HH.reach16.hand side 0 is the person’s own left. Somebody sitting opposite has it the other way round. The numbers from Jessie’s take are in docs/GOING-HOME.md; the footage stays out of the repository."
+    ],
+    [
+     "What to watch",
+     "Every scene that puts hands on a thing should ask in its test which side each hand is on. A palm can be within a centimetre of its place and still be the wrong hand."
+    ]
+   ]
+  }
+ }
+}
