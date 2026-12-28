@@ -21,7 +21,7 @@ HH.noVoice16 = (() => {
 
   /* ---------- how much of it is gone ---------- */
   const TAU16 = 7, GONE = .15, hour = p => phaseOf(p.tod) * 24;
-  function age(s) { const q = s.hoarse16, p = s.prep16; if (p && Number.isFinite(p.tod)) { const t = hour(p); if (!Number.isFinite(q.t)) q.t = t; const d = (t - q.t + 24) % 24; if (d < 23) { q.t = t; q.h += d >= 5 ? d * 1.4 : d; /* that long at once is sleep */ } } return q.h; }
+  function age(s) { const q = s.hoarse16, p = s.prep16; if (p && Number.isFinite(p.tod)) { const t = hour(p); if (!Number.isFinite(q.t)) q.t = t; const d = (t - q.t + 24) % 24; if (d < 23) { q.t = t; q.h += d * (d >= 5 ? 2.3 : .6); /* that long at once is sleep: a throat mends then, and hardly at all while she is up and talking */ } } return q.h; }
   V.k = s => { s = s || story(); return V.on && s && s.hoarse16 ? s.hoarse16.d * Math.exp(-age(s) / TAU16) : 0; };
   V.gone = s => V.k(s) > GONE;
   { const L = HH.lastLine16, was = L.play; L.play = function (x) { try { x.ctx.story.hoarse16 = { h: 0, d: L.cried ? 1 : .85 }; } catch (e) { bad(e, 'play'); } return was.apply(this, arguments); }; }
