@@ -87,7 +87,7 @@ def cut(S, B):
     cap = Fabric('cape', 'fulled', dye=(.069, .053, .040), dye2=(.118, .095, .073), wear=.7, weight=500, bend=4., hem=1.6, mend=.3)
     grey = Fabric('greyer cloth', 'twill', dye=(.155, .130, .105), wear=.7); sack = Fabric('sackcloth', 'linen', dye=(.225, .165, .095), dye2=(.30, .23, .14), wear=.75); yarn = Fabric('pale yarn', 'cord', dye=(.30, .24, .165)); boiled = Fabric('boiled leather', 'leatherworn', dye=(.040, .020, .010), dye2=(.085, .046, .024), wear=.7); iron = Fabric('iron', 'metal', dye=(.105, .10, .095), rough=.55)
     rope = Fabric('rope', 'cord', dye=(.36, .31, .22), dye2=(.22, .18, .12), wear=.7); wood = Fabric('olive wood', 'horn', dye=(.085, .050, .026)); lea = Fabric('sandal leather', 'leatherworn', dye=(.060, .030, .014), dye2=(.110, .062, .032), wear=.8)
-    w = B.waist_y; S.learn, S.slow, S.wear = w - 14., 130, (); S.calm = {3: 9., 4: 7.}; S.girt = (0, 2)          # girt: what hangs from the rope hangs on the habit, under the cape
+    w = B.waist_y; S.learn, S.slow, S.wear = w - 14., 130, (); S.calm = {3: 9., 4: 7.}; S.girt, S.robe = (0, 2), w - 4.          # girt: what hangs from the rope hangs on the habit, under the cape
              # what hangs below the hips learns to walk, kneel and climb from his legs; the rest stays as it was sewn
     # no second tunic: the Rule lets those have one who wish it, the island is warm, and next to nothing of it would show. It was tried, and each time the habit rolled its front up under the chest
     # two and a half metres round the hem, and nothing taken in at the waist: from shoulder to ground it hangs straight

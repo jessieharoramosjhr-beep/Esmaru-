@@ -18,6 +18,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   for (let i = 0; i < 25; i++) { if (await run() === true && i > 2) break; await clear(); await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await page.waitForTimeout(3000); }
   await clear();
   await clear(); let s; const C = `HH.scent16`;
+  s = await J(require('./open-ground.cjs')(26)); console.log('   open ground', JSON.stringify(s));
   await G(`(()=>{CORE.f=100;P.hp=100;P.sprint=false;for(const e of ents)if(!e.v)e.dead=true;else e.hidden=true;window.__air=(from,spd)=>{WEB16.W.dirFrom=from;WEB16.W.spd=spd;WX.r=0;HH.scent16.wind();return HH.scent16.dir};window.__a=[P.yaw,.6];
     HH.on('tick:after',()=>{WEB16.W.dirFrom=__a[0];WEB16.W.spd=__a[1];WX.r=0;P.hp=100;const q=window.__s;if(q&&q.hold){q.e.x=q.x;q.e.z=q.z;q.e.y=surfaceY(q.x,q.z)}},{id:'test/air',owner:'claudeA',order:999998});
     window.__dir=()=>{HH.scent16.wind();return HH.scent16.dir};

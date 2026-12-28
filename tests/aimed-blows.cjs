@@ -18,6 +18,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   for (let i = 0; i < 25; i++) { if (await run() === true && i > 2) break; await clear(); await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await page.waitForTimeout(3000); }
   await clear();
   await clear(); let s; const W = `HH.aimed16`;
+  s = await J(require('./open-ground.cjs')(12)); console.log('   open ground', JSON.stringify(s));
   await G(`(()=>{CORE.f=100;P.hp=100;inv.arrow=9;for(const e of ents)if(!e.v)e.dead=true;else e.hidden=true;window.__hold=null;
     HH.on('tick:after',()=>{const h=__hold;if(h&&!h.e.dead&&h.on){h.e.x=h.x;h.e.z=h.z;h.e.y=surfaceY(h.x,h.z);h.e.yaw=h.yaw;h.e.vx=h.e.vz=0;h.e.wind=0}P.hp=100},{id:'test/hold',owner:'claudeA',order:999998});
     window.__new=(type,d,turn)=>{if(__hold){__hold.e.dead=true;__hold.e.hidden=true}const x=P.x-Math.sin(P.yaw)*d,z=P.z-Math.cos(P.yaw)*d,e=spawnMob(type,x,surfaceY(x,z),z);e.hostile=type!=='deer';__hold={e,x,z,yaw:P.yaw+Math.PI+(turn||0),on:true};e.x=x;e.z=z;e.yaw=__hold.yaw;return e};

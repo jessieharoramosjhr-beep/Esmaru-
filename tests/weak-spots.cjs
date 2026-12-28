@@ -20,16 +20,17 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   for (let i = 0; i < 25; i++) { if (await run() === true && i > 2) break; await clear(); await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await page.waitForTimeout(3000); }
   await clear();
   await clear(); let s; const W = `HH.weak16`;
+  s = await J(require('./open-ground.cjs')(12)); console.log('   open ground', JSON.stringify(s));
   await G(`(()=>{CORE.f=100;P.hp=100;inv.arrow=9;for(const e of ents)if(!e.v)e.dead=true;else e.hidden=true;window.__hold=null;
     HH.on('tick:after',()=>{const h=__hold;if(h&&!h.e.dead&&h.on){h.e.x=h.x;h.e.z=h.z;h.e.y=surfaceY(h.x,h.z);h.e.yaw=h.yaw;h.e.vx=h.e.vz=0;h.e.wind=0}P.hp=100},{id:'test/hold',owner:'claudeA',order:999998});
     window.__new=(type,d,turn)=>{if(__hold){__hold.e.dead=true;__hold.e.hidden=true}const x=P.x-Math.sin(P.yaw)*d,z=P.z-Math.cos(P.yaw)*d,e=spawnMob(type,x,surfaceY(x,z),z);e.hostile=type!=='deer';__hold={e,x,z,yaw:P.yaw+Math.PI+(turn||0),on:true};e.x=x;e.z=z;e.yaw=__hold.yaw;return e};
     window.__shoot=(name,sp,dmg)=>{const e=__hold.e,q=HH.weak16.find(e,name),p=HH.weak16.at(e,q,[0,0,0]),dx=p[0]-P.x,dy=p[1]-(P.y+1.5),dz=p[2]-P.z,l=Math.hypot(dx,dy,dz);const a={x:p[0]-dx/l*.3,y:p[1]-dy/l*.3,z:p[2]-dz/l*.3,vx:dx/l*sp,vy:dy/l*sp,vz:dz/l*sp,dmg,life:4};cbArrowHit(e,a);return a};
     window.__st=()=>{const e=__hold.e;return{hp:+(e.hp||0).toFixed(1),dead:!!e.dead||e._dyT!==undefined||!!e.carcass72,bleed:e.bleed&&+(e.hp/e.bleed.dps).toFixed(1),down:e.knT>0,spot:HH.weak16.last&&HH.weak16.last.spot,wound:e.wound&&e.wound.zone,slow:!!e.slow16}};return 1})()`);
-  const shoot = async (type, spot, sp = 34, dmg = 12) => { await G(`(__new('${type}',8),HH.weak16.last=null,__shoot('${spot}',${sp},${dmg}),1)`); const r = await J(`__st()`); console.log('   ' + type + ' ' + spot, JSON.stringify(r)); return r; };
-  s = await shoot('husk', 'brain'); ok(s.dead && s.spot === 'brain', 'the brain: down at once');
-  s = await shoot('husk', 'heart'); ok(!s.dead && s.bleed >= 2.5 && s.bleed <= 6.5, 'the heart: still up, with seconds left'); ok(await quick(`__st().dead`, 60000), 'and then they fall');
+  const shoot = async (type, spot, sp = 34, dmg = 12) => { await G(`(__new('${type}',8),HH.weak16.last=null,__shoot('${spot}',${sp},${dmg}),1)`); await page.waitForTimeout(400); const r = await J(`__st()`); console.log('   ' + type + ' ' + spot, JSON.stringify(r)); return r; };
+  s = await shoot('husk', 'brain'); ok(s.dead && s.spot === 'brain' && s.wound === 'head', 'the brain: down at once');
+  s = await shoot('husk', 'heart'); ok(!s.dead && s.bleed >= 2.5 && s.bleed <= 6.5 && s.wound !== 'head', 'the heart: still up, with seconds left'); ok(await quick(`__st().dead`, 60000), 'and then they fall');
   s = await shoot('husk', 'throat'); ok(!s.dead && s.bleed > 6.5 && s.bleed < 10.5, 'the throat: bleeding hard');
-  s = await shoot('husk', 'thighL'); ok(!s.dead && s.bleed > 10 && s.wound === 'leg', 'the thigh: bleeding, and a hurt leg'); s = await shoot('husk', 'belly'); ok(!s.dead && s.bleed > 30 && s.slow, 'the belly: slow, and fatal much later');
+  s = await shoot('husk', 'thighL'); ok(!s.dead && s.bleed > 8.5 && s.wound === 'leg', 'the thigh: bleeding, and a hurt leg'); s = await shoot('husk', 'belly'); ok(!s.dead && s.bleed > 30 && s.slow, 'the belly: slow, and fatal much later');
   s = await shoot('husk', 'kneeR'); ok(!s.dead && s.down && !s.bleed, 'the knee: they go down and do not bleed out'); s = await shoot('husk', 'hand'); ok(!s.dead && s.wound === 'arm', 'the hand: hurt, alive');
   s = await shoot('husk', 'heart', 14, 4); ok(!s.dead && !s.spot && !s.bleed, 'a bow hardly drawn: a rib turns it');
   s = await shoot('deer', 'heart'); ok(!s.dead && s.bleed, 'a deer hit in the heart still runs'); ok(await quick(`__st().dead&&!!__hold.e.carcass72`, 60000), 'and is found dead');

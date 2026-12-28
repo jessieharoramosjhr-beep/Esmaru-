@@ -55,7 +55,9 @@ HH.weak16 = (() => {
     if (weak) { A.turned++; cbMsg(spot === 'brain' ? 'It slid off the bone' : 'A rib turned it', 'bad'); return old.apply(this, arguments); }
     dmg = a.dmg; const hp0 = hpOf(e), f = e.type === 'villager' ? 2 : 1; if (e.hp === undefined) e.hp = hp0;
     a.dmg = spot === 'brain' ? Math.max(dmg, hp0 * 2.2) : Math.min(dmg, hp0 * (spot === 'heart' ? .55 : spot === 'throat' ? .45 : .3) / f);   /* the wound does the rest */
-    let r; try { r = old.apply(this, arguments); } finally { a.dmg = dmg; }
+    /* the older rules (007, 008, 009) tell the head from the chest by height alone, as if everybody were of one size and stood upright: in somebody tall the heart counted as the head, was paid double and killed on the spot. They get a height inside the right part */
+    const h = e.def && e.def.h || 1.8, y = a.y, hi = spot === 'brain' || spot === 'jaw' ? 1 : spot === 'thigh' || spot === 'knee' ? .44 : spot === 'belly' || spot === 'pit' ? .59 : .79, lo = hi === 1 ? .83 : hi === .44 ? .05 : hi === .59 ? .46 : .61; a.y = e.y + h * cl((y - e.y) / h, lo, hi);
+    let r; try { r = old.apply(this, arguments); } finally { a.dmg = dmg; a.y = y; }
     try { land(e, spot, q, a, hp0); } catch (x) { A.err = String(x && x.stack || x).slice(0, 300); } return r; }; }
   /* what an open wound in each spot does. point: from a hand that holds the weapon; there the jaw, the pit of the stomach, a hand and a knee are only spots that stop, and still bleed (Jessie: "could still kill them") */
   function wound(e, spot, point) {
