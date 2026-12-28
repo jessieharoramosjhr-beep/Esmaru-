@@ -11,7 +11,7 @@
       bodies may be made in between. The body comes out the same to the last number (tests/bodies-in-steps.cjs).
    2. Whoever is drawn and has a plainer or finer body already is shown with that one until the wanted one is ready.
    3. Whoever lives within reach and has none yet gets one while nobody sees them, nearest first.
-   4. The sculpted hands of somebody who comes nearer are fitted to their wrists beforehand as well, hand after hand (055zzz7b, 23 ms in one picture before).
+   4. The sculpted hands of somebody who comes nearer are fitted to their wrists beforehand as well, hand after hand (055zzz7b; .07 s in one picture before, on a busy computer).
    When several people come into the picture at once who have none (a cut, a corner), the nearest comes first and a picture gives up to four times as long.
    Never in the dark before a scene, on a loading picture, in the creator or for a figure a scene needs at once: there it is made in one go,
    as before.

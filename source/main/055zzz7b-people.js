@@ -141,7 +141,8 @@ const PEOPLE16 = (() => {
     const O = rig97Origins(m.D).map(o => o.slice()); for (let i = 0; i < 26; i++) { const q = e.J.origins[i]; if (i === 19 || i === 21) for (let k = i === 19 ? 26 : 41, n = k + 15; k < n; k++) if (O[k]) for (let c = 0; c < 3; c++) O[k][c] += q[c] - O[i][c]; O[i] = q.slice(); }
     e.fitting = HANDSKIN.fitting({ D: m.D, O, sex: H.sex, sk: H.sk, wr: H.wr, ring: H.ring }); return fitOn(e, ms);
   }
-  function fitOn(e, ms) { const end = ms ? performance.now() + ms : Infinity; let r; do r = e.fitting.next(); while (!r.done && performance.now() < end); if (!r.done) return null; e.fitting = null; const h = r.value; if (h) { h.lead = true; e.hands = h; } return e.hands; }
+  api.late = 0;   /* hands made while their owner was already drawn */
+  function fitOn(e, ms) { if (!ms) api.late++; const end = ms ? performance.now() + ms : Infinity; let r; do r = e.fitting.next(); while (!r.done && performance.now() < end); if (!r.done) return null; e.fitting = null; const h = r.value; if (h) { h.lead = true; e.hands = h; } return e.hands; }
   /* true: this model's hands are still to be made and can be. D: the measures of whoever wears it; with ms: works on them for about so long */
   api.fitHands = (name, D, ms) => { const e = api.sets.get(name); if (!e || e.state !== 1 || !e.J || !e.J.hands || e.hands !== null && !e.fitting) return false; if (ms) try { hands(e, null, 0, null, null, D, ms); } catch (x) { e.fitting = null; e.hands = false; api.err = String(x && x.stack || x).slice(0, 300); } return e.hands === null || !!e.fitting; };
   const read = (hp, k) => hp.u[k] ? Number(gl.getUniform(hp.p, hp.u[k])) || 0 : 0; let tick = 0;
