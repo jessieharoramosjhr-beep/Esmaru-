@@ -474,7 +474,7 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
     if ((st.f !== ISW117.frame && !half) || t0 - (st.tStep || 0) > 55) {
       const dt = st.tStep ? Math.min(.6, (t0 - st.tStep) / 1000) : 1 / 60; st.tStep = t0; st.f = ISW117.frame; const ts = performance.now(); try { isw118Gather(st, Number(dn.uid), x, z); const all = st.pieces; st.pieces = st.sim16; { const M = people.get(dn), w = M ? Math.max(M.wet, M.rain * .9) : 0; for (const pc of all) { carry(pc, B); if (pc.dp16) pc.damp = pc.dp16 * (1 - .035 * w); } } try { isw117Step(st, B, dt, lod, null); } finally { st.pieces = all; const sc = Math.hypot(B[0], B[1], B[2]) || 1; for (const pc of all) { carry(pc, B); follow(pc, lap || B, sc, lod >= 2 || !st.init && !lap, lap ? y + .022 : undefined); } } st.dt16 = dt; } catch (err) { ISW117.stat.err = String(err && err.message || err); return; }
       ISW117.stat.simMs = (ISW117.stat.simMs || 0) + performance.now() - ts; ISW117.stat.steps = (ISW117.stat.steps || 0) + 1; if (!st.init) { for (const pc of st.pieces) isw117Orient(pc, B); st.init = true; }
-    }
+    } else if (lap && st.f !== ISW117.frame) for (const pc of st.pieces) carry(pc, B);   /* in the picture between two steps, what lies on shoulders and arms still goes with them */
     let ours = 0, theirs = 0; for (const pc of st.pieces) if (takes(pc)) ours++; else theirs++;
     if (theirs) old(st, look, dn, age, x, z, L, B, dist, q0, lod);
     if (ours) try { if (!pieces(st, look, dn, age, x, y, z, L, B, dist, cine, opts)) { api.on = false; } } catch (e) { api.err = String(e && e.stack || e).slice(0, 500); api.on = false; api.unbind(); }

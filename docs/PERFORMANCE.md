@@ -70,7 +70,7 @@ included. Milliseconds of this computer's processor; what matters is the last th
 | Build | Half the pictures under | 99 of 100 under | Longest | Pictures over 0.1 s |
 |---|---|---|---|---|
 | 1.14.27 | 22 ms | 1,927 ms | 3,129 ms | 46 |
-| 1.14.29 | @MED@ | @P99@ | @MAX@ | @OVER@ |
+| 1.14.29 | 23 ms | 108 ms | 325 ms | 12 |
 
 **Why her memory stood still for three seconds a picture.** Nine people of the raid have no model of their own yet. A scene
 asked for each of them at the finest detail (110,000 to 137,000 points, 7 to 9 MB, up to a third of a second to make),
