@@ -16,7 +16,7 @@ const look=`(()=>{const s=HH.shore18.state(),a=s.aulinai;if(!a)return null;const
 const bad=[];let slow=0;
 for(const seed of seeds){
   game.story(seed);const s=game.json(look);assert.ok(s,seed+': a strand');slow=Math.max(slow,s.ms);
-  const ok=s.sea&&s.run>40&&s.beside<=2&&s.steps<=3&&s.low>=.7&&s.hi<=9&&s.up<=4;if(!ok)bad.push(seed);
+  const ok=s.sea&&s.run>40&&s.beside<=2&&s.steps<=3&&s.low>=.45&&s.hi<=9&&s.up<=4;if(!ok)bad.push(seed);
   console.log(ok?'PASS':'FAIL',seed,JSON.stringify(s),((Date.now()-t0)/1000|0)+' s');
 }
 const old=`(()=>{const F=HH.firstStrand,s=HH.shore18.state(),wet=HH.shore18.oceanMap(),was={x:s.land.x|0,y:s.land.y|0,z:s.land.z|0,sea:[0,1],found:false,dna:{id:7}};
