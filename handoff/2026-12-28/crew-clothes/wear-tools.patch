@@ -47,7 +47,7 @@
      json.dump(j, open(out + fn + '.json', 'w'), separators=(',', ':'), default=float); f = out + 'sets.json'; a = json.load(open(f)) if os.path.exists(f) else {}; e = a.setdefault(name, {'on': [], 'v': v}); e['v'] = v; e['on'] = ([B.slug] + [s for s in e['on'] if s != B.slug]) if not tag else e['on'] + [B.slug] * (B.slug not in e['on']); e.update({'cap': 1} if getattr(st, 'hat', None) else {}); e.update({'for': M.FOR} if hasattr(M, 'FOR') else {}); json.dump(a, open(f, 'w'), indent=1); log(f'  {fn}: {n} points, {len(I[0])} near and {len(I[1])} far triangles, {len(raw) // 1024} kB; skin hidden {round(100 * (hd == 255).mean())} percent'); return j, Q, I, B, st, hd
  
 --- /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear-branch/solids.py	2026-12-26 18:34:07.000000000 +0000
-+++ /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear/solids.py	2026-12-28 18:13:31.118534508 +0000
++++ /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear/solids.py	2026-12-28 18:33:47.628186711 +0000
 @@ -2,6 +2,7 @@
  button sits where its place on the pattern has come to lie. A tailor asks for them with S.solid(solids.belt, ...), see README.md.
  
@@ -175,7 +175,7 @@
  def bonnet(st, B, z, X, W, mats, parts, cloth, part, front=4.2, slope=.42, band=2.2, over=(3.0, 4.2), sag=(1.0, 3.0), high=2.8, to=(-.75, -.66), tilt=.10, room=1.5, tucks=((-.62, 1.5, .19), (.30, 1.9, .17), (1.10, 1.3, .22), (2.05, 2.1, .20), (2.75, 1.4, .17), (3.75, 2.2, .22), (4.75, 1.7, .19)), around=60, seed=4):
      """the wide soft cap (bonete) of the late 1400s: a narrow band low on the brow and, sewn to it, a crown much too wide for the head, that puffs out over the band all round and hangs lowest on one side and behind.
      front = cm from the eyes up to the band's edge on the brow, slope = how much lower it sits at the back, band = its height, over = cm the crown stands out past the band (least, most), sag = cm its lip hangs below
-@@ -360,4 +416,9 @@
+@@ -360,4 +416,19 @@
      return shape(B.put(IDLE, ring, wl), T1, U, wl, s.mat(cloth), s.part(part), far=far, wear=(.35 + .30 * np.exp(-((U[:, 1] - brim) / .012) ** 2) + .3 * np.exp(-((U[:, 1] - e) / .006) ** 2)).clip(0, 1), air=.95, rel=rel, dark=dark)
  
  
@@ -186,8 +186,18 @@
 +        r = f(st, B, *d, mats, parts, *a, **o); out += r if isinstance(r, list) else [r]          # a maker may give several things at once
 +        if getattr(st, 'shell', None) is not None and f.__name__ == 'brigandine': import plates; d = plates.over(st, z, X, W, plates.shell(st, B, z, X, W, **st.shell)); log('  rivets', st.rivets)          # what comes after the plates lies on them
 +    return out
++
++
++def earring(st, B, z, X, W, mats, parts, side, cloth, part, r=5.2, wire=.85, drop=-.036, k=5, n=20):
++    """a plain ring through the lobe of an ear. side 'L' or 'R'; r = radius of the ring to the middle of the wire, wire = its radius (mm); drop = how far under the eyes the lobe ends (m).
++    The lobe is looked for on the body itself: the outermost points of the head just above that height. It hangs from there, turned a little to the front, and moves with the head only."""
++    s = Scene(st, B, z, X, W, mats, parts); sg = -1 if side == 'R' else 1; eye = B.O[2][1] + .1075; q = B.p[(B.w[:, 2] > .55) & (B.p[:, 0] * sg > .066) & (B.p[:, 2] < .058)]
++    e = q[abs(q[:, 1] - eye - drop - .003) < .0035]; e = e[e[:, 0] * sg > (e[:, 0] * sg).max() - .0035]; c = np.array([(e[:, 0] * sg).max() * sg - sg * .0022, eye + drop + .0045 - r * 1e-3, np.median(e[:, 2])])
++    th = np.linspace(0, 2 * np.pi, n + 1) + np.pi / 2; a = .32 * sg; ax = np.array([np.cos(a) * sg, 0, np.sin(a) * abs(sg)]); C = c + r * 1e-3 * (np.cos(th)[:, None] * ax + np.sin(th)[:, None] * [0, 1., 0])
++    x, t, u = tube(C, wire * 1e-3 * (1 + .12 * np.cos(th - np.pi / 2 + np.pi)), k); w = np.zeros((len(x), B.w.shape[1])); w[:, 2] = 1
++    return shape(B.put(IDLE, x, w), t, u, w, s.mat(cloth), s.part(part), wear=.3, air=1.)
 --- /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear-branch/cut.py	2026-12-26 18:34:07.000000000 +0000
-+++ /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear/cut.py	2026-12-28 18:02:49.666500815 +0000
++++ /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear/cut.py	2026-12-28 18:44:15.314123541 +0000
 @@ -9,7 +9,7 @@
    hang    weight, friction on the skin and between the layers, belts and cords drawn tight; then the arms come down
    wear    a finer net; they sit down, lift a knee, bend their arms, reach, stand up again. Folds that were held for a while stay a little
@@ -228,6 +238,24 @@
          worn(new)
      return X
  
+@@ -384,7 +390,7 @@
+     return x[of]
+ 
+ 
+-def tuck(N, X, of, gap=.0010, reach=.035, log=print):
++def tuck(N, X, of, gap=.0010, reach=.035, log=print):          # S.under_rim: how near the edge of the upper cloth (cm) the lower one is still pressed under
+     """what is worn under lies under: where a fold of a lower garment has come through the one above it (the cloth of the simulation is a net, and a net has holes), it is laid
+     back just beneath. Never at an open edge, where what is under may look out, and an arm's cloth only under a sleeve, a body's only under a body"""
+     m = of.max() + 1; first = np.zeros(m, int); first[of[::-1]] = np.arange(len(of))[::-1]; P = np.stack([np.bincount(of, X[:, j], m) for j in range(3)], 1) / np.bincount(of)[:, None]; T = of[N.T]; lay, reg = N.layer[first], np.where(N.region[first] >= 3, 0, N.region[first]); rim = np.full(m, 99.); np.minimum.at(rim, of, N.rim)
+@@ -395,7 +401,7 @@
+                 for g in sorted(set(reg[lay == l])):
+                     me = np.where((lay == l) & (reg == g))[0]; tu = T[(lay[T[:, 0]] == u) & (reg[T[:, 0]] == g)]
+                     if not len(tu): continue
+-                    n = normals(P, tu, m); on = np.unique(tu); n *= 1. if (n[on] * away[on]).sum() > 0 else -1.; t, w, _ = nearest(P[me], P, tu, reach); k = t >= 0; q = tu[np.maximum(t, 0)]; c = np.einsum('ij,ijk->ik', w, P[q]); v = np.einsum('ij,ijk->ik', w, n[q]); v /= np.linalg.norm(v, axis=1, keepdims=True).clip(1e-9); s = ((P[me] - c) * v).sum(1); k &= (w * rim[q]).sum(1) > .9; far = np.where(k, np.clip(s + gap, 0, None), 0); P[me] -= v * far[:, None]; moved[me] = np.maximum(moved[me], far)
++                    n = normals(P, tu, m); on = np.unique(tu); n *= 1. if (n[on] * away[on]).sum() > 0 else -1.; t, w, _ = nearest(P[me], P, tu, reach); k = t >= 0; q = tu[np.maximum(t, 0)]; c = np.einsum('ij,ijk->ik', w, P[q]); v = np.einsum('ij,ijk->ik', w, n[q]); v /= np.linalg.norm(v, axis=1, keepdims=True).clip(1e-9); s = ((P[me] - c) * v).sum(1); k &= (w * rim[q]).sum(1) > getattr(N.set, 'under_rim', .9); far = np.where(k, np.clip(s + gap, 0, None), 0); P[me] -= v * far[:, None]; moved[me] = np.maximum(moved[me], far)
+         k = moved > 0; avg = np.stack([np.bincount(e[:, 0], P[e[:, 1], j], m) for j in range(3)], 1) / ring[:, None].clip(1); P[k] = .6 * P[k] + .4 * avg[k]
+     log(f'  tucked in: {int((moved > 1e-4).sum())} points, the furthest {moved.max() * 1000:.0f} mm'); return P[of]
+ 
 @@ -549,11 +555,22 @@
      D_.go(m, SEW, 90, g=0., damp=6, seam=lambda t: max(0, 1 - 1.15 * t), reach=.09, slip=.12); X = m.X(); stage('sewn', X); g = [(np.linalg.norm(X[a] - X[b], axis=1).max() * 1000, f'{p[0].name} {p[1]} to {q[0].name} {q[1]}') for (a, b, _, _), (p, q, _, _) in zip(N.pairs, st.seams)]; say('sewn; widest seams still open (mm):', '; '.join(f'{d:.0f} {n}' for d, n in sorted(g)[::-1][:3])); m.free()
      skip = getattr(st, 'skip', ())      # poses this person's clothes do not come through (a set may name them: S.skip)
@@ -267,17 +295,23 @@
  
  def inwards(B, pose, X, T):
 --- /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear-branch/bake.py	2026-12-26 18:34:07.000000000 +0000
-+++ /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear/bake.py	2026-12-28 18:13:31.118814305 +0000
-@@ -27,7 +27,7 @@
++++ /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear/bake.py	2026-12-28 18:41:24.849988709 +0000
+@@ -22,12 +22,13 @@
+     """1 for points that never show: right under another garment that is always worn, and well inside its edges (S.under: cm; a bodice laced tight does not slide, so there it may be less)"""
+     off = {q['name'] for q in st.parts if q['off']}; P = st.pieces; lay, reg = z['layer'], z['region']; hid = np.zeros(len(X), bool); always = np.array([p.part not in off for p in P])
+     D = np.array([[.0, .0], [.35, 0], [-.35, 0], [0, .35], [0, -.35]])
++    deep = getattr(st, 'deep', None)          # S.deep = (metres, cm): under a wide open gown. How far above the trunk it may hang and still hide what is under it; how far in from its edges it hides the back of the thighs (from in front one sees them, so only the back)
+     for l in np.unique(lay):
+         me = np.where((lay == l) & ~np.isin(pc, [i for i, p in enumerate(P) if p.o.get('keep')]))[0]; ov = T[(lay[T[:, 0]] > l) & always[pc[T[:, 0]]]]
          if not len(me) or not len(ov): continue
          n = N[me]; a = np.cross(n, [0, 0, 1.]); a[np.linalg.norm(a, axis=1) < .1] = [1, 0, 0]; a /= np.linalg.norm(a, axis=1, keepdims=True); b = np.cross(n, a); ok = np.ones(len(me), bool)
          for u, v in D:
 -            r = n + a * u + b * v; t, w, d = cut.rays(X[me] - n * .002, r, X, ov, .05); hit = t >= 0; q = ov[np.maximum(t, 0)]; rim = (z['rim'][q] * w).sum(1); leg = reg[me] >= 3; ok &= hit & (rim > np.where(leg, 24., under or getattr(st, 'under', 4.5))) & (d < np.where(leg, .03, .05))
-+            r = n + a * u + b * v; t, w, d = cut.rays(X[me] - n * .002, r, X, ov, .05); hit = t >= 0; q = ov[np.maximum(t, 0)]; rim = (z['rim'][q] * w).sum(1); leg = reg[me] >= 3; ok &= hit & (rim > np.where(leg, 24., under or getattr(st, 'under', None) or 4.5)) & (d < np.where(leg, .03, .05))
++            r = n + a * u + b * v; t, w, d = cut.rays(X[me] - n * .002, r, X, ov, .16 if deep else .05); hit = t >= 0; q = ov[np.maximum(t, 0)]; rim = (z['rim'][q] * w).sum(1); leg = reg[me] >= 3; back = leg & (n[:, 2] < -.35) & bool(deep); ok &= hit & (rim > np.where(back, deep[1] if deep else 24., np.where(leg, 24., under or getattr(st, 'under', None) or 4.5))) & (d < np.where(back, .16, np.where(leg, .03, deep[0] if deep else .05)))
          hid[me[ok]] = True
      return hid
  
-@@ -114,7 +114,9 @@
+@@ -114,7 +115,9 @@
  
  def bake(name, size=2048, near=None, far=None, log=print):
      M = cut.load(name); B = Body(M.WHO); st = cut.Set(name, B); M.cut(st, B); z = dict(np.load(f'{WORK}/{name}/drape.npz')); X, U, T, pc, of = (z[k] for k in ('X', 'U', 'T', 'pc', 'of')); near = near or getattr(M, 'NEAR', 11000); far = far or getattr(M, 'FAR', near // 3)
