@@ -8,6 +8,9 @@ Plan and task handoff. Written 28 December 2026, task 63 in [the tracker](unfini
 - [J] "Eagle eye should have its own fx and sounds, it should slow down all sounds including speaking, and make the sounds that are important clues to become more prominent"
 - [J] "You should also be able to hear voices more prominently, footsteps, visual ui cues that indicate scent"
 - [J] On being told what Battle Focus is (the world slowed to a third, a heartbeat, marking targets with the bow): "That is supposed to be the eagle eye lol". Read as: **they are one power, the Eagle Eye. Battle Focus stops being a separate thing.**
+- [J] "Add the enemies hearts, brains, weak spots that the player can aim at and hit, hitting it can bring the eagle eye up"
+- [J] "Also the Shepards pole and the knifes and stuff like that should also have that aim where they could hair those spots" (read as "hit those spots")
+- [J] On when: "Ok let's discuss the eagle eye then you can begin". Read as: settle this plan first, then build it, before the caves of task 60.
 
 ## 2. What is there today [code]
 | | |
@@ -17,6 +20,9 @@ Plan and task handoff. Written 28 December 2026, task 63 in [the tracker](unfini
 | Sound | The first has none of its own. Hers has one breath when it opens. The island goes on as before in both. |
 | Time | Neither slows it. |
 | Battle Focus | The bow and fighting (`010`). It already slows the world to about a third (`VB.slow = .3`), drains the colour, beats a heart, marks up to five targets for the bow and flashes red before a blow. Held R3 while locked on, V, or FOCUS on touch. A meter of its own, filled by hits. **It becomes the Eagle Eye in a fight.** |
+| Aiming the bow | Two places only, head and chest (`partPt` in `010`). An arrow counts by its height on the body: above 82% is the head and hurts double, then chest, gut, leg (`cbArrowHit` in `007`, `008`). There is no heart: the middle of the chest is worth no more than its edge. |
+| Aiming a pole or a blade | Not possible. A thrust goes to the chest if you look up a little and to the gut otherwise. A swing lands by chance on chest or arm, or head or chest (`cbZone` in `008`). |
+| Wounds | Each is kept where it landed: head, neck, chest, gut, back, arm, leg (`HH.wounds16`), with its own bleeding, and a leg wound makes people limp. |
 | Smell | Every body has one, from its dirt and blood (`hyg107Smell` in `025`). Deer and rabbits run from a dirty player at a longer distance (`001`). The wind plays no part, and nothing is shown. |
 | Wind | One real direction and strength for the whole island (`WEB16.W.dirFrom`, `.spd`, in `055zzd`). |
 
@@ -26,6 +32,9 @@ Plan and task handoff. Written 28 December 2026, task 63 in [the tracker](unfini
 - **Scent is not a smooth cloud.** The wind tears it into threads with clean air between them. They stretch and mix further from the source, and there is scent for less of the time [S, by search: [plume study, PMC7224200](https://pmc.ncbi.nlm.nih.gov/articles/PMC7224200), [mice in a plume, PMC7872987](https://pmc.ncbi.nlm.nih.gov/articles/PMC7872987)].
 - **Steps say who is walking.** People hear sex, size and weight in footsteps, mostly from how low or high they sound, and mood from how loud, fast and uneven they are [S, by search: [Turchet 2016](https://www.eecs.qmul.ac.uk/~josh/documents/2016/turchet%20-%202016.pdf), [Cunningham and McGregor 2024](https://link.springer.com/article/10.1007/s00779-024-01819-3)].
 - **Red Dead Redemption 2** shows your own scent in green, blowing with the wind, and hunters are told to stay downwind. An animal standing still gives off its own scent at the end of its trail [S, by search: game guides such as [Red Bull](https://redbull.com/us-en/red-dead-redemption-2-hunting) and [Shacknews](https://www.shacknews.com/article/108167/complete-hunting-guide-red-dead-redemption-2)]. **We take** the wind and your own scent. **We leave** the bright colour: ours has to pass for a photograph.
+- **A heart hit kills, but not at once.** A person whose heart is destroyed can still act for about 10 to 15 seconds on the oxygen left in the brain; only the brain or the upper spine stops somebody immediately [S, by search: [Police1, quoting the FBI's 1989 report on handgun wounds](https://www.police1.com/patrol-issues/articles/the-truth-about-handgun-knockdown-power-sbVbunukAUhf5IyX)]. It is about bullets; that a deep thrust or an arrow does the same is [G].
+- **Arrows do go through skulls.** Bones from a medieval friary in Exeter show it [S, by search: [University of Exeter](https://news-archive.exeter.ac.uk/2020/may/title_794452_en.html)]. A longbow did that. That a lighter bow, or a glancing hit, slides off the bone is [G].
+- **Red Dead Redemption 2** shows the deadliest places first (brain and heart), and at the last rank also lungs, neck, stomach, spine [S, by search: [Red Dead Wiki](https://reddead.fandom.com/wiki/Dead_Eye_Targeting)]. **We take** that it is learned in steps.
 - **Gaps.** No figure found for how far a goat, a deer or a person smells somebody in the wind. No study found on how well speech is understood when it is both slower and lower. Nothing found on how Red Dead's Eye treats sound. All three need looking up before the numbers are set.
 
 ## 4. The plan
@@ -75,6 +84,38 @@ Plan and task handoff. Written 28 December 2026, task 63 in [the tracker](unfini
 - **What it is** [P]: told by how it moves and its faint tint. Blood low and heavy, smoke rising, sweat and animals trailing behind the body, the dead spreading wide.
 - **Your own** [P]: you see it leave you. If it blows to the goat or the Pale One, they know. Go round, or wash first. This makes the wind count for animals and Pale Ones all the time, not only with the Eye open, so the hunt must be tried again afterwards.
 
+### Weak spots: heart, brain and the rest
+[J] They can be aimed at and hit, with the bow, the shepherd's pole, the knives and the like. Hitting one brings the Eagle Eye up. How is [P]:
+
+- **Seen and heard.** With the Eye open, the heart of whoever is fighting you shows as a faint dark pulse inside the chest, in time with a heartbeat you can hear. The head, throat and the rest show as a slight warmth on the body as your aim comes near. No bright X-ray. A frightened or worn-out enemy's heart beats faster. Blood loss speeds it, then weakens it.
+- **What a hit does:**
+
+| Spot | What happens |
+|---|---|
+| Brain | Down at once. A blunt blow to the head stuns or knocks out. |
+| Heart | They die, but may come on for a few seconds more. Hold them off. |
+| Throat, inner thigh | Heavy bleeding, weaker by the second (`055zzzzzh`). |
+| Lungs, belly | Short of breath, bent over, slow. Fatal later if nobody helps. |
+| Weapon hand or arm | Drops the weapon or strikes weakly. |
+| Knee | Falls or limps. |
+
+- **What reaches what:**
+
+| Weapon | Good for |
+|---|---|
+| Bow | All of them, if there is a clear line. |
+| Shepherd's pole, point | Heart, throat, belly, thigh, from out of their reach. |
+| Shepherd's pole, shaft | Head, weapon hand, knee. |
+| Knife | Heart, throat, belly, thigh, but only up close: after a dodge, in a hold, or from behind. |
+| Axe, club, stone, fists | Head, hand, knee. |
+
+- **Aiming a blow.** Locked on, a small move of the right stick chooses high, middle or low, and with the Eye open the exact spot. The blow, the arm and the wound all go there. With no aim given, blows land as they do now. The right stick turns the camera and R3 changes target today, so this has to be tried on the pad.
+- **It must be earned.** A raised guard covers head and chest, thick hide or iron turns a weak blow, ribs can stop a knife, and people move. Openings come after they strike, miss, stumble or tire.
+- **Bringing the Eye up.** A clean hit on a weak spot fills the focus. In a fight it also opens the Eye by itself for about two seconds, free, so one good hit sets up the next. It cannot chain for ever: the same person gives it once every few seconds.
+- **Learned in steps.** Heart and brain first, the others with the Eye's levels.
+- **Who shows them.** People fighting you, Pale Ones, and animals you hunt, so a clean shot is a quick death. Never people at peace, never children.
+- **With care.** As `docs/WOUNDS.md` has it: no parts lost, no cry of triumph.
+
 ### The four ways it shows
 - **Play:** hear somebody behind you before you see them; approach from downwind; wash before a hunt; listen at a door.
 - **Movement:** a breath, the head turning a little to what is heard, the nose lifting to the wind.
@@ -87,16 +128,20 @@ Plan and task handoff. Written 28 December 2026, task 63 in [the tracker](unfini
 3. **One slow clock.** `VB.slow` in the main frame (`001`) already slows the world. Battle Focus and the killcam write it, and `008` and `010` set it to 0, so it needs one owner that picks the slowest. Lisuna's days run their own frame (`lisunaOpening.poll` in `055zzz4`) and never see it: her Eye needs the same thing there.
 4. **One slow place for sound.** Sounds start in about 25 modules, as recordings in memory, as `<audio>` players, and as notes made on the spot. Recordings and players can have their speed changed while they play; notes already set out in time cannot, so they are dulled and faded instead. Browser speech cannot change speed once it has begun. The module that already sees everything that goes to `master` (`055zzzzzzz3-place-sound.js`) is where this belongs. **This is the hard part.** Try it first on wind, one voice and one pair of feet.
 5. **Voices and footsteps.** Clues picked four times a second from what the Eye already marks. Send Jessie a clip.
-6. **Scent.** Pooled wisps moved on the GPU, driven by `hyg107Smell`, the wind, the rain and the dead (`ROT16`). Then the wind in what animals and Pale Ones notice.
-7. **Lisuna's Eye too,** then the briefs, `source/main/INDEX.md` and a release.
+6. **Weak spots.** One list of places on the real skeleton, so they move with the body (`partPt` guesses from height and must go). One rule for where a blow landed, used by arrows and blades: it replaces the chance in `cbZone` when the player aims, and passes the place on to `HH.wounds16`. The arm must reach the spot (`055zzzzzz9-blows.js` already does this for punches to the face). Bow first, then the pole, then the knives.
+7. **Scent.** Pooled wisps moved on the GPU, driven by `hyg107Smell`, the wind, the rain and the dead (`ROT16`). Then the wind in what animals and Pale Ones notice.
+8. **Lisuna's Eye too,** then the briefs, `source/main/INDEX.md` and a release.
 
 **Frame rules:** nothing new per frame, fixed pools for clues and wisps, nothing worked out for what is out of reach. Must hold on an iPhone 13.
 
-**Tests to write:** `tests/eagle-senses.cjs` on the pad. The world and the sound slow by the same amount and both come back; a voice behind her is louder with the Eye open and comes from the right side; no clue without something there; wisps go where the wind goes; scent upwind of a deer scares it and downwind does not; story scenes are untouched; old saves load. With `eagle-eye`, `last-line` (`PART=signs`), `story`, `smooth-frame` and `place-sound`.
+**Tests to write:** `tests/eagle-senses.cjs` on the pad. The world and the sound slow by the same amount and both come back; a voice behind her is louder with the Eye open and comes from the right side; no clue without something there; wisps go where the wind goes; scent upwind of a deer scares it and downwind does not; story scenes are untouched; old saves load; an arrow, the pole's point and a knife aimed at the heart land there within a hand's breadth, on people who are moving; a guard stops them; the same hit off to the side does not count; a clean hit opens the Eye once. With `eagle-eye`, `last-line` (`PART=signs`), `story`, `smooth-frame` and `place-sound`.
 
 ## 6. For Jessie to decide before anybody starts
 1. About half speed when it is calm and a third in a fight, or a third always?
 2. Speech at about 70% so the words can be followed, or as slow as everything else?
-3. Does Lisuna get the fighting half too (the marks for the bow), or only the listening, tracking half?
+3. Does Lisuna get all of the fighting half? Claude's pick, changed after the pole and knives were added: she gets the weak spots with her pole and her bone knife, and not the five marks for a volley of arrows.
 4. Does your own scent warn animals and Pale Ones all the time, even with the Eye closed?
-5. After the caves of task 60, or before them?
+5. ~~After the caves of task 60, or before them?~~ Before them, as Claude reads "Ok let's discuss the eagle eye then you can begin".
+6. Does a clean hit open the Eye by itself for a moment, or only fill it? Claude's pick: both.
+
+Claude's picks for the rest, told to Jessie on 28 December and not answered yet: 1, half when calm and a third in a fight; 2, about 70%, chosen from a clip; 4, yes. Also: the calm Eye should last longer than now (about 14 s at the start), because at half speed 8 s shows only 4 s of what happens.
