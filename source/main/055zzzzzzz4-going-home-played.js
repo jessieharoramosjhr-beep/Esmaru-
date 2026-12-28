@@ -314,9 +314,22 @@
   const PIT = { x: 1e9, z: 0, w: 0 };
   function pit(k, heap) { if (k <= .02) return; tip(); if (PIT.x !== W.x || PIT.z !== W.z || PIT.w !== W.yaw) { PIT.x = W.x; PIT.z = W.z; PIT.w = W.yaw; for (const q of ['home16pit', 'home16heap']) { const o = IB82.M[q]; if (o && o.buf) gl.deleteBuffer(o.buf); } ib82Def('home16pit', s => sand(s, 0), { yaw: false }); ib82Def('home16heap', s => sand(s, 1), { yaw: false }); } G.ST.pit = .5 + .5 * k; G.ST.heap = heap ? 1 : 0; }
   G.tip = tip;
+  /* level black sand above the tide, as long as she is: is it, here, lying that way round */
+  function level(x, z, w) { const y = gy(x, z), c = Math.cos(w), n = Math.sin(w); if (y < SEA + 1.05) return false; const q = (u, v) => gy(x + u * c + v * n, z - u * n + v * c), a = q(1, 0), b0 = q(-1, 0), e = q(0, .6), f1 = q(0, -.6); if (Math.abs(a - b0) > .66 || Math.abs(e - f1) > .46 || Math.abs((a + b0) / 2 - y) > .13 || Math.abs((e + f1) / 2 - y) > .11) return false; for (const u of [1.1, 0, -1.1]) if (!standOK(Math.floor(x + u * c), Math.floor(q(u, 0) + .15), Math.floor(z - u * n))) return false; return get(Math.floor(x), groundY(Math.floor(x), Math.floor(z)), Math.floor(z)) === SAND || (g119At(x, z)?.black || 0) > .3; }
+  /* the nearest such place on foot from where Aulinai lies, or null. On some islands she lies on a ledge under a cliff with no sand at all (83948794, 28 Dec): nobody digs a grave in rock with her hands, so there it is not one of the ways.
+     Walked outward once, a column at a time, no further than somebody could carry her along the shore */
+  const FAR = 26, SD = { x: NaN, z: 0, at: null };
+  function sands(B) {
+    if (SD.x === B.x && SD.z === B.z) return SD.at; SD.x = B.x; SD.z = B.z; SD.at = null; const w = FAR * 2 + 1, x0 = Math.floor(B.x) - FAR, z0 = Math.floor(B.z) - FAR, top = new Int16Array(w * w), Q = new Int32Array(w * w); let h = 0, t = 0;
+    const put = (x, z, y) => { const i = x - x0, k = z - z0; if (i < 0 || k < 0 || i >= w || k >= w || x < 3 || z < 3 || x > SX - 4 || z > SZ - 4 || top[i + k * w]) return; for (const d of [0, 1, -1, -2]) if (y + d > SEA && standOK(x, y + d, z)) { top[i + k * w] = y + d; Q[t++] = i + k * w; return; } };
+    for (let k = 0; k < 9 && !t; k++) put(Math.floor(B.x) + k % 3 - 1, Math.floor(B.z) + (k / 3 | 0) - 1, Math.floor(B.y + .4));
+    while (h < t) { const j = Q[h++], x = x0 + j % w, z = z0 + (j / w | 0), y = top[j]; for (let o = 0; o < 3.1; o += .4) if (level(x + .5, z + .5, o)) return SD.at = { x: x + .5, y, z: z + .5 }; put(x + 1, z, y); put(x - 1, z, y); put(x, z + 1, y); put(x, z - 1, y); }
+    return null;
+  }
+  G.sands = sands;
   function shore() {
     const s = story(), B = HH.lastLine16.spot; s.home16.at = 'shore'; s.home16.on = 'shore'; X.save(); ACT.length = 0; if (s.home16.mum) K.mum = G.add('Mira Vale', P.x + 1, P.z + 1, P.yaw, { at: G.HD, handT: 1, hs: C.s > 0 ? 0 : 1 }); else K.mum = null; for (const n in G.START) slow(n, G.START[n]); G.sag = 0; G.grip = 1; K.hoist = 9; K.ph = ''; G.dead(X.site); G.live = 'dig'; G.inArms = true; G.bare(true); let dug = -1, sc = 0, scT = 9, spotOK = false, chk = 0; VO()?.warm?.('home');
-    const sea = Math.atan2(-X.sea[1], X.sea[0]), lies = (x, z, w) => { const y = gy(x, z), c = Math.cos(w), n = Math.sin(w); if (y < SEA + 1.05 || Math.abs(y - P.y) > .8 || Math.hypot(x - B.x, z - B.z) > 34) return false; const q = (u, v) => gy(x + u * c + v * n, z - u * n + v * c), a = q(1, 0), b0 = q(-1, 0), e = q(0, .6), f1 = q(0, -.6); if (Math.abs(a - b0) > .66 || Math.abs(e - f1) > .46 || Math.abs((a + b0) / 2 - y) > .13 || Math.abs((e + f1) / 2 - y) > .11) return false; for (const u of [1.1, 0, -1.1]) if (!standOK(Math.floor(x + u * c), Math.floor(q(u, 0) + .15), Math.floor(z - u * n))) return false; const b = get(Math.floor(x), groundY(Math.floor(x), Math.floor(z)), Math.floor(z)); if (b !== SAND && !((g119At(x, z)?.black || 0) > .3)) return false; W.x = x; W.z = z; W.yaw = w; W.A = null; W.y = y; return true; },
+    const sea = Math.atan2(-X.sea[1], X.sea[0]), lies = (x, z, w) => { const y = gy(x, z); if (Math.abs(y - P.y) > .8 || Math.hypot(x - B.x, z - B.z) > 34 || !level(x, z, w)) return false; W.x = x; W.z = z; W.yaw = w; W.A = null; W.y = y; return true; },
       /* where she is looking, or a pace from it: she lies along the beach, with her head whichever way the sand is even */
       good = () => { const x = P.x - Math.sin(P.yaw) * .95, z = P.z - Math.cos(P.yaw) * .95; for (const r of [0, .55, 1.05]) for (let k = 0; k < (r ? 6 : 1); k++) for (const w of [0, .4, -.4, .8, -.8, 1.2, -1.2, 1.57]) if (lies(x + Math.sin(k * 1.047) * r, z + Math.cos(k * 1.047) * r, sea + w)) return true; return false; };
     X.ctx.travel('shore16', { x: P.x, y: P.y, z: P.z }, { free: true, noJump: true, noPin: true, hold: () => true, reach: .01, pace: .40, chapter: '', goal: '', hint: '', tod: hour(),
@@ -327,6 +340,7 @@
         /* by hand, in sand that runs back in */
         leg.freeze = true; const e = 1 - Math.exp(-dt * 5); P.yaw += wrap(c117Yaw(W.x - P.x, W.z - P.z) - P.yaw) * e; P.pitch += (-.98 - P.pitch) * e; dip += (1 - dip) * e; scT += dt; G.scoop = scT < .55 ? Math.sin(Math.PI * scT / .55) : 0; if (scT > .8) dug = Math.max(0, dug - dt * .022); G.prompt('Dig'); if (press && scT > .28) { scT = 0; sc++; dug += .058; snd('stepSand', .75); buzz(.08, .14, 70); } G.dug = dug; if (dug >= 1) return 'dug'; } catch (e2) { G.bad(e2, 'dig'); return 'dug'; } } },
       () => { dip = 0; G.clear(); G.setOwn(false); G.scoop = 0; s.home16.dug = sc; G.log.push('dug ' + sc); grave(W.x, W.z, W.yaw, 'shore'); });
+    /* she sets off looking toward the sand */ const to16 = sands(B); if (to16 && Math.hypot(to16.x - P.x, to16.z - P.z) > 2.2) P.yaw = Math.atan2(-(to16.x - P.x), -(to16.z - P.z));
   }
 
   /* ---------- in, and back in ---------- */

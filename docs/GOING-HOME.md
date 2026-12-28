@@ -19,7 +19,7 @@ for both, and begin, make a song to convey the emotion". The song is [LAST-LINE-
 | Her mother | If she came to the beach she walks at Aulinai’s head with a hand under it. If nobody came she is at the quern. “Mom.” The stone stops | |
 | The wall of Himal | The neighbours stand in the gap. Lisuna’s arms start to shake. One of them moves | Hold A |
 | The stones | Fifteen. You carry up to three at a time and set them; the others carry too, and the last one is always yours | Stick, A |
-| Bury her here | Find level black sand above the tide, dig with your hands while it runs back in, lay her down (“Here. Hold on.”), and every stone is yours | A |
+| Bury her here (only where there is black sand she can walk to: on a ledge of rock it is not offered) | Find level black sand above the tide; she sets off looking toward the nearest, dig with your hands while it runs back in, lay her down (“Here. Hold on.”), and every stone is yours | A |
 | Asha | If she had her promise she comes at dusk with the water jar and a lit lamp, wherever Aulinai lies, and puts them down | |
 
 **Who speaks at the wall** comes from the last two days: Dara if Lisuna told her about her brother and said she had seen it; Asha if she was walked round the fold safely; Oren if Lisuna kept what he

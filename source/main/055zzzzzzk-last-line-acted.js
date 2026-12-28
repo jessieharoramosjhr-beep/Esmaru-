@@ -211,7 +211,7 @@
       ['Lisuna', '“Castilian cloth.”', 3.8, null, 'castilian'],
       ['', '', 2.4, () => { cut('two'); go(H.l, 'belt', 1.1, 'pinch', .02); to('lean', -.30, 1.1); later(1.5, () => { wool = 3; shape(H.l, 'half'); }); }, 'belt']], leave); }
     function leave() { go(H.r, 'cheek', 1.4, 'half'); go(H.l, mum ? 'mumArm' : 'shoulder', 1.4, 'half'); to('lean', -.56, 1.4); to('nod', -.24, 1.2); const worn = !!(typeof CLOTHES16 !== 'undefined' && CLOTHES16.st?.cape);
-      const home = HH.goingHome16?.on && x.L && !later16() ? [['Take her home.', () => { story.strandSide = K.n; lifts('home'); }]] : [], here = home.length ? [['Bury her here.', () => { story.strandSide = K.n; lifts('shore'); }]] : [];
+      const home = HH.goingHome16?.on && x.L && !later16() ? [['Take her home.', () => { story.strandSide = K.n; lifts('home'); }]] : [], here = home.length && HH.goingHome16.sands(HH.lastLine16.spot) ? [['Bury her here.', () => { story.strandSide = K.n; lifts('shore'); }]] : [];
       ask([...home, [worn ? 'Cover her face with your cape.' : 'Cover her face with palm leaves.', () => { story.strand = 'cape'; story.strandWith = worn ? 'cape' : 'leaves'; story.strandSide = K.n; if (worn) HH.closet16?.lose?.(); covers(); }], ['Sit with her until the tide turns.', () => { story.strand = 'sat'; story.strandSide = K.n; sits(); }], ...here]); }
     const later16 = () => id === 'later16';
     /* both arms under her. The first heave does not make it off the sand; and then she stands up with her (055zzzzzzz3 holds her from here on) */

@@ -14,13 +14,14 @@ const KIT=X=>{
   const go=how=>G(`(HH.goingHome16.start({...HH.lastLine16.args,mum:HH.lastLine16.heard==='ralena'},'${how}'),1)`);
   /* what hangs from a shoulder hangs down. On one island a cape stood straight up over a woman's head: the block under her was higher than the ground that is drawn (28 Dec 2026) */
   const hangs=async w=>{const r=await J(`(()=>{const I=HH.islandWear117.ISW117,o=[];let n=0;for(const c of C117.cast){if(c.off||!c.dna)continue;const id=Number(c.dna.uid),s=I.st.get(id+':act')||I.st.get(id);if(!s||!s.init)continue;for(const p of s.pieces){if(p.kind!=='cape'&&p.kind!=='shawl')continue;let b=-1e9,y=0;for(let i=0;i<p.N;i++)b=Math.max(b,p.p[i*3+1]);for(let i=0;i<p.C;i++)y+=p.p[p.pinIdx[i]*3+1]/p.C;n++;if(b-y>.2)o.push(c.who+' '+p.kind+' '+(b-y).toFixed(2)+' m up')}}return [n,o.join(', ')]})()`);ok(!r[1],w+': capes and shawls hang down ('+r[0]+') '+r[1])};
+  const miss=()=>J("(()=>{const u=c117Dna('Lisuna').dna.uid,e=HH.reach16.each().find(e=>e[0]===u);return e&&e[1][1]>.95?e[2][1]:9})()");
   /* at the last stone: her hand is on it, and nobody has turned to go yet */
   const last=async(all)=>{const r=await J("(()=>{const u=c117Dna('Lisuna').dna.uid,e=HH.reach16.each().find(e=>e[0]===u),A=HH.goingHome16.ACT.filter(a=>!a.off);return[e&&e[1][1]>.95?e[2][1]:9,A.length,A.filter(a=>a.path).length]})()");ok(r[0]<.05,'her hand is on the stone: '+(r[0]*100).toFixed(1)+' cm off');if(all)ok(r[2]===0,'and nobody goes before it is down ('+r[1]+' there)')};
   /* one scene: L = [beat, seconds into it, picture] */
   const scene=async(live,L)=>{
     let q=await until(q=>q.live===live&&!!q.beat,'the scene '+live,90000);const got=[];
     for(const[b,sec,pic,want,then]of L){for(let i=0;i<40&&(await st()).beat!==b;i++)await step(1,b);q=await st();got.push(q.beat);if(q.page){seen.push(q.page);if(!SPEECH.test(q.page))ok(false,'a caption nobody says: '+q.page)}if(want&&!want.test(q.page||''))ok(false,b+': says '+q.page);
-      if(pic){await step(sec);await shot(pic,3);q=await st();if(q.beat!==b)ok(false,pic+' is a picture of '+q.beat);if(then)await then()}}
+      if(pic){await step(sec);if(then){/* a body comes round to a new pose over some drawn frames, and hardly any were drawn on the way here */let was=9;const o=[];for(let i=0;i<24;i++){await X.paint();const m=await miss();o.push(m.toFixed(3));if(i>3&&Math.abs(m-was)<.002)break;was=m}if(+o[0]!==+o[o.length-1])console.log('     her hand, frame by frame: '+o.join(' '))}await shot(pic,3);q=await st();if(q.beat!==b)ok(false,pic+' is a picture of '+q.beat);if(then)await then()}}
     ok(JSON.stringify(got)===JSON.stringify(L.map(l=>l[0])),live+': '+got.join(', '));
     for(let i=0;i<30&&(await st()).live===live&&!(await X.said())[2].length;i++)await step(1);beats.push(...got);return st()};
   /* along the way on the stick, looking where it goes. n: what is left when to stop */
@@ -46,7 +47,7 @@ module.exports={STORY:{home:{...TOLD},alone:{fold:'kept',warning:'silent'},shore
   async home(X){
     const{J,G,press,wait,shot,ok,st,said}=X,k=KIT(X);await k.kneel(true);
     /* from the beach scene itself: its last choice, on the pad */
-    let found=false;for(let i=0;i<160&&!found;i++){const nav=(await said())[2];const at=nav.findIndex(t=>/Take her home/.test(t));if(at>=0){ok(nav.some(t=>/Bury her here/.test(t)),'she can be taken home or buried here: '+nav.join(' | '));for(let j=0;j<8;j++){const c=await X.page.evaluate(()=>[...document.querySelectorAll('#lisunaNight nav button')].findIndex(b=>b.getAttribute('aria-current')==='true'));if(c===at)break;await press(c<at?13:12);await wait(160)}await wait(450);await press(pad.A);found=true;break}if(nav.length){await wait(450);await press(pad.A);await wait(200)}else await J('(HH.lastLine16.acted.step(4),1)');await wait(60)}
+    let found=false;for(let i=0;i<160&&!found;i++){const nav=(await said())[2];const at=nav.findIndex(t=>/Take her home/.test(t));if(at>=0){const sand=await J('!!HH.goingHome16.sands(HH.lastLine16.spot)');ok(nav.some(t=>/Bury her here/.test(t))===sand,(sand?'she can be taken home or buried here: ':'only rock here, and burying her is not offered: ')+nav.join(' | '));for(let j=0;j<8;j++){const c=await X.page.evaluate(()=>[...document.querySelectorAll('#lisunaNight nav button')].findIndex(b=>b.getAttribute('aria-current')==='true'));if(c===at)break;await press(c<at?13:12);await wait(160)}await wait(450);await press(pad.A);found=true;break}if(nav.length){await wait(450);await press(pad.A);await wait(200)}else await J('(HH.lastLine16.acted.step(4),1)');await wait(60)}
     ok(found,'came to the choice');await J('(HH.lastLine16.acted.hold=true,1)');for(let i=0;i<60&&!/lift|heave|up/.test(await J('HH.lastLine16.beat||""'));i++)await J('(HH.lastLine16.acted.step(.4),1)');await J('(HH.lastLine16.acted.step(1.6),1)');await shot('home-1-the-lift');await J('(HH.lastLine16.acted.hold=false,1)');for(let i=0;i<40&&(await st()).live!=='carry';i++){await J('(HH.lastLine16.acted.step(1),1)');await wait(80)}
     let q=await k.until(q=>q.live==='carry','carrying her',60000);ok(q.live==='carry'&&q.song==='carry','she carries her, and the song starts now: '+q.song);
     /* her weight: she sinks in her arms, A holds her up again; left alone, Lisuna goes down */
@@ -73,7 +74,10 @@ module.exports={STORY:{home:{...TOLD},alone:{fold:'kept',warning:'silent'},shore
     const s=await k.up();ok(s.strand==='home'&&s.grave16.on==='himal'&&!s.grave16.who,'she lies outside the wall, and nobody spoke');await k.clean()},
   /* on the beach, alone: find the place, dig with your hands, stones; and what one tide does when it is too low */
   async shore(X){
-    const{G,J,press,wait,shot,stick,ok,st}=X,k=KIT(X);await k.kneel(false);await k.go('shore');
+    const{G,J,press,wait,shot,stick,ok,st,said}=X,k=KIT(X);await k.kneel(false);
+    /* a ledge under a cliff has no sand to dig in: there it is not one of the ways, or she would look for a place for ever (island 83948794) */
+    if(!await J('!!HH.goingHome16.sands(HH.lastLine16.spot)')){let nav=[];for(let i=0;i<160&&!nav.some(t=>/Take her home/.test(t));i++){nav=(await said())[2];if(nav.some(t=>/Take her home/.test(t)))break;if(nav.length){await wait(450);await press(pad.A);await wait(200)}else await J('(HH.lastLine16.acted.step(4),1)');await wait(60)}await shot('shore-0-only-rock');ok(nav.length===3&&!nav.some(t=>/Bury/.test(t)),'only rock here, and burying her is not offered: '+nav.join(' | '));return}
+    await k.go('shore');
     let q=await k.until(q=>q.live==='dig','looking for a place',60000);for(let i=0;i<70;i++){q=await st();if(q.key==='Here')break;await G('(P.yaw+=.5,P.pitch=-.6,1)');if(i%4===3){await stick(-.8);await wait(600);await stick(0)}await wait(180)}
     ok(q.key==='Here','a place on the black sand');await shot('shore-1-here');await press(pad.A);await wait(300);
     for(let i=0;i<70;i++){await press(pad.A);await wait(60);const d=await J('[HH.goingHome16.dug,HH.goingHome16.live]');if(i===7)await shot('shore-2-by-hand',1);if(i===15)await shot('shore-3-deeper',1);if(d[1]==='lay')break}
