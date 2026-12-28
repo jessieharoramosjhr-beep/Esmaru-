@@ -3554,10 +3554,11 @@ tools/mocap/retarget.py,tools/mocap,9833,87e3f34c425154b628623d0d747c1b15b6c0363
 tools/mocap/track-face.py,tools/mocap,2611,bb6127f854673536a9d816d4804d26cabe9b0e62
 tools/mocap/track-hands.py,tools/mocap,1110,a19e7988276142b5d649cbb0aa6d51c639beabd7
 tools/mocap/track.py,tools/mocap,3026,3f9c2ad7c448822eb91f106c8af1d46be72600fd
+tools/music/how-alive.py,tools/music,1874,8065a5fe9742d8655d1ded88b07609b46628982b
 tools/music/night-qa/chroma.py,tools/music,1100,4fbb8afb50476f7424b57d5226cee10c67e567ff
 tools/music/night-qa/levels.py,tools/music,1269,81d9befda461b79ae9846618a439b4fbaffec964
 tools/music/night-qa/sheet.py,tools/music,2007,91d131e27735cedd0d3909ff6440cf406058d23f
-tools/music/render-last-line-acoustic.py,tools/music,40169,2b0497ede3f5d97861beac4c5d1e5d6d57edf544
+tools/music/render-last-line-acoustic.py,tools/music,40645,da07be43f96be694005a41a1e406e049814fe8fb
 tools/music/render-last-line.py,tools/music,31654,80e9cbacc1545e11017770e3edf92a985fedb788
 tools/music/render-night.py,tools/music,47255,6623fbb4fe6893438b5d0753cb4ef05ed998c8e1
 tools/music/render-sisters.cjs,tools/music,7536,f2ac25f67dceb2b76fd2b9259eca570b8eb176fb

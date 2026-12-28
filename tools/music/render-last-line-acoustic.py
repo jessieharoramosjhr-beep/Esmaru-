@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
-"""Render "I'll Bring the Light", the song of The Last Line (docs/LAST-LINE-SONG.md). Second version.
+"""UNFINISHED, handed to Codex on 28 Dec 2026 (work sheet 57). It stops with an error in touch(). What is wrong and what is left:
+docs/LAST-LINE-SONG.md, "Take over here".
 
-    python3 -I tools/music/render-last-line.py <samples-dir> [out-dir]
+The third version of "I'll Bring the Light", the song of The Last Line: the notes of the second (render-last-line.py, which works and made the files
+in the game), played with a real bow, because Jessie said of the second: "It sounds good however the sounds sounds too electronic". When it is
+finished it replaces render-last-line.py.
+
+    python3 -I tools/music/render-last-line-acoustic.py <samples-dir> <out-dir>      (without an out-dir it writes over the song in the game)
 
 Jessie, 28 Dec 2026, about the first version (flutes, harp, horns, drums, a big string swell): "it sounds too much like the
 Avatar soundtrack, and I also don't feel like it's sad enough ... that is literally her childhood best friend ... you should
