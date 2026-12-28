@@ -50,8 +50,11 @@ const fails = [], ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + m);
   const tapIn = async () => { for (let i = 0; i < 400; i++) { const st = await page.evaluate(() => { const b = document.getElementById('boot110'); return !b ? 'gone' : b.classList.contains('tap16') ? 'tap' : 'wait'; }).catch(() => 'wait'); if (st === 'gone') return; if (st === 'tap') { await page.tap('#boot110').catch(() => {}); } await page.waitForTimeout(450); } };
   const title = async () => { await tapIn(); await page.waitForFunction(() => !document.getElementById('boot110') && /The Story/.test(document.body.innerText), null, { timeout: 180000 });
     const old = await page.evaluate(() => window.__oldMenu16); ok(!old, 'the old First Light / Dark Path menu never showed while loading (' + old + ' times)'); };
-  const swState = () => page.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); const ks = await caches.keys();
-    return { ctl: !!navigator.serviceWorker.controller, active: r && r.active && r.active.state, waiting: !!(r && r.waiting), installing: !!(r && r.installing), caches: ks.filter(k => /^esmaru-v|^hollow-hearth-v/.test(k)) }; });
+  /* the offline copy is one store, and the worker says which build in it is complete (game/sw.js) */
+  const swState = () => page.evaluate(async () => { const kept = () => new Promise(r => { const c = navigator.serviceWorker.controller; if (!c) return r(''); const on = e => { if (e.data && e.data.offline16) { navigator.serviceWorker.removeEventListener('message', on); r(e.data.offline16.now || ''); } };
+    navigator.serviceWorker.addEventListener('message', on); c.postMessage({ offline16: 1, fill: 2500 }); setTimeout(() => r('?'), 6000); });
+    const r = await navigator.serviceWorker.getRegistration(); const ks = await caches.keys();
+    return { ctl: !!navigator.serviceWorker.controller, active: r && r.active && r.active.state, waiting: !!(r && r.waiting), installing: !!(r && r.installing), caches: ks.filter(k => /^esmaru-|^hollow-hearth-v/.test(k)), build: await kept() }; });
 
   /* 1. first visit installs the offline copy; then launch again under it */
   await page.goto(url, { waitUntil: 'load', timeout: 180000 }); await title();
@@ -103,12 +106,12 @@ const fails = [], ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + m);
   await page.waitForSelector('#secondKnock', { state: 'attached', timeout: 60000 }).then(() => ok(true, 'The Story opens Lisuna\'s opening'), () => ok(false, 'The Story opens Lisuna\'s opening'));
   await page.screenshot({ path: path.join(QA, '3-opening.png') });
   /* let the new worker finish installing and take over while the opening is up */
-  for (let i = 0; i < 60; i++) { const s = await swState().catch(() => null); if (s && s.caches.some(k => /-next$/.test(k)) && !s.installing && !s.waiting) break; await page.waitForTimeout(1000); }
+  for (let i = 0; i < 60; i++) { const s = await swState().catch(() => null); if (s && /-next$/.test(s.build) && !s.installing && !s.waiting) break; await page.waitForTimeout(1000); }
   await page.waitForTimeout(3000);
   const s2 = await swState().catch(() => ({})); console.log('after the deploy', JSON.stringify(s2), 'reloads since the tap', loads - loads0);
   ok(await page.evaluate(() => !!document.getElementById('secondKnock')), 'the opening is still up: no reload threw the player back to the title');
   ok((s2.caches || []).length === 1, 'only one offline copy is kept');
-  ok((s2.caches || []).length === 1 && /-next$/.test(s2.caches[0]), 'the new version installed (an old copy did not crowd it out)');
+  ok((s2.caches || []).length === 1 && /-next$/.test(s2.build), 'the new version installed (an old copy did not crowd it out)');
   await pad.press(page, pad.B);
   /* the Story then asks about slaves, may reload once to size the island, and lands at the canoe */
   let running = false;

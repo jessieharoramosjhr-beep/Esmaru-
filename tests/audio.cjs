@@ -166,11 +166,13 @@ const server = http.createServer((req, res) => {
     // The real service worker must install all new files and serve one when network is unavailable.
     const context = await browser.newContext(); const offline = await context.newPage();
     await offline.goto(base + '/index.html', {timeout:120000});
-    const BUILD = 'esmaru-v' + fs.readFileSync(path.join(root, 'sw.js'), 'utf8').match(/const BUILD = 'esmaru-([^']+)'/)[1]; /* the current release, not a fixed one */
-    const cache = await offline.evaluate(async (BUILD) => { await navigator.serviceWorker.ready;
+    /* the offline copy keeps everything in one store, by path and fingerprint; the worker says when it is complete (game/sw.js, docs/IPHONE.md) */
+    const cache = await offline.evaluate(async () => { await navigator.serviceWorker.ready;
       if(!navigator.serviceWorker.controller) await new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}));
-      const keys=await caches.keys(), name=keys.find(k=>k===BUILD); const c=await caches.open(name);
-      return {name, files:(await c.keys()).map(r=>new URL(r.url).pathname)}; }, BUILD);
+      const ask=()=>new Promise(r=>{const c=new MessageChannel(),on=e=>{if(e.data&&e.data.offline16){navigator.serviceWorker.removeEventListener('message',on);r(e.data.offline16)}};navigator.serviceWorker.addEventListener('message',on);navigator.serviceWorker.controller.postMessage({offline16:1,build:window.HH_BUILD||'',fill:4000});setTimeout(()=>r(null),9000)});
+      for(let i=0;i<30;i++){const s=await ask();if(s&&s.now&&s.have>=s.need)break;await new Promise(r=>setTimeout(r,1000))}
+      const name=(await caches.keys()).find(k=>k==='esmaru-files'); const c=await caches.open(name);
+      return {name, files:(await c.keys()).map(r=>new URL(r.url).pathname)}; });
     const expected=Object.values(manifest.assets).map(a=>'/'+a.file);
     assert(expected.every(file=>cache.files.includes(file)));
     await context.setOffline(true);

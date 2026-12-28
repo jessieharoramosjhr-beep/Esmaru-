@@ -28,18 +28,20 @@ HH.warm16 = (() => {
     const now = performance.now(); W.ms = Math.round(now - t0); W.why = why; api.last = W; sheet = bar = null; side = -1; if (typeof SHADE16 !== 'undefined') SHADE16.fast?.(false);
     const Z = window.SMOOTH16?.Z; if (Z) { Z.ema = 16.7; Z.lowT = Z.slowT = 0; Z.lastTs = 0; } DR.ema = 16; DR.lowT = 0; return true;
   }
-  /* one step behind the dark; true once there is nothing left to do */
-  api.step = function (dark) {
-    if (!api.on || api.done === dark && sheet !== dark) return true; const now = performance.now();
+  /* one step behind the dark; true once there is nothing left to do. From a timer (the supper reads the controller between pictures) it only answers. */
+  api.step = function (dark, timer) {
+    if (!api.on || api.done === dark && sheet !== dark) return true; if (timer) return false; const now = performance.now();
     if (sheet !== dark) { sheet = api.done = dark; t0 = now; side = -1; bar = null; W = { shots: 0, made: 0, long: 0, shaders: 0 }; if (typeof SHADE16 !== 'undefined') { SHADE16.fast?.(true); W.shaders = SHADE16.left?.() || 0; } }
     if (now - t0 > LIMIT) return end('time');
     /* the shaders first: they are being built beside the game, and a picture that needs one would have to stop and wait for it */
     const left = typeof SHADE16 !== 'undefined' && SHADE16.on ? SHADE16.left() : 0;
     if (side < 0) { if (left && now - t0 < 8000) { line(dark, .5 * (1 - left / Math.max(left, W.shaders))); return false; } side = 0; turn = tries = quiet = 0; W.waited = Math.round(now - t0); }
+    /* the ground too: every piece still waiting, and the one rebuild the game does when things have settled (010), which came two seconds into play */
+    if (!W.settled) { W.settled = true; HH.settle16?.(); W.ground = dirtyChunks.size; } while (dirtyChunks.size && performance.now() - now < 90) if (!processDirty(1)) break;
     const m0 = made(); looking = true; try { HU.builds = 0; buildBudget(); render(); } catch (e) { W.err = String(e && e.message || e); } finally { looking = false; }
     const n = made() - m0, ms = performance.now() - now; W.shots++; W.made += n || 0; if (ms > W.long) W.long = Math.round(ms);
-    quiet = n > 0 ? 0 : quiet + 1; line(dark, .5 + .5 * (side + Math.min(1, ++tries / 6)) / SIDES);
-    if (quiet >= 2 || tries >= 12) { side++; turn = side * Math.PI * 2 / SIDES; tries = quiet = 0; if (side >= SIDES) return end('built'); }
+    quiet = n > 0 || dirtyChunks.size && side === SIDES - 1 ? 0 : quiet + 1; line(dark, .5 + .5 * (side + Math.min(1, ++tries / 6)) / SIDES);
+    if (quiet >= 2 || tries >= (dirtyChunks.size && side === SIDES - 1 ? 60 : 12)) { side++; turn = side * Math.PI * 2 / SIDES; tries = quiet = 0; if (side >= SIDES) return end('built'); }
     return false;
   };
   return api;
