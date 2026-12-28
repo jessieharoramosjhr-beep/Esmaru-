@@ -37,7 +37,7 @@ now. The rest is mostly people and their cloth.
 | Remembered plants | `055zzzzz5`, `036`, `034` | See the table above. Not all at once when the hour turns: each plant has its own moment | |
 | Resolution governor | `055zzc-smooth-frame.js` | One long picture (a file coming in) no longer counts as a slow chip and drops the sharpness; two in a row do | |
 
-## Pictures on the graphics chip (1.14.28)
+## Pictures on the graphics chip (1.14.29)
 **[M]** At the supper, iPhone 13 profile, after one full turn of the lens: 308 MB of pictures, of which **182 MB were never
 drawn with**. An iPhone has no memory of its own for graphics; it all comes out of the 4 GB the whole phone shares.
 
@@ -51,8 +51,9 @@ drawn with**. An iPhone has no memory of its own for graphics; it all comes out 
 clothes lies a twin (`NAME.astz`) that goes to the chip as it is (ASTC, 8x8 blocks for skin, 6x6 where that isn't good
 enough). A 1024 picture takes 0.34 MB there instead of 5.3, and nothing is unpacked while playing, which is a small stop
 each time somebody new comes near. The download is about 1.5 times the JPG's.
-- **[M]** The same frozen moment with the pressed pictures and with the JPGs: 1.2% of the points differ, nearly all by one
-  step of 255; 9 of 708,143 by more than eight. The faces look the same side by side.
+- **[M]** The same frozen moment with the pressed pictures and with the JPGs, twice: 1.2 % and 9.4 % of the points differ
+  (another seat and another light), nine in ten of them by one step of 255; 9 of 708,143 and 42 of 605,111 by eight or more, the
+  most by 33. The faces look the same side by side.
 - Made by `tools/astc/press.py`; used by `ASTC1500.image` (`000z`). Devices that can't read them get the JPG. `?pressed=0`
   in the address turns them off for a comparison.
 - **After painting a picture anew, run `press.py` again.** Until then `build.py` leaves its twin out and says so.
@@ -60,6 +61,42 @@ each time somebody new comes near. The download is about 1.5 times the JPG's.
   against 40 and more for skin).
 - **[G]** The hands that once turned black on Jessie's iPhone fit a phone short of memory, which hands over pictures that
   decoded to nothing (`055v`). Pressed ones aren't decoded at all.
+
+## Freezes inside a scene (1.14.29)
+**[M]** The whole supper, played with the controller as an iPhone 13, drawing switched off, Ralena's memory of the raid
+included. Milliseconds of this computer's processor; what matters is the last three columns.
+
+| Build | Half the pictures under | 99 of 100 under | Longest | Pictures over 0.1 s |
+|---|---|---|---|---|
+| 1.14.27 | 22 ms | 1,927 ms | 3,129 ms | 46 |
+| 1.14.29 | @MED@ | @P99@ | @MAX@ | @OVER@ |
+
+**Why her memory stood still for three seconds a picture.** Nine people of the raid have no model of their own yet. A scene
+asked for each of them at the finest detail (110,000 to 137,000 points, 7 to 9 MB, up to a third of a second to make),
+however far off they stood. That is 70 MB where the budget was 40, so in every picture each one threw somebody else out,
+and all nine were made again.
+
+What was done, each on its own useful:
+- **How finely somebody is made follows how large they are in the picture** (`HH.phoneFaces16`, `055zzzo`). The finest body only for a
+  face that fills the picture, inside it, for longer than 0.7 s. **[M]** At a phone's size the middle one can't be told
+  apart from it farther off than about 0.9 m; the plain one can, close by.
+- **The budget never throws out somebody who is on the screen** (`051`): 64 MB, at most 112 MB, nobody used in the last 2.5 s.
+- **Whoever is wholly covered by their own model and clothes keeps no old body** (`HH.unseen16`, `055zzzzzzx`; `?oldbodies=1`
+  turns it off). It is made once for its measures and let go. What hangs on it (the outline a skirt swings from) stays.
+- **People a scene is going to need are made behind the dark** (`phoneFaces16.ahead`, `HH.warm16`), and their clothes are cut in
+  the first minutes, a thousandth or two a picture (`GARB16.early`). Ask for both where the scene is created
+  (`meet()` in `055zzzl`).
+- **A body is made in a third less time or better** (`023`, `032`, `055v`, `055zzz7c`). `tools/perf/same-bodies.cjs` builds 21
+  people at three details in two builds of the game and compares every number: all 84 the same.
+- `isBuffer` was asked of the chip whenever hair was drawn, and each answer waits for the chip. The memory layer (`000-a`) knows it.
+- `innerHeight` was asked for every person in every picture; the browser lays the page out anew to answer. Once a second is enough.
+
+**Lessons, both from builds that never went out:**
+- Letting an old body go also threw away the outline young Ralena's skirt hangs on, and she stood without one. If a thing is
+  let go, look for everything else that was filed under its name. `tests/unseen-bodies.cjs` watches this now.
+- A slip (`const k`, then `k *= …`) threw inside a guard, the guard switched the whole module off, and the picture was
+  only a little darker. A guard has to be asked: tests check `.err === null` and `.on === true`. And the build
+  now stops when a constant is assigned to (`build.py`, `assign-to-constant`).
 
 ## Rules for everything new
 1. **Never ask the chip** (`getParameter`, `isEnabled`, `getUniform`, `getError`, `readPixels`, `checkFramebufferStatus`)
@@ -72,7 +109,8 @@ each time somebody new comes near. The download is about 1.5 times the JPG's.
    moment to ask again, or they all ask in the same picture.
 5. **Pictures (textures) for people are pressed** (`tools/astc/press.py`, see above). And what a device can hold is asked with
    `iosGpu131` or `deviceMemory`, not with the quality setting: an iPhone on Balanced is still a phone.
-6. **Every push to main publishes the game.** Run `python build.py --release <version>` before the commit. The build tag
+6. **A scene says beforehand whom it will need** (`HH.phoneFaces16.ahead`, `GARB16.early`), where it is created and not where it starts.
+7. **Every push to main publishes the game.** Run `python build.py --release <version>` before the commit. The build tag
    changes only when the game's content does, so a push that changes only documents costs players nothing.
 
 ## Measuring

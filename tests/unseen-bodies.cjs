@@ -25,7 +25,7 @@ const ROOT=path.resolve(__dirname,'..'),QA=path.join(ROOT,'qa/unseen-bodies'),t0
   await ev(`(()=>{const Q=window.__made=[];const b0=buildHuman;buildHuman=function(dn){Q.push(dn&&dn.uid);return b0.apply(this,arguments)}})()`);
   await page.waitForFunction(()=>{const s=__fix111.ev('HH.unseen16.state()');return s.kept>=4&&s.covered===0},null,{timeout:60000,polling:300});const built0=await J('window.__made.length');await page.waitForTimeout(8000);
   const st=await J('HH.unseen16.state()'),built=await J('window.__made');log(JSON.stringify(st),'built meanwhile',built.length-built0);
-  assert.equal(st.err,null);assert.deepEqual(st.left,[],'nobody had to be left alone');assert.ok(st.freedMB>20,'the old bodies are let go: '+st.freedMB+' MB');assert.ok(built.length-built0<=1,'nobody is built over and over: '+built.slice(built0));
+  assert.equal(st.err,null);assert.deepEqual(st.left,[],'nobody had to be left alone');assert.ok(st.freed>=4&&st.freedMB>8,'the old bodies are let go: '+st.freed+', '+st.freedMB+' MB');assert.ok(built.length-built0<=1,'nobody is built over and over: '+built.slice(built0));
   /* one frozen moment, both ways, read back at once */
   const r=await page.evaluate(async()=>{const F=x=>__fix111.ev(x),gl=F('gl'),U=F('HH.unseen16'),P=WebGLRenderingContext.prototype,S0=F('S'),ap=S0.autoPerf;S0.autoPerf=false;F('resize')();
     const pn=performance.now,dn=Date.now,mr=Math.random,h=performance.now(),d=Date.now();let seed=1;performance.now=()=>h;Date.now=()=>d;Math.random=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};

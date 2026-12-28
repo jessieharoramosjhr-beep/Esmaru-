@@ -12,7 +12,7 @@
 
 | ID | Owner | Work branch or PR | Updated UTC | Last checkpoint and next action |
 |---|---|---|---|---|
-| 58 | Claude, movement and mission camera | [claude/kind-turing-ar6khu](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/claude/kind-turing-ar6khu) | 2026-12-28 09:03 | Building 1.14.28. Supper with the raid played on the newest build: 14 bodies made in play instead of a new set in every picture, 99 pictures of 100 within 0.15 s, longest 0.49 s (1.14.27: 3.1 s). Last cause found: young Ralena's clothes are only cut when she comes into the picture; making that happen behind the dark. Then tests and live. |
+| 58 | Claude, movement and mission camera | [claude/kind-turing-ar6khu](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/claude/kind-turing-ar6khu) | 2026-12-28 09:09 | Building 1.14.29 (the place sounds took 1.14.28; both are joined now). Checked by eye: brown skin by night in the whole raid, the Pale stay pale. Running on the joined game: old bodies, hanging skirts and the raid; the whole supper for the last pauses. Then smoke, title, offline copy, story, Eagle Eye, clothes, and live. |
 | LIGHT | Lighting | [gameplay/light-53](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/gameplay/light-53) | 2026-12-28 04:23 | [Handoff](LIGHT-IN-SHADE.md) · [e2ed9f0](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/e2ed9f0) · Claimed from 1.14.23. No tests yet. Capture baseline portraits and isolate sky, bounce and exposure. |
 | 08, 01 | Gameplay integration | [PR 12](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/12) | 2026-12-27 01:23 | [Test log](finish-five.md) · 03 and 07 released; that work was paused for Codex to take over. Remaining on this claim: 08, then 01. |
 | 50, 02, 05, 26 | Claude, movement and mission camera | [claude/kind-turing-ar6khu](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/claude/kind-turing-ar6khu) | 2026-12-28 05:18 | **50 landed in 1.14.24** (with 02's heel fix and 05's side-only run shot). Punches aimed at the face (every straight and haymaker measured on the face, man and woman), an upright guard of their time (hips near standing; the old Red Dead boxer's crouch under it held everyone 15 cm low), no bounce, the struck step back foot-behind-first, the dodge leans away, no pointed foot after a haymaker. `tests/straight-fists.cjs` (man passes all; one run's woman would not fight, now passed over). Deploy checks passed. Next: Jessie to play a fight and say if anything still reads as dancing; the islanders' own wrestling/grappling is proposed, not built |
@@ -81,7 +81,7 @@
 
 | ID | Area | Next action |
 |---|---|---|
-| 26 | [Black hands report][move] §5 | Likely cause closed in 1.14.16: a blank hand picture. Forced and tested, never seen on the reporting device. Confirm with Jessie before closing. |
+| 26 | [Black hands report][move] §5 | Likely cause closed in 1.14.16: a blank hand picture. A second one found 28 Dec: people without a model of their own had ink-black skin in dark scenes (the raid, candle rooms, bite night); mended in 1.14.29 (row 58). Never seen on the reporting device. Ask Jessie once 1.14.29 is live. |
 | 27 | [Grooming][live] | Review beard lengths by area, crew and settler hair growth, barber interactions and missing recordings. |
 | 28 | [Named Pale Ones][live] | Check recognition in the open, keeping distance and leaving gifts. Preserve the rule that a name is no cure. |
 | 29 | [Hair and loss](HAIR-AND-LOSS.md) | Track Ralena’s cut if Lisuna disappears. Keep the “You cut it” close-up as a note until requested. |

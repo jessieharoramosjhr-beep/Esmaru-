@@ -15,10 +15,12 @@
    Brown by night. An eye gets used to the colour of the night, so under a blue moon brown skin still looks brown beside
    everything else: the models' skin has kept its own colour by night since 24 Dec (055zzz7a, lsSkin and lsOut), the old
    body did not, and Ralena's sister and her husband stood mauve beside a brown Ralena (Jessie: "none of these people look
-   white"). The same rule for skin on the old body, in play too: where the light is bluer than white, three quarters of the
-   way back to the skin's own colour, and what the night's colour step (post, 000) is about to take out goes in before it. The
-   less so the more of the light is a flame. Pale and dead skin (hardly redder than blue) has none of it. [G]: how much, set by
-   the models beside them in the same light. */
+   white"). The same rule for skin on the old body, in play too: where the light is bluer than white, nine tenths of the way
+   back to the skin's own colour, and what the night's colour step (post, 000) is about to take out goes in before it. The
+   less so the more of the light is a flame. Pale and dead skin (hardly redder than blue) has none of it. And with no sun that
+   shader draws everything at half to three quarters: skin gets that share back (gain), hair and cloth do not.
+   Set by measuring, 28 Dec 2026: Ralena's model and her sister's old body on one spot, in one pose and light, mean colour of
+   the 3,039 points that are skin on both: Ralena 63, 40, 35 of 255; her sister 31, 28, 41 before and 60, 37, 38 now. [G]. */
 HH.oldBody16 = (() => {
   const api = { on: true, err: null, sky: .55, lamp: .75, floor: .1501, tint: 1.55, gain: 2.1 }, T = {}, SC = [1, 1, 1], was = drawHumanMesh;
   /* how light somebody's skin is (in light, not on the screen), asked once a look */
