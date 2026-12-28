@@ -13,8 +13,13 @@ FACE = dict(eth={'caucasian': .90, 'african': .08, 'asian': .02}, sex=1., age=39
 SKIN = dict(tone=(166, 116, 84), freckles=.12, brow=dict(thick=1.12, up=-.0012, arch=-.0010, tilt=-.0010, n=800, full=.86, long=1.10), hair=[.0220, .0140, .0100], root=[.0090, .0062, .0050], lips=([.200, .086, .066], [.268, .122, .096]), red=1.7, lids=1.15, sun=.9, under=1.6)
 
 
+# five days at sea without a barber, up on the cheeks and down the throat (../beards.py)
+BEARD = dict(x=[0, .012, .022, .030, .040, .050, .058, .063, .069, .075], y=[1.4640, 1.4632, 1.4612, 1.4575, 1.4580, 1.4640, 1.4780, 1.4970, 1.5150, 1.5180], soft=(.0030, .0190), low=1.360, bare=.50, grey=.12)
+
+
 def marks(M, K):
-    K.age_lines(M, .46, brow=1.2, eyes=1.4, mouth=1.0, neck=1.0); K.weather(M, 1.05, 46, .8); K.stubble(M, .95, col=(.0200, .0135, .0098), long=.0018, dens=.85)
+    import beards
+    K.age_lines(M, .46, brow=1.2, eyes=1.4, mouth=1.0, neck=1.0); K.weather(M, 1.05, 46, .8); beards.beard(M, K, BEARD, SKIN['tone'], long=.0036, n=19000, shade=.55, col=(.0200, .0128, .0092), seed=3401)
     K.scar(M, [(-.0330, 1.5330), (-.0342, 1.5250), (-.0350, 1.5170), (-.0362, 1.5080)], wide=1.1, pale=.55, deep=.35)
 
 
