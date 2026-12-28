@@ -89,8 +89,9 @@ measure by; nothing of it goes into the game.
 **Gaps:** the full papers could not be opened from this session, so numbers marked "search extract" want checking at the source. Not found: distance between the front corners of the hip bones by sex, tilt of the pelvis in women, any source on how a
 wasted seat looks in adults.
 
-**Where it stands.** Starved man and woman: looked at in clay from three sides; hips, tailbone, spine, ribs, shoulder blades, arms and legs read. Half-starved woman: wrong still (a web of skin between the thighs, wrists joined to the hips).
-Lower back still a little crumpled on all four. Nothing of this is in the game yet: next come the relief pictures at 2048 and the shapes for the creator.
+**Where it stands (28 Dec, 20:27).** Starved and half-starved man and woman: looked at in clay from three sides; hips, tailbone, spine, ribs, shoulder blades, arms and legs read. The half-starved ones are half way between Jessie's own
+half-starved sculpts and the starved bodies, shape and relief alike, as the creator mixes them (`half.py`). Still a little crumpled: the lower back and the flank between ribs and hip. Nothing of this is in the game yet: next come the relief
+pictures at 2048 and the shapes for the creator.
 
 ## Frame rules
 

@@ -4,7 +4,7 @@ import os; WORK=os.environ['ESMARU_WORK']      # the working folder outside the 
 import sys; sys.path.insert(0,os.path.join(WORK,'st')); sys.path.insert(0,'/home/user/Esmaru-/tools/people'); sys.dont_write_bytecode=True
 from reg import *; from coarse import *; import anatomy as AN, scipy.sparse as sp, trimesh
 from scipy.sparse.linalg import splu
-sex,st,fold,W=sys.argv[1],sys.argv[2],sys.argv[3],int(sys.argv[4]); from waste import waste; THIN={'starved':1.,'mid':.5}.get(st,0); unit=lambda v:v/(np.linalg.norm(v,axis=-1,keepdims=True)+1e-20)
+sex,st,fold,W=sys.argv[1],sys.argv[2],sys.argv[3],int(sys.argv[4]); from waste import waste; THIN={'starved':1.}.get(st,0); unit=lambda v:v/(np.linalg.norm(v,axis=-1,keepdims=True)+1e-20)
 D=load(Q,'raider' if sex=='m' else 'ralena-sister')[0]['dims']; z=np.load(fold+'/full-rest.npz'); k=D['mbS']; NB=one['nb']; H0=13471
 game=lambda C:np.c_[-C[:,0]*k,(C[:,1]-D['mbF'])*k,-(C[:,2]-D['mbZ'])*k]
 F_=blk('fix','u1').reshape(-1,32); UV=F_[H0:H0+NB,0:4].copy().view('<u2').astype(float)/65535; UV[:,1]=1-UV[:,1]; T=blk('idx','<u2').astype(int).reshape(-1,3); T=T[(T>=H0).all(1)&(T<H0+NB).all(1)]-H0; off=blk('off','<f4').reshape(-1,3)[:NB]
