@@ -958,7 +958,7 @@ function vmPose(){const s=CB.swing&&!CB.swing.kick?CB.swing:null,dir=1;const bob
   return pose}
 function drawViewModel(vb,sk,amb,fogNear,fogFar,fogCol){if(bmOn||IN.on||!running||S.viewmodel===false||P.riding&&!CB.lock)return;const w=cbWeapon(),bow=cbBow();const fists=!w&&!bow&&(CB.lock||CB.recent>0||CB.swing||CB.grap);if(!w&&!bow&&!fists){/* v1.12.14 claudeA: an empty hand still reaches, gathers and pounds */if(typeof fpBare1214==='function')fpBare1214(vb,sk,amb,fogNear,fogFar,fogCol);return}
   gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(progE.p);enableAttrs(progE.a.aPos,progE.a.aNor);gl.bindBuffer(gl.ARRAY_BUFFER,cubeBuf);gl.vertexAttribPointer(progE.a.aPos,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(progE.a.aNor,3,gl.FLOAT,false,24,12);
-  gl.uniformMatrix4fv(progE.u.uVP,false,mVP);gl.uniform3f(progE.u.uCam,camEx,camEy,camEz);gl.uniform3fv(progE.u.uSkyCol,sk.sc);const hs=HH.handSky16?HH.handSky16():null;/* 055t: the light at the hands, 28 Dec 2026 */gl.uniform1f(progE.u.uSkyLevel,sk.lvl);gl.uniform1f(progE.u.uAmb,hs?amb*hs.amb:amb);
+  gl.uniformMatrix4fv(progE.u.uVP,false,mVP);gl.uniform3f(progE.u.uCam,camEx,camEy,camEz);gl.uniform3fv(progE.u.uSkyCol,sk.sc);const hs=HH.oneLight16&&HH.oneLight16.on?HH.oneLight16.own():null;/* the light at her hands: 055zzzzzzzj */gl.uniform1f(progE.u.uSkyLevel,sk.lvl);gl.uniform1f(progE.u.uAmb,hs?amb*hs.k:amb);
   gl.uniform1f(progE.u.uSunF,hs?hs.f:sunFrac(Math.floor(P.x),Math.floor(P.y+1.6),Math.floor(P.z)));gl.uniform1f(progE.u.uBL,blight[IDX(clamp(Math.floor(P.x),0,SX-1),clamp(Math.floor(P.y+1),0,SY-1),clamp(Math.floor(P.z),0,SZ-1))]/10);setFogU(progE,200,400,fogCol);
   const skin=skinCol(playerDNA()),sleeve=[.42,.32,.22];
   if(CB.swing&&CB.swing.kick)vmKick111(vb);

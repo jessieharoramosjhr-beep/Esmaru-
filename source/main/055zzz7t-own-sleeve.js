@@ -58,7 +58,8 @@ const OWNSLEEVE16 = (() => {
       for (let j = 0; j < 26; j++) { if (j === A[0] || j === A[1] || j === A[2] || j === A[3]) continue; if (other.indexOf(j) >= 0) { B.fill(0, j * 16, j * 16 + 16); continue; } const dx = O[j * 3] - O[sh], dy = O[j * 3 + 1] - O[sh + 1], dz = O[j * 3 + 2] - O[sh + 2]; bone(j, U, s, px + at(U, dx, dy, dz, 0) * s, py + dy * s, pz + at(U, dx, dy, dz, 2) * s); }
       const bath = RIVER_BATH.state(), w = MATEO16.water ? MATEO16.water.wet : 0; opt.dirt = Math.min(1, .06 + (+law.dirt || 0) / 100 * .95); opt.blood = Math.min(1, (+P.blood107 || 0) / 70); opt.wet = Math.max(w, bath && bath.wetAt != null ? cl01(1 - (now71() - bath.wetAt) / 1.5) : 0);
       opt.off = plan.off; opt.feet = P.y; opt.t = performance.now() / 1000; opt.side = right ? 2 : 1;   /* only this one is drawn: a point of the folded one that hangs on the chest as well stood halfway between here and nowhere, and pulled a long splinter of cloth across the view */
-      HU.bones = B; if (WEAR16.draw(OWN.e, OWN.p, NONE, opt)) { api.draws++; api.last = OWN.e.key; }
+      HU.bones = B; const Q = HAND1214.args, l16 = HH.oneLight16 && HH.oneLight16.on && Q && Q[1] ? HH.oneLight16.lamp(Q[1], Q[2] ?? .3, HAND1214.vis) : NONE;   /* the light the hand has: it was noon at any hour and in any cave */
+      if (WEAR16.draw(OWN.e, OWN.p, l16, opt)) { api.draws++; api.last = OWN.e.key; }
     } catch (x) { fail(x); api.enabled = false; } finally { HU.bones = keep; }
   };
   const cl01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
