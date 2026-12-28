@@ -68,7 +68,15 @@ float lsOwn(vec4 p,inout vec3 d);   // the program has its own way of telling wh
 void lsLight(float thin){lsOil=1.;lsBr=0.;lsT=1.;lsBy=-9.;lsQ=vec3(0.,1.,0.);lsE=lsL=vec3(0.);lsU=0.;
 #ifdef L116Q
  if(uL116On>.5){vec3 b=uSky*uLevel*uKeyStrength;float a=uAmbient*(.72+.28*L116S)*mix(.75,1.,smoothstep(.40,.85,uLevel));
-  float op=l116open(vL116W);/* under trees and cliffs less sky reaches a face too, as it does the ground beside it */lsG=max(uL116G*b*op,vec3(.64,.62,.58)*a);lsF=max(uL116F*b*op,vec3(.82,.90,1.06)*a);lsC=uL116C*b;lsC=lsTone(lsC,mix(.50,1.,smoothstep(.45,.85,lsC.b/max(lsC.r,1e-4))));lsD=uL116D;lsS=L116S;
+  // The ambient minimum also sits under the canopy. Keep full sky in the open and a little scattered light
+  // under cover. A shaded bank returns part of the sky, not the direct sun in uL116G (031, docs/LIGHT.md).
+  float op=l116open(vL116W);
+  a*=mix(.28,1.,op);
+  lsF=max(uL116F*b*op,vec3(.82,.90,1.06)*a);
+  lsG=max(uL116G*b*op,vec3(.64,.62,.58)*a);
+  vec3 bank=dot(lsF,vec3(.30,.59,.11))*vec3(.53,.48,.40);
+  lsG=mix(min(lsG,bank),lsG,L116S);
+  lsC=uL116C*b;lsC=lsTone(lsC,mix(.50,1.,smoothstep(.45,.85,lsC.b/max(lsC.r,1e-4))));lsD=uL116D;lsS=L116S;
   float lsNr=0.;if(uLsK>.5){vec2 m=vL116W.xz-uLsM.zw;lsNr=1.-smoothstep(6.,14.,dot(m,m));if(lsNr>0.){float k=mix(1.,uLsM.x*sqrt(lsRoof(vL116W))/max(op,.3),lsNr);lsF*=k;lsG*=k;
 #ifdef LSOWN
   lsS*=mix(1.,.40,lsNr);   // a sun this low only grazes what lies flat
