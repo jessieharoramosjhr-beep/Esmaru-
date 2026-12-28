@@ -13,7 +13,7 @@
    Off with ?warm=0. HH.warm16.last says what the last one did.
    ===================================================================================================================== */
 HH.warm16 = (() => {
-  const api = { on: !/[?&]warm=0/.test(location.search), last: null }, LIMIT = 14000, SIDES = 4;
+  const api = { on: !/[?&]warm=0/.test(location.search), last: null, busy: false }, LIMIT = 14000, SIDES = 4;
   let side = -1, turn = 0, tries = 0, quiet = 0, t0 = 0, sheet = null, bar = null, looking = false, W = null;
   const CAM = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0 }, made = () => typeof GLMEM16 !== 'undefined' && GLMEM16.on ? GLMEM16.stats.made : NaN;
   { const old = cinematicFrame69; cinematicFrame69 = function () {
@@ -25,7 +25,7 @@ HH.warm16 = (() => {
     bar.firstChild.style.transform = 'scaleX(' + Math.max(.03, Math.min(1, part)).toFixed(3) + ')';
   }
   function end(why) {
-    const now = performance.now(); if (W.folk === undefined) { try { W.folk = folk(); } catch (e) { W.err = String(e && e.message || e); } } W.ms = Math.round(now - t0); W.why = why; api.last = W; sheet = bar = null; side = -1; if (typeof SHADE16 !== 'undefined') SHADE16.fast?.(false);
+    const now = performance.now(); if (W.folk === undefined) { try { W.folk = folk(); } catch (e) { W.err = String(e && e.message || e); } } W.ms = Math.round(now - t0); W.why = why; api.last = W; api.busy = false; sheet = bar = null; side = -1; if (typeof SHADE16 !== 'undefined') SHADE16.fast?.(false);
     const Z = window.SMOOTH16?.Z; if (Z) { Z.ema = 16.7; Z.lowT = Z.slowT = 0; Z.lastTs = 0; } DR.ema = 16; DR.lowT = 0; return true;
   }
   /* Whoever lives near: on a phone their plain body, nearest first, sixteen at most. Eight times in one supper somebody walked into the picture for the first time and it stopped for 50 to 220 thousandths of a
@@ -38,7 +38,7 @@ HH.warm16 = (() => {
   /* one step behind the dark; true once there is nothing left to do. From a timer (the supper reads the controller between pictures) it only answers. */
   api.step = function (dark, timer) {
     if (!api.on || api.done === dark && sheet !== dark) return true; if (timer) return false; const now = performance.now();
-    if (sheet !== dark) { sheet = api.done = dark; t0 = now; side = -1; bar = null; W = { shots: 0, made: 0, long: 0, shaders: 0 }; if (typeof SHADE16 !== 'undefined') { SHADE16.fast?.(true); W.shaders = SHADE16.left?.() || 0; } }
+    if (sheet !== dark) { api.busy = true; sheet = api.done = dark; t0 = now; side = -1; bar = null; W = { shots: 0, made: 0, long: 0, shaders: 0 }; if (typeof SHADE16 !== 'undefined') { SHADE16.fast?.(true); W.shaders = SHADE16.left?.() || 0; } }
     if (now - t0 > LIMIT) return end('time');
     /* the shaders first: they are being built beside the game, and a picture that needs one would have to stop and wait for it */
     const left = typeof SHADE16 !== 'undefined' && SHADE16.on ? SHADE16.left() : 0;
@@ -53,9 +53,11 @@ HH.warm16 = (() => {
     { const A = HH.phoneFaces16; if (A && A.waiting && !W.stuck) { const w0 = A.waiting; do A.next(); while (A.waiting && performance.now() - now < 90); W.ahead = (W.ahead || 0) + w0 - A.waiting; W.stuck = A.waiting >= w0; line(dark, .5); return false; } }
     if (side >= SIDES) return end('built');
     const m0 = made(); looking = true; try { HU.builds = 0; buildBudget(); render(); } catch (e) { W.err = String(e && e.message || e); } finally { looking = false; }
+    /* and the rooms of the houses beside her (055zzzzzzh): from now on they are made a little in every picture, so what stands within reach is finished here */
+    const rooms = side === SIDES - 1 && HH.rooms16?.waiting ? HH.rooms16.waiting(14) : 0; if (rooms) W.rooms = Math.max(W.rooms || 0, rooms);
     const n = made() - m0, ms = performance.now() - now; W.shots++; W.made += n || 0; if (ms > W.long) W.long = Math.round(ms);
-    quiet = n > 0 || dirtyChunks.size && side === SIDES - 1 ? 0 : quiet + 1; line(dark, .5 + .5 * (side + Math.min(1, ++tries / 6)) / SIDES);
-    if (quiet >= 2 || tries >= (dirtyChunks.size && side === SIDES - 1 ? 60 : 12)) { side++; turn = side * Math.PI * 2 / SIDES; tries = quiet = 0; if (side >= SIDES) { try { W.folk = folk(); } catch (e) { W.err = String(e && e.message || e); } if (!W.folk) return end('built'); } }
+    quiet = n > 0 || (dirtyChunks.size || rooms) && side === SIDES - 1 ? 0 : quiet + 1; line(dark, .5 + .5 * (side + Math.min(1, ++tries / 6)) / SIDES);
+    if (quiet >= 2 || tries >= ((dirtyChunks.size || rooms) && side === SIDES - 1 ? 60 : 12)) { side++; turn = side * Math.PI * 2 / SIDES; tries = quiet = 0; if (side >= SIDES) { try { W.folk = folk(); } catch (e) { W.err = String(e && e.message || e); } if (!W.folk) return end('built'); } }
     return false;
   };
   return api;
