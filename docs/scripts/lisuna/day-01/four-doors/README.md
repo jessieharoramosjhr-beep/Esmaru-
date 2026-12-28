@@ -16,7 +16,7 @@
 
 ## Building it
 
-The Word script is the brief: the scene, every way a player might play it, the states and saved fields, where everything is in the code, the order to build it in, camera and sound, and the list of checks that say it is done. The task is 71 on [the sheet](../../../../unfinished-work.md#planned-work), and it includes 72, the two small cups at supper.
+The Word script is the brief: the scene, every way a player might play it, the states and saved fields, where everything is in the code, the order to build it in, camera and sound, and the list of checks that say it is done. The task is 71 on [the sheet](../../../../unfinished-work.md#planned-work). It includes 72, the two small cups at supper, and it shares its first shot with 61, the title screen: the menu is Lisuna on her rock, and choosing The Story makes her get up and go home.
 
 ## If it replaces the film
 
