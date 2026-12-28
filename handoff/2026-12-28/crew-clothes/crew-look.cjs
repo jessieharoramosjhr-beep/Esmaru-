@@ -19,7 +19,7 @@ let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++;re
     const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>{console.log('PAGE ERROR',e.message);errors.push(e.message)});page.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource/.test(m.text())){console.log(m.text());errors.push(m.text())}});
     const ev=s=>page.evaluate(s=>__fix111.ev(s),s);await page.goto('http://127.0.0.1:'+server.address().port+'/index.html?charlab&lisuna',{timeout:120000});
     await page.waitForFunction(()=>window.LISUNA_BODY&&(LISUNA_BODY.lab||LISUNA_BODY.error),null,{timeout:120000});await page.evaluate(()=>cancelAnimationFrame(CHARLAB.raf));
-    const shoot=(state,view,yaw,n=2)=>page.evaluate(([state,view,yaw,n])=>{CHARLAB.set({state,view,subject:0,hud:false});CHARLAB.people[0].yaw=yaw;let u;for(let i=0;i<n;i++){u=CHARLAB.capture();const w=window.__fix111.ev('[WEAR16.tris|0,WEAR16.lastTris|0,WEAR16.ms||0]');window.__tris=Math.max(window.__tris||0,w[0],w[1]);window.__ms=w[2]||window.__ms}return u},[state,view,yaw,n]);
+    const shoot=(state,view,yaw,n=2)=>page.evaluate(([state,view,yaw,n])=>{CHARLAB.set({state,view,subject:0,hud:false});CHARLAB.people[0].yaw=yaw;let u;for(let i=0;i<n;i++){const a=window.__fix111.ev('[WEAR16.tris|0,WEAR16.ms||0]');u=CHARLAB.capture();const w=window.__fix111.ev('[WEAR16.tris|0,WEAR16.ms||0]');window.__tris=w[0]-a[0];window.__ms=w[1]-a[1]}return u},[state,view,yaw,n]);
     const WHO=process.argv.slice(2).length?process.argv.slice(2):(await ev('[...PEOPLE16.broad]'));
     for(const slug of WHO){
       const p=all.find(p=>p.id==='crew.'+slug);if(!ok(!!p,slug+' is in the story\'s own list'))continue;

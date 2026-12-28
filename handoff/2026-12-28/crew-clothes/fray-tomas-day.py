@@ -15,6 +15,7 @@ import os
 WHO = os.environ.get('WEAR_WHO', 'fray-tomas')
 FINE = .95
 JSON = {'sweat': .35, 'salt': .3}
+CLOSED = (.27, .95)          # m: the habit is closed all round, and nobody sees his legs above the calf
 
 
 def robe(S, B, cloth, layer, ease, hem, flare, gore, top, neck, front_neck, back_neck, shoulder, armhole, name, slope=3.6, up=1., folds=9):

@@ -1,5 +1,5 @@
---- tools/wear-branch/pack.py	2026-12-26 18:34:07.000000000 +0000
-+++ tools/wear/pack.py	2026-12-28 17:24:59.632028514 +0000
+--- /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear-branch/pack.py	2026-12-26 18:34:07.000000000 +0000
++++ /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear/pack.py	2026-12-28 17:33:26.813241779 +0000
 @@ -42,7 +42,14 @@
      held = (D < .010); s = np.zeros(n); y = x[:, 1]; dist = np.where(held, 0., 9.); L = {}; ed = np.linalg.norm(x[i] - x[j], axis=1)
      for _ in range(int(130 / h)): c = dist[j] + ed; m = np.full(n, 9.); np.minimum.at(m, i, c); new = np.minimum(dist, m); done = np.abs(new - dist).max() < 1e-5; dist = new; 
@@ -35,18 +35,28 @@
      for q in S0:                                                        # belts, buckles, buttons, shoes: small closed shapes with weights of their own
          k = len(Q['X']); m = len(q['X']); q['W0'] = q['W']; stiff.append(np.full(m, len(stiff))); q['F'] = l['solidF'][k0:k0 + m]; k0 += m; turned(q)
          for key in Q: Q[key] = np.concatenate([Q[key], np.broadcast_to(q[key], (m, *Q[key].shape[1:]))]) if len(q[key]) != m else np.concatenate([Q[key], q[key]])
-@@ -231,7 +239,7 @@
+@@ -230,8 +238,8 @@
+     for k, a in dict(points=r, near=np.concatenate(lists).astype('<u2'), far=np.concatenate(far).astype('<u2'), hide=hh, **({'more': more} if more[:, 4:].any() else {})).items(): b = a.tobytes(); b += b'\0' * (-len(b) % 4); blocks[k] = [at, len(b)]; raw.append(b); at += len(b)
      out = GAME + 'wear/'; os.makedirs(out, exist_ok=True); fn = name + (tag and '@' + tag); raw = b''.join(raw)
      if not tag: shutil.copy(f'{WORK}/{name}/{name}-fold.jpg', out + name + '-fold.jpg')
-     v = hashlib.md5(raw + open(out + name + '-fold.jpg', 'rb').read()).hexdigest()[:8]; mj = [{k: x for k, x in dict(name=m.name, kind=m.kind, dye=list(m.dye), dye2=list(m.dye2) if m.dye2 else None, weave=m.weave, rough=m.rough, sheen=m.sheen, thick=round(m.thick * 1e-3, 5), wear=m.wear, **{k: getattr(m, k) for k in ('mend', 'trans', 'salt') if hasattr(m, k)}).items() if x is not None} for m in mats]
+-    v = hashlib.md5(raw + open(out + name + '-fold.jpg', 'rb').read()).hexdigest()[:8]; mj = [{k: x for k, x in dict(name=m.name, kind=m.kind, dye=list(m.dye), dye2=list(m.dye2) if m.dye2 else None, weave=m.weave, rough=m.rough, sheen=m.sheen, thick=round(m.thick * 1e-3, 5), wear=m.wear, **{k: getattr(m, k) for k in ('mend', 'trans', 'salt') if hasattr(m, k)}).items() if x is not None} for m in mats]
 -    j = dict(version=1, set=name, who=B.slug, pics=v, uvScale=UV, n=n, stride=40, blocks=blocks, box=[r['p'].min(0).round(3).tolist(), r['p'].max(0).round(3).tolist()], fold=dict(size=int(l['size'])), materials=mj, parts=[{k: v2 for k, v2 in q.items()} for q in st.parts], groups=[dict(part=i, near=groups[i]['near'], far=groups[i]['far'], unless=st.parts[i].get('unless')) for i in order], **({'hat': st.hat} if getattr(st, 'hat', None) else {}), **({'pit': M.PIT} if hasattr(M, 'PIT') else {}), **({'half': 1} if r['j'].max() > 25 else {}), **sewn(B, Q, r), **getattr(M, 'JSON', {}))
++    v = hashlib.md5(raw + open(out + name + '-fold.jpg', 'rb').read()).hexdigest()[:8]; mj = [{k: x for k, x in dict(name=m.name, kind=m.kind, dye=list(m.dye), dye2=list(m.dye2) if m.dye2 else None, weave=m.weave, rough=m.rough, sheen=m.sheen, thick=round(m.thick * 1e-3, 5), wear=m.wear, **{k: getattr(m, k) for k in ('mend', 'trans', 'salt', 'over') if hasattr(m, k)}).items() if x is not None} for m in mats]
 +    j = dict(version=1, set=name, who=B.slug, pics=v, uvScale=UV, n=n, stride=40, blocks=blocks, box=[r['p'].min(0).round(3).tolist(), r['p'].max(0).round(3).tolist()], fold=dict(size=int(l['size'])), materials=mj, parts=[{k: v2 for k, v2 in q.items()} for q in st.parts], groups=[dict(part=i, near=groups[i]['near'], far=groups[i]['far'], unless=st.parts[i].get('unless')) for i in order], **({'hat': st.hat} if getattr(st, 'hat', None) else {}), **({'pit': M.PIT} if hasattr(M, 'PIT') else {}), **({'half': 1} if r['j'].max() > 25 else {}), **sewn(B, Q, r), **({'robe': round(st.robe * .01, 3)} if getattr(st, 'robe', None) else {}), **getattr(M, 'JSON', {}))
      j, raw = under.split(j, raw, look=look, log=log); v = j['pics'] = hashlib.md5(raw + open(out + name + '-fold.jpg', 'rb').read()).hexdigest()[:8]; open(out + fn + '.bin', 'wb').write(raw)      # what a coat covers is drawn only without it
      json.dump(j, open(out + fn + '.json', 'w'), separators=(',', ':'), default=float); f = out + 'sets.json'; a = json.load(open(f)) if os.path.exists(f) else {}; e = a.setdefault(name, {'on': [], 'v': v}); e['v'] = v; e['on'] = ([B.slug] + [s for s in e['on'] if s != B.slug]) if not tag else e['on'] + [B.slug] * (B.slug not in e['on']); e.update({'cap': 1} if getattr(st, 'hat', None) else {}); e.update({'for': M.FOR} if hasattr(M, 'FOR') else {}); json.dump(a, open(f, 'w'), indent=1); log(f'  {fn}: {n} points, {len(I[0])} near and {len(I[1])} far triangles, {len(raw) // 1024} kB; skin hidden {round(100 * (hd == 255).mean())} percent'); return j, Q, I, B, st, hd
  
---- tools/wear-branch/solids.py	2026-12-26 18:34:07.000000000 +0000
-+++ tools/wear/solids.py	2026-12-28 17:24:59.632584043 +0000
-@@ -98,7 +98,7 @@
+--- /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear-branch/solids.py	2026-12-26 18:34:07.000000000 +0000
++++ /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear/solids.py	2026-12-28 17:33:37.842941160 +0000
+@@ -2,6 +2,7 @@
+ button sits where its place on the pattern has come to lie. A tailor asks for them with S.solid(solids.belt, ...), see README.md.
+ 
+ Every maker returns a closed shape (or an open strip) as a dict: X points (standing pose, metres), T triangles, U cloth picture in metres, W weights, mat, part."""
++import copy
+ import numpy as np
+ from scipy.spatial import ConvexHull, cKDTree
+ import cut, body as BD
+@@ -98,7 +99,7 @@
  
  def drawcord(st, B, z, X, W, mats, parts, y, cloth, part, thick=6.4, tilt=0., layers=None, ends=((-13., 8.5), (14., 9.5)), knot=1.25, k=6, turns=.0125, sink=.35):
      """a laid cord drawn tight round the waist at height y (cm) and tied in front: the ring lies in the gathers it makes, a small flat knot, and two ends that hang down on the cloth, each
@@ -55,7 +65,7 @@
      s = Scene(st, B, z, X, W, mats, parts); n = 96; f = np.linspace(0, 2 * np.pi, n, endpoint=False); M = B.mats(IDLE)[11]; c = M[:, :3] @ np.array([0, y * .01, 0]) + M[:, 3]; zc = s.P[(abs(s.P[:, 1] - c[1]) < .01) & B.torso][:, 2]; c[2] = (zc.max() + zc.min()) / 2; dirs = np.stack([np.sin(f), np.zeros(n), np.cos(f)], 1); r0 = thick * .5e-3; T = z['T']; reg = z['region'][T[:, 0]]; T = T[(reg == 0) | (reg >= 3)]
      if layers is not None: T = T[np.isin(z['layer'][T[:, 0]], layers)]
      P = np.concatenate([X, s.P]); A = np.concatenate([T, B.T[B.torso[B.T].all(1)] + len(X)]); Ws = np.concatenate([W, B.w]); R = []
-@@ -116,12 +116,14 @@
+@@ -116,12 +117,14 @@
      p0, nn = C[0], unit(np.array([C[0][0] - c[0], 0, C[0][2] - c[2]])); up = np.array([0, 1., 0]); sd = np.cross(up, nn); e = np.linspace(0, 1, 19) * 2 * np.pi; g = knot * thick * 1e-3
      K = p0 + nn * (r0 * .9 + .0006 + (.55 * r0) * np.cos(2 * e))[:, None] + sd * (g * .62 * np.sin(e))[:, None] + up * (g * .66 * np.cos(e) - .001)[:, None]; out.append(rope(K, r0 * .92, np.repeat(Wc[:1], 19, 0), 2.))
      K = p0 + nn * (r0 * 1.2 + .5 * r0 * np.sin(np.linspace(0, np.pi, 8)))[:, None] + sd * (np.linspace(-.8, .8, 8) * g * .55)[:, None] + up * (np.linspace(.5, -.55, 8) * g * .8)[:, None]; out.append(rope(K, r0 * .9, np.repeat(Wc[:1], 8, 0), 2.4))
@@ -72,7 +82,7 @@
          kn = q[-3] + (q[-1] - q[-3]) * np.linspace(-.2, .7, 6)[:, None]; out.append(rope(kn, r0 * (.7 + .85 * np.sin(np.linspace(.25, np.pi - .25, 6))), np.repeat(Wt[-1:], 6, 0), 5. + i, wear=.8, sway=.58)); tip = q[-1] + (q[-1] - q[-2]) / max(np.linalg.norm(q[-1] - q[-2]), 1e-6) * np.linspace(0, .013, 4)[:, None]; out.append(rope(tip, r0 * np.linspace(.6, .95, 4), np.repeat(Wt[-1:], 4, 0), 6. + i, wear=1., sway=.62))
      return join(*out)
  
-@@ -152,7 +154,7 @@
+@@ -152,7 +155,7 @@
  
  def _belt_spot(s, y, angle, out=0.):
      """a place on the outermost cloth at height y (cm), `angle` degrees from the front towards the wearer's left"""
@@ -81,22 +91,63 @@
  
  
  def _down(s, y, angle, p, long):
-@@ -278,11 +280,11 @@
+@@ -278,11 +281,15 @@
      return join(*out)
  
  
 -def patch(st, B, z, X, W, mats, parts, piece, at, size, cloth, part, thread, turn=0., n=9, high=1.3, seed=3):
-+def patch(st, B, z, X, W, mats, parts, piece, at, size, cloth, part, thread, turn=0., n=19, high=1.8, seed=3):
++def patch(st, B, z, X, W, mats, parts, piece, at, size, cloth, part, thread, turn=0., n=19, high=3.4, seed=3):
      """a piece of other cloth sewn over a worn place: at (x, y) and size (wide, high) cm in the pattern of the piece, its corners cut a little round, its edge turned under and stitched down"""
      s = Scene(st, B, z, X, W, mats, parts); g = np.random.default_rng(seed); a = np.linspace(-1, 1, n); u, v = np.meshgrid(a, a, indexing='ij'); k = 1 - .10 * (np.abs(u) * np.abs(v)) ** 3; wob = lambda t, f: .035 * np.sin(3.1 * t + f); x, y = (u * k + wob(v, 1) * u) * size[0] / 2, (v * k + wob(u, 2) * v) * size[1] / 2; c, d = np.cos(np.radians(turn)), np.sin(np.radians(turn)); Q_ = np.stack([at[0] + x * c - y * d, at[1] + x * d + y * c], -1)
-     P, N, Wt = s.ons(piece, Q_.reshape(-1, 2)); rim = (np.maximum(np.abs(u), np.abs(v)) > .999).ravel(); N = unit(cut.normals(P, grid(n)) if (cut.normals(P, grid(n)) * N).sum() > 0 else -cut.normals(P, grid(n))); lift = high * 1e-3 * np.where(rim, .1, 1.); T = grid(n); T = T if (np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]) * N[T[:, 0]]).sum() > 0 else T[:, ::-1]
+-    P, N, Wt = s.ons(piece, Q_.reshape(-1, 2)); rim = (np.maximum(np.abs(u), np.abs(v)) > .999).ravel(); N = unit(cut.normals(P, grid(n)) if (cut.normals(P, grid(n)) * N).sum() > 0 else -cut.normals(P, grid(n))); lift = high * 1e-3 * np.where(rim, .1, 1.); T = grid(n); T = T if (np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]) * N[T[:, 0]]).sum() > 0 else T[:, ::-1]
 -    out = [shape(P + N * lift[:, None], T, Q_.reshape(-1, 2) * .01 @ np.array([[c, -d], [d, c]]), Wt, s.mat(cloth), s.part(part), wear=.35)]; i = np.r_[0:n]; ring = np.concatenate([Q_[i, 0], Q_[-1, i[1:]], Q_[i[::-1][1:], -1], Q_[0, i[::-1][1:]]]); ctr = np.array(at, float); return join(out[0], stitches(st, B, z, X, W, mats, parts, piece, [ctr + (ring - ctr) * .93], thread, part, long=.45, gap=.45, uneven=.35, seed=seed))
++    # reckoned a little nearer in the picture than it lies (`over`), or the cloth under it, whose net is coarser, comes up through it wherever it bends. The garment's own cloth is copied for it
++    mended = st.__dict__.setdefault('mended', {})
++    if any(q.cloth is cloth for q in st.pieces): cloth = mended.setdefault(id(cloth), copy.copy(cloth))
++    cloth.over = 1
++    P, N, Wt = s.ons(piece, Q_.reshape(-1, 2)); rim = (np.maximum(np.abs(u), np.abs(v)) > .999).ravel(); N = unit(cut.normals(P, grid(n)) if (cut.normals(P, grid(n)) * N).sum() > 0 else -cut.normals(P, grid(n))); lift = high * 1e-3 * np.where(rim, .45, 1.); T = grid(n); T = T if (np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]) * N[T[:, 0]]).sum() > 0 else T[:, ::-1]
 +    out = [shape(P + N * lift[:, None], T, Q_.reshape(-1, 2) * .01 @ np.array([[c, -d], [d, c]]), Wt, s.mat(cloth), s.part(part), wear=.35, sway=st.swayed[cKDTree(X).query(P)[1]] if getattr(st, 'learn', None) else 0.)]; i = np.r_[0:n]; ring = np.concatenate([Q_[i, 0], Q_[-1, i[1:]], Q_[i[::-1][1:], -1], Q_[0, i[::-1][1:]]]); ctr = np.array(at, float); return join(out[0], stitches(st, B, z, X, W, mats, parts, piece, [ctr + (ring - ctr) * .93], thread, part, long=.45, gap=.45, uneven=.35, seed=seed))
  
  
  def grid(n): i, j = np.meshgrid(np.arange(n - 1), np.arange(n - 1), indexing='ij'); a, b = (i * n + j).ravel(), ((i + 1) * n + j).ravel(); return np.concatenate([np.stack([a, b, a + 1], 1), np.stack([b, b + 1, a + 1], 1)])
---- tools/wear-branch/cut.py	2026-12-26 18:34:07.000000000 +0000
-+++ tools/wear/cut.py	2026-12-28 17:03:22.590339436 +0000
+@@ -327,6 +334,35 @@
+     return shape(B.put(IDLE, ring, wl), T1, U, wl, s.mat(cloth), s.part(part), wear=(.35 + .28 * np.exp(-((U[:, 1] - gy[9]) / .009) ** 2) + .3 * np.exp(-(e / .006) ** 2)).clip(0, 1), air=.95, rel=rel, dark=dark)
+ 
+ 
++def kerchief(st, B, z, X, W, mats, parts, cloth, part, front=5.6, slope=.95, room=.9, bun=(1.6, .030), ends=(9.5, 8.0), around=72, seed=2):
++    """a square of linen folded on the bias, laid across the brow and over the ears and tied at the nape. front = cm from the eyes up to its edge on the brow; slope = how much lower it sits per cm further back;
++    room = cm for the hair; bun = (cm it stands out over the wound hair behind, how high above the knot that lies, m); ends = length of the two ends in cm. Its folds run from the brow to the knot, because that is where it is pulled"""
++    s = Scene(st, B, z, X, W, mats, parts); hd = B.w[:, 2] > .55; T = B.T[hd[B.T].all(1)]; P = B.p; top = P[hd][:, 1].max(); eye = B.O[2][1] + .1075; q = P[hd & (abs(P[:, 1] - top + .055) < .006)][:, 2]; zc = .5 * (q.min() + q.max()); zf = P[hd & (abs(P[:, 1] - top + .045) < .006)][:, 2].max()
++    n = around; th = np.arange(n) * 2 * np.pi / n; D = np.stack([np.sin(th), 0 * th, np.cos(th)], 1); g = np.random.default_rng(seed); back = np.clip(-D[:, 2], 0, 1); edge = lambda zz: eye + front * .01 + np.minimum(slope * (zz - zf), 0) * (1 - .22 * np.clip((zf - zz) / .16, 0, 1))
++    r = np.full(n, .085); ax = lambda r: np.stack([0 * th, np.minimum(edge(zc + D[:, 2] * r), top - .012), 0 * th + zc], 1)
++    for _ in range(4): t, w, l = cut.rays(ax(r) + D * .2, -D, P, T, .2); r = np.where(t >= 0, .2 - l, r); f = np.fft.rfft(r); f[9:] = 0; r = np.maximum(np.fft.irfft(f, n), r - .001)
++    low = ax(r); low[:, 0] = D[:, 0] * r; low[:, 2] = zc + D[:, 2] * r; peak = np.array([0, top, zc - .012]); rows = []
++    for a in np.r_[0, .03, .07, np.linspace(.13, 1, 17)]:                                        # from the edge up over the skull to the crown, each thread on its shortest way
++        c = low * (1 - a) + peak * a; o = np.array([0, B.O[2][1] + .085, zc]); d = unit(c - o); t, w, l = cut.rays(o + d * .25, -d, P, T, .25); h = np.where(t >= 0, .25 - l, np.linalg.norm(c - o, axis=1)); rows.append(o + d * (h + .0016 + room * .01 * np.clip(a / .13, 0, 1) ** .7)[:, None])
++    G = np.array(rows); m = len(G)
++    for _ in range(4): G[2:-1] += .5 * (.25 * (G[1:-2] + G[3:] + np.roll(G[2:-1], 1, 1) + np.roll(G[2:-1], -1, 1)) - G[2:-1])
++    knot = low[n // 2] + [0, -.004, -.006]; O_ = unit(G - np.array([0, B.O[2][1] + .085, zc])); dk = np.linalg.norm(G - knot - [0, bun[1], 0], axis=2); G += O_ * (bun[0] * .01 * np.exp(-(dk / .036) ** 2))[..., None]          # the bun under it
++    A = np.abs(np.arctan2(np.sin(th), -np.cos(th))); lev = np.linspace(0, 1, m)[:, None]; fold = sum(k * np.exp(-((lev - (c0 + c1 * (A[None] / np.pi))) / wd) ** 2) for k, c0, c1, wd in ((2.4, .05, .06, .035), (2.0, .13, .16, .045), (1.6, .22, .30, .05), (1.2, .34, .42, .06))) * np.clip(1.15 - A[None] / np.pi, 0, 1) ** .8 * (.8 + .2 * np.sin(3 * th + 1)); G += O_ * (fold * 1e-3 * (lev > .001))[..., None]
++    ring = np.concatenate([G, G[:, :1]], 1).reshape(-1, 3); gx = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.r_[low, low[:1]], axis=0), axis=1))]; gy = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G, axis=0), axis=2).mean(1))]; U = np.stack([np.tile(gx, m), np.repeat(gy, n + 1)], 1); i, j = np.meshgrid(np.arange(m - 1), np.arange(n), indexing='ij'); q = (i * (n + 1) + j).ravel(); k = q + n + 1; T1 = np.concatenate([np.stack([q, q + 1, k], 1), np.stack([q + 1, k + 1, k], 1)])
++    nn = np.cross(ring[T1[:, 1]] - ring[T1[:, 0]], ring[T1[:, 2]] - ring[T1[:, 0]]); T1 = T1[:, ::-1] if ((ring[T1].mean(1) - [0, top - .05, zc]) * nn).sum() < 0 else T1; wl = lambda x, d=0.: (lambda w_: (w_.__setitem__((slice(None), 2), 1 - d), w_.__setitem__((slice(None), 1), d), w_)[2])(np.zeros((len(x), BD.NJ))); mt, pt = s.mat(cloth), s.part(part)
++    out = [shape(B.put(IDLE, ring, wl(ring)), T1, U, wl(ring), mt, pt, wear=(.3 + .4 * np.exp(-(U[:, 1] / .006) ** 2)).clip(0, 1), air=.95, dark=lambda a, v: 1 - .18 * np.exp(-((v - .004) / .006) ** 2))]
++    # the knot, two turns of twisted cloth, and its two ends: narrow at the knot, spreading, hanging on the neck one lower than the other
++    x, t, uv = lathe([(0, -.013), (.0075, -.010), (.0105, 0), (.0075, .010), (0, .013)], 12); F = np.stack([[0, 1., 0], [0, 0, -1.], [1., 0, 0]]); x = x @ F + knot + [0, 0, -.004]; t = t if np.linalg.det(F) > 0 else t[:, ::-1]; out.append(shape(B.put(IDLE, x, wl(x)), t, uv, wl(x), mt, pt, wear=.4, air=.8))
++    for sg, L in zip((1, -1), ends):
++        a, b = np.linspace(0, 1, 13), np.linspace(-1, 1, 7); u, v = np.meshgrid(a, b, indexing='ij'); hw = .006 + .022 * u ** .8 * (1 - .75 * np.clip((u - .72) / .28, 0, 1) ** 1.4 * (v * sg > -9)); sw = sg * (.012 + .034 * u) + hw * v; y_ = -L * .01 * (u - .10 * np.sin(np.pi * u) * 0) ; zz = -.006 - .010 * np.sin(np.pi * np.minimum(u * 1.4, 1)) + .0035 * np.sin(v * 4.2 + 2 * u + sg) * np.clip(u * 3, 0, 1)
++        x = knot + np.stack([sw, y_, zz], -1).reshape(-1, 3); tn, w_, l_ = cut.nearest(x, P, B.T, .08); nr = unit(np.einsum('ij,ijk->ik', w_, B.n[B.T[tn]])); x = x + nr * np.where(tn >= 0, np.maximum(.006 - np.einsum('ij,ij->i', x - np.einsum('ij,ijk->ik', w_, P[B.T[tn]]), nr), 0), 0)[:, None]
++        t = grid(13, 7) if grid.__code__.co_argcount > 1 else None; i, j = np.meshgrid(np.arange(12), np.arange(6), indexing='ij'); q = (i * 7 + j).ravel(); t = np.concatenate([np.stack([q, q + 7, q + 1], 1), np.stack([q + 1, q + 7, q + 8], 1)]); w_ = np.zeros((len(x), BD.NJ)); d = .5 * u.ravel(); w_[:, 2] = 1 - d; w_[:, 1] = d; uv = np.stack([sw.ravel(), u.ravel() * L * .01], 1)
++        for back_ in (0, 1): t_ = t[:, ::-1] if back_ else t; out.append(shape(B.put(IDLE, x + [0, 0, -.0006 * (1 - 2 * back_)], w_), t_, uv, w_, mt, pt, wear=(.35 + .4 * (np.abs(v.ravel()) > .99)), air=.9))
++    # where the hair is cut off, a centimetre inside the edge (see cap)
++    st.hat = [round(float(q), 4) for q in (eye + front * .01 - slope * .86 * (zf - B.O[2][2]) + .010 - B.O[2][1] - .098, -slope * .86, 0.)]
++    return out
++
++
+ def bonnet(st, B, z, X, W, mats, parts, cloth, part, front=4.2, slope=.42, band=2.2, over=(3.0, 4.2), sag=(1.0, 3.0), high=2.8, to=(-.75, -.66), tilt=.10, room=1.5, tucks=((-.62, 1.5, .19), (.30, 1.9, .17), (1.10, 1.3, .22), (2.05, 2.1, .20), (2.75, 1.4, .17), (3.75, 2.2, .22), (4.75, 1.7, .19)), around=60, seed=4):
+     """the wide soft cap (bonete) of the late 1400s: a narrow band low on the brow and, sewn to it, a crown much too wide for the head, that puffs out over the band all round and hangs lowest on one side and behind.
+     front = cm from the eyes up to the band's edge on the brow, slope = how much lower it sits at the back, band = its height, over = cm the crown stands out past the band (least, most), sag = cm its lip hangs below
+--- /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear-branch/cut.py	2026-12-26 18:34:07.000000000 +0000
++++ /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear/cut.py	2026-12-28 17:03:22.590339436 +0000
 @@ -549,7 +549,8 @@
      D_.go(m, SEW, 90, g=0., damp=6, seam=lambda t: max(0, 1 - 1.15 * t), reach=.09, slip=.12); X = m.X(); stage('sewn', X); g = [(np.linalg.norm(X[a] - X[b], axis=1).max() * 1000, f'{p[0].name} {p[1]} to {q[0].name} {q[1]}') for (a, b, _, _), (p, q, _, _) in zip(N.pairs, st.seams)]; say('sewn; widest seams still open (mm):', '; '.join(f'{d:.0f} {n}' for d, n in sorted(g)[::-1][:3])); m.free()
      skip = getattr(st, 'skip', ())      # poses this person's clothes do not come through (a set may name them: S.skip)
