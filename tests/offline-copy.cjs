@@ -7,7 +7,7 @@
                    file it asks for is there, the same people are at the table.
    Both by default. Needs `python3 build.py` first (it writes game/files.json). */
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright'),L=require('../tools/perf/lib.cjs');
-const root=path.resolve(__dirname,'../game'),QA=path.resolve(__dirname,'../qa/offline-copy'),PART=process.env.PART||'both',t0=Date.now();fs.mkdirSync(QA,{recursive:true});
+const root=path.resolve(process.env.GAME||path.join(__dirname,'../game')),QA=path.resolve(__dirname,'../qa/offline-copy'),PART=process.env.PART||'both',t0=Date.now();fs.mkdirSync(QA,{recursive:true});
 const log=(...a)=>console.log(((Date.now()-t0)/1000).toFixed(0)+'s',...a);let fails=0;const ok=(c,m)=>{if(!c)fails++;log((c?'ok   ':'FAIL ')+m)};
 const crypto=require('node:crypto'),FILES=JSON.parse(fs.readFileSync(path.join(root,'files.json'))),MIME={'.html':'text/html','.js':'text/javascript','.json':'application/json','.mp3':'audio/mpeg','.m4a':'audio/mp4','.mp4':'video/mp4','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.css':'text/css'};
 /* a deploy: files to change, under a new build tag */
@@ -23,18 +23,22 @@ const server=http.createServer((q,r)=>{const p=decodeURIComponent(new URL(q.url,
   const visit=async(ctx,errs)=>{const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(url,{waitUntil:'domcontentloaded',timeout:60000});return p};
   const st=(p,more)=>p.evaluate(more=>new Promise(done=>{const h=e=>{if(e.data&&e.data.offline16){navigator.serviceWorker.removeEventListener('message',h);done(e.data.offline16)}};navigator.serviceWorker.addEventListener('message',h);navigator.serviceWorker.ready.then(r=>(navigator.serviceWorker.controller||r.active).postMessage({offline16:1,...more}))}),more||{});
   const tagOf=p=>p.evaluate(()=>/hh_build=(esmaru-[\w.-]+)/.exec(document.querySelector('link[rel=manifest]').href)[1]);
-  const filled=async(p,build)=>{let s;for(let i=0;i<12;i++){s=await st(p,{build,fill:20000});if(s.have>=s.need||s.full)break}return s};
-  if(PART!=='play'){const errs=[],ctx=await open();let p=await visit(ctx,errs);await p.evaluate(()=>navigator.serviceWorker.ready);let s=await filled(p,tag);
+  /* the page's own half (HH.offline16) reports what it has read, as it does for a player */
+  const told=p=>p.evaluate(()=>window.__fix111&&__fix111.ev('HH.offline16.send&&HH.offline16.send({})')).catch(()=>{});
+  const filled=async(p,build)=>{let s;await told(p);for(let i=0;i<12;i++){s=await st(p,{build,fill:20000});if(s.have>=s.need&&s.now===(build||s.build)||s.full)break}return s};
+  /* the title has finished loading: nothing asked for in the last two seconds */
+  const still=async p=>{let n=-1;for(let i=0;i<20;i++){const m=got.length;if(m===n)return;n=m;await p.waitForTimeout(2000)}};
+  if(PART!=='play'){const errs=[],ctx=await open();let p=await visit(ctx,errs);await L.toTitle(p,true);await p.evaluate(()=>navigator.serviceWorker.ready);await still(p);let s=await filled(p,tag);
     ok(s.now===tag&&s.have===s.need&&s.need>60,`first visit: the copy is complete (${s.have} of ${s.need} files, ${s.haveMB.toFixed(0)} MB)`);
     const names=await p.evaluate(async()=>(await caches.keys()));ok(names.length===1&&names[0]==='esmaru-files','one store only: '+names.join(' '));
     await p.evaluate(()=>caches.open('esmaru-v1.14.24-202612280513').then(c=>c.put('./old.txt',new Response('old'))));
-    await p.close();got=[];p=await visit(ctx,errs);await p.waitForTimeout(2500);s=await filled(p,tag);ok(got.filter(f=>!/^(index\.html|sw\.js|files\.json)$/.test(f)).length===0,'the same build again downloads nothing ('+(got.join(' ')||'nothing')+')');
+    await p.close();got=[];p=await visit(ctx,errs);await L.toTitle(p,true);await still(p);s=await filled(p,tag);ok(got.filter(f=>!/^(index\.html|sw\.js|files\.json)$/.test(f)).length===0,'the same build again downloads nothing ('+(got.join(' ')||'nothing')+')');
     /* sound asked for in pieces */
     const part=await p.evaluate(async()=>{const r=await fetch('./audio/sfx/water-hand.mp3',{headers:{Range:'bytes=100-299'}});return{s:r.status,n:(await r.arrayBuffer()).byteLength,h:r.headers.get('content-range')}});ok(part.s===206&&part.n===200&&/^bytes 100-299\//.test(part.h),'a kept sound is served in pieces: '+JSON.stringify(part));
     /* a deploy where the big script cannot be fetched: the old copy still opens */
-    const b1=tag;tag='esmaru-9.9.9-000000000001';edit={'audio/sfx/water-hand.mp3':'new sound'};refuse=/^hollow-hearth\.js$/;await p.close();p=await visit(ctx,errs);await p.waitForTimeout(1500);s=await st(p,{build:tag,fill:8000});ok(s.now===b1,'half an update: the working copy is still '+s.now);
+    const b1=tag;tag='esmaru-9.9.9-000000000001';edit={'audio/sfx/water-hand.mp3':'new sound'};refuse=/^hollow-hearth\.js$/;got=[];await p.close();p=await visit(ctx,errs);await p.waitForTimeout(1500);s=await st(p,{build:tag,fill:8000});ok(s.now===b1,'half an update: the working copy is still '+s.now);
     await p.close();down=true;p=await visit(ctx,errs);ok(await tagOf(p)===b1,'and it opens without a signal');await L.toTitle(p,true).then(()=>ok(true,'offline, the title comes up'),e=>ok(false,'offline title: '+e.message.split('\n')[0]));await p.screenshot({path:path.join(QA,'title-offline.jpg'),type:'jpeg',quality:80});
-    await p.close();down=false;refuse=null;got=[];p=await visit(ctx,errs);await p.waitForTimeout(1500);s=await filled(p,tag);const big=[...new Set(got)].filter(f=>!/^(sw\.js|files\.json|index\.html)$/.test(f)).sort();ok(s.now===tag&&s.have===s.need,'the update completes');ok(big.join()==='audio/sfx/water-hand.mp3,hollow-hearth.js','it downloaded only what changed: '+big.join(' '));
+    await p.close();down=false;refuse=null;p=await visit(ctx,errs);await p.waitForTimeout(1500);s=await filled(p,tag);const big=[...new Set(got)].filter(f=>!/^(sw\.js|files\.json|index\.html)$/.test(f)).sort();ok(s.now===tag&&s.have===s.need,'the update completes');ok(big.join()==='audio/sfx/water-hand.mp3,hollow-hearth.js','it downloaded only what changed: '+big.join(' '));
     ok((await p.evaluate(async()=>(await caches.keys()).join()))==='esmaru-files','the old kind of copy is gone');ok(await p.evaluate(()=>fetch('./audio/sfx/water-hand.mp3').then(r=>r.text()))==='new sound','the new file is the one served');
     ok(!errs.length,'no page errors '+errs.slice(0,3).join(' / '));tag=FILES.build;edit={};await ctx.close()}
   if(PART!=='update'){const errs=[],ctx=await open();let p=await visit(ctx,errs);await L.toTitle(p,true);await p.evaluate(()=>navigator.serviceWorker.ready);await L.toSupper(p);log('online supper');await p.waitForTimeout(8000);const who=()=>p.evaluate(()=>__fix111.ev('C117.cast.map(e=>e.v?.name||e.name||"?").sort().join()'));const w1=await who().catch(()=>'');

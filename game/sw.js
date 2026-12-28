@@ -76,25 +76,28 @@ async function openFile(req, event) {
     const old = await some(p); return old ? piece(req, old) : Response.error(); }
   try { return await fetch(req); } catch (_) { const old = await some(p); return old ? piece(req, old) : Response.error(); }
 }
+const kept = async () => new Set((await store.keys()).map(r => r.url));
 const needed = L => { const s = new Set(CORE_SET); for (const p of want) s.add(p); for (const p of [...AMB, ...EFFECTS]) s.add(bare(p)); if (whole) for (const p in L.files) if (!SKIP.test(p)) s.add(p); return [...s].filter(p => L.files[p]); };
 /* pages for making the game, not for playing it */
 const SKIP = /^(charlab|pale-lab|files|sw)\.|^soundtrack\/(research|listen)|\/README/;
 async function fill(ms, gentle) {
   await ready; if (following) await following; if (filling) return filling;
-  return filling = (async () => { const L = next || now; if (!L) return; const end = Date.now() + ms, have = new Set((await store.keys()).map(r => r.url)); let core = true;
+  return filling = (async () => { const L = next || now; if (!L) return; const end = Date.now() + ms, have = await kept();
     const todo = needed(L).filter(p => !have.has(keyOf(p, L.files[p][0])));
     /* the core first; three at a time in a menu, one in play */
     todo.sort((a, b) => CORE_SET.has(b) - CORE_SET.has(a)); let i = 0;
-    const one = async () => { while (i < todo.length && Date.now() < end) { const p = todo[i++]; let good = false; try { const r = await fetch(at(p) + (/\.js$|\.json$/.test(p) ? '?hh_build=' + L.build : ''), { cache: 'no-cache' }); good = r.ok && await put(p, L, r); } catch (_) {} if (!good && CORE_SET.has(p)) core = false; } };
-    await Promise.all(gentle ? [one()] : [one(), one(), one()]); if (todo.slice(i).some(p => CORE_SET.has(p))) core = false;
-    if (core && L === next) { now = next; next = null; await write('__now', now); await store.delete(at('__next')); if (serve === 'next') setServe('now'); await dropOld(); }
+    const one = async () => { while (i < todo.length && Date.now() < end) { const p = todo[i++]; try { const r = await fetch(at(p) + (/\.js$|\.json$/.test(p) ? '?hh_build=' + L.build : ''), { cache: 'no-cache' }); if (r.ok) await put(p, L, r); } catch (_) {} } };
+    await Promise.all(gentle ? [one()] : [one(), one(), one()]);
+    /* what is really in the store decides, not what this round managed: a file may have come in by being played */
+    const got = await kept();
+    if (L === next && [...CORE_SET].every(p => !L.files[p] || got.has(keyOf(p, L.files[p][0])))) { now = next; next = null; await write('__now', now); await store.delete(at('__next')); if (serve === 'next') setServe('now'); await dropOld(); }
     if (L === now) await sweep();
   })().catch(() => {}).finally(() => { filling = null; });
 }
 /* older versions go once the new one is here */
 async function sweep() { const keys = await store.keys(), have = new Set(keys.map(r => r.url)); for (const r of keys) { const u = new URL(r.url), v = u.searchParams.get('v'); if (!v) continue; const f = now.files[pathOf(u)]; if (!f || f[0] !== v && have.has(keyOf(pathOf(u), f[0]))) await store.delete(r); } }
 async function status() { await ready; const L = next || now; if (!L) return { build: BUILD, now: null, need: 0, have: 0, needMB: 0, haveMB: 0, whole, allMB: 0 };
-  const have = new Set((await store.keys()).map(r => r.url)), N = needed(L); let n = 0, b = 0, B = 0, all = 0; for (const p of N) { const f = L.files[p]; B += f[1]; if (have.has(keyOf(p, f[0]))) { n++; b += f[1]; } } for (const p in L.files) if (!SKIP.test(p)) all += L.files[p][1];
+  const have = await kept(), N = needed(L); let n = 0, b = 0, B = 0, all = 0; for (const p of N) { const f = L.files[p]; B += f[1]; if (have.has(keyOf(p, f[0]))) { n++; b += f[1]; } } for (const p in L.files) if (!SKIP.test(p)) all += L.files[p][1];
   return { build: L.build, now: now && now.build, need: N.length, have: n, needMB: B / 1048576, haveMB: b / 1048576, whole, full, allMB: all / 1048576 }; }
 self.addEventListener('install', event => { event.waitUntil(self.skipWaiting()); });
 self.addEventListener('activate', event => { event.waitUntil(self.clients.claim()); });
