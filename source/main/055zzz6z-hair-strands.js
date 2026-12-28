@@ -132,9 +132,9 @@ const HAIR16 = (() => {
   function settle(M, rounds = 4, frames = 240) { const q = settling(M, rounds, frames); while (!q.next().done); }
   /* the same, a little in every picture (28 Dec 2026, docs/PERFORMANCE.md): standing still for sixteen seconds of hair took a tenth of a second in the picture in which somebody was first seen near.
      Until it is done (M.todo) the hair lies as it was combed. All heads together get `left` milliseconds a picture; behind the dark or a loading picture as long as it takes */
-  let left = 0; const clockH = () => performance.now();
-  if (typeof HH !== 'undefined' && HH.on) HH.on('render:before', () => { left = HH.warm16 && HH.warm16.busy ? 1e9 : 3; }, { id: 'render@hairsteps16', owner: 'claudeA', order: 3, stage: 'render#light116' });
-  function more(M) { const q = M.todo; if (!q || left <= 0) return !q; const t = clockH(); let done = false; do done = q.next().done; while (!done && clockH() - t < left); left -= clockH() - t; if (done) M.todo = null; return done; }
+  let left = 0, reset16 = 0; const clockH = () => performance.now(), refill = t => { reset16 = t; left = typeof HH !== 'undefined' && HH.warm16 && HH.warm16.busy ? 1e9 : 3; };
+  if (typeof HH !== 'undefined' && HH.on) HH.on('render:before', () => refill(clockH()), { id: 'render@hairsteps16', owner: 'claudeA', order: 3, stage: 'render#light116' });
+  function more(M) { const q = M.todo, t = clockH(); if (!q) return true; if (t - reset16 > 100) refill(t); /* drawn by something that is no picture of the game (a sheet of heads, a test) */ if (left <= 0) return false; let done = false; do done = q.next().done; while (!done && clockH() - t < left); left -= clockH() - t; if (done) M.todo = null; return done; }
   function* settling(M, rounds, frames) {
     const { G, N } = M;
     const B = new Float32Array(56 * 16);
