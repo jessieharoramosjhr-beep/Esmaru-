@@ -54,7 +54,7 @@
   function inScene(dn, age, ok, eff) {
     if (api.only) return api.only; const want = wants(px); if (has(want, dn, age, ok, eff)) return want;
     if (want < CLOSE && has(CLOSE, dn, age, ok, eff)) return CLOSE; if (want < MID && has(MID, dn, age, ok, eff)) return MID;
-    if (HU.builds < 1) { HU.builds++; const o = HH.bodySteps16 ? HH.bodySteps16.instead(dn, age, ok, eff, want, true) : 0; return o > 0 ? o : want; }   /* with a plainer one there, the finer one is made a little in every picture (055zzzzzzzk) */
+    if (HU.builds < 1) { HU.builds++; const o = HH.bodySteps16 ? HH.bodySteps16.instead(dn, age, ok, eff, want, true) : 0; if (o > 0) { HU.builds--; return o; } return want; }   /* with a plainer one there, the finer one is made a little in every picture (055zzzzzzzk) */
     return want > MID && has(MID, dn, age, ok, eff) ? MID : FAR;
   }
   const mesh0 = meshFor;

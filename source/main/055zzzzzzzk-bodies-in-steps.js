@@ -11,6 +11,7 @@
       bodies may be made in between. The body comes out the same to the last number (tests/bodies-in-steps.cjs).
    2. Whoever is drawn and has a plainer or finer body already is shown with that one until the wanted one is ready.
    3. Whoever lives within reach and has none yet gets one while nobody sees them, nearest first.
+   When several people come into the picture at once who have none (a cut, a corner), the nearest comes first and a picture gives up to four times as long.
    Never in the dark before a scene, on a loading picture, in the creator or for a figure a scene needs at once: there it is made in one go,
    as before.
    Frame rules: nothing runs while nobody has to be made; one look over the people near you every half second.
@@ -66,9 +67,9 @@ HH.bodySteps16 = (() => {
   const model = (dn, age) => { try { const f = PEOPLEHAIR16.fileOf(dn, age); return !!f && PEOPLE16.own.has(f); } catch (_) { return false; } };
   const measured = (dn, age, ok, eff) => !!(HH.unseen16 && HH.unseen16.has && HH.unseen16.has(dn, age, ok, eff));
   function ask(list, dn, age, ok, eff, l, e, q) {
-    if (one && same(one, dn, ok, l)) { one.asked = now(); if (list === front) one.front = true; return; } for (const w of front) if (same(w, dn, ok, l)) { w.asked = now(); return; }
-    for (let i = 0; i < back.length; i++) if (same(back[i], dn, ok, l)) { if (list === front) { const w = back.splice(i, 1)[0]; w.asked = now(); front.push(w); } return; }
-    if (list.length < 16) list.push({ dn, v: dn._v, age, ok, eff: eff || null, l, e: e || null, measures: !!(q && q.measures), front: false, J: null, asked: now() });
+    if (one && same(one, dn, ok, l)) { one.asked = now(); if (list === front) one.front = true; return; } for (const w of front) if (same(w, dn, ok, l)) { w.asked = now(); w.d = far(seen); return; }
+    for (let i = 0; i < back.length; i++) if (same(back[i], dn, ok, l)) { if (list === front) { const w = back.splice(i, 1)[0]; w.asked = now(); w.d = far(seen); front.push(w); } return; }
+    if (list.length < 16) list.push({ dn, v: dn._v, age, ok, eff: eff || null, l, e: e || null, measures: !!(q && q.measures), front: false, J: null, asked: now(), d: far(seen) });
   }
   /* asked while somebody is drawn. 0: nothing is missing, or it has to be made now. More: how finely they are drawn until the wanted body is ready. -1: not in this picture; their turn comes in a few */
   api.instead = (dn, age, ok, eff, l, must) => {
@@ -78,7 +79,8 @@ HH.bodySteps16 = (() => {
   };
   { const h0 = humanDraw; humanDraw = function (e) { seen = e; try { return h0.apply(this, arguments); } finally { seen = null; } };
     const c0 = cannibalDraw; cannibalDraw = function (e) { seen = e; try { return c0.apply(this, arguments); } finally { seen = null; } };
-    const pick0 = huPick; huPick = function (dn, age, ok, eff) { const l = pick0.apply(this, arguments); if (!(l > 0) || !dn) return l; const o = api.instead(dn, age, ok, eff, l); if (!o) return l; if (o > 0) return o; HU.skipE = true; return 0; }; }
+    const pick0 = huPick; huPick = function (dn, age, ok, eff) { const b = HU.builds, l = pick0.apply(this, arguments); if (!(l > 0) || !dn) return l; const o = api.instead(dn, age, ok, eff, l); if (!o) return l; HU.builds = b;   /* no turn was used: the next one may ask as well */
+      if (o > 0) return o; HU.skipE = true; return 0; }; }
   /* a scene on a computer draws everybody at 1.3 without asking (031); on a phone 055zzzo asks */
   { let casting = false; const a0 = c117DrawActors; c117DrawActors = function () { const was = casting; casting = true; try { return a0.apply(this, arguments); } finally { casting = was; } };
     const mesh0 = meshFor; meshFor = function (dn, age, ok, eff) { if (!casting || phone() || !dn) return mesh0.apply(this, arguments); const o = api.instead(dn, age, ok, eff, HU.res || 1, true); if (!(o > 0)) return mesh0.apply(this, arguments); const was = HU.res; HU.res = o; try { return mesh0.apply(this, arguments); } finally { HU.res = was; } }; }
@@ -101,11 +103,11 @@ HH.bodySteps16 = (() => {
   HH.on('render:before', function () {
     if (idle()) { if (one || front.length || back.length) { one = null; front.length = back.length = 0; } return; } const t = now();
     if (t - looked > 500 && !back.length) { looked = t; try { look(t); } catch (x) { api.err = String(x && x.stack || x).slice(0, 300); } }
-    while (front.length && t - front[0].asked > 1500) front.shift();   /* gone from the picture before their turn came */
-    if (front.length && !(one && one.front)) { if (one) back.unshift(one); one = front.shift(); one.front = true; } else if (!one && back.length) one = back.shift();
+    for (let i = front.length; i--;) if (t - front[i].asked > 1500) front.splice(i, 1);   /* gone from the picture before their turn came */
+    if (front.length && !(one && one.front)) { if (one) back.unshift(one); let k = 0; for (let i = 1; i < front.length; i++) if (front[i].d < front[k].d) k = i; one = front.splice(k, 1)[0]; one.front = true; } else if (!one && back.length) one = back.shift();
     const w = one; if (!w) return; if (w.dn._v !== w.v || w.e && (w.e.dead || w.e.hidden)) { one = null; api.dropped++; return; }
     try { if (!w.J) { if (has(w.l, w.dn, w.age, w.ok, w.eff) && !w.measures) { one = null; return; } w.J = job(w.dn, w.age, w.ok, w.eff, w.l); }
-      if (w.J.made) { one = null; hand(w); } else w.J.step(t + api.ms); } catch (x) { api.err = String(x && x.stack || x).slice(0, 300); one = null; }
+      if (w.J.made) { one = null; hand(w); } else w.J.step(t + api.ms * (w.front ? 1 + Math.min(3, front.length) : 1)); } catch (x) { api.err = String(x && x.stack || x).slice(0, 300); one = null; }
   }, { id: 'render@bodysteps16', owner: 'claudeA', order: 9, stage: 'render#light116' });
   api.state = () => ({ on: api.on, jobs: api.jobs, slices: api.slices, worst: +api.worst.toFixed(1), worstAt: api.worstAt, dropped: api.dropped, front: front.length, back: back.length, now: one && [one.dn.uid, one.l, one.J && one.J.n], err: api.err });
   return api;
