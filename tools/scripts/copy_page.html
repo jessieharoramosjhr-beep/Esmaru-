@@ -63,6 +63,16 @@ li.plain,ul li{display:list-item;border:0;padding:4px 0}
 #say{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--bone);color:#1d1a1c;font-weight:700;border-radius:20px;padding:8px 18px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:4;max-width:88vw;text-align:center}
 #say.on{opacity:1}
 .sep{border:0;border-top:1px solid var(--line);margin:30px 0 0}
+#drop{border:2px dashed var(--wave);border-radius:14px;padding:16px;margin:22px 0 0;text-align:center}
+#drop.over{border-color:var(--wool2);background:var(--wet)}
+#drop b{display:block;font:700 21px/1.2 Alegreya,Georgia,serif}
+#drop button{width:100%;margin-top:12px}
+#sent{text-align:left;margin-top:6px}
+#sent div{display:grid;gap:6px;border-top:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}
+#sent select{font:500 17px 'Alegreya Sans',sans-serif;width:100%;min-height:48px;border-radius:12px;background:var(--wet);color:var(--bone);border:1px solid var(--line);padding:8px}
+#sent .bad{color:var(--wool2)}
+#mine{margin:12px 0 0}
+#mine audio{display:block;width:100%;margin-top:8px}
 @media (prefers-reduced-motion:reduce){#say{transition:none}}
 @media (min-width:700px){#bar>div{grid-template-columns:90px 1fr 1fr 1.4fr}#bar .go{grid-column:auto;order:4}}
 </style>
@@ -91,10 +101,19 @@ li.plain,ul li{display:list-item;border:0;padding:4px 0}
 <button id="paste" title="Tap to copy"></button>
 <p id="how"></p>
 <p class="dim" id="warn"></p>
+<div id="mine" hidden><span id="have"></span><button class="alt" id="hear">Listen to it</button><audio id="player" controls hidden></audio></div>
 <div id="files"></div>
 <button class="alt" id="es">Copy the real Spanish instead</button>
 <button class="alt" id="ipa">A word comes out wrong? Copy exact sounds (v4 only)</button>
 </section>
+<section id="drop" hidden>
+<b>Send several at once</b>
+<p class="dim">Pick them all together, or drag them here on a computer. Files that carry their line’s name go to the right place by themselves.</p>
+<button id="many">Choose recordings</button>
+<div id="sent" role="status"></div>
+</section>
+<input type="file" id="one" accept="audio/*,.mp3,.wav,.m4a" hidden>
+<input type="file" id="lot" accept="audio/*,.mp3,.wav,.m4a" multiple hidden>
 <hr class="sep">
 <h2>Set this once</h2>
 __SETUP__
@@ -108,14 +127,16 @@ __MORE__
 <button class="go" id="copy">Copy this line</button>
 <button id="back" aria-label="Line before">‹</button>
 <button id="name">Copy name</button>
+<button id="add" hidden>Add recording</button>
 <button id="done">Done, next</button>
 </div></div>
 <script id="data" type="application/json">__DATA__</script>
 <script>
 {
 const D=JSON.parse(document.getElementById('data').textContent),L=D.lines,$=i=>document.getElementById(i),KEY='voice-'+D.id;
-let at=0,done={},doc=null,timer=0,saving=null,again=false;
+let at=0,done={},doc=null,timer=0,saving=null,again=false,base=null,busy=0;const sent={},local={};
 try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const seed=()=>L.forEach(l=>{if(l.got)done[l.id]=1});seed();
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const say=t=>{const s=$('say');s.textContent=t;s.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>s.classList.remove('on'),1500)};
 function old(t){const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;left:0;font-size:16px;opacity:0';document.body.append(a);a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
@@ -126,14 +147,14 @@ function store(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
  if(!doc)return;if(saving){again=true;return}
  saving=doc.set({done:{...done}}).catch(()=>{}).then(()=>{saving=null;if(again){again=false;store()}})}
 function list(){$('all').innerHTML=D.people.map(p=>{const g=L.filter(l=>l.who===p.who&&l.part===p.part),k=g.filter(l=>done[l.id]).length;
- return`<h3>${esc(p.title)}<span>${k} of ${g.length}</span></h3><p class="dim">${esc(p.about)}</p><ol>${g.map(l=>`<li data-i="${L.indexOf(l)}" class="${done[l.id]?'done':''} ${L[at]===l?'now':''}"><button>${esc(l.eng)}<small>${l.take?esc(l.take)+'<br>':''}${esc(l.id)}</small></button><button>Copy</button></li>`).join('')}</ol>`}).join('')}
+ return`<h3>${esc(p.title)}<span>${k} of ${g.length}</span></h3><p class="dim">${esc(p.about)}</p><ol>${g.map(l=>`<li data-i="${L.indexOf(l)}" class="${done[l.id]?'done':''} ${L[at]===l?'now':''}"><button>${esc(l.eng)}<small>${l.take?esc(l.take)+'<br>':''}${esc(l.id)}${sent[l.id]?' · sent':l.got?' · in the game':''}</small></button><button>Copy</button></li>`).join('')}</ol>`}).join('')}
 function show(){const l=L[at],g=L.filter(x=>x.who===l.who&&x.part===l.part);
  $('who').textContent=l.who;$('n').textContent=(g.indexOf(l)+1)+' of '+g.length;$('eng').textContent=l.eng;
  $('paste').innerHTML=esc(l.paste).replace(/\[[^\]]*\]/g,m=>`<i>${m}</i>`);
  $('how').textContent=l.how;$('warn').textContent=l.warn||'';$('warn').hidden=!l.warn;
  $('takes').textContent=l.take||'';$('takes').hidden=!l.take;
  $('files').innerHTML='<p class="dim">File name, tap to copy</p>'+names(l).map(n=>`<button data-n="${esc(n)}">${esc(n)}</button>`).join('');$('es').hidden=!l.es;$('ipa').hidden=!l.ipa;
- $('done').textContent=done[l.id]?'Not done':'Done, next';$('back').disabled=at===0;
+ mine();$('done').textContent=sent[l.id]||l.got?'Next':done[l.id]?'Not done':base?'Skip':'Done, next';$('back').disabled=at===0;
  const k=L.length-left();$('meter').firstChild.style.width=100*k/L.length+'%';
  $('count').textContent=k?k===L.length?'All '+k+' done.':k+' of '+L.length+' done, '+left()+' to go.':L.length+' recordings. Start with the first one.';list()}
 function go(i,up){at=Math.max(0,Math.min(L.length-1,i));show();if(up)$('card').scrollIntoView({block:'start'})}
@@ -144,12 +165,47 @@ $('files').onclick=e=>{const b=e.target.closest('button');if(b)copy(b.dataset.n,
 $('ipa').onclick=()=>copy(L[at].ipa,'Exact sounds');
 $('es').onclick=()=>copy(L[at].es,'Spanish');
 $('back').onclick=()=>go(at-1,true);
-$('done').onclick=()=>{const l=L[at];if(done[l.id]){delete done[l.id];store();show();return}done[l.id]=1;store();let n=L.findIndex((x,i)=>i>at&&!done[x.id]);if(n<0)n=L.findIndex(x=>!done[x.id]);if(n<0){show();say('That was the last one');return}go(n,true)};
+$('done').onclick=()=>{const l=L[at];if(sent[l.id]||l.got||base&&!done[l.id]){go(next(),true);return}if(done[l.id]){delete done[l.id];store();show();return}done[l.id]=1;store();const n=next();if(n===at){show();say('That was the last one');return}go(n,true)};
+function next(){let n=L.findIndex((x,i)=>i>at&&!done[x.id]);if(n<0)n=L.findIndex((x,i)=>i!==at&&!done[x.id]);return n<0?at:n}
+/* ---- recordings: each one goes into the page's own store in pieces, under the name of its line. Claude reads them there ---- */
+const NAMES=new Map([...L.map(l=>[l.id,l.eng+(l.take?' · '+l.take.replace(/^Take \d of \d: /,''):'')]),...(D.sounds||[])]);
+const PIECE=240000,wait=ms=>new Promise(k=>setTimeout(k,ms));
+const nameOf=f=>{const n=f.name.toLowerCase().replace(/\.[a-z0-9]+$/,'').replace(/^[0-9a-f]{8}-/,'').replace(/[ -]+/g,'_').replace(/_?\(\d+\)$/,'').replace(/_copy$/,'');return NAMES.has(n)?n:''};
+const sound=b=>{const a=new Uint8Array(b.slice(0,12)),t=String.fromCharCode(...a);return t.startsWith('ID3')||a[0]===255&&(a[1]&224)===224||t.startsWith('RIFF')||t.slice(4,8)==='ftyp'||t.startsWith('OggS')};
+const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=()=>no(Error('It could not be read'));r.readAsDataURL(f)});
+async function put(ref,v){try{await ref.set(v)}catch(e){if(e&&e.code!=='unavailable')throw e;await wait(900+Math.random()*600);await ref.set(v)}}
+async function send(f,id){
+ if(!f.size||f.size>8e6)throw Error('Too big. Up to 8 MB each');if(!sound(await f.slice(0,12).arrayBuffer()))throw Error('That isn’t a sound file');
+ const t=await b64(f),n=Math.ceil(t.length/PIECE),rev=Date.now();
+ for(let k=0;k<n;k++)await put(base.doc('parts/'+id+'~'+k),{take:id,k,of:n,rev,b64:t.slice(k*PIECE,(k+1)*PIECE)});
+ await put(base.doc('takes/'+id),{file:f.name.slice(0,120),size:f.size,of:n,rev});
+ if(local[id])URL.revokeObjectURL(local[id]);local[id]=URL.createObjectURL(f);sent[id]={size:f.size,rev,of:n};done[id]=1;store();
+}
+const why=e=>e&&e.code==='quota_exceeded'?'The page is full. Tell Claude, it can empty it':e&&e.code==='unavailable'?'No connection. Try again':e&&e.message||'It didn’t go through';
+function row(f){const d=document.createElement('div'),b=document.createElement('span');b.textContent=f.name;d.append(b);$('sent').prepend(d);return{d,say(t,bad){b.textContent=t;b.className=bad?'bad':''}}}
+async function one(f,id,q){busy++;q.say('Sending '+id+' …');try{await send(f,id);q.say('✓ '+id)}catch(e){q.say(f.name+': '+why(e),true);busy--;return false}busy--;return true}
+async function lot(files){
+ for(const f of files){const id=nameOf(f),q=row(f);if(!sound(await f.slice(0,12).arrayBuffer())){q.say(f.name+' isn’t a sound file',true);continue}if(id){await one(f,id,q);continue}
+  q.say(f.name+' has no line’s name. Which line is it?');const s=document.createElement('select');s.setAttribute('aria-label','Line for '+f.name);s.append(new Option('Choose its line',''));for(const [k,v] of NAMES)s.append(new Option(k+'  '+v,k));
+  s.onchange=async()=>{if(!s.value)return;s.disabled=true;if(await one(f,s.value,q))s.remove();else s.disabled=false;show()};q.d.append(s)}
+ show();
+}
+function mine(){const l=L[at],h=!!(sent[l.id]||local[l.id]);$('mine').hidden=!h;$('player').hidden=true;$('player').removeAttribute('src');$('hear').hidden=false;$('have').textContent=h?'Your recording is here'+(sent[l.id]&&sent[l.id].size?' ('+Math.round(sent[l.id].size/1000)+' KB). Adding another replaces it.':'.'):'';$('add').textContent=h||l.got?'Replace it':'Add recording'}
+$('hear').onclick=async()=>{const id=L[at].id;try{if(!local[id]){$('hear').textContent='Loading …';let t='';for(let k=0;k<sent[id].of;k++){const q=await base.doc('parts/'+id+'~'+k).get();t+=q.data().b64}const a=Uint8Array.from(atob(t),c=>c.charCodeAt(0));local[id]=URL.createObjectURL(new Blob([a],{type:'audio/mpeg'}))}
+ if(L[at].id!==id)return;$('player').src=local[id];$('player').hidden=false;$('hear').hidden=true;$('player').play().catch(()=>{})}catch(e){say('It couldn’t be loaded')}finally{$('hear').textContent='Listen to it'}};
+$('add').onclick=()=>$('one').click();$('many').onclick=()=>$('lot').click();
+$('one').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const here=L[at].id,id=nameOf(f)||here,b=$('add');b.disabled=true;b.textContent='Sending …';const q=row(f),ok=await one(f,id,q);b.disabled=false;if(ok){say(id===here?'Got it':'Got it, filed under '+id);if(id===here&&L[at].id===here)go(next(),true);else show()}else{say(q.d.textContent);show()}};
+$('lot').onchange=e=>{const f=[...e.target.files];e.target.value='';lot(f)};
+let over=0;addEventListener('dragenter',e=>{e.preventDefault();if(base){over++;$('drop').classList.add('over')}});addEventListener('dragover',e=>e.preventDefault());addEventListener('dragleave',()=>{if(--over<=0){over=0;$('drop').classList.remove('over')}});
+addEventListener('drop',e=>{e.preventDefault();over=0;$('drop').classList.remove('over');if(base&&e.dataTransfer.files.length)lot([...e.dataTransfer.files])});
+addEventListener('beforeunload',e=>{if(busy)e.preventDefault()});
+function box(db){base=db;$('drop').hidden=$('add').hidden=false;$('name').hidden=true;show();
+ db.collection('takes').onSnapshot(q=>{let k=0;for(const d of q.docs){const v=d.data();if(!NAMES.has(d.id))continue;if(!sent[d.id]||sent[d.id].rev!==v.rev){if(sent[d.id]&&local[d.id]){URL.revokeObjectURL(local[d.id]);delete local[d.id]}sent[d.id]=v;k=1}if(!done[d.id]){done[d.id]=1;k=1}}for(const i in sent)if(!q.metadata.fromCache&&!q.docs.some(d=>d.id===i)&&!busy){delete sent[i];k=1}if(k)show()},()=>{})}
 $('all').onclick=e=>{const b=e.target.closest('button'),li=e.target.closest('li');if(!b||!li)return;const i=+li.dataset.i;if(b===li.firstElementChild)go(i,true);else copy(L[i].paste,'Line')};
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy,'Text'));
 const start=()=>{at=Math.max(0,L.findIndex(l=>!done[l.id]));show()};start();
-(async()=>{try{const db=await window.claude?.use?.('db');if(!db)return;const d=db.doc('progress/'+D.id),s=await d.get();
- if(s.exists){const was=s.data().done||{};const touched=Object.keys(done).length;done={...was,...(touched?done:{})};doc=d;start()}else if(!s.metadata?.fromCache){doc=d;if(Object.keys(done).length)store()}}catch(e){}})();
+(async()=>{try{const db=await window.claude?.use?.('db');if(!db)return;box(db);const d=db.doc('progress/'+D.id),s=await d.get();
+ if(s.exists){const was=s.data().done||{};const touched=Object.keys(done).length;done={...was,...(touched?done:{})};seed();doc=d;start()}else if(!s.metadata?.fromCache){doc=d;if(Object.keys(done).length)store()}}catch(e){}})();
 }
 </script>
 </body>

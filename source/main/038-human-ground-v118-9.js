@@ -654,7 +654,9 @@ vec3 ground(vec3 p,vec2 u){if(uG9On<.5){wornGate16=0.;vec3 c0=ground0(p,u);wornG
      one value per block, so read straight its rock, grit, lava and pebble patches ended in lines along the block grid */
   vec4 Aj=texture2D(uG9A,jq/float(SXF)),Bj=texture2D(uG9B,jq/float(SXF)),Cj=texture2D(uG9C,jq/float(SXF));float en=(g9n(w.xz*3.1+9.)-.5)*.2+(g9n(w.xz*8.3+23.)-.5)*.16*(.3+.7*nr);
   #define G9E(v) smoothstep(.26,.74,(v)+en)
-  c=g9grass(w,nr,B.a);float rk=max(G9E(Bj.r),k>1.5&&k<2.5?.8:0.);
+  c=g9grass(w,nr,B.a)*(1.-.24*(1.-smoothstep(3.2,8.6,vD)));/* near you the blades stand by themselves (055zzzzzzw) and this is what lies in shade between them. Farther off it has to look like the same field: tufts a hand wide, their tips gone to straw */
+  {float fa=smoothstep(4.5,8.8,vD)*(1.-smoothstep(26.,70.,vD));if(fa>.01){float tu=g9n(w.xz*6.3)*.55+g9n(w.xz*15.7+4.)*.45;c*=1.+fa*(tu-.46)*1.15;c=mix(c,c*vec3(1.5,1.32,1.02),fa*smoothstep(.5,.74,tu)*.6);}}
+  float rk=max(G9E(Bj.r),k>1.5&&k<2.5?.8:0.);
   c=mix(c,g9rock(w,nr,coast),rk);c=mix(c,g9picon(w,nr,smoothstep(.3,.9,g9f(w.xz*.05))),G9E(Aj.b));c=mix(c,g9lava(w,nr,C.r,C.a),G9E(Aj.a));
   float hi=smoothstep(sea+.6,sea+2.,w.y);float bk=max(G9E(Aj.r),sdW);c=mix(c,g9black(w,nr,hi),bk*(1.-uG9Gold));c=mix(c,g9gold(w,nr),bk*uG9Gold);c=mix(c,g9pebble(w,nr),G9E(Bj.b));
   if(Cj.g>.02)c=mix(c,mix(g9picon(w,nr,.2),vec3(.06,.05,.045),.35),G9E(Cj.g));}

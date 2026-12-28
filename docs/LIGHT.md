@@ -7,6 +7,8 @@ extremely photo realistic on the water".
 
 [S] is from a source, [G] is a game choice made from it. "Summary" means only a search summary of the source could be read from here, not the source itself.
 
+**Next, open for whoever Jessie gives it to:** light in the shade and at night, [LIGHT-IN-SHADE.md](LIGHT-IN-SHADE.md).
+
 ## What was wrong
 
 1. Shadows ended 44 m from the eye. Past that, every slope, wood and house was lit the same on all sides.

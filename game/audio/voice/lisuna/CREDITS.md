@@ -210,3 +210,29 @@ game's own caption. Hooked up in `055zzzzy-supper-voices.js`; the script is in `
 | lisuna_bowl_01.mp3 | 3.55 s | Dara has to know. He’s her brother. | Dara tensi thasvatha. Ta tan selen aatha. | low, firm, sorry for him |
 
 `lisuna_mutter_bitch_01` says "Tah neh-shah-rah". Since 24 Dec the word has a spelling: **nesara**, bitch (`docs/KEILAN-DICTIONARY.md`).
+
+## The Last Line (28 Dec)
+
+Supplied by Jessie, 28 December 2026, made in ElevenLabs. Kept as supplied: 44.1 kHz mono MP3 (renamed only). Keilan is spoken; the English is the
+game's own caption. Played by `055zzzzzzx-last-voice.js`; the script is in `docs/scripts/lisuna/open/the-last-line/`. The first sixteen of 62.
+The input is the text of the phone page; whether a word was changed before it was made is not known here.
+`lisuna_last_01` waits: the knot she finds on the way down isn't built.
+
+| File | Length | Caption | How loud | ElevenLabs input |
+|---|---|---|---|---|
+| lisuna_last_01.mp3 | 3.55 s | My knot. | — | [soft, puzzled voice] Nehn... [warmer, almost smiling] roh-mah-tah-mee. |
+| lisuna_last_02.mp3 | 1.23 s | Aulinai? | — | [calling out loudly, bright, hopeful voice] Ow-lee-NYE? |
+| lisuna_last_03.mp3 | 4.13 s | Aulinai! | — | [gasping for breath] [screaming, terrified, voice breaking] Ow-lee-NYYYE! |
+| lisuna_last_04.mp3 | 7.00 s | No… no, no, no! | — | [panting, frightened] Mah-nah... [voice cracking] mah-nah, mah-nah, [screaming, crying] MAH-NAAAH! |
+| lisuna_last_05.mp3 | 4.05 s | Aulinai… wake up. Wake up. | barely tapping, a whisper | [whispering, very close, shaking] Ow-lee-nye... [quick breath in] mee-mee. [whispering faster] Mee-mee. |
+| lisuna_last_05b.mp3 | 5.49 s | Aulinai… wake up. Wake up. | tapping slowly, her own voice | [low, trembling voice, pretending nothing is wrong] Ow-lee-NYE... mee-mee. [small nervous laugh] [laugh fading, scared] Mee-mee? |
+| lisuna_last_05c.mp3 | 3.40 s | Aulinai… wake up. Wake up. | tapping steadily, a shout | [raising her voice, scolding, scared] Ow-lee-NYE! MEE-mee! [louder, voice cracking] MEE-mee! |
+| lisuna_last_05d.mp3 | 6.11 s | Aulinai… wake up. Wake up. | tapping as fast as you can, a scream | [screaming, hysterical, crying] OW-LEE-NYYYE! [gasps] MEE-MEE! [screaming louder, voice tearing] MEE-MEEEE! |
+| lisuna_last_06.mp3 | 5.96 s | She won’t wake up. Mom, she won’t wake up. | barely tapping, a whisper | [whispering, dazed, confused] Tah mah mee-mohn-kah. [long pause] [barely audible, starting to shake] Ee-noo... tah mah mee-mohn-kah. |
+| lisuna_last_06b.mp3 | 7.81 s | She won’t wake up. Mom, she won’t wake up. | tapping slowly, her own voice | [crying, gulping for air between words] Tah... mah... mee-mohn-kah. [hiccuping sob] Ee-noo... [high, squeaking, crying] tah mah... mee-MOHN-kah. |
+| lisuna_last_06c.mp3 | 4.68 s | She won’t wake up. Mom, she won’t wake up. | tapping steadily, a shout | [shouting, panicked, talking very fast] Tah mah mee-MOHN-kah! [gasps] EE-noo, tah mah mee-MOHN-kah! [panting] |
+| lisuna_last_06d.mp3 | 5.72 s | She won’t wake up. Mom, she won’t wake up. | tapping as fast as you can, a scream | [screaming, desperate, sobbing] TAH MAH MEE-MOHN-KAH! [gasps] EE-NOOO! [screaming, voice breaking] TAH MAH MEE-MOHN-KAAAH! |
+| lisuna_last_07.mp3 | 4.13 s | Mom! Mom! | barely tapping, a whisper | [tiny, frightened whisper] Ee-noo. [swallows hard] [whispering, pleading] Ee-noo... |
+| lisuna_last_07b.mp3 | 3.08 s | Mom! Mom! | tapping slowly, her own voice | [small, shaky voice, close to tears] Ee-noo? [sniffs] [calling weakly, voice wobbling] Ee-nooo? |
+| lisuna_last_07c.mp3 | 4.36 s | Mom! Mom! | tapping steadily, a shout | [calling out, long and loud, towards somebody far away] Ee-nooooo! [panting] [calling again, higher, afraid] EE-NOOOOO! |
+| lisuna_last_07d.mp3 | 4.52 s | Mom! Mom! | tapping as fast as you can, a scream | [screaming, frantic] EE-NOOO! [sob bursting out] [screaming louder, wailing] EE-NOOOOOO! |

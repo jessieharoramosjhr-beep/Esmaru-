@@ -10,6 +10,10 @@
      cry      A, tapped (or held): every tap is breath and hands. The words come in order; how fast you tap is how loud she says them, from a whisper into her ear to
               screaming at the houses, and it can change from one cry to the next (Jessie, 28 Dec 2026: "the amount of times that you tap is supposed to affect how loud
               you are"). `take` is the name of the recording that fits: docs/scripts/lisuna/open/the-last-line. Only a full scream brings the last cry.
+              The yelling is there to get her mother's attention, and only the yelling changes with the tapping (Jessie, same day: "if she's already there it should stay the same").
+              From the last cry on A does nothing, and every line after it has one recording, whoever heard her.
+     HER VOICE Jessie's own recordings, played by LAST VOICE 16 (055zzzzzzx). The next words wait for the ones being said; when the tapping changes, she breaks off where her voice rests.
+              A line with no recording yet keeps a stand-in from her old ones (STAND).
               "Scream" stands in the corner for the first breaths and then it is gone. No bar, no number; nothing ever says that anything was missed.
      heard    low: nobody. Middle: the crew, a long way out; their oars stop, and then they go on. All of it: her mother.
      still    then only the sea. Twelve seconds and more. Then the pages: held by her mother, who says nothing, or alone; her own hair round the other arm; the song, to its last line;
@@ -19,7 +23,7 @@
    Research: docs/BURIAL.md (rigor, eyes that don't stay shut), docs/CINEMATIC-EMOTION.md. How far a scream carries over surf is [G].
    Performance: nothing is allocated while she runs or cries; one more body in the leg's own cast. */
 HH.lastLine16 = (() => {
-  const L = { on: true, err: null, live: false, hold: false, ph: '', t: 0, d: 99, force: 0, peak: 0, taps: 0, heard: '', cried: 0, low: 0, spot: null, add: .072, rate: 0, loud: 0, lv: 0, take: '', first: -1, whole: false, cries: 0, next: 0, cryT: 0, quiet: 0, shake: 0, sob: 0, jolt: 0, dip: 0 };
+  const L = { on: true, err: null, live: false, hold: false, ph: '', t: 0, d: 99, force: 0, peak: 0, taps: 0, heard: '', cried: 0, low: 0, spot: null, add: .072, rate: 0, loud: 0, lv: 0, take: '', first: -1, cries: 0, next: 0, cryT: 0, quiet: 0, shake: 0, sob: 0, jolt: 0, dip: 0 };
   const bad = (e, w) => { L.err = w + ' ' + String(e && e.stack || e).slice(0, 300); }, cl = (v, a, b) => v < a ? a : v > b ? b : v, ss = t => { t = cl(t, 0, 1); return t * t * (3 - 2 * t); }, wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
   /* what the boat and the men left in the sand, and her cord and the braid on her: there to be seen from the first moment (LAST THINGS 16) */
   function tracks(sea) { const T = HH.lastThings16; if (!T || !sea) return; T.tracks(B, sea); }
@@ -31,6 +35,7 @@ HH.lastLine16 = (() => {
   const snd = (k, v) => { try { effect112(k, { level: v, cooldown: 0 }); } catch (_) {} }, buzz = (a, b, ms) => { try { rumble(a, b, ms); } catch (_) {} };
 
   /* ---------- the words: hers low in the picture, the one button in the corner. Text only ---------- */
+  const USED = new Set();   /* what she has said and how: the same recording never comes round again while there is one she has not used */
   let box = null, line = null, key = null, lineT = 0, keyT = 0;
   function ui() {
     if (box) return; box = document.createElement('div'); box.id = 'last16'; box.style.cssText = 'position:fixed;inset:0;z-index:2147483000;pointer-events:none;font-family:Georgia,"Iowan Old Style",serif;color:#f6efe1;text-shadow:0 1px 2px #000,0 0 7px #000d,0 0 20px #000a';
@@ -41,6 +46,8 @@ HH.lastLine16 = (() => {
   }
   const say = (s, sec) => { ui(); line.textContent = s; line.style.opacity = '1'; lineT = sec; L.said = s; };
   const voice = (k, urgent) => { try { HH.lisunaVoice.cue(k, urgent, true); } catch (_) {} };
+  /* her own recording if it is there (how long the words last, in seconds), or the stand-in (0) */
+  const VO = () => HH.lastVoice16, own = (id, k, urgent, from) => { let s = 0; try { s = VO()?.play('lisuna_last_' + id, from) || 0; } catch (_) {} if (!s && k) voice(k, urgent); return s; }, left = () => VO()?.left() || 0, rests = () => !VO() || VO().rest();
   function clear() { if (!box) return; line.style.opacity = key.style.opacity = '0'; lineT = keyT = 0; box.style.pointerEvents = 'none'; }
 
   /* ---------- where she lies: the level, dry sand nearest to where the boat left her. The same every time ---------- */
@@ -116,13 +123,14 @@ HH.lastLine16 = (() => {
     for (const t of treeCanopies) { if (t.felled || t._fell || Math.abs(t.x - x) > 24 || Math.abs(t.z - z) > 24) continue; for (let i = -1; i < 1; i++) { const dx = s.x + (s.ax || 0) * i * .55 - x, dz = s.z + (s.az || 0) * i * .55 - z, d2 = dx * dx + dz * dz || 1, u = ((t.x - x) * dx + (t.z - z) * dz) / d2; if (u > .02 && u < .98 && Math.hypot(x + dx * u - t.x, z + dz * u - t.z) < .5) return false; } }
     return true;
   }
-  function reset() { clear(); bare(false); L.live = L.hold = false; set(''); L.force = L.peak = L.taps = L.cried = L.low = L.dip = L.shake = L.sob = L.jolt = 0; L.a = false; L.next = 0; L.cryT = 0; L.rate = L.loud = L.lv = 0; L.take = ''; L.first = -1; L.quiet = 0; L.heard = ''; W.ok = false; W.s = W.an = 0; }
+  function reset() { clear(); bare(false); L.live = L.hold = false; set(''); L.force = L.peak = L.taps = L.cried = L.low = L.dip = L.shake = L.sob = L.jolt = 0; L.a = false; L.next = 0; L.cryT = 0; L.rate = L.loud = L.lv = 0; L.take = ''; L.first = -1; L.nos = L.offT = L.cryL = 0; L.rec = false; USED.clear(); try { if (VO()) VO().free(); } catch (_) {} L.quiet = 0; L.heard = ''; W.ok = false; W.s = W.an = 0; }
   function tap() { if (!L.taps) L.cryT = Math.max(L.cryT, .8); /* the first breath in: long enough to know how hard she will go */ else L.rate += (1 / Math.max(.09, L.quiet) - L.rate) * (L.taps < 3 ? .8 : .34); L.taps++; L.quiet = 0; L.force = Math.min(1, L.force + L.add); L.peak = Math.max(L.peak, L.force); L.jolt = 1; L.shake = Math.min(1.4, L.shake + .16 + L.force * .3); buzz(.08 + .5 * L.force, .1 + .3 * L.force, 70 + 90 * L.force); if (L.taps > 5) keyT = Math.min(keyT, .1); }
   /* how loud: what is behind her now, or what this speed of tapping comes to once it is */
   function level() { const speed = L.quiet < .9 ? cl((L.add * L.rate - .05) / .22, 0, 1) * .9 : 0; L.loud = Math.max(L.force, speed); let k = 0; while (k < 3 && L.loud >= LOUD[k + 1]) k++; return k; }
+  const takeOf = (i, k) => 'lisuna_last_' + (i === 5 ? '10' + (L.first < 2 ? 'b' : '') : '0' + (5 + i) + ['', 'b', 'c', 'd'][k]);
   function cry(i) {
     const c = CRY[i], k = L.lv = i === 5 ? 3 : level(), q = [.45, .75, 1, 1.15][k]; if (L.first < 0) L.first = k; if (k > 1) L.peak = Math.max(L.peak, CREW);
-    L.cries++; L.take = 'lisuna_last_' + (i === 5 ? '10' + (L.first < 2 ? 'b' : '') : '0' + (5 + i) + ['', 'b', 'c', 'd'][k]); L.cried = Math.max(L.cried, i + 1); L.next = i + 1; L.cryT = c[1]; say(c[0], c[1] + .3); voice(i === 5 || i === 2 && k > 2 ? 'scream_mother' : STAND[k], true);
+    L.cries++; L.take = takeOf(i, k); USED.add(L.take); L.cried = Math.max(L.cried, i + 1); L.next = i + 1; L.nos = 0; const v = own(L.take.slice(12), i === 5 || i === 2 && k > 2 ? 'scream_mother' : STAND[k], true); L.cryT = L.cryL = v ? v + [.55, .35, .15, .05][k] : c[1]; L.rec = v > 0; say(c[0], L.cryT + .3);
     L.sob = (i > 1 ? 1 : .35) * q; L.shake = Math.max(L.shake, (.25 + .33 * k)); if (i === 5) buzz(1, 1, 900);
   }
   /* hungry, tired or loaded, she runs */ { const was = carrySpeed78; carrySpeed78 = function () { return L.live && (L.ph === 'run' || L.ph === 'no') ? 1 : was.apply(this, arguments); }; }
@@ -131,6 +139,8 @@ HH.lastLine16 = (() => {
   function tick(dt, leg, b, held, q) {
     Q = q;
     if (!L.on || !q.site || q.story.strand) { if (L.live) reset(); return; }
+    /* somewhere near: her first words are fetched before she can see anything */
+    if (!L.live && Math.hypot(P.x - q.site.x, P.z - q.site.z) < 70) try { VO()?.warm('near'); } catch (_) {}
     try { return step(Math.min(dt, .1), leg, b, held, q); } catch (e) { bad(e, 'tick'); reset(); leg.freeze = false; L.on = false; return; }   /* never stuck on the beach: the old, short scene takes over */
   }
   /* She runs to her, whatever lies between: the way that turns least from the straight one and is open for the next metre and a half (a stone, a trunk, a ledge, the water).
@@ -146,13 +156,14 @@ HH.lastLine16 = (() => {
     if (c0 < 1e8) { const o = best - to; side = Math.abs(o) > .1 ? Math.sign(o) : side * .96; } return best;
   }
   function step(dt, leg, b, held, q) {
+    if (L.nos === 1 && left() <= .1) { L.nos = 2; const v = own('04', 'scream_terror', true, .9); say('No… no, no, no!', Math.max(2.6, v)); }
     const s = lies(q.site), d = L.d = Math.hypot(P.x - s.x, P.z - s.z); L.t += dt; L.dt = dt; if (lineT > 0 && (lineT -= dt) <= 0) line.style.opacity = '0'; if (keyT > 0 && (keyT -= dt) <= 0) key.style.opacity = '0';
     L.jolt *= Math.exp(-dt * 7); L.shake *= Math.exp(-dt * 2.6); L.sob *= Math.exp(-dt * 2.2);
-    if (!L.live) { leg.run16 = false; if (d > SEE || Math.abs(P.y - s.y) > 7 || (L.eyeT = (L.eyeT || 0) - dt) > 0) return; L.eyeT = .12; if (!sees(P.x, P.y + 1.5, P.z, s)) return; L.live = true; bare(true); set('see'); say('Aulinai?', 2.4); voice('soft'); return; }
-    if (L.ph === 'see') { if (d > SEE + 9) { reset(); return; } /* her head comes round to what she thinks she has seen */ look(Math.atan2(-(s.x - P.x), -(s.z - P.z)), Math.atan2(s.y + .2 - P.y - 1.45, d), 1 - Math.exp(-dt * 3.2)); if (d < 11 || d < RUN && L.t > 1.6) { set('run'); L.hold = true; leg.run16 = true; say('Aulinai!', 1.8); voice('scream_terror', true); buzz(.2, .3, 200); } return; }
+    if (!L.live) { leg.run16 = false; if (d > SEE || Math.abs(P.y - s.y) > 7 || (L.eyeT = (L.eyeT || 0) - dt) > 0) return; L.eyeT = .12; if (!sees(P.x, P.y + 1.5, P.z, s)) return; L.live = true; bare(true); set('see'); say('Aulinai?', 2.4); own('02', 'soft'); return; }
+    if (L.ph === 'see') { if (d > SEE + 9) { reset(); return; } /* her head comes round to what she thinks she has seen */ look(Math.atan2(-(s.x - P.x), -(s.z - P.z)), Math.atan2(s.y + .2 - P.y - 1.45, d), 1 - Math.exp(-dt * 3.2)); if (d < 11 || d < RUN && L.t > 1.6) { set('run'); L.hold = true; leg.run16 = true; { const v = own('03', 'scream_terror', true, .8); /* the breath before it is the start of the run */ say('Aulinai!', Math.max(1.8, v)); L.nos = v ? 1 : 0; try { VO()?.warm('close'); } catch (_) {} } buzz(.2, .3, 200); } return; }
     if (L.ph === 'run' || L.ph === 'no') {
       leg.run16 = true; P.stam = Math.max(P.stam, 40); if (P.sprint && d > 1) { leg.steer16 = round(s); look(Math.atan2(-(s.x - P.x), -(s.z - P.z)), P.pitch + (-.22 - P.pitch) * .5, 1 - Math.exp(-dt * 3.4)); } if (d > SEE + 14) { leg.freeze = false; reset(); return; }
-      if (L.ph === 'run' && d < NO) { set('no'); say('No… no, no, no!', 2.6); voice('scream_terror', true); L.fell = 0; }
+      if (L.ph === 'run' && d < NO) { set('no'); if (!L.nos) { say('No… no, no, no!', 2.6); voice('scream_terror', true); } L.fell = 0; }
       /* she falls once, full out, and is up before you have let go */ if (L.ph === 'no' && !L.fell && L.t > .25 && d > 3.4 && Math.hypot(P.vx, P.vz) > 2) { L.fell = L.t; snd('stepSand', .8); buzz(.6, .5, 220); }
       const f = L.fell ? L.t - L.fell : 9; L.dip = f < 1.15 ? Math.min(ss(f / .24), 1 - ss((f - .52) / .6)) : 0; leg.freeze = f > .2 && f < .66;
       if (d < DOWN && f > .9) { L.dip = 0; leg.freeze = true; leg.run16 = false; kneelAt(P.x, P.z); K.x0 = P.x; K.z0 = P.z; K.yaw0 = P.yaw; K.pitch0 = P.pitch; L.home = Math.atan2(-(q.home.x - K.x), -(q.home.z - K.z)); L.seaYaw = Math.atan2(-q.sea[0], -q.sea[1]); set('knees'); snd('stepSand', .9); buzz(.5, .4, 200); }
@@ -161,21 +172,24 @@ HH.lastLine16 = (() => {
     if (L.ph === 'knees') { const k = ss(L.t / .62); P.x = K.x0 + (K.x - K.x0) * k; P.z = K.z0 + (K.z - K.z0) * k; P.y = groundY(Math.floor(P.x), Math.floor(P.z)) + 1.02; L.low = ss((L.t - .08) / .6); look(K.yaw, -.72, 1 - Math.exp(-dt * 7)); if (L.t > 1.5) { set('cry'); ui(); key.style.opacity = '1'; keyT = 7; box.style.pointerEvents = 'auto'; L.cryT = .2; } return; }
     if (L.ph === 'cry') {
       const down = !!b[0] || held.has('Space') || held.has('Enter') || !!L.touch; L.touch = 0; if (down && !L.a) { tap(); L.downT = 0; } else if (down && (L.downT = (L.downT || 0) + dt) > .24) { tap(); L.downT = .04; }   /* held is the same as tapped */ L.a = down;
-      L.quiet += dt; L.force = Math.max(0, L.force - dt * (.05 + .22 * L.force)); L.cryT -= dt;
+      L.quiet += dt; L.force = Math.max(0, L.force - dt * (.05 + .22 * L.force) * (L.lv > 2 && left() ? .72 : 1)); /* a scream carries her on: once she is screaming it takes a little less to keep it up */ L.cryT -= dt;
+      /* faster or slower now than when these words began: she breaks off where her voice rests, and at once if it is two steps */
+      if (L.rec && L.cryT > .3 && L.cryL - L.cryT > .7 && L.quiet < 1.2) { const k = level(), far = Math.abs(k - L.lv); L.offT = far ? L.offT + dt : 0; if (far > 1 && L.offT > .6 || far && L.offT > .4 && rests()) { L.offT = 0; L.cryT = 0; try { VO().hush(.12); } catch (_) {} } }
       /* the words go on for as long as she does, and round again from "she won't wake up"; the last cry is for somebody who has said all of it and is screaming */
-      if (L.cryT <= 0 && L.taps && L.quiet < 1.6) { const i = L.cried >= 5 && L.force >= CRYALL ? 5 : L.next > 4 ? 1 : L.next; cry(i); if (i === 5) { set('last'); return; } }
+      if (L.taps && L.nos === 1) L.nos = 2;
+      if (L.cryT <= 0 && L.taps && L.quiet < 1.6) { let i = L.cried >= 5 && L.force >= CRYALL ? 5 : L.next > 4 ? 1 : L.next; if (i < 5 && L.cried >= 5) { const k = level(); for (let n = 0; n < 5; n++) { const j = (i + n) % 5; if (!USED.has(takeOf(j, k))) { i = j; break; } } } cry(i); if (i === 5) { set('last'); return; } }
       /* the quiet ones are for her; a shout or a scream for her mother goes to the houses, over the shoulder */ const up = L.next > 2 && L.lv > 1 && L.cryT > .25 ? 1 : 0; look(up ? K.yaw + cl(wrap(L.home - K.yaw), -1.5, 1.5) * .72 : K.yaw, up ? .06 + .12 * L.force : -.74 + .1 * L.jolt, 1 - Math.exp(-dt * (up ? 3.4 : 2.6)));
-      if (L.taps && L.quiet > 3.4 || !L.taps && L.t > 11 || L.t > 40) { L.heard = L.peak >= CREW ? 'crew' : ''; key.style.opacity = '0'; box.style.pointerEvents = 'none'; set(L.heard === 'crew' ? 'boat' : 'still'); }
+      if (L.taps && L.quiet > 3.4 && L.cryT < -.6 || !L.taps && L.t > 11 || L.t > 80) { L.heard = L.peak >= CREW ? 'crew' : ''; key.style.opacity = '0'; box.style.pointerEvents = 'none'; set(L.heard === 'crew' ? 'boat' : 'still'); }
       return; }
-    if (L.ph === 'last') { look(K.yaw + cl(wrap(L.home - K.yaw), -1.5, 1.5) * .8, .2, 1 - Math.exp(-dt * 4)); L.shake = Math.max(L.shake, 1.2 * (1 - ss(L.t / 2.4))); if (L.t > 2.7) { L.heard = 'ralena'; way(q.home); key.style.opacity = '0'; box.style.pointerEvents = 'none'; set('still'); } return; }
+    if (L.ph === 'last') { look(K.yaw + cl(wrap(L.home - K.yaw), -1.5, 1.5) * .8, .2, 1 - Math.exp(-dt * 4)); L.shake = Math.max(L.shake, 1.2 * (1 - ss(L.t / 2.4))); if (L.t > Math.max(2.7, L.cryL + .2)) { try { VO()?.warm('after'); } catch (_) {} L.heard = 'ralena'; way(q.home); key.style.opacity = '0'; box.style.pointerEvents = 'none'; set('still'); } return; }
     if (L.ph === 'boat') { look(L.seaYaw, -.02, 1 - Math.exp(-dt * 2.4)); if (L.t > 6.4) set('still'); return; }
     if (L.ph === 'still') { /* the sea. Her eyes are her own again */
-      if (L.t < 2.4) look(K.yaw, -.78, 1 - Math.exp(-dt * 2)); L.sob = Math.max(L.sob, (L.cried ? .3 : .08) * Math.max(0, Math.sin(L.t * 2.6)) * Math.exp(-L.t * .12)); if (L.cried && L.t > 3.2 && !L.m1) { L.m1 = 1; say('Mom…', 2.2); L.take = 'lisuna_last_11' + (L.peak < CREW ? 'w' : ''); voice('soft'); } if (L.cried && L.t > 7.4 && !L.m2) { L.m2 = 1; say('Aulinai is…', 2.6); L.take = 'lisuna_last_12' + (L.peak < CREW ? 'w' : ''); }
-      if (L.heard === 'ralena' && L.t > 10 && W.ok) { set('mother'); return; } const skip = L.t > 5 && (!!b[0] || held.has('Enter')) && !L.a; L.a = !!b[0] || held.has('Enter'); if (L.t > 14 || skip) return over(leg); return; }
+      if (L.t < 2.4) look(K.yaw, -.78, 1 - Math.exp(-dt * 2)); L.sob = Math.max(L.sob, (L.cried ? .3 : .08) * Math.max(0, Math.sin(L.t * 2.6)) * Math.exp(-L.t * .12)); if (L.cried && L.t > 3.2 && !L.m1) { L.m1 = 1; L.take = 'lisuna_last_11'; say('Mom…', Math.max(2.2, own('11', 'soft'))); } if (L.cried && L.t > 7.4 && !left() && !L.m2) { L.m2 = 1; L.take = 'lisuna_last_12'; say('Aulinai is…', Math.max(2.6, own('12', ''))); }
+      if (L.heard === 'ralena' && L.t > 10 && W.ok && !left()) { set('mother'); return; } const skip = L.t > 5 && (!!b[0] || held.has('Enter')) && !L.a; L.a = !!b[0] || held.has('Enter'); if (L.t > 14 && !left() || skip) return over(leg); return; }
     if (L.ph === 'mother') { W.s = Math.min(W.len, W.s + dt * 4.2); W.an += dt * 11.5; const st = Math.floor(W.an / Math.PI); if (st !== L.st) { L.st = st; snd('stepSand', .12 + .5 * (W.s / W.len)); } look(Math.atan2(-W.dx, -W.dz), -.12 - .1 * W.s / W.len, 1 - Math.exp(-dt * 2.2)); if (W.s > W.len - .95 && L.t > W.len / 4.2 + .7) return over(leg); return; }
   }
   const look = (yaw, pitch, k) => { P.yaw += wrap(yaw - P.yaw) * k; P.pitch += (pitch - P.pitch) * k; };
-  function over(leg) { const h = L.heard, c = L.cried, w = L.peak < CREW; leg.freeze = false; reset(); L.heard = h; L.cried = c; L.whole = w; /* her voice for the pages after: whole, or hoarse from shouting */ L.m1 = L.m2 = 0; return 'last16'; }
+  function over(leg) { const h = L.heard, c = L.cried; leg.freeze = false; reset(); L.heard = h; L.cried = c; L.m1 = L.m2 = 0; return 'last16'; }
 
   /* one of the island's loose stones (000 meshChunk) near this spot: a stone the size of a loaf fills the picture from this low */
   function loose(x, z, r) { for (let j = Math.floor(z - r - .8); j <= Math.floor(z + r); j++) for (let i = Math.floor(x - r - .8); i <= Math.floor(x + r); i++) { if (i < 1 || j < 1 || i >= SX - 1 || j >= SZ - 1 || harvestedStones.has(i + j * SX)) continue; const b = get(i, terrainHeights[i + j * SX], j), th = b === GRASS ? .985 : b === SAND ? .982 : b === STONE ? .972 : 2; if (hash3(i, j, 211, SEED) <= th) continue; if (Math.hypot(i + .2 + hash3(i, j, 219, SEED) * .6 - x, j + .2 + hash3(i, j, 221, SEED) * .6 - z) < r) return true; } return false; }

@@ -54,7 +54,9 @@ if M.sounds:
 if M.how: more += '<h2>Before you start</h2><ul>' + ''.join(f'<li>{esc(V.plain(t).replace("||", ""))}</li>' for t in M.how) + '</ul>'
 more += '<h2>How the spelling reads</h2><p>' + esc(V.HOW[1].replace('How it reads. ||', '')) + '</p>'
 if any(l['es'] for l in lines): more += '<p>' + esc(V.castilian.KEY.replace('How it reads. ', 'Castilian: ')) + '</p>'
-data = json.dumps(dict(id=name, sub=M.phone_sub or f'{len(lines)} recordings', people=people, lines=lines), ensure_ascii=False).replace('<', '\\u003c')
+import os
+for l in lines: l['got'] = int(os.path.exists(f"{V.ROOT}/game/audio/voice/{M.lines[l['base']]['folder']}/{l['id']}.mp3"))   # already sent and in the game: ticked from the start
+data = json.dumps(dict(id=name, sub=M.phone_sub or f'{len(lines)} recordings', people=people, lines=lines, sounds=[[f, what] for f, what, _ in M.sounds]), ensure_ascii=False).replace('<', '\\u003c')
 page = open(V.HERE + '/copy_page.html', encoding='utf8').read()
 for k, v in (('__TITLE__', esc(M.title)), ('__SETUP__', setup), ('__MORE__', more), ('__DATA__', data)): page = page.replace(k, v)
 open(out, 'w', encoding='utf8').write(page); print(M.title, len(lines), 'lines', out)
