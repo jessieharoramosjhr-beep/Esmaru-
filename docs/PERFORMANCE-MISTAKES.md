@@ -1,0 +1,105 @@
+# Performance mistakes we made, and how not to make them again
+
+For every agent. Jessie, 28 Dec 2026: "As you fix performance bugs write notes for the agents on how to prevent these mistakes again".
+
+**Read this before you write anything that runs while someone plays. When you fix a performance bug, add it here the same hour:** what was
+wrong, how it showed, how to keep it from coming back. How each part works and all the numbers are in [PERFORMANCE.md](PERFORMANCE.md).
+
+Everything below happened in this game. The times are a computer's, with an iPhone or Chromebook profile; a phone needs longer.
+A picture has 16 ms if the game is to run at sixty a second, and 33 ms at thirty.
+
+## Before you push: ten questions
+1. **Does anything get made in play?** (a mesh, a texture, a body, a room, a list for the whole island) Then make it in small steps, before it can be seen. Section 1.
+2. **What sets it off?** If the answer is "something changed", which something? Section 2.
+3. **How many can want it in the same picture?** Try it after a cut, at nightfall, in a crowd. Section 3.
+4. **Does it ever stop?** Watch it for a minute while nothing happens. The work has to go to nothing. Section 4.
+5. **Does it ask the graphics chip or the page a question?** Section 5.
+6. **Does it make new objects in every picture?** Section 5.
+7. **Does it depend on a shared value** that somebody else changes in the middle of a picture? Section 6.
+8. **Is it right if a picture is drawn twice** (the water's mirror, a shadow, a portrait), if the clock stands still, and if it jumps? Section 6.
+9. **Did you measure it alone on the machine, with the longest picture and not only the middle one?** Section 7.
+10. **Did you look at the pictures the test saved?** Numbers have passed while people had no bodies. Section 7.
+
+## 1. Making a whole thing the moment it comes into sight
+This was the commonest one, and it is what Jessie felt as a freeze.
+
+| What was made in one picture | How long it stopped |
+|---|---|
+| Nine people of the raid, over and over | 3.1 s a picture |
+| Everything round the player at the first step onto the island | 5 s |
+| A sea cave | .27 to .42 s |
+| A person's body as they appeared in a mission | .15 to .43 s |
+| A lava tube | .14 to .37 s |
+| The room of a round house | .3 s |
+
+**Prevent it:**
+- Write it as steps from the start: a list of small jobs and a function that does them until 2 to 5 ms are used up, then goes on in the next picture. `HH.slow16` runs such work for the island; `HH.rooms16` (`055zzzzzzh`),
+  the sea caves (`049`, `054k`) and the lava tubes (`055zzs`) are patterns to copy.
+- Begin well before it can be seen (rooms at 34 m, ready 7 m before the door), nearest first.
+- Until it is ready show what was there before (the shell, the plainer body). Never a hole.
+- What a scene needs is asked for where the scene is created, not where it starts: `HH.phoneFaces16.ahead`, `GARB16.early`. Then it is made behind the dark (`HH.warm16`).
+- A step has to be small in the worst case too. One of the forty steps of a body was still 120 ms, because it was one loop over everything.
+- **The same result, proven.** Make it both ways and compare every number (`tools/perf/same-bodies.cjs`). A difference means something is shared between the steps (section 6).
+
+## 2. "Something changed", so everything is done again
+Plants grow, fires are lit, trees fall: the island counted 1,680 changes in ninety seconds. Sky, light, fog, map and roads of the whole island were worked out anew after any of them, 80 to 160 ms each time.
+
+**Prevent it:**
+- Never hang large work on `worldVer`. It rises about 19 times a second. Ask whether the thing you read is another: these columns, this row, this block.
+- Compare what is in it, not whether it is a new object. The road round the hall was a new list with the same squares every time it was looked at.
+- A name something is filed under holds only what changes the result. A body was filed under the kind of clothes (everyday, work, cold, sleep), so at nightfall everybody was made again in the very same clothes.
+- A round "to be safe" is not free. It remade 157 pieces of ground out of 204 for nothing. Make it once in the right order, or let the round run slowly and stop once it finds nothing.
+
+## 3. All of them in the same picture
+Every plant asked its age when the hour turned; five of the Pale bled in the same picture; four people wanted their clothes cut in one (.14 s).
+
+**Prevent it:**
+- Give each its own moment to ask again (from its number or place), or take one a picture, whoever has waited longest.
+- **A budget in time covers all of them together,** not each one. "One a picture" is no budget when one takes .2 s.
+- Try it with the most people the story ever puts together, after a cut, with nothing made yet.
+
+## 4. Work that never comes to an end
+- *A store smaller than what is on the screen.* Nine bodies needed 70 MB and the store held 40, so each threw another out and all nine were made again in every picture. **Never throw out what was used in the last seconds,**
+  and count what the largest scene needs.
+- *Made and thrown away.* A finished finer body was handed over by the ordinary way, which found the plainer one and used that. So it was lost and made again: 194 times for one woman in a few seconds, without any error, and the picture
+  looked right. **Count what is made and what arrives.** A test should say "7 people, 9 bodies", not only "no stops".
+- *Never at rest.* Cloth on people who sit jumped a centimetre in every picture, for a push left most of its speed behind. Anything that moves by forces needs friction and a point where it lies still, and still means no work.
+- *Asked too often.* The whole of her story was copied to read one field (`HH.shore18.state()`; use `view()`). The list of what can be done here was made three times a picture. The harbour was looked for along the whole shore twice a second.
+
+**Prevent it:** switch on a counter for your new thing, stand still for a minute, and read it. It should be nought.
+
+## 5. Small things in every picture
+- **Never ask the graphics chip** (`getParameter`, `isBuffer`, `getError`, `readPixels` and the like): the page waits until the chip has finished everything. 176 questions a picture made the first supper stop at every turn of the camera.
+- **Never ask the page for a size** (`innerHeight`, `offsetWidth`, `getBoundingClientRect`, `getComputedStyle`) after writing to it, nor for every person. Keep the answer for a second, or ask before writing.
+- **Write to the page only what is another.** And no style rule that asks the whole page a question (`:has(…)`): set a class when the answer changes.
+- **Don't ask everything about everything.** Every body asked all 1,578 trees whether it stood in one. File things by squares and ask the three that are near.
+- **No new objects, lists or functions in a loop.** They don't cost much when made; they stop the game when they are cleared away. Keep lists of numbers (`Float32Array`) and use them again. The body's trunk got a third faster only by that.
+- **Look whether it is in view first.** 38 houses were drawn and up to 35 of them stood behind the player.
+- **Every new shader goes in the book** (`tools/perf/shader-book.cjs`), or it is built in the middle of play.
+- **The quality setting is not the device.** An iPhone on Balanced loaded pictures of a computer's size, 182 MB that were never seen. Ask `iosGpu131` or `deviceMemory`.
+
+## 6. Shared values
+- **`HU.res` belongs to whoever is being drawn at that moment.** Read inside a draw it is not the device's quality; one figure far off made the store of clothes shrink for everybody.
+- **A module that keeps something between two halves of one job** (set at the head, read at the trunk) must hand it to `HH.bodyKeep` (from 1.14.33), or the next person's value is taken. One person's hairline got onto another like that.
+- **A picture may be drawn twice.** Each mirrored picture of the water made the sun's shadows a tenth shorter and never gave it back: from 44 m to ten centimetres in a minute at the shore. Whatever a second drawing changes, it puts back. Never write `x = x * .9` on something that outlives the picture.
+- **The clock can stand still or jump** (a page that slept, a scene that holds time, a test). A fire whose time ran backwards filled with numbers that are none, and a lamp without a number paints everything it reaches black. Hold the time between two pictures to 0 at least and .05 s at most.
+- **A guard that catches an error hides it.** Keep it in `api.err`, and have the test ask `.err === null` and `.on === true`. A module that had switched itself off once looked like a gain in speed.
+- **When you let something go,** search for everything else filed under its name. An old body took the outline with it that a skirt hung on.
+
+## 7. Measuring wrongly
+We lost more time here than with any of the bugs.
+- **Look at the longest picture, the 99th of 100, and how many took over .1 s.** The middle one was 22 ms in the version that stood still for three seconds.
+- **Play it with the controller, walking and turning,** a whole mission, after the dark has lifted. Standing still measures nothing.
+- **Alone on the machine.** Two other browsers made everything 1.3 to 2 times slower. Compare only runs made in the same way, best one right after the other.
+- **A computer without a graphics chip paints with the processor,** and the page waits for it for up to 31 seconds. That is not the game. Leave out drawing, `clear`, `generateMipmap`, `copyTexImage2D` and instanced drawing while you time (PERFORMANCE.md, "Measuring").
+- **Both builds, the same place, the same moment.** Two pictures of the shore turned out to be two different shores, and one comparison read the same picture twice and found "no difference".
+- **A test that fails may be wrong itself.** Two of ours gave the game less time than a busy machine needs. Find out which before you change the game, and never make a test softer without saying why in it.
+- **Count as well as time.** How many bodies, questions, new things and triangles is the same on every machine; milliseconds are not.
+- **Say what was not measured.** Nothing here has been measured on a real iPhone or Chromebook. Settings, "How smoothly it ran here" tells it on the device.
+
+## When you find a new one
+Add it to the section it belongs to, in this form: what was wrong (with the number), how it showed, how to prevent it. Then:
+1. a test that would have caught it, in `tests/`;
+2. the numbers before and after in [PERFORMANCE.md](PERFORMANCE.md);
+3. a switch in the address (`?name=old`) so the two can be compared later;
+4. the work sheet and the briefs, as always.
