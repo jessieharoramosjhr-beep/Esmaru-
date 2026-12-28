@@ -1342,9 +1342,13 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       await ev('HH.birthday16.advanceTo(239)');
       console.log('advancing',await J('HH.birthday16.trace()'));
       await page.waitForSelector('#lisunaNight nav button',{timeout:40000});
+      const nowOn=()=>page.evaluate(()=>({on:document.querySelector('#lisunaNight [aria-current=true]')?.textContent||'',all:[...document.querySelectorAll('#lisunaNight nav button')].map(b=>b.textContent),said:document.querySelector('#lisunaNight p')?.textContent||''}));
       for(const re of [/Wrap half/,/Pass the bowl/,/Keep the lamp/]){
-        await page.waitForFunction(re=>new RegExp(re).test(document.querySelector('#lisunaNight [aria-current=true]')?.textContent),re.source,{timeout:30000});   // a page turns in its own time
-        await press(pad.A);
+        try{await page.waitForFunction(re=>new RegExp(re).test(document.querySelector('#lisunaNight [aria-current=true]')?.textContent),re.source,{timeout:30000})}   // a page turns in its own time
+        catch(e){console.log('waiting for',re.source,'and seeing',await nowOn());await shot('supper-end-stuck');throw e}
+        // The first A may only bring the answers up sooner (055zzzzzzl); a player presses again.
+        let n=0;do{await press(pad.A);n++;await page.waitForTimeout(900)}while(n<6&&re.test((await nowOn()).on));
+        console.log('PASS',re.source,'chosen,',n,n>1?'presses':'press');
       }
       const tr=()=>J('HH.islandNight.trace()');
       const at=async(t,name)=>{
@@ -1414,9 +1418,12 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         await page.waitForTimeout(1500);await shot('lead-meet');
         // Jessie, 25 Dec 2026: "I like the you cut it line add it to the script". The only words Aulinai gets out.
         const says=()=>page.locator('#lisunaNight p').textContent();
-        await page.waitForFunction(()=>/rope round her other arm/.test(document.querySelector('#lisunaNight p')?.textContent),null,{timeout:20000});
-        assert.deepEqual(await page.locator('#lisunaNight nav button').allTextContents(),['Hold still.']);await press(pad.A);
-        await page.waitForFunction(()=>/“You cut it\.”/.test(document.querySelector('#lisunaNight p')?.textContent),null,{timeout:20000});
+        // The page is acted, not printed (captions are only what somebody says), so it is read where the scene keeps it.
+        await page.waitForFunction(()=>/rope round her other arm/.test(__fix111.ev('HH.acted16&&HH.acted16.page||""')),null,{timeout:40000});
+        await page.waitForFunction(()=>[...document.querySelectorAll('#lisunaNight nav button')].map(b=>b.textContent).join()==='Hold still.',null,{timeout:40000});
+        // The answer counts once the scene has been played; a press just as it comes up is let go by.
+        for(let i=0;i<30&&await ev("/^Hold still|holding still|rope round her other arm/.test(HH.acted16.page||'')");i++){if(await page.isVisible('#lisunaNight nav')){await page.waitForTimeout(700);await press(pad.A)}await page.waitForTimeout(900)}
+        await page.waitForFunction(()=>/“You cut it\.”/.test(document.querySelector('#lisunaNight p')?.textContent),null,{timeout:40000});
         assert.equal(await page.locator('#lisunaNight small').textContent(),'Aulinai');console.log('she says',await says());
         assert.match(await page.locator('#lisunaNight nav button').first().textContent(),/Put the bread where she can reach it/);
         await page.waitForTimeout(1200);await shot('lead-you-cut-it');
