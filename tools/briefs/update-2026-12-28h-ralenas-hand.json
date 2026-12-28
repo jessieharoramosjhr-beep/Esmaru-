@@ -1,0 +1,28 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   A HAND LAID ON SOMEBODY",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "The pages that follow are earlier editions.",
+ "briefs": {
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "A hand laid on somebody: Ralena closes Aulinai's eyes",
+   "sections": [
+    [
+     "What was wrong",
+     "In The Last Line her hand stood open in the air behind her on some islands. She always bent by the same amount. Where the sand under her was 24 cm lower than under Aulinai, her shoulder came level with the face, and no arm goes there."
+    ],
+    [
+     "How it is now",
+     "The bend comes from the ground: her shoulder ends 37 cm over the face. Lower down she bends less and then comes up off her heels; higher up she kneels nearer. bend() in 055zzzzzzk; measurements and sources in docs/HANDS.md."
+    ],
+    [
+     "For every acted scene",
+     "A hand is laid on something from above. When you place somebody by fixed numbers, try it on uneven ground: every game makes its own island."
+    ],
+    [
+     "The test",
+     "tests/last-line.cjs tries seven heights of the ground under her, from 30 cm higher to 45 cm lower, on whatever island it plays."
+    ]
+   ]
+  }
+ }
+}
