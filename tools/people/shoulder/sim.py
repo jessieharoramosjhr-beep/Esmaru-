@@ -38,7 +38,7 @@ class Shoulder(Lattice):
         """rounds of asking every little piece and putting the answers together; rho: how far each round overshoots (Chebyshev)"""
         J=np.zeros(len(s.t)); p=x.copy(); om=1.
         for r in range(rounds):
-            x=np.ascontiguousarray(x); b=np.zeros(x.shape); L_.step(np.ascontiguousarray(x),s.t,s.Dm,s.wr,s.wv,np.ascontiguousarray(s.fib),s.len,len(s.t),b,J.ctypes.data); q=s.lu.solve(b+s.targets(gd,x));
+            x=np.ascontiguousarray(x); b=np.zeros(x.shape); L_.step(np.ascontiguousarray(x),s.t,s.Dm,s.wr,s.wv,np.ascontiguousarray(s.fib),s.len,len(s.t),b,J.ctypes.data); q=s.lu.solve(b+s.targets(gd,x)); 
             if rho: om=1. if r<8 else (2/(2-rho**2) if r==8 else 4/(4-rho**2*om)); nx=om*(q-p)+p if r>=8 else q
             else: nx=q
             e=np.abs(nx-x).max(); p,x=x,nx
@@ -51,7 +51,7 @@ class Shoulder(Lattice):
     def carry(s,x,P,arm_low=None):
         """places on or in his skin, taken along: by the cube they lie in. arm_low: which of them belong to the arm where it is parted from the trunk"""
         if getattr(s,'_c',None) is None or s._c[0] is not P:
-            i=np.floor((P-s.lo)/s.h).astype(int); key=lambda c:c[:,0]*10**6+c[:,1]*10**3+c[:,2]; kc=key(s.c)*2+s.cellarm; o=np.argsort(kc); a=np.zeros(len(P),int) if arm_low is None else arm_low.astype(int); w=np.full(len(P),-1);
+            i=np.floor((P-s.lo)/s.h).astype(int); key=lambda c:c[:,0]*10**6+c[:,1]*10**3+c[:,2]; kc=key(s.c)*2+s.cellarm; o=np.argsort(kc); a=np.zeros(len(P),int) if arm_low is None else arm_low.astype(int); w=np.full(len(P),-1); 
             for t in (a,1-a): k=key(i)*2+t; j=np.searchsorted(kc[o],k).clip(0,len(o)-1); ok=(kc[o][j]==k)&(w<0); w[ok]=o[j[ok]]
             miss=w<0; w[miss]=cKDTree(s.C).query(P[miss])[1]; f_=(P-s.X[s.cells[w][:,0]])/s.h; B=np.stack([np.prod([f_[:,k] if b>>k&1 else 1-f_[:,k] for k in range(3)],0) for b in range(8)],1); s._c=(P,w,B); s.miss=miss.sum()
         _,w,B=s._c; return (x[s.cells[w]]*B[...,None]).sum(1)

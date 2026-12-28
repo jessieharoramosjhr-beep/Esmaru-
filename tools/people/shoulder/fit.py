@@ -24,9 +24,9 @@ class Fit:
     def joints(s,al=.02,it=4,tie=0.):
         K=s.K; W=s.W; w=s.ar[:,None]; Wf=W*s.fr[:,None]; Ph=np.concatenate([(Pr[:,None,:]-s.c[None])*Wf[:,2:,None],Wf[:,2:,None]],2).reshape(s.n,-1); H=Ph.T@(w*Ph); mass=(W[:,2:]*w).sum(0); reg_=np.zeros(4*K)
         for j in range(K): reg_[4*j:4*j+3]=al*mass[j]*.05**2; reg_[4*j+3]=1e-5*mass[j]+1e-6
-        Hi=np.linalg.inv(H+np.diag(reg_));
+        Hi=np.linalg.inv(H+np.diag(reg_)); 
         for p in range(s.m):
-            Y=s.V[p]-(Wf[:,:1]*Pr+(Wf[:,1:2]+s.fix[:,None])*(Pr@s.T[p,1,:,:3].T+s.T[p,1,:,3])); b=Ph.T@(w*Y); g=np.zeros((4*K,3));
+            Y=s.V[p]-(Wf[:,:1]*Pr+(Wf[:,1:2]+s.fix[:,None])*(Pr@s.T[p,1,:,:3].T+s.T[p,1,:,3])); b=Ph.T@(w*Y); g=np.zeros((4*K,3)); 
             for j in range(K): g[4*j:4*j+3]=np.eye(3); g[4*j+3]=s.c[j]
             x=np.linalg.solve(H+np.diag(reg_*20),b+(reg_*20)[:,None]*g)
             for _ in range(it):
@@ -49,7 +49,7 @@ class Fit:
         for i in range(n):
             if i>=n//3 and SLIP>0:   # along the surface a point may lie up to SLIP beside its place: nobody sees that. How high the skin stands is what is seen
                 _,q=s.err(); d=V0-q; d-=N0*(d*N0).sum(2,keepdims=True); l=np.linalg.norm(d,axis=2,keepdims=True); d*=.85*np.minimum(1,SLIP/(l+1e-9)); s.V=V0-np.stack([K0@x for x in d])
-            s.joints(al); s.weights(lam,12,sparse if i>n//3 else 0,4 if i>n*2//3 else None);
+            s.joints(al); s.weights(lam,12,sparse if i>n//3 else 0,4 if i>n*2//3 else None); 
             if i%4==3 or i==n-1: _,q=s.err(); e=abs(((q-V0)*N0).sum(2)); k=s.live(); say(i,'rms %.2f p95 %.2f max %.1f mm'%(np.sqrt((e[:,k]**2).mean())*1e3,np.percentile(e[:,k],95)*1e3,e[:,k].max()*1e3),'share a joint',(s.W*s.ar[:,None]).sum(0).round())
         return s
     def live(s): return np.linalg.norm(s.V-Pr[None],axis=2).max(0)>.004
