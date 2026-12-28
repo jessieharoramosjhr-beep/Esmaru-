@@ -88,6 +88,9 @@ Every plant asked its age when the hour turned; five of the Pale bled in the sam
 
 ## 7. Measuring wrongly
 We lost more time here than with any of the bugs.
+
+**The quickest check, before and after your change:** `FROM=homeward SECS=70 WALK=1 node tools/perf/play.cjs` plays a mission with the controller as an iPhone (`DEVICE=chromebook` for the other) and names every long
+picture, what it was doing, and every body made. Read its header first.
 - **Look at the longest picture, the 99th of 100, and how many took over .1 s.** The middle one was 22 ms in the version that stood still for three seconds.
 - **Play it with the controller, walking and turning,** a whole mission, after the dark has lifted. Standing still measures nothing.
 - **Alone on the machine.** Two other browsers made everything 1.3 to 2 times slower. Compare only runs made in the same way, best one right after the other.

@@ -250,6 +250,7 @@ to 31 seconds, and that looks like a stop of the game. Leaving out `drawArrays` 
 `copyTexImage2D`, `copyTexSubImage2D` and the instanced draws, or read only the processor's profile.
 
 ```
+FROM=homeward SECS=70 WALK=1 node tools/perf/play.cjs      plays one mission (or the supper) with the controller: the long pictures and what each was doing
 node tools/perf/tour.cjs                                   every mission of Settings → Story as an iPhone
 DEVICE=chromebook MISSIONS=supper,lamp node tools/perf/tour.cjs
 node tools/perf/shader-book.cjs <the tour's output folder> makes game/story/shader-book.json from what the tour saw
