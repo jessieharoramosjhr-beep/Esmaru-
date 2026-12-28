@@ -4,7 +4,10 @@ Jessie, 28 Dec 2026: "There's different body types in the game for like when you
 those up and make sure that they have the realism that we're going for?" And, right after: "the models that are there are just like general and are supposed to be mostly for the player. And
 yeah, for like the custom characters."
 
-**So it is for whoever is played and for everybody made in the creator, not for each named person on the island.**
+Then, of Lisuna: "Actually no make specific fat and skinny models for Lisuna fitting her body type".
+
+**So it is for whoever is played and for everybody made in the creator, not for each named person on the island. Lisuna gets a fat and a skinny model of her own, sculpted from her own body,
+not the general woman's laid over her.**
 
 **State: claimed 28 Dec 2026 by Claude, `claude/serene-gauss-3elky8`. Plan only, nothing built.** Research that this stands on: [BODY-SHAPE.md](../BODY-SHAPE.md) (where fat goes, hunger, what
 starving does), `docs/research/BODY-ANATOMY.md`.
@@ -24,7 +27,8 @@ So the numbers (kilograms of fat and muscle, a famine's scar, inheritance) are g
 ## What to build
 
 1. **One man's set and one woman's set of states: fat, starved, strong.** For the body that everybody made in the creator shares (`parts/one.bin`, `MADEDRAW16`, task 15's branch), which still follows
-   the old December shapes, and for Lisuna, who is played and keeps one shape. Mateo has his; they are the measure. Made people settle on the island too, so settlers get them for nothing.
+   the old December shapes. Mateo has his; they are the measure.
+   **Lisuna first, and her own:** her frame, her shoulders and her height stay; where she gains and what she loses follow from the body she has (docs/LISUNA-BODY.md). Made people settle on the island too, so settlers get them for nothing.
    - *Fat, a woman:* hips, thighs, buttocks and the backs of the arms first, breasts, a soft lower belly later. *Fat, a man:* belly and flanks, chest; hips hardly **[S, BODY-SHAPE 1]**.
    - *Starved:* what Mateo has, and the face with it: hollow temples and cheeks, eyes deep in their sockets, cords in the neck, thin forearms with big wrists and knees, swollen ankles late **[S, Keys]**.
    - *Strong:* the work decides where. A herder's calves and thighs, a rower's back and forearms, no gym body **[G]**.
