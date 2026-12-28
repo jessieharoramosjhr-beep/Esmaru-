@@ -90,6 +90,10 @@
      "Knocked back (back/backTick), the foot behind now steps at once and the front one follows, each to where the body will be (pushed, in footwork). In the hit and stagger states nobody placed the feet before, so the old planting held them while the body slid: they get feet now, legs only (blows16/struck-feet). A foot in the air is level. The dodge (039's slip clip) is replaced by a lean back and away on top of the guard, which steps the feet (lean). Research: Maki and McIlroy 1997 on the change-in-support step."
     ],
     [
+     "Standing up, and the foot after a haymaker",
+     "Under the guard lay the first fight pose (006, after Red Dead), hips 7 cm down and bobbing: trunk now lifts the hips to 2 cm under standing (not for long clips). After a haymaker the front foot waited until it was 13 cm off, the leg could not reach and the solver raised the heel (30 cm up, toes pointed): it now comes back with the blow's step (out). Moving feet aim where the body will be (velocity lead)."
+    ],
+    [
      "Tests",
      "tests/straight-fists.cjs measures the aim, elbow, wrist, stance, the guard's roll and the step back, on a man and a woman; BEFORE=1 only measures. Pictures and numbers: qa/straight-fists/. Research: docs/research/movement/fists-of-their-time.md."
     ]
@@ -114,6 +118,10 @@
     [
      "qa/straight-fists/step-back.jpg",
      "Taking a haymaker and stepping back, from the side."
+    ],
+    [
+     "qa/straight-fists/live-haymaker.jpg",
+     "A haymaker seen from the side in the live game: he reels with his feet under him; your feet stay flat."
     ]
    ]
   }

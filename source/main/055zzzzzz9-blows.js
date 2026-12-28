@@ -119,7 +119,10 @@
     const far = clamp(room / .13, .22, 1), u = ss(0, min(room, .24), tau + wind), more = room > .24 ? ss(0, 1, (tau + wind - .24) / (room - .24)) : 1, T = tau < 0 ? tau * b.S / S : tau, out = 1 - ss(-b.S, -b.S * .25, T);
     q.T = T; q.S = b.S; for (let i = 0; i < NC; i++) { const c = b.c[i], g = G0[i]; if (!c) { X[i] = q.from[i] + (g - q.from[i]) * ss(-wind, min(0, -wind + .2), tau); continue; } const coil = c.v[0], start = g + (coil - g) * far; if (T <= -b.S) X[i] = q.from[i] + (start - q.from[i]) * u * (.86 + .14 * more); else X[i] = at(c, T) + (start - coil) * out; } }
   function rest(q) { q.name = ''; q.last = 1e9; const k = 1 - exp(-q.dt * 13); for (let i = 0; i < NC; i++) q.X[i] += (G0[i] - q.X[i]) * k; }
-  function trunk(A, q, D, w) { const X = q.X, K = D && D.H ? D.H / 1.75 : 1, m = (a, b) => a + (b - a) * w; A.P0[0] += X[0] * K * w; A.P0[1] = m(A.P0[1], X[I.pp]); A.P0[2] = m(A.P0[2], X[1]); A.P0[3] = m(A.P0[3], 0); A.T1[0] = m(A.T1[0], X[3]); A.T1[1] = m(A.T1[1], X[2]); A.T1[2] = m(A.T1[2], X[4]);
+  /* stood up (28 Dec): under this guard lay the first fight pose (006, "a bladed boxing guard with fists at the chin", after Red Dead), its hips 7 cm down
+     and bobbing; with this guard's own 3.5 cm and the feet apart everybody stood 15 cm low, knees out. The hips go back to 2 cm under standing height
+     first; each blow's own dip is measured from there. */
+  function trunk(A, q, D, w) { const X = q.X, K = D && D.H ? D.H / 1.75 : 1, m = (a, b) => a + (b - a) * w; if (D && D.legLen && !LONG[q.name] && !HURT[q.name] && !STAB[q.name]) { const top = D.legLen - .02 * K; if (A.P0[0] < top) A.P0[0] += (top - A.P0[0]) * w; } A.P0[0] += X[0] * K * w; A.P0[1] = m(A.P0[1], X[I.pp]); A.P0[2] = m(A.P0[2], X[1]); A.P0[3] = m(A.P0[3], 0); A.T1[0] = m(A.T1[0], X[3]); A.T1[1] = m(A.T1[1], X[2]); A.T1[2] = m(A.T1[2], X[4]);
     /* the eyes stay on the other one: the neck takes back what hips and chest turned, as far as a neck goes */
     A.H1[0] = m(A.H1[0], clamp(-(X[3] + X[I.pp]) * .72 + X[I.hp] - .06, -.6, .7)); A.H1[1] = m(A.H1[1], clamp(-(X[1] + X[2]) * .94, -1.15, 1.15)); A.H1[2] = m(A.H1[2], clamp(-X[4] * .7, -.4, .4)); }
   const LEFT = { hook: 'hookL', haymaker: 'haymakerL', uppercut: 'uppercutL', body: 'bodyL' };
@@ -259,9 +262,9 @@
       let da = ta - f.a; da -= Math.round(da / 6.283185) * 6.283185; const off = hypot(tx - f.x, tz - f.z);
       if (f.u < 1) { f.u = min(1, f.u + q.dt / f.d); const e = f.u * f.u * (3 - 2 * f.u); f.x = f.x0 + (tx - f.x0) * e; f.z = f.z0 + (tz - f.z0) * e; let a = ta - f.a0; a -= Math.round(a / 6.283185) * 6.283185; f.a = f.a0 + a * e; }
       else if (off > 1.6 || q.dt === 0 && off > .8) { f.x = tx; f.z = tz; f.a = ta; }
-      else { const o = q.foot[1 - i], into = !i && q.name && X[I.fs] > .02 && q.last < 0, catchUp = bk && (i ? !bk.k && off > .03 : bk.k && off > .05);
-        if ((into || catchUp || off > .13 * K * sc || abs(da) > .5) && (o.u >= 1 || o.u > (lead ? .4 : .55) || catchUp && i)) { f.x0 = f.x; f.z0 = f.z; f.a0 = f.a; f.u = 0; f.d = into ? max(.06, -q.last - .012) : catchUp ? clamp(bk.T * .45, .12, .2) : clamp(.24 - off * .16, .12, .22); if (catchUp && i) bk.k = 1; M.stats.steps++; } } }
-    q.set = true; }
+      else { const o = q.foot[1 - i], into = !i && q.name && X[I.fs] > .02 && q.last < 0, catchUp = bk && (i ? !bk.k && off > .03 : bk.k && off > .05), out = !i && q.name && q.last > 0 && X[I.fs] < q.fs0 - .0004 && off > .05;   /* the front foot comes back as soon as the blow's step does, before the leg is stretched past its length and the foot goes up on its toes */
+        if ((into || out || catchUp || off > .13 * K * sc || abs(da) > .5) && (o.u >= 1 || o.u > (lead ? .4 : .55) || catchUp && i)) { f.x0 = f.x; f.z0 = f.z; f.a0 = f.a; f.u = 0; f.d = into ? max(.06, -q.last - .012) : catchUp ? clamp(bk.T * .45, .12, .2) : clamp(.24 - off * .16, .12, .22); if (catchUp && i) bk.k = 1; M.stats.steps++; } } }
+    q.fs0 = X[I.fs]; q.set = true; }
   const FR = new Float64Array(9);
   function leg(L, w, base, D, K, X, q, i) { const f = q.foot[i], th = i ? 9 : 7, sh = th + 1, ft = i ? 24 : 22, toe = ft + 1, sc = hypot(base[0], base[1], base[2]) || 1, O = rig97Origins(D), ank = O[ft][1] * sc, bl = L[toe], by = bl[13] * sc, bz = bl[14] * sc, air = f.u < 1 ? sin(f.u * 3.14159) : 0, k = L[sh], a = L[ft];
     const gy = rig97GroundY(f.x, f.z, base[13]), yw = f.a + X[i ? I.yr : I.yl], cy = cos(yw), sy = sin(yw); let heel = X[i ? I.hr : I.hl] * (1 - air);   /* in the air the foot is carried level (it was left on its toes, which read as a dancer's pointed foot) */
