@@ -1,8 +1,9 @@
 /* Title on an iPhone: the way Jessie plays, from the Home Screen app.
    iPhone 13 landscape (844x390, touch, mobile), the live title world ON (the default), the service worker ON.
    1. First visit: the offline copy installs. Then a second launch runs under it, as the Home Screen app does.
-   2. A deploy lands (the server's sw.js gets a new build tag) while the title is up, and the new worker
-      installs and takes over in the background while the player taps The Story.
+   2. A deploy lands (the server's page, script, worker and file list get a new build tag) while the title is up, and
+      the new worker installs and takes over in the background while the player taps The Story. The game in hand goes on
+      as it was and its copy stays whole; the new build is taken at the next launch (tests/offline-copy.cjs).
    3. Checks: the menu offers The Story and no old Dark Path / First Light buttons; the title camera never sits
       inside a tree (the dragon tree filled the screen in Jessie's IMG_2659); tapping The Story reaches the opening
       (#secondKnock), Skip goes on, and the game ends up running, not back on the title.
@@ -12,14 +13,17 @@ const { chromium, devices } = require('playwright');
 const ROOT = path.join(__dirname, '..', 'game'), QA = path.join(__dirname, '..', 'qa', 'title-iphone');
 fs.mkdirSync(QA, { recursive: true });
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4', '.css': 'text/css', '.bin': 'application/octet-stream' };
-let deployed = '';   /* set to a suffix: the server now hands out a "newer" sw.js, as after a Pages deploy */
+let deployed = '';   /* set to a suffix: the server now hands out a newer build, as after a Pages deploy */
+const LIST = JSON.parse(fs.readFileSync(path.join(ROOT, 'files.json'))), sha = b => require('crypto').createHash('sha1').update(b).digest('hex').slice(0, 16);   /* game/files.json is made by build.py */
+const newer = (p, b) => /^\/(index\.html|hollow-hearth\.js|sw\.js)$/.test(p) ? Buffer.from(String(b).split(LIST.build).join(LIST.build + deployed)) : b;
+function newerList() { const L = { build: LIST.build + deployed, files: { ...LIST.files } }; for (const f of ['index.html', 'hollow-hearth.js']) { const b = newer('/' + f, fs.readFileSync(path.join(ROOT, f))); L.files[f] = [sha(b), b.length]; } return Buffer.from(JSON.stringify(L)); }
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html';
   const f = path.join(ROOT, path.normalize(p)); if (!f.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
   fs.readFile(f, (err, data) => {
     if (err) { res.writeHead(404); return res.end(); }
     if (p === '/sw.js' && process.env.SWFILE) data = fs.readFileSync(process.env.SWFILE);   /* SWFILE: serve another sw.js (the old one, to show the bug) */
-    if (deployed && p === '/sw.js') data = Buffer.from(String(data).replace(/const BUILD = '([^']+)'/, (m, b) => "const BUILD = '" + b + deployed + "'"));
+    if (deployed) data = p === '/files.json' ? newerList() : newer(p, data);
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }); res.end(data);
   });
 });
@@ -106,12 +110,12 @@ const fails = [], ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + m);
   await page.waitForSelector('#secondKnock', { state: 'attached', timeout: 60000 }).then(() => ok(true, 'The Story opens Lisuna\'s opening'), () => ok(false, 'The Story opens Lisuna\'s opening'));
   await page.screenshot({ path: path.join(QA, '3-opening.png') });
   /* let the new worker finish installing and take over while the opening is up */
-  for (let i = 0; i < 60; i++) { const s = await swState().catch(() => null); if (s && /-next$/.test(s.build) && !s.installing && !s.waiting) break; await page.waitForTimeout(1000); }
+  for (let i = 0; i < 60; i++) { const s = await swState().catch(() => null); if (s && !s.installing && !s.waiting && i > 3) break; await page.waitForTimeout(1000); }
   await page.waitForTimeout(3000);
   const s2 = await swState().catch(() => ({})); console.log('after the deploy', JSON.stringify(s2), 'reloads since the tap', loads - loads0);
   ok(await page.evaluate(() => !!document.getElementById('secondKnock')), 'the opening is still up: no reload threw the player back to the title');
   ok((s2.caches || []).length === 1, 'only one offline copy is kept');
-  ok((s2.caches || []).length === 1 && /-next$/.test(s2.build), 'the new version installed (an old copy did not crowd it out)');
+  ok((s2.caches || []).length === 1 && s2.build === LIST.build, 'the copy of the game in hand is still whole (' + s2.build + ')');
   await pad.press(page, pad.B);
   /* the Story then asks about slaves, may reload once to size the island, and lands at the canoe */
   let running = false;

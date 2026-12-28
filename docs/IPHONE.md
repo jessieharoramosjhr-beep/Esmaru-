@@ -24,8 +24,9 @@ Jessie, 28 Dec 2026: "The offline version of the game is also not up to date lik
 - **When:** while a menu is up. In play it is one file now and then.
 - **Kept files open without asking the network,** so an installed game also starts faster.
 - **Sound and film** are asked for in pieces on an iPhone. A kept file is cut to the piece asked for (answer 206).
-- **The build tag is a fingerprint of the content** (`build.py --release`), no longer the time. A push that changes only
-  documents leaves the tag as it was, and phones download nothing.
+- **The build tag changes only when the game does** (`build.py --release` keeps a fingerprint of the content beside it,
+  `PRINT` in `sw.js`). A push that changes only documents leaves the tag as it was, and phones download nothing. The
+  title screen still says when this game was made.
 - Settings says in words whether the copy is complete: "Playing without a signal".
 
 **Room on the phone**

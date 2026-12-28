@@ -19,7 +19,8 @@ const server = http.createServer((req, res) => {
   for (const [id,a] of Object.entries(manifest.assets)) {
     const source=manifest.sources[a.source]; assert(source?.evidence && source.research_note && source.author && source.source_url && source.license_url, 'Research/credit missing: '+id);
     assert.equal(require('crypto').createHash('sha256').update(fs.readFileSync(path.join(root,a.file))).digest('hex'),a.sha256);
-    assert(a.slices.every(([offset,duration])=>offset>=0 && duration>0 && offset+duration<=a.duration));
+    /* a sound that is played whole (the quern, her breath) has no slices */
+    assert((a.slices||[]).every(([offset,duration])=>offset>=0 && duration>0 && offset+duration<=a.duration));
   }
   const base = 'http://127.0.0.1:' + server.address().port;
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required'] });
@@ -179,7 +180,7 @@ const server = http.createServer((req, res) => {
     const fetched=await offline.evaluate(async () => { const r=await fetch('./audio/sfx/water-hand.mp3'); return {ok:r.ok,size:(await r.arrayBuffer()).byteLength}; });
     assert(fetched.ok && fetched.size>1000); await context.close();
     console.log('PASS service worker precaches all new sounds; swimming sample is available offline');
-    const result={version:manifest.version,assets:Object.keys(manifest.assets).length,slices:Object.values(manifest.assets).reduce((n,a)=>n+a.slices.length,0),bytes:manifest.total_bytes,decodedBytes:decoded.status.bytes,renderedLevels:levels,checks:['decode','recorded routing','variation','mute','voice cleanup','missing assets','menu deduplication','species routing','offline']};
+    const result={version:manifest.version,assets:Object.keys(manifest.assets).length,slices:Object.values(manifest.assets).reduce((n,a)=>n+(a.slices||[]).length,0),bytes:manifest.total_bytes,decodedBytes:decoded.status.bytes,renderedLevels:levels,checks:['decode','recorded routing','variation','mute','voice cleanup','missing assets','menu deduplication','species routing','offline']};
     fs.writeFileSync(path.resolve(__dirname,'../validation/sfx.json'),JSON.stringify(result,null,2)+'\n');
   } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1;}).finally(()=>server.close());

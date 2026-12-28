@@ -48,8 +48,8 @@ now. The rest is mostly people and their cloth.
    moment to ask again, or they all ask in the same picture.
 5. **Pictures (textures) for people and rooms are compressed** (`tools/astc/build_astc.py`): on the chip a 1024 PNG takes
    about nine times what the compressed one does.
-6. **Every push to main publishes the game.** The build tag is a fingerprint of the content, so a push that changes only
-   documents costs players nothing.
+6. **Every push to main publishes the game.** Run `python build.py --release <version>` before the commit. The build tag
+   changes only when the game's content does, so a push that changes only documents costs players nothing.
 
 ## Measuring
 ```
