@@ -30,7 +30,7 @@ class Mission:
     """What a mission file talks to. M.lines holds every voice line once, by file name."""
     def __init__(self):
         self.body, self.lines, self.voices, self.keilan_notes, self.new_words, self.sec = [], {}, {}, [], [], 0
-        self.act, self.takes, self.wait, self.setup, self.sounds, self.phone_sub, self.order = {}, {}, {}, [], [], '', []   # see ACTED, and copy_page.py
+        self.act, self.takes, self.wait, self.setup, self.sounds, self.phone_sub, self.order = {}, {}, {}, [], [], '', []   # see ACTED, takes(), and copy_page.py
 
     def line(self, id, who, keilan, english, tag, how, literal='', note='', under='Free', lang='Keilan', folder=None, optional=False, recorded=False, cue='', joined=False, say=''):
         self.lines[id] = dict(id=id, who=who, keilan=keilan, english=english, tag=tag, how=how, literal=literal, note=note or tag, under=under,
@@ -116,12 +116,30 @@ def acted(M):
         l = M.lines[id]; want = by_sound(l['lang'], l['keilan']) if l['lang'] in TONGUES else castilian.sound(l['keilan'])
         if bones(t) != bones(want): sys.exit(f'{id}: the acted text is not the line.\n  {t}\n  {want}')
         l['act'] = t
-        if l['lang'] in TONGUES:                                   # one leaned-on syllable has to be the one the language leans on
-            for w, kw in zip(re.sub(r'\[[^\]]*\]', ' ', t).split(), re.findall(r'[A-Za-z]+', l['keilan'])):
-                up = [i for i, x in enumerate(re.sub(r"[^A-Za-z-]", '', w).split('-')) if len(x) > 1 and x.isupper()]
-                ss = syllables(kw.lower())
-                k = len(ss) - 1 if len(ss[-1][1]) == 2 or len(ss) == 1 else len(ss) - 2
-                if len(up) == 1 and len(ss) > 1 and up[0] != k: print(f'{id}: "{w}" leans on the wrong syllable')
+        leans(id, t, l)
+
+
+def leans(id, t, l):
+    if l['lang'] in TONGUES:                                       # one leaned-on syllable has to be the one the language leans on
+        for w, kw in zip(re.sub(r'\[[^\]]*\]', ' ', t).split(), re.findall(r'[A-Za-z]+', l['keilan'])):
+            up = [i for i, x in enumerate(re.sub(r"[^A-Za-z-]", '', w).split('-')) if len(x) > 1 and x.isupper()]
+            ss = syllables(kw.lower())
+            k = len(ss) - 1 if len(ss[-1][1]) == 2 or len(ss) == 1 else len(ss) - 2
+            if len(up) == 1 and len(ss) > 1 and up[0] != k: print(f'{id}: "{w}" leans on the wrong syllable')
+
+
+def takes(M, l):
+    """[(file, take's name, text, what is different)] for a line that needs more than one recording, else []. Jessie, 28 Dec 2026: "can you make the
+    takes differently or describe them differently so that it doesn't come out the same?" So a take is never "the same again": it has its own acting."""
+    out = []; T = M.takes.get(l['id'], [])
+    for k, (name, text, how, *end) in enumerate(T):
+        text = text or paste(l); f = l['id'] + (end[0] if end else ['', 'b', 'c', 'd', 'e', 'f'][k])
+        want = by_sound(l['lang'], l['keilan'])
+        if bones(text) != bones(want): sys.exit(f'{f}: the take is not the line.\n  {text}\n  {want}')
+        leans(f, text, l); out.append((f, name, text, how))
+    tag = [re.match(r'\[([^\]]*)\]', t[2]).group(1) for t in out]
+    if len(set(tag)) != len(tag): sys.exit(f"{l['id']}: two takes open with the same direction")
+    return out
 
 
 def paste(l):
@@ -257,7 +275,8 @@ def word_file(M, path, shots):
     gs, done = groups(M)
     for title, about, ls in gs:
         P('h2', title); P('p', 'Voice. ||' + about)
-        table(D, T0, [2232, 3672, 3456], [['File and time', 'Paste this, and what it means', 'How to say it']] + [[f"{l['id']}\n{l['under']}", f"{paste(l)}\n" + (f"Sounded out: {sounded(l)}\n" if sounded(l) else '') + l['english'], l['how']] for l in ls])
+        table(D, T0, [2232, 3672, 3456], [['File and time', 'Paste this, and what it means', 'How to say it']] + [x for l in ls for x in ([[f"{f}\ntake {k} of {len(takes(M, l))}: {name}\n{l['under']}", f"{t}\n{l['english']}", (l['how'] + ' ' if k == 1 else '') + how] for k, (f, name, t, how) in enumerate(takes(M, l), 1)] or
+            [[f"{l['id']}\n{l['under']}", f"{paste(l)}\n" + (f"Sounded out: {sounded(l)}\n" if sounded(l) else '') + l['english'], l['how']]])])
     if done:
         P('h2', 'Already recorded. Do not make these again')
         table(D, T0, [3000, 1500, 4860], [['File', 'Speaker', 'Words']] + [[l['id'], l['who'], l['english']] for l in done])
@@ -276,7 +295,7 @@ def word_file(M, path, shots):
 
 PHONE = [
     'Copy. ||Tap a box three times, fast. That selects the whole box and nothing else. Then tap Copy.',
-    'Paste. ||Use Eleven v3. The words in square brackets tell the voice how to say it. They are not spoken, so leave them in.',
+    'Paste. ||Use Eleven v4, or v3: the same text works in both. The words in square brackets tell the voice how to say it. They are not spoken, so leave them in.',
     'Save. ||Save it as a 44.1 kHz mono MP3 under the name above the box. Three taps on the name copies that too.']
 
 
@@ -349,8 +368,10 @@ def phone_file(M, path):
         for n, l in enumerate(ls, 1):
             time = '' if l['under'] == 'Free' else f"  ·  under {l['under']}" if l['under'][:1].isdigit() else f"  ·  {l['under']}"
             put(f'{n} of {len(ls)}{time}', 11, grey, bold=True, after=1, before=10 if n > 1 else 0)
-            put(l['id'], 15, bold=True, font='Courier New', after=7)
-            box(paste(l), 18, 'EFEBE3', 'B0793A')
+            T = takes(M, l)
+            for k, (f, name, t, how) in enumerate(T, 1):
+                put(f'Take {k} of {len(T)}: {name}', 14, bold=True, after=1); put(f, 15, bold=True, font='Courier New', after=7); box(t, 18, 'EFEBE3', 'B0793A'); put(how, 13, grey, after=12)
+            if not T: put(l['id'], 15, bold=True, font='Courier New', after=7); box(paste(l), 18, 'EFEBE3', 'B0793A')
             if sounded(l): put('The same line, spelled by sound', 11, grey, bold=True, after=5); box(sounded(l), 17, 'E7EDF2', '4A7896')
             put('“' + l['english'].strip('“”') + '”', 14, italic=True, after=3)
             put(plain(l['how']), 13, grey, after=14, keep=False)
@@ -370,7 +391,8 @@ def markdown(M, out, doc, phone):
     e += [x for t in M.how for x in (t.replace('||', ''), '')]
     for title, about, ls in gs:
         e += [f'## {title}', '', f'**Voice.** {about}', '', '| File | Paste this | What it means | How to say it | Keilan spelling | Keep under |', '|---|---|---|---|---|---|']
-        e += [f"| `{l['id']}` | {cell(paste(l))} | {cell(l['english'])} | {cell(l['how'])} | {l['keilan'] if l['lang'] == 'Keilan' else l['lang'] + ': ' + l['keilan'] if l['lang'] in TONGUES else '(' + l['lang'] + ')'} | {l['under']} |" for l in ls] + ['']
+        e += [f"| `{f}` | {cell(t)} | {cell(l['english'])} | **Take {k}, {name}.** {cell((plain(l['how']) + ' ' if k == 1 else '') + how)} | {l['keilan']} | {l['under']} |" for l in ls for k, (f, name, t, how) in enumerate(takes(M, l), 1)]
+        e += [f"| `{l['id']}` | {cell(paste(l))} | {cell(l['english'])} | {cell(l['how'])} | {l['keilan'] if l['lang'] == 'Keilan' else l['lang'] + ': ' + l['keilan'] if l['lang'] in TONGUES else '(' + l['lang'] + ')'} | {l['under']} |" for l in ls if not M.takes.get(l['id'])] + ['']
         sp = [l for l in ls if sounded(l)]
         if sp: e += ['**The Castilian, sounded out.** ' + castilian.TRY, '', '| File | Sounded out: paste this instead |', '|---|---|'] + [f"| `{l['id']}` | {cell(sounded(l))} |" for l in sp] + ['', castilian.KEY, '']
     if M.sounds: e += ['## Sounds with no words', '', '| File | What it is | Paste this |', '|---|---|---|'] + [f'| `{f}` | {w} | {t} |' for f, w, t in M.sounds] + ['']

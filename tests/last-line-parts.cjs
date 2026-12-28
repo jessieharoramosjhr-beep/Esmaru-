@@ -4,7 +4,7 @@ const pad=require('./xbox-pad.cjs');
 async function down(X,pics){
   const{J,wait,shot,put,stick,until,ok}=X;
   await J('(HH.lastLine16.lies(HH.lisunaDays.live().L.aulinai),1)');   /* where she lies is worked out when somebody comes near; the test starts near */
-  let b=null;for(const d of[15,14,13,12,17,20]){b=await put(d);if(b){ok(true,'she stands '+d+' m off with a clear line to her');break}}if(!b){ok(false,'no way down to her');return false}
+  let b=null;for(let n=0;n<12&&!b;n++){for(const d of[15,14,13,12,17,20]){b=await put(d);if(b){ok(true,'she stands '+d+' m off with a clear line to her');break}}if(!b){if(!n)console.log('     no place yet: '+JSON.stringify(await J('(()=>{const L=HH.lastLine16,a=HH.lisunaDays.live()&&HH.lisunaDays.live().L.aulinai;return{spot:!!L.spot,on:L.on,err:L.err,site:a&&[a.x,a.z],me:[P.x,P.z]}})()')));await wait(700);await J('(HH.lastLine16.lies(HH.lisunaDays.live().L.aulinai),1)')}}if(!b){ok(false,'no way down to her');return false}
   let q=await until(q=>q.live,'seeing her',30000);ok(q.live&&/Aulinai\?/.test(q.said||''),'she sees somebody lying there: '+q.said);if(pics){for(let i=0;i<20;i++){const o=await J('(()=>{const s=HH.lastLine16.lies(HH.lisunaDays.live().L.aulinai),a=Math.atan2(P.x-s.x,P.z-s.z)-P.yaw;return Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))})()');if(o<.12)break;await wait(60)}await shot('1-she-sees-her')}   /* her head comes round first */
   const v0=await J('Math.hypot(P.vx,P.vz)');await stick(-.4);q=await until(q=>q.ph==='run'||q.ph==='no','running',40000);ok(q.hold||q.ph==='no','then she runs, and nothing else is asked of the player: '+q.said);
   let top=0,fell=false,pic=false;for(let i=0;i<400;i++){q=await X.st();top=Math.max(top,q.v);const dip=await J('HH.lastLine16.dip');if(dip>.3)fell=true;if(pics&&dip>.7&&!pic){pic=true;await shot('2-she-falls')}if(q.ph==='knees'||q.ph==='cry')break;await wait(90)}
@@ -40,11 +40,23 @@ async function stays(X,pic,over){
   await X.J("(()=>{const b=HH.lastLine16.spot;let best=null,m=-9;for(let i=0;i<16;i++){const a=i*.3927,x=b.x+Math.sin(a)*2.9,z=b.z+Math.cos(a)*2.9,y=c117Gy(x,z);if(!standOK(Math.floor(x),Math.floor(y+.1),Math.floor(z)))continue;const v=(lawLOS(x,y+1.6,z,b.x,b.y+.4,b.z)?1:0)-Math.abs(y-b.y);if(v>m){m=v;best=[x,y,z]}}if(!best)return 0;P.x=best[0];P.y=best[1]+.02;P.z=best[2];P.vx=P.vz=0;P.yaw=Math.atan2(-(b.x+b.ax*.3-P.x),-(b.z+b.az*.3-P.z));P.pitch=-.46;return 1})()");
   await X.wait(300);for(let i=0;i<4;i++){await X.paint();await X.wait(200)}await X.shot(pic);
 }
+/* tapped at an even speed in the game's own time (this machine draws few frames): taps a second, or 'held'. Every recording it asks for, in order */
+const TAP=(rate)=>`(()=>{const L=HH.lastLine16;clearInterval(window.__tap16);window.__takes16=window.__takes16||[];const r=${JSON.stringify(rate)};window.__tap16=setInterval(()=>{if(L.ph!=='cry'){__padDown(0,0);clearInterval(window.__tap16);return}__padDown(0,r==='held'?1:(L.t*r%1)<.2*r?1:0)},5);return 1})()`;
 module.exports={
+  /* Jessie, 28 Dec 2026: "the amount of times that you tap is supposed to affect how loud you are" */
+  async speeds(X){
+    const{J,wait,shot,until,st,ok,page}=X;if(!await down(X,false))return;
+    const takes=[];let last='';const listen=async(rate,n,ms)=>{await page.evaluate(s=>__fix111.ev(s),TAP(rate));const got=[],t=Date.now();let q;while(Date.now()-t<ms&&got.length<n){q=await st();if(q.cries!==last&&q.take){last=q.cries;got.push([q.take,q.lv,q.said])}if(q.ph!=='cry')break;await wait(40)}takes.push(...got);console.log('     '+rate+': '+JSON.stringify(got)+' force '+q.force);return got};
+    let g=await listen(.9,3,60000);ok(g.length===3&&g.every(q=>q[1]===0)&&g[2][2]==='Mom! Mom!','barely tapping, she says the words in order and every one is a whisper: '+g.map(q=>q[0]).join(', '));await shot('41-a-whisper');
+    g=await listen(1.7,3,60000);ok(g.length===3&&g.slice(1).every(q=>q[1]===1&&/b$/.test(q[0])),'tapping slowly, she has a voice: '+g.map(q=>q[0]).join(', '));
+    g=await listen(2.3,4,60000);ok(g.length===4&&g.slice(1).every(q=>q[1]===2&&/c$/.test(q[0])),'tapping steadily, the next ones are shouted: '+g.map(q=>q[0]).join(', '));
+    g=await listen('held',8,90000);const q=await until(q=>q.ph!=='cry','the last cry',60000);ok(g.length&&g.every(q=>q[1]===3),'flat out, she screams: '+g.map(q=>q[0]).join(', '));
+    ok(/lisuna_last_10b$/.test((await st()).take),'and the last cry is the one she built up to: '+(await st()).take);ok(new Set(takes.map(q=>q[0])).size>=takes.length-1,'nothing comes out the same: '+new Set(takes.map(q=>q[0])).size+' recordings for '+takes.length+' cries');ok(!(await st()).err,'nothing went wrong inside '+((await st()).err||''));
+  },
   async loud(X){
     const{J,press,wait,shot,until,st,ok}=X;if(!await down(X,true))return;
-    const heard=[];let q,pic=false;for(let i=0;i<130;i++){q=await st();if(q.said!==heard[heard.length-1])heard.push(q.said);if(q.ph!=='cry')break;if(!pic&&/It’s Aulinai/.test(q.said||'')){pic=true;await shot('4-toward-the-houses')}await press(pad.A);await wait(30)}
-    q=await st();ok(q.cried===6&&q.peak>=.8,'A as fast as it goes: every cry to the last. '+heard.join(' | ')+' (peak '+q.peak+', '+q.taps+' taps)');
+    const heard=[],takes=[];let q,pic=false;for(let i=0;i<130;i++){q=await st();if(q.take&&q.take!==takes[takes.length-1])takes.push(q.take);if(q.said!==heard[heard.length-1])heard.push(q.said);if(q.ph!=='cry')break;if(!pic&&/It’s Aulinai/.test(q.said||'')){pic=true;await shot('4-toward-the-houses')}await press(pad.A);await wait(30)}
+    q=await st();ok(takes.length>=5&&takes.every(t=>/d$|_10$/.test(t)),'every one of them screamed: '+takes.join(', '));ok(q.cried===6&&q.peak>=.8,'A as fast as it goes: every cry to the last. '+heard.join(' | ')+' (peak '+q.peak+', '+q.taps+' taps)');
     q=await until(q=>q.ph==='mother'||q.ph==='','her mother',90000);ok(q.ph==='mother','her mother comes running');if(q.ph==='mother'){await wait(1500);await shot('5-her-mother-comes')}
     await X.page.waitForSelector('#lisunaNight:not([hidden])',{timeout:90000});
     let r=await choose(X,/Turn her other hand over/,{stops:['6-held',2.4,.12],lids:['7-her-eyes',2.6,.09],prints:['7b-the-way-they-went',2],cord:['8-the-cord',2.6]});ok(has(r,'arms','fights','stops','cold','lids','prints','cord')&&!line(r,/You… didn’t/),'her mother holds her until she stops, and closes the eyes: '+r.beats.join(', '));
@@ -60,13 +72,13 @@ module.exports={
     const far=await X.J("(()=>{const c=C117.cast.filter(c=>c.pose==='row'||c.pose==='sit');return c.map(c=>+Math.hypot(c.x-P.x,c.z-P.z).toFixed(0))})()");ok(far.length&&far.every(d=>d>55),'they are already far out: '+far.join(', ')+' m');
     await X.page.waitForSelector('#lisunaNight:not([hidden])',{timeout:120000});
     let r=await choose(X,/Turn her other hand over/,{nobody:['22-nobody',2.4],'open again':['23-they-open-again',1.6],longer:['24-she-holds-them-shut',3,.1]});ok(has(r,'nobody','open again','longer')&&!has(r,'arms')&&line(r,/You… didn’t/),'nobody comes; she has to close them herself, twice: '+r.beats.join(', '));
-    const s=await saved(X);ok(s.strandHeard==='crew','the days keep who heard: '+s.strandHeard);ok(!(await st()).err,'nothing went wrong inside');
+    const s=await saved(X);ok(s.strandHeard==='crew','the days keep who heard: '+s.strandHeard);ok(!(await st()).err,'nothing went wrong inside '+((await st()).err||''));
   },
   async low(X){
     const{press,wait,shot,until,st,ok}=X;if(!await down(X,false))return;for(let i=0;i<3;i++){await press(pad.A);await wait(700)}
-    let q=await until(q=>q.ph==='still'||q.ph==='boat','the quiet',90000);ok(q.ph==='still'&&!q.heard,'three taps: nobody hears ('+q.peak+', '+q.cried+' cries)');await shot('31-only-the-sea');await X.page.waitForSelector('#lisunaNight:not([hidden])',{timeout:120000});
+    let q=await until(q=>q.ph==='still'||q.ph==='boat','the quiet',90000);ok(q.ph==='still'&&!q.heard,'three taps: nobody hears ('+q.peak+', '+q.cried+' cries)');ok(q.lv<2,'and she never shouts');await shot('31-only-the-sea');await X.page.waitForSelector('#lisunaNight:not([hidden])',{timeout:120000});
     let r=await choose(X,/Turn her other hand over/);ok(has(r,'nobody','shut'),'she is alone: '+r.beats.join(', '));r=await choose(X,/Stay with her/);r=await choose(X,/Sit with her/,{'last line':['32-alone-she-sings-it',4]});ok(line(r,/I’ll bring the light/)&&!has(r,'two taps'),'and the song still gets its last line');
-    const t0=await X.J('HH.lastLine16.acted.NOW().tod');for(let i=0;i<60&&await X.J('HH.lastLine16.beat')!=='the light moves';i++)await wait(150);await X.J('(HH.lastLine16.acted.hold=true,1)');for(let i=0;i<16;i++)await X.paint();await X.J('(HH.lastLine16.acted.hold=false,1)');   /* the light goes by drawn frames, a tenth of a second each at most, and this machine draws few: sixteen of them here */r=await choose(X,/Get up/,{'here now':['33-she-sits-with-her',3]});const t1=await X.J('HH.lastLine16.acted.NOW().tod');ok(t1>t0+.02,'the light moves while she sits: '+t0.toFixed(2)+' to '+t1.toFixed(2));ok(line(r,/There was a boat/),'what she says to her: '+r.seen.join(' '));
-    const s=await saved(X);ok(!s.strandHeard&&s.strandSong===true&&s.strand==='sat','the days keep it: '+JSON.stringify(s));ok(!(await st()).err,'nothing went wrong inside');ok(await X.free(),'she gets up, and her day goes on');await stays(X,'34-she-lies-there-still','');
+    const t0=await X.J('HH.lastLine16.acted.NOW().tod');for(let i=0;i<60&&await X.J('HH.lastLine16.beat')!=='the light moves';i++)await wait(150);await X.J('(HH.lastLine16.acted.hold=true,1)');for(let i=0;i<16;i++)await X.paint();await X.J('(HH.lastLine16.acted.hold=false,1)');   /* the light goes by drawn frames, a tenth of a second each at most, and this machine draws few: sixteen of them here */r=await choose(X,/Get up/,{'here now':['33-she-sits-with-her',3]});const t1=await X.J('HH.lastLine16.acted.NOW().tod');ok(t1>t0+.02,'the light moves while she sits: '+t0.toFixed(2)+' to '+t1.toFixed(2));ok(await X.J('HH.lastLine16.whole')===true,'her voice is whole afterwards');ok(line(r,/There was a boat/),'what she says to her: '+r.seen.join(' '));
+    const s=await saved(X);ok(!s.strandHeard&&s.strandSong===true&&s.strand==='sat','the days keep it: '+JSON.stringify(s));ok(!(await st()).err,'nothing went wrong inside '+((await st()).err||''));ok(await X.free(),'she gets up, and her day goes on');await stays(X,'34-she-lies-there-still','');
   }
 };

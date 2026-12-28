@@ -120,22 +120,22 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const say=t=>{const s=$('say');s.textContent=t;s.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>s.classList.remove('on'),1500)};
 function old(t){const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;left:0;font-size:16px;opacity:0';document.body.append(a);a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
 async function copy(t,what){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){ok=old(t)}say(ok?what+' copied':'Hold the box, then tap Copy');return ok}
-const names=l=>l.takes?['','b','c','d','e','f'].slice(0,l.takes).map(x=>l.id+x):[l.id];
+const names=l=>[l.id];
 const left=()=>L.filter(l=>!done[l.id]).length;
 function store(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
  if(!doc)return;if(saving){again=true;return}
  saving=doc.set({done:{...done}}).catch(()=>{}).then(()=>{saving=null;if(again){again=false;store()}})}
 function list(){$('all').innerHTML=D.people.map(p=>{const g=L.filter(l=>l.who===p.who&&l.part===p.part),k=g.filter(l=>done[l.id]).length;
- return`<h3>${esc(p.title)}<span>${k} of ${g.length}</span></h3><p class="dim">${esc(p.about)}</p><ol>${g.map(l=>`<li data-i="${L.indexOf(l)}" class="${done[l.id]?'done':''} ${L[at]===l?'now':''}"><button>${esc(l.eng)}<small>${esc(l.id)}</small></button><button>Copy</button></li>`).join('')}</ol>`}).join('')}
+ return`<h3>${esc(p.title)}<span>${k} of ${g.length}</span></h3><p class="dim">${esc(p.about)}</p><ol>${g.map(l=>`<li data-i="${L.indexOf(l)}" class="${done[l.id]?'done':''} ${L[at]===l?'now':''}"><button>${esc(l.eng)}<small>${l.take?esc(l.take)+'<br>':''}${esc(l.id)}</small></button><button>Copy</button></li>`).join('')}</ol>`}).join('')}
 function show(){const l=L[at],g=L.filter(x=>x.who===l.who&&x.part===l.part);
  $('who').textContent=l.who;$('n').textContent=(g.indexOf(l)+1)+' of '+g.length;$('eng').textContent=l.eng;
  $('paste').innerHTML=esc(l.paste).replace(/\[[^\]]*\]/g,m=>`<i>${m}</i>`);
  $('how').textContent=l.how;$('warn').textContent=l.warn||'';$('warn').hidden=!l.warn;
- $('takes').textContent=l.takes?('Make '+l.takes+' takes'):'';$('takes').hidden=!l.takes;
+ $('takes').textContent=l.take||'';$('takes').hidden=!l.take;
  $('files').innerHTML='<p class="dim">File name, tap to copy</p>'+names(l).map(n=>`<button data-n="${esc(n)}">${esc(n)}</button>`).join('');$('es').hidden=!l.es;$('ipa').hidden=!l.ipa;
  $('done').textContent=done[l.id]?'Not done':'Done, next';$('back').disabled=at===0;
  const k=L.length-left();$('meter').firstChild.style.width=100*k/L.length+'%';
- $('count').textContent=k?k===L.length?'All '+k+' lines done.':k+' of '+L.length+' lines done, '+left()+' to go.':L.length+' lines. Start with the first one.';list()}
+ $('count').textContent=k?k===L.length?'All '+k+' done.':k+' of '+L.length+' done, '+left()+' to go.':L.length+' recordings. Start with the first one.';list()}
 function go(i,up){at=Math.max(0,Math.min(L.length-1,i));show();if(up)$('card').scrollIntoView({block:'start'})}
 $('sub').textContent=D.sub;
 $('copy').onclick=$('paste').onclick=()=>copy(L[at].paste,'Line');

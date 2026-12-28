@@ -1,0 +1,18 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   GAMEPLAY AND CONTROLLER",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads.",
+ "briefs": {
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "How fast you tap is how loud she is",
+   "sections": [
+    ["What Jessie asked", "“The amount of times that you tap is supposed to affect how loud you are, so you should also reflect that in the voice lines that need it.” 28 December 2026, of Lisuna on the beach with Aulinai."],
+    ["The button", "A, tapped or held, while she is on her knees. She says the same words in the same order whatever you do. The speed decides how she says each one, and it can change from one cry to the next."],
+    ["The four", "Barely tapping: a whisper, for Aulinai alone. Slowly, about one and a half a second: her own voice. Steadily, two to three a second: a shout. Faster than that, or held: a scream."],
+    ["Who hears", "Nobody hears a whisper or a voice. A shout reaches the boat, too far out to turn. Only when she has said all of it and is screaming does the last cry come, and that one brings her mother. Nothing on screen says any of this."],
+    ["Afterwards", "She is hoarse if she shouted. If she never did, her voice is whole, and nobody will ever know she was there."],
+    ["Not done yet", "The new recordings. Until they are made, one of her older recordings stands in for each loudness."]
+   ]
+  }
+ }
+}

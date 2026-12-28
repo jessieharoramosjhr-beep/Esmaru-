@@ -32,11 +32,11 @@ lisuna_last_04 | Lisuna | Mana… mana, mana, mana! | No… no, no, no! | scream
 
 # ---------------- the breakdown: one cry for each tap ----------------
 M.L('''
-lisuna_last_05 | Lisuna | Aulinai… mimi. Mimi. | Aulinai… wake up. Wake up. | low, close, shaking her a little, as if it were late in the morning | The quietest of the cries. Nobody hears this one but the sea. | Aulinai, wake. Wake. | low, close, shaking | say=low, close, pleading
-lisuna_last_06 | Lisuna | Ta ma mimonka. Inu, ta ma mimonka. | She won’t wake up. Mom, she won’t wake up. | rising, a child reporting something to her mother | She is telling somebody who isn’t there. | She will not wake. Mother, she will not wake. | rising, frightened | say=rising, frightened
-lisuna_last_07 | Lisuna | Inu! Inu! | Mom! Mom! | shouted, turned towards the village, cracking | [S Jessie] First she only says it. Then she turns her head to where home is. | Mother! Mother! | shouting, cracking | say=shouting, voice cracking
-lisuna_last_08 | Lisuna | Inu, neki remus! Ta Aulinai! | Mom, I need help! It’s Aulinai! | screaming to be heard a long way off | [S Jessie] Every word has to carry. She is still being clear, because if she is clear enough somebody will come. | Mother, help to me! She is Aulinai! | screaming, far off | say=screaming, far away
-lisuna_last_09 | Lisuna | Mana! Mimi, Aulinai! Neki te ma noku! | Nooo! Please wake up! Don’t do this to me! | screaming at her, crying, hoarse | [S Jessie] This one is not for the village. She is angry with her. | No! Wake, Aulinai! Do not do this to me! | screaming, crying
+lisuna_last_05 | Lisuna | Aulinai… mimi. Mimi. | Aulinai… wake up. Wake up. | shaking her; as loud as you tap | The first thing she says to her. | Aulinai, wake. Wake. | low, close, shaking | say=low, close, pleading
+lisuna_last_06 | Lisuna | Ta ma mimonka. Inu, ta ma mimonka. | She won’t wake up. Mom, she won’t wake up. | as loud as you tap | She is telling somebody who isn’t there. | She will not wake. Mother, she will not wake. | rising, frightened | say=rising, frightened
+lisuna_last_07 | Lisuna | Inu! Inu! | Mom! Mom! | as loud as you tap | [S Jessie] The first time she asks for her mother. | Mother! Mother! | shouting, cracking | say=shouting, voice cracking
+lisuna_last_08 | Lisuna | Inu, neki remus! Ta Aulinai! | Mom, I need help! It’s Aulinai! | as loud as you tap | [S Jessie] She is still being clear, because if she is clear enough somebody will come. | Mother, help to me! She is Aulinai! | screaming, far off | say=screaming, far away
+lisuna_last_09 | Lisuna | Mana! Mimi, Aulinai! Neki te ma noku! | Nooo! Please wake up! Don’t do this to me! | crying; as loud as you tap | [S Jessie] This one is not for the village. It is for Aulinai. | No! Wake, Aulinai! Do not do this to me! | screaming, crying
 lisuna_last_10 | Lisuna | Inu! | MOM! | one word on the whole breath until the voice breaks | The loudest thing in the act. It has no end: the voice gives out before she does. | Mother! | full scream, breaking | say=screaming, voice breaking
 lisuna_last_11 | Lisuna | Inu… | Mom… | nothing left, air with a word in it | After the screaming. There is almost nothing left to say it with. | Mother. | no voice left | say=whispering, no voice left
 lisuna_last_12 | Lisuna | Aulinai hentil… | Aulinai is… | trying to say it properly and stopping | A Keilan verb is not finished until its ending says how you know. The ending she needs is *-tha*: I saw it. She can’t put it on. The word just stops. | Aulinai died… (the ending is missing) | trying, stopping | say=hoarse, choking up, stopping
@@ -133,13 +133,14 @@ M.cue('F05', '[S Jessie] You tap, and each tap is one cry. How fast and how long
 M.p('[S Jessie, 25 Dec] She is not close to the village. **She has to yell to be heard.** It is a bit over a hundred metres in a straight line, uphill, with the surf behind her. Before the first cry the camera shows it once: over her shoulder, the slope, and the smoke of the houses, small.')
 M.p('**You tap a little.** She talks to her. It doesn’t get past the waves.')
 M.say('lisuna_last_05', 'lisuna_last_06')
-M.p('**You keep on.** She turns towards home and shouts. The cries stop being words for Aulinai and start being words for somebody else.')
+M.p('**You keep on.** The cries stop being words for Aulinai and start being words for somebody else. If she is loud she turns towards home for them.')
 M.say('lisuna_last_07', 'lisuna_last_08', 'lisuna_last_09')
 M.shot('L04 / The boat', '[S Jessie] The crew hear, and they are already far away. From the beach, over her head: the boat, very small, a long way out along the coast. The oars come up out of the water and stay up. One breath. Two. Then they go back in. Nobody says anything, and we can’t see who they are.')
 M.p('**You give it everything.** As fast as you can, for as long as you can. Her voice gets rougher with every one, then it splits.')
 M.say('lisuna_last_10')
 M.d('The sound of the sea goes out under the last one. When her voice breaks off, the sea comes back.')
 M.p('**You don’t tap at all.** She doesn’t make a sound. She puts her forehead down on Aulinai’s, and stays there. It is not less, and the game never says that anything was missed.')
+M.p('[S Jessie, 28 Dec] **How fast you tap is how loud she is.** The words come in the same order whatever you do. Slowly, she whispers all of it to her and nobody else ever knows. Steadily, she shouts it and the boat hears. As fast as you can, she screams it, and only then does the last cry come. Change speed and her voice changes on the next one. Afterwards she is hoarse if she shouted, and her voice is whole if she never did.')
 M.p('There is no bar, no number and no “too quiet”. If you hold the button instead of tapping, that counts the same; there is a setting that makes it always work that way.')
 M.h('Nobody, or your mother')
 M.cue('F06', 'The cries stop when you do. Then the long silence: twenty seconds of waves, whatever you did.')
@@ -272,38 +273,33 @@ M.act = {
     'lisuna_last_02': '[calling out loudly, bright, hopeful voice] Ow-lee-NYE?',
     'lisuna_last_03': '[gasping for breath] [screaming, terrified, voice breaking] Ow-lee-NYYYE!',
     'lisuna_last_04': '[panting, frightened] Mah-nah... [voice cracking] mah-nah, mah-nah, [screaming, crying] MAH-NAAAH!',
-    'lisuna_last_05': '[low, trembling, begging voice] Ow-lee-nye... [whispers, holding back tears] mee-mee. [sniffs] [voice cracking] MEE-mee.',
-    'lisuna_last_06': '[frightened, shaky breath] Tah mah mee-MOHN-kah. [panic rising, starting to cry] Ee-noo... tah MAH mee-mohn-kah!',
-    'lisuna_last_07': '[shouting, voice cracking] Ee-noo! [gasps] [screaming, desperate, crying] EE-NOOO!',
-    'lisuna_last_08': '[screaming as loud as she can, sobbing] EE-noo! Neh-kee REH-moos! [gasps] [voice breaking, screaming] Tah Ow-lee-NYE!',
-    'lisuna_last_09': '[screaming, furious, crying] MAH-NAAAH! [begging, sobbing hard] Mee-mee, Ow-lee-NYE! [anguished, voice giving out] Neh-kee teh mah NOH-koo!',
     'lisuna_last_10': '[deep gasp] [long, agonized scream, voice tearing] EE-NOOOOOO!',
     'lisuna_last_11': '[hoarse, broken whisper, no voice left] Ee-noo... [sobs quietly]',
     'lisuna_last_12': '[hoarse, shaky breath] Ow-lee-nye... [choking up, voice failing] hehn-teel... [stifled sob]',
     'lisuna_last_13': '[hoarse, small, lost voice] Ee-noo. [sniffs] [shivering, begging] Tah SEEL-voo aah-thah.',
     'lisuna_last_14': '[hoarse, slow, empty voice] Neh noo-veel-thah. [long pause] See... [voice cracks] mah-nah.',
     'lisuna_last_15': '[long, slow exhale] [flat, numb voice] Neh teh-sah MAH aah-eel-thah.',
-    'lisuna_last_32': '[hoarse, quiet, stubborn, close to tears] Neh MAH toh-lohn-thah.',
-    'lisuna_last_33': '[strained groan] [hoarse, ashamed, out of breath] Neh see mah... hoh-KOHN-thah.',
+    'lisuna_last_32': '[worn-out, quiet, stubborn, close to tears] Neh MAH toh-lohn-thah.',
+    'lisuna_last_33': '[strained groan] [worn-out, ashamed, out of breath] Neh see mah... hoh-KOHN-thah.',
     'lisuna_last_34': '[barely audible, trembling whisper] Neh noo-vohn-thah. [shaky exhale]',
-    'lisuna_last_35': '[hoarse, slow, worn out] Mau-hahs aah-eel-thah. [long pause] [guilty, voice thinning] Neh mah toh-leel-thah.',
-    'lisuna_last_36': '[hoarse, very soft, tender] Neh teh-koo... TEH-sah aah-thah. [quiet sob]',
+    'lisuna_last_35': '[slow, worn-out, voice rough from crying] Mau-hahs aah-eel-thah. [long pause] [guilty, voice thinning] Neh mah toh-leel-thah.',
+    'lisuna_last_36': '[worn-out, very soft, tender] Neh teh-koo... TEH-sah aah-thah. [quiet sob]',
     'lisuna_last_30': '[hoarse whisper, confused] Nehn... [breath catches] thow-toh.',
     'lisuna_last_31': '[whispers, voice breaking] See koh... [starts crying] vahs-teel-thah.',
     'lisuna_last_16': '[sings softly, hoarse, very slow, almost no voice] Keh-sah, keh-sah... taah-rehn thoh-tah-thah.',
     'lisuna_last_17': '[sings, hoarse, a little steadier, like a lullaby] Roh-mah, roh-mah... neh see-rah eh-vahl-thah.',
     'lisuna_last_18': '[sings slower, voice trembling] Hoh-kah, hoh-kah... [breath catches] hoo-may eye-koh-thah.',
     'lisuna_last_19': '[sings almost in a whisper, slow, broken] Oo-loon ehn-soo... [shaky breath] tah-moh-kee toh-leh... [long pause] [sings, barely holding on] neh ow-leen... rohs-noo-nohn-thah.',
-    'lisuna_last_20': '[gentle, hoarse, coaxing voice] Ow-lee-nye. [softer, tender] Seen noo-teh... kaah-lah.',
-    'lisuna_last_21': '[flat, cold, hoarse voice] VEEHL-soon.',
+    'lisuna_last_20': '[gentle, worn-out, coaxing voice] Ow-lee-nye. [softer, tender] Seen noo-teh... kaah-lah.',
+    'lisuna_last_21': '[flat, cold, worn-out voice] VEEHL-soon.',
     'lisuna_last_22': '[straining, grunt of effort] See KOH-roh... [stunned, voice dropping] aah-thah.',
-    'lisuna_last_23': '[out of breath, hoarse, fond] See neh-reh-thoo rah-nohl-rooh. [weak laugh, close to a sob] Neh NOW-rohl hoh-kah-rooh.',
+    'lisuna_last_23': '[out of breath, worn-out, fond] See neh-reh-thoo rah-nohl-rooh. [weak laugh, close to a sob] Neh NOW-rohl hoh-kah-rooh.',
     'lisuna_last_24': '[tender, smiling through tears] See leh-neel-thah... [soft, broken laugh] neh keh-REH-mee aah-thah. [sniffs]',
     'lisuna_last_25': '[straining, crying quietly] Teh-sah. [trembling, firm] Mah KOHS-voo.',
     'lisuna_last_26': '[exhausted, barely audible whisper] Ee-noo.',
-    'lisuna_last_27': '[hoarse, low, steady, holding back anger] Tahn EH-sehn... Ow-lee-NYE aah-thah.',
-    'lisuna_last_28': '[hoarse, flat, unashamed voice] HOO-seh.',
-    'lisuna_last_29': '[hoarse, quiet, gentle] Neh teh lah-soh-neel-thah... Ahs-hah.',
+    'lisuna_last_27': '[worn-out, low, steady, holding back anger] Tahn EH-sehn... Ow-lee-NYE aah-thah.',
+    'lisuna_last_28': '[worn-out, flat, unashamed voice] HOO-seh.',
+    'lisuna_last_29': '[worn-out, quiet, gentle] Neh teh lah-soh-neel-thah... Ahs-hah.',
     'lisuna_last_16w': '[sings softly, clear young voice, very slow, tearful] Keh-sah, keh-sah... taah-rehn thoh-tah-thah.',
     'lisuna_last_17w': '[sings, clear, steady, like a lullaby] Roh-mah, roh-mah... neh see-rah eh-vahl-thah.',
     'lisuna_last_18w': '[sings slower, voice starting to tremble] Hoh-kah, hoh-kah... [breath catches] hoo-may eye-koh-thah.',
@@ -319,7 +315,54 @@ M.act = {
     'neighbour_last_02': '[quiet, ashamed, muttering] Hee-mahl... nah-seen aah-thah.',
     'elder_last_01': '[slow, kind, certain old voice] Noo-veh-tahn hehn-tah kay... tah MAH noo-vohn-kah.',
 }
-M.takes = {f'lisuna_last_{n:02d}': 4 for n in range(5, 11)}
+# How fast you tap is how loud she is. Jessie, 28 Dec 2026: "the amount of times that you tap is supposed to affect how loud you are, so you should also reflect
+# that in the voice lines that need it", and "can you make the takes differently or describe them differently so that it doesn't come out the same?" So every cry has
+# a take for each loudness, and each take has its own thing going on inside her. (name, text or None for M.act, what it is, file ending if not b c d).
+# The game picks the take: LOUD in source/main/055zzzzzze-last-line.js. The two quiet ones reach nobody, a shout reaches the boat, a scream the houses.
+_L = ('barely tapping, a whisper', 'tapping slowly, her own voice', 'tapping steadily, a shout', 'tapping as fast as you can, a scream')
+def _loud(*rows): return [(_L[k], t, how) for k, (t, how) in enumerate(rows)]
+M.takes = {
+    'lisuna_last_05': _loud(
+        ("[whispering, very close, shaking] Ow-lee-nye... [quick breath in] mee-mee. [whispering faster] Mee-mee.", 'Into her ear. No voice in it at all, only air.'),
+        ("[low, trembling voice, pretending nothing is wrong] Ow-lee-NYE... mee-mee. [small nervous laugh] [laugh fading, scared] Mee-mee?", 'She pretends. This is how she has woken her a hundred times. The laugh is what gives it away.'),
+        ("[raising her voice, scolding, scared] Ow-lee-NYE! MEE-mee! [louder, voice cracking] MEE-mee!", 'Cross with her, the way you are with somebody who is playing dead.'),
+        ("[screaming, hysterical, crying] OW-LEE-NYYYE! [gasps] MEE-MEE! [screaming louder, voice tearing] MEE-MEEEE!", 'Right in her face. She already knows.')),
+    'lisuna_last_06': _loud(
+        ("[whispering, dazed, confused] Tah mah mee-mohn-kah. [long pause] [barely audible, starting to shake] Ee-noo... tah mah mee-mohn-kah.", 'Something she doesn’t understand yet. The slowest of the four.'),
+        ("[crying, gulping for air between words] Tah... mah... mee-mohn-kah. [hiccuping sob] Ee-noo... [high, squeaking, crying] tah mah... mee-MOHN-kah.", 'The crying gets in front of every word.'),
+        ("[shouting, panicked, talking very fast] Tah mah mee-MOHN-kah! [gasps] EE-noo, tah mah mee-MOHN-kah! [panting]", 'No room between the words, as if somebody could still get here in time.'),
+        ("[screaming, desperate, sobbing] TAH MAH MEE-MOHN-KAH! [gasps] EE-NOOO! [screaming, voice breaking] TAH MAH MEE-MOHN-KAAAH!", 'She isn’t telling her mother any more. She is telling everybody.')),
+    'lisuna_last_07': _loud(
+        ("[tiny, frightened whisper] Ee-noo. [swallows hard] [whispering, pleading] Ee-noo...", 'A small child in the dark who doesn’t want to be heard asking.'),
+        ("[small, shaky voice, close to tears] Ee-noo? [sniffs] [calling weakly, voice wobbling] Ee-nooo?", 'Two questions. She looks up at the second one.'),
+        ("[calling out, long and loud, towards somebody far away] Ee-nooooo! [panting] [calling again, higher, afraid] EE-NOOOOO!", 'Long, held notes, the way you call somebody in from the far slope.'),
+        ("[screaming, frantic] EE-NOOO! [sob bursting out] [screaming louder, wailing] EE-NOOOOOO!", 'The first is for her mother. The second is because nobody came.')),
+    'lisuna_last_08': _loud(
+        ("[whispering, voice trembling] Ee-noo... neh-kee reh-moos. [shaky breath] [barely any voice] Tah Ow-lee-nye.", 'She asks for help the way you say it when you know there isn’t any.'),
+        ("[tearful, trying to speak clearly] Ee-noo, neh-kee REH-moos. [sniffs] [voice collapsing] Tah... Ow-lee-NYE.", 'She holds it together for the asking and can’t get the name out whole.'),
+        ("[shouting slowly, every word separate and loud] EE-noo! [gasps] Neh-kee! [gasps] REH-moos! [gasps] Tah! [gasps] Ow-lee-NYE!", 'A breath before each word, so it carries. She has thought about how far away they are.'),
+        ("[screaming as loud as she can, words tumbling out] EE-NOO! NEH-KEE REH-MOOS! [gasps] [voice breaking, sobbing, screaming] TAH OW-LEE-NYYYE!", 'All of it on one breath, and still every word is there.')),
+    'lisuna_last_09': _loud(
+        ("[crying under her breath, shaking] Mah-nah... [whispering, begging] mee-mee, Ow-lee-nye. [whispering, broken] Neh-kee teh mah noh-koo.", 'No anger in it. She would give anything.'),
+        ("[pleading, high voice, crying hard] Mah-nah. [gasps] Mee-mee, Ow-lee-NYE... [begging through sobs] neh-kee teh mah NOH-koo.", 'She bargains with her.'),
+        ("[growling through clenched teeth] Mah-nah! [shouting, hurt, betrayed] Mee-mee, Ow-lee-NYE! [shouting louder, voice cracking] Neh-kee teh mah NOH-koo!", 'It starts held in and gets away from her. She is angry with her.'),
+        ("[screaming, furious, crying] MAH-NAAAH! [sobbing hard, screaming] MEE-MEE, OW-LEE-NYYYE! [voice shredding] NEH-KEE TEH MAH NOH-KOOO!", 'Everything she has, at her and nobody else.')),
+    'lisuna_last_10': [
+        ('flat out from the first tap', None, 'Only ever a full scream. The whole breath at once.'),
+        ('you built up to it', "[trembling breath in] [low moan rising slowly into a full-voiced scream, voice cracking] Ee-noooOOOOOO! [choked, strangled gasp]", 'It begins as a moan and doesn’t stop going up. Her voice goes before the breath does.')],
+    # What the tapping did to her voice is still there afterwards: hoarse if she shouted, her own voice if she never got loud. The song has both already (16w to 19w).
+    'lisuna_last_11': [('after shouting, no voice left', None, 'Heard if you made her shout or scream.'),
+                       ('she never got loud, her own voice', "[quiet, trembling voice, holding back tears] Ee-noo... [small sob]", 'The voice is whole. It is only very small.', 'w')],
+    'lisuna_last_12': [('after shouting, hoarse', None, 'Heard if you made her shout or scream.'),
+                       ('she never got loud, her own voice', "[soft, shaky voice] Ow-lee-nye... [throat closing up, voice thinning] hehn-teel... [swallows hard]", 'Nothing wrong with her voice. The word still won’t end.', 'w')],
+    'lisuna_last_14': [('after shouting, hoarse', None, 'Heard if you made her shout or scream.'),
+                       ('she never got loud, her own voice', "[quiet, clear, bewildered voice] Neh noo-veel-thah. [long pause] See... [voice wobbling] mah-nah.", 'Clear, like something she has just worked out.', 'w')],
+    'lisuna_last_15': [('after shouting, hoarse', "[long, slow exhale] [hoarse, flat, numb voice] Neh teh-sah MAH aah-eel-thah.", 'Heard if you made her shout or scream.'),
+                       ('she never got loud, her own voice', "[quiet, clear, empty voice] Neh teh-sah MAH aah-eel-thah. [long, slow exhale]", 'No tears and no roughness. The breath comes after.', 'w')],
+    'lisuna_last_30': [('after shouting, hoarse', None, 'Heard if you made her shout or scream.'),
+                       ('she never got loud, her own voice', "[quiet, clear, puzzled voice] Nehn... [breath stops] thow-toh.", 'Plain surprise first. It lands on the second word.', 'w')],
+    'lisuna_last_31': [('after shouting, almost no voice', None, 'Heard if you made her shout or scream.'),
+                       ('she never got loud, her own voice', "[soft, warm voice, crumbling] See koh... [bursts into quiet tears] vahs-teel-thah.", 'It starts as tenderness and breaks.', 'w')]}
 M.wait = {k: 'Wait for this one until you have said yes to its words: it is the last line of the song.' for k in ('lisuna_last_19', 'lisuna_last_19w')}
 M.setup = [('Model', 'Eleven v4. ElevenLabs recommends it over v3. The same text works in v3.'),
            ('Stability', 'Low. Start near 30 for the screams and the crying, near 45 for the rest. Lower gives more emotion, and more takes you will throw away.'),
@@ -327,13 +370,18 @@ M.setup = [('Model', 'Eleven v4. ElevenLabs recommends it over v3. The same text
            ('Voice', 'The same voice each person already has in your other takes.'),
            ('Save as', 'MP3, 44.1 kHz, mono, under the name in the box.')]
 M.sounds = [
-    ('lisuna_last_run', 'Running on sand, out of breath', '[running, panting hard, frightened breaths] Hah... hah... hah... [gasps] hah... hah...'),
+    ('lisuna_last_run', 'Running on sand, out of breath · hard and fast', '[running, panting hard, frightened breaths] Hah... hah... hah... [gasps] hah... hah...'),
+    ('lisuna_last_runb', 'Running on sand · whimpering as she goes', '[running, breath jolting with every step, whimpering] Hah, ah, hah, ah... [whimpers] hah, ah...'),
+    ('lisuna_last_runc', 'Running on sand · a stitch, almost no air left', '[exhausted, wheezing, dragging breaths] Hahh... [coughs] hahh... [gulps air] hahh...'),
     ('lisuna_last_fall', 'She falls, and gets up again', '[sharp grunt as she falls] Uh! [gasps] [straining, frantic breaths] hah... hah...'),
-    ('lisuna_last_sob', 'Crying that she can’t stop', '[sobbing uncontrollably] Hah... ah... [gasping for air] ah... [sobs] ah...'),
+    ('lisuna_last_sob', 'Crying that she can’t stop · out loud', '[sobbing uncontrollably] Hah... ah... [gasping for air] ah... [sobs] ah...'),
+    ('lisuna_last_sobb', 'Crying that she can’t stop · a long, low moan', '[low, moaning, rocking sobs] Mmm... ohh... [shuddering breath in] mmm...'),
+    ('lisuna_last_sobc', 'Crying that she can’t stop · stuck, then the breath', '[choking, breath stuck in her throat] Hh... hh... [sudden, loud, gasping breath in] Hahh! [high, broken sobs] ah... ah... ah...'),
     ('lisuna_last_hush', 'Trying to stop', '[stifled sobs] Mm... [shaky breath in] hm... [slow, trembling exhale] hah...'),
-    ('lisuna_last_breath', 'Only breathing, about ten seconds', '[slow, hoarse, trembling breaths] Hah... [long pause] hah... [long pause] hah...'),
+    ('lisuna_last_breath', 'Only breathing, about ten seconds · hoarse', '[slow, hoarse, trembling breaths] Hah... [long pause] hah... [long pause] hah...'),
+    ('lisuna_last_breathb', 'Only breathing · through her nose, stuffed from crying', '[slow breathing through a blocked nose, sniffling] Hm... [sniffs] [long pause] hm... [shaky sigh] hah...'),
     ('ralena_last_gasp', 'Ralena, when she sees who it is', '[one sharp, horrified gasp] Hah!')]
-M.phone_sub = 'Voice lines for ElevenLabs. Finding Aulinai on the black beach.'
+M.phone_sub = 'Voice lines for ElevenLabs. Finding Aulinai on the black beach. How fast the player taps is how loud she is, so each cry has a whisper, a voice, a shout and a scream.'
 M.optional_title = 'the song with her whole voice'
 M.optional_note = 'For a player who never made her scream. Same tempo as the hoarse one.'
 M.keilan_notes = [
