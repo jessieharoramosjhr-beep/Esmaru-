@@ -574,8 +574,8 @@
 | [qa/mateo/night-fire.jpg](../../../qa/mateo/night-fire.jpg) | 180875 |
 | [qa/model-sheets/Lisuna-model-sheet.png](../../../qa/model-sheets/Lisuna-model-sheet.png) | 2483410 |
 | [qa/model-sheets/Mateo-model-sheet.png](../../../qa/model-sheets/Mateo-model-sheet.png) | 2412618 |
-| [qa/night-eyes/1-crawl.png](../../../qa/night-eyes/1-crawl.png) | 772967 |
-| [qa/night-eyes/2-called.png](../../../qa/night-eyes/2-called.png) | 777754 |
+| [qa/night-eyes/1-crawl.png](../../../qa/night-eyes/1-crawl.png) | 332908 |
+| [qa/night-eyes/2-called.png](../../../qa/night-eyes/2-called.png) | 412001 |
 | [qa/night-eyes/3-caught.png](../../../qa/night-eyes/3-caught.png) | 684764 |
 | [qa/night-eyes/4-trees-sitting-up.png](../../../qa/night-eyes/4-trees-sitting-up.png) | 539242 |
 | [qa/night-eyes/5-twig.png](../../../qa/night-eyes/5-twig.png) | 647406 |
@@ -860,7 +860,7 @@
 | [qa/true-light/2-the-fire.jpg](../../../qa/true-light/2-the-fire.jpg) | 91022 |
 | [qa/true-light/3-the-fire-in-fog.jpg](../../../qa/true-light/3-the-fire-in-fog.jpg) | 54440 |
 | [qa/true-light/4-night.jpg](../../../qa/true-light/4-night.jpg) | 77728 |
-| [qa/true-light/5-under-the-trees.jpg](../../../qa/true-light/5-under-the-trees.jpg) | 182536 |
+| [qa/true-light/5-under-the-trees.jpg](../../../qa/true-light/5-under-the-trees.jpg) | 205230 |
 | [qa/true-light/6-into-the-sun.jpg](../../../qa/true-light/6-into-the-sun.jpg) | 120362 |
 | [qa/true-light/look-land-dawn.jpg](../../../qa/true-light/look-land-dawn.jpg) | 131972 |
 | [qa/true-light/look-land-evening.jpg](../../../qa/true-light/look-land-evening.jpg) | 180225 |

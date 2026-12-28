@@ -192,3 +192,5 @@ The live tool placed Mateo, Lisuna and Mira Vale in the same frame. They use the
 **2026-12-28 05:58 UTC** · gameplay/light-53 from 642a037 · Build, shader and group shots done. Mesa run after a SwiftShader timeout. Passed skin, fire, fog, sun, eye. Unsuccessful shade, lisuna-night, night-eyes. Running story since 05:57:50 UTC. Next, eagle-eye.
 
 **2026-12-28 06:01 UTC** · gameplay/light-53 from 8116f14 · Build, shader and group shots done. Mesa run after a SwiftShader timeout. Passed skin, fire, fog, sun, eye. Unsuccessful shade, lisuna-night, night-eyes. Running story since 05:57:50 UTC. Next, eagle-eye.
+
+**2026-12-28 06:03 UTC** · gameplay/light-53 from 76a4ccb · Eye passed, 1.25 sun to 1.49 in shade, max step 0.010. Lisuna-night stopped at line 190 on an empty caption. Night-eyes passed crawl and call, timed out on caught glide at line 148. Story in progress, then eagle-eye.
