@@ -1,0 +1,45 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   THE WAY HOME IS LIVE",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Music-Brief.pdf": {
+   "title": "Two Taps stays; the cello is parked",
+   "sections": [
+    [
+     "The decision",
+     "Asked on 28 December 2026 which of two songs the scene should have, Jessie said: “Let’s just keep the codex one until we can fix this one.” The Codex one is Two Taps. It is in the game from 1.14.35."
+    ],
+    [
+     "The cello song",
+     "Its third version, with real bow strokes: “It still sounds really electonric and bad tbh.” It is parked. Its recordings are out of the game and kept on the branch music/last-line-57."
+    ],
+    [
+     "What that teaches",
+     "All three versions were put together by a script, one recorded note after another. Better strokes and rooms did not change what is heard, and the measurements called it lifelike when it was not. The next song for this scene is a performance: somebody playing or singing it through, recorded."
+    ],
+    [
+     "When it plays",
+     "As before: once, the first time Lisuna walks inland off that beach. The beach, the wall, the stones and Asha have no music."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "The way home is live, with Two Taps",
+   "sections": [
+    [
+     "What is live",
+     "The second half of The Last Line, in 1.14.35: taking Aulinai home, the wall, the stones, Asha, and Lisuna’s lost voice that evening. Handoff: docs/HANDOFF-LIVE.md, rules: docs/GOING-HOME.md."
+    ],
+    [
+     "The song",
+     "Two Taps, Jessie’s choice of 28 December 2026. The cello’s recordings are out of game/audio/music/lastline; the code that can play them is off (goingHome16.cello)."
+    ],
+    [
+     "Still waiting",
+     "Seven short lines for the evening without a voice are captions until Jessie has read and recorded them. Nobody has listened to Two Taps inside the scene on a phone."
+    ]
+   ]
+  }
+ }
+}
