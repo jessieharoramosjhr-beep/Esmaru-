@@ -421,9 +421,10 @@ HH.shots16 = (() => {
       if (CUR.kind !== BEHIND) { const R = ride(BEHIND, 2.5); if (R) { cutTo(R, 'over'); return; } }
     }
     if (!due && g >= 0 && D.t > 12 && !W.run && ready && quiet() && left() > 14 && NXT.kind === HELD && check(NXT)) { cutTo(NXT, 'breath'); return; }
-    /* at a run, her side and her front too (Jessie's sheet, 27 Dec: at a run only the shot behind her was used): after five seconds behind her, a shot
-       that holds two and a half seconds at her pace; at the end of its track back behind her (above). Not on the chase: Aulinai stays in the picture */
-    if (W.run && CUR.kind === BEHIND && D.t > 5 && !plan.one && !plan.chase && left() / W.pace > 5 && quiet()) { const R = ride(BESIDE, 2.5) || ride(AHEAD, 2.5); if (R && differs(P.x, P.z, R.x, R.z, R.fov)) { cutTo(R, 'run'); return; } }
+    /* at a run, her side too (Jessie's sheet, 27 Dec: at a run only the shot behind her was used): after five seconds behind her, a side shot that
+       holds two and a half seconds at her pace; at the end of its track back behind her (above). Not the front: at 4 to 6 m/s she ran into that lens in
+       two seconds and her face filled the picture (home, 28 Dec). Not on the chase: Aulinai stays in the picture */
+    if (W.run && CUR.kind === BEHIND && D.t > 5 && !plan.one && !plan.chase && left() / W.pace > 5 && quiet()) { const R = ride(BESIDE, 2.5); if (R && differs(P.x, P.z, R.x, R.z, R.fov)) { cutTo(R, 'run'); return; } }
     if (!due || D.t < 5 || !quiet() || left() < 10 && !(plan.loop && CUR.kind !== BEHIND)) return;
     if (c[1] === EYES) { D.cue = next; cutTo(eyes(), 'cue'); return; }
     if (c[1] === CUR.kind && rig(CUR.kind)) { D.cue = next; return; }
