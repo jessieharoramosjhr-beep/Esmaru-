@@ -81,27 +81,28 @@ Much of the coverage is from April 2022, before release. **[G]** marks our own r
 | Traits for nine characters | One person, Lisuna, so the traits are hers. Three settings each, the middle one a mix |
 | A clumsy character fails and the film goes on | Not here yet: several failures in her act stop at "Mission failed". So her traits cover choices, not skill, until a failure leads somewhere |
 | Everyone Lives, Everyone Dies | Doesn't fit: her act turns on what she tells and who she trusts |
-| All choices removed | The main complaint. **Watch, but you choose** comes first |
-| Opens after one finish | Open question (section 7) |
+| All choices removed | The main complaint. **Watch, but you choose** comes first (decided) |
+| Opens after one finish | Only "Just watch" waits for one playthrough (decided) |
 
 ## 5. The concept [G]
 
-Everything here is a proposal. Jessie, 28 Dec: "I just want you to start planning the concept, I don't want you necessarily
+Section 7 is decided. The rest here is a proposal. Jessie, 28 Dec: "I just want you to start planning the concept, I don't want you necessarily
 to start working on it yet."
 
 **What it is.** Lisuna's act, from the birthday supper to the third night, playing itself as a film. Not the open island and not
 Mateo's game: gathering, building and surviving don't make a film.
 
 **Two ways to watch**
-1. **Watch, but you choose.** She walks, hides and fights by herself. The film waits at each decision, as plain words in the
+1. **Watch, but you choose.** Built first, and open from the start. She walks, hides and fights by herself. The film waits at each decision, as plain words in the
    bottom right corner.
-2. **Just watch.** You set who she is first, and she decides from that.
+2. **Just watch.** Opens after the act has been played once. You set who she is first, and she decides from that.
 
-**Who she is.** Three questions before it starts, or "Surprise me". Each one answers choices that are already in the act:
+**Who she is.** Three questions before "Just watch" starts, or "Surprise me". They must not give the story away, so the first is
+reworded: "Does she tell, or keep it?" says there is a secret. The wording below is a draft until every choice is listed. Each one answers choices that are already in the act:
 
 | Question | Choices it answers today |
 |---|---|
-| Does she tell, or keep it? | Telling Ralena about Aulinai, warning the households, the fold kept or told |
+| Is she open, or guarded? | Telling Ralena about Aulinai, warning the households, the fold kept or told |
 | Does she reach out, or hold back? | Bread for Aulinai, knocking on the bark, shielding the flame or pinching it out |
 | Who does she lean on? | The cord to Mother or on her own wrist, Ivo sent to the houses or asked to stay |
 
@@ -126,7 +127,7 @@ Each has three settings, as in The Quarry: one way, the other, or a mix. Choices
 - The film never holds anything the game doesn't have.
 
 **What it can lose.** Moments built on the player's own hands are weaker when watched, above all offering the arm at the
-bite. In "Watch, but you choose", that hold could stay in the player's hand.
+bite. So in "Watch, but you choose" the player still holds the button. Only in "Just watch" does she do it alone (decided).
 
 **What it is also good for.** People who can't use a controller, and Jessie looking over the whole act without playing it.
 
@@ -137,8 +138,9 @@ player steers bend by bend and is not good enough to film. The route code says n
 
 ## 6. Order, once Jessie says to build [G]
 
-1. After **LIGHT** and the fights: a film has nothing to do but be looked at.
-2. List every choice in the act, with the rule that answers it.
+1. After **LIGHT** and the fights: a film has nothing to do but be looked at. Suggested to Jessie on 28 Dec, before the film too:
+   failures in her act that lead somewhere instead of stopping at "Mission failed". It helps the normal game either way.
+2. List every choice in the act, with the rule that answers it. Then check that the three questions cover them.
 3. One chapter as a test: "A Light to Come Home To", two walks with planned shots and no fight. Jessie watches it and
    decides whether to go on.
 4. The settings: walk by itself, scenes that go on by themselves, the holds and hands.
@@ -146,9 +148,17 @@ player steers bend by bend and is not good enough to film. The route code says n
 6. The crawl, the ambush and the Pale One.
 7. "Just watch", with the three questions.
 
-## 7. Questions for Jessie
+## 7. Decided
 
-1. Which comes first: "Watch, but you choose", or "Just watch"?
-2. Open from the start, or only after the act has been played once? The Quarry locks it.
-3. Are the three questions about Lisuna the right ones?
-4. Does the arm at the bite stay in the player's hand?
+Jessie, 28 Dec, to the four answers Claude suggested: "I agree with all four, add them to the plan".
+
+1. **"Watch, but you choose" comes first.** Without the choices it is only a long cutscene.
+2. **It is open from the start.** Locking it would shut out people who can't use a controller. "Just watch" opens after one
+   playthrough.
+3. **The three questions about Lisuna stay, reworded** so they give nothing away. Every choice in the act is listed first, to
+   check that three are enough.
+4. **The player still holds the button when she offers her arm at the bite.** Only in "Just watch" does she do it alone.
+   - [G] Still open: this clashes a little with 2, for somebody who can't hold a button. Proposed: the hold is on by default, and the
+     setting that does holds for you (section 6, step 4) covers it.
+
+Agreeing to these is not a go-ahead to build: that still waits for Jessie's word.

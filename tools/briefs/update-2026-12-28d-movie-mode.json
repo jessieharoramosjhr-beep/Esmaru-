@@ -6,12 +6,30 @@
   "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
    "title": "Movie mode: a concept",
    "sections": [
-    ["Where it stands", "An idea of Jessie’s, 28 December 2026: “I just want you to start planning the concept, I don't want you necessarily to start working on it yet.” Nothing is built and nothing here is decided. The page below this one is still the current direction."],
-    ["What it is", "Lisuna’s act, from the birthday supper to the third night, playing itself as a film, live in the game. Not the open island and not Mateo’s game. The model is the movie mode of The Quarry (Supermassive Games, 2022)."],
-    ["Watch, but you choose", "She walks, hides and fights by herself. The film waits at each decision, as plain words in the bottom right corner. The main complaint about The Quarry’s mode is that it takes the choices away, so this one is proposed first."],
-    ["Just watch", "Three questions before it starts: does she tell or keep it, does she reach out or hold back, who does she lean on. She decides from those."],
-    ["The controller", "Proposed: pause, go back a chapter, and take over, where one press puts you in her place from that moment."],
-    ["What is missing", "Natural walking, staging and shots for the fights, shorter free afternoons, and a rule for every choice. Research, sources and questions: docs/MOVIE-MODE.md."]
+    [
+     "Where it stands",
+     "An idea of Jessie’s, 28 December 2026: “I just want you to start planning the concept, I don't want you necessarily to start working on it yet.” Nothing is built. The two ways to watch and the arm at the bite are decided; the rest is a proposal. The page below this one is still the current direction."
+    ],
+    [
+     "What it is",
+     "Lisuna’s act, from the birthday supper to the third night, playing itself as a film, live in the game. Not the open island and not Mateo’s game. The model is the movie mode of The Quarry (Supermassive Games, 2022)."
+    ],
+    [
+     "Watch, but you choose",
+     "Built first, and open from the start. She walks, hides and fights by herself. The film waits at each decision, as plain words in the bottom right corner. When she offers her arm at the bite, the player still holds the button."
+    ],
+    [
+     "Just watch",
+     "Opens after the act has been played once. Three questions first, worded so they give nothing away: is she open or guarded, does she reach out or hold back, who does she lean on. The wording is a draft. She decides from those, and offers her arm by herself."
+    ],
+    [
+     "The controller",
+     "Proposed: pause, go back a chapter, and take over, where one press puts you in her place from that moment."
+    ],
+    [
+     "What is missing",
+     "Natural walking, staging and shots for the fights, shorter free afternoons, and a list of every choice in the act with a rule for each. Research, sources and decisions: docs/MOVIE-MODE.md."
+    ]
    ]
   }
  }
