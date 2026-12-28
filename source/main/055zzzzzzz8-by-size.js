@@ -26,6 +26,10 @@ HH.bySize16 = (() => {
     hand: .0022,     // knuckles and creases of the hands
     fine: .0030,     // single lashes and brow hairs
     cloth: .0016,    // the finest sheet of a skirt or cloak
-    stems: .0050     // every rush of a rush skirt; above it fewer and wider ones
+    stems: .0050,    // every rush of a rush skirt; above it fewer and wider ones
+    /* how hanging cloth is worked out (055zzz7c), the same whether in a scene or not */
+    sim: .010,       // three rounds a step; above it two, as for everybody but the four nearest. Somebody stands 170 points tall there
+    turns: .020,     // in every picture; above it in every second one, and carried along in between
+    lies: .045       // above it, it hangs as it was cut and goes with the bones: somebody is under 40 points tall
   };
 })();
