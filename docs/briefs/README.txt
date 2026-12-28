@@ -215,3 +215,7 @@ they're saying."). Game Bible, Gameplay and Controller, Reference Art, Developme
 
 27 December update · The languages, second pass: the dictionaries read every word list in the game, and what people already say is checked. The Language Brief and the
 Development Notes open with it (tools/briefs/update-2026-12-27k-languages-game-words.json; docs/LANGUAGE-CHECKERS.md, pictures in qa/tongues-book).
+
+28 December update, Finding Aulinai (tools/briefs/update-2026-12-28e-finding-aulinai.json). Five briefs open with a page
+on the signs that lead to her, the Eagle Eye in free play, the recorded voices, how the beach sounds and that no music
+plays there for now: Bible, Gameplay and Controller, Music, Reference Art and Development Notes. The others are untouched.

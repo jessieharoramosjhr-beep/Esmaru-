@@ -1,6 +1,7 @@
 # Finding Aulinai dead on the shore. A script to discuss, 25 December 2026: Jessie's answers to eleven questions are marked [S], what is proposed is marked [P].
 # What is in the game today is the short scene `strand` in source/main/055zzzc-lisuna-days.js: this replaces it once Jessie says yes.
 M.unbuilt = True
+M.all_in = 'all recorded by Jessie (62 files, 28 December 2026); 45 can be heard in the game, 17 wait for parts that are not built'
 M.title = 'The Last Line'
 M.folder = 'lisuna/open/the-last-line'
 M.sub = 'Lisuna, from the second day, optional. If she goes back to the first strand and finds Aulinai. Playable screenplay, shot sequence and voice lines for Lisuna, Asha, Oren, Dara, Ralena and two from the village'
@@ -85,10 +86,10 @@ lisuna_last_25 | Lisuna | Tesa. Ma kosvu. | Here. Hold on. | to herself, hands b
 # ---------------- at the houses ----------------
 M.L('''
 lisuna_last_26 | Lisuna | Inu. | Mom. | barely a whisper | If she carried her home alone. An hour ago she screamed this word and nobody came. Now her mother is four steps away and it hardly comes out. | Mother. | barely a whisper
-neighbour_last_01 | Keilan neighbour | Ta nuvetan aatha. Tamoki ma hoka. | She’s one of the Pale. Don’t bring her to the houses. | frightened, not shouting, one hand on a child | Ashamed of saying it before it is out. | She is Pale. Do not carry to the houses. | frightened, low | say=frightened, low
-neighbour_last_02 | Keilan neighbour | Himal nasin aatha. | Himal is for our own. | quieter, to the ground | Not cruel. He has people up there. | The grave is ours. | quiet, ashamed
+neighbour_last_01 | Keilan neighbour | Ta nuvetan aatha. Tamoki ma hoka. | She’s one of the Pale. Don’t bring her to the houses. | frightened, not shouting, one hand on a child | Ashamed of saying it before it is out. | She is Pale. Do not carry to the houses. | frightened, low | say=frightened, low; folder=neighbour
+neighbour_last_02 | Keilan neighbour | Himal nasin aatha. | Himal is for our own. | quieter, to the ground | Not cruel. He has people up there. | The grave is ours. | quiet, ashamed | folder=neighbour
 lisuna_last_27 | Lisuna | Tan esen Aulinai aatha. | Her name is Aulinai. | hoarse, not loud, and it stops everybody | She has no voice left to argue with. This is the whole argument. | Her name is Aulinai. | hoarse, level | say=hoarse, level
-elder_last_01 | Keilan elder | Nuvetan henta kei, ta ma nuvonka. | When the Pale die, they don’t come back. | certain, kind | [S Jessie] The dead can’t rise and can’t catch it. She says it to the frightened one, not to Lisuna. | If a Pale dies, she will not come home. | certain, kind
+elder_last_01 | Keilan elder | Nuvetan henta kei, ta ma nuvonka. | When the Pale die, they don’t come back. | certain, kind | [S Jessie] The dead can’t rise and can’t catch it. She says it to the frightened one, not to Lisuna. | If a Pale dies, she will not come home. | certain, kind | folder=elder
 oren_last_01 | Oren | Ne tesen hokontha. | I’ll carry the stones. | low, quick, before he can think better of it | If you kept his secret. He looks at the ground, and Dara looks at him. | I will carry stones. | low, quick | say=low, quick
 asha_last_01 | Asha | Ne taki laume hetiltha. Ta nen aailtha. | I taught her to sing. She was mine too. | no music in it, stepping over the wall | If you walked her home the long way. | I taught her song. She was mine. | plain, moving | say=flat, plain
 dara_last_01 | Dara | Ta nerethu nasin aailtha. | She was ours first. | dry, tired, final | If you told Dara the truth. She has had enough of ledgers. | She was always ours. | dry, final
@@ -375,9 +376,9 @@ M.readme = '''## Status
 
 A draft for Jessie, 25 December 2026: "I want you to work on a script for a side quest, for if you find aluinai dead on the shore", "I want when lisuan finds alunai dead to be super emotional, she runs over there screaming and breaks down".
 
-**In the game to try** (`source/main/055zzzzzze-last-line.js`): she sees somebody lying there, runs on a light push of the stick, falls once, and is on her knees with her hands on her; A tapped to scream, louder the faster you tap; who hears (her mother, the boat, or nobody); then everything on the sand, acted and not narrated (`055zzzzzzk-last-line-acted.js`): her mother holding her until she stops, the eyes, the boot prints, the braid lifted into the light, the two taps, the song to its last line, the strip of red wool; covering her face with a stone on every corner, or sitting with her. The older parts stay: the two knots, Ralena moving her name, Mateo finding what she was covered with.
+**In the game to try** (`source/main/055zzzzzze-last-line.js`): the signs that lead down to her in Lisuna's free time (gulls, one line of bare feet, the cord on a rock; the Eagle Eye picks them out, `docs/FOLLOWING-HER.md`), and the mission begins only when she sees her; she sees somebody lying there, runs on a light push of the stick, falls once, and is on her knees with her hands on her; A tapped to scream, louder the faster you tap; who hears (her mother, the boat, or nobody); then everything on the sand, acted and not narrated (`055zzzzzzk-last-line-acted.js`): her mother holding her until she stops, the eyes, the boot prints, the braid lifted into the light, the two taps, the song to its last line, the strip of red wool; covering her face with a stone on every corner, or sitting with her. The older parts stay: the two knots, Ralena moving her name, Mateo finding what she was covered with.
 
-**Not built:** the signs that lead her there, carrying her home, burying her on the shore, telling the others and the argument about her mark, Asha finishing or breaking the promise, the clue on Gil's sleeve. Sixteen of the 62 recordings are in the game (28 December): 01 to 04 and every loudness of 05, 06 and 07. 01 waits for the knot she finds on the way down. Where a line has no recording yet, an older one of hers stands in.
+**Not built:** carrying her home, burying her on the shore, telling the others and the argument about her mark, Asha finishing or breaking the promise, the clue on Gil's sleeve. All 62 recordings are in the game's files (28 December) and 45 of them can be heard. Seventeen wait for the parts that are not built: Lisuna 22, 23 and 25 to 29, and the ten the others say. The beach sounds like a beach, and her cries come back off that island's own cliffs (`docs/OPEN-AIR-SOUND.md`).
 
 ## What Jessie decided (25 December 2026)
 

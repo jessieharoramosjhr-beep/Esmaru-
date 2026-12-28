@@ -258,7 +258,7 @@ def word_file(M, path, shots):
         if l['keilan']: r.add_break(); p.add_run(bare(l['keilan']))
         r = p.add_run(); r.italic = True; r.font.size = Pt(11); r.add_break(); r.add_text(l['english'])
         r = p.add_run(); r.font.size = Pt(9); r.add_break()
-        r.add_text(f"Voice: {l['id']}.mp3" + (', recorded' if l['recorded'] else ', optional' if l['optional'] else ', to record'))
+        r.add_text(f"Voice: {l['id']}.mp3" + (', recorded' if l['recorded'] or M.all_in else ', optional' if l['optional'] else ', to record'))
     part('PART II — GAMEPLAY DIRECTION')
     n = M.sec + 1; P('h', f'{n}. What the player experiences'); P('p', M.experience)
     table(D, T0, [1224, 4464, 3671], [['Beat', 'What the player perceives', 'Player control']] + M.beats)
@@ -409,7 +409,7 @@ def markdown(M, out, doc, phone):
     open(out + '/dialogue.md', 'w', encoding='utf8').write('\n'.join(d) + '\n')
     need = sum(len(ls) for _, _, ls in gs if ls[0]['optional'] is False); opt = sum(l['optional'] and not l['recorded'] for l in M.lines.values())
     r = [f'# {M.title}', '', f'[Word script]({doc}) · [ElevenLabs lines, laid out for a phone]({phone}) · [Dialogue and voice sheet](dialogue.md) · [ElevenLabs lines](elevenlabs.md)', '', M.status, '',
-         f"**Voices:** {need} to record" + (f', {opt} optional' if opt else '') + (f', {len(done)} already recorded' if done else '') + '.', '', M.readme.strip(), '',
+         f"**Voices:** " + (M.all_in or f'{need} to record') + (f', {opt} optional' if opt else '') + (f', {len(done)} already recorded' if done else '') + '.', '', M.readme.strip(), '',
          'Made with `python3 tools/scripts/voice_script.py ' + M.name + '`. Change the mission file in `tools/scripts/missions/`, not these pages.', '']
     open(out + '/README.md', 'w', encoding='utf8').write('\n'.join(r))
     return need, opt, len(done)
@@ -417,6 +417,7 @@ def markdown(M, out, doc, phone):
 
 def main():
     name = sys.argv[1]; M = Mission(); M.name = name; M.how = []; M.tongue_notes = {}; M.frames = []; M.optional_title = 'her thoughts'; M.optional_note = ''
+    M.all_in = ''  # every recording has come in: what the README says instead of a count. The sheets stay as they are, for a line somebody wants to do again
     M.unbuilt = False  # a script written before the mission is made: the English is not in the game yet
     exec(compile(open(f'{HERE}/missions/{name}.py', encoding='utf8').read(), name, 'exec'), {'M': M})
     acted(M)
