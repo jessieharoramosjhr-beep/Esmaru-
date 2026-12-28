@@ -21,7 +21,7 @@
 | [game/soundtrack/hearth-sisters-voices.js](../../../game/soundtrack/hearth-sisters-voices.js) | 2927 |
 | [game/soundtrack/hearth-sisters.js](../../../game/soundtrack/hearth-sisters.js) | 8600 |
 | [game/soundtrack/hearth-soft-instruments.js](../../../game/soundtrack/hearth-soft-instruments.js) | 5505 |
-| [game/soundtrack/hearth-soundscape.js](../../../game/soundtrack/hearth-soundscape.js) | 59514 |
+| [game/soundtrack/hearth-soundscape.js](../../../game/soundtrack/hearth-soundscape.js) | 61694 |
 | [game/soundtrack/listen.html](../../../game/soundtrack/listen.html) | 9023 |
 | [game/soundtrack/recorded-manifest.js](../../../game/soundtrack/recorded-manifest.js) | 58959 |
 | [game/soundtrack/research.html](../../../game/soundtrack/research.html) | 39432 |

@@ -144,7 +144,7 @@ HH.acted16 = (() => {
 
   /* ---------- every picture: after the scene has put its people down ---------- */
   function apply(cast, act, watched) {
-    if (!E.on) return; if (act && act.camera && !E.lens) { const c = act.camera; E.mark('past', c.x + Math.cos(c.yaw) * 1.1, c.y - .15, c.z - Math.sin(c.yaw) * 1.1); } try { if (E.lens && act && act.camera && !watched) shoot(act.camera); } catch (e) { bad(e, 'lens'); E.lens = ''; }  const now = performance.now(), dt = Math.min(.18, last ? (now - last) / 1000 : .016); if (now - last < 1) return; last = now; if (!E.row && !busy()) return;
+    if (!E.on) return; if (act && act.camera && !E.lens) { const c = act.camera; E.mark('past', c.x + Math.cos(c.yaw) * 1.1, c.y - .15, c.z - Math.sin(c.yaw) * 1.1); } try { if (E.lens && act && act.camera && !watched && shoot(act.camera)) for (let i = 0; i < cast.length; i++) if (cast[i].eyes16) cast[i].eyes16 = false;   /* seen from outside she has a head: the scene had drawn her for her own eyes */ } catch (e) { bad(e, 'lens'); E.lens = ''; }  const now = performance.now(), dt = Math.min(.18, last ? (now - last) / 1000 : .016); if (now - last < 1) return; last = now; if (!E.row && !busy()) return;
     try { step(cast, E.dt ?? dt); } catch (e) { bad(e, 'apply'); E.row = null; }
   }
   const busy = () => { for (const b of by.values()) { if (b.lk > .01) return true; for (const h of b.h) if (h.k > .01) return true; for (const n of VAL) if (Math.abs(b.v[n].b) > .002) return true; for (const n of FACEV) if (b.f[n].k > .01) return true; } return false; };
@@ -187,7 +187,7 @@ HH.acted16 = (() => {
           const w = (two ? r * .5 - Math.abs(a) * .35 - line - near * .06 : r - Math.abs(a) * .25 + see * .5 - crowd(x, y, z, X, Y, Z, LEAD(n))) - (i ? .04 : 0) + leaves(x, y, z, X, Y, Z); if (w > best) { best = w; camA = a; camD = q; camOk = true; } } }
       if (!camOk) E.lensNo = (E.lensNo || 0) + 1; }
     if (!camOk) return; const c = Math.cos(camA), k = Math.sin(camA), x = X + (dx * c + dz * k) * d * camD, y = Y + dy * d * camD, z = Z + (dz * c - dx * k) * d * camD;
-    /* a little under it: the words have the bottom of the picture */ const ax = X, ay = /both$/.test(n) ? Y + .05 : Y - d * .10, az = Z;   /* of two people standing, their heads are in it (they were cut off at the eyes, 27 Dec) */ cam.x = x; cam.y = y; cam.z = z; cam.yaw = c117Yaw(ax - x, az - z); cam.pitch = Math.atan2(ay - y, Math.hypot(ax - x, az - z));
+    /* a little under it: the words have the bottom of the picture */ const ax = X, ay = /both$/.test(n) ? Y + .05 : Y - d * .10, az = Z;   /* of two people standing, their heads are in it (they were cut off at the eyes, 27 Dec) */ cam.x = x; cam.y = y; cam.z = z; cam.yaw = c117Yaw(ax - x, az - z); cam.pitch = Math.atan2(ay - y, Math.hypot(ax - x, az - z)); return true;
   }
   const LEAD = n => { const p = part(n); return p[0] ? full(p[0]) : 'Lisuna'; };
   /* how much too far the place V is for this arm: from the shoulder, along an arm that is nearly straight */

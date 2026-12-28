@@ -132,6 +132,7 @@ Copy this line into the claims table and replace the fields.
 
 | ID | Completed UTC | Result and evidence |
 |---|---|---|
+| 69 | 2026-12-28 17:24 | Live on main in 1.14.33 · **She can leave the supper table, and she has a head** (Jessie, 28 Dec, with a recording: "it won't let move", "lisunas head won't show above her shoulders"): the last page's lens was never let go when the walk began, and it looked from outside at a body drawn for her own eyes · the angles are the same · `tests/first-steps.cjs`, from the title with no test flag, all pass · [Handoff](HANDOFF-LIVE.md) |
 | 18, 19 | 2026-12-27 14:08 | Live on main in 1.14.14 to 1.14.18 · **Swimming and water** (strokes, treading, diving, wading, swimmer and tide agree) · **the Pale and fights** (punches, kicks, the knife, kneeling for remains and the cure, everybody uses the fight animations, a blow sends a person back one step) · `tests/blows.cjs`, `tests/gil.cjs` · [Handoff][move] §7 · small leftovers stay under Planned work, unclaimed |
 | 43 | 2026-12-27 23:55 | Live on main in 1.14.15 · **Aulinai's Pale movement:** her night and days poses carry `pale` and get the tremor, the late-caught lurch and the start at sudden things (`055zzzzzzd-pale-body.js`) |
 | 02 | 2026-12-28 05:18 | Live on main in 1.14.14 and 1.14.24 · **Walk, run and idle** ([movement handoff][move] §§2–3), the old man's tunic shelf, the boot heel through a long dress · Lina Fen standing too low was not reproduced: asked under 12 |
