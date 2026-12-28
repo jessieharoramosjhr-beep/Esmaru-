@@ -95,5 +95,5 @@ Jessie: "Fix ralenas hand". In The Last Line Ralena closes Aulinai's eyes. On so
 - **[G]** So a hand is laid on something from above. When the back is flat and the shoulder is level with the face, the face is out to the side and slightly behind the arm, and there is no natural way there.
 - **Cause:** she always bent by 1.30 rad. On island 4242 the sand under her was 24 cm lower than under Aulinai, so her shoulder ended 7 cm over the face, 14 cm short. On level sand it ended 30 cm over it, and the palm was still 4 cm off.
 - **Measured, seven bends on each of two islands:** the palm is within 1.5 cm when the shoulder ends 31 to 49 cm above the head bone.
-- **Now:** `bend()` in `source/main/055zzzzzzk-last-line-acted.js` works the bend out from the ground, so the shoulder ends 37 cm over the face. When bending less is not enough she comes up off her heels (`mup`).
+- **Now:** `bend()` in `source/main/055zzzzzzk-last-line-acted.js` works the bend out from the ground, so the shoulder ends 37 cm over the face. When bending less is not enough she comes up off her heels (`mup`).  Her other hand rests higher on her thigh the straighter her back is, and where the sand is much higher under her she kneels nearer (`mclose`).
 - **Gap:** no source was found for how far a kneeling person of 50 bends to reach the ground; the numbers are measured on the game's own body.

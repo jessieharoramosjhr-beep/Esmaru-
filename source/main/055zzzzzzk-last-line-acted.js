@@ -18,7 +18,7 @@
   const LATER = [], later = (t, fn) => LATER.push({ t, fn }), flush = () => { while (LATER.length) LATER.shift().fn(); };
   /* ---------- the slow numbers: each goes where it is sent and gets there softly ---------- */
   const G = {}, slow = (n, v) => { G[n] = { a: v, b: v, to: v, s: 1 }; }, to = (n, v, s) => { G[n].to = v; G[n].s = s || 1; }, g = n => G[n].b;
-  const START = { lean: -.62, nod: -.18, turn: 0, tip: 0, mdown: 0, mlean: -.30, mnod: -.10, mtip: 0, fight: 0, lids: 0, bring: 0, fist: 1, hush: 0, low: 1, head: 0, face: 1, sway: 0, brow: .48, knit: 1, down: -.62, cry: 1, clench: 0, lid: .16, wide: 0, mlid: .22, mlook: -.5, near: 0, mup: 0, laid: 0 };
+  const START = { lean: -.62, nod: -.18, turn: 0, tip: 0, mdown: 0, mlean: -.30, mnod: -.10, mtip: 0, fight: 0, lids: 0, bring: 0, fist: 1, hush: 0, low: 1, head: 0, face: 1, sway: 0, brow: .48, knit: 1, down: -.62, cry: 1, clench: 0, lid: .16, wide: 0, mlid: .22, mlook: -.5, near: 0, mup: 0, mclose: 0, laid: 0 };
   /* ---------- the hands. Each has a place it is at or on its way to ---------- */
   const mk = (w, s) => ({ w, s, at: '', was: new Float64Array(3), p: new Float64Array(3), u: 1, sec: 1, k: 0, kt: 0, arc: .05, o: { roll: 0, out: 0, wrist: .1 }, fr: 'rest', ft: 'rest', fu: 1 });
   const H = { l: mk('me', 0), r: mk('me', 1), ml: mk('mum', 0), mr: mk('mum', 1) }, V = new Float64Array(3), Q = new Float64Array(3);
@@ -51,7 +51,7 @@
       /* her mother's: across the front of her, each hand to the other side */
       case 'roundR': if (!m) return false; on(m, 1, h.s ? -.03 : .03, .02, -.150); o.roll = .5; o.out = .9; o.wrist = -.1; return true;   /* across the front, the elbow out round her */
       case 'roundL': if (!m) return false; on(m, 1, h.s ? -.05 : .05, -.10, -.150); o.roll = .5; o.out = .9; o.wrist = -.1; return true;   /* the other one under it */
-      case 'mlap': if (!b) return false; on(b, h.s ? 9 : 7, 0, -.22, -.075); o.roll = 1.0; o.wrist = -.15; return true;
+      case 'mlap': if (!b) return false; on(b, h.s ? 9 : 7, 0, -.22 + .13 * cl(1.1 + g('mlean') + g('mup') * 2, 0, 1), -.075); /* the straighter her back, the higher up her thigh it lies */ o.roll = 1.0; o.wrist = -.15; return true;
       case 'head': if (!m) return false; on(m, 2, 0, .12, .10); o.roll = .3; o.out = .4; o.wrist = -.2; return true;
       case 'open': if (!m) return false; on(m, 1, h.s ? .30 : -.30, .05, -.02); o.roll = .2; o.out = .3; return true;
       case 'edgeL': case 'edgeR': { const q = cloth(), s = h.at === 'edgeR' ? 1 : -1, c = Math.cos(K.yaw), i = Math.sin(K.yaw); V[0] = q.x + c * s * .19 + n * .10; V[1] = q.y + .05; V[2] = q.z - i * s * .19 + z * .10; o.roll = .7; o.out = .2; return true; }
@@ -71,13 +71,13 @@
   }
 
   /* ---------- where her mother kneels, and how far she bends there ---------- */
-  const MP = { x: 0, z: 0 }; function mumAt(down, by) { const d = .92 - .70 * down - .38 * by, e = side() * (.10 + .10 * (1 - down) + .27 * by); MP.x = K.x + nx() * d + Math.cos(K.yaw) * e; MP.z = K.z + nz() * d - Math.sin(K.yaw) * e; return MP; }
+  const MP = { x: 0, z: 0 }; function mumAt(down, by) { const d = .92 - .70 * down - .38 * by, e = side() * (.10 + .10 * (1 - down) + (.27 - g('mclose')) * by); MP.x = K.x + nx() * d + Math.cos(K.yaw) * e; MP.z = K.z + nz() * d - Math.sin(K.yaw) * e; return MP; }
   /* 28 Dec 2026, "Fix ralenas hand": she always bent by 1.30, which is right on level sand. Where the ground under her knees was 24 cm lower than under Aulinai (island 4242) that put her shoulder level with
      the face she was reaching down to, and no arm goes there: it stood up behind her with the hand open in the air. A shoulder has to stay above what the hand is laid on. So the bend comes from the ground: the
      shoulder ends .37 over the face whatever she kneels on (measured on two islands, seven bends each: .31 to .45 puts the palm within a centimetre and a half; the old .30 on level sand was already 4 cm off); lower down she bends less, and when that is not enough she comes up off her heels. Shoulder over the ground, measured on her: .32 + .046 cos(.62 b) + .331 cos(b). */
   function bend() {
     const q = mumAt(1, 1), want = .51 + cl(B.y - c117Gy(q.x, q.z), -.5, .7); let lo = .30, hi = 1.50; const h = b => .32 + .046 * Math.cos(.62 * b) + .331 * Math.cos(b);
-    for (let i = 0; i < 12; i++) { const m = (lo + hi) / 2; if (h(m) > want) lo = m; else hi = m; } const b = (lo + hi) / 2; to('mlean', -b, 1.3); to('mup', cl((want - h(b) - .01) / .82, 0, .14), 1.2); return b;
+    for (let i = 0; i < 12; i++) { const m = (lo + hi) / 2; if (h(m) > want) lo = m; else hi = m; } const b = (lo + hi) / 2; to('mlean', -b, 1.3); to('mclose', cl(h(hi) - want - .06, 0, .15), 1.2); /* the sand higher under her than under Aulinai: her arm is too short from there, so she kneels nearer */ to('mup', cl((want - h(b) - .01) / .82, 0, .14), 1.2); return b;
   }
 
   /* ---------- the bodies ---------- */
