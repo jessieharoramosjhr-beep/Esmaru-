@@ -8,6 +8,8 @@ Open [Unfinished work and agent claims](docs/unfinished-work.md) before starting
 
 **Every 5 minutes** (Jessie, 27 Dec 2026: "make sure to update the tracker every 5 minutes"). While you are working, your row is never older than five minutes: the time, what is done, what is running, what comes next.
 
+**Other people's rows too** (Jessie, 28 Dec 2026: "Push to main as you finish anything, check to see to if you're changed have anything to with other task and if so add notes for them, off if you did it take it off"). Before each push to main go through the whole sheet: whatever your change touches gets a short note in that task's row (what changed, which file, what to watch), and what you finished moves to the completion log.
+
 ## The bar
 Esmaru is a survival game on a 1400s Canary island, and it is not light-hearted. Every feature has to feel like part of
 one living world, behave the way the real thing would, and show up in gameplay, animation, dialogue and sound, not only in
