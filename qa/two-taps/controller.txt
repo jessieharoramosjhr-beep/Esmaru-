@@ -1,0 +1,35 @@
+PASS a free day of hers, on her own feet
+     island 905357006
+LIVE
+PASS coming down the beach, the game has her first words ready (5.0 s)
+PASS she stands 15 m off with a clear line to her
+PASS she sees somebody lying there: Aulinai?
+PASS then she runs, and nothing else is asked of the player: Aulinai!
+PASS on a light push she runs flat out: 8.8 m a second
+PASS she falls once on the way
+PASS and is on her knees beside her, 0.00 m from the place
+PASS Aulinai lies on her back, and dead
+PASS the pad stands on “Turn her other hand over.”
+PASS every caption is something somebody says: “I got home. You… didn’t.” “I wasn’t here.”
+PASS the pad stands on “Tap twice on the stone beside her.”
+PASS every caption is something somebody says: “That’s my hair.” “You kept it.”
+     still going: [29,"last line","Lisuna","“The field’s empty. Go home. I’ll bring the light.”",[],false]
+PASS the pad stands on “Cover her face with palm leaves.”
+PASS every caption is something somebody says: “Cut, cut. The sun’s still up.” “Tie, tie. I’m right beside you.” “Carry, carry. The dark’s coming.” “The field’s empty. Go home. I’ll bring the light.” “Aulinai. Open your hand.” “Castilian cloth.”
+PASS the taps and the harvest song stand alone
+PASS the pad stands on “Get up.”
+PASS every caption is something somebody says: “I can’t carry you.” “I’ll come back.”
+PASS the player gets up
+PASS no cue while she stands on the beach
+     picture 01-on-the-beach
+PASS there is dry land in the direction of home
+PASS one audible, non-looping cue inland {"plays":1,"shore":27,"gain":0.16,"loop":false,"t":0.541333,"err":null}
+     picture 02-away
+PASS turning music off silences the cue
+PASS turning music back on does not replay it
+PASS a separate walk can start the same cue for a live mute check
+PASS the cue produces audio samples at the pooled gain, peak 0.02933456562459469
+PASS music off while playing [0.0003134414857664258,3.277333,false]
+PASS the gain stays down
+PASS no page errors
+ALL PASS

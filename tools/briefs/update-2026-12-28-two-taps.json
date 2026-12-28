@@ -1,0 +1,41 @@
+{
+  "label": "E S M A R U   /   28 DECEMBER 2026   •   THE LAST LINE",
+  "footer": "Current direction   /   Earlier editions follow for reference",
+  "closing": "This page leads. Earlier editions follow for reference.",
+  "briefs": {
+    "Esmaru-v1.10-Music-Brief.pdf": {
+      "title": "Two Taps",
+      "sections": [
+        ["The silence on the beach", "Lisuna taps twice on a stone and waits. Later she leaves a space in the harvest song where Aulinai would have come in. Her own voice carries the last line. The score gives her the whole beach, even if the player stays after getting up."],
+        ["The walk away", "Two plucked notes close together. A wait. A little falling phrase, and much later a low bowed string comes in under it. A new instrumental, 52 seconds, played once as Lisuna heads inland. The pause belongs to the story. It leaves the words and tune of the harvest song alone."],
+        ["Who came", "The same piece whether her mother held her or she closed Aulinai’s eyes alone. No change of level or arrangement for tapping faster."],
+        ["Recording", "Game mix at −22.6 LUFS. See docs/AULINAI-MUSIC.md for the recording, the trigger and the controller checks on the music branch."]
+      ]
+    },
+    "Esmaru-v1.10-Game-Bible.docx": {
+      "title": "Leaving Aulinai",
+      "sections": [
+        ["The Last Line", "Lisuna finishes the harvest song by herself. Even after she gets up, the beach has only the sounds of the island. On the walk inland two quiet notes recall the moment she waited beside the stone."],
+        ["Two Taps", "A 52-second instrumental. Only the player hears it. Ralena’s presence changes the scene and leaves this music the same. The proposed words of the harvest song are still open for review."],
+        ["Playable on the music branch", "Covering her and sitting with her both lead to the walk away. Carrying her home and the burial choices remain with task 59."]
+      ]
+    },
+    "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+      "title": "The player decides when to walk away",
+      "sections": [
+        ["Get up", "In The Last Line, confirm with A when ready. Standing beside Aulinai keeps the score silent. Walk inland with the left stick. No new button or prompt."],
+        ["Two Taps", "The instrumental plays once, after the sand and surf fall behind. Going back to her fades it out. Returning for the cape leaves it quiet."],
+        ["Music off", "With music off the walk is still yours. The island, the cries and Lisuna’s own singing keep their usual sound controls."]
+      ]
+    },
+    "Esmaru-v1.10-Development-Notes.pdf": {
+      "title": "One piece for the first walk inland",
+      "sections": [
+        ["Task 57", "On gameplay/aulinai-music-57 the first Get up starts a watch lasting only for that stretch of free play. Nothing added to a save. The camera, voice files, outcomes and controls are unchanged."],
+        ["Off the beach", "At least 16 m from Aulinai and 15 m from the water, above the tide and off sand. Uses the open-air shore survey. The two normal scores stay back while Lisuna waits."],
+        ["Playback", "Two Taps uses a pooled, unlocked music element and the master gain. One 52-second stereo AAC stream. A return inside 9 m or a new scene fades it out."],
+        ["Verification", "See docs/AULINAI-MUSIC.md for tests/two-taps.cjs, the music part of tests/last-line.cjs and what remains to be checked on a phone."]
+      ]
+    }
+  }
+}

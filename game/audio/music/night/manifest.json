@@ -188,6 +188,19 @@
    "peak": -13.09,
    "bytes": 672558,
    "sha256": "fe89d2fec4bd9140d7f8eba90c0728cf0aa2b2b1ce7623f0505f74e7a7c0d2fa"
+  },
+  "two-taps": {
+   "title": "Two Taps",
+   "loop": false,
+   "seconds": 52,
+   "target": -22.6,
+   "about": "Original instrumental for the walk away from Aulinai. Separate recording, see docs/AULINAI-MUSIC.md.",
+   "sum_lufs": -22.6,
+   "file": "audio/music/night/two-taps.m4a",
+   "lufs": -22.6,
+   "peak": -10,
+   "bytes": 847952,
+   "sha256": "1ffaf8bc190f9376223a782bbd0cd1158739a4b05bdc7c177115d18f45f277a4"
   }
  },
  "samples": {

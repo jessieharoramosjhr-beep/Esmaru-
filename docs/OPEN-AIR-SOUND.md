@@ -35,7 +35,7 @@ That is how a cave sounds. **Rule for the whole game: outdoors there is no rever
 | Time | **[G]** The island is drawn small, so the times are stretched 2.8 times: the first answer never sooner than .34 s, so it can't thicken her voice, and never later than .62. |
 | The sea and her | The sea never goes away under her; it gives by a fifth while she screams. When the last cry is over it is all there is. |
 | Gulls | The first scream puts them up. |
-| Music | None from the moment she sees her until she gets up, and 45 s after. Music made for this is task 57 in [the tracker](unfinished-work.md). |
+| Music | The ordinary scores stay quiet from discovery through Get up and while she stays on the beach. [Two Taps](AULINAI-MUSIC.md) plays once when she walks inland on the task 57 branch. |
 
 ## Measured, 28 December, release 1.14.26
 Recorded from the game's own output while the scene was played on the virtual pad (island 905357006):
