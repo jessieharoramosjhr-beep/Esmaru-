@@ -44,7 +44,7 @@ const KIT=X=>{
   return{step,until,kneel,go,scene,hangs,holds,last,walk,face,stones,story,up,clean,seen,beats};
 };
 const TOLD={knocked:true,fold:'kept'};
-module.exports={STORY:{home:{...TOLD},alone:{fold:'kept',warning:'silent'},shore:{},asha:{},save:{}},
+module.exports={KIT,STORY:{home:{...TOLD},alone:{fold:'kept',warning:'silent'},shore:{},asha:{},save:{}},
   /* her mother came down the beach. The choice, the lift, the way, the wall, the stones */
   async home(X){
     const{J,G,press,wait,shot,ok,st,said}=X,k=KIT(X);await k.kneel(true);
