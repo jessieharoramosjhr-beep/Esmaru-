@@ -38,6 +38,16 @@ So the numbers (kilograms of fat and muscle, a famine's scar, inheritance) are g
 4. **Clothes follow.** They already do for Mateo (`drape`): a belt under a belly, a tunic hanging off collar bones.
 5. **Steps nobody sees.** Changed once a night, never while someone looks; twenty steps at most between lean and fat.
 
+## The general man and woman, looked at (28 Dec, 19:46)
+
+The December shapes come from sculpts Jessie supplied on 15 and 16 December (`game/characters/man-base`, `woman-base`: lean, fat, half starved, starved), so **their mass stays**. Rendered on the creator's shared body, in plain skin and a side light:
+- *Fat man:* the belly and thighs are right in size, but the surface is a balloon: no fold under the belly or at the flanks, chest without weight, no navel.
+- *Starved man:* limbs and waist are right, but no ribs, no collar bones, no hip bones, no shoulder blades.
+- *Faults in the old fit:* a false dent under the breastbone and three in the back, in both starved shapes. They come from where the sculpt was laid on the net, not from the sculpt. To be smoothed out.
+- Mateo's own fine layer (at most 1 cm, `055zzp`) laid over it hardly shows: this body has 10,219 points, a third of his.
+
+**So:** the folds, ribs and tendons are sculpted on a fine net from Jessie's shapes, and what the shared body's net can't hold goes into two relief pictures (heavy, starved) beside `bend-s1/2.jpg`, mixed in by the same share as the shape.
+
 ## Frame rules
 
 The shape is laid once when it changes, never per picture; the layers are bytes a point (Mateo's cost is the measure); on a phone people further than close range use the light net with the same layers.
