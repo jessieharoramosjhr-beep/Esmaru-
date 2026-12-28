@@ -2,7 +2,9 @@
      1. the ground's height map made in strips is the very map 031 makes in one go, to the last bit, and the strip you stand in comes first;
      2. so is the lie of the fog, and it is left alone while no ground was raised or dug;
      3. a change of the world (something put down) no longer sends the ground under every house to be built again; a new floor, a road or another number of buildings still does;
-     4. while things change every second you can walk on, and no picture gives this work more than its few thousandths of a second.
+     4. while things change every second you can walk on, and no picture gives this work more than its few thousandths of a second;
+     5. the shade of the hills and the open sky of the island (055zzzzzy) made in steps are the very same as in one go; where nothing rose or fell nothing is looked at again;
+     6. the lava tubes' rock (055zzs-cave-rock) made in steps is the very same rock, and its texture is there before you play; no step of a sea cave (054k) is long.
    Run: node tests/slow-work.cjs */
 process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.argv[2] = 'First Light';
 const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, Number(process.env.MAX_MS || 600000));
@@ -43,6 +45,22 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await page.evaluate(() => { window.__padAxis(1, 0); window.__padAxis(2, 0); }); const w = await J(`({ground:HH.slow16.ground-${g0},most:+HH.slow16.most.toFixed(1),err:HH.slow16.err,on:HH.slow16.on,moved:+Math.hypot(P.x-${p0[0]},P.z-${p0[1]}).toFixed(1)})`); console.log('    walking', JSON.stringify(w));
   for (let i = 0; i < 30 && w.ground < 1; i++) { await wait(1000); w.ground = await J(`HH.slow16.ground-${g0}`); }
   ok(w.on && !w.err && w.ground >= 1, 'while things keep changing the map is made again and again, a little at a time'); ok(w.most < 25, 'the longest such piece of work in one picture: ' + w.most + ' ms');
+
+  /* 5. a hill raised by hand and a tree gone, then both put back; everything within one picture, so that the sun stands still */
+  const light = await J(`(()=>{const T=TLIGHT16;if(!T.begin)return null;const F=T.M.FAR,cnt=(a,b)=>{let d=0;for(let i=0;i<a.length;i++)if(a[i]!==b[i])d++;return d};T.finish();T.begin();T.finish();const a=F.slice();T.whole();const still=cnt(a,F),r1=T.M.rows,u1=T.M.up;T.begin();T.finish();const idle=T.M.rows-r1,again=T.M.up-u1;
+    const hill=[],t=treeCanopies.find(t=>!t.felled&&!t._fell&&treeTall(t)>3&&Math.hypot(t.x-106,t.z-106)>60);let o;for(let z=100;z<112;z++)for(let x=100;x<112;x++){const i=x+z*SX;hill.push([i,terrainHeights[i]]);terrainHeights[i]=Math.min(SY-2,Math.max(SEA+3,terrainHeights[i]+4))}
+    try{t.felled=true;worldVer++;const was=F.slice(),r0=T.M.rows;T.begin();T.finish();const rows=T.M.rows-r0,neu=F.slice();T.whole();o={still,idle,again,rows,of:SZ,differ:cnt(neu,F),moved:cnt(was,F)}}finally{t.felled=false;for(const [i,h] of hill)terrainHeights[i]=h;worldVer++;T.begin();T.finish()}o.back=cnt(a,F);o.err=T.M.err;return o})()`);
+  if (light) { console.log('    far shade and open sky', JSON.stringify(light)); ok(!light.err && light.still === 0 && light.differ === 0 && light.moved > 100 && light.back === 0, 'the shade of the hills and the open sky, made in steps, are the very same as in one go, with a hill raised and a tree gone, and back again');
+    ok(light.idle === 0 && light.again === 0 && light.rows < light.of * .6, 'and only ' + light.rows + ' of ' + light.of + ' rows were looked at again for them, none when nothing had changed'); }
+
+  /* 6. rock */
+  const rock = await J(`(()=>{const C=CAVEROCK16;if(!C.work)return null;const P=gl,b0=P.bufferData;let list=[];P.bufferData=function(t,d){if(d&&d.byteLength)list.push(d.slice?d.slice():d);return b0.apply(P,arguments)};const eq=(a,b)=>a.length===b.length&&a.every((x,i)=>x.length===b[i].length&&x.every((v,k)=>v===b[i][k]||v!==v&&b[i][k]!==b[i][k]));
+    try{const o={chunks:C.list.length,tex:!!C.tex,same:0,of:0,longest:0,steps:0};for(const K of C.list.slice(0,6)){C.stop();list=[];K.dirty=true;C.build(K);const A=list;list=[];K.dirty=true;K.d=60;for(let i=0;K.dirty&&i<5000;i++){const t=performance.now();C.work(K,60);o.longest=Math.max(o.longest,performance.now()-t);o.steps++}o.of++;if(A.length&&eq(A,list))o.same++}
+      o.longest=+o.longest.toFixed(1);o.err=C.err;return o}finally{P.bufferData=b0;C.stop()}})()`);
+  if (rock) { console.log('    lava tubes', JSON.stringify(rock)); ok(!rock.err && rock.tex && (!rock.chunks || rock.same === rock.of), rock.same + ' of ' + rock.of + ' pieces of the lava tubes\' rock are the very same in ' + rock.steps + ' steps, and the texture is there before you play'); ok(rock.longest < 25, 'the longest of them in one picture: ' + rock.longest + ' ms'); }
+  const sea = await J(`(()=>{if(typeof scPartG112!=='function'||!SC112.parts||!SC112.parts.length)return null;let longest=0,n=0;for(const pt of SC112.parts.slice(0,3)){const g=scPartG112(pt);let d;do{const t=performance.now();d=g.next().done;n++;longest=Math.max(longest,performance.now()-t)}while(!d)}return{parts:SC112.parts.length,steps:n,longest:+longest.toFixed(1)}})()`);
+  if (sea && sea.parts) { console.log('    sea caves', JSON.stringify(sea)); ok(sea.longest < 40, 'no step of a sea cave is long: ' + sea.longest + ' ms'); }
+
   ok(!errors.length, 'no page errors ' + JSON.stringify(errors.slice(0, 2)));
   console.log(fails ? fails + ' FAILED' : 'ALL PASS'); clearTimeout(T); await browser.close(); server.close(); process.exit(fails ? 1 : 0);
 }).catch(e => { console.log('FAIL ' + (e && e.message)); process.exit(1); });
