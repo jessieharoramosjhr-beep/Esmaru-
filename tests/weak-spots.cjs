@@ -45,6 +45,9 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await G(`(__new('husk',2.6),HH.oneEye16.left=CB.eagle=9,1)`); await page.waitForTimeout(1500); await G(`(HH.oneEye16.left=CB.eagle=9,1)`); await page.screenshot({ path: path.join(OUTW, '2-close.jpg'), type: 'jpeg', quality: 85 });
   s = await J(`(()=>{const e=__hold.e,p=HH.weak16.at(e,HH.weak16.find(e,'heart'),[0,0,0]),dx=p[0]-camEx,dz=p[2]-camEz;const y0=P.yaw,p0=P.pitch;P.yaw=Math.atan2(-dx,-dz);P.pitch=Math.atan2(p[1]-camEy,Math.hypot(dx,dz));const h=rayHover(55);P.yaw=y0;P.pitch=p0;return h&&h.part})()`); ok(s === 'heart', 'aiming at it finds the heart (' + s + ')');
   await G(`(HH.oneEye16.close('test'),1)`); ok(await until(`HH.weak16.EL.every(m=>!(m.o>0))`), 'the Eye shut: nothing is shown');
+  /* what it costs with the Eye open and somebody in front (docs/PERFORMANCE-MISTAKES.md, question 9) */
+  s = await J(`(()=>{const W=HH.weak16,E=HH.oneEye16,o=E.on;E.on=true;const T=(f,n)=>{const t=performance.now();for(let i=0;i<n;i++)f();return +((performance.now()-t)/n).toFixed(4)};const marks=T(()=>W.draw(),300);W.on=true;const a=T(()=>rayHover(40),300);W.on=false;const b=T(()=>rayHover(40),300);W.on=true;E.on=false;const shut=T(()=>W.draw(),300);E.on=o;return{marks,aim:+(a-b).toFixed(4),shut}})()`); console.log('   ms a picture', JSON.stringify(s));
+  ok(s.marks < 1 && s.aim < .5 && s.shut < .02, 'the marks and the aim cost under a millisecond, and nothing with the Eye shut');
   ok(await J(`HH.weak16.err`) === null, 'no error in the module'); ok(!errors.length, 'no page errors ' + errors.slice(0, 3).join(' | '));
   console.log(fails ? 'FAIL' : 'ALL PASS'); clearTimeout(T); await browser.close(); server.close(); process.exit(fails ? 1 : 0);
 }).catch(e => { console.log('ERR', e.stack || e.message); process.exit(1); });

@@ -19,9 +19,10 @@ def cut(S, B):
     iron = Fabric('iron', 'metal', dye=(.162, .150, .133), rough=.55, snug=1); horn = Fabric('horn', 'horn', dye=(.20, .15, .085), snug=1); fel = Fabric('felt cap', 'fulled', dye=(.030, .023, .019), dye2=(.084, .065, .048), wear=.6, weight=480)
     thong = Fabric('thong', 'cord', dye=(.075, .045, .022), snug=1); gre = Fabric('grey patch', 'twill', dye=(.105, .095, .080), wear=.6, snug=1); thr = Fabric('waxed thread', 'cord', dye=(.16, .115, .060), snug=1)
     w = B.waist_y; S.slow, S.fresh, S.under = 130, True, 1.6; S.skip = ('sits', 'stands', 'knee up', 'other arm', 'bends', 'kneel', 'climb', 'crouch')          # the reasons are in diego-day.py
-    S.part('hose'); blocks.hose(S, B, hos, layer=1, ease=1.8); S.belt(w - 2.8, 4.5, press=1100., layers=(1, 1))
+    S.part('hose'); hs = blocks.hose(S, B, hos, layer=1, ease=1.8); S.belt(w - 2.8, 4.5, press=1100., layers=(1, 1))
     S.part('shirt'); f, b = blocks.yoke(S, B, lin, neck=1.4, front_neck=7.4, back_neck=1.8, slit=8.5, gape=1.2); blocks.collar(S, B, lin, f, b, 1, high=2.4, out=.8, name='shirt band')
     S.part('doublet'); f2, b2 = blocks.bodice(S, B, dou, layer=2, ease=5, long=14, flare=.8, waist=1., neck=1.9, front_neck=8.8, back_neck=2.3, slit=9, gape=1.2, name='doublet '); blocks.collar(S, B, dou, f2, b2, 2, high=3.2, out=2.0, name='doublet collar'); blocks.sleeves(S, B, dou, f2, b2, layer=2, ease=6.5, cuff=3., long=1.8, elbow=6., name='doublet sleeve')
+    blocks.points(S, B, hs, f2, b2)          # laced to the doublet, as hose were: his hips are too narrow to hold them, and in the fine cloth they slid to the thighs
     S.belt(w - 3., 2.6, press=420., layers=(1, 2)); n = f2.neck_y; S.solid(solids.lacing, 'doublet front', 'doublet front', [(1.2, n - 2.2), (1.1, n - 5.4)], [(-1.2, n - 2.2), (-1.1, n - 5.4)], thong, 'doublet', r=1.4, loop=2.2, end=6.)
     S.part('brigandine'); plates.brigandine_on(S, B, bla, 'brigandine', lea, iron, lea)
     y = w - 1.; S.girt = (1, 2, 9); S.solid(solids.belt, y, lea, 'brigandine', width=4., thick=3., tail=14, tail_at=9, metal=iron)
@@ -29,4 +30,4 @@ def cut(S, B):
     S.solid(solids.patch, 'leg R', (0., B.knee_y + 1.), (10., 12.), gre, 'hose', thr, turn=-4., seed=6)
     S.part('cap', off=True); S.solid(solids.cap, fel, 'cap', front=3.4, slope=.30, brim=2.6, high=1.6, flop=(.004, -.010), tilt=.03)
     S.part('boots')
-    for q in 'LR': S.solid(solids.boot, q, boot, 'boots', top=14., sole=sole, ease=2.4, tie=thong)
+    for q in 'LR': S.solid(solids.boot, q, boot, 'boots', top=14., sole=lea, ease=2.4, tie=thong)

@@ -59,8 +59,9 @@ def shell(st, B, z, X, W, below=14., arm=4.5, gap=3.5, scoop=2.6, neck=3.0, fron
 
 
 def under(st, B, z, X, N, W, deep=.030):
-    """1 for cloth that lies under it and well inside its edges: it is never seen"""
-    H = shell(st, B, z, X, W, **st.shell); E = np.concatenate([H['rim']['hem'], H['rim']['neck'], H['rim']['front'][1][-3:], *H['rim']['arm'].values()]); d = cKDTree(np.concatenate([H['X'][E], .5 * (H['X'][E][1:] + H['X'][E][:-1])])).query(X)[0]; t, w, l = cut.rays(X - N * .004, N, H['X'], H['T'], .09); return (t >= 0) & (d > deep) & (z['layer'] < 3)
+    """1 for cloth that lies under it and well inside its edges: it is never seen. The doublet ends under it, so there its hem counts for nothing (else the doublet's own hem looked out along it)"""
+    H = shell(st, B, z, X, W, **st.shell); r = H['rim']; E = [r['neck'], r['front'][1][-3:], *r['arm'].values()]; f = lambda L: (lambda e: cKDTree(np.concatenate([H['X'][e], .5 * (H['X'][e][1:] + H['X'][e][:-1])])).query(X)[0])(np.concatenate(L)); lay = z['layer']; d = np.where(lay == 2, f(E), f(E + [r['hem']])); t, w, l = cut.rays(X - N * .004, N, H['X'], H['T'], .09)
+    low = X[:, 1] < H['X'][:, 1].min() + .05; return ((t >= 0) | (lay == 2) & low) & (d > deep) & (lay < 3)
 
 
 def over(st, z, X, W, H):

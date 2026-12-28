@@ -29,9 +29,9 @@ def cut(S, B):
     S.part('underskirt'); S.solid(solids.underhem, [q.name for q in g], wool, 'underskirt', drop=8.5)          # the underskirt a hand longer than the gown
     S.part('apron', off=True); a, band = blocks.apron(S, B, apr, w - 2.4, g, to=(f, b), layer=3, wide=60., long=w - 34., front=40.)
     y = w - .6; S.belt(y, 2.4, press=420., layers=(1, 3)); S.solid(solids.belt, y, lea, 'gown', width=2.6, thick=2.3, tail=17, tail_at=11, metal=iron)
-    S.solid(solids.dagger, y, 70, lea, 'gown', grip=horn, metal=iron, long=11., tilt=8., pommel=False); S.solid(solids.pouch, y, 48, tow, 'gown', width=9., high=10.5, deep=3.2)
+    S.solid(solids.dagger, y, 70, lea, 'gown', grip=horn, metal=iron, long=11., tilt=8., pommel=False); S.solid(solids.pouch, y, 48, apr, 'gown', width=9., high=10.5, deep=3.2)
     S.solid(solids.patch, 'gown front', (7.5, w + 13.), (6.5, 6.5), gown, 'gown', dark, turn=3., seed=4); S.solid(solids.stitches, 'gown back', [[(-9., w + 2.4), (0., w + 2.2), (9., w + 2.5)]], dark, 'gown', long=.5, gap=.45, uneven=.2, seed=5)
     S.solid(solids.patch, 'apron', (-13., w - 34.), (7., 5.5), lin, 'apron', cord, turn=-5., seed=8)
-    S.part('kerchief', off=True); S.solid(solids.kerchief, tow, 'kerchief')
+    S.part('kerchief', off=True); S.solid(solids.kerchief, apr, 'kerchief')
     S.part('shoes')
-    for q in 'LR': S.solid(solids.boot, q, shoe, 'shoes', top=10.5, sole=sole, tie=lea, ease=2.4, loose=1.)
+    for q in 'LR': S.solid(solids.boot, q, shoe, 'shoes', top=10.5, sole=lea, tie=lea, ease=2.4, loose=1.)

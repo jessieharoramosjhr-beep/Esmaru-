@@ -103,6 +103,6 @@ HH.weak16 = (() => {
     for (; n < EL.length; n++) put(n, EL[n].c, 0, 0, 0, 0);
   }
   { const old = eagleTick; eagleTick = function () { const r = old.apply(this, arguments); try { draw(); } catch (e) { A.err = String(e && e.stack || e).slice(0, 300); } return r; }; }
-  return Object.assign(A, { shows, struck, reward, wound, at, find, table, MAN, SEEN, CAN, EL });
+  return Object.assign(A, { shows, struck, reward, wound, at, find, table, draw, MAN, SEEN, CAN, EL });
 })();
 /* ===================== [WEAK SPOTS 16] END ===================== */

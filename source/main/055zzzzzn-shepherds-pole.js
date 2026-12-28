@@ -133,7 +133,7 @@ const POLE16 = (() => {
 
   /* ---------- in the hand: a long shaft angled across the view, two bindings and the bone point ---------- */
   HH.on('drawViewModel:after', function (vb) {
-    try { const w = cbWeapon(); if (!w || w.tool.type !== 'pole') return; if (HH.aimed16 && HH.aimed16.on && HH.aimed16.point) { HH.aimed16.point(vb); return; }   /* 055zzzzzzzk draws the round shaft with the hands; only the point is left */ const pose = vmPose(), G = { p: pose.p, R: vmEuler(pose.r[0], pose.r[1], pose.r[2]) };
+    try { const w = cbWeapon(); if (!w || w.tool.type !== 'pole' || thirdPerson63()) return; if (HH.aimed16 && HH.aimed16.on && HH.aimed16.point) { HH.aimed16.point(vb); return; }   /* 055zzzzzzzk draws the round shaft with the hands; only the point is left */ const pose = vmPose(), G = { p: pose.p, R: vmEuler(pose.r[0], pose.r[1], pose.r[2]) };
       const pine = [.46, .33, .18], bind = [.74, .64, .45], bone = [.86, .83, .72];
       vmBox(G, 0, .3, 0, .032, LEN / 2, .032, pine, vb);       /* the shaft, thicker at the butt */
       vmBox(G, 0, -.42, 0, .038, .12, .038, pine, vb);
