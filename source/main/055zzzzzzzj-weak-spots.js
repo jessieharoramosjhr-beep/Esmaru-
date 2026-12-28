@@ -21,7 +21,21 @@ HH.weak16 = (() => {
   const pale = e => e.type === 'husk' || e.type === 'wanderer', beast = e => e.type === 'deer' || e.type === 'rabbit', H = e => (e.def && e.def.h || 1.7) * (e.sz111 || 1);
   const table = e => e.type === 'deer' ? DEER : e.type === 'rabbit' ? SMALL : e.type === 'burster' ? null : e.def ? MAN : null;
   const down = e => e.knT > 0 || e.ko72 || e.carcass72 || e._dyT !== undefined || e.brawl && e.brawl.ko, kid = e => { try { return !!(e.v && ((e.v.age ?? 30) < 18 || isKid(e))); } catch (_) { return true; } };
-  function at(e, q, o) { const h = H(e), y = e.yaw || 0, s = Math.sin(y), c = Math.cos(y), r = q[2] * h, f = q[3] * h; o[0] = e.x + c * r - s * f; o[1] = e.y + q[1] * h; o[2] = e.z - s * r - c * f; return o; }
+  /* Where a spot really is: on the body as it was last drawn. A height table said where a tall man's head would be, and the Pale One it was meant for stoops, lunges and is a hand shorter: the
+     glow stood in the air above its head (28 Dec 2026). So the bodies asked about keep their joints from the moment they are drawn (HM.w); eight places, nothing made in play. Joint, then
+     metres to their right, up and back for somebody of 1.75 m; `t`: up is a share of the trunk; `to`: that far on the way to the next joint. Not drawn for a third of a second: the table again. */
+  const BONE = { brain: { j: 2, x: 0, y: .125, z: -.02 }, jaw: { j: 2, x: 0, y: .035, z: -.065 }, throat: { j: 2, x: 0, y: -.03, z: -.045 }, heart: { j: 1, x: -.03, y: .64, z: -.07, t: 1 }, pit: { j: 1, x: 0, y: .4, z: -.09, t: 1 }, belly: { j: 1, x: 0, y: .18, z: -.1, t: 1 },
+    hand: { j: 21, x: 0, y: -.06, z: 0 }, thighL: { j: 7, x: 0, y: 0, z: 0, to: 8 }, thighR: { j: 9, x: 0, y: 0, z: 0, to: 10 }, kneeL: { j: 8, x: 0, y: 0, z: -.03 }, kneeR: { j: 10, x: 0, y: 0, z: -.03 } };
+  const NJ = [1, 2, 7, 8, 9, 10, 21], KEEP = []; for (let i = 0; i < 8; i++) KEEP.push({ u: null, t: -1e9, k: 1, torso: .5, m: new Float32Array(16 * NJ.length), asked: -1e9 }); for (const n in BONE) { BONE[n].j = NJ.indexOf(BONE[n].j); if (BONE[n].to) BONE[n].to = NJ.indexOf(BONE[n].to); }
+  { const old = poseBones; poseBones = function (base, D, dn, anim, mvf, t, o) { const r = old.apply(this, arguments);
+    if (A.on && dn && dn.uid != null && !(o && (o.armsOnly63 || o.viewmodel63))) for (let i = 0; i < 8; i++) { const K = KEEP[i]; if (K.u !== dn.uid) continue; const now = performance.now(); if (now - K.asked > 2000) break; K.t = now; K.k = D.H / 1.75; K.torso = D.torso; for (let j = 0; j < NJ.length; j++) { const w = HM.w[NJ[j]]; if (w) for (let c = 0; c < 16; c++) K.m[j * 16 + c] = w[c]; } break; }
+    return r; }; }
+  let lastE = null, lastK = null, lastT = -1e9;          /* the eleven spots of one body are asked for one after the other: found once */
+  function drawn(e) { const at0 = performance.now(); if (e === lastE && at0 - lastT < 3) return lastK; lastE = e; lastT = at0; return lastK = seek(e); }
+  function seek(e) { let u = null; try { u = st116Uid(e); } catch (_) {} if (u == null) return null; const now = performance.now(); let free = KEEP[0]; for (let i = 0; i < 8; i++) { const K = KEEP[i]; if (K.u === u) { K.asked = now; return now - K.t < 340 ? K : null; } if (K.asked < free.asked) free = K; } free.u = u; free.t = -1e9; free.asked = now; return null; }
+  function at(e, q, o) { const b = q.length > 5 && BONE[q[0]], K = b && table(e) === MAN ? drawn(e) : null;
+    if (K) { const m = K.m, i = b.j * 16, x = b.x * K.k, y = b.t ? b.y * K.torso : b.y * K.k, z = b.z * K.k; for (let c = 0; c < 3; c++) o[c] = m[i + c] * x + m[i + 4 + c] * y + m[i + 8 + c] * z + m[i + 12 + c]; if (b.to) { const n = b.to * 16 + 12; for (let c = 0; c < 3; c++) o[c] += (m[n + c] - o[c]) * .45; } return o; }
+    const h = H(e), y = e.yaw || 0, s = Math.sin(y), c = Math.cos(y), r = q[2] * h, f = q[3] * h; o[0] = e.x + c * r - s * f; o[1] = e.y + q[1] * h; o[2] = e.z - s * r - c * f; return o; }
   const find = (e, n) => { const t = table(e); if (t) for (const q of t) if (q[0] === n) return q; return null; };
   const PT = [0, 0, 0];
   { const old = partPt; partPt = function (e, part) { if (part !== 'head' && part !== 'chest') { const q = find(e, part); if (q) return at(e, q, [0, 0, 0]); } return old.apply(this, arguments); }; }
@@ -104,6 +118,6 @@ HH.weak16 = (() => {
     for (; n < EL.length; n++) put(n, EL[n].c, 0, 0, 0, 0);
   }
   { const old = eagleTick; eagleTick = function () { const r = old.apply(this, arguments); try { draw(); } catch (e) { A.err = String(e && e.stack || e).slice(0, 300); } return r; }; }
-  return Object.assign(A, { shows, struck, reward, wound, at, find, table, draw, MAN, SEEN, CAN, EL });
+  return Object.assign(A, { shows, struck, reward, wound, at, drawn, find, table, draw, MAN, SEEN, CAN, EL });
 })();
 /* ===================== [WEAK SPOTS 16] END ===================== */
