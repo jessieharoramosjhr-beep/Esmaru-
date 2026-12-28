@@ -25,15 +25,15 @@ HH.warm16 = (() => {
     bar.firstChild.style.transform = 'scaleX(' + Math.max(.03, Math.min(1, part)).toFixed(3) + ')';
   }
   function end(why) {
-    const now = performance.now(); W.ms = Math.round(now - t0); W.why = why; api.last = W; sheet = bar = null; side = -1; if (typeof SHADE16 !== 'undefined') SHADE16.fast?.(false);
+    const now = performance.now(); if (W.folk === undefined) { try { W.folk = folk(); } catch (e) { W.err = String(e && e.message || e); } } W.ms = Math.round(now - t0); W.why = why; api.last = W; sheet = bar = null; side = -1; if (typeof SHADE16 !== 'undefined') SHADE16.fast?.(false);
     const Z = window.SMOOTH16?.Z; if (Z) { Z.ema = 16.7; Z.lowT = Z.slowT = 0; Z.lastTs = 0; } DR.ema = 16; DR.lowT = 0; return true;
   }
   /* Whoever lives near: on a phone their plain body, nearest first, sixteen at most. Eight times in one supper somebody walked into the picture for the first time and it stopped for 50 to 220 thousandths of a
-     second while they were made (28 Dec 2026, docs/PERFORMANCE.md) */
+     second while they were made (28 Dec 2026, docs/PERFORMANCE.md). Behind the dark if there is time left, else in play, one at each cut (055zzzo) */
   function folk() {
     const A = HH.phoneFaces16; if (!A || !A.ahead || S.phone1202 !== true) return 0; const L = [];
     for (const e of ents) if (e && e.v && !e.dead && !C117.hid.includes(e)) { const d = Math.hypot(e.x - camEx, e.z - camEz); if (d < 60) L.push([d, e]); }
-    return A.ahead(L.sort((a, b) => a[0] - b[0]).slice(0, 16).map(([, e]) => { const dna = dnaOf(e), ok = outfitKeyFor(e); return { dna, age: e.v.age ?? 30, ok, eff: ok === 'work' ? workOutfit(dna, e) : null, detail: A.FAR, when: () => !e.dead }; }));
+    return A.ahead(L.sort((a, b) => a[0] - b[0]).slice(0, 16).map(([, e]) => ({ cut: true, detail: A.FAR, when: () => !e.dead && !!e.v, make: () => { const dna = dnaOf(e), ok = outfitKeyFor(e); return { dna, age: e.v.age ?? 30, ok, eff: ok === 'work' ? workOutfit(dna, e) : null }; } })));
   }
   /* one step behind the dark; true once there is nothing left to do. From a timer (the supper reads the controller between pictures) it only answers. */
   api.step = function (dark, timer) {

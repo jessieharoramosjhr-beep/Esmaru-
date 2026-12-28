@@ -70,13 +70,15 @@
   /* ---------- people a scene is about to need ----------
      Behind the dark a scene opens with where that can be (WARM16, 055zzzzzzz). What is asked for later: one at a time, at least a
      second apart, in a picture in which nobody else is made and the lens has been still for a moment; after five seconds of a lens
-     that never rests, all the same. */
-  const Q = []; let last = 0, still = 0, ey = 0, ep = 0;
-  api.ahead = list => { for (const q of list) if (q && q.dna) Q.push(q); api.waiting = Q.length; return Q.length; };   /* on a computer too: there a scene draws everybody at 1.3 and made them all in its first picture */
+     that never rests, all the same. Best of all is the picture after a cut: the lens stands somewhere else, and nobody sees that it stood
+     there a tenth of a second longer. Whoever is asked for with cut: true (WARM16: the people who live near) waits for one. */
+  const Q = []; let last = 0, still = 0, ey = 0, ep = 0, lx = 0, ly = 0, lz = 0;
+  api.ahead = list => { for (const q of list) if (q && (q.dna || q.make)) Q.push(q); api.waiting = Q.length; return Q.length; };   /* on a computer too: there a scene draws everybody at 1.3 and made them all in its first picture */
   api.forget = () => { Q.length = api.waiting = 0; };
-  api.next = () => {   /* true: one was made */
+  api.next = calm => {   /* true: one was made. calm: no cut just now */
     while (Q.length) {
-      const q = Q.shift(), l = q.detail || (on() || q.measures ? MID : CLOSE); api.waiting = Q.length; if (q.when && !q.when()) continue; if (has(l, q.dna, q.age, q.ok || 'everyday', q.eff || null)) continue;
+      const i = calm ? Q.findIndex(x => !x.cut) : 0; if (i < 0) return false; const q0 = Q.splice(i, 1)[0]; api.waiting = Q.length; if (q0.when && !q0.when()) continue;
+      const q = q0.make ? Object.assign(q0, q0.make()) : q0, l = q.detail || (on() || q.measures ? MID : CLOSE); if (!q.dna || has(l, q.dna, q.age, q.ok || 'everyday', q.eff || null)) continue;
       const t = performance.now(), ab = gl.getParameter(gl.ARRAY_BUFFER_BINDING), was = HU.res, one = HU.singleActorDetail; HU.res = l; if (on()) HU.singleActorDetail = l;
       try { if (q.measures && HH.unseen16) HH.unseen16.measure(q.dna, q.age, q.ok || 'everyday', q.eff || null); else meshFor(q.dna, q.age, q.ok || 'everyday', q.eff || null); } catch (x) { api.err = String(x && x.message || x); }
       finally { HU.res = was; HU.singleActorDetail = one; gl.bindBuffer(gl.ARRAY_BUFFER, ab); }
@@ -85,9 +87,9 @@
     return false;
   };
   HH.on('render:before', function () {
-    if (!Q.length) return; const t = performance.now(), moved = Math.abs(mVP[0] - ey) + Math.abs(mVP[9] - ep) > .004; ey = mVP[0]; ep = mVP[9]; still = moved ? 0 : still + 1;
-    if (t - last < 1000 || HU.builds > 0 || still < 3 && t - last < 5000) return; if (!last) { last = t - 700; return; }
-    if (api.next()) { HU.builds++; last = performance.now(); }
+    if (!Q.length) return; const t = performance.now(), moved = Math.abs(mVP[0] - ey) + Math.abs(mVP[9] - ep) > .004, cut = Math.abs(camEx - lx) + Math.abs(camEy - ly) + Math.abs(camEz - lz) > 1.2; ey = mVP[0]; ep = mVP[9]; lx = camEx; ly = camEy; lz = camEz; still = moved ? 0 : still + 1;
+    if (HU.builds > 0 || !(cut && t - last > 300) && (t - last < 1000 || still < 3 && t - last < 5000)) return; if (!last) { last = t - 700; return; }
+    if (api.next(!cut)) { HU.builds++; last = performance.now(); if (cut) api.cuts = (api.cuts || 0) + 1; }
   }, { id: 'render@phonefaces16', owner: 'claudeB', order: 8, stage: 'render#light116' });
   api.closeKeys = () => [...HU.cache.keys()].filter(k => k.includes(':' + CLOSE + ':') || k.includes(':' + MID + ':')).length;
 })();
