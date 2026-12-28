@@ -96,8 +96,8 @@
 | [tests/landing-crawl.cjs](../../../tests/landing-crawl.cjs) | 19327 |
 | [tests/landing-shot.cjs](../../../tests/landing-shot.cjs) | 1231 |
 | [tests/landing-ways.cjs](../../../tests/landing-ways.cjs) | 24539 |
-| [tests/last-line-parts.cjs](../../../tests/last-line-parts.cjs) | 30215 |
-| [tests/last-line.cjs](../../../tests/last-line.cjs) | 7857 |
+| [tests/last-line-parts.cjs](../../../tests/last-line-parts.cjs) | 32670 |
+| [tests/last-line.cjs](../../../tests/last-line.cjs) | 7989 |
 | [tests/lens-plants.cjs](../../../tests/lens-plants.cjs) | 2316 |
 | [tests/lisuna-audio.cjs](../../../tests/lisuna-audio.cjs) | 1965 |
 | [tests/lisuna-body.cjs](../../../tests/lisuna-body.cjs) | 9372 |
@@ -212,6 +212,7 @@
 | [tests/tree-frames.js](../../../tests/tree-frames.js) | 427 |
 | [tests/true-light.cjs](../../../tests/true-light.cjs) | 21494 |
 | [tests/two-steps-out.cjs](../../../tests/two-steps-out.cjs) | 22091 |
+| [tests/two-taps.cjs](../../../tests/two-taps.cjs) | 2046 |
 | [tests/unseen-bodies.cjs](../../../tests/unseen-bodies.cjs) | 13708 |
 | [tests/vale-footing.cjs](../../../tests/vale-footing.cjs) | 5696 |
 | [tests/valley-voices.cjs](../../../tests/valley-voices.cjs) | 2014 |

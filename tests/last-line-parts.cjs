@@ -57,6 +57,44 @@ async function stays(X,pic,over){
 /* tapped at an even speed in the game's own time (this machine draws few frames): taps a second, or 'held'. Every recording it asks for, in order */
 const TAP=(rate)=>`(()=>{const L=HH.lastLine16;clearInterval(window.__tap16);window.__takes16=window.__takes16||[];const r=${JSON.stringify(rate)};window.__tap16=setInterval(()=>{if(L.ph!=='cry'){__padDown(0,0);clearInterval(window.__tap16);return}__padDown(0,r==='held'?1:(L.t*r%1)<.2*r?1:0)},5);return 1})()`;
 module.exports={
+  async music(X){
+    const {J,ok,wait,press,until,shot,stick}=X;
+    await J(`(()=>{const play=NIGHT16.sting;window.__plays57=0;NIGHT16.sting=function(name,o){
+      const c=play(name,o);if(name==='two-taps'){window.__plays57++;window.__cue57=c}return c
+    };return true})()`);
+    if(!await down(X,false))return;
+    for(let i=0;i<3;i++){await press(pad.A);await wait(700)}
+    await until(q=>q.ph==='still','quiet',90000);
+    await X.page.waitForSelector('#lisunaNight:not([hidden])',{timeout:120000});
+    await choose(X,/Turn her other hand over/);
+    await choose(X,/Tap twice/);
+    const song=await choose(X,/Cover her face/);
+    ok(has(song,'two taps','last line')&&await J('__plays57===0'),'the taps and the harvest song stand alone');
+    await choose(X,/Get up/);
+    ok(await X.free(),'the player gets up');
+    await wait(2300);
+    ok(await J('__plays57===0 && SCORE16.silentUntil>performance.now()'),'no cue while she stands on the beach');
+    await shot('01-on-the-beach');
+    // Start just inland on this island, walk with the stick and observe the real pooled stream.
+    const move=()=>J(`(()=>{const h=HH.lisunaDays.live().L.start,b=HH.lastLine16.spot;
+      for(let r=24;r<=68;r+=2)for(let i=0;i<18;i++){
+        const a=Math.atan2(h.x-b.x,h.z-b.z)+(i%2?1:-1)*i*.09,x=b.x+Math.sin(a)*r,z=b.z+Math.cos(a)*r,y=c117Gy(x,z);
+        if(y<SEA+3||!standOK(x|0,(y+.1)|0,z|0)||get(x|0,terrainHeights[(x|0)+(z|0)*SX],z|0)===SAND)continue;
+        P.x=x;P.z=z;P.y=y;P.yaw=Math.atan2(x-h.x,z-h.z);P.pitch=0;return r
+      }return 0})()`);
+    ok(await move()>0,'there is dry land in the direction of home');
+    await stick(-.5);await wait(900);await stick(0);
+    for(let i=0;i<50&&!await J('!!window.__cue57 && __cue57.a.currentTime>.3');i++)await wait(200);
+    const state=()=>J(`(()=>{const c=window.__cue57;return {plays:__plays57,shore:HH.openAir16.near,gain:c?.v,loop:c?.a.loop,t:c?.a.currentTime,err:c?.a.error?.code||HH.openAir16.err||NIGHT16.err}})()`);
+    const q=await state();
+    ok(q.plays===1&&q.t>.3&&q.gain>0&&!q.loop&&!q.err,'one audible, non-looping cue inland '+JSON.stringify(q));
+    await shot('02-away');
+    if(!q.plays)return;
+    await J('(S.music=false,1)');await wait(3000);
+    ok((await state()).gain<.004,'turning music off silences the cue');
+    await J('(S.music=true,1)');await wait(800);
+    ok((await state()).gain<.004&&(await state()).plays===1,'turning music back on does not replay it');
+  },
   /* one of her own knots on a rock above the beach (055zzzzzzz): a player who stops there hears "My knot."; a player who runs past it does not */
   async knot(X){
     const{J,press,wait,shot,stick,ok}=X,K=()=>J("(()=>{const K=HH.herKnot16,v=HH.lastVoice16;return{ok:K.ok,x:K.x,y:K.y,z:K.z,ph:K.ph,t:+K.t.toFixed(2),d:K.d||99,held:!!K.held,said:HH.lastLine16.said||'',err:K.err,verr:v.err,log:v.log,cur:v.cur,hold:HH.lastLine16.hold,took:!!HH.signs16.q?.story.strandKnot,off:Math.hypot(HH.lastLine16.spot.x-K.x,HH.lastLine16.spot.z-K.z)}})()");

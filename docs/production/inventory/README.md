@@ -9,7 +9,7 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | Folder | Files | Blob bytes |
 |---|---:|---:|
 | [.github](.github.md) | 1 | 2337 |
-| [docs](docs.md) | 99 | 1522267 |
+| [docs](docs.md) | 99 | 1523605 |
 | [docs/animals](docs--animals.md) | 1 | 29108 |
 | [docs/briefs](docs--briefs.md) | 12 | 104962669 |
 | [docs/concepts](docs--concepts.md) | 18 | 69387282 |
@@ -20,7 +20,7 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [docs/reference](docs--reference.md) | 2 | 3870966 |
 | [docs/research](docs--research.md) | 22 | 507636 |
 | [docs/scripts](docs--scripts.md) | 116 | 17053099 |
-| [game](game.md) | 23 | 29624727 |
+| [game](game.md) | 23 | 29625607 |
 | [game/audio](game--audio.md) | 1 | 680 |
 | [game/audio/amb](game--audio--amb.md) | 16 | 1572491 |
 | [game/audio/fauna](game--audio--fauna.md) | 10 | 141150 |
@@ -40,10 +40,10 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [source](source.md) | 7 | 66653 |
 | [source/characters](source--characters.md) | 28 | 306810519 |
 | [source/flora](source--flora.md) | 1 | 29263660 |
-| [source/main](source--main.md) | 356 | 17529253 |
+| [source/main](source--main.md) | 356 | 17530801 |
 | [source/models](source--models.md) | 1 | 4269908 |
 | [source/soundtrack](source--soundtrack.md) | 4 | 119579 |
-| [tests](tests.md) | 227 | 2420431 |
+| [tests](tests.md) | 228 | 2425064 |
 | [tools](tools.md) | 4 | 72620 |
 | [tools/alvaro](tools--alvaro.md) | 4 | 32805 |
 | [tools/animation](tools--animation.md) | 11 | 41215 |
@@ -70,4 +70,4 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [tools/tongues](tools--tongues.md) | 10 | 96383 |
 | [tools/wear](tools--wear.md) | 24 | 1402837 |
 | [validation](validation.md) | 29 | 1534905 |
-| **Total** | **3722** | **1469706835** |
+| **Total** | **3723** | **1469715234** |

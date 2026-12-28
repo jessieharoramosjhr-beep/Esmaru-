@@ -16,7 +16,7 @@ docs/ALVARO-APPEARANCE.md,docs,11970,ad817942175843cbec3176a98eaca8048a454c3a
 docs/ALVARO-VOICE.md,docs,7776,df7f4a7eb3ee3dfbb7716afa13abd314c2ab2ec4
 docs/ARRIVALS-NOTES.md,docs,5110,58723c9b06433688eaa44d741af3691de158eaf4
 docs/AUDIO-RESEARCH.md,docs,26409,329bf866b122754d43831a525d13189cf98727e8
-docs/AULINAI-MUSIC.md,docs,2588,96f475a6c775ce5dca8e61f557d4bd0a23042dd8
+docs/AULINAI-MUSIC.md,docs,3893,fac1e820cd4349de09c58b5d5f36348e6deb1166
 docs/BITE-NIGHT.md,docs,9562,f3f617cc26679014bdd038557fe7ea769db6f8e3
 docs/BODY-PHYSICS.md,docs,45835,76fba980ec44423e195cefb8c8db0e25a3db5a04
 docs/BODY-SHAPE.md,docs,26223,98b03a2513cc5a68406ffae27df2dc9e2b915e44
@@ -352,7 +352,7 @@ docs/scripts/open/feet-to-the-sea/Esmaru_Feet_to_the_Sea_Playable_Scene_and_Voic
 docs/scripts/open/feet-to-the-sea/README.md,docs/scripts,2123,4e901b5aced46cf3e3af7cf7e29f11bdd2ebf900
 docs/scripts/open/feet-to-the-sea/dialogue.md,docs/scripts,7783,72f982d2e3aa3fa864899e24525ce169600d0d3a
 docs/scripts/open/feet-to-the-sea/elevenlabs.md,docs/scripts,20027,e3009bd3ecbe07b3c1c11c8b29bbc7ee59b9065c
-docs/unfinished-work.md,docs,43494,d0124c7c7107dd93ef70a5ab19b39b6a45f75530
+docs/unfinished-work.md,docs,43527,c736dc08014d96ebf61dab11dcc9b940efef4b7c
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
 game/audio/READ-ME.txt,game/audio,680,71571d15471c92dc8662b088adc783691a3705e8
 game/audio/amb/MANIFEST.json,game/audio/amb,17279,48549f1831865352721cb38a1ab4a3ccdf040efb
@@ -1255,7 +1255,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,13474713,b074f45bb07f135c80ae8bd69694e445a69307b0
+game/hollow-hearth.js,game,13475593,02c726e93c67ed2b3d4b363fab21309a6a095801
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -2515,7 +2515,7 @@ source/main/055zzzA-title-camera.js,source/main,6645,6fe03f415ab0428c52ebd77805c
 source/main/055zzzB-first-touch.js,source/main,7461,38d4045b25f93e38d14cc05b067bd5522344fe44
 source/main/055zzza-aulinai.js,source/main,3683,334e2d8c7476116c1cafdeb50b07c1e7304a5032
 source/main/055zzzb-island-night.js,source/main,65103,8ea54817f5688aa92e4ac1503354ee3cf257619f
-source/main/055zzzc-lisuna-days.js,source/main,104249,039a7bdf00084fbb0ee5b07b22475944b1b8c348
+source/main/055zzzc-lisuna-days.js,source/main,104511,40c37d026940979136a4197466839635f2f8a1c1
 source/main/055zzzd-the-bite.js,source/main,21577,81606e94b114f6a0b094acbaaee7e394bad9dc2c
 source/main/055zzzd1-heed.js,source/main,2588,836d1316c1bb84fc51451cb77dd8c92c843e2e71
 source/main/055zzze-lisuna-talk.js,source/main,23719,ce6bc1979c0579a23dc2a14d2c3526b4f44125e2
@@ -2624,7 +2624,7 @@ source/main/055zzzzzzg-closet.js,source/main,36397,07c38c24a130f56233d28838e7f32
 source/main/055zzzzzzh-rooms.js,source/main,74039,f89b21e7ca2935e177c18a1cc7fc00ea43e72bee
 source/main/055zzzzzzi-marks.js,source/main,18744,18ce40beb2e29861f221de0684322485a53717a8
 source/main/055zzzzzzj-reach.js,source/main,6719,456fb0e26dfaa2ba5f3b4e389bcdacccad009123
-source/main/055zzzzzzk-last-line-acted.js,source/main,38277,1d1f3fcf7072567d45d42656daf64c6867e9110c
+source/main/055zzzzzzk-last-line-acted.js,source/main,38283,1220b5378a589ee5d424af113ecf65dc62acb02c
 source/main/055zzzzzzl-acted.js,source/main,36747,ed3da3accb7725284e2d435a248cccb5d31b0cd0
 source/main/055zzzzzzl-dust.js,source/main,5338,5fec9126fe109752d4e3f4f4ce32be786e1af708
 source/main/055zzzzzzm-first-night-acted.js,source/main,26659,4b3e3230f735cafc950cebf36f0aecd7d8ba64ef
@@ -2642,7 +2642,7 @@ source/main/055zzzzzzx-unseen-bodies.js,source/main,9909,faf29e777058b99a60f87f6
 source/main/055zzzzzzy-offline-copy.js,source/main,4979,a345e9f323081f1928e6a26184ad68264e7cdd6f
 source/main/055zzzzzzz-her-knot.js,source/main,15027,810faadf1bf658d959279909bbe0fc34b869cc38
 source/main/055zzzzzzz-warm-up.js,source/main,7292,339d1cbaf088d7f2c69261c10a03c0f57f9d6373
-source/main/055zzzzzzz1-open-air.js,source/main,11230,65185acf185664b869fe9824a653078877ccc36f
+source/main/055zzzzzzz1-open-air.js,source/main,12510,1192f9e308f8522ee339b622af74d66b9702f415
 source/main/055zzzzzzz2-signs-down.js,source/main,13420,2c8060c3014af9ea4348f0bb45df0b6de0100921
 source/main/055zzzzzzz3-place-sound.js,source/main,17010,8b1890181676396381cad0e0293ec9c2e6e63fe5
 source/main/055zzzzzzz4-how-it-ran.js,source/main,4921,0ddd17658111681021aaf5293b5a7222bac57cb8
@@ -2759,8 +2759,8 @@ tests/kneeling.cjs,tests,10368,42ff91d79ae1d30d79de27f3dcd31c005f988ad9
 tests/landing-crawl.cjs,tests,19327,e61ba4b95d21a08291ef4f873f73ecb66b129547
 tests/landing-shot.cjs,tests,1231,1b3d6b32cb878445570a0184d764894c1d680046
 tests/landing-ways.cjs,tests,24539,2696bc6e676a3b586af8b63dd5604e957dc53b58
-tests/last-line-parts.cjs,tests,30215,6467b27c0052c74fd30e4df933bda13c95fc7c0e
-tests/last-line.cjs,tests,7857,58d4f9c08ac079f553ee76a6d9202051c092dca1
+tests/last-line-parts.cjs,tests,32670,75ac8414b126ba7d7b1bef90fa9d335301a61b9f
+tests/last-line.cjs,tests,7989,96bea8bcc8a364bafb90308956ba16b533db2cd8
 tests/lens-plants.cjs,tests,2316,de110320eed5508cb85fd7326aabd7d0db763401
 tests/lisuna-audio.cjs,tests,1965,d0a26b1c3ee585c96046f3f6d4438d473d3d1327
 tests/lisuna-body.cjs,tests,9372,d3b0926b723d3d892ffdd25a41ff43ead774d64f
@@ -2875,6 +2875,7 @@ tests/torch.cjs,tests,12764,fa9ba9b817b133f73576c2af9cd8da17120cce2a
 tests/tree-frames.js,tests,427,a69c7f02cc79765c233a86fbe618cdf33035ecf1
 tests/true-light.cjs,tests,21494,2c64bd1694985c319dc70aa690df87657400edc6
 tests/two-steps-out.cjs,tests,22091,90965bd57dc6d9d6b6ac204b119e092d2dfa0f13
+tests/two-taps.cjs,tests,2046,bac734a1105a83ad2abf7632c9df03f35c2e4ccd
 tests/unseen-bodies.cjs,tests,13708,6b01ccdac218eb5c3e1fded4d410a0c7cc7fbd99
 tests/vale-footing.cjs,tests,5696,5350f622ef68d11519fc97a8a0d91851dd91d3bf
 tests/valley-voices.cjs,tests,2014,8a2a9b66e094224cb8f619534cd057b6532be16b

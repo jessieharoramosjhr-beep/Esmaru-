@@ -218,7 +218,7 @@
 | [source/main/055zzzB-first-touch.js](../../../source/main/055zzzB-first-touch.js) | 7461 |
 | [source/main/055zzza-aulinai.js](../../../source/main/055zzza-aulinai.js) | 3683 |
 | [source/main/055zzzb-island-night.js](../../../source/main/055zzzb-island-night.js) | 65103 |
-| [source/main/055zzzc-lisuna-days.js](../../../source/main/055zzzc-lisuna-days.js) | 104249 |
+| [source/main/055zzzc-lisuna-days.js](../../../source/main/055zzzc-lisuna-days.js) | 104511 |
 | [source/main/055zzzd-the-bite.js](../../../source/main/055zzzd-the-bite.js) | 21577 |
 | [source/main/055zzzd1-heed.js](../../../source/main/055zzzd1-heed.js) | 2588 |
 | [source/main/055zzze-lisuna-talk.js](../../../source/main/055zzze-lisuna-talk.js) | 23719 |
@@ -327,7 +327,7 @@
 | [source/main/055zzzzzzh-rooms.js](../../../source/main/055zzzzzzh-rooms.js) | 74039 |
 | [source/main/055zzzzzzi-marks.js](../../../source/main/055zzzzzzi-marks.js) | 18744 |
 | [source/main/055zzzzzzj-reach.js](../../../source/main/055zzzzzzj-reach.js) | 6719 |
-| [source/main/055zzzzzzk-last-line-acted.js](../../../source/main/055zzzzzzk-last-line-acted.js) | 38277 |
+| [source/main/055zzzzzzk-last-line-acted.js](../../../source/main/055zzzzzzk-last-line-acted.js) | 38283 |
 | [source/main/055zzzzzzl-acted.js](../../../source/main/055zzzzzzl-acted.js) | 36747 |
 | [source/main/055zzzzzzl-dust.js](../../../source/main/055zzzzzzl-dust.js) | 5338 |
 | [source/main/055zzzzzzm-first-night-acted.js](../../../source/main/055zzzzzzm-first-night-acted.js) | 26659 |
@@ -345,7 +345,7 @@
 | [source/main/055zzzzzzy-offline-copy.js](../../../source/main/055zzzzzzy-offline-copy.js) | 4979 |
 | [source/main/055zzzzzzz-her-knot.js](../../../source/main/055zzzzzzz-her-knot.js) | 15027 |
 | [source/main/055zzzzzzz-warm-up.js](../../../source/main/055zzzzzzz-warm-up.js) | 7292 |
-| [source/main/055zzzzzzz1-open-air.js](../../../source/main/055zzzzzzz1-open-air.js) | 11230 |
+| [source/main/055zzzzzzz1-open-air.js](../../../source/main/055zzzzzzz1-open-air.js) | 12510 |
 | [source/main/055zzzzzzz2-signs-down.js](../../../source/main/055zzzzzzz2-signs-down.js) | 13420 |
 | [source/main/055zzzzzzz3-place-sound.js](../../../source/main/055zzzzzzz3-place-sound.js) | 17010 |
 | [source/main/055zzzzzzz4-how-it-ran.js](../../../source/main/055zzzzzzz4-how-it-ran.js) | 4921 |
