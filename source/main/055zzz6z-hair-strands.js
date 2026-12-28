@@ -74,7 +74,7 @@ const HAIR16 = (() => {
       M.yt[g] = M.rest[(g * N + N - 1) * 3 + 1]; M.long[g] = L > .25 ? 1 : 0;
     }
     for (let k = 0; k < N; k++) { const t = k / (N - 1) * 5, a = Math.min(4, Math.floor(t)), f = t - a, mix = T => T[a] + (T[a + 1] - T[a]) * f; M.gsc[k] = k ? Math.min(.9, mix(GSC) * h) : 1; M.lsc[k] = k ? Math.min(.9, mix(LSC) * h) : 0; }
-    clear(M, rows); M.ok = true; settle(M, o.quick ? 2 : 4, o.quick ? 100 : 240);
+    clear(M, rows); M.ok = true; if (o.later) M.todo = settling(M, o.quick ? 2 : 4, o.quick ? 100 : 240); else settle(M, o.quick ? 2 : 4, o.quick ? 100 : 240);
     return M;
   }
   /* each collider shrinks until the styled guides clear it; a point that starts inside one rests there and does not collide with it */
@@ -129,13 +129,19 @@ const HAIR16 = (() => {
     return M;
   }
   /* stand her still (bones at bind) until the guides stop, and raise the pulled-toward shape by the sag; four rounds */
-  function settle(M, rounds = 4, frames = 240) {
+  function settle(M, rounds = 4, frames = 240) { const q = settling(M, rounds, frames); while (!q.next().done); }
+  /* the same, a little in every picture (28 Dec 2026, docs/PERFORMANCE.md): standing still for sixteen seconds of hair took a tenth of a second in the picture in which somebody was first seen near.
+     Until it is done (M.todo) the hair lies as it was combed. All heads together get `left` milliseconds a picture; behind the dark or a loading picture as long as it takes */
+  let left = 0; const clockH = () => performance.now();
+  if (typeof HH !== 'undefined' && HH.on) HH.on('render:before', () => { left = HH.warm16 && HH.warm16.busy ? 1e9 : 3; }, { id: 'render@hairsteps16', owner: 'claudeA', order: 3, stage: 'render#light116' });
+  function more(M) { const q = M.todo; if (!q || left <= 0) return !q; const t = clockH(); let done = false; do done = q.next().done; while (!done && clockH() - t < left); left -= clockH() - t; if (done) M.todo = null; return done; }
+  function* settling(M, rounds, frames) {
     const { G, N } = M;
     const B = new Float32Array(56 * 16);
     for (let j = 0; j < 26; j++) { const m = j * 16; B[m] = B[m + 5] = B[m + 10] = B[m + 15] = 1; B[m + 12] = M.O[j * 3]; B[m + 13] = M.O[j * 3 + 1]; B[m + 14] = M.O[j * 3 + 2]; }
     for (let round = 0; round < rounds; round++) {
       const st = state(M);
-      for (let f = 0; f <= frames; f++) step(M, st, B, f / 60, 0, 0, 0);
+      for (let f = 0; f <= frames; f++) { step(M, st, B, f / 60, 0, 0, 0); if ((f & 7) === 7) yield; }
       for (let g = 0; g < G; g++) for (let k = 1; k < N; k++) for (let c = 0; c < 3; c++) { const i = (g * N + k) * 3 + c; M.comp[i] += M.rest[i] - st.x[i]; }
     }
   }
@@ -264,6 +270,6 @@ const HAIR16 = (() => {
     nl = nl || 1; st.tip[0] = tx / nl; st.tip[1] = ty / nl; st.tip[2] = tz / nl; st.maxDisp = mx; st.clear = clear;   /* tips: the long hair at the back */
     return st;
   }
-  return { G, N, H, AMIN, AMAX, CZ, YR, COLL, build, model, state, step, reset };
+  return { G, N, H, AMIN, AMAX, CZ, YR, COLL, build, model, state, step, reset, more };
 })();
 if (typeof window !== 'undefined') window.HAIR16 = HAIR16;

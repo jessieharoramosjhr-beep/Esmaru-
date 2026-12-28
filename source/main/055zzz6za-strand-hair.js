@@ -73,7 +73,7 @@ const STRAND16 = (() => {
   }
   /* give a head of hair back (PEOPLE16, when its person makes way for someone nearer) */
   function drop(name, f) { const e = sets.get(f > 0 && f < .985 ? name + '@' + Math.round(f * 50) / 50 : name); if (!e || e.state !== 1) return; for (const k of ['near', 'far']) if (e[k]) { gl.deleteBuffer(e[k].vb); gl.deleteBuffer(e[k].ib); } e.state = 0; e.near = e.far = e.model = null; sets.delete(e.key); }
-  function modelOf(e, origins) { if (!e.model && e.J.guides && typeof HAIR16 !== 'undefined') { const g = e.J.guides; e.model = HAIR16.model({ G: g.G, N: g.N, rest: new Float32Array(g.rest), origins, coll: e.J.coll || [], hold: g.hold || 1, nb: g.nb && new Uint8Array(g.nb), floor: false, most: g.most, pace: g.pace }); } return e.model; }
+  function modelOf(e, origins) { if (!e.model && e.J.guides && typeof HAIR16 !== 'undefined') { const g = e.J.guides; e.model = HAIR16.model({ G: g.G, N: g.N, rest: new Float32Array(g.rest), origins, coll: e.J.coll || [], hold: g.hold || 1, nb: g.nb && new Uint8Array(g.nb), floor: false, most: g.most, pace: g.pace, later: !!HAIR16.more && !/[?&]hairsteps=0/.test(location.search) }); } return e.model; }
 
   /* ---------- light on fibres ---------- */
   /* curl 1: the same light and movement for curly heads (CURL16, tools/hair/ringlets.py). Every curl is a lock on a narrow strip that winds through the air and turns
@@ -243,7 +243,7 @@ gl_FragColor=vec4(post(lsOut(o*wa),vD),(uPass>.5?co/uCut:1.)*uAl);}`);
       Z = typeof HH !== 'undefined' && HH.bySize16, px = Z && Z.on ? Z.point(L.vp || mVP, dist) : 0,   /* on a phone: how much of them one picture point covers (055zzzzzzz8) */
       near = !e.far || lens || (px ? px < Z.hair && !(low && dist > 3.5) : dist < (low ? 3.5 : 9)), G = near ? e.near : e.far, now = o.t ?? performance.now() / 1000; let disp = none;
     if (typeof wind117 === 'function') wind117(B[44], B[45], B[46], air); else air[0] = air[1] = air[2] = 0;
-    const still = typeof S !== 'undefined' && S.cloth117 === false, M = e.beard ? null : modelOf(e, O), sim = o.sim && M && !still && !(typeof S !== 'undefined' && (S.hair117 === false || S.hair16 === false));
+    const still = typeof S !== 'undefined' && S.cloth117 === false, M = e.beard ? null : modelOf(e, O), sim = o.sim && M && !(M.todo && !HAIR16.more(M)) && !still && !(typeof S !== 'undefined' && (S.hair117 === false || S.hair16 === false));
     if (M) { if (!R.st || R.st.M !== M) { R.st = HAIR16.state(M); R.st.M = M; } if (sim) { R.st.wet = o.wet || 0; HAIR16.step(M, R.st, B, now, air[0], air[1], air[2], y); if (R.st.live) disp = R.st.disp; api.sims++; } else if (R.st.live) HAIR16.reset(R.st); }
     const beard = e.beard, curl = beard ? 2 : e.pic ? 1 : 0, pr = program(curl), u = pr.u, a = pr.a, cull = gl.isEnabled(gl.CULL_FACE), blend = gl.isEnabled(gl.BLEND), H = e.O, N = M ? M.N : beard ? 1 : 6; LEADSKIN16._pr = pr; gl.useProgram(pr.p); LEADSKIN16.lamp(u, L);
     hd.set(B.subarray(32, 48)); for (let c = 0; c < 3; c++) hd[12 + c] -= hd[c] * H[0] + hd[4 + c] * H[1] + hd[8 + c] * H[2];

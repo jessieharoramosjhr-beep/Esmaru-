@@ -134,13 +134,16 @@ const PEOPLE16 = (() => {
     return mine = e;
   };
   api.drop = () => { mine = null; };
-  /* her sculpted hands (055va), fitted to this person's wrists the first time they are drawn */
-  function hands(e, dn, age, ok, eff) {
-    if (e.hands !== null || typeof HANDSKIN === 'undefined' || typeof BHANDS === 'undefined' || !BHANDS.on) return e.hands; e.hands = false;
+  /* her sculpted hands (055va), fitted to this person's wrists: hand after hand while they come nearer (055zzzzzzzk calls api.fitHands), or else the first time they are drawn */
+  function hands(e, dn, age, ok, eff, ms) {
+    if (e.fitting) return fitOn(e, ms); if (e.hands !== null || typeof HANDSKIN === 'undefined' || typeof BHANDS === 'undefined' || !BHANDS.on) return e.hands; e.hands = false;
     const m = meshFor(dn, age, ok, eff), H = e.J.hands; if (!m || !m.D) { e.hands = null; return null; }
     const O = rig97Origins(m.D).map(o => o.slice()); for (let i = 0; i < 26; i++) { const q = e.J.origins[i]; if (i === 19 || i === 21) for (let k = i === 19 ? 26 : 41, n = k + 15; k < n; k++) if (O[k]) for (let c = 0; c < 3; c++) O[k][c] += q[c] - O[i][c]; O[i] = q.slice(); }
-    const h = HANDSKIN.fit({ D: m.D, O, sex: H.sex, sk: H.sk, wr: H.wr, ring: H.ring }); if (h) { h.lead = true; e.hands = h; } return e.hands;
+    e.fitting = HANDSKIN.fitting({ D: m.D, O, sex: H.sex, sk: H.sk, wr: H.wr, ring: H.ring }); return fitOn(e, ms);
   }
+  function fitOn(e, ms) { const end = ms ? performance.now() + ms : Infinity; let r; do r = e.fitting.next(); while (!r.done && performance.now() < end); if (!r.done) return null; e.fitting = null; const h = r.value; if (h) { h.lead = true; e.hands = h; } return e.hands; }
+  /* true: this person's hands are still to be made and can be. With ms: works on them for about so long */
+  api.fitHands = (name, dn, age, ok, eff, ms) => { const e = api.sets.get(name); if (!e || e.state !== 1 || !e.J || !e.J.hands || e.hands !== null && !e.fitting) return false; if (ms) try { hands(e, dn, age, ok, eff, ms); } catch (x) { e.fitting = null; api.err = String(x && x.stack || x).slice(0, 300); } return e.hands === null || !!e.fitting; };
   const read = (hp, k) => hp.u[k] ? Number(gl.getUniform(hp.p, hp.u[k])) || 0 : 0; let tick = 0;
   HH.on('drawHumanMesh:after', function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
     const e = mine; mine = null; if (!e || !dn) return; L = L || {};
