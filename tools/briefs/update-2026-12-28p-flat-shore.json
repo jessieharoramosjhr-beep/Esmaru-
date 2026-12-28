@@ -12,11 +12,15 @@
     ],
     [
      "What changed",
-     "From 1.14.36 the place she runs to is chosen for its flat ground before its distance, and her way there goes round every drop of four blocks or more. Eight islands are checked in the test, with no drop beside the last 58 steps of the run."
+     "Now the place she runs to is chosen for its flat ground before its distance, and her way there goes round every drop of four blocks or more. Eight islands are checked in the test, with no drop beside the last 58 steps of the run."
     ],
     [
      "Drinking the milk",
      "Hold A and Lisuna lifts the bowl with both hands, elbows out, and her head goes further back as it empties. It follows a take Jessie filmed for it. Three swallows, as before."
+    ],
+    [
+     "Past a tree",
+     "Brush a tree trunk on a slope with your shoulder and you walk on round it. Before, it could stop you dead for as long as you pushed the stick. Walk straight at the middle of a trunk and it still stops you, as it should."
     ]
    ]
   },
@@ -30,6 +34,10 @@
     [
      "The bowl",
      "In the milk scene left and right were changed over, so both women’s arms crossed. In HH.reach16.hand side 0 is the person’s own left. Somebody sitting opposite has it the other way round. The numbers from Jessie’s take are in docs/GOING-HOME.md; the footage stays out of the repository."
+    ],
+    [
+     "Past a tree",
+     "slopeSlide16 in 001 is the slide past a corner on sloping ground, where jambSlide107 took the slope for a wall. It runs only for the player, only when something is in the way, and never up ground too steep to climb. Test: tests/trunk-slide.cjs."
     ],
     [
      "What to watch",

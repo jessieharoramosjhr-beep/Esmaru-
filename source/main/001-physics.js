@@ -128,6 +128,7 @@ if(typeof HH!=='undefined'&&typeof HH.on==='function'){
 function jambSlide107(e,wx,wz,step){const L=Math.hypot(wx,wz);if(L<.3||step<=0)return false;const ux=wx/L,uz=wz/L,ahead=.18;
   const along=Math.abs(uz)>=Math.abs(ux)?'z':'x';if(along==='z'?!e.hitZ:!e.hitX)return false;if(Math.abs(along==='z'?ux:uz)>.55)return false;
   const sgn=along==='z'?Math.sign(uz):Math.sign(ux),y0=e.y+.02,fy=Math.floor(e.y+.02);let best=null;
+  if(slopeSlide16(e,along,sgn,step,ahead)!==null)return true;
   /* level lanes first, then off a rim into the lane below, then a threshold the step-up will actually climb */
   const kinds=[(ax,az)=>!coll(ax,y0,az,e.hw,e.h),(ax,az,x,z)=>!coll(ax,fy-.98,az,e.hw,e.h)&&!coll(x,fy-.98,z,e.hw,e.h)&&solidAt(Math.floor(ax),fy-2,Math.floor(az)),
     (ax,az)=>coll(ax,y0,az,e.hw,.4)&&!coll(ax,fy+1.02,az,e.hw,e.h)&&(typeof stepCellOK!=='function'||stepCellOK(Math.floor(ax),Math.floor(az),fy))];
@@ -135,6 +136,17 @@ function jambSlide107(e,wx,wz,step){const L=Math.hypot(wx,wz);if(L<.3||step<=0)r
     const ax=x+(along==='x'?sgn*ahead:0),az=z+(along==='z'?sgn*ahead:0);if(ok(ax,az,x,z)){best=o;break}}if(best!=null)break}
   if(best==null)return false;const d=Math.sign(best)*Math.min(Math.abs(best),Math.max(step,.02));
   if(along==='z')moveBody(e,d,0,0,e.hw,e.h);else moveBody(e,0,0,d,e.hw,e.h);e.onGround=true;return true}
+/* The same past a tree trunk on sloping ground (28 Dec 2026). There the test above always failed, because it took the slope itself for a wall: 4 cm of shoulder
+   against a trunk and the player stood still for as long as the stick was held (Lisuna with the stones for Aulinai). Only past a thing in the way: ground too steep to climb still stops you.
+   Answers null where it has nothing to do. */
+function slopeSlide16(e,along,sgn,step,ahead){
+  const y=terrainSupport111(e.x,e.z,e.hw);if(y===null||e.inWater||Math.abs(e.y-y)>.05)return null;
+  const rise=.002+ahead*WALK111.slope,dx=along==='x'?sgn*ahead:0,dz=along==='z'?sgn*ahead:0;let top=terrainSupport111(e.x+dx,e.z+dz,e.hw);if(top===null||Math.abs(top-y)>rise)return null;
+  for(let k=1;k<=14;k++)for(let m=1;m>=-1;m-=2){const o=k*.05*m,x=e.x+(along==='z'?o:0),z=e.z+(along==='x'?o:0),here=terrainSupport111(x,z,e.hw);
+    if(here===null||bodyBlocked111(x,here+WALK111.skin,z,e.hw,e.h,true))continue;
+    top=terrainSupport111(x+dx,z+dz,e.hw);if(top===null||Math.abs(top-here)>rise||bodyBlocked111(x+dx,top+WALK111.skin,z+dz,e.hw,e.h,true))continue;
+    const d=m*Math.min(k*.05,Math.max(step,.02));e.onGround=true;moveBody(e,along==='z'?d:0,0,along==='x'?d:0,e.hw,e.h);e.onGround=true;return o}
+  return null}
 function waterAt(x,y,z){return get(Math.floor(x),Math.floor(y),Math.floor(z))===WATER}
 
 // Free flight uses metres and seconds. Convert legacy take-off speeds and
