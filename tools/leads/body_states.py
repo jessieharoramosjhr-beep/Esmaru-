@@ -144,6 +144,9 @@ HAND = dict(fat=heavy, thin=lean)
 FACE = dict(fat=[((.049, 1.458, -.036), (.022, .026, .030), (.0098, -.0016, -.0048)), ((.054, 1.426, -.004), (.024, .022, .036), (.0080, -.0030, -.0006)), ((0, 1.398, -.012), (.040, .016, .030), (0, -.0130, -.0030)), ((.042, 1.478, -.052), (.019, .017, .022), (.0040, 0, -.0038)), ((.044, 1.370, .005), (.034, .032, .048), (.0100, 0, 0)), ((0, 1.372, -.028), (.034, .018, .030), (0, 0, -.0090)), ((0, 1.413, -.066), (.024, .012, .016), (.0010, 0, -.0016))],
             thin=[((.044, 1.450, -.044), (.018, .022, .026), (-.0082, 0, .0052)), ((.064, 1.516, -.022), (.015, .019, .022), (-.0052, 0, .0010)), ((.031, 1.493, -.057), (.018, .009, .014), (0, 0, .0026)), ((.052, 1.476, -.045), (.015, .009, .018), (.0022, 0, -.0014)), ((.034, 1.375, -.030), (.018, .032, .028), (-.0046, 0, .0034)), ((.050, 1.424, -.006), (.016, .010, .022), (.0012, 0, 0)), ((0, 1.396, -.030), (.030, .014, .030), (0, .0030, .0030))])
 
+ARM = (3, 4, 5, 6, 18, 19, 20, 21)      # the bones of her arms, down to the wrists
+
+
 def pack(folder, made):
     """weight.bin and weight.json beside lead.bin: how far every point goes at each weight, for her skin, her lashes and brows, her new clothes and her old outfit, and how each one's light turns with it.
     Six signed bytes a point for the way, six for the light, in the order of the files they belong to. Only fetched when she is not at the weight she was made with (055zzzzzzzm)"""
@@ -151,6 +154,7 @@ def pack(folder, made):
     L, raw, V, I = B.read(folder); z = np.load(made); P, D = z['P'], [z['fat'], z['thin']]; join = lambda P: np.unique(np.round(P / 2e-5).astype(np.int64), axis=0, return_index=True, return_inverse=True)[1:]; first, one = join(P); one = one.ravel()
     at = lambda C: C[:, :12].copy().view('<f4').astype(float); w = json.load(open(folder + '/wear.json')); wb = open(folder + '/wear.bin', 'rb').read(); cw = np.frombuffer(wb, 'u1', w['points'] * 32).reshape(-1, 32); c0 = np.fromfile(folder + '/clothes.bin', 'u1').reshape(-1, 32); hb = L['blocks']['hair']; hr = np.frombuffer(raw, 'u1', hb[1], hb[0]).reshape(-1, 32)
     wi = np.frombuffer(wb, '<u2', w['indices'], w['points'] * 32).astype(int).reshape(-1, 3); oi = np.fromfile(folder + '/clothes.idx', '<u2').astype(int).reshape(-1, 3); wide = cKDTree(P[first]); sets = []
+    J4, W4 = V[:, 20:24].astype(int), V[:, 24:28].astype(float); main = J4[np.arange(len(J4)), W4.argmax(1)]; mine = first[~np.isin(main[first], ARM)]; under = cKDTree(P[mine])      # cloth never follows a hand that happens to hang beside it
 
     def turned(P, T, D):
         """how the light on it turns: its own shape before and after"""
@@ -158,7 +162,7 @@ def pack(folder, made):
 
     def cloth(C, tri, stiff):
         """a cloth goes along with the skin under it, a little evened out; what is hard goes as one piece with what it hangs on"""
-        X = at(C); d, j = wide.query(X, k=24); q = 1 / (d ** 2 + 3e-4); q /= q.sum(1)[:, None]; out = [(x[first][j] * q[..., None]).sum(1) for x in D]
+        X = at(C); d, j = under.query(X, k=24); q = 1 / (d ** 2 + 3e-4); q /= q.sum(1)[:, None]; out = [(x[mine][j] * q[..., None]).sum(1) for x in D]
         for a in stiff:
             for o in out: o[a] = o[a].mean(0)
         return out, turned(X, tri, out)
@@ -168,7 +172,7 @@ def pack(folder, made):
         sc = [max(float(np.abs(x).max()), 1e-6) / 127 for x in d]; a = np.concatenate([np.round(x / c) for x, c in zip(d, sc)] + ([np.round((x * 63.5).clip(-127, 127)) for x in n] if n else []), 1).astype('i1'); js['sets'][nm] = dict(at=k, n=len(a), step=[round(c, 9) for c in sc], width=a.shape[1])
         b = a.tobytes(); b += b'\0' * (-len(b) % 4); blob.append(b); k += len(b); print(nm, len(a), 'points,', a.shape[1], 'bytes each; goes at most', [round(float(np.abs(x).max()) * 1e3, 1) for x in d], 'mm')
     # how much further out she reaches, in millimetres for every 4 cm of height: so that her arms hang clear of her (HH.stand16, 055zzzzzz3: W0 W1 W2 sides, F F2 front, B back)
-    J, W4 = V[:, 20:24].astype(int), V[:, 24:28].astype(float); trunk = np.isin(J[np.arange(len(J)), W4.argmax(1)], (0, 1, 7, 8, 9, 10, 11, 12)); Q = [np.r_[P[trunk], at(cw)], *(np.r_[P[trunk] + d[trunk], at(cw) + c] for d, c in zip(D, sets[2][1]))]
+    trunk = np.isin(main, (0, 1, 7, 8, 9, 10, 11, 12)); Q = [np.r_[P[trunk], at(cw)], *(np.r_[P[trunk] + d[trunk], at(cw) + c] for d, c in zip(D, sets[2][1]))]
 
     def outline(X):
         ax, b, zz = np.abs(X[:, 0]), (X[:, 1] / .04).astype(int), X[:, 2]; side = np.where(zz < -.06, 0, np.where(zz < .05, 1, 2)); o = {k: np.zeros(50) for k in ('W0', 'W1', 'W2', 'F', 'F2', 'B')}; ok = (b >= 0) & (b < 50)
