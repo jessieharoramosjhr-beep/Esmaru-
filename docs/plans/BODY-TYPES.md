@@ -52,6 +52,10 @@ on the starved man, a hanging belly, breasts with weight, flank rolls and a nave
 **So:** nothing is invented. The surface of Jessie's sculpts is baked into relief pictures laid out for the creator's shared body (heavy, half starved, starved, for a man and a woman), beside `bend-s1/2.jpg`, and mixed in by the same share as
 the shape; what the net can carry (the belly's fold, the breast, the hip bones) moves the points themselves. The false dents go.
 
+**First try, 19:52, offline, looked at:** the starved man has ribs, breastbone, hip bones and the hollow under the rib arch; the heavy one a hanging belly, a chest with weight and a navel. Same net, one relief picture of 1024. Jessie's
+sculpts are fitted again at their full number of points (within about 1 mm), stood with the arms down, and every element of the picture takes the lean of the sculpt's surface against the net's. The sculpted linen and a finger's
+width round it are left out. Next: the woman's two, the half-starved ones, then the step in the creator that mixes them in (`055zzz7g`, task 15's branch).
+
 ## Frame rules
 
 The shape is laid once when it changes, never per picture; the layers are bytes a point (Mateo's cost is the measure); on a phone people further than close range use the light net with the same layers.
