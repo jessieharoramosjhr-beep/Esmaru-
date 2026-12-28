@@ -1,0 +1,8 @@
+const fs=require('fs'),M=require('/home/user/Esmaru-/tests/mateo-model.cjs'),{chromium}=require('playwright');
+(async()=>{await new Promise(r=>M.server.listen(0,'127.0.0.1',r));const b=await chromium.launch({channel:'chromium',executablePath:process.env.CHROMIUM_PATH,args:M.ARGS}),{page,ev}=await M.open(b,'/index.html?charlab&lisuna',{width:420,height:570},M.LAB);await M.manualLab(page);
+ await page.waitForFunction(()=>window.ALVARO_MESH&&(ALVARO_MESH.outfitReady||ALVARO_MESH.error)&&window.MATEO16&&MATEO16.entry&&MATEO16.entry.O56,null,{timeout:200000});await page.evaluate(()=>cancelAnimationFrame(CHARLAB.raf));await ev(M.ME);
+ const be=async s=>{await ev(`(()=>{const d=CHARLAB.people[0].dn;ALVARO_BODY.build(true);d.alvBase16=d.alvBase16||{fat:.35,fit:.4};${s};d._v=(d._v||1)+1;FAM.dna=d;ALVARO_BODY.build(true);return 1})()`);for(let i=0;i<8;i++){await page.evaluate(()=>CHARLAB.capture());await page.waitForTimeout(60)}};
+ for(const [n,s] of [['as',''],['heavy','d.fat=1;d.fit=d.alvBase16.fit;d.starve1=0'],['starved','d.fat=.02;d.fit=.12;d.starve1=1'],['strong','d.fat=d.alvBase16.fat;d.fit=1;d.starve1=0']]){await be(s);
+  const r=JSON.parse(await ev(`JSON.stringify((()=>{const f=new Float32Array(MATEO16.entry.skin),n=MATEO16.entry.n,a=[];for(let i=0;i<n;i++)a.push(+f[i*12].toFixed(5),+f[i*12+1].toFixed(5),+f[i*12+2].toFixed(5));return{a,mix:ALVARO_BODY.mix.slice(),sig:ALVARO_BODY.sig,base:CHARLAB.people[0].dn.alvBase16,grown:MATEO16.grown}})())`));
+  fs.writeFileSync(process.argv[2]+'/mateo-'+n+'.json',JSON.stringify(r.a));console.log(n,r.a.length/3,r.mix,r.sig,JSON.stringify(r.base),r.grown)}
+ await b.close();M.server.close();process.exit(0)})().catch(e=>{console.log('ERR',e.message);process.exit(1)});
