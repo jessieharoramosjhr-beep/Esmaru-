@@ -52,7 +52,8 @@
   const frame0 = frame;
   frame = function (ts) {
     const t0 = performance.now();
-    if (Z.lastTs && ts > Z.lastTs) { const ms = Math.min(250, ts - Z.lastTs); if (!Z.pace30 || ms > 20) Z.ema = Z.ema * .9 + ms * .1; }
+    /* one long frame is something being made, not a slow chip (28 Dec 2026): it counts only if the next one is long as well */
+    if (Z.lastTs && ts > Z.lastTs) { const ms = Math.min(250, ts - Z.lastTs), spike = ms > 60 && ms > Z.ema * 3; if (spike && !Z.spike) Z.spike = true; else { Z.spike = false; if (!Z.pace30 || ms > 20) Z.ema = Z.ema * .9 + ms * .1; } }
     Z.lastTs = ts; Z.frame++;
     // First Light polls input even when the founder simulation is paused.
     // Its manual camera path used to miss the resolution governor entirely.

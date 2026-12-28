@@ -1,6 +1,6 @@
 # The Eagle Eye: slowed world, clues you can hear, scent you can see
 
-Plan and task handoff. Written 28 December 2026, task 61 in [the tracker](unfinished-work.md). **A plan only. Nothing is built, and nobody starts until Jessie says so** (Jessie, 28 Dec: "Ok now that we have a plan make a doc and put it in tracker don't start tho").
+Plan and task handoff. Written 28 December 2026, task 63 in [the tracker](unfinished-work.md). **A plan only. Nothing is built, and nobody starts until Jessie says so** (Jessie, 28 Dec: "Ok now that we have a plan make a doc and put it in tracker don't start tho").
 
 **[J]** Jessie's words or decision. **[P]** proposed by Claude, not confirmed by Jessie. **[S, by search]** sourced, read in the search engine's summary of the page and not on the page itself. **[G]** a game inference. **[code]** read in the code on 28 December.
 

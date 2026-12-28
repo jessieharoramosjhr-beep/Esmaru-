@@ -1,0 +1,48 @@
+/* =====================================================================================================================
+   055zzzzzzz WARM16: when a mission opens, everything round her is built behind the dark (HH.warm16).
+   Jessie, 28 Dec 2026: "I can't even play the first supper without it like glitching out ... it moves so slowly and you
+   can't even move the camera without it like taking like 4 seconds like lagging." Work sheet 58, docs/PERFORMANCE.md.
+   Why: a person's clothes, a tree, a rock and the shaders that paint them are made the first time they come into the picture.
+   The first picture of the supper made the whole table at once, and every turn of the camera made whatever stood there.
+   What: the scene already opens behind a dark sheet (055zzz7b, hold). Before it lifts, the lens is turned all the way round,
+   a quarter at a time, and each side is drawn until nothing new had to be made for it. Her story stands still meanwhile: only
+   the picture is drawn, no clock of hers runs. After a second a thin line at the foot of the dark shows how far it is.
+   At most fourteen seconds; then the scene opens with whatever is there, and the rest is made in play as before.
+   Frame rules: nothing in play. The resolution governor (055zzc) starts afresh when the dark lifts, or it would take the
+   building for a slow chip and drop the picture to its lowest.
+   Off with ?warm=0. HH.warm16.last says what the last one did.
+   ===================================================================================================================== */
+HH.warm16 = (() => {
+  const api = { on: !/[?&]warm=0/.test(location.search), last: null }, LIMIT = 14000, SIDES = 4;
+  let side = -1, turn = 0, tries = 0, quiet = 0, t0 = 0, sheet = null, bar = null, looking = false, W = null;
+  const CAM = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0 }, made = () => typeof GLMEM16 !== 'undefined' && GLMEM16.on ? GLMEM16.stats.made : NaN;
+  { const old = cinematicFrame69; cinematicFrame69 = function () {
+      const c = old.apply(this, arguments); if (!looking || !c) return c;
+      CAM.x = c.x; CAM.y = c.y; CAM.z = c.z; CAM.yaw = c.yaw + turn; CAM.pitch = c.pitch * .5; return CAM; }; }
+  function line(dark, part) {
+    if (!bar) { if (performance.now() - t0 < 1000) return; bar = document.createElement('i'); bar.style.cssText = 'position:absolute;left:50%;bottom:11%;width:min(34vw,220px);height:2px;margin-left:calc(min(34vw,220px)/-2);background:rgba(246,236,214,.14);overflow:hidden';
+      bar.innerHTML = '<b style="display:block;width:100%;height:100%;background:linear-gradient(90deg,#b8862f,#f0c466);transform-origin:0 50%;transform:scaleX(.03);transition:transform .8s ease-out"></b>'; dark.appendChild(bar); }
+    bar.firstChild.style.transform = 'scaleX(' + Math.max(.03, Math.min(1, part)).toFixed(3) + ')';
+  }
+  function end(why) {
+    const now = performance.now(); W.ms = Math.round(now - t0); W.why = why; api.last = W; sheet = bar = null; side = -1; if (typeof SHADE16 !== 'undefined') SHADE16.fast?.(false);
+    const Z = window.SMOOTH16?.Z; if (Z) { Z.ema = 16.7; Z.lowT = Z.slowT = 0; Z.lastTs = 0; } DR.ema = 16; DR.lowT = 0; return true;
+  }
+  /* one step behind the dark; true once there is nothing left to do. From a timer (the supper reads the controller between pictures) it only answers. */
+  api.step = function (dark, timer) {
+    if (!api.on || api.done === dark && sheet !== dark) return true; if (timer) return false; const now = performance.now();
+    if (sheet !== dark) { sheet = api.done = dark; t0 = now; side = -1; bar = null; W = { shots: 0, made: 0, long: 0, shaders: 0 }; if (typeof SHADE16 !== 'undefined') { SHADE16.fast?.(true); W.shaders = SHADE16.left?.() || 0; } }
+    if (now - t0 > LIMIT) return end('time');
+    /* the shaders first: they are being built beside the game, and a picture that needs one would have to stop and wait for it */
+    const left = typeof SHADE16 !== 'undefined' && SHADE16.on ? SHADE16.left() : 0;
+    if (side < 0) { if (left && now - t0 < 8000) { line(dark, .5 * (1 - left / Math.max(left, W.shaders))); return false; } side = 0; turn = tries = quiet = 0; W.waited = Math.round(now - t0); }
+    /* the ground too: every piece still waiting, and the one rebuild the game does when things have settled (010), which came two seconds into play */
+    if (!W.settled) { W.settled = true; HH.settle16?.(); W.ground = dirtyChunks.size; } while (dirtyChunks.size && performance.now() - now < 90) if (!processDirty(1)) break;
+    const m0 = made(); looking = true; try { HU.builds = 0; buildBudget(); render(); } catch (e) { W.err = String(e && e.message || e); } finally { looking = false; }
+    const n = made() - m0, ms = performance.now() - now; W.shots++; W.made += n || 0; if (ms > W.long) W.long = Math.round(ms);
+    quiet = n > 0 || dirtyChunks.size && side === SIDES - 1 ? 0 : quiet + 1; line(dark, .5 + .5 * (side + Math.min(1, ++tries / 6)) / SIDES);
+    if (quiet >= 2 || tries >= (dirtyChunks.size && side === SIDES - 1 ? 60 : 12)) { side++; turn = side * Math.PI * 2 / SIDES; tries = quiet = 0; if (side >= SIDES) return end('built'); }
+    return false;
+  };
+  return api;
+})();

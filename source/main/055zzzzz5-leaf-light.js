@@ -334,15 +334,20 @@ if (typeof l116EdgeBuild === 'function') { const old = l116EdgeBuild; l116EdgeBu
 const beat16 = () => { now16 = performance.now(); if (HH.worn16 && EDGE16.builds !== HH.worn16.builds) bare16(); try { hour16 = Math.floor(plNow() * 24); } catch (_) { hour16 = 0; } };
 /* the scattered tufts, flowers and shrubs too. It is asked last, because the yard rule of 048 puts back any plant that stands on grass */
 if (typeof gcValid82 === 'function') { const old = gcValid82; gcValid82 = function (it) { old.apply(this, arguments); if (it.ok && it.k !== 'rock' && worn82(it.x, it.z) > (it.k === 'tuft' || it.k === 'flw' ? 70 : 40)) it.ok = false; }; }
+/* how long the answer about a plant holds: half a second within 14 metres, four seconds or so farther off (28 Dec 2026: working out how old and
+   how tall every tree within 140 metres is, twice a second, took a sixth of the supper's frame, and all of them at once when the hour turned) */
+const hold16 = (x, z, r) => { const dx = x - camEx, dz = z - camEz; return dx * dx + dz * dz < 196 ? 420 + r * 300 : 3200 + r * 2200; }, sameHour16 = h => h === hour16 || h < hour16 && h > hour16 - 3;
 const BARE16 = { hide: true }, LOW16 = new Set(['bracken', 'tabaiba', 'rushb']);
 if (typeof plFloraDress === 'function') { const old = plFloraDress; plFloraDress = function (f) {
-  if (f && f._t16 > now16 && f._h16 === hour16) return f._d16; const r = f && LOW16.has(f.kind) && !f.crop && worn82(f.x, f.z) > 70 ? BARE16 : old.apply(this, arguments);
-  if (f && typeof f === 'object' && now16) { f._d16 = r; f._h16 = hour16; f._t16 = now16 + 420 + (Math.abs(f.x * 7.919) % 1) * 300; } return r; }; }
+  if (f && f._t16 > now16 && sameHour16(f._h16)) return f._d16; const r = f && LOW16.has(f.kind) && !f.crop && worn82(f.x, f.z) > 70 ? BARE16 : old.apply(this, arguments);
+  if (f && typeof f === 'object' && now16) { f._d16 = r; f._h16 = hour16; f._t16 = now16 + hold16(f.x, f.z, Math.abs(f.x * 7.919) % 1); } return r; }; }
 if (typeof plDressTree === 'function') { const old = plDressTree; plDressTree = function (tr, sp) {
   const v = typeof worldVer !== 'undefined' ? worldVer : 0, still = typeof TC112 !== 'undefined' && TC112.vis;
-  if (tr && !still && tr._t16 > now16 && tr._h16 === hour16 && tr._ftv === v && tr._phase === 'live') { PL.dress = tr._d16; return tr._lk; }
-  const r = old.apply(this, arguments), d = PL.dress; if (!tr || !d || !r || r === 'gone' || sp === 'dragonold' || !IB82.M[d.mesh]) return r;
-  d.y0 = treeFoot16(tr) - tr.y; tr._lk = r + ':' + d.y0.toFixed(2); if (now16) { tr._d16 = d; tr._h16 = hour16; tr._t16 = now16 + 420 + (Math.abs(tr.x * 7.919 + tr.z * 3.77) % 1) * 300; } return tr._lk; }; }
+  /* the dead, the fallen and the kinds without a life of their own are held as well: hundreds of them were asked about again in every picture */
+  if (tr && !still && tr._t16 > now16 && sameHour16(tr._h16) && tr._v16 === v) { PL.dress = tr._d16; return tr._r16; }
+  let r = old.apply(this, arguments); const d = PL.dress;
+  if (!tr || !d || !r || r === 'gone' || sp === 'dragonold' || !IB82.M[d.mesh]) { if (tr && now16) { tr._d16 = r && r !== 'gone' ? d : null; tr._r16 = r; tr._v16 = v; tr._h16 = hour16; tr._t16 = now16 + hold16(tr.x, tr.z, Math.abs(tr.x * 7.919 + tr.z * 3.77) % 1); } return r; }
+  d.y0 = treeFoot16(tr) - tr.y; r = tr._lk = r + ':' + d.y0.toFixed(2); if (now16) { tr._d16 = d; tr._r16 = r; tr._v16 = v; tr._h16 = hour16; tr._t16 = now16 + hold16(tr.x, tr.z, Math.abs(tr.x * 7.919 + tr.z * 3.77) % 1); } return tr._lk; }; }
 { const old = treeModel; treeModel = function (sp) { const r = old.apply(this, arguments), d = PL.dress; if (d && d.y0 && d.sp === sp && r.length === 1 && r[0][0] === d.mesh) r[0][2] = d.y0; return r; }; }
 { const old = drawTreesI; drawTreesI = function () { beat16(); return old.apply(this, arguments); }; }
 /* a felled tree goes over as the tree it was. 008 drew it from the old building pieces, and a palm or a pine turned into a brown lump as it fell */

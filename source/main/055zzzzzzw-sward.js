@@ -28,6 +28,7 @@ HH.sward16 = (() => {
   /* one place in the grid, written into slot o. A place where no grass stands gets no size */
   function put(cx, cz, o) {
     const V = W.V, r0 = hash81(cx, cz, 1601), r1 = hash81(cx, cz, 1602), r2 = hash81(cx, cz, 1603), x = (cx + .06 + .88 * r0) * W.C, z = (cz + .06 + .88 * r1) * W.C, X = Math.floor(x), Z = Math.floor(z); V[o + 4] = V[o + 5] = V[o + 6] = 0; V[o] = x; V[o + 2] = z;
+    const w0 = IB82.swept; if (w0 && w0.on && (x - w0.x) * (x - w0.x) + (z - w0.z) * (z - w0.z) < w0.r2) return;   /* ground people have cleared to sit on: at the birthday supper it stood up through the mat and hid the food (28 Dec) */
     if (X < 2 || Z < 2 || X > SX - 3 || Z > SZ - 3) return; const g = groundY(X, Z); if (g < SEA + 1) return; const b = world[IDX(X, g, Z)]; if (b !== GRASS || get(X, g + 1, Z)) return;
     const A = G119.A, B = G119.B; let wet = .5; if (A && B) { const i = (X + Z * SX) * 4; if (A[i] > 90 || A[i + 1] > 90 || A[i + 2] > 110 || A[i + 3] > 110 || B[i] > 110 || B[i + 2] > 110 || G119.C && G119.C[i + 1] > 60) return; wet = B[i + 3] / 255; }
     if (typeof roadG !== 'undefined' && roadG[X + Z * SX]) return;
@@ -40,10 +41,11 @@ HH.sward16 = (() => {
     V[o + 1] = y - .014; V[o + 3] = r2 * 97; V[o + 4] = w; V[o + 5] = h; V[o + 6] = w; V[o + 7] = lean(y1 - y) * 64 + lean(y2 - y);   /* how the ground slopes, so the whole foot of a clump lies on it */ V[o + 8] = t * (1 + .34 * dd); V[o + 9] = t * (1 + .14 * dd); V[o + 10] = t * (1 - .06 * dd); V[o + 11] = 0;
   }
   function size() { const q = window.EsmaruPerf131?.enabled() ? 0 : S.quality ?? 1, small = q === 0 || typeof iosGpu131 !== 'undefined' && iosGpu131; W.R = q === 0 ? 4.5 : small ? 5.5 : q >= 2 ? 11 : 9; W.C = small ? .27 : .2; const N = Math.ceil(W.R * 2 / W.C) + 4; if (N === W.N) return; W.N = N; W.V = new Float32Array(N * N * 12); W.key = new Int32Array(N * N * 2).fill(1e9); W.full = true; }
-  const mod = (a, n) => ((a % n) + n) % n; let ox = 1e9, oz = 1e9, turn = 0, seen = '', dirty = false;
+  const mod = (a, n) => ((a % n) + n) % n; let ox = 1e9, oz = 1e9, turn = 0, seen = '', dirty = false, swX = 0, swZ = 0;
   /* step the carpet after the lens: only what is new is worked out, a few hundred places a frame at most, and 24 old ones are looked at again so new paths and floors show */
   function follow(x, z) {
-    size(); const N = W.N, C = W.C, a = Math.floor(x / C / 3) * 3 + 1 - (N >> 1), b = Math.floor(z / C / 3) * 3 + 1 - (N >> 1), k = W.key, ver = (typeof worldVer !== 'undefined' ? worldVer : 0) + ':' + (HH.worn16 ? HH.worn16.builds : 0); if (ver !== seen) { seen = ver; turn = 0; }
+    size(); { const w = IB82.swept, sx = w && w.on ? w.x : 0, sz = w && w.on ? w.z : 0; if (sx !== swX || sz !== swZ) { swX = sx; swZ = sz; W.key.fill(1e9); ox = 1e9; W.full = true; } }
+    const N = W.N, C = W.C, a = Math.floor(x / C / 3) * 3 + 1 - (N >> 1), b = Math.floor(z / C / 3) * 3 + 1 - (N >> 1), k = W.key, ver = (typeof worldVer !== 'undefined' ? worldVer : 0) + ':' + (HH.worn16 ? HH.worn16.builds : 0); if (ver !== seen) { seen = ver; turn = 0; }
     let left = W.full ? N * N : 700; W.full = false;
     if (a !== ox || b !== oz || W.more) { ox = a; oz = b; W.more = false; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const cx = a + i, cz = b + j, s = mod(cx, N) + mod(cz, N) * N; if (k[s * 2] === cx && k[s * 2 + 1] === cz) continue; if (left-- <= 0) { W.more = true; W.V[s * 12 + 5] = 0; continue; } k[s * 2] = cx; k[s * 2 + 1] = cz; if (put(cx, cz, s * 12) === -1) { k[s * 2 + 1] = 1e9; W.more = true; } dirty = true; } }
     for (let n = 0; n < 24; n++) { const s = turn = (turn + 1) % (N * N); if (k[s * 2] > 1e8) continue; if (k[s * 2 + 1] > 1e8) continue; const o = s * 12, h = W.V[o + 5], y = W.V[o + 1]; put(k[s * 2], k[s * 2 + 1], o); if (h !== W.V[o + 5] || y !== W.V[o + 1]) dirty = true; }
@@ -55,7 +57,7 @@ HH.sward16 = (() => {
     try {
       follow(camEx, camEz); const u = pr.u, A = pr.a, ext = IB.ext, n = W.N * W.N; if (!W.buf) { W.buf = gl.createBuffer(); dirty = true; }
       gl.bindBuffer(gl.ARRAY_BUFFER, W.buf); if (W.sz !== n) { gl.bufferData(gl.ARRAY_BUFFER, W.V, gl.DYNAMIC_DRAW); W.sz = n; dirty = false; } else if (dirty) { gl.bufferSubData(gl.ARRAY_BUFFER, 0, W.V); W.ups++; dirty = false; }
-      const s0 = IB82.swept; W.n = 0; enableAttrs(A.aPos, A.aNor, A.aCol, A.iA, A.iB, A.iC); for (const a of [A.iA, A.iB, A.iC]) ext.vertexAttribDivisorANGLE(a, 1);
+      W.n = 0; enableAttrs(A.aPos, A.aNor, A.aCol, A.iA, A.iB, A.iC); for (const a of [A.iA, A.iB, A.iC]) ext.vertexAttribDivisorANGLE(a, 1);
       const per = Math.floor(n / K); for (let v = 0; v < K; v++) { const M = ib82Mesh(NAMES[v]); if (!M.leaf16 || M.n0 === undefined) continue; const c = M.n - M.n0; if (c <= 0) continue; leaf16Set(u, true, M, leaf16Rec(NAMES[v], M)); gl.uniform4f(u.uPk9, M.push[0], M.push[1], M.push[2], W.R);
         gl.bindBuffer(gl.ARRAY_BUFFER, M.buf); gl.vertexAttribPointer(A.aPos, 3, gl.FLOAT, false, 36, 0); if (A.aNor !== undefined) gl.vertexAttribPointer(A.aNor, 3, gl.FLOAT, false, 36, 12); gl.vertexAttribPointer(A.aCol, 3, gl.FLOAT, false, 36, 24);
         const o = v * 48, st = 48 * K; gl.bindBuffer(gl.ARRAY_BUFFER, W.buf); gl.vertexAttribPointer(A.iA, 4, gl.FLOAT, false, st, o); gl.vertexAttribPointer(A.iB, 4, gl.FLOAT, false, st, o + 16); gl.vertexAttribPointer(A.iC, 4, gl.FLOAT, false, st, o + 32);
