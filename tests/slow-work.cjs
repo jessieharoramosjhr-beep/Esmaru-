@@ -18,15 +18,15 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   for (let i = 0; i < 60 && await J('dirtyChunks.size') > 0; i++) await wait(1000);
 
   /* 1. a listener on the calls that send maps to the graphics chip: the old way sends one of the whole island, the new one twenty strips */
-  const same = await J(`(()=>{const N=SX,A={},P=WebGLRenderingContext.prototype,t2=P.texImage2D,ts=P.texSubImage2D,strips=[];
-    P.texImage2D=function(){const d=arguments[8];if(arguments[3]===N&&arguments[4]===N&&d)A.old=new Uint8Array(d);return t2.apply(this,arguments)};P.texSubImage2D=function(){const d=arguments[8];if(arguments[4]===N&&arguments[5]===16&&d){A.neu=A.neu||new Uint8Array(N*N*4);A.neu.set(d,arguments[3]*N*4);strips.push(arguments[3]/16)}return ts.apply(this,arguments)};
+  const same = await J(`(()=>{const N=SX,A={},P=gl,t2=P.texImage2D,ts=P.texSubImage2D,strips=[];
+    P.texImage2D=function(){const d=arguments[8];if(arguments[3]===N&&arguments[4]===N&&d)A.old=new Uint8Array(d);return t2.apply(P,arguments)};P.texSubImage2D=function(){const d=arguments[8];if(arguments[4]===N&&arguments[5]===16&&d){A.neu=A.neu||new Uint8Array(N*N*4);A.neu.set(d,arguments[3]*N*4);strips.push(arguments[3]/16)}return ts.apply(P,arguments)};
     try{const M=HH.slow16;M.finish();worldVer++;L116.hnT=-1e9;let a=performance.now();M.whole();const whole=performance.now()-a;worldVer++;L116.hnT=-1e9;l116HeightTex();const started=M.busy();a=performance.now();M.finish();const cut=performance.now()-a;let d=0;for(let i=0;i<A.old.length;i++)if(A.old[i]!==A.neu[i])d++;
       const flat=A.neu.filter((x,i)=>i%4===3&&x!==255).length;return{d,of:A.old.length,strips,me:Math.floor(P.z/16),whole:Math.round(whole),cut:Math.round(cut),started,shaded:flat}}finally{P.texImage2D=t2;P.texSubImage2D=ts}})()`);
   console.log('    ground', JSON.stringify(same)); const row = await J('Math.floor(P.z/16)');
   ok(same.d === 0 && same.started && same.strips.length === same.of / (320 * 16 * 4) && new Set(same.strips).size === same.strips.length && same.shaded > 100, 'made in ' + same.strips.length + ' strips it is the very same map, open sky and all'); ok(same.strips[0] === row, 'and the strip you stand in comes first');
 
   /* 2. the fog: a hill raised by hand, then taken down again */
-  const fog = await J(`(()=>{const M=HH.slow16,P=WebGLRenderingContext.prototype,ts=P.texSubImage2D;let neu=null;P.texSubImage2D=function(){if(arguments[4]===SX&&arguments[5]===SZ&&arguments[8])neu=new Uint8Array(arguments[8]);return ts.apply(this,arguments)};
+  const fog = await J(`(()=>{const M=HH.slow16,P=gl,ts=P.texSubImage2D;let neu=null;P.texSubImage2D=function(){if(arguments[4]===SX&&arguments[5]===SZ&&arguments[8])neu=new Uint8Array(arguments[8]);return ts.apply(P,arguments)};
     try{M.finish();const n0=M.fogSame,f0=M.fog;worldVer++;FOG119.hT=-1e9;fog9Tex();const left=M.fogSame-n0,idle=!M.busy();const hill=[];for(let z=100;z<112;z++)for(let x=100;x<112;x++){const i=x+z*SX;hill.push([i,terrainHeights[i]]);terrainHeights[i]=Math.min(SY-2,Math.max(SEA+3,terrainHeights[i]+4))}
       let o;try{worldVer++;FOG119.hT=-1e9;fog9Tex();const began=M.busy();M.finish();const old=fog9Map();let d=0;for(let i=0;i<old.length;i++)if(old[i]!==neu[i])d++;o={left,idle,began,made:M.fog-f0,d,of:old.length}}finally{for(const [i,h] of hill)terrainHeights[i]=h;worldVer++;FOG119.hT=-1e9;fog9Tex();M.finish()}return o}finally{P.texSubImage2D=ts}})()`);
   console.log('    fog', JSON.stringify(fog)); ok(fog.left === 1 && fog.idle, 'while no ground is raised or dug the fog keeps its map'); ok(fog.began && fog.made === 1 && fog.d === 0, 'a hill raised: made row by row it is the very same map');
