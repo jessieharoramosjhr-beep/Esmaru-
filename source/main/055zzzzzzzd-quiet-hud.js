@@ -54,6 +54,14 @@ HH.quietHud16 = (() => {
       api.rest = () => { if (!api.on) return false; const t = performance.now(); if (!other && t < at) { api.rests++; return true; }
         for (let i = 0; i < 3; i++) if (!seen[i] || !seen[i].isConnected) { const e = document.getElementById(IDS[i]); if (e && e !== seen[i]) eye.observe(e, { attributes: true, childList: true, characterData: true, subtree: true }); seen[i] = e; }
         other = false; at = t + 400; api.looks++; return false; }; }
+    /* 5. the card with what comes next (013). In every picture five modules went over it one after another: the first put in its own words, the next ones theirs over them, and the page took both down.
+       Now ten times a second, and the words that stand at the end go on the page once, if they are others. Whoever writes on it from elsewhere (the island night) is heard in the same way */
+    if (typeof objectiveTick837 === 'function') { const tick = objectiveTick837, d = Object.getOwnPropertyDescriptor(Node.prototype, 'textContent'), late = []; let next = 0, el = null, inside = false; api.cards = api.words = 0;
+      const word = c => { if (!c) return; let want = null; late.push(() => { const w = want; want = null; if (w !== null && d.get.call(c) !== w) { api.words++; d.set.call(c, w); } });
+        Object.defineProperty(c, 'textContent', { configurable: true, get() { return want === null ? d.get.call(c) : want; }, set(v) { v = v === null || v === undefined ? '' : String(v); if (!api.on) d.set.call(c, v); else if (inside) want = v; else if (d.get.call(c) !== v) { api.words++; d.set.call(c, v); } } }); };
+      objectiveTick837 = function () { if (!api.on || inside) return tick.apply(this, arguments); const t = performance.now(); if (t < next && t > next - 100) return; next = t + 95; api.cards++;
+        if (!el) { el = document.getElementById('obj837'); if (el) for (const q of ['small', 'b', 'p']) word(el.querySelector(q)); }
+        inside = true; try { return tick.apply(this, arguments); } finally { inside = false; for (let i = 0; i < late.length; i++) late[i](); } }; }
   } catch (e) { api.err = String(e && e.stack || e).slice(0, 300); }
   return api;
 })();

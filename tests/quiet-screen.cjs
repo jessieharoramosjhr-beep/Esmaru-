@@ -4,6 +4,7 @@
      3. the rings of health, stamina and focus: after the four modules have drawn them the page says the same as before, and is not touched when nothing changed;
      4. the dark rim of the picture is as strong as it was, to a hundredth, and is written fifty times where it was written a thousand;
      4b. the notice and the small card stand where they stood, and the page is only asked for it when something on it is another;
+     4c. the card with what comes next says what it said, and its words go on the page once;
      5. walking about, the browser works out the page's styles and lays it out far less often than once for each of the old writers.
    Run: node tests/quiet-screen.cjs   Pictures: qa/quiet-screen/ */
 process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.argv[2] = 'First Light';
@@ -48,6 +49,12 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     for (const [w, css] of say) { if (w) ev(`toast('test16',${JSON.stringify(w)},6000)`); if (o) o.style.cssText = keep + ';' + css; await two(); const a = all(); Q.on = false; await two(); const b = all(); Q.on = true; n++; at.push(b); if (a !== b) bad.push([w.slice(0, 14), css, a, b]); }
     if (o) o.style.cssText = keep; await new Promise(r => setTimeout(r, 900)); const r0 = Q.rests, l0 = Q.looks; for (let i = 0; i < 14; i++) await two(); return { n, bad, at, rests: Q.rests - r0, looks: Q.looks - l0, err: Q.err }; });
   console.log('    notice', JSON.stringify(stand)); ok(stand.n === 5 && !stand.bad.length && !stand.err, 'the notice and the small card stand where they stood, at the next picture'); ok(stand.rests > stand.looks, 'and are asked for ' + stand.looks + ' times in ' + (stand.rests + stand.looks) + ' pictures');
+
+  /* 4c. the card with what comes next: the same words and the same look as when five modules wrote on it in every picture, and the page is left alone in between */
+  const card = await page.evaluate(async () => { const ev = window.__fix111.ev, Q = HH.quietHud16, two = () => new Promise(r => { let n = 0; const f = () => ++n > 2 ? r() : requestAnimationFrame(f); f(); }), wait = ms => new Promise(r => setTimeout(r, ms)), el = () => document.getElementById('obj837'), say = () => { const e = el(); return e ? [e.className.replace(/quiet1199/g, '').trim(), ...['small', 'b', 'p'].map(q => e.querySelector(q).textContent)].join('|') : 'none'; };
+    const bad = [], seen = []; for (let i = 0; i < 4; i++) { if (i === 2) ev(`WX.r=.9`); await wait(260); await two(); const a = say(); Q.on = false; await two(); const b = say(); Q.on = true; seen.push(b.slice(0, 90)); if (a !== b) bad.push([a, b]); }
+    let n = 0; const o = new MutationObserver(l => { for (const m of l) if (m.type === 'childList') n++; }); if (el()) o.observe(el(), { childList: true, subtree: true }); const count = async on => { Q.on = on; await two(); n = 0; const c0 = Q.cards; for (let i = 0; i < 12; i++) await two(); await two(); return [n, Q.cards - c0]; }; const neu = await count(true), old = await count(false); Q.on = true; o.disconnect(); return { bad, seen, neu, old, err: Q.err }; });
+  console.log('    card', JSON.stringify(card)); ok(!card.bad.length && !card.err, 'the card of what comes next says what it said'); ok(card.neu[0] <= card.old[0] && card.neu[0] <= 2, 'its words were put on the page ' + card.neu[0] + ' times in some forty pictures, ' + card.old[0] + ' without');
 
   /* 5. walking */
   const cdp = await page.context().newCDPSession(page); await cdp.send('Performance.enable'); const met = async () => { const m = (await cdp.send('Performance.getMetrics')).metrics, g = n => (m.find(q => q.name === n) || {}).value || 0; return { lay: g('LayoutCount'), ms: g('LayoutDuration') * 1e3, style: g('RecalcStyleCount'), sms: g('RecalcStyleDuration') * 1e3, n: await page.evaluate(() => window.__pics16) }; };
