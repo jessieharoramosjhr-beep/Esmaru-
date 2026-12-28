@@ -131,16 +131,16 @@ HH.goingHome16 = (() => {
       c117Cast(a.who, a.x, a.y, a.z, a.yaw, 'home16man', o); } }
 
   /* ---------- stones: hers, the loose ones, the ones in somebody's arms. Drawn with the island's own (BURY16) ---------- */
-  const ST = { n: 0, m: new Array(80).fill(''), d: new Float32Array(80 * 5), t: 0 }, NAME = [0, 1].map(f => [0, 1, 2].map(k => [0, 1, 2].map(v => 'bury16' + 'ef'[f] + k + v)));
+  const ST = { n: 0, pit: 0, m: new Array(80).fill(''), d: new Float32Array(80 * 5), t: 0 }, NAME = [0, 1].map(f => [0, 1, 2].map(k => [0, 1, 2].map(v => 'bury16' + 'ef'[f] + k + v)));
   function stoneAt(flat, k, v, x, y, z, yaw, s) { if (ST.n >= 80) return; const i = ST.n++; ST.m[i] = NAME[flat][k][v]; const j = i * 5; ST.d[j] = x; ST.d[j + 1] = y; ST.d[j + 2] = z; ST.d[j + 3] = yaw; ST.d[j + 4] = s; }
-  { const old = scatterDraw82; scatterDraw82 = function () { const r = old.apply(this, arguments); if (ST.n) { const q = HH.rooted16 && HH.rooted16.state; if (q) q.hold++; try { for (let i = 0; i < ST.n; i++) { const j = i * 5, d = ST.d; ibAdd(ST.m[i], d[j], d[j + 1], d[j + 2], d[j + 3], d[j + 4], d[j + 4], d[j + 4], 1, 1, 1, 1, 0, 1, 0); } } catch (e) { bad(e, 'stones'); } finally { if (q) q.hold--; } } return r; }; }
+  { const old = scatterDraw82; scatterDraw82 = function () { const r = old.apply(this, arguments); if (ST.n || ST.pit) { const q = HH.rooted16 && HH.rooted16.state; if (q) q.hold++; try { if (ST.pit) ibAdd('home16pit', W.x, W.y, W.z, 0, ST.pit, ST.pit, ST.pit, 1, 1, 1, 1, 0, 1, 0); for (let i = 0; i < ST.n; i++) { const j = i * 5, d = ST.d; ibAdd(ST.m[i], d[j], d[j + 1], d[j + 2], d[j + 3], d[j + 4], d[j + 4], d[j + 4], 1, 1, 1, 1, 0, 1, 0); } } catch (e) { bad(e, 'stones'); } finally { if (q) q.hold--; } } return r; }; }
   if (typeof l116Casters === 'function') { const old = l116Casters; l116Casters = function (cx, cz) { const r = old.apply(this, arguments); try { for (let i = 0; i < ST.n; i++) { const j = i * 5, d = ST.d; if (Math.hypot(d[j] - cx, d[j + 2] - cz) < 40) l116Add(ST.m[i], d[j], d[j + 1], d[j + 2], d[j + 3], d[j + 4], d[j + 4], d[j + 4]); } } catch (e) { bad(e, 'shade'); } return r; }; }
   /* the mound itself: what has been set so far */
   const plan = () => { if (!W.A || W.ax !== W.x || W.az !== W.z || W.ay !== W.yaw) { W.y = gy(W.x, W.z); W.A = HH.bury16.plan(W); W.ax = W.x; W.az = W.z; W.ay = W.yaw; } return W.A; }, FULL = 15;
   function mound(set) { const A = plan(); for (let i = 0; i < set.length && i < FULL; i++) { const j = i * 5; if (set[i] >= 0) stoneAt(A[j], set[i], i % 3, A[j + 1], A[j + 2], A[j + 3], A[j + 4], 1); } }
 
   Object.defineProperties(G, Object.getOwnPropertyDescriptors({ N, to, g, C, HER, ACT, W, M, FOV, song, hushSong, steer, clear, cradle, add, who, go, look, mound, plan, stoneAt, people, lisuna, hands, limp, lower, person, say, prompt, press, bare, FULL, dead, advance, later, flush, START, slow, ST, BK, KN, HD, BL, OB,
-    get clock() { return clock; }, set clock(v) { clock = v; }, frame() { ST.n = 0; }, setBump(v) { bump = v; }, setSwing(v) { swing = v; }, setOwn(v) { own = v; }, setStory(s) { story = s; }, setSpeaking(s) { speaking = s; }, tickLine(dt) { if (lineT > 0 && (lineT -= dt) <= 0) line.style.opacity = '0'; }, black, bad, ss, cl, wrap, mix, gy, snd, buzz, ME }));
+    get clock() { return clock; }, set clock(v) { clock = v; }, frame() { ST.n = 0; ST.pit = 0; }, setBump(v) { bump = v; }, setSwing(v) { swing = v; }, setOwn(v) { own = v; }, setStory(s) { story = s; }, setSpeaking(s) { speaking = s; }, tickLine(dt) { if (lineT > 0 && (lineT -= dt) <= 0) line.style.opacity = '0'; }, black, bad, ss, cl, wrap, mix, gy, snd, buzz, ME }));
   return G;
 })();
 /* ===================== [GOING HOME 16] END ===================== */
