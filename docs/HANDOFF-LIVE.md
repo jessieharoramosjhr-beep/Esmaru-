@@ -4,8 +4,8 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
-## Daylight photorealism, 28 Dec: GRASS BUILT (1.14.23), skin and hair next
-Jessie, 28 Dec: "fix the photorealism". Work sheet row 51.
+## Daylight photorealism, 28 Dec: GRASS BUILT (1.14.23), skin and hair PAUSED on a side branch
+Jessie, 28 Dec: "fix the photorealism". Work sheet row 51. Skin, hair and outlines are on `gameplay/daylight-51`, not in the game: [DAYLIGHT-51.md](DAYLIGHT-51.md).
 - **Grass:** `055zzzzzzw-sward.js` (SWARD16, `HH.sward16`) stands tufts round the lens; the leaf shader (`055zzzzz5`, `uPk9.w>0`) sinks them at the rim and lays their foot along the slope, which is packed in `iB.w`; the ground shader (`038`, just after `g9grass`) darkens the ground between them and breaks up the far field. Tune with `SWARD16.h`, `.w`, `.t`; `SWARD16.on=false` shows the ground without it. Sources, cost, gaps: `docs/VILLAGE-REALISM.md`, "Grass". Test: `tests/sward.cjs`, all pass, 28 Dec, pictures looked at. Not tried on a real phone.
 - **Known:** the trodden earth in a goat pen shows a faint star-shaped swirl (its shader, `g9path`), seen in `qa/sward/2-the-other-way.jpg`.
 - **Next:** skin close up by day (`055zzz7a`, `055zzzzzy-true-light.js`), then hair edges (`055zzz6z`, `6za`, `6zb`, `055zzz7e`). Her shape is settled: leave it.
