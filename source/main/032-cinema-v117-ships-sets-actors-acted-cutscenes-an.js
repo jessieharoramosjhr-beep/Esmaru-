@@ -448,7 +448,7 @@ function isw117Step(st, B, dt, lod, ent) {
       for (let i = 0; i < N; i++) { if (!inv[i]) continue; const o = i * 3;
         const vx = (p[o] - q[o]) * damp, vy = (p[o + 1] - q[o + 1]) * damp, vz = (p[o + 2] - q[o + 2]) * damp;
         let ax = 0, ay = g, az = 0;
-        if (!warm) { if ((i & 3) === 0) wind117(p[o], p[o + 1], p[o + 2], air);
+        if (!warm) { if ((i & 3) === 0 && !st.calm16) wind117(p[o], p[o + 1], p[o + 2], air);
           const rx = air[0] - vx / hh, ry = air[1] - vy / hh, rz = air[2] - vz / hh, nx = nrm[o], ny = nrm[o + 1], nz = nrm[o + 2], dn2 = rx * nx + ry * ny + rz * nz, f = Math.min(1, Math.abs(dn2) * .35 + .5);
           /* the air's push is capped below gravity, and lifts far less than it pushes sideways: hems trail behind a runner and ripple in a gust, they never fly up */
           let fx = (nx * dn2 * kN + (rx - nx * dn2) * kT) * f, fy = (ny * dn2 * kN + (ry - ny * dn2) * kT) * .3, fz = (nz * dn2 * kN + (rz - nz * dn2) * kT) * f; const fm = Math.hypot(fx, fy, fz), cap = 5.5 * Math.sqrt(pc.drag);
@@ -478,13 +478,13 @@ function isw117Step(st, B, dt, lod, ent) {
 const ISW117_FACE = [[-1, 0, 0], [1, 0, 0], [0, -1, 0], [0, 1, 0], [0, 0, -1], [0, 0, 1]];
 function isw117Bodies(st, pc, B, sc, hulls, world, ground) {
   const p = pc.p, q = pc.q, N = pc.N, m = pc.margin * sc, L = st.P.list, S = st.sphA, inv = st.invA, cand = pc.cand, nc = pc.nc, gy = ground + .012 * sc, i0 = st.k0 * 16, skirtish = pc.pinB === 0; let n = 0;
-  const pbo = pc.pinB;
+  const pbo = pc.pinB, stay = st.calm16 ? 1 : .18, thick = st.calm16 && pbo !== 0 ? .018 * sc : 0;   /* somebody who sits still (055zzzzzzzh): a push leaves no speed behind, and what hangs from the shoulders lies on the skirt */
   for (let i = 0; i < N; i++) { const o = i * 3;
     if (!pc.inv[i]) { for (let c = 0; c < nc; c++) { const k = cand[c], bb = L[k].b; if (bb === pbo || !(bb === 0 || bb === 11 || bb === 12 || bb === 1 || bb === 13 || bb === 16 || bb === 17)) continue; const x = p[o] - S[k * 4], y = p[o + 1] - S[k * 4 + 1], z = p[o + 2] - S[k * 4 + 2], R = S[k * 4 + 3] + m; if (x * x + y * y + z * z > R * R) continue; isw117CollideAt(L[k].P, L[k].b * 16, B, inv, k * 16, p, o, m, sc); } continue; }
     let hit = 0;
     if (p[o + 1] < gy) { p[o + 1] = gy; q[o] += (p[o] - q[o]) * .6; q[o + 2] += (p[o + 2] - q[o + 2]) * .6; hit = 1; }
     for (let c = 0; c < nc; c++) { const k = cand[c], x = p[o] - S[k * 4], y = p[o + 1] - S[k * 4 + 1], z = p[o + 2] - S[k * 4 + 2], R = S[k * 4 + 3] + m; if (x * x + y * y + z * z > R * R) continue;
-      hit |= ISW117_LIMBS.has(L[k].b) && S.side117 !== false ? isw117Sided(L[k].P, L[k].b * 16, B, inv, k * 16, p, o, m, sc, pc, i, k) : isw117CollideAt(L[k].P, L[k].b * 16, B, inv, k * 16, p, o, m, sc); }
+      hit |= ISW117_LIMBS.has(L[k].b) && S.side117 !== false ? isw117Sided(L[k].P, L[k].b * 16, B, inv, k * 16, p, o, m, sc, pc, i, k) : isw117CollideAt(L[k].P, L[k].b * 16, B, inv, k * 16, p, o, thick && (L[k].b === 0 || L[k].b > 6 && L[k].b < 11) ? m + thick : m, sc); }
     for (let h = 0; h < hulls.length; h++) hit |= isw117CollideAt(hulls[h], 0, B, inv, i0, p, o, (hulls[h].m || .02) * sc, sc);
     for (let j = 0, ON = st.othN || 0, OS = st.oth; j < ON; j++) { const dx = p[o] - OS[j * 4], dy = p[o + 1] - OS[j * 4 + 1], dz = p[o + 2] - OS[j * 4 + 2], R = OS[j * 4 + 3] + m, d2 = dx * dx + dy * dy + dz * dz; if (d2 >= R * R) continue; const d = Math.sqrt(d2) || 1e-4, k = (R - d) / d; p[o] += dx * k; p[o + 1] += dy * k; p[o + 2] += dz * k; hit = 1; }
     if (world) { const bx = Math.floor(p[o]), by = Math.floor(p[o + 1]), bz = Math.floor(p[o + 2]);
@@ -497,7 +497,7 @@ function isw117Bodies(st, pc, B, sc, hulls, world, ground) {
         const fx = p[o] - bx, fy = p[o + 1] - by, fz = p[o + 2] - bz, dist = [fx, 1 - fx, fy, 1 - fy, fz, 1 - fz]; let best = 9, kk = -1;
         for (let c = 0; c < 6; c++) { const F = ISW117_FACE[c]; if (dist[c] < best && !solidAt(bx + F[0], by + F[1], bz + F[2])) { best = dist[c]; kk = c; } }
         if (kk >= 0) { const F = ISW117_FACE[kk]; p[o] += F[0] * (best + .012); p[o + 1] += F[1] * (best + .012); p[o + 2] += F[2] * (best + .012); hit = 1; } } } }
-    if (hit) { q[o] += (p[o] - q[o]) * .18; q[o + 1] += (p[o + 1] - q[o + 1]) * .18; q[o + 2] += (p[o + 2] - q[o + 2]) * .18; n++; }
+    if (hit) { q[o] += (p[o] - q[o]) * stay; q[o + 1] += (p[o + 1] - q[o + 1]) * stay; q[o + 2] += (p[o + 2] - q[o + 2]) * stay; n++; }
     pc.hit[i] = Math.max(pc.hit[i] * .9, hit ? 1 : 0); }
   return n;
 }
@@ -505,7 +505,8 @@ function isw117Bodies(st, pc, B, sc, hulls, world, ground) {
    cuts a chord through a thigh, a hip or a shoulder */
 const ISW117_CELL = new Float32Array(3), ISW117_CELLSIDE = { sideK: new Int16Array(1), sideA: new Float32Array(1), sideT: new Uint8Array(1) };
 function isw117Cells(st, pc, B, sc, hulls) {
-  const p = pc.p, R = pc.R, C = pc.C, m = pc.margin * sc * .8, cp = ISW117_CELL, L = st.P.list, S = st.sphA, inv = st.invA, cand = pc.cand, nc = pc.nc, i0b = st.k0 * 16; let n = 0;
+  const p = pc.p, R = pc.R, C = pc.C, m = pc.margin * sc * .8, cp = ISW117_CELL, L = st.P.list, S = st.sphA, inv = st.invA, cand = pc.cand, nc = pc.nc, i0b = st.k0 * 16, thick = st.calm16 && pc.pinB !== 0 ? .018 * sc : 0; let n = 0;
+  const sum = st.calm16 ? pc.push16 || (pc.push16 = new Float32Array(pc.N * 4)) : null; if (sum) sum.fill(0);   /* somebody who sits still: a corner takes the middle of what its squares ask, not all of it four times over */
   const amax = pc.closed ? C : C - 1;
   for (let a = 0; a < amax; a++) { const a1 = a + 1 === C ? 0 : a + 1; for (let r = 0; r < R - 1; r++) {
     const i0 = a * R + r, i1 = a1 * R + r, i2 = i1 + 1, i3 = i0 + 1;
@@ -516,15 +517,17 @@ function isw117Cells(st, pc, B, sc, hulls) {
     for (let c = 0; c < nc; c++) { const k = cand[c], dx = cp[0] - S[k * 4], dy = cp[1] - S[k * 4 + 1], dz = cp[2] - S[k * 4 + 2], Rr = S[k * 4 + 3] + m; if (dx * dx + dy * dy + dz * dz > Rr * Rr) continue; if (ISW117_LIMBS.has(L[k].b) && S.side117 !== false) { /* a cell against a limb takes the side its corners remember */ const T = pc.sideT, W = pc.sideK, src = T[i0] > 0 && W[i0] === k ? i0 : T[i1] > 0 && W[i1] === k ? i1 : T[i2] > 0 && W[i2] === k ? i2 : T[i3] > 0 && W[i3] === k ? i3 : -1;
         if (src >= 0) { const keep = pc.sideA[src]; ISW117_CELLSIDE.sideK[0] = k; ISW117_CELLSIDE.sideA[0] = keep; ISW117_CELLSIDE.sideT[0] = 1; hit |= isw117Sided(L[k].P, L[k].b * 16, B, inv, k * 16, cp, 0, m, sc, ISW117_CELLSIDE, 0, k); }
         else hit |= isw117CollideAt(L[k].P, L[k].b * 16, B, inv, k * 16, cp, 0, m, sc); }
-      else hit |= isw117CollideAt(L[k].P, L[k].b * 16, B, inv, k * 16, cp, 0, m, sc); }
+      else hit |= isw117CollideAt(L[k].P, L[k].b * 16, B, inv, k * 16, cp, 0, thick && (L[k].b === 0 || L[k].b > 6 && L[k].b < 11) ? m + thick : m, sc); }
     for (let h = 0; h < hulls.length; h++) hit |= isw117CollideAt(hulls[h], 0, B, inv, i0b, cp, 0, (hulls[h].m || .02) * sc * .8, sc);
     if (!hit) continue; n++;
     let dx = cp[0] - x, dy = cp[1] - y, dz = cp[2] - z; const dl = Math.sqrt(dx * dx + dy * dy + dz * dz), cap = .035 * sc; if (dl > cap) { dx *= cap / dl; dy *= cap / dl; dz *= cap / dl; }
     const free = pc.inv[i0] + pc.inv[i1] + pc.inv[i2] + pc.inv[i3], k = free ? Math.min(2, 4 / free) : 0;
+    if (sum) { for (let c = 0; c < 4; c++) { const i = c === 0 ? i0 : c === 1 ? i1 : c === 2 ? i2 : i3, o = i * 4; if (!pc.inv[i]) continue; sum[o] += dx * k; sum[o + 1] += dy * k; sum[o + 2] += dz * k; sum[o + 3]++; pc.hit[i] = 1; } continue; }
     if (pc.inv[i0]) { p[i0 * 3] += dx * k; p[i0 * 3 + 1] += dy * k; p[i0 * 3 + 2] += dz * k; pc.hit[i0] = 1; }
     if (pc.inv[i1]) { p[i1 * 3] += dx * k; p[i1 * 3 + 1] += dy * k; p[i1 * 3 + 2] += dz * k; pc.hit[i1] = 1; }
     if (pc.inv[i2]) { p[i2 * 3] += dx * k; p[i2 * 3 + 1] += dy * k; p[i2 * 3 + 2] += dz * k; pc.hit[i2] = 1; }
     if (pc.inv[i3]) { p[i3 * 3] += dx * k; p[i3 * 3 + 1] += dy * k; p[i3 * 3 + 2] += dz * k; pc.hit[i3] = 1; } } }
+  if (sum) { const q = pc.q; for (let i = 0; i < pc.N; i++) { const w = sum[i * 4 + 3]; if (!w) continue; for (let c = 0; c < 3; c++) { const e = sum[i * 4 + c] / w; p[i * 3 + c] += e; q[i * 3 + c] += e; } } }
   return n;
 }
 
