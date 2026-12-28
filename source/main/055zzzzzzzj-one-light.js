@@ -9,7 +9,7 @@
        eye has it. Nothing is taken off from a good metre outside the edge of the roof;
      - in a round room, what the door lets in there (055zzzzzzh, R.within), brought together with the light under the eaves at the sill;
      - under any other roof, in a cave, under an arch: how much of the ground round it is covered. In the middle of a cave nothing of the day is left, at its mouth half;
-     - under leaves as before, but over the width of a square instead of at a line.
+     - under leaves as before, but over the width of a square and .8 m of height instead of at a line.
      The sun itself is not in it: whether that reaches you is traced to the sun by itself (055t, and the shadow map for everything else).
    Who asks: the hands (055t frameLight), what they hold (007 and 055t), the sleeve (055zzz7t), and everybody who walks the island (drawHumanoid63).
    How sure: that a wall takes half the sky from what stands against it, and that a room is lit by what it sees through its door, is plain geometry [S: docs/LIGHT.md]. How the eye takes less light, as about its
@@ -19,18 +19,19 @@ const ONELIGHT16 = (() => {
   const api = { on: true, err: null }, OUT = { f: 1, k: 1, warm: 0, roof: 0 }, cl = (v, a, b) => v < a ? a : v > b ? b : v, sm = t => (t = cl(t, 0, 1)) * t * (3 - 2 * t);
   const RX = [2, -2, 0, 0, 2, 2, -2, -2], RZ = [0, 0, 2, -2, 2, -2, 2, -2], EAVES = 6.2, WALL = 4.6, LEFT = .66, NONE = [];
   let H = NONE;
-  /* what is over a square, from height e up. 0: the sky, or a tree. 1: a roof. 2: no room to stand, ground or a wall. The round houses are left out: theirs are drawn round, and the blocks they are made of are square */
-  function over(u, v, e) {
+  /* what is over a square, as seen from a head at height `at`. 0: the sky, or a tree. Up to 1: a roof, all of it from .8 m over the head on. Below 0: no room to stand there, ground or a wall, down to -1 where it
+     rises .8 m over the head or more. The round houses are left out: theirs are drawn round, and the blocks they are made of are square */
+  function over(u, v, at, e) {
     if (u < 0 || v < 0 || u >= SX || v >= SZ || e >= SY) return 0; const t = topOpq[u + v * SX]; if (t < e) return 0;
     for (let i = 0; i < H.length; i++) { const h = H[i]; if (!h.open && Math.abs(u + .5 - h.x) < 5.6 && Math.abs(v + .5 - h.z) < 5.6) return 0; }
-    const b = world[IDX(u, e < 0 ? 0 : e, v)]; if (b && B[b].opq) return 2; return treeTrunkCells.has(IDX(u, t, v)) ? 0 : 1; }
+    const s = sm((t + 1 - at) / .8), b = world[IDX(u, e < 0 ? 0 : e, v)]; if (b && B[b].opq) return -s; return treeTrunkCells.has(IDX(u, t, v)) ? 0 : s; }
   /* { f: how much of the day's light, k: how much of the room's own dimness everything there shares (1 outdoors), warm: what its walls send back of its fire, roof }. The same object every time */
   api.at = function (x, y, z, up) {
-    const o = OUT; o.f = o.k = 1; o.warm = o.roof = 0; const e = Math.floor(y + (up || 1.6)); H = HH.light16 ? HH.light16.homes() : NONE; let f = 1;
+    const o = OUT; o.f = o.k = 1; o.warm = o.roof = 0; const at = y + (up || 1.6), e = Math.floor(at); H = HH.light16 ? HH.light16.homes() : NONE; let f = 1;
     for (let i = 0; i < H.length; i++) { const h = H[i], dx = x - h.x, dz = z - h.z; if (h.open || dx > EAVES || dx < -EAVES || dz > EAVES || dz < -EAVES || y < h.g - 1.5 || y > h.g + 3.6) continue; const d = Math.sqrt(dx * dx + dz * dz); if (d < EAVES) f = Math.min(f, 1 - (1 - LEFT) * sm((EAVES - d) / (EAVES - WALL))); }
     const a = Math.floor(x - .5), b = Math.floor(z - .5), p = x - .5 - a, q = z - .5 - b; let roof = 0, room = 0, leaf = 0;
-    for (let i = 0; i < 4; i++) { const u = a + (i & 1), v = b + (i >> 1), w = (i & 1 ? p : 1 - p) * (i >> 1 ? q : 1 - q); if (w < .001) continue; const c = over(u, v, e); if (c === 2) continue; room += w; if (c) roof += w; else if (u >= 0 && v >= 0 && u < SX && v < SZ && topAny[u + v * SX] >= e && topOpq[u + v * SX] < e) leaf += w; }
-    if (room > .001) { roof /= room; leaf /= room; } if (roof > .001) { let n = 0; const u = Math.floor(x), v = Math.floor(z); for (let i = 0; i < 8; i++) if (over(u + RX[i], v + RZ[i], e)) n++; o.roof = roof * (.4 + .075 * n); f = Math.min(f, Math.sqrt(Math.max(0, 1 - o.roof))); }
+    for (let i = 0; i < 4; i++) { const u = a + (i & 1), v = b + (i >> 1), w = (i & 1 ? p : 1 - p) * (i >> 1 ? q : 1 - q); if (w < .001) continue; const c = over(u, v, at, e), g = c < 0 ? 1 + c : 1; room += w * g; if (c > 0) roof += w * c; if (u >= 0 && v >= 0 && u < SX && v < SZ) { const j = u + v * SX; if (topAny[j] >= e && topAny[j] > topOpq[j]) leaf += w * (c > 0 ? 1 - c : g) * sm((topAny[j] + 1 - at) / .8); } }
+    if (room > .001) { roof /= room; leaf /= room; } if (roof > .001) { let n = 0; const u = Math.floor(x), v = Math.floor(z); for (let i = 0; i < 8; i++) n += Math.abs(over(u + RX[i], v + RZ[i], at, e)); o.roof = roof * (.4 + .075 * n); f = Math.min(f, Math.sqrt(Math.max(0, 1 - o.roof))); }
     f *= 1 - .38 * leaf; const R = HH.rooms16; if (R && R.within) { const k = R.within(x, y, z); if (k < .995) { o.k = k; o.warm = R.warm || 0; f = k * (1 - (1 - f) * sm((k - .55) / .45)); } }
     o.f = f; return o; };
   /* her own hands: once a picture, and eased over a fifth of a second, for they are close and stay in view while she turns a corner */

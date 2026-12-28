@@ -353,6 +353,7 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     for (let i = 0; i < 140; i++) { x += sd[0] * st; y += sd[1] * st; z += sd[2] * st; if (y >= SY || y < 0) return 1; const ix = Math.floor(x), iy = Math.floor(y), iz = Math.floor(z);
       if (ix < 0 || iz < 0 || ix >= SX || iz >= SZ) return 1; if (iy > topAny[ix + iz * SX]) continue; const b = world[IDX(ix, iy, iz)]; if (b && B[b] && B[b].opq) return 0; }
     return 1; }
+  const grey = (c, z) => { const g = c[0] * .3 + c[1] * .59 + c[2] * .11; c[0] += (g * .95 - c[0]) * z; c[1] += (g * .99 - c[1]) * z; c[2] += (g * 1.08 - c[2]) * z; };
   function frameLight(vb) {
     const A = H.args || [], sk = A[1] || { sc: [.6, .7, .9], lvl: 1 }, amb = A[2] ?? .3;
     const sun = H.sunOv ? H.sunOv : (typeof LOOK831 !== 'undefined' && LOOK831.sun) ? LOOK831.sun : (() => { const d = sunDir(); return [d[0], d[1], d[2], 1]; })();
@@ -366,12 +367,14 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
       bl = bA(bx, by, bz) / 10; const g = [bA(bx + 1, by, bz) - bA(bx - 1, by, bz), bA(bx, by + 1, bz) - bA(bx, by - 1, bz) + .3, bA(bx, by, bz + 1) - bA(bx, by, bz - 1)]; bd = nrm(g); } catch (_) {}
     /* firelight as the world has it (falling off with the square of the light level), from the side the fire is on; in full daylight it is lost under the sun */
     const day = clamp01(sk.lvl * sunF), blE = bl * bl * 1.25 * (1 - .82 * day * day);
-    const E = [sk.sc[0] * sk.lvl * sunF, sk.sc[1] * sk.lvl * sunF, sk.sc[2] * sk.lvl * sunF], w16 = q16 ? q16.warm : 0; if (w16 > 0) { E[0] += w16; E[1] += w16 * .60; E[2] += w16 * .33; }   /* in a room, what the clay sends back of its fire */
+    const E = [sk.sc[0] * sk.lvl * sunF, sk.sc[1] * sk.lvl * sunF, sk.sc[2] * sk.lvl * sunF], w16 = q16 ? q16.warm : 0, T16 = q16 && typeof TLIGHT16 !== 'undefined' && TLIGHT16.M.on ? TLIGHT16.M : null;
+    const night = T16 ? T16.dim : 0; if (night > 0) grey(E, night);   /* by night an eye makes out little colour, and nothing round her is painted blue any more (031, 055zzzzzy): hand and pole were */
+    if (w16 > 0) { E[0] += w16; E[1] += w16 * .60; E[2] += w16 * .33; }   /* in a room, what the clay sends back of its fire */
     if (!q16) { E[0] = Math.max(E[0], .8 * amb); E[1] = Math.max(E[1], .88 * amb); E[2] = Math.max(E[2], amb); }
-    const sc = sd[1] > .02 ? sunCol(sd[1]) : [.6, .72, 1], k = str * H.vis * .66, kS = .36 + .14 * (1 - H.vis * Math.min(1, str)); /* a hard sun and a weaker sky, as outdoors; open shade gets the whole sky */
+    const sc = sd[1] > .02 ? sunCol(sd[1]) : [.6, .72, 1]; if (night > 0 && sd[1] <= .02) grey(sc, night); const k = str * H.vis * .66, kS = .36 + .14 * (1 - H.vis * Math.min(1, str)); /* a hard sun and a weaker sky, as outdoors; open shade gets the whole sky */
     /* where hardly any day comes in there is still what the eye makes out, the same as on the faces round her (055zzz7a). And the lens that opens in a dark place opens for her own hands too: it did for everything
        else in the picture. They were set by it as it stands outdoors, 1.25 */
-    const fl = q16 ? amb * q16.k * (.72 + .28 * H.vis) * (.75 + .25 * sm(.40, .85, sk.lvl)) : 0, ex = q16 && typeof TLIGHT16 !== 'undefined' && TLIGHT16.M.on ? Math.max(1, TLIGHT16.M.ex / 1.25) : 1, bE = blE * ex;
+    const fl = q16 ? amb * q16.k * (.72 + .28 * H.vis) * (.75 + .25 * sm(.40, .85, sk.lvl)) : 0, ex = T16 ? Math.max(1, T16.ex / 1.25) : 1, bE = blE * ex;
     return { sunV: [dot(sd, R), dot(sd, U), dot(sd, Fw)], up: [R[1], U[1], Fw[1]], sunC: [E[0] * k * sc[0] * ex, E[1] * k * sc[1] * ex, E[2] * k * sc[2] * ex],
       sky: [Math.max(E[0] * kS * .9, .82 * fl) * ex, Math.max(E[1] * kS * .98, .90 * fl) * ex, Math.max(E[2] * kS * 1.1, 1.06 * fl) * ex], gnd: [Math.max(E[0] * .15 * 1.04, .43 * fl) * ex, Math.max(E[1] * .15 * 1.0, .42 * fl) * ex, Math.max(E[2] * .15 * .8, .38 * fl) * ex],
       bl: [bE, bE * .74, bE * .44], blV: [dot(bd, R), dot(bd, U), dot(bd, Fw)], org };
