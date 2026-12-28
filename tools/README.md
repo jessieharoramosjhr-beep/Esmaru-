@@ -16,4 +16,4 @@ Use a user-owned source cache outside the repository; original recordings are no
 
 Source licenses remain attached to each adapted audio file. CC BY-SA recordings keep their original license version and attribution; the manifest and credits include links and the changes made. CC0 and public-domain sources are distinguished.
 
-For an installed PWA release, run `build.py --release VERSION` and keep the explicit `EFFECTS` precache list in `game/sw.js` synchronized with the audio manifest. The test checks every expected cached file and a network-offline sample fetch.
+For an installed PWA release, run `build.py --release VERSION`. The offline copy keeps every file under `audio/sfx`, `audio/amb` and `audio/fauna` by itself (`SOUNDS` in `game/sw.js`), so a new recording needs no list. The test checks every expected kept file and a sample fetched without a network.

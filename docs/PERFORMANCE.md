@@ -103,7 +103,9 @@ search results say of them. Read the pages before building further on them.
 
 ## Still open
 - The people's pictures take about 300 MB at the supper. They will be compressed for iPhones.
-- The supper draws up to 2 million triangles: hair about 450,000, the houses 220,000, the table and food 160,000.
+- The supper draws up to 2 million triangles: hair about 450,000; clothes 320,000 (half cut to the body, `GARB16`, half
+  hanging free, `CLOTH16`); the houses 220,000; bodies 170,000; faces and hands about 200,000. The mat and the meal on it
+  are only 32,000.
 - The warm-up runs when a mission opens. Cuts to another place inside the act, and the ordinary loading screen, do not
   have it yet.
 - The Chromebook profile has not had its tour.

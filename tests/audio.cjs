@@ -170,12 +170,12 @@ const server = http.createServer((req, res) => {
     /* the offline copy keeps everything in one store, by path and fingerprint; the worker says when it is complete (game/sw.js, docs/IPHONE.md) */
     const cache = await offline.evaluate(async () => { await navigator.serviceWorker.ready;
       if(!navigator.serviceWorker.controller) await new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}));
-      const ask=()=>new Promise(r=>{const c=new MessageChannel(),on=e=>{if(e.data&&e.data.offline16){navigator.serviceWorker.removeEventListener('message',on);r(e.data.offline16)}};navigator.serviceWorker.addEventListener('message',on);navigator.serviceWorker.controller.postMessage({offline16:1,build:window.HH_BUILD||'',fill:4000});setTimeout(()=>r(null),9000)});
+      const ask=()=>new Promise(r=>{const c=new MessageChannel(),on=e=>{if(e.data&&e.data.offline16){navigator.serviceWorker.removeEventListener('message',on);r(e.data.offline16)}};navigator.serviceWorker.addEventListener('message',on);navigator.serviceWorker.controller.postMessage({offline16:1,build:/hh_build=(esmaru-[\w.-]+)/.exec(document.querySelector('link[rel=manifest]').href)[1],fill:4000});setTimeout(()=>r(null),9000)});
       for(let i=0;i<30;i++){const s=await ask();if(s&&s.now&&s.have>=s.need)break;await new Promise(r=>setTimeout(r,1000))}
       const name=(await caches.keys()).find(k=>k==='esmaru-files'); const c=await caches.open(name);
       return {name, files:(await c.keys()).map(r=>new URL(r.url).pathname)}; });
     const expected=Object.values(manifest.assets).map(a=>'/'+a.file);
-    assert(expected.every(file=>cache.files.includes(file)));
+    const gone=expected.filter(file=>!cache.files.includes(file)); assert(!gone.length,'not kept for playing offline: '+gone.join(' '));
     await context.setOffline(true);
     const fetched=await offline.evaluate(async () => { const r=await fetch('./audio/sfx/water-hand.mp3'); return {ok:r.ok,size:(await r.arrayBuffer()).byteLength}; });
     assert(fetched.ok && fetched.size>1000); await context.close();

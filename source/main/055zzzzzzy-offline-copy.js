@@ -7,7 +7,7 @@
      (faces, clothes, voices, films), not only the start of the game.
    - Has the copy filled while a menu is up. In play it is one file now and then, so it never competes with a scene.
    - Settings: a line that says whether the copy on this device is complete, and "Keep the whole game on this device".
-   Frame rules: nothing per frame. One timer, every 12 seconds, that stops asking once the copy is complete.
+   Frame rules: nothing per frame. One timer that looks every 3 seconds, so the filling starts as soon as the title is up, and asks the worker every 9 in a menu and every 12 in play.
    Save: nothing in the world save. The choice lives with the copy itself (the worker's own store).
    ===================================================================================================================== */
 HH.offline16=(()=>{
@@ -29,9 +29,9 @@ HH.offline16=(()=>{
     try{
       if(document.hidden||document.getElementById('boot110'))return;
       if(navigator.onLine===false)return api.state?undefined:send({});
-      if(performance.now()-asked<9000)return;
+      const m=menu();if(asked&&performance.now()-asked<(m?9000:12000))return;
       if(!kept){kept=true;navigator.storage?.persist?.().catch(()=>{})}
-      const full=api.state?.full,m=menu();send(full&&api.complete()?{}:{fill:m?20000:1500,gentle:!m});
+      const full=api.state?.full;send(full&&api.complete()?{}:{fill:m?20000:1500,gentle:!m});
     }catch(e){api.err=String(e)}
   }
   function text(){
@@ -55,7 +55,7 @@ HH.offline16=(()=>{
     show();send({});
   }catch(e){api.err=String(e)}},{id:'claude1-offline16-setting',owner:'claude1'});
   navigator.serviceWorker.ready.then(r=>{worker=r.active;tick()}).catch(()=>{});
-  setInterval(tick,12000);
+  setInterval(tick,3000);
   api.send=send;api.text=text;
   return api;
 })();

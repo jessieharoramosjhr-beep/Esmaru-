@@ -109,11 +109,13 @@ const fails = [], ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + m);
   await pad.choose(page, 'The Story', '#screen');
   await page.waitForSelector('#secondKnock', { state: 'attached', timeout: 60000 }).then(() => ok(true, 'The Story opens Lisuna\'s opening'), () => ok(false, 'The Story opens Lisuna\'s opening'));
   await page.screenshot({ path: path.join(QA, '3-opening.png') });
-  /* let the new worker finish installing and take over while the opening is up */
-  for (let i = 0; i < 60; i++) { const s = await swState().catch(() => null); if (s && !s.installing && !s.waiting && i > 3) break; await page.waitForTimeout(1000); }
+  /* let the new worker finish installing while the opening is up. It may stay "waiting" as long as the old one is still handing out the film: that is fine.
+     The film lasts 94 s and closes by itself, so the look has to come well before that */
+  for (let i = 0; i < 12; i++) { const s = await swState().catch(() => null); if (s && !s.installing && i > 3) break; await page.waitForTimeout(1000); }
   await page.waitForTimeout(3000);
-  const s2 = await swState().catch(() => ({})); console.log('after the deploy', JSON.stringify(s2), 'reloads since the tap', loads - loads0);
-  ok(await page.evaluate(() => !!document.getElementById('secondKnock')), 'the opening is still up: no reload threw the player back to the title');
+  const s2 = await swState().catch(() => ({})), up = await page.evaluate(() => { const k = document.getElementById('secondKnock'), v = k && k.querySelector('video'); return { up: !!k, film: v ? +v.currentTime.toFixed(1) : null }; }); console.log('after the deploy', JSON.stringify(s2), 'reloads since the tap', loads - loads0, JSON.stringify(up));
+  ok(loads === loads0, 'the page did not reload while the opening was up');
+  ok(up.up, 'the opening is still up: nothing threw the player back to the title');
   ok((s2.caches || []).length === 1, 'only one offline copy is kept');
   ok((s2.caches || []).length === 1 && s2.build === LIST.build, 'the copy of the game in hand is still whole (' + s2.build + ')');
   await pad.press(page, pad.B);
@@ -125,12 +127,14 @@ const fails = [], ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + m);
       const own = document.querySelector('#screen [data-own16="freed"]'); if (own) { own.click(); return false; }
       const b = document.querySelector('#hr3madeOk') || [...document.querySelectorAll('#screen button')].find(b => /^(Go on|Continue|Begin|Close|OK|Carry on|Later|Skip)/i.test(b.textContent.trim()) && b.getClientRects().length);
       if (b) { b.click(); return false; }
-      const H = window.HG; return !!(H && H.running && !document.getElementById('release836'));
+      /* her night, not "the world runs": the title has a live world of its own, and that used to pass here */
+      return !!document.getElementById('lisunaNight');
     }).catch(() => false);
   }
+  await page.waitForFunction(() => !document.getElementById('arriving16'), null, { timeout: 60000, polling: 500 }).catch(() => {});   /* the dark she arrives behind (055zzz7b) */
   await page.waitForTimeout(3000);
   await page.screenshot({ path: path.join(QA, '4-story-running.png') });
-  ok(running, 'the Story is running after The Story was tapped');
+  ok(running, 'the Story is running after The Story was tapped: it opens with Lisuna\'s night');
   /* 4. no signal: the Home Screen app still opens from its offline copy */
   const nErr = errors.length; await ctx.setOffline(true);
   const offline = await page.goto(url, { waitUntil: 'load', timeout: 120000 }).then(() => title()).then(() => true, e => { console.log('offline launch:', e.message.slice(0, 120)); return false; });

@@ -5,11 +5,14 @@
                    files that changed; a half-downloaded update never costs the working copy; sound comes in pieces (206).
      PART=play     plays into the birthday supper, cuts the network, opens the game again and plays into the supper: every
                    file it asks for is there, the same people are at the table.
-   Both by default. Needs `python3 build.py` first (it writes game/files.json). */
+     PART=settings the two rows in Settings, reached with the controller: the line says the copy is complete, and "Keep the
+                   whole game on this device" goes on and off.
+   All of them by default. Needs `python3 build.py` first (it writes game/files.json). */
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright'),L=require('../tools/perf/lib.cjs');
-const root=path.resolve(process.env.GAME||path.join(__dirname,'../game')),QA=path.resolve(__dirname,'../qa/offline-copy'),PART=process.env.PART||'both',t0=Date.now();fs.mkdirSync(QA,{recursive:true});
+const root=path.resolve(process.env.GAME||path.join(__dirname,'../game')),QA=path.resolve(__dirname,'../qa/offline-copy'),PART=process.env.PART||'all',t0=Date.now();fs.mkdirSync(QA,{recursive:true});
 const log=(...a)=>console.log(((Date.now()-t0)/1000).toFixed(0)+'s',...a);let fails=0;const ok=(c,m)=>{if(!c)fails++;log((c?'ok   ':'FAIL ')+m)};
 const crypto=require('node:crypto'),FILES=JSON.parse(fs.readFileSync(path.join(root,'files.json'))),MIME={'.html':'text/html','.js':'text/javascript','.json':'application/json','.mp3':'audio/mpeg','.m4a':'audio/mp4','.mp4':'video/mp4','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.css':'text/css'};
+const SKIP=new Function('return '+/const SKIP = (\/.*?\/\w*);/.exec(fs.readFileSync(path.join(root,'sw.js'),'utf8'))[1])();   /* what sw.js never keeps */
 /* a deploy: files to change, under a new build tag */
 let edit={},tag=FILES.build,refuse=null,got=[],down=false;
 const body=p=>{let d=edit[p]!==undefined?Buffer.from(edit[p]):fs.readFileSync(path.join(root,p));if(tag!==FILES.build&&/^(index\.html|sw\.js|hollow-hearth\.js)$/.test(p))d=Buffer.from(String(d).split(FILES.build.slice(7)).join(tag.slice(7)));
@@ -28,7 +31,7 @@ const server=http.createServer((q,r)=>{const p=decodeURIComponent(new URL(q.url,
   const filled=async(p,build)=>{let s;await told(p);for(let i=0;i<12;i++){s=await st(p,{build,fill:20000});if(s.have>=s.need&&s.now===(build||s.build)||s.full)break}return s};
   /* the title has finished loading: nothing asked for in the last two seconds */
   const still=async p=>{let n=-1;for(let i=0;i<20;i++){const m=got.length;if(m===n)return;n=m;await p.waitForTimeout(2000)}};
-  if(PART!=='play'){const errs=[],ctx=await open();let p=await visit(ctx,errs);await L.toTitle(p,true);await p.evaluate(()=>navigator.serviceWorker.ready);await still(p);let s=await filled(p,tag);
+  if(PART==='all'||PART==='update'){const errs=[],ctx=await open();let p=await visit(ctx,errs);await L.toTitle(p,true);await p.evaluate(()=>navigator.serviceWorker.ready);await still(p);let s=await filled(p,tag);
     ok(s.now===tag&&s.have===s.need&&s.need>60,`first visit: the copy is complete (${s.have} of ${s.need} files, ${s.haveMB.toFixed(0)} MB)`);
     const names=await p.evaluate(async()=>(await caches.keys()));ok(names.length===1&&names[0]==='esmaru-files','one store only: '+names.join(' '));
     await p.evaluate(()=>caches.open('esmaru-v1.14.24-202612280513').then(c=>c.put('./old.txt',new Response('old'))));
@@ -41,7 +44,12 @@ const server=http.createServer((q,r)=>{const p=decodeURIComponent(new URL(q.url,
     await p.close();down=false;refuse=null;p=await visit(ctx,errs);await p.waitForTimeout(1500);s=await filled(p,tag);const big=[...new Set(got)].filter(f=>!/^(sw\.js|files\.json|index\.html)$/.test(f)).sort();ok(s.now===tag&&s.have===s.need,'the update completes');ok(big.join()==='audio/sfx/water-hand.mp3,hollow-hearth.js','it downloaded only what changed: '+big.join(' '));
     ok((await p.evaluate(async()=>(await caches.keys()).join()))==='esmaru-files','the old kind of copy is gone');ok(await p.evaluate(()=>fetch('./audio/sfx/water-hand.mp3').then(r=>r.text()))==='new sound','the new file is the one served');
     ok(!errs.length,'no page errors '+errs.slice(0,3).join(' / '));tag=FILES.build;edit={};await ctx.close()}
-  if(PART!=='update'){const errs=[],ctx=await open();let p=await visit(ctx,errs);await L.toTitle(p,true);await p.evaluate(()=>navigator.serviceWorker.ready);await L.toSupper(p);log('online supper');await p.waitForTimeout(8000);const who=()=>p.evaluate(()=>__fix111.ev('C117.cast.map(a=>String(a.who||a.dna?.name||"?")).sort().join(", ")'));const w1=await who().catch(()=>'');
+  if(PART==='all'||PART==='settings'){const errs=[],ctx=await open(),p=await visit(ctx,errs);await L.toTitle(p,true);await p.evaluate(()=>navigator.serviceWorker.ready);await still(p);await filled(p,tag);
+    await L.pad.choose(p,'^Settings','#screen');await p.waitForSelector('#offline16line',{state:'attached',timeout:20000});await p.waitForFunction(()=>/Up to date/.test(document.getElementById('offline16line').textContent),null,{timeout:30000}).catch(()=>{});
+    const line=()=>p.evaluate(()=>document.getElementById('offline16line').textContent),on=()=>p.evaluate(()=>document.getElementById('offline16whole').getAttribute('aria-pressed'));ok(/^Up to date\. What you have played so far opens without a signal \(\d+ MB\)\.$/.test(await line()),'Settings says: '+await line());
+    ok(await on()==='false','the whole game is not kept unless asked for');await L.pad.choose(p,'^Keep the whole game','#screen');await p.waitForTimeout(1500);let s=await st(p,{build:tag});ok(await on()==='true'&&s.whole&&s.need===Object.keys(FILES.files).filter(f=>!SKIP.test(f)).length,`the controller turns it on: ${s.need} files are wanted (${s.allMB.toFixed(0)} MB)`);log('     '+await line());
+    await p.screenshot({path:path.join(QA,'settings.jpg'),type:'jpeg',quality:85,timeout:90000});await L.pad.press(p,L.pad.A);await p.waitForTimeout(1500);s=await st(p,{build:tag});ok(await on()==='false'&&!s.whole,'and off again');ok(!errs.length,'no page errors '+errs.slice(0,3).join(' / '));await ctx.close()}
+  if(PART==='all'||PART==='play'){const errs=[],ctx=await open();let p=await visit(ctx,errs);await L.toTitle(p,true);await p.evaluate(()=>navigator.serviceWorker.ready);await L.toSupper(p);log('online supper');await p.waitForTimeout(8000);const who=()=>p.evaluate(()=>__fix111.ev('C117.cast.map(a=>String(a.who||a.dna?.name||"?")).sort().join(", ")'));const w1=await who().catch(()=>'');
     let s=await filled(p,tag);ok(s.have===s.need,`what was played is kept (${s.have} of ${s.need} files, ${s.haveMB.toFixed(0)} MB)`);await p.screenshot({path:path.join(QA,'supper-online.jpg'),type:'jpeg',quality:80,timeout:90000});await p.close();
     down=true;server.closeAllConnections?.();const miss=new Set();p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));p.on('requestfailed',r=>miss.add(new URL(r.url()).pathname));await p.goto(url,{waitUntil:'domcontentloaded'});await L.toTitle(p,true);ok(true,'offline title');await L.toSupper(p);ok(true,'offline supper');await p.waitForTimeout(8000);
     for(const m of ['/sw.js','/files.json'])miss.delete(m);ok(!miss.size,'nothing is missing offline: '+([...miss].slice(0,12).join(' ')||'nothing'));const w2=await who().catch(()=>'');ok(w1===w2,'the same people: '+w2);await p.screenshot({path:path.join(QA,'supper-offline.jpg'),type:'jpeg',quality:80,timeout:90000});ok(!errs.length,'no page errors '+errs.slice(0,3).join(' / '))}
