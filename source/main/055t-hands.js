@@ -364,7 +364,7 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     const dt = Math.min(.2, Math.max(0, now - (H.visT || now))); H.visT = now; H.vis += (vis - H.vis) * (1 - Math.exp(-dt / .09));
     const q16 = HH.oneLight16 && HH.oneLight16.on ? HH.oneLight16.own() : null;   /* how much of the day reaches her: under the eaves and in a doorway it was nothing, and the hands went black (055zzzzzzzj) */
     let sunF = 1, bl = 0, bd = [0, 1, 0]; try { sunF = q16 ? q16.f + (1 - q16.f) * H.vis : sunFrac(Math.floor(P.x), Math.floor(P.y + 1.6), Math.floor(P.z)); const bx = Math.floor(P.x), by = Math.floor(P.y + 1), bz = Math.floor(P.z), bA = (x, y, z) => blight[IDX(clamp(x, 0, SX - 1), clamp(y, 0, SY - 1), clamp(z, 0, SZ - 1))];
-      bl = bA(bx, by, bz) / 10; const g = [bA(bx + 1, by, bz) - bA(bx - 1, by, bz), bA(bx, by + 1, bz) - bA(bx, by - 1, bz) + .3, bA(bx, by, bz + 1) - bA(bx, by, bz - 1)]; bd = nrm(g); } catch (_) {}
+      bl = q16 ? q16.bl : bA(bx, by, bz) / 10; const g = [bA(bx + 1, by, bz) - bA(bx - 1, by, bz), bA(bx, by + 1, bz) - bA(bx, by - 1, bz) + .3, bA(bx, by, bz + 1) - bA(bx, by, bz - 1)]; bd = nrm(g); } catch (_) {}
     /* firelight as the world has it (falling off with the square of the light level), from the side the fire is on; in full daylight it is lost under the sun */
     const day = clamp01(sk.lvl * sunF), blE = bl * bl * 1.25 * (1 - .82 * day * day);
     const E = [sk.sc[0] * sk.lvl * sunF, sk.sc[1] * sk.lvl * sunF, sk.sc[2] * sk.lvl * sunF], w16 = q16 ? q16.warm : 0, T16 = q16 && typeof TLIGHT16 !== 'undefined' && TLIGHT16.M.on ? TLIGHT16.M : null;

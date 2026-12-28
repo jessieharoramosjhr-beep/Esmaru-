@@ -37,7 +37,8 @@ const ONELIGHT16 = (() => {
   /* her own hands: once a picture, and eased over a fifth of a second, for they are close and stay in view while she turns a corner */
   const OWN = { f: 1, k: 1, warm: 0, sc: [1, 1, 1], lvl: 1, amb: .3, sunF: 1, bl: 0 }, WARM = [1, .60, .33]; let last = 0;
   api.own = function () {
-    const now = performance.now(); if (now === last) return OWN; const dt = (now - last) / 1000, c = last && dt >= 0 && dt < .5 ? 1 - Math.exp(-dt / .12) : 1, q = api.at(P.x, P.y, P.z); last = now; OWN.f += (q.f - OWN.f) * c; OWN.k += (q.k - OWN.k) * c; OWN.warm += (q.warm - OWN.warm) * c; return OWN; };
+    const now = performance.now(); if (now === last) return OWN; const dt = (now - last) / 1000, c = last && dt >= 0 && dt < .5 ? 1 - Math.exp(-dt / .12) : 1, q = api.at(P.x, P.y, P.z); last = now; OWN.f += (q.f - OWN.f) * c; OWN.k += (q.k - OWN.k) * c; OWN.warm += (q.warm - OWN.warm) * c;
+    OWN.bl += (blight[IDX(clamp(Math.floor(P.x), 0, SX - 1), clamp(Math.floor(P.y + 1), 0, SY - 1), clamp(Math.floor(P.z), 0, SZ - 1))] / 10 - OWN.bl) * c; return OWN; };   /* bl: the fires and lamps that reach her square, as everybody round her has it. Without it the sleeve was black before a fire */
   /* the same, as the light a drawing of somebody asks for (WEAR16.draw's L): sky, level, floor */
   api.lamp = function (sk, amb, vis) { const o = api.own(); o.lvl = sk.lvl; o.amb = amb * o.k; o.sunF = o.f + (1 - o.f) * cl(vis || 0, 0, 1); const w = o.warm / Math.max(.02, o.lvl * o.sunF); for (let i = 0; i < 3; i++) o.sc[i] = sk.sc[i] + WARM[i] * w; return o; };
   /* everybody who walks the island. The room takes its share off their light itself (055zzzzzzh), so it is not taken twice */
