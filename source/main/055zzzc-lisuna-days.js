@@ -1272,7 +1272,8 @@ HH.lisunaDays=(()=>{
         story.asha==='asha'?'“Lina has Asha’s arm in the sameli smoke. Asha won’t say who did it. Lina says she looks at you when she doesn’t say it.”':
         '“Hold out your arm.”\n\nI don’t.\n\n“Don’t lie to the keeper of names, Lisuna. I can smell the cloth.”';
       const feet=story.track?(story.strand?'\n\nI tell her how we used to walk in one set of footprints. “I know,” she says. “You came home with four dirty feet.”':'\n\n“I used to know you’d both been out,” she says. “One set of prints. Four dirty feet.”'):'';
-      const lost=story.strand?'\n\nI tell her about the two knots on Aulinai’s wrist'+(story.strandBraid?', and what was on the other one':'')+'. She closes her eyes. “Then she isn’t missing. I will move her name.”':'\n\nShe doesn’t ask about Aulinai. She sets the bread out anyway. Two pieces.';
+      const lost=story.strand&&(story.strandHeard==='ralena'||story.grave16)?'\n\nAulinai’s name isn’t with the missing any more. She moved it before I was awake. Neither of us says anything about it.':   // she was there, or the whole village was (055zzzzzzz4)
+        story.strand?'\n\nI tell her about the two knots on Aulinai’s wrist'+(story.strandBraid?', and what was on the other one':'')+'. She closes her eyes. “Then she isn’t missing. I will move her name.”':'\n\nShe doesn’t ask about Aulinai. She sets the bread out anyway. Two pieces.';
       const told=story.asha==='safe'?HH.lisunaTalk?.coda('ending',story)||'':'';
       // Lisuna keeps the women's names to herself. No information travels
       // to Ralena or Álvaro from a route the player did not witness.

@@ -220,7 +220,7 @@
       ['', '', 2.4, () => { lift = 1; slow('rise', .001); to('rise', .30, .8); later(.7, () => { try { HH.lisunaVoice.cue('fearful', false, true); } catch (_) {} }); later(1.0, () => to('rise', .10, .45)); if (mum) to('mdown', 0, 1.6); }, 'too heavy'],
       ['', '', 3.4, () => { cut('lift'); to('rise', 1, 1.7); q.song('carry', .6); later(1.2, () => { try { effect112('stepSand', { level: .6, cooldown: 0 }); } catch (_) {} }); }, 'the lift'],
       ['Lisuna', '“You don’t weigh anything.”', 4.4, () => { cut('risen'); }, 'does not weigh']], () => { lift = 0; HER.pose = 'lastLie16'; HER.k = k0; HER.airborne = false; R.clear(); q.start({ ...x, mum }, how); }); }
-    const up = () => ask([['Get up.', () => { R.clear(); HH.lastVoice16?.free(); free(id, false); }]]);
+    const up = () => ask([['Get up.', () => { R.clear(); HH.lastVoice16?.free(); if (HH.goingHome16?.evening?.({ ...x, mum })) return; /* Asha had her promise (055zzzzzzz4) */ free(id, false); }]]);
     function covers() { run([
       ['', '', 3.6, () => { cover = story.strandWith; slow('low', 0); go(H.l, 'edgeL', .5, 'half', 0); go(H.r, 'edgeR', .5, 'half', 0); cut('two'); to('lean', -.52, .6); later(1.1, () => { to('low', 1, 1.6); to('lean', -.72, 1.6); }); }, 'covers'],
       ...(story.strandWith === 'cape' ? [['Lisuna', '“You said I look like a goat.”', 4.6, null, 'the goat']] : []),   /* her father's cape: Aulinai always laughed at it */
