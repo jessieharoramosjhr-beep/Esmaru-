@@ -39,6 +39,7 @@ HH.scent16 = (() => {
     for (const q of props) { if (q.tid !== 'body' || q.living63) continue; const d = Math.hypot(q.x - P.x, q.z - P.z); if (d < 1.5 || d > 90) continue; const c = carry(q.x, q.z, P.x, P.z); if (c) add(q, 3, c * (1 - d / 100)); }
     A.shown.length = 0; for (let i = 0; i < ns; i++) A.shown.push(SRC[i].k);
   }
+  A.from = o => { for (let i = 0; i < ns; i++) if (SRC[i].o === o) return true; return false; };   /* does its scent reach you now */
   function born(i, age) { if (!ns) { T[i] = 0; return; } let w = 0; for (let j = 0; j < ns; j++) w += SRC[j].w; let r = Math.random() * w, j = 0; while (j < ns - 1 && (r -= SRC[j].w) > 0) j++; const s = SRC[j], q = K[s.k], life = 5 + Math.random() * 5, d = age * life, v = .5 + ws * 2.4;
     X[i] = s.x + (Math.random() - .5) * q[1] + wx * v * d; Z[i] = s.z + (Math.random() - .5) * q[1] + wz * v * d; Y[i] = s.y + q[0] * (.6 + Math.random() * .6) + q[2] * d; T[i] = d; L[i] = life; SEED[i] = Math.random() * 100; KIND[i] = s.k; FROM[i] = j;
     /* another's thread is born anywhere on its way to you: you see it arrive, not only leave */

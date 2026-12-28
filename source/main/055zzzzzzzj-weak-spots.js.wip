@@ -47,8 +47,8 @@ HH.weak16 = (() => {
   const hpOf = e => e.hp ?? (e.def.hp || 20), bleed = (e, secs, inner) => { const hp = Math.max(.5, hpOf(e)); e.bleed = { t: secs * 1.6, dps: hp / secs, in16: inner }; };
   const SAY = { brain: 'Through the skull', heart: 'Through the heart', throat: 'Through the throat', belly: 'In the belly', hand: 'Through the hand', thigh: 'In the thigh', knee: 'In the knee', jaw: 'In the jaw', pit: 'Under the ribs' };
   /* an arrow took the last of the strength of a Pale One or an animal, and nobody noticed: the older code let them die at the next drop of blood, so one that did not bleed (a clean shot in the head) stood there dead on their feet.
-     The law's men, outlaws and villagers have their own ends (008, 009, murder); in a volley the end waits for the last arrow (_kcHold, 010) */
-  function fell(e) { try { if (e && !e.dead && e._dyT === undefined && e.hp <= 0 && !e.carcass72 && !e._kcHold && !e.v && !e.outlaw && !e.cop) killEnt(e); } catch (x) { A.err = String(x && x.stack || x).slice(0, 300); } }
+     The law's men, outlaws and villagers have their own ends (008, 009, murder) */
+  function fell(e) { try { if (e && !e.dead && e._dyT === undefined && e.hp <= 0 && !e.carcass72 && !e.v && !e.outlaw && !e.cop) killEnt(e); } catch (x) { A.err = String(x && x.stack || x).slice(0, 300); } }
   { const old = cbArrowHit; cbArrowHit = function (e, a) {
     let q = null, dmg = 0; const speed = Math.hypot(a.vx, a.vy, a.vz);
     try { if (A.on && e && !e.dead && e._dyT === undefined && a.dmg > 0) q = struck(e, a); } catch (x) { A.err = String(x && x.stack || x).slice(0, 300); }

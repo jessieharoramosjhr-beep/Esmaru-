@@ -1,5 +1,5 @@
 diff --git a/source/main/055k-peoples-looks.js b/source/main/055k-peoples-looks.js
-index 3e439e40..2962dfa0 100644
+index 3e439e40..43a85e25 100644
 --- a/source/main/055k-peoples-looks.js
 +++ b/source/main/055k-peoples-looks.js
 @@ -79,7 +79,13 @@ const LOOKS1125 = {
@@ -9,7 +9,7 @@ index 3e439e40..2962dfa0 100644
 -  function castLook(e, d) { try { const id = d.castId || e.v.castId112, s = e.v.native63 && id && CAST_SPEC112[id]; return s && s.dna && s.dna.skinRGB && !d.cann ? s.dna : null; } catch (_) { return null; } }
 +  /* The ship's company with a model of their own (055zzz7b, 26 Dec 2026) keep the colours that were painted on it. Their people's table dealt each of them a new skin, hair and eyes, so the figure that stands for them
 +     far off (past 10 m on a phone) was somebody else, and changed colour as they came near. skin: measured on the painted face (tools/people/cast/<name>.py), between brow and cheek; hair, eyes and build as in cast.json */
-+  const CREW = { 'crew.ines': [.653, .441, .324], 'crew.diego': [.653, .424, .320], 'crew.fray-tomas': [.747, .531, .429] }, crewLook = {};
++  const CREW = { 'crew.battista': [.620, .425, .302], 'crew.ines': [.653, .441, .324], 'crew.diego': [.653, .424, .320], 'crew.fray-tomas': [.747, .531, .429] }, crewLook = {};
 +  function ofCrew(id, d) { const s = CAST_SPEC112[id]; if (!s || !s.dna || d.cann) return null; const C = crewLook[id] || (crewLook[id] = Object.assign({}, s.dna, { skinRGB: CREW[id] }));
 +    if (d.look1125 && d.look1125 !== 'cast') for (const k in C) if (typeof C[k] === 'number' && k !== 'fat' && k !== 'fit' && typeof d[k] === 'number') d[k] = C[k]; else if (k === 'hair') d.hair = Object.assign({}, d.hair, C.hair);   /* a saved world where the table had already moved their face and build: back, or the bones do not fit the model */
 +    return C; }
@@ -18,7 +18,7 @@ index 3e439e40..2962dfa0 100644
      seen16.add(d); const same = Array.isArray(d.skinRGB) && d.skinRGB.every((v, i) => Math.abs(v - C.skinRGB[i]) < .004); d.look1125 = 'cast'; if (same) return false;
      d.skinRGB = C.skinRGB.slice(); d.skin = ramp(d.skinRGB); if (C.hair && C.hair.col != null) d.hair = Object.assign({}, d.hair || {}, { col: C.hair.col }); if (C.eye != null) { d.eye = C.eye; d.eye2 = -1; } if (C.freckles != null) d.freckles = C.freckles;
 diff --git a/source/main/055zzz6zb-people-hair.js b/source/main/055zzz6zb-people-hair.js
-index 6605ad72..c5a72dff 100644
+index 6605ad72..8d4f3db6 100644
 --- a/source/main/055zzz6zb-people-hair.js
 +++ b/source/main/055zzz6zb-people-hair.js
 @@ -13,12 +13,12 @@
@@ -26,7 +26,7 @@ index 6605ad72..c5a72dff 100644
    const S16 = STRAND16, api = { on: true, err: null, draws: 0, bare: 0, last: null }, FAR = 42;
    /* everyone with a head of hair of their own */
 -  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen', 'aulinai', 'aulinai-before', 'gil']);
-+  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen', 'aulinai', 'aulinai-before', 'gil', 'ines', 'diego', 'fray-tomas']);
++  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen', 'aulinai', 'aulinai-before', 'gil', 'battista', 'ines', 'diego', 'fray-tomas']);
    const slugs = new Map(), state = new WeakMap(), wear = new Map();
    /* the name a person goes by in the cast: 'mira-vale' for Ralena. Looked up once a person */
    function slug(dn) {
@@ -37,7 +37,7 @@ index 6605ad72..c5a72dff 100644
      if (slugs.size > 400) slugs.clear(); if (n === 'aulinai' && dn.before16) n = 'aulinai-before'; /* the living, brown Aulinai, kept for flashbacks (Jessie, 24 Dec 2026): dna.before16. In the story as it is played she is Pale */
      slugs.set(dn.uid, { id: dn.castId, wear: dn.storyWear16, was: dn.before16, slug: n }); return n;
 diff --git a/source/main/055zzz7b-people.js b/source/main/055zzz7b-people.js
-index 4335d82b..aba7e44d 100644
+index 4335d82b..2686039c 100644
 --- a/source/main/055zzz7b-people.js
 +++ b/source/main/055zzz7b-people.js
 @@ -16,7 +16,10 @@
@@ -45,10 +45,10 @@ index 4335d82b..aba7e44d 100644
  const PEOPLE16 = (() => {
    const LS = LEADSKIN16, api = { on: true, err: null, draws: 0, far: 0, last: null, sets: new Map() }, root = 'characters/people/';
 -  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen', 'aulinai', 'aulinai-before', 'gil']); api.own = OWN;
-+  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen', 'aulinai', 'aulinai-before', 'gil', 'ines', 'diego', 'fray-tomas']); api.own = OWN;
++  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen', 'aulinai', 'aulinai-before', 'gil', 'battista', 'ines', 'diego', 'fray-tomas']); api.own = OWN;
 +  /* Drawn as broad as they are made. The world draws everybody 7 % narrower (006, `_hsc`, since v25), and whoever was made before 26 Dec 2026 was judged with that. The ship's company after Gil was sculpted at true width, like Mateo
 +     (055zzz7l does the same for him). It holds for the old figure far off too, so nobody changes width at the distance where the models change */
-+  const BROAD = new Set(['ines', 'diego', 'fray-tomas']); api.broad = BROAD;
++  const BROAD = new Set(['battista', 'ines', 'diego', 'fray-tomas']); api.broad = BROAD;
    /* Whoever wears a dress sewn for them (tools/people/dress.py), not one cut at run time by GARB16. Aulinai (Jessie, 25 Dec 2026: "Have her wear the Same outfit as [Lisuna] but in Different
       color", "make sure the colors still make sense, and she has slight variations, and tears that lisuna doesn't have"): Lisuna's own dress carried to her body, over the other shoulder; soot-dark
       hide, sun-bleached palm, ochre pattern, a sea shell; torn, and nobody left to mend it. The brown Aulinai of the flashbacks has it whole. Missing file: GARB16 dresses her as before */
@@ -67,7 +67,7 @@ index 4335d82b..aba7e44d 100644
    HH.on('drawHumanMesh:after', function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
      const e = mine; mine = null; if (!e || !dn) return; L = L || {};
 diff --git a/source/main/055zzz7k-wear.js b/source/main/055zzz7k-wear.js
-index 393d9131..56f81056 100644
+index 393d9131..c82ffa3c 100644
 --- a/source/main/055zzz7k-wear.js
 +++ b/source/main/055zzz7k-wear.js
 @@ -50,7 +50,7 @@ const WEAR16 = (() => {
@@ -75,7 +75,7 @@ index 393d9131..56f81056 100644
    }
    /* ================= 2. which set: the list of what has been made, and who wears what ================= */
 -  const WHO = { gil: 'gil-day', hesa: 'hesa-day', tavi: 'tavi-day', mateo: 'mateo-day' }, LINEN = 'mateo-linen', BY = { bathRiver1: LINEN };   /* BY: an outfit of the wardrobe (law.outfit) -> a set. LINEN: the breeches next to the skin, for whoever has them, when everything else is off */
-+  const WHO = { gil: 'gil-day', ines: 'ines-day', diego: 'diego-day', 'fray-tomas': 'fray-tomas-day', hesa: 'hesa-day', tavi: 'tavi-day', mateo: 'mateo-day' }, LINEN = 'mateo-linen', BY = { bathRiver1: LINEN };   /* BY: an outfit of the wardrobe (law.outfit) -> a set. LINEN: the breeches next to the skin, for whoever has them, when everything else is off */
++  const WHO = { gil: 'gil-day', battista: 'battista-day', ines: 'ines-day', diego: 'diego-day', 'fray-tomas': 'fray-tomas-day', hesa: 'hesa-day', tavi: 'tavi-day', mateo: 'mateo-day' }, LINEN = 'mateo-linen', BY = { bathRiver1: LINEN };   /* BY: an outfit of the wardrobe (law.outfit) -> a set. LINEN: the breeches next to the skin, for whoever has them, when everything else is off */
    api.who = WHO; api.byOutfit = BY; let asked = 0;
    function list() { if (api.index || asked && performance.now() - asked < 30000) return api.index; asked = performance.now(); Promise.all([fetch(ROOT + 'sets.json').then(r => r.ok ? r.json() : {}), fetch(ROOT + 'fabric.json').then(r => r.ok ? r.json() : null)]).then(([a, b]) => { fab = b || { v: 0, size: {} }; api.fabric = fab; api.index = a; }).catch(x => fail('list', x)); return null; }
    const slugOf = dn => { try { return dn.wearSlug16 || (typeof MATEO16 !== 'undefined' && dn.castId === 'pc.founder' ? 'mateo' : typeof LISUNA_BODY !== 'undefined' && dn.castId === LISUNA_BODY.id ? 'lisuna' : PEOPLEHAIR16.fileOf(dn)); } catch (_) { return null; } };
@@ -133,7 +133,7 @@ index 393d9131..56f81056 100644
 +  vec3 H=mix(mv(p0),A-vec3(0.,l,0.),hg),T=vec3(0.,-1.,0.),o=sd*(p0.x-mix(xr,xl,a))*.85;float r=mix(uLg[4].w,uLg[1].w,a)+.012;
 +  vec3 K=mix(uLg[4].xyz,uLg[1].xyz,a)-bz*r*.85+vec3(0.,r*.8,0.)+o,G=mix(mix(uLg[4].xyz,uLg[5].xyz,.80),mix(uLg[1].xyz,uLg[2].xyz,.80),a)+bz*r*.8+vec3(0.,r*.5,0.)+o;
 +  vec3 q=rb(A,H,K,-bz,l,smoothstep(-.12,.10,z)*hg,T);q=rb(A,q,G,bz,l,smoothstep(-.10,.12,-z)*hg,T);T/=max(length(T),.05);
-+  vec3 e=sd*(p0.x-.5*(xl+xr))+bz*(p0.z-uO[0].z);e/=max(length(e),.02);r+=.006;q=out_(q,e,uLg[1].xyz,r);q=out_(q,e,uLg[4].xyz,r);r+=.026;/* the calf stands out behind the bone, and a foot is longer than an ankle is thick */for(int i=0;i<2;i++){vec4 k_=i==0?uLg[1]:uLg[4],a_=i==0?uLg[2]:uLg[5];q=out_(q,e,mix(k_.xyz,a_.xyz,.35),r);q=out_(q,e,mix(k_.xyz,a_.xyz,.70),r);q=out_(q,e,a_.xyz,a_.w+.045);}
++  vec3 e=sd*(p0.x-.5*(xl+xr))*.4+bz*(p0.z-uO[0].z);/* .4: a leg swings forward and back, so what hangs before it goes forward, not half to the side */e/=max(length(e),.02);r+=.006;q=out_(q,e,uLg[1].xyz,r);q=out_(q,e,uLg[4].xyz,r);r+=.026;/* the calf stands out behind the bone, and a foot is longer than an ankle is thick */for(int i=0;i<2;i++){vec4 k_=i==0?uLg[1]:uLg[4],a_=i==0?uLg[2]:uLg[5];q=out_(q,e,mix(k_.xyz,a_.xyz,.35),r);q=out_(q,e,mix(k_.xyz,a_.xyz,.70),r);q=out_(q,e,a_.xyz,a_.w+.045);}
 +  p=mix(p,q,kr);vec3 nn=rt(mix(md(n0),sd*n0.x+vec3(0.,n0.y,0.)+bz*n0.z,hg),T);n=normalize(mix(n,nn,kr));${sun ? '' : 'vec3 t0=aT.xyz;tg=normalize(mix(tg,rt(mix(md(t0),sd*t0.x+vec3(0.,t0.y,0.)+bz*t0.z,hg),T),kr));'}
 + }}
 + if(s>.004||kr>.004){
@@ -181,7 +181,7 @@ index 393d9131..56f81056 100644
    api.back = E => { const k = E && E.keep16; if (!k) return; E.vb = k.vb; E.ib = k.ib; E.fb = k.fb; E.J = k.J; E.keep16 = null; }; const SWAP = { vb: null, ib: null, fb: null, J: null };
    /* ================= 7. in the game: everybody with a model of their own ================= */
 -  let cur = null, dress = null, body = null, taken = null, bare = null; const ONLY = new Set(['gil']);   /* people whose old clothes were never cut for their new body: both at once, or neither (until the files are here, past the range, and where new clothes are off) */
-+  let cur = null, dress = null, body = null, taken = null, bare = null; const ONLY = new Set(['gil', 'ines', 'diego', 'fray-tomas']);   /* people whose old clothes were never cut for their new body: both at once, or neither (until the files are here, past the range, and where new clothes are off) */
++  let cur = null, dress = null, body = null, taken = null, bare = null; const ONLY = new Set(['gil', 'battista', 'ines', 'diego', 'fray-tomas']);   /* people whose old clothes were never cut for their new body: both at once, or neither (until the files are here, past the range, and where new clothes are off) */
    const plan = { set: null, slug: null, off: 0 }, DO = { dn: null, wet: 0, dirt: 0, blood: 0, off: 0, feet: 0, dist: 0, t: 0, opts: null, eyes16: false, armsOnly: false, legsOnly: false, sweat: undefined };
    api.wearing = dn => !!dn && cur === dn;
    /* for the two leads, whose own modules draw them: the set they have on, loaded and near enough, or null (then their old clothes) */

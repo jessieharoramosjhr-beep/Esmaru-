@@ -18,7 +18,7 @@ def cut(S, B):
     lin = Fabric('shift linen', 'linen', dye=(.385, .325, .235), wear=.6, weight=190, bend=1.5, hem=1., trans=.15); tow = Fabric('tow linen', 'linen', dye=(.300, .230, .135), dye2=(.38, .32, .22), wear=.75, weight=230, bend=2.2, hem=1.2, mend=.35)
     wool = Fabric('undyed wool', 'twill', dye=(.270, .190, .105), dye2=(.34, .26, .165), wear=.6, weight=380, bend=3.2, hem=2.); gown = Fabric('walnut over madder', 'fulled', dye=(.080, .024, .023), dye2=(.185, .050, .036), wear=.75, weight=420, bend=3.6, hem=1.8, mend=.35)
     lea = Fabric('girdle leather', 'leatherworn', dye=(.052, .024, .012), dye2=(.105, .058, .032), wear=.7); shoe = Fabric('shoe leather', 'leatherworn', dye=(.060, .030, .016), dye2=(.155, .090, .048), wear=.75); sole = Fabric('sole', 'leather', dye=(.024, .015, .010)); iron = Fabric('iron', 'metal', dye=(.105, .10, .095), rough=.55); horn = Fabric('horn', 'horn', dye=(.20, .15, .085))
-    cord = Fabric('cord', 'cord', dye=(.20, .165, .105)); dark = Fabric('dark thread', 'cord', dye=(.035, .016, .013)); pale = Fabric('pale thread', 'cord', dye=(.30, .25, .17))
+    cord = Fabric('cord', 'cord', dye=(.20, .165, .105)); dark = Fabric('dark thread', 'cord', dye=(.035, .016, .013))
     apr = Fabric('apron linen', 'linen', dye=(.300, .230, .135), dye2=(.38, .32, .22), wear=.75, weight=230, bend=2.2, hem=1.2, mend=.35); apr.over = 1          # over: its band lies on the gown's gathers, which came through it all round the back
     w = B.waist_y; S.learn, S.robe, S.slow, S.wear, S.still, S.under = w - 12., w - 3., 110, (), True, 1.2
     # the shift: seen at the neck and on the upper arms only
@@ -31,7 +31,7 @@ def cut(S, B):
     y = w - .6; S.belt(y, 2.4, press=420., layers=(1, 3)); S.solid(solids.belt, y, lea, 'gown', width=2.6, thick=2.3, tail=17, tail_at=11, metal=iron)
     S.solid(solids.dagger, y, 70, lea, 'gown', grip=horn, metal=iron, long=11., tilt=8., pommel=False); S.solid(solids.pouch, y, 48, tow, 'gown', width=9., high=10.5, deep=3.2)
     S.solid(solids.patch, 'gown front', (7.5, w + 13.), (6.5, 6.5), gown, 'gown', dark, turn=3., seed=4); S.solid(solids.stitches, 'gown back', [[(-9., w + 2.4), (0., w + 2.2), (9., w + 2.5)]], dark, 'gown', long=.5, gap=.45, uneven=.2, seed=5)
-    S.solid(solids.patch, 'apron', (-13., w - 34.), (7., 5.5), lin, 'apron', pale, turn=-5., seed=8)
+    S.solid(solids.patch, 'apron', (-13., w - 34.), (7., 5.5), lin, 'apron', cord, turn=-5., seed=8)
     S.part('kerchief', off=True); S.solid(solids.kerchief, tow, 'kerchief')
     S.part('shoes')
     for q in 'LR': S.solid(solids.boot, q, shoe, 'shoes', top=10.5, sole=sole, tie=lea, ease=2.4, loose=1.)
