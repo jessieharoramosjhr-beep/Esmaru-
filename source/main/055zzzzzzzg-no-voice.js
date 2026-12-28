@@ -117,7 +117,7 @@ HH.noVoice16 = (() => {
   }
   /* hold it and she lifts the bowl; at her mouth she swallows, and it hurts. Three of them. Let go and she lowers it */
   function drink(next) {
-    const { ctx } = F.X, el = ctx.el; let n = 0, k = 0, rest = 0, hurt = 0, kd = -9, tch = false; V.n = 0; ctx.scene('', '', '', 'grief', []); el('nav').replaceChildren(); el('footer').textContent = ''; F.cut('mher'); V.beat = 'drink'; const start = bowl.lv = 1;
+    const { ctx } = F.X, el = ctx.el; let n = 0, k = 0, rest = 0, hurt = 0, kd = -9, tch = false; V.n = 0; ctx.scene('', '', '', 'grief', []); el('nav').replaceChildren(); el('footer').textContent = ''; F.cut('mher'); V.beat = 'drink'; G.prompt('Drink'); const start = bowl.lv = 1;
     ctx.direct({ locked: () => true, input(b) { tch = !!G.touch; G.down = !!b[0] || tch || performance.now() - kd < 700; }, key(e) { if (e.code === 'Enter' || e.code === 'Space') { kd = performance.now(); G.down = true; } return true; }, tick(dt) { if (!document.hidden && !G.hold) sip(Math.min(dt, .1)); } });
     /* a slow machine draws a picture in two seconds: a test steps it (tests/going-home.cjs) */ V.step = (sec, down) => { for (let i = 0; i < sec - 1e-6 && V.beat === 'drink'; i += .05) { G.down = !!down; G.advance(.05); sip(.05); } return V.n; };
     function sip(dt) {
