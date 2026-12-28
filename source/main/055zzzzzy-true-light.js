@@ -121,7 +121,11 @@ const TLIGHT16 = (() => {
   let last = 0; const RX = [0, 2, -2, 0, 0, 4, -4, 3, -3], RZ = [0, 0, 0, 2, -2, 3, -3, -4, 4];
   function frame(st) {
     if (!M.on) return; const t0 = performance.now(), now = t0 / 1000, dt = Math.min(.1, last ? now - last : .1), first = !last; last = now;
-    if (verG !== worldVer && now - tG > 6 || verG < 0) { verG = worldVer; tG = now; ground(); if (sweep) sweep = null; dirKey = ''; }
+    // A slow frame can outlast the refresh interval. Finish both tables before
+    // taking the latest world version, or the far rows may never be reached.
+    if (verG < 0 || (verG !== worldVer && now - tG > 6 && !sweep && rowV >= Z)) {
+      verG = worldVer; tG = now; ground(); dirKey = '';
+    }
     const D = st.D, key = Math.round(D[0] * 90) + ':' + Math.round(D[1] * 90) + ':' + Math.round(D[2] * 90); if (!sweep && key !== dirKey) { dirKey = key; startSweep(D); }
     if (rowV < Z) views(first ? Z : 24); if (sweep) runSweep(first ? 1e9 : 40); tables(L116.pl, L116.np); upload();
     /* the eye: how much sun and sky reach the place it stands in */

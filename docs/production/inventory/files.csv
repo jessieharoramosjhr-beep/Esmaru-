@@ -57,8 +57,8 @@ docs/KILL-MEMORY.md,docs,9614,e496ead6b11f1578c6ed470074ee6376f6cbf538
 docs/LANDING-CRAWL.md,docs,33271,50ca585146706933f627f0bc422e87a85396807d
 docs/LANGUAGE-CHECKERS.md,docs,11548,c81f5f24061addfc8fdcf7ff295b6a62ad6f116c
 docs/LEADS-LOOK.md,docs,11712,b8848ab25403b5c98b94b4bd2a2da0ecd3b6d660
-docs/LIGHT-IN-SHADE.md,docs,23804,dbf658ab6a18235e3d663edb134f73e31d6d7ce9
-docs/LIGHT.md,docs,14930,0ca938bdb447dcc2c59c569903471208e9f98a19
+docs/LIGHT-IN-SHADE.md,docs,24128,8358a7ad7359b859f3db67434d8247f34b6ee5eb
+docs/LIGHT.md,docs,15627,7b75f4a27a2f8a09a35307b96a210002134ed72d
 docs/LISUNA-BODY-MEMORY.md,docs,11046,aaf44fb47cea2f2bed3250c4fc564a5efa28a5fa
 docs/LISUNA-BODY.md,docs,6518,8ca1f5aee6b54c534ce5b32740bc50e95a25ae23
 docs/LISUNA-DAYS.md,docs,35790,9afc4b64f2f6954bf1e305e9e1f3cebc631dc945
@@ -351,7 +351,7 @@ docs/scripts/open/feet-to-the-sea/Esmaru_Feet_to_the_Sea_Playable_Scene_and_Voic
 docs/scripts/open/feet-to-the-sea/README.md,docs/scripts,2123,4e901b5aced46cf3e3af7cf7e29f11bdd2ebf900
 docs/scripts/open/feet-to-the-sea/dialogue.md,docs/scripts,7783,72f982d2e3aa3fa864899e24525ce169600d0d3a
 docs/scripts/open/feet-to-the-sea/elevenlabs.md,docs/scripts,20027,e3009bd3ecbe07b3c1c11c8b29bbc7ee59b9065c
-docs/unfinished-work.md,docs,44253,4f41b9ef574632dd4157e6543129737bdeeee611
+docs/unfinished-work.md,docs,44330,2c106dfc8303fb5a4145440a8bfb7b71044c7405
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
 game/audio/READ-ME.txt,game/audio,680,71571d15471c92dc8662b088adc783691a3705e8
 game/audio/amb/MANIFEST.json,game/audio/amb,17279,48549f1831865352721cb38a1ab4a3ccdf040efb
@@ -1253,7 +1253,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,13475942,7f0d13a2efbc15df9043d042a55c301d7ece6f08
+game/hollow-hearth.js,game,13475939,2148fc04678eec64798cc6d6967750d6e2388681
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -2612,7 +2612,7 @@ source/main/055zzzzzu-only-words.js,source/main,28769,dbffc6ae13babd6d45d055cd9b
 source/main/055zzzzzv-clear-of-the-roots.js,source/main,3957,044904a8e6c2bb470ff55912afd3153844ba28e5
 source/main/055zzzzzw-on-the-ground.js,source/main,60546,e619457417150751abbc04270b09399add3f5b53
 source/main/055zzzzzx-spine-scratches.js,source/main,8124,da398e519f01cd8b1938ec80da88d1f23fc82bc4
-source/main/055zzzzzy-true-light.js,source/main,21297,5b1cb3a24afaf42aa836969670eeccd2a53ee6b8
+source/main/055zzzzzy-true-light.js,source/main,21465,d9b3a068dff4a80ef61f8e5064539eb02621f815
 source/main/055zzzzzz-himal.js,source/main,50409,40bedc2ea40496f9ee1d8f3100a455982b2db6c3
 source/main/055zzzzzz1-stride.js,source/main,80396,e34b803773a951ee3cde2851df8da5184dca62bf
 source/main/055zzzzzz2-cloth-on-legs.js,source/main,12189,461d2595d7dfef85f91b07473726dc0c989a43f8
@@ -2667,7 +2667,7 @@ source/main/055zzzzzzzd-quiet-hud.js,source/main,5263,b0608363c8df20b1d74d6f7efc
 source/main/055zzzzzzze-ground-once.js,source/main,4407,12589bcd63568a4505f3a89a428f877214339ff4
 source/main/055zzzzzzzf-quick-save.js,source/main,4522,9d9142308f290649cf806ed6d6668e1363fd729e
 source/main/056-close-and-service-worker.js,source/main,1223,8c78bdb650d784cd23f1330dcdea79532d5f934a
-source/main/INDEX.md,source/main,157045,45d0c763ded0cd1c9bea4a50b63739a57ea0ba2d
+source/main/INDEX.md,source/main,157045,94a2e377320fb9f3a6ea580ddab40092d66dc971
 source/models/craft/shepherd-pole.glb,source/models,4269908,03095c0b2ea4c6cf3531f8e5b9c970258376e656
 source/neighbourhood-stories.js,source,7641,45c19f35ac162149b3a17f49a7a223f733d09175
 source/plant-life.js,source,25880,7f8da1abf1607c8b484f07d8ee80322c8f18bdad
@@ -2773,7 +2773,7 @@ tests/landing-ways.cjs,tests,24539,2696bc6e676a3b586af8b63dd5604e957dc53b58
 tests/last-line-parts.cjs,tests,30215,6467b27c0052c74fd30e4df933bda13c95fc7c0e
 tests/last-line.cjs,tests,7857,58d4f9c08ac079f553ee76a6d9202051c092dca1
 tests/lens-plants.cjs,tests,2316,de110320eed5508cb85fd7326aabd7d0db763401
-tests/light-in-shade.cjs,tests,5696,c81b58e2757981fbb10cc7ffaf909058f68096b9
+tests/light-in-shade.cjs,tests,7216,71720006584d6e41a25f5c84731d06d91d5ecc02
 tests/lisuna-audio.cjs,tests,1965,d0a26b1c3ee585c96046f3f6d4438d473d3d1327
 tests/lisuna-body.cjs,tests,9372,d3b0926b723d3d892ffdd25a41ff43ead774d64f
 tests/lisuna-cinema-play.cjs,tests,152287,abe320bab4ddfb907037796dcd0ffd1f3787e227

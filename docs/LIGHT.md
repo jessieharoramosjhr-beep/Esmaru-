@@ -102,3 +102,7 @@ picture is no longer rebuilt while this light is on. Phones on Performance get t
 ### Cost of the sky table · LIGHT branch
 
 The shade controller check on seed 905357006 matched 97.3% and 97.9% of the 1,500 sampled positions. The measured CPU time for the light update was 10.77 ms against a 6 ms limit. This includes shading the whole island when its heights change. [G] Precompute the 32 integer offsets for the horizon search, use direct indices in the interior and keep boundary checks near the edges. Compute the squared footprint of each plant and house directly. The radius and weighting are unchanged. A local comparison on 33 × 27, 320 × 320 and 320 × 328 synthetic terrains gave identical packed lighting tables. A warmed full 320 × 320 recomputation in that test took about half the original time. This is separate from the in-game frame measurement.
+
+### Finishing a sky update on slow frames
+
+The profile on 1.14.31 showed the world version changing between frames while the count of completed sweeps stayed at one for more than 30 frames. A refresh after six seconds could cancel a sweep and reset the sky row before the last rows were ever reached. [G] Finish the active rows and sweep, then read the latest version. Keep the first full update and six-second minimum interval. No new table or draw pass is needed. The slow-frame test in `tests/light-in-shade.cjs` changes the world every seven seconds during two consecutive updates. Before the fix the last height byte stayed at 41. It now reaches 67 and then 105 as the two snapshots finish.

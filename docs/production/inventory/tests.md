@@ -99,7 +99,7 @@
 | [tests/last-line-parts.cjs](../../../tests/last-line-parts.cjs) | 30215 |
 | [tests/last-line.cjs](../../../tests/last-line.cjs) | 7857 |
 | [tests/lens-plants.cjs](../../../tests/lens-plants.cjs) | 2316 |
-| [tests/light-in-shade.cjs](../../../tests/light-in-shade.cjs) | 5696 |
+| [tests/light-in-shade.cjs](../../../tests/light-in-shade.cjs) | 7216 |
 | [tests/lisuna-audio.cjs](../../../tests/lisuna-audio.cjs) | 1965 |
 | [tests/lisuna-body.cjs](../../../tests/lisuna-body.cjs) | 9372 |
 | [tests/lisuna-cinema-play.cjs](../../../tests/lisuna-cinema-play.cjs) | 152287 |

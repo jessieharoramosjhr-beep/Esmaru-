@@ -229,3 +229,5 @@ Merged main at 70118c5 into the work branch. Its only LIGHT change was the claim
 The work branch now also incorporates 1e1f11c. The daylight edit to the face and the other session's lighting changes for older bodies remain intact. The new shared dragon tree pictures replace our earlier ones, which are [available here](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/eb54063/qa/dragon-tree). Results recorded before this merge belong to the previous build.
 
 **2026-12-28 15:05 UTC** · gameplay/light-53 from 1c92a94 · Rebuilt on main 1e1f11c, kept later daylight and old-body changes and restored current shared QA. Running shade on the merged build with CPU timings, then verifying both lamp budgets.
+
+**2026-12-28 15:09 UTC** · gameplay/light-53 from 9012aee · Found world edits repeatedly cancelling sky and shadow updates. Stopped the diagnostic run after 30 frames without a second sweep. New slow-frame regression failed before the fix and now passes. Both lamp budgets and build pass. Full island shade rerun active.

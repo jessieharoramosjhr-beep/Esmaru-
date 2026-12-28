@@ -49,8 +49,8 @@
 | [docs/LANDING-CRAWL.md](../../LANDING-CRAWL.md) | 33271 |
 | [docs/LANGUAGE-CHECKERS.md](../../LANGUAGE-CHECKERS.md) | 11548 |
 | [docs/LEADS-LOOK.md](../../LEADS-LOOK.md) | 11712 |
-| [docs/LIGHT-IN-SHADE.md](../../LIGHT-IN-SHADE.md) | 23804 |
-| [docs/LIGHT.md](../../LIGHT.md) | 14930 |
+| [docs/LIGHT-IN-SHADE.md](../../LIGHT-IN-SHADE.md) | 24128 |
+| [docs/LIGHT.md](../../LIGHT.md) | 15627 |
 | [docs/LISUNA-BODY-MEMORY.md](../../LISUNA-BODY-MEMORY.md) | 11046 |
 | [docs/LISUNA-BODY.md](../../LISUNA-BODY.md) | 6518 |
 | [docs/LISUNA-DAYS.md](../../LISUNA-DAYS.md) | 35790 |
@@ -101,4 +101,4 @@
 | [docs/WOUNDS.md](../../WOUNDS.md) | 15179 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 44253 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 44330 |

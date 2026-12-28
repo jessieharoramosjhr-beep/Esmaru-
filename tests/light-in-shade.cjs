@@ -10,6 +10,40 @@ const world = read('031-narrative-v116.js');
 const header = world.slice(world.indexOf('function l116Header('), world.indexOf('function l116Patch('));
 const skin = read('055zzz7a-lead-skin.js');
 
+// A long frame and unrelated edits must not keep cancelling the sky rows and
+// directional sweep. The island below changes once more while both are in flight.
+function checkSlowFrames() {
+  const source = read('055zzzzzy-true-light.js');
+  const module = source.slice(source.indexOf('const TLIGHT16 ='), source.indexOf('/* the lights are known'));
+  const width = 96, depth = 100, ground = new Uint8Array(width * depth).fill(12);
+  let now = 1000;
+  const noop = () => {};
+  const env = {
+    SX: width, SZ: depth, SY: 80, SEA: 2, worldVer: 1, terrainHeights: ground,
+    camEx: 12, camEy: 14, camEz: 12, topOpq: ground, treeCanopies: [], lots: [], WX: {},
+    HH: { light16: { homes: () => [], open: () => 255 } }, L116: { np: 0, NL: 4 },
+    performance: { now: () => now },
+    gl: { activeTexture: noop, pixelStorei: noop, createTexture: () => ({}), bindTexture: noop,
+      texImage2D: noop, texParameteri: noop, texSubImage2D: noop }
+  };
+  const api = vm.runInNewContext(module + '\nTLIGHT16', env);
+  const day = { D: [1, .4, 0], s: .4 };
+  api.frame(day);
+  const last = ground.length - 1;
+  for (let i = 0; i < 10; i++) {
+    if (i === 0) ground[last] = 20;
+    if (i === 1) ground[last] = 32;
+    now += 7000;
+    env.worldVer++;
+    api.frame(day);
+    if (i === 4) assert.equal(api.M.FAR[last * 4 + 3], Math.round(255 * 21 / 80));
+  }
+  assert.equal(api.M.FAR[last * 4 + 3], Math.round(255 * 33 / 80));
+  assert(api.M.sweeps >= 3, 'finish the current sweep and apply later edits');
+}
+
+checkSlowFrames();
+
 async function check(browser, lamps) {
   const glsl = vm.runInNewContext(header + skin + '\nl116Header() + LEADSKIN16.glsl',
     { gl: { getExtension: () => null }, L116: { NL: lamps } });
