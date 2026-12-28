@@ -28,9 +28,9 @@ HH.goingHome16 = (() => {
   function advance(dt) { clock += dt; for (let i = 0; i < LATER.length; i++) if ((LATER[i].t -= dt) <= 0) LATER.splice(i--, 1)[0].fn(); for (const n in N) { const q = N[n], f = 1 - Math.exp(-dt * 4.4 / q.s); q.a += (q.to - q.a) * f; q.b += (q.a - q.b) * f; } walkers(dt); }
 
   /* ---------- the song. Streamed; the beach has none, and neither has the wall ---------- */
-  const M = { p: null, q: null, name: '', want: 0, v: 0, vq: 0, sec: 1, seen: 0 }, SECT = { out: [68.45, 82.39, 96.61], climb: 104.01, over: 133.3 } /* seconds, from game/audio/music/lastline/manifest.json */, LEVEL = .42;
+  const M = { p: null, q: null, name: '', want: 0, v: 0, vq: 0, sec: 1, seen: 0 }, SECT = { out: [68.45, 82.39, 96.61], climb: 104.01, over: 133.3 } /* seconds, from the manifest of the cello song, on the branch music/last-line-57 */, LEVEL = .42;
   /* Two Taps (52 s, Jessie and Codex, 28 Dec 2026) is the song of this now. It is played by HH.openAir16.walk, as when Lisuna leaves her there: once, on the first way inland off that beach, whether or
-     not she has Aulinai in her arms. The cello made before it ("the sounds sounds too electronic", Jessie) stays in the files and is not played: G.cello turns it on again for comparing. */
+     not she has Aulinai in her arms. Jessie, 28 Dec 2026, of the cello song after it: "It still sounds really electonric and bad tbh", then "Let's just keep the codex one until we can fix this one". The cello's recordings are on the branch music/last-line-57 and not in the game; with them back in game/audio/music/lastline, G.cello plays them. */
   G.cello = false; G.taps = null;
   function tapsStep(dt) { const q = G.taps; if (!q) return; const c = q.tapsCue; if (c && c.t) c.t = G.said ? .28 : .64;   /* under her words, not over them */ if (!HH.openAir16?.walk?.(q, dt)) { G.log.push('two taps over'); G.taps = null; } else if (!c && q.tapsCue) G.log.push('two taps'); }
   function tapsEnd(sec) { const q = G.taps; if (!q || !q.tapsCue) return; q.tapsCue.fall = sec || 1.5; HH.openAir16.walk(q, 0, true); G.taps = null; G.log.push('two taps fades'); }

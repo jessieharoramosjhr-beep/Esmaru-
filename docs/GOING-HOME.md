@@ -3,16 +3,16 @@
 The second half of The Last Line (`docs/scripts/lisuna/open/the-last-line`, F08 to F10): everything after Lisuna finds Aulinai dead on the beach. Jessie, 28 Dec 2026: "You pick what you think is best
 for both, and begin, make a song to convey the emotion". The song is [Two Taps](#two-taps). The rest of her days is [LISUNA-DAYS.md](LISUNA-DAYS.md).
 
-**The song waits for Jessie.** Jessie, 28 Dec 2026: "Send me the music for approval before it's pushed to main". Until they have heard it and said yes, nothing on this branch goes to `main`.
+**The song is chosen.** Jessie, 28 Dec 2026, asked which of the two the scene should have: "Let's just keep the codex one until we can fix this one". The Codex one is Two Taps; the cello song had just been called "really electonric and bad".
 
 ## Two Taps
 
-**This is the song now** (Jessie, 28 Dec 2026, asked where the new song is: "No it's should be on yours 59"). [Listen](../game/audio/music/night/two-taps.m4a) · [its page and tests, on the music branch](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/gameplay/aulinai-music-57/docs/AULINAI-MUSIC.md). An instrumental of 52 seconds: two plucked notes, a wait, a falling phrase, a low bowed string that comes in late. **It does not go to `main` before Jessie says yes.**
+**This is the song now** (Jessie, 28 Dec 2026, asked where the new song is: "No it's should be on yours 59"). [Listen](../game/audio/music/night/two-taps.m4a) · [its page and tests, on the music branch](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/gameplay/aulinai-music-57/docs/AULINAI-MUSIC.md). An instrumental of 52 seconds: two plucked notes, a wait, a falling phrase, a low bowed string that comes in late.
 
 - **One rule for every ending:** it plays once, the first time Lisuna walks inland off that beach. That is so whether she covered Aulinai, sat with her, carries her home, or has buried her there. Off the sand, above the tide, 16 m from where Aulinai lay and 15 m from the water (`HH.openAir16.walk`).
 - **Under words it steps back**, and it fades before "Mom." and before the wall. If the way was too short for it, it comes when she walks away from the grave.
 - **Everything else is without music:** the beach, the wall, the laying, the stones, the last stone, Asha. Only the sea and the wind.
-- **The cello** ("I'll Bring the Light") is not played any more, because Jessie found that it "sounds too electronic". Its files are still here; `HH.goingHome16.cello = true` plays it again for comparing. If Jessie doesn't want it back, take `game/audio/music/lastline/` out before `main`: it is a download nobody hears.
+- **The cello** ("I'll Bring the Light") is parked: Jessie found it "too electronic", and with real bow strokes "still … really electonric and bad". Its recordings are out of the game (a download nobody would hear) and kept on [music/last-line-57](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/music/last-line-57), with what was tried in [LAST-LINE-SONG.md](LAST-LINE-SONG.md).
 - A saved game that is opened again never starts it. Music switched off means no music.
 
 ## What was chosen, and why

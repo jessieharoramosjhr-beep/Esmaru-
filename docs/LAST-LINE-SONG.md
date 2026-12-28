@@ -2,7 +2,9 @@
 
 **Its own task: 57 on the [work sheet](unfinished-work.md), handed to Codex** (Jessie, 28 Dec 2026: "Make the song it's own task, stop right there so codex can take over"). **It does not go to main before Jessie's yes** ("Send me the music for approval before it's pushed to main"). Jessie passes the finished song back to Claude for the scene (task 59).
 
-**28 Dec, 15:40: this cello song is not played any more.** The song of the scene is [Two Taps](GOING-HOME.md#two-taps) now. What follows is kept in case Jessie wants the cello back. The release hold still applies.
+**2026-12-28 18:01 UTC: parked.** Jessie heard the version with real bow strokes: "It still sounds really electonric and bad tbh", then "Let's just keep the codex one until we can fix this one". The scene has [Two Taps](GOING-HOME.md#two-taps). The recordings are out of the game and stay on the branch `music/last-line-57`.
+
+**What three versions have shown.** All three were put together by a script, one recorded note after another. Better strokes, real rooms and measured flicker and vibrato (`tools/music/how-alive.py` puts it inside the range of real players) did not change what Jessie hears. So the measure does not catch it, and more tuning of the same script is not the way. [G] What is left to try is a performance: somebody playing or singing the tune in one go, recorded. A cello isn't an instrument of her people either; a voice would be nearer the story. Not started; it waits for Jessie.
 
 ## Take over here
 **What is asked.** The music is right, the sound is not: "It sounds good however the sounds sounds too electronic". So **keep every note, the order of the parts and the silences, and make it sound like a real cello in a real room.** Everything Jessie said before still holds: nothing like the Avatar score, and you feel Lisuna's pain for her best friend.
