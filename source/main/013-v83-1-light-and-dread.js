@@ -804,21 +804,28 @@ function guideEls837() {
 }
 const CARD837 = [['N', 0], ['NE', 45], ['E', 90], ['SE', 135], ['S', 180], ['SW', 225], ['W', 270], ['NW', 315]];
 function wrap837(a) { a = (a + 540) % 360 - 180; return a; }
+/* The letters, the mark and the distance stand on the strip once and are moved along it. Written anew in every picture they had the browser lay the whole page out again, and everybody who asked where
+   a card stands had to wait for that (work sheet 58, docs/PERFORMANCE.md). How wide the strip is is asked twice a second, for a phone that was turned */
+function strip837(E) {
+  let C = E.strip; if (!C) { const s = E.c.querySelector('.strip'), put = (el, more) => { el.style.left = '0'; return Object.assign({ el, x: NaN, on: true }, more); }; s.textContent = '';
+    const card = CARD837.map(([n, a]) => { const b = document.createElement('b'); b.className = n.length > 1 ? 'm' : ''; b.textContent = n; s.appendChild(b); return put(b, { a }); }), d = document.createElement('i'); d.className = 'd'; s.appendChild(d);
+    C = E.strip = { card, mark: put(d), dist: put(E.c.querySelector('.dist'), { text: '' }), w: 360, t: -1e9 }; }
+  const now = performance.now(); if (now - C.t > 500) { C.t = now; C.w = E.c.clientWidth || 360; } return C;
+}
+function move837(q, x, rest) { x = Math.round(x * 10) / 10; if (x !== q.x) { q.x = x; q.el.style.transform = 'translateX(' + x + 'px)' + rest; } }
 function guideTick837() {
   const E = guideEls837(), q = guideTarget837(), show = !!q && guideShow837();
   const showC = show && (!document.body.classList.contains('lawOn')||!!ropeGuideTarget112()); E.c.classList.toggle('hidden', !showC); E.qg.classList.add('hidden'); document.body.classList.toggle('cmp837', showC); if (!show) { E.m.classList.add('hidden'); for (const k of E.g.children) k.style.display = 'none'; return; }
   /* compass: 0 = north (toward -z), 90 = east (+x), as compass72 and dirTo */
-  const head = (-P.yaw * 180 / Math.PI + 360) % 360, span = 100, W = E.c.clientWidth || 360;
+  const head = (-P.yaw * 180 / Math.PI + 360) % 360, span = 100, C = strip837(E), W = C.w;
   const px = a => (wrap837(a - head) / span * .5 + .5) * W;
-  let h = '';
-  for (const [n, a] of CARD837) { const r = wrap837(a - head); if (Math.abs(r) > span) continue; h += '<b style="left:' + px(a).toFixed(1) + 'px" class="' + (n.length > 1 ? 'm' : '') + '">' + n + '</b>'; }
+  for (const q of C.card) { const on = Math.abs(wrap837(q.a - head)) <= span; if (on !== q.on) { q.on = on; q.el.style.visibility = on ? '' : 'hidden'; } if (on) move837(q, px(q.a), ' translateX(-50%)'); }
   const bear = (Math.atan2(q.x - P.x, -(q.z - P.z)) * 180 / Math.PI + 360) % 360, rel = wrap837(bear - head);
   const clampRel = Math.max(-span, Math.min(span, rel));
-  h += '<i class="d' + (Math.abs(rel) > span ? ' edge' : '') + '" style="left:' + px(head + clampRel).toFixed(1) + 'px"></i>';
-  E.c.querySelector('.strip').innerHTML = h;
+  C.mark.el.classList.toggle('edge', Math.abs(rel) > span); move837(C.mark, px(head + clampRel), ' rotate(45deg)');
   const m = Math.hypot(q.x - P.x, q.z - P.z), ft = Math.max(1, Math.round(m * 3.281));
-  E.c.querySelector('.dist').textContent = m < 2.5 ? 'here' : ft + ' ft';
-  E.c.querySelector('.dist').style.left = px(head + clampRel).toFixed(1) + 'px';
+  const far = m < 2.5 ? 'here' : ft + ' ft'; if (C.dist.text !== far) C.dist.el.textContent = C.dist.text = far;
+  move837(C.dist, px(head + clampRel), ' translateX(-50%)');
   const line = m < 2.5 ? q.title + ' · here' : ft + ' feet · ' + q.title; const qb = E.qg.querySelector('b'); if (qb.textContent !== line) qb.textContent = line;
   /* the diamond over the place */
   const top = q.person ? q.y + 2.35 : q.y + 1.9, s = typeof toScreen === 'function' ? toScreen(q.x, top, q.z) : null;
