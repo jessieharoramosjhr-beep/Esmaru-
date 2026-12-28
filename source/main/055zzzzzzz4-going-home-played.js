@@ -160,7 +160,7 @@
     LENS.old = () => { const a = old || kind; TG.x = a ? a.x : h.gx; TG.z = a ? a.z : h.gz; TG.y = (a ? top(a) : C.y + 1.2) - .10; return [front + Math.PI, [.32, -.32, .6, -.6, .9, -.9], [1.9, 1.6, 2.3], .02, .60, .05]; };
     LENS.arm = () => { TG.x = G.BK[0]; TG.y = G.BK[1] + .02; TG.z = G.BK[2]; return [front, [-.35 * C.s, -.7 * C.s, -1.0 * C.s, .2 * C.s, .5 * C.s], [.95, .85, 1.2], .10, .55, .04]; };
     LENS.all = () => { TG.x = mix(C.x, h.gx, .5); TG.z = mix(C.z, h.gz, .5); TG.y = C.y + .85; return [Math.atan2(tx, tz), [.1, -.2, .35, Math.PI, Math.PI + .3, Math.PI - .3, .7, -.7, Math.PI + .7, Math.PI - .7], [4.4, 3.8, 5.2], .35, .95, .03, 1]; };
-    LENS.one = () => { const a = one || mum; TG.x = a.x; TG.z = a.z; TG.y = top(a) - .14; return [a.yaw + Math.PI, [.4, -.4, .7, -.7, 1.0, -1.0, 1.4, -1.4], [1.9, 1.6, 2.4], .04, .66, .05]; };
+    LENS.one = () => { const a = one || mum; TG.x = a.x; TG.z = a.z; TG.y = top(a) - .34; return [a.yaw + Math.PI, [.4, -.4, .7, -.7, 1.0, -1.0, 1.4, -1.4], [1.9, 1.6, 2.4], .18, .66, .05]; };
     LENS.says = () => LENS.one();
     /* her mother walking past them all: she is what the lens follows, and they are behind her */ LENS.past = () => { const q = mum || C; TG.x = q.x; TG.z = q.z; TG.y = q.y + .95; return [front + Math.PI, [.5, -.5, .85, -.85, .25, -.25, 1.2, -1.2, 1.6, -1.6], [3.4, 2.9, 4.0], .16, .92, .02, 0]; };
     LENS.stoop = () => { const a = [kind, wife, old, oren, dara, asha].filter(q => q && q !== one); let x = 0, y = 0, z = 0; for (const q of a) { x += q.x; y += q.y; z += q.z; } TG.x = x / a.length; TG.z = z / a.length; TG.y = y / a.length + .85; return [front + Math.PI, [.5, -.5, .85, -.85, .2, 1.2, -1.2], [3.4, 2.9, 4.2], .30, .85, .03]; };
