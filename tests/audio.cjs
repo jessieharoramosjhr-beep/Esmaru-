@@ -177,7 +177,7 @@ const server = http.createServer((req, res) => {
     const fetched=await offline.evaluate(async () => { const r=await fetch('./audio/sfx/water-hand.mp3'); return {ok:r.ok,size:(await r.arrayBuffer()).byteLength}; });
     assert(fetched.ok && fetched.size>1000); await context.close();
     console.log('PASS service worker precaches all new sounds; swimming sample is available offline');
-    const result={version:manifest.version,assets:Object.keys(manifest.assets).length,slices:Object.values(manifest.assets).reduce((n,a)=>n+a.slices.length,0),bytes:manifest.total_bytes,decodedBytes:decoded.status.bytes,renderedLevels:levels,checks:['decode','recorded routing','variation','mute','voice cleanup','missing assets','menu deduplication','species routing','offline']};
+    const result={version:manifest.version,assets:Object.keys(manifest.assets).length,slices:Object.values(manifest.assets).reduce((n,a)=>n+(a.slices?.length||0),0),bytes:manifest.total_bytes,decodedBytes:decoded.status.bytes,renderedLevels:levels,checks:['decode','recorded routing','variation','mute','voice cleanup','missing assets','menu deduplication','species routing','offline']};
     fs.writeFileSync(path.resolve(__dirname,'../validation/sfx.json'),JSON.stringify(result,null,2)+'\n');
   } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1;}).finally(()=>server.close());
