@@ -1,5 +1,5 @@
 /* Weak Spots, the bow (055zzzzzzzj), in First Light: arrows through each spot do what that spot does; a child and people at peace show none; a clean hit in a fight opens the Eye. Pictures: qa/weak-spots/.
-   Run: node tests/weak-spots.cjs */
+   Run: node tests/weak-spots.cjs      (ONLY=eye: the marks alone) */
 process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.argv[2] = 'First Light';
 const fs = require('fs'), path = require('path');
 const OUTW = path.join(__dirname, '..', 'qa', 'weak-spots'); fs.mkdirSync(OUTW, { recursive: true });
@@ -29,6 +29,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const shoot = async (type, spot, sp = 34, dmg = 12) => { await G(`(__new('${type}',8),1)`); for (let i = 0; i < 12 && !await J(`__lost.length`); i++) await page.waitForTimeout(250); await page.waitForTimeout(100);   /* a Pale One is given their own build, and the strength that goes with it, a moment after they appear */
     await G(`(HH.weak16.last=null,__shoot('${spot}',${sp},${dmg}),1)`); await page.waitForTimeout(400); let r = await J(`__st()`); for (let i = 0; i < 12 && r.hp <= 0 && !r.dead; i++) { await page.waitForTimeout(250); r = await J(`__st()`); }   /* somebody at 0 falls with the next step of the island, late on this slow machine */
     const l = await J(`__lost`); if (l && l.length) console.log('     lost ' + l.join(' | ')); console.log('   ' + type + ' ' + spot, JSON.stringify(r)); return r; };
+  if (process.env.ONLY !== 'eye') {      /* ONLY=eye: just the marks, two minutes instead of six, for looking at them */
   s = await shoot('husk', 'brain'); ok(s.dead && s.spot === 'brain' && s.wound === 'head', 'the brain: down at once');
   s = await shoot('husk', 'heart'); ok(!s.dead && s.bleed >= 2.5 && s.bleed <= 6.5 && s.wound !== 'head', 'the heart: still up, with seconds left'); ok(await quick(`__st().dead`, 60000), 'and then they fall');
   s = await shoot('husk', 'throat'); ok(!s.dead && s.bleed > 6.5 && s.bleed < 10.5, 'the throat: bleeding hard');
@@ -38,8 +39,10 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   s = await shoot('deer', 'heart'); ok(!s.dead && s.bleed, 'a deer hit in the heart still runs'); ok(await quick(`__st().dead&&!!__hold.e.carcass72`, 60000), 'and is found dead');
   /* an arrow that passes no spot is an ordinary one */
   await G(`(__new('husk',8),HH.weak16.last=null,(()=>{const e=__hold.e;cbArrowHit(e,{x:e.x+.3,y:e.y+1.0,z:e.z,vx:-Math.sin(P.yaw)*30,vy:0,vz:-Math.cos(P.yaw)*30,dmg:3,life:4})})(),1)`); s = await J(`__st()`); ok(!s.spot && !s.dead, 'an arrow in the side by the arm is an ordinary hit ' + JSON.stringify(s));
+  ok(await J(`HH.weak16.lent`) > 0, 'a clean hit in a fight opened the Eye by itself');
+  }
   /* the Eye */
-  ok(await J(`HH.weak16.lent`) > 0, 'a clean hit in a fight opened the Eye by itself'); await G(`(HH.oneEye16.close('test'),1)`);
+  await G(`(HH.oneEye16.close('test'),1)`);
   s = await J(`(()=>{const v=ents.find(e=>e.v&&e.type==='villager'&&!e.dead);if(!v)return null;const h=v.hidden,a=v.v.age,b=v.brawl;v.hidden=false;v.brawl=null;const calm=HH.weak16.shows(v);v.brawl={hp:20,hpMax:20,st:'guard',t:0,wind:0,cd:1,ko:0};v.v.age=30;const grown=HH.weak16.shows(v);v.v.age=9;const child=HH.weak16.shows(v);v.v.age=a;v.brawl=b;v.hidden=h;return{calm,grown,child}})()`); ok(s && !s.calm && s.grown && !s.child, 'shown on a man who fights you, not on people at peace, never on a child ' + JSON.stringify(s));
   await G(`(__new('husk',5),inv.bow=1,hotbar[sel]='bow',CB.holster=false,EAGLE1.S.lvl=4,P.pitch=0,HH.oneEye16.lend(9),1)`); await until(`(HH.oneEye16.left=CB.eagle=9,HH.oneEye16.k>.95&&HH.weak16.EL.some(m=>m.c==='beat'&&m.o>0))`); s = await J(`({beat:HH.weak16.EL.filter(m=>m.c==='beat'&&m.o>0).length,warm:HH.weak16.EL.filter(m=>m.c==='warm').length})`); console.log('   seen', JSON.stringify(s)); ok(s.beat === 1, 'with the Eye open its heart is seen'); await G(`(HH.oneEye16.left=CB.eagle=9,1)`); await page.screenshot({ path: path.join(OUTW, '1-heart.jpg'), type: 'jpeg', quality: 85 });
   await G(`(__new('husk',2.6),HH.oneEye16.left=CB.eagle=9,1)`); await page.waitForTimeout(1500); await G(`(HH.oneEye16.left=CB.eagle=9,1)`); await page.screenshot({ path: path.join(OUTW, '2-close.jpg'), type: 'jpeg', quality: 85 });

@@ -11,13 +11,16 @@ const CAST = JSON.parse(fs.readFileSync(ROOT + '/story/cast.json')), PEOPLE = {}
 PEOPLE['orig.aulinai'] = { name: 'Aulinai', age: 19, extra: 'aulinai' }; PEOPLE['pale.oswin-reed'] = { name: 'Oswin Reed', age: 47, extra: 'oswin' };
 // and Ralena at thirty-two, in her memory of the raid (055zzzl): the same person, so everything the game draws from her name is the same
 PEOPLE['orig.ralena-young'] = { ...PEOPLE['orig.mira-vale'], age: 32, as: 'orig.mira-vale' };
+// the four beside her in that memory (Jessie, 28 Dec 2026). They are not in the cast list: 055zzzl makes them from these ids, so their size and bones are the ones the scene gives them
+for (const [slug, as, name, sex, age] of [['avela', 'memory.father', 'Avela', 'm', 27], ['ralena-sister', 'memory.sister', 'Her sister', 'f', 25], ['sisters-husband', 'memory.brother', 'Her sister\u2019s husband', 'm', 28], ['raider', 'memory.raider', 'The raider', 'm', 34]]) PEOPLE['orig.' + slug] = { name, sex, age, as, extra: 'memory' };
 // the ship's company: the seven crew from the cast list in the clothes the game gives them, the two sisters as 055l and 055zzzm draw them, and Mateo (his own bones: characters/don-alvaro/model.json)
 PEOPLE['orig.hesa'] = { name: 'Hesa', age: 24, sex: 'f', as: 'orig.two1125-hesa', extra: 'hesa' }; PEOPLE['orig.tavi'] = { name: 'Tavi', age: 21, sex: 'f', as: 'orig.two1125-tavi', extra: 'tavi' }; PEOPLE['orig.mateo'] = { name: 'Mateo', age: 23, sex: 'm', as: 'pc.founder', extra: 'mateo' };
-const DUMP=`(()=>{const [id,dna,age,name,extra]=window.__who;let d=castDNA112(id,extra==='oswin'||extra==='mateo'?'m':dna&&dna.sex||'f');if(dna)Object.assign(d,dna);if(d.build&&d.build.far)delete d.build; /* a build that is only for the figure the game draws (055zzz7v): their own model has it from cast/<slug>.py */
+const DUMP=`(()=>{const [id,dna,age,name,extra]=window.__who;let d=castDNA112(id,extra==='oswin'||extra==='mateo'?'m':dna&&dna.sex||'f');if(dna&&extra!=='memory')Object.assign(d,dna);if(d.build&&d.build.far)delete d.build; /* a build that is only for the figure the game draws (055zzz7v): their own model has it from cast/<slug>.py */
  if(extra==='aulinai')Object.assign(d,{storyWear16:'Aulinai',islandBorn115:true,hhOriginalAge:19,fat:.01,fit:.06,hair:{style:'bob',col:0},skinRGB:[.63,.56,.49]});
  if(extra==='oswin'){d=turnedDNA({dna:d,uid:d.uid,paint:[.62,.16,.1]});if(d.out&&d.out.everyday)d.out.everyday.cloak=false;Object.assign(d,{fat:.01,fit:.08,skinRGB:[.74,.72,.68]})}
  if(extra==='hesa'||extra==='tavi'){const e={v:{dna:d,name,sex:'f',age,native63:true}};d.castId=id;try{HH.looks1125.apply(e)}catch(_){}d.hair={...d.hair,style:extra==='hesa'?'bun':'wavy',col:0};
   Object.assign(d.out.everyday,{top:'kirtle',topC:extra==='hesa'?6:4,linenSleeves:true,sleeves:'long',bottom:'skirt',botC:extra==='hesa'?6:4,head:'none',belt:true,shoes:'boots',shoeC:2,apron:extra==='hesa',cloak:false})}
+ if(extra==='memory'){d=castDNA112(id,dna.sex);if(id==='memory.raider'){const q=Math.random;try{Math.random=seeded112('memory.raider.dress');d.out=culEuroOut(d,['castilian'],false,id)}finally{Math.random=q}}else Object.assign(d,{islandBorn115:true,hhOriginalWear:true,hhOriginalMarried:true,hhOriginalRole:'walker',hhOriginalAge:age,mix118:0,out:originalWearPlainOutfits()})}
  d.castId=id;d._v=(window.__wv=(window.__wv||1)+1);let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))%9000;d.uid=91000+h;
  if(!extra&&id.startsWith('orig.'))Object.assign(d,{charlabOriginal:true,hhOriginalWear:true,hhOriginalRole:ORIG_WEAR_ROLES[name]||'walker',hhOriginalAge:age,out:originalWearPlainOutfits()});
  const res=HU.res;HU.res=1.35;let r;try{r=buildHuman(d,age,'everyday')}finally{HU.res=res}
@@ -39,7 +42,7 @@ const MESH=`(()=>{const b64=a=>{const u=new Uint8Array(a.buffer,a.byteOffset,a.b
   if (!ONLY.length) fs.writeFileSync(path.join(OUT, 'mesh.json'), await run(MESH));
   for (const id of Object.keys(PEOPLE)) {
     const p = PEOPLE[id], slug = id.slice(5); if (id === 'orig.lisuna' || ONLY.length && !ONLY.includes(slug)) continue;
-    try { await page.evaluate(w => { window.__who = w; }, [p.as || id, p.extra ? null : p.dna || p, p.age || p.ageNow || 30, p.name || id, p.extra || '']); const r = await run(DUMP); fs.writeFileSync(path.join(OUT, slug + '.json'), r); const j = JSON.parse(r); console.log(id, j.name, j.age, 'tall', j.D.H.toFixed(3), 'head', j.D.headH.toFixed(3), j.style, j.skin.map(v => +v.toFixed(2)).join()); }
+    try { await page.evaluate(w => { window.__who = w; }, [p.as || id, p.extra && p.extra !== 'memory' ? null : p.dna || p, p.age || p.ageNow || 30, p.name || id, p.extra || '']); const r = await run(DUMP); fs.writeFileSync(path.join(OUT, slug + '.json'), r); const j = JSON.parse(r); console.log(id, j.name, j.age, 'tall', j.D.H.toFixed(3), 'head', j.D.headH.toFixed(3), j.style, j.skin.map(v => +v.toFixed(2)).join()); }
     catch (e) { console.log(id, 'FAILED', e.message.slice(0, 300)); }
   }
   await br.close(); server.close();
