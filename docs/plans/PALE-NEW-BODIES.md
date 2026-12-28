@@ -29,10 +29,21 @@ So: no new models. The bodies, faces, hands and hair made for Lisuna's people an
 5. **Photorealism is measured beside a photograph**, by day, at dusk and by fire, at arm's length and at ten metres.
 6. **Frame rules:** no new model files; the villager's pictures are shared with the Pale One that uses them; the overlay is one picture with a pressed twin; the body is there before they come into sight; the shader goes in the shader book; six at once in a raid must hold on a phone ([mistakes we made](../PERFORMANCE-MISTAKES.md)).
 
-## Research to do first
+## What the skin does: research, 28 December
 
-How bloodless and starved skin really looks: pallor, livor, cyanosis, visible veins, sunken eyes, clouded corneas. Sources go here, tagged [S].
+Read as search results and abstracts, not every paper in full. "For us" is what the game takes from it.
+
+| What | Found | For us [G] |
+|---|---|---|
+| Pallor | **[S]** Skin goes pale within about 15 to 25 minutes, because the blood stops moving in the small vessels ([pallor mortis](https://en.wikipedia.org/wiki/Pallor_mortis)). It shows most in light skin; in dark skin it shows as ash-grey and dull more than as white | Bloodless is not white paint: take the red out, keep the person's own brown. A Keilan turned Pale is grey-brown to ash, never pink-white (Aulinai is Jessie's own exception) |
+| Where blood sank | **[S]** Lividity is bluish to purple, and brighter, pink to red, on a body that lay in the cold ([review](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12450430/), [Sterzik 2014](https://link.springer.com/article/10.1007/s00414-013-0855-2)) | On those who lay before they rose: the back or the side they lay on, with pale patches where they pressed on the ground. One side is chosen by `uid` |
+| Eyes | **[S]** The clear front of the eye clouds over from about two hours on; an eye left open dries within about ten minutes, and a brown to black band forms across the white in one to four hours, *tache noire* ([OCT study](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9497849/), [NBK549867](https://www.ncbi.nlm.nih.gov/books/NBK549867/)) | A milky veil over the iris, not a white ball: the iris is still there underneath. A dry brown band across the white on some. This is the thing seen first, up close |
+| Hunger | **[S]** Starved skin is pale, thin, dry and loose, and they are short of blood ([PubMed 15930436](https://pubmed.ncbi.nlm.nih.gov/15930436/)) | The starved shape of task 81 under it; dull, no shine except wet lips and eyes; veins and tendons stand out |
+
+**Gap:** no measured skin colours (L\*a\*b\*) for a bloodless or starved person were found, for light or for dark skin. The tones will be set by eye beside photographs, and stay **[G]**.
+
+**Seen in our own pictures:** at two metres today's Pale One has an egg-smooth head with two dark smudges for eyes (`qa/aimed-blows/3-knife.jpg`, `qa/weak-spots/2-close.jpg`). The face comes first.
 
 ## State
 
-28 December, 18:58: written down, nothing built. Comes after the Eagle Eye's weak spots (1.14.36) and the crew's models (task 10), whose bodies it can use too.
+28 December, 19:32: research written, nothing built. Next step: the overlay picture's layers, tried in Blender on one of the village's models beside photographs. Comes after the Eagle Eye's weak spots (1.14.36) and the crew's models (task 10), whose bodies it can use too.
