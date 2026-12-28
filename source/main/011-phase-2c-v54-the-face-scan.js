@@ -471,13 +471,14 @@ function mhbBuild(M,D,dn,age,out,skin,kid){const S=mhbShape(dn,age);if(!S)return
       for(let u=0;u<n;u++){if(!m[u])continue;const e0=e;for(let k=cs[u];k<cs[u+1];k++)if(inT[ct[k]]){ls[e++]=cv[k*2];ls[e++]=cv[k*2+1]}if(e>e0){st[w]=e0;who[w++]=u;st[w]=e}}
       const T=new Float32Array(GN);for(let r=0;r<6;r++){for(let q=0;q<w;q++){const o=who[q]*3;let x=GN[o]*2,y=GN[o+1]*2,z=GN[o+2]*2;for(let k=st[q],k1=st[q+1];k<k1;k++){const v=ls[k]*3;x+=GN[v];y+=GN[v+1];z+=GN[v+2]}const l=Math.sqrt(x*x+y*y+z*z)||1;T[o]=x/l;T[o+1]=y/l;T[o+2]=z/l}for(let q=0;q<w;q++){const o=who[q]*3;GN[o]=T[o];GN[o+1]=T[o+1];GN[o+2]=T[o+2]}}}
       if(K16)K16.done('light'+k,GN)}return{GP,GN,ofs}});
-  const start=M.v.length/10;const VX=[],MV=M.v,OB=new Float64Array(33);for(let b=0;b<11;b++)if(O[b]){OB[b*3]=O[b][0];OB[b*3+1]=O[b][1];OB[b*3+2]=O[b][2]}
+  /* the points are written in parts as well: the skin, then each garment. WR: how far an earlier picture got (055zzzzzzzk) */const WR=K16&&K16.part('write');
+  const start=WR?WR.start:M.v.length/10;const VX=WR?WR.VX:[],MV=M.v,OB=new Float64Array(33);for(let b=0;b<11;b++)if(O[b]){OB[b*3]=O[b][0];OB[b*3+1]=O[b][1];OB[b*3+2]=O[b][2]}
   const put=(i,x,y,z,nx,ny,nz,r,g,l,b)=>{VX.push(i);const o=MV.length,q=b*3;MV[o]=x-OB[q];MV[o+1]=y-OB[q+1];MV[o+2]=z-OB[q+2];MV[o+3]=nx;MV[o+4]=ny;MV[o+5]=nz;MV[o+6]=r;MV[o+7]=g;MV[o+8]=l;MV[o+9]=b};
   /* skin, except where a garment fully covers it (a sliver stays under every hem) */
-  for(let t=RG[0];t<RG[0]+RG[1];t+=3){const a=MB.idx[t],b=MB.idx[t+1],c=MB.idx[t+2];const cl=lod>=2?0:.012;if(cov[a]>cl&&cov[b]>cl&&cov[c]>cl)continue;
+  if(!WR){for(let t=RG[0];t<RG[0]+RG[1];t+=3){const a=MB.idx[t],b=MB.idx[t+1],c=MB.idx[t+2];const cl=lod>=2?0:.012;if(cov[a]>cl&&cov[b]>cl&&cov[c]>cl)continue;
     for(let j=0;j<3;j++){const i=j===0?a:j===1?b:c,o=i*3,q=col[i];put(i,W[o],W[o+1],W[o+2],WN[o],WN[o+1],WN[o+2],q[0],q[1],q[2],BN[i])}}
-  HMB.skin=[start,M.v.length/10];HMB.mats=[[start,M.v.length/10,0]];
-  GA.forEach((q,k)=>{const F=FV[k],{GP,GN,ofs}=cloth[k],s0=M.v.length/10;
+  HMB.skin=[start,M.v.length/10];HMB.mats=[[start,M.v.length/10,0]];if(K16)K16.done('write',{start,VX,k:0,len:MV.length})}
+  GA.forEach((q,k)=>{if(WR&&k<WR.k)return;const F=FV[k],{GP,GN,ofs}=cloth[k],s0=M.v.length/10;
     const gc=i=>{let c=q.colorAt?q.colorAt(i):q.col;const g=MB.gc[i],t=lt(i),y=P[i*3+1];if(q.vest&&g===0&&WN[i*3+2]<-.35)c=q.acc;
       
       if(q.k==='shoe'){if(g===9&&WN[i*3+1]<-.6)c=sc3(c,.55);if(q.boot&&g===8&&t<.66)c=sc3(c,.82)}
@@ -492,7 +493,7 @@ function mhbBuild(M,D,dn,age,out,skin,kid){const S=mhbShape(dn,age);if(!S)return
       if(f0>0&&f1>0&&f2>0){emit(V(i0,f0));emit(V(i1,f1));emit(V(i2,f2));continue}
       /* clip the triangle at the hem line */const f=[f0,f1,f2],vs=[V(i0,f0),V(i1,f1),V(i2,f2)],poly=[];for(let j=0;j<3;j++){const A=vs[j],B=vs[(j+1)%3],fa=f[j],fb=f[(j+1)%3];if(fa>0)poly.push(A);if((fa>0)!==(fb>0))poly.push(lerp(A,B,fa,fb))}
       for(let j=1;j+1<poly.length;j++){emit(poly[0]);emit(poly[j]);emit(poly[j+1])}}
-    HMB.mats.push([s0,M.v.length/10,(q.k==='shoe'?3:15)+(q.over16?.25:0)]);if(q.k==='top')HMB.topR=[s0,M.v.length/10]});
+    HMB.mats.push([s0,M.v.length/10,(q.k==='shoe'?3:15)+(q.over16?.25:0)]);if(q.k==='top')HMB.topR=[s0,M.v.length/10];if(K16)K16.done('write',{start,VX,k:k+1,len:MV.length})});
   /* buttons down the front of open tops, a belt at the waist */
   const front=(y0)=>{let best=-1,bz=1e9;for(let i=0;i<n;i++){if(MB.gc[i]!==0)continue;if(Math.abs(P[i*3])>.06||Math.abs(P[i*3+1]-y0)>.12)continue;const z=W[i*3+2];if(z<bz){bz=z;best=i}}return best};
   const bs=M.v.length/10;const tq=GA.find(q=>q.k==='top');

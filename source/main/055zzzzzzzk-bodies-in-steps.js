@@ -54,7 +54,7 @@ HH.bodySteps16 = (() => {
     /* on the way back to the trunk nobody needs the hair again: it is in the list already. What little else lies between the two goes into a list nobody looks at */
     const back = J => !!J && !!J.save && (J.save.id === 'trunk' || J.save.id === 'trunk0'), hair0 = phase3Hair; phase3Hair = function () { return back(HH.bodyJob) ? undefined : hair0.apply(this, arguments); };
     const b0 = mhbBuild; mhbBuild = function (M) {
-      const J = HH.bodyJob, q = J && J.save; if (!J) return b0.apply(this, arguments); if (q) { J.save = null; put(q.state); M.v = q.value; if (q.id === 'trunk') return J.ret; M.v.length = J.len; } else { J.parts = {}; J.list = M.v; J.len = M.v.length; }
+      const J = HH.bodyJob, q = J && J.save; if (!J) return b0.apply(this, arguments); if (q) { J.save = null; put(q.state); M.v = q.value; if (q.id === 'trunk') return J.ret; M.v.length = J.parts.write ? J.parts.write.len : J.len; } else { J.parts = {}; J.list = M.v; J.len = M.v.length; }
       const r = b0.apply(this, arguments); J.parts = J.list = null; J.ret = r; J.stop('trunk', 0, M.v, 'trunk'); return r; }; }
   const build0 = buildHuman, READY = [];
   buildHuman = function (dn, age, ok) {

@@ -13,11 +13,14 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const r = await page.evaluate(async () => {
     const F = x => __fix111.ev(x), real = performance.now.bind(performance), pn = performance.now, raf = window.requestAnimationFrame, out = { pics: {} }; let q = [], T = real(), r0 = T, still = false;
     window.requestAnimationFrame = f => { q.push(f); return q.length; }; await new Promise(r => setTimeout(r, 1500)); performance.now = () => still ? T : T + real() - r0;
+    /* only the pictures that are looked at are painted: without a graphics chip each takes a second or more, and six hundred of them on the way to the house took twenty minutes */
+    const gl = F('gl'), P0 = {}, X = gl.getExtension('ANGLE_instanced_arrays') || {}, nothing = () => {}, blind = v => { for (const k of ['drawArrays', 'drawElements', 'clear']) { P0[k] = P0[k] || gl[k]; gl[k] = v ? nothing : P0[k]; } for (const k of ['drawArraysInstancedANGLE', 'drawElementsInstancedANGLE']) { P0[k] = P0[k] || X[k]; X[k] = v ? nothing : P0[k]; } };
     const frames = async (n, each) => { for (let i = 0; i < n && q.length; i++) { const a = q; q = []; T = Math.max(T + 1000 / 30, T + real() - r0); r0 = real(); for (const f of a) f(T); if (each && each(i)) break; if (i % 6 === 5) await new Promise(r => setTimeout(r, 0)); } };
     const O = F('HH.oneLight16'), HD = F('HAND1214'), P = F('P'), MID = F('MID81') + .5, ground = F('(x,z)=>c117Gy(x,z)'), old = F('(x,y,z)=>sunFrac(Math.floor(x),Math.floor(y+1.6),Math.floor(z))'), hs = F('VALE63.structures.filter(h=>h&&h.style82&&ROOM16.takes(h))'), h = hs.find(h => F('h=>props.some(p=>p.tid==="door"&&islStructure81(p)===h)')(h)) || hs[0], cx = h.x + MID, cz = h.z + MID;
     const keep = [P.x, P.y, P.z, P.yaw, P.pitch, F('tod')], god = P.hp, lum = c => c[0] * .3 + c[1] * .59 + c[2] * .11, hand = () => { const l = HD.light; return l ? lum(l.sky) + lum(l.sunC) * .5 : -1; }, r2 = v => +v.toFixed(3);
     const at = (x, y, z, yaw = 0, pitch = -.12) => { P.x = x; P.y = y + .02; P.z = z; P.vx = P.vy = P.vz = 0; P.yaw = yaw; P.pitch = pitch; P.hp = god; };
-    const shot = () => { still = true; try { F('HU').builds = 0; F('render')(); const c = document.createElement('canvas'), v = F('cv'); c.width = v.width >> 1; c.height = v.height >> 1; c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); return c; } finally { still = false; } };
+    const shot = () => { still = true; blind(false); try { for (let i = 0; i < 2; i++) { F('HU').builds = 0; F('render')(); }   /* twice: what one picture leaves for the next (shadows, the mirror) was not painted before */
+      const c = document.createElement('canvas'), v = F('cv'); c.width = v.width >> 1; c.height = v.height >> 1; c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); return c; } finally { still = false; blind(true); } };
     const px = c => c.getContext('2d').getImageData(0, 0, c.width, c.height).data, mean = (c, mask) => { const d = px(c); let s = 0, n = 0; for (let i = 0; i < mask.length; i++) if (mask[i]) { s += d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11; n++; } return n ? s / n : 0; };
     const diff = (a, b, by) => { const x = px(a), y = px(b), m = new Uint8Array(x.length / 4); for (let i = 0; i < m.length; i++) m[i] = Math.max(Math.abs(x[i * 4] - y[i * 4]), Math.abs(x[i * 4 + 1] - y[i * 4 + 1]), Math.abs(x[i * 4 + 2] - y[i * 4 + 2])) > by ? 1 : 0; return m; };
     const pair = (a, b) => { const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = a.width * 2; c.height = a.height; g.drawImage(a, 0, 0); g.drawImage(b, a.width, 0); return c.toDataURL('image/jpeg', .9); };
@@ -27,7 +30,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
       const vm = F('S').viewmodel; F('S').viewmodel = false; const bare = shot(); F('S').viewmodel = vm; const m = diff(C.true, bare, 6); res.points = m.reduce((a, b) => a + b, 0); res.old.seen = r2(mean(C.false, m)); res.neu.seen = r2(mean(C.true, m));
       if (V.length) { const was = V.map(e => e.hidden), pv = V.map(e => e.x); V.forEach(e => { e.x += 300; }); const no = shot(); V.forEach((e, i) => { e.x = pv[i]; }); const m2 = diff(C.true, no, 10); for (let i = 0; i < m2.length; i++) if (m[i]) m2[i] = 0; res.people = { points: m2.reduce((a, b) => a + b, 0), old: r2(mean(C.false, m2)), neu: r2(mean(C.true, m2)) }; }
       const w = O.own(); Object.assign(res, { f: r2(w.f), k: r2(w.k), was: old(x, y, z) }); out.pics[name] = pair(C.false, C.true); return res; };
-    try {
+    blind(true); try {
       F('tod=.25'); const fy = h.y + 1, open = { x: cx, z: cz + 12 };
       /* 1. with the stick up to the house and in */
       at(open.x, Math.max(fy, ground(open.x, open.z)), open.z, 0); await frames(40); const inOpen = hand(); let last = inOpen, jump = 0, low = 9, lowAt = 0, n = 0, oldZero = 0, oldJump = 0, oL = 1, stuck = 0, pz = P.z; const track = [];
@@ -45,7 +48,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
       /* 4. night */
       F('tod=.72'); out.night = await both('by-night', open.x, Math.max(fy, ground(open.x, open.z)), open.z, 0);
       out.err = O.err;
-    } catch (e) { out.threw = String(e && e.stack || e).slice(0, 500); } finally { O.on = true; [P.x, P.y, P.z, P.yaw, P.pitch] = keep; F('t=>{tod=t}')(keep[5]); performance.now = pn; window.requestAnimationFrame = raf; for (const f of q) raf(f); }
+    } catch (e) { out.threw = String(e && e.stack || e).slice(0, 500); } finally { blind(false); O.on = true; [P.x, P.y, P.z, P.yaw, P.pitch] = keep; F('t=>{tod=t}')(keep[5]); performance.now = pn; window.requestAnimationFrame = raf; for (const f of q) raf(f); }
     return out; });
   for (const k of Object.keys(r.pics)) fs.writeFileSync(path.join(QA, k + '.jpg'), Buffer.from(r.pics[k].split(',')[1], 'base64')); delete r.pics;
   console.log('    ', JSON.stringify(r)); if (r.threw) ok(false, r.threw);
