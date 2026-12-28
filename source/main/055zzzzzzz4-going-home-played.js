@@ -247,15 +247,17 @@
 
   /* ---------- Asha, who had her promise. She hears the voice and knows ---------- */
   function asha(on) {
-    const s = story(); s.home16.asha = 1; dayAt = .575; const c = Math.cos(W.yaw), n = Math.sin(W.yaw), JAR = [{ m: 'jar119', hand: 'l' }]; ACT.length = 0; G.live = 'asha'; let ax = W.x + n * 1.9 - c * .4, az = W.z + c * 1.9 + n * .4; if (Math.abs(gy(ax, az) - W.y) > .9) { ax = W.x - n * 1.9 - c * .4; az = W.z - c * 1.9 + n * .4; }
-    const a = G.add('Asha Wren', ax + (ax - W.x) * .9, az + (az - W.z) * .9, 0, {}); G.go(a, ax, az, q => G.look(q, C.x, C.z), .8); let jar = 1, jy = 0; slow('sink', 1); to('cry', .25, 1); to('nod', -.1, 1);
+    const s = story(); s.home16.asha = 1; dayAt = .575; const c = Math.cos(W.yaw), n = Math.sin(W.yaw); ACT.length = 0; G.live = 'asha'; let ax = W.x + n * 1.9 - c * .4, az = W.z + c * 1.9 + n * .4; if (Math.abs(gy(ax, az) - W.y) > .9) { ax = W.x - n * 1.9 - c * .4; az = W.z - c * 1.9 + n * .4; }
+    const a = G.add('Asha Wren', ax + (ax - W.x) * .9, az + (az - W.z) * .9, 0, { jar: 1, jarK: 0, jx: 0, jy: 0, jz: 0, jyaw: 0 }); G.go(a, ax, az, q => G.look(q, C.x, C.z), .8); let down = 0; slow('sink', 1); to('cry', .25, 1); to('nod', -.1, 1);
     LENS.asha = () => { TG.x = a.x; TG.z = a.z; TG.y = top(a) - .12; return [Math.atan2(C.x - a.x, C.z - a.z), [.4, -.4, .75, -.75, 1.1, -1.1], [1.9, 1.6, 2.3], .02, .66, .05]; };
     LENS.pair = () => { TG.x = (a.x + C.x) / 2; TG.z = (a.z + C.z) / 2; TG.y = C.y + .7; return [Math.atan2(a.x - C.x, a.z - C.z) + Math.PI / 2, [0, .35, -.35, Math.PI, Math.PI + .35, Math.PI - .35], [3.2, 2.7, 3.9], .22, .85, .04]; };
+    LENS.jar = () => { TG.x = a.x - Math.sin(a.yaw) * .2; TG.z = a.z - Math.cos(a.yaw) * .2; TG.y = a.y + .62; return [Math.atan2(C.x - a.x, C.z - a.z), [1.1, .8, 1.4, .5, -.8, -1.1], [2.2, 1.9, 2.6], .10, .74, .05]; };
     LENS.all16 = () => { TG.x = C.x; TG.z = C.z; TG.y = C.y + .72; return [C.yaw + Math.PI + wrap(Math.atan2(a.x - C.x, a.z - C.z) - C.yaw - Math.PI) * .6, [.3, -.3, .6, -.6, 1, -1], [1.5, 1.3, 1.9], .02, .62, .05]; };
-    show(() => { const o = G.ME; G.lisuna(0); o.chase16 = false; o.spd = o.mvf = o.anim = 0; c117Cast('Lisuna', C.x, C.y, C.z, C.yaw, 'home16me', o); a.opt.held = null; const f = c117Yaw(C.x - a.x, C.z - a.z), jx = a.x - Math.sin(a.yaw) * .27, jz = a.z - Math.cos(a.yaw) * .27, y = a.y + mix(.70, .015, ss(jy)); c117Put('jar16', c117TRS(jx, y, jz, a.yaw)); a.stone = -1; a.full = 1 - jy; if (on === 'shore') pit(1); G.mound(set); if (jar === 2) jy = Math.min(1, jy + .0); }, .575); cut('pair'); G.jar = v => { jy = v; };
-    let dn = 0; const tick = dt => { if (jar === 2 && dn < 1) { dn = Math.min(1, dn + dt / 4.4); jy = dn; a.bendT = dn < .8 ? 1 : 0; } };
+    show(() => { const o = G.ME; G.lisuna(0); o.chase16 = false; o.spd = o.mvf = o.anim = 0; c117Cast('Lisuna', C.x, C.y, C.z, C.yaw, 'home16me', o); if (on === 'shore') pit(1); G.mound(set); }, .575); cut('pair');
+    /* it takes her a long time to put it down */
+    const tick = dt => { if (!down || a.jar !== 1) { if (a.jar === 2) a.bendT = 0; return; } a.jarK = Math.min(1, a.jarK + dt / 3.8); a.bend = a.bendT = .86 * ss(a.jarK / .9); a.nodT = -.3; if (a.jarK >= 1) { const q = Math.cos(a.yaw), m = Math.sin(a.yaw); a.jar = 2; a.jyaw = a.yaw; a.jx = a.x - m * .40 + q * .20; a.jz = a.z - q * .40 - m * .20; a.jy = gy(a.jx, a.jz) - .05; snd('hitStone', .16); } };
     run([['', '', 4.2, () => {}, 'she comes'], ['Asha', '“You sang it to her.”', 3.8, () => { cut('asha'); }, 'you sang it', 'asha_last_02'], ['Lisuna', '“All of it.”', 3.2, () => { cut('all16'); to('nod', .02, .8); to('down', .1, .6); to('turn', .4 * (Math.sin(Math.atan2(a.x - C.x, a.z - C.z) - Math.atan2(W.x - C.x, W.z - C.z)) > 0 ? 1 : -1), .8); }, 'all of it', 'lisuna_last_28'],
-      ['', '', 5.6, () => { cut('pair'); jar = 2; }, 'the jar'], ['Asha', '“That’s who it’s for. She isn’t coming home.”', 6.4, () => { cut('asha'); a.nodT = -.12; }, 'who it is for', 'asha_last_03'], ['', '', 5.2, () => { cut('pair'); a.kneelT = 1; to('nod', -.3, 1.4); to('turn', 0, 1.4); }, 'they stay']], leave, { tick });
+      ['', '', 5.6, () => { cut('jar'); down = 1; }, 'the jar'], ['Asha', '“That’s who it’s for. She isn’t coming home.”', 6.4, () => { cut('asha'); a.nodT = -.12; }, 'who it is for', 'asha_last_03'], ['', '', 5.2, () => { cut('pair'); a.kneelT = 1; to('nod', -.3, 1.4); to('turn', 0, 1.4); }, 'they stay']], leave, { tick });
   }
 
   /* ---------- bury her here ---------- */

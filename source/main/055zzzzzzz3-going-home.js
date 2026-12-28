@@ -118,6 +118,8 @@ HH.goingHome16 = (() => {
   C117_POSE.home16man = (A, D, k, t) => {
     const a = ACT[k - 1]; if (!a) return; a.hh = D.H; const b = ss(a.bend), q = ss(a.kneel), s = Math.sin(clock * .9 + a.seed); A.T1[0] = (A.T1[0] || 0) - 1.02 * b - .22 * q + s * .010; A.T1[2] = (A.T1[2] || 0) + s * .012; A.H1[0] = a.nod + .25 * b; A.H1[1] = a.look; const full = a.stone >= 0 ? 1 : 0;
     A.la = mix(.10, .86, Math.max(b, full)); A.ra = mix(.10, .86, Math.max(b, full)); A.lf = A.rf = mix(.26, mix(.55, 1.32, full), Math.max(b, full)); A.lz = -.04 - .10 * full; A.rz = .04 + .10 * full;
+    /* a full jar on her hip, and down to the ground: the knees first, the arm last (055zzzzh setDown16) */
+    if (a.jar === 1) { const m = ss((a.jarK - .35) / .65); A.T1[0] += .42 * b; A.ra = .38 + .32 * m; A.rf = 1.28 - 1.0 * m; A.rz = .27 - .12 * m; A.la = .16 + .5 * m; A.lf = .4 + .3 * m; A.lz = -.09; }
     if (b > .02 || q > .02) { A.P0[0] = D.legLen * (1 - .30 * b * (1 - q) - .46 * q); A.legs = LM; LM[0] = mix(1.05 * b, .35, q); LM[1] = mix(-.05 - 1.25 * b, -2.3, q); LM[2] = mix(.85 * b, 1.55, q); LM[3] = mix(-.05 - 1.15 * b, -1.6, q); }
   };
   function walkers(dt) {
@@ -125,9 +127,10 @@ HH.goingHome16 = (() => {
       let v = 0; if (a.path) { const p = a.path[0], d = Math.hypot(p[0] - a.x, p[1] - a.z); if (d < .10) { a.path.shift(); if (!a.path.length) { a.path = null; const f = a.then; a.then = null; if (f) f(a); } } else { v = Math.min(a.sp, d * 3 + .15) * (1 - .8 * a.bend); const y1 = c117Yaw(p[0] - a.x, p[1] - a.z); a.yaw += wrap(y1 - a.yaw) * (1 - Math.exp(-dt * 6)); a.x += (p[0] - a.x) / d * v * dt; a.z += (p[1] - a.z) / d * v * dt; } } else if (a.turn !== undefined) a.yaw += wrap(a.turn - a.yaw) * (1 - Math.exp(-dt * 3.4));
       a.mv += (v - a.mv) * (1 - Math.exp(-dt * 8)); a.an += a.mv * dt * 4.6; a.y = gy(a.x, a.z); }
   }
+  const JAR = { hand: 'r', m: 'workJug19', off: [0, -.085, 0], upright: true, grip: .36 };
   const go = (a, x, z, then, sp) => { if (!a) return; a.path = [[x, z]]; a.then = then || null; if (sp) a.sp = sp; }, look = (a, x, z) => { if (a) a.turn = c117Yaw(x - a.x, z - a.z); };
   function people() { const j = VO()?.jaw() ?? -1; for (const a of ACT) { if (a.off) continue; const o = a.opt, F = a.F, on = speaking === a.who; o.chase16 = a.mv > .06; o.spd = a.mv; o.mvf = Math.min(1, a.mv / 1.1); o.anim = a.an; F.lid = Math.max(a.nod < -.2 ? .42 : .14, Math.max(0, 1 - Math.abs(((clock * .31 + a.seed) % 1) - .5) * 28)); F.ly = a.nod < -.2 ? -.6 : 0; F.jaw = on ? j >= 0 ? j * .6 : .12 : 0; o.face = F; o.talk = false;
-      if (a.hand > .01 && a.at) { const d = c117Dna(a.who).dna, p = a.at; a.at === HD && R().hand(d, a.hs ?? 1, p[0], p[1] - .035, p[2], ss(a.hand), HO); } const b = ss(a.bend), full = a.stone >= 0 ? 1 : b; if (full > .02) { const d = c117Dna(a.who).dna, c = Math.cos(a.yaw), n = Math.sin(a.yaw), H = a.hh || 1.74, f = mix(.27, .40, b), x = a.x - n * f, z = a.z - c * f, y = a.y + mix(H * .54, .14, b), w = .13; R().hand(d, 0, x - c * w, y - .06, z + n * w, full, SO); R().hand(d, 1, x + c * w, y - .06, z - n * w, full, SO); if (a.stone >= 0) stoneAt(1, a.stone, a.id % 3, x, y, z, a.yaw + a.id, .92); }
+      if (a.hand > .01 && a.at) { const d = c117Dna(a.who).dna, p = a.at; a.at === HD && R().hand(d, a.hs ?? 1, p[0], p[1] - .035, p[2], ss(a.hand), HO); } if (a.jar) { o.held = a.jar === 1 ? JAR : null; if (a.jar === 2) c117Put('workJug19', c117TRS(a.jx, a.jy, a.jz, a.jyaw)); } const b = ss(a.bend), full = a.jar ? 0 : a.stone >= 0 ? 1 : b; if (full > .02) { const d = c117Dna(a.who).dna, c = Math.cos(a.yaw), n = Math.sin(a.yaw), H = a.hh || 1.74, f = mix(.27, .40, b), x = a.x - n * f, z = a.z - c * f, y = a.y + mix(H * .54, .14, b), w = .13; R().hand(d, 0, x - c * w, y - .06, z + n * w, full, SO); R().hand(d, 1, x + c * w, y - .06, z - n * w, full, SO); if (a.stone >= 0) stoneAt(1, a.stone, a.id % 3, x, y, z, a.yaw + a.id, .92); }
       c117Cast(a.who, a.x, a.y, a.z, a.yaw, 'home16man', o); } }
 
   /* ---------- stones: hers, the loose ones, the ones in somebody's arms. Drawn with the island's own (BURY16) ---------- */
