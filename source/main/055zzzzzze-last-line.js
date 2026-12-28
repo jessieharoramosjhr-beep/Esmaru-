@@ -19,7 +19,7 @@
      still    then only the sea. Twelve seconds and more. Then the pages: held by her mother, who says nothing, or alone; her own hair round the other arm; the song, to its last line;
               the shut hand; and what the player does with her.
    Cause and effect: story.strandHeard ('ralena', 'crew', ''), strandSong, strandBraid, strandCloth, strand and strandWith go into her days' own story (055zzzc), which the third morning reads.
-   Not built yet: carrying her home and burying her there (LIFT16 and BURY16 are ready for it), the signs on the way down (gulls, the cord on a rock), her recorded voice, her hoarse voice that evening.
+   Around it: the signs on the way down (SIGNS16, KNOT16), the recorded voices (LASTVOICE16), how the beach sounds (OPENAIR16). Not built yet: carrying her home and burying her there (LIFT16 and BURY16 are ready for it), telling the others, her hoarse voice that evening.
    Research: docs/BURIAL.md (rigor, eyes that don't stay shut), docs/CINEMATIC-EMOTION.md. How far a scream carries over surf is [G].
    Performance: nothing is allocated while she runs or cries; one more body in the leg's own cast. */
 HH.lastLine16 = (() => {
@@ -70,7 +70,7 @@ HH.lastLine16 = (() => {
   /* ---------- her own feet, her own eyes ---------- */
   const DNA = { me: null };
   function dna(s) { const d = s.dna || (DNA.me || (DNA.me = randomDNA('f', { skin: .12 }))); if (!d.storyWear16) Object.assign(d, { storyWear16: 'Aulinai', islandBorn115: true, hhOriginalAge: 19 }); return d; }
-  const LID = { dead: 1, lid: .36, jaw: .22, lx: 0, ly: 0 }, HER = { who: 'Aulinai', dna: null, age: 19, x: 0, y: 0, z: 0, yaw: 0, pose: 'lastLie16', k: 0, corpse16: true, turn: .4, face: LID, pale: { uid: 19, k: ['tilt'] } };
+  const LID = { dead: 1, lid: .36, jaw: .22, lx: 0, ly: 0 }, HER = { who: 'Aulinai', dna: null, age: 19, x: 0, y: 0, z: 0, yaw: 0, pose: 'lastLie16', k: 0, corpse16: true, kin16: true, turn: .4, face: LID, pale: { uid: 19, k: ['tilt'] } };
   /* on her back, the way the boat left her: one arm flung out, the other along her side, a knee fallen outward, her head rolled to one side. (The old 'lie' is face down) */
   C117_POSE.lastLie16 = (A, D, k) => { C117_POSE.lie(A, D); const j = HER.jolt || 0; A.P0[0] = .115; A.P0[1] = 1.53; A.legs = [.10, -.34, .02, -.06]; A.la = -.06; A.lz = -1.02; A.lf = .34; A.ra = -.03; A.rz = .22; A.rf = .30; A.T1[0] = .02 + j * .05; A.T1[1] = j * .08; A.H1[0] = .10 - j * .06; A.H1[1] = HER.turn - j * .2; A.H1[2] = .06 + j * .08; };
   function body(site, face) { const b = lies(site); HER.dna = dna(site); HER.pale.uid = HER.dna.uid ?? 19; HER.x = b.x; HER.y = b.y; HER.z = b.z; HER.yaw = b.yaw; HER.face = face || LID; if (!HER.aged16) { HER.aged16 = 1; try { ROT16.decay({ tid: 'body', victim: 'Aulinai', bodyDNA63: HER.dna, cx: b.x, cz: b.z, y: b.y, dayDied: Math.max(1, (dayCount || 2) - 1) }, 20); } catch (e) { bad(e, 'dead'); } } C117.cast.push(HER); }   /* a night dead: the island's own clock for the dead (055zzf) colours her */
@@ -118,11 +118,14 @@ HH.lastLine16 = (() => {
   let bared = false; const bare = on => { if (on === bared) return; bared = on; if (on && !document.getElementById('last16css')) { const st = document.createElement('style'); st.id = 'last16css'; st.textContent = 'body.last16on #obj837,body.last16on #compass837,body.last16on #mark837,body.last16on #qg837{visibility:hidden!important}'; document.head.append(st); } document.body.classList.toggle('last16on', on); };
   /* she sees somebody lying there: the head, the middle and the knees, each in a clear line over the ground and past the rock. One free line over a stone's shoulder is not seeing */
   function sees(x, y, z, s) {
-    for (let i = -1; i < 2; i++) { const tx = s.x + (s.ax || 0) * i * .55, tz = s.z + (s.az || 0) * i * .55, ty = s.y + .24; if (!lawLOS(x, y, z, tx, ty + .1, tz)) return false; for (let k = 1; k < 14; k++) { const u = k / 14, px = x + (tx - x) * u, pz = z + (tz - z) * u, py = y + (ty - y) * u; if (c117Gy(px, pz) > py + .02 || k < 13 && cameraBlocked63(px, py, pz)) return false; } }
+    for (let i = -1; i < 2; i++) if (!line1(x, y, z, s, i)) return false;
     /* nor through a trunk: a palm between them hides somebody lying down */
     for (const t of treeCanopies) { if (t.felled || t._fell || Math.abs(t.x - x) > 24 || Math.abs(t.z - z) > 24) continue; for (let i = -1; i < 1; i++) { const dx = s.x + (s.ax || 0) * i * .55 - x, dz = s.z + (s.az || 0) * i * .55 - z, d2 = dx * dx + dz * dz || 1, u = ((t.x - x) * dx + (t.z - z) * dz) / d2; if (u > .02 && u < .98 && Math.hypot(x + dx * u - t.x, z + dz * u - t.z) < .5) return false; } }
     return true;
   }
+  function line1(x, y, z, s, i) { const tx = s.x + (s.ax || 0) * i * .55, tz = s.z + (s.az || 0) * i * .55, ty = s.y + .24; if (!lawLOS(x, y, z, tx, ty + .1, tz)) return false; for (let k = 1; k < 14; k++) { const u = k / 14, px = x + (tx - x) * u, pz = z + (tz - z) * u, py = y + (ty - y) * u; if (c117Gy(px, pz) > py + .02 || k < 13 && cameraBlocked63(px, py, pz)) return false; } return true; }
+  /* close to her, any part of her is enough, and within four steps nothing hides her: on some islands she lies under a ledge, and Lisuna could stand right above her and never have seen her (found 28 Dec 2026) */
+  const finds = (x, y, z, s, d) => d < 4 || (d < 11 ? line1(x, y, z, s, 0) || line1(x, y, z, s, -1) || line1(x, y, z, s, 1) : sees(x, y, z, s));
   function reset() { clear(); bare(false); L.live = L.hold = false; set(''); L.force = L.peak = L.taps = L.cried = L.low = L.dip = L.shake = L.sob = L.jolt = 0; L.a = false; L.next = 0; L.cryT = 0; L.rate = L.loud = L.lv = 0; L.take = ''; L.first = -1; L.nos = L.offT = L.cryL = 0; L.rec = false; USED.clear(); try { if (VO()) VO().free(); } catch (_) {} L.quiet = 0; L.heard = ''; W.ok = false; W.s = W.an = 0; }
   function tap() { if (!L.taps) L.cryT = Math.max(L.cryT, .8); /* the first breath in: long enough to know how hard she will go */ else L.rate += (1 / Math.max(.09, L.quiet) - L.rate) * (L.taps < 3 ? .8 : .34); L.taps++; L.quiet = 0; L.force = Math.min(1, L.force + L.add); L.peak = Math.max(L.peak, L.force); L.jolt = 1; L.shake = Math.min(1.4, L.shake + .16 + L.force * .3); buzz(.08 + .5 * L.force, .1 + .3 * L.force, 70 + 90 * L.force); if (L.taps > 5) keyT = Math.min(keyT, .1); }
   /* how loud: what is behind her now, or what this speed of tapping comes to once it is */
@@ -159,7 +162,7 @@ HH.lastLine16 = (() => {
     if (L.nos === 1 && left() <= .1) { L.nos = 2; const v = own('04', 'scream_terror', true, .9); say('No… no, no, no!', Math.max(2.6, v)); }
     const s = lies(q.site), d = L.d = Math.hypot(P.x - s.x, P.z - s.z); L.t += dt; L.dt = dt; if (lineT > 0 && (lineT -= dt) <= 0) line.style.opacity = '0'; if (keyT > 0 && (keyT -= dt) <= 0) key.style.opacity = '0';
     L.jolt *= Math.exp(-dt * 7); L.shake *= Math.exp(-dt * 2.6); L.sob *= Math.exp(-dt * 2.2);
-    if (!L.live) { leg.run16 = false; if (d > SEE || Math.abs(P.y - s.y) > 7 || (L.eyeT = (L.eyeT || 0) - dt) > 0) return; L.eyeT = .12; if (!sees(P.x, P.y + 1.5, P.z, s)) return; L.live = true; bare(true); set('see'); say('Aulinai?', 2.4); own('02', 'soft'); return; }
+    if (!L.live) { leg.run16 = false; if (d > SEE || Math.abs(P.y - s.y) > 7 || (L.eyeT = (L.eyeT || 0) - dt) > 0) return; L.eyeT = .12; if (!finds(P.x, P.y + 1.5, P.z, s, d)) return; L.live = true; bare(true); set('see'); say('Aulinai?', 2.4); own('02', 'soft'); return; }
     if (L.ph === 'see') { if (d > SEE + 9) { reset(); return; } /* her head comes round to what she thinks she has seen */ look(Math.atan2(-(s.x - P.x), -(s.z - P.z)), Math.atan2(s.y + .2 - P.y - 1.45, d), 1 - Math.exp(-dt * 3.2)); if (d < 11 || d < RUN && L.t > 1.6) { set('run'); L.hold = true; leg.run16 = true; { const v = own('03', 'scream_terror', true, .8); /* the breath before it is the start of the run */ say('Aulinai!', Math.max(1.8, v)); L.nos = v ? 1 : 0; try { VO()?.warm('close'); } catch (_) {} } buzz(.2, .3, 200); } return; }
     if (L.ph === 'run' || L.ph === 'no') {
       leg.run16 = true; P.stam = Math.max(P.stam, 40); if (P.sprint && d > 1) { leg.steer16 = round(s); look(Math.atan2(-(s.x - P.x), -(s.z - P.z)), P.pitch + (-.22 - P.pitch) * .5, 1 - Math.exp(-dt * 3.4)); } if (d > SEE + 14) { leg.freeze = false; reset(); return; }
@@ -196,6 +199,6 @@ HH.lastLine16 = (() => {
   /* room for a lens: nothing between it and what it looks at */
   function open(x, y, z, tx, ty, tz, low) { if (y < SEA + .3 || y < c117Gy(x, z) + (low || .28) || cameraBlocked63(x, y, z)) return false; for (let k = 1; k <= 8; k++) { const u = k / 9; if (c117Gy(x + (tx - x) * u, z + (tz - z) * u) + .05 > y + (ty - y) * u) return false; } for (let u = 0; u < .8; u += .2) if (loose(x + (tx - x) * u, z + (tz - z) * u, .42)) return false; for (const p of props) { if (!p.t || !(p.t.hc > .3)) continue; const dx = p.cx - x, dz = p.cz - z; if (dx * dx + dz * dz < 9 && Math.hypot(p.cx - (x + tx) / 2, p.cz - (z + tz) / 2) < .9) return false; } return true; }
   /* what comes after this is played out in 055zzzzzzk */
-  return Object.assign(L, { tick, cast, reset, clear, waiting, there, sees, lies, kneelAt, open, put: body, CRY, kneel: K, body: HER, way: W, stays });
+  return Object.assign(L, { tick, cast, reset, clear, waiting, there, sees, lies, kneelAt, open, say, own, bare, voice: VO, put: body, CRY, kneel: K, body: HER, way: W, stays });
 })();
 /* ===================== [THE LAST LINE 16] END ===================== */

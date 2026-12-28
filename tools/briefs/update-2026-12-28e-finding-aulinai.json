@@ -1,0 +1,136 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   FINDING AULINAI",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "The Eagle Eye leads down to her",
+   "sections": [
+    [
+     "What Jessie asked",
+     "28 December 2026: “Make the scene sound like where it’s supposed to be. Like, make it sound like it’s outside. Make it sound like it’s echoing when she’s yelling on the island.” And: “Make it so that the eagle eye can help you find her dead body… not necessarily in the mission, but like in gameplay, and then the mission would start once you find the body.”"
+    ],
+    [
+     "In free play",
+     "From Lisuna’s second day. Nothing says that anything is wrong, and all of it can be missed. Five gulls go round over one place on the shore. One line of bare feet goes down to the beach and none comes back. A cord lies on a rock above it: stop, and she says “My knot.” and puts it in her belt."
+    ],
+    [
+     "The Eagle Eye",
+     "Both sticks pressed in, or V. The gulls stand out however far away. Near the line every print shows white, brightening the way the feet went. The cord is outlined, and so is somebody lying on the ground. No marker and no arrow. The first time she knows whose feet they are: “Aulinai’s feet.”"
+    ],
+    [
+     "Where the mission starts",
+     "When Lisuna sees her with her own eyes, within 24 metres and with a clear line. The Eye shuts by itself. Close up, nothing can hide her any more: on some islands she lay under a ledge and the scene never began."
+    ],
+    [
+     "Her voice",
+     "All 62 of Jessie’s recordings are in the game’s files. 45 can be heard. The other 17 wait for parts that are not built: carrying her home, the houses, the grave, Asha."
+    ],
+    [
+     "How long she screams",
+     "Five lines screamed, then the last cry: about half a minute of fast tapping, or of holding A. Then her mother comes."
+    ],
+    [
+     "Not done yet",
+     "“Aulinai’s feet.” has no recording. Nobody has played this on a real phone or a real controller; it was played on the virtual one, on two islands."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Finding Aulinai: the signs, the voices, the shore",
+   "sections": [
+    [
+     "What Jessie asked",
+     "28 December 2026: “Make the scene sound like where it’s supposed to be. Like, make it sound like it’s outside. Make it sound like it’s echoing when she’s yelling on the island.” And: “Make it so that the eagle eye can help you find her dead body… not necessarily in the mission, but like in gameplay, and then the mission would start once you find the body.”"
+    ],
+    [
+     "The signs",
+     "If the player was too late for Aulinai, Lisuna’s free time from the second day holds three signs and no marker: gulls over one place on the shore, one line of bare feet going down and none coming back, and the ochre cord on a rock, tied the way Lisuna ties. Her Eagle Eye picks them out. The Last Line begins only when she sees her."
+    ],
+    [
+     "The voices",
+     "Jessie recorded all 62 lines. 45 are heard in the scene as it is built. The rest belong to what comes after: carrying her home, the neighbours, the elder, Oren, Ralena and Asha."
+    ],
+    [
+     "The shore",
+     "It is outdoors now: surf from its own side, wind, gulls that go up at the first scream, and her cries coming back off the cliffs that island really has. After the last one the sea is all there is. No music plays there until music is made for it."
+    ],
+    [
+     "Not built",
+     "Going home with her, burying her, telling the others, and Asha."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Music-Brief.pdf": {
+   "title": "No music on Aulinai’s beach, for now",
+   "sections": [
+    [
+     "What Jessie asked",
+     "28 December 2026: “If there is music, make sure that it’s fitting the scene.” Then: “just add that to the tracker. Just, add create song or music for, her death.”"
+    ],
+    [
+     "What was wrong",
+     "Two players of music ran under the scene: the island’s ordinary score, and the one that belongs to Lisuna’s act. Neither was chosen for it."
+    ],
+    [
+     "Now",
+     "Both are held back from the moment she sees her until she gets up, and 45 seconds after. The scene has the sea, the wind, the gulls, her voice, and the harvest song sung to its last line."
+    ],
+    [
+     "The echo",
+     "Her cries come back off the island’s own cliff faces, up to five of them, each later and duller than the last. A whisper has none. Music written for this scene has to leave room for that, and for the silence after the last cry."
+    ],
+    [
+     "To make",
+     "Task 57 in the tracker: a song or music for her death. To settle with Jessie: whether it begins on the beach or only when Lisuna gets up. The script says there is none on the beach."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Signs in the land, not markers",
+   "sections": [
+    [
+     "What it is",
+     "Jessie, 25 December: “Signs, no marker.” 28 December: the Eagle Eye helps find Aulinai in free play."
+    ],
+    [
+     "Without the Eye",
+     "Five gulls turning over the black beach, seen from the slope. Bare footprints pressed into bare sand, one line, going down. A loop of ochre cord on a dark rock."
+    ],
+    [
+     "In the Eye",
+     "The land goes grey and dark. White is her own people: the feet, one after the other through the grass; the cord; the birds as two thin wings, the way a gull looks from far off; and somebody lying down, drawn as a person lying and not as a shape."
+    ],
+    [
+     "Not there",
+     "No beam, no arrow, no icon and no distance over her."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "1.14.25: Finding Aulinai",
+   "sections": [
+    [
+     "New modules",
+     "055zzzzzzz-her-knot (HH.herKnot16), 055zzzzzzz1-open-air (HH.openAir16), 055zzzzzzz2-signs-down (HH.signs16). Lisuna’s Eye takes extra signs from other modules through HH.stalkEye16.more."
+    ],
+    [
+     "Real ground",
+     "Her way down is searched once over that island’s own height grid, a slice a frame. The echoes are rays over the same ground. Nothing is allocated per frame."
+    ],
+    [
+     "Fixed",
+     "The sea was silent on that beach. Two music players ran there. Lisuna could stand over Aulinai and the scene never began."
+    ],
+    [
+     "Tests",
+     "PART=signs, knot, mid, low, speeds and loud of tests/last-line.cjs on the virtual controller. The sound was measured from a recording of the game’s output; nobody has listened to it."
+    ],
+    [
+     "Read",
+     "docs/OPEN-AIR-SOUND.md, docs/FOLLOWING-HER.md, docs/HANDOFF-LIVE.md."
+    ]
+   ]
+  }
+ }
+}

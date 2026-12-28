@@ -70,9 +70,10 @@ uniform vec3 uL;uniform float uSun;varying vec4 vQ;varying vec2 vK;varying float
 float h2(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*4375.5);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+vec2(1.,1.)),f.x),f.y);}
 float sole(vec2 p){float a=(length((p-vec2(.005,.050))/vec2(.047,.078))-1.)*.047,b=(length((p-vec2(0.,-.070))/vec2(.034,.054))-1.)*.036,h=clamp(.5+.5*(b-a)/.035,0.,1.);return mix(b,a,h)-.035*h*(1.-h);}
+float bare(vec2 p){float a=(length((p-vec2(.004,.034))/vec2(.041,.045))-1.)*.041,b=(length((p-vec2(0.,-.082))/vec2(.028,.036))-1.)*.030,m=(length((p-vec2(.013,-.024))/vec2(.017,.060))-1.)*.017,t=9.;for(int i=0;i<5;i++){float k=float(i);t=min(t,length(p-vec2(-.028+.0145*k,.104-.0030*k*k*.9+.002*k))-(i==0?.0125:.0085));}return min(min(min(a,b),m),t);}
 float H(vec2 p){float n=ns(p*46.+vK.y*7.),m=ns(p*150.+vK.y);
  if(vK.y<0.){float x=abs(p.x+.02*sin(p.y*2.1)),e=vK.x;return e*(-.030*exp(-x*x/.0042)+.026*(.7+.6*n)*exp(-(x-.15)*(x-.15)/.0024))+(m-.5)*.004*e;}
- float d=sole(p)+(n-.5)*.011;return vK.x*(-.021*smoothstep(.006,-.013,d)+.0105*(.55+.9*n)*exp(-(d-.015)*(d-.015)/.00017))+(m-.5)*.0032*smoothstep(.05,.0,abs(d-.01))*vK.x;}
+ float d=(vK.y>5000.?bare(vec2(p.x*(vK.y>7000.?-1.:1.),p.y)):sole(p))+(n-.5)*(vK.y>5000.?.006:.011);return vK.x*(-.021*smoothstep(.006,-.013,d)+.0105*(.55+.9*n)*exp(-(d-.015)*(d-.015)/.00017))+(m-.5)*.0032*smoothstep(.05,.0,abs(d-.01))*vK.x;}
 void main(){vec2 p=vQ.xy;const float e=.0035;float h=H(p),gx=(H(p+vec2(e,0.))-h)/e,gy=(H(p+vec2(0.,e))-h)/e;vec2 g=vec2(gx*vQ.w+gy*vQ.z,-gx*vQ.z+gy*vQ.w);vec3 n=normalize(vec3(-g.x,1.,-g.y));
  float s=dot(n,uL)/max(uL.y,.2);vec2 l=vec2(uL.x*vQ.w-uL.z*vQ.z,uL.x*vQ.z+uL.z*vQ.w)/max(length(uL.xz),.05);float t=uL.y/max(length(uL.xz),.05),o=0.;for(int i=1;i<4;i++){float k=float(i)*.011;o=max(o,H(p+l*k)-h-t*k);}
  float f=mix(1.,clamp(s,0.,1.9),.70*uSun);f*=1.-.55*uSun*smoothstep(0.,.005,o);f*=1.-.30*smoothstep(-.001,-.017,h);f*=1.+.10*smoothstep(.002,.009,h);f=mix(f,1.,smoothstep(16.,30.,vD));
@@ -91,18 +92,22 @@ void main(){vec2 p=vQ.xy;const float e=.0035;float h=H(p),gx=(H(p+vec2(e,0.))-h)
     api.prints = n; made++; const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(d), gl.STATIC_DRAW); return { b, n: d.length / 9, x: B.x, z: B.z };
   }
   function tracks(B, sea) { let m = BUF.get(B.k); if (!m) BUF.set(B.k, m = build(B, sea)); due = m; }
-  function draw() {
+  /* one line of bare feet going down (SIGNS DOWN 16): only where there is sand or earth to take them; made once */
+  const FEET = new Map(); let due2 = null;
+  function feet(id, P, n) { const d = []; let k = 0, x0 = 0, z0 = 0; for (let i = n - 1; i >= 0; i--) { const o = i * 5, x = P[o], z = P[o + 2], X = Math.floor(x), Z = Math.floor(z), b = get(X, groundY(X, Z), Z); if (b !== SAND && b !== DIRT && !(b === STONE && P[o + 1] < SEA + 4)) continue; if (P[o + 1] < SEA + .5) continue; if (!k) { x0 = x; z0 = z; } if (Math.hypot(x - x0, z - z0) > 34) break; k++; const yaw = P[o + 3], s = Math.sin(yaw), c = Math.cos(yaw), V = (u, v) => { const px = x + u * c + v * s, pz = z - u * s + v * c; d.push(px - x0, c117Gy(px, pz) + .012, pz - z0, u, v, s, c, .9 - .25 * H(i, 2, 9), (P[o + 4] > 0 ? 7001 : 5001) + i % 900); }; V(-.075, -.15); V(.075, -.15); V(.075, .15); V(-.075, -.15); V(.075, .15); V(-.075, .15); } api.bare = k; if (!k) { FEET.set(id, null); return; } const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(d), gl.STATIC_DRAW); FEET.set(id, { b, n: d.length / 9, x: x0, z: z0 }); }
+  const feetOn = id => { due2 = FEET.get(id) || null; };
+  function draw(due) {
     const m = due; if (!m || !frusSphere(m.x, camEy - 2, m.z, 18) && Math.hypot(m.x - camEx, m.z - camEz) > 20) return; if (!prog) prog = L116.mk0(VS, FS); const st = L116.st, D = st && st.D, pr = prog; if (!pr || !D) return;
     gl.useProgram(pr.p); enableAttrs(pr.a.aPos, pr.a.aQ, pr.a.aK); gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uO, m.x, 0, m.z); gl.uniform3f(pr.u.uL, D[0], D[1], D[2]); gl.uniform1f(pr.u.uSun, st.wet > .4 ? .35 : 1); gl.bindBuffer(gl.ARRAY_BUFFER, m.b);
     gl.vertexAttribPointer(pr.a.aPos, 3, gl.FLOAT, false, 36, 0); gl.vertexAttribPointer(pr.a.aQ, 4, gl.FLOAT, false, 36, 12); gl.vertexAttribPointer(pr.a.aK, 2, gl.FLOAT, false, 36, 28);
     gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.DST_COLOR, gl.SRC_COLOR); gl.depthMask(false); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-2, -8); gl.drawArrays(gl.TRIANGLES, 0, m.n); gl.disable(gl.POLYGON_OFFSET_FILL); gl.depthMask(true); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); try { restoreProgE(); } catch (_) {}
   }
-  { const was = c117Draw; c117Draw = function () { if (due && C117.cast.length) { try { draw(); } catch (e) { api.err = String(e && e.stack || e).slice(0, 300); } due = null; } return was.apply(this, arguments); }; }
+  { const was = c117Draw; c117Draw = function () { if ((due || due2) && C117.cast.length) { try { if (due) draw(due); if (due2) draw(due2); } catch (e) { api.err = String(e && e.stack || e).slice(0, 300); } due = due2 = null; } return was.apply(this, arguments); }; }
   /* the island's own dressed-by-nobody stones (BURY16), for the one she knocks on and the four on the corners */
   function stone(k, x, y, z, yaw, s) { if (ON.n > 11) return; const i = ON.n++ * 6; ON.m[i / 6] = 'bury16f0' + k; ON.d[i] = x; ON.d[i + 1] = y; ON.d[i + 2] = z; ON.d[i + 3] = yaw; ON.d[i + 4] = s; }
   { const was = scatterDraw82; scatterDraw82 = function () { const r = was.apply(this, arguments); if (ON.n) { const R = HH.rooted16 && HH.rooted16.state; if (R) R.hold++; for (let i = 0; i < ON.n; i++) { const j = i * 6, d = ON.d; ibAdd(ON.m[i], d[j], d[j + 1], d[j + 2], d[j + 3], d[j + 4], d[j + 4], d[j + 4], 1, 1, 1, 1, 0, 1, 0); } if (R) R.hold--; } return r; }; }
   if (typeof l116Casters === 'function') { const was = l116Casters; l116Casters = function () { const r = was.apply(this, arguments); for (let i = 0; i < ON.n; i++) { const j = i * 6, d = ON.d; l116Add(ON.m[i], d[j], d[j + 1], d[j + 2], d[j + 3], d[j + 4], d[j + 4], d[j + 4]); } return r; }; }
-  const clear = () => { due = null; ON.n = 0; };
-  const api = { err: null, tracks, stone, clear, far: 0, prints: 0, get made() { return made; } }; return api;
+  const clear = () => { due = due2 = null; ON.n = 0; };
+  const api = { err: null, tracks, feet, feetOn, bare: 0, stone, clear, far: 0, prints: 0, get made() { return made; } }; return api;
 })();
 /* ===================== [LAST THINGS 16] END ===================== */

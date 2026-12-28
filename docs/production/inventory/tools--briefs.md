@@ -94,5 +94,8 @@
 | [tools/briefs/update-2026-12-27k-languages-game-words.json](../../../tools/briefs/update-2026-12-27k-languages-game-words.json) | 3633 |
 | [tools/briefs/update-2026-12-28-light.json](../../../tools/briefs/update-2026-12-28-light.json) | 2965 |
 | [tools/briefs/update-2026-12-28a-cardon.json](../../../tools/briefs/update-2026-12-28a-cardon.json) | 1852 |
+| [tools/briefs/update-2026-12-28a-fists.json](../../../tools/briefs/update-2026-12-28a-fists.json) | 7222 |
 | [tools/briefs/update-2026-12-28b-tapping.json](../../../tools/briefs/update-2026-12-28b-tapping.json) | 2125 |
 | [tools/briefs/update-2026-12-28c-grass.json](../../../tools/briefs/update-2026-12-28c-grass.json) | 2678 |
+| [tools/briefs/update-2026-12-28d-movie-mode.json](../../../tools/briefs/update-2026-12-28d-movie-mode.json) | 1938 |
+| [tools/briefs/update-2026-12-28e-finding-aulinai.json](../../../tools/briefs/update-2026-12-28e-finding-aulinai.json) | 6954 |

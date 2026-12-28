@@ -83,7 +83,7 @@
 | [tools/scripts/missions/the-ferry-knot.py](../../../tools/scripts/missions/the-ferry-knot.py) | 9647 |
 | [tools/scripts/missions/the-first-encounter.py](../../../tools/scripts/missions/the-first-encounter.py) | 13192 |
 | [tools/scripts/missions/the-hungry-men.py](../../../tools/scripts/missions/the-hungry-men.py) | 50006 |
-| [tools/scripts/missions/the-last-line.py](../../../tools/scripts/missions/the-last-line.py) | 51578 |
+| [tools/scripts/missions/the-last-line.py](../../../tools/scripts/missions/the-last-line.py) | 52019 |
 | [tools/scripts/missions/the-long-way.py](../../../tools/scripts/missions/the-long-way.py) | 24410 |
 | [tools/scripts/missions/the-names-on-the-list.py](../../../tools/scripts/missions/the-names-on-the-list.py) | 54690 |
 | [tools/scripts/missions/the-third-morning.py](../../../tools/scripts/missions/the-third-morning.py) | 13932 |
@@ -93,5 +93,5 @@
 | [tools/scripts/say.py](../../../tools/scripts/say.py) | 3362 |
 | [tools/scripts/take_in.py](../../../tools/scripts/take_in.py) | 2119 |
 | [tools/scripts/tongue_sound.py](../../../tools/scripts/tongue_sound.py) | 1820 |
-| [tools/scripts/voice_script.py](../../../tools/scripts/voice_script.py) | 31291 |
+| [tools/scripts/voice_script.py](../../../tools/scripts/voice_script.py) | 31481 |
 | [tools/scripts/voice_table.py](../../../tools/scripts/voice_table.py) | 2526 |

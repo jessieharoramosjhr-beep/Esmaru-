@@ -38,7 +38,7 @@ HH.shots16 = (() => {
   /* The walks and their order [docs/CINEMATIC-PLAY.md, from the story]. [not before this share of the walk, shot, second choice,
      star, options]. star 1: kept when she runs. */
   const PLANS = {
-    woods: { cues: [[0, EYES, 0, 1], [.1, BEHIND, 0, 1], [.4, THROUGH, HELD, 0, { both: 1 }], [.6, BEHIND, 0, 1]] },
+    woods: { chase: 1, cues: [[0, EYES, 0, 1], [.1, BEHIND, 0, 1], [.4, THROUGH, HELD, 0, { both: 1 }], [.6, BEHIND, 0, 1]] },
     lamp: { cues: [[0, BEHIND, 0, 1], [.35, AHEAD, HELD, 0, { back: 1 }], [.6, FAR, HELD, 0, { back: 1 }], [.8, BEHIND, 0, 1]] },
     home: { cues: [[0, BEHIND, 0, 0], [.35, HELD, THROUGH, 0], [.6, FAR, HELD, 1], [.85, BEHIND, 0, 1]] },
     weaver: { cues: [[0, HELD, THROUGH, 0], [.45, BEHIND, 0, 1]] },
@@ -223,7 +223,7 @@ HH.shots16 = (() => {
   const shot = () => ({ kind: 0, side: 1, orb: 0, d: 3, h: 1, fov: 45, x: 0, y: 0, z: 0, score: -1, at: 0, s: 0, end: 0, cue: 0, ok: false });
   const copy = (a, b) => { a.kind = b.kind; a.side = b.side; a.orb = b.orb; a.d = b.d; a.h = b.h; a.fov = b.fov; a.x = b.x; a.y = b.y; a.z = b.z; a.score = b.score; a.at = b.at; a.s = b.s; a.end = b.end; a.cue = b.cue; a.ok = b.ok; };
   const CUR = shot(), NXT = shot(), TRY = shot();
-  const D = { leg: '', t: 0, cue: 0, n: 0, step: 0, miss: 0, good: 0, from: 0, asked: '', side: 1, lost: 0, seen: true, sweep: 0, orb: 0, k: 1, now: 0, held: 0, eyesT: 0, lay: 0, tight: 0, away: 0, up: 0, why: '' };
+  const D = { leg: '', t: 0, cue: 0, n: 0, step: 0, miss: 0, good: 0, from: 0, asked: '', side: 1, lost: 0, seen: true, sweep: 0, orb: 0, k: 1, now: 0, held: 0, eyesT: 0, lay: 0, tight: 0, away: 0, up: 0, why: '', bNow: 9 };
   const rig = k => k >= BEHIND && k <= CLOSE, placed = k => k >= HELD;
   const SHOT = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, fov: 45 };
 
@@ -249,7 +249,7 @@ HH.shots16 = (() => {
     return r > .7 ? r : .4;
   }
   function survey(n) {   // a few directions a frame, nearest first; Behind before the rest
-    const m0 = floor(W.s), hi = min(floor(RT.len), m0 + WIN, KM - 1), more = PLANS[RT.leg].rigs;
+    const m0 = floor(W.s), hi = min(floor(RT.len), m0 + WIN, KM - 1), more = PLANS[RT.leg].rigs || W.run;
     if (RS.m < m0 || !RAY[m0 * NF]) { RS.m = m0; RS.f = 0; } if (RS.m2 < m0 || more && !RAY[m0 * NF + 9]) { RS.m2 = m0; RS.f2 = 9; }
     while (n-- > 0) {
       let m, f; if (RS.m <= hi) { m = RS.m; f = RS.f < 9 ? RS.f : RS.f + 18; if (++RS.f >= 18) { RS.f = 0; RS.m++; } } else if (more && RS.m2 <= hi) { m = RS.m2; f = RS.f2; if (++RS.f2 >= 27) { RS.f2 = 9; RS.m2++; } } else return;
@@ -377,6 +377,9 @@ HH.shots16 = (() => {
   }
   function behind() { const N = ride(BEHIND, 0); if (N) return N; const R = RIG[BEHIND]; RIDE.kind = BEHIND; RIDE.side = D.side; RIDE.orb = R.orb * D.side * RAD; RIDE.d = R.d; RIDE.h = R.h; RIDE.fov = R.fov; RIDE.score = 0; RIDE.ok = true; return RIDE; }
   function eyes() { LOOK.kind = EYES; LOOK.side = D.side; LOOK.score = 0; return LOOK; }
+  /* a tight place that opens again within a second and a half of her pace: the lens behind her rides it out close over her shoulder (28 Dec) */
+  function opensAhead() { const R = RIG[BEHIND], d = W.run ? R.run : R.d, ax = P.x - lerpAt(RT.x, W.s), az = P.z - lerpAt(RT.z, W.s);
+    for (let t = .75; t < 1.6; t += .75) { const s = min(RT.len, W.s + W.pace * t); if (boom(lerpAt(RT.x, s) + ax, lerpAt(RT.y, s), lerpAt(RT.z, s) + az, lerpAt(RT.cam, s) + Z[ORB], d, Z[HIGH]) < 1.6) return false; } return true; }
   function check(N) { return hypot(P.x - N.x, P.z - N.z) > 2.2 && sees(N.x, N.y, N.z, P.x, P.y + 1.15, P.z) && sees(N.x, N.y, N.z, P.x, P.y + .55, P.z); }
   // Out of a placed shot: well past it and small, or too close to it.
   function out() { const d = hypot(P.x - CUR.x, P.z - CUR.z); if (CUR.kind === FAR) return d > 34; return d < 1.15 || P.y + .75 - CUR.y > max(1.2, d) * .5 || W.s > CUR.s + 2 && d > 10; }
@@ -418,6 +421,10 @@ HH.shots16 = (() => {
       if (CUR.kind !== BEHIND) { const R = ride(BEHIND, 2.5); if (R) { cutTo(R, 'over'); return; } }
     }
     if (!due && g >= 0 && D.t > 12 && !W.run && ready && quiet() && left() > 14 && NXT.kind === HELD && check(NXT)) { cutTo(NXT, 'breath'); return; }
+    /* at a run, her side too (Jessie's sheet, 27 Dec: at a run only the shot behind her was used): after five seconds behind her, a side shot that
+       holds two and a half seconds at her pace; at the end of its track back behind her (above). Not the front: at 4 to 6 m/s she ran into that lens in
+       two seconds and her face filled the picture (home, 28 Dec). Not on the chase: Aulinai stays in the picture */
+    if (W.run && CUR.kind === BEHIND && D.t > 5 && !plan.one && !plan.chase && left() / W.pace > 5 && quiet()) { const R = ride(BESIDE, 2.5); if (R && differs(P.x, P.z, R.x, R.z, R.fov)) { cutTo(R, 'run'); return; } }
     if (!due || D.t < 5 || !quiet() || left() < 10 && !(plan.loop && CUR.kind !== BEHIND)) return;
     if (c[1] === EYES) { D.cue = next; cutTo(eyes(), 'cue'); return; }
     if (c[1] === CUR.kind && rig(CUR.kind)) { D.cue = next; return; }
@@ -473,7 +480,7 @@ HH.shots16 = (() => {
     const g = groupOf(CUR.kind, CUR.side), R = RIG[CUR.kind];
     if (R) {
       const d = W.run ? R.run : R.d, o = Z[PATH] + Z[ORB], h = Z[HIGH], near = CUR.kind === BEHIND || CUR.kind === CLOSE, q = near ? .35 : .7, now = boom(P.x, P.y, P.z, o, d, h), soon = boom(P.x + P.vx * q, P.y, P.z + P.vz * q, o, d, h), m = min(now, soon);
-      D.k = max(near ? min(1.05, now) : 0, m) / d; if (now < d - .05 && now * 1.02 < Z[DIST] * Z[BOOM]) D.k = min(D.k, (now - .06) / d);
+      D.bNow = now; D.k = max(near ? min(1.05, now) : 0, m) / d; if (now < d - .05 && now * 1.02 < Z[DIST] * Z[BOOM]) D.k = min(D.k, (now - .06) / d);
       if (CUR.kind !== CLOSE && m < d * .78 && D.away < .9) aroundHer(R, d, m, g);
       const is = near && D.t > 1 ? min(now, Z[DIST] * Z[BOOM] + .12) : now; D.tight = near ? is < 1 ? D.tight + (now < 1 ? .3 : .06) : now < 1.25 ? D.tight + .1 : 0 : m < (D.t < 5 ? 1.55 : 2) ? D.tight + .06 : max(0, D.tight - .06);   // from the side or from in front it may come a step nearer; crowded for good, it leaves (a shot of under a second was a flash)
       if (now > 1.5 && Z[DIST] * Z[BOOM] > 1.3 && (coll(SHOT.x, SHOT.y - .16, SHOT.z, .16, .32) || typeof camSolid106 === 'function' && camSolid106(SHOT.x, SHOT.y, SHOT.z, .16))) D.k = min(D.k, Z[BOOM] * .86);   // walls, rock, turf: a whole crown is no wall, room() knows its leaves (under a tree the lens crept into her back)
@@ -566,7 +573,7 @@ HH.shots16 = (() => {
         if (!rig(CUR.kind)) swing(PATH, pathYaw(), 3.4, 1.15, dt);
         if (MIX.dir >= 0 && !still(plan, dt)) direct(dt);
         D.sweep += dt; if (D.sweep >= .1) { D.sweep = 0; if (CUR.kind) sweep(); }
-        if (CUR.kind && D.tight > (plan.one || left() < 10 || D.away > .5 ? .35 : .15)) cutTo(CUR.kind !== BEHIND && ride(BEHIND, 1.5) || eyes(), 'tight');
+        if (CUR.kind && D.tight > (plan.one || left() < 10 || D.away > .5 ? .35 : .15) && !(CUR.kind === BEHIND && D.tight < 1.5 && D.bNow >= .75 && opensAhead())) cutTo(CUR.kind !== BEHIND && ride(BEHIND, 1.5) || eyes(), 'tight');
       }
       if (CUR.kind) operate(dt);
       if (blend(dt, L, a)) { act.camera = SHOT; M.live = true; M.eyes = ''; MIX.seen = true; return; }

@@ -24,9 +24,11 @@ vec3 jointAt(float id){${tex ? 'return texture2D(uBoneTex,vec2(.875,(floor(id+.5
 float legCos(vec3 H,vec3 K){vec3 d=H-K;return d.y/max(length(d),.001);}
 /* how far along f the leg stands out past this point of the cloth, at the cloth's own height */
 float legOut(vec3 q,vec3 L,float r,vec2 f){vec2 d=L.xz-q.xz;float e=abs(d.x*f.y-d.y*f.x);return dot(d,f)+(e<r?sqrt(r*r-e*e):(r-e)*1.25);}
+/* the same for a foot, which is wider across than the gap between two columns of the cloth: flat for w each side of its middle */
+float footOut(vec3 q,vec3 L,float r,vec2 f,float w){vec2 d=L.xz-q.xz;float e=max(0.,abs(d.x*f.y-d.y*f.x)-w);return dot(d,f)+(e<r?sqrt(r*r-e*e):(r-e)*1.25);}
 /* cloth of length h from the waist, pulled tight to a point E out and D down, and hanging straight from there: how far out, how far down */
 vec2 hold16(float h,float E,float D){if(E<=0.)return vec2(0.,h);float L=max(length(vec2(E,D)),.04);return h<L?vec2(E,D)*(h/L):vec2(E-(h-L)*.16,D+(h-L)*.985);}
-vec2 legHold(vec2 best,vec3 q,float wy,vec3 H,vec3 K,vec3 A,vec2 f,float sc,float gap){
+vec2 legHold(vec2 best,vec3 q,float wy,vec3 H,vec3 K,vec3 A,vec2 f,float sc,float gap,vec2 fw){
   vec4 R=uLegR*sc+gap;float c=clamp(legCos(H,K),0.,1.),h=max(wy-q.y,.02*sc),u=clamp((H.y-q.y)/max(H.y-K.y,.02),0.,1.),v=clamp((K.y-q.y)/max(K.y-A.y,.02),0.,1.);
   /* the leg at the cloth's own height */
   float t=q.y>K.y?legOut(q,mix(H,K,u),u<.5?mix(uLegH.w*sc+gap,R.x,u*2.):mix(R.x,R.y,u*2.-1.),f):legOut(q,mix(K,A,v),mix(mix(R.y,R.z,min(v*3.,1.)),R.w,max(0.,v*1.5-.5)),f);
@@ -34,12 +36,17 @@ vec2 legHold(vec2 best,vec3 q,float wy,vec3 H,vec3 K,vec3 A,vec2 f,float sc,floa
   /* pulled over the knee, and over the heel behind */
   vec2 g=hold16(h,legOut(q,K,R.y,f),wy-K.y-(R.y+.02*sc)*(1.-c));if(g.x>best.x)best=g;
   g=hold16(h,legOut(q,A,R.w+.045*sc*(1.-clamp(legCos(K,A),0.,1.)),f),wy-A.y);if(g.x>best.x)best=g;
+  /* the foot (28 Dec): the heel stands 5.5 cm behind the ankle and the toes 12 cm before it, square to the shin, flat across (footOut), so a heel kicked up in a run lifts the back
+     of a long hem and a foot swung forward the front, instead of coming through it */
+  vec3 s=normalize(A-K),F3=vec3(fw.x,0.,fw.y),ft=F3*(-s.y)+vec3(0.,dot(s,F3),0.);
+  vec3 P3=A-ft*(.055*sc)+s*(.04*sc);g=hold16(h,footOut(q,P3,.04*sc+gap,f,.04*sc),wy-P3.y);if(g.x>best.x)best=g;
+  P3=A+ft*(.12*sc)+s*(.05*sc);g=hold16(h,footOut(q,P3,.042*sc+gap,f,.04*sc),wy-P3.y);if(g.x>best.x)best=g;
   return best;}
 `;
   const BEFORE = A0 + 'float cl16=aB-floor(aB+.02),hang16=0.;if(bn<.5&&cl16>.012&&uLegR.x>0.)hang16=smoothstep(.55,.8,normalize(M1[1].xyz).y);';   /* only while the hips are upright: lying down keeps the old hold */
   const AFTER = A1 + 'if(hang16>0.){float sc=length(M1[0].xyz),fs=aPos.z<uLegH.z?-1.:1.,wy=M1[3].y+.09*sc;vec2 f=normalize(M1[2].xz)*fs,o=vec2(aPos.x/uLegH.x,(aPos.z-uLegH.z)/uLegH.y);' +
     'float gap=(.008+clamp(length(o)-1.,0.,.5)*.05)*sc;vec2 h16=vec2(0.,max(wy-wp.y,0.));' +
-    'h16=legHold(h16,wp.xyz,wy,jointAt(7.),jointAt(8.),jointAt(22.),f,sc,gap);h16=legHold(h16,wp.xyz,wy,jointAt(9.),jointAt(10.),jointAt(24.),f,sc,gap);' +
+    'vec2 fw16=-normalize(M1[2].xz);h16=legHold(h16,wp.xyz,wy,jointAt(7.),jointAt(8.),jointAt(22.),f,sc,gap,fw16);h16=legHold(h16,wp.xyz,wy,jointAt(9.),jointAt(10.),jointAt(24.),f,sc,gap,fw16);' +
     'float k=hang16*smoothstep(-.03,.03,-aPos.y);if(h16.x>0.){wp.xz+=f*h16.x*k;wp.y+=(wy-h16.y-wp.y)*k;push16=h16.x*k/max(sc,.001);}}';
 
   function patch(vs) {
@@ -83,8 +90,35 @@ vec2 legHold(vec2 best,vec3 q,float wy,vec3 H,vec3 K,vec3 A,vec2 f,float sc,floa
       try { const u = pr && pr.u; if (!u || !u.uLegR) return r; const D = D16, on = API.on && D && D.thigh && !ride ? 1 : 0; if (pr.cl16 === D && pr.cl16on === on) return r; pr.cl16 = D; pr.cl16on = on;
         if (!on) { gl.uniform4f(u.uLegR, 0, 0, 0, 0); return r; }
         const K = D.H / 1.75, R = D.legR16; if (R) gl.uniform4f(u.uLegR, R[0], R[1], R[2], R[3]); else gl.uniform4f(u.uLegR, .088 * K, .066 * K, .068 * K, .05 * K);
-        gl.uniform4f(u.uLegH, max(.05, D.hipH || .19 * K), max(.05, (D.waD || .13 * K) * 1.1), 0, R ? R[4] : .1 * K); } catch (err) { API.err = String(err); }
+        gl.uniform4f(u.uLegH, max(.05, D.hipH || .19 * K), max(.05, (D.waM16 || D.waD || .13 * K) * 1.1), D.waZ16 || 0, R ? R[4] : .1 * K); } catch (err) { API.err = String(err); }
       return r; }; }
+  /* The waist from the front and from the back. Jessie's sheet of 25 Dec showed an old man whose tunic "sits out like a shelf"
+     behind. The girths taken on the made body (011) keep the point furthest from the middle of the body, front or back, and every
+     tube round the waist used it on both sides, so a man with a belly got a back as deep as his belly and his tunic stood out
+     behind him by a hand's breadth. A belly is in front: here the front and the back are measured apart once per person, the front
+     stays where it is, and the back of the lower torso, the pelvis, belts, sashes and skirts comes in to the real back. */
+  API.waist = true; const WAIST = new Map(); let inBuild = 0, curD = null;
+  { const old = bodyDims; bodyDims = function (d, age) {
+      const D = old.apply(this, arguments);
+      try { if (D && d && d.uid && D.mbS && D.waD > 0) { const key = d.uid + ':' + d._v + ':' + ageBucket(age); let w = WAIST.get(key);
+          if (!w) { w = { m: 1, z: 0 }; const S = mhbShape(d, age);
+            if (S && S.J && S.P && MB && MB.gc) { const J = S.J, P = S.P, g = MB.gc, zc = (J.shL[2] + J.hpL[2]) / 2, hy = J.hpL[1]; let f = 0, b = 0;
+              for (let i = 0; i < MB.n; i++) { const k = g[i]; if (k !== 0 && k !== 1 && k !== 7) continue; const y = P[i * 3 + 1]; if (y < hy - .3 || y > hy + .8) continue; const z = P[i * 3 + 2] - zc; if (z > f) f = z; if (-z > b) b = -z; }
+              if (f > b * 1.04 && b > 0) w = { m: (f + b) / (2 * f), z: (b - f) / (2 * f), f, b }; }
+            WAIST.set(key, w); if (WAIST.size > 400) WAIST.delete(WAIST.keys().next().value); }
+          if (w.z) { D.waM16 = D.waD * w.m; D.waZ16 = D.waD * w.z; } }
+        if (inBuild && !curD) curD = D; } catch (err) { API.err = String(err); }
+      return D; }; }
+  { const old = buildHuman; buildHuman = function () { inBuild++; const was = curD; curD = null; try { return old.apply(this, arguments); } finally { inBuild--; curD = was; } }; }
+  /* each ring that goes round the waist: the same front, a back that comes in. Rings well above the waist (the chest) are left alone */
+  { const old = hTube, NR = [];
+    hTube = function (M, b, rings, colFn, o) {
+      const D = HFX && HFX.D || curD;
+      if (!API.waist || !D || !D.waZ16 || (b !== 0 && b !== 1) || !rings || !rings.length) return old.apply(this, arguments);
+      const dz = D.waZ16, dr = D.waD - D.waM16, top = (D.torso || .5) * .5; NR.length = 0;
+      for (let i = 0; i < rings.length; i++) { const r = rings[i]; let w = b === 0 ? 1 : max(0, 1 - max(0, r.y) / top); w *= min(1, max(0, (r.rz / D.waD - .45) / .45));
+        NR.push(w > .001 ? Object.assign({}, r, { rz: max(r.rz * .5, r.rz - dr * w), cz: (r.cz || 0) + dz * w }) : r); }
+      return old.call(this, M, b, NR.slice(), colFn, o); }; }
   try { if (QA102) window.LEGCLOTH16 = API; } catch (_) {}
   return API;
 })();

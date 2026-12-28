@@ -26,6 +26,7 @@
 | [docs/CONTROLLER.md](../../CONTROLLER.md) | 11799 |
 | [docs/COOKING.md](../../COOKING.md) | 9348 |
 | [docs/CRAFTING.md](../../CRAFTING.md) | 15764 |
+| [docs/DAYLIGHT-51.md](../../DAYLIGHT-51.md) | 4913 |
 | [docs/DEV-TOOLS.md](../../DEV-TOOLS.md) | 4591 |
 | [docs/DIEGOS-HAND.md](../../DIEGOS-HAND.md) | 3376 |
 | [docs/EAT16-VOICE-LINES.md](../../EAT16-VOICE-LINES.md) | 8380 |
@@ -33,8 +34,9 @@
 | [docs/FIRE.md](../../FIRE.md) | 16040 |
 | [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 17170 |
+| [docs/FOLLOWING-HER.md](../../FOLLOWING-HER.md) | 3445 |
 | [docs/HAIR-AND-LOSS.md](../../HAIR-AND-LOSS.md) | 7774 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 200108 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 201668 |
 | [docs/HANDS.md](../../HANDS.md) | 8258 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 8964 |
@@ -46,7 +48,7 @@
 | [docs/LANDING-CRAWL.md](../../LANDING-CRAWL.md) | 33271 |
 | [docs/LANGUAGE-CHECKERS.md](../../LANGUAGE-CHECKERS.md) | 11548 |
 | [docs/LEADS-LOOK.md](../../LEADS-LOOK.md) | 11712 |
-| [docs/LIGHT-IN-SHADE.md](../../LIGHT-IN-SHADE.md) | 21095 |
+| [docs/LIGHT-IN-SHADE.md](../../LIGHT-IN-SHADE.md) | 22133 |
 | [docs/LIGHT.md](../../LIGHT.md) | 14930 |
 | [docs/LISUNA-BODY-MEMORY.md](../../LISUNA-BODY-MEMORY.md) | 11046 |
 | [docs/LISUNA-BODY.md](../../LISUNA-BODY.md) | 6518 |
@@ -61,10 +63,12 @@
 | [docs/LISUNA.md](../../LISUNA.md) | 11958 |
 | [docs/MATEO.md](../../MATEO.md) | 39726 |
 | [docs/MISSION-CRAFT.md](../../MISSION-CRAFT.md) | 5649 |
-| [docs/MOVEMENT-HANDOFF.md](../../MOVEMENT-HANDOFF.md) | 27035 |
-| [docs/MOVEMENT.md](../../MOVEMENT.md) | 12685 |
+| [docs/MOVEMENT-HANDOFF.md](../../MOVEMENT-HANDOFF.md) | 32230 |
+| [docs/MOVEMENT.md](../../MOVEMENT.md) | 13619 |
+| [docs/MOVIE-MODE.md](../../MOVIE-MODE.md) | 13177 |
 | [docs/NIGHT-EYES.md](../../NIGHT-EYES.md) | 8494 |
 | [docs/NIGHT-SCORE.md](../../NIGHT-SCORE.md) | 11261 |
+| [docs/OPEN-AIR-SOUND.md](../../OPEN-AIR-SOUND.md) | 4159 |
 | [docs/PALE-BITE.md](../../PALE-BITE.md) | 16585 |
 | [docs/PALE-CHILDREN.md](../../PALE-CHILDREN.md) | 3969 |
 | [docs/PALE-FACES.md](../../PALE-FACES.md) | 6307 |
@@ -94,4 +98,4 @@
 | [docs/WOUNDS.md](../../WOUNDS.md) | 14867 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 28200 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 33617 |

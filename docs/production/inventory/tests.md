@@ -95,8 +95,8 @@
 | [tests/landing-crawl.cjs](../../../tests/landing-crawl.cjs) | 19327 |
 | [tests/landing-shot.cjs](../../../tests/landing-shot.cjs) | 1231 |
 | [tests/landing-ways.cjs](../../../tests/landing-ways.cjs) | 24539 |
-| [tests/last-line-parts.cjs](../../../tests/last-line-parts.cjs) | 17833 |
-| [tests/last-line.cjs](../../../tests/last-line.cjs) | 7646 |
+| [tests/last-line-parts.cjs](../../../tests/last-line-parts.cjs) | 28176 |
+| [tests/last-line.cjs](../../../tests/last-line.cjs) | 7857 |
 | [tests/lens-plants.cjs](../../../tests/lens-plants.cjs) | 2316 |
 | [tests/light-in-shade.cjs](../../../tests/light-in-shade.cjs) | 5696 |
 | [tests/lisuna-audio.cjs](../../../tests/lisuna-audio.cjs) | 1965 |
@@ -181,6 +181,7 @@
 | [tests/story-replay.cjs](../../../tests/story-replay.cjs) | 13008 |
 | [tests/story-start.cjs](../../../tests/story-start.cjs) | 7470 |
 | [tests/story.cjs](../../../tests/story.cjs) | 11784 |
+| [tests/straight-fists.cjs](../../../tests/straight-fists.cjs) | 17371 |
 | [tests/strays-closeup.cjs](../../../tests/strays-closeup.cjs) | 2120 |
 | [tests/stride.cjs](../../../tests/stride.cjs) | 20181 |
 | [tests/strike-pad.cjs](../../../tests/strike-pad.cjs) | 1341 |

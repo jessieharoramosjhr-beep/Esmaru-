@@ -208,3 +208,9 @@ The live tool placed Mateo, Lisuna and Mira Vale in the same frame. They use the
 **2026-12-28 06:15 UTC** · gameplay/light-53 from a33e314 · Build, shader and group shots done. Mesa run after a SwiftShader timeout. Passed skin, fire, fog, sun, eye, story, eagle-eye, smooth-frame. Unsuccessful shade, lisuna-night, night-eyes. Running dragon-tree since 06:12:31 UTC. Next, review and document results.
 
 **2026-12-28 06:17 UTC** · gameplay/light-53 from 57bc0b9 · Dragon-tree passed with 7 near draws and no page errors. Optimized shade retry running. Main at 70118c5 carries only the initial claim. Next reconcile its latest briefs and tracker on the work branch.
+
+### Integration and controller evidence
+
+Merged main at 70118c5 into the work branch. Its only LIGHT change was the claim. The two lighting sources were unchanged on main. Rebuilt the bundle from 339 source files and put the LIGHT pages in front of the latest shared briefs. Kept main's newer general QA files where both branches had changed them. [Story, Eagle Eye and Smooth Frame evidence from this run](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/a33e314/qa) is available in the earlier checkpoint. The controller suite ran on seed 905357006 on the pre-merge branch, with Mesa llvmpipe and a virtual pad. The shared test launcher skipped menu background drawing until play. This is a software renderer, so the frame test cannot establish phone performance.
+
+**2026-12-28 06:20 UTC** · gameplay/light-53 from eb54063 · Merged 70118c5 on work branch only, retained shared QA, reapplied brief pages and rebuilt. Bundle syntax passes. Optimized shade timing still running on the pre-merge build, then check merged shaders.

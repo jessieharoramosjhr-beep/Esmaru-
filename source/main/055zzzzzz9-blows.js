@@ -18,7 +18,11 @@
   /* channels. Lengths are metres on a body of 1.75 m: x right, y up from the ground, z forward is minus. h = striking hand of the right side, g = left hand;
      e? and f? = where that elbow points. fs = how far the front foot steps in, hl/hr = heel lift, yl/yr = the foot turning on its ball */
   const CH = ['y', 'py', 'ty', 'tp', 'tr', 'sx', 'sz', 'hx', 'hy', 'hz', 'ex', 'ey', 'ez', 'gx', 'gy', 'gz', 'fx', 'fy', 'fz', 'fs', 'hl', 'hr', 'yl', 'yr', 'hp', 'pp'], NC = CH.length, I = {}; CH.forEach((c, i) => I[c] = i);
-  const GUARD = { y: -.075, py: -.42, ty: -.12, tp: -.16, tr: 0, sx: 0, sz: 0, hx: .11, hy: 1.20, hz: -.29, ex: .45, ey: -1, ez: .25, gx: -.14, gy: 1.22, gz: -.46, fx: -.5, fy: -1, fz: .2, fs: 0, hl: 0, hr: .16, yl: 0, yr: 0, hp: .05, pp: -.04 };
+  /* the guard of their time (28 Dec, work sheet 50). It was a boxer's: a crouch, turned side on, fists at the chin, on the ball of the back foot. Nobody stood
+     like that before gloved boxing (docs/research/movement/fists-of-their-time.md): a man who means to hit stands up, knees soft, a little forward, both
+     hands out in front at the chest, the front one ready to shove or take hold. Was: y -.075, py -.42, ty -.12, tp -.16, hands .11/1.20/-.29 and
+     -.14/1.22/-.46, back heel .16, head .05 */
+  const GUARD = { y: -.035, py: -.30, ty: -.08, tp: -.09, tr: 0, sx: 0, sz: 0, hx: .13, hy: 1.14, hz: -.35, ex: .45, ey: -1, ez: .25, gx: -.15, gy: 1.17, gz: -.48, fx: -.5, fy: -1, fz: .2, fs: 0, hl: 0, hr: .06, yl: 0, yr: 0, hp: 0, pp: -.04 };
   const G0 = Float64Array.from(CH, c => GUARD[c]);
   /* a smooth curve through the keys that never overshoots and does not stop at each one (Fritsch and Carlson 1980) */
   function curve(K) { const n = K.length, t = K.map(k => k[0]), v = K.map(k => k[1]), d = [], m = new Array(n).fill(0); for (let i = 0; i < n - 1; i++) d.push((v[i + 1] - v[i]) / (t[i + 1] - t[i]));
@@ -31,11 +35,11 @@
     B[name] = { S, E, c }; }
   /* STRAIGHT, back hand (Jessie's clip A 7.5, 8.0; B 22.3): the long lunging one */
   blow('cross', .115, .36, { py: [[-.115, -.66], [-.06, -.30], [-.01, .28], [.05, .40], [.12, .30]], ty: [[-.115, -.22], [-.085, -.30], [-.03, .16], [.005, .42], [.06, .50], [.13, .30]], tp: [[-.115, -.10], [0, -.30], [.06, -.34], [.16, -.26]], sz: [[-.115, .05], [-.05, -.02], [0, -.17], [.05, -.21], [.18, -.12]], y: [[-.115, -.10], [0, -.12], [.06, -.135], [.2, -.1]],
-    h: [[-.115, .17, 1.34, -.14], [-.078, .17, 1.37, -.17], [-.03, .10, 1.45, -.50], [0, .03, 1.47, -.79], [.026, .0, 1.46, -.93], [.065, .02, 1.43, -.84], [.15, .10, 1.36, -.46]], e: [[-.115, .5, -1, .3], [-.03, .8, -.7, .1], [0, .9, -.55, 0], [.08, .6, -.9, .1]],
+    h: [[-.115, .17, 1.34, -.14], [-.078, .17, 1.37, -.17], [-.03, .10, 1.45, -.50], [0, .03, 1.47, -.79], [.026, .0, 1.46, -.93], [.065, .02, 1.43, -.84], [.15, .10, 1.36, -.46]], e: [[-.115, .5, -1, .3], [-.03, .6, -.8, .1], [0, .55, -.85, 0], [.08, .5, -.9, .1]],   /* 28 Dec: the elbow under the arm as it lands, not flung out (was .9 -.55 0) */
     g: [[-.115, -.14, 1.34, -.46], [0, -.12, 1.37, -.30], [.08, -.12, 1.37, -.28], [.2, -.14, 1.34, -.38]], fs: [[-.115, 0], [-.10, .04], [-.02, .24], [.10, .24], [.26, 0]], hr: [[-.115, .16], [-.02, .62], [.06, .72], [.2, .3]], yr: [[-.115, 0], [-.01, .5], [.08, .55], [.24, 0]] });
   /* JAB, front hand: snaps out and back, a short step */
   blow('jab', .095, .27, { py: [[-.095, -.38], [-.01, -.56], [.05, -.58]], ty: [[-.095, -.06], [-.06, -.04], [0, -.36], [.03, -.38], [.1, -.22]], tp: [[-.095, -.15], [0, -.23], [.1, -.19]], sz: [[-.095, .015], [0, -.10], [.05, -.11]],
-    g: [[-.095, -.15, 1.34, -.40], [-.068, -.15, 1.35, -.41], [-.025, -.09, 1.43, -.64], [0, -.03, 1.47, -.84], [.02, -.02, 1.47, -.945], [.05, -.04, 1.44, -.84], [.12, -.12, 1.36, -.54]], f: [[-.095, -.45, -1, .2], [0, -.9, -.6, 0], [.08, -.6, -1, .1]],
+    g: [[-.095, -.15, 1.34, -.40], [-.068, -.15, 1.35, -.41], [-.025, -.09, 1.43, -.64], [0, -.03, 1.47, -.84], [.02, -.02, 1.47, -.945], [.05, -.04, 1.44, -.84], [.12, -.12, 1.36, -.54]], f: [[-.095, -.45, -1, .2], [0, -.55, -.85, 0], [.08, -.5, -1, .1]],
     h: [[-.095, .11, 1.33, -.25], [0, .10, 1.38, -.25], [.1, .10, 1.36, -.25]], fs: [[-.095, 0], [-.085, .02], [-.015, .14], [.08, .14], [.22, 0]], hr: [[-.095, .2], [0, .5], [.08, .42]] });
   /* HOOK, back hand (A 1.4): round and flat with the elbow up behind the fist, carried on across by its own weight */
   const HK = { h: [[-.13, .42, 1.34, -.04], [-.095, .46, 1.38, -.08], [-.045, .46, 1.45, -.36], [0, .11, 1.46, -.62], [.028, -.12, 1.44, -.63], [.075, -.29, 1.36, -.48], [.17, -.12, 1.28, -.33]], e: [[-.13, .8, -.7, .7], [-.05, 1, -.05, .5], [0, 1, .12, .25], [.05, .8, .05, .1], [.17, .6, -.8, .2]] };
@@ -58,9 +62,13 @@
   blow('uppercutL', .13, .36, { ...left(UP16), ...UT, py: [[-.13, -.16], [-.06, -.42], [0, -.80], [.07, -.88]], ty: [[-.13, .20], [-.09, .24], [0, -.28], [.07, -.36]], sz: [[-.13, -.04], [0, -.09], [.06, -.10]], sx: [[-.13, -.06], [.05, .02]], h: [[-.13, .12, 1.34, -.27], [0, .12, 1.38, -.25]], hl: [[-.13, 0], [0, .4], [.1, .4], [.24, 0]], yl: [[-.13, 0], [0, -.5], [.1, -.55], [.28, 0]] });
   /* TO THE BODY (A 9.9): goes down with the knees, the head off the line, the fist under the elbow */
   const BD = { y: [[-.125, -.20], [0, -.25], [.07, -.25], [.2, -.15]], tp: [[-.125, -.30], [0, -.42], [.08, -.45], [.2, -.28]] };
-  const BH = { h: [[-.125, .24, 1.05, -.12], [-.085, .24, 1.05, -.16], [-.03, .16, 1.07, -.52], [0, .06, 1.08, -.80], [.028, .03, 1.08, -.90], [.07, .05, 1.08, -.80], [.17, .12, 1.18, -.42]], e: [[-.125, .6, -.6, .8], [0, .9, -.4, 0], [.1, .6, -.9, .1]] };
+  const BH = { h: [[-.125, .24, 1.05, -.12], [-.085, .24, 1.05, -.16], [-.03, .16, 1.07, -.52], [0, .06, 1.08, -.80], [.028, .03, 1.08, -.90], [.07, .05, 1.08, -.80], [.17, .12, 1.18, -.42]], e: [[-.125, .6, -.6, .8], [0, .55, -.8, 0], [.1, .5, -.9, .1]] };
   blow('body', .125, .40, { ...BH, ...BD, py: [[-.125, -.68], [-.06, -.32], [0, .30], [.06, .40]], ty: [[-.125, -.24], [-.09, -.30], [0, .40], [.06, .48]], tr: [[-.125, 0], [0, .20], [.1, .18]], sx: [[-.125, 0], [0, -.09], [.12, -.07]], sz: [[-.125, .04], [0, -.15], [.06, -.18]], g: [[-.125, -.14, 1.30, -.42], [0, -.13, 1.28, -.28]], fs: [[-.125, 0], [-.11, .04], [-.02, .22], [.12, .22], [.3, 0]], hr: [[-.125, .2], [0, .8], [.1, .85]], yr: [[-.125, 0], [0, .5], [.1, .5]] });
   blow('bodyL', .12, .36, { ...left(BH), ...BD, py: [[-.12, -.24], [0, -.76], [.06, -.82]], ty: [[-.12, .14], [-.08, .16], [0, -.36], [.06, -.42]], tr: [[-.12, 0], [0, -.2], [.1, -.17]], sx: [[-.12, -.03], [0, .07], [.12, .05]], sz: [[-.12, 0], [0, -.13], [.06, -.15]], h: [[-.12, .12, 1.3, -.27], [0, .12, 1.3, -.25]], fs: [[-.12, 0], [-.10, .03], [-.02, .18], [.1, .18], [.28, 0]], hr: [[-.12, .2], [0, .55], [.1, .5]] });
+  /* of their time (28 Dec, work sheet 50): a step into the blow two thirds as long, and less drive off the ball of the back foot. Untrained people hit with
+     the shoulder and the trunk more than with the legs (Dinu 2020): the trunk and the shoulder still go with the arm as written. */
+  const soften = (ch, k) => { const i = I[ch], g = GUARD[ch]; for (const n in B) { const c = B[n].c[i]; if (!c) continue; for (let j = 0; j < c.n; j++) { c.v[j] = g + (c.v[j] - g) * k; c.m[j] *= k; } } };
+  soften('fs', .65); soften('hr', .72); soften('hl', .72);
   M.blows = B;
   /* THE KNIFE. Jessie's clip (040, "2. the knife"): the left hand takes them, three short thrusts from the hip, and out. Written in seconds from the grab;
      the wounds are at .465, .73 and .99 (OL119_STAB). The blade goes in with the hips and the back foot behind it, deepest just after the wound opens,
@@ -91,7 +99,7 @@
     h: [[0, .22, .84, -.05], [.17, .24, 1.05, -.26], [.32, .18, 1.12, -.34], [.5, .14, 1.02, -.28], [.66, .12, 1.0, -.24], [1.1, .08, 1.0, -.20], [1.38, .08, .98, -.18], [1.55, .16, .84, -.16]], e: [[0, .5, -.6, .6], [.3, .9, -.5, .2], [1.1, .95, -.2, .3], [1.55, .8, -.2, .6]], hl: [[0, 0], [.9, .15], [1.2, .55], [1.45, .95], [1.55, 1.0]], hr: [[0, 0], [.95, .15], [1.25, .6], [1.45, .95], [1.55, 1.0]], fs: [[0, 0], [1.55, 0]] });
   /* for other work done on the knees (055zzzzzz9b): clips of their own in the same channels, hands in absolute places, feet on spots of their own */
   M.long = long; M.LONG = LONG; const FEET = M.feet = {};
-  M.play = (A, o, dn, D, name, t, w, soft) => { const q = of(dn); if (!A.blow16) begin(q); A._an119w = 1; q.w = w; q.legs = 1; q.arms = 1; q.soft = soft || .14; long1(q, name, t); trunk(A, q, D, w); A.blow16 = q; if (o) { o._ly = 0; o._ry = 0; } M.stats.posed++; return q; };
+  M.play = (A, o, dn, D, name, t, w, soft) => { const q = of(dn); if (!A.blow16) begin(q); A._an119w = 1; q.feetOnly = 0; q.w = w; q.legs = 1; q.arms = 1; q.soft = soft || .14; long1(q, name, t); trunk(A, q, D, w); A.blow16 = q; if (o) { o._ly = 0; o._ry = 0; } M.stats.posed++; return q; };
   const STAB = { stab: 1, stabFront: 1 }, HURT = { stabbedBack: 1, stabbedFront: 1 };
   /* where the held one is: shoulders and head as last drawn, in the world */
   const HELD = { t: -9, l: new Float64Array(3), r: new Float64Array(3) }, dagger = () => { const X = CB.ex; return X && X.ol119 ? X : null; };
@@ -109,20 +117,35 @@
     const F = o && o.fight; TM.wind = F && F.att && WINDS[F.att] || .5; TM.t = k < 1 ? (k - 1) * TM.wind : (k - 1) / .6 * max(.36, b.E); }
   function step(q, name, tau, wind) { const b = B[name], X = q.X, S = min(b.S, wind * .88), room = wind - S; if (q.name !== name || tau < q.last - .02) { q.from.set(X); q.name = name; q.last = tau; } q.last = max(q.last, tau);
     const far = clamp(room / .13, .22, 1), u = ss(0, min(room, .24), tau + wind), more = room > .24 ? ss(0, 1, (tau + wind - .24) / (room - .24)) : 1, T = tau < 0 ? tau * b.S / S : tau, out = 1 - ss(-b.S, -b.S * .25, T);
-    for (let i = 0; i < NC; i++) { const c = b.c[i], g = G0[i]; if (!c) { X[i] = q.from[i] + (g - q.from[i]) * ss(-wind, min(0, -wind + .2), tau); continue; } const coil = c.v[0], start = g + (coil - g) * far; if (T <= -b.S) X[i] = q.from[i] + (start - q.from[i]) * u * (.86 + .14 * more); else X[i] = at(c, T) + (start - coil) * out; } }
+    q.T = T; q.S = b.S; for (let i = 0; i < NC; i++) { const c = b.c[i], g = G0[i]; if (!c) { X[i] = q.from[i] + (g - q.from[i]) * ss(-wind, min(0, -wind + .2), tau); continue; } const coil = c.v[0], start = g + (coil - g) * far; if (T <= -b.S) X[i] = q.from[i] + (start - q.from[i]) * u * (.86 + .14 * more); else X[i] = at(c, T) + (start - coil) * out; } }
   function rest(q) { q.name = ''; q.last = 1e9; const k = 1 - exp(-q.dt * 13); for (let i = 0; i < NC; i++) q.X[i] += (G0[i] - q.X[i]) * k; }
-  function trunk(A, q, D, w) { const X = q.X, K = D && D.H ? D.H / 1.75 : 1, m = (a, b) => a + (b - a) * w; A.P0[0] += X[0] * K * w; A.P0[1] = m(A.P0[1], X[I.pp]); A.P0[2] = m(A.P0[2], X[1]); A.P0[3] = m(A.P0[3], 0); A.T1[0] = m(A.T1[0], X[3]); A.T1[1] = m(A.T1[1], X[2]); A.T1[2] = m(A.T1[2], X[4]);
+  /* stood up (28 Dec): under this guard lay the first fight pose (006, "a bladed boxing guard with fists at the chin", after Red Dead), its hips 7 cm down
+     and bobbing; with this guard's own 3.5 cm and the feet apart everybody stood 15 cm low, knees out. The hips go back to 2 cm under standing height
+     first; each blow's own dip is measured from there. */
+  function trunk(A, q, D, w) { const X = q.X, K = D && D.H ? D.H / 1.75 : 1, m = (a, b) => a + (b - a) * w; if (D && D.legLen && !LONG[q.name] && !HURT[q.name] && !STAB[q.name]) { const top = D.legLen - .02 * K; if (A.P0[0] < top) A.P0[0] += (top - A.P0[0]) * w; } A.P0[0] += X[0] * K * w; A.P0[1] = m(A.P0[1], X[I.pp]); A.P0[2] = m(A.P0[2], X[1]); A.P0[3] = m(A.P0[3], 0); A.T1[0] = m(A.T1[0], X[3]); A.T1[1] = m(A.T1[1], X[2]); A.T1[2] = m(A.T1[2], X[4]);
     /* the eyes stay on the other one: the neck takes back what hips and chest turned, as far as a neck goes */
     A.H1[0] = m(A.H1[0], clamp(-(X[3] + X[I.pp]) * .72 + X[I.hp] - .06, -.6, .7)); A.H1[1] = m(A.H1[1], clamp(-(X[1] + X[2]) * .94, -1.15, 1.15)); A.H1[2] = m(A.H1[2], clamp(-X[4] * .7, -.4, .4)); }
   const LEFT = { hook: 'hookL', haymaker: 'haymakerL', uppercut: 'uppercutL', body: 'bodyL' };
+  /* getting out of the way, as anybody would (28 Dec, work sheet 50). The dodge was a boxer's slip: down low and off the line, the hips and the chest rolling to
+     one side, while the body was carried sideways at two metres a second over feet that did not step. Jessie: "they look they are dancing sensually". Slipping a
+     punch is a trained boxer's art; somebody of 1490 pulls the head and chest back and away and steps out of reach [G] (fists-of-their-time.md). The guard holds
+     the hands and the feet, which step under the body as it goes; the chest leans back and turns away, the knees give a little. */
+  const lean = (A, D, k, sd, w) => { const s = sin(3.14159 * clamp(k, 0, 1)) * w, K = D && D.H ? D.H / 1.75 : 1; A.T1[0] += .2 * s; A.H1[0] += .05 * s; A.T1[1] += .2 * sd * s; A.H1[1] -= .1 * sd * s; A.P0[0] -= .02 * K * s; };
+  { const old = an119Apply; an119Apply = function (A, o, name, k, w, dn, D, mirror) { if (!M.on || !A || name !== 'slip') return old.apply(this, arguments); const r = an119Apply.call(this, A, o, 'guard', 0, w, dn, D, false, 'all'); try { lean(A, D, k, mirror ? -1 : 1, w); } catch (e) { M.err = 'lean ' + e.message; } return r; }; }
   { const old = an119Apply; an119Apply = function (A, o, name, k, w, dn, D, mirror, parts) {
       const kn = o && dagger() && (o.player63 ? STAB[name] : HURT[name]) && dagger(); if (!M.on || !A || (name !== 'guard' && !B[name] && !kn && !((STAB[name] || HURT[name] || FEET[name]) && window.__long))) return old.apply(this, arguments);
-      try { const q = of(dn); if (!A.blow16) begin(q); A._an119w = 1; q.w = w; q.legs = parts !== 'upper' || name === 'guard'; q.arms = 1; q.soft = 0;
+      try { const q = of(dn); if (!A.blow16) begin(q); A._an119w = 1; q.feetOnly = 0; q.w = w; q.legs = parts !== 'upper' || name === 'guard'; q.arms = 1; q.soft = 0;
         if (name === 'guard') rest(q); else if (HURT[name] || FEET[name]) { q.legs = 1; long1(q, name, k); } else if (STAB[name]) { q.legs = 1; const dn1 = kn && kn.ol119.down || window.__long === 2; long1(q, dn1 ? 'stabDown' : name, k); q.undo = dn1 && kn ? 1 : 0; } else { const n = mirror && LEFT[name] || name; timing(o, k, B[n]); step(q, n, TM.t, TM.wind); }
         trunk(A, q, D, w); A.blow16 = q; if (o) { o._ly = 0; o._ry = 0; } M.stats.posed++; } catch (e) { M.err = e.message; return old.apply(this, arguments); } }; }
   /* a blow just taken throws the arms where the reaction wants them; the fists find their way back after it */
   { const old = an119React; an119React = function (A) { const r = old.apply(this, arguments); if (r && A.blow16) { const q = A.blow16; if (!(B[q.name] && q.last > -.10 && q.last < .10)) q.arms = 0; } return r; }; }   /* a fist already on its way is not called back by a blow taken: it is too late for that */
 
+  /* the guard does not bounce (28 Dec, work sheet 50). Jessie: "Why do they step back like that they look they are dancing sensually lmao". The guard
+     (039, an119Bounce) bobbed on the knees twice a second and rolled the hips from side to side once a second, the chest rolling against them: the bounce of
+     a boxer of the 1900s, and with the hips a dance. Nobody of the 1400s stood like that (docs/research/movement/fists-of-their-time.md). Now the knees are
+     soft and still; the chest goes a little forward and back as they watch, at no steady beat, with the breath; the head keeps on the other one. */
+  { const old = an119Bounce; an119Bounce = function (A, D, t, uid, w) { if (!M.on) return old.apply(this, arguments); const u = ((+uid) || 3) % 7, ph = t * (1.05 + u * .07) + u, s = sin(ph) * .6 + sin(ph * 2.3 + u) * .4, br = sin(t * 1.55 + u * .9), K = D && D.H ? D.H / 1.75 : 1, k = w * (S.reduce ? .4 : 1);
+      A.P0[0] -= (.006 + .003 * br) * K * k; A.T1[0] += (.03 * s + .012 * br) * k; A.H1[0] -= .025 * s * k; A.T1[1] += .025 * sin(ph * .7 + 2) * k; }; }
   /* ---------- stepping in ----------
      People fight just out of reach and cover the last half metre with the blow itself. Here both stood where they were, anything up to two metres
      apart, and the fist stopped short in the air while the other one reeled. The body now goes in with the wind-up, as far as is needed and as fast as
@@ -137,7 +160,7 @@
      a sway or one step back. It was 3 to 6 m/s at once: a man slid 45 cm in a tenth of a second with his feet still, and a Pale One left the ground. Now the step is
      taken over the time a step takes, and the feet take it (footwork). Animals and the thrown (055zzx) are left as they were. */
   const BACK = [0, 1, 2, 3].map(() => ({ e: null, x: 0, z: 0, d: 0, t: 0, T: 1 })), person = e => !!(e && e.def && (e.type === 'villager' || e.type === 'husk' || e.type === 'reeve' || e.outlaw || e.cop));
-  function back(e, x, z, d) { let b = BACK[0]; for (let i = 0; i < 4; i++) { const q = BACK[i]; if (q.e === e) { b = q; break; } if (!q.e) b = q; } const l = hypot(x, z) || 1; b.e = e; b.x = x / l; b.z = z / l; b.d = d; b.t = 0; b.T = .28 + d * .5; M.stats.back = d; }
+  function back(e, x, z, d) { let b = BACK[0]; for (let i = 0; i < 4; i++) { const q = BACK[i]; if (q.e === e) { b = q; break; } if (!q.e) b = q; } const l = hypot(x, z) || 1; b.e = e; b.x = x / l; b.z = z / l; b.d = d; b.t = 0; b.k = 0; b.T = .28 + d * .5; M.stats.back = d; }
   /* who the blow finds is noted as it is asked, never asked a second time: the asking itself strikes a rider (011) */
   const MET = { open: false, e: null, vx: 0, vz: 0, vy: 0, b: 0 };
   { const old = cbTarget; cbTarget = function () { const e = old.apply(this, arguments); if (MET.open) { MET.open = false; MET.e = e; if (e) { MET.vx = e.vx || 0; MET.vz = e.vz || 0; MET.vy = e.vy || 0; MET.b = e.blockT || 0; } } return e; }; }
@@ -163,6 +186,11 @@
     const k = g.t * g.t * (3 - 2 * g.t), L = A.legs; for (let i = 0; i < 3; i++) { v[i] = A.T1[i] = f[i] + (A.T1[i] - f[i]) * k; v[3 + i] = A.H1[i] = f[3 + i] + (A.H1[i] - f[3 + i]) * k; v[6 + i] = A.P0[1 + i] = f[6 + i] + (A.P0[1 + i] - f[6 + i]) * k; }
     for (let i = 0; i < 6; i++) { const q = FL[i]; v[9 + i] = A[q] = f[9 + i] + (A[q] - f[9 + i]) * k; } if (L) for (let i = 0; i < 4; i++) v[15 + i] = L[i] = f[15 + i] + (L[i] - f[15 + i]) * k; }
   HH.on('poseBones:pose', (A, D, dn, o) => { try { ease(A, dn, o); } catch (e) { M.err = 'ease ' + e.message; } }, { id: 'blows16/ease', owner: 'claudeA', order: 118.5 });
+  /* struck or reeling, the feet are still theirs (28 Dec): in those two states nobody here placed the feet, so the old planting held them where they stood
+     while the blow carried the body away. Only the legs are taken over: head, chest and arms stay the reaction's own. */
+  HH.on('poseBones:pose', (A, D, dn, o) => { try { if (!M.on || !A || A.blow16 || !o || o.player63 || o.corpse63 || o.viewmodel63) return; const F = o.fight, e = o.who119;
+      if (!F || !e || e.type !== 'villager' || (F.st !== 'hit' && F.st !== 'stagger')) return; const q = of(dn); if (q === ANON) return; begin(q); q.feetOnly = 1; q.w = 1; q.legs = 1; q.arms = 0; q.soft = 0; rest(q); A.blow16 = q; M.stats.feet = (M.stats.feet || 0) + 1; }
+    catch (err) { M.err = 'feet ' + err.message; } }, { id: 'blows16/struck-feet', owner: 'claudeA', order: 118.2 });
 
   /* ---------- hands and feet, solved on the finished body ---------- */
   const V = new Float64Array(3), Q = new Float64Array(3);
@@ -182,31 +210,68 @@
   let CUR = null;
   const world = (b, x, y, z) => { V[0] = b[0] * x + b[4] * y + b[8] * z + b[12]; V[1] = b[1] * x + b[5] * y + b[9] * z + b[13]; V[2] = b[2] * x + b[6] * y + b[10] * z + b[14]; };
   const aim = (b, x, y, z) => { Q[0] = b[0] * x + b[4] * y + b[8] * z; Q[1] = b[1] * x + b[5] * y + b[9] * z; Q[2] = b[2] * x + b[6] * y + b[10] * z; };
-  function arm(L, w, base, K, X, side, amt, own) { const r = side > 0, i = r ? I.hx : I.gx, up = r ? 5 : 3, lo = r ? 6 : 4, tw = r ? 20 : 18, hd = r ? 21 : 19, t = L[tw], h = L[hd]; world(base, (X[i] + X[5] * .8) * K, (X[i + 1] + (own ? 0 : X[0] - GUARD.y)) * K, (X[i + 2] + (own ? 0 : X[6] + (X[3] - GUARD.tp) * .5)) * K);
+  /* ---------- the fist goes at somebody (28 Dec, work sheet 50) ----------
+     Jessie: "my punches tend to be crooked lol so improve my performance lol while keeping in mind they didn't have the fighting techniques of today".
+     The fists went to fixed points in front of the body, written for a man of 1.75 m facing another, so a shorter woman's blow went over a man's head and a
+     blow at somebody a little to one side went past the face. Untrained is not crooked: a person with no training still looks at what they hit. Each drawn
+     body leaves where its face and its belly are; the striking fist bends its path toward the one it is thrown at from the start of the strike, is on them
+     at the contact (knuckles on the face, the wrist a hand's length short of it), and goes back to its own path on the way home. No more than 42 cm off its
+     own path, and nobody behind. Research: docs/research/movement/fists-of-their-time.md */
+  const MARK = new Map(), PMARK = new Float64Array(7), TG = new Float64Array(3); PMARK[6] = -1e9; let CO = null;
+  HH.on('drawHumanMesh:after', function (dn, a, b, c, x, y, z, yaw, an, mv, t, o) { try { if (!M.on || !o || o.viewmodel63 || o.armsOnly63 || o.corpse63) return; let m;
+      if (o.player63) m = PMARK; else { const e = o.who119 || AN119.who.get(o); if (!e) return; m = MARK.get(e); if (!m) { if (MARK.size > 48) MARK.clear(); MARK.set(e, m = new Float64Array(7)); } }
+      const B = HU.bones; m[0] = B[44] + B[36] * .07 - B[40] * .10; m[1] = B[45] + B[37] * .07 - B[41] * .10; m[2] = B[46] + B[38] * .07 - B[42] * .10;   /* the face: up and forward of the top of the neck */
+      m[3] = B[28] + B[20] * .16 - B[24] * .12; m[4] = B[29] + B[21] * .16 - B[25] * .12; m[5] = B[30] + B[22] * .16 - B[26] * .12; m[6] = performance.now(); } catch (e) { M.err = 'mark ' + e.message; } }, { id: 'blows16/mark', owner: 'claudeA', order: 900 });
+  /* where this blow is going: 0 the face, 1 the chin (from below), 2 the belly */
+  const AIMS = { uppercut: 1, uppercutL: 1, body: 2, bodyL: 2 };
+  function target(kind) { const o = CO; if (!o) return false; const now = performance.now(); let m = null;
+    if (o.player63) { const s = typeof CB !== 'undefined' && CB.swing, e = CB.lock || s && s.tgt111; if (e) m = MARK.get(e) || null; }
+    else { const e = o.who119; if (e && e.brawl && !e.brawl.ko && P.hp > 0) { m = PMARK; if (now - m[6] > 150) { m = null; if (typeof camEx === 'number' && !thirdPerson63()) { TG[0] = camEx; TG[1] = camEy - .06 - (kind === 2 ? .42 : kind === 1 ? .05 : 0); TG[2] = camEz; return true; } } } }
+    if (!m || now - m[6] > 150) return false; const j = kind === 2 ? 3 : 0; TG[0] = m[j]; TG[1] = m[j + 1] - (kind === 1 ? .05 : 0); TG[2] = m[j + 2]; return true; }
+  function toward(L, w, base, K, r, up, aw) { const Pm = w[r ? 17 : 16], l1 = L[up], jx = Pm[0] * l1[12] + Pm[4] * l1[13] + Pm[8] * l1[14] + Pm[12], jy = Pm[1] * l1[12] + Pm[5] * l1[13] + Pm[9] * l1[14] + Pm[13], jz = Pm[2] * l1[12] + Pm[6] * l1[13] + Pm[10] * l1[14] + Pm[14];
+    let ux = TG[0] - jx, uy = TG[1] - jy, uz = TG[2] - jz; const d = hypot(ux, uy, uz) || 1, sc = hypot(base[0], base[1], base[2]) || 1; ux /= d; uy /= d; uz /= d;
+    if (d > 1.25 * K * sc || ux * base[8] + uz * base[10] > -.2 * hypot(base[8], base[10])) return;   /* out of reach, or not in front of them */
+    const hand = .085 * K * sc; let dx = TG[0] - ux * hand - V[0], dy = TG[1] - uy * hand - V[1], dz = TG[2] - uz * hand - V[2]; const m = hypot(dx, dy, dz), lim = .42 * K * sc; if (m > lim) { const k = lim / m; dx *= k; dy *= k; dz *= k; }
+    V[0] += dx * aw; V[1] += dy * aw; V[2] += dz * aw; M.stats.aimed = (M.stats.aimed || 0) + 1; }
+  function arm(L, w, base, K, X, side, amt, own, aw) { const r = side > 0, i = r ? I.hx : I.gx, up = r ? 5 : 3, lo = r ? 6 : 4, tw = r ? 20 : 18, hd = r ? 21 : 19, t = L[tw], h = L[hd]; world(base, (X[i] + X[5] * .8) * K, (X[i + 1] + (own ? 0 : X[0] - GUARD.y)) * K, (X[i + 2] + (own ? 0 : X[6] + (X[3] - GUARD.tp) * .5)) * K);
     if (amt < 1) { const g = w[hd]; V[0] = g[12] + (V[0] - g[12]) * amt; V[1] = g[13] + (V[1] - g[13]) * amt; V[2] = g[14] + (V[2] - g[14]) * amt; }
+    if (aw > 0) toward(L, w, base, K, r, up, aw * amt);
     aim(base, X[i + 3], X[i + 4], X[i + 5]); limb(L, w, r ? 17 : 16, up, lo, t[12] + t[0] * h[12] + t[4] * h[13] + t[8] * h[14], t[13] + t[1] * h[12] + t[5] * h[13] + t[9] * h[14], t[14] + t[2] * h[12] + t[6] * h[13] + t[10] * h[14], 1, .992); }
   /* the hand that holds goes where their shoulder is now; it lets go at the end, and before it has arrived it is on its own way */
   function grab(b, X, K, q) { const E = dagger(); if (!E || E.ol119.down || performance.now() - HELD.t > 200) return; const p = E.ol119.back ? HELD.l : HELD.r, s2 = b[0] * b[0] + b[1] * b[1] + b[2] * b[2] || 1, dx = p[0] - b[12], dy = p[1] - b[13], dz = p[2] - b[14], w = ss(.08, .19, q.last) * (1 - ss(1.2, 1.3, q.last)); if (w <= 0) return;
     const lx = (b[0] * dx + b[1] * dy + b[2] * dz) / s2 / K, ly = (b[4] * dx + b[5] * dy + b[6] * dz) / s2 / K, lz = (b[8] * dx + b[9] * dy + b[10] * dz) / s2 / K; if (abs(lx) + abs(lz) > 1.6) return; const i = I.gx, back = E.ol119.back;
     X[i] += (lx + (back ? -.01 : .05) - X[5] * .8 - X[i]) * w; X[i + 1] += (ly + (back ? .055 : -.03) - (X[0] - GUARD.y) - X[i + 1]) * w; X[i + 2] += (lz + (back ? .04 : .10) - X[6] - (X[3] - GUARD.tp) * .5 - X[i + 2]) * w; }
   /* where the feet want to be, seen from the body: the left one leads */
-  const SPOT = [[-.13, -.29, .10], [.16, .31, -.72]], EASY = [[-.10, -.03, .12], [.11, .06, -.16]];
+  const SPOT = [[-.13, -.21, .08], [.15, .23, -.55]], EASY = [[-.10, -.03, .12], [.11, .06, -.16]];
   /* how far down the cloth round both legs reaches, read once from the mesh: nobody stands sixty centimetres open in a dress to the ground, and the heel came through it */
   HH.on('buildHuman:filter', r => { try { const D = r && r.D, W = r && r.v; if (D && W && r.stride === 16) { let y = 0; for (let o = 0, e = r.n * 16; o < e; o += 16) if (W[o + 9] < .5 && W[o + 1] < y) y = W[o + 1]; D.strideK16 = 1 - .52 * ss(.50, .85, -y / (D.legLen || .9)); } } catch (e) { M.err = 'hem ' + e.message; } return r; }, { id: 'buildHuman@blows16', owner: 'claudeA', order: 33010 });
+  /* knocked back, the feet go first (28 Dec, work sheet 50). Jessie: "Why do they step back like that they look they are dancing sensually lmao". The body was carried
+     back a third of a metre while both feet stayed where they were, so the legs opened into a split under hips that went on ahead, and the feet caught up after it
+     on their toes. A person pushed off balance takes a quick step to catch themselves, the foot behind first, then the other one under them (the change-in-support
+     step, Maki and McIlroy 1997, docs/research/movement/fists-of-their-time.md) [S]: each foot now goes straight to where the body is going to be. */
+  M.foot = [0, 0, 0, 0, 0, 0, 0, 0];
+  function pushed() { const e = CO && CO.who119; if (!e) return null; for (let j = 0; j < 4; j++) if (BACK[j].e === e) return BACK[j]; return null; }
   function footwork(q, base, K, X, D) { const open = D && D.strideK16 || 1; const sc = hypot(base[0], base[1], base[2]) || 1, yaw = atan2(base[8], base[10]);
-    for (let i = 0; i < 2; i++) { const f = q.foot[i], s = HURT[q.name] ? EASY[i] : FEET[q.name] ? FEET[q.name][i] : SPOT[i], lx = s[0] * K, lz = (s[1] - (i ? 0 : X[I.fs])) * K * open, tx = base[0] * lx + base[8] * lz + base[12], tz = base[2] * lx + base[10] * lz + base[14], ta = yaw + s[2];
+    const bk = pushed(), bc = bk ? bk.t / bk.T : 1, rem = bk ? bk.d * (1 - bc * bc * (3 - 2 * bc)) : 0;
+    /* backing off or closing in, a foot goes to where the body will be when it lands, not where it was when it rose: the hips ran ahead of the feet,
+       a third of a metre at worst, and the feet hopped after them (28 Dec) */
+    { let vx = 0, vz = 0; if (q.set && q.dt > 0 && q.bx !== undefined) { vx = (base[12] - q.bx) / q.dt; vz = (base[14] - q.bz) / q.dt; if (vx * vx + vz * vz > 25) vx = vz = 0; } q.bx = base[12]; q.bz = base[14]; const k = min(1, q.dt * 14); q.vx = (q.vx || 0) + (vx - (q.vx || 0)) * k; q.vz = (q.vz || 0) + (vz - (q.vz || 0)) * k; }
+    const lead = bk || hypot(q.vx, q.vz) < .3 ? 0 : .2, lx0 = q.vx * lead, lz0 = q.vz * lead;
+    for (let j = 0; j < 2; j++) { const i = bk ? 1 - j : j, f = q.foot[i], s = HURT[q.name] ? EASY[i] : FEET[q.name] ? FEET[q.name][i] : SPOT[i], lx = s[0] * K, lz = (s[1] - (i ? 0 : X[I.fs])) * K * open, tx = base[0] * lx + base[8] * lz + base[12] + (bk ? bk.x * rem : lx0), tz = base[2] * lx + base[10] * lz + base[14] + (bk ? bk.z * rem : lz0), ta = yaw + s[2];
       if (!q.set) { f.x = tx; f.z = tz; f.a = ta; f.u = 1; continue; }
       let da = ta - f.a; da -= Math.round(da / 6.283185) * 6.283185; const off = hypot(tx - f.x, tz - f.z);
       if (f.u < 1) { f.u = min(1, f.u + q.dt / f.d); const e = f.u * f.u * (3 - 2 * f.u); f.x = f.x0 + (tx - f.x0) * e; f.z = f.z0 + (tz - f.z0) * e; let a = ta - f.a0; a -= Math.round(a / 6.283185) * 6.283185; f.a = f.a0 + a * e; }
       else if (off > 1.6 || q.dt === 0 && off > .8) { f.x = tx; f.z = tz; f.a = ta; }
-      else { const o = q.foot[1 - i], into = !i && q.name && X[I.fs] > .02 && q.last < 0; if ((into || off > .13 * K * sc || abs(da) > .5) && (o.u >= 1 || o.u > .55)) { f.x0 = f.x; f.z0 = f.z; f.a0 = f.a; f.u = 0; f.d = into ? max(.06, -q.last - .012) : clamp(.24 - off * .16, .12, .22); M.stats.steps++; } } }
-    q.set = true; }
+      else { const o = q.foot[1 - i], into = !i && q.name && X[I.fs] > .02 && q.last < 0, catchUp = bk && (i ? !bk.k && off > .03 : bk.k && off > .05), out = !i && q.name && q.last > 0 && X[I.fs] < q.fs0 - .0004 && off > .05;   /* the front foot comes back as soon as the blow's step does, before the leg is stretched past its length and the foot goes up on its toes */
+        if ((into || out || catchUp || off > .13 * K * sc || abs(da) > .5) && (o.u >= 1 || o.u > (lead ? .4 : .55) || catchUp && i)) { f.x0 = f.x; f.z0 = f.z; f.a0 = f.a; f.u = 0; f.d = into ? max(.06, -q.last - .012) : catchUp ? clamp(bk.T * .45, .12, .2) : clamp(.24 - off * .16, .12, .22); if (catchUp && i) bk.k = 1; M.stats.steps++; } } }
+    q.fs0 = X[I.fs]; q.set = true; }
   const FR = new Float64Array(9);
   function leg(L, w, base, D, K, X, q, i) { const f = q.foot[i], th = i ? 9 : 7, sh = th + 1, ft = i ? 24 : 22, toe = ft + 1, sc = hypot(base[0], base[1], base[2]) || 1, O = rig97Origins(D), ank = O[ft][1] * sc, bl = L[toe], by = bl[13] * sc, bz = bl[14] * sc, air = f.u < 1 ? sin(f.u * 3.14159) : 0, k = L[sh], a = L[ft];
-    const gy = rig97GroundY(f.x, f.z, base[13]), yw = f.a + X[i ? I.yr : I.yl], cy = cos(yw), sy = sin(yw); let heel = X[i ? I.hr : I.hl] * (1 - air * .6);
+    const gy = rig97GroundY(f.x, f.z, base[13]), yw = f.a + X[i ? I.yr : I.yl], cy = cos(yw), sy = sin(yw); let heel = X[i ? I.hr : I.hl] * (1 - air);   /* in the air the foot is carried level (it was left on its toes, which read as a dancer's pointed foot) */
     for (let n = 0; n < 4; n++) { const c = cos(heel), s = sin(heel); /* turned about the ball of the foot, toes down by heel */
       const y1 = -(by * c + bz * s), z1 = -(-by * s + bz * c); V[0] = f.x + sy * (z1 + bz); V[2] = f.z + cy * (z1 + bz); V[1] = gy + ank + by + y1 + air * .055 * sc;
       Q[0] = -sy; Q[1] = 0; Q[2] = -cy; const over = limb(L, w, 0, th, sh, a[12], a[13], a[14], -1, .985); if (over <= .004 || heel > 1.0) break; heel += min(.25, over * 5); }
+    if (CO && CO.player63) { const F = M.foot; F[i * 4] = heel; F[i * 4 + 1] = air; F[i * 4 + 2] = f.u; F[i * 4 + 3] = q.name ? 1 : 0; }   /* read by tests/straight-fists.cjs */
     hMul(w[th], w[0], L[th]); hMul(w[sh], w[th], L[sh]);
     /* the sole stays with the ground: the ankle takes back whatever the shin does */
     const c = cos(heel), s = sin(heel), W = w[sh], g = 1 / (hypot(W[0], W[1], W[2]) || 1); FR[0] = cy; FR[1] = 0; FR[2] = -sy; FR[3] = -sy * s; FR[4] = c; FR[5] = -cy * s; FR[6] = sy * c; FR[7] = s; FR[8] = cy * c;
@@ -214,12 +279,12 @@
     const tb = (1 - air) * heel; bl[5] = cos(tb); bl[6] = sin(tb); bl[9] = -sin(tb); bl[10] = cos(tb); }
   function solve(L, w, base, D) { const q = CUR; if (!q) return; try { const K = D.H / 1.75, X = q.X;
       { /* the weight goes on to the front foot: the hips travel, the feet do not */ const bx = X[5] * K * q.w, bz = X[6] * K * q.w, x = base[0] * bx + base[8] * bz, z = base[2] * bx + base[10] * bz; L[0][12] += bx; L[0][14] += bz; for (let i = 0; i < 56; i++) if (w[i]) { w[i][12] += x; w[i][14] += z; } }
-      q.k += ((q.arms ? 1 : 0) - q.k) * (1 - exp(-q.dt * (q.arms ? 11 : 60))); const l = q.name && (q.name === 'jab' || q.name.endsWith('L')); if (LONG[q.name]) grab(base, X, K, q); const f = !!FEET[q.name]; arm(L, w, base, K, X, 1, q.k * q.w, f || q.name && !l && !HURT[q.name]); arm(L, w, base, K, X, -1, q.k * q.w, f || l);
+      q.k += ((q.arms ? 1 : 0) - q.k) * (1 - exp(-q.dt * (q.arms ? 11 : 60))); const l = q.name && (q.name === 'jab' || q.name.endsWith('L')); if (LONG[q.name]) grab(base, X, K, q); const f = !!FEET[q.name]; let aw = 0; if (B[q.name] && q.T !== undefined && target(AIMS[q.name] || 0)) aw = ss(-q.S, -.012, q.T) * (1 - ss(.04, .22, q.T)); if (!q.feetOnly) { arm(L, w, base, K, X, 1, q.k * q.w, f || q.name && !l && !HURT[q.name], l ? 0 : aw); arm(L, w, base, K, X, -1, q.k * q.w, f || l, l ? aw : 0); }
       if (q.legs) { footwork(q, base, K, X, D); leg(L, w, base, D, K, X, q, 0); leg(L, w, base, D, K, X, q, 1); } else q.set = false; } catch (e) { M.err = e.message; } }
   const NOPLANT = [0, 0];
   { const old = rig97Write; rig97Write = function (base, L, D, dn, o, A) { const E = dagger(); if (E && dn && E.e && E.e.v && (dn === E.e.v.dna || dn.uid === E.e.v.dna?.uid) && !(o && o.player63) && !HELD.busy) { HELD.busy = 1; let r; try { r = rig97Write.apply(this, arguments); } finally { HELD.busy = 0; } const l = HM.w[3], m = HM.w[5]; for (let i = 0; i < 3; i++) { HELD.l[i] = l[12 + i]; HELD.r[i] = m[12 + i]; } HELD.t = performance.now(); return r; }
       const q = A && A.blow16; if (!q || !M.on || o && (o.viewmodel63 || o.armsOnly63)) return old.apply(this, arguments);
-      CUR = q; A.reach16 = solve; if (q.undo) { A.P0[0] += .18; A.T1[0] += .3; q.undo = 0; } if (q.legs) { A.plant = NOPLANT; if (LONG[q.name]) A.legs = null; } try { return old.apply(this, arguments); } finally { CUR = null; A.blow16 = null; } }; }
+      CUR = q; CO = o; A.reach16 = solve; if (q.undo) { A.P0[0] += .18; A.T1[0] += .3; q.undo = 0; } if (q.legs) { A.plant = NOPLANT; if (LONG[q.name]) A.legs = null; } try { return old.apply(this, arguments); } finally { CUR = null; CO = null; A.blow16 = null; } }; }
   /* the kick from Jessie's clip (055zy) never showed from outside: a later wrapper made every blow that is not a punch a plain "swing" */
   { const old = playerPose63; playerPose63 = function () { const o = old.apply(this, arguments), s = CB.swing; if (M.on && s && s.kick && o.fight && o.fight.st === 'swing' && !CB.ex && !CB.td && !CB.choke) { const d = max(.05, s.dur); o.melee64 = null; o.fight = { st: 'kick', k: s.t < s.wind ? s.t / s.wind * .99 : .99 * max(0, 1 - (s.t - s.wind) / max(.08, s.dur - s.wind)), u: clamp(s.t / d, 0, 1), w: clamp(s.wind / d, .05, .95), side: 1, dir: 2, heavy: !!s.heavy }; } return o; }; }
 
@@ -227,7 +292,7 @@
      The harm was dealt at the end of the wind-up, with the fist still drawn back, and the fist arrived a tenth of a second later; the knife ran on another
      clock than its wounds. Here 0 is the contact, as above. Metres from the eye: right, up, ahead. s = the shoulder, which comes round with the chest and
      gives a straight its last hand's breadth; p = where the elbow points; o = the hand that guards; rot = how far the fist is turned over. */
-  const FC = ['x', 'y', 'z', 'rot', 'sx', 'sz', 'px', 'py', 'pz', 'ox', 'oy', 'oz', 'ry'], NF = FC.length, FG = [.115, -.07, .37, 1.3, .15, -.02, .55, -1, -.2, .105, -.055, .40, .1], F = {};
+  const FC = ['x', 'y', 'z', 'rot', 'sx', 'sz', 'px', 'py', 'pz', 'ox', 'oy', 'oz', 'ry'], NF = FC.length, FG = [.12, -.10, .40, 1.3, .15, -.02, .55, -1, -.2, .11, -.085, .43, .1], F = {};   /* 28 Dec: the fists lower and further out, as above (were .115 -.07 .37 and .105 -.055 .40) */
   function first(name, S, E, K) { const c = new Array(NF).fill(null); for (const k in K) { const n = k === 'h' ? ['x', 'y', 'z'] : k === 'p' ? ['px', 'py', 'pz'] : k === 'o' ? ['ox', 'oy', 'oz'] : [k]; n.forEach((v, j) => { const i = FC.indexOf(v), keys = K[k].map(q => [q[0], q[1 + j]]); keys.push([E, FG[i]]); c[i] = curve(keys); }); } F[name] = { S, E, c }; }
   first('cross', .115, .36, { h: [[-.115, .140, -.100, .285], [-.075, .140, -.096, .30], [-.03, .098, -.076, .46], [0, .042, -.058, .635], [.028, .022, -.056, .70], [.07, .030, -.062, .63], [.16, .085, -.072, .45]], rot: [[-.115, 1.15], [-.03, 1.3], [0, 1.62], [.06, 1.68], [.2, 1.35]], sx: [[-.115, .17], [0, .09], [.06, .08]], sz: [[-.115, -.08], [-.03, .05], [0, .17], [.03, .20], [.1, .14]], p: [[-.115, .5, -1, -.4], [0, .85, -.7, 0], [.1, .7, -.9, -.1]], o: [[-.115, .108, -.055, .41], [0, .092, -.042, .345], [.1, .094, -.045, .35]], ry: [[-.115, .06], [0, .02], [.1, .04]] });
   first('jab', .095, .27, { h: [[-.095, .108, -.066, .375], [-.068, .108, -.064, .38], [-.026, .070, -.054, .51], [0, .034, -.047, .635], [.02, .022, -.046, .685], [.055, .034, -.050, .60], [.13, .088, -.055, .44]], rot: [[-.095, 1.25], [0, 1.6], [.05, 1.62], [.15, 1.35]], sx: [[-.095, .15], [0, .10], [.05, .10]], sz: [[-.095, -.03], [0, .15], [.02, .17], [.1, .06]], p: [[-.095, .5, -1, -.3], [0, .85, -.7, 0], [.1, .6, -1, -.1]], o: [[-.095, .112, -.068, .36], [0, .104, -.055, .335], [.1, .106, -.058, .34]] });
@@ -242,6 +307,7 @@
     if (V1.s !== s) { /* a second blow starts from where the hands are, not from the guard */ if (V1.s && V1.side !== s.side) { for (let i = 0; i < 3; i++) { const a = X[i]; X[i] = X[9 + i]; X[9 + i] = a; } for (let i = 3; i < 9; i++) X[i] = FG[i]; } else if (!V1.s) for (let i = 0; i < NF; i++) X[i] = FG[i]; V1.from.set(X); V1.s = s; V1.side = s.side; }
     const T = tau < 0 ? tau * b.S / S : tau, far = clamp(room / .13, .3, 1), u = ss(0, max(.012, min(room, .22)), tau + s.wind), out = 1 - ss(-b.S, -b.S * .25, T);
     for (let i = 0; i < NF; i++) { const c = b.c[i], g = FG[i]; if (!c) { X[i] = V1.from[i] + (g - V1.from[i]) * ss(-s.wind, 0, tau); continue; } const coil = c.v[0], start = g + (coil - g) * far; X[i] = T <= -b.S ? V1.from[i] + (start - V1.from[i]) * u : at(c, T) + (start - coil) * out * (room > .012 ? 1 : 0) + (room > .012 ? 0 : (V1.from[i] - coil) * out); } }
+  if (typeof HAND1214 !== 'undefined' && HAND1214) HAND1214.guardP = [.11, -.085, .43, .12, -.10, .40];   /* your own guard, lower and further out (28 Dec; was .105 -.055 .40 and .115 -.07 .37) */
   if (typeof HAND1214 !== 'undefined' && HAND1214) HAND1214.blow = side => { try { if (!M.on || V1.off) return null; const H = HAND1214; if (V1.f !== H.f) { V1.f = H.f; firstStep(); } if (!V1.on) return null; const X = V1.X, o = V1.out, me = side === V1.side;
       if (me) { o.p[0] = side * X[0]; o.p[1] = X[1]; o.p[2] = X[2]; o.rot = X[3]; o.sh[0] = side * X[4]; o.sh[2] = X[5]; o.pole[0] = side * X[6]; o.pole[1] = X[7]; o.pole[2] = X[8]; o.r[1] = side * X[12]; } else { o.p[0] = side * X[9]; o.p[1] = X[10]; o.p[2] = X[11]; o.rot = 1.3; o.sh[0] = side * .15; o.sh[2] = -.02 - X[5] * .4; o.pole[0] = side * .55; o.pole[1] = -1; o.pole[2] = -.2; o.r[1] = side * .1; }
       o.r[0] = -.08; o.r[2] = side * .1; return o; } catch (e) { M.err = 'first ' + e.message; return null; } };

@@ -4,7 +4,7 @@
 
 | Path | Bytes |
 |---|---:|
-| [docs/scripts/README.md](../../scripts/README.md) | 10051 |
+| [docs/scripts/README.md](../../scripts/README.md) | 10049 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/Esmaru_A_Broken_Thread_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/a-broken-thread/Esmaru_A_Broken_Thread_Playable_Scene_and_Voice_Lines.docx) | 131315 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/README.md](../../scripts/lisuna/day-01/a-broken-thread/README.md) | 805 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/dialogue.md](../../scripts/lisuna/day-01/a-broken-thread/dialogue.md) | 1771 |
@@ -87,8 +87,8 @@
 | [docs/scripts/lisuna/open/the-hungry-men/elevenlabs.md](../../scripts/lisuna/open/the-hungry-men/elevenlabs.md) | 33107 |
 | [docs/scripts/lisuna/open/the-last-line/Esmaru_The_Last_Line_ElevenLabs_for_iPhone.docx](../../scripts/lisuna/open/the-last-line/Esmaru_The_Last_Line_ElevenLabs_for_iPhone.docx) | 45531 |
 | [docs/scripts/lisuna/open/the-last-line/Esmaru_The_Last_Line_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/open/the-last-line/Esmaru_The_Last_Line_Playable_Scene_and_Voice_Lines.docx) | 58760 |
-| [docs/scripts/lisuna/open/the-last-line/README.md](../../scripts/lisuna/open/the-last-line/README.md) | 4521 |
-| [docs/scripts/lisuna/open/the-last-line/dialogue.md](../../scripts/lisuna/open/the-last-line/dialogue.md) | 6422 |
+| [docs/scripts/lisuna/open/the-last-line/README.md](../../scripts/lisuna/open/the-last-line/README.md) | 4884 |
+| [docs/scripts/lisuna/open/the-last-line/dialogue.md](../../scripts/lisuna/open/the-last-line/dialogue.md) | 6401 |
 | [docs/scripts/lisuna/open/the-last-line/elevenlabs.md](../../scripts/lisuna/open/the-last-line/elevenlabs.md) | 26150 |
 | [docs/scripts/main-script/Esmaru_Main_Script.docx](../../scripts/main-script/Esmaru_Main_Script.docx) | 434766 |
 | [docs/scripts/main-script/Esmaru_Main_Script.pdf](../../scripts/main-script/Esmaru_Main_Script.pdf) | 2208051 |

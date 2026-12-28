@@ -18,6 +18,7 @@
 | [docs/research/movement/anatomy.md](../../research/movement/anatomy.md) | 56919 |
 | [docs/research/movement/blows-unfinished.md](../../research/movement/blows-unfinished.md) | 16804 |
 | [docs/research/movement/control.md](../../research/movement/control.md) | 39950 |
+| [docs/research/movement/fists-of-their-time.md](../../research/movement/fists-of-their-time.md) | 6681 |
 | [docs/research/movement/pale-unfinished.md](../../research/movement/pale-unfinished.md) | 25659 |
 | [docs/research/movement/physics.md](../../research/movement/physics.md) | 30148 |
 | [docs/research/movement/standing.md](../../research/movement/standing.md) | 28931 |
