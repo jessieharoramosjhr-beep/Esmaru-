@@ -19,7 +19,9 @@ setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},Number(process.env.MAX_M
 (async()=>{const s=await L.serve(process.env.GAME||path.join(ROOT,'game')),b=await chromium.launch({args:L.ARGS}),ctx=await b.newContext({...L.profile('iphone'),serviceWorkers:'block'});
   await ctx.addInitScript(()=>Object.defineProperty(navigator,'standalone',{get:()=>true}));await L.pad.install(ctx);
   await ctx.addInitScript(()=>{window.__seed=905357006;window.__HH_TEST=1;localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false}));
-    const P=WebGLRenderingContext.prototype;window.__blind=false;for(const k of ['drawArrays','drawElements']){const o=P[k];P[k]=function(){if(!window.__blind)return o.apply(this,arguments)}}});
+    /* while it is blind nothing is painted, wiped or shrunk: left to it, this computer's own painting fell ten minutes behind */
+    const P=WebGLRenderingContext.prototype;window.__blind=false;for(const k of ['drawArrays','drawElements','clear']){const o=P[k];P[k]=function(){if(!window.__blind)return o.apply(this,arguments)}}
+    const g0=P.getExtension;P.getExtension=function(n){const x=g0.apply(this,arguments);if(x&&/instanced_arrays/i.test(n)&&!x.blind16){x.blind16=1;for(const k of ['drawArraysInstancedANGLE','drawElementsInstancedANGLE']){const o=x[k];x[k]=function(){if(!window.__blind)return o.apply(x,arguments)}}}return x}});
   const page=await ctx.newPage(),errs=[];page.on('pageerror',e=>errs.push(e.message));const ev=x=>page.evaluate(x=>__fix111.ev(x),x),J=async x=>JSON.parse(await ev('JSON.stringify('+x+')'));
   await page.goto('http://127.0.0.1:'+s.address().port+'/index.html');await L.toTitle(page,true);await L.toSupper(page);log('supper, still dark');
   await page.waitForFunction(()=>{const d=document.getElementById('arriving16');return !d||d.style.opacity==='0'},null,{timeout:200000,polling:100});log('the dark lifts');await page.waitForTimeout(1500);

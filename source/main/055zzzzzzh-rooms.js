@@ -22,7 +22,7 @@
    Frame rules: a room is built once, a few milliseconds a frame, and only again when its things change; three pictures of 512 made once by the graphics chip; no memory
    is taken in the loop; beyond 13 m only the shell is drawn, and from behind, where the door is out of sight, nothing. Phones on Performance: 256 pictures and no smoke. */
 const ROOM16 = (() => {
-  const R = { on: true, err: null, tex: null, tried: false, prog: null, M: new Map(), drawn: 0, ms: 0, gain: 4.6, haze: .05, tune: [.62, 1.3, 1, 1] };
+  const R = { on: true, err: null, tex: null, tried: false, prog: null, M: new Map(), drawn: 0, ms: 0, gain: 4.6, haze: .05, work: 0, most: 0, all: false, tune: [.62, 1.3, 1, 1] };
   const TAU = Math.PI * 2, RL = RL82, FY = 1.012, cl = (v, a, b) => v < a ? a : v > b ? b : v, ss = (a, b, v) => { v = cl((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); }, lp = (a, b, t) => a + (b - a) * t;
   /* ---------- 1. three pictures: daub, brushwood, twined rush (relief in red and green, tone in blue, openness in alpha) ---------- */
   const PUT = 'float H=clamp(h*.25+.5,0.,.99999);float a=floor(H*255.);gl_FragColor=vec4(a/255.,fract(H*255.),clamp(tone,0.,1.),clamp(open,.04,1.));}';
@@ -330,10 +330,10 @@ void main(){
      within ten metres: a stop of 0.1 to 0.4 s on this computer. Now only when you stand in the door. Behind the dark of a mission's beginning it may take longer: nobody sees it */
   function make(h, m, d2) {
     if (!job || job.m !== m || job.sig !== m.want) { const old = job; if (aside && aside.m === m && aside.sig === m.want) { job = aside; aside = old; } else { job = { it: build(h), m, sig: m.want, t: performance.now() }; if (old && old.m !== m) aside = old; } if (aside && aside.m.want !== aside.sig) aside = null; }
-    const dark = !!(HH.warm16 && HH.warm16.busy); step(!m.ok && d2 < 17 ? 1e9 : dark ? 60 : d2 < NEARBY ? 7 : d2 < 400 ? 4 : 3);
+    const dark = !!(HH.warm16 && HH.warm16.busy), t0 = performance.now(); step(!m.ok && d2 < 17 ? 1e9 : dark ? 60 : d2 < NEARBY ? 7 : d2 < 400 ? 4 : 3); R.work = performance.now() - t0; if (R.work > R.most) R.most = R.work;
   }
   /* from behind nothing of a room can be seen: the only ways in for the eye are the door, which looks south, and from above the smoke hole */
-  const hidden = (h, dz, d2) => dz > -2 && d2 > 28.1 && camEy < h.y + 5;
+  const hidden = (h, dz, d2) => !R.all && dz > -2 && d2 > 28.1 && camEy < h.y + 5;
   /* how many houses near by have no room yet, for whoever waits behind the dark (055zzzzzzz) */
   R.waiting = r => { let n = 0; if (R.on && !R.err) for (const h of VALE63.structures || []) { if (!h || !h.style82 || !takes(h)) continue; const dx = h.x + MID81 + .5 - camEx, dz = h.z + MID81 + .5 - camEz; if (dx * dx + dz * dz > r * r) continue; const m = R.M.get(h); if (!m || !m.ok) n++; } return n; };
   function draw(sk, amb, near, far, fog) {
