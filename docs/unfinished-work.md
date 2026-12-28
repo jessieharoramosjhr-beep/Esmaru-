@@ -12,6 +12,7 @@
 
 | ID | Owner | Work branch or PR | Updated UTC | Last checkpoint and next action |
 |---|---|---|---|---|
+| 56 | Claude, movie mode research | [claude/inspiring-faraday-lvk3il](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/claude/inspiring-faraday-lvk3il) | 2026-12-28 05:21 | Jessie, 28 Dec: a movie mode, like The Quarry’s; "Research that and see how they did it". Research only, nothing built. Writing [MOVIE-MODE.md](MOVIE-MODE.md); next: the sources, then what it would take here. |
 | 55 | Claude, voices for The Last Line | main | 2026-12-28 05:18 | Jessie, 28 Dec: "the voice page is filled in". All 46 missing recordings came in, so 62 of 62 are here. Wiring the other people’s voices and the acted lines, then `tests/last-line.cjs`, then main. |
 | LIGHT | Lighting | [gameplay/light-53](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/gameplay/light-53) | 2026-12-28 04:23 | [Handoff](LIGHT-IN-SHADE.md) · [e2ed9f0](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/e2ed9f0) · Claimed from 1.14.23. No tests yet. Capture baseline portraits and isolate sky, bounce and exposure. |
 | 08, 01 | Gameplay integration | [PR 12](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/12) | 2026-12-27 01:23 | [Test log](finish-five.md) · 03 and 07 released; that work was paused for Codex to take over. Remaining on this claim: 08, then 01. |
