@@ -241,9 +241,9 @@ HH.birthday16=(()=>{
     choose.innerHTML='<button></button><button></button>';
     ui.append(choose);
     const button=ui.querySelector('button'),by=ui.querySelector('small'),words=ui.querySelector('span');
-    // Jessie, 20 Dec: hold Y for ten seconds to skip the supper to Ralena's memory, and again to skip the
-    // memory. A tap of Y still talks or eats. Keyboard: hold E, Space or Enter. Touch: hold the corner chip.
-    const SKIP=10,hint=ui.querySelector('b');
+    // Jessie, 20 Dec: hold Y to skip the supper to Ralena's memory, and again to skip the memory. It was ten seconds;
+    // 28 Dec: "that just feels like too long. Make it like 4 or 5 seconds". A tap of Y still talks or eats. Keyboard: hold E, Space or Enter. Touch: hold the corner chip.
+    const SKIP=4,hint=ui.querySelector('b');
     let held=0,needUp=false,keyHold=false,touchHold=false,hintText='',hintP=-1;
     let pushing=false,finger=false,tapQueued=false,letQueued=false,whispered=false,choice='',choiceAt=0,queued='',whisperAt=-1,noticed=0;
     let voice16=null;   // the recorded voices (055zzzzy), set below once the table is laid
