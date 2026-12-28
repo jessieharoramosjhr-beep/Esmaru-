@@ -45,11 +45,38 @@ The ten questions of [PERFORMANCE-MISTAKES.md](../PERFORMANCE-MISTAKES.md) are a
 
 ## How it is judged
 
-Beside photographs, bare to the breeches, front, side, back and sitting: lean, heavy, starving, strong, a woman and a man of the creator's, and Lisuna. A sheet for Jessie before it goes live.
+Beside photographs, front, side, back and sitting: lean, heavy, starving, strong. Men in their breeches, women in their under-dress; Lisuna covered in every picture, as [LISUNA-BODY.md](../LISUNA-BODY.md) asks. A woman and a man of the creator's, and Lisuna. A sheet for Jessie before it goes live.
 
 ## Order
 
 After 63 (weak spots), 10 (the crew) and 75 (the four of the raid). **Before 74:** the Pale Ones are starved people, and take this starved state. Task 15 (the creator) is another session's and not live: its files are read, not changed; the states go in as files of their own beside `one.bin`.
+
+## In character customization
+
+Jessie, 28 Dec 2026: "All of these things need to be added to the character customization so it can be used and make customization more dynamic".
+
+Taken as everything made today for bodies and faces, except Lisuna's own two models, which are hers:
+
+| Choice | Page | What the hand moves |
+|---|---|---|
+| **Weight** and **Strength**, on the new shapes | Body, Build | the sliders that are there (`fat`, `fit`) and the ring; they lay the new states over the made body instead of the December swelling |
+| **Where it sits**: belly, hips, seat, thighs, arms, chest, neck | Body, each part | the sliders that are there (`rf`, `rm`) lay the same states region by region |
+| **Marks of a life**: stretch marks, slack skin after a famine, how far veins and tendons stand out | Skin | new sliders, nothing on until chosen; what is lived afterwards adds to them |
+| **The new people as givers**: the crew's six, Avela, Ralena's sister, her husband, the raider | Face, every row | eyes, nose, mouth, jaw and the rest, one feature at a time, no names, never a whole face |
+| **Beards and stubble** | Hair | stubble by length as painted for the husband and the raider, beside the beards that are there |
+
+Lisuna's two and Mateo's states are played, not chosen: food, hunger and work bring them.
+The creator is task 15, another session's, not live yet. I hand over files and a note of how each is read; that session puts them on its pages, or I do once it is on `main`, whichever Jessie sees first.
+Bones are chosen; fat and muscle are where the person begins, and life goes on changing them, as the page already says. Clothes stay out of it.
+
+## Lisuna's two [J: her own body; the numbers G, from BODY-SHAPE 1 and LISUNA-BODY]
+
+She is a triangle: narrow shoulders, wide hips, a lean waist, a little soft low on the belly, 1.60 m. That stays her shape at any weight.
+- **Heavy:** it goes to hips, thighs and seat first and most, then the low belly and the backs of the arms, last the face (a softer jaw, fuller cheeks) and the upper back. The waist fills but is still the
+  narrowest place; the shoulders hardly widen. Thighs meet, knees dimple, a soft fold under the belly when she sits.
+- **Thin:** belly and chest go first, hips and thighs last, but the bone under them stays wide: hip bones stand out, the thighs part, the seat flattens. Collar bones, shoulder points, elbows, knees and wrists
+  show; cheeks and temples hollow, the eyes look larger. Further on, starving: ribs, spine, cords in the neck.
+- Her face stays hers and eighteen at every weight.
 
 ## What the skin does (searched 28 Dec 2026)
 
