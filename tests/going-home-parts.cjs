@@ -1,0 +1,108 @@
+/* The five ways tests/going-home.cjs goes (PART=home | alone | shore | asha | save). The stick walks her, A does what stands in the corner of the picture, and the pages turn on A.
+   A scene is beats (HH.goingHome16.beat). On this machine a frame is slow, so between two pictures the scene is stepped forward by hand: every beat still runs, with everything it sets off. */
+const pad=require('./xbox-pad.cjs'),SPEECH=/^“[^“”]+”$/;
+const KIT=X=>{
+  const{J,G,press,wait,shot,put,stick,st,ok}=X,seen=[],beats=[];
+  const step=(s,b)=>J(`HH.goingHome16.step(${s}${b?`,${JSON.stringify(b)}`:''})`);
+  const until=async(f,what,ms=60000)=>{const t=Date.now();let q;while(Date.now()-t<ms){q=await st();if(f(q))return q;await wait(80)}ok(false,'waited for '+what+' '+JSON.stringify(q));return q};
+  /* on her knees beside her, the voice given: what the beach was is tests/last-line.cjs */
+  const kneel=async(mum,extra)=>{
+    await J('(HH.lastLine16.lies(HH.lisunaDays.live().L.aulinai),1)');const b=await put(6)||await put(9)||await put(12);await wait(400);
+    await G(`(()=>{const L=HH.lastLine16,t=L.tick,b=L.spot;L.kneelAt(P.x,P.z);L.heard=${mum?"'ralena'":"''"};L.tick=function(){L.tick=t;return 'last16'};return 1})()`);
+    for(let i=0;i<80&&!await J('!!HH.lastLine16.args');i++)await wait(100);await wait(300);
+    await G(`(()=>{Object.assign(HH.lastLine16.args.ctx.story,${JSON.stringify({strandCloth:true,strandBraid:true,strandSong:true,strandSide:1,...extra})});HH.lastVoice16.warm('home');return 1})()`);return b};
+  const go=how=>G(`(HH.goingHome16.start({...HH.lastLine16.args,mum:HH.lastLine16.heard==='ralena'},'${how}'),1)`);
+  /* one scene: L = [beat, seconds into it, picture] */
+  const scene=async(live,L,then)=>{
+    let q=await until(q=>q.live===live&&!!q.beat,'the scene '+live,90000);await G('(HH.goingHome16.hold=true,1)');const got=[];
+    for(const[b,sec,pic,want]of L){for(let i=0;i<40&&(await st()).beat!==b;i++)await step(1,b);q=await st();got.push(q.beat);if(q.page){seen.push(q.page);if(!SPEECH.test(q.page))ok(false,'a caption nobody says: '+q.page)}if(want&&!want.test(q.page||''))ok(false,b+': says '+q.page);
+      if(pic){await step(sec);await shot(pic,3);q=await st();if(q.beat!==b)ok(false,pic+' is a picture of '+q.beat)}}
+    ok(JSON.stringify(got)===JSON.stringify(L.map(l=>l[0])),live+': '+got.join(', '));
+    if(then)await then();await G('(HH.goingHome16.hold=false,1)');for(let i=0;i<30&&(await st()).live===live&&!(await X.said())[2].length;i++)await step(1);beats.push(...got);return st()};
+  /* along the way on the stick, looking where it goes. n: what is left when to stop */
+  const walk=async(stop,ms,each)=>{const t=Date.now();let q;while(Date.now()-t<ms){q=await st();if(q.live!=='carry'||stop(q))break;await G('(()=>{const n=HH.islandNight.trace()?.near,p=n&&n[Math.min(2,n.length-1)];if(p)P.yaw=Math.atan2(-(p.x-P.x),-(p.z-P.z));P.pitch=-.34;return 1})()');await stick(-1);if(each)await each(q);await wait(110)}await stick(0);return q};
+  const face=(x,z,r,ms)=>(async()=>{const t=Date.now();let d=9;while(Date.now()-t<ms){d=await J(`(()=>{const dx=${x}-P.x,dz=${z}-P.z;P.yaw=Math.atan2(-dx,-dz);P.pitch=-.55;return Math.hypot(dx,dz)})()`);if(d<r)break;await stick(-1);await wait(90)}await stick(0);return d})();
+  /* the stones: walk to one, A; as many as she can hold; back to her, A. pics: how many are set -> file */
+  const stones=async(ms,pics={})=>{const t=Date.now();let mine=0,s=await st();
+    while(Date.now()-t<ms){s=await st();if(s.live!=='stones')break;for(const k in pics)if(s.set>=k){await shot(pics[k],2);delete pics[k]}
+      const n=await J('(()=>{let b=null,m=99;for(const p of HH.goingHome16.PILE)if(p.on&&!p.by){const d=Math.hypot(p.x-P.x,p.z-P.z);if(d<m){m=d;b=[p.x,p.z]}}return b})()');
+      if(s.arms<3&&n){await face(n[0],n[1],1.05,7000);await wait(120);const k=await st();if(/Pick/.test(k.key)){await press(pad.A);await wait(1300);if(pics.arms&&(await st()).arms>1){await shot(pics.arms,2);delete pics.arms}continue}if(!k.arms){await wait(500);continue}}
+      if(s.arms){const W=await J('[HH.goingHome16.W.x,HH.goingHome16.W.z]');await face(W[0],W[1],1.5,8000);await wait(120);const k=await st();if(/Lay/.test(k.key)){mine+=k.arms;await press(pad.A);await wait(2400)}else await wait(400)}else await wait(400)}
+    return{mine,q:await st()}};
+  const story=()=>J("(()=>{const s=(HH.islandNight.trace&&HH.islandNight.trace()?.story)||HH.lisunaDays.live()?.story||{},o={};for(const k of['strand','strandMoved','home16','grave16'])o[k]=s[k]??null;return o})()");
+  /* the one choice at the end, on the pad, and her day goes on */
+  const up=async()=>{for(let i=0;i<40&&!(await X.said())[2].length;i++){await step(1).catch(()=>0);await wait(150)}const n=(await X.said())[2];ok(n.length===1&&n[0]==='Get up.','one thing left to do: '+n.join(' | '));for(let i=0;i<4&&(await X.said())[2].length;i++){await wait(500);await press(pad.A);await wait(500)}
+    ok(await X.free(),'and the day is hers again');const s=await story();ok(!s.home16&&!!s.grave16,'the save keeps where she lies and nothing of the way: '+JSON.stringify(s.grave16));return s};
+  const clean=async()=>{const q=await st();ok(!q.err&&!q.verr,'nothing went wrong inside '+(q.err||q.verr||''))};
+  return{step,until,kneel,go,scene,walk,face,stones,story,up,clean,seen,beats};
+};
+const TOLD={knocked:true,fold:'kept'};
+module.exports={STORY:{home:{...TOLD},alone:{fold:'kept',warning:'silent'},shore:{},asha:{},save:{}},
+  /* her mother came down the beach. The choice, the lift, the way, the wall, the stones */
+  async home(X){
+    const{J,G,press,wait,shot,ok,st,said}=X,k=KIT(X);await k.kneel(true);
+    /* from the beach scene itself: its last choice, on the pad */
+    let found=false;for(let i=0;i<160&&!found;i++){const nav=(await said())[2];const at=nav.findIndex(t=>/Take her home/.test(t));if(at>=0){ok(nav.some(t=>/Bury her here/.test(t)),'she can be taken home or buried here: '+nav.join(' | '));for(let j=0;j<8;j++){const c=await X.page.evaluate(()=>[...document.querySelectorAll('#lisunaNight nav button')].findIndex(b=>b.getAttribute('aria-current')==='true'));if(c===at)break;await press(c<at?13:12);await wait(160)}await wait(450);await press(pad.A);found=true;break}if(nav.length){await wait(450);await press(pad.A);await wait(200)}else await J('(HH.lastLine16.acted.step(4),1)');await wait(60)}
+    ok(found,'came to the choice');await J('(HH.lastLine16.acted.hold=true,1)');for(let i=0;i<60&&!/lift|heave|up/.test(await J('HH.lastLine16.beat||""'));i++)await J('(HH.lastLine16.acted.step(.4),1)');await J('(HH.lastLine16.acted.step(1.6),1)');await shot('home-1-the-lift');await J('(HH.lastLine16.acted.hold=false,1)');for(let i=0;i<40&&(await st()).live!=='carry';i++){await J('(HH.lastLine16.acted.step(1),1)');await wait(80)}
+    let q=await k.until(q=>q.live==='carry','carrying her',60000);ok(q.live==='carry'&&q.song==='carry','she carries her, and the song starts now: '+q.song);
+    /* her weight: she sinks in her arms, A holds her up again; left alone, Lisuna goes down */
+    const p0=q.p;q=await k.walk(q=>q.key==='Hold her up',40000);await X.stick(0);ok(q.key==='Hold her up'&&q.sag>.3,'she grows heavy: '+q.sag);await shot('home-2-heavy');await press(pad.A);await wait(700);q=await st();ok(q.hoists===1&&q.grip>.9,'A holds her up again');ok(Math.hypot(q.p[0]-p0[0],q.p[2]-p0[2])>3,'the stick walks her: '+Math.hypot(q.p[0]-p0[0],q.p[2]-p0[2]).toFixed(1)+' m');
+    await G('(HH.goingHome16.skip=1,1)');q=await k.until(q=>q.left!==undefined&&q.left<60&&q.live==='carry','most of the way later',60000);await wait(1500);let pic=0;q=await k.walk(q=>q.live!=='carry',150000,async q=>{if(q.key==='Hold her up')await press(pad.A);if(!pic&&/always ran ahead/.test(q.said)){pic=1;await shot('home-3-the-heavy-end')}});ok(pic===1,'“You always ran ahead. I always got the heavy end.”');
+    q=await k.scene('wall',[['the wall',2.4,'home-4-the-wall'],['one of the Pale',1.8,'home-5-one-of-the-pale',/one of the Pale/],['our own',1],['her name',1.8,'home-6-her-name',/Her name is Aulinai/],['do not come back',1.6,'home-7-they-dont-come-back',/don’t come back/],['her arms',1.6,'home-8-her-arms'],['nobody moves',2.5,'home-9-nobody-moves'],['somebody',1.5],['speaks',1.6,'home-10-somebody-does',/carry the stones|mine too|ours first/],['one after the other',4.6,'home-11-one-after-the-other']]);
+    q=await k.scene('lay',[['kneels',1],['lays her down',2.6,'home-12-down'],['her face',2.8,'home-13-her-face'],['gets up',1]]);
+    const r=await k.stones(200000,{4:'home-14-the-stones',11:'home-15-most-of-them',arms:'home-16-three-at-the-most'});ok(r.q.live==='after'&&r.q.set>=9,'she and the others set '+r.q.set+' stones, '+r.mine+' of them hers');ok(r.mine>0&&r.mine<r.q.set,'the others carried too');
+    q=await st();ok(q.song==='light','at the last stone the song opens: '+q.song+' '+q.songAt);await k.scene('after',[['the last stone',3,'home-17-the-last-stone'],['they go',5,'home-18-they-go'],['the sea',4,'home-19-the-sea']]);
+    const s=await k.up();ok(s.strand==='home'&&s.grave16.on==='himal'&&!!s.grave16.who,'she lies at Himal, inside, because '+s.grave16.who+' spoke');await k.clean()},
+  /* nobody came, and nobody has a reason: she walks home with her, finds her mother at the quern, and the two of them bury her outside the wall */
+  async alone(X){
+    const{G,J,press,wait,shot,ok,st}=X,k=KIT(X);await k.kneel(false,{fold:'',account:''});await k.go('home');
+    let q=await k.until(q=>q.live==='carry'&&q.left>0,'carrying her',60000);await G('(HH.goingHome16.skip=1,1)');await wait(3500);q=await k.until(q=>q.live==='carry'&&q.left>0&&q.left<60,'nearly home',60000);await wait(1200);
+    /* left to sink, Lisuna goes down on a knee, and has to get up */
+    let t=Date.now();while(Date.now()-t<60000&&(await st()).ph!=='down')await k.walk(q=>q.ph==='down',9000);q=await k.until(q=>q.key==='Get up','down on a knee',30000);await shot('alone-1-down');await press(pad.A);await wait(2200);ok((await st()).ph!=='down','and gets up again');
+    q=await k.walk(q=>q.live!=='carry',150000,async q=>{if(q.key==='Hold her up')await press(pad.A)});
+    await k.scene('mother',[['grinds',2.2,'alone-2-the-quern'],['mom',1.4,'alone-3-mom',/^“Mom.”$/],['the stone stops',1.6,'alone-4-the-stone-stops'],['she comes',3.4,'alone-5-she-comes'],['a hand under her head',2,'alone-6-a-hand-under-her-head']]);
+    q=await k.until(q=>q.live==='carry'&&q.left>0,'the two of them',60000);if(q.left>50){await G('(HH.goingHome16.skip=1,1)');await wait(3500)}let pic=0;q=await k.walk(q=>q.live!=='carry',150000,async q=>{if(q.key==='Hold her up')await press(pad.A);if(!pic&&q.left<18){pic=1;await shot('alone-7-the-two-of-them')}});
+    await k.scene('wall',[['the wall',1],['one of the Pale',1],['our own',1],['her name',1],['do not come back',1],['her arms',1],['nobody moves',5.5,'alone-8-nobody-moves'],['her mother goes past them',3.8,'alone-9-past-them'],['speaks',1.6,'alone-10-here-then',/Here, then/],['here',1.4,'alone-11-here']]);
+    await k.scene('lay',[['kneels',1],['lays her down',2.6,'alone-12-outside-the-wall'],['her face',1],['gets up',1]]);
+    const r=await k.stones(240000,{10:'alone-13-the-two-of-them'});ok(r.q.live==='after'&&r.q.set>=9,'Lisuna and her mother set '+r.q.set+' stones, '+r.mine+' of them hers');
+    await k.scene('after',[['the last stone',1],['they go',5,'alone-14-nobody-to-go'],['the sea',4,'alone-15-the-sea']]);
+    const s=await k.up();ok(s.strand==='home'&&s.grave16.on==='himal'&&!s.grave16.who,'she lies outside the wall, and nobody spoke');await k.clean()},
+  /* on the beach, alone: find the place, dig with your hands, stones; and what one tide does when it is too low */
+  async shore(X){
+    const{G,J,press,wait,shot,stick,ok,st}=X,k=KIT(X);await k.kneel(false);await k.go('shore');
+    let q=await k.until(q=>q.live==='dig','looking for a place',60000);for(let i=0;i<70;i++){q=await st();if(q.key==='Here')break;await G('(P.yaw+=.5,P.pitch=-.6,1)');if(i%4===3){await stick(-.8);await wait(600);await stick(0)}await wait(180)}
+    ok(q.key==='Here','a place on the black sand');await shot('shore-1-here');await press(pad.A);await wait(300);
+    for(let i=0;i<70;i++){await press(pad.A);await wait(60);const d=await J('[HH.goingHome16.dug,HH.goingHome16.live]');if(i===7)await shot('shore-2-by-hand',1);if(i===15)await shot('shore-3-deeper',1);if(d[1]==='lay')break}
+    const n=await J("(HH.lastLine16.args.ctx.story.home16||{}).dug");ok(n>17,'dug by hand: '+n+' times, because the sand runs back in');
+    await k.scene('lay',[['kneels',1],['lays her down',2.6,'shore-4-here-hold-on',/Here. Hold on/],['her face',2.8,'shore-5-her-face'],['gets up',1]]);
+    const r=await k.stones(300000,{4:'shore-6-the-stones',13:'shore-7-covered'});ok(r.q.live==='after'&&r.mine===r.q.set,'every stone is hers: '+r.mine);
+    await k.scene('after',[['the last stone',1],['they go',5,'shore-8-nobody'],['the sea',4,'shore-9-the-sea']]);
+    const s=await k.up(),v=s.grave16;ok(s.strand==='shore'&&v.on==='shore','she lies where Lisuna dug: '+JSON.stringify(v));
+    /* another day, and it was too low */
+    const live="HH.lisunaDays.live().story.grave16";await G(`(()=>{const v=${live};v.low=1;v.id='yesterday';P.x=v.x+1.2;P.z=v.z+1.2;P.y=c117Gy(P.x,P.z)+.05;P.vx=P.vz=0;P.yaw=Math.atan2(-(v.x-P.x),-(v.z-P.z));P.pitch=-.5;return 1})()`);await wait(1200);
+    const w=await J(live);ok(w.low===2&&w.set.length===9,'a tide has been over it: '+w.set.length+' stones left');await shot('shore-10-after-the-tide');
+    await press(3);q=await k.until(q=>q.live==='stones','putting them back',20000);const r2=await k.stones(150000);ok(r2.q.live==='after'&&r2.q.set>=13,'she puts them back: '+r2.q.set);
+    await k.scene('after',[['the last stone',1],['they go',1],['the sea',4,'shore-11-put-back']]);await k.up();await k.clean()},
+  /* Asha had her promise */
+  async asha(X){
+    const{J,G,wait,shot,ok,st}=X,k=KIT(X);await k.kneel(false,{talk16:{asks:{aulinai:'yes'}}});
+    /* at the stones: the last one of a grave on the beach, and Asha comes with the water */
+    const at=await J("(()=>{const b=HH.lastLine16.spot,sea=HH.lastLine16.args.sea,x0=b.x-sea[0]*2,z0=b.z-sea[1]*2;let best=null,c=1e9;for(let r=0;r<9;r+=.7)for(let i=0;i<12;i++){const x=x0+Math.sin(i*.5236)*r,z=z0+Math.cos(i*.5236)*r,y=c117Gy(x,z);if(y<SEA+1.05)continue;const e=Math.abs(c117Gy(x+1,z)-y)+Math.abs(c117Gy(x-1,z)-y)+Math.abs(c117Gy(x,z+1)-y)+Math.abs(c117Gy(x,z-1)-y)+r*.05;if(e<c){c=e;best=[x,z]}}return best})()");
+    await G(`(()=>{const G=HH.goingHome16,s=HH.lastLine16.args.ctx.story;s.home16={mum:0,s:1,at:'stones',beach:1,on:'shore',x:${at[0]},z:${at[1]},yaw:Math.atan2(-HH.lastLine16.args.sea[1],HH.lastLine16.args.sea[0]),set:[0,1,2,1,1,0,2,2,2,2,1,0,2,2]};G.resume(HH.lastLine16.args);return 1})()`);
+    const r=await k.stones(60000);ok(r.q.live==='after','the last stone');await k.scene('after',[['the last stone',1],['they go',1],['the sea',1]]);
+    const L=[['she comes',3.4,'asha-1-she-comes'],['you sang it',1.8,'asha-2-you-sang-it',/^“You sang it to her.”$/],['all of it',1.6,'asha-3-all-of-it',/^“All of it.”$/],['the jar',4.4,'asha-4-the-jar'],['who it is for',2.4,'asha-5-who-its-for',/She isn’t coming home/],['they stay',4.2,'asha-6-they-stay']];
+    await k.scene('asha',L);await k.up();
+    /* and if she was only covered, that evening beside her */
+    const k2=KIT(X);await k2.kneel(false);const e=await G("(()=>{const x=HH.lastLine16.args,s=x.ctx.story;s.home16=undefined;s.grave16=undefined;s.strand='cape';s.strandWith='leaves';s.strandSide=1;s.strandSong=true;s.talk16.asks.aulinai='yes';return HH.goingHome16.evening({...x,mum:0})})()");ok(e===true,'Asha finds her on the beach that evening too');
+    await k2.scene('asha',L.map(l=>[l[0],l[1],l[2].replace('asha-','beach-'),l[3]]));for(let i=0;i<4&&(await X.said())[2].length;i++){await wait(500);await X.press(pad.A);await wait(500)}ok(await X.free(),'and the day goes on');await k.clean()},
+  /* the game closed at every stage, and opened again: the save alone brings her back there */
+  async save(X){
+    const{J,G,wait,shot,ok,st}=X,k=KIT(X);await k.kneel(true);
+    const at=async(name,h,live,pic)=>{await G(`(()=>{const G=HH.goingHome16,s=HH.lastLine16.args.ctx.story;G.clear();s.home16=JSON.parse('${JSON.stringify(h)}');if(!G.owns(s))return 0;G.resume(HH.lastLine16.args);return 1})()`);const q=await k.until(q=>q.live===live&&!q.err,name,40000);await wait(900);if(pic)await shot(pic,3);ok(q.live===live&&!(await st()).err,'opened again '+name+': '+live);return q};
+    await at('on the way home, nobody told',{at:'mother',mum:0,s:-1,set:[]},'carry','save-1-on-the-way');
+    await at('on the way to Himal',{at:'himal',mum:1,s:-1,set:[]},'carry','save-2-with-her-mother');
+    await at('at the wall',{at:'wall',mum:1,s:-1,set:[]},'wall','save-3-at-the-wall');
+    const h=await J("(()=>{const h=HH.goingHome16.himal();return[h.c.x,h.c.z,h.sea]})()");
+    const q=await at('at the stones',{at:'stones',on:'himal',mum:1,who:'Oren Clay',s:-1,x:+h[0].toFixed(2),z:+h[1].toFixed(2),yaw:+h[2].toFixed(3),set:[0,1,2,1]},'stones','save-4-at-the-stones');ok(q.set>=4,'and the stones already set are there: '+q.set);
+    await at('digging',{at:'shore',on:'shore',mum:0,s:1,set:[]},'dig','save-5-on-the-beach');await k.clean()},
+};

@@ -73,12 +73,23 @@
   const GRIND = { roll: .3, out: .2, wrist: .2 }, K = { ph: '', t: 0, said: 0, mum: null, stand: 0, lost: 0, best: 0, prevYaw: 0, sw: 0, heavy: 0, hoist: 9 }; G.K = K;
   /* on: she has been carrying her for a while already, and this is further along the same way */
   const WALK = 30, SKIP = 84, REST = 46, SPEED = .95;
+  /* The way somebody goes with a body in their arms: on dry ground, and down a drop only where there is no other way. The game's own search (findPath, 002) walks along the sea floor when that is shorter and
+     lets itself fall three metres, so this one goes over the land a column at a time and pays for every drop. Once, while the picture changes; null if there is no such way, and then the old one is taken */
+  function dry16(a, b) {
+    const m = 90, x0 = Math.max(2, Math.floor(Math.min(a.x, b.x) - m)), x1 = Math.min(SX - 3, Math.ceil(Math.max(a.x, b.x) + m)), z0 = Math.max(2, Math.floor(Math.min(a.z, b.z) - m)), z1 = Math.min(SZ - 3, Math.ceil(Math.max(a.z, b.z) + m)), w = x1 - x0 + 1, n = w * (z1 - z0 + 1);
+    const top = new Int16Array(n), cost = new Float32Array(n).fill(1e9), from = new Int32Array(n).fill(-1), shut = new Uint8Array(n), open = new Heap(), bx = Math.floor(b.x), bz = Math.floor(b.z), LEVEL = [0, 1, -1, -2, -3], high = (i, y) => { if (top[i]) return top[i]; const x = x0 + i % w, z = z0 + (i / w | 0); for (let k = 0; k < 5; k++) if (y + LEVEL[k] > SEA && standOK(x, y + LEVEL[k], z)) return y + LEVEL[k]; return -9; };
+    const s = Math.floor(a.x) - x0 + (Math.floor(a.z) - z0) * w; top[s] = high(s, Math.floor(a.y + .1)); if (top[s] < 0) return null; cost[s] = 0; open.push(0, s);
+    while (open.size) { const i = open.pop()[1]; if (shut[i]) continue; shut[i] = 1; const x = x0 + i % w, z = z0 + (i / w | 0); if (Math.abs(x - bx) < 2 && Math.abs(z - bz) < 2 && Math.abs(top[i] - b.y) < 2) { const P16 = [{ x: b.x, y: b.y, z: b.z }]; for (let q = i; q !== s; q = from[q]) P16.push({ x: x0 + q % w + .5, y: top[q] + .02, z: z0 + (q / w | 0) + .5 }); P16.push({ x: a.x, y: a.y, z: a.z }); return P16.reverse(); }
+      for (let d = 0; d < 4; d++) { const X1 = x + (d === 0) - (d === 1), Z1 = z + (d === 2) - (d === 3); if (X1 < x0 || X1 > x1 || Z1 < z0 || Z1 > z1) continue; const j = X1 - x0 + (Z1 - z0) * w; if (shut[j]) continue; const y = high(j, top[i]), up = y - top[i]; if (y < 0 || up > 1 || up < -3) continue; const c = cost[i] + (window.TREAD16 ? cl(TREAD16.cost(X1 + Z1 * SX), .5, 2) : 1) + (up < -1 ? up * up * 9 : up ? .6 : 0) + (y === SEA + 1 ? 1 : 0); if (c < cost[j]) { cost[j] = c; top[j] = y; from[j] = i; open.push(c + (Math.abs(X1 - bx) + Math.abs(Z1 - bz)) * .7, j); } } }
+    return null;
+  }
+  G.dry16 = dry16;
   function carry(where, from, on) {
     const { ctx, L, id } = X, s = story(), h = himal(), mum = s.home16.mum; W.A = null; G.setStory(s); s.home16.at = where; X.save();
     const home = L.start, near = HH.birthday16?.clearing?.(home) || home, dest = where === 'mother' ? X.dry(near.x, near.z) || home : h ? h.at : L.edge || home;
     const village = HH.village16?.start(ctx, s.prep16, L, id); for (const n in G.START) slow(n, G.START[n]); G.sag = on ? .3 : 0; G.grip = on ? .72 : 1; Object.assign(K, { ph: '', t: 0, stand: 0, lost: 0, best: 0, prevYaw: P.yaw, sw: 0, hoist: 9, way: 0, cut: 0, on: !!on, px: NaN }); ACT.length = 0; K.mum = mum ? G.add('Mira Vale', P.x + C.s * Math.cos(P.yaw) * .8, P.z - C.s * Math.sin(P.yaw) * .8, P.yaw, { at: G.HD, handT: 1, hs: C.s > 0 ? 0 : 1 }) : null; G.dead(X.site); G.live = 'carry'; G.bare(true); if (K.mum) { slow('mum', 0); to('mum', 1, 2); }
     if (!G.M.name) G.song('carry', from ? 3 : .8); VO()?.warm?.('home');
-    ctx.travel('going16', dest, { from, pace: .55, noJump: true, chapter: '', goal: 'Take her home', hint: '', tod: hour(), reach: where === 'mother' ? 3.3 : 1.9,
+    ctx.travel('going16', dest, { from, route: dry16(from || P, dest) || undefined, pace: .55, noJump: true, chapter: '', goal: 'Take her home', hint: '', tod: hour(), reach: where === 'mother' ? 3.3 : 1.9,
       actor(h16, speed) { const o = G.ME; C.x = P.x; C.z = P.z; C.y = P.y; C.yaw = P.yaw; const mine = !HH.shots16?.live; G.setOwn(mine); G.own = mine; G.cradle(G.sag); G.frame(); G.lisuna(1); o.chase16 = true; o.spd = speed; o.anim = P.bob * 1.8; o.mvf = Math.min(1, speed / 1.9); c117Cast('Lisuna', P.x, P.y, P.z, P.yaw, 'home16me', o); },
       cast() { C117.cast.push(G.dead(X.site)); G.limp(); G.people(); if (where === 'mother') village?.draw?.(); },
       tick(dt, P0, leg, route, i, b, held) { try { return walk(Math.min(dt, .1), leg, route, i, b, held, where); } catch (e2) { G.bad(e2, 'walk'); } } },
@@ -309,8 +320,8 @@
     if (h.at === 'wall') { const q = himal(); if (q) { x.ctx.island.place(q.at, { x: q.gx, z: q.gz }); return wall(); } } if (h.at === 'shore') { x.ctx.island.place(near, S0); P.x = near.x; P.z = near.z; return shore(); } return carry(h.at === 'himal' ? 'himal' : 'mother', h.at === 'himal' && h.mum && !h.beach ? x.L.start : near); };
 
   /* ---------- and there she lies. On every day after this one, whoever goes there ---------- */
-  function lies(q) { const v = q.story.grave16; if (!v || !Array.isArray(v.set) || Math.hypot(P.x - v.x, P.z - v.z) > 70) return; grave(v, q.id === 'later16'); }
-  function grave(v, third) { W.x = v.x; W.z = v.z; if (W.yaw !== v.yaw) W.A = null; W.yaw = v.yaw; G.mound(v.set); if (v.on === 'shore') pit(1, 1);
+  function lies(q) { const v = q.story.grave16; if (!v || !Array.isArray(v.set) || Math.hypot(P.x - v.x, P.z - v.z) > 70) return; stands(v, q.id === 'later16'); }
+  function stands(v, third) { W.x = v.x; W.z = v.z; if (W.yaw !== v.yaw) W.A = null; W.yaw = v.yaw; G.mound(v.set); if (v.on === 'shore') pit(1, 1);
     /* outside the wall: on the third day somebody has put a stone on it, and it was not you */ if (v.on === 'himal' && !v.who && third) { const c = Math.cos(v.yaw), n = Math.sin(v.yaw); G.stoneAt(1, 2, 1, v.x + .30 * c, W.y + .46, v.z - .30 * n, 1.2, .62); } }
   { const L = HH.lastLine16, was = L.cast; L.cast = function (h, q) { G.frame(); const r = was.apply(this, arguments); try { if (G.on && q.story.grave16) lies(q); } catch (e) { G.bad(e, 'lies'); } return r; }; }
   /* too low on the beach: one tide, and the top stones are gone. They can be put back */
@@ -318,7 +329,7 @@
   /* and in Mateo's days (055zzza): she is where Lisuna laid her, not on the beach. He can walk up to a mound of stones on black sand, or see one that the others were not asked about, and nobody tells him */
   const AFT = { v: null };
   { const F = HH.firstStrand, was = F.check; F.check = function (shore) { const s = shore?.lisuna, v = s?.grave16; AFT.v = null; if (!G.on || !v || !Array.isArray(v.set) || s.strand !== 'home' && s.strand !== 'shore') return was.apply(this, arguments); if (!shore.on || !shore.aulinai) return; if (v.low === 1) { v.low = 2; v.set = v.set.slice(0, 9); } AFT.v = v; }; }
-  G.world = () => { const v = AFT.v; if (!v || G.live || HH.lisunaDays?.live?.() || Math.hypot(P.x - v.x, P.z - v.z) > 70) return; G.frame(); grave(v, true); };
+  G.world = () => { const v = AFT.v; if (!v || G.live || HH.lisunaDays?.live?.() || Math.hypot(P.x - v.x, P.z - v.z) > 70) return; G.frame(); stands(v, true); };
   G.back = x => { open(x); const s = story(), v = s.grave16; s.home16 = { at: 'stones', on: v.on, x: v.x, z: v.z, yaw: v.yaw, set: v.set.slice(), mum: 0, asha: 1, heap: 1, who: v.who }; W.x = v.x; W.z = v.z; W.yaw = v.yaw; W.A = null; G.plan(); set = s.home16.set; ACT.length = 0; stones(v.on); };
   Object.defineProperties(G, Object.getOwnPropertyDescriptors({ himal, cut, LENS, get cam() { return cam; }, get set16() { return set; }, get arms() { return ARM; }, PILE, get act() { return A; }, SHOT: SH, get X() { return X; }, get now() { return NOW; } }));
 })();
