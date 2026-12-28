@@ -63,14 +63,16 @@ HH.bodySteps16 = (() => {
   };
   api.job = job;
   /* ---------- who waits for one ---------- */
-  const phone = () => S.phone1202 === true, C = HU.cache, FINE = [.48, .9, 1.3], front = [], back = [], rest = new Map(); let one = null, looked = 0, seen = null;
+  const phone = () => S.phone1202 === true, C = HU.cache, PLAIN = .48, front = [], back = [], rest = new Map(); let one = null, looked = 0, seen = null;
   const idle = () => !api.on || !running || inMenu || HU.singleActorDetail > 0 || CAS.on || (typeof CHARLAB !== 'undefined' && CHARLAB.on) || !!(HH.warm16 && HH.warm16.busy);
   const has = (l, dn, age, ok, eff) => { const b = HU.res; HU.res = l; try { return C.has(huKey(dn, age, ok, eff)); } finally { HU.res = b; } };
-  const detail = i => phone() ? FINE[i] : i > 1 ? Math.max(1.3, HU.res || 1) : Math.max(.3, (HU.res || 1) * HU_TIERS[2 - i]);
   const played = dn => { try { return !!FAM.dna && FAM.dna.uid === dn.uid; } catch (_) { return true; } };
   const same = (w, dn, ok, l) => w.dn.uid === dn.uid && w.v === dn._v && w.ok === ok && w.l === l;
-  /* a body of theirs that is there already: the plainest one that is finer, or else the finest one that is plainer */
-  function other(l, dn, age, ok, eff) { let q = 0; for (let i = 0; i < 3; i++) { const d = detail(i); if (Math.abs(d - l) < .001 || !has(d, dn, age, ok, eff)) continue; if (d > l) return d; q = d; } return q; }
+  /* a body of theirs that is there already, however fine: the plainest one that is finer, or else the finest one that is plainer. (On computers how fine a body is follows the sharpness, so any number may be in the list) */
+  function other(l, dn, age, ok, eff) {
+    const b = HU.res; let k; HU.res = .7777123; try { k = huKey(dn, age, ok, eff); } finally { HU.res = b; } const i = k.indexOf(':0.7777123:'), A = k.slice(0, i + 1), Z = k.slice(i + 10); let up = 1e9, down = 0;
+    for (const [q, m] of C) if (!m.unseen16 && q.startsWith(A) && q.endsWith(Z)) { const d = +q.slice(A.length, q.length - Z.length); if (d >= l && d < up) up = d; else if (d < l && d > down) down = d; } return up < 1e9 ? up : down;
+  }
   /* somebody with a model and clothes of their own, near enough to be drawn with them (055zzz7b): of the old body only the measures are wanted, and those are let go of as points at once (055zzzzzzx) */
   const reach = () => S.quality === 0 || (HU.res || 1) < .7 || phone() ? 26 : 46, far = e => e ? Math.hypot(e.x - camEx, e.z - camEz) : 0;
   const model = (dn, age) => { try { const f = PEOPLEHAIR16.fileOf(dn, age); return !!f && PEOPLE16.own.has(f); } catch (_) { return false; } };
@@ -84,8 +86,8 @@ HH.bodySteps16 = (() => {
      how: 'measures' and 'body' come from 055zzzzzzx, which knows whether a model covers them in this very picture. Whoever turns out to be seen after all and has no body at all gets the plain one at once: better than a hole */
   api.instead = (dn, age, ok, eff, l, must, how) => {
     if (idle() || played(dn)) return 0; const m = how !== 'body' && model(dn, age) && (!!how || far(seen) < reach()); if (m && phone() && l > .9) l = .9;
-    if (has(l, dn, age, ok, eff) || m && !how && measured(dn, age, ok, eff)) return 0; let o = other(l, dn, age, ok, eff);
-    if (!o && how === 'body' && l > detail(0) + .01) o = detail(0); if (!o && must) return 0; ask(front, dn, age, ok, eff, l, null, m ? { measures: true } : null); return o || -1;
+    if (has(l, dn, age, ok, eff) || m && !how && measured(dn, age, ok, eff)) return 0; let o = other(l, dn, age, ok, eff); if (o >= l && o < l * 1.7) return o;   /* as good as the one asked for */
+    if (!o && how === 'body' && l > PLAIN) o = PLAIN; if (!o && must) return 0; ask(front, dn, age, ok, eff, l, null, m ? { measures: true } : null); return o || -1;
   };
   { const h0 = humanDraw; humanDraw = function (e) { seen = e; try { return h0.apply(this, arguments); } finally { seen = null; } };
     const c0 = cannibalDraw; cannibalDraw = function (e) { seen = e; try { return c0.apply(this, arguments); } finally { seen = null; } };
@@ -101,9 +103,9 @@ HH.bodySteps16 = (() => {
     const R = phone() ? 46 : Math.min(60, HU.lod), rc = reach(); let b = null, bd = R;
     for (let i = 0; i < ents.length; i++) { const e = ents[i]; if (!e || e.dead || e.hidden || !(e.v || e.type === 'cannibal')) continue; const d = far(e); if (d >= bd || rest.get(e) > t) continue;
       const c = !e.v, dn = c ? cannibalDNA(e) : dnaOf(e), ok = c ? 'everyday' : outfitKeyFor(e), age = c ? 30 : e.v.age ?? 30, eff = ok === 'work' ? workOutfit(dn, e) : null, m = !c && model(dn, age); let need = 0;
-      if (!played(dn)) { if (m && d < rc + 8 && !measured(dn, age, ok, eff)) need = 2; else if (!m || d > rc - 3) { need = 1; for (let k = 0; k < 3 && need; k++) if (has(detail(k), dn, age, ok, eff)) need = 0; } }
+      if (!played(dn)) { if (m && d < rc + 8 && !measured(dn, age, ok, eff)) need = 2; else if (!m || d > rc - 3) need = other(PLAIN, dn, age, ok, eff) ? 0 : 1; }
       if (!need) { rest.set(e, t + 2000); continue; } b = { e, dn, age, ok, eff, need }; bd = d; }
-    if (rest.size > 300) rest.clear(); if (!b) return; rest.set(b.e, t + 1500); ask(back, b.dn, b.age, b.ok, b.eff, b.need > 1 && phone() ? .9 : detail(0), b.e, b.need > 1 ? { measures: true } : null);
+    if (rest.size > 300) rest.clear(); if (!b) return; rest.set(b.e, t + 1500); ask(back, b.dn, b.age, b.ok, b.eff, b.need > 1 && phone() ? .9 : PLAIN, b.e, b.need > 1 ? { measures: true } : null);
   }
   function hand(w) {   /* into the list, by the way every body goes */
     const J = w.J, ab = gl.getParameter(gl.ARRAY_BUFFER_BINDING), was = HU.res, o = HU.singleActorDetail; J.js = JSON.stringify(J.src.out[J.ok]); READY.push(J); HU.res = w.l; if (phone()) HU.singleActorDetail = w.l;
