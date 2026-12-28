@@ -9,16 +9,18 @@
        second on a fast computer, every 2.5 seconds while things change. Half of that was one line in 055zzzzz9 which wrote down all
        houses and joined them into one text for every one of the 102,400 squares of the island;
      the lie of the fog (039 fog9Map): 120 to 184 thousandths, although it depends on the height of the ground alone.
+   And with a road on the island this never stopped: working out the lie of the roads again gave a new road each time, equal to the last.
    What:
      1. how much open sky a place sees asks for the houses once a change, not once a square;
      2. the height map is made in strips of sixteen rows, the strip you stand in first, each sent to the graphics chip as soon as it is
         done; the strips not yet done keep what they had. The very first one is made whole, behind the loading screen;
-     3. the fog's map is left alone as long as no ground was raised or dug, and is made row by row when it was.
+     3. the fog's map is left alone as long as no ground was raised or dug, and is made row by row when it was;
+     4. the lie of the roads that comes out the same as before counts as the same road.
    The numbers are the same to the last bit (tests/slow-work.cjs compares them). One job at a time, a few thousandths of a second at
    most in a picture; nothing is allocated in a picture. Off with ?slowwork=old.
    ===================================================================================================================== */
 HH.slow16 = (() => {
-  const api = { on: !/[?&]slowwork=old/.test(location.search), err: null, ground: 0, strips: 0, fog: 0, fogSame: 0, most: 0, now: '' };
+  const api = { on: !/[?&]slowwork=old/.test(location.search), err: null, ground: 0, strips: 0, fog: 0, fogSame: 0, roads: 0, roadSame: 0, most: 0, now: '' };
   const N = SX, ROWS = 16, clampN = (v, m) => v < 0 ? 0 : v > m ? m : v;
   const limit = () => S.phone1202 === true ? 1.6 : 3;
 
@@ -78,6 +80,15 @@ HH.slow16 = (() => {
           if (same()) api.fogSame++; else { G.set(terrainHeights); if (!F) F = { srf: new Float32Array(SX * SZ), T: new Float32Array(SX * SZ), B5: new Float32Array(SX * SZ), B3: new Float32Array(SX * SZ), D: new Uint8Array(SX * SZ * 4), I: null }; F.I = typeof isl119 === 'function' ? isl119() : { cx: SX / 2, cz: SZ / 2, r: SX / 2 }; hs[0] = SEA - 3; hs[1] = FOG119.hmax + 6; phase = 0; at = 0; } } }
       const t = FOG119.hT, r = fog0.apply(this, arguments);
       if (FOG119.hT !== t) { G = G && G.length === terrainHeights.length ? G : new terrainHeights.constructor(terrainHeights.length); G.set(terrainHeights); ver = told = worldVer; phase = -1; }
+      return r; }; }
+
+  /* 4. the lie of the roads (009 rfBuild, 051). It is worked out again after every change of the world, twice, and each time 051 lowers a few corners under the road once more: so two or three pieces of
+     ground were built again every time, and everybody who asks "is this still the same road?" (the ground's map above, 001's footing) heard no. The same result is the same road */
+  if (typeof rfBuild === 'function' && typeof RF !== 'undefined') { const rf0 = rfBuild, held = [], hold = function (i) { held.push(i); return this; };
+    rfBuild = function () { const y = RF.y, w = RF.w; if (!api.on || !y || !w) return rf0.apply(this, arguments);
+      let r; held.length = 0; dirtyChunks.add = hold; try { r = rf0.apply(this, arguments); } finally { delete dirtyChunks.add; }
+      const Y = RF.y, W = RF.w; let same = Y.length === y.length; for (let i = 0; same && i < y.length; i++) same = W[i] === w[i] && (w[i] <= 0 || Y[i] === y[i]);
+      if (same) { RF.y = y; RF.w = w; api.roadSame++; } else { api.roads++; for (const i of held) dirtyChunks.add(i); }
       return r; }; }
 
   /* a little in every picture */
