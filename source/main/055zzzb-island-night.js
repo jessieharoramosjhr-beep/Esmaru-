@@ -208,6 +208,7 @@ HH.islandNight=(()=>{
     Object.assign(dna,{storyWear16:'Aulinai',islandBorn115:true,hhOriginalAge:19,fat:.01,fit:.06,hair:{style:'bob',col:0},skinRGB:[.72,.668,.604]});   /* she came back Pale (docs/LISUNA.md; Jessie, 24 Dec: "make sure aulinai has pale skin"): a quarter her own brown, the rest chalk, as turnedDNA (011) has it */
     const runner={...route[Math.min(5,end)],i:Math.min(6,end),anim:0,mvf:0,v:0,wait:false,done:false,gaveUp:false};
     const marker={title:'Follow Aulinai',person:0,auto837:true};
+    HH.phoneFaces16?.ahead?.([{dna,age:19,detail:.48,when:()=>!runner.done},{dna,age:19,measures:true,when:()=>!runner.done}]);   /* made behind the dark; a tenth of a second each when she stepped out of the trees (docs/PERFORMANCE.md) */
     const act={camera:null,marker:null,shot:{dur:1,act117:stage}};
     let speech=0,mood='',mode='home',title='',speaker='',time=0,beat=0,progress=0,last=performance.now(),lost=false;
     let observer=null,reveal=null,table=null;

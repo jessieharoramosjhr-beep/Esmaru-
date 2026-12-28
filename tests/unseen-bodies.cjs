@@ -45,10 +45,11 @@ const ROOT=path.resolve(__dirname,'..'),QA=path.join(ROOT,'qa/unseen-bodies'),t0
   assert.ok(r.bodies[3]>=4,'without their models the old bodies are there: '+r.bodies[3]);assert.ok(r.old.seen>2000,'and they show');assert.equal(r.waited[1],0,'and everybody has one again within eight pictures, though all of them lost their models in the same moment: '+r.waited);
   /* at least 95 of 100 points that changed are back as they were. The rest is hanging cloth: it lay on the old bodies for eight pictures, and with the clock standing still it can't settle again (looked up point by point, 28 Dec 2026) */
   assert.ok(r.again.seen<r.old.seen*.05,'the same people as before: '+JSON.stringify(r.again));
-  /* the clock runs again: three seconds covered, and they are let go once more */
-  await page.waitForFunction(()=>__fix111.ev('HH.unseen16.state()').covered===0,null,{timeout:60000,polling:300});log('let go again');
+  /* the clock runs again: three seconds covered, and they are let go once more. Whoever is out of the picture by then keeps theirs until they are seen again (nobody is tidied up behind the lens): only
+     those who are being drawn count (28 Dec 2026: one of them had moved out at the edge, and this waited for ever) */
+  await page.waitForFunction(()=>{const C=__fix111.ev('HU.cache'),now=performance.now(),seen=new Set();for(const [k,m] of C)if(m.unseen16&&now-m.used<1500)seen.add(k.split(':')[0]);let big=0;for(const [k,m] of C)if(!m.unseen16&&(m.n||0)*(m.stride||16)*4>2e6&&seen.has(k.split(':')[0]))big++;return seen.size>=2&&big===0},null,{timeout:60000,polling:300});log('let go again');
   /* 5. the outline a skirt hangs on */
-  const hang=await page.evaluate(()=>{const F=x=>__fix111.ev(x),W=F('ISW117'),C=F('HU.cache'),out=[];const who=[...C].filter(([k,m])=>m.unseen16&&W.prof.has(Number(k.split(':')[0]))&&performance.now()-m.used<500).map(([k])=>[k,Number(k.split(':')[0])]);
+  const hang=await page.evaluate(()=>{const F=x=>__fix111.ev(x),W=F('ISW117'),C=F('HU.cache'),out=[],h=performance.now();F('render')();const who=[...C].filter(([k,m])=>m.unseen16&&W.prof.has(Number(k.split(':')[0]))&&m.used>=h).map(([k])=>[k,Number(k.split(':')[0])]);
     for(const [k,u] of who){C.delete(k);W.prof.delete(u)}for(let i=0;i<2;i++){F('HU').builds=0;F('render')()}for(const [k,u] of who)out.push([u,W.prof.has(u)]);return out});log('outlines',JSON.stringify(hang));
   assert.ok(hang.length>=2,'people with an outline of their own at the table: '+hang.length);assert.deepEqual(hang.filter(x=>!x[1]),[],'and it comes back with them');
   /* 6. the raid */
