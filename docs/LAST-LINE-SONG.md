@@ -11,6 +11,8 @@ Files: `game/audio/music/lastline/` · made by `tools/music/render-last-line.py`
 
 What was wrong with it: a breath flute and an ocarina leading, a running harp, horns, frame drums, a gong and a big wet hall, all growing to a triumph and ending on a bright F sharp. Grief does not triumph. **None of that is in this one, and none of it comes back.**
 
+**About the second version (28 Dec 2026): "It sounds good however the sounds sounds too electronic".** The notes stay. The sound has to be a real cello in a real room.
+
 ## Where it plays
 - **Never on the beach.** Nothing plays under her song there and nothing after it.
 - `carry`: from the lift to the wall. `light`: from the last stone.
