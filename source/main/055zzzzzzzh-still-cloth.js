@@ -24,7 +24,7 @@
    points. What is awake shares a fixed number of rounds in each picture, those that waited longest first.
    Off with ?stillcloth=old. Test: tests/still-cloth.cjs
    ===================================================================================================================== */
-const STILLCLOTH16 = { on: true, err: null, solved: 0, slept: 0, waited: 0, laid: 0, woke: 0, rounds: 0, finer: 0, ms: 0 };
+const STILLCLOTH16 = { on: true, err: null, solved: 0, slept: 0, waited: 0, laid: 0, woke: 0, rounds: 0, finer: 0, homes: 0, known: 0, ms: 0 };
 HH.stillCloth16 = (() => {
   const M = STILLCLOTH16; try { if (/[?&]stillcloth=old/.test(location.search)) M.on = false; } catch (_) {}
   const parts = typeof CLOTH16 !== 'undefined' && CLOTH16.parts; if (!parts) { M.on = false; return M; }
@@ -35,7 +35,7 @@ HH.stillCloth16 = (() => {
      and how many more may follow; far: the same from more than NEAR metres; again: after waking; per: in one picture; ease: how much of a picture's change is let in. wide, fan: extra room at the hem, hide and stalks;
      sink: how far under the legs' own surface the middle of a skirt may go, lie: the same on the legs; rub: how much of its sideways movement what touches keeps back. thigh, chest, cap: how far the cloth keeps off
      thighs and shins, off the trunk, off the middle of a knee; root, knee: how far a thigh goes on past its outline, at the hip and at the knee. stalk: how stiff a stalk is along itself */
-  const T = M.tune = { wake: .010, sagLow: .0014, sagHigh: .013, start: 60, more: 70, far: 14, again: 22, per: 3, ease: .34, wide: .7, fan: .5, sink: .36, lie: .16, rub: .5, thigh: .026, chest: .016, cap: .094, root: .14, knee: .07, stalk: .3 };
+  const T = M.tune = { wake: .010, sagLow: .0014, sagHigh: .013, start: 60, more: 70, far: 14, again: 22, per: 3, ease: .34, wide: .7, fan: .5, sink: .36, lie: .16, rub: .5, home: .1, anew: .1, thigh: .026, chest: .016, cap: .094, root: .14, knee: .07, stalk: .3 };
   const NEAR = 7, budget = () => S.phone1202 === true ? 1100 : 2600;   /* places times rounds in one picture, for everybody together */
   let keep = new Float32Array(3 * 300), frame = -1, spent = 0, made = -1, calls = 0;
 
@@ -58,7 +58,7 @@ HH.stillCloth16 = (() => {
   }
   /* how far each place lies from there, in the piece's own bone, so it can be found again wherever the body has gone */
   function bind(pc, B, lap, D) { const p = pc.p, m = pc.pinB * 16; for (let i = 0; i < pc.N; i++) { const o = i * 3; base(pc, B, lap, i); const x = p[o] - at[0], y = p[o + 1] - at[1], z = p[o + 2] - at[2]; for (let k = 0; k < 3; k++) { const a = B[m + k * 4], c = B[m + k * 4 + 1], d = B[m + k * 4 + 2]; D[o + k] = (a * x + c * y + d * z) / (a * a + c * c + d * d || 1); } } }
-  function find(pc, B, lap, D) { const p = pc.p, q = pc.q, m = pc.pinB * 16; for (let i = 0; i < pc.N; i++) { const o = i * 3; base(pc, B, lap, i); const x = D[o], y = D[o + 1], z = D[o + 2]; for (let k = 0; k < 3; k++) p[o + k] = q[o + k] = at[k] + B[m + k] * x + B[m + 4 + k] * y + B[m + 8 + k] * z; } }
+  function find(pc, B, lap, D, to) { const p = to || pc.p, q = to || pc.q, m = pc.pinB * 16; for (let i = 0; i < pc.N; i++) { const o = i * 3; base(pc, B, lap, i); const x = D[o], y = D[o + 1], z = D[o + 2]; for (let k = 0; k < 3; k++) p[o + k] = q[o + k] = at[k] + B[m + k] * x + B[m + 4 + k] * y + B[m + 8 + k] * z; } }
   function pins(pc, B) { const m = pc.pinB * 16, p = pc.p, q = pc.q, L = pc.pinL; for (let a = 0; a < pc.C; a++) { const o = pc.pinIdx[a] * 3, x = L[a * 3], y = L[a * 3 + 1], z = L[a * 3 + 2]; for (let k = 0; k < 3; k++) p[o + k] = q[o + k] = B[m + k] * x + B[m + 4 + k] * y + B[m + 8 + k] * z + B[m + 12 + k]; } }
 
   /* ---------- 2. the body it lies on ---------- */
@@ -117,8 +117,8 @@ HH.stillCloth16 = (() => {
       k[c] = !da ? dr === 1 ? 1 : stem ? T.stalk : mat || pc.mat === 'fur' ? .5 : .32 : da === 1 ? dr ? stem ? .06 : mat ? .4 : .34 : stem ? .35 : .9 : stem ? .02 : mat ? .25 : .12; }
     return pc.grip16 = { k, l, both };
   }
-  function round(st, pc, B, lap, sc, floor, s) {
-    const N = pc.N, R = pc.R, p = pc.p, inv = pc.inv, G = grip(pc), k = G.k, l = G.l, both = G.both, cI = pc.cI, nC = k.length, P0 = keep, hit = pc.hit, sag = s.sag; for (let i = 0; i < N; i++) { const o = i * 3; P0[o] = p[o]; P0[o + 1] = p[o + 1]; P0[o + 2] = p[o + 2]; hit[i] = 0; if (inv[i]) p[o + 1] -= sag; }
+  function round(st, pc, B, lap, sc, floor, s, aim) {
+    const N = pc.N, R = pc.R, p = pc.p, inv = pc.inv, G = grip(pc), k = G.k, l = G.l, both = G.both, cI = pc.cI, nC = k.length, P0 = keep, hit = pc.hit, sag = s.sag; for (let i = 0; i < N; i++) { const o = i * 3; P0[o] = p[o]; P0[o + 1] = p[o + 1]; P0[o + 2] = p[o + 2]; hit[i] = 0; if (!inv[i]) continue; if (aim) { p[o] += (aim[o] - p[o]) * T.home; p[o + 1] += (aim[o + 1] - p[o + 1]) * T.home; p[o + 2] += (aim[o + 2] - p[o + 2]) * T.home; } p[o + 1] -= sag; }
     for (let it = 0; it < 3; it++) {
       for (let c = 0; c < nC; c++) { const i = cI[c * 2], j = cI[c * 2 + 1], wi = inv[i], wj = inv[j], ws = wi + wj; if (!ws) continue; const i3 = i * 3, j3 = j * 3, dx = p[j3] - p[i3], dy = p[j3 + 1] - p[i3 + 1], dz = p[j3 + 2] - p[i3 + 2], d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-6, rest = l[c] * sc; let f = (d - rest) / d * k[c] / ws; if (d < rest && !both[c]) f *= .25; const fi = f * wi, fj = f * wj; p[i3] += dx * fi; p[i3 + 1] += dy * fi; p[i3 + 2] += dz * fi; p[j3] -= dx * fj; p[j3 + 1] -= dy * fj; p[j3 + 2] -= dz * fj; }
       /* never farther from where it hangs than the cloth between allows */
@@ -128,9 +128,9 @@ HH.stillCloth16 = (() => {
     s.fall = fall / Math.max(1, free) / sag; s.go = go / Math.max(1, free); M.rounds++;
   }
   /* n rounds, fewer if it has come to rest: six in a row in which a place moves a millimetre in all */
-  function rounds(st, pc, B, lap, sc, floor, s, n) {
+  function rounds(st, pc, B, lap, sc, floor, s, n, aim) {
     if (keep.length < pc.N * 3) keep = new Float32Array(pc.N * 3); bones(st, B, sc); isw117Cand(st, pc, sc); gaps(st, pc, B, sc);
-    for (let q = 0; q < n && s.left > 0; q++) { if (q % 8 === 7) isw117Cand(st, pc, sc); round(st, pc, B, lap, sc, floor, s); s.left--; s.sag = s.fall > .35 ? Math.min(T.sagHigh, s.sag * 1.22) : Math.max(T.sagLow, s.sag * .78); if (s.go < .0011 && s.sag <= T.sagLow) { if (++s.calm > 5) s.left = 0; } else s.calm = 0; }
+    for (let q = 0; q < n && s.left > 0; q++) { if (q % 8 === 7) isw117Cand(st, pc, sc); round(st, pc, B, lap, sc, floor, s, aim); s.left--; s.sag = aim ? T.sagLow : s.fall > .35 ? Math.min(T.sagHigh, s.sag * 1.22) : Math.max(T.sagLow, s.sag * .78); if (s.go < .0011 && s.sag <= T.sagLow) { if (++s.calm > 5) s.left = 0; } else s.calm = 0; }
     pc.q.set(pc.p);
   }
   /* where it begins, for somebody who is there all at once: a skirt as the legs carry it; what hangs from the shoulders as it was cut, its front gathered above the lap */
@@ -140,22 +140,52 @@ HH.stillCloth16 = (() => {
     for (let i = 0; i < N; i++) { const o = i * 3, x = rm[o] - O[0], y = rm[o + 1] - O[1], z = rm[o + 2] - O[2]; for (let k = 0; k < 3; k++) p[o + k] = B[m + k] * x + B[m + 4 + k] * y + B[m + 8 + k] * z + B[m + 12 + k]; if (rm[o + 2] - zc < .03 * K) { const t = top + .004 * (pc.R - 1 - i % pc.R) * sc; if (p[o + 1] < t) p[o + 1] = t; } }
   }
   const now9 = new Float32Array(9 * 8), note = A => { for (let i = A.length; i--;) A[i] = now9[i]; };
+  let aim = new Float32Array(3 * 300);
+  /* where somebody's clothes have come to rest, and how they sat then: a few ways of sitting for every piece. They are kept when 051 forgets who has not been seen for four seconds: the lens comes back, and
+     everything lies as it lay. And whoever sits again as they sat before gets the same folds again, or a cape would slide off a shoulder a little further with every gesture */
+  const HOMES = new Map(), nameOf = (st, pc) => st.uid + ':' + pc.kind + pc.C + 'x' + pc.R + ':' + pc.mat + ':' + pc.teth[pc.N - 1].toFixed(3);
+  /* the copy that falls, out of sight: it changes places with the piece for as long as it is worked out */
+  function trade(pc, f) { let a = pc.p; pc.p = f.p; f.p = a; a = pc.q; pc.q = f.q; f.q = a; a = pc.sideK; pc.sideK = f.K; f.K = a; a = pc.sideA; pc.sideA = f.A; f.A = a; a = pc.sideT; pc.sideT = f.T; f.T = a; }
+  function drop(f, rounds) { f.on = true; f.born = false; f.did = 0; f.left = rounds; f.sag = .006; f.fall = f.go = 1; f.calm = 0; }
+  /* what hangs from the shoulders falls from where it is: an arm may be under it, and has to stay there */
+  function slide(pc, s) { const f = s.f; drop(f, T.start); f.born = true; f.sag = T.sagLow * 2; f.p.set(pc.p); f.q.set(pc.p); f.K.set(pc.sideK); f.A.set(pc.sideA); f.T.set(pc.sideT); f.D.set(s.D); }
+  function known(s, n) { const L = HOMES.get(s.name); let best = null, bd = T.anew; if (L) for (let i = 0; i < L.length; i++) { const d = gone(now9, L[i].at, n); if (d < bd) { bd = d; best = L[i]; } } return best; }
+  function falls(st, pc, B, lap, sc, floor, f, n) {
+    trade(pc, f); try { if (f.born) { find(pc, B, lap, f.D); pins(pc, B); for (let i = 0; i < pc.N; i++) if (pc.sideT[i]) pc.sideT[i]--; } else { begin(st, pc, B, lap, sc, floor); pins(pc, B); f.born = true; } carry(pc, B); const left = f.left; rounds(st, pc, B, lap, sc, floor, f, n, null); f.did += left - f.left; if (f.did >= T.start + T.more) f.left = 0; carry(pc, B); bind(pc, B, lap, f.D); } finally { trade(pc, f); }
+  }
+  /* it has come to rest: this is where the piece belongs, for as long as they sit like this */
+  function settle(s, h) { s.H.set(h.H); s.at.set(h.at); s.home = true; s.odd = 0; s.asleep = false; s.left = Math.max(s.left, T.again); s.calm = 0; }
+  function home(s) {
+    const f = s.f; f.on = false; let L = HOMES.get(s.name); if (!L) { if (HOMES.size > 48) HOMES.delete(HOMES.keys().next().value); HOMES.set(s.name, L = []); }
+    let h; if (L.length < 5) L.push(h = { H: new Float32Array(s.H.length), at: new Float32Array(s.at.length) }); else L.push(h = L.splice(1, 1)[0]);   /* the first one is how they sat down */
+    h.H.set(f.D); note(h.at); settle(s, h); M.homes++;
+  }
+  /* what is awake shares a fixed number of rounds in every picture; whoever has waited two pictures gets one all the same */
+  function share(pc, s, want) { let n = Math.min(want, Math.floor((budget() - spent) / pc.N)); if (n < 1) { if (s.wait++ < 2) { M.waited++; return 0; } n = 1; } s.wait = 0; spent += n * pc.N; return n; }
   /* one piece, one picture */
   function piece(st, pc, B, lap, floor, sc, fresh) {
-    let s = pc.still16; const minds = pc.pinB === 0 ? LOWER : UPPER, n = minds.length * 9, near = !(st.dist > NEAR); for (let i = 0; i < minds.length; i++) pose(B, pc.pinB, minds[i], i * 9, now9);
-    if (!s) { s = pc.still16 = { D: new Float32Array(pc.N * 3), was: new Float32Array(pc.N * 3), ref: new Float32Array(n), left: 0, sag: 0, fall: 1, go: 1, calm: 0, wait: 0, asleep: false, bound: false, first: true }; fresh = fresh || 1; }
-    if (fresh) { s.left = near ? T.start + T.more : T.start; s.sag = .006; s.calm = s.wait = 0; s.asleep = s.bound = false; s.first = true; note(s.ref); }
-    if (fresh === true) { begin(st, pc, B, lap, sc, floor); pins(pc, B); carry(pc, B); rounds(st, pc, B, lap, sc, floor, s, near ? T.start : T.far); carry(pc, B); bind(pc, B, lap, s.D); s.bound = true; M.solved++; return; }
+    let s = pc.still16; const N = pc.N, minds = pc.pinB === 0 ? LOWER : UPPER, n = minds.length * 9, near = !(st.dist > NEAR); for (let i = 0; i < minds.length; i++) pose(B, pc.pinB, minds[i], i * 9, now9);
+    if (!s) { const F = k => new Float32Array(k); s = pc.still16 = { D: F(N * 3), H: F(N * 3), was: F(N * 3), ref: F(n), at: F(n), left: 0, sag: T.sagLow, fall: 1, go: 1, calm: 0, wait: 0, odd: 0, asleep: false, home: false, name: nameOf(st, pc), f: { p: F(N * 3), q: F(N * 3), D: F(N * 3), K: new Int16Array(N).fill(-1), A: F(N), T: new Uint8Array(N), on: false, born: false, did: 0, left: 0, sag: 0, fall: 1, go: 1, calm: 0 } }; if (fresh !== true) { bind(pc, B, lap, s.D); fresh = 1; } }
+    const f = s.f, p = pc.p;
+    if (fresh) {
+      note(s.ref); s.asleep = s.home = false; s.left = 0; s.calm = s.wait = s.odd = 0; f.on = false; const h = known(s, n);
+      if (h) { settle(s, h); M.known++; } else drop(f, near ? T.start + T.more : T.start);
+      if (fresh === true) { if (!s.home) { falls(st, pc, B, lap, sc, floor, f, near ? T.start : T.far); s.H.set(f.D); } find(pc, B, lap, s.H); pins(pc, B); carry(pc, B); pc.sideT.fill(0); pc.fresh = false; bind(pc, B, lap, s.D); M.solved++; return; }
+    }
     const d = gone(now9, s.ref, n);
-    if (s.asleep) { if (d <= T.wake) { find(pc, B, lap, s.D); pins(pc, B); carry(pc, B); M.slept++; return; } s.asleep = s.first = false; s.left = T.again; s.calm = 0; s.sag = T.sagLow * 1.5; note(s.ref); M.woke++; }
+    /* 1. it falls. From its twenty-fourth round on what is seen goes after it: quickly when they sit down, slowly when they only sit differently now */
+    if (f.on) { const k = share(pc, s, T.per + 1); if (k) { falls(st, pc, B, lap, sc, floor, f, k); M.solved++; if (d > T.wake) { note(s.ref); f.left = Math.max(f.left, Math.min(T.again, T.start + T.more - f.did)); f.calm = 0; } if (f.left <= 0) home(s); }
+      if (f.did >= 24 && (f.on || !k)) { find(pc, B, lap, s.D, s.was); find(pc, B, lap, f.D); const e = s.home ? .09 : T.ease, W = s.was; for (let i = N * 3; i--;) p[i] = W[i] + (p[i] - W[i]) * e; pins(pc, B); carry(pc, B); pc.q.set(p); bind(pc, B, lap, s.D); return; } }
+    /* 2. it sleeps, for as long as nothing under it moves by a centimetre. Whoever has sat differently for a second gets a new resting place */
+    find(pc, B, lap, s.D); pins(pc, B); carry(pc, B); if (!s.home) return;
+    if (s.asleep) { if (d <= T.wake) { M.slept++; if (!f.on && gone(now9, s.at, n) > T.anew) { if (++s.odd > 24) { s.odd = 0; const h = known(s, n); if (h) { settle(s, h); M.known++; } else if (pc.leg16) drop(f, T.start + T.more); else slide(pc, s); } } else s.odd = 0; return; } s.asleep = false; s.left = T.again; s.calm = 0; note(s.ref); M.woke++; }
     else if (d > T.wake) { s.left = Math.max(s.left, T.again); note(s.ref); }
-    if (s.bound) find(pc, B, lap, s.D); pins(pc, B); carry(pc, B);
-    /* what is awake shares a fixed number of rounds in every picture; whoever has waited two pictures gets one all the same. Meanwhile it goes with the bones */
-    let turns = Math.min(s.first ? T.per + 1 : T.per, Math.floor((budget() - spent) / pc.N)); if (turns < 1) { if (s.wait++ < 2) { M.waited++; return; } turns = 1; } s.wait = 0; spent += turns * pc.N;
-    for (let i = 0; i < pc.N; i++) if (pc.sideT[i]) pc.sideT[i]--; const W = s.was, p = pc.p; W.set(p); rounds(st, pc, B, lap, sc, floor, s, turns); carry(pc, B);
+    /* 3. it wakes: out of the way of what moved, and home again when that is gone */
+    const k = share(pc, s, T.per); if (!k) return; for (let i = 0; i < N; i++) if (pc.sideT[i]) pc.sideT[i]--;
+    if (aim.length < N * 3) aim = new Float32Array(N * 3); find(pc, B, lap, s.H, aim); const W = s.was; W.set(p); rounds(st, pc, B, lap, sc, floor, s, k, aim); carry(pc, B);
     /* what a picture changes is let in little by little, more of it when the body goes fast */
-    const e = s.first ? 1 : cl(T.ease + d * 12, T.ease, 1); if (e < 1) for (let i = pc.N * 3; i--;) p[i] = W[i] + (p[i] - W[i]) * e; pc.q.set(p);
-    bind(pc, B, lap, s.D); s.bound = true; M.solved++; if (s.left <= 0) { s.asleep = true; s.first = false; note(s.ref); }
+    const e = cl(T.ease + d * 12, T.ease, 1); if (e < 1) for (let i = N * 3; i--;) p[i] = W[i] + (p[i] - W[i]) * e; pc.q.set(p);
+    bind(pc, B, lap, s.D); M.solved++; if (s.left <= 0) { s.asleep = true; note(s.ref); }
   }
 
   /* ---------- 4. what lies over a skirt: every place on it keeps to the place on the skirt that was under it when both were cut ---------- */
@@ -181,10 +211,15 @@ HH.stillCloth16 = (() => {
   }
   function swap(st, from, to) { sample(from, to); to.flip = from.flip; to.fresh = false; to.still16 = null; to.sideT.fill(0); for (const l of [st.pieces, st.sim16]) { const i = l.indexOf(from); if (i >= 0) l[i] = to; } }
   /* made once a piece, near by, and never two in one picture but behind a cut (5 to 9 ms each here, 28 Dec 2026) */
+  /* and kept with whoever it was made for: 051 forgets who has not been seen for four seconds, and the lens comes back to them again and again */
+  const FINES = new Map(), alive = st => { for (const q of ISW117.st.values()) if (q === st) return true; return false; };
+  function twin(st, pc, fresh) {
+    const k = nameOf(st, pc); let f = FINES.get(k); if (f && (f.P16 !== st.P || f.st16 !== st && alive(f.st16))) f = null;
+    if (!f) { if (!fresh && made === ISW117.frame) return undefined; made = ISW117.frame; f = isw117MakePiece(pc.kind, pc.spec, st.P, { C: 24, R: st.look && st.look.kid ? 7 : 11, layer: pc.layer, fine16: true }); if (!f || !f.leg16 || f.C <= pc.C) return null; if (FINES.size > 16) FINES.delete(FINES.keys().next().value); FINES.set(k, f); M.finer++; }
+    f.P16 = st.P; f.st16 = st; f.K16 = pc.K16; f.und16 = pc.und16; f.c16 = f.still16 = null; f.rough16 = pc; return f;
+  }
   function fine(st, fresh) {
-    if (st.dist > NEAR) return; const all = st.sim16; for (let i = 0; i < all.length; i++) { const pc = all[i]; if (!pc.leg16 || pc.C >= 20 || pc.rough16 || pc.fine16 === null) continue; let f = pc.fine16;
-      if (!f) { if (!fresh && made === ISW117.frame) return; made = ISW117.frame; f = isw117MakePiece(pc.kind, pc.spec, st.P, { C: 24, R: st.look && st.look.kid ? 7 : 11, layer: pc.layer, fine16: true }); if (!f || !f.leg16 || f.C <= pc.C) { pc.fine16 = null; continue; } pc.fine16 = f; f.K16 = pc.K16; f.und16 = pc.und16; f.rough16 = pc; M.finer++; }
-      swap(st, pc, f); }
+    if (st.dist > NEAR) return; const all = st.sim16; for (let i = 0; i < all.length; i++) { const pc = all[i]; if (!pc.leg16 || pc.C >= 20 || pc.rough16 || pc.fine16 === null) continue; if (!pc.fine16) { const f = twin(st, pc, fresh); if (f === undefined) return; pc.fine16 = f; if (!f) continue; } swap(st, pc, pc.fine16); }
   }
   /* they stand up, or this is switched off: 032's way again, from where everything lies now */
   M.leave = st => { st.calm16 = false; if (st.sim16) for (const pc of st.sim16.slice()) { pc.still16 = null; if (pc.rough16) swap(st, pc, pc.rough16); } };
