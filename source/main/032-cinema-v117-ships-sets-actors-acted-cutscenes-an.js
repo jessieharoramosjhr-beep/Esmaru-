@@ -485,6 +485,8 @@ function isw117Bodies(st, pc, B, sc, hulls, world, ground) {
            anyone lying on a slope hung up to half a metre in the air) */
         const sg = solidAt(bx, by + 1, bz) ? -1 : c117Gy(p[o], p[o + 2]);
         if (sg >= by && sg < by + 1) { if (p[o + 1] < sg + .012) { p[o + 1] = sg + .012; hit = 1; } }
+        /* and where it is smoothed lower than the block, there is only air to be seen here: no stone to be pushed out of (28 Dec 2026: a cape stood straight up over a woman's head) */
+        else if (sg >= by - 1.6 && sg < by) { }
         else { /* out through the nearest open face */
         const fx = p[o] - bx, fy = p[o + 1] - by, fz = p[o + 2] - bz, dist = [fx, 1 - fx, fy, 1 - fy, fz, 1 - fz]; let best = 9, kk = -1;
         for (let c = 0; c < 6; c++) { const F = ISW117_FACE[c]; if (dist[c] < best && !solidAt(bx + F[0], by + F[1], bz + F[2])) { best = dist[c]; kk = c; } }
