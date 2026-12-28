@@ -2828,6 +2828,9 @@ void lsLight(float thin){lsOil=1.;lsBr=0.;lsT=1.;lsBy=-9.;lsQ=vec3(0.,1.,0.);lsE
   lsG=max(uL116G*b*op,vec3(.64,.62,.58)*a);
   vec3 bank=dot(lsF,vec3(.30,.59,.11))*vec3(.53,.48,.40);
   lsG=mix(min(lsG,bank),lsG,L116S);
+  // Like the land in 031, retain an overhead highlight in shadow. The dimmer the scene,
+  // the more the upper hemisphere matters for reading a face without lifting the path.
+  lsF*=1.+(1.-L116S)*mix(.30,.14,smoothstep(.30,.85,uLevel));
   lsC=uL116C*b;lsC=lsTone(lsC,mix(.50,1.,smoothstep(.45,.85,lsC.b/max(lsC.r,1e-4))));lsD=uL116D;lsS=L116S;
   float lsNr=0.;if(uLsK>.5){vec2 m=vL116W.xz-uLsM.zw;lsNr=1.-smoothstep(6.,14.,dot(m,m));if(lsNr>0.){float k=mix(1.,uLsM.x*sqrt(lsRoof(vL116W))/max(op,.3),lsNr);lsF*=k;lsG*=k;
 #ifdef LSOWN

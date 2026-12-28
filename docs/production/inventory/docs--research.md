@@ -20,7 +20,7 @@
 | [docs/research/movement/control.md](../../research/movement/control.md) | 39950 |
 | [docs/research/movement/pale-unfinished.md](../../research/movement/pale-unfinished.md) | 25659 |
 | [docs/research/movement/physics.md](../../research/movement/physics.md) | 30148 |
-| [docs/research/movement/standing.md](../../research/movement/standing.md) | 29002 |
+| [docs/research/movement/standing.md](../../research/movement/standing.md) | 28931 |
 | [docs/research/movement/swimming-unfinished.md](../../research/movement/swimming-unfinished.md) | 32431 |
 | [docs/research/movement/water-unfinished.md](../../research/movement/water-unfinished.md) | 21264 |
 | [docs/research/peoples-appearance.md](../../research/peoples-appearance.md) | 11018 |

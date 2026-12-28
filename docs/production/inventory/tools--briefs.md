@@ -91,3 +91,8 @@
 | [tools/briefs/update-2026-12-27h-main-script.json](../../../tools/briefs/update-2026-12-27h-main-script.json) | 5634 |
 | [tools/briefs/update-2026-12-27i-marks.json](../../../tools/briefs/update-2026-12-27i-marks.json) | 6996 |
 | [tools/briefs/update-2026-12-27j-seen-not-told.json](../../../tools/briefs/update-2026-12-27j-seen-not-told.json) | 7474 |
+| [tools/briefs/update-2026-12-27k-languages-game-words.json](../../../tools/briefs/update-2026-12-27k-languages-game-words.json) | 3633 |
+| [tools/briefs/update-2026-12-28-light.json](../../../tools/briefs/update-2026-12-28-light.json) | 2079 |
+| [tools/briefs/update-2026-12-28a-cardon.json](../../../tools/briefs/update-2026-12-28a-cardon.json) | 1852 |
+| [tools/briefs/update-2026-12-28b-tapping.json](../../../tools/briefs/update-2026-12-28b-tapping.json) | 2125 |
+| [tools/briefs/update-2026-12-28c-grass.json](../../../tools/briefs/update-2026-12-28c-grass.json) | 2678 |
