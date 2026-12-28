@@ -1,0 +1,386 @@
+diff --git a/source/main/055zzj-hunger-and-body.js b/source/main/055zzj-hunger-and-body.js
+index 47dff35c..d9d3f9ff 100644
+--- a/source/main/055zzj-hunger-and-body.js
++++ b/source/main/055zzj-hunger-and-body.js
+@@ -99,14 +99,14 @@ const HUNGER16 = (() => {
+     if (!running || paused || inMenu || isCreative() || typeof P === 'undefined') return; const d = playerDNA(); if (!d) return;
+     const calm = mode === 'calm', km = calm ? .4 : typeof gentleNow === 'function' && gentleNow() ? .5 : 1;
+     /* the hunger bar is the stomach: while it holds food the day's need is covered; empty, the body pays */
+-    let need = P.hunger <= .01 ? (100 / 780) * km * (1 + (P.sprint ? .5 : 0)) : 0;
++    let need = P.hunger <= .01 ? (100 / 780) * km * (1 + (P.sprint && !P.riding ? .5 : 0)) : 0;
+     let tr = 0;
+     if (PL.lastY != null && !P.flying && !(typeof riding === 'function' && riding())) { const dy = P.y - PL.lastY; if (dy > 0 && dy < 2) { const b = bm(d); need += dy * .9 * clamp((b.fm + b.ffm) / b.wh, .6, 1.8); tr += dy * .0035; } } PL.lastY = P.y;
+     /* hard work burns more than the bar shows: it comes off the body (and builds it) [S: Compendium 2024] */
+     const base = (100 / 780) * km;
+     if (P.inWater) { need += base * .7; tr += dt * .0006; }
+     if (typeof CB !== 'undefined' && (CB.swing || CB.grap)) { need += base * .8; tr += dt * .0012; }
+-    if (P.sprint) { need += base * .25; tr += dt * .0005; }
++    if (P.sprint && !P.riding) { need += base * .25; tr += dt * .0005; } /* a gallop is the horse's work, not his (Jessie, 28 Dec 2026) */
+     if (typeof carriedLogs78 === 'function') { const n = carriedLogs78(); if (n) { need += base * .25 * n; tr += dt * .0002 * n; } }
+     /* out in the cold, unsheltered and far from a fire, the body burns its reserves to shiver */
+     if (PL.cold > 0) need += base * 1.6 * PL.cold * (1 - .3 * clamp(((d.fat ?? .35) - .35) / .65, 0, 1)); /* fat holds heat [S: Hayward & Keatinge 1981] */
+diff --git a/source/main/055zzz7-lisuna-body.js b/source/main/055zzz7-lisuna-body.js
+index 92511fa0..06ea60e5 100644
+--- a/source/main/055zzz7-lisuna-body.js
++++ b/source/main/055zzz7-lisuna-body.js
+@@ -85,6 +85,7 @@ const LISUNA_BODY = (() => {
+       const eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING), ab = gl.getParameter(gl.ARRAY_BUFFER_BINDING), V = gl.ARRAY_BUFFER, E = gl.ELEMENT_ARRAY_BUFFER;
+       parts = [{ name: 'body', vb: buffer(V, at('skin')), ib: buffer(E, at('skinI')), n: data.parts.body.indices, head: data.parts.body.head, stride: 48 },
+         { name: 'clothes', vb: buffer(V, cv), ib: buffer(E, ci), n: data.parts.clothes.indices, stride: data.parts.clothes.stride }, { name: 'hair', vb: buffer(V, hv), ib: buffer(E, hi), n: data.parts.hair.indices, stride: data.parts.hair.stride }];
++      api.parts = parts; api.forget = () => poseMesh.clear();   /* for her weight (055zzzzzzzn): the points it moves, and her measured size */
+       { const li = armList(at('skin'), at('skinI')); parts[0].ab = buffer(E, li); parts[0].an = li.length; }
+       face = { eyeV: buffer(V, at('eye')), eyeI: buffer(E, at('eyeI')), eyeN: data.eyeIndices, eyes: data.eyes.map(v => new Float32Array(v)), fineV: buffer(V, at('hair')), fineI: buffer(E, at('hairI')), fineN: data.fine.indices, lashN: data.fine.lash,
+         head: new Float32Array(data.origins[2]), fineMorph: data.fineMorph, iris: [new Float32Array([.028, .0108, .0062]), new Float32Array([.058, .0235, .0118])], tones: new Float32Array([.009, .0065, .0055, .0165, .0105, .0080]), now: LEADSKIN16.face() }; api.face = face;
+diff --git a/source/main/055zzzp-open-days.js b/source/main/055zzzp-open-days.js
+index 06aa22e5..be2cd00a 100644
+--- a/source/main/055zzzp-open-days.js
++++ b/source/main/055zzzp-open-days.js
+@@ -131,6 +131,7 @@ HH.openDays16=(()=>{
+       // Drinking and gathering (055zzzzu), after the water party (its bundle comes first) and never over an open meeting.
+       if(water?.tick(dt,leg,use,near&&open)){use=false;if(water.busy)return}
+       if(!quarry?.carrying&&!quarry?.speaking){const c=closet?.tick(dt,leg,use);if(c){save();return c}if(use&&HH.closet16?.near())use=false}
++      if(!quarry?.carrying&&!quarry?.speaking&&!HH.closet16?.near()&&HH.fromJar16?.tick(dt,leg,use,p)){if(plan){save();return 'plans'}if((age+=dt)>=45)save();return}   // the barley jar in her house (055zzzzzzzo)
+       if(!hunt&&!night&&p.tod<.6&&!p.flags.ground&&L.start&&!HH.closet16?.near()&&!HH.closet16?.waiting?.()&&!HH.mark16?.asking?.()&&!HH.capeBack16?.asking?.()){
+         const home=Math.hypot(P.x-L.start.x,P.z-L.start.z)<2.7&&Math.abs(P.y-L.start.y)<2;
+         if(p.route==='mill'){
+diff --git a/source/main/055zzzx-open-body.js b/source/main/055zzzx-open-body.js
+index 9a268a99..e1060e5d 100644
+--- a/source/main/055zzzx-open-body.js
++++ b/source/main/055zzzx-open-body.js
+@@ -74,7 +74,7 @@ HH.openBody16=(()=>{
+       if(document.hidden||dt<=0)return;
+       on=true;
+       const min=gameMin(dt),sp=Math.hypot(P.vx||0,P.vz||0);
+-      let met=sp<.3?MET.rest:P.sprint&&sp>4.8?MET.run:MET.walk;
++      let met=P.riding||sp<.3?MET.rest:P.sprint&&sp>4.8?MET.run:MET.walk;
+       if(P.inWater)met=Math.max(met,MET.swim);
+       if(MET[busy]&&busy!=='fight')met=Math.max(met,MET[busy]);
+       if(busy==='fight')met=MET.fight;
+diff --git a/source/main/055zzzzu-water-food.js b/source/main/055zzzzu-water-food.js
+index ced00204..64093223 100644
+--- a/source/main/055zzzzu-water-food.js
++++ b/source/main/055zzzzu-water-food.js
+@@ -136,7 +136,7 @@ HH.waterFood16=(()=>{
+     function drain(dt,busy){
+       if(document.hidden||dt<=0)return;
+       const min=dt*24/(S.dayLen||45),sp=Math.hypot(P.vx||0,P.vz||0),B=HH.openBody16,MET=B?.MET||{};
+-      let met=sp<.3?MET.rest||1.3:P.sprint&&sp>4.8?MET.run||9.8:MET.walk||3.5;
++      let met=P.riding||sp<.3?MET.rest||1.3:P.sprint&&sp>4.8?MET.run||9.8:MET.walk||3.5;
+       if(busy==='fight')met=MET.fight||10.3;else if(busy==='herd')met=Math.max(met,MET.herd||4.8);
+       if((tempT-=dt)<=0){tempT=5;try{const c=typeof WEB16!=='undefined'&&WEB16.at?WEB16.at(P.x,P.z):null;if(c&&Number.isFinite(c.t))temp=c.t}catch(_){}}
+       const heat=1+Math.max(0,temp-20)*.05;
+diff --git a/source/main/055zzzzzz3-standing.js b/source/main/055zzzzzz3-standing.js
+index 942bf39c..91dd73c6 100644
+--- a/source/main/055zzzzzz3-standing.js
++++ b/source/main/055zzzzzz3-standing.js
+@@ -76,6 +76,7 @@ HH.stand16 = (() => {
+     lisuna: { W0: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,140,155,162,166,169,168,164,208,186,171,171,147,123,95,118,120,117,104,87], W1: [0,0,174,173,179,185,189,192,192,188,178,166,166,169,176,185,227,225,217,210,205,197,186,192,195,172,142,127,132,132,137,98,92,95,88], W2: [0,0,171,172,178,185,190,194,194,189,178,163,156,158,165,171,214,211,202,195,186,177,169,187,191,161,92,114,122,126,119,102,92,94,91], F: [0,0,0,0,0,0,0,0,0,0,0,12,29,39,44,51,55,57,62,81,95,95,101,107,134,136,107,104,118,121,116,94,71,54], F2: [0,0,5,0,0,0,0,0,1,11,30,40,50,60,67,72,73,74,74,73,126,127,127,134,134,135,102,94,117,119,110,90,69,49,5], B: [0,0,0,0,0,0,0,0,0,0,57,61,61,66,69,70,133,141,134,134,128,126,119,101,124,121,105,84,89,99,108,113,115,111], HF: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,52,52,58,72,80,76,62,55,7] },
+     alvaro: { W0: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,96,136,150,152,177,176,174,164,169,170,158,158,146,144,144,141,141,142,142,145,141,91,84], W1: [0,0,181,195,183,183,185,192,194,196,194,186,184,180,176,171,164,174,182,183,181,182,173,167,158,153,147,145,144,148,153,153,156,169,166,133,138,80], W2: [0,0,181,185,183,184,188,194,198,198,195,187,173,166,154,146,142,142,168,168,168,165,164,157,136,123,111,107,117,130,140,143,144,176,196,195,165,62], F: [0,0,0,0,0,0,0,0,0,0,0,0,20,38,53,67,80,88,95,97,184,124,176,186,185,177,159,133,115,113,114,116,118,113,95,85,55], F2: [0,0,0,0,0,0,0,0,0,3,12,28,41,49,62,77,87,94,108,107,190,182,173,183,182,174,144,135,121,112,98,104,112,111,88,66,64,29], B: [0,0,0,0,0,0,0,0,0,0,0,63,67,65,65,69,72,76,134,129,125,123,122,118,112,106,91,87,93,103,113,119,123,125,125,122,101,55], HF: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,54,108,117,125,111,110,104,91] }
+   };
++  API.own = OWN;   /* her outline changes with her weight (055zzzzzzzn) */
+   function known(D) {
+     const o = D.lisunaMesh ? OWN.lisuna : D.alvaroMesh ? OWN.alvaro : null, K = D.H / 1.75, A = () => new Float32Array(NB), M = { W: [A(), A(), A()], F: A(), F2: A(), B: A(), HF: A(), T: new Float32Array(3), K, cloth: 9 };
+     if (o) { const put = (a, r) => { for (let b = 0; b < NB; b++) a[b] = (r[b >> 1] || 0) / 1000; fill(a); }; put(M.W[0], o.W0); put(M.W[1], o.W1); put(M.W[2], o.W2); put(M.F, o.F); put(M.F2, o.F2); put(M.B, o.B); put(M.HF, o.HF); }
+diff --git a/source/main/055zzzzzzf-her-clothes.js b/source/main/055zzzzzzf-her-clothes.js
+index 53539bd5..e3b82b52 100644
+--- a/source/main/055zzzzzzf-her-clothes.js
++++ b/source/main/055zzzzzzf-her-clothes.js
+@@ -43,7 +43,7 @@ const CLOTHES16 = (() => {
+       const get = async u => { const r = await fetch(ROOT + u); if (!r.ok) throw Error(u + ' ' + r.status); return r; };
+       const j = await (await get('wear.json')).json(), k = '?' + j.pic, [bin, im] = await Promise.all([get('wear.bin' + k).then(r => r.arrayBuffer()), ASTC1500.image(ROOT + (small() ? 'wear-1k.jpg' : 'wear.jpg') + k)]);
+       const V = gl.ARRAY_BUFFER, E = gl.ELEMENT_ARRAY_BUFFER, eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING), ab = gl.getParameter(gl.ARRAY_BUFFER_BINDING), pt = gl.getParameter(gl.TEXTURE_BINDING_2D);
+-      vb = gl.createBuffer(); gl.bindBuffer(V, vb); gl.bufferData(V, new Uint8Array(bin, 0, j.points * 32), gl.STATIC_DRAW); ib = gl.createBuffer(); gl.bindBuffer(E, ib); gl.bufferData(E, new Uint8Array(bin, j.points * 32), gl.STATIC_DRAW);
++      vb = gl.createBuffer(); gl.bindBuffer(V, vb); gl.bufferData(V, new Uint8Array(bin, 0, j.points * 32), gl.STATIC_DRAW); api.points = vb; ib = gl.createBuffer(); gl.bindBuffer(E, ib); gl.bufferData(E, new Uint8Array(bin, j.points * 32), gl.STATIC_DRAW);
+       tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+       const sharp = gl.getExtension('EXT_texture_filter_anisotropic'); if (sharp) gl.texParameterf(gl.TEXTURE_2D, sharp.TEXTURE_MAX_ANISOTROPY_EXT, 4);
+       gl.bindBuffer(E, eb); gl.bindBuffer(V, ab); gl.bindTexture(gl.TEXTURE_2D, pt); J = j; for (const n in j.oldparts) j.oldparts[n][0] += j.indices; plan(); api.ready = true;
+diff --git a/source/main/055zzzzzzzn-lisuna-weight.js b/source/main/055zzzzzzzn-lisuna-weight.js
+new file mode 100644
+index 00000000..8f7b5c47
+--- /dev/null
++++ b/source/main/055zzzzzzzn-lisuna-weight.js
+@@ -0,0 +1,108 @@
++/* =====================================================================================================================
++   055zzzzzzzn LISUNAWEIGHT16 (HH.lisunaWeight16): Lisuna grows heavy or thin, in a body of her own.
++   Why: Jessie, 28 Dec 2026: "There's different body types in the game for like when you're skinny and when you're fat [...] can
++   you level those up and make sure that they have the realism that we're going for?", then "make specific fat and skinny models
++   for Lisuna fitting her body type". Until now her body kept one shape, whatever she ate.
++   What: two bodies sculpted from her own (tools/leads/body_states.py): heavy, 89 kg, and thin, 41 kg, from her 54. She is a
++   triangle at every weight: hips, thighs and seat take most and give least, her waist stays the narrowest place. Heavy has a soft
++   low belly, jowls and full arms; thin has collar bones, ribs, hollow cheeks and knees. Every weight between is a share of one of
++   them. Her clothes, lashes and brows go along, and her arms hang clear of wider hips (HH.stand16).
++   How it comes: Jessie, 28 Dec 2026: "Make it so that running and walking will make her lose weight, as well as eating regularly,
++   however not running, or walking (like using horses) and excessively eating will make her gain weight". A book of her day is kept
++   while she is played, and when she sleeps it is closed (at most 1.2 kg a night):
++     - on her feet: every hour walked takes weight off, an hour run nearly four times as much (Compendium: 3.5 and 9.8 METs against
++       1.3 sitting [S]). The body gives less for more, so a whole day of running is not eight times a day of walking [S: Pontzer 2016].
++       Riding is sitting, however fast the horse goes. Climbing, herding, carrying, swimming and fighting count as running or walking.
++     - her belly, as the player sees and hears it (HH.openBody16): fed pays for a day on her feet; hungry, empty and weak take it off her.
++     - three meals or more, hours apart, and none of them past full: what she has over her own 54 kg comes off sooner [S: Farshchi 2005].
++     - everything eaten past full is stored, up to 1.2 kg a night.
++     - a heavier body costs more to carry and keep, a thin one less, so every way of living has a weight where it settles.
++   Not her kcal themselves: in play a day lasts 45 minutes and she runs most of it, so no meal could ever pay for that. One game day
++   is about eleven days of a real year (docs/BODY-SHAPE.md section 4), which is what makes a kilo in a night possible [G from S].
++   Research: docs/BODY-SHAPE.md (where fat goes on a woman [S], energy in and out [S], starving [S]); docs/plans/BODY-TYPES.md.
++   Save: CAMP70.lisunaBody16 { kg, h, walk, run, food, over, sat, last }, optional: her weight, and the day so far. A save without it: 54 kg, as she was.
++   Frame rules: nothing in a picture; a look every two seconds whether her weight has changed. The files (0.7 MB packed) are fetched
++   only once she is not at 54 kg. The new shape is worked out a few milliseconds a picture, then handed over whole, into the buffers
++   she already has (no new memory on the chip), as her day begins or a save opens; nothing is kept afterwards.
++   ===================================================================================================================== */
++const LISUNAWEIGHT16 = (() => {
++  'use strict';
++  const KG = 54, HEAVY = 88.8, THIN = 41, cl = (v, a, b) => v < a ? a : v > b ? b : v;
++  const api = { on: true, mix: new Float32Array(2), kg: KG, force: null, err: null, laid: 0, ms: 0, busy: false };
++  const body = () => typeof LISUNA_BODY !== 'undefined' && LISUNA_BODY.ready && LISUNA_BODY.parts ? LISUNA_BODY : null, book = make => { try { return CAMP70.lisunaBody16 || (make ? CAMP70.lisunaBody16 = { kg: KG } : null); } catch (_) { return null; } };
++  const share = (kg, o) => { o[0] = cl((kg - KG) / (HEAVY - KG), 0, 1); o[1] = cl((KG - kg) / (KG - THIN), 0, 1.15); return o; };
++  const weight = () => { if (!api.on) return KG; if (api.force != null) return api.force; const b = book(false); return b && b.kg > 0 ? b.kg : KG; };
++  let own0 = null, tries = 0, wait = 0;
++
++  /* every point of one file: where it goes, and how the light on it turns. src: the file as it was made; at the stride of that file, place first, light three bytes at n8 */
++  function lay(src, stride, n8, W, q, a, b, i0, i1) {
++    const f = new Float32Array(src.buffer, src.byteOffset, src.byteLength >> 2), i8 = new Int8Array(src.buffer, src.byteOffset, src.byteLength), s = stride >> 2, w = q.width, g = w > 6, A = a * q.step[0], B = b * q.step[1];
++    for (let i = i0, p = i0 * s, o = i0 * stride, l = i0 * w; i < i1; i++, p += s, o += stride, l += w) {
++      f[p] += W[l] * A + W[l + 3] * B; f[p + 1] += W[l + 1] * A + W[l + 4] * B; f[p + 2] += W[l + 2] * A + W[l + 5] * B; if (!g) continue;
++      const k = o + n8, x = i8[k] + 2 * (W[l + 6] * a + W[l + 9] * b), y = i8[k + 1] + 2 * (W[l + 7] * a + W[l + 10] * b), z = i8[k + 2] + 2 * (W[l + 8] * a + W[l + 11] * b), m = 127 / (Math.hypot(x, y, z) || 1); i8[k] = Math.round(x * m); i8[k + 1] = Math.round(y * m); i8[k + 2] = Math.round(z * m);
++    }
++    return src;
++  }
++  /* how far out she reaches, for her hanging arms */
++  function outline(J, a, b) {
++    const S = typeof HH !== 'undefined' && HH.stand16, O = S && S.own && S.own.lisuna; if (!O) return; if (!own0) { own0 = {}; for (const k in O) own0[k] = O[k].slice(); }
++    for (const k in J.outline[0]) { const d = J.outline[0][k], t = J.outline[1][k], o = own0[k]; if (o) O[k] = o.map((v, i) => v ? Math.max(1, v + (d[i] || 0) * a + (t[i] || 0) * b) : 0); }
++    LISUNA_BODY.forget();
++  }
++  const put = (vb, bytes) => { gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, bytes); };
++  const breath = () => new Promise(d => { let k = 0; const go = () => { if (!k) { k = 1; d(); } }; requestAnimationFrame(go); setTimeout(go, 120); });   /* the next picture; or a moment, when none is drawn */
++  async function wear(kg) {
++    const L = body(); if (!L || api.busy) return; api.busy = true;
++    try {
++      const get = async u => { const r = await fetch(L.root + u); if (!r.ok) throw Error(u + ' ' + r.status); return r; }, C = typeof CLOTHES16 !== 'undefined' && CLOTHES16.ready ? CLOTHES16 : null, J = await (await get('weight.json')).json(), w0 = C ? await (await get('wear.json')).json() : null;
++      const [W, lead, old, neu] = await Promise.all([get('weight.bin?' + J.v), get('lead.bin'), get('clothes.bin'), C ? get('wear.bin?' + w0.pic) : null].map(p => p && Promise.resolve(p).then(r => r.arrayBuffer())));
++      const m = share(kg, api.mix), a = m[0], b = m[1], K = L.meta.blocks, set = n => new Int8Array(W, J.sets[n].at, J.sets[n].n * J.sets[n].width), at = n => new Uint8Array(lead, K[n][0], K[n][1]);
++      if (J.sets.skin.n * 48 !== K.skin[1] || J.sets.hair.n * 32 !== K.hair[1] || J.sets.clothes.n * 32 !== old.byteLength || neu && J.sets.wear.n !== w0.points) throw Error('weight.bin belongs to another body: make it again (tools/leads/body_states.py)');
++      const jobs = [['skin', at('skin'), 48, 12, L.parts[0].vb], ['hair', at('hair'), 32, 0, L.face.fineV], ['clothes', new Uint8Array(old), 32, 12, L.parts[1].vb]]; if (neu) jobs.push(['wear', new Uint8Array(neu, 0, w0.points * 32), 32, 12, C.points]);
++      /* 4 ms a picture at most, so that nobody sees her body being worked out; then all four at once, so that cloth and skin never disagree */
++      let sum = 0, t = performance.now(), worst = 0; for (const [n, src, stride, n8] of jobs) { const w = set(n), q = J.sets[n]; for (let i = 0; i < q.n; i += 4000) { lay(src, stride, n8, w, q, a, b, i, Math.min(q.n, i + 4000)); const d = performance.now() - t; if (d > 4) { sum += d; worst = Math.max(worst, d); await breath(); t = performance.now(); } } }
++      sum += performance.now() - t; await breath(); t = performance.now(); const was = gl.getParameter(gl.ARRAY_BUFFER_BINDING); try { for (const g of jobs) put(g[4], g[1]); } finally { gl.bindBuffer(gl.ARRAY_BUFFER, was); }
++      api.up = +(performance.now() - t).toFixed(1); api.step = +worst.toFixed(1); api.on16 = L.parts[0].vb;
++      outline(J, a, b); api.kg = kg; api.dressed = !!neu; api.laid++; api.ms = +(sum + performance.now() - t).toFixed(1); api.err = null; tries = 0;
++    } catch (x) { api.err = String(x && x.message || x); tries++; wait = performance.now() + 20000 * tries; } finally { api.busy = false; }
++  }
++  api.wear = wear;
++
++  /* ---------- the book of her days ---------- */
++  /* kilos for a whole waking day (sixteen hours) with a belly like this; what an ordinary day on her feet (eight hours walked) takes; the most a night can do. [G] every number, [S] every direction */
++  const FULL = 700, DAY = 16, BELLY = { '': .3, hungry: -.1, empty: -.5, weak: -.8 }, FEET = .3, STORE = 1400, MOST = 1.2;
++  const RUN = 3.8, HARD = { herd: 1.6, gather: 1.2, carry: 2.6, fight: 4, swim: 2.1, dress: 1.2 };   /* hours walked that an hour of it is worth: METs over sitting, against walking's 2.2 */
++  const page = b => { for (const k of ['h', 'walk', 'run', 'food', 'over', 'sat', 'last']) b[k] = +b[k] || 0; delete b.sum; return b; };
++  function night(b) {
++    page(b); const part = Math.min(1, b.h / DAY), x = (b.walk + b.run * RUN) / 8, feet = x < 1 ? x : 1 + .7 * (1 - Math.exp(-(x - 1) / 1.2)), regular = b.sat >= 3 && b.over < 200, off = b.kg - KG;
++    const d = b.food - FEET * feet + Math.min(MOST, b.over / STORE * MOST) - part * (off > 0 ? off * .015 + (regular ? Math.min(.12, off * .06) : 0) : b.food > 0 ? off * .03 : 0); return cl(d, -MOST, MOST);
++  }
++  function close(b) { api.last = { ...page(b), change: +night(b).toFixed(2) }; b.kg = +cl(b.kg + night(b), THIN - 1, HEAVY).toFixed(2); b.h = b.walk = b.run = b.food = b.over = b.sat = b.last = 0; return b.kg; }
++  /* some hours of her day: how long, how she went (0 still or riding, 1 walking, 2 running), and what else she was doing */
++  function hours(p, h, how, busy) {
++    const B = HH.openBody16, b = book(true); if (!b || !(h > 0)) return; if (!(b.h >= 0)) page(b); b.h += h; b.food += h / DAY * BELLY[B.stage(p)]; const w = HARD[busy] || 0; if (how === 2 && w <= RUN) b.run += h; else b.walk += h * Math.max(w, how ? 1 : 0);
++  }
++  /* she has eaten k kcal, with this much in her before */
++  function ate(k, had) { const b = book(true); if (!b || !(k > 0)) return; if (!(b.h >= 0)) page(b); b.over += Math.max(0, had + k - FULL) - Math.max(0, had - FULL); if (!b.sat || b.h - b.last > 2.5) { b.sat++; b.last = b.h; } }
++  api.close = close; api.night = night; api.ate = ate; api.FULL = FULL;
++  const legs = () => { if (P.riding) return 0; const v = Math.hypot(P.vx || 0, P.vz || 0); return v < .3 ? 0 : P.sprint && v > 4.8 ? 2 : 1; };
++  function watch() {
++    const B = HH.openBody16; if (!B || B.__weight16) return; B.__weight16 = 1; const start = B.start, pass = B.pass, meal = B.meal;
++    B.meal = function (p, key) { const had = p ? B.body(p).fuel : 0, r = meal.apply(this, arguments); if (p && r > 0) { ate(r, had); p.body16.seen16 = p.body16.fuel; } return r; };
++    B.pass = function (p, h, rest) { const r = pass.apply(this, arguments); if (p) { if (!rest) hours(p, h, 0, ''); else if (h >= 5) { const b = book(true); if (b) close(b); } B.body(p).seen16 = B.body(p).fuel; } return r; };
++    B.start = function (p) {
++      const day = start.apply(this, arguments); if (!p) return day; const now = B.body(p); if (!now.book16) { now.book16 = 1; const b = book(true); if (b) close(b); } now.seen16 = now.fuel;   /* a new record of her body: a night lies behind her */
++      const tick = day.tick; day.tick = function (dt, leg, busy) {
++        const n = B.body(p); if (n.fuel > n.seen16 + 1) ate(n.fuel - n.seen16, n.seen16);   /* a handful of dates, eaten where they fell */
++        const r = tick.apply(this, arguments); n.seen16 = n.fuel; if (!document.hidden && dt > 0) hours(p, dt * .4 / (S.dayLen || 45), legs(), P.inWater ? 'swim' : busy); return r;
++      }; return day;
++    };
++  }
++  let next = 0;
++  HH.on('drawAmbient:after', () => {
++    const t = performance.now(); if (t < next) return; next = t + 2000; watch(); const L = body(); if (!L || api.busy || t < wait || tries > 4) return; const kg = weight(), C = typeof CLOTHES16 !== 'undefined' && CLOTHES16.ready;
++    if (Math.abs(kg - api.kg) < .25 && !(api.laid && (C && !api.dressed || api.on16 !== L.parts[0].vb))) return; wear(kg);   /* also when her clothes came later, or her body was made anew */
++  }, { id: 'lisunaWeight16@look', owner: 'claudeA', order: 9995 });
++  if (typeof HH !== 'undefined') HH.lisunaWeight16 = api;
++  return api;
++})();
+diff --git a/source/main/055zzzzzzzo-from-the-jar.js b/source/main/055zzzzzzzo-from-the-jar.js
+new file mode 100644
+index 00000000..d5f0b92b
+--- /dev/null
++++ b/source/main/055zzzzzzzo-from-the-jar.js
+@@ -0,0 +1,59 @@
++/* =====================================================================================================================
++   055zzzzzzzo FROMJAR16 (HH.fromJar16): Lisuna eats from the barley jar in her own house, as much as the player likes.
++   Why: Jessie, 28 Dec 2026: "running and walking will make her lose weight, as well as eating regularly, however not running, or
++   walking (like using horses) and excessively eating will make her gain weight". Until now she could only eat what a job gave her,
++   each once a day, so she could go hungry but never eat too much. What food does to her body is in 055zzzzzzzn.
++   What: in her free hours, at the storage jars in the Reed House: Y / E, a handful of toasted barley (160 kcal). She bends down to it,
++   her hand goes in and comes up to her mouth. She can eat past full, until her stomach is tight; it takes hours to go down. The jar
++   holds what the house has for a day, and Mother fills it in the morning. Dry barley makes her thirsty (055zzzzu).
++   Research: [S] Canary barley was toasted, ground to gofio and kept in jars (docs/LISUNA.md, docs/plans/OPEN-DAYS-SOURCES.md; the game's
++   own jars hold "toasted barley", 013). [S] a stomach empties at 1 to 4 kcal a minute (PMC9667910): 3 here. [G] a handful is 45 g,
++   what a stomach takes (900 kcal), how many handfuls a day.
++   Save: in her day (prep16.body16): jar16 { n, gut }, optional.
++   Frame rules: where the jars stand is asked every five seconds; three comparisons a picture away from them; no memory is taken.
++   ===================================================================================================================== */
++const FROMJAR16 = (() => {
++  'use strict';
++  const HAND = 160, TIGHT = 900, EMPTIES = 180, HANDFULS = 16, LONG = 2.3, api = { on: true, err: null, eaten: 0, k: 0, arm: 0, t: 0, HAND, TIGHT, HANDFULS };
++  const AT = { x: 0, y: 0, z: 0, ok: false, next: 0 }, ease = x => { x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); };
++  let want = 0, bit = false;
++  /* her house is the closet's (055zzzzzzg); the jars are the ones standing in it */
++  function place() {
++    const C = HH.closet16, q = C && C.place(); AT.next = performance.now() + 5000; const j = q && q.ok ? roomProps82(q.h).find(p => p.tid === 'jars81') : null; AT.ok = !!j; if (j) { AT.x = j.cx; AT.z = j.cz; AT.y = q.y; } return AT;
++  }
++  const near = () => {   /* asked in every picture: her house is looked for every five seconds, no more */
++    if (performance.now() > AT.next) place(); if (!AT.ok || Math.abs(P.y - AT.y) > 1.4) return false; const dx = AT.x - P.x, dz = AT.z - P.z, d2 = dx * dx + dz * dz; return d2 < 2.4 && (-Math.sin(P.yaw) * dx - Math.cos(P.yaw) * dz) > .5 * Math.sqrt(d2);
++  };
++  const page = p => { const b = HH.openBody16.body(p); return b.jar16 || (b.jar16 = { n: 0, gut: 0 }); };
++  function swallow(p) {
++    const B = HH.openBody16, b = B.body(p), j = page(p); B.MEALS.jar16 = HAND; delete b.ate.jar16; B.meal(p, 'jar16'); j.n++; j.gut += HAND; if (b.water != null) b.water += .03; api.eaten++;
++  }
++  /* true while she is at the jar: one prompt at a time (055zzzp) */
++  function tick(dt, leg, use, p) {
++    if (!api.on || api.err || !p) return false;
++    try {
++      const day = p.body16 && p.body16.jar16; if (day && day.gut > 0) day.gut = Math.max(0, day.gut - EMPTIES * dt * .4 / (S.dayLen || 45));
++      api.k += (want - api.k) * Math.min(1, dt * 5); if (api.k < .002 && !want) api.k = 0;
++      if (api.t > 0) {
++        api.t -= dt; P.vx = P.vz = 0; const u = 1 - Math.max(0, api.t) / LONG; api.arm = u;
++        let d = Math.atan2(-(AT.x - P.x), -(AT.z - P.z)) - P.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); P.yaw += d * Math.min(1, dt * 5); if (P.pitch > -.5) P.pitch -= Math.min(P.pitch + .5, dt * 1.2) * (u < .45 ? 1 : 0);
++        if (!bit && u > .66) { bit = true; try { sfx.eat(); } catch (_) {} swallow(p); } if (api.t <= 0) { want = 0; api.arm = 0; } leg.hint = ''; return true;
++      }
++      if (!near()) return false; const j = page(p), full = HH.openBody16.body(p).fuel > (HH.lisunaWeight16 ? HH.lisunaWeight16.FULL : 700);
++      if (j.n >= HANDFULS) { leg.hint = 'The barley jar is empty until morning'; return true; } if (j.gut + HAND > TIGHT) { leg.hint = 'Too full to eat any more'; return true; }
++      leg.hint = full ? 'Full     ·     Y / E · Eat more barley' : 'Y / E · Eat a handful of barley';
++      if (use) { api.t = LONG; want = 1; bit = false; try { fxN({ f: 700, f2: 260, d: .22, v: .05, g: .7, p: 0 }); } catch (_) {} } return true;
++    } catch (x) { api.err = String(x && x.message || x); return false; }
++  }
++  /* her view goes down to the jar and comes back (055zzzzr hands its lens round); only as far as there is open air */
++  function lens(L) { if (api.k < .001) return; const e = ease(api.k), s = Math.sin(L.yaw), c = Math.cos(L.yaw); let f = .16 * e; if (typeof coll === 'function' && coll(L.x - s * f, L.y - .3 * e - .1, L.z - c * f, .12, .2)) f = 0; L.x -= s * f; L.z -= c * f; L.y -= .3 * e; }
++  { const W = HH.waterFood16; if (W && W.lens) { const old = W.lens; W.lens = function (L) { old.apply(this, arguments); lens(L); }; } }
++  /* her right hand: down into the jar, up to her mouth, and back */
++  HH.on('poseBones:pose', function (A, D, dn, o) {
++    if (!(api.k > 0) || !dn || dn.castId !== 'orig.lisuna' || !o || !o.player63 || o.fight || o.corpse63) return;
++    const e = ease(api.k), u = api.arm, up = ease((u - .38) / .24) * (1 - ease((u - .82) / .18)), w = e * (u > 0 ? 1 : 0), mix = (a, b) => a + (b - a) * w;
++    A.T1[0] -= .22 * e; A.H1[0] -= .10 * e; A.ra = mix(A.ra, .78 + .42 * up); A.rf = mix(A.rf, .35 + 1.75 * up); A.rz = mix(A.rz, -.10 - .22 * up);
++  }, { id: 'claudeA/fromJar16:pose', owner: 'claudeA', order: 9170 });
++  HH.on('extLoad:after', d => { AT.next = 0; api.t = api.k = want = 0; return d; }, { id: 'extLoad@fromJar16', owner: 'claudeA', order: 99568 });
++  Object.assign(api, { tick, near, place, lens, spot: AT }); if (typeof HH !== 'undefined') HH.fromJar16 = api; return api;
++})();
+diff --git a/source/main/INDEX.md b/source/main/INDEX.md
+index addea344..a2083401 100644
+--- a/source/main/INDEX.md
++++ b/source/main/INDEX.md
+@@ -355,4 +355,6 @@ The files are pieces of one big script, not standalone modules: a function defin
+ | `055zzzzzzzh-still-cloth.js` | 262 | STILLCLOTH16 (`HH.stillCloth16`; docs/CLOTHING.md, "How clothes lie on somebody who sits"): the skirts and capes of people who sit are laid once on their real thighs, knees and ankles, held by friction, and then lie still until the body under them moves: .03 mm a picture instead of 10, and a quarter of the time. Test `tests/still-cloth.cjs`. |
+ | `055zzzzzzzj-weak-spots.js` | 108 | WEAK16 (`HH.weak16`; docs/EAGLE-EYE-SENSES.md, docs/WOUNDS.md): where heart, brain, throat, belly, thigh, jaw, knee and hand are on people, Pale Ones and animals, as shares of their height; what an arrow does there; the heart seen beating with the Eye open; a clean hit opens the Eye for two seconds. An arrow that takes the last strength ends it there and then (`fell`). Test `tests/weak-spots.cjs`. |
+ | `055zzzzzzzk-aimed-blows.js` | 105 | AIMED16 (`HH.aimed16`; docs/EAGLE-EYE-SENSES.md, docs/WOUNDS.md): the pole's buttons (RT shaft, X point, A jump), blows that go to the spot you look at, spots that only stop, a knife that needs an opening; both hands on the pole in first person. Test `tests/aimed-blows.cjs`. |
++| `055zzzzzzzn-lisuna-weight.js` | 108 | LISUNAWEIGHT16 (`HH.lisunaWeight16`; docs/plans/BODY-TYPES.md): Lisuna heavy (89 kg) and thin (41 kg) in bodies sculpted from her own, every weight between, with her clothes, lashes and arms; the book of her day: walking, running, riding, hunger, meals hours apart, food past full; closed when she sleeps. Files: `game/characters/lisuna/weight.*` (`tools/leads/body_states.py`). Test `tests/lisuna-weight.cjs`. |
++| `055zzzzzzzo-from-the-jar.js` | 57 | FROMJAR16 (`HH.fromJar16`): in her free hours she eats from the barley jar in the Reed House, as much as the player likes, until her stomach is tight. Test `PART=jar node tests/closet.cjs`. |
+ | `056-close-and-service-worker.js` | 4 | closes the script; service worker registration (1.14.12: no reload when a new offline copy takes over). Loads last so every file before it, plant life and recorded effects included, runs inside the one program |
+diff --git a/tests/closet-parts.cjs b/tests/closet-parts.cjs
+index 7711acc6..16fb491e 100644
+--- a/tests/closet-parts.cjs
++++ b/tests/closet-parts.cjs
+@@ -113,6 +113,22 @@ module.exports={
+   },
+   /* how it sounds in there and outside: tests/place-sound.cjs */
+   place:require('./place-sound-part.cjs'),
++  /* the barley jar (055zzzzzzzo) and the book of her day (055zzzzzzzn). Jessie, 28 Dec 2026: "running and walking will make her lose weight, as well as eating regularly,
++     however not running, or walking (like using horses) and excessively eating will make her gain weight" */
++  async jar(X){
++    const{G,J,press,wait,paint,shot,ok,page,pad}=X,hint=()=>page.evaluate(()=>[...document.querySelectorAll('#obj837,#hint16,#footer16')].map(e=>e.textContent).join(' ')),sees=re=>page.waitForFunction(r=>new RegExp(r).test([...document.querySelectorAll('#obj837,#hint16,#footer16')].map(e=>e.textContent).join(' ')),re.source,{timeout:40000}).then(()=>1,()=>0);
++    const B='HH.lisunaDays.live().story.prep16',body=()=>J('(()=>{const b='+B+'.body16;return{fuel:+b.fuel.toFixed(0),n:b.jar16?.n||0,gut:+(b.jar16?.gut||0).toFixed(0),water:+(b.water||0).toFixed(2)}})()'),book=()=>J('CAMP70.lisunaBody16||null');
++    await G('CLOSET16.s.taught=1;1');const j=await J('(()=>{const q=FROMJAR16.place();return{...q,err:FROMJAR16.err}})()');ok(j.ok,'the jars in her house: '+JSON.stringify(j));if(!j.ok)return;
++    const stand=async()=>{for(const a of [0,.7,-.7,1.4,-1.4,2.2,-2.2,3.1]){const good=await J(`(()=>{const q=FROMJAR16.place(),h=CLOSET16.spot.h,cx=h.x+MID81+.5,cz=h.z+MID81+.5,a=Math.atan2(cx-q.x,cz-q.z)+${a};P.x=q.x+Math.sin(a)*1.2;P.z=q.z+Math.cos(a)*1.2;P.y=q.y+.02;P.vx=P.vy=P.vz=0;P.yaw=Math.atan2(-(q.x-P.x),-(q.z-P.z));P.pitch=-.35;return standOK(Math.floor(P.x),q.y,Math.floor(P.z))&&!CLOSET16.near()})()`);if(good)return a}return null};
++    const at=await stand();ok(at!==null,'room to stand before them ('+at+')');await wait(700);const ready=await sees(/Eat a handful of barley/);if(!ready)console.log('     instead:',await hint(),await J('[P.x,P.y,P.z,FROMJAR16.spot,FROMJAR16.near(),FROMJAR16.err]'));ok(ready,'at the jar the game says what she can do');await shot('jar-1-before');
++    const b0=await body();await press(pad.Y);await page.waitForFunction(()=>__fix111.ev('FROMJAR16.arm>.2'),null,{timeout:20000}).catch(()=>0);await shot('jar-2-down');await page.waitForFunction(()=>__fix111.ev('FROMJAR16.arm>.62||FROMJAR16.t<=0'),null,{timeout:20000}).catch(()=>0);await shot('jar-3-mouth');
++    await page.waitForFunction(()=>__fix111.ev('FROMJAR16.t<=0'),null,{timeout:40000});const b1=await body();ok(b1.n===1&&b1.fuel>b0.fuel+120,'Y: one handful, and it feeds her: '+JSON.stringify([b0,b1]));ok(b1.water>=b0.water,'dry barley makes her no less thirsty');
++    let full=0,tight=0;for(let i=0;i<9&&!tight;i++){await wait(350);const h=await hint();if(/Full\s+·/.test(h))full=1;if(/Too full/.test(h)){tight=1;break}await press(pad.Y);await page.waitForFunction(()=>__fix111.ev('FROMJAR16.t>0'),null,{timeout:5000}).catch(()=>0);await page.waitForFunction(()=>__fix111.ev('FROMJAR16.t<=0'),null,{timeout:40000})}
++    const b2=await body(),k2=await book();ok(full,'past full it says so, and lets her go on');ok(tight&&b2.gut<=900,'until her stomach is tight: '+JSON.stringify(b2));ok(k2.over>150&&k2.sat>=1,'what she ate past full is in the book of her day: '+JSON.stringify(k2));
++    /* walking, on the stick, out in the open */
++    await G('(()=>{const L=HH.lisunaDays.live(),q=CLOSET16.spot;P.x=q.sx;P.z=q.sz;return 1})()');const w0=await book();await pad.axis(page,1,-.55);await wait(6000);await pad.axis(page,1,0);const w1=await book();ok(w1.walk+w1.run>w0.walk+w0.run,'her steps are counted: '+(w1.walk-w0.walk).toFixed(3)+' h walked, '+(w1.run-w0.run).toFixed(3)+' h run');ok(w1.h>w0.h,'and the hours of her day');
++    const save=await J('CAMP70.lisunaBody16');ok(save&&Number.isFinite(save.kg)&&save.kg===54,'the weight itself waits for the night: '+save.kg);const n=await J('(()=>{const b={...CAMP70.lisunaBody16,h:16};return LISUNAWEIGHT16.night(b)})()');ok(n>0,'a night after a day like this would put '+n.toFixed(2)+' kg on her');ok(!(await J('FROMJAR16.err')),'no fault in the jar '+(await J('FROMJAR16.err')||''));
++  },
+   /* the room itself: tests/rooms.cjs */
+   async rooms(X){
+     const{G,J,wait,paint,shot,ok,page,pad}=X;
+diff --git a/tests/closet.cjs b/tests/closet.cjs
+index a9e15d40..a1c2b7bb 100644
+--- a/tests/closet.cjs
++++ b/tests/closet.cjs
+@@ -11,6 +11,7 @@
+      PART=given   the cape is gone and she shivers: Oren gives her his; and once more, she gives it back
+      PART=sewn    two hides pegged out by the door, sewn with her mother, a stitch for every A
+      PART=takenback  she takes it back off Aulinai's face
++     PART=jar     she eats from the barley jar in the house, past full, until her stomach is tight; her steps are counted (055zzzzzzzn, 055zzzzzzzo)
+    node tests/closet.cjs   (PART=lesson by default). Pictures: qa/closet. Look at them. */
+ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright'),pad=require('./xbox-pad.cjs');
+ const root=path.resolve('game'),OUT=path.resolve(process.env.OUT||'qa/closet'),PART=process.env.PART||'lesson';fs.mkdirSync(OUT,{recursive:true});
+diff --git a/tests/lisuna-weight.cjs b/tests/lisuna-weight.cjs
+new file mode 100644
+index 00000000..95aac905
+--- /dev/null
++++ b/tests/lisuna-weight.cjs
+@@ -0,0 +1,55 @@
++// node tests/lisuna-weight.cjs: Lisuna heavy and thin in a body of her own (LISUNAWEIGHT16, 055zzzzzzzn).
++// Jessie, 28 Dec 2026: "make specific fat and skinny models for Lisuna fitting her body type".
++//   - At 54 kg nothing is fetched and nothing changes. At 41 and 89 kg her hips, waist and legs are narrower or wider in the picture; every weight between lies between.
++//   - Back at 54 kg she is the same picture as before. Her clothes go along: no more skin shows at any weight than at her own (looked at in the pictures).
++//   - The book of her days (Jessie, the same day: "Make it so that running and walking will make her lose weight, as well as eating regularly, however not running, or walking
++//     (like using horses) and excessively eating will make her gain weight"): whole days lived through the day's own clock. Walking, running, riding, sitting; no food, meals hours
++//     apart, far too much. Never more than 1.2 kg a night; an old save has no book and she weighs 54.
++//   - Worked out in small steps: what one picture waits for.
++//   - What it costs, no page errors. Pictures in qa/lisuna-weight/. She is dressed in every one of them.
++const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
++const {chromium}=require('playwright'),pad=require('./xbox-pad.cjs');
++const ROOT=path.resolve(process.env.GAME||path.join(__dirname,'../game')),OUT=path.join(__dirname,'../qa/lisuna-weight');fs.mkdirSync(OUT,{recursive:true});const asked=[];
++const server=http.createServer((q,r)=>{const f=path.resolve(ROOT,'.'+decodeURIComponent(new URL(q.url,'http://x').pathname));if(/weight\./.test(f))asked.push(path.basename(f));if(!f.startsWith(ROOT+path.sep)){r.writeHead(403);return r.end()}
++  fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'Content-Type':{'.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg'}[path.extname(f)]||'application/octet-stream'});r.end(d)})});
++let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++;return !!c},kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},400000);
++(async()=>{
++  await new Promise(d=>server.listen(0,'127.0.0.1',d));const browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
++  try{
++    const W=480,H=640,ctx=await browser.newContext({viewport:{width:W,height:H},serviceWorkers:'block'});await pad.install(ctx);await ctx.addInitScript(()=>{window.__HH_TEST=1;localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,quality:2}))});
++    const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>{console.log('PAGE ERROR',e.message);errors.push(e.message)});page.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource/.test(m.text())){console.log(m.text());errors.push(m.text())}});
++    const ev=s=>page.evaluate(s=>__fix111.ev(s),s);await page.goto('http://127.0.0.1:'+server.address().port+'/index.html?charlab&lisuna',{timeout:120000});
++    await page.waitForFunction(()=>window.LISUNA_BODY&&(LISUNA_BODY.lab||LISUNA_BODY.error),null,{timeout:120000});await page.evaluate(()=>cancelAnimationFrame(CHARLAB.raf));
++    const shoot=(state,view,yaw,n=2)=>page.evaluate(([state,view,yaw,n])=>{CHARLAB.set({state,view,subject:0,hud:false});CHARLAB.people[0].yaw=yaw;let u;for(let i=0;i<n;i++)u=CHARLAB.capture();return u},[state,view,yaw,n]);
++    for(let i=0;i<60&&!(await ev('CLOTHES16.ready&&(!STRAND16.set("lisuna")||STRAND16.set("lisuna").state===1)'));i++){await shoot('idle-neutral','full',0,1);await page.waitForTimeout(120)}
++    // how wide she is in the picture, in pixels, at a share of the picture's height: what differs from the same row's own edge
++    const wide=(url,rows)=>page.evaluate(async([u,rows])=>{const i=new Image();i.src=u;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const g=c.getContext('2d');g.drawImage(i,0,0);return rows.map(r=>{const y=Math.round(i.height*r),d=g.getImageData(0,y,i.width,1).data;let n=0;for(let x=0;x<i.width;x++){const k=x*4,e=Math.abs(d[k]-d[0])+Math.abs(d[k+1]-d[1])+Math.abs(d[k+2]-d[2]);if(e>46)n++}return n})},[url,rows]);
++    const VIEWS=[['idle-neutral','full',0],['idle-neutral','full',.8],['idle-neutral','full',1.57],['idle-neutral','full',3.14],['walk','full',.6],['sit','full',.5],['idle-neutral','head',.35],['idle-neutral','upper',.3]],sheets=[],size={},ROWS=[.42,.5,.58,.68];
++    ok(!asked.length,'at her own weight nothing is fetched');
++    for(const kg of [54,41,47,70,88.8,54]){
++      if(kg!==54||sheets.length)await ev(`LISUNAWEIGHT16.force=${kg};LISUNAWEIGHT16.wear(${kg})`);const err=await ev('LISUNAWEIGHT16.err');if(err)ok(false,'laid over her: '+err);
++      const pics=[];for(const [s,v,y] of VIEWS)pics.push(await shoot(s,v,y));const w=await wide(pics[1],ROWS),key=size[kg]?'back':kg;size[key]=w;console.log('    '+kg+' kg: '+w.join(' ')+' pixels wide; '+await ev('LISUNAWEIGHT16.ms')+' ms');
++      if(key==='back'){const same=await page.evaluate(async([a,b])=>{const D=[];for(const u of [a,b]){const i=new Image();i.src=u;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const g=c.getContext('2d');g.drawImage(i,0,0);D.push(g.getImageData(0,0,i.width,i.height).data)}let n=0;for(let i=0;i<D[0].length;i+=4)if(Math.abs(D[0][i]-D[1][i])+Math.abs(D[0][i+1]-D[1][i+1])+Math.abs(D[0][i+2]-D[1][i+2])>60)n++;return n/(D[0].length/4)},[sheets[0][3],pics[3]]);ok(same<.004,'back at her own weight she is as before ('+(same*100).toFixed(2)+' of a hundred points of the picture differ)')}
++      else sheets.push(pics);
++    }
++    const sum=k=>size[k].reduce((a,b)=>a+b,0);ok(sum(41)<sum(47)&&sum(47)<sum(54)&&sum(54)<sum(70)&&sum(70)<sum(88.8),'thin, less thin, herself, fuller, heavy: each is wider than the one before');
++    const ms=await ev('LISUNAWEIGHT16.ms');const st=JSON.parse(await ev('JSON.stringify({step:LISUNAWEIGHT16.step,up:LISUNAWEIGHT16.up})'));ok(st.step<30&&st.up<60,'worked out a little in every picture: '+ms+' ms in all, the longest step '+st.step+', handing it over '+st.up+' (this slow machine)');
++    // the book of her days, through the day's own clock and meals (055zzzx): sixteen waking hours. food: 0 none, 1 whenever she gets hungry, hours apart, 2 far past full. feet: how she goes, and for how much of the day
++    const book=JSON.parse(await ev(`(()=>{const W=LISUNAWEIGHT16,B=HH.openBody16,o={},was=CAMP70.lisunaBody16,k0={vx:P.vx,vz:P.vz,s:P.sprint,r:P.riding};B.MEALS.test16=160;
++      const day=(kg,food,feet,part)=>{CAMP70.lisunaBody16={kg};const p={flags:{}},d=B.start(p),n=(S.dayLen||45)*60*16/24,step=2;let fed=-9,f0=0;for(let t=0;t<n;t+=step){const h=t/n*16,b=B.body(p),go=(t/60%1)<part;P.riding=feet==='ride';P.sprint=feet==='run'||feet==='ride';P.vx=go?{walk:2.2,run:6,ride:9,sit:0}[feet]:0;P.vz=0;
++          const eat=()=>{delete b.ate.test16;B.meal(p,'test16')};if(food===1&&h-fed>3){fed=h;for(let i=0;i<9&&b.fuel<540;i++)eat()}if(food===2&&h-fed>3){fed=h;for(let i=0;i<5;i++)eat()}d.tick(step,{},'')}
++        B.pass(p,8,true);return{kg:CAMP70.lisunaBody16.kg,...W.last}};
++      const N=(kg,...a)=>+(day(kg,...a).kg-kg).toFixed(2);
++      for(const kg of [54,75])o['k'+kg]={walk:N(kg,1,'walk',.5),run:N(kg,1,'run',.5),ride:N(kg,1,'ride',.8),sit:N(kg,1,'sit',0),rideMuch:N(kg,2,'ride',.8),runMuch:N(kg,2,'run',.3),hungry:N(kg,0,'walk',.5)};
++      o.book=day(54,1,'walk',.5);o.ride=day(54,1,'ride',.8);let kg=54;for(let i=0;i<30;i++)kg=day(kg,0,'walk',.5).kg;o.starved=kg;for(let i=0;i<45;i++)kg=day(kg,2,'ride',.8).kg;o.heavy=kg;for(let i=0;i<45;i++)kg=day(kg,1,'run',.4).kg;o.after=kg;
++      P.vx=k0.vx;P.vz=k0.vz;P.sprint=k0.s;P.riding=k0.r;delete B.MEALS.test16;CAMP70.lisunaBody16=was;return JSON.stringify(o)})()`));
++    console.log('    a night at 54 kg',JSON.stringify(book.k54));console.log('    a night at 75 kg',JSON.stringify(book.k75));console.log('    her book',JSON.stringify(book.book));const a=book.k54,h=book.k75;
++    ok(h.walk<-.15&&h.run<h.walk,'at 75 kg, walking with regular meals takes weight off, running takes more: '+h.walk+', '+h.run);ok(Math.abs(a.walk)<.2,'at her own 54 kg the same walking day leaves her as she is: '+a.walk);
++    ok(h.sit<=0&&h.sit>h.walk,'eating regularly helps a little by itself: '+h.sit);ok(a.rideMuch>.6&&h.rideMuch>.3&&a.rideMuch<=1.2,'riding all day and far too much food puts it on: '+a.rideMuch+', '+h.rideMuch);
++    ok(book.ride.walk===0&&book.ride.run===0&&Math.abs(a.ride-a.sit)<.02,'a day on a horse counts as a day sitting: '+a.ride+' and '+a.sit);ok(a.runMuch<a.rideMuch||h.runMuch<h.rideMuch,'the same gorging does less to her when she runs: '+a.runMuch+' against '+a.rideMuch);
++    ok(a.hungry<-.2,'no food takes it off: '+a.hungry);ok(book.starved>=40&&book.starved<47,'thirty hungry days: thin, and no less than that ('+book.starved+')');ok(book.heavy>80,'forty-five days on a horse, always eating: heavy ('+book.heavy+')');ok(book.after<book.heavy-15,'and forty-five running, with meals: '+book.after);
++    const sheet=await page.evaluate(async([rows])=>{const im=[];for(const r of rows){const q=[];for(const u of r){const i=new Image();i.src=u;await i.decode();q.push(i)}im.push(q)}const w=im[0][0].width,h=im[0][0].height,c=document.createElement('canvas');c.width=w*im[0].length;c.height=h*im.length;const g=c.getContext('2d');im.forEach((r,y)=>r.forEach((i,x)=>g.drawImage(i,x*w,y*h)));return c.toDataURL('image/jpeg',.86).split(',')[1]},[[sheets[1],sheets[0],sheets[4]]]);
++    fs.writeFileSync(path.join(OUT,'weights.jpg'),Buffer.from(sheet,'base64'));ok(!errors.length,'no page errors '+errors.slice(0,3).join(' | '));
++  }finally{await browser.close().catch(()=>{});server.close()}
++  clearTimeout(kill);console.log(fails?fails+' FAILED':'ALL PASS');process.exit(fails?1:0);
++})().catch(e=>{console.error(e);process.exit(1)});

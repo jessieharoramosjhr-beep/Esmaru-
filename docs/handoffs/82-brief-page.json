@@ -1,0 +1,35 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   WHAT MOVES LISUNA'S WEIGHT",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Lisuna's weight follows how she lives",
+   "sections": [
+    ["What Jessie asked", "28 December 2026: \"Make it so that running and walking will make her lose weight, as well as eating regularly, however not running, or walking (like using horses) and excessively eating will make her gain weight\". And before it: \"make specific fat and skinny models for Lisuna fitting her body type\"."],
+    ["What takes it off", "Every hour walked, and nearly four times as much every hour run. Herding, carrying, climbing, swimming and fighting count too. Three meals or more in a day, hours apart and none of them past full. Going hungry, down to a body that is all bone."],
+    ["What puts it on", "Sitting, waiting and riding, however fast the horse goes, and everything eaten past full."],
+    ["When it shows", "Once a night, while she sleeps, 1.2 kg at most. Every way of living has a weight where it settles: on her feet with regular meals she stays 54 kg."],
+    ["The barley jar", "In her free hours she can eat from the jar in the Reed House: Y / E, one handful at a time. The game says when she is full, and lets her go on until her stomach is tight. Sixteen handfuls a day; the jar is full again in the morning. Dry barley makes her thirsty."],
+    ["Mateo", "He has lived by the same rule since December. New: a gallop is the horse's work and no longer counts as his own running."]
+   ]
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Lisuna heavy and thin",
+   "sections": [
+    ["Two bodies of her own", "Sculpted from hers, not the general woman's laid over her: heavy at 89 kg, thin at 41, herself at 54, and every weight between. She is a triangle at all of them: narrow shoulders, wide hips, the waist always the narrowest place."],
+    ["Heavy", "Hips, thighs and seat first, then a soft low belly and full upper arms, last a softer jaw and cheeks."],
+    ["Thin", "Collar bones, ribs, elbows, wrists and knees stand out, cheeks and temples hollow, the seat flattens. The bone of her hips stays wide."],
+    ["Always", "She is eighteen, and covered in every picture. Her face stays hers at every weight. Her clothes, lashes and brows go along, and her arms hang clear of wider hips."]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Lisuna's weight, in code",
+   "sections": [
+    ["Where", "055zzzzzzzn-lisuna-weight (HH.lisunaWeight16): the two shapes and the book of her day. 055zzzzzzzo-from-the-jar (HH.fromJar16): the barley jar. Shapes: tools/leads/body_states.py writes game/characters/lisuna/weight.bin and .json; make them again whenever her body, clothes or hair files change, the game refuses files that don't belong together. Plan, numbers and sources: docs/plans/BODY-TYPES.md."],
+    ["To know", "A new meal goes through HH.openBody16.meal, or simply raises her fuel: both are noticed. New hard work passes its name to her day's tick; give it a row in HARD. Anything that carries her must set P.riding."],
+    ["Tests", "tests/lisuna-weight.cjs lives whole days through her own clock. PART=jar node tests/closet.cjs plays the jar on the pad."]
+   ]
+  }
+ }
+}

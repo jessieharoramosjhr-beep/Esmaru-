@@ -34,7 +34,7 @@ function world() {
     HH: { on: (e, f, o) => hooks.push([e, f, o]),
           // how the game itself asks whose part is being played (055zzzzx)
           whoWakes16: { get awake() { return ctx.herDayInHisStory; } },
-          shore18: { state: () => ({ lisuna: { leg: ctx.herActLeg, prep16: ctx.prep16 } }), view: () => ({ lisuna: { leg: ctx.herActLeg, prep16: ctx.prep16 } }) },   /* view since 28 Dec 2026: the same without the copy (055zzzzzr) */
+          shore18: { state: () => ({ lisuna: { leg: ctx.herActLeg, prep16: ctx.prep16 } }) },
           lisunaDays: { live: () => ctx.staleFlag } },
     herDayInHisStory: false, herActLeg: null, staleFlag: true, prep16: null,
     NAV69: { target: null },

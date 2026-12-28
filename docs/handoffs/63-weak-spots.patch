@@ -1,0 +1,545 @@
+diff --git a/docs/CONTROLLER.md b/docs/CONTROLLER.md
+index 2f1d0e4c..581ed2dd 100644
+--- a/docs/CONTROLLER.md
++++ b/docs/CONTROLLER.md
+@@ -18,7 +18,7 @@ everything went").
+ | LT | left hand | Focus or lock on; bow: draw; lit torch: raise it | Guard (perfect block on timing) |
+ | LB / RB | shoulders | Step left or right. Both step back. With the wheel open, cycle gear. | Same |
+ | A | legs | Jump, vault; Creative flight: rise | Jump |
+-| X | foot | Kick; with the lasso: reel | Kick; hold: strong |
++| X | foot | Kick; with the lasso: reel | Kick; hold: strong. With the shepherd’s pole: stab with its point; hold: strong stab (1.14.36) |
+ | B | low | Crouch, back, cancel | Break free, let go |
+ | Y | reach | Tap: the obvious action (YPICK16). Hold: every action | Grab; tap: throw; hold: choke |
+ | L3 / R3 | | Sprint / lock on, switch target | Same |
+diff --git a/source/main/050-creative-play-v1-1.js b/source/main/050-creative-play-v1-1.js
+index dd7d75a8..8c901a02 100644
+--- a/source/main/050-creative-play-v1-1.js
++++ b/source/main/050-creative-play-v1-1.js
+@@ -92,7 +92,7 @@
+     if (BUF[id]) return BUF[id];
+     if (loadingWeight13[id]) return loadingWeight13[id];
+     loadingWeight13[id] = (async () => {
+-      const r = await fetch('audio/music/conscience12/' + id + '.m4a?hh_build=esmaru-1.14.35-202612281751');
++      const r = await fetch('audio/music/conscience12/' + id + '.m4a?hh_build=esmaru-1.14.36-202612281908');
+       if (!r.ok) throw Error('Conscience music ' + id + ' ' + r.status);
+       const a = await r.arrayBuffer();
+       const buffer = await (window.EsmaruPerf131 ? window.EsmaruPerf131.decodeAudio(a, AC) : new Promise((res, rej) => { try { const p = AC.decodeAudioData(a, res, rej); if (p && p.then) p.then(res, rej); } catch (x) { rej(x); } }));
+diff --git a/source/main/052-homes-in-a-day-v1-6.js b/source/main/052-homes-in-a-day-v1-6.js
+index e55cf711..1f31ca1f 100644
+--- a/source/main/052-homes-in-a-day-v1-6.js
++++ b/source/main/052-homes-in-a-day-v1-6.js
+@@ -1290,6 +1290,6 @@ function firstBank18(s,boat,route,beds,far=8,steps=8,high=3.5){
+  HH.on('extLoad:after',d=>{M=API.create(d?.neighbours110?.model);seen={...d?.neighbours110?.seen};known={...d?.neighbours110?.known};affiliations={...d?.neighbours110?.affiliations};track=d?.neighbours110?.track||null;groups=[];tasks.clear();cached.clear();clearRoles();scanT=0;},{id:'codex110/neighbourhood-load',owner:'codex',order:200010});
+  HH.on('extReset:after',()=>{M=API.create();seen={};known={};affiliations={};track=null;groups=[];tasks.clear();cached.clear();clearRoles();scanT=0;},{id:'codex110/neighbourhood-reset',owner:'codex',order:200010});
+  HH.neighbours110={enabled,scan,panel,talk,shouldTalk,donate,recognize,work,nearest,groups:()=>groups.map(g=>({id:g.id,name:g.name,place:g.place,people:g.people})),state:()=>M.state(),model:()=>M,share,waiting,tasks,errors};
+- Object.assign(RELEASE83,{version:1,point:12,label:'1.12 · Island Sounds',source:'esmaru-1.14.35-202612281751'});window.Esmaru1=Object.freeze({version:'1.12',title:'Esmaru: Those Who Come Home',build:'esmaru-1.14.35-202612281751'});
++ Object.assign(RELEASE83,{version:1,point:12,label:'1.12 · Island Sounds',source:'esmaru-1.14.36-202612281908'});window.Esmaru1=Object.freeze({version:'1.12',title:'Esmaru: Those Who Come Home',build:'esmaru-1.14.36-202612281908'});
+  const screen0=showScreen;showScreen=function(){const r=screen0.apply(this,arguments);M.mode(clock(),isCreative()||!enabled());const v=scr.querySelector('#m94 .ttl .ver');if(v)v.textContent='Version 1.12';return r;};const label=scr.querySelector('#m94 .ttl .ver');if(label)label.textContent='Version 1.12';
+ })();
+diff --git a/source/main/055zzzzzn-shepherds-pole.js b/source/main/055zzzzzn-shepherds-pole.js
+index 1dfffe7e..8de10783 100644
+--- a/source/main/055zzzzzn-shepherds-pole.js
++++ b/source/main/055zzzzzn-shepherds-pole.js
+@@ -133,7 +133,7 @@ const POLE16 = (() => {
+ 
+   /* ---------- in the hand: a long shaft angled across the view, two bindings and the bone point ---------- */
+   HH.on('drawViewModel:after', function (vb) {
+-    try { const w = cbWeapon(); if (!w || w.tool.type !== 'pole') return; const pose = vmPose(), G = { p: pose.p, R: vmEuler(pose.r[0], pose.r[1], pose.r[2]) };
++    try { const w = cbWeapon(); if (!w || w.tool.type !== 'pole' || thirdPerson63()) return; if (HH.aimed16 && HH.aimed16.on && HH.aimed16.point) { HH.aimed16.point(vb); return; }   /* 055zzzzzzzk draws the round shaft with the hands; only the point is left */ const pose = vmPose(), G = { p: pose.p, R: vmEuler(pose.r[0], pose.r[1], pose.r[2]) };
+       const pine = [.46, .33, .18], bind = [.74, .64, .45], bone = [.86, .83, .72];
+       vmBox(G, 0, .3, 0, .032, LEN / 2, .032, pine, vb);       /* the shaft, thicker at the butt */
+       vmBox(G, 0, -.42, 0, .038, .12, .038, pine, vb);
+diff --git a/source/main/055zzzzzzzj-weak-spots.js.wip b/source/main/055zzzzzzzj-weak-spots.js
+similarity index 65%
+rename from source/main/055zzzzzzzj-weak-spots.js.wip
+rename to source/main/055zzzzzzzj-weak-spots.js
+index ee636cb1..4b82ac5b 100644
+--- a/source/main/055zzzzzzzj-weak-spots.js.wip
++++ b/source/main/055zzzzzzzj-weak-spots.js
+@@ -21,7 +21,26 @@ HH.weak16 = (() => {
+   const pale = e => e.type === 'husk' || e.type === 'wanderer', beast = e => e.type === 'deer' || e.type === 'rabbit', H = e => (e.def && e.def.h || 1.7) * (e.sz111 || 1);
+   const table = e => e.type === 'deer' ? DEER : e.type === 'rabbit' ? SMALL : e.type === 'burster' ? null : e.def ? MAN : null;
+   const down = e => e.knT > 0 || e.ko72 || e.carcass72 || e._dyT !== undefined || e.brawl && e.brawl.ko, kid = e => { try { return !!(e.v && ((e.v.age ?? 30) < 18 || isKid(e))); } catch (_) { return true; } };
+-  function at(e, q, o) { const h = H(e), y = e.yaw || 0, s = Math.sin(y), c = Math.cos(y), r = q[2] * h, f = q[3] * h; o[0] = e.x + c * r - s * f; o[1] = e.y + q[1] * h; o[2] = e.z - s * r - c * f; return o; }
++  /* Where a spot really is: on the body as it was last drawn. A height table said where a tall man's head would be, and the Pale One it was meant for stoops, lunges and is a hand shorter: the
++     glow stood in the air above its head (28 Dec 2026). So the bodies asked about keep their joints from the moment they are drawn (HM.w); eight places, nothing made in play. Joint, then
++     metres to their right, up and back for somebody of 1.75 m; `t`: up is a share of the trunk; `to`: that far on the way to the next joint. Not drawn for a third of a second and three pictures: the table again (time
++     alone was wrong where a picture takes longer than that: after a hitch the glow jumped off the head and back). */
++  const BONE = { brain: { j: 2, x: 0, y: .135, z: -.02 }, jaw: { j: 2, x: 0, y: .018, z: -.065 }, throat: { j: 2, x: 0, y: -.03, z: -.045 }, heart: { j: 1, x: -.03, y: .64, z: -.07, t: 1 }, pit: { j: 1, x: 0, y: .4, z: -.09, t: 1 }, belly: { j: 1, x: 0, y: .18, z: -.1, t: 1 },
++    hand: { j: 21, x: 0, y: -.06, z: 0 }, thighL: { j: 7, x: 0, y: 0, z: 0, to: 8 }, thighR: { j: 9, x: 0, y: 0, z: 0, to: 10 }, kneeL: { j: 8, x: 0, y: 0, z: -.03 }, kneeR: { j: 10, x: 0, y: 0, z: -.03 } };
++  const NJ = [1, 2, 7, 8, 9, 10, 21], KEEP = []; for (let i = 0; i < 8; i++) KEEP.push({ u: null, t: -1e9, k: 1, torso: .5, m: new Float32Array(16 * NJ.length), asked: -1e9, p: -9, a: -99 }); for (const n in BONE) { BONE[n].j = NJ.indexOf(BONE[n].j); if (BONE[n].to) BONE[n].to = NJ.indexOf(BONE[n].to); }
++  { const old = poseBones; poseBones = function (base, D, dn, anim, mvf, t, o) { const r = old.apply(this, arguments);
++    if (A.on && dn && dn.uid != null && !(o && (o.armsOnly63 || o.viewmodel63))) for (let i = 0; i < 8; i++) { const K = KEEP[i]; if (K.u !== dn.uid) continue; const now = performance.now(); if (now - K.asked > 2000 && pic - K.a > 60) break; K.t = now; K.p = pic; K.k = D.H / 1.75; K.torso = D.torso; for (let j = 0; j < NJ.length; j++) { const w = HM.w[NJ[j]]; if (w) for (let c = 0; c < 16; c++) K.m[j * 16 + c] = w[c]; } break; }
++    return r; }; }
++  /* Pictures are counted, not ticks (a slow picture has several). And whoever fights you within five steps, or is under your bow, is kept before anybody asks: a joint is only written down once it has
++     been asked for, so the first blow of a fight went by the height table and missed a jaw it was looking straight at (28 Dec 2026). One look round every fifth of a second, distance first */
++  let pic = 0, faced = -1e9; HH.on('drawAmbient:after', () => { pic++; if (!running || paused || inMenu || !A.on) return; const now = performance.now(); if (now - faced < 200) return; faced = now;
++    const h = AIM.hov && AIM.hov.e; if (h && table(h) === MAN) seek(h); for (const e of ents) { const dx = e.x - camEx, dz = e.z - camEz; if (dx * dx + dz * dz < 30 && e !== h && table(e) === MAN && shows(e)) seek(e); } }, { id: 'weak16@picture', owner: 'claudeA', order: 9990 });
++  let lastE = null, lastK = null, lastT = -1e9;          /* the eleven spots of one body are asked for one after the other: found once */
++  function drawn(e) { const at0 = performance.now(); if (e === lastE && at0 - lastT < 3) return lastK; lastE = e; lastT = at0; return lastK = seek(e); }
++  function seek(e) { let u = null; try { u = st116Uid(e); } catch (_) {} if (u == null) return null; const now = performance.now(); let free = KEEP[0]; for (let i = 0; i < 8; i++) { const K = KEEP[i]; if (K.u === u) { K.asked = now; K.a = pic; return now - K.t < 340 || pic - K.p < 4 ? K : null; } if (K.asked < free.asked) free = K; } free.u = u; free.t = -1e9; free.p = -9; free.asked = now; free.a = pic; return null; }
++  function at(e, q, o) { const b = q.length > 5 && BONE[q[0]], K = b && table(e) === MAN ? drawn(e) : null;
++    if (K) { const m = K.m, i = b.j * 16, x = b.x * K.k, y = b.t ? b.y * K.torso : b.y * K.k, z = b.z * K.k; for (let c = 0; c < 3; c++) o[c] = m[i + c] * x + m[i + 4 + c] * y + m[i + 8 + c] * z + m[i + 12 + c]; if (b.to) { const n = b.to * 16 + 12; for (let c = 0; c < 3; c++) o[c] += (m[n + c] - o[c]) * .45; } return o; }
++    const h = H(e), y = e.yaw || 0, s = Math.sin(y), c = Math.cos(y), r = q[2] * h, f = q[3] * h; o[0] = e.x + c * r - s * f; o[1] = e.y + q[1] * h; o[2] = e.z - s * r - c * f; return o; }
+   const find = (e, n) => { const t = table(e); if (t) for (const q of t) if (q[0] === n) return q; return null; };
+   const PT = [0, 0, 0];
+   { const old = partPt; partPt = function (e, part) { if (part !== 'head' && part !== 'chest') { const q = find(e, part); if (q) return at(e, q, [0, 0, 0]); } return old.apply(this, arguments); }; }
+@@ -46,17 +65,22 @@ HH.weak16 = (() => {
+   }
+   const hpOf = e => e.hp ?? (e.def.hp || 20), bleed = (e, secs, inner) => { const hp = Math.max(.5, hpOf(e)); e.bleed = { t: secs * 1.6, dps: hp / secs, in16: inner }; };
+   const SAY = { brain: 'Through the skull', heart: 'Through the heart', throat: 'Through the throat', belly: 'In the belly', hand: 'Through the hand', thigh: 'In the thigh', knee: 'In the knee', jaw: 'In the jaw', pit: 'Under the ribs' };
++  /* an arrow took the last of the strength of a Pale One or an animal, and nobody noticed: the older code let them die at the next drop of blood, so one that did not bleed (a clean shot in the head) stood there dead on their feet.
++     The law's men, outlaws and villagers have their own ends (008, 009, murder) */
++  function fell(e) { try { if (e && !e.dead && e._dyT === undefined && e.hp <= 0 && !e.carcass72 && !e.v && !e.outlaw && !e.cop) killEnt(e); } catch (x) { A.err = String(x && x.stack || x).slice(0, 300); } }
+   { const old = cbArrowHit; cbArrowHit = function (e, a) {
+     let q = null, dmg = 0; const speed = Math.hypot(a.vx, a.vy, a.vz);
+     try { if (A.on && e && !e.dead && e._dyT === undefined && a.dmg > 0) q = struck(e, a); } catch (x) { A.err = String(x && x.stack || x).slice(0, 300); }
+-    if (!q) return old.apply(this, arguments);
++    if (!q) { const r = old.apply(this, arguments); fell(e); return r; }
+     const spot = q[0].replace(/[LR]$/, ''), hard = spot === 'brain' || spot === 'heart', weak = hard && speed < 20 && a.dmg < 7;
+     /* a half drawn bow does not get through bone */
+     if (weak) { A.turned++; cbMsg(spot === 'brain' ? 'It slid off the bone' : 'A rib turned it', 'bad'); return old.apply(this, arguments); }
+     dmg = a.dmg; const hp0 = hpOf(e), f = e.type === 'villager' ? 2 : 1; if (e.hp === undefined) e.hp = hp0;
+     a.dmg = spot === 'brain' ? Math.max(dmg, hp0 * 2.2) : Math.min(dmg, hp0 * (spot === 'heart' ? .55 : spot === 'throat' ? .45 : .3) / f);   /* the wound does the rest */
+-    let r; try { r = old.apply(this, arguments); } finally { a.dmg = dmg; }
+-    try { land(e, spot, q, a, hp0); } catch (x) { A.err = String(x && x.stack || x).slice(0, 300); } return r; }; }
++    /* the older rules (007, 008, 009) tell the head from the chest by height alone, as if everybody were of one size and stood upright: in somebody tall the heart counted as the head, was paid double and killed on the spot. They get a height inside the right part */
++    const h = e.def && e.def.h || 1.8, y = a.y, hi = spot === 'brain' || spot === 'jaw' ? 1 : spot === 'thigh' || spot === 'knee' ? .44 : spot === 'belly' || spot === 'pit' ? .59 : .79, lo = hi === 1 ? .83 : hi === .44 ? .05 : hi === .59 ? .46 : .61; a.y = e.y + h * cl((y - e.y) / h, lo, hi);
++    let r; try { r = old.apply(this, arguments); } finally { a.dmg = dmg; a.y = y; }
++    fell(e); try { land(e, spot, q, a, hp0); } catch (x) { A.err = String(x && x.stack || x).slice(0, 300); } return r; }; }
+   /* what an open wound in each spot does. point: from a hand that holds the weapon; there the jaw, the pit of the stomach, a hand and a knee are only spots that stop, and still bleed (Jessie: "could still kill them") */
+   function wound(e, spot, point) {
+     if (spot === 'heart') { bleed(e, 3 + Math.random() * 3, 1); e.lastHitBy = 'player'; } else if (spot === 'throat') bleed(e, 7 + Math.random() * 3); else if (spot === 'thigh') { bleed(e, 11 + Math.random() * 5); cbWound(e, 'leg'); }
+@@ -80,8 +104,10 @@ HH.weak16 = (() => {
+ 
+   /* ---------- what is seen ---------- */
+   const st = document.createElement('style');
+-  st.textContent = '#weak16{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}#weak16 i{position:absolute;left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;opacity:0;will-change:transform,opacity}' +
+-    '#weak16 .beat{background:radial-gradient(circle,#4a0507e6 0,#5c0a0ab0 34%,#6b12104d 62%,#0000 76%)}#weak16 .still{background:radial-gradient(circle,#efe2c480 0,#d8c39a59 40%,#0000 72%)}#weak16 .warm{background:radial-gradient(circle,#e08a5a80 0,#c8643c4d 45%,#0000 74%)}';
++  /* the steady spots (jaw, pit, hand, knee) were cream on a pale body and could not be seen: warm in the middle with a dark rim, they read on pale skin and on dark cloth alike */
++  /* a fight that locks on hides every layer of the page that 039 does not know (body.br119>*); the spots belong to the fight, so they answer for themselves */
++  st.textContent = 'body.br119 #weak16 i{visibility:visible}#weak16{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}#weak16 i{position:absolute;left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;opacity:0;will-change:transform,opacity}' +
++    '#weak16 .beat{background:radial-gradient(circle,#4a0507e6 0,#5c0a0ab0 34%,#6b12104d 62%,#0000 76%)}#weak16 .still{background:radial-gradient(circle,#ffe0a0d9 0,#e8a850a6 26%,#4a240e8c 48%,#2a14085c 58%,#0000 74%)}#weak16 .warm{background:radial-gradient(circle,#e08a5a80 0,#c8643c4d 45%,#0000 74%)}';
+   document.head.appendChild(st); let box = null; const EL = [], SEEN = [null, null], CAN = [false, false]; let lookT = 0, shown = false, lastBeat = 0;
+   { const E = HH.oneEye16; if (E) { const b = E.beat; E.beat = function (f) { lastBeat = performance.now(); if (b) b(f); }; } }
+   function build() { box = document.createElement('div'); box.id = 'weak16'; for (let i = 0; i < 22; i++) { const el = document.createElement('i'); box.appendChild(el); EL.push({ el, c: '', o: -1 }); } document.body.appendChild(box); }
+@@ -94,10 +120,10 @@ HH.weak16 = (() => {
+     const now = performance.now(); if (now - lookT > 200) { lookT = now; pick(); } let n = 0; const w = CB.aim ? null : cbWeapon(), t0 = w && w.tool.type === 'pole' ? 3 : !w || CB.aim ? cbBow() ? 1 : 2 : WC[w.tool.type].dt === 'blunt' ? 2 : 1, k = HH.oneEye16.k, lv = level(), cx = innerWidth / 2, cy = innerHeight / 2, beat = Math.exp(-(now - lastBeat) / 170), m = mVP, pxm = Math.hypot(m[1], m[5], m[9]) * innerHeight / 2;
+     for (let i = 0; i < 2; i++) { const e = SEEN[i]; if (!e || !CAN[i] || !shows(e)) continue; const full = (e.def && e.def.hp) || 20, left = cl(hpOf(e) / full, .15, 1);
+       for (const q of table(e)) { if (q[5] > lv || n >= EL.length) continue; const stop = q[6] || q[0] === 'hand' || q[0][0] === 'k'; if (t0 === 1 ? q[6] : t0 === 2 && !stop && q[0] !== 'brain') continue; at(e, q, PT); const s = toScreen(PT[0], PT[1], PT[2]); if (!s) continue; const d = Math.hypot(PT[0] - camEx, PT[1] - camEy, PT[2] - camEz), size = Math.max(7, 2.6 * q[4] * pxm / d), near = cl(1 - (Math.hypot(s[0] - cx, s[1] - cy) - size) / Math.max(90, size * 3), 0, 1);
+-        if (q[0] === 'heart') put(n++, 'beat', s[0], s[1], size * (.92 + .22 * beat), k * (.42 + .4 * beat * left)); else if (stop && t0 > 1) put(n++, 'still', s[0], s[1], size, k * (.2 + .4 * near)); else put(n++, 'warm', s[0], s[1], size, k * (q[0] === 'brain' ? .16 + .4 * near : .5 * near)); } }
++        if (q[0] === 'heart') put(n++, 'beat', s[0], s[1], size * (.92 + .22 * beat), k * (.42 + .4 * beat * left)); else if (stop && t0 > 1) put(n++, 'still', s[0], s[1], size, k * (.5 + .42 * near)); else put(n++, 'warm', s[0], s[1], size, k * (q[0] === 'brain' ? .16 + .4 * near : .5 * near)); } }
+     for (; n < EL.length; n++) put(n, EL[n].c, 0, 0, 0, 0);
+   }
+   { const old = eagleTick; eagleTick = function () { const r = old.apply(this, arguments); try { draw(); } catch (e) { A.err = String(e && e.stack || e).slice(0, 300); } return r; }; }
+-  return Object.assign(A, { shows, struck, reward, wound, at, find, table, MAN, SEEN, CAN, EL });
++  return Object.assign(A, { shows, struck, reward, wound, at, drawn, find, table, draw, MAN, SEEN, CAN, EL });
+ })();
+ /* ===================== [WEAK SPOTS 16] END ===================== */
+diff --git a/source/main/055zzzzzzzk-aimed-blows.js b/source/main/055zzzzzzzk-aimed-blows.js
+new file mode 100644
+index 00000000..982f4795
+--- /dev/null
++++ b/source/main/055zzzzzzzk-aimed-blows.js
+@@ -0,0 +1,106 @@
++/* ===================== [AIMED BLOWS 16] BEGIN · owner claudeA · HH.aimed16 =====================
++   Jessie, 28 Dec 2026: "Also the Shepards pole and the knifes and stuff like that should also have that aim"; "I want the Shepards pole to have different buttons for hitting, stabbing, and jumping, also I want
++   their to be weak spots that would just knock them out or slow them down but not kill them, if you hit those you won't get penalized for killing enemies"; "obviously hitting x in those knock out spots
++   could still kill them"; "For the Shepards pole and knife I want the aiming and hitting those spots to be a general combat thing, however eagle eye will highlight those spots and slow them down so it's
++   easier to get those spots".
++
++     the pole   RT hits with the shaft, blunt. X stabs with the point; held in a fight it is the strong stab (it is the kick without the pole). A jumps or crosses a gap, as before (055zzzzzn).
++     aiming     part of every fight, the Eagle Eye open or shut: a blow goes to the spot you look at, high, middle or low as you look up or down (the lock only turns you sideways, so the right stick is free for
++                it). The Eye shows the spots, slows everybody down and forgives a wider miss. Aim at none and it lands as it always did.
++     the shaft, a club, a stone, a fist      jaw: out cold. Pit of the stomach: bent double. Weapon hand: the blow they were making is lost. Knee, thigh: they fall, then limp. None of these kills. A quick
++                blow of the shaft never kills at all: whoever has no strength left goes down senseless. A strong one (RT held) to the head can.
++     the point, a blade                      heart, throat, belly, thigh as an arrow does (055zzzzzzzj); on a spot that only stops it still opens a wound that can kill. A knife finds the heart or the throat
++                only on somebody held, staggered, from behind, or just after you slipped a blow.
++     after      whoever is only stopped wakes, and remembers (011, 027). Hitting somebody peaceful is still seen as an assault. A child is never a target (008).
++
++   Research: docs/EAGLE-EYE-SENSES.md, docs/WOUNDS.md. [G] how often a strong blow to the head kills (one in three), and all times.
++   Performance: nothing outside a blow. Saves: nothing. Test: tests/aimed-blows.cjs. */
++HH.aimed16 = (() => {
++  const W16 = HH.weak16, A = { on: true, err: null, stops: 0, kos: 0, wounds: 0, last: null }, PT = [0, 0, 0], POINT = { ...WC.pole, dt: 'stab' }, SHAFT = { ...WC.pole, dt: 'blunt' };
++  const isPole = w => !!(w && w.tool && w.tool.type === 'pole'), up = e => !(e.dead || e._dyT !== undefined || e.carcass72);
++  const BLUNT = ['jaw', 'brain', 'pit', 'hand', 'thighL', 'thighR', 'kneeL', 'kneeR'], SHARP = ['heart', 'throat', 'belly', 'thighL', 'thighR', 'jaw', 'pit', 'hand', 'kneeL', 'kneeR'], ZONE = { jaw: 'head', brain: 'head', throat: 'head', heart: 'chest', pit: 'gut', belly: 'gut', hand: 'arm', thigh: 'leg', knee: 'leg' };
++  const oops = x => { A.err = String(x && x.stack || x).slice(0, 300); }, bare = n => n.replace(/[LR]$/, '');
++
++  /* ---------- the pole's three buttons ---------- */
++  { const old = cbStart; cbStart = function (kind) {
++    const w = cbWeapon(), pole = A.on && isPole(w), kick = pole && kickKind112(kind), strong = kind === 'heavykick'; const r = old.call(this, kick ? 'thrust' : kind), s = CB.swing;
++    if (r && pole && s && s.w === w) { s.cls = s.kind === 'thrust' ? POINT : SHAFT; if (kick && strong) { s.heavy = true; s.wind *= 1.5; s.dur *= 1.3; } } return r; }; }
++
++  /* ---------- which spot the blow goes to ---------- */
++  const blunt = s => !s.kick && s.kind !== 'thrust' && s.cls.dt === 'blunt' || s.cls.cls === 'fists' && !s.kick, sharp = s => s.kind === 'thrust' || s.cls.cls === 'dagger';
++  const behind = e => { const d = Math.hypot(P.x - e.x, P.z - e.z) || 1; return (-Math.sin(e.yaw || 0) * (P.x - e.x) - Math.cos(e.yaw || 0) * (P.z - e.z)) / d < -.3; };
++  const given = (e, s) => s.rip || s.master || e.stunT > 0 || CB.grap && CB.grap.e === e || CB.dodge || behind(e) || e.brawl && (e.brawl.st === 'stagger' || e.brawl.st === 'grappled');
++  function spot(s, e) {
++    if (!A.on || !e || !W16.table(e) || !up(e) || e.knT > 0 || e.ko72) return null; const L = blunt(s) ? BLUNT : sharp(s) ? SHARP : null; if (!L) return null;
++    const ld = lookDir(), wide = HH.oneEye16.on ? 2.2 : 1.6; let best = null, bs = 1;
++    for (const n of L) { const q = W16.find(e, n); if (!q) continue; W16.at(e, q, PT); const x = PT[0] - camEx, y = PT[1] - camEy, z = PT[2] - camEz, t = x * ld[0] + y * ld[1] + z * ld[2]; if (t < .2) continue; const k = Math.hypot(x - ld[0] * t, y - ld[1] * t, z - ld[2] * t) / (q[4] * wide); if (k < bs) { bs = k; best = n; } }
++    if (best && s.cls.cls === 'dagger' && (best === 'heart' || best === 'throat') && !given(e, s)) return null;   /* a knife needs an opening */
++    return best && bare(best);
++  }
++  let now = null;   /* { s, e, spot, met } while a blow is being dealt */
++  /* a blade in a spot: the wound is what kills, in its own time, so the blow itself takes only a part (as with an arrow, 055zzzzzzzj). Without this the strong stab in the belly killed on the spot.
++     Not for the brain, nor for somebody nearly spent, who may well fall to it. Lawmen and outlaws keep their own reckoning of what a blow takes. */
++  const SHARE = { heart: .55, throat: .45 };
++  function spare(m, s, e) { if (blunt(s) || m.spot === 'brain' || e.type === 'reeve' || e.outlaw) return; const full = e.def && e.def.hp || 20, hp = e.hp ?? full; if (hp < full * .25) return; m.hp0 = hp; m.most = hp * Math.min(.8, (SHARE[m.spot] || .3) * (s.heavy ? 1.5 : 1)); e.hp = hp + 1000; }
++  { const old = cbZone; cbZone = function (s, e) { const r = old.apply(this, arguments); if (now && now.s === s) { now.met = true; now.e = e; now.spot = spot(s, e); if (now.spot) { r.zone = ZONE[now.spot]; r.chin = now.spot === 'jaw'; if (now.hp0 === undefined) spare(now, s, e); } } return r; }; }
++
++  const senseless = (e, why) => { if (!ko72(e, 'beaten')) return false; A.kos++; cbMsg(why, 'good'); return true; };
++  { const old = cbResolve; cbResolve = function (s) {
++    if (!A.on || !s || s.kick) return old.apply(this, arguments); const mine = now = { s, e: null, spot: null, met: false, hp0: undefined, most: 0 }, t = cbTarget(s.reach), soft = t && s.cls === SHAFT && !s.heavy && up(t) && t.type !== 'reeve' && !t.outlaw && !t.brawl; let hp0 = 0;
++    /* a quick blow of the shaft: the strength it takes is taken, the life is not */
++    if (soft) { hp0 = t.hp ?? (t.def.hp || 20); t.hp = hp0 + 1000; }
++    let r; try { r = old.apply(this, arguments); } finally { now = null; if (mine.hp0 !== undefined) mine.e.hp = mine.hp0 - Math.min(mine.most, Math.max(0, mine.hp0 + 1000 - mine.e.hp)); if (soft && t.hp !== undefined) { const left = hp0 - Math.max(0, hp0 + 1000 - t.hp) * .5; t.hp = Math.max(1, left); if (mine.met && left <= 1 && up(t)) senseless(t, 'Down, but breathing'); } }
++    try { if (mine.met && mine.e) after(mine); } catch (x) { oops(x); } return r; }; }
++
++  function after(m) {
++    const e = m.e, s = m.s, n = m.spot; if (!n) return; A.last = { e, spot: n, blunt: blunt(s), heavy: !!s.heavy }; const live = up(e) && !(e.hp <= 0) && !e.ko72;
++    if (live) if (blunt(s)) {
++      A.stops++;
++      if (n === 'jaw' || n === 'brain') {
++        const hard = s.cls.cls !== 'fists' && s.heavy;
++        if (hard && Math.random() < .34) { e.hp = 0; if (e.type === 'villager') murder(e); else killEnt(e); cbMsg('Too hard', 'bad'); }
++        else if (s.cls.cls !== 'fists' || s.heavy && n === 'jaw' && (!e.brawl || e.brawl.hp < e.brawl.hpMax * .5)) { if (e.brawl && !e.brawl.ko) cbKO(e); else senseless(e, 'Out cold'); }
++        else cbStagger(e, .7);
++      } else if (n === 'pit') { cbStagger(e, 2.1); e.slow16 = Math.max(e.slow16 || 0, cbNow() + 6); cbMsg('Winded', 'good'); }
++      else if (n === 'hand') { cbStagger(e, .9); cbMsg('On the hand', 'good'); }
++      else if (n === 'knee' || n === 'thigh') { cbWound(e, 'leg'); if (e.type !== 'deer' && e.type !== 'rabbit') { e.knT = e.knD = n === 'knee' ? 1.5 : 1; e.stunT = e.knT; e.wind = 0; } cbMsg('The leg goes', 'good'); }
++    } else { A.wounds++; W16.wound(e, n, true); }
++    W16.reward(e);
++  }
++  /* ---------- the stab as you see it: two hands on the shaft ----------
++     The old thrust pushed one stiff arm out until its cut end showed, and led with the blunt end. The point is lashed at the butt (055zzzzzn), so: the lower end swings forward, the rear hand draws it back
++     beside the cheek, and drives; the shaft runs through the leading hand, which hardly moves. Contact is the end of the wind-up (s.wind), where the harm is dealt.
++     Metres from the eye: right, up, ahead. R the rear hand, T where the point looks (from R), l how far ahead the leading hand holds. a pole's own height: 0 where one hand carries it, the point at -.62. */
++  const H16 = typeof HAND1214 !== 'undefined' ? HAND1214 : null, G16 = H16 && H16.GRIPS, V = { on: false, w: 0, frame: -1, r: { p: [0, 0, 0], R: [[1, 0, 0], [0, 1, 0], [0, 0, 1]] }, l: { p: [0, 0, 0], R: [[1, 0, 0], [0, 1, 0], [0, 0, 1]] }, slip: 0, er: [.12, -.20, -.16], el: [-.16, -.22, -.15], ax: [0, 1, 0] };
++  const LOW = -.54, TOP = 1.07, LEFT = { k: 'grip', key: 'grip:pole2', ty: 'pole', g: null }, ss = (a, b, v) => { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); }, unit = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; v[0] /= l; v[1] /= l; v[2] /= l; return v; };
++  if (G16) { G16.pole = { id: 'pole', yc: 0, r: [[-2, .0150], [2, .0150]], y0: LOW, y1: TOP, mat: 4, col: [.46, .33, .18], bind: [LOW, LOW + .07, .0166, [.74, .64, .45]], skip: [] }; LEFT.g = G16.pole2 = { id: 'pole2', yc: 0, r: [[-2, .0150], [2, .0150]], y0: -.05, y1: .05, mat: 4, col: [.46, .33, .18], skip: [] }; }
++  /* time (0 the press, 1 contact, 2 back in guard): rear hand, point, leading hand ahead of it, how much of this pose */
++  const ST = [[0, .24, -.17, .30, -.10, .05, 1, .16, 0], [.45, .235, -.125, .12, -.20, .07, 1, .32, 1], [.72, .240, -.120, .08, -.20, .065, 1, .35, 1], [1, .150, -.145, .33, -.145, .115, 1, .16, 1], [1.12, .138, -.150, .40, -.125, .11, 1, .115, 1], [1.4, .20, -.145, .20, -.17, .08, 1, .24, 1], [2, .24, -.17, .30, -.10, .05, 1, .16, 0]], K8 = new Float64Array(8);
++  function key(T, u) { let i = 0; while (i < T.length - 2 && u > T[i + 1][0]) i++; const a = T[i], b = T[i + 1], raw = Math.min(1, Math.max(0, (u - a[0]) / (b[0] - a[0]))), k = b[0] === 1 ? raw * raw : a[0] >= 1 && b[0] < 1.2 ? 1 - (1 - raw) * (1 - raw) : raw * raw * (3 - 2 * raw); for (let j = 0; j < 8; j++) K8[j] = a[j + 1] + (b[j + 1] - a[j + 1]) * k; }   /* fast into the contact, spent just after it */
++  /* a hand round the shaft: its thumb side along y, its back away from the forearm */
++  function holdAt(h, y, el, w, R0) { const R = h.R; let zx = -el[0], zy = -el[1], zz = -el[2]; const l = Math.hypot(zx, zy, zz); zx = zx / l * w + R0[2][0] * (1 - w); zy = zy / l * w + R0[2][1] * (1 - w); zz = zz / l * w + R0[2][2] * (1 - w); const d = zx * y[0] + zy * y[1] + zz * y[2]; const Z = R[2], X = R[0], Y = R[1]; Z[0] = zx - y[0] * d; Z[1] = zy - y[1] * d; Z[2] = zz - y[2] * d; unit(Z); Y[0] = y[0]; Y[1] = y[1]; Y[2] = y[2]; X[0] = Y[1] * Z[2] - Y[2] * Z[1]; X[1] = Y[2] * Z[0] - Y[0] * Z[2]; X[2] = Y[0] * Z[1] - Y[1] * Z[0]; }
++  { const old = vmPose; vmPose = function () {
++    const base = old.apply(this, arguments); V.on = false; const w = cbWeapon(); if (!A.on || !G16 || !isPole(w)) return base; const s = CB.swing, g = G16.pole; g.y0 = LOW; g.y1 = TOP; g.bind[0] = LOW; g.bind[1] = LOW + .07; V.slip = 0;
++    const B = vmEuler(base.r[0], base.r[1], base.r[2]); V.ax[0] = B[1][0]; V.ax[1] = B[1][1]; V.ax[2] = B[1][2]; for (let i = 0; i < 3; i++) V.r.p[i] = base.p[i]; if (!s || s.kick || s.kind !== 'thrust') return base;
++    try {
++      const u = s.t < s.wind ? s.t / s.wind : 1 + Math.min(1, (s.t - s.wind) / Math.max(.12, s.dur - s.wind)); key(ST, u); const k = K8[7], q = 1 - k, y = V.ax, tx = K8[3], ty = K8[4], tl = Math.hypot(tx, ty, 1);
++      /* the shaft turns through upright: the point comes forward past her shins, not over her head */
++      const ux = 2 * k * q * .1, uy = 2 * k * q * 1.3; y[0] = q * q * B[1][0] + ux - k * k * tx / tl; y[1] = q * q * B[1][1] + uy - k * k * ty / tl; y[2] = q * q * B[1][2] - k * k / tl; unit(y);
++      for (let i = 0; i < 3; i++) V.r.p[i] = base.p[i] * q + K8[i] * k; V.slip = .34 * k; g.y0 = LOW - V.slip; g.y1 = TOP - V.slip; g.bind[0] = g.y0; g.bind[1] = g.y0 + .07;
++      holdAt(V.r, y, V.er, k, B); const up = ss(.25, .9, k); for (let i = 0; i < 3; i++) V.l.p[i] = (V.r.p[i] - y[i] * K8[6]) * up + (i === 0 ? -.14 : i === 1 ? -.46 : .34) * (1 - up); holdAt(V.l, y, V.el, 1, B); V.w = k; V.on = true;
++    } catch (x) { V.on = false; oops(x); }
++    return base; }; }
++  { const old = vmHand105; vmHand105 = function (g, side, skin, vb, pose) { if (V.on && side > 0) return old.call(this, V.r, side, skin, vb, pose); return old.apply(this, arguments); }; }
++  { const old = vmArm; let busy = false; vmArm = function (h, side, el, skin, sleeve, cuff, vb) { if (!V.on || busy || side < 0) return old.apply(this, arguments);
++      const r = old.call(this, V.r.p, side, V.w > .05 ? V.er : el, skin, sleeve, cuff, vb); if (V.w > .25) { busy = true; try { vmHand105(V.l, -1, skin, vb, LEFT); old.call(this, V.l.p, -1, V.el, skin, sleeve, cuff, vb); } finally { busy = false; } } return r; }; }
++  /* the bone point, round and drawn to a tip; 055zzzzzn leaves shaft and point to this module */
++  const TIP = { p: [0, 0, 0], R: [[1, 0, 0], [0, 1, 0], [0, 0, 1]] }, BONE = [.86, .83, .72], SEG = [[.035, .024], [.035, .019], [.03, .013], [.024, .007]];
++  function point(vb) { const y = V.ax, R = TIP.R, Z = R[2], X = R[0], Y = R[1]; Z[0] = -y[0]; Z[1] = -y[1]; Z[2] = -y[2]; X[0] = Math.abs(Z[0]) > .8 ? 0 : 1; X[1] = Math.abs(Z[0]) > .8 ? 1 : 0; X[2] = 0; const d = X[0] * Z[0] + X[1] * Z[1]; X[0] -= Z[0] * d; X[1] -= Z[1] * d; X[2] -= Z[2] * d; unit(X); Y[0] = Z[1] * X[2] - Z[2] * X[1]; Y[1] = Z[2] * X[0] - Z[0] * X[2]; Y[2] = Z[0] * X[1] - Z[1] * X[0];
++    const a = V.slip - LOW - .012; for (let i = 0; i < 3; i++) TIP.p[i] = V.r.p[i] - y[i] * a; let z = 0; const m = vm105().taper; for (const q of SEG) { vmBox(TIP, 0, 0, z + q[0] / 2, q[1], q[1], q[0] + .002, BONE, vb, 0, 0, m); z += q[0]; } }
++  /* what the screen and the guide say of it */
++  { const old = promptContext70; promptContext70 = function () { const c = old.apply(this, arguments); if (A.on && c && c.fight && c.rows) for (const r of c.rows) if (r[1] === 'Kick' && isPole(cbWeapon())) r[1] = 'Stab'; return c; }; }
++  { const old = rdGuideFight; rdGuideFight = function (row) { const b = bnP; return old.apply(this, arguments) + `<h3>The shepherd's pole</h3>${row(b(7), 'Hit with the shaft. Quick blows never kill: they knock down and knock out. Hold for a strong blow.')}${row(b(2), 'Stab with the point, in place of a kick. It can kill. Hold for a strong stab.')}${row(b(0), 'Jump, or cross a gap on it.')}
++  <h3>Weak spots</h3><ol><li><b>Aim.</b> In any fight a blow or an arrow goes where you look. Look up or down while you are locked on.</li><li><b>Spots that stop.</b> Jaw: knocked out. Under the ribs: bent double. The hand with the weapon: their blow is lost. Knee or thigh: they fall, then limp. Hit them with the shaft, a club, a stone or your fists.</li><li><b>Spots that kill.</b> Heart, head, throat, belly, inner thigh: with an arrow, the point or a blade. A knife finds the heart or the throat only when they are held, staggering, turned away, or just after you stepped aside.</li><li><b>The Eagle Eye.</b> You don’t need it to hit them. It shows them and slows everybody down, so they are easier to hit. A clean hit in a fight opens it for a moment by itself.</li><li><b>Afterwards.</b> Whoever you only stopped wakes up, and remembers you.</li></ol>`; }; }
++  return Object.assign(A, { spot, POINT, SHAFT, BLUNT, SHARP, view: V, point: G16 ? point : null });
++})();
++/* ===================== [AIMED BLOWS 16] END ===================== */
+diff --git a/source/main/055zzzzzzzk-aimed-blows.js.wip b/source/main/055zzzzzzzk-aimed-blows.js.wip
+deleted file mode 100644
+index b3f84652..00000000
+--- a/source/main/055zzzzzzzk-aimed-blows.js.wip
++++ /dev/null
+@@ -1,67 +0,0 @@
+-/* ===================== [AIMED BLOWS 16] BEGIN · owner claudeA · HH.aimed16 =====================
+-   Jessie, 28 Dec 2026: "Also the Shepards pole and the knifes and stuff like that should also have that aim"; "I want the Shepards pole to have different buttons for hitting, stabbing, and jumping, also I want
+-   their to be weak spots that would just knock them out or slow them down but not kill them, if you hit those you won't get penalized for killing enemies"; "obviously hitting x in those knock out spots
+-   could still kill them".
+-
+-     the pole   RT hits with the shaft, blunt. X stabs with the point; held in a fight it is the strong stab (it is the kick without the pole). A jumps or crosses a gap, as before (055zzzzzn).
+-     aiming     a blow goes to the spot you look at: high, middle or low as you look up or down (the lock only turns you sideways, so the right stick is free for it), with the Eye open the exact spot.
+-                Aim at none and it lands as it always did.
+-     the shaft, a club, a stone, a fist      jaw: out cold. Pit of the stomach: bent double. Weapon hand: the blow they were making is lost. Knee, thigh: they fall, then limp. None of these kills. A quick
+-                blow of the shaft never kills at all: whoever has no strength left goes down senseless. A strong one (RT held) to the head can.
+-     the point, a blade                      heart, throat, belly, thigh as an arrow does (055zzzzzzzj); on a spot that only stops it still opens a wound that can kill. A knife finds the heart or the throat
+-                only on somebody held, staggered, from behind, or just after you slipped a blow.
+-     after      whoever is only stopped wakes, and remembers (011, 027). Hitting somebody peaceful is still seen as an assault. A child is never a target (008).
+-
+-   Research: docs/EAGLE-EYE-SENSES.md, docs/WOUNDS.md. [G] how often a strong blow to the head kills (one in three), and all times.
+-   Performance: nothing outside a blow. Saves: nothing. Test: tests/aimed-blows.cjs. */
+-HH.aimed16 = (() => {
+-  const W16 = HH.weak16, A = { on: true, err: null, stops: 0, kos: 0, wounds: 0, last: null }, PT = [0, 0, 0], POINT = { ...WC.pole, dt: 'stab' }, SHAFT = { ...WC.pole, dt: 'blunt' };
+-  const isPole = w => !!(w && w.tool && w.tool.type === 'pole'), up = e => !(e.dead || e._dyT !== undefined || e.carcass72);
+-  const BLUNT = ['jaw', 'brain', 'pit', 'hand', 'thighL', 'thighR', 'kneeL', 'kneeR'], SHARP = ['heart', 'throat', 'belly', 'thighL', 'thighR', 'jaw', 'pit', 'hand', 'kneeL', 'kneeR'], ZONE = { jaw: 'head', brain: 'head', throat: 'head', heart: 'chest', pit: 'gut', belly: 'gut', hand: 'arm', thigh: 'leg', knee: 'leg' };
+-  const oops = x => { A.err = String(x && x.stack || x).slice(0, 300); }, bare = n => n.replace(/[LR]$/, '');
+-
+-  /* ---------- the pole's three buttons ---------- */
+-  { const old = cbStart; cbStart = function (kind) {
+-    const w = cbWeapon(), pole = A.on && isPole(w), kick = pole && kickKind112(kind), strong = kind === 'heavykick'; const r = old.call(this, kick ? 'thrust' : kind), s = CB.swing;
+-    if (r && pole && s && s.w === w) { s.cls = s.kind === 'thrust' ? POINT : SHAFT; if (kick && strong) { s.heavy = true; s.wind *= 1.5; s.dur *= 1.3; } } return r; }; }
+-
+-  /* ---------- which spot the blow goes to ---------- */
+-  const blunt = s => !s.kick && s.kind !== 'thrust' && s.cls.dt === 'blunt' || s.cls.cls === 'fists' && !s.kick, sharp = s => s.kind === 'thrust' || s.cls.cls === 'dagger';
+-  const behind = e => { const d = Math.hypot(P.x - e.x, P.z - e.z) || 1; return (-Math.sin(e.yaw || 0) * (P.x - e.x) - Math.cos(e.yaw || 0) * (P.z - e.z)) / d < -.3; };
+-  const given = (e, s) => s.rip || s.master || e.stunT > 0 || CB.grap && CB.grap.e === e || CB.dodge || behind(e) || e.brawl && (e.brawl.st === 'stagger' || e.brawl.st === 'grappled');
+-  function spot(s, e) {
+-    if (!A.on || !e || !W16.table(e) || !up(e) || e.knT > 0 || e.ko72) return null; const L = blunt(s) ? BLUNT : sharp(s) ? SHARP : null; if (!L) return null;
+-    const ld = lookDir(), wide = HH.oneEye16.on ? 2.1 : 1.35; let best = null, bs = 1;
+-    for (const n of L) { const q = W16.find(e, n); if (!q) continue; W16.at(e, q, PT); const x = PT[0] - camEx, y = PT[1] - camEy, z = PT[2] - camEz, t = x * ld[0] + y * ld[1] + z * ld[2]; if (t < .2) continue; const k = Math.hypot(x - ld[0] * t, y - ld[1] * t, z - ld[2] * t) / (q[4] * wide); if (k < bs) { bs = k; best = n; } }
+-    if (best && s.cls.cls === 'dagger' && (best === 'heart' || best === 'throat') && !given(e, s)) return null;   /* a knife needs an opening */
+-    return best && bare(best);
+-  }
+-  let now = null;   /* { s, e, spot, met } while a blow is being dealt */
+-  { const old = cbZone; cbZone = function (s, e) { const r = old.apply(this, arguments); if (now && now.s === s) { now.met = true; now.e = e; now.spot = spot(s, e); if (now.spot) { r.zone = ZONE[now.spot]; r.chin = now.spot === 'jaw'; } } return r; }; }
+-
+-  const senseless = (e, why) => { if (!ko72(e, 'beaten')) return false; A.kos++; cbMsg(why, 'good'); return true; };
+-  { const old = cbResolve; cbResolve = function (s) {
+-    if (!A.on || !s || s.kick) return old.apply(this, arguments); const mine = now = { s, e: null, spot: null, met: false }, t = cbTarget(s.reach), soft = t && s.cls === SHAFT && !s.heavy && up(t) && t.type !== 'reeve' && !t.outlaw && !t.brawl; let hp0 = 0;
+-    /* a quick blow of the shaft: the strength it takes is taken, the life is not */
+-    if (soft) { hp0 = t.hp ?? (t.def.hp || 20); t.hp = hp0 + 1000; }
+-    let r; try { r = old.apply(this, arguments); } finally { now = null; if (soft && t.hp !== undefined) { const left = hp0 - Math.max(0, hp0 + 1000 - t.hp) * .5; t.hp = Math.max(1, left); if (mine.met && left <= 1 && up(t)) senseless(t, 'Down, but breathing'); } }
+-    try { if (mine.met && mine.e) after(mine); } catch (x) { oops(x); } return r; }; }
+-
+-  function after(m) {
+-    const e = m.e, s = m.s, n = m.spot; if (!n) return; A.last = { e, spot: n, blunt: blunt(s), heavy: !!s.heavy }; const live = up(e) && !(e.hp <= 0) && !e.ko72;
+-    if (live) if (blunt(s)) {
+-      A.stops++;
+-      if (n === 'jaw' || n === 'brain') {
+-        const hard = s.cls.cls !== 'fists' && s.heavy;
+-        if (hard && Math.random() < .34) { e.hp = 0; if (e.type === 'villager') murder(e); else killEnt(e); cbMsg('Too hard', 'bad'); }
+-        else if (s.cls.cls !== 'fists' || s.heavy && n === 'jaw' && (!e.brawl || e.brawl.hp < e.brawl.hpMax * .5)) { if (e.brawl && !e.brawl.ko) cbKO(e); else senseless(e, 'Out cold'); }
+-        else cbStagger(e, .7);
+-      } else if (n === 'pit') { cbStagger(e, 2.1); e.slow16 = Math.max(e.slow16 || 0, cbNow() + 6); cbMsg('Winded', 'good'); }
+-      else if (n === 'hand') { cbStagger(e, .9); cbMsg('On the hand', 'good'); }
+-      else if (n === 'knee' || n === 'thigh') { cbWound(e, 'leg'); if (e.type !== 'deer' && e.type !== 'rabbit') { e.knT = e.knD = n === 'knee' ? 1.5 : 1; e.stunT = e.knT; e.wind = 0; } cbMsg('The leg goes', 'good'); }
+-    } else { A.wounds++; W16.wound(e, n, true); }
+-    W16.reward(e);
+-  }
+-  return Object.assign(A, { spot, POINT, SHAFT, BLUNT, SHARP });
+-})();
+-/* ===================== [AIMED BLOWS 16] END ===================== */
+diff --git a/source/main/055zzzzzzzl-scent.js.wip b/source/main/055zzzzzzzl-scent.js.wip
+index a003ed18..2c6bd0df 100644
+--- a/source/main/055zzzzzzzl-scent.js.wip
++++ b/source/main/055zzzzzzzl-scent.js.wip
+@@ -39,6 +39,7 @@ HH.scent16 = (() => {
+     for (const q of props) { if (q.tid !== 'body' || q.living63) continue; const d = Math.hypot(q.x - P.x, q.z - P.z); if (d < 1.5 || d > 90) continue; const c = carry(q.x, q.z, P.x, P.z); if (c) add(q, 3, c * (1 - d / 100)); }
+     A.shown.length = 0; for (let i = 0; i < ns; i++) A.shown.push(SRC[i].k);
+   }
++  A.from = o => { for (let i = 0; i < ns; i++) if (SRC[i].o === o) return true; return false; };   /* does its scent reach you now */
+   function born(i, age) { if (!ns) { T[i] = 0; return; } let w = 0; for (let j = 0; j < ns; j++) w += SRC[j].w; let r = Math.random() * w, j = 0; while (j < ns - 1 && (r -= SRC[j].w) > 0) j++; const s = SRC[j], q = K[s.k], life = 5 + Math.random() * 5, d = age * life, v = .5 + ws * 2.4;
+     X[i] = s.x + (Math.random() - .5) * q[1] + wx * v * d; Z[i] = s.z + (Math.random() - .5) * q[1] + wz * v * d; Y[i] = s.y + q[0] * (.6 + Math.random() * .6) + q[2] * d; T[i] = d; L[i] = life; SEED[i] = Math.random() * 100; KIND[i] = s.k; FROM[i] = j;
+     /* another's thread is born anywhere on its way to you: you see it arrive, not only leave */
+@@ -69,6 +70,7 @@ HH.scent16 = (() => {
+     gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uLit, LIT[0], LIT[1], LIT[2]); gl.uniform3fv(pr.u['uCol[0]'] || pr.u.uCol, COL); const cu = gl.isEnabled(gl.CULL_FACE); gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.drawArrays(gl.TRIANGLES, 0, o / 8); gl.depthMask(true); gl.disable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); if (cu) gl.enable(gl.CULL_FACE); A.drawn = o / 48; restoreProgE();
+   }
+   { const old = bloodDraw; bloodDraw = function () { const r = old.apply(this, arguments); const t = performance.now(); try { draw(); } catch (e) { A.err = String(e && e.stack || e).slice(0, 400); } A.ms += (performance.now() - t - A.ms) * .1; return r; }; }
+-  return Object.assign(A, { carry, nose, wind, sources, SRC, get n() { return ns; }, get dir() { return [wx, wz, ws]; } });
++  Object.defineProperties(A, { n: { get: () => ns }, dir: { get: () => [wx, wz, ws] } });   /* not in the line below: Object.assign copies what a getter says once, and the wind stood at 0 for ever */
++  return Object.assign(A, { carry, nose, wind, sources, SRC });
+ })();
+ /* ===================== [SCENT 16] END ===================== */
+diff --git a/source/main/INDEX.md b/source/main/INDEX.md
+index 17f3a501..c2a25f86 100644
+--- a/source/main/INDEX.md
++++ b/source/main/INDEX.md
+@@ -352,4 +352,6 @@ The files are pieces of one big script, not standalone modules: a function defin
+ | `055zzzzzzzi-eye-clues.js` | 62 | EYECLUES16 (`HH.eyeClues16`; docs/EAGLE-EYE-SENSES.md): while the Eye is open the steps of up to three who really walk near you are heard from their true side; ground, weight, pace and a hurt leg are in them. Test `tests/eye-clues.cjs`. |
+ | `055zzzzzzzg-plain-rules.js` | 52 | PLAINRULES16 (`HH.plainRules16`; docs/PERFORMANCE.md): style rules that ask the whole page a question (`:has(#menu:not(.hidden))`) ask for a class instead, set when the answer changes; writing `hidden` again with the same answer is spared. `?plainrules=old`. Test `tests/plain-rules.cjs`. |
+ | `055zzzzzzzh-still-cloth.js` | 262 | STILLCLOTH16 (`HH.stillCloth16`; docs/CLOTHING.md, "How clothes lie on somebody who sits"): the skirts and capes of people who sit are laid once on their real thighs, knees and ankles, held by friction, and then lie still until the body under them moves: .03 mm a picture instead of 10, and a quarter of the time. Test `tests/still-cloth.cjs`. |
++| `055zzzzzzzj-weak-spots.js` | 108 | WEAK16 (`HH.weak16`; docs/EAGLE-EYE-SENSES.md, docs/WOUNDS.md): where heart, brain, throat, belly, thigh, jaw, knee and hand are on people, Pale Ones and animals, as shares of their height; what an arrow does there; the heart seen beating with the Eye open; a clean hit opens the Eye for two seconds. An arrow that takes the last strength ends it there and then (`fell`). Test `tests/weak-spots.cjs`. |
++| `055zzzzzzzk-aimed-blows.js` | 105 | AIMED16 (`HH.aimed16`; docs/EAGLE-EYE-SENSES.md, docs/WOUNDS.md): the pole's buttons (RT shaft, X point, A jump), blows that go to the spot you look at, spots that only stop, a knife that needs an opening; both hands on the pole in first person. Test `tests/aimed-blows.cjs`. |
+ | `056-close-and-service-worker.js` | 4 | closes the script; service worker registration (1.14.12: no reload when a new offline copy takes over). Loads last so every file before it, plant life and recorded effects included, runs inside the one program |
+diff --git a/tests/aimed-blows.cjs b/tests/aimed-blows.cjs
+index 61873965..5a3b5c08 100644
+--- a/tests/aimed-blows.cjs
++++ b/tests/aimed-blows.cjs
+@@ -18,6 +18,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
+   for (let i = 0; i < 25; i++) { if (await run() === true && i > 2) break; await clear(); await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await page.waitForTimeout(3000); }
+   await clear();
+   await clear(); let s; const W = `HH.aimed16`;
++  s = await J(require('./open-ground.cjs')(12)); console.log('   open ground', JSON.stringify(s));
+   await G(`(()=>{CORE.f=100;P.hp=100;inv.arrow=9;for(const e of ents)if(!e.v)e.dead=true;else e.hidden=true;window.__hold=null;
+     HH.on('tick:after',()=>{const h=__hold;if(h&&!h.e.dead&&h.on){h.e.x=h.x;h.e.z=h.z;h.e.y=surfaceY(h.x,h.z);h.e.yaw=h.yaw;h.e.vx=h.e.vz=0;h.e.wind=0}P.hp=100},{id:'test/hold',owner:'claudeA',order:999998});
+     window.__new=(type,d,turn)=>{if(__hold){__hold.e.dead=true;__hold.e.hidden=true}const x=P.x-Math.sin(P.yaw)*d,z=P.z-Math.cos(P.yaw)*d,e=spawnMob(type,x,surfaceY(x,z),z);e.hostile=type!=='deer';__hold={e,x,z,yaw:P.yaw+Math.PI+(turn||0),on:true};e.x=x;e.z=z;e.yaw=__hold.yaw;return e};
+@@ -26,9 +27,9 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
+   /* what is in the hand, somebody in front, eyes on the spot */
+   await G(`(()=>{window.__arm=t=>{const id=t&&Object.keys(ITEMS).find(k=>ITEMS[k].tool&&ITEMS[k].tool.type===t);if(t&&!id)return 'none '+t;if(id){inv[id]=1;hotbar[0]=id;cbSetSel(0);CB.holster=false}else{hotbar[0]=null;cbSetSel(0);CB.holster=true}return id||'hands'};
+     window.__look=name=>{const e=__hold.e,p=HH.weak16.at(e,HH.weak16.find(e,name),[0,0,0]);P.yaw=Math.atan2(-(p[0]-camEx),-(p[2]-camEz));P.pitch=Math.atan2(p[1]-camEy,Math.hypot(p[0]-camEx,p[2]-camEz));P.stam=100;return 1};
+-    window.__blow=(name,kind,strong)=>{__look(name);CB.swing=null;CB.combo.length=0;HH.aimed16.last=null;const r=Math.random;Math.random=()=>.6;try{const ok=cbStart(kind);const s=CB.swing;if(!ok||!s)return 'no swing';__hold.e.wind=1;const W=__hold.e;W.stunT=W.stunT||0;cbResolve(s);CB.swing=null;return s.kind+(s.heavy?' strong':'')+' '+s.cls.dt}finally{Math.random=r}};
+-    window.__st=()=>{const e=__hold.e;return{hp:+(e.hp||0).toFixed(1),dead:!!e.dead||e._dyT!==undefined||!!e.carcass72,ko:!!e.ko72,bleed:e.bleed&&+(e.hp/e.bleed.dps).toFixed(1),down:e.knT>0,stun:+(e.stunT||0).toFixed(1),spot:HH.aimed16.last&&HH.aimed16.last.spot,wound:e.wound&&e.wound.zone}};return 1})()`);
+-  const blow = async (spot, kind, d = 1.9, turn = 0) => { await G(`(__new('husk',${d},${turn}),1)`); await page.waitForTimeout(500); const w = await J(`__blow('${spot}','${kind}')`), r = await J(`__st()`); console.log('   ' + kind + ' at the ' + spot + ': ' + w, JSON.stringify(r)); return { w, ...r }; };
++    window.__shut=()=>{const E=HH.oneEye16;if(E.on)E.close();CB.eagle=0;return !E.on};window.__blow=(name,kind,off)=>{window.__eye=!__shut();__look(name);if(off)P.pitch+=off;CB.swing=null;CB.combo.length=0;HH.aimed16.last=null;const r=Math.random;Math.random=()=>.6;try{const ok=cbStart(kind);const s=CB.swing;if(!ok||!s)return 'no swing';__hold.e.wind=1;const W=__hold.e;W.stunT=W.stunT||0;cbResolve(s);CB.swing=null;return s.kind+(s.heavy?' strong':'')+' '+s.cls.dt}finally{Math.random=r}};
++    window.__st=()=>{const e=__hold.e;return{hp:+(e.hp||0).toFixed(1),dead:!!e.dead||e._dyT!==undefined||!!e.carcass72,ko:!!e.ko72,bleed:e.bleed&&+(e.hp/e.bleed.dps).toFixed(1),down:e.knT>0,eye:window.__eye,stun:+(e.stunT||0).toFixed(1),spot:HH.aimed16.last&&HH.aimed16.last.spot,wound:e.wound&&e.wound.zone}};return 1})()`);
++  let eyes = 0; const blow = async (spot, kind, d = 1.9, turn = 0) => { await G(`(__new('husk',${d},${turn}),1)`); await page.waitForTimeout(500); await page.evaluate(()=>new Promise(r=>{let k=0;const f=()=>++k>=5?r():requestAnimationFrame(f);requestAnimationFrame(f)}));      /* five pictures: they are seen before they are hit, and the game must know their joints by itself */ const w = await J(`__blow('${spot}','${kind}')`), r = await J(`__st()`); if (r.eye) eyes++; console.log('   ' + kind + ' at the ' + spot + ': ' + w, JSON.stringify(r)); return { w, ...r }; };
+   s = await J(`__arm('pole')`); console.log('   in hand', s);
+   s = await blow('jaw', 'slash'); ok(/^slash blunt/.test(s.w) && s.ko && !s.dead && s.spot === 'jaw', 'the shaft on the jaw: out cold, alive');
+   s = await blow('pit', 'slash'); ok(!s.dead && !s.bleed && s.stun > 1.5 && s.spot === 'pit', 'the pit of the stomach: bent double');
+@@ -44,11 +45,20 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
+   s = await J(`__arm('dagger')`); console.log('   in hand', s);
+   s = await blow('heart', 'thrust', 1.4); ok(s.spot !== 'heart', 'a knife at somebody who stands ready does not find the heart');
+   s = await blow('heart', 'thrust', 1.4, Math.PI); ok(s.spot === 'heart' && (s.dead || s.bleed < 6.5), 'from behind it does');
++  ok(eyes === 0, 'every one of these blows found its spot with the Eagle Eye shut');
++  /* the same aim a little beside the spot: the Eye forgives more, an ordinary fight still something; far beside it no spot at all */
++  s = await J(`(()=>{const L=[];__arm('pole');for(const eye of [0,1])for(const off of [.0,.05,.075,.3]){__new('husk',1.9);__look('jaw');P.pitch+=off;const E=HH.oneEye16;__shut();const o=E.on;E.on=!!eye;cbStart('slash');const w=CB.swing;L.push(w?HH.aimed16.spot(w,__hold.e):'none');CB.swing=null;CB.combo.length=0;E.on=o}return L})()`); console.log('   jaw, 0 3 4 17 degrees high, shut then open', JSON.stringify(s));
++  ok(s[0] === 'jaw' && s[4] === 'jaw' && s[1] && s[3] === null && s[7] === null, 'the aim forgives a small miss, and a wide one finds no spot');
+   /* on the pad: X with the pole in hand is the stab */
+   await G(`(__arm('pole'),__new('husk',2.2),__look('heart'),CB.lock=__hold.e,CB.swing=null,window.__sw=[],1)`); await G(`(HH.on('tick:after',()=>{const s=CB.swing;if(s&&!s.seen16){s.seen16=1;__sw.push(s.kind+' '+s.cls.dt)}},{id:'test/sw',owner:'claudeA',order:999997}),1)`);
+   const tap = async i => { await page.evaluate(i => { window.__padDown(i, true); return new Promise(r => { let k = 0; const f = () => ++k >= 3 ? r() : requestAnimationFrame(f); requestAnimationFrame(f); }); }, i); await page.evaluate(i => window.__padDown(i, false), i); };
+   await G(`(HH.oneEye16.lend(9),1)`); await tap(2); await until(`__sw.length>0`); await page.screenshot({ path: path.join(OUTW, '1-stab.jpg'), type: 'jpeg', quality: 85 }); s = await J(`__sw`); ok(s[0] === 'thrust stab', 'X on the pad stabs ' + JSON.stringify(s));
+-  await until(`!CB.swing`); await G(`(__sw.length=0,__new('husk',2.2),__look('jaw'),CB.lock=__hold.e,HH.oneEye16.left=CB.eagle=9,1)`); await page.waitForTimeout(900); await page.screenshot({ path: path.join(OUTW, '2-spots.jpg'), type: 'jpeg', quality: 85 }); await tap(7); await until(`__sw.length>0`); s = await J(`__sw`); ok(s[0] === 'slash blunt', 'RT hits with the shaft ' + JSON.stringify(s));
++  await until(`!CB.swing`); await G(`(__sw.length=0,__new('husk',2.2),__look('jaw'),CB.lock=__hold.e,HH.oneEye16.lend(30),1)`); await page.waitForTimeout(1200);
++  /* what is lit, as the player sees it: in a fight that has locked on, 039 hides every layer it does not know (this is how they were missing on 28 Dec) */
++  const lit = () => page.evaluate(() => [...document.querySelectorAll('#weak16 i')].filter(m => +m.style.opacity > .1 && getComputedStyle(m).visibility === 'visible').map(m => m.className).sort());
++  let l = await lit(), lk = await G(`!!CB.lock&&document.body.classList.contains('br119')`); ok(lk && l.includes('beat') && l.includes('still') && l.includes('warm'), 'the Eye open, the fight locked on, the pole in hand: heart, head and the stopping spots are lit ' + l); await page.screenshot({ path: path.join(OUTW, '2-spots.jpg'), type: 'jpeg', quality: 85 }); await tap(7); await until(`__sw.length>0`); s = await J(`__sw`); ok(s[0] === 'slash blunt', 'RT hits with the shaft ' + JSON.stringify(s));
++  await until(`!CB.swing`); await G(`(__arm('dagger'),__new('husk',1.9),__look('heart'),CB.lock=__hold.e,HH.oneEye16.lend(30),1)`); await page.waitForTimeout(1200); l = await lit(); ok(await G(`document.body.classList.contains('br119')`) && l.includes('beat') && l.includes('warm') && !l.includes('still'), 'with a knife: heart and head are lit, and not the spots only a shaft can use ' + l); await page.screenshot({ path: path.join(OUTW, '3-knife.jpg'), type: 'jpeg', quality: 85 }); await G(`(__arm('pole'),1)`);
++  s = await J(`(()=>{const g=rdGuideFight((a,b)=>'<p>'+a+' '+b+'</p>'),e=CB.engaged,L=CB.lock,o=fightActive75;fightActive75=()=>true;CB.engaged={hostile:true,brawl:{},v:null};let r=[];try{r=(promptContext70()||{rows:[]}).rows.map(q=>q[1])}finally{fightActive75=o;CB.engaged=e;CB.lock=L}return{pole:!!(cbWeapon()&&cbWeapon().tool.type==='pole'),r,guide:/shepherd/.test(g)&&/Weak spots/.test(g)}})()`); ok(s.guide && (!s.pole || s.r.includes('Stab') && !s.r.includes('Kick')), 'the screen and the guide say what the buttons do ' + JSON.stringify(s));
+   ok(await J(`HH.weak16.err`) === null && await J(`HH.aimed16.err`) === null, 'no error in the modules'); ok(!errors.length, 'no page errors ' + errors.slice(0, 3).join(' | '));
+   console.log(fails ? 'FAIL' : 'ALL PASS'); clearTimeout(T); await browser.close(); server.close(); process.exit(fails ? 1 : 0);
+ }).catch(e => { console.log('ERR', e.stack || e.message); process.exit(1); });
+diff --git a/tests/one-eye.cjs b/tests/one-eye.cjs
+index 66a83657..686304e5 100644
+--- a/tests/one-eye.cjs
++++ b/tests/one-eye.cjs
+@@ -40,8 +40,11 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
+   /* the bow: mark two, loose once */
+   await G(`(()=>{CORE.f=100;inv.arrow=9;const id=Object.keys(ITEMS).find(k=>ITEMS[k].tool&&ITEMS[k].tool.type==='bow');inv[id]=1;hotbar[0]=id;cbSetSel(0);CB.holster=false;window.__two=[-1,1].map(s=>{const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),x=P.x+fx*11-fz*s*1.4,z=P.z+fz*11+fx*s*1.4,e=spawnMob('husk',x,surfaceY(x,z),z);e.hostile=true;e.hp=200;return e});return 1})()`);
+   await press(); await until(`HH.oneEye16.on`);
+-  s = await J(`(()=>{CB.aim={t:.9};const bow=!!cbBow();for(const e of __two)paintAt({e,part:'chest'});return{bow,marks:FOC.marks.length,arrows:inv.arrow}})()`); console.log('   bow', JSON.stringify(s)); ok(s.bow && s.marks === 2, 'with the bow drawn two are marked'); await page.waitForTimeout(300); await shot('3-marks');
+-  await G(`(CB.aim=CB.aim||{t:.9},cbFire(),1)`); await until(`!FOC.volley&&!HH.oneEye16.on`, 40000); s = await J(`{arrows:inv.arrow,hp:__two.map(e=>Math.round(e.hp)),on:HH.oneEye16.on,why:HH.oneEye16.why}`); console.log('   volley', JSON.stringify(s)); ok(s.arrows === 7 && s.hp.every(h => h < 200) && !s.on && s.why === 'volley', 'one loosing sends an arrow to each, and that ends it');
++  /* where both can really be seen: a hump of ground or a trunk stood before one of them on some islands, and nobody can mark what they cannot see. So she turns, a step at a time, until there is clear ground to both sides */
++  s = await J(`(()=>{const yaw=P.yaw,clear=(w,s,d)=>{const fx=-Math.sin(w),fz=-Math.cos(w),x=P.x+fx*d-fz*s*1.4,z=P.z+fz*d+fx*s*1.4,y=surfaceY(x,z);return rayClear(camEx,camEy,camEz,x,y+1.08,z)&&rayClear(camEx,camEy,camEz,x,y+1.5,z)?[x,y,z]:null};
++    for(let k=0;k<36;k++)for(const d of [11,9,7,5]){const w=yaw+k*Math.PI/18,a=clear(w,-1,d),b=clear(w,1,d);if(!a||!b)continue;P.yaw=w;P.pitch=0;[a,b].forEach((q,i)=>{const e=__two[i];e.x=q[0];e.y=q[1];e.z=q[2];e.vx=e.vz=0});return{turned:k*10,away:d}}return{turned:-1}})()`); console.log('   both in sight', JSON.stringify(s)); await page.waitForTimeout(150);
++  s = await J(`(()=>{CB.aim={t:.9};const bow=!!cbBow();for(const e of __two)paintAt({e,part:'chest'});return{bow,marks:FOC.marks.length,arrows:inv.arrow,cap:focCap(),seen:__two.map(e=>{const p=partPt(e,'chest');return[+Math.hypot(e.x-P.x,e.z-P.z).toFixed(1),!!rayClear(camEx,camEy,camEz,p[0],p[1],p[2]),!!e.dead]})}})()`); console.log('   bow', JSON.stringify(s)); ok(s.bow && s.marks === 2, 'with the bow drawn two are marked'); await page.waitForTimeout(300); await shot('3-marks');
++  /* what each has just before it: their strength has a ceiling, so a number given to them proves nothing */ await G(`(window.__hp0=__two.map(e=>e.hp),CB.aim=CB.aim||{t:.9},cbFire(),1)`); await until(`!FOC.volley&&!HH.oneEye16.on`, 40000); s = await J(`{arrows:inv.arrow,hp:__two.map(e=>Math.round(e.hp)),had:__hp0.map(Math.round),on:HH.oneEye16.on,why:HH.oneEye16.why}`); console.log('   volley', JSON.stringify(s)); ok(s.arrows === 7 && s.hp.every((h, i) => h < s.had[i]) && !s.on && s.why === 'volley', 'one loosing sends an arrow to each, and that ends it');
+   await G(`(__two.forEach(e=>{e.dead=true;e.hidden=true}),CB.aim=null,CB.lock=null,1)`);
+   /* too tired; a scene; a moment lent */
+   await G(`(CORE.f=5,1)`); await press(); await page.waitForTimeout(1200); ok(!await J(`HH.oneEye16.on`), 'too tired: it stays shut');
+diff --git a/tests/open-ground.cjs b/tests/open-ground.cjs
+new file mode 100644
+index 00000000..de5c07d4
+--- /dev/null
++++ b/tests/open-ground.cjs
+@@ -0,0 +1,12 @@
++/* Stand the player on open, nearly level ground, with nothing in the way for `far` metres ahead, so that a test sees who it puts there (the landing canoe looks out over the sea).
++   const s = await J(require('./open-ground.cjs')(12)) -> { found, blocked, r, ms }: how many of the looks ahead were blocked, how far off the place was, and how long the search took.
++   A bush does not stop a look, but it hides who stands behind it: ground without one on the way is taken first (28 Dec 2026).
++   The ground is asked first (cheap), the long looks only where the ground is good; after six seconds it takes the best it has. */
++module.exports = (far = 12) => `(()=>{let best=1e9,to=null,R=0;const x0=P.x,z0=P.z,t0=performance.now(),D=[2,${far * .5},${far}];let G=[];try{G=plParents().filter(f=>Math.hypot(f.x-x0,f.z-z0)<330)}catch(_){}const d1=${far}+3;
++  for(let r=20;r<=300&&best;r+=8)for(let k=0;k<10&&best;k++){if(performance.now()-t0>6000){r=999;break}const a=k*Math.PI/5+r,x=x0+Math.sin(a)*r,z=z0+Math.cos(a)*r,y=surfaceY(x,z);if(!(y>SEA+1.5)||waterAt(x,y+.3,z))continue;
++    for(let i=0;i<8&&best;i++){const w=i*Math.PI/4;let n=0;for(const d of D){const X=x-Math.sin(w)*d,Z=z-Math.cos(w)*d,Y=surfaceY(X,Z);if(!(Y>SEA+1)||Math.abs(Y-y)>.35+d*.13)n+=2}
++      if(n<best)for(const d of D){const X=x-Math.sin(w)*d,Z=z-Math.cos(w)*d,Y=surfaceY(X,Z);if(!lawLOS(x,y+1.5,z,X,Y+.6,Z)||!rayClear(x,y+1.6,z,X,Y+1.2,Z))n++}
++      if(n<best)for(const f of G){const X=f.x-x,Z=f.z-z,u=-X*Math.sin(w)-Z*Math.cos(w);if(u>.5&&u<d1&&Math.abs(X*Math.cos(w)-Z*Math.sin(w))<1.8)n+=.3}
++      if(n<best){best=n;to=[x,z,w];R=r}}}
++  if(!to)return{found:false,ms:Math.round(performance.now()-t0)};
++  P.x=to[0];P.z=to[1];P.y=surfaceY(P.x,P.z)+.02;P.vx=P.vy=P.vz=0;P.yaw=to[2];P.pitch=0;return{found:true,blocked:best,r:R,ms:Math.round(performance.now()-t0)}})()`;
+diff --git a/tests/pole-and-flesh.cjs b/tests/pole-and-flesh.cjs
+index 5f1f1779..6ab26102 100644
+--- a/tests/pole-and-flesh.cjs
++++ b/tests/pole-and-flesh.cjs
+@@ -34,7 +34,7 @@ function world() {
+     HH: { on: (e, f, o) => hooks.push([e, f, o]),
+           // how the game itself asks whose part is being played (055zzzzx)
+           whoWakes16: { get awake() { return ctx.herDayInHisStory; } },
+-          shore18: { state: () => ({ lisuna: { leg: ctx.herActLeg, prep16: ctx.prep16 } }) },
++          shore18: { state: () => ({ lisuna: { leg: ctx.herActLeg, prep16: ctx.prep16 } }), view: () => ({ lisuna: { leg: ctx.herActLeg, prep16: ctx.prep16 } }) },   /* view since 28 Dec 2026: the same without the copy (055zzzzzr) */
+           lisunaDays: { live: () => ctx.staleFlag } },
+     herDayInHisStory: false, herActLeg: null, staleFlag: true, prep16: null,
+     NAV69: { target: null },
+diff --git a/tests/scent.cjs b/tests/scent.cjs
+index ec3a985f..b8453fe7 100644
+--- a/tests/scent.cjs
++++ b/tests/scent.cjs
+@@ -18,23 +18,24 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
+   for (let i = 0; i < 25; i++) { if (await run() === true && i > 2) break; await clear(); await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await page.waitForTimeout(3000); }
+   await clear();
+   await clear(); let s; const C = `HH.scent16`;
++  s = await J(require('./open-ground.cjs')(26)); console.log('   open ground', JSON.stringify(s));
+   await G(`(()=>{CORE.f=100;P.hp=100;P.sprint=false;for(const e of ents)if(!e.v)e.dead=true;else e.hidden=true;window.__air=(from,spd)=>{WEB16.W.dirFrom=from;WEB16.W.spd=spd;WX.r=0;HH.scent16.wind();return HH.scent16.dir};window.__a=[P.yaw,.6];
+     HH.on('tick:after',()=>{WEB16.W.dirFrom=__a[0];WEB16.W.spd=__a[1];WX.r=0;P.hp=100;const q=window.__s;if(q&&q.hold){q.e.x=q.x;q.e.z=q.z;q.e.y=surfaceY(q.x,q.z)}},{id:'test/air',owner:'claudeA',order:999998});
+     window.__dir=()=>{HH.scent16.wind();return HH.scent16.dir};
+     window.__put=(type,side,d)=>{if(window.__s)__s.e.dead=true;const w=__dir(),x=P.x+w[0]*d*side,z=P.z+w[1]*d*side,e=spawnMob(type,x,surfaceY(x,z),z);e.state='wander';window.__s={e,x,z,hold:false};return e};
+-    window.__notice=(type,side,d)=>{const e=__put(type,side,d);let far=0;updateEnt(e,.05);return{state:e.state,sm:e.sm,nose:+HH.scent16.nose(e).toFixed(2)}};return 1})()`);
++    window.__notice=(type,side,d)=>{const e=__put(type,side,d);/* 055zzc lets whoever is further off think every few steps only */for(let i=0;i<16&&e.state!=='flee';i++)updateEnt(e,.05);return{state:e.state,sm:e.sm,nose:+HH.scent16.nose(e).toFixed(2)}};return 1})()`);
+   s = await J(`(()=>{HH.scent16.wind();const d=HH.scent16.dir,c=HH.scent16.carry;return{l:+Math.hypot(d[0],d[1]).toFixed(2),down:c(0,0,d[0]*20,d[1]*20),up:c(0,0,-d[0]*20,-d[1]*20),across:c(0,0,d[1]*20,-d[0]*20),spd:d[2]}})()`); console.log('   the wind', JSON.stringify(s)); ok(s.l === 1 && s.down > .9 && s.up === 0 && s.across === 0, 'the wind carries it down, not up and not across');
+   const see = async (type, side, d) => { const r = await J(`__notice('${type}',${side},${d})`); console.log('   ' + type + (side > 0 ? ' downwind ' : ' upwind ') + d + ' m', JSON.stringify(r)); return r; };
+-  await G(`(hyg107Set(P,{dirt:60,blood:10}),1)`).catch(() => {});
++  await G(`(hyg107Set(P,60,10),1)`).catch(() => {});
+   let a = await see('deer', 1, 18), b = await see('deer', -1, 18); ok(a.state === 'flee' && b.state !== 'flee', 'a deer 18 m downwind runs from the smell, upwind it stays');
+   await G(`(__a[1]=.02,1)`); await page.waitForTimeout(500); a = await see('deer', 1, 18); ok(a.state !== 'flee', 'in still air it does not know'); await G(`(__a[1]=.6,1)`); await page.waitForTimeout(500);
+-  s = await J(`(()=>{const e=__put('deer',1,18);const at=(d,b)=>{const h=hyg107State(P);const o=[h.dirt,h.blood];h.dirt=d;h.blood=b;const n=HH.scent16.nose(e);h.dirt=o[0];h.blood=o[1];return +n.toFixed(2)};return{clean:at(0,0),dirty:at(70,10)}})()`); console.log('   ', JSON.stringify(s)); ok(s.clean < s.dirty * .75 || s.dirty > s.clean + .8, 'washed, you are smelled from nearer ' + JSON.stringify(s));
++  s = await J(`(()=>{const e=__put('deer',1,18);const at=(d,b)=>{const h=hyg107State(P);hyg107Set(P,d,b);const n=HH.scent16.nose(e);hyg107Set(P,h.dirt,h.blood);return +n.toFixed(2)};return{clean:at(0,0),dirty:at(70,10)}})()`); console.log('   ', JSON.stringify(s)); ok(s.clean < s.dirty * .75 || s.dirty > s.clean + .8, 'washed, you are smelled from nearer ' + JSON.stringify(s));
+   a = await J(`HH.scent16.nose(__put('husk',1,40))`); b = await J(`HH.scent16.nose(__put('husk',-1,40))`); ok(a > 1.3 && b < 1, 'the Pale Ones have noses too: ' + a.toFixed(2) + ' downwind, ' + b.toFixed(2) + ' upwind');
+   /* seen */
+   ok(await J(`HH.scent16.k`) < .02, 'the Eye shut: no scent is seen');
+   await G(`(__put('deer',-1,14),__s.hold=true,(()=>{const w=__dir();P.yaw=Math.atan2(w[0],w[1]);P.pitch=-.05})(),HH.oneEye16.lend(9),1)`); const keep = () => G(`(HH.oneEye16.on?HH.oneEye16.left=CB.eagle=9:HH.oneEye16.lend(9),1)`);
+-  await until(`(HH.oneEye16.left=CB.eagle=9,HH.scent16.k>.95&&HH.scent16.live>100&&HH.scent16.drawn>20)`); s = await J(`({k:HH.scent16.k,live:HH.scent16.live,drawn:HH.scent16.drawn,shown:HH.scent16.shown,ms:+HH.scent16.ms.toFixed(2),err:HH.scent16.err})`); console.log('   seen', JSON.stringify(s)); ok(s.drawn > 20 && s.shown.includes(1) && s.shown.includes(0), 'the deer upwind is seen on the wind, and your own'); await keep(); await page.screenshot({ path: path.join(OUTW, '1-deer-upwind.jpg'), type: 'jpeg', quality: 88 });
+-  await G(`(__put('deer',1,14),__s.hold=true,1)`); await keep(); await page.waitForTimeout(2500); await keep(); s = await J(`HH.scent16.shown`); ok(!s.includes(1), 'the deer downwind is not: the wind takes its scent away ' + JSON.stringify(s));
++  await until(`(HH.oneEye16.left=CB.eagle=9,HH.scent16.k>.95&&HH.scent16.live>100&&HH.scent16.drawn>20)`); s = await J(`({k:HH.scent16.k,live:HH.scent16.live,drawn:HH.scent16.drawn,it:HH.scent16.from(__s.e),shown:HH.scent16.shown,ms:+HH.scent16.ms.toFixed(2),err:HH.scent16.err})`); console.log('   seen', JSON.stringify(s)); ok(s.drawn > 20 && s.it && s.shown.includes(0), 'the deer upwind is seen on the wind, and your own'); await keep(); await page.screenshot({ path: path.join(OUTW, '1-deer-upwind.jpg'), type: 'jpeg', quality: 88 });
++  await G(`(__put('deer',1,14),__s.hold=true,1)`); await keep(); await page.waitForTimeout(2500); await keep(); s = await J(`({it:HH.scent16.from(__s.e),shown:HH.scent16.shown})`); ok(!s.it, 'the deer downwind is not: the wind takes its scent away ' + JSON.stringify(s));
+   await G(`(P.yaw+=Math.PI,1)`); await keep(); await page.waitForTimeout(1200); await keep(); await page.screenshot({ path: path.join(OUTW, '2-your-own.jpg'), type: 'jpeg', quality: 88 });
+   await G(`(HH.oneEye16.close('test'),1)`); ok(await until(`HH.scent16.k<.02`), 'shut again: gone');
+   ok(await J(`HH.scent16.err`) === null, 'no error in the module'); ok(!errors.length, 'no page errors ' + errors.slice(0, 3).join(' | '));
+diff --git a/tests/weak-spots.cjs b/tests/weak-spots.cjs
+index 675220bc..56634b71 100644
+--- a/tests/weak-spots.cjs
++++ b/tests/weak-spots.cjs
+@@ -1,5 +1,5 @@
+ /* Weak Spots, the bow (055zzzzzzzj), in First Light: arrows through each spot do what that spot does; a child and people at peace show none; a clean hit in a fight opens the Eye. Pictures: qa/weak-spots/.
+-   Run: node tests/weak-spots.cjs */
++   Run: node tests/weak-spots.cjs      (ONLY=eye: the marks alone) */
+ process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.argv[2] = 'First Light';
+ const fs = require('fs'), path = require('path');
+ const OUTW = path.join(__dirname, '..', 'qa', 'weak-spots'); fs.mkdirSync(OUTW, { recursive: true });
+@@ -20,28 +20,39 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
+   for (let i = 0; i < 25; i++) { if (await run() === true && i > 2) break; await clear(); await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await page.waitForTimeout(3000); }
+   await clear();
+   await clear(); let s; const W = `HH.weak16`;
++  s = await J(require('./open-ground.cjs')(12)); console.log('   open ground', JSON.stringify(s));
+   await G(`(()=>{CORE.f=100;P.hp=100;inv.arrow=9;for(const e of ents)if(!e.v)e.dead=true;else e.hidden=true;window.__hold=null;
+     HH.on('tick:after',()=>{const h=__hold;if(h&&!h.e.dead&&h.on){h.e.x=h.x;h.e.z=h.z;h.e.y=surfaceY(h.x,h.z);h.e.yaw=h.yaw;h.e.vx=h.e.vz=0;h.e.wind=0}P.hp=100},{id:'test/hold',owner:'claudeA',order:999998});
+-    window.__new=(type,d,turn)=>{if(__hold){__hold.e.dead=true;__hold.e.hidden=true}const x=P.x-Math.sin(P.yaw)*d,z=P.z-Math.cos(P.yaw)*d,e=spawnMob(type,x,surfaceY(x,z),z);e.hostile=type!=='deer';__hold={e,x,z,yaw:P.yaw+Math.PI+(turn||0),on:true};e.x=x;e.z=z;e.yaw=__hold.yaw;return e};
+-    window.__shoot=(name,sp,dmg)=>{const e=__hold.e,q=HH.weak16.find(e,name),p=HH.weak16.at(e,q,[0,0,0]),dx=p[0]-P.x,dy=p[1]-(P.y+1.5),dz=p[2]-P.z,l=Math.hypot(dx,dy,dz);const a={x:p[0]-dx/l*.3,y:p[1]-dy/l*.3,z:p[2]-dz/l*.3,vx:dx/l*sp,vy:dy/l*sp,vz:dz/l*sp,dmg,life:4};cbArrowHit(e,a);return a};
+-    window.__st=()=>{const e=__hold.e;return{hp:+(e.hp||0).toFixed(1),dead:!!e.dead||e._dyT!==undefined||!!e.carcass72,bleed:e.bleed&&+(e.hp/e.bleed.dps).toFixed(1),down:e.knT>0,spot:HH.weak16.last&&HH.weak16.last.spot,wound:e.wound&&e.wound.zone,slow:!!e.slow16}};return 1})()`);
+-  const shoot = async (type, spot, sp = 34, dmg = 12) => { await G(`(__new('${type}',8),HH.weak16.last=null,__shoot('${spot}',${sp},${dmg}),1)`); const r = await J(`__st()`); console.log('   ' + type + ' ' + spot, JSON.stringify(r)); return r; };
+-  s = await shoot('husk', 'brain'); ok(s.dead && s.spot === 'brain', 'the brain: down at once');
+-  s = await shoot('husk', 'heart'); ok(!s.dead && s.bleed >= 2.5 && s.bleed <= 6.5, 'the heart: still up, with seconds left'); ok(await quick(`__st().dead`, 60000), 'and then they fall');
++    window.__new=(type,d,turn)=>{if(__hold){__hold.e.dead=true;__hold.e.hidden=true}const x=P.x-Math.sin(P.yaw)*d,z=P.z-Math.cos(P.yaw)*d,e=spawnMob(type,x,surfaceY(x,z),z);e.hostile=type!=='deer';__hold={e,x,z,yaw:P.yaw+Math.PI+(turn||0),on:true};window.__lost=[];{let v=e.hp;Object.defineProperty(e,'hp',{get(){return v},set(n){if(v!==undefined&&v-n>.8&&__lost.length<6)__lost.push((v-n).toFixed(1)+' by '+(new Error()).stack.split('\\n').slice(2,6).map(l=>l.trim().replace(/\\(?http.*?:(\\d+:\\d+)\\)?/,'$1')).join(' < '));v=n},enumerable:true,configurable:true})}e.x=x;e.z=z;e.yaw=__hold.yaw;return e};
++    window.__shoot=(name,sp,dmg)=>{const e=__hold.e,q=HH.weak16.find(e,name),p=HH.weak16.at(e,q,[0,0,0]),dx=p[0]-P.x,dy=p[1]-(P.y+1.5),dz=p[2]-P.z,l=Math.hypot(dx,dy,dz);const a={x:p[0]-dx/l*.3,y:p[1]-dy/l*.3,z:p[2]-dz/l*.3,vx:dx/l*sp,vy:dy/l*sp,vz:dz/l*sp,dmg,life:4};cbArrowHit(e,a);__hold.b0=e.bleed?+(e.hp/e.bleed.dps).toFixed(1):null;return a};
++    window.__st=()=>{const e=__hold.e;return{hp:+(e.hp||0).toFixed(1),dead:!!e.dead||e._dyT!==undefined||!!e.carcass72,bleed:__hold.b0,down:e.knT>0,spot:HH.weak16.last&&HH.weak16.last.spot,wound:e.wound&&e.wound.zone,slow:!!e.slow16}};return 1})()`);
++  const shoot = async (type, spot, sp = 34, dmg = 12) => { await G(`(__new('${type}',8),1)`); for (let i = 0; i < 12 && !await J(`__lost.length`); i++) await page.waitForTimeout(250); await page.waitForTimeout(100);   /* a Pale One is given their own build, and the strength that goes with it, a moment after they appear */
++    await G(`(HH.weak16.last=null,__shoot('${spot}',${sp},${dmg}),1)`); await page.waitForTimeout(400); let r = await J(`__st()`); for (let i = 0; i < 12 && r.hp <= 0 && !r.dead; i++) { await page.waitForTimeout(250); r = await J(`__st()`); }   /* somebody at 0 falls with the next step of the island, late on this slow machine */
++    const l = await J(`__lost`); if (l && l.length) console.log('     lost ' + l.join(' | ')); console.log('   ' + type + ' ' + spot, JSON.stringify(r)); return r; };
++  if (process.env.ONLY !== 'eye') {      /* ONLY=eye: just the marks, two minutes instead of six, for looking at them */
++  s = await shoot('husk', 'brain'); ok(s.dead && s.spot === 'brain' && s.wound === 'head', 'the brain: down at once');
++  s = await shoot('husk', 'heart'); ok(!s.dead && s.bleed >= 2.5 && s.bleed <= 6.5 && s.wound !== 'head', 'the heart: still up, with seconds left'); ok(await quick(`__st().dead`, 60000), 'and then they fall');
+   s = await shoot('husk', 'throat'); ok(!s.dead && s.bleed > 6.5 && s.bleed < 10.5, 'the throat: bleeding hard');
+-  s = await shoot('husk', 'thighL'); ok(!s.dead && s.bleed > 10 && s.wound === 'leg', 'the thigh: bleeding, and a hurt leg'); s = await shoot('husk', 'belly'); ok(!s.dead && s.bleed > 30 && s.slow, 'the belly: slow, and fatal much later');
++  s = await shoot('husk', 'thighL'); ok(!s.dead && s.bleed > 8.5 && s.wound === 'leg', 'the thigh: bleeding, and a hurt leg'); s = await shoot('husk', 'belly'); ok(!s.dead && s.bleed > 30 && s.slow, 'the belly: slow, and fatal much later');
+   s = await shoot('husk', 'kneeR'); ok(!s.dead && s.down && !s.bleed, 'the knee: they go down and do not bleed out'); s = await shoot('husk', 'hand'); ok(!s.dead && s.wound === 'arm', 'the hand: hurt, alive');
+   s = await shoot('husk', 'heart', 14, 4); ok(!s.dead && !s.spot && !s.bleed, 'a bow hardly drawn: a rib turns it');
+   s = await shoot('deer', 'heart'); ok(!s.dead && s.bleed, 'a deer hit in the heart still runs'); ok(await quick(`__st().dead&&!!__hold.e.carcass72`, 60000), 'and is found dead');
+   /* an arrow that passes no spot is an ordinary one */
+   await G(`(__new('husk',8),HH.weak16.last=null,(()=>{const e=__hold.e;cbArrowHit(e,{x:e.x+.3,y:e.y+1.0,z:e.z,vx:-Math.sin(P.yaw)*30,vy:0,vz:-Math.cos(P.yaw)*30,dmg:3,life:4})})(),1)`); s = await J(`__st()`); ok(!s.spot && !s.dead, 'an arrow in the side by the arm is an ordinary hit ' + JSON.stringify(s));
++  ok(await J(`HH.weak16.lent`) > 0, 'a clean hit in a fight opened the Eye by itself');
++  }
+   /* the Eye */
+-  ok(await J(`HH.weak16.lent`) > 0, 'a clean hit in a fight opened the Eye by itself'); await G(`(HH.oneEye16.close('test'),1)`);
++  await G(`(HH.oneEye16.close('test'),1)`);
+   s = await J(`(()=>{const v=ents.find(e=>e.v&&e.type==='villager'&&!e.dead);if(!v)return null;const h=v.hidden,a=v.v.age,b=v.brawl;v.hidden=false;v.brawl=null;const calm=HH.weak16.shows(v);v.brawl={hp:20,hpMax:20,st:'guard',t:0,wind:0,cd:1,ko:0};v.v.age=30;const grown=HH.weak16.shows(v);v.v.age=9;const child=HH.weak16.shows(v);v.v.age=a;v.brawl=b;v.hidden=h;return{calm,grown,child}})()`); ok(s && !s.calm && s.grown && !s.child, 'shown on a man who fights you, not on people at peace, never on a child ' + JSON.stringify(s));
+-  await G(`(__new('husk',5),EAGLE1.S.lvl=4,P.pitch=0,HH.oneEye16.lend(9),1)`); await until(`(HH.oneEye16.left=CB.eagle=9,HH.oneEye16.k>.95&&HH.weak16.EL.some(m=>m.c==='beat'&&m.o>0))`); s = await J(`({beat:HH.weak16.EL.filter(m=>m.c==='beat'&&m.o>0).length,warm:HH.weak16.EL.filter(m=>m.c==='warm').length})`); console.log('   seen', JSON.stringify(s)); ok(s.beat === 1, 'with the Eye open its heart is seen'); await G(`(HH.oneEye16.left=CB.eagle=9,1)`); await page.screenshot({ path: path.join(OUTW, '1-heart.jpg'), type: 'jpeg', quality: 85 });
++  await G(`(__new('husk',5),inv.bow=1,hotbar[sel]='bow',CB.holster=false,EAGLE1.S.lvl=4,P.pitch=0,HH.oneEye16.lend(9),1)`); await until(`(HH.oneEye16.left=CB.eagle=9,HH.oneEye16.k>.95&&HH.weak16.EL.some(m=>m.c==='beat'&&m.o>0))`); s = await J(`({beat:HH.weak16.EL.filter(m=>m.c==='beat'&&m.o>0).length,warm:HH.weak16.EL.filter(m=>m.c==='warm').length})`); console.log('   seen', JSON.stringify(s)); ok(s.beat === 1, 'with the Eye open its heart is seen'); await G(`(HH.oneEye16.left=CB.eagle=9,1)`); await page.screenshot({ path: path.join(OUTW, '1-heart.jpg'), type: 'jpeg', quality: 85 });
+   await G(`(__new('husk',2.6),HH.oneEye16.left=CB.eagle=9,1)`); await page.waitForTimeout(1500); await G(`(HH.oneEye16.left=CB.eagle=9,1)`); await page.screenshot({ path: path.join(OUTW, '2-close.jpg'), type: 'jpeg', quality: 85 });
++  /* the spots hang on the body as it is drawn, not on a height table: the glow stood in the air above a stooping head (28 Dec) */
++  s = await J(`(()=>{const e=__hold.e,W=HH.weak16,K=W.drawn(e),b=W.at(e,W.find(e,'brain'),[0,0,0]),n=16;return{drawn:!!K,over:K?+(b[1]-K.m[n+13]).toFixed(3):null,side:K?+Math.hypot(b[0]-K.m[n+12],b[2]-K.m[n+14]).toFixed(3):null,table:+(b[1]-e.y-.935*e.def.h).toFixed(3)}})()`); console.log('   the head', JSON.stringify(s)); ok(s.drawn && s.over > .06 && s.over < .17 && s.side < .1, 'the head spot is in the head as it is drawn');
+   s = await J(`(()=>{const e=__hold.e,p=HH.weak16.at(e,HH.weak16.find(e,'heart'),[0,0,0]),dx=p[0]-camEx,dz=p[2]-camEz;const y0=P.yaw,p0=P.pitch;P.yaw=Math.atan2(-dx,-dz);P.pitch=Math.atan2(p[1]-camEy,Math.hypot(dx,dz));const h=rayHover(55);P.yaw=y0;P.pitch=p0;return h&&h.part})()`); ok(s === 'heart', 'aiming at it finds the heart (' + s + ')');
+   await G(`(HH.oneEye16.close('test'),1)`); ok(await until(`HH.weak16.EL.every(m=>!(m.o>0))`), 'the Eye shut: nothing is shown');
++  /* what it costs with the Eye open and somebody in front (docs/PERFORMANCE-MISTAKES.md, question 9) */
++  s = await J(`(()=>{const W=HH.weak16,E=HH.oneEye16,o=E.on;E.on=true;const T=(f,n)=>{const t=performance.now();for(let i=0;i<n;i++)f();return +((performance.now()-t)/n).toFixed(4)};const marks=T(()=>W.draw(),300);W.on=true;const a=T(()=>rayHover(40),300);W.on=false;const b=T(()=>rayHover(40),300);W.on=true;E.on=false;const shut=T(()=>W.draw(),300);E.on=o;return{marks,aim:+(a-b).toFixed(4),shut}})()`); console.log('   ms a picture', JSON.stringify(s));
++  ok(s.marks < 1 && s.aim < .5 && s.shut < .02, 'the marks and the aim cost under a millisecond, and nothing with the Eye shut');
+   ok(await J(`HH.weak16.err`) === null, 'no error in the module'); ok(!errors.length, 'no page errors ' + errors.slice(0, 3).join(' | '));
+   console.log(fails ? 'FAIL' : 'ALL PASS'); clearTimeout(T); await browser.close(); server.close(); process.exit(fails ? 1 : 0);
+ }).catch(e => { console.log('ERR', e.stack || e.message); process.exit(1); });

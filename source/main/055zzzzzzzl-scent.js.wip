@@ -39,7 +39,6 @@ HH.scent16 = (() => {
     for (const q of props) { if (q.tid !== 'body' || q.living63) continue; const d = Math.hypot(q.x - P.x, q.z - P.z); if (d < 1.5 || d > 90) continue; const c = carry(q.x, q.z, P.x, P.z); if (c) add(q, 3, c * (1 - d / 100)); }
     A.shown.length = 0; for (let i = 0; i < ns; i++) A.shown.push(SRC[i].k);
   }
-  A.from = o => { for (let i = 0; i < ns; i++) if (SRC[i].o === o) return true; return false; };   /* does its scent reach you now */
   function born(i, age) { if (!ns) { T[i] = 0; return; } let w = 0; for (let j = 0; j < ns; j++) w += SRC[j].w; let r = Math.random() * w, j = 0; while (j < ns - 1 && (r -= SRC[j].w) > 0) j++; const s = SRC[j], q = K[s.k], life = 5 + Math.random() * 5, d = age * life, v = .5 + ws * 2.4;
     X[i] = s.x + (Math.random() - .5) * q[1] + wx * v * d; Z[i] = s.z + (Math.random() - .5) * q[1] + wz * v * d; Y[i] = s.y + q[0] * (.6 + Math.random() * .6) + q[2] * d; T[i] = d; L[i] = life; SEED[i] = Math.random() * 100; KIND[i] = s.k; FROM[i] = j;
     /* another's thread is born anywhere on its way to you: you see it arrive, not only leave */
@@ -70,7 +69,6 @@ HH.scent16 = (() => {
     gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uLit, LIT[0], LIT[1], LIT[2]); gl.uniform3fv(pr.u['uCol[0]'] || pr.u.uCol, COL); const cu = gl.isEnabled(gl.CULL_FACE); gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.drawArrays(gl.TRIANGLES, 0, o / 8); gl.depthMask(true); gl.disable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); if (cu) gl.enable(gl.CULL_FACE); A.drawn = o / 48; restoreProgE();
   }
   { const old = bloodDraw; bloodDraw = function () { const r = old.apply(this, arguments); const t = performance.now(); try { draw(); } catch (e) { A.err = String(e && e.stack || e).slice(0, 400); } A.ms += (performance.now() - t - A.ms) * .1; return r; }; }
-  Object.defineProperties(A, { n: { get: () => ns }, dir: { get: () => [wx, wz, ws] } });   /* not in the line below: Object.assign copies what a getter says once, and the wind stood at 0 for ever */
-  return Object.assign(A, { carry, nose, wind, sources, SRC });
+  return Object.assign(A, { carry, nose, wind, sources, SRC, get n() { return ns; }, get dir() { return [wx, wz, ws]; } });
 })();
 /* ===================== [SCENT 16] END ===================== */
