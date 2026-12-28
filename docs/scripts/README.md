@@ -58,6 +58,31 @@ Scripts only; none of these is built, and each waits for Jessie's read.
 | [What You Paid For](mateo/ash-vale/what-you-paid-for/) | Gil wants Tavi back | dialogue sheet |
 | [Four Men](mateo/ash-vale/four-men/) | the camp looks for whoever killed Gil | dialogue sheet |
 
+## Writing for ElevenLabs
+
+Jessie, 28 December: "make sure to look at 11 Labs, like, just like guidelines so that you know how to best write these lines out. I really
+want the emotion to really like come out", and "sound out phonetically the way that anyone is talking". What their own guide says, read that
+day, and what we do with it ([best practices](https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices),
+[Eleven v4](https://elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4),
+[Voice Changer](https://elevenlabs.io/docs/eleven-creative/playground/voice-changer)):
+
+| Their guide | What a line looks like here |
+|---|---|
+| **[S]** They recommend Eleven v4 over v3. The same tags work in both. v4 can sound quite different from v3 on the same voice. | Make one line in v4 and hold it against an old take before making the rest. |
+| **[S]** Put a tag in square brackets **where the delivery changes**, not only at the front. Tags can be stacked. | `[shouting, voice cracking] Ee-noo! [gasps] [screaming, desperate, crying] EE-NOOO!` |
+| **[S]** A tag has to describe something you can **hear**. A vague one can be read as a sound effect. No `[standing]`, no `[grinning]`. | `[hoarse, small, lost voice]`, never "she looks at her hands" |
+| **[S]** Dots add a pause and weight. Capitals add emphasis. Marks give the rhythm. Pauses are `[short pause]` and `[long pause]`; the old break tags don't work. | `Neh teh-koo... TEH-sah aah-thah. [quiet sob]` |
+| **[S]** The voice matters most. A voice that has never shouted can follow `[shouting]`, but less reliably. | If a scream comes out polite, Jessie acts it and Voice Changer puts it in her voice. It keeps cries, breaths and timing; turn Expressive on. |
+| **[S]** Lower stability gives more emotion and more misses. v4 has only Stability and Similarity, no Style or Speed. | Near 30 for screams and crying, near 45 for the rest **[G]**: our numbers to start from, not theirs. |
+| **[S]** v4 reads exact sounds (IPA) between slashes. | The phone page has them on a second button, for a word that comes out wrong: `/auliˈnai/`. |
+
+Every spoken word is **spelled by sound**: Keilan with `say.py`, Castilian with `castilian_sound.py`. A mission can carry its own acted lines
+in `M.act`; `voice_script.py` stops if one of them says anything but the line, and warns when a capital leans on the wrong syllable.
+
+**A page to copy from on a phone.** `python3 tools/scripts/copy_page.py the-last-line OUT.html` makes it: one line at a time, one tap to copy
+the line, one tap for the file name, a tick when it is done. It is put on claude.ai as a private page for Jessie
+([The Last Line](https://claude.ai/artifact/H6Z95iHhrdKHUEyEJtZSeC), 28 December). Not tried on a real iPhone, only on an emulated iPhone 13.
+
 ## Castilian, sounded out
 
 Jessie, 23 December: "For the Castilian lines, can you also sound them out phonetically?" The sheets with Castilian in them

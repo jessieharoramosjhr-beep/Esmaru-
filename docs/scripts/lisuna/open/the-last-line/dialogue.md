@@ -22,9 +22,13 @@ In the order the player meets them. The English is the caption, word for word fr
 | F07 | Lisuna | Nen thauto. | That’s my hair. | hoarse, stopped | `game/audio/voice/lisuna/lisuna_last_30.mp3` |
 | F07 | Lisuna | Si ko vastiltha. | You kept it. | hoarse, breaking | `game/audio/voice/lisuna/lisuna_last_31.mp3` |
 | F07 | Lisuna | Kesa, kesa. Taaren thotatha. | Cut, cut. The sun’s still up. | singing, almost no voice | `game/audio/voice/lisuna/lisuna_last_16.mp3` |
+| F07 | Lisuna | Kesa, kesa. Taaren thotatha. | Cut, cut. The sun’s still up. | singing, whole voice | `game/audio/voice/lisuna/lisuna_last_16w.mp3`, optional |
 | F07 | Lisuna | Roma, roma. Ne sira evaltha. | Tie, tie. I’m right beside you. | singing, steadier | `game/audio/voice/lisuna/lisuna_last_17.mp3` |
+| F07 | Lisuna | Roma, roma. Ne sira evaltha. | Tie, tie. I’m right beside you. | singing, whole voice | `game/audio/voice/lisuna/lisuna_last_17w.mp3`, optional |
 | F07 | Lisuna | Hoka, hoka. Humei aikotha. | Carry, carry. The dark’s coming. | singing, slowing | `game/audio/voice/lisuna/lisuna_last_18.mp3` |
+| F07 | Lisuna | Hoka, hoka. Humei aikotha. | Carry, carry. The dark’s coming. | singing, slowing | `game/audio/voice/lisuna/lisuna_last_18w.mp3`, optional |
 | F07 | Lisuna | Ulun ensu. Tamoki tole. Ne aulin rosnunontha. | The field’s empty. Go home. I’ll bring the light. | singing, very quiet, to the end | `game/audio/voice/lisuna/lisuna_last_19.mp3` |
+| F07 | Lisuna | Ulun ensu. Tamoki tole. Ne aulin rosnunontha. | The field’s empty. Go home. I’ll bring the light. | singing, to the end | `game/audio/voice/lisuna/lisuna_last_19w.mp3`, optional |
 | F08 | Lisuna | Aulinai. Sin nute kaala. | Aulinai. Open your hand. | gently, hoarse | `game/audio/voice/lisuna/lisuna_last_20.mp3` |
 | F08 | Lisuna | Veelsun. | Castilian cloth. | flat | `game/audio/voice/lisuna/lisuna_last_21.mp3` |
 | F08 | Lisuna | Si koro aatha. | You don’t weigh anything. | surprised, breathless | `game/audio/voice/lisuna/lisuna_last_22.mp3` |

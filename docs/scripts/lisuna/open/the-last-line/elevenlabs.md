@@ -1,61 +1,61 @@
 # The Last Line · ElevenLabs lines
 
-Copy the “Paste this” text, one line per generation (Eleven v3). Keilan is spelled out by sound, the same way as your other takes. The words in square brackets are direction, not spoken. Save as 44.1 kHz mono MP3 under the file name shown.
+Copy the “Paste this” text, one line per generation (Eleven v4, or v3: the same text works in both). Keilan is spelled out by sound, the same way as your other takes. The words in square brackets are direction, not spoken. Save as 44.1 kHz mono MP3 under the file name shown.
 
 **How to say it** is for picking the best take; don’t paste it. If a take comes out wrong, move a word or two from the note into the square brackets.
 
-Number 10 goes last on the day. Then number 11 straight after it, before any water. Then the hoarse version of the song.
+Make one line first, number 01, and hold it against one of her takes that is already in the game. ElevenLabs says v4 can sound quite different from v3. If she is not the same girl, make her lines in v3: the same text works there.
 
-Record at least four of each cry from 5 to 10. Each tap plays a different one, and she must never sound like a machine.
+Make at least four of each cry from 05 to 10. Every tap in the game plays a different one, and she must never sound like a machine. Name them 05, 05b, 05c, 05d.
 
-Also wanted, no words: running breath, a fall and getting up, the slide on her knees, sobbing in, sobbing out, trying to stop, ten seconds of nothing but breathing.
+If a scream comes out polite, act it yourself. Voice Changer in ElevenLabs keeps the cry, the breath and the timing of your own recording and puts them in her voice. Turn Expressive on for the screams and the song.
 
-The song twice: with no voice left, and with a whole voice. Same tempo. No tune is fixed yet: whatever Asha hums in the recorded takes is the tune.
+The song twice: with no voice left, and with a whole voice for a player who never made her scream. Same tempo. No tune is fixed yet: whatever Asha hums in the recorded takes is the tune.
 
 Ralena on the beach: breath only. One sharp one when she sees who it is.
 
 ## Lisuna (36 takes)
 
-**Voice.** 18. The same voice as her other takes. This is the most that voice is ever asked for, so it goes last on the day and it is never done twice in a row. She starts as a girl calling a friend. She ends with almost no voice at all, and then she has to sing with what is left.
+**Voice.** 18. The same voice as her other takes. This is the most that voice is ever asked for. She starts as a girl calling a friend. She ends with almost no voice at all, and then she has to sing with what is left.
 
 | File | Paste this | What it means | How to say it | Keilan spelling | Keep under |
 |---|---|---|---|---|---|
-| `lisuna_last_01` | [quietly, puzzled, nearly pleased] Nehn roh-mah-tah-mee. | My knot. | She has found something of hers. She doesn’t know yet what it means that it is here. | Nen romatami. | Free |
-| `lisuna_last_02` | [calling out, light, hopeful] Ow-lee-nye? | Aulinai? | The way she would have called any morning for ten years. Whoever it is, they are lying down. | Aulinai? | Free |
-| `lisuna_last_03` | [screaming, running, breathless] Ow-lee-nye! | Aulinai! | [S Jessie] She screams her name. Run on the spot while you record this and the next one. The name breaks on the third part. | Aulinai! | Free |
-| `lisuna_last_04` | [screaming, out of breath, crying] Mah-nah… mah-nah, mah-nah, mah-nah! | No… no, no, no! | [S Jessie] “no no no”. They come with her steps. It is not an argument yet. | Mana… mana, mana, mana! | Free |
-| `lisuna_last_05` | [low, close, pleading] Ow-lee-nye… mee-mee. Mee-mee. | Aulinai… wake up. Wake up. | The quietest of the cries. Nobody hears this one but the sea. | Aulinai… mimi. Mimi. | Free |
-| `lisuna_last_06` | [rising, frightened] Tah mah mee-mohn-kah. Ee-noo, tah mah mee-mohn-kah. | She won’t wake up. Mom, she won’t wake up. | She is telling somebody who isn’t there. | Ta ma mimonka. Inu, ta ma mimonka. | Free |
-| `lisuna_last_07` | [shouting, voice cracking] Ee-noo! Ee-noo! | Mom! Mom! | [S Jessie] First she only says it. Then she turns her head to where home is. | Inu! Inu! | Free |
-| `lisuna_last_08` | [screaming, far away] Ee-noo, neh-kee reh-moos! Tah Ow-lee-nye! | Mom, I need help! It’s Aulinai! | [S Jessie] Every word has to carry. She is still being clear, because if she is clear enough somebody will come. | Inu, neki remus! Ta Aulinai! | Free |
-| `lisuna_last_09` | [screaming at her, crying, hoarse] Mah-nah! Mee-mee, Ow-lee-nye! Neh-kee teh mah noh-koo! | Nooo! Please wake up! Don’t do this to me! | [S Jessie] This one is not for the village. She is angry with her. | Mana! Mimi, Aulinai! Neki te ma noku! | Free |
-| `lisuna_last_10` | [screaming, voice breaking] Ee-noo! | MOM! | The loudest thing in the act. It has no end: the voice gives out before she does. One take, two at most. | Inu! | Free |
-| `lisuna_last_11` | [whispering, no voice left] Ee-noo… | Mom… | After the screaming. Record it straight after number 10 and don’t rest first. | Inu… | Free |
-| `lisuna_last_12` | [hoarse, choking up, stopping] Ow-lee-nye hehn-teel… | Aulinai is… | A Keilan verb is not finished until its ending says how you know. The ending she needs is *-tha*: I saw it. She can’t put it on. The word just stops. | Aulinai hentil… | Free |
-| `lisuna_last_13` | [hoarse, small, shivering] Ee-noo. Tah seel-voo aah-thah. | Mom. She’s cold. | Only if Ralena came. She says it as if it were something her mother could fix. | Inu. Ta silvu aatha. | Free |
-| `lisuna_last_14` | [hoarse, slow] Neh noo-veel-thah. See… mah-nah. | I got home. You… didn’t. | Only if she is alone. The night they were both on this beach, one of them went home. | Ne nuviltha. Si… mana. | Free |
-| `lisuna_last_15` | [flat, no tears] Neh teh-sah mah aah-eel-thah. | I wasn’t here. | Only if she is alone, some time later. Leave a long silence before it. | Ne tesa ma aailtha. | Free |
-| `lisuna_last_32` | [hoarse, quiet, stubborn] Neh mah toh-lohn-thah. | I’m not going. | Only with her mother there, after the last stone. Her mother doesn’t answer. | Ne ma tolontha. | Free |
-| `lisuna_last_33` | [hoarse, low] Neh see mah hoh-kohn-thah. | I can’t carry you. | Only if she is alone. She has just put the stones down. | Ne si ma hokontha. | Free |
-| `lisuna_last_34` | [whispering, hoarse] Neh noo-vohn-thah. | I’ll come back. | Straight after the one before. | Ne nuvontha. | Free |
-| `lisuna_last_35` | [hoarse, slow] Mau-hahs aah-eel-thah. Neh mah toh-leel-thah. | There was a boat. I didn’t follow it. | If she sits with her. The light has moved. | Mauhas aailtha. Ne ma toliltha. | Free |
-| `lisuna_last_36` | [hoarse, very soft] Neh teh-koo teh-sah aah-thah. | I’m here now. | The last thing she says on the sand if she sits. | Ne teku tesa aatha. | Free |
-| `lisuna_last_30` | [hoarse, very quiet, stopping] Nehn thow-toh. | That’s my hair. | In the ravine she took it for rope. She has turned the arm over and she can see what it is. | Nen thauto. | Free |
-| `lisuna_last_31` | [almost no voice, breaking] See koh vahs-teel-thah. | You kept it. | She cut it off in the woods the day Aulinai went missing, and left it on the ground. | Si ko vastiltha. | Free |
-| `lisuna_last_16` | [singing softly, hoarse, slow] Keh-sah, keh-sah. Taah-rehn thoh-tah-thah. | Cut, cut. The sun’s still up. | [P words] The harvest song, the first line. It is a song for working to, and she sings it at the wrong speed. Two versions: with no voice left, and with her whole voice, for a player who never made her scream. | Kesa, kesa. Taaren thotatha. | Free |
-| `lisuna_last_17` | [singing, a little steadier, rocking] Roh-mah, roh-mah. Neh see-rah eh-vahl-thah. | Tie, tie. I’m right beside you. | [P words] The second line. This is where Aulinai always came in, so leave the place where she would. | Roma, roma. Ne sira evaltha. | Free |
-| `lisuna_last_18` | [singing, slower, knowing what is next] Hoh-kah, hoh-kah. Hoo-may eye-koh-thah. | Carry, carry. The dark’s coming. | [P words] The third line, and everybody always stops here. | Hoka, hoka. Humei aikotha. | Free |
-| `lisuna_last_19` | [singing very softly, hoarse, slow] Oo-loon ehn-soo. Tah-moh-kee toh-leh. Neh ow-leen rohs-noo-nohn-thah. | The field’s empty. Go home. I’ll bring the light. | [S Jessie] She finishes it. [P words] A breath between each of the three parts. *Aulin* is a lamp, and it is the first half of her friend’s name: she hears that as she sings it. Nothing after the last word. | Ulun ensu. Tamoki tole. Ne aulin rosnunontha. | Free |
-| `lisuna_last_20` | [gently, hoarse] Ow-lee-nye. Seen noo-teh kaah-lah. | Aulinai. Open your hand. | The same four words Dara said to her at the birthday supper, when there was cake in it. | Aulinai. Sin nute kaala. | Free |
-| `lisuna_last_21` | [flat, reading it] Veehl-soon. | Castilian cloth. | [P] One word. It is an insult for the clothes the strangers wear, and she says it like a fact. | Veelsun. | Free |
-| `lisuna_last_22` | [straining, then surprised] See koh-roh aah-thah. | You don’t weigh anything. | [S Jessie] Take her home. The shock is how easy it is. | Si koro aatha. | Free |
-| `lisuna_last_23` | [out of breath, hoarse, fond] See neh-reh-thoo rah-nohl-rooh. Neh now-rohl hoh-kah-rooh. | You always ran ahead. I always got the heavy end. | Halfway. The nearest thing to a smile in the scene, and she can hear it herself. | Si nerethu ranolruu. Ne naurol hokaruu. | Free |
-| `lisuna_last_24` | [fond, wrecked, tucking the corners in] See leh-neel-thah: neh keh-reh-mee aah-thah. | You said I look like a goat. | [S Jessie] Cover her face and go. Only if she is wearing her father’s cape. It is already in the game that Aulinai laughed at it. | Si leniltha: ne keremi aatha. | Free |
-| `lisuna_last_25` | [straining, crying quietly] Teh-sah. Mah kohs-voo. | Here. Hold on. | [S Jessie] Bury her here, with your hands. She is telling the stones to stay, or herself. | Tesa. Ma kosvu. | Free |
-| `lisuna_last_26` | [barely a whisper] Ee-noo. | Mom. | If she carried her home alone. An hour ago she screamed this word and nobody came. Now her mother is four steps away and it hardly comes out. | Inu. | Free |
-| `lisuna_last_27` | [hoarse, level] Tahn eh-sehn Ow-lee-nye aah-thah. | Her name is Aulinai. | She has no voice left to argue with. This is the whole argument. | Tan esen Aulinai aatha. | Free |
-| `lisuna_last_28` | [hoarse] Hoo-seh. | All of it. | One word. She doesn’t say sorry. | Huse. | Free |
-| `lisuna_last_29` | [quietly] Neh teh lah-soh-neel-thah, Ahs-hah. | I already did, Asha. | If you found her before the walk home. Asha has just asked her to promise never to sing the last line. | Ne te lasoniltha, Asha. | Free |
+| `lisuna_last_01` | [soft, puzzled voice] Nehn... [warmer, almost smiling] roh-mah-tah-mee. | My knot. | She has found something of hers. She doesn’t know yet what it means that it is here. | Nen romatami. | Free |
+| `lisuna_last_02` | [calling out loudly, bright, hopeful voice] Ow-lee-NYE? | Aulinai? | The way she would have called any morning for ten years. Whoever it is, they are lying down. | Aulinai? | Free |
+| `lisuna_last_03` | [gasping for breath] [screaming, terrified, voice breaking] Ow-lee-NYYYE! | Aulinai! | [S Jessie] She screams her name. The name breaks on the third part. | Aulinai! | Free |
+| `lisuna_last_04` | [panting, frightened] Mah-nah... [voice cracking] mah-nah, mah-nah, [screaming, crying] MAH-NAAAH! | No… no, no, no! | [S Jessie] “no no no”. They come with her steps. It is not an argument yet. | Mana… mana, mana, mana! | Free |
+| `lisuna_last_05` | [low, trembling, begging voice] Ow-lee-nye... [whispers, holding back tears] mee-mee. [sniffs] [voice cracking] MEE-mee. | Aulinai… wake up. Wake up. | The quietest of the cries. Nobody hears this one but the sea. | Aulinai… mimi. Mimi. | Free |
+| `lisuna_last_06` | [frightened, shaky breath] Tah mah mee-MOHN-kah. [panic rising, starting to cry] Ee-noo... tah MAH mee-mohn-kah! | She won’t wake up. Mom, she won’t wake up. | She is telling somebody who isn’t there. | Ta ma mimonka. Inu, ta ma mimonka. | Free |
+| `lisuna_last_07` | [shouting, voice cracking] Ee-noo! [gasps] [screaming, desperate, crying] EE-NOOO! | Mom! Mom! | [S Jessie] First she only says it. Then she turns her head to where home is. | Inu! Inu! | Free |
+| `lisuna_last_08` | [screaming as loud as she can, sobbing] EE-noo! Neh-kee REH-moos! [gasps] [voice breaking, screaming] Tah Ow-lee-NYE! | Mom, I need help! It’s Aulinai! | [S Jessie] Every word has to carry. She is still being clear, because if she is clear enough somebody will come. | Inu, neki remus! Ta Aulinai! | Free |
+| `lisuna_last_09` | [screaming, furious, crying] MAH-NAAAH! [begging, sobbing hard] Mee-mee, Ow-lee-NYE! [anguished, voice giving out] Neh-kee teh mah NOH-koo! | Nooo! Please wake up! Don’t do this to me! | [S Jessie] This one is not for the village. She is angry with her. | Mana! Mimi, Aulinai! Neki te ma noku! | Free |
+| `lisuna_last_10` | [deep gasp] [long, agonized scream, voice tearing] EE-NOOOOOO! | MOM! | The loudest thing in the act. It has no end: the voice gives out before she does. | Inu! | Free |
+| `lisuna_last_11` | [hoarse, broken whisper, no voice left] Ee-noo... [sobs quietly] | Mom… | After the screaming. There is almost nothing left to say it with. | Inu… | Free |
+| `lisuna_last_12` | [hoarse, shaky breath] Ow-lee-nye... [choking up, voice failing] hehn-teel... [stifled sob] | Aulinai is… | A Keilan verb is not finished until its ending says how you know. The ending she needs is *-tha*: I saw it. She can’t put it on. The word just stops. | Aulinai hentil… | Free |
+| `lisuna_last_13` | [hoarse, small, lost voice] Ee-noo. [sniffs] [shivering, begging] Tah SEEL-voo aah-thah. | Mom. She’s cold. | Only if Ralena came. She says it as if it were something her mother could fix. | Inu. Ta silvu aatha. | Free |
+| `lisuna_last_14` | [hoarse, slow, empty voice] Neh noo-veel-thah. [long pause] See... [voice cracks] mah-nah. | I got home. You… didn’t. | Only if she is alone. The night they were both on this beach, one of them went home. | Ne nuviltha. Si… mana. | Free |
+| `lisuna_last_15` | [long, slow exhale] [flat, numb voice] Neh teh-sah MAH aah-eel-thah. | I wasn’t here. | Only if she is alone, some time later. Leave a long silence before it. | Ne tesa ma aailtha. | Free |
+| `lisuna_last_32` | [hoarse, quiet, stubborn, close to tears] Neh MAH toh-lohn-thah. | I’m not going. | Only with her mother there, after the last stone. Her mother doesn’t answer. | Ne ma tolontha. | Free |
+| `lisuna_last_33` | [strained groan] [hoarse, ashamed, out of breath] Neh see mah... hoh-KOHN-thah. | I can’t carry you. | Only if she is alone. She has just put the stones down. | Ne si ma hokontha. | Free |
+| `lisuna_last_34` | [barely audible, trembling whisper] Neh noo-vohn-thah. [shaky exhale] | I’ll come back. | Straight after the one before. | Ne nuvontha. | Free |
+| `lisuna_last_35` | [hoarse, slow, worn out] Mau-hahs aah-eel-thah. [long pause] [guilty, voice thinning] Neh mah toh-leel-thah. | There was a boat. I didn’t follow it. | If she sits with her. The light has moved. | Mauhas aailtha. Ne ma toliltha. | Free |
+| `lisuna_last_36` | [hoarse, very soft, tender] Neh teh-koo... TEH-sah aah-thah. [quiet sob] | I’m here now. | The last thing she says on the sand if she sits. | Ne teku tesa aatha. | Free |
+| `lisuna_last_30` | [hoarse whisper, confused] Nehn... [breath catches] thow-toh. | That’s my hair. | In the ravine she took it for rope. She has turned the arm over and she can see what it is. | Nen thauto. | Free |
+| `lisuna_last_31` | [whispers, voice breaking] See koh... [starts crying] vahs-teel-thah. | You kept it. | She cut it off in the woods the day Aulinai went missing, and left it on the ground. | Si ko vastiltha. | Free |
+| `lisuna_last_16` | [sings softly, hoarse, very slow, almost no voice] Keh-sah, keh-sah... taah-rehn thoh-tah-thah. | Cut, cut. The sun’s still up. | [P words] The harvest song, the first line. It is a song for working to, and she sings it at the wrong speed. Two versions: with no voice left, and with her whole voice, for a player who never made her scream. | Kesa, kesa. Taaren thotatha. | Free |
+| `lisuna_last_17` | [sings, hoarse, a little steadier, like a lullaby] Roh-mah, roh-mah... neh see-rah eh-vahl-thah. | Tie, tie. I’m right beside you. | [P words] The second line. This is where Aulinai always came in, so leave the place where she would. | Roma, roma. Ne sira evaltha. | Free |
+| `lisuna_last_18` | [sings slower, voice trembling] Hoh-kah, hoh-kah... [breath catches] hoo-may eye-koh-thah. | Carry, carry. The dark’s coming. | [P words] The third line, and everybody always stops here. | Hoka, hoka. Humei aikotha. | Free |
+| `lisuna_last_19` | [sings almost in a whisper, slow, broken] Oo-loon ehn-soo... [shaky breath] tah-moh-kee toh-leh... [long pause] [sings, barely holding on] neh ow-leen... rohs-noo-nohn-thah. | The field’s empty. Go home. I’ll bring the light. | [S Jessie] She finishes it. [P words] A breath between each of the three parts. *Aulin* is a lamp, and it is the first half of her friend’s name: she hears that as she sings it. Nothing after the last word. | Ulun ensu. Tamoki tole. Ne aulin rosnunontha. | Free |
+| `lisuna_last_20` | [gentle, hoarse, coaxing voice] Ow-lee-nye. [softer, tender] Seen noo-teh... kaah-lah. | Aulinai. Open your hand. | The same four words Dara said to her at the birthday supper, when there was cake in it. | Aulinai. Sin nute kaala. | Free |
+| `lisuna_last_21` | [flat, cold, hoarse voice] VEEHL-soon. | Castilian cloth. | [P] One word. It is an insult for the clothes the strangers wear, and she says it like a fact. | Veelsun. | Free |
+| `lisuna_last_22` | [straining, grunt of effort] See KOH-roh... [stunned, voice dropping] aah-thah. | You don’t weigh anything. | [S Jessie] Take her home. The shock is how easy it is. | Si koro aatha. | Free |
+| `lisuna_last_23` | [out of breath, hoarse, fond] See neh-reh-thoo rah-nohl-rooh. [weak laugh, close to a sob] Neh NOW-rohl hoh-kah-rooh. | You always ran ahead. I always got the heavy end. | Halfway. The nearest thing to a smile in the scene, and she can hear it herself. | Si nerethu ranolruu. Ne naurol hokaruu. | Free |
+| `lisuna_last_24` | [tender, smiling through tears] See leh-neel-thah... [soft, broken laugh] neh keh-REH-mee aah-thah. [sniffs] | You said I look like a goat. | [S Jessie] Cover her face and go. Only if she is wearing her father’s cape. It is already in the game that Aulinai laughed at it. | Si leniltha: ne keremi aatha. | Free |
+| `lisuna_last_25` | [straining, crying quietly] Teh-sah. [trembling, firm] Mah KOHS-voo. | Here. Hold on. | [S Jessie] Bury her here, with your hands. She is telling the stones to stay, or herself. | Tesa. Ma kosvu. | Free |
+| `lisuna_last_26` | [exhausted, barely audible whisper] Ee-noo. | Mom. | If she carried her home alone. An hour ago she screamed this word and nobody came. Now her mother is four steps away and it hardly comes out. | Inu. | Free |
+| `lisuna_last_27` | [hoarse, low, steady, holding back anger] Tahn EH-sehn... Ow-lee-NYE aah-thah. | Her name is Aulinai. | She has no voice left to argue with. This is the whole argument. | Tan esen Aulinai aatha. | Free |
+| `lisuna_last_28` | [hoarse, flat, unashamed voice] HOO-seh. | All of it. | One word. She doesn’t say sorry. | Huse. | Free |
+| `lisuna_last_29` | [hoarse, quiet, gentle] Neh teh lah-soh-neel-thah... Ahs-hah. | I already did, Asha. | If you found her before the walk home. Asha has just asked her to promise never to sing the last line. | Ne te lasoniltha, Asha. | Free |
 
 ## Asha (4 takes)
 
@@ -63,10 +63,10 @@ Ralena on the beach: breath only. One sharp one when she sees who it is.
 
 | File | Paste this | What it means | How to say it | Keilan spelling | Keep under |
 |---|---|---|---|---|---|
-| `asha_last_01` | [flat, plain] Neh tah-kee low-meh heh-teel-thah. Tah nehn aah-eel-thah. | I taught her to sing. She was mine too. | If you walked her home the long way. | Ne taki laume hetiltha. Ta nen aailtha. | Free |
-| `asha_last_02` | [not a question, very quiet] See teh lah-soh-neel-kah. | You sang it to her. | *-ka*: nobody told her. She has worked it out from Lisuna’s voice. | Si te lasonilka. | Free |
-| `asha_last_03` | [slow, softening] Koh low-meh tah-kee aah-thah. Tah kow-thehs mah noo-vohn-kah. | That’s who it’s for. She isn’t coming home. | [P] What the last line is, and why nobody sings it. | Ko laume taki aatha. Ta kauthes ma nuvonka. | Free |
-| `asha_last_04` | [plain, quiet] Ee-loo see tehn-see-thah. | Then you know what it’s for. | The jar comes down off her hip. | Ilu si tensitha. | Free |
+| `asha_last_01` | [flat, plain voice, holding it in] Neh tah-kee low-meh heh-teel-thah. [voice catches] Tah NEHN aah-eel-thah. | I taught her to sing. She was mine too. | If you walked her home the long way. | Ne taki laume hetiltha. Ta nen aailtha. | Free |
+| `asha_last_02` | [very quiet, stunned] See teh... [low, certain] lah-soh-NEEL-kah. | You sang it to her. | *-ka*: nobody told her. She has worked it out from Lisuna’s voice. | Si te lasonilka. | Free |
+| `asha_last_03` | [long exhale] [slow, tired, softening voice] Koh low-meh TAH-kee aah-thah. [quiet, giving in] Tah kow-thehs mah noo-vohn-kah. | That’s who it’s for. She isn’t coming home. | [P] What the last line is, and why nobody sings it. | Ko laume taki aatha. Ta kauthes ma nuvonka. | Free |
+| `asha_last_04` | [quiet, plain, heavy voice] Ee-loo... see tehn-see-thah. | Then you know what it’s for. | The jar comes down off her hip. | Ilu si tensitha. | Free |
 
 ## Oren (1 take)
 
@@ -74,7 +74,7 @@ Ralena on the beach: breath only. One sharp one when she sees who it is.
 
 | File | Paste this | What it means | How to say it | Keilan spelling | Keep under |
 |---|---|---|---|---|---|
-| `oren_last_01` | [low, quick] Neh teh-sehn hoh-kohn-thah. | I’ll carry the stones. | If you kept his secret. He looks at the ground, and Dara looks at him. | Ne tesen hokontha. | Free |
+| `oren_last_01` | [low, quick, gruff voice] Neh TEH-sehn hoh-kohn-thah. | I’ll carry the stones. | If you kept his secret. He looks at the ground, and Dara looks at him. | Ne tesen hokontha. | Free |
 
 ## Dara (1 take)
 
@@ -82,7 +82,7 @@ Ralena on the beach: breath only. One sharp one when she sees who it is.
 
 | File | Paste this | What it means | How to say it | Keilan spelling | Keep under |
 |---|---|---|---|---|---|
-| `dara_last_01` | [dry, tired, final] Tah neh-reh-thoo nah-seen aah-eel-thah. | She was ours first. | If you told Dara the truth. She has had enough of ledgers. | Ta nerethu nasin aailtha. | Free |
+| `dara_last_01` | [dry, tired, final] Tah neh-REH-thoo nah-seen aah-eel-thah. | She was ours first. | If you told Dara the truth. She has had enough of ledgers. | Ta nerethu nasin aailtha. | Free |
 
 ## Ralena (1 take)
 
@@ -90,7 +90,7 @@ Ralena on the beach: breath only. One sharp one when she sees who it is.
 
 | File | Paste this | What it means | How to say it | Keilan spelling | Keep under |
 |---|---|---|---|---|---|
-| `ralena_last_01` | [quiet, already kneeling] Seh-lah teh-sah. Neh see-rah hoh-kohn-thah. | Here, then. I’ll carry with you. | If nobody stands up for her. She puts her hand on the ground just outside the wall. | Sela tesa. Ne sira hokontha. | Free |
+| `ralena_last_01` | [soft, steady, warm voice] Seh-lah teh-sah. [short pause] [low, certain] Neh SEE-rah hoh-kohn-thah. | Here, then. I’ll carry with you. | If nobody stands up for her. She puts her hand on the ground just outside the wall. | Sela tesa. Ne sira hokontha. | Free |
 
 ## Keilan neighbour (2 takes)
 
@@ -98,8 +98,8 @@ Ralena on the beach: breath only. One sharp one when she sees who it is.
 
 | File | Paste this | What it means | How to say it | Keilan spelling | Keep under |
 |---|---|---|---|---|---|
-| `neighbour_last_01` | [frightened, low] Tah noo-veh-tahn aah-thah. Tah-moh-kee mah hoh-kah. | She’s one of the Pale. Don’t bring her to the houses. | Ashamed of saying it before it is out. | Ta nuvetan aatha. Tamoki ma hoka. | Free |
-| `neighbour_last_02` | [quieter, to the ground] Hee-mahl nah-seen aah-thah. | Himal is for our own. | Not cruel. He has people up there. | Himal nasin aatha. | Free |
+| `neighbour_last_01` | [frightened, low, hurried voice] Tah noo-VEH-tahn aah-thah! [ashamed, almost whispering] Tah-moh-kee mah hoh-kah. | She’s one of the Pale. Don’t bring her to the houses. | Ashamed of saying it before it is out. | Ta nuvetan aatha. Tamoki ma hoka. | Free |
+| `neighbour_last_02` | [quiet, ashamed, muttering] Hee-mahl... nah-seen aah-thah. | Himal is for our own. | Not cruel. He has people up there. | Himal nasin aatha. | Free |
 
 ## Keilan elder (1 take)
 
@@ -107,7 +107,29 @@ Ralena on the beach: breath only. One sharp one when she sees who it is.
 
 | File | Paste this | What it means | How to say it | Keilan spelling | Keep under |
 |---|---|---|---|---|---|
-| `elder_last_01` | [certain, kind] Noo-veh-tahn hehn-tah kay, tah mah noo-vohn-kah. | When the Pale die, they don’t come back. | [S Jessie] The dead can’t rise and can’t catch it. She says it to the frightened one, not to Lisuna. | Nuvetan henta kei, ta ma nuvonka. | Free |
+| `elder_last_01` | [slow, kind, certain old voice] Noo-veh-tahn hehn-tah kay... tah MAH noo-vohn-kah. | When the Pale die, they don’t come back. | [S Jessie] The dead can’t rise and can’t catch it. She says it to the frightened one, not to Lisuna. | Nuvetan henta kei, ta ma nuvonka. | Free |
+
+## Only if you want them: the song with her whole voice (4 takes)
+
+**Voice.** For a player who never made her scream. Same tempo as the hoarse one.
+
+| File | Paste this | What it means | How to say it | Keilan spelling | Keep under |
+|---|---|---|---|---|---|
+| `lisuna_last_16w` | [sings softly, clear young voice, very slow, tearful] Keh-sah, keh-sah... taah-rehn thoh-tah-thah. | Cut, cut. The sun’s still up. | With her whole voice, if nobody made her scream. | Kesa, kesa. Taaren thotatha. | Free |
+| `lisuna_last_17w` | [sings, clear, steady, like a lullaby] Roh-mah, roh-mah... neh see-rah eh-vahl-thah. | Tie, tie. I’m right beside you. | Leave the place where Aulinai would come in. | Roma, roma. Ne sira evaltha. | Free |
+| `lisuna_last_18w` | [sings slower, voice starting to tremble] Hoh-kah, hoh-kah... [breath catches] hoo-may eye-koh-thah. | Carry, carry. The dark’s coming. | Everybody always stops here. | Hoka, hoka. Humei aikotha. | Free |
+| `lisuna_last_19w` | [sings very quietly, clear, slow] Oo-loon ehn-soo... [shaky breath] tah-moh-kee toh-leh... [long pause] [sings, voice breaking] neh ow-leen... rohs-noo-nohn-thah. | The field’s empty. Go home. I’ll bring the light. | Whole voice at the start, breaking at the end. | Ulun ensu. Tamoki tole. Ne aulin rosnunontha. | Free |
+
+## Sounds with no words
+
+| File | What it is | Paste this |
+|---|---|---|
+| `lisuna_last_run` | Running on sand, out of breath | [running, panting hard, frightened breaths] Hah... hah... hah... [gasps] hah... hah... |
+| `lisuna_last_fall` | She falls, and gets up again | [sharp grunt as she falls] Uh! [gasps] [straining, frantic breaths] hah... hah... |
+| `lisuna_last_sob` | Crying that she can’t stop | [sobbing uncontrollably] Hah... ah... [gasping for air] ah... [sobs] ah... |
+| `lisuna_last_hush` | Trying to stop | [stifled sobs] Mm... [shaky breath in] hm... [slow, trembling exhale] hah... |
+| `lisuna_last_breath` | Only breathing, about ten seconds | [slow, hoarse, trembling breaths] Hah... [long pause] hah... [long pause] hah... |
+| `ralena_last_gasp` | Ralena, when she sees who it is | [one sharp, horrified gasp] Hah! |
 
 ## Check the Keilan
 
@@ -135,6 +157,10 @@ Ralena on the beach: breath only. One sharp one when she sees who it is.
 | Lisuna | I’m here now. | Ne teku tesa aatha. | I am here now. |
 | Lisuna | That’s my hair. | Nen thauto. | My hair. |
 | Lisuna | You kept it. | Si ko vastiltha. | You kept that. |
+| Lisuna | Cut, cut. The sun’s still up. | Kesa, kesa. Taaren thotatha. | Cut, cut. The sun is standing. |
+| Lisuna | Tie, tie. I’m right beside you. | Roma, roma. Ne sira evaltha. | Bind, bind. I walk with you. |
+| Lisuna | Carry, carry. The dark’s coming. | Hoka, hoka. Humei aikotha. | Carry, carry. Night is coming. |
+| Lisuna | The field’s empty. Go home. I’ll bring the light. | Ulun ensu. Tamoki tole. Ne aulin rosnunontha. | The field is empty. Go home. I will bring the lamp. |
 | Lisuna | Cut, cut. The sun’s still up. | Kesa, kesa. Taaren thotatha. | Cut, cut. The sun is standing. |
 | Lisuna | Tie, tie. I’m right beside you. | Roma, roma. Ne sira evaltha. | Bind, bind. I walk with you. |
 | Lisuna | Carry, carry. The dark’s coming. | Hoka, hoka. Humei aikotha. | Carry, carry. Night is coming. |

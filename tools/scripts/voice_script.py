@@ -17,7 +17,7 @@ from docx.oxml.ns import qn
 from docx.shared import Emu, Pt, RGBColor
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-from say import say
+from say import say, syllables
 import castilian_sound as castilian
 import tongue_sound as tongue
 TONGUES = ('Keilan', 'Saro', 'Tálo', 'Hiromb')   # the game's own languages: all are spelled by sound in the paste text
@@ -30,6 +30,7 @@ class Mission:
     """What a mission file talks to. M.lines holds every voice line once, by file name."""
     def __init__(self):
         self.body, self.lines, self.voices, self.keilan_notes, self.new_words, self.sec = [], {}, {}, [], [], 0
+        self.act, self.takes, self.wait, self.setup, self.sounds, self.phone_sub, self.order = {}, {}, {}, [], [], '', []   # see ACTED, and copy_page.py
 
     def line(self, id, who, keilan, english, tag, how, literal='', note='', under='Free', lang='Keilan', folder=None, optional=False, recorded=False, cue='', joined=False, say=''):
         self.lines[id] = dict(id=id, who=who, keilan=keilan, english=english, tag=tag, how=how, literal=literal, note=note or tag, under=under,
@@ -80,7 +81,7 @@ def check_tags(M):
     """Warn about a paste tag that is long or that describes something nobody can hear."""
     bad = []
     for l in M.lines.values():
-        if l['recorded']: continue
+        if l['recorded'] or l.get('act'): continue
         t = spoken_tag(l)
         why = []
         if len(t.split()) > 6: why.append('%d words' % len(t.split()))
@@ -104,14 +105,38 @@ def inside(t, f):
     return re.sub(r'\{(?:(' + '|'.join(TONGUES) + r'):)?(.+?)\}', lambda m: f(by_sound(m[1] or 'Keilan', m[2])), t)
 
 
+# ACTED. ElevenLabs' own guide for Eleven v4 and v3 (docs/scripts/README.md, "Writing for ElevenLabs") puts tags where the delivery
+# changes, not only at the front, and uses dots for weight and CAPITALS for emphasis. M.act[id] is such a text, already spelled by
+# sound; it may add tags, dots, marks, capitals and held letters and nothing else.
+bones = lambda t: re.sub(r'(.)\1+', r'\1', re.sub(r'[^a-z ]', '', re.sub(r'\[[^\]]*\]', ' ', t).lower().replace('-', ''))).split()
+
+
+def acted(M):
+    for id, t in M.act.items():
+        l = M.lines[id]; want = by_sound(l['lang'], l['keilan']) if l['lang'] in TONGUES else castilian.sound(l['keilan'])
+        if bones(t) != bones(want): sys.exit(f'{id}: the acted text is not the line.\n  {t}\n  {want}')
+        l['act'] = t
+        if l['lang'] in TONGUES:                                   # one leaned-on syllable has to be the one the language leans on
+            for w, kw in zip(re.sub(r'\[[^\]]*\]', ' ', t).split(), re.findall(r'[A-Za-z]+', l['keilan'])):
+                up = [i for i, x in enumerate(re.sub(r"[^A-Za-z-]", '', w).split('-')) if len(x) > 1 and x.isupper()]
+                ss = syllables(kw.lower())
+                k = len(ss) - 1 if len(ss[-1][1]) == 2 or len(ss) == 1 else len(ss) - 2
+                if len(up) == 1 and len(ss) > 1 and up[0] != k: print(f'{id}: "{w}" leans on the wrong syllable')
+
+
 def paste(l):
+    if l.get('act') and l['lang'] in TONGUES: return l['act']
     words = by_sound(l['lang'], l['keilan']) if l['lang'] in TONGUES else inside(l['keilan'], str)
     return f"[{spoken_tag(l)}] {words}".strip()
+
+
+def spanish(l): return f"[{spoken_tag(l)}] {inside(l['keilan'], str)}"
 
 
 def sounded(l):
     """A Castilian line spelled by sound, or '' (tools/scripts/castilian_sound.py; Jessie, 23 Dec)."""
     if l['lang'] != 'Castilian' or not l['keilan']: return ''
+    if l.get('act'): return l['act']
     return f"[{spoken_tag(l)}] " + castilian.sound(inside(l['keilan'], lambda t: '{' + t + '}'))
 
 
@@ -180,7 +205,7 @@ HOW = [
     'Copy the “Paste this” text exactly, one line per generation, and save it under the file name. It is the Keilan spelled out by sound, the same way as your other takes, so the voice does not read it as English. The words in square brackets are direction and are not spoken.',
     'How it reads. ||ah as in father, eh as in bed, ee as in see, oh as in go, oo as in moon, eye as in eye, ay as in day, ow as in cow, oy as in boy, th as in thin. A doubled sound such as aah is held longer. Stress the second-to-last syllable, unless the last one is held or has eye, ay, ow or oy.',
     'The notes. ||“How to say it” is for you, not for pasting. Use it to pick the best take, and if a take comes out wrong, move a word or two from the note into the square brackets.',
-    'Use Eleven v3 and save as 44.1 kHz mono MP3, like the other takes.']
+    'Use Eleven v4, which ElevenLabs now recommends over v3; the same text works in both. The takes already in the game were made in v3, so make one line first and hold it against an old take. Save as 44.1 kHz mono MP3.']
 
 
 def word_file(M, path, shots):
@@ -340,7 +365,7 @@ def phone_file(M, path):
 
 def markdown(M, out, doc, phone):
     cell = lambda t: t.replace('|', '/').replace('\n', ' '); gs, done = groups(M); e = [f'# {M.title} · ElevenLabs lines', '']
-    e += ['Copy the “Paste this” text, one line per generation (Eleven v3). Keilan is spelled out by sound, the same way as your other takes. The words in square brackets are direction, not spoken. Save as 44.1 kHz mono MP3 under the file name shown.', '',
+    e += ['Copy the “Paste this” text, one line per generation (Eleven v4, or v3: the same text works in both). Keilan is spelled out by sound, the same way as your other takes. The words in square brackets are direction, not spoken. Save as 44.1 kHz mono MP3 under the file name shown.', '',
           '**How to say it** is for picking the best take; don’t paste it. If a take comes out wrong, move a word or two from the note into the square brackets.', '']
     e += [x for t in M.how for x in (t.replace('||', ''), '')]
     for title, about, ls in gs:
@@ -348,6 +373,7 @@ def markdown(M, out, doc, phone):
         e += [f"| `{l['id']}` | {cell(paste(l))} | {cell(l['english'])} | {cell(l['how'])} | {l['keilan'] if l['lang'] == 'Keilan' else l['lang'] + ': ' + l['keilan'] if l['lang'] in TONGUES else '(' + l['lang'] + ')'} | {l['under']} |" for l in ls] + ['']
         sp = [l for l in ls if sounded(l)]
         if sp: e += ['**The Castilian, sounded out.** ' + castilian.TRY, '', '| File | Sounded out: paste this instead |', '|---|---|'] + [f"| `{l['id']}` | {cell(sounded(l))} |" for l in sp] + ['', castilian.KEY, '']
+    if M.sounds: e += ['## Sounds with no words', '', '| File | What it is | Paste this |', '|---|---|---|'] + [f'| `{f}` | {w} | {t} |' for f, w, t in M.sounds] + ['']
     if done: e += ['## Already recorded', '', '| File | Speaker | Words |', '|---|---|---|'] + [f"| `{l['id']}` | {l['who']} | {cell(l['english'])} |" for l in done] + ['']
     for lang in TONGUES:
         kei = [l for l in M.lines.values() if l['lang'] == lang and l['keilan']]
@@ -371,6 +397,7 @@ def main():
     name = sys.argv[1]; M = Mission(); M.name = name; M.how = []; M.tongue_notes = {}; M.frames = []; M.optional_title = 'her thoughts'; M.optional_note = ''
     M.unbuilt = False  # a script written before the mission is made: the English is not in the game yet
     exec(compile(open(f'{HERE}/missions/{name}.py', encoding='utf8').read(), name, 'exec'), {'M': M})
+    acted(M)
     if '--lines' in sys.argv:
         for l in M.lines.values():
             if l['lang'] == 'Keilan' and l['keilan']: print(l['keilan'], '|', l['english'])

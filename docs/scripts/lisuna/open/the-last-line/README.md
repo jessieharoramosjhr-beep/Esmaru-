@@ -4,7 +4,7 @@
 
 **A draft to discuss. The beach is in the game to try** (the run, the tapping, who hears, everything on the sand up to getting up again). Taking her home, burying her there and everything after are not. **From 26 December nothing in it is narrated:** Jessie: “You should be able to see it from what they're doing, and then the caption should only be what they're saying.” Jessie, 25 December 2026: “I want when Lisuna finds Aulinai dead to be super emotional, she runs over there screaming and breaks down”.
 
-**Voices:** 46 to record.
+**Voices:** 46 to record, 4 optional.
 
 ## Status
 
