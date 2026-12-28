@@ -754,15 +754,19 @@ const GARB16 = (() => {
     if (skins.size >= room()) { let far = null; for (const q of skins.values()) if (q.state !== 0 && q.state !== 2 && (!far || (q.used < clock - 900 ? 1e6 : q.d) > (far.used < clock - 900 ? 1e6 : far.d))) far = q; if (!far || far.used >= clock - 900 && far.d < dist + 4) return null; free(far); }
     skins.set(key, e = { key, dn, look, model, state: 0, used: clock, d: dist, vb: null, ib: null, lod: null, body: null, O: null }); return e;
   }
+  /* clothes a scene is about to need (055zzzl): asked for minutes before, cut in what little time a picture has left over when nobody else waits, and kept until they are worn */
+  api.early = (dn, age, model) => { if (!api.usable() || !dn || skins.size > room() - 3) return false; const look = lookOf(dn, age); if (!look) return false; const key = model ? (PEOPLE16.sewn(model) ? 'sewn:' : 'model:') + model : keyOf(dn, age), e = skins.get(key);
+    if (e) { if (e.used < performance.now()) e.used = performance.now() + EARLY; return true; } skins.set(key, { key, dn, look, model: model || null, state: 0, used: performance.now() + EARLY, d: 99, vb: null, ib: null, lod: null, body: null, O: null }); return true; };
   function start(e) {
     if (e.model && String(e.model).startsWith('made:')) { e.body = typeof MADEDRAW16 !== 'undefined' ? MADEDRAW16.bodyOf(e.model) : null; if (!e.body) { skins.delete(e.key); return; } e.spot = e.body.spot; e.state = 2; return; }   /* made in the creator (055zzz7g) */
-    if (e.model) { e.state = 3; const J = PEOPLE16.sets.get(e.model)?.J; if (!J) { e.state = 0; return; } fetch('characters/people/' + e.model + '.bin').then(r => { if (!r.ok) throw Error('bin ' + r.status); return r.arrayBuffer(); }).then(ab => { e.body = modelBody(J, ab); e.spot = e.body.spot; e.state = 2; }).catch(x => { e.state = -1; api.err = String(x && x.message || x); }); return; }
-    const c = caught.get(e.key); if (!c) { skins.delete(e.key); return; } c.t = clock; e.body = bodyOf(c); e.state = 2;
+    if (e.model) { e.state = 3; const J = PEOPLE16.sets.get(e.model)?.J; if (!J) { e.state = 0; if (e.used > clock) e.d++; return; } fetch('characters/people/' + e.model + '.bin').then(r => { if (!r.ok) throw Error('bin ' + r.status); return r.arrayBuffer(); }).then(ab => { e.body = modelBody(J, ab); e.spot = e.body.spot; e.state = 2; }).catch(x => { e.state = -1; api.err = String(x && x.message || x); }); return; }
+    const c = caught.get(e.key); if (!c) { if (e.used > clock) e.d++; else skins.delete(e.key); return; } c.t = clock;   /* their body or their model isn't there yet: the next one's turn */ e.body = bodyOf(c); e.state = 2;
   }
-  let was = 0, pace = 16;
+  let was = 0, pace = 16; const EARLY = 3e5;
   function work(give) {
     if (!job) { let b = null; for (const e of skins.values()) if ((e.state === 0 || e.state === 2) && (!b || e.d < b.d)) b = e; if (!b) return; if (b.state === 0) return start(b); job = { e: b, g: make(b) }; }
-    const t = performance.now(), ms = give || (typeof CHARLAB !== 'undefined' && CHARLAB.on ? 14 : low() ? 2 : pace < 18 ? 5 : 3); until = t + ms;
+    const t = performance.now(); let calm = job.e.used > clock; if (calm) for (const e of skins.values()) if (e !== job.e && e.used <= clock && (e.state === 0 || e.state === 2)) calm = false;
+    const ms = give || (typeof CHARLAB !== 'undefined' && CHARLAB.on ? 14 : calm ? 1.5 : low() ? 2 : pace < 18 ? 5 : 3); until = t + ms;
     try { while (performance.now() < until) if (job.g.next().done) { job = null; break; } } catch (x) { api.err = String(x && x.stack || x).slice(0, 500); if (job) { job.e.state = -1; job.e.body = null; } job = null; } api.worst = Math.max(api.worst, performance.now() - t);
   }
   api.tick = () => { frame++; clock = performance.now(); work(); };   /* the lab has no frame of the game's own */

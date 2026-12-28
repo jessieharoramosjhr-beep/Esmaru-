@@ -72,6 +72,7 @@ HH.unseen16 = (() => {
     pretend = true; try { return pick0.apply(this, arguments); } finally { pretend = false; }
   };
   HH.on('drawHumanMesh:after', function () { HU.now16 = HU.over16 = null; }, { id: 'drawHumanMesh@unseen16', owner: 'claudeB', order: 900090 });
-  api.state = () => { let n = 0, mb = 0; for (const m of C.values()) { if (!m.unseen16) { n++; mb += bytes(m) / 1e6; } } return { on: api.on, people: REC.size, kept: api.kept, freed: api.freed, freedMB: +api.freedMB.toFixed(1), put: api.put, left: [...LEFT], bodies: n, bodiesMB: +mb.toFixed(1), err: api.err }; };
+  /* covered: big bodies still there of people who have measures here; none, once they have been in the picture for a moment */
+  api.state = () => { let n = 0, mb = 0, covered = 0; for (const [k, m] of C) { if (!m.unseen16) { n++; mb += bytes(m) / 1e6; if (bytes(m) > HEAVY) for (const u of REC.keys()) if (k.startsWith(u + ':')) covered++; } } return { on: api.on, people: REC.size, covered, kept: api.kept, freed: api.freed, freedMB: +api.freedMB.toFixed(1), put: api.put, left: [...LEFT], bodies: n, bodiesMB: +mb.toFixed(1), err: api.err }; };
   return api;
 })();
