@@ -57,12 +57,17 @@ HH.unseen16 = (() => {
   }
   const built = (dn, age, ok, eff) => { const was = HU.measure16; HU.measure16 = true; try { return mesh0(dn, age, ok, eff); } finally { HU.measure16 = was; } };   /* on a phone the plainer body is measured (055zzzo) */
   /* the measures of somebody who is about to come into a scene, taken beforehand (055zzzo ahead). Whether their model really covers them is seen when they are drawn */
+  api.left = dn => LEFT.has(dn.uid);
+  api.has = (dn, age, ok, eff) => !!find(dn, age, ok, eff);
+  api.D = (dn, age, ok, eff) => { const r = find(dn, age, ok, eff); return r && r.m.D || null; };   /* the measures alone, for the hands (055zzz7b) */
   api.measure = (dn, age, ok, eff) => { if (!api.on || !dn || LEFT.has(dn.uid) || played(dn) || find(dn, age, ok, eff)) return false; const m = built(dn, age, ok, eff); if (!m || !m.D || !m.n || !mine(m)) return false; keep(dn, age, ok, eff, m); free(dn.uid); return true; };
   const mesh0 = meshFor; meshFor = function (dn, age, ok, eff) {
     if (!api.on || !dn || LEFT.has(dn.uid) || played(dn)) return mesh0.apply(this, arguments);
     const now = performance.now(), drawn = HU.now16 === dn, over = drawn && HU.over16 === dn, r = find(dn, age, ok, eff), fresh = r && now - r.t < HOLD;
     if (over && r) { r.t = now; if (r.L.loose && now - r.L.loose > 3000) { r.L.loose = 0; free(dn.uid); } return use(r); }
     if (!drawn && fresh) return use(r);   /* somebody wants the measures: a blade in the hand, a rope round the wrists */
+    /* 055zzzzzzzk makes bodies a little in every picture: until the wanted one is ready they are drawn, or measured, with the one that is there */
+    const B = HH.bodySteps16, o = B ? B.instead(dn, age, ok, eff, HU.res || 1, true, over ? 'measures' : 'body') : 0; if (o > 0) { const b = HU.res; HU.res = o; try { return mesh0.apply(this, arguments); } finally { HU.res = b; } } if (o < 0 && r && !fresh) { api.waits++; return use(r); }   /* far off: their turn comes in a few pictures. Not for somebody who stood there a moment ago */
     if (over) {
       const m = built(dn, age, ok, eff); if (!m || !m.D || !m.n || !mine(m)) return m; const L = REC.get(dn.uid);
       if (L && L.length > 2 && now - L[L.length - 3].born < 4000) { api.again++; LEFT.add(dn.uid); return m; }   /* three new bodies in four seconds: something about this person changes all the time. Leave them as they were */

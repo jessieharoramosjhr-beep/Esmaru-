@@ -65,6 +65,12 @@ allocated on the way: .71 ms instead of 1.36 on this computer. 3,570 hands were 
 - **The elbow after a fist fight.** A fist works out an elbow from the shoulder. It was kept when he took the axe up again, so the forearm pointed at the eye and filled the corner of the screen from then on. It is cleared now.
 - **The linen at his wrists.** One pleat stood two centimetres off like a thorn, seen from outside too. `cuffs()` in `tools/wear/pack.py` lays such pleats down (a set asks for it with `CUFF`).
 
+## The black hands (28 Dec 2026, 1.14.36)
+Jessie, 24 Dec 2026: *"for some reason, the hands are like black"*. It happened within a step of every round house, all the way round and in the doorway, and at the mouth of a cave: the game asked only whether
+something solid was over that one square of ground, and gave the hand no daylight if there was. Hand, handle and sleeve now ask the same question as the people round her
+([LIGHT.md](LIGHT.md#the-light-where-you-stand-28-dec-2026-onelight16-11436)). In a room they take the warmth of the fire off the walls, in a cave the sleeve no longer shines, and by night they are not blue.
+Test: `tests/one-light.cjs`. Give anything new that is drawn before her eyes the light of `HH.oneLight16.own()` or `.lamp()`, never one of its own.
+
 ## Tests
 - `tests/own-sleeve.cjs`: his sleeve in first person, played as Mateo on the pad. Pictures: `qa/own-sleeve/`.
 - `tests/hands.cjs` (about a minute): the character lab. `PART=pad`: first person on the virtual Xbox controller. Pictures: `qa/hands/`.

@@ -279,7 +279,9 @@ function gcValid82(it) {
 }
 /* claudeA 23 Dec 2026: seen through the player's own eyes a plant stays where it is, and only the leaves against the lens thin out (055zzzzz5). The follow camera still looks past the bush it is in */
 function ownEyes82() { return !bmOn && !(typeof CINE84 !== 'undefined' && CINE84.on) && Math.abs(camEx - P.x) < .5 && Math.abs(camEz - P.z) < .5; }
-function scatterDraw82() {
+function scatterDraw82() { cover16(); }
+/* the ground cover, into the lists (kept from one picture to the next by 055zzzzzzzm) */
+function cover16() {
   if (!SC82.items.length) return; const eyes = ownEyes82(); const q = gcQ82(), fx = bmOn ? bm.fx : camEx, fz = bmOn ? bm.fz : camEz, D = 76 * q + 6, ver = worldVer + (HH.worn16 ? HH.worn16.builds : 0) * 1e7;
   for (const g of SC82.grid.values()) {
     const dx = g.x - fx, dz = g.z - fz; if (dx * dx + dz * dz > D * D) continue;

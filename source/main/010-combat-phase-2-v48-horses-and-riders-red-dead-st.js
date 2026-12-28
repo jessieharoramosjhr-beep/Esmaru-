@@ -658,7 +658,7 @@ function vBl(vx,vz,fb){if(vx<1||vz<1||vx>=SX||vz>=SZ)return fb;let s=0;for(const
    Once the first build has drained and things have been quiet for a moment, everything near you is rebuilt once */
 (function(){let ph=0,t0=0,was=false;const again=to=>{ph=2;const cx=Math.floor(P.x)>>4,cz=Math.floor(P.z)>>4;for(let z=cz-5;z<=cz+5;z++)for(let x=cx-5;x<=cx+5;x++)if(x>=0&&z>=0&&x<NCX&&z<NCZ)to.add(x+z*NCX)};
   /* 28 Dec 2026: a scene that opens behind the dark has it done there (WARM16), instead of 121 pieces of ground rebuilt in front of you two seconds into play */
-  HH.settle16=()=>{if(!running||was&&ph===2)return false;was=true;again(dirtyChunks);return true};
+  HH.settle16=keep=>{if(!running||was&&ph===2)return false;was=true;again(keep&&HH.ground16?HH.ground16.later:dirtyChunks);return true};
   setInterval(()=>{try{if(!running){was=false;return}if(!was){was=true;ph=0}
   if(ph===0&&dirtyChunks.size===0){ph=1;t0=performance.now()}else if(ph===1&&dirtyChunks.size>0)ph=0;
   else if(ph===1&&performance.now()-t0>1500)again(HH.ground16?HH.ground16.later:dirtyChunks)/* in play it waits its turn: 055zzzzzzze */}catch(_){}},600)})();

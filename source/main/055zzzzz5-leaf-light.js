@@ -374,8 +374,9 @@ if (typeof bushLumps === 'function') { const old = bushLumps; bushLumps = functi
     const y = surfY(x + .5, z + .5); L.push({ x: x + .5, y: (y == null ? h + 1 : y) - .02, z: z + .5, s: .85 + hash3(x, z, 331, SEED) * .45, a: hash3(x, z, 333, SEED) * 6.28, m: 'mocan16' + (hash3(x, z, 335, SEED) < .5 ? 0 : 1) }); }
   if (L.length || BUSH16.by.has(k)) { BUSH16.by.set(k, L); BUSH16.stale = true; } }; }
 function bushes16() { if (BUSH16.stale) { BUSH16.stale = false; BUSH16.list.length = 0; for (const L of BUSH16.by.values()) for (const b of L) BUSH16.list.push(b); } return BUSH16.list; }
-{ const old = scatterDraw82; scatterDraw82 = function () { const r = old.apply(this, arguments); if (LW16.ready && !IN.on) { const R = bmOn ? 90 : 62, fx = bmOn ? bm.fx : camEx, fz = bmOn ? bm.fz : camEz, eyes = ownEyes82();
-  for (const b of bushes16()) { const dx = b.x - fx, dz = b.z - fz, d2 = dx * dx + dz * dz; if (d2 > R * R || (!eyes && !bmOn && d2 < .8) || !frusSphere(b.x, b.y + .5, b.z, 1.1)) continue; ibAdd(b.m, b.x, b.y, b.z, b.a, b.s, b.s, b.s, 1, 1, 1, 1, 0, 1, 0); } } return r; }; }
+function bushAdd16() { if (LW16.ready && !IN.on) { const R = bmOn ? 90 : 62, fx = bmOn ? bm.fx : camEx, fz = bmOn ? bm.fz : camEz, eyes = ownEyes82();
+  for (const b of bushes16()) { const dx = b.x - fx, dz = b.z - fz, d2 = dx * dx + dz * dz; if (d2 > R * R || (!eyes && !bmOn && d2 < .8) || !frusSphere(b.x, b.y + .5, b.z, 1.1)) continue; ibAdd(b.m, b.x, b.y, b.z, b.a, b.s, b.s, b.s, 1, 1, 1, 1, 0, 1, 0); } } }
+{ const old = scatterDraw82; scatterDraw82 = function () { const r = old.apply(this, arguments); bushAdd16(); return r; }; }
 /* the meadow sets its own tuft builders each time the edges are remade (055zc): ours go back in */
 if (typeof meadDefs113 === 'function') { const old = meadDefs113; meadDefs113 = function () { const r = old.apply(this, arguments); if (LW16.ready) plants16Again(); return r; }; }
 /* wood first in each mesh and leaves after, so each pass draws one piece. Called by the builders of 055zzzzz4 */

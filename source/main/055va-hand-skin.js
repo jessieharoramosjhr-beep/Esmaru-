@@ -38,7 +38,9 @@ const HANDSKIN = (() => {
   function rimAt(M, x, z, c) { const q = (Math.atan2(z, x) / (Math.PI * 2) + 1) % 1 * RIM, i = Math.floor(q), u = q - i, a = i % RIM * 5, b = (i + 1) % RIM * 5; for (let k = 0; k < 5; k++) c[k] = M.R[a + k] + (M.R[b + k] - M.R[a + k]) * u; return c; }
   /* o: { D, O (56 origins, fingers on the layout), sex, sk, wr:[left,right], ring:[left,right]; share(y), fore:[l,r]: how much of the
      wrist goes with which forearm bone, to match the body's own skin there; rim:[l,r] from rim() above } */
-  api.fit = function (o) {
+  api.fit = function (o) { const q = api.fitting(o); let r; do r = q.next(); while (!r.done); return r.value; };
+  /* the same, hand after hand: 055zzz7b has it done before somebody is near enough for them (28 Dec 2026) */
+  api.fitting = function* (o) {
     const T = BHANDS.tones(o.sk), c = [0, 0, 0], q = [0, 0, 0], e4 = [0, 0, 0, 0, 0], out = { sex: o.sex, sk: o.sk, at: [Math.abs(o.O[21][0]), o.O[21][1], o.O[21][2]], lod: [] };
     for (let l = 0; l < 2; l++) {
       const M = BHANDS.tape(o.sex, l); if (!M) return null;
@@ -60,6 +62,7 @@ const HANDSKIN = (() => {
           for (let k = 0; k < 3; k++) u8[B + 32 + k] = Math.max(0, Math.min(255, Math.round(c[k] * 255))); u8[B + 35] = Math.round((o.ring ? e : 0) * 255);
         }
         for (let t = 0; t < M.F.length; t += 3) { const d = s * M.F.length + t; I[d] = at + M.F[t]; I[d + 1] = at + M.F[t + (s ? 1 : 2)]; I[d + 2] = at + M.F[t + (s ? 2 : 1)]; }
+        yield;
       }
       const eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING), ab = gl.getParameter(gl.ARRAY_BUFFER_BINDING), vb = gl.createBuffer(), ib = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, buf, gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, I, gl.STATIC_DRAW);

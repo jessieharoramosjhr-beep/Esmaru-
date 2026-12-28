@@ -83,3 +83,37 @@ picture is no longer rebuilt while this light is on. Phones on Performance get t
 - Near water, on computers, the sharp shadow map lost its reach picture by picture (44 m to 10 cm within a minute), because each mirrored picture of the water shortened it and never gave it
   back. It keeps its 44 m now (`039`; `PART=reach node tests/true-light.cjs`).
 - A fire's clock only goes forward (`055zzj`), and a lamp whose numbers are none never reaches a shader (`031`): it made black light for everything near it.
+
+## The light where you stand (28 Dec 2026, ONELIGHT16, 1.14.36)
+Jessie, 24 Dec 2026: *"for some reason, the hands are like black"*. `source/main/055zzzzzzzj-one-light.js`, off with `HH.oneLight16.on = false`.
+
+**What was wrong.** How much daylight reaches somebody was asked of the one square of ground they stand on: all of it, .62 under leaves, nothing at all under anything solid. The earth roof of a round
+house hangs a step out over the ground. So along the wall, behind the house and in its doorway the hand and what it held went black, a step from grass in full sun. The sleeve was drawn with a light of
+its own, noon at any hour and in any cave, so it shone beside the black hand. People who came to a door went dark at one step, and stood in a room as black shapes.
+
+**What real light does**
+- **[S, geometry]** Whoever stands at the foot of a long wall sees half of the sky; the other half is wall. No source with that number was found on 28 Dec, it follows from the shape alone.
+- **[S, summary]** How much day a room gets is counted as a share of what falls outdoors under a clouded sky. Under 2 of a hundred a room looks dim
+  ([Daylight factor](https://www.wikipedia.org/wiki/Daylight_factor), after CIBSE Lighting Guide 10; [VELUX](https://www.velux.com/deic/daylight/daylight-calculations-and-measurements)).
+  A house with one door and a smoke hole lies under that.
+- **[S, summary]** By moonlight red is gone and shades of grey are left ([NASA, *Strange Moonlight*](https://phys.org/news78681683.html);
+  [Purkinje effect](https://en.wikipedia.org/wiki/Purkinje_effect)). Nothing is painted blue.
+- **[G]** An eye takes less light as about its square root, the rule the rooms were set by. Half the sky and the lit ground come to two thirds.
+- "Summary" means that only a search summary could be read from here.
+
+**What the game does now.** One question, `HH.oneLight16.at(x, y, z)`, for the hands, what they hold, the sleeve and everybody who walks the island:
+- by a round house it goes by how far under the roof a place lies, down to two thirds at the wall;
+- in a round room it is what the door lets in there, with the warmth the clay sends back of the fire;
+- under any other roof or rock it goes by how much of the ground round it is covered: nothing left deep in a cave, half at its mouth;
+- under leaves as before, but over the width of a square and .8 m of height;
+- the sun itself is traced to the hand separately, so shade and sun stay apart. It counts only as far as open sky reaches her, all of it from a third of the sky on: deep in a cave the line to the sun
+  sometimes finds a way out, but the rock isn't lit by it there, and the hand shone (`HH.oneLight16.sun`);
+- The eye that opens in the dark opens for the hands too, and by night hand and pole are grey-brown like everything else.
+
+| Measured **[M]** | Before | Now |
+|---|---|---|
+| Walks of 3 m, 4,000 at random, in which the light on a person jumps by more than a twentieth | 1,157 | 24 |
+| Largest jump within 5 cm on the way to a round house and in | all of it | .02 |
+| Cost for one person | .1 millionth of a second | about 1 |
+
+**Gap:** a house built by the player has corners, and its light is as coarse as its squares (.2 in 5 cm at the worst place found).

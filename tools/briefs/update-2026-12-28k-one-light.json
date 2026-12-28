@@ -1,0 +1,34 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   ONE LIGHT, AND NOBODY LATE",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "One light for hands and people; the island ready at the first step (1.14.36)",
+   "sections": [
+    ["What Jessie asked", "24 December 2026: \"Also, for some reason, the hands are like black.\" 28 December: \"I want the game to run extremely smoothly. You should be able to play every mission from everything that we've done.\""],
+    ["The black hands", "Close to the wall of a house, in a doorway and under a crown of leaves the hands and what they hold went nearly black while the wall beside them stood in daylight. They took their light from the one square of the map she stands on, and that square counts as dark. Now one module says how much of the day reaches a place, from the open sky that can be seen from there, and hands, tool, sleeve and everybody on the island ask the same one."],
+    ["Opening the island", "The loading picture stays until everything round her is built and two pictures of play in a row came quickly. The longest picture of the first five seconds was 5 seconds long; now it is under a fifth of a second. Her time stands still meanwhile."],
+    ["People who come into sight", "A person's body was made in one picture when they appeared: up to .43 seconds in the missions. It is now made a little in every picture, before they come into sight where that can be, nearest first, and comes out the same to the last number. Until it is ready they are drawn with the body they have."],
+    ["Rules for everything new", "Light for something she holds or wears comes from HH.oneLight16, never from the square of the map. A module that keeps something between a body's head and its trunk puts it into HH.bodyKeep, or it lands on the next person. What must be there at the first step goes into the island's warm-up."],
+    ["What we do not know yet", "All of it was measured on this computer with the profiles of an iPhone and a Chromebook, not on a real one. How long the loading picture stays on a phone is not known. Jessie has not said yet whether these were the black hands they saw."]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Ready at the first step",
+   "sections": [
+    ["Controls", "Unchanged. The same buttons do the same things."],
+    ["Continue", "A saved island opens a little later and then plays from the first step: walk, turn and run at once without the picture stopping. Hunger, the hour and everybody else wait until then too."],
+    ["Meeting people", "Turning a corner or walking into a village no longer stops the picture. The nearest people are drawn first."]
+   ]
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Hands in the same light as the wall behind them",
+   "sections": [
+    ["Skin near a wall", "A hand held up beside a sunlit wall is as bright as that wall lets it be: half the sky is open to it, and the wall throws light back. It darkens slowly on the way in through a doorway, and a room by day is dim and never black. Hand, handle, sleeve and the people beside her follow the same rule."],
+    ["By the fire", "The sleeve takes the hearth's warm light like the hand that comes out of it."],
+    ["Still short of the photograph", "Light that comes from below, off pale ground, is not on the hands yet. The nine people of the raid and the five Pale still wear the old body."]
+   ]
+  }
+ }
+}

@@ -86,21 +86,35 @@ var GLMEM16 = { on: false, stats: { answered: 0, dropped: 0, asked: 0, made: 0 }
     if (!p) return o.getUniformLocation(p, n); let m = p.loc16; if (!m) m = p.loc16 = new Map(); const k = n.endsWith('[0]') ? n.slice(0, -3) : n;
     let l = m.get(k); if (l !== undefined) return l; l = o.getUniformLocation(p, n); if (l) { l.arr16 = n.indexOf('[') >= 0; l.n16 = 0; l.v16 = null; l.kind16 = ''; l.gone16 = false; l.prog16 = p; } m.set(k, l); return l;
   };
-  const vec = l => l.v16 || (l.v16 = new Float32Array(4));
+  /* two to four numbers and matrices of four by four: the same values again are not sent (28 Dec 2026). Kept as they were given, so .1 is .1 again */
+  const vec = l => l.v16 || (l.v16 = new Float64Array(4));
   const one = f => function (l, a) { if (!l) return; if (l.arr16 || l.prog16 !== prog) return f(l, a); if (l.n16 === 1 && l.x16 === a) { N.dropped++; return; } f(l, a); l.n16 = 1; l.x16 = a; };
   gl.uniform1f = one(o.uniform1f); gl.uniform1i = one(o.uniform1i);
-  gl.uniform2f = function (l, a, b) { if (!l) return; if (l.arr16 || l.prog16 !== prog) return o.uniform2f(l, a, b); const v = vec(l); o.uniform2f(l, a, b); v[0] = a; v[1] = b; l.n16 = 2; };
-  gl.uniform3f = function (l, a, b, c) { if (!l) return; if (l.arr16 || l.prog16 !== prog) return o.uniform3f(l, a, b, c); const v = vec(l); o.uniform3f(l, a, b, c); v[0] = a; v[1] = b; v[2] = c; l.n16 = 3; };
-  gl.uniform4f = function (l, a, b, c, d) { if (!l) return; if (l.arr16 || l.prog16 !== prog) return o.uniform4f(l, a, b, c, d); const v = vec(l); o.uniform4f(l, a, b, c, d); v[0] = a; v[1] = b; v[2] = c; v[3] = d; l.n16 = 4; };
-  const many = (f, n) => function (l, x) { if (!l) return; f.apply(null, arguments); if (l.prog16 !== prog) return; if (x && x.length === n && !l.arr16) { if (n === 1) { l.n16 = 1; l.x16 = x[0]; } else { const v = vec(l); for (let i = 0; i < n; i++) v[i] = x[i]; l.n16 = n; } } else l.n16 = 0; };
+  gl.uniform2f = function (l, a, b) { if (!l) return; if (l.arr16 || l.prog16 !== prog) return o.uniform2f(l, a, b); const v = vec(l); if (l.n16 === 2 && v[0] === a && v[1] === b) { N.dropped++; return; } o.uniform2f(l, a, b); v[0] = a; v[1] = b; l.n16 = 2; };
+  gl.uniform3f = function (l, a, b, c) { if (!l) return; if (l.arr16 || l.prog16 !== prog) return o.uniform3f(l, a, b, c); const v = vec(l); if (l.n16 === 3 && v[0] === a && v[1] === b && v[2] === c) { N.dropped++; return; } o.uniform3f(l, a, b, c); v[0] = a; v[1] = b; v[2] = c; l.n16 = 3; };
+  gl.uniform4f = function (l, a, b, c, d) { if (!l) return; if (l.arr16 || l.prog16 !== prog) return o.uniform4f(l, a, b, c, d); const v = vec(l); if (l.n16 === 4 && v[0] === a && v[1] === b && v[2] === c && v[3] === d) { N.dropped++; return; } o.uniform4f(l, a, b, c, d); v[0] = a; v[1] = b; v[2] = c; v[3] = d; l.n16 = 4; };
+  const many = (f, n) => function (l, x) { if (!l) return; if (l.prog16 !== prog || l.arr16 || !x || x.length !== n) { f(l, x); if (l.prog16 === prog) l.n16 = 0; return; }
+    if (n === 1) { if (l.n16 === 1 && l.x16 === x[0]) { N.dropped++; return; } f(l, x); l.n16 = 1; l.x16 = x[0]; return; }
+    const v = vec(l); if (l.n16 === n) { let i = 0; while (i < n && v[i] === x[i]) i++; if (i === n) { N.dropped++; return; } } f(l, x); for (let i = 0; i < n; i++) v[i] = x[i]; l.n16 = n; };
   gl.uniform1fv = many(o.uniform1fv, 1); gl.uniform2fv = many(o.uniform2fv, 2); gl.uniform3fv = many(o.uniform3fv, 3); gl.uniform4fv = many(o.uniform4fv, 4); gl.uniform1iv = many(o.uniform1iv, 1);
-  for (const n of ['uniform2i', 'uniform3i', 'uniform4i', 'uniform2iv', 'uniform3iv', 'uniform4iv', 'uniformMatrix2fv', 'uniformMatrix3fv', 'uniformMatrix4fv']) { const f = o[n]; gl[n] = function (l) { if (!l) return; if (l.prog16 === prog) l.n16 = 0; f.apply(null, arguments); }; }
+  for (const n of ['uniform2i', 'uniform3i', 'uniform4i', 'uniform2iv', 'uniform3iv', 'uniform4iv', 'uniformMatrix2fv', 'uniformMatrix3fv']) { const f = o[n]; gl[n] = function (l) { if (!l) return; if (l.prog16 === prog) l.n16 = 0; f.apply(null, arguments); }; }
+  gl.uniformMatrix4fv = function (l, t, x) { if (!l) return; if (l.arr16 || l.prog16 !== prog || t || !x || x.length !== 16) { if (l.prog16 === prog) l.n16 = 0; return o.uniformMatrix4fv(l, t, x); }
+    const v = l.m16 || (l.m16 = new Float64Array(16)); if (l.n16 === 16) { let i = 0; while (i < 16 && v[i] === x[i]) i++; if (i === 16) { N.dropped++; return; } } o.uniformMatrix4fv(l, t, x); for (let i = 0; i < 16; i++) v[i] = x[i]; l.n16 = 16; };
   gl.getUniform = function (p, l) {
     if (!l) return o.getUniform(p, l);
     /* the first question tells what kind of thing it is (a yes/no comes back as true or false) */
-    if (l.gone16 || l.arr16 || !l.n16 || !l.kind16) { N.asked++; const v = o.getUniform(p, l); if (!l.gone16 && !l.arr16) { l.kind16 = typeof v; if (!l.n16 && v !== null) { if (typeof v !== 'object') { l.n16 = 1; l.x16 = +v; } else if (v instanceof Float32Array && v.length >= 2 && v.length <= 4 && l.kind16 === 'object') { l.v16 = Float32Array.from([v[0], v[1], v[2] || 0, v[3] || 0]); l.n16 = v.length; } } } return v; }
-    N.answered++; if (l.n16 === 1) return l.kind16 === 'boolean' ? !!l.x16 : l.x16; return l.v16.slice(0, l.n16);
+    if (l.gone16 || l.arr16 || !l.n16 || l.n16 === 16 || !l.kind16) { N.asked++; const v = o.getUniform(p, l); if (!l.gone16 && !l.arr16) { l.kind16 = typeof v; if (!l.n16 && v !== null) { if (typeof v !== 'object') { l.n16 = 1; l.x16 = +v; } else if (v instanceof Float32Array && v.length >= 2 && v.length <= 4 && l.kind16 === 'object') { l.v16 = Float64Array.from([v[0], v[1], v[2] || 0, v[3] || 0]); l.n16 = v.length; } } } return v; }
+    N.answered++; if (l.n16 === 1) return l.kind16 === 'boolean' ? !!l.x16 : l.x16; return Float32Array.from(l.v16.subarray(0, l.n16));
   };
+  /* where the points of a mesh lie: a place among the attributes keeps its buffer, kind and step until it is told another, whatever program is in use (28 Dec 2026). A buffer that is deleted leaves the places that read from it */
+  const most = P(G.MAX_VERTEX_ATTRIBS) || 16, pb = new Array(most).fill(null), pn = new Float64Array(most * 5), on = new Int8Array(most).fill(-1), dv = new Int32Array(most).fill(0), ptr = raw('vertexAttribPointer'), en = raw('enableVertexAttribArray'), di = raw('disableVertexAttribArray');
+  gl.vertexAttribPointer = function (i, n, t, z, s, f) { if (!(i >= 0 && i < most) || !ab) return ptr(i, n, t, z, s, f); const k = i * 5; z = z ? 1 : 0;
+    if (pb[i] === ab && pn[k] === n && pn[k + 1] === t && pn[k + 2] === z && pn[k + 3] === s && pn[k + 4] === f) { N.dropped++; return; } ptr(i, n, t, !!z, s, f); pb[i] = ab; pn[k] = n; pn[k + 1] = t; pn[k + 2] = z; pn[k + 3] = s; pn[k + 4] = f; };
+  gl.enableVertexAttribArray = function (i) { if (on[i] === 1) { N.dropped++; return; } en(i); if (i >= 0 && i < most) on[i] = 1; };
+  gl.disableVertexAttribArray = function (i) { if (on[i] === 0) { N.dropped++; return; } di(i); if (i >= 0 && i < most) on[i] = 0; };
+  { const del = gl.deleteBuffer; gl.deleteBuffer = function (x) { del(x); if (x) for (let i = 0; i < most; i++) if (pb[i] === x) pb[i] = null; }; }
+  { const ext0 = raw('getExtension'), had = new Map(); gl.getExtension = function (n) { let x = had.get(n); if (x) return x; x = ext0(n); if (x) { had.set(n, x);
+      if (typeof x.vertexAttribDivisorANGLE === 'function') { const d0 = x.vertexAttribDivisorANGLE.bind(x); x.vertexAttribDivisorANGLE = function (i, d) { if (i >= 0 && i < most) { if (dv[i] === d) { N.dropped++; return; } dv[i] = d; } d0(i, d); }; } } return x; }; }
   return gl;
 } };
 /* ===================== [GL MEMORY v1.16] END ===================== */
