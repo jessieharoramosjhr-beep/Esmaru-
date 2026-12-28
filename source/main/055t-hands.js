@@ -353,6 +353,21 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     for (let i = 0; i < 140; i++) { x += sd[0] * st; y += sd[1] * st; z += sd[2] * st; if (y >= SY || y < 0) return 1; const ix = Math.floor(x), iy = Math.floor(y), iz = Math.floor(z);
       if (ix < 0 || iz < 0 || ix >= SX || iz >= SZ) return 1; if (iy > topAny[ix + iz * SX]) continue; const b = world[IDX(ix, iy, iz)]; if (b && B[b] && B[b].opq) return 0; }
     return 1; }
+  /* How much of the day reaches the hands and what they hold, 0 to 1. Until 28 Dec 2026 it was asked of the one column of ground she stands on: all of it, .62 under leaves, nothing at all under anything
+     solid. One branch overhead, and hand and pole went black beside bark and grass that stood in bright shade; one step on, and they were light again (Jessie, 24 Dec: "for some reason, the hands are like
+     black"). Now it is the open sky over the place, as the ground beside her has it (055zzzzzy), taken between four squares so that it changes as she walks and never jumps. A roof of rock or a house takes it
+     away by how much of the ground round her it covers, trees apart; and in a round room it is what the door lets in, as for whoever stands in there (055zzzzzzh) */
+  const RX = [0, 2, -2, 0, 0, 3, -3, 3, -3], RZ = [0, 0, 0, 2, -2, 3, -3, -3, 3], SKY = { f: 1, amb: 1, x: 1e9, y: 0, z: 0, ver: -1, roof: 0, at: 0 };
+  H.sky = function () {
+    const S0 = SKY, x = P.x, y = P.y, z = P.z, now = performance.now(); if (S0.ver === worldVer && Math.abs(S0.x - x) + Math.abs(S0.z - z) + Math.abs(S0.y - y) < .02 && now - S0.at < 250 && now >= S0.at) return S0;
+    S0.x = x; S0.y = y; S0.z = z; S0.ver = worldVer; S0.at = now; S0.f = S0.amb = 1; let r = 0; const fx = Math.floor(x), fz = Math.floor(z), e = y + 1.6;
+    for (let k = 0; k < 9; k++) { const u = cl(fx + RX[k], 0, SX - 1), v = cl(fz + RZ[k], 0, SZ - 1), t = topOpq[u + v * SX]; if (t > e && !treeTrunkCells.has(IDX(u, t, v))) r += k ? .075 : .4; } S0.roof = r;
+    let o = 1; const T = typeof TLIGHT16 !== 'undefined' && TLIGHT16.M.on && TLIGHT16.M.made ? TLIGHT16.M.FAR : null;
+    if (T) { const gx = cl(x - .5, 0, SX - 1.001), gz = cl(z - .5, 0, SZ - 1.001), a = Math.floor(gx), b = Math.floor(gz), p = gx - a, q = gz - b, i = (a + b * SX) * 4, j = i + SX * 4; o = ((T[i + 2] * (1 - p) + T[i + 6] * p) * (1 - q) + (T[j + 2] * (1 - p) + T[j + 6] * p) * q) / 255; const g = T[i + 3] / 255 * SY; o += (1 - o) * cl((y - g - 1.4) * .13, 0, 1); }
+    else if (fx >= 0 && fz >= 0 && fx < SX && fz < SZ && e <= topAny[fx + fz * SX]) o = .62;
+    S0.f = o * (1 - r); if (r > .5) { const R = HH.rooms16, k = R && R.within ? R.within(x, y, z) : 1; if (k < .995) S0.f = S0.amb = k; }
+    return S0; };
+  HH.handSky16 = () => H.sky();   /* for the pole, the axe, the torch: 007 */
   function frameLight(vb) {
     const A = H.args || [], sk = A[1] || { sc: [.6, .7, .9], lvl: 1 }, amb = A[2] ?? .3;
     const sun = H.sunOv ? H.sunOv : (typeof LOOK831 !== 'undefined' && LOOK831.sun) ? LOOK831.sun : (() => { const d = sunDir(); return [d[0], d[1], d[2], 1]; })();
@@ -361,12 +376,12 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     const hw = [org[0] + Fw[0] * .5 - U[0] * .2 + R[0] * .14, org[1] + Fw[1] * .5 - U[1] * .2 + R[1] * .14, org[2] + Fw[2] * .5 - U[2] * .2 + R[2] * .14];
     let vis = 1; try { vis = sunVis(hw[0], hw[1], hw[2], sd); if (typeof shadeAt === 'function' && sd[1] > .1) vis *= clamp01((shadeAt(hw[0], hw[2]) - .15) / .85); } catch (_) {}
     const dt = Math.min(.2, Math.max(0, now - (H.visT || now))); H.visT = now; H.vis += (vis - H.vis) * (1 - Math.exp(-dt / .09));
-    let sunF = 1, bl = 0, bd = [0, 1, 0]; try { sunF = sunFrac(Math.floor(P.x), Math.floor(P.y + 1.6), Math.floor(P.z)); const bx = Math.floor(P.x), by = Math.floor(P.y + 1), bz = Math.floor(P.z), bA = (x, y, z) => blight[IDX(clamp(x, 0, SX - 1), clamp(y, 0, SY - 1), clamp(z, 0, SZ - 1))];
+    let sunF = 1, dim = 1, bl = 0, bd = [0, 1, 0]; try { const s = H.sky(); sunF = s.f; dim = s.amb; const bx = Math.floor(P.x), by = Math.floor(P.y + 1), bz = Math.floor(P.z), bA = (x, y, z) => blight[IDX(clamp(x, 0, SX - 1), clamp(y, 0, SY - 1), clamp(z, 0, SZ - 1))];
       bl = bA(bx, by, bz) / 10; const g = [bA(bx + 1, by, bz) - bA(bx - 1, by, bz), bA(bx, by + 1, bz) - bA(bx, by - 1, bz) + .3, bA(bx, by, bz + 1) - bA(bx, by, bz - 1)]; bd = nrm(g); } catch (_) {}
     /* firelight as the world has it (falling off with the square of the light level), from the side the fire is on; in full daylight it is lost under the sun */
     const day = clamp01(sk.lvl * sunF), blE = bl * bl * 1.25 * (1 - .82 * day * day);
     if (A.sw119) sunF = Math.min(sunF, .55);
-    const E = [Math.max(sk.sc[0] * sk.lvl * sunF, .8 * amb), Math.max(sk.sc[1] * sk.lvl * sunF, .88 * amb), Math.max(sk.sc[2] * sk.lvl * sunF, amb)];
+    const E = [Math.max(sk.sc[0] * sk.lvl * sunF, .8 * amb * dim), Math.max(sk.sc[1] * sk.lvl * sunF, .88 * amb * dim), Math.max(sk.sc[2] * sk.lvl * sunF, amb * dim)];
     const sc = sd[1] > .02 ? sunCol(sd[1]) : [.6, .72, 1], k = str * H.vis * .66, kS = .36 + .14 * (1 - H.vis * Math.min(1, str)); /* a hard sun and a weaker sky, as outdoors; open shade gets the whole sky */
     return { sunV: [dot(sd, R), dot(sd, U), dot(sd, Fw)], up: [R[1], U[1], Fw[1]], sunC: [E[0] * k * sc[0], E[1] * k * sc[1], E[2] * k * sc[2]],
       sky: [E[0] * kS * .9, E[1] * kS * .98, E[2] * kS * 1.1], gnd: [E[0] * .15 * 1.04, E[1] * .15 * 1.0, E[2] * .15 * .8], bl: [blE, blE * .74, blE * .44], blV: [dot(bd, R), dot(bd, U), dot(bd, Fw)], org };
@@ -695,8 +710,8 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     const cargo = ACT.cur?.unloading18;
     if (!cargo && !H.act && !mining) return;
     gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(progE.p); enableAttrs(progE.a.aPos, progE.a.aNor); gl.bindBuffer(gl.ARRAY_BUFFER, cubeBuf); gl.vertexAttribPointer(progE.a.aPos, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribPointer(progE.a.aNor, 3, gl.FLOAT, false, 24, 12);
-    gl.uniformMatrix4fv(progE.u.uVP, false, mVP); gl.uniform3f(progE.u.uCam, camEx, camEy, camEz); gl.uniform3fv(progE.u.uSkyCol, sk.sc); gl.uniform1f(progE.u.uSkyLevel, sk.lvl); gl.uniform1f(progE.u.uAmb, amb);
-    try { gl.uniform1f(progE.u.uSunF, sunFrac(Math.floor(P.x), Math.floor(P.y + 1.6), Math.floor(P.z))); gl.uniform1f(progE.u.uBL, blight[IDX(clamp(Math.floor(P.x), 0, SX - 1), clamp(Math.floor(P.y + 1), 0, SY - 1), clamp(Math.floor(P.z), 0, SZ - 1))] / 10); } catch (_) {}
+    gl.uniformMatrix4fv(progE.u.uVP, false, mVP); gl.uniform3f(progE.u.uCam, camEx, camEy, camEz); gl.uniform3fv(progE.u.uSkyCol, sk.sc); gl.uniform1f(progE.u.uSkyLevel, sk.lvl); gl.uniform1f(progE.u.uAmb, amb * H.sky().amb);
+    try { gl.uniform1f(progE.u.uSunF, H.sky().f); gl.uniform1f(progE.u.uBL, blight[IDX(clamp(Math.floor(P.x), 0, SX - 1), clamp(Math.floor(P.y + 1), 0, SY - 1), clamp(Math.floor(P.z), 0, SZ - 1))] / 10); } catch (_) {}
     setFogU(progE, 200, 400, fogCol);
     const skin = skinCol(playerDNA()), sleeve = [.42, .32, .22], cuff = [.3, .22, .15], bob = Math.sin(P.bob || 0) * .01; let p, r, k, el = [.1, -.22, -.22], key;
     if (cargo || (H.act && H.act.k === 'reach')) {
