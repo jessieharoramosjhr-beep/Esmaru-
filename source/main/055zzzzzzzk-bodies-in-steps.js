@@ -19,7 +19,7 @@
    ===================================================================================================================== */
 HH.bodySteps16 = (() => {
   const STOP = { stop: 'body16' }, now = () => performance.now(), keys = o => Object.assign({}, o);
-  const api = { on: !/[?&]bodysteps=0/.test(location.search), ms: 5, jobs: 0, slices: 0, worst: 0, worstAt: '', dropped: 0, err: null, log: null };
+  const api = { on: !/[?&]bodysteps=0/.test(location.search), ms: 5, jobs: 0, slices: 0, worst: 0, worstAt: '', dropped: 0, lost: 0, err: null, log: null };
   const wipe = (o, s) => { for (const k in o) if (!(k in s)) delete o[k]; Object.assign(o, s); };
   const state = () => ({ h: keys(HMH), b: keys(HMB), r: keys(HHEAD), k: HH.bodyKeep.map(q => q[0]()), s: MH.scalp ? MH.scalp.slice() : null, y: MH.hlY });
   const put = s => { wipe(HMH, s.h); wipe(HMB, s.b); wipe(HHEAD, s.r); HH.bodyKeep.forEach((q, i) => q[1](s.k[i])); if (s.s) MH.scalp.set(s.s); MH.hlY = s.y; };   /* where the hair grows on this head (011) */
@@ -63,7 +63,7 @@ HH.bodySteps16 = (() => {
   };
   api.job = job;
   /* ---------- who waits for one ---------- */
-  const phone = () => S.phone1202 === true, C = HU.cache, PLAIN = .48, front = [], back = [], rest = new Map(); let one = null, looked = 0, seen = null;
+  const phone = () => S.phone1202 === true, C = HU.cache, PLAIN = .48, front = [], back = [], rest = new Map(); let one = null, looked = 0, seen = null, handing = false;
   const idle = () => !api.on || !running || inMenu || HU.singleActorDetail > 0 || CAS.on || (typeof CHARLAB !== 'undefined' && CHARLAB.on) || !!(HH.warm16 && HH.warm16.busy);
   const has = (l, dn, age, ok, eff) => { const b = HU.res; HU.res = l; try { return C.has(huKey(dn, age, ok, eff)); } finally { HU.res = b; } };
   const played = dn => { try { return !!FAM.dna && FAM.dna.uid === dn.uid; } catch (_) { return true; } };
@@ -85,7 +85,7 @@ HH.bodySteps16 = (() => {
   /* asked while somebody is drawn. 0: nothing is missing, or it has to be made now. More: how finely they are drawn until the wanted body is ready. -1: not in this picture; their turn comes in a few.
      how: 'measures' and 'body' come from 055zzzzzzx, which knows whether a model covers them in this very picture. Whoever turns out to be seen after all and has no body at all gets the plain one at once: better than a hole */
   api.instead = (dn, age, ok, eff, l, must, how) => {
-    if (idle() || played(dn)) return 0; const m = how !== 'body' && model(dn, age) && (!!how || far(seen) < reach()); if (m && phone() && l > .9) l = .9;
+    if (handing || idle() || played(dn)) return 0; const m = how !== 'body' && model(dn, age) && (!!how || far(seen) < reach()); if (m && phone() && l > .9) l = .9;
     if (has(l, dn, age, ok, eff) || m && !how && measured(dn, age, ok, eff)) return 0; let o = other(l, dn, age, ok, eff); if (o >= l && o < l * 1.7) return o;   /* as good as the one asked for */
     if (!o && how === 'body' && l > PLAIN) o = PLAIN; if (!o && must) return 0; ask(front, dn, age, ok, eff, l, null, m ? { measures: true } : null); return o || -1;
   };
@@ -108,8 +108,8 @@ HH.bodySteps16 = (() => {
     if (rest.size > 300) rest.clear(); if (!b) return; rest.set(b.e, t + 1500); ask(back, b.dn, b.age, b.ok, b.eff, b.need > 1 && phone() ? .9 : PLAIN, b.e, b.need > 1 ? { measures: true } : null);
   }
   function hand(w) {   /* into the list, by the way every body goes */
-    const J = w.J, ab = gl.getParameter(gl.ARRAY_BUFFER_BINDING), was = HU.res, o = HU.singleActorDetail; J.js = JSON.stringify(J.src.out[J.ok]); READY.push(J); HU.res = w.l; if (phone()) HU.singleActorDetail = w.l;
-    try { if (w.measures && HH.unseen16) HH.unseen16.measure(w.dn, w.age, w.ok, w.eff); else meshFor(w.dn, w.age, w.ok, w.eff); } finally { HU.res = was; HU.singleActorDetail = o; READY.length = 0; gl.bindBuffer(gl.ARRAY_BUFFER, ab); }
+    const J = w.J, ab = gl.getParameter(gl.ARRAY_BUFFER_BINDING), was = HU.res, o = HU.singleActorDetail; J.js = JSON.stringify(J.src.out[J.ok]); READY.push(J); HU.res = w.l; if (phone()) HU.singleActorDetail = w.l; handing = true;   /* now the wanted one itself: with a plainer one there, 055zzzzzzx would ask again and take that, and the new one would be lost */
+    try { if (w.measures && HH.unseen16) HH.unseen16.measure(w.dn, w.age, w.ok, w.eff); else meshFor(w.dn, w.age, w.ok, w.eff); } finally { handing = false; HU.res = was; HU.singleActorDetail = o; if (READY.length) { READY.length = 0; api.lost++; } gl.bindBuffer(gl.ARRAY_BUFFER, ab); }
     api.jobs++;
   }
   HH.on('render:before', function () {
@@ -121,6 +121,6 @@ HH.bodySteps16 = (() => {
     try { if (!w.J) { if (has(w.l, w.dn, w.age, w.ok, w.eff) && !w.measures) { one = null; return; } w.J = job(w.dn, w.age, w.ok, w.eff, w.l); }
       if (w.J.made) { one = null; hand(w); } else w.J.step(t + api.ms * (w.front ? 1 + Math.min(3, front.length) : 1)); } catch (x) { api.err = String(x && x.stack || x).slice(0, 300); one = null; }
   }, { id: 'render@bodysteps16', owner: 'claudeA', order: 9, stage: 'render#light116' });
-  api.state = () => ({ on: api.on, jobs: api.jobs, slices: api.slices, worst: +api.worst.toFixed(1), worstAt: api.worstAt, dropped: api.dropped, front: front.length, back: back.length, now: one && [one.dn.uid, one.l, one.J && one.J.n], err: api.err });
+  api.state = () => ({ on: api.on, jobs: api.jobs, slices: api.slices, worst: +api.worst.toFixed(1), worstAt: api.worstAt, dropped: api.dropped, lost: api.lost, front: front.length, back: back.length, now: one && [one.dn.uid, one.l, one.J && one.J.n], err: api.err });
   return api;
 })();

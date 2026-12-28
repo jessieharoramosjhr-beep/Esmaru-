@@ -49,6 +49,9 @@ if (require.main === module) require('./wild-arrivals.cjs').then(async ({ page, 
     const folk = () => ents.filter(e => e && e.v && !e.dead && !e.hidden && e.type === 'villager'), uid = F('e=>dnaOf(e).uid'), inView = F('e=>frusSphere(e.x,e.y+.9,e.z,.5)');
     const look = (x, z, ax, az) => { P.x = x; P.z = z; P.y = gy(x, z) + 1.02; P.vx = P.vy = P.vz = 0; P.yaw = Math.atan2(-(ax - x), -(az - z)); P.pitch = -.04; P.hp = god; };
     const watch = async (n, each) => { const first = new Map(), had = new Map(), gone = [], w0 = W.whole.length, worst0 = B.worst; B.worst = 0; let at = 0; await frames(n, i => { W.frame++; at = i; for (const e of folk()) { const d = Math.hypot(e.x - P.x, e.z - P.z), u = uid(e), here = W.seen.get(u) === W.frame - 1; if (d > 40 || !inView(e)) { had.delete(u); continue; } if (here) { if (!first.has(u)) first.set(u, [i, +d.toFixed(1)]); had.set(u, i); } else if (had.has(u) && i - had.get(u) > 1) { gone.push([e.v.name, i, +d.toFixed(1)]); had.delete(u); } } return each && each(i); }); const r = { pictures: at + 1, first: [...first.values()], gone, whole: W.whole.slice(w0), slice: +B.worst.toFixed(1), at: B.worstAt }; B.worst = Math.max(worst0, B.worst); return r; };
+    /* who was asked for and not drawn in a picture because nothing of theirs was ready: how many pictures long, and how far off they were */
+    const wait = new Map(), in0 = B.instead; B.instead = function (dn) { const r = in0.apply(this, arguments); if (r === -1) { const w = wait.get(dn.uid) || [0, 0, 99]; if (w[1] !== W.frame) { w[1] = W.frame; w[0]++; } const e = folk().find(e => uid(e) === dn.uid); if (e) w[2] = Math.min(w[2], +Math.hypot(e.x - P.x, e.z - P.z).toFixed(1)); wait.set(dn.uid, w); } return r; };
+    const waits = () => { const l = [...wait.values()].map(w => [w[0], w[2]]).sort((a, b) => b[0] - a[0]); wait.clear(); return l; };
     try {
       /* the most people within twelve metres of one another */
       const L = folk(); let mid = null, most = 0; for (const e of L) { const n = L.filter(o => Math.hypot(o.x - e.x, o.z - e.z) < 12).length; if (n > most) { most = n; mid = e; } } out.near = most; out.at = mid.v.name; for (const e of L) if (e._lod !== undefined) e._lod = e._lod;
@@ -56,25 +59,26 @@ if (require.main === module) require('./wild-arrivals.cjs').then(async ({ page, 
       const on = (d, x = Math.sin(dir), z = Math.cos(dir)) => look(mid.x + x * d, mid.z + z * d, mid.x, mid.z);
       blind(true); B.jobs = 0;
       /* 1: walking up from sixty metres */
-      forget(); if (HH_('HH.unseen16')) {} on(60); await frames(3); let d = 58; out.walk = await watch(520, i => { d -= 3.5 / 30; on(d); return d < 5; }); out.walk.jobs = B.jobs; blind(false); on(6); await frames(2); out.pic_walk = shot(); blind(true);
+      forget(); if (HH_('HH.unseen16')) {} on(60); await frames(3); let d = 58; out.walk = await watch(520, i => { d -= 3.5 / 30; on(d); return d < 5; }); out.walk.jobs = B.jobs; out.walk.waits = waits(); blind(false); on(6); await frames(2); out.pic_walk = shot(); blind(true);
       /* 2: all at once among them, as after a cut */
-      forget(); W.seen.clear(); on(9); const w = await watch(150, () => { on(9); return false; }); out.cut = w; blind(false); out.pic_cut = shot(); blind(true);
+      forget(); W.seen.clear(); on(9); const w = await watch(150, () => { on(9); return false; }); w.waits = waits(); w.lods = folk().filter(e => inView(e) && Math.hypot(e.x - P.x, e.z - P.z) < 14).map(e => [e.v.name, F('e=>{const d=dnaOf(e),k=d.uid+":";return [...HU.cache.keys()].filter(q=>q.startsWith(k)).map(q=>+q.split(":")[6])}')(e)]); out.cut = w; blind(false); out.pic_cut = shot(); blind(true);
       /* 3: another set of clothes: _v goes up */
       { const e = L.filter(e => inView(e) && Math.hypot(e.x - P.x, e.z - P.z) < 20)[0]; if (e) { const dn = F('e=>dnaOf(e)')(e); dn._v = (dn._v || 0) + 1; W.frame++; out.dress = await watch(60, () => { on(9); return false; }); out.dress.who = e.v.name; out.dress.there = W.seen.get(dn.uid) === W.frame - 1 || W.seen.get(dn.uid) === W.frame; } }
       /* 4: at once where it has to be */
       { const e = L[0], dn = Object.assign({}, F('e=>dnaOf(e)')(e), { _v: 99001 }), m = F('(dn)=>{const o=HU.singleActorDetail;HU.singleActorDetail=1.3;try{return meshFor(dn,30,"everyday",null)}finally{HU.singleActorDetail=o}}')(dn); out.whole = !!(m && m.n > 100); }
       out.state = B.state();
-    } catch (e) { out.threw = String(e && e.stack || e).slice(0, 500); } finally { blind(false); [P.x, P.y, P.z, P.yaw, P.pitch] = keep; performance.now = pn; window.requestAnimationFrame = raf; for (const f of q) raf(f); }
+    } catch (e) { out.threw = String(e && e.stack || e).slice(0, 500); } finally { B.instead = in0; blind(false); [P.x, P.y, P.z, P.yaw, P.pitch] = keep; performance.now = pn; window.requestAnimationFrame = raf; for (const f of q) raf(f); }
     function HH_(x) { try { return F(x); } catch (_) { return null; } }
     return out; });
   for (const k of Object.keys(r)) if (k.startsWith('pic_')) { fs.writeFileSync(path.join(QA, k.slice(4) + '.jpg'), Buffer.from(r[k].split(',')[1], 'base64')); delete r[k]; }
   console.log('    ', JSON.stringify(r).slice(0, 3000)); if (r.threw) ok(false, r.threw);
   else {
-    const late = r.walk.first.filter(([i, d]) => i > 20 && d < 20);
+    const people = Math.max(r.walk.first.length, 1);
     ok(r.walk.first.length >= 3 && !r.walk.whole.length, 'walking up to ' + r.walk.first.length + ' people no picture made a whole body (' + JSON.stringify(r.walk.whole.slice(0, 4)) + '); the longest slice ' + r.walk.slice + ' ms (' + r.walk.at + ')');
-    ok(!late.length, 'each of them was there twenty metres off or farther, or came round a corner: ' + JSON.stringify(r.walk.first.slice(0, 14)));
+    ok(!r.walk.waits.some(w => w[1] < 20 && w[0] > 3), 'nobody nearer than twenty metres had to be waited for (pictures, metres): ' + JSON.stringify(r.walk.waits.slice(0, 8)) + '; first seen (picture, metres): ' + JSON.stringify(r.walk.first.slice(0, 14)));
+    ok(r.walk.jobs <= people * 8 && !r.state.lost, r.walk.jobs + ' bodies made for ' + people + ' people on the way, none made and lost (' + r.state.lost + ')');
     ok(r.cut.first.length >= 3 && !r.cut.whole.length, 'all at once among ' + r.cut.first.length + ' of them no picture made a whole body ' + JSON.stringify(r.cut.whole.slice(0, 4)) + '; the longest slice ' + r.cut.slice + ' ms');
-    ok(Math.max(...r.cut.first.map(f => f[0])) <= 75, 'the last of them was there after ' + Math.max(...r.cut.first.map(f => f[0])) + ' pictures: ' + JSON.stringify(r.cut.first));
+    ok(r.cut.waits.every(w => w[0] <= 75), 'all at once: the last of them was there after ' + ((r.cut.waits[0] || [0])[0]) + ' pictures: ' + JSON.stringify(r.cut.waits.slice(0, 8)) + '; bodies there in the end ' + JSON.stringify(r.cut.lods));
     ok(!r.walk.gone.length && !r.cut.gone.length, 'nobody who was there went away ' + JSON.stringify(r.walk.gone.concat(r.cut.gone).slice(0, 6)));
     ok(!r.dress || r.dress.there && !r.dress.whole.length, 'other clothes: there again, never made in one go ' + JSON.stringify(r.dress && [r.dress.who, r.dress.gone, r.dress.whole]));
     ok(r.whole, 'where one body has to be there at once it is'); ok(!r.state.err, 'nothing went wrong: ' + JSON.stringify(r.state));
