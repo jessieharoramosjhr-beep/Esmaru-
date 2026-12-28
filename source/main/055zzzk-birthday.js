@@ -188,7 +188,7 @@ HH.birthday16=(()=>{
   }
   function start(island,wrap,story,done){
     const centre=clearing(island.site.start),{x,y,z}=centre;
-    const memory=HH.ralenaMemory.create(island);
+    const memory=HH.ralenaMemory.create(island);memory.meet();
     // The shot owns translation. Keep its look offset separate from Lisuna's seat.
     const gaze={pan:0,pitch:0,idle:0,lean:0,headOnly:true};
     const guest=[

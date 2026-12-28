@@ -77,7 +77,7 @@ with open(joined, 'w', encoding='utf-8', newline='') as out:
 t = D / '.build.tmp'
 try:
     subprocess.run([e, str(joined), '--minify-whitespace', '--legal-comments=none', '--charset=utf8',
-                    '--log-level=error',
+                    '--log-level=error', '--log-override:assign-to-constant=error',   # it would throw in play, where a guard then quietly switches a whole module off (28 Dec 2026)
                     '--banner:js=/* Esmaru 1.10 · Neighbours and Common Ground. Names preserved. */',
                     '--outfile=' + str(t)], check=True)
 finally:

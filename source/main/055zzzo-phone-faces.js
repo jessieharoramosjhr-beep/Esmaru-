@@ -20,11 +20,17 @@
   'use strict';
   const CLOSE = 1.3, MID = .9, FAR = .48, CLOSE_MAX = 6;
   const on = () => S.phone1202 === true;
-  const api = HH.phoneFaces16 = { CLOSE, MID, FAR, CLOSE_MAX, close: 420, mid: 80, only: 0, waiting: 0, made: 0, ms: 0, worst: 0, err: null };
+  const api = HH.phoneFaces16 = { CLOSE, MID, FAR, CLOSE_MAX, close: 700, mid: 80, only: 0, waiting: 0, made: 0, ms: 0, worst: 0, err: null };
   let n = 0, px = 0, casting = false;
   /* picture points to a metre at that distance, for the sharpest picture this screen can have, so that the changing sharpness (055zzc) never changes who is made how. A long lens counts like coming closer */
-  const size = (x, y, z) => { const f = Math.hypot(mVP[1], mVP[5], mVP[9]) || 1.4, d = Math.hypot(x - camEx, y + 1 - camEy, z - camEz); return innerHeight * Math.min(window.devicePixelRatio || 1, 1.5) * .5 * f / Math.max(.3, d); };
+  let tall = 0, tallAt = -1e9; const height = () => { const t = performance.now(); if (t - tallAt > 1000) { tallAt = t; tall = innerHeight * Math.min(window.devicePixelRatio || 1, 1.5) * .5; } return tall; };   /* asked once a second: the browser lays the whole page out anew to answer (half a thousandth of a second a picture) */
+  const size = (x, y, z) => { const f = Math.hypot(mVP[1], mVP[5], mVP[9]) || 1.4, d = Math.hypot(x - camEx, y + 1 - camEy, z - camEz); return height() * f / Math.max(.3, d); };
   const wants = p => p > api.close ? CLOSE : p > api.mid ? MID : FAR;
+  /* is their head or chest in the picture? Somebody beside or behind the lens is not made finer, however near they stand */
+  const inView = (x, y, z) => { const h = y + 1.2, w = mVP[3] * x + mVP[7] * h + mVP[11] * z + mVP[15]; if (w < .1) return false; const q = w * 1.1 + .7; return Math.abs(mVP[0] * x + mVP[4] * h + mVP[8] * z + mVP[12]) < q && Math.abs(mVP[1] * x + mVP[5] * h + mVP[9] * z + mVP[13]) < q + .8; };
+  /* and only once they have stayed there: the finest body is 8 MB and the longest wait of all (a fifth of a second to half a second), too much for somebody who walks past the lens */
+  let by = null, byAt = 0;
+  const seenAs = (dn, x, y, z) => { const p = size(x, y, z); if (p <= api.close) { if (by === dn) by = null; return p; } if (!inView(x, y, z)) return api.close; const t = performance.now(); if (by !== dn) { by = dn; byAt = t; } return t - byAt > 700 ? p : api.close; };
   function has(l, dn, age, ok, eff) { const b = HU.res; HU.res = l; try { return HU.cache.has(huKey(dn, age, ok, eff)); } finally { HU.res = b; } }
   /* ---------- people in play: 007, 010 and the others ask huPick, then draw with what it says ---------- */
   let seen = null;
@@ -33,7 +39,7 @@
   const pick0 = huPick;
   huPick = function (dn, age, ok, eff, tier) {
     if (!on() || tier !== 0 && tier !== 3 || HU.singleActorDetail > 0) return pick0.apply(this, arguments);
-    let want = seen ? wants(size(seen.x, seen.y, seen.z)) : MID; if (want === FAR) want = MID;   /* inside 7 m a face is a face */
+    let want = seen ? wants(seenAs(dn, seen.x, seen.y, seen.z)) : MID; if (want === FAR) want = MID;   /* inside 7 m a face is a face */
     if (want === CLOSE && n >= CLOSE_MAX) want = MID;
     HU.skipE = false; n++;
     if (has(want, dn, age, ok, eff)) return want;
@@ -44,7 +50,7 @@
   };
   /* ---------- people in a scene ---------- */
   { const a0 = c117DrawActors; c117DrawActors = function () { const was = casting; casting = on(); try { return a0.apply(this, arguments); } finally { casting = was; } }; }
-  HH.on('drawHumanMesh:before', function (dn, age, ok, eff, x, y, z) { px = casting ? size(x, y, z) : 0; }, { id: 'drawHumanMesh@phonefaces16', owner: 'claudeB', order: 899996 });
+  HH.on('drawHumanMesh:before', function (dn, age, ok, eff, x, y, z) { px = casting ? seenAs(dn, x, y, z) : 0; }, { id: 'drawHumanMesh@phonefaces16', owner: 'claudeB', order: 899996 });
   function inScene(dn, age, ok, eff) {
     if (api.only) return api.only; const want = wants(px); if (has(want, dn, age, ok, eff)) return want;
     if (want < CLOSE && has(CLOSE, dn, age, ok, eff)) return CLOSE; if (want < MID && has(MID, dn, age, ok, eff)) return MID;
@@ -62,15 +68,16 @@
   const flush0 = flushHumans;
   flushHumans = function () { try { return flush0.apply(this, arguments); } finally { n = 0; } };
   /* ---------- people a scene is about to need ----------
-     One at a time, at least a second apart, in a picture in which nobody else is made and the lens has been still for a moment;
-     after five seconds of a lens that never rests, all the same. */
+     Behind the dark a scene opens with where that can be (WARM16, 055zzzzzzz). What is asked for later: one at a time, at least a
+     second apart, in a picture in which nobody else is made and the lens has been still for a moment; after five seconds of a lens
+     that never rests, all the same. */
   const Q = []; let last = 0, still = 0, ey = 0, ep = 0;
-  api.ahead = list => { if (on()) for (const q of list) if (q && q.dna) Q.push(q); api.waiting = Q.length; return Q.length; };
+  api.ahead = list => { for (const q of list) if (q && q.dna) Q.push(q); api.waiting = Q.length; return Q.length; };   /* on a computer too: there a scene draws everybody at 1.3 and made them all in its first picture */
   api.forget = () => { Q.length = api.waiting = 0; };
   api.next = () => {   /* true: one was made */
     while (Q.length) {
-      const q = Q.shift(), l = q.detail || MID; api.waiting = Q.length; if (q.when && !q.when()) continue; if (has(l, q.dna, q.age, q.ok || 'everyday', q.eff || null)) continue;
-      const t = performance.now(), ab = gl.getParameter(gl.ARRAY_BUFFER_BINDING), was = HU.res, one = HU.singleActorDetail; HU.res = l; HU.singleActorDetail = l;
+      const q = Q.shift(), l = q.detail || (on() || q.measures ? MID : CLOSE); api.waiting = Q.length; if (q.when && !q.when()) continue; if (has(l, q.dna, q.age, q.ok || 'everyday', q.eff || null)) continue;
+      const t = performance.now(), ab = gl.getParameter(gl.ARRAY_BUFFER_BINDING), was = HU.res, one = HU.singleActorDetail; HU.res = l; if (on()) HU.singleActorDetail = l;
       try { if (q.measures && HH.unseen16) HH.unseen16.measure(q.dna, q.age, q.ok || 'everyday', q.eff || null); else meshFor(q.dna, q.age, q.ok || 'everyday', q.eff || null); } catch (x) { api.err = String(x && x.message || x); }
       finally { HU.res = was; HU.singleActorDetail = one; gl.bindBuffer(gl.ARRAY_BUFFER, ab); }
       const ms = performance.now() - t; api.made++; api.ms += ms; api.worst = Math.max(api.worst, ms); return true;

@@ -42,6 +42,8 @@ HH.warm16 = (() => {
     /* and whoever is near is dressed: their clothes are cut to them here (GARB16), 1 to 4 seconds for a whole table. In play that took a few
        thousandths a picture, and until it was done the clothes they had before showed in patches on the new bodies (28 Dec) */
     { const n = dress(70); if (n) { W.dressed = Math.max(W.dressed || 0, n); line(dark, .5 + .5 * side / SIDES); return false; } }
+    /* and the people this scene is going to need later on, whom it has asked for already (055zzzo, ahead): the nine of Ralena's memory took ten small stops out of the supper */
+    { const A = HH.phoneFaces16; if (A && A.waiting && !W.stuck) { const w0 = A.waiting; do A.next(); while (A.waiting && performance.now() - now < 90); W.ahead = (W.ahead || 0) + w0 - A.waiting; W.stuck = A.waiting >= w0; line(dark, .5); return false; } }
     const m0 = made(); looking = true; try { HU.builds = 0; buildBudget(); render(); } catch (e) { W.err = String(e && e.message || e); } finally { looking = false; }
     const n = made() - m0, ms = performance.now() - now; W.shots++; W.made += n || 0; if (ms > W.long) W.long = Math.round(ms);
     quiet = n > 0 || dirtyChunks.size && side === SIDES - 1 ? 0 : quiet + 1; line(dark, .5 + .5 * (side + Math.min(1, ++tries / 6)) / SIDES);
