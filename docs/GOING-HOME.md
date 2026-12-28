@@ -20,7 +20,7 @@ for both, and begin, make a song to convey the emotion". The song is [LAST-LINE-
 | The wall of Himal | The neighbours stand in the gap. Lisuna’s arms start to shake. One of them moves | Hold A |
 | The stones | Fifteen. You carry up to three at a time and set them; the others carry too, and the last one is always yours | Stick, A |
 | Bury her here | Find level black sand above the tide, dig with your hands while it runs back in, lay her down (“Here. Hold on.”), and every stone is yours | A |
-| Asha | If she had her promise she comes at dusk with the water jar, wherever Aulinai lies, and puts it down | |
+| Asha | If she had her promise she comes at dusk with the water jar and a lit lamp, wherever Aulinai lies, and puts them down | |
 
 **Who speaks at the wall** comes from the last two days: Dara if Lisuna told her about her brother and said she had seen it; Asha if she was walked round the fold safely; Oren if Lisuna kept what he
 hides. If nobody has a reason, her mother walks past them all and kneels outside the wall: “Here, then. I’ll carry with you.”
@@ -32,6 +32,9 @@ already sang can say so: “I already did, Asha.”
 ## From the real world
 [S] = found in a source. [G] = our own step from it. The first two groups were read as search summaries; the pages themselves were not opened.
 
+- **The lamp Asha carries.** [G] *Aulin* is the Keilan word for a lamp, a kept light, and it is inside Aulinai's name. Their saying is *Aulin aa kei, talo nuveruu*: where there is a lamp,
+  a person comes home ([the dictionary](languages/keilan.md)). The song ends on "I'll bring the light". So Asha brings one, a clay cup of fat with a wick, and sets it down beside her. Nobody says anything about it.
+  Gap: no source was found that says how a home on these islands was lit ([VILLAGE-REALISM.md](VILLAGE-REALISM.md)).
 - **The jar Asha carries.** [S] The islanders made pots by hand, without a wheel, from coils of clay, and fired them in open fires with no kiln
   ([Gobierno de Canarias](https://www3.gobiernodecanarias.org/medusa/ecoescuela/recursosdigitales/2024/01/10/la-ceramica-canario-amazigh/)). [S] On Lanzarote: clay mixed with sand, coiled, hollowed
   and drawn up ([El menaje doméstico en Lanzarote](https://bk.memoriadelanzarote.com/media/docs/items/13C_El_menaje_doméstico_en_Lanzarote_durante_el_seiscientos.pdf)). [S] Direct fire colours a pot
