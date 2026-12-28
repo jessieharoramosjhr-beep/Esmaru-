@@ -87,7 +87,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   console.log('   nearest gatherable plant', JSON.stringify(plant));
   await page.waitForTimeout(800); await press(); await until(`CB.eagle>0`);
   s = await J(`{eagle:+CB.eagle.toFixed(1),plants:document.querySelectorAll('#eagleMarks span.plant').length}`);
-  ok(s.eagle > 8 && s.eagle <= 10, 'level II lasts 10 s (' + s.eagle + ')');
+  ok(await J('EAGLE1.LV[1].dur') === 16 && s.eagle > 11 && s.eagle <= 16, 'level II lasts 16 s (' + s.eagle + ' left)');   /* one Eye, 28 Dec 2026: 14, 16, 18, 20, 22 s */
   ok(!plant || s.plants >= 1, 'gatherable plants glow green (' + s.plants + ')');
   await page.screenshot({ path: path.join(OUT, '2-level-II-plants.png') });
   /* level III: tracking */
