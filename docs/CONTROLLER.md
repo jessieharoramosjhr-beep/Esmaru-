@@ -27,7 +27,7 @@ everything went").
 | D-pad right | mouth | Tap: Speak (rude). + X: kindly. Hold: whistle | Taunt; + X: calm it |
 | D-pad left | satchel | Tap: satchel. Hold: crafting | |
 | D-pad down | plans | Tap: Build Book. Hold: town and goals | |
-| View | | Tap: map. Hold: clean view | |
+| View | | Tap: map (in Lisuna's walks: the shots or her own eyes). Hold: clean view, which never hides speech, answers or the pause button. On a screen: tap with two fingers of one hand | |
 | Menu | | The hub (map, satchel, needs, Build Book, Town View, clear display, camera, save, guide) | |
 
 What we took from the research [G]: one meaning per button out of a fight and in it where possible (XAG 107), no chords

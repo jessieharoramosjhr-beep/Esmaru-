@@ -416,15 +416,18 @@ HH.enforce118 = { S: enf118S, zeal: enf118Zeal, daily: enf118Daily, form: enf118
 /* ===================== [CLEANVIEW v118] BEGIN ===================== */
 /* owner claudeB, 26 Nov 2026. Jessie: "I just can't see anything", so let the player clear the display. Her answers: on the controller,
    hold View toggles it (the body controls, 055zzz1; it began as a double-tap on D-pad right); the clean screen keeps
-   only the compass and the quest marker; also a two-finger tap on touch screens, a key (U: right arrow walks and V is the camera), and
+   only the compass and the quest marker; also a two-finger tap on touch screens (two fingers of one hand: the thumbs that walk and look often land together), a key (U: right arrow walks and V is the camera), and
    a Settings switch. It is remembered between sessions (S.clean118).
    What stays in the clean view: the world, the compass and its marker and arrow, the screen effects (fades, vignettes, hurt flash,
    colour grade) and anything you open (menus, panels, story scenes and choices bring the full display back while they are open, so a
-   choice is never hidden). Eagle Eye's marks show while it lasts. Touch controls stay where they are and keep working, invisible.
+   choice is never hidden). An open dialog is never hidden either: Lisuna's days are played inside one (055zzz4), with the captions, the
+   answers, the pause button, the dark sheet a scene opens behind and the touches she walks by. Until 28 Dec 2026 clean view took all of
+   it away, and on a phone she couldn't be moved (Jessie: "It's urgent I can't even play the game"). The note goes inside the dialog too, or
+   nobody sees how to bring the display back. Eagle Eye's marks show while it lasts. Touch controls stay where they are and keep working, invisible.
    Under the controller layout (the only layout since 1.0). */
 const CLEAN118 = { on: false, note: null };
 (function () { const st = document.createElement('style'); st.id = 'clean118css';
-  st.textContent = 'body.clean118>*:not(#gl):not(#look):not(#compass837):not(#mark837):not(#chev837):not(#fade):not(#hhFade):not(#hhVig):not(#hhHurt):not(#vign):not(#fade105):not(#grade117):not(#grade117v):not(#focFx):not(#screen):not(#touch):not(#cas):not(#cine84):not(#gate72):not(#dlg):not(#pie):not(#padGuide):not(#stw):not(#mg):not(#capture64):not(#captureBlack64):not(#cbWheel):not(#padWheel):not(#clean118Note):not(#disp118):not(script):not(style){visibility:hidden!important}'
+  st.textContent = 'body.clean118>*:not(#gl):not(dialog):not(#look):not(#compass837):not(#mark837):not(#chev837):not(#fade):not(#hhFade):not(#hhVig):not(#hhHurt):not(#vign):not(#fade105):not(#grade117):not(#grade117v):not(#focFx):not(#screen):not(#touch):not(#cas):not(#cine84):not(#gate72):not(#dlg):not(#pie):not(#padGuide):not(#stw):not(#mg):not(#capture64):not(#captureBlack64):not(#cbWheel):not(#padWheel):not(#clean118Note):not(#disp118):not(script):not(style){visibility:hidden!important}'
     + 'body.clean118 #touch{opacity:0!important}body.clean118.eagle #emotes,body.clean118.eagle #focMarks{visibility:visible!important}'
     + '#clean118Note{position:fixed;left:50%;bottom:12%;transform:translateX(-50%);z-index:30;padding:8px 14px;border-radius:10px;background:rgba(20,14,8,.72);color:#f1e3bf;font:600 14px/1.3 Georgia,serif;pointer-events:none;opacity:0;transition:opacity .4s}#clean118Note.on{opacity:1}';
   document.head.appendChild(st); })();
@@ -432,18 +435,20 @@ function clean118Hold() { try { if (!running || inMenu || paused || bmOn) return
 function clean118Apply() { const want = !!S.clean118 && !clean118Hold(); if (want !== CLEAN118.on) { CLEAN118.on = want; document.body.classList.toggle('clean118', want);
   if (want && !CLEAN118.told) { CLEAN118.told = true; if (!CLEAN118.byHand) setTimeout(() => { try { if (CLEAN118.on) clean118Note('Clean view is on · ' + clean118How() + ' to bring the display back'); } catch (_) {} }, 600); } } }
 function clean118How() { try { if (PAD.on) return 'hold View'; if (matchMedia('(pointer:coarse)').matches || document.body.classList.contains('touch')) return 'tap with two fingers'; } catch (_) {} return 'press U'; }
-function clean118Note(t) { let n = CLEAN118.note; if (!n) { n = CLEAN118.note = document.createElement('div'); n.id = 'clean118Note'; document.body.appendChild(n); } n.textContent = t; n.classList.add('on'); clearTimeout(CLEAN118.nt); CLEAN118.nt = setTimeout(() => n.classList.remove('on'), 2200); }
+function clean118Note(t) { let n = CLEAN118.note; if (!n) { n = CLEAN118.note = document.createElement('div'); n.id = 'clean118Note'; } const home = document.querySelector('dialog[open]') || document.body; if (n.parentElement !== home) home.appendChild(n); n.textContent = t; n.classList.add('on'); clearTimeout(CLEAN118.nt); CLEAN118.nt = setTimeout(() => n.classList.remove('on'), 2200); }
 function clean118Toggle(src) { CLEAN118.byHand = CLEAN118.told = true; S.clean118 = !S.clean118; try { saveSettings(); } catch (_) {} clean118Apply();
   const how = src === 'touch' ? 'tap with two fingers' : src === 'key' ? 'press U' : 'hold View'; if (S.clean118) clean118Note('Clean view · ' + how + ' to bring the display back'); else clean118Note('Display back'); }
 setInterval(clean118Apply, 200);
-/* the controller: hold View (055zzz1 body controls) */
+/* the controller: hold View (055zzz1 body controls). Lisuna's days have a loop of their own, which the body controls never see, so View held is watched for here */
+{ let since = 0, did = false; setInterval(() => { try { if (!lisunaOpening.poll || !HH.islandNight?.active || document.querySelector('#pause16:not([hidden])')) { since = 0; return; }
+  const b = padGet()?.buttons, on = !!b && !!b[8]?.pressed && !b[10]?.pressed, t = performance.now(); if (!on) { since = 0; did = false; } else if (!since) since = t; else if (!did && t - since >= 450) { did = true; clean118Toggle('pad'); } } catch (_) {} }, 150); }
 /* keyboard: U */
 addEventListener('keydown', ev => { try { if (ev.code === 'KeyU' && !ev.repeat && running && !inMenu && !bmOn && !/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) { ev.preventDefault(); clean118Toggle('key'); } } catch (_) {} });
 /* touch: a quick tap with two fingers anywhere on the game */
 (function () { let t0 = 0, pts = null, moved = false, max = 0;
   addEventListener('touchstart', ev => { try { if (ev.touches.length === 2 && !inMenu) { t0 = performance.now(); pts = [...ev.touches].map(t => [t.clientX, t.clientY]); moved = false; max = 2; } else if (ev.touches.length > 2) { max = ev.touches.length; } } catch (_) {} }, { passive: true, capture: true });
   addEventListener('touchmove', ev => { try { if (!pts) return; for (const t of ev.touches) { if (pts.every(p => Math.hypot(p[0] - t.clientX, p[1] - t.clientY) > 24)) moved = true; } } catch (_) {} }, { passive: true, capture: true });
-  addEventListener('touchend', ev => { try { if (!pts || ev.touches.length) return; const dt = performance.now() - t0, ok = max === 2 && !moved && dt < 320 && running && !inMenu && !bmOn; pts = null; if (ok) clean118Toggle('touch'); } catch (_) { pts = null; } }, { passive: true, capture: true }); })();
+  addEventListener('touchend', ev => { try { if (!pts || ev.touches.length) return; const dt = performance.now() - t0, near = Math.hypot(pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]) < Math.max(innerWidth, innerHeight) * .4, ok = max === 2 && near && !moved && dt < 320 && running && !inMenu && !bmOn; pts = null; if (ok) clean118Toggle('touch'); } catch (_) { pts = null; } }, { passive: true, capture: true }); })();
 /* Settings: Clean view on or off, under the screen adjuster */
 HH.on('settingsScreen:after', function () { try { const p = document.querySelector('#screen .panel'); if (!p || p.querySelector('#clean118Sel')) return; const near = p.querySelector('#disp118Btn'), anchor = near ? near.closest('.row') : (p.querySelector('h3') || p);
   const row = document.createElement('div'); row.className = 'row'; row.innerHTML = '<label>Clean view<small>Hide everything but the compass and the marker. Controller: hold View. Touch: tap with two fingers. Keyboard: U</small></label><select id="clean118Sel"><option value="off">Off</option><option value="on">On</option></select>';
