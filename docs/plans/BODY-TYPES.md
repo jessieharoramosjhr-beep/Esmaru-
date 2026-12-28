@@ -20,7 +20,7 @@ starving does), `docs/research/BODY-ANATOMY.md`.
 | Lisuna | Energy, hunger and thirst are counted, but **her body keeps one shape** | `055zzz7`, `055zzzx` |
 | Her family, Gil, the crew, everyone with a model of their own (`PEOPLE16`) | **One shape** | `055zzz7b` |
 | Settlers, villagers, the old creator | The old bodies: ten regions swell and shrink (`BODYCOMP16`), towards the sculpts of December's start | `055zzh`, `055zzi` |
-| The Pale Ones | The old bodies made thin | `055zzq`, task 74 |
+| The Pale Ones | The old bodies made thin | `055zzq`, task 79 |
 
 So the numbers (kilograms of fat and muscle, a famine's scar, inheritance) are good and stay. **What is old is the shape and the skin they lead to.**
 
@@ -49,7 +49,7 @@ Beside photographs, front, side, back and sitting: lean, heavy, starving, strong
 
 ## Order
 
-After 63 (weak spots), 10 (the crew) and 75 (the four of the raid). **Before 74:** the Pale Ones are starved people, and take this starved state. Task 15 (the creator) is another session's and not live: its files are read, not changed; the states go in as files of their own beside `one.bin`.
+After 63 (weak spots), 10 (the crew) and 80 (the four of the raid). **Before 79:** the Pale Ones are starved people, and take this starved state. Task 15 (the creator) is another session's and not live: its files are read, not changed; the states go in as files of their own beside `one.bin`.
 
 ## In character customization
 

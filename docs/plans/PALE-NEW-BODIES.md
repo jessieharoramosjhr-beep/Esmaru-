@@ -1,4 +1,4 @@
-# The Pale Ones on the new bodies (task 74)
+# The Pale Ones on the new bodies (task 79; it was 74 until 28 Dec 19:30, when another session's number won)
 
 **Tags:** **[J]** Jessie's own words or decision. **[S]** already in the game or in a source. **[G]** a detail filled in. **[P]** a proposal nobody has said yes to.
 
