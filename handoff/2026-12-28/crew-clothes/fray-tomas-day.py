@@ -83,16 +83,14 @@ def sandal(st, B, z, X, W, mats, parts, side, wood, lea, part, thick=1.2):
 
 
 def cut(S, B):
-    tun = Fabric('second tunic', 'twill', dye=(.180, .150, .120), wear=.7, hem=1.4)
     hab = Fabric('habit', 'fulled', dye=(.079, .060, .045), dye2=(.135, .109, .084), wear=.8, weight=520, bend=4., hem=2., mend=.6, salt=.35)
     cap = Fabric('cape', 'fulled', dye=(.069, .053, .040), dye2=(.118, .095, .073), wear=.7, weight=500, bend=4., hem=1.6, mend=.3)
     rope = Fabric('rope', 'cord', dye=(.36, .31, .22), dye2=(.22, .18, .12), wear=.7); wood = Fabric('olive wood', 'horn', dye=(.085, .050, .026)); lea = Fabric('sandal leather', 'leatherworn', dye=(.060, .030, .014), dye2=(.110, .062, .032), wear=.8)
     w = B.waist_y; S.learn, S.slow, S.wear = w - 14., 130, ()          # what hangs below the hips learns to walk, kneel and climb from his legs; the rest stays as it was sewn
-    # in truth it reaches to mid-calf; under a habit to the ground nobody sees it, so it ends at the waist: neck and sleeves are what shows
-    S.part('tunic'); f, b = blocks.bodice(S, B, tun, layer=1, ease=8, long=2., flare=0, neck=1.2, front_neck=7.6, back_neck=2.0, armhole=3., name='tunic '); blocks.sleeves(S, B, tun, f, b, layer=1, ease=9, cuff=4.5, long=.5, name='tunic sleeve')
+    # no second tunic: the Rule lets those have one who wish it, the island is warm, and next to nothing of it would show. It was tried, and each time the habit rolled its front up under the chest
     # two and a half metres round the hem, and nothing taken in at the waist: from shoulder to ground it hangs straight
-    S.part('habit'); f, b = robe(S, B, hab, 2, 22., 2.5, 5., 52., w - 6., 2.4, 9.0, 3.0, 1.5, 6., 'habit '); blocks.sleeves(S, B, hab, f, b, layer=2, ease=22, cuff=17., long=3., name='habit sleeve')
-    y = w + 2.; S.belt(y, 1.8, press=750, layers=(0, 2))          # round the habit; the cape hangs over it, free
+    S.part('habit'); f, b = robe(S, B, hab, 2, 22., 7.5, 5., 52., w - 6., 2.4, 9.0, 3.0, 1.5, 6., 'habit '); blocks.sleeves(S, B, hab, f, b, layer=2, ease=22, cuff=17., long=3., name='habit sleeve')
+    S.late, S.shake = True, .25; y = w + 2.; S.belt(y, 1.8, press=750, layers=(0, 2))          # round the habit; the cape hangs over it, free
     S.solid(solids.drawcord, y, rope, 'habit', thick=12., ends=((26., 40.), (31., 56., 3)), knot=1.3, turns=.030)
     S.part('cape', off=True); nk = B.neck + 13.; round_neck(S, B, cap, 3, nk, 37., 'cape '); round_neck(S, B, cap, 4, nk + 1., 9., 'hood ', up=15., back=25.)
     n = B.neck_y; S.solid(toggle, n - 6., wood, rope, 'cape'); S.solid(cross, n - 3., n - 21., 7., wood, rope, 'cape')
