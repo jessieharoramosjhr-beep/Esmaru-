@@ -225,3 +225,14 @@
  
  
  def inwards(B, pose, X, T):
+--- /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear-branch/bake.py	2026-12-26 18:34:07.000000000 +0000
++++ /tmp/claude-0/s/986414910618/scratchpad/crewtree/tools/wear/bake.py	2026-12-28 17:54:42.885223948 +0000
+@@ -27,7 +27,7 @@
+         if not len(me) or not len(ov): continue
+         n = N[me]; a = np.cross(n, [0, 0, 1.]); a[np.linalg.norm(a, axis=1) < .1] = [1, 0, 0]; a /= np.linalg.norm(a, axis=1, keepdims=True); b = np.cross(n, a); ok = np.ones(len(me), bool)
+         for u, v in D:
+-            r = n + a * u + b * v; t, w, d = cut.rays(X[me] - n * .002, r, X, ov, .05); hit = t >= 0; q = ov[np.maximum(t, 0)]; rim = (z['rim'][q] * w).sum(1); leg = reg[me] >= 3; ok &= hit & (rim > np.where(leg, 24., under or getattr(st, 'under', 4.5))) & (d < np.where(leg, .03, .05))
++            r = n + a * u + b * v; t, w, d = cut.rays(X[me] - n * .002, r, X, ov, .05); hit = t >= 0; q = ov[np.maximum(t, 0)]; rim = (z['rim'][q] * w).sum(1); leg = reg[me] >= 3; ok &= hit & (rim > np.where(leg, 24., under or getattr(st, 'under', None) or 4.5)) & (d < np.where(leg, .03, .05))
+         hid[me[ok]] = True
+     return hid
+ 
