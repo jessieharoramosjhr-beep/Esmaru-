@@ -1,6 +1,6 @@
 # Movie mode: watching Esmaru instead of playing it
 
-Research and task handoff. Started 28 Dec 2026, task 56. Branch: `claude/inspiring-faraday-lvk3il`. **Nothing is built.**
+Research and task handoff. Started 28 Dec 2026, task 56. Branch: `claude/inspiring-faraday-lvk3il`. **A concept; nothing is built.**
 
 Jessie, 28 Dec: "Would it be possible to create a movie mode of this game? Where somebody could just watch the game being
 played", then, about The Quarry (Supermassive Games, 2022): "Research that and see how they did it."
@@ -66,23 +66,77 @@ before release. **[G]** marks our own reading or a decision for our game.
 | The Quarry | Esmaru |
 |---|---|
 | The same game, answered by rules | The same act, live, never a recorded video, so it keeps every later improvement |
-| Hard parts can succeed by themselves | Build these first, as settings anybody can turn on: walk by itself, the holds, the hands, the fights. All on is the movie |
-| Traits for nine characters | One person, Lisuna, so traits are about her: does she tell or keep it, trust or not, run or hide |
+| Hard parts can succeed by themselves | Those come first, as settings anybody can turn on. All of them on is the movie |
+| Traits for nine characters | One person, Lisuna, so the traits are hers |
 | Everyone Lives, Everyone Dies | Doesn't fit: her act turns on what she tells and who she trusts |
-| All choices removed | The main complaint. Offer **watch, but you choose** first, and hands-off second |
-| Opens after one finish | Open question. Story missions here are locked until played |
+| All choices removed | The main complaint. **Watch, but you choose** comes first |
+| Opens after one finish | Open question (section 7) |
 
-**Already in the game:** film shots for twelve of her walks (`055zzzzzz4-shots.js`), acted scenes with their own cameras
-(`055zzzzzzl-acted.js`), 21 missions that start from a checkpoint without touching the save (`055zzzzx-story-replay.js`), and a
-test player that walks her routes (`trail` in `tests/xbox-pad.cjs`).
+## 5. The concept [G]
 
-**Missing:** natural walking (the test player steers bend by bend), shots for the crawl, the free stretches and the fights, a rule for
-every choice, and shorter free afternoons. The route code says never to steer the player (`055zzzb-island-night.js`), so movie mode
-has to be a clear exception that is off in normal play.
+Everything here is a proposal. Jessie, 28 Dec: "I just want you to start planning the concept, I don't want you necessarily
+to start working on it yet."
 
-**Watch out for:** moments built on the player's own hands lose force when watched, above all offering the arm at the bite.
+**What it is.** Lisuna's act, from the birthday supper to the third night, playing itself as a film. Not the open island and not
+Mateo's game: gathering, building and surviving don't make a film.
 
-## 5. Next step
+**Two ways to watch**
+1. **Watch, but you choose.** She walks, hides and fights by herself. The film waits at each decision, as plain words in the
+   bottom right corner.
+2. **Just watch.** You set who she is first, and she decides from that.
 
-Waits for Jessie: build "A Light to Come Home To" (two walks with planned shots, no fight) as a watch-but-you-choose test on the side
-branch, or leave it as a plan.
+**Who she is.** Three questions before it starts, or "Surprise me". Each one answers choices that are already in the act:
+
+| Question | Choices it answers today |
+|---|---|
+| Does she tell, or keep it? | Telling Ralena about Aulinai, warning the households, the fold kept or told |
+| Does she reach out, or hold back? | Bread for Aulinai, knocking on the bark, shielding the flame or pinching it out |
+| Who does she lean on? | The cord to Mother or on her own wrist, Ivo sent to the houses or asked to stay |
+
+Choices outside these three need a rule of their own. The full list has not been made yet.
+
+**What each part of the act needs**
+
+| Part | State | What the film needs |
+|---|---|---|
+| Acted scenes | Have their own cameras | The pages turn when the voice ends. Lines with no recording need a set time |
+| Twelve of her walks | Have planned film shots | Natural walking, with stops and looks |
+| Crawl, flight, the last escape | Her own eyes, on purpose | Stay in her eyes, with her looking about like a person |
+| The ambush and the Pale One | Played by hand | Staging and shots. The hardest part |
+| Free afternoons | The player's own time | Cut to a few quiet moments |
+
+**Rules it keeps**
+- Captions are only what somebody says, and her small thoughts. No boxes. Whole takes stay whole.
+- It runs on its own island, as mission replays do, so the player's save never changes.
+- The same frame rules as the game, phones included. The phone screen stays awake while it plays.
+- "Mission failed" never comes up. What the story itself does to people still happens.
+- Pause, go back a chapter, and **take over**: press a button and you are playing her from there.
+- The film never holds anything the game doesn't have.
+
+**What it can lose.** Moments built on the player's own hands are weaker when watched, above all offering the arm at the
+bite. In "Watch, but you choose", that hold could stay in the player's hand.
+
+**What it is also good for.** People who can't use a controller, and Jessie looking over the whole act without playing it.
+
+**Already in the game:** film shots (`055zzzzzz4-shots.js`), acted scenes (`055zzzzzzl-acted.js`), 21 missions that start from a
+checkpoint (`055zzzzx-story-replay.js`), and a test player that walks her routes (`trail` in `tests/xbox-pad.cjs`). The test
+player steers bend by bend and is not good enough to film. The route code says never to steer the player
+(`055zzzb-island-night.js`), so movie mode is a clear exception, off in normal play.
+
+## 6. Order, once Jessie says to build [G]
+
+1. After **LIGHT** and the fights: a film has nothing to do but be looked at.
+2. List every choice in the act, with the rule that answers it.
+3. One chapter as a test: "A Light to Come Home To", two walks with planned shots and no fight. Jessie watches it and
+   decides whether to go on.
+4. The settings: walk by itself, scenes that go on by themselves, the holds and hands.
+5. The other walks and the shortened afternoons.
+6. The crawl, the ambush and the Pale One.
+7. "Just watch", with the three questions.
+
+## 7. Questions for Jessie
+
+1. Which comes first: "Watch, but you choose", or "Just watch"?
+2. Open from the start, or only after the act has been played once? The Quarry locks it.
+3. Are the three questions about Lisuna the right ones?
+4. Does the arm at the bite stay in the player's hand?
