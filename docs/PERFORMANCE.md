@@ -216,10 +216,14 @@ way home, 150 to 350 ms eleven times more in five missions (iPhone profile). A b
 between any two of them it can now lie still until the next picture.
 
 - *The same body.* What is needed to go on (`HMH`, `HMB`, `HHEAD`, the scalp and the hairline, and whatever a module puts into `HH.bodyKeep`) is kept with it, so others may be made in between. 32 bodies
-  made in steps with other people in between, against the same 32 made in one go: 18,172,368 numbers, none different.
-- *The trunk itself is faster:* 58 → 42 ms for the plainest, 123 → 77 for the middle one, 321 → 213 for the finest (`011`, lists of numbers instead of lists of lists). 56,781,648 numbers, none different.
-- *Who is drawn meanwhile:* with the plainer or finer body they have; if they have none they are left out for a few pictures. Whoever lives within reach and has none gets one while nobody sees them, so
-  that is rare. When several come into the picture at once, the nearest is first and a picture gives up to four times the usual 5 ms.
+  made in steps with other people in between, against the same 32 made in one go: 18,171,264 numbers, none different. The longest step of the finest body is 35 ms here (the whole body in one go: over 300).
+- *The trunk itself is faster:* 58 → 42 ms for the plainest, 123 → 77 for the middle one, 321 → 213 for the finest (`011`, lists of numbers instead of lists of lists). 56,781,648 numbers, none different. The two sculpted
+  bodies (`055zzh`) write each of their points once now, where it stays: another fifth to a quarter, 56,773,488 numbers, none different.
+- *Who is drawn meanwhile:* with the plainer or finer body they have. Whoever was in the picture a moment ago and has other clothes on now keeps the old body until the new one is ready. Somebody who was not
+  there yet and has none is left out for a few pictures; whoever lives within reach gets one while nobody sees them, so that is rare. When several come into the picture at once, the nearest is first
+  and a picture gives up to four times the usual 5 ms.
+- *Two bodies from seven metres on.* How far a person's fine model reaches (10 or 22 m) follows the sharpness and changes for everybody at once, so the plain body is there before it is needed.
+- *Walking up to eight people* (`tests/bodies-in-steps.cjs`): 18 bodies made, all of them in steps, none twice, nobody gone from the picture. Waited for: at most 12 pictures at 47 m, 8 at 28 m.
 - *In one go as before:* behind the dark before a scene, on a loading picture, in the creator, and for a figure a scene needs at once.
 - **A module that keeps something between the two halves of a body** (a variable set at the head and read at the trunk) must say so: `HH.bodyKeep.push([() => mine, v => { mine = v; }])`. Without it the next person's value is
   taken; that is how the hairline of one person got onto another while this was written.
