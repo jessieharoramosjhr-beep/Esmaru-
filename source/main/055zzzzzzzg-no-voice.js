@@ -88,7 +88,7 @@ HH.noVoice16 = (() => {
     const L = F.LENS, TG = F.TG, my = () => mix(1.42, .80, g('low')), side = dir + Math.PI / 2, near = h => { TG.x = mix(C.x, m.x, h); TG.z = mix(C.z, m.z, h); };
     L.mcome = () => { near(.35); TG.y = q.y + .80; return [side, [.35, -.35, .7, -.7, 0, Math.PI, Math.PI + .4, Math.PI - .4, Math.PI + .8, Math.PI - .8], [3.3, 2.8, 4.0], .22, .85, .05]; };
     L.mtwo = () => { near(.5); TG.y = q.y + .74; return [side, [.2, -.2, .5, -.5, Math.PI, Math.PI + .3, Math.PI - .3, .9, -.9, Math.PI + .8, Math.PI - .8], [2.1, 1.8, 2.5], .10, .66, .08]; };
-    L.mher = () => { TG.x = C.x; TG.z = C.z; TG.y = C.y + my() - .06; return [dir + Math.PI, [.55, -.55, .85, -.85, 1.15, -1.15, .3, -.3], [1.35, 1.15, 1.6], .02, .52, .06]; };
+    /* past her mother's shoulder, never from the side: it is her face that says it */ L.mher = () => { TG.x = C.x; TG.z = C.z; TG.y = C.y + my() - .06; return [dir + Math.PI, [.75, .9, -.9, -.75, .6, -.6], [1.30, 1.15, 1.5], .02, .50, .06]; };
     L.mmum = () => { TG.x = m.x; TG.z = m.z; TG.y = m.y + .74; return [dir, [.55, -.55, .85, -.85, 1.15, -1.15, .3, -.3], [1.35, 1.15, 1.6], .04, .52, .06]; };
     /* over her mother's other shoulder: Lisuna's face, and the hand on it */ L.mhand = () => { TG.x = C.x; TG.z = C.z; TG.y = C.y + .76; return [dir + Math.PI, [.65, .5, .8, .35, 1.0], [1.25, 1.1, 1.4], .04, .46, .05]; };
     L.mbowl = () => { TG.x = bowl.x; TG.z = bowl.z; TG.y = bowl.y + .10; return [side, [0, .2, -.2, .35, -.35, .7, -.7, 0, Math.PI, Math.PI + .5, Math.PI - .5], [1.20, 1.05, 1.4], .30, .60, .04]; };
