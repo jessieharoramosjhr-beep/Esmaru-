@@ -49,6 +49,8 @@ function lisunaLensRoom(x,y,z){
   return room;
 }
 function lisunaLensInTree(x,y,z){return lisunaLensRoom(x,y,z)<0}
+// Nothing that grows stands between a lens and what it looks at: not in the lens, and not across the first two thirds of the line (they may well kneel beside a bush).
+function lisunaSight16(x,y,z,tx,ty,tz){for(let u=0;u<.7;u+=.22)if(lisunaLensRoom(x+(tx-x)*u,y+(ty-y)*u,z+(tz-z)*u)<(u?0:.15))return false;return true}
 // The homecoming light stands on a waist-low pile of flat basalt: broad at the foot, four stones, the top one level. .61 m to the lamp.
 if(typeof C117_BUILD!=='undefined')C117_BUILD.lampStones16=d=>{
   const R=(a,b)=>hash3(a,b,61,16),G=[[0,.02,.30,.10,.36],[.03,.155,.27,.075,.44],[-.02,.29,.235,.085,.34],[.015,.43,.215,.075,.40],[-.01,.575,.20,.065,.33]];

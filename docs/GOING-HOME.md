@@ -99,6 +99,7 @@ The script, F10: "Her voice is gone until the next morning: everything she says 
 - **Bending down to a stone or the sand** lowers the lens by up to 44 cm, and it sank into her own body: for half a second her arm swung across the picture, or her uncovered chest lay along its lower edge. `bent()` moves the body back out of the lens; the two arms that carry the stone are drawn apart from it. Look at pictures from the middle of a movement, not only from its end.
 - **A long way is cut**: after 30 m the picture goes dark and they are 46 m from the place; the day has gone on as long as that takes.
 - **Lenses** choose a clear side by themselves: nothing between them and the face, not inside a trunk or the wide feet of a dead tree, not under the ground.
+- **On the beach** (`055zzzzzzk`, `shoot`) a side with no bush, trunk or tall plant between is taken first (`lisunaSight16`, 055zzzb). On island 36366325 a tabaiba filled the picture while she lifted her, and the tests passed: they ask what happens, not whether you can see it.
 - **Saves**: `story.home16` while it goes on (at which part, whose side, which stones), `story.grave16` after. Both optional.
 - **Cost**: some numbers, fifteen stones, a dozen people at most. Meshes of the hollow are built once for each place.
 
