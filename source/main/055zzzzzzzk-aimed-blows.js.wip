@@ -62,6 +62,36 @@ HH.aimed16 = (() => {
     } else { A.wounds++; W16.wound(e, n, true); }
     W16.reward(e);
   }
-  return Object.assign(A, { spot, POINT, SHAFT, BLUNT, SHARP });
+  /* ---------- the stab as you see it: two hands on the shaft ----------
+     The old thrust pushed one stiff arm out until its cut end showed, and led with the blunt end. The point is lashed at the butt (055zzzzzn), so: the lower end swings forward, the rear hand draws it back
+     beside the cheek, and drives; the shaft runs through the leading hand, which hardly moves. Contact is the end of the wind-up (s.wind), where the harm is dealt.
+     Metres from the eye: right, up, ahead. R the rear hand, T where the point looks (from R), l how far ahead the leading hand holds. a pole's own height: 0 where one hand carries it, the point at -.62. */
+  const H16 = typeof HAND1214 !== 'undefined' ? HAND1214 : null, G16 = H16 && H16.GRIPS, V = { on: false, w: 0, frame: -1, r: { p: [0, 0, 0], R: [[1, 0, 0], [0, 1, 0], [0, 0, 1]] }, l: { p: [0, 0, 0], R: [[1, 0, 0], [0, 1, 0], [0, 0, 1]] }, slip: 0, er: [.12, -.20, -.16], el: [-.16, -.22, -.15], ax: [0, 1, 0] };
+  const LOW = -.54, TOP = 1.07, LEFT = { k: 'grip', key: 'grip:pole2', ty: 'pole', g: null }, ss = (a, b, v) => { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); }, unit = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; v[0] /= l; v[1] /= l; v[2] /= l; return v; };
+  if (G16) { G16.pole = { id: 'pole', yc: 0, r: [[-2, .0150], [2, .0150]], y0: LOW, y1: TOP, mat: 4, col: [.46, .33, .18], bind: [LOW, LOW + .07, .0166, [.74, .64, .45]], skip: [] }; LEFT.g = G16.pole2 = { id: 'pole2', yc: 0, r: [[-2, .0150], [2, .0150]], y0: -.05, y1: .05, mat: 4, col: [.46, .33, .18], skip: [] }; }
+  /* time (0 the press, 1 contact, 2 back in guard): rear hand, point, leading hand ahead of it, how much of this pose */
+  const ST = [[0, .24, -.17, .30, -.10, .05, 1, .16, 0], [.45, .235, -.125, .12, -.20, .07, 1, .32, 1], [.72, .240, -.120, .08, -.20, .065, 1, .35, 1], [1, .150, -.145, .33, -.145, .115, 1, .16, 1], [1.12, .138, -.150, .40, -.125, .11, 1, .115, 1], [1.4, .20, -.145, .20, -.17, .08, 1, .24, 1], [2, .24, -.17, .30, -.10, .05, 1, .16, 0]], K8 = new Float64Array(8);
+  function key(T, u) { let i = 0; while (i < T.length - 2 && u > T[i + 1][0]) i++; const a = T[i], b = T[i + 1], raw = Math.min(1, Math.max(0, (u - a[0]) / (b[0] - a[0]))), k = b[0] === 1 ? raw * raw : a[0] >= 1 && b[0] < 1.2 ? 1 - (1 - raw) * (1 - raw) : raw * raw * (3 - 2 * raw); for (let j = 0; j < 8; j++) K8[j] = a[j + 1] + (b[j + 1] - a[j + 1]) * k; }   /* fast into the contact, spent just after it */
+  /* a hand round the shaft: its thumb side along y, its back away from the forearm */
+  function holdAt(h, y, el, w, R0) { const R = h.R; let zx = -el[0], zy = -el[1], zz = -el[2]; const l = Math.hypot(zx, zy, zz); zx = zx / l * w + R0[2][0] * (1 - w); zy = zy / l * w + R0[2][1] * (1 - w); zz = zz / l * w + R0[2][2] * (1 - w); const d = zx * y[0] + zy * y[1] + zz * y[2]; const Z = R[2], X = R[0], Y = R[1]; Z[0] = zx - y[0] * d; Z[1] = zy - y[1] * d; Z[2] = zz - y[2] * d; unit(Z); Y[0] = y[0]; Y[1] = y[1]; Y[2] = y[2]; X[0] = Y[1] * Z[2] - Y[2] * Z[1]; X[1] = Y[2] * Z[0] - Y[0] * Z[2]; X[2] = Y[0] * Z[1] - Y[1] * Z[0]; }
+  { const old = vmPose; vmPose = function () {
+    const base = old.apply(this, arguments); V.on = false; const w = cbWeapon(); if (!A.on || !G16 || !isPole(w)) return base; const s = CB.swing, g = G16.pole; g.y0 = LOW; g.y1 = TOP; g.bind[0] = LOW; g.bind[1] = LOW + .07; V.slip = 0;
+    const B = vmEuler(base.r[0], base.r[1], base.r[2]); V.ax[0] = B[1][0]; V.ax[1] = B[1][1]; V.ax[2] = B[1][2]; for (let i = 0; i < 3; i++) V.r.p[i] = base.p[i]; if (!s || s.kick || s.kind !== 'thrust') return base;
+    try {
+      const u = s.t < s.wind ? s.t / s.wind : 1 + Math.min(1, (s.t - s.wind) / Math.max(.12, s.dur - s.wind)); key(ST, u); const k = K8[7], q = 1 - k, y = V.ax, tx = K8[3], ty = K8[4], tl = Math.hypot(tx, ty, 1);
+      /* the shaft turns through upright: the point comes forward past her shins, not over her head */
+      const ux = 2 * k * q * .1, uy = 2 * k * q * 1.3; y[0] = q * q * B[1][0] + ux - k * k * tx / tl; y[1] = q * q * B[1][1] + uy - k * k * ty / tl; y[2] = q * q * B[1][2] - k * k / tl; unit(y);
+      for (let i = 0; i < 3; i++) V.r.p[i] = base.p[i] * q + K8[i] * k; V.slip = .34 * k; g.y0 = LOW - V.slip; g.y1 = TOP - V.slip; g.bind[0] = g.y0; g.bind[1] = g.y0 + .07;
+      holdAt(V.r, y, V.er, k, B); const up = ss(.25, .9, k); for (let i = 0; i < 3; i++) V.l.p[i] = (V.r.p[i] - y[i] * K8[6]) * up + (i === 0 ? -.14 : i === 1 ? -.46 : .34) * (1 - up); holdAt(V.l, y, V.el, 1, B); V.w = k; V.on = true;
+    } catch (x) { V.on = false; oops(x); }
+    return base; }; }
+  { const old = vmHand105; vmHand105 = function (g, side, skin, vb, pose) { if (V.on && side > 0) return old.call(this, V.r, side, skin, vb, pose); return old.apply(this, arguments); }; }
+  { const old = vmArm; let busy = false; vmArm = function (h, side, el, skin, sleeve, cuff, vb) { if (!V.on || busy || side < 0) return old.apply(this, arguments);
+      const r = old.call(this, V.r.p, side, V.w > .05 ? V.er : el, skin, sleeve, cuff, vb); if (V.w > .25) { busy = true; try { vmHand105(V.l, -1, skin, vb, LEFT); old.call(this, V.l.p, -1, V.el, skin, sleeve, cuff, vb); } finally { busy = false; } } return r; }; }
+  /* the bone point, round and drawn to a tip; 055zzzzzn leaves shaft and point to this module */
+  const TIP = { p: [0, 0, 0], R: [[1, 0, 0], [0, 1, 0], [0, 0, 1]] }, BONE = [.86, .83, .72], SEG = [[.035, .024], [.035, .019], [.03, .013], [.024, .007]];
+  function point(vb) { const y = V.ax, R = TIP.R, Z = R[2], X = R[0], Y = R[1]; Z[0] = -y[0]; Z[1] = -y[1]; Z[2] = -y[2]; X[0] = Math.abs(Z[0]) > .8 ? 0 : 1; X[1] = Math.abs(Z[0]) > .8 ? 1 : 0; X[2] = 0; const d = X[0] * Z[0] + X[1] * Z[1]; X[0] -= Z[0] * d; X[1] -= Z[1] * d; X[2] -= Z[2] * d; unit(X); Y[0] = Z[1] * X[2] - Z[2] * X[1]; Y[1] = Z[2] * X[0] - Z[0] * X[2]; Y[2] = Z[0] * X[1] - Z[1] * X[0];
+    const a = V.slip - LOW - .012; for (let i = 0; i < 3; i++) TIP.p[i] = V.r.p[i] - y[i] * a; let z = 0; const m = vm105().taper; for (const q of SEG) { vmBox(TIP, 0, 0, z + q[0] / 2, q[1], q[1], q[0] + .002, BONE, vb, 0, 0, m); z += q[0]; } }
+  return Object.assign(A, { spot, POINT, SHAFT, BLUNT, SHARP, view: V, point: G16 ? point : null });
 })();
 /* ===================== [AIMED BLOWS 16] END ===================== */
