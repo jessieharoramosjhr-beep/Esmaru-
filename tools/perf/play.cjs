@@ -4,6 +4,7 @@
      node tools/perf/play.cjs                                   the first five minutes from the birthday supper on (SECS=372: with Ralena's whole memory of the raid)
      FROM=homeward SECS=70 WALK=1 node tools/perf/play.cjs      a mission of Settings, Story (names: tools/perf/tour.cjs), walking and turning
      DEVICE=chromebook GAME=../other/game OUT=/tmp/before node tools/perf/play.cjs
+     INIT=/path/script.js  a script of yours put into the page before the game; what it leaves in window.__say is printed at the end
      PROF=1  keeps the profile (open it in Chrome's developer tools, Performance)     HEAP=1  who asks for memory     SLOW=40  from how many ms on a picture is told of
    What to read: the line AFTER THE DARK, above all the longest picture and how many took over 100 ms; then the long pictures one by one, and "bodies built": each with its time, how fine it is and why.
    Drawing itself is left out and pictures come thirty a second by the clock (HZ), for a computer without a graphics chip would otherwise make the page wait for its painting.
@@ -16,6 +17,7 @@ const NAME=path.join(OUT,D+'-'+FROM),busy=os.loadavg()[0];if(busy>1.5)log('THE M
  if(D==='chromebook')await ctx.addInitScript(()=>Object.defineProperty(navigator,'deviceMemory',{get:()=>4}));if(D==='iphone')await ctx.addInitScript(()=>Object.defineProperty(navigator,'standalone',{get:()=>true}));
  await L.pad.install(ctx);
  await ctx.addInitScript(h=>{window.__hz=h},+(process.env.HZ??30));
+ if(process.env.INIT)await ctx.addInitScript({path:path.resolve(process.env.INIT)});
  await ctx.addInitScript(id=>{window.__seed=905357006;window.__HH_TEST=1;if(!localStorage.getItem('hh_settings'))localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false}));
   if(!sessionStorage.getItem('tour16')){sessionStorage.setItem('tour16','1');if(id!=='supper')sessionStorage.setItem('story16',JSON.stringify({go:id,from:{slot:null,last:null}}))}
   const skip=()=>sessionStorage.getItem('skip')==='1'||id!=='supper',P=WebGLRenderingContext.prototype,Q=window.__q={list:[],tex:0,buf:0,link:0,n:0,on:false};let sk=skip();setInterval(()=>{sk=skip()},500);
@@ -58,4 +60,5 @@ const NAME=path.join(OUT,D+'-'+FROM),busy=os.loadavg()[0];if(busy>1.5)log('THE M
  /* what counts: from the moment the dark before the scene has lifted (the last picture during which the warm-up still worked: it says so itself, a picture's list of the dearest can leave it out) */
  let dark=0;for(const x of list)if(x[6])dark=Math.max(dark,(x[0]+x[1]-m0)/1000);const A=list.filter(x=>(x[0]-m0)/1000>dark).map(x=>x[1]).sort((a,b)=>a-b),qq=x=>A.length?A[Math.min(A.length-1,Math.floor(A.length*x))].toFixed(1):'-';
  log('AFTER THE DARK ('+dark.toFixed(1)+' s): pictures',A.length,'half under',qq(.5),'9 of 10 under',qq(.9),'99 of 100 under',qq(.99),'longest',qq(1),'over 40 ms:',A.filter(x=>x>40).length,'over 100 ms:',A.filter(x=>x>100).length,'page errors',errs.length);
+ {const say=await p.evaluate(()=>window.__say||null).catch(()=>null);if(say)log('SAYS',say)}
  const load=os.loadavg()[0];if(load>2.5)log('the machine was busy (load '+load.toFixed(1)+'): not to be compared with a quiet run');log('written to',NAME+'.json');process.exit(errs.length?1:0)})().catch(e=>{console.log('FAIL',e.message.split('\n')[0]);process.exit(1)});
