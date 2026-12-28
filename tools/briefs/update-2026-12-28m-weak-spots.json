@@ -1,0 +1,53 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   WEAK SPOTS AND THE POLE",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Weak spots, and three buttons for the pole",
+   "sections": [
+    [
+     "What Jessie asked",
+     "28 December 2026: \"Add the enemies hearts, brains, weak spots that the player can aim at and hit, hitting it can bring the eagle eye up\". \"I want the Shepards pole to have different buttons for hitting, stabbing, and jumping, also I want their to be weak spots that would just knock them out or slow them down but not kill them\". \"Obviously hitting x in those knock out spots could still kill them\"."
+    ],
+    [
+     "The pole",
+     "RT hits with the shaft. X stabs with the point; held, it is the strong stab. A jumps or crosses a gap. With the pole in hand there is no kick."
+    ],
+    [
+     "Spots that stop",
+     "Jaw: out cold. Pit of the stomach: bent double. Weapon hand: their blow is lost. Knee and thigh: they fall, then limp. The shaft, a club, a stone and a fist do this. Quick blows of the shaft never kill; a strong one to the head can."
+    ],
+    [
+     "Spots that kill",
+     "Heart, brain, throat, belly, inner thigh: for arrows and for the point. A knife finds the heart or the throat only on somebody held, staggered, from behind, or just after you slipped a blow. The point on a spot that only stops can still kill."
+    ],
+    [
+     "What you see",
+     "With the Eagle Eye open, the heart of who is fighting you beats dark in the chest, quicker in fear and pain. Never on a child, never on people at peace. A clean hit opens the Eye by itself for two seconds, for nothing."
+    ],
+    [
+     "Afterwards",
+     "Whoever is only stopped wakes, and remembers. Hitting somebody peaceful is still an assault when it is seen."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Weak spots and aimed blows, in code",
+   "sections": [
+    [
+     "Where",
+     "055zzzzzzzj-weak-spots (HH.weak16): where the spots are, what is shown, the bow. 055zzzzzzzk-aimed-blows (HH.aimed16): pole, blades, clubs and hands. Research and decisions: docs/EAGLE-EYE-SENSES.md, docs/WOUNDS.md."
+    ],
+    [
+     "To know",
+     "A spot has a share of the body's height, so tall and small people work alike. The older arrow rules go by height alone; the new ones hand them a height inside the right part of the body and put the arrow's own back. A spot looked at by a new weapon needs a row in the tables, not a new rule."
+    ],
+    [
+     "Tests",
+     "tests/weak-spots.cjs and tests/aimed-blows.cjs, both on the pad. tests/open-ground.cjs finds level ground with nothing in the way for any test that puts somebody in front of the player."
+    ]
+   ]
+  }
+ }
+}
