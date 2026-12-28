@@ -1,0 +1,16 @@
+{"label": "E S M A R U   /   28 DECEMBER 2026   •   HELD, AND SEEN HELD", "footer": "Current direction   /   Earlier editions follow for reference", "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {"title": "Taking her home: what other islands showed", "sections": [
+   ["Every game has its own island", "The walk home was played on four more islands than the one it was built on. A new scene is not finished until it has been played on at least two others: 905357006, 385149162 and 83948794 are the difficult ones."],
+   ["Bury her here", "Offered only where there is level black sand Lisuna can walk to. Where Aulinai lies on a ledge of rock it is not one of the choices, because the player would have looked for a place for ever. When Lisuna sets off she already looks toward the nearest sand."],
+   ["The lens", "It never stands inside anybody, however crowded the place is. Somebody’s back at the edge of the picture is allowed only when there is no other angle."]]},
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {"title": "Somebody carried is somebody held", "sections": [
+   ["The fault", "In the scenes Aulinai hung forty centimetres in front of Lisuna, lower than her arms reach, with both palms eight centimetres short of her. From a distance it passed. In the shot of Lisuna’s arms it did not."],
+   ["The rule", "The weight is against the chest. The hand under the back comes round the far ribs, and its fingers are seen. The arm under the knees goes below the skirt, not through it. Whoever supports the head stands where their arm reaches, with the palm turned up; if they cannot reach it, the hand stays down. A hand never waits in the air."],
+   ["How it is checked", "The test measures each palm in the close shots, and fails if it is more than five centimetres from the body, or six for her mother’s."]]},
+  "Esmaru-v1.10-Development-Notes.pdf": {"title": "Taking Aulinai home: faults found by playing", "sections": [
+   ["Clothes", "A cape stood straight up over a woman’s head on one island: the block under her was higher than the ground that is drawn. Cloth is no longer pushed out of such a block."],
+   ["The last stone", "The neighbours wait until Lisuna’s hand is on it, and then leave one after another."],
+   ["Hands and lens", "HH.goingHome16: HIGH and NEAR (how she is held), MO and beside() (her mother’s place and palm), sands() (where she can be buried), and the lens’s middle step in shoot()."],
+   ["Still open", "The song waits for Jessie. Lisuna’s hoarse voice that evening is not built. Nothing here has been played on a real phone or a real pad."]]}
+ }}
