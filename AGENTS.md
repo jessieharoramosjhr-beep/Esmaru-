@@ -40,6 +40,8 @@ In short:
   - a fixed logic step;
   - light phone passes;
   - cheap illusions over heavy work.
+- **Before you write anything that runs in play, read [Performance mistakes we made](docs/PERFORMANCE-MISTAKES.md)** and answer its ten questions. **Each performance bug you fix goes in there the same hour,** with how to prevent it
+  (Jessie, 28 Dec 2026: "As you fix performance bugs write notes for the agents on how to prevent these mistakes again"). How the parts work: [PERFORMANCE.md](docs/PERFORMANCE.md).
 - **Test as you play on the virtual Xbox controller,** with checks, screenshots in `qa/`, no page errors, and one heavy
   browser test at a time.
 - **Keep model identifiers out of the repo.** Old saves must keep loading.

@@ -7,6 +7,8 @@ Work sheet 58. Jessie, 28 Dec 2026:
   camera without it like taking like 4 seconds like lagging."
 - "The offline version of the game is also not up to date like at all." (That half is in [IPHONE.md](IPHONE.md).)
 
+**What went wrong and how to keep it from coming back is in [PERFORMANCE-MISTAKES.md](PERFORMANCE-MISTAKES.md).** Read that first.
+
 **[S]** = sourced, **[M]** = measured here, **[G]** = our inference. Gaps are named.
 
 **Measured here means:** an iPhone 13, 14 or Chromebook profile in a test browser on a computer without a graphics chip.
