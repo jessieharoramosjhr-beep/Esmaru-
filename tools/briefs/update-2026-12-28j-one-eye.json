@@ -1,0 +1,107 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   ONE EAGLE EYE",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "The Eagle Eye and Battle Focus are one",
+   "sections": [
+    [
+     "What Jessie asked",
+     "28 December 2026: \"Eagle eye should have its own fx and sounds, it should slow down all sounds including speaking, and make the sounds that are important clues to become more prominent\". On Battle Focus: \"That is supposed to be the eagle eye lol\"."
+    ],
+    [
+     "On the pad",
+     "L3 + R3 opens and shuts it, everywhere. V on a keyboard, EYE on a touch screen. Holding R3 no longer does anything of its own. With the bow drawn, rest on somebody or press RB to mark them, then loose."
+    ],
+    [
+     "What it does",
+     "In calm the world goes at half speed. When somebody attacks it goes to a third by itself, and back when the fight is over. Your own aim and swing keep their speed. It lasts 14 seconds at the start and two more with each level; a fight spends them twice as fast. There is one store of focus, the third ring."
+    ],
+    [
+     "What you hear",
+     "The steps of up to three who really walk near you, from their true side, duller behind you and through a wall. Who stands still is silent."
+    ],
+    [
+     "Lisuna",
+     "Her own Eye and her watch over the ship slow her days in the same way."
+    ],
+    [
+     "Next",
+     "Weak spots to aim at, the three buttons of the shepherd's pole, scent on the wind."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Music-Brief.pdf": {
+   "title": "The sound of the Eagle Eye",
+   "sections": [
+    [
+     "Jessie's choice",
+     "Of four clips with speech at 80, 70, 60 and 50%: \"I like 1 it sounds good\". Speech goes at 80%, its pitch at 95%."
+    ],
+    [
+     "The island",
+     "Wind, sea, insects, birds and rain run as slow as the world, sink with it and go dull behind a low pass at 850 Hz. Steps and blows sound at 72% of their pitch."
+    ],
+    [
+     "Speech",
+     "A recorded line goes on from the same word when the Eye opens or shuts. A voice from further off comes forward."
+    ],
+    [
+     "Music",
+     "It falls back to a fifth and returns when the Eye shuts. It is not slowed."
+    ],
+    [
+     "The heart",
+     "One breath as it opens, then a slow heart. In a fight it is quick and hard."
+    ],
+    [
+     "Wanted",
+     "A recording of people talking among themselves, far off, without words. There is none, so nobody murmurs in the distance yet."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "One Eagle Eye, and how it sounds",
+   "sections": [
+    [
+     "Modules",
+     "055zzzzzzzg (one Eye, the slow clock), 055zzzzzzzh (the slowed sound), 055zzzzzzzi (others' steps). Plan, sources and what is not built: docs/EAGLE-EYE-SENSES.md."
+    ],
+    [
+     "The slow clock",
+     "VB.slow takes the slowest who asks, so the kill camera and the Eye no longer overwrite each other. The Eye's seconds are real ones, on a slow phone too."
+    ],
+    [
+     "The sound",
+     "Every recording that starts is noted, 48 at most, and its speed follows the Eye. Speech is stretched once for each line by laying 40 ms windows where they fit best."
+    ],
+    [
+     "Found by the test",
+     "A timer that put the sound back after 0.6 s without a picture made it flicker on a slow machine. It counts pictures now."
+    ],
+    [
+     "Old saves",
+     "They load. The fuller of the two old stores of focus is kept."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "One Eagle Eye",
+   "sections": [
+    [
+     "What it is",
+     "To attend so closely that the world seems to slow. It is one power, in calm and in a fight. People who have been in danger remember it as longer than it was; the game lets you be inside that memory."
+    ],
+    [
+     "How it feels",
+     "A breath, the island sinking away, a heart, and then what matters: a step behind you, a voice you can follow."
+    ],
+    [
+     "Lisuna",
+     "She has it too, in her own days, with her own breath."
+    ]
+   ]
+  }
+ }
+}

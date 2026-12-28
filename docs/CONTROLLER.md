@@ -22,7 +22,7 @@ everything went").
 | B | low | Crouch, back, cancel | Break free, let go |
 | Y | reach | Tap: the obvious action (YPICK16). Hold: every action | Grab; tap: throw; hold: choke |
 | L3 / R3 | | Sprint / lock on, switch target | Same |
-| L3 + R3 | the eyes | Eagle Eye in and out | Same |
+| L3 + R3 | the eyes | Eagle Eye in and out. In a fight it is what Battle Focus was: the world at a third, and with the bow drawn, rest on somebody or press RB to mark them. R3 held no longer does anything of its own | Same |
 | D-pad up | back | Tap: holster. Hold to open the body wheel. Point with the right stick, cycle with LB or RB, then release Up to equip. | |
 | D-pad right | mouth | Tap: Speak (rude). + X: kindly. Hold: whistle | Taunt; + X: calm it |
 | D-pad left | satchel | Tap: satchel. Hold: crafting | |

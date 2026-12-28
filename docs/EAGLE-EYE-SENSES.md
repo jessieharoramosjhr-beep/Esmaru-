@@ -157,7 +157,12 @@ Plan and task handoff. Written 28 December 2026, task 63 in [the tracker](unfini
 **Settled 28 December.** Jessie was told Claude's picks and answered "Yes": 1, half when calm and a third in a fight; 2, 80%, chosen by Jessie from the clips in section 7; 3, Lisuna gets the weak spots with her pole and bone knife, not the volley; 4, yes; 5, before the caves; 6, both. The calm Eye lasts longer than now (about 14 s at the start), because at half speed 8 s shows only 4 s of what happens.
 
 ## 7. What is built
-**In the game: nothing yet.**
+**In the game (28 December), steps 1 to 3:**
+- **One Eye** (`055zzzzzzzg`, `HH.oneEye16`): Battle Focus is gone as a thing of its own. L3 + R3, V, or the EYE button on a touch screen. Half speed in calm, a third when somebody attacks, and back by itself 2.5 s after the last sign of the fight. 14 s at the start and 2 s more with each level; a fight spends them twice as fast. One store of focus, the third ring. In an old save the fuller of its two stores is kept.
+- **The slowed sound** (`055zzzzzzzh`, `HH.eyeSound16`), clip 1's numbers. The island runs as slow as the world and goes dull, music falls to a fifth, speech goes at 80% from the same word, short sounds at 72% of their pitch, one breath, then the heart. A recorded voice from further off comes forward.
+- **Others' steps** (`055zzzzzzzi`, `HH.eyeClues16`): three at most, from their true side, duller behind you or through a wall.
+- **Lisuna's Eye** and her watch over the ship slow her days to half as well, with the same sound and steps.
+- **Not there yet:** people murmuring in the distance (no recording of it exists), mouths moving at the slowed speed, weak spots, the pole's buttons, scent.
 
 **The clips** (28 December). **Jessie chose clip 1: "I like 1 it sounds good".** So speech goes at 80%, its pitch at 95%, and the rest of the mix stays as it is in the clip. `tools/audio/eagle-eye-clip.cjs` makes four from the game's own recordings: wind, insects, sea, somebody walking behind on the right, and Ivo from the front left ("I heard someone on the path..."). The world goes to half speed in .55 s and comes back in .45 s. Only the speech differs:
 
