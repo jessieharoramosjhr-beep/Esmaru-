@@ -7,7 +7,7 @@ extremely photo realistic on the water".
 
 [S] is from a source, [G] is a game choice made from it. "Summary" means only a search summary of the source could be read from here, not the source itself.
 
-**Next, open for whoever Jessie gives it to:** light in the shade and at night, [LIGHT-IN-SHADE.md](LIGHT-IN-SHADE.md).
+**LIGHT work branch and comparisons** · light in the shade and at night, [LIGHT-IN-SHADE.md](LIGHT-IN-SHADE.md).
 
 ## What was wrong
 
@@ -77,3 +77,10 @@ extremely photo realistic on the water".
 
 Two or three extra texture reads for each pixel, one texture of the island (320 by 328), no pass over the screen and no second shadow map. The old top-down shadow
 picture is no longer rebuilt while this light is on. Phones on Performance get two fires with shadows, others four. Nothing here has been tried on a real phone.
+
+## LIGHT · Shade and night, 28 December 2026
+
+- [S] The daylight values above put open shade near one sixth of direct sun in incident light. A camera adapts, and the reflectance of grass differs from skin. [G] Compare the same cheek across shots and check nearby grass separately. A sixfold pixel ratio is not a target.
+- [S] [Endler, 1993](https://doi.org/10.2307/2937121) distinguishes blue-grey woodland shade from yellow-green forest shade. Under clouds those spectra converge. [G] Keep the open sky cool and let the canopy cut its strength. The island's sky opening does not measure the species or spectrum of leaves overhead.
+- [S] [Shirley, SIGGRAPH course notes, p. 13](https://www.inf.ed.ac.uk/teaching/courses/cg/2017/c05IntroShirley.pdf#page=13) illustrates indirect colour from a neighbouring surface in the Cornell box. [G] A shaded wall can return coloured light but cannot send the same warm sun back as an exposed bank.
+- [S] [Night-time lookout duty, §1.1](https://www.cambridge.org/core/journals/journal-of-navigation/article/nighttime-lookout-duty-the-role-of-ambient-light-levels-and-dark-adaptation/6EA9B79C787F32DA9978A095701CD654) describes the shift from cones to rods in low light. [G] Retain the shared night adaptation and let a nearby flame restore local colour. A firelit cheek and the unlit path need different contrast. No local measurements of Canarian moonlight or flame spectra.

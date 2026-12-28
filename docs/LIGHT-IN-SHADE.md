@@ -92,3 +92,5 @@ Make the folder first. The game starts once and then waits for small command fil
 - `lisuna-night`, `night-eyes` (it stalled after the caught scene on 27 Dec, before this task), `story`, `eagle-eye`, `smooth-frame` and `dragon-tree` have been run and their results written down.
 
 **2026-12-28 04:23 UTC** · gameplay/light-53 from e2ed9f0 · Claimed from 1.14.23. No tests yet. Capture baseline portraits and isolate sky, bounce and exposure.
+
+**2026-12-28 04:26 UTC** · gameplay/light-53 from 523f3b7 · Build and syntax pass. Local server initially blocked, running baseline with Chromium and SwiftShader. Research in LIGHT.md. Next compare reflected light, exposure and scene shadows in a fixed pose.
