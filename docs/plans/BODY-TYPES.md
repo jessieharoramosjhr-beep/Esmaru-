@@ -56,6 +56,42 @@ the shape; what the net can carry (the belly's fold, the breast, the hip bones) 
 sculpts are fitted again at their full number of points (within about 1 mm), stood with the arms down, and every element of the picture takes the lean of the sculpt's surface against the net's. The sculpted linen and a finger's
 width round it are left out. Next: the woman's two, the half-starved ones, then the step in the creator that mixes them in (`055zzz7g`, task 15's branch).
 
+## The starved bodies go by a real skeleton (28 Dec, 20:25)
+
+**[J]** "The thighs on the starved model need to be way skinnier ... You just be able to see like the bone type shit." "The hips look like it still has too much fat. Like you should be able to see the tailbone. You should be able to see
+everything. Like look at the human like skeleton." "The starved woman's arms look buff as hell." "Research human anatomy further", "Woman's specifically so you can get the hips right". Jessie sent two plates: a modern chart of the skeleton
+and an old engraving (A. Bell, plate 90) that looks like a woman's.
+
+**How it is made.** A measured skeleton is set into the body, and the skin is drawn over it like a cloth: near every bone, hollow between them. Tools: `tools/people/starved/`. The skeleton is OpenSim's Rajagopal 2016 model (CC BY 3.0), used to
+measure by; nothing of it goes into the game.
+
+**A woman's hips are not a man's made smaller.** The first try used his hip bones scaled down, and that was the fault. What the sources give:
+
+- **[S]** Across the hip bones, women: 27.3 cm in the middle, 23.7 to 31.0 from the 5th to the 95th percentile ([ANSUR II explorer](https://ergoassessment.cam/ansur-2-data-explorer/), 1,986 women; read in a search extract).
+- **[S]** Hip bone height about 191 mm in women and 217 in men; width of the wing 153.9 and 165.1 mm (3D CT, Egypt, [article](https://journals.nauss.edu.sa/index.php/AJFSFM/article/download/104/pdf/1021); search extract).
+- **[S]** Sacrum in women shorter, broader and less curved ([OpenStax](https://openstax.org/books/anatomy-and-physiology-2e/pages/8-3-the-pelvic-girdle-and-pelvis)); length 93 mm against 100 ([2021 CT study](https://link.springer.com/doi/10.1186/S41935-021-00227-5)).
+- **[S]** Tailbone in women shorter and straighter: 4.0 cm against 4.4 along its curve ([112 CT scans, 2012](https://link.springer.com/article/10.1007%2Fs00586-012-2595-2)).
+- **[S]** The arch under the pubic bone is over 80 degrees in women, under 70 in men, and the sit bones stand farther apart (OpenStax, above). A CT study measured 82.9 and 67.9 ([Iran](https://brieflands.com/articles/ijr-82368.pdf)).
+- **[S]** Rib cage in women about a tenth smaller at the same height, narrower below, ribs sloping more ([Scientific Reports 2020](https://doi.org/10.1038/S41598-020-67664-5) and work it cites).
+- **[S]** Shoulders: 36.7 cm in women, 41.1 in men ([NHANES, second-hand](https://fitnessvolt.com/average-shoulder-width/)).
+- **[S]** The dimples above the seat are the rear corners of the hip bones, about at the second sacral vertebra ([PMC2100271](https://pmc.ncbi.nlm.nih.gov/articles/PMC2100271)).
+- **[G]** Old plates stretch a woman's hips: in Bell's they are wider than her shoulders. So its *shape* is taken (wings, narrow waist, open arch) and the *size* comes from the measurements. Hers are now 29.6 cm across at the bone and 20.1 high.
+
+**What starving does to it.**
+
+- **[S]** About 41 % of the muscle of the limbs was lost in the Minnesota study ([PMC7400818](https://pmc.ncbi.nlm.nih.gov/articles/PMC7400818)).
+- **[S]** Severe wasting: deep hollows between the ribs, the rim of the hip bone very prominent, shoulders squared and bony, kneecap standing out with sunken ground round it, a hollow inner thigh
+  ([WMU](https://med.wmich.edu/sites/default/files/B6_3.pdf), [Abbott](https://static.abbottnutrition.com/cms-prod/anhi-2017.org/img/ANHI-Nutrition%20Focused%20Physical%20Exam%20NFPE-FINAL_tcm1423-175448.pdf),
+  [Today's Dietitian](https://www.todaysdietitian.com/newarchives/0216p36.shtml)).
+- **[S, weak]** Seat and thighs lose nearly all their fat and the skin over them hangs in folds ([Wikipedia: marasmus](https://en.wikipedia.com/wiki/Marasmus)). The folds are not made yet.
+- **[G]** Thigh about 21 cm round in the middle, knee the widest part of the leg, breast gone flat so that the ribs show. No source found with centimetres for thighs.
+
+**Gaps:** the full papers could not be opened from this session, so numbers marked "search extract" want checking at the source. Not found: distance between the front corners of the hip bones by sex, tilt of the pelvis in women, any source on how a
+wasted seat looks in adults.
+
+**Where it stands.** Starved man and woman: looked at in clay from three sides; hips, tailbone, spine, ribs, shoulder blades, arms and legs read. Half-starved woman: wrong still (a web of skin between the thighs, wrists joined to the hips).
+Lower back still a little crumpled on all four. Nothing of this is in the game yet: next come the relief pictures at 2048 and the shapes for the creator.
+
 ## Frame rules
 
 The shape is laid once when it changes, never per picture; the layers are bytes a point (Mateo's cost is the measure); on a phone people further than close range use the light net with the same layers.
