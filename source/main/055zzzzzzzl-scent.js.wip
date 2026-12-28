@@ -1,0 +1,74 @@
+/* ===================== [SCENT 16] BEGIN · owner claudeA · HH.scent16 =====================
+   Jessie, 28 Dec 2026: "visual ui cues that indicate scent"; that your own scent warns animals and Pale Ones all the time is the settled answer (docs/EAGLE-EYE-SENSES.md, section 6).
+
+     the wind counts, always   there was one distance at which a deer, a rabbit or a Pale One noticed you, longer when you were dirty. Now the island's wind (055zzd) carries you: straight downwind of you they
+                               know from much further, the more the dirtier you are; upwind of you they have only their eyes and ears. A calm carries nothing far. Wash, or come from downwind.
+                               Lisuna's goats already did this (055zzzy) and keep their own numbers.
+     with the Eye open         you see it: thin torn threads low on the wind, nearer to heat haze than to smoke. Only what the wind really brings to you, and your own going away from you. Blood hangs low,
+                               a living animal trails, the dead spread wide. Rain and water take it down.
+
+   Research: docs/EAGLE-EYE-SENSES.md. [S] a plume is not a smooth cloud, the wind tears it into threads with clean air between; feral goats detect predators by smell more than by sight and graze facing the wind.
+   [G] every distance: no measured one was found.
+   Performance: 150 threads in arrays made once, one draw, only while the Eye is open; the sources are looked for twice a second. The wind on somebody's nose is five numbers. Saves: nothing.
+   Test: tests/scent.cjs. */
+HH.scent16 = (() => {
+  const A = { on: true, err: null, k: 0, live: 0, shown: [], ms: 0 }, cl = (v, a, b) => v < a ? a : v > b ? b : v;
+  const pale = e => e.type === 'husk' || e.type === 'wanderer', beast = e => e.type === 'deer' || e.type === 'rabbit' || /^goat/.test(e.type || '');
+  let wx = 0, wz = 0, ws = 0, wet = 0;
+  function wind() { try { const W = WEB16.W, a = W.dirFrom; wx = -Math.sin(a); wz = Math.cos(a); ws = cl(W.spd || 0, 0, 1.5); wet = cl(WX.r || 0, 0, 1); } catch (_) { ws = 0; } }
+  /* how much of what is at a comes to b on the wind: 0 none, 1 all of it. Straight downwind most, nothing across it */
+  function carry(ax, az, bx, bz) { if (ws < .1) return 0; const dx = bx - ax, dz = bz - az, d = Math.hypot(dx, dz) || 1, f = (dx * wx + dz * wz) / d; return f <= .6 ? 0 : cl((f - .6) / .3, 0, 1) * cl(ws / .45, 0, 1) * (1 - .6 * wet); }
+  const strong = () => { try { return cl(hyg107Smell(P) / 60, 0, 1); } catch (_) { return .4; } };   /* clean 0, filthy 1 */
+
+  /* ---------- on somebody's nose ---------- */
+  let who = null; const R16 = {};
+  function nose(e) { wind(); const c = carry(P.x, P.z, e.x, e.z), dirt = P.inWater ? 0 : .35 + .65 * strong(), f = ((e.x - P.x) * wx + (e.z - P.z) * wz) / (Math.hypot(e.x - P.x, e.z - P.z) || 1), up = ws > .2 && f < -.5; return pale(e) ? 1 + .8 * c * dirt - (up ? .15 : 0) : 1 + 3.6 * c * dirt - (up ? .25 : 0); }
+  { const old = dpEffects107; dpEffects107 = function (e) { const r = old.apply(this, arguments); if (!who || !A.on || e !== P) return r; Object.assign(R16, r); R16.smell = (r.smell || 1) * nose(who); return R16; }; }
+  { const old = updateEnt; updateEnt = function (e, dt) { const sniff = e && !e.v && (e.type === 'deer' || e.type === 'rabbit' || e.type === 'husk'); if (!sniff) return old.apply(this, arguments); const was = who; who = e; try { return old.apply(this, arguments); } finally { who = was; } }; }
+
+  /* ---------- what gives off a scent near you ---------- */
+  const N = 150, X = new Float32Array(N), Y = new Float32Array(N), Z = new Float32Array(N), T = new Float32Array(N), L = new Float32Array(N), SEED = new Float32Array(N), KIND = new Uint8Array(N), FROM = new Int8Array(N), DV = new Float32Array(N * 6 * 8);
+  /* kinds: 0 yours, 1 an animal, 2 blood, 3 the dead, 4 a Pale One, 5 people. [height, spread, rise, strength, r, g, b] */
+  const K = [[1.05, .3, .02, .8, .86, .84, .76], [.6, .3, .01, .9, .74, .66, .48], [.3, .25, -.02, 1, .5, .2, .16], [.25, .9, .03, 1.15, .52, .56, .4], [1, .35, .01, 1, .62, .64, .66], [1.05, .3, .02, .6, .8, .74, .64]];
+  const SRC = []; for (let i = 0; i < 9; i++) SRC.push({ o: null, x: 0, y: 0, z: 0, k: 0, w: 0 }); let ns = 0;
+  function add(o, k, w) { if (ns >= SRC.length || w < .06) return; const s = SRC[ns++]; s.o = o; s.x = o.x; s.y = o.y; s.z = o.z; s.k = k; s.w = w; }
+  function sources() {
+    wind(); ns = 0; add(P, 0, P.inWater ? 0 : (.3 + .7 * strong()) * (1 - .6 * wet)); let far = 70;
+    for (const e of ents) { if (e.hidden || !(e.x === e.x)) continue; const dx = e.x - P.x, dz = e.z - P.z, d = Math.hypot(dx, dz); if (d > far || d < 1.5) continue; const c = carry(e.x, e.z, P.x, P.z); if (!c) continue; const near = 1 - d / (far + 12);
+      const dead = e.dead || e.carcass72 || e.corpse !== undefined, k = dead ? 3 : e.bleed ? 2 : pale(e) ? 4 : beast(e) ? 1 : e.v ? 5 : -1; if (k < 0 || k === 5 && d > 25) continue; add(e, k, c * near); }
+    for (const q of props) { if (q.tid !== 'body' || q.living63) continue; const d = Math.hypot(q.x - P.x, q.z - P.z); if (d < 1.5 || d > 90) continue; const c = carry(q.x, q.z, P.x, P.z); if (c) add(q, 3, c * (1 - d / 100)); }
+    A.shown.length = 0; for (let i = 0; i < ns; i++) A.shown.push(SRC[i].k);
+  }
+  function born(i, age) { if (!ns) { T[i] = 0; return; } let w = 0; for (let j = 0; j < ns; j++) w += SRC[j].w; let r = Math.random() * w, j = 0; while (j < ns - 1 && (r -= SRC[j].w) > 0) j++; const s = SRC[j], q = K[s.k], life = 5 + Math.random() * 5, d = age * life, v = .5 + ws * 2.4;
+    X[i] = s.x + (Math.random() - .5) * q[1] + wx * v * d; Z[i] = s.z + (Math.random() - .5) * q[1] + wz * v * d; Y[i] = s.y + q[0] * (.6 + Math.random() * .6) + q[2] * d; T[i] = d; L[i] = life; SEED[i] = Math.random() * 100; KIND[i] = s.k; FROM[i] = j;
+    /* another's thread is born anywhere on its way to you: you see it arrive, not only leave */
+    if (s.k && s.o !== P) { const u = Math.random(), D = Math.hypot(s.x - P.x, s.z - P.z), f = Math.min(1, 3 / D + u); X[i] += (P.x - s.x) * f * .9; Z[i] += (P.z - s.z) * f * .9; Y[i] += (P.y - s.y) * f * .9; } }
+  let lookT = 0, was = 0, last = 0;
+  function move(dt) {
+    if ((lookT -= dt) <= 0) { lookT = .5; sources(); } const v = .5 + ws * 2.4; let n = 0;
+    for (let i = 0; i < N; i++) { if (!(T[i] < L[i]) || !L[i]) { born(i, was < .02 ? Math.random() : 0); if (!L[i]) continue; } T[i] += dt; const t = T[i], s = SEED[i], m = Math.sin(t * 1.3 + s) * .35 + Math.sin(t * 2.9 + s * 3.1) * .2; X[i] += (wx * v - wz * m) * dt; Z[i] += (wz * v + wx * m) * dt; Y[i] += (K[KIND[i]][2] + Math.sin(t * 1.7 + s * 2) * .06) * dt; n++; } A.live = n;
+  }
+
+  /* ---------- drawing: long soft threads, torn along their length ---------- */
+  let GP = null, GB = null; const QX = [-1, 1, -1, 1, 1, -1], QY = [-1, -1, 1, -1, 1, 1];
+  const VS = 'attribute vec3 aPos;attribute vec2 aQ;attribute vec3 aA;uniform mat4 uVP;varying vec2 vQ;varying vec3 vA;void main(){vQ=aQ;vA=aA;gl_Position=uVP*vec4(aPos,1.);}';
+  const FS = '/*nolight116*/precision mediump float;uniform vec3 uLit;uniform vec3 uCol[6];varying vec2 vQ;varying vec3 vA;float h(float n){return fract(sin(n)*43758.5);}float ns(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h(i),h(i+1.),f);}' +
+    'void main(){float s=vA.z,w=(ns(vQ.y*2.3+s)-.5)*.9+(ns(vQ.y*5.1+s*2.)-.5)*.35,d=abs(vQ.x-w*(1.-vQ.y*vQ.y*.4)),a=exp(-d*d*16.)+.35*exp(-d*d*4.);float gap=smoothstep(.28,.62,ns(vQ.y*3.7+s*1.7));a*=gap*(1.-vQ.y*vQ.y)*(1.-smoothstep(.75,1.,abs(vQ.x)))*vA.x;if(a<.004)discard;' +
+    'vec3 c=uCol[0];if(vA.y>.5)c=uCol[1];if(vA.y>1.5)c=uCol[2];if(vA.y>2.5)c=uCol[3];if(vA.y>3.5)c=uCol[4];if(vA.y>4.5)c=uCol[5];gl_FragColor=vec4(c*uLit*a,a);}';
+  const COL = new Float32Array(18); K.forEach((q, i) => { COL[i * 3] = q[4]; COL[i * 3 + 1] = q[5]; COL[i * 3 + 2] = q[6]; }); const LIT = new Float32Array(3);
+  function draw() {
+    const E = HH.oneEye16, hers = E && E.herSlow < .995 ? (1 - E.herSlow) / (1 - E.CALM) : 0, k = A.on && E ? Math.max(E.on || E.slow < .995 ? E.k : 0, hers) : 0; A.k = k; const now = performance.now(), dt = Math.min(.1, Math.max(0, (now - last) / 1000)); last = now;
+    if (k < .02) { was = 0; return; } if (was < .02) { lookT = 0; L.fill(0); T.fill(0); } move(dt * (hers ? E.herSlow : E.slow)); was = k; if (!A.live || !HU.frame) return;
+    if (!GP) { GP = mkProg(VS, FS); GB = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, GB); gl.bufferData(gl.ARRAY_BUFFER, DV.byteLength, gl.DYNAMIC_DRAW); }
+    let o = 0; for (let i = 0; i < N; i++) {
+      if (!L[i] || T[i] >= L[i]) continue; const x = X[i], y = Y[i], z = Z[i], cx = camEx - x, cy = camEy - y, cz = camEz - z, d = Math.hypot(cx, cy, cz) || 1; if (d > 60 || d < .7) continue; const u = T[i] / L[i], q = K[KIND[i]], a = k * q[3] * .3 * Math.min(1, u * 6) * (1 - u) * cl((d - .7) / 1.6, 0, 1) * cl((60 - d) / 25, 0, 1); if (a < .008) continue;
+      const len = .55 + u * 1.5, wd = (.1 + u * .3) * (1 + q[1] * .4), ti = Math.sin(SEED[i]) * .18; let sx = cy * wz - cz * ti, sy = cz * wx - cx * wz, sz = cx * ti - cy * wx; const l = Math.hypot(sx, sy, sz) || 1; sx *= wd / l; sy *= wd / l; sz *= wd / l;
+      for (let v = 0; v < 6; v++) { DV[o++] = x + sx * QX[v] + wx * len * QY[v]; DV[o++] = y + sy * QX[v] + ti * len * QY[v]; DV[o++] = z + sz * QX[v] + wz * len * QY[v]; DV[o++] = QX[v]; DV[o++] = QY[v]; DV[o++] = a; DV[o++] = KIND[i]; DV[o++] = SEED[i]; } }
+    if (!o) return; const F = HU.frame, lv = Math.max(F.sk.lvl, 0); for (let i = 0; i < 3; i++) LIT[i] = Math.max(F.sk.sc[i] * lv, F.amb, .16) * 1.15;
+    const pr = GP; gl.useProgram(pr.p); gl.bindBuffer(gl.ARRAY_BUFFER, GB); gl.bufferSubData(gl.ARRAY_BUFFER, 0, DV.subarray(0, o)); enableAttrs(pr.a.aPos, pr.a.aQ, pr.a.aA); gl.vertexAttribPointer(pr.a.aPos, 3, gl.FLOAT, false, 32, 0); gl.vertexAttribPointer(pr.a.aQ, 2, gl.FLOAT, false, 32, 12); gl.vertexAttribPointer(pr.a.aA, 3, gl.FLOAT, false, 32, 20);
+    gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uLit, LIT[0], LIT[1], LIT[2]); gl.uniform3fv(pr.u['uCol[0]'] || pr.u.uCol, COL); const cu = gl.isEnabled(gl.CULL_FACE); gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.drawArrays(gl.TRIANGLES, 0, o / 8); gl.depthMask(true); gl.disable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); if (cu) gl.enable(gl.CULL_FACE); A.drawn = o / 48; restoreProgE();
+  }
+  { const old = bloodDraw; bloodDraw = function () { const r = old.apply(this, arguments); const t = performance.now(); try { draw(); } catch (e) { A.err = String(e && e.stack || e).slice(0, 400); } A.ms += (performance.now() - t - A.ms) * .1; return r; }; }
+  return Object.assign(A, { carry, nose, wind, sources, SRC, get n() { return ns; }, get dir() { return [wx, wz, ws]; } });
+})();
+/* ===================== [SCENT 16] END ===================== */

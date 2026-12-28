@@ -22,7 +22,7 @@ HH.eyeClues16 = (() => {
   function offer(o, hers, now) {
     if (!o || o.dead || o.hidden || o.down72 || o.lie || o === P) return; const dx = o.x - P.x, dz = o.z - P.z, d = Math.hypot(dx, dz); if (d > REACH || d < .4) return;
     let w = WAS.get(o); if (!w) { w = { x: o.x, z: o.z, t: now, v: 0 }; WAS.set(o, w); return; }
-    const dt = now - w.t; if (dt > .05) { const m = Math.hypot(o.x - w.x, o.z - w.z); w.v = dt < 1.5 && m < 4 ? m / dt : 0; w.come = w.v > 0 && (o.x - w.x) * dx + (o.z - w.z) * dz < -.5 * m * d; w.x = o.x; w.z = o.z; w.t = now; } if (w.v < .22) return;
+    const dt = now - w.t; if (dt > .05) { const m = Math.hypot(o.x - w.x, o.z - w.z); w.v = dt < 1.5 && m < 4 ? m / dt : 0; w.come = w.v > 0 && (o.x - w.x) * dx + (o.z - w.z) * dz < -.5 * m * d; w.x = o.x; w.z = o.z; w.t = now; } if (w.v < .4) return;
     const f = (-Math.sin(P.yaw) * dx - Math.cos(P.yaw) * dz) / d; let s = d * (f > .8 ? .65 : f > 0 ? .85 : 1); if (EAGLE1.track === o) s *= .3; if (w.come && (o.hostile || o.red || pale(o))) s *= .45; for (const c of C) if (c.o === o) s *= .8;
     for (let i = 0; i < 3; i++) if (s < S3[i]) { for (let k = 2; k > i; k--) { S3[k] = S3[k - 1]; O3[k] = O3[k - 1]; } S3[i] = s; O3[i] = o; break; }
   }
@@ -47,16 +47,16 @@ HH.eyeClues16 = (() => {
     s.connect(lp); lp.connect(p); p.connect(g); g.connect(master); s.start(AC.currentTime + .005, clip.offset, clip.duration); s.onended = () => { s.disconnect(); lp.disconnect(); p.disconnect(); g.disconnect(); };
     A.steps++; const L = A.last || (A.last = {}); L.o = o; L.kind = kind; L.gain = gain; L.pan = p.pan ? p.pan.value : 0; L.hz = hz; L.d = d; L.at = AC.currentTime; L.rate = s.playbackRate.value;
   }
-  /* every picture while an Eye is open */
-  function tick(sec, open, hers) {
-    clock += sec; if (!open || !A.on) { if (C[0].o || C[1].o || C[2].o) for (const c of C) c.o = null; return; } if (typeof AC === 'undefined' || !AC) return;
+  /* every picture while an Eye is open. sec: real time; world: the time that passed on the island, which is what a walking speed is measured in (a slow phone draws fewer pictures and its island falls behind the clock) */
+  function tick(sec, world, open, hers) {
+    clock += world; if (!open || !A.on) { if (C[0].o || C[1].o || C[2].o) for (const c of C) c.o = null; return; } if (typeof AC === 'undefined' || !AC) return;
     try {
       if ((pickT -= sec) <= 0) { pickT = .25; choose(hers); }
-      for (const c of C) { const o = c.o; if (!o) continue; const m = Math.hypot(o.x - c.x, o.z - c.z); c.x = o.x; c.z = o.z; if (m > 2.5) { c.acc = 0; continue; } const w = WAS.get(o), slow = hers ? HH.oneEye16.herSlow : HH.oneEye16.slow; c.v = (w ? w.v : 0) / Math.max(.2, slow); c.acc += m; const L = stride(o, c.v) * (hurtLeg(o) ? c.side ? .72 : 1.25 : 1); if (c.acc >= L) { c.acc = Math.min(c.acc - L, L * .5); c.side = 1 - c.side; step(c); } }
+      for (const c of C) { const o = c.o; if (!o) continue; const m = Math.hypot(o.x - c.x, o.z - c.z); c.x = o.x; c.z = o.z; if (m > 2.5) { c.acc = 0; continue; } const w = WAS.get(o); c.v = w ? w.v : 0; c.acc += m; const L = stride(o, c.v) * (hurtLeg(o) ? c.side ? .72 : 1.25 : 1); if (c.acc >= L) { c.acc = Math.min(c.acc - L, L * .5); c.side = 1 - c.side; step(c); } }
     } catch (e) { A.err = String(e && e.stack || e).slice(0, 300); }
   }
-  { const E = HH.oneEye16; if (E) { let at = 0; const f = focusTick; focusTick = function () { const r = f.apply(this, arguments), now = performance.now(); tick(Math.min(.25, (now - (at || now)) / 1000), E.on && !paused && !inMenu, false); at = now; return r; };
-    const h = E.her; E.her = function (dt) { const s = h(dt); tick(dt, s < .995, true); return s; }; } }
+  { const E = HH.oneEye16; if (E) { let at = 0; const f = focusTick; focusTick = function (dt) { const r = f.apply(this, arguments), now = performance.now(); tick(Math.min(.25, (now - (at || now)) / 1000), dt, E.on && !paused && !inMenu, false); at = now; return r; };
+    const h = E.her; E.her = function (dt) { const s = h(dt); tick(dt, dt * s, s < .995, true); return s; }; } }
   return Object.assign(A, { C, tick, stride, REACH });
 })();
 /* ===================== [EYE CLUES 16] END ===================== */
