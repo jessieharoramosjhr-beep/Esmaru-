@@ -53,7 +53,7 @@ docs/KILL-MEMORY.md,docs,9614,e496ead6b11f1578c6ed470074ee6376f6cbf538
 docs/LANDING-CRAWL.md,docs,33271,50ca585146706933f627f0bc422e87a85396807d
 docs/LANGUAGE-CHECKERS.md,docs,11548,c81f5f24061addfc8fdcf7ff295b6a62ad6f116c
 docs/LEADS-LOOK.md,docs,11712,b8848ab25403b5c98b94b4bd2a2da0ecd3b6d660
-docs/LIGHT-IN-SHADE.md,docs,20507,15dac033e00130c8fc9c5d8f0b159fc08181c9e1
+docs/LIGHT-IN-SHADE.md,docs,21095,af84ace2441774b3ad83310234708423a59fb554
 docs/LIGHT.md,docs,14930,0ca938bdb447dcc2c59c569903471208e9f98a19
 docs/LISUNA-BODY-MEMORY.md,docs,11046,aaf44fb47cea2f2bed3250c4fc564a5efa28a5fa
 docs/LISUNA-BODY.md,docs,6518,8ca1f5aee6b54c534ce5b32740bc50e95a25ae23
@@ -342,7 +342,7 @@ docs/scripts/open/feet-to-the-sea/Esmaru_Feet_to_the_Sea_Playable_Scene_and_Voic
 docs/scripts/open/feet-to-the-sea/README.md,docs/scripts,2123,4e901b5aced46cf3e3af7cf7e29f11bdd2ebf900
 docs/scripts/open/feet-to-the-sea/dialogue.md,docs/scripts,7783,72f982d2e3aa3fa864899e24525ce169600d0d3a
 docs/scripts/open/feet-to-the-sea/elevenlabs.md,docs/scripts,20027,e3009bd3ecbe07b3c1c11c8b29bbc7ee59b9065c
-docs/unfinished-work.md,docs,28210,1d24cd894df08b98cb0a01625194bda329c96c07
+docs/unfinished-work.md,docs,28200,e24125a26eb8d5a3230bf7fb97582998c1370b4e
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
 game/audio/READ-ME.txt,game/audio,680,71571d15471c92dc8662b088adc783691a3705e8
 game/audio/amb/MANIFEST.json,game/audio/amb,17279,48549f1831865352721cb38a1ab4a3ccdf040efb
@@ -1423,9 +1423,9 @@ qa/dev-tools/3-cave-chamber.png,qa,445637,5962f40aa5956e6c1d5807d81af12837f84c50
 qa/dev-tools/4-map-crosshair.png,qa,1113407,bd69fc66f9592438e34be5a5696bb25e73253c03
 qa/dev-tools/4b-world-report.png,qa,733307,c11fd9216e8cb6d95a2543f403e66b44e361dd66
 qa/dev-tools/5-after-jump.png,qa,1268495,5ae41024adac3b53940854288f41e1c700952abd
-qa/dragon-tree/1-from-the-vale.png,qa,1416333,16df1ce9eac87c460e1ad3fef9a88fb26a6dee72
-qa/dragon-tree/2-under-the-crown.png,qa,1322259,0198419b88357c9af1237a00ffa6142bf20b55ce
-qa/dragon-tree/3-far.png,qa,1450484,634e5bb7bc038340642a684a0c0e73ba1cff7b3b
+qa/dragon-tree/1-from-the-vale.png,qa,1266376,052b4573132d8fdc904c4f3aafba650c83d745e7
+qa/dragon-tree/2-under-the-crown.png,qa,1003941,1b702d7dac26e1c17baefa69582ae1942b86947a
+qa/dragon-tree/3-far.png,qa,1272183,83b11cbb1ec674cc404a9c9141df77a41697f900
 qa/eagle-eye/1-level-I.png,qa,1187932,802f89b16118ccf4f9a288584c75314adab5a673
 qa/eagle-eye/2-level-II-plants.png,qa,1118354,d3f1141988c83e8649f2256712776689f63b5c5a
 qa/eagle-eye/3-level-III-trail.png,qa,1182068,3d17df2d68a93373162edb44d6a22ea5e7185743

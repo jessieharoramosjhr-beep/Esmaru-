@@ -218,9 +218,9 @@
 | [qa/dev-tools/4-map-crosshair.png](../../../qa/dev-tools/4-map-crosshair.png) | 1113407 |
 | [qa/dev-tools/4b-world-report.png](../../../qa/dev-tools/4b-world-report.png) | 733307 |
 | [qa/dev-tools/5-after-jump.png](../../../qa/dev-tools/5-after-jump.png) | 1268495 |
-| [qa/dragon-tree/1-from-the-vale.png](../../../qa/dragon-tree/1-from-the-vale.png) | 1416333 |
-| [qa/dragon-tree/2-under-the-crown.png](../../../qa/dragon-tree/2-under-the-crown.png) | 1322259 |
-| [qa/dragon-tree/3-far.png](../../../qa/dragon-tree/3-far.png) | 1450484 |
+| [qa/dragon-tree/1-from-the-vale.png](../../../qa/dragon-tree/1-from-the-vale.png) | 1266376 |
+| [qa/dragon-tree/2-under-the-crown.png](../../../qa/dragon-tree/2-under-the-crown.png) | 1003941 |
+| [qa/dragon-tree/3-far.png](../../../qa/dragon-tree/3-far.png) | 1272183 |
 | [qa/eagle-eye/1-level-I.png](../../../qa/eagle-eye/1-level-I.png) | 1187932 |
 | [qa/eagle-eye/2-level-II-plants.png](../../../qa/eagle-eye/2-level-II-plants.png) | 1118354 |
 | [qa/eagle-eye/3-level-III-trail.png](../../../qa/eagle-eye/3-level-III-trail.png) | 1182068 |
