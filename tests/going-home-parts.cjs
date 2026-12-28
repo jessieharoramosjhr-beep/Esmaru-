@@ -92,6 +92,10 @@ module.exports={STORY:{home:{...TOLD},alone:{fold:'kept',warning:'silent'},shore
     const r=await k.stones(300000,{4:'shore-6-the-stones',13:'shore-7-covered'});ok(r.q.live==='after'&&r.mine===r.q.set,'every stone is hers: '+r.mine);
     await k.scene('after',[['the last stone',1],['they go',5,'shore-8-nobody'],['the sea',4,'shore-9-the-sea']]);
     const s=await k.up(),v=s.grave16;ok(s.strand==='shore'&&v.on==='shore','she lies where Lisuna dug: '+JSON.stringify(v));
+    /* and Two Taps: nothing at the grave; once, when she walks away from it, inland */
+    await J("(()=>{const play=NIGHT16.sting;window.__plays57=0;NIGHT16.sting=function(n,o){const c=play(n,o);if(n==='two-taps'){window.__plays57++;window.__cue57=c}return c};return 1})()");await wait(1500);ok(await J('__plays57')===0,'at the grave there is no music');
+    const in1=await J(`(()=>{const h=HH.lisunaDays.live().L.start,b=HH.lisunaDays.live().story.grave16;for(let r=24;r<=68;r+=2)for(let i=0;i<18;i++){const a=Math.atan2(h.x-b.x,h.z-b.z)+(i%2?1:-1)*i*.09,x=b.x+Math.sin(a)*r,z=b.z+Math.cos(a)*r,y=c117Gy(x,z);if(y<SEA+3||!standOK(x|0,(y+.1)|0,z|0)||get(x|0,terrainHeights[(x|0)+(z|0)*SX],z|0)===SAND)continue;P.x=x;P.z=z;P.y=y;P.yaw=Math.atan2(x-h.x,z-h.z);P.pitch=0;return r}return 0})()`);
+    await stick(-.5);await wait(900);await stick(0);for(let i=0;i<60&&!await J('!!window.__cue57&&__cue57.a.currentTime>.3');i++)await wait(200);const u=await J('[__plays57,window.__cue57?+__cue57.a.currentTime.toFixed(1):-1,window.__cue57?__cue57.t:0,HH.openAir16.err||NIGHT16.err||null]');ok(in1>0&&u[0]===1&&u[1]>.3&&u[2]>.5,'on her way inland Two Taps plays, once: '+JSON.stringify([in1,...u]));
     /* another day, and it was too low */
     const live="HH.lisunaDays.live().story.grave16";await G(`(()=>{const v=${live};v.low=1;v.id='yesterday';P.x=v.x+1.2;P.z=v.z+1.2;P.y=c117Gy(P.x,P.z)+.05;P.vx=P.vz=0;P.yaw=Math.atan2(-(v.x-P.x),-(v.z-P.z));P.pitch=-.5;return 1})()`);await wait(1200);
     const w=await J(live);ok(w.low===2&&w.set.length===9,'a tide has been over it: '+w.set.length+' stones left');await shot('shore-10-after-the-tide');
