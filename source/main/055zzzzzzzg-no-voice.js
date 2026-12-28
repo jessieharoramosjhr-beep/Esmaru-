@@ -74,7 +74,7 @@ HH.noVoice16 = (() => {
   V.home = (s, id, L) => { if (!V.on || V.busy || !s.hoarse16 || s.hoarse16.milk || !L.start) return false; const p = s.prep16, t = p ? hour(p) : 12; if (id !== 'night16' && t < 17 && t > 6) return false; if (Math.hypot(P.x - L.start.x, P.z - L.start.z) > 5 && Math.hypot(P.x - spot(L).x, P.z - Q.z) > 5 || !V.gone(s) || !mumAlive()) return false; return true; };
   V.owed = s => V.on && !V.busy && s && s.hoarse16 && !s.hoarse16.milk && V.gone(s) && mumAlive();
 
-  V.LIP = [-.012, -.100]; V.CHEEK = [.088, .035, -.050]; V.NEAR = [.42, .24, .12]; /* how far she comes, to which side (the side her hand has the shortest way from), how much she leans */
+  V.LIP = [.022, -.085]; V.CHEEK = [.088, .035, -.050]; V.NEAR = [.42, .24, .12]; /* how far she comes, to which side (the side her hand has the shortest way from), how much she leans */
   const WARM = [1, .56, .25], CUP = { roll: .15, out: .35, wrist: -.15 }, SIP = { roll: .15, out: .35, wrist: -.15 }, SIPS = { roll: .15, out: 1.1, wrist: -.15 } /* close to her face the upper arm has to turn in, or the elbow goes up behind her */, FACEH = V.FACEH = { roll: .35, out: .35, wrist: -.35 }, lamp = { x: 0, y: 0, z: 0 };
   function which(x0, z0) { /* the way they sit: level under both of them, and room for her to come */ let best = 0, b = 1e9; for (let i = 0; i < 16; i++) { const a = i / 16 * 6.28318, s = Math.sin(a), c = Math.cos(a); let k = 0; for (const r of [-.5, .5, 1.2, 1.9, 2.5]) { const x = x0 + s * r, z = z0 + c * r, y = gy(x, z); k += Math.abs(y - Q.y) * (r > 1 ? 1.2 : 4); if (!standOK(Math.floor(x), Math.floor(y + .1), Math.floor(z))) k += r > 1 ? 2 : 8; if (!HH.lastLine16.open(x0, Q.y + 1, z0, x, y + 1, z, .25)) k += 4; } if (k < b) { b = k; best = a; } } return best; }
 
