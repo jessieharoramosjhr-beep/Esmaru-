@@ -2,6 +2,7 @@
 
 Jessie, 28 December 2026: "make the scene sound like where it's supposed to be. Like, make it sound like it's outside. Make it sound like it's echoing when she's yelling on the island."
 Built for [The Last Line](scripts/lisuna/open/the-last-line/README.md); the shore part is heard everywhere on the island.
+Houses, and why the open has no room at all: [Place sound](PLACE-SOUND.md).
 Code: `source/main/055zzzzzzz1-open-air.js` (`HH.openAir16`) and `ambTargets` in `source/soundtrack/hearth-soundscape.js`.
 
 **[S]** sourced, **[G]** a game inference. Marked "by search": read in the search engine's summary of the page, not on the page itself, because this machine may not open it.

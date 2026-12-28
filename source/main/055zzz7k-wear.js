@@ -31,22 +31,23 @@ const WEAR16 = (() => {
   const LS = LEADSKIN16, ROOT = 'characters/wear/', BODY = 'characters/people/', STRIDE = 40, MATS = 12, der = LS.der, lod_ = !!gl.getExtension('EXT_shader_texture_lod') && der;
   const api = { on: true, err: null, draws: 0, tris: 0, ms: 0, sets: new Map(), index: null, last: null, stat: {} };
   const cl = (v, a, b) => v < a ? a : v > b ? b : v, low = () => { try { return (S.quality ?? 1) === 0 || HU.res < .7; } catch (_) { return false; } }, fail = (w, x) => { api.err = w + ' ' + String(x && x.stack || x).slice(0, 400); };
+  const small = () => low() || (() => { try { return iosGpu131 || (navigator.deviceMemory || 8) <= 4 || matchMedia('(pointer:coarse)').matches; } catch (_) { return true; } })();   /* pictures by what the device can hold, not by the quality setting (28 Dec 2026, docs/PERFORMANCE.md) */
   api.range = () => low() ? 10 : 22; api.usable = () => api.on && S.wear16 !== false && !(prog && !prog.p);
   /* ================= 1. the pictures of cloth, shared by everybody ================= */
   const PIC = new Map(), PICOF = { linen: 'linen', fulled: 'fulled', felt: 'fulled', wool: 'fulled', twill: 'twill', fustian: 'fustian', velvet: 'velvet', brocade: 'brocade' }, CELL = { leather: 0, leatherworn: 1, 'leather-worn': 1, cord: 2, metal: 3, brass: 3, iron: 3 };
   const NEAR = { fustian: ['twill', 'linen'], twill: ['fustian', 'fulled'], velvet: ['fulled'], fulled: ['twill'], linen: ['fustian'], brocade: ['twill'] };   /* a fifth weave in one set takes the likest of the four */
   let fab = null, grey = null;
-  const image = u => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(Error(u)); im.src = u; }), frame = () => new Promise(r => { let done = false; const go = () => { if (!done) { done = true; r(); } }; requestAnimationFrame(go); setTimeout(go, 120); });
+  const image = u => ASTC1500.image(u)/* the folds come pressed where the chip reads that (000z) */, frame = () => new Promise(r => { let done = false; const go = () => { if (!done) { done = true; r(); } }; requestAnimationFrame(go); setTimeout(go, 120); });
   function texture(src, wrap, half) {
     const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const old = gl.getParameter(gl.TEXTURE_BINDING_2D), t = gl.createTexture(), an = gl.getExtension('EXT_texture_filter_anisotropic'); let im = src;
-    if (half && src.width) { im = document.createElement('canvas'); im.width = src.width >> 1; im.height = src.height >> 1; const c = im.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(src, 0, 0, im.width, im.height); }
+    if (half && src.width && !src.pressed16) { im = document.createElement('canvas'); im.width = src.width >> 1; im.height = src.height >> 1; const c = im.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(src, 0, 0, im.width, im.height); }
     gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); if (im.width) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, im);
     if (im.width) gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, im.width ? gl.LINEAR_MIPMAP_LINEAR : gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); if (an && im.width) gl.texParameteri(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, low() ? 4 : 8);
     const w = wrap ? gl.REPEAT : gl.CLAMP_TO_EDGE; gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, w); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, w); gl.bindTexture(gl.TEXTURE_2D, old); gl.activeTexture(unit); return t;
   }
   const blank = () => grey || (grey = texture(new Uint8Array([128, 128, 128, 255]), true));
   function picture(name) {   /* a cloth picture; until it has come the cloth is drawn smooth, never missing */
-    let p = PIC.get(name); if (!p) { PIC.set(name, p = { t: null, used: 0, n: 0 }); p.wait = image(ROOT + 'fabric-' + name + '.jpg?v=' + (fab && fab.v || 0)).then(async im => { await frame(); if (PIC.get(name) === p) p.t = texture(im, name !== 'trim', low()); }).catch(x => fail('picture', x)); } return p;
+    let p = PIC.get(name); if (!p) { PIC.set(name, p = { t: null, used: 0, n: 0 }); p.wait = image(ROOT + 'fabric-' + name + '.jpg?v=' + (fab && fab.v || 0)).then(async im => { await frame(); if (PIC.get(name) === p) p.t = texture(im, name !== 'trim', small()); }).catch(x => fail('picture', x)); } return p;
   }
   /* ================= 2. which set: the list of what has been made, and who wears what ================= */
   const WHO = { gil: 'gil-day', hesa: 'hesa-day', tavi: 'tavi-day', mateo: 'mateo-day' }, LINEN = 'mateo-linen', BY = { bathRiver1: LINEN };   /* BY: an outfit of the wardrobe (law.outfit) -> a set. LINEN: the breeches next to the skin, for whoever has them, when everything else is off */
@@ -82,7 +83,7 @@ const WEAR16 = (() => {
     const J = await ask(f + '.json' + v).then(r => r.json()), JB = await ask(bodyFile(J, e.slug) + '.json').then(r => r.json());
     const [ab, sk, im] = await Promise.all([ask(f + '.bin' + v).then(r => r.arrayBuffer()), ask(bodyFile(J, e.slug) + '.bin').then(r => r.arrayBuffer()), image(ROOT + e.set + '-fold.jpg?v=' + (J.pics || I.v || 0))]);
     if (J.stride !== STRIDE) throw Error('stride ' + J.stride); const g = make(e, J, ab, JB, sk); for (;;) { until = performance.now() + (low() ? 3 : 6); if (g.next().done) break; await frame(); if (e.state !== 2) return; }
-    await frame(); e.fold = texture(im, false, low()); e.J = J; for (const n of e.pics) if (n) picture(n).n++; picture('trim').n++; e.state = 1; api.made = (api.made || 0) + 1;
+    await frame(); e.fold = texture(im, false, small()); e.J = J; for (const n of e.pics) if (n) picture(n).n++; picture('trim').n++; e.state = 1; api.made = (api.made || 0) + 1;
   }
   const late = () => performance.now() > until;
   function* make(e, J, ab, JB, sk) {
@@ -325,7 +326,7 @@ ${'\n#define step(a,b) 1.\n'}float bz=uBlood*smoothstep(.4,.9,h)*(1.-smoothstep(
       try { const p = api.setOf(dn, age ?? 30, ok, plan); if (!p || p.slug === 'mateo' && typeof MATEO16 !== 'undefined' || p.slug === 'lisuna') return; const d = Math.hypot(x - camEx, z - camEz); if (d > api.range() * 1.9) return; const e = api.take(p.set, p.slug, d); if (e && e.state === 1 && d < api.range()) { dress = e; cur = dn; bare = null; } } catch (q) { fail('before', q); }
     }, { id: 'drawHumanMesh@wear16-first', owner: 'claudeB', order: 899998 });
     HH.on('drawHumanMesh:before', function () {
-      if (!dress) return; if (!taken) { cur = dress = null; return; } const u = HU.prog && HU.prog.u; body = taken; if (!api.under(dress, body)) body = null; if (u && u.uGarb16) { gl.useProgram(HU.prog.p); gl.uniform1f(u.uGarb16, 2); }
+      if (!dress) return; if (!taken) { cur = dress = null; return; } const u = HU.prog && HU.prog.u; body = taken; if (!api.under(dress, body)) body = null; if (u && u.uGarb16) { gl.useProgram(HU.prog.p); gl.uniform1f(u.uGarb16, 2); HU.now16 = HU.over16 = cur; }
     }, { id: 'drawHumanMesh@wear16', owner: 'claudeB', order: 900002 });
     HH.on('drawHumanMesh:after', function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
       const e = dress, b = body, E = taken; dress = body = null; cur = null; if (b) api.back(b); if (!e || !dn) return; let R = people.get(dn); if (!R) people.set(dn, R = fresh()); if ((R.n++ & 15) === 0) { R.wet = rd('uBathWet'); R.dirt = rd('uDirt'); R.blood = rd('uBlood'); }
@@ -334,7 +335,7 @@ ${'\n#define step(a,b) 1.\n'}float bz=uBlood*smoothstep(.4,.9,h)*(1.-smoothstep(
     }, { id: 'drawHumanMesh@wear16after', owner: 'claudeB', order: 900021 });
     if (typeof c117Cast === 'function') { const c0 = c117Cast; c117Cast = function () { const a = c0.apply(this, arguments); if (a && a.hat && api.capped(a.dna, a.age, a.ok)) a.hat = null; return a; }; }
     /* how long clothes have not been worn counts only while there are pictures: come back to the game after some minutes elsewhere, all were let go, and he stood in his old ones until they had loaded again */
-    let sweep = 0, seen = 0; HH.on('render:before', function () { api.lastDraws = api.draws; api.lastTris = api.tris; api.lastMs = api.ms; count++; ncast = 0; api.draws = api.tris = api.ms = 0; clock = performance.now(); const idle = seen ? clock - seen : 0; seen = clock; if (idle > 1500) { for (const e of api.sets.values()) e.used += idle; for (const p of PIC.values()) p.used += idle; } if (clock - sweep < 5000) return; sweep = clock; const keep = low() ? 40000 : 120000; for (const [k, e] of api.sets) if (e.state === 1 && (clock - e.used > keep || S.wear16 === false)) { free(e); api.sets.delete(k); } for (const [k, p] of PIC) if (p.t && p.n <= 0 && clock - p.used > keep) { gl.deleteTexture(p.t); PIC.delete(k); } }, { id: 'render@wear16', owner: 'claudeB', order: 10, stage: 'render#light116' });
+    let sweep = 0, seen = 0; HH.on('render:before', function () { api.lastDraws = api.draws; api.lastTris = api.tris; api.lastMs = api.ms; count++; ncast = 0; api.draws = api.tris = api.ms = 0; clock = performance.now(); const idle = seen ? clock - seen : 0; seen = clock; if (idle > 1500) { for (const e of api.sets.values()) e.used += idle; for (const p of PIC.values()) p.used += idle; } if (clock - sweep < 5000) return; sweep = clock; const keep = (S.quality ?? 1) === 0 ? 40000 : 300000;   /* longer than any memory or cut to another place: room() already limits how many there are */ for (const [k, e] of api.sets) if (e.state === 1 && (clock - e.used > keep || S.wear16 === false)) { free(e); api.sets.delete(k); } for (const [k, p] of PIC) if (p.t && p.n <= 0 && clock - p.used > keep) { gl.deleteTexture(p.t); PIC.delete(k); } }, { id: 'render@wear16', owner: 'claudeB', order: 10, stage: 'render#light116' });
   }
   try { window.WEAR16 = api; } catch (_) {} return api;
 })();

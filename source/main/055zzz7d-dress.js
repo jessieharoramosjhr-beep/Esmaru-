@@ -714,7 +714,7 @@ const GARB16 = (() => {
   }
 
   /* ================= 10. made, kept and freed ================= */
-  const low = () => { try { return (S.quality ?? 1) === 0 || HU.res < .7; } catch (_) { return false; } }, room = () => low() ? 9 : 24, reach = () => low() ? 10 : 24;
+  const low = () => { try { return (S.quality ?? 1) === 0 || HU.res < .7; } catch (_) { return false; } }, room = () => (S.quality ?? 1) === 0 ? 9 : 24, reach = () => low() ? 10 : 24;   /* a cut set of clothes is 0.4 MB. low() also follows how finely the person now being drawn is made (HU.res): asked there, the room shrank to nine whenever somebody far off was drawn, and others lost their clothes */
   const caught = new Map(), skins = api.sets; let job = null, frame = 0, clock = 0, mine = null, kids = null, taken = null;
   api.usable = () => api.on && S.garb16 !== false && S.dress16 !== false && S.cloth16 !== false && S.cloth117 !== false && CM.on !== false && !!CM.glsl && !(prog && !prog.p);
   /* whose clothes these are: the Keilan, in the hide and rush of 032. The mixed and mainland dress is not cut here */
@@ -754,17 +754,23 @@ const GARB16 = (() => {
     if (skins.size >= room()) { let far = null; for (const q of skins.values()) if (q.state !== 0 && q.state !== 2 && (!far || (q.used < clock - 900 ? 1e6 : q.d) > (far.used < clock - 900 ? 1e6 : far.d))) far = q; if (!far || far.used >= clock - 900 && far.d < dist + 4) return null; free(far); }
     skins.set(key, e = { key, dn, look, model, state: 0, used: clock, d: dist, vb: null, ib: null, lod: null, body: null, O: null }); return e;
   }
+  /* clothes a scene is about to need (055zzzl): asked for minutes before, cut in what little time a picture has left over when nobody else waits, and kept until they are worn */
+  api.early = (dn, age, model) => { if (!api.usable() || !dn || skins.size > room() - 3) return false; const look = lookOf(dn, age); if (!look) return false; const key = model ? (PEOPLE16.sewn(model) ? 'sewn:' : 'model:') + model : keyOf(dn, age), e = skins.get(key);
+    if (e) { if (e.used < performance.now()) e.used = performance.now() + EARLY; return true; } skins.set(key, { key, dn, look, model: model || null, state: 0, used: performance.now() + EARLY, d: 99, vb: null, ib: null, lod: null, body: null, O: null }); return true; };
   function start(e) {
-    if (e.model) { e.state = 3; const J = PEOPLE16.sets.get(e.model)?.J; if (!J) { e.state = 0; return; } fetch('characters/people/' + e.model + '.bin').then(r => { if (!r.ok) throw Error('bin ' + r.status); return r.arrayBuffer(); }).then(ab => { e.body = modelBody(J, ab); e.spot = e.body.spot; e.state = 2; }).catch(x => { e.state = -1; api.err = String(x && x.message || x); }); return; }
-    const c = caught.get(e.key); if (!c) { skins.delete(e.key); return; } c.t = clock; e.body = bodyOf(c); e.state = 2;
+    if (e.model) { e.state = 3; const J = PEOPLE16.sets.get(e.model)?.J; if (!J) { e.state = 0; if (e.used > clock) e.d++; return; } fetch('characters/people/' + e.model + '.bin').then(r => { if (!r.ok) throw Error('bin ' + r.status); return r.arrayBuffer(); }).then(ab => { e.body = modelBody(J, ab); e.spot = e.body.spot; e.state = 2; }).catch(x => { e.state = -1; api.err = String(x && x.message || x); }); return; }
+    const c = caught.get(e.key); if (!c) { if (e.used > clock) e.d++; else skins.delete(e.key); return; } c.t = clock;   /* their body or their model isn't there yet: the next one's turn */ e.body = bodyOf(c); e.state = 2;
   }
-  let was = 0, pace = 16;
+  let was = 0, pace = 16; const EARLY = 3e5;
   function work(give) {
     if (!job) { let b = null; for (const e of skins.values()) if ((e.state === 0 || e.state === 2) && (!b || e.d < b.d)) b = e; if (!b) return; if (b.state === 0) return start(b); job = { e: b, g: make(b) }; }
-    const t = performance.now(), ms = give || (typeof CHARLAB !== 'undefined' && CHARLAB.on ? 14 : low() ? 2 : pace < 18 ? 5 : 3); until = t + ms;
+    const t = performance.now(); let calm = job.e.used > clock; if (calm) for (const e of skins.values()) if (e !== job.e && e.used <= clock && (e.state === 0 || e.state === 2)) calm = false;
+    const ms = give || (typeof CHARLAB !== 'undefined' && CHARLAB.on ? 14 : calm ? 1.5 : low() ? 2 : pace < 18 ? 5 : 3); until = t + ms;
     try { while (performance.now() < until) if (job.g.next().done) { job = null; break; } } catch (x) { api.err = String(x && x.stack || x).slice(0, 500); if (job) { job.e.state = -1; job.e.body = null; } job = null; } api.worst = Math.max(api.worst, performance.now() - t);
   }
   api.tick = () => { frame++; clock = performance.now(); work(); };   /* the lab has no frame of the game's own */
+  /* behind a dark (WARM16, 055zzzzzzz): whoever is within so many metres and not dressed yet, with ms to do something about it. Says how many still wait */
+  api.hurry = (ms, within) => { if (!api.usable()) return 0; clock = performance.now(); let n = 0; for (const e of skins.values()) if (e.d < within && (e.state === 0 || e.state > 1)) { n++; if (e.state === 0) start(e); } if (n && ms) work(ms); return n; };
   /* until everything asked for is there (tests, the lab) */
   api.finish = () => { let n = 0; while (n++ < 4000 && [...skins.values()].some(e => e.state === 0 || e.state === 2)) work(); return api.last; };
   if (typeof HH !== 'undefined' && typeof huProg === 'function') {
@@ -797,7 +803,7 @@ const GARB16 = (() => {
       isw117Draw = function (dn) { if (kids !== dn || !dn || bare) return w0.apply(this, arguments); bare = true;
         try { return w0.apply(this, arguments); } finally { bare = false; for (let i = 0; i < back.length; i += 2) { const st = back[i]; st.g16sim = st.sim16; st.sim16 = back[i + 1]; st.pieces = st.g16of; } back.length = 0; } }; }
     const take0 = PEOPLE16.take, drop0 = PEOPLE16.drop; PEOPLE16.take = function () { return taken = take0.apply(this, arguments) || null; }; PEOPLE16.drop = function () { taken = null; return drop0.apply(this, arguments); };
-    HH.on('drawHumanMesh:before', function () { taken = null; mine = null; kids = null; }, { id: 'drawHumanMesh@garb16-first', owner: 'claudeB', order: 899999 });
+    HH.on('drawHumanMesh:before', function () { taken = null; mine = null; kids = null; HU.now16 = HU.over16 = null; }, { id: 'drawHumanMesh@garb16-first', owner: 'claudeB', order: 899999 });
     HH.on('drawHumanMesh:before', function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
       const u = HU.prog && HU.prog.u; if (!u || !u.uGarb16) return; let hide = 0;
       /* a dress sewn for someone (055zzz7b) is all they wear: the old clothes and the old skirt go, whatever the cloth settings say. The Pale keep their old
@@ -806,7 +812,7 @@ const GARB16 = (() => {
       try { if (dn && !no && api.usable() && !(opts && opts.pale && !sewn && !dn.storyWear16)) { const look = lookOf(dn, age); if (look) {
         const d = Math.hypot(x - camEx, z - camEz), f = m ? m.name : null, own_ = !m && (() => { const q = PEOPLEHAIR16.fileOf(dn); return !!q && PEOPLE16.own.has(q); })(), e = own_ ? null : ask(m ? (sewn ? 'sewn:' : 'model:') + f : keyOf(dn, age), dn, look, f, d);
         if (e && e.state === 1 && d < reach() * 1.15) { mine = e; own.set(dn, e); hide = m ? 2 : 1; if (m) under(e); if (look.age < 18) kids = dn; } } } } catch (q) { mine = null; hide = 0; api.err = 'before ' + String(q && q.stack || q).slice(0, 300); }
-      gl.useProgram(HU.prog.p); gl.uniform1f(u.uGarb16, hide);
+      gl.useProgram(HU.prog.p); gl.uniform1f(u.uGarb16, hide); HU.now16 = dn; HU.over16 = hide > 1 ? dn : null;   /* nothing of the old body shows: 055zzzzzzx need not send it */
     }, { id: 'drawHumanMesh@garb16', owner: 'claudeB', order: 900001 });
     /* while a scene is still behind its first dark (055zzz7b), whoever is near gets dressed there, where a pause is not seen; that dark ends by itself after nine seconds */
     if (PEOPLE16.ready) { const r0 = PEOPLE16.ready; PEOPLE16.ready = function () { if (!r0.apply(this, arguments)) return false; if (!api.usable() || !document.getElementById('arriving16')) return true; clock = performance.now(); let wait = false; for (const e of skins.values()) if (e.d < 9 && (e.state === 0 || e.state > 1)) { wait = true; if (e.state === 0) start(e); } if (wait) work(60); return !wait; }; }
@@ -816,7 +822,7 @@ const GARB16 = (() => {
       try { if (!draw(e, y, L, e.model ? .006 : .012, R, Math.hypot(x - camEx, z - camEz))) e.state = -1; } catch (q) { e.state = -1; CM.unbind(); api.err = 'draw ' + String(q && q.stack || q).slice(0, 400); }
       PEOPLEHAIR16.handBack(dn, age, ok, eff);
     }, { id: 'drawHumanMesh@garb16after', owner: 'claudeB', order: 900020 });
-    HH.on('render:before', function () { frame++; clock = performance.now(); pace += (Math.min(60, clock - was) - pace) * .1; was = clock; crowd = api.tris > (low() ? 150e3 : 420e3) ? Math.max(.3, crowd * .94) : Math.min(1, crowd * 1.01); api.crowd = crowd; api.lastDraws = api.draws; api.lastTris = api.tris; api.draws = api.tris = 0; if (!api.usable()) { if (S.garb16 === false && skins.size) for (const e of [...skins.values()]) free(e); return; } work(); if ((frame & 127) === 0) for (const e of [...skins.values()]) if (clock - e.used > 60000 && e.state !== 3) free(e); }, { id: 'render@garb16', owner: 'claudeB', order: 9, stage: 'render#light116' });
+    HH.on('render:before', function () { frame++; clock = performance.now(); pace += (Math.min(60, clock - was) - pace) * .1; was = clock; crowd = api.tris > (low() ? 150e3 : 420e3) ? Math.max(.3, crowd * .94) : Math.min(1, crowd * 1.01); api.crowd = crowd; api.lastDraws = api.draws; api.lastTris = api.tris; api.draws = api.tris = 0; if (!api.usable()) { if (S.garb16 === false && skins.size) for (const e of [...skins.values()]) free(e); return; } work(); if ((frame & 127) === 0) for (const e of [...skins.values()]) if (clock - e.used > 3e5 && e.state !== 3) free(e);   /* five minutes: Ralena's memory of the raid lasts a minute and a half, and after one minute everybody at the supper had to be dressed anew (28 Dec 2026) */ }, { id: 'render@garb16', owner: 'claudeB', order: 9, stage: 'render#light116' });
   }
   api._ = { near, skinG, HIT, settle, runs, wearOf, stuffOf, make, caught, dress, girdle, cap, frontMap, beads, tucked, packer, pack, fewer, cutter, tops, waist, cuffs, feet, BRIEF, measure, limb, coat, piece, wind, onChart, arc, ribbon, bead, sheet, normals, path, ST, WT, NB, NA, NX, NK, chR, chW, fanR, noise, slice(ms) { until = performance.now() + ms; } };
   try { window.GARB16 = api; } catch (_) {} return api;

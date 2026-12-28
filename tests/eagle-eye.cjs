@@ -83,7 +83,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   /* level II: plants */
   await G(`(CORE.f=100,EAGLE1.gainXp(60-EAGLE1.S.xp,'test'),1)`);
   ok(await J(`EAGLE1.S.lvl`) === 1, 'level II at 60 experience');
-  const plant = await J(`(()=>{let b=null,bd=1e9;for(const f of F119.plan||[]){if(!GATHER119[f.kind])continue;try{if(gone119(f))continue}catch(_){}const d=Math.hypot(f.x-P.x,f.z-P.z);if(d<bd){bd=d;b=f}}if(!b)return null;if(bd>20){P.x=b.x+6;P.z=b.z;}P.yaw=Math.atan2(-(b.x-P.x),-(b.z-P.z));P.pitch=-.15;return {kind:b.kind,d:Math.round(Math.hypot(b.x-P.x,b.z-P.z))}})()`);
+  const plant = await J(`(()=>{let b=null,bd=1e9;for(const f of F119.plan||[]){if(!GATHER119[f.kind])continue;try{if(gone119(f))continue}catch(_){}const d=Math.hypot(f.x-P.x,f.z-P.z);if(d>3&&d<bd){bd=d;b=f}}if(!b)return null;/* not the one at your feet: every run lands somewhere new, and once it stood on a rush and looked for it out at sea */if(bd>20){P.x=b.x+6;P.z=b.z;}P.yaw=Math.atan2(-(b.x-P.x),-(b.z-P.z));P.pitch=-.15;return {kind:b.kind,d:Math.round(Math.hypot(b.x-P.x,b.z-P.z))}})()`);
   console.log('   nearest gatherable plant', JSON.stringify(plant));
   await page.waitForTimeout(800); await press(); await until(`CB.eagle>0`);
   s = await J(`{eagle:+CB.eagle.toFixed(1),plants:document.querySelectorAll('#eagleMarks span.plant').length}`);

@@ -507,7 +507,8 @@ HH.firstNight=(()=>{
     }
     // For the tests: any page of the evening put up as the game puts it up (tests/acted-pages.cjs).
     if(window.__HH_TEST)HH.firstNight.live=()=>({scene,story,island,el,depart,days});
-    return {frame,input,exit,low,moving:()=>!!birthday||!!direction||!!chase||watch||!!reel,key(e){
+    /* rest: the picture is being built behind the dark (WARM16): no second of the evening passes meanwhile */
+    return {frame,input,exit,low,rest:resetSupperClock,moving:()=>!!birthday||!!direction||!!chase||watch||!!reel,key(e){
       if(birthday?.key(e))return;
       if(direction&&direction.key(e))return;
       if(reel&&!e.repeat&&(e.code==='KeyX'||e.code==='KeyY'))return stopReel(e.code==='KeyX'?'called':'away');

@@ -38,5 +38,29 @@ const ASTC1500 = (() => {
       api.used++; api.bytes += bytes; return tx;
     } catch (e) { api.err = String(e && e.message || e); api.fallback++; return null; }
   };
+  /* 28 Dec 2026: pressed pictures for people, their clothes and hands (work sheet 58, docs/PERFORMANCE.md; made by tools/astc/press.py).
+     Jessie: "make sure that the performance on iPhone 13 and 14 and Chromebook ... is like really good". At the birthday supper the people's pictures took about 130 MB of the chip's
+     memory, and each one stopped the game while it was unpacked. api.image(address of a JPG) gives the pressed twin where this chip reads it and the JPG as an ordinary image everywhere
+     else, or when anything goes wrong. A loader hands either to texImage2D as before: the two wrappers below put the blocks in place, every size of it, and leave out the halving that would follow. */
+  let twins = null, just = null; const pressedList = () => twins || (twins = fetch('characters/pressed.json').then(r => r.ok ? r.json() : null).then(j => j && j.pictures || {}).catch(() => ({}))), able = () => api.ext && typeof DecompressionStream === 'function' && !(typeof S !== 'undefined' && S.astc1500 === false) && !/[?&]pressed=0/.test(location.search);
+  api.pressed = 0; api.pressedBytes = 0; if (able()) pressedList();
+  const plain = url => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(Error(url)); im.src = url; });
+  api.image = async function (url) {
+    if (able()) try {
+      const name = url.split('?')[0].replace(/^(\.\/)?characters\//, '').replace(/\.jpg$/, ''), q = (await pressedList())[name]; if (!q) return plain(url);
+      const r = await fetch('characters/' + name + '.astz?v=' + q[0]); if (!r.ok) throw Error(name + ' ' + r.status);
+      const p = parse(await new Response(r.body.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer()); if (!p.fmt || !p.L.length) throw Error(name + ' blocks');
+      return { pressed16: true, width: p.L[0].w, height: p.L[0].h, fmt: p.fmt, L: p.L, src: url };
+    } catch (e) { api.err = 'pressed: ' + String(e && e.message || e); api.fallback++; }
+    return plain(url);
+  };
+  if (api.ext) {
+    const tex0 = gl.texImage2D.bind(gl), mip0 = gl.generateMipmap.bind(gl);
+    gl.texImage2D = function (target, level, a, b, c, im) {
+      if (arguments.length !== 6 || !im || !im.pressed16) return tex0.apply(null, arguments);
+      for (let i = 0; i < im.L.length; i++) { const l = im.L[i]; gl.compressedTexImage2D(target, i, im.fmt, l.w, l.h, 0, l.data); api.pressedBytes += l.data.length; } just = gl.getParameter(gl.TEXTURE_BINDING_2D); api.pressed++;
+    };
+    gl.generateMipmap = function (target) { if (just && gl.getParameter(gl.TEXTURE_BINDING_2D) === just) { just = null; return; } mip0(target); };
+  }
   window.ASTC1500 = api; return api;
 })();

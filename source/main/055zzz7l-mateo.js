@@ -23,6 +23,8 @@
 const MATEO16 = (() => {
   const LS = LEADSKIN16, root = 'characters/people/', api = { on: true, err: null, entry: null, grown: 0, count: 0, draws: 0, far: 0, armDraws: 0, legDraws: 0, eyeDraws: 0, oldDraws: 0, wearDraws: 0, hair: null, last: '' };
   const is = d => !!d && d.castId === 'pc.founder', low = () => (S.quality ?? 1) === 0 || HU.res < .7;
+  /* 28 Dec 2026 (docs/PERFORMANCE.md): his pictures were chosen by the quality setting alone, so an iPhone on Balanced got the computer's: 85 MB on the graphics chip for his skin, also where he isn't in the scene. What a device can hold decides (as for Lisuna, 055zzz7) */
+  const small = () => low() || (() => { try { return iosGpu131 || (navigator.deviceMemory || 8) <= 4 || matchMedia('(pointer:coarse)').matches; } catch (_) { return true; } })();
   const FULL = 0, FAR = 1, ARMS = 2, LEGS = 3, EYES = 4;
   api.range = () => low() ? 12 : 26;
 
@@ -35,10 +37,10 @@ const MATEO16 = (() => {
 
   /* ---------- files ---------- */
   const frame = () => new Promise(r => requestAnimationFrame(r)), V = gl.ARRAY_BUFFER, E = gl.ELEMENT_ARRAY_BUFFER;
-  function image(u) { return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(Error(u)); im.src = root + u; }); }
+  const image = u => ASTC1500.image(root + u);   /* pressed for the chip where it can be (000z) */
   function texture(im, half, repeat) {
     const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const old = gl.getParameter(gl.TEXTURE_BINDING_2D), t = gl.createTexture(), an = gl.getExtension('EXT_texture_filter_anisotropic'); let src = im;
-    if (half) { src = document.createElement('canvas'); src.width = im.width >> 1; src.height = im.height >> 1; const c = src.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(im, 0, 0, src.width, src.height); }
+    if (half && !im.pressed16) { src = document.createElement('canvas'); src.width = im.width >> 1; src.height = im.height >> 1; const c = src.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(im, 0, 0, src.width, src.height); }
     gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src); gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); if (an) gl.texParameteri(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 4);
     const wr = repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE; gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wr); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wr); gl.bindTexture(gl.TEXTURE_2D, old); gl.activeTexture(unit); return t;
@@ -51,7 +53,7 @@ const MATEO16 = (() => {
     const e = { name, state: 0, J: null, vb: null, ib: null, fb: null, tex: [], face: null, hands: null, O: null, O56: null, dress: new Map(), now: LS.face() };
     e.wait = (async () => {
       const ask = async u => { const r = await fetch(root + u); if (!r.ok) throw Error(u + ' ' + r.status); return r; }, J = await ask(name + '.json').then(r => r.json()), v = J.pics ? '?v=' + J.pics : '';
-      const phone = low(), two = J.sharp && !phone ? '-2k' : '', own = J.bodypics && api.relief, spare = u => image(u + '.jpg' + v).catch(() => null);
+      const phone = small(), two = J.sharp && !phone ? '-2k' : '', own = J.bodypics && api.relief, spare = u => image(u + '.jpg' + v).catch(() => null);
       /* his body's own pictures: its colour, twice as sharp on a computer; its relief (bodybend); and the finest grain, one small picture laid over it again and again. What cannot be fetched is done without */
       const [bin, ...ims] = await Promise.all([ask(name + '.bin' + v).then(r => r.arrayBuffer()), ...['skin', 'bend'].map(k => image(name + '-' + k + two + '.jpg' + v)), own && two ? spare(name + '-body-2k').then(i => i || image(name + '-body.jpg' + v)) : image(name + '-body.jpg' + v), own ? spare(name + '-bodybend' + two) : null, own ? spare('skin-grain') : null]);
       if (Math.max(...Object.values(J.blocks).map(b => b[0] + b[1])) !== bin.byteLength) throw Error(name + '.bin and .json are of two different days');   /* a half refreshed copy: better the old model than splinters */

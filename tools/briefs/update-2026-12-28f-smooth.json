@@ -1,0 +1,28 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   SMOOTH ON THE PHONE, AND WITHOUT A SIGNAL",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Smooth on the phone, and without a signal",
+   "sections": [
+    ["What Jessie asked", "28 December 2026: \"I want the game to run extremely smoothly ... I can't even play the first supper ... it moves so slowly and you can't even move the camera without it like taking like 4 seconds like lagging.\" And: \"The offline version of the game is also not up to date like at all.\""],
+    ["What stopped the supper", "Four things at once, in the first picture and at every turn of the camera. The page asked the graphics chip a question about 150 times in every picture and stood still for each answer. Shaders were built in the middle of play. About 640 pieces of clothing, tree, ground and rock were made the moment they came into view. And every plant on the island was worked out again in every picture."],
+    ["What happens now", "The page remembers what it told the chip and never asks in play. The shaders are sent ahead while the title and the film show. Everything round her is built behind the dark before the scene opens, with a thin gold line that shows how far it is. Plants, trees and ground are remembered between pictures. At the supper the processor's part of one picture went from about 90 to 20 to 27 milliseconds on our test computer, and nothing was built while the lens turned all the way round."],
+    ["The copy for playing without a signal", "Every file now carries a fingerprint. An update fetches only what changed and checks it before it is kept, and the old game stays whole until the new one is complete. What a player has met is kept and kept up to date; Settings can keep the whole game. A push that changes only documents no longer makes phones download anything."],
+    ["Rules for everything new", "Never ask the chip anything while playing. Put new shaders in the book. Make things before they are seen. Keep answers about what does not change. Run build.py with --release before a commit to main. All of it is in docs/PERFORMANCE.md and docs/IPHONE.md."],
+    ["What we do not know yet", "All of this was measured with an iPhone 13 profile on a computer without a graphics chip. Nobody has measured it on a real iPhone or Chromebook. Still to do: people's pictures take about 300 MB of graphics memory at the supper and will be compressed for iPhones, and the scenes still draw up to 2 million triangles."]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "The camera answers, and the game plays without a signal",
+   "sections": [
+    ["Controls", "Unchanged."],
+    ["Opening a story scene", "The dark stays a few seconds longer, with a thin gold line that fills, while everything round the player is built. Her evening waits: no line and no second of the scene is lost. After that, turning the camera builds nothing."],
+    ["Settings: Playing without a signal", "One line says in words whether the copy on this device is complete. Under it, \"Keep the whole game on this device\" fetches every place, voice and film, also what has not been reached yet. Both can be reached with the controller."],
+    ["Updates", "A new version is fetched while a menu is up and is used the next time the game opens. It never takes the game out of the player's hands, and half an update never costs the copy that works."],
+    ["The meal on its mat", "Grass no longer grows up through the birthday supper: ground that people have cleared to sit on stays clear."]
+   ]
+  }
+ }
+}

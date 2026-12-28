@@ -77,12 +77,18 @@ HH.blood16 = (() => {
       MATS.set(dn.uid, A); if (MATS.size > 400) MATS.delete(MATS.keys().next().value); } catch (e) { M.err = 'mat ' + (e && e.message); } return r;
   }, { id: 'claudeA/blood16:cover', owner: 'claudeA', order: 910000 });
   /* the full-size cover map: the coarse one, holes closed, then the loose skirt and cape over it */
+  /* which place of the coarse map each square reads (torn a little at the edges) is the same for everybody: worked out once. Until 28 Dec it was
+     worked out again, holes and all, for each of the 65,536 squares at a person's first drop, and that picture took a tenth of a second */
+  const CI = new Uint16Array(N * N), CL = new Uint8Array(6 * MR * MC);
+  for (let ri = 0; ri < 6; ri++) { const R = REG[ri]; for (let r = 0; r < R.h; r++) for (let c = 0; c < R.w; c++) { const ji = ((r >> 1) * 337 + (c >> 1) * 13 + ri * 5000) & 65535, mr = clamp(Math.floor(r / R.h * MR + (NZ[ji] - .5) * 1.5), 0, MR - 1), mc = ((Math.floor(c / R.w * MC + (NZ[(ji + 9001) & 65535] - .5) * 1.5)) % MC + MC) % MC; CI[(R.y + r) * N + R.x + c] = (ri * MR + mr) * MC + mc; } }
   function cover(mf, u, dn, o) {
-    const A = MATS.get(u); mf.fill(255);
-    for (let ri = 0; ri < 6; ri++) { const R = REG[ri]; for (let r = 0; r < R.h; r++) for (let c = 0; c < R.w; c++) { let m = 255; const ji = ((r >> 1) * 337 + (c >> 1) * 13 + ri * 5000) & 65535, mr = clamp(Math.floor(r / R.h * MR + (NZ[ji] - .5) * 1.5), 0, MR - 1), mc = ((Math.floor(c / R.w * MC + (NZ[(ji + 9001) & 65535] - .5) * 1.5)) % MC + MC) % MC;
-      if (A) { m = A[(ri * MR + mr) * MC + mc]; for (let k = 1; m === 255 && k < 6; k++) { m = A[(ri * MR + mr) * MC + (mc + k) % MC]; if (m === 255) m = A[(ri * MR + mr) * MC + (mc - k + MC) % MC]; if (m === 255 && k === 1) { if (mr > 0) m = A[(ri * MR + mr - 1) * MC + mc]; if (m === 255 && mr < MR - 1) m = A[(ri * MR + mr + 1) * MC + mc]; } } }
-      else { const y = R.t - (r + .5) / R.h * R.r; m = ri === 0 ? (y > .52 ? 0 : y > -.10 ? 1 : 255) : ri === 1 ? (c > 40 && c < 88 && r > 12 ? 0 : 3) : ri < 4 ? (y > -.24 ? 1 : 0) : y > -.80 ? 1 : 2; }
-      if (ri > 0 && m === 255) m = ri === 1 ? 0 : ri < 4 ? 0 : 0; mf[(R.y + r) * N + R.x + c] = m; } }
+    const A = MATS.get(u);
+    if (A) {
+      for (let ri = 0, j = 0; ri < 6; ri++) for (let mr = 0; mr < MR; mr++) for (let mc = 0; mc < MC; mc++, j++) {
+        const at = (ri * MR + mr) * MC; let m = A[j]; for (let k = 1; m === 255 && k < 6; k++) { m = A[at + (mc + k) % MC]; if (m === 255) m = A[at + (mc - k + MC) % MC]; if (m === 255 && k === 1) { if (mr > 0) m = A[at - MC + mc]; if (m === 255 && mr < MR - 1) m = A[at + MC + mc]; } }
+        CL[j] = m === 255 && ri > 0 ? 0 : m; }
+      for (let i = 0; i < 65536; i++) mf[i] = CL[CI[i]];
+    } else for (let ri = 0; ri < 6; ri++) { const R = REG[ri]; for (let r = 0; r < R.h; r++) { const y = R.t - (r + .5) / R.h * R.r; for (let c = 0; c < R.w; c++) { let m = ri === 0 ? (y > .52 ? 0 : y > -.10 ? 1 : 255) : ri === 1 ? (c > 40 && c < 88 && r > 12 ? 0 : 3) : ri < 4 ? (y > -.24 ? 1 : 0) : y > -.80 ? 1 : 2; mf[(R.y + r) * N + R.x + c] = m; } } }
     try { const st = typeof ISW117 !== 'undefined' && ISW117.st.get(Number(u)); if (st) for (const pc of st.pieces) { const g = pieceOf(pc, o); if (!g) continue; pc.bm16 = 1; const code = pc.mat === 'hide' ? 2 : pc.mat === 'fur' ? 3 : pc.mat === 'rush' || pc.mat === 'palm' || pc.mat === 'plait' ? 4 : 1, R = REG[0], r0 = Math.max(0, Math.floor(g.top)), r1 = Math.min(R.h - 1, Math.floor(g.end)); for (let c = 0; c < R.w; c++) { const th = thOf(R, c), t2 = ((Math.PI - th - g.th0) % TAU + TAU) % TAU; if (g.span < TAU - .01 && t2 > g.span) continue; for (let r = r0; r <= r1; r++) mf[r * N + c] = code; } } } catch (e) { M.err = 'cover ' + (e && e.message); }
     if (HH.mark16) HH.mark16.mats(u, mf);   /* Lisuna's own tops and skirts (055zzzzzzi) */
   }
@@ -219,13 +225,23 @@ void wqSet(){vec3 a,b;float w=0.;if(vRq.w>.5){if(vRq.x<0.){a=uO[3];b=uO[19];w=3.
   }, { id: 'claudeA/blood16:bones', owner: 'claudeA', order: 230001 });
   const isSkirt = pc => pc.kind === 'skirt' || pc.kind === 'over' || pc.kind === 'cape';
   /* between frames: the flow, then the changed rows to the graphics card, two people a frame */
-  let acc = 0, turn = 0;
+  let turn = 0;
   /* a stained thing that hangs on its peg (055zzzzzzi): a map of its own, shown on whatever is drawn next with the skin's shader */
   function fill(t, px) { const act = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0 + unit()); const was = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, px); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.bindTexture(gl.TEXTURE_2D, was); gl.activeTexture(act); }
   function hang(pr, t, D, age) { if (!pr.u.uBm) return; slot(t); gl.uniform4f(pr.u.uBm, 1, D.H / 1.75, age, 0); gl.uniform1i(pr.u.uBmT, unit()); uni(pr, { o: ofs(D), D }); }
   function unhang(pr) { if (pr.u.uBm) gl.uniform4f(pr.u.uBm, 0, 1, 0, 0); if (prev !== undefined) back(); bound = null; }
   HH.on('render:before', function () { try { if (!BY.size) return; let n = 0, i = 0; const N0 = BY.size; turn = (turn + 1) % N0; for (let lap = 0; lap < 2; lap++) { i = 0; for (const r of BY.values()) { if ((lap === 0) === (i++ >= turn) && (!r.tex || r.d1 >= r.d0) && (n < 3 || !r.tex)) { push(r); n++; } } } M.maps = BY.size; } catch (e) { M.err = 'push ' + (e && e.message); } }, { id: 'claudeA/blood16:push', owner: 'claudeA', order: 6 });
-  function tick(dt) { acc += dt; if (acc < .09 || !BY.size) return; const d = Math.min(acc, .16); acc = 0; let n = 0; for (const r of BY.values()) if (r.g && (r.q || r.ff > 0 && (POOL.length || used < MAXB) && awake(r))) { if (r.ff > 0) { for (let k = 0; k < 4 && r.ff > 0; k++) { r.ff--; r.fresh = Math.max(r.fresh, 6); if (r.src) r.src(r, .1); step(r, .1); if (!r.q) break; } } else { step(r, d * .5); if (r.q) step(r, d * .5); } if (++n > 5) break; } }
+  /* each of them ten times a second, but not all in one picture: with five of the Pale feeding and one man lying there that was a stop of up to a tenth of a second, ten times a second (28 Dec 2026,
+     docs/PERFORMANCE.md). Whoever has waited longest comes first, and a second one in the same picture only while the first cost little */
+  function tick(dt) {
+    if (!BY.size) return; const t0 = performance.now(); for (const r of BY.values()) r.due = (r.due || 0) + dt;
+    for (let n = 0; n < 6; n++) {
+      let r = null; for (const q of BY.values()) if (q.due >= .09 && q.g && (q.q || q.ff > 0 && (POOL.length || used < MAXB)) && (!r || q.due > r.due)) r = q;
+      if (!r) return; const d = Math.min(r.due, .16); r.due = 0; if (!r.q && !awake(r)) continue;
+      if (r.ff > 0) { for (let k = 0; k < 4 && r.ff > 0; k++) { r.ff--; r.fresh = Math.max(r.fresh, 6); if (r.src) r.src(r, .1); step(r, .1); if (!r.q) break; if (performance.now() - t0 > 6) { r.due = .09; break; } } } else { step(r, d * .5); if (r.q) step(r, d * .5); }
+      if (performance.now() - t0 > 2.5) return;
+    }
+  }
 
   /* ---------- washing. share 0..1; below: only what is under this height in the world ---------- */
   function rinse(u, share, below) { const r = BY.get(u); if (!r) return; if (share > .96 && below === undefined) { if (r.q) { r.q.wet.fill(0); r.q.dry.fill(0); r.q.box.fill(-1); for (let k = 0; k < 6; k++) { r.q.box[k * 4] = 999; r.q.box[k * 4 + 2] = 999; } r.fresh = 0; settle(r); } if (r.tex) gl.deleteTexture(r.tex); BY.delete(u); return; } settle(r); const px = r.px, k = 1 - clamp(share, 0, 1); for (let ri = 0; ri < 6; ri++) { const R = REG[ri]; for (let y = 0; y < R.h; y++) { if (below !== undefined && (!where(r, R.p, yOf(R, y, r.K), 0, DP) || DP[1] > below)) continue; for (let c = 0; c < R.w; c++) { const j = ((R.y + y) * N + R.x + c) * 4; px[j] = px[j] * k | 0; px[j + 1] = 0; px[j + 2] = px[j + 2] * k | 0; } } } r.d0 = 0; r.d1 = N - 1; let any = false; for (let i = 0; i < px.length && !any; i += 4) if (px[i] > 6 || px[i + 2] > 8) any = true; if (!any) { if (r.tex) gl.deleteTexture(r.tex); BY.delete(u); } }
