@@ -136,7 +136,7 @@ M.beats = [['B01', 'Who she is, by how she talks. One thing we both can see: the
     ['B04', 'Light, smoke, family, and a lie about bread.', 'Walk in.'], ['B05', 'A song with its end missing. The title.', 'Nothing. Listen.']]
 M.remembers = [['The timing of the two knocks', '[P] The knocks at supper come with the same gap the player left between theirs. Nobody needs to notice.'], ['How long they waited at Aulinai’s door', '[P] If they waited to the end, the first page of the night opens with her hand on the table, tapping twice.'], ['Knocked at the tied door', '[P] Ivo has seen her do it: one look from him at supper, no words.']]
 M.true = ['She doesn’t know. ||Lisuna says Aulinai isn’t coming back, and never says she is dead or Pale. She worked it out, and she worked it out wrong.',
-    'Leave the family out of it. ||The twins, her father and the raids are not in this scene. Supper asks about her father, and it should be the first the player hears of him.',
+    'Leave the family out of it. ||The twins, her father and the raids are not in this scene. Supper asks about her father, and it should be the first the player hears of him. The twins get two small cups at supper and nobody says why.',
     'The cord is missing. ||Asha gives it back to her at supper, so her wrist has to be bare here.',
     'No music. ||Nothing plays until Asha hums. The sea, the wind and the goat bell carry it. Skipping goes to supper, as skipping the film does now.',
     'Her mother’s lie. ||Ralena puts “I saw it” on something untrue, and it is funny. At supper she does it again with “He left us.” (*Ta nasive toliltha*), and it isn’t.',
@@ -165,4 +165,4 @@ M.readme = '''**Record from:** [Four Doors voice lines](https://claude.ai/artifa
 ## If it replaces the film
 
 - The film's 20 takes stay in `tools/lisuna/voice/`. “Two knocks”, “I still knock when I pass her house” and “I’m eighteen” are close to three of them; they are written again here so that the whole walk is one voice in one model.
-- The film is where the player first hears of the raids, the elders' fifty years and the twins. With the film gone, the twins and the elders need a line somewhere later. **To settle.**'''
+- The film is where the player first hears of the raids, the elders' fifty years and the twins. **The twins are settled** (Jessie, 28 December: "Yes sure"): a silent moment at supper, two small cups Ralena fills by habit and puts away, and then the line already recorded for Crawl to the Trees, “They took my brother and sister.” The raids have the first door. The elders' fifty years can come from the elders themselves, in the valley.'''
