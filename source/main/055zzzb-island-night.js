@@ -185,8 +185,7 @@ HH.islandNight=(()=>{
     const shore=HH.shore18.state(),site=shore.aulinai||shore.land;
     const girl=LISUNA_HOME.entity(),mother=LISUNA_HOME.mother();
     const origin=mother||girl||shore.route.at(-1);
-    const path=findPath(Math.floor(origin.x),Math.floor(origin.y),Math.floor(origin.z),
-      nearGoal(Math.floor(site.x),Math.floor(site.z),Math.floor(site.y),2),Math.floor(site.x),Math.floor(site.y),Math.floor(site.z),30000);
+    const path=HH.firstStrand.way(origin,site);   // round the cliffs (055zzza)
     const points=path?.length>18?path.map(i=>({x:i%SX+.5,z:Math.floor(i/SX)%SZ+.5,y:Math.floor(i/(SX*SZ))+.02})):shore.route.slice().reverse();
     // Keep the pursuit on the driest continuous approach. The last stretch is the stealth section.
     let cut=points.length,best=-Infinity;

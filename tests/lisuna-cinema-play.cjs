@@ -344,7 +344,8 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal(back.ralena,resist?'fought':'yielded');
       assert.ok(back.memory.stride>15&&back.memory.runDist>8&&back.memory.beats>12&&back.memory.efforts>=1,'run '+back.memory.runDist+' stride '+back.memory.stride);
       // As she whispers, her hand goes to her stomach; watching her is kept for Lisuna's thought the next afternoon.
-      await page.waitForFunction(()=>{const t=__fix111.ev('HH.birthday16.trace()');return t.whisperAt>=0&&t.time-t.whisperAt>1.1},null,{timeout:30000,polling:'raf'});
+      await page.waitForFunction(()=>{const t=__fix111.ev('HH.birthday16.trace()');return t.whisperAt>=0&&(t.belly||t.time-t.whisperAt>1.6)},null,{timeout:30000,polling:'raf'});
+      // Not before she has watched her for .8 s: the supper runs on the clock, and the picture below takes seconds of it on a slow machine. Taken at 1.1 s it cost her the rest of the whisper (28 Dec).
       await page.evaluate(()=>window.__holdTable=true);
       await paint();   // this harness renders only on request: draw the held moment before reading the cast
       const belly=await J('({t:HH.birthday16.trace().time,w:HH.birthday16.trace().whisperAt,cast:C117.cast.filter(a=>a.who==="Mira Vale").map(a=>[a.pose,a.k])})');
@@ -1342,7 +1343,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       console.log('advancing',await J('HH.birthday16.trace()'));
       await page.waitForSelector('#lisunaNight nav button',{timeout:40000});
       for(const re of [/Wrap half/,/Pass the bowl/,/Keep the lamp/]){
-        assert.match(await page.locator('#lisunaNight [aria-current=true]').textContent(),re);
+        await page.waitForFunction(re=>new RegExp(re).test(document.querySelector('#lisunaNight [aria-current=true]')?.textContent),re.source,{timeout:30000});   // a page turns in its own time
         await press(pad.A);
       }
       const tr=()=>J('HH.islandNight.trace()');

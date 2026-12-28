@@ -1,0 +1,37 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   A FLAT SHORE",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Aulinai runs to a flat shore",
+   "sections": [
+    [
+     "Jessie, 28 December 2026",
+     "“Make sure that aulinai always runs to a more flat area of the shores it keeps taking me to the cliffs.”"
+    ],
+    [
+     "What changed",
+     "Now the place she runs to is chosen for its flat ground before its distance, and her way there goes round every drop of four blocks or more. Eight islands are checked in the test, with no drop beside the last 58 steps of the run."
+    ],
+    [
+     "Past a tree",
+     "Brush a tree trunk on a slope with your shoulder and you walk on round it. Before, it could stop you dead for as long as you pushed the stick. Walk straight at the middle of a trunk and it still stops you, as it should."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "A flat shore, and past a tree on a slope",
+   "sections": [
+    [
+     "The shore",
+     "HH.firstStrand in 055zzza weighs flat ground above distance; way() goes round the cliffs and is used for the run itself. An old save from before the run gets the flat strand. Test: tests/flat-shore.cjs."
+    ],
+    [
+     "Past a tree",
+     "slopeSlide16 in 001 is the slide past a corner on sloping ground, where jambSlide107 took the slope for a wall. It runs only for the player, only when something is in the way, and never up ground too steep to climb. Test: tests/trunk-slide.cjs."
+    ]
+   ]
+  }
+ }
+}
