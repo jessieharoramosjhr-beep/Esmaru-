@@ -535,14 +535,15 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         // The harness paints only on request (software GL); the eye reads the cast and draws right after a paint.
         await chord();await page.waitForTimeout(900);await paint();await paint();
         let t=await T();console.log('eye at the pen',t,await J(`HH.lisunaDays.live().story.prep16.eye16`));
+        {const z=await J(`({slow:+HH.oneEye16.herSlow.toFixed(2),k:+HH.eyeSound16.k.toFixed(2),snd:HH.eyeSound16.err,clue:HH.eyeClues16.err})`);console.log('her days',z);assert.ok(z.slow<.6&&z.k>.8&&!z.snd&&!z.clue,'her days slow to half and the sound with them')}
         assert.ok(t.on,'the eye opened');assert.ok(await ev(prep+'.focus')<f0-10,'it cost focus');
         console.log('drawn at the pen',t.drawn,'canvas',t.canvas,'slots',JSON.stringify(t.slots));
         assert.ok(t.slots.some(s=>s[0]==='Oren Clay'&&s[1]==='white'),'Oren is white');
         assert.ok(t.drawn.caps>0,'an outline was drawn');
         await shot('eye-oren');
         assert.ok(await page.evaluate(()=>document.body.classList.contains('stalk16')),'the world is muted');
-        await page.waitForTimeout(11000);
-        t=await T();assert.equal(t.on,false,'it closes by itself');
+        for(let i=0;i<120&&(await T()).on;i++)await page.waitForTimeout(400);   /* 14 real seconds (one Eye, 28 Dec 2026) */
+        t=await T();assert.equal(t.on,false,'it closes by itself');await page.waitForTimeout(1200);{const z=await J(`({slow:HH.oneEye16.herSlow,k:HH.eyeSound16.k})`);console.log('after',z);assert.ok(z.slow===1&&z.k===0,'and her days go on at their own pace')}
         // The goats on the high slope: red, with prints.
         await page.waitForFunction(()=>__fix111.ev('!!HH.openHunt16.trace()?.site'),null,{timeout:20000});
         await ev(`(()=>{const q=HH.openHunt16.trace().site,x=q.x+40,z=q.z;P.x=x;P.z=z;P.y=c117Gy(x,z)+.02;P.vx=P.vz=0;return 1})()`);
@@ -566,7 +567,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         assert.ok(t.drawn.prints>0,'prints were drawn');assert.ok(t.drawn.caps>0,'goats outlined');
         assert.equal(t.wild,0,'no wanton killing yet');assert.equal(t.beast,'rgba(244,238,226,','animals are white');
         await shot('eye-goats');
-        await page.waitForTimeout(11000);
+        for(let i=0;i<120&&(await T()).on;i++)await page.waitForTimeout(400);   /* 14 real seconds (one Eye, 28 Dec 2026) */
         // Need: two goats brought home in a day feed her hearth and cost nothing; a third is past need.
         const W=async()=>(await T()).wild;
         await ev(`(()=>{const p=${prep},R=p.hunt16??={kills:[],told:{}};R.kills??=[];const h=HH.openHunt16.clock(p);
@@ -585,7 +586,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         assert.ok(t.on&&t.wild>=.5,'wanton killing counted');assert.notEqual(t.beast,'rgba(244,238,226,','animals no longer white');
         assert.match(wl,/burn in my eyes/,'she notices');
         await shot('eye-goats-wanton');
-        await page.waitForTimeout(11000);
+        for(let i=0;i<120&&(await T()).on;i++)await page.waitForTimeout(400);   /* 14 real seconds (one Eye, 28 Dec 2026) */
         // Too tired.
         await ev(prep+'.focus=4');
         await chord();await page.waitForTimeout(400);
