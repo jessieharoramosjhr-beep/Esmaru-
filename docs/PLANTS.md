@@ -106,10 +106,31 @@ Jessie: "Make sure the cacti actually looks like it would hurt, not just some cu
 
 It is not a cactus, and the 1400s island had none: the prickly pear came from the Americas after 1500. A cardón is a spurge, and it hurts in two ways.
 
-- **The spines.** [S] 5 to 14 mm ([Wikipedia](https://en.wikipedia.org/wiki/Euphorbia_canariensis)); in pairs, straight or curved like a cow's horn, dark and shining, in rows down the corners, whose edges are brown and hard ([Cactus Art](https://cactus-art.biz/schede/EUPHORBIA/Euphorbia_canariensis/Euphorbia_canariensis/Euphorbia_canariensis.htm)). Close by, every edge you can see carries real ones that stand out of the outline. The stems are drawn about twice as thick as life, so the spines are too [G]. The atlas's pale swatch is an old, dry spine; young ones are nearly black, so about one in six is drawn pale.
+- **The spines.** [S] 5 to 14 mm ([Wikipedia](https://en.wikipedia.org/wiki/Euphorbia_canariensis)); in pairs, straight or curved like a cow's horn, dark and shining, in rows down the corners, whose edges are brown and hard ([Cactus Art](https://cactus-art.biz/schede/EUPHORBIA/Euphorbia_canariensis/Euphorbia_canariensis/Euphorbia_canariensis.htm)). Close by, every edge you can see carries real ones that stand out of the outline. They stand up to about 1.5 cm out here, at the top of that range. The atlas's pale swatch is an old, dry spine; young ones are nearly black, so about one in six is drawn pale.
 - **The body.** Hollow faces between brown edges, arms that sweep up out of the foot with no elbow, old scars, a corky foot, an arm here and there dead and grey.
 - **The milk.** [S, of spurges] it burns the skin like a chemical, with redness and blisters, and the eyes are the worst place ([StatPearls](https://www.statpearls.com/point-of-care/139322), [case reports](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2712704/)). **Gap:** no case report found for this species in that search.
 - **What it does to you.** Push into one and your own forearms show it: two scratches side by side where a pair dragged, small holes where they went in, beads of blood, white milk that dries off, and the skin under it going red. It mounts up if you keep doing it and heals over about three days [G]. Cutting one for its milk marks you too. The cry, the flinch, the pulse in the pad and the burning were there already ("When a plant hurts Lisuna").
+
+## The cardón, looked at again (28 Dec 2026)
+
+Jessie, 28 Dec 2026: "fix the cardón". The one of 25 December had good spines on the wrong plant: a dozen fat arms round a thin foot, one shade of lime. It is a stand of stems, and the photograph the repository already has shows it well (`docs/island/refs/07-cardon-scrub.jpg`, for looking only, never a texture).
+
+**What the plant is**
+- [S] Not a cactus: *Euphorbia canariensis*, a spurge with milky, poisonous sap ([La Gomera's sheet of planted species](https://www.lagomera.es/media/turismo/doc/Especies%20vegetales%20zonas%20ajardinadas/21_cardon-canario.pdf), [Wikipedia](https://en.wikipedia.org/wiki/Euphorbia_canariensis)).
+- [S] Stems 5 to 6 cm across with five edges, though four or six occur (La Gomera's sheet). Another source has mostly four, up to 8 cm, slightly spiralled ([LLIFLE](https://llifle.com/Encyclopedia/SUCCULENTS/Family/Euphorbiaceae/15754/Euphorbia_canariensis)).
+- [S] They branch from the base and hardly at all above it, more than 150 from one old plant ([World of Succulents](https://worldofsucculents.com/euphorbia-canariensis/)); 400 to 500 in the greatest ([EcuRed](https://www.ecured.cu/Euphorbia_canariensis)).
+- [S] 2 to 4 m tall on a woody base ([MITECO](https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/inventarios-nacionales/iect_euphorbia_canariensis_tcm30-164143.pdf)); an old one can cover 50 to 100 m² (La Gomera's sheet).
+- [photograph] Every stem leaves low, leans out, then stands up straight. New ends are yellow-green, old stems grey-green with pale bark patches, the feet corky. Dead stems stay standing among the live ones.
+
+**What was changed** (`cardon16`, `spines16` and `limb16` in 055zzzzz4, the cardón's part of the bark shader in 055zzzzz5)
+- 16 to 104 stems by age, 6 to 7 cm across, mostly four hollow faces, one in ten with five, turned a little as they rise. **They were drawn about twice as thick as life; they are life size now.**
+- A broad foot, low new stems at the rim, side arms on about half the stems, blunt ends, about one in twelve dead, brown and without spines, broken pieces on the ground.
+- Colour by age along the stem: grey-green below, yellow-green at the end, bark patches, dark marks where each pair of spines sits, a hard brown edge.
+- [G] How many stems at each age, how many are dead, the size of the patches.
+
+**Gaps.** The figures above come from search summaries of those pages; the pages themselves could not be opened from here. No source was found for how far apart the pairs of spines sit: the photograph was used.
+
+**Cost.** 80,000 to 119,000 corners for a full-grown one within a few steps, 12,000 to 16,000 farther off, 1,920 far away. Not measured on a real phone.
 
 ## Light, shadow, weight and water (25 Dec 2026, `055zzzzz5b-plant-feel`)
 
@@ -121,7 +142,7 @@ Jessie: "Make the sure the plants have the most realistic lighting, the best you
 - **Rain and dew.** Wet leaves are darker and shine; close by the water stands in beads that each catch the sun, and a spray dips where a drop strikes. [S] A film of water lowers what leaves throw back over the whole visible range (a study of water films on canopies, from a search summary; which of its results held it could not be checked). [S] Dew can last up to six hours after sunrise (a review of dew and the heat of leaves, from the same kind of summary). Here it comes before sunrise on still, clear mornings, on low plants, and is gone by about ten.
 - **Far off.** The land hazed out between about 50 and 165 m and everything standing on it between 40 and 78, so homes, boulders and trees were white cut-outs before a clear hill. They now fade with the ground. Trees stop being drawn sooner, so over the last few metres they thin out a grain at a time.
 
-Test: `tests/plant-feel.cjs` on the virtual pad (`PART=fern|cactus|air|look`); pictures in `qa/plant-feel/`.
+Test: `tests/plant-feel.cjs` on the virtual pad (`PART=fern|cardon|air|look`); pictures in `qa/plant-feel/`.
 
 ## Where the foot goes (24 Dec 2026, `055zzzzzs-rooted-plants`)
 
@@ -210,7 +231,7 @@ Settler broadleaf crowns (oak, beech, apple, poplar, Scots pine) share one mesh,
 | Sabina | Already grown bent by the trade wind. Scale-leaves shiver. The wood does not straighten. | 0.38 | 0.32 | 0.012 | 2.9 | 0.05 |
 | Laurel | Coppice stems give a little. Glossy lance leaves flutter. Not a whip. | 0.95 | 1.05 | 0.07 | 1.85 | 0.16 |
 | Tree heath | Fine plumes on many thin stems. They flick. | 1.50 | 1.35 | 0.075 | 1.40 | 0.22 |
-| Cardón | A cactus-like candelabra full of caustic latex. It does not sway. Spines do not flutter. | 0.22 | 0.10 | 0 | 3.9 | 0.012 |
+| Cardón | A candelabra of upright stems full of caustic latex. It does not sway. Spines do not flutter. | 0.22 | 0.10 | 0 | 3.9 | 0.012 |
 | Sweet tabaiba | Low woody dome. A small shiver in the rosettes. | 0.80 | 0.50 | 0.018 | 2.35 | 0.05 |
 | Spiny rush | Stiff culms that whip from the tussock and spring back. | 1.75 | 1.70 | 0.02 | 1.15 | 0.16 |
 | Bracken | Fronds on thin stalks. They bend flat and flutter. In winter the game draws them russet and, for spread plants, smaller. | 1.20 | 1.45 | 0.055 | 1.45 | 0.12 |

@@ -2,10 +2,10 @@
 // Lisuna's second day. Jessie, 25 Dec 2026: "the most realistic lighting, the best you can get, I'm talking lighting, shadow, physics",
 // "Make sure the cacti actually looks like it would hurt".
 //   fern    the stick walks her through a bracken: it is dragged along, swings back past its rest and settles
-//   cactus  the stick walks her into a cardon: scratches, blood and milk on her arms, and the skin red afterwards
+//   cardon  the stick walks her into a cardon: scratches, blood and milk on her arms, and the skin red afterwards
 //   air     rain wets the leaves and they dry; dew is there at dawn and gone by noon
 //   look    pictures of both by day, against the sun, wet, at night and by a fire. Look at them (qa/plant-feel)
-// Run from the repository root: ISLAND_SEED=905357006 node tests/plant-feel.cjs   (PART=fern|cactus|air|look for one)
+// Run from the repository root: ISLAND_SEED=905357006 node tests/plant-feel.cjs   (PART=fern|cardon|air|look for one)
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const {chromium}=require('playwright'),pad=require('./xbox-pad.cjs');
 const root=path.resolve('game'),OUT='qa/plant-feel',PART=process.env.PART||'all',on=p=>PART==='all'||PART===p;
@@ -95,13 +95,13 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},600000);
     /* pictures of plants, without the words on the screen */
     if(on('air')||on('look'))await page.addStyleTag({content:'body>*:not(canvas):not(#game){visibility:hidden!important}#game>*:not(canvas){visibility:hidden!important}'});
     if(on('air')||on('look'))await ev(`(()=>{const s0=l116State;l116State=function(){if(window.__tod!=null)tod=window.__tod;return s0.apply(this,arguments)};setInterval(()=>{if(window.__tod!=null)tod=window.__tod;if(window.__r!=null){WX.r=__r;if(__r)WX.kind='rain'}P.hp=Math.max(P.hp,60)},4);return 1})()`);
-    if(on('cactus')){
+    if(on('cardon')){
       const f=await stand("k==='cardon'",3.4);ok(!!f,'a cardon she can walk up to '+JSON.stringify(f));await page.waitForTimeout(800);const hp=await ev('P.hp');
-      await pad.axis(page,1,-.6);await until(`SPINES16.hits>0`,60000,'the spines');await pad.axis(page,1,0);await shot('cactus-in-the-spines');
+      await pad.axis(page,1,-.6);await until(`SPINES16.hits>0`,60000,'the spines');await pad.axis(page,1,0);await shot('cardon-in-the-spines');
       const s=await J('SPINES16');ok(s.r+s.l>.3&&s.milk>.5,'her arms are scratched, with milk on them '+JSON.stringify(s));ok(await ev('P.hp')<hp,'it cost her health');ok((await page.evaluate(()=>window.__rumbles.length))>0,'the pad gives a pulse');
       ok(await ev(`(()=>{const c=C117.cast.find(q=>q.who==='Lisuna'&&q.dna);return SPINES16.her>0&&HH.blood16.sum(c.dna.uid)>200})()`),'there is blood down her own forearms '+await ev(`HH.blood16.sum(C117.cast.find(q=>q.who==='Lisuna'&&q.dna)?.dna.uid)`));
-      await pad.axis(page,1,.6);await page.waitForTimeout(900);await pad.axis(page,1,0);await page.waitForTimeout(14000);await shot('cactus-the-skin-after');const e=await J('SPINES16');ok(e.red>.5,'and the skin under it has gone red '+e.red);
-      await ev('dayCount+=3,1');await shot('cactus-three-days-later');const z=await J('SPINES16');ok(z.r+z.l<.15,'three days on it has healed '+(z.r+z.l).toFixed(2));await ev('dayCount-=3,1');
+      await pad.axis(page,1,.6);await page.waitForTimeout(900);await pad.axis(page,1,0);await page.waitForTimeout(14000);await shot('cardon-the-skin-after');const e=await J('SPINES16');ok(e.red>.5,'and the skin under it has gone red '+e.red);
+      await ev('dayCount+=3,1');await shot('cardon-three-days-later');const z=await J('SPINES16');ok(z.r+z.l<.15,'three days on it has healed '+(z.r+z.l).toFixed(2));await ev('dayCount-=3,1');
     }
     if(on('air')){
       await ev('window.__r=0');await hour(.3);const run=async s=>{for(let i=0;i<s;i++){await page.evaluate(()=>window.__paint=true);await page.waitForFunction(()=>!window.__paint,null,{timeout:90000})}};
@@ -111,10 +111,10 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},600000);
     }
     if(on('look')){
       await hour(.2);await fern(1.9,0);await shot('fern-one-pace');await fern(1.05,0);await shot('fern-close-enough-to-touch');
-      const flat="k==='cardon'&&Math.max(...[0,1,2,3,4,5,6,7].map(i=>Math.abs(c117Gy(f.x+2*Math.cos(i*.785),f.z+2*Math.sin(i*.785))-f.y)))<.7";const C=await stand(flat,3.6)||await stand("k==='cardon'",3.6);console.log('the cardon',JSON.stringify(C));await shot('cactus-three-paces');await stand(flat,2.0)||await stand("k==='cardon'",2.0);await shot('cactus-one-pace');
+      const flat="k==='cardon'&&Math.max(...[0,1,2,3,4,5,6,7].map(i=>Math.abs(c117Gy(f.x+2*Math.cos(i*.785),f.z+2*Math.sin(i*.785))-f.y)))<.7";const C=await stand(flat,3.6)||await stand("k==='cardon'",3.6);console.log('the cardon',JSON.stringify(C));await shot('cardon-three-paces');await stand(flat,2.0)||await stand("k==='cardon'",2.0);await shot('cardon-one-pace');
       /* against the sun: from the side where the light comes through the leaves */
       await hour(.07);await fern(1.6,0);await ev(`(()=>{const T=L116.st.sunT,f=[...(F119.plan||[])].filter(f=>f.kind==='bracken').sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0],l=Math.hypot(T[0],T[2]);if(!f)return 0;P.x=f.x-T[0]/l*1.5;P.z=f.z-T[2]/l*1.5;P.y=c117Gy(P.x,P.z)+.05;P.yaw=Math.atan2(-T[0],-T[2]);P.pitch=-.3;return 1})()`);await shot('fern-against-the-sun');
-      await hour(.9);await fern(1.9,0);await shot('fern-night');await stand(flat,3.6)||await stand("k==='cardon'",3.6);await shot('cactus-night');
+      await hour(.9);await fern(1.9,0);await shot('fern-night');await stand(flat,3.6)||await stand("k==='cardon'",3.6);await shot('cardon-night');
     }
     ok(!errors.length,'no page errors '+errors.slice(0,3).join(' | '));console.log(bad.length?bad.length+' FAILED':'ALL PASS');failed=bad.length>0;
   }catch(e){console.log('FAIL',e.message);failed=true}finally{clearTimeout(kill);await browser.close();server.close();process.exit(failed?1:0)}

@@ -10,7 +10,7 @@ const PALE_VOICE = (() => {
     retreat: { file: 'adonde-vas',      es: '¿Adónde vas?',      en: 'Where are you going?', gain: .9,  rest: 30 },
     warn:    { file: 'no-os-acerqueis', es: 'No os acerquéis.',  en: 'Do not come closer.', gain: .85, rest: 25 },
     escape:  { file: 'jesus-maria',     es: 'Jesús, María…',     en: 'Jesus, Mary…',        gain: 1.15, rest: 40 },
-    // Injury, any cause (a blow, a fall, the sea, a cactus): sharp pain, a real wound, a bad one.
+    // Injury, any cause (a blow, a fall, the sea, a cardón): sharp pain, a real wound, a bad one.
     hurtLight:  { file: 'ah-mierda',            es: '¡Ah, mierda…!',              en: 'Ah, shit…!',              gain: .9, rest: 75 },  /* Jessie, Dec 16: "he over used the ah mierda line" (was 9 s) */
     hurtHard:   { file: 'maldita-sea',          es: '¡Maldita sea! ¡Cómo duele…!', en: 'Damn it! How it hurts…!', gain: .9, rest: 14 },
     hurtSevere: { file: 'me-cago-en-el-diablo', es: '¡Me cago en el diablo…!',    en: 'I shit on the devil…!',   gain: .9, rest: 18 },

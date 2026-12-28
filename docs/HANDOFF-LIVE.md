@@ -165,8 +165,8 @@ terrain, sea and sky, the mission shots (see "Still to do, in the order planned"
 - **Built:** `bracken16`, `cardon16`, `spines16` (055zzzzz4), the spine cell (055zzzzz3), light through leaves above, wet leaves and bark (055zzzzz5), springs, rain and dew (`055zzzzz5b-plant-feel.js`), scratches on your own arms and Lisuna's
   (`055zzzzzx-spine-scratches.js`), darker ground under plants and one haze for everything that stands on the land (055zzzzzy), shafts of sun that fade in front of near things (014).
 - **Decisions:** Lisuna's scratches are blood in her body's blood map (055zzzzzg), so they show in scenes and wash off; the founder's are drawn on the loose arms you see (055t). Neither is a new save field. The day's number `tod` is 0 at 06:00, not midnight.
-- **Tests:** `tests/plant-feel.cjs`, `PART=fern|cactus|air|look`, on the virtual Xbox controller; pictures in `qa/plant-feel`.
-- **Known:** no real phone or graphics card tried. The stems of the cardón are drawn about twice as thick as life, and so are the spines. Only the eight plants nearest to you spring back; the rest move with the wind.
+- **Tests:** `tests/plant-feel.cjs`, `PART=fern|cardon|air|look`, on the virtual Xbox controller; pictures in `qa/plant-feel`.
+- **Known:** no real phone or graphics card tried. The cardón was made again on 28 Dec, life size (`docs/PLANTS.md`, "The cardón, looked at again"). Only the eight plants nearest to you spring back; the rest move with the wind.
 
 ## True light: the lighting system for the whole game, 25 Dec: BUILT
 
