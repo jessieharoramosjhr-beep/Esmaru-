@@ -6,6 +6,7 @@
 
 - **[J]** 28 December 2026: "Make sure the pale one get the new body models that are made, instead of making entirely new ones, just add the coloring on top and the realism".
 - **[J]** The same evening: "Make sure it looks photo realistic tho".
+- **[J]** Later that evening: "Build the pale ones and npcs using the character customization tools", then "I want realistic models". So a nameless Pale One is put together from the creator's parts (faces, brows, skins, beards, hair, one shared body), like any villager (task 84), and the starved body of task 81 is the wild ones' body.
 
 So: no new models. The bodies, faces, hands and hair made for Lisuna's people and the crew, with what death and hunger did to them laid on top.
 
