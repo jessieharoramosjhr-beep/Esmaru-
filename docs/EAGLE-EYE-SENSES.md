@@ -157,4 +157,15 @@ Plan and task handoff. Written 28 December 2026, task 63 in [the tracker](unfini
 **Settled 28 December.** Jessie was told Claude's picks and answered "Yes": 1, half when calm and a third in a fight; 2, about 70%, and Jessie hears a clip of several speeds first; 3, Lisuna gets the weak spots with her pole and bone knife, not the volley; 4, yes; 5, before the caves; 6, both. The calm Eye lasts longer than now (about 14 s at the start), because at half speed 8 s shows only 4 s of what happens.
 
 ## 7. What is built
-Nothing yet. First: a clip of slowed wind, one voice and one pair of feet, for Jessie to choose the speed of speech.
+**In the game: nothing yet.**
+
+**The clips** (28 December, sent to Jessie, answer awaited). `tools/audio/eagle-eye-clip.cjs` makes four from the game's own recordings: wind, insects, sea, somebody walking behind on the right, and Ivo from the front left ("I heard someone on the path..."). The world goes to half speed in .55 s and comes back in .45 s. Only the speech differs:
+
+| Clip | Speed of speech | Pitch |
+|---|---|---|
+| 1 | 80% | 95% |
+| 2 | 70% | 92% |
+| 3 | 60% | 90% |
+| 4 | 50%, slowed like a tape, as everything else | 50% |
+
+The numbers in the mix, to start from in the game: the island through a 850 Hz low pass, a step at 72% of its pitch and about five times louder, one heartbeat every 1.35 s. Speech is stretched by overlapping 40 ms windows where they fit best (WSOLA), which the game can do once for a line when it is loaded. Levels were measured (voice about 10 to 14 dB over the island in the Eye); **nobody has listened to them yet.**
