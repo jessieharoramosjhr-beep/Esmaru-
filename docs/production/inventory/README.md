@@ -9,7 +9,7 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | Folder | Files | Blob bytes |
 |---|---:|---:|
 | [.github](.github.md) | 1 | 2337 |
-| [docs](docs.md) | 100 | 1532923 |
+| [docs](docs.md) | 100 | 1537551 |
 | [docs/animals](docs--animals.md) | 1 | 29108 |
 | [docs/briefs](docs--briefs.md) | 12 | 106299775 |
 | [docs/concepts](docs--concepts.md) | 18 | 69387282 |
@@ -35,7 +35,7 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [game/soundtrack](game--soundtrack.md) | 21 | 332745 |
 | [game/story](game--story.md) | 6 | 1654093 |
 | [game/vendor](game--vendor.md) | 3 | 1033246 |
-| [qa](qa.md) | 1006 | 451199347 |
+| [qa](qa.md) | 1006 | 451185618 |
 | [root](root.md) | 14 | 4400431 |
 | [source](source.md) | 7 | 66653 |
 | [source/characters](source--characters.md) | 28 | 306810519 |
@@ -62,7 +62,7 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [tools/mantecas](tools--mantecas.md) | 1 | 2061 |
 | [tools/meshy-body](tools--meshy-body.md) | 3 | 21205 |
 | [tools/mocap](tools--mocap.md) | 9 | 24438 |
-| [tools/music](tools--music.md) | 6 | 90821 |
+| [tools/music](tools--music.md) | 7 | 130990 |
 | [tools/people](tools--people.md) | 56 | 551245 |
 | [tools/perf](tools--perf.md) | 5 | 33605 |
 | [tools/play](tools--play.md) | 9 | 33505 |
@@ -70,4 +70,4 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [tools/tongues](tools--tongues.md) | 10 | 96383 |
 | [tools/wear](tools--wear.md) | 24 | 1402837 |
 | [validation](validation.md) | 29 | 1534905 |
-| **Total** | **3785** | **1484833407** |
+| **Total** | **3786** | **1484864475** |

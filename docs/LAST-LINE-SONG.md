@@ -1,7 +1,55 @@
 # I'll Bring the Light: the song of The Last Line
 
-**Second version, waiting for Jessie's yes. It does not go to main before that** (Jessie, 28 Dec 2026: "Send me the music for approval before it's pushed to main").
+**Its own task: 57 on the [work sheet](unfinished-work.md), handed to Codex** (Jessie, 28 Dec 2026: "Make the song it's own task, stop right there so codex can take over"). **It does not go to main before Jessie's yes** ("Send me the music for approval before it's pushed to main"). Jessie passes the finished song back to Claude for the scene (task 59).
 
+## Take over here
+**What is asked.** The music is right, the sound is not: "It sounds good however the sounds sounds too electronic". So **keep every note, the order of the parts and the silences, and make it sound like a real cello in a real room.** Everything Jessie said before still holds: nothing like the Avatar score, and you feel Lisuna's pain for her best friend.
+
+**Start from** branch `claude/magical-goldberg-t1gneo`, on a branch of your own. Claim 57 on the work sheet first and keep the row less than five minutes old. Leave `055zzzzzzz3` and `055zzzzzzz4` to Claude (task 59), except the two settings named under "Into the game".
+
+**Where it stands**
+- In the game on this branch: the second version, made by `tools/music/render-last-line.py`. It works. Listen to `game/audio/music/lastline/carry.m4a`, then `light.m4a`: that is what Jessie heard.
+- `tools/music/render-last-line-acoustic.py`: the same notes with a new way of playing them. **Unfinished: it stops with an error and has never made a whole song, so nobody has heard it.**
+
+**Why the second one sounds electronic (measured with `tools/music/how-alive.py`)**
+
+| | Real players | Second version | The new way, single notes |
+|---|---|---|---|
+| Loudness flicker | 0.9 to 2.4 dB | 0.7 to 1.0 | 1.1 to 1.7 |
+| Each overtone wavers by | 2.6 to 5 dB | 1.7 to 2.6 | 3.1 to 5.3 |
+| Do they waver together (0 is each on its own) | 0.04 to 0.20 | 0.09 to 0.27 | 0.01 to 0.10 |
+
+What caused it: every recorded note was evened out in loudness; the vibrato was a sine wave; notes glided into each other like a theremin; the cellos underneath were held like a synth pad; the "voice breaks" were pitch glitches made by the computer; and the room was made of noise.
+
+**What the new script does instead**
+- The recordings keep their own bow, start and lift-off. The same note said twice is two bows.
+- The vibrato is the measured vibrato of real players (VSCO 2 violin).
+- The finger goes to the next note. It slides only on the few marked sighs.
+- A break in the voice is the bow coming off the string and a weaker stroke after it. A sob is short real strokes.
+- The string sounds through the cello's own wood: knuckle knocks on this same cello, used as its resonance (`wood()`).
+- Real sections (VSCO 2 cellos, violas, a solo bass) play under her in the lament, the climb and the scream.
+
+**Next steps**
+1. **Fix the error.** `touch()` looks for quiet short strokes that were never recorded: Eb and Gb in octaves 2, 3 and 4 have only `mf` and `f`. Take the nearest loudness that exists and turn it down.
+2. Render to a scratch folder and balance it again. The levels in `RIDE` and of the players were set for the old sound. The scream stays the loudest moment, and her cello about 6 dB above what is under it in the lament and the climb.
+3. **Listen to it.** Claude could not. If it still sounds made by a computer, say so to Jessie plainly: the honest next step is then a real cellist playing these notes, not a better script.
+4. Send Jessie one file with the whole song, and wait for their yes.
+
+**Samples** (all CC0 1.0), in one folder:
+```
+git clone --depth 1 https://github.com/sgossner/VSCO-2-CE vsco
+git clone --depth 1 https://github.com/sgossner/VCSL vcsl
+git clone --depth 1 https://github.com/sfzinstruments/karoryfer-bigcat.cello cello
+```
+Python needs numpy, scipy and ffmpeg.
+
+**Into the game**
+- Two files, these names: `game/audio/music/lastline/carry.m4a` (the walk) and `light.m4a` (the grave), with `manifest.json`. No music on the beach and none at the wall.
+- If a part gets longer or shorter, change the seconds in `SECT` in `source/main/055zzzzzzz3-going-home.js` to the manifest's: `out` is the start of `lament`, `lament5` and `lament9`; `climb` is the start of `climb`; `over` is about 1.5 seconds after the scream ends. `LEVEL` beside it is how loud the song is.
+- Then `python3 build.py` and `PART=home node tests/going-home.cjs`. It checks that the song starts at the lift, both jumps, and that `light` opens at the last stone.
+- A song that comes as a finished recording works the same way: cut it in two at the grave and give the three times above.
+
+## The song
 Files: `game/audio/music/lastline/` · made by `tools/music/render-last-line.py` · where it is heard: [The Last Line](scripts/lisuna/open/the-last-line/README.md).
 
 ## What Jessie said about the first version (28 Dec 2026)
