@@ -87,7 +87,7 @@ HH.bodySteps16 = (() => {
   api.instead = (dn, age, ok, eff, l, must, how) => {
     if (handing || idle() || played(dn)) return 0; const m = how !== 'body' && model(dn, age) && (!!how || far(seen) < reach()); if (m && phone() && l > .9) l = .9;
     if (has(l, dn, age, ok, eff) || m && !how && measured(dn, age, ok, eff)) return 0; let o = other(l, dn, age, ok, eff); if (o >= l && o < l * 1.7) return o;   /* as good as the one asked for */
-    if (!o && how === 'body' && l > PLAIN) o = PLAIN; if (!o && must) return 0; ask(front, dn, age, ok, eff, l, null, m ? { measures: true } : null); return o || -1;
+    if (!o && how === 'body') { if (far(seen) > 20 && measured(dn, age, ok, eff)) { ask(front, dn, age, ok, eff, l, null, null); return -1; } if (l > PLAIN) o = PLAIN; }   /* farther than twenty metres off nobody misses them for a few pictures */ if (!o && must) return 0; ask(front, dn, age, ok, eff, l, null, m ? { measures: true } : null); return o || -1;
   };
   { const h0 = humanDraw; humanDraw = function (e) { seen = e; try { return h0.apply(this, arguments); } finally { seen = null; } };
     const c0 = cannibalDraw; cannibalDraw = function (e) { seen = e; try { return c0.apply(this, arguments); } finally { seen = null; } };
@@ -119,7 +119,7 @@ HH.bodySteps16 = (() => {
     if (front.length && !(one && one.front)) { if (one) back.unshift(one); let k = 0; for (let i = 1; i < front.length; i++) if (front[i].d < front[k].d) k = i; one = front.splice(k, 1)[0]; one.front = true; } else if (!one && back.length) one = back.shift();
     const w = one; if (!w) return; if (w.dn._v !== w.v || w.e && (w.e.dead || w.e.hidden)) { one = null; api.dropped++; return; }
     try { if (!w.J) { if (has(w.l, w.dn, w.age, w.ok, w.eff) && !w.measures) { one = null; return; } w.J = job(w.dn, w.age, w.ok, w.eff, w.l); }
-      if (w.J.made) { one = null; hand(w); } else w.J.step(t + api.ms * (w.front ? 1 + Math.min(3, front.length) : 1)); } catch (x) { api.err = String(x && x.stack || x).slice(0, 300); one = null; }
+      if (w.J.made) { one = null; if (w.measures || !has(w.l, w.dn, w.age, w.ok, w.eff)) hand(w); else api.dropped++; /* somebody needed it at once in the meantime */ } else w.J.step(t + api.ms * (w.front ? 1 + Math.min(3, front.length) : 1)); } catch (x) { api.err = String(x && x.stack || x).slice(0, 300); one = null; }
   }, { id: 'render@bodysteps16', owner: 'claudeA', order: 9, stage: 'render#light116' });
   api.state = () => ({ on: api.on, jobs: api.jobs, slices: api.slices, worst: +api.worst.toFixed(1), worstAt: api.worstAt, dropped: api.dropped, lost: api.lost, front: front.length, back: back.length, now: one && [one.dn.uid, one.l, one.J && one.J.n], err: api.err });
   return api;

@@ -84,6 +84,7 @@ Every plant asked its age when the hour turned; five of the Pale bled in the sam
 - **A picture may be drawn twice.** Each mirrored picture of the water made the sun's shadows a tenth shorter and never gave it back: from 44 m to ten centimetres in a minute at the shore. Whatever a second drawing changes, it puts back. Never write `x = x * .9` on something that outlives the picture.
 - **The clock can stand still or jump** (a page that slept, a scene that holds time, a test). A fire whose time ran backwards filled with numbers that are none, and a lamp without a number paints everything it reaches black. Hold the time between two pictures to 0 at least and .05 s at most.
 - **A guard that catches an error hides it.** Keep it in `api.err`, and have the test ask `.err === null` and `.on === true`. A module that had switched itself off once looked like a gain in speed.
+- **`try { … } catch` round something that is made in steps** also catches the signal "go on in the next picture". Let that one through: `if (e && e.stop) throw e`.
 - **When you let something go,** search for everything else filed under its name. An old body took the outline with it that a skirt hung on.
 
 ## 7. Measuring wrongly

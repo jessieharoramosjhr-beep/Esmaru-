@@ -191,7 +191,7 @@ const SUPPLIED_BODY = (() => {
       const li = SF.lod === 0 ? 0 : SF.lod === 1 && (player || charlab) ? 1 : -1;
       if (li < 0) { api.native++; return r; }
       splice(M, D, dn, out, SF, DATA[sex], li, sex);
-    } catch (e) { console.warn('supplied body', e); }
+    } catch (e) { if (e && e.stop === 'body16') throw e; console.warn('supplied body', e); }   /* the first is no fault: this body goes on in the next picture (055zzzzzzzk) */
     return r;
   }; }
 
@@ -212,13 +212,14 @@ const SUPPLIED_BODY = (() => {
     /* the native neck stays from just below the head's ring; the sculpt stops under it */
     let ring = 1e9; for (let i = 0; i < n; i++) if (MB.hv[i] >= 0 && P[i * 3 + 1] < ring) ring = P[i * 3 + 1];
     const neckCut = ring - meta.neckRel;
-    /* place every sculpt vertex */
-    const V = new Float32Array(nv * 3), C = new Float32Array(nv * 3), BO = new Uint8Array(nv), B2 = new Uint8Array(nv), WW = new Float32Array(nv), Y = new Float32Array(nv), CV = new Uint8Array(nv);
+    /* place every sculpt vertex. Made a little in every picture (055zzzzzzzk) this is a part of its own: K.had is what an earlier picture worked out */
+    const JB = HH.bodyJob, had = JB && JB.part('sculpt'), K = had || { V: new Float32Array(nv * 3), C: new Float32Array(nv * 3), BO: new Uint8Array(nv), B2: new Uint8Array(nv), WW: new Float32Array(nv), Y: new Float32Array(nv), CV: new Uint8Array(nv), NN: new Float32Array(nv * 3) };
+    const V = K.V, C = K.C, BO = K.BO, B2 = K.B2, WW = K.WW, Y = K.Y, CV = K.CV;
     const sk = skinCol(dn);
     /* the belly, in MakeHuman's own frame (it faces +z): hips up to the lower chest, the front of the torso */
     const gut = gutOf(dn, sex), OS = gut > .01 ? smoothOff(L) : null;
     const hy = (J.hpL[1] + J.hpR[1]) / 2, ny_ = J.neck[1], bz = (J.hpL[2] + J.hpR[2]) / 2; api.lastGut = gut;
-    for (let k = 0; k < nv; k++) {
+    if (!had) for (let k = 0; k < nv; k++) {
       const t = b0 + L.tri[k] * 3, a = idx[t], b = idx[t + 1], c = idx[t + 2]; const u = L.uv[k * 2] / 65535, v = L.uv[k * 2 + 1] / 65535, w = Math.max(0, 1 - u - v);
       let nx = N[a * 3] * u + N[b * 3] * v + N[c * 3] * w, ny = N[a * 3 + 1] * u + N[b * 3 + 1] * v + N[c * 3 + 1] * w, nz = N[a * 3 + 2] * u + N[b * 3 + 2] * v + N[c * 3 + 2] * w;
       const nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
@@ -240,11 +241,12 @@ const SUPPLIED_BODY = (() => {
       BO[k] = bo; B2[k] = L.bb[k * 2 + 1]; WW[k] = L.w[k] / 255;
     }
     /* normals from the sculpt's own topology, so its detail shades */
-    const F = L.F, nt = L.nt, NN = new Float32Array(nv * 3);
-    for (let f = 0; f < nt; f++) { const a = F[f * 3] * 3, b = F[f * 3 + 1] * 3, c = F[f * 3 + 2] * 3;
+    const F = L.F, nt = L.nt, NN = K.NN;
+    if (!had) { for (let f = 0; f < nt; f++) { const a = F[f * 3] * 3, b = F[f * 3 + 1] * 3, c = F[f * 3 + 2] * 3;
       const ux = V[b] - V[a], uy = V[b + 1] - V[a + 1], uz = V[b + 2] - V[a + 2], vx = V[c] - V[a], vy = V[c + 1] - V[a + 1], vz = V[c + 2] - V[a + 2];
       const x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx; NN[a] += x; NN[a + 1] += y; NN[a + 2] += z; NN[b] += x; NN[b + 1] += y; NN[b + 2] += z; NN[c] += x; NN[c + 1] += y; NN[c + 2] += z; }
     for (let k = 0; k < nv; k++) { const l = Math.hypot(NN[k * 3], NN[k * 3 + 1], NN[k * 3 + 2]) || 1; NN[k * 3] /= l; NN[k * 3 + 1] /= l; NN[k * 3 + 2] /= l; }
+      if (JB) JB.done('sculpt', K); }
     /* the new skin: sculpt triangles (skin, then linen), then the native neck */
     const sv = [], lv = []; const vx = [], lvx = []; const sb = [], lb = [];
     /* colour by vertex, not by face: on the decimated skin the hem crosses long thin triangles, and colouring whole faces
