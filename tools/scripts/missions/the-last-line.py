@@ -1,7 +1,7 @@
 # Finding Aulinai dead on the shore. A script to discuss, 25 December 2026: Jessie's answers to eleven questions are marked [S], what is proposed is marked [P].
 # In the game since 26 and 28 December 2026: source/main/055zzzzzze, 055zzzzzzk (the beach), 055zzzzzzz3 and 055zzzzzzz4 (going home). docs/GOING-HOME.md.
 M.unbuilt = True
-M.all_in = 'all recorded by Jessie (62 files, 28 December 2026), and all of them can be heard in the game'
+M.all_in = 'all recorded by Jessie (69 files, 28 December 2026), and all of them can be heard in the game'
 M.title = 'The Last Line'
 M.folder = 'lisuna/open/the-last-line'
 M.sub = 'Lisuna, from the second day, optional. If she goes back to the first strand and finds Aulinai. Playable screenplay, shot sequence and voice lines for Lisuna, Asha, Oren, Dara, Ralena and two from the village'
@@ -401,7 +401,7 @@ A draft for Jessie, 25 December 2026: "I want you to work on a script for a side
 
 **The second half** (28 December 2026, `source/main/055zzzzzzz3-going-home.js`, `055zzzzzzz4-going-home-played.js`, `docs/GOING-HOME.md`): the lift; carrying her on the stick while the weight sinks in Lisuna's arms; her mother at her head, or at the quern ("Mom."); the wall at Himal and the one who moves; the stones, carried and set by hand; a grave dug in the black sand and what one tide does to it; Asha with the jar at dusk; the third answer on the long way home ("I already did, Asha."); the third morning; and the mound Mateo can walk up to. The song is Two Taps (`docs/GOING-HOME.md`), Jessie's choice of 28 December 2026.
 
-The clue on Gil's sleeve (3 below) is built too (`055zzzzzzz5-red-sleeve.js`). Her voice is gone that evening too (`055zzzzzzzg-no-voice.js`): no computer effect, only the parts of Jessie's own recordings that are breath and no tone. **Seven short lines for it, approved by Jessie on 28 December 2026, are not recorded yet** (`asha_last_05` to `09`, `dara_last_02`, `lisuna_last_37`); until then they are captions. The other 62 recordings are in the game's files. The beach sounds like a beach, and her cries come back off that island's own cliffs (`docs/OPEN-AIR-SOUND.md`).
+The clue on Gil's sleeve (3 below) is built too (`055zzzzzzz5-red-sleeve.js`). Her voice is gone that evening too (`055zzzzzzzg-no-voice.js`): no computer effect, only the parts of Jessie's own recordings that are breath and no tone. Its seven short lines (`asha_last_05` to `09`, `dara_last_02`, `lisuna_last_37`) were approved and recorded by Jessie on 28 December 2026 and play while they walk. All 69 recordings are in the game's files. The beach sounds like a beach, and her cries come back off that island's own cliffs (`docs/OPEN-AIR-SOUND.md`).
 
 ## What Jessie decided (25 December 2026)
 

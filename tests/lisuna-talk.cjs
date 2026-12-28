@@ -110,6 +110,22 @@ for(const [strand,line] of [['cape',/Promise me/],['home',/Nobody gets the last 
   w.finish();assert.ok(w.memories.some(m=>m[0]==='Asha Wren'&&/sang Aulinai the last line/.test(m[2])),'Asha remembers it');
 }
 console.log('PASS the third answer: “I already did, Asha.”');
+// 3d. The evening her voice is gone (055zzzzzzzg): Jessie's seven recordings, in order, and cut off in sound when the line is cut off.
+{
+  const src2=fs.readFileSync(path.join(__dirname,'..','source/main/055zzzzzzzg-no-voice.js'),'utf8'),at=src2.indexOf('V.lines = (id, s) =>'),body=src2.slice(at+10,src2.indexOf('\n  };',at)+4);
+  const takes=fs.readFileSync(path.join(__dirname,'..','source/main/055zzzzzzx-last-voice.js'),'utf8');
+  const evening=(strand,answer)=>{const w=world(),V={cur:'',log:[],warmed:[],hushed:0,play(id){V.cur=id;V.log.push(id);return 2.2},hush(){V.cur='';V.hushed++},warm(k){V.warmed.push(k)},free(){V.freed=1}};
+    w.ctx.HH.lastVoice16=V;w.ctx.HH.noVoice16={gone:()=>true,lines:vm.runInContext('(()=>{const V={gone:()=>true};return '+body+'})()',w.ctx)};if(strand)w.story.strand=strand;w.live.pal.z=1;w.travel('escort');
+    if(answer!==undefined){assert.ok(until(w,()=>w.T.debug().ask==='voice',30),'she can answer');if(answer){w.pad.buttons[2].pressed=true;w.tick(.1);w.pad.buttons[2].pressed=false}}return{w,V}};
+  const a=evening('',true);assert.ok(until(a.w,()=>text(a.w)==='Did it answer?'));assert.deepEqual(a.V.log,['asha_last_05','asha_last_06','lisuna_last_37','asha_last_07']);assert.deepEqual(a.V.warmed,['eve']);
+  assert.equal(a.w.T.face('Asha Wren',a.w.live.pal).talk,true,'her mouth moves');a.w.tick(2.3);assert.equal(a.w.T.face('Asha Wren',a.w.live.pal).talk,false,'and stops when the recording has nothing more to say');
+  const b=evening('',false);assert.ok(until(b.w,()=>/^All right/.test(text(b.w)||''),12));assert.deepEqual(b.V.log,['asha_last_05','asha_last_06','asha_last_08']);
+  const c=evening('home');assert.ok(until(c.w,()=>/^Don’t talk/.test(text(c.w)||''),12));assert.deepEqual(c.V.log,['asha_last_09']);c.w.live.pal.z=12;c.w.tick(.2);assert.equal(c.V.hushed,1,'you run ahead: the line is cut off in sound too');
+  const d=evening('home');d.w.end();d.w.travel('treeline');assert.ok(until(d.w,()=>/Hold the lamp/.test(text(d.w)||''),12));assert.equal(d.V.log.at(-1),'dara_last_02');d.w.finish();assert.equal(d.V.freed,1,'the recordings are let go at the end');
+  const all=[...body.matchAll(/vo: '([a-z0-9_]+)'/g)].map(m=>m[1]).sort();assert.deepEqual(all,['asha_last_05','asha_last_06','asha_last_07','asha_last_08','asha_last_09','dara_last_02','lisuna_last_37']);
+  for(const id of all){const m=takes.match(new RegExp('\\n    '+id+": \\['([a-z-]+)'"));assert.ok(m,id+' is in the table');assert.ok(fs.statSync(path.join(__dirname,'..','game/audio/voice',m[1],id+'.mp3')).size>2e4,id+' is a file')}
+  console.log('PASS the evening without a voice: seven recordings, both answers, the wall, the fold; cut off in sound; let go at the end');
+}
 // 3b. Played on seed 905357006: the walk to the wide path ends before Asha's question opens. The talk carries across the
 // join (her question is still open on the long way), and at Asha's door an open question holds the arrival.
 {

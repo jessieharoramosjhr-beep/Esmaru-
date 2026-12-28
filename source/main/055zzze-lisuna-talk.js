@@ -156,26 +156,28 @@ HH.lisunaTalk=(()=>{
   function start(id,ctx,live){
     const lines=script(id,ctx.story,{...live,island:ctx.island});
     if(!lines){R=null;carry=null;return}
+    if(ctx.story.strandSong||HH.noVoice16?.gone?.(ctx.story))HH.lastVoice16?.warm('eve');   // the recorded ones of that evening, a leg ahead of being said
     const hoarse=HH.noVoice16?.lines?.(id,ctx.story);if(hoarse)lines.unshift(...hoarse);   // whoever walks with her hears that her voice is gone (055zzzzzzzg)
     ui();
     // The walk to the wide path and the long way are one walk to the player: the talk carries across the join, so a
     // question asked near the spring is still open (and still answerable) on the long way. Played on seed 905357006, the
     // first leg ended before Asha's question could open.
     if(id==='longway'&&carry&&carry.story===ctx.story&&carry.id==='escort'){
-      if(ctx.story.strandSong)HH.lastVoice16?.warm('home');
       R=carry;carry=null;R.id=id;R.live=live;R.progress=0;R.holdT=0;
       for(const l of lines){l.done=false;l.cuts=0;R.lines.push(l)}
       api.on=true;api.leg=id;return;
     }
-    if(id==='longway'&&ctx.story.strandSong)HH.lastVoice16?.warm('home');
     carry=null;
     R={id,story:ctx.story,live,lines,queue:[],cur:null,t:0,dur:0,wait:2.4,cut:null,backT:0,close:0,still:0,gaze:0,idle:0,
       ask:null,askT:0,prevX:false,cool:{},once:{},water:ctx.story.waterLeft,progress:0,n:0,holdT:0};
     for(const l of lines){l.done=false;l.cuts=0}
     api.on=true;api.leg=id;
   }
+  // A recording stops with its line: whoever is cut off is cut off in sound too.
+  function quiet(){const v=R?.cur?.vo,V=v&&HH.lastVoice16;if(V&&V.cur===v)V.hush(.14)}
   function stop(keep){
     if(!R)return;
+    if(!keep)quiet();
     if(keep){carry=R;R=null;api.on=false;return}
     carry=null;R=null;api.on=false;api.leg=null;api.speaker='';if(el){el.classList.remove('on');askEl.hidden=true}
   }
@@ -189,7 +191,7 @@ HH.lisunaTalk=(()=>{
   function dur(l){return Math.max(2.4,Math.min(7.5,1.4+l.text.length*.062))}
   function show(l,far){
     R.cur=l;R.t=0;R.dur=dur(l);R.far=!!far;api.speaker=l.who;
-    if(l.vo&&HH.lastVoice16){const v=HH.lastVoice16.play(l.vo);if(v)R.dur=Math.max(R.dur,v+.5)}   // the recorded ones (055zzzzzzx)
+    R.vt=0;if(l.vo&&HH.lastVoice16){const v=HH.lastVoice16.play(l.vo);if(v){R.vt=v;R.dur=Math.max(R.dur,v+.5)}}   // the recorded ones (055zzzzzzx)
     el.className='on'+(l.who?'':' thought')+(l.who==='Lisuna'&&HH.noVoice16?.gone?.(R.story)?' low':'')+(l.hum?' hum':'')+(far?' far':'');
     nameEl.textContent=l.who&&!l.hum?l.who:'';nameEl.style.color=COLOR[l.who]||'#f2cdb8';
     textEl.textContent=l.text;
@@ -199,6 +201,7 @@ HH.lisunaTalk=(()=>{
   // A line in progress is cut off mid-word: what it was cut by is remembered and said when she is back.
   function cutOff(reason){
     const l=R.cur;if(!l)return;
+    quiet();
     if(!l.bark&&l.who&&l.who!=='Lisuna'){
       textEl.textContent=l.text.slice(0,Math.max(4,Math.floor(l.text.length*Math.min(.85,R.t/R.dur))))+'—';
       l.cuts++;S16().cuts++;
@@ -346,7 +349,7 @@ HH.lisunaTalk=(()=>{
       o.hold=function(){return !!ownHold?.()||(id!=='escort'&&busy(lastDt))};
       return travel.call(this,id,dest,o,r=>{stop(id==='escort'&&r!=='left');done(r)});
     };
-    ctx.finish=function(){try{record(ctx.story)}catch(e){api.err=e.message}stop();return finish.apply(this,arguments)};
+    ctx.finish=function(){try{record(ctx.story)}catch(e){api.err=e.message}stop();HH.lastVoice16?.free?.();return finish.apply(this,arguments)};
     return play.call(this,ctx,resume);
   };
   // The people who heard it remember it in their own records, with their own kinds (remember68 keeps one per kind a day).
@@ -374,7 +377,7 @@ HH.lisunaTalk=(()=>{
     FACE.talk=false;FACE.look=undefined;
     if(!R||!a)return FACE;
     const who=api.speaker,me=FULL[who]===name;
-    FACE.talk=!!(me&&R.cur&&!R.cur.hum)||(name==='Oswin Reed'&&me);
+    FACE.talk=!!(me&&R.cur&&!R.cur.hum&&!(R.vt&&R.t>R.vt))||(name==='Oswin Reed'&&me);
     if(me||who==='Lisuna'||(R.ask&&name==='Asha Wren')){
       const rel=c117Yaw(P.x-a.x,P.z-a.z)-(a.yaw||0);
       FACE.look=Math.max(-.85,Math.min(.85,Math.atan2(Math.sin(rel),Math.cos(rel))));

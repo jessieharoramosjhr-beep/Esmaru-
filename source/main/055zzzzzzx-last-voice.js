@@ -4,7 +4,7 @@
      - Her cries have a file for each loudness (05 whisper, 05b her own voice, 05c shout, 05d scream). The next words wait until these are said.
      - Tap faster or slower and she breaks off where the voice rests inside the take (REST), or at once from a whisper to a scream, and goes on at the new loudness.
      - Everything after the yelling has one recording, found by its English words (LINES).
-     - All 62 are here since 28 Dec. The seventeen of the way home (22, 23, 25 to 29, and the ten the others say) are played by their number from GOING HOME 16 (055zzzzzzz4), and are fetched
+     - All 62 are here since 28 Dec, and since that evening the seven of the walk with Asha and the lamp with Dara, when her voice is gone (asha 05 to 09, dara 02, lisuna 37: 055zzzzzzzg names them, 055zzze plays them). The seventeen of the way home (22, 23, 25 to 29, and the ten the others say) are played by their number from GOING HOME 16 (055zzzzzzz4), and are fetched
        when Lisuna gets up from the sand with her.
      - Out of doors: what comes back off the cliffs, and the sea under it, is OPEN AIR 16 (055zzzzzzz1). How loud: a third of the difference in LUFS is evened out, so a whisper can be heard over the surf and is still a whisper.
    A new file: put it in game/audio/voice/WHO/ and run tools/scripts/voice_table.py last (this file); nothing else.
@@ -17,7 +17,13 @@ HH.lastVoice16 = (() => {
     asha_last_02: ['asha', 2.77, 0.20, 2.45, -23.4, [0.95]],
     asha_last_03: ['asha', 6.03, 0.15, 5.80, -26.8, [0.95, 3.4]],
     asha_last_04: ['asha', 2.27, 0.10, 2.05, -24.0, [0.6]],
+    asha_last_05: ['asha', 2.93, 0.05, 2.70, -22.2, [1.45]],
+    asha_last_06: ['asha', 3.16, 0.25, 2.85, -25.7, [1.4]],
+    asha_last_07: ['asha', 1.41, 0.35, 1.15, -23.1, []],
+    asha_last_08: ['asha', 3.32, 0.15, 3.00, -20.6, [0.6, 1.8]],
+    asha_last_09: ['asha', 2.43, 0.15, 2.20, -30.8, [0.85]],
     dara_last_01: ['dara', 2.77, 0.15, 2.45, -21.8, [0.5]],
+    dara_last_02: ['dara', 5.07, 0.15, 4.75, -21.1, [1.7, 3.35]],
     elder_last_01: ['elder', 3.79, 0.15, 3.60, -32.7, [1.8]],
     lisuna_last_01: ['lisuna', 3.55, 0.20, 3.25, -21.6, [0.8, 2.1]],
     lisuna_last_02: ['lisuna', 1.23, 0.15, 1.05, -17.6, []],
@@ -71,6 +77,7 @@ HH.lastVoice16 = (() => {
     lisuna_last_34: ['lisuna', 3.24, 0.15, 2.60, -29.6, [1.85]],
     lisuna_last_35: ['lisuna', 4.91, 0.20, 4.60, -22.9, [1.7]],
     lisuna_last_36: ['lisuna', 3.71, 0.15, 3.45, -28.3, [1.0, 2.65]],
+    lisuna_last_37: ['lisuna', 1.23, 0.30, 1.00, -20.6, []],
     neighbour_last_01: ['neighbour', 3.24, 0.05, 2.95, -21.5, [1.2]],
     neighbour_last_02: ['neighbour', 3.71, 0.20, 3.45, -19.9, [1.15, 2.1]],
     oren_last_01: ['oren', 2.04, 0.20, 1.70, -22.7, []],
@@ -85,14 +92,14 @@ HH.lastVoice16 = (() => {
     ASK.set(id, fetch('audio/voice/' + t[0] + '/' + id + '.mp3').then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); }).then(b => AC.decodeAudioData(b)).then(b => { BUF.set(id, b); }).catch(e => { V.err = id + ' ' + (e && e.message || e); }).finally(() => ASK.delete(id)));
   }
   /* near: the first ones. close: every cry there is. after: what she says when the yelling is over */
-  const NEAR = /lisuna_last_0[1-4]$/, CRIES = /lisuna_last_(0[5-9]|10|11|12)/, HOME = /^(?!lisuna)|_last_2[2356789]$/, SAID = new Set(Object.values(LINES).map(k => 'lisuna_last_' + k)); let warmed = '';
-  function warm(what) { if (warmed === what || !S.volume) return; try { audioInit(); } catch (_) { return; } if (typeof AC === 'undefined' || !AC) return; warmed = what; for (const id in TAKES) if (what === 'near' ? NEAR.test(id) : what === 'close' ? CRIES.test(id) : what === 'home' ? HOME.test(id) : SAID.has(id) || /_last_12$/.test(id)) load(id); if (what === 'after') for (const id of [...BUF.keys()]) if (/lisuna_last_0/.test(id)) { BUF.delete(id); ENV.delete(id); } }
+  const NEAR = /lisuna_last_0[1-4]$/, CRIES = /lisuna_last_(0[5-9]|10|11|12)/, HOME = /^(?!lisuna)|_last_2[2356789]$/, EVE = /^(asha_last_0[4-9]|dara_last_02|lisuna_last_(29|37))$/ /* the evening she has no voice, and Asha's promise */, SAID = new Set(Object.values(LINES).map(k => 'lisuna_last_' + k)); let warmed = '';
+  function warm(what) { if (warmed === what || !S.volume) return; try { audioInit(); } catch (_) { return; } if (typeof AC === 'undefined' || !AC) return; warmed = what; for (const id in TAKES) if (what === 'near' ? NEAR.test(id) : what === 'close' ? CRIES.test(id) : what === 'home' ? HOME.test(id) && !EVE.test(id) : what === 'eve' ? EVE.test(id) : SAID.has(id) || /_last_12$/.test(id)) load(id); if (what === 'after') for (const id of [...BUF.keys()]) if (/lisuna_last_0/.test(id)) { BUF.delete(id); ENV.delete(id); } }
   function free() { hush(.15); BUF.clear(); ENV.clear(); warmed = ''; }
   function hush(sec) { const n = now; now = null; V.cur = ''; if (!n) return; try { n.g.gain.setTargetAtTime(0, AC.currentTime, Math.max(.015, sec / 3)); n.src.stop(AC.currentTime + sec + .05); } catch (_) {} }
   /* say it. from: skip the breath before the words. Gives back how long the words last, or 0 when there is no recording to play */
   function play(id, from) {
     const t = TAKES[id], b = BUF.get(id); if (!t || !b || !ready()) { if (t) load(id); return 0; }
-    try { try { HH.lisunaVoice.stop(); } catch (_) {} hush(.09); const src = AC.createBufferSource(), g = AC.createGain(), at = Math.max(0, from || 0); src.buffer = b; g.gain.value = (/lisuna_last_(03|04|0\d[cd]|10b?)$/.test(id) ? 1.32 : 1.05) * Math.pow(10, Math.max(-3, Math.min(5, (-20 - t[4]) * .34)) / 20); src.connect(g); const lv = /lisuna_last_(03|0\dd|10b?)$/.test(id) ? 3 : /lisuna_last_(04|0\dc)$/.test(id) ? 2 : /lisuna_last_0\db$/.test(id) ? 1 : 0, air = HH.openAir16 ? HH.openAir16.voice(g, lv, P.x, P.y, P.z, /_last_02$/.test(id) ? .18 : undefined, t[3] - at) : null; if (!air) g.connect(master);
+    try { try { HH.lisunaVoice.stop(); } catch (_) {} hush(.09); const src = AC.createBufferSource(), g = AC.createGain(), at = Math.max(0, from || 0); src.buffer = b; g.gain.value = (/lisuna_last_(03|04|0\d[cd]|10b?)$/.test(id) ? 1.32 : 1.05) * Math.pow(10, Math.max(-3, Math.min(5, (-20 - t[4]) * .34)) / 20); src.connect(g); const lv = /lisuna_last_(03|0\dd|10b?)$/.test(id) ? 3 : /lisuna_last_(04|0\dc)$/.test(id) ? 2 : /lisuna_last_0\db$/.test(id) ? 1 : 0, air = HH.openAir16 ? HH.openAir16.voice(g, lv, P.x, P.y, P.z, /lisuna_last_02$/.test(id) ? .18 : undefined, t[3] - at) : null; if (!air) g.connect(master);
       const n = { id, src, g, t, t0: AC.currentTime - at }; src.onended = () => { try { src.disconnect(); g.disconnect(); if (air) for (const q of air) q.disconnect(); } catch (_) {} if (now === n) { now = null; V.cur = ''; } }; src.start(0, at); now = n; V.cur = id; V.played++; if (V.log.length < 60) V.log.push(id); return t[3] - at; } catch (e) { V.err = id + ' ' + (e && e.message || e); return 0; }
   }
   /* seconds of voice still to come; and where in it she is */

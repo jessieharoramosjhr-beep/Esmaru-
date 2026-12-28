@@ -8,6 +8,7 @@
                    whispers anyway she still whispers. Her whistle is as loud as ever: a whistle needs no voice.
      her hand      goes to her throat when it hurts, and now and then by itself.
      who hears it  Asha at the spring ("Who were you calling?" ... "The sea." "Did it answer?"), or, if the village stood at the wall that day, she does the talking for both of them; Dara at the fold.
+                   Seven recordings of Jessie's, 28 Dec 2026 (vo: played by 055zzze through 055zzzzzzx). "The sea." has no tone in it at all, only breath.
      the bowl      the first time she comes home that evening her mother is up, with a lamp and a bowl of warm goat's milk with dark honey in it. If she wasn't on the beach you can try to tell her.
                    "Mom..." is all that comes. Her mother looks at the sand on her knees and asks nothing. Then you drink: hold A, three swallows, and each one hurts.
    Research (docs/GOING-HOME.md, "Her voice that evening"): [S] a voice worn out by two hours of loud reading is back to itself in 12 to 18 hours (Hunter and Titze 2009). [S] chacerquén, the dark
@@ -48,8 +49,8 @@ HH.noVoice16 = (() => {
   /* ---------- who hears it, while they walk (055zzze asks for these) ---------- */
   V.lines = (id, s) => {
     if (!V.gone(s)) return null; const A = (who, text, o) => Object.assign({ who, text }, o);
-    if (id === 'escort') return s.strand === 'home' ? [A('Asha', 'Don’t talk. I’ll talk.', { near: 1 })] : [A('Asha', 'I didn’t hear you. Say it again.', { near: 1 }), A('Asha', 'Your voice is gone. Who were you calling?', { near: 1, ask: { key: 'voice', label: 'Say · “The sea.”', yes: [A('Lisuna', 'The sea.'), A('Asha', 'Did it answer?', { near: 1 })], no: [A('Asha', 'All right. Walk. I’ll talk.', { near: 1 })] } })];
-    if (id === 'treeline') return [A('Dara', 'You’ve no voice left. I won’t ask. Hold the lamp.')];
+    if (id === 'escort') return s.strand === 'home' ? [A('Asha', 'Don’t talk. I’ll talk.', { near: 1, vo: 'asha_last_09' })] : [A('Asha', 'I didn’t hear you. Say it again.', { near: 1, vo: 'asha_last_05' }), A('Asha', 'Your voice is gone. Who were you calling?', { near: 1, vo: 'asha_last_06', ask: { key: 'voice', label: 'Say · “The sea.”', yes: [A('Lisuna', 'The sea.', { vo: 'lisuna_last_37' }), A('Asha', 'Did it answer?', { near: 1, vo: 'asha_last_07' })], no: [A('Asha', 'All right. Walk. I’ll talk.', { near: 1, vo: 'asha_last_08' })] } })];
+    if (id === 'treeline') return [A('Dara', 'You’ve no voice left. I won’t ask. Hold the lamp.', { vo: 'dara_last_02' })];
     return null;
   };
 
