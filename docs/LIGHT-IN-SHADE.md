@@ -1,6 +1,6 @@
 # LIGHT: light in the shade and at night
 
-**Start here if Jessie gave you "the lighting task".** Its name on the [work sheet](unfinished-work.md) is **LIGHT**. It has a name and not a number, because the number it had for an hour (53) is also the number of an older, finished task in another list. Open, nobody has it. Claim it on the sheet before you start.
+**Start here if Jessie gave you "the lighting task".** Its name on the [work sheet](unfinished-work.md) is **LIGHT**. It has a name and not a number, because the number it had for an hour (53) is also the number of an older, finished task in another list. See the checkpoint log below for current status.
 
 Handed over on 28 December 2026 by the session that built the true light. Nothing for this task has been changed in the game yet; this page is what was found.
 
@@ -90,3 +90,5 @@ Make the folder first. The game starts once and then waits for small command fil
 - The same person holds as a photograph in sun, tree shade, beside a wall, indoors, at dusk, by moon and by fire, in pictures Jessie has seen.
 - `tests/true-light.cjs` passes with PART=shade, fire, sun, fog, eye and skin, and new checks compare skin with the ground beside it in shade and at night.
 - `lisuna-night`, `night-eyes` (it stalled after the caught scene on 27 Dec, before this task), `story`, `eagle-eye`, `smooth-frame` and `dragon-tree` have been run and their results written down.
+
+**2026-12-28 04:23 UTC** · gameplay/light-53 from e2ed9f0 · Claimed from 1.14.23. No tests yet. Capture baseline portraits and isolate sky, bounce and exposure.
