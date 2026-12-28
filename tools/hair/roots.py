@@ -33,5 +33,6 @@ def roots(H, o, P, noise, part_width=.0011, edge=(-.0035, .0125), ears=True, par
     k = S(edge[0], edge[1], inn); k = np.clip(k + hair * .55 * k * (1 - k) * 2.2, 0, 1) * (1 - .18 * np.clip(-hair, 0, 1)); t = np.clip((A[2] - P[:, 2]) / (A[2] - B[2]), -.05, 1.0)[:, None]; near = H.on_scalp(unit(A + (B - A) * t - H.C)); gap = np.linalg.norm(P - near, axis=1) + noise(P, .003, 75) * .0004
     if even or thin: k = mix(k, S(edge[0], edge[1], inn), even) * (1 - thin * (1 - .30 * noise(P, .0090, 76) - .18 * noise(P, .0030, 77))) * (1 - dots * S(-.25, .75, noise(P, .0009, 78)))
     if not ears: at, off = np.pad(ear_of(H)[0], ((0, 0), (2, 2)), 'wrap'), [np.clip(th / np.pi * H.NT - .5, 0, H.NT - 1), (az / TAU + .5) * H.NA - .5 + 2]; k = k * (1 - S(.25, .75, map_coordinates(at, off, order=1, mode='nearest')))
+    if 'bare' in o: c, r0, s, keep = o['bare']; k = k * (keep + (1 - keep) * S(r0 - s, r0 + s, np.degrees(np.arccos(np.clip(d @ np.asarray(c), -1, 1)))))      # a shaved crown (tonsure.py): its middle, how far out it goes and how soft its edge is in degrees, how much of the shade stays
     if not parting: return k * (P[:, 1] > H.C[1] - .125 * H.K)
     return k * (.42 + .58 * S(part_width * .5, part_width * 1.7, gap)) * (P[:, 1] > H.C[1] - .125 * H.K)

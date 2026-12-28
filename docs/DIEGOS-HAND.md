@@ -21,8 +21,8 @@ A story note. The hand is modelled. How the story treats it is decided; the scen
 
 ## Where it is
 
-- The hand is on the side branch `claude/quirky-shannon-679xsr` (`source/main/055vb-own-hands.js`; picture `qa/own-hands/hands-diego.jpg`). It is **not in the live game yet**: there Diego is still his old model, with ten fingers. It comes with the crew's new models.
-- What was read about healed fingers is in `docs/research/WORKING-HANDS.md` on that branch.
+- The hand is in the live game since the crew's new models came (28 December 2026): `source/main/055vb-own-hands.js`, picture `qa/own-hands/hands-diego.jpg`.
+- What was read about healed fingers is in `docs/research/WORKING-HANDS.md`.
 
 ## Not written yet, for Jessie
 

@@ -11,15 +11,26 @@ LINE_F = [[0, 48], [12, 47.5], [25, 48.5], [38, 52], [50, 58], [60, 66], [68, 76
 LINE_M = [[0, 47], [12, 46.5], [22, 44.5], [32, 45], [42, 52], [50, 61], [58, 66], [66, 76], [76, 94], [84, 101], [92, 95], [100, 84], [108, 90], [116, 108], [124, 121], [145, 134], [180, 138]]
 
 
+def worn_off(X, N, slug, gown):
+    """how far their own day clothes (game/characters/wear, tools/wear) stand off the skin at every point of it, metres: 2 or 3 mm on the shoulder, up to 25 where
+    a gown bridges the chest. gown is the measure used until those clothes are cut. Cut them again and the hair has to be made again to lie on them"""
+    f = os.path.normpath(f'{os.path.dirname(os.path.abspath(__file__))}/../../game/characters/wear/{slug}-day')
+    if not os.path.exists(f + '.bin'): return np.full(len(X), gown)
+    J = json.load(open(f + '.json')); a, l = J['blocks']['points']; g = np.frombuffer(open(f + '.bin', 'rb').read()[a:a + l], np.uint8).reshape(-1, J['stride'])[:, :12].copy().view('<f4').astype(float) * FLIP
+    far, near = cKDTree(g).query(X, k=16, distance_upper_bound=.034); has = np.isfinite(far); d = g[np.where(has, near, 0)] - X[:, None]; up = (d * N[:, None]).sum(2); side = np.sqrt(np.maximum((d ** 2).sum(2) - up ** 2, 0)); up = np.where(has & (side < .012), up, 0).max(1)
+    k = cKDTree(X).query(X, k=24)[1]; up = up[k].max(1); return np.clip(up[k].mean(1), .001, .028) + .003         # the highest of the cloth close by, evened out, and room for the hair's own first layer
+
+
 class Person:
-    def __init__(s, folder, slug, line, heads=None):
+    def __init__(s, folder, slug, line, heads=None, gown=None):
         J = s.J = json.load(open(f'{folder}/{slug}.json')); s.slug, s.name, s.age = slug, J['name'], J['age']; O = s.O = np.array([o[:3] for o in J['O']], float); v = np.frombuffer(base64.b64decode(J['v']), '<f4').reshape(-1, 16).astype(float); s.headH = J['D']['headH']; s.K = s.headH / .1992
         b0, b2, w2, tag = np.floor(v[:, 9] + .02).astype(int), np.round(v[:, 10]).astype(int), v[:, 11], np.round(v[:, 12]).astype(int); mat = tag % 32; sec = (w2 > .5) & (b2 != b0) & (b2 >= 0) & (b2 < len(O)); bone = np.where(sec, b2, b0).clip(0, len(O) - 1); P = (v[:, :3] + np.where(sec[:, None], v[:, 13:16], 0) + O[bone]) * FLIP
         T = P.reshape(-1, 3, 3); m = mat.reshape(-1, 3); tg = tag.reshape(-1, 3); bn = bone.reshape(-1, 3); skull = ((m == 0) & (tg >= 32)).all(1); arm = np.isin(bn, [4, 6, 18, 19, 20, 21]).any(1) | (bn > 25).any(1); s.o = O[2] * FLIP; s.C = s.o + [0, .0994 * s.K, 0]
-        s.skull = T[skull]; lie = np.isin(m, [0, 1, 3, 15]).all(1) & ~arm & (T[..., 1] > O[1][1] - .16).all(1) & ~(skull & (T[..., 1] > s.o[1] + .02).all(1)); s.lie = T[lie]; s.shade = None; me = f'{heads}/{slug}.npz'
+        s.skull, s.cloth = T[skull], None; lie = np.isin(m, [0, 1, 3, 15]).all(1) & ~arm & (T[..., 1] > O[1][1] - .16).all(1) & ~(skull & (T[..., 1] > s.o[1] + .02).all(1)); s.lie = T[lie]; s.shade = None; me = f'{heads}/{slug}.npz'
         if heads and os.path.exists(me):                       # the head and body made for this person (tools/people); of the game's own only the clothes stay
-            z = np.load(me); X, I, nh, part, W = z['P'], z['I'], int(z['nh']), z['part'], z['W']; hd = (I < nh).all(1); free = W[I][:, :, [3, 4, 5, 6, 18, 19, 20, 21]].sum(2).max(1) < .35; s.C, s.K = z['skull'][:3], float(z['skull'][3]); s.skull = X[I[hd & (part[I] == 0).all(1)]]; cloth = np.isin(m, [1, 3, 15]).all(1) & ~arm & (T[..., 1] > O[1][1] - .16).all(1) & (T[..., 1] < s.o[1] + .02).all(1); skin = ~hd & free & (X[I][..., 1] > O[1][1] - .16).all(1); s.shade, s.W = (X, z['N']), W; s.face = dict(P=X[:nh], N=z['N'][:nh], I=I[hd & (part[I] == 0).all(1)], jaw=z['F'].reshape(-1, 6, 3)[:nh, 1], F=z['F'].reshape(-1, 6, 3)[:nh], UV=z['UV'][:nh], at=np.load(f'{heads}/template.npz')['hP'][:nh]); s.jaw = None
-            s.H = Head(s.C, s.skull[(s.skull[..., 1] > s.o[1] - .045 * s.K).all(1)], line, Head.cover(np.concatenate([T[cloth], X[I[skin]], s.skull])), K=s.K); s.H.body = None; s.F = Fall(s.H); s.M, s.far, s.G, s.rng, s.loose = Mesh(), Mesh(), [], np.random.default_rng(sum(map(ord, slug))), {}; s.Q = s.shade[0]; return
+            z = np.load(me); X, I, nh, part, W = z['P'], z['I'], int(z['nh']), z['part'], z['W']; hd = (I < nh).all(1); free = W[I][:, :, [3, 4, 5, 6, 18, 19, 20, 21]].sum(2).max(1) < .35; s.C, s.K = z['skull'][:3], float(z['skull'][3]); s.skull = X[I[hd & (part[I] == 0).all(1)]]; cloth = np.isin(m, [1, 3, 15]).all(1) & ~arm & (T[..., 1] > O[1][1] - .16).all(1) & (T[..., 1] < s.o[1] + .02).all(1); skin = ~hd & free & (X[I][..., 1] > O[1][1] - .16).all(1); s.cloth = None if gown is None else worn_off(X, z['N'], slug, gown); worn = T[cloth] if gown is None else (X + z['N'] * s.cloth[:, None])[I[skin]]      # gown: their clothes are sewn for this body and lie so close to it (metres); the game's old ones stood up to 5 cm off it, and long hair hung on those
+            s.shade, s.W = (X, z['N']), W; s.face = dict(P=X[:nh], N=z['N'][:nh], I=I[hd & (part[I] == 0).all(1)], jaw=z['F'].reshape(-1, 6, 3)[:nh, 1], F=z['F'].reshape(-1, 6, 3)[:nh], UV=z['UV'][:nh], at=np.load(f'{heads}/template.npz')['hP'][:nh]); s.jaw = None
+            s.H = Head(s.C, s.skull[(s.skull[..., 1] > s.o[1] - .045 * s.K).all(1)], line, Head.cover(np.concatenate([worn, X[I[skin]], s.skull])), K=s.K); s.H.body = None; s.F = Fall(s.H); s.M, s.far, s.G, s.rng, s.loose = Mesh(), Mesh(), [], np.random.default_rng(sum(map(ord, slug))), {}; s.Q = s.shade[0]; return
         s.H = Head(s.C, s.skull[(s.skull[..., 1] > s.o[1] - .045 * s.K).all(1)], line, Head.cover(T[lie | (skull & (T[..., 1] > s.o[1] - .20).all(1))]), K=s.K); s.H.body = None; s.F = Fall(s.H)
         s.M, s.far, s.G, s.rng, s.loose = Mesh(), Mesh(), [], np.random.default_rng(sum(map(ord, slug))), {}
         Q = np.frombuffer(base64.b64decode(J['Q']), '<f4').reshape(-1, 3).astype(float); s.Q = Q * FLIP + s.o       # the 5000 points of the head the game fits to everyone
@@ -92,6 +103,22 @@ def rests(P, path, nrm, bit, off, heights, R=.055):
     X = P.shade[0]; low = X[:, 1] < P.o[1] - .02; X, W = X[low], P.W[low]; tr = cKDTree(X); out = []
     for h in heights:
         k = np.argmin(np.abs(path[:, 1] - h)); n = unit(nrm[max(k - 2, 0):k + 3].mean(0)); w = W[tr.query(path[k], k=14)[1]].mean(0); g = ((path[k] - n * (R + off)) * FLIP).round(4).tolist(); out.append([int(np.argmax(w)), *g, *g, R + off - .0015, 1 << bit, R])
+    return out
+
+
+def shoulders(P, bits, off=.008, xs=(.052, .088, .125), R=.045, half=.022):
+    """the ridge of both shoulders, from the neck outward. rests() holds loose hair where it hangs with the head straight; when she looks to the side
+    a lock slides from her chest or back up onto the shoulder, and without this it sinks into it and ends in one straight edge.
+    half: the lock's own half thickness, for a guide is the middle of it, and what it sags between two of the guide's points"""
+    X = P.shade[0]; at = (X[:, 1] < P.o[1] + .012) & (X[:, 1] > P.o[1] - .20); X, N, Q = X[at], P.shade[1][at], P.cloth[at] if P.cloth is not None else None; w = abs(P.O[3][0]) / .173; out = []
+    for s in (1, -1):
+        q = []
+        for x in xs: m = np.abs(X[:, 0] - s * x * w) < .011; m &= X[:, 1] > np.quantile(X[m, 1], .93); q.append((X[m].mean(0) - [0, R + off, 0]) * FLIP)
+        out += [[1, *q[i].round(4).tolist(), *q[i + 1].round(4).tolist(), R + off + half, bits, .02] for i in (0, 1)]
+        if P.cloth is None: continue
+        q = []                                                  # and the slope before it, collarbone to armpit, where a gown stands off the most
+        for x in xs: m = (np.abs(X[:, 0] - s * x * w) < .012) & (N[:, 2] > .35); top = X[m, 1].max(); m &= np.abs(X[:, 1] - top + .030) < .012; n = unit(N[m].mean(0)); q.append((X[m].mean(0) + n * (Q[m].mean() - R)) * FLIP)
+        out += [[1, *q[i].round(4).tolist(), *q[i + 1].round(4).tolist(), R + half, bits, .02] for i in (0, 1)]
     return out
 
 

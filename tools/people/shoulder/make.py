@@ -14,7 +14,7 @@ def bones_at(R,t):
     B[:26,3,:3]=Og[:26]; Rg=F3@R@F3; Rc=clav(Rg); B[16,:3,:3]=Rc.T
     for b in (3,4,18,19): B[b,:3,:3]=Rg.T; B[b,3,:3]=G*(R@O[b]+t)
     return B
-def old_skin(R,t,W):
+def old_skin(R,t,W): 
     if W.shape[1]==26 or W.shape[1]==56: B=bones_at(R,t); p=Pr*G; o=np.zeros_like(p); W=W[:,:26]/W[:,:26].sum(1,keepdims=True); Og=O*G; return sum(W[:,b:b+1]*((p-Og[b])@B[b,:3,:3]+B[b,3,:3]) for b in range(26) if W[:,b].any())*G
     return helped(Pr,four(W),bones_at(R,t))
 def helped(P,W,B):
@@ -29,7 +29,7 @@ def helped(P,W,B):
     return o*G
 def share(w):
     """four a point, on his bones and the new joints: w = [trunk, arm, joints]. The trunk's part goes to the bones of it that had it"""
-    n=len(w); out=np.zeros((n,56)); old=H0.copy(); free=1-old[:,[4,18,30]].sum(1); tr_=np.zeros((n,56)); tr_[:,TRUNK]=old[:,TRUNK]; tr_[:,1]+=old[:,16]+1e-6; tr_/=tr_.sum(1,keepdims=True); tr_=(tr_+1e-9)**(1+6*(1-w[:,:1])); tr_/=tr_.sum(1,keepdims=True); out+=tr_*(w[:,:1]*free[:,None]); out[:,3]+=w[:,1]*free;
+    n=len(w); out=np.zeros((n,56)); old=H0.copy(); free=1-old[:,[4,18,30]].sum(1); tr_=np.zeros((n,56)); tr_[:,TRUNK]=old[:,TRUNK]; tr_[:,1]+=old[:,16]+1e-6; tr_/=tr_.sum(1,keepdims=True); tr_=(tr_+1e-9)**(1+6*(1-w[:,:1])); tr_/=tr_.sum(1,keepdims=True); out+=tr_*(w[:,:1]*free[:,None]); out[:,3]+=w[:,1]*free; 
     for j,s_ in enumerate(SLOT[0]): out[:,s_]+=w[:,2+j]*free
     out[:,[4,18,30]]+=old[:,[4,18,30]]; return out
 def four(W):
