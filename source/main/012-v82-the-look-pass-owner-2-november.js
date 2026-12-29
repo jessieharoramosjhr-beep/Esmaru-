@@ -130,8 +130,13 @@ const IB82 = { prog: null, buf: null, M: {}, q: {}, st: { inst: 0, verts: 0 } };
 function ib82Def(name, build, o) { IB82.M[name] = Object.assign({ build, buf: null, n: 0, sway: 0, H: 1, yaw: false }, o || {}); }
 function ib82Mesh(name) {
   const m = IB82.M[name]; if (m.buf) return m;
-  const s = sink82('ib'); m.build(s); m.V = s.V instanceof Float32Array ? s.V : new Float32Array(s.V); m.n = s.V.length / 9;
-  m.buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, m.buf); gl.bufferData(gl.ARRAY_BUFFER, m.V, gl.STATIC_DRAW); return m;
+  const s = sink82('ib'); m.build(s); const V = s.V instanceof Float32Array ? s.V : new Float32Array(s.V); m.n = V.length / 9;
+  m.buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, m.buf); gl.bufferData(gl.ARRAY_BUFFER, V, gl.STATIC_DRAW);
+  /* The graphics chip has it now. Every mesh also stayed here whole, 40 MB of them on a phone, for three places that ask where its corners are (055zzzzg, 055zzzzzi, 055zzzzzz4):
+     the corners alone, in two bytes a number, are a sixth of that. A corner: m.P[i], m.P[i + 1], m.P[i + 2], each times m.k. */
+  let k = 1e-6; for (let i = 0; i < V.length; i += 9) k = Math.max(k, Math.abs(V[i]), Math.abs(V[i + 1]), Math.abs(V[i + 2]));
+  m.k = k / 32767; m.P = new Int16Array(m.n * 3); for (let i = 0, o = 0; i < V.length; i += 9) { m.P[o++] = Math.round(V[i] / m.k); m.P[o++] = Math.round(V[i + 1] / m.k); m.P[o++] = Math.round(V[i + 2] / m.k); }
+  return m;
 }
 function ib82Add(name, x, y, z, yaw, sx, sy, sz, r, g, b, sun, bl) {
   const w = IB82.swept; if (w && w.on && (x - w.x) * (x - w.x) + (z - w.z) * (z - w.z) < w.r2) return;   /* ground people have cleared to sit on (055zzzzzw): nothing grows up through it */

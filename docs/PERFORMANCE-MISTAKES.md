@@ -104,6 +104,8 @@ Every plant asked its age when the hour turned; five of the Pale bled in the sam
 - **Every new shader goes in the book** (`tools/perf/shader-book.cjs`), or it is built in the middle of play.
 - **The quality setting is not the device.** An iPhone on Balanced loaded pictures of a computer's size, 182 MB that were never seen. Ask `iosGpu131` or `deviceMemory`.
 - **Something that moves by at most one step a picture is slower on a slow device.** Aulinai went to the next step of her path and threw away what was left of the picture's time; Lisuna's own walk is worked out in sixtieths and loses nothing. With 8 pictures a second Lisuna caught up with her (3.08 m, 1.14.40). Use up the whole time of the picture in a loop (`left` in `055zzzb`, 1.14.45), and play a chase once with few pictures a second.
+- **What the graphics chip has, the page need not keep.** Every plant and stone (`ib82Mesh`, 012) stayed in the page's memory whole after it had been handed over, 211 of them, 36 to 42 MB on a phone, because three places ask where its corners are. The corners alone
+  in two bytes a number (`m.P` times `m.k`) are 6 to 7 MB. After `bufferData` ask who still reads the list, and keep only what they read. How to see it: hold a `WeakRef` to every array over 16 KB with the line that made it, play, and count what is still alive.
 
 ## 6. Shared values
 - **`HU.res` belongs to whoever is being drawn at that moment.** Read inside a draw it is not the device's quality; one figure far off made the store of clothes shrink for everybody.
@@ -140,6 +142,11 @@ picture, what it was doing, and every body made. Read its header first.
   differed with nothing changed. And inside the test's own loop it did not count at all: skirts took half their steps and slid off the hips, which looked like a fault of the game. Draw everything twice the same way first: that has to come out equal. And give the page the
   settings of the device it stands for (`quality`), or it compares with a form no phone ever had (`tests/by-size-walk.cjs`, 29 Dec).
 - **Save each picture as soon as it is painted.** A comparison of twelve views ran out of its twenty minutes on a slow computer and left nothing behind.
+- **A rule for moving is tried across the whole island, not on one slope and one wall** (29 Dec 2026). Hills that cost breath and drops that made a runner stumble each had a test, and all passed. On the island itself nearly every metre is a small hill or a small
+  drop: running was 18 % slower, the bar was empty after two short runs, and the body fell into a landing pose 8 % of the time. Jessie felt it at once on an iPhone 13. `node tests/open-run.cjs` (10 s, no browser) runs sixty ways with the rules off and on; run
+  it after anything that touches speed, breath, slopes, landings or crouching, and give a new rule a dead zone, so that ordinary ground costs nothing.
+- **An iPhone's browser is WebKit, not Chrome.** Our iPhone profile is Chrome with an iPhone's name: another memory, another collector, another compiler. WebKit can be had here: `apt-get install webkit2gtk-driver xvfb`, then `WebKitWebDriver` drives `MiniBrowser`
+  and `JSC_logGC=1` prints every collection. In it a walk through the island takes 1.8 GB at first and 2.3 GB after half a minute (without a graphics chip, so a good part is the painting; the live numbers and lists are 320 to 460 MB, 820 at the most while loading).
 - **Say what was not measured.** Nothing here has been measured on a real iPhone or Chromebook. Settings, "How smoothly it ran here" tells it on the device.
 
 ## When you find a new one

@@ -101,21 +101,28 @@ Measured with `node tests/legs-and-ground.cjs`, which now runs as well as walks:
 
 ### How it is now [G, built on the above]
 - **Uphill** the foot lands on its front half and the heel stays up, higher towards the push-off; the knee lands at 40 to 55 degrees and straightens through the step; the hips keep up with the hill. **Downhill** the foot lands nearer under the body, so hips are higher and the knee stays between 35 and 63. Steps are shorter up, and only a little shorter down. For everybody who runs.
-- **Running makes a fall worse.** Off a rock or a wall: up to a quarter more harm than standing still, where a walk is let off with about half. From two metres up nothing hurts, but a runner stumbles and loses their pace. When Lisuna's foot goes, the harm went by the square of her speed already; now she also slides further and takes up to half as long again to get up. The harm decides how much breath is knocked out of her.
-- **Jump before the ground.** A press in the last fifth of a second: moving, over the shoulder and on; standing, the knees take it. A seventh to a quarter of the harm is left. Up to .45 s before: about half. Pressing away at it does not count as in time. The first three times "A · Land softly" comes up just when it is time (Space, ✕, Jump, Tap).
+- **Running makes a fall worse.** Off a rock or a wall: up to two thirds of the bare drop, where a walk is let off with a third (since 1.14.58; before that a run cost a quarter MORE than standing stiff, 3 1/2 times what it had been, and every two-metre drop took half the speed: see "What went wrong"). Whoever is really hurt loses half the pace; a drop that hurts nobody takes nothing. When Lisuna's foot goes, the harm went by the square of her speed already; now she also slides further and takes up to half as long again to get up. The harm decides how much breath is knocked out of her.
+- **Jump before the ground.** A press in the last fifth of a second: moving, over the shoulder and on; standing, the knees take it. An eighth to a quarter of the harm is left. Up to .45 s before: two thirds of what it would have been. Pressing away at it does not count as in time. The first three times "A · Land softly" comes up just when it is time (Space, ✕, Jump, Tap).
 - **Her own falls** take the same press between the foot going and the ground, which goes by at half speed: early, half the harm; late, she tucks, rolls through and runs on with .18 of it. Rolling down a slope she cannot stop it, but holds herself together (.7 or .5 of it) and comes to rest sooner.
 
 | Drop | Standing | Walking | Running | Running, jump in time |
 |---|---|---|---|---|
-| 3 m | 0 | 0 | 0, stumbles | 0, runs on |
-| 6 m | 5 | 2 | 7 | 0 |
-| 8 m | 12 | 6 | 16 | 2 |
-| 11 m | 21 | 11 | 30 | 4 |
-| 16 m | 36 | 19 | 52 | 22 |
+| 3 m | 0 | 0 | 0, runs on | 0, runs on |
+| 6 m | 5 | 2 | 3 | 0 |
+| 8 m | 12 | 4 | 7 | 1 |
+| 11 m | 21 | 7 | 14 | 3 |
+| 16 m | 36 | 13 | 24 | 9 |
 
-Out of 100, for anybody but Lisuna; her long drops cost three times that. Her stumble at 5.5 m/s: 24, half of it with an early press, 4 with a late one; at 3.2 m/s 11.
+Out of 100; Lisuna's long drops cost three times that. Her stumble at 5.5 m/s: 24, half of it with an early press, 4 with a late one; at 3.2 m/s 11.
 - **Tests:** `node tests/landing.cjs` (8 s), `node tests/legs-and-ground.cjs` (the running cases), `node tests/her-gait.cjs` with `PART=ground` and `PART=roll`.
 - **Not built:** a foot that goes from under anybody but Lisuna. On a phone nobody has tried the timing yet.
+
+### What went wrong, and is mended in 1.14.58 (29 Dec, evening)
+Jessie, on an iPhone 13, a few hours after it went live: "there's been a lot of glitches every time I try to run ... I'm having a lot of complications when I'm running, crouching, and just, like, all the changes that you did."
+- Every rule above had been tried on one real slope and one real wall. Nobody had simply run across the island, which is all small ups and downs. `node tests/open-run.cjs` does that now: sixty ways, running, crouched and walking, with the rules switched off and on.
+- What it found in 1.14.56: 18 % slower over ordinary ground, running and walking; the bar down a tenth sooner, and in the hills empty after two short runs; the body thrown into the pose of a hard landing for 8 % of the time, because any step down of 1.6 m counted as a landing; crouched, half the breath came back.
+- Now: the slope is taken over about ten metres and the first 15 in 100 are free, a climb takes at most a quarter of the speed, crouching costs nothing extra off Lisuna's own walks, the landing pose comes only when it hurts, when jump was pressed, or when one stood still. Over ordinary ground: 24.4 m in four seconds against 25.3 without any of it, the same breath, no landing poses.
+- A finger that tapped to crouch while the feet were off the ground for a moment (running over bumps they often are) was taken for "Land softly" and did nothing. That now counts only in a real fall (3.6 m/s down and more).
 
 ## Low down: crouching and the low run (29 Dec 2026, `055zzzzzz1`, `HH.stride16`)
 Jessie, 29 Dec 2026: "Also, see how the footing would affect like crouching and stuff like that. I didn't even think about that." Found through search summaries; the papers themselves could not all be opened from here.

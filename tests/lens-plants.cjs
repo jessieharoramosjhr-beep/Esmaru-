@@ -11,7 +11,7 @@ const ctx={Math,
   lisunaLensRoom:(x,y,z)=>8,                       // the old check: it saw only the stem of a grown palm
   lisunaPlants:()=>[palm],
   plFloraDress:f=>({mesh:'palmS2',sx:1,sy:1,sz:1}),
-  IB82:{M:{palmS2:{}}},ib82Mesh:n=>{built++;return{V:new Float32Array(V)}},
+  IB82:{M:{palmS2:{}}},ib82Mesh:n=>{built++;const P=[];for(let i=0;i<V.length;i+=9)P.push(...V.slice(i,i+3).map(v=>Math.round(v*5000)));return{P:Int16Array.from(P),k:1/5000}},
   treeCanopies:[{x:120,y:19,z:120,_lk:'palmS2:1:1:1'},{x:140,y:19,z:140,_lk:'fall11:3:2:2'},{x:160,y:19,z:160,_lk:'gone'}]};
 vm.runInNewContext(fs.readFileSync('source/main/055zzzzg-lens-drawn-plants.js','utf8')+';this.LENSPLANT16=LENSPLANT16;',ctx);
 const room=(x,y,z)=>ctx.lisunaLensRoom(x,y,z);
