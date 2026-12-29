@@ -299,6 +299,9 @@ HH.birthday16=(()=>{
       lisP.x=x;lisP.z=seat.z;
       for(let j=0;j<4;j++){const q=guest[j];G16[j]=time-q.leave<0?(G16P[j].x=x+q.x,G16P[j].z=z+q.z,G16P[j]):null}
       gaze16(gz,i,time,a,px,pz,speaking,time-saidAt,until-time,G16,lisP,fire);
+      // Ralena's eyes stay on what her hands do; Asha sees it too, and looks at the fire
+      if(i===0&&TWO.u>.3&&TWO.u<9.9){gz.want=Math.max(-.6,Math.min(.6,TWO.u<6.2?.0:-.35));gz.ly=-.6}
+      else if(i===1&&TWO.u>3.7&&TWO.u<8){const see=TWO.u<5.2,q=guest[0];gz.want=Math.max(-.95,Math.min(.95,wrapA(c117Yaw((see?x+q.x*.62:fire.x)-px,(see?z+q.z*.62:fire.z)-pz)-a)));gz.ly=see?-.4:-.3}
       EYE16.want[i]=gz.want;EYE16.look[i]+=(gz.want-EYE16.look[i])*Math.min(1,dtE*8);
       return EYE16.look[i];
     }
@@ -383,7 +386,7 @@ HH.birthday16=(()=>{
       const q=M.hands(c.dna),D=p.did,e=time-D.t0,g=EYE16.eyes[i];
       M.into(q.l,1,P[IDLE[i][0]]);M.into(q.r,1,P[IDLE[i][1]]);q.lean=LEAN[i];c.held=undefined;D.held=null;
       const beat=since(LINE.ask)>=-.1&&since(LINE.ivo)<3.5&&time<60;
-      if(off<0&&e>D.gap&&!talking&&!beat&&time>3&&!(i===0&&time>200)&&!soon(i,5.2)&&off<-6){D.t0=time;D.sip=D.n%2===0||D.bites>1;D.n++;D.gap=11+7*hash16(D.n,i);D.mark=false}
+      if(off<0&&e>D.gap&&!talking&&!beat&&time>3&&!(i===0&&time>200)&&!soon(i,5.2)&&off<-6&&!(i===0&&(soon(2,6)&&since(LINE.ivo)<0||TWO.u>-1&&TWO.u<11))){D.t0=time;D.sip=D.n%2===0||D.bites>1;D.n++;D.gap=11+7*hash16(D.n,i);D.mark=false}
       else if(e<4.7){
         const A=lick(e,0,.85,3.75,.85),m=lick(e,1.05,.9,2.75,.9);
         M.into(q.r,A,D.sip?P.bowl:P.dish);M.into(q.r,m,D.sip?P.sip:P.bite);q.lean-=.38*A*(1-m);q.nod+=D.sip?.17*lick(e,1.95,.4,2.6,.4):-.04*m;
@@ -416,6 +419,7 @@ HH.birthday16=(()=>{
         }
       }
       if(off<0){if(smile>.01){if(!c.face)c.face=g;if(c.face===g)g.smile=smile}else if(g.smile)g.smile=0}
+      if(i===0&&off<0)twoHands(M,q);
       if(rise>0)riseHands(M,P,i,q,rise);
     }
     // What the hands do on the way up. Ivo, full of cake, puts his right hand on the ground, then both on the knee that is up, and wipes them on his
@@ -435,6 +439,45 @@ HH.birthday16=(()=>{
         if(i===1){const wipe=ease((u-.80)/.08)*(1-ease((u-.94)/.06));if(wipe>0){M.into(q.r,wipe,P.wipe);q.r.at[1]-=.13*ease((u-.84)/.10)*wipe}}
       }
     }
+    /* ---------- Two small cups (work sheet 72; docs/scripts/lisuna/day-01/a-place-at-supper/, section 1) ----------
+       Jessie, 28 Dec 2026: "Yes sure", to the twins being at the table in one look and no words. While Ivo is laughing at himself, Ralena sets out two small cups
+       that match, as her hands have done for years, and pours the milk. Then she sees them. She tips the milk back and puts the pair behind her. Asha has seen it, and
+       looks at the fire. Nothing is said, no caption, no music; nobody else notices, and the player may not either. The same night Lisuna hears "They took my brother and sister."
+       The things move by the tables below, and the hands go with the things. A row: seconds after Ivo's line begins, metres to her right, up, ahead, how far tipped (to her left). */
+    const TWO={u:-99,
+      jug:[[1.60,.36,0,.30,0],[2.10,.215,.080,.36,.10],[2.42,.210,.068,.36,1.10],[2.98,.210,.066,.36,1.30],[3.16,.170,.092,.36,.45],[3.42,.120,.068,.36,1.12],[3.98,.120,.066,.36,1.34],[4.28,.160,.100,.35,.16],[5.35,.170,.088,.34,.06],[5.95,.36,0,.30,0]],
+      a:[[.62,-.31,0,-.11,0],[.88,-.20,.20,.14,0],[1.16,.045,0,.36,0],[6.36,.045,0,.36,0],[6.66,.18,.17,.34,0],[6.90,.285,.205,.305,-1.0],[7.26,.296,.215,.30,-2.05],[7.48,.29,.20,.24,-1.1],[7.72,.37,.14,.04,-.3],[7.98,.33,0,-.13,0]],
+      b:[[.62,-.31,.013,-.11,0],[.88,-.20,.213,.14,0],[1.16,.045,.013,.36,0],[1.34,.045,.018,.36,0],[1.52,0,.070,.36,0],[1.76,-.045,0,.36,0],[8.42,-.045,0,.36,0],[8.74,.16,.17,.34,0],[8.98,.285,.205,.305,-1.0],[9.34,.296,.215,.30,-2.05],[9.54,.29,.20,.24,-1.1],[9.78,.37,.14,.04,-.3],[10.04,.33,.013,-.13,0]],
+      A:[0,0,0,0],B:[0,0,0,0],J:[0,0,0,0],M:Array.from({length:6},()=>{const m=new Float32Array(16);m[15]=1;return m}),l:null,r:null,m:0};
+    const along=(K,u,o)=>{let i=0;while(i<K.length-1&&u>=K[i+1][0])i++;const p=K[i],q=K[Math.min(K.length-1,i+1)],w=q===p?0:ease((u-p[0])/(q[0]-p[0]));for(let k=0;k<4;k++)o[k]=p[k+1]+(q[k+1]-p[k+1])*w;return o};
+    // Where a thing is drawn: her own right, up and ahead turned into the island's, tipped about its foot. sy: how long (only the milk that runs)
+    function thing(name,m,o,s,sy){
+      const q=guest[0],sn=Math.sin(q.yaw),cs=Math.cos(q.yaw),c=Math.cos(o[3]),n=Math.sin(o[3]),X=x+q.x-sn*o[2]+cs*o[0],Z=z+q.z-cs*o[2]-sn*o[0];
+      m[0]=cs*c*s;m[1]=n*s;m[2]=-sn*c*s;m[4]=-cs*n*sy;m[5]=c*sy;m[6]=sn*n*sy;m[8]=sn*s;m[9]=0;m[10]=cs*s;m[12]=X;m[13]=TWO.y+o[1];m[14]=Z;mat16().put(name,m);
+    }
+    const near16=(p,o,h,right,up)=>{const c=Math.cos(o[3]),n=Math.sin(o[3]);p.at[0]=h*(o[0]+h*right*c-up*n);p.at[1]=o[1]+h*right*n+up*c;p.at[2]=-(o[2]-.065);p.pn[0]=-c;p.pn[1]=-h*n;p.pn[2]=-.1};   // the wrist beside a thing, on the right (h 1) or the left (h -1) of it
+    function twoHands(M,q){
+      const u=TWO.u,T=TWO;if(u<0||u>10.9)return;if(!T.r){T.l=M.place({el:[.8,-.5,.35],b:.12,shape:'cup'});T.r=M.place({el:[.8,-.45,.35],b:.12,shape:'cup'})}
+      if(u<2.3){near16(T.l,u<1.25?T.A:T.B,-1,.058,.034);M.into(q.l,lick(u,.08,.5,1.80,.5),T.l)}
+      if(u<6.1){near16(T.r,T.J,1,.074,.080);M.into(q.r,lick(u,1.02,.55,5.97,.3),T.r)}
+      else{near16(T.r,u<8.02?T.A:T.B,1,.058,.034);M.into(q.r,u<8.02?lick(u,6.02,.32,8.0,.34):lick(u,8.06,.34,10.06,.6),T.r)}
+      // she works bent a little over them; then, for a second, nothing in her moves
+      const w=lick(u,.5,.8,8.9,1.1);q.lean-=.17*w;q.nod-=.17*w;q.turn+=.05*lick(u,7.2,.5,7.9,.5)+.05*lick(u,9.3,.5,10.1,.5);
+    }
+    // The cups lie behind her before, and behind her after
+    function twoThings(M){
+      if(!M.has||!M.has('kid16'))return;const T=TWO,u=T.u=since(LINE.ivo);if(T.y===undefined)T.y=M.on_?M.on_(x+guest[0].x*.65,z+guest[0].z*.65):y;
+      along(T.a,u,T.A);along(T.b,u,T.B);along(T.jug,u,T.J);thing('kid16',T.M[0],T.A,1,1);thing('kid16',T.M[1],T.B,1,1);thing('jug16',T.M[2],T.J,1,1);if(u<2||u>9.6)return;
+      const fa=ease((u-2.52)/.5)*(1-ease((u-6.92)/.28)),fb=ease((u-3.52)/.5)*(1-ease((u-9.0)/.28));
+      if(fa>.02){const o=T.S=T.S||[0,0,0,0],h=.010+.021*fa;o[0]=T.A[0]-h*Math.sin(T.A[3]);o[1]=T.A[1]+h*Math.cos(T.A[3]);o[2]=T.A[2];o[3]=T.A[3]*.35;const s=.70+.28*fa;thing('kidmilk16',T.M[3],o,s,1)}
+      if(fb>.02){const o=T.S=T.S||[0,0,0,0],h=.010+.021*fb;o[0]=T.B[0]-h*Math.sin(T.B[3]);o[1]=T.B[1]+h*Math.cos(T.B[3]);o[2]=T.B[2];o[3]=T.B[3]*.35;const s=.70+.28*fb;thing('kidmilk16',T.M[4],o,s,1)}
+      // the milk that runs: out of the jug's lip into a cup, or out of a cup into the jug
+      const p1=u>2.44&&u<2.98,p2=u>3.44&&u<3.99,back=u>6.98&&u<7.24||u>9.06&&u<9.32;
+      if(p1||p2||back){const o=T.R=T.R||[0,0,0,0],J=T.J,c=back?u<8?T.A:T.B:null,top=back?c[1]+.042*Math.cos(c[3]):J[1]+.172*Math.cos(J[3])+.060*Math.sin(-J[3]),bot=back?.126:.014;
+        o[0]=back?.36:p1?T.A[0]:T.B[0];o[1]=bot;o[2]=back?.30:.36;o[3]=0;thing('pour16',T.M[5],o,1,Math.max(.02,top-bot))}
+      const m=u<1.16?0:u<1.76?1:u<2.46?2:u<3.46?3:u<5.93?4:u<7?5:u<7.98?6:u<9.08?7:u<10.04?8:9;
+      if(m!==T.m){T.m=m;if(m===3||m===4||m===6||m===8)noiseHit(m<5?.5:.24,.016,1150,'bandpass');else if(m)noiseHit(.035,.030,m===5?1300:2100,'bandpass')}   // milk, and clay set down
+    }
     // Which way each one goes when they leave: clear of the fire and of whoever still sits. The first step is slow, as anyone's is.
     const GO=[[0,0],[-4.4,-.3],[4.4,-2.3],[3.1,-4.2]],WAYS=['cross','cross','kneel','cross'],UPS=[2.5,2.75,3.4,2.35],OFF=[0,0],PACE=[1,1.02,.92,1.18];
     const gone=(i,t)=>t<=0?0:t<.7?PACE[i]*t*t/1.4:PACE[i]*(t-.35);
@@ -445,7 +488,7 @@ HH.birthday16=(()=>{
       const present=memory.active,M=mat16(),P=M&&M.place?places(M):null;
       if(P&&!laid)lay(M);
       const flicker=S.reduce?1:1+.05*Math.sin(time*9)+.035*Math.sin(time*23);
-      if(P)M.show();
+      if(P){M.show();if(!present)twoThings(M)}
       c117Put('fireBig',c117TRS(fire.x,c117Gy(fire.x,fire.z)+.05,fire.z,time*.18,0,0,.33*flicker),{add:true,tint:flame,a:.74});
       c117Light(fire.x,fire.y,fire.z,6,warm,1.85*flicker,true);
       const lx=x-.02,lz=z+.12,ly=P&&M.on_?M.on_(lx,lz):y;

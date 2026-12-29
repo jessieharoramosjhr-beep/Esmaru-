@@ -288,7 +288,7 @@ HH.supperVoice16=(()=>{
     for(const [line,at] of quotes(text)){
       const t=BY.get(line);if(!t||!AFTER.has(t[1]))continue;
       // A line that opens the page is said as it opens; one inside it (after the two knocks) a beat later.
-      return at===0?play2(t,.15):(play2(t,1.05),0);
+      return at===0?play2(t,.15):(play2(t,1.05+Math.max(0,(HH.knockGap16||.34)-.34)),0);
     }
     drop(after,.25);after=null;
     return 0;

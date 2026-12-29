@@ -124,7 +124,8 @@ HH.firstNight=(()=>{
     }
     function knock(q=P){
       const hit=()=>island.mix.hit(q);
-      hit();clearTimeout(timer);timer=setTimeout(hit,340);
+      // The time between the two is the player's own, from Aulinai's door (055zzzzzzzq); a third of a second without one.
+      hit();clearTimeout(timer);timer=setTimeout(hit,1000*(HH.knockGap16=Math.max(.16,Math.min(1.2,+story.doors16?.gap||.34))));
     }
     // A knock of somebody's knuckles in an acted page (055zzzzzzl), or the shutters going to.
     if(HH.acted16)HH.acted16.knock=(q,kind)=>{const at={x:q[0],y:q[1],z:q[2]};island.mix.hit(at,kind==='shutter')};

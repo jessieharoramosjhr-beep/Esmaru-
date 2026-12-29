@@ -306,6 +306,12 @@ const SUPPERMAT16 = (() => {
         for (let i = 0; i < sg; i++) { const p = m + 1 + i; G.tri(m, p, p + 1); for (let k = 0; k < 2; k++) { const u = m + 1 + k * (sg + 1) + i, w = u + sg + 1; G.tri(u, w, u + 1); G.tri(u + 1, w, w + 1); } } }
       end(name, a); };
     { const a = begin(), h = .054, r = .054; lathe(G, BOWL(r, h), 0, 0, 0, 30, K.clay, COL.clay2, COL.black, { seed: 8.3, ru: r, wear: .5 }); lathe(G, [[r * .90, h * .74, K.milk, .3, .6], [r * .5, h * .745, K.milk, .3, 1], [.001, h * .745, K.milk, .3, 1]], 0, 0, 0, 24, K.milk, COL.milk, COL.milk, { seed: 2, wob: .004, ru: r }); end('cup16', a); }
+    /* two small cups, a pair, a child's size, their milk apart from them; the milk jug, its lip pinched out to the left; and what runs from it, a metre long until it is drawn shorter */
+    { const a = begin(), h = .042, r = .036; lathe(G, BOWL(r, h), 0, 0, 0, 22, K.clay, COL.clay2, COL.black, { seed: 9.1, ru: r, wear: .75 }); end('kid16', a); }
+    { const a = begin(); lathe(G, [[.0315, 0, K.milk, .3, .6], [.018, .0004, K.milk, .3, 1], [.001, .0004, K.milk, .3, 1]], 0, 0, 0, 18, K.milk, COL.milk, COL.milk, { seed: 3, wob: .004, ru: .03 }); end('kidmilk16', a); }
+    { const a = begin(), v0 = G.n; lathe(G, [[.036, 0], [.058, .012], [.073, .045], [.075, .075], [.066, .106], [.049, .132], [.043, .146], [.048, .165], [.050, .170], [.045, .170], [.038, .150, 10, .3, .6], [.044, .126, 10, .3, .45], [.001, .118, K.milk, .3, .5]], 0, 0, 0, 28, K.clay, COL.clay2, COL.black, { seed: 10.7, ru: .07, wear: .45 });
+      for (let i = v0; i < G.n; i++) { const p = i * 20, X = G.v[p], Y = G.v[p + 1], Z = G.v[p + 2]; if (Y > .146 && X < 0) { const k = cl((Y - .146) / .024, 0, 1) * cl(1 - Math.abs(Z) / .030, 0, 1); G.v[p] -= .024 * k; G.v[p + 1] += .004 * k; } } end('jug16', a); }
+    { const a = begin(); lathe(G, [[.0030, 0, K.milk, 1, 1], [.0036, .5, K.milk, 1, 1], [.0050, 1, K.milk, 1, 1]], 0, 0, 0, 8, K.milk, COL.milk, COL.milk, { seed: 4, wob: .05, ru: .004 }); end('pour16', a); }
     loaf('endbit16', .040, true, true); loaf('slice16', .026, false, false); loaf('bitten16', .026, false, true); loaf('end16', .040, true, false);
     if (G.n > 65535) { api.err = 'spread too large'; return; }
     const ab = gl.getParameter(gl.ARRAY_BUFFER_BINDING), eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING); if (buf) { gl.deleteBuffer(buf.v); gl.deleteBuffer(buf.i); } buf = { v: gl.createBuffer(), i: gl.createBuffer() };
