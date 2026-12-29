@@ -20,9 +20,9 @@ HH.landing16 = (() => {
   /* === RULES BEGIN === */
   /* how good the press was. since: seconds between it and the ground (below 0: none) */
   const quality = (since, presses) => since < 0 || since > CFG.early ? 0 : since <= CFG.soft && presses < 3 ? 2 : 1;
-  /* the share of the harm that is left. own: what holding the stick does without a press (a man used to falling lets himself roll: .55; Lisuna 1); n: the harm of the bare drop */
-  function share(q, v, moving, own, n) {
-    const run = ss(2.6, 6.2, v), bare = moving ? mix(own, 1.25, run) : 1, k = q === 2 ? moving ? .14 : .26 : q === 1 ? min(bare, moving ? .45 + .15 * run : .58) : bare;
+  /* the share of the harm that is left. own: what holding the stick does without a press (a man used to falling lets himself roll: .55; Lisuna 1); n: the harm of the bare drop; low: she stepped off crouched, so her knees are bent already and take a little of it [G; S that bent knees do] */
+  function share(q, v, moving, own, n, low) {
+    const run = ss(2.6, 6.2, v), bare = (moving ? mix(own, 1.25, run) : 1) * (low ? .85 : 1), k = q === 2 ? moving ? .14 : .26 : q === 1 ? min(bare, moving ? .45 + .15 * run : .58) : bare;
     return k + max(0, bare - k) * .6 * ss(18, 60, n);
   }
   /* === RULES END === */
@@ -36,7 +36,7 @@ HH.landing16 = (() => {
     L.done = false; if (!CFG.on) return n;
     try {
       const h = vy * vy / 19.61, v = hypot(P.vx, P.vz), q = quality(press < 0 ? -1 : clock - press, count); if (h < 1.6 && !(n > 0)) return n;
-      let stick = 0; try { stick = pk119Stick()[2]; } catch (_) {} const moving = stick > .3 && !P.inWater, k = share(q, v, moving, her() ? 1 : .55, n), out = n * k;
+      let stick = 0; try { stick = pk119Stick()[2]; } catch (_) {} const moving = stick > .3 && !P.inWater, k = share(q, v, moving, her() ? 1 : .55, n, CB.crouch), out = n * k;
       L.done = n > 0; L.last = { h: +h.toFixed(2), v: +v.toFixed(2), q, bare: +n.toFixed(1), left: +out.toFixed(1), since: press < 0 ? -1 : +(clock - press).toFixed(2) }; if (q === 2) L.soft++; else if (q) L.half++; else L.hard++;
       if (q) { try { PK119.eat = true; } catch (_) {} }   /* that press was for the landing: it is no new jump */
       const roll = moving && (q === 2 ? h > 2.2 : n > 0); try { if (S.parkour119 !== false) PK119.fx = { kind: roll ? 'roll' : 'land', t: 0, dur: roll ? q ? .72 : .95 : q === 2 ? .34 : .55 }; } catch (_) {}

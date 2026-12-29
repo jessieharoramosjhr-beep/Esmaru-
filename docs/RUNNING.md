@@ -117,6 +117,39 @@ Out of 100, for anybody but Lisuna; her long drops cost three times that. Her st
 - **Tests:** `node tests/landing.cjs` (8 s), `node tests/legs-and-ground.cjs` (the running cases), `node tests/her-gait.cjs` with `PART=ground` and `PART=roll`.
 - **Not built:** a foot that goes from under anybody but Lisuna. On a phone nobody has tried the timing yet.
 
+## Low down: crouching and the low run (29 Dec 2026, `055zzzzzz1`, `HH.stride16`)
+Jessie, 29 Dec 2026: "Also, see how the footing would affect like crouching and stuff like that. I didn't even think about that." Found through search summaries; the papers themselves could not all be opened from here.
+
+### What is known
+- **It is dear.** Walking on bent hips and knees costs 50 to 60 % more than walking upright [S: [bent-hip, bent-knee walking](https://pubmed.ncbi.nlm.nih.gov/19853850/)]. The lower the posture, the more it costs and the lower the top speed [S: [NIOSH, stooped walking](https://www.cdc.gov/NIOSH/mining/UserFiles/works/pdfs/cogir.pdf)]. Running so ("Groucho running": McMahon, Valiant and Frederick 1987, J Appl Physiol 62:2326) is softer on the body, and a later review calls it nearly half as dear again [S].
+- **It is the muscles that complain, more than the breath.** Crouched walking asks for a moderate amount of energy but a lot of muscle, and people would rather walk up an incline than do it [S: [McDonald et al. 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9597406)].
+- **It is soft.** Lower peak forces under the foot, much more bend in the ankle, less stretch in the hip behind [S: [Duke thesis](https://dukespace.lib.duke.edu/items/ba0406fe-eb8f-45e6-91d7-cd055b7667e6)]; hip and knee move more like a chimpanzee's [S: [J Exp Biol 2022](https://cob.silverchair.com/jeb/article/225/5/jeb243272/274678/The-effects-of-posture-on-the-three-dimensional)].
+- **The heel comes up when the ankle can give no more.** Under 30 degrees of bend with the weight on it counts as stiff; people without complaints reach anything from 8 to 52 [S: studies of the weight-bearing lunge, for example [this one](https://pubmed.ncbi.nlm.nih.gov/30321953/)]. The game lets it bend 34 [G].
+- **Bent knees and slips.** More bend in the knee and a flat foot at the landing lessen a slip [S: [PMC6930351](https://pmc.ncbi.nlm.nih.gov/articles/PMC6930351)].
+- **Gaps.** No figures found for step length, rhythm or sneaking; nothing that proves that a lower body falls less often; nothing on crouching uphill or down.
+
+### How it was
+As soon as anybody crouched, the footing of the walk was off and an older pose drove the legs. Measured: toes 3 to 7 cm in level ground, up to 19 cm in steps, and the foot she stood on slid along at .24 to .29 m/s.
+
+### How it is now [G, built on the above]
+- **The same legs as walking.** The crouch only says how low the hips are (.55 m instead of .75), how the back leans and where the arms are. The feet stand still, lie on the slope, look for a place and go over what is in the way; thigh and shin fold as far as the hips ask.
+- **The foot:** set down nearly flat, not on its heel; the heel rises when the shin leans further than the ankle bends. Feet a little wider, toes and knees turned a little out, so the shins do not cross. Steps 18 % shorter.
+- **On a slope:** uphill the back leans further over the front foot and the hands come near the ground; downhill she sits back over her heels; on a steep one the arms go out from the sides.
+- **Breath:** walking crouched costs 1.55 times as much, the low run 1.45. Lisuna gets her breath back slower while she is down, and on a hill it runs out sooner; so it does for everybody else who is played.
+- **Falls:** crouched, a foot goes half as often as upright at the same speed (as before). When it does there is a quarter less to fall. Stepping off a ledge crouched, the knees take 15 % of the harm.
+
+| Crouched | Toes in the ground, before | Foot in the ground, now | Standing foot slides |
+|---|---|---|---|
+| Level | 72 mm | 5 mm | no |
+| Uphill, 3 in 10 | 78 mm | 8 mm | no |
+| Uphill, 5 in 10 | 166 mm | 12 mm | no |
+| Downhill, 3 in 10 | 89 mm | 8 mm | no |
+| Bumps | 104 mm | 18 mm | no |
+| Steps | 190 mm | 32 mm, for a picture or two | no |
+
+`node tests/legs-and-ground.cjs` has twelve crouched cases, `tests/breath-and-hills.cjs` and `tests/landing.cjs` the rest.
+**Setting off:** on uneven ground a foot kept to the place it had first chosen, even while the step grew under it; wading in a hurry the hips dipped 14 cm to reach it. It may now move a hand's width from there (1.14.53).
+
 ## Her steps (built, not on main yet)
 - [S] A foot that lands on the heel and one that lands on the front of the foot sound different ([study](https://pubmed.ncbi.nlm.nih.gov/34911076/)). [G] So a bare foot has a sound of its own under the sound of the ground.
 - **All recordings, nothing made by a machine**, because Jessie has turned down electronic sounds twice: a bare foot (10 steps), running through tall grass (14), twigs (6), all by Joseph Sardin, CC0 ([credits](../game/audio/sfx/CREDITS.md)).

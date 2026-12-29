@@ -82,7 +82,8 @@ HH.footing16 = (() => {
   }
   /* ---------- what it costs ---------- */
   /* harm out of her hundred: v how fast, down how steep the way down, hard 0 (deep ash) to 1 (rock) [G] */
-  F.harmOf = (v, down, hard) => 4 + 34 * (v / 6.2) * (v / 6.2) * (1 + 2.2 * ss(.05, .35, down)) * (.32 + .68 * hard);
+  let low = 0;   /* she was down on bent knees when her foot went: hips .55 m up instead of .75, so there is a quarter less to fall */
+  F.harmOf = (v, down, hard) => (4 + 34 * (v / 6.2) * (v / 6.2) * (1 + 2.2 * ss(.05, .35, down)) * (.32 + .68 * hard)) * (1 - .25 * low);
   function hardness() { const g = IN.on ? null : g119At(P.x, P.z); return g ? clamp(max(g.rock || 0, g.lava || 0) + .7 * (g.pebble || 0) + .3 * (g.picon || 0) + .25 * (1 - max(g.sand || 0, g.black || 0, g.picon || 0, g.pebble || 0, g.lava || 0, g.rock || 0)), 0, 1) : .6; }
   function harm(n) {
     if (isCreative()) return; hurtAt = clock; F.harm = n; HH.breath16?.knock(n);   /* it takes her breath too (055zzzzzzzv) */ let left = P.hp - n; if (left < 6 && (spare || P.hp >= 55 && n < 100)) left = 6;   /* near death first, unless she was hurt already or it was the very worst */
@@ -134,7 +135,7 @@ HH.footing16 = (() => {
   function answer(ok) { words(false); eatTill = performance.now() + 700; if (ok) { F.caught++; F.kind = 'slip'; F.t = .22; P.stam = max(0, P.stam - 3); sound(.7); try { rumble(.2, .2, 90); } catch (_) {} } else { F.fall(fall); if (HH.landing16 && ++told < 4) words(true, true); } F.kindV = 0; }
   let told = 0, space = true;
   /* which fall it is: down a real slope she rolls, except on the run after Aulinai, who would be gone */
-  F.fall = kind => { if (kind === 'sit' && !chase && hypot(fallX(), fallZ()) > .2) tumble(); else start(kind); };
+  F.fall = kind => { low = CB.crouch ? 1 : 0; if (kind === 'sit' && !chase && hypot(fallX(), fallZ()) > .2) tumble(); else start(kind); };
   /* once a picture, before anything else reads the buttons. real: seconds that have really gone by. A press meant for this does nothing else */
   F.read = (b, held, real) => {
     if (F.dead) return;

@@ -64,7 +64,7 @@ HH.gait16 = (() => {
     if (sprint && P.stam < CFG.floor) P.stam = CFG.floor;
     const m = sprint ? (sqrt(5.76 + 25.6 * G.v) - 2.4) / 12.8 : sqrt(min(G.v, 4.4) / 4.4), h = hypot(x, z), f = h > .05 ? m / h / (HH.effort16?.on() ? G119.walk || 1 : 1) : 0;   /* 038 slows the stick on sand and lava by itself: that is in the cost here, so it is taken out again */   /* 001: 4.4 m² walking; 001 and 043 together 6.4 m² + 2.4 m running */
     inp.mx = x * f; inp.mz = z * f; G.stepping = true; try { updatePlayer(dt); } finally { G.stepping = false; inp.mx = sx; inp.mz = sz; }
-    if (!isCreative() && P.onGround && !P.inWater) { const v = hypot(P.vx, P.vz), E = HH.effort16, on = E && E.on(), pace = v * (on ? E.cost : 1) * (CB.crouch ? v > 1.6 ? 1.6 : 1.2 : 1), hold = (CFG.hold + (on ? E.cfg.rhythm * E.flow : 0)) * (on ? E.rules.holds(E.grade) : 1);
+    if (!isCreative() && P.onGround && !P.inWater) { const v = hypot(P.vx, P.vz), E = HH.effort16, on = E && E.on(), pace = v * (on ? E.cost : 1) * (CB.crouch ? HH.breath16 ? 1.55 : v > 1.6 ? 1.6 : 1.2 : 1) /* low down: docs/RUNNING.md */, hold = (CFG.hold + (on ? E.cfg.rhythm * E.flow : 0)) * (on ? E.rules.holds(E.grade) : 1);
       P.stam = clamp(breath + dt * (pace > hold ? -(pace - hold) * CFG.cost : (hold - pace) * CFG.back * (HH.breath16 ? 1 - HH.breath16.wind : 1)), sprint || CB.crouch ? min(breath, CFG.floor) : 0, 100); }
     if (sprint) P.sprint = true;
     HH.footing16?.tick(dt, G);

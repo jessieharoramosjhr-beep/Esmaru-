@@ -25,7 +25,9 @@ HH.breath16 = (() => {
   function walkCost(i) { i = clamp(i, -.45, .45); return ((((280.5 * i - 58.7) * i - 76.8) * i + 51.9) * i + 19.6) * i + 2.5; }
   const runCost = i => 3.6 * HH.effort16.rules.hillCost(i);
   /* watts for a kilogram: 1.2 is a body at rest [S]. From a walk into a run between 1.9 and 2.4 m/s */
-  function power(v, i, soil) { if (v < .1) return 1.2; const r = ss(1.9, 2.4, v); return 1.2 + v * (soil || 1) * (walkCost(i) * (1 - r) + runCost(i) * r); }
+  function power(v, i, soil, low) { if (v < .1) return 1.2 + .5 * (low || 0); const r = ss(1.9, 2.4, v); return 1.2 + v * (soil || 1) * (walkCost(i) * (1 - r) * (1 + .55 * (low || 0)) + runCost(i) * r * (1 + .45 * (low || 0))); }
+  /* low down (Jessie, 29 Dec 2026: "see how the footing would affect like crouching"): walking on bent hips and knees costs 50 to 60 percent more, running so nearly half as much again [S, docs/RUNNING.md "Low down"] */
+  const low = () => { try { return CB.crouch && P.onGround ? 1 : 0; } catch (_) { return 0; } };
   /* how much of what this body has: a fit islander can keep about 16.5 W/kg going, an old one 9.5 [G, from oxygen uptakes of 48 and 28 ml] */
   const share = (w, old) => clamp((w - 1.2) / (15.3 - 7 * clamp(old || 0, 0, 1)), 0, 1.25);
   /* how hard it breathes in the end: with the work up to about two thirds, from there on faster than the work (the point where talking gets difficult) [S the bend, G its size] */
@@ -84,8 +86,8 @@ HH.breath16 = (() => {
         if (!land) { seen = false; cost = 1; follow(B.me, v > .5 && !P.flying ? .35 : 0, t); }
         else {
           climb(t); const i = her && E.on() ? E.grade : B.grade; me();
-          if (on) { cost += ((B.grade > 0 ? E.rules.hillCost(B.grade) : 1) - cost) * (1 - exp(-t * 5)); B.cost = cost; if (v > .8 && P.onGround) P.stam = clamp(P.stam + toll(cost, P.sprint) * t, min(s0, P.sprint ? 0 : 2), 100); } else cost = 1;
-          follow(B.me, share(power(v * (!on ? 1 : P.sprint ? .75 : .42), i, her ? E.soil : 1), years), t);   /* the others walk at 4.4 m/s in the old physics and run at 6.4: it counts as the walk and the run it is meant to be */
+          if (on) { cost += ((B.grade > 0 ? E.rules.hillCost(B.grade) : 1) - cost) * (1 - exp(-t * 5)); B.cost = cost; if (v > .8 && P.onGround) P.stam = clamp(P.stam + toll(cost * (1 + .30 * low()), P.sprint) * t, min(s0, P.sprint ? 0 : 2), 100); } else cost = 1;
+          follow(B.me, share(power(v * (!on ? 1 : P.sprint ? .75 : .42), i, her ? E.soil : 1, low()), years), t);   /* the others walk at 4.4 m/s in the old physics and run at 6.4: it counts as the walk and the run it is meant to be */
         }
       } catch (e) { fail(e); }
       return r;

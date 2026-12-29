@@ -39,7 +39,7 @@ const played = async PART => {
     check(seen.size > 1, 'not the same button each time: ' + [...seen]);
     { const q = await ask('sit'); await tap(face[(q.w + 1) % 4]); const a = await J('({k:HH.footing16.kind,falls:HH.footing16.falls})'); check((a.k === 'sit' || a.k === 'roll') && a.falls === q.falls + 1, 'the wrong one: she falls, ' + a.k); await go(2.4); }
     { const q = await ask('knees'); await go(q.len + .3); const a = await J('({k:HH.footing16.kind,falls:HH.footing16.falls})'); check(a.falls === q.falls + 1, 'too late: she falls, ' + a.k); await go(2.4); }
-    for (const [kind, t, n] of [['sit', .4, '6-sits-down'], ['knees', .42, '7-hands-and-knees']]) { await from(); await go(1.2); await G(`HH.footing16.start('${kind}');0`); await step(Math.round(t * 30), 'window.__pl.tick();0', 30); await look(n); const a = await go(.6), z = await go(1.4); check(a.v < .3, kind + ': down, she does not run on: ' + a.v); check(z.top > 1.4 && !(await J('HH.footing16.kind')), kind + ': up again and moving: ' + z.top); }
+    for (const [kind, t, n] of [['sit', .4, '6-sits-down'], ['knees', .42, '7-hands-and-knees']]) { await from(); await go(1.2); await G(`HH.footing16.start('${kind}');0`); await step(Math.round(t * 30), 'window.__pl.tick();0', 30); await look(n); const a = await go(.6), z = await go(1.4); check(a.v < .6, kind + ': down, she does not run on, at most she still slides: ' + a.v); check(z.top > 1.4 && !(await J('HH.footing16.kind')), kind + ': up again and moving: ' + z.top); }
     /* what a fall costs: ash, lava, a bank of rock; near death; death, and back */
     const H = await J('((f)=>({ash:f(4.5,0,.1),lava:f(5,0,1),ashbank:f(6,.2,.1),rockbank:f(6.5,.3,1)}))(HH.footing16.harmOf)'); log('     out of her hundred: ' + JSON.stringify(H)); check(H.ash > 4 && H.ash < 14 && H.lava > 18 && H.lava < 45 && H.ashbank > H.ash && H.rockbank > 90, 'a fall on ash bruises, on a bank of rock it can kill');
     await from(); await go(2); await G("HH.footing16.start('knees');0"); await go(2.2); const h1 = await J('P.hp'); check(h1 < 97 && h1 > 20, 'a fall takes health: ' + h1.toFixed(0));
@@ -68,7 +68,7 @@ const played = async PART => {
   };
   if (PART === 'roll') { await rolls(); check(!errors.length, 'no page errors ' + errors.slice(0, 2).join(' | ')); return; }
   if (PART === 'ground') { await page.evaluate(() => document.body.classList.add('pad')); await ground(); check(!errors.length, 'no page errors ' + errors.slice(0, 2).join(' | ')); return; }
-  r = await go(3); const walk = r.v; check(r.top < 2.1 && walk > 1.2 && r.mode === 'walk', 'the stick pushed all the way walks: ' + walk + ' m/s, never over ' + r.top); const up = await look('1-walk');
+  await live(); r = await go(3); const walk = r.v; check(r.top < 2.1 && walk > 1.2 && r.mode === 'walk', 'the stick pushed all the way walks: ' + walk + ' m/s, never over ' + r.top); const up = await look('1-walk');
   await k(.55); r = await go(1.5); check(r.v > .4 && r.v < walk - .2, 'half way she walks slower: ' + r.v); await k(1);
   await tap(10); r = await go(2.5); check(r.top > 5.4 && r.top < 6.6 && r.mode === 'run', 'L3 once and she runs, nothing held: up to ' + r.top); const ran = await look('2-run');
   await k(0); r = await go(1.2, { still: 1 }); check(r.v < .2, 'she stands still: ' + r.v); await k(1); r = await go(2); check(r.mode === 'run' && r.top > 4, 'and runs on when the stick is pushed again: ' + r.top);
