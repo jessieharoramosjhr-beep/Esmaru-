@@ -5,4 +5,7 @@ Branch gameplay/island-wind, from eb5f7ad. [G] Previously rain and site bonuses 
 
 [G] Performance checklist 1–4. Reuse a three-number buffer at audio tick rate. Sample windNow (foliage) and wind117 (clothing) once each. One wind bed at a time under the four-bed limit, existing seam, fade and idle cleanup. 5–8. No GPU, layout, per-frame objects or new clock. Read the current vectors, use audio time for smoothing, no change to saves. 9–10. Check the walk in isolation and inspect the resulting plot. No device timing yet.
 
-Build and syntax check passed. The Xbox controller walk in tests/place-sound.cjs is running. Next verify its plot and the actual PCM levels in tests/audio.cjs. No changes to main.
+## Verification on 5f48324
+Build and syntax check passed. ISLAND_SEED=905357006 OUT=qa/island-wind node tests/place-sound.cjs passed all 21 checks including the controller walk, actual wind playback, mute, cave and immersion. No page errors. [Walk plot](../qa/island-wind/walk-out.png) inspected. High test tone outside −7.6 dB, inside with door shut −58.3 dB. The dry gust test in tests/audio.cjs measured output RMS 0.00284 calm, 0.02376 gust, 0.02356 canopy and 0.00261 behind the door on the stronger channel. The audio and mobile manifests match the wind files.
+
+[Listen to the mixer](../qa/island-wind/wind-demo.mp3). Web Audio render with only wind recordings enabled, scripted inputs, +15 dB throughout and short end fades for listening. Open air, gust at 3 s, canopy at 9 s, behind a closed door at 15 s and back outside at 18 s. This is a controlled demonstration. No listening test on a real phone.
