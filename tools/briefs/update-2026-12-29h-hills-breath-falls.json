@@ -1,0 +1,25 @@
+{
+ "label": "E S M A R U   /   29 DECEMBER 2026   •   HILLS, BREATH AND FALLS",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Hills, breath and falls",
+   "sections": [
+    ["Jessie, 29 December 2026", "“Realistically, a human leg would kind of like bend to like the left and it would kind of shift their weight.” “Would they be breathing harder? Would that affect your stamina?” “See if this could connect to the fall system at all.” “Try to add what you find to just, like, the general game too.”"],
+    ["Legs on a hill, for everybody", "The sole lies on the slope, the uphill knee bends more, the foot looks for a place to stand and goes over what is in its way. Nobody's leg goes through a hillside any more. The steep stones before some doors are the one place where a foot still brushes an edge."],
+    ["Breath", "It follows the work: speed, slope, ground, and how long it has gone on. It rises for about a minute and settles more slowly, so it is hardest at the top and just after it. Shoulders and ribs show it. Lisuna's recorded panting now comes from a climb as well."],
+    ["Stamina", "Whoever is played gets slower and more tired uphill, not only Lisuna. About 1 in 5 is where a walk neither gives nor takes."],
+    ["Falls", "Out of breath a foot goes sooner on loose ground, and there is up to .2 s less to press the button, never less than .85 s. A bad fall knocks the wind out: no breath for up to 1.3 s, then gasps; until it is right again no stamina comes back and there is less speed. Anybody who drops from a height has the same. A scrape costs next to nothing."]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Hills, breath and falls",
+   "sections": [
+    ["Where", "Legs: 055zzzzzz1 (HH.stride16). Breath: 055zzzzzzzv (HH.breath16), asked by 023 for every body drawn near; its rules stand between RULES BEGIN and RULES END. Falls: 055zzzzzzzk (HH.footing16) asks HH.breath16.shaky(), and tells it knock(n). Any damagePlayer(n, 'fall') does the same."],
+    ["Watch", "Her own walk (HH.gait16) works out her speed by itself; while it steps, HH.gait16.stepping is true and nothing else may slow her a second time. Loose stones of the vale (012) are dug in to their lowest edge on a slope. The mission lens (055zzzzzz4, wall) no longer takes the unseen corners of soil blocks for a wall."],
+    ["Research and tests", "docs/RUNNING.md, “Out of breath on a hill”, with sources and gaps; docs/MOVEMENT.md, “A leg and the hill”. tests/legs-and-ground.cjs and tests/breath-and-hills.cjs run without a browser in about ten seconds each."]
+   ]
+  }
+ }
+}

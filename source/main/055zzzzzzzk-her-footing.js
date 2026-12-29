@@ -11,7 +11,7 @@
       Down a real slope (more than about 1 in 5) she rolls. Jessie, 29 Dec: "if she falls downhill like that, realistically, she would
       start rolling." Over her shoulder and down along the fall of the land, faster where it is steep, slower as it levels out, stopped
       by a trunk or a rock; every turn costs her something. The harm that could kill waits until she lies still.
-   The time is shorter the steeper it is and the more tired she is (1.3 to .85 s of real time; the first two times 2 s, to learn it).
+   The time is shorter the steeper it is and the more tired and out of breath she is (1.3 to .85 s of real time; the first two times 2 s, to learn it).
    3. What a fall costs. Jessie: "Falling will obviously like take your health down, and super bad falls can kill you. Or can put you near
       death at least. Or both." The harm goes by the square of her speed, by the slope and by what she lands on: on level ash 5 to 12 of
       her hundred, on lava 25 or more, down a bank of rock flat out more than she has. From good health the first such fall leaves her
@@ -24,7 +24,7 @@
       knee, her back, and from a hard one her brow. Ash and earth graze, which only beads; lava and rock cut, which runs, drips and
       soaks into what she wears. It clots, scabs and heals as every wound does, and people see the blood on her (055zzzzzzp).
    When: only while she runs. Walking she never slips. Never on firm, level ground. More likely on ash, pebbles, loose sand and wet
-   earth, downhill, fast and tired. Ten seconds at least between two of them, one at most on the run after Aulinai, never on the run
+   earth, downhill, fast, tired and out of breath (29 Dec: HH.breath16; a fall knocks the wind out of her as well). Ten seconds at least between two of them, one at most on the run after Aulinai, never on the run
    to her body (run16) or where she carries somebody. A press for this does nothing else (no jump, no crouch, no Y).
    [S] People slip where the ground gives less grip than the step asks for, and a slope asks for more the steeper and faster it is
    taken; most who slip catch themselves (docs/RUNNING.md, "Losing her footing"). [G] The chances and the times.
@@ -33,7 +33,7 @@
 HH.footing16 = (() => {
   'use strict';
   const { min, max, abs, sin, cos, hypot, sqrt, floor } = Math, clamp = (x, a, b) => x < a ? a : x > b ? b : x, ss = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
-  const CFG = { on: !window.__runs16, slip: .55, down: 1.75, step: .95, often: .015, rest: 10, slow: .34, wounds: true }, F = { cfg: CFG, kind: '', t: 0, side: 1, risk: 0, slips: 0, asked: 0, caught: 0, falls: 0, want: -1, left: 0, dead: false, harm: 0, deaths: 0, len: 1, err: null, dice: null };
+  const CFG = { on: !window.__runs16, slip: .55, down: 1.75, step: .95, often: .015, fair: .045, rest: 10, slow: .34, wounds: true }, F = { cfg: CFG, kind: '', t: 0, side: 1, risk: 0, chance: 0, slips: 0, asked: 0, caught: 0, falls: 0, want: -1, left: 0, dead: false, harm: 0, deaths: 0, len: 1, err: null, dice: null };
   let hurtAt = -99, spare = false, keptAt = 0, wait = 0, paged = false; const KEPT = [{ x: 0, y: 0, z: 0, yaw: 0, hp: 100, ok: false }, { x: 0, y: 0, z: 0, yaw: 0, hp: 100, ok: false }];
   let way = 0, clock = 0, slipAt = -99, askAt = -99, chased = 0, chase = false, fall = '', eatTill = 0, tap = -1;
   const FACE = [0, 1, 2, 3], KEYS = ['KeyQ', 'KeyE', 'KeyR', 'KeyF'], was = [true, true, true, true];
@@ -80,7 +80,7 @@ HH.footing16 = (() => {
   F.harmOf = (v, down, hard) => 4 + 34 * (v / 6.2) * (v / 6.2) * (1 + 2.2 * ss(.05, .35, down)) * (.32 + .68 * hard);
   function hardness() { const g = IN.on ? null : g119At(P.x, P.z); return g ? clamp(max(g.rock || 0, g.lava || 0) + .7 * (g.pebble || 0) + .3 * (g.picon || 0) + .25 * (1 - max(g.sand || 0, g.black || 0, g.picon || 0, g.pebble || 0, g.lava || 0, g.rock || 0)), 0, 1) : .6; }
   function harm(n) {
-    if (isCreative()) return; hurtAt = clock; F.harm = n; let left = P.hp - n; if (left < 6 && (spare || P.hp >= 55 && n < 100)) left = 6;   /* near death first, unless she was hurt already or it was the very worst */
+    if (isCreative()) return; hurtAt = clock; F.harm = n; HH.breath16?.knock(n);   /* it takes her breath too (055zzzzzzzv) */ let left = P.hp - n; if (left < 6 && (spare || P.hp >= 55 && n < 100)) left = 6;   /* near death first, unless she was hurt already or it was the very worst */
     P.hp = max(0, left); if (P.hp <= 0) die();
   }
   F.hurt = harm; F.wound = n => marks(n);
@@ -123,7 +123,7 @@ HH.footing16 = (() => {
   }
   function ask(kind) {
     const E = HH.effort16; fall = kind; F.kindV = hypot(P.vx, P.vz); F.kind = 'reel'; F.t = 0; F.side = -F.side; F.asked++; askAt = slipAt = clock; if (chase) chased = 1; let w = min(3, roll() * 4 | 0); if (w === F.want) w = (w + 1 + min(2, roll() * 3 | 0)) % 4; F.want = w;
-    F.left = F.len = F.asked < 3 ? 2 : clamp(1.3 - .5 * ss(.1, .4, abs(E.grade)) - .3 * E.tiredness, .85, 1.3) + (pad() || !coarse ? 0 : .25); tap = -1; was[0] = was[1] = was[2] = was[3] = true; words(true); said('slip', 1); sound(.9); dust(3); try { rumble(.35, .6, 200); } catch (_) {}
+    F.left = F.len = F.asked < 3 ? 2 : clamp(1.3 - .5 * ss(.1, .4, abs(E.grade)) - .3 * E.tiredness - .2 * shaky(), .85, 1.3) + (pad() || !coarse ? 0 : .25); tap = -1; was[0] = was[1] = was[2] = was[3] = true; words(true); said('slip', 1); sound(.9); dust(3); try { rumble(.35, .6, 200); } catch (_) {}
   }
   F.ask = ask;
   function answer(ok) { words(false); eatTill = performance.now() + 700; if (ok) { F.caught++; F.kind = 'slip'; F.t = .22; P.stam = max(0, P.stam - 3); sound(.7); try { rumble(.2, .2, 90); } catch (_) {} } else F.fall(fall); F.kindV = 0; }
@@ -140,10 +140,14 @@ HH.footing16 = (() => {
   /* a finger on the glass while it is asked for: true, it was for this */
   F.finger = y => { if (!F.dead && F.kind !== 'reel') return false; tap = y < innerHeight / 2 ? 0 : 2; return true; };
   let slow = 1; F.slow = real => { slow += ((F.kind === 'reel' ? CFG.slow : 1) - slow) * (1 - Math.exp(-real * 12)); if (slow > .99) slow = 1; return slow; };
+  /* out of breath she is less sure on her feet: most at the top of a climb and just after it (HH.breath16) */
+  const shaky = () => HH.breath16?.shaky() || 0;
   /* once a step of hers while she runs */
   function step() {
     const E = HH.effort16, v = hypot(P.vx, P.vz), g = E.grade, r = F.risk = loose() * (1 + 4 * ss(.06, .38, -g) + 1.2 * ss(.12, .4, g)) * ss(1.9, 4.6, v) * (1 + 1.6 * E.tiredness) * (CB.crouch ? .5 : 1);
-    if (r < .3 || roll() >= min(.22, CFG.often * r)) return; const since = clock - slipAt;
+    /* breath counts where the ground alone does not already ask for much: down a steep bank of ash it goes wrong often enough, and three times a minute is what is still fair */
+    const c = CFG.often * r, p = F.chance = max(c, min(CFG.fair, c * (1 + .9 * shaky())));
+    if (r < .3 || roll() >= min(.22, p)) return; const since = clock - slipAt;
     if (since > 1 && since < 9 && clock - askAt > CFG.rest && !(chase && chased)) ask(g < -.05 ? 'sit' : 'knees'); else if (since > 4) start('slip');
   }
   function rollTick(t0, dt) {
@@ -160,7 +164,7 @@ HH.footing16 = (() => {
     } catch (e) { fail(e); }
   };
   /* what it leaves of her speed. Down, the last of it goes in a slide */
-  F.speed = (v, go) => { if (F.kind === 'roll') return R.stop && R.t > R.stop + LIE + .7 ? v * .4 : R.v; if (P.hp < 50) v *= go ? .42 + .58 * P.hp / 50 : .72 + .28 * P.hp / 50; return pace(v); };   /* hurt, she can hardly run */
+  F.speed = (v, go) => { if (F.kind === 'roll') return R.stop && R.t > R.stop + LIE + .7 ? v * .4 : R.v; if (P.hp < 50) v *= go ? .42 + .58 * P.hp / 50 : .72 + .28 * P.hp / 50; const W = HH.breath16; if (W && W.wind > 0) v *= 1 - (go ? .4 : .22) * W.wind; return pace(v); };   /* hurt, she can hardly run */
   const pace = v => !F.kind ? v : F.kind === 'reel' ? v * .75 : F.kind === 'slip' ? v * (.45 + .55 * ss(.2, CFG.slip, F.t)) : F.t < .5 ? min(v, (F.kind === 'sit' ? 2.6 : 1.5) * (1 - F.t / .5)) : F.t < 1.5 ? 0 : v * ss(1.5, 1.75, F.t) * .5;
   F.asking = () => F.kind === 'reel' || performance.now() < eatTill;
   F.down = () => F.kind === 'sit' || F.kind === 'knees' || F.kind === 'roll';

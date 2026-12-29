@@ -379,7 +379,7 @@ function nat95PrepBody(D, dn, anim, mvf, t, o) {
   o = Object.assign({}, o);
   const now = typeof t === 'number' ? t : performance.now() / 1000;
   const st = nat95State(dn.uid);
-  const dt = Math.min(.1, Math.max(0, now - st.bodyLast));
+  const gap16 = Math.max(0, now - st.bodyLast), dt = Math.min(.1, gap16);
   st.bodyLast = now;
   const m = Math.min(1, mvf || 0);
   const red = S.reduce ? .4 : 1;
@@ -404,12 +404,16 @@ function nat95PrepBody(D, dn, anim, mvf, t, o) {
     else if (tag === 'grief' || tag === 'ill') bpm -= 3;
     if (mood < 30) bpm -= 2;
     bpm = Math.max(8, Math.min(34, bpm));
+    /* 29 Dec 2026: what the body has just done sets its breath, hills too (HH.breath16, 055zzzzzzzv); feelings still come on top */
+    const W16 = HH.breath16 ? HH.breath16.of(dn, st, gap16, m > .04 ? spd : 0) : null, deep16 = W16 ? HH.breath16.rules.deep(W16.e) : 1;
+    if (W16) bpm = Math.max(8, Math.min(48, HH.breath16.rules.rate(W16.e) + (tag === 'fear' ? 8 : tag === 'anger' ? 4 : tag === 'grief' || tag === 'ill' ? -3 : 0) - (mood < 30 ? 2 : 0))); if (W16 && W16.still) bpm = 0;   /* the wind knocked out: no breath at all for a moment */
+    st.deep16 = deep16;
     const u = (dn.uid || 7) * .17;
     /* the breath runs on its own clock: the rate times the time of day jumped by whole breaths, so the trunk shivered whenever somebody's speed changed */
     st.br95 = st.br95 == null ? now * (bpm / 60) * Math.PI * 2 + u : st.br95 + dt * (bpm / 60) * Math.PI * 2;
     const raw = Math.sin(st.br95);
     const inh = raw > 0 ? Math.pow(raw, .72) : -Math.pow(-raw, 1.28);
-    const depth = (.013 + run * .01) * (tag === 'grief' ? .68 : tag === 'fear' ? .82 : 1) * red;
+    const depth = (W16 ? .013 * (1 + .55 * (deep16 - 1)) : .013 + run * .01) * (tag === 'grief' ? .68 : tag === 'fear' ? .82 : 1) * red;
     extra.tp += -inh * depth * 1.55;
     extra.dn += -inh * depth * .32;
     extra.al += -inh * depth * .95;
@@ -1309,7 +1313,7 @@ function rig97Write(base, L, D, dn, o, A) {
     la=Math.max(-.52,la);ra=Math.max(-.52,ra);
     lf=Math.max(.09,-la+.13,Math.min(2.42,lf));rf=Math.max(.09,-ra+.13,Math.min(2.42,rf));
   }
-  const breath = Math.sin(t * 1.7);
+  const st16 = dn && typeof nat95State === 'function' ? nat95State(dn.uid) : null, breath = st16 && st16.br95 != null ? Math.sin(st16.br95) * (1 + 1.2 * ((st16.deep16 || 1) - 1)) : Math.sin(t * 1.7);   /* the collarbones go with the chest; they went by a clock of their own, everybody's at once */
   const clavLift = breath * .03 * red + (face.wide || 0) * .03 - .045;
   /* A.clav16 = [left, right]: a pose may give the collarbones itself (a swimmer's arm goes all the way round, 055zzzzzz7). Optional. */
   const lClavRx = A.clav16 ? A.clav16[0] : Math.max(-.12, Math.min(.38, la * .14 + Math.max(0, -la) * .06 + clavLift * .4));

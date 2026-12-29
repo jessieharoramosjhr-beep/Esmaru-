@@ -28,7 +28,7 @@ await G(`(()=>{
  Q.see=()=>{const c=C117.cast.find(q=>q.who==='Lisuna')||P,T=HH.shots16.trace(),X=T.x,Y=T.y,Z=T.z;const clear=(y)=>lawLOS(X,Y,Z,P.x,P.y+y,P.z)&&!lisunaGrowthBetween(X,Y,Z,P.x,P.y+y,P.z)&&!lisunaTrunkBetween(X,Z,P.x,P.z);
   const at=(x,y,z)=>{const w=mVP[3]*x+mVP[7]*y+mVP[11]*z+mVP[15];return [(mVP[0]*x+mVP[4]*y+mVP[8]*z+mVP[12])/w,(mVP[1]*x+mVP[5]*y+mVP[9]*z+mVP[13])/w,w]};
   const h=at(P.x,P.y+1.3,P.z),f=at(P.x,P.y+.05,P.z);let near=9;for(const q of C117.cast)near=Math.min(near,Math.hypot(q.x-X,q.z-Z)+(Y>q.y-.2&&Y<q.y+1.7?0:9));
-  return {head:clear(1.2),hips:clear(.7),inp:h[2]>0&&Math.abs(h[0])<.97&&Math.abs(h[1])<.99,feet:f[2]>0&&Math.abs(f[1])<1,hx:+h[0].toFixed(2),hy:+h[1].toFixed(2),fy:+f[1].toFixed(2),big:+((h[1]-f[1])/2).toFixed(2),room:+lisunaLensRoom(X,Y,Z).toFixed(2),solid:coll(X,Y-.12,Z,.12,.24)||Y<c117Gy(X,Z)+.12,near:+near.toFixed(2)}};
+  return {head:clear(1.2),hips:clear(.7),inp:h[2]>0&&Math.abs(h[0])<.97&&Math.abs(h[1])<.99,feet:f[2]>0&&Math.abs(f[1])<1,hx:+h[0].toFixed(2),hy:+h[1].toFixed(2),fy:+f[1].toFixed(2),big:+((h[1]-f[1])/2).toFixed(2),room:+lisunaLensRoom(X,Y,Z).toFixed(2),solid:(HH.shots16.lab.wall||coll)(X,Y-.12,Z,.12,.24)||Y<c117Gy(X,Z)+.12,near:+near.toFixed(2)}};
  return 1})()`);
 store.shots = await J('({x:1})');
 store.film = async (o) => {   // o: k push, every s, max s, name, pics

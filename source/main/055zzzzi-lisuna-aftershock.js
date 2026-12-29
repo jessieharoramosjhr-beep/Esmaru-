@@ -34,14 +34,18 @@ const AFTER16 = { on: true, shake: 0, why: '', exert: 0, breath: 0, caught: fals
     if (A16.shake < .01) A16.shake = 0;
     let v = 0;
     try { if (typeof playerDNA === 'function' && playerDNA().castId === 'orig.lisuna') v = Math.hypot(P.vx, P.vz); } catch (_) {}
-    // Running (over 3.2 m/s) fills it in about 14 s; a jog slowly; walking and standing let it fall.
-    if (v > 3.2) A16.exert = Math.min(1, A16.exert + dt / 14);
+    // Her breath as everybody's (HH.breath16, 055zzzzzzzv: speed, hill, ground, and how long since). Up a hill she is blown at a walk.
+    const W = HH.breath16?.me, own = !!(W?.live && HH.breath16.cfg.on);
+    // Without it: running (over 3.2 m/s) fills it in about 14 s; a jog slowly; walking and standing let it fall.
+    if (own) A16.exert = Math.max(0, Math.min(1, (W.e - .16) / .74));
+    else if (v > 3.2) A16.exert = Math.min(1, A16.exert + dt / 14);
     else if (v > 2.2) A16.exert = Math.min(1, A16.exert + dt / 40);
     else A16.exert *= Math.exp(-dt / TAU_EXERT);
     // One breath to two strides while running; at rest it slows toward 0.25 Hz as she recovers.
-    const rate = v > 3.2 ? .75 : .25 + .5 * A16.exert;
+    const rate = own ? HH.breath16.hold > 0 ? 0 : HH.breath16.rules.rate(W.e) / 60 : v > 3.2 ? .75 : .25 + .5 * A16.exert;
     A16.breath += dt * rate * 6.2832;
     if (A16.breath > 6.2832) A16.breath -= 6.2832;
+    if (own && HH.breath16.wind > .1) A16.caught = true;   // after a fall the gasp is there already (055zzzzzzzl)
     if (A16.exert > .6 && v < .6 && !A16.caught) {
       A16.caught = true;
       try { HH.lisunaVoice?.cue?.('combat_recover'); } catch (_) {}
