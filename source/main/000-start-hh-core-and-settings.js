@@ -551,7 +551,7 @@ function meshChunk(c){
     const b=world[IDX(x,y,z)];if(!b||b===LEAVES||(b===BID.bush&&!skipBushLump)||(b===LOG&&treeTrunkCells.has(IDX(x,y,z)))||saplingCellSet.has(IDX(x,y,z))||(skinCells&&skinCells.has(IDX(x,y,z))))continue;const d=B[b];
     if((b===GRASS||b===SAND||b===STONE)&&terrainHeights[x+z*SX]===y&&!roadT[x+z*SX]&&!rfBand(x,z)){
       const rockRoll=hash3(x,z,211,SEED),threshold=b===GRASS?.985:b===SAND?.982:.972;
-      if(rockRoll>threshold&&!harvestedStones.has(x+z*SX)){const rx=.13+hash3(x,z,213,SEED)*.15,ry=.09+hash3(x,z,215,SEED)*.105,rz=.13+hash3(x,z,217,SEED)*.16;
+      if(rockRoll>threshold&&!harvestedStones.has(x+z*SX)&&!(HH.herShore16&&HH.herShore16.swept(x+.5,z+.5,b))){const rx=.13+hash3(x,z,213,SEED)*.15,ry=.09+hash3(x,z,215,SEED)*.105,rz=.13+hash3(x,z,217,SEED)*.16;
         const px=x+.2+hash3(x,z,219,SEED)*.6,pz=z+.2+hash3(x,z,221,SEED)*.6;
         const ground=(naturalCornerY(x,z,y+1)+naturalCornerY(x+1,z,y+1)+naturalCornerY(x,z+1,y+1)+naturalCornerY(x+1,z+1,y+1))*.25+.015;
         const kind=Math.min(2,(hash3(x,z,223,SEED)*3)|0);addRock(px,ground+ry*.58,pz,rx,ry,rz,kind,hash3(x,z,225,SEED)*Math.PI);}}

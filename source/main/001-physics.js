@@ -338,7 +338,7 @@ function collectNearbyStone(){
   const px=P.x,pz=P.z;let best=null,bd=1.05;
   for(let z=Math.max(1,Math.floor(pz)-2);z<=Math.min(SZ-2,Math.floor(pz)+2);z++)for(let x=Math.max(1,Math.floor(px)-2);x<=Math.min(SX-2,Math.floor(px)+2);x++){
     const b=get(x,terrainHeights[x+z*SX],z);if(![GRASS,SAND,STONE].includes(b)||harvestedStones.has(x+z*SX))continue;
-    const threshold=b===GRASS?.985:b===SAND?.982:.972;if(hash3(x,z,211,SEED)<=threshold)continue;
+    const threshold=b===GRASS?.985:b===SAND?.982:.972;if(hash3(x,z,211,SEED)<=threshold||HH.herShore16&&HH.herShore16.swept(x+.5,z+.5,b))continue;
     const rx=x+.2+hash3(x,z,219,SEED)*.6,rz=z+.2+hash3(x,z,221,SEED)*.6,dx=rx-px,dz=rz-pz,d=Math.hypot(dx,dz);
     const facing=dx*(-Math.sin(P.yaw))+dz*(-Math.cos(P.yaw));if(d<bd&&facing>-.05){bd=d;best={x,z,idx:x+z*SX}}
   }

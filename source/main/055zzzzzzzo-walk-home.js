@@ -50,7 +50,7 @@ HH.walkHome16 = (() => {
   function hands(k) {
     const bx = SM.chan('rise16', 'hx', k), bz = SM.chan('rise16', 'hz', k), a = HAND.l.at, b = HAND.r.at, g = UP.leg; OFF.x = bx * UP.unit; OFF.z = -bz * UP.unit; const near = k > 0 ? 1 : 0; LEFT.at[0] = a[0] - .22 * near + bx * g; LEFT.at[1] = a[1]; LEFT.at[2] = a[2] + .05 * near + bz * g; LEFT.b = near ? -.95 : HAND.l.b;   /* to push herself up she has set the hand down closer to her (behind the cut) */ RIGHT.at[0] = b[0] - bx * g; RIGHT.at[1] = b[1]; RIGHT.at[2] = b[2] + bz * g;
     const q = SM.hands(c117Dna('Lisuna').dna), l = 1 - sm(.15, .31, k), r = 1 - sm(.56, .74, k); SM.into(q.l, 1, LEFT); q.l.w = l;
-    if (r > 0) { SM.into(q.r, 1, RIGHT); ONKNEE.b = .62 - 1.07 * sm(.22, .52, k); if (k > 0) SM.into(q.r, sm(.02, .20, k), ONKNEE); q.r.w = r; }
+    if (r > 0) { SM.into(q.r, 1, RIGHT); ONKNEE.b = .62 - 1.07 * sm(.22, .52, k); { const a = -SM.chan('rise16', 'yaw', k), c = cos(a), n = sin(a); ONKNEE.el[0] = .30 * c - .60 * n; ONKNEE.el[1] = -.75; ONKNEE.el[2] = .30 * n + .60 * c; }   /* her elbow stays by her own side, whichever way she has turned */ if (k > 0) SM.into(q.r, sm(.02, .20, k), ONKNEE); q.r.w = r; }
   }
   const SKIRT = W.skirt = Float32Array.from(T.SKIRT);
   function skirt(k) { const u = sm(.42, .74, k), S0 = T.SKIRT; for (let i = 0; i < 4; i++) SKIRT[i] = S0[i] + ((i < 2 ? 1 : 0) - S0[i]) * u; }
@@ -77,16 +77,18 @@ HH.walkHome16 = (() => {
     { name: 'look', pose: 'look', for: 2.7, mood: 1 },
     { name: 'up', pose: 'up', for: 4.0, eye: [1.15, .40, 2.75], to: [.34, .38, 0], up: .24, fov: 31, mood: 1 },
     { name: 'stand', pose: 'stand', for: 2.6, eye: [-.45, .78, 3.05], to: [.66, .52, 0], fov: 32, mood: .96 },
-    { name: 'feet', s: [1.3], v: 1.08, for: 3.0, orb: [92, 84, 100], d: 1.55, h: .28, aim: .20, far: .15, fov: 34, mood: .9 },
-    { name: 'foam', s: [4.2], v: 1.12, for: 6.4, orb: [90, 82, 98, 74, 66], d: 4.6, h: .85, aim: .80, far: .3, fov: 35, mood: .72, stop: 1, still: 1, sea: 1 },
-    { name: 'bank', s: [16, 19, 22], v: 1.0, for: 5.5, orb: [28, -28, 16, -16, 42, -42], d: 3.3, h: .75, aim: .82, far: .8, fov: 40, mood: .46 },
+    { name: 'feet', s: [1.3], v: 1.08, for: 3.0, orb: [92], d: 1.3, h: .20, aim: .19, far: .12, fov: 33, mood: .9 },
+    { name: 'foam', s: [3.6], v: 1.08, for: 5.4, orb: [90], d: 4.3, h: 1.15, aim: .76, far: .3, fov: 35, mood: .72, stop: 1, side: 1 },
+    { name: 'bank', s: [16, 19, 22], v: 1.0, for: 5.5, orb: [28, -28, 16, -16, 42, -42], d: 3.3, h: .75, aim: .82, far: .8, fov: 40, mood: .46, most: 4 },
     { name: 'far', s: [34, 42, 50, 28, 58, 66], v: 1.15, for: 6.5, orb: [24, -24, 40, -40, 58, -58, 8], d: 16, h: 4, clear: 2.4, aim: 1.1, far: 4, fov: 32, mood: .24, still: 1, most: 3 },
     { name: 'smoke', s: [-39, -43, -36], v: 1.18, for: 6.5, orb: [9, -9, 20, -20, 32, -32], d: 4.2, h: 1.35, aim: 1.15, far: 3, fov: 42, mood: 0, stop: 1 }];
   const EYE = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0 }, POSE = { k: 0 }, GO = { spd: 0, mvf: 0, anim: 0, look: 0 }, tmp = { x: 0, y: 0, z: 0, yaw: 0 };
   function aim(tx, ty, tz) { const dx = tx - EYE.x, dz = tz - EYE.z; EYE.yaw = atan2(-dx, -dz); EYE.pitch = atan2(ty - EYE.y, hypot(dx, dz)); }
+  /* side: it goes along beside her and keeps looking the same way, whichever way the path bends */
+  const wind = q => { const i = min(LN.n - 1, floor((start(q) + q.v * q.for * .5) / D4)); return LN.a[i]; };
   /* the lens of a walking shot when she is at s: beside her on orb, or where it stood when the shot began */
   function lens(q, s, orb, d, still) {
-    where(still != null ? still : s, tmp); const a = tmp.yaw + orb * RAD, x = tmp.x + sin(a) * d, z = tmp.z + cos(a) * d; EYE.x = x; EYE.z = z; EYE.y = max(tmp.y + q.h, c117Gy(x, z) + (q.clear || min(.28, q.h)), W117() + .22);
+    where(still != null ? still : s, tmp); const a = (q.side ? wind(q) : tmp.yaw) + orb * RAD, x = tmp.x + sin(a) * d, z = tmp.z + cos(a) * d; EYE.x = x; EYE.z = z; EYE.y = max(tmp.y + q.h, c117Gy(x, z) + (q.clear || min(.28, q.h)), W117() + .22);
     where(s, tmp); const f = q.far; aim(tmp.x - sin(tmp.yaw) * f, tmp.y + q.aim, tmp.z - cos(tmp.yaw) * f);
   }
   const start = (q, i) => i == null && q.at != null ? q.at : q.s[i || 0] < 0 ? max(26, LN.len + q.s[i || 0]) : q.s[i || 0];
@@ -94,16 +96,15 @@ HH.walkHome16 = (() => {
   function free(q, orb, d, s0) {
     const s1 = s0 + q.v * q.for; let bad = 0;
     for (let i = 0; i < 4; i++) { const s = s0 + (s1 - s0) * i / 3; lens(q, s, orb, d, q.still ? (s0 + s1) / 2 : null); const { x, y, z } = EYE; where(s, tmp); const hx = tmp.x, hy = tmp.y, hz = tmp.z;
-      if (cameraBlocked63(x, y, z)) bad += 3; if (!lawLOS(x, y, z, hx, hy + 1.05, hz)) bad += 3; else if (!lawLOS(x, y, z, hx, hy + .35, hz)) bad += 1; { const room = lisunaLensRoom(x, y, z); if (room < .25) bad += 2; else if (room < 1 && q.d > 3) bad += .5; } if (camSolid106(x, y, z, .3)) bad += 1.5; if (lisunaGrowthBetween(x, y, z, hx, hy + .9, hz)) bad += 1.5; if (lisunaTrunkBetween(x, z, hx, hz)) bad += 1; if (q.still && y > hy + 9) bad += 1;
-      if (q.sea) { const l = hypot(hx - x, hz - z); let w = 0; for (let m = 5; m < 40; m += 7) if (c117Gy(hx + (hx - x) / l * m, hz + (hz - z) / l * m) < W117()) w++; bad += (5 - w) * .25; } }   /* with the water behind her */
+      if (cameraBlocked63(x, y, z)) bad += 3; if (!lawLOS(x, y, z, hx, hy + 1.05, hz)) bad += 3; else if (!lawLOS(x, y, z, hx, hy + .35, hz)) bad += 1; { const room = lisunaLensRoom(x, y, z); if (room < .25) bad += 2; else if (room < 1 && q.d > 3) bad += .5; } if (camSolid106(x, y, z, .3)) bad += 1.5; if (lisunaGrowthBetween(x, y, z, hx, hy + .9, hz)) bad += 1.5; if (lisunaTrunkBetween(x, z, hx, hz)) bad += 1; if (q.still && y > hy + 9) bad += 1; }
     return bad;
   }
   let look = 0, tryO = 0;   /* which shot is being looked at, and which of its places */
   function seek() {   /* one place a picture */
     while (look < SHOTS.length && !SHOTS[look].orb) { look++; tryO = 0; } if (look >= SHOTS.length) return true;
-    const q = SHOTS[look], n = q.orb.length, m = q.s.length, i = floor(tryO / n) % m, near = tryO >= n * m, s0 = start(q, i), orb = q.orb[tryO % n], d = q.d * (near ? .7 : 1), last = SHOTS[SHOTS.length - 1];
+    const q = SHOTS[look], n = q.orb.length, m = q.s.length, one = n * m === 1, i = floor(tryO / n) % m, near = tryO >= n * m, s0 = start(q, i), orb = q.orb[tryO % n], d = q.d * (near && !one ? .7 : 1), last = SHOTS[SHOTS.length - 1];
     const b = q !== last && q.name === 'far' && s0 + q.v * q.for > LN.len + last.s[0] + 2 ? 99 : free(q, orb, d, s0) + (near ? .4 : 0) + tryO * .01;
-    if (!tryO || b < q.bad) { q.bad = b; q.o = orb; q.dd = d; q.at = s0; } if (b < .4 || ++tryO >= n * m * 2) { q.skip = q.most != null && q.bad > q.most; look++; tryO = 0; } return look >= SHOTS.length;
+    if (!tryO || b < q.bad) { q.bad = b; q.o = orb; q.dd = d; q.at = s0; } if (one || b < .4 || ++tryO >= n * m * 2) { q.skip = q.most != null && q.bad > q.most; look++; tryO = 0; } return look >= SHOTS.length;
   }
 
   /* ============================ what is still missing ============================ */

@@ -70,12 +70,18 @@ HH.herShore16 = (() => {
     for (let f = -8; f < 68; f += 2.1) for (let r = 4; r < 66; r += 2.1) { const a = r0(), b = r0(), k = r0(), q = r0(); const x = c.x - f - a * 2, z = c.z - r - b * 2, xi = Math.floor(x), zi = Math.floor(z); if (xi < 2 || zi < 2 || xi > SX - 3 || zi > SZ - 3) continue;
       const y = groundY(xi, zi); if (y < SEA + 2 || world[IDX(xi, y, zi)] !== GRASS || q > .38 + .8 * vn82(x * .13, 5.5, z * .13)) continue; const top = surfY(x, z); if (top == null) continue;
       if (f < 6 && y < SEA + 6 && q > .12) continue;   /* the meadow behind the sand stays open: people walk there */
-      const m = BUSH[Math.floor(k * 5.99)], s = m[1] * (.7 + .65 * a); bush.push({ m: m[0], x, y: top - .06, z, s, h: s * (k > .5 ? 4.4 : 1), w: (b * 6.2832) }); }
+      const m = BUSH[Math.floor(k * 5.99)], s = m[1] * (.7 + .65 * a); if (inWay(x, z, s)) continue; bush.push({ m: m[0], x, y: top - .06, z, s, h: s * (k > .5 ? 4.4 : 1), w: (b * 6.2832) }); }
     R.bushes = bush.length;
   }
   { const was = scatterDraw82; scatterDraw82 = function () { const r = was.apply(this, arguments); if (bush.length && R.at && !IN.on && Math.abs(camEx - R.at.x + 26) < 96 && Math.abs(camEz - R.at.z + 26) < 96) for (let i = 0; i < bush.length; i++) { const b = bush[i]; if (frusSphere(b.x, b.y + b.h * .5, b.z, b.h * .7 + .4)) ibAdd(b.m, b.x, b.y, b.z, b.w, b.s, b.s, b.s, 1, 1, 1, 1, 0, 1, 0); } return r; }; }
   /* nothing tall grows wild on the sand, by the rock or on the headland */
-  { let seen = null; const was = floraPlan119; floraPlan119 = function () { const p = was.apply(this, arguments); if (p !== seen && R.at && mine()) { seen = p; for (let i = p.length - 1; i >= 0; i--) { const f = p[i]; if (!bare(f.x, f.z)) continue; if (f.kind === 'orchil' || (f.kind === 'tabaiba' && f.y > SEA + 3)) continue; p[i] = p[p.length - 1]; p.pop(); } plant(); } return p; }; }
+  /* nor in the way home, where people walk every day: as wide as the plant is and half a step more */
+  const WIDE = { cardon: 1.5, tabaiba: 1.35, sabina: 1.5, palm: .7, bracken: .7, rush: .6 }, inWay = (x, z, wide) => !!R.path && close(x, z) < wide + .75;
+  { let seen = null, path = null; const was = floraPlan119; floraPlan119 = function () { const p = was.apply(this, arguments); if ((p !== seen || path !== R.path) && R.at && mine()) { seen = p; path = R.path; for (let i = p.length - 1; i >= 0; i--) { const f = p[i]; if (inWay(f.x, f.z, (WIDE[f.kind] || .5) * (f.s || 1))) { p[i] = p[p.length - 1]; p.pop(); continue; } if (!bare(f.x, f.z)) continue; if (f.kind === 'orchil' || (f.kind === 'tabaiba' && f.y > SEA + 3)) continue; p[i] = p[p.length - 1]; p.pop(); } plant(); } return p; }; }
+  /* loose stones, broom and fern: kicked aside or trodden out long ago; the black sand right by her rock is clean */
+  { let seen = null, path = null; const was = scatterBuild82; scatterBuild82 = function () { const r = was.apply(this, arguments); if ((seen !== SC82.key || path !== R.path) && R.path && R.at && mine()) { seen = SC82.key; path = R.path; const keep = q => { const w = q.k === 'rock' ? .5 * q.s : q.k === 'shrub' || q.k === 'broom' ? .6 * q.s : -.3; /* grass and flowers are trodden out where the feet come down */ return !(inWay(q.x, q.z, w) || q.k === 'rock' && Math.hypot(q.x - R.at.x, q.z - R.at.z) < 15 && look(q.x, q.z, q.gy) === 1); }; SC82.items = SC82.items.filter(keep); for (const g of SC82.grid.values()) g.items = g.items.filter(keep); } return r; }; }
+  /* the small stones baked into the ground (000 asks): the same */
+  const swept = (x, z, b) => { if (!R.at || !mine()) return false; const c = R.at, d = Math.hypot(x - c.x, z - c.z); return d < 15 && b === SAND || !!R.path && d < 400 && close(x, z) < 1.05; };
   /* the secret caves of the sea look for the island's best cliffs: not here (054i asks) */
   /* nobody from the ship comes ashore in sight of her rock: how much worse a landing is for being near it (052, 055zzzzzz5 and 055zzza ask) */
   const away = (x, z) => { if (!R.at || !mine()) return 0; const d = Math.hypot(x - R.at.x + 28, z - R.at.z + 14); return near(x, z) ? 900 : Math.max(0, 140 - d) * 5; };
@@ -130,7 +136,7 @@ HH.herShore16 = (() => {
     for (let i = 0; i < SAND.length; i += 2) P.push(c.x - SAND[i], c.z - SAND[i + 1]); const n = P.length; P = even(smooth(even(P, .8), 6), 1);
     const ax = Math.floor(P[P.length - 2]), az = Math.floor(P[P.length - 1]), l = P.length, Q = worn(ax, az, D.x, D.z, (Math.round(Math.atan2(P[l - 1] - P[l - 7], P[l - 2] - P[l - 8]) / Math.PI * 8) + 16) % 16); if (!Q) { R.lost = worldSeed(); R.err = 'no way home'; return; }
     const L = P.concat(Q, [D.x + .5, D.z + .5]);
-    R.path = even(smooth(L, 10, true), 1).map(v => Math.round(v * 20) / 20); R.pathMs = Math.round(performance.now() - t0); R.trod = -1; if (WORN()) WORN().rebuild();
+    R.path = even(smooth(L, 10, true), 1).map(v => Math.round(v * 20) / 20); R.pathMs = Math.round(performance.now() - t0); R.trod = -1; if (WORN()) WORN().rebuild(); for (let i = 0; i < R.path.length; i += 6) { const k = (Math.floor(R.path[i]) >> 4) + (Math.floor(R.path[i + 1]) >> 4) * NCX; if (chunks[k] && chunks[k].built) dirtyChunks.add(k); }   /* pieces of ground already made lose the stones in the way */
   }
   const close = (x, z) => { const P = R.path; let d = 1e9; if (P) for (let i = 0; i < P.length; i += 2) { const a = P[i] - x, b = P[i + 1] - z, q = a * a + b * b; if (q < d) d = q; } return Math.sqrt(d); };   /* how far from the way home */
   const worldSeed = () => SEED, WORN = () => window.WORN16;
@@ -143,7 +149,7 @@ HH.herShore16 = (() => {
   HH.on('extSave:filter', d => { if (R.path && mine()) d.shore16 = { p: R.path.map(v => Math.round(v * 20)) }; return d; }, { id: 'hershore16/save', owner: 'claudeA', order: 99474 });
   HH.on('extLoad:filter', (r, d) => { const q = d && d.shore16; R.path = q && Array.isArray(q.p) && q.p.length > 8 ? q.p.map(v => v / 20) : null; R.trod = -1; return r; }, { id: 'hershore16/load', owner: 'claudeA', order: 99474 });
   { const was = generate; generate = function () { R.path = null; R.lost = null; return was.apply(this, arguments); }; }
-  Object.assign(R, { shoreAt, share, ground, place, mine, near, look, away, bush, way, door, close });
+  Object.assign(R, { swept, shoreAt, share, ground, place, mine, near, look, away, bush, way, door, close });
   return R;
 })();
 /* ===================== [HER SHORE 16] END ===================== */

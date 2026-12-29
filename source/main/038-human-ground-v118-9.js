@@ -549,8 +549,8 @@ float g9lit(vec2 g){return 1.+clamp(dot(g,L116Ld.xz)/max(L116Ld.y,.26),-.8,1.25)
    0.25 to 0.4 mm. Charcoal when dry, near black when wet; trodden lumps, the wind's ripples where it lies dry, and a few
    grains that catch the sun close to. hi: 0 by the water, 1 up the beach */
 vec3 g9black(G9Q vec3 w,float nr,float hi){vec4 s1=sfS(w.xz*.19),s2=sfS(w.zx*.83+.37);float big=g9n(w.xz*.21+4.);
- vec3 c=mix(vec3(.1,.098,.095),mix(vec3(.172,.167,.16),vec3(.262,.252,.236),smoothstep(.2,.8,big*.6+s1.a*.4)),hi);c*=(.4+1.25*s1.b)*(.5+1.05*s2.b)*mix(.62,1.,s1.a);
- vec2 g=(s1.rg*2.-1.)*.5+(s2.rg*2.-1.)*.3*nr;
+ vec3 c=mix(vec3(.1,.098,.095),mix(vec3(.172,.167,.16),vec3(.262,.252,.236),smoothstep(.2,.8,big*.6+s1.a*.4)),hi);c*=(.72+.60*s1.b)*(.76+.50*s2.b)*mix(.80,1.,s1.a);   /* fine, even crumbs: it was blotched ten to one, like camouflage, and no footprint could be seen on it (29 Dec) */
+ vec2 g=(s1.rg*2.-1.)*.30+(s2.rg*2.-1.)*.20*nr;
  float rp=nr*hi*(1.-smoothstep(5.,13.,vD))*smoothstep(.4,.66,g9n(w.xz*.31+21.));if(rp>.01){float ph=dot(w.xz,uG9Wd)*38.+g9n(w.xz*.9)*9.;g+=uG9Wd*cos(ph)*.24*rp;c*=1.-.07*rp*sin(ph);}
  c*=g9lit(g);
  float nf=nr*(1.-smoothstep(2.5,7.,vD));if(nf>.01){G9Q vec2 gq=w.xz*115.,gi=floor(gq);float gr=g9h(gi);float dot1=step(.982,gr)*(1.-smoothstep(.1,.34,length(fract(gq)-.5)));c+=mix(vec3(.17,.175,.155),vec3(.13,.155,.075),step(.995,gr))*dot1*nf*(.25+.75*L116S)*(.3+.7*uG9Day);}

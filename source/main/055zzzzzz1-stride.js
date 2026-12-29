@@ -669,21 +669,35 @@ HH.stride16 = (() => {
     const soft = fp119Soft(x, z); if (soft < .3) return; let y = null; try { y = terrainPoint111(x, z); } catch (_) {}
     if (y == null) { y = typeof groundY === 'function' ? groundY(floor(x), floor(z)) : null; if (y == null) return; y += 1; }
     const l = FP119.list, f = l.length >= FPN ? l.shift() : FPOOL.pop() || { x: 0, y: 0, z: 0, yaw: 0, t: 0, s: 1, k: 1, wet: false };
-    f.x = x; f.y = y; f.z = z; f.yaw = yaw; f.t = 0; f.s = size || 1; f.k = soft; f.wet = y < SEA + 1.3; l.push(f);
+    f.x = x; f.y = y; f.z = z; f.yaw = yaw; f.t = 0; f.s = size || 1; f.k = soft; f.wet = y < SEA + 1.3; f.b = now();
+    /* it lies in the slope of the ground: how much that rises per metre, east and south */
+    f.gx = f.gz = 0; try { const a = terrainPoint111(x + .2, z), b = terrainPoint111(x - .2, z), c = terrainPoint111(x, z + .2), d = terrainPoint111(x, z - .2); if (a != null && b != null) f.gx = clamp((a - b) * 2.5, -1.2, 1.2); if (c != null && d != null) f.gz = clamp((c - d) * 2.5, -1.2, 1.2); } catch (_) {} l.push(f);
   }
-  function printFoot(F, f) { print(F.uid, f.px - sin(f.pyaw) * .05 * F.U, f.pz - cos(f.pyaw) * .05 * F.U, f.pyaw, clamp(F.U / .95, .5, 1.1)); }
+  function printFoot(F, f) { print(F.uid, f.px - sin(f.pyaw) * .05 * F.U, f.pz - cos(f.pyaw) * .05 * F.U, f.pyaw, clamp(F.U / .95, .5, 1.1) * (f === F.L ? -1 : 1)); }
   { const old = fp119Track; fp119Track = function (dt) {
       if (!live() || !CFG.prints) return old.apply(this, arguments);
       const l = FP119.list, wind = 1 + (typeof windNow === 'function' ? max(0, windNow() - .5) : 0); let n = 0;
       for (let i = 0; i < l.length; i++) { const f = l[i]; f.t += dt * (f.wet ? 9 : 1) * wind; if (f.t < 120) l[n++] = f; else FPOOL.push(f); } l.length = n; }; }
+  /* A bare foot in the sand (claudeA, 29 Dec 2026, work sheet 73: Lisuna's prints are all there is to see of the loading): heel, the outer edge, the ball and five toes, pressed in; round it the sand that was pushed up. The sun, when it is low,
+     lights the wall and the rim that face it and leaves the others dark. It takes from the ground's own light (alpha) and adds the sun's (colour). s below 0: a left foot */
+  const FOOTV = `attribute vec2 aQ;attribute vec4 iP,iA;uniform mat4 uVP;uniform vec4 uSd;uniform vec3 uEye;varying vec2 vQ;varying float vA;varying vec3 vS;void main(){float c=cos(iP.w),s=sin(iP.w),z=abs(iA.y);vec2 q=aQ*vec2(.1,.17)*z*1.28,o=vec2(q.x*c+q.y*s,q.y*c-q.x*s);
+vec3 w=vec3(iP.x+o.x,iP.y+.012+dot(o,iA.zw),iP.z+o.y);float m=iA.y<0.?-1.:1.;vQ=aQ*vec2(.1*m,.17);vA=iA.x;vec2 d=vec2(uSd.x*c-uSd.z*s,uSd.x*s+uSd.z*c);vS=vec3(d.x*m,d.y,uSd.w);vec4 g=uVP*vec4(w,1.),n=uVP*vec4(w+normalize(uEye-w)*.07,1.);gl_Position=vec4(g.xy,n.z/n.w*g.w,g.w);}`;
+  const FOOTF = `precision mediump float;uniform vec3 uLit;varying vec2 vQ;varying float vA;varying vec3 vS;
+float foot(vec2 p){float d=length((p-vec2(-.002,-.088))*vec2(1.,.86))-.029;d=min(d,length((p-vec2(.002,.044))*vec2(.80,1.))-.034);vec2 a=vec2(-.012,-.08),b=vec2(-.016,.04)-a,q=p-a;d=min(d,length(q-b*clamp(dot(q,b)/dot(b,b),0.,1.))-.020);return d;}
+float toes(vec2 p){float d=length((p-vec2(.026,.096))*vec2(1.,.8))-.0125;d=min(d,length(p-vec2(.006,.105))-.0088);d=min(d,length(p-vec2(-.010,.100))-.0080);d=min(d,length(p-vec2(-.024,.091))-.0075);return min(d,length(p-vec2(-.036,.078))-.0070);}
+float h(vec2 p){float d=min(foot(p),toes(p));return smoothstep(-.012,.0015,d)+.42*exp(-pow((d-.008)/.0065,2.));}
+void main(){float d=min(foot(vQ),toes(vQ));if(d>.03)discard;float z=h(vQ),e=.0035;vec2 g=vec2(h(vQ+vec2(e,0.))-z,h(vQ+vec2(0.,e))-z);float in_=1.-smoothstep(-.008,.003,d);
+float l=clamp(-dot(g,vS.xy)*2.8,-1.,1.)*vS.z,a=vA*smoothstep(.03,.016,d),rim=exp(-pow((d-.007)/.007,2.));float keep=1.-in_*.74-max(-l,0.)*.6-rim*.18;gl_FragColor=vec4(uLit*(max(l,0.)*1.25+in_*.05)*a,mix(1.,clamp(keep,.12,1.),a));}`;
+  let foot16 = null;
   { const old = fp119Draw; fp119Draw = function () {
-      if (!FP119.prog || !FP119.buf || !FP119.ib) return old.apply(this, arguments);   /* the first call builds the program */
-      const l = FP119.list; if (!l.length || bmOn || IN.on || !IB.ext) return; const ext = IB.ext; let n = 0;
-      for (let i = 0; i < l.length && n < FPN; i++) { const f = l[i]; if (abs(f.x - camEx) > 40 || abs(f.z - camEz) > 40) continue; const fade = max(0, 1 - f.t / 120) * f.k; if (fade < .03) continue; const o = n++ * 8; FPB[o] = f.x; FPB[o + 1] = f.y; FPB[o + 2] = f.z; FPB[o + 3] = f.yaw + PI; FPB[o + 4] = fade; FPB[o + 5] = f.s; FPB[o + 6] = FPB[o + 7] = 0; }
-      if (!n) return; const pr = FP119.prog; gl.useProgram(pr.p); enableAttrs(pr.a.aQ, pr.a.iP, pr.a.iA); gl.bindBuffer(gl.ARRAY_BUFFER, FP119.buf); gl.vertexAttribPointer(pr.a.aQ, 2, gl.FLOAT, false, 0, 0);
-      gl.bindBuffer(gl.ARRAY_BUFFER, FP119.ib); if (!FP119.room16) { gl.bufferData(gl.ARRAY_BUFFER, FPB.byteLength, gl.DYNAMIC_DRAW); FP119.room16 = 1; } gl.bufferSubData(gl.ARRAY_BUFFER, 0, FPB);
+      const l = FP119.list; if (!l.length || bmOn || IN.on || !IB.ext) return; const ext = IB.ext, T = now(); let n = 0;
+      if (!foot16) { const p = mkProg(FOOTV, FOOTF); if (!p) return old.apply(this, arguments); const q = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, q); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1]), gl.STATIC_DRAW); const ib = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, ib); gl.bufferData(gl.ARRAY_BUFFER, FPB.byteLength, gl.DYNAMIC_DRAW); foot16 = { p, q, ib }; }
+      for (let i = 0; i < l.length && n < FPN; i++) { const f = l[i]; if (abs(f.x - camEx) > 40 || abs(f.z - camEz) > 40) continue; const fade = max(0, 1 - f.t / 120) * f.k * (1 - ss(14, 38, hypot2(f.x - camEx, f.z - camEz))); if (fade < .03 || f.b > T - .5) continue;   /* seen when the foot has left it */ const o = n++ * 8; FPB[o] = f.x; FPB[o + 1] = f.y; FPB[o + 2] = f.z; FPB[o + 3] = f.yaw + PI; FPB[o + 4] = min(1, fade * 1.25); FPB[o + 5] = f.s; FPB[o + 6] = f.gx || 0; FPB[o + 7] = f.gz || 0; }
+      if (!n) return; const pr = foot16.p; gl.useProgram(pr.p); enableAttrs(pr.a.aQ, pr.a.iP, pr.a.iA); gl.bindBuffer(gl.ARRAY_BUFFER, foot16.q); gl.vertexAttribPointer(pr.a.aQ, 2, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, foot16.ib); gl.bufferSubData(gl.ARRAY_BUFFER, 0, FPB);
       gl.vertexAttribPointer(pr.a.iP, 4, gl.FLOAT, false, 32, 0); gl.vertexAttribPointer(pr.a.iA, 4, gl.FLOAT, false, 32, 16); ext.vertexAttribDivisorANGLE(pr.a.iP, 1); ext.vertexAttribDivisorANGLE(pr.a.iA, 1);
-      gl.uniformMatrix4fv(pr.u.uVP, false, mVP); const wasB = gl.isEnabled(gl.BLEND), wasC = gl.isEnabled(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.DST_COLOR, gl.ZERO); gl.depthMask(false); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-2, -2); gl.disable(gl.CULL_FACE);
+      const sd = sunDir(), hz = hypot2(sd[0], sd[2]) || 1, low = hz / (hypot2(hz, sd[1]) || 1), day = clamp((sd[1] + .06) * 9, .12, 1) * (1 - .75 * (typeof WX !== 'undefined' && WX.r || 0));
+      gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uEye, camEx, camEy, camEz); { const c = typeof sunCol === 'function' ? sunCol(sd[1]) : null, k = .34 * day; gl.uniform3f(pr.u.uLit, (c ? c[0] : 1) * k, (c ? c[1] : .8) * k * .82, (c ? c[2] : .6) * k * .66); } gl.uniform4f(pr.u.uSd, sd[0] / hz, 0, sd[2] / hz, day * (.35 + .65 * low)); const wasB = gl.isEnabled(gl.BLEND), wasC = gl.isEnabled(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.SRC_ALPHA); gl.depthMask(false); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-3, -6); gl.disable(gl.CULL_FACE);
       ext.drawArraysInstancedANGLE(gl.TRIANGLES, 0, 6, n); ext.vertexAttribDivisorANGLE(pr.a.iP, 0); ext.vertexAttribDivisorANGLE(pr.a.iA, 0);
       if (wasC) gl.enable(gl.CULL_FACE); gl.disable(gl.POLYGON_OFFSET_FILL); gl.depthMask(true); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); if (!wasB) gl.disable(gl.BLEND); }; }
 
