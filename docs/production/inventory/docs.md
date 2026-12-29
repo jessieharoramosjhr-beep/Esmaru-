@@ -38,7 +38,7 @@
 | [docs/FOLLOWING-HER.md](../../FOLLOWING-HER.md) | 3445 |
 | [docs/GOING-HOME.md](../../GOING-HOME.md) | 15051 |
 | [docs/HAIR-AND-LOSS.md](../../HAIR-AND-LOSS.md) | 7774 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 213862 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 214065 |
 | [docs/HANDS.md](../../HANDS.md) | 12498 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 11303 |
@@ -84,7 +84,7 @@
 | [docs/PLANTS.md](../../PLANTS.md) | 51879 |
 | [docs/RIVER-BATHING.md](../../RIVER-BATHING.md) | 5051 |
 | [docs/ROCKSTAR-STANDARD.md](../../ROCKSTAR-STANDARD.md) | 13780 |
-| [docs/RUNNING.md](../../RUNNING.md) | 12343 |
+| [docs/RUNNING.md](../../RUNNING.md) | 13536 |
 | [docs/SEA-CAVES.md](../../SEA-CAVES.md) | 19645 |
 | [docs/SECOND-SHIP.md](../../SECOND-SHIP.md) | 5441 |
 | [docs/SHEPHERDS-POLE.md](../../SHEPHERDS-POLE.md) | 11916 |
@@ -98,7 +98,7 @@
 | [docs/THE-WEIGHT-OF-A-NAME.md](../../THE-WEIGHT-OF-A-NAME.md) | 5730 |
 | [docs/VILLAGE-DAY.md](../../VILLAGE-DAY.md) | 6029 |
 | [docs/VILLAGE-REALISM.md](../../VILLAGE-REALISM.md) | 30222 |
-| [docs/VOICE-LINES-WANTED.md](../../VOICE-LINES-WANTED.md) | 15421 |
+| [docs/VOICE-LINES-WANTED.md](../../VOICE-LINES-WANTED.md) | 14622 |
 | [docs/WATER-FOOD.md](../../WATER-FOOD.md) | 7545 |
 | [docs/WHISTLE-HEARD.md](../../WHISTLE-HEARD.md) | 4120 |
 | [docs/WORLD-SERVICES-AND-SAVES.md](../../WORLD-SERVICES-AND-SAVES.md) | 3220 |
@@ -106,4 +106,4 @@
 | [docs/WOUNDS.md](../../WOUNDS.md) | 15330 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 70597 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 71548 |

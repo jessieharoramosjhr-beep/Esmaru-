@@ -51,8 +51,10 @@ HH.footing16 = (() => {
   function loose() { const E = HH.effort16, g = IN.on ? null : g119At(P.x, P.z); return g ? clamp(E.loose * .8 + .7 * (g.picon || 0) + .8 * (g.pebble || 0) + .5 * E.mud + .3 * (g.lava || 0), .04, 1.2) : .02; }
   const dust = n => { try { const V = VX89.dust; if (!V || V.length > 80 || S.reduce) return; for (let k = 0; k < n; k++) V.push({ x: P.x + (Math.random() - .5) * .5, y: P.y + .08, z: P.z + (Math.random() - .5) * .5, a: 0, life: .7, s: .08, vx: P.vx * .15 + (Math.random() - .5) * .5, vz: P.vz * .15 + (Math.random() - .5) * .5 }); } catch (_) {} };   /* only as it happens, not in a loop */
   function sound(l) { try { effect112(materialSound112(P.x, P.y, P.z, false), { level: l }); } catch (_) {} }
+  /* her own voice in it (055zzzzzzzl): true if it is heard */
+  const said = (k, n) => { try { return !!HH.fallVoice16?.say(k, n); } catch (_) { return false; } };
   function start(kind) {
-    F.kind = kind; F.t = 0; const over = kind !== 'slip'; if (over) { F.falls++; vHit = F.kindV || hypot(P.vx, P.vz); down = max(0, -(HH.effort16?.grade || 0)); hit = hardness(); } else { F.side = -F.side; F.slips++; slipAt = clock; }
+    F.kind = kind; F.t = 0; const over = kind !== 'slip'; if (over) { F.falls++; vHit = F.kindV || hypot(P.vx, P.vz); down = max(0, -(HH.effort16?.grade || 0)); hit = hardness(); } else { F.side = -F.side; F.slips++; slipAt = clock; said('slip', .6); }
     P.stam = max(0, P.stam - (over ? 12 : 4)); sound(over ? 1 : .8); dust(over ? 5 : 2); try { rumble(over ? .7 : .25, over ? .5 : .3, over ? 260 : 120); } catch (_) {}
   }
   let vHit = 0, down = 0, hit = 0; F.start = start;
@@ -69,7 +71,7 @@ HH.footing16 = (() => {
     R.t += dt; if (R.stop) return; const sx = fallX(), sz = fallZ(), s = hypot(sx, sz), k = 9.8 / sqrt(1 + s * s), deep = 1 - hit, drag = (.34 + .08 * deep) * (R.t > 3 ? 2.2 : 1) * k;
     let vx = R.x * R.v + sx * k * .66 * dt, vz = R.z * R.v + sz * k * .66 * dt, v = hypot(vx, vz); if (v > .01) { R.x = vx / v; R.z = vz / v; } v = min(4.3, max(0, v - drag * dt));
     const went = hypot(P.x - R.px, P.z - R.pz); R.px = P.x; R.pz = P.z; R.m += went; R.stuck = R.t > .25 && went < R.v * dt * .3 ? R.stuck + dt : 0; R.v = v; R.a -= v * dt / .30;
-    const n = floor(-R.a / Math.PI); if (n > R.n) { R.n = n; R.cost += .12 * F.harmOf(v, s, hit); sound(.7); if (n & 1) dust(3); try { rumble(.3 + .3 * hit, .3, 110); } catch (_) {} }   /* every half turn she lands on something */
+    const n = floor(-R.a / Math.PI); if (n > R.n) { R.n = n; R.cost += .12 * F.harmOf(v, s, hit); sound(.7); if (!R.stop) said('roll', .5 + .5 * hit); if (n & 1) dust(3); try { rumble(.3 + .3 * hit, .3, 110); } catch (_) {} }   /* every half turn she lands on something */
     const wall = R.stuck > .1; if (wall) { R.cost += 9 * v * (.5 + .5 * hit); sound(1); try { noiseHit(.16, .2, 200); rumble(.9, .7, 260); } catch (_) {} }
     if (wall || v < .55 || P.inWater) { R.stop = R.t; R.v = 0; R.from = R.a; R.to = FACE_DOWN + Math.round((R.a - FACE_DOWN) / (2 * Math.PI)) * 2 * Math.PI; R.turns = -R.a / (2 * Math.PI); }
   }
@@ -96,13 +98,14 @@ HH.footing16 = (() => {
   }
   /* a long drop on her walks (055zzzzz6 asks): true, it is dealt with here */
   F.drop = n => { if (!live || !(n > 0)) return false; harm(n * 3); return true; };
-  function die() { F.dead = true; F.deaths++; if (F.kind !== 'roll') { F.kind = F.kind === 'sit' || F.kind === 'knees' ? F.kind : 'knees'; F.t = min(F.t, .34); } wait = 0; paged = false; P.vx = P.vz = 0; words(false); try { rumble(1, .8, 500); } catch (_) {} }
-  let live = false; F.leg = trail => { live = !!trail; spare = !trail; F.dead = false; P.hp = max(P.hp, 45);   /* time has gone by between two walks */ KEPT[0].ok = KEPT[1].ok = false; keptAt = -9; };
+  function die() { F.dead = true; F.deaths++; if (F.kind !== 'roll') { F.kind = F.kind === 'sit' || F.kind === 'knees' ? F.kind : 'knees'; F.t = min(F.t, .34); } wait = 0; paged = false; P.vx = P.vz = 0; words(false); last = false; HH.fallVoice16?.stop(.2); HH.lisunaVoice?.stop?.(); try { rumble(1, .8, 500); } catch (_) {} }
+  let last = true, live = false; F.leg = trail => { live = !!trail; spare = !trail; F.dead = false; P.hp = max(P.hp, 45);   /* time has gone by between two walks */ KEPT[0].ok = KEPT[1].ok = false; keptAt = -9; if (trail && CFG.on) HH.fallVoice16?.warm(); };
   /* where she last went in safety: two places, two seconds apart, so the one she is given back is not the edge she fell from */
   function keep(risky) { if (risky || clock - keptAt < 2.5 || !P.onGround || P.inWater) return; keptAt = clock; const a = KEPT[0]; KEPT[0] = KEPT[1]; KEPT[1] = a; a.x = P.x; a.y = P.y; a.z = P.z; a.yaw = P.yaw; a.hp = P.hp; a.ok = true; }
   /* she is dead: once a picture instead of her walk. Gives the place to go back to when the press comes */
   F.page = (b, held, real) => {
     F.t += real; R.t += real; wait += real; const press = !!b[0] || held.has('Enter') || held.has('Space') || tap >= 0; tap = -1;
+    if (!last && wait > .55) { last = true; said('fall_end', 1); }
     if (wait > 2 && !paged) { paged = true; words(true); was[0] = true; }
     const fresh = press && !was[0]; was[0] = press; if (!paged || wait < 2.6 || !fresh) return null;
     const q = KEPT[0].ok ? KEPT[0] : KEPT[1]; words(false); F.dead = false; F.kind = ''; way = 0; slipAt = askAt = clock; eatTill = performance.now() + 700; P.hp = max(q.hp, 45); P.stam = 70; hurtAt = clock; HH.gait16.run = false; return q.ok ? q : P;
@@ -120,7 +123,7 @@ HH.footing16 = (() => {
   }
   function ask(kind) {
     const E = HH.effort16; fall = kind; F.kindV = hypot(P.vx, P.vz); F.kind = 'reel'; F.t = 0; F.side = -F.side; F.asked++; askAt = slipAt = clock; if (chase) chased = 1; let w = min(3, roll() * 4 | 0); if (w === F.want) w = (w + 1 + min(2, roll() * 3 | 0)) % 4; F.want = w;
-    F.left = F.len = F.asked < 3 ? 2 : clamp(1.3 - .5 * ss(.1, .4, abs(E.grade)) - .3 * E.tiredness, .85, 1.3) + (pad() || !coarse ? 0 : .25); tap = -1; was[0] = was[1] = was[2] = was[3] = true; words(true); sound(.9); dust(3); try { rumble(.35, .6, 200); } catch (_) {}
+    F.left = F.len = F.asked < 3 ? 2 : clamp(1.3 - .5 * ss(.1, .4, abs(E.grade)) - .3 * E.tiredness, .85, 1.3) + (pad() || !coarse ? 0 : .25); tap = -1; was[0] = was[1] = was[2] = was[3] = true; words(true); said('slip', 1); sound(.9); dust(3); try { rumble(.35, .6, 200); } catch (_) {}
   }
   F.ask = ask;
   function answer(ok) { words(false); eatTill = performance.now() + 700; if (ok) { F.caught++; F.kind = 'slip'; F.t = .22; P.stam = max(0, P.stam - 3); sound(.7); try { rumble(.2, .2, 90); } catch (_) {} } else F.fall(fall); F.kindV = 0; }
@@ -144,13 +147,13 @@ HH.footing16 = (() => {
     if (since > 1 && since < 9 && clock - askAt > CFG.rest && !(chase && chased)) ask(g < -.05 ? 'sit' : 'knees'); else if (since > 4) start('slip');
   }
   function rollTick(t0, dt) {
-    way = 0; const was = R.stop; rolling(dt); if (t0 < .24 && F.t >= .24) { sound(1); dust(4); R.cost += .55 * F.harmOf(vHit, down, hit); try { noiseHit(.12, .10 + .14 * hit, 260); } catch (_) {} if (HH.hurt16?.tumble) try { HH.hurt16.tumble(12); } catch (_) {} }
-    if (R.stop && !was) { const n = R.cost * (.85 + .3 * roll()); if (n > 14 && HH.hurt16?.tumble) try { HH.hurt16.tumble(n); } catch (_) {} marks(n); harm(n); }
+    way = 0; const was = R.stop; rolling(dt); if (t0 < .24 && F.t >= .24) { sound(1); dust(4); R.cost += .55 * F.harmOf(vHit, down, hit); try { noiseHit(.12, .10 + .14 * hit, 260); } catch (_) {} const u = said('roll', 1); if (HH.hurt16?.tumble) try { HH.hurt16.tumble(12, u); } catch (_) {} }
+    if (R.stop && !was) { const n = R.cost * (.85 + .3 * roll()); if (n > 14 && HH.hurt16?.tumble) try { HH.hurt16.tumble(n, n < 45 && said('winded', n / 40)); } catch (_) {} marks(n); harm(n); }
     if (R.stop && R.t > R.stop + LIE + UP) F.kind = '';
   }
   F.tick = (dt, G) => {
     try {
-      clock += dt; const t0 = F.t; if (F.kind) { F.t += dt; if (F.kind === 'reel') return; if (F.kind === 'roll') { rollTick(t0, dt); return; } if (F.kind !== 'slip' && t0 < .3 && F.t >= .3) { sound(1); dust(4); try { noiseHit(.12, .10 + .14 * hit, 260); } catch (_) {} const n = F.harmOf(vHit, down, hit) * (.85 + .3 * roll()); if (HH.hurt16?.tumble) try { HH.hurt16.tumble(n); } catch (_) {} marks(n); harm(n); } if (F.t >= (F.kind === 'slip' ? CFG.slip : CFG.down)) F.kind = ''; way = 0; return; }
+      clock += dt; const t0 = F.t; if (F.kind) { F.t += dt; if (F.kind === 'reel') return; if (F.kind === 'roll') { rollTick(t0, dt); return; } if (F.kind !== 'slip' && t0 < .3 && F.t >= .3) { sound(1); dust(4); try { noiseHit(.12, .10 + .14 * hit, 260); } catch (_) {} const n = F.harmOf(vHit, down, hit) * (.85 + .3 * roll()); if (HH.hurt16?.tumble) try { HH.hurt16.tumble(n, n > 12 && n < 45 && said('winded', n / 40)); } catch (_) {} marks(n); harm(n); } if (F.t >= (F.kind === 'slip' ? CFG.slip : CFG.down)) F.kind = ''; way = 0; return; }
       if (clock - hurtAt > 10 && P.hp < 60 && P.hp > 0) P.hp += dt * .5;   /* it comes back slowly, and not all of it */
       const E = HH.effort16; keep(F.kind || (G.mode === 'run' || G.mode === 'lowrun') && loose() > .3 && E.grade < -.05); if (!CFG.on || !E || !E.on() || !P.onGround || P.inWater || G.paced || !(G.mode === 'run' || G.mode === 'lowrun')) { way = 0; return; }
       way += hypot(P.vx, P.vz) * dt; if (way > CFG.step) { way = 0; chase = !!G.chase; if (!chase) chased = 0; step(); }

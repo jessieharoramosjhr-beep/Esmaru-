@@ -235,6 +235,7 @@ HH.hurt16 = (() => {
   HH.on('poseBones:pose', function (A, D, dn, o) { if (mine && M.her.limp > 0 && o && o.player63 && HH.stride16) HH.stride16.limp(o, -1, Math.min(1, M.her.limp / 3)); }, { id: 'claudeA/lisunaHurt16:limp', owner: 'claudeA', order: 99451 });
   const trace = () => ({ on: M.on, t: +M.t.toFixed(2), hits: M.hits, hurt: +M.hurt.toFixed(2), cries: M.cries, last: M.last, quiet: M.quiet, burn: +(M.her?.burn || 0).toFixed(1), limp: +(M.her?.limp || 0).toFixed(1), slow: +(M.her?.slow || 0).toFixed(1), prick: +(M.her?.prick || 0).toFixed(1), itch: +(M.her?.itch || 0).toFixed(1), log: M.log.slice(), err: M.err });
   /* she went down while she ran (055zzzzzzzk): n of her hundred */
-  function tumble(n) { note('tumble ' + n.toFixed(0)); M.hurt += n; flinch(Math.min(1, .3 + n / 40)); if (n >= 9) M.her.limp = Math.max(M.her.limp, n >= 40 ? 40 : n >= 20 ? 18 : 7); cry(n >= 30 ? 'hurt_severe' : n >= 12 ? 'hurt_stab' : 'hurt_minor', true); if (n >= 40) later('pain_persistent', 3.2); if (prep && n >= 9) { const m = prep.hurt16 ??= { spines: 0, skin: 0, told: {} }; m.skin = (m.skin || 0) + 1; } }
+  function tumble(n, heard) {   /* heard: her breath in it was already heard (055zzzzzzzl) */
+     note('tumble ' + n.toFixed(0)); M.hurt += n; flinch(Math.min(1, .3 + n / 40)); if (n >= 9) M.her.limp = Math.max(M.her.limp, n >= 40 ? 40 : n >= 20 ? 18 : 7); if (heard) M.said = M.t; else cry(n >= 30 ? 'hurt_severe' : n >= 12 ? 'hurt_stab' : 'hurt_minor', true); if (n >= 40) later('pain_persistent', 3.2); if (prep && n >= 9) { const m = prep.hurt16 ??= { spines: 0, skin: 0, told: {} }; m.skin = (m.skin || 0) + 1; } }
   return { trace, state: M, touch, THINK, tumble, slow: () => mine && R ? R.moveMul(M.her) : 1 };
 })();

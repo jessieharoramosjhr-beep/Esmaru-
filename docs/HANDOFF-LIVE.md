@@ -9,7 +9,8 @@ Work sheet row 77. Everything about it, with sources and Jessie's words: [RUNNIN
 - **Files:** `055zzzzzzz7` (`HH.effort16`), `055zzzzzzzj` (`HH.gait16`), `055zzzzzzzk` (`HH.footing16`); `055zzzb` (`follow`: read, slow, page), `055x` (`jc124Crouch`), `055zzz6za` (hair at night), `055zzzzz6` (`tumble`, drops), `055zzz6` (`low`).
 - **Tests:** `node tests/her-gait.cjs`, `PART=ground` and `PART=roll node tests/her-gait.cjs`. Tests of other things keep the old way (`window.__runs16`, set by `tests/xbox-pad.cjs`); set `window.__walks16` before the game loads for the player's way.
 - **Also mended:** where she waits for Asha at the spring, two other lines covered "Wait here until ..." (`055zzzzu`, `055zzzzzzg`).
-- **Not tried** on a real phone or a real pad, and nobody has heard it.
+- **Her voice in a fall** (1.14.47, `055zzzzzzzl`, `HH.fallVoice16`): Jessie's eight takes, cut to nine files; what plays when: RUNNING.md, "Her voice when she falls". Row 77 item (4).
+- **Not tried** on a real phone or a real pad, and nobody but Jessie has heard the takes.
 - **Next:** her recorded steps (`055zzzzzzz8`, parked on `claude/magical-goldberg-t1gneo`), hands on the steepest banks, and Jessie's word on Mateo and free play.
 
 ## Taking Aulinai home, 28 Dec: LIVE in 1.14.45
