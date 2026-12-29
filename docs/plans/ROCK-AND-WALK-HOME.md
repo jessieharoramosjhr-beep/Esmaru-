@@ -252,8 +252,15 @@ video first; it goes to `main` after a yes, together with 71.
 | A trunk lay across her path | Trees fall by chance and nobody asked the path | `FALLEN16.clear` |
 | A trunk stood before the lens by the foam | The lens stands where the tree by her rock is | That tree is not drawn in that one shot, and comes back |
 | The clay goat could not be seen from the way | It is as big as a hand | The ruin's shot is from the doorway: the goat near, she goes by behind it |
+| Where the film ends the picture turned 25 degrees at once, and for a third of a second there were two of her | The game's own lens stands elsewhere than the film's. A slow turn between them was there at first but did nothing: **"reduce motion" is on for everybody unless they turn it off** (`DEF.reduce` in 000), and tests that turn it off do not see what players see | `HH.shots16.takeOver`: the game's lens starts where the film's stood and glides to its own place in 2.6 s, whatever that setting says |
+| At the same moment she stopped dead until a thumb was on the stick | Nobody told her to go on | She walks on along the path for 5 s or until the thumb is there (`goes` in 055zzzzzzzq). "Hold Y" comes up 5 s later, not on the seam |
+| Her hair was black in full sun, and in the film she had no shadow at all | 031 cast a stiff doll 1.75 m tall for each person of a scene, and her head stood in its chest; in the title its drawing was never made | `055zzzzzzzr`: the shadow of the body as it is drawn, for everybody in an acted scene |
+| A bright green triangle by the door of home | Grass cells inside a house's wall kept the first flat picture of grass | 009 `natFaces` |
+| A black hole in the grass beside Aulinai's house | The ring of earth round a stone house is hidden, and on a slope the fill under it was hidden too | `055zzzzzzzs`, for every stone house |
+
+**"Do you own slaves?"** is asked in the boat at the end of the first night, where Mateo first appears (`tests/boat-question.cjs` passes, held and freed).
 
 **Not done:** the tests `four-doors.cjs` and `story-replay.cjs` are written or changed and have not been run; the other islands; first person, touch, pause, voices off; the two small cups in their
-new places have not been looked at; "Do you own slaves?" is not asked on the new way and has to move to where Mateo first appears; a bright green triangle of ground by the door of home.
+new places have not been looked at. **46 tests start the Story through the old question on the title** (`[data-own16]`) and need the new way in before this goes live.
 
 **Next:** the video to Jessie; then those tests one at a time, then everything in section 11.

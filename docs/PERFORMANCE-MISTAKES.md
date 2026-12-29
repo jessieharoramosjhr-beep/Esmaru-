@@ -128,6 +128,8 @@ picture, what it was doing, and every body made. Read its header first.
 - **Both builds, the same place, the same moment.** Two pictures of the shore turned out to be two different shores, and one comparison read the same picture twice and found "no difference".
 - **A test that fails may be wrong itself.** Two of ours gave the game less time than a busy machine needs. Find out which before you change the game, and never make a test softer without saying why in it.
 - **Count as well as time.** How many bodies, questions, new things and triangles is the same on every machine; milliseconds are not.
+- **Test with the settings players have.** "Reduce motion" is on for everybody until they turn it off (`DEF.reduce` in 000), and our tests turn it off. A slow turn of the lens looked right in the test and did not
+  exist for anybody who plays (29 Dec). Leave the settings alone, or test both ways.
 - **Say what was not measured.** Nothing here has been measured on a real iPhone or Chromebook. Settings, "How smoothly it ran here" tells it on the device.
 
 ## When you find a new one
