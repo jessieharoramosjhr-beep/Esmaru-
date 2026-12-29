@@ -43,9 +43,11 @@ HH.titleShore16 = (() => {
   }
   { const was = demo94Start; demo94Start = function () { if (!can()) return was.apply(this, arguments); return begin(); }; }
   if (DEMO94.wait) { clearTimeout(DEMO94.wait); DEMO94.wait = setTimeout(demo94Start, can() ? 60 : 900); }   /* (023 has already put the old one on its clock) */
+  /* six worlds and no place for a seventh: the title is made all the same (it is written nowhere). Without this the start stopped half way and the game opened on "Every world slot is full" for good */
+  { const was = firstEmpty; firstEmpty = function () { return was.apply(this, arguments) || (H.starting ? SLOTS + 2 : 0); }; }
   loadingScreen = HH.host('loadingScreen', loadingScreen, 'loadingScreen#shore16'); HH.on('loadingScreen:gate', () => !H.starting, { id: 'loadingScreen@titleshore16', owner: 'claudeA', stage: 'loadingScreen#shore16' });
   /* her act is asked for by the start itself: remembered here, played when she is home */
-  { const was = HH.firstNight.take; HH.firstNight.take = function () { return H.starting ? { pending: true } : was.apply(this, arguments); }; }
+  { const was = HH.firstNight.take; HH.firstNight.take = function () { return H.starting ? { pending: true, story: { doors16: {} } } : was.apply(this, arguments); }; }
   { const was = lisunaOpening; const F = lisunaOpening = function (begin, island) { if (H.starting) { H.night = [].slice.call(arguments); return; } const W = HH.walkHome16; if (W && (W.live || !island && arguments[2] == null && W.begin && W.begin())) return; return was.apply(this, arguments); };   /* The Story: she gets up and walks home (055zzzzzzzo) */
     Object.defineProperty(F, 'poll', { get: () => was.poll, set: v => { was.poll = v; } }); for (const k of Object.keys(was)) if (k !== 'poll') F[k] = was[k]; }
   /* the ground near the rock first; the rest is built while the menu is read */

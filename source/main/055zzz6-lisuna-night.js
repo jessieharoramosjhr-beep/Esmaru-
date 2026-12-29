@@ -498,7 +498,9 @@ HH.firstNight=(()=>{
       // From the title she has walked up from her rock (HH.walkHome16): the last of the way is the player's, and her people sit round the fire already.
       const c=!edge&&HH.walkHome16?.way?HH.birthday16.clearing(island.site.start):null,seat=c&&{x:c.x,y:c.y,z:c.z+1.04};
       // Four Doors (055zzzzzzzq): past three doors nobody opens to the one with the light on, the black, the name of the game, and then supper. Its people are inside until then.
-      const past=seat&&HH.walkHome16.woke&&HH.doorsWalk16?.ready(story)?HH.walkHome16.left():null,way=past?{doors:true}:seat&&HH.walkHome16.way(seat);
+      // The save says so from the first second (story.doors16, 055zzzzzzzn): left on the way, she is before the first door again.
+      const doors=!edge&&saved?.story?.doors16;if(doors)story.doors16={...doors};
+      const past=seat&&doors&&HH.doorsWalk16?.ready(story),from=past&&HH.walkHome16.left(),way=past?{doors:true}:seat&&HH.walkHome16.way(seat);
       meal=HH.birthday16.start(island,wrap,story,()=>{
         stopSupperClock();birthday=null;
         if(!edge)island.checkpoint({leg:'supperReply16',story:{...story}});
@@ -506,7 +508,7 @@ HH.firstNight=(()=>{
       },way);
       if(past){
         chase=true;stick=-1;
-        HH.doorsWalk16.start(island,root,story,past,()=>{chase=false;stick=null;meal.sit();birthday=meal;resetSupperClock()});
+        HH.doorsWalk16.start(island,root,story,from,()=>{chase=false;stick=null;meal.sit();birthday=meal;resetSupperClock()});
       }else if(way){
         chase=true;stick=-1;
         island.travelTo('rockhome',seat,{from:way.from,route:way.route,free:true,quiet:true,thumb:true,noPin:true,noJump:true,tod:.572,reach:1.6,pass:3.4,cast:h=>meal.background(h)},()=>{

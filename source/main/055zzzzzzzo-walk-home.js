@@ -129,7 +129,7 @@ HH.walkHome16 = (() => {
 
   /* ============================ the story is chosen ============================ */
   function begin() {
-    if (W.live || !W.on || !T.live || !H.asleep || !H.night) return false; if (!firstEmpty()) return false; if (!line()) { W.err = 'no path'; return false; } door();
+    if (W.live || !W.on || !T.live || !H.asleep || !H.night) return false; if (!firstEmpty()) { openWorlds('Every world slot is full. Delete one to begin the Story.'); return true; } if (!line()) { W.err = 'no path'; return false; } door();
     W.live = true; W.err = null; W.shot = -1; W.s = W.v = W.wait = W.waited = 0; W.cuts.length = 0; look = tryO = 0; for (const q of SHOTS) q.o = q.dd = q.at = undefined; ways(); W.last = performance.now(); W.began = W.last; document.body.classList.add('walk16');
     try { audioInit(); } catch (_) {}
     try { if (typeof PEOPLE16 !== 'undefined') PEOPLE16.preload(); } catch (e) { W.err = 'people ' + (e && e.message); } next(); T.walk = W; return true;

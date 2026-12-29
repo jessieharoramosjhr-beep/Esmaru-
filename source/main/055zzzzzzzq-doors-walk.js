@@ -100,7 +100,7 @@ HH.doorsWalk16 = (() => {
   let cur = null, curT = 0, curV = null, shown = false;
   function say(k) { hush(.12); const q = L[k]; cur = q; curT = 0; shown = true; curV = play(q); show(q); R.said.push(k); return q; }
   function hush(sec) { if (!cur) return; if (curV && curV.q === cur) stop(curV, sec); cur = null; U.out.className = ''; }
-  function speech(dt) { if (!cur) return; curT += dt; if (cur.late && curT >= cur.at && !U.late.className) { U.late.className = 'on'; R.late.push([cur.n, +curT.toFixed(3)]); } if (curT > cur.end + .3 && shown) { shown = false; U.out.className = ''; } if (curT >= cur.len) cur = null; }
+  function speech(dt) { if (!cur) return; curT += dt; if (cur.late && curT >= cur.at && !U.late.className) { U.late.className = 'on'; R.late.push([cur.n, +curT.toFixed(3)]); } const o = curT >= cur.len; if (shown && (o || curT > cur.end + .3)) { shown = false; U.out.className = ''; } if (o) cur = null; }
 
   /* ============================ the player's hands ============================ */
   const IN = { x: 0, y: 0, push: 0, off: 0, knock: false, was: false, tap: false, wants: false, hold: false, y4: 0, seenSkip: 0 };
@@ -129,9 +129,12 @@ HH.doorsWalk16 = (() => {
       for (;;) { const d = near(x, z); if (d < (last ? tol || .12 : .5)) break; t += DT; if (d < best - .02) { best = d; still = 0; } else still += DT; if (still > 1.4 || t > 14) break; const a = atan2(-(x - P.x), -(z - P.z)), off = abs(wrap(a - P.yaw)); LEAD.yaw = P.yaw + cl(wrap(a - P.yaw) * 5, -2.6, 2.6) * DT; LEAD.k = off > 1.6 ? .15 : 1; cap = min(v, off > 1 ? .5 : 9, last ? max(.32, d * 1.7) : 9); yield; } }
     leading = false; cap = CAP;
   }
-  /* while one of the scene's own lenses is on her the player only says go: she keeps to the path */
+  /* The player only says go: as long as the stick is held forward, more or less, she keeps to the path, round every corner of it (on some islands it doubles back where the ground steps down, and a stick held forward took her
+     straight on into the bushes). Aside, back, or in her own eyes she goes wherever she likes */
+  let slow = 0; const films = () => HH.shots16 && HH.shots16.wanted(), keeps = () => R.view ? true : films() && IN.y > .55 && abs(IN.x) < .5 && far < 2.6;
   function along(dt) {
-    const back = IN.y < -.4, q = way[cl(R.at + (back ? -3 : 3), 0, N - 1)]; LEAD.k = IN.push > .12 ? IN.push : 0; const a = atan2(-(q.x - P.x), -(q.z - P.z)); LEAD.yaw = LEAD.k ? P.yaw + cl(wrap(a - P.yaw) * 5, -2.6, 2.6) * dt : P.yaw;
+    const back = R.view && IN.y < -.4; slow = IN.push > .3 && hypot(P.vx, P.vz) < .25 ? slow + dt : max(0, slow - dt * 2); let i = R.at; const d0 = slow > .7 ? .7 : 1.5; while (back ? i > 0 : i < N - 1) { i += back ? -1 : 1; if (near(way[i].x, way[i].z) > d0) break; }
+    const q = way[i], a = atan2(-(q.x - P.x), -(q.z - P.z)), off = abs(wrap(a - P.yaw)); LEAD.k = IN.push > .12 ? IN.push * (off > 1.2 ? .45 : 1) : 0; LEAD.yaw = LEAD.k ? P.yaw + cl(wrap(a - P.yaw) * 5, -2.6, 2.6) * dt : P.yaw;
   }
   const still = on => { if (trail) trail.freeze = on; };
 
@@ -151,8 +154,8 @@ HH.doorsWalk16 = (() => {
   const TOUCH = .085; const swing = t => t < TOUCH ? 1 - (t / TOUCH) ** 2 : t < TOUCH + .045 ? 0 : sm(TOUCH + .045, TOUCH + .26, t) * .8;
   function hands(me) {
     if (!(HAND.k > 0) || !HH.reach16) return; const d = me.dna; let x = HAND.x, y = HAND.y, z = HAND.z;
-    if (HAND.mode === 'knock') { const s = HAND.hit < .5 ? swing(HAND.hit) : .8 + .2 * sm(.5, 1.1, HAND.hit), stopS = HAND.stopT < 1.4 ? .55 * sin(PI * cl(HAND.stopT / 1.4, 0, 1)) : 0; z += .058 + (s - stopS * s) * .15 * (HAND.soft < 1 ? .6 : 1); y -= .012 + .02 * s; HAND.o.roll = 1.15; HAND.o.out = .30; HAND.o.wrist = -.12 - .16 * s; }
-    else if (HAND.mode === 'flat') { z += .024; HAND.o.roll = .1; HAND.o.out = .35; HAND.o.wrist = -.9; } else if (HAND.mode === 'reach') { HAND.o.roll = .2; HAND.o.out = .15; HAND.o.wrist = -.45; }
+    if (HAND.mode === 'knock') { const s = HAND.hit < .5 ? swing(HAND.hit) : .8 + .2 * sm(.5, 1.1, HAND.hit), stopS = HAND.stopT < 1.4 ? .55 * sin(PI * cl(HAND.stopT / 1.4, 0, 1)) : 0; z += .050 + (s - stopS * s) * .15 * (HAND.soft < 1 ? .6 : 1); y -= .014 * s; HAND.o.roll = -.9; HAND.o.out = -.2; HAND.o.wrist = -.05 + .30 * s; }   /* the wrist is cocked back, and flicks: that is what knocks */
+    else if (HAND.mode === 'flat') { z += .012; HAND.o.roll = -.5; HAND.o.out = 0; HAND.o.wrist = .8; } else if (HAND.mode === 'reach') { HAND.o.roll = -.4; HAND.o.out = .05; HAND.o.wrist = .5; }
     else if (HAND.mode === 'wipe') { const m = HH.reach16.of(d); if (m) { const u = HAND.wipe, a = P.yaw, fx = -sin(a), fz = -cos(a); x = m[44] + fx * .115 + cos(a) * (.075 - .13 * u); z = m[46] + fz * .115 - sin(a) * (.075 - .13 * u); y = m[45] + .055 + .012 * sin(u * PI); } HAND.o.roll = -1.2; HAND.o.out = .55; HAND.o.wrist = .35; }
     HH.reach16.hand(d, 1, x, y, z, sm(0, 1, HAND.k), HAND.o); if (HAND.f > .01 || HAND.k > .02) HH.reach16.fingers(d, 1, 'limp', HAND.shape, cl(HAND.f, 0, 1));
   }
@@ -173,12 +176,14 @@ HH.doorsWalk16 = (() => {
 
   /* ============================ the pictures ============================ */
   /* Between these the walk is filmed from behind her like the rest of it (HH.shots16, plan doors16). In her own eyes only the slit is a picture of its own */
-  const CAM = { x: 0, y: 0, z: 0, fov: 40 }, AIM = { x: 0, y: 0, z: 0 }; let viewT = 0;
-  const view = n => { if (R.view !== n) { R.view = n; viewT = 0; U.slit.style.display = n === 'slit' ? 'block' : 'none'; } };
+  const CAM = { x: 0, y: 0, z: 0, fov: 40 }, AIM = { x: 0, y: 0, z: 0 }; let viewT = 0, anew = false;
+  const view = n => { if (R.view !== n) { R.view = n; anew = !n; viewT = 0; U.slit.style.display = n === 'slit' ? 'block' : 'none'; } };
+  const COLD = [.34, .52, 1];
   function lens(h) {
     const drift = S.reduce ? 0 : min(1, viewT / 6), G = H && H.y + 1.01, dir = way[min(N - 1, I[2] + 5)].x > (H ? H.cx : 0) ? 1 : -1;
     switch (R.view) {
       case 'ruin': { const q = D.H[0], g = q.y + 1.01; CAM.x = q.cx - .62 + drift * .05; CAM.y = g + .98; CAM.z = q.cz + 1.35; AIM.x = q.cx + .16; AIM.y = g + .92; AIM.z = q.cz + 6; CAM.fov = 46; break; }
+      case 'tied': { const q = D.H[1]; CAM.x = q.cx + (P.x - q.cx) * .72; CAM.z = P.z + 2.25; CAM.y = max(c117Gy(CAM.x, CAM.z), c117Gy(P.x, P.z)) + 1.05; AIM.x = q.cx + (P.x - q.cx) * .45; AIM.y = q.y + 1.01 + .72; AIM.z = q.cz + 4.4; CAM.fov = 43; break; }
       case 'door': CAM.x = H.cx + .50 - drift * .05; CAM.y = G + 1.32; CAM.z = H.cz + 5.62 - drift * .10; AIM.x = H.cx + .05; AIM.y = G + 1.00; AIM.z = H.cz + 4.36; CAM.fov = 38; break;
       case 'wait': CAM.x = H.cx + 1.12; CAM.y = G + 1.10; CAM.z = H.cz + 5.72 - drift * .12; AIM.x = H.cx - .02; AIM.y = G + 1.06; AIM.z = H.cz + 4.62; CAM.fov = 34; break;
       case 'path': CAM.x = H.cx - 1.05 * dir; CAM.y = G + 1.16; CAM.z = H.cz + 7.9; AIM.x = H.cx + .02; AIM.y = G + .92; AIM.z = H.cz + 4.6; CAM.fov = 36; break;
@@ -193,14 +198,19 @@ HH.doorsWalk16 = (() => {
   const WARM = [1, .56, .24], FIRE = { x: 0, y: 0, z: 0 };
   /* Ralena at the fire with her bread, Ivo cross-legged beside it, Asha with something to put down, humming. They stay out of the village's own streets the whole way */
   const KIN = [['Mira Vale', .10, -.78, PI, 'kneel'], ['Ivo Reed', 1.05, -.05, PI * .56, 'supper16'], ['Asha Wren', -1.0, -.10, -PI * .5, 'watch'], ['Dara Wren', 1.2, -1.35, PI * .85, 'watch']];
+  /* it is supper time: nobody is out. Looked through once a second */
+  const OUT = []; let outT = -9;
+  function indoors() { if (R.t - outT > 1 || R.t < outT) { outT = R.t; let n = 0; for (const e of ents) if (e.type === 'villager' || e.type === 'reeve') OUT[n++] = e; OUT.length = n; } for (let i = 0; i < OUT.length; i++) C117.hid.push(OUT[i]); }
   function family() {
-    const d = near(home.cx, home.cz), t = R.t; if (d > 30 || R.view === 'slit') { for (const k of KIN) { const e = c117Dna(k[0]).e; if (e) C117.hid.push(e); } return; }
+    indoors();
+    const d = near(home.cx, home.cz), t = R.t; if (d > 30 || R.view === 'slit') return;
     const fl = S.reduce ? 1 : 1 + .06 * sin(t * 9.1) + .04 * sin(t * 23.7); if (typeof ROOM16 !== 'undefined') ROOM16.mine = performance.now();
     for (let i = 0; i < KIN.length; i++) { const k = KIN[i]; let x = FIRE.x + k[1], z = FIRE.z + k[2], a = k[3]; if (i === 2) { const u = sin(t * .37), m = sm(-.6, .6, u); x += m * .5 - .1; z -= m * .45; a += (m - .5) * 1.2; } c117Cast(k[0], x, FIRE.y, z, a, k[4], { k: 0, talk: i === 1 && cur === L.ivo || i === 0 && cur === L.ralena, look: .16 * sin(t * .5 + i * 2) }); }
-    c117Light(FIRE.x, FIRE.y + .42, FIRE.z, 4.6, WARM, 1.5 * fl, true); c117Light(home.cx, home.y + 1.95, home.cz + 5.05, 5.2, WARM, .95 * fl * (1 - .12 * max(0, sin(t * .37 + .4))), true);
+    c117Light(FIRE.x, FIRE.y + .42, FIRE.z, 4.6, WARM, .85 * fl, true); c117Light(home.cx, home.y + 1.95, home.cz + 5.05, 5.2, WARM, .95 * fl * (1 - .12 * max(0, sin(t * .37 + .4))), true);
   }
   function cast(h) {
     const c = C117.cast; let me = null; for (let i = c.length - 1; i >= 0; i--) if (c[i].who === 'Lisuna') { me = c[i]; break; } if (!me) return; B.uid = me.dna.uid; if (HH.reach16) HH.reach16.watch(me.dna);
+    if (R.state === 'DOOR' || R.state === 'SLIT') c117Light(H.cx + 1.3, H.y + 3.1, H.cz + 6.6, 4.6, COLD, .62, false);   /* the blue of the evening in the shade before her door */
     if (B.near > .001) me.z -= B.near; if (cur && cur.who === her) me.talk = curT < cur.end; family(); const wants = HH.shots16 ? HH.shots16.wanted() : true; if (R.view && (R.view === 'slit' || wants && !R.skipped) && lens(h)) me.eyes16 = false; if (B.near > .1 && me.eyes16) return; hands(me);
   }
 
@@ -223,16 +233,20 @@ HH.doorsWalk16 = (() => {
     state('PATH'); fetchAll('walk', 1, 2, 3, 4, 10, 13); play(L.walk, .8); while (walked < STEP * 6) yield;
     yield* line(1); yield* rest(.55); SUN.z = P.z; gaze = SUN; B.sec = .6; yield* rest(.35); yield* line(2); lookOff();
   }
+  /* a line said on the way past a house, and the house's own picture for as long as she is before its door */
+  function* passing(h, name, i) {
+    const q = cur; for (let t = 0, had = false; cur === q || R.view; t += DT) { const x = abs(P.x - h.cx); if (!R.view && !had && t < 4 && x < 2.4 && AWAY(i) < 3 && IN.push > .3) { had = true; view(name); } else if (R.view && (x > 2.6 || viewT > 5 || SIDE.reach > 0 || IN.x * IN.x > .4)) view(''); yield; }
+  }
   function* ruin() {
-    while (R.at < I[0] - 4) yield; state('RUIN'); fetchAll(5, 'listen', 6, 7, 8, 11, 12); while (R.at < I[0] - 3) yield; lookAt(D.H[0].cx, D.H[0].cz, -.02); say(3); { const q = cur; for (let t = 0; cur === q || R.view; t += DT) { const x = P.x - D.H[0].cx, d = AWAY(I[0]); if (!R.view && t < 3 && abs(x) < 2.3 && abs(x) > .6 && d < 3) view('ruin'); else if (R.view && (abs(x) > 2.6 || viewT > 5)) { view(''); t = 9; } yield; } } yield* rest(.2); lookOff();
+    while (R.at < I[0] - 4) yield; state('RUIN'); fetchAll(5, 'listen', 6, 7, 8, 11, 12); while (R.at < I[0] - 3) yield; lookAt(D.H[0].cx, D.H[0].cz, -.02); say(3); yield* passing(D.H[0], 'ruin', I[0]); yield* rest(.2); lookOff();
   }
   function* tied() {
-    while (R.at < I[1] - 6) yield; state('TIED'); AIR[1].to = AIR[2].to = 0; while (R.at < I[1] - 3) yield; lookAt(D.H[1].cx, D.H[1].cz, -.02); yield* line(4); lookOff(); while (R.at < I[1] + 3) yield; AIR[1].to = .7;
+    while (R.at < I[1] - 6) yield; state('TIED'); AIR[1].to = AIR[2].to = 0; while (R.at < I[1] - 3) yield; lookAt(D.H[1].cx, D.H[1].cz, -.02); say(4); yield* passing(D.H[1], 'tied', I[1]); lookOff(); while (R.at < I[1] + 3) yield; AIR[1].to = .7;
     while (R.at < I[2] - 1.5) yield;
   }
   /* she isn't asked: her feet go up to it. The player may walk her away again, and then she turns round */
   const LEFT = { v: false };
-  function* come() { still(false); lookAt(H.cx, H.cz + 4.4, -.04); const p = []; if (P.z > H.cz + 6.6 || abs(P.x - H.cx) > .5) p.push(H.cx - .02, H.cz + 7.1); p.push(T.x, T.z); yield* go(p, 1.25, .10); still(true); lookOff(.4); for (let t = 0; t < .7 && abs(wrap(P.yaw)) > .02; t += DT) { turn(0, DT, 2.4); yield; } }
+  function* come() { still(false); lookAt(H.cx, H.cz + 4.4, -.04); const p = []; if (P.z > H.cz + 6.6 || abs(P.x - H.cx) > .5) p.push(H.cx - .02, H.cz + 7.1); p.push(T.x, T.z); yield* go(p, 1.25, .10); still(true); lookOff(.4); for (let t = 0; t < .7; t += DT) { turn(0, DT, 2.4); const f = min(1, DT * 7); P.x += (T.x - P.x) * f; P.z += (T.z - P.z) * f; yield; } }   /* the last hand's breadth, so that her knuckles can reach */
   const leaves = () => IN.off > .32;
   function* knocks() {   /* true: she has knocked twice */
     K.n = 0; K.ask = false; HAND.mode = 'knock'; HAND.x = H.cx + D.DENTS.x; HAND.y = H.y + 1.01 + D.DENTS.y[2]; HAND.z = H.cz + 4.36 + .022; HAND.hit = 9; HAND.to = 1; HAND.fTo = 1; HAND.shape = 'fist'; view('door'); prompt(true); IN.off = 0; let queued = 0;
@@ -248,12 +262,15 @@ HH.doorsWalk16 = (() => {
     const t0 = R.t; LEFT.v = false; IN.off = 0; let ok = yield* pause(.55); if (ok) { ok = yield* told(5, .35); if (!K.want) { HAND.to = 0; HAND.fTo = 0; } }
     if (ok) { hold = .5; play(L.listen); B.nodTo = .02; lookAt(H.cx + .25, H.cz + 4, .02, .8); ok = yield* pause(3.6); hold = 1; lookOff(); }
     if (ok) ok = yield* told(6, 1.9);
-    if (ok) { view('wait'); B.leanTo = .34; B.nearTo = .10; HAND.mode = 'flat'; HAND.x = H.cx + .17; HAND.y = H.y + 1.01 + 1.02; HAND.to = 1; HAND.fTo = 1; HAND.shape = 'open'; ok = yield* pause(1.3); if (ok) ok = yield* told(7, .5); }
+    if (ok) { view('wait'); B.leanTo = .46; B.nodTo = -.10; B.nearTo = max(0, P.z - H.cz - 4.36 - .33); HAND.mode = 'flat'; HAND.x = H.cx + .10; HAND.y = H.y + 1.01 + 1.12; HAND.to = 1; HAND.fTo = 1; HAND.shape = 'open'; ok = yield* pause(1.3); if (ok) ok = yield* told(7, .5); }
     hold = 1; B.leanTo = 0; B.nearTo = 0; HAND.to = 0; HAND.fTo = 0; mem.stayed = +(R.t - t0).toFixed(1); const go2 = way[min(N - 1, I[2] + 7)]; fetchAll('ivo', 'ralena', 'ivoLaugh', 'ashaLaugh', 'laugh', 9, 'hum');
     if (ok) { view('path'); lookAt(go2.x, go2.z, -.06, .8); yield* rest(1.0); yield* line(8); } else { view(''); still(false); lookAt(H.cx, H.cz + 4, 0, .5); yield* rest(.25); yield* line(8); }   /* always said: over her shoulder, if it has to be */
-    still(false); lookOff(); if (ok) view(''); IN.off = 0; for (let t = 0; near(T.x, T.z) < 1.0; t += DT) { if (IN.knock && !mem.third) { mem.third = true; yield* line(12); } yield; } while (cur) yield;
-    /* from inside: her back, going away, and then the path with nobody on it */
-    state('SLIT'); view('slit'); const p = near(H.cx, H.cz + 7.2) > 1.5 && P.z > H.cz + 6.4 ? [] : [H.cx, H.cz + 7.2]; for (let i = max(I[2] + 2, R.at + 2); i < min(N - 2, I[2] + 14); i += 2) p.push(way[i].x, way[i].z); const it = go(p, 1.35, .4); for (let t = 0; t < 3.3; t += DT) { if (!it.next().done) { /* she walks */ } yield; } leading = false; cap = CAP; view('');
+    lookOff(); while (ok && IN.push < .3) { third(); if (K.want) { K.want = false; view('door'); yield* rest(.5); HAND.to = 0; yield* line(12); } yield; }   /* she stays as long as the player lets her. Any push, and she goes */
+    still(false);
+    /* she turns away. From inside: her back, going, and then the path with nobody on it */
+    if (ok) { view('path'); yield* go([H.cx + .02, H.cz + 5.55], 1.1, .16); }
+    state('SLIT'); view('slit'); const p = P.z > H.cz + 6.6 ? [] : [H.cx, H.cz + 7.2]; for (let i = max(I[2] + 2, R.at + 2); i < min(N - 2, I[2] + 14); i += 2) p.push(way[i].x, way[i].z);
+    { const it = go(p, 1.4, .4); let gone = 0; for (let t = 0; t < 5.5 && gone < 1.5; t += DT) { it.next(); if (t > 1 && (abs(P.x - H.cx) > .9 || P.z > H.cz + 9.5)) gone += DT; yield; } } leading = false; cap = CAP; view('');
   }
   let hum = null;
   function* homeBeats() {
@@ -270,6 +287,7 @@ HH.doorsWalk16 = (() => {
   function* title(skipped) {
     state('TITLE'); prompt(false); view(R.view === 'edge' ? 'edge' : ''); still(true); leading = false; mem.done = true; if (mem.gap == null) mem.gap = .34; black.want = 1; if (skipped) { black.sec = .5; for (const v of VOX) if (v.q) stop(v, .4); }
     while (black.a < 1) yield;
+    try { island.checkpoint({ story: { ...story } }); } catch (e) { R.err = 'save ' + (e && e.message); }   /* in the black, where nobody can see it take its time */
     /* the end of the song: if she is still in the lines before it, it goes on to the third at her next breath */
     if (!skipped) { if (!hum || !hum.q) { hum = play(L.hum, .8); hum.t = LINE3; } else if (hum.t < LINE3 - 2.2) { const cutAt = [2.0, 4.15, 6.2, 7.87, 8.9, 10.9, 12.0, 14.0, 15.65].find(b => b > hum.t) || hum.t; while (hum.q === L.hum && hum.t < cutAt) yield; stop(hum, .25); hum = play(L.hum, .8); hum.t = LINE3 - .35; } while (hum.q === L.hum && hum.t < L.hum.end) yield; yield* rest(2.4); }
     U.title.className = 'on'; yield* rest(5); U.title.className = ''; yield* rest(1.4); R.over = true;
@@ -305,7 +323,8 @@ HH.doorsWalk16 = (() => {
     try {
       input(dt, b, held, ax); place(); if (R.state !== 'TITLE') aside(dt); if (beats.next().done) R.over = true; speech(dt); hits(); body(dt); voices(dt); air(dt); dark(dt);
       if (R.state === 'DOOR' && SIDE.armed === false || abs(P.z - D.H[1].cz - 4.36) > 1.6) SIDE.armed = true;
-      const own = !leading && R.view && !tr.freeze; if (own) along(dt); tr.lead = leading || own ? LEAD : null; tr.cap = cap; if (!leading && tr.freeze) tr.cap = .01;
+      if (anew && !R.view && !leading && HH.shots16.live) { anew = false; HH.shots16.anew(); }
+      const own = !leading && !tr.freeze && keeps(); if (own) along(dt); tr.lead = leading || own ? LEAD : null; tr.cap = cap; if (!leading && tr.freeze) tr.cap = .01;
     } catch (e) { R.err = String(e && e.stack || e).slice(0, 500); mem.done = true; R.over = true; black.want = 1; black.a = 1; U.black.style.opacity = 1; }
     if (R.over) { close(); return true; }
   }
@@ -314,13 +333,14 @@ HH.doorsWalk16 = (() => {
   R.start = (isl, root, st, from, after) => {
     const Q = HH.herShore16.path; island = isl; story = st; done = after; mem = st.doors16 = st.doors16 && typeof st.doors16 === 'object' ? st.doors16 : {}; const n = Q.length / 2, idx = (x, z) => { let b = 1e9, k = 0; for (let i = 0; i < n; i++) { const d = (Q[i * 2] - x) ** 2 + (Q[i * 2 + 1] - z) ** 2; if (d < b) { b = d; k = i; } } return k; };
     const J = D.H.map(h => idx(h.cx, h.fz)); let i0 = from ? idx(from.x, from.z) : max(0, J[0] - 18); if (i0 > J[0] - 8) i0 = max(0, J[0] - 8); if (R.from) { from = null; i0 = R.from < 4 ? J[R.from - 1] - 5 : n - 30; } way = []; for (let i = i0; i < n; i++) way.push({ x: Q[i * 2], z: Q[i * 2 + 1], y: c117Gy(Q[i * 2], Q[i * 2 + 1]) }); if (from) way[0] = { x: from.x, y: from.y, z: from.z }; N = way.length; I = J.map(k => k - i0);
-    const h = home = { ...VALE63.structures[2] }; home.cx = h.x + 4.5; home.cz = h.z + 4.5; let f = null; for (const p of props) if (p.tid === 'hearth' && hypot(p.cx - home.cx, p.cz - home.cz) < 4) f = p; FIRE.x = f ? f.cx : home.cx; FIRE.z = f ? f.cz : home.cz; FIRE.y = home.y + 1.01; DOORWAY.x = home.cx; DOORWAY.y = home.y + 2; DOORWAY.z = home.cz + 4.4; H = D.H[2]; T.x = H.cx - .08; T.z = H.cz + 4.85;
+    const h = home = { ...VALE63.structures[2] }; home.cx = h.x + 4.5; home.cz = h.z + 4.5; let f = null; for (const p of props) if (p.tid === 'hearth' && hypot(p.cx - home.cx, p.cz - home.cz) < 4) f = p; FIRE.x = f ? f.cx : home.cx; FIRE.z = f ? f.cz : home.cz; FIRE.y = home.y + 1.01; DOORWAY.x = home.cx; DOORWAY.y = home.y + 2; DOORWAY.z = home.cz + 4.4; H = D.H[2]; T.x = H.cx - .08; T.z = H.cz + 4.80;
     for (const p of props) if (p.sw119 !== undefined || p.open105 !== undefined || /door/.test(p.tid)) if (hypot(p.cx - home.cx, p.cz - home.cz - 3.8) < 1.6) { p.open105 = true; p.sw119 = 1; }   /* the door stands open: that is what the light comes out of */
     R.live = true; R.over = R.skipped = false; R.err = null; R.t = 0; R.at = 0; R.view = ''; R.state = ''; R.said.length = R.heard.length = R.knocks.length = R.late.length = R.log.length = 0; far = walked = 0; lx = P.x; lz = P.z; leading = false; cap = CAP; hold = 1; black.a = black.want = 0; black.v = ''; hum = null; cur = null; gaze = null; for (const k in B) if (typeof B[k] === 'number') B[k] = 0; B.sec = .5; HAND.k = HAND.to = HAND.f = HAND.fTo = 0; HAND.hit = HAND.stopT = 9; SIDE.still = SIDE.reach = SIDE.n = SIDE.look = 0; SIDE.said = SIDE.no = false; SIDE.armed = true; SIDE.back = null; K.want = K.ask = false; IN.y4 = IN.seenSkip = IN.off = 0; IN.p = -1; IN.touch = HH.walkHome16 && matchMedia('(pointer:coarse)').matches && !PAD.on;
     ui(root); beats = beatsOf(); const E = way[N - 1];
     isl.travelTo('doors16', E, { from: { ...way[0], yaw: from && from.yaw }, route: way, free: true, quiet: true, thumb: true, noPin: true, noJump: true, tod: .572, reach: .01, hold: () => true, tick, cast }, () => { const b = U.black; done(); setTimeout(() => { b.style.transition = 'opacity 1.4s ease'; b.style.opacity = 0; setTimeout(() => b.remove(), 1600); }, 260); });
     lx = P.x; lz = P.z; if (from && from.yaw != null) P.yaw = from.yaw; return true;
   };
+  R.hand = HAND; R.body = B; R.cam = CAM;   /* for the lab */
   R.trace = () => ({ live: R.live, state: R.state, t: +R.t.toFixed(2), at: R.at, N, I, left: left(), far: +far.toFixed(2), view: R.view, cur: cur && cur.n, said: R.said.slice(), knocks: R.knocks.slice(), late: R.late.slice(), log: R.log.slice(), mem: mem && { ...mem }, err: R.err, cap: +cap.toFixed(2), leading, playing: VOX.filter(v => v.q).map(v => [v.q.n, +v.t.toFixed(1), !!v.src]), black: +black.a.toFixed(2) });
   return R;
 })();

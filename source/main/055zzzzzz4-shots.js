@@ -644,6 +644,8 @@ HH.shots16 = (() => {
     try { if (o && o.chase16 && !o.eyes16 && M.live && !o._an119 && pk119Pose(A, D, dn, o)) { o._an119 = true; o.ol119 = 1; } } catch (e) { M.err = 'pose ' + e.message; }
   }, { id: 'poseBones:pose@shots16', owner: 'lead', order: 1192 });
   function trace() { return { on: wanted(), live: M.live, eyes: M.eyes, err: M.err, leg: RT.leg, len: +RT.len.toFixed(1), s: +W.s.toFixed(1), off: +W.off.toFixed(2), kind: NAME[CUR.kind], side: CUR.side, cue: D.cue, t: +D.t.toFixed(2), next: NXT.ok ? NAME[NXT.kind] : '', tried: D.n, seen: D.seen, k: +Z[BOOM].toFixed(2), orb: Math.round(Z[ORB] / RAD), tight: +D.tight.toFixed(2), mix: +MIX.k.toFixed(2), nCuts: M.nCuts, nMoves: M.nMoves, clutter: G.n, x: SHOT.x, y: SHOT.y, z: SHOT.z, yaw: SHOT.yaw, pitch: SHOT.pitch, fov: SHOT.fov, ms: M.frames ? +(M.ms / M.frames).toFixed(3) : 0, msMax: +M.msMax.toFixed(2), tests: M.tests, frames: M.frames, cuts: M.cuts }; }
-  return { M, steer, stage, rest, shows, trace, PLANS, RIG, SHOT, lab: { MOON, offer, sample, judge, TRY, STEPS, stride, lay, GROUP, survey, RT, W, D, CUR, NXT, G, Z, TRK, RAY, RS, FAN, boom, room, cover, hill, sees, standRoom, backdrop, lerpAt, pathYaw, holds, bake }, get live() { return on(); }, wanted, flip, moon };
+  /* after a picture of a scene's own: a stick still held forward means along the way again, as this lens sees it (what it meant before the cut was the scene's, 055zzzzzzzq) */
+  function anew() { stick.on = stick.kept = false; }
+  return { M, steer, stage, rest, anew, shows, trace, PLANS, RIG, SHOT, lab: { MOON, offer, sample, judge, TRY, STEPS, stride, lay, GROUP, survey, RT, W, D, CUR, NXT, G, Z, TRK, RAY, RS, FAN, boom, room, cover, hill, sees, standRoom, backdrop, lerpAt, pathYaw, holds, bake }, get live() { return on(); }, wanted, flip, moon };
 })();
 /* ===================== [SHOTS 16] END ===================== */
