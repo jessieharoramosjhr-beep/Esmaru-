@@ -114,7 +114,8 @@ function moveBody(e,dx,dy,dz,hw,h){
   }
   // Sprint and acceleration apply a second horizontal correction. Recheck
   // support at the new feet so this move cannot erase a valid next-frame jump.
-  if(!dy&&wasGround&&!e.flying&&!e.inWater){
+  // So can a step of almost no time (29 Dec): what is left over of a picture moves the body down less than the skin it stands on.
+  if((!dy||dy<0&&dy>-WALK111.skin&&!e.onGround)&&wasGround&&!e.flying&&!e.inWater){
     e.onGround=bodyBlocked111(e.x,e.y-.01,e.z,hw,.01,terrain);
   }
 }
