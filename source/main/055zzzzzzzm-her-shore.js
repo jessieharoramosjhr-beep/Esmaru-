@@ -76,7 +76,7 @@ HH.herShore16 = (() => {
   { const was = scatterDraw82; scatterDraw82 = function () { const r = was.apply(this, arguments); if (bush.length && R.at && !IN.on && Math.abs(camEx - R.at.x + 26) < 96 && Math.abs(camEz - R.at.z + 26) < 96) for (let i = 0; i < bush.length; i++) { const b = bush[i]; if (frusSphere(b.x, b.y + b.h * .5, b.z, b.h * .7 + .4)) ibAdd(b.m, b.x, b.y, b.z, b.w, b.s, b.s, b.s, 1, 1, 1, 1, 0, 1, 0); } return r; }; }
   /* nothing tall grows wild on the sand, by the rock or on the headland */
   /* nor in the way home, where people walk every day: as wide as the plant is and half a step more */
-  const WIDE = { cardon: 1.5, tabaiba: 1.35, sabina: 1.5, palm: .7, bracken: .7, rush: .6 }, inWay = (x, z, wide) => !!R.path && close(x, z) < wide + .75;
+  const WIDE = { cardon: 1.5, tabaiba: 1.35, sabina: 1.5, palm: .7, bracken: .7, rush: .6 }, inWay = (x, z, wide) => !!R.path && close(x, z) < wide + .75 || !!HH.fourDoors16 && HH.fourDoors16.yard(x, z, wide * .5);
   { let seen = null, path = null; const was = floraPlan119; floraPlan119 = function () { const p = was.apply(this, arguments); if ((p !== seen || path !== R.path) && R.at && mine()) { seen = p; path = R.path; for (let i = p.length - 1; i >= 0; i--) { const f = p[i]; if (inWay(f.x, f.z, (WIDE[f.kind] || .5) * (f.s || 1))) { p[i] = p[p.length - 1]; p.pop(); continue; } if (!bare(f.x, f.z)) continue; if (f.kind === 'orchil' || (f.kind === 'tabaiba' && f.y > SEA + 3)) continue; p[i] = p[p.length - 1]; p.pop(); } plant(); } return p; }; }
   /* loose stones, broom and fern: kicked aside or trodden out long ago; the black sand right by her rock is clean */
   { let seen = null, path = null; const was = scatterBuild82; scatterBuild82 = function () { const r = was.apply(this, arguments); if ((seen !== SC82.key || path !== R.path) && R.path && R.at && mine()) { seen = SC82.key; path = R.path; const keep = q => { const w = q.k === 'rock' ? .5 * q.s : q.k === 'shrub' || q.k === 'broom' ? .6 * q.s : -.3; /* grass and flowers are trodden out where the feet come down */ return !(inWay(q.x, q.z, w) || q.k === 'rock' && Math.hypot(q.x - R.at.x, q.z - R.at.z) < 15 && look(q.x, q.z, q.gy) === 1); }; SC82.items = SC82.items.filter(keep); for (const g of SC82.grid.values()) g.items = g.items.filter(keep); } return r; }; }
@@ -94,8 +94,12 @@ HH.herShore16 = (() => {
   const SAND = [-.6, 1.9, 2.6, 2.6, 4.6, 4.4, 4.4, 7.2, 2.2, 10.4, .6, 11.8];
   const door = () => { const h = VALE63.made && VALE63.structures[2]; return h && !h.removed ? { x: h.x + MID81, z: h.z + MID81 + 7, y: h.y + 1 } : null; };
   const foot = (x, z) => { x = Math.floor(x); z = Math.floor(z); const h = groundY(x, z); return standOK(x, h + 1, z) ? h : -99; };
+  /* room for a whole body, not only for feet: shoulders past a trunk, a wall or a kerb. (29 Dec: the way ran so close by the old dragon tree at her door that she stopped at its trunk.) A tree is only measured once it has
+     been drawn, so it is given a trunk here */
+  const TRUNK = { dragonold: 1.75, drago: 1.0 }; let stems = null;
+  function fits(x, z) { for (const t of stems || treeCanopies) { const r = (TRUNK[t.sp] || .62) + .42, a = t.x - x, b = t.z - z; if (a * a + b * b < r * r) return false; } const y = terrainSupport111(x, z, .34); if (y == null) return false; if (!bodyBlocked111(x, y + .004, z, .34, 1.45, true)) return true; const k = Math.floor(y) + 1; return k - y <= WALK111.kerb && !bodyBlocked111(x, k + .004, z, .34, 1.45, true); }
   /* corners are walked round, never cut through a wall, a trunk or over an edge */
-  function open(ax, az, bx, bz) { const n = Math.ceil(Math.hypot(bx - ax, bz - az) * 4) || 1; let last = -1; for (let k = 0; k <= n; k++) { const h = foot(ax + (bx - ax) * k / n, az + (bz - az) * k / n); if (h < 0 || last > 0 && Math.abs(h - last) > 1) return false; last = h; } return true; }
+  function open(ax, az, bx, bz) { const n = Math.ceil(Math.hypot(bx - ax, bz - az) * 4) || 1; let last = -1; for (let k = 0; k <= n; k++) { const h = foot(ax + (bx - ax) * k / n, az + (bz - az) * k / n); if (h < 0 || last > 0 && Math.abs(h - last) > 1) return false; last = h; } return fits(bx, bz) && fits((ax + bx) / 2, (az + bz) / 2); }
   const slope = (ax, az, bx, bz) => { const a = terrainPoint111(ax, az), b = terrainPoint111(bx, bz); return a == null || b == null ? 0 : Math.abs(a - b) / Math.max(.3, Math.hypot(ax - bx, az - bz)); };
   function smooth(P, turns, sure) {
     for (let k = 0; k < turns; k++) for (let i = 2; i < P.length - 2; i += 2) {
@@ -114,7 +118,7 @@ HH.herShore16 = (() => {
   const effort = g => { g = Math.abs(g); const q = g * g; return 1 + 20.8 * q - 23.5 * q * Math.min(q, .3) + (g > .3 ? 26 * (g - .3) : 0) + (g > .5 ? 60 * (g - .5) : 0); };
   function worn(ax, az, bx, bz, head) {
     const N = SX * SZ, F = new Int16Array(N).fill(-1), Y = new Float32Array(N), G = new Float32Array(N * 16).fill(1e9), from = new Int32Array(N * 16).fill(-1), heap = [], cost = [];
-    const at = i => { let f = F[i]; if (f === -1) { const x = i % SX, z = (i - x) / SX, h = foot(x, z); f = h >= SEA ? h : -2; F[i] = f; if (f > 0) { const y = terrainPoint111(x + .5, z + .5); Y[i] = y == null ? h + 1 : y; } } return f; };
+    const at = i => { let f = F[i]; if (f === -1) { const x = i % SX, z = (i - x) / SX, h = foot(x, z); f = h >= SEA && fits(x + .5, z + .5) ? h : -2; F[i] = f; if (f > 0) { const y = terrainPoint111(x + .5, z + .5); Y[i] = y == null ? h + 1 : y; } } return f; };
     const S = new Uint8Array(N), side = (j, x, z) => (S[j] || (S[j] = tight(x, z) ? 2 : 1)) === 2;
     const push = (k, c) => { let i = heap.length; heap.push(k); cost.push(c); while (i) { const p = (i - 1) >> 1; if (cost[p] <= c) break; heap[i] = heap[p]; cost[i] = cost[p]; i = p; } heap[i] = k; cost[i] = c; };
     const pop = () => { const k = heap[0], l = heap.pop(), c = cost.pop(), n = heap.length; if (n) { let i = 0; for (;;) { let a = i * 2 + 1; if (a >= n) break; if (a + 1 < n && cost[a + 1] < cost[a]) a++; if (cost[a] >= c) break; heap[i] = heap[a]; cost[i] = cost[a]; i = a; } heap[i] = l; cost[i] = c; } return k; };
@@ -134,7 +138,10 @@ HH.herShore16 = (() => {
   function way() {
     if (R.path || !R.at || !mine() || R.lost === worldSeed()) return; const D = door(); if (!D) return; const t0 = performance.now(), c = R.at; let P = [];
     for (let i = 0; i < SAND.length; i += 2) P.push(c.x - SAND[i], c.z - SAND[i + 1]); const n = P.length; P = even(smooth(even(P, .8), 6), 1);
-    const ax = Math.floor(P[P.length - 2]), az = Math.floor(P[P.length - 1]), l = P.length, Q = worn(ax, az, D.x, D.z, (Math.round(Math.atan2(P[l - 1] - P[l - 7], P[l - 2] - P[l - 8]) / Math.PI * 8) + 16) % 16); if (!Q) { R.lost = worldSeed(); R.err = 'no way home'; return; }
+    const l = P.length, sx = Math.floor(P[l - 2]), sz = Math.floor(P[l - 1]), facing = (x, z) => (Math.round(Math.atan2(z, x) / Math.PI * 8) + 16) % 16, first = facing(P[l - 2] - P[l - 8], P[l - 1] - P[l - 7]);
+    const by = stops => { let x = sx, z = sz, h = first, A = []; for (const [X, Z] of stops) { const q = worn(x, z, X, Z, h); if (!q) return null; const n = q.length; if (n > 5) h = facing(q[n - 2] - q[n - 6], q[n - 1] - q[n - 5]); A = A.concat(A.length ? q.slice(2) : q); x = Math.floor(q[n - 2]); z = Math.floor(q[n - 1]); } return A; };
+    /* the three houses beside it (055zzzzzzzp) are found along the plain way; then the way goes by their doors */
+    let Q = by([[D.x, D.z]]); if (Q) { const doors = HH.fourDoors16 && HH.fourDoors16.raise(even(P.concat(Q), 1), Math.round(l / 2)); if (doors) Q = by(doors.concat([[D.x, D.z]])); } if (!Q) { R.lost = worldSeed(); R.err = 'no way home'; return; }
     const L = P.concat(Q, [D.x + .5, D.z + .5]);
     R.path = even(smooth(L, 10, true), 1).map(v => Math.round(v * 20) / 20); R.pathMs = Math.round(performance.now() - t0); R.trod = -1; if (WORN()) WORN().rebuild(); for (let i = 0; i < R.path.length; i += 6) { const k = (Math.floor(R.path[i]) >> 4) + (Math.floor(R.path[i + 1]) >> 4) * NCX; if (chunks[k] && chunks[k].built) dirtyChunks.add(k); }   /* pieces of ground already made lose the stones in the way */
   }
