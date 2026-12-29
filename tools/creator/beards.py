@@ -17,10 +17,17 @@ AREA = dict(x=[0, .012, .022, .030, .040, .050, .058, .063, .069, .075], y=[1.46
 CHIN = dict(AREA, x=[0, .012, .022, .027, .0315, .036, .075], y=[1.4630, 1.4622, 1.4598, 1.4560, 1.4440, 1.3900, 1.3900], soft=(.0030, .0060), low=1.400, long=.0135)
 LIP = dict(AREA, x=[0, .012, .022, .029, .034, .037, .075], y=[1.4630, 1.4622, 1.4598, 1.4540, 1.4440, 1.3900, 1.3900], soft=(.0030, .0040), low=1.4360, long=.0095)
 BEARDS = [('stubble', 'a few days', dict(area=AREA, paint=(.0016, 17000, .55))), ('short', 'short', dict(area=AREA, paint=(.0052, 15000, .62), hairs=2600)), ('full', 'full', dict(under=1., full=1.)), ('long', 'long', dict(under=1., full=1.75)),
-          ('chin', 'chin and lip', dict(area=CHIN, paint=(.0058, 7500, .62), hairs=1500)), ('lip', 'over the lip', dict(area=LIP, paint=(.0050, 3600, .60), hairs=900))]
+          ('chin', 'chin and lip', dict(area=CHIN, paint=(.0058, 7500, .62), hairs=1500)), ('lip', 'over the lip', dict(area=LIP, paint=(.0050, 3600, .60), hairs=900)),
+          ('uncut', 'never trimmed', dict(of='halen-reed', paint=(.0068, 9000, .60), hairs=1700))]      # Jessie, 29 Dec 2026, of Halen Reed: "Make sure to add his beard style [...] add that to the character customization as something that is interchangeable"
 
 
 class Done(Exception): pass
+
+
+def theirs(wk, who):
+    """a beard that was drawn on somebody's own face (beard_of() and BEARD in their cast file): where each point of the shared head lies on THEIR face, and how close it stands there. So it follows lip, chin and jaw of whoever wears it"""
+    import photofit; g = next(a for a, n, _ in GIVERS if n == who); z = np.load(f'{wk}/{g}.npz', allow_pickle=True); X = z['P'][:NH]; own = photofit.undo((X - z['eyes'][:, :3].mean(0) * [0, 1, 1]) * 1000, z['eyes'], who); I = z['I'][(z['I'] < NH).all(1)]
+    return own, I[(z['part'][:NH][I] == 0).all(1)], z['UV'][:NH], CAST[who].BEARD
 
 
 def paint(lis, wk):
@@ -32,7 +39,8 @@ def paint(lis, wk):
         n = len(a['x']); flat = lambda v: (lambda q: (q.__setitem__(a['m'], v), q)[1])(np.zeros((a['S'], a['S']), 'f4')); ragged = K.noise3(a['P'], .005, 33) * .0030 + K.noise3(a['P'], .0018, 34) * .0016; skin_ = (1 - K.S(.02, .30, a['lip'])) * a['sk']
         for i, _, how in BEARDS:
             M = type('M', (), {})(); M.a, M.c, M.H, M.R, M.ink = a, np.zeros((n, 3)), np.zeros(n), np.zeros(n), None
-            if 'area' in how: long, count, shade = how['paint']; d = potter.thick(a['x'], a['y'] + ragged, a['z'], how['area']) * skin_; potter.short_hairs(M, K, d, long, count, (.007, .005, .004), shade); k = 1 - (1 - (M.H / .05).clip(0, 1)) * np.exp(-.26 * d * shade); light = 1 - .22 * d
+            if 'of' in how: own, I, UV, b = theirs(wk, how['of']); q, m_ = raster(UV, I, a['S'], a['S'], own); near = m_[a['m']]
+            if 'paint' in how: long, count, shade = how['paint']; d = (potter.thick(a['x'], a['y'] + ragged, a['z'], how['area']) if 'area' in how else np.where(near, b['at'](*q[a['m']].astype(float).T), 0).clip(0, 1) * (1 + 60 * ragged).clip(.4, 1.4)) * skin_; potter.short_hairs(M, K, d, long, count, (.007, .005, .004), shade); k = 1 - (1 - (M.H / .05).clip(0, 1)) * np.exp(-.26 * d * shade); light = 1 - .22 * d
             else: painter.undercoat(M, .97, (.007, .005, .004)); k = M.ink; light = 1 - .45 * painter.beard_mask(a)
             out[i] = np.stack([grow(flat(k), a['m']), 1 - grow(flat(1 - light), a['m'])], 2)
         raise Done
@@ -51,6 +59,10 @@ def beard(wk, dumps, tpl, i, how):
     import groom; from importlib.machinery import SourceFileLoader; curly = SourceFileLoader('close_curls', ROOT + '/tools/hair/styles/close-curls.py').load_module(); from scipy.spatial import cKDTree
     slug = 'beard-' + i; d = ready(wk, dumps, tpl, slug); P = groom.Person(d, slug, groom.LINE_M, d); P.groom = {}; still = P.C + np.outer(np.arange(6) * .0004, [0, -1., 0]) + [0, .06, 0]; P.G = [still, still + [0, .001, 0]]
     if 'full' in how: L = how['full']; groom.beard(P, under=360, tufts=int(760 * min(1.25, L)), hairs=int(1500 * min(1.25, L)), length=L, curl=.0014 * L, lam=.015 * L ** .5)
+    elif 'of' in how:
+        own, _, _, b = theirs(wk, how['of']); t = cKDTree(P.face['at'])
+        def close(q): e, k = t.query(q, k=4); w = 1 / (e + 1e-5); w /= w.sum(1, keepdims=True); return b['at'](*(own[k] * w[..., None]).sum(1).T)
+        how = dict(how, area=dict(long=b['long'], lip=b.get('lip', .92), own=close)); curly.short_beard(P, how['area'], hairs=how['hairs'])
     else: curly.short_beard(P, how['area'], hairs=how['hairs'])
     if not P.far.p:      # from afar: a third of the hairs, thicker
         near = P.M, P.loose; P.M, P.loose = P.far, {}; wide = curly.wire; curly.wire = lambda M, x, half, *a, **k: wide(M, x, half * 1.8, *a, **k); curly.short_beard(P, how['area'], hairs=how['hairs'] // 3); P.far, P.farloose = P.M, P.loose; P.M, P.loose = near

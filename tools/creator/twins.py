@@ -47,7 +47,7 @@ def build(tpl, dumps, out, g):
     t0 = time.time(); b = Base(); V = average(b, NOBODY[g]) if g in NOBODY else face(b, g); who = dict((a, n) for a, n, _ in GIVERS).get(g); d = BODY[NOBODY[g]] if g in NOBODY else 'dara-wren' if who == 'lisuna' else who if os.path.exists(f'{dumps}/{who}.json') else BODY[dict((a, q) for a, _, q in GIVERS)[g]]
     make, faces.FACES['@'] = faces.make, dict(sex=.5); faces.make = lambda *_: V
     own = getattr(CAST.get(who), 'face', None) if g in HAND else None          # nose, lids, lips and bones as they were finished by hand: without it a sculpted person gave away the face they had before
-    if own: faces.CAST['@'] = type('Hand', (), dict(face=staticmethod(own)))
+    if own: faces.CAST['@'] = type('Hand', (), dict(face=staticmethod(own))); faces.FACES['@']['size'] = faces.FACES[who].get('size', 1.)      # that hand counts in millimetres: on a head of another size it lands beside the nose
     keep = maker.Body.wrists; state = {}
     def uncut(s): state.update(P0=s.P.copy(), I0=s.I.copy(), W0=s.W.copy(), UV0=s.UV.copy(), F0=s.F.copy(), part0=s.part.copy()); keep(s)
     arms = maker.Body.arms

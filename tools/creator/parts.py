@@ -18,7 +18,8 @@ import sys; sys.dont_write_bytecode = True
 import hashlib, io
 from kit import *
 import masks
-from beards import BEARDS
+from importlib.machinery import SourceFileLoader
+BEARDS = SourceFileLoader('creator_beards', HERE + '/beards.py').load_module().BEARDS      # by its place: tools/people has a beards.py as well
 from brows import SETS
 CAST = cast()
 # the hairstyles anyone can wear: the word of HAIRSET16, the file it lies in, whose head it was grown on
@@ -27,7 +28,8 @@ NAPE = ('square-crop', 'white-crop', 'parted-to-ears', 'tonsure')      # here th
 # Hair that grew on somebody with a beard is grown again without it (tools/hair/people.py <folder> <out> <heads> gil-beard), under the name of the style: anybody may wear it (Jessie, 28 Dec 2026: "Make it so that any gender can wear any hairstyle")
 # 28 Dec 2026, Jessie: "interchangeable is like the facial features, hairstyles, skin colors, eye colors, all that". Everybody's, so also the ship's company's, the islanders' brother-in-law's and the river people's
 STYLES += [('dark-waves', 'mateo', 'mateo'), ('short-waves', 'mateo-short-waves', 'mateo'), ('collar-curls', 'mateo-collar-curls', 'mateo'), ('shoulder-curls', 'mateo-shoulder-curls', 'mateo'), ('tied-curls', 'mateo-tied-curls', 'mateo'), ('shear-crop', 'mateo-shear-crop', 'mateo'), ('shorn', 'mateo-shorn', 'mateo'),
-           ('forward-crop', 'forward-crop', 'gil'), ('folded-tail', 'arkaitz', 'arkaitz'), ('square-crop', 'square-crop', 'battista'), ('white-crop', 'diego', 'diego'), ('parted-to-ears', 'parted-to-ears', 'samuel'), ('tonsure', 'tonsure', 'fray-tomas'), ('low-knot', 'ines', 'ines'), ('braid-rows', 'ndambi', 'ndambi')]
+           ('forward-crop', 'forward-crop', 'gil'), ('folded-tail', 'arkaitz', 'arkaitz'), ('square-crop', 'square-crop', 'battista'), ('white-crop', 'diego', 'diego'), ('parted-to-ears', 'parted-to-ears', 'samuel'), ('tonsure', 'tonsure', 'fray-tomas'), ('low-knot', 'ines', 'ines'), ('braid-rows', 'ndambi', 'ndambi'),
+           ('half-tied', 'half-tied-curls', 'halen-reed')]      # Jessie, 29 Dec 2026: "his hairstyle [...] add that to the character customization as something that is interchangeable"
 # Jessie, 25 Dec 2026, 01:46: "photos of like the eyes, of the different noses, of like the jaw lines, of the face shapes, head shapes, all of that". Until 28 Dec 2026 the rows face shape and head shape
 # also had sixteen that were nobody's, made with the shapes of the free base head. Jessie, 28 Dec 2026: "don't use any of the face models from the make human. Make sure that all the face models are from
 # our models that we made for our characters in the game". So both rows are our people's and nothing else.
