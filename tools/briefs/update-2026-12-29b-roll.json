@@ -1,0 +1,41 @@
+{
+ "label": "E S M A R U   /   29 DECEMBER 2026   •   SHE ROLLS, AND SHE BLEEDS",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Down a slope she rolls",
+   "sections": [
+    [
+     "Jessie, 29 December 2026",
+     "“If she falls downhill like that, realistically, she would start rolling.” “She could also start bleeding. In the area that she got the wound.”"
+    ],
+    [
+     "Rolling",
+     "Miss the button on a real slope and she goes over her shoulder and down, faster where it is steep, slower as it levels out, until the ground, a trunk or a rock stops her. Every turn costs health."
+    ],
+    [
+     "Bleeding",
+     "The wound is where she met the ground: knees and palms, elbow and thigh, shoulder and back, her brow in the worst. Ash skins her, lava and rock cut. It runs, stains her clothes, clots and heals, and people see it."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Down a slope she rolls",
+   "sections": [
+    [
+     "Where",
+     "055zzzzzzzk: tumble, rolling, rollPose, marks. HH.gait16 asks HH.footing16.steer for the way while she rolls. HH.footing16.cfg.wounds = false: no wounds from falls."
+    ],
+    [
+     "Blood",
+     "All of it by HH.wounds16 and HH.bleed16; one new kind of bleeding there, raw, for skin taken off."
+    ],
+    [
+     "Test",
+     "PART=roll node tests/her-gait.cjs."
+    ]
+   ]
+  }
+ }
+}

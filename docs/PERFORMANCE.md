@@ -149,7 +149,7 @@ fires are lit and trees fall all the time: in ninety seconds the island counted 
 **Every piece of ground is right the first time** (`tests/start-and-save.cjs` lays all 400 beside what they would be if they were made now, after the start and after a
 save is read back). Two were not, and that was older than this work: a cliff's rock (`055zzzzzl`) takes in the ground up to nine metres past its own piece, but digging sent back
 only the pieces within one, so between the two halves of a cliff stayed a slit of up to three centimetres. Now a piece whose ground changed asks the pieces round it, and whoever was
-made from other cliffs than there are now is made again (`CRAG16.beside` counts them). The light on the ground is the third (1.14.36): at a piece's edge it asks the
+made from other cliffs than there are now is made again (`CRAG16.beside` counts them). The light on the ground is the third (1.14.47): at a piece's edge it asks the
 ground two metres off, so a corner of the next piece could stay three hundredths too bright. A piece whose edge came out in another light asks the eight round it
 (`HH.ground16.rim`), and only whoever is wrong is made again.
 
@@ -199,12 +199,12 @@ picture at 13 m, seen through the open door.
 - *A fire whose clock ran backwards* (a page that slept) filled with numbers that are none, and a lamp without a number is black light for whatever it reaches. The clock only goes forward now
   (`055zzj`), and a lamp without a number is left out (`031`).
 
-## The island behind its loading picture, and people's bodies in steps (1.14.36)
+## The island behind its loading picture, and people's bodies in steps (1.14.47)
 **The first seconds on the island (`HH.warmIsland16`, `055zzzzzzzi`; `?warm=0`).** **[M]** The loading picture went as soon as the land had its shape, and everything that stands on it was made in the
 first picture of play. It now stays until shaders, ground, clothes, the view all the way round and whoever lives near are there, and until two pictures of play in a row came quickly; at most 16 seconds.
 Her time stands still meanwhile. Chromebook profile, a saved island opened with "Continue", on this computer:
 
-| | 1.14.30 | 1.14.36 |
+| | 1.14.30 | 1.14.47 |
 |---|---|---|
 | Longest picture in the first 5 s | 4,974 ms | 182 ms |
 | 5 to 15 s: the middle picture | 48 ms | 21 ms |
@@ -242,7 +242,7 @@ it is on a phone is not measured. `tests/gl-memory.cjs` asks the chip itself, in
 **The page is asked for its layout only when something on it changed (`055zzzzzzzd` part 4, `035` `hud1184`).** **[M]** 2.9 to 3.1 of 100 milliseconds of the way home went into one question asked in every picture: does the notice lie
 over the small card. `tests/quiet-screen.cjs` 4b: they stand where they stood before, in five cases.
 
-## Trees and plants kept from picture to picture, and two small things (1.14.37)
+## Trees and plants kept from picture to picture, and two small things (1.14.47)
 **Plants in view (`HH.held16`, `055zzzzzzzm`; `?held=0`).** **[M]** Every tree, bush, fern, tuft and flower of the island was asked in every picture whether it stands in it, how far off it is, how old it looks and which mesh that takes:
 2.2 to 3.4 ms of the 15 to 17 ms a picture has on the way home. Now each of the ten functions that put plants into the lists is run with a view a little wider than the picture (ten degrees and a step), and what it finds is kept. In the
 pictures after that only the kept ones are gone through. It looks again after a step, a turn, a quarter of a second, or at once when the season, the quality, a scene or a tree changed.

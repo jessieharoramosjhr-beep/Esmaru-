@@ -34,6 +34,7 @@
 
 - [game/audio/sfx](../../game/audio/sfx)
 - [game/audio/amb](../../game/audio/amb)
+  - Outdoor wind and tree canopy recordings, mix and licensing in [Wind in the open](../ISLAND-WIND.md) and [the ambience manifest](../../game/audio/amb/MANIFEST.json).
 - [game/audio/fauna](../../game/audio/fauna)
 - [tools/audio-sources.json](../../tools/audio-sources.json)
 - [tools/build-sfx.py](../../tools/build-sfx.py)

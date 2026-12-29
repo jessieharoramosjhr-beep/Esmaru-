@@ -5,10 +5,10 @@
   "raw": "raw/ (originals; do not include in the game zip)",
   "format": "MP3 CBR, mono, 32 kHz, 64 or 80 kbps, for iPhone Safari",
   "loudness_target_lufs": -18,
-  "total_bytes": 1555212,
-  "total_mb": 1.555,
+  "total_bytes": 1736336,
+  "total_mb": 1.736,
   "license_note": "Every game-ready file is derived from a BigSoundBank recording whose page states CC0 (public domain / CC0 / WTFPL equivalent), confirmed on https://bigsoundbank.com/licenses.html. Attribution is not required but is included. Files are bundled locally and must not be streamed. No BBC Sound Effects were used.",
-  "processing": "Trimmed to 3\u201316 s. Looping beds use a 0.35\u20131.4 s crossfade of the start onto the end. Converted to mono 32 kHz, high-passed around 40\u201380 Hz, loudness-normalized toward -18 LUFS, encoded with libmp3lame.",
+  "processing": "Trimmed to 3\u201318 s. Except for wind-open (runtime crossfade), looping beds use a 0.35\u20131.4 s crossfade of the start onto the end. Converted to mono 32 kHz, high-passed around 40\u201380 Hz, loudness-normalized toward -18 LUFS, encoded with libmp3lame.",
   "files": [
     {
       "file": "amb/day-insects.mp3",
@@ -400,6 +400,25 @@
       "license": "CC0 1.0 Universal",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "attribution": "\"Archery\" (s0549), \"An arrow on a target\" (s0548), \"Splash, small\" #1/#3/#4 (s1529, s1531, s1532) and \"Canvas bag on floor\" (s0576) by Joseph Sardin, BigSoundBank, CC0 1.0"
+    },
+    {
+      "file": "amb/wind-open.mp3",
+      "use": "exposed ground and coast",
+      "loop": true,
+      "duration": 18.036,
+      "bytes": 181124,
+      "bitrate_kbps": 80,
+      "sample_rate": 32000,
+      "channels": 1,
+      "loudness_lufs": -18.4,
+      "true_peak_dbtp": -3.6,
+      "source_url": "https://bigsoundbank.com/strong-wind-4-s0154.html",
+      "author": "Joseph Sardin",
+      "license": "CC0 1.0 Universal",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Strong wind #4 by Joseph Sardin \u2014 https://bigsoundbank.com/strong-wind-4-s0154.html \u2014 CC0 1.0",
+      "note": "29\u201347 s, 75 Hz high-pass. Crossfade in the soundscape.",
+      "source_file": "https://bigsoundbank.com/UPLOAD/bwf-en/0154.wav"
     }
   ],
   "unused_raw": [

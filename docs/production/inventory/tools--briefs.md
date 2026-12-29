@@ -108,6 +108,17 @@
 | [tools/briefs/update-2026-12-28i-open-world.json](../../../tools/briefs/update-2026-12-28i-open-world.json) | 4693 |
 | [tools/briefs/update-2026-12-28j-one-eye.json](../../../tools/briefs/update-2026-12-28j-one-eye.json) | 4270 |
 | [tools/briefs/update-2026-12-28j-song.json](../../../tools/briefs/update-2026-12-28j-song.json) | 2649 |
+| [tools/briefs/update-2026-12-28j-still-cloth.json](../../../tools/briefs/update-2026-12-28j-still-cloth.json) | 4786 |
 | [tools/briefs/update-2026-12-28k-no-voice.json](../../../tools/briefs/update-2026-12-28k-no-voice.json) | 4413 |
+| [tools/briefs/update-2026-12-28k-one-light.json](../../../tools/briefs/update-2026-12-28k-one-light.json) | 3645 |
 | [tools/briefs/update-2026-12-28l-first-steps.json](../../../tools/briefs/update-2026-12-28l-first-steps.json) | 2532 |
+| [tools/briefs/update-2026-12-28l-held-plants.json](../../../tools/briefs/update-2026-12-28l-held-plants.json) | 2046 |
 | [tools/briefs/update-2026-12-28m-clean-view.json](../../../tools/briefs/update-2026-12-28m-clean-view.json) | 3005 |
+| [tools/briefs/update-2026-12-28n-way-home.json](../../../tools/briefs/update-2026-12-28n-way-home.json) | 2195 |
+| [tools/briefs/update-2026-12-28p-flat-shore.json](../../../tools/briefs/update-2026-12-28p-flat-shore.json) | 1744 |
+| [tools/briefs/update-2026-12-28r-hands.json](../../../tools/briefs/update-2026-12-28r-hands.json) | 2141 |
+| [tools/briefs/update-2026-12-28s-skip.json](../../../tools/briefs/update-2026-12-28s-skip.json) | 1312 |
+| [tools/briefs/update-2026-12-28t-first-sight.json](../../../tools/briefs/update-2026-12-28t-first-sight.json) | 1665 |
+| [tools/briefs/update-2026-12-29-wind.json](../../../tools/briefs/update-2026-12-29-wind.json) | 3584 |
+| [tools/briefs/update-2026-12-29a-footing.json](../../../tools/briefs/update-2026-12-29a-footing.json) | 2429 |
+| [tools/briefs/update-2026-12-29b-roll.json](../../../tools/briefs/update-2026-12-29b-roll.json) | 1601 |

@@ -30,7 +30,7 @@
    shore are random so you should also be able to swim, run, and climb"). It always starts on her belly; from there the
    shore she is on decides (WAYS below; docs/LANDING-CRAWL.md, "Four ways off the beach"):
    - crawl: as above. B / C gets her up, and down again.
-   - feet: a walk, or a run at full stick (her breath runs out). In plain sight of the men a standing figure is seen fast.
+   - feet: a walk, or a run once L3 is pressed (her breath runs out; 055zzzzzzzj). In plain sight of the men a standing figure is seen fast.
    - water: walking or crawling into the sea she wades, then swims (SW119, 038), only her head out; hold B / C to go under,
      where nobody sees her, for as long as her breath lasts. The sailors can't follow her out of their depth.
    - rock: A at a face too steep to walk, and she climbs it hand over hand (CLIFF16, 055zzzzz4). They can't follow that either.
@@ -67,7 +67,7 @@ HH.landingCrawl16 = (() => {
   const SAND = ['sand1', 'sand2', 'sand3', 'sand4'];
   const PROGRESS = [[.15, 'chain'], [.40, 'took'], [.65, 'wont'], [.88, 'go']];
   const HINT = { crawl: 'Crawl to the trees · lie still when the light comes near · B / C get up', held: 'Don’t move.',
-    feet: 'On your feet they can see you · push hard to run · B / C get down', wade: 'Go deeper and swim · only your head shows',
+    feet: 'On your feet they can see you · L3 / Shift · Run · B / C get down', wade: 'Go deeper and swim · only your head shows',
     swim: 'Swim · only your head shows · hold B / C to go under', wide: 'The boat is coming in · swim wide of it, or go under', under: 'Under water · let go of B / C to breathe',
     climb: 'Climb with the left stick · B / C let go', tired: 'My arms are going · get to a ledge',
     rock: 'Rock ahead · A / Space climb it', sea: 'Deep water ahead · swim out of the light · B / C get up',

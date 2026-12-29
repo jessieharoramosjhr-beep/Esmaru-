@@ -183,6 +183,7 @@ HH.hurt16 = (() => {
   function begin(on) {
     mine = M.on = on; wasWet = false; next.key = ''; if (!on) return;
     Object.assign(M.her, R.blank()); for (const k in touch) { touch[k].at = touch[k].from = touch[k].hit = -99; }
+    P.hp = 100;   /* her own body, not the campaign founder's (his comes back with his save) */
     M.said = M.plant = M.groan = M.breath = M.warm = -99; M.last = '';
     HH.lisunaVoice?.warm?.(['hurt_plant', 'hurt_stab', 'hurt_minor']);
   }
@@ -198,6 +199,7 @@ HH.hurt16 = (() => {
     const _dmg = damagePlayer;
     damagePlayer = function (n, src) {
       if (!mine || !HH.islandNight?.active || src !== 'fall') return _dmg.apply(this, arguments);
+      if (HH.footing16?.drop(n)) { try { fell(n * 1.5); } catch (e) { M.err = e.message; } return; }   /* on her walks a long drop can end her (055zzzzzzzk) */
       /* a plant or a drop never ends her chapter: blackOut would wake her in the founder's camp */
       const a = Array.prototype.slice.call(arguments), left = Math.max(0, P.hp - FLOOR), before = P.hp; a[0] = Math.min(n, left);
       const r = a[0] > 0 ? _dmg.apply(this, a) : undefined; M.hurt += Math.max(0, before - P.hp);
@@ -232,5 +234,7 @@ HH.hurt16 = (() => {
   /* the limp shows in her own walk: the hurt left leg is stood on for less time and takes the shorter step */
   HH.on('poseBones:pose', function (A, D, dn, o) { if (mine && M.her.limp > 0 && o && o.player63 && HH.stride16) HH.stride16.limp(o, -1, Math.min(1, M.her.limp / 3)); }, { id: 'claudeA/lisunaHurt16:limp', owner: 'claudeA', order: 99451 });
   const trace = () => ({ on: M.on, t: +M.t.toFixed(2), hits: M.hits, hurt: +M.hurt.toFixed(2), cries: M.cries, last: M.last, quiet: M.quiet, burn: +(M.her?.burn || 0).toFixed(1), limp: +(M.her?.limp || 0).toFixed(1), slow: +(M.her?.slow || 0).toFixed(1), prick: +(M.her?.prick || 0).toFixed(1), itch: +(M.her?.itch || 0).toFixed(1), log: M.log.slice(), err: M.err });
-  return { trace, state: M, touch, THINK };
+  /* she went down while she ran (055zzzzzzzk): n of her hundred */
+  function tumble(n) { note('tumble ' + n.toFixed(0)); M.hurt += n; flinch(Math.min(1, .3 + n / 40)); if (n >= 9) M.her.limp = Math.max(M.her.limp, n >= 40 ? 40 : n >= 20 ? 18 : 7); cry(n >= 30 ? 'hurt_severe' : n >= 12 ? 'hurt_stab' : 'hurt_minor', true); if (n >= 40) later('pain_persistent', 3.2); if (prep && n >= 9) { const m = prep.hurt16 ??= { spines: 0, skin: 0, told: {} }; m.skin = (m.skin || 0) + 1; } }
+  return { trace, state: M, touch, THINK, tumble, slow: () => mine && R ? R.moveMul(M.her) : 1 };
 })();

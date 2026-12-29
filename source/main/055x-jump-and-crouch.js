@@ -94,8 +94,8 @@ function runDrive16(A,speed){
 }
 function jc124Crouch(A, D, mv, ph, t, speed=0) {
   const s = Math.sin(ph), sl = Math.max(0, Math.sin(ph + 1.4)), sr = Math.max(0, Math.sin(ph + 1.4 + Math.PI));
-  const still = [1.02, -1.64, .9, -1.52];
-  const walk = [.92 + .36 * s, -1.38 - .62 * sl + .3 * Math.max(0, s), .92 - .36 * s, -1.38 - .62 * sr + .3 * Math.max(0, -s)];
+  const still = [1.12, -1.78, 1.0, -1.66];
+  const walk = [1.04 + .32 * s, -1.58 - .50 * sl + .3 * Math.max(0, s), 1.04 - .32 * s, -1.58 - .50 * sr + .3 * Math.max(0, -s)];
   const L = still.map((v, i) => v + (walk[i] - v) * mv);
   const fast=jc124S(1.65,3.38,speed)*mv;
   if(fast>0){
@@ -103,8 +103,8 @@ function jc124Crouch(A, D, mv, ph, t, speed=0) {
     for(let i=0;i<4;i+=2){
       const u=ph+(i?Math.PI:0),swing=Math.sin(u);
       const fold=walk124Key(WALK124_KNEE,u);
-      L[i]+=(.81+.55*swing+.21*fold-L[i])*fast;
-      L[i+1]+=(-.86-1.19*fold-L[i+1])*fast;
+      L[i]+=(1.02+.46*swing+.16*fold-L[i])*fast;   /* 28 Dec: it stood up again as it ran (10 cm under a walk); a low run stays low */
+      L[i+1]+=(-1.36-.72*fold-L[i+1])*fast;
     }
   }
   A.legs = L;
@@ -112,8 +112,10 @@ function jc124Crouch(A, D, mv, ph, t, speed=0) {
   A.P0[0] = (D.legLen || .85) - jc124Drop(D, L) + breathe;
   A.P0[2] = (A.P0[2] || 0) * .5 - s * .08 * mv;   /* the hips turn with each step */
   A.P0[3] = -Math.sin(ph - .63) * .04 * mv;
-  A.T1[0] = -.45 - .23 * mv; A.T1[1] = s * .05 * mv; A.T1[2] = 0;
-  A.H1[0] = (A.H1[0] || 0) * .3 + .34 + .14 * mv;
+  /* 28 Dec 2026, Jessie's recording: folded 39 degrees forward as she crept, from behind her own back hid her head ("lisunas head won't show").
+     The height is lost in the hips and knees now; the back stays under 25 degrees and the eyes on the way ahead. */
+  A.T1[0] = -.34 - .06 * mv; A.T1[1] = s * .05 * mv; A.T1[2] = 0;
+  A.H1[0] = (A.H1[0] || 0) * .3 + .30 + .06 * mv;
   /* arms hang under the shoulders (forward of the leaning chest), elbows bent, a small swing against the legs */
   A.la = .48 - .16 * s * mv; A.ra = .48 + .16 * s * mv;
   A.lf = .78 + .1 * Math.max(0, -s) * mv; A.rf = .78 + .1 * Math.max(0, s) * mv;

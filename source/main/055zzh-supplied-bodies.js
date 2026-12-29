@@ -210,7 +210,8 @@ const SUPPLIED_BODY = (() => {
     SF.GA.forEach((q, k) => { const F = SF.FV[k]; const o = q.off * lodMul; for (let i = 0; i < n; i++) { const v = F[i]; if (v > cov[i] && !q.over16) cov[i] = v; if (v > 0 && o < lift[i]) lift[i] = o; } });
     const CL = .012;
     /* the native neck stays from just below the head's ring; the sculpt stops under it */
-    let ring = 1e9; for (let i = 0; i < n; i++) if (MB.hv[i] >= 0 && P[i * 3 + 1] < ring) ring = P[i * 3 + 1];
+    const yOf = i => P[i * 3 + 1];
+    let ring = 1e9; for (let i = 0; i < n; i++) if (MB.hv[i] >= 0 && yOf(i) < ring) ring = yOf(i);
     const neckCut = ring - meta.neckRel;
     /* place every sculpt vertex. Made a little in every picture (055zzzzzzzk) this is a part of its own: K.had is what an earlier picture worked out */
     const JB = HH.bodyJob, had = JB && JB.part('sculpt'), K = had || { V: new Float32Array(nv * 3), C: new Float32Array(nv * 3), BO: new Uint8Array(nv), B2: new Uint8Array(nv), WW: new Float32Array(nv), Y: new Float32Array(nv), CV: new Uint8Array(nv), NN: new Float32Array(nv * 3) };
@@ -231,7 +232,7 @@ const SUPPLIED_BODY = (() => {
         if (bw > 0) { on_ += (OS[k * 3] * OQ * s - on_) * bw; ot += (OS[k * 3 + 1] * OQ * s - ot) * bw; ob += (OS[k * 3 + 2] * OQ * s - ob) * bw; } }
       const covered = cov[a] > CL && cov[b] > CL && cov[c] > CL; CV[k] = covered ? 1 : 0;
       const lf = Math.min(lift[a], lift[b], lift[c]); if (lf < 9 && on_ > lf * .55) on_ = lf * .55; /* never through the cloth */
-      const y = P[a * 3 + 1] * u + P[b * 3 + 1] * v + P[c * 3 + 1] * w; Y[k] = y; if (y > neckCut - .02) on_ -= .0015; /* the native neck wins the overlap */
+      const y = yOf(a) * u + yOf(b) * v + yOf(c) * w; Y[k] = y; if (y > neckCut - .02) on_ -= .0015; /* the native neck wins the overlap */
       V[k * 3] = W[a * 3] * u + W[b * 3] * v + W[c * 3] * w + nx * on_ + ex * ot + fx * ob;
       V[k * 3 + 1] = W[a * 3 + 1] * u + W[b * 3 + 1] * v + W[c * 3 + 1] * w + ny * on_ + ey * ot + fy * ob;
       V[k * 3 + 2] = W[a * 3 + 2] * u + W[b * 3 + 2] * v + W[c * 3 + 2] * w + nz * on_ + ez * ot + fz * ob;
@@ -260,9 +261,9 @@ const SUPPLIED_BODY = (() => {
       if (((FL[a] & 1) + (FL[b] & 1) + (FL[c] & 1)) >= 2) { kind[f] = 1; continue; } push(a); push(b); push(c); }
     const nS = from.length;
     for (let t = RG[0]; t < RG[0] + RG[1]; t += 3) { const p = idx[t], q = idx[t + 1], r = idx[t + 2];
-      if (!(P[p * 3 + 1] >= neckCut && P[q * 3 + 1] >= neckCut && P[r * 3 + 1] >= neckCut)) continue;
+      const y0 = yOf(p), y1 = yOf(q), y2 = yOf(r); if (Math.max(y0, y1, y2) < neckCut || Math.min(y0, y1, y2) < neckCut - .45) continue; /* one row further down than the cut, tucked under the sculpt: no gap opens when the head turns */
       if (cov[p] > CL && cov[q] > CL && cov[r] > CL) continue;
-      for (let e = 0; e < 3; e++) { const i = idx[t + e], b = BN[i], o = O[b], m = SF.col[i] || sk, z = i * 3; MV[w0] = W[z] - o[0]; MV[w0 + 1] = W[z + 1] - o[1]; MV[w0 + 2] = W[z + 2] - o[2]; MV[w0 + 3] = SF.WN[z]; MV[w0 + 4] = SF.WN[z + 1]; MV[w0 + 5] = SF.WN[z + 2]; MV[w0 + 6] = m[0]; MV[w0 + 7] = m[1]; MV[w0 + 8] = m[2]; MV[w0 + 9] = b; w0 += 10; ids_.push(i); } }
+      for (let e = 0; e < 3; e++) { const i = idx[t + e], b = BN[i], o = O[b], m = SF.col[i] || sk, z = i * 3, in_ = yOf(i) < neckCut ? .004 : 0; MV[w0] = W[z] - o[0] - N[z] * in_; MV[w0 + 1] = W[z + 1] - o[1] - N[z + 1] * in_; MV[w0 + 2] = W[z + 2] - o[2] - N[z + 2] * in_; MV[w0 + 3] = SF.WN[z]; MV[w0 + 4] = SF.WN[z + 1]; MV[w0 + 5] = SF.WN[z + 2]; MV[w0 + 6] = m[0]; MV[w0 + 7] = m[1]; MV[w0 + 8] = m[2]; MV[w0 + 9] = b; w0 += 10; ids_.push(i); } }
     const nN = ids_.length - nS; for (let f = 0; f < nt; f++) if (kind[f]) { push(F[f * 3]); push(F[f * 3 + 1]); push(F[f * 3 + 2]); }
     const nL = from.length - nS, nNew = nS + nN + nL, dl = nNew - (a1 - a0); for (let i = 0; i < tail.length; i++) MV[w0 + i] = tail[i];
     const VX = HMB.vx; HMB.vx = VX.slice(0, a0 - start).concat(ids_, VX.slice(a1 - start));

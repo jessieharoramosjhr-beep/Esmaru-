@@ -16,5 +16,5 @@
 | [README.md](../../../README.md) | 2125 |
 | [build.py](../../../build.py) | 8457 |
 | [check-assemblies.cjs](../../../check-assemblies.cjs) | 3917 |
-| [mobile-audio-manifest.json](../../../mobile-audio-manifest.json) | 23362 |
+| [mobile-audio-manifest.json](../../../mobile-audio-manifest.json) | 23522 |
 | [source-baseline.json](../../../source-baseline.json) | 59 |

@@ -220,7 +220,9 @@ sc+=c*.7*clamp(dot(n,lsD)+.3,0.,1.);o=su*(s*hole*mix(.27,.42,max(gr,uWetH))*(1.+
 if(lsU>0.){vec3 lq=(2.*lsHem(n.y)+lsE)*lsE*(lsU*clamp(dot(n,lsQ)*.65+.35,0.,1.));float lt=dot(T2,normalize(lsQ+V)),lw=sqrt(max(0.,1.-lt*lt));o+=lq*(c*.55+sqrt(c)*.030+(vec3(.012,.010,.008)+sqrt(c)*.14)*pow(lw,34.)*hole)*ao*smoothstep(.0,.35,oc+.2*dot(n,lsQ));}
 // the sky and the ground: soft, and as a sheen along the crests
 float sv=dot(T2,V),cv=sqrt(max(0.,1.-sv*sv));vec3 R=normalize(-T2*sv+n*cv*.75+vec3(0.,.12,0.)),e=mix(lsG,lsF,smoothstep(-.30,.55,R.y));
-o+=am*(sqrt(c)*mix(.050,.075,gr)*SQ+c*KA)*ao+(e*e*vec3(1.05,.97,.90)+lsP*lsP*.5)*((mix(vec3(.0072,.0060,.0050),vec3(.0125,.0115,.0105),max(gr,uWetH))*uSh*(1.+(4.-3.*uEye)*uWetH)+c*.34)*pow(max(R.y*.5+.5,0.),2.)*ao*ao*(1.+gr*.5));
+// Dusk and night, under the sky: what is left of its light lies on the crown and the crests. Without it black hair was exactly as dark as a wood at night, and a head seen from behind was gone (Jessie, 28 Dec 2026)
+float dim=3.2*(1.-smoothstep(.03,.30,dot(lsF*lsF,vec3(.3,.59,.11))));
+o+=am*(sqrt(c)*mix(.050,.075,gr)*SQ+c*KA)*ao+(e*e*vec3(1.05,.97,.90)+lsP*lsP*.5)*((mix(vec3(.0072,.0060,.0050),vec3(.0125,.0115,.0105),max(gr,uWetH))*uSh*(1.+(4.-3.*uEye)*uWetH)*(1.+dim)+c*.34)*pow(max(R.y*.5+.5,0.),2.)*ao*ao*(1.+gr*.5));
 // (the game's last colour step cools greys: dark hair would come out blue)
 vec3 wa=vec3(1.10,.955,.90);
 #ifdef BEARD16
@@ -235,6 +237,10 @@ gl_FragColor=vec4(post(lsOut(o*wa),vD),(uPass>.5?co/uCut:1.)*uAl);}`);
   }
   const ONE = [1, 1, 1], ONE0 = [0, 0, 0], none = new Float32Array(MAXG * 3), hd = new Float32Array(16), air = [0, 0, 0];
 
+  /* How far the wind can push hair that nothing simulates: with how long it is. A crop of a finger's breadth was pushed the same half centimetre as a plait, and on the lee side of the head
+     that is under the skin: a smooth bald patch that wandered with the wind (seen 28 Dec 2026). The longest guide of a style says how long it is; from 12 cm on nothing changes */
+  function reach(e) { if (e.reach16 !== undefined) return e.reach16; const g = e.J && e.J.guides; if (!g || !g.rest || !g.N) return e.reach16 = 1; let m = 0; for (let i = 0, R = g.rest, n = g.N * 3; i + n <= R.length; i += n) { let l = 0; for (let k = i + 3; k < i + n; k += 3) l += Math.hypot(R[k] - R[k - 3], R[k + 1] - R[k - 2], R[k + 2] - R[k - 1]); if (l > m) m = l; } return e.reach16 = Math.min(1, m / .12); }
+
   /* one head of hair. e: set(name), ready. R: this person's own state, { st, wet }. B: the posed bones; O: this body's joint places (bind).
      o: { sim, wet, dirt, face (the speaking face, for a beard), hat: [height, forward lean, side lean] about the head's middle, t, col } */
   function draw(e, R, B, O, y, L, o) {
@@ -248,7 +254,7 @@ gl_FragColor=vec4(post(lsOut(o*wa),vD),(uPass>.5?co/uCut:1.)*uAl);}`);
     const beard = e.beard, curl = beard ? 2 : e.pic ? 1 : 0, pr = program(curl), u = pr.u, a = pr.a, cull = gl.isEnabled(gl.CULL_FACE), blend = gl.isEnabled(gl.BLEND), H = e.O, N = M ? M.N : beard ? 1 : 6; LEADSKIN16._pr = pr; gl.useProgram(pr.p); LEADSKIN16.lamp(u, L);
     hd.set(B.subarray(32, 48)); for (let c = 0; c < 3; c++) hd[12 + c] -= hd[c] * H[0] + hd[4 + c] * H[1] + hd[8 + c] * H[2];
     gl.uniformMatrix4fv(u.uVP, false, L.vp || mVP); gl.uniformMatrix4fv(u.uHd, false, hd); gl.uniform3f(u.uCam, camEx, camEy, camEz); gl.uniform3fv(u.uLo, e.lo); gl.uniform3fv(u.uSz, e.sz); gl.uniform3f(u.uHC, H[0], H[1] + .098, H[2]);
-    const jw = e.J.guides && e.J.guides.jaw, jk = jw && o.face ? cl(o.face.jaw, 0, 1) * .62 : 0, k = disp === none && !still ? .005 : 0;
+    const jw = e.J.guides && e.J.guides.jaw, jk = jw && o.face ? cl(o.face.jaw, 0, 1) * .62 : 0, k = disp === none && !still ? .005 * reach(e) : 0;
     if (beard) { BEARDLOOK16.move(beard, still ? null : o.face, hd, none); gl.uniform3fv(u['uHD[0]'], none); none.fill(0); BEARDLOOK16.sway(e, B, hd, O, now, still ? ONE0 : air); gl.uniform1f(u.uSway, still ? 0 : beard.tremble); gl.uniform1f(u.uGore, o.blood || 0); }   /* a beard goes with every part of the face it grows on */
     else if (disp.length === none.length && jk < .003) gl.uniform3fv(u['uHD[0]'], disp);
     else {

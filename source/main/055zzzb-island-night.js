@@ -591,21 +591,24 @@ HH.islandNight=(()=>{
       objectiveTick837();const el=document.getElementById('obj837');
       el.classList.remove('hidden');el.querySelector('small').textContent=chapter||'THE SECOND KNOCK';
       el.querySelector('b').textContent=trail?trail.goal:lost?'Find the coast':'Follow Aulinai';
-      el.querySelector('p').textContent=stuck>2.5?'Path blocked · Y / E to step around':trail?trail.hint:lost?'She slipped away. Listen for the surf.':'Run after her. Keep her in sight.';
+      el.querySelector('p').textContent=stuck>2.5?'Path blocked · Y / E to step around':HH.gait16?.hint(trail,lost)||(trail?trail.hint:lost?'She slipped away. Listen for the surf.':'Run after her. Keep her in sight.');
     }
     function clearGuide(){
       NAV69.target=act.marker=null;guideTick837();document.getElementById('obj837')?.classList.add('hidden');
     }
     function keysDown(e){held.add(e.code)}
     function keysUp(e){held.delete(e.code)}
-    function release(){held.clear();drag=null}
-    function pointer(e){if(e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,dx:0,dy:0};root.setPointerCapture(e.pointerId)}
-    function move(e){if(drag){drag.dx=e.clientX-drag.x;drag.dy=e.clientY-drag.y}}
+    function release(e){if(e?.pointerId!=null&&drag&&e.pointerId!==drag.id)return lift(e);held.clear();drag=null;second=null;if(HH.gait16)HH.gait16.touch=false}
+    // The first finger walks and turns. A second one held down makes her run; tapped, it crouches her and stands her up (055zzzzzzzj).
+    let second=null;
+    function lift(e){if(!second||e.pointerId!==second.id)return;const tap=performance.now()-second.t<240;second=null;if(HH.gait16){HH.gait16.touch=false;if(tap&&!trail?.noJump)crouch111(!CB.crouch)}}
+    function pointer(e){if(e.target.closest('button')||HH.footing16?.finger(e.clientY))return;if(drag&&HH.gait16?.cfg.on&&e.pointerId!==drag.id){second={id:e.pointerId,t:performance.now()};root.setPointerCapture(e.pointerId);HH.gait16.touch=true;return}drag={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0};root.setPointerCapture(e.pointerId)}
+    function move(e){if(drag&&(drag.id==null||e.pointerId===drag.id)){drag.dx=e.clientX-drag.x;drag.dy=e.clientY-drag.y}}
     function controls(on){
       const method=on?'addEventListener':'removeEventListener';
       window[method]('keyup',keysUp,true);window[method]('blur',release);
       root[method]('pointerdown',pointer);root[method]('pointermove',move);root[method]('lostpointercapture',release);
-      wrap.hidden=on;root.style.touchAction=on?'none':'auto';release();
+      HH.footing16?.reset();if(on)HH.gait16?.start();wrap.hidden=on;root.style.touchAction=on?'none':'auto';release();
     }
     function reveal16(supper){
       const seat=supper.seat,{first,second,spot,close}=meeting16(seat,beach,points);
@@ -752,7 +755,12 @@ HH.islandNight=(()=>{
       if(k===1)runner.i--;
     }
     function follow(g,b){
-      const real=delta(),dt=real*(HH.oneEye16?.her(real)||1),ax=g?.axes||[];   // while her Eye is open the world goes slower and her own looking about does not (055zzzzzzzg)
+      const real=delta(),dt=real*(HH.oneEye16?.her(real)||1)*(HH.footing16?.slow(real)||1),ax=g?.axes||[];HH.footing16?.read(b,held,real);
+      if(HH.footing16?.dead){   // she fell and did not get up (055zzzzzzzk): only the picture goes on, until one press takes her back
+        inp.mx=inp.mz=0;inp.jump=false;P.sprint=false;const back=HH.footing16.page(b,held,real);
+        if(back){const w=back.yaw??P.yaw;let bd=1e9;for(let i=0;i<=end;i++){const d=dist(back,route[i]);if(d<bd){bd=d;progress=i}}place(back);P.yaw=w;guide(trail?.free?route[end]:route[Math.min(progress+5,end)])}
+        draw();return;
+      }   // while her Eye is open the world goes slower and her own looking about does not (055zzzzzzzg)
       if(reveal){
         if(!document.hidden)reveal.t+=dt;
         // The last shot already uses eyes(). Release on the same transform.
@@ -765,7 +773,9 @@ HH.islandNight=(()=>{
       // In a film shot (055zzzzzz4) she goes where the stick points in the picture; null: her own eyes, as always.
       const shot16=trail?.run16?null:HH.shots16?.steer(ax,held,b,drag,dt,trail,stop);
       if(shot16){inp.mx=0;inp.mz=shot16.k}
-      if(CB.crouch){const k=lowStick16(inp.mx,inp.mz);inp.mx*=k;inp.mz*=k}P.sprint=!CB.crouch&&inp.mz>(trail?.run16?.16:.72);
+      const gait=HH.gait16?.cfg.on&&!trail?.run16;   // a walk, a run that is asked for, a crouch: 055zzzzzzzj
+      if(CB.crouch&&!gait){const k=lowStick16(inp.mx,inp.mz);inp.mx*=k;inp.mz*=k}P.sprint=!gait&&!CB.crouch&&inp.mz>(trail?.run16?.16:.72);
+      if(gait)HH.gait16.read(trail,b,held,dt);
       if(trail?.run16&&inp.mz>.16){const a=trail.steer16==null?0:trail.steer16-P.yaw;inp.mz=Math.cos(a);inp.mx=-Math.sin(a);CB.crouch=false}   /* run16: to Aulinai (055zzzzzze) */
       if(shot16){P.yaw=shot16.yaw;P.pitch=shot16.pitch}
       else{P.yaw-=right*real*2.5;P.pitch=clamp(P.pitch-(dz(ax[3]||0)+(drag?clamp(drag.dy/120,-1,1):0))*real*1.8,-1.38,1.14)}
@@ -789,12 +799,12 @@ HH.islandNight=(()=>{
       }else stuck+=dt;
       inp.jump=!trail?.noJump&&(!!b[0]||held.has('Space'));   // noJump: lying in the sand (055zzzzz)
       // A gentle stick walks the long road. A full throw still runs.
-      if((stop==='weaver'||stop==='ridge')&&!P.sprint&&!CB.crouch){
+      if(!gait&&(stop==='weaver'||stop==='ridge')&&!P.sprint&&!CB.crouch){
         inp.mz*=.59;inp.mx*=.59;
       }
       if(trail?.pace<1){inp.mx*=trail.pace;inp.mz*=trail.pace;P.sprint=false}
       if(trail?.freeze){P.vx=P.vz=0;P.sprint=false;inp.jump=false}
-      else for(let left=trail?.run16?dt*1.55:dt;left>0;left-=1/60)updatePlayer(Math.min(left,1/60));
+      else for(let left=trail?.run16?dt*1.55:dt;left>0;left-=1/60)gait?HH.gait16.step(Math.min(left,1/60)):updatePlayer(Math.min(left,1/60));
       // Doors: her chapter has its own loop, so nobody pushed them for her and a shut one was a wall. The same push and swing as in the rest of the game (027, 040).
       if(!trail?.freeze)try{doorAssist107(dt)}catch(_){}
       try{door119Tick(Math.min(dt,.1))}catch(_){}

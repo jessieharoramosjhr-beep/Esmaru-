@@ -28,9 +28,6 @@
 | [game/audio/music/current/PAUSE-CREDITS.md](../../../game/audio/music/current/PAUSE-CREDITS.md) | 9478 |
 | [game/audio/music/current/RESEARCH-AND-CREDITS.md](../../../game/audio/music/current/RESEARCH-AND-CREDITS.md) | 12839 |
 | [game/audio/music/current/manifest.json](../../../game/audio/music/current/manifest.json) | 75727 |
-| [game/audio/music/lastline/carry.m4a](../../../game/audio/music/lastline/carry.m4a) | 3008082 |
-| [game/audio/music/lastline/light.m4a](../../../game/audio/music/lastline/light.m4a) | 1002323 |
-| [game/audio/music/lastline/manifest.json](../../../game/audio/music/lastline/manifest.json) | 10273 |
 | [game/audio/music/night/boat.m4a](../../../game/audio/music/night/boat.m4a) | 292146 |
 | [game/audio/music/night/crawl-bed.m4a](../../../game/audio/music/night/crawl-bed.m4a) | 778184 |
 | [game/audio/music/night/crawl-tension.m4a](../../../game/audio/music/night/crawl-tension.m4a) | 778872 |
