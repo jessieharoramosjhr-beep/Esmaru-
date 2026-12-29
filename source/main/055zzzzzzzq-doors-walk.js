@@ -115,8 +115,8 @@ HH.doorsWalk16 = (() => {
     IN.x = cl(dz(ax && ax[0]) + (down(held, 'KeyD') ? 1 : 0) - (down(held, 'KeyA') ? 1 : 0), -1, 1); IN.y = cl(-dz(ax && ax[1]) + (down(held, 'KeyW', 'ArrowUp') || b[12] ? 1 : 0) - (down(held, 'KeyS', 'ArrowDown') ? 1 : 0), -1, 1); if (trail && trail.finger16) IN.y = 1; IN.push = min(1, hypot(IN.x, IN.y));
     IN.touch = !PAD.on && navigator.maxTouchPoints > 0; const x = !!b[2] || down(held, 'KeyX', 'Enter'); IN.knock = x && !IN.was || IN.tap; IN.was = x; IN.tap = false; IN.off = IN.push > .5 && IN.y < .6 ? IN.off + dt : 0;
     /* hold Y: straight to the title and supper, as the film was skipped */
-    const y = !!b[3] || down(held, 'KeyE') || IN.hold; IN.y4 = y ? IN.y4 + dt : 0; IN.seenSkip += dt; const on = y || IN.seenSkip > 5 && (IN.seenSkip < 12 || IN.touch);   /* not at the seam: a sign that comes up there says where the film ended */
-    U.skip.className = y && IN.y4 > .15 ? 'go' : on ? 'on' : ''; if (!U.skip.textContent) U.skip.textContent = IN.touch ? 'Hold · Skip to supper' : 'Hold Y · Skip to supper'; const p = min(100, IN.y4 / SKIP * 100) | 0; if (p !== IN.p) { IN.p = p; U.skip.style.setProperty('--p', p + '%'); }
+    const y = !!b[3] || down(held, 'KeyE') || IN.hold; IN.y4 = y ? IN.y4 + dt : 0; IN.seenSkip += dt; const on = R.state !== 'TITLE' && (y || IN.seenSkip > 5 && (IN.seenSkip < 12 || IN.touch));   /* not at the seam: a sign that comes up there says where the film ended */
+    U.skip.className = on && y && IN.y4 > .15 ? 'go' : on ? 'on' : ''; if (!U.skip.textContent) U.skip.textContent = IN.touch ? 'Hold · Skip to supper' : 'Hold Y · Skip to supper'; const p = min(100, IN.y4 / SKIP * 100) | 0; if (p !== IN.p) { IN.p = p; U.skip.style.setProperty('--p', p + '%'); }
     if (IN.y4 >= SKIP && !R.skipped && R.state !== 'TITLE') { R.skipped = true; hush(.2); beats = title(true); }
   }
 

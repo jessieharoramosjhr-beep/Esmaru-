@@ -45,7 +45,7 @@
     ],
     [
      "Tests",
-     "her-shore, opening-hair, opening-music, four-doors, story-replay, every-landing. Tests that start a Story the short way still do."
+     "her-shore, opening-hair, opening-music, four-doors, no-black, title-late-saves, story-replay, every-landing. Tests that start a Story the short way still do. A phone opens its saves late: the island behind the menu waits for them (EsmaruStore.ready)."
     ]
    ]
   },

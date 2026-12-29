@@ -4,7 +4,9 @@ The main menu is Lisuna on her rock. Choosing The Story makes her get up and wal
 the game needs time she stops, the wind blows, and she walks on. Then the next step is the player's, and [Four Doors](../scripts/lisuna/day-01/four-doors/README.md)
 begins (task 71).
 
-**Status, 28 December 2026: planned, nothing built.** This plan replaces task 61. It was written from reading the code at 1.14.35; what is
+**Status, 29 December 2026: built, and live on `main` in 1.14.61** with 71, 72 and 61. Section 14 says what is where and what is left; the sections before it are the plan as it was made.
+
+**The plan, 28 December 2026.** This plan replaces task 61. It was written from reading the code at 1.14.35; what is
 marked [read] was seen in the code, [G] is a judgment, [P] is proposed and can be changed by Jessie. Nothing here has been run.
 
 ## 1. What Jessie decided, in her words
@@ -240,7 +242,7 @@ Branch `claude/peaceful-bohr-b2y8op`; the row for 73 in `docs/unfinished-work.md
 | `055zzzzf-fallen-rest.js` | A fallen trunk turns or shortens to keep off a path people use every day |
 | `055zzzzx-story-replay.js` | "Walk home" in the list of missions to play again |
 
-**State, 29 December 2026, evening.** It plays in one piece from the menu to supper, with the voices and Jessie's two songs. Jessie saw the first video and said "it's honestly a really good start though. I love it", with three
+**State, 29 December 2026, night: live in 1.14.61.** It plays in one piece from the menu to supper, with the voices and Jessie's two songs. Jessie saw the first video and said "it's honestly a really good start though. I love it", with three
 things to change: her hair floated once she was up, she walked through banks and steps, and her stride should go by the ground. All three are done (`055zzzzzzzu`, `055zzzzzzzs`, and the legs of `HH.stride16`, which everybody has).
 
 **What the looking found, and what was done:**
@@ -260,6 +262,10 @@ things to change: her hair floated once she was up, she walked through banks and
 | A third of a second of black where the film hands her over, in one recording out of three | Near water the mirror is drawn inside the picture and ends with the same call; the "last picture" was sometimes taken there, from an empty screen | Nothing is taken while something else than the screen is drawn on, and a black one is taken again (`inside`, `dark` in 055zzzzzzzo). Test: `tests/no-black.cjs` |
 | In the last shot of the film she swung round 100 degrees, her hair flying | The drawn body turns after her heading slowly (023), and a cut gave it a new heading | At a cut her body faces the way she goes (`feet`) |
 | She rose stiff-haired, the hair standing off her back | Nothing pressed it down once she moved | `055zzzzzzzu`: weight and wind by hair lock; standing she gathers it and lays it over her right shoulder (from Jessie's own acted video; the video is not in the repository) |
+
+**Found in WebKit (the engine of every iPhone browser) before it went live:** the island behind the menu was asked for while the phone's saves were still opening; it was put aside and forgotten, and the title stayed black for good. It waits for `EsmaruStore.ready` now (`tests/title-late-saves.cjs`). On touch a tap on Aulinai's door counts before and after the word for it is on the screen, as on a controller.
+
+**For whoever writes a test:** `tests/xbox-pad.cjs` begins the Story the old short way (`__filmFirst16`), so forty tests of other things need not walk home first. Set `window.__rockFirst16 = 1` before it to have the opening as players do. In a filmed walk the stick points in the picture: at the tied door the lens looks at her face, and "down" is the door.
 
 **"Do you own slaves?"** is asked in the boat at the end of the first night, where Mateo first appears (`tests/boat-question.cjs` passes, held and freed).
 

@@ -11,7 +11,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
 (async () => {
   await new Promise(k => server.listen(0, '127.0.0.1', k)); const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'] });
   for (const [name, late, press] of [['late', 4000, false], ['pressed', 0, true]]) {
-    const ctx = await browser.newContext({ viewport: { width: 844, height: 390 }, serviceWorkers: 'block' }), errors = []; await require('./xbox-pad.cjs').install(ctx);
+    const ctx = await browser.newContext({ viewport: { width: 844, height: 390 }, serviceWorkers: 'block' }), errors = []; await ctx.addInitScript(() => { window.__rockFirst16 = 1; }); await require('./xbox-pad.cjs').install(ctx);
     await ctx.addInitScript(late => { window.__HH_TEST = 1; window.__walks16 = true; window.__seed = 905357006;
       let store, open = false; Object.defineProperty(window, 'EsmaruStore', { configurable: true, get: () => store, set: v => { const was = v.isReady, p = v.ready.then(r => new Promise(k => { window.__openSaves = () => { if (open) return; open = true; window.__opened = performance.now(); k(r); }; if (late) setTimeout(window.__openSaves, late); })); store = { ...v, ready: p, isReady: () => open && was() }; } });
       for (const k of ['drawArrays', 'drawElements']) { const P = WebGLRenderingContext.prototype, o = P[k]; P[k] = function () { if (!window.__skip) return o.apply(this, arguments); }; } window.__skip = true; }, late);
