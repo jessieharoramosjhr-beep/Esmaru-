@@ -78,3 +78,7 @@ The iPhone profile at 8a3ea0d shows leaf16Sort in the 891 ms frame, and rock and
 ### 2026-12-29 16:40 UTC · [starting revision cb3ca76](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/cb3ca76)
 
 Task 75 Homeward mesh changes built. Identical results for 6 plant partitions and 18 terrain tests. Supper iPhone running on pre-mesh build. Next profile current code on both missions, check cloth and rerun by-size with saved images. See notes for first timeouts.
+
+### 2026-12-29 16:44 UTC · [starting revision 508256e](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/508256e)
+
+Running supper iPhone. Latest output: 390s {"at":[166.5,168.5],"who":24,"cast":3,"t":223.82,"leg":null,"mem":true}. Passed: Homeward iPhone. Inspect failures: supper view comparison, Homeward Chromebook. Resume from the current test using docs/distance-74.md, then run supper Chromebook.
