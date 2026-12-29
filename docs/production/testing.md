@@ -2,7 +2,7 @@
 
 [Production library](README.md)
 
-Start with [CLAUDE.md](../../CLAUDE.md), the applicable handoff, and [tests](../../tests). Run one heavy browser test at a time. After a code change, build, syntax-check, play the relevant virtual controller test, and inspect output images. Historical reports are not certification of a later build or physical device.
+Start with [CLAUDE.md](../../CLAUDE.md), the applicable handoff, and [tests](../../tests). Run one heavy browser test at a time. After a code change, build, run `node tests/one-name.cjs` (half a second: no two modules under one `HH` name; that broke the start of new Stories on some islands in 1.14.55), syntax-check, play the relevant virtual controller test, and inspect output images. Historical reports are not certification of a later build or physical device.
 
 ## All runnable tests
 
@@ -85,6 +85,7 @@ Start with [CLAUDE.md](../../CLAUDE.md), the applicable handoff, and [tests](../
 - [tests/node-island.cjs](../../tests/node-island.cjs)
 - [tests/npc-paths.cjs](../../tests/npc-paths.cjs)
 - [tests/offline-copy.cjs](../../tests/offline-copy.cjs)
+- [tests/one-name.cjs](../../tests/one-name.cjs)
 - [tests/pale-approach.cjs](../../tests/pale-approach.cjs)
 - [tests/pale-bite-play.cjs](../../tests/pale-bite-play.cjs)
 - [tests/pale-bite.cjs](../../tests/pale-bite.cjs)

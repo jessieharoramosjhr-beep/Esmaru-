@@ -125,14 +125,14 @@ HH.footing16 = (() => {
     /* a story runs in a dialog of its own, over everything else on the page: the words go into it, or nobody sees them */
     const home = document.querySelector('#secondKnock[open]') || document.body; if (box.parentNode !== home) home.append(box);
     big.style.fontSize = F.dead ? 'clamp(28px,7vmin,54px)' : 'clamp(44px,11vmin,84px)'; box.style.top = F.dead ? '40%' : '56%'; if (F.dead) { big.textContent = 'Mission failed'; small.textContent = (pad() ? PAD.ps ? '✕' : 'A' : coarse ? 'Tap' : 'Enter') + ' · Go back'; small.style.cssText = 'position:fixed;right:max(22px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));font:clamp(15px,3.6vmin,22px)/1.5 Georgia,serif'; box.style.transition = 'none'; box.style.opacity = 1; box.style.display = 'block'; return; }
-    small.style.cssText = 'display:block;font:clamp(15px,3.6vmin,22px)/1.5 Georgia,serif'; big.textContent = soft ? HH.landing16.key() : name(F.want); small.textContent = soft ? 'Land softly' : 'Catch yourself'; box.style.transition = 'none'; box.style.opacity = 1; box.style.display = 'block'; void box.offsetWidth; box.style.transition = 'opacity ' + (soft ? .7 : F.len) + 's ease-in'; box.style.opacity = .45;   /* the words go out with the time that is left */
+    small.style.cssText = 'display:block;font:clamp(15px,3.6vmin,22px)/1.5 Georgia,serif'; big.textContent = soft ? HH.softLanding16.key() : name(F.want); small.textContent = soft ? 'Land softly' : 'Catch yourself'; box.style.transition = 'none'; box.style.opacity = 1; box.style.display = 'block'; void box.offsetWidth; box.style.transition = 'opacity ' + (soft ? .7 : F.len) + 's ease-in'; box.style.opacity = .45;   /* the words go out with the time that is left */
   }
   function ask(kind) {
     const E = HH.effort16; fall = kind; F.kindV = hypot(P.vx, P.vz); F.kind = 'reel'; F.t = 0; F.side = -F.side; F.asked++; askAt = slipAt = clock; if (chase) chased = 1; let w = min(3, roll() * 4 | 0); if (w === F.want) w = (w + 1 + min(2, roll() * 3 | 0)) % 4; F.want = w;
     F.left = F.len = F.asked < 3 ? 2 : clamp(1.3 - .5 * ss(.1, .4, abs(E.grade)) - .3 * E.tiredness - .2 * shaky(), .85, 1.3) + (pad() || !coarse ? 0 : .25); tap = -1; was[0] = was[1] = was[2] = was[3] = true; words(true); said('slip', 1); sound(.9); dust(3); try { rumble(.35, .6, 200); } catch (_) {}
   }
   F.ask = ask;
-  function answer(ok) { words(false); eatTill = performance.now() + 700; if (ok) { F.caught++; F.kind = 'slip'; F.t = .22; P.stam = max(0, P.stam - 3); sound(.7); try { rumble(.2, .2, 90); } catch (_) {} } else { F.fall(fall); if (HH.landing16 && ++told < 4) words(true, true); } F.kindV = 0; }
+  function answer(ok) { words(false); eatTill = performance.now() + 700; if (ok) { F.caught++; F.kind = 'slip'; F.t = .22; P.stam = max(0, P.stam - 3); sound(.7); try { rumble(.2, .2, 90); } catch (_) {} } else { F.fall(fall); if (HH.softLanding16 && ++told < 4) words(true, true); } F.kindV = 0; }
   let told = 0, space = true;
   /* which fall it is: down a real slope she rolls, except on the run after Aulinai, who would be gone */
   F.fall = kind => { low = CB.crouch ? 1 : 0; if (kind === 'sit' && !chase && hypot(fallX(), fallZ()) > .2) tumble(); else start(kind); };
@@ -146,7 +146,7 @@ HH.footing16 = (() => {
     if (hit >= 0) answer(right); else if (F.left <= 0) answer(false);
   };
   /* a finger on the glass while it is asked for: true, it was for this; 'air', it was for the landing, and kept down it still makes her run */
-  F.finger = y => { if (!F.dead && F.kind !== 'reel' && !before()) { if (HH.landing16?.falling()) { HH.landing16.brace(); return 'air'; } return false; } tap = y < innerHeight / 2 ? 0 : 2; return true; };
+  F.finger = y => { if (!F.dead && F.kind !== 'reel' && !before()) { if (HH.softLanding16?.falling()) { HH.softLanding16.brace(); return 'air'; } return false; } tap = y < innerHeight / 2 ? 0 : 2; return true; };
   let slow = 1; F.slow = real => { slow += ((F.kind === 'reel' ? CFG.slow : before() ? .5 : 1) - slow) * (1 - Math.exp(-real * 12)); if (slow > .99) slow = 1; return slow; };
   /* out of breath she is less sure on her feet: most at the top of a climb and just after it (HH.breath16) */
   const shaky = () => HH.breath16?.shaky() || 0;

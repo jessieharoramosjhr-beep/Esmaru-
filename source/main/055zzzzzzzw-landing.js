@@ -1,4 +1,4 @@
-/* ===================== [LANDING 16] BEGIN · owner claudeA · HH.landing16 =====================
+/* ===================== [LANDING 16] BEGIN · owner claudeA · HH.softLanding16 =====================
    Jessie, 29 Dec 2026: "Are you able to translate the research you did on the footing on running as well?", "And it would probably make the falls worse as well.",
    "And make it so that jumping before she lands could make it so she doesn't hurt herself or doesn't land as hard."
    Before: a drop cost the same whether you stood or ran, and anybody but Lisuna who held the stick rolled out of it by himself.
@@ -11,8 +11,8 @@
    her breath it takes (055zzzzzzzv), so a softened fall leaves her able to run.
    [S] A body lands softer the longer it takes to stop: trained people who rolled out of a drop had 43 percent less force under them and 63 percent less jerk than in an ordinary landing (Puddle and Maulder
    2013, ten men; docs/RUNNING.md, "Running, falling and landing"). Energy goes by the square of the speed. [G] the times, the shares, that one press does it.
-   Frame rules: numbers and one pose; the ground below is asked at most ten times a second and only in a long fall; the word is one element, faded by the browser. No save field. HH.landing16.cfg.on = false: off. */
-HH.landing16 = (() => {
+   Frame rules: numbers and one pose; the ground below is asked at most ten times a second and only in a long fall; the word is one element, faded by the browser. No save field. HH.softLanding16.cfg.on = false: off. */
+HH.softLanding16 = (() => {
   'use strict';
   const { min, max, hypot, sqrt, exp } = Math, clamp = (x, a, b) => x < a ? a : x > b ? b : x, ss = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); }, mix = (a, b, t) => a + (b - a) * t;
   const CFG = { on: true, soft: .20, early: .45, word: .40, tell: 3 }, L = { cfg: CFG, done: false, last: null, soft: 0, half: 0, hard: 0, told: 0, err: null };
