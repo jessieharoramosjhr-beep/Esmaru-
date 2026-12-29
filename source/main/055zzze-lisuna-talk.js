@@ -52,6 +52,7 @@ HH.lisunaTalk=(()=>{
       '#lisunaTalk.on{opacity:1}#lisunaTalk b{display:block;font:600 11px/1.7 system-ui;letter-spacing:.17em;text-transform:uppercase}'+
       '#lisunaTalk.thought span{font-style:italic;color:#eadbc4}#lisunaTalk.hum span{font-style:italic;color:#d8cfbf}'+
       '#lisunaTalk.far span{font-size:.9em;letter-spacing:.02em}#lisunaTalk.far b::after{content:" · calling";opacity:.7}'+
+      '#lisunaTalk.low span{font-size:.86em;opacity:.8}'+   // her voice is gone (055zzzzzzzg)
       '#lisunaTalk i{display:block;margin:9px auto 0;width:max-content;max-width:90%;padding:5px 12px;font:normal 14px/1.4 system-ui;color:#ffe2ae;background:#120f0ccc;border:1px solid #e4c39766;border-radius:3px;pointer-events:auto;cursor:pointer;position:relative}'+
       '#lisunaTalk i[hidden]{display:none}#lisunaTalk i u{position:absolute;left:0;bottom:-1px;height:2px;background:#ffdca0;text-decoration:none}'+
       '</style><b></b><span></span><i hidden><em></em><u></u></i>';
@@ -99,6 +100,17 @@ HH.lisunaTalk=(()=>{
       A('Asha hums under her breath: the barley song, the one you work to.',{hum:1}),
       ...ferry,
       A('If this is about the Castilians, they’re down on the beach. Not up here.')];
+    // She found Aulinai before this walk and sang her the last line (055zzzzzzk): Asha asks for the promise, and there is a third answer.
+    // If the village stood at the wall that day, Asha knows she is dead, so it hangs on the song and not on "if you ever see her".
+    if(id==='longway'&&s.strandSong){
+      const sang={key:'sang',label:'“I already did, Asha.”',yes:[{who:'Lisuna',text:'I already did, Asha.',vo:'lisuna_last_29'},{who:'Asha',text:'Then you know what it’s for.',vo:'asha_last_04'}],no:[]};
+      return [
+        A('You and Aulinai. I used to hear you both before I saw you. Two sets of feet and one laugh.'),
+        ...(s.strand==='home'?[A('I’ll teach you the harvest song, if you like. Not the last line. Nobody gets the last line.',{gate:'close',id:'terraces',ask:sang})]:[
+          A('I keep thinking I hear her on the terraces.'),
+          A('If you ever see her, don’t sing to her. Not the last line. Promise me.',{gate:'close',id:'terraces',ask:sang})]),
+        T('Nearly there. Don’t look back at the wall.',{at:.78})];
+    }
     if(id==='longway')return [
       A('You and Aulinai. I used to hear you both before I saw you. Two sets of feet and one laugh.'),
       A('I keep thinking I hear her on the terraces.',{gate:'close',id:'terraces',ask:{key:'aulinai',label:'Ask · “Do you think she’s still herself?”',
@@ -144,6 +156,8 @@ HH.lisunaTalk=(()=>{
   function start(id,ctx,live){
     const lines=script(id,ctx.story,{...live,island:ctx.island});
     if(!lines){R=null;carry=null;return}
+    if(ctx.story.strandSong||HH.noVoice16?.gone?.(ctx.story))HH.lastVoice16?.warm('eve');   // the recorded ones of that evening, a leg ahead of being said
+    const hoarse=HH.noVoice16?.lines?.(id,ctx.story);if(hoarse)lines.unshift(...hoarse);   // whoever walks with her hears that her voice is gone (055zzzzzzzg)
     ui();
     // The walk to the wide path and the long way are one walk to the player: the talk carries across the join, so a
     // question asked near the spring is still open (and still answerable) on the long way. Played on seed 905357006, the
@@ -159,8 +173,11 @@ HH.lisunaTalk=(()=>{
     for(const l of lines){l.done=false;l.cuts=0}
     api.on=true;api.leg=id;
   }
+  // A recording stops with its line: whoever is cut off is cut off in sound too.
+  function quiet(){const v=R?.cur?.vo,V=v&&HH.lastVoice16;if(V&&V.cur===v)V.hush(.14)}
   function stop(keep){
     if(!R)return;
+    if(!keep)quiet();
     if(keep){carry=R;R=null;api.on=false;return}
     carry=null;R=null;api.on=false;api.leg=null;api.speaker='';if(el){el.classList.remove('on');askEl.hidden=true}
   }
@@ -174,7 +191,8 @@ HH.lisunaTalk=(()=>{
   function dur(l){return Math.max(2.4,Math.min(7.5,1.4+l.text.length*.062))}
   function show(l,far){
     R.cur=l;R.t=0;R.dur=dur(l);R.far=!!far;api.speaker=l.who;
-    el.className='on'+(l.who?'':' thought')+(l.hum?' hum':'')+(far?' far':'');
+    R.vt=0;if(l.vo&&HH.lastVoice16){const v=HH.lastVoice16.play(l.vo);if(v){R.vt=v;R.dur=Math.max(R.dur,v+.5)}}   // the recorded ones (055zzzzzzx)
+    el.className='on'+(l.who?'':' thought')+(l.who==='Lisuna'&&HH.noVoice16?.gone?.(R.story)?' low':'')+(l.hum?' hum':'')+(far?' far':'');
     nameEl.textContent=l.who&&!l.hum?l.who:'';nameEl.style.color=COLOR[l.who]||'#f2cdb8';
     textEl.textContent=l.text;
     api.shown.push([R.id,l.who,l.text]);if(api.shown.length>60)api.shown.shift();
@@ -183,6 +201,7 @@ HH.lisunaTalk=(()=>{
   // A line in progress is cut off mid-word: what it was cut by is remembered and said when she is back.
   function cutOff(reason){
     const l=R.cur;if(!l)return;
+    quiet();
     if(!l.bark&&l.who&&l.who!=='Lisuna'){
       textEl.textContent=l.text.slice(0,Math.max(4,Math.floor(l.text.length*Math.min(.85,R.t/R.dur))))+'—';
       l.cuts++;S16().cuts++;
@@ -330,7 +349,7 @@ HH.lisunaTalk=(()=>{
       o.hold=function(){return !!ownHold?.()||(id!=='escort'&&busy(lastDt))};
       return travel.call(this,id,dest,o,r=>{stop(id==='escort'&&r!=='left');done(r)});
     };
-    ctx.finish=function(){try{record(ctx.story)}catch(e){api.err=e.message}stop();return finish.apply(this,arguments)};
+    ctx.finish=function(){try{record(ctx.story)}catch(e){api.err=e.message}stop();HH.lastVoice16?.free?.();return finish.apply(this,arguments)};
     return play.call(this,ctx,resume);
   };
   // The people who heard it remember it in their own records, with their own kinds (remember68 keeps one per kind a day).
@@ -339,6 +358,8 @@ HH.lisunaTalk=(()=>{
     const note=(name,kind,text)=>{try{const e=campaignPerson70(name);if(e)remember68(e,kind,text,0)}catch(_){}};
     if(t.asks.why==='yes')note('Asha Wren','lisunaTalk','Lisuna lied to me about the path under the fold.');
     if(t.asks.aulinai==='yes')note('Asha Wren','lisunaTalk2','Lisuna asked me if Aulinai is still herself. I made her promise about the last line.');
+    if(t.asks.voice)note('Asha Wren','lisunaTalk5',t.asks.voice==='yes'?'Lisuna had no voice left. She said she had been calling the sea.':'Lisuna had no voice left. She wouldn’t say who she had been calling.');
+    if(t.asks.sang==='yes')note('Asha Wren','lisunaTalk4','Lisuna sang Aulinai the last line. She told me on the way home.');
     if(t.asks.wall)note('Asha Wren','lisunaTalk3','Lisuna kept looking up at Oren’s wall on the walk home.');
     try{event71('lisunaTalk',{asks:{...t.asks},cuts:t.cuts,dropped:t.dropped.length,heard:t.heard})}catch(_){}
   }
@@ -356,7 +377,7 @@ HH.lisunaTalk=(()=>{
     FACE.talk=false;FACE.look=undefined;
     if(!R||!a)return FACE;
     const who=api.speaker,me=FULL[who]===name;
-    FACE.talk=!!(me&&R.cur&&!R.cur.hum)||(name==='Oswin Reed'&&me);
+    FACE.talk=!!(me&&R.cur&&!R.cur.hum&&!(R.vt&&R.t>R.vt))||(name==='Oswin Reed'&&me);
     if(me||who==='Lisuna'||(R.ask&&name==='Asha Wren')){
       const rel=c117Yaw(P.x-a.x,P.z-a.z)-(a.yaw||0);
       FACE.look=Math.max(-.85,Math.min(.85,Math.atan2(Math.sin(rel),Math.cos(rel))));

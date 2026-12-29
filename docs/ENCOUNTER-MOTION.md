@@ -25,6 +25,7 @@
 | 2530–2533 | Feeding and preparation. Preserve 2530 for the feeding sequence. The tool hand and body channels also serve the strike as described above. |
 | 2573, 2574, 2575, 2578, 2580, 2581 | Bare and shod gait, kicks in first and third person. Use 055zy's kick for standing X. |
 | 055zhd | Bath performance, separate from combat |
+| 2742 | Drinking from a bowl with both hands (28 Dec 2026). Used for Lisuna's bowl of milk: [GOING-HOME.md](GOING-HOME.md#her-voice-that-evening). |
 | 2659 | Gameplay camera reference |
 
 [S] The three stunt boards and the running tackle clip supplied the order, contacts and tempo for the paired action. [G] The throws, mount, leg reap, alternating ground attacks, drops and shove use authored pairing. There is no two-person skeletal recording of this complete sequence.

@@ -170,7 +170,7 @@ HH.waterFood16=(()=>{
       // The spring.
       const at=(q,r)=>q&&Math.hypot(P.x-q.x,P.z-q.z)<r&&Math.abs(P.y-q.y)<2.2;
       if(!meeting&&(at(L.spring,2.4)||at(well,3))){
-        if(watched()){leg.hint='Not with them at the spring.';return false}
+        if(watched()){if(!/Wait here/.test(leg.hint||''))leg.hint='Not with them at the spring.';return false}   // at the meeting place the way to wait stays readable (28 Dec: it was covered, and nobody could tell how to go on)
         if(w>.08){
           ask(leg,'Y / E · Drink at the spring');
           if(use){act='drink';actLen=actT=Math.min(5.5,DRINK_MIN+w*1.6);scoopT=.35;face=well&&Math.hypot(well.x-P.x,well.z-P.z)>.4?c117Yaw(well.x-P.x,well.z-P.z):P.yaw;return true}

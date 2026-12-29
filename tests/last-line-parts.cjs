@@ -7,11 +7,14 @@ async function down(X,pics){
   /* she comes along the beach like anybody: some 45 m off first, where the game fetches the first recordings by itself, and only then into sight of her */
   await J('(()=>{const a=HH.lisunaDays.live().L.aulinai;let g=null;for(let r=45;r<64&&!g;r+=6)for(let k=0;k<24;k++){const x=a.x+Math.sin(k/24*6.283)*r,z=a.z+Math.cos(k/24*6.283)*r;if(c117Gy(x,z)>SEA+.6){g=[x,z];break}}if(g){P.x=g[0];P.z=g[1];P.y=groundY(Math.floor(P.x),Math.floor(P.z))+1.02;P.vx=P.vy=P.vz=0}return g})()');
   {const t=Date.now();let r=false;while(!r&&Date.now()-t<15000){r=await J("HH.lastVoice16.ready('lisuna_last_02')&&HH.lastVoice16.ready('lisuna_last_03')");if(!r)await wait(150)}ok(r,'coming down the beach, the game has her first words ready ('+((Date.now()-t)/1000).toFixed(1)+' s)'+(r?'':' '+JSON.stringify(await J('({err:HH.lastVoice16.err,ac:typeof AC!=="undefined"&&AC&&AC.state,vol:S.volume})'))))}
-  let b=null;for(let n=0;n<12&&!b;n++){for(const d of[15,14,13,12,17,20]){b=await put(d);if(b){ok(true,'she stands '+d+' m off with a clear line to her');break}}if(!b){if(!n)console.log('     no place yet: '+JSON.stringify(await J('(()=>{const L=HH.lastLine16,a=HH.lisunaDays.live()&&HH.lisunaDays.live().L.aulinai;return{spot:!!L.spot,on:L.on,err:L.err,site:a&&[a.x,a.z],me:[P.x,P.z]}})()')));await wait(700);await J('(HH.lastLine16.lies(HH.lisunaDays.live().L.aulinai),1)')}}if(!b){ok(false,'no way down to her');return false}
-  let q=await until(q=>q.live,'seeing her',30000);ok(q.live&&/Aulinai\?/.test(q.said||''),'she sees somebody lying there: '+q.said);if(pics){for(let i=0;i<20;i++){const o=await J('(()=>{const s=HH.lastLine16.lies(HH.lisunaDays.live().L.aulinai),a=Math.atan2(P.x-s.x,P.z-s.z)-P.yaw;return Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))})()');if(o<.12)break;await wait(60)}await shot('1-she-sees-her')}   /* her head comes round first */
+  let b=null;for(let n=0;n<12&&!b;n++){for(const d of[15,14,13,12,17,20]){b=await put(d);if(b){ok(true,'she stands '+d+' m off with a clear line to her');break}}if(!b){if(!n)console.log('     no place yet: '+JSON.stringify(await J('(()=>{const L=HH.lastLine16,a=HH.lisunaDays.live()&&HH.lisunaDays.live().L.aulinai;return{spot:!!L.spot,on:L.on,err:L.err,site:a&&[a.x,a.z],me:[P.x,P.z]}})()')));await wait(700);await J('(HH.lastLine16.lies(HH.lisunaDays.live().L.aulinai),1)')}}
+  /* on a rocky shore there is no long clear line to her anywhere. The game lets her be found from close by, and within four steps nothing hides her (finds, 055zzzzzze): so the test comes round the rock like a player */
+  let short=false;if(!b)for(const d of [10,8,6.5,5,3.6]){b=await put(d,true);if(b){short=true;ok(true,'no long clear line to her on this shore: she comes round the rock, '+d+' m off');break}}
+  if(!b){ok(false,'no way down to her');return false}
+  if(short)await stick(-.5);let q=await until(q=>q.live,'seeing her',30000);if(short)await stick(0);ok(q.live&&(short?/Aulinai[?!]/:/Aulinai\?/).test(q.said||''),'she sees somebody lying there: '+q.said);if(pics){for(let i=0;i<20;i++){const o=await J('(()=>{const s=HH.lastLine16.lies(HH.lisunaDays.live().L.aulinai),a=Math.atan2(P.x-s.x,P.z-s.z)-P.yaw;return Math.abs(Math.atan2(Math.sin(a),Math.cos(a)))})()');if(o<.12)break;await wait(60)}await shot('1-she-sees-her')}   /* her head comes round first */
   const v0=await J('Math.hypot(P.vx,P.vz)');await stick(-.4);q=await until(q=>q.ph==='run'||q.ph==='no','running',40000);ok(q.hold||q.ph==='no','then she runs, and nothing else is asked of the player: '+q.said);
   let top=0,fell=false,pic=false;for(let i=0;i<400;i++){q=await X.st();top=Math.max(top,q.v);const dip=await J('HH.lastLine16.dip');if(dip>.3)fell=true;if(pics&&dip>.7&&!pic){pic=true;await shot('2-she-falls')}if(q.ph==='knees'||q.ph==='cry')break;await wait(90)}
-  await stick(0);ok(top>4.6,'on a light push she runs flat out: '+top.toFixed(1)+' m a second');ok(fell,'she falls once on the way');q=await until(q=>q.ph==='cry','on her knees',30000);
+  await stick(0);if(short)console.log('     a short way: '+top.toFixed(1)+' m a second'+(fell?', and she falls':''));else{ok(top>4.6,'on a light push she runs flat out: '+top.toFixed(1)+' m a second');ok(fell,'she falls once on the way')}q=await until(q=>q.ph==='cry','on her knees',30000);
   const near=await J('Math.hypot(P.x-HH.lastLine16.kneel.x,P.z-HH.lastLine16.kneel.z)');ok(q.ph==='cry'&&near<.25,'and is on her knees beside her, '+near.toFixed(2)+' m from the place');
   const back=await J("(()=>{const h=HH.lastLine16.body;return[h.pose,h.corpse16===true]})()");ok(back[0]==='lastLie16'&&back[1],'Aulinai lies on her back, and dead');if(pics)await shot('3-her-hands');return !q.err;
 }
@@ -57,6 +60,44 @@ async function stays(X,pic,over){
 /* tapped at an even speed in the game's own time (this machine draws few frames): taps a second, or 'held'. Every recording it asks for, in order */
 const TAP=(rate)=>`(()=>{const L=HH.lastLine16;clearInterval(window.__tap16);window.__takes16=window.__takes16||[];const r=${JSON.stringify(rate)};window.__tap16=setInterval(()=>{if(L.ph!=='cry'){__padDown(0,0);clearInterval(window.__tap16);return}__padDown(0,r==='held'?1:(L.t*r%1)<.2*r?1:0)},5);return 1})()`;
 module.exports={
+  async music(X){
+    const {J,ok,wait,press,until,shot,stick}=X;
+    await J(`(()=>{const play=NIGHT16.sting;window.__plays57=0;NIGHT16.sting=function(name,o){
+      const c=play(name,o);if(name==='two-taps'){window.__plays57++;window.__cue57=c}return c
+    };return true})()`);
+    if(!await down(X,false))return;
+    for(let i=0;i<3;i++){await press(pad.A);await wait(700)}
+    await until(q=>q.ph==='still','quiet',90000);
+    await X.page.waitForSelector('#lisunaNight:not([hidden])',{timeout:120000});
+    await choose(X,/Turn her other hand over/);
+    await choose(X,/Tap twice/);
+    const song=await choose(X,/Cover her face/);
+    ok(has(song,'two taps','last line')&&await J('__plays57===0'),'the taps and the harvest song stand alone');
+    await choose(X,/Get up/);
+    ok(await X.free(),'the player gets up');
+    await wait(2300);
+    ok(await J('__plays57===0 && SCORE16.silentUntil>performance.now()'),'no cue while she stands on the beach');
+    await shot('01-on-the-beach');
+    // Start just inland on this island, walk with the stick and observe the real pooled stream.
+    const move=()=>J(`(()=>{const h=HH.lisunaDays.live().L.start,b=HH.lastLine16.spot;
+      for(let r=24;r<=68;r+=2)for(let i=0;i<18;i++){
+        const a=Math.atan2(h.x-b.x,h.z-b.z)+(i%2?1:-1)*i*.09,x=b.x+Math.sin(a)*r,z=b.z+Math.cos(a)*r,y=c117Gy(x,z);
+        if(y<SEA+3||!standOK(x|0,(y+.1)|0,z|0)||get(x|0,terrainHeights[(x|0)+(z|0)*SX],z|0)===SAND)continue;
+        P.x=x;P.z=z;P.y=y;P.yaw=Math.atan2(x-h.x,z-h.z);P.pitch=0;return r
+      }return 0})()`);
+    ok(await move()>0,'there is dry land in the direction of home');
+    await stick(-.5);await wait(900);await stick(0);
+    for(let i=0;i<50&&!await J('!!window.__cue57 && __cue57.a.currentTime>.3');i++)await wait(200);
+    const state=()=>J(`(()=>{const c=window.__cue57;return {plays:__plays57,shore:HH.openAir16.near,gain:c?.v,loop:c?.a.loop,t:c?.a.currentTime,err:c?.a.error?.code||HH.openAir16.err||NIGHT16.err}})()`);
+    const q=await state();
+    ok(q.plays===1&&q.t>.3&&q.gain>0&&!q.loop&&!q.err,'one audible, non-looping cue inland '+JSON.stringify(q));
+    await shot('02-away');
+    if(!q.plays)return;
+    await J('(S.music=false,1)');await wait(3000);
+    ok((await state()).gain<.004,'turning music off silences the cue');
+    await J('(S.music=true,1)');await wait(800);
+    ok((await state()).gain<.004&&(await state()).plays===1,'turning music back on does not replay it');
+  },
   /* one of her own knots on a rock above the beach (055zzzzzzz): a player who stops there hears "My knot."; a player who runs past it does not */
   async knot(X){
     const{J,press,wait,shot,stick,ok}=X,K=()=>J("(()=>{const K=HH.herKnot16,v=HH.lastVoice16;return{ok:K.ok,x:K.x,y:K.y,z:K.z,ph:K.ph,t:+K.t.toFixed(2),d:K.d||99,held:!!K.held,said:HH.lastLine16.said||'',err:K.err,verr:v.err,log:v.log,cur:v.cur,hold:HH.lastLine16.hold,took:!!HH.signs16.q?.story.strandKnot,off:Math.hypot(HH.lastLine16.spot.x-K.x,HH.lastLine16.spot.z-K.z)}})()");

@@ -102,6 +102,12 @@ function playthrough(picks,legs={},resume,listen="heard",preset={}){
   assert.match(gave,/^“You kicked so hard, before you were born,”/);assert.doesNotMatch(gave,/shore after dark/);
   assert.doesNotMatch(none,/shore after dark|kicked so hard/);
   console.log('PASS the third morning remembers whether she let him go');
+  // Aulinai: her mother moves the name herself when she was on the beach, or when the whole village was at the wall (055zzzzzzz4).
+  const third=x=>playthrough(picks,{},undefined,'heard',x).texts['The third morning'];
+  assert.match(third({strand:'cape',strandHeard:'ralena'}),/moved it before I was awake/);
+  assert.match(third({strand:'home',grave16:{x:1,z:1,yaw:0,set:[0],on:'himal'}}),/moved it before I was awake/);
+  assert.match(third({strand:'cape',strandHeard:''}),/I will move her name/);
+  console.log('PASS the third morning: Aulinai’s name');
 }
 // Every scene camera stands outside both round houses' berms.
 function assertOutside(cams){

@@ -15,13 +15,13 @@ HH.reach16 = (() => {
   const PALM = .07, by = new Map(), R = { err: null, miss: 0, solved: 0 }; let cur = null, full = false, inside = false, busy = 0;
   const make = () => ({ on: false, eye: false, w: null, k: [0, 0], p: [new Float64Array(3), new Float64Array(3)], e: [new Float64Array(3), new Float64Array(3)], roll: [0, 0], out: [0, 0], wrist: [.1, .1], A: new Float64Array(6), rl: [0, 0], wr: [0, 0], f: [null, null], fk: [new Array(20).fill(0), new Array(20).fill(0)], fs: [null, null], miss: [0, 0] });
   const get = d => { const id = +d.uid; let q = by.get(id); if (!q) by.set(id, q = make()); return q; }, PLAIN = {};
-  function hand(d, s, x, y, z, k, o) { if (!d || !(k > 0)) return; const q = get(d), t = q.p[s]; o = o || PLAIN; t[0] = x; t[1] = y; t[2] = z; q.k[s] = k > 1 ? 1 : k; q.roll[s] = o.roll || 0; q.out[s] = o.out || 0; q.wrist[s] = o.wrist ?? .1; if (!q.on) { q.on = true; busy++; } }
+  function hand(d, s, x, y, z, k, o) { if (!d || !(k > 0)) return; const q = get(d), t = q.p[s]; o = o || PLAIN; t[0] = x; t[1] = y; t[2] = z; q.k[s] = k > 1 ? 1 : k; q.miss[s] = 9; /* metres, until it is solved */ q.roll[s] = o.roll || 0; q.out[s] = o.out || 0; q.wrist[s] = o.wrist ?? .1; if (!q.on) { q.on = true; busy++; } }
   function fingers(d, s, from, to, u) { if (!d) return; const F = BHANDS.poses, a = F[from], b = F[to], q = get(d), o = q.fk[s]; if (!a || !b) return; for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) o[i * 4 + j] = a[i][j] + (b[i][j] - a[i][j]) * u; q.f[s] = o; if (!q.on) { q.on = true; busy++; } }
   function watch(d) { const q = get(d); if (!q.w) q.w = new Float32Array(26 * 16); if (!q.on) { q.on = true; busy++; } return q; }
   const of = d => { const q = d && by.get(+d.uid); return q && q.w && q.w[15] ? q.w : null; };
   function clear() { HH.lastThings16?.clear(); if (!busy) return; for (const q of by.values()) { q.on = false; q.k[0] = q.k[1] = 0; q.f[0] = q.f[1] = null; } busy = 0; }
   HH.on('poseBones:pose', function (A, D, dn, o) {
-    const q = cur; if (!q || !o || !o.pose117) return; const a = q.A;
+    const q = cur; if (!q || !o || o.pose117 === undefined) return; const a = q.A;
     if (q.f[0] || q.f[1]) { q.fs[0] = q.f[0]; q.fs[1] = q.f[1]; o.paleCaptureHands = q.fs; o.paleCaptureWeight = 1; }
     if (!(q.k[0] > 0 || q.k[1] > 0)) return; for (let s = 0; s < 2; s++) { const k = q.k[s] > 0 ? full ? 1 : q.k[s] : 0, n = 1 - k; q.rl[s] = q.roll[s] * k; q.wr[s] = .16 * n + q.wrist[s] * k; if (!k) continue;
       if (s) { A.ra = A.ra * n + a[3] * k; A.rf = A.rf * n + a[4] * k; A.rz = A.rz * n + a[5] * k; o._ry = (o._ry || 0) * n + q.out[1] * k; } else { A.la = A.la * n + a[0] * k; A.lf = A.lf * n + a[1] * k; A.lz = A.lz * n + a[2] * k; o._ly = (o._ly || 0) * n - q.out[0] * k; } }
@@ -29,7 +29,7 @@ HH.reach16 = (() => {
   }, { id: 'poseBones:pose@reach16', owner: 'claudeA', order: 9500 });
   const J = new Float64Array(3);
   { const was = poseBones; poseBones = function (b, D, dn, an, mv, t, o) {
-    if (!busy || inside || !o || !o.pose117 || !dn) return was.apply(this, arguments); const q = by.get(+dn.uid); if (!q || !q.on) return was.apply(this, arguments);
+    /* everybody a scene draws has the field pose117; on her own feet (055zzzc) it is null, and until 28 Dec she was left out here: her hand never moved */ if (!busy || inside || !o || o.pose117 === undefined || !dn) return was.apply(this, arguments); const q = by.get(+dn.uid); if (!q || !q.on) return was.apply(this, arguments);
     let r; inside = true; cur = q; try {
       if (q.k[0] > 0 || q.k[1] > 0) {
         /* first with the arms wherever the pose has them: the shoulders come out of this */ const k0 = q.k[0], k1 = q.k[1]; q.e[0].fill(0); q.e[1].fill(0); full = true; q.A.fill(0); q.A[1] = q.A[4] = .3; r = was.apply(this, arguments);

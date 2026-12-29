@@ -1,2 +1,4 @@
 # made by build.py for each build (the offline copy reads it)
 game/files.json
+# what Python leaves behind when a tool imports another
+__pycache__/

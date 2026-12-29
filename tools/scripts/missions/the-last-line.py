@@ -1,11 +1,11 @@
 # Finding Aulinai dead on the shore. A script to discuss, 25 December 2026: Jessie's answers to eleven questions are marked [S], what is proposed is marked [P].
-# What is in the game today is the short scene `strand` in source/main/055zzzc-lisuna-days.js: this replaces it once Jessie says yes.
+# In the game since 26 and 28 December 2026: source/main/055zzzzzze, 055zzzzzzk (the beach), 055zzzzzzz3 and 055zzzzzzz4 (going home). docs/GOING-HOME.md.
 M.unbuilt = True
-M.all_in = 'all recorded by Jessie (62 files, 28 December 2026); 45 can be heard in the game, 17 wait for parts that are not built'
+M.all_in = 'all recorded by Jessie (69 files, 28 December 2026), and all of them can be heard in the game'
 M.title = 'The Last Line'
 M.folder = 'lisuna/open/the-last-line'
 M.sub = 'Lisuna, from the second day, optional. If she goes back to the first strand and finds Aulinai. Playable screenplay, shot sequence and voice lines for Lisuna, Asha, Oren, Dara, Ralena and two from the village'
-M.status = '**A draft to discuss. The beach is in the game to try** (the run, the tapping, who hears, everything on the sand up to getting up again). Taking her home, burying her there and everything after are not. **From 26 December nothing in it is narrated:** Jessie: “You should be able to see it from what they\'re doing, and then the caption should only be what they\'re saying.” Jessie, 25 December 2026: “I want when Lisuna finds Aulinai dead to be super emotional, she runs over there screaming and breaks down”.'
+M.status = '**In the game to try, all of it**: the beach, taking her home, the wall at Himal, the stones, burying her on the shore, and Asha (28 December, `docs/GOING-HOME.md`). **From 26 December nothing in it is narrated:** Jessie: “You should be able to see it from what they\'re doing, and then the caption should only be what they\'re saying.” Jessie, 25 December 2026: “I want when Lisuna finds Aulinai dead to be super emotional, she runs over there screaming and breaks down”.'
 M.intro = [
     'Nobody sends you here. Gulls are going round over the beach where the boat came in, and one of Lisuna’s own knots is caught on a rock. You go down to see. Then you see her, and you run.',
     'Scene contract. ||What Jessie decided on 25 and 26 December is marked [S]. The words under the picture are only ever words somebody is saying; everything else on these pages is something you see or hear. What is my idea is marked [P] and waits for a yes or a no: the words of the song, what its last line means, what is in her hand, and who says what at the wall.',
@@ -103,6 +103,17 @@ lisuna_last_28 | Lisuna | Huse. | All of it. | hoarse | One word. She doesn’t 
 asha_last_03 | Asha | Ko laume taki aatha. Ta kauthes ma nuvonka. | That’s who it’s for. She isn’t coming home. | after a long time, letting go of being angry | [P] What the last line is, and why nobody sings it. | That song is for her. She will not come home again. | slow, letting go | say=slow, softening
 lisuna_last_29 | Lisuna | Ne te lasoniltha, Asha. | I already did, Asha. | quietly, not looking up | If you found her before the walk home. Asha has just asked her to promise never to sing the last line. | I sang it, Asha. | quietly | say=quietly
 asha_last_04 | Asha | Ilu si tensitha. | Then you know what it’s for. | stopped walking, all the teasing gone | The jar comes down off her hip. | So you know. | stopped, plain | say=plain, quiet
+''')
+
+# ---------------- that evening: her voice is gone ----------------
+M.L('''
+asha_last_05 | Asha | Ne si ma sililtha. Kauthes lenu. | I didn’t hear you. Say it again. | walking, half turned back, not worried yet | That evening, at the start of the long way, if she knows nothing. | I did not hear you. Say it again. | easy, half turned away | say=easy, light
+asha_last_06 | Asha | Sin vuha ma aatha. Si hai hulilne? | Your voice is gone. Who were you calling? | she has stopped, and now she looks | She guesses at a quarrel or a goat. | You have no voice. Who did you call? | stopped, quieter | say=quieter, worried
+lisuna_last_37 | Lisuna | Vena. | The sea. | no voice at all, only breath | A true answer that tells her nothing. | The sea. | almost no voice | say=whispering, hoarse
+asha_last_07 | Asha | Ta elvilne? | Did it answer? | gently teasing, then not | Lisuna says nothing to this. | Did it answer? | gentle
+asha_last_08 | Asha | Kehi. Eval. Ne lenontha. | All right. Walk. I’ll talk. | letting it go | If you stay silent. | Good. Walk. I will do the talking. | kind, plain
+asha_last_09 | Asha | Ma lenu. Ne lenontha. | Don’t talk. I’ll talk. | low, close beside her | If the village stood at the wall that day. She knows why the voice is gone. | Do not speak. I will speak. | low, close
+dara_last_02 | Dara | Sin vuha ma aatha. Ne ma kulontha. Aulin nala. | You’ve no voice left. I won’t ask. Hold the lamp. | dry, tired, already working | At the treeline at night. For Dara this is tenderness. | You have no voice. I will not ask. Hold the lamp. | dry, tired | folder=dara; say=dry, tired
 ''')
 
 # ======================= the screenplay =======================
@@ -218,9 +229,19 @@ M.p('Above the line of weed, or the sea will open it. You choose the place, you 
 M.say('lisuna_last_25')
 M.h('What it changes')
 M.cue('F10', 'That evening, whatever you chose. Her voice is gone until the next morning: everything she says is hoarse, and everybody hears it.')
+M.d('A shout comes out as air. Her hand goes to her throat, and stays there a moment. She can still whistle.')
+M.p('**Asha, at the start of the long way, if she knows nothing yet.** You can answer her or say nothing:')
+M.say('asha_last_05', 'asha_last_06', 'lisuna_last_37', 'asha_last_07', 'asha_last_08')
+M.p('**If the village stood at the wall that day,** Asha does the talking for both of them:')
+M.say('asha_last_09')
+M.p('**Dara, at the treeline that night:**')
+M.say('dara_last_02')
+M.p('**The bowl.** When she comes home that evening her mother is still up, on her knees beside a lamp, with a bowl of warm goat’s milk and dark honey. If her mother was not on the beach there is a choice: **tell her,** or **say nothing.**')
+M.d('Tell her: “Mom…” comes out, and then her mouth moves and nothing comes. Her mother looks at the sand on her knees, and up at her face again, and asks nothing. She holds out the bowl.')
+M.d('You drink it. Hold the button and she lifts it; three swallows, and every one of them hurts. Let go and she lowers it. Then her mother comes close on her knees and lays her palm against her cheek, and Lisuna’s eyes close.')
 M.p('**Asha. If you had already promised her** (The Long Way) not to sing the last line:')
 M.say('asha_last_02', 'lisuna_last_28')
-M.d('Asha puts the jar down. It takes her a long time.')
+M.d('Asha puts the jar down, and the lamp she came with. It takes her a long time.')
 M.say('asha_last_03')
 M.p('**If you find Aulinai first, and Asha asks for the promise afterwards**, there is a third answer beside yes and saying nothing:')
 M.say('lisuna_last_29', 'asha_last_04')
@@ -378,7 +399,9 @@ A draft for Jessie, 25 December 2026: "I want you to work on a script for a side
 
 **In the game to try** (`source/main/055zzzzzze-last-line.js`): the signs that lead down to her in Lisuna's free time (gulls, one line of bare feet, the cord on a rock; the Eagle Eye picks them out, `docs/FOLLOWING-HER.md`), and the mission begins only when she sees her; she sees somebody lying there, runs on a light push of the stick, falls once, and is on her knees with her hands on her; A tapped to scream, louder the faster you tap; who hears (her mother, the boat, or nobody); then everything on the sand, acted and not narrated (`055zzzzzzk-last-line-acted.js`): her mother holding her until she stops, the eyes, the boot prints, the braid lifted into the light, the two taps, the song to its last line, the strip of red wool; covering her face with a stone on every corner, or sitting with her. The older parts stay: the two knots, Ralena moving her name, Mateo finding what she was covered with.
 
-**Not built:** carrying her home, burying her on the shore, telling the others and the argument about her mark, Asha finishing or breaking the promise, the clue on Gil's sleeve. All 62 recordings are in the game's files (28 December) and 45 of them can be heard. Seventeen wait for the parts that are not built: Lisuna 22, 23 and 25 to 29, and the ten the others say. The beach sounds like a beach, and her cries come back off that island's own cliffs (`docs/OPEN-AIR-SOUND.md`).
+**The second half** (28 December 2026, `source/main/055zzzzzzz3-going-home.js`, `055zzzzzzz4-going-home-played.js`, `docs/GOING-HOME.md`): the lift; carrying her on the stick while the weight sinks in Lisuna's arms; her mother at her head, or at the quern ("Mom."); the wall at Himal and the one who moves; the stones, carried and set by hand; a grave dug in the black sand and what one tide does to it; Asha with the jar at dusk; the third answer on the long way home ("I already did, Asha."); the third morning; and the mound Mateo can walk up to. The song is Two Taps (`docs/GOING-HOME.md`), Jessie's choice of 28 December 2026.
+
+The clue on Gil's sleeve (3 below) is built too (`055zzzzzzz5-red-sleeve.js`). Her voice is gone that evening too (`055zzzzzzzg-no-voice.js`): no computer effect, only the parts of Jessie's own recordings that are breath and no tone. Its seven short lines (`asha_last_05` to `09`, `dara_last_02`, `lisuna_last_37`) were approved and recorded by Jessie on 28 December 2026 and play while they walk. All 69 recordings are in the game's files. The beach sounds like a beach, and her cries come back off that island's own cliffs (`docs/OPEN-AIR-SOUND.md`).
 
 ## What Jessie decided (25 December 2026)
 
@@ -402,9 +425,9 @@ A draft for Jessie, 25 December 2026: "I want you to work on a script for a side
 
 ## To discuss
 
-1. **The last line.** "The field's empty. Go home. I'll bring the light." It is the line you sing when you stop waiting for somebody. Yes, or something else?
-2. **Asha.** Finishing the song can break the promise you made her. She finds out from your voice. Is she angry, or does she let it go, as written?
-3. **What is in the hand.** A strip of red wool off Gil's sleeve. The mended sleeve then has to be on his model from the third day.
+1. **The last line.** Settled, 28 December 2026. Jessie: "You pick what you think is best for both, and begin". It stays: "The field's empty. Go home. I'll bring the light." It is what Lisuna then does.
+2. **Asha.** Settled the same way. She lets it go, as written and as recorded: "That's who it's for. She isn't coming home."
+3. **What is in the hand.** A strip of red wool off Gil's sleeve. The mended sleeve is on his arm from the morning after (28 December).
 4. **Nothing in the corner of the screen says it matters how loud you are.** The only hint is the picture of the houses, small and far up. I think that is right, and it means many players will be alone on that beach.
 5. **The same dress.** If Lisuna is wearing hers when she finds her, they are dressed alike and nobody says so. Is that right, or should Ralena say something?
 6. **At night.** One of the open times is after dark. Should the Pale hear her too? Not in the script.

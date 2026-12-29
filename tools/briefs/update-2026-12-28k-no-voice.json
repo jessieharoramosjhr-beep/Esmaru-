@@ -1,0 +1,95 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   TWO TAPS, AND NO VOICE",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Music-Brief.pdf": {
+   "title": "Two Taps is the song of The Last Line",
+   "sections": [
+    [
+     "What changed",
+     "The cello song, I’ll Bring the Light, is not played any more. Jessie, 28 December 2026: “It sounds good however the sounds sounds too electronic.” Two Taps takes its place: an instrumental of 52 seconds, made with Codex."
+    ],
+    [
+     "What it is",
+     "Two plucked notes close together. A wait. A little falling phrase, and much later a low bowed string comes in under it. They are the two taps Lisuna gave on the stone, that nobody answered."
+    ],
+    [
+     "When it plays",
+     "Once: the first time Lisuna walks inland off that beach. The same if she covered Aulinai, sat with her, buried her there, or carries her home in her arms. It steps back under Lisuna’s words and is gone before anybody else speaks."
+    ],
+    [
+     "When there is none",
+     "On the beach, at the quern, at the wall, at the stones and when Asha comes: only the sea, the wind and the people."
+    ],
+    [
+     "Where it stands",
+     "On the side branch, waiting for Jessie’s yes. It does not go to main before that. docs/GOING-HOME.md."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "The evening after the beach: Lisuna has no voice",
+   "sections": [
+    [
+     "What happens",
+     "She screamed for her best friend until there was nothing left to scream with. Until the next morning a shout comes out as air. Her hand goes to her throat. She can still whistle."
+    ],
+    [
+     "Who hears it",
+     "Asha, on the long way: “Your voice is gone. Who were you calling?” You can say “The sea.”, or nothing. If the village stood at the wall that day, Asha says: “Don’t talk. I’ll talk.” Dara, at the treeline: “I won’t ask. Hold the lamp.” Nobody is told who it was for."
+    ],
+    [
+     "The bowl",
+     "When she comes home her mother is still up, with a lamp and a bowl of warm goat’s milk and dark honey. If you tell her, “Mom…” is all that comes out. Ralena looks at the sand on her knees and asks nothing. Three swallows, and every one hurts."
+    ],
+    [
+     "Waiting",
+     "Seven short new lines in Keilan wait for Jessie: to approve, and to record. All of their words are already in the dictionary."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "No voice, and a bowl of milk",
+   "sections": [
+    [
+     "No new rule on the screen",
+     "Nothing says that her voice is gone. You notice it when she is hurt or shouts and only breath comes out. Whistling works as before."
+    ],
+    [
+     "The bowl",
+     "Go home that evening. Choose with up and down and A: tell her, or say nothing. Then hold A to lift the bowl and drink. Let go and she lowers it. After the third swallow her mother’s hand is on her cheek; A gets her up."
+    ],
+    [
+     "If you sleep first",
+     "Choosing to sleep that evening brings the same scene before the night."
+    ],
+    [
+     "The next morning",
+     "Her voice is back. Waiting an hour by day hardly helps; a night’s sleep does."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Task 59: no voice, and Two Taps on every way",
+   "sections": [
+    [
+     "No voice",
+     "055zzzzzzzg-no-voice.js, HH.noVoice16. cut(key) gives the voice module a take, a start and a length: slices of existing recordings with breath and no tone. No filter and no pitch change. The hand uses REACH16. One optional save field, story.hoarse16."
+    ],
+    [
+     "Two Taps",
+     "HH.openAir16.walk from the music branch, armed by the first Get up and by the start of the carry (tapsStep in 055zzzzzzz3). Opening a save never arms it. The cello stays in the files behind goingHome16.cello, off."
+    ],
+    [
+     "Before main",
+     "If the cello is not wanted back, take game/audio/music/lastline out: it is a download nobody hears."
+    ],
+    [
+     "Tests",
+     "PART=voice and PART=home of tests/going-home.cjs, tests/two-taps.cjs, PART=music of tests/last-line.cjs. docs/unfinished-work.md says which have passed."
+    ]
+   ]
+  }
+ }
+}

@@ -12,7 +12,7 @@
 
    Research (docs/VILLAGE-REALISM.md): [S] houses of the time were round or oval, of dry unhewn stone, half sunk, with a roof of
    beams under earth. [S] the island's rock is dark basalt, full of gas holes. [G] how much lichen and how dry the turf. */
-const SKIN16 = { miss: [], done: {}, loc: null, STONE: /^(rock82|cairn835|spiral834)/, OLD: /^dragold82/ };
+const SKIN16 = { miss: [], done: {}, loc: null, STONE: /^(rock82|cairn835|spiral834)/, OLD: /^dragold82/, SAND: /^home16(pit|heap)/ };
 const SKIN16_WORDS = `
 vec3 gSk=vec3(0.);float gSkO=1.;
 /* a stone: its colour, how open its cracks are, and the leaning of its broken face */
@@ -21,6 +21,9 @@ vec3 skStone(SFQ vec3 w,vec3 N,vec3 C,float s,float amt,float rust){vec3 b;vec4 
 /* the old dragon tree. Its scan carries colour but no bark, so it stood there like clay. [S, the art brief] a bundle of aerial roots grown together into
    flutes: grey-brown, ridged along its length, paler where the ridges catch the weather. The leaves keep the scan's own colour */
 const SKIN16_OLD = `
+/* black sand turned over by hand (055zzzzzzz4): clods and grains, darker where it is still wet from below */
+vec3 skSand(SFQ vec3 w,vec3 N,vec3 C){vec3 a=sfW(N);vec4 t=sfS(w.xz*.62)*a.y+sfS(w.zy*.62+.3)*a.x+sfS(w.xy*.62+.6)*a.z,u=sfS(w.xz*2.3+.17)*a.y+sfS(w.zy*2.3)*a.x+sfS(w.xy*2.3)*a.z;vec2 q=t.rg*2.-1.,k=u.rg*2.-1.;
+ gSk=C*(.34+1.02*t.b)*(.50+.96*u.b);gSkO=mix(.5,1.,t.a)*mix(.7,1.,u.a);vec3 b=vec3(q.x,0.,q.y)*.85+vec3(k.x,0.,k.y)*.8;return normalize(N+b*a.y+vec3(0.,q.y+k.y*.7,q.x+k.x*.7)*a.x+vec3(q.x+k.x*.7,q.y+k.y*.7,0.)*a.z);}
 vec3 skOld(SFQ vec3 w,vec3 N,vec3 C){float grn=smoothstep(-.005,.03,C.g-max(C.r,C.b));if(grn>.98){gSk=C;return N;}vec3 a=sfW(N);
  float tw=sin(w.y*.55+w.x*.4)*.16+sin(w.y*1.3+w.z*.7)*.05;vec4 x=sfR(vec2((w.z+tw)*.62,w.y*.115)),z=sfR(vec2((w.x-tw)*.62+.3,w.y*.115)),y=sfR(w.xz*.4);vec4 t=x*a.x+z*a.z+y*a.y;
  vec4 u=sfS(vec2(w.z*1.5,w.y*.42))*a.x+sfS(vec2(w.x*1.5,w.y*.42))*a.z+sfS(w.xz*.9)*a.y;
@@ -62,7 +65,7 @@ function skin16(r, vs, fs) {
     put('*uAmb+L116P))*vS;', '*uAmb+L116P))*mix(vS,1.,step(.5,uL116On));', 'made-up sun'); put('vec3 c=vC*lit;', 'vec3 c=(uL116On>.5?gSk:vC)*lit;', 'colour');
   } else if (fs.indexOf('uniform vec4 uLifeC,uLifeD;') >= 0 && vs.indexOf('attribute vec4 iC;') >= 0) {
     name = 'boulders'; words('uniform float uStone16;' + SKIN16_OLD);
-    put(flip, flip + `if(uStone16>1.5)n116=skOld(vL116W,n116,vC);else if(uStone16>.5)n116=skStone(vL116W,n116,vC*1.15,.9,.9,step(vL116W.y,${(SEA + 5).toFixed(1)}));`, 'surface');
+    put(flip, flip + `if(uStone16>2.5)n116=skSand(vL116W,n116,vC);else if(uStone16>1.5)n116=skOld(vL116W,n116,vC);else if(uStone16>.5)n116=skStone(vL116W,n116,vC*1.15,.9,.9,step(vL116W.y,${(SEA + 5).toFixed(1)}));`, 'surface');
     put(hem, 'vec3 hem116=mix(uL116G,uL116F,up116)*gSkO;', 'open sky'); put(amb, 'L116A*=gSkO;' + amb, 'shade');
     put('*vBl)*vS;', '*vBl)*(uStone16*uL116On>.5?1.:vS);', 'made-up sun'); put('vec3 col=vC*lit;', 'vec3 col=(uStone16*uL116On>.5?gSk:vC)*lit;', 'colour');
   } else if (vs.indexOf('attribute float aW;') >= 0 && vs.indexOf('uWind') >= 0) {
@@ -84,7 +87,7 @@ if (typeof STW_COL111 !== 'undefined') STW_COL111.splice(0, STW_COL111.length, [
 /* which of the instanced shapes are stone. Asked once a shape a frame, while its own shader is in use (the same place as 036 and 054) */
 { const old = ib82Mesh; ib82Mesh = function (name) { const m = old.apply(this, arguments);
   if (F119.inFlush && IB82.prog && IB82.prog.p) { const p = IB82.prog.p; if (!SKIN16.loc || SKIN16.loc.p !== p) SKIN16.loc = { p, u: gl.getUniformLocation(p, 'uStone16') };
-    if (m.stone16 === undefined) m.stone16 = SKIN16.STONE.test(name) ? 1 : SKIN16.OLD.test(name) ? 2 : 0; if (SKIN16.loc.u) gl.uniform1f(SKIN16.loc.u, m.stone16); }
+    if (m.stone16 === undefined) m.stone16 = SKIN16.STONE.test(name) ? 1 : SKIN16.OLD.test(name) ? 2 : SKIN16.SAND.test(name) ? 3 : 0; if (SKIN16.loc.u) gl.uniform1f(SKIN16.loc.u, m.stone16); }
   return m; }; }
 /* how dry the season has made the turf on the roofs: the same number the ground's grass gets (038) */
 { const old = drawHouses; drawHouses = function () { const pr = HS.prog, u = pr && pr.u && pr.u.uSkDry; if (u) { gl.useProgram(pr.p); gl.uniform1f(u, G119.dry ?? .4); } return old.apply(this, arguments); }; }

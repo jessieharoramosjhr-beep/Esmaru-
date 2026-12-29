@@ -16,7 +16,7 @@ The song once, one line after the other at the same tempo. No tune is fixed yet:
 
 Ralena on the beach: breath only. One sharp one when she sees who it is.
 
-## Lisuna (36 takes)
+## Lisuna (37 takes)
 
 **Voice.** 18. The same voice as her other takes. This is the most that voice is ever asked for. She starts as a girl calling a friend. She ends with almost no voice at all, and then she has to sing with what is left.
 
@@ -74,8 +74,9 @@ Ralena on the beach: breath only. One sharp one when she sees who it is.
 | `lisuna_last_27` | [worn-out, low, steady, holding back anger] Tahn EH-sehn... Ow-lee-NYE aah-thah. | Her name is Aulinai. | She has no voice left to argue with. This is the whole argument. | Tan esen Aulinai aatha. | Free |
 | `lisuna_last_28` | [worn-out, flat, unashamed voice] HOO-seh. | All of it. | One word. She doesn’t say sorry. | Huse. | Free |
 | `lisuna_last_29` | [worn-out, quiet, gentle] Neh teh lah-soh-neel-thah... Ahs-hah. | I already did, Asha. | If you found her before the walk home. Asha has just asked her to promise never to sing the last line. | Ne te lasoniltha, Asha. | Free |
+| `lisuna_last_37` | [whispering, hoarse] Veh-nah. | The sea. | A true answer that tells her nothing. | Vena. | Free |
 
-## Asha (4 takes)
+## Asha (9 takes)
 
 **Voice.** 32. The same voice as her supper takes. She taught them both the song. Here there is no music in her at all.
 
@@ -85,6 +86,11 @@ Ralena on the beach: breath only. One sharp one when she sees who it is.
 | `asha_last_02` | [very quiet, stunned] See teh... [low, certain] lah-soh-NEEL-kah. | You sang it to her. | *-ka*: nobody told her. She has worked it out from Lisuna’s voice. | Si te lasonilka. | Free |
 | `asha_last_03` | [long exhale] [slow, tired, softening voice] Koh low-meh TAH-kee aah-thah. [quiet, giving in] Tah kow-thehs mah noo-vohn-kah. | That’s who it’s for. She isn’t coming home. | [P] What the last line is, and why nobody sings it. | Ko laume taki aatha. Ta kauthes ma nuvonka. | Free |
 | `asha_last_04` | [quiet, plain, heavy voice] Ee-loo... see tehn-see-thah. | Then you know what it’s for. | The jar comes down off her hip. | Ilu si tensitha. | Free |
+| `asha_last_05` | [easy, light] Neh see mah see-leel-thah. Kow-thehs leh-noo. | I didn’t hear you. Say it again. | That evening, at the start of the long way, if she knows nothing. | Ne si ma sililtha. Kauthes lenu. | Free |
+| `asha_last_06` | [quieter, worried] Seen voo-hah mah aah-thah. See hye hoo-leel-neh? | Your voice is gone. Who were you calling? | She guesses at a quarrel or a goat. | Sin vuha ma aatha. Si hai hulilne? | Free |
+| `asha_last_07` | [gently teasing, then not] Tah ehl-veel-neh? | Did it answer? | Lisuna says nothing to this. | Ta elvilne? | Free |
+| `asha_last_08` | [letting it go] Keh-hee. Eh-vahl. Neh leh-nohn-thah. | All right. Walk. I’ll talk. | If you stay silent. | Kehi. Eval. Ne lenontha. | Free |
+| `asha_last_09` | [low, close beside her] Mah leh-noo. Neh leh-nohn-thah. | Don’t talk. I’ll talk. | If the village stood at the wall that day. She knows why the voice is gone. | Ma lenu. Ne lenontha. | Free |
 
 ## Oren (1 take)
 
@@ -94,13 +100,14 @@ Ralena on the beach: breath only. One sharp one when she sees who it is.
 |---|---|---|---|---|---|
 | `oren_last_01` | [low, quick, gruff voice] Neh TEH-sehn hoh-kohn-thah. | I’ll carry the stones. | If you kept his secret. He looks at the ground, and Dara looks at him. | Ne tesen hokontha. | Free |
 
-## Dara (1 take)
+## Dara (2 takes)
 
 **Voice.** The same voice as her supper takes. Dry, tired, done with being told who is dead and who isn’t.
 
 | File | Paste this | What it means | How to say it | Keilan spelling | Keep under |
 |---|---|---|---|---|---|
 | `dara_last_01` | [dry, tired, final] Tah neh-REH-thoo nah-seen aah-eel-thah. | She was ours first. | If you told Dara the truth. She has had enough of ledgers. | Ta nerethu nasin aailtha. | Free |
+| `dara_last_02` | [dry, tired] Seen voo-hah mah aah-thah. Neh mah koo-lohn-thah. Ow-leen nah-lah. | You’ve no voice left. I won’t ask. Hold the lamp. | At the treeline at night. For Dara this is tenderness. | Sin vuha ma aatha. Ne ma kulontha. Aulin nala. | Free |
 
 ## Ralena (1 take)
 
@@ -193,3 +200,10 @@ Ralena on the beach: breath only. One sharp one when she sees who it is.
 | Asha | That’s who it’s for. She isn’t coming home. | Ko laume taki aatha. Ta kauthes ma nuvonka. | That song is for her. She will not come home again. |
 | Lisuna | I already did, Asha. | Ne te lasoniltha, Asha. | I sang it, Asha. |
 | Asha | Then you know what it’s for. | Ilu si tensitha. | So you know. |
+| Asha | I didn’t hear you. Say it again. | Ne si ma sililtha. Kauthes lenu. | I did not hear you. Say it again. |
+| Asha | Your voice is gone. Who were you calling? | Sin vuha ma aatha. Si hai hulilne? | You have no voice. Who did you call? |
+| Lisuna | The sea. | Vena. | The sea. |
+| Asha | Did it answer? | Ta elvilne? | Did it answer? |
+| Asha | All right. Walk. I’ll talk. | Kehi. Eval. Ne lenontha. | Good. Walk. I will do the talking. |
+| Asha | Don’t talk. I’ll talk. | Ma lenu. Ne lenontha. | Do not speak. I will speak. |
+| Dara | You’ve no voice left. I won’t ask. Hold the lamp. | Sin vuha ma aatha. Ne ma kulontha. Aulin nala. | You have no voice. I will not ask. Hold the lamp. |

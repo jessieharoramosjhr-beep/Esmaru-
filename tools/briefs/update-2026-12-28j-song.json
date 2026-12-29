@@ -1,0 +1,14 @@
+{"label": "E S M A R U   /   28 DECEMBER 2026   •   ONE CELLO", "footer": "Current direction   /   Earlier editions follow for reference", "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Music-Brief.pdf": {"title": "I’ll Bring the Light: made again, one cello", "sections": [
+   ["What Jessie said", "28 December 2026, about the first version: “it sounds too much like the Avatar soundtrack, and I also don’t feel like it’s sad enough for the moment. Like that is literally her childhood best friend … you should literally feel her pain for the music.” And: “I love me some Avatar, but just like not in this scenario. Like I feel like I don’t want to copy.”"],
+   ["What is gone", "The breath flute and ocarina, the running harp, horns, frame drums, gong, the big wet hall, and the swell that grew to a triumph and ended bright. Grief does not triumph. In this song none of it comes back."],
+   ["What it is now", "One solo cello, close and dry, played like a person crying: it starts and can’t, slides, shakes, sobs, breaks. It is Lisuna. Aulinai is a second cello that plays her own tune once, beside her, and stops in the middle of a note. She never plays again, and every place where she used to answer is left empty."],
+   ["The scream is her own", "The loudest moment is not a written tune. It is Lisuna calling for her mother on the beach, measured from the recordings and played on the string. Nothing in the song is louder."],
+   ["No comfort", "At the grave the bright note comes on the word for lamp and sinks. Then Lisuna plays Aulinai’s tune for her, and can’t play its last note. Two knocks."],
+   ["Where it stands", "Waiting for Jessie. It does not go to main before their yes. The notes, sources and checks are in docs/LAST-LINE-SONG.md."]]},
+  "Esmaru-v1.10-Development-Notes.pdf": {"title": "The Last Line: the new song in the game", "sections": [
+   ["Files", "game/audio/music/lastline/carry.m4a and light.m4a, made by tools/music/render-last-line.py. The two stems with her voice and the switch between mixes (G.voice) are gone."],
+   ["The song follows the walk", "steer() in 055zzzzzzz3: at the end of a phrase of the lament it looks at how many seconds of walking are left. A long way, and the lament comes round again. Nearly home, and it goes on to the part that breaks. It never jumps in the middle of anything."],
+   ["If the song is rendered again", "The seconds in SECT come from the manifest. If a part changes length, change them too. PART=home of tests/going-home.cjs checks both jumps."]]}
+ }}

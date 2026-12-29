@@ -260,8 +260,10 @@ HH.shots16 = (() => {
     }
   }
   // choose the way through for one group: direction and, behind her, height, one step a metre; from: where the lens is now, or NaN
+  // mate: which side somebody walks on, right beside her (+1 her right): the lens keeps to the other one (055zzzzzzz4)
+  const mate4 = () => { const f = PLANS[RT.leg]?.mate; return f ? f() : 0; };
   function lay(gi, from) {
-    const g = GROUP[gi], T = TRK[gi], w = g.b - g.a, W2 = g.up ? w * 2 : w, R = RIG[g.kind], d = W.run ? R.run : R.d, m0 = floor(W.s), top = min(floor(RT.len), KM - 1), last = g.up ? g.up + w - 1 : g.b - 1; let n = 0;
+    const ms = gi ? 0 : mate4(), g = GROUP[gi], T = TRK[gi], w = g.b - g.a, W2 = g.up ? w * 2 : w, R = RIG[g.kind], d = W.run ? R.run : R.d, m0 = floor(W.s), top = min(floor(RT.len), KM - 1), last = g.up ? g.up + w - 1 : g.b - 1; let n = 0;
     while (n <= WIN && m0 + n <= top && RAY[(m0 + n) * NF + last]) n++;
     T.m0 = m0; T.n = n; T.all = m0 + n > top; T.t = D.now; if (!n) return;
     for (let i = 0; i < W2; i++) VAL[n * 18 + i] = 0;
@@ -271,7 +273,7 @@ HH.shots16 = (() => {
       let b = VAL[N + i], bj = i, t;
       if (c > 0 && (t = VAL[N + i - 1] + .2) < b) { b = t; bj = i - 1; } if (c < w - 1 && (t = VAL[N + i + 1] + .2) < b) { b = t; bj = i + 1; }
       if (g.up && (t = VAL[N + (hi ? i - w : i + w)] + .5) < b) { b = t; bj = hi ? i - w : i + w; }
-      VAL[k * 18 + i] = b + off * off * .5 + gap * gap * 5 + near * near * 1.6 + (v > 127 ? .45 : 0) + (hi ? .06 : 0) + (r < g.min ? 25 : 0); WAY[k * 18 + i] = bj;
+      VAL[k * 18 + i] = b + off * off * .5 + gap * gap * 5 + near * near * 1.6 + (v > 127 ? .45 : 0) + (hi ? .06 : 0) + (r < g.min ? 25 : 0) + (ms && FAN[g.a + c] * ms > -8 * RAD ? .5 + FAN[g.a + c] * ms : 0); WAY[k * 18 + i] = bj;
     }
     let i = 0, b = 1e9; for (let j = 0; j < W2; j++) { const a = from === from ? (FAN[g.a + j % w] - from) / (10 * RAD) : 0, u = from === from && g.up ? (j >= w ? 1 : 0) - D.up : 0, t = VAL[j] + a * a * .3 + u * u * .6; if (t < b) { b = t; i = j; } }
     for (let k = 0; k < n; k++) { const c = i % w, hi = i >= w; T.o[k] = FAN[g.a + c]; T.h[k] = hi ? 1 : 0; SMO[k] = ((RAY[(m0 + k) * NF + (hi ? g.up : g.a) + c] & 127) - 1) * SMALL; i = WAY[k * 18 + i]; }
@@ -281,7 +283,7 @@ HH.shots16 = (() => {
   function even(a, n) { for (let k = 0; k < n; k++) { let s = 0, c = 0; for (let j = max(0, k - 2); j <= min(n - 1, k + 2); j++) { s += a[j]; c++; } SMO[k] = s / c; } for (let k = 0; k < n; k++) a[k] = SMO[k]; }
   const along = (a, T, s) => { const q = clip(s - T.m0, 0, T.n - 1.001), i = max(0, floor(q)), j = min(T.n - 1, i + 1); return a[i] + (a[j] - a[i]) * max(0, q - i); };
   // Metres from s for which this travelling shot holds; a walk's end counts as forever.
-  function holds(gi, s) { const T = TRK[gi], m = GROUP[gi].min; if (!T.n) return 0; let k = max(0, floor(s - T.m0)); const k0 = k; while (k < T.n && T.r[k] >= m) k++; return k >= T.n && T.all ? 99 : max(0, k - k0 - (s - T.m0 - k0)); }
+  function holds(gi, s) { if (gi && GROUP[gi].kind === BESIDE && mate4() === GROUP[gi].side) return 0; const T = TRK[gi], m = GROUP[gi].min; if (!T.n) return 0; let k = max(0, floor(s - T.m0)); const k0 = k; while (k < T.n && T.r[k] >= m) k++; return k >= T.n && T.all ? 99 : max(0, k - k0 - (s - T.m0 - k0)); }
   function fresh4(gi, live) { if (D.now - TRK[gi].t > .5 || TRK[gi].m0 > W.s + 1) lay(gi, live ? Z[ORB] : NaN); }
 
   // ---------- looking for a placed shot, a little every frame ----------

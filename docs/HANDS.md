@@ -101,3 +101,10 @@ Jessie: "Fix ralenas hand". In The Last Line Ralena closes Aulinai's eyes. On so
 - **Now:** `bend()` in `source/main/055zzzzzzk-last-line-acted.js` works the bend out from the ground, so the shoulder ends 37 cm over the face. When bending less is not enough she comes up off her heels (`mup`).  Her other hand rests higher on her thigh the straighter her back is, and where the sand is much higher under her she kneels nearer (`mclose`).
 - **The way back:** a hand sent straight from one place to the next goes through whoever is between. Taking Lisuna in her arms again, both hands went up through her face for half a second. Now they open beside her first and close from the sides. Look at the frames between two places, not only at the ends.
 - **Gap:** no source was found for how far a kneeling person of 50 bends to reach the ground; the numbers are measured on the game's own body.
+
+## Lisuna's own hands while you walk as her (28 December 2026)
+- **What was wrong:** two gestures were written and never moved: her hand to the red strip in her belt when she sees Gil's sleeve, and her hand to her throat when her voice is gone. REACH16 only took people in a scene pose, and on her own feet she has none (`pose117` is null).
+- **Why nobody saw it:** `PART=sleeve` asked how far off the palm was, and a hand that was never solved answered 0. It answers 9 metres now, until it is solved.
+- **Now** (`055zzzzzzj-reach.js`): everybody a scene draws is taken, with or without a pose. On island 36366325 the palm ends 1.4 cm from the belt and 1.3 cm from the throat.
+- **Seen from her own eyes:** the throat is out of sight, 32 cm under the lens. So the hand comes up 33 cm in front of it first, at the height of her chin, and then goes in. Before a gesture on her own feet is called done, look at it from her eyes.
+- **Elbows near the face:** with a hand at the mouth the upper arm has to turn in (`out` about 1.1). At .35, right for a hand in the lap, the elbow went up behind her.

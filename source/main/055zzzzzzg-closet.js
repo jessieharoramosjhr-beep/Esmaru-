@@ -249,7 +249,7 @@ const CLOSET16 = (() => {
       /* the lesson leads her in, softly: a goal and a marker until she goes in or walks off */
       tick(dt, leg, use) {
         if (!ST.on || !C.ready || !place().ok) return; const n = near();
-        /* only the day's own idle line gives way: a drink at the spring, a root, a date palm speak first */ const idle = !leg.hint || leg.hint.endsWith('Plans');
+        /* only the day's own idle line gives way: a drink at the spring, a root, a date palm speak first */ const idle = !leg.hint || leg.hint.endsWith('Plans') && !/Wait here|· Begin/.test(leg.hint);   /* 29 Dec: at the spring, where she waits for Asha, this covered the way to wait, and nobody could tell how to go on */
         if (idle && !ST.s.asha && !ST.s.cut && kinds && p.tod < .6 && !ctx.story.asha) { const e = asha(); if (e && Math.abs(e.y - P.y) < 1.6 && Math.hypot(e.x - P.x, e.z - P.z) < 2.1) { leg.hint = 'Y / E · Ask Asha to braid my hair'; if (use) return 'closet:asha'; } }
         if (lead()) { leg.noPin = false; leg.target = leg.target || MARK; MARK.x = AT.sx; MARK.y = AT.y; MARK.z = AT.sz; leg.goal = 'See what Mother wants'; if (idle) leg.hint = 'She is in the house, holding something up to the light'; if (Math.hypot(P.x - AT.sx, P.z - AT.sz) > 40 && (far += dt) > 4) p.flags.pegsLater = true; }
         /* somebody who already knows how needs no showing (Jessie: "the option will be there before"): Y a step short of the pegs. Walking right up to the pegs is what starts the showing */

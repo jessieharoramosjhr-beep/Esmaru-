@@ -31,7 +31,7 @@
 | [game/audio/music/night/boat.m4a](../../../game/audio/music/night/boat.m4a) | 292146 |
 | [game/audio/music/night/crawl-bed.m4a](../../../game/audio/music/night/crawl-bed.m4a) | 778184 |
 | [game/audio/music/night/crawl-tension.m4a](../../../game/audio/music/night/crawl-tension.m4a) | 778872 |
-| [game/audio/music/night/manifest.json](../../../game/audio/music/night/manifest.json) | 23132 |
+| [game/audio/music/night/manifest.json](../../../game/audio/music/night/manifest.json) | 23548 |
 | [game/audio/music/night/rage.m4a](../../../game/audio/music/night/rage.m4a) | 300268 |
 | [game/audio/music/night/ralena-fight.m4a](../../../game/audio/music/night/ralena-fight.m4a) | 1002906 |
 | [game/audio/music/night/ralena-letgo.m4a](../../../game/audio/music/night/ralena-letgo.m4a) | 672558 |
@@ -42,6 +42,7 @@
 | [game/audio/music/night/sting-safe.m4a](../../../game/audio/music/night/sting-safe.m4a) | 147655 |
 | [game/audio/music/night/sting-voice.m4a](../../../game/audio/music/night/sting-voice.m4a) | 113183 |
 | [game/audio/music/night/tide.m4a](../../../game/audio/music/night/tide.m4a) | 203546 |
+| [game/audio/music/night/two-taps.m4a](../../../game/audio/music/night/two-taps.m4a) | 847952 |
 | [game/audio/music/night/woods.m4a](../../../game/audio/music/night/woods.m4a) | 745964 |
 | [game/audio/music/polished2/RESEARCH-AND-CREDITS.md](../../../game/audio/music/polished2/RESEARCH-AND-CREDITS.md) | 7861 |
 | [game/audio/music/polished2/bigbaka-children.m4a](../../../game/audio/music/polished2/bigbaka-children.m4a) | 1728260 |

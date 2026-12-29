@@ -19,7 +19,7 @@
      still    then only the sea. Twelve seconds and more. Then the pages: held by her mother, who says nothing, or alone; her own hair round the other arm; the song, to its last line;
               the shut hand; and what the player does with her.
    Cause and effect: story.strandHeard ('ralena', 'crew', ''), strandSong, strandBraid, strandCloth, strand and strandWith go into her days' own story (055zzzc), which the third morning reads.
-   Around it: the signs on the way down (SIGNS16, KNOT16), the recorded voices (LASTVOICE16), how the beach sounds (OPENAIR16). Not built yet: carrying her home and burying her there (LIFT16 and BURY16 are ready for it), telling the others, her hoarse voice that evening.
+   Around it: the signs on the way down (SIGNS16, KNOT16), the recorded voices (LASTVOICE16), how the beach sounds (OPENAIR16). What comes after: taking her home (GOING HOME 16, 055zzzzzzz3 and 4) and her lost voice that evening.
    Research: docs/BURIAL.md (rigor, eyes that don't stay shut), docs/CINEMATIC-EMOTION.md. How far a scream carries over surf is [G].
    Performance: nothing is allocated while she runs or cries; one more body in the leg's own cast. */
 HH.lastLine16 = (() => {

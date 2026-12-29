@@ -1,0 +1,45 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   HANDS",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Her own two hands",
+   "sections": [
+    [
+     "The milk",
+     "Hold A and Lisuna lifts the bowl with both hands, elbows out, and her head goes further back as it empties. It follows a take Jessie filmed for it. Three swallows, as before."
+    ],
+    [
+     "The stones",
+     "When she bends down to pick up a stone or lay it on Aulinai, only the two arms that carry it are in the picture. Before, a third arm of hers could swing across."
+    ],
+    [
+     "Aulinai stays ahead",
+     "On the night Lisuna runs after her, Aulinai now runs as fast as Lisuna from six and a half metres, and faster the nearer she comes. Nobody catches her before she stops by herself."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Hands, and who is seen through the lens",
+   "sections": [
+    [
+     "The bowl",
+     "In the milk scene left and right were changed over, so both women’s arms crossed. In HH.reach16.hand side 0 is the person’s own left. Somebody sitting opposite has it the other way round. The numbers from Jessie’s take are in docs/GOING-HOME.md; the footage stays out of the repository."
+    ],
+    [
+     "Bending down in first person",
+     "Where a scene lowers the lens, the actor’s own body has to move out of it (bent() in 055zzzzzzz4). Otherwise the lens sinks into her, and her arm or her uncovered chest comes into the picture."
+    ],
+    [
+     "What to watch",
+     "A palm can be within a centimetre of its place and still be the wrong hand. Look at the pictures taken in the middle of a movement, not only at its end: the third arm was there for half a second each time."
+    ],
+    [
+     "The chase",
+     "The rubber band in 055zzzb follows Lisuna’s real speed. tests/aulinai-ravine.cjs fails if she comes within 3.2 m on the way."
+    ]
+   ]
+  }
+ }
+}

@@ -50,7 +50,8 @@ HH.openDays16=(()=>{
       }
       if(!hunt&&!later&&!ready())choices.push(['Wait until '+when,()=>{wait(hour);back()}]);
       if(!hunt&&!night&&!later&&!ctx.story.wood?.terminalReason&&!sisters())choices.push(['Wait until 15:00',()=>{wait(15);back()}]);
-      if(!later&&(!ready()||hunt))choices.push(['Sleep until morning',()=>{wait(night?7.5:6,true);if(!HH.killMemory16?.night(ctx,p,back))back()}]);   // what she killed comes back first (055zzzzn)
+      if(!later&&(!ready()||hunt))choices.push(['Sleep until morning',()=>{const bed=()=>{wait(night?7.5:6,true);if(!HH.killMemory16?.night(ctx,p,back))back()},N=HH.noVoice16;if(N?.owed?.(ctx.story)&&N.here)N.milk(N.here(),bed);else bed()}]);   // her mother is still up, that evening (055zzzzzzzg)
+        // what she killed comes back first (055zzzzn)
       if(watch&&!p.flags.skipWatch)choices.push(p.route==='watch'?['Leave the watch',()=>{p.route='';back()}]:['Watch the ship from the cliff',()=>{p.route='watch';back()}]);
       if(!hunt&&!night&&!p.flags.ground&&p.tod<.6)choices.push(['Grind grain with Mother',()=>{p.route='mill';back()}]);
       party?.menu(choices,back);

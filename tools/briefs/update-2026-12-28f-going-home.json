@@ -1,0 +1,148 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   TAKING AULINAI HOME",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Taking her home, on the stick",
+   "sections": [
+    [
+     "What Jessie asked",
+     "28 December 2026: “You pick what you think is best for both, and begin, make a song to convey the emotion, make it based off the keilan music, and the script, and cinematic music.” So the second half of The Last Line is built as it was written."
+    ],
+    [
+     "The way",
+     "Lisuna lifts her and carries her on your stick, at the pace somebody can. The weight sinks in her arms. Press A to hold her up again; leave it and Lisuna goes down on a knee and has to get up. The way keeps to dry ground and takes no drop. A long way is cut once, in the dark, and the day has moved on."
+    ],
+    [
+     "The wall",
+     "At Himal the neighbours stand in the gap. Hold A while Lisuna’s arms begin to shake. One person moves, and who it is comes from what the player did in the last two days. If nobody has a reason, it is her mother, on the wrong side of the wall."
+    ],
+    [
+     "The stones",
+     "Fifteen of them, picked up and set by hand: up to three in her arms, A to pick up, A to lay them. The others carry too, and step aside for her. The last one is always hers."
+    ],
+    [
+     "On the beach instead",
+     "Look for level black sand above the tide and press A at “Here”. Dig with A; the sand runs back in while she rests. Too low, and one tide takes the top stones. Y puts them back."
+    ],
+    [
+     "On screen",
+     "One or two words and a button in the bottom right corner. No box, no bar. Captions are only what somebody says."
+    ],
+    [
+     "Not done yet",
+     "Played on the virtual controller, not on a real phone or a real pad. Lisuna’s hoarse voice that evening is not built."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "The Last Line, to its end",
+   "sections": [
+    [
+     "What was decided",
+     "28 December 2026, Jessie: “You pick what you think is best for both, and begin.” The harvest song keeps its last line: “The field’s empty. Go home. I’ll bring the light.” And Asha, who had a promise that it would not be sung, lets it go: “That’s who it’s for. She isn’t coming home.”"
+    ],
+    [
+     "Four ways",
+     "Take her home. Cover her face. Sit with her until the tide turns. Bury her where she lies."
+    ],
+    [
+     "Her mother",
+     "If she heard and came, she walks at Aulinai’s head with a hand under it. If nobody came, she is at the quern when Lisuna walks up with Aulinai in her arms. “Mom.” The stone stops."
+    ],
+    [
+     "The wall of Himal",
+     "“She’s one of the Pale. Himal is for our own.” “Her name is Aulinai.” Nobody moves, and then somebody does: Dara, Asha or Oren, by what the player did for them. If nobody has a reason, Ralena kneels outside the wall: “Here, then. I’ll carry with you.” On the third day somebody has put a stone there, and it was not you."
+    ],
+    [
+     "The light",
+     "Asha comes at dusk with the water jar and a lit lamp, and sets both down. The Keilan word for a kept light is aulin, and it is inside Aulinai’s name. Their saying is: where there is a lamp, a person comes home. The song ends on “I’ll bring the light.” Nobody in the scene says any of this."
+    ],
+    [
+     "The red sleeve",
+     "The strip of red wool in Aulinai’s shut hand came off Gil’s sleeve. On the mornings he comes for water his left sleeve is sewn up with the wrong thread. If Lisuna has the strip, her hand goes to her belt when she sees him. No lens turns to it and nobody speaks of it."
+    ],
+    [
+     "What the island keeps",
+     "Where she lies stays, on every later day and in Mateo’s days. He can walk up to a mound of stones, and nobody tells him whose it is. The people at the wall remember what they did."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Music-Brief.pdf": {
+   "title": "“I’ll bring the light”: waiting for Jessie",
+   "sections": [
+    [
+     "What Jessie asked",
+     "28 December 2026: “make a song to convey the emotion, make it based off the keilan music, and the script, and cinematic music”, and: “Send me the music for approval before it’s pushed to main.”"
+    ],
+    [
+     "What it is",
+     "One song in two parts, on the harvest song’s own notes and the Keilan instruments. The first carries her home and stops at the wall, where there is no music at all. The second opens at the last stone and finishes the line that was never sung."
+    ],
+    [
+     "Two mixes",
+     "One with Lisuna’s recorded voice in it, and one with instruments only. The game plays the one without the voice until Jessie chooses."
+    ],
+    [
+     "Status",
+     "Not approved. It has not gone to main. The notes, the sources and how it was made are in docs/LAST-LINE-SONG.md."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "A grave in black sand, and a jar made by hand",
+   "sections": [
+    [
+     "The hollow",
+     "Dug by hand in black sand: damp and dark on the inside, a loose dry bank round it, lying as the beach lies. Damp sand stands steeper than dry, so the walls hold while the bank slides. Afterwards a low heap with the marks of hands in it, and the stones on that."
+    ],
+    [
+     "The jar",
+     "Every water jar in Lisuna’s days is new. The islanders built pots by hand from coils of clay, without a wheel, and fired them in open fires. So it is a little uneven, rubbed smooth, with dark clouds where the smoke lay. Sources: docs/GOING-HOME.md."
+    ],
+    [
+     "The mill",
+     "Two round stones of dark basalt full of bubbles, the upper one turned on the lower with a peg of wood, meal along the rim, and the grass kept clear around it. Her mother kneels to it on both knees with both hands on it."
+    ],
+    [
+     "Dusk on black sand",
+     "Black sand gives back almost no light, and the beach lies in the cliff’s shadow in the evening, so a scene there needs a light of its own and the sea behind it. One clay lamp is enough: warm on the faces, dark past two metres, the last of the sky on the water."
+    ],
+    [
+     "Weight",
+     "Aulinai hangs in Lisuna’s arms: the head goes back, the far arm hangs straight, and both swing late when she turns. Lisuna’s arms shake before she says anything."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+   "title": "Taking Aulinai home",
+   "images": [
+    [
+     "qa/going-home/home-1-the-lift.jpg",
+     "Lisuna lifts Aulinai off the sand. From here she is carried on the stick."
+    ],
+    [
+     "qa/going-home/home-11-one-after-the-other.jpg",
+     "The wall at Himal. Oren picks up a stone, and then the others do."
+    ],
+    [
+     "qa/going-home/home-13-her-face.jpg",
+     "Inside, because Oren spoke. Both hands on her face before the stones."
+    ],
+    [
+     "qa/going-home/alone-2-the-quern.jpg",
+     "If nobody was told, her mother is at the mill. Dark basalt, turned by hand."
+    ],
+    [
+     "qa/going-home/alone-12-outside-the-wall.jpg",
+     "If nobody speaks, she is laid outside the wall."
+    ],
+    [
+     "qa/going-home/asha-6-they-stay.jpg",
+     "On the beach instead. Asha comes at dusk with water and a lamp."
+    ]
+   ]
+  }
+ }
+}

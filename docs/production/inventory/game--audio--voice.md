@@ -62,6 +62,11 @@
 | [game/audio/voice/asha/asha_last_02.mp3](../../../game/audio/voice/asha/asha_last_02.mp3) | 61240 |
 | [game/audio/voice/asha/asha_last_03.mp3](../../../game/audio/voice/asha/asha_last_03.mp3) | 113485 |
 | [game/audio/voice/asha/asha_last_04.mp3](../../../game/audio/voice/asha/asha_last_04.mp3) | 53299 |
+| [game/audio/voice/asha/asha_last_05.mp3](../../../game/audio/voice/asha/asha_last_05.mp3) | 63748 |
+| [game/audio/voice/asha/asha_last_06.mp3](../../../game/audio/voice/asha/asha_last_06.mp3) | 67510 |
+| [game/audio/voice/asha/asha_last_07.mp3](../../../game/audio/voice/asha/asha_last_07.mp3) | 39506 |
+| [game/audio/voice/asha/asha_last_08.mp3](../../../game/audio/voice/asha/asha_last_08.mp3) | 70017 |
+| [game/audio/voice/asha/asha_last_09.mp3](../../../game/audio/voice/asha/asha_last_09.mp3) | 55807 |
 | [game/audio/voice/asha/asha_supper_01.mp3](../../../game/audio/voice/asha/asha_supper_01.mp3) | 70017 |
 | [game/audio/voice/asha/asha_supper_02.mp3](../../../game/audio/voice/asha/asha_supper_02.mp3) | 80466 |
 | [game/audio/voice/asha/asha_supper_03.mp3](../../../game/audio/voice/asha/asha_supper_03.mp3) | 119754 |
@@ -84,6 +89,7 @@
 | [game/audio/voice/dara/dara_knot_04.mp3](../../../game/audio/voice/dara/dara_knot_04.mp3) | 85482 |
 | [game/audio/voice/dara/dara_knot_05.mp3](../../../game/audio/voice/dara/dara_knot_05.mp3) | 125188 |
 | [game/audio/voice/dara/dara_last_01.mp3](../../../game/audio/voice/dara/dara_last_01.mp3) | 61240 |
+| [game/audio/voice/dara/dara_last_02.mp3](../../../game/audio/voice/dara/dara_last_02.mp3) | 98021 |
 | [game/audio/voice/dara/dara_supper_01.mp3](../../../game/audio/voice/dara/dara_supper_01.mp3) | 65002 |
 | [game/audio/voice/dara/dara_supper_02.mp3](../../../game/audio/voice/dara/dara_supper_02.mp3) | 78794 |
 | [game/audio/voice/dara/dara_supper_03.mp3](../../../game/audio/voice/dara/dara_supper_03.mp3) | 86736 |
@@ -196,6 +202,7 @@
 | [game/audio/voice/lisuna/lisuna_last_34.mp3](../../../game/audio/voice/lisuna/lisuna_last_34.mp3) | 68763 |
 | [game/audio/voice/lisuna/lisuna_last_35.mp3](../../../game/audio/voice/lisuna/lisuna_last_35.mp3) | 95513 |
 | [game/audio/voice/lisuna/lisuna_last_36.mp3](../../../game/audio/voice/lisuna/lisuna_last_36.mp3) | 76287 |
+| [game/audio/voice/lisuna/lisuna_last_37.mp3](../../../game/audio/voice/lisuna/lisuna_last_37.mp3) | 36581 |
 | [game/audio/voice/lisuna/lisuna_mock_coward_01.mp3](../../../game/audio/voice/lisuna/lisuna_mock_coward_01.mp3) | 71271 |
 | [game/audio/voice/lisuna/lisuna_mock_isthatall_01.mp3](../../../game/audio/voice/lisuna/lisuna_mock_isthatall_01.mp3) | 53299 |
 | [game/audio/voice/lisuna/lisuna_mock_stupid_01.mp3](../../../game/audio/voice/lisuna/lisuna_mock_stupid_01.mp3) | 76287 |
