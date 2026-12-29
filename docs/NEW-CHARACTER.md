@@ -29,7 +29,7 @@ It needs a built game (`python3 build.py`) and Playwright. `GAME=<folder>` takes
 | `seed` | the number under a face of the `--mix` sheet; everything not said here comes from it | `12` |
 | `face` | a feature from another of our people: `brows eyes nose mouth jaw chin cheeks ears forehead`, `shape` (the outline), `head` | `{ "nose": "g09", "ears": "g22" }` |
 | `pull` | a feature made larger, smaller, wider: the same shapes as the creator's sliders. Two numbers: their right and left | `{ "nose.w": -20 }` |
-| `skin` | words, or numbers: `depth` 100 to 1300, `tint` 0 to 100, `freckles sun moles lips tired lines marks scar` | `"brown, golden"` |
+| `skin` | words, or numbers: `depth` 100 to 1300, `tint` 0 to 100, `freckles sun moles lips tired lines marks scar`, and `mole`, the one dark mole everybody sees: 1 under the left eye, 2 the right, 3 beside the lip, 4 chin, 5 temple, 6 nose | `"brown, golden"` |
 | `eyes` | a colour, two colours, or the eyes of one of our people | `"amber"`, `["brown", "hazel"]`, `"of g11"` |
 | `hair` | `style`, `colour`, `sun` (bleached), `grey`; `line`: the hairline, further back + or lower -, or [all, left temple, right temple, point]; `full`: fuller + or flatter - | `{ "style": "cropped", "line": 30 }` |
 | `brows`, `beard` | a hair colour or `"as the hair"`; `none stubble short full long chin lip`, with `length` | |
