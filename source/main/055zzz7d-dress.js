@@ -776,7 +776,8 @@ const GARB16 = (() => {
   }
   api.tick = () => { frame++; clock = performance.now(); work(); };   /* the lab has no frame of the game's own */
   /* behind a dark (WARM16, 055zzzzzzz): whoever is within so many metres and not dressed yet, with ms to do something about it. Says how many still wait */
-  api.hurry = (ms, within) => { if (!api.usable()) return 0; clock = performance.now(); let n = 0; for (const e of skins.values()) if (e.d < within && (e.state === 0 || e.state > 1)) { n++; if (e.state === 0) start(e); } if (n && ms) work(ms); return n; };
+  const cutTo = e => !e.model || typeof CLOTH16 === 'undefined' || CLOTH16.known(e.dn, e.model);   /* and the outline their hanging clothes are cut to */
+  api.hurry = (ms, within) => { if (!api.usable()) return 0; clock = performance.now(); let n = 0; for (const e of skins.values()) if (e.d < within && (e.state === 0 || e.state > 1 || e.state === 1 && !cutTo(e))) { n++; if (e.state === 0) start(e); } if (n && ms) work(ms); return n; };
   /* until everything asked for is there (tests, the lab) */
   api.finish = () => { let n = 0; while (n++ < 4000 && [...skins.values()].some(e => e.state === 0 || e.state === 2)) work(); return api.last; };
   if (typeof HH !== 'undefined' && typeof huProg === 'function') {
@@ -839,7 +840,7 @@ const GARB16 = (() => {
     const dressed = (dn, name, dist, opts) => {
       if (!dn || !api.usable() || opts && (opts.pale && !dn.storyWear16 || opts.corpse63 && PEOPLE16.gone(dn)) || PEOPLE16.sewn(name) || typeof WEAR16 !== 'undefined' && WEAR16.wearing(dn)) return true;
       const m = PEOPLE16.sets.get(name); if (!m || m.state !== 1) return true; const look = lookOf(dn, years); if (!look) return true;   /* no model there yet, or not in the Keilan's own clothes: nothing to wait for */
-      const e = ask('model:' + name, dn, look, name, dist); if (e && e.state === 1 && dist < reach() * 1.15) return true;
+      const e = ask('model:' + name, dn, look, name, dist), cut = CLOTH16.known(dn, name); if (e && e.state === 1 && cut && dist < reach() * 1.15) return true;
       m.used = m.drawn = performance.now(); m.at = dist; if (dist < m.d) m.d = dist; api.whole++; return false;
     };
     const take0 = PEOPLE16.take, drop0 = PEOPLE16.drop; PEOPLE16.take = function (dn, name, dist, opts) { return taken = dressed(dn, name, dist, opts) && take0.apply(this, arguments) || null; }; PEOPLE16.drop = function () { taken = null; return drop0.apply(this, arguments); };
@@ -855,7 +856,7 @@ const GARB16 = (() => {
       gl.useProgram(HU.prog.p); gl.uniform1f(u.uGarb16, hide); HU.now16 = dn; HU.over16 = hide > 1 ? dn : null;   /* nothing of the old body shows: 055zzzzzzx need not send it */
     }, { id: 'drawHumanMesh@garb16', owner: 'claudeB', order: 900001 });
     /* while a scene is still behind its first dark (055zzz7b), whoever is near gets dressed there, where a pause is not seen; that dark ends by itself after nine seconds */
-    if (PEOPLE16.ready) { const r0 = PEOPLE16.ready; PEOPLE16.ready = function () { if (!r0.apply(this, arguments)) return false; if (!api.usable() || !document.getElementById('arriving16')) return true; clock = performance.now(); let wait = false; for (const e of skins.values()) if (e.d < 9 && (e.state === 0 || e.state > 1)) { wait = true; if (e.state === 0) start(e); } if (wait) work(60); return !wait; }; }
+    if (PEOPLE16.ready) { const r0 = PEOPLE16.ready; PEOPLE16.ready = function () { if (!r0.apply(this, arguments)) return false; if (!api.usable() || !document.getElementById('arriving16')) return true; clock = performance.now(); let wait = false; for (const e of skins.values()) if (e.d < 9 && (e.state === 0 || e.state > 1 || e.state === 1 && !cutTo(e))) { wait = true; if (e.state === 0) start(e); } if (wait) work(60); return !wait; }; }
     const wetOf = new WeakMap(), rd = k => { const hp = HU.prog; return hp.u[k] ? Number(gl.getUniform(hp.p, hp.u[k])) || 0 : 0; };
     HH.on('drawHumanMesh:after', function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
       const e = mine; mine = null; if (!e || !dn) return; if (e.model) under(null); L = L || {}; let R = CM.people && CM.people.get(dn); if (!R) { R = wetOf.get(dn); if (!R) wetOf.set(dn, R = { n: 0, wet: 0, dirt: 0, blood: 0 }); if ((R.n++ & 15) === 0) { R.wet = rd('uBathWet'); R.dirt = rd('uDirt'); R.blood = rd('uBlood'); } }
