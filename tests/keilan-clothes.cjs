@@ -6,6 +6,7 @@
 //   and thigh from the front and from behind, standing, walking, running, kneeling and with the arms up. One magenta point there is a fault.
 //   The same is asked while the new clothes are still being made, when the old ones have to stay on.
 //   For the two under 18 also over a whole walk, picture by picture: no skin of the thighs above the knee, wherever it shows (28 Dec 2026).
+// QUERY='&bysize=1': as a phone draws them (055zzzzzzz8). This page opens as a computer, where that is off, so without it nothing of it is tested.
 // Saved: qa/keilan-clothes/people.jpg and young.jpg, everyone as the player sees them. FAST=1: three people only.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {chromium}=require('playwright');
@@ -23,7 +24,7 @@ const ok=(v,what)=>{console.log(v?'PASS':'FAIL',what);if(!v)bad.push(what)};
   await new Promise(r=>server.listen(0,'127.0.0.1',r));const W=360,H=560,browser=await chromium.launch({channel:'chromium',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   const ctx=await browser.newContext({viewport:{width:W,height:H},serviceWorkers:'block'});await ctx.addInitScript(()=>{const p0=performance.now.bind(performance);window.__T=null;performance.now=()=>window.__T===null?p0():window.__T;/* a clock of ours for the walk picture by picture */window.__HH_TEST=1;localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,quality:2}))});
   const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource/.test(m.text()))errors.push(m.text())});
-  const ev=s=>page.evaluate(s=>__fix111.ev(s),s);await page.goto('http://127.0.0.1:'+server.address().port+'/index.html?charlab&lisuna',{timeout:120000});
+  const ev=s=>page.evaluate(s=>__fix111.ev(s),s);await page.goto('http://127.0.0.1:'+server.address().port+'/index.html?charlab&lisuna'+(process.env.QUERY||''),{timeout:120000});
   await page.waitForFunction(()=>window.LISUNA_BODY&&(LISUNA_BODY.lab||LISUNA_BODY.error),null,{timeout:120000});await page.evaluate(()=>cancelAnimationFrame(CHARLAB.raf));
   ok(await ev(`typeof CLOTH16!=='undefined'&&typeof GARB16!=='undefined'&&!CLOTH16.err&&!GARB16.err`),'the clothes modules are there');
   // the bodies without a model of their own: one more switch in their program, for this test only (vM under .5 is body; hide painted on it has another colour than their skin; arms are left out, they swing across, and so is the seam between two bones)

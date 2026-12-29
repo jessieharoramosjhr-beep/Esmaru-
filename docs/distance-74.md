@@ -90,3 +90,11 @@ Running supper Chromebook. Latest output: 39s title. Passed: Homeward iPhone, su
 ### 2026-12-29 16:59 UTC · taken over by Claude on `claude/tender-ramanujan-f7n1rm`
 
 Jessie asked for 74 and then two missions of 75. Codex's last push was 16:47. Its commits are merged here and its branch is left as it was. The build from source is byte for byte Codex's build. `by-size-policy.cjs` and `mission-mesh.cjs` PASS (plant partition 3.06 → .86 ms, blur 1.05 → .35 ms, both in node, alone). Read through the cloth offset: `st.last` is the hips at the last step, for people who stand and people who sit, and a second drawing of the same picture adds nothing. `by-size.cjs` is running.
+
+### 2026-12-29 17:03 UTC · the supper comparison is through
+
+`tests/by-size.cjs` ALL PASS in about four minutes (one browser, nothing else running): all twelve views at two resolutions (1266x585 and 506x234). **1,409,011 triangles a picture instead of 1,822,030.** Visibly other points: .26 to .86 of a hundred. Brightness: at most .10 of 255. No page errors, and it is off on a computer.
+
+Looked at `qa/by-size/`: faces, hands, hair and the table are the same to the eye. One difference: the rush skirt of the woman nearest the lens (`later.jpg`, bottom left) has a few more grey streaks across the lap. Being measured: what it costs to leave the nearest person's cloth in full.
+
+`tests/keilan-clothes.cjs` opens the game as a computer, where the rule is off, so by itself it tests nothing of 74. New: `QUERY='&bysize=1'`.
