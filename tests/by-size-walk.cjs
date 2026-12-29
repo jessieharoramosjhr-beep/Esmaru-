@@ -2,7 +2,7 @@
 /* Somebody walks away from the lens, and nothing may be seen to change (055zzzzzzz8, BYSIZE16). Work sheet 74, docs/PERFORMANCE.md.
    In the body studio, as large as an iPhone's picture (585 points high) or its smallest (HIGH=234): Lisuna, a woman in rush with a plait, a man in a cloak. From 2 to 12 m away, walking, drawn twice at the
    same moment: with everything, and by size.
-     1. it is on, and from 8 m on it spares triangles;
+     1. it is on, spares triangles over the walk, and nowhere takes more than before;
      2. of the points somebody covers fewer than LIMIT in a hundred are visibly another colour (their hair and clothes swing a little between two pictures as well: that is measured and taken into account);
      3. nobody grows, shrinks or is missing: they cover as many points both ways, within three in a hundred;
      4. no errors.   Pictures: qa/by-size/walk-NAME.jpg, above everything, below by size, each person as large in the strip as at 2 m. Look at the heads. */
@@ -12,8 +12,9 @@ fs.mkdirSync(QA,{recursive:true});setTimeout(()=>{console.log('TIMEOUT');process
 const CAST=JSON.parse(fs.readFileSync(path.join(ROOT,'story/cast.json'))).people;
 (async()=>{const server=await L.serve(ROOT),browser=await chromium.launch({args:L.ARGS});
   const page=await browser.newPage({viewport:{width:Math.round(HIGH*.9),height:HIGH},serviceWorkers:'block'}),errs=[];page.on('pageerror',e=>errs.push(e.message));
-  await page.addInitScript(()=>{window.__HH_TEST=1;localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,quality:2}));
-    const P=WebGLRenderingContext.prototype;window.__tris=0;const a=P.drawArrays,e=P.drawElements;P.drawArrays=function(m,f,n){if(m===4)window.__tris+=n/3;return a.apply(this,arguments)};P.drawElements=function(m,n){if(m===4)window.__tris+=n/3;return e.apply(this,arguments)}});
+  /* a phone's own setting is 1 at most; at its lowest sharpness the game has also taken people's detail down (HU.res under .7), which the studio puts up again: quality 0 is the same to cloth */
+  await page.addInitScript(q=>{window.__HH_TEST=1;localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,quality:q}));
+    const P=WebGLRenderingContext.prototype;window.__tris=0;const a=P.drawArrays,e=P.drawElements;P.drawArrays=function(m,f,n){if(m===4)window.__tris+=n/3;return a.apply(this,arguments)};P.drawElements=function(m,n){if(m===4)window.__tris+=n/3;return e.apply(this,arguments)}},HIGH<300?0:1);
   await page.goto('http://127.0.0.1:'+server.address().port+'/index.html?charlab&lisuna&bysize=1',{timeout:120000});await page.waitForFunction(()=>window.LISUNA_BODY&&(LISUNA_BODY.lab||LISUNA_BODY.error),null,{timeout:120000});
   const ev=s=>page.evaluate(s=>__fix111.ev(s),s);
   await page.evaluate(()=>{cancelAnimationFrame(CHARLAB.raf);window.__far=2;CHARLAB.set({state:'walk',view:'full',subject:0,hud:false});CHARLAB.people[0].yaw=Math.PI-.35;
@@ -40,8 +41,8 @@ const CAST=JSON.parse(fs.readFileSync(path.join(ROOT,'story/cast.json'))).people
         out.push({m:AT[j],point:+B.point(F('mVP'),AT[j]).toFixed(4),all:all.n,by:by.n,covers:n,byCovers:m,off:+(off/Math.max(1,n)*100).toFixed(1),same:+(same/Math.max(1,n)*100).toFixed(1)})}}finally{performance.now=pn;B.on=true}
       return{on:B.on,out,err:F('[CHARLAB.err,CLOTH16.err,GARB16.err,PEOPLE16.err,ISW117.stat.err]').filter(Boolean),pic:s.toDataURL('image/jpeg',.93)}},[AT]);
     fs.writeFileSync(path.join(QA,'walk-'+id+(HIGH<585?'-low':'')+'.jpg'),Buffer.from(r.pic.split(',')[1],'base64'));console.log(id);for(const a of r.out)console.log('    ',JSON.stringify(a));
-    const far=r.out.filter(a=>a.m>=8),sum=(l,k)=>l.reduce((s,a)=>s+a[k],0);
-    ok(r.on&&sum(far,'by')<sum(far,'all'),id+': from 8 m on '+Math.round(sum(far,'by')/far.length)+' triangles instead of '+Math.round(sum(far,'all')/far.length));
+    const sum=(l,k)=>l.reduce((s,a)=>s+a[k],0),L0=r.out;
+    ok(r.on&&L0.every(a=>a.by<=a.all)&&sum(L0,'by')<sum(L0,'all'),id+': '+Math.round(sum(L0,'by')/L0.length)+' triangles over the walk instead of '+Math.round(sum(L0,'all')/L0.length)+', nowhere more than before');
     ok(r.out.every(a=>a.off<LIMIT+a.same),id+': at most '+Math.max(...r.out.map(a=>a.off))+' of a hundred of their points are visibly another colour');
     ok(r.out.every(a=>a.covers>60&&Math.abs(a.byCovers-a.covers)<=Math.max(6,a.covers*.03)),id+': as large both ways');ok(!r.err.length,id+': nothing threw '+r.err.join(' | '))}
   ok(!errs.length,'no page errors '+errs.slice(0,2).join(' | '));console.log(bad.length?bad.length+' FAILED':'ALL PASS');await browser.close();server.close();process.exit(bad.length?1:0)})().catch(e=>{console.log('FAIL '+(e&&e.stack||e));process.exit(1)});
