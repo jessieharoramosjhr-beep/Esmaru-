@@ -1,2 +1,6 @@
 # Wind in the open · task 87
 Branch gameplay/island-wind, from eb5f7ad. [G] The ambience targets in source/soundtrack/hearth-soundscape.js use rain and site bonuses but never read the wind felt by the character. Follow the outdoor route in [Place sound](PLACE-SOUND.md). Next, source a clear recording and check the island feed, slot budget and shelter. Untested.
+
+[S] Joseph Sardin, [Strong wind #4](https://bigsoundbank.com/strong-wind-4-s0154.html), CC0. Seconds 29–47 of the outdoor recording have a steady floor and a swell with no large peak transients. Mono, high pass at 75 Hz, normalized for the existing mobile bank. [G] The site is a sound reference, not a recording of the island. Use the existing [house transmission](PLACE-SOUND.md) and [shore exposure](OPEN-AIR-SOUND.md).
+
+[G] Performance checklist 1–4. Reuse a three-number buffer at audio tick rate. Sample windNow (foliage) and wind117 (clothing) once each. One wind bed at a time under the four-bed limit, existing seam, fade and idle cleanup. 5–8. No GPU, layout, per-frame objects or new clock. Read the current vectors, use audio time for smoothing, no change to saves. 9–10. Check the walk in isolation and inspect the resulting plot. No device timing yet.
