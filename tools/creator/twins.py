@@ -31,6 +31,7 @@ def face(b, g):
     """the young twin's face in the base's own points"""
     who = dict((a, n) for a, n, _ in GIVERS).get(g, g)
     if who == 'lisuna': return faces.lisuna(b)          # she is young: as she is
+    if g in ASIS: return faces.make(b, who)
     keep = faces.FACES[who]; faces.FACES[who] = young(keep); V = faces.make(b, who); faces.FACES[who] = keep; return V
 
 
@@ -45,13 +46,15 @@ def average(b, sexes):
 def build(tpl, dumps, out, g):
     t0 = time.time(); b = Base(); V = average(b, NOBODY[g]) if g in NOBODY else face(b, g); who = dict((a, n) for a, n, _ in GIVERS).get(g); d = BODY[NOBODY[g]] if g in NOBODY else 'dara-wren' if who == 'lisuna' else who if os.path.exists(f'{dumps}/{who}.json') else BODY[dict((a, q) for a, _, q in GIVERS)[g]]
     make, faces.FACES['@'] = faces.make, dict(sex=.5); faces.make = lambda *_: V
+    own = getattr(CAST.get(who), 'face', None) if g in HAND else None          # nose, lids, lips and bones as they were finished by hand: without it a sculpted person gave away the face they had before
+    if own: faces.CAST['@'] = type('Hand', (), dict(face=staticmethod(own)))
     keep = maker.Body.wrists; state = {}
     def uncut(s): state.update(P0=s.P.copy(), I0=s.I.copy(), W0=s.W.copy(), UV0=s.UV.copy(), F0=s.F.copy(), part0=s.part.copy()); keep(s)
     arms = maker.Body.arms
     def coarse(s, W): Q = arms(s, W); state.update(raw=W.copy(), coarse=Q.copy()); return Q
     maker.Body.wrists, maker.Body.arms = uncut, coarse
     try: p = maker.Body(tpl, f'{dumps}/{d}.json', '@')
-    finally: faces.make, maker.Body.wrists, maker.Body.arms = make, keep, arms
+    finally: faces.make, maker.Body.wrists, maker.Body.arms = make, keep, arms; faces.CAST.pop('@', None)
     t1 = time.time()
     if g in NOBODY: p.light()
     np.savez_compressed(f'{out}/{g}.npz', P=p.P, N=p.N, I=p.I, UV=p.UV, W=p.W, F=p.F, part=p.part, **(dict(ao=p.ao, cone=p.cone) if g in NOBODY else {}), eyes=p.eyes, nh=p.nh, O=p.O, K=p.K, ring=p.ring, cut=p.cut, seam=p.W0[p.t['hv'] >= 0], skull=p.skull(), names=p.t['names'], size=p.size, D=json.dumps(p.J['D']), body=d, **state, **{f'x_{k}_{q}': v for k, x in zip(('teeth', 'tongue'), p.x) for q, v in x.items()})
