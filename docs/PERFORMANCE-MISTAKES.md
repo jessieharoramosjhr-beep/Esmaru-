@@ -101,7 +101,7 @@ Every plant asked its age when the hour turned; five of the Pale bled in the sam
 
 ## 6. Shared values
 - **`HU.res` belongs to whoever is being drawn at that moment.** Read inside a draw it is not the device's quality; one figure far off made the store of clothes shrink for everybody.
-- **A module that keeps something between two halves of one job** (set at the head, read at the trunk) must hand it to `HH.bodyKeep` (from 1.14.47), or the next person's value is taken. One person's hairline got onto another like that.
+- **A module that keeps something between two halves of one job** (set at the head, read at the trunk) must hand it to `HH.bodyKeep` (from 1.14.48), or the next person's value is taken. One person's hairline got onto another like that.
 - **A picture may be drawn twice.** Each mirrored picture of the water made the sun's shadows a tenth shorter and never gave it back: from 44 m to ten centimetres in a minute at the shore. Whatever a second drawing changes, it puts back. Never write `x = x * .9` on something that outlives the picture.
 - **The clock can stand still or jump** (a page that slept, a scene that holds time, a test). A fire whose time ran backwards filled with numbers that are none, and a lamp without a number paints everything it reaches black. Hold the time between two pictures to 0 at least and .05 s at most.
 - **A guard that catches an error hides it.** Keep it in `api.err`, and have the test ask `.err === null` and `.on === true`. A module that had switched itself off once looked like a gain in speed.
@@ -119,7 +119,7 @@ picture, what it was doing, and every body made. Read its header first.
 - **A computer without a graphics chip paints with the processor,** and the page waits for it for up to 31 seconds. That is not the game. Leave out drawing, `clear`, `generateMipmap`, `copyTexImage2D` and instanced drawing while you time (PERFORMANCE.md, "Measuring").
   Leave out all of them: a test that kept only the plants (instanced) painted on for minutes behind its own back, and the next page it opened waited three minutes and gave up.
 - **A test paints only the pictures it looks at.** Ours for the light on her hands painted all six hundred steps up to a house and ran out of time after twenty minutes, twice. Switch the drawing calls off while she walks and on for the
-  picture; draw that one twice, for the first fills what the second needs (`__blind` in `tests/step-clock.js`; from 1.14.47 `blind` in `tests/one-light.cjs`).
+  picture; draw that one twice, for the first fills what the second needs (`__blind` in `tests/step-clock.js`; from 1.14.48 `blind` in `tests/one-light.cjs`).
 - **Let the game say when the dark has lifted, don't guess it.** Our own tool took the last long picture that named the warm-up among its seven dearest things. It was a second and a half early, and ten people made behind the
   dark, where nobody sees it, looked like ten stops in play. `tools/perf/play.cjs` asks `HH.warm16.busy` in every picture now (28 Dec).
 - **Both builds, the same place, the same moment.** Two pictures of the shore turned out to be two different shores, and one comparison read the same picture twice and found "no difference".

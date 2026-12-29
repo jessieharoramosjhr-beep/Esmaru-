@@ -84,7 +84,7 @@ picture is no longer rebuilt while this light is on. Phones on Performance get t
   back. It keeps its 44 m now (`039`; `PART=reach node tests/true-light.cjs`).
 - A fire's clock only goes forward (`055zzj`), and a lamp whose numbers are none never reaches a shader (`031`): it made black light for everything near it.
 
-## The light where you stand (28 Dec 2026, ONELIGHT16, 1.14.47)
+## The light where you stand (28 Dec 2026, ONELIGHT16, 1.14.48)
 Jessie, 24 Dec 2026: *"for some reason, the hands are like black"*. `source/main/055zzzzzzzj-one-light.js`, off with `HH.oneLight16.on = false`.
 
 **What was wrong.** How much daylight reaches somebody was asked of the one square of ground they stand on: all of it, .62 under leaves, nothing at all under anything solid. The earth roof of a round
