@@ -373,8 +373,8 @@ HH.stride16 = (() => {
   }
   function beta1(F, i) { return clamp(F.beta - .16 * max(0, 1 - (i ? F.gr : F.gl) / max(.3, (F.gl + F.gr) / 2)), .12, .75); }
   /* uphill the foot is set down further in front of the hips, and the weight comes up onto it after: the hip is more bent at the landing and the trunk leans over it [S] */
-  function xl1(F, i) { return F.xc * (1 - .35 * max(0, 1 - (i ? F.gr : F.gl) / max(.3, (F.gl + F.gr) / 2))) + (F.back ? 0 : HILLX * F.w * (1 - F.r) * ss(.05, .5, F.inc)); }
-  const HILLX = .14;
+  function xl1(F, i) { return F.xc * (1 - .35 * max(0, 1 - (i ? F.gr : F.gl) / max(.3, (F.gl + F.gr) / 2))) + (F.back ? 0 : F.w * ((HILLX + (RUNUP - HILLX) * F.r) * ss(.05, .5, F.inc) + RUNDN * F.r * ss(.03, .32, -F.inc))); }
+  const HILLX = .14, RUNUP = .12, RUNDN = -.10;
   function halfW(F, R) { const s = min(R.hipX * .92, .125 * R.K), g = lerp(lerp(.062, F.fem ? .052 : .058, ss(.4, 1.1, F.v)), .024, F.r) * R.leg / .978; return lerp(s, g, F.w) * F.hw * F.sx * (1 + .30 * F.w * min(1, 1.6 * abs(F.inc)) - .30 * F.w * min(1, 2 * abs(F.cross)) + (.30 * R.wide + .18 * R.old + F.pal * .58 * (1 - .45 * F.r)) * F.w); }   /* heavy people walk about 30 percent wider, old ones a little */
   /* ---------- A LEG AND THE HILL ----------
      Jessie, 29 Dec 2026, of a picture of the walk home: "her leg is going through the hill. Realistically, a human leg would kind of like bend to like the left and it would kind of shift their weight
@@ -411,11 +411,16 @@ HH.stride16 = (() => {
     for (let i = 0; i < n; i++) { const s = a + st * i, g = f.oy + k * s; GS[i] = gy(f.wx + dx * s, f.wz + dz * s, g) - g; }
     for (let i = 0; i < 9; i++) { const s = L * i / 8, i0 = max(0, floor((s - .06 * F.U - a) / st)), i1 = min(n - 1, ceil((s + .235 * F.U - a) / st)); let m = 0; for (let q = i0; q <= i1; q++) m = max(m, GS[q]); E[i] = min(.5, m); }
   }
+  /* RUNNING UPHILL (Jessie, 29 Dec 2026: "Are you able to translate the research you did on the footing on running as well?"). The foot comes down on its front half and the heel hangs in the air, higher
+     and higher towards the push-off [S, docs/MOVEMENT.md: a shift from the heel to the front of the foot as the grade goes up]. a: how far the heel is turned up about the ball of the foot, u: share of the
+     contact. Without it the leg was straight by half stance and the foot hung 24 mm over the slope. */
+  const BL = [0, 0]; function foreUp(F, u) { return F.back ? 0 : F.r * F.w * ss(.04, .36, F.inc) * (.12 + .50 * ss(.12, .95, u)); }
+  function ball(F, R, P, a) { const db = R.fb > .05 ? R.fb * F.sy : .135 * F.U, dh = R.fh > .02 ? R.fh * F.sy : .07 * F.U, c0 = cos(P), s0 = sin(P), c1 = cos(P + a), s1 = sin(P + a); BL[0] = db * (c0 - c1) + dh * (s1 - s0); BL[1] = db * (s1 - s0) + dh * (c1 - c0); }   /* P: how far the heel is up already */
   const E1 = f => max(f.E[1], f.E[2], .7 * f.E[3]);
   function overAt(f, w) { const x = clamp(w, 0, 1) * 8, i = min(7, x | 0), t = x - i, E = f.E, a = max(E[i], .5 * E[max(0, i - 1)] + .5 * E[i + 1]), j = i + 1, b = max(E[j], .5 * E[i] + .5 * E[min(8, j + 1)]); return a + (b - a) * t * t * (3 - 2 * t); }
   /* how deep the sole would be in the ground with the ankle here (0: it is clear of it) */
   function touch(F, R, ax, ay, az, p, r, tt, yaw, gap) {
-    const c = -sin(yaw), s = -cos(yaw), cp = cos(p), sp = sin(p), cr = cos(r), sr = sin(r), U = F.U, fx = c * cp, fy = sp, fz = s * cp, vx = -c * sp, vy = cp, vz = -s * sp, ux = vx * cr + s * sr, uy = vy * cr, uz = vz * cr - c * sr, wx = -s * cr + vx * sr, wy = vy * sr, wz = c * cr + vz * sr, k = R.ank * F.sy, w = .050 * U, h = .055 * U, b = .125 * U, q = .100 * U, ct = cos(p + tt), st = sin(p + tt);
+    const c = -sin(yaw), s = -cos(yaw), cp = cos(p), sp = sin(p), cr = cos(r), sr = sin(r), U = F.U, fx = c * cp, fy = sp, fz = s * cp, vx = -c * sp, vy = cp, vz = -s * sp, ux = vx * cr + s * sr, uy = vy * cr, uz = vz * cr - c * sr, wx = -s * cr + vx * sr, wy = vy * sr, wz = c * cr + vz * sr, k = R.ank * F.sy, w = .050 * U, h = .055 * U, b = .125 * U, q = .110 * U, ct = cos(p + tt), st = sin(p + tt);
     const ox = ax - ux * k, oy = ay - uy * k, oz = az - uz * k, bx = ox + fx * b, by = oy + fy * b, bz = oz + fz * b; let d = -1;
     d = max(d, gy(ox - fx * h, oz - fz * h, oy) - (oy - fy * h)); d = max(d, gy(ox + fx * .045 * U, oz + fz * .045 * U, oy) - (oy + fy * .045 * U)); d = max(d, gy(ox + fx * .09 * U, oz + fz * .09 * U, oy) - (oy + fy * .09 * U));   /* and under the arch: the edge of a stone */ d = max(d, gy(bx + wx * w, bz + wz * w, by) - (by + wy * w)); d = max(d, gy(bx - wx * w, bz - wz * w, by) - (by - wy * w)); d = max(d, gy(bx + c * ct * q, bz + s * ct * q, by) - (by + st * q)); return max(0, d + gap);
   }
@@ -436,7 +441,7 @@ HH.stride16 = (() => {
     f.sd = sd; f.gp = f.g; let snap = 0;
     if (f.mode === GONE) {
       const known = T - F.tAnk < .3 && abs(f.ax - x) + abs(f.az - z) < 1.6; f.rx = f.ry = f.rz = f.rp = f.rr = f.tc = f.up = f.qa = f.qb = f.wa = f.wb = 0;
-      if (F.moving && g > beta) { f.mode = SWING; f.g0 = known ? min(g, .93) : beta; f.oy = known ? gy(f.ax, f.az, y) : y; f.of = f.os = 0; f.ny = f.oy; f.syaw = known ? f.ayaw : F.yaw + toe; f.rest = 0; f.u = 0; f.gp = g; if (known) { f.sp = f.ap; f.sx = f.ax; f.sy = f.ay; f.sz = f.az; snap = 1; } else { f.dx = f.dy = f.dz = f.dp = 0; f.fresh = 1; } }
+      if (F.moving && g > beta) { f.mode = SWING; f.g0 = known ? min(g, .93) : beta; f.oy = known ? gy(f.ax, f.az, y) : y; f.of = f.os = 0; f.ny = f.oy; f.syaw = known ? f.ayaw : F.yaw + toe; f.rest = 0; f.u = 0; f.gp = g; if (known) { f.sp = f.ap; f.sx = f.ax; f.sy = f.ay; f.sz = f.az; snap = 1; } else { f.dx = f.dy = f.dz = f.dp = f.dq = 0; f.fresh = 1; } }
       else { f.mode = PIN; f.pyaw = known ? f.ayaw : F.yaw + toe; if (known) { f.px = f.ax; f.pz = f.az; } else if (F.moving) { const k = landAt - (F.back ? -1 : 1) * F.s * g; f.px = x + F.ax * k * U + rx * sd * hw; f.pz = z + F.az * k * U + rz * sd * hw; } else { f.px = hx; f.pz = hz; } landY(F, f, f.px, f.pz, y); if (known) snap = 2; }
     } else if (F.moving) {
       if (f.mode === SETTLE) { if (g > beta) { lift(F, f, min(g, .9)); f.rest = 1; } else { f.mode = PIN; f.px = f.ax; f.pz = f.az; landY(F, f, f.px, f.pz, y); snap = 2; } snap = snap || 1; }
@@ -467,6 +472,7 @@ HH.stride16 = (() => {
       ax = f.px + c * dxr; az = f.pz + s * dxr; ay = f.py + up + dxr * f.pf; p = FO.pitch * k + atan(f.pf); r = atan(f.ps * cos(p)); tt = FO.toe * k; yw = f.pyaw; th = SN[0] * k + .06 * (1 - k); sh = SN[1] * k - .12 * (1 - k);
       if (FO.pitch < 0 && R.fb > .05) {   /* the heel is up: this body's own ball of the foot is what stays on the ground (Mateo's ankle sits 4 cm higher over it than the tables' foot) */
         const a = -FO.pitch * k, q = 1 - cos(a), sa = sin(a), db = R.fb * F.sy - ST16.hb * U, dh = R.fh * F.sy - (ST16.hA - ST16.hB) * V, e = db * q + dh * sa; ax += c * e; az += s * e; ay += db * sa - dh * q + e * f.pf; }
+      { const P = max(0, -FO.pitch * k), a = min(foreUp(F, gu) * k, max(0, .98 - P)); if (a > .004) { ball(F, R, P, a); ax += c * BL[0]; az += s * BL[0]; ay += BL[1] + BL[0] * f.pf; p -= a; tt += a; } }
       f.c = F.moving ? 1 - ss(.80, .99, g / beta) : 1;
     } else if (f.mode === SWING) {
       const u = clamp((g - f.g0) / max(.04, 1 - f.g0), 0, 1), gt = F.beta + (1 - F.beta) * u; sample(F.back ? F.beta - gt : gt, SN); th = SN[0]; sh = SN[1];
@@ -484,15 +490,16 @@ HH.stride16 = (() => {
       const gx = nx - f.wx, gz = nz - f.wz, way = clamp(((ax - f.wx) * gx + (az - f.wz) * gz) / max(.0025, gx * gx + gz * gz), 0, 1);   /* the sole follows the line of the ground, and goes over whatever stands up from it in one long curve that begins as the foot leaves */
       { const e = overAt(f, way), to = (e > .003 ? e + min(.014, e) : 0) * ss(0, lerp(.10, .30, min(1, f.eg / .15)), u) * (1 - ss(.88, 1, way)); if (re) f.uo = f.up - to; f.uo *= exp(-dt * 13); f.up = to + f.uo; }
       ay = lerp(f.oy, f.ny, way) + ank * lerp(sqrt(1 + f.pf * f.pf + f.ps * f.ps), sqrt(1 + f.npf * f.npf + f.nps * f.nps), M) + (SN[6] - ST16.hA) * k * V * (1 + f.vc * 4 * u * (1 - u)) + f.up + (F.wet > .03 ? HH.wading16.lift(F.wet) * ss(0, .34, u) * (1 - ss(.58, .97, u)) * V : 0);   /* in water the foot comes up and is put down again (055zzzzzz8) */
-      if (F.inc > .04) ay += min(.095, .19 * F.inc) * k * V * ss(0, .34, u) * (1 - ss(.52, .96, u));   /* uphill the knee comes up and carries the foot clear of the slope */
+      if (F.inc > .04) ay += min(.095, .19 * F.inc) * k * V * ss(0, .34 + .20 * F.r, u) * (1 - ss(.52, .96, u));   /* uphill the knee comes up and carries the foot clear of the slope */
       p = SN[2] * k; tt = SN[3] * k;
       if (F.dress) {   /* under a long dress the heel does not kick up: the cloth holds it, and the foot goes forward low */
         const h = (SN[6] - ST16.hA) * k, q = (.25 + .40 * F.r) * ss(0, .3, u) * (1 - ss(.7, 1, u)), c = st16Clear(ST16.hA + h * (1 - q), p * (1 - q), tt); ay -= h * q * V; p *= 1 - q; if (c < .016) ay += (.016 - c) * V * ss(0, .16, u) * (1 - ss(.86, 1, u)); }
+      { const a = foreUp(F, 0) * k * M; if (a > .004) { ball(F, R, 0, a); ax += F.ax * BL[0]; az += F.az * BL[0]; ay += BL[1]; p -= a; tt += a; } }
       p += f.of * m + atan(f.npf) * M; r = f.os * m + atan(f.nps) * M; yw = f.syaw + wrapA(F.yaw + toe + f.vt - f.syaw) * ss(.1, .8, u);
       if (snap === 1 && !f.rest) {   /* what the foot carries into its swing: how far it stood from the tables' own ankle a frame ago */
-        const xp = tableX(F, f.gp, beta) * U; f.dx = f.sx - (x - F.mx + F.ax * xp + rx * sd * hw); f.dz = f.sz - (z - F.mz + F.az * xp + rz * sd * hw); f.dy = f.sy - (f.oy + ank * sqrt(1 + f.pf * f.pf + f.ps * f.ps) + (SN[6] - ST16.hA) * k * V); f.dp = f.ap - SN[2] * k - f.of; }
+        const xp = tableX(F, f.gp, beta) * U; f.dx = f.sx - (x - F.mx + F.ax * xp + rx * sd * hw); f.dz = f.sz - (z - F.mz + F.az * xp + rz * sd * hw); f.dy = f.sy - (f.oy + ank * sqrt(1 + f.pf * f.pf + f.ps * f.ps) + (SN[6] - ST16.hA) * k * V); f.dp = f.ap - SN[2] * k - f.of; f.dq = clamp(f.at - SN[3] * k, 0, .9); }
       if (f.rest) { const q = ss(0, .9, u); ax = lerp(f.sx, ax, q); az = lerp(f.sz, az, q); ay = lerp(f.sy, ay, ss(0, .5, u)); p = lerp(f.sp, p, ss(0, .45, u)); th = lerp(.06, th, q); }   /* from standing: eased out of where it rested */
-      else { ax += f.dx * m; ay += f.dy * (1 - ss(0, .7, u)); az += f.dz * m; p += f.dp * (1 - ss(0, .5, u)); }
+      else { ax += f.dx * m; ay += f.dy * (1 - ss(0, .7, u)); az += f.dz * m; p += f.dp * (1 - ss(0, .5, u)); tt += (f.dq || 0) * (1 - ss(0, .3, u)); }
       f.u = u;
       roll(F, F.back ? 1 : 0); f.c = 0; f.land = ss(.62, 1, u); f.lx = landAt + FO.dx * k; f.lh = ank + (FO.y - ST16.hA) * k * V;
     } else {   /* SETTLE: a small step to where the foot rests */
@@ -505,14 +512,14 @@ HH.stride16 = (() => {
     if (f.mode === PIN) { ax += f.rx; ay += f.ry; az += f.rz; p += f.rp; r += f.rr; }
     r = across(f, r); p += f.po;
     /* no part of the sole goes under the ground: the ankle goes up, hip and knee bend with it */
-    { const to = touch(F, R, ax, ay, az, p, r, tt, yw, f.mode === SWING ? .010 * V * min(1, 5 * f.u * (1 - f.u)) - .004 : -.004), q = dt || .016; f.tc = to > f.tc ? min(to, f.tc + 4.2 * q) : f.tc + (to - f.tc) * (1 - exp(-q * 20)); if (f.tc < 1e-4) f.tc = 0; ay += f.tc; }
+    { const to = touch(F, R, ax, ay, az, p, r, tt, yw, f.mode === SWING ? (.010 * min(1, 5 * f.u * (1 - f.u)) + .06 * min(.45, abs(f.pf)) * ss(0, .05, f.u) * (1 - ss(.3, .7, f.u))) * V - .004 : -.004), q = dt || .016; f.tc = to > f.tc ? min(to, f.tc + 4.2 * q) : f.tc + (to - f.tc) * (1 - exp(-q * 20)); if (f.tc < 1e-4) f.tc = 0; ay += f.tc; }
     f.tx = ax; f.ty = ay; f.tz = az; f.tp = p; f.tr = r; f.tt = tt; f.tyaw = yw; f.th = th; f.sh = sh;
   }
   /* how far a standing foot is from where it would rest, 1 = time to move it */
   function astray(F, R, dx, dz, a) { const fx = -sin(F.yaw), fz = -cos(F.yaw), on = dx * fx + dz * fz, side = dx * fz - dz * fx, e = hypot2(on > 0 ? on * .42 : on, side) / (.075 * R.K), t = abs(wrapA(a)) / .36; return max(on > 0 ? e : e * 1.6, t); }
   /* No two steps are the same: each one lands a centimetre or two long or short, wide or narrow, turned a little in or out, lifted a little higher or lower */
   function vary(F, f, old) { f.n++; if (!CFG.vary || F.tread) { f.va = f.vb = f.vt = f.vc = 0; return; } const h = i => { const x = sin(F.u * 91.7 + f.n * 12.9898 + f.sd * 4.31 + i * 78.233) * 43758.5453; return (x - floor(x)) * 2 - 1; }, k = F.w * F.U / .95 * (1 + 1.2 * old + 1.7 * F.pal); f.va = .024 * k * h(1) * lerp(1, 1.5, F.r); f.vb = .017 * k * h(2) * (1 - .5 * F.r); f.vt = .045 * h(3); f.vc = .10 * h(4); }
-  function lift(F, f, g0) { vary(F, f, CUR.R ? CUR.R.old : 0); f.mode = SWING; f.g0 = g0; f.rest = 0; f.u = 0; f.sp = f.ap; f.sx = f.ax; f.sy = f.ay; f.sz = f.az; f.sy -= f.tc; f.syaw = f.ayaw; f.oy = f.py; f.ny = f.py; f.of = atan(f.pf); f.os = atan(f.ps); }
+  function lift(F, f, g0) { vary(F, f, CUR.R ? CUR.R.old : 0); f.mode = SWING; f.g0 = g0; f.rest = 0; f.u = 0; f.sp = f.ap; f.sx = f.ax; f.sy = f.ay; f.sz = f.az; f.sy -= f.tc; f.syaw = f.ayaw; f.oy = f.ny = f.py - clamp(f.pf * ((f.ax - f.px) * sin(f.pyaw) + (f.az - f.pz) * cos(f.pyaw)), -.045, .045); /* under the ankle, which has gone on ahead of the place where the foot stood */ f.of = atan(f.pf); f.os = atan(f.ps); }
   function settle(f, T, hx, hz) { f.mode = SETTLE; f.t0 = T; f.sx = f.ax; f.sy = f.ay; f.sz = f.az; f.sy -= f.tc; f.sp = f.ap; f.sr = f.ar; f.syaw = f.ayaw; f.ny = 0; const d = hypot2(f.ax - hx, f.az - hz); f.T = clamp(.25 + .22 * d, .25, .42); f.lift = clamp(.028 + .10 * d, .03, .085); }
 
   /* ---------- hips, shoulders and arms for this stride ---------- */
@@ -586,7 +593,7 @@ HH.stride16 = (() => {
       const w = F.w, r = F.r, red = S.reduce ? .6 : 1, walking = A.m > .04 ? 1 : 0;
       A.H1[1] += .55 * UP.C * walking - (UP.q > 0 ? .15 * UP.cw : 0);   /* the head looks ahead while the shoulders turn */
       const lean = r * w * (.055 + .035 * F.q) * red, up = max(0, F.inc) * w, dn = max(0, -F.inc) * w, hill = (min(.27, .62 * up) - min(.085, .34 * dn)) * lerp(1, .6, r) * (F.back ? -.5 : 1), eyes = o.fight || o.talk ? 0 : .11 * ss(.10, .36, dn) + .13 * ss(.24, .48, up);
-      A.T1[0] -= lean + hill * .72 + .8 * F.wa; A.P0[1] -= hill * .28; A.H1[0] += lean * .65 + hill * .74 + .55 * F.wa - eyes; A.P0[0] -= (.16 * max(0, -F.wa) + .030 * ss(.05, .32, dn) + .012 * ss(.12, .45, up)) * CUR.R.leg;   /* braking, the hips go down; so they do on the way downhill, over soft knees */
+      A.T1[0] -= lean + hill * .72 + .8 * F.wa; A.P0[1] -= hill * .28; A.H1[0] += lean * .65 + hill * .74 + .55 * F.wa - eyes; A.P0[0] -= (.16 * max(0, -F.wa) + (.030 - .022 * r) * ss(.05, .32, dn) + .012 * ss(.12, .45, up)) * CUR.R.leg;   /* braking, the hips go down; so they do on the way downhill, over soft knees */
       { const c = F.cross * w * (1 - .6 * r); A.P0[3] += .20 * c; A.T1[2] -= .20 * c; }   /* across a slope */
       if (!o.fight && !o.talk) { const k = w * red; A.H1[1] += clamp(.30 * F.tn, -.46, .46) * k; A.T1[1] += clamp(.09 * F.tn, -.15, .15) * k; }   /* she looks where she is about to go */
       A.P0[3] -= .5 * F.ws; A.T1[2] -= .5 * F.ws; A.H1[2] += .7 * F.ws;   /* into the curve, the head stays nearly upright */
@@ -609,14 +616,14 @@ HH.stride16 = (() => {
       F.uneven = clamp((F.gr - F.gl) * .18, -.09, .09); if (mine(o)) PG.uneven = F.uneven;   /* off a hurt leg in a hurry: the good foot comes down early, so its step is the short one (antalgic gait) */
       /* a dress to the ankle shortens every step; a Keilan skirt is a wrap that ends at the knee and opens in front: it hardly does */
       F.dress = o.longSkirt && !D.lisunaMesh && !dn.hhOriginalWear && !o.native63 ? 1 : 0;
-      F.step = (F.dress ? .80 : o.longSkirt ? lerp(.95, 1, r) : 1) * (1 - .12 * R.old - .06 * R.wide) * clamp((F.gl + F.gr) / 2, .45, 1.15) * (F.inc < 0 ? 1 - .34 * ss(.04, .38, -F.inc) : 1 - .30 * ss(.08, .45, F.inc)); }
+      F.step = (F.dress ? .80 : o.longSkirt ? lerp(.95, 1, r) : 1) * (1 - .12 * R.old - .06 * R.wide) * clamp((F.gl + F.gr) / 2, .45, 1.15) * (F.inc < 0 ? 1 - (.34 - .18 * r) * ss(.04, .38, -F.inc) : 1 - .30 * ss(.08, .45, F.inc)); }
     F.hip = hipH(F); A.P0[0] += (F.hip - 1) * R.leg - .06 * (o.gKb || 0) * R.leg - w * (1 - r) * (clamp(W[2], .3, 2.2) - 1) * .009 * cos(2 * (ph - PI / 2 - TAU * .07));
     const gap = max(0, (F.gl + F.gr) / 2 - min(F.gl, F.gr)); if (gap > .02) { const g = frac((ph - PI / 2) / TAU + (F.gr < F.gl ? .5 + F.uneven : 0)); A.P0[0] -= gap * .09 * w * ss(0, .12, g) * (1 - ss(.35, .60, g)); }   /* a limp dips over the hurt leg */
     /* a body is carried up a flight of steps along a slope; the feet stand on the stones, which are higher. The leg that has the weight pushes the hips up to its own stone. */
     if (F.dt) { let a = 0, b = .35, to = 0; if (on) { for (let i = 0; i < 2; i++) { const f = i ? F.Q : F.L; if (f.mode === PIN) { const q = f.c * (F.moving ? ss(0, .35, f.gu) : 1) + .02; a += q * f.dv; b += q; } } to = b > .36 ? a / max(1, b) : 0; } const n = ceil(F.dt / .02), h = F.dt / n; for (let i = 0; i < n; i++) { F.riseV += (90 * (to - F.rise) - 19 * F.riseV) * h; F.rise += F.riseV * h; } if (!to && abs(F.rise) < .0004) F.rise = F.riseV = 0; }
     if (on) {
       const hipY = base[13] + F.off + F.rise + (A.P0[0] + R.hy) * sy; sample(F.back ? F.beta : 0, SM); const land = hipY + (lerp(.997, SM[4], w) - F.hip) * F.V, need = min(needFor(F, R, F.L, hipY, land, rx, rz), needFor(F, R, F.Q, hipY, land, rx, rz));
-      if (F.dt) { const q = need < F.drop ? 44 : 15, n = ceil(F.dt / .012), h = F.dt / n; for (let i = 0; i < n; i++) { F.dropV += (q * q * (need - F.drop) - 2 * q * F.dropV) * h; F.drop += F.dropV * h; } } else if (!F.again) { F.drop = need; F.dropV = 0; }   /* down quickly, up again without a jerk */
+      if (F.dt) { const q = need < F.drop ? 44 + 56 * r : 15, n = ceil(F.dt / .008), h = F.dt / n; for (let i = 0; i < n; i++) { F.dropV += (q * q * (need - F.drop) - 2 * q * F.dropV) * h; F.drop += F.dropV * h; } } else if (!F.again) { F.drop = need; F.dropV = 0; }   /* down quickly, up again without a jerk */
       A.P0[0] += F.drop / sy; LG[0] = F.L.th; LG[1] = F.L.sh; LG[2] = F.Q.th; LG[3] = F.Q.sh;
     } else { tableLegs(F); const p = A.P0[1] || 0; FT[0] -= LG[0] + LG[1] + p; FT[2] -= LG[2] + LG[3] + p; FT[4] = F.toe; FT[5] = -F.toe; A.feet = FT; }
     A.legs = LG; A.plant = PL0;
