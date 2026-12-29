@@ -5,12 +5,13 @@ import body as BD
 from cut import curve, length, even
 
 
-def bodice(S, B, cloth, layer=2, ease=13., long=36., flare=9., neck=1.0, front_neck=7.5, back_neck=2.4, shoulder=.5, armhole=2.5, waist=0., open_front=False, slope=3.6, name='', slit=0., gape=.25, vent=0., vent_x=.5, side=None, up=1.):
+def bodice(S, B, cloth, layer=2, ease=13., long=36., flare=9., neck=1.0, front_neck=7.5, back_neck=2.4, shoulder=.5, armhole=2.5, waist=0., open_front=False, slope=3.6, name='', slit=0., gape=.25, vent=0., vent_x=.5, side=None, up=1., yoke=0.):
     """front and back in one length from the shoulder to `long` cm below the waist. waist: taken in there (cm all round). side: cm the front is wider than the back on each side, the same at chest and waist, so that both edges of the side seam run alike (without it: as the tape finds them). up: cm the garment is longer between shoulder and waist than the body (less: it is drawn smooth) open_front: two front halves -> (left, right, back)"""
-    w = B.waist_y; hem = w - long; sh = B.shoulder / 2 + shoulder; nk = B.neck / 6.283 + neck; F, K = w + B.front_len + up, w + B.back_len + up; ap = B.armpit_y - armhole
+    w = B.waist_y; hem = w - long; sh = B.shoulder / 2 + shoulder; nk = B.neck / 6.283 + neck; F, K = w + B.front_len + up, w + B.back_len + up; ap = B.armpit_y - armhole; hem = ap - yoke if yoke else hem      # yoke: it ends this many cm under the arm, for linen that is only seen at the neck
     df, dw = (B.chest_front - B.chest / 2) / 2, np.clip((B.waist_front - B.waist / 2) / 2, -2, 2); df, dw = (df, dw) if side is None else (side, side)
     def sides(front):                                                                     # the side seams hang under the arm: whoever has more of the chest in front gets the wider front
         sg = 1 if front else -1; c = B.chest / 4 + ease / 4 + sg * df; wi = B.chest / 4 + ease / 4 - 1. - waist / 4 + sg * dw; hp = max(c + .4, B.hip / 4 + ease / 5)
+        if yoke: return [('uL', c, ap), ('hL', c, hem)]
         return [('uL', c, ap), (wi, w + 4), (wi, w - 1), (hp + flare * .30, w - min(22, long * .6)), ('hL', hp + flare, hem)] if long > 26 else [('uL', c, ap), (wi, w + 5), ('hL', wi + (flare * long / 30 if long > 0 else 0), hem)]
     arm = [(sh - 1.4, ap + 7.5), ('sL', sh, F - slope)]; armb = [(sh - .5, ap + 7.5), ('sL', sh, K - slope)]; m = lambda P: [(p[0].replace('L', 'R'), -p[1], p[2]) if len(p) == 3 else (-p[0], p[1]) for p in P[::-1]]
     nf, nb = [('nL', nk, F), (nk * .80, F - front_neck * .62)], [('nL', nk, K), (nk * .62, K - back_neck * .8)]

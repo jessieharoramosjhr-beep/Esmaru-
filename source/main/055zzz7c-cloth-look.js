@@ -291,6 +291,16 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
       Object.assign(b, M); }).catch(x => { api.err = 'body ' + String(x && x.message || x); });
     return null;
   }
+  /* Somebody made in the creator (055zzz7g) has no file of their own: their skin stands in the memory. Until 29 Dec 2026 it was looked for as a file and not found, and every
+     skirt and cape of theirs was cut to the hidden old body: a hard corner behind, a gap at the side. Measured once a shape, and not while the shape still moves */
+  let madeT = null;
+  function madeBody(name, dn, P) {
+    const D = MADEDRAW16, r = D.people.get(dn.uid), o = D.shared(); if (!r || !o || !r.pos || !r.G || r.name !== name) return null; const was = r.cut16; if (was && (was.G === r.G || r.glide)) return was;
+    if (!madeT) { const n = o.J.all, kind = i => { let b = 0; const w = i * 32 + 8; for (let k = 1; k < 4; k++) if (o.fix[w + k] > o.fix[w + b]) b = k; const j = o.fix[i * 32 + 4 + b]; return ISW117_CORE.has(j) ? 1 : ISW117_ARMS.has(j) && j !== 19 && j !== 21 ? 2 : 0; }; madeT = new Uint8Array(n / 3 | 0); for (let q = 0; q < madeT.length; q++) madeT[q] = kind(o.idx[q * 3]); }
+    const M = slices(P), V = r.pos, I = o.idx, A = r.G.O[0], dx = P.O[0][0] - A[0], dy = P.O[0][1] - A[1], dz = P.O[0][2] - A[2]; api.madeCuts = (api.madeCuts | 0) + 1;
+    for (let q = 0; q < madeT.length; q++) { if (!madeT[q]) continue; const a = I[q * 3] * 3, c = I[q * 3 + 1] * 3, d = I[q * 3 + 2] * 3; cutTri(M, M.full, madeT[q] === 1 ? M.core : null, null, null, V[a] + dx, V[a + 1] + dy, V[a + 2] + dz, V[c] + dx, V[c + 1] + dy, V[c + 2] + dz, V[d] + dx, V[d + 1] + dy, V[d + 2] + dz); }
+    M.G = r.G; return r.cut16 = M;
+  }
   const measure = api.measure = function (r, dn) { try { const P = on16() && dn && ISW117.prof.get(Number(dn.uid)); if (P && r && r.v && r.stride === 16) { const V = r.v, O = P.O, M = slices(P), W = slices(P), q = new Float32Array(9);   /* M: all of it but the hair; W: its clothes alone */
     for (let t = 0; t + 2 < r.n; t += 3) { const tag = Math.round(V[t * 16 + 12]) % 32; if (tag === 2) continue; let j = 0; for (let e = 0; e < 3; e++) { const o = (t + e) * 16, b0 = Math.floor(V[o + 9] + .02), b2 = Math.round(V[o + 10]), s = V[o + 11] > .5 && b2 !== b0 && b2 >= 0 && b2 < 56, b = s ? b2 : b0, h = O[b] || O[0]; if (!e) j = b; for (let c = 0; c < 3; c++) q[e * 3 + c] = V[o + c] + (s ? V[o + 13 + c] : 0) + h[c]; }
       const K1 = ISW117_CORE.has(j); if (!K1 && (!ISW117_ARMS.has(j) || j === 19 || j === 21)) continue; const w = CLOTH.has(tag); cutTri(M, M.full, K1 ? M.core : null, w ? W.full : null, w && K1 ? W.core : null, q[0], q[1], q[2], q[3], q[4], q[5], q[6], q[7], q[8]); }
@@ -302,10 +312,10 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
     if (k === 'core') api.fitted = (api.fitted | 0) + 1; const up = (src.n - 1.001) / Math.max(1, M.n - 1), big = M.dy / src.dy; for (let s = 0; s < M.n; s++) { const q = s * up, a = q | 0, f = q - a; for (let i = 0; i < SA; i++) F[s * SA + i] = (G[a * SA + i] * (1 - f) + G[(a + 1) * SA + i] * f) * big; } return F; }
   api.fit = dn => { try { return fitNow(dn); } catch (x) { api.err = 'fit ' + String(x && x.message || x); return ISW117.prof.get(Number(dn.uid)); } };   /* whatever goes wrong here, the clothes stay on */
   const fitNow = dn => {   /* the outline for this person as it is now */
-    const id = Number(dn.uid), P = ISW117.prof.get(id), name = NAMES.get(id); if (!P || !P.m16 || P.kept16 === 'garb') return P; const g = typeof GARB16 !== 'undefined' && GARB16.body ? GARB16.body(dn) : null, b = name ? ownBody(name, id, P) : null; if (!g && (!b || P.kept16 === 'own')) return P; if (name && !b) return P;
-    const M = slices(P), W = P.wear16, src = b || P.m16, wear = !g && W ? slices(P) : null; for (const k of ['core', 'full']) { onto(M, src, k); if (wear) { onto(wear, W, k); for (let i = 0; i < M[k].length; i++) if (wear[k][i] > M[k][i]) M[k][i] = wear[k][i]; } close(M, M[k]); }
+    const id = Number(dn.uid), P = ISW117.prof.get(id), name = NAMES.get(id); if (!P || !P.m16) return P; const made = !!name && name.startsWith('made:'); if (P.kept16 === 'garb' && !made) return P; const g = typeof GARB16 !== 'undefined' && GARB16.body ? GARB16.body(dn) : null, b = made ? madeBody(name, dn, P) : name ? ownBody(name, id, P) : null; if (!g && (!b || P.kept16 === 'own' && !made)) return P; if (name && !b) return P; if (made && P.kept16 !== 'old' && P.body16 === b && P.garb16 === g) return P;
+    const M = slices(P), W = P.wear16, src = b || P.m16, wear = !g && W ? slices(P) : null; for (const k of ['core', 'full']) { onto(M, src, k); if (wear) { onto(wear, W, k); for (let i = 0; i < M[k].length; i++) if (made) { if (wear[k][i] > 0) M[k][i] += .006 * P.K; } else if (wear[k][i] > M[k][i]) M[k][i] = wear[k][i]; } close(M, M[k]); }
     if (g) for (let s = 0; s < M.n; s++) { const y = M.y0 + s * M.dy - P.O[0][1] + g.O[1], q = (y - g.y0) / g.dy; if (q < 0 || q > g.NS - 1.01 || y < g.O[1] - .10 * P.K || y > g.O[1] + .25 * P.K) continue; const a = q | 0, f = q - a; for (let k = 0; k < SA; k++) { const u = k / SA * g.NA, c = u | 0, h = u - c, v = z => (g.r[z * g.NA + c % g.NA] * (1 - h) + g.r[z * g.NA + (c + 1) % g.NA] * h); M.core[s * SA + k] = v(a) * (1 - f) + v(a + 1) * f; } }
-    const Q = Object.assign({}, P, { m16: M, kept16: g ? 'garb' : 'own' }); if (g) Q.wear16 = null; ISW117.prof.set(id, Q); return Q;
+    const Q = Object.assign({}, P, { m16: M, kept16: g ? 'garb' : 'own' }); if (made) { Q.body16 = b; Q.garb16 = g; } if (g) Q.wear16 = null; ISW117.prof.set(id, Q); return Q;
   };
   /* ---------- 3b. how a garment is cut: the shape its cloth has at rest. 032 made it, stiff and off the body; here it gets its own ---------- */
   const TAU = Math.PI * 2, wave = (th, s) => Math.sin(th * 5 + s) * .55 + Math.sin(th * 7 + s * 2.1) * .30 + Math.sin(th * 3 + s * 1.3) * .25;
@@ -366,7 +376,7 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
     for (let i = 0; i < N; i++) { const x = rm[i * 3], y = rm[i * 3 + 1], z = rm[i * 3 + 2], o = i * 24, t = cl((x * (O[7][0] < 0 ? -1 : 1)) / (Math.abs(O[7][0]) * .9), -1, 1), L = .5 + .5 * (t * (1.5 - .5 * t * t)), fr = cl(.5 - (z - zc) / (.10 * K), 0, 1), a = cl((O[7][1] + .03 * K - y) / (.17 * K), 0, 1) * (.38 + .62 * fr), k = cl((O[8][1] + .05 * K - y) / (.12 * K), 0, 1) * (.45 + .5 * fr), W = [1 - a, a * (1 - k) * L, a * (1 - k) * (1 - L), a * k * L, a * k * (1 - L)];
       /* a sliver under a thousandth is not worth a bone, but its share goes to the others: the bones are measured from the island's corner, and with a thousandth missing the point landed 16 cm nearer to it, 160 m away. Single points of a skirt stood out like shelves (27 Dec) */
       { let sum = 0; for (let b = 0; b < 5; b++) { if (W[b] < .0011) W[b] = 0; sum += W[b]; } for (let b = 0; b < 5; b++) W[b] /= sum; }
-      for (let b = 0; b < 5; b++) { G[o + b * 4] = W[b]; for (let c = 0; c < 3; c++) G[o + b * 4 + 1 + c] = [x, y, z][c] - O[B5[b]][c]; } const l = Math.hypot(x, z - zc) || 1, v = cl((y0 - y) / H, 0, 1); G[o + 20] = x / l; G[o + 21] = (z - zc) / l; G[o + 22] = (.006 + .22 * Math.pow(v, 1.3) * (1.3 - .5 * fr)) * K; G[o + 23] = (.004 + .042 * v) * K; }
+      for (let b = 0; b < 5; b++) { G[o + b * 4] = W[b]; for (let c = 0; c < 3; c++) G[o + b * 4 + 1 + c] = [x, y, z][c] - O[B5[b]][c]; } const l = Math.hypot(x, z - zc) || 1, v = cl((y0 - y) / H, 0, 1); G[o + 20] = x / l; G[o + 21] = (z - zc) / l; G[o + 22] = (.006 + .22 * Math.pow(v, 1.3) * (1.3 - .5 * fr)) * K; G[o + 23] = (.004 + .042 * v) * K; if (P.body16) G[o + 23] = cl(l - skirtR(P, y, Math.atan2(x, z - zc)) - .003 * K, 0, G[o + 23]); /* on a body measured as it is: never into the skin */ }
   }
   const LEG = [0, 7, 9, 8, 10];
   /* floor: where the ground is under somebody who sits on it (055zzzzzw). Then a skirt is let go further, so its own weight takes it down between the thighs and over the shins, and what reaches the ground lies on it */
@@ -418,7 +428,7 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
     pc.fr16 = ISW117.frame; b[0] = mx; b[1] = my; b[2] = mz; const w0 = HP, wob = d.s[3];
     for (let r = 0; r < R; r++) { const f = r / (R - 1), sway = f * Math.sqrt(f);
       for (let a = 0; a < C; a++) { const x = a / (C - 1) - .5, wd = W[Math.min(W.length - 1, r)] * K, sl = d.lean * f * K; onSkirt(host, th + (x * wd + sl) / (.19 * K), t0 + L * f * (1 - .10 * x * d.cutx * f), w0);
-        const nx = w0[3], nz = w0[5], out = off * sc + .004 * sc * Math.sin(f * 5 + wob) * f, s0 = b[6] * sway, s1 = b[8] * sway, dn = Math.min(0, s0 * nx + s1 * nz), o = (a * R + r) * 3;
+        const nx = w0[3], nz = w0[5], out = off * sc + .004 * sc * Math.sin(f * 5 + wob) * f + .012 * K * cl((t0 + L * f) / (.20 * K) - .2, 0, 1), /* and clear of its folds, which are drawn between the points and deepen downwards: the ends sank into them */ s0 = b[6] * sway, s1 = b[8] * sway, dn = Math.min(0, s0 * nx + s1 * nz), o = (a * R + r) * 3;
         p[o] = w0[0] + w0[3] * out + s0 - nx * dn; p[o + 1] = w0[1] + w0[4] * out; p[o + 2] = w0[2] + w0[5] * out + s1 - nz * dn; } }
   }
   /* ---------- 5. drawing ---------- */
@@ -467,10 +477,11 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
     const P = api.fit(dn); if (!P) return; const st = isw117State(dn, look, P, !!opts.pose117); if (!st.pieces.length) return; if (!st.sim16) { ready16(st); st.on16 = true; }
     const t0 = performance.now(), B = HU.bones; if (!B || B.length < 896) return;
     const dist = Math.hypot(x - camEx, z - camEz), q0 = (S.quality ?? 1) === 0 || !!window.EsmaruPerf131?.enabled(); st.dist = dist;
-    const cine = !!(opts.cine69 || opts.viewmodel63); let lod = dist > (q0 ? 18 : 34) ? 2 : (st.tier || 0) >= 1 || dist > (q0 ? 10 : 16) ? 1 : 0; if (cine) lod = 0;
+    const cine = !!(opts.cine69 || opts.viewmodel63); let lod = dist > (q0 ? 18 : 34) ? 2 : (st.tier || 0) >= 1 || dist > (q0 ? 10 : 16) ? 1 : 0; if (cine) lod = 0; const Z = HH.bySize16, pz = Z && Z.on && !opts.viewmodel63 ? Z.point(L.vp, dist) : 0; if (pz && pz > Z.sim) lod = pz > Z.lies ? 2 : Math.max(1, lod);   /* on a phone (055zzzzzzz8): in a scene everybody's cloth was worked out in full, the ones thirty metres off too */
     const lap = typeof SUPPERMAT16 !== 'undefined' ? SUPPERMAT16.lap(dn, B) : null; st.sat16 = !!lap;   /* sitting on the ground (055zzzzzw): a skirt goes by thighs that are swung but not twisted, and what is long goes into the ground instead of standing up on it */
-    const half = !cine && (st.tier || 0) >= 2 && (ISW117.frame & 1) === (st.uid & 1); st.ground = lap ? y - .9 : y; st.seen = t0;
-    if ((st.f !== ISW117.frame && !half) || t0 - (st.tStep || 0) > 55) {
+    const half = (!cine && (st.tier || 0) >= 2 || pz > 0 && pz > Z.turns) && (ISW117.frame & 1) === (st.uid & 1); st.ground = lap ? y - .9 : y; st.seen = t0;
+    const due = (st.f !== ISW117.frame && !half) || t0 - (st.tStep || 0) > 55; if (pz > 0 || st.o16) carried(st, B, due);
+    if (due) {
       const dt = st.tStep ? Math.min(.6, (t0 - st.tStep) / 1000) : 1 / 60; st.tStep = t0; st.f = ISW117.frame; const ts = performance.now(), Q = typeof STILLCLOTH16 !== 'undefined' && STILLCLOTH16.step ? STILLCLOTH16 : null; try { if (Q && !lap && st.calm16) Q.leave(st);
       if (Q && lap && Q.step(st, B, lap, lod, y, age < 13 && typeof GARB16 !== 'undefined' && !!GARB16.covers && GARB16.covers(dn))) st.dt16 = dt;   /* somebody who sits on the ground: 055zzzzzzzh */
       else { isw118Gather(st, Number(dn.uid), x, z); const all = st.pieces; st.pieces = st.sim16; { const M = people.get(dn), w = M ? Math.max(M.wet, M.rain * .9) : 0; for (const pc of all) { carry(pc, B); if (pc.dp16) pc.damp = pc.dp16 * (1 - .035 * w); } } try { isw117Step(st, B, dt, lod, null); } finally { st.pieces = all; const sc = Math.hypot(B[0], B[1], B[2]) || 1; for (const pc of all) { carry(pc, B); follow(pc, lap || B, sc, lod >= 2 || !st.init && !lap, lap ? y + .022 : undefined); } } st.dt16 = dt; } } catch (err) { ISW117.stat.err = String(err && err.message || err); return; }
@@ -484,6 +495,12 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
       gl.vertexAttribPointer(hp.a.aPos, 3, gl.FLOAT, false, 64, 0); gl.vertexAttribPointer(hp.a.aNor, 3, gl.FLOAT, false, 64, 12); gl.vertexAttribPointer(hp.a.aCol, 3, gl.FLOAT, false, 64, 24); gl.vertexAttribPointer(hp.a.aB, 1, gl.FLOAT, false, 64, 36); gl.vertexAttribPointer(hp.a.aJ, 3, gl.FLOAT, false, 64, 40); gl.vertexAttribPointer(hp.a.aO, 3, gl.FLOAT, false, 64, 52); } catch (_) {}
     const ms = performance.now() - t0; ISW117.stat.ms += ms; api.ms += ms; api.last = dn.castId || dn.uid;
   };
+  /* somebody whose cloth is worked out in every second picture only: in the one between it goes along with the hips, or a walker's skirt would hang a step behind the legs. Taken back before the next step, which reckons from where it was */
+  function carried(st, B, due) {
+    const o = st.o16 || (st.o16 = new Float32Array(3)); let x = -o[0], y = -o[1], z = -o[2]; o[0] = o[1] = o[2] = 0;
+    if (!due && st.f !== ISW117.frame && st.init && st.last && !st.sat16) { o[0] = B[12] - st.last[0]; o[1] = B[13] - st.last[1]; o[2] = B[14] - st.last[2]; if (o[0] * o[0] + o[1] * o[1] + o[2] * o[2] > .16) o[0] = o[1] = o[2] = 0; x += o[0]; y += o[1]; z += o[2]; }
+    if (!x && !y && !z) return; for (const pc of st.sim16) { const p = pc.p, n = pc.N * 3; for (let i = 0; i < n; i += 3) { p[i] += x; p[i + 1] += y; p[i + 2] += z; } }
+  }
   /* what is not ours, as 032 draws it */
   function old(st, look, dn, age, x, z, L, B, dist, q0, lod) {
     const pr = isw117Prog(); if (!pr) return; const u = pr.u, a = pr.a, sc = Math.hypot(B[0], B[1], B[2]) || 1; gl.useProgram(pr.p); gl.uniformMatrix4fv(u.uVP, false, L.vp); gl.uniform3f(u.uCam, camEx, camEy, camEz);

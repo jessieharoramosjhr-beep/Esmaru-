@@ -92,6 +92,10 @@ instead. Extra for the light: mend, trans, salt (0..1). At most 12 materials in 
 **Ease** that looks like life: fulled wool tunic chest + 12 to 16 cm, fitted doublet + 5 to 7, linen shirt + 18 to 30, hose thigh + 1, knee + 1, ankle + 2. The longest length wins: 2 cm too long in a hose or
 sleeve gives the wrinkles of worn clothes.
 
+## A ragged edge on a packed set
+`smooth.py <set> <part> <from height, m> <skin.npz>` makes a neckline finer and even and lays it on the skin again, without draping the set anew (the settlers' shirt and tunic, 28 Dec 2026). The skin the set was cut on is worked back out of the set itself:
+`node tools/wear/skin.cjs m made.json`, then `smooth.py back made-man made.json skin.npz`. It writes a new number into `sets.json` by itself; after any other change to a packed set by hand run `smooth.py stamp <set>`, or whoever has played before keeps the old cloth.
+
 ## The bytes
 
 As agreed in the notes: see the table in the header of `source/main/055zzz7k-wear.js` and `pack.py` (PT). Game axes (x and z turned against the people's .npz), rest pose, 40 bytes a point. A set with `girdle` has the block `more` too: 8 bytes (four joints, four shares) for each point with a joint above 31, in the order of the points; the four in `points` then share what those leave.

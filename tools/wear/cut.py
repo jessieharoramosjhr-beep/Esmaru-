@@ -19,7 +19,7 @@ ME = os.path.dirname(os.path.abspath(__file__)); WORK = os.environ.get('WEAR_WOR
 KIND = dict(    # weight g/m2, thickness mm, bend 1e-5 N m, how hard it is to pull askew N/m, friction on skin; for the light: weave = metres of one picture tile, roughness, sheen
     fulled=dict(weight=430, thick=1.8, bend=4.5, shear=140, mu=.45, weave=.12, rough=.92, sheen=.35), twill=dict(weight=300, thick=1.0, bend=2.2, shear=70, mu=.4, weave=.10, rough=.85, sheen=.2),
     linen=dict(weight=165, thick=.45, bend=1.3, shear=60, mu=.35, weave=.08, rough=.8, sheen=.1), fustian=dict(weight=320, thick=1.0, bend=3.2, shear=110, mu=.4, weave=.0801, rough=.86, sheen=.22),
-    velvet=dict(weight=380, thick=1.7, bend=2.8, shear=90, mu=.45, weave=.10, rough=.75, sheen=.8), brocade=dict(weight=420, thick=1.1, bend=6.5, shear=160, mu=.35, weave=.16, rough=.6, sheen=.3),
+    strip=dict(weight=255, thick=.8, bend=2.4, shear=75, mu=.42, weave=.13, rough=.84, sheen=.14), velvet=dict(weight=380, thick=1.7, bend=2.8, shear=90, mu=.45, weave=.10, rough=.75, sheen=.8), brocade=dict(weight=420, thick=1.1, bend=6.5, shear=160, mu=.35, weave=.16, rough=.6, sheen=.3),
     leather=dict(weight=900, thick=2.0, bend=30, shear=900, mu=.5, weave=.08, rough=.6, sheen=.05), felt=dict(weight=520, thick=2.6, bend=12, shear=260, mu=.45, weave=.12, rough=.95, sheen=.4),
     metal=dict(weight=5000, thick=1.5, bend=999, shear=9999, mu=.4, weave=.06, rough=.35, sheen=0), wood=dict(weight=5000, thick=4, bend=999, shear=9999, mu=.4, weave=.05, rough=.7, sheen=0),
     leatherworn=dict(weight=900, thick=2.0, bend=26, shear=900, mu=.5, weave=.08, rough=.7, sheen=.04), horn=dict(weight=5000, thick=2, bend=999, shear=9999, mu=.4, weave=.05, rough=.4, sheen=0), cord=dict(weight=900, thick=3, bend=3, shear=300, mu=.5, weave=.03, rough=.9, sheen=.15))
@@ -497,14 +497,14 @@ def drape(st, fine=.7, coarse=1.5, log=print, teach=True):
     if fine < coarse:
         m.free(); F = Net(st, fine); F.tied = []; X = refine(N, X, F); gap = lambda a, b: np.linalg.norm(X[a] - X[b], axis=1)
         was_ = [b[::-1] if n[1][0] > n[1][-1] else b for (a, b, k, o), n in zip(F.pairs, N.pairs)]; F.pairs = [(a, min((b, b[::-1]), key=lambda q: gap(a, q).sum()), k, o) for a, b, k, o in F.pairs]      # the cloth is sewn by now: the way round that lies together is the right one
-        print('  seams that were joined the wrong way round:', [st.pieces[F.pc[p[0][0]]].name + ' to ' + st.pieces[F.pc[p[1][0]]].name for p, w in zip(F.pairs, was_) if (p[1] != w).any()], 'widest gap', f'{max(gap(a, b).max() for a, b, _, _ in F.pairs) * 1000:.0f} mm'); of = F.weld(); X = smooth(F, X, of, 1); X = tuck(F, X, of, gap=.0016, log=lambda *a: 0) if getattr(st, 'apart', None) else X; N = F; m = D_.make(N, X, True); say('finer:', N.n, 'points'); D_.go(m, IDLE, 25, sub=16, damp=6); o = dict(sub=16, damp=2.5, setf=2.2)
+        print('  seams that were joined the wrong way round:', [st.pieces[F.pc[p[0][0]]].name + ' to ' + st.pieces[F.pc[p[1][0]]].name for p, w in zip(F.pairs, was_) if (p[1] != w).any()], 'widest gap', f'{max(gap(a, b).max() for a, b, _, _ in F.pairs) * 1000:.0f} mm'); of = F.weld(); X = smooth(F, X, of, 1); X = tuck(F, X, of, gap=.0016, log=lambda *a: 0) if getattr(st, 'apart', None) else X; N = F; m = D_.make(N, X, True); say('finer:', N.n, 'points'); calmly = getattr(st, 'still', False); D_.go(m, IDLE, 8 if calmly else 25, sub=16, damp=6); o = dict(sub=16, damp=2.5, setf=2.2)      # S.still: cloth against cloth is pushed apart for a moment only: over several layers those pushes add up, and sleeves and bodices ride up by centimetres
         for nm, q, k in (('sits', BD.POSES['sit'], 42), ('stands', IDLE, 34), ('knee up', BD.POSES['climb'], 40), ('other arm', BD.POSES['run right'], 36), ('stands', IDLE, 34), ('bends', limbs(bend=30, hipL=20, hipR=20, fwdL=60, fwdR=60, elL=95, elR=95, armL=10, armR=10), 34), ('stands', IDLE, 34)):
             if nm in skip: continue
             m = D_.afresh(m); D_.go(m, q, k, hold=8, **o); far = slid(m.X()) if nm == 'stands' else ''; say(nm, far)
             if far: raise SystemExit('a garment has come off in the last poses: see S.skip, S.belt')
         m = D_.afresh(m); r = m.rest(); m.set_rest(r * (.8 if not hasattr(st, 'fall') else st.fall[1]))
         if hasattr(st, 'fall'): D_.go(m, IDLE, 70, sub=16, damp=2.5, slip=st.fall[0])      # S.fall = (friction, creases): he shakes his legs, and cloth that has crept up falls again to where it is tied; of the creases this share stays
-        D_.go(m, IDLE, 50, sub=16, damp=3.5); X = m.X(); st.rest = m.rest()
+        D_.go(m, IDLE, 22 if calmly else 50, sub=16, damp=3.5, selfc=0 if calmly else 1); X = m.X(); st.rest = m.rest()
     say('settled'); of = m.of; m.free(); st.settled = X; return N, finish(st, N, X, of), of
 
 

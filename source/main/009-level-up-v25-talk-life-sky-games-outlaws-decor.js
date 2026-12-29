@@ -269,7 +269,7 @@ HH.on("buildHuman:filter",function(r,dn,age,ok){const out=(dn.out&&dn.out[ok])||
   const v=new Float32Array(r.v.length+M.v.length);v.set(r.v);v.set(M.v,r.v.length);return{D:r.D,v,n:v.length/10}},{id:"buildHuman@v101:8553",owner:"lead",order:8553,stage:"buildHuman#14",direct:3})}
 /* villagers dress from the new wardrobe now and then */
 {const _rd=randomDNA;randomDNA=function(sex,o){const d=_rd(sex,o);try{const fem=sex==='f';const ev=d.out&&d.out.everyday;
-  if(Math.random()<.32)d.hair.style=pick(fem?['plaits','wavy','coronet','plaits']:['pageboy','shaggy','pageboy']);
+  if(Math.random()<.32)d.hair.style=pick(['plaits','wavy','coronet','pageboy','shaggy']);
   if(ev){if(fem){if(Math.random()<.28)ev.top='kirtle';if(Math.random()<.18&&ev.head==='none')ev.head='veil'}else{const r=Math.random();if(r<.12)ev.top='surcoat';else if(r<.27)ev.top='cotehardie';if(Math.random()<.14&&ev.head==='none')ev.head='chaperon'}
     const cold=d.out.cold;if(cold&&!fem&&ev.head==='chaperon'&&Math.random()<.6)cold.head='chaperon';const fe=d.out.feast;if(fe&&ev.top==='cotehardie')fe.top='cotehardie'}}catch(_){}return d}}
 

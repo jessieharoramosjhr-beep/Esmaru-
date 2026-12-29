@@ -13,11 +13,18 @@ PEOPLE['orig.aulinai'] = { name: 'Aulinai', age: 19, extra: 'aulinai' }; PEOPLE[
 PEOPLE['orig.ralena-young'] = { ...PEOPLE['orig.mira-vale'], age: 32, as: 'orig.mira-vale' };
 // the ship's company: the seven crew from the cast list in the clothes the game gives them, the two sisters as 055l and 055zzzm draw them, and Mateo (his own bones: characters/don-alvaro/model.json)
 PEOPLE['orig.hesa'] = { name: 'Hesa', age: 24, sex: 'f', as: 'orig.two1125-hesa', extra: 'hesa' }; PEOPLE['orig.tavi'] = { name: 'Tavi', age: 21, sex: 'f', as: 'orig.two1125-tavi', extra: 'tavi' }; PEOPLE['orig.mateo'] = { name: 'Mateo', age: 23, sex: 'm', as: 'pc.founder', extra: 'mateo' };
-const DUMP=`(()=>{const [id,dna,age,name,extra]=window.__who;let d=castDNA112(id,extra==='oswin'||extra==='mateo'?'m':dna&&dna.sex||'f');if(dna)Object.assign(d,dna);if(d.build&&d.build.far)delete d.build; /* a build that is only for the figure the game draws (055zzz7v): their own model has it from cast/<slug>.py */
+// who comes on the second ship (docs/SECOND-SHIP.md, docs/research/NDAMBI-AND-YUSUF.md)
+// name, age, sex, skin, height and legs (0 to 1 on the game's scale), fat, strength, frame: heights from measured people, docs/research/NDAMBI-AND-YUSUF.md. The ones with a letter are other faces of the same two peoples
+const SHIP = { 'ndambi': ['Ndambi', 24, 'f', [.22, .14, .09], .36, .72, .10, .42, .10], 'ndasaro-b': ['Ndasaro B', 22, 'f', [.20, .14, .12], .02, .52, .24, .30, .22], 'ndasaro-c': ['Ndasaro C', 28, 'f', [.40, .26, .18], .50, .80, .05, .50, .34], 'ndasaro-d': ['Ndasaro D', 26, 'f', [.33, .21, .14], .20, .62, .16, .34, .16],
+  'yusuf': ['Yusuf', 31, 'm', [.5, .35, .25], .06, .46, .04, .46, .70], 'granada-b': ['Granada B', 34, 'm', [.56, .4, .29], .16, .42, .12, .52, .95], 'granada-c': ['Granada C', 29, 'm', [.44, .31, .235], 0, .50, .14, .40, .62], 'granada-d': ['Granada D', 37, 'm', [.525, .39, .275], .22, .50, .05, .28, .48] };
+for (const k in SHIP) PEOPLE['ship.' + k] = { name: SHIP[k][0], age: SHIP[k][1], sex: SHIP[k][2], extra: 'ship.' + k };
+const DUMP=`(()=>{const [id,dna,age,name,extra]=window.__who;let d=castDNA112(id,extra==='oswin'||extra==='mateo'||(${JSON.stringify(SHIP)}[String(extra).slice(5)]||[])[2]==='m'?'m':dna&&dna.sex||'f');if(dna)Object.assign(d,dna);if(d.build&&d.build.far)delete d.build; /* a build that is only for the figure the game draws (055zzz7v): their own model has it from cast/<slug>.py */
  if(extra==='aulinai')Object.assign(d,{storyWear16:'Aulinai',islandBorn115:true,hhOriginalAge:19,fat:.01,fit:.06,hair:{style:'bob',col:0},skinRGB:[.63,.56,.49]});
  if(extra==='oswin'){d=turnedDNA({dna:d,uid:d.uid,paint:[.62,.16,.1]});if(d.out&&d.out.everyday)d.out.everyday.cloak=false;Object.assign(d,{fat:.01,fit:.08,skinRGB:[.74,.72,.68]})}
  if(extra==='hesa'||extra==='tavi'){const e={v:{dna:d,name,sex:'f',age,native63:true}};d.castId=id;try{HH.looks1125.apply(e)}catch(_){}d.hair={...d.hair,style:extra==='hesa'?'bun':'wavy',col:0};
   Object.assign(d.out.everyday,{top:'kirtle',topC:extra==='hesa'?6:4,linenSleeves:true,sleeves:'long',bottom:'skirt',botC:extra==='hesa'?6:4,head:'none',belt:true,shoes:'boots',shoeC:2,apron:extra==='hesa',cloak:false})}
+ const sh=${JSON.stringify(SHIP)}[String(extra).slice(5)];if(sh){Object.assign(d,{skinRGB:sh[3],height:sh[4],legs:sh[5],fat:sh[6],fit:sh[7],frame:sh[8],hair:{style:sh[2]==='f'?'plaits':'crop',col:0}});
+  d.out.everyday={top:'none',topC:0,bottom:'none',botC:0,shoes:'none',shoeC:0,head:'none',cloak:false,apron:false,belt:false}}
  d.castId=id;d._v=(window.__wv=(window.__wv||1)+1);let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))%9000;d.uid=91000+h;
  if(!extra&&id.startsWith('orig.'))Object.assign(d,{charlabOriginal:true,hhOriginalWear:true,hhOriginalRole:ORIG_WEAR_ROLES[name]||'walker',hhOriginalAge:age,out:originalWearPlainOutfits()});
  const res=HU.res;HU.res=1.35;let r;try{r=buildHuman(d,age,'everyday')}finally{HU.res=res}
