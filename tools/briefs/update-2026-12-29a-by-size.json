@@ -1,0 +1,32 @@
+{
+ "label": "E S M A R U   /   29 DECEMBER 2026   •   DETAIL BY SIZE IN THE PICTURE",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Detail by size in the picture",
+   "sections": [
+    [
+     "What it is",
+     "On phones and Chromebooks, how finely a person is drawn now follows how large they are in the picture, not how many metres away they stand. A lens that comes close gets everything back at once. A computer draws people as before."
+    ],
+    [
+     "What it saves",
+     "At the birthday supper about 1,529,000 triangles a picture instead of 1,824,000, counted at an iPhone's sharpest and coarsest picture. This was counted on a test computer. Nobody has timed it on a real phone yet."
+    ],
+    [
+     "What it may not cost",
+     "Nothing anyone can see. In twelve pairs of pictures at most .32 of a hundred points are visibly another colour. Every limit was measured on its own and looked at: hair a step coarser would have saved more, but brow curls and part of a plait were gone, so it was not taken."
+    ],
+    [
+     "Clothes",
+     "Clothes were the one part that showed. At the same table everybody keeps their finest cloth at any sharpness. Only those farther off get the simpler sheet."
+    ],
+    [
+     "For anyone who changes it",
+     "The limits stand in source/main/055zzzzzzz8-by-size.js. Try a new one with tests/by-size.cjs and tests/by-size-walk.cjs, one part at a time, and look at the pictures, faces and hair enlarged. The first run of the test had left out the smaller copies of every texture, so clothes came out black in both halves and matched: Jessie saw it, the numbers did not. docs/PERFORMANCE-MISTAKES.md has the rest."
+    ]
+   ]
+  }
+ }
+}

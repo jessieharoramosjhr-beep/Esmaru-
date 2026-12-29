@@ -18,7 +18,7 @@ Start with [CLAUDE.md](../../CLAUDE.md), the applicable handoff, and [tests](../
 - [tests/boardwalk-ruins.cjs](../../tests/boardwalk-ruins.cjs)
 - [tests/body-controls.cjs](../../tests/body-controls.cjs)
 - [tests/body-hair.cjs](../../tests/body-hair.cjs)
-- [Screen size and cloth offsets](../../tests/by-size-policy.cjs) · [Supper views](../../tests/by-size.cjs) · [Walk from 8 to 12 metres](../../tests/by-size-walk.cjs)
+- [Screen size and cloth offsets](../../tests/by-size-policy.cjs) · [Supper views](../../tests/by-size.cjs) · [Walk from 2 to 12 metres](../../tests/by-size-walk.cjs)
 - [tests/canoe-bail.cjs](../../tests/canoe-bail.cjs)
 - [tests/cap.cjs](../../tests/cap.cjs)
 - [tests/capture-pets-review.cjs](../../tests/capture-pets-review.cjs)

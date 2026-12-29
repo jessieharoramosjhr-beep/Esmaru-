@@ -443,7 +443,7 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
     M.rain = cl(M.rain + (typeof WX !== 'undefined' && WX && WX.r > .25 && !(L && L.vp === mIn) ? .004 : -.0009), 0, 1); const wet = Math.max(M.wet, M.rain * .9);
     const Z = HH.bySize16, pz = Z && Z.on ? Z.point(vp, dist) : 0, lo = low(), plain = pz > 0 && pz > Z.cloth,
       lod = cine ? plain ? pz > Z.sheet ? 2 : 1 : 0 : dist > (lo ? 9 : 17) ? 2 : plain || dist > (lo ? 1.6 : 5.2) || (st.tier || 0) > 0 && dist > 2.4 ? 1 : 0; st.lod16 = lod;   /* in a scene by size alone; outside one never more than there was before */
-    const lean = lod === 1 && pz > 0 && pz < Z.stems;   /* on a phone, in between: as many stems as close by, each bent in fewer places */
+    const lean = cine && lod === 1 && pz > 0 && pz < Z.stems;   /* on a phone, in a scene, in between: as many stems as close by, each bent in fewer places */
     LS._pr = pr; gl.useProgram(pr.p); gl.uniformMatrix4fv(u.uVP, false, vp); gl.uniform3f(u.uCam, camEx, camEy, camEz); LS.lamp(u, L); gl.uniform4f(u.uKb, wet, M.dirt, M.blood, y); gl.uniform1f(u.uKa, L.a ?? 1);
     const px = 2 / (Math.hypot(vp[1], vp[5], vp[9]) * (gl.drawingBufferHeight || 720)), bl = gl.isEnabled(gl.BLEND), cull = gl.isEnabled(gl.CULL_FACE), eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING); if (!bl) gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); if (cull) gl.disable(gl.CULL_FACE);
     api.bind(pr); enableAttrs(a.aA, a.aB);

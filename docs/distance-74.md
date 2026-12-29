@@ -119,3 +119,12 @@ The supper at a standstill, an iPhone's picture, thousands of triangles spared o
 | cloth, .0040 | 4, 0 % | 131, 3.09 % |
 
 So all of it stays as it was but cloth. **Decision:** in a scene cloth goes by size alone, .0085 (whoever sits at the same table keeps it at any sharpness), the coarsest sheet from .030; outside a scene the old distances stay and size can only add to them, so nobody gets more than before.
+
+### 2026-12-29 17:36 UTC · the supper and the walk, on whole textures
+
+- `by-size.cjs` ALL PASS (239 s): twelve pairs, at most .32 of a hundred points visibly other, 1,529,468 triangles a picture instead of 1,823,552, brightness within .02 of 255, no texture without its smaller copies. All looked at: the same faces, plaits, rushes and hands.
+- `by-size-walk.cjs` ALL PASS (104 s; `HIGH=234` as well): Lisuna at most 1.4 of a hundred points, Asha Wren .2, Toma Fen .3, two equal drawings 0.
+- **What looked like bare hips in the first strips of that walk was the test.** Cloth takes one step a picture, by `ISW117.frame`. The studio counts those with a clock of its own; inside the test's loop it stood still, and it ran between two drawings of the same moment. The loop
+  counts now, and all drawings of a moment belong to one picture. What still shows under Toma's and Asha's belt is the hide that is painted on everybody's hips, not skin (`keilan-clothes` looks for skin there, walking and from behind, and finds none).
+- In a scene only (`cine`) a rush stem gets fewer sides by size; outside one it stays as it was.
+- Running now, one browser at a time: `story`, `smooth-frame`, `eagle-eye`, `dragon-tree`, `cliffs`, `still-cloth`, `keilan-clothes` (three parts, `QUERY='&bysize=1'`), `hands`. **Next:** `python3 build.py --release 1.14.53`, main, then the two missions of 75.
