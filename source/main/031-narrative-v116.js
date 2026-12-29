@@ -376,7 +376,7 @@ function l116Before() {
   try { l116Lights(st); } catch (_) { L116.np = 0; }
   try { l116HeightTex(); } catch (err) { L116.fail = 'height ' + (err && err.message); }
   if (L116.sky) { const pr = L116.sky; gl.useProgram(pr.p); gl.uniform1f(pr.u.uL116On, 1); gl.uniform3fv(pr.u.uL116SD, st.sunT); gl.uniform3fv(pr.u.uL116SC, st.glowC);
-    gl.uniform3fv(pr.u.uL116MD, st.moonV); gl.uniform1f(pr.u.uL116MI, st.moonI); if (pr.u.uL116MP) gl.uniform1f(pr.u.uL116MP, st.mph); if (pr.u.uL116T) gl.uniform1f(pr.u.uL116T, (performance.now() / 1000) % 600); if (pr.u.uL116W) gl.uniform1f(pr.u.uL116W, st.wet); if (typeof TLIGHT16 !== 'undefined') TLIGHT16.sky(pr.u); }
+    gl.uniform3fv(pr.u.uL116MD, st.moonV); gl.uniform1f(pr.u.uL116MI, st.moonI); if (pr.u.uL116MP) gl.uniform1f(pr.u.uL116MP, st.mph); if (pr.u.uL116T) gl.uniform1f(pr.u.uL116T, (performance.now() / 1000) % 600); if (pr.u.uL116W) gl.uniform1f(pr.u.uL116W, st.wet); if (pr.u.uCl) gl.uniform2f(pr.u.uCl, L116.cloud || 0, (performance.now() / 1000 * .0045) % 600); if (typeof TLIGHT16 !== 'undefined') TLIGHT16.sky(pr.u); }
   L116.active = true; L116.lastOn = 1;
   L116.rfOk = false; try { l116Reflect(); } catch (err) { L116.refl = false; L116.fail = 'reflect ' + (err && err.message); }
 }
@@ -420,7 +420,7 @@ function l116Camera() {
     if (u.uL116Rf) { gl.uniform1f(u.uL116Rf, rf ? 1 : 0); gl.uniform4f(u.uL116Cp, 0, 1, 0, -(L116.rfY - .02)); }
     if (u.uL116RfOn) { gl.uniform1f(u.uL116RfOn, rOn); gl.uniform1i(u.uL116RfT, 5); gl.uniform2f(u.uL116RfPx, 1 / Math.max(1, L116.rfW), 1 / Math.max(1, L116.rfH)); }
     if (!u.uL116On) continue;
-    gl.uniform1f(u.uL116On, 1); gl.uniform3fv(u.uL116D, st.D); gl.uniform3fv(u.uL116C, st.C); gl.uniform3fv(u.uL116F, st.F); gl.uniform3fv(u.uL116G, st.G);
+    gl.uniform1f(u.uL116On, 1); gl.uniform3fv(u.uL116D, st.D); gl.uniform3fv(u.uL116C, st.C); gl.uniform3fv(u.uL116F, st.F); gl.uniform3fv(u.uL116G, st.G); if (u.uL116V) gl.uniform4fv(u.uL116V, L116.side || (L116.side = new Float32Array(4)));
     gl.uniform3f(u.uL116Cam, camEx, camEy, camEz); if (u.uL116SD) gl.uniform3fv(u.uL116SD, sunDirN); if (u.uL116FS) gl.uniform3fv(u.uL116FS, st.fogS); if (u.uL116ST) gl.uniform3fv(u.uL116ST, L116.skyR);
     gl.uniformMatrix4fv(u.uL116M, false, L116.M); gl.uniform1i(u.uL116Sh, 6); gl.uniform4f(u.uL116SP, tx, taps, bias, depthBias); if (u.uL116Fl) gl.uniform1f(u.uL116Fl, L116.flick || 1); if (u.uL116X && typeof TLIGHT16 !== 'undefined') TLIGHT16.send(u); if (u.uL116Hn) { gl.uniform1i(u.uL116Hn, 7); gl.uniform1f(u.uL116HW, 1 / SX); }
     if (u['uL116PL[0]'] || u.uL116PL) { gl.uniform4fv(u['uL116PL[0]'] || u.uL116PL, L116.pl.subarray(0, L116.NL * 4)); gl.uniform4fv(u['uL116PC[0]'] || u.uL116PC, L116.pc.subarray(0, L116.NL * 4)); if (u['uL116PH[0]'] || u.uL116PH) gl.uniform4fv(u['uL116PH[0]'] || u.uL116PH, L116.ph.subarray(0, L116.NL * 4)); } }
@@ -439,7 +439,7 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform vec3 uTop,uHor,uL116SD,uL116SC,uL116MD;uniform vec4 uSea;uniform float uL116MI,uL116On,uL116MP,uL116T,uL116W;uniform vec4 uL116E,uGl[2],uGc[2];varying vec3 vDir;
+uniform vec3 uTop,uHor,uL116SD,uL116SC,uL116MD;uniform vec4 uSea;uniform vec2 uCl;uniform float uL116MI,uL116On,uL116MP,uL116T,uL116W;uniform vec4 uL116E,uGl[2],uGc[2];varying vec3 vDir;
 vec2 l116pl(vec3 d,vec3 c){vec3 up=abs(c.y)<.97?vec3(0.,1.,0.):vec3(1.,0.,0.);vec3 t1=normalize(cross(up,c));vec3 t2=cross(c,t1);float k=max(dot(d,c),.001);return vec2(dot(d,t1),dot(d,t2))/k;}
 float mh(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
 float mn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mh(i),mh(i+vec2(1.,0.)),f.x),mix(mh(i+vec2(0.,1.)),mh(i+vec2(1.,1.)),f.x),f.y);}
@@ -453,9 +453,12 @@ float twilight=smoothstep(-.09,.015,uL116SD.y)*(1.-smoothstep(.04,.32,uL116SD.y)
 float band=twilight*clr*hz*hz*mu*mu*smoothstep(-.015,.04,y);
 c=mix(c,vec3(1.,.53,.26),.22*band);
 vec3 gl116=uL116SC*(pow(mu,6.)*.09*hz+pow(mu,24.)*.06+pow(mu,240.)*.10*clr+pow(mu,2200.)*.3*clr);c=c+gl116*(1.-c*.7);c=min(c,vec3(.93));c*=mix(.8,1.,smoothstep(-.28,0.,y));float above=smoothstep(-.0012,.0012,y);
+/* high thin cloud, lit from under by a low sun: long combed streaks, closer together toward the horizon (uCl: how much of it, how far it has drifted). 0 in play; the title asks for it (055zzzzzzzn, 29 Dec 2026) */
+if(uCl.x>0.&&y>.004){vec2 q=d.xz/(y+.10);q+=.35*mn(q*.8+4.);float n=mn(q*vec2(1.15,.62)+uCl.y)*.52+mn(q*vec2(2.9,1.5)+vec2(7.,2.)+uCl.y*1.4)*.30+mn(q*vec2(7.4,3.7)+3.)*.18;float a=smoothstep(.47,.78,n)*smoothstep(.012,.075,y)*(1.-smoothstep(.30,.75,y))*uCl.x;
+ c=mix(c,min(mix(uTop,uHor,.72)*1.06+uL116SC*(.05+.42*pow(mu,10.)),vec3(1.)),a);}
 if(mu>.98&&uL116SD.y>-.06){float low=1.-smoothstep(0.,.3,uL116SD.y);vec2 p=l116pl(d,uL116SD);p.y*=1.+.2*low*low;float r=length(p),R=.0112;
   vec3 hot=mix(vec3(1.,.985,.94),vec3(1.,.55,.22),low*low*.9);float set=smoothstep(-.06,-.004,uL116SD.y);float disc=(1.-smoothstep(R*.88,R*1.06,r))*above*set*mix(.35,1.,clr);
-  float e=max(0.,r-R);c+=hot*(exp(-e*120.)*.5+exp(-e*30.)*.08)*(1.-c*.8)*above*set*clr;c=mix(c,hot*mix(1.,.94,low),disc);}
+  float e=max(0.,r-R);c+=hot*(exp(-e*120.)*.5+exp(-e*30.)*.08)*(1.-c*.8)*above*set*clr;c=mix(c,max(c,mix(vec3(1.,.985,.94),vec3(1.,.91,.68),low*low)),disc);}   /* never darker than the sky it stands in: a low sun used to be a brown coin on a bright sky (29 Dec 2026) */
 float mm=max(dot(d,uL116MD),0.);float ill=.5-.5*cos(uL116MP*6.2832);c+=vec3(.5,.62,.95)*uL116MI*(pow(mm,24.)*.035+pow(mm,420.)*.11)*(.25+.75*ill);
 if(mm>.995&&uL116MI>.01){vec2 q=l116pl(d,uL116MD)/.0225;float r=length(q);
   if(r<1.06){float z=sqrt(max(0.,1.-r*r));vec3 n=vec3(q,z);float ph=uL116MP*6.2832;vec3 L=normalize(vec3(sin(ph),.1,-cos(ph)));

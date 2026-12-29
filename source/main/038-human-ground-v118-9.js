@@ -505,6 +505,7 @@ function g119Build() {
       /* v1.12.5: no gold dunes; see above */
       lv = lava[i]; rp = rope[i]; pc = Math.max(pic[i], Z.alt > 1150 && Z.wet < .46 && n1 > .55 ? Math.min(1, (n1 - .55) * 5) : 0) * (1 - lv);
       rk = Z.cliff || sl >= 3 ? 1 : sl >= 2 ? .55 : Z.ridge && Z.wet < .45 ? .35 : 0; rk *= 1 - lv;
+      { const q16 = HH.herShore16?.look?.(x, z, h); if (q16 === 1) { pb = pc = lv = rk = 0; bs = 1; } else if (q16) { wet += (.95 - wet) * q16; rk *= 1 - .8 * q16; pc *= 1 - q16; lv *= 1 - q16; pb *= 1 - q16; } }   /* Lisuna's bay: clean black sand, and green over it (055zzzzzzzm) */
       for (const f of heirFields) { const fx = f.x ?? f.cx, fz = f.z ?? f.cz; if (fx == null || Math.abs(x - fx) > 3 || Math.abs(z - fz) > 3) continue; const d = Math.hypot(x + .5 - fx, z + .5 - fz); if (d < 2.4) en = Math.max(en, Math.min(1, (2.4 - d) / 1.2)); }
     } else if (h >= 0) { /* seabed */
       const dl = toLand[i], depth = SEA - h; let sl = 0; for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = Math.min(SX - 1, Math.max(0, x + dx)), nz = Math.min(SZ - 1, Math.max(0, z + dz)); sl = Math.max(sl, Math.abs(terrainHeights[nx + nz * SX] - h)); }
@@ -666,7 +667,7 @@ vec3 ground(vec3 p,vec2 u){if(uG9On<.5){wornGate16=0.;vec3 c0=ground0(p,u);wornG
  if(sk<.5&&w.y>sea-.3)c=mix(c,gRk,gRkA);
  /* worn paths (055zzv) go on last, over this grass, or the grass hides four fifths of the earth (fix, 16 Dec) */
  if(uPathOn>.5&&sk<.5)c=g9path(w,c,vG.y,nr);
- if(w.y<sea+1.3&&sk<.5&&w.y>sea-.6){float sw=sea+.32+.22*sin(uG9T*.42+w.x*.07+w.z*.05)+.08*sin(uG9T*1.13+w.x*.21);/* the edge of the wash is ragged: on level sand a clean height drew it as rows of squares (fix, 23 Dec) */float hy=w.y+(g9n(w.xz*1.7)-.5)*.2+(g9n(w.xz*5.9+7.)-.5)*.07;float wet=1.-smoothstep(sw-.02,sw+.1,hy);
+ if(w.y<sea+1.3&&sk<.5&&w.y>sea-.6){${W === "vL116W" ? "/* the slope of the whole beach here, out of the height map: each metre square carries one slope of its own, and the wash broke off along their edges in white triangles (fix, 29 Dec) */vec2 hs=texture2D(uL116Hn,(w.xz+.5)*uL116HW).rg*2.-1.;float hq=dot(hs,hs);sl=min(1.,sqrt(hq/max(1.-hq,.01))*.9);" : ""}float sw=sea+.32+.22*sin(uG9T*.42+w.x*.07+w.z*.05)+.08*sin(uG9T*1.13+w.x*.21);/* the edge of the wash is ragged: on level sand a clean height drew it as rows of squares (fix, 23 Dec) */float hy=w.y+(g9n(w.xz*1.7)-.5)*.2+(g9n(w.xz*5.9+7.)-.5)*.07;float wet=1.-smoothstep(sw-.02,sw+.1,hy);
   /* bands, as on a real beach: under the wash; the sand it has just left, dark and shining (the mirror is put on in g119Relink); the
      damp strip up to the last high water, where weed is left lying. Brief: wet sand #242321, dry #49443c */
   float soft=smoothstep(.2,.6,max(A.r,A.g)),damp=(1.-smoothstep(sea+.45,sea+1.1,hy))*(1.-wet);c*=(1.-.5*wet)*(1.-.34*damp*soft);

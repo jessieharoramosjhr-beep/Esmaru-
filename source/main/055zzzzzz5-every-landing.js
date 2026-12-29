@@ -107,7 +107,7 @@ HH.landing16=(()=>{
       let coast=false;for(let k=0;k<8&&!coast;k++)for(const r of [4,7,10]){const u=x+Math.round(Math.cos(k*.7854)*r),v=z+Math.round(Math.sin(k*.7854)*r);if(u>0&&v>0&&u<SX&&v<SZ&&wet[u+v*SX]){coast=true;break}}
       if(!coast||!standOK(x,y,z)||accessColl63(x+.5,y+.02,z+.5))continue;
       const d=near({x,z},target);if(d<24||CAMP70.homes.some(h=>Math.hypot(h.x+h.W/2-x,h.z+h.D/2-z)<18))continue;
-      out.push({x:x+.5,y:y+.02,z:z+.5,score:Math.abs(d-161)+Math.abs(y-SEA-2)*3+Math.max(0,115-d)*2});
+      out.push({x:x+.5,y:y+.02,z:z+.5,score:Math.abs(d-161)+Math.abs(y-SEA-2)*3+Math.max(0,115-d)*2+(HH.herShore16?.away?.(x,z)||0)});
     }
     return out.sort((a,b)=>a.score-b.score);
   }
