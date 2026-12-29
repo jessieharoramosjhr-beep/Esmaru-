@@ -79,7 +79,7 @@ Jessie, the same evening: "and see if this could connect to the fall system at a
 
 | | Before | Now |
 |---|---|---|
-| **Breath to fall** | Low stamina made a slip likelier, breath did nothing | Breathing hard makes it up to 1.8 times as likely on top of that, most at the top of a climb and just after it, when the way goes down again. Up to .2 s less to press the button, never less than .85 s. Walking she still never slips |
+| **Breath to fall** | Low stamina made a slip likelier, breath did nothing | Breathing hard makes it up to 1.9 times as likely on top of that on level ash and gentle slopes, most at the top of a climb and just after it. Down a steep bank it goes wrong often enough already (three to four times a minute, running without a stop) and breath adds nothing. Up to .2 s less to press the button, never less than .85 s. Walking she still never slips |
 | **Fall to breath** | 12 of her hundred stamina, whatever the fall | The harder the fall the more: no breath at all for up to 1.3 s (her chest stands still), then gasps, up to 26 stamina more, none coming back until the breath is right (up to 7.5 s), and up to 40% less speed until then. A scrape costs next to nothing |
 | **Anybody else who is played** | A drop took health | A drop takes the breath in the same way. Landing in a roll (stick forward) softens both |
 

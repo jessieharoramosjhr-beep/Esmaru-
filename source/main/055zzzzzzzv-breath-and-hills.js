@@ -76,14 +76,14 @@ HH.breath16 = (() => {
     if (!P.onGround) return; const ds = hypot(P.x - x0, P.z - z0), dy = P.y - y0; if (ds > 3 || abs(dy) > 3) B.grade = 0; else if (ds > .001) B.grade = clamp(B.grade + (clamp(dy / ds, -2, 2) - B.grade) * (1 - exp(-ds / 2.4)), -.6, .6); if (ds > .001 || ds === 0) { x0 = P.x; y0 = P.y; z0 = P.z; }
   }
   { const old = updatePlayer; updatePlayer = function (dt) {
-      const E = HH.effort16; let her = false, on = false, s0 = 0, mx = 0, mz = 0; try { her = !!E && E.on(); on = CFG.on && !her && !!E && !isCreative() && foot(); } catch (e) { fail(e); }
+      const E = HH.effort16; let her = false, on = false, s0 = 0, mx = 0, mz = 0; try { her = !!E && (E.on() || !!HH.gait16?.stepping); /* her own walk has said how fast already */ on = CFG.on && !her && !!E && !isCreative() && foot(); } catch (e) { fail(e); }
       if (on) { s0 = P.stam; mx = inp.mx; mz = inp.mz; const k = B.pace = left(cost, 1 - ss(.05, .5, s0 / 100)) * (B.grade < -.27 ? E.rules.brake(B.grade) : 1) * (1 - .4 * B.wind); inp.mx *= k; inp.mz *= k; } else B.pace = 1;
       let r; try { r = old.apply(this, arguments); } finally { if (on) { inp.mx = mx; inp.mz = mz; } }
       try {
         const t = clamp(+dt || 0, 0, .1), v = hypot(P.vx, P.vz), land = her || foot(); heal(t); if (on && B.wind > .3) P.stam = min(P.stam, s0); B.me.live = land && !isCreative();
         if (!land) { seen = false; cost = 1; follow(B.me, v > .5 && !P.flying ? .35 : 0, t); }
         else {
-          climb(t); const i = her ? E.grade : B.grade; me();
+          climb(t); const i = her && E.on() ? E.grade : B.grade; me();
           if (on) { cost += ((B.grade > 0 ? E.rules.hillCost(B.grade) : 1) - cost) * (1 - exp(-t * 5)); B.cost = cost; if (v > .8 && P.onGround) P.stam = clamp(P.stam + toll(cost, P.sprint) * t, min(s0, P.sprint ? 0 : 2), 100); } else cost = 1;
           follow(B.me, share(power(v * (!on ? 1 : P.sprint ? .75 : .42), i, her ? E.soil : 1), years), t);   /* the others walk at 4.4 m/s in the old physics and run at 6.4: it counts as the walk and the run it is meant to be */
         }

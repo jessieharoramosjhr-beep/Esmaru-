@@ -33,7 +33,7 @@
 HH.footing16 = (() => {
   'use strict';
   const { min, max, abs, sin, cos, hypot, sqrt, floor } = Math, clamp = (x, a, b) => x < a ? a : x > b ? b : x, ss = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
-  const CFG = { on: !window.__runs16, slip: .55, down: 1.75, step: .95, often: .015, rest: 10, slow: .34, wounds: true }, F = { cfg: CFG, kind: '', t: 0, side: 1, risk: 0, slips: 0, asked: 0, caught: 0, falls: 0, want: -1, left: 0, dead: false, harm: 0, deaths: 0, len: 1, err: null, dice: null };
+  const CFG = { on: !window.__runs16, slip: .55, down: 1.75, step: .95, often: .015, fair: .045, rest: 10, slow: .34, wounds: true }, F = { cfg: CFG, kind: '', t: 0, side: 1, risk: 0, chance: 0, slips: 0, asked: 0, caught: 0, falls: 0, want: -1, left: 0, dead: false, harm: 0, deaths: 0, len: 1, err: null, dice: null };
   let hurtAt = -99, spare = false, keptAt = 0, wait = 0, paged = false; const KEPT = [{ x: 0, y: 0, z: 0, yaw: 0, hp: 100, ok: false }, { x: 0, y: 0, z: 0, yaw: 0, hp: 100, ok: false }];
   let way = 0, clock = 0, slipAt = -99, askAt = -99, chased = 0, chase = false, fall = '', eatTill = 0, tap = -1;
   const FACE = [0, 1, 2, 3], KEYS = ['KeyQ', 'KeyE', 'KeyR', 'KeyF'], was = [true, true, true, true];
@@ -144,8 +144,10 @@ HH.footing16 = (() => {
   const shaky = () => HH.breath16?.shaky() || 0;
   /* once a step of hers while she runs */
   function step() {
-    const E = HH.effort16, v = hypot(P.vx, P.vz), g = E.grade, r = F.risk = loose() * (1 + 4 * ss(.06, .38, -g) + 1.2 * ss(.12, .4, g)) * ss(1.9, 4.6, v) * (1 + 1.6 * E.tiredness) * (1 + .8 * shaky()) * (CB.crouch ? .5 : 1);
-    if (r < .3 || roll() >= min(.22, CFG.often * r)) return; const since = clock - slipAt;
+    const E = HH.effort16, v = hypot(P.vx, P.vz), g = E.grade, r = F.risk = loose() * (1 + 4 * ss(.06, .38, -g) + 1.2 * ss(.12, .4, g)) * ss(1.9, 4.6, v) * (1 + 1.6 * E.tiredness) * (CB.crouch ? .5 : 1);
+    /* breath counts where the ground alone does not already ask for much: down a steep bank of ash it goes wrong often enough, and three times a minute is what is still fair */
+    const c = CFG.often * r, p = F.chance = max(c, min(CFG.fair, c * (1 + .9 * shaky())));
+    if (r < .3 || roll() >= min(.22, p)) return; const since = clock - slipAt;
     if (since > 1 && since < 9 && clock - askAt > CFG.rest && !(chase && chased)) ask(g < -.05 ? 'sit' : 'knees'); else if (since > 4) start('slip');
   }
   function rollTick(t0, dt) {
