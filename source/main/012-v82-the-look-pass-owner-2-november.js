@@ -130,7 +130,7 @@ const IB82 = { prog: null, buf: null, M: {}, q: {}, st: { inst: 0, verts: 0 } };
 function ib82Def(name, build, o) { IB82.M[name] = Object.assign({ build, buf: null, n: 0, sway: 0, H: 1, yaw: false }, o || {}); }
 function ib82Mesh(name) {
   const m = IB82.M[name]; if (m.buf) return m;
-  const s = sink82('ib'); m.build(s); m.V = new Float32Array(s.V); m.n = s.V.length / 9;
+  const s = sink82('ib'); m.build(s); m.V = s.V instanceof Float32Array ? s.V : new Float32Array(s.V); m.n = s.V.length / 9;
   m.buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, m.buf); gl.bufferData(gl.ARRAY_BUFFER, m.V, gl.STATIC_DRAW); return m;
 }
 function ib82Add(name, x, y, z, yaw, sx, sy, sz, r, g, b, sun, bl) {

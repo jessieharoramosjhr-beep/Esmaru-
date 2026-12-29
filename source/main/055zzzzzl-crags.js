@@ -61,7 +61,21 @@ HH.crags16 = (() => {
   const inFull = (x, z) => { const i = Math.floor(x) - ax0, j = Math.floor(z) - az0; return i >= 0 && j >= 0 && i < W0 && j < W0 && !!SM[i + j * W0]; };
   /* ---------- the surface ---------- */
   let A = null, T = null, F = null, ID = null, VM = null; const CUB = new Float32Array(8), EDG = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
-  function blur(src, dst, n, st, tot) { /* five wide, along one axis: n points, st apart */ for (let b = 0; b < tot; b += n * st) for (let c = 0; c < n; c++) { const a = b + c * st, m2 = (c < 2 ? -c : -2) * st, m1 = (c < 1 ? 0 : -1) * st, p1 = (c > n - 2 ? 0 : 1) * st, p2 = (c > n - 3 ? n - 1 - c : 2) * st; for (let q = a, e = a + st; q < e; q++) dst[q] = (src[q + m2] + src[q + p2]) * .12 + (src[q + m1] + src[q + p1]) * .24 + src[q] * .28; } }
+  // The x pass has a one-element inner loop. Resolve edges once per row.
+  // Keep tap order identical so the resulting surface still meets its neighbours.
+  function blur(src, dst, n, st, tot) {
+    if (st !== 1 || n < 5 || oldMesh75) return blurGeneral(src, dst, n, st, tot);
+    for (let b = 0; b < tot; b += n) {
+      const e = b + n - 1;
+      dst[b] = (src[b]+src[b+2])*.12 + (src[b]+src[b+1])*.24 + src[b]*.28;
+      dst[b+1] = (src[b]+src[b+3])*.12 + (src[b]+src[b+2])*.24 + src[b+1]*.28;
+      for (let q = b+2; q <= e-2; q++)
+        dst[q] = (src[q-2]+src[q+2])*.12 + (src[q-1]+src[q+1])*.24 + src[q]*.28;
+      dst[e-1] = (src[e-3]+src[e])*.12 + (src[e-2]+src[e])*.24 + src[e-1]*.28;
+      dst[e] = (src[e-2]+src[e])*.12 + (src[e-1]+src[e])*.24 + src[e]*.28;
+    }
+  }
+  function blurGeneral(src, dst, n, st, tot) { /* five wide, along one axis: n points, st apart */ for (let b = 0; b < tot; b += n * st) for (let c = 0; c < n; c++) { const a = b + c * st, m2 = (c < 2 ? -c : -2) * st, m1 = (c < 1 ? 0 : -1) * st, p1 = (c > n - 2 ? 0 : 1) * st, p2 = (c > n - 3 ? n - 1 - c : 2) * st; for (let q = a, e = a + st; q < e; q++) dst[q] = (src[q + m2] + src[q + p2]) * .12 + (src[q + m1] + src[q + p1]) * .24 + src[q] * .28; } }
   function rock(c, r) {
     const x0 = c.cx * CH, z0 = c.cz * CH; keepOff(); c.from16 = madeFrom(x0, z0); if (!c.from16) return 0; beds(); let lo = SY, hi = 0; for (let j = 0; j < W0; j++) for (let i = 0; i < W0; i++) if (DD[i + j * W0] < 3.5) { const x = ax0 + i, z = az0 + j; if (x < 0 || z < 0 || x >= SX || z >= SZ) continue; const h = terrainHeights[x + z * SX]; if (h < lo) lo = h; if (h > hi) hi = h; } if (hi < lo) return 0;
     const X0 = x0 - MG, Z0 = z0 - MG, Y0 = Math.max(0, lo - 3), Y1 = Math.min(SY, hi + 4), nx = N, nz = N, ny = Math.round((Y1 - Y0) / H), tot = nx * ny * nz, sy = nx, sz = nx * ny; if (!A || A.length < tot) { const m = Math.max(tot, 120000); A = new Float32Array(m); T = new Float32Array(m); F = new Float32Array(m); ID = new Int32Array(m); }

@@ -94,6 +94,7 @@ Start with [CLAUDE.md](../../CLAUDE.md), the applicable handoff, and [tests](../
 - [tests/pale-voice.cjs](../../tests/pale-voice.cjs)
 - [tests/paths-check.cjs](../../tests/paths-check.cjs)
 - [tests/pet-rigs.cjs](../../tests/pet-rigs.cjs)
+- [Homeward plant mesh and terrain parity](../../tests/mission-mesh.cjs)
 - [tests/plant-life.cjs](../../tests/plant-life.cjs)
 - [tests/plant-voice.cjs](../../tests/plant-voice.cjs)
 - [tests/ralena-memory.cjs](../../tests/ralena-memory.cjs)

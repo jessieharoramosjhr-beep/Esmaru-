@@ -68,3 +68,13 @@ Supper comparison exceeded 20 minutes in software. Save each pair during the ret
 ### 2026-12-29 16:37 UTC · [starting revision b25166a](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/b25166a)
 
 Homeward iPhone 70 s ran with both flags and zero errors. After loading 280 samples, 154 above 100 ms, p99 559 ms, worst 891 ms including leaf mesh creation. Host busy. Chromebook navigation timed out at 30 s. Retry with 180 s navigation allowance after the queued supper and clothing runs.
+
+## Homeward follow-up [M]
+
+The iPhone profile at 8a3ea0d shows leaf16Sort in the 891 ms frame, and rock and blur among the top self costs. [S] See 012 ib82Mesh, 055zzzzz5 leaf16Sort and 055zzzzzl rock. The plant builder copies the whole array to float32, partitions back to the JS array, then makes another float32 copy. The crag blur recomputes boundary offsets even on the contiguous inner axis.
+
+[G] Build the final plant buffer in one stable partition. Preserve the original float32 classification. Specialise only the contiguous axis of the same five-tap blur, with identical edge replication and operation order. No extra shared scratch state, allocations per draw, GPU queries or jobs. These run once per new mesh, independent of clocks and repeated draws. Verify every value against the original before profiling again. Compare with ?mesh75=old.
+
+### 2026-12-29 16:40 UTC · [starting revision cb3ca76](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/cb3ca76)
+
+Task 75 Homeward mesh changes built. Identical results for 6 plant partitions and 18 terrain tests. Supper iPhone running on pre-mesh build. Next profile current code on both missions, check cloth and rerun by-size with saved images. See notes for first timeouts.

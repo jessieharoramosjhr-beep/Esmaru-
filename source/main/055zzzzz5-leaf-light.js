@@ -380,7 +380,30 @@ function bushAdd16() { if (LW16.ready && !IN.on) { const R = bmOn ? 90 : 62, fx 
 /* the meadow sets its own tuft builders each time the edges are remade (055zc): ours go back in */
 if (typeof meadDefs113 === 'function') { const old = meadDefs113; meadDefs113 = function () { const r = old.apply(this, arguments); if (LW16.ready) plants16Again(); return r; }; }
 /* wood first in each mesh and leaves after, so each pass draws one piece. Called by the builders of 055zzzzz4 */
-function leaf16Sort(M, s) { const V = s.V, n = V.length / 27, T = new Float32Array(V); let o = 0, n0 = 0; for (let p = 0; p < 2; p++) { for (let i = 0; i < n; i++) { const ty = Math.floor(T[i * 27 + 8] + .0005), leaf = ty === 1 || ty === 3; if (leaf !== !!p) continue; for (let j = 0; j < 27; j++) V[o++] = T[i * 27 + j]; } if (!p) n0 = o / 9; } M.n0 = n0; }
+// Homeward (75). Keep the ordering and float rounding of the old two-copy
+// partition, but write straight into the array that ib82Mesh uploads.
+const oldMesh75 = /[?&]mesh75=old(?:&|$)/.test(location.search);
+function leaf16Sort(M, s) {
+  if (oldMesh75) return leaf16SortOld(M, s);
+  const V = s.V;
+  let wood = 0;
+  for (let i = 8; i < V.length; i += 27) {
+    const type = Math.floor(Math.fround(V[i]) + .0005);
+    if (type !== 1 && type !== 3) wood += 27;
+  }
+  M.n0 = wood / 9;
+  const sorted = new Float32Array(V.length);
+  let trunk = 0, leaves = wood;
+  for (let i = 0; i < V.length; i += 27) {
+    const type = Math.floor(Math.fround(V[i+8]) + .0005);
+    const leaf = type === 1 || type === 3, to = leaf ? leaves : trunk;
+    for (let j = 0; j < 27; j++) sorted[to+j] = V[i+j];
+    if (leaf) leaves += 27;
+    else trunk += 27;
+  }
+  s.V = sorted;
+}
+function leaf16SortOld(M, s) { const V = s.V, n = V.length / 27, T = new Float32Array(V); let o = 0, n0 = 0; for (let p = 0; p < 2; p++) { for (let i = 0; i < n; i++) { const ty = Math.floor(T[i * 27 + 8] + .0005), leaf = ty === 1 || ty === 3; if (leaf !== !!p) continue; for (let j = 0; j < 27; j++) V[o++] = T[i * 27 + j]; } if (!p) n0 = o / 9; } M.n0 = n0; }
 if (leaf16Progs()) { plants16(); LW16.ready = true; }
 window.LW16 = LW16;
 /* ===================== [LEAF LIGHT 16] END ===================== */

@@ -133,3 +133,9 @@ Add it to the section it belongs to, in this form: what was wrong (with the numb
 2. the numbers before and after in [PERFORMANCE.md](PERFORMANCE.md);
 3. a switch in the address (`?name=old`) so the two can be compared later;
 4. the work sheet and the briefs, as always.
+
+## Opening and Homeward · 29 December 2026
+
+- [G] A distance in metres does not say how much screen space a hand occupies. Use the active lens and buffer height to choose existing meshes. Leave close hands, the view model and the staged body builder alone. In a skipped cloth step, carry the fabric with the hips and remove that translation before solving. Check the same pose twice to catch accumulating offsets. Compare with `?bysize=0`.
+- [M] A first plant mesh appeared in the 891 ms Homeward frame on the busy software host. The old leaf partition copied every vertex to a temporary float array, wrote it back to the original array and copied the result for upload. Write directly to the upload array. For terrain, avoid recomputing four boundary offsets for every single x sample. Check byte equality with `node tests/mission-mesh.cjs` and compare with `?mesh75=old`.
+- Do not disable autoPerf in a test that changes Z.s. That forces maximum resolution. Require two distinct buffer sizes and save each pair before rendering another.
