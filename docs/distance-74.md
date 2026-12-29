@@ -157,3 +157,11 @@ Played with `tools/perf/play.cjs` on 1.14.54, an iPhone 13 and a Chromebook. New
 - The whole supper as an iPhone with everything: 4 pictures over 40 ms (213 before), longest 73 ms (108), 99 of 100 under 16 ms (45). As a Chromebook before: 139 over 40 ms, longest 105; after is running.
 - Plain Node tests pass: `first-sight`, `first-strand`, `flat-shore`, `lisuna-days`, `lisuna-shore`, `lisuna-cinema`, `ralena-memory`, `sisters-wood`, `sisters-music`, `mission-mesh`, `kill-memory`. **`lisuna-route` and `lens-plants` fail on 1.14.54 just the same** (a missing `drawAmbient` in the test's own
   stage; a young palm's fronds): not from here, not mended here.
+
+### 2026-12-29 20:12 UTC · 75: a fault of its own found by the tests
+
+- **`tests/autosave.cjs` found it:** the autosave that no longer draws a picture of its own kept none at all on a computer. `render:after` is heard for the reflection in the water first, with the canvas still empty. Phones draw no reflection, so the runs as an iPhone had not shown it. **Mended**
+  (`shotStep` in `055d`): not for the reflection, once more when a copy came out empty, and after a menu is closed instead of never. Never was on main.
+- Pass on the merged build: `start-and-save` (ALL PASS), `bodies-in-steps` (ALL PASS, 18 million numbers the same), `supper-skip`, `aulinai-ravine` (ALL PASS, pictures looked at). `made-once`: the check on the memory counted a neighbour who isn't in it; put right.
+- `unseen-bodies` had stopped since 1.14.44 at 3,100 points that differ by one step of 255 in settling cloth, so nothing after it was looked at any more. It lets single steps through now.
+- Running on the rebuilt game (`esmaru-1.14.57`): `autosave`, `unseen-bodies`, `story`, `smooth-frame`, `eagle-eye`, `dragon-tree`, `made-once`, and `made-once` on 1.14.54, where it has to fail. **Next:** read them, `python3 build.py --release` with the next free number, sheet, main.

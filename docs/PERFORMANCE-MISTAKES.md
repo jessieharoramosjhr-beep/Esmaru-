@@ -48,6 +48,8 @@ This was the commonest one, and it is what Jessie felt as a freeze.
   when it is asked again (`waySteps` in `055zzza`, `meetingSteps16` in `055zzzb`; the same way comes out, `tests/first-sight.cjs`).
 - **Nothing of ours draws a picture for itself.** The autosave drew a whole one more for its small photograph, and read it back at once: 40 to 50 ms on top of the save, in the longest picture of the supper. The next picture that is drawn anyway
   will do (`HH.on('render:after')`), looked at a few pictures later, when the graphics chip is through with it, and turned into a JPEG with `toBlob`, beside the game (`shotLater` in `055d`).
+  **`render:after` is heard for the reflection in the water too** (`L116.refl`), before the picture itself is there: the first try copied an empty canvas on every computer, while phones, which draw no reflection, were fine. A test that
+  gives up after ten seconds would have called that a slow computer: count pictures, not seconds (`tests/autosave.cjs`).
 - **Write a new mesh once, where it goes.** A plant's points were copied into a second list, sorted back into the first and copied a third time for the chip: 3.1 ms for 12,000 triangles instead of .9, in the picture in which it is first seen
   (`leaf16Sort`, `055zzzzz5`; 1.14.53). The same numbers in the same order, proven byte for byte: `tests/mission-mesh.cjs`, `?mesh75=old`.
 - **Is there something to take it from already?** A second body was made for the measures alone while one with the very same measures lay in the list. Ask the list before you make anything.

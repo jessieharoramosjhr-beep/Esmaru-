@@ -31,10 +31,11 @@
  /* the same for the autosave that comes by itself in play: no picture is drawn for it. The next one that is drawn anyway is copied, looked at a few pictures later, when the graphics chip is through with it, and turned into
     a JPEG beside the game. Drawing one more and reading it back at once made the longest stop at the end of the birthday supper: 40 to 50 ms on top of the save (29 Dec 2026, docs/PERFORMANCE-MISTAKES.md) */
  let later=null;
- function shotLater(n){const a=autos()[n];if(a)later={n,t:a.t,c:null,wait:8};}
- function shotStep(){const q=later;if(!q)return;if(!q.c&&(paused||inMenu||!running)){later=null;return;}   /* never under a menu */
+ function shotLater(n){const a=autos()[n];if(a)later={n,t:a.t,c:null,wait:8,tries:3};}
+ function shotStep(){const q=later;if(!q||L116.refl)return;   /* the reflection in the water is drawn with render() as well, before the picture itself: the canvas is still empty then */
+  if(!running||curSlot!==q.n){later=null;return;}if(!q.c&&(paused||inMenu))return;   /* never under a menu: when it is closed again */
   if(!q.c){const w=320,h=Math.max(1,Math.round(320*cv.height/Math.max(1,cv.width))),c=document.createElement('canvas');c.width=w;c.height=h;q.g=c.getContext('2d');q.g.drawImage(cv,0,0,w,h);q.c=c;return;}
-  if(--q.wait>0)return;later=null;const px=q.g.getImageData(0,0,q.c.width,q.c.height).data;let lit=0;for(let i=0;i<px.length;i+=64)if(px[i]+px[i+1]+px[i+2]>9)lit++;if(lit<3)return;
+  if(--q.wait>0)return;later=null;const px=q.g.getImageData(0,0,q.c.width,q.c.height).data;let lit=0;for(let i=0;i<px.length;i+=64)if(px[i]+px[i+1]+px[i+2]>9)lit++;if(lit<3){if(--q.tries>0){q.c=null;q.wait=8;later=q;}return;}   /* came out empty: the next one */
   q.c.toBlob(b=>{if(!b)return;const r=new FileReader();r.onload=()=>{try{const a=autos(),m=a[q.n];if(!m||m.t!==q.t)return;   /* another autosave, or none, since */
    localStorage.setItem(shotKey(q.n,'auto'),r.result);m.shot=true;localStorage.setItem(AUTO_KEY,JSON.stringify(a));}catch(_){}};r.readAsDataURL(b);},'image/jpeg',.72);}
  HH.on('render:after',function(){if(later)try{shotStep()}catch(_){later=null}},{id:'savepoints/autosave-picture',owner:'claudeA',order:900010});
