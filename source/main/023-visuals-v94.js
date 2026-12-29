@@ -1036,7 +1036,8 @@ function rig97Skin(r, dn) {
     }
     // Keep the anatomical body's shoulder, elbow and hip blends. The extended
     // rig used to throw these away, leaving rigid segments with hard seams.
-    if (nb === b && b !== 2 && wOld > .001 && V[o+10] < 11) {
+    // The neck too (28 Dec 2026): without its blend into the trunk it turned with the head as one stiff piece and tore at its foot.
+    if (nb === b && (b !== 2 || (V[o+10] > .5 && V[o+10] < 1.5)) && wOld > .001 && V[o+10] < 11) {
       b2 = Math.floor(V[o+10]+.02); w = wOld;
       const Ob = O[b2]; ox = On[0]-Ob[0]; oy = On[1]-Ob[1]; oz = On[2]-Ob[2];
     }

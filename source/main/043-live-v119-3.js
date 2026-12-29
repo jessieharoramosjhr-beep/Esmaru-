@@ -831,7 +831,7 @@ const LIN119=(()=>{
       const carry=[].concat(A.lin119&&A.lin119.cy&&A.lin119.cy.h||[],B.lin119&&B.lin119.cy&&B.lin119.cy.h||[],gps.map(nat)).filter(NAT_HAIR);
       let h;if(carry.length&&r()<TB){h=carry[Math.floor(r()*carry.length)];tb.push('hair')}else{const dk=Math.min(ha,hb)===ha?ha:hb,lt=dk===ha?hb:ha;h=(ha<=6&&hb<=6)?(r()<.58?Math.min(ha,hb):Math.max(ha,hb)):(r()<.6?dk:lt)}
       child.hair=Object.assign({},child.hair||{},{col:h});child._cyH=[ha,hb];
-      const curly=d=>d.hair&&d.hair.style==='curly';const nC=(curly(A)?1:0)+(curly(B)?1:0);if(nC&&r()<(nC===2?.8:.45))child.hair.style='curly';else if(!nC&&child.hair.style==='curly')child.hair.style=(child.frame??.5)<.5?'long':'short'}
+      const curly=d=>d.hair&&d.hair.style==='curly';const nC=(curly(A)?1:0)+(curly(B)?1:0);if(nC&&r()<(nC===2?.8:.45))child.hair.style='curly';else if(!nC&&child.hair.style==='curly')child.hair.style=r()<.5?'long':'short'}
     /* freckles run in families */
     {const fa=A.freckles||0,fb=B.freckles||0;child.freckles=(fa||fb)&&r()<((fa&&fb)?.75:.5)?clamp(((fa||fb)+(fb||fa))/2*(.7+r()*.4),0,1):(r()<.03?r()*.3:0)}
     child.lin119={v:1,k:o.kind||'mix',src:[Number(A0.uid)||0,Number(B0.uid)||0],x:cross?1:0,tb,nh:child.hair.col,cy:{e:[...new Set(child._cyE)],h:[...new Set(child._cyH)]}};delete child._cyE;delete child._cyH;
