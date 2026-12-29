@@ -118,3 +118,6 @@
 | [tools/briefs/update-2026-12-28s-skip.json](../../../tools/briefs/update-2026-12-28s-skip.json) | 1312 |
 | [tools/briefs/update-2026-12-28t-first-sight.json](../../../tools/briefs/update-2026-12-28t-first-sight.json) | 1665 |
 | [tools/briefs/update-2026-12-29-wind.json](../../../tools/briefs/update-2026-12-29-wind.json) | 3584 |
+| [tools/briefs/update-2026-12-29a-footing.json](../../../tools/briefs/update-2026-12-29a-footing.json) | 2429 |
+| [tools/briefs/update-2026-12-29b-roll.json](../../../tools/briefs/update-2026-12-29b-roll.json) | 1601 |
+| [tools/briefs/update-2026-12-29c-fall-voice.json](../../../tools/briefs/update-2026-12-29c-fall-voice.json) | 1545 |

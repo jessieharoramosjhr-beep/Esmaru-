@@ -249,6 +249,7 @@ HH.firstNight=(()=>{
       if(birthday||direction?.locked())return false;
       if(reel){reel.v.low=!reel.v.low;el('nav').firstChild.textContent=reel.v.low?'Rise · B':'Crouch · B';return true}
       if(!walk&&!watch&&!chase)return false;
+      if(chase&&HH.footing16?.asking())return true;   // B was asked for: she catches herself (055zzzzzzzk)
       crouch111(!CB.crouch);return true;
     }
     function fail(){

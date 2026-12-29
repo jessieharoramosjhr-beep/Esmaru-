@@ -1,0 +1,70 @@
+# How Lisuna runs
+
+Jessie, 28 Dec 2026: "she runs really fast which is good but there's no resistance from the ground, wind, hills, she just runs fast as hell and it sounds like Minecraft." Then: "her stamina levels should affect how she runs too, if it's low she can't run as fast as, starts panting, she'll run almost at a walking pace." And: "Look at how professional runners and the indigenous runners do it I feel like that could be her thing."
+
+Later: "Make sure that the terrain is pushing back ... if it's a mountainous island made from volcanic ash, she shouldn't be able to run like the Flash. It should affect her stamina." "Make it so that she can fall sometimes": "you have to press a random button within the timed limit or else you fall". "If you're walking or running uphill, your stamina will go down faster. If you're going downhill, obviously you're gonna run or walk faster." "Falling will take your health down, and super bad falls can kill you. Or can put you near death at least. Or both." On 29 Dec: "if she falls downhill like that, realistically, she would start rolling", and "she could also start bleeding. In the area that she got the wound" ("we already have a lot built around that").
+
+**What was wrong, measured.** 8.8 m/s on everything, up a slope of 1 in 4 too; her breath gone in 6 seconds and back in 4; every footstep one of a few recordings at one loudness.
+
+[S] = from a source below. [G] = a game choice drawn from it. Pages marked *(summary)* could not be opened from here and were read as search summaries.
+
+## What holds a runner back
+| | What is known | In the game |
+|---|---|---|
+| **Hills** | [S] The energy of a metre run on a slope *i*: 155.4i⁵ − 30.4i⁴ − 43.3i³ + 46.3i² + 19.5i + 3.6 J/kg (Minetti and others 2002, [quoted here](https://cob.silverchair.com/jeb/article/221/15/jeb182303/19414/)). Up 1 in 10 costs about 1.7 times the flat, up 1 in 5 about 2.5 times; cheapest is down 1 in 5; steeper down costs more again, because you brake | `hillCost`. [G] She pays part of it in speed and part in breath |
+| **Sand** | [S] Running on dry sand costs about 1.6 times firm ground ([Lejeune 1998](https://pubmed.ncbi.nlm.nih.gov/9622579/)); against grass 1.2 to 1.5 times (Pinnington and Dawson 2001, Binnie 2014, *summary*) | Loose black sand 1.55, picón 1.45, pebbles 1.40. **Gap:** no source for wet sand; [G] sand the sea has packed is firm |
+| **Mud** | **Gap:** no figure found | [G] Earth in heavy rain up to 1.35 |
+| **Wind** | [S] It grows with the square of the air's speed past you; about 8% of the energy at a 5,000 m pace in still air, 16% in a sprint ([Pugh 1970](https://pmc.ncbi.nlm.nih.gov/articles/PMC1331759/), [1971](https://pubmed.ncbi.nlm.nih.gov/5532903/)) | `airCost`, with the island's own wind (`WEB16`), less in the lee. A wind from behind helps a little |
+| **Breath** | [S] There is a pace that can be held and a store that is spent above it: 3.4 to 3.8 m/s for people who run for pleasure (Hunter 2023, *summary*). [S] Elite women sprint at 8.9 to 9.7 m/s | [G] She can hold 3.3 m/s, 3.8 in her rhythm, and touches 6.2 when fresh: people here are drawn at 85% of life size, and Jessie: not "like the Flash" |
+
+## Runners to learn from
+- **The Rarámuri (Tarahumara)** of northern Mexico, the best studied. [S] Their long races are run at a steady jog, about 9.6 km/h on average, with much walking; the endurance comes from work, walking and dancing all their lives, and they are not born to it
+  ([Lieberman, Mahaffey and others 2020](https://www.journals.uchicago.edu/doi/10.1086/708810), *summary*; [press account](https://phys.org/news/2020-07-tarahumara-culture.pdf)). The authors warn against the story of the "athletic savage". **So her running is written as something learnt, on goat paths, never as blood.**
+- [S] Rarámuri women have a race of their own, throwing a hoop ahead with a stick and running after it in long skirts, for hours ([Google Arts & Culture](https://artsandculture.google.com), *summary*).
+- **Feet.** [S] Rarámuri in thin sandals land on the middle or front of the foot far more often than those in modern shoes (40% middle, 30% front, 30% heel; in shoes 75% heel), and overstride less ([study](https://doaj.org/article/acdd48c279744b6cb6602c122c575594), *summary*). [S] People used to running barefoot take shorter, quicker steps (2.80 against 2.69 a second, *summary*).
+- **Up and down.** [S] Uphill: quicker, shorter steps and hardly any flight. Downhill: longer steps and braking ([Vernillo 2017](https://pubmed.ncbi.nlm.nih.gov/27501719/), [review](https://pmc.ncbi.nlm.nih.gov/articles/PMC12592170/)).
+- **Breath and step.** [S] Runners tend to lock their breathing to their steps, most often one breath to two strides, and practised runners more so ([Daley 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3741319/), [review](https://pubmed.ncbi.nlm.nih.gov/26194932/)). Whether it saves energy is disputed.
+- **The islands.** [S] Cadamosto, 1455, writes of Canary islanders going barefoot from rock to rock, leaping like goats; Espinosa, 1594, is quoted for people running down goats on steep, rocky ground (*summary*, the second from a secondary page). **Gap:** no source was found for women running there.
+- **Tired.** [S] What tiredness does to posture differs from study to study ([review](https://pmc.ncbi.nlm.nih.gov/articles/PMC7926175/)). [G] How she sinks is a choice, made to be read at a glance.
+
+## Losing her footing and falling: what is known
+- [S] A slope asks for more grip than level ground, walking down shortens the step and raises the shear under the foot; most who are hurt in falls on slopes were going **down** ([study](https://pmc.ncbi.nlm.nih.gov/articles/PMC4714842), [CDC](https://stacks.cdc.gov/view/cdc/213442/cdc_213442_DS1.pdf), *summaries*). Whether speed by itself asks for more grip is disputed in the sources; a long step does. **Gap:** nothing found for bare feet on picón.
+- [S] Of the falls of people walking in the Austrian Alps about 75% happened on the way down ([study](https://www.pubmed.gov/29259815/), *summary*); walkers are hurt most often in a leg ([review](https://bmjopensem.bmj.com/content/3/1/e000304), *summary*). **Gap:** no count found of skinned knees, hands or heads: which place is hurt in which fall is [G], from what meets the ground.
+- [S] Free falls: half of those who fall 12 to 15 m die, nearly all from 18 m ([review](https://link.springer.com/10.1007/s00068-017-0799-1), *summary*).
+- [S] Women in their twenties walk 1.1 to 1.6 m/s, 1.34 on average in the big tables ([table](https://pmc.ncbi.nlm.nih.gov/articles/PMC7340824/table/t1), [Toronto](https://www.physicaltherapy.utoronto.ca/sites/default/files/assets/files/11walking-speed-age-and-sex-specific-normative-values-final.pdf), *summaries*).
+
+## How it plays (1.14.46)
+- **Walking and running:** the stick only walks, .6 to 1.8 m/s. L3 once runs, once more walks. Crouched .45 to 1.15; L3 while she is down is a low run (3 m/s), still down. L3 with R3 is the Eagle Eye. Shift held on a keyboard; on the glass a second finger held runs, tapped crouches.
+- **Flat out:** 6.2 m/s fresh on firm, level ground (it was 8.8 on everything), 3.7 at a quarter of her breath, 2 when it is gone. She can hold 3.3, a little more in her rhythm (an even pace kept for some seconds).
+- **What the ground leaves of it:** loose ash 5.1, up 1 in 5 3.9, up a steep bank of ash 2.7, the same out of breath 1.6. Walking is slowed less.
+- **Breath:** speed times what a metre costs, against the pace she can hold; uphill that pace comes down too (`holds`), so a climb takes breath walking as well: up 1 in 5 about 2 of her hundred a second, up 1 in 3 about 3.
+- **Downhill** she walks and runs up to 18% faster; from about 1 in 3 on she has to brake (`brake`).
+- **Losing her footing** (only running, only on loose ground, never on firm level ground and never walking): first a skid, as a warning. Who runs on: a foot goes, time slows to a third, and a button chosen by chance is asked for, "X · Catch yourself"; the words fade with the time that is left (1.3 to .85 s, less when it is steep and she is tired; 2 s the first two times). On the keyboard Q, E, R, F; on the glass "Tap high" or "Tap low". The press does nothing else. Wrong or late: she falls, 1.75 s.
+- **What a fall costs** (`harmOf`): her speed squared, the way down, and how hard the ground is. Ash 11 of her hundred, lava 26, a bank of ash 30, a bank of rock flat out 117. From good health a deadly one leaves her near death (6); hurt already, or 100 and over, she dies. Long drops: 10 m takes half, 15 m kills. She limps, holds a wince back or cries out, bleeds on the ground, and under half her health she can hardly run; it comes back slowly, to 60.
+- **Rolling:** when the slope is more than about 1 in 5 and she misses the button, she goes over her shoulder and down. A body that rolls gains two thirds of what the hill gives (the physics of a rolling cylinder) and the ground takes .34 (rock) to .42 (deep ash) of her weight back [G]: so she speeds up where it is steeper than about 1 in 2 and stops where it levels out. The hill steers, not the stick; every half turn costs her; a trunk or a rock stops her and hurts more. She lies half a second and gets up over her hands and knees. Not on the run after Aulinai.
+- **Bleeding:** through the blood that was there already ([WOUNDS.md](WOUNDS.md)): hands and knees: the knees and palms; sitting down: palms, elbow, back of the thigh; rolling: shoulder, elbow, knee, back; the hardest ones her brow. Ash and earth take the skin off (`raw`: it wells, runs a little and stops in about two minutes); lava and rock cut. It stains her clothes, clots and heals in days, and people see it.
+- **Death:** she lies where she fell; "Mission failed"; one press (bottom right) and she is back where she last went in safety. **Never on the run after Aulinai or on the run to her body.**
+- Why the button and the warning: Jessie wants it fair, and "you can't just be running through an island like that". The one safe answer is always there: walk.
+- **Not built yet:** her recorded bare-foot steps (`HH.steps16`, on `claude/magical-goldberg-t1gneo`), scrambling with her hands up the steepest banks, the same for Mateo and for free play (`007`, L3 there still runs until you stop).
+
+## Her steps (built, not on main yet)
+- [S] A foot that lands on the heel and one that lands on the front of the foot sound different ([study](https://pubmed.ncbi.nlm.nih.gov/34911076/)). [G] So a bare foot has a sound of its own under the sound of the ground.
+- **All recordings, nothing made by a machine**, because Jessie has turned down electronic sounds twice: a bare foot (10 steps), running through tall grass (14), twigs (6), all by Joseph Sardin, CC0 ([credits](../game/audio/sfx/CREDITS.md)).
+- Each step is the ground, the weight of a bare foot, grass at a run, now and then a twig, and a drag when she is tired or in loose sand. Loudness and pitch follow her speed, the hill, her tiredness and her rhythm; left and right are apart; a recording never comes back within four steps. **This sameness is what sounded like Minecraft.**
+- The air she runs into is heard past her ears.
+
+## Where it is
+`055zzzzzzz7-her-run.js` (`HH.effort16`: what the ground costs, her body on it), `055zzzzzzzj-her-gait.js` (`HH.gait16`: the stick, her speeds, her breath), `055zzzzzzzk-her-footing.js` (`HH.footing16`: skid, button, fall, harm, death). To compare: `HH.effort16.cfg.use=false`, `HH.footing16.cfg.on=false`. Tests: `node tests/her-gait.cjs` and `PART=ground` and `PART=roll node tests/her-gait.cjs` (about a minute each; pictures in `qa/her-gait`). Other tests run on the stick alone and without falls: `tests/xbox-pad.cjs` sets `window.__runs16`.
+- **Words over a story go into its dialog (29 Dec).** A story runs in `#secondKnock`, a dialog over everything else on the page. "Catch yourself" and "Mission failed" hung on the page behind it: `display` said shown and nobody could see them. `words()` puts them into the open dialog. A test asks `checkVisibility` and whether they are inside the open dialog, and looks at a picture of the whole page, not only of the canvas.
+- **Dead, seen with her own eyes (29 Dec):** the lens never goes under .19 m over the ground round it; on a bank it used to sink into the hill.
+
+## Her voice when she falls (29 Dec 2026, `055zzzzzzzl`, `HH.fallVoice16`)
+Jessie recorded eight takes with no words for it. Jessie: "Is there already like voiceover for when she falls". Nobody but Jessie can say how they sound; the cuts were made by measuring the files.
+- **Her foot goes:** one of four short frights, as the button comes up. `slip_01` held two good ones, the second is `slip_04`.
+- **Rolling:** her two takes are sixteen grunts one after the other. One is played on every blow (each half turn), so she is heard when she is seen to hit, however long the slope is.
+- **Landed hard:** no air first, then it comes back (two takes). Only from the very worst fall does she cry out as before (`hurt_severe`).
+- **Dead:** everything stops, and half a second later one breath in and a long one out.
+- **The evening her voice is gone** (`055zzzzzzzg`): only the takes with no voice in them.
+- **No caption:** they are breath, not words.
+- **Ready before they are needed:** all nine files are decoded when a walk begins, one after the other. A fright that is still being decoded comes after the fall. They stay in memory (about 2 MB).
+- **Test:** `PART=roll node tests/her-gait.cjs`.

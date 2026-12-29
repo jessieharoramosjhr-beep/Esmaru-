@@ -23,6 +23,7 @@ The dead, the wounded and the enslaved are shown with care: what happened can be
 | Flesh | [S] wells up, then clots | 0.34 ml a second |
 | Deep stab or arrow | [S*] often little to see: most of it is lost inside the chest or belly | 0.26 ml a second outside, 1.4 inside |
 | Graze | [S] oozes and beads | 0.016 ml a second |
+| Skin taken off in a fall (`raw`, 055zzzzzzzk) | [G] between a graze and a cut: wells, runs a little, stops in two minutes or so | 0.07 ml a second |
 
 The flows are **[G]**, picked so that the times to weakness and death fit the loss classes below.
 

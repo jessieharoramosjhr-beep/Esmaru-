@@ -159,3 +159,6 @@ All in `game/audio/voice/lisuna/`. To hook one up: add its name to `TAKES` in 05
 |---|---|---|---|
 | `man_fail_spotted_01.mp3` | A light finds her | There! | [a grown man shouting across a dark beach, sudden] ¡Allí! ¡Allí! |
 | `man_fail_caught_01.mp3` | A hand in her hair | I've got her! | [a grown man shouting, out of breath, close] ¡La tengo! |
+
+## Lisuna loses her footing: recorded, in the game since 1.14.47 (29 Dec 2026)
+Jessie recorded all eight the same night. What plays when: [RUNNING.md](RUNNING.md), "Her voice when she falls". The cuts are in `game/audio/voice/lisuna/CREDITS.md`.

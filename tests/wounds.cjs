@@ -12,7 +12,7 @@
    Run: node tests/wounds.cjs */
 process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.argv[2] = 'First Light';
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'wounds'); fs.mkdirSync(OUT, { recursive: true });
-const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 850000);
+const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, +process.env.LIMIT * 1000 || 850000);
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
   const G = s => Promise.race([page.evaluate(x => { try { return window.__fix111.ev(x); } catch (e) { return 'ERR ' + e.message; } }, s), new Promise(r => setTimeout(() => r('EVAL TIMEOUT'), 90000))]);
   const J = async s => { const r = await G('JSON.stringify(' + s + ')'); try { return JSON.parse(r); } catch (_) { return r; } };

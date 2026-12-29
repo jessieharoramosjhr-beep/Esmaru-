@@ -236,3 +236,17 @@ The input is the text of the phone page; whether a word was changed before it wa
 | lisuna_last_07b.mp3 | 3.08 s | Mom! Mom! | tapping slowly, her own voice | [small, shaky voice, close to tears] Ee-noo? [sniffs] [calling weakly, voice wobbling] Ee-nooo? |
 | lisuna_last_07c.mp3 | 4.36 s | Mom! Mom! | tapping steadily, a shout | [calling out, long and loud, towards somebody far away] Ee-nooooo! [panting] [calling again, higher, afraid] EE-NOOOOO! |
 | lisuna_last_07d.mp3 | 4.52 s | Mom! Mom! | tapping as fast as you can, a scream | [screaming, frantic] EE-NOOO! [sob bursting out] [screaming louder, wailing] EE-NOOOOOO! |
+
+## Falling (29 Dec 2026)
+Jessie's own takes from ElevenLabs, in Lisuna's voice, recorded for the falls (`055zzzzzzzl`). Cut from the longer takes and brought to one loudness; nothing else was changed.
+
+| File | From the take | What it is |
+|---|---|---|
+| lisuna_slip_01.mp3 | slip_01, .58 to .87 s | her foot goes |
+| lisuna_slip_02.mp3 | slip_02, .08 to .56 s | her foot goes, a small voice in it |
+| lisuna_slip_03.mp3 | slip_03, .18 to 1.80 s | her foot goes, through her teeth |
+| lisuna_slip_04.mp3 | slip_01, 1.09 to 1.50 s | her foot goes, the second one in that take |
+| lisuna_roll_01.mp3, lisuna_roll_02.mp3 | whole | nine and seven grunts, one for each blow |
+| lisuna_winded_01.mp3 | winded_01, .13 to 3.95 s | no air, then a thin breath |
+| lisuna_winded_02.mp3 | winded_02, .08 to 4.25 s | no air, then the pain |
+| lisuna_fall_end_01.mp3 | whole, without the silence | the last breath |
