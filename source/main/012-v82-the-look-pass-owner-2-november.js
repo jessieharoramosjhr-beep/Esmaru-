@@ -413,7 +413,7 @@ const intact82 = h => !!(h && h.style82 && !h.broken81 && !h.removed);
 // Cells stay solid. Never cover a replacement, a building or an occupied site.
 function valeSteps16(h,visit){
   if(!h?.style82||h.removed)return;
-  for(let d=8;d<=10;d++)for(let u=-1;u<=1;u++){
+  for(let d=8;d<=10;d++)for(let u=-1;u<=2;u++){ // the third cell to the east is only laid before Lisuna's own door (055zzzzzzzm)
     const x=h.x+MID81+u,z=h.z+MID81+d,y=h.y+8-d;
     if(inB(x,y,z)&&get(x,y,z)===BID.cpath&&!pcell.has(IDX(x,y,z)))visit(x,y,z,u,d);
   }
@@ -556,7 +556,7 @@ function valeBank16(s,h,grid,seed){
     // Sink the outside ends into rubble. Follow the actual three-cell
     // landing on flat sites and the single-file stair on the steep bank.
     for(const side of [-1,1]){
-      if(Math.abs(u+side)<=1&&get(x+side,y,z)===BID.cpath)continue;
+      if(u+side>=-1&&u+side<=2&&get(x+side,y,z)===BID.cpath)continue;
       for(let j=0;j<3;j++){
         const k=id*3+side+j*19,f=hash81(id,j,side);
         if(typeof HH!=='undefined'&&HH.homes16){HH.homes16.block(s,x+.5+side*(.62+.14*f),y+.8-.34*j,z+.56+.31*j,(f-.5)*.5,.3+.14*f,.21+.05*f,.36+.1*f,k+31,HH.homes16.tone(k,j),{jag:.2,bev:.2});continue;}

@@ -97,7 +97,21 @@ HH.herShore16 = (() => {
   /* room for a whole body, not only for feet: shoulders past a trunk, a wall or a kerb. (29 Dec: the way ran so close by the old dragon tree at her door that she stopped at its trunk.) A tree is only measured once it has
      been drawn, so it is given a trunk here */
   const TRUNK = { dragonold: 1.75, drago: 1.0 }; let stems = null;   /* where trunks leave no room, on a grid of half metres */
-  function trunks() { stems = new Uint8Array(SX * SZ * 4); const W = SX * 2, H = SZ * 2; for (const t of treeCanopies) { const r = ((TRUNK[t.sp] || .62) + .72) * 2, X = t.x * 2, Z = t.z * 2; for (let z = Math.max(0, Math.floor(Z - r)); z <= Math.min(H - 1, Z + r); z++) for (let x = Math.max(0, Math.floor(X - r)); x <= Math.min(W - 1, X + r); x++) if (Math.hypot(x + .5 - X, z + .5 - Z) < r + .2) stems[x + z * W] = 1; } }
+  function trunks() { stems = new Uint8Array(SX * SZ * 4); const W = SX * 2, H = SZ * 2; for (const t of treeCanopies) { const r = ((TRUNK[t.sp] || .62) + .72) * 2, X = t.x * 2, Z = t.z * 2; for (let z = Math.max(0, Math.floor(Z - r)); z <= Math.min(H - 1, Z + r); z++) for (let x = Math.max(0, Math.floor(X - r)); x <= Math.min(W - 1, X + r); x++) if (Math.hypot(x + .5 - X, z + .5 - Z) < r + .2) stems[x + z * W] = 1; } skirts(); }
+  /* And past what is only drawn. The earth and stones round a house reach 7 m out from its middle (012, 055zzzzz7), but the blocks under them end at 5.8: the way ran in between, and on the video of 29 Dec she waded to
+     her knees through the bank of three houses, and through the pots and the rubble beside two flights of steps (Jessie: "she was able to walk through like the grass ... that is surrounding the houses"; "it took out the
+     realism"). loose: how much of that room is given up where a village stands too close for it */
+  let loose = 0;
+  function skirts() {
+    const W = SX * 2, H = SZ * 2, C = MID81 + .5, home = VALE63.structures[2], mark = (x0, x1, z0, z1, no) => { for (let z = Math.max(0, Math.floor(z0 * 2)); z <= Math.min(H - 1, z1 * 2); z++) for (let x = Math.max(0, Math.floor(x0 * 2)); x <= Math.min(W - 1, x1 * 2); x++) if (no(x / 2 + .25, z / 2 + .25)) stems[x + z * W] = 1; };
+    /* where the ground beside it is level with its floor the bank runs out into it; where it falls away there is a wall of stones under the edge, and one keeps further off */
+    const edge = new Float32Array(32), rim = (h, cx, cz) => { for (let i = 0; i < 32; i++) { const a = (i + .5) * Math.PI / 16 - Math.PI, y = terrainPoint111(cx + Math.cos(a) * 7.6, cz + Math.sin(a) * 7.6); edge[i] = y === null || h.y + 1 - y > .35 ? 7.95 - loose * .3 : 7.32 - loose * .06; } };
+    const round = (h, door) => { const cx = h.x + C, cz = h.z + C, mine = h === home, stair = [8, 9, 10].some(d => inB(h.x + MID81, h.y + 8 - d, h.z + MID81 + d) && d > 8 && get(h.x + MID81, h.y + 8 - d, h.z + MID81 + d) === BID.cpath), end = door ? 0 : stair ? 11.6 : 8.4;
+      rim(h, cx, cz); mark(cx - 8, cx + 8, cz - 8, cz + 12, (x, z) => { const u = Math.abs(x - cx), v = z - cz; if (mine && R.rise && v > 5.5 && v < 9.6 + R.rise && x - cx > 2.2 && x - cx < 4.1) return true; /* the stones at the side of the steps */ if (v > 0 && u < (door ? 1.6 : mine ? v * .5 : 0)) return false; const d = Math.hypot(u, v); return d < 7.95 && d < edge[Math.floor((Math.atan2(v, x - cx) + Math.PI) / Math.PI * 16) & 31] || !mine && v > 0 && v < end && u < 2.5 - loose * .3; }); };   /* before her own door the earth is cut away as wide as a cart: there she goes in */
+    for (const h of VALE63.structures) if (h && !h.removed && h.style82) round(h, false); if (HH.fourDoors16) for (const h of HH.fourDoors16.H) round(h, true);
+    /* a hide on its frame, a net, a smoking rack, a clay pit: none of them is solid */
+    for (const p of props) { if (!p.t || p.tid === 'door') continue; const r = Math.max(p.t.w || 1, p.t.d || 1) * .5 + .55 - loose * .15; mark(p.cx - r, p.cx + r, p.cz - r, p.cz + r, (x, z) => Math.hypot(x - p.cx, z - p.cz) < r); }
+  }
   function fits(x, z) { if (stems && stems[Math.floor(x * 2) + Math.floor(z * 2) * SX * 2]) return false; const y = terrainSupport111(x, z, .46), p = terrainPoint111(x, z); if (y == null || p != null && y - p > .75) return false; /* a fallen trunk lies there */ if (!bodyBlocked111(x, y + .004, z, .46, 1.45, true)) return true; const k = Math.floor(y) + 1; return k - y <= .36 && !bodyBlocked111(x, k + .004, z, .46, 1.45, true); }
   /* corners are walked round, never cut through a wall, a trunk or over an edge */
   function open(ax, az, bx, bz) { const n = Math.ceil(Math.hypot(bx - ax, bz - az) * 4) || 1; let last = -1; for (let k = 0; k <= n; k++) { const h = foot(ax + (bx - ax) * k / n, az + (bz - az) * k / n); if (h < 0 || last > 0 && Math.abs(h - last) > 1) return false; last = h; if (k && !fits(ax + (bx - ax) * k / n, az + (bz - az) * k / n)) return false; } return true; }
@@ -119,22 +133,31 @@ HH.herShore16 = (() => {
   const effort = g => { g = Math.abs(g); const q = g * g; return 1 + 20.8 * q - 23.5 * q * Math.min(q, .3) + (g > .3 ? 26 * (g - .3) : 0) + (g > .5 ? 60 * (g - .5) : 0); };
   function worn(ax, az, bx, bz, head) {
     const N = SX * SZ, F = new Int16Array(N).fill(-1), Y = new Float32Array(N), LAID = new Uint8Array(N) /* paving, a floor: flat to its edge, so only a low kerb can be taken there */, G = new Float32Array(N * 16).fill(1e9), from = new Int32Array(N * 16).fill(-1), heap = [], cost = [];
-    const at = i => { let f = F[i]; if (f === -1) { const x = i % SX, z = (i - x) / SX, h = foot(x, z); f = h >= SEA && fits(x + .5, z + .5) ? h : -2; F[i] = f; if (f > 0) { const y = terrainPoint111(x + .5, z + .5); Y[i] = y == null ? h + 1 : y; if (y == null) LAID[i] = 1; } } return f; };
+    /* each cell is crossed at its middle, or, where there is no room, a hand or two beside it: between two houses there is just room for one person */
+    const OX = new Int8Array(N), OZ = new Int8Array(N), NEAR = [0, 0, 1, 0, -1, 0, 0, 1, 0, -1, 1, 1, 1, -1, -1, 1, -1, -1];
+    const at = i => { let f = F[i]; if (f === -1) { const x = i % SX, z = (i - x) / SX, h = foot(x, z); f = -2; if (h >= SEA) for (let k = 0; k < 18; k += 2) if (fits(x + .5 + NEAR[k] * .3, z + .5 + NEAR[k + 1] * .3)) { f = h; OX[i] = NEAR[k] * 30; OZ[i] = NEAR[k + 1] * 30; break; } F[i] = f; if (f > 0) { const y = terrainPoint111(x + .5 + OX[i] / 100, z + .5 + OZ[i] / 100); Y[i] = y == null ? h + 1 : y; if (y == null) LAID[i] = 1; } } return f; };
     const S = new Uint8Array(N), side = (j, x, z) => (S[j] || (S[j] = tight(x, z) ? 2 : 1)) === 2;
     const push = (k, c) => { let i = heap.length; heap.push(k); cost.push(c); while (i) { const p = (i - 1) >> 1; if (cost[p] <= c) break; heap[i] = heap[p]; cost[i] = cost[p]; i = p; } heap[i] = k; cost[i] = c; };
     const pop = () => { const k = heap[0], l = heap.pop(), c = cost.pop(), n = heap.length; if (n) { let i = 0; for (;;) { let a = i * 2 + 1; if (a >= n) break; if (a + 1 < n && cost[a + 1] < cost[a]) a++; if (cost[a] >= c) break; heap[i] = heap[a]; cost[i] = cost[a]; i = a; } heap[i] = l; cost[i] = c; } return k; };
+    const step = (x, z) => !!HH.underBank16 && HH.underBank16.tread(x + .5, z + .5) !== null;   /* a flight of stones before a door: steep, but laid to be climbed */
     const rest = (x, z) => Math.hypot(bx - x, bz - z) * .8, s = ax + az * SX; if (at(s) < 0) return null; for (let d = 0; d < 16; d++) { let t = Math.abs(d - head) % 16; if (t > 8) t = 16 - t; G[s * 16 + d] = t * TURN; push(s * 16 + d, t * TURN + rest(ax, az)); }
     let n = 0; const done = new Uint8Array(N * 16);
     while (heap.length) {
-      const k = pop(); if (done[k]) continue; done[k] = 1; n++; const d = k & 15, i = k >> 4, x = i % SX, z = (i - x) / SX; if (Math.abs(x - bx) <= 1 && Math.abs(z - bz) <= 1) { const P = []; for (let q = k; q >= 0; q = from[q]) { const j = q >> 4; P.push((j - j % SX) / SX + .5, j % SX + .5); } R.looked = n; return P.reverse(); }
+      const k = pop(); if (done[k]) continue; done[k] = 1; n++; const d = k & 15, i = k >> 4, x = i % SX, z = (i - x) / SX; if (Math.abs(x - bx) <= 1 && Math.abs(z - bz) <= 1) { const P = []; for (let q = k; q >= 0; q = from[q]) { const j = q >> 4; P.push((j - j % SX) / SX + .5 + OZ[j] / 100, j % SX + .5 + OX[j] / 100); } R.looked = n; return P.reverse(); }
       for (let t = -4; t <= 4; t++) {
         const e = (d + t + 16) & 15, [dx, dz] = TO[e], X = x + dx, Z = z + dz; if (X < 2 || Z < 2 || X >= SX - 2 || Z >= SZ - 2) continue; const j = X + Z * SX, q = j * 16 + e; if (done[q]) continue; const h = at(j); if (h < 0 || Math.abs(h - F[i]) > 1 || (LAID[i] || LAID[j]) && Math.abs(Y[i] - Y[j]) > .42) continue;
         /* the cells it passes over on the way must do as well */
         if (dx && dz) { const u = Math.abs(dx) > 1 ? x + dx / 2 : Math.abs(dz) > 1 ? x : x + dx, v = Math.abs(dz) > 1 ? z + dz / 2 : z, u2 = Math.abs(dx) > 1 ? u : Math.abs(dz) > 1 ? x + dx : x, v2 = Math.abs(dz) > 1 ? v : z + dz, a = at(u + v * SX), b = at(u2 + v2 * SX); if (a < 0 || b < 0 || Math.abs(a - h) > 1 || Math.abs(b - h) > 1 || Math.abs(a - F[i]) > 1 || Math.abs(b - F[i]) > 1) continue; const p = u + v * SX, q = u2 + v2 * SX; if ((LAID[p] || LAID[q]) && (Math.abs(Y[p] - Y[i]) > .42 || Math.abs(Y[q] - Y[i]) > .42)) continue; }
-        const L = Math.hypot(dx, dz), c = G[k] + L * effort((Y[j] - Y[i]) / L) * (roadT[j] & 15 || roadG[j] ? .8 : 1) + (side(j, X, Z) ? L * .9 : 0) + Math.abs(t) * TURN; if (c < G[q]) { G[q] = c; from[q] = k; push(q, c + rest(X, Z)); }
+        const L = Math.hypot(dx, dz), c = G[k] + L * (step(X, Z) && step(x, z) ? 3 : effort((Y[j] - Y[i]) / L)) * (roadT[j] & 15 || roadG[j] ? .8 : 1) + (side(j, X, Z) ? L * .9 : 0) + Math.abs(t) * TURN; if (c < G[q]) { G[q] = c; from[q] = k; push(q, c + rest(X, Z)); }
       }
     }
     return null;
+  }
+  /* The old dragon tree stands half across the steps to her door. They are laid two cells wider to the east of it, with a level place before the door, and she walks up beside the trunk (29 Dec) */
+  function landing() {
+    const h = VALE63.structures[2]; if (!h || h.removed || !h.style82) return; const x0 = h.x + MID81, z0 = h.z + MID81, g = h.y; let rise = 0; for (let d = 9; d <= 10; d++) if (get(x0, g + 8 - d, z0 + d) === BID.cpath) rise = d - 8; R.rise = rise; if (!rise) return;
+    const top = get(x0, g, z0 + 7); for (let d = 6; d <= 8 + rise; d++) for (let u = 1; u <= 2; u++) { const x = x0 + u, z = z0 + d, y = g - Math.max(0, d - 8), i = x + z * SX; if (!inB(x, y, z) || terrainHeights[i] > y || roadT[i] || pcell.has(IDX(x, y, z))) continue; for (let k = terrainHeights[i] + 1; k < y; k++) setBlock(x, k, z, BID.dirt); if (d >= 8) setBlock(x, y, z, BID.cpath); else if (terrainHeights[i] < y) setBlock(x, y, z, NATB.has(top) ? top : BID.dirt); if (terrainHeights[i] < y) { terrainHeights[i] = y; GRD.h.set(i, y); } }
+    markBox(x0, 0, z0 + 5, x0 + 4, g + 1, z0 + 12); WALK111.patches.clear();
   }
   function way() {
     if (R.path || !R.at || !mine() || R.lost === worldSeed()) return; const D = door(); if (!D) return; const t0 = performance.now(), c = R.at; let P = [];
@@ -142,10 +165,13 @@ HH.herShore16 = (() => {
     const l = P.length, sx = Math.floor(P[l - 2]), sz = Math.floor(P[l - 1]), facing = (x, z) => (Math.round(Math.atan2(z, x) / Math.PI * 8) + 16) % 16, first = facing(P[l - 2] - P[l - 8], P[l - 1] - P[l - 7]);
     const by = stops => { let x = sx, z = sz, h = first, A = []; for (const [X, Z] of stops) { const q = worn(x, z, X, Z, h); if (!q) return null; const n = q.length; if (n > 5) h = facing(q[n - 2] - q[n - 6], q[n - 1] - q[n - 5]); A = A.concat(A.length ? q.slice(2) : q); x = Math.floor(q[n - 2]); z = Math.floor(q[n - 1]); } return A; };
     /* the three houses beside it (055zzzzzzzp) are found along the plain way; then the way goes by their doors */
-    trunks(); let Q = by([[D.x, D.z]]); if (Q) { const doors = HH.fourDoors16 && HH.fourDoors16.raise(even(P.concat(Q), 1), Math.round(l / 2)); if (doors) { trunks(); Q = by(doors.concat([[D.x, D.z]])); } } if (!Q) { R.lost = worldSeed(); R.err = 'no way home'; return; }
+    const home = [D.x, D.z], room = stops => { let q = null; for (loose = 0; loose < 4 && !q; loose++) { trunks(); q = by(stops); } R.loose = loose - 1; return q; };
+    landing(); let Q = room([home]); if (Q) { const doors = HH.fourDoors16 && HH.fourDoors16.raise(even(P.concat(Q), 1), Math.round(l / 2)); if (doors) Q = room(doors.concat([home])); } if (!Q) { R.lost = worldSeed(); R.err = 'no way home'; return; }
     const L = P.concat(Q, [D.x + .5, D.z + .5]);
     R.path = even(smooth(L, 10, true), 1).map(v => Math.round(v * 20) / 20); R.pathMs = Math.round(performance.now() - t0); R.trod = -1; stems = null; relaid(); if (WORN()) WORN().rebuild(); for (let i = 0; i < R.path.length; i += 6) { const k = (Math.floor(R.path[i]) >> 4) + (Math.floor(R.path[i + 1]) >> 4) * NCX; if (chunks[k] && chunks[k].built) dirtyChunks.add(k); }   /* pieces of ground already made lose the stones in the way */
   }
+  /* from which side the way comes to her own door: -1 from the west, 1 from the east. What stands by the door (055zzzzz7) stands on the other side */
+  R.side = h => { const P = R.path; if (!P || h !== VALE63.structures[2]) return 0; const cx = h.x + MID81 + .5, cz = h.z + MID81 + .5; for (let i = P.length - 2; i > 0; i -= 2) { const u = P[i] - cx; if (Math.hypot(u, P[i + 1] - cz) > 7.6) return u < -.4 ? -1 : 1; } return 0; };
   const close = (x, z) => { const P = R.path; let d = 1e9; if (P) for (let i = 0; i < P.length; i += 2) { const a = P[i] - x, b = P[i + 1] - z, q = a * a + b * b; if (q < d) d = q; } return Math.sqrt(d); };   /* how far from the way home */
   const worldSeed = () => SEED, WORN = () => window.WORN16;
   /* Nobody leaves a trunk lying across the way they walk every day: a fallen tree (054, laid to rest by 055zzzzf) is turned to where it keeps off it, or cut where it would not (29 Dec: on her own island one as
