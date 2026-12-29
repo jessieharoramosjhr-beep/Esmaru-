@@ -91,6 +91,21 @@
 8,
 349716
 ],
+"people/avela-bend": [
+"b59b277fc1208f96",
+8,
+349716
+],
+"people/avela-body": [
+"6da4dbd45d5b7d91",
+8,
+349716
+],
+"people/avela-skin": [
+"bd8043cafd885c69",
+8,
+349716
+],
 "people/beard-roots": [
 "fcae65b98dd7732a",
 6,
@@ -271,6 +286,36 @@
 8,
 349716
 ],
+"people/raider-bend": [
+"d079d09434fc5c64",
+8,
+349716
+],
+"people/raider-body": [
+"cd3ff1d8717afad0",
+8,
+349716
+],
+"people/raider-skin": [
+"05b85b45f8ec0dc5",
+8,
+349716
+],
+"people/ralena-sister-bend": [
+"b32949cdbd0f45dd",
+8,
+349716
+],
+"people/ralena-sister-body": [
+"ca48ccfd18e4f878",
+8,
+349716
+],
+"people/ralena-sister-skin": [
+"3611f9bee2c4d289",
+8,
+349716
+],
 "people/ralena-young-bend": [
 "55a5079adbcbf007",
 8,
@@ -283,6 +328,21 @@
 ],
 "people/ralena-young-skin": [
 "5f0d24f2459ef266",
+8,
+349716
+],
+"people/sisters-husband-bend": [
+"7e83c4d6d046f845",
+8,
+349716
+],
+"people/sisters-husband-body": [
+"0351433424cfe5c8",
+8,
+349716
+],
+"people/sisters-husband-skin": [
+"7b2ecd4488965e08",
 8,
 349716
 ],
@@ -330,6 +390,11 @@
 "c97c90924241545a",
 8,
 349716
+],
+"wear/arkaitz-day-fold": [
+"b0b5f0224b14b886",
+6,
+2497872
 ],
 "wear/gil-day-fold": [
 "cd88753df166d553",

@@ -560,7 +560,7 @@ HH.ralenaMemory=(()=>{
     const near=()=>!closed;
     function meet(){const A=HH.phoneFaces16;if(!A||!A.ahead)return;A.ahead([father,raider,sister,brother,...pale].map(p=>({dna:p.dna,age:p.age,when:near})).concat({dna:ralena.dna,age:ralena.age,measures:true,when:near}));dress();job=setTimeout(scout,2500)}   // and the strand it happens on is looked for in the first seconds: whoever skipped the supper waited for all of it in one picture (86 ms, 29 Dec)
     /* and what they wear is cut in the first minutes of the supper, a thousandth or two a picture: until it is, the clothes they had before show, and a body nobody needs is made to wear them */
-    function dress(){const G=typeof GARB16!=='undefined'?GARB16:null;if(G&&G.early){for(const p of [father,raider,sister,brother])G.early(p.dna,p.age);G.early(ralena.dna,ralena.age,PEOPLEHAIR16.fileOf(ralena.dna,ralena.age))}}
+    function dress(){const G=typeof GARB16!=='undefined'?GARB16:null;if(G&&G.early){for(const p of [father,raider,sister,brother])G.early(p.dna,p.age,PEOPLEHAIR16.fileOf(p.dna,p.age));G.early(ralena.dna,ralena.age,PEOPLEHAIR16.fileOf(ralena.dna,ralena.age))}}
     function warm(){scout();prime();load(0);load(1);meet()}
     function silence(){if(source){source.stop();source.disconnect();source=null}}
     function play(){
