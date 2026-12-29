@@ -1,6 +1,6 @@
 # Screen size and mission timing · 74 and 75
 
-**74 is finished and live in 1.14.54** (29 Dec 2026). What it does and saves: [PERFORMANCE.md](PERFORMANCE.md), "People who are small in the picture". 75 goes on: the last entry below.
+**74 is finished and live in 1.14.54** (29 Dec 2026). What it does and saves: [PERFORMANCE.md](PERFORMANCE.md), "People who are small in the picture". The two missions of 75, the birthday supper and Homeward, are live in 1.14.57; the last entry below says how to go on with the other 35.
 
 Begun by Codex on `gameplay/distance-74` from main cab60b1, finished on `claude/tender-ramanujan-f7n1rm`. [Tracker](unfinished-work.md) · [Frame rules](PERFORMANCE-MISTAKES.md)
 
@@ -165,3 +165,13 @@ Played with `tools/perf/play.cjs` on 1.14.54, an iPhone 13 and a Chromebook. New
 - Pass on the merged build: `start-and-save` (ALL PASS), `bodies-in-steps` (ALL PASS, 18 million numbers the same), `supper-skip`, `aulinai-ravine` (ALL PASS, pictures looked at). `made-once`: the check on the memory counted a neighbour who isn't in it; put right.
 - `unseen-bodies` had stopped since 1.14.44 at 3,100 points that differ by one step of 255 in settling cloth, so nothing after it was looked at any more. It lets single steps through now.
 - Running on the rebuilt game (`esmaru-1.14.57`): `autosave`, `unseen-bodies`, `story`, `smooth-frame`, `eagle-eye`, `dragon-tree`, `made-once`, and `made-once` on 1.14.54, where it has to fail. **Next:** read them, `python3 build.py --release` with the next free number, sheet, main.
+
+### 2026-12-29 20:45 UTC · 75: the supper and Homeward into main as 1.14.57
+
+- All pass on the build that goes out (`esmaru-1.14.57-202612292009`): `autosave`, `unseen-bodies` (all of it, for the first time since 1.14.44), `story`, `smooth-frame`, `eagle-eye`, `dragon-tree`, `made-once`. On the build before the mended autosave picture, which changed nothing else:
+  `start-and-save`, `bodies-in-steps`, `supper-skip`, `aulinai-ravine`. The pictures were looked at.
+- The numbers were taken on 1.14.54 and on this work merged with 1.14.55, alone on this computer. **Nothing of it has been timed on a real phone or Chromebook.**
+- **Still long in the supper:** the save at the end of the meal, the first picture of the memory, one step of a body that is a single loop, the first picture of the run (41 to 79 ms, one of each in six minutes).
+- **How to go on with the other 35:** `FROM=<mission> SECS=… DEVICE=iphone|chromebook OUT=… node tools/perf/play.cjs` alone on the machine, first the ones that were walked at 1.14.30 (Weaver, Rescue, Hunt, the night). Look first for work that never stops, not for the longest picture: half of all pictures
+  at the supper were slow because of one body made over and over. Then `shader-book.cjs --check` with the `*-used.json` it leaves.
+- Codex's branch and PR 19 are as they were left; everything of theirs is in main.
