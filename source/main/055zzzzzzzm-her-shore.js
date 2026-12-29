@@ -85,21 +85,51 @@ HH.herShore16 = (() => {
   /* ---------- the way home ---------- */
   /* From behind her rock along the edge of the sand, up the bank, then by the ground as it is to the door of the Reed House. SAND: [in front of her, to her right] in metres. Kept as a line of points a metre
      apart (R.path: x, z, x, z ...), in the save; people walk it every day, so it is always bare */
-  const SAND = [-.6, 1.9, 2.6, 2.6, 4.6, 4.4, 4.4, 7.2, 2.2, 10.4, -2.4, 13.6, -7.5, 16.4];
+  const SAND = [-.6, 1.9, 2.6, 2.6, 4.6, 4.4, 4.4, 7.2, 2.2, 10.4, .6, 11.8];
   const door = () => { const h = VALE63.made && VALE63.structures[2]; return h && !h.removed ? { x: h.x + MID81, z: h.z + MID81 + 7, y: h.y + 1 } : null; };
   const foot = (x, z) => { x = Math.floor(x); z = Math.floor(z); const h = groundY(x, z); return standOK(x, h + 1, z) ? h : -99; };
   /* corners are walked round, never cut through a wall, a trunk or over an edge */
-  function smooth(P, turns, sure) { for (let k = 0; k < turns; k++) { const Q = P.slice(); for (let i = 2; i < P.length - 2; i += 2) { const x = P[i] * .4 + (P[i - 2] + P[i + 2]) * .3, z = P[i + 1] * .4 + (P[i - 1] + P[i + 3]) * .3; if (sure) { const h = foot(x, z), a = foot(P[i - 2], P[i - 1]), b = foot(P[i + 2], P[i + 3]); if (h < 0 || a > 0 && Math.abs(h - a) > 1 || b > 0 && Math.abs(h - b) > 1) continue; } Q[i] = x; Q[i + 1] = z; } P = Q; } return P; }
+  function open(ax, az, bx, bz) { const n = Math.ceil(Math.hypot(bx - ax, bz - az) * 4) || 1; let last = -1; for (let k = 0; k <= n; k++) { const h = foot(ax + (bx - ax) * k / n, az + (bz - az) * k / n); if (h < 0 || last > 0 && Math.abs(h - last) > 1) return false; last = h; } return true; }
+  const slope = (ax, az, bx, bz) => { const a = terrainPoint111(ax, az), b = terrainPoint111(bx, bz); return a == null || b == null ? 0 : Math.abs(a - b) / Math.max(.3, Math.hypot(ax - bx, az - bz)); };
+  function smooth(P, turns, sure) {
+    for (let k = 0; k < turns; k++) for (let i = 2; i < P.length - 2; i += 2) {
+      const a = P[i - 2], b = P[i - 1], c = P[i + 2], d = P[i + 3], x = P[i] * .4 + (a + c) * .3, z = P[i + 1] * .4 + (b + d) * .3;
+      if (sure) { if (!open(a, b, x, z) || !open(x, z, c, d) || tight(x, z) && !tight(P[i], P[i + 1])) continue; const now = Math.max(slope(a, b, x, z), slope(x, z, c, d)); if (now > .34 && now > Math.max(slope(a, b, P[i], P[i + 1]), slope(P[i], P[i + 1], c, d))) continue; }
+      P[i] = x; P[i + 1] = z;
+    } return P;
+  }
+  /* a trunk, a wall or an edge right beside it: feet keep half a step away from those */
+  const tight = (x, z) => { x = Math.floor(x); z = Math.floor(z); const h = foot(x, z); for (let k = 0; k < 4; k++) { const n = foot(x + (k === 0) - (k === 1), z + (k === 2) - (k === 3)); if (n < 0 || Math.abs(n - h) > 1) return true; } return false; };
   function even(P, step) { const Q = [P[0], P[1]]; let left = step; for (let i = 2; i < P.length; i += 2) { let ax = P[i - 2], az = P[i - 1]; const bx = P[i], bz = P[i + 1]; let d = Math.hypot(bx - ax, bz - az); while (d >= left) { const t = left / d; ax += (bx - ax) * t; az += (bz - az) * t; Q.push(ax, az); d -= left; left = step; } left -= d; } Q.push(P[P.length - 2], P[P.length - 1]); return Q; }
+  /* How feet wear a path. A metre up or down a slope g costs a walker, there and back, about 1 + 20.8 g2 - 23.5 g4 of a level one (after Minetti 2002); from it follows by itself that a
+     hill steeper than about a quarter is not taken straight, but round, or in zigzags (Llobera and Sluckin 2007). Turning costs too, or it would zigzag at every step. Sources: docs/research/WORN-PATHS.md
+     From cell to cell in 16 directions, over the ground as it is drawn and walked on */
+  const TO = [[1, 0], [2, 1], [1, 1], [1, 2], [0, 1], [-1, 2], [-1, 1], [-2, 1], [-1, 0], [-2, -1], [-1, -1], [-1, -2], [0, -1], [1, -2], [1, -1], [2, -1]], TURN = .30;
+  const effort = g => { g = Math.abs(g); const q = g * g; return 1 + 20.8 * q - 23.5 * q * Math.min(q, .3) + (g > .3 ? 26 * (g - .3) : 0) + (g > .5 ? 60 * (g - .5) : 0); };
+  function worn(ax, az, bx, bz, head) {
+    const N = SX * SZ, F = new Int16Array(N).fill(-1), Y = new Float32Array(N), G = new Float32Array(N * 16).fill(1e9), from = new Int32Array(N * 16).fill(-1), heap = [], cost = [];
+    const at = i => { let f = F[i]; if (f === -1) { const x = i % SX, z = (i - x) / SX, h = foot(x, z); f = h >= SEA ? h : -2; F[i] = f; if (f > 0) { const y = terrainPoint111(x + .5, z + .5); Y[i] = y == null ? h + 1 : y; } } return f; };
+    const S = new Uint8Array(N), side = (j, x, z) => (S[j] || (S[j] = tight(x, z) ? 2 : 1)) === 2;
+    const push = (k, c) => { let i = heap.length; heap.push(k); cost.push(c); while (i) { const p = (i - 1) >> 1; if (cost[p] <= c) break; heap[i] = heap[p]; cost[i] = cost[p]; i = p; } heap[i] = k; cost[i] = c; };
+    const pop = () => { const k = heap[0], l = heap.pop(), c = cost.pop(), n = heap.length; if (n) { let i = 0; for (;;) { let a = i * 2 + 1; if (a >= n) break; if (a + 1 < n && cost[a + 1] < cost[a]) a++; if (cost[a] >= c) break; heap[i] = heap[a]; cost[i] = cost[a]; i = a; } heap[i] = l; cost[i] = c; } return k; };
+    const rest = (x, z) => Math.hypot(bx - x, bz - z) * .8, s = ax + az * SX; if (at(s) < 0) return null; for (let d = 0; d < 16; d++) { let t = Math.abs(d - head) % 16; if (t > 8) t = 16 - t; G[s * 16 + d] = t * TURN; push(s * 16 + d, t * TURN + rest(ax, az)); }
+    let n = 0; const done = new Uint8Array(N * 16);
+    while (heap.length) {
+      const k = pop(); if (done[k]) continue; done[k] = 1; n++; const d = k & 15, i = k >> 4, x = i % SX, z = (i - x) / SX; if (Math.abs(x - bx) <= 1 && Math.abs(z - bz) <= 1) { const P = []; for (let q = k; q >= 0; q = from[q]) { const j = q >> 4; P.push((j - j % SX) / SX + .5, j % SX + .5); } R.looked = n; return P.reverse(); }
+      for (let t = -4; t <= 4; t++) {
+        const e = (d + t + 16) & 15, [dx, dz] = TO[e], X = x + dx, Z = z + dz; if (X < 2 || Z < 2 || X >= SX - 2 || Z >= SZ - 2) continue; const j = X + Z * SX, q = j * 16 + e; if (done[q]) continue; const h = at(j); if (h < 0 || Math.abs(h - F[i]) > 1) continue;
+        /* the cells it passes over on the way must do as well */
+        if (dx && dz) { const u = Math.abs(dx) > 1 ? x + dx / 2 : Math.abs(dz) > 1 ? x : x + dx, v = Math.abs(dz) > 1 ? z + dz / 2 : z, u2 = Math.abs(dx) > 1 ? u : Math.abs(dz) > 1 ? x + dx : x, v2 = Math.abs(dz) > 1 ? v : z + dz, a = at(u + v * SX), b = at(u2 + v2 * SX); if (a < 0 || b < 0 || Math.abs(a - h) > 1 || Math.abs(b - h) > 1 || Math.abs(a - F[i]) > 1 || Math.abs(b - F[i]) > 1) continue; }
+        const L = Math.hypot(dx, dz), c = G[k] + L * effort((Y[j] - Y[i]) / L) * (roadT[j] & 15 || roadG[j] ? .8 : 1) + (side(j, X, Z) ? L * .9 : 0) + Math.abs(t) * TURN; if (c < G[q]) { G[q] = c; from[q] = k; push(q, c + rest(X, Z)); }
+      }
+    }
+    return null;
+  }
   function way() {
     if (R.path || !R.at || !mine() || R.lost === worldSeed()) return; const D = door(); if (!D) return; const t0 = performance.now(), c = R.at; let P = [];
     for (let i = 0; i < SAND.length; i += 2) P.push(c.x - SAND[i], c.z - SAND[i + 1]); const n = P.length; P = even(smooth(even(P, .8), 6), 1);
-    let ax = Math.floor(P[P.length - 2]), az = Math.floor(P[P.length - 1]), ids = null; const goal = nearGoal(D.x + .5, D.z + .5, D.y, 1.2);
-    /* nobody goes up and down a drop every day: nor along the top of a wall: where the search takes one, it looks for the way round */
-    const shun = new Set(); let least = 1e9; for (let k = 0; k < 14; k++) { let q = findPath(ax, groundY(ax, az) + 1, az, goal, D.x, D.y, D.z, 9000, undefined, shun); if (!q || !q.length) q = findPath(ax, groundY(ax, az) + 1, az, goal, D.x, D.y, D.z, 60000, undefined, shun); if (!q || !q.length) break;
-      let last = groundY(ax, az), bad = 0, wet = 0; for (const id of q) { const X = id % SX, Z = Math.floor(id / SX) % SZ, h = Math.floor(id / (SX * SZ)) - 1; if (Math.abs(h - last) > 1 || groundY(X, Z) !== h) { shun.add(X + Z * SX); bad++; } if (h < SEA) { shun.add(X + Z * SX); wet++; } last = h; } const s = bad * 4 + wet * 3 + q.length * .1; if (s < least) { least = s; ids = q; } if (!bad && !wet) break; }
-    if (!ids || !ids.length) { R.lost = worldSeed(); R.err = 'no way home'; return; }
-    const L = P.slice(); for (const id of ids) L.push(id % SX + .5, Math.floor(id / SX) % SZ + .5); L.push(D.x + .5, D.z + .5);
+    const ax = Math.floor(P[P.length - 2]), az = Math.floor(P[P.length - 1]), l = P.length, Q = worn(ax, az, D.x, D.z, (Math.round(Math.atan2(P[l - 1] - P[l - 7], P[l - 2] - P[l - 8]) / Math.PI * 8) + 16) % 16); if (!Q) { R.lost = worldSeed(); R.err = 'no way home'; return; }
+    const L = P.concat(Q, [D.x + .5, D.z + .5]);
     R.path = even(smooth(L, 10, true), 1).map(v => Math.round(v * 20) / 20); R.pathMs = Math.round(performance.now() - t0); R.trod = -1; if (WORN()) WORN().rebuild();
   }
   const close = (x, z) => { const P = R.path; let d = 1e9; if (P) for (let i = 0; i < P.length; i += 2) { const a = P[i] - x, b = P[i + 1] - z, q = a * a + b * b; if (q < d) d = q; } return Math.sqrt(d); };   /* how far from the way home */

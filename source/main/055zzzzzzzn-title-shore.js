@@ -138,6 +138,7 @@ HH.titleShore16 = (() => {
   const STAGE = T.STAGE = { tod: .568, wind: 6, rain: 0, fog: 0, centre: null, lens16: 1, grade: 'none' }, OPT = {}, EYE = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0 };
   let who = null;
   const SHOT = { dur: 1, act117: () => {
+    if (T.walk) { T.frames++; return T.walk.stage(STAGE); }   /* she has got up: HH.walkHome16 */
     const q = SM.hands(who); SM.into(q.l, 1, HAND.l); SM.into(q.r, 1, HAND.r); c117Cast('Lisuna', T.at.x, T.at.y, T.at.z, FACE, 'sitRock16', OPT);
     for (const L of T.LIGHT) c117Light(wx(L[0], L[2]), T.at.y + L[1], wz(L[0], L[2]), L[3], L[4], L[5]);
     STAGE.tod = T.tod; STAGE.centre = T.at.cen; T.frames++; return STAGE; } };
@@ -193,15 +194,15 @@ HH.titleShore16 = (() => {
     EYE.x = T.at.x + Math.cos(b) * back; EYE.z = T.at.z + Math.sin(b) * back; EYE.y = T.at.y + VIEW.up + m * .010 * Math.sin(now * .34 + 1);   /* ahead is (-cos, -sin) */
     const l = b + Math.atan((.5 - VIEW.her) * 2 * th), p = Math.atan((.5 - VIEW.horizon) * 2 * tv); EYE.yaw = Math.atan2(Math.cos(l), Math.sin(l)); EYE.pitch = -p; STAGE.lens16 = Math.atan(tv) * 2 / camFovY(asp);
   }
-  { const was = cinematicFrame69; cinematicFrame69 = function () { if (!T.live) return was.apply(this, arguments); lens(T.hold != null ? T.hold : performance.now() / 1000); return EYE; }; }
+  { const was = cinematicFrame69; cinematicFrame69 = function () { if (!T.live) return was.apply(this, arguments); if (T.walk && T.walk.eye) return T.walk.eye; lens(T.hold != null ? T.hold : performance.now() / 1000); return EYE; }; }
   { const was = menuSceneDrive104; menuSceneDrive104 = function () {
     if (!H.asleep || !T.at || !DEMO94.live) { return was.apply(this, arguments); }
     if (!T.live) { who = c117Dna('Lisuna').dna; T.live = true; T.frames = 0; }
-    if (HH.clothes16) HH.clothes16.ease = SKIRT; { const e = STRAND16.on() && STRAND16.set('lisuna'); if (e && e.state === 1 && !e.windAsked16) HH.windHair16.of(e); }
-    P.x = T.at.x; P.z = T.at.z; P.y = T.at.y; P.vx = P.vy = P.vz = 0; P.flying = true; timeFrozen = true; S.camera63 = 'first'; S.viewmodel = false; if (WX.kind !== 'clear') menuSceneApplyWx104('clear'); else WX.next = 1e9;
+    if (HH.clothes16) HH.clothes16.ease = T.walk ? T.walk.skirt : SKIRT; { const e = STRAND16.on() && STRAND16.set('lisuna'); if (e && e.state === 1 && !e.windAsked16) HH.windHair16.of(e); }
+    { const q = T.walk && T.walk.spot || T.at; P.x = q.x; P.z = q.z; P.y = q.y; } P.vx = P.vy = P.vz = 0; P.flying = true; timeFrozen = true; S.camera63 = 'first'; S.viewmodel = false; if (WX.kind !== 'clear') menuSceneApplyWx104('clear'); else WX.next = 1e9;
   }; }
   { const was = HH.menuScene94.cycle; HH.menuScene94.cycle = function () { if (H.asleep || H.starting) return; return was.apply(this, arguments); }; }
-  function rest() { if (!T.live) return; T.live = false; who = null; if (HH.clothes16) HH.clothes16.ease = null; L116.cloud = 0; if (T.hair) { T.hair.fan = T.hair.sun = null; T.hair.wind = false; } if (L116.side) L116.side.fill(0); if (dir0 !== null) { AIR117.dir = dir0; dir0 = null; } }
+  function rest() { if (!T.live) return; T.live = false; T.walk = null; who = null; if (HH.clothes16) HH.clothes16.ease = null; L116.cloud = 0; if (T.hair) { T.hair.fan = T.hair.sun = null; T.hair.wind = false; } if (L116.side) L116.side.fill(0); if (dir0 !== null) { AIR117.dir = dir0; dir0 = null; } }
   T.rest = rest;
   /* the loading picture holds until she is there */
   /* her hair in the wind is asked for first of all: she must never be seen with the other */
@@ -247,6 +248,6 @@ html body.shore16 #padCheck{display:none!important}
 @keyframes s16in{from{opacity:0}to{opacity:1}}
 @media(orientation:portrait){html body.shore16 #m94{--v:min(1.15vw,.62vh);--x:13vw}html body.shore16.menu94 #screen{background:none}html body.shore16 #m94 .ttl{top:calc(6vh + env(safe-area-inset-top))}html body.shore16 #m94 .ttl .esmaruName{font-size:15vw}html body.shore16 #m94 .ttl .esmaruSubtitle{font-size:4.4vw}html body.shore16 #m94 .col{top:auto;bottom:calc(6.5vh + env(safe-area-inset-bottom))}html body.shore16 #m94 .ttl .ver{bottom:calc(2.4vh + env(safe-area-inset-bottom))}}`; document.head.appendChild(st); }
   try { if (inMenu && !running && scr && !scr.classList.contains('hidden') && scr.querySelector('.panel')) titleScreen(); } catch (e) { T.err = String(e && e.message || e); }
-  return Object.assign(T, { top, SET, FACE, begin, set });
+  return Object.assign(T, { top, SET, FACE, begin, set, sm, ease: (a, b, x) => sm(a, b, x) });
 })();
 /* ===================== [TITLE SHORE 16] END ===================== */
