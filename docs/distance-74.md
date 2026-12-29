@@ -42,3 +42,7 @@ Run `node tests/by-size-policy.cjs` for deterministic threshold and skipped clot
 ### 2026-12-29 16:17 UTC · [starting revision 8a3ea0d](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/8a3ea0d)
 
 Policy test passes for device selection, zoom, repeated cloth draws, sitting and teleport. Corrected comparison is past the loading screen. Next inspect the paired images, run the mission and cloth checks serially and inspect the 8 to 12 metre walk.
+
+### 2026-12-29 16:21 UTC · [starting revision 95dd353](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/95dd353)
+
+Running supper view comparison. Latest output: 147s the dark lifts. Resume from the current test using docs/distance-74.md, then run Homeward iPhone.
