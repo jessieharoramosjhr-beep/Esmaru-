@@ -1,0 +1,57 @@
+{
+ "label": "E S M A R U   /   29 DECEMBER 2026   •   RUNNING, CROUCHING, FALLING AND LANDING",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Running, crouching, falling and landing",
+   "sections": [
+    [
+     "Jessie, 29 December 2026",
+     "“Are you able to translate the research you did on the footing on running as well?” “And it would probably make the falls worse as well.” “And make it so that jumping before she lands could make it so she doesn't hurt herself or doesn't land as hard.” “Also, see how the footing would affect like crouching and stuff like that.”"
+    ],
+    [
+     "Running on slopes, for everybody",
+     "Uphill the front of the foot lands, the heel stays up and the knee is bent. Downhill the foot lands closer under the body. Nobody runs on a leg as straight as a stick any more."
+    ],
+    [
+     "Crouching has the same feet",
+     "Low down, her feet stand on the ground as in a walk: they lie on the slope, look for a place and step over what is in the way. Before, her toes went 3 to 19 cm into it. The heel comes up when the ankle can bend no further. It is quiet and soft, and hard on the legs: walking so costs half as much breath again. A fall from low down hurts a quarter less."
+    ],
+    [
+     "A fall at a run is worse",
+     "Out of 100, eleven metres cost 11 at a walk, 21 standing and 30 at a run. From two or three metres nothing hurts, but a runner stumbles and loses the pace. Lisuna slides further when her foot goes at a run, and takes longer to get up."
+    ],
+    [
+     "Jump before the ground",
+     "Press jump in the last fifth of a second (Space, A or ✕, the jump button; in her story a tap): moving, a roll and on; standing, the knees take it. Those eleven metres then cost 4. Up to half a second early it still takes half. Pressing away at it does not count. The word “Land softly” comes up the first three times, just when it is time."
+    ],
+    [
+     "Lisuna, when her foot goes",
+     "If she misses the button, the moment before the ground goes by at half speed. Jump then: early it halves the harm, late she tucks, rolls through and runs on."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Running, crouching, falling and landing",
+   "sections": [
+    [
+     "Where",
+     "Landings: 055zzzzzzzw (HH.landing16). updatePlayer in 001 asks land(harm, speed down) as the feet touch, 040 leaves its own roll out when it has been answered. Lisuna's falls: 055zzzzzzzk, F.brace and F.q (0 no press, 1 early, 2 in time). Running legs: 055zzzzzz1, foreUp and ball."
+    ],
+    [
+     "Crouching",
+     "055zzzzzz1, LOW DOWN: F.low (0 to 1), a pose at order 1196, heelUp, f.kn. jc124Crouch no longer sets the legs while the stride does. HH.stride16.lowOf crouches anybody for a test or a scene. HH.stride16.cfg.low = 0: the old way."
+    ],
+    [
+     "Watch",
+     "Holding the stick alone is no longer a roll that takes two thirds of the harm: at a walk it takes about half, at a run nothing. A test or a mission that drops whoever is played at a run costs more now."
+    ],
+    [
+     "Research and tests",
+     "docs/RUNNING.md, “Running on slopes, falling at a run, and landing” and “Low down”, with sources and gaps. tests/landing.cjs, tests/legs-and-ground.cjs (running and crouched cases), tests/breath-and-hills.cjs, all without a browser."
+    ]
+   ]
+  }
+ }
+}

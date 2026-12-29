@@ -33,7 +33,7 @@
 HH.footing16 = (() => {
   'use strict';
   const { min, max, abs, sin, cos, hypot, sqrt, floor } = Math, clamp = (x, a, b) => x < a ? a : x > b ? b : x, ss = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
-  const CFG = { on: !window.__runs16, slip: .55, down: 1.75, step: .95, often: .015, fair: .045, rest: 10, slow: .34, wounds: true }, F = { cfg: CFG, kind: '', t: 0, side: 1, risk: 0, chance: 0, slips: 0, asked: 0, caught: 0, falls: 0, want: -1, left: 0, dead: false, harm: 0, deaths: 0, len: 1, err: null, dice: null };
+  const CFG = { on: !window.__runs16, slip: .55, down: 1.75, hit: .30, step: .95, often: .015, fair: .045, rest: 10, slow: .34, wounds: true }, F = { cfg: CFG, kind: '', t: 0, side: 1, risk: 0, chance: 0, slips: 0, asked: 0, caught: 0, falls: 0, want: -1, left: 0, dead: false, harm: 0, deaths: 0, len: 1, err: null, dice: null };
   let hurtAt = -99, spare = false, keptAt = 0, wait = 0, paged = false; const KEPT = [{ x: 0, y: 0, z: 0, yaw: 0, hp: 100, ok: false }, { x: 0, y: 0, z: 0, yaw: 0, hp: 100, ok: false }];
   let way = 0, clock = 0, slipAt = -99, askAt = -99, chased = 0, chase = false, fall = '', eatTill = 0, tap = -1;
   const FACE = [0, 1, 2, 3], KEYS = ['KeyQ', 'KeyE', 'KeyR', 'KeyF'], was = [true, true, true, true];
@@ -54,10 +54,15 @@ HH.footing16 = (() => {
   /* her own voice in it (055zzzzzzzl): true if it is heard */
   const said = (k, n) => { try { return !!HH.fallVoice16?.say(k, n); } catch (_) { return false; } };
   function start(kind) {
-    F.kind = kind; F.t = 0; const over = kind !== 'slip'; if (over) { F.falls++; vHit = F.kindV || hypot(P.vx, P.vz); down = max(0, -(HH.effort16?.grade || 0)); hit = hardness(); } else { F.side = -F.side; F.slips++; slipAt = clock; said('slip', .6); }
+    F.kind = kind; F.t = 0; const over = kind !== 'slip'; F.q = 0; if (over) { F.falls++; vHit = F.kindV || hypot(P.vx, P.vz); down = max(0, -(HH.effort16?.grade || 0)); hit = hardness(); } else { F.side = -F.side; F.slips++; slipAt = clock; said('slip', .6); }
     P.stam = max(0, P.stam - (over ? 12 : 4)); sound(over ? 1 : .8); dust(over ? 5 : 2); try { rumble(over ? .7 : .25, over ? .5 : .3, over ? 260 : 120); } catch (_) {}
   }
   let vHit = 0, down = 0, hit = 0; F.start = start;
+  /* Jessie, 29 Dec 2026: "make it so that jumping before she lands could make it so she doesn't hurt herself or doesn't land as hard". Between the foot going and the ground there is a third of a second, and it
+     goes by at half speed: a press of jump then, and she has her arms and her shoulder under her. In the last half of it she rolls through and runs on (tuck); earlier it takes half of it. Down a slope she
+     rolls anyway, but holds herself together. */
+  const before = () => (F.kind === 'sit' || F.kind === 'knees' || F.kind === 'roll') && !F.dead && F.t < (F.kind === 'roll' ? .24 : CFG.hit), LEFT = [1, .5, .18];
+  F.brace = () => { if (!before() || F.q) return false; F.q = F.t > .13 ? 2 : 1; if (F.q === 2) F.soft++; words(false); try { rumble(.12, .1, 50); } catch (_) {} return true; }; F.q = F.soft = 0;
   /* ---------- rolling down ---------- */
   /* she lies across the slope and goes over sideways: v her speed over the ground (x, z), a the angle she has turned, stop when she came to rest */
   const R = F.R = { x: 0, z: 0, v: 0, a: 0, to: 0, t: 0, n: 0, stop: 0, px: 0, pz: 0, stuck: 0, turns: 0, rolls: 0, cost: 0, m: 0 }, LIE = .55, UP = .95, FACE_DOWN = -Math.PI / 2;
@@ -68,7 +73,7 @@ HH.footing16 = (() => {
   }
   F.tumble = tumble;
   function rolling(dt) {
-    R.t += dt; if (R.stop) return; const sx = fallX(), sz = fallZ(), s = hypot(sx, sz), k = 9.8 / sqrt(1 + s * s), deep = 1 - hit, drag = (.34 + .08 * deep) * (R.t > 3 ? 2.2 : 1) * k;
+    R.t += dt; if (R.stop) return; const sx = fallX(), sz = fallZ(), s = hypot(sx, sz), k = 9.8 / sqrt(1 + s * s), deep = 1 - hit, drag = (.34 + .08 * deep + .05 * F.q) * (R.t > 3 ? 2.2 : 1) * k;
     let vx = R.x * R.v + sx * k * .66 * dt, vz = R.z * R.v + sz * k * .66 * dt, v = hypot(vx, vz); if (v > .01) { R.x = vx / v; R.z = vz / v; } v = min(4.3, max(0, v - drag * dt));
     const went = hypot(P.x - R.px, P.z - R.pz); R.px = P.x; R.pz = P.z; R.m += went; R.stuck = R.t > .25 && went < R.v * dt * .3 ? R.stuck + dt : 0; R.v = v; R.a -= v * dt / .30;
     const n = floor(-R.a / Math.PI); if (n > R.n) { R.n = n; R.cost += .12 * F.harmOf(v, s, hit); sound(.7); if (!R.stop) said('roll', .5 + .5 * hit); if (n & 1) dust(3); try { rumble(.3 + .3 * hit, .3, 110); } catch (_) {} }   /* every half turn she lands on something */
@@ -77,7 +82,8 @@ HH.footing16 = (() => {
   }
   /* ---------- what it costs ---------- */
   /* harm out of her hundred: v how fast, down how steep the way down, hard 0 (deep ash) to 1 (rock) [G] */
-  F.harmOf = (v, down, hard) => 4 + 34 * (v / 6.2) * (v / 6.2) * (1 + 2.2 * ss(.05, .35, down)) * (.32 + .68 * hard);
+  let low = 0;   /* she was down on bent knees when her foot went: hips .55 m up instead of .75, so there is a quarter less to fall */
+  F.harmOf = (v, down, hard) => (4 + 34 * (v / 6.2) * (v / 6.2) * (1 + 2.2 * ss(.05, .35, down)) * (.32 + .68 * hard)) * (1 - .25 * low);
   function hardness() { const g = IN.on ? null : g119At(P.x, P.z); return g ? clamp(max(g.rock || 0, g.lava || 0) + .7 * (g.pebble || 0) + .3 * (g.picon || 0) + .25 * (1 - max(g.sand || 0, g.black || 0, g.picon || 0, g.pebble || 0, g.lava || 0, g.rock || 0)), 0, 1) : .6; }
   function harm(n) {
     if (isCreative()) return; hurtAt = clock; F.harm = n; HH.breath16?.knock(n);   /* it takes her breath too (055zzzzzzzv) */ let left = P.hp - n; if (left < 6 && (spare || P.hp >= 55 && n < 100)) left = 6;   /* near death first, unless she was hurt already or it was the very worst */
@@ -98,7 +104,7 @@ HH.footing16 = (() => {
   }
   /* a long drop on her walks (055zzzzz6 asks): true, it is dealt with here */
   F.drop = n => { if (!live || !(n > 0)) return false; harm(n * 3); return true; };
-  function die() { F.dead = true; F.deaths++; if (F.kind !== 'roll') { F.kind = F.kind === 'sit' || F.kind === 'knees' ? F.kind : 'knees'; F.t = min(F.t, .34); } wait = 0; paged = false; P.vx = P.vz = 0; words(false); last = false; HH.fallVoice16?.stop(.2); HH.lisunaVoice?.stop?.(); try { rumble(1, .8, 500); } catch (_) {} }
+  function die() { F.dead = true; F.deaths++; if (F.kind !== 'roll') { F.kind = F.kind === 'sit' || F.kind === 'knees' ? F.kind : 'knees'; F.t = F.t ? min(F.t, .34) : .34; } wait = 0; paged = false; P.vx = P.vz = 0; words(false); last = false; HH.fallVoice16?.stop(.2); HH.lisunaVoice?.stop?.(); try { rumble(1, .8, 500); } catch (_) {} }
   let last = true, live = false; F.leg = trail => { live = !!trail; spare = !trail; F.dead = false; P.hp = max(P.hp, 45);   /* time has gone by between two walks */ KEPT[0].ok = KEPT[1].ok = false; keptAt = -9; if (trail && CFG.on) HH.fallVoice16?.warm(); };
   /* where she last went in safety: two places, two seconds apart, so the one she is given back is not the edge she fell from */
   function keep(risky) { if (risky || clock - keptAt < 2.5 || !P.onGround || P.inWater) return; keptAt = clock; const a = KEPT[0]; KEPT[0] = KEPT[1]; KEPT[1] = a; a.x = P.x; a.y = P.y; a.z = P.z; a.yaw = P.yaw; a.hp = P.hp; a.ok = true; }
@@ -113,33 +119,35 @@ HH.footing16 = (() => {
   /* ---------- the button ---------- */
   let box = null, big = null, small = null; const pad = () => document.body.classList.contains('pad'), coarse = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
   function name(i) { return pad() ? (PAD.ps ? ['✕', '○', '□', '△'] : ['A', 'B', 'X', 'Y'])[i] : coarse ? i < 2 ? 'Tap high' : 'Tap low' : KEYS[i].slice(3); }
-  function words(on) {
+  function words(on, soft) {
     if (!box) { if (!on) return; box = document.createElement('div'); box.id = 'catch16'; box.setAttribute('role', 'alert'); box.style.cssText = 'position:fixed;left:0;right:0;top:56%;z-index:2147483000;text-align:center;pointer-events:none;color:#f8ecd2;text-shadow:0 1px 3px #000,0 0 18px #000b;visibility:visible;display:none'; big = document.createElement('b'); small = document.createElement('span'); big.style.cssText = 'display:block;font:700 84px/1 Georgia,serif'; small.style.cssText = 'display:block;font:clamp(15px,3.6vmin,22px)/1.5 Georgia,serif'; box.append(big, small); document.body.append(box); }
     if (!on) { box.style.display = 'none'; return; }
     /* a story runs in a dialog of its own, over everything else on the page: the words go into it, or nobody sees them */
     const home = document.querySelector('#secondKnock[open]') || document.body; if (box.parentNode !== home) home.append(box);
     big.style.fontSize = F.dead ? 'clamp(28px,7vmin,54px)' : 'clamp(44px,11vmin,84px)'; box.style.top = F.dead ? '40%' : '56%'; if (F.dead) { big.textContent = 'Mission failed'; small.textContent = (pad() ? PAD.ps ? '✕' : 'A' : coarse ? 'Tap' : 'Enter') + ' · Go back'; small.style.cssText = 'position:fixed;right:max(22px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));font:clamp(15px,3.6vmin,22px)/1.5 Georgia,serif'; box.style.transition = 'none'; box.style.opacity = 1; box.style.display = 'block'; return; }
-    small.style.cssText = 'display:block;font:clamp(15px,3.6vmin,22px)/1.5 Georgia,serif'; big.textContent = name(F.want); small.textContent = 'Catch yourself'; box.style.transition = 'none'; box.style.opacity = 1; box.style.display = 'block'; void box.offsetWidth; box.style.transition = 'opacity ' + F.len + 's ease-in'; box.style.opacity = .45;   /* the words go out with the time that is left */
+    small.style.cssText = 'display:block;font:clamp(15px,3.6vmin,22px)/1.5 Georgia,serif'; big.textContent = soft ? HH.landing16.key() : name(F.want); small.textContent = soft ? 'Land softly' : 'Catch yourself'; box.style.transition = 'none'; box.style.opacity = 1; box.style.display = 'block'; void box.offsetWidth; box.style.transition = 'opacity ' + (soft ? .7 : F.len) + 's ease-in'; box.style.opacity = .45;   /* the words go out with the time that is left */
   }
   function ask(kind) {
     const E = HH.effort16; fall = kind; F.kindV = hypot(P.vx, P.vz); F.kind = 'reel'; F.t = 0; F.side = -F.side; F.asked++; askAt = slipAt = clock; if (chase) chased = 1; let w = min(3, roll() * 4 | 0); if (w === F.want) w = (w + 1 + min(2, roll() * 3 | 0)) % 4; F.want = w;
     F.left = F.len = F.asked < 3 ? 2 : clamp(1.3 - .5 * ss(.1, .4, abs(E.grade)) - .3 * E.tiredness - .2 * shaky(), .85, 1.3) + (pad() || !coarse ? 0 : .25); tap = -1; was[0] = was[1] = was[2] = was[3] = true; words(true); said('slip', 1); sound(.9); dust(3); try { rumble(.35, .6, 200); } catch (_) {}
   }
   F.ask = ask;
-  function answer(ok) { words(false); eatTill = performance.now() + 700; if (ok) { F.caught++; F.kind = 'slip'; F.t = .22; P.stam = max(0, P.stam - 3); sound(.7); try { rumble(.2, .2, 90); } catch (_) {} } else F.fall(fall); F.kindV = 0; }
+  function answer(ok) { words(false); eatTill = performance.now() + 700; if (ok) { F.caught++; F.kind = 'slip'; F.t = .22; P.stam = max(0, P.stam - 3); sound(.7); try { rumble(.2, .2, 90); } catch (_) {} } else { F.fall(fall); if (HH.landing16 && ++told < 4) words(true, true); } F.kindV = 0; }
+  let told = 0, space = true;
   /* which fall it is: down a real slope she rolls, except on the run after Aulinai, who would be gone */
-  F.fall = kind => { if (kind === 'sit' && !chase && hypot(fallX(), fallZ()) > .2) tumble(); else start(kind); };
+  F.fall = kind => { low = CB.crouch ? 1 : 0; if (kind === 'sit' && !chase && hypot(fallX(), fallZ()) > .2) tumble(); else start(kind); };
   /* once a picture, before anything else reads the buttons. real: seconds that have really gone by. A press meant for this does nothing else */
   F.read = (b, held, real) => {
     if (F.dead) return;
     const now = performance.now(), on = F.kind === 'reel'; if (!on && now > eatTill && !F.down()) return;
     let hit = tap; tap = -1; for (let i = 0; i < 4; i++) { const d = !!b[FACE[i]] || held.has(KEYS[i]); if (d && !was[i]) hit = i; was[i] = d; if (b[i]) b[i] = false; held.delete(KEYS[i]); }
-    if (!on) return; F.left -= real; const right = pad() || !coarse ? hit === F.want : hit >= 0 && hit === (F.want < 2 ? 0 : 2);
+    { const d = held.has('Space'); if (d && !space && hit < 0) hit = 0; space = d; if (d && F.down()) held.delete('Space'); }
+    if (!on) { if (before() && (hit === 0 || hit >= 0 && coarse && !pad())) F.brace(); return; } F.left -= real; const right = pad() || !coarse ? hit === F.want : hit >= 0 && hit === (F.want < 2 ? 0 : 2);
     if (hit >= 0) answer(right); else if (F.left <= 0) answer(false);
   };
-  /* a finger on the glass while it is asked for: true, it was for this */
-  F.finger = y => { if (!F.dead && F.kind !== 'reel') return false; tap = y < innerHeight / 2 ? 0 : 2; return true; };
-  let slow = 1; F.slow = real => { slow += ((F.kind === 'reel' ? CFG.slow : 1) - slow) * (1 - Math.exp(-real * 12)); if (slow > .99) slow = 1; return slow; };
+  /* a finger on the glass while it is asked for: true, it was for this; 'air', it was for the landing, and kept down it still makes her run */
+  F.finger = y => { if (!F.dead && F.kind !== 'reel' && !before()) { if (HH.landing16?.falling()) { HH.landing16.brace(); return 'air'; } return false; } tap = y < innerHeight / 2 ? 0 : 2; return true; };
+  let slow = 1; F.slow = real => { slow += ((F.kind === 'reel' ? CFG.slow : before() ? .5 : 1) - slow) * (1 - Math.exp(-real * 12)); if (slow > .99) slow = 1; return slow; };
   /* out of breath she is less sure on her feet: most at the top of a climb and just after it (HH.breath16) */
   const shaky = () => HH.breath16?.shaky() || 0;
   /* once a step of hers while she runs */
@@ -152,12 +160,12 @@ HH.footing16 = (() => {
   }
   function rollTick(t0, dt) {
     way = 0; const was = R.stop; rolling(dt); if (t0 < .24 && F.t >= .24) { sound(1); dust(4); R.cost += .55 * F.harmOf(vHit, down, hit); try { noiseHit(.12, .10 + .14 * hit, 260); } catch (_) {} const u = said('roll', 1); if (HH.hurt16?.tumble) try { HH.hurt16.tumble(12, u); } catch (_) {} }
-    if (R.stop && !was) { const n = R.cost * (.85 + .3 * roll()); if (n > 14 && HH.hurt16?.tumble) try { HH.hurt16.tumble(n, n < 45 && said('winded', n / 40)); } catch (_) {} marks(n); harm(n); }
+    if (R.stop && !was) { const n = R.cost * (F.q === 2 ? .5 : F.q ? .7 : 1) * (.85 + .3 * roll()); if (n > 14 && HH.hurt16?.tumble) try { HH.hurt16.tumble(n, n < 45 && said('winded', n / 40)); } catch (_) {} marks(n); harm(n); }
     if (R.stop && R.t > R.stop + LIE + UP) F.kind = '';
   }
   F.tick = (dt, G) => {
     try {
-      clock += dt; const t0 = F.t; if (F.kind) { F.t += dt; if (F.kind === 'reel') return; if (F.kind === 'roll') { rollTick(t0, dt); return; } if (F.kind !== 'slip' && t0 < .3 && F.t >= .3) { sound(1); dust(4); try { noiseHit(.12, .10 + .14 * hit, 260); } catch (_) {} const n = F.harmOf(vHit, down, hit) * (.85 + .3 * roll()); if (HH.hurt16?.tumble) try { HH.hurt16.tumble(n, n > 12 && n < 45 && said('winded', n / 40)); } catch (_) {} marks(n); harm(n); } if (F.t >= (F.kind === 'slip' ? CFG.slip : CFG.down)) F.kind = ''; way = 0; return; }
+      clock += dt; const t0 = F.t; if (F.kind) { if (box && t0 < CFG.hit && F.t + dt >= CFG.hit && F.down()) words(false); F.t += F.t > .5 && (F.kind === 'sit' || F.kind === 'knees') ? dt * (F.q ? 1.35 : 1 / (1 + .5 * ss(3, 6.2, vHit))) : dt;   /* the faster she went down, the longer it takes her to get up */ if (F.kind === 'reel') return; if (F.kind === 'roll') { rollTick(t0, dt); return; } if (F.kind !== 'slip' && F.kind !== 'tuck' && t0 < CFG.hit && F.t >= CFG.hit) { sound(1); dust(4); try { noiseHit(.12, .10 + .14 * hit, 260); } catch (_) {} const n = F.harmOf(vHit, down, hit) * (.85 + .3 * roll()) * LEFT[F.q]; if (F.q === 2) { F.kind = 'tuck'; F.t = 0; } if (HH.hurt16?.tumble && n > 5) try { HH.hurt16.tumble(n, n > 12 && n < 45 && said('winded', n / 40)); } catch (_) {} marks(n); harm(n); } if (F.t >= (F.kind === 'slip' ? CFG.slip : F.kind === 'tuck' ? .66 : CFG.down)) F.kind = ''; way = 0; return; }
       if (clock - hurtAt > 10 && P.hp < 60 && P.hp > 0) P.hp += dt * .5;   /* it comes back slowly, and not all of it */
       const E = HH.effort16; keep(F.kind || (G.mode === 'run' || G.mode === 'lowrun') && loose() > .3 && E.grade < -.05); if (!CFG.on || !E || !E.on() || !P.onGround || P.inWater || G.paced || !(G.mode === 'run' || G.mode === 'lowrun')) { way = 0; return; }
       way += hypot(P.vx, P.vz) * dt; if (way > CFG.step) { way = 0; chase = !!G.chase; if (!chase) chased = 0; step(); }
@@ -165,9 +173,9 @@ HH.footing16 = (() => {
   };
   /* what it leaves of her speed. Down, the last of it goes in a slide */
   F.speed = (v, go) => { if (F.kind === 'roll') return R.stop && R.t > R.stop + LIE + .7 ? v * .4 : R.v; if (P.hp < 50) v *= go ? .42 + .58 * P.hp / 50 : .72 + .28 * P.hp / 50; const W = HH.breath16; if (W && W.wind > 0) v *= 1 - (go ? .4 : .22) * W.wind; return pace(v); };   /* hurt, she can hardly run */
-  const pace = v => !F.kind ? v : F.kind === 'reel' ? v * .75 : F.kind === 'slip' ? v * (.45 + .55 * ss(.2, CFG.slip, F.t)) : F.t < .5 ? min(v, (F.kind === 'sit' ? 2.6 : 1.5) * (1 - F.t / .5)) : F.t < 1.5 ? 0 : v * ss(1.5, 1.75, F.t) * .5;
+  const pace = v => !F.kind ? v : F.kind === 'reel' ? v * .75 : F.kind === 'slip' ? v * (.45 + .55 * ss(.2, CFG.slip, F.t)) : F.kind === 'tuck' ? v * .72 : F.t < .5 ? min(v, (F.kind === 'sit' ? 1.3 + .30 * vHit : .75 + .17 * vHit) * (1 - F.t / .5)) : F.t < 1.5 ? 0 : v * ss(1.5, 1.75, F.t) * .5;
   F.asking = () => F.kind === 'reel' || performance.now() < eatTill;
-  F.down = () => F.kind === 'sit' || F.kind === 'knees' || F.kind === 'roll';
+  F.down = () => F.kind === 'sit' || F.kind === 'knees' || F.kind === 'roll' || F.kind === 'tuck';
   /* while she rolls it is the hill that steers, not the stick: the way in her own frame (right, ahead) */
   F.steer = o => { if (F.kind !== 'roll' || R.stop) return false; const s = sin(P.yaw), c = cos(P.yaw); o.x = R.x * c - R.z * s; o.z = -R.x * s - R.z * c; return true; };
   F.reset = () => { if (F.kind === 'reel' || F.dead) words(false); F.dead = false; F.kind = ''; way = 0; };
@@ -183,12 +191,12 @@ HH.footing16 = (() => {
     L[0] = m(L[0], .15 + (.55 + .35 * w) * q); L[1] = m(L[1], -.35 - (.85 - .35 * sin(a + 1)) * q); L[2] = m(L[2], -.04 + (.30 - .40 * sin(a + .7)) * q); L[3] = m(L[3], -.12 - (.70 + .40 * w) * q); o._an119 = true;
   }
   HH.on('poseBones:pose', function (A, D, dn, o) {
-    try { if (!F.kind || !o || !o.chase16 || !dn || dn.castId !== 'orig.lisuna' || o.eyes16 || o.fight || o.corpse63) return; if (F.kind === 'roll') { rollPose(A, D, dn, o); return; } an119Apply(A, o, F.kind === 'slip' ? 'slip16' : F.kind === 'reel' ? 'reel16' : F.kind === 'sit' ? 'sitfall16' : 'kneefall16', F.dead ? min(F.t, .98) : F.t, 1, dn, D, F.side < 0); o._an119 = true;
+    try { if (!F.kind || !o || !o.chase16 || !dn || dn.castId !== 'orig.lisuna' || o.eyes16 || o.fight || o.corpse63) return; if (F.kind === 'roll') { rollPose(A, D, dn, o); return; } if (F.kind === 'tuck') { an119Apply(A, o, 'pkRoll', min(1, .13 + .87 * F.t / .66), 1, dn, D, F.side < 0); o._an119 = true; return; } an119Apply(A, o, F.kind === 'slip' ? 'slip16' : F.kind === 'reel' ? 'reel16' : F.kind === 'sit' ? 'sitfall16' : 'kneefall16', F.dead ? min(F.t, .98) : F.t, 1, dn, D, F.side < 0); o._an119 = true;
       if (F.dead) { const k = ss(.7, 1.7, F.t), m = (a, b) => a + (b - a) * k; A.P0[0] = m(A.P0[0], .15); A.P0[1] = m(A.P0[1], -1.52); A.P0[2] = m(A.P0[2], .12 * F.side); A.T1[0] = m(A.T1[0], .04); A.H1[0] = m(A.H1[0], .10); A.H1[1] = m(A.H1[1], .95 * F.side); if (!A.legs) A.legs = [0, 0, 0, 0]; A.legs[0] = m(A.legs[0], .10); A.legs[1] = m(A.legs[1], -.35); A.legs[2] = m(A.legs[2], -.06); A.legs[3] = m(A.legs[3], -.08); A.la = m(A.la, 1.5); A.lf = m(A.lf, .9); A.ra = m(A.ra, .2); A.rf = m(A.rf, .2); A.lz = m(A.lz, -.5); A.rz = m(A.rz, .35); }   /* and lies where she fell, face to the ground */ } catch (e) { fail(e); }
   }, { id: 'footing16@body', owner: 'claudeA', order: 9520 });
   /* through her own eyes: the ground comes up, and dead it stays there */
   if (HH.firstBody16?.apply) { const old = HH.firstBody16.apply; HH.firstBody16.apply = function (lens, a) { const r = old.apply(this, arguments);
-    try { if (F.kind && lens && a?.who === 'Lisuna') { const t = F.t, q = S.reduce ? .4 : 1; if (F.kind === 'roll') { const u = R.stop ? R.t - R.stop : 0, k = ss(0, .26, R.t) * (F.dead ? 1 : 1 - ss(LIE, LIE + .8, u)), z = R.stop ? 1 - ss(0, .4, u) : 1; lens.y -= (1.02 - .12 * abs(cos(R.a)) * z) * k; lens.pitch += (-.30 + .75 * sin(R.a) * z) * k * q; lens.yaw += .35 * sin(R.a * .5) * z * k * q; } else if (F.kind === 'slip' || F.kind === 'reel') { const k = F.kind === 'slip' ? sin(Math.PI * min(1, t / CFG.slip)) : min(1, t * 5); lens.y -= .10 * k; lens.pitch += (F.kind === 'slip' ? -.10 : .12 + .05 * sin(t * 13)) * k * q; } else { const k = ss(.02, .32, t) * (F.dead ? 1 : 1 - ss(1.05, 1.7, t)), z = F.dead ? ss(.7, 1.7, t) : 0, hit = Math.exp(-Math.pow((t - .36) / .07, 2)); lens.y -= (F.kind === 'sit' ? .55 : .62) * k + .03 * hit + .55 * z;  lens.pitch += (F.kind === 'sit' ? .22 : -.55) * k * (1 - .8 * z) * q - .05 * hit * q; }
+    try { if (F.kind && lens && a?.who === 'Lisuna') { const t = F.t, q = S.reduce ? .4 : 1; if (F.kind === 'roll') { const u = R.stop ? R.t - R.stop : 0, k = ss(0, .26, R.t) * (F.dead ? 1 : 1 - ss(LIE, LIE + .8, u)), z = R.stop ? 1 - ss(0, .4, u) : 1; lens.y -= (1.02 - .12 * abs(cos(R.a)) * z) * k; lens.pitch += (-.30 + .75 * sin(R.a) * z) * k * q; lens.yaw += .35 * sin(R.a * .5) * z * k * q; } else if (F.kind === 'tuck') { const u = min(1, t / .66), k = sin(Math.PI * u); lens.y -= .85 * k; lens.pitch += -.75 * sin(Math.PI * 2 * u) * k * q; lens.yaw += .12 * k * F.side * q; } else if (F.kind === 'slip' || F.kind === 'reel') { const k = F.kind === 'slip' ? sin(Math.PI * min(1, t / CFG.slip)) : min(1, t * 5); lens.y -= .10 * k; lens.pitch += (F.kind === 'slip' ? -.10 : .12 + .05 * sin(t * 13)) * k * q; } else { const k = ss(.02, .32, t) * (F.dead ? 1 : 1 - ss(1.05, 1.7, t)), z = F.dead ? ss(.7, 1.7, t) : 0, hit = Math.exp(-Math.pow((t - .36) / .07, 2)); lens.y -= (F.kind === 'sit' ? .55 : .62) * k + .03 * hit + .55 * z;  lens.pitch += (F.kind === 'sit' ? .22 : -.55) * k * (1 - .8 * z) * q - .05 * hit * q; }
       /* her eyes are never in the ground: over a bank it stands higher a step ahead than where she fell */
       let g = -1e9; for (let i = 0; i < 5; i++) { const y = c117Gy(lens.x + (i === 1 ? .22 : i === 2 ? -.22 : 0), lens.z + (i === 3 ? .22 : i === 4 ? -.22 : 0)); if (y > g && y < P.y + .9) g = y; }
       if (lens.y < g + .19) lens.y = g + .19; F.eye = lens.y - g; } } catch (e) { fail(e); } return r; }; }

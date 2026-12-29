@@ -602,7 +602,7 @@ HH.islandNight=(()=>{
     // The first finger walks and turns. A second one held down makes her run; tapped, it crouches her and stands her up (055zzzzzzzj).
     let second=null;
     function lift(e){if(!second||e.pointerId!==second.id)return;const tap=performance.now()-second.t<240;second=null;if(HH.gait16){HH.gait16.touch=false;if(tap&&!trail?.noJump)crouch111(!CB.crouch)}}
-    function pointer(e){if(e.target.closest('button')||HH.footing16?.finger(e.clientY))return;if(drag&&HH.gait16?.cfg.on&&e.pointerId!==drag.id){second={id:e.pointerId,t:performance.now()};root.setPointerCapture(e.pointerId);HH.gait16.touch=true;return}drag={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0};root.setPointerCapture(e.pointerId)}
+    function pointer(e){if(e.target.closest('button'))return;const f16=HH.footing16?.finger(e.clientY);if(f16===true)return;if(drag&&HH.gait16?.cfg.on&&e.pointerId!==drag.id){second={id:e.pointerId,t:f16?0:performance.now()};root.setPointerCapture(e.pointerId);HH.gait16.touch=true;return}drag={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0};root.setPointerCapture(e.pointerId)}
     function move(e){if(drag&&(drag.id==null||e.pointerId===drag.id)){drag.dx=e.clientX-drag.x;drag.dy=e.clientY-drag.y}}
     function controls(on){
       const method=on?'addEventListener':'removeEventListener';

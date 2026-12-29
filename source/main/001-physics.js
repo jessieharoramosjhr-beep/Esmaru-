@@ -202,7 +202,7 @@ function updatePlayer(dt){
   /* v107 claudeB: a stick held at a doorway funnels the body through it instead of pinning it on the jamb (Codex engine area). */
   if(moving&&!P.flying&&!riding()&&(P.hitX||P.hitZ))jambSlide107(P,wx,wz,speed*Math.min(1,mag)*dt);
   if(airborne&&P.onGround&&startVy<0&&surv&&mode==='survival'){
-    const dmg=landingDamage1145(startVy,startY-P.y);
+    const bare=landingDamage1145(startVy,startY-P.y),dmg=HH.landing16?HH.landing16.land(bare,-Math.sqrt(startVy*startVy+2*GRAVITY1145*Math.max(0,startY-P.y))):bare;   // a run makes it worse, a jump pressed in time softens it (055zzzzzzzw)
     if(dmg>1)damagePlayer(dmg,'fall');
   }
   if(P.onGround&&P.flying&&!jumpHeld){}
