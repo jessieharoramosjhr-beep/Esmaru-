@@ -96,6 +96,11 @@ sleeve gives the wrinkles of worn clothes.
 
 As agreed in the notes: see the table in the header of `source/main/055zzz7k-wear.js` and `pack.py` (PT). Game axes (x and z turned against the people's .npz), rest pose, 40 bytes a point. A set with `girdle` has the block `more` too: 8 bytes (four joints, four shares) for each point with a joint above 31, in the order of the points; the four in `points` then share what those leave.
 
+## Trouser legs that stay on the leg (29 Dec 2026, `onlegs.py`)
+
+`python3 tools/wear/onlegs.py --check` goes through every set in `game/characters/wear/` and names those whose hose or trousers hang on something else than the leg below the knee. `python3 tools/wear/onlegs.py arkaitz-day@raider hose` gives the points of
+that part the joints and shares of the skin under them, and writes the set and its version. The raider's hung up to 23 % on his pelvis, so his bare shin stood beside them when he ran.
+
 ## Hide, stitches and plaits (29 Dec 2026, `sets/halen-plain.py`)
 
 - **`Fabric('hide', ...)`**: goatskin with the hair outside (`fabric.py`, `hide()`; picture `fabric-hide.jpg`). `dye` is the dark back of the animal, `dye2` its bleached flank.

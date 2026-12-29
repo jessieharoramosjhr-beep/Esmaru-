@@ -55,6 +55,11 @@ This was the commonest one, and it is what Jessie felt as a freeze.
 - **Is there something to take it from already?** A second body was made for the measures alone while one with the very same measures lay in the list. Ask the list before you make anything.
 - **The same result, proven.** Make it both ways and compare every number (`tools/perf/same-bodies.cjs`). A difference means something is shared between the steps (section 6).
 
+- **A new thing to wait for has to be asked for beforehand as well** (29 Dec 2026). Nobody changes to their own body any more before the outline their skirt is cut round is there. It was right, but the question was first asked when they were
+  first drawn, and asking is what fetches it: in Ralena's memory the old body stood in for one to three pictures, one was made for it on the spot (21 to 60 ms) and one more was made and thrown away. Asked beforehand it still said "nothing to wait for" about her,
+  because on a phone 051 lets go of an outline while its owner is not in the picture, and a missing one counted as "not needed". So: whoever adds a condition to "ready" adds it to `early`/`ahead` too, and "I have nothing on this" is never the
+  same answer as "it is ready". And somebody who walks or rows out of the reach of their own model needs the plain body by then: ask for both. `tests/made-once.cjs` counts all three.
+
 ## 2. "Something changed", so everything is done again
 Plants grow, fires are lit, trees fall: the island counted 1,680 changes in ninety seconds. Sky, light, fog, map and roads of the whole island were worked out anew after any of them, 80 to 160 ms each time.
 

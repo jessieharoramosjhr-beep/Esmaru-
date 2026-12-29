@@ -60,6 +60,7 @@ HH.unseen16 = (() => {
   api.left = dn => LEFT.has(dn.uid);
   api.has = (dn, age, ok, eff) => !!find(dn, age, ok, eff);
   api.D = (dn, age, ok, eff) => { const r = find(dn, age, ok, eff); return r && r.m.D || null; };   /* the measures alone, for the hands (055zzz7b) */
+  api.outline = uid => { const L = REC.get(uid); return L && L.length ? L[L.length - 1].prof : null; };   /* and the outline their clothes are cut round: 051 lets go of it on a phone while they are not in the picture, use() puts it back (055zzz7c known) */
   api.measure = (dn, age, ok, eff) => { if (!api.on || !dn || LEFT.has(dn.uid) || played(dn) || find(dn, age, ok, eff)) return false; const m = built(dn, age, ok, eff); if (!m || !m.D || !m.n || !mine(m)) return false; keep(dn, age, ok, eff, m); free(dn.uid); return true; };
   const mesh0 = meshFor; meshFor = function (dn, age, ok, eff) {
     if (!api.on || !dn || LEFT.has(dn.uid) || played(dn)) return mesh0.apply(this, arguments);
