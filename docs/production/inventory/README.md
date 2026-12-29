@@ -36,7 +36,7 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [game/story](game--story.md) | 6 | 1654093 |
 | [game/vendor](game--vendor.md) | 3 | 1033246 |
 | [handoff](handoff.md) | 4 | 144597 |
-| [qa](qa.md) | 958 | 448849038 |
+| [qa](qa.md) | 960 | 449307228 |
 | [root](root.md) | 14 | 4402182 |
 | [source](source.md) | 7 | 66653 |
 | [source/characters](source--characters.md) | 28 | 306810519 |
@@ -72,4 +72,4 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [tools/tongues](tools--tongues.md) | 10 | 96383 |
 | [tools/wear](tools--wear.md) | 24 | 1402837 |
 | [validation](validation.md) | 29 | 1534905 |
-| **Total** | **3784** | **1479130913** |
+| **Total** | **3786** | **1479589103** |

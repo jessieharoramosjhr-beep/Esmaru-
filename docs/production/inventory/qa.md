@@ -325,6 +325,8 @@
 | [qa/hunger-body/2a-the-action-menu.png](../../../qa/hunger-body/2a-the-action-menu.png) | 1251250 |
 | [qa/hunger-body/2b-holding-out-food.png](../../../qa/hunger-body/2b-holding-out-food.png) | 1354941 |
 | [qa/hunger-body/3-a-dying-villager.png](../../../qa/hunger-body/3-a-dying-villager.png) | 1549586 |
+| [qa/island-wind/walk-out.png](../../../qa/island-wind/walk-out.png) | 36226 |
+| [qa/island-wind/wind-demo.mp3](../../../qa/island-wind/wind-demo.mp3) | 421964 |
 | [qa/keilan-clothes/blood.jpg](../../../qa/keilan-clothes/blood.jpg) | 157812 |
 | [qa/keilan-clothes/close.jpg](../../../qa/keilan-clothes/close.jpg) | 208282 |
 | [qa/keilan-clothes/people.jpg](../../../qa/keilan-clothes/people.jpg) | 652560 |
