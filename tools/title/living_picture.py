@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Takes Jessie's title picture apart so that the game can move it (HH.herRock16, source/main/055zzzzzzzm-her-rock.js).
+"""Takes Jessie's title picture apart so that the game can move it (HH.titleShore16, source/main/055zzzzzzzm-title-shore.js).
 
-    python3 tools/title/living_picture.py PICTURE.png game/assets/title [--check DIR]
+    python3 tools/title/living_picture.py PICTURE.png game/images/title [--check DIR]
 
 1. The lettering comes out: every letter is filled with ground taken from close by and blended in.
 2. Her hair is lifted off the picture: the sky, the sea and her back go on behind it, so it can move on its own.
@@ -41,6 +41,8 @@ for k, sl in enumerate(nd.find_objects(lab), 1):
     corr = g(off * w[..., None]) / np.maximum(g(w), 1e-4)[..., None]; a = cv2.GaussianBlur(nd.binary_dilation(m, iterations=3).astype(np.float32), (0, 0), 4)
     acc[y0:y1, x0:x1] += (S + corr) * a[..., None]; wac[y0:y1, x0:x1] += a
 a = np.where(hole, 1, cv2.GaussianBlur(hole.astype(np.float32), (0, 0), 1.6) * (wac > .02))[..., None]; C = I * (1 - a) + acc / np.maximum(wac, 1e-3)[..., None] * a
+# the skyline under the first letter's foot: the same trees, a little further down the slope
+m = cv2.GaussianBlur(poly([(1112, 186), (1122, 158), (1150, 150), (1172, 160), (1172, 186), (1146, 196)]), (0, 0), 3)[..., None]; C = C * (1 - m) + np.roll(C, (-31, 62), (0, 1)) * m
 clean = np.clip(C, 0, 255)
 
 # ---- 2. her hair
@@ -58,7 +60,7 @@ bright = lum(clean); calm = np.sqrt(np.maximum(cv2.GaussianBlur(bright ** 2, (0,
 seen = (Y < hor - 3) & ((zone < .5) | ((calm < 9) & (bright > 168) & (clean[..., 1] > 160) & (clean[..., 0] > 105))) & (X < 474) | (Y < hor - 3) & (X >= 474) & (X < 540) & (Y < 230); seen = nd.binary_erosion(seen, iterations=1)
 sky = clean.copy(); fill = spread(clean[:hor - 3], seen[:hor - 3], (3, 6, 12, 24, 60), 3, .7); grain = clean[:120, 480:700] - cv2.GaussianBlur(clean[:120, 480:700], (0, 0), 3); sky[:hor - 3, :486] = (fill + np.tile(grain, (4, 8, 1))[:hor - 3, :W])[:, :486]; sky[hor - 3:hor - 1] = sky[hor - 4]
 # the sea to her left goes on under it
-sea = clean.copy(); tile = clean[hor - 5:520, 0:58]; tw = np.concatenate([tile, tile[:, ::-1]], 1); sea[hor - 5:520, 0:460] = np.tile(tw, (1, 4, 1))[:, :460]
+sea = clean.copy(); tile = clean[hor - 5:520, 0:58]; tw = np.concatenate([tile, tile[:, ::-1]], 1); sea[hor - 5:520, 0:460] = np.tile(tw, (1, 4, 1))[:, :460]; sea[hor - 5:hor + 5, 0:460] = cv2.GaussianBlur(sea[hor - 5:hor + 5, 0:460], (0, 0), sigmaX=22, sigmaY=.3)   # one straight horizon
 body = poly([(300, 385), (326, 350), (392, 318), (446, 270), (474, 240), (520, 300), (540, 420), (520, 540), (300, 540), (232, 560), (238, 470), (268, 400)], 0) > .5
 plate = np.where(Y[..., None] < hor - 5, sky, sea)
 dist = np.sqrt((((clean - plate) * np.array([1.25, 1, .8], np.float32)) ** 2).sum(2)); dark = lum(plate) - lum(clean)
