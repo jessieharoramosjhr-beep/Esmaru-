@@ -26,7 +26,7 @@ setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},Number(process.env.MAX_M
     fs.writeFileSync(path.join(QA,row.k+'.jpg'),Buffer.from(data.split(',')[1],'base64'));
     log(JSON.stringify(row));
   });
-  await page.goto('http://127.0.0.1:'+s.address().port+'/index.html');await L.toTitle(page,true);log('title');await L.toSupper(page);log('supper, still dark');
+  await page.goto('http://127.0.0.1:'+s.address().port+'/index.html',{timeout:180000});await L.toTitle(page,true);log('title');await L.toSupper(page);log('supper, still dark');
   await page.waitForFunction(()=>{const d=document.getElementById('arriving16');return !d||d.style.opacity==='0'},null,{timeout:300000,polling:100});log('the dark lifts');
   const r=await page.evaluate(async()=>{const F=x=>__fix111.ev(x),real=performance.now.bind(performance),pn=performance.now,raf=window.requestAnimationFrame;let q=[],T=real();window.requestAnimationFrame=f=>{q.push(f);return q.length};await new Promise(r=>setTimeout(r,1500));performance.now=()=>T;
     const Z=F('SMOOTH16.Z'),B=F('HH.bySize16'),out={on:B&&B.on,at:[]};if(!B)return out;const frames=async n=>{for(let i=0;i<n&&q.length;i++){const a=q;q=[];T+=1000/30;for(const f of a)f(T);if(i%6===5)await new Promise(r=>setTimeout(r,0))}};
@@ -47,6 +47,6 @@ setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},Number(process.env.MAX_M
     ok(r.at.every(a=>a.off<2+a.same),'points that are visibly another colour, of a hundred: at most '+Math.max(...r.at.map(a=>a.off)));ok(r.at.every(a=>Math.abs(a.light)<.8),'as bright as before: at most '+Math.max(...r.at.map(a=>Math.abs(a.light)))+' of 255')}
   ok(!errs.length,'no page errors '+errs.slice(0,2).join(' | '));
   await ctx.close();
-  const d=await b.newContext({...L.profile('desktop'),serviceWorkers:'block'});await d.addInitScript(()=>{window.__HH_TEST=1;Object.defineProperty(navigator,'deviceMemory',{get:()=>8})});const p2=await d.newPage();await p2.goto('http://127.0.0.1:'+s.address().port+'/index.html');await p2.waitForFunction(()=>window.__fix111,null,{timeout:120000});
+  const d=await b.newContext({...L.profile('desktop'),serviceWorkers:'block'});await d.addInitScript(()=>{window.__HH_TEST=1;Object.defineProperty(navigator,'deviceMemory',{get:()=>8})});const p2=await d.newPage();await p2.goto('http://127.0.0.1:'+s.address().port+'/index.html',{timeout:180000});await p2.waitForFunction(()=>window.__fix111,null,{timeout:120000});
   const pc=await p2.evaluate(()=>__fix111.ev('({on:HH.bySize16.on,mem:navigator.deviceMemory||0})'));console.log('     computer',JSON.stringify(pc));if(pc.mem>4)ok(!pc.on,'a computer is left as it was');
   console.log(bad.length?bad.length+' FAILED':'ALL PASS');await b.close();s.close();process.exit(bad.length?1:0)})().catch(e=>{console.log('FAIL '+(e&&e.stack||e));process.exit(1)});

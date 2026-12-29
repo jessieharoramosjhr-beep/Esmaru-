@@ -32,7 +32,7 @@ const NAME=path.join(OUT,D+'-'+FROM),busy=os.loadavg()[0];if(busy>1.5)log('THE M
   window.cancelAnimationFrame=id=>{if(id>1e6)rq=rq.filter(x=>x[0]!==id);else caf0(id)};
   window.requestAnimationFrame=cb=>raf(ts=>{const a=performance.now(),x=Q.tex,y=Q.buf,z=Q.link,n=Q.n,w=!!(window.HH&&HH.warm16&&HH.warm16.busy);try{cb(ts)}finally{const d=performance.now()-a;if(Q.on&&(Q.n>n||d>4))Q.list.push([a,d,Q.tex-x,Q.buf-y,Q.link-z,Q.n-n,w||!!(window.HH&&HH.warm16&&HH.warm16.busy)?1:0])}})},FROM);
  const p=await ctx.newPage(),errs=[];p.on('pageerror',e=>{errs.push(e.message);log('ERR',e.message)});const ev=x=>p.evaluate(x=>__fix111.ev(x),x),J=async x=>JSON.parse(await ev('JSON.stringify('+x+')')),cdp=await ctx.newCDPSession(p);
- await p.goto('http://127.0.0.1:'+s.address().port+'/index.html');
+ await p.goto('http://127.0.0.1:'+s.address().port+'/index.html',{timeout:180000});
  if(FROM==='supper'){await L.toTitle(p,D==='iphone');log('title');await p.evaluate(()=>sessionStorage.setItem('skip','1'));await L.toSupper(p);log('supper');await p.waitForFunction(()=>!document.getElementById('arriving16'),null,{timeout:120000,polling:200});log('dark gone',JSON.stringify(await J('HH.warm16.last')))}
  else{if(D==='iphone'){await p.waitForFunction(()=>!document.querySelector('#boot110')||document.querySelector('#boot110.tap16'),null,{timeout:200000});if(await p.locator('#boot110.tap16').count())await p.tap('#boot110')}
   await p.waitForFunction(id=>{try{return __fix111.ev(`HH.story16.trace().leg===${JSON.stringify(id)}&&!!HH.islandNight.active`)}catch(_){return false}},FROM,{timeout:240000,polling:300});log('there')}

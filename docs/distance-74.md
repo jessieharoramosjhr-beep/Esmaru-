@@ -64,3 +64,7 @@ The full comparison reached the supper but exceeded 1,200 seconds on SwiftShader
 ### 2026-12-29 16:34 UTC · [starting revision 9ce483f](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/9ce483f)
 
 Supper comparison exceeded 20 minutes in software. Save each pair during the retry with a longer timeout. Homeward iPhone running, Chromebook next. Continue with both supper profiles, clothing checks and the paired rerun. No device claims.
+
+### 2026-12-29 16:37 UTC · [starting revision b25166a](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/b25166a)
+
+Homeward iPhone 70 s ran with both flags and zero errors. After loading 280 samples, 154 above 100 ms, p99 559 ms, worst 891 ms including leaf mesh creation. Host busy. Chromebook navigation timed out at 30 s. Retry with 180 s navigation allowance after the queued supper and clothing runs.
