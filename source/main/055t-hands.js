@@ -353,6 +353,7 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     for (let i = 0; i < 140; i++) { x += sd[0] * st; y += sd[1] * st; z += sd[2] * st; if (y >= SY || y < 0) return 1; const ix = Math.floor(x), iy = Math.floor(y), iz = Math.floor(z);
       if (ix < 0 || iz < 0 || ix >= SX || iz >= SZ) return 1; if (iy > topAny[ix + iz * SX]) continue; const b = world[IDX(ix, iy, iz)]; if (b && B[b] && B[b].opq) return 0; }
     return 1; }
+  const grey = (c, z) => { const g = c[0] * .3 + c[1] * .59 + c[2] * .11; c[0] += (g * .95 - c[0]) * z; c[1] += (g * .99 - c[1]) * z; c[2] += (g * 1.08 - c[2]) * z; };
   function frameLight(vb) {
     const A = H.args || [], sk = A[1] || { sc: [.6, .7, .9], lvl: 1 }, amb = A[2] ?? .3;
     const sun = H.sunOv ? H.sunOv : (typeof LOOK831 !== 'undefined' && LOOK831.sun) ? LOOK831.sun : (() => { const d = sunDir(); return [d[0], d[1], d[2], 1]; })();
@@ -361,15 +362,22 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     const hw = [org[0] + Fw[0] * .5 - U[0] * .2 + R[0] * .14, org[1] + Fw[1] * .5 - U[1] * .2 + R[1] * .14, org[2] + Fw[2] * .5 - U[2] * .2 + R[2] * .14];
     let vis = 1; try { vis = sunVis(hw[0], hw[1], hw[2], sd); if (typeof shadeAt === 'function' && sd[1] > .1) vis *= clamp01((shadeAt(hw[0], hw[2]) - .15) / .85); } catch (_) {}
     const dt = Math.min(.2, Math.max(0, now - (H.visT || now))); H.visT = now; H.vis += (vis - H.vis) * (1 - Math.exp(-dt / .09));
-    let sunF = 1, bl = 0, bd = [0, 1, 0]; try { sunF = sunFrac(Math.floor(P.x), Math.floor(P.y + 1.6), Math.floor(P.z)); const bx = Math.floor(P.x), by = Math.floor(P.y + 1), bz = Math.floor(P.z), bA = (x, y, z) => blight[IDX(clamp(x, 0, SX - 1), clamp(y, 0, SY - 1), clamp(z, 0, SZ - 1))];
-      bl = bA(bx, by, bz) / 10; const g = [bA(bx + 1, by, bz) - bA(bx - 1, by, bz), bA(bx, by + 1, bz) - bA(bx, by - 1, bz) + .3, bA(bx, by, bz + 1) - bA(bx, by, bz - 1)]; bd = nrm(g); } catch (_) {}
+    const q16 = HH.oneLight16 && HH.oneLight16.on ? HH.oneLight16.own() : null;   /* how much of the day reaches her: under the eaves and in a doorway it was nothing, and the hands went black (055zzzzzzzj) */
+    let sunF = 1, bl = 0, bd = [0, 1, 0]; try { sunF = q16 ? HH.oneLight16.sun(q16.f, H.vis) : sunFrac(Math.floor(P.x), Math.floor(P.y + 1.6), Math.floor(P.z)); const bx = Math.floor(P.x), by = Math.floor(P.y + 1), bz = Math.floor(P.z), bA = (x, y, z) => blight[IDX(clamp(x, 0, SX - 1), clamp(y, 0, SY - 1), clamp(z, 0, SZ - 1))];
+      bl = q16 ? q16.bl : bA(bx, by, bz) / 10; const g = [bA(bx + 1, by, bz) - bA(bx - 1, by, bz), bA(bx, by + 1, bz) - bA(bx, by - 1, bz) + .3, bA(bx, by, bz + 1) - bA(bx, by, bz - 1)]; bd = nrm(g); } catch (_) {}
     /* firelight as the world has it (falling off with the square of the light level), from the side the fire is on; in full daylight it is lost under the sun */
     const day = clamp01(sk.lvl * sunF), blE = bl * bl * 1.25 * (1 - .82 * day * day);
-    if (A.sw119) sunF = Math.min(sunF, .55);
-    const E = [Math.max(sk.sc[0] * sk.lvl * sunF, .8 * amb), Math.max(sk.sc[1] * sk.lvl * sunF, .88 * amb), Math.max(sk.sc[2] * sk.lvl * sunF, amb)];
-    const sc = sd[1] > .02 ? sunCol(sd[1]) : [.6, .72, 1], k = str * H.vis * .66, kS = .36 + .14 * (1 - H.vis * Math.min(1, str)); /* a hard sun and a weaker sky, as outdoors; open shade gets the whole sky */
-    return { sunV: [dot(sd, R), dot(sd, U), dot(sd, Fw)], up: [R[1], U[1], Fw[1]], sunC: [E[0] * k * sc[0], E[1] * k * sc[1], E[2] * k * sc[2]],
-      sky: [E[0] * kS * .9, E[1] * kS * .98, E[2] * kS * 1.1], gnd: [E[0] * .15 * 1.04, E[1] * .15 * 1.0, E[2] * .15 * .8], bl: [blE, blE * .74, blE * .44], blV: [dot(bd, R), dot(bd, U), dot(bd, Fw)], org };
+    const E = [sk.sc[0] * sk.lvl * sunF, sk.sc[1] * sk.lvl * sunF, sk.sc[2] * sk.lvl * sunF], w16 = q16 ? q16.warm : 0, T16 = q16 && typeof TLIGHT16 !== 'undefined' && TLIGHT16.M.on ? TLIGHT16.M : null;
+    const night = T16 ? T16.dim : 0; if (night > 0) grey(E, night);   /* by night an eye makes out little colour, and nothing round her is painted blue any more (031, 055zzzzzy): hand and pole were */
+    if (w16 > 0) { E[0] += w16; E[1] += w16 * .60; E[2] += w16 * .33; }   /* in a room, what the clay sends back of its fire */
+    if (!q16) { E[0] = Math.max(E[0], .8 * amb); E[1] = Math.max(E[1], .88 * amb); E[2] = Math.max(E[2], amb); }
+    const sc = sd[1] > .02 ? sunCol(sd[1]) : [.6, .72, 1]; if (night > 0 && sd[1] <= .02) grey(sc, night); const k = str * H.vis * .66, kS = .36 + .14 * (1 - H.vis * Math.min(1, str)); /* a hard sun and a weaker sky, as outdoors; open shade gets the whole sky */
+    /* where hardly any day comes in there is still what the eye makes out, the same as on the faces round her (055zzz7a). And the lens that opens in a dark place opens for her own hands too: it did for everything
+       else in the picture. They were set by it as it stands outdoors, 1.25 */
+    const fl = q16 ? amb * q16.k * (.72 + .28 * H.vis) * (.75 + .25 * sm(.40, .85, sk.lvl)) : 0, ex = T16 ? Math.max(1, T16.ex / 1.25) : 1, bE = blE * ex;
+    return { sunV: [dot(sd, R), dot(sd, U), dot(sd, Fw)], up: [R[1], U[1], Fw[1]], sunC: [E[0] * k * sc[0] * ex, E[1] * k * sc[1] * ex, E[2] * k * sc[2] * ex],
+      sky: [Math.max(E[0] * kS * .9, .82 * fl) * ex, Math.max(E[1] * kS * .98, .90 * fl) * ex, Math.max(E[2] * kS * 1.1, 1.06 * fl) * ex], gnd: [Math.max(E[0] * .15 * 1.04, .43 * fl) * ex, Math.max(E[1] * .15 * 1.0, .42 * fl) * ex, Math.max(E[2] * .15 * .8, .38 * fl) * ex],
+      bl: [bE, bE * .74, bE * .44], blV: [dot(bd, R), dot(bd, U), dot(bd, Fw)], org };
   }
 
   /* ---------- one hand: frames, joints, mesh, contact, occlusion, draw ---------- */
@@ -695,8 +703,8 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     const cargo = ACT.cur?.unloading18;
     if (!cargo && !H.act && !mining) return;
     gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(progE.p); enableAttrs(progE.a.aPos, progE.a.aNor); gl.bindBuffer(gl.ARRAY_BUFFER, cubeBuf); gl.vertexAttribPointer(progE.a.aPos, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribPointer(progE.a.aNor, 3, gl.FLOAT, false, 24, 12);
-    gl.uniformMatrix4fv(progE.u.uVP, false, mVP); gl.uniform3f(progE.u.uCam, camEx, camEy, camEz); gl.uniform3fv(progE.u.uSkyCol, sk.sc); gl.uniform1f(progE.u.uSkyLevel, sk.lvl); gl.uniform1f(progE.u.uAmb, amb);
-    try { gl.uniform1f(progE.u.uSunF, sunFrac(Math.floor(P.x), Math.floor(P.y + 1.6), Math.floor(P.z))); gl.uniform1f(progE.u.uBL, blight[IDX(clamp(Math.floor(P.x), 0, SX - 1), clamp(Math.floor(P.y + 1), 0, SY - 1), clamp(Math.floor(P.z), 0, SZ - 1))] / 10); } catch (_) {}
+    gl.uniformMatrix4fv(progE.u.uVP, false, mVP); gl.uniform3f(progE.u.uCam, camEx, camEy, camEz); gl.uniform3fv(progE.u.uSkyCol, sk.sc); gl.uniform1f(progE.u.uSkyLevel, sk.lvl); const q16 = HH.oneLight16 && HH.oneLight16.on ? HH.oneLight16.own() : null; gl.uniform1f(progE.u.uAmb, q16 ? amb * q16.k : amb);
+    try { gl.uniform1f(progE.u.uSunF, q16 ? q16.f : sunFrac(Math.floor(P.x), Math.floor(P.y + 1.6), Math.floor(P.z))); gl.uniform1f(progE.u.uBL, blight[IDX(clamp(Math.floor(P.x), 0, SX - 1), clamp(Math.floor(P.y + 1), 0, SY - 1), clamp(Math.floor(P.z), 0, SZ - 1))] / 10); } catch (_) {}
     setFogU(progE, 200, 400, fogCol);
     const skin = skinCol(playerDNA()), sleeve = [.42, .32, .22], cuff = [.3, .22, .15], bob = Math.sin(P.bob || 0) * .01; let p, r, k, el = [.1, -.22, -.22], key;
     if (cargo || (H.act && H.act.k === 'reach')) {

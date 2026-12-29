@@ -528,6 +528,7 @@ HH.clean118 = { toggle: clean118Toggle, state: () => ({ want: !!S.clean118, on: 
   }, { id: 'codex1184/local-action-priority', owner: 'codex', order: 30000 });
 
   function hud1184() {
+    if (HH.quietHud16?.rest?.()) return;   /* nothing on the page is another since the last look (055zzzzzzzd): to ask where a card stands makes the browser lay out the whole page */
     const visible = e => e && e.offsetWidth && getComputedStyle(e).visibility !== 'hidden';
     const objective = document.getElementById('obj837'), notice = document.getElementById('toast');
     // The cinematic body-class restore can omit obj837 while its card is visible. Use the actual card bounds.

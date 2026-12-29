@@ -149,7 +149,9 @@ fires are lit and trees fall all the time: in ninety seconds the island counted 
 **Every piece of ground is right the first time** (`tests/start-and-save.cjs` lays all 400 beside what they would be if they were made now, after the start and after a
 save is read back). Two were not, and that was older than this work: a cliff's rock (`055zzzzzl`) takes in the ground up to nine metres past its own piece, but digging sent back
 only the pieces within one, so between the two halves of a cliff stayed a slit of up to three centimetres. Now a piece whose ground changed asks the pieces round it, and whoever was
-made from other cliffs than there are now is made again (`CRAG16.beside` counts them).
+made from other cliffs than there are now is made again (`CRAG16.beside` counts them). The light on the ground is the third (1.14.48): at a piece's edge it asks the
+ground two metres off, so a corner of the next piece could stay three hundredths too bright. A piece whose edge came out in another light asks the eight round it
+(`HH.ground16.rim`), and only whoever is wrong is made again.
 
 ## The supper's ordinary picture (1.14.30)
 **[M]** The whole supper with Ralena's memory in it, played with the controller as an iPhone 13 at thirty pictures a second, drawing switched off, on the same
@@ -196,6 +198,70 @@ picture at 13 m, seen through the open door.
   minute at the shore (`039`). A Chromebook with little memory and every phone have no mirrored picture, so they never had this.
 - *A fire whose clock ran backwards* (a page that slept) filled with numbers that are none, and a lamp without a number is black light for whatever it reaches. The clock only goes forward now
   (`055zzj`), and a lamp without a number is left out (`031`).
+
+## The island behind its loading picture, and people's bodies in steps (1.14.48)
+**The first seconds on the island (`HH.warmIsland16`, `055zzzzzzzi`; `?warm=0`).** **[M]** The loading picture went as soon as the land had its shape, and everything that stands on it was made in the
+first picture of play. It now stays until shaders, ground, clothes, the view all the way round and whoever lives near are there, and until two pictures of play in a row came quickly; at most 16 seconds.
+Her time stands still meanwhile. Chromebook profile, a saved island opened with "Continue", on this computer:
+
+| | 1.14.30 | 1.14.48 |
+|---|---|---|
+| Longest picture in the first 5 s | 4,974 ms | 182 ms |
+| 5 to 15 s: the middle picture | 48 ms | 21 ms |
+| 5 to 15 s: the longest | 546 ms | 128 ms |
+| 5 to 15 s: over a tenth of a second | 16 | 2 |
+| After that: the middle picture, the longest | 26 ms, 134 ms | 14 ms, 62 ms |
+| How long the loading picture stays because of it | | 10.7 s here; a device with a graphics chip needs less, not measured |
+
+**People's bodies in steps (`HH.bodySteps16`, `055zzzzzzzk`; `?bodysteps=0`).** **[M]** The longest stops left in the missions of 1.14.30 were bodies made in one picture when somebody appeared: 426 ms once on the
+way home, 150 to 350 ms eleven times more in five missions (iPhone profile). A body goes through some forty hands (its shape, the head, the trunk with its clothes, then the hosts of `buildHuman`), and
+between any two of them it can now lie still until the next picture.
+
+- *The same body.* What is needed to go on (`HMH`, `HMB`, `HHEAD`, the scalp and the hairline, and whatever a module puts into `HH.bodyKeep`) is kept with it, so others may be made in between. 32 bodies
+  made in steps with other people in between, against the same 32 made in one go: 18,171,264 numbers, none different. The longest step of the finest body is 35 ms here (the whole body in one go: over 300).
+- *The trunk itself is faster:* 58 → 42 ms for the plainest, 123 → 77 for the middle one, 321 → 213 for the finest (`011`, lists of numbers instead of lists of lists). 56,781,648 numbers, none different. The two sculpted
+  bodies (`055zzh`) write each of their points once now, where it stays: another fifth to a quarter, 56,773,488 numbers, none different.
+- *Who is drawn meanwhile:* with the plainer or finer body they have. Whoever was in the picture a moment ago and has other clothes on now keeps the old body until the new one is ready. Somebody who was not
+  there yet and has none is left out for a few pictures; whoever lives within reach gets one while nobody sees them, so that is rare. When several come into the picture at once, the nearest is first
+  and a picture gives up to four times the usual 5 ms.
+- *Two bodies from seven metres on.* How far a person's fine model reaches (10 or 22 m) follows the sharpness and changes for everybody at once, so the plain body is there before it is needed.
+- *Walking up to eight people* (`tests/bodies-in-steps.cjs`): 20 bodies made, all of them in steps, none for nothing, nobody gone from the picture. Waited for: at most 20 pictures at 56 m, 1 at 28 m, nobody nearer than twenty metres.
+- *After a cut to people nobody has made yet:* the last of four was there after 25 pictures, the nearest after 3. Somebody with a model of their own that does not reach them in that picture gets the plainest body in one go: better than a hole.
+- *In one go as before:* behind the dark before a scene, on a loading picture, in the creator, and for a figure a scene needs at once.
+- **A module that keeps something between the two halves of a body** (a variable set at the head and read at the trunk) must say so: `HH.bodyKeep.push([() => mine, v => { mine = v; }])`. Without it the next person's value is
+  taken; that is how the hairline of one person got onto another while this was written.
+
+**Hands and hair of somebody seen near for the first time (`055zzz7b` `fitHands`, `055zzz6z` `more`; `?hairsteps=0`).** **[M]** Two more first times on the way home, each in one picture: the sculpted hands fitted to a person's
+wrists (69 ms) and their hair settling (105 ms; both on a busy computer, about three times too long). The hands are fitted hand after hand once a person's measures are there and they come within eight metres of the reach of their model.
+The hair settles 3 ms in every picture and lies as it was combed until then; behind the dark in one go. The result is the same to the last number (`tests/bodies-in-steps.cjs`, part 8).
+
+**Fewer words to the graphics chip (`000-a-gl-memory.js`; `?glmem=0`).** **[M]** The way home as an iPhone, counted per picture: 5,470 calls, of which 1,280 said what the chip knew already (814 of 1,944 `uniform4f`, 145 of
+1,711 `vertexAttribPointer`, 121 of 173 `uniform3fv`, 97 of 238 `uniform3f`). They are left out now. On this computer all these calls together take 7 of 100 milliseconds, so the gain here is small, .1 to .15 ms a picture; how much
+it is on a phone is not measured. `tests/gl-memory.cjs` asks the chip itself, in the middle of play, whether every number and every place of points is what the game last asked for.
+
+**The page is asked for its layout only when something on it changed (`055zzzzzzzd` part 4, `035` `hud1184`).** **[M]** 2.9 to 3.1 of 100 milliseconds of the way home went into one question asked in every picture: does the notice lie
+over the small card. `tests/quiet-screen.cjs` 4b: they stand where they stood before, in five cases.
+
+## Trees and plants kept from picture to picture, and two small things (1.14.48)
+**Plants in view (`HH.held16`, `055zzzzzzzm`; `?held=0`).** **[M]** Every tree, bush, fern, tuft and flower of the island was asked in every picture whether it stands in it, how far off it is, how old it looks and which mesh that takes:
+2.2 to 3.4 ms of the 15 to 17 ms a picture has on the way home. Now each of the ten functions that put plants into the lists is run with a view a little wider than the picture (ten degrees and a step), and what it finds is kept. In the
+pictures after that only the kept ones are gone through. It looks again after a step, a turn, a quarter of a second, or at once when the season, the quality, a scene or a tree changed.
+
+| 300 pictures of walking and turning (`tests/held-plants.cjs`) | Before | Now |
+|---|---|---|
+| Trees and plants, a picture | 4.5 and 3.9 ms | 2.2 and 2.2 ms |
+| Plants sent to the chip | 72,271 | 42,404: a plant is asked by its own size, and those left out have no point in the picture |
+| The same moment drawn both ways, three places, 921,600 points | | 0 to 41 points differ; 0 to 48 between two pictures drawn the same way |
+
+- At the edge of sight (24 m for tufts and flowers, 34 m for low bushes, 58 m for stones, 97 m for far trees) one may come up to a step later than before: 185 of 72,271.
+- Not kept: a tree that shivers, grows or falls, a plant that is being gathered, the view over the town.
+- **A new function that only puts plants into the lists** goes through `HH.held16.hold(name, f, .8)`. One that paints, or that a scene moves about in every picture, does not.
+
+**The worth of the land (`computeLandValue`, `002`).** **[M]** It looked for a road on 81 squares round each of 4,096 places. It marks where roads are first and looks only there: 4.2 → 1.9 ms, and 245,760 numbers over sixty made-up towns, none
+different.
+
+**The card of the next goal (`objectiveTick837`, `055zzzzzzzd` part 5).** Five modules wrote it one over the other in every picture, and each writing made the browser look at the page. It is worked out ten times a second now, its words are
+gathered, and they go on the page once, when they are others (`tests/quiet-screen.cjs` 4c).
 
 ## Rules for everything new
 1. **Never ask the chip** (`getParameter`, `isEnabled`, `getUniform`, `getError`, `readPixels`, `checkFramebufferStatus`)
@@ -315,16 +381,15 @@ Work sheet row 58. Branch `claude/kind-turing-ar6khu`; everything named under "T
 | `tests/small-map.cjs` | The corner map rests and comes back |
 | `tests/still-cloth.cjs` | Seated people's clothes lie still, keep out of the body, go with an arm and come back to the same folds; after a cut they lie in place in the first picture |
 | `tests/rooms-in-steps.cjs` | No picture waits long for a room; the room is there before you are; the shell never gives way to nothing; the same light |
+| `tests/held-plants.cjs` | Plants kept from picture to picture: none missing that could be seen, all where they stood, a felled tree gone at once, the same picture |
 | `tests/plain-rules.cjs` | Seven states of the page look the same with the old rules and the new |
 | `tests/true-light.cjs` (`PART=reach`) | Close shadows keep their reach beside water; lights without numbers are left out |
 | `node tools/perf/tour.cjs` | Every mission: first picture, processor cost, draws, memory |
 
 **Not measured on a real phone or Chromebook.** The milliseconds above are a computer's.
 
-**Next, in this order**
-1. The first fifteen seconds of the open world after its loading picture: one picture of 5 s, then 16 of more than a tenth of a second (Chromebook profile, this computer). Written on the side
-   branch: the loading picture stays until all of it is there (`055zzzzzzzi`).
-2. Bodies made when somebody comes near: eight in ninety seconds of walking, .04 to .18 s each. In slices, and before they are needed.
-3. Trees and ground plants: 3.2 ms in every picture. Hold each one's numbers and ask again only when something about it changed.
-4. A whole save (.04 to .07 s every half minute, .18 s at the end of the supper), the town's round every three seconds (up to .065 s).
-5. Fewer triangles on phones: hair in two passes within 7 m, and cloth that hangs free (written, `055zzzzzzz8` on the side branch; not looked at yet).
+**What is left** has its own numbers on the [work sheet](unfinished-work.md):
+1. **74**: fewer triangles for people who are small in the picture (written, `055zzzzzzz8-by-size.js` and a few lines in `055zzz7c` on the side branch; not tested, not looked at).
+2. **75**: every mission walked as an iPhone 13 and as a Chromebook, and the waits that are known: a whole save (.04 to .07 s every half minute, .18 s at the end of the supper), the town's round every
+   three seconds (up to .065 s), a mattress placed in the supper, somebody's clothes measured in one piece, a change of sharpness.
+3. **76**: small faults in the picture, seen while measuring.

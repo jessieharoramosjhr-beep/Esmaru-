@@ -1,0 +1,45 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   THE PLANTS STAY WHERE THEY ARE",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Trees and plants at half the cost (1.14.48)",
+   "sections": [
+    [
+     "What Jessie asked",
+     "28 December 2026: \"I want the game to run extremely smoothly.\""
+    ],
+    [
+     "What was slow",
+     "In every picture each tree, bush, tuft and flower of the island was asked again whether it is in view, how far off it is, how old it looks and which shape that takes. It was one of the dearest things in every picture, and nearly always the answer was the one of the picture before."
+    ],
+    [
+     "What it does now",
+     "It looks once with a view a little wider than the picture, keeps what it found, and looks again after a step, a turn or a quarter of a second, and at once when a tree is felled or the season changes. On this computer trees and plants cost 2.2 thousandths of a second a picture instead of about four. The same moment drawn both ways is the same picture."
+    ],
+    [
+     "Rules for everything new",
+     "A function that only puts plants into the lists goes through HH.held16.hold. Look only where there can be something: the worth of the land now marks the roads first. One thing on the page has one writer: five modules wrote the card of the next goal over one another."
+    ],
+    [
+     "What we do not know yet",
+     "Measured on this computer with the profile of an iPhone, not on a real one."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Smoother on the way through the woods",
+   "sections": [
+    [
+     "Controls",
+     "Unchanged."
+    ],
+    [
+     "Walking",
+     "Woods and meadows cost half as much in every picture, so turning the camera among trees is smoother. Nothing looks different."
+    ]
+   ]
+  }
+ }
+}

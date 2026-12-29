@@ -31,6 +31,7 @@ This was the commonest one, and it is what Jessie felt as a freeze.
 | A person's body as they appeared in a mission | .15 to .43 s |
 | A lava tube | .14 to .37 s |
 | The room of a round house | .3 s |
+| The hands and the hair of somebody seen *near* for the first time | .07 s and .1 s |
 
 **Prevent it:**
 - Write it as steps from the start: a list of small jobs and a function that does them until 2 to 5 ms are used up, then goes on in the next picture. `HH.slow16` runs such work for the island; `HH.rooms16` (`055zzzzzzh`),
@@ -38,7 +39,12 @@ This was the commonest one, and it is what Jessie felt as a freeze.
 - Begin well before it can be seen (rooms at 34 m, ready 7 m before the door), nearest first.
 - Until it is ready show what was there before (the shell, the plainer body). Never a hole.
 - What a scene needs is asked for where the scene is created, not where it starts: `HH.phoneFaces16.ahead`, `GARB16.early`. Then it is made behind the dark (`HH.warm16`).
+- **Whoever was in the picture a moment ago stays in it.** People who put on other clothes were gone for up to a third of a second while their new body was made. Show the old one until then. Waiting unseen is only for
+  somebody who was not there yet, and far off.
+- **Near is a second first time.** A person's body was there, and still the picture stopped once more at ten metres: their fine hands were fitted to their wrists, and their hair stood still for sixteen seconds of its own time to
+  find out how it hangs, all in the picture in which they were first seen near. Look for `if (!x.made) x.made = …` inside anything that draws, and give it a way to be done beforehand.
 - A step has to be small in the worst case too. One of the forty steps of a body was still 120 ms, because it was one loop over everything.
+- **Is there something to take it from already?** A second body was made for the measures alone while one with the very same measures lay in the list. Ask the list before you make anything.
 - **The same result, proven.** Make it both ways and compare every number (`tools/perf/same-bodies.cjs`). A difference means something is shared between the steps (section 6).
 
 ## 2. "Something changed", so everything is done again
@@ -49,6 +55,8 @@ Plants grow, fires are lit, trees fall: the island counted 1,680 changes in nine
 - Compare what is in it, not whether it is a new object. The road round the hall was a new list with the same squares every time it was looked at.
 - A name something is filed under holds only what changes the result. A body was filed under the kind of clothes (everyday, work, cold, sleep), so at nightfall everybody was made again in the very same clothes.
 - A round "to be safe" is not free. It remade 157 pieces of ground out of 204 for nothing. Make it once in the right order, or let the round run slowly and stop once it finds nothing.
+  It also hides mistakes: with the round gone, a corner of ground was found that nobody had told about digging two metres away. Ask how far each thing looks (light, cliffs, water) and send back everything within that, and only what comes out different.
+  Look at every door it comes in by: the round was tamed in play, and the island's loading picture still made all 121 pieces round the player again.
 
 ## 3. All of them in the same picture
 Every plant asked its age when the hour turned; five of the Pale bled in the same picture; four people wanted their clothes cut in one (.14 s).
@@ -56,6 +64,8 @@ Every plant asked its age when the hour turned; five of the Pale bled in the sam
 **Prevent it:**
 - Give each its own moment to ask again (from its number or place), or take one a picture, whoever has waited longest.
 - **A budget in time covers all of them together,** not each one. "One a picture" is no budget when one takes .2 s.
+- **A distance that follows the sharpness changes for everybody at once.** People have their fine model up to 22 m, and up to 10 m once the sharpness drops: five of them lost it in the same picture, and none had
+  a plain body ready. Have both ready from the shorter distance on, and don't make anything anew for a step of the sharpness that changes nothing you can see.
 - Try it with the most people the story ever puts together, after a cut, with nothing made yet.
 
 ## 4. Work that never comes to an end
@@ -71,9 +81,19 @@ Every plant asked its age when the hour turned; five of the Pale bled in the sam
 ## 5. Small things in every picture
 - **Never ask the graphics chip** (`getParameter`, `isBuffer`, `getError`, `readPixels` and the like): the page waits until the chip has finished everything. 176 questions a picture made the first supper stop at every turn of the camera.
 - **Never ask the page for a size** (`innerHeight`, `offsetWidth`, `getBoundingClientRect`, `getComputedStyle`) after writing to it, nor for every person. Keep the answer for a second, or ask before writing.
+  Two small cards at the edge of the screen asked in every picture whether they lay over one another; as the page had just been written to, the browser laid all of it out again each time: 3 of every 100 milliseconds of a
+  mission. Now they are asked when one of them changes (`055zzzzzzzd`).
+- **Don't tell the graphics chip what it already knows.** Of some 5,500 calls in a picture 1,280 said the very same as before (a colour, a matrix, where the points lie). `000-a-gl-memory.js` keeps the last value and
+  leaves the repeat out, for everybody. So use `gl` as it is; a copy of its functions taken before that file, or a second context, goes past it.
 - **Write to the page only what is another.** And no style rule that asks the whole page a question (`:has(…)`): set a class when the answer changes.
 - **Don't ask everything about everything.** Every body asked all 1,578 trees whether it stood in one. File things by squares and ask the three that are near.
 - **No new objects, lists or functions in a loop.** They don't cost much when made; they stop the game when they are cleared away. Keep lists of numbers (`Float32Array`) and use them again. The body's trunk got a third faster only by that.
+- **The answer of the picture before is nearly always still right.** Every tree, bush, tuft and flower of the island was asked in every picture whether it is in view, how far off, how old and in which mesh: 3 to 4 ms, for the
+  same answer thirty times a second. Look once with a view a little wider than the picture, keep the list, and look again after a step, a turn, a quarter of a second or a change (`HH.held16.hold`, `055zzzzzzzm`; give it any
+  function that only puts plants into the lists).
+- **Look only where there can be something.** The worth of the land looked for a road on 81 squares round each of its places, on an island with hardly a road. First mark where roads are, once, then look there.
+- **One writer for one thing on the page.** Five modules wrote the card of the next goal one over the other, in every picture. If you must change what another module writes, change its text before it writes, or let both write into
+  a value that goes on the page once (`055zzzzzzzd`).
 - **Look whether it is in view first.** 38 houses were drawn and up to 35 of them stood behind the player.
 - **Every new shader goes in the book** (`tools/perf/shader-book.cjs`), or it is built in the middle of play.
 - **The quality setting is not the device.** An iPhone on Balanced loaded pictures of a computer's size, 182 MB that were never seen. Ask `iosGpu131` or `deviceMemory`.
@@ -81,7 +101,7 @@ Every plant asked its age when the hour turned; five of the Pale bled in the sam
 
 ## 6. Shared values
 - **`HU.res` belongs to whoever is being drawn at that moment.** Read inside a draw it is not the device's quality; one figure far off made the store of clothes shrink for everybody.
-- **A module that keeps something between two halves of one job** (set at the head, read at the trunk) must hand it to `HH.bodyKeep` (from 1.14.36), or the next person's value is taken. One person's hairline got onto another like that.
+- **A module that keeps something between two halves of one job** (set at the head, read at the trunk) must hand it to `HH.bodyKeep` (from 1.14.48), or the next person's value is taken. One person's hairline got onto another like that.
 - **A picture may be drawn twice.** Each mirrored picture of the water made the sun's shadows a tenth shorter and never gave it back: from 44 m to ten centimetres in a minute at the shore. Whatever a second drawing changes, it puts back. Never write `x = x * .9` on something that outlives the picture.
 - **The clock can stand still or jump** (a page that slept, a scene that holds time, a test). A fire whose time ran backwards filled with numbers that are none, and a lamp without a number paints everything it reaches black. Hold the time between two pictures to 0 at least and .05 s at most.
 - **A guard that catches an error hides it.** Keep it in `api.err`, and have the test ask `.err === null` and `.on === true`. A module that had switched itself off once looked like a gain in speed.
@@ -97,8 +117,11 @@ picture, what it was doing, and every body made. Read its header first.
 - **Play it with the controller, walking and turning,** a whole mission, after the dark has lifted. Standing still measures nothing.
 - **Alone on the machine.** Two other browsers made everything 1.3 to 2 times slower. Compare only runs made in the same way, best one right after the other.
 - **A computer without a graphics chip paints with the processor,** and the page waits for it for up to 31 seconds. That is not the game. Leave out drawing, `clear`, `generateMipmap`, `copyTexImage2D` and instanced drawing while you time (PERFORMANCE.md, "Measuring").
+  Leave out all of them: a test that kept only the plants (instanced) painted on for minutes behind its own back, and the next page it opened waited three minutes and gave up.
 - **A test paints only the pictures it looks at.** Ours for the light on her hands painted all six hundred steps up to a house and ran out of time after twenty minutes, twice. Switch the drawing calls off while she walks and on for the
-  picture; draw that one twice, for the first fills what the second needs (`__blind` in `tests/step-clock.js`; from 1.14.36 `blind` in `tests/one-light.cjs`).
+  picture; draw that one twice, for the first fills what the second needs (`__blind` in `tests/step-clock.js`; from 1.14.48 `blind` in `tests/one-light.cjs`).
+- **Let the game say when the dark has lifted, don't guess it.** Our own tool took the last long picture that named the warm-up among its seven dearest things. It was a second and a half early, and ten people made behind the
+  dark, where nobody sees it, looked like ten stops in play. `tools/perf/play.cjs` asks `HH.warm16.busy` in every picture now (28 Dec).
 - **Both builds, the same place, the same moment.** Two pictures of the shore turned out to be two different shores, and one comparison read the same picture twice and found "no difference".
 - **A test that fails may be wrong itself.** Two of ours gave the game less time than a busy machine needs. Find out which before you change the game, and never make a test softer without saying why in it.
 - **Count as well as time.** How many bodies, questions, new things and triangles is the same on every machine; milliseconds are not.

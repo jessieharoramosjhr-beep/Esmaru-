@@ -110,7 +110,9 @@
 | [tools/briefs/update-2026-12-28j-song.json](../../../tools/briefs/update-2026-12-28j-song.json) | 2649 |
 | [tools/briefs/update-2026-12-28j-still-cloth.json](../../../tools/briefs/update-2026-12-28j-still-cloth.json) | 4786 |
 | [tools/briefs/update-2026-12-28k-no-voice.json](../../../tools/briefs/update-2026-12-28k-no-voice.json) | 4413 |
+| [tools/briefs/update-2026-12-28k-one-light.json](../../../tools/briefs/update-2026-12-28k-one-light.json) | 3645 |
 | [tools/briefs/update-2026-12-28l-first-steps.json](../../../tools/briefs/update-2026-12-28l-first-steps.json) | 2532 |
+| [tools/briefs/update-2026-12-28l-held-plants.json](../../../tools/briefs/update-2026-12-28l-held-plants.json) | 2046 |
 | [tools/briefs/update-2026-12-28m-clean-view.json](../../../tools/briefs/update-2026-12-28m-clean-view.json) | 3005 |
 | [tools/briefs/update-2026-12-28n-way-home.json](../../../tools/briefs/update-2026-12-28n-way-home.json) | 2195 |
 | [tools/briefs/update-2026-12-28p-flat-shore.json](../../../tools/briefs/update-2026-12-28p-flat-shore.json) | 1744 |

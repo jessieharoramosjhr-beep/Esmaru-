@@ -179,7 +179,7 @@ const SUPPLIED_BODY = (() => {
     }
     return (L.offS = A);
   }
-  let PEND = null;
+  let PEND = null; HH.bodyKeep.push([() => PEND, v => { PEND = v; }]);
   { const _b = mhbBuild; mhbBuild = function (M, D, dn, age, out, skin, kid) {
     const r = _b.apply(this, arguments); PEND = null;
     try {
@@ -191,7 +191,7 @@ const SUPPLIED_BODY = (() => {
       const li = SF.lod === 0 ? 0 : SF.lod === 1 && (player || charlab) ? 1 : -1;
       if (li < 0) { api.native++; return r; }
       splice(M, D, dn, out, SF, DATA[sex], li, sex);
-    } catch (e) { console.warn('supplied body', e); }
+    } catch (e) { if (e && e.stop === 'body16') throw e; console.warn('supplied body', e); }   /* the first is no fault: this body goes on in the next picture (055zzzzzzzk) */
     return r;
   }; }
 
@@ -213,13 +213,14 @@ const SUPPLIED_BODY = (() => {
     const yOf = i => P[i * 3 + 1];
     let ring = 1e9; for (let i = 0; i < n; i++) if (MB.hv[i] >= 0 && yOf(i) < ring) ring = yOf(i);
     const neckCut = ring - meta.neckRel;
-    /* place every sculpt vertex */
-    const V = new Float32Array(nv * 3), C = new Float32Array(nv * 3), BO = new Uint8Array(nv), B2 = new Uint8Array(nv), WW = new Float32Array(nv), Y = new Float32Array(nv), CV = new Uint8Array(nv);
+    /* place every sculpt vertex. Made a little in every picture (055zzzzzzzk) this is a part of its own: K.had is what an earlier picture worked out */
+    const JB = HH.bodyJob, had = JB && JB.part('sculpt'), K = had || { V: new Float32Array(nv * 3), C: new Float32Array(nv * 3), BO: new Uint8Array(nv), B2: new Uint8Array(nv), WW: new Float32Array(nv), Y: new Float32Array(nv), CV: new Uint8Array(nv), NN: new Float32Array(nv * 3) };
+    const V = K.V, C = K.C, BO = K.BO, B2 = K.B2, WW = K.WW, Y = K.Y, CV = K.CV;
     const sk = skinCol(dn);
     /* the belly, in MakeHuman's own frame (it faces +z): hips up to the lower chest, the front of the torso */
     const gut = gutOf(dn, sex), OS = gut > .01 ? smoothOff(L) : null;
     const hy = (J.hpL[1] + J.hpR[1]) / 2, ny_ = J.neck[1], bz = (J.hpL[2] + J.hpR[2]) / 2; api.lastGut = gut;
-    for (let k = 0; k < nv; k++) {
+    if (!had) for (let k = 0; k < nv; k++) {
       const t = b0 + L.tri[k] * 3, a = idx[t], b = idx[t + 1], c = idx[t + 2]; const u = L.uv[k * 2] / 65535, v = L.uv[k * 2 + 1] / 65535, w = Math.max(0, 1 - u - v);
       let nx = N[a * 3] * u + N[b * 3] * v + N[c * 3] * w, ny = N[a * 3 + 1] * u + N[b * 3 + 1] * v + N[c * 3 + 1] * w, nz = N[a * 3 + 2] * u + N[b * 3 + 2] * v + N[c * 3 + 2] * w;
       const nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
@@ -241,39 +242,37 @@ const SUPPLIED_BODY = (() => {
       BO[k] = bo; B2[k] = L.bb[k * 2 + 1]; WW[k] = L.w[k] / 255;
     }
     /* normals from the sculpt's own topology, so its detail shades */
-    const F = L.F, nt = L.nt, NN = new Float32Array(nv * 3);
-    for (let f = 0; f < nt; f++) { const a = F[f * 3] * 3, b = F[f * 3 + 1] * 3, c = F[f * 3 + 2] * 3;
+    const F = L.F, nt = L.nt, NN = K.NN;
+    if (!had) { for (let f = 0; f < nt; f++) { const a = F[f * 3] * 3, b = F[f * 3 + 1] * 3, c = F[f * 3 + 2] * 3;
       const ux = V[b] - V[a], uy = V[b + 1] - V[a + 1], uz = V[b + 2] - V[a + 2], vx = V[c] - V[a], vy = V[c + 1] - V[a + 1], vz = V[c + 2] - V[a + 2];
       const x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx; NN[a] += x; NN[a + 1] += y; NN[a + 2] += z; NN[b] += x; NN[b + 1] += y; NN[b + 2] += z; NN[c] += x; NN[c + 1] += y; NN[c + 2] += z; }
     for (let k = 0; k < nv; k++) { const l = Math.hypot(NN[k * 3], NN[k * 3 + 1], NN[k * 3 + 2]) || 1; NN[k * 3] /= l; NN[k * 3 + 1] /= l; NN[k * 3 + 2] /= l; }
-    /* the new skin: sculpt triangles (skin, then linen), then the native neck */
-    const sv = [], lv = []; const vx = [], lvx = []; const sb = [], lb = [];
+      if (JB) JB.done('sculpt', K); }
+    /* the new skin goes over the old one's place in M.v: sculpt triangles (skin), the native neck, sculpt triangles (linen), then what followed. Each point is written once, where it stays (28 Dec 2026; before, every
+       one went through a list of its own first: a quarter of the whole trunk's time) */
+    const MV = M.v, [a0, a1] = HMB.skin, start = HMB.r[0], tail = MV.slice(a1 * 10), ids_ = [], from = [], FL = L.fl, RG = SF.RG, kind = new Uint8Array(nt); let w0 = a0 * 10; MV.length = w0;
     /* colour by vertex, not by face: on the decimated skin the hem crosses long thin triangles, and colouring whole faces
        cut it into a sawtooth; per vertex, a hem triangle fades from linen to skin and the edge reads as one soft line */
-    const push = (A, X, Bk, k, lin) => { const b = BO[k], o = O[b], lk = (L.fl[k] & 1) === 1, j = lk ? .97 + .05 * Math.sin(V[k * 3] * 210 + V[k * 3 + 1] * 170) : 0;
-      A.push(V[k * 3] - o[0], V[k * 3 + 1] - o[1], V[k * 3 + 2] - o[2], NN[k * 3], NN[k * 3 + 1], NN[k * 3 + 2], lk ? LINEN[0] * j : C[k * 3], lk ? LINEN[1] * j : C[k * 3 + 1], lk ? LINEN[2] * j : C[k * 3 + 2], b);
-      const t = b0 + L.tri[k] * 3, u = L.uv[k * 2], v = L.uv[k * 2 + 1], w = 65535 - u - v; X.push(u >= v && u >= w ? idx[t] : v >= w ? idx[t + 1] : idx[t + 2]); Bk.push(k); };
+    const push = k => { const q = k * 3, o = O[BO[k]], lk = (FL[k] & 1) === 1, j = lk ? .97 + .05 * Math.sin(V[q] * 210 + V[q + 1] * 170) : 0;
+      MV[w0] = V[q] - o[0]; MV[w0 + 1] = V[q + 1] - o[1]; MV[w0 + 2] = V[q + 2] - o[2]; MV[w0 + 3] = NN[q]; MV[w0 + 4] = NN[q + 1]; MV[w0 + 5] = NN[q + 2]; MV[w0 + 6] = lk ? LINEN[0] * j : C[q]; MV[w0 + 7] = lk ? LINEN[1] * j : C[q + 1]; MV[w0 + 8] = lk ? LINEN[2] * j : C[q + 2]; MV[w0 + 9] = BO[k]; w0 += 10;
+      const t = b0 + L.tri[k] * 3, u = L.uv[k * 2], v = L.uv[k * 2 + 1], w = 65535 - u - v; ids_.push(u >= v && u >= w ? idx[t] : v >= w ? idx[t + 1] : idx[t + 2]); from.push(k); };
     for (let f = 0; f < nt; f++) { const a = F[f * 3], b = F[f * 3 + 1], c = F[f * 3 + 2];
       if (CV[a] && CV[b] && CV[c]) continue; if (Y[a] > neckCut + .03 && Y[b] > neckCut + .03 && Y[c] > neckCut + .03) continue;
-      const lin = ((L.fl[a] & 1) + (L.fl[b] & 1) + (L.fl[c] & 1)) >= 2;
-      for (const k of [a, b, c]) push(lin ? lv : sv, lin ? lvx : vx, lin ? lb : sb, k, lin); }
-    const nk = [], nkx = []; const RG = SF.RG;
-    for (let t = RG[0]; t < RG[0] + RG[1]; t += 3) { const ids = [idx[t], idx[t + 1], idx[t + 2]];
-      const y0 = yOf(ids[0]), y1 = yOf(ids[1]), y2 = yOf(ids[2]); if (Math.max(y0, y1, y2) < neckCut || Math.min(y0, y1, y2) < neckCut - .45) continue; /* one row further down than the cut, tucked under the sculpt: no gap opens when the head turns */
-      if (cov[ids[0]] > CL && cov[ids[1]] > CL && cov[ids[2]] > CL) continue;
-      for (const i of ids) { const b = BN[i], o = O[b], in_ = yOf(i) < neckCut ? .004 : 0; nk.push(W[i * 3] - o[0] - N[i * 3] * in_, W[i * 3 + 1] - o[1] - N[i * 3 + 1] * in_, W[i * 3 + 2] - o[2] - N[i * 3 + 2] * in_, SF.WN[i * 3], SF.WN[i * 3 + 1], SF.WN[i * 3 + 2], ...(SF.col[i] || sk), b); nkx.push(i); } }
-    /* splice into M.v over the old skin range, and shift what follows */
-    const [a0, a1] = HMB.skin, start = HMB.r[0]; const tail = M.v.slice(a1 * 10); M.v.length = a0 * 10;
-    for (const A of [sv, nk, lv]) for (let i = 0; i < A.length; i++) M.v.push(A[i]);
-    for (let i = 0; i < tail.length; i++) M.v.push(tail[i]);
-    const nS = sv.length / 10, nN = nk.length / 10, nL = lv.length / 10, nNew = nS + nN + nL, dl = nNew - (a1 - a0);
-    const VX = HMB.vx; HMB.vx = VX.slice(0, a0 - start).concat(vx, nkx, lvx, VX.slice(a1 - start));
+      if (((FL[a] & 1) + (FL[b] & 1) + (FL[c] & 1)) >= 2) { kind[f] = 1; continue; } push(a); push(b); push(c); }
+    const nS = from.length;
+    for (let t = RG[0]; t < RG[0] + RG[1]; t += 3) { const p = idx[t], q = idx[t + 1], r = idx[t + 2];
+      const y0 = yOf(p), y1 = yOf(q), y2 = yOf(r); if (Math.max(y0, y1, y2) < neckCut || Math.min(y0, y1, y2) < neckCut - .45) continue; /* one row further down than the cut, tucked under the sculpt: no gap opens when the head turns */
+      if (cov[p] > CL && cov[q] > CL && cov[r] > CL) continue;
+      for (let e = 0; e < 3; e++) { const i = idx[t + e], b = BN[i], o = O[b], m = SF.col[i] || sk, z = i * 3, in_ = yOf(i) < neckCut ? .004 : 0; MV[w0] = W[z] - o[0] - N[z] * in_; MV[w0 + 1] = W[z + 1] - o[1] - N[z + 1] * in_; MV[w0 + 2] = W[z + 2] - o[2] - N[z + 2] * in_; MV[w0 + 3] = SF.WN[z]; MV[w0 + 4] = SF.WN[z + 1]; MV[w0 + 5] = SF.WN[z + 2]; MV[w0 + 6] = m[0]; MV[w0 + 7] = m[1]; MV[w0 + 8] = m[2]; MV[w0 + 9] = b; w0 += 10; ids_.push(i); } }
+    const nN = ids_.length - nS; for (let f = 0; f < nt; f++) if (kind[f]) { push(F[f * 3]); push(F[f * 3 + 1]); push(F[f * 3 + 2]); }
+    const nL = from.length - nS, nNew = nS + nN + nL, dl = nNew - (a1 - a0); for (let i = 0; i < tail.length; i++) MV[w0 + i] = tail[i];
+    const VX = HMB.vx; HMB.vx = VX.slice(0, a0 - start).concat(ids_, VX.slice(a1 - start));
     HMB.mats = HMB.mats.map(([p, q, m]) => p === a0 && q === a1 && m === 0 ? null : [p >= a1 ? p + dl : p, q >= a1 ? q + dl : q, m]).filter(Boolean);
     HMB.mats.unshift([a0, a0 + nS + nN, 0], [a0 + nS + nN, a0 + nNew, 15]);
     if (HMB.topR) HMB.topR = [HMB.topR[0] + dl, HMB.topR[1] + dl];
     HMB.skin = [a0, a0 + nS + nN]; HMB.r = [start, start + HMB.vx.length];
     /* the weights to write once the vertex buffer is in its final layout (the filter below) */
-    const b2 = new Uint8Array(nS + nL), w2 = new Float32Array(nS + nL); sb.concat(lb).forEach((k, j) => { b2[j] = B2[k]; w2[j] = WW[k]; });
+    const b2 = new Uint8Array(nS + nL), w2 = new Float32Array(nS + nL); for (let j = 0; j < from.length; j++) { b2[j] = B2[from[j]]; w2[j] = WW[from[j]]; }
     PEND = { uid: dn.uid, a: a0, nS, nN, nL, b2, w2 };
     api.built++; api.last = { sex, lod: li, sculpt: nS + nL, linen: nL, neck: nN, replaced: a1 - a0, uid: dn.uid };
   }

@@ -4,6 +4,7 @@
      node tools/perf/play.cjs                                   the first five minutes from the birthday supper on (SECS=372: with Ralena's whole memory of the raid)
      FROM=homeward SECS=70 WALK=1 node tools/perf/play.cjs      a mission of Settings, Story (names: tools/perf/tour.cjs), walking and turning
      DEVICE=chromebook GAME=../other/game OUT=/tmp/before node tools/perf/play.cjs
+     INIT=/path/script.js  a script of yours put into the page before the game; what it leaves in window.__say is printed at the end
      PROF=1  keeps the profile (open it in Chrome's developer tools, Performance)     HEAP=1  who asks for memory     SLOW=40  from how many ms on a picture is told of
    What to read: the line AFTER THE DARK, above all the longest picture and how many took over 100 ms; then the long pictures one by one, and "bodies built": each with its time, how fine it is and why.
    Drawing itself is left out and pictures come thirty a second by the clock (HZ), for a computer without a graphics chip would otherwise make the page wait for its painting.
@@ -16,6 +17,7 @@ const NAME=path.join(OUT,D+'-'+FROM),busy=os.loadavg()[0];if(busy>1.5)log('THE M
  if(D==='chromebook')await ctx.addInitScript(()=>Object.defineProperty(navigator,'deviceMemory',{get:()=>4}));if(D==='iphone')await ctx.addInitScript(()=>Object.defineProperty(navigator,'standalone',{get:()=>true}));
  await L.pad.install(ctx);
  await ctx.addInitScript(h=>{window.__hz=h},+(process.env.HZ??30));
+ if(process.env.INIT)await ctx.addInitScript({path:path.resolve(process.env.INIT)});
  await ctx.addInitScript(id=>{window.__seed=905357006;window.__HH_TEST=1;if(!localStorage.getItem('hh_settings'))localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false}));
   if(!sessionStorage.getItem('tour16')){sessionStorage.setItem('tour16','1');if(id!=='supper')sessionStorage.setItem('story16',JSON.stringify({go:id,from:{slot:null,last:null}}))}
   const skip=()=>sessionStorage.getItem('skip')==='1'||id!=='supper',P=WebGLRenderingContext.prototype,Q=window.__q={list:[],tex:0,buf:0,link:0,n:0,on:false};let sk=skip();setInterval(()=>{sk=skip()},500);
@@ -28,7 +30,7 @@ const NAME=path.join(OUT,D+'-'+FROM),busy=os.loadavg()[0];if(busy>1.5)log('THE M
   const run=()=>{rt=0;const a=rq;rq=[];const ts=performance.now();for(const [,f] of a){try{f(ts)}catch(e){setTimeout(()=>{throw e})}}},raf=cb=>{if(!HZ||!sk)return raf0(cb);const id=++rn;rq.push([id,cb]);if(!rt){const now=performance.now();rk=Math.max(now,rk+1000/HZ);rt=setTimeout(run,Math.max(0,rk-now))}return id};
   if(HZ){const o=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k){const g=o.apply(this,arguments);if(g&&/webgl/.test(k)&&sk)this.style.visibility='hidden';return g}}   // else the page waits five sixths of its time for a picture nobody looks at
   window.cancelAnimationFrame=id=>{if(id>1e6)rq=rq.filter(x=>x[0]!==id);else caf0(id)};
-  window.requestAnimationFrame=cb=>raf(ts=>{const a=performance.now(),x=Q.tex,y=Q.buf,z=Q.link,n=Q.n;try{cb(ts)}finally{const d=performance.now()-a;if(Q.on&&(Q.n>n||d>4))Q.list.push([a,d,Q.tex-x,Q.buf-y,Q.link-z,Q.n-n])}})},FROM);
+  window.requestAnimationFrame=cb=>raf(ts=>{const a=performance.now(),x=Q.tex,y=Q.buf,z=Q.link,n=Q.n,w=!!(window.HH&&HH.warm16&&HH.warm16.busy);try{cb(ts)}finally{const d=performance.now()-a;if(Q.on&&(Q.n>n||d>4))Q.list.push([a,d,Q.tex-x,Q.buf-y,Q.link-z,Q.n-n,w||!!(window.HH&&HH.warm16&&HH.warm16.busy)?1:0])}})},FROM);
  const p=await ctx.newPage(),errs=[];p.on('pageerror',e=>{errs.push(e.message);log('ERR',e.message)});const ev=x=>p.evaluate(x=>__fix111.ev(x),x),J=async x=>JSON.parse(await ev('JSON.stringify('+x+')')),cdp=await ctx.newCDPSession(p);
  await p.goto('http://127.0.0.1:'+s.address().port+'/index.html');
  if(FROM==='supper'){await L.toTitle(p,D==='iphone');log('title');await p.evaluate(()=>sessionStorage.setItem('skip','1'));await L.toSupper(p);log('supper');await p.waitForFunction(()=>!document.getElementById('arriving16'),null,{timeout:120000,polling:200});log('dark gone',JSON.stringify(await J('HH.warm16.last')))}
@@ -55,7 +57,8 @@ const NAME=path.join(OUT,D+'-'+FROM),busy=os.loadavg()[0];if(busy>1.5)log('THE M
  {const B=await p.evaluate(()=>window.__b);log('bodies built',B.length,Math.round(B.reduce((a,x)=>a+x[1],0))+'ms');for(const x of B)console.log('   ',((x[0]-m0)/1000).toFixed(1)+'s',Math.round(x[1])+'ms',x[2],x[3],'detail',x[4],'points',x[5],x[6])}
  {const r=L.top(profile,45);log('whole run, inside functions');for(const x of r.self.slice(0,26))console.log('   ',x);log('with what they call');for(const x of r.inc.slice(14,60))console.log('   ',x)}
  fs.writeFileSync(NAME+'.json',JSON.stringify({list,rows,marks,errs}));fs.writeFileSync(NAME+'-used.json',await ev('JSON.stringify({used:SHADE16.used,stats:SHADE16.stats})').catch(()=>'{}'));
- /* what counts: from the moment the dark before the scene has lifted (the last picture in which the warm-up still worked) */
- let dark=0;for(const r of rows)if(r.top.some(t=>/warm16/.test(t)))dark=Math.max(dark,r.at+r.ms/1000);const A=list.filter(x=>(x[0]-m0)/1000>dark+.05).map(x=>x[1]).sort((a,b)=>a-b),qq=x=>A.length?A[Math.min(A.length-1,Math.floor(A.length*x))].toFixed(1):'-';
+ /* what counts: from the moment the dark before the scene has lifted (the last picture during which the warm-up still worked: it says so itself, a picture's list of the dearest can leave it out) */
+ let dark=0;for(const x of list)if(x[6])dark=Math.max(dark,(x[0]+x[1]-m0)/1000);const A=list.filter(x=>(x[0]-m0)/1000>dark).map(x=>x[1]).sort((a,b)=>a-b),qq=x=>A.length?A[Math.min(A.length-1,Math.floor(A.length*x))].toFixed(1):'-';
  log('AFTER THE DARK ('+dark.toFixed(1)+' s): pictures',A.length,'half under',qq(.5),'9 of 10 under',qq(.9),'99 of 100 under',qq(.99),'longest',qq(1),'over 40 ms:',A.filter(x=>x>40).length,'over 100 ms:',A.filter(x=>x>100).length,'page errors',errs.length);
+ {const say=await p.evaluate(()=>window.__say||null).catch(()=>null);if(say)log('SAYS',say)}
  const load=os.loadavg()[0];if(load>2.5)log('the machine was busy (load '+load.toFixed(1)+'): not to be compared with a quiet run');log('written to',NAME+'.json');process.exit(errs.length?1:0)})().catch(e=>{console.log('FAIL',e.message.split('\n')[0]);process.exit(1)});

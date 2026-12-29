@@ -24,10 +24,11 @@
 | [tests/blows.cjs](../../../tests/blows.cjs) | 13821 |
 | [tests/blueprint-story.cjs](../../../tests/blueprint-story.cjs) | 7880 |
 | [tests/boardwalk-ruins.cjs](../../../tests/boardwalk-ruins.cjs) | 15998 |
+| [tests/bodies-in-steps.cjs](../../../tests/bodies-in-steps.cjs) | 18034 |
 | [tests/body-controls.cjs](../../../tests/body-controls.cjs) | 13011 |
 | [tests/body-hair.cjs](../../../tests/body-hair.cjs) | 11236 |
 | [tests/bowl-and-knot.cjs](../../../tests/bowl-and-knot.cjs) | 11127 |
-| [tests/bury.cjs](../../../tests/bury.cjs) | 25650 |
+| [tests/bury.cjs](../../../tests/bury.cjs) | 25797 |
 | [tests/canoe-bail.cjs](../../../tests/canoe-bail.cjs) | 9100 |
 | [tests/cap.cjs](../../../tests/cap.cjs) | 2357 |
 | [tests/capture-pets-review.cjs](../../../tests/capture-pets-review.cjs) | 5671 |
@@ -76,6 +77,7 @@
 | [tests/flat-shore.cjs](../../../tests/flat-shore.cjs) | 3417 |
 | [tests/fog-lite.cjs](../../../tests/fog-lite.cjs) | 8783 |
 | [tests/gil.cjs](../../../tests/gil.cjs) | 14403 |
+| [tests/gl-memory.cjs](../../../tests/gl-memory.cjs) | 10510 |
 | [tests/going-home-parts.cjs](../../../tests/going-home-parts.cjs) | 35249 |
 | [tests/going-home.cjs](../../../tests/going-home.cjs) | 8652 |
 | [tests/gravity.cjs](../../../tests/gravity.cjs) | 7073 |
@@ -89,7 +91,8 @@
 | [tests/hands.cjs](../../../tests/hands.cjs) | 10368 |
 | [tests/heed-play.cjs](../../../tests/heed-play.cjs) | 7000 |
 | [tests/heir-roads.cjs](../../../tests/heir-roads.cjs) | 48591 |
-| [tests/her-gait.cjs](../../../tests/her-gait.cjs) | 25736 |
+| [tests/held-plants.cjs](../../../tests/held-plants.cjs) | 14885 |
+| [tests/her-gait.cjs](../../../tests/her-gait.cjs) | 25958 |
 | [tests/her-safe-house.cjs](../../../tests/her-safe-house.cjs) | 11646 |
 | [tests/himal.cjs](../../../tests/himal.cjs) | 16237 |
 | [tests/holding-house.cjs](../../../tests/holding-house.cjs) | 13605 |
@@ -140,6 +143,7 @@
 | [tests/npc-paths.cjs](../../../tests/npc-paths.cjs) | 9944 |
 | [tests/offline-copy.cjs](../../../tests/offline-copy.cjs) | 11045 |
 | [tests/one-eye.cjs](../../../tests/one-eye.cjs) | 9440 |
+| [tests/one-light.cjs](../../../tests/one-light.cjs) | 15237 |
 | [tests/one-sea.cjs](../../../tests/one-sea.cjs) | 5873 |
 | [tests/only-words-mateo.cjs](../../../tests/only-words-mateo.cjs) | 14557 |
 | [tests/only-words-supper.cjs](../../../tests/only-words-supper.cjs) | 7400 |
@@ -166,7 +170,7 @@
 | [tests/plant-life.cjs](../../../tests/plant-life.cjs) | 7467 |
 | [tests/plant-voice.cjs](../../../tests/plant-voice.cjs) | 2618 |
 | [tests/pole-and-flesh.cjs](../../../tests/pole-and-flesh.cjs) | 24831 |
-| [tests/quiet-screen.cjs](../../../tests/quiet-screen.cjs) | 11527 |
+| [tests/quiet-screen.cjs](../../../tests/quiet-screen.cjs) | 15331 |
 | [tests/ralena-memory.cjs](../../../tests/ralena-memory.cjs) | 23910 |
 | [tests/ravine-pad.cjs](../../../tests/ravine-pad.cjs) | 2274 |
 | [tests/river-bath.cjs](../../../tests/river-bath.cjs) | 8455 |
@@ -195,7 +199,7 @@
 | [tests/smooth-frame.cjs](../../../tests/smooth-frame.cjs) | 8502 |
 | [tests/spoken-pages.cjs](../../../tests/spoken-pages.cjs) | 9284 |
 | [tests/standing.cjs](../../../tests/standing.cjs) | 16559 |
-| [tests/start-and-save.cjs](../../../tests/start-and-save.cjs) | 11901 |
+| [tests/start-and-save.cjs](../../../tests/start-and-save.cjs) | 13892 |
 | [tests/step-clock.js](../../../tests/step-clock.js) | 2383 |
 | [tests/still-cloth.cjs](../../../tests/still-cloth.cjs) | 13444 |
 | [tests/stone-check.cjs](../../../tests/stone-check.cjs) | 4275 |
@@ -235,13 +239,14 @@
 | [tests/village-homes.cjs](../../../tests/village-homes.cjs) | 10520 |
 | [tests/wading.cjs](../../../tests/wading.cjs) | 9781 |
 | [tests/walk-shots.cjs](../../../tests/walk-shots.cjs) | 7533 |
+| [tests/warm-island.cjs](../../../tests/warm-island.cjs) | 12657 |
 | [tests/watch-care.cjs](../../../tests/watch-care.cjs) | 1608 |
 | [tests/watch-play.cjs](../../../tests/watch-play.cjs) | 3014 |
 | [tests/water-party.cjs](../../../tests/water-party.cjs) | 3236 |
 | [tests/weak-spots.cjs](../../../tests/weak-spots.cjs) | 8471 |
 | [tests/whistle.cjs](../../../tests/whistle.cjs) | 4299 |
 | [tests/who-wakes.cjs](../../../tests/who-wakes.cjs) | 7361 |
-| [tests/wild-arrivals.cjs](../../../tests/wild-arrivals.cjs) | 19732 |
+| [tests/wild-arrivals.cjs](../../../tests/wild-arrivals.cjs) | 19969 |
 | [tests/wild-closeup.cjs](../../../tests/wild-closeup.cjs) | 1953 |
 | [tests/wild-voices.cjs](../../../tests/wild-voices.cjs) | 2345 |
 | [tests/worn-paths.cjs](../../../tests/worn-paths.cjs) | 13933 |

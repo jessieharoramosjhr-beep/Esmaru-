@@ -68,7 +68,18 @@ const HH=(()=>{
   if(stages[id])throw new Error('HH: duplicate host '+id);
   const s={before:[],after:[],gate:[],filter:[],entries:[],limit:null,bound:Infinity,direct:false};stages[id]=s;
   if(publicHost){publicHosts[name]=s;for(const phase of ['before','after','gate','filter']){const entries=registry[name+':'+phase];if(entries)for(const e of entries)if(e.stage===null)s[phase].push(e)}}
+  /* 28 Dec 2026: a body is built by five of these hosts, one inside the other. While HH.bodyJob is set (055zzzzzzzk) it is asked after each entry whether the rest may wait for the next picture; it throws then, and the
+     next call goes on with the value and at the entry where this one stopped. No other host is touched. */
+  const steps=name!=='buildHuman'?null:function(J,self,args){
+   const argc=args.length,nf=s.filter.length,n=nf+s.after.length,had=J.at(id);let value,i=0;
+   if(had){value=had.value;i=had.i}
+   else{for(let k=0;k<s.gate.length;k++){const e=s.gate[k];if(invoke(e.fn,undefined,args,0,false,undefined,(e.limit===null?argc:e.limit),Math.min(argc,e.bound))===false)return}
+    for(let k=0;k<s.before.length;k++){const e=s.before[k];invoke(e.fn,undefined,args,0,false,undefined,(e.limit===null?argc:e.limit),Math.min(argc,e.bound))}
+    if(J.again)J.again(id);value=invoke(base,s.direct?undefined:self,args,0,false,undefined,(s.limit===null?argc:s.limit),Math.min(argc,s.bound));J.stop(id,0,value,'base')}
+   for(;i<n;i++){const e=i<nf?s.filter[i]:s.after[i-nf],c=e.limit===null?argc:e.limit,b=Math.min(argc,e.bound);if(i<nf)value=invoke(e.fn,undefined,args,0,true,value,c,b);else invoke(e.fn,undefined,args,0,2,value,c,b);if(i+1<n)J.stop(id,i+1,value,e.id)}
+   return value};
   return function(){
+   if(steps&&HH.bodyJob)return steps(HH.bodyJob,this,arguments);
    if(!s.entries.length&&!s.before.length&&!s.after.length&&!s.filter.length&&!s.gate.length)return base.apply(this,arguments);
    const argc=arguments.length;
    for(let i=0;i<s.gate.length;i++){const e=s.gate[i];if(invoke(e.fn,undefined,arguments,0,false,undefined,(e.limit===null?argc:e.limit),Math.min(argc,e.bound))===false)return}
@@ -85,7 +96,7 @@ const HH=(()=>{
   const title=document.createElement('summary');title.textContent='HH hooks ('+list().length+')';panel.appendChild(title);
   const pre=document.createElement('pre');pre.textContent=JSON.stringify(list(),null,2);panel.appendChild(pre);document.body.appendChild(panel);
  });
- return {on,run,gate,filter,list,host};
+ return {on,run,gate,filter,list,host,bodyJob:null,bodyKeep:[]};   /* bodyKeep: [read, put back] for whatever a module holds between two of its entries while a body is built */
 })();
 /* Diagnostics are available only on explicit QA or character-lab pages. */
 const QA102=(()=>{try{return /[?&](qa|charlab)\b/.test(location.search)}catch(_){return false}})();

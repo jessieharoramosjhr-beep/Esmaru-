@@ -38,8 +38,8 @@
 | [docs/FOLLOWING-HER.md](../../FOLLOWING-HER.md) | 3445 |
 | [docs/GOING-HOME.md](../../GOING-HOME.md) | 15051 |
 | [docs/HAIR-AND-LOSS.md](../../HAIR-AND-LOSS.md) | 7774 |
-| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 214065 |
-| [docs/HANDS.md](../../HANDS.md) | 11719 |
+| [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 215175 |
+| [docs/HANDS.md](../../HANDS.md) | 12498 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 11303 |
 | [docs/ISLAND-1495.md](../../ISLAND-1495.md) | 34247 |
@@ -53,7 +53,7 @@
 | [docs/LAST-LINE-SONG.md](../../LAST-LINE-SONG.md) | 13055 |
 | [docs/LEADS-LOOK.md](../../LEADS-LOOK.md) | 11712 |
 | [docs/LIGHT-IN-SHADE.md](../../LIGHT-IN-SHADE.md) | 7821 |
-| [docs/LIGHT.md](../../LIGHT.md) | 11074 |
+| [docs/LIGHT.md](../../LIGHT.md) | 14331 |
 | [docs/LISUNA-BODY-MEMORY.md](../../LISUNA-BODY-MEMORY.md) | 11046 |
 | [docs/LISUNA-BODY.md](../../LISUNA-BODY.md) | 6518 |
 | [docs/LISUNA-DAYS.md](../../LISUNA-DAYS.md) | 36048 |
@@ -78,8 +78,8 @@
 | [docs/PALE-FACES.md](../../PALE-FACES.md) | 6307 |
 | [docs/PALE-FEEDING.md](../../PALE-FEEDING.md) | 7788 |
 | [docs/PALE-PERFORMANCE.md](../../PALE-PERFORMANCE.md) | 10066 |
-| [docs/PERFORMANCE-MISTAKES.md](../../PERFORMANCE-MISTAKES.md) | 12003 |
-| [docs/PERFORMANCE.md](../../PERFORMANCE.md) | 30706 |
+| [docs/PERFORMANCE-MISTAKES.md](../../PERFORMANCE-MISTAKES.md) | 15919 |
+| [docs/PERFORMANCE.md](../../PERFORMANCE.md) | 38696 |
 | [docs/PLACE-SOUND.md](../../PLACE-SOUND.md) | 4631 |
 | [docs/PLANTS.md](../../PLANTS.md) | 51879 |
 | [docs/RIVER-BATHING.md](../../RIVER-BATHING.md) | 5051 |
@@ -106,4 +106,4 @@
 | [docs/WOUNDS.md](../../WOUNDS.md) | 15330 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 71171 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 71548 |
