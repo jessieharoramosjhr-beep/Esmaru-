@@ -85,10 +85,14 @@ HH.bodySteps16 = (() => {
     for (let i = 0; i < back.length; i++) if (same(back[i], dn, ok, l)) { if (list === front) { const w = back.splice(i, 1)[0]; w.asked = now(); w.d = far(seen); front.push(w); } return; }
     if (list.length < 16) list.push({ dn, v: dn._v, age, ok, eff: eff || null, l, e: e || null, measures: !!(q && q.measures), front: false, J: null, asked: now(), d: far(seen) });
   }
+  /* Somebody with a whole body of their own (Lisuna, Mateo in his tailored clothes) is never in the list, however often one is made for them. On a phone Lisuna's was made and thrown away again all through her
+     birthday supper, 53 times in 50 seconds: two fifths of everything the processor did there, and most of its long pictures (29 Dec 2026). So whoever is still not in the list once their body was handed over has one of their own, and is not asked for again */
+  const OWN = []; let ownAt = 0;
+  const own = api.own = (dn, ok, l) => { if (dn.castId === 'orig.lisuna' && LISUNA_BODY.ready) return true; for (let i = 0; i < OWN.length; i++) { const w = OWN[i]; if (w.uid === dn.uid && w.v === dn._v && w.ok === ok && w.l === l) return true; } return false; };
   /* asked while somebody is drawn. 0: nothing is missing, or it has to be made now. More: how finely they are drawn until the wanted body is ready. -1: not in this picture; their turn comes in a few.
      how: 'measures' and 'body' come from 055zzzzzzx, which knows whether a model covers them in this very picture. Whoever turns out to be seen after all and has no body at all gets the plain one at once: better than a hole */
   api.instead = (dn, age, ok, eff, l, must, how) => {
-    if (handing || idle() || played(dn)) return 0; const m = how !== 'body' && model(dn, age) && (!!how || far(seen) < range(l)); if (m && phone() && l > .9) l = .9;
+    if (handing || idle() || played(dn)) return 0; const m = how !== 'body' && model(dn, age) && (!!how || far(seen) < range(l)); if (m && phone() && l > .9) l = .9; if (own(dn, ok, l)) return 0;
     if (has(l, dn, age, ok, eff) || m && !how && measured(dn, age, ok, eff)) return 0; let o = other(l, dn, age, ok, eff); if (o >= l && o < l * 1.7 || o > l * .8 && fine(o) === fine(l)) return o;   /* as good as the one asked for: on computers the sharpness goes up and down by a step, and nobody has to be made anew for that */
     if (!o && how === 'body') { if (far(seen) > 20 && measured(dn, age, ok, eff)) { ask(front, dn, age, ok, eff, l, null, null); return -1; } if (l > PLAIN) o = PLAIN; }   /* farther than twenty metres off nobody misses them for a few pictures */ if (!o && must) return 0; ask(front, dn, age, ok, eff, l, null, m ? { measures: true } : null); return o || -1;
   };
@@ -104,13 +108,13 @@ HH.bodySteps16 = (() => {
   { let casting = false; const a0 = c117DrawActors; c117DrawActors = function () { const was = casting; casting = true; try { return a0.apply(this, arguments); } finally { casting = was; } };
     const mesh0 = meshFor; meshFor = function (dn, age, ok, eff) { if (!casting || phone() || !dn) return mesh0.apply(this, arguments); const o = api.instead(dn, age, ok, eff, HU.res || 1, true); if (!(o > 0)) return mesh0.apply(this, arguments); const was = HU.res; HU.res = o; try { return mesh0.apply(this, arguments); } finally { HU.res = was; } }; }
   /* what a scene is going to need soon (055zzzo ahead). true: it is taken care of here */
-  api.free = () => !idle(); api.room = () => back.length < 4; api.take = q => { if (idle() || !q.dna || played(q.dna)) return false; const ok = q.ok || 'everyday', l = q.detail || (phone() || q.measures ? .9 : 1.3); if (!has(l, q.dna, q.age, ok, q.eff) && !measured(q.dna, q.age, ok, q.eff)) ask(back, q.dna, q.age, ok, q.eff, l, null, q); return true; };
+  api.free = () => !idle(); api.room = () => back.length < 4; api.take = q => { if (idle() || !q.dna || played(q.dna)) return false; const ok = q.ok || 'everyday', l = q.detail || (phone() || q.measures ? .9 : 1.3); if (!own(q.dna, ok, l) && !has(l, q.dna, q.age, ok, q.eff) && !measured(q.dna, q.age, ok, q.eff)) ask(back, q.dna, q.age, ok, q.eff, l, null, q); return true; };
   /* the nearest of the people round you who have none yet, seen or not: once in half a second */
   function look(t) {
     const R = phone() ? 46 : Math.min(60, HU.lod), rc = range(HU.res || 1); let b = null, bd = R;
     for (let i = 0; i < ents.length; i++) { const e = ents[i]; if (!e || e.dead || e.hidden || !(e.v || e.type === 'cannibal')) continue; const d = far(e); if (d >= bd || rest.get(e) > t) continue;
       const c = !e.v, dn = c ? cannibalDNA(e) : dnaOf(e), ok = c ? 'everyday' : outfitKeyFor(e), age = c ? 30 : e.v.age ?? 30, eff = ok === 'work' ? workOutfit(dn, e) : null, m = !c && model(dn, age); let need = 0;
-      if (!played(dn)) { const mm = m && d < rc + 8 && !measured(dn, age, ok, eff), pl = (!m || d > 7) && !other(PLAIN, dn, age, ok, eff); need = pl && (!mm || d > rc) ? 1 : mm ? 2 : 0; }   /* from seven metres on the plain one is there as well: how far the model reaches changes with the sharpness, for everybody at once */
+      if (!played(dn)) { const mm = m && d < rc + 8 && !measured(dn, age, ok, eff) && !own(dn, ok, phone() ? .9 : PLAIN), pl = (!m || d > 7) && !other(PLAIN, dn, age, ok, eff) && !own(dn, ok, PLAIN); need = pl && (!mm || d > rc) ? 1 : mm ? 2 : 0; }   /* from seven metres on the plain one is there as well: how far the model reaches changes with the sharpness, for everybody at once */
       if (m && !need && !fit && d < rc + 8 && PEOPLE16.fitHands) { const f = PEOPLEHAIR16.fileOf(dn, age), D = HH.unseen16 && HH.unseen16.D ? HH.unseen16.D(dn, age, ok, eff) : null; if (f && D && PEOPLE16.fitHands(f, D, 0)) fit = { f, D }; }
       if (!need) { rest.set(e, t + 1000); continue; } b = { e, dn, age, ok, eff, need }; bd = d; }
     if (rest.size > 300) rest.clear(); if (!b) return; rest.set(b.e, t + 400); ask(back, b.dn, b.age, b.ok, b.eff, b.need > 1 && phone() ? .9 : PLAIN, b.e, b.need > 1 ? { measures: true } : null);
@@ -118,7 +122,7 @@ HH.bodySteps16 = (() => {
   function hand(w) {   /* into the list, by the way every body goes */
     const J = w.J && w.J.made ? w.J : null, ab = gl.getParameter(gl.ARRAY_BUFFER_BINDING), was = HU.res, o = HU.singleActorDetail; if (J) { J.js = JSON.stringify(J.src.out[J.ok]); READY.push(J); } HU.res = w.l; if (phone()) HU.singleActorDetail = w.l; handing = true;   /* now the wanted one itself: with a plainer one there, 055zzzzzzx would ask again and take that, and the new one would be lost */
     try { if (w.measures && HH.unseen16) HH.unseen16.measure(w.dn, w.age, w.ok, w.eff); else meshFor(w.dn, w.age, w.ok, w.eff); } finally { handing = false; HU.res = was; HU.singleActorDetail = o; if (READY.length) { READY.length = 0; api.lost++; api.lostWho = [w.dn.uid, w.l, w.ok, w.measures, measured(w.dn, w.age, w.ok, w.eff), has(w.l, w.dn, w.age, w.ok, w.eff)]; } gl.bindBuffer(gl.ARRAY_BUFFER, ab); }
-    if (J) api.jobs++; else api.taken++;
+    if (J) api.jobs++; else api.taken++; if (!(w.measures ? measured(w.dn, w.age, w.ok, w.eff) : has(w.l, w.dn, w.age, w.ok, w.eff))) { OWN[ownAt] = { uid: w.dn.uid, v: w.dn._v, ok: w.ok, l: w.l }; ownAt = (ownAt + 1) % 60; }
   }
   const there = w => w.measures && has(w.l, w.dn, w.age, w.ok, w.eff);   /* only the measures are wanted, and a body to take them from is there: nothing has to be made (two of eleven were made for nothing, 28 Dec) */
   HH.on('render:before', function () {
@@ -130,6 +134,6 @@ HH.bodySteps16 = (() => {
     try { if (!w.J) { if (w.measures ? measured(w.dn, w.age, w.ok, w.eff) : has(w.l, w.dn, w.age, w.ok, w.eff)) { one = null; return; } if (there(w)) { one = null; hand(w); return; } w.J = job(w.dn, w.age, w.ok, w.eff, w.l); }
       if (w.J.made) { one = null; if (there(w)) w.J = null; if (w.measures ? !measured(w.dn, w.age, w.ok, w.eff) : !has(w.l, w.dn, w.age, w.ok, w.eff)) hand(w); else api.dropped++; /* somebody needed it at once in the meantime */ } else w.J.step(t + api.ms * (w.front ? 1 + Math.min(3, front.length) : 1)); } catch (x) { api.err = String(x && x.stack || x).slice(0, 300); one = null; }
   }, { id: 'render@bodysteps16', owner: 'claudeA', order: 9, stage: 'render#light116' });
-  api.state = () => ({ on: api.on, jobs: api.jobs, taken: api.taken, slices: api.slices, fits: api.fits, worst: +api.worst.toFixed(1), worstAt: api.worstAt, dropped: api.dropped, lost: api.lost, lostWho: api.lostWho, front: front.length, back: back.length, now: one && [one.dn.uid, one.l, one.J && one.J.n], err: api.err });
+  api.state = () => ({ on: api.on, jobs: api.jobs, taken: api.taken, slices: api.slices, fits: api.fits, worst: +api.worst.toFixed(1), worstAt: api.worstAt, dropped: api.dropped, lost: api.lost, lostWho: api.lostWho, own: OWN.map(w => [w.uid, w.ok, w.l]), front: front.length, back: back.length, now: one && [one.dn.uid, one.l, one.J && one.J.n], err: api.err });
   return api;
 })();

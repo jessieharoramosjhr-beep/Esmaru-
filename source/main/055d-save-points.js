@@ -28,6 +28,16 @@
       keeping a black square, so the caller keeps the last good picture */
    const px=g.getImageData(0,0,w,h).data;let lit=0;for(let i=0;i<px.length;i+=64)if(px[i]+px[i+1]+px[i+2]>9)lit++;if(lit<3)return null;
    return c.toDataURL('image/jpeg',.72);}catch(_){return null;}}
+ /* the same for the autosave that comes by itself in play: no picture is drawn for it. The next one that is drawn anyway is copied, looked at a few pictures later, when the graphics chip is through with it, and turned into
+    a JPEG beside the game. Drawing one more and reading it back at once made the longest stop at the end of the birthday supper: 40 to 50 ms on top of the save (29 Dec 2026, docs/PERFORMANCE-MISTAKES.md) */
+ let later=null;
+ function shotLater(n){const a=autos()[n];if(a)later={n,t:a.t,c:null,wait:8};}
+ function shotStep(){const q=later;if(!q)return;if(!q.c&&(paused||inMenu||!running)){later=null;return;}   /* never under a menu */
+  if(!q.c){const w=320,h=Math.max(1,Math.round(320*cv.height/Math.max(1,cv.width))),c=document.createElement('canvas');c.width=w;c.height=h;q.g=c.getContext('2d');q.g.drawImage(cv,0,0,w,h);q.c=c;return;}
+  if(--q.wait>0)return;later=null;const px=q.g.getImageData(0,0,q.c.width,q.c.height).data;let lit=0;for(let i=0;i<px.length;i+=64)if(px[i]+px[i+1]+px[i+2]>9)lit++;if(lit<3)return;
+  q.c.toBlob(b=>{if(!b)return;const r=new FileReader();r.onload=()=>{try{const a=autos(),m=a[q.n];if(!m||m.t!==q.t)return;   /* another autosave, or none, since */
+   localStorage.setItem(shotKey(q.n,'auto'),r.result);m.shot=true;localStorage.setItem(AUTO_KEY,JSON.stringify(a));}catch(_){}};r.readAsDataURL(b);},'image/jpeg',.72);}
+ HH.on('render:after',function(){if(later)try{shotStep()}catch(_){later=null}},{id:'savepoints/autosave-picture',owner:'claudeA',order:900010});
  /* 15 save points in total, across every world. When all 15 are used, saving asks you to overwrite one with this
     moment, or delete one to make room (or not keep a save point this time). Nothing is ever deleted by itself. */
  /* a save point is named after the story chapter you are in, or the mode when there is no story */
@@ -45,8 +55,8 @@
    const t=beaLabel105('chapter.'+campaignStage70());return'First Light'+(t&&!/^chapter\./.test(t)?' · '+t:'');}}catch(_){}
   return md;}
  const total=()=>Object.values(all()).reduce((n,L)=>n+(L?L.length:0),0);
- function capture(kind){if(!running||demo94IsSandbox())return null;const n=curSlot,data=localStorage.getItem(slotKey(n));if(!data)return null;const m=metaAll()[n]||{};
-  return{n,data,img:shot(),meta:{kind,title:chapterName(),day:dayCount,clock:clockText(),mode,name:m.name||'World '+n,pop:villagers().length}};}
+ function capture(kind,plain){if(!running||demo94IsSandbox())return null;const n=curSlot,data=localStorage.getItem(slotKey(n));if(!data)return null;const m=metaAll()[n]||{};
+  return{n,data,img:plain?null:shot(),meta:{kind,title:chapterName(),day:dayCount,clock:clockText(),mode,name:m.name||'World '+n,pop:villagers().length}};}
  function capStored(n,kind){const data=localStorage.getItem(slotKey(n));if(!data)return null;const m=metaAll()[n]||{};return{n,data,img:null,meta:{kind,title:m.title||(m.mode?modeName(m.mode):''),day:m.day||1,clock:'',mode:m.mode,name:m.name||'World '+n,pop:m.pop||0}};}
  function remove(n,id){try{localStorage.removeItem(ptKey(n,id));localStorage.removeItem(shotKey(n,id));}catch(_){}const a=all();a[n]=(a[n]||[]).filter(p=>p.id!==id);if(!a[n].length)delete a[n];setAll(a);}
  function commit(c){const id=Date.now();try{localStorage.setItem(ptKey(c.n,id),c.data);if(c.img)localStorage.setItem(shotKey(c.n,id),c.img);}catch(_){return null;}
@@ -56,7 +66,7 @@
  function autoWrite(c,why){if(!c)return false;try{localStorage.setItem(ptKey(c.n,'auto'),c.data);if(c.img)localStorage.setItem(shotKey(c.n,'auto'),c.img);else localStorage.removeItem(shotKey(c.n,'auto'));}catch(_){return false;}
   const a=autos();a[c.n]={t:Date.now(),...c.meta,kind:'auto',why:why||'',shot:!!c.img};try{localStorage.setItem(AUTO_KEY,JSON.stringify(a));}catch(_){return false;}lastAuto=Date.now();return true;}
  let lastAuto=Date.now();
- function autoSave(why){try{if(!running||demo94IsSandbox())return false;return autoWrite(capture('auto'),why);}catch(_){return false;}}
+ function autoSave(why){try{if(!running||demo94IsSandbox())return false;const soon=why==='timer',c=capture('auto',soon),r=autoWrite(c,why);if(r&&soon)shotLater(c.n);return r;}catch(_){return false;}}
  function allPoints(){const out=[];const a=all();for(const n of Object.keys(a))for(const p of a[n]||[])out.push({n:+n,...p});return out.sort((p,q)=>q.id-p.id);}
  function thumb(n,p,w){const img=p.shot?localStorage.getItem(shotKey(n,p.id)):null;return img?'<img src="'+img+'" alt="" style="width:'+w+'px;height:auto;border-radius:6px;flex:none">':'<div style="width:'+w+'px;height:'+Math.round(w*.56)+'px;border-radius:6px;background:rgba(0,0,0,.25);flex:none"></div>';}
  /* make room: done(true) once the new point is kept, done(false) if the player chose not to keep one */

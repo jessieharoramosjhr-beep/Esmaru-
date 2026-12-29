@@ -52,11 +52,15 @@
   { const a0 = c117DrawActors; c117DrawActors = function () { const was = casting; casting = on(); try { return a0.apply(this, arguments); } finally { casting = was; } }; }
   HH.on('drawHumanMesh:before', function (dn, age, ok, eff, x, y, z) { px = casting ? seenAs(dn, x, y, z) : 0; }, { id: 'drawHumanMesh@phonefaces16', owner: 'claudeB', order: 899996 });
   function inScene(dn, age, ok, eff) {
-    if (api.only) return api.only; const want = wants(px); if (has(want, dn, age, ok, eff)) return want;
+    if (api.only) return api.only; const want = wants(px); if (has(want, dn, age, ok, eff)) return want; if (HH.bodySteps16 && HH.bodySteps16.own(dn, ok, want)) return want;   /* nothing is made for them, so they don't take the one turn there is a picture */
     if (want < CLOSE && has(CLOSE, dn, age, ok, eff)) return CLOSE; if (want < MID && has(MID, dn, age, ok, eff)) return MID;
     if (HU.builds < 1) { HU.builds++; const o = HH.bodySteps16 ? HH.bodySteps16.instead(dn, age, ok, eff, want, true) : 0; if (o > 0) { HU.builds--; return o; } return want; }   /* with a plainer one there, the finer one is made a little in every picture (055zzzzzzzk) */
     return want > MID && has(MID, dn, age, ok, eff) ? MID : FAR;
   }
+  /* how finely somebody in a scene is going to be drawn, for whoever asks before this module does (055zzzzzzx). It took the 1.3 every scene begins with, for all of them, however small they stood in the picture: 8 MB each, made,
+     never drawn, let go after two and a half seconds and asked for again, one after the other all through Ralena's memory of the raid (29 Dec 2026, docs/PERFORMANCE-MISTAKES.md) */
+  api.wanted = (dn, age, ok, eff, l) => { if (!on() || !casting || !(px > 0) || l !== CLOSE || HU.singleActorDetail > 0) return l; if (api.only) return api.only;
+    const want = wants(px); return has(want, dn, age, ok, eff) ? want : want < CLOSE && has(CLOSE, dn, age, ok, eff) ? CLOSE : want < MID && has(MID, dn, age, ok, eff) ? MID : want; };
   const mesh0 = meshFor;
   meshFor = function (dn, age, ok, eff) {
     if (!on() || HU.singleActorDetail > 0) return mesh0.apply(this, arguments);

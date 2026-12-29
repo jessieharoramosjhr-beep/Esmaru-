@@ -28,9 +28,13 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
 
     /* 1. the timed autosave: five rounds of "a few minutes later" through the game's own quiet save */
     await page.evaluate(() => { const real = Date.now.bind(Date); let off = 0; window.__skip = s => { off += s * 1000; }; Date.now = () => real() + off; });
-    const stamps = [];
+    const stamps = []; let extra = 0;
     for (let k = 0; k < 5; k++) { await settle(); await page.evaluate(() => window.__skip(200)); await page.waitForTimeout(400);
-      await G('saveGame(false)'); const s = await state(); stamps.push(s.auto && s.auto.t); }
+      await G('window.__drawn16=0,window.__r16||(window.__r16=render,render=function(){window.__drawn16++;return window.__r16.apply(this,arguments)}),0');
+      const drawn = await G('(saveGame(false),window.__drawn16)'); if (drawn) extra++; const s = await state(); stamps.push(s.auto && s.auto.t); }
+    check(!extra, 'the autosave draws no picture of its own while you play (' + extra + ' of 5 did)');
+    /* its picture is copied from the next one drawn, and kept a moment later */
+    for (let i = 0; i < 40 && !(await state()).auto?.shot; i++) await page.waitForTimeout(250);
     const s1 = await state();
     check(!!s1.auto && s1.auto.why === 'timer', 'a few minutes of play write the world\'s autosave');
     check(new Set(stamps).size === 5 && s1.autos === 1, 'five autosaves overwrite one entry (' + s1.autos + ' autosave entries, ' + new Set(stamps).size + ' distinct times)');

@@ -138,3 +138,14 @@ So all of it stays as it was but cloth. **Decision:** in a scene cloth goes by s
   phone's settings at most 1.6 (Lisuna at 3 m, lowest sharpness). It asks for fewer triangles over the walk, no longer from 8 m on: at the lowest sharpness distance alone had taken everything by then.
 - Merged with main's 1.14.53 (legs on slopes, breath on hills); no file of theirs touches these.
 - **75, next:** main's build before this one against this one, the supper (372 s) and Homeward (70 s, walking), iPhone 13 and Chromebook, alone on the machine, with `tools/perf/play.cjs`. Then mend the longest waits.
+
+### 2026-12-29 18:45 UTC · 75: the supper and Homeward, what was mended
+
+Played with `tools/perf/play.cjs` on 1.14.54, an iPhone 13 and a Chromebook. New: `MEMORY=1` holds Y at the supper, so a run begins with Ralena's memory and reaches the run after Aulinai in 128 seconds.
+
+- **Found:** at the supper `HH.bodySteps16` worked without a rest, 41 % of all time. A probe on it showed one body, Lisuna's old one, handed over and lost every half second. **Mended:** `own` in `055zzzzzzzk`; `055zzzo` no longer gives her the one turn a picture has either.
+- **Found:** in the memory Pale 2, Pale 3 and the brother-in-law were let go by the mesh budget of `051` and made again every three seconds. Not the budget's fault: `055zzzzzzx` asked for the 1.3 a scene begins with, `055zzzo` drew the .9. **Mended:** `HH.phoneFaces16.wanted`.
+- **Mended as well:** `findPath(…, pause)` (002), `waySteps` (055zzza), `meetingSteps16` and `ahead16` (055zzzb), the timer's autosave picture (055d, `shotLater`), the boat's landing place and the search for the memory's strand (055zzzl).
+- **iPhone, whole supper with the first of these:** 22 pictures over 40 ms instead of 213, half of them under 8.7 ms instead of 15.5. Homeward as an iPhone with all of them: longest 44 ms instead of 68, half under 5.6 instead of 7.7.
+- `tests/first-sight.cjs` ALL PASS (eight islands: the same place and way, no piece over 6.4 ms). **Not run yet:** `tests/made-once.cjs` (new), `autosave`, `start-and-save`, `bodies-in-steps`, `unseen-bodies`, `supper-skip`, `aulinai-ravine`, `flat-shore`, the four regressions.
+- Running: Homeward and the whole supper as a Chromebook, then the whole supper as an iPhone. **Next:** those tests, the shaders the book lacks (`tools/perf/shader-book.cjs --add`), the numbers into PERFORMANCE.md, release 1.14.55 to main.
