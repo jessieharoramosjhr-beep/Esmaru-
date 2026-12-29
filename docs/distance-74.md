@@ -58,3 +58,9 @@ Running supper view comparison. Latest output: 147s the dark lifts. Resume from 
 ### 2026-12-29 16:32 UTC · [starting revision 0068c12](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/0068c12)
 
 Running supper view comparison. Latest output: 147s the dark lifts. Resume from the current test using docs/distance-74.md, then run Homeward iPhone.
+
+The full comparison reached the supper but exceeded 1,200 seconds on SwiftShader before it could return any images. The next run writes one image and result at a time. Timeout extended for software rendering, no changes to visual or triangle thresholds. Complete the queue one browser at a time, then rerun tests/by-size.cjs.
+
+### 2026-12-29 16:34 UTC · [starting revision 9ce483f](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/9ce483f)
+
+Supper comparison exceeded 20 minutes in software. Save each pair during the retry with a longer timeout. Homeward iPhone running, Chromebook next. Continue with both supper profiles, clothing checks and the paired rerun. No device claims.
