@@ -29,7 +29,17 @@ class Scene:
         p, n = w @ s.X[q], unit(w @ s.N[q]); a, b = s.X[q[1]] - s.X[q[0]], s.X[q[2]] - s.X[q[0]]; ua, ub = s.z['U'][q[1]] - s.z['U'][q[0]], s.z['U'][q[2]] - s.z['U'][q[0]]; k = np.linalg.solve(np.stack([ua, ub], 1), np.array([0., 1.])); up = a * k[0] + b * k[1]; up = unit(up - n * (up @ n)); return p, n, up, w @ s.W[q]
     def ons(s, piece, Q_, far=3.):
         """the same for many points at once"""
-        i = s.number(piece); T = s.z['T'][s.z['pc'][s.z['T'][:, 0]] == i]; t, w, d = cut.nearest(np.c_[np.atleast_2d(Q_), np.zeros(len(Q_))], np.c_[s.z['U'], np.zeros(len(s.X))], T, far); q = T[t]; f = lambda a: np.einsum('ij,ijk->ik', w, a[q]); return f(s.X), unit(f(s.N)), f(s.W)
+        i = s.number(piece); T = s.z['T'][s.z['pc'][s.z['T'][:, 0]] == i]; t, w, d = cut.nearest(np.c_[np.atleast_2d(Q_), np.zeros(len(Q_))], np.c_[s.z['U'], np.zeros(len(s.X))], T, max(far, getattr(s.st, 'free', 0))); q = T[t]; f = lambda a: np.einsum('ij,ijk->ik', w, a[q]); P, N = f(s.X), unit(f(s.N))
+        if getattr(s.st, 'free', 0): P, N = s.past(np.atleast_2d(Q_), q, f(s.z['U']), P, N)
+        return P, N, f(s.W)
+    def past(s, Q_, q, U, P, N):
+        """what is sewn on a piece and reaches past its edge (patch, over=): from there it hangs, off his skin"""
+        D = Q_ - U; l = np.linalg.norm(D, axis=1); go = l > .25
+        if not go.any(): return P, N
+        X, V = s.X[q[go]], s.z['U'][q[go]]; k = np.linalg.solve(np.stack([V[:, 1] - V[:, 0], V[:, 2] - V[:, 0]], 2), D[go][:, :, None])[:, :, 0]; way = unit((X[:, 1] - X[:, 0]) * k[:, :1] + (X[:, 2] - X[:, 0]) * k[:, 1:]); l = l[go][:, None] * .01; p = P[go] + way * np.minimum(l, .012) + unit(way * .45 + np.array([0, -.55, 0])) * np.maximum(l - .012, 0); n = N[go]
+        tr = cKDTree(s.P)
+        for _ in range(4): i = tr.query(p)[1]; p = p + s.bn[i] * np.clip(.011 - ((p - s.P[i]) * s.bn[i]).sum(1), 0, .02)[:, None]
+        P, N = P.copy(), N.copy(); P[go] = p; N[go] = unit(n + s.bn[i]); return P, N
     def cloth_at(s, o, d, far=.4, layers=None):
         """first hit of a ray with the cloth or the body: place, outward, weights"""
         T = s.z['T']; T = T if layers is None else T[np.isin(s.z['layer'][T[:, 0]], layers)]; n0 = len(s.X); P = np.concatenate([s.X, s.P]); A = np.concatenate([T, s.B.T + n0]); W = np.concatenate([s.W, s.B.w]); N = np.concatenate([s.N, s.bn]); t, w, l = cut.rays(np.atleast_2d(o), np.atleast_2d(d), P, A, far); q = A[t]; f = lambda a: np.einsum('ij,ijk->ik', w, a[q]); return f(P), unit(f(N)), f(W), t >= 0
@@ -316,15 +326,24 @@ def underhem(st, B, z, X, W, mats, parts, gores, cloth, part, drop=9., up=6., st
     low = X[:, 1] < X[:, 1].min() + .35; return shape(P, T, U.reshape(-1, 2) * .01, Wa.reshape(len(P), -1), s.mat(cloth), s.part(part), wear=.6, sway=st.swayed[np.where(low)[0][cKDTree(X[low]).query(P)[1]]] if getattr(st, 'swayed', None) is not None else 0.)
 
 
-def patch(st, B, z, X, W, mats, parts, piece, at, size, cloth, part, thread, turn=0., n=19, high=3.4, seed=3, stitch=(.45, .45, .45), inset=.93, whip=False):
-    """a piece of other cloth sewn over a worn place: at (x, y) and size (wide, high) cm in the pattern of the piece, its corners cut a little round, its edge turned under and stitched down"""
-    s = Scene(st, B, z, X, W, mats, parts); g = np.random.default_rng(seed); a = np.linspace(-1, 1, n); u, v = np.meshgrid(a, a, indexing='ij'); k = 1 - .10 * (np.abs(u) * np.abs(v)) ** 3; wob = lambda t, f: .035 * np.sin(3.1 * t + f); x, y = (u * k + wob(v, 1) * u) * size[0] / 2, (v * k + wob(u, 2) * v) * size[1] / 2; c, d = np.cos(np.radians(turn)), np.sin(np.radians(turn)); Q_ = np.stack([at[0] + x * c - y * d, at[1] + x * d + y * c], -1)
+def patch(st, B, z, X, W, mats, parts, piece, at, size, cloth, part, thread, turn=0., n=19, high=3.4, seed=3, stitch=(.45, .45, .45), inset=.93, whip=False, level=0, over=0):
+    """a piece of other cloth sewn over a worn place: at (x, y) and size (wide, high) cm in the pattern of the piece, its corners cut a little round, its edge turned under and stitched down. over: cm it may reach past the edge of its piece: that much hangs free. level: so many rounds it is drawn flat, so that it bridges the hollows of what it is sewn on (thick hide on soft)"""
+    st.free = over; s = Scene(st, B, z, X, W, mats, parts); g = np.random.default_rng(seed); a = np.linspace(-1, 1, n); u, v = np.meshgrid(a, a, indexing='ij'); k = 1 - .10 * (np.abs(u) * np.abs(v)) ** 3; wob = lambda t, f: .035 * np.sin(3.1 * t + f); x, y = (u * k + wob(v, 1) * u) * size[0] / 2, (v * k + wob(u, 2) * v) * size[1] / 2; c, d = np.cos(np.radians(turn)), np.sin(np.radians(turn)); Q_ = np.stack([at[0] + x * c - y * d, at[1] + x * d + y * c], -1)
     # reckoned a little nearer in the picture than it lies (`over`), or the cloth under it, whose net is coarser, comes up through it wherever it bends. The garment's own cloth is copied for it
     mended = st.__dict__.setdefault('mended', {})
     if any(q.cloth is cloth for q in st.pieces): cloth = mended.setdefault(id(cloth), copy.copy(cloth))
     cloth.over = 1
-    P, N, Wt = s.ons(piece, Q_.reshape(-1, 2)); rim = (np.maximum(np.abs(u), np.abs(v)) > .999).ravel(); N = unit(cut.normals(P, grid(n)) if (cut.normals(P, grid(n)) * N).sum() > 0 else -cut.normals(P, grid(n))); lift = high * 1e-3 * np.where(rim, .45, 1.); T = grid(n); T = T if (np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]) * N[T[:, 0]]).sum() > 0 else T[:, ::-1]
-    out = [shape(P + N * lift[:, None], T, Q_.reshape(-1, 2) * .01 @ np.array([[c, -d], [d, c]]), Wt, s.mat(cloth), s.part(part), wear=.35, sway=st.swayed[cKDTree(X).query(P)[1]] if swings(st) else 0.)]; i = np.r_[0:n]; ring = np.concatenate([Q_[i, 0], Q_[-1, i[1:]], Q_[i[::-1][1:], -1], Q_[0, i[::-1][1:]]]); ctr = np.array(at, float); return join(out[0], stitches(st, B, z, X, W, mats, parts, piece, [ctr + (ring - ctr) * inset], thread, part, long=stitch[0], gap=stitch[1], r=stitch[2], uneven=.35, seed=seed, over=high if whip else None))
+    P, N, Wt = s.ons(piece, Q_.reshape(-1, 2)); P = bridge(P, N, n, level) if level else P; rim = (np.maximum(np.abs(u), np.abs(v)) > .999).ravel(); N = unit(cut.normals(P, grid(n)) if (cut.normals(P, grid(n)) * N).sum() > 0 else -cut.normals(P, grid(n))); lift = high * 1e-3 * np.where(rim, .45, 1.); T = grid(n); T = T if (np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]) * N[T[:, 0]]).sum() > 0 else T[:, ::-1]
+    out = [shape(P + N * lift[:, None], T, Q_.reshape(-1, 2) * .01 @ np.array([[c, -d], [d, c]]), Wt, s.mat(cloth), s.part(part), wear=.35, sway=st.swayed[cKDTree(X).query(P)[1]] if swings(st) else 0.)]; i = np.r_[0:n]; ring = np.concatenate([Q_[i, 0], Q_[-1, i[1:]], Q_[i[::-1][1:], -1], Q_[0, i[::-1][1:]]]); ctr = np.array(at, float); sewn = join(out[0], stitches(st, B, z, X, W, mats, parts, piece, [ctr + (ring - ctr) * inset], thread, part, long=stitch[0], gap=stitch[1], r=stitch[2], uneven=.35, seed=seed, over=high if whip else None)); st.free = 0; return sewn
+
+
+def bridge(P, N, n, rounds):
+    """a square net of n x n points drawn flat over the hollows: only ever outward, its rim stays where it is sewn down"""
+    A = P.reshape(n, n, 3).copy(); P0 = A.copy(); N0 = N.reshape(n, n, 3)
+    for _ in range(rounds):
+        B_ = A.copy(); B_[1:-1, 1:-1] = (A[:-2, 1:-1] + A[2:, 1:-1] + A[1:-1, :-2] + A[1:-1, 2:]) / 4; B_[0, 1:-1] = (A[0, :-2] + A[0, 2:]) / 2; B_[-1, 1:-1] = (A[-1, :-2] + A[-1, 2:]) / 2; B_[1:-1, 0] = (A[:-2, 0] + A[2:, 0]) / 2; B_[1:-1, -1] = (A[:-2, -1] + A[2:, -1]) / 2
+        d = ((B_ - P0) * N0).sum(-1, keepdims=True); A = B_ + N0 * np.maximum(-d, 0)
+    return A.reshape(-1, 3)
 
 
 def grid(n): i, j = np.meshgrid(np.arange(n - 1), np.arange(n - 1), indexing='ij'); a, b = (i * n + j).ravel(), ((i + 1) * n + j).ravel(); return np.concatenate([np.stack([a, b, a + 1], 1), np.stack([b, b + 1, a + 1], 1)])

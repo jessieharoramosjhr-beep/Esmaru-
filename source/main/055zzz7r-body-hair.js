@@ -18,6 +18,8 @@
        [S: surface tension against stiffness, Bico and others 2004, Nature 432, 690], and hang the way the water runs.
    Research, and what is guessed: docs/research/BODY-ANATOMY.md, section D.
    Frame rules: nothing is made per frame; parts out of the picture, out of reach or under cloth are skipped; phones draw half.
+   Others than Mateo: write BODYHAIR in their cast file, run tools/hair/body.py <name>; the end of this file draws it. Two people's hairs are kept at once (slots): with a third one near, raise that number first, or two of
+   them are set anew in every picture.
    For the creator: BODYHAIR16.look(name, { much, long, thick, tones }) changes one person's hair at once (handoff in the creator notes).
    ===================================================================================================================== */
 const BODYHAIR16 = (() => {
@@ -184,5 +186,18 @@ ${fp ? '' : `  // the forearm that turns over: the same step out as his skin tak
   const HAZE = [.7, .8, .9];
   /* the creator: more or less, longer, thicker, another colour, for one person, at once */
   api.look = function (name, o) { const s = take(name); if (o) for (const k of ['much', 'long', 'thick']) if (o[k] != null) s[k] = cl(+o[k] || 0, 0, k === 'much' ? 1 : 2); if (o && o.tones) for (let i = 0; i < 9; i++) s.tones[i] = o.tones[i]; return s; };
+  /* everybody else with a model of their own (055zzz7b) whose file says `bodyhair`: Halen Reed first (Jessie's pictures of him, 29 Dec 2026). Drawn after his skin and his clothes, where the clothes (055zzz7k, `hide`) leave him bare.
+     The bytes of his skin, from which the hairs are set, are asked for the first time he is seen near and bare; the browser has them already. Nothing is made after that. */
+  if (typeof HH !== 'undefined' && typeof PEOPLE16 !== 'undefined' && typeof WEAR16 !== 'undefined') {
+    const men = new Map(), dress = new WeakMap(); let before = 0;
+    const man = E => { let m = men.get(E.name); if (m) return m; m = { name: E.name, n: 0, O: E.O, Ox: E.Ox, J: E.J, skin: null, part: null, hands: null }; men.set(E.name, m); const b = E.J.blocks.skin;
+      fetch('characters/people/' + E.name + '.bin').then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); }).then(a => { m.skin = a.slice(b[0], b[0] + b[1]); m.n = b[1] / 48; m.part = new Uint8Array(m.n); }).catch(x => { api.err = String(x); }); return m; };
+    HH.on('drawHumanMesh:after', function () { before = PEOPLE16.draws; }, { id: 'drawHumanMesh@bodyhair16-first', owner: 'claudeB', order: 900004 });
+    HH.on('drawHumanMesh:after', function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
+      if (PEOPLE16.draws === before || !api.on) return; const E = PEOPLE16.sets.get(PEOPLE16.last), w = WEAR16.now16, k = WEAR16.did16; if (!E || !E.J || !E.J.bodyhair || !w || !w.hide || !k || k.dn !== dn || k.dist > api.reach() + 1.3) return;
+      const m = man(E); if (!m.skin) return; m.O = E.O; m.Ox = E.Ox; m.J = E.J; let dr = dress.get(w); if (!dr) dress.set(w, dr = { hide: w.hide }); try { api.draw(m, dr, 0, L || NONE, k.dist, k.wet, k.sweat || 0, k.dirt, k.blood); } catch (q) { api.err = String(q && q.stack || q).slice(0, 400); api.on = false; }
+    }, { id: 'drawHumanMesh@bodyhair16', owner: 'claudeB', order: 900022 });
+  }
+  const NONE = {};
   if (typeof window !== 'undefined') window.BODYHAIR16 = api; return api;
 })();

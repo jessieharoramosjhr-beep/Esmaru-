@@ -10,9 +10,9 @@ import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from longcurls import *
 
-BURNT = dict(root=[.0036, .0023, .0017], tip=[.056, .0230, .0090], a=[.012, .012, .016])          # near black at the root, copper where sun and salt have had it longest
+BURNT = dict(root=[.0008, .0006, .0005], tip=[.036, .0152, .0072], sheen=[1.25, .88, .62], a=[.012, .012, .016])          # near black at the root, copper where sun and salt have had it longest
 # degrees from the middle, degrees behind the line, length, how far it leans away from the face, how wide it winds, how much hair one turn takes
-LOOSE = ((16, 9, .150, .55, .95, .80), (27, 14, .185, .42, 1.15, .95), (36, 7, .120, .50, .85, .70), (44, 17, .200, .34, 1.25, 1.), (53, 8, .135, .30, .95, .75), (61, 18, .175, .36, 1.20, .90), (69, 9, .110, .22, .85, .70), (77, 20, .165, .42, 1.10, .85), (84, 12, .120, .40, .95, .75), (-13, 12, .165, .60, 1.05, .85), (-24, 7, .125, .52, .85, .70), (-33, 16, .195, .40, 1.25, 1.), (-42, 8, .140, .42, .95, .80), (-51, 18, .180, .32, 1.15, .90), (-59, 7, .115, .26, .85, .70), (-67, 17, .185, .34, 1.20, .95), (-75, 10, .125, .30, .90, .75), (-83, 20, .160, .44, 1.10, .85))
+LOOSE = ((16, 9, .150, .55, .95, .80), (27, 14, .185, .42, 1.15, .95), (36, 7, .120, .50, .85, .70), (44, 17, .165, .26, 1.15, .95), (53, 8, .135, .30, .95, .75), (61, 18, .145, .24, 1.10, .85), (69, 9, .110, .22, .85, .70), (77, 20, .135, .26, 1.05, .80), (84, 12, .120, .40, .95, .75), (-13, 12, .165, .60, 1.05, .85), (-24, 7, .125, .52, .85, .70), (-33, 16, .165, .30, 1.15, .95), (-42, 8, .140, .42, .95, .80), (-51, 18, .180, .32, 1.15, .90), (-59, 7, .115, .26, .85, .70), (-67, 17, .150, .24, 1.10, .88), (-75, 10, .125, .30, .90, .75), (-83, 20, .135, .28, 1.05, .80))
 
 
 
@@ -28,8 +28,8 @@ def grow(P, look={}, long=1., tall=1., curl=1., full=1., low=119., cap=None, see
         g = direction(np.array([180 * DEG]), np.array([low * DEG]))[0]; back = lambda s, p, n, aa, th, v: g - n * (n @ g)[:, None]
         s = Long(P, part=.003, crooked=.004, tall=1.68 * tall, curl=.0118 * curl, back=.30, hang=.17, cap=cap, seed=seed, flow=back, stir=.7, onset=(.004, .040)); s.loft, s.lie_over = .80, 1.05; K, C, H, r = s.K, s.C, s.H, s.r
         A = H.on_scalp(direction(np.array([0.]), np.array([44 * DEG])))[0]; B = H.on_scalp(g[None])[0]; bump = lambda u: np.clip(1 + (.16 + .16 * S(.90, .50, u[:, 1])) * (s.n[6](u) + .5 * s.n[1](u)), .55, 1.5) * (np.where(s.over(C + u * .1 * K) > -.004, .30, 1.) if cap else 1.)
-        o = dict(part=(A, B), to=g, thick=np.array([[0, .0022], [.009, .0125], [.022, .0190], [.05, .0220], [.10, .0215], [.6, .0190]]) * [1, tall], turn=(-.02, -.01), press=bump); P.groom = o; n0 = unit(g + UP * .02); at = B + n0 * .0225 * K
-        ok = lambda q: (q @ g < .975) & ~((s.az(q) > 70) & (s.az(q) < 104) & (s.th(q) > 78)); s.mat = (.0006, .05); s.bed(200 if cap else 270, .0, 4.5); s.brow(60 if cap else 110)
+        o = dict(part=(A, B), to=g, thick=np.array([[0, .0022], [.009, .0150], [.022, .0208], [.05, .0226], [.10, .0215], [.6, .0190]]) * [1, tall], turn=(-.02, -.01), press=bump); P.groom = o; n0 = unit(g + UP * .02); at = B + n0 * .0225 * K
+        ok = lambda q: (q @ g < .975) & ~((s.az(q) > 70) & (s.az(q) < 104) & (s.th(q) > 78)); s.mat = (.0006, .05); s.bed(200 if cap else 185, .0, 4.5); s.brow(60 if cap else 110)
         for m in (P.M, P.far): m.along[:] = [a * .18 for a in m.along]          # what lies on the skin has seen no sun: dark to its end, or it shone through the rest in orange patches
         shown = lambda X: [i for i, x in enumerate(X) if s.on_ear(unit(x[:-9] - C)).mean() < .16]          # over the top of the ear, not across it
         say = lambda t: print('  ', t, P.M.k) if os.environ.get('SAY') else None
@@ -54,19 +54,19 @@ def grow(P, look={}, long=1., tall=1., curl=1., full=1., low=119., cap=None, see
         say('front')
         s.settle(.0026, .22, .66); s.settle(.0016, .11, .82)
         # behind the tie: a bush of open curls, none of them long
-        n = int(36 * full); u = np.random.default_rng(seed + 81); L = K * long * u.uniform(.070, .138, n); R = s.curl * u.uniform(.85, 1.45, n); turn = s.turn * .85 * (R / s.curl) ** .5; X = s.tail(at, n0, L, R, turn, seed + 82, fan=1.5, held=.0095); first = len(s.locks)
+        n = int(40 * full); u = np.random.default_rng(seed + 81); L = K * long * u.uniform(.080, .160, n); R = s.curl * u.uniform(.80, 1.35, n); turn = s.turn * .85 * (R / s.curl) ** .5; X = s.tail(at, unit(n0 + UP * .30), L, R, turn, seed + 82, fan=2.4, held=.0128); first = len(s.locks)
         for i in range(n): s.clump(i, n0, X[i], L[i] * .8, R[i], turn[i], .4 + .7 * u.random(), seed + 83, 1.3, 1.6, 1.1, .0060, layer=7, fine=.42, flat=float(u.uniform(.7, 1.)), own=1.4, neck=.55)
         say('tail')
-        s.thong(at, n0, .0125, turns=3.2, tab=(.0046, .056, .070))
+        s.thong(at, n0, .0125, turns=3.2, tab=(.0046, .056, .062))
         # what the hand missed and the wind took: the curls round the face and over the ears, short ones in the nape
         s.flow, own, s.loft, s.stir = None, len(s.locks), 1., 1.; s.fallen([(a, b, l * long * float(r.uniform(.92, 1.08)), e, c, t) for a, b, l, e, c, t in LOOSE], 91, .0036, slip=3.4, one=2.2, fine=.30, most=34); s.sideburn()
         az = r.uniform(120, 240, 30); q = direction(((az + 180) % 360 - 180) * DEG, (H.hairline(((az + 180) % 360 - 180) * DEG) / DEG - r.uniform(1., 9., 30)) * DEG); L = K * r.uniform(.035, .085, 30); X, _ = s.fall(q, L, r.uniform(.3, .9, 30), L * 0 + .0075 * K, L * 0 + s.turn * .7, seed + 93, own=.5, rise=.02)
         for i in range(30): s.clump(i, q[i], X[i], L[i], .0075 * K, s.turn * .7, .5, seed + 94, 0, 1.8, 1.3, .0038, far=0, layer=6)
         say('loose')
         # the brow: waves out of the line itself, up, over and to the side, that lie across the corners of the forehead
-        u = np.random.default_rng(seed + 97); T = [(sd * float(a + u.normal(0, 1.5)), float(u.uniform(2.5, 9)), float(u.uniform(.070, .125)) * long, float(u.uniform(.75, 1.25)), float(u.uniform(.70, 1.05)), float(u.uniform(.6, .85))) for sd in (1, -1) for a in (8, 15, 22, 29, 36, 43, 50, 57, 64)]; s.fallen(T, 98, .0042, slip=2.2, one=1.4, fine=.36, most=20)
+        u = np.random.default_rng(seed + 97); T = [(sd * float(a + u.normal(0, 1.5)), float(u.uniform(2.5, 9)), float(u.uniform(.070, .125)) * long, float(u.uniform(.75, 1.25)), float(u.uniform(.70, 1.05)), float(u.uniform(.6, .85))) for sd in (1, -1) for a in (8, 15, 22, 29, 36, 43, 50, 57, 64)]; s.fallen(T, 98, .0042, slip=2.2, one=1.4, fine=.36, most=30)
         # the sun has not had every hand of hair alike: most of it is dark to its end, one in five lights up (Jessie's sheet: a dark head with copper in it, not a copper head)
-        for m in (P.M, P.far): k = u.choice([.30, .48, .72, 1.], len(m.along), p=[.42, .28, .16, .14]); m.along[:] = [a * b for a, b in zip(m.along, k)]
+        for m in (P.M, P.far): k = u.choice([.03, .13, .50, 1.], len(m.along), p=[.46, .25, .15, .14]); m.along[:] = [a * b for a, b in zip(m.along, k)]
         # the haze round it
         s.flow = back; q = s.places(100, seed + 95, 3., 6.); X = s.drawn(q, o, at, n0, seed + 96, 1.32, .0120, lam=.045); s.wisps([x[:max(int(len(x) * r.uniform(.25, .8)), 8)] for x in X], (.0012, .0024), W_.FEW, (.0020, .0070), (.035, .06), 13, 9, 5000); s.young(150)
         say('haze')

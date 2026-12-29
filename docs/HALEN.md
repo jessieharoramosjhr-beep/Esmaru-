@@ -42,7 +42,7 @@ They show the look to aim for. They are never put in the game (Jessie, 29 Dec 20
 - **Plain:** a sleeveless knee-length tunic of goat hide with the short hair on, whip-stitched at neck, armholes, hem and side; a plaited belt with a knot and two ends; laced hide sandals.
   Made: `tools/wear/sets/halen-plain.py`. His skirt stands off his legs like thick hide does and does not cling to them (docs/CLOTHING.md, `S.cone`). He owns one tunic and sleeps in it.
 - **Night watch:** a cloak of long black goat hair over the left shoulder down to the calf, torn and stitched, with a red-ochre patch and a bone toggle; a broad stitched strap across the chest; a dark sash; a plaited rush belt; a coil of cord, a netting needle and a piece of net at the right hip; a pouch at the left; a dark hide wrap with a stitched ochre band and bone bars over a torn, mended under-skirt; plaited wrist cuffs; laced sandals; a carved bone fish and a shell on a dark cord.
-  Made (1.14.50): `tools/wear/sets/halen-night.py`, everything on the picture, only that two splinters of bone hang where it has a shell. Only a scene puts it on him, by name (`dna.wear16 = 'halen-night'`); taken away again, he has his tunic. That he keeps the tunic for every day is a small default of ours: Jessie's to change.
+  Made (1.14.50): `tools/wear/sets/halen-night.py`, everything on the picture, only that two splinters of bone hang where it has a shell. Gone over once more in 1.14.51, colours measured on both pictures in the same places: hide, sash and skirt darker, the mane a thick collar that stands up, the red piece twice, seen from the front and from behind, with a seam across, a belt of twisted rope, folds in the skirt, real grain on bag and strap, and the long goat's hair drawn as hair. Only a scene puts it on him, by name (`dna.wear16 = 'halen-night'`); taken away again, he has his tunic. That he keeps the tunic for every day is a small default of ours: Jessie's to change.
 - No metal, wool, linen or cotton: hide, rush, palm, plant cord, sinew, bone, shell, red and yellow earth.
 
 ### How far he is (29 Dec 2026)
@@ -50,7 +50,10 @@ They show the look to aim for. They are never put in the game (Jessie, 29 Dec 20
 - **In the game's files since 1.14.49 (tunic) and 1.14.50 (night-watch clothes), and nowhere in the story.** Nobody meets him until Jessie gives him his place. Anyone whose `castId` is `orig.halen-reed` is drawn as him.
 - **What he starts from:** the head and body every person made here starts from, a free one in the public domain (MakeHuman, CC0, `tools/leads/base`), then reshaped, fitted to Jessie's pictures, sculpted and painted. His build stands on the bones and muscles worked out for Mateo.
 - **Measured against the pictures:** outline of the body with the arms out .8 mm off on average, front .9 mm, back 3 mm. Dressed: chest .267 of his height across (picture .272), hem .224 (.237).
-- **Not done:** hair on shins and forearms (the pictures have it), shoulders as finely worked out as Mateo's for arms above the head, his beard, hair, brows and marks as parts in the character customization. His sheet says 171 cm; the model is about 173.
+- **Hair on his body (1.14.51):** 30,000 hairs, each drawn as itself: forearms, shins and calves as on the pictures, brown with sun in it, fewer on the thighs, armpits and a little under the navel; his chest is bare, as on the pictures. `BODYHAIR` in his cast file, grown with `tools/hair/body.py halen-reed`.
+- **Hair, eyes and lips once more (1.14.51),** measured on Jessie's portraits: the hair is 1.9 times as wide as his face (on the picture 1.86; it was 1.5), with a bigger knot and round, open curls; nearly black, with copper in about one lock of seven. The whites of his eyes are warm and lie in shade (on the picture 160/130/115; they stood out white). His lips are dull and dry with fine creases: their colour had been right, only the wet shine was wrong. From his eyes to where his lips meet is 69.7 mm on the model and 70.3 on the face sheet; a picture taken from close by makes it look longer, so measure on the model, not on a close-up.
+- **Mouth and lids (1.14.51):** the lining of the mouth had stood .8 mm off his lips at the corners, and 71 points of the lids lay a little inside the eyeball, because the last steps of his face moved only the skin. `close()` and `clear()` in `cast/halen-reed.py` put both right; `tools/creator/check.py` (row 15) finds such things on anybody.
+- **Not done:** shoulders as finely worked out as Mateo's for arms above the head, his beard, hair, brows and marks as parts in the character customization. His sheet says 171 cm; the model is about 173.
 - The patches on his arms in the game's pictures are the game's own dirt. It washes off.
 
 ### Where he is made
@@ -61,6 +64,7 @@ They show the look to aim for. They are never put in the game (Jessie, 29 Dec 20
 | body: Mateo's bones and anatomy, his own build on top | `tools/people/mateo_body.py` |
 | hair, for anyone to wear | `tools/hair/styles/half-tied-curls.py` |
 | the plain tunic, belt and sandals | `tools/wear/sets/halen-plain.py` |
+| hair on arms and legs | `tools/hair/body.py`, `055zzz7r-body-hair.js` |
 | the night-watch clothes; net, bag, cord, shaggy hide | `tools/wear/sets/halen-night.py`, `tools/wear/gear.py` |
 | both outfits standing, walking, running, kneeling | `tests/skirt-over-legs.cjs`, pictures in `qa/skirt-over-legs/` |
 | him on the island: day, dusk, fire, beside his family | `tests/halen-look.cjs`, pictures in `qa/halen-look/` |

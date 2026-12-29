@@ -47,6 +47,21 @@ BONES = [
     ([(60, 24), (60, 38)], -.8, 13., 5)]                                         # the temple
 
 
+def close(P0, P, part):
+    """the lining of the mouth, and whatever else meets the skin at one line, goes along where only the skin was moved: it stood .8 mm off his lips at the corners (tools/creator/check.py found it, 29 Dec 2026)"""
+    from scipy.spatial import cKDTree
+    sk, no = np.flatnonzero(part == 0), np.flatnonzero(part == 3); d, k = cKDTree(P0[sk]).query(P0[no]); on = d < 2e-5
+    if not on.any(): return
+    rim = no[on]; by = P[sk[k[on]]] - P[rim]; d, k = cKDTree(P0[rim]).query(P0[no], k=6); w = 1 / (d + 1e-6) ** 2; P[no] += (by[k] * (w / w.sum(1, keepdims=True))[..., None]).sum(1) * np.exp(-(d[:, :1] / .005) ** 2)
+
+
+def clear(P0, eyes0, P, eyes):
+    """no point of a lid inside the ball it lies on that did not lie in it on the shared head"""
+    for a, b in zip(eyes0, eyes):
+        was = np.linalg.norm(P0 - a[:3], axis=1) - a[3]; v = P - b[:3]; d = np.linalg.norm(v, axis=1); m = (was > -5e-5) & (d < b[3] + 2e-5); P[m] = b[:3] + v[m] / d[m, None] * (b[3] + 2e-5)
+        if m.any(): print('lid points lifted out of the ball:', int(m.sum()))
+
+
 def face(P, I, eyes, part, say=False):
     """the last hand on the finished head (../sculpt.py); P and eyes are changed in place, in metres"""
     import sculpt as K, nose; S, g = K.S, K.g; P0, eyes0 = P.copy(), eyes.copy(); sk = part == 0; x, y, z = P.T; sg = np.sign(x); hd = P[:, 1] > eyes[0, 1] - .175
@@ -62,7 +77,9 @@ def face(P, I, eyes, part, say=False):
     # the fold of the upper lid runs down over the inner corner (three skulls in four of the fifty had the bone for it), and the lid itself hangs low and thick
     u, v, z = mm(); P[:, 1] -= (1.5 * g(u, 20.5, 3.4) * g(v, 1.6, 3.0) + .9 * S(22, 27, u) * S(47, 38, u) * g(v, 6.2, 2.6)) * (z > eyes[0, 2] * 1000 - 4) * sk / 1000; P[:, 2] += .7 * g(u, 19.5, 3.0) * g(v, .4, 3.4) * (z > eyes[0, 2] * 1000 - 2) * sk / 1000
     u, v, z = mm(); P[:, 2] += (1.5 * g(v, -78, 6.) + .8 * g(v, -63, 5.)) * (1 - S(12, 27, u)) * S(20, 34, z) * sk / 1000          # full lips
+    close(P0, P, part)
     import photofit; photofit.carry(P, eyes, 'halen-reed')          # and all of it onto his photos (below)
+    clear(P0, eyes0, P, eyes)
 
 
 # ---------- his photos (../photofit.py): what was read off docs/concepts/halen/face.jpg, in picture elements, so one head fits all three. Jessie, 29 Dec 2026: "he should look exactly like in the photos, compare from every angle"
@@ -121,6 +138,13 @@ def between(M, K, n=11):
     k = np.where((np.abs(Q[:, 0]) < 14) & (Q[:, 1] > 4) & (Q[:, 1] < 24) & (Q[:, 2] > 5) & a['sk'])[0]; D, i = cKDTree(np.concatenate(X)).query(Q[k, :2], distance_upper_bound=.4); ok = np.isfinite(D); w = np.exp(-(D[ok] / .085) ** 2) * np.concatenate(W)[i[ok]]; M.c[k[ok]] += w[:, None] * [-1.5, -1.5, -1.4]
 
 
+def dry_lips(M, K):
+    """ten years of wind, salt and sun, and nobody to keep them soft for: dull, with fine creases across the lower lip and pale dry edges between them. They shone as if wet (Jessie's face sheet: no gloss on them at all)"""
+    a = M.a; l = a['lip'].astype(float); low = l * (1 - a['upper'].astype(float)); n = K.noise3(a['P'] * [1, .35, 1], .0030, 341); M.R += .36 * l
+    for w, k, sd in ((.0017, .020, 342), (.0011, .012, 343)): c = (1 - np.abs(np.sin((a['x'] + .0016 * K.noise3(a['P'] * [1, .3, 1], .0036, sd)) * np.pi / w))) ** 6 * (.45 + .9 * n.clip(-.4, 1)); M.H -= k * c * (low + .5 * (l - low)); M.c -= (.13 * c * l)[:, None] * [1., 1.15, 1.1]
+    f = low * K.S(.10, .55, K.noise3(a['P'] * [1, 1.6, 1], .0016, 344)); M.c += (.10 * f)[:, None] * [.8, 1., 1.]; M.R += .06 * f
+
+
 def moles(M, K):
     a = M.a; P = a['P']; Q = a['at']; f = np.where(a['sk'])[0]
     for i, (at, r, dark) in enumerate(MOLES):
@@ -172,7 +196,7 @@ def marks(M, K):
     K.age_lines(M, .30, brow=.7, eyes=.55, mouth=.35, neck=.5); K.weather(M, 1.0, 14, .28); life(M, K); freckles(M, K); eyes_of(M, K)
     zone = beard_of(*Q.T) * (1 + .55 * K.noise3(a['P'], .0060, 90) * (np.abs(Q[:, 0]) > 20)).clip(.25, 1.2); only = lambda q: beards.beard(M, K, dict(grey=0.), SKIN['tone'], long=q[1], n=q[2], shade=q[3], col=(.0042, .0026, .0018), seed=q[4], zone=lambda *_: q[0].clip(0, 1), wild=q[5], bold=q[6])
     up = Q[:, 1] > np.interp(np.abs(Q[:, 0]), [0, 28, 40], [-70, -72.5, -77]); mid = np.exp(-(Q[:, 0] / 9.) ** 2) * (Q[:, 1] > -92) * (Q[:, 1] < -78); lip = zone * up * (np.abs(Q[:, 0]) < 44) * (Q[:, 2] > 6); [only(q) for q in ((lip * (1 + .45 * K.noise3(a['P'], .0032, 94) + .5 * K.noise3(a['P'], .0014, 95)).clip(.2, 1.2), .0080, 1750, .62, 27, .52, 1.6), (zone * mid, .0060, 330, .55, 28, .50, 1.5), ((zone * (1 - np.sign(lip)) * (1 - mid)).clip(0) ** 1.25, .0070, 15000, .80, 29, .42, 1.45))]
-    company.lips(M, K, SKIN, .14, .02, .06, ragged=.9, wet=.5, hairs=((.007, .0045, .0035), 170), seed=27); nose.dark(M, K, wide=.45); slit(M, K); between(M, K); moles(M, K)
+    company.lips(M, K, SKIN, .14, .02, .06, ragged=.9, wet=.12, hairs=((.007, .0045, .0035), 170), seed=27); dry_lips(M, K); nose.dark(M, K, wide=.45); slit(M, K); between(M, K); moles(M, K)
     L_ = np.array(SKIN['brow']['line'], float); u = np.abs(a['x']); lo, hi = (np.interp(u, L_[:, 0], L_[:, i]) for i in (1, 2)); over = K.S(lo - .0012, lo + .0010, a['y']) * K.S(hi + .0012, hi - .0010, a['y']) * K.S(L_[0, 0] - .001, L_[0, 0] + .003, u) * K.S(L_[-1, 0] + .001, L_[-1, 0] - .003, u) * (a['z'] > 0) * a['sk']; M.R += .28 * np.maximum(zone.clip(0, 1), over); M.c += (over * .38)[:, None] * [-.62, -.60, -.56]; crease(M, K)          # hair does not shine like skin: with the skin's gloss on it a dark beard looks grey in the sun
     K.scar(M, [(.0205, 1.5475), (.0262, 1.5510), (.0300, 1.5560)], wide=.55, pale=.22, deep=.10)          # an old one over the left brow: driftwood, in the dark
 
@@ -203,6 +227,8 @@ def build(P, W, O):
 
 
 # ---------- eyes, lashes and brows (../pack.py), hair (../../hair/styles) ----------
-LOOK = dict(sex='m', sharp=1, lash=(.85, .55, .85), iris=[[.0052, .0029, .0019], [.0165, .0076, .0037]], tones=[.0060, .0042, .0034, .0110, .0068, .0050])
+LOOK = dict(sex='m', sharp=1, lash=(.85, .55, .85), iris=[[.0052, .0029, .0019], [.0165, .0076, .0037]], white=[.225, .180, .145], tones=[.0060, .0042, .0034, .0110, .0068, .0050])
 BEARD = dict(at=beard_of, long=.0082, lip=1.0, hairs=1500)
-HAIR = dict(style='half-tied-curls', line='M', beard=BEARD, look=dict(cord=[.082, .036, .016]))          # the strip of hide he ties it with: tan, the colour of the thongs in his tunic
+# the hairs on his body (../../hair/body.py): his pictures show a bare chest, and forearms, shins and calves with hair on them that the sun has been at. Armpits and the few under the navel are a grown man's [G]
+BODYHAIR = dict(much=.95, long=1., thick=1., where=dict(chest=0., belly=.22, pit=.70, back=0., upper=.5, fore=1.0, thigh=.7, shin=1.05), tones=[[.0085, .0046, .0030], [.0120, .0062, .0036], [.0310, .0145, .0072]], seed=2712, most=30000)
+HAIR = dict(style='half-tied-curls', line='M', tall=1.38, curl=1.25, low=107., beard=BEARD, look=dict(cord=[.082, .036, .016]))          # the strip of hide he ties it with: tan, the colour of the thongs in his tunic

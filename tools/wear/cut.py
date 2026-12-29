@@ -20,6 +20,7 @@ KIND = dict(    # weight g/m2, thickness mm, bend 1e-5 N m, how hard it is to pu
     fulled=dict(weight=430, thick=1.8, bend=4.5, shear=140, mu=.45, weave=.12, rough=.92, sheen=.35), twill=dict(weight=300, thick=1.0, bend=2.2, shear=70, mu=.4, weave=.10, rough=.85, sheen=.2),
     linen=dict(weight=165, thick=.45, bend=1.3, shear=60, mu=.35, weave=.08, rough=.8, sheen=.1), fustian=dict(weight=320, thick=1.0, bend=3.2, shear=110, mu=.4, weave=.0801, rough=.86, sheen=.22),
     strip=dict(weight=255, thick=.8, bend=2.4, shear=75, mu=.42, weave=.13, rough=.84, sheen=.14), velvet=dict(weight=380, thick=1.7, bend=2.8, shear=90, mu=.45, weave=.10, rough=.75, sheen=.8), brocade=dict(weight=420, thick=1.1, bend=6.5, shear=160, mu=.35, weave=.16, rough=.6, sheen=.3),
+    fur=dict(weight=760, thick=2.6, bend=50., shear=420, mu=.5, weave=.17, rough=.80, sheen=.10),      # only for gear.shag: its blades are cut into single hairs by the game
     hide=dict(weight=760, thick=2.6, bend=50., shear=420, mu=.5, weave=.17, rough=.78, sheen=.55),      # goatskin worked soft, hair outside
     leather=dict(weight=900, thick=2.0, bend=30, shear=900, mu=.5, weave=.08, rough=.6, sheen=.05), felt=dict(weight=520, thick=2.6, bend=12, shear=260, mu=.45, weave=.12, rough=.95, sheen=.4),
     metal=dict(weight=5000, thick=1.5, bend=999, shear=9999, mu=.4, weave=.06, rough=.35, sheen=0), wood=dict(weight=5000, thick=4, bend=999, shear=9999, mu=.4, weave=.05, rough=.7, sheen=0),
@@ -550,6 +551,15 @@ def cone(N, X, of, front, back, top, full, keep=.22, waves=(5, .0035, .8), ease=
     g = np.clip((top - y[i]) / (top - full), 0, 1); g = (g * g * (3 - 2 * g))[:, None]; old = X[i]; new = np.c_[q[:, 0], high(y[i]), q[:, 1]]; out[i] = old * (1 - g) + (new * (1 - keep) + old * keep) * g; n = np.bincount(of); return np.stack([np.bincount(of, out[:, j]) / n for j in range(3)], 1)[of]          # the sides stay sewn
 
 
+def pleats(N, X, of, pieces, n=20, deep=.013, top=80., full=60., seed=4, flat=()):
+    """S.pleats = dict(pieces=(...), n=, deep=m, top=cm, full=cm): the folds of a skirt gathered at the belt. The solver, with thin soft skin on a net a centimetre wide, lets most of them fall flat again. n of them round him, none as wide or as
+    deep as the next, round on the outside and sharp in the hollows, only ever outward from where the cloth came to rest, deeper toward the hem. flat = [(piece, x, y, r cm)]: no fold there, something stiff is sewn on"""
+    k = {p.name: i for i, p in enumerate(N.set.pieces)}; go = np.isin(N.pc, [k[p] for p in pieces]) & (N.U[:, 1] < top); y = X[:, 1]; c = [np.polyfit(y[go], X[go][:, j], 1) * 0 + np.r_[0, (X[go][:, j].max() + X[go][:, j].min()) / 2] for j in (0, 2)]; g = np.random.default_rng(seed); s = g.uniform(0, 6.28, 4); d = np.stack([X[:, 0] - np.polyval(c[0], y), X[:, 2] - np.polyval(c[1], y)], 1); a = np.arctan2(d[:, 0], d[:, 1])
+    d /= np.linalg.norm(d, axis=1, keepdims=True); low = np.clip((top - N.U[:, 1]) / (top - full), 0, 1); low = low * low * (3 - 2 * low); ph = n * a + 1.3 * np.sin(2 * a + s[0]) + 1.1 * np.sin(3 * a + s[1]) + .8 * np.sin(5 * a + s[2]); one = np.interp(ph / (2 * np.pi), np.arange(-n, n + 1) * 1., np.r_[(q := g.uniform(.45, 1.15, n)), q, q[:1]]); h = deep * low * one * np.abs(np.cos(ph / 2)) ** .8 * go
+    for p, x_, y_, r_ in flat: w = np.where(N.pc[go] == k[p], 1 - np.clip((np.hypot(N.U[go, 0] - x_, N.U[go, 1] - y_) - r_) / 3.5, 0, 1), 0); e = np.zeros(len(h)); e[go] = w * w * (3 - 2 * w); h = h * (1 - e) + e * .55 * deep * low
+    out = X.copy(); out[:, 0] += d[:, 0] * h; out[:, 2] += d[:, 1] * h; m = np.bincount(of); return np.stack([np.bincount(of, out[:, j]) / m for j in range(3)], 1)[of]
+
+
 def finish(st, N, X, of):
     """what is put right by hand once the cloth has come to rest"""
     learn = getattr(st, 'learn', None)      # a long skirt (the sisters' gowns)
@@ -562,6 +572,7 @@ def finish(st, N, X, of):
     if getattr(st, 'roll', None): X = roll(N, X, of, *st.roll)
     if getattr(st, 'iron', None): X = iron(N, X, of, st.iron)
     if getattr(st, 'cone', None): X = cone(N, X, of, **st.cone)
+    if getattr(st, 'pleats', None): X = pleats(N, X, of, **st.pleats)
     return hug(N, X, of, *st.hug) if getattr(st, 'hug', None) else X
 
 
