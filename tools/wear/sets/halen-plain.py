@@ -8,6 +8,7 @@ import solids, numpy as np
 WHO = 'halen-reed'
 FINE, LEARN, NEAR, FAR = .85, False, 7600, 2600
 JSON = {'sweat': .2, 'salt': .35}
+OPEN = .70  # m: a skirt is open below; so far up his legs are drawn under it (pack.py, hidden)
 CLOSED, SKIN_TO = (.58, 1.22), .022
 FOR = ['work', 'feast', 'sleep', 'cold']          # he owns one: he works, sleeps and freezes in it. Without this the game undressed him at bedtime, to a cloth out of the old wardrobe
 

@@ -369,6 +369,12 @@ class Dresser:
                 c, a, d = b['ring']; q = r[:, [0, 2]] - c; ok &= np.hypot(*q.T) > np.interp(np.arctan2(q[:, 0], q[:, 1]), a, d, period=2 * np.pi) + b['taut'] * .01
             p[ok] = np.maximum(p[ok], b['press'])
         C('cl_press', sim.h, f8(p))
+    def come_to_rest(s, m, share=1., **o):
+        """S.settle = (frames, layer): a long cloak swings for seconds before it hangs still. Only the clothes from that layer on go on moving meanwhile; what is under them is put back every few frames, or three skirts
+        that rub on each other creep up over the hips in that time"""
+        if not getattr(s.set, 'settle', None): return
+        n, low = s.set.settle; X = m.x(); keep = m.lay < low; n = int(n * share)
+        for i in range(0, n, 4): s.go(m, IDLE, 4, damp=3 if i < n * .7 else 7, **o); Y = m.x(); Y[keep] = X[keep]; C('cl_set', m.h, f8(Y), 0)
     def make(s, N, X, welded): m = Sim(N, X, welded, body=(s.B.put(s.pose), s.B.T) if welded and getattr(s.set, 'apart', None) else None); reg = np.zeros(m.n, int); reg[m.of[::-1]] = N.region[::-1]; m.reg = reg; m.piece = np.zeros(m.n, int); m.piece[m.of[::-1]] = N.pc[::-1]; m.press = welded; return m
 
     def afresh(s, m):
@@ -575,7 +581,7 @@ def drape(st, fine=.7, coarse=1.5, log=print, teach=True):
     skip = getattr(st, 'skip', ())      # poses this person's clothes do not come through (a set may name them: S.skip)
     def slid(Y): d = [(np.median(np.linalg.norm(Y[N.pc == i] - was[i], axis=1) if len(Y) == len(X0) and 'folds' not in p.o else abs(np.median(Y[N.pc == i][:, 1]) - was[i][:, 1].mean())), p.name) for i, p in enumerate(st.pieces)]; d = [f'{n} {v * 1000:.0f} mm' for v, n in d if v > .06]; return 'SLID: ' + ', '.join(d) if d else ''
     m = D_.make(N, X, True); m.press = not getattr(st, 'late', False)      # S.late: he puts it on, lets his arms down and only then ties the belt. Tied with his arms up, all the cloth his shoulders give when they drop is caught above it, in a roll across the chest
-    D_.go(m, SEW, 40, damp=3, slip=.25); D_.go(m, SEW, 30, damp=3); say('hangs'); stage('hangs', m.X()); [(D_.go(m, mix(SEW, IDLE, (i + 1) / 5), 10, damp=3, slip=getattr(st, 'shake', 1.)), stage(f'arms{i}', m.X())) for i in range(5)]; D_.go(m, IDLE, 40 if getattr(st, 'late', False) else 0, damp=3, slip=.1); m.press = True; D_.go(m, IDLE, 40, damp=3, slip=getattr(st, 'shake', 1.)); D_.go(m, IDLE, 30 if hasattr(st, 'shake') else 0, damp=3); X = m.X(); X0 = X; stage('worn', X); was = [X[N.pc == i] for i in range(len(st.pieces))]; say('arms down'); st.taught = None
+    D_.go(m, SEW, 40, damp=3, slip=.25); D_.go(m, SEW, 30, damp=3); say('hangs'); stage('hangs', m.X()); [(D_.go(m, mix(SEW, IDLE, (i + 1) / 5), 10, damp=3, slip=getattr(st, 'shake', 1.)), stage(f'arms{i}', m.X())) for i in range(5)]; D_.go(m, IDLE, 40 if getattr(st, 'late', False) else 0, damp=3, slip=.1); m.press = True; D_.go(m, IDLE, 40, damp=3, slip=getattr(st, 'shake', 1.)); D_.go(m, IDLE, 30 if hasattr(st, 'shake') else 0, damp=3); D_.come_to_rest(m); X = m.X(); X0 = X; stage('worn', X); was = [X[N.pc == i] for i in range(len(st.pieces))]; say('arms down'); st.taught = None
     if teach and not getattr(st, 'still', False):      # S.still: nothing to learn. A long skirt that has S.robe is laid over the legs by the game itself (055zzz7k, uRb), and in the poses an unbelted gown only crept off
         Y = []; low = getattr(st, 'learn', None); TEACH_ = [q for q in TEACH if q not in skip and not (low and q in ('arms up', 'reach'))]; arms = {k: IDLE[k] for k in (3, 4, 5, 6, 16, 17)} if low else {}      # a skirt learns from the legs and the back: the arms stay down, so no sleeve pulls at the waist
         r0, off, all_ = m.rest(), [], TEACH_; fresh = getattr(st, 'fresh', False)      # S.fresh: every pose is learned from the clothes as he put them on, and he is dressed anew after it. One pose after the other, what crept up under the arms in one went on creeping in the next, until shirt and sayo lay in a roll across the chest
@@ -601,6 +607,7 @@ def drape(st, fine=.7, coarse=1.5, log=print, teach=True):
         m = D_.afresh(m); r = m.rest(); m.set_rest(r * (.8 if not hasattr(st, 'fall') else st.fall[1]))
         if hasattr(st, 'fall'): D_.go(m, IDLE, 70, sub=16, damp=2.5, slip=st.fall[0])      # S.fall = (friction, creases): he shakes his legs, and cloth that has crept up falls again to where it is tied; of the creases this share stays
         D_.go(m, IDLE, 22 if calmly else 50, sub=16, damp=3.5, selfc=0 if calmly else 1); X = m.X(); st.rest = m.rest()
+        if getattr(st, 'settle', None): D_.come_to_rest(m, .35, sub=16); X = m.X(); st.rest = m.rest()
     say('settled'); of = m.of; m.free(); st.settled = X; return N, finish(st, N, X, of), of
 
 

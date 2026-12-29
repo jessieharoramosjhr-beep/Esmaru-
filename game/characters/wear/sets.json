@@ -23,12 +23,21 @@
   "on": [
    "halen-reed"
   ],
-  "v": "d31eaa74",
+  "v": "fd599f51",
   "for": [
    "work",
    "feast",
    "sleep",
    "cold"
+  ]
+ },
+ "halen-night": {
+  "on": [
+   "halen-reed"
+  ],
+  "v": "40731a1a",
+  "for": [
+   "watch"
   ]
  }
 }

@@ -22,13 +22,14 @@ class Scene:
         if cloth not in s.mats: s.mats.append(cloth)
         return s.mats.index(cloth)
     def part(s, name): return s.parts.index(name)
+    def number(s, piece): q = getattr(s.st, 'sheets', None) or {}; return q[piece] if piece in q else next(k for k, p in enumerate(s.st.pieces) if p.name == piece)          # sheets: laid over a finished drape (gear.sheet)
     def on(s, piece, x, y):
         """where the pattern's point (x, y) cm of a piece lies: place, outward, up along the piece, weights"""
-        i = next(k for k, p in enumerate(s.st.pieces) if p.name == piece); T = s.z['T'][s.z['pc'][s.z['T'][:, 0]] == i]; Q = np.c_[s.z['U'], np.zeros(len(s.X))]; t, w, d = cut.nearest(np.array([[x, y, 0.]]), Q, T, 9.); q = T[t[0]]; w = w[0]
+        i = s.number(piece); T = s.z['T'][s.z['pc'][s.z['T'][:, 0]] == i]; Q = np.c_[s.z['U'], np.zeros(len(s.X))]; t, w, d = cut.nearest(np.array([[x, y, 0.]]), Q, T, 9.); q = T[t[0]]; w = w[0]
         p, n = w @ s.X[q], unit(w @ s.N[q]); a, b = s.X[q[1]] - s.X[q[0]], s.X[q[2]] - s.X[q[0]]; ua, ub = s.z['U'][q[1]] - s.z['U'][q[0]], s.z['U'][q[2]] - s.z['U'][q[0]]; k = np.linalg.solve(np.stack([ua, ub], 1), np.array([0., 1.])); up = a * k[0] + b * k[1]; up = unit(up - n * (up @ n)); return p, n, up, w @ s.W[q]
     def ons(s, piece, Q_, far=3.):
         """the same for many points at once"""
-        i = next(k for k, p in enumerate(s.st.pieces) if p.name == piece); T = s.z['T'][s.z['pc'][s.z['T'][:, 0]] == i]; t, w, d = cut.nearest(np.c_[np.atleast_2d(Q_), np.zeros(len(Q_))], np.c_[s.z['U'], np.zeros(len(s.X))], T, far); q = T[t]; f = lambda a: np.einsum('ij,ijk->ik', w, a[q]); return f(s.X), unit(f(s.N)), f(s.W)
+        i = s.number(piece); T = s.z['T'][s.z['pc'][s.z['T'][:, 0]] == i]; t, w, d = cut.nearest(np.c_[np.atleast_2d(Q_), np.zeros(len(Q_))], np.c_[s.z['U'], np.zeros(len(s.X))], T, far); q = T[t]; f = lambda a: np.einsum('ij,ijk->ik', w, a[q]); return f(s.X), unit(f(s.N)), f(s.W)
     def cloth_at(s, o, d, far=.4, layers=None):
         """first hit of a ray with the cloth or the body: place, outward, weights"""
         T = s.z['T']; T = T if layers is None else T[np.isin(s.z['layer'][T[:, 0]], layers)]; n0 = len(s.X); P = np.concatenate([s.X, s.P]); A = np.concatenate([T, s.B.T + n0]); W = np.concatenate([s.W, s.B.w]); N = np.concatenate([s.N, s.bn]); t, w, l = cut.rays(np.atleast_2d(o), np.atleast_2d(d), P, A, far); q = A[t]; f = lambda a: np.einsum('ij,ijk->ik', w, a[q]); return f(P), unit(f(N)), f(W), t >= 0
@@ -274,15 +275,23 @@ def lacing(st, B, z, X, W, mats, parts, piece_a, piece_b, places_a, places_b, cl
 
 
 
-def stitches(st, B, z, X, W, mats, parts, piece, lines, cloth, part, long=.55, gap=.5, r=.45, uneven=.3, seed=1):
+def swings(st):
+    """is there a skirt here that the legs move (055zzz7k)? Then thread and patches need the cloth's own freedom, or they stay behind when a leg lifts it"""
+    return any(getattr(st, k, None) for k in ('learn', 'cone', 'skirt'))
+
+
+def stitches(st, B, z, X, W, mats, parts, piece, lines, cloth, part, long=.55, gap=.5, r=.45, uneven=.3, seed=1, over=None):
     """thread that shows: single stitches along lines [(x, y), ...] of a piece's pattern, each one a short stiff arc that goes in and comes out of the cloth. long, gap: cm; uneven: how much one differs from the
-    next (0: a tailor's, .5: by a small light at night); r: mm"""
+    next (0: a tailor's, .5: by a small light at night); r: mm; over: mm, so high lies the edge that is sewn down: then every stitch goes slanting over it, from
+    `long` cm inside it to a little outside (the line runs round with its inside on the left)"""
     s = Scene(st, B, z, X, W, mats, parts); g = np.random.default_rng(seed); ends = []
     for L in lines:
         L = np.asarray(L, float); d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(L, axis=0), axis=1))]; a = gap * g.uniform(.3, 1); p = lambda t: np.array([np.interp(t, d, L[:, 0]), np.interp(t, d, L[:, 1])])
         while a < d[-1] - long * .5:
-            b = a + long * (1 + uneven * g.uniform(-1, 1.2)); q0, q1 = p(a), p(min(b, d[-1])); n = unit(np.array([-(q1 - q0)[1], (q1 - q0)[0]])); ends.append((q0 + n * uneven * .3 * g.normal(), q1 + n * uneven * .3 * g.normal())); a = b + gap * (1 + uneven * g.uniform(-1.2, 1.6))
-    e = np.array(ends); k = np.linspace(0, 1, 4); Q_ = (e[:, :1] + (e[:, 1:] - e[:, :1]) * k[None, :, None]).reshape(-1, 2); P, N, Wt = s.ons(piece, Q_); r *= 1e-3; P = P + N * np.tile(np.array([-.8, .9, .9, -.8]) * r, len(e))[:, None]; out = []; sw = st.swayed[cKDTree(X).query(P.reshape(-1, 4, 3).mean(1))[1]] if getattr(st, 'learn', None) else np.zeros(len(e))      # stitches in the hem of a long skirt swing with it, each one as a whole
+            b = a + long * (1 + uneven * g.uniform(-1, 1.2)); q0, q1 = p(a), p(min(b, d[-1])); n = unit(np.array([-(q1 - q0)[1], (q1 - q0)[0]]))
+            if over: q = p((a + b) / 2); w = unit(q1 - q0) * long * g.normal(.35, .25); ends.append((q + n * long * g.uniform(.7, 1.2) + w, q - n * long * g.uniform(.45, .8) - w)); a = a + gap * (1 + uneven * g.uniform(-1, 1)); continue
+            ends.append((q0 + n * uneven * .3 * g.normal(), q1 + n * uneven * .3 * g.normal())); a = b + gap * (1 + uneven * g.uniform(-1.2, 1.6))
+    e = np.array(ends); k = np.linspace(0, 1, 4); Q_ = (e[:, :1] + (e[:, 1:] - e[:, :1]) * k[None, :, None]).reshape(-1, 2); P, N, Wt = s.ons(piece, Q_); r *= 1e-3; P = P + N * np.tile(np.array([-.8, .9, .9, -.8]) * r + (0 if not over else np.array([over + .2, over + 1.1, over * .75 + .6, -.2]) * 1e-3), len(e))[:, None]; out = []; sw = st.swayed[cKDTree(X).query(P.reshape(-1, 4, 3).mean(1))[1]] if swings(st) else np.zeros(len(e))      # stitches in the hem of a long skirt swing with it, each one as a whole
     for i in range(len(e)): j = slice(4 * i, 4 * i + 4); x, t, u = tube(P[j], r * g.uniform(.85, 1.2), 4); out.append(shape(x, t, u, np.repeat(Wt[j], 5, 0), s.mat(cloth), s.part(part), wear=.2, far=NONE, sway=sw[i]))
     return join(*out)
 
@@ -307,7 +316,7 @@ def underhem(st, B, z, X, W, mats, parts, gores, cloth, part, drop=9., up=6., st
     low = X[:, 1] < X[:, 1].min() + .35; return shape(P, T, U.reshape(-1, 2) * .01, Wa.reshape(len(P), -1), s.mat(cloth), s.part(part), wear=.6, sway=st.swayed[np.where(low)[0][cKDTree(X[low]).query(P)[1]]] if getattr(st, 'swayed', None) is not None else 0.)
 
 
-def patch(st, B, z, X, W, mats, parts, piece, at, size, cloth, part, thread, turn=0., n=19, high=3.4, seed=3):
+def patch(st, B, z, X, W, mats, parts, piece, at, size, cloth, part, thread, turn=0., n=19, high=3.4, seed=3, stitch=(.45, .45, .45), inset=.93, whip=False):
     """a piece of other cloth sewn over a worn place: at (x, y) and size (wide, high) cm in the pattern of the piece, its corners cut a little round, its edge turned under and stitched down"""
     s = Scene(st, B, z, X, W, mats, parts); g = np.random.default_rng(seed); a = np.linspace(-1, 1, n); u, v = np.meshgrid(a, a, indexing='ij'); k = 1 - .10 * (np.abs(u) * np.abs(v)) ** 3; wob = lambda t, f: .035 * np.sin(3.1 * t + f); x, y = (u * k + wob(v, 1) * u) * size[0] / 2, (v * k + wob(u, 2) * v) * size[1] / 2; c, d = np.cos(np.radians(turn)), np.sin(np.radians(turn)); Q_ = np.stack([at[0] + x * c - y * d, at[1] + x * d + y * c], -1)
     # reckoned a little nearer in the picture than it lies (`over`), or the cloth under it, whose net is coarser, comes up through it wherever it bends. The garment's own cloth is copied for it
@@ -315,7 +324,7 @@ def patch(st, B, z, X, W, mats, parts, piece, at, size, cloth, part, thread, tur
     if any(q.cloth is cloth for q in st.pieces): cloth = mended.setdefault(id(cloth), copy.copy(cloth))
     cloth.over = 1
     P, N, Wt = s.ons(piece, Q_.reshape(-1, 2)); rim = (np.maximum(np.abs(u), np.abs(v)) > .999).ravel(); N = unit(cut.normals(P, grid(n)) if (cut.normals(P, grid(n)) * N).sum() > 0 else -cut.normals(P, grid(n))); lift = high * 1e-3 * np.where(rim, .45, 1.); T = grid(n); T = T if (np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]) * N[T[:, 0]]).sum() > 0 else T[:, ::-1]
-    out = [shape(P + N * lift[:, None], T, Q_.reshape(-1, 2) * .01 @ np.array([[c, -d], [d, c]]), Wt, s.mat(cloth), s.part(part), wear=.35, sway=st.swayed[cKDTree(X).query(P)[1]] if getattr(st, 'learn', None) else 0.)]; i = np.r_[0:n]; ring = np.concatenate([Q_[i, 0], Q_[-1, i[1:]], Q_[i[::-1][1:], -1], Q_[0, i[::-1][1:]]]); ctr = np.array(at, float); return join(out[0], stitches(st, B, z, X, W, mats, parts, piece, [ctr + (ring - ctr) * .93], thread, part, long=.45, gap=.45, uneven=.35, seed=seed))
+    out = [shape(P + N * lift[:, None], T, Q_.reshape(-1, 2) * .01 @ np.array([[c, -d], [d, c]]), Wt, s.mat(cloth), s.part(part), wear=.35, sway=st.swayed[cKDTree(X).query(P)[1]] if swings(st) else 0.)]; i = np.r_[0:n]; ring = np.concatenate([Q_[i, 0], Q_[-1, i[1:]], Q_[i[::-1][1:], -1], Q_[0, i[::-1][1:]]]); ctr = np.array(at, float); return join(out[0], stitches(st, B, z, X, W, mats, parts, piece, [ctr + (ring - ctr) * inset], thread, part, long=stitch[0], gap=stitch[1], r=stitch[2], uneven=.35, seed=seed, over=high if whip else None))
 
 
 def grid(n): i, j = np.meshgrid(np.arange(n - 1), np.arange(n - 1), indexing='ij'); a, b = (i * n + j).ravel(), ((i + 1) * n + j).ravel(); return np.concatenate([np.stack([a, b, a + 1], 1), np.stack([b, b + 1, a + 1], 1)])
@@ -423,11 +432,12 @@ def bonnet(st, B, z, X, W, mats, parts, cloth, part, front=4.2, slope=.42, band=
 
 
 def make(st, B, z, X, W, mats, parts, log):
-    out = []; d = (z, X, W)
+    out = []; d = (z, X, W); st.sheets = {}; sw = getattr(st, 'swayed', None)
     for f, a, o in st.solids:
         r = f(st, B, *d, mats, parts, *a, **o); out += r if isinstance(r, list) else [r]          # a maker may give several things at once
         if getattr(st, 'shell', None) is not None and f.__name__ == 'brigandine': import plates; d = plates.over(st, z, X, W, plates.shell(st, B, z, X, W, **st.shell)); log('  rivets', st.rivets)          # what comes after the plates lies on them
-    return out
+        if f.__name__ == 'sheet': d = st.laid; st.swayed = st.laid_sway          # what comes after a sheet lies on it
+    st.swayed = sw; return out
 
 
 def earring(st, B, z, X, W, mats, parts, side, cloth, part, r=5.2, wire=.85, drop=-.036, k=5, n=20):
@@ -514,7 +524,7 @@ def plait_belt(st, B, z, X, W, mats, parts, y, cloth, part, width=4.2, rows=2, t
 
 def sandal(st, B, z, X, W, mats, parts, side, cloth, part, sole=None, straps=((.090, .066, 1.5), (.060, .034, 1.4), (.030, .006, 1.4)), high=(13.6, 15.0), thong=.55, thick=1.9):
     """an open sandal on the foot of `side`: a sole cut round the foot, broad straps over it that go down into the sole on both sides, a band round the heel, and thongs that cross behind the ankle, go round the leg twice and are
-    tied in front. straps: (metres before the foot's middle on the inner side, on the outer side, cm broad); high: cm above the ground where the thong goes round. Every strap is laid on the skin and drawn taut over it"""
+    tied in front. straps: (metres before the foot's middle on the inner side, on the outer side, cm broad); high: cm above the ground where the thong goes round, as often as heights are given. Every strap is laid on the skin and drawn taut over it"""
     s = Scene(st, B, z, X, W, mats, parts); f, k = BD.LEG[side][2], BD.LEG[side][1]; keep = B.legged[side]; P = B.p; T = B.T[keep[B.T].all(1)]; sg = 1 if side == 'L' else -1; LP = P[keep]; low = LP[LP[:, 1] < .05]; toe, heel = low[:, 2].max(), low[:, 2].min(); mt, pt = s.mat(cloth), s.part(part); out = []; ms = s.mat(sole or cloth); TOP = .0045
     row = lambda zz, r=.012: low[np.abs(low[:, 2] - zz) < r]
     def over(a, zz):                                                                          # the skin across the foot at zz; a: degrees, 0 on top, + outwards
@@ -540,9 +550,9 @@ def sandal(st, B, z, X, W, mats, parts, side, cloth, part, sole=None, straps=((.
         out.append(shape(B.put(IDLE, x, Wx), t_, u, Wx, mt, pt, wear=.55, air=.9, rel=rel, far=strap_far(t_, len(cl)))); return C_, nm, Wt
     for i, (zi, zo, wd) in enumerate(straps): laid([sole_at(-1, zi), *[over(a, zi + (zo - zi) * (a + 90) / 180) for a in range(-84, 85, 12)], sole_at(1, zo)], wd * .01, thick * 1e-3, lift=.0004 * (i % 2))
     mid = B.O[f][2]; laid([sole_at(-1, mid + .012), round_(-105, .030), round_(-140, .046), round_(180, .052), round_(140, .046), round_(105, .030), sole_at(1, mid + .012)], .012, thick * 1e-3)
-    y0, y1 = high[0] * .01, high[1] * .01; tw = thong * .01
+    y0, y1 = high[0] * .01, high[-1] * .01; tw = thong * .01
     for q in (1, -1): laid([sole_at(q, mid + .034), round_(62 * q, .045), round_(100 * q, .072), round_(140 * q, .092), round_(180, .112), round_(-135 * q, .126), round_(-90 * q, y0 + .001)], tw, .0022, lift=.0003 if q > 0 else .0024)
-    for i, y in enumerate((y0, y1)): C_, nm, Wt = laid([round_(a, y + .0035 * np.cos(np.radians(a + 40)) * (1 if i else -1)) for a in range(0, 360, 20)], tw, .0023, closed=True, lift=.0002)
+    for i, y in enumerate((y0, *[v * .01 for v in high[1:]])): C_, nm, Wt = laid([round_(a, y + .0035 * np.cos(np.radians(a + 40)) * (1 if i % 2 else -1)) for a in range(0, 360, 20)], tw, .0023, closed=True, lift=.0002)
     i = int(np.argmin(np.linalg.norm(C_ - round_(38, y1), axis=1))); o_ = nm[i]; sdv = unit(np.cross([0, 1., 0], o_)); wl = Wt[i]
     for x, t, uv, e in bow(C_[i] + o_ * .003 + [0, -.004, 0], sdv, np.array([0, 1., 0]), o_, .020, .034, .0017): out.append(shape(B.put(IDLE, x, np.broadcast_to(wl, (len(x), BD.NJ))), t, uv, wl, mt, pt, wear=.6, sway=0., far=NONE))
     # the sole: cut round the foot a finger's breadth wider, two layers with a seam in the edge

@@ -218,7 +218,7 @@ it stopped looking like the sheet.**
 | Kellan Fen, 78 | Counter | Dark sleeveless tunic; knee-length cape, tan and dark, with a pale band across the back; dark kilt with tan side panels | Two-tone cape, side panels |
 | Asha Wren, 32 | Singer, keeper of the Weaver's House; Dara's partner | Pale sleeveless dress **to the calf**; patterned mantle on the left shoulder; ochre belt with pouches at both hips | Dress stops at the knee; pouches |
 | Bram Vale, 50 | Roadman | **Pale shirt**; big curly fleece cape to the knee, dark across the shoulders behind; brown kilt with an ochre front panel | Dark top, and a cape that stops at the hip |
-| Halen Reed, 27 | Lives alone by the caves; not in the story yet | Not on the sheet: his own pictures ([HALEN.md](HALEN.md)). Plain: a sleeveless goat-hide tunic to the top of the knee, hair outside, whip-stitched; a belt of two plaits knotted before his left hip; laced sandals. Night watch: shaggy cloak, chest strap, dark sash, net and cord | Plain outfit built 29 Dec 2026 (below). Night watch not yet |
+| Halen Reed, 27 | Lives alone by the caves; not in the story yet | Not on the sheet: his own pictures ([HALEN.md](HALEN.md)). Plain: a sleeveless goat-hide tunic to the top of the knee, hair outside, whip-stitched; a belt of two plaits knotted before his left hip; laced sandals. Night watch: shaggy cloak, chest strap, dark sash, net and cord | Both built 29 Dec 2026 (below). Night watch: only when a scene asks for it |
 | Aulinai, 19 | Lisuna's friend | **The same cut as Lisuna's, in her own colours** (Jessie, 25 Dec 2026; see "Aulinai's dress"): soot-dark hide over her right shoulder, red ochre sash knotted at her left hip, sun-bleached palm skirt, dark band with yellow ochre, shells and a sea-shell drop. Torn. Ochre cord at her left wrist, Lisuna's braid up her right arm | Before 25 Dec: a dark hide shift and a ragged rush skirt |
 
 **Hair on the sheet:** long, loose and wavy on most women, Lina in two braids; men tied back in a knot (Soren, Oren, Kellan, Bram) or
@@ -330,6 +330,20 @@ Jessie, 29 Dec 2026, of Halen: "he should look exactly like in the photos, compa
 - **Skin through the hide** in twelve poses: 35 to 112 of 32,638 points, most in the climb.
 
 **Hanging cloth was measured too long, on everybody** (mended 29 Dec, vertex shader of `055zzz7k`). Cloth that hangs free was let down by its length on the model, and the game draws people smaller than their models: the freest point hung 3 cm too low. It made a point in the middle of Halen's hem and at the back of Gil's shirt. Gil and Mateo were compared before and after: Gil's hem is level now, Mateo's is as it was.
+
+## Halen's night-watch clothes, and skirts that go over the leg (29 Dec, WEAR16)
+
+The set is `tools/wear/sets/halen-night.py`, after Jessie's first sheet of him ([night-watch.jpg](concepts/halen/night-watch.jpg)), looked at from the front, the side, the back and three quarters. Shaggy cloak over the left shoulder with a thick mane, torn at the foot, a red-ochre patch whip-stitched over the arm, a bone toggle; a strap across the chest; a rolled sash; a rush belt with a knot and two plaited ends; net, coil of cord, bone net needle and bag; a ragged skirt in two tiers with a dark piece wrapped aslant, ochre diamonds and a fringe along its edge; wrist bands, a bone fish, sandals laced up the shin. Hide, plant cord, bone and ochre only.
+
+- **He puts it on when a scene says so** (`dna.wear16 = 'halen-night'`, and `delete dna.wear16` afterwards). By himself he has the tunic on, day and night.
+- **What it costs:** 60,800 points, about 70,000 triangles near and 13,000 from afar, 4.2 MB, plus one picture. That is three to four times his tunic: fine for one man in a scene, wrong for a crowd.
+- **What he carries** is in `tools/wear/gear.py`, one maker for each thing, for whoever needs a net, a bag, a coil of cord or a shaggy cloak next.
+
+**A skirt goes over the thigh, not through it** (`over()` in the vertex shader of `055zzz7k`). When Halen walked, his bare thigh came through the front of his tunic at every step, since 1.14.49. The old rule pushed cloth straight away from the middle of the leg; once the leg was through, that was backwards, behind the leg. Now each point of a skirt knows which way it looked at rest, and what hangs before a leg that is lifted is taken along by it, folds, cords, patches and all. Between the legs it falls away like a tent, and on a level thigh its own weight lays it down.
+- Skin showing before the cloth, from the belt to the hem, in points of the picture (`tests/skirt-over-legs.cjs`): four moments of a stride from two sides, walking 24,599 without the rule, 1,818 with it; running 28,057 and 5,833. Night-watch skirt: 14,440 and 3,307, 27,077 and 7,046. What is left was looked at moment by moment: the knee under the lifted hem, and his own hands before the cloak.
+- Which outfits: those with `S.cone` or `S.skirt`; `pack.py` writes `skirt: 1` into their json. Everybody else's clothes are reckoned exactly as before. The long gowns of `S.learn` keep their own way.
+- **Under a skirt the legs are drawn up to `OPEN` metres** (.70, .66): when he kneels one looks in under the hem, and there his other thigh ended in torn edges. The hips are never drawn.
+- **Looked at:** standing, walking, running, kneeling, falling, getting up, striking, in both outfits. **Not looked at:** sitting on the ground, climbing, swimming.
 
 ## Why he looked huge in clothes, and what was done (25 Dec, TAILOR16)
 

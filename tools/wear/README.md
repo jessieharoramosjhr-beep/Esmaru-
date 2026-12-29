@@ -103,3 +103,19 @@ As agreed in the notes: see the table in the header of `source/main/055zzz7k-wea
 - **`S.cone = dict(front, back, top, full, hips, even)`**: a skirt that stands off the legs. `cut.py` drapes it, `pack.py` evens the shares of the joints from side to side (`even`, cm) and gives `hips` of them to the hips.
 - **Bodies without a girdle table** (everyone but Mateo): cloth over the shoulders hangs on the four helper joints of the skin (`body.py`, `s.help`; `BODYJOINT16`, `plain`). Without them the skin of a lifted shoulder comes out through the back of the tunic.
 - **`FOR = ['work', 'feast', 'sleep', 'cold']`** for somebody who owns one outfit. Without it the set is for every day only, and the game changes them at bedtime into the old wardrobe.
+
+## Skirts that move, cloaks, and what somebody carries (29 Dec 2026, `sets/halen-night.py`)
+
+- **`S.skirt = dict(top, full, hips, even)`** (cm): a soft skirt that hangs as the solver laid it. Same shares for hips and legs as `S.cone`, without the A. Both write `skirt: 1` into the json, and then the game lays the skirt over a lifted thigh
+  (`over()` in `055zzz7k-wear.js`). **The skirt has to be the first material of the set**: whatever is made of another one counts as worn on top of it, and is drawn on top while the legs bend both.
+- **`OPEN` (metres)**: so far up the legs are drawn under a skirt. Below the groin, and not above the lower edge of what is wrapped tight, or skin shows in the fold of the hip.
+- **`S.hangs = dict(layer, top, soft, chest)`**: a cloak. Above `top` it goes with shoulder and arm, below it hangs from chest and hips alone. **`S.even = {layer: cm}`** evens out its shares, so that the hem stays one line when an arm goes up.
+- **`S.settle = (frames, layer)`**: a long cloak swings for seconds before it hangs still. From that layer on the cloth goes on moving, what is under it is put back every few frames.
+- **`gear.sheet(name, cloth, {piece: outline}, off, folds, ...)`**: a second skin over a finished skirt, as a net of its own that follows it. Cheaper and calmer than draping three skirts that rub on each other. What comes after it in the set lies on it.
+- **`gear.shag`**: long goat's hair as tufts of narrow blades, each with the shares of the place it grows from. `gap`, `long`, `bare` and `over` may be functions of the place on the piece. It is most of the weight: look at the count of points
+  (65,535 at most) after every change.
+- **`gear.sash`, `net_on`, `knot`, `coil`, `needle`, `bag`, `chest_strap`, `toggle`, `necklace`, `wristband`, `diamonds`, `fringe`**: angle in degrees from the front towards the left, height in cm. `layers` says which cloth they lie on.
+- **`solids.patch(..., stitch=, inset=, whip=True)`**: a patch sewn down over its edge. Thread and patches take the cloth's freedom in every set with a skirt (`solids.swings`); without it they stay behind when a leg lifts the cloth.
+- **A drape is not the same twice.** Once it is good, keep it: `python tools/wear/cut.py <set> keep`.
+- **Look at it in the game, not only in `check.jpg`**: the check sheet knows neither the push of the legs nor the hanging straight down.
+- Do not run two `pack.py` at once right after `cloth.c` changed: both build the same helper file, and one of them stops.

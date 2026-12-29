@@ -1,0 +1,71 @@
+{
+ "label": "E S M A R U   /   29 DECEMBER 2026   •   HALEN REED, NIGHT WATCH",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Halen Reed: what he wears at night",
+   "sections": [
+    [
+     "His night-watch clothes",
+     "Now made, after Jessie's first sheet of him: a shaggy black goat's hide over the left shoulder with a red-ochre patch and a bone toggle, a strap across the bare chest, a rolled sash, a rush belt with net, cord, bone needle and bag, a ragged skirt with a darker piece wrapped aslant and a row of ochre diamonds, wrist bands, a bone fish, sandals laced up the shin. Hide, plant cord, bone and ochre; no metal, wool, linen or cotton."
+    ],
+    [
+     "When",
+     "Every day and asleep he has the hide tunic. The night-watch clothes come on when a scene asks for them. This is a default until Jessie says otherwise."
+    ],
+    [
+     "Clothes in motion",
+     "Look at every garment walking, running and kneeling, not only standing. A skirt goes over a lifted thigh, folds, cords and patches with it, and lies down on it by its own weight. Bare skin coming through cloth is a fault, on anybody. Page: docs/CLOTHING.md."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Halen Reed has his clothes for the night",
+   "sections": [
+    [
+     "Where he stands",
+     "Halen Reed has both outfits from Jessie's pictures. The story still has no place for him: nobody meets him until Jessie says so. His page is docs/HALEN.md."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Skirts that go over the leg",
+   "sections": [
+    [
+     "What was wrong",
+     "Since 1.14.49 a thigh came through the front of Halen's tunic at every step. The rule in the shader pushed cloth away from the middle of the leg, and once the leg was through, that was backwards."
+    ],
+    [
+     "What is new",
+     "over() in 055zzz7k, for outfits with skirt: 1 in their json (S.cone and S.skirt in tools/wear). OPEN: how far up the legs are drawn under a skirt. tools/wear/gear.py: net, bag, cord, sash, shaggy hide and the rest, for anyone to use. A scene puts the night-watch clothes on him with dna.wear16 = 'halen-night'."
+    ],
+    [
+     "Test",
+     "tests/skirt-over-legs.cjs draws every outfit with a skirt with the rule and without it, and counts the skin before the cloth: over a whole stride, walking 1,818 points instead of 24,599, running 5,833 instead of 28,057; what is left is the knee under the hem. A new outfit with a skirt is in it by itself."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+   "title": "Halen Reed on night watch",
+   "images": [
+    [
+     "qa/halen-look/8-watch-fire.jpg",
+     "By the fire at night, in the clothes he keeps watch in."
+    ],
+    [
+     "qa/halen-look/9-watch-day.jpg",
+     "The same by day, from the front."
+    ],
+    [
+     "qa/halen-look/10-watch-back.jpg",
+     "From behind: the shaggy hide over the left shoulder."
+    ],
+    [
+     "qa/skirt-over-legs/halen-night.jpg",
+     "Standing, walking, running, kneeling. Above: the skirt goes over the leg. Below: how it was."
+    ]
+   ]
+  }
+ }
+}
