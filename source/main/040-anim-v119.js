@@ -743,7 +743,7 @@ function pk119Bump() {
     if (!pk119Blocked(nx, P.y + .02, nz, hw, P.h || 1.75)) { P.x = nx; P.z = nz; } }
 }
 /* a hard landing with the stick held is a roll: most of the fall damage goes */
-{ const old = damagePlayer; damagePlayer = function (n, src) { try { if (src === 'fall' && S.parkour119 !== false && pk119Stick()[2] > .3 && !P.inWater) { n *= .35; PK119.fx = { kind: 'roll', t: 0, dur: .72 }; PK119.stat.roll++; } } catch (_) {} return old.apply(this, arguments); }; }
+{ const old = damagePlayer; damagePlayer = function (n, src) { try { if (src === 'fall' && !HH.landing16?.done && S.parkour119 !== false && pk119Stick()[2] > .3 && !P.inWater) { n *= .35; PK119.fx = { kind: 'roll', t: 0, dur: .72 }; PK119.stat.roll++; } } catch (_) {} return old.apply(this, arguments); }; }
 /* the clips (u from 0 to 1 across the move) */
 const PK_N = { y: 0, pp: 0, py: 0, pr: 0, tp: -.06, ty: 0, tr: 0, hp: 0, hy: 0, la: .15, lf: .35, lz: .1, ra: .15, rf: .35, rz: -.1, L: [.1, -.15, -.05, -.12] };
 an119Def('pkStep', [[0, PK_N], [.35, { tp: -.14, la: .4, lf: .45, ra: -.2, rf: .3, L: [1.15, -1.5, -.15, -.2] }], [.7, { tp: -.16, la: -.1, ra: .35, L: [.35, -.4, .3, -.85] }], [1, PK_N]]);
