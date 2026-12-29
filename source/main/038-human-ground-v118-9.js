@@ -969,6 +969,7 @@ function sea119Mesh(name) { let M = SEA119.mesh[name]; if (M) return M;
   const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(m.v), gl.STATIC_DRAW); M = SEA119.mesh[name] = { buf, n: m.v.length / 11 }; return M; }
 
 /* ---------- 2. the shader ---------- */
+/* seen from above the water, what lives in it takes the light that gets down there: little of it when the sun is low (most of it glances off), or a meadow shines noon blue in a red evening sea */
 function sea119Prog() { if (SEA119.prog) return SEA119.prog;
   const vs = `attribute vec3 aP,aN,aC;attribute vec2 aW;attribute vec4 iP,iA,iK;uniform mat4 uVP;uniform float uT,uInk;varying vec3 vC,vW,vN;varying float vK;
   void main(){vec3 p=aP;float k=iK.x,s=aW.x,part=aW.y,ph=iA.y,f=iA.z,am=iA.w;float T=uT*6.2832;
@@ -991,7 +992,7 @@ function sea119Prog() { if (SEA119.prog) return SEA119.prog;
    float dw=uSea-vW.y;
    if(dw>0.){vec2 q=vW.xz*1.25;float t=uT*.7;float c1=abs(sin(q.x+sin(q.y*1.31+t)*1.3+t*.8)),c2=abs(sin(q.y*1.13+sin(q.x*1.71-t*1.1)*1.2-t*.6));float ca=pow(1.-min(c1,c2),7.)*uDay*exp(-dw*.11)*max(n.y,0.);
     if(uInk<.5)c*=1.+ca*1.1;c*=exp(-vec3(.25,.05,.03)*dw*.5)*exp(-dw*.085);
-    if(uCam.y>uSea){vec3 d=vW-uCam;float te=(uSea-uCam.y)/d.y;vec3 e=uCam+d*clamp(te,0.,1.);float path=length(vW-e);c=mix(c,mix(uUFog,vec3(.1,.42,.5),.45)*(.6+.4*uDay),1.-exp(-path*(uInk>.5?.45:.12)));}
+    if(uCam.y>uSea){vec3 d=vW-uCam;float te=(uSea-uCam.y)/d.y;vec3 e=uCam+d*clamp(te,0.,1.);float path=length(vW-e);float lo=smoothstep(.08,.5,uSun.y);c=mix(c*(.35+.65*lo),mix(vec3(.055,.16,.15),mix(uUFog,vec3(.1,.42,.5),.45),lo)*(.6+.4*uDay),1.-exp(-path*(uInk>.5?.45:mix(.5,.12,lo))));}
     else{float path=length(vW-uCam);float f=clamp((path-uFn)/(uFf-uFn),0.,1.);if(uInk>.5)f=max(f,1.-exp(-path*.12));c=mix(c,uUFog,f*f*(3.-2.*f));}}
    else{float d=length(vW-uCam);float f=clamp((d-60.)/120.,0.,1.);c=mix(c,uFogC,f);}
    gl_FragColor=vec4(c,1.);}`;
