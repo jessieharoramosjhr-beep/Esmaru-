@@ -82,7 +82,38 @@ HH.herShore16 = (() => {
   /* what the ground is made of, for its map (038 asks): 1 clean black sand, under 1 how green the land is; the trade wind's damp hangs on this slope */
   const look = (x, z, h) => { if (!R.at || !mine()) return 0; const f = R.at.x - x - .5, r = R.at.z - z - .5, w = share(f, r); if (w < .3) return 0; return h <= SEA + 2 && shoreAt(f, r) < 9 ? 1 : Math.min(.96, w); };
   const near = (x, z) => !!R.at && mine() && share(R.at.x - x, R.at.z - z) > .02;
-  Object.assign(R, { shoreAt, share, ground, place, mine, near, look, away, bush });
+  /* ---------- the way home ---------- */
+  /* From behind her rock along the edge of the sand, up the bank, then by the ground as it is to the door of the Reed House. SAND: [in front of her, to her right] in metres. Kept as a line of points a metre
+     apart (R.path: x, z, x, z ...), in the save; people walk it every day, so it is always bare */
+  const SAND = [-.6, 1.9, 2.6, 2.6, 4.6, 4.4, 4.4, 7.2, 2.2, 10.4, -2.4, 13.6, -7.5, 16.4];
+  const door = () => { const h = VALE63.made && VALE63.structures[2]; return h && !h.removed ? { x: h.x + MID81, z: h.z + MID81 + 7, y: h.y + 1 } : null; };
+  const foot = (x, z) => { x = Math.floor(x); z = Math.floor(z); const h = groundY(x, z); return standOK(x, h + 1, z) ? h : -99; };
+  /* corners are walked round, never cut through a wall, a trunk or over an edge */
+  function smooth(P, turns, sure) { for (let k = 0; k < turns; k++) { const Q = P.slice(); for (let i = 2; i < P.length - 2; i += 2) { const x = P[i] * .4 + (P[i - 2] + P[i + 2]) * .3, z = P[i + 1] * .4 + (P[i - 1] + P[i + 3]) * .3; if (sure) { const h = foot(x, z), a = foot(P[i - 2], P[i - 1]), b = foot(P[i + 2], P[i + 3]); if (h < 0 || a > 0 && Math.abs(h - a) > 1 || b > 0 && Math.abs(h - b) > 1) continue; } Q[i] = x; Q[i + 1] = z; } P = Q; } return P; }
+  function even(P, step) { const Q = [P[0], P[1]]; let left = step; for (let i = 2; i < P.length; i += 2) { let ax = P[i - 2], az = P[i - 1]; const bx = P[i], bz = P[i + 1]; let d = Math.hypot(bx - ax, bz - az); while (d >= left) { const t = left / d; ax += (bx - ax) * t; az += (bz - az) * t; Q.push(ax, az); d -= left; left = step; } left -= d; } Q.push(P[P.length - 2], P[P.length - 1]); return Q; }
+  function way() {
+    if (R.path || !R.at || !mine() || R.lost === worldSeed()) return; const D = door(); if (!D) return; const t0 = performance.now(), c = R.at; let P = [];
+    for (let i = 0; i < SAND.length; i += 2) P.push(c.x - SAND[i], c.z - SAND[i + 1]); const n = P.length; P = even(smooth(even(P, .8), 6), 1);
+    let ax = Math.floor(P[P.length - 2]), az = Math.floor(P[P.length - 1]), ids = null; const goal = nearGoal(D.x + .5, D.z + .5, D.y, 1.2);
+    /* nobody goes up and down a drop every day: nor along the top of a wall: where the search takes one, it looks for the way round */
+    const shun = new Set(); let least = 1e9; for (let k = 0; k < 14; k++) { let q = findPath(ax, groundY(ax, az) + 1, az, goal, D.x, D.y, D.z, 9000, undefined, shun); if (!q || !q.length) q = findPath(ax, groundY(ax, az) + 1, az, goal, D.x, D.y, D.z, 60000, undefined, shun); if (!q || !q.length) break;
+      let last = groundY(ax, az), bad = 0, wet = 0; for (const id of q) { const X = id % SX, Z = Math.floor(id / SX) % SZ, h = Math.floor(id / (SX * SZ)) - 1; if (Math.abs(h - last) > 1 || groundY(X, Z) !== h) { shun.add(X + Z * SX); bad++; } if (h < SEA) { shun.add(X + Z * SX); wet++; } last = h; } const s = bad * 4 + wet * 3 + q.length * .1; if (s < least) { least = s; ids = q; } if (!bad && !wet) break; }
+    if (!ids || !ids.length) { R.lost = worldSeed(); R.err = 'no way home'; return; }
+    const L = P.slice(); for (const id of ids) L.push(id % SX + .5, Math.floor(id / SX) % SZ + .5); L.push(D.x + .5, D.z + .5);
+    R.path = even(smooth(L, 10, true), 1).map(v => Math.round(v * 20) / 20); R.pathMs = Math.round(performance.now() - t0); R.trod = -1; if (WORN()) WORN().rebuild();
+  }
+  const close = (x, z) => { const P = R.path; let d = 1e9; if (P) for (let i = 0; i < P.length; i += 2) { const a = P[i] - x, b = P[i + 1] - z, q = a * a + b * b; if (q < d) d = q; } return Math.sqrt(d); };   /* how far from the way home */
+  const worldSeed = () => SEED, WORN = () => window.WORN16;
+  /* black sand shows no earth: there it is a trampled hollow, and footprints */
+  if (WORN()) { const W = WORN(), was = W.extra; W.extra = put => { if (was) was(put); const P = R.path; if (!P) return; for (let i = 0; i + 3 < P.length; i += 2) for (let k = 0; k < 4; k++) { const x = P[i] + (P[i + 2] - P[i]) * k / 4, z = P[i + 1] + (P[i + 3] - P[i + 1]) * k / 4, on = look(x, z, groundY(Math.floor(x), Math.floor(z))) === 1, w = .62 + .10 * Math.sin(x * .63 - z * .47) + .05 * Math.sin(x * 1.9 + z), hi = on ? 0 : 238;
+      if (hi) for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) { const v = 1 - Math.hypot(a, b) * .42 / (1.75 * w); if (v > 0) put(x + a * .42, z + b * .42, Math.round(hi * Math.min(1, v * 1.25)), false); } } }; }
+  function tread() { R.trod = dayCount; const T = window.TREAD16; if (!T || !T.add || !R.path) return; for (let i = 0; i < R.path.length; i += 2) { const x = R.path[i], z = R.path[i + 1], k = Math.floor(x) + Math.floor(z) * SX; if (look(x, z, groundY(Math.floor(x), Math.floor(z))) !== 1 && T.countable(k) && T.tread[k] < 900) T.add(k, 900 - T.tread[k]); } }
+  if (typeof makeVale63 === 'function') { const was = makeVale63; makeVale63 = function () { const r = was.apply(this, arguments); try { way(); } catch (e) { R.err = 'way ' + (e && e.message); } return r; }; }
+  { let t = 0; HH.on('tick:filter', (r, dt) => { t -= dt || 0; if (t <= 0) { t = 2; try { if (R.at && !R.path) way(); if (R.path && R.trod !== dayCount) tread(); } catch (e) { R.err = 'way ' + (e && e.message); } } return r; }, { id: 'hershore16/tick', owner: 'claudeA', order: 99474 }); }
+  HH.on('extSave:filter', d => { if (R.path && mine()) d.shore16 = { p: R.path.map(v => Math.round(v * 20)) }; return d; }, { id: 'hershore16/save', owner: 'claudeA', order: 99474 });
+  HH.on('extLoad:filter', (r, d) => { const q = d && d.shore16; R.path = q && Array.isArray(q.p) && q.p.length > 8 ? q.p.map(v => v / 20) : null; R.trod = -1; return r; }, { id: 'hershore16/load', owner: 'claudeA', order: 99474 });
+  { const was = generate; generate = function () { R.path = null; R.lost = null; return was.apply(this, arguments); }; }
+  Object.assign(R, { shoreAt, share, ground, place, mine, near, look, away, bush, way, door, close });
   return R;
 })();
 /* ===================== [HER SHORE 16] END ===================== */

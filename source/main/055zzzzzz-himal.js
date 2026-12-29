@@ -119,13 +119,14 @@ HH.himal16 = (() => {
   const inVillage = p => p.tid === 'graveyard' && Math.hypot(p.x - spawn.cx - 8, p.z - spawn.cz - 8) < 3;
   const founding = p => p.tid === 'graveyard' && (H.at ? p.x === H.at[0] && p.z === H.at[1] : inVillage(p));
   /* a place of its own: high ground close above the sea, open to the sky, out of sight of the village, far from every cave mouth. [S] El Maipés lies apart, on a lava field; [G] the numbers */
-  function seek(loose) {
+  function seek(loose) { const shore = HH.herShore16 && HH.herShore16.at ? HH.herShore16 : null;
     const cx = spawn.cx, cz = spawn.cz, T = terrainHeights, R0 = loose ? 34 : 46, R1 = loose ? 130 : 96, hole = [], out = [], land = [];
     try { for (const c of TC112.caves) hole.push([c.mx, c.mz]); } catch (_) {} try { for (const m of CAVES16.mouths) hole.push([m.x, m.z]); } catch (_) {}
     for (const p of props) if (/dock|landing|pier|canoe/.test(p.tid)) land.push([p.cx, p.cz]); try { const L = HH.shore18.state().land; if (L) land.push([L.x, L.z]); } catch (_) {}
     const far = (A, x, z) => { let d = 1e9; for (const q of A) d = Math.min(d, Math.hypot(q[0] - x, q[1] - z)); return d; };
     for (let z = Math.max(14, cz - R1 | 0); z < Math.min(SZ - 14, cz + R1); z += 2) for (let x = Math.max(14, cx - R1 | 0); x < Math.min(SX - 14, cx + R1); x += 2) {
-      const d = Math.hypot(x - cx, z - cz); if (d < R0 || d > R1) continue; const h = T[x + z * SX]; if (h < SEA + (loose ? 3 : 5) || h > SEA + 34) continue;
+      const d = Math.hypot(x - cx, z - cz); if (d < R0 || d > R1 || shore && (shore.near(x, z) || shore.close(x, z) < 15)) continue;   /* the way from Lisuna's rock goes past the dead, never over them */
+      const h = T[x + z * SX]; if (h < SEA + (loose ? 3 : 5) || h > SEA + 34) continue;
       let lo = h, hi = h, no = false; for (let a = -6; a <= 6 && !no; a += 2) for (let b = -7; b <= 7; b += 2) { const i = x + a + (z + b) * SX, q = T[i]; if (q < lo) lo = q; if (q > hi) hi = q; if (hi - lo > (loose ? 3 : 2) || lotAt[i] || roadG[i]) { no = true; break; } } if (no) continue;
       let sea = 99, open = 0; for (let k = 0; k < 16; k++) { const c = Math.cos(k * .3927), n = Math.sin(k * .3927); for (let r = 6; r <= 30; r += 2) { const X = Math.round(x + c * r), Z = Math.round(z + n * r); if (X < 1 || Z < 1 || X >= SX - 1 || Z >= SZ - 1 || T[X + Z * SX] < SEA) { if (r < sea) sea = r; open++; break; } } } if (sea < 8 || sea > (loose ? 30 : 22)) continue;
       const dc = far(hole, x, z), dl = far(land, x, z); if (dc < (loose ? 26 : 45) || dl < (loose ? 18 : 30)) continue;
