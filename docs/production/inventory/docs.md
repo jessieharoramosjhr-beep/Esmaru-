@@ -79,13 +79,13 @@
 | [docs/PALE-FACES.md](../../PALE-FACES.md) | 6307 |
 | [docs/PALE-FEEDING.md](../../PALE-FEEDING.md) | 7788 |
 | [docs/PALE-PERFORMANCE.md](../../PALE-PERFORMANCE.md) | 10066 |
-| [docs/PERFORMANCE-MISTAKES.md](../../PERFORMANCE-MISTAKES.md) | 22294 |
+| [docs/PERFORMANCE-MISTAKES.md](../../PERFORMANCE-MISTAKES.md) | 24025 |
 | [docs/PERFORMANCE.md](../../PERFORMANCE.md) | 45532 |
 | [docs/PLACE-SOUND.md](../../PLACE-SOUND.md) | 4631 |
 | [docs/PLANTS.md](../../PLANTS.md) | 51879 |
 | [docs/RIVER-BATHING.md](../../RIVER-BATHING.md) | 5051 |
 | [docs/ROCKSTAR-STANDARD.md](../../ROCKSTAR-STANDARD.md) | 13780 |
-| [docs/RUNNING.md](../../RUNNING.md) | 29216 |
+| [docs/RUNNING.md](../../RUNNING.md) | 31245 |
 | [docs/SEA-CAVES.md](../../SEA-CAVES.md) | 19645 |
 | [docs/SECOND-SHIP.md](../../SECOND-SHIP.md) | 5441 |
 | [docs/SHEPHERDS-POLE.md](../../SHEPHERDS-POLE.md) | 11916 |
@@ -108,4 +108,4 @@
 | [docs/distance-74.md](../../distance-74.md) | 20868 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 85076 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 90898 |

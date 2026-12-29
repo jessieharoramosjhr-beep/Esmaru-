@@ -50,7 +50,7 @@ const WEAR16 = (() => {
     let p = PIC.get(name); if (!p) { PIC.set(name, p = { t: null, used: 0, n: 0 }); p.wait = image(ROOT + 'fabric-' + name + '.jpg?v=' + (fab && fab.v || 0)).then(async im => { await frame(); if (PIC.get(name) === p) p.t = texture(im, name !== 'trim', small()); }).catch(x => fail('picture', x)); } return p;
   }
   /* ================= 2. which set: the list of what has been made, and who wears what ================= */
-  const WHO = { 'halen-reed': 'halen-plain', gil: 'gil-day', hesa: 'hesa-day', tavi: 'tavi-day', mateo: 'mateo-day' }, LINEN = 'mateo-linen', BY = { bathRiver1: LINEN };   /* BY: an outfit of the wardrobe (law.outfit) -> a set. LINEN: the breeches next to the skin, for whoever has them, when everything else is off */
+  const WHO = { 'halen-reed': 'halen-plain', gil: 'gil-day', raider: 'arkaitz-day', hesa: 'hesa-day', tavi: 'tavi-day', mateo: 'mateo-day' }, LINEN = 'mateo-linen', BY = { bathRiver1: LINEN };   /* BY: an outfit of the wardrobe (law.outfit) -> a set. LINEN: the breeches next to the skin, for whoever has them, when everything else is off */
   api.who = WHO; api.byOutfit = BY; let asked = 0;
   function list() { if (api.index || asked && performance.now() - asked < 30000) return api.index; asked = performance.now(); Promise.all([fetch(ROOT + 'sets.json').then(r => r.ok ? r.json() : {}), fetch(ROOT + 'fabric.json').then(r => r.ok ? r.json() : null)]).then(([a, b]) => { fab = b || { v: 0, size: {} }; api.fabric = fab; api.index = a; }).catch(x => fail('list', x)); return null; }
   const slugOf = dn => { try { return dn.wearSlug16 || (typeof MATEO16 !== 'undefined' && dn.castId === 'pc.founder' ? 'mateo' : typeof LISUNA_BODY !== 'undefined' && dn.castId === LISUNA_BODY.id ? 'lisuna' : PEOPLEHAIR16.fileOf(dn)); } catch (_) { return null; } };
@@ -331,7 +331,7 @@ ${'\n#define step(a,b) 1.\n'}float bz=uBlood*smoothstep(.4,.9,h)*(1.-smoothstep(
   api.under = function (e, E) { const k = e && e.skin; if (!k || !E || !E.J) return false; if (k.of !== E.J) { k.of = E.J; k.J = Object.assign(Object.create(E.J), { head: k.head, n: k.n, farHead: k.farHead, far: k.far }); } if (E.keep16) api.back(E); E.keep16 = SWAP; SWAP.vb = E.vb; SWAP.ib = E.ib; SWAP.fb = E.fb; SWAP.J = E.J; E.vb = k.vb; E.ib = k.ib; E.fb = k.fb; E.J = k.J; return true; };
   api.back = E => { const k = E && E.keep16; if (!k) return; E.vb = k.vb; E.ib = k.ib; E.fb = k.fb; E.J = k.J; E.keep16 = null; }; const SWAP = { vb: null, ib: null, fb: null, J: null };
   /* ================= 7. in the game: everybody with a model of their own ================= */
-  let cur = null, dress = null, body = null, taken = null, bare = null; const ONLY = new Set(['gil']);   /* people whose old clothes were never cut for their new body: both at once, or neither (until the files are here, past the range, and where new clothes are off) */
+  let cur = null, dress = null, body = null, taken = null, bare = null; const ONLY = new Set(['gil', 'raider']);   /* people whose old clothes were never cut for their new body: both at once, or neither (until the files are here, past the range, and where new clothes are off) */
   const plan = { set: null, slug: null, off: 0 }, DO = { dn: null, wet: 0, dirt: 0, blood: 0, off: 0, feet: 0, dist: 0, t: 0, opts: null, eyes16: false, armsOnly: false, legsOnly: false, sweat: undefined };
   api.wearing = dn => !!dn && cur === dn;
   /* for the two leads, whose own modules draw them: the set they have on, loaded and near enough, or null (then their old clothes) */

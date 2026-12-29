@@ -19,7 +19,7 @@
    ===================================================================================================================== */
 const PEOPLE16 = (() => {
   const LS = LEADSKIN16, api = { on: true, err: null, draws: 0, far: 0, last: null, sets: new Map() }, root = 'characters/people/';
-  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen', 'aulinai', 'aulinai-before', 'gil', 'halen-reed']); api.own = OWN;
+  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen', 'aulinai', 'aulinai-before', 'gil', 'halen-reed', 'avela', 'ralena-sister', 'sisters-husband', 'raider']); api.own = OWN;
   /* Whoever wears a dress sewn for them (tools/people/dress.py), not one cut at run time by GARB16. Aulinai (Jessie, 25 Dec 2026: "Have her wear the Same outfit as [Lisuna] but in Different
      color", "make sure the colors still make sense, and she has slight variations, and tears that lisuna doesn't have"): Lisuna's own dress carried to her body, over the other shoulder; soot-dark
      hide, sun-bleached palm, ochre pattern, a sea shell; torn, and nobody left to mend it. The brown Aulinai of the flashbacks has it whole. Missing file: GARB16 dresses her as before */
@@ -101,8 +101,8 @@ const PEOPLE16 = (() => {
      They start to load, one after another, when the opening film starts (or the night she left off in is picked up again), and stay
      for as long as her act lasts. If they are still on their way when a scene opens, it stays dark a moment longer: nobody is
      seen to change face in front of her. Nine seconds at most; then the scene goes on with whoever is there. */
-  /* LATER: met only once supper is under way (Ralena at thirty-two, in her memory of the raid; Aulinai at the edge of the firelight, close enough to touch a moment later): last in the queue, no scene waits for her */
-  const CAST = ['mira-vale', 'asha-wren', 'ivo-reed', 'dara-wren', 'oren-clay'], LATER = ['ralena-young', 'aulinai'], hairOf = n => typeof STRAND16 !== 'undefined' ? STRAND16.sets.get(n) : null; let coming = null;
+  /* LATER: met only once supper is under way (Ralena at thirty-two and the four beside her, in her memory of the raid; Aulinai at the edge of the firelight, close enough to touch a moment later): last in the queue, no scene waits for her */
+  const CAST = ['mira-vale', 'asha-wren', 'ivo-reed', 'dara-wren', 'oren-clay'], LATER = ['ralena-young', 'avela', 'ralena-sister', 'sisters-husband', 'raider', 'aulinai'], hairOf = n => typeof STRAND16 !== 'undefined' ? STRAND16.sets.get(n) : null; let coming = null;
   const here = n => { const e = api.sets.get(n), h = hairOf(n); return !!e && (e.state === 1 || e.state === -1) && (!h || h.state !== 0); }, wanted = () => api.on && S.people16 !== false;
   api.cast = CAST; api.ready = () => !wanted() || CAST.every(here);
   api.preload = function () {
