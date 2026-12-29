@@ -223,3 +223,5 @@ plays there for now: Bible, Gameplay and Controller, Music, Reference Art and De
 29 December 2026 · The gust you can hear. Game Bible, Gameplay and Controller, Music and Development Notes cover wind in the open, in trees and through doors. See tools/briefs/update-2026-12-29-wind.json and docs/ISLAND-WIND.md.
 
 29 December 2026 · Detail by size in the picture. Development Notes open with a page on how people are drawn on phones and Chromebooks (work sheet 74). See tools/briefs/update-2026-12-29a-by-size.json and docs/PERFORMANCE.md.
+
+29 December 2026 · The supper and Homeward, played through. Development Notes open with a page on what made the birthday supper stutter and how it was mended (work sheet 75, two missions). See tools/briefs/update-2026-12-29j-supper-homeward.json and docs/PERFORMANCE.md.

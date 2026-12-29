@@ -585,7 +585,7 @@ HH.birthday16=(()=>{
       return time<188&&(!guest[i]||time<guest[i].leave)&&(!reply||answer!==i);
     }
     function backAtTable(){
-      story.ralena16=memory.result;
+      story.ralena16=memory.result;island.ahead?.(seat);
       island.observeScene(v);silent=false;reset();button.hidden=true;choose.hidden=true;
       words.textContent=by.textContent='';pending=false;who=-1;
       for(const s of sounds)s.audio.play().catch(()=>{});

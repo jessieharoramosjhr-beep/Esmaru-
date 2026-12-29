@@ -19,14 +19,16 @@ HH.firstStrand=(()=>{
   const home=landing=>{let m=null;try{m=LISUNA_HOME.mother()||LISUNA_HOME.entity()}catch(_){}return m||landing.route?.at(-1)||landing};
   // Her way from the house to the strand, round the cliffs if there is a way round them: four steps clear of every edge, or
   // two, or as the ground allows. The houses stand on their own small terraces, so it doesn't count near home. Cell numbers,
-  // as findPath gives them.
-  function way(from,site,e=edges()){
+  // as findPath gives them. waySteps is the same, ms thousandths of a second at a time, for whoever has pictures to draw in between (055zzzb).
+  function way(from,site,e=edges()){const g=waySteps(from,site,e,Infinity);for(;;){const q=g.next();if(q.done)return q.value}}
+  function* search(ms,...ask){const pause={until:0,kept:null};for(;;){pause.until=performance.now()+ms;const path=findPath(...ask,pause);if(path!==pause)return path;yield}}
+  function* waySteps(from,site,e,ms=2){
     const x=Math.floor(site.x),y=Math.floor(site.y),z=Math.floor(site.z),at=[Math.floor(from.x),Math.floor(from.y),Math.floor(from.z)],goal=nearGoal(x,z,y,2);
     for(const least of [1,2]){
-      const path=findPath(...at,goal,x,y,z,30000,0,{has:i=>e[i]>=least&&Math.hypot(i%SX-from.x,Math.floor(i/SX)-from.z)>16});
+      const path=yield* search(ms,...at,goal,x,y,z,30000,0,{has:i=>e[i]>=least&&Math.hypot(i%SX-from.x,Math.floor(i/SX)-from.z)>16});
       if(path?.length)return path;
     }
-    return findPath(...at,goal,x,y,z,30000);
+    return yield* search(ms,...at,goal,x,y,z,30000,0,null);
   }
   // How flat it is round a place: 0 is a beach as far as you see it. Every cliff column costs, and so does high ground behind it.
   function rough(x,z,e){
@@ -135,6 +137,6 @@ HH.firstStrand=(()=>{
     if(!running||paused||inMenu||(elapsed+=dt)<.25)return;
     elapsed=0;HH.shore18.checkStrand();
   },{id:'lisuna/first-strand',owner:'codex',order:180295});
-  const api={choose,again,check,way,edges,rough,along,last:null};
+  const api={choose,again,check,way,waySteps,edges,rough,along,last:null};
   return api;
 })();

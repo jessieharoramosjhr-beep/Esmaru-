@@ -129,3 +129,5 @@
 | [tools/briefs/update-2026-12-29f-halen-fur.json](../../../tools/briefs/update-2026-12-29f-halen-fur.json) | 2663 |
 | [tools/briefs/update-2026-12-29g-halen-face.json](../../../tools/briefs/update-2026-12-29g-halen-face.json) | 2089 |
 | [tools/briefs/update-2026-12-29h-hills-breath-falls.json](../../../tools/briefs/update-2026-12-29h-hills-breath-falls.json) | 2839 |
+| [tools/briefs/update-2026-12-29i-running-crouching-landing.json](../../../tools/briefs/update-2026-12-29i-running-crouching-landing.json) | 3617 |
+| [tools/briefs/update-2026-12-29j-supper-homeward.json](../../../tools/briefs/update-2026-12-29j-supper-homeward.json) | 2303 |

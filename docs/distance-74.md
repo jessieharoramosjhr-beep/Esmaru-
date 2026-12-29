@@ -1,6 +1,6 @@
 # Screen size and mission timing · 74 and 75
 
-**74 is finished and live in 1.14.54** (29 Dec 2026). What it does and saves: [PERFORMANCE.md](PERFORMANCE.md), "People who are small in the picture". 75 goes on: the last entry below.
+**74 is finished and live in 1.14.54** (29 Dec 2026). What it does and saves: [PERFORMANCE.md](PERFORMANCE.md), "People who are small in the picture". The two missions of 75, the birthday supper and Homeward, are live in 1.14.57; the last entry below says how to go on with the other 35.
 
 Begun by Codex on `gameplay/distance-74` from main cab60b1, finished on `claude/tender-ramanujan-f7n1rm`. [Tracker](unfinished-work.md) · [Frame rules](PERFORMANCE-MISTAKES.md)
 
@@ -138,3 +138,40 @@ So all of it stays as it was but cloth. **Decision:** in a scene cloth goes by s
   phone's settings at most 1.6 (Lisuna at 3 m, lowest sharpness). It asks for fewer triangles over the walk, no longer from 8 m on: at the lowest sharpness distance alone had taken everything by then.
 - Merged with main's 1.14.53 (legs on slopes, breath on hills); no file of theirs touches these.
 - **75, next:** main's build before this one against this one, the supper (372 s) and Homeward (70 s, walking), iPhone 13 and Chromebook, alone on the machine, with `tools/perf/play.cjs`. Then mend the longest waits.
+
+### 2026-12-29 18:45 UTC · 75: the supper and Homeward, what was mended
+
+Played with `tools/perf/play.cjs` on 1.14.54, an iPhone 13 and a Chromebook. New: `MEMORY=1` holds Y at the supper, so a run begins with Ralena's memory and reaches the run after Aulinai in 128 seconds.
+
+- **Found:** at the supper `HH.bodySteps16` worked without a rest, 41 % of all time. A probe on it showed one body, Lisuna's old one, handed over and lost every half second. **Mended:** `own` in `055zzzzzzzk`; `055zzzo` no longer gives her the one turn a picture has either.
+- **Found:** in the memory Pale 2, Pale 3 and the brother-in-law were let go by the mesh budget of `051` and made again every three seconds. Not the budget's fault: `055zzzzzzx` asked for the 1.3 a scene begins with, `055zzzo` drew the .9. **Mended:** `HH.phoneFaces16.wanted`.
+- **Mended as well:** `findPath(…, pause)` (002), `waySteps` (055zzza), `meetingSteps16` and `ahead16` (055zzzb), the timer's autosave picture (055d, `shotLater`), the boat's landing place and the search for the memory's strand (055zzzl).
+- **iPhone, whole supper with the first of these:** 22 pictures over 40 ms instead of 213, half of them under 8.7 ms instead of 15.5. Homeward as an iPhone with all of them: longest 44 ms instead of 68, half under 5.6 instead of 7.7.
+- `tests/first-sight.cjs` ALL PASS (eight islands: the same place and way, no piece over 6.4 ms). **Not run yet:** `tests/made-once.cjs` (new), `autosave`, `start-and-save`, `bodies-in-steps`, `unseen-bodies`, `supper-skip`, `aulinai-ravine`, `flat-shore`, the four regressions.
+- Running: Homeward and the whole supper as a Chromebook, then the whole supper as an iPhone. **Next:** those tests, the shaders the book lacks (`tools/perf/shader-book.cjs --add`), the numbers into PERFORMANCE.md, release 1.14.55 to main.
+
+### 2026-12-29 19:05 UTC · 75: merged with 1.14.55, six stale shaders, tests running
+
+- **Found:** the shader book still held the words the hair shaders had before 1.14.42. Every device built those six for nothing and the right ones in play. **Mended:** `shader-book.cjs --renew`, and `--add` for the rim of the walk. `--check` says none is missing for these two missions.
+- Merged with main's 1.14.55 (running legs on slopes, landing); only the built game was in conflict and it is built again from source. This goes out as **1.14.57**.
+- The whole supper as an iPhone with everything: 4 pictures over 40 ms (213 before), longest 73 ms (108), 99 of 100 under 16 ms (45). As a Chromebook before: 139 over 40 ms, longest 105; after is running.
+- Plain Node tests pass: `first-sight`, `first-strand`, `flat-shore`, `lisuna-days`, `lisuna-shore`, `lisuna-cinema`, `ralena-memory`, `sisters-wood`, `sisters-music`, `mission-mesh`, `kill-memory`. **`lisuna-route` and `lens-plants` fail on 1.14.54 just the same** (a missing `drawAmbient` in the test's own
+  stage; a young palm's fronds): not from here, not mended here.
+
+### 2026-12-29 20:12 UTC · 75: a fault of its own found by the tests
+
+- **`tests/autosave.cjs` found it:** the autosave that no longer draws a picture of its own kept none at all on a computer. `render:after` is heard for the reflection in the water first, with the canvas still empty. Phones draw no reflection, so the runs as an iPhone had not shown it. **Mended**
+  (`shotStep` in `055d`): not for the reflection, once more when a copy came out empty, and after a menu is closed instead of never. Never was on main.
+- Pass on the merged build: `start-and-save` (ALL PASS), `bodies-in-steps` (ALL PASS, 18 million numbers the same), `supper-skip`, `aulinai-ravine` (ALL PASS, pictures looked at). `made-once`: the check on the memory counted a neighbour who isn't in it; put right.
+- `unseen-bodies` had stopped since 1.14.44 at 3,100 points that differ by one step of 255 in settling cloth, so nothing after it was looked at any more. It lets single steps through now.
+- Running on the rebuilt game (`esmaru-1.14.57`): `autosave`, `unseen-bodies`, `story`, `smooth-frame`, `eagle-eye`, `dragon-tree`, `made-once`, and `made-once` on 1.14.54, where it has to fail. **Next:** read them, `python3 build.py --release` with the next free number, sheet, main.
+
+### 2026-12-29 20:45 UTC · 75: the supper and Homeward into main as 1.14.57
+
+- All pass on the build that goes out (`esmaru-1.14.57-202612292009`): `autosave`, `unseen-bodies` (all of it, for the first time since 1.14.44), `story`, `smooth-frame`, `eagle-eye`, `dragon-tree`, `made-once`. On the build before the mended autosave picture, which changed nothing else:
+  `start-and-save`, `bodies-in-steps`, `supper-skip`, `aulinai-ravine`. The pictures were looked at.
+- The numbers were taken on 1.14.54 and on this work merged with 1.14.55, alone on this computer. **Nothing of it has been timed on a real phone or Chromebook.**
+- **Still long in the supper:** the save at the end of the meal, the first picture of the memory, one step of a body that is a single loop, the first picture of the run (41 to 79 ms, one of each in six minutes).
+- **How to go on with the other 35:** `FROM=<mission> SECS=… DEVICE=iphone|chromebook OUT=… node tools/perf/play.cjs` alone on the machine, first the ones that were walked at 1.14.30 (Weaver, Rescue, Hunt, the night). Look first for work that never stops, not for the longest picture: half of all pictures
+  at the supper were slow because of one body made over and over. Then `shader-book.cjs --check` with the `*-used.json` it leaves.
+- Codex's branch and PR 19 are as they were left; everything of theirs is in main.

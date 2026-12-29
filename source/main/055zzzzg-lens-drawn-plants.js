@@ -14,19 +14,19 @@
 const LENSPLANT16 = { on: true, shapes: new Map() };
 {
   const MARGIN = .4;
-  /* the drawn mesh's own reach (vertex layout 9 floats: position, normal, colour) */
+  /* the drawn mesh's own reach, from its corners (012: m.P times m.k) */
   const shapeOf = name => {
     let S = LENSPLANT16.shapes.get(name); if (S !== undefined) return S;
     S = null;
     try {
       if (typeof IB82 !== 'undefined' && IB82.M[name]) {
-        const V = ib82Mesh(name).V; let R = 0, top = 0;
-        for (let i = 0; i < V.length; i += 9) { const r = Math.hypot(V[i], V[i + 2]); if (r > R) R = r; if (V[i + 1] > top) top = V[i + 1]; }
+        const { P: V, k } = ib82Mesh(name); let R = 0, top = 0;
+        for (let i = 0; i < V.length; i += 3) { const r = Math.hypot(V[i], V[i + 2]); if (r > R) R = r; if (V[i + 1] > top) top = V[i + 1]; }
         // the crown: whatever reaches beyond a third of the widest reach; the stem: the widest part below it
         let lo = top, stem = 0;
-        for (let i = 0; i < V.length; i += 9) if (Math.hypot(V[i], V[i + 2]) > R / 3 && V[i + 1] < lo) lo = V[i + 1];
-        for (let i = 0; i < V.length; i += 9) if (V[i + 1] < lo) stem = Math.max(stem, Math.hypot(V[i], V[i + 2]));
-        if (R > 0 && top > 0) S = { R, lo, top, stem };
+        for (let i = 0; i < V.length; i += 3) if (Math.hypot(V[i], V[i + 2]) > R / 3 && V[i + 1] < lo) lo = V[i + 1];
+        for (let i = 0; i < V.length; i += 3) if (V[i + 1] < lo) stem = Math.max(stem, Math.hypot(V[i], V[i + 2]));
+        if (R > 0 && top > 0) S = { R: R * k, lo: lo * k, top: top * k, stem: stem * k };
       }
     } catch (_) { S = null; }
     LENSPLANT16.shapes.set(name, S); return S;

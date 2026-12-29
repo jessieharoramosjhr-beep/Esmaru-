@@ -188,7 +188,9 @@ HH.islandNight=(()=>{
   // Where she stands when Lisuna sees her from the supper: a real opening on the forest side of the village, six to thirteen metres off, and her way from there to the strand.
   // 28 Dec (tests/first-sight.cjs): the opening was chosen without asking where the strand lies. On some islands it lay behind Lisuna, and Aulinai ran back over the supper and straight through her;
   // and from the opening on she took the shortest way, not the one round the cliffs. Now it lies towards her way, that way is firstStrand's, and if it would still come back past the seat she stands on the way itself.
-  function meeting16(seat,beach,points){
+  // In steps (29 Dec 2026): all of it in the picture she runs out in took 46 ms, so it is worked out a little in every picture while the table still talks (ahead16 below).
+  function meeting16(seat,beach,points){const g=meetingSteps16(seat,beach,points);for(;;){const q=g.next();if(q.done)return q.value}}
+  function* meetingSteps16(seat,beach,points){
     const F=HH.firstStrand,e=F.edges(),flat=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z),cells=p=>p?.map(i=>({x:i%SX+.5,z:Math.floor(i/SX)%SZ+.5,y:Math.floor(i/(SX*SZ))+.02}));
     const link=to=>{const x=to.x|0,y=to.y|0,z=to.z|0;return cells(findPath(seat.x|0,seat.y|0,seat.z|0,i=>i===IDX(x,y,z),x,y,z,30000))};
     /* which way that is: where the way from the houses leaves the supper behind */let k0=points.length-1;while(k0>0&&flat(points[k0],seat)>12)k0--;
@@ -196,7 +198,7 @@ HH.islandNight=(()=>{
     const lens=(x,z,sx,sz)=>({x:x-sx*1.32+sz*.21,z:z-sz*1.32-sx*.21});
     let best=-Infinity,spot=null,close=null;
     for(let k=0;k<32;k++){
-      const a=Math.PI*2*k/32,sx=Math.sin(a),sz=Math.cos(a);
+      const a=Math.PI*2*k/32,sx=Math.sin(a),sz=Math.cos(a);yield;
       for(let r=13;r>=6;r-=3){
         const x=Math.floor(seat.x+sx*r),z=Math.floor(seat.z+sz*r),y=groundY(x,z)+1;
         if(y<=SEA+1||Math.abs(y-seat.y)>3||!standOK(x,y,z)||!lawLOS(seat.x,seat.y+1.25,seat.z,x+.5,y+1.17,z+.5))continue;
@@ -212,9 +214,9 @@ HH.islandNight=(()=>{
         spot={x:x+.5,y:y+.02,z:z+.5};best=score;close={x:u,y:y+1.18,z:v};
       }
     }
-    let first=spot&&link(spot),second=first&&cells(F.way(spot,beach,e)),how='opening';
+    yield;let first=spot&&link(spot);yield;let second=first&&cells(yield* F.waySteps(spot,beach,e)),how='opening';yield;
     if(!first?.length||!second?.length||second.some(q=>flat(q,seat)<Math.min(5,flat(spot,seat)*.6))){
-      how='way';let n=0,home=cells(F.way(seat,beach,e));if(!home?.length)home=points;
+      how='way';let n=0,home=cells(yield* F.waySteps(seat,beach,e));if(!home?.length)home=points;
       for(let i=Math.min(16,home.length-2);i>4&&!n;i--){const q=home[i],d=flat(q,seat);if(d>=6&&d<=13&&lawLOS(seat.x,seat.y+1.25,seat.z,q.x,q.y+1.15,q.z)&&!lisunaTrunkBetween(seat.x,seat.z,q.x,q.z))n=i+1}
       n=n||Math.min(10,home.length-1);first=home.slice(0,n);second=home.slice(n);spot=first.at(-1);
       const d=flat(spot,seat)||1,q=lens(spot.x,spot.z,(spot.x-seat.x)/d,(spot.z-seat.z)/d);close=first[Math.max(0,first.length-3)];
@@ -590,6 +592,7 @@ HH.islandNight=(()=>{
       const now=performance.now(),dt=Math.min(.12,(now-last)/1000);last=now;time+=dt;beat+=dt;
       if(mode==='coast')seaTime+=dt;
       seaBed.vol=(mode==='home'?0:mode==='coast'?.62:.49)*(1-.28*lee119(beach.x,beach.z));
+      if(ahead&&!ahead.found&&mode!=='chase')aheadStep();
       mix.tick(dt,mode!=='chase'&&(beat<speech||!!HH.supperVoice16?.pages.speaker()));
       return dt;
     }
@@ -622,8 +625,16 @@ HH.islandNight=(()=>{
       HH.walkHome16?.thumb(on&&trail?.thumb?root:null);
       HH.footing16?.reset();if(on)HH.gait16?.start();wrap.hidden=on;root.style.touchAction=on?'none':'auto';release();
     }
+    // What the end of the supper needs, made ready while the table still talks (the supper calls it when Ralena is back from the memory): where Aulinai stands and her way,
+    // two thousandths of a second a picture, and her body, which the ten people of the memory have thrown out of the phone's list by then (108 ms in the picture she appears in).
+    let ahead=null;
+    function ahead16(seat){
+      ahead={seat,steps:meetingSteps16(seat,beach,points),found:null};
+      HH.phoneFaces16?.ahead?.([{dna,age:19,detail:.48,when:()=>!runner.done},{dna,age:19,measures:true,when:()=>!runner.done}]);
+    }
+    function aheadStep(){for(const end=performance.now()+2;!ahead.found&&performance.now()<end;){const q=ahead.steps.next();if(q.done)ahead.found=q.value}}
     function reveal16(supper){
-      const seat=supper.seat,{first,second,spot,close}=meeting16(seat,beach,points);
+      const seat=supper.seat,{first,second,spot,close}=ahead?.found&&ahead.seat===seat?ahead.found:meeting16(seat,beach,points);ahead=null;
       route=[seat,...first,...second];end=route.length-1;
       Object.assign(runner,spot,{i:first.length+1,anim:0,mvf:0,v:0,wait:false,done:false,gaveUp:false});
       Object.assign(seen,runner);
@@ -962,10 +973,10 @@ HH.islandNight=(()=>{
         if(q&&b&&(stop==='weaver'||stop==='ridge')){const d=dist(b,q)||1,x=q.x+(b.x-q.x)/d*1.6,z=q.z+(b.z-q.z)/d*1.6;P.x=x;P.z=z;P.y=c117Gy(x,z)+.05;P.yaw=yaw(P,q)}
         const leg=trail;trail=null;restore();mode='halt';leg.done(false);return true},
       behind,setStage(fn,t,halt=false){custom=fn;todFix=t??null;if(halt)mode='halt'},
-      place(q,face){place(q);if(face)P.yaw=yaw(P,face)},
+      place(q,face){place(q);if(face)P.yaw=yaw(P,face)},ahead:ahead16,
       get site(){return {start,beach,ridge:ridge.at(-1),land:shore.land,aulinai:site===shore.aulinai?site:null,sea}},setLamp(on){lamp=on},key:keysDown,observing:()=>Math.abs(look)<.28&&Math.abs(tilt)<.23,look:lookAround,releaseLook:()=>controls(false),resetSea(){seaTime=gaze=0;CB.crouch=false},paint(){delta();draw()},get mode(){return mode}};
   }
   // The walk she is on, and the pause menu's skip, from outside the act too (tests and other modules).
-  return {begin,meeting:meeting16,trace:()=>live?.trace?.(),get active(){return !!live},get marker(){return live?.marker},
+  return {begin,meeting:meeting16,meetingSteps:meetingSteps16,trace:()=>live?.trace?.(),get active(){return !!live},get marker(){return live?.marker},
     get leg(){return live?.api?.leg||null},skipLeg:()=>!!live?.api&&live.api.skipLeg()};
 })();

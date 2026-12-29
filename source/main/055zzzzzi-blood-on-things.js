@@ -63,7 +63,7 @@ vec3 b16on(vec3 c,vec3 w){float D=0.,G=0.;for(int i=0;i<${NU};i++){if(float(i)>=
   /* kind of a drawn thing: 0 nothing, 1 boulder, else the trunk's radius and lean at breast height, from the mesh itself */
   function kindOf(name) {
     let b = BAND.get(name); if (b !== undefined) return b; b = 0; const m = IB82.M[name]; if (/^rock82/.test(name)) b = { rock: 1 };
-    else if (m && m.leaf16 && m.H > 2.4 && m.V) { const V = m.V; let n = 0, x = 0, z = 0; for (let i = 0; i < V.length; i += 9) if (V[i + 1] > .8 && V[i + 1] < 1.7 && Math.hypot(V[i], V[i + 2]) < .9) { x += V[i]; z += V[i + 2]; n++; } if (n > 5) { x /= n; z /= n; let r = 0; for (let i = 0; i < V.length; i += 9) if (V[i + 1] > .8 && V[i + 1] < 1.7 && Math.hypot(V[i], V[i + 2]) < .9) r += Math.hypot(V[i] - x, V[i + 2] - z); b = { x, z, r: r / n }; } } else if (m && !m.V) return 0;
+    else if (m && m.leaf16 && m.H > 2.4 && m.P) { const V = m.P, q = m.k, y0 = .8 / q, y1 = 1.7 / q, w = .9 / q; let n = 0, x = 0, z = 0; for (let i = 0; i < V.length; i += 3) if (V[i + 1] > y0 && V[i + 1] < y1 && Math.hypot(V[i], V[i + 2]) < w) { x += V[i]; z += V[i + 2]; n++; } if (n > 5) { x /= n; z /= n; let r = 0; for (let i = 0; i < V.length; i += 3) if (V[i + 1] > y0 && V[i + 1] < y1 && Math.hypot(V[i], V[i + 2]) < w) r += Math.hypot(V[i] - x, V[i + 2] - z); b = { x: x * q, z: z * q, r: r / n * q }; } } else if (m && !m.P) return 0;
     BAND.set(name, b); return b;
   }
   { const old = ib82Add; ib82Add = function (name, x, y, z, yaw, sx, sy, sz, r, g, b, sun, bl) {

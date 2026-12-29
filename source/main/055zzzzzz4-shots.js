@@ -111,13 +111,13 @@ HH.shots16 = (() => {
     let m = G.names.get(name); if (m !== undefined) return m; m = -1;
     try {
       if (name && IB82.M[name] && G.names.size < MESHES - 4) {
-        const V = ib82Mesh(name).V; let top = 0; for (let i = 1; i < V.length; i += 9) if (V[i] > top) top = V[i];
+        const { P: V, k: unit } = ib82Mesh(name); let top = 0; for (let i = 1; i < V.length; i += 3) if (V[i] > top) top = V[i];
         if (top > 0) {
           m = G.names.size; const BINS = 32, R = 8, cnt = new Uint32Array(PCELL * BINS), all = new Uint32Array(PCELL);
-          for (let i = 0; i < V.length; i += 9) { const q = bandOf(V[i + 1] / top) * SECT + sector(V[i], V[i + 2]); cnt[q * BINS + min(BINS - 1, floor(hypot(V[i], V[i + 2]) / R * BINS))]++; all[q]++; }
+          for (let i = 0; i < V.length; i += 3) { const q = bandOf(V[i + 1] / top) * SECT + sector(V[i], V[i + 2]); cnt[q * BINS + min(BINS - 1, floor(hypot(V[i], V[i + 2]) * unit / R * BINS))]++; all[q]++; }
           // A few stray leaves are not a wall: 15 of 100 corners, or six, may stand outside.
           for (let q = 0; q < PCELL; q++) { let out = 0, k = BINS; const may = max(6, all[q] * .15); while (k > 0 && out + cnt[q * BINS + k - 1] <= may) out += cnt[q * BINS + --k]; const r = k / BINS * R; G.prof[m * PCELL + q] = r; if (r > PMAX[m]) PMAX[m] = r; }
-          PTOP[m] = top;
+          PTOP[m] = top * unit;
         }
       }
     } catch (_) { m = -1; }

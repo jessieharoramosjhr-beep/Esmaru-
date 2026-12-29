@@ -152,7 +152,7 @@ HH.himal16 = (() => {
     H.trod = -1; H.last = null; CEM63.dirty = true; fresh(); return true;
   }
   /* the shapes that follow the ground are baked again for another island */
-  function fresh() { for (const n of ['himal16old', 'himal16oldL']) { const m = IB82.M[n]; if (m && m.buf) { try { gl.deleteBuffer(m.buf); } catch (_) {} m.buf = null; m.V = null; m.n = 0; } } }
+  function fresh() { for (const n of ['himal16old', 'himal16oldL']) { const m = IB82.M[n]; if (m && m.buf) { try { gl.deleteBuffer(m.buf); } catch (_) {} m.buf = null; m.P = null; m.n = 0; } } }
   /* people walk there every day, so the way stays bare (the same trodden cells as every other desire line, 055zzy) */
   function tread() { H.trod = dayCount; const A = window.TREAD16; if (!A || !A.add) return; const bare = i => { if (i >= 0 && i < SX * SZ && A.countable(i) && A.tread[i] < 1500) A.add(i, 1500 - A.tread[i]); }; for (const i of H.path) bare(i); /* and the ground inside the open rings is kept clear */ for (const q of H.rings) bare(Math.floor(q.x) + Math.floor(q.z) * SX); }
   { const was = foundTown; foundTown = function () { const r = was.apply(this, arguments); H.at = null; H.none = false; H.path = []; H.asked = 0; try { settle(); } catch (e) { H.err = String(e && e.stack || e); } return r; }; }

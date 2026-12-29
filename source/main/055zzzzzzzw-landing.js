@@ -1,11 +1,13 @@
 /* ===================== [LANDING 16] BEGIN · owner claudeA · HH.softLanding16 =====================
    Jessie, 29 Dec 2026: "Are you able to translate the research you did on the footing on running as well?", "And it would probably make the falls worse as well.",
    "And make it so that jumping before she lands could make it so she doesn't hurt herself or doesn't land as hard."
-   Before: a drop cost the same whether you stood or ran, and anybody but Lisuna who held the stick rolled out of it by himself.
+   Before: a drop cost the same whether you stood or ran, and whoever held the stick rolled out of it by himself, for a third of the harm.
    Now, for whoever is played, off a wall, a rock or a cliff:
-   - RUNNING makes it worse: up to a quarter more than standing still, where a walk was let off with half. From two metres up, not hurt, a runner stumbles and loses her pace.
+   - RUNNING makes it worse: up to two thirds of what the bare drop costs, where a walk is let off with a third as before. Who is really hurt by it loses half the pace; a drop that hurts nobody takes nothing.
+     (Until 1.14.56 a runner paid up to a quarter MORE than standing still, 3 1/2 times what it had been the day before, and every drop of two metres took more than half the speed. The island is full of them, so
+     running fell to pieces: Jessie, 29 Dec 2026, on an iPhone 13: "a lot of glitches every time I try to run".)
    - A press of JUMP in the last moment before the ground softens it. In time (the last .20 s): moving she goes over her shoulder and runs on, standing her knees take it: a seventh to a
-     quarter of the harm, so nothing at all up to about eight metres. Too early (up to .45 s): half. Pressing away at it does not count as in time. Higher up it helps less and less.
+     quarter of the harm, so nothing at all up to about eight metres. Too early (up to .45 s): two thirds of what it would have been. Pressing away at it does not count as in time. Higher up it helps less and less.
    - The first times the word comes on the screen just when it is time ("A · Land softly").
    Lisuna's own falls, when her foot goes (055zzzzzzzk), take the same press before she hits the ground: in time she rolls and is up again, else it halves. What is left of the harm also decides how much of
    her breath it takes (055zzzzzzzv), so a softened fall leaves her able to run.
@@ -20,28 +22,29 @@ HH.softLanding16 = (() => {
   /* === RULES BEGIN === */
   /* how good the press was. since: seconds between it and the ground (below 0: none) */
   const quality = (since, presses) => since < 0 || since > CFG.early ? 0 : since <= CFG.soft && presses < 3 ? 2 : 1;
-  /* the share of the harm that is left. own: what holding the stick does without a press (a man used to falling lets himself roll: .55; Lisuna 1); n: the harm of the bare drop; low: she stepped off crouched, so her knees are bent already and take a little of it [G; S that bent knees do] */
-  function share(q, v, moving, own, n, low) {
-    const run = ss(2.6, 6.2, v), bare = (moving ? mix(own, 1.25, run) : 1) * (low ? .85 : 1), k = q === 2 ? moving ? .14 : .26 : q === 1 ? min(bare, moving ? .45 + .15 * run : .58) : bare;
+  /* the share of the harm that is left. holding the stick lets a body roll: a third at a walk, two thirds at a full run; n: the harm of the bare drop; low: she stepped off crouched, so her knees are bent already and take a little of it [G; S that bent knees do] */
+  function share(q, v, moving, n, low) {
+    const run = ss(2.6, 6.2, v), bare = (moving ? mix(.35, .65, run) : 1) * (low ? .85 : 1), k = q === 2 ? moving ? .12 : .26 : q === 1 ? bare * (moving ? .66 : .58) : bare;
     return k + max(0, bare - k) * .6 * ss(18, 60, n);
   }
   /* === RULES END === */
   L.rules = { quality, share };
   let clock = 0, press = -9, count = 0, air = 0, was = false, lookAt = 0;
   const her = () => { try { return !!HH.gait16?.stepping; } catch (_) { return false; } };
-  L.falling = () => CFG.on && air > .12 && P.vy < -1.5 && !P.onGround && !P.inWater && !P.flying;
+  /* a real fall, from two thirds of a metre on: running over bumps the feet leave the ground for a moment again and again, and a tap to crouch in that moment was taken for this press (a finger, 055zzzb) */
+  L.falling = () => CFG.on && air > .12 && P.vy < -3.6 && !P.onGround && !P.inWater && !P.flying;
   L.brace = () => { press = clock; count++; try { rumble(.12, .1, 50); } catch (_) {} };
   /* 001 asks as the feet touch: n the harm of the drop, vy how fast down. Gives back what it costs */
   L.land = (n, vy) => {
     L.done = false; if (!CFG.on) return n;
     try {
       const h = vy * vy / 19.61, v = hypot(P.vx, P.vz), q = quality(press < 0 ? -1 : clock - press, count); if (h < 1.6 && !(n > 0)) return n;
-      let stick = 0; try { stick = pk119Stick()[2]; } catch (_) {} const moving = stick > .3 && !P.inWater, k = share(q, v, moving, her() ? 1 : .55, n, CB.crouch), out = n * k;
+      let stick = 0; try { stick = pk119Stick()[2]; } catch (_) {} const moving = stick > .3 && !P.inWater, k = share(q, v, moving, n, CB.crouch), out = n * k;
       L.done = n > 0; L.last = { h: +h.toFixed(2), v: +v.toFixed(2), q, bare: +n.toFixed(1), left: +out.toFixed(1), since: press < 0 ? -1 : +(clock - press).toFixed(2) }; if (q === 2) L.soft++; else if (q) L.half++; else L.hard++;
       if (q) { try { PK119.eat = true; } catch (_) {} }   /* that press was for the landing: it is no new jump */
-      const roll = moving && (q === 2 ? h > 2.2 : n > 0); try { if (S.parkour119 !== false) PK119.fx = { kind: roll ? 'roll' : 'land', t: 0, dur: roll ? q ? .72 : .95 : q === 2 ? .34 : .55 }; } catch (_) {}
-      if (!q && v > 3 && h > 2) { const s = n > 0 ? .25 : .42; P.vx *= s; P.vz *= s; }   /* she stumbles out of it */
-      try { rumble(q === 2 ? .3 : .55 + .4 * min(1, out / 20), q === 2 ? .2 : .5, q === 2 ? 90 : 220); } catch (_) {} return out;
+      const roll = moving && (q === 2 ? h > 2.2 : n > 0); try { if (S.parkour119 !== false && (q || n > 0 || !moving)) PK119.fx = { kind: roll ? 'roll' : 'land', t: 0, dur: roll ? q ? .72 : .95 : q === 2 ? .34 : .55 }; } catch (_) {}
+      if (!q && v > 3 && out > 6) { P.vx *= .5; P.vz *= .5; }   /* hurt, she stumbles out of it */
+      if (q || n > 0) try { rumble(q === 2 ? .3 : .55 + .4 * min(1, out / 20), q === 2 ? .2 : .5, q === 2 ? 90 : 220); } catch (_) {} return out;
     } catch (e) { fail(e); return n; }
   };
   /* ---------- the word, just when it is time ---------- */

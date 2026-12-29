@@ -23,14 +23,14 @@ const WALK = async o => {
   const all = F(`(on)=>{ const H=HH.held16, was=H.on, far=__far16, S0=IB.st; H.on=on; const o={}; try { for(const Q of [IB82.q,IB.q]) for(const n in Q) Q[n].n16=Q[n].n; treesAdd16(far); cover16(); stripsDraw831(); spiralDraw834(); valeDetail835(); l116EdgeDraw(); drawFlora119(); plDraw(); bushAdd16(); HH.homes16.drawGrass();
       for(const [Q,w,k] of [[IB82.q,12,'a'],[IB.q,14,'b']]) for(const n in Q){ const e=Q[n],b=e.n16||0; if(e.n>b) o[k+n]=[w,Array.from(e.d.subarray(b*w,e.n*w))]; e.n=b; } } finally { H.on=was; } return o; }`);
   /* does any point of this plant's mesh lie in the picture */
-  const inside = F(`(n,d,o)=>{ const M=IB82.M[n]; if(!M) return -1; if(!M.V) return -2; const V=M.V, m=mVP, c=Math.cos(d[o+3]), s=Math.sin(d[o+3]); let k=0; for(let i=0;i<V.length;i+=9){ const a=V[i]*d[o+4],y=V[i+1]*d[o+5]+d[o+1],b=V[i+2]*d[o+6]; const x=d[o]+a*c+b*s,z=d[o+2]-a*s+b*c;
+  const inside = F(`(n,d,o)=>{ const M=IB82.M[n]; if(!M) return -1; if(!M.P) return -2; const V=M.P,q=M.k, m=mVP, c=Math.cos(d[o+3]), s=Math.sin(d[o+3]); let k=0; for(let i=0;i<V.length;i+=3){ const a=V[i]*q*d[o+4],y=V[i+1]*q*d[o+5]+d[o+1],b=V[i+2]*q*d[o+6]; const x=d[o]+a*c+b*s,z=d[o+2]-a*s+b*c;
       const X=m[0]*x+m[4]*y+m[8]*z+m[12],Y=m[1]*x+m[5]*y+m[9]*z+m[13],W=m[3]*x+m[7]*y+m[11]*z+m[15]; if(W>0&&Math.abs(X)<W&&Math.abs(Y)<W) k++; } return k; }`);
   /* the old way asks for a whole square of eight metres of ground cover at once, by one height: on a slope it left out plants that stand in the picture. Each is asked by itself now, and those are shown (29 Dec 2026) */
   const square = F(`(x,z)=>{ const g=SC82.grid.get((x>>3)*4096+(z>>3)); return !!g&&!frusSphere(g.x,g.y+1,g.z,8); }`);
   /* and a tree by a ball that not all of its branches are in (008): at the edge of the picture they came late */
   const ball = F(`(x,z)=>{ const t=treeCanopies.find(t=>Math.abs(t.x-x)<.02&&Math.abs(t.z-z)<.02); if(!t) return false; const h=t._vh||t.h; return !frusSphere(t.x,t.y+h*.42,t.z,h*.55+2.6); }`);
   /* how deep in the picture its deepest point lies: 0 at the edge, 1 in the middle */
-  const deep = F(`(n,d,o)=>{ const M=IB82.M[n]; if(!M||!M.V) return -1; const V=M.V, m=mVP, c=Math.cos(d[o+3]), s=Math.sin(d[o+3]); let k=0; for(let i=0;i<V.length;i+=9){ const a=V[i]*d[o+4],y=V[i+1]*d[o+5]+d[o+1],b=V[i+2]*d[o+6]; const x=d[o]+a*c+b*s,z=d[o+2]-a*s+b*c;
+  const deep = F(`(n,d,o)=>{ const M=IB82.M[n]; if(!M||!M.P) return -1; const V=M.P,q=M.k, m=mVP, c=Math.cos(d[o+3]), s=Math.sin(d[o+3]); let k=0; for(let i=0;i<V.length;i+=3){ const a=V[i]*q*d[o+4],y=V[i+1]*q*d[o+5]+d[o+1],b=V[i+2]*q*d[o+6]; const x=d[o]+a*c+b*s,z=d[o+2]-a*s+b*c;
       const X=m[0]*x+m[4]*y+m[8]*z+m[12],Y=m[1]*x+m[5]*y+m[9]*z+m[13],W=m[3]*x+m[7]*y+m[11]*z+m[15]; if(W>0) k=Math.max(k,Math.min(1-Math.abs(X)/W,1-Math.abs(Y)/W)); } return +k.toFixed(3); }`);
   F(`(()=>{ if(window.__t16) return; window.__far16=60; const t=treesAdd16; treesAdd16=function(f){window.__far16=f;return t.apply(this,arguments)}; window.__t16={ms:0,n:0}; const d=drawTreesI; drawTreesI=function(){const t0=performance.now();try{return d.apply(this,arguments)}finally{__t16.ms+=performance.now()-t0;__t16.n++}}; })()`);
   const cam = () => F('[camEx,camEy,camEz]'), key = (d, o) => d[o].toFixed(2) + ',' + d[o + 2].toFixed(2), base = n => n.replace(/[LM]$/, '');

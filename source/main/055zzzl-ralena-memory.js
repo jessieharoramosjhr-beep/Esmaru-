@@ -558,7 +558,7 @@ HH.ralenaMemory=(()=>{
     /* Her people, made behind the dark the supper opens with, and asked for once more while the table still talks, should any have been let go: until 28 Dec 2026 a phone made all nine of them again in every picture of
        the raid (055zzzo, docs/PERFORMANCE.md). First whoever is seen first */
     const near=()=>!closed;
-    function meet(){const A=HH.phoneFaces16;if(!A||!A.ahead)return;A.ahead([father,raider,sister,brother,...pale].map(p=>({dna:p.dna,age:p.age,when:near})).concat({dna:ralena.dna,age:ralena.age,measures:true,when:near}));dress()}
+    function meet(){const A=HH.phoneFaces16;if(!A||!A.ahead)return;A.ahead([father,raider,sister,brother,...pale].map(p=>({dna:p.dna,age:p.age,when:near})).concat({dna:ralena.dna,age:ralena.age,measures:true,when:near}));dress();job=setTimeout(scout,2500)}   // and the strand it happens on is looked for in the first seconds: whoever skipped the supper waited for all of it in one picture (86 ms, 29 Dec)
     /* and what they wear is cut in the first minutes of the supper, a thousandth or two a picture: until it is, the clothes they had before show, and a body nobody needs is made to wear them */
     function dress(){const G=typeof GARB16!=='undefined'?GARB16:null;if(G&&G.early){for(const p of [father,raider,sister,brother])G.early(p.dna,p.age);G.early(ralena.dna,ralena.age,PEOPLEHAIR16.fileOf(ralena.dna,ralena.age))}}
     function warm(){scout();prime();load(0);load(1);meet()}
@@ -681,6 +681,7 @@ HH.ralenaMemory=(()=>{
     function berth(){
       skiff.on=false;if(typeof W117!=='function'||typeof c117Pt!=='function')return;
       const w=skiff.w=W117(),deep=(r,f)=>w-c117Gy(set.x+set.v*r-set.u*f,set.z-set.u*r-set.v*f);
+      const trees=[];for(const tr of treeCanopies)if(!tr.felled&&hypot(tr.x-set.x,tr.z-set.z)<44)trees.push(tr);   // the lane never leaves that circle; asking the whole island's trees 2,000 times took 21 ms in the picture the memory begins with
       let best=30,R=0,F=0;
       for(let r=5;r<=8.5;r+=.5)for(let f=7;f<=15;f+=.5){
         if(!(deep(r,f)>=.45))continue;
@@ -688,7 +689,7 @@ HH.ralenaMemory=(()=>{
         for(let s=0;s<=18&&c<best;s++){
           const q=lane(s);if(!(deep(q.r,q.f)>.5))c+=8;
           const x=set.x+set.v*q.r-set.u*q.f,z=set.z-set.u*q.r-set.v*q.f;
-          for(const tr of treeCanopies)if(!tr.felled&&abs(tr.x-x)<2&&abs(tr.z-z)<2)c+=9;
+          for(const tr of trees)if(abs(tr.x-x)<2&&abs(tr.z-z)<2)c+=9;
         }
         if(c<best){best=c;R=r;F=f+.7;skiff.on=true}
         break;   // the first water deep enough on this line

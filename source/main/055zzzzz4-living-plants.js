@@ -377,7 +377,7 @@ function plants16() {
   /* a mesh keeps its name, height and distances; only the shape inside is new. If the leaf sheet cannot be made, the old shape comes back */
   const put = (name, key, fn, o) => { for (const [suf, l] of [['', 0], ['M', 1], ['L', 2]]) { const M = IB82.M[name + suf]; if (!M || M.scan1500 || M.ibuf) continue; const old = M.build;
     M.build = M.b16 = s => { if (!leaf16Bake()) { M.leaf16 = null; return old(s); } fn(s, l); leaf16Sort(M, s); LP16.n++; };
-    if (M.buf) { gl.deleteBuffer(M.buf); M.buf = null; M.V = null; } M.leaf16 = Object.assign({ key, base: name, lv: l, rec: null }, o); LP16.made[name + suf] = 1; } };
+    if (M.buf) { gl.deleteBuffer(M.buf); M.buf = null; M.P = null; } M.leaf16 = Object.assign({ key, base: name, lv: l, rec: null }, o); LP16.made[name + suf] = 1; } };
   /* the close and middle shapes carry further than the old ones did: they weigh a tenth. By quality, phones least */
   if (!F119.lod16) { F119.lod16 = 1; const old = F119.lod; F119.lod = () => { old(); const q = S.quality ?? 1, k = q >= 2 ? 1 : q === 1 ? .8 : .5; for (const n in LP16.made) { const M = IB82.M[n]; if (!M || !M.leaf16 || M.leaf16.lv || !IB82.M[n + 'L']) continue; const T = /^(palm|islpine|dragon|laurel|heath|sabina|fig|olive|almond|dead)$/.test(M.leaf16.key), b = M.near16 || (M.near16 = Math.max(T ? 13 : 9, M.near0 || M.near || 12)); M.near = b * (T ? 1.5 : 1.2) * k; M.mid = b * (T ? 3.6 : 2.7) * k; } }; }
   for (let st = 0; st < 5; st++) {
