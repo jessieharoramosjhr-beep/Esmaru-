@@ -85,6 +85,71 @@ Jessie, the same evening: "and see if this could connect to the fall system at a
 
 [G]: all of these numbers. The minutes of the real thing are seconds here, so that nobody has to lie and wait.
 
+## Running on slopes, falling at a run, and landing (29 Dec 2026, `055zzzzzz1`, `055zzzzzzzk`, `055zzzzzzzw`, `HH.landing16`)
+Jessie: "Are you able to translate the research you did on the footing on running as well?", "And it would probably make the falls worse as well.", "And make it so that jumping before she lands could make it so she doesn't hurt herself or doesn't land as hard."
+
+### What is known
+- **Uphill [S]:** at the same speed runners take shorter, quicker steps, are in the air for less of each step and on the ground for more of it ([review, Frontiers 2025](https://www.frontiersin.org/articles/10.3389/fbioe.2025.1690023/full), which builds on [Vernillo and others 2017](https://pubmed.ncbi.nlm.nih.gov/27501719/)). The foot comes down on its middle or front instead of the heel, the trunk leans forward, and the knee is more bent as the foot lands ([an Ottawa thesis](https://ruor.uottawa.ca/bitstreams/118d85cd-d97f-448e-b79b-94e986f39e6e/download); [level and incline running](https://www.wikipedia.org/wiki/Level_and_incline_running)).
+- **Downhill [S]:** the trunk comes back, the heel lands first, the hip is less bent at the landing, and the knee bends more while the foot is down ([Frontiers 2021, down to 10 degrees](https://www.frontiersin.org/articles/10.3389/fspor.2021.682401)).
+- **Uneven ground [S]:** it costs more energy, the leg is held stiffer, and the foot is set down further to the side for balance ([Voloshina and Ferris 2015](https://cob.silverchair.com/jeb/article-pdf/218/5/711/2076790/jeb106518.pdf); [Dhawale, Yale](https://campuspress.yale.edu/nihavdhawale/files/2020/05/AMAM2019.pdf)).
+- **Falls at a run:** cuts and grazes are the commonest injury of trail runners ([Viljoen and others 2021](https://repository.up.ac.za/bitstream/2263/80943/1/Viljoen_Epidemiology_2021a.pdf)) [S]. The energy a body brings into a fall goes by the square of its speed, so 6 m/s brings about 14 times as much forward energy as a walk of 1.6 m/s [physics].
+- **Landing softly [S]:** men trained in parkour who rolled out of a drop had 43 percent less force under them and 63 percent less loading rate than in an ordinary landing; landing on the balls of the feet with bent knees helped as much ([Puddle and Maulder 2013](https://jssm.org/jssm-12-122.xml-Fulltext), ten men, a low drop in a laboratory).
+- **Gaps:** these are search summaries, the papers themselves were not read in full. No source was found for how much worse a fall at a run is than one at a walk, for how long before the ground one has to get ready, or for how high a drop a roll still helps with.
+
+### How it was
+Measured with `node tests/legs-and-ground.cjs`, which now runs as well as walks: up a slope of 4 in 10 the leg was straight as a stick (4 degrees) by half stance and the foot hung 24 mm over the ground. Down 35 in 100 the knee was bent 73 degrees at the push-off. A drop cost the same standing or running, and anybody but Lisuna who held the stick rolled out of it by himself.
+
+### How it is now [G, built on the above]
+- **Uphill** the foot lands on its front half and the heel stays up, higher towards the push-off; the knee lands at 40 to 55 degrees and straightens through the step; the hips keep up with the hill. **Downhill** the foot lands nearer under the body, so hips are higher and the knee stays between 35 and 63. Steps are shorter up, and only a little shorter down. For everybody who runs.
+- **Running makes a fall worse.** Off a rock or a wall: up to a quarter more harm than standing still, where a walk is let off with about half. From two metres up nothing hurts, but a runner stumbles and loses their pace. When Lisuna's foot goes, the harm went by the square of her speed already; now she also slides further and takes up to half as long again to get up. The harm decides how much breath is knocked out of her.
+- **Jump before the ground.** A press in the last fifth of a second: moving, over the shoulder and on; standing, the knees take it. A seventh to a quarter of the harm is left. Up to .45 s before: about half. Pressing away at it does not count as in time. The first three times "A · Land softly" comes up just when it is time (Space, ✕, Jump, Tap).
+- **Her own falls** take the same press between the foot going and the ground, which goes by at half speed: early, half the harm; late, she tucks, rolls through and runs on with .18 of it. Rolling down a slope she cannot stop it, but holds herself together (.7 or .5 of it) and comes to rest sooner.
+
+| Drop | Standing | Walking | Running | Running, jump in time |
+|---|---|---|---|---|
+| 3 m | 0 | 0 | 0, stumbles | 0, runs on |
+| 6 m | 5 | 2 | 7 | 0 |
+| 8 m | 12 | 6 | 16 | 2 |
+| 11 m | 21 | 11 | 30 | 4 |
+| 16 m | 36 | 19 | 52 | 22 |
+
+Out of 100, for anybody but Lisuna; her long drops cost three times that. Her stumble at 5.5 m/s: 24, half of it with an early press, 4 with a late one; at 3.2 m/s 11.
+- **Tests:** `node tests/landing.cjs` (8 s), `node tests/legs-and-ground.cjs` (the running cases), `node tests/her-gait.cjs` with `PART=ground` and `PART=roll`.
+- **Not built:** a foot that goes from under anybody but Lisuna. On a phone nobody has tried the timing yet.
+
+## Low down: crouching and the low run (29 Dec 2026, `055zzzzzz1`, `HH.stride16`)
+Jessie, 29 Dec 2026: "Also, see how the footing would affect like crouching and stuff like that. I didn't even think about that." Found through search summaries; the papers themselves could not all be opened from here.
+
+### What is known
+- **It is dear.** Walking on bent hips and knees costs 50 to 60 % more than walking upright [S: [bent-hip, bent-knee walking](https://pubmed.ncbi.nlm.nih.gov/19853850/)]. The lower the posture, the more it costs and the lower the top speed [S: [NIOSH, stooped walking](https://www.cdc.gov/NIOSH/mining/UserFiles/works/pdfs/cogir.pdf)]. Running so ("Groucho running": McMahon, Valiant and Frederick 1987, J Appl Physiol 62:2326) is softer on the body, and a later review calls it nearly half as dear again [S].
+- **It is the muscles that complain, more than the breath.** Crouched walking asks for a moderate amount of energy but a lot of muscle, and people would rather walk up an incline than do it [S: [McDonald et al. 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9597406)].
+- **It is soft.** Lower peak forces under the foot, much more bend in the ankle, less stretch in the hip behind [S: [Duke thesis](https://dukespace.lib.duke.edu/items/ba0406fe-eb8f-45e6-91d7-cd055b7667e6)]; hip and knee move more like a chimpanzee's [S: [J Exp Biol 2022](https://cob.silverchair.com/jeb/article/225/5/jeb243272/274678/The-effects-of-posture-on-the-three-dimensional)].
+- **The heel comes up when the ankle can give no more.** Under 30 degrees of bend with the weight on it counts as stiff; people without complaints reach anything from 8 to 52 [S: studies of the weight-bearing lunge, for example [this one](https://pubmed.ncbi.nlm.nih.gov/30321953/)]. The game lets it bend 34 [G].
+- **Bent knees and slips.** More bend in the knee and a flat foot at the landing lessen a slip [S: [PMC6930351](https://pmc.ncbi.nlm.nih.gov/articles/PMC6930351)].
+- **Gaps.** No figures found for step length, rhythm or sneaking; nothing that proves that a lower body falls less often; nothing on crouching uphill or down.
+
+### How it was
+As soon as anybody crouched, the footing of the walk was off and an older pose drove the legs. Measured: toes 3 to 7 cm in level ground, up to 19 cm in steps, and the foot she stood on slid along at .24 to .29 m/s.
+
+### How it is now [G, built on the above]
+- **The same legs as walking.** The crouch only says how low the hips are (.55 m instead of .75), how the back leans and where the arms are. The feet stand still, lie on the slope, look for a place and go over what is in the way; thigh and shin fold as far as the hips ask.
+- **The foot:** set down nearly flat, not on its heel; the heel rises when the shin leans further than the ankle bends. Feet a little wider, toes and knees turned a little out, so the shins do not cross. Steps 18 % shorter.
+- **On a slope:** uphill the back leans further over the front foot and the hands come near the ground; downhill she sits back over her heels; on a steep one the arms go out from the sides.
+- **Breath:** walking crouched costs 1.55 times as much, the low run 1.45. Lisuna gets her breath back slower while she is down, and on a hill it runs out sooner; so it does for everybody else who is played.
+- **Falls:** crouched, a foot goes half as often as upright at the same speed (as before). When it does there is a quarter less to fall. Stepping off a ledge crouched, the knees take 15 % of the harm.
+
+| Crouched | Toes in the ground, before | Foot in the ground, now | Standing foot slides |
+|---|---|---|---|
+| Level | 72 mm | 5 mm | no |
+| Uphill, 3 in 10 | 78 mm | 8 mm | no |
+| Uphill, 5 in 10 | 166 mm | 12 mm | no |
+| Downhill, 3 in 10 | 89 mm | 8 mm | no |
+| Bumps | 104 mm | 18 mm | no |
+| Steps | 190 mm | 32 mm, for a picture or two | no |
+
+`node tests/legs-and-ground.cjs` has twelve crouched cases, `tests/breath-and-hills.cjs` and `tests/landing.cjs` the rest.
+**Setting off:** on uneven ground a foot kept to the place it had first chosen, even while the step grew under it; wading in a hurry the hips dipped 14 cm to reach it. It may now move a hand's width from there (1.14.53).
+
 ## Her steps (built, not on main yet)
 - [S] A foot that lands on the heel and one that lands on the front of the foot sound different ([study](https://pubmed.ncbi.nlm.nih.gov/34911076/)). [G] So a bare foot has a sound of its own under the sound of the ground.
 - **All recordings, nothing made by a machine**, because Jessie has turned down electronic sounds twice: a bare foot (10 steps), running through tall grass (14), twigs (6), all by Joseph Sardin, CC0 ([credits](../game/audio/sfx/CREDITS.md)).
