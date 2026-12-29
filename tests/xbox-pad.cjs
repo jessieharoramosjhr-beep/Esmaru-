@@ -12,6 +12,7 @@ const A = 0, B = 1, X = 2, Y = 3, LB = 4, RB = 5, VIEW = 8, MENU = 9, UP = 12, D
 
 function install(context) {
   return context.addInitScript(() => {
+    window.__filmFirst16 = !window.__rockFirst16;   // The Story as it began until Christmas 2026: the painted film, then "Do you own slaves?", then her night. Some forty tests of other things come in that way. A test of the real beginning (her rock, the walk home) sets __rockFirst16 before this
     window.__runs16 = !window.__walks16;   // a stick pushed all the way runs, so a test of a scene gets there sooner; tests/her-gait.cjs plays the real rule: the stick walks, L3 runs (HH.gait16)
     const buttons = Array.from({ length: 17 }, () => ({ pressed: false, touched: false, value: 0 }));
     const pad = window.__pad = { id: 'Xbox Wireless Controller (STANDARD GAMEPAD Vendor: 045e Product: 0b13)', index: 0, connected: true,

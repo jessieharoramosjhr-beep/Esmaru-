@@ -188,7 +188,7 @@ HH.walkHome16 = (() => {
   function wake() {
     if (!W.live || !H.asleep || !H.night) return; const t0 = performance.now(), night = H.night, own = H.S, was = H.keep, at = H.P, hour = H.tod, over = new Map(H.over), had = +over.get('hh_last') || H.slot, slot = firstEmpty();
     if (!slot) { W.live = false; T.walk = null; openWorlds('Every world slot is full. Delete one to begin the Story.'); return; }
-    where(W.s, on); W.from = { x: on.x, y: on.y, z: on.z, yaw: on.yaw, s: W.s, eye: { x: EYE.x - on.x, y: EYE.y - on.y, z: EYE.z - on.z, yaw: EYE.yaw, pitch: EYE.pitch, fov: W.fov || JOIN.fov } };   /* and where the lens stood: the game's own begins there */
+    where(W.s, on); W.from = { x: on.x, y: on.y, z: on.z, yaw: on.yaw, v: W.v || 0, s: W.s, eye: { x: EYE.x - on.x, y: EYE.y - on.y, z: EYE.z - on.z, yaw: EYE.yaw, pitch: EYE.pitch, fov: W.fov || JOIN.fov } };   /* and where the lens stood: the game's own begins there */
     T.rest(); W.live = false; H.asleep = false; hush(); demo94Teardown('story'); document.body.classList.remove('shore16', 'walk16', 'menu94');
     for (const k in own) if (JSON.stringify(own[k]) !== JSON.stringify(was[k])) S[k] = own[k]; Object.assign(P, at); if (hour != null) tod = hour; timeFrozen = false;
     /* what the start wrote into thin air is written down now, in the first empty place, under its own name */
