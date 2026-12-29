@@ -4,6 +4,14 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## The lag, first part, 29 Dec: LIVE in 1.14.48
+Work sheet row 58; next are rows 74 and 75. Everything measured: [PERFORMANCE.md](PERFORMANCE.md), "The island behind its loading picture, and people's bodies in steps".
+- **Files:** `055zzzzzzzi` (`HH.warmIsland16`), `055zzzzzzzj-one-light` (`HH.oneLight16`, the black hands), `055zzzzzzzk-bodies-in-steps` (`HH.bodySteps16`), `055zzzzzzzm` (`HH.held16`), `000-a-gl-memory`. Switches to compare with: `?warm=0 ?bodysteps=0 ?hairsteps=0 ?held=0 ?glmem=0`.
+- **Tests:** `warm-island`, `bodies-in-steps`, `held-plants`, `one-light`, `gl-memory`, `quiet-screen`, `start-and-save`. Run `held-plants` and `start-and-save` with nothing else going: they count in real time.
+- **Checked by hand:** the skin of `055zzh` was merged with the neck of 86; 30 bodies come out with the same numbers as main's.
+- **Known, not from this:** `unseen-bodies` fails on 1.14.47 too (hanging cloth moves while the test holds the clock still; row 76).
+- **Not measured on a phone.** Waits for Jessie: a photo of Settings, "How smoothly it ran here", after the supper on the iPhone 13.
+
 ## How Lisuna walks, runs and falls, 29 Dec: LIVE in 1.14.46
 Work sheet row 77. Everything about it, with sources and Jessie's words: [RUNNING.md](RUNNING.md).
 - **Files:** `055zzzzzzz7` (`HH.effort16`), `055zzzzzzzj` (`HH.gait16`), `055zzzzzzzk` (`HH.footing16`); `055zzzb` (`follow`: read, slow, page), `055x` (`jc124Crouch`), `055zzz6za` (hair at night), `055zzzzz6` (`tumble`, drops), `055zzz6` (`low`).
