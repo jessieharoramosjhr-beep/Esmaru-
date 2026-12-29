@@ -30,3 +30,9 @@ Use Node with Playwright and Chromium, esbuild on PATH, then `python3 build.py` 
 ### 2026-12-29 16:12 UTC · [starting revision 4b78727](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/4b78727)
 
 Homeward baseline on iPhone profile finished with 0 page errors and 119 frames over 100 ms after loading on a busy host. Initial supper test underway. Rerun with corrected scaler access, then check clothing and both profiles. See handoff for commands.
+
+The first comparison stopped at the private scaleCanvas() call after reaching the table. a01343c uses resize() with the actual floor and ceiling. Check for two distinct canvas sizes and all 12 pairs. The updated mission runner records the device, scene, start time, body and detail flags, and any cloth, body or save errors. If V8 did not sample the timing marker, use Chromium's NavigationStart for alignment and check it against the profile range. No release tag while testing.
+
+### 2026-12-29 16:15 UTC · [starting revision a01343c](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/a01343c)
+
+First by-size run reached supper then failed on private scaleCanvas. Corrected in a01343c. Rerun underway. Mission profiler now records active detail, internal errors and fallback clock alignment. Next read the 12 view pairs, then the sequential mission logs.
