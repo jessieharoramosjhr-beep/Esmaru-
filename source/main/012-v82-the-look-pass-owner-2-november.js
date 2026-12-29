@@ -267,6 +267,8 @@ function scatterBuild82() {
     /* v83.1: natural slopes are drawn below the block tops (jsB9 surfY); rocks and plants sat on the block top and hovered over hillsides */
     const sy831 = typeof surfY === 'function' ? surfY(it.x, it.z) : null; const base831 = sy831 != null && sy831 <= gy + 1.05 ? sy831 : gy + 1;
     it.y = base831 - (kind === 'rock' ? .1 * it.sy + .06 : .02);
+    /* 29 Dec 2026: a stone up to two metres across was set down by the height under its middle; on a slope a third of them hung in the air on the low side. It is dug in to its lowest edge now, and is smaller where it is steep */
+    if (kind === 'rock' && typeof c117Gy === 'function') { let lo = it.y; const r = .5 * it.s; for (let a = 0; a < 6.2; a += .785) lo = Math.min(lo, c117Gy(it.x + Math.cos(a) * r, it.z + Math.sin(a) * r)); const drop = base831 - lo; if (drop > .12 && drop < 3) { const k = Math.max(.55, 1 - .55 * (drop - .12)); it.s *= k; it.sy *= Math.max(.8, k); it.y = Math.max(base831 - .30 * it.sy, Math.min(it.y, base831 - drop * k - .02)); } }
     const gk = (x >> 3) * 4096 + (z >> 3); let g = SC82.grid.get(gk); if (!g) SC82.grid.set(gk, g = { x: (x >> 3) * 8 + 4, z: (z >> 3) * 8 + 4, y: gy, items: [], ver: -2 }); g.items.push(it); SC82.items.push(it);
   }
 }

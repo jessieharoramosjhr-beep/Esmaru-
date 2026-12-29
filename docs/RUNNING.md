@@ -47,7 +47,7 @@ Later: "Make sure that the terrain is pushing back ... if it's a mountainous isl
 - Why the button and the warning: Jessie wants it fair, and "you can't just be running through an island like that". The one safe answer is always there: walk.
 - **Not built yet:** her recorded bare-foot steps (`HH.steps16`, on `claude/magical-goldberg-t1gneo`), scrambling with her hands up the steepest banks, Lisuna's run and falls for Mateo and for free play (`007`, L3 there still runs until you stop). What a hill costs them is built since 29 Dec, next section.
 
-## Out of breath on a hill (29 Dec 2026, `055zzzzzzzv`, `HH.breath16`, not on main yet)
+## Out of breath on a hill (29 Dec 2026, `055zzzzzzzv`, `HH.breath16`)
 Jessie, 29 Dec 2026: "research how a human would actually like react to that. Like, would they be breathing harder? Would that affect your stamina? Like, how would that actually play out in gameplay in what we have right now?" and "try to add what you find to just, like, the general game too, if you can."
 All of this was read as search summaries; none of the pages could be opened from here.
 - **A hill costs several times the energy [S].** Walking up 45 in 100 takes about 17 J for each kilogram and metre, on the level 1.64 at the best pace, and the cheapest is about 1 in 10 downhill, .81 (Minetti and others 2002, the study in the table above). The best mountain paths climb .20 to .30 (the same).
@@ -68,6 +68,22 @@ All of this was read as search summaries; none of the pages could be opened from
 
 [G]: how strong each of these is, that the minutes are pressed together two to one, and what an old body has less. People who are not played breathe harder on a hill but do not walk it slower yet.
 **Ideas for Jessie, not built:** hands on her knees when she stands spent, and she gets her breath back sooner for it; words broken off while she is out of breath; being heard panting by Ivo and the men; a panting recording for men.
+
+### Breath and falls, both ways (29 Dec 2026)
+Jessie, the same evening: "and see if this could connect to the fall system at all."
+- **Out of breath, a body sways more [S].** Just after short, hard work it is the heavy breathing itself, more than tired muscles, that upsets the balance ([Sports Medicine review, 2014](https://link.springer.com/article/10.1007/s40279-013-0129-7); [healthy people tested after an all-out ride](https://link.springer.com/doi/10.1007/s00421-011-1954-8)).
+- **Tired thighs [S, but the studies disagree].** With tired thighs the heel meets the ground faster and asks for more grip ([Parijat and Lockhart 2008](https://pmc.ncbi.nlm.nih.gov/articles/PMC2586294)); a [later report](https://stacks.cdc.gov/view/cdc/218847/cdc_218847_DS1.pdf) found no difference in the grip asked for.
+- **Three falls in four on mountain walks happen on the way down [S]**, mostly on marked paths with loose or stony ground (5,368 accidents in the Austrian Alps, 2006 to 2014, [BMJ Open Sport 2017](https://bmjopensem.bmj.com/content/3/1/e000304)). But of people asked afterwards few said that they had been tired ([2020](https://mdpi.com/1660-4601/17/3/1115)). So here breath makes a slip likelier, it does not make one by itself.
+- **The wind knocked out [S].** A blow to the belly or the back makes the midriff cramp: no breath comes for a moment, and it is right again within minutes ([KidsHealth](https://kidshealth.org/en/kids/winded.html)).
+- **Gaps:** how much likelier a slip is at which rate of breathing; how many seconds no breath comes after a fall from which height.
+
+| | Before | Now |
+|---|---|---|
+| **Breath to fall** | Low stamina made a slip likelier, breath did nothing | Breathing hard makes it up to 1.8 times as likely on top of that, most at the top of a climb and just after it, when the way goes down again. Up to .2 s less to press the button, never less than .85 s. Walking she still never slips |
+| **Fall to breath** | 12 of her hundred stamina, whatever the fall | The harder the fall the more: no breath at all for up to 1.3 s (her chest stands still), then gasps, up to 26 stamina more, none coming back until the breath is right (up to 7.5 s), and up to 40% less speed until then. A scrape costs next to nothing |
+| **Anybody else who is played** | A drop took health | A drop takes the breath in the same way. Landing in a roll (stick forward) softens both |
+
+[G]: all of these numbers. The minutes of the real thing are seconds here, so that nobody has to lie and wait.
 
 ## Her steps (built, not on main yet)
 - [S] A foot that lands on the heel and one that lands on the front of the foot sound different ([study](https://pubmed.ncbi.nlm.nih.gov/34911076/)). [G] So a bare foot has a sound of its own under the sound of the ground.

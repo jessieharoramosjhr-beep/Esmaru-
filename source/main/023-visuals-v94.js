@@ -406,7 +406,7 @@ function nat95PrepBody(D, dn, anim, mvf, t, o) {
     bpm = Math.max(8, Math.min(34, bpm));
     /* 29 Dec 2026: what the body has just done sets its breath, hills too (HH.breath16, 055zzzzzzzv); feelings still come on top */
     const W16 = HH.breath16 ? HH.breath16.of(dn, st, gap16, m > .04 ? spd : 0) : null, deep16 = W16 ? HH.breath16.rules.deep(W16.e) : 1;
-    if (W16) bpm = Math.max(8, Math.min(48, HH.breath16.rules.rate(W16.e) + (tag === 'fear' ? 8 : tag === 'anger' ? 4 : tag === 'grief' || tag === 'ill' ? -3 : 0) - (mood < 30 ? 2 : 0)));
+    if (W16) bpm = Math.max(8, Math.min(48, HH.breath16.rules.rate(W16.e) + (tag === 'fear' ? 8 : tag === 'anger' ? 4 : tag === 'grief' || tag === 'ill' ? -3 : 0) - (mood < 30 ? 2 : 0))); if (W16 && W16.still) bpm = 0;   /* the wind knocked out: no breath at all for a moment */
     st.deep16 = deep16;
     const u = (dn.uid || 7) * .17;
     /* the breath runs on its own clock: the rate times the time of day jumped by whole breaths, so the trunk shivered whenever somebody's speed changed */

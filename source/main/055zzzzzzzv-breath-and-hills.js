@@ -8,6 +8,9 @@
      deeper, then faster. Chest and collarbones rise with it (023 had one breath for all, up to 34 a minute, and hardly to be seen).
    - Lisuna's own (AFTER16.exert: her shoulders, her first-person view, her recorded panting) took only her running speed; now a climb leaves her out of breath as well.
    - Whoever else is played (Mateo, a made character, free play) pays for a hill in breath and gives some speed back. Before, only she did (HH.effort16, HH.gait16), and they ran up a volcano as on a floor.
+   - Breath and falls (Jessie, the same evening: "see if this could connect to the fall system at all"), both ways. Blown, she loses her footing more easily, at the top of a climb and just after it above all, and has a
+     little less time to catch herself (HH.footing16). And a fall knocks the wind out of whoever is played: for a moment there is no breath at all, then it comes back in gasps; until it has, no stamina comes back and
+     there is less speed. A scrape costs next to nothing, a drop or a long roll takes most of what there was.
    Real minutes are pressed together about two to one, as her days are.
    Research, with what is sourced and what is a guess: docs/RUNNING.md, "Out of breath on a hill". Test: tests/breath-and-hills.cjs.
    A few multiplies a body and frame; nothing is made after a body's first frame. No save field. */
@@ -15,7 +18,7 @@ HH.breath16 = (() => {
   'use strict';
   const { min, max, exp, pow, hypot, sin, abs } = Math, clamp = (x, a, b) => x < a ? a : x > b ? b : x, ss = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
   const CFG = { on: true, press: 2, lift: 1 };
-  const B = { cfg: CFG, err: null, near: 0, me: { fast: 0, slow: 0, e: 0, x: 0 }, cost: 1, grade: 0, pace: 1 };
+  const B = { cfg: CFG, err: null, near: 0, me: { fast: 0, slow: 0, e: 0, x: 0 }, cost: 1, grade: 0, pace: 1, wind: 0, hold: 0, back: 1, falls: 0 };
   const fail = e => { if (!B.err) { B.err = String(e && e.stack || e).slice(0, 300); console.warn('breath16', e); } };
   /* === RULES BEGIN (tests/breath-and-hills.cjs runs these alone) === */
   /* joules for a kilogram and a metre, walking up a slope i: Minetti et al. 2002 [S] */
@@ -36,14 +39,23 @@ HH.breath16 = (() => {
   /* what a hill takes from whoever is played: breath a second, and the share of the speed that is left */
   function toll(cost, run) { const c = max(0, cost - 1); return run ? -min(10, 5 * c) : -min(17, 8 * c); }
   const left = (cost, tired) => cost <= 1.05 ? 1 : max(.55 - .1 * tired, pow(cost, -(.3 + .2 * tired)));
+  /* a fall of n out of a hundred: how long no breath comes, how long until it is right again (seconds), what it takes of her stamina, how much harder she breathes after it. The spasm is minutes in life [S], pressed together here [G] */
+  function winded(n) { const k = ss(5, 34, n); return { k, hold: k > .02 ? .30 + 1.0 * k : 0, back: 1.5 + 6 * k, stam: 26 * k, e: .06 + .34 * k }; }
+  /* out of breath, a body sways more and its feet land less surely [S]: 0 to 1 */
+  const unsteady = e => ss(.38, .90, e);
   /* === RULES END === */
-  B.rules = { walkCost, runCost, power, share, vent, follow, rate, deep, toll, left };
+  B.rules = { walkCost, runCost, power, share, vent, follow, rate, deep, toll, left, winded, unsteady };
+  /* the wind knocked out of whoever is played */
+  let fellAt = -1e9; B.knock = n => { if (!CFG.on || !(n > 0) || isCreative()) return; const t = performance.now(); if (t - fellAt < 400 && t >= fellAt) return; fellAt = t; const q = winded(n); B.falls++; B.hold = max(B.hold, q.hold); if (q.k > B.wind) { B.wind = q.k; B.back = q.back; } P.stam = max(0, P.stam - q.stam); B.me.fast = min(B.me.fast + q.e, max(0, 1.05 - B.me.slow)); B.me.e = B.me.fast + B.me.slow; };
+  const heal = dt => { if (B.hold > 0) B.hold = max(0, B.hold - dt); else if (B.wind > 0) B.wind = max(0, B.wind - dt / B.back); };
+  B.shaky = () => CFG.on && B.me.live ? unsteady(B.me.e) : 0;
+  { const old = damagePlayer; damagePlayer = function (n, src) { const h = P.hp, r = old.apply(this, arguments); if (src === 'fall' && P.hp < h && !P.dead) try { B.knock((h - P.hp) * 3); } catch (e) { fail(e); } return r; }; }
 
   /* ---------- everybody near: asked by 023 for each body it draws. st: that body's state there; gap: seconds since it was last drawn ---------- */
   B.of = (dn, st, gap, v) => {
     if (!CFG.on) return null; const M = st.breath16 || (st.breath16 = { fast: 0, slow: 0, e: 0, x: 0 });
     const l = HH.stride16 && HH.stride16.people.get(dn.uid), F = l && l[0];
-    if (mine(dn) && B.me.live) { M.fast = B.me.fast; M.slow = B.me.slow; M.e = B.me.e; return M; }
+    if (mine(dn) && B.me.live) { M.fast = B.me.fast; M.slow = B.me.slow; M.e = B.me.e; M.still = B.hold > 0; return M; }
     const i = F && F.w > .3 ? F.inc : 0; follow(M, share(power(v, i, 1), F ? F.old : 0), clamp(gap, 0, 8)); return M;
   };
   let uid = null, years = 0, askAt = -1e9; function me() { const t = performance.now(); if (t - askAt > 500 || t < askAt) { askAt = t; try { uid = playerDNA().uid; const l = HH.stride16.people.get(uid); if (l && l[0]) years = l[0].old; } catch (_) { uid = null; } } return uid; }
@@ -65,10 +77,10 @@ HH.breath16 = (() => {
   }
   { const old = updatePlayer; updatePlayer = function (dt) {
       const E = HH.effort16; let her = false, on = false, s0 = 0, mx = 0, mz = 0; try { her = !!E && E.on(); on = CFG.on && !her && !!E && !isCreative() && foot(); } catch (e) { fail(e); }
-      if (on) { s0 = P.stam; mx = inp.mx; mz = inp.mz; const k = B.pace = left(cost, 1 - ss(.05, .5, s0 / 100)) * (B.grade < -.27 ? E.rules.brake(B.grade) : 1); inp.mx *= k; inp.mz *= k; } else B.pace = 1;
+      if (on) { s0 = P.stam; mx = inp.mx; mz = inp.mz; const k = B.pace = left(cost, 1 - ss(.05, .5, s0 / 100)) * (B.grade < -.27 ? E.rules.brake(B.grade) : 1) * (1 - .4 * B.wind); inp.mx *= k; inp.mz *= k; } else B.pace = 1;
       let r; try { r = old.apply(this, arguments); } finally { if (on) { inp.mx = mx; inp.mz = mz; } }
       try {
-        const t = clamp(+dt || 0, 0, .1), v = hypot(P.vx, P.vz), land = her || foot(); B.me.live = land && !isCreative();
+        const t = clamp(+dt || 0, 0, .1), v = hypot(P.vx, P.vz), land = her || foot(); heal(t); if (on && B.wind > .3) P.stam = min(P.stam, s0); B.me.live = land && !isCreative();
         if (!land) { seen = false; cost = 1; follow(B.me, v > .5 && !P.flying ? .35 : 0, t); }
         else {
           climb(t); const i = her ? E.grade : B.grade; me();
@@ -78,8 +90,8 @@ HH.breath16 = (() => {
       } catch (e) { fail(e); }
       return r;
     }; }
-  B.reset = () => { B.me.fast = B.me.slow = B.me.e = 0; seen = false; cost = 1; B.grade = 0; };
-  B.trace = () => ({ e: +B.me.e.toFixed(3), x: +B.me.x.toFixed(2), bpm: Math.round(rate(B.me.e)), grade: +B.grade.toFixed(2), cost: +cost.toFixed(2), pace: +B.pace.toFixed(2), stam: Math.round(P.stam), err: B.err });
+  B.reset = () => { B.me.fast = B.me.slow = B.me.e = 0; seen = false; cost = 1; B.grade = 0; B.wind = B.hold = 0; };
+  B.trace = () => ({ e: +B.me.e.toFixed(3), x: +B.me.x.toFixed(2), bpm: Math.round(rate(B.me.e)), grade: +B.grade.toFixed(2), cost: +cost.toFixed(2), pace: +B.pace.toFixed(2), stam: Math.round(P.stam), wind: +B.wind.toFixed(2), hold: +B.hold.toFixed(2), err: B.err });
   return B;
 })();
 /* ===================== [BREATH AND HILLS 16] END ===================== */

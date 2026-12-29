@@ -12,7 +12,7 @@
 HH.herHair16 = (() => {
   'use strict';
   const { sin, cos, min, max, hypot, atan2, sqrt, PI, floor } = Math, cl = (x, a, b) => x < a ? a : x > b ? b : x, sm = (a, b, x) => { const u = cl((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); }, mix = (a, b, t) => a + (b - a) * t;
-  const T = HH.titleShore16, W = HH.walkHome16, SM = SUPPERMAT16, FAN = Float32Array.of(0, 0, 0, 0), SUNK = new Float32Array(7), SUN0 = [-1, .05, 0];
+  const T = HH.titleShore16, W = HH.walkHome16, SM = SUPPERMAT16, FAN = Float32Array.of(0, 0, 0, 0), SUNK = new Float32Array(7), CUTAT = new Float32Array(4), SUN0 = [-1, .05, 0];
   /* u: how far her hand has got with it, 0 to 1 (1: it lies over the shoulder). wind: metres a second at her head now */
   const H = { err: null, u: 0, wind: 0, eff: 0, on: true, side: 1, grip: new Float32Array(3), live: false, st: null, blow: [.95, .52, .42, .40, .44, .46, .46, .4] };
 
@@ -82,8 +82,10 @@ HH.herHair16 = (() => {
         const k = kit(M), n = k.M.G * k.M.N, u = H.u = doors ? 1 : H.u, t = T.hold != null ? T.hold : now, eff = air(t, film), dx = cos(T.AIRDIR), dz = sin(T.AIRDIR), over = u > 0; st.herHair16 = true; H.st = T.hair = st;
         const Q = over ? k.z : k.m; if (over) comb(k, u); { const s = 1 + .13 * cl(eff / 14, 0, 1) * (1 - sm(.1, .4, u)) + (over ? .10 * sm(.2, .8, u) : 0); for (let i = 0; i < n; i++) Q.len[i] = M.len[i] * s; }   /* pulled, its waves straighten and it is a little longer */
         if (film) { ax = dx * eff; az = dz * eff; ay = eff * (.16 + .10 * sin(.9 * t)); }
+        /* after a cut to her walking, the hair is on its way with her already: standing still in the air it was left behind and whipped after her */
+        if (CUTAT[3]) { CUTAT[3] = 0; const q = cl(now - st.t, 0, .07), X = B[44] - CUTAT[0], Y = B[45] - CUTAT[1], Z = B[46] - CUTAT[2]; if (q > .001 && hypot(X, Y, Z) < .3) for (let i = 0; i < n; i++) { const o = i * 3; st.x[o] += X; st.x[o + 1] += Y; st.x[o + 2] += Z; st.v[o] += X / q; st.v[o + 1] += Y / q; st.v[o + 2] += Z / q; } }
         const t0 = st.t, r0 = st.resets; was.call(this, Q, st, B, now, ax, ay, az, y); let dt = st.resets === r0 ? cl(now - t0, 0, .07) : 0;
-        if (st.resets !== r0 && (film || over)) { for (let i = 1; i <= 26; i++) { was.call(this, Q, st, B, now + i / 15, ax * (.8 + .2 * sin(i * .5)), ay, az * (.8 + .2 * sin(i * .5)), y); if (film) flutter(st, eff, t + i / 15, 1 / 15, dx, dz); } st.t = now; }   /* a cut: the wind has been blowing all the time */
+        if (st.resets !== r0 && (film || over)) { for (let i = 1; i <= 26; i++) { was.call(this, Q, st, B, now + i / 15, ax * (.8 + .2 * sin(i * .5)), ay, az * (.8 + .2 * sin(i * .5)), y); if (film) flutter(st, eff, t + i / 15, 1 / 15, dx, dz); } st.t = now; CUTAT[0] = B[44]; CUTAT[1] = B[45]; CUTAT[2] = B[46]; CUTAT[3] = 1; }   /* a cut: the wind has been blowing all the time */
         if (film) flutter(st, eff * (1 - .8 * sm(.1, .4, u)), t, dt, dx, dz); if (H.tau != null) { world(B, 1, M.O, AT, 0, H.grip, 0); H.known = true; if (over && u < 1) hold(k, st, B, u, dt || 1 / 60); }
         const x = st.x, d = st.disp, rr = k.rr; for (let i = 0; i < n; i++) { const o = i * 3; world(B, 2, M.O, M.rest, o, rr, o); const b = i % M.N ? 1 : 0; d[o] = (x[o] - rr[o]) * b; d[o + 1] = (x[o + 1] - rr[o + 1]) * b; d[o + 2] = (x[o + 2] - rr[o + 2]) * b; }
         const blow = film && !over && T.LOOK.mood > 0; if (blow) { const f = cl(eff / 13, 0, 1.2); FAN[0] = .006 * f; FAN[1] = .010 * f; FAN[2] = .008 * f; FAN[3] = .008 * f; st.fan = FAN; } else st.fan = null; st.wind = blow;
