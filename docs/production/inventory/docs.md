@@ -107,5 +107,5 @@
 | [docs/WOUNDS.md](../../WOUNDS.md) | 15330 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
-| [docs/opening-music.md](../../opening-music.md) | 2187 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 77995 |
+| [docs/opening-music.md](../../opening-music.md) | 2233 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 78398 |

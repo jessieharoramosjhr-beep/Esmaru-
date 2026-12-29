@@ -1,10 +1,10 @@
 # Opening music · task 89
 
-29 December 2026 · Review on `music/89-worn-path` · [Tracker checkpoint](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/98e51ef96cae6e28139e17209804e3d610d763d5)
+29 December 2026 · Jessie approved both songs · [PR 18](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/18) · [Tracker checkpoint](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/98e51ef96cae6e28139e17209804e3d610d763d5)
 
 [Listen to the transition](../qa/opening-music/Shore-to-Village.mp3) · 1 min 38 s. Start at 0:40 to hear the handover.
 
-Jessie asked for two songs under one task. The first replaces the familiar music when the game opens. The second grows out of it as Lisuna walks into the village. These are original instrumental drafts made with Sound for listening only. Nothing in the game has changed.
+Jessie asked for two songs under one task. The first replaces the familiar music when the game opens. The second grows out of it as Lisuna walks into the village. The two original instrumentals made with Sound are ready for integration. Nothing in the game has changed.
 
 ## The two songs
 
@@ -19,4 +19,4 @@ The preview starts the walk at 0:48 and lets the menu fade out by 0:52 with an e
 
 Listened through both drafts and compared the join with and without the overlap. All three WAVs and MP3s decode. The WAVs run 52, 50 and 98 seconds. The preview peaks at −6.7 dBFS. These review files contain music alone.
 
-Next, ask Jessie to listen to the handover. Before putting it in play, test an immediate start, a long menu wait, a pause while loading and a fast approach to the first door against the scene branch. Check on iPhone speakers with voices, effects and music volume zero. None of those in-game tests has run. The title and Four Doors remain with their scene owners.
+Next, connect the two tracks to the menu and walk. Test an immediate start, a long menu wait, a pause while loading and a fast approach to the first door against the scene branch. Check on iPhone speakers with voices, effects and music volume zero. None of those in-game tests has run. The title and Four Doors remain with their scene owners.
