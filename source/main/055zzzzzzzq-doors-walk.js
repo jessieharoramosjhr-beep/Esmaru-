@@ -179,8 +179,19 @@ HH.doorsWalk16 = (() => {
   const CAM = { x: 0, y: 0, z: 0, fov: 40 }, AIM = { x: 0, y: 0, z: 0 }; let viewT = 0, anew = false;
   const view = n => { if (R.view !== n) { R.view = n; anew = !n; viewT = 0; U.slit.style.display = n === 'slit' ? 'block' : 'none'; } };
   const COLD = [.34, .52, 1];
+  /* From beside her own door, back at her as she comes: only from where nothing stands between (the old dragon tree by the door hid her altogether on one island). Without such a place she is simply followed */
+  const LIT = { ok: false, x: 0, y: 0, z: 0 }, BOLE = { dragonold: 1.7, drago: 1.0 };
+  function litPlace() {
+    LIT.ok = false; let best = 0; const g = home.y + 1.01, a = [], b = [];
+    for (const dx of [1.7, -1.7, 1.15, -1.15, 2.6, -2.6]) for (const dz of [5.7, 6.6, 7.6]) for (const up of [1.12, 1.42]) {
+      const x = home.cx + dx, z = home.cz + dz, y = max(g, c117Gy(x, z)) + up; if (cameraBlocked104(x, y, z, .28)) continue; let n = 0, seen = 0, d = 0;
+      for (let i = N - 7; i <= N - 3; i++) { const q = way[max(0, i)], gy = c117Gy(q.x, q.z); n++; const L = hypot(q.x - x, q.z - z); if (i === N - 3) d = L; if (L < 1.7) { seen = -9; break; } a[0] = x; a[1] = y; a[2] = z; b[0] = q.x; b[1] = gy + 1.2; b[2] = q.z; if (!los105(a, b)) continue; b[1] = gy + .5; if (!los105(a, b)) continue;
+        let free = true; for (const t of treeCanopies) { if (abs(t.x - x) > 14 || abs(t.z - z) > 14) continue; const u = cl(((t.x - x) * (q.x - x) + (t.z - z) * (q.z - z)) / (L * L), 0, 1); if (hypot(x + (q.x - x) * u - t.x, z + (q.z - z) * u - t.z) < (BOLE[t.sp] || .5)) { free = false; break; } } if (free) seen++; }
+      const w = seen === n ? 10 - abs(d - 2.8) : 0; if (w > best) { best = w; LIT.ok = true; LIT.x = x; LIT.y = y; LIT.z = z; }
+    }
+  }
   function lens(h) {
-    const drift = S.reduce ? 0 : min(1, viewT / 6), G = H && H.y + 1.01, dir = way[min(N - 1, I[2] + 5)].x > (H ? H.cx : 0) ? 1 : -1;
+    const drift = S.reduce ? 0 : min(1, viewT / 6), G = H && H.y + 1.01, dir = way[cl(I[2] + 5, 0, N - 1)].x > (H ? H.cx : 0) ? 1 : -1;
     switch (R.view) {
       case 'ruin': { const q = D.H[0], g = q.y + 1.01; CAM.x = q.cx - .62 + drift * .05; CAM.y = g + .98; CAM.z = q.cz + 1.35; AIM.x = q.cx + .16; AIM.y = g + .92; AIM.z = q.cz + 6; CAM.fov = 46; break; }
       case 'tied': { const q = D.H[1]; CAM.x = q.cx + (P.x - q.cx) * .72; CAM.z = P.z + 2.25; CAM.y = max(c117Gy(CAM.x, CAM.z), c117Gy(P.x, P.z)) + 1.05; AIM.x = q.cx + (P.x - q.cx) * .45; AIM.y = q.y + 1.01 + .72; AIM.z = q.cz + 4.4; CAM.fov = 43; break; }
@@ -188,7 +199,7 @@ HH.doorsWalk16 = (() => {
       case 'wait': CAM.x = H.cx + 1.12; CAM.y = G + 1.10; CAM.z = H.cz + 5.72 - drift * .12; AIM.x = H.cx - .02; AIM.y = G + 1.06; AIM.z = H.cz + 4.62; CAM.fov = 34; break;
       case 'path': CAM.x = H.cx - 1.05 * dir; CAM.y = G + 1.16; CAM.z = H.cz + 7.9; AIM.x = H.cx + .02; AIM.y = G + .92; AIM.z = H.cz + 4.6; CAM.fov = 36; break;
       case 'slit': CAM.x = H.cx - .01; CAM.y = G + 1.02; CAM.z = H.cz + 4.44; AIM.x = H.cx + .05 * dir; AIM.y = G + .84; AIM.z = H.cz + 9; CAM.fov = 34; break;
-      case 'lit': { const g = home.y + 1.01, s = way[max(0, N - 9)].x > home.cx ? 1 : -1; CAM.x = home.cx - 1.75 * s; CAM.y = g + 1.04; CAM.z = home.cz + 6.0; const a = way[max(0, N - 8)]; AIM.x = a.x + (P.x - a.x) * .5; AIM.y = c117Gy(a.x, a.z) + .95; AIM.z = a.z + (P.z - a.z) * .5; CAM.fov = 42; break; }
+      case 'lit': CAM.x = LIT.x; CAM.y = LIT.y; CAM.z = LIT.z; AIM.x = P.x + (home.cx - P.x) * .16; AIM.y = c117Gy(P.x, P.z) + .86; AIM.z = P.z + (home.cz + 5 - P.z) * .16; CAM.fov = 40; break;
       case 'edge': CAM.x = home.cx + .78 - drift * .06; CAM.y = home.y + 1.01 + 1.14; CAM.z = home.cz + 8.75 - drift * .16; AIM.x = home.cx - .04; AIM.y = home.y + 1.01 + .98; AIM.z = home.cz + 4.6; CAM.fov = 38; break;
       default: return false;
     }
@@ -258,7 +269,8 @@ HH.doorsWalk16 = (() => {
   function* pause(s) { for (let t = 0; t < s; t += DT) { if (leaves()) { LEFT.v = true; return false; } third(); yield; } return true; }
   function third() { if (!IN.knock || mem.third) return; mem.third = true; K.want = true; HAND.mode = 'knock'; HAND.to = 1; HAND.stopT = 0; }   /* the hand comes up, and stops short of the wood */
   function* atHers() {
-    state('DOOR'); H = D.H[2]; for (;;) { yield* come(); if (yield* knocks()) break; still(false); view(''); let back = false; while (!back) { const d = near(T.x, T.z); if (d < .8 && IN.push < .2) back = true; else if (d > 2.6 + STEP * 3 || R.at > I[2] + 6 || R.at < I[2] - 8) { if (!mem.back) { mem.back = true; lookAt(H.cx, H.cz + 4.4); yield* line(11); lookOff(); } back = true; } yield; } }
+    state('DOOR'); H = D.H[2]; for (;;) { yield* come(); if (yield* knocks()) break; still(false); view(''); yield* go([T.x, H.cz + 6.1], 1.2, .3);   /* two steps off the sill by herself: seen from behind, back is not the way it was */
+      let back = false; while (!back) { const d = near(T.x, T.z); if (d < .8 && IN.push < .2) back = true; else if (d > 2.6 + STEP * 3 || R.at > I[2] + 6 || R.at < I[2] - 8) { if (!mem.back) { mem.back = true; lookAt(H.cx, H.cz + 4.4); yield* line(11); lookOff(); } back = true; } yield; } }
     const t0 = R.t; LEFT.v = false; IN.off = 0; let ok = yield* pause(.55); if (ok) { ok = yield* told(5, .35); if (!K.want) { HAND.to = 0; HAND.fTo = 0; } }
     if (ok) { hold = .5; play(L.listen); B.nodTo = .02; lookAt(H.cx + .25, H.cz + 4, .02, .8); ok = yield* pause(3.6); hold = 1; lookOff(); }
     if (ok) ok = yield* told(6, 1.9);
@@ -276,7 +288,7 @@ HH.doorsWalk16 = (() => {
   function* homeBeats() {
     state('HOME'); mem.left = R.t; while (left() > HOME_CALL) yield; const arrive = arrival(); let here = false, t = 0, n = 0; const step = () => { if (!here) here = arrive.next().done; };
     say('ivo'); while (cur) { step(); yield; } for (t = 0; t < .12; t += DT) { step(); yield; } say('ralena'); while (cur) { step(); yield; }
-    play(L.ivoLaugh); for (t = 0; n < 4 || !here; t += DT) { if (n === 0 && t > .7) { n++; play(L.ashaLaugh); if (left() > 4 && left() < 13) view('lit'); } if (n === 1 && t > 2.5) { n++; play(L.laugh); } if (n === 2 && t > 4.1) { n++; hum = play(L.hum, .8); } if (n === 3 && t > 6.0) { n++; } if (R.view === 'lit' && (t > 5.2 || left() < 3)) view(''); again(); step(); yield; }
+    let lit = false, litAt = 0; play(L.ivoLaugh); for (t = 0; n < 4 || !here; t += DT) { if (n === 0 && t > .7) { n++; play(L.ashaLaugh); litPlace(); } if (n === 1 && t > 2.5) { n++; play(L.laugh); } if (n === 2 && t > 4.1) { n++; hum = play(L.hum, .8); } if (n === 3 && t > 6.0) { n++; } if (LIT.ok && !R.view && !lit && n > 0 && left() < 7.5 && left() > 4) { lit = true; litAt = t; view('lit'); } if (R.view === 'lit' && (t - litAt > 4.6 || left() < 3 || near(LIT.x, LIT.z) < 1.5)) view(''); again(); step(); yield; }
     /* just short of the light. She listens to them, and wipes her face before anybody can see it */
     view('edge'); yield* rest(.9); HAND.mode = 'wipe'; HAND.wipe = 0; HAND.to = 1; for (t = 0; t < 1.5; t += DT) { HAND.wipe = sm(.35, 1.25, t); again(); yield; } HAND.to = 0; yield* rest(.55); const q = say(9); while (cur === q) { again(); yield; }
     for (t = 0; ; t += DT) { again(); if (t > .25 && IN.push > .4) break; yield; }   /* the last step is the player's. If nobody takes it, the family goes on without her */
