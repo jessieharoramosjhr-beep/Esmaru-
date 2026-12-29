@@ -301,30 +301,34 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
   /* The same for a cape and the upper arms under it: an elbow swung back went through the hide instead of lifting it. Only the strips that hang on the arm's own side, and only from close by (6 cm): an
      arm that has come out in front of the cape stays out, and the cape hangs behind it. Forearms are left to 032: they come and go under the edge */
   const ARMS16 = new Set([3, 5]);
+  /* A step asks three times for every point and once for every cell, and most of a skirt hangs nowhere near a leg: the first time round, who is within 2.5 cm of being touched is written down (`near16`, one bit a limb), and after that only those are asked */
+  const NEAR = .025; let near = 0;
   function ways(pc) {   /* the way out for each strip, square to the hang of the cloth beside it */
     const C = pc.C, R = pc.R, M = pc.restM, W = new Float32Array(C * 2), r = R >> 1; for (let a = 0; a < C; a++) { const i = ((pc.closed ? (a + C - 1) % C : Math.max(0, a - 1)) * R + r) * 3, j = ((pc.closed ? (a + 1) % C : Math.min(C - 1, a + 1)) * R + r) * 3, o = (a * R + r) * 3; let x = -(M[j + 2] - M[i + 2]), z = M[j] - M[i]; const d = Math.hypot(x, z) || 1, k = x * M[o] + z * M[o + 2] < 0 ? -1 / d : 1 / d; W[a * 2] = x * k; W[a * 2 + 1] = z * k; }
     return pc.ways16 = W;
   }
+  function wide(P) { const n = P.r.length / P.NS, w = new Float32Array(P.NS); for (let s = 0; s < P.NS; s++) for (let a = 0; a < n; a++) w[s] = Math.max(w[s], P.r[s * n + a]); return P.wide16 = w; }   /* how wide a limb is at each height, once */
   function outward(P, bo, B, inv, io, p, o, ux, uz, m, sc, far) {   /* 1: moved, and HIT16 holds by how much */
-    const x = p[o], y0 = p[o + 1], z = p[o + 2], ly = inv[io + 1] * x + inv[io + 5] * y0 + inv[io + 9] * z + inv[io + 13]; if (ly < P.y0 - P.dy * .3 || ly > P.y1 + P.dy * .3) return 0;
+    const x = p[o], y0 = p[o + 1], z = p[o + 2], ly = inv[io + 1] * x + inv[io + 5] * y0 + inv[io + 9] * z + inv[io + 13]; near = 0; if (ly < P.y0 - P.dy * .3 || ly > P.y1 + P.dy * .3) { near = ly > P.y0 - P.dy * .3 - NEAR && ly < P.y1 + P.dy * .3 + NEAR ? 1 : 0; return 0; }
     let yy = (ly - P.y0) / P.dy, s = 0; yy = yy < 0 ? 0 : yy > P.NS - 1 ? P.NS - 1 : yy; if (P.NS > 1) { s = yy | 0; if (s > P.NS - 2) s = P.NS - 2; } const f = P.NS > 1 ? yy - s : 0, s1 = P.NS > 1 ? s + 1 : s, cx = P.cx[s] + (P.cx[s1] - P.cx[s]) * f, cz = P.cz[s] + (P.cz[s1] - P.cz[s]) * f;
-    const dx = inv[io] * x + inv[io + 4] * y0 + inv[io + 8] * z + inv[io + 12] - cx, dz = inv[io + 2] * x + inv[io + 6] * y0 + inv[io + 10] * z + inv[io + 14] - cz, mm = m / sc, side = dx * -uz + dz * ux, along = dx * ux + dz * uz, big = P.rmax + mm;
-    if (along >= big || side > big || side < -big || along < -big - far) return 0;
+    const dx = inv[io] * x + inv[io + 4] * y0 + inv[io + 8] * z + inv[io + 12] - cx, dz = inv[io + 2] * x + inv[io + 6] * y0 + inv[io + 10] * z + inv[io + 14] - cz, mm = m / sc, side = dx * -uz + dz * ux, along = dx * ux + dz * uz, wd = P.wide16 || wide(P), big = wd[s] + (wd[s1] - wd[s]) * f + mm;
+    if (along >= big || side > big || side < -big || along < -big - far) { near = along < big + NEAR && side < big + NEAR && side > -big - NEAR && along > -big - far - NEAR ? 1 : 0; return 0; } near = 1;
     let up = Math.sqrt(Math.max(0, big * big - side * side)), R = big; for (let k = 0; k < 2; k++) { R = isw117Rad(P, ly, Math.atan2(up * uz + side * ux, up * ux - side * uz)) + mm; up = Math.sqrt(Math.max(0, R * R - side * side)); }
     if (along >= up || Math.abs(side) > R * .86) return 0;
     const g = up - along, gx = ux * g, gz = uz * g, wx = B[bo] * gx + B[bo + 8] * gz, wy = B[bo + 1] * gx + B[bo + 9] * gz, wz = B[bo + 2] * gx + B[bo + 10] * gz; p[o] += wx; p[o + 1] += wy; p[o + 2] += wz; HIT16[0] = wx; HIT16[1] = wy; HIT16[2] = wz; return 1;
   }
   function legsIn(st, pc, B, sc, cells) {
-    const cape = pc.kind === 'cape', LIMB = cape ? ARMS16 : LEGS16, far = cape ? .06 : .25, L = st.P.list, S = st.sphA, inv = st.invA, W = pc.ways16 || ways(pc), p = pc.p, q = pc.q, R = pc.R, C = pc.C, m = pc.margin * sc * (cells ? .8 : 1), amax = cells && !pc.closed ? C - 1 : C, c3 = ISW117_CELL;
-    for (let c = 0; c < pc.nc; c++) { const k = pc.cand[c], b = L[k].b; if (!LIMB.has(b)) continue; const side = cape ? Math.sign(st.P.O[b][0]) : 0, P = L[k].P, sx = S[k * 4], sy = S[k * 4 + 1], sz = S[k * 4 + 2], sr = S[k * 4 + 3] + m + far * sc, sr2 = sr * sr;
-      for (let a = 0; a < amax; a++) { const ux = W[a * 2], uz = W[a * 2 + 1]; if (side * ux < -.4) continue; const a1 = a + 1 === C ? 0 : a + 1; for (let r = 1; r < (cells ? R - 1 : R); r++) { const i = a * R + r, o = i * 3;
-        if (!cells) { if (!pc.inv[i]) continue; const dx = p[o] - sx, dy = p[o + 1] - sy, dz = p[o + 2] - sz; if (dx * dx + dy * dy + dz * dz > sr2 || !outward(P, b * 16, B, inv, k * 16, p, o, ux, uz, m, sc, far)) continue; if (cape) pc.sideT[i] = 0;
+    const cape = pc.kind === 'cape', LIMB = cape ? ARMS16 : LEGS16, far = cape ? .06 : .25, L = st.P.list, S = st.sphA, inv = st.invA, W = pc.ways16 || ways(pc), p = pc.p, q = pc.q, R = pc.R, C = pc.C, m = pc.margin * sc * (cells ? .8 : 1), amax = cells && !pc.closed ? C - 1 : C, c3 = ISW117_CELL, F = pc.near16 || (pc.near16 = new Uint8Array(pc.N)), first = !cells && pc.first16 !== false; let bit = 1; if (first) { F.fill(0); pc.first16 = false; }
+    for (let c = 0; c < pc.nc; c++) { const k = pc.cand[c], b = L[k].b; if (!LIMB.has(b)) continue; const I = bit, side = Math.sign(st.P.O[b][0]), off = cape ? -.4 : -.7 /* the other half of a skirt hangs on the other leg */, P = L[k].P, sx = S[k * 4], sy = S[k * 4 + 1], sz = S[k * 4 + 2], sr = S[k * 4 + 3] + m + far * sc, sr2 = sr * sr;
+      for (let a = 0; a < amax; a++) { const ux = W[a * 2], uz = W[a * 2 + 1]; if (side * ux < off) continue; const a1 = a + 1 === C ? 0 : a + 1; for (let r = 1; r < (cells ? R - 1 : R); r++) { const i = a * R + r, o = i * 3;
+        if (!cells) { if (!first && !(F[i] & I) || !pc.inv[i]) continue; const dx = p[o] - sx, dy = p[o + 1] - sy, dz = p[o + 2] - sz; if (dx * dx + dy * dy + dz * dz > sr2) continue; const out = outward(P, b * 16, B, inv, k * 16, p, o, ux, uz, m, sc, far); if (near) F[i] |= I; if (!out) continue; if (cape) pc.sideT[i] = 0;
           /* the push of a leg moves the cloth on; a point brought back from the wrong side is not thrown */ const d = Math.hypot(HIT16[0], HIT16[1], HIT16[2]), g = d > .02 * sc ? 1 - .02 * sc / d : 0; q[o] += HIT16[0] * g; q[o + 1] += HIT16[1] * g; q[o + 2] += HIT16[2] * g; pc.hit[i] = 1; continue; }
         /* the middle of a cell, of its upper edge and of its side: a thigh finds its way through the widest gap */
-        const o1 = (a1 * R + r) * 3; for (let g3 = 0; g3 < 3; g3++) { const A = o, D = g3 === 0 ? o1 + 3 : g3 === 1 ? o1 : o + 3; for (let e = 0; e < 3; e++) c3[e] = g3 ? (p[A + e] + p[D + e]) * .5 : (p[o + e] + p[o + 3 + e] + p[o1 + e] + p[o1 + 3 + e]) * .25;
+        const i1 = a1 * R + r, o1 = i1 * 3; if (!((F[i] | F[i + 1] | F[i1] | F[i1 + 1]) & I)) continue; for (let g3 = 0; g3 < 3; g3++) { const A = o, D = g3 === 0 ? o1 + 3 : g3 === 1 ? o1 : o + 3; for (let e = 0; e < 3; e++) c3[e] = g3 ? (p[A + e] + p[D + e]) * .5 : (p[o + e] + p[o + 3 + e] + p[o1 + e] + p[o1 + 3 + e]) * .25;
           const dx = c3[0] - sx, dy = c3[1] - sy, dz = c3[2] - sz; if (dx * dx + dy * dy + dz * dz > sr2) continue;
           const vx = g3 === 2 ? ux : ux + W[a1 * 2], vz = g3 === 2 ? uz : uz + W[a1 * 2 + 1], v = Math.hypot(vx, vz) || 1; if (!outward(P, b * 16, B, inv, k * 16, c3, 0, vx / v, vz / v, m, sc, far)) continue; const d = Math.hypot(HIT16[0], HIT16[1], HIT16[2]), g = d > .05 * sc ? .05 * sc / d : 1;
-          for (let e = 0; e < 3; e++) { const w = HIT16[e] * g; p[A + e] += w; p[D + e] += w; if (!g3) { p[o + 3 + e] += w; p[o1 + e] += w; } } } } } }
+          for (let e = 0; e < 3; e++) { const w = HIT16[e] * g; p[A + e] += w; p[D + e] += w; if (!g3) { p[o + 3 + e] += w; p[o1 + e] += w; } } } } }
+      bit <<= 1; }
   }
   /* follow() draws a skirt back towards where hips, thighs and shins together would carry it, and with a bent knee that place is inside the leg: it goes out by the same rule. 1: it was, and HIT16 is the way */
   const NOLEGS = typeof location !== 'undefined' && /[?&]legs=0/.test(location.search), AIM16 = new Float32Array(3);
@@ -333,7 +337,8 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
     for (let c = 0; c < pc.nc; c++) { const k = pc.cand[c], b = L[k].b; if (!LEGS16.has(b)) continue; const dx = AIM16[0] - S[k * 4], dy = AIM16[1] - S[k * 4 + 1], dz = AIM16[2] - S[k * 4 + 2], r = S[k * 4 + 3] + .25 * sc; if (dx * dx + dy * dy + dz * dz > r * r || !outward(L[k].P, b * 16, B, st.invA, k * 16, AIM16, 0, W[a], W[a + 1], 0, sc, .25)) continue; hx += HIT16[0]; hy += HIT16[1]; hz += HIT16[2]; n = 1; }
     if (n) { const d = Math.hypot(hx, hy, hz); if (d < 1e-5) return 0; HIT16[0] = hx / d; HIT16[1] = hy / d; HIT16[2] = hz / d; } return n;
   }
-  if (typeof isw117Bodies === 'function' && !NOLEGS) { const b0 = isw117Bodies, c0 = isw117Cells;
+  if (typeof isw117Bodies === 'function' && !NOLEGS) { const b0 = isw117Bodies, c0 = isw117Cells, d0 = isw117Cand;
+    isw117Cand = function (st, pc, sc) { pc.first16 = true; return d0.apply(this, arguments); };
     isw117Bodies = function (st, pc, B, sc) { if ((SKIRT.has(pc.kind) || pc.kind === 'cape') && pc.restM) legsIn(st, pc, B, sc, false); return b0.apply(this, arguments); };
     isw117Cells = function (st, pc, B, sc) { if ((SKIRT.has(pc.kind) || pc.kind === 'cape') && pc.restM) legsIn(st, pc, B, sc, true); return c0.apply(this, arguments); }; }
   function ownBody(name, id, P) {   /* measured once a person; only the slices are kept */
