@@ -213,6 +213,27 @@ To be filled in at step 0.
 `055zzzA` (version line, camera and trees) · `055zzzB` and `game/index.html` (loading pictures, first touch) · `000-b-shader-book` (shaders sent while the title shows: leave it air) ·
 `docs/IPHONE.md` · `docs/PERFORMANCE-MISTAKES.md` · `docs/MOVEMENT.md` · `docs/research/HAIR-MOTION.md`
 
-## 13. Handoff
+## 13. Agreed with Jessie on 29 December 2026
 
-Nothing built. **Next:** claim row 73, then step 0.
+Jessie, after the voice recordings came in, about two changes to the script: "Let's do your suggested changes."
+
+1. **Ivo shouts about 65 ft (20 m) from home,** as the lit door comes into view, not at 30 ft. From his shout to the end of line 09 is about 18 seconds of recorded voice; 30 ft is about 7 seconds of walking. She walks into the laughing.
+2. **The player takes over about 260 ft (80 m) from home,** in the middle of a step and before the first door, so all three doors are walked, never watched. The last shots of the loading walk (bank, far, smoke) play only when a phone needs longer.
+
+Both are written into the script (`tools/scripts/missions/four-doors.py` and the pages made from it).
+
+**Nothing goes live before Jessie has seen a video of the whole thing, rock to front door, with the voices in it, and has said yes.**
+
+## 14. Handoff
+
+Branch `claude/peaceful-bohr-b2y8op`; the row for 73 in `docs/unfinished-work.md` has the newest state. Built so far:
+
+| File | What it does |
+|---|---|
+| `055zzzzzzzm-her-shore.js` | Her rock and the worn path from it to the Reed House, on every story island, the same every time |
+| `055zzzzzzzn-title-shore.js` | The title: she sits on the rock at sunset, on the new Story's own island |
+| `055zzzzzzzo-walk-home.js` | She gets up and walks; that walk is the loading screen |
+| `055zzzzzzzl-wind-hair.js` | The wind in her hair |
+| `055zzzzzzzp-four-doors.js` | The fallen house, the tied house and Aulinai's house beside the path, with their doors. They stay in the world |
+
+**Next:** the walk with the stick from about 80 m out, the knock, the states of section 71's script (captions first, then voices).

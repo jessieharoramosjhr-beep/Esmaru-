@@ -5,7 +5,7 @@ function coll(x,y,z,hw,h){const x0=Math.floor(x-hw),x1=Math.floor(x+hw),y0=Math.
 /* BEGIN [TRAVERSAL v111] shared surface collision · codex
    The visible terrain is a triangle mesh, not a staircase. Only its natural
    soil is replaced here; walls, props, trunks, caves and interior floors stay solid. */
-const WALK111={version:1,world:null,heights:null,road:null,seed:null,patches:new Map(),slope:1.5,skin:.0001,kerb:.36/* a foot goes up on an edge this low without a thought */};
+const WALK111={version:1,world:null,heights:null,road:null,seed:null,patches:new Map(),slope:1.5,skin:.0001,kerb:.5/* a foot goes up on an edge this low without a thought (a full block is climbed, as before) */};
 function terrainPatch111(x,z){
   if(typeof natCol!=='function'||!natCol(x,z))return null;
   const i=x+z*SX,gy=terrainHeights[i],cell=IDX(x,gy,z);
@@ -93,8 +93,8 @@ function moveBody(e,dx,dy,dz,hw,h){
       if(bodyBlocked111(e.x,e.y,e.z,hw,h,terrain)){
         // From open ground onto a flat stone: a doorstep, the edge of a paved lane. The drawn ground beside it can lie a hand
         // lower than the stone, and that hand was a wall (29 Dec: she stopped dead on the way to supper).
-        const rise=terrain&&wasSupported&&dy<=0?Math.floor(y0)+1-y0:1;
-        if(rise<=WALK111.kerb&&!bodyBlocked111(e.x,y0+rise+WALK111.skin,e.z,hw,h,true)){e.y=y0+rise+WALK111.skin;e.onGround=true;continue;}
+        const low=e.y,rise=terrain&&wasSupported&&dy<=0?Math.floor(low)+1-low:1;   // from where the slope has put the feet by now
+        if(rise<=WALK111.kerb&&!bodyBlocked111(e.x,low+rise+WALK111.skin,e.z,hw,h,true)){e.y=low+rise+WALK111.skin;e.onGround=true;continue;}
         e.y=y0;
         e[axis]=terrain?before:(d>0?Math.floor(e[axis]+hw)-hw-WALK111.skin:Math.floor(e[axis]-hw)+1+hw+WALK111.skin);
         if(axis==='x'){e.hitX=true;e.vx=0}else{e.hitZ=true;e.vz=0}
