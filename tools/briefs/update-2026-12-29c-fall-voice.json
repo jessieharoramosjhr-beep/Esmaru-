@@ -1,0 +1,22 @@
+{
+ "label": "E S M A R U   /   29 DECEMBER 2026   •   HER VOICE WHEN SHE FALLS",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Her voice when she falls",
+   "sections": [
+    ["Jessie, 29 December 2026", "“Is there already like voiceover for when she falls, or do you need that?” Jessie recorded eight takes the same night. None of them has a word in it, so nothing is written on the screen."],
+    ["What is heard", "A short fright as her foot goes and the button comes up. A grunt on every blow while she rolls. Landed hard, no air at first, then it comes back. Dead, one breath in and a long one out."],
+    ["When her voice is gone", "The evening after she has screamed herself hoarse, only the breaths with no voice in them are used."]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Her voice when she falls",
+   "sections": [
+    ["Where", "055zzzzzzzl, HH.fallVoice16: say(kind, how hard), warm, stop. Asked by 055zzzzzzzk. Files: game/audio/voice/lisuna, the cuts in CREDITS.md there."],
+    ["Rules", "All nine files are decoded when a walk begins: a fright decoded when it is needed comes after the fall. The two rolls are sixteen grunts; one is played on each blow (HIT). Her pain takes (055zzzzz6) stay for the very worst fall. Test: PART=roll node tests/her-gait.cjs."]
+   ]
+  }
+ }
+}

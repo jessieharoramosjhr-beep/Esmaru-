@@ -57,3 +57,14 @@ Later: "Make sure that the terrain is pushing back ... if it's a mountainous isl
 `055zzzzzzz7-her-run.js` (`HH.effort16`: what the ground costs, her body on it), `055zzzzzzzj-her-gait.js` (`HH.gait16`: the stick, her speeds, her breath), `055zzzzzzzk-her-footing.js` (`HH.footing16`: skid, button, fall, harm, death). To compare: `HH.effort16.cfg.use=false`, `HH.footing16.cfg.on=false`. Tests: `node tests/her-gait.cjs` and `PART=ground` and `PART=roll node tests/her-gait.cjs` (about a minute each; pictures in `qa/her-gait`). Other tests run on the stick alone and without falls: `tests/xbox-pad.cjs` sets `window.__runs16`.
 - **Words over a story go into its dialog (29 Dec).** A story runs in `#secondKnock`, a dialog over everything else on the page. "Catch yourself" and "Mission failed" hung on the page behind it: `display` said shown and nobody could see them. `words()` puts them into the open dialog. A test asks `checkVisibility` and whether they are inside the open dialog, and looks at a picture of the whole page, not only of the canvas.
 - **Dead, seen with her own eyes (29 Dec):** the lens never goes under .19 m over the ground round it; on a bank it used to sink into the hill.
+
+## Her voice when she falls (29 Dec 2026, `055zzzzzzzl`, `HH.fallVoice16`)
+Jessie recorded eight takes with no words for it. Jessie: "Is there already like voiceover for when she falls". Nobody but Jessie can say how they sound; the cuts were made by measuring the files.
+- **Her foot goes:** one of four short frights, as the button comes up. `slip_01` held two good ones, the second is `slip_04`.
+- **Rolling:** her two takes are sixteen grunts one after the other. One is played on every blow (each half turn), so she is heard when she is seen to hit, however long the slope is.
+- **Landed hard:** no air first, then it comes back (two takes). Only from the very worst fall does she cry out as before (`hurt_severe`).
+- **Dead:** everything stops, and half a second later one breath in and a long one out.
+- **The evening her voice is gone** (`055zzzzzzzg`): only the takes with no voice in them.
+- **No caption:** they are breath, not words.
+- **Ready before they are needed:** all nine files are decoded when a walk begins, one after the other. A fright that is still being decoded comes after the fall. They stay in memory (about 2 MB).
+- **Test:** `PART=roll node tests/her-gait.cjs`.
