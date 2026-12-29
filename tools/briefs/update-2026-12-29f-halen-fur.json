@@ -1,0 +1,49 @@
+{
+ "label": "E S M A R U   /   29 DECEMBER 2026   •   HALEN REED, SECOND LOOK",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Halen Reed: hair, eyes and lips, hair on his arms, and his night clothes once more",
+   "sections": [
+    [
+     "His hair, eyes and lips",
+     "The hair is as wide as on Jessie's portraits, nearly black with copper in one lock of seven, the knot bigger. The whites of the eyes are warm and lie in shade; white whites are the first thing that makes a face look painted. Lips that live outdoors are dull and dry, never wet."
+    ],
+    [
+     "His arms and legs",
+     "He has hair on forearms, shins and calves, each hair drawn as itself, brown with sun in it; his chest stays bare. Both as on Jessie's pictures."
+    ],
+    [
+     "His night-watch clothes",
+     "Nearer to Jessie's sheet: the cloak's long goat hair is drawn as single hairs in locks, near black, with a mane that stands up round the neck; the red piece seen from the front and from behind with a seam across it, a belt of twisted rope, folds in the skirt, plain old leather for bag and strap."
+    ],
+    [
+     "Match colours by measuring",
+     "Put the picture and the model in the same light, read the same places on both, and compare numbers. The eye alone called the skirt greyish; it was half again too bright and too green."
+    ],
+    [
+     "Shaggy hides after this one",
+     "Long hair on a garment is always kind 'fur'. Bare strips of colour pass from across a field and look like cut paper from two steps away. Look at every garment from a hand's breadth too."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Hair on anybody's body, and skirts with folds",
+   "sections": [
+    [
+     "Body hair",
+     "BODYHAIR in a cast file, tools/hair/body.py <name>, and 055zzz7r draws it on anybody whose file says bodyhair, where the clothes leave the skin bare. Two people's hairs are kept at once: with a third one near, raise the number of slots first."
+    ],
+    [
+     "Clothes",
+     "New in tools/wear: S.pleats (folds under a belt), gear.cushion (a mane that stands up), gear.rope_belt, gear.tear, gear.worn_hide, and patches that hang past the edge of their piece (over=)."
+    ],
+    [
+     "Tests that read a face",
+     "tests/halen-look.cjs reads the colour of a face on the head as it is drawn, not at a fixed place beside the body: when he looked away at dusk it had measured his hair."
+    ]
+   ]
+  }
+ }
+}

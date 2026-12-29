@@ -9,13 +9,14 @@ Built on growth.py (roots, whorl and the way of every lock); the locks themselve
 step, thinner ones that part from it, single hairs. On top they stand up and fall over; at the sides and behind they hang, four to five centimetres long, each in one slow S, in step with its
 neighbours, so that the wave runs on from lock to lock. Fits anyone.
 long: its length over the brow, metres; tall: how far it stands off the head; loose: how many metres of hair make one turn; full: how many clumps; push: the hand at the brow (growth.py);
-fringe: locks that have fallen back on the forehead, (degrees from the middle, degrees behind the line, length, how far to the side it leans); cap: the same hair under a soft cap"""
+fringe: locks that have fallen back on the forehead, (degrees from the middle, degrees behind the line, length, how far to the side it leans); cap: the same hair under a soft cap;
+beard: a short one with it, single hairs, the one of close-curls.py (BEARD in the cast file; its 'hairs': how many)"""
 from growth import *
 
 FRINGE = ((-10, 4., .058, -.30), (-19, 5., .050, .05), (22, 4., .046, .35))
 
 
-def head(P, look, long, tall, loose, full, push, fringe, cap, seed):
+def head(P, look, long, tall, loose, full, push, fringe, cap, seed, beard=None):
     G = Growth(P, seed=seed, push=push); K, C, H, M, F = P.K, P.C, P.H, P.M, P.far; r = np.random.default_rng(seed + 1); p1, p2 = field(seed + 11, .40), field(seed + 12, .16); an_ear = lambda q: G.ear(q, .3)
 
     def cut(q):
@@ -112,16 +113,18 @@ def head(P, look, long, tall, loose, full, push, fringe, cap, seed):
     p, q, nn = G.roots(int(330 * full), lambda q: S(1, 8, G.inn(q)), seed + 70); L = cut(q) * r.uniform(.6, 1.1, len(q)); X = G.locks(p, q, nn, L, .9 * np.interp(G.th(q), [45, 85], [1., .6]), .30, seed + 71, curl=(.2, 1.), turn=loose, own=.6, meet=0, m=40, most=room(q) * r.uniform(.8, 1.9, len(q)), cap=cap)
     for k in seen(P, X, cap): strand(X[k], nn[k], r.choice(W_.FEW), K * r.uniform(.0012, .0026), rows(L[k], 1.2), 9, r.random() < .5)
     # 8. down and short hairs where the skin begins
-    n = int(np.clip((59400 - M.k) / 6, 100, 1300)); p, q, nn = G.roots(n, lambda q: S(-3.4, .4, G.inn(q)) * S(10, 2, G.inn(q)), seed + 80, tries=14); L = K * r.uniform(.005, .015, len(q)) * (.5 + .5 * S(-2, 4, G.inn(q))); X = G.locks(p, q, nn, L, .55, .10, seed + 81, own=.45, meet=0, off=.0005, m=8, stand=.5)
+    n = int(np.clip((59400 - M.k - (beard.get('hairs', 2200) * 9 if beard else 0)) / 6, 100, 1300)); p, q, nn = G.roots(n, lambda q: S(-3.4, .4, G.inn(q)) * S(10, 2, G.inn(q)), seed + 80, tries=14); L = K * r.uniform(.005, .015, len(q)) * (.5 + .5 * S(-2, 4, G.inn(q))); X = G.locks(p, q, nn, L, .55, .10, seed + 81, own=.45, meet=0, off=.0005, m=8, stand=.5)
     for k in range(len(q)): one(M, resample(X[k], 3)[0], K * r.uniform(.000020, .000042), nn[k])
     # what moves: the front to either side of the middle, the crown, the hair over each ear and the back, each with one lock that swings and carries its neighbours, by how loosely each lies; hair this short only nods
     P.G = [C + np.outer(np.arange(6) * .0004, [0, -1., 0]) + [0, .06, 0]]; P.loose = {-1: 0}; P.farloose = {-1: 0}
     if len(locks) > 40:
         D = np.array([l[4] for l in locks]); y = np.array([l[6] for l in locks]); l_ = np.array([np.linalg.norm(np.diff(l[5], axis=0), axis=1).sum() for l in locks]) / K; pick = []
-        for a, t in ((-20, 46), (20, 46), (180, 34), (-95, 68), (95, 68), (180, 84)): d = direction(np.array([a * DEG]), np.array([t * DEG]))[0]; pick.append(int(np.argmax(D @ d + 2. * np.minimum(l_, .05) - .15 * np.abs(y - .9))))
+        for a, t in ((-20, 46), (20, 46), (180, 34), (-95, 68), (95, 68), (180, 84))[:5 if beard else 6]: d = direction(np.array([a * DEG]), np.array([t * DEG]))[0]; pick.append(int(np.argmax(D @ d + 2. * np.minimum(l_, .05) - .15 * np.abs(y - .9))))
         P.G += [resample(locks[k][5], 6)[0] for k in pick]; near = np.argmax(D @ D[pick].T, 1)
         for l, g, m in zip(locks, near, l_): v = (1 + int(g), float(np.clip(.10 + .55 * l[6] * S(.015, .050, m), .05, .70))); P.loose.update({k: v for k in range(l[0], l[1])}); P.farloose.update({k: v for k in range(l[2], l[3])})
+    if beard:      # its own guide, so that it follows the jaw; the game moves seven at most (STRAND16), so the hair gives one up
+        import importlib.util, os; q = importlib.util.spec_from_file_location('close_curls', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'close-curls.py')); cc = importlib.util.module_from_spec(q); q.loader.exec_module(cc); P.G.append(P.G[0] + [0, .001, 0]); cc.short_beard(P, beard, beard.get('hairs', 2200), guide=len(P.G) - 1)
     print('points', M.k); write(P, P.out, {'least': .032, **DARK, **look, **hat(P, cap)}, hold=9., give=(.010, .35), own=True, pic=W_.PIC, cov=W_.COVER, tight=.35, **(dict(nb=[i for i in range(len(P.G)) for _ in (0, 1)]) if len(P.G) > 1 else {}))
 
 
-def grow(P, look={}, long=.062, tall=1., loose=.086, full=1., push=((-.62, .74), .95, 20.), fringe=FRINGE, cap=(.047, -.08, .08, .0065), seed=3300, **opt): twice(P, lambda c: head(P, look, long, tall, loose, full, push, fringe, c, seed), cap)
+def grow(P, look={}, long=.062, tall=1., loose=.086, full=1., push=((-.62, .74), .95, 20.), fringe=FRINGE, cap=(.047, -.08, .08, .0065), seed=3300, beard=None, **opt): twice(P, lambda c: head(P, look, long, tall, loose, full, push, fringe, c, seed, beard), cap)

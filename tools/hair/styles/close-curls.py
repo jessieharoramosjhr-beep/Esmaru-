@@ -8,22 +8,23 @@ from groom import *
 
 def thick(q, b):
     """how close a short beard stands at a point of the face (0..1), by the same numbers its roots are painted with (cast/<name>.py)"""
+    if 'own' in b: return b['own'](q)          # a beard with a place of its own (cast/halen-reed.py), read off his picture: how close it stands at a point of the shared head
     x, y, z = q.T; ax = np.abs(x); s = np.interp(ax, [.020, .042], b['soft']); d = 1 - S(-s * .85, s * .25, y - np.interp(ax, b['x'], b['y'])); d = d * S(b['low'], b['low'] + .015, y) * S(-.035, -.012, z) * (1 - S(.0700, .0745, ax)); lip = (ax / .0285) ** 2 + ((y - 1.4395) / .0108) ** 2
     return d * np.where(z > .03, S(1.02, 1.30, lip), 1) * (1 - .60 * np.exp(-(((ax - .0175) / .0050) ** 2 + ((y - 1.4285) / .0042) ** 2))) * (1 - .45 * np.exp(-((ax / .0024) ** 2)) * S(1.4495, 1.452, y))
 
 
-def short_beard(P, b, hairs=3150, seed=71):
+def short_beard(P, b, hairs=3150, seed=71, guide=1):
     """a beard kept to a finger's breadth or less with a blade: single coarse hairs, each standing off the skin at its own slant and bending back to it.
     Down the cheeks, forward off the jaw, outward from under the nose. The lower jaw carries what grows on it. No bands of hair: this short, one reads as a scale"""
     H, K, r = P.H, P.K, np.random.default_rng(seed); X, N, I, J, A = (P.face[k] for k in ('P', 'N', 'I', 'jaw', 'at')); g = thick(A, b); t = X[I]; area = np.linalg.norm(np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]), axis=1) / 2; tree = cKDTree(X[g > .001]); near = np.where(g > .001)[0]; P.jaw = J[np.argmin(((A - [0, 1.412, .068]) ** 2).sum(1))]; chin = P.jaw; P.farloose = getattr(P, 'farloose', {})
     def roots(m):
-        nose = (A[I][..., 1].mean(1) > 1.4475) & (np.abs(A[I][..., 0].mean(1)) < .034) & (A[I][..., 2].mean(1) > .03); p = area * g[I].mean(1) * (1 + 1.1 * nose); i = r.choice(len(I), m, p=p / p.sum()); w = r.dirichlet([1, 1, 1], len(i)); q, at, n, j = ((w[:, :, None] * v[I[i]]).sum(1) for v in (X, A, N, J)); d = thick(at, b); ok = r.random(len(i)) < np.clip(d / np.maximum(g[I[i]].mean(1), 1e-3), 0, 1); return zip(q[ok], at[ok], unit(n[ok]), j[ok], d[ok])
+        nose = (A[I][..., 1].mean(1) > 1.4475) & (np.abs(A[I][..., 0].mean(1)) < .034) & (A[I][..., 2].mean(1) > .03); p = area * g[I].mean(1) * (1 + b.get('over', 1.1) * nose); i = r.choice(len(I), m, p=p / p.sum()); w = r.dirichlet([1, 1, 1], len(i)); q, at, n, j = ((w[:, :, None] * v[I[i]]).sum(1) for v in (X, A, N, J)); d = thick(at, b); ok = r.random(len(i)) < np.clip(d / np.maximum(g[I[i]].mean(1), 1e-3), 0, 1); return zip(q[ok], at[ok], unit(n[ok]), j[ok], d[ok])
     def way(q, a, nn, d, m=5, big=1.1, wild=.22):
         x, y, z = a; sg = np.sign(x) or 1.; lip = y > 1.4475 and abs(x) < .034 and z > .03; chinny = np.exp(-(abs(x) / .026) ** 2) * (y < 1.436); low = 1 - S(1.392, 1.408, y); burn = S(1.456, 1.472, y) * (abs(x) > .05)
-        v = np.array([sg * .95, -.62, .10]) if lip else np.array([sg * .10 - x * 2.5, -1., .20 + .55 * chinny + .35 * low - .30 * burn]); L = K * b['long'] * (.92 if lip else np.interp(y, [1.385, 1.40, 1.425, 1.455, 1.50], [.55, .95, 1. + .35 * chinny, .74, .52])) * r.uniform(.62, 1.18) * big * (.55 + .45 * d); v = unit(v); v = unit(v - nn * (v @ nn) * .85 + nn * r.uniform(.22, .62) * (.7 if lip else 1 - .4 * burn) + r.normal(0, wild, 3)); side = np.cross(v, nn) * r.normal(0, .35); c = [q - nn * .0004]
+        v = np.array([sg * .95, -.62, .10]) if lip else np.array([sg * .10 - x * 2.5, -1., .20 + .55 * chinny + .35 * low - .30 * burn]); L = K * b['long'] * (b.get('lip', .92) if lip else np.interp(y, [1.385, 1.40, 1.425, 1.455, 1.50], [.55, .95, 1. + .35 * chinny, .74, .52])) * r.uniform(.62, 1.18) * big * (.55 + .45 * d); v = unit(v); v = unit(v - nn * (v @ nn) * .85 + nn * r.uniform(.22, .62) * (.7 if lip else 1 - .4 * burn) + r.normal(0, wild, 3)); side = np.cross(v, nn) * r.normal(0, .35); c = [q - nn * .0004]
         for i in range(1, m): s = i / (m - 1); w = unit(v - nn * .55 * s + side * s); e = c[-1] + w * L / (m - 1); k = near[tree.query(e)[1]]; c.append(e + N[k] * max(0, .0005 + .0004 * s - (e - X[k]) @ N[k]))
         return np.array(c)
-    def carry(l0, f0, j): k = (1, float(np.clip((j @ chin) / (chin @ chin), 0, 1.1))); P.loose.update({l: k for l in range(l0, P.M.nl)}); P.farloose.update({l: k for l in range(f0, P.far.nl)})
+    def carry(l0, f0, j): k = (guide, float(np.clip((j @ chin) / (chin @ chin), 0, 1.1))); P.loose.update({l: k for l in range(l0, P.M.nl)}); P.farloose.update({l: k for l in range(f0, P.far.nl)})
     for q, a, nn, j, d in roots(hairs): c = way(q, a, nn, d); l0, f0 = P.M.nl, P.far.nl; wire(P.M, c, r.uniform(.000050, .000080), 3, H=H, layer=8, out=np.broadcast_to(nn, (3, 3))); carry(l0, f0, j)
 
 

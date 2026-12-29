@@ -51,7 +51,8 @@ set of clothes through `tools/wear/pack.py` again: which skin a garment hides is
 When a person speaks, `throat()` in `person.py` takes the skin under the chin along with the jaw (before, the jaw slid over a still throat), and `mouth_dark()` in `pack.py` shades the gums and the back of the mouth: no light gets in there.
 
 Switches in `LOOK` and `SKIN` that only some have, so nobody else changes: `LOOK['sharp']` also writes the head's two pictures at 2048
-(`<slug>-skin-2k.jpg`, `-bend-2k.jpg`; phones keep 1024) and shades the eyeballs in smaller steps; `LOOK['lash']` = length of the upper lashes, of the
+(`<slug>-skin-2k.jpg`, `-bend-2k.jpg`; phones keep 1024) and shades the eyeballs in smaller steps; `LOOK['dry']` = 0 to 1, how much of the skin's own grease is gone (a weathered face
+has no white gloss on lip and chin; Halen Reed .6); a beard's `over` = how much closer the drawn hairs stand over the lip than elsewhere; `LOOK['lash']` = length of the upper lashes, of the
 lower ones, width, as shares of Lisuna's (a man's are shorter: long ones read as makeup); `SKIN['brow']['tail']` = how much thinner and lower the outer end
 of the brow is; `stubble(zone=, shade=)` takes a beard zone and a shade of one's own.
 
@@ -78,3 +79,10 @@ clothes are never changed here.
 
 Pictures are kept by address on players' devices (`game/sw.js`). `pack.py` writes a mark of the pictures (`pics`) into the person's `.json` and
 the game asks for `<name>-skin.jpg?v=<pics>`, so a repainted person reaches everyone at once.
+
+## Somebody from pictures (29 Dec 2026, Halen Reed)
+
+- **`photofit.py`** puts a head, a neck and a body onto points read off photographs from the front, half turned and from the side, and says how many millimetres are left. The points of one person lie beside their cast file (`cast/halen-reed-fit.npz`). A side picture is hardly ever quite from the side: its angle is fitted too.
+- **Compare the same view at the same size, laid over each other, for the body as well as the face.** Jessie: "You need to match that more closely, the way that you did with the face."
+- **`beards.py`** paints a beard hair by hair (`bold=`: how thick a painted hair is; too many thin ones turn a moustache grey). **`company.py`**: lips, creases and brow hairs, for each person their own (made for the ship's company, used for Halen too).
+- Order: skin, then body, then pack. `mateo_body.py` stands a man on Mateo's bones and muscles with his own widths.

@@ -57,9 +57,35 @@ def mouth_dark(z, least=.08):
     lip = z['P'][q, 2].max(); dark = lambda p, a, b: 1 - (1 - least) * smoothstep(a, b, lip - p[:, 2]); rim = z['P'][:int(z['nh'])][z['part'][:int(z['nh'])] == 0]; far = cKDTree(rim[cKDTree(z['P'][q]).query(rim)[0] < 1e-4]).query(z['P'][q])[0]; k[q] = (1 - (1 - least) * smoothstep(.003, .015, far)) ** 2; z['x_tongue_lit'] = dark(z['x_tongue_P'], .018, .050) * .8; return k
 
 
+def tuck_mouth(z, room=.0010, most=.008):
+    """the bag behind the lips is everybody's, stretched to each face: on a man with hollow cheeks and a wide smile (Diego) a few of its points came out through the skin beside the nose, as two black holes.
+    A point beside or above the lips that nothing hides from the front when he smiles or purses his lips goes back through the skin by as much, and its neighbours half as far. Who has none keeps every point"""
+    nh = int(z['nh']); I, F, part = z['I'], z['F'], z['part']; T = I[(I < nh).all(1) & (part[I] == 0).all(1)].tolist(); P = z['P'].astype(float); q = np.where(part[:nh] == 3)[0]
+    if not len(q): return 0
+    L, moved, names = I[(part[I] == 3).all(1)], set(), [str(n) for n in z['names']]; ways = [Vector(d).normalized() for d in ((0, 0, 1), (.66, 0, .75), (-.66, 0, .75))]
+    for _ in range(4):
+        push = np.zeros((len(P), 3))
+        for k in (names.index('smile'), names.index('pucker')):
+            X = P + F[:, k]; t = BVHTree.FromPolygons(X.tolist(), T); lip = X[q][np.argmax(X[q, 2])]
+            for i in q[(X[q, 2] > lip[2] - .045) & ((abs(X[q, 0]) > .024) | (X[q, 1] > lip[1] + .004))]:
+                p = Vector(X[i])
+                if sum(t.ray_cast(p + d * .0001, d, .10)[0] is None for d in ways) < 2: continue
+                back = [(h, d) for d in ways for h in (t.ray_cast(p, -d, most)[3],) if h is not None]
+                if back: h, d = min(back, key=lambda b: b[0]); push[i] = max(push[i], -np.array(d) * (h + room), key=np.linalg.norm)
+        hit = np.where(push.any(1))[0]
+        if not len(hit): break
+        moved |= set(hit.tolist()); near = np.intersect1d(np.setdiff1d(np.unique(L[np.isin(L, hit).any(1)]), hit), q)
+        for i in near: j = np.intersect1d(np.unique(L[(L == i).any(1)]), hit); push[i] = push[j].mean(0) / 2
+        P += push
+    z['P'] = P.astype(z['P'].dtype)
+    if moved: print('   inside of the mouth:', len(moved), 'points put back behind the skin')
+    return len(moved)
+
+
 def under_clothes(z, J, deep=.0035, most=.028):
     """skin that clothes cover is drawn in a few millimetres, and further where it would stand out through them: the game's clothes were cut to
-    another body. The edge of what is covered stays where it is, so neck, wrists and shins keep their shape"""
+    another body. The edge of what is covered stays where it is, so neck, wrists and shins keep their shape; and so does the ring where the body meets the head, even under a
+    collar: it went in up to a centimetre there and the neck stood on the shoulders like a pipe (the crew, 26 Dec)"""
     v = np.frombuffer(base64.b64decode(J['v']), '<f4').reshape(-1, 16).astype(float); O = np.array([o[:3] for o in J['O']], float); b0, b2, w2, mat = np.floor(v[:, 9] + .02).astype(int), np.round(v[:, 10]).astype(int), v[:, 11], np.round(v[:, 12]).astype(int) % 32
     sec = (w2 > .5) & (b2 != b0) & (b2 >= 0) & (b2 < len(O)); bone = np.where(sec, b2, b0).clip(0, len(O) - 1); T = ((v[:, :3] + np.where(sec[:, None], v[:, 13:16], 0) + O[bone]) * G).reshape(-1, 3, 3); T = T[np.isin(mat.reshape(-1, 3), (1, 3, 15)).all(1)]
     T = T[np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1) > 1e-9]; tree = BVHTree.FromPolygons(T.reshape(-1, 3).tolist(), np.arange(len(T) * 3).reshape(-1, 3).tolist()); P, N, nh = z['P'].astype(float), z['N'], int(z['nh']); over = np.zeros(len(P)); cov = np.zeros(len(P), bool)
@@ -67,7 +93,7 @@ def under_clothes(z, J, deep=.0035, most=.028):
         p, n = Vector(P[i]), Vector(N[i]); out = tree.ray_cast(p + n * .0002, n, .060)[3]; inn = tree.ray_cast(p, -n, most)[3]
         if inn is not None and (out is None or inn < out): over[i] = inn + .0025; cov[i] = True      # the cloth runs just inside the skin here
         elif out is not None: over[i] = max(0., deep - out) + deep * .6; cov[i] = True
-    body = np.arange(nh, len(P)); open_ = body[~cov[body]]; d = cKDTree(P[open_]).query(P[body])[0]; w = np.zeros(len(P)); w[body] = smoothstep(.003, .020, d); f, inv = weld(P); k = np.zeros(len(f)); np.maximum.at(k, inv, over.clip(0, most) * w); m = Smoother(len(f), inv[z['I']]); k = np.maximum(m.run(k[:, None], np.ones(len(f)), 3, .5)[:, 0], k * .8)[inv]
+    body = np.arange(nh, len(P)); open_ = np.r_[body[~cov[body]], np.where(z['part'][:nh] == 0)[0]]; d = cKDTree(P[open_]).query(P[body])[0]; w = np.zeros(len(P)); w[body] = smoothstep(.003, .020, d); f, inv = weld(P); k = np.zeros(len(f)); np.maximum.at(k, inv, over.clip(0, most) * w); m = Smoother(len(f), inv[z['I']]); k = np.maximum(m.run(k[:, None], np.ones(len(f)), 3, .5)[:, 0], k * .8)[inv]
     z['P'] = (P - N * k[:, None]).astype(z['P'].dtype); print('   under clothes', int(cov.sum()), 'points, drawn in by', (k[cov].mean() * 1000).round(1), 'mm, at most', (k.max() * 1000).round(1)); return cov
 
 
@@ -135,6 +161,7 @@ def calm(V, I, low, high):
 
 def person(L, t, folder, dumps, grooms, slug, brow=260):
     z = dict(np.load(f'{folder}/{slug}.npz', allow_pickle=True)); pics = f'{folder}/{slug}/'; nh, O = int(z['nh']), z['O'].astype(float); J = json.load(open(f'{dumps}/{slug}.json')); W = z['W'].copy(); W[:, 19] += W[:, 26:41].sum(1); W[:, 21] += W[:, 41:56].sum(1); z['W'] = W[:, :26]
+    tuck_mouth(z)
     if 'WH' not in z: under_clothes(z, J)      # a body of its own (anatomy.py) is shown bare: his clothes are fitted to it, not it to them. The old way drew his shins and hips in by up to 2.5 cm
     shade = np.ones(len(z['P'])); f = f'{grooms}/{slug}-shade.npy'; own = np.load(f) if os.path.exists(f) else shade; shade = spread_over(z['P'], own) * mouth_dark(z); z['x_teeth_at'], z['x_tongue_at'] = t['x_teeth_P'], t['x_tongue_P']; cut = float(z['cut']); high = lambda b: (0, O[b][1], 0)
     V, I, head, sc = skin_block(z, None, shade, dict(elbow=high(4), wrist=high(19)), O[19][1] + cut, np.concatenate([t['hP'], z['P'][nh:]])); mid = z['eyes'][:, :3].mean(0) + [0, 0, .04 - t['eyes'][:, 2].mean()]; mid[0] = 0; E, EI = eye_block(z, *((34, 64) if LOOK[slug].get('sharp') else (18, 28)), mid=mid)
@@ -150,7 +177,7 @@ def person(L, t, folder, dumps, grooms, slug, brow=260):
     for nm, q in (('skin', V), ('skinI', I.astype('<u2')), ('farI', np.concatenate([la, lb]).astype('<u2')), *((('phoneI', lighter(P, b, 25500, .0012).astype('<u2')),) if len(b) > 26000 else ()), ('eye', E), ('eyeI', EI.astype('<u2')), ('hair', H), ('hairI', HI.astype('<u2')), *lay, *((('shape', sh[own]),) if 'x_shape' in z else ())): q = q.tobytes(); q += b'\0' * (-len(q) % 4); blocks[nm] = [at, len(q)]; data += q; at += len(q)
     r = lambda v: [round(float(x), 5) for x in v]; look = LOOK[slug]; q = np.argmin(((t['hP'] - [[-.032, 1.499, .056]]) ** 2).sum(1)); q2 = np.argmin(((t['hP'] - [[-.014, 1.441, .070]]) ** 2).sum(1)); K = float(z['skull'][3]) / .982; gr = skin_tone(pics)
     js = dict(version=1, who=slug, origins=[r(o) for o in O[:26]], blocks=blocks, head=head, n=int(I.size), farHead=int(la.size), far=int(la.size + lb.size), eyes=[r(np.r_[e[:3] * G, e[3]]) for e in z['eyes']], eyeIndices=int(EI.size), fine=dict(indices=int(HI.size), lash=nl, hairs=count), morph=[round(s, 6) for s in sc], fineMorph=[round(s, 6) for s in hs],
-              hands=dict(sex=look['sex'], wr=wr, ring=ring, sk=[round(float(v), 3) for v in np.mean(ring, (0, 1))]), dims={k: round(float(v), 4) for k, v in J['D'].items() if isinstance(v, (int, float))}, iris=look['iris'], tones=look['tones'], **({'white': look['white']} if 'white' in look else {}), eyeM=r([*(z['P'][q] * G), .043 * K]), lipM=r([*(z['P'][q2] * G), .018 * K]), tone=gr)
+              hands=dict(sex=look['sex'], wr=wr, ring=ring, sk=[round(float(v), 3) for v in np.mean(ring, (0, 1))]), dims={k: round(float(v), 4) for k, v in J['D'].items() if isinstance(v, (int, float))}, iris=look['iris'], tones=look['tones'], **{k: look[k] for k in ('white', 'dry') if k in look}, eyeM=r([*(z['P'][q] * G), .043 * K]), lipM=r([*(z['P'][q2] * G), .018 * K]), tone=gr)
     if 'WH' in z: import anatomy; hp = anatomy.helpers(O * G); js.update(phone=blocks['phoneI'][1] // 6 * 3 if 'phoneI' in blocks else 0, helpers=[r(h[3] * G) for h in hp], helperOf=[int(h[1]) for h in hp], joints=[[int(h[0]), int(h[1]), h[2], round(-h[4][0], 4), h[4][1], round(-h[4][2], 4), round(-h[4][3], 4)] for h in hp]);
     if 'x_girdle' in z: gd = json.loads(str(z['x_girdle'])); js['helperOf'] += [3, 5] * 10; js['girdle'] = gd; gd['limb'] = limbs(V, z['x_part'])      # the shoulders' own joints and where they go for every way of holding the arm (shoulder/)
     js.update({'layers': js_lay} if js_lay else {})

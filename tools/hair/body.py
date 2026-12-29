@@ -7,7 +7,7 @@ It reads the packed body (game/characters/people/<slug>.json and .bin), so it is
 the numbers of its three points. The file says how many points the skin had; the game leaves the hairs out when that is not so.
 
 Where they grow, how close, how long, how thick and which way they lie comes from hairfield() in tools/people/paint_body.py, the same rule that paints their roots; a person asks for more or less, and for
-another colour, with HAIR in their cast file (WHO below). Research and gaps: docs/research/BODY-ANATOMY.md, section D.
+another colour, with BODYHAIR in their cast file (WHO below; Halen Reed's is an example). Research and gaps: docs/research/BODY-ANATOMY.md, section D.
 
 What a hair is in the file, six bytes: where in its triangle it stands (two), which way it lies (its angle from the triangle's first edge), how long (.15 mm steps), how thick (.25 micrometre steps),
 and how much it bends sideways and stands off (four bits each). The game makes everything else out of that and the skin itself: the normal, how round the body is there, the bones that carry it.
@@ -61,7 +61,7 @@ def chest_way(P, N, lie, r):
 
 def grow(slug):
     import paint_body as bp; from scipy.spatial import cKDTree
-    o = {**WHO, **getattr(__import__('cast').CAST.get(slug), 'HAIR', {})}; where = np.array([{**WHO['where'], **o['where']}[k] for k in ('chest', 'belly', 'pit', 'back', 'upper', 'fore', 'thigh', 'shin')]); r = np.random.default_rng(o['seed']); J, P, N, W, I = load(slug); O = np.array(J['origins'], float) * G; body = np.unique(I); frame = bp.Frame(P[body] * G, W[body], O)
+    C_ = __import__('cast').CAST.get(slug); o = {**WHO, **getattr(C_, 'BODYHAIR', getattr(C_, 'HAIR', {}))}; where = np.array([{**WHO['where'], **o['where']}[k] for k in ('chest', 'belly', 'pit', 'back', 'upper', 'fore', 'thigh', 'shin')]); r = np.random.default_rng(o['seed']); J, P, N, W, I = load(slug); O = np.array(J['origins'], float) * G; body = np.unique(I); frame = bp.Frame(P[body] * G, W[body], O)
     A = P[I]; e1, e2 = A[:, 1] - A[:, 0], A[:, 2] - A[:, 0]; c = np.cross(e1, e2); area = np.linalg.norm(c, axis=1) / 2 * 1e4; fl = c / (np.linalg.norm(c, axis=1, keepdims=True) + 1e-15); fl *= np.sign((fl * N[I].mean(1)).sum(1, keepdims=True))
     field = lambda p, n, w: bp.hairfield(p * G, n * G, w, O, frame, 1.)
     cloth = linen(slug, J['uv'])[I].any(1) & (A.mean(1)[:, 1] > .8); dens = np.where(cloth, 0, field(A.mean(1), fl, W[I].mean(1))['dens'] * o['much'] * where[region(A.mean(1), W[I].mean(1))]); want = dens * area * 2.1; k = np.floor(want + r.random(len(want))).astype(int); t = np.repeat(np.arange(len(I)), k); r.shuffle(t); b = r.random((len(t), 2)); b = np.where(b.sum(1, keepdims=True) > 1, 1 - b, b)
@@ -104,4 +104,6 @@ def look(slug, got, to):
 
 if __name__ == '__main__':
     got = grow(sys.argv[1])
+    f = OUT + sys.argv[1] + '.json'; J_ = json.load(open(f))          # so the game knows there is a file to ask for (Mateo's own module asks by itself)
+    if sys.argv[1] != 'mateo' and not J_.get('bodyhair'): t_ = open(f).read(); i_ = t_.rindex('}'); open(f, 'w').write(t_[:i_] + ',"bodyhair":1' + t_[i_:])
     if 'look' in sys.argv[2:]: look(sys.argv[1], got, sys.argv[-1] if sys.argv[-1].endswith('.png') else sys.argv[1] + '-bodyhair.png')

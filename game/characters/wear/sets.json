@@ -18,5 +18,26 @@
    "mateo"
   ],
   "v": "94311545"
+ },
+ "halen-plain": {
+  "on": [
+   "halen-reed"
+  ],
+  "v": "fd599f51",
+  "for": [
+   "work",
+   "feast",
+   "sleep",
+   "cold"
+  ]
+ },
+ "halen-night": {
+  "on": [
+   "halen-reed"
+  ],
+  "v": "feee5d4a",
+  "for": [
+   "watch"
+  ]
  }
 }

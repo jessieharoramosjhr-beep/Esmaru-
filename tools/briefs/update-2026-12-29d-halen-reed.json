@@ -1,0 +1,79 @@
+{
+ "label": "E S M A R U   /   29 DECEMBER 2026   •   HALEN REED",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Halen Reed: his model",
+   "sections": [
+    [
+     "Jessie, 29 December 2026",
+     "“He should look exactly like in the photos, compare from every angle in the photos I provided.” “Make sure to give extra attention to his eyes and nose. I really don't want him to look like white or Spanish.” Of his people: he should fit them, and he also shouldn't, because he has not been around them."
+    ],
+    [
+     "How he looks",
+     "A Reed: brown, dark hair, near-black eyes. Ten years alone beside the caves: more sun and salt than anyone, copper at the ends of his hair, freckles, a beard nobody trims, hair he ties himself, old scars. None at his throat. A body got from work, lean and firm, not from a gym."
+    ],
+    [
+     "What he wears",
+     "One sleeveless tunic of goat hide with the hair outside, sewn over the edges, a belt of two plaits, laced sandals. No wool, linen, cotton or metal. He works, sleeps and freezes in it. The night-watch clothes on his picture are still to be made."
+    ],
+    [
+     "How somebody is held against pictures",
+     "The same view at the same size, laid over each other, body as well as face, and the distance read off in millimetres. The pictures show the look to aim for and are never put in the game. Page: docs/HALEN.md. Clothes: docs/CLOTHING.md."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Halen Reed has a body",
+   "sections": [
+    [
+     "Where he stands",
+     "Halen Reed, 27, the man by the caves, has his face, body, hair and clothes in the game's files. The story has no place for him yet: nobody meets him until Jessie says so. Jessie's own page about him, with his brother Joss, is kept whole in docs/HALEN.md, with what is decided and what is still a proposal marked."
+    ],
+    [
+     "Research",
+     "What the skulls and the DNA of the first islanders say about their faces is in docs/research/FIRST-ISLANDERS-FACES.md, with its gaps. Their descendants still live on the islands."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Halen Reed, and cloth that hangs right",
+   "sections": [
+    [
+     "Where",
+     "tools/people/cast/halen-reed.py, tools/wear/sets/halen-plain.py, tools/hair/styles/half-tied-curls.py; drawn by 055zzz7b, 055zzz7k and 055zzz6zb wherever a castId is orig.halen-reed. Test: tests/halen-look.cjs."
+    ],
+    [
+     "For everybody",
+     "Cloth that hangs free was let down by its length on the model, though people are drawn smaller: it hung 3 cm too low. Mended in 055zzz7k. A set of clothes needs FOR, or the game changes its wearer into the old wardrobe at bedtime."
+    ],
+    [
+     "In tests",
+     "Look a fire up when it is needed. The story moves it after the start, and two tests stood everybody four metres before it with their backs to it. A test that asks only for “not white” passes on somebody who stands in the dark: ask for brown as well, and look at the pictures. And since 1.14.48 somebody who has not been near gets a body over several pictures: a test that places people waits until they are drawn before it takes its picture (row() in tests/halen-look.cjs)."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+   "title": "Halen Reed on the island",
+   "images": [
+    [
+     "qa/halen-look/1-day-whole.jpg",
+     "By day, whole: the hide tunic, the plaited belt, the laced sandals."
+    ],
+    [
+     "qa/halen-look/2-day-face.jpg",
+     "By day, close: his face, beard, brows and freckles in the game."
+    ],
+    [
+     "qa/halen-look/4-day-reeds.jpg",
+     "Between two other Reeds, Ivo and Willa: of their people, and more sun and salt than either."
+    ],
+    [
+     "qa/halen-look/6-fire.jpg",
+     "By the fire at night."
+    ]
+   ]
+  }
+ }
+}

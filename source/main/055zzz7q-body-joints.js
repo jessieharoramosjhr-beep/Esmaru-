@@ -19,6 +19,8 @@
    How: the game's skin shader takes 56 matrices (055zzz7a). Slots 26 to 55 hold fingers of the sculpted hands, which his
    body never uses, so write() puts the joints there just before the upload and back() returns what was there. No pose,
    no weapon and no first-person view reads them: the bones are exactly where they were.
+   Somebody whose shoulders have not been worked out has two joints a side, blade and shoulder; clothes sewn to those get them
+   the same way (plain(e), Halen Reed's tunic, 29 Dec 2026).
    Nothing is made anew while playing: a few tables are used again and again. Both shoulders take about 20 000
    multiplications for a drawing of him, 17 millionths of a second on the machine that built it.
    Research: docs/research/BODY-ANATOMY.md (how arm, blade and collar bone share the lift; what is seen of it on the
@@ -93,10 +95,17 @@ const BODYJOINT16 = (() => {
       B[o + 15] = 1;
     }
   }
+  /* the same for a body whose shoulders have not been worked out (no `girdle`): two joints a side, blade and shoulder, as write() lays them under the skin. The other sixteen stay unused. Without this Halen's tunic
+     stayed on his chest while the skin of his shoulders rose with the arms, and came out through the back of it */
+  function plain(e) {
+    if (!api.on || !e.Ox || held) return null; const B = HU.bones, C = e.Ox; write(e, null); rows.fill(0);
+    for (let i = 0, k = 0; i < 4; i++) { const o = (AT + i) * 16, c = i * 3; for (let r = 0; r < 3; r++) { const u = B[o + r], v = B[o + 4 + r], w = B[o + 8 + r]; rows[k++] = u; rows[k++] = v; rows[k++] = w; rows[k++] = B[o + 12 + r] - u * C[c] - v * C[c + 1] - w * C[c + 2]; } }
+    back(); return rows;
+  }
   /* the joints of both shoulders for clothes that are sewn to them: three rows each, left and right in turn, already moved back from their places at rest. An arm that is folded away
      (before his own eyes only one is there, 055zzz7t) has none */
   function cloth(e) {
-    const g = e && e.J && e.J.girdle; if (!api.on || !g || !e.Ox || g.slot[0].length !== 10) return null; const B = HU.bones, C = e.Ox; shoulders(e, g, B, false, SEWN);
+    const g = e && e.J && e.J.girdle; if (!g && e && e.J && e.J.joints) return plain(e); if (!api.on || !g || !e.Ox || g.slot[0].length !== 10) return null; const B = HU.bones, C = e.Ox; shoulders(e, g, B, false, SEWN);
     for (let i = 0, k = 0; i < 20; i++) {
       const s = g.slot[i & 1][i >> 1], o = s * 16, c = (s - AT) * 3, a = i & 1 ? 80 : 48; if (!B[a] && !B[a + 1] && !B[a + 2]) { rows.fill(0, k, k += 12); continue; }
       const x = s < 36 ? C[c] : 0, y = s < 36 ? C[c + 1] : 0, z = s < 36 ? C[c + 2] : 0; for (let r = 0; r < 3; r++) { const u = SEWN[o + r], v = SEWN[o + 4 + r], w = SEWN[o + 8 + r]; rows[k++] = u; rows[k++] = v; rows[k++] = w; rows[k++] = SEWN[o + 12 + r] - u * x - v * y - w * z; }

@@ -11,29 +11,34 @@
    are); why they look the way they do: docs/research/PEOPLE-LOOK.md. Who has one: OWN below.
    What drives them: the same bones as before, so every pose, job, sickness and death plays on them; the same mood, talk,
    blink and gaze (LEADSKIN16.read). Someone long dead goes back to the old body, which knows how to decay (ROT16).
+   A body of its own under the clothes (29 Dec 2026, Halen Reed first, who goes bare-chested): a model with `bodypics` and `helpers` in its json is made the way Mateo's is (tools/people/mateo_body.py), so it is
+   drawn the same way too: skin that bends on the ten joints between the bones (BODYJOINT16, 055zzz7q), its muscles and scars as relief (bodybend) and the fine grain over them; on a phone a lighter list of
+   triangles close up and its pictures at half. Without the ten joints such a skin tears open at shoulder, hip and knee, for its points hang on them.
    Frame rules: drawn within 22 m (10 m on phones); past 1.7 m a lighter list of triangles over the same points; loaded before they
    are near enough to be drawn, fourteen at a time at most (seven on phones), the farthest making way; a draw allocates nothing.
    ===================================================================================================================== */
 const PEOPLE16 = (() => {
   const LS = LEADSKIN16, api = { on: true, err: null, draws: 0, far: 0, last: null, sets: new Map() }, root = 'characters/people/';
-  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen', 'aulinai', 'aulinai-before', 'gil']); api.own = OWN;
+  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen', 'aulinai', 'aulinai-before', 'gil', 'halen-reed']); api.own = OWN;
   /* Whoever wears a dress sewn for them (tools/people/dress.py), not one cut at run time by GARB16. Aulinai (Jessie, 25 Dec 2026: "Have her wear the Same outfit as [Lisuna] but in Different
      color", "make sure the colors still make sense, and she has slight variations, and tears that lisuna doesn't have"): Lisuna's own dress carried to her body, over the other shoulder; soot-dark
      hide, sun-bleached palm, ochre pattern, a sea shell; torn, and nobody left to mend it. The brown Aulinai of the flashbacks has it whole. Missing file: GARB16 dresses her as before */
   const SEWN = { 'aulinai': 'aulinai-dress', 'aulinai-before': 'aulinai-before-dress' }; api.sewn = n => { const e = api.sets.get(n); return !!(e && e.dress); };
   api.lift = .02;   /* metres the sewn dress is held in front of the skin under it (uLift, 055zzz7a): she stays covered however she is bent, carried or thrown */
   const low = () => (S.quality ?? 1) === 0 || HU.res < .7, state = new WeakMap();
+  /* what the machine can hold decides how big the pictures of such a body are, not the quality chosen (as for Mateo, 055zzz7l, and Lisuna, 055zzz7) */
+  const holds = () => low() || (() => { try { return iosGpu131 || (navigator.deviceMemory || 8) <= 4 || matchMedia('(pointer:coarse)').matches; } catch (_) { return true; } })();
   let mine = null, swept = 0;
   api.range = () => low() ? 10 : 22;
   /* ---------- loading: a frame between uploads, so nobody's arrival is felt ---------- */
   const frame = () => new Promise(r => requestAnimationFrame(r));
   const image = u => ASTC1500.image(root + u);   /* pressed for the chip where it can be (000z) */
-  function texture(im, half) {
+  function texture(im, half, repeat) {
     const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE0); const old = gl.getParameter(gl.TEXTURE_BINDING_2D), t = gl.createTexture(), an = gl.getExtension('EXT_texture_filter_anisotropic'); let src = im;
     if (half && !im.pressed16) { src = document.createElement('canvas'); src.width = im.width >> 1; src.height = im.height >> 1; const c = src.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(im, 0, 0, src.width, src.height); }
     gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src); gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); if (an) gl.texParameteri(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 4);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.bindTexture(gl.TEXTURE_2D, old); gl.activeTexture(unit); return t;
+    const wr = repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE; gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wr); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wr); gl.bindTexture(gl.TEXTURE_2D, old); gl.activeTexture(unit); return t;
   }
   function buffer(target, bytes) { const at = target === gl.ARRAY_BUFFER ? gl.ARRAY_BUFFER_BINDING : gl.ELEMENT_ARRAY_BUFFER_BINDING, old = gl.getParameter(at), b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, bytes, gl.STATIC_DRAW); gl.bindBuffer(target, old); return b; }
   function get(name) {
@@ -44,18 +49,29 @@ const PEOPLE16 = (() => {
       const V = gl.ARRAY_BUFFER, E = gl.ELEMENT_ARRAY_BUFFER, ask = async u => { const r = await fetch(root + u); if (!r.ok) throw Error(u + ' ' + r.status); return r; };
       const J = await ask(name + '.json').then(r => r.json()), v = J.pics ? '?v=' + J.pics : '';   /* pics: the pictures' own mark, so a changed picture is fetched again (sw.js keeps pictures by address) */
       const sewn = SEWN[name] && ask(SEWN[name] + '.json').then(r => r.json()).then(async q => { const [b, im] = await Promise.all([ask(SEWN[name] + '.bin').then(r => r.arrayBuffer()), image(SEWN[name] + '.jpg?v=' + q.pic)]); return { q, b, im }; }).catch(x => { api.err = String(x && x.message || x); return null; });
-      const [bin, D, ...ims] = await Promise.all([ask(name + '.bin').then(r => r.arrayBuffer()), sewn, ...['skin', 'bend', 'body'].map(k => image(name + '-' + k + '.jpg' + v))]);
+      const own = !!J.bodypics, small = own && holds(), two = own && J.sharp && !small ? '-2k' : '', spare = u => image(u + '.jpg' + v).catch(() => null);
+      const [bin, D, ...ims] = await Promise.all([ask(name + '.bin').then(r => r.arrayBuffer()), sewn, ...['skin', 'bend'].map(k => image(name + '-' + k + two + '.jpg' + v)), two ? spare(name + '-body-2k').then(i => i || image(name + '-body.jpg' + v)) : image(name + '-body.jpg' + v), own ? spare(name + '-bodybend' + two) : null, own ? spare('skin-grain') : null]);
       if (D) { const n = D.q.points * 32, vb = buffer(V, new Uint8Array(D.b, 0, n)), ib = buffer(E, new Uint8Array(D.b, n)); e.gpu.push(vb, ib); await frame(); e.dress = { vb, ib, near: D.q.near, far: D.q.far, rough: D.q.rough, tex: texture(D.im, low()) }; e.tex[3] = e.dress.tex; await frame(); }
       const put = (t, n) => { const b = buffer(t, new Uint8Array(bin, J.blocks[n][0], J.blocks[n][1])); e.gpu.push(b); return b; };
-      e.J = J; e.vb = put(V, 'skin'); await frame(); e.ib = put(E, 'skinI'); e.fb = put(E, 'farI'); await frame();
+      e.J = J; e.vb = put(V, 'skin'); await frame(); if (small && J.phone) { const l = new Uint16Array(J.head + J.phone); l.set(new Uint16Array(bin, J.blocks.skinI[0], J.head)); l.set(new Uint16Array(bin, J.blocks.phoneI[0], J.phone), J.head); J.n = l.length; e.gpu.push(e.ib = buffer(E, l)); } else e.ib = put(E, 'skinI'); e.fb = put(E, 'farI'); await frame();
       e.face = { eyeV: put(V, 'eye'), eyeI: put(E, 'eyeI'), eyeN: J.eyeIndices, eyes: J.eyes.map(v => new Float32Array(v)), fineV: put(V, 'hair'), fineI: put(E, 'hairI'), fineN: J.fine.indices, lashN: J.fine.lash, head: new Float32Array(J.origins[2]), fineMorph: J.fineMorph,
         iris: J.iris.map(v => new Float32Array(v)), white: new Float32Array(J.white || [.43, .375, .315]), tones: new Float32Array(J.tones) };
-      const phone = low(); for (let i = 0; i < 3; i++) { await frame(); e.tex[i] = texture(ims[i], phone && i > 0); }
-      e.O = new Float32Array(78); J.origins.forEach((o, i) => e.O.set(o, i * 3)); e.hands = null; e.state = 1;
+      const phone = low(); for (let i = 0; i < 3; i++) { await frame(); e.tex[i] = texture(ims[i], own ? small && (i === 1 || i === 2 && !ims[3]) : phone && i > 0); }
+      e.bend = e.grain = null; for (let i = 3; i < 5; i++) if (ims[i]) { await frame(); e.tex.push(e[i > 3 ? 'grain' : 'bend'] = texture(ims[i], small, i > 3)); }
+      e.O = new Float32Array(78); J.origins.forEach((o, i) => e.O.set(o, i * 3)); e.Ox = null; if (J.helpers && J.helpers.length === 10) { e.Ox = new Float32Array(30); J.helpers.forEach((o, i) => e.Ox.set(o, i * 3)); } e.hands = null; if (own && J.dims) measure(e); e.state = 1;
     })().catch(x => { free(e); e.state = -1; api.err = String(x && x.message || x); });
     return e;
   }
+  /* Whoever has a body of their own stands on its joints, not on those the game reckons for a stranger of that height: neck, shoulders and hips are where they were built (as for Mateo, 055zzz7l). Known from the
+     moment the model is there; the pose and the plain body for far off are then made anew once (take(), below) */
+  const BODIED = new Map(), told = new WeakSet(), bodied = dn => BODIED.size && dn && dn.uid !== undefined ? BODIED.get(PEOPLEHAIR16.fileOf(dn)) : undefined;
+  function measure(e) {
+    const O = []; for (let i = 0; i < 56; i++) O.push(i < 26 ? e.J.origins[i].slice() : [0, 0, 0]); e.dims = Object.assign({ handW: 1.2 }, e.J.dims, { own16: e.name }); if (typeof HANDSKIN !== 'undefined' && HANDSKIN.fingers) HANDSKIN.fingers(e.dims, O); e.O56 = O; BODIED.set(e.name, e);
+  }
+  { const dims0 = bodyDims; bodyDims = function (dn) { const D = dims0.apply(this, arguments), e = bodied(dn); if (e) Object.assign(D, e.dims); return D; };
+    const orig0 = rig97Origins; rig97Origins = function (D) { const e = D && D.own16 ? BODIED.get(D.own16) : null; return e ? e.O56.map(p => p.slice()) : orig0.apply(this, arguments); }; }
   function free(e) {
+    BODIED.delete(e.name);
     for (const b of e.gpu) gl.deleteBuffer(b); for (const t of e.tex) if (t) gl.deleteTexture(t); if (e.hands) for (const l of e.hands.lod) { gl.deleteBuffer(l.vb); gl.deleteBuffer(l.ib); }
     e.gpu.length = e.tex.length = 0; e.dress = null; e.hands = e.fitting = null; e.face = null; e.state = 0; e.keep = false; if (typeof STRAND16 !== 'undefined' && STRAND16.drop) STRAND16.drop(e.name);
   }
@@ -132,6 +148,7 @@ const PEOPLE16 = (() => {
     mine = null; if (!OWN.has(name)) return undefined; if (!api.on || S.people16 === false || dist > api.range() * 1.8) return null;
     let e = api.sets.get(name); if (!e || !e.state) { if (!space(dist)) return null; e = get(name); } e.used = e.drawn = performance.now(); e.at = dist; if (dist < e.d) e.d = dist; if (e.state !== 1 || dist > api.range()) return null;
     if (opts && opts.corpse63 && gone(dn)) return null;
+    if (e.O56 && !told.has(dn)) { told.add(dn); dn._v = (dn._v || 1) + 1; }
     return mine = e;
   };
   api.drop = () => { mine = null; };
@@ -153,19 +170,22 @@ const PEOPLE16 = (() => {
     let R = state.get(dn); if (!R) { R = { face: LS.face(), dirt: 0, blood: 0, wet: 0, n: 0 }; state.set(dn, R); }
     if ((R.n++ & 15) === 0) { R.dirt = read(hp, 'uDirt'); R.blood = read(hp, 'uBlood'); R.wet = read(hp, 'uBathWet'); }   // asking the driver stalls it: every sixteenth time is enough
     const look = LS.read(R.face, dn, !!(opts && opts.talk), now), far = dist > 1.7, hurt = opts?.face?.encounter16 || 0, dirt = hurt ? hurt * .72 : R.dirt;
-    const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE1); const old1 = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.activeTexture(gl.TEXTURE0); const old0 = gl.getParameter(gl.TEXTURE_BINDING_2D), eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING), cull = gl.isEnabled(gl.CULL_FACE); gl.disable(gl.CULL_FACE);
+    const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE1); const old1 = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.activeTexture(gl.TEXTURE0); const old0 = gl.getParameter(gl.TEXTURE_BINDING_2D), eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING), cull = gl.isEnabled(gl.CULL_FACE); let old3 = null; gl.disable(gl.CULL_FACE);
     try {
-      const pr = LS.skin(), u = pr.u, a = pr.a; LS._pr = pr; gl.useProgram(pr.p); gl.uniform3fv(u['uO[0]'], e.O); gl.uniformMatrix4fv(u.uVP, false, L.vp || mVP); rig97Upload(pr); gl.uniform3f(u.uCam, camEx, camEy, camEz); LS.lamp(u, L);
+      const pr = LS.skin(), u = pr.u, a = pr.a; LS._pr = pr; gl.useProgram(pr.p); gl.uniform3fv(u['uO[0]'], e.O); gl.uniformMatrix4fv(u.uVP, false, L.vp || mVP); const BJ = e.Ox && typeof BODYJOINT16 !== 'undefined' ? BODYJOINT16 : null; if (BJ) { gl.uniform3fv(u['uOx[0]'], e.Ox); BJ.write(e, null); } rig97Upload(pr); if (BJ) BJ.back(); gl.uniform3f(u.uCam, camEx, camEy, camEz); LS.lamp(u, L);
       gl.uniform1f(u.uAlpha, L.a ?? 1); gl.uniform1f(u.uFeet, y); gl.uniform1f(u.uDirt, dirt); gl.uniform1f(u.uBlood, R.blood); gl.uniform1f(u.uEyes16, 0); gl.uniform1f(u.uPale16, J.tone && J.tone[2] > J.tone[0] * .74 ? 1 : 0);   /* the Pale: their skin is as blue as linen is, and the program told the two apart by that (arms and legs were lit as cloth) */
-      gl.uniform1f(u.uInjury, hurt); gl.uniform1f(u.uWet, R.wet); const rot = opts && opts.corpse63 && lookOfDead(dn) || ALIVE; gl.uniform4fv(u.uRot, rot);
+      gl.uniform1f(u.uInjury, hurt); gl.uniform1f(u.uWet, R.wet); if (J.dry && u.uDry16) gl.uniform1f(u.uDry16, J.dry);   /* dry: 0 to 1, a face without the skin's own grease on it (Halen Reed, 29 Dec 2026). The program is everybody's, so it goes back to 0 below */ const rot = opts && opts.corpse63 && lookOfDead(dn) || ALIVE; gl.uniform4fv(u.uRot, rot);
       gl.uniform4f(u.uEyeM, J.eyeM[0], J.eyeM[1], J.eyeM[2], J.eyeM[3]); gl.uniform4f(u.uLipM, J.lipM[0], J.lipM[1], J.lipM[2], J.lipM[3]); gl.uniform4f(u.uGrain, .7655, .5435, .207, 25.4); LS.morph(u, look, J.morph);
       gl.uniform1i(u.uMap, 0); gl.uniform1i(u.uNrm, 1); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, e.tex[1]); gl.activeTexture(gl.TEXTURE0);
       enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW, a.aA, a.aB, a.aC, a.aK, a.aS); gl.bindBuffer(gl.ARRAY_BUFFER, e.vb);
       gl.vertexAttribPointer(a.aP, 3, gl.FLOAT, false, 48, 0); gl.vertexAttribPointer(a.aN, 4, gl.BYTE, true, 48, 12); gl.vertexAttribPointer(a.aUV, 2, gl.UNSIGNED_SHORT, true, 48, 16); gl.vertexAttribPointer(a.aJ, 4, gl.UNSIGNED_BYTE, false, 48, 20); gl.vertexAttribPointer(a.aW, 4, gl.UNSIGNED_BYTE, true, 48, 24);
       gl.vertexAttribPointer(a.aA, 4, gl.BYTE, true, 48, 28); gl.vertexAttribPointer(a.aB, 4, gl.BYTE, true, 48, 32); gl.vertexAttribPointer(a.aC, 4, gl.BYTE, true, 48, 36); gl.vertexAttribPointer(a.aK, 4, gl.UNSIGNED_BYTE, true, 48, 40); gl.vertexAttribPointer(a.aS, 4, gl.BYTE, true, 48, 44);
       const head = far ? J.farHead : J.head, all = far ? J.far : J.n; gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, far ? e.fb : e.ib); gl.uniform1f(u.uRough, .5);
-      gl.uniform1f(u.uKind, 0); gl.bindTexture(gl.TEXTURE_2D, e.tex[0]); gl.drawElements(gl.TRIANGLES, head, gl.UNSIGNED_SHORT, 0);
-      gl.uniform1f(u.uKind, 1); gl.bindTexture(gl.TEXTURE_2D, e.tex[2]); gl.drawElements(gl.TRIANGLES, all - head, gl.UNSIGNED_SHORT, head * 2);
+      gl.uniform1f(u.uKind, 0); const rel = e.bend && u.uBody16; if (rel) gl.uniform4f(u.uBody16, -1, 1, 0, 0);   /* -1: the head of such a body, so dirt lies on it as on the neck below; without it the two met in a ragged line */ gl.bindTexture(gl.TEXTURE_2D, e.tex[0]); gl.drawElements(gl.TRIANGLES, head, gl.UNSIGNED_SHORT, 0);
+      gl.uniform1f(u.uKind, 1); gl.bindTexture(gl.TEXTURE_2D, e.tex[2]);
+      if (rel) { gl.uniform4f(u.uBody16, 1, 1, e.grain ? 1 : 0, low() ? 0 : 1); gl.uniform1i(u.uBrdT, 3); gl.activeTexture(gl.TEXTURE3); old3 = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.bindTexture(gl.TEXTURE_2D, e.grain || e.bend); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, e.bend); gl.activeTexture(gl.TEXTURE0); }
+      gl.drawElements(gl.TRIANGLES, all - head, gl.UNSIGNED_SHORT, head * 2); if (J.dry && u.uDry16) gl.uniform1f(u.uDry16, 0);
+      if (rel) { gl.uniform4f(u.uBody16, 0, 1, 0, 0); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, old3); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, e.tex[1]); gl.activeTexture(gl.TEXTURE0); }
       if (e.dress) { const q = e.dress, lo = dist > 2.6; enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW); gl.vertexAttrib4f(a.aA, 0, 0, 0, 0); gl.vertexAttrib4f(a.aB, 0, 0, 0, 0); gl.vertexAttrib4f(a.aC, 0, 0, 0, 0); gl.vertexAttrib4f(a.aK, 0, 0, 1, 0); /* the last one marks the inside of the mouth: at 1 the whole dress was lit by how far open it was */ gl.vertexAttrib4f(a.aS, 0, 1, 0, -1);
         gl.uniform1f(u.uLift, api.lift); gl.uniform1f(u.uKind, 2); gl.uniform1f(u.uRough, q.rough); gl.bindTexture(gl.TEXTURE_2D, q.tex); gl.bindBuffer(gl.ARRAY_BUFFER, q.vb); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, q.ib);
         gl.vertexAttribPointer(a.aP, 3, gl.FLOAT, false, 32, 0); gl.vertexAttribPointer(a.aN, 4, gl.BYTE, true, 32, 12); gl.vertexAttribPointer(a.aUV, 2, gl.FLOAT, false, 32, 16); gl.vertexAttribPointer(a.aJ, 4, gl.UNSIGNED_BYTE, false, 32, 24); gl.vertexAttribPointer(a.aW, 4, gl.UNSIGNED_BYTE, true, 32, 28);

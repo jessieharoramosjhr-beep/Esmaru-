@@ -104,7 +104,7 @@ def pose_skin(s,x,at,r=.030,plain=False,ridge=1.):
 def ridges(s,x,at,r=.030,plain=False,ridge=1.):
     q=onskin(s,x)
     if plain: return q
-    R=rig(*at); gd=girdle(R); u=under(R); G1=gd['G']; out=gd['blade'][0]@np.array([.75,-.65,-.1]);
+    R=rig(*at); gd=girdle(R); u=under(R); G1=gd['G']; out=gd['blade'][0]@np.array([.75,-.65,-.1]); 
     # under the raised ball there is no deltoid any more, it has gone up with the arm: the corner there is drawn in, the hollow below it filled, down to the ball and its cuff
     low=G1+np.array([.020,-.047,-.004])
     for i in range(7):

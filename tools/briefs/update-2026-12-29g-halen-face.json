@@ -1,0 +1,45 @@
+{
+ "label": "E S M A R U   /   29 DECEMBER 2026   •   HALEN REED, HIS FACE UP CLOSE",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Halen Reed's face from a hand's breadth away",
+   "sections": [
+    [
+     "Weathered skin does not shine",
+     "A white gloss on lip, chin and nose was what made him look like plastic beside Jessie's portrait. Someone who lives in wind, salt and sun has dry skin: a soft shine on brow and nose, none on the lips."
+    ],
+    [
+     "What changed beside the portrait",
+     "Brows near black; a moustache painted hair by hair with a border that thins out; freckles one has to look for; two light creases between the brows; shade under the eyes. The face itself, measured on Jessie's pictures, was not touched."
+    ],
+    [
+     "For everybody from now on",
+     "A person's file can say 'dry' from 0 to 1. Use it for people who live outdoors, and never on somebody who is wet, feverish or oiled."
+    ],
+    [
+     "Paint and shape together",
+     "Fine colour alone still looks painted. Skin needs fine relief too, so the light breaks on it."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "1.14.52: skin without grease",
+   "sections": [
+    [
+     "dry in a person's file",
+     "Written by tools/people/pack.py out of LOOK, read in 055zzz7b, uniform uDry16 in the skin program of 055zzz7a. The program is shared, so it is set only for a person who has it and put back to 0 right after. Nothing is reckoned per frame beyond one multiplication for each point of light."
+    ],
+    [
+     "The shader book",
+     "Both texts of the skin program in game/story/shader-book.json were changed with it."
+    ],
+    [
+     "over in a beard",
+     "How much closer the drawn hairs stand over the lip than elsewhere (tools/hair/styles/close-curls.py). Without it everybody's beard comes out as before."
+    ]
+   ]
+  }
+ }
+}

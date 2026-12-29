@@ -95,17 +95,44 @@ def light(z):
 
 
 def make(tpl, dump, out):
-    D = json.load(open(dump)); true = D['O'][2][1]; D['O'][2][1] = true + D['chinDrop']; here = os.path.dirname(os.path.abspath(__file__))
+    D = json.load(open(dump)); true = D['O'][2][1]; D['O'][2][1] = true + D['chinDrop']; here = os.path.dirname(os.path.abspath(__file__)); slug = os.path.basename(dump)[:-5]          # mateo, or whoever stands on his bones (cast/halen-reed.py)
     with tempfile.TemporaryDirectory() as w:
-        low = w + '/mateo.json'; json.dump(D, open(low, 'w')); subprocess.run([sys.executable, here + '/person.py', tpl, low, out], check=True)
-    z = dict(np.load(out, allow_pickle=True)); z['O'][2][1] = true; sys.path.insert(0, here); import sculpt, unlap; from cast import mateo; sculpt.blink(z, mateo.UP, mateo.LO); mouth(z); light(z); z, _ = unlap.unlap(z); np.savez_compressed(out[:-4] + '-bare.npz', **z); body_on(out[:-4] + '-bare.npz', out)
+        low = f'{w}/{slug}.json'; json.dump(D, open(low, 'w')); subprocess.run([sys.executable, here + '/person.py', tpl, low, out], check=True)
+    z = dict(np.load(out, allow_pickle=True)); z['O'][2][1] = true; sys.path.insert(0, here); import sculpt, unlap; from cast import CAST; sculpt.blink(z, CAST[slug].UP, CAST[slug].LO); mouth(z); light(z); z, _ = unlap.unlap(z); np.savez_compressed(out[:-4] + '-bare.npz', **z); body_on(out[:-4] + '-bare.npz', out, slug); finish(out, slug)
 
 
-def body_on(bare, out):
+def body_on(bare, out, slug='mateo'):
     """the second half, on its own: his person with the head finished and the body still rough in, the finished one out, with <out's folder>/form.npy (what the mesh leaves out, for body.py) beside it"""
-    here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here); import anatomy; z = dict(np.load(bare, allow_pickle=True)); z, st, man, P = anatomy.on(z); light(z)
+    here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here); import anatomy; z = dict(np.load(bare, allow_pickle=True)); from cast import CAST; z, st, man, P = anatomy.on(z, own=getattr(CAST[slug], 'MAN', None)); light(z)
     if os.path.exists(here + '/body_uv.py'): from body_uv import relay; z['UV'] = relay(z['P'], z['I'], z['UV'])       # hips and thighs laid true to shape in the picture
     z.update(anatomy.states(z, st, man, P)); np.savez_compressed(out, **z); np.save(os.path.join(os.path.dirname(out) or '.', 'form.npy'), anatomy.relief(z, st, P).astype('f2'))
 
 
-if __name__ == '__main__': {'make': lambda: make(*sys.argv[2:5]), 'body': lambda: body_on(*sys.argv[2:4])}.get(sys.argv[1], lambda: main(*sys.argv[1:4]))()
+
+def short(P, W, O, k):
+    """his forearms k times as long as the bones he stands on: wrist and hand come up towards the elbow along the bone, the skin between with them (pack.py tells the game: dims.fa)"""
+    if k == 1: return P, O
+    P, O = P.copy(), O.copy()
+    for e, w, fore, hand in ((4, 19, 18, range(26, 41)), (6, 21, 20, range(41, 56))):
+        d = (O[e] - O[w]) * (1 - k); t = lambda y: np.clip((O[e][1] - y) / (O[e][1] - O[w][1]), 0, 1); own = W[:, [e, w, fore, *hand]].sum(1) + W[:, e - 1]; q = own > .5; u = t(P[q, 1]); P[q] += (u * u * (3 - 2 * u) * .25 + u * .75)[:, None] * d; O[fore] = O[fore] + d * t(O[fore][1]); wr = O[w].copy(); O[w] = wr + d
+        for h in hand: O[h] = O[h] + d
+    return P, O
+
+
+def finish(out, slug):
+    """whoever stands on Mateo's bones and is not Mateo: build() in their cast file changes the finished body (places in metres, weights, joints); the light on every point and the way it faces are measured anew"""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from cast import CAST; own = getattr(CAST[slug], 'build', None)
+    if not own: return
+    z = dict(np.load(out, allow_pickle=True)); P = z['P'] if 'P_raw' not in z else z['P_raw']; Q, O_ = short(own(P, z['W'], z['O'] * G), z['W'], z['O_raw' if 'O_raw' in z else 'O'] * G, 1. if os.environ.get('NOBODY') else getattr(CAST[slug], 'FOREARM', 1.)); I = z['I']; _, one, inv = np.unique(np.round(P / 2e-5).astype(int), axis=0, return_index=True, return_inverse=True); inv = inv.ravel()
+    def normals(X): f = np.cross(X[I[:, 1]] - X[I[:, 0]], X[I[:, 2]] - X[I[:, 0]]); N = np.zeros((len(one), 3)); [np.add.at(N, inv[I[:, k]], f) for k in range(3)]; return (N / np.maximum(np.linalg.norm(N, axis=1), 1e-12)[:, None])[inv]
+    import scipy.sparse as sp      # what he has more than Mateo swells evenly from place to place: the difference is evened out over some 15 mm of skin, the head stays as it is
+    t = inv[I]; e = np.concatenate([t[:, [0, 1]], t[:, [1, 2]], t[:, [2, 0]]]); A = sp.csr_matrix((np.ones(2 * len(e)), (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), shape=(len(one),) * 2); A = sp.diags(1 / np.maximum(np.asarray(A.sum(1)).ravel(), 1)) @ A; d = (Q - P)[one]; p = P[one]; fix = (z['part'][one] != 0) | (p[:, 1] > 1.53)
+    for _ in range(30): d = np.where(fix[:, None], d, .5 * d + .5 * (A @ d))
+    q = p.copy(); k = (np.exp(-((p[:, 1] - 1.418) / .016) ** 2) * np.exp(-((np.abs(p[:, 0]) - .085) / .045) ** 2) * (p[:, 2] > -.02)).clip(0, 1)[:, None]      # the little beads the muscles' ends left in the pit over the collar bone
+    for _ in range(14): q = q + .6 * k * (A @ q - q); q = q - .52 * k * (A @ q - q)
+    Q = (q + d)[inv]
+    # which way the skin faces starts from the untouched ones (N_raw): this may run again on the same file, and must not tilt them twice
+    z['N_raw'] = z['N_raw' if 'N_raw' in z else 'N'].copy(); N = z['N_raw'] + normals(Q) - normals(P); z['N'] = N / np.linalg.norm(N, axis=1)[:, None]; z['O_raw'] = z['O_raw' if 'O_raw' in z else 'O']; z['O'] = O_ * G; z['P_raw'], z['P'] = P, Q; light(z); np.savez_compressed(out, **z); print('his own build: moved by at most %.1f mm' % (np.linalg.norm(Q - P, axis=1).max() * 1000))
+
+
+if __name__ == '__main__': {'make': lambda: make(*sys.argv[2:5]), 'finish': lambda: finish(*sys.argv[2:4]), 'body': lambda: body_on(*sys.argv[2:5])}.get(sys.argv[1], lambda: main(*sys.argv[1:4]))()

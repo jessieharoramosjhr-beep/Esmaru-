@@ -26,7 +26,7 @@ class Lattice:
         # corners; under the pit the arm's and the trunk's are two, though they lie in one place
         off=np.array([[0,0,0],[1,0,0],[0,1,0],[1,1,0],[0,0,1],[1,0,1],[0,1,1],[1,1,1]]); v=(c[:,None]+off); idy=v[...,0]*10**6+v[...,1]*10**3+v[...,2]; splitting=(low&isarm)[:,None]&np.ones(8,bool); shared=np.unique(idy[~low]); tag=np.where(splitting&~np.isin(idy,shared),1,0); key=idy*2+tag; u,inv8=np.unique(key.ravel(),return_inverse=True); inv8=inv8.reshape(-1,8); s.X=lo+h*np.stack([u//2//10**6,u//2//1000%1000,u//2%1000],1).astype(float); s.tag=u%2; s.cells=inv8; s.c=c; s.C=C; s.fill=fill; s.cellarm=isarm&low
         # five or six tetrahedra a cube: six, all round one long diagonal, turned from cell to cell so that no direction is stiffer
-        kuhn=np.array([[0,1,3,7],[0,3,2,7],[0,2,6,7],[0,6,4,7],[0,4,5,7],[0,5,1,7]]); flip=(c%2); te=[];
+        kuhn=np.array([[0,1,3,7],[0,3,2,7],[0,2,6,7],[0,6,4,7],[0,4,5,7],[0,5,1,7]]); flip=(c%2); te=[]; 
         for a in range(2):
             for b in range(2):
                 for e in range(2):

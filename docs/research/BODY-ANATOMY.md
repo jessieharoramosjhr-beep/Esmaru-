@@ -161,7 +161,7 @@ The colours are in `docs/LEADS-LOOK.md`. New here: a furrow or a crease sees les
 
 ## D. Hair on the body, and the hands
 
-Where it is used: `tools/hair/body.py` (grows the hairs), `source/main/055zzz7r-body-hair.js` (draws them), `tools/hands/bake-hand.py` and `source/main/055va-hand-skin.js` (the hands).
+Where it is used: `tools/hair/body.py` (grows the hairs), `source/main/055zzz7r-body-hair.js` (draws them; since 1.14.51 on anybody whose file says `bodyhair`, Halen Reed first), `tools/hands/bake-hand.py` and `source/main/055va-hand-skin.js` (the hands).
 All sources of this section were read only as search results, or as the short extract a library page shows.
 
 ### Where it grows, and which way it lies

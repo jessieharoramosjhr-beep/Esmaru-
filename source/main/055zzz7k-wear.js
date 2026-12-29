@@ -4,7 +4,7 @@
    fabric would"; "Fix the physics for all the clothes and make it so that lisuna or Alvaro can wear any outfit in the game without it
    looking funky!"; "I want photorealism, not just realism").
    What: a set is everything one person has on, cut and draped on that body beforehand (tools/wear: pattern, cloth simulation, bake) and
-   drawn here in one treatment for everybody: linen, fulled wool, twill, fustian, velvet, brocade, leather, cord and metal.
+   drawn here in one treatment for everybody: linen, fulled wool, twill, fustian, velvet, brocade, goatskin with its hair (Halen Reed, 29 Dec 2026), leather, cord and metal.
      - the weave is real thread (tools/wear/fabric.py) and fades into plain cloth with distance, without shimmer; wool has a fuzz that
        catches light from behind; linen lets the sun through where it stands off the body; velvet is dark in front and bright at the
        rim; a figure of gilt thread shines as metal does.
@@ -34,8 +34,8 @@ const WEAR16 = (() => {
   const small = () => low() || (() => { try { return iosGpu131 || (navigator.deviceMemory || 8) <= 4 || matchMedia('(pointer:coarse)').matches; } catch (_) { return true; } })();   /* pictures by what the device can hold, not by the quality setting (28 Dec 2026, docs/PERFORMANCE.md) */
   api.range = () => low() ? 10 : 22; api.usable = () => api.on && S.wear16 !== false && !(prog && !prog.p);
   /* ================= 1. the pictures of cloth, shared by everybody ================= */
-  const PIC = new Map(), PICOF = { linen: 'linen', fulled: 'fulled', felt: 'fulled', wool: 'fulled', twill: 'twill', fustian: 'fustian', velvet: 'velvet', brocade: 'brocade' }, CELL = { leather: 0, leatherworn: 1, 'leather-worn': 1, cord: 2, metal: 3, brass: 3, iron: 3 };
-  const NEAR = { fustian: ['twill', 'linen'], twill: ['fustian', 'fulled'], velvet: ['fulled'], fulled: ['twill'], linen: ['fustian'], brocade: ['twill'] };   /* a fifth weave in one set takes the likest of the four */
+  const PIC = new Map(), PICOF = { linen: 'linen', fulled: 'fulled', felt: 'fulled', wool: 'fulled', twill: 'twill', fustian: 'fustian', velvet: 'velvet', brocade: 'brocade', hide: 'hide' }, CELL = { leather: 0, leatherworn: 1, 'leather-worn': 1, cord: 2, metal: 3, brass: 3, iron: 3 };
+  const NEAR = { fustian: ['twill', 'linen'], twill: ['fustian', 'fulled'], velvet: ['fulled'], fulled: ['twill'], linen: ['fustian'], brocade: ['twill'], hide: ['fulled'] };   /* a fifth weave in one set takes the likest of the four */
   let fab = null, grey = null;
   const image = u => ASTC1500.image(u)/* the folds come pressed where the chip reads that (000z) */, frame = () => new Promise(r => { let done = false; const go = () => { if (!done) { done = true; r(); } }; requestAnimationFrame(go); setTimeout(go, 120); });
   function texture(src, wrap, half) {
@@ -50,7 +50,7 @@ const WEAR16 = (() => {
     let p = PIC.get(name); if (!p) { PIC.set(name, p = { t: null, used: 0, n: 0 }); p.wait = image(ROOT + 'fabric-' + name + '.jpg?v=' + (fab && fab.v || 0)).then(async im => { await frame(); if (PIC.get(name) === p) p.t = texture(im, name !== 'trim', small()); }).catch(x => fail('picture', x)); } return p;
   }
   /* ================= 2. which set: the list of what has been made, and who wears what ================= */
-  const WHO = { gil: 'gil-day', hesa: 'hesa-day', tavi: 'tavi-day', mateo: 'mateo-day' }, LINEN = 'mateo-linen', BY = { bathRiver1: LINEN };   /* BY: an outfit of the wardrobe (law.outfit) -> a set. LINEN: the breeches next to the skin, for whoever has them, when everything else is off */
+  const WHO = { 'halen-reed': 'halen-plain', gil: 'gil-day', hesa: 'hesa-day', tavi: 'tavi-day', mateo: 'mateo-day' }, LINEN = 'mateo-linen', BY = { bathRiver1: LINEN };   /* BY: an outfit of the wardrobe (law.outfit) -> a set. LINEN: the breeches next to the skin, for whoever has them, when everything else is off */
   api.who = WHO; api.byOutfit = BY; let asked = 0;
   function list() { if (api.index || asked && performance.now() - asked < 30000) return api.index; asked = performance.now(); Promise.all([fetch(ROOT + 'sets.json').then(r => r.ok ? r.json() : {}), fetch(ROOT + 'fabric.json').then(r => r.ok ? r.json() : null)]).then(([a, b]) => { fab = b || { v: 0, size: {} }; api.fabric = fab; api.index = a; }).catch(x => fail('list', x)); return null; }
   const slugOf = dn => { try { return dn.wearSlug16 || (typeof MATEO16 !== 'undefined' && dn.castId === 'pc.founder' ? 'mateo' : typeof LISUNA_BODY !== 'undefined' && dn.castId === LISUNA_BODY.id ? 'lisuna' : PEOPLEHAIR16.fileOf(dn)); } catch (_) { return null; } };
@@ -118,9 +118,9 @@ const WEAR16 = (() => {
     const P = [], A = e.mA = new Float32Array(MATS * 4), Bm = e.mB = new Float32Array(MATS * 4), Cm = e.mC = new Float32Array(MATS * 4), D = e.mD = new Float32Array(MATS * 4); if (J.materials.length > MATS) throw Error('materials ' + J.materials.length); const size = fab && fab.size || {};
     J.materials.forEach((q, i) => {
       const kind = q.kind || 'fulled', pic = PICOF[kind]; let slot = 8; if (pic) { let k = P.indexOf(pic); if (k < 0 && P.length < 4) { P.push(pic); k = P.length - 1; } if (k < 0) k = Math.max(0, (NEAR[pic] || []).map(a => P.indexOf(a)).find(a => a >= 0) ?? 0); slot = k; } else if (CELL[kind] !== undefined) slot = 4 + CELL[kind];
-      const wool = kind === 'fulled' || kind === 'felt' || kind === 'wool' || kind === 'twill', flag = kind === 'velvet' ? 2 : kind === 'brocade' ? 3 : /leather/.test(kind) ? 4 : slot === 7 ? 5 : kind === 'wood' || kind === 'horn' ? 6 : wool ? 1 : 0, w = q.weave || size[pic || (slot > 3 && slot < 8 ? ['leather', 'leatherworn', 'cord', 'brass'][slot - 4] : '')] || .1;
+      const wool = kind === 'fulled' || kind === 'felt' || kind === 'wool' || kind === 'twill', flag = kind === 'fur' ? 8 : kind === 'hide' ? 7 : kind === 'velvet' ? 2 : kind === 'brocade' ? 3 : /leather/.test(kind) ? 4 : slot === 7 ? 5 : kind === 'wood' || kind === 'horn' ? 6 : wool ? 1 : 0, w = q.weave || size[pic || (slot > 3 && slot < 8 ? ['leather', 'leatherworn', 'cord', 'brass'][slot - 4] : '')] || .1;
       A.set([q.dye[0], q.dye[1], q.dye[2], slot], i * 4); const d2 = q.dye2 || [q.dye[0] * .5 + .12, q.dye[1] * .5 + .10, q.dye[2] * .5 + .07]; Bm.set([d2[0], d2[1], d2[2], 1 / w], i * 4);
-      Cm.set([q.rough ?? [.72, .92, .80, .62, .52, .34, .45][flag], q.sheen ?? [.25, 1, .6, .15, .05, 0, 0][flag], q.trans ?? (kind === 'linen' ? .5 : 0), flag], i * 4); D.set([q.wear ?? 1, q.mend || 0, q.salt ?? J.salt ?? .35, (q.relief ?? 1) + 10 * Math.min(14, offN[i] > 20 ? Math.round(offBy[i] / offN[i] * (kind === 'linen' ? 500 : 1500)) : 0)], i * 4); });   /* D.w: relief, and ten times how many millimetres nearer this cloth is reckoned when an arm is up (VS, up) */
+      Cm.set([q.rough ?? [.72, .92, .80, .62, .52, .34, .45, .78, .80][flag], q.sheen ?? [.25, 1, .6, .15, .05, 0, 0, .55, .1][flag], q.trans ?? (kind === 'linen' ? .5 : 0), flag], i * 4); D.set([q.wear ?? 1, q.mend || 0, q.salt ?? J.salt ?? .35, (q.relief ?? 1) + 10 * Math.min(14, offN[i] > 20 ? Math.round(offBy[i] / offN[i] * (kind === 'linen' ? 500 : 1500)) : 0)], i * 4); });   /* D.w: relief, and ten times how many millimetres nearer this cloth is reckoned when an arm is up (VS, up) */
     e.pics = P; e.groups = J.groups.map(q => ({ bit: 1 << q.part, name: J.parts[q.part] && J.parts[q.part].name, un: q.unless ? 1 << Math.max(0, J.parts.findIndex(p => p.name === q.unless)) : 0, near: q.near, far: q.far })); e.head = 0; e.cap = 0; J.parts.forEach((p, i) => { if (/^(cap|hat|hood|coif|veil)$/.test(p.name)) e.cap |= 1 << i; });
   }
   function free(e) { for (const b of e.gpu) gl.deleteBuffer(b); e.gpu.length = 0; if (e.fold) gl.deleteTexture(e.fold); if (e.state === 1) { for (const n of e.pics) if (n && PIC.get(n)) PIC.get(n).n--; if (PIC.get('trim')) PIC.get('trim').n--; } e.fold = null; e.vb = e.ib = e.mb = null; e.skin = null; e.near = e.joint = e.limb = e.hide = e.rest = null; e.grown16 = undefined; e.arms = e.legs = null; e.J = null; e.state = 0; }
@@ -138,13 +138,23 @@ attribute vec3 aP;attribute vec4 aN,aU,aJ2,aW2;${sun ? 'attribute vec4 aJ;attrib
 uniform vec3 uCam,uO[27],uSw;uniform vec4 uJ[156],uMa[${MATS}],uMb[${MATS}],uMc[${MATS}],uMd[${MATS}],uLg[6],uWi,uHg;uniform float uWv,uUv,uTop;uniform vec4 uSee;
 ${sun ? '' : 'varying vec4 vN,vT,vP,vU,vM,vA,vB,vC,vE;'}
 /* uJ: every joint as three rows, already moved back from its place at rest. uLg: hip, knee, ankle, left and right: where they are, and how thick the leg is there
-   uSw: how far a free hem lags, metres. uWi: flutter, time, twist, spread. uHg: how much hangs straight down from the hips, from the chest; the ground; a wet weight */
+   uSw: how far a free hem lags, metres. uWi: flutter, time, twist, spread. uHg: how much hangs straight down from the hips, from the chest; the ground; 1: a skirt, open below, that has to go over the thighs ("skirt" in the json) */
 vec4 r0,r1,r2;void jt(float j,float w){int i=int(j*3.+.5);r0+=uJ[i]*w;r1+=uJ[i+1]*w;r2+=uJ[i+2]*w;}
 vec3 mv(vec3 p){return vec3(dot(r0,vec4(p,1.)),dot(r1,vec4(p,1.)),dot(r2,vec4(p,1.)));}vec3 md(vec3 p){return vec3(dot(r0.xyz,p),dot(r1.xyz,p),dot(r2.xyz,p));}
 /* outside a leg that gets thinner downward. Soft: the cloth begins to give a little before it is touched */
 vec3 cap(vec3 p,vec4 a,vec4 b,float k){vec3 u=b.xyz-a.xyz,q=p-a.xyz;float t=clamp(dot(q,u)/max(dot(u,u),1e-5),0.,1.);vec3 d=q-u*t;float l=length(d),o=mix(a.w,b.w,t)-l;return p+d*(.5*(o+sqrt(o*o+.00012))/max(l,.004)*k);}
+/* a skirt goes over the thigh, not through it. dr: which way this point looks at rest (before him, behind him, to the side), turned with the thigh. What hangs before a leg that is lifted is taken along by it as it lay on it, folds, cords
+   and layers and all, and to both sides it falls away like a tent (Halen Reed's tunic and night-watch skirt, 29 Dec 2026: pushed straight away from the leg's middle it went behind the leg as soon as that was through) */
+float leg(vec4 j,vec4 w,vec4 k){return dot(vec4(equal(j,vec4(k.x)))+vec4(equal(j,vec4(k.y)))+vec4(equal(j,vec4(k.z)))+vec4(equal(j,vec4(k.w))),w);}
+void over(inout vec3 p,inout vec3 n,vec3 p0,vec3 n0,float j,vec4 a,vec4 b,vec3 dr,float sh,float e,inout float lf){
+ vec3 u=b.xyz-a.xyz;float L=length(u);u/=max(L,.01);r0=r1=r2=vec4(0.);jt(j,1.);vec3 D=md(dr);D=normalize(D-u*dot(D,u));vec3 S=cross(u,D),q=p-a.xyz,l=mv(p0),m=l-p;
+ float al=dot(q,u),R=mix(a.w,b.w,clamp((al/L-.3)/.7,-.43,1.))+.009/* a.w was measured three tenths of the way down the thigh, and the thigh is fuller in front than round its bone */,z=dot(l-a.xyz,D),ln=length(m),k=smoothstep(-.10,.02,al)*(1.-smoothstep(L+.05,L+.25,al))*e;
+ /* how much of it the leg takes along: from the share this point has in that leg, which is one and the same all round a cord, so that a cord bends and is not pulled broad */
+ float w=smoothstep(.02,.92,dot(m,D)/max(ln,.001))*smoothstep(0.,.06,ln)*smoothstep(.12,.80,sh)*k;
+ lf=max(lf,w);p=mix(p,l,w);n=normalize(mix(n,md(n0),w));q=p-a.xyz;float ax=abs(dot(q,S)),h=ax<R*.848?sqrt(max(R*R-ax*ax,0.)):R*1.887-ax*1.6;float flat_=smoothstep(.15,.85,D.y);h+=max(z-h,0.)*mix(.5,.22,flat_);/* what lies further out at rest stays further out: a cord on the cloth */
+ float o=h-dot(q,D);/* on a level thigh its own weight lays it down */p-=D*(min(max(-o,0.),.06)*w*flat_);o=.5*(o+sqrt(o*o+.00008))*k*smoothstep(.006,.05,ln);/* at rest it hangs as it was cut */p+=D*o;lf=max(lf,min(o*20.,1.));}
 void main(){
- vec3 n0=aN.xyz,p0=aP;float s=aM.x,gap=aM.z*.051,mi=floor(aM.y*255.+.5);vec2 m=aU.xy*uUv;int k=int(mi+.5);vec4 A=uMa[k],B=uMb[k],C=uMc[k],D=uMd[k];
+ float lf=0.;vec3 n0=aN.xyz,p0=aP;float s=aM.x,gap=aM.z*.051,mi=floor(aM.y*255.+.5);vec2 m=aU.xy*uUv;int k=int(mi+.5);vec4 A=uMa[k],B=uMb[k],C=uMc[k],D=uMd[k];
  // wet cloth lies down on the skin, not everywhere: ridges stay up between
  float wn=.5+.5*sin(m.x*61.+3.*sin(m.y*23.+1.7))*sin(m.y*47.+2.*sin(m.x*31.));float ly=0.;if(uWv>.001){float c=uWv*(.55+.45*wn)*(1.-.35*s)*step(C.w,3.5);if(uSee.z>0.)c*=smoothstep(uSee.x-.02,uSee.x+.05,aP.y)*(1.-smoothstep(uSee.y+.23,uSee.y+.26,aP.y));/* what is tied on, at the knee and at the waist, lies there already */float to=uSee.z>0.?min(gap,.013):gap;p0-=n0*to*c*.92;ly=c*.92*to/max(gap,1e-5);}
  r0=r1=r2=vec4(0.);jt(aJ.x,aW.x);jt(aJ.y,aW.y);if(aW.z>0.)jt(aJ.z,aW.z);if(aW.w>0.)jt(aJ.w,aW.w);if(aW2.x>0.){float w=1.-dot(aW2,vec4(1.));r0*=w;r1*=w;r2*=w;jt(aJ2.x,aW2.x);if(aW2.y>0.)jt(aJ2.y,aW2.y);if(aW2.z>0.)jt(aJ2.z,aW2.z);if(aW2.w>0.)jt(aJ2.w,aW2.w);}vec3 p=mv(p0),n=normalize(md(n0))${sun ? '' : ',tg=normalize(md(aT.xyz))'};
@@ -159,10 +169,10 @@ void main(){
  if(s>.004){
   float ch=step(12.5,aJ.x)*step(aJ.x,17.5)+step(.5,aJ.x)*step(aJ.x,6.5)+step(25.5,aJ.x)*step(aJ.x,27.5)+step(31.5,aJ.x),j=ch>.5?13.:0.,y0=ch>.5?uO[13].y:uO[11].y,hg=(ch>.5?uHg.y:uHg.x)*smoothstep(0.,.55,s);
   // hanging: straight down from where the body lets go of it, however that body leans
-  if(hg>.001&&p0.y<y0){r0=r1=r2=vec4(0.);jt(j,1.);vec3 h=mv(vec3(p0.x,y0,p0.z));h.y+=p0.y-y0;p=mix(p,h,hg);n=normalize(mix(n,md(n0),hg*.5));}
+  if(hg>.001&&p0.y<y0){r0=r1=r2=vec4(0.);jt(j,1.);vec3 h=mv(vec3(p0.x,y0,p0.z));h.y+=(p0.y-y0)*length(vec3(r0.y,r1.y,r2.y));/* as long as this body is tall: on anybody drawn smaller than the model the freest cloth hung three centimetres low */p=mix(p,h,hg);n=normalize(mix(n,md(n0),hg*.5));}
   float f=s*s,g=sin(m.x*9.+uWi.y*5.3)*.6+sin(m.x*21.-uWi.y*8.7+m.y*6.)*.4;vec3 c=mix(uLg[0].xyz,uLg[3].xyz,.5),q=p-c;
   p+=uSw*mix(s,f,.5)+n*g*uWi.x*f;p.xz+=vec2(q.z,-q.x)*uWi.z*f+q.xz*uWi.w*f;p.y+=dot(uSw,uSw)*2.2*f+length(q.xz)*uWi.w*.35*f;
-  if(ch<.5||p0.y<uO[0].y){float e=smoothstep(.02,.22,s);p=cap(p,uLg[0],uLg[1],e);p=cap(p,uLg[1],uLg[2],e);p=cap(p,uLg[3],uLg[4],e);p=cap(p,uLg[4],uLg[5],e);}
+  if(ch<.5||p0.y<uO[0].y){float e=smoothstep(.02,.22,s);if(uHg.w>.5){vec3 dr=vec3((p0.x-(uO[7].x+uO[9].x)*.5)*.45,0.,p0.z-(uO[7].z+uO[9].z)*.5);dr/=max(length(dr),.001);float e2=smoothstep(.004,.045,s);float sl=leg(aJ,aW,vec4(7.,8.,28.,30.))+leg(aJ2,aW2,vec4(7.,8.,28.,30.)),sr=leg(aJ,aW,vec4(9.,10.,29.,31.))+leg(aJ2,aW2,vec4(9.,10.,29.,31.)),sm=max(sl+sr,.01);over(p,n,p0,n0,7.,uLg[0],uLg[1],dr,sl/sm,e2,lf);over(p,n,p0,n0,9.,uLg[3],uLg[4],dr,sr/sm,e2,lf);}else{p=cap(p,uLg[0],uLg[1],e);p=cap(p,uLg[3],uLg[4],e);}p=cap(p,uLg[1],uLg[2],e);p=cap(p,uLg[4],uLg[5],e);}
   p.y=max(p.y,uHg.z+.004);}${sun ? 'gl_Position=uL*vec4(p,1.);}' : `
  // where people sweat: under the arms, down the middle of the back, the breast, the band of a cap
  float ax=min(length((p0-uO[3]-vec3(.035,-.075,.01))*vec3(1.,.72,1.)),length((p0-uO[5]-vec3(-.035,-.075,.01))*vec3(1.,.72,1.))),bk=length(vec2(p0.x*1.5,(p0.y-mix(uO[13].y,uO[11].y,.35))*.42))+step(n0.z,.2)*.5,br=length(vec2(p0.x*1.3,(p0.y-uO[13].y+.12)*.8))+step(-.2,n0.z)*.5;
@@ -171,6 +181,7 @@ void main(){
  if(uTop>.5&&p0.y>uO[14].y-.02)vM.x=-9.;   // from the wearer's own eyes: nothing round the neck and head
  // under a lifted arm coat, doublet and shirt are pressed on each other; four joints a point cannot keep them apart to the millimetre. There the outer one is reckoned nearer (la), so it stays the outer one; only where it faces us, or the inside of a sleeve would come through what lies in it
  {float g=dot(step(vec4(31.5),aJ)+vec4(equal(aJ,vec4(3.)))+vec4(equal(aJ,vec4(5.))),aW);if(g>.02&&la>.5){int a=p0.x<0.?9:15;up=smoothstep(.12,.7,1.-dot(vec3(uJ[a].y,uJ[a+1].y,uJ[a+2].y),vec3(uJ[3].y,uJ[4].y,uJ[5].y)))*smoothstep(.02,.35,g)*la*.0018*smoothstep(0.,.12,dot(n,normalize(uCam-p)));}}
+ if(uHg.w>.5&&s>.004)up+=(.003+(.004+.002*min(mi,4.))*smoothstep(0.,.12,lf))*step(.5,mi);   // two skins of a skirt, a finger's breadth of bending apart: what is worn on top stays on top (the skirt itself is a set's first material)
  gl_Position=uVP*vec4(p,1.);vec3 z=p+(uCam-p)*(min(.0025+up,vP.w*.02)/max(vP.w,.05));vec4 zz=uVP*vec4(z,1.);gl_Position.z=zz.z/zz.w*gl_Position.w;}`}`;
   const FS = `${LS.ext}${lod_ ? '#extension GL_EXT_shader_texture_lod : enable\n' : ''}precision highp float;
 uniform sampler2D uFold,uF0,uF1,uF2,uF3,uF4;uniform vec3 uCam;uniform float uDirt,uBlood,uWet,uAlpha,uFeet,uTop,uCalm;uniform vec4 uWe,uSee;uniform vec3 uSkn;   // uWe: sweat, salt, hours in the sun, a number of their own. uSee: between which heights wet linen lets the skin through, and how much; uSkn: that skin. uSee.w: 1 on him
@@ -196,28 +207,36 @@ vec3 lightOn(vec3 al,vec3 n,vec3 ng,vec3 v,float ro,float oc,float sh,float tr,f
  if(tr>.004){float t=clamp(-nl*1.15+.12,0.,1.);l+=al*sqrt(max(al,vec3(0.)))*su*(t*tr*lsT*.62);}
  float nh=1.;vec3 r=reflect(-v,n);
  if(fl>4.5&&fl<5.5){vec3 e=mix(lsG,lsF,smoothstep(-.45,.35,r.y));e*=mix(.35,1.25,smoothstep(-.1,.75,r.y));l=al*.10*(am*oc+su*(d*lsS)+fi*(dq*lsU))+me*(e*e*oc*1.15+lsSpec(su,n,v,ro,0.,.9,.35)*1.1);return l;}
- vec3 sp=lsSpec(su,n,v,ro,oc,mix(.035,.045,wet),.12);float ks=fl<1.5?mix(.45,.10,sh):fl<2.5?.06:fl<3.5?.55:fl<4.5?mix(.42,.05,smoothstep(.55,.85,ro)):1.;l+=sp*mix(ks,fl<.5?.6:1.,wet);
+ vec3 sp=lsSpec(su,n,v,ro,oc,mix(.035,.045,wet),.12);float ks=fl<1.5?mix(.45,.10,sh):fl<2.5?.06:fl<3.5?.55:fl<4.5?mix(.42,.05,smoothstep(.55,.85,ro)):fl>7.5?.05:fl>6.5?.16:1.;l+=sp*mix(ks,fl<.5?.6:1.,wet);
+ if(fl>6.5){vec3 h=normalize(lsD+v);float a=dot(ty,h),b=pow(max(0.,1.-a*a),18.)*smoothstep(-.1,.3,nl);l+=su*((al*.9+.010)*(b*lsS*.34*oc));}   // hair shines across its length
  if(fl>2.5&&fl<3.5){   // silk: the shine runs along the floating threads; the gilt strip shines in its own colour
   vec3 h=normalize(lsD+v);float a=dot(ty,h),b=pow(max(0.,1.-a*a),46.)*smoothstep(-.1,.25,nl);l+=su*(al*1.6+.012)*(b*lsS*.75)*(1.-me.x*.5);a=dot(ty,r);l+=al*lsF*lsF*pow(max(0.,1.-a*a),6.)*.22*oc;
   if(me.x>.001){float g=pow(max(0.,1.-pow(dot(tx,h),2.)),26.)*smoothstep(-.15,.3,nl);vec3 e=mix(lsG,lsF,smoothstep(-.4,.4,r.y));l+=me*(e*e*oc*.75+su*(lsS*(g*.9+.10*d))+fi*(lsU*.35*dq));}}
  return l;}
 void main(){if(vM.x<-.5)discard;if(uTop>.5&&vP.w<.135)discard;
  vec3 v=normalize(uCam-vP.xyz),g=normalize(vN.xyz);float in_=gl_FrontFacing||dot(g,v)>.12?0.:1.,/* a sliver that a lifted arm tips over is not the inside of the cloth: the cloth there still faces us */fl=vC.w,who=vE.y*3.7+uWe.w;vec2 m=vU.xy;
+ // long hair (gear.shag with a cloth of kind 'fur'): each blade is cut into single hairs, two combs of them, no two of one length. vT.w: where across the blade, -1 to 1; vE.z: how far along it; m.x: a number of its own. Too small to be seen apart they are drawn together
+ vec4 hr=vec4(0.);if(fl>7.5){in_=0.;float a=vT.w*.5+.5,e=clamp(vE.z,0.,1.),id=m.x,px=${der ? 'fwidth(a*10.)' : 'vP.w*.35'},fa=smoothstep(.55,1.4,px);a+=(sin(e*6.3+id*91.)-sin(id*91.))*.10*e;float j=floor(clamp(a*2.,0.,1.9)),c=(a*2.-j-.5)*(1.+(1.1+2.2*wH(vec2(j+.5,id*131.)))*e*e*(1.-fa*.5));if(abs(c)>.5)discard;/* two locks to a blade: its hairs draw together toward the end */a=(j+c+.5)*.5;float s=a*10.+sin(e*5.+id*91.)*.6*e*e+id*53.,s2=a*15.-sin(e*4.+id*57.)*.8*e*e+id*31.;vec2 h=vec2(wH(vec2(floor(s)*1.37+.5,id*211.)),wH(vec2(floor(s2)*1.71+7.5,id*173.))),l=.42+.58*h,f2=abs(fract(vec2(s,s2))-.5)*2.,w=min(vec2(1.),(1.-e/l)*2.4)*mix(1.35,.50,smoothstep(.0,.62,e))-f2;float so=(.62+.38*wH(vec2(floor(a*4.)+.5,id*97.)))-e;if(mix(max(w.x,w.y),so*4.,fa)<0.)discard;
+  float up=step(w.y,w.x);hr=vec4((fract(mix(s2,s,up))-.5)*2.*(1.-fa),mix(mix(h.y,h.x,up),.5,fa*.7),e,wH(vec2(id*389.,3.7)));}
  // folds and seams of the dense cloth, deeper where a joint is closed
  vec3 f=texture2D(uFold,vU.zw).xyz,T=normalize(vT.xyz-g*dot(g,vT.xyz)),Bt=cross(g,T)*sign(vT.w);float be=vN.w;vec2 fb=(f.xy*2.-1.004)*(1.+.55*be);vec3 n=normalize(g*sqrt(max(.08,1.-dot(fb,fb)))+T*fb.x+Bt*fb.y);
  float oc=clamp(vM.x,0.,1.)*mix(1.,clamp(f.z*1.02,0.,1.),.92);if(in_>.5)oc*=.55;
  // mending goes on before anything is seen of the weave
  float mend=clamp((mod(vE.w,2.)-.5)/.9-.003,0.,1.),salt=floor(vE.w*.5)/63.;vec4 pa=vec4(0.);if(mend>.001&&in_<.5&&vP.w<9.&&fl<3.5)pa=mended(m,mend,who);float inp=pa.x>.5?smoothstep(-.0004,.0004,pa.w):0.;vec2 q=m;if(pa.x>.5&&pa.x<1.5&&pa.w>0.)q=pa.yz.yx*vec2(1.,-1.)+vec2(.031,.017);
- vec3 t=weave(vA.w,q*vB.w);float lv=t.z*2.,n1=wN(m*vec2(31.,27.)+who),n2=wN(m*vec2(7.3,6.1)+who*1.7),n3=wN(m*vec2(163.,151.)+who),h=vP.y-uFeet,wear=clamp(vE.z,0.,1.),fine=1.-smoothstep(1.2,5.,vP.w);vec2 b=(t.xy*2.-1.004)*vM.w;
+ if(fl>6.5)q+=(vec2(wN(m*4.3+who),wN(m*4.1+who+40.))-.5)*.075;   // a goat's coat never lies the same way twice: the picture is drawn about a little
+ vec3 t=weave(vA.w,q*vB.w);float lv=t.z*2.,n1=wN(m*vec2(31.,27.)+who),n2=wN(m*vec2(7.3,6.1)+who*1.7),n3=wN(m*vec2(163.,151.)+who),h=vP.y-uFeet,wear=fl>7.5?0.:clamp(vE.z,0.,1.),fine=1.-smoothstep(1.2,5.,vP.w);vec2 b=(t.xy*2.-1.004)*vM.w;
  vec3 al,me=vec3(0.);float ro=vC.x,sh=vC.y,tr=vC.z*smoothstep(2.,14.,vM.z+vM.y*20.);
  if(fl>2.5&&fl<3.5){float k=mix(clamp((t.z-.30)/.54,0.,1.),smoothstep(.46,.55,t.z),fine);vec3 gd=vA.rgb*(min(t.z,.45)/.30),gi=vB.rgb*(max(t.z-.56,0.)/.28);if(in_>.5)k=1.-k;al=mix(gd,gi*.45,k);me=gi*(k*.75);ro=mix(ro,.42,k);lv=1.;}
+ else if(fl>7.5){al=mix(vA.rgb,vB.rgb,clamp(hr.z*hr.z*(.15+1.1*hr.w*hr.w)+(hr.y-.5)*.5*hr.z,0.,1.))*(.45+1.1*hr.y)*mix(.35,1.,smoothstep(.0,.5,hr.z));b=vec2(hr.x*1.1,0.);oc*=mix(.35,1.,smoothstep(.0,.55,hr.z));}
+ else if(fl>6.5){   // goatskin with its hair: dark along the back of the animal, bleached at the flanks, and in every lock dark at the root
+  float pc=smoothstep(.30,.74,wN(m*vec2(8.3,5.2)+who*2.3)*.62+wN(m*vec2(23.,11.)+who)*.26+n1*.12);al=mix(vA.rgb,vB.rgb,pc)*mix(1.,lv*lv*.35+lv*.65,.55+.45*fine);al=mix(al,al*vec3(1.12,1.,.86),n2*.35);}
  else{al=vA.rgb*lv;if(fl>4.5&&fl<5.5){me=vA.rgb*(.55+.45*lv)*mix(1.,.45,smoothstep(.45,.8,n2)*.8);al*=.35;ro=mix(ro,.62,smoothstep(.4,.8,n2));}}
  // dye never takes quite evenly, and no two lengths alike
  al*=(.90+.12*n2+.08*n1)*mix(1.,.88+.24*n3,.5*fine);
  // rubbed: the dye goes first from the threads that stand up, and the undyed heart of the wool shows
  float fz=wear*1.25+(lv-1.)*.55*wear+(n1-.5)*.42*step(.02,wear)+(n3-.5)*.16;fz=smoothstep(.22,.98,fz)*step(.02,wear);float gy=dot(al,vec3(.3,.59,.11));if(fl<3.5){al=mix(al,mix(al,vec3(gy)*vec3(1.12,1.,.82),.42)*1.30+vec3(.016,.013,.009),fz*.85);sh*=1.-.55*fz;me*=1.-.65*fz;}else if(fl<4.5){al=mix(al,al*1.55+vec3(.020,.012,.006),fz*.75);ro=mix(ro,.40,fz*.5);}
  float sun=clamp(g.y,0.,1.)*uWe.z;al=mix(al,vec3(dot(al,vec3(.3,.59,.11)))*vec3(1.1,1.,.86)*1.12,sun*.30*(.6+.8*n2)*step(fl,3.5));
- float cl_=1.;${der ? 'lsFrame(vP.xyz,m);' : ''}
+ float cl_=1.;${der ? 'lsFrame(vP.xyz,m);if(fl>7.5){lsT_=T;lsB_=Bt;}' : ''}
  if(pa.x>.5){float e=pa.w,far=1.-smoothstep(.0012,.0045,${der ? 'length(fwidth(m))' : 'vP.w*.001'});
   if(pa.x<1.5){float st=1.-smoothstep(.12,.26,abs(fract((fract(pa.x)>.1?pa.z:pa.y)/.0052+e*110.)-.5));float on=(1.-smoothstep(.0014,.0021,abs(e-.0004)))*st*far;vec3 pc=mix(al*vec3(.80,.92,1.10),vec3(gy)*vec3(1.42,.94,.60)*(.62+.72*wH(floor(m/vec2(.17,.21))+11.)),.62);al=mix(al,pc,inp);
    float ed=exp(-e*e/.0000030);al*=1.-.45*ed*(1.-inp)*step(e,0.);oc*=1.-.35*ed*(1.-inp);b+=normalize(pa.yz+1e-5)*ed*.55*(1.-on);al=mix(al,vec3(.30,.235,.15),on*.85);b=mix(b,b*.3,on);sh*=1.-on*.6;}
@@ -234,7 +253,7 @@ void main(){if(vM.x<-.5)discard;if(uTop>.5&&vP.w<.135)discard;
 ${'\n#define step(a,b) 1.\n'}float bz=uBlood*smoothstep(.4,.9,h)*(1.-smoothstep(1.4,1.7,h)),bn=n2*.46+n1*.34+n3*.20+.18-1.05+bz*.8;if(bz>.01){c=mix(c,c*vec3(.66,.24,.19),smoothstep(0.,.10,bn)*.9);c=mix(c,vec3(.23,.022,.016)*(.75+.5*n3),smoothstep(.10,.34,bn)*.88);}
 #undef step
  float w0=clamp(uWet*.16*6.25,0.,1.),wet=max(clamp(w0*1.75-.75*mix(n2,n1,.35)-.35*smoothstep(0.,1.3,h)*(1.-w0),0.,1.)*step(.001,w0),sw*.75);al=c*c*(c*.2+.8);
- float dk=fl<3.5?mix(.40,.50,step(.5,fl)*step(fl,1.5)):.62;al*=mix(1.,dk,wet*(1.-step(4.5,fl)));al=mix(al,al*al/(dot(al,vec3(.3,.59,.11))+1e-4),wet*.22);
+ float dk=fl<3.5?mix(.40,.50,step(.5,fl)*step(fl,1.5)):.62;al*=mix(1.,dk,wet*(1.-step(4.5,fl)*step(fl,6.5)));al=mix(al,al*al/(dot(al,vec3(.3,.59,.11))+1e-4),wet*.22);
  // where wet linen lies on the thigh there is water instead of air between thread and skin: some of the skin's own colour comes through
  if(uSee.z>0.&&fl<.5)al=mix(al,uSkn*(.72+.28*lv),uSee.z*wet*(1.-smoothstep(.2,3.5,vM.z))*(.65+.55*n1)*smoothstep(.05,.2,vC.z));
  ro=mix(ro,fl<.5?.54:.40,wet*.80);sh*=1.-wet*.85;tr*=1.-wet;b*=1.-.55*wet;oc=mix(oc,oc*oc,.25);
@@ -283,7 +302,7 @@ ${'\n#define step(a,b) 1.\n'}float bz=uBlood*smoothstep(.4,.9,h)*(1.-smoothstep(
     const sc = Math.hypot(B[0], B[1], B[2]) || 1; for (let i = 0; i < 6; i++) { const b = JN[i] * 16 + 12; LEG[i * 4] = B[b]; LEG[i * 4 + 1] = B[b + 1]; LEG[i * 4 + 2] = B[b + 2]; LEG[i * 4 + 3] = (e.leg[RI[i]] + .004) * sc; }
     LS._pr = pr; gl.useProgram(pr.p); gl.uniformMatrix4fv(u.uVP, false, L.vp || mVP); gl.uniform4fv(u['uJ[0]'], JM); gl.uniform3fv(u['uO[0]'], O); gl.uniform4fv(u['uLg[0]'], LEG); gl.uniform4fv(u['uMa[0]'], e.mA); gl.uniform4fv(u['uMb[0]'], e.mB); gl.uniform4fv(u['uMc[0]'], e.mC); gl.uniform4fv(u['uMd[0]'], e.mD); gl.uniform3f(u.uCam, camEx, camEy, camEz); LS.lamp(u, L);
     const up = B[5] / (Math.hypot(B[4], B[5], B[6]) || 1), uc = B[13 * 16 + 5] / (Math.hypot(B[13 * 16 + 4], B[13 * 16 + 5], B[13 * 16 + 6]) || 1), hang = v => { v = cl((v - .25) / .4, 0, 1); return v * v * (3 - 2 * v); }, calm = S.reduce ? .35 : 1, at = o.feet ?? Math.min(LEG[9], LEG[21]) - .08, lowest = Math.min(B[13], B[29], B[45]), feet = at - 2 * cl((at + .05 - lowest) / .12, 0, 1);   /* a diver is below the point they are drawn from: that is no ground, and the hem stood up on it like a box */
-    gl.uniform3f(u.uSw, R.ox * calm, R.oy * calm, R.oz * calm); gl.uniform4f(u.uWi, cl((R.wind || 0) * .42 + Math.hypot(R.vx, R.vz) * .0016, 0, .022) * calm * (1 - .75 * wet), (o.t ?? performance.now() / 1000) % 628.3185, R.tw * calm, cl(R.w * R.w * .012, 0, .16) * calm); HANG[0] = hang(up); HANG[1] = hang(uc); HANG[2] = feet; gl.uniform4f(u.uHg, HANG[0], HANG[1], feet, 0);
+    gl.uniform3f(u.uSw, R.ox * calm, R.oy * calm, R.oz * calm); gl.uniform4f(u.uWi, cl((R.wind || 0) * .42 + Math.hypot(R.vx, R.vz) * .0016, 0, .022) * calm * (1 - .75 * wet), (o.t ?? performance.now() / 1000) % 628.3185, R.tw * calm, cl(R.w * R.w * .012, 0, .16) * calm); HANG[0] = hang(up); HANG[1] = hang(uc); HANG[2] = feet; gl.uniform4f(u.uHg, HANG[0], HANG[1], feet, e.J.skirt ? 1 : 0);
     if (u.uSee) { const q = e.J.see, his = e.slug === 'mateo' ? 1 : 0; if (q) { gl.uniform4f(u.uSee, q[0], q[1], q[2], his); gl.uniform3f(u.uSkn, e.J.skin[0], e.J.skin[1], e.J.skin[2]); } else gl.uniform4f(u.uSee, 0, 0, 0, his); } gl.uniform1f(u.uWv, wet); gl.uniform1f(u.uUv, e.J.uvScale || 8); gl.uniform1f(u.uTop, o.eyes16 ? 1 : 0); gl.uniform1f(u.uAlpha, L.a ?? 1); gl.uniform1f(u.uFeet, feet); gl.uniform1f(u.uDirt, R.dirt); gl.uniform1f(u.uBlood, R.blood); gl.uniform1f(u.uWet, wet); gl.uniform4f(u.uWe, cl(o.sweat ?? e.J.sweat ?? .25, 0, 1), R.salt, e.J.sun ?? .5, ((o.dn && o.dn.uid | 0) % 97) * .31);
     const unit = gl.getParameter(gl.ACTIVE_TEXTURE), eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING), cull = gl.isEnabled(gl.CULL_FACE); for (let i = 0; i < 6; i++) { gl.activeTexture(gl.TEXTURE0 + i); KEEP[i] = gl.getParameter(gl.TEXTURE_BINDING_2D); const n = i === 0 ? null : i === 5 ? 'trim' : e.pics[i - 1], q = n ? picture(n) : null; if (q) q.used = t0; gl.bindTexture(gl.TEXTURE_2D, i === 0 ? e.fold : q && q.t || blank()); gl.uniform1i(u[SAMP[i]], i); }
     if (!o.eyes16 && !o.armsOnly && !o.legsOnly && !L.lab) cast(e, R, O, o);
@@ -303,7 +322,7 @@ ${'\n#define step(a,b) 1.\n'}float bz=uBlood*smoothstep(.4,.9,h)*(1.-smoothstep(
   if (typeof HH !== 'undefined') HH.on('light116:shadow', function (M, PK) {
     try { if (!api.usable() || low() || !PK) return; if (!sprog) try { sprog = L116.mk0(VS(true), PK); } catch (x) { sprog = { p: null }; fail('shadow', x && x.message || x); } if (!sprog.p) return; const u = sprog.u, a = sprog.a; let first = true;
       for (const c of CAST) { const e = c.e; if (!e || e.state !== 1 || c.f < count - 2) continue; if (first) { first = false; gl.useProgram(sprog.p); gl.uniformMatrix4fv(u.uL, false, M); gl.uniform1f(u.uWv, 0); if (u.uSee) gl.uniform4f(u.uSee, 0, 0, 0, 0); }
-        const v = c.v; gl.uniform4fv(u['uJ[0]'], c.J); gl.uniform3fv(u['uO[0]'], c.O); gl.uniform4fv(u['uLg[0]'], c.G); gl.uniform4fv(u['uMc[0]'], e.mC); gl.uniform1f(u.uUv, 8); gl.uniform3f(u.uSw, v[0], v[1], v[2]); gl.uniform4f(u.uWi, 0, v[8], v[3], v[4]); gl.uniform4f(u.uHg, v[5], v[6], v[7], 0);
+        const v = c.v; gl.uniform4fv(u['uJ[0]'], c.J); gl.uniform3fv(u['uO[0]'], c.O); gl.uniform4fv(u['uLg[0]'], c.G); gl.uniform4fv(u['uMc[0]'], e.mC); gl.uniform1f(u.uUv, 8); gl.uniform3f(u.uSw, v[0], v[1], v[2]); gl.uniform4f(u.uWi, 0, v[8], v[3], v[4]); gl.uniform4f(u.uHg, v[5], v[6], v[7], e.J.skirt ? 1 : 0);
         if (e.mb) enableAttrs(a.aP, a.aN, a.aU, a.aJ, a.aW, a.aM, a.aJ2, a.aW2); else enableAttrs(a.aP, a.aN, a.aU, a.aJ, a.aW, a.aM); more(e, a);
         gl.bindBuffer(gl.ARRAY_BUFFER, e.vb); gl.vertexAttribPointer(a.aP, 3, gl.FLOAT, false, STRIDE, 0); if (a.aN >= 0) gl.vertexAttribPointer(a.aN, 4, gl.BYTE, true, STRIDE, 12); if (a.aU >= 0) gl.vertexAttribPointer(a.aU, 4, gl.UNSIGNED_SHORT, true, STRIDE, 20); gl.vertexAttribPointer(a.aJ, 4, gl.UNSIGNED_BYTE, false, STRIDE, 28); gl.vertexAttribPointer(a.aW, 4, gl.UNSIGNED_BYTE, true, STRIDE, 32); gl.vertexAttribPointer(a.aM, 4, gl.UNSIGNED_BYTE, true, STRIDE, 36);
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, e.ib); for (const g of e.groups) if (!(g.bit & c.off) && g.far[1]) gl.drawElements(gl.TRIANGLES, g.far[1], gl.UNSIGNED_SHORT, (g.far[0] + e.nearN) * 2); } } catch (x) { fail('shadow', x); }
@@ -329,7 +348,7 @@ ${'\n#define step(a,b) 1.\n'}float bz=uBlood*smoothstep(.4,.9,h)*(1.-smoothstep(
       if (!dress) return; if (!taken) { cur = dress = null; return; } const u = HU.prog && HU.prog.u; body = taken; if (!api.under(dress, body)) body = null; if (u && u.uGarb16) { gl.useProgram(HU.prog.p); gl.uniform1f(u.uGarb16, 2); HU.now16 = HU.over16 = cur; }
     }, { id: 'drawHumanMesh@wear16', owner: 'claudeB', order: 900002 });
     HH.on('drawHumanMesh:after', function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
-      const e = dress, b = body, E = taken; dress = body = null; cur = null; if (b) api.back(b); if (!e || !dn) return; let R = people.get(dn); if (!R) people.set(dn, R = fresh()); if ((R.n++ & 15) === 0) { R.wet = rd('uBathWet'); R.dirt = rd('uDirt'); R.blood = rd('uBlood'); }
+      const e = dress, b = body, E = taken; dress = body = null; cur = null; api.now16 = e; api.did16 = DO;   /* what this person has on: for their body hair (055zzz7r) */ if (b) api.back(b); if (!e || !dn) return; let R = people.get(dn); if (!R) people.set(dn, R = fresh()); if ((R.n++ & 15) === 0) { R.wet = rd('uBathWet'); R.dirt = rd('uDirt'); R.blood = rd('uBlood'); }
       DO.dn = dn; DO.wet = R.wet; DO.dirt = R.dirt; DO.blood = R.blood; DO.off = plan.off; DO.feet = y; DO.t = t; DO.opts = opts; const B = HU.bones; DO.dist = Math.hypot(B[44] - camEx, B[45] - camEy, B[46] - camEz); DO.sweat = e.J.sweat;
       try { if (!api.draw(e, E, L, DO)) e.state = -1; } catch (q) { e.state = -1; fail('draw', q); } PEOPLEHAIR16.handBack(dn, age, ok, eff);
     }, { id: 'drawHumanMesh@wear16after', owner: 'claudeB', order: 900021 });
