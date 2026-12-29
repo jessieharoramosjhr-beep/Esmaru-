@@ -834,6 +834,7 @@ const PKW119 = { allow: true, placed: 0, log: [] };
 function pkw119R(x, z, k) { return hash3(x, z, 700 + k, SEED); }
 function pkw119Clear(x, z) {
   if (x < 6 || z < 6 || x >= SX - 6 || z >= SZ - 6) return false; const h = terrainHeights[x + z * SX]; if (!(h > 0 && h < SY - 8)) return false;
+  if (HH.herShore16 && HH.herShore16.near(x, z)) return false;   /* Lisuna's bay is made whole already (055zzzzzzzm): a boulder bank here stood between her and the sea */
   const top = world[IDX(x, h, z)]; if (!(top === GRASS || top === DIRT || top === SAND || top === STONE)) return false;
   for (let y = h + 1; y <= Math.min(SY - 1, h + 5); y++) { const b = world[IDX(x, y, z)]; if (b && b !== WATER) return false; }
   if (typeof roadT !== 'undefined' && roadT[x + z * SX]) return false; return true; }
@@ -885,7 +886,7 @@ function pkw119Build() {
     for (let k = -half - 1; k <= half + 1; k++) for (let r = -1; r <= 5; r++) mark(x + ax * k + ux * r, z + az * k + uz * r); ter++; PKW119.log.push(['terrace', x, z, wallH]);
   }
   /* 5. the quay and the sand ramp beside it, at the shore nearest the start */
-  let best = null, bd = 1e9; for (let z = 8; z < SZ - 8; z += 2) for (let x = 8; x < SX - 8; x += 2) { const h = terrainHeights[x + z * SX]; if (h < SEA + 1 || h > SEA + 3 || busy[x + z * SX]) continue;
+  let best = null, bd = 1e9; for (let z = 8; z < SZ - 8; z += 2) for (let x = 8; x < SX - 8; x += 2) { const h = terrainHeights[x + z * SX]; if (h < SEA + 1 || h > SEA + 3 || busy[x + z * SX] || HH.herShore16 && HH.herShore16.near(x, z)) continue;
     for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { let deep = true; for (let k = 2; k <= 7; k++) { const X = x + dx * k, Z = z + dz * k; if (X < 4 || Z < 4 || X >= SX - 4 || Z >= SZ - 4 || terrainHeights[X + Z * SX] > SEA - 1) { deep = false; break; } }
       if (!deep) continue; const d = Math.hypot(x - C[0], z - C[1]); if (d > 30 && d < bd) { bd = d; best = [x, z, dx, dz]; } } }
   if (best) { const [x, z, dx, dz] = best, ax = dz ? 1 : 0, az = dx ? 1 : 0, SB = BID.stone_brick || COB;

@@ -14,13 +14,13 @@
    Drawn by STRAND16.draw for whoever's state says so (st.wind): Lisuna on her rock. Nobody else pays anything for it.
    Cost: the file again out of the browser's store; made in slices of a few milliseconds, one a picture. In play: nothing.
    ===================================================================================================================== */
-const WINDHAIR16 = { ms: 0, slices: 0, hairs: 0, err: null };
+const WINDHAIR16 = { ms: 0, slices: 0, hairs: 0, hurry: false, err: null };   /* hurry: behind the loading screen nobody sees a longer slice */
 HH.windHair16 = (() => {
   const M = WINDHAIR16, STRIDE = 28, cl = (v, a, b) => v < a ? a : v > b ? b : v, sm = (a, b, x) => { x = cl((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
   M.STRIDE = STRIDE;
   /* wisps: narrow, soft, tapering bunches that give it body; hairs: single ones over them, some astray. n / few: how many (small phones), seg: pieces along one, root / end: half its width (metres), spread: how far
      past the lock they go, wave: how high its loose waves are (a wave is some ten centimetres long), lift: how far off the lock. WIRE: the widest half width a point can name */
-  const T = M.tune = { wave: .0125, WIRE: .008, wisps: { n: 1000, few: 640, seg: 24, root: .0030, end: .00022, spread: 1.0, lift: .010, stray: .05, open: [.10, .34] }, hairs: { n: 1500, few: 800, seg: 20, root: .00034, end: .00016, spread: 1.5, lift: .014, stray: .12, open: [.30, .60] } };
+  const T = M.tune = { wave: .019, WIRE: .008, wisps: { n: 1000, few: 640, seg: 24, root: .0030, end: .00022, spread: 1.0, lift: .010, stray: .05, open: [.10, .34] }, hairs: { n: 1500, few: 800, seg: 20, root: .00034, end: .00016, spread: 1.5, lift: .014, stray: .12, open: [.30, .60] } };
   const few = () => typeof S !== 'undefined' && (S.quality ?? 1) === 0 || typeof iosGpu131 !== 'undefined' && !!iosGpu131 && (navigator.hardwareConcurrency || 4) <= 4;
   function* make(e, b, J) {
     const [n, m] = J.near, sz = e.sz, u16 = new Uint16Array(b, 0, n * 12), u8 = new Uint8Array(b, 0, n * 24), i8 = new Int8Array(b, 0, n * 24), W = 12, G = J.guides.G, Q = 32767;
@@ -57,7 +57,7 @@ HH.windHair16 = (() => {
           for (let z = 0; z < 2; z++) { const o = (at + s * 2 + z) * STRIDE, hh = o / 2; for (let k = 0; k < 3; k++) { Y.u16[hh + k] = cl((pts[s * 3 + k] + PAD) / box[k], 0, 1) * 65535; Y.i16[hh + 6 + k] = nor[k] * Q; } Y.u8[o + 6] = open * 255; Y.u8[o + 7] = Math.max(1, Math.min(255, wd / T.WIRE * 255)); Y.i8[o + 11] = id * 127; Y.i16[hh + 9] = (down * 2 - 1) * Q; Y.u16[hh + 10] = wisp ? (col + z * .05) * 65535 : z * 65535; Y.u16[hh + 11] = (.05 + al * .9) * 65535; Y.u8[o + 24] = ga; Y.u8[o + 25] = gb; Y.u8[o + 26] = gm * 255; Y.u8[o + 27] = wisp ? 1 + z : 0; }
         }
         for (let s = 0; s < ROW; s++) { const a = Math.max(0, s - 1) * 3, d = Math.min(SEG, s + 1) * 3, x = pts[d] - pts[a], y = pts[d + 1] - pts[a + 1], z = pts[d + 2] - pts[a + 2], l = 127 / (Math.hypot(x, y, z) || 1); for (let k = 0; k < 2; k++) { const o = (at + s * 2 + k) * STRIDE; Y.i8[o + 8] = x * l; Y.i8[o + 9] = y * l; Y.i8[o + 10] = z * l; } }
-        at += per; if (!(h & 31) && performance.now() - clock > 5) { yield; clock = performance.now(); }
+        at += per; if (!(h & 31) && performance.now() - clock > (M.hurry ? 14 : 5)) { yield; clock = performance.now(); }
       }
       const I = new Uint16Array(most * SEG * 6); for (let h = 0, o = 0; h < most; h++) for (let s = 0; s < SEG; s++) { const a = h * per + s * 2; I[o++] = a; I[o++] = a + 1; I[o++] = a + 2; I[o++] = a + 1; I[o++] = a + 3; I[o++] = a + 2; }
       sets.push({ Y: Y.a, I, n: N, per, most, seg: SEG }); M.hairs += N; yield; clock = performance.now();

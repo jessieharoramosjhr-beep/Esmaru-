@@ -204,8 +204,10 @@ HH.titleShore16 = (() => {
   function rest() { if (!T.live) return; T.live = false; who = null; if (HH.clothes16) HH.clothes16.ease = null; L116.cloud = 0; if (T.hair) { T.hair.fan = T.hair.sun = null; T.hair.wind = false; } if (L116.side) L116.side.fill(0); if (dir0 !== null) { AIR117.dir = dir0; dir0 = null; } }
   T.rest = rest;
   /* the loading picture holds until she is there */
-  const ready = () => LISUNA_BODY.ready && c117Dna('Lisuna').dna?.castId === 'orig.lisuna' && (() => { const e = STRAND16.on() && STRAND16.set('lisuna'); if (e && e.state === 1) HH.windHair16.of(e); return !e || e.state !== 0 && HH.windHair16.settled(e); })();
-  { const was = window.__bootHold16; window.__bootHold16 = function () { try { if (performance.now() < 30000 && can() && !DEMO94.realStart && inMenu && (H.starting || !H.asleep && !H.err || H.asleep && !(T.live && T.frames > 3 && ready()))) return true; } catch (_) {} return was ? was() : false; }; }
+  /* her hair in the wind is asked for first of all: she must never be seen with the other */
+  const comb = () => { const e = STRAND16.on() && STRAND16.set('lisuna'); if (e && e.state === 1) HH.windHair16.of(e); return !e || e.state !== 0 && HH.windHair16.settled(e); };
+  const ready = () => LISUNA_BODY.ready && c117Dna('Lisuna').dna?.castId === 'orig.lisuna' && comb();
+  { const was = window.__bootHold16; window.__bootHold16 = function () { try { HH.windHair16.hurry = false; if (performance.now() < 30000 && can() && !DEMO94.realStart && inMenu && (comb(), H.starting || !H.asleep && !H.err || H.asleep && !(T.live && T.frames > 3 && ready()))) return HH.windHair16.hurry = true; } catch (_) {} return was ? was() : false; }; }
 
   /* ============================ the menu ============================ */
   { const was = titleScreen; titleScreen = function () { const r = was.apply(this, arguments); try { document.body.classList.add('shore16'); dress(); setTimeout(dress, 0); } catch (e) { T.err = String(e && e.message || e); } return r; }; }
