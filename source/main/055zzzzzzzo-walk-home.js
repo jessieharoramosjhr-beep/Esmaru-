@@ -40,7 +40,7 @@ HH.walkHome16 = (() => {
   C117_POSE.rise16 = (A, D, k, t) => {
     const c = SM.pose(A, D, k, 'rise16'), v = n => c[SM.ci[n]], b = sin(t * 1.38), st = sm(.62, .95, k);
     A.T1[0] = v('chest') - .012 * b; A.T1[1] = v('cturn'); A.T1[2] = v('croll'); A.H1[0] = v('nod') + .008 * b; A.H1[1] = v('look'); A.H1[2] = -.05 * (1 - st);
-    const hang = max(0, -(v('tip') + A.T1[0])) * .86; A.la = .12 - .02 * st + hang; A.lf = .30 - .06 * st; A.lz = -.10 + .05 * st; A.ra = .14 - .04 * st + hang; A.rf = .46 - .20 * st; A.rz = .10 - .05 * st;
+    const hang = max(0, -(v('tip') + A.T1[0])) * .86; A.la = .12 - .02 * st + hang; A.lf = .30 - .06 * st; A.lz = -.10 + .05 * st; A.ra = .14 - .04 * st + hang; A.rf = .46 - .20 * st; A.rz = .10 - .05 * st; if (k >= 1 && HH.herHair16) HH.herHair16.head(A);
   };
   /* towards home over her right shoulder: the eyes first, then the head, then the chest a little */
   C117_POSE.lookHome16 = (A, D, k, t) => { C117_POSE.sitRock16(A, D, k, t); const h = sm(0, .7, k), c = sm(.2, 1, k); A.H1[1] -= 1.08 * h; A.H1[0] += .05 * h; A.T1[1] -= .44 * c; A.T1[2] += .06 * c; };
@@ -52,6 +52,8 @@ HH.walkHome16 = (() => {
     const q = SM.hands(c117Dna('Lisuna').dna), l = 1 - sm(.15, .31, k), r = 1 - sm(.56, .74, k); SM.into(q.l, 1, LEFT); q.l.w = l;
     if (r > 0) { SM.into(q.r, 1, RIGHT); ONKNEE.b = .62 - 1.07 * sm(.22, .52, k); { const a = -SM.chan('rise16', 'yaw', k), c = cos(a), n = sin(a); ONKNEE.el[0] = .30 * c - .60 * n; ONKNEE.el[1] = -.75; ONKNEE.el[2] = .30 * n + .60 * c; }   /* her elbow stays by her own side, whichever way she has turned */ if (k > 0) SM.into(q.r, sm(.02, .20, k), ONKNEE); q.r.w = r; }
   }
+  const FEET = { x: 0, y: 0, z: 0 };
+  function sweep() { const HR = HH.herHair16; if (!HR) return; FEET.x = wx(OFF.x, OFF.z); FEET.y = T.at.y; FEET.z = wz(OFF.x, OFF.z); HR.sweep(W.t, FEET, T.FACE, SM.chan('rise16', 'yaw', 1), SM.hands(c117Dna('Lisuna').dna).r); }
   const SKIRT = W.skirt = Float32Array.from(T.SKIRT);
   function skirt(k) { const u = sm(.42, .74, k), S0 = T.SKIRT; for (let i = 0; i < 4; i++) SKIRT[i] = S0[i] + ((i < 2 ? 1 : 0) - S0[i]) * u; }
 
@@ -76,7 +78,7 @@ HH.walkHome16 = (() => {
   const SHOTS = W.SHOTS = [
     { name: 'look', pose: 'look', for: 2.7, mood: 1 },
     { name: 'up', pose: 'up', for: 4.0, eye: [1.15, .40, 2.75], to: [.34, .38, 0], up: .24, fov: 31, mood: 1 },
-    { name: 'stand', pose: 'stand', for: 2.6, eye: [-.45, .78, 3.05], to: [.66, .52, 0], fov: 32, mood: .96 },
+    { name: 'stand', pose: 'stand', for: 4.9, eye: [-.45, .78, 3.05], to: [.66, .52, 0], fov: 32, mood: .96 },   /* she lays her hair over her shoulder (055zzzzzzzu) */
     { name: 'feet', s: [1.3], v: 1.08, for: 3.0, orb: [26], d: 1.7, h: 1.18, aim: .12, far: -.08, fov: 38, mood: .9 },   /* the prints come up out of the sand behind her: they are the loading line */
     { name: 'foam', s: [3.6], v: 1.08, for: 5.4, orb: [84, 92, 76, 100], ok: 1.1, d: 4.3, h: 1.35, clear: 1.2, aim: .62, far: .3, fov: 35, mood: .72, side: 1 },
     { name: 'bank', s: [16, 19, 22], v: 1.0, for: 5.5, orb: [28, -28, 16, -16, 42, -42], d: 3.3, h: .75, aim: .82, far: .8, fov: 40, mood: .46, most: 4, spare: 1 },
@@ -147,7 +149,7 @@ HH.walkHome16 = (() => {
   /* the low boughs hang where her head comes when she stands: from the first cut on, where nobody can compare, the tree leans a little further away */
   const TREE = T.SET[1], TREE0 = TREE.slice();
   function next() {
-    do W.shot++; while (SHOTS[W.shot] && (SHOTS[W.shot].skip || SHOTS[W.shot].spare && !W.stay && !need())); W.t = 0; W.wait = 0; TREE[1] = TREE0[1] + (W.shot > 0 ? .55 : 0); TREE[2] = TREE0[2] + (W.shot > 0 ? .22 : 0); TREE[5] = W.shot > 3 ? .001 : TREE0[5];   /* by the foam the lens stands where its trunk is */ const q = SHOTS[W.shot]; W.cuts.push([q ? q.name : 'end', Math.round(performance.now() - W.began)]); if (!q) { W.done = true; return; } W.calm = !!q.join;   /* far from the shore the wind lets go of her hair: from this cut on it is as the player will have it */
+    do W.shot++; while (SHOTS[W.shot] && (SHOTS[W.shot].skip || SHOTS[W.shot].spare && !W.stay && !need())); W.t = 0; W.wait = 0; TREE[1] = TREE0[1] + (W.shot > 0 ? .55 : 0); TREE[2] = TREE0[2] + (W.shot > 0 ? .22 : 0); TREE[5] = W.shot > 3 ? .001 : TREE0[5];   /* by the foam the lens stands where its trunk is */ const q = SHOTS[W.shot]; W.cuts.push([q ? q.name : 'end', Math.round(performance.now() - W.began)]); if (!q) { W.done = true; return; } W.calm = !!q.join; if (HH.herHair16) { HH.herHair16.reset(); HH.herHair16.u = q.v ? 1 : 0; }   /* far from the shore the wind lets go of her hair: from this cut on it is as the player will have it */
     if (q.v) { W.s = start(q); W.v = q.v; W.still = q.still ? W.s + q.v * q.for / 2 : null; feet(); }   /* a cut: her feet begin again where she is now */
   }
   const feet = () => { const F = HH.stride16 && HH.stride16.people && HH.stride16.people.get(c117Dna('Lisuna').dna.uid); if (F && F[0]) F[0].t = -9; };
@@ -162,7 +164,7 @@ HH.walkHome16 = (() => {
       W.t += dt * (pushing ? 0 : 1); if (W.t >= q.for && W.shot < SHOTS.length - 1) { next(); q = SHOTS[W.shot]; } else if (W.t >= q.for && !W.done && !need() && (step || W.t > q.for + .7)) {   /* on her next step: the foot comes down, and she is the player's */ W.done = true; W.cuts.push(['home', Math.round(now - W.began)]); if (!W.stay) snap = 1; }
       const u = cl(W.t / q.for, 0, 1), m0 = W.shot ? SHOTS[W.shot - 1].mood : 1; T.LOOK.mood = m0 + (q.mood - m0) * u; let fov = q.fov;
       if (q.pose) {
-        const A = T.at; spot.x = A.x; spot.y = A.y; spot.z = A.z; const k = q.pose === 'look' ? 0 : q.pose === 'up' ? min(1, .05 + W.t / UP.time) : 1; W.k = k; skirt(k); hands(k); POSE.k = q.pose === 'look' ? sm(.35, 1.9, W.t) : k;
+        const A = T.at; spot.x = A.x; spot.y = A.y; spot.z = A.z; const k = q.pose === 'look' ? 0 : q.pose === 'up' ? min(1, .05 + W.t / UP.time) : 1; W.k = k; skirt(k); hands(k); if (q.pose === 'stand') sweep(); POSE.k = q.pose === 'look' ? sm(.35, 1.9, W.t) : k;
         c117Cast('Lisuna', wx(OFF.x, OFF.z), A.y, wz(OFF.x, OFF.z), T.FACE, q.pose === 'look' ? 'lookHome16' : 'rise16', POSE);
         if (q.eye) { const e = q.eye, d = 1 - .03 * u; EYE.x = wx(e[0] * d, e[2] * d); EYE.z = wz(e[0] * d, e[2] * d); EYE.y = A.y + e[1]; EYE.y += (q.up || 0) * .5 * sm(.2, .8, k); aim(wx(q.to[0], q.to[2]), A.y + q.to[1] + (q.up || 0) * sm(.2, .8, k), wz(q.to[0], q.to[2])); W.eye = EYE; } else W.eye = null;
       } else {

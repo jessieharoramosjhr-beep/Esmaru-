@@ -481,7 +481,9 @@ function valeBank16(s,h,grid,seed){
     shoulder.push([p[0]+u*run,lane?g+.98:g+1.005+.1*noise,p[2]+v*run]);
     base.push([p[0]+u*.24,Math.min(g-.36,ground-.7),p[2]+v*.24]);
     /* claudeA 23 Dec 2026: where the ground is near, the sod runs down to it. It used to end in the air as a dark rim */
-    let foot=null;if(H16&&!lane){const near=terrainPoint111(cx+u*7.5,cz+v*7.5),drop=g+1-near;if(Number.isFinite(near)&&drop<1.3){const r=7.25+Math.max(0,drop)*1.15+.2*noise,y=terrainPoint111(cx+u*r,cz+v*r);if(Number.isFinite(y)&&y<g+1.2)foot=[cx+u*r,y-.08,cz+v*r]}}
+    let foot=null;if(H16){const land=HH.underBank16&&HH.underBank16.raw||terrainPoint111,near=land(cx+u*7.5,cz+v*7.5),drop=g+1-near;
+      /* before the door the trodden earth runs down as a ramp where it is less than a step's height of stairs; 055zzzzzzzs stands people on the same numbers */
+      if(Number.isFinite(near)&&drop<(lane?.95:1.3)){const r=7.25+Math.max(0,drop)*(lane?1.7:1.15)+(lane?0:.2*noise),y=land(cx+u*r,cz+v*r);if(Number.isFinite(y)&&y<g+1.2)foot=[cx+u*r,y-.08,cz+v*r]}}
     toe.push(foot);
   }
   function tri(a,b,c,color){
@@ -492,7 +494,7 @@ function valeBank16(s,h,grid,seed){
     const j=(i+1)%n,p=rim[i],q=rim[j],a=base[i],b=base[j];
     const grass=scl82(moss,.96+.33*hash81(i,seed,19));
     tri(p,shoulder[i],q,grass);tri(q,shoulder[i],shoulder[j],grass);
-    const ta=toe[i]||a,tb=toe[j]||b,slope=toe[i]&&toe[j]?mix82(grass,[.2,.2,.115],.35):earth;
+    const ta=toe[i]||a,tb=toe[j]||b,slope=toe[i]&&toe[j]&&!(p[2]-cz>0&&Math.abs(p[0]-cx)<1.5)?mix82(grass,[.2,.2,.115],.35):earth;
     tri(shoulder[i],ta,shoulder[j],slope);tri(shoulder[j],ta,tb,slope);if(toe[i]&&toe[j])continue;
     // A sealed earthen plinth. Drop both corners below the lower contact,
     // including at changes in the natural ground triangles.

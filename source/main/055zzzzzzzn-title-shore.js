@@ -159,33 +159,10 @@ HH.titleShore16 = (() => {
   let dir0 = null;
   { const was = air117Tick; air117Tick = function () { const r = was.apply(this, arguments); if (T.live) { if (dir0 === null) dir0 = AIR117.dir; AIR117.dir = AIRDIR; } return r; }; }
   /* how hard it blows, 0 to 1.25: waves that never meet again */
-  const gust = T.gust = t => cl(.55 + .33 * Math.sin(.53 * t) + .22 * Math.sin(1.27 * t + 1.1) + .1 * Math.sin(2.9 * t), 0, 1.25);
+  T.AIRDIR = AIRDIR; const gust = T.gust = t => cl(.55 + .33 * Math.sin(.53 * t) + .22 * Math.sin(1.27 * t + 1.1) + .1 * Math.sin(2.9 * t), 0, 1.25);
 
   /* ---------- her hair ---------- */
-  /* Seven guides, from her right temple (0) round the back (1 to 5) to her left temple (6). The wind goes to her left. [how low its way lies, in degrees under level; how soon it leaves her back, 0 to 1 along it; how much of it flies] */
-  const WAY = T.WAY = [[62, .75, .35], [56, .62, .8], [44, .5, .95], [33, .38, 1], [22, .28, 1], [10, .16, 1], [16, .2, .8]], LONG = T.LONG = { k: 1.28 }, FAN = T.FAN = Float32Array.of(.006, .012, .008, .010), SUNK = new Float32Array(7), SUN0 = [-1, .05, 0];
-  { const was = HAIR16.step; HAIR16.step = function (M, st, B, now, ax, ay, az, y) {
-    const r = was.apply(this, arguments); if (!T.live || !M || !M.ok || !st || M.G !== 7 || M.N !== 6 || Math.abs(B[44] - (T.walk ? T.walk.spot.x : T.at.x)) + Math.abs(B[46] - (T.walk ? T.walk.spot.z : T.at.z)) > 2.5) return r; if (T.walk && T.walk.calm) { if (st.wind) { st.fan = st.sun = null; st.wind = false; } return r; }
-    const G = 7, N = 6, t = T.hold != null ? T.hold : now, g0 = gust(t), dx = Math.cos(AIRDIR), dz = Math.sin(AIRDIR), rr = st.rr, x = st.x, d = st.disp, sc = st.sc || 1;
-    for (let g = 0; g < G; g++) {
-      const w = WAY[g], o0 = g * N * 3, low = w[0] * RAD + .22 * (.6 - g0) + .10 * Math.sin(.41 * t + g * .9), cy = -Math.sin(low), ch = Math.cos(low), f1 = 1.3 * Math.sin(g * .7) + g * .42, f2 = 1.1 * Math.sin(g * .9 + 1) - g * .5, f3 = g * 1.3;
-      let px = rr[o0], py = rr[o0 + 1], pz = rr[o0 + 2]; x[o0] = px; x[o0 + 1] = py; x[o0 + 2] = pz; d[o0] = d[o0 + 1] = d[o0 + 2] = 0;
-      for (let k = 1; k < N; k++) {
-        const o = o0 + k * 3, s = k / (N - 1), sx = rr[o] - rr[o - 3], sy = rr[o + 1] - rr[o - 2], sz = rr[o + 2] - rr[o - 1], sl = Math.hypot(sx, sy, sz) || 1e-6, b = sm(w[1] - .3, w[1] + .32, s) * w[2] * (.82 + .3 * g0);
-        let vx = sx / sl * (1 - b) + dx * ch * b, vy = sy / sl * (1 - b) + cy * b, vz = sz / sl * (1 - b) + dz * ch * b; const vl = Math.hypot(vx, vy, vz) || 1, L = M.len[g * N + k] * sc * (1 + (LONG.k - 1) * b); vx /= vl; vy /= vl; vz /= vl;
-        px += vx * L; py += vy * L; pz += vz * L;
-        /* the waves: across the lock, most of it up and down, a part toward us and away */
-        const a = Math.pow(s, 1.35) * .052 * .62 * sc * w[2], q = a * (.62 * Math.sin(6.2 * s - 2.7 * t + f1) + .30 * Math.sin(10.5 * s - 4.6 * t + f2) + .13 * Math.sin(17 * s - 8.1 * t + f3)) * (.45 + .75 * g0), u = a * .3 * Math.sin(4.6 * s - 2.1 * t + f2), v = a * .7 * Math.sin(5.1 * s - 2.2 * t + f1 * 1.7);
-        let X = px + dx * u - dz * v, Y = py + q, Z = pz + dz * u + dx * v;
-        for (let round = 0; round < 3; round++) for (let c = 0; c < M.NC; c++) {   /* over her neck, back and shoulders, never through them */
-          const R = M.rad[c] * sc; if (R <= 0) continue; const e = c * 6, C = st.cw, ex = C[e + 3] - C[e], ey = C[e + 4] - C[e + 1], ez = C[e + 5] - C[e + 2], bb = ex * ex + ey * ey + ez * ez, tt = bb > 1e-9 ? cl(((X - C[e]) * ex + (Y - C[e + 1]) * ey + (Z - C[e + 2]) * ez) / bb, 0, 1) : 0, hx = X - C[e] - ex * tt, hy = Y - C[e + 1] - ey * tt, hz = Z - C[e + 2] - ez * tt, hh = hx * hx + hy * hy + hz * hz;
-          if (hh < R * R) { const l = Math.sqrt(hh) || 1e-6, p = (R - l) / l; X += hx * p; Y += hy * p; Z += hz * p; } }
-        x[o] = X; x[o + 1] = Y; x[o + 2] = Z; d[o] = X - rr[o]; d[o + 1] = Y - rr[o + 1]; d[o + 2] = Z - rr[o + 2]; st.v[o] = st.v[o + 1] = st.v[o + 2] = 0;
-      }
-    }
-    st.fan = FAN; st.wind = true; T.hair = st;
-    /* the sun behind her: head and back stand before it (055zzz6za, uSun and uTrunk) */
-    const D = L116.side && L116.st?.D || SUN0, dn = Math.max(.2, B[45] - B[13]); SUNK[0] = D[0]; SUNK[1] = D[1]; SUNK[2] = D[2]; SUNK[3] = LOOK.mood; SUNK[4] = (B[12] - B[44]) / dn; SUNK[5] = (B[14] - B[46]) / dn; SUNK[6] = sc; st.sun = SUNK; return r; }; }
+  /* It has weight, and the gusts lift it: 055zzzzzzzu moves it (until 29 Dec 2026 a formula held it level in the wind here, and it hung in the air when she stood up) */
 
   /* ---------- the lens ---------- */
   /* Measured off the reference: she fills the left third, the horizon a little over a third from the top, the sun just past her shoulder. Up and down the picture always takes in the same, so she is as large
