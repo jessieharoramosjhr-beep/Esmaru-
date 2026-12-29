@@ -93,6 +93,10 @@ Jessie asked for 74 and then two missions of 75. Codex's last push was 16:47. It
 
 ### 2026-12-29 17:03 UTC · the supper comparison is through
 
+**Withdrawn 17:20: the pictures of this run prove nothing about clothes and hair.** Jessie saw them and asked "Why does their clothing look black?". The test left out `generateMipmap` while it was not painting (since a01343c), so every
+texture made meanwhile stayed without its smaller copies: cloth was black and hair was missing, in both halves alike, and so they matched. The game itself is not black (`qa/still-cloth/still.jpg`, same table, same minute). The counts of
+triangles hold; the shares of changed points do not. The test now paints with whole textures and counts those that are not. Being run again.
+
 `tests/by-size.cjs` ALL PASS in about four minutes (one browser, nothing else running): all twelve views at two resolutions (1266x585 and 506x234). **1,409,011 triangles a picture instead of 1,822,030.** Visibly other points: .26 to .86 of a hundred. Brightness: at most .10 of 255. No page errors, and it is off on a computer.
 
 Looked at `qa/by-size/`: faces, hands, hair and the table are the same to the eye. One difference: the rush skirt of the woman nearest the lens (`later.jpg`, bottom left) has a few more grey streaks across the lap. Being measured: what it costs to leave the nearest person's cloth in full.

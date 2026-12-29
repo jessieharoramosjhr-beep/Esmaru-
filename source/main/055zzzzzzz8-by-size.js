@@ -26,7 +26,7 @@ HH.bySize16 = (() => {
     outer: 3,
     hand: .0022,     // knuckles and creases of the hands
     fine: .0030,     // single lashes and brow hairs
-    cloth: .0016,    // the finest sheet of a skirt or cloak
+    cloth: .0028,    // the finest sheet of a skirt or cloak: on a phone up to about 1.7 m. At .0016 the rushes on the lap of whoever sat nearest showed grey streaks: .76 of a hundred points of the supper were another colour, now .15, for 51,000 triangles more
     stems: .0050,    // every rush of a rush skirt; above it fewer and wider ones
     /* how hanging cloth is worked out (055zzz7c), the same whether in a scene or not */
     sim: .010,       // three rounds a step; above it two, as for everybody but the four nearest. Somebody stands 170 points tall there
