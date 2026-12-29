@@ -36,3 +36,9 @@ The first comparison stopped at the private scaleCanvas() call after reaching th
 ### 2026-12-29 16:15 UTC · [starting revision a01343c](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/a01343c)
 
 First by-size run reached supper then failed on private scaleCanvas. Corrected in a01343c. Rerun underway. Mission profiler now records active detail, internal errors and fallback clock alignment. Next read the 12 view pairs, then the sequential mission logs.
+
+Run `node tests/by-size-policy.cjs` for deterministic threshold and skipped cloth frame checks. For a 17-position studio walk run `node tests/by-size-walk.cjs` after the controller and clothing runs. Inspect the strip in qa/by-size/walk.jpg for a sudden change or a missing body. Leave release tagging to integration on current main.
+
+### 2026-12-29 16:17 UTC · [starting revision 8a3ea0d](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/8a3ea0d)
+
+Policy test passes for device selection, zoom, repeated cloth draws, sitting and teleport. Corrected comparison is past the loading screen. Next inspect the paired images, run the mission and cloth checks serially and inspect the 8 to 12 metre walk.
