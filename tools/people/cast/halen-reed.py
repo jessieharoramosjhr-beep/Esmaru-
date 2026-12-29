@@ -650,7 +650,7 @@ def build(P, W, O):
 
 
 # ---------- eyes, lashes and brows (../pack.py), hair (../../hair/styles) ----------
-LOOK = dict(sex='m', sharp=1, under=.55, lash=(1.0, .75, 1.3, 1.45), iris=[[.0034, .0017, .0007], [.0047, .0023, .0010]], irisR=.0056, glint=1, white=[.074, .064, .062], fill=.75, rest=[.12, .18, .10], clean=.9, dry=.6, wide=1, frown=1, smile=.46, wings=.35, tones=[.0060, .0042, .0034, .0110, .0068, .0050])
+LOOK = dict(sex='m', sharp=1, throat=1, under=.55, lash=(1.0, .75, 1.3, 1.45), iris=[[.0034, .0017, .0007], [.0047, .0023, .0010]], irisR=.0056, glint=1, white=[.074, .064, .062], fill=.75, rest=[.12, .18, .10], clean=.9, dry=.6, wide=1, frown=1, smile=.46, wings=.35, tones=[.0060, .0042, .0034, .0110, .0068, .0050])
 BEARD = dict(at=beard_hair, long=.0056, lip=.6, hairs=560, over=-.85)          # over: how much closer the single hairs stand over the lip than elsewhere. In the light they shine brown, on the portrait it is black: so most of it is painted there
 # the hairs on his body (../../hair/body.py): his pictures show a bare chest, and forearms, shins and calves with hair on them that the sun has been at. Armpits and the few under the navel are a grown man's [G]
 BODYHAIR = dict(much=.95, long=1., thick=1., where=dict(chest=0., belly=.22, pit=.70, back=0., upper=.5, fore=1.0, thigh=.7, shin=1.05), tones=[[.0085, .0046, .0030], [.0120, .0062, .0036], [.0310, .0145, .0072]], seed=2712, most=30000)
@@ -674,6 +674,9 @@ def _soft(x, T, c):
     from scipy.interpolate import PchipInterpolator as pc; T = np.array(T, float); return pc(T[:, 0], T[:, c])(np.clip(x, T[0, 0], T[-1, 0]))
 
 
+ARMS_ON = .020          # how much further forward his arms hang, metres. On the side of the tunic sheet the shoulder stands 37 % of the chest's depth from the back; on the net all our people come from it is 27 %, and arms that hang behind the ribs make a man look bent even with a straight back
+
+
 def tall(X, w, O):
     """places X (points of the body, of the clothes on it, or joints) of the body as it was finished, on the grown one. w: (share that is arm, share that is leg) of each; O: his joints before, whose depth is counted the other way (minus is forward) than the skin's. Metres. The head only goes up."""
     O = np.asarray(O, float) * [1, 1, -1]; x, y, z = X.T; arm, leg = np.clip(w[0], 0, 1), np.clip(w[1], 0, 1); top = np.array(HIGH[-1]); Y = np.where(y > top[0], y + top[1] - top[0], _soft(y, HIGH, 1)); up = lambda v: float(np.where(v > top[0], v + top[1] - top[0], _soft(v, HIGH, 1)))
@@ -683,7 +686,7 @@ def tall(X, w, O):
     sh, el, wr = O[5 - q], O[6 - q], O[21 - q]; knots = np.stack([wr[:, 1], el[:, 1], sh[:, 1]], 1); line = np.stack([wr, el, sh], 1); t1 = ((y - knots[:, 0]) / (knots[:, 1] - knots[:, 0])); t2 = ((y - knots[:, 1]) / (knots[:, 2] - knots[:, 1])).clip(0, 1); lo = y < knots[:, 1]
     ax = np.where(lo[:, None], line[:, 0] + (line[:, 1] - line[:, 0]) * t1[:, None], line[:, 1] + (line[:, 2] - line[:, 1]) * t2[:, None]); ax[:, 1] = 0
     ax = np.where((y < knots[:, 0])[:, None], wr * [1, 0, 1], ax); root = sh * [JOIN['shoulder'], 0, 1]; base = root + (ax - sh * [1, 0, 1]) * JOIN['reach']; ys = up(O[5][1]) + (y - sh[:, 1]) * JOIN['reach']; ys = np.where(y > sh[:, 1], Y, ys)
-    A = np.stack([base[:, 0] + (x - ax[:, 0]) * _soft(y, ARM2, 1), ys, base[:, 2] + (z - ax[:, 2]) * _soft(y, ARM2, 2)], 1)
+    A = np.stack([base[:, 0] + (x - ax[:, 0]) * _soft(y, ARM2, 1), ys, ARMS_ON + base[:, 2] + (z - ax[:, 2]) * _soft(y, ARM2, 2)], 1)
     # legs: about the line hip, knee, ankle
     hp, kn, an = O[9 - q], O[10 - q], O[24 - q]; lo = y < kn[:, 1]; t1 = ((y - an[:, 1]) / (kn[:, 1] - an[:, 1])).clip(0, 1); t2 = ((y - kn[:, 1]) / (hp[:, 1] - kn[:, 1])).clip(0, 1); lx = np.where(lo[:, None], an + (kn - an) * t1[:, None], kn + (hp - kn) * t2[:, None])
     out = np.interp(y, [an[0, 1], kn[0, 1], hp[0, 1]], [JOIN['foot'], 1.07, JOIN['hip']]); L = np.stack([lx[:, 0] * out + (x - lx[:, 0]) * _soft(y, LEG, 1), Y, lx[:, 2] + (z - lx[:, 2]) * _soft(y, LEG, 2)], 1)
@@ -698,56 +701,47 @@ def strength(P):
     y, z = P[:, 1], P[:, 2]; front = 1 / (1 + np.exp(-(z - .035) / .012)) * (np.abs(P[:, 0]) < .175); belly = np.exp(-((y - 1.13) / .11) ** 2) * front; chest = np.exp(-((y - 1.33) / .07) ** 2) * front; return .68 - .36 * belly - .22 * chest
 
 
-def neck_even(P, skin):
-    """the ledge round his neck, where the head's skin meets the body's, blended out (Jessie circled it on the bare clay, 29 Dec 2026: "Blend this out"). Every place on the neck goes to where the skin a finger's breadth above and below it says it should be; across the neck nothing is evened out,
-    so the two long muscles and the hollow between them stay. P: places in metres on the body as it was, skin: which of them are outer skin; returns new places"""
-    from scipy.spatial import cKDTree
-    near = skin & (P[:, 1] > 1.385) & (P[:, 1] < 1.56) & (np.hypot(P[:, 0], P[:, 2] + .012) < .175); chin = (P[:, 2] > np.interp(P[:, 1], [1.486, 1.500, 1.515], [.075, .058, .035])) & (P[:, 1] > 1.486); use = np.flatnonzero(near & ~chin)
-    zc = lambda y: np.interp(y, [1.40, 1.46, 1.50, 1.55], [-.020, -.012, .000, .004]); q = P[use]; dx, dz = q[:, 0], q[:, 2] - zc(q[:, 1]); r, a = np.hypot(dx, dz), np.arctan2(dx, dz); arc = .065; Q = P.copy(); y = q[:, 1]
-    U = np.stack([a * arc, y], 1); wrap = np.concatenate([U, U + [2 * np.pi * arc, 0], U - [2 * np.pi * arc, 0]]); R = np.tile(r, 3); s1, s2, s3 = .0042, .0135, .0030; T = cKDTree(wrap / [s1, s2]); out = r.copy()
-    top = np.interp(np.abs(a), [0, .5, 1.1, 2., 3.15], [1.494, 1.500, 1.515, 1.525, 1.530]); w = np.clip((y - 1.412) / .022, 0, 1) * np.clip((top - y) / .014, 0, 1); w = w * w * (3 - 2 * w)
-    for i in np.flatnonzero(w > 0):
-        j = np.array(T.query_ball_point(U[i] / [s1, s2], 2.6)); d = wrap[j] - U[i]; g = np.exp(-.5 * ((d[:, 0] / s1) ** 2 + (d[:, 1] / s2) ** 2)); A = np.stack([np.ones(len(j)), d[:, 1], d[:, 0]], 1); big = np.linalg.lstsq(A.T @ (A * g[:, None]) + 1e-9 * np.eye(3), A.T @ (g * R[j]), rcond=None)[0][0]
-        g = np.exp(-.5 * ((d[:, 0] / s3) ** 2 + (d[:, 1] / s3) ** 2)); own = np.linalg.lstsq(A.T @ (A * g[:, None]) + 1e-9 * np.eye(3), A.T @ (g * R[j]), rcond=None)[0][0]; out[i] = r[i] + w[i] * (big - own)
-    k = (out / np.maximum(r, 1e-6))[:, None]; c = np.stack([0 * y, zc(y)], 1); Q[use[:, None], [0, 2]] = c + (q[:, [0, 2]] - c) * k; return Q
+HEAD_BACK = .015          # his head over his shoulders and not in front of them, metres
+BACK_IN = [(1.365, 0), (1.391, .002), (1.417, .008), (1.442, .015), (1.468, .019), (1.493, .0175), (1.519, .011), (1.545, .003), (1.560, 0)]          # his back under the neck, how much further in, by height
 
 
-# the neck's own muscles, carved (Jessie, 29 Dec 2026: "his face is kind of muscular, so like make sure the neck [...] it's kind of muscular without it looking like fat"). Read off his build sheet (docs/concepts/halen/build.jpg): as wide as his jaw, two cords from behind the ears to the pit of the throat,
-# collar bones with hollows above them. Places on the neck: degrees round it from the front, height in metres on the body as it was; then half the width and how far it stands out, mm
-CORD = [(114, 1.548, 13, 3.9), (101, 1.53, 13, 6.5), (83, 1.507, 12, 8.5), (63, 1.485, 10, 9.0), (44, 1.463, 8, 9.2), (27, 1.442, 6.2, 9.2), (15, 1.427, 5.0, 8.2), (9, 1.417, 4.6, 4.0)]          # the long muscle, down to its tendon at the breastbone
-CORD2 = [(66, 1.483, 7, 0.75), (57, 1.462, 8, 3.3), (49, 1.443, 8.5, 4.2), (43, 1.43, 8, 3.0)]          # its second head, to the collar bone
-HOLLOW = [(0, 1.4195, 10.5, 10, -5.4), (33, 1.436, 6, 9, -3.2), (29, 1.478, 8.5, 18, -7.0), (74, 1.4385, 19, 12, -8.06), (88, 1.468, 10, 14, -4.6)]          # degrees, height, half width and half height mm, depth: pit of the throat, between the two heads, beside the windpipe, above the collar bone, behind the long muscle
-THROAT = [(0, 1.4770, 9.5, 13.5, 8.4), (0, 1.462, 8, 4, 1.55), (0, 1.446, 9, 14, 2.17), (104, 1.485, 26, 34, 1.26), (138, 1.476, 26, 30, 1.05), (104, 1.449, 20, 12, 0.84)]          # Adam's apple, the ring under it, the windpipe; the breadth of the neck and the hood muscle behind it down to the shoulders
-CLAV = [(.020, 1.4085), (.045, 1.413), (.075, 1.419), (.105, 1.427), (.135, 1.436), (.160, 1.442)]          # the collar bone from the front, x and height
+def upright(X):
+    """a straight back. Jessie, 29 Dec 2026, seeing him from the side: "He looks hunchback lmao". Read off the side of the tunic sheet at one scale: his back stood 2 cm too far out just under the neck, as far as at the shoulder blades, and his head 1.5 cm too far forward. A back comes out slowly from the
+    neck and is furthest out only between the shoulder blades. X: places of the skin (plus is forward) on the grown body, after tall()"""
+    S = lambda a, b, t: (lambda q: q * q * (3 - 2 * q))(np.clip((t - a) / (b - a), 0, 1)); X = np.array(X, float); x, y, z = X.T; ax = np.abs(x)
+    d = np.interp(y, *np.array(BACK_IN).T) * S(-.020, -.085, z) * S(.235, .150, ax) - HEAD_BACK * S(1.505, 1.625, y) * np.where(y > 1.62, 1, S(.150, .085, ax)); X[:, 2] += d; return X
 
 
-def neck_muscle(P, N, skin):
-    """carves them: new places. N: which way the skin faces, evened out over a finger's breadth"""
-    zc = lambda y: np.interp(y, [1.40, 1.46, 1.50, 1.55], [-.020, -.012, .000, .004]); x, y, z = P.T; near = skin & (y > 1.36) & (y < 1.575) & (np.abs(x) < .19); d = np.zeros(len(P)); a = np.abs(np.arctan2(x, z - zc(y))); R = .063; S = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))
-    chin = S((y - np.interp(np.degrees(a), [0, 20, 40, 70, 100, 180], [1.486, 1.490, 1.500, 1.514, 1.545, 1.56])) / np.interp(a, [0, .5], [.018, .010]))
-    def cord(C, sharp):
-        C = np.array(C, float); u = np.stack([np.radians(C[:, 0]) * R, C[:, 1]], 1); q = np.stack([a * R, y], 1); best = np.full(len(P), 9.); o = np.zeros(len(P))
-        for i in range(len(C) - 1):
-            e = u[i + 1] - u[i]; t = ((q - u[i]) @ e / (e @ e)); t = np.clip(t, 0, 1); v = q - u[i] - t[:, None] * e; l = np.linalg.norm(v, axis=1); side = np.sign(v[:, 0] * e[1] - v[:, 1] * e[0]); w = (C[i, 2] + (C[i + 1, 2] - C[i, 2]) * t) * 1e-3 * np.where(side * np.sign(e[1]) < 0, sharp, 1.15); h = C[i, 3] + (C[i + 1, 3] - C[i, 3]) * t; k = l < best; best = np.where(k, l, best); o = np.where(k, h * np.exp(-(l / w) ** 2 * .9 - (l / w / 1.35) ** 4), o)
-        return o
-    c1, c2 = cord(CORD, .82), cord(CORD2, 1.); d += (c1 ** 3 + c2 ** 3) ** (1 / 3)
-    for D, yy, w, h, k in HOLLOW + THROAT: u, v = (a - np.radians(D)) * R / (w * 1e-3), (y - yy) / (h * 1e-3); d += k * np.exp(-.5 * (u * u + v * v) * 1.3)
-    d *= 1 - chin; cy = np.interp(np.abs(x), *np.array(CLAV).T); ends = S((np.abs(x) - .012) / .012) * S((.172 - np.abs(x)) / .030) * S((z + .045) / .03); d += 2.6 * np.exp(-((y - cy) / .0062) ** 2) * ends - 1.6 * np.exp(-((y - cy + .0165) / .009) ** 2) * ends * S((np.abs(x) - .03) / .03)
-    from scipy.spatial import cKDTree; q = np.flatnonzero(near); dd, j = cKDTree(P[q]).query(P[q], 48); w = np.exp(-.5 * (dd / .0026) ** 2); d[q] = (d[q][j] * w).sum(1) / w.sum(1)          # nothing finer than his skin has points for
-    return P + N * (d * near * 1e-3)[:, None]
+# his neck. Jessie, 29 Dec 2026, over a neck carved after the picture sheet: "The neck is looking crazy. Keep in mind that the reference photo is AI generated, so it might not be anatomically correct. So I kind of did a rough sketch of what I want", and "You know what the human body looks like, though". So the
+# whole neck is a real body's (Mateo's, ../graft.py) set between his own jaw and chest, at the width of Jessie's two lines (117 to 122 mm; men's necks measure 35 to 37 cm round, docs/HALEN.md), and on that the muscles every neck has:
+# NECK_CORD the long one from behind the ear to the pit of the neck: degrees round the neck from the front, height in metres on the grown body, half its width and how far it stands out, mm
+NECK_CORD = [(118, 1.650, 11, 1.2), (106, 1.630, 12, 3.2), (88, 1.606, 12.5, 4.6), (68, 1.582, 12, 5.8), (49, 1.558, 10.5, 6.6), (32, 1.535, 9, 7.0), (19, 1.517, 7, 6.3), (12, 1.506, 5.5, 2.2)]
+NECK_CORD2 = [(64, 1.572, 9, .9), (58, 1.553, 9.5, 3.6), (53, 1.534, 9.5, 4.8), (49, 1.517, 9, 2.4)]          # its second head, straight down to the collar bone: Jessie's two uprights end there
+# degrees, height, half width and half height mm, how far out: the pit; the nape, so that it runs into the back without a corner; beside the windpipe; over the collar bone; between the two heads; behind the long muscle; Adam's apple, the ring under it, the windpipe
+NECK_SPOT = [(0, 1.507, 9.5, 8, -4.2), (25, 1.553, 7.5, 21, -5.4), (80, 1.527, 15, 13, -8.0), (31, 1.514, 5, 8, -2.8), (88, 1.556, 13, 15, -4.2), (0, 1.561, 9, 12, 9.0), (0, 1.541, 8, 4, 2.0), (0, 1.528, 9, 12, 2.6)]
+NECK_SIDE = [(1.540, 1.), (1.560, .98), (1.572, .935), (1.583, .89), (1.594, .895), (1.606, .95), (1.620, 1.)]          # how wide against the giver's, by height: upright to a finger under the chin, then the one muscle down to the shoulders
 
 
-NECK_LINE = [(1.505, None), (1.512, .188), (1.520, .1700), (1.530, .1500), (1.540, .1315), (1.550, .1135), (1.560, .0950), (1.566, .0845), (1.572, .0755), (1.578, .0693), (1.585, .0660), (1.595, .0648), (1.605, .0650), (1.615, None)]          # half his outline from the front, metres, on the grown body: the sheet's own (docs/concepts/halen/plain-tunic.jpg, beside him at one scale). None: as it is
+def neck(P, I, UV, part, giver, was=None):
+    """his neck in its place: new positions, after tall(). giver: the body it comes from, dict(P, I, UV, part)"""
+    from graft import graft
+    S = lambda a, b, t: (lambda q: q * q * (3 - 2 * q))(np.clip((t - a) / (b - a), 0, 1)); x, y, z = np.asarray(P, float).T; ax = np.abs(x)
+    edge = np.interp(z, [-.075, -.045, -.010, .015, .045, .075, .095, .110], [1.622, 1.640, 1.652, 1.640, 1.618, 1.604, 1.592, 1.580]); low = 1.470 + .036 * S(.06, .16, ax) + .025 * S(-.02, -.09, z)          # the lower edge of his jaw from ear to chin; the chest under the collar bones, and the back
+    free = ((y < edge - .004) & (y > low) & (ax < .170) & (part < 2)).astype(float); R = .060
 
-
-def neck_line(P, skin):
-    """a neck, and then the one muscle down to the shoulders. Jessie, 29 Dec 2026: "His neck is not that wide, like, it should be his neck, and then that one muscle that connects you to the shoulders". His neck ran out to the shoulders straight from the jaw, 18 cm across where the sheet has
-    13: a wedge. On the sheet its sides stand upright until two centimetres under the chin and only there the hood muscle begins. Every level is drawn in to NECK_LINE, the outline all the way, the middle not at all. After tall(); returns what does it to any place"""
-    y = np.array([a for a, b in NECK_LINE]); S = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1)); L = np.arange(1.49, 1.635, .0025); q = P[skin & (P[:, 1] > 1.47) & (P[:, 1] < 1.65)]; own = np.array([np.abs(q[np.abs(q[:, 1] - l) < .003, 0]).max() for l in L]); k = np.exp(-.5 * (np.arange(-4, 5) / 1.6) ** 2); own = np.convolve(np.pad(own, 4, 'edge'), k / k.sum(), 'valid')
-    goal = np.array([np.interp(a, L, own) if b is None else b for a, b in NECK_LINE]); less = np.clip(own - np.interp(L, y, goal), 0, None) * S((L - y[0]) / .008) * S((y[-1] - L) / .008); less = np.convolve(np.pad(less, 4, 'edge'), k / k.sum(), 'valid')
-    def f(X):
-        X = np.asarray(X, float).copy(); h = np.interp(X[:, 1], L, own); d = np.interp(X[:, 1], L, less); t = np.abs(X[:, 0]) / h; X[:, 0] -= np.sign(X[:, 0]) * d * np.clip(t, 0, 1.15) ** 1.35; return X
-    return f
+    def own(X, N):
+        X = X.copy(); a = np.abs(X[:, 0]); y = X[:, 1]; n = S(.150, .080, a); X[:, 2] += S(1.490, 1.545, y) * S(1.640, 1.600, y) * n * S(-.045, .030, X[:, 2]) * .017          # deeper from front to back than the giver's
+        X[:, 0] *= 1 - (1 - np.interp(y, *np.array(NECK_SIDE).T)) * n; q = (np.abs(X[:, 0]) < .075) & (y > 1.49) & (y < 1.66); L = np.arange(1.50, 1.66, .01); mid = np.array([(lambda v: (v.max() + v.min()) / 2)(X[q & (np.abs(y - l) < .007), 2]) for l in L]); mid = np.interp(y, L, np.convolve(np.pad(mid, 3, 'edge'), np.ones(7) / 7, 'valid'))
+        g = np.degrees(np.abs(np.arctan2(X[:, 0], X[:, 2] - mid))); U = np.stack([np.radians(g) * R, y], 1); two = []
+        for C in (np.array(NECK_CORD, float), np.array(NECK_CORD2, float)):
+            K = np.stack([np.radians(C[:, 0]) * R, C[:, 1]], 1); best = np.full(len(X), 9.); d = np.zeros(len(X))
+            for i in range(len(C) - 1):
+                e = K[i + 1] - K[i]; t = np.clip((U - K[i]) @ e / (e @ e), 0, 1); l = np.linalg.norm(U - K[i] - t[:, None] * e, axis=1); w, h = (C[i, 2:] + (C[i + 1, 2:] - C[i, 2:]) * t[:, None]).T; d = np.where(l < best, h * np.exp(-(l / (1e-3 * w)) ** 2), d); best = np.minimum(l, best)
+            two.append(d)
+        d = (two[0] ** 3 + two[1] ** 3) ** (1 / 3)
+        for D, h, w, v, k in NECK_SPOT: d += k * np.exp(-((np.radians(g - D) * R / (w * 1e-3)) ** 2 + ((y - h) / (v * 1e-3)) ** 2) * .65)
+        chin = S(.0, .012, y - np.interp(g, [0, 25, 45, 70, 100, 180], [1.578, 1.585, 1.598, 1.615, 1.645, 1.66])); return X + N * (1e-3 * d * S(.120, .080, np.abs(X[:, 0])) * ((y > 1.47) & (y < 1.67)) * S(-.115, -.080, X[:, 2] - mid) * (1 - chin))[:, None]
+    return graft(P, I, UV, part, giver, free, crisp=.4, own=own, was=was, keep=S(-.018, -.052, z) * S(.105, .060, ax))          # his own nape: the giver has a step there, under his hair, where head and body meet
 
 
 def limbs_of(W):

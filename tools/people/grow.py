@@ -3,7 +3,7 @@
   python tools/people/grow.py <slug> <dump.json> <dump-out.json> <body.npz> <out.npz> [more pairs: the bare body]      LIGHT=1: the light baked into the skin is made anew below the head
 
 The cast file's module (cast/halen-reed.py, Jessie, 29 Dec 2026: "His body looks like a kid", "Make him as tall as you could reasonably make him", "make sure the neck [...] it's kind of muscular without it looking like fat") gives:
-  strength(P) how much of the strong state is his own body from now on; neck_even(P, skin) and neck_muscle(P, N, skin) the neck; tall(P, limbs, joints) the size, limbs_of(weights), tall_joints(joints);
+  strength(P) how much of the strong state is his own body from now on; neck(P, I, UV, part, giver) the neck, taken from a body with a good one (NECK_FROM=<that body.npz>, graft.py); tall(P, limbs, joints) the size, limbs_of(weights), tall_joints(joints);
   HIGH the heights before and after; GIRTH what the dump's own measures are multiplied by.
 Everything goes with it: joints, eyes, teeth and tongue, skull, seam, the fat, thin and strong states, the dump of bones. JOINTS HOLD MINUS FOR FORWARD, THE SKIN PLUS: tall() turns them itself. Always start from the body as it was. Afterwards paint_body, pack.py,
 tools/hair/body.py, the clothes (tools/wear/carry.py, or cut them again), tools/astc/press.py; then look at hands, mouth and neck."""
@@ -20,12 +20,13 @@ def normals(X, I, inv, n):
 def grow(g, src, out, light):
     import mateo_body; unit = lambda v: v / np.maximum(np.linalg.norm(v, axis=1), 1e-12)[:, None]
     z = dict(np.load(src, allow_pickle=True)); P0 = z['P'].astype(float); O = z['O'].astype(float); I = z['I']; w = g['limbs_of'](z['W']); K = g['strength'](P0); P = P0 + K[:, None] * z['L_strong'] if 'L_strong' in z else P0.copy(); nh = int(z['nh']); sk = np.ones(len(P), bool); sk[:nh] = z['part'][:nh] == 0
-    if 'neck_even' in g:
-        P = g['neck_even'](g['neck_even'](P, sk), sk); N = normals(P, I, np.arange(len(P)), len(P)); u = np.flatnonzero(sk & (P[:, 1] > 1.34) & (P[:, 1] < 1.60)); d, j = cKDTree(P[u]).query(P[u], 40); N[u] = unit((N[u][j] * np.exp(-.5 * (d / .007) ** 2)[:, :, None]).sum(1)); P = g['neck_muscle'](P, N, sk)          # the way out of the neck, evened over 7 mm: muscles are carved along it
-    Q = g['tall'](P, w, O); line = g['neck_line'](Q, sk) if 'neck_line' in g else (lambda X: X); Q[sk] = line(Q[sk]); inv = np.unique(np.round(P0, 5), axis=0, return_inverse=True)[1].ravel(); n = inv.max() + 1; c = np.bincount(inv, minlength=n); M = np.zeros((n, 3)); np.add.at(M, inv, Q); Q = (M / c[:, None])[inv]          # places that lay on each other stay on each other
+    Q = g['tall'](P, w, O); line = lambda X: X; inv = np.unique(np.round(P0, 5), axis=0, return_inverse=True)[1].ravel(); n = inv.max() + 1; c = np.bincount(inv, minlength=n); M = np.zeros((n, 3)); np.add.at(M, inv, Q); Q = (M / c[:, None])[inv]          # places that lay on each other stay on each other
+    b4 = Q; Q = g['upright'](Q) if 'upright' in g else Q; hb = g.get('HEAD_BACK', 0.)          # a straight back, the head over the shoulders
+    if 'neck' in g: Q = g['neck'](Q, I, z['UV'], z['part'], dict(np.load(os.environ['NECK_FROM'], allow_pickle=True)), was=b4);           # a real body's neck in its place (graft.py)
+    near = cKDTree(b4); line = lambda X: X + (Q - b4)[near.query(X)[1]]          # the line round the neck, where head and body meet, goes along
     N = z['N'] + normals(Q, I, inv, n) - normals(P0, I, inv, n); up = g['HIGH'][-1][1] - g['HIGH'][-1][0]; new = dict(z); new['P'], new['N'], new['O'] = Q.astype(z['P'].dtype), unit(N).astype(z['N'].dtype), g['tall_joints'](O).astype(z['O'].dtype)
     for k in ('x_teeth_P', 'x_tongue_P', 'eyes', 'skull'):
-        if k in z: v = z[k].copy(); v[..., 1] += up; new[k] = v
+        if k in z: v = z[k].copy(); v[..., 1] += up; v[..., 2] -= hb; new[k] = v
     q = z['seam'].astype(float); new['seam'] = line(g['tall'](q, np.zeros((2, len(q))), O)).astype(z['seam'].dtype); own = 1 - K[:, None]
     for k in ('L_fat', 'L_thin', 'L_strong'):
         if k in z: new[k] = (g['tall'](P + z[k] * (own if k == 'L_strong' else 1.), w, O) - g['tall'](P, w, O)).astype(z[k].dtype)
