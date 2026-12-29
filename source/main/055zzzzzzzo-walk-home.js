@@ -181,12 +181,17 @@ HH.walkHome16 = (() => {
   /* ============================ she is home: the Story wakes ============================ */
   /* No page is loaded, no ground made and no sheet drawn. The last picture is kept for half a second while the act begins under it (melt), and she goes on along the same path with the player's own thumb. */
   let snap = 0, sheet = null;
-  function melt() { try { const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; c.getContext('2d').drawImage(cv, 0, 0); c.id = 'melt16'; c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;transition:opacity ' + (S.reduce ? .2 : .6) + 's ease'; return c; } catch (_) { return null; } }
-  HH.on('render:after', () => { if (!snap || C117.depth > 1) return; snap = 0; sheet = melt(); setTimeout(wake, 0); }, { id: 'render@walkhome16', owner: 'claudeA', order: 100000, stage: 'render#light116' });
+  /* The water's mirror (031) is a drawing inside the drawing, and it ends with the same call while the screen itself is still empty. Caught there, the "last picture" was a third of a second of black exactly where nobody may see
+     one (29 Dec, only on a picture in which the mirror was drawn anew). So nothing is taken while something else than the screen is being drawn on, and a black one is thrown away and taken again from the next picture. */
+  const inside = () => !!gl.getParameter(gl.FRAMEBUFFER_BINDING);
+  function dark(g, c) { for (let k = 0; k < 9; k++) { const p = g.getImageData(c.width * (1 + k % 3 * 2) / 6 | 0, c.height * (1 + (k / 3 | 0) * 2) / 6 | 0, 1, 1).data; if (p[0] + p[1] + p[2] > 6) return false; } return true; }
+  function melt() { try { const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(cv, 0, 0); if (dark(g, c)) return null; c.id = 'melt16'; c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;transition:opacity ' + (S.reduce ? .2 : .6) + 's ease'; return c; } catch (_) { return null; } }
+  HH.on('render:after', () => { if (!snap || C117.depth > 1 || inside() && ++snap < 20) return; sheet = melt(); if (!sheet && ++snap < 24) return; snap = 0; setTimeout(wake, 0); }, { id: 'render@walkhome16', owner: 'claudeA', order: 100000, stage: 'render#light116' });
   /* it goes as soon as two pictures have been drawn under it */
   W.lift = root => { const c = sheet; sheet = null; if (!c) return false; root.appendChild(c); let n = 0; const go = () => { if (++n < 3) return requestAnimationFrame(go); c.style.opacity = 0; setTimeout(() => { c.remove(); c.width = c.height = 0; }, S.reduce ? 260 : 700); }; requestAnimationFrame(go); return true; };
   /* the last picture, kept over a cut inside the act (she sits down). Asked for right after a picture was drawn */
   W.keep = () => { sheet = melt(); return !!sheet; };
+  W.snap = () => { snap = 1; };   /* for tests/no-black.cjs: the next picture is kept as at the end of the film. On the title nothing wakes */
   function wake() {
     if (!W.live || !H.asleep || !H.night) return; const t0 = performance.now(), night = H.night, own = H.S, was = H.keep, at = H.P, hour = H.tod, over = new Map(H.over), had = +over.get('hh_last') || H.slot, slot = firstEmpty();
     if (!slot) { W.live = false; T.walk = null; openWorlds('Every world slot is full. Delete one to begin the Story.'); return; }

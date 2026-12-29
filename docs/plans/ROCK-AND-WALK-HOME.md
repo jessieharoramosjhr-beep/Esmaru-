@@ -240,8 +240,8 @@ Branch `claude/peaceful-bohr-b2y8op`; the row for 73 in `docs/unfinished-work.md
 | `055zzzzf-fallen-rest.js` | A fallen trunk turns or shortens to keep off a path people use every day |
 | `055zzzzx-story-replay.js` | "Walk home" in the list of missions to play again |
 
-**State, 29 December 2026.** It plays in one piece from the menu to supper with the voices in it, on the test island (seed 905357006). Every second of the picture was looked at. **It is not live.** Jessie sees a
-video first; it goes to `main` after a yes, together with 71.
+**State, 29 December 2026, evening.** It plays in one piece from the menu to supper, with the voices and Jessie's two songs. Jessie saw the first video and said "it's honestly a really good start though. I love it", with three
+things to change: her hair floated once she was up, she walked through banks and steps, and her stride should go by the ground. All three are done (`055zzzzzzzu`, `055zzzzzzzs`, and the legs of `HH.stride16`, which everybody has).
 
 **What the looking found, and what was done:**
 
@@ -257,10 +257,11 @@ video first; it goes to `main` after a yes, together with 71.
 | Her hair was black in full sun, and in the film she had no shadow at all | 031 cast a stiff doll 1.75 m tall for each person of a scene, and her head stood in its chest; in the title its drawing was never made | `055zzzzzzzr`: the shadow of the body as it is drawn, for everybody in an acted scene |
 | A bright green triangle by the door of home | Grass cells inside a house's wall kept the first flat picture of grass | 009 `natFaces` |
 | A black hole in the grass beside Aulinai's house | The ring of earth round a stone house is hidden, and on a slope the fill under it was hidden too | `055zzzzzzzs`, for every stone house |
+| A third of a second of black where the film hands her over, in one recording out of three | Near water the mirror is drawn inside the picture and ends with the same call; the "last picture" was sometimes taken there, from an empty screen | Nothing is taken while something else than the screen is drawn on, and a black one is taken again (`inside`, `dark` in 055zzzzzzzo). Test: `tests/no-black.cjs` |
+| In the last shot of the film she swung round 100 degrees, her hair flying | The drawn body turns after her heading slowly (023), and a cut gave it a new heading | At a cut her body faces the way she goes (`feet`) |
+| She rose stiff-haired, the hair standing off her back | Nothing pressed it down once she moved | `055zzzzzzzu`: weight and wind by hair lock; standing she gathers it and lays it over her right shoulder (from Jessie's own acted video; the video is not in the repository) |
 
 **"Do you own slaves?"** is asked in the boat at the end of the first night, where Mateo first appears (`tests/boat-question.cjs` passes, held and freed).
 
-**Not done:** the tests `four-doors.cjs` and `story-replay.cjs` are written or changed and have not been run; the other islands; first person, touch, pause, voices off; the two small cups in their
-new places have not been looked at. **46 tests start the Story through the old question on the title** (`[data-own16]`) and need the new way in before this goes live.
-
-**Next:** the video to Jessie; then those tests one at a time, then everything in section 11.
+**Left for later:** the small cups at supper looked at from close by; her hand along the ruin's wall and lifting over the goat; sand falling from her hand (storyboard 4); a boulder or two by the path with her hand on it (7);
+other islands walked to the end with the voices (the path itself is tested on six). **What the title shows once a game is under way** is work sheet row 90 and is being talked over with Jessie.

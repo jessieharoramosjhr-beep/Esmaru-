@@ -1,0 +1,70 @@
+{
+ "label": "E S M A R U   /   29 DECEMBER 2026   •   THE NEW OPENING: THE ROCK, THE WALK HOME, FOUR DOORS",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "The new opening: from the menu to supper in one piece",
+   "sections": [
+    [
+     "Jessie, 29 December 2026",
+     "“I want her to be sitting on a rock on the shore with the wind blowing on her hair.” “Her walking should be the loading screen. So, like, I should not see any black screens.” “It's honestly a really good start though. I love it.”"
+    ],
+    [
+     "The menu",
+     "Lisuna sits on her rock at sunset, acted by the game's own model on the island the new Story will be played on. The menu is a narrow column on the right, its letters straight on the picture. Her song, On the Rock, plays once; then the sea has the picture to itself."
+    ],
+    [
+     "The walk home is the loading",
+     "Press The Story and she looks round, gets up off the rock, gathers her hair and lays it over her right shoulder, and walks. No black, no bar, no words: only her footprints. The film ends in the middle of a step, about 17 metres before the first door, and she is the player's."
+    ],
+    [
+     "Four doors",
+     "The path is real and is there in every Story. It goes past a fallen house with a clay goat, a house tied shut with new rope, and Aulinai's. The player walks to each; no door is a cutscene. At Aulinai's, two knocks count and a third gets an answer. Ivo shouts as the lit door of home comes into view. The hum starts while she is still outside, and runs into the black, the name of the game and supper."
+    ],
+    [
+     "Hold Y",
+     "Skips to supper. The word for it comes up five seconds after the player has her, never on the seam. Walk home is in the list of missions to play again."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "The new opening: how it is built",
+   "sections": [
+    [
+     "Where",
+     "055zzzzzzzm her shore and the worn path; n the title; o the walk; p the houses; q Four Doors as played; r the shadow of a body in a scene; s the ground at a stone house's bank; t the two songs; u her hair. The plan and the handoff: docs/plans/ROCK-AND-WALK-HOME.md."
+    ],
+    [
+     "The island behind the menu",
+     "The new Story's own island is made and asleep while the title stands (H.asleep). The Story wakes that same world, so nothing is loaded twice. The film can wait: if a phone is still busy she stays with her hand on a trunk a little longer, and spare shots come in."
+    ],
+    [
+     "Nothing may jump at the seam",
+     "The game's lens starts where the film's stood and glides to its own place (HH.shots16.takeOver). Her feet, breath and hair go on. At a cut her body faces the way she goes at once: it used to turn after her for a second."
+    ],
+    [
+     "Tests",
+     "her-shore, opening-hair, opening-music, four-doors, story-replay, every-landing. Tests that start a Story the short way still do."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Music-Brief.pdf": {
+   "title": "Two songs open the game",
+   "sections": [
+    [
+     "On the Rock",
+     "On the menu, once through, then forty seconds of sea, then once more. Whoever presses The Story at once does not hear it start and stop."
+    ],
+    [
+     "The Worn Path",
+     "Takes over as she gets up, four seconds, both at equal power. It goes on through every cut and into the player's hands without beginning again."
+    ],
+    [
+     "Then silence",
+     "It is gone before her first word. From there to Asha's hum there is no music, and none after it. Both songs were approved by Jessie on 29 December 2026 (docs/opening-music.md)."
+    ]
+   ]
+  }
+ }
+}

@@ -245,7 +245,7 @@ HH.stride16 = (() => {
   const mine = o => !!(o.player63 || o.chase16);
   function onFoot() {
     if (!live() || P.riding || P.flying || P.dead || P.headWater || bmOn) return false;
-    try { if (SW119.swim || (PK119.a && PK119.a.kind)) return false; } catch (_) {}
+    try { if (SW119.swim || (PK119.a && !PK119.a.walk16)) return false; } catch (_) {}
     try { if (typeof riding === 'function' && riding()) return false; } catch (_) {}
     try { if (CRAWLRIG16.live()) return false; } catch (_) {}   /* on hands and knees there are no footfalls, no shoe prints and no walking eye */
     return true;
@@ -278,6 +278,23 @@ HH.stride16 = (() => {
   { const old = updatePlayer; updatePlayer = function (dt) {
       const x0 = P.x, z0 = P.z; if (onFoot()) P.stepD = 0;
       const r = old.apply(this, arguments); try { clock(+dt || 0, x0, z0); } catch (e) { fail(e); } return r; }; }
+
+  /* ---------- the knee-high step, at the pace she walks ----------
+     A bank or a step between .28 and .72 m stops the walk, and then 040 lifts the body onto it by itself: over a metre in .35 s, however slowly one walked. Lisuna, strolling home, darted (29 Dec 2026, work sheet 73).
+     Who steps up or over something while walking keeps the length of the step and gets slower, the more so the higher it is (docs/MOVEMENT.md, "One step up, in the middle of a walk"). So it takes as long as the way does at the speed they came with; up to .46 m
+     the walking legs do it, foot by foot on the ground that is there, and above that 040's own lifted knee, in the same slower time. Whoever comes running still goes up as before. */
+  const UP16 = new Float64Array(11), UPX = [0, 0];
+  const WALKUP = { path(u, p) { const L = p.d + .38, q = clamp(u, 0, 1) * 10, i = min(9, floor(q)); UPX[0] = L * clamp(u, 0, 1); UPX[1] = lerp(UP16[i], UP16[i + 1], q - i); return UPX; } };
+  function walkUp(a, v) {
+    const p = a.p, L = p.d + .38, sp = clamp(v, .9, 3) * (1 - .6 * clamp(p.H, 0, .72)); if (v > 2.8 || L / sp <= a.dur) return; a.dur = L / sp; if (p.H > .46 || !onFootNow()) return;
+    let b = 0; for (let i = 0; i <= 10; i++) { let h = 0; for (let k = -1; k <= 1; k++) { const x = L * i / 10 + k * .16; h = max(h, gy(p.x + p.fx * x, p.z + p.fz * x, p.y + p.H * .5) - p.y); } b = max(b, min(p.H, h)); UP16[i] = b; }   /* a body is carried by the highest ground under it */
+    UP16[0] = 0; UP16[10] = p.H; let was = 0; for (let n = 0; n < 2; n++) { was = UP16[0]; for (let i = 1; i < 10; i++) { const w = UP16[i]; UP16[i] = (was + 2 * w + UP16[i + 1]) / 4; was = w; } }
+    a.M = WALKUP; a.walk16 = sp;
+  }
+  function onFootNow() { return !(P.inWater || P.headWater || P.riding || P.flying || CB.crouch); }
+  { const old = pk119Start; pk119Start = function (kind, p) { const v = PG.v, r = old.apply(this, arguments); try { const a = PK119.a; if (r && a && a.kind === 'step' && a.p === p && live()) walkUp(a, v); } catch (e) { fail(e); } return r; }; }
+  { const old = pk119Tick; pk119Tick = function () { const a = PK119.a, r = old.apply(this, arguments); if (a && a.walk16) { P.onGround = true; P.vx = a.p.fx * a.walk16; P.vz = a.p.fz * a.walk16; } return r; }; }
+  { const old = pk119Pose; pk119Pose = function () { return PK119.a && PK119.a.walk16 ? false : old.apply(this, arguments); }; }
 
   /* every other body: the phase follows the ground really covered; long skirts and hurt legs take shorter steps */
   { const old = gait104Track; gait104Track = function (dn, x, z, t, anim, mvf, opts) {
@@ -754,7 +771,7 @@ HH.stride16 = (() => {
     if (!live() || !o || !base || !D || !dn || dn.uid == null || !D.thigh || !(D.legLen > 0)) return null;
     if (o.viewmodel63 || o.armsOnly63 || o.fight || o.corpse63 || o.seat || o.ride || o.hang110 || o.livingCarried63 || o.shoulder119 || o.pale && !paleWalk(o.pale) || o.paleCapturePlant || o.paleFeedingGround || o.pose117 === 'crawl16') return null;
     if (HH.kneel16 && HH.kneel16.on && (o.player63 || dn.uid === playerDNA().uid)) return null; /* on the knees: 055zzzzzz9b has the legs */
-    if (o.player63) { if (P.riding || P.flying) return null; try { if (SW119.swim || PK119.a) return null; } catch (_) {} }
+    if (o.player63) { if (P.riding || P.flying) return null; try { if (SW119.swim || PK119.a && !PK119.a.walk16) return null; } catch (_) {} }
     const R = recOf(dn.uid, D), F = find(dn.uid, base[12], base[13], base[14], now()); CUR.R = R;
     F.old = R.old; advance(F, R, base, dn, anim, mvf, t, o); upper(F, dn, o); F.print = !mine(o) && !IN.on && F.near ? 1 : 0; return F;
   }

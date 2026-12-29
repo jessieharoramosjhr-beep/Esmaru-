@@ -71,7 +71,7 @@ HH.breath16 = (() => {
   { const old = rig97Write; rig97Write = function (base, L, D, dn, o, A) { const r = old.apply(this, arguments); if (CFG.on && dn && !(o && o.fight)) try { const l = HH.stride16.people.get(dn.uid); if (l && l[0].near) ribs(dn); } catch (e) { fail(e); } return r; }; try { window.rig97Write = rig97Write; } catch (_) {} }
 
   /* ---------- whoever is played ---------- */
-  const foot = () => { if (P.flying || P.dead || IN.on || P.inWater) return false; try { return !(riding() || SW119.swim || PK119.a || BR119.tk || BR119.gnd); } catch (_) { return true; } };
+  const foot = () => { if (P.flying || P.dead || IN.on || P.inWater) return false; try { return !(riding() || SW119.swim || PK119.a && !PK119.a.walk16 || BR119.tk || BR119.gnd); } catch (_) { return true; } };
   let x0 = 0, y0 = 0, z0 = 0, seen = false, cost = 1;
   function climb(dt) {   /* the slope over the last few metres, as HH.effort16 has it for her */
     if (!seen) { seen = true; x0 = P.x; y0 = P.y; z0 = P.z; B.grade = 0; return; }
