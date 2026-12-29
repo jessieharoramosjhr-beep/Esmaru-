@@ -44,6 +44,8 @@ This was the commonest one, and it is what Jessie felt as a freeze.
 - **Near is a second first time.** A person's body was there, and still the picture stopped once more at ten metres: their fine hands were fitted to their wrists, and their hair stood still for sixteen seconds of its own time to
   find out how it hangs, all in the picture in which they were first seen near. Look for `if (!x.made) x.made = …` inside anything that draws, and give it a way to be done beforehand.
 - A step has to be small in the worst case too. One of the forty steps of a body was still 120 ms, because it was one loop over everything.
+- **Write a new mesh once, where it goes.** A plant's points were copied into a second list, sorted back into the first and copied a third time for the chip: 3.1 ms for 12,000 triangles instead of .9, in the picture in which it is first seen
+  (`leaf16Sort`, `055zzzzz5`; 1.14.53). The same numbers in the same order, proven byte for byte: `tests/mission-mesh.cjs`, `?mesh75=old`.
 - **Is there something to take it from already?** A second body was made for the measures alone while one with the very same measures lay in the list. Ask the list before you make anything.
 - **The same result, proven.** Make it both ways and compare every number (`tools/perf/same-bodies.cjs`). A difference means something is shared between the steps (section 6).
 
@@ -95,6 +97,9 @@ Every plant asked its age when the hour turned; five of the Pale bled in the sam
 - **One writer for one thing on the page.** Five modules wrote the card of the next goal one over the other, in every picture. If you must change what another module writes, change its text before it writes, or let both write into
   a value that goes on the page once (`055zzzzzzzd`).
 - **Look whether it is in view first.** 38 houses were drawn and up to 35 of them stood behind the player.
+- **Metres don't say how large somebody is in the picture.** Hair, hands, lashes and hanging cloth chose their finest form by distance, with distances found on a computer's screen. A phone has half as many points up and down, so it was given
+  twice what it can show: 1.82 million triangles a picture at the supper, 1.41 now. Ask how many metres one point of the picture covers (`HH.bySize16.point`, `055zzzzzzz8`; `?bysize=0`): it knows the lens and the sharpness too.
+- **Cloth that is worked out in every second picture has to go along in the one between,** or a walker's skirt hangs a step behind the legs. And what was added is taken off again before the next step, or it becomes speed (`carryBetweenSteps`, `055zzz7c`).
 - **Every new shader goes in the book** (`tools/perf/shader-book.cjs`), or it is built in the middle of play.
 - **The quality setting is not the device.** An iPhone on Balanced loaded pictures of a computer's size, 182 MB that were never seen. Ask `iosGpu131` or `deviceMemory`.
 - **Something that moves by at most one step a picture is slower on a slow device.** Aulinai went to the next step of her path and threw away what was left of the picture's time; Lisuna's own walk is worked out in sixtieths and loses nothing. With 8 pictures a second Lisuna caught up with her (3.08 m, 1.14.40). Use up the whole time of the picture in a loop (`left` in `055zzzb`, 1.14.45), and play a chase once with few pictures a second.
@@ -125,6 +130,9 @@ picture, what it was doing, and every body made. Read its header first.
 - **Both builds, the same place, the same moment.** Two pictures of the shore turned out to be two different shores, and one comparison read the same picture twice and found "no difference".
 - **A test that fails may be wrong itself.** Two of ours gave the game less time than a busy machine needs. Find out which before you change the game, and never make a test softer without saying why in it.
 - **Count as well as time.** How many bodies, questions, new things and triangles is the same on every machine; milliseconds are not.
+- **A test may be measuring with the thing switched off.** `keilan-clothes` opens the game as a computer, where nothing of `HH.bySize16` is on: it would have passed whatever that did. Give such a test the switch in the address (`QUERY='&bysize=1'`), and let a
+  test say whether the thing is on. In the same way a sharpness set by hand (`SMOOTH16.Z.s`) counts for nothing while `autoPerf` is off: ask for two sizes of the canvas.
+- **Save each picture as soon as it is painted.** A comparison of twelve views ran out of its twenty minutes on a slow computer and left nothing behind.
 - **Say what was not measured.** Nothing here has been measured on a real iPhone or Chromebook. Settings, "How smoothly it ran here" tells it on the device.
 
 ## When you find a new one
@@ -133,9 +141,3 @@ Add it to the section it belongs to, in this form: what was wrong (with the numb
 2. the numbers before and after in [PERFORMANCE.md](PERFORMANCE.md);
 3. a switch in the address (`?name=old`) so the two can be compared later;
 4. the work sheet and the briefs, as always.
-
-## Opening and Homeward · 29 December 2026
-
-- [G] A distance in metres does not say how much screen space a hand occupies. Use the active lens and buffer height to choose existing meshes. Leave close hands, the view model and the staged body builder alone. In a skipped cloth step, carry the fabric with the hips and remove that translation before solving. Check the same pose twice to catch accumulating offsets. Compare with `?bysize=0`.
-- [M] A first plant mesh appeared in the 891 ms Homeward frame on the busy software host. The old leaf partition copied every vertex to a temporary float array, wrote it back to the original array and copied the result for upload. Write directly to the upload array. For terrain, avoid recomputing four boundary offsets for every single x sample. Check byte equality with `node tests/mission-mesh.cjs` and compare with `?mesh75=old`.
-- Do not disable autoPerf in a test that changes Z.s. That forces maximum resolution. Require two distinct buffer sizes and save each pair before rendering another.

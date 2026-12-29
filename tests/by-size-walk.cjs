@@ -3,10 +3,11 @@ const { chromium } = require('playwright');
 const L = require('../tools/perf/lib.cjs');
 const path = require('node:path'), fs = require('node:fs'), assert = require('node:assert/strict');
 (async () => {
-  const server = await L.serve(path.resolve(__dirname, '../game'));
+  const server = await L.serve(path.resolve(process.env.GAME || path.join(__dirname, '../game')));
   const browser = await chromium.launch({args:L.ARGS});
   try {
     const page = await browser.newPage({viewport:{width:640,height:390},serviceWorkers:'block'});
+    await page.addInitScript(()=>{window.__HH_TEST=1;localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,quality:2}))});
     const errors = [];
     page.on('pageerror', e=>errors.push(e.message));
     await page.goto('http://127.0.0.1:'+server.address().port+'/index.html?charlab&lisuna&bysize=1',{timeout:120000});
