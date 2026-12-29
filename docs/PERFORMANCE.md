@@ -284,6 +284,36 @@ points at most .32 are visibly another colour, and the brightness is the same to
   that can be seen and spare more. Hair at .0050 would have spared another 290,000, but brow curls and part of a plait were gone: not taken.
 - **A new limit is looked at, not only counted:** at the sharpest and the coarsest picture, faces and hair enlarged, on whole textures ([mistakes](PERFORMANCE-MISTAKES.md)).
 
+## The whole supper and Homeward, played through (1.14.57)
+**[M]** Work sheet 75. The birthday supper from the first bite over Ralena's memory of the raid to the run after Aulinai (372 seconds) and Homeward (70 seconds, walking and turning), as an iPhone 13 and as a Chromebook, with
+`tools/perf/play.cjs`, alone on this computer. Before is 1.14.54. Thousandths of a second a picture, from the moment the dark has lifted; a phone needs more, by its own measure, but the same things.
+
+| Played | Pictures | Half under | 9 of 10 under | 99 of 100 under | Longest | Over 40 |
+|---|---|---|---|---|---|---|
+| The supper, iPhone | 10448 → 10399 | 15.5 → **7.9** | 29.1 → **10.6** | 44.5 → **16.1** | 108 → **73** | 213 → **4** |
+| The supper, Chromebook | 10720 → 10503 | 14.1 → **8.1** | 26.5 → **11.1** | 41.5 → **16.6** | 105 → **79** | 139 → **4** |
+| Homeward, iPhone | 1787 → 1847 | 7.7 → **5.9** | 18.0 → **15.5** | 29.7 → **26.7** | 68 → **38** | 5 → **0** |
+| Homeward, Chromebook | 1885 → 1877 | 7.6 → **4.7** | 15.9 → **13.4** | 28.5 → **25.4** | 59 → **45** | 4 → **2** |
+
+Homeward as a Chromebook was timed before the shader book was put right, so its longest picture still has two shaders in it. Nobody has timed any of this on a real phone or Chromebook.
+
+What it was, the dearest first:
+- **Lisuna's old body, made and thrown away again without a rest** (`055zzzzzzzk`, `own`). She has a whole body of her own, so the old one is never in the list of bodies, and whoever looked for it there made it again: 53 times in 50 seconds.
+  Two fifths of everything the processor did at the table, and most of its long pictures, for the memory it left lying about had to be tidied as well. Whoever is still not in the list after their body was handed over is not asked for again.
+- **In a scene everybody was asked for at the finest detail** (`055zzzzzzx`), and drawn as large as they stand in the picture allows (`055zzzo`). So three of the Pale were made at 8 MB each, never drawn, let go after two and a half
+  seconds, and asked for again, all through the memory. Both ask the same function now (`HH.phoneFaces16.wanted`), and in the whole memory **nobody is made any more**.
+- **What the run after the supper needs is ready before it** (`ahead16`, `055zzzb`): where Aulinai stands and her way from there, two thousandths of a second a picture while the table still talks (46 ms at once before; the same places and
+  ways on eight islands, `tests/first-sight.cjs`), and her body, asked for again when the memory is over, for its ten people have thrown it out by then. A search for a way (`findPath`) can lie down and go on in the next picture (`pause`).
+- **The autosave no longer draws a picture of its own** (`shotLater`, `055d`). It copies the next one that is drawn anyway.
+- **Whoever skips the supper at once** waited for the whole search for the strand of the memory in one picture (200 ms); it is looked for in the first seconds now (67 ms).
+- The boat of the memory asked every tree of the island 2,000 times where it may land (21 ms); it asks the ones near it.
+- **Six shaders of hair stood in the book with their old words** since 1.14.42 (the light of dusk on hair), and one of the walk was missing: every device built six for nothing and the right ones in the middle of play, 44 to 53 ms on the way
+  home. `tools/perf/shader-book.cjs --renew` carries a change over to all variants.
+- **Left, the four pictures over 40 ms in the whole supper:** the save at the end of the meal (73 to 79 ms, at a cut), the first picture of the memory (69 ms, at a cut as well), one step of a body that is a single loop (53 ms) and the first picture of the run
+  (41 to 45 ms).
+
+`tests/made-once.cjs` plays it and asks who was made, and whether twice.
+
 ## Rules for everything new
 1. **Never ask the chip** (`getParameter`, `isEnabled`, `getUniform`, `getError`, `readPixels`, `checkFramebufferStatus`)
    while playing. The layer answers the common ones; the others still stop the game.
@@ -408,12 +438,13 @@ Work sheet row 58. Branch `claude/kind-turing-ar6khu`; everything named under "T
 | `tests/by-size-walk.cjs` (`HIGH=234`) | Lisuna, a woman in rush and a man in a cloak walk from 2 to 12 metres away, each moment drawn both ways |
 | `tests/by-size-policy.cjs` | Which device has it, the limits, and cloth that goes with the hips between two steps |
 | `tests/plain-rules.cjs` | Seven states of the page look the same with the old rules and the new |
+| `tests/made-once.cjs` | The supper, the raid memory and the run after it as an iPhone: nobody's body is made twice, none for nothing, none in the memory, none in one go when Aulinai comes |
 | `tests/true-light.cjs` (`PART=reach`) | Close shadows keep their reach beside water; lights without numbers are left out |
 | `node tools/perf/tour.cjs` | Every mission: first picture, processor cost, draws, memory |
 
 **Not measured on a real phone or Chromebook.** The milliseconds above are a computer's.
 
 **What is left** has its own numbers on the [work sheet](unfinished-work.md):
-1. **75**: every mission walked as an iPhone 13 and as a Chromebook, and the waits that are known: a whole save (.04 to .07 s every half minute, .18 s at the end of the supper), the town's round every
-   three seconds (up to .065 s), a mattress placed in the supper, somebody's clothes measured in one piece, a change of sharpness.
+1. **75**: 35 of the 37 missions, played through as an iPhone 13 and as a Chromebook the way the supper and Homeward were, and the waits that are known: a whole save (.04 to .07 s every half minute), the town's round every
+   three seconds (up to .065 s), one step of a body that is a single loop (up to .04 s), a change of sharpness.
 2. **76**: small faults in the picture, seen while measuring.

@@ -44,6 +44,12 @@ This was the commonest one, and it is what Jessie felt as a freeze.
 - **Near is a second first time.** A person's body was there, and still the picture stopped once more at ten metres: their fine hands were fitted to their wrists, and their hair stood still for sixteen seconds of its own time to
   find out how it hangs, all in the picture in which they were first seen near. Look for `if (!x.made) x.made = …` inside anything that draws, and give it a way to be done beforehand.
 - A step has to be small in the worst case too. One of the forty steps of a body was still 120 ms, because it was one loop over everything.
+- **One search for a way across the island is 25 to 100 ms** (`findPath` with 30,000 steps), and a scene asks for several. Give it `pause` as its last word (`{until}`): it lies down when the time is up and goes on where it was
+  when it is asked again (`waySteps` in `055zzza`, `meetingSteps16` in `055zzzb`; the same way comes out, `tests/first-sight.cjs`).
+- **Nothing of ours draws a picture for itself.** The autosave drew a whole one more for its small photograph, and read it back at once: 40 to 50 ms on top of the save, in the longest picture of the supper. The next picture that is drawn anyway
+  will do (`HH.on('render:after')`), looked at a few pictures later, when the graphics chip is through with it, and turned into a JPEG with `toBlob`, beside the game (`shotLater` in `055d`).
+  **`render:after` is heard for the reflection in the water too** (`L116.refl`), before the picture itself is there: the first try copied an empty canvas on every computer, while phones, which draw no reflection, were fine. A test that
+  gives up after ten seconds would have called that a slow computer: count pictures, not seconds (`tests/autosave.cjs`).
 - **Write a new mesh once, where it goes.** A plant's points were copied into a second list, sorted back into the first and copied a third time for the chip: 3.1 ms for 12,000 triangles instead of .9, in the picture in which it is first seen
   (`leaf16Sort`, `055zzzzz5`; 1.14.53). The same numbers in the same order, proven byte for byte: `tests/mission-mesh.cjs`, `?mesh75=old`.
 - **Is there something to take it from already?** A second body was made for the measures alone while one with the very same measures lay in the list. Ask the list before you make anything.
@@ -75,6 +81,13 @@ Every plant asked its age when the hour turned; five of the Pale bled in the sam
   and count what the largest scene needs.
 - *Made and thrown away.* A finished finer body was handed over by the ordinary way, which found the plainer one and used that. So it was lost and made again: 194 times for one woman in a few seconds, without any error, and the picture
   looked right. **Count what is made and what arrives.** A test should say "7 people, 9 bodies", not only "no stops".
+  **It came back a day later, in the largest scene we have** (29 Dec, 1.14.54): Lisuna has a whole body of her own, so her old one is never in the list. The maker of bodies looked there, found none, made one in twelve pictures, handed it
+  over, it was dropped, and half a second later it looked again: 53 times in 50 seconds, two fifths of everything the processor did all through the birthday supper. Its counter `lost` had shown it all along, and the test asked for it only
+  on an island without her. **Whoever makes something for others checks that it arrived, and doesn't try again if it did not** (`own` in `055zzzzzzzk`). And ask the counter in the real scene too: `tests/made-once.cjs`.
+- *Two parts that want different things.* In a scene one module asked for everybody at the finest detail (8 MB each), another chose by how large they stand in the picture and drew a plainer one. So the fine one was never used, was thrown out
+  after two and a half seconds and was asked for again, three of the Pale in a circle, all through Ralena's memory of the raid. **What is asked for and what is drawn come from the same function** (`HH.phoneFaces16.wanted`).
+- *Ready once is not ready now.* Aulinai's body was made behind the dark the supper opens with. Four minutes later the ten people of the memory had thrown it out, and she was made in the picture she steps out of the trees in (.11 s).
+  **After a large scene ask again for what the next one needs** (`ahead16` in `055zzzb`).
 - *Never at rest.* Cloth on people who sit jumped a centimetre in every picture, for a push left most of its speed behind. Anything that moves by forces needs friction and a point where it lies still, and still means no work.
 - *Asked too often.* The whole of her story was copied to read one field (`HH.shore18.state()`; use `view()`). The list of what can be done here was made three times a picture. The harbour was looked for along the whole shore twice a second.
 
@@ -88,7 +101,7 @@ Every plant asked its age when the hour turned; five of the Pale bled in the sam
 - **Don't tell the graphics chip what it already knows.** Of some 5,500 calls in a picture 1,280 said the very same as before (a colour, a matrix, where the points lie). `000-a-gl-memory.js` keeps the last value and
   leaves the repeat out, for everybody. So use `gl` as it is; a copy of its functions taken before that file, or a second context, goes past it.
 - **Write to the page only what is another.** And no style rule that asks the whole page a question (`:has(…)`): set a class when the answer changes.
-- **Don't ask everything about everything.** Every body asked all 1,578 trees whether it stood in one. File things by squares and ask the three that are near.
+- **Don't ask everything about everything.** Every body asked all 1,578 trees whether it stood in one; a boat's lane asked them 2,000 times in the picture a scene begins with (21 ms). File things by squares and ask the three that are near.
 - **No new objects, lists or functions in a loop.** They don't cost much when made; they stop the game when they are cleared away. Keep lists of numbers (`Float32Array`) and use them again. The body's trunk got a third faster only by that.
 - **The answer of the picture before is nearly always still right.** Every tree, bush, tuft and flower of the island was asked in every picture whether it is in view, how far off, how old and in which mesh: 3 to 4 ms, for the
   same answer thirty times a second. Look once with a view a little wider than the picture, keep the list, and look again after a step, a turn, a quarter of a second or a change (`HH.held16.hold`, `055zzzzzzzm`; give it any
@@ -101,7 +114,9 @@ Every plant asked its age when the hour turned; five of the Pale bled in the sam
   far more than it can show. Ask how many metres one point of the picture covers (`HH.bySize16.point`, `055zzzzzzz8`; `?bysize=0`): it knows the lens and the sharpness too. **And measure each part alone:** hair, hands and lashes spared nearly all of it and
   nobody could tell; cloth spared the least and was the only one that showed.
 - **Cloth that is worked out in every second picture has to go along in the one between,** or a walker's skirt hangs a step behind the legs. And what was added is taken off again before the next step, or it becomes speed (`carryBetweenSteps`, `055zzz7c`).
-- **Every new shader goes in the book** (`tools/perf/shader-book.cjs`), or it is built in the middle of play.
+- **Every new shader goes in the book** (`tools/perf/shader-book.cjs`), or it is built in the middle of play. **And so does every changed one:** the light of dusk came into the shader of all hair with 1.14.42, and the book kept the old words.
+  So from then to 1.14.54 every device built six shaders nobody used, and the right ones while somebody's hair came into sight (44 to 53 ms on the way home). After any change to a shader's words play once (`play.cjs`), then
+  `--renew` with what it left (`*-used.json`), `--add` for what is really new, and `--check` until it says none.
 - **The quality setting is not the device.** An iPhone on Balanced loaded pictures of a computer's size, 182 MB that were never seen. Ask `iosGpu131` or `deviceMemory`.
 - **Something that moves by at most one step a picture is slower on a slow device.** Aulinai went to the next step of her path and threw away what was left of the picture's time; Lisuna's own walk is worked out in sixtieths and loses nothing. With 8 pictures a second Lisuna caught up with her (3.08 m, 1.14.40). Use up the whole time of the picture in a loop (`left` in `055zzzb`, 1.14.45), and play a chase once with few pictures a second.
 - **What the graphics chip has, the page need not keep.** Every plant and stone (`ib82Mesh`, 012) stayed in the page's memory whole after it had been handed over, 211 of them, 36 to 42 MB on a phone, because three places ask where its corners are. The corners alone
