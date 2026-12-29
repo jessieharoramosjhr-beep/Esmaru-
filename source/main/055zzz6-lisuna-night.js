@@ -408,12 +408,21 @@ HH.firstNight=(()=>{
         ['Listen.',()=>{
           knock();
           scene('The first oar','Lisuna','Ne silotha.  I hear it.\n\nWood against wood. I nearly call out. Then the blade of an oar comes out of the water.\n\n“Don Álvaro?”','fear',[
-            ['Stay until first light.',()=>{if(clock>=lastOar)days()}]
+            ['Stay until first light.',()=>{if(clock>=lastOar)own(()=>days())}]
           ]);
           lastOar=clock+Math.max(6,cue?cue.len+1:0);   // after Gil's voice, once the picture has had a moment
           el('nav').hidden=true;el('footer').textContent='';
         }]
       ]);
+    }
+    // Here the story first shows Mateo, so here it asks the player what he owns (055zzr). He stays in the picture: only the words change.
+    function own(next){
+      const A=typeof SISTERS16!=='undefined'&&SISTERS16.due?.()?SISTERS16:null;if(!A)return next();
+      const [told,question,answers]=A.words,nav=el('nav');acted=null;cue=null;held=null;
+      el('h2').style.display='none';el('small').textContent='Mateo Arnal';el('p').textContent=told+'\n\n'+question;
+      nav.replaceChildren();choices=answers.map(([label,,k])=>[label,()=>{A.answer(k);next()}]);
+      answers.forEach(([label,more],i)=>{const b=document.createElement('button'),w=document.createElement('span'),s=document.createElement('span');w.textContent=label;s.textContent=more;s.style.cssText='display:block;font-size:.78em;opacity:.72;margin-top:.15em';w.appendChild(s);b.appendChild(w);b.onclick=e=>{e.stopPropagation();if(!closed)choices[i][1]()};nav.appendChild(b)});
+      nav.hidden=false;select(0);el('footer').textContent='What you answer can change later, by what you do';
     }
     // Lisuna's act goes on for days (055zzzc). This chapter keeps the island, the pad and the checkpoint.
     function days(resume){

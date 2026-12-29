@@ -286,7 +286,7 @@ function l116Casters(cx, cz) {
   try { for (const h of WILD.list) { const dx = h.x - cx, dz = h.z - cz; if (dx * dx + dz * dz < RP) { l116Horse(h); n += 7; } } } catch (_) {}
   try { if (typeof LOOSE !== 'undefined') for (const h of LOOSE) l116Horse(h); } catch (_) {}
   try { if (myHorse && !myHorse.down && Math.hypot(myHorse.x - cx, myHorse.z - cz) < 40) { l116Horse(myHorse); n += 7; } } catch (_) {}
-  if (!bmOn && !P.dead && !(typeof KC !== 'undefined' && KC.on) && !(P.flying && !P.riding)) { if (P.riding && myHorse) l116Person(myHorse.x, myHorse.y + .95, myHorse.z, P.yaw, 1); else l116Person(P.x, P.y, P.z, P.yaw, 1); n += 4; }
+  if (!bmOn && !P.dead && !(typeof KC !== 'undefined' && KC.on) && !(P.flying && !P.riding) && !(HH.bodyShadow16 && HH.bodyShadow16.own())) { if (P.riding && myHorse) l116Person(myHorse.x, myHorse.y + .95, myHorse.z, P.yaw, 1); else l116Person(P.x, P.y, P.z, P.yaw, 1); n += 4; }
   L116.stat.casters = n;
 }
 function l116ShadowPass(st) {
@@ -1152,9 +1152,11 @@ function c117Light(x, y, z, r, c, i, fl) { (C117.lights || (C117.lights = [])).p
 HH.on('light116:lights', function (list) { if (C117.lights && C117.lights.length) { if (C117.stage && C117.stage.only) return C117.lights.slice(); for (const l of C117.lights) list.unshift(l); } return list; }, { id: 'claudeA-cinema117-lights', owner: 'claudeA' });
 HH.on('light116:center', function (c) { const st = C117.stage; if (st && st.centre) return st.centre; return c; }, { id: 'claudeA-cinema117-centre', owner: 'claudeA' });
 HH.on('light116:shadow', function (M, PK) { try { c117Shadow(M, PK); c117ActorShadow(M); } catch (_) {} }, { id: 'claudeA-cinema117-shadow', owner: 'claudeA' });
-function c117ActorShadow(M) { const dp = C117.dprog; if (!dp || dp.fail || !C117.cast.length) return; if (!C117.M.pcap) { const d = []; mbEll(d, [0, 1.0, 0], [.2, .5, .14], [1, 1, 1], 6); mbEll(d, [0, 1.62, 0], [.11, .13, .11], [1, 1, 1], 5); mbCyl(d, [-.09, 0, 0], [-.09, .6, 0], .07, .08, 5, [1, 1, 1]); mbCyl(d, [.09, 0, 0], [.09, .6, 0], .07, .08, 5, [1, 1, 1]); c117Upload('pcap', d); }
+let c117ShM = null; const c117DollAt = a => c117Doll(c117ShM, a);
+function c117ActorShadow(M) { c117ShM = M; if (!C117.cast.length || HH.bodyShadow16 && HH.bodyShadow16.draw(M, c117DollAt)) return; for (const a of C117.cast) c117Doll(M, a); }
+function c117Doll(M, one) { const dp = C117.dprog; if (!dp || dp.fail) return; if (!C117.M.pcap) { const d = []; mbEll(d, [0, 1.0, 0], [.2, .5, .14], [1, 1, 1], 6); mbEll(d, [0, 1.62, 0], [.11, .13, .11], [1, 1, 1], 5); mbCyl(d, [-.09, 0, 0], [-.09, .6, 0], .07, .08, 5, [1, 1, 1]); mbCyl(d, [.09, 0, 0], [.09, .6, 0], .07, .08, 5, [1, 1, 1]); c117Upload('pcap', d); }
   const me = C117.M.pcap; gl.useProgram(dp.p); enableAttrs(dp.a.aPos); gl.uniformMatrix4fv(dp.u.uL, false, M); gl.bindBuffer(gl.ARRAY_BUFFER, me.b); gl.vertexAttribPointer(dp.a.aPos, 3, gl.FLOAT, false, 36, 0);
-  for (const a of C117.cast) { const sit = /sit|write|whittle|cup|row|coin|thumb|talkSit/.test(a.pose || ''), low = /^supper/.test(a.pose || '') ? Math.max(0, Math.min(1, -(a.k || 0))) : 1; const Mm = low < 1 ? c117TRS(a.x, a.y, a.z, a.yaw || 0, 0, 0, [1.7 - .7 * low, .5 + .5 * low, 1.6 - .6 * low]) : c117TRS(a.x, a.y + (sit ? -.42 : 0), a.z, a.yaw || 0, 0, 0, sit ? [1, .95, 1] : 1); gl.uniformMatrix4fv(dp.u.uM, false, Mm); gl.drawArrays(gl.TRIANGLES, 0, me.n); } }
+  for (const a of [one]) { const sit = /sit|write|whittle|cup|row|coin|thumb|talkSit/.test(a.pose || ''), low = /^supper/.test(a.pose || '') ? Math.max(0, Math.min(1, -(a.k || 0))) : 1; const Mm = low < 1 ? c117TRS(a.x, a.y, a.z, a.yaw || 0, 0, 0, [1.7 - .7 * low, .5 + .5 * low, 1.6 - .6 * low]) : c117TRS(a.x, a.y + (sit ? -.42 : 0), a.z, a.yaw || 0, 0, 0, sit ? [1, .95, 1] : 1); gl.uniformMatrix4fv(dp.u.uM, false, Mm); gl.drawArrays(gl.TRIANGLES, 0, me.n); } }
 /* the world pieces that are always there: the moored caravel at the dock replaces the old box ship */
 function c117WorldShips() {
   if (S.cinema117 === false) return;

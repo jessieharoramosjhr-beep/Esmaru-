@@ -33,6 +33,12 @@ const SISTERS16 = (() => {
       try { if (typeof padFocus === 'function') padFocus(root.querySelector('.btn.pri')); } catch (_) {}
     } catch (err) { api.err = String(err && err.message); go(null); }
   }
+  /* Asked where the story first shows Mateo (Jessie, 29 Dec 2026: "Yes I love it"): the Story begins with Lisuna getting up from her rock (055zzzzzzzo) and nothing may come between, so the first
+     night asks, with him in the boat (055zzz6). Until then the two sisters are in nobody's story. An old save, and a start that asked, have their answer. */
+  api.due = () => { try { return !!(CAMP70 && CAMP70.active && !CAMP70.ownSlaves16 && HH.two1125 && HH.two1125.find().length); } catch (_) { return false; } };
+  api.answer = k => { api.asked++; api.last = k; try { return HH.two1125.answer(k); } catch (e) { api.err = String(e && e.message); return 0; } };
+  api.words = ['In Seville you bought two island women, sisters, to speak to the islanders for you. Raiders took them from some island’s coast as children; they grew up in a lord’s kitchen on Lanzarote and were sold on. They are twenty-four and twenty-one.', 'Do you own slaves?',
+    [['No. I paid the notary for their letters of freedom.', 'They sail as free women of the company, hired to interpret for wages', 'freed'], ['Yes. They are mine.', 'They sail in the hold under your name, as your property', 'held']]];
   /* the Story's button calls startCampaign70('firstLight'): ask first, then start with the answer */
   { const old = startCampaign70; startCampaign70 = function (route) {
       const args = arguments, self = this;

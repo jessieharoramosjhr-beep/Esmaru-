@@ -583,10 +583,14 @@ HH.shots16 = (() => {
       if (CUR.kind) operate(dt);
       if (blend(dt, L, a)) { act.camera = SHOT; M.live = true; M.eyes = ''; MIX.seen = true; return; }
       if (!CUR.kind) { M.live = false; MIX.seen = true; M.eyes = held ? W.stray ? 'stray' : 'busy' : 'shot'; return; }
+      if (FROM.on) { FROM.t += dt; const u = min(1, FROM.t / FROM.len), e = 1 - u * u * u * (10 + u * (6 * u - 15)); if (u >= 1) FROM.on = false; SHOT.x += (P.x + FROM.x - SHOT.x) * e; SHOT.y += (P.y + FROM.y - SHOT.y) * e; SHOT.z += (P.z + FROM.z - SHOT.z) * e; SHOT.yaw += wrap(FROM.yaw - SHOT.yaw) * e; SHOT.pitch += (FROM.pitch - SHOT.pitch) * e; SHOT.fov += (FROM.fov - SHOT.fov) * e; }
       act.camera = SHOT; if (a) a.eyes16 = false; M.live = true; M.eyes = ''; MIX.seen = false;
     } catch (e) { M.err = 'stage ' + (e.stack || e); M.live = false; }
     finally { const ms = performance.now() - t0; M.ms += ms; M.frames++; if (ms > M.msMax) M.msMax = ms; }
   }
+  /* A picture of a scene's own ends and the walk is the player's: this lens starts exactly where that one stood, against her, and goes to its own place in len seconds (055zzzzzzzo). e: {x, y, z from her, yaw, pitch, fov in degrees}. With "reduce motion" too (it is on unless somebody turns it off): a slow turn is gentler than a jump of 25 degrees */
+  const FROM = { on: false, t: 0, len: 2.4, x: 0, y: 0, z: 0, yaw: 0, pitch: 0, fov: 45 };
+  function takeOver(e, len) { FROM.on = !!e; if (!e) return; FROM.t = 0; FROM.len = len || 2.4; FROM.x = e.x; FROM.y = e.y; FROM.z = e.z; FROM.yaw = e.yaw; FROM.pitch = e.pitch; FROM.fov = e.fov; }
   // She has stopped. After four seconds the lens comes to her face, side on, and drifts nearer while she stands [S: Until Dawn].
   function still(plan, dt) {
     if (CUR.kind === CLOSE) {
@@ -646,6 +650,6 @@ HH.shots16 = (() => {
   function trace() { return { on: wanted(), live: M.live, eyes: M.eyes, err: M.err, leg: RT.leg, len: +RT.len.toFixed(1), s: +W.s.toFixed(1), off: +W.off.toFixed(2), kind: NAME[CUR.kind], side: CUR.side, cue: D.cue, t: +D.t.toFixed(2), next: NXT.ok ? NAME[NXT.kind] : '', tried: D.n, seen: D.seen, k: +Z[BOOM].toFixed(2), orb: Math.round(Z[ORB] / RAD), tight: +D.tight.toFixed(2), mix: +MIX.k.toFixed(2), nCuts: M.nCuts, nMoves: M.nMoves, clutter: G.n, x: SHOT.x, y: SHOT.y, z: SHOT.z, yaw: SHOT.yaw, pitch: SHOT.pitch, fov: SHOT.fov, ms: M.frames ? +(M.ms / M.frames).toFixed(3) : 0, msMax: +M.msMax.toFixed(2), tests: M.tests, frames: M.frames, cuts: M.cuts }; }
   /* after a picture of a scene's own: a stick still held forward means along the way again, as this lens sees it (what it meant before the cut was the scene's, 055zzzzzzzq) */
   function anew() { stick.on = stick.kept = false; }
-  return { M, steer, stage, rest, anew, shows, trace, PLANS, RIG, SHOT, lab: { MOON, offer, sample, judge, TRY, STEPS, stride, lay, GROUP, survey, RT, W, D, CUR, NXT, G, Z, TRK, RAY, RS, FAN, boom, room, cover, hill, sees, standRoom, backdrop, lerpAt, pathYaw, holds, bake }, get live() { return on(); }, wanted, flip, moon };
+  return { M, steer, stage, rest, anew, takeOver, shows, trace, PLANS, RIG, SHOT, lab: { MOON, FROM, offer, sample, judge, TRY, STEPS, stride, lay, GROUP, survey, RT, W, D, CUR, NXT, G, Z, TRK, RAY, RS, FAN, boom, room, cover, hill, sees, standRoom, backdrop, lerpAt, pathYaw, holds, bake }, get live() { return on(); }, wanted, flip, moon };
 })();
 /* ===================== [SHOTS 16] END ===================== */

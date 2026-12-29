@@ -169,7 +169,7 @@ HH.walkHome16 = (() => {
         for (let i = 0; i < 4; i++) SKIRT[i] = i < 2 ? 1 : 0; const v = q.v * (1 - W.wait); W.v += (v - W.v) * (1 - exp(-dt * 6)); if (W.wait > .97) W.v = 0; W.s = min(LN.len, W.s + W.v * dt); where(W.s, on); spot.x = on.x; spot.y = on.y; spot.z = on.z;
         GO.spd = W.v; GO.mvf = min(1, W.v / 1.05); GO.anim += W.v * dt * 4.6; GO.look = .5 * W.wait; c117Cast('Lisuna', on.x, on.y, on.z, on.yaw, null, GO); const j = q.join ? sm(q.for - 2.6, q.for - .1, W.t) : 0; lens(q, W.s, q.o ?? q.orb[0], q.dd ?? q.d, W.still, j); if (j) fov += (JOIN.fov - fov) * j; W.eye = EYE;
       }
-      if (fov) STAGE.lens16 = fov * RAD / camFovY(max(.6, cv.width / max(1, cv.height)));
+      if (fov) W.fov = fov; if (fov) STAGE.lens16 = fov * RAD / camFovY(max(.6, cv.width / max(1, cv.height)));
       const c = STAGE.centre = CEN; c[0] = spot.x; c[1] = spot.y + .5; c[2] = spot.z; STAGE.tod = T.tod + .003 * cl(W.shot / SHOTS.length, 0, 1);
     } catch (e) { W.err = 'stage ' + (e && e.stack || e); }
     return STAGE;
@@ -188,7 +188,7 @@ HH.walkHome16 = (() => {
   function wake() {
     if (!W.live || !H.asleep || !H.night) return; const t0 = performance.now(), night = H.night, own = H.S, was = H.keep, at = H.P, hour = H.tod, over = new Map(H.over), had = +over.get('hh_last') || H.slot, slot = firstEmpty();
     if (!slot) { W.live = false; T.walk = null; openWorlds('Every world slot is full. Delete one to begin the Story.'); return; }
-    where(W.s, on); W.from = { x: on.x, y: on.y, z: on.z, yaw: on.yaw, s: W.s };
+    where(W.s, on); W.from = { x: on.x, y: on.y, z: on.z, yaw: on.yaw, s: W.s, eye: { x: EYE.x - on.x, y: EYE.y - on.y, z: EYE.z - on.z, yaw: EYE.yaw, pitch: EYE.pitch, fov: W.fov || JOIN.fov } };   /* and where the lens stood: the game's own begins there */
     T.rest(); W.live = false; H.asleep = false; hush(); demo94Teardown('story'); document.body.classList.remove('shore16', 'walk16', 'menu94');
     for (const k in own) if (JSON.stringify(own[k]) !== JSON.stringify(was[k])) S[k] = own[k]; Object.assign(P, at); if (hour != null) tod = hour; timeFrozen = false;
     /* what the start wrote into thin air is written down now, in the first empty place, under its own name */

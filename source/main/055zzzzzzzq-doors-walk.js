@@ -109,7 +109,8 @@ HH.doorsWalk16 = (() => {
     IN.x = cl(dz(ax && ax[0]) + (down(held, 'KeyD') ? 1 : 0) - (down(held, 'KeyA') ? 1 : 0), -1, 1); IN.y = cl(-dz(ax && ax[1]) + (down(held, 'KeyW', 'ArrowUp') || b[12] ? 1 : 0) - (down(held, 'KeyS', 'ArrowDown') ? 1 : 0), -1, 1); IN.push = min(1, hypot(IN.x, IN.y));
     const x = !!b[2] || down(held, 'KeyX', 'Enter'); IN.knock = x && !IN.was || IN.tap; IN.was = x; IN.tap = false; IN.off = IN.push > .5 && IN.y < .6 ? IN.off + dt : 0;
     /* hold Y: straight to the title and supper, as the film was skipped */
-    const y = !!b[3] || down(held, 'KeyE') || IN.hold; IN.y4 = y ? IN.y4 + dt : 0; IN.seenSkip += dt; const on = y || IN.seenSkip < 7 || IN.touch; U.skip.className = y && IN.y4 > .15 ? 'go' : on ? 'on' : ''; if (!U.skip.textContent) U.skip.textContent = IN.touch ? 'Hold · Skip to supper' : 'Hold Y · Skip to supper'; const p = min(100, IN.y4 / SKIP * 100) | 0; if (p !== IN.p) { IN.p = p; U.skip.style.setProperty('--p', p + '%'); }
+    const y = !!b[3] || down(held, 'KeyE') || IN.hold; IN.y4 = y ? IN.y4 + dt : 0; IN.seenSkip += dt; const on = y || IN.seenSkip > 5 && (IN.seenSkip < 12 || IN.touch);   /* not at the seam: a sign that comes up there says where the film ended */
+    U.skip.className = y && IN.y4 > .15 ? 'go' : on ? 'on' : ''; if (!U.skip.textContent) U.skip.textContent = IN.touch ? 'Hold · Skip to supper' : 'Hold Y · Skip to supper'; const p = min(100, IN.y4 / SKIP * 100) | 0; if (p !== IN.p) { IN.p = p; U.skip.style.setProperty('--p', p + '%'); }
     if (IN.y4 >= SKIP && !R.skipped && R.state !== 'TITLE') { R.skipped = true; hush(.2); beats = title(true); }
   }
 
@@ -132,9 +133,12 @@ HH.doorsWalk16 = (() => {
   /* The player only says go: as long as the stick is held forward, more or less, she keeps to the path, round every corner of it (on some islands it doubles back where the ground steps down, and a stick held forward took her
      straight on into the bushes). Aside, back, or in her own eyes she goes wherever she likes */
   let slow = 0; const films = () => HH.shots16 && HH.shots16.wanted(), keeps = () => R.view ? true : films() && IN.y > .55 && abs(IN.x) < .5 && far < 2.6;
-  function along(dt) {
-    const back = R.view && IN.y < -.4; slow = IN.push > .3 && hypot(P.vx, P.vz) < .25 ? slow + dt : max(0, slow - dt * 2); let i = R.at; const d0 = slow > .7 ? .7 : 1.5; while (back ? i > 0 : i < N - 1) { i += back ? -1 : 1; if (near(way[i].x, way[i].z) > d0) break; }
-    const q = way[i], a = atan2(-(q.x - P.x), -(q.z - P.z)), off = abs(wrap(a - P.yaw)); LEAD.k = IN.push > .12 ? IN.push * (off > 1.2 ? .45 : 1) : 0; LEAD.yaw = LEAD.k ? P.yaw + cl(wrap(a - P.yaw) * 5, -2.6, 2.6) * dt : P.yaw;
+  /* the film ends in the middle of a step, and she goes on walking: for GOES seconds, or until the player's own thumb is there. Without this she stood still for as long as it took somebody to see that she was theirs */
+  const GOES = 5; let goes = 0;
+  function along(dt, auto) {
+    const push = auto || IN.push;
+    const back = R.view && IN.y < -.4; slow = push > .3 && hypot(P.vx, P.vz) < .25 ? slow + dt : max(0, slow - dt * 2); let i = R.at; const d0 = slow > .7 ? .7 : 1.5; while (back ? i > 0 : i < N - 1) { i += back ? -1 : 1; if (near(way[i].x, way[i].z) > d0) break; }
+    const q = way[i], a = atan2(-(q.x - P.x), -(q.z - P.z)), off = abs(wrap(a - P.yaw)); LEAD.k = push > .12 ? push * (off > 1.2 ? .45 : 1) : 0; LEAD.yaw = LEAD.k ? P.yaw + cl(wrap(a - P.yaw) * 5, -2.6, 2.6) * dt : P.yaw;
   }
   const still = on => { if (trail) trail.freeze = on; };
 
@@ -336,7 +340,7 @@ HH.doorsWalk16 = (() => {
       input(dt, b, held, ax); place(); if (R.state !== 'TITLE') aside(dt); if (beats.next().done) R.over = true; speech(dt); hits(); body(dt); voices(dt); air(dt); dark(dt);
       if (R.state === 'DOOR' && SIDE.armed === false || abs(P.z - D.H[1].cz - 4.36) > 1.6) SIDE.armed = true;
       if (anew && !R.view && !leading && HH.shots16.live) { anew = false; HH.shots16.anew(); }
-      const own = !leading && !tr.freeze && keeps(); if (own) along(dt); tr.lead = leading || own ? LEAD : null; tr.cap = cap; if (!leading && tr.freeze) tr.cap = .01;
+      if (goes > 0) goes = IN.push > .3 || leading || tr.freeze || R.view ? 0 : goes - dt; const on = goes > .15 ? min(1, goes / .9) : 0, own = !leading && !tr.freeze && (on || keeps()); if (own) along(dt, on); tr.lead = leading || own ? LEAD : null; tr.cap = cap; if (!leading && tr.freeze) tr.cap = .01;
     } catch (e) { R.err = String(e && e.stack || e).slice(0, 500); mem.done = true; R.over = true; black.want = 1; black.a = 1; U.black.style.opacity = 1; }
     if (R.over) { close(); return true; }
   }
@@ -350,7 +354,7 @@ HH.doorsWalk16 = (() => {
     R.live = true; R.over = R.skipped = false; R.err = null; R.t = 0; R.at = 0; R.view = ''; R.state = ''; R.said.length = R.heard.length = R.knocks.length = R.late.length = R.log.length = 0; far = walked = 0; lx = P.x; lz = P.z; leading = false; cap = CAP; hold = 1; black.a = black.want = 0; black.v = ''; hum = null; cur = null; gaze = null; for (const k in B) if (typeof B[k] === 'number') B[k] = 0; B.sec = .5; HAND.k = HAND.to = HAND.f = HAND.fTo = 0; HAND.hit = HAND.stopT = 9; SIDE.still = SIDE.reach = SIDE.n = SIDE.look = 0; SIDE.said = SIDE.no = false; SIDE.armed = true; SIDE.back = null; K.want = K.ask = false; IN.y4 = IN.seenSkip = IN.off = 0; IN.p = -1; IN.touch = HH.walkHome16 && matchMedia('(pointer:coarse)').matches && !PAD.on;
     ui(root); beats = beatsOf(); const E = way[N - 1];
     isl.travelTo('doors16', E, { from: { ...way[0], yaw: from && from.yaw }, route: way, free: true, quiet: true, thumb: true, noPin: true, noJump: true, tod: .572, reach: .01, hold: () => true, tick, cast }, () => { const b = U.black; done(); setTimeout(() => { b.style.transition = 'opacity 1.4s ease'; b.style.opacity = 0; setTimeout(() => b.remove(), 1600); }, 260); });
-    lx = P.x; lz = P.z; if (from && from.yaw != null) P.yaw = from.yaw; return true;
+    lx = P.x; lz = P.z; goes = from ? GOES : 0; if (from && from.yaw != null) P.yaw = from.yaw; try { HH.shots16.takeOver(from && from.eye, 2.6); } catch (_) {} return true;
   };
   R.hand = HAND; R.body = B; R.cam = CAM;   /* for the lab */
   R.trace = () => ({ live: R.live, state: R.state, t: +R.t.toFixed(2), at: R.at, N, I, left: left(), far: +far.toFixed(2), view: R.view, cur: cur && cur.n, said: R.said.slice(), knocks: R.knocks.slice(), late: R.late.slice(), log: R.log.slice(), mem: mem && { ...mem }, err: R.err, cap: +cap.toFixed(2), leading, playing: VOX.filter(v => v.q).map(v => [v.q.n, +v.t.toFixed(1), !!v.src]), black: +black.a.toFixed(2) });

@@ -542,6 +542,6 @@ ${rp?`<button data-p="leave">Leave the replay<small>${from?.slot?'Back to your o
     trace:()=>({open,leg:cur.leg,done:cur.done,tries:tries(),replay:replay(),slot:curSlot,cp:!!ls.get(cpKey(curSlot)),
       start:!!ls.get(startKey()),restart:canRestart(),skip:canSkip(),walk:isl?.leg?.id||null,state:state(),later:!!act?.later,
       sounds:media.length,playing:media.filter(a=>!a.paused).length,held:held.length,played:Object.keys(playedAll())}),
-    fail:tried});
+    fail:tried,go});
   return api;
 })();
