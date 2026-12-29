@@ -287,6 +287,7 @@ gathered, and they go on the page once, when they are others (`tests/quiet-scree
 **What a test browser on a computer without a graphics chip gets wrong.** It paints with the processor and falls behind; the page then waits for it, up
 to 31 seconds, and that looks like a stop of the game. Leaving out `drawArrays` and `drawElements` is not enough: also leave out `clear`, `generateMipmap`,
 `copyTexImage2D`, `copyTexSubImage2D` and the instanced draws, or read only the processor's profile.
+**Only while you time.** A test that saves or compares pictures must let `generateMipmap` and the copies through from the first picture on, or cloth comes out black and hair is missing (29 Dec, [mistakes](PERFORMANCE-MISTAKES.md)).
 
 ```
 FROM=homeward SECS=70 WALK=1 node tools/perf/play.cjs      plays one mission (or the supper) with the controller: the long pictures and what each was doing

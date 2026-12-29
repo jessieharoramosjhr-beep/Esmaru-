@@ -6,6 +6,7 @@
    as many points up and down, so at the same distance it was given twice as much as it can show: at the birthday supper 810,000
    triangles of hair, hands, lashes and rush skirts, half the picture. [M] The resolution governor (055zzc) can't help there: fewer
    picture points don't make fewer triangles.
+   What was looked at (29 Dec 2026, each part alone, a supper that stood still): every lock of hair, the soft edge, hands and lashes: 0 to .04 of a hundred points another colour, hair at .0050: the curls at the brow gone. Cloth: see below.
    What: one number, the metres on somebody that one picture point covers (point). Each part has the size from which its plainer
    form can't be told apart (see tests/by-size.cjs): 055zzz6za hair, 055va hands, 055zzz7a lashes and brows,
    055zzz7c hanging cloth. A close-up, or a long lens, still gets everything.
@@ -26,8 +27,9 @@ HH.bySize16 = (() => {
     outer: 3,
     hand: .0022,     // knuckles and creases of the hands
     fine: .0030,     // single lashes and brow hairs
-    cloth: .0028,    // the finest sheet of a skirt or cloak: on a phone up to about 1.7 m. At .0016 the rushes on the lap of whoever sat nearest showed grey streaks: .76 of a hundred points of the supper were another colour, now .15, for 51,000 triangles more
-    stems: .0050,    // every rush of a rush skirt; above it fewer and wider ones
+    cloth: .0085,    // the finest sheet of a skirt or cloak. The one part of all this that shows: at .0016 it was 2.8 of a hundred points of the supper (rushes over the pattern of a skirt), at .0085 whoever sits at the same table keeps it at any sharpness
+    sheet: .030,     // in a scene the coarsest sheet, without single rushes: somebody is under 60 points tall
+    stems: .0120,    // every rush of a rush skirt; above it fewer and wider ones
     /* how hanging cloth is worked out (055zzz7c), the same whether in a scene or not */
     sim: .010,       // three rounds a step; above it two, as for everybody but the four nearest. Somebody stands 170 points tall there
     turns: .020,     // in every picture; above it in every second one, and carried along in between

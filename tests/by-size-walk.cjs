@@ -20,7 +20,7 @@ const CAST=JSON.parse(fs.readFileSync(path.join(ROOT,'story/cast.json'))).people
     /* the studio's lens goes after the bones of the picture before: left to it, two drawings of the same moment were half another picture */
     Object.defineProperty(CHARLAB.people[0],'B',{get:()=>null,set(){}});
     /* they stand so far along the lens's own line, wherever it points: a floor would take them out of the picture */
-    __fix111.ev(`(()=>{const o=drawHumanMesh;drawHumanMesh=function(){const z=camEz+window.__far,x=arguments[4],m=mVP;arguments[6]=z;arguments[5]=-(m[1]*x+m[9]*z+m[13])/m[5]-.9;return o.apply(this,arguments)}})()`)});
+    __fix111.ev(`(()=>{const o=drawHumanMesh;drawHumanMesh=function(){if(window.__gone)return;const z=camEz+window.__far,x=arguments[4],m=mVP;arguments[6]=z;arguments[5]=-(m[1]*x+m[9]*z+m[13])/m[5]-.9;return o.apply(this,arguments)}})()`)});
   const who=async id=>{if(id==='lisuna')return;const p=CAST.find(p=>p.id==='orig.'+id);await page.evaluate(([w,js])=>{window.__who=w;return __fix111.ev(js)},[[p.id,p.dna,p.age||32,p.name],`(()=>{const [id,dna,age,name]=window.__who,p=CHARLAB.people[0],d=castDNA112(id,dna.sex);Object.assign(d,dna);d.castId=id;d._v=(window.__v=(window.__v||1)+1);d.uid=91000+window.__v;
       d.charlabOriginal=true;d.hhOriginalWear=true;d.hhOriginalRole=ORIG_WEAR_ROLES[name]||'walker';d.hhOriginalAge=age;d.out=originalWearPlainOutfits();d.storyWear16=name;p.dn=d;p.age=age;p.e.v.dna=d;p.e.v.name=name;p.e.v.age=age;p.e.v.native63=true;return 1})()`]);
     if(await ev(`PEOPLE16.own.has('${id}')`))await ev(`Promise.all([PEOPLE16.get('${id}').wait,STRAND16.set('${id}').wait])`)};
@@ -29,8 +29,9 @@ const CAST=JSON.parse(fs.readFileSync(path.join(ROOT,'story/cast.json'))).people
     const r=await page.evaluate(async([AT])=>{const F=s=>__fix111.ev(s),B=F('HH.bySize16'),pn=performance.now;let T=pn.call(performance);performance.now=()=>T;const v=F('cv'),W=v.width,H=v.height,f=F('Math.hypot(mVP[1],mVP[5],mVP[9])');
       const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true}),CW=150,CH=300,s=document.createElement('canvas');s.width=CW*AT.length;s.height=CH*2;const g=s.getContext('2d');g.imageSmoothingQuality='high';
       const draw=async on=>{B.on=on;window.__tris=0;const i=new Image();i.src=CHARLAB.capture();const n=Math.round(window.__tris);await i.decode();x.drawImage(i,0,0);return{i,n,d:x.getImageData(0,0,W,H).data}};
-      const none=async()=>{const k=window.__far;window.__far=-50;const r=await draw(true);window.__far=k;return r.d};
-      const out=[];try{for(let j=0;j<AT.length;j++){window.__far=AT[j];B.on=true;for(let k=0;k<6;k++){T+=1000/30;CHARLAB.capture()}
+      const none=async()=>{window.__gone=true;const r=await draw(true);window.__gone=false;return r.d};
+      /* the studio lets everybody glide toward -z. She faces the other way, and gliding backward pushed her skirt through her: she goes the way she walks */
+      const step=()=>{CHARLAB.people[0].z+=2*1.3/30},out=[];try{for(let j=0;j<AT.length;j++){window.__far=AT[j];B.on=true;for(let k=0;k<20;k++){T+=1000/30;step();CHARLAB.capture()}
         const all=await draw(false),again=await draw(false),by=await draw(true),bare=await none(),far=(a,b,i)=>Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]);let n=0,m=0,off=0,same=0;
         for(let i=0;i<bare.length;i+=4){const p=far(all.d,bare,i)>24,q=far(by.d,bare,i)>24;if(p)n++;if(q)m++;if(p||q){if(far(all.d,by.d,i)>60)off++;if(far(all.d,again.d,i)>60)same++}}
         const h=2.05*f*H/2/AT[j],w=h*CW/CH;for(const [q,row] of [[all,0],[by,1]]){g.drawImage(q.i,W/2-w/2,H/2-h/2,w,h,j*CW,row*CH,CW,CH);g.fillStyle='#fff';g.font='13px sans-serif';g.fillText(AT[j]+' m'+(row?' by size':''),j*CW+5,row*CH+15)}

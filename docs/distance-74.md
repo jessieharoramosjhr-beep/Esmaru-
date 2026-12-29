@@ -102,3 +102,20 @@ triangles hold; the shares of changed points do not. The test now paints with wh
 Looked at `qa/by-size/`: faces, hands, hair and the table are the same to the eye. One difference: the rush skirt of the woman nearest the lens (`later.jpg`, bottom left) has a few more grey streaks across the lap. Being measured: what it costs to leave the nearest person's cloth in full.
 
 `tests/keilan-clothes.cjs` opens the game as a computer, where the rule is off, so by itself it tests nothing of 74. New: `QUERY='&bysize=1'`.
+
+### 2026-12-29 17:27 UTC · each part measured alone, on whole textures
+
+The supper at a standstill, an iPhone's picture, thousands of triangles spared of 1,973 and points of a hundred that are visibly another colour ("left", where two equal drawings come out equal to the last point):
+
+| Part, its limit | Sharpest (1266x585) | Coarsest (506x234) |
+|---|---|---|
+| every lock of hair, .0075 | 110, 0 % | 214, .04 % |
+| the same, .0050 | 110, 0 % | 508, .1 %, but brow curls and part of the plait gone: **not taken** |
+| soft edge of hair, .0060 | 64, 0 % | 183, 0 % |
+| that edge over the outer layers only, .0016 | 181, .01 % | 181, .01 % |
+| hands, .0022 | 49, 0 % | 61, 0 % |
+| lashes and brows, .0030 | 10, 0 % | 40, 0 % |
+| cloth, .0016 (as it came from the side branch) | 115, **2.78 %** | 131, **3.09 %** |
+| cloth, .0040 | 4, 0 % | 131, 3.09 % |
+
+So all of it stays as it was but cloth. **Decision:** in a scene cloth goes by size alone, .0085 (whoever sits at the same table keeps it at any sharpness), the coarsest sheet from .030; outside a scene the old distances stay and size can only add to them, so nobody gets more than before.
