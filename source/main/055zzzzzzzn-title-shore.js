@@ -90,7 +90,7 @@ HH.titleShore16 = (() => {
   }, { yaw: false });
   /* The tree beside it: a peralillo (Maytenus canariensis), a low tree of the islands' warm slopes with thick shining leaves [G: that one stands here]. It leans over the rock from her right; the salt wind has
      bent it. Its boughs are set as the lens sees them, on(across, down, away): 0 to 1 over a phone lying on its side, and metres */
-  const EYE0 = [.224, SEAT + .5, 1.887], on = (sx, sy, d) => { const r = (sx - .5) * 1.406 * d; return [EYE0[0] + .206 * d + .978 * r, EYE0[1] + (.367 - sy + .105) * .65 * d, EYE0[2] - .978 * d + .206 * r]; };
+  const EYE0 = [.224, SEAT + .5, 1.887], on = (sx, sy, d) => { const r = (sx - .5) * 1.406 * d; return [EYE0[0] + .206 * d + .978 * r, EYE0[1] + (.367 - sy + .20) * .65 * d, EYE0[2] - .978 * d + .206 * r]; };
   const curve = (P, n) => { const Q = [], m = P.length - 1; for (let i = 0; i < m; i++) { const a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], d = P[Math.min(m, i + 2)]; for (let k = 0; k < n; k++) { const t = k / n, f = j => .5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t * t * t); Q.push({ p: [f(0), f(1), f(2)], r: f(3) }); } } const e = P[m]; Q.push({ p: e.slice(0, 3), r: e[3] }); return Q; };
   ib82Def('tree16her', s => { for (const P of BOUGH) tube82(s, curve(P, 3), { seg: 6, col: () => [.16, .13, .10] }); }, { sway: .02, H: 3.4, yaw: false });
   const FORK = [2.55, 2.15, .75], BOUGH = [
