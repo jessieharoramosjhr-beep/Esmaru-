@@ -235,5 +235,25 @@ Branch `claude/peaceful-bohr-b2y8op`; the row for 73 in `docs/unfinished-work.md
 | `055zzzzzzzo-walk-home.js` | She gets up and walks; that walk is the loading screen |
 | `055zzzzzzzl-wind-hair.js` | The wind in her hair |
 | `055zzzzzzzp-four-doors.js` | The fallen house, the tied house and Aulinai's house beside the path, with their doors. They stay in the world |
+| `055zzzzzzzq-doors-walk.js` | Four Doors itself: from the step on which she is handed to the player to the black, the name of the game and supper. The voices, the captions, the knock |
+| `055zzzk-birthday.js` | The two small cups at supper (72) |
+| `055zzzzf-fallen-rest.js` | A fallen trunk turns or shortens to keep off a path people use every day |
+| `055zzzzx-story-replay.js` | "Walk home" in the list of missions to play again |
 
-**Next:** the walk with the stick from about 80 m out, the knock, the states of section 71's script (captions first, then voices).
+**State, 29 December 2026.** It plays in one piece from the menu to supper with the voices in it, on the test island (seed 905357006). Every second of the picture was looked at. **It is not live.** Jessie sees a
+video first; it goes to `main` after a yes, together with 71.
+
+**What the looking found, and what was done:**
+
+| Seen | Why | Done |
+|---|---|---|
+| She stood at the door with bent knees and her arms out | A physics step of almost no time marked her as in the air, and she was held still on it | `moveBody` in 001 |
+| She hung in the air as she left the door | She walked while she turned, and the arc took her up on the foot of the wall | She turns on her feet first |
+| A trunk lay across her path | Trees fall by chance and nobody asked the path | `FALLEN16.clear` |
+| A trunk stood before the lens by the foam | The lens stands where the tree by her rock is | That tree is not drawn in that one shot, and comes back |
+| The clay goat could not be seen from the way | It is as big as a hand | The ruin's shot is from the doorway: the goat near, she goes by behind it |
+
+**Not done:** the tests `four-doors.cjs` and `story-replay.cjs` are written or changed and have not been run; the other islands; first person, touch, pause, voices off; the two small cups in their
+new places have not been looked at; "Do you own slaves?" is not asked on the new way and has to move to where Mateo first appears; a bright green triangle of ground by the door of home.
+
+**Next:** the video to Jessie; then those tests one at a time, then everything in section 11.
