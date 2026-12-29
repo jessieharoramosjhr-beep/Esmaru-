@@ -104,6 +104,7 @@ def person(slug, own=None, roots=None):
     for k in ('lips', 'brow', 'hair', 'root', 'freckles', 'red', 'lids', 'pores', 'net', 'ref'):
         if k in W: setattr(L, k, W[k])
     def more(a):
+        if own is not None: nh, e = int(own['nh']), own['eyes'][0]; T = own['I'][(own['I'] < nh).all(1)]; import photofit; a['at'] = raster(own['UV'][:nh], T, a['S'], a['S'], photofit.undo((own['P'][:nh] - [0, e[1], e[2]]) * 1000, own['eyes'], slug))[0][a['m']]          # where each point lies on their own face: millimetres out, up from the pupils, before the ball's middle
         M = Marks(a, L.seed + 1); M.ink = M.scar = None; CAST[slug].marks(M, sys.modules[__name__]); M.cut(); c = M.c
         if M.scar is not None: c = c + M.scar[:, None] * [.32, .42, .46] * np.where(a['lip'] > .4, .8, 1)[:, None]
         if M.ink is not None: L.ink = (M.ink, M.inkc)

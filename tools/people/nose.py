@@ -93,9 +93,9 @@ def build(P, I, eyes, part, N, pole=POLE, say=True):
     P[:] = P + ((q - start) / 1000)[inv] * (np.abs(q - start).max(1) > 1e-6)[inv][:, None]; return body
 
 
-def dark(M, L, pole=POLE):
+def dark(M, L, pole=POLE, wide=0.):
     """the inside of the nostrils in the skin's picture: warm and dark, deep brown-red at the edge and nearly black within (skin.py's marks call it)"""
-    a = M.a; one, inv, A = K.rough_net(a['I'], a['P0']); w = np.zeros(len(one)); deep = np.interp(np.arange(9), [0, 4, 5, 6, 7, 8], [1, .90, .58, .24, .08, 0])
+    a = M.a; one, inv, A = K.rough_net(a['I'], a['P0']); w = np.zeros(len(one)); deep = np.interp(np.arange(9), [0, 4, 5, 6, 7, 8], [1, .90 + .10 * wide, .58 + .38 * wide, .24 + .38 * wide, .08 + .10 * wide, 0])          # wide: 1 for an opening one looks into from the front, dark right to its edge
     for j in pole: d = dijkstra(A, indices=inv[j], unweighted=True, limit=8); k = np.isfinite(d); w[k] = np.maximum(w[k], deep[d[k].astype(int)])
     T = a['I'][a['part'][a['I'][:, 0]] != 1]; q = L.raster(a['UV'], T, a['S'], a['S'], w[inv][:, None])[0][a['m']][:, 0] * a['sk']; M.c += q[:, None] * [-1.7, -2.5, -2.6]; M.R += .25 * q; M.H *= 1 - q
 

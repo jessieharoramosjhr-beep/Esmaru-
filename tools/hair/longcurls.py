@@ -160,10 +160,14 @@ class Long:
             z = j * ds; r = s.radius(z, L, R); use = np.sqrt(1 - np.minimum((TAU * r / turn) ** 2, .70)); free = S(.010, .024, z / K); d = unit(d + (d0 - d) * (.45 * free * (z < .035 * K)) - UP * (.03 + .14 * S(0, .05, z / K)) * free + off * .02); old = p; p, nb, h = H.lift(p + d * (ds * use)[:, None], .0025 * K + .75 * r * S(.01, .05, z / K)); w = p - C; l = np.linalg.norm(w, axis=1); w = w / l[:, None]; up_ = w[:, 1] > -.80; p = np.where(up_[:, None], C + w * np.maximum(l, H.rad(w) + .003 * K)[:, None], p); d = unit(mix(d, unit(p - old), .5)); X.append(p)
         X = np.stack(X, 1); return [gaussian_filter1d(x[:max(int(L[i] / ds), 8)], 1.4, axis=0, mode='nearest') for i, x in enumerate(X)]
 
-    def thong(s, at, n0, hold, turns=3.6, ends=.045, seed=8):
-        """a leather cord wound a few times round the hair and knotted, its two ends hanging"""
+    def thong(s, at, n0, hold, turns=3.6, ends=.045, seed=8, tab=None):
+        """a leather cord wound a few times round the hair and knotted, its two ends hanging. tab: (half its width, its length, how far it stands out over the tail) for a strip of hide instead, that is wound flat and hangs with one broad end"""
         K, M, u = s.K, s.M, np.random.default_rng(seed); up = unit(UP - n0 * (UP @ n0)); sd = np.cross(up, n0); k = 72; t = np.linspace(0, 1, k)[:, None]; q = TAU * turns * t; c = at + n0 * ((t - .5) * .0130 * K + .0009 * K * np.sin(q * .5 + 1)) + (up * np.cos(q) + sd * np.sin(q)) * hold * K * (1 + .05 * np.sin(q * 1.3)); T = unit(np.gradient(c, axis=0)); N = unit(up * np.cos(q) + sd * np.sin(q)); tube(M, c, (N, np.cross(T, N)), .0019 * K, .0012 * K, 5, .05, k, 7, layer=20, kind=CORD)
         for x, w, e in ((c[::6], N[::6], k // 6),): strip(s.F, s.H, x, (.0065, .0065, .0065), 5, e, 2, out=w, v=(0, 1), kind=CORD, layer=20, smooth=0)
+        if tab:
+            w_, l_, o_ = tab; z = np.linspace(0, 1, 16)[:, None]; r_ = hold * K * 1.08; bow = np.minimum(z / .34, 1.); a_ = bow * np.pi * .5          # up over the winding, out over the tail and down
+            y = at + n0 * (.004 * K + np.sin(a_) * o_ * K) + up * (np.cos(a_) * r_ * .55 + r_ * .5) - UP * (np.maximum(z - .28, 0) / .72 * l_ * K) + sd * (.004 * K * np.sin(z * 2.6)) - n0 * (np.maximum(z - .5, 0) ** 2 * .030 * K); T = unit(np.gradient(y, axis=0)); N = np.cross(sd + 0 * T, T); N = unit(np.where((N @ n0 + N @ UP)[:, None] < 0, -N, N)); B_ = np.cross(T, N)
+            tube(M, y, (N, B_), w_ * K, .0011 * K, 6, .05, 16, 6, layer=21, kind=CORD); strip(s.F, s.H, y[::3], (w_ * 2, w_ * 2, w_ * 2), 5, 5, 2, out=N[::3], v=(0, 1), kind=CORD, layer=20, smooth=0); return
         for j in (-1, 1): e = unit(-UP + sd * .50 * j + n0 * .30); z = np.linspace(0, 1, 12)[:, None]; y = c[-1] + n0 * .002 * K + z * e * ends * u.uniform(.8, 1.2) * K + (n0 * np.sin(z * 3) + sd * j * np.sin(z * 5)) * .0035 * K; y = s.H.lift(y, .0030)[0]; T = unit(np.gradient(y, axis=0)); N = unit(n0 - T * dot(np.broadcast_to(n0, T.shape), T)); tube(M, y, (N, np.cross(T, N)), .0016 * K, .0010 * K, 5, .05, 12, 5, layer=20, kind=CORD)
 
     def places(s, n, sd, inside, soft, till=None, ok=None):
@@ -200,7 +204,7 @@ class Long:
         r = s.r
         for i, ax in enumerate(X): x, T, N, B, g, f, fl, t, _ = s.wind(ax, (len(ax) - 1) * .005 * s.K, s.K * r.uniform(*waves), s.K * r.uniform(*turn), r.uniform(0, TAU), 1, .35, s.seed + sd + i); e = B * np.sin(f)[:, None] + N * (np.cos(f) * fl)[:, None]; R_.card(s.M, s.H, s.clear(x + e * g[:, None], least), r.choice(cells or W_.THIN), s.K * r.uniform(*half), rows, bend=e, mirror=r.random() < .5, layer=layer, thin=(.10 + .90 * S(0, .22, t)) * (1 - .45 * S(.70, 1., t)))
 
-    def fallen(s, T, sd, w=.0030):
+    def fallen(s, T, sd, w=.0030, slip=5.6, one=4.2, fine=.18, most=60):
         """locks the hand did not take along: they come up out of the hair behind the line, over it, and hang beside the face, off the skin by no more than their own curl.
         T: degrees from the middle, degrees behind the line, length, how far they lean (across the face -, away from it +), how wide they wind and how much hair one turn takes (shares)"""
         H, K, C = s.H, s.K, s.C
@@ -209,7 +213,7 @@ class Long:
             for j in range(1, m):
                 t = j / m; r = s.radius(j * .005 * K, L, R); use = np.sqrt(1 - min((TAU * r / s.turn / turn) ** 2, .70)); d = unit(mix(unit(-UP + np.array([lean * side, 0, -.04])), d, .72)); y = x[-1] + d * .005 * K * use; w_ = unit(y - C)[None]; hair = float(S(-9, 3, (H.hairline(angles(w_)[0]) - angles(w_)[1])[0] / DEG)); off = float(mix((.0030 + .0030 * np.sin(np.pi * min(t * 1.6, 1.))) * K + .55 * r, s.lie_over * s.volume(w_)[0] + .3 * r, hair)) * float(S(-.004, .016, j * .005))
                 y, nb, h = H.lift(y[None], off); y, nb, h = y[0], nb[0], h[0]; y = y - nb * max(h - off, 0) * .40 * (y[1] > C[1] - .085 * K and h < .06); x.append(y)
-            x = np.array(x); x = mix(gaussian_filter1d(x, 3.2, axis=0, mode='nearest'), gaussian_filter1d(x, 1.5, axis=0, mode='nearest'), S(8, 16, np.arange(m))[:, None]); x[0] = p; s.clump(i, q, x, L, R, s.turn * turn, 1., s.seed + sd, 0, 5.6, 4.2, w * 1.15, layer=8, fine=.18, rough=1.25, most=60, neck=.45)
+            x = np.array(x); x = mix(gaussian_filter1d(x, 3.2, axis=0, mode='nearest'), gaussian_filter1d(x, 1.5, axis=0, mode='nearest'), S(8, 16, np.arange(m))[:, None]); x[0] = p; s.clump(i, q, x, L, R, s.turn * turn, 1., s.seed + sd, 0, slip, one, w * 1.15, layer=8, fine=fine, rough=1.25, most=most, neck=.45)
 
     def brim(s, n, sd=121, to=84.):
         """under a cap: what grows at the brow runs up and back beneath the band; to: how far round to the side, degrees"""

@@ -36,8 +36,9 @@ def greyness(x, y, z, grey=GREY):
     return sum(w * np.exp(-((np.abs(x) - u) / p) ** 2 - ((y - v) / q) ** 2) for u, v, p, q, w in grey)
 
 
-def beard(M, K, b, tone, long=.0062, n=21000, shade=.78, col=(.024, .0145, .0095), white=(.30, .27, .23), seed=5, dense=1., grey=GREY, zone=None, wild=.20):
-    """paint it: M, K the painter; b the beard (above). Returns how close it stands at every painted point, for whatever else a face needs of it"""
+def beard(M, K, b, tone, long=.0062, n=21000, shade=.78, col=(.024, .0145, .0095), white=(.30, .27, .23), seed=5, dense=1., grey=GREY, zone=None, wild=.20, bold=1.):
+    """paint it: M, K the painter; b the beard (above). Returns how close it stands at every painted point, for whatever else a face needs of it.
+    bold: how thick a painted hair is (1 = fine). Many fine ones run together into a grey haze; a black, coarse beard is fewer hairs, each of them seen (Halen Reed's)"""
     a = M.a; r = np.random.default_rng(seed); W, m, P, N = a['S'], a['m'], a['P'], a['N']; b = {**LINE, **b}; dens = (thick(a['x'], a['y'], a['z'], b) if zone is None else zone(a['x'], a['y'], a['z'])) * (1 - K.S(.02, .30, a['lip'])) * a['sk']; dens = dens if dense == 1. else (dens * dense).clip(0, 1)
     g = np.zeros((W, W, 3)); g[m] = P; dv, du = np.gradient(g, axis=0), np.gradient(g, axis=1); no = np.zeros((W, W, 3)); no[m] = N; f = np.zeros((W, W)); f[m] = dens; ij = np.argwhere(m); under = (P[:, 1] > 1.4475) & (np.abs(P[:, 0]) < .034) & (P[:, 2] > .03)
     p = np.where(dens > .03, dens, 0) * (1 + .45 * K.noise3(P, .0045, 51)).clip(.2) * (1 + 1.2 * under) / np.maximum(a['ppm'], 1.5) ** 2; i = r.choice(len(P), n, p=p / p.sum()); at = ij[i] + r.random((n, 2)); x, y, z = P[i].T; sg = np.where(x < 0, -1., 1.); pale_ = r.random(n) < b['grey'] * greyness(x, y, z, grey)
@@ -48,7 +49,7 @@ def beard(M, K, b, tone, long=.0062, n=21000, shade=.78, col=(.024, .0145, .0095
         for lay, who in ((ink, ~pale_), (pale, pale_)): [np.maximum.at(lay, (o[who, 0] + i0, o[who, 1] + j0), (k * (u[:, 0] if i0 else 1 - u[:, 0]) * (u[:, 1] if j0 else 1 - u[:, 1]))[who]) for i0 in (0, 1) for j0 in (0, 1)]
         at = (at + s * (ok > 0)[:, None]).clip(1, W - 2)
     M.c += (dens * shade * (1 + .7 * (1 - fine)))[:, None] * [-.62, -.60, -.56]; c = np.array(tone) / 255.; c = ((c + .055) / 1.055) ** 2.4
-    for lay, tone_ in ((ink, col), (pale, white)): k = (np.clip(K.GF(lay, .38)[m] * 1.45, 0, 1) * fine * clear)[:, None] * .92; M.c += np.log((c * (1 - k) + np.array(tone_) * k) / c); M.H += .05 * k[:, 0]
+    for lay, tone_ in ((ink, col), (pale, white)): k = (np.clip(K.GF(lay, .38 * bold)[m] * 1.45 * bold ** 1.6, 0, 1) * fine * clear)[:, None] * .92; M.c += np.log((c * (1 - k) + np.array(tone_) * k) / c); M.H += .05 * k[:, 0]
     M.R += .10 * dens; return dens
 
 
