@@ -191,6 +191,7 @@ if(window.HearthScore){
     surroundings={forest:sacred||trees.length>=3,shore:(SND.near.water||0)>.2&&P.y<SEA+5,animal,trees};
   }
   function dangerNow(){return COMBAT66.active||PALE.raidOn||LAW.st==='wanted'||ents.some(e=>e.type==='husk'&&!e.dead&&!e.hidden&&(e.sm==='attack'||e.prov>0)&&Math.hypot(e.x-P.x,e.z-P.z)<12);}
+  const listenerAir = new Float32Array(3);
   function tick(){
     if(!ensure())return;const now=AC.currentTime;tickedAt=now;scan();window.HearthMusicFocus?.update();
     if(running&&!wasRunning){arrivalUntil=now+40;scanAt=-Infinity;}wasRunning=running;
@@ -224,7 +225,12 @@ if(window.HearthScore){
     if(live106.night&&!urgent&&!manualCue)intensity=live106.tension;if(live106.fight==='story')intensity=Math.min(.9,.3+.12*(live106.lessons||0));
     scoreEngine.update({scene,intensity,enabled,level:S.musicLevel,duck,clear,fastDuck:ducked,urgent:urgent||snapshot.dead,immediate:CAS.on||!!manualCue});
     if(islandEngine){const a=surroundings.animal;
-      islandEngine.update({enabled:!!(running&&S.volume>0&&!document.hidden&&(!paused||bmOn||cinematic||now<storyTailUntil)),
+      // The canopy follows island weather. Cloth also catches gusts travelling past the listener.
+      wind117(P.x,P.y+1.5,P.z,listenerAir);
+      const speed=Math.hypot(listenerAir[0],listenerAir[2]);
+      islandEngine.update({windStrength:windNow(),localSpeed:speed,cave:false,
+        windPan:-(listenerAir[0]*Math.cos(P.yaw)-listenerAir[2]*Math.sin(P.yaw))*.35/Math.max(1,speed),
+        enabled:!!(running&&S.volume>0&&!document.hidden&&(!paused||bmOn||cinematic||now<storyTailUntil)),
         nature:S.soundscape!==false&&(!paused||bmOn||cinematic),pale:S.paleVoices!==false&&(!paused||cinematic),story:S.storyAudio!==false,
         natureLevel:S.natureLevel*(ducked?live106.natureDuck:1),paleLevel:S.paleLevel,storyLevel:S.storyLevel,inside:IN.on,zone:live106.zone,site:live106.site?live106.site.id:null/* v110 mantecas: local site beds */,phase:live106.phase,night106:live106.night?Math.max(.15,live106.tension):0,hush:live106.hush,sea:live106.sea,underwater:P.headWater,overhead:bmOn,daylight:skyDay(),hour:gameHour(),rain:WX.r,water:SND.near.water,shore:surroundings.shore,forest:surroundings.forest,threat:urgent,authoredFilm:film.active&&film.name==='cin-01-wagons',worldGain:film.active&&film.name==='cin-01-wagons'?0:1,
         animal:a?{kind:animalSound112(a),...position(a)}:null});

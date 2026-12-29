@@ -13,6 +13,7 @@
 | [docs/plans/MATEO-TWO-ROADS.md](../../plans/MATEO-TWO-ROADS.md) | 10470 |
 | [docs/plans/OPEN-DAYS-SOURCES.md](../../plans/OPEN-DAYS-SOURCES.md) | 13500 |
 | [docs/plans/RALENA-FLASHBACK.md](../../plans/RALENA-FLASHBACK.md) | 24625 |
+| [docs/plans/ROCK-AND-WALK-HOME.md](../../plans/ROCK-AND-WALK-HOME.md) | 21713 |
 | [docs/plans/SOMEBODY-UP-THE-SLOPE.md](../../plans/SOMEBODY-UP-THE-SLOPE.md) | 3137 |
 | [docs/plans/STALKING-EYE-SOURCES.md](../../plans/STALKING-EYE-SOURCES.md) | 15379 |
 | [docs/plans/TWO-STEPS-OUT-BUILD.md](../../plans/TWO-STEPS-OUT-BUILD.md) | 5889 |

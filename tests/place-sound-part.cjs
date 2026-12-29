@@ -35,6 +35,25 @@ module.exports=async function place(X){
     g.fillStyle='#6fa3ad';S.rec.forEach((b,i)=>{const h=Math.max(1,(db(b)+75)*4.6);g.fillRect(x(i),330-h,Math.max(1,1120/n-1),h)});const line=(j,c,s)=>{g.strokeStyle=c;g.lineWidth=3;g.beginPath();S.mark.forEach((m,i)=>{const y=430-Math.min(1,m[j]*s)*80;i?g.lineTo(x(i),y):g.moveTo(x(i),y)});g.stroke()};line(1,'#e5bc79',1);line(2,'#d0674a',3);
     g.font='17px sans-serif';g.fillStyle='#fff';g.fillText('What comes out of the speakers as she walks from the hearth out through the door',50,28);g.fillStyle='#e5bc79';g.fillText('how much of the outside comes in',50,452);g.fillStyle='#d0674a';g.fillText('how much room there is',360,452);const all=new Int16Array(n*4096);S.rec.forEach((b,i)=>b.forEach((v,q)=>{all[i*4096+q]=Math.max(-1,Math.min(1,v))*32767}));let s='';const u=new Uint8Array(all.buffer);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return{png:k.toDataURL().split(',')[1],pcm:btoa(s),rate:S.rate}});
   fs.writeFileSync(path.join(OUT,'walk-out.png'),Buffer.from(r.png,'base64'));if(process.env.CLIP){const p=Buffer.from(r.pcm,'base64'),h=Buffer.alloc(44);h.write('RIFF',0);h.writeUInt32LE(36+p.length,4);h.write('WAVEfmt ',8);h.writeUInt32LE(16,16);h.writeUInt16LE(1,20);h.writeUInt16LE(1,22);h.writeUInt32LE(r.rate,24);h.writeUInt32LE(r.rate*2,28);h.writeUInt16LE(2,32);h.writeUInt16LE(16,34);h.write('data',36);h.writeUInt32LE(p.length,40);fs.writeFileSync(process.env.CLIP,Buffer.concat([h,p]))}
+  // The same weather that moves the trees and the air at her hem must both reach the live mixer.
+  const wind=await J(`(()=>{
+    const e=HearthSoundtrack.engines.island, current=e.status.amb;
+    const live=[current.wind,current.windTrees].find(a=>a?.target>0);
+    const sample=q=>{
+      e.update({enabled:true,nature:true,worldGain:1,daylight:1,hour:12,night106:0,inside:false,
+        site:null,zone:'wild',shore:true,forest:false,hush:0,rain:0,underwater:false,overhead:false,
+        cave:false,windStrength:.18,localSpeed:0,...q});
+      const a=e.status.amb;
+      return {open:a.wind?.target||0,trees:a.windTrees?.target||0,door:a.windDoor?.target||0,
+        count:Object.values(a).filter(v=>v.target>0).length};
+    };
+    return {live,calm:sample({}),trees:sample({windStrength:.85,forest:true}),cloth:sample({localSpeed:4}),
+      cave:sample({inside:true,cave:true,rain:1}),submerged:sample({underwater:true}),off:sample({nature:false})};
+  })()`);
+  ok(wind.live?.playing&&wind.live.state==='ready','wind decoded and playing outside after the walk');
+  ok(wind.cloth.open>wind.calm.open+.24&&wind.trees.trees>wind.calm.open+.3&&!wind.trees.open&&wind.cloth.count<=4,
+    'dry gusts rise above calm on shore and in trees within the bed budget '+JSON.stringify(wind));
+  ok(!wind.cave.door&&!wind.cave.open&&!wind.cave.trees&&!wind.submerged.count&&!wind.off.count,'no outdoor wind or door draught in a cave, underwater or with nature muted');
   /* houses the player builds, set up in the air over her clearing: seven by seven, three high */
   const built=(b,roof)=>J(`(()=>{const h=PS.h,x0=h.x+20>SX-12?h.x-20:h.x+20,z0=h.z,y=h.y+24,B0=BID['${b}'],A=HH.placeSound16,put=[];for(let x=0;x<9;x++)for(let z=0;z<9;z++){const w=!x||!z||x===8||z===8;put.push([x0+x,y,z0+z]);if(${roof})put.push([x0+x,y+4,z0+z]);if(w)for(let k=1;k<4;k++)if(!(x===4&&z===8&&k<3))put.push([x0+x,y+k,z0+z])}for(const q of put)world[IDX(...q)]=B0;A.scan(x0+4.5,y+2.5,z0+3.5);const r={kind:A.kind,cells:A.cells,rt:+A.rt.toFixed(2),enclosed:+A.enclosed.toFixed(2)};for(const q of put)world[IDX(...q)]=0;return r})()`);
   const wood=await built('planks',true),stone=await built('stone_brick',true),yard=await built('stone_brick',false);ok(wood.kind==='room'&&wood.cells>=49&&wood.cells<52&&stone.rt>wood.rt*1.1,'a plank house is a room, a stone one rings longer: '+JSON.stringify([wood,stone]));ok(yard.kind==='open','four walls without a roof are still the open');

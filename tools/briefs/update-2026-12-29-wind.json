@@ -1,0 +1,83 @@
+{
+ "label": "E S M A R U   /   29 DECEMBER 2026   •   THE WIND",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "The gust you can hear",
+   "sections": [
+    [
+     "In the open",
+     "On a dry day a gust lifts the hem of a skirt and stirs the trees. You hear it rise at the same time. It falls away a little more slowly than it came."
+    ],
+    [
+     "Under the trees",
+     "In the woods the wind catches in the canopy. On bare ground and down by the surf you hear the air rush past. Turn toward it and the sound moves with the direction you face."
+    ],
+    [
+     "At home",
+     "Walk in and shut the door. The wind outside loses its sharp edge and fades toward the back wall. Step out again and the whole sound returns."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "The gust you can hear",
+   "sections": [
+    [
+     "In the open",
+     "On a dry day a gust lifts the hem of a skirt and stirs the trees. You hear it rise at the same time. It falls away a little more slowly than it came."
+    ],
+    [
+     "Under the trees",
+     "In the woods the wind catches in the canopy. On bare ground and down by the surf you hear the air rush past. Turn toward it and the sound moves with the direction you face."
+    ],
+    [
+     "At home",
+     "Walk in and shut the door. The wind outside loses its sharp edge and fades toward the back wall. Step out again and the whole sound returns."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Music-Brief.pdf": {
+   "title": "The gust you can hear",
+   "sections": [
+    [
+     "In the open",
+     "On a dry day a gust lifts the hem of a skirt and stirs the trees. You hear it rise at the same time. It falls away a little more slowly than it came."
+    ],
+    [
+     "Under the trees",
+     "In the woods the wind catches in the canopy. On bare ground and down by the surf you hear the air rush past. Turn toward it and the sound moves with the direction you face."
+    ],
+    [
+     "At home",
+     "Walk in and shut the door. The wind outside loses its sharp edge and fades toward the back wall. Step out again and the whole sound returns."
+    ],
+    [
+     "The mix",
+     "One place in the four layers of ambience goes to wind in ordinary trade weather. The island and cloth simulations both feed it. Strong wind #4 by Joseph Sardin (BigSoundBank, CC0) joins the tree and door recordings. See docs/ISLAND-WIND.md."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "The gust you can hear",
+   "sections": [
+    [
+     "In the open",
+     "On a dry day a gust lifts the hem of a skirt and stirs the trees. You hear it rise at the same time. It falls away a little more slowly than it came."
+    ],
+    [
+     "Under the trees",
+     "In the woods the wind catches in the canopy. On bare ground and down by the surf you hear the air rush past. Turn toward it and the sound moves with the direction you face."
+    ],
+    [
+     "At home",
+     "Walk in and shut the door. The wind outside loses its sharp edge and fades toward the back wall. Step out again and the whole sound returns."
+    ],
+    [
+     "The mix",
+     "One place in the four layers of ambience goes to wind in ordinary trade weather. The island and cloth simulations both feed it. Strong wind #4 by Joseph Sardin (BigSoundBank, CC0) joins the tree and door recordings. See docs/ISLAND-WIND.md."
+    ]
+   ]
+  }
+ }
+}

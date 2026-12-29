@@ -8,8 +8,8 @@
     },
     {
       "file": "audio/amb/MANIFEST.json",
-      "sha256": "4b43d4bd9e244e4bbfabbe594313097d66157238f37a580726cc107636651fe7",
-      "bytes": 17279
+      "sha256": "bee58a917d17eb9262c3a979ecd0a7a56c6b8e16d28ebe2cdeeb23407b1e3c10",
+      "bytes": 18109
     },
     {
       "file": "audio/amb/activity-foley.mp3",
@@ -80,6 +80,11 @@
       "file": "audio/amb/wind-door.mp3",
       "sha256": "9e1b3d5d4f9824b08792f525d6c5b61d1ef2d912ca50c550fba2479b19401589",
       "bytes": 96812
+    },
+    {
+      "file": "audio/amb/wind-open.mp3",
+      "sha256": "1947c95c610d2a1d866713099b7149c3a051c7381b474eee9fa575d08ad833c7",
+      "bytes": 181124
     },
     {
       "file": "audio/amb/wind-trees.mp3",

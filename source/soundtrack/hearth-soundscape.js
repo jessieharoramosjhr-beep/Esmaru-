@@ -205,6 +205,7 @@
     "gulls",
     "surf",
     "wind",
+    "windTrees",
     "windDoor",
     "rain",
     "drips",
@@ -218,7 +219,8 @@
     birdsDawn: "dawn-chorus",
     gulls: "gulls",
     surf: "surf-shingle",
-    wind: "wind-trees",
+    wind: "wind-open",
+    windTrees: "wind-trees",
     windDoor: "wind-door",
     rain: "rain",
     drips: "drips-well",
@@ -257,6 +259,7 @@
     "gulls",
     "surf",
     "wind",
+    "windTrees",
     "windDoor",
     "rain",
     "drips",
@@ -2546,7 +2549,8 @@
         });
     }
     const covered = (kind) => {
-      const a = amb[AMB_COVERS[kind]];
+      const slot = AMB_COVERS[kind];
+      const a = slot === "wind" && amb.windTrees?.target ? amb.windTrees : amb[slot];
       return !!(a && a.state === "ready" && a.out && a.target > 0.01);
     };
     function ambSource(a, at) {
@@ -2579,6 +2583,12 @@
       a.out = a.pan = null;
       a.srcs.clear();
     }
+    const windBed = slot => slot === "wind" || slot === "windTrees";
+    function priority(t, slot) {
+      // Keep a passing gust audible even on a crowded shore. Never boost its actual gain here.
+      if (windBed(slot)) return t[slot] + 0.45;
+      return t[slot] * (slot === "fire" || slot === "windDoor" ? 3 : 1);
+    }
     function ambTargets(now) {
       const t = {},
         st = state;
@@ -2607,12 +2617,8 @@
       if (sea && !night && out) t.gulls = 0.3 * (1 - rain * 0.5);
       if (sea) t.surf = out ? 0.55 : 0.2;
       else if (k) t.surf = 0.14 + k * 0.12;
-      if (out)
-        t.wind =
-          0.12 +
-          rain * 0.3 +
-          (st.zone === "churchyard" || st.zone === "landing" ? 0.12 : 0);
-      if (room && (k || rain > 0.3)) t.windDoor = 0.25 + k * 0.35 + rain * 0.15;
+      const cave = st.zone === "cave" || st.cave;
+      if (!cave && room && (k || rain > 0.3)) t.windDoor = 0.25 + k * 0.35 + rain * 0.15;
       if (rain > 0.1) t.rain = rain * (out ? 0.75 : 0.45);
       if (st.zone === "well" || st.zone === "cave" || st.cave) t.drips = 0.3;
       if (now - fireAt < 4) t.fire = clamp(fireLvl, 0, 1) * 0.6;
@@ -2621,7 +2627,6 @@
       const q = out ? clamp(st.strand || 0, 0, 1) : 0;
       if (q > 0.02) {
         t.surf = 0.10 + 0.70 * q * q + 0.35 * q;
-        t.wind = (t.wind || 0) + 0.12 * q;
         if (t.gulls) t.gulls = 0.04 + 0.05 * q;
         for (const s of ["insectsDay", "insectsNight", "birdsDawn", "leaves"])
           if (t[s]) t[s] *= 1 - 0.8 * q;
@@ -2629,14 +2634,21 @@
       }
       if (!sea && out && (st.water || 0) > .15) t.stream = Math.min(.4, st.water * .4);
       site110Targets(t, st, out, night);
+      // One outdoor bed, including through the house's existing door filter.
+      // Typical trades are ~0.5 on the island and 1–2 m/s in the cloth field.
+      if (out && !cave) {
+        const weather = clamp((st.windStrength ?? 0.4) - 0.15, 0, 1);
+        const gust = clamp((st.localSpeed || 0) / 4, 0, 1);
+        const exposed = Math.max(q, st.zone === "landing" || st.zone === "churchyard" ? 0.6 : 0);
+        const bed = st.forest && q < 0.5 ? "windTrees" : "wind";
+        const siteWind = t.wind || 0;
+        delete t.wind;
+        t[bed] = Math.max(siteWind, (0.06 + 0.59 * weather + 0.32 * gust) * (1 + 0.2 * exposed));
+      } else delete t.wind;
       const hush = 1 - clamp(st.hush || 0, 0, 1) * 0.45;
       for (const s in t) t[s] *= hush;
       const keep = Object.keys(t)
-        .sort(
-          (x, y) =>
-            t[y] * (y === "fire" || y === "windDoor" ? 3 : 1) -
-            t[x] * (x === "fire" || x === "windDoor" ? 3 : 1),
-        )
+        .sort((x, y) => priority(t, y) - priority(t, x))
         .slice(0, AMB_MAX);
       for (const s in t) if (!keep.includes(s)) delete t[s];
       return t;
@@ -2668,7 +2680,7 @@
         if (want > 0.01 && !a.out) {
           a.out = ctx.createGain();
           a.out.gain.value = 0;
-          a.pan = slot === "surf" && ctx.createStereoPanner ? ctx.createStereoPanner() : null; // the sea is on one side of you
+          a.pan = (slot === "surf" || windBed(slot)) && ctx.createStereoPanner ? ctx.createStereoPanner() : null;
           if (a.pan) {
             a.out.connect(a.pan);
             a.pan.connect(outs.nature.f);
@@ -2677,12 +2689,11 @@
         }
         if (a.out) {
           if (a.pan)
-            a.pan.pan.setTargetAtTime(clamp(state.strandPan || 0, -0.8, 0.8), now, 0.35);
-          a.out.gain.setTargetAtTime(
-            want * AMB_LEVEL * (AMB_TRIM[slot] || 1),
-            now,
-            want > a.out.gain.value ? 1.4 : 1,
-          );
+            a.pan.pan.setTargetAtTime(clamp((slot === "surf" ? state.strandPan : state.windPan) || 0, -0.8, 0.8), now, 0.35);
+          const gain = want * AMB_LEVEL * (AMB_TRIM[slot] || 1);
+          const fade = windBed(slot) ? (gain > a.out.gain.value ? 0.18 : 0.48)
+            : (want > a.out.gain.value ? 1.4 : 1);
+          a.out.gain.setTargetAtTime(gain, now, fade);
           if (want > 0.01 && now > a.nextAt - 1)
             ambSource(a, Math.max(now + 0.02, a.nextAt));
           if (want <= 0.01 && now - a.idle > 6) ambStop(a, now);

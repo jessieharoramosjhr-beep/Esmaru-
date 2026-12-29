@@ -30,6 +30,32 @@ const server = http.createServer((req, res) => {
     await page.addInitScript(() => { try { const settings=JSON.parse(localStorage.getItem('hh_settings') || '{}'); settings.menuWorld94=false; localStorage.setItem('hh_settings',JSON.stringify(settings)); } catch (_) {} });
     page.on('pageerror', e => errors.push(e.message));
     await page.goto(base + '/audio-test');
+    // Render only wind through the real outdoor bus, after the initial loop fade.
+    const wind = await page.evaluate(async () => {
+      window.HH_AMB_FILES = ['wind','windTrees'];
+      async function render(windStrength,localSpeed,forest=false,outGain=1) {
+        const ctx = new OfflineAudioContext(2, 32000*3, 32000);
+        const engine = HearthSoundscape.create(ctx,ctx.destination);
+        const slot = forest ? 'windTrees' : 'wind';
+        engine.update({enabled:true,nature:true,bed:false,inside:false,worldGain:1,windPan:.35,
+          windStrength,localSpeed,forest,outGain,daylight:1,hour:12,rain:0});
+        for(let i=0;i<100&&engine.status.amb[slot]?.state==='loading';i++)
+          await new Promise(r=>setTimeout(r,20));
+        engine.update({});
+        if(!engine.status.amb[slot]?.playing) throw Error('No playback for '+slot);
+        const b = await ctx.startRendering();
+        const rms = channel => Math.sqrt(b.getChannelData(channel).subarray(64000)
+          .reduce((sum,v)=>sum+v*v,0)/32000);
+        engine.dispose();
+        return [rms(0),rms(1)];
+      }
+      return {calm:await render(.18,0), gust:await render(.8,3),
+        trees:await render(.8,3,true), shut:await render(.8,3,false,.11)};
+    });
+    assert(wind.gust[1]>wind.calm[1]*4 && wind.gust[1]>wind.gust[0] && wind.trees[1]>.0001);
+    assert(wind.shut[1]<wind.gust[1]*.2 && wind.shut[1]>0);
+    console.log('PASS dry gust, pan, canopy, closed door RMS',wind);
+    await page.reload(); // Clear the wind-only bank before testing the full mix.
     const decoded = await page.evaluate(async () => {
       const ctx = new AudioContext(), bank = HearthSfxBank.shared(ctx); await ctx.resume();
       const bad = [];

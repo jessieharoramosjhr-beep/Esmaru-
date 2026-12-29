@@ -33,7 +33,7 @@ Later: "Make sure that the terrain is pushing back ... if it's a mountainous isl
 - [S] Free falls: half of those who fall 12 to 15 m die, nearly all from 18 m ([review](https://link.springer.com/10.1007/s00068-017-0799-1), *summary*).
 - [S] Women in their twenties walk 1.1 to 1.6 m/s, 1.34 on average in the big tables ([table](https://pmc.ncbi.nlm.nih.gov/articles/PMC7340824/table/t1), [Toronto](https://www.physicaltherapy.utoronto.ca/sites/default/files/assets/files/11walking-speed-age-and-sex-specific-normative-values-final.pdf), *summaries*).
 
-## How it plays (1.14.45)
+## How it plays (1.14.46)
 - **Walking and running:** the stick only walks, .6 to 1.8 m/s. L3 once runs, once more walks. Crouched .45 to 1.15; L3 while she is down is a low run (3 m/s), still down. L3 with R3 is the Eagle Eye. Shift held on a keyboard; on the glass a second finger held runs, tapped crouches.
 - **Flat out:** 6.2 m/s fresh on firm, level ground (it was 8.8 on everything), 3.7 at a quarter of her breath, 2 when it is gone. She can hold 3.3, a little more in her rhythm (an even pace kept for some seconds).
 - **What the ground leaves of it:** loose ash 5.1, up 1 in 5 3.9, up a steep bank of ash 2.7, the same out of breath 1.6. Walking is slowed less.
