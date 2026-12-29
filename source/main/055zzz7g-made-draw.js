@@ -272,7 +272,7 @@ const MADEDRAW16 = (() => {
     p.grow = [V, `${H}uniform sampler2D uF0,uF1,uF2;uniform vec4 uBox;uniform vec3 uC0,uC1,uC2,uHas;uniform float uRough;${LIN}
  void lay(inout vec3 c,inout float t,vec3 k,float a){a=1.-pow(1.-clamp(a,0.,.995),.4545);c=c*(1.-a)+k*a;t*=1.-a;}
  void main(){vec3 c=vec3(0.);float t=1.;vec2 q=(v-uBox.xy)/(uBox.zw-uBox.xy);vec2 b=q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.?texture2D(uF0,q).rg*uHas.x:vec2(0.);if(uRough<.5)t*=pow(exp(-1.17*b.y),.4545);
- lay(c,t,uRough>.5?vec3(.60):toS(uC0),b.x*.94);lay(c,t,uRough>.5?vec3(.62):toS(uC1),texture2D(uF1,v).r*uHas.y*.93);lay(c,t,uRough>.5?vec3(.62):toS(uC2),texture2D(uF2,v).r*uHas.z*.985);gl_FragColor=vec4(c,1.-t);}`];
+ lay(c,t,uRough>.5?vec3(.60):toS(uC0),b.x*.94);lay(c,t,uRough>.5?vec3(.95):toS(uC1),texture2D(uF1,v).r*uHas.y*.93);lay(c,t,uRough>.5?vec3(.62):toS(uC2),texture2D(uF2,v).r*uHas.z*.985);gl_FragColor=vec4(c,1.-t);}`];
     p.copy = [V, H + 'uniform sampler2D uA;void main(){gl_FragColor=vec4(texture2D(uA,v).rgb,1.);}'];
     p.slide = ['precision highp float;attribute vec2 aQ,aC;varying vec2 c;void main(){c=aC;gl_Position=vec4(aQ*2.-1.,0.,1.);}', 'precision highp float;varying vec2 c;uniform sampler2D uA;void main(){gl_FragColor=vec4(texture2D(uA,c).rgb,1.);}'];
     /* what is known a point, spread out on the picture */
@@ -504,7 +504,7 @@ const MADEDRAW16 = (() => {
     for (const f of ['near', 'far']) if (s[f]) { const q = s[f], raw = s.b.slice(q.at, q.at + q.n * STR), D = new Uint16Array(raw.buffer), P = pos[f]; for (let i = 0; i < q.n; i++) for (let c = 0; c < 3; c++) D[i * 12 + c] = (P[i * 3 + c] - lo[c]) / sz[c] * 65535 + .5; e[f] = { n: q.n, ni: q.m, runs: J[f + 'Runs'] || [0, q.m], vb: buffer(gl.ARRAY_BUFFER, raw), ib: buffer(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(s.b.buffer, q.at + q.n * STR, q.m * 2)) }; }
     nJ.box = [lo, hi]; nJ.origin = r.G.O[2]; nJ.origins = r.G.O.slice(0, 26); if (J.guides) { const g = nJ.guides = { ...J.guides, rest: J.guides.rest.slice() }; for (let i = 0; i < g.rest.length; i += 3) { const p = at([g.rest[i], g.rest[i + 1], g.rest[i + 2]]); if (B) trunkMove(B, p, 0); g.rest[i] = p[0]; g.rest[i + 1] = p[1]; g.rest[i + 2] = p[2]; } }
     if (J.coll) nJ.coll = J.coll.map(c => { const q = c.slice(), a = at([c[1], c[2], c[3]]); q[1] = a[0]; q[2] = a[1]; q[3] = a[2]; const b = at([c[4], c[5], c[6]]); q[4] = b[0]; q[5] = b[1]; q[6] = b[2]; return q; });
-    e.lo = lo; e.sz = sz; e.O = nJ.origin; e.col = hairCol(r, s); if (s.pic) e.pic = s.pic; e.shade = null; if (beard) e.col = { ...e.col }; clock(beard ? 'beard' : 'hair', t0); return e;
+    e.lo = lo; e.sz = sz; e.O = nJ.origin; e.col = hairCol(r, s); if (s.pic) e.pic = s.pic; e.shade = null; if (beard) e.col = { ...e.col, a: e.col.a.map(v => v * .35), b: e.col.b.map(v => v * .35) };      /* short stiff hairs stand every way: no sheen runs along them, and black ones on brown skin went grey with it */ clock(beard ? 'beard' : 'hair', t0); return e;
   }
 
   /* where a style begins on the skin, as an angle from the crown: in the middle and at the temples (50 degrees round). Worked out once a style, on the head it was grown on */

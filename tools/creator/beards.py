@@ -18,7 +18,7 @@ CHIN = dict(AREA, x=[0, .012, .022, .027, .0315, .036, .075], y=[1.4630, 1.4622,
 LIP = dict(AREA, x=[0, .012, .022, .029, .034, .037, .075], y=[1.4630, 1.4622, 1.4598, 1.4540, 1.4440, 1.3900, 1.3900], soft=(.0030, .0040), low=1.4360, long=.0095)
 BEARDS = [('stubble', 'a few days', dict(area=AREA, paint=(.0016, 17000, .55))), ('short', 'short', dict(area=AREA, paint=(.0052, 15000, .62), hairs=2600)), ('full', 'full', dict(under=1., full=1.)), ('long', 'long', dict(under=1., full=1.75)),
           ('chin', 'chin and lip', dict(area=CHIN, paint=(.0058, 7500, .62), hairs=1500)), ('lip', 'over the lip', dict(area=LIP, paint=(.0050, 3600, .60), hairs=900)),
-          ('uncut', 'never trimmed', dict(of='halen-reed', paint=(.0068, 9000, .60), hairs=1700))]      # Jessie, 29 Dec 2026, of Halen Reed: "Make sure to add his beard style [...] add that to the character customization as something that is interchangeable"
+          ('uncut', 'never trimmed', dict(of='halen-reed', paint=(.0068, 14000, .74), hairs=2700))]      # Jessie, 29 Dec 2026, of Halen Reed: "Make sure to add his beard style [...] add that to the character customization as something that is interchangeable"
 
 
 class Done(Exception): pass
