@@ -46,6 +46,13 @@ their bodies instead of interacting with the skin the way real fabric would."* W
 - **It is measured.** A garment is finished when its gap from the skin has been read out in standing, walking, leaning, kneeling and
   sitting, and looked at from 0.6 m. State on 24 Dec: the clothes that are live do not meet this; the new ones are being fitted to it.
 
+**Never through [J]** (29 Dec 2026): *"they either have to like fit, be baggy, or be tight, but never going through"*, and *"the clothing should fit anyone"*. No skin and no older garment may show
+through another, on any body, in any pose. How it is held to that: "Clothes that nothing comes through", below. For the sewn clothes of named people it is still open (work sheet 89).
+
+**No undershirts [J]** (29 Dec 2026): *"All the undershirts that the women are wearing, take those off. Like that, they should not be wearing those. Like, they, why are they covering up? Like, that's
+something that was brought over by the colonists."* So a grown Keilan woman with a shawl wears the shawl alone; the others wear a narrow hide band across the chest. Shoulders, back and waist are bare.
+The rule of 24 Dec still holds: the chest stays covered in every pose, and under-18s keep the whole shift. Whoever adds a woman gives her a shawl or a band, never a shirt beneath something.
+
 **The look [J]:** realism. No ink outlines, no pen hatching, no flat colour. Earthy: goatskin tans and browns, white skins, soot
 black, plant dyes. Nothing bright except red ochre and feathers. No wool, linen, cotton or metal on the Keilan.
 
@@ -193,6 +200,8 @@ Roles and kin from the cast list (`CAST_JSON112`). "The sheet" is what the pictu
 (`ISW117.looks` in `032`) differed when both were compared on 24 Dec 2026. The last row's names are cut off in the picture: Kellan,
 Asha and Bram are the three left over, and their clothes match.
 
+**Since 29 Dec 2026 no grown Keilan woman wears a shirt, shift or dress under a shawl or cape (Jessie, "No undershirts" above).** Where the sheet shows one (Asha, Mira, Amara, Willa), Jessie's newer word wins.
+
 The table records what the sheet shows. It is not a shopping list: Jessie's two rules above come first, so skirts are shorter than
 on the sheet, and nobody is given a new tattoo, guard or pattern just because the picture has one.
 
@@ -252,6 +261,32 @@ wears what. What changed is how it is made.
 - **Still to do:** short fleece capes bunch at a raised arm; the ends of a sash and a pouch sit a little stiffly; a thin wavy line where sash and skirt meet; sitting, strong wind, blood
   and wet hide on the tops have not been looked at close; the cost on a real phone is not measured. The villagers get the same cloth but have not been looked at one by one. Lisuna's
   own outfit and the other Castilians come next (Gil and Mateo are done, see below).
+
+## Clothes that nothing comes through (29 Dec 2026)
+
+Jessie saw brown patches at the chest, shoulders and waist of the people in Ralena's memory of the raid, and asked for clothes that fit, are baggy or are tight, "but never going through". The patches in
+those pictures were two things: the old fitted clothes drawn over the new bodies while the new clothes were still being made, and real faults that the poses brought out. What was wrong, and what holds now:
+
+| What came through | Why | Now |
+|---|---|---|
+| Old jagged clothes over a new body, for the first moments | A new model and the clothes cut for it arrived at different times | They appear together; until both are ready the whole old person is drawn, with their own clothes (`dressed`, `055zzz7d`) |
+| Elbows, upper arms and knees through capes, shawls and skirts | Hanging cloth was kept off the OLD body's arms and legs, also for people with a model of their own | It is kept off the limbs of the body they have, measured from its own points (`limbs`, `roomy`, `055zzz7c`) |
+| A running or kneeling leg standing outside the skirt | Cloth was pushed off a leg to the nearest side; a fast thigh was half through by the next step, and the skirt was pushed out behind it. And each point was then drawn back to a place between hip, thigh and shin, which lies inside a bent leg | A skirt goes all the way round, so its front belongs in front of the legs, its back behind, its sides outside: `outward`, `legsIn`, `clear` in `055zzz7c` |
+| An elbow swung back through a short cape | The same: pushed to the nearest side | A cape hangs outside the upper arm it covers, on that arm's own side (`ARMS16`). An arm that has come out in front of the cape stays out |
+| The side of the chest under a shawl worn alone, with the arm up | The sheet a top is cut from is open in a small triangle at each armpit | The close piece under the shawl has a gusset there and comes up to the arm (`gusset`, `coat`, `055zzz7d`) |
+| A strip of back or belly over the sash, and skin at the edge of a strap, when somebody leans | Cloth and skin bend a little differently, up to a few centimetres | Skin that clothes lie on counts as a little deeper than it is when the picture decides which is in front (`uSink16`, `055zzz7d`). Hands, forearms and shins do not, so a hand on a skirt stays in front |
+| A brown band across Ralena's sister's chest and back | The wrap painted on her body's picture was brown, and only a pale one was turned into skin | Hers and young Ralena's are too (`BROWN`, `055zzz7d`) |
+
+**Who wears what under this rule.** The shawl alone, with a close piece of the shawl's own weave beneath it so that nothing shows when an arm goes up: SHAWLS, Ralena's sister, and every made-up woman with a
+shawl. A narrow band: BANDS and every made-up woman without one. **Left as they were:** Lina's dress and Aulinai's dress (their own garments in Jessie's pictures, with nothing over them), Lisuna, women of
+mixed or mainland dress, and everybody under 18. `?shirts=1` shows the shifts again for comparing.
+
+**Avela, Ralena's sister and her husband** now wear the same clothes in every game: his pale strap and dark rush skirt, her woven shawl, her husband's brown strap. What somebody without a name in the cast
+wears is drawn from their number, and theirs was new each time (`NUMBER`, `055zzzl`).
+
+**The check:** `tests/clothes-through.cjs` measures distances from the eye, once with skin and cloth and once with cloth alone, and counts every point where skin stands less than 5 cm in front of cloth. Eight
+people, walking, running, kneeling and with the hands up, among them a very heavy and a very thin woman and a heavy man. It counts wrists before a skirt and the straps of sandals too, so its limits are not nought: look at
+`qa/clothes-through/` as well. **Not looked at yet:** climbing, swimming, riding, being carried, and sleeping.
 
 ## Gil's clothes, cut and sewn (25 Dec, WEAR16)
 

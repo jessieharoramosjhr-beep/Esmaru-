@@ -509,7 +509,10 @@ HH.ralenaMemory=(()=>{
       hhOriginalRole:'walker',hhOriginalAge:age,mix118:0,out:originalWearPlainOutfits()});
     const younger=32;
     const ralena=make('Ralena',islandWear({...town.dna,hair:{...town.dna.hair,col:0},uid:991700},younger),younger);
-    const kin=(id,sex)=>castDNA112('memory.'+id,sex,{skinRGB:town.dna.skinRGB});
+    // Always the same three people in the same clothes: what somebody generic wears is drawn from their number (032 isw117Generic), and a new number every time dressed them anew in
+    // every game. These are the numbers of the pictures Jessie has seen (tests/raid-look.cjs, 29 Dec 2026): his pale strap and dark rush skirt, her woven shawl, her husband's brown strap.
+    const NUMBER={father:92027,sister:92025,brother:92028};
+    const kin=(id,sex)=>castDNA112('memory.'+id,sex,{skinRGB:town.dna.skinRGB,uid:NUMBER[id]});
     const father=make('Husband',kin('father','m'),27),raider=make('Raider',castDNA112('memory.raider','m'),34);
     const sister=make('Sister',kin('sister','f'),25),brother=make('Brother in law',kin('brother','m'),28);
     for(const p of [father,sister,brother])islandWear(p.dna,p.age);
