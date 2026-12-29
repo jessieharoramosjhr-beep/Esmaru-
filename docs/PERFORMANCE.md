@@ -288,7 +288,14 @@ points at most .32 are visibly another colour, and the brightness is the same to
 **[M]** Work sheet 75. The birthday supper from the first bite over Ralena's memory of the raid to the run after Aulinai (372 seconds) and Homeward (70 seconds, walking and turning), as an iPhone 13 and as a Chromebook, with
 `tools/perf/play.cjs`, alone on this computer. Before is 1.14.54. Thousandths of a second a picture, from the moment the dark has lifted; a phone needs more, by its own measure, but the same things.
 
-@@TABLE@@
+| Played | Pictures | Half under | 9 of 10 under | 99 of 100 under | Longest | Over 40 |
+|---|---|---|---|---|---|---|
+| The supper, iPhone | 10448 → 10399 | 15.5 → **7.9** | 29.1 → **10.6** | 44.5 → **16.1** | 108 → **73** | 213 → **4** |
+| The supper, Chromebook | 10720 → 10503 | 14.1 → **8.1** | 26.5 → **11.1** | 41.5 → **16.6** | 105 → **79** | 139 → **4** |
+| Homeward, iPhone | 1787 → 1847 | 7.7 → **5.9** | 18.0 → **15.5** | 29.7 → **26.7** | 68 → **38** | 5 → **0** |
+| Homeward, Chromebook | 1885 → 1877 | 7.6 → **4.7** | 15.9 → **13.4** | 28.5 → **25.4** | 59 → **45** | 4 → **2** |
+
+Homeward as a Chromebook was timed before the shader book was put right, so its longest picture still has two shaders in it. Nobody has timed any of this on a real phone or Chromebook.
 
 What it was, the dearest first:
 - **Lisuna's old body, made and thrown away again without a rest** (`055zzzzzzzk`, `own`). She has a whole body of her own, so the old one is never in the list of bodies, and whoever looked for it there made it again: 53 times in 50 seconds.
@@ -302,7 +309,8 @@ What it was, the dearest first:
 - The boat of the memory asked every tree of the island 2,000 times where it may land (21 ms); it asks the ones near it.
 - **Six shaders of hair stood in the book with their old words** since 1.14.42 (the light of dusk on hair), and one of the walk was missing: every device built six for nothing and the right ones in the middle of play, 44 to 53 ms on the way
   home. `tools/perf/shader-book.cjs --renew` carries a change over to all variants.
-- **Left:** the save itself at the end of the meal (about 50 ms, at a cut), and a face or a piece of cloth that takes up to 40 ms as one step of a body.
+- **Left, the four pictures over 40 ms in the whole supper:** the save at the end of the meal (73 to 79 ms, at a cut), the first picture of the memory (69 ms, at a cut as well), one step of a body that is a single loop (53 ms) and the first picture of the run
+  (41 to 45 ms).
 
 `tests/made-once.cjs` plays it and asks who was made, and whether twice.
 
