@@ -158,7 +158,7 @@ HH.walkHome16 = (() => {
   W.stage = STAGE => {
     const now = performance.now(), dt = W.hold != null ? 0 : cl((now - W.last) / 1000, 0, .1); W.last = now; let q = SHOTS[W.shot]; if (!q) { q = SHOTS[SHOTS.length - 1]; W.shot = SHOTS.length - 1; }
     try {
-      const step = W.foot; W.foot = false; seek(); try { sea(dt); } catch (_) { AIR.v = 0; }   /* a sound that fails never stops the picture */ const pushing = q.for - W.t < 1.6 && q.stop && need(); W.wait += ((pushing ? 1 : 0) - W.wait) * (1 - exp(-dt * 2.2)); if (pushing) W.waited += dt;
+      const step = W.foot; W.foot = false; seek(); W.noMusic(dt); try { sea(dt); } catch (_) { AIR.v = 0; }   /* a sound that fails never stops the picture */ const pushing = q.for - W.t < 1.6 && q.stop && need(); W.wait += ((pushing ? 1 : 0) - W.wait) * (1 - exp(-dt * 2.2)); if (pushing) W.waited += dt;
       W.t += dt * (pushing ? 0 : 1); if (W.t >= q.for && W.shot < SHOTS.length - 1) { next(); q = SHOTS[W.shot]; } else if (W.t >= q.for && !W.done && !need() && (step || W.t > q.for + .7)) {   /* on her next step: the foot comes down, and she is the player's */ W.done = true; W.cuts.push(['home', Math.round(now - W.began)]); if (!W.stay) snap = 1; }
       const u = cl(W.t / q.for, 0, 1), m0 = W.shot ? SHOTS[W.shot - 1].mood : 1; T.LOOK.mood = m0 + (q.mood - m0) * u; let fov = q.fov;
       if (q.pose) {
@@ -222,6 +222,8 @@ HH.walkHome16 = (() => {
   /* The surf at her rock, going away behind her, and every step she takes, where the foot comes down (the stride tells: API.down). No music and no words: until her own act there is only the shore. */
   const AIR = { p: null, v: 0 }, FOOT = { x: 0, y: 0, z: 0 }, HEAR = { level: .4, cooldown: 0 };
   const heard = () => typeof AC !== 'undefined' && !!AC && AC.state === 'running' && S.volume > 0;
+  /* No music from the press on "The Story" until Asha hums: only the sea, the wind and her feet. The island's own score keeps out of it (it had played on under all of it, 29 Dec). Past the doors 055zzzzzzzq asks for the same */
+  let quietT = 0; W.noMusic = dt => { if ((quietT -= dt) > 0) return; quietT = 1; try { window.HearthSoundtrack?.hush(2.6); } catch (_) {} };
   function sea(dt) {
     if (typeof MUSICPOOL16 === 'undefined' || !heard()) return; if (!AIR.p) AIR.p = MUSICPOOL16.take('audio/amb/surf-shingle.mp3', true); const p = AIR.p; if (p.a.paused) MUSICPOOL16.play(p);
     const want = document.hidden || S.soundscape === false ? 0 : .5 / (1 + (max(0, W.s) / 15) ** 1.5); AIR.v += (want - AIR.v) * (1 - exp(-dt * 1.1)); if (p.g) p.g.gain.value = AIR.v; else p.a.volume = cl(AIR.v * S.volume, 0, 1);

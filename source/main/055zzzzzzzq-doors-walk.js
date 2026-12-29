@@ -164,7 +164,7 @@ HH.doorsWalk16 = (() => {
     HH.reach16.hand(d, 1, x, y, z, sm(0, 1, HAND.k), HAND.o); if (HAND.f > .01 || HAND.k > .02) HH.reach16.fingers(d, 1, 'limp', HAND.shape, cl(HAND.f, 0, 1));
   }
   function knock(soft) { HAND.hit = 0; HAND.soft = soft ? .5 : 1; K.ask = true; }
-  const K = { n: 0, ask: false, last: -9, t: [0, 0, 0] };
+  const K = { n: 0, ask: false, last: -9, t: [0, 0, 0], early: 0, press: [0, 0] };
   function hits() {   /* the sound, on the picture in which her knuckles touch the wood */
     if (!K.ask || HAND.hit < TOUCH) return; K.ask = false; K.t[K.n++] = R.t - (HAND.hit - TOUCH); K.last = R.t; R.knocks.push(+K.t[K.n - 1].toFixed(3)); const q = { x: HAND.x, y: HAND.y, z: HAND.z }; try { HAND.soft < 1 && typeof fxO === 'function' ? island.mix.hit({ x: q.x, y: q.y, z: q.z + 6 }) : island.mix.hit(q); } catch (_) {} if (PAD.on && S.haptics !== false) try { rumble(.28 * HAND.soft, .5 * HAND.soft, 45); } catch (_) {} else if (navigator.vibrate && S.haptics !== false) try { navigator.vibrate(12); } catch (_) {}
   }
@@ -173,7 +173,7 @@ HH.doorsWalk16 = (() => {
   /* loops from the game's own beds, through elements an iPhone has already let play. Their levels are set ten times a second */
   const AIR = [['surf-shingle', .085], ['wind-trees', .10], ['goats', .075]].map(([n, v]) => ({ n, v, p: null, k: 0, to: 1 })); let airT = 0, hold = 1;
   function air(dt) {
-    airT += dt; if (airT < .1) return; const e = airT; airT = 0; if (typeof MUSICPOOL16 === 'undefined' || !running()) return;
+    airT += dt; if (airT < .1) return; const e = airT; airT = 0; if (R.live && HH.walkHome16) HH.walkHome16.noMusic(e); if (typeof MUSICPOOL16 === 'undefined' || !running()) return;
     for (const a of AIR) { if (!a.p) { if (!R.live || !a.to) continue; a.p = MUSICPOOL16.take('audio/amb/' + a.n + '.mp3', true); } if (a.p.a.paused) MUSICPOOL16.play(a.p); const want = S.soundscape === false ? 0 : a.to * a.v * hold * (R.view === 'slit' ? .35 : 1) * (black.want ? 0 : 1); a.k += (want - a.k) * (1 - exp(-e * (want < a.k ? 3.4 : 1.1))); if (a.p.g) a.p.g.gain.value = a.k; else a.p.a.volume = cl(a.k * S.volume, 0, 1); }
   }
   function airOff() { for (const a of AIR) { const p = a.p; a.p = null; a.k = 0; a.to = 1; if (!p) continue; try { if (p.g) p.g.gain.setTargetAtTime(0, AC.currentTime, .25); else p.a.volume = 0; } catch (_) {} setTimeout(() => MUSICPOOL16.give(p), 1600); } }
@@ -261,11 +261,12 @@ HH.doorsWalk16 = (() => {
   }
   /* she isn't asked: her feet go up to it. The player may walk her away again, and then she turns round */
   const LEFT = { v: false };
-  function* come() { K.early = 0; still(false); lookAt(H.cx, H.cz + 4.4, -.04); const p = []; if (P.z > H.cz + 6.6 || abs(P.x - H.cx) > .5) p.push(H.cx - .02, H.cz + 7.1); p.push(T.x, T.z); for (const it = go(p, 1.25, .10); !it.next().done;) { if (R.view !== 'door' && P.z < H.cz + 5.5 && abs(P.x - H.cx) < .6) view('door'); if (IN.knock && R.view === 'door') K.early = 1; yield; }   /* the last steps are seen from beside the door: behind her there is no room for a lens between the stones, and it went into her eyes for two seconds */ still(true); lookOff(.4); for (let t = 0; t < .7; t += DT) { if (IN.knock) K.early = 1; turn(0, DT, 2.4); const f = min(1, DT * 7); P.x += (T.x - P.x) * f; P.z += (T.z - P.z) * f; yield; } }   /* the last hand's breadth, so that her knuckles can reach */
+  const early = () => { if (K.early < 2) K.press[K.early++] = R.t; };   /* pressed while she comes up the last steps: it counts, and so does the time between two of them */
+  function* come() { K.early = 0; still(false); lookAt(H.cx, H.cz + 4.4, -.04); const p = []; if (P.z > H.cz + 6.6 || abs(P.x - H.cx) > .5) p.push(H.cx - .02, H.cz + 7.1); p.push(T.x, T.z); for (const it = go(p, 1.25, .10); !it.next().done;) { if (R.view !== 'door' && P.z < H.cz + 5.5 && abs(P.x - H.cx) < .6) view('door'); if (IN.knock && R.view === 'door') early(); yield; }   /* the last steps are seen from beside the door: behind her there is no room for a lens between the stones, and it went into her eyes for two seconds */ still(true); lookOff(.4); for (let t = 0; t < .7; t += DT) { if (IN.knock) early(); turn(0, DT, 2.4); const f = min(1, DT * 7); P.x += (T.x - P.x) * f; P.z += (T.z - P.z) * f; yield; } }   /* the last hand's breadth, so that her knuckles can reach */
   const leaves = () => IN.off > .32;
   function* knocks() {   /* true: she has knocked twice */
-    K.n = 0; K.ask = false; HAND.mode = 'knock'; HAND.x = H.cx + D.DENTS.x; HAND.y = H.y + 1.01 + D.DENTS.y[2]; HAND.z = H.cz + 4.36 + .022; HAND.hit = 9; HAND.to = 1; HAND.fTo = 1; HAND.shape = 'fist'; view('door'); prompt(true); IN.off = 0; let queued = K.early | 0; K.early = 0;   /* pressed while she came up the last steps: it counts */
-    for (;;) { turn(0, DT); if (IN.knock) queued++; if (queued && !K.ask && K.n + 0 < 2 && HAND.hit > .2 && HAND.k > .8) { queued--; knock(false); } if (K.n === 1 && !K.ask && R.t - K.last > 4) knock(true); if (K.n === 2) break; if (leaves()) { if (K.n === 1 && !K.ask) knock(true); else if (!K.n && !K.ask) { prompt(false); HAND.to = 0; HAND.fTo = 0; return false; } } yield; }
+    K.n = 0; K.ask = false; HAND.mode = 'knock'; HAND.x = H.cx + D.DENTS.x; HAND.y = H.y + 1.01 + D.DENTS.y[2]; HAND.z = H.cz + 4.36 + .022; HAND.hit = 9; HAND.to = 1; HAND.fTo = 1; HAND.shape = 'fist'; view('door'); prompt(true); IN.off = 0; let queued = K.early, pressed = K.early; K.early = 0;
+    for (;;) { turn(0, DT); if (IN.knock) { queued++; if (pressed < 2) K.press[pressed++] = R.t; } if (queued && !K.ask && K.n + 0 < 2 && HAND.hit > .2 && HAND.k > .8 && (!K.n || R.t - K.t[0] > K.press[1] - K.press[0] - TOUCH)) { queued--; knock(false); } if (K.n === 1 && !K.ask && R.t - K.last > 4) knock(true); if (K.n === 2) break; if (leaves()) { if (K.n === 1 && !K.ask) knock(true); else if (!K.n && !K.ask) { prompt(false); HAND.to = 0; HAND.fTo = 0; return false; } } yield; }
     mem.gap = +cl(K.t[1] - K.t[0], .16, 4).toFixed(2); prompt(false); return true;
   }
   /* at her door every line can be walked away from; a third knock is answered once, between two lines */

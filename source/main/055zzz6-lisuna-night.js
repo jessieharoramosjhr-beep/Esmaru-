@@ -444,7 +444,8 @@ HH.firstNight=(()=>{
       else if(k)select(focus+k);
     }
     function frame(g,buttons,prev,inputOnly=false){
-      const music=S.music&&!direction&&!birthday?.quiet&&!HH.sistersWood?.quiet?S.volume*(island.mix.quiet?.075:chase?.30:.16):0;
+      // On the way past the four doors there is no music at all: the first notes of the game are Asha's own humming (055zzzzzzzq).
+      const music=S.music&&!direction&&!birthday?.quiet&&!HH.sistersWood?.quiet&&!HH.doorsWalk16?.live?S.volume*(island.mix.quiet?.075:chase?.30:.16):0;
       if(typeof SCORE16==='undefined'||!SCORE16.mix(score,music))score.volume+= (music-score.volume)*Math.min(1,(performance.now()-musicAt)/220);
       musicAt=performance.now();
       // The press that ends an acted scene must not also take the choice that comes up after it; nor the next one, still meant for the line before.

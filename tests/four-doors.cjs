@@ -24,10 +24,10 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
 
 /* the player. o: which way. Returns true when the supper has been going for four seconds */
 const hand = `(()=>{const o=window.__way,D=HH.doorsWalk16,W=HH.walkHome16,Q=window.__seen={black:0,words:[],jump:0,cut:null,lines:[],film:0,stood:0,held:0,shots:[]},K={kt:-9,k:0,stay:0,sy:0};let was=null,film=null,wasFilm=false,met=0;
-  const dialog=()=>document.getElementById('secondKnock'),seen=()=>{const d=dialog(),w=[];if(d&&W.live!==true)for(const e of d.querySelectorAll('*'))if(!e.children.length&&e.textContent.trim()&&e.getClientRects().length&&+getComputedStyle(e).opacity>.05&&getComputedStyle(e).visibility!=='hidden'&&!e.closest('[hidden]'))w.push(e.textContent.trim().slice(0,60));return w};
+  const dialog=()=>document.getElementById('secondKnock'),clear=e=>{let o=1;for(;e&&e.nodeType===1;e=e.parentElement)o*=+getComputedStyle(e).opacity;return o},seen=()=>{const d=dialog(),w=[];if(d&&W.live!==true)for(const e of d.querySelectorAll('*'))if(!e.children.length&&e.textContent.trim()&&e.getClientRects().length&&clear(e)>.05&&getComputedStyle(e).visibility!=='hidden'&&!e.closest('[hidden]'))w.push(e.textContent.trim().slice(0,60));return w};
   return (sec,dt)=>{S.shots16=o==='eyes'?'off':'on';if(o==='quiet')S.volume=0;if(!K.go){K.go=1;if(o==='slow')W.held=1}
     if(!K.menu&&sec>1.5){K.menu=1;if(o==='touch')document.getElementById('newCampaign70').click();else __padDown(0,true)}else if(K.menu===1&&sec>1.7){K.menu=2;__padDown(0,false);K.at=sec}
-    if(W.live){wasFilm=true;Q.film+=dt;Q.shot=W.shot;const last=Q.shots[Q.shots.length-1];if(!last||last[0]!==W.shot)Q.shots.push([W.shot,+sec.toFixed(2)]);if(W.v<.02&&W.shot>1)Q.stood+=dt;if(W.held&&Q.film>40){W.held=0;Q.freed=sec}film={s:W.s,v:W.v}}
+    if(W.live){wasFilm=true;Q.film+=dt;Q.shot=W.shot;const last=Q.shots[Q.shots.length-1];if(!last||last[0]!==W.shot)Q.shots.push([W.shot,+sec.toFixed(2)]);if(W.v<.02&&W.shot>2)Q.stood+=dt;if(W.held&&Q.film>40){W.held=0;Q.freed=sec}film={s:W.s,v:W.v}}
     const t=D.live?D.trace():null;let y=0,x=0,X=false,Y=false;
     if(t){if(!met){met=1;Q.cut={sec:+sec.toFixed(2),from:W.from&&{x:W.from.x,z:W.from.z,yaw:W.from.yaw},at:{x:P.x,z:P.z,yaw:P.yaw},v:+Math.hypot(P.vx,P.vz).toFixed(2)}}
       if(was&&t.state!=='TITLE'){const j=Math.hypot(P.x-was.x,P.z-was.z);if(j>Q.jump)Q.jump=j}was={x:P.x,z:P.z};if(t.state!=='TITLE'&&t.black>.02&&!(t.state==='HOME'&&t.said.includes(9)))Q.black+=dt;
