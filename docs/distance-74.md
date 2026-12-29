@@ -86,3 +86,7 @@ Running supper iPhone. Latest output: 390s {"at":[166.5,168.5],"who":24,"cast":3
 ### 2026-12-29 16:47 UTC · [starting revision 0ec06ad](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/0ec06ad)
 
 Running supper Chromebook. Latest output: 39s title. Passed: Homeward iPhone, supper iPhone. Inspect failures: supper view comparison, Homeward Chromebook. Resume from the current test using docs/distance-74.md, then run still-cloth.
+
+### 2026-12-29 16:59 UTC · taken over by Claude on `claude/tender-ramanujan-f7n1rm`
+
+Jessie asked for 74 and then two missions of 75. Codex's last push was 16:47. Its commits are merged here and its branch is left as it was. The build from source is byte for byte Codex's build. `by-size-policy.cjs` and `mission-mesh.cjs` PASS (plant partition 3.06 → .86 ms, blur 1.05 → .35 ms, both in node, alone). Read through the cloth offset: `st.last` is the hips at the last step, for people who stand and people who sit, and a second drawing of the same picture adds nothing. `by-size.cjs` is running.
