@@ -112,7 +112,9 @@ Every plant asked its age when the hour turned; five of the Pale bled in the sam
   far more than it can show. Ask how many metres one point of the picture covers (`HH.bySize16.point`, `055zzzzzzz8`; `?bysize=0`): it knows the lens and the sharpness too. **And measure each part alone:** hair, hands and lashes spared nearly all of it and
   nobody could tell; cloth spared the least and was the only one that showed.
 - **Cloth that is worked out in every second picture has to go along in the one between,** or a walker's skirt hangs a step behind the legs. And what was added is taken off again before the next step, or it becomes speed (`carryBetweenSteps`, `055zzz7c`).
-- **Every new shader goes in the book** (`tools/perf/shader-book.cjs`), or it is built in the middle of play.
+- **Every new shader goes in the book** (`tools/perf/shader-book.cjs`), or it is built in the middle of play. **And so does every changed one:** the light of dusk came into the shader of all hair with 1.14.42, and the book kept the old words.
+  So from then to 1.14.54 every device built six shaders nobody used, and the right ones while somebody's hair came into sight (44 to 53 ms on the way home). After any change to a shader's words play once (`play.cjs`), then
+  `--renew` with what it left (`*-used.json`), `--add` for what is really new, and `--check` until it says none.
 - **The quality setting is not the device.** An iPhone on Balanced loaded pictures of a computer's size, 182 MB that were never seen. Ask `iosGpu131` or `deviceMemory`.
 - **Something that moves by at most one step a picture is slower on a slow device.** Aulinai went to the next step of her path and threw away what was left of the picture's time; Lisuna's own walk is worked out in sixtieths and loses nothing. With 8 pictures a second Lisuna caught up with her (3.08 m, 1.14.40). Use up the whole time of the picture in a loop (`left` in `055zzzb`, 1.14.45), and play a chase once with few pictures a second.
 

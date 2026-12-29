@@ -1,0 +1,32 @@
+{
+ "label": "E S M A R U   /   29 DECEMBER 2026   •   THE SUPPER AND HOMEWARD, PLAYED THROUGH",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "The supper and Homeward, played through",
+   "sections": [
+    [
+     "What was done",
+     "The birthday supper with Ralena's whole memory of the raid, the run after Aulinai, and Homeward were played with the controller as an iPhone 13 and as a Chromebook. Every picture was timed, and the longest waits were mended. All of it on a test computer: nobody has timed it on a real phone yet. Two missions of 37 are done this way."
+    ],
+    [
+     "What was wrong",
+     "Lisuna's old body, which nobody can see, was made and thrown away every half second through the whole meal: two fifths of all the work. In the memory three people were made at the finest detail every three seconds and drawn plainer. The autosave drew a whole picture of its own. Aulinai was made in the picture she steps out of the trees in."
+    ],
+    [
+     "What it gives",
+     "@@GIVES@@"
+    ],
+    [
+     "What may not change",
+     "The picture. The same people, clothes, places and ways; only when and how often they are made is different. Nobody is made any more while the memory plays."
+    ],
+    [
+     "For anyone who builds a scene",
+     "Ask who is made while nothing happens: the answer has to be nobody. Whoever makes something for others checks that it arrived. After a large scene ask again for what the next one needs, for it has been thrown out by then. Whoever changes a shader's words renews the shader book. tests/made-once.cjs and docs/PERFORMANCE-MISTAKES.md have the rest."
+    ]
+   ]
+  }
+ }
+}

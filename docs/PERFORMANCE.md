@@ -284,6 +284,28 @@ points at most .32 are visibly another colour, and the brightness is the same to
   that can be seen and spare more. Hair at .0050 would have spared another 290,000, but brow curls and part of a plait were gone: not taken.
 - **A new limit is looked at, not only counted:** at the sharpest and the coarsest picture, faces and hair enlarged, on whole textures ([mistakes](PERFORMANCE-MISTAKES.md)).
 
+## The whole supper and Homeward, played through (1.14.56)
+**[M]** Work sheet 75. The birthday supper from the first bite over Ralena's memory of the raid to the run after Aulinai (372 seconds) and Homeward (70 seconds, walking and turning), as an iPhone 13 and as a Chromebook, with
+`tools/perf/play.cjs`, alone on this computer. Before is 1.14.54. Thousandths of a second a picture, from the moment the dark has lifted; a phone needs more, by its own measure, but the same things.
+
+@@TABLE@@
+
+What it was, the dearest first:
+- **Lisuna's old body, made and thrown away again without a rest** (`055zzzzzzzk`, `own`). She has a whole body of her own, so the old one is never in the list of bodies, and whoever looked for it there made it again: 53 times in 50 seconds.
+  Two fifths of everything the processor did at the table, and most of its long pictures, for the memory it left lying about had to be tidied as well. Whoever is still not in the list after their body was handed over is not asked for again.
+- **In a scene everybody was asked for at the finest detail** (`055zzzzzzx`), and drawn as large as they stand in the picture allows (`055zzzo`). So three of the Pale were made at 8 MB each, never drawn, let go after two and a half
+  seconds, and asked for again, all through the memory. Both ask the same function now (`HH.phoneFaces16.wanted`), and in the whole memory **nobody is made any more**.
+- **What the run after the supper needs is ready before it** (`ahead16`, `055zzzb`): where Aulinai stands and her way from there, two thousandths of a second a picture while the table still talks (46 ms at once before; the same places and
+  ways on eight islands, `tests/first-sight.cjs`), and her body, asked for again when the memory is over, for its ten people have thrown it out by then. A search for a way (`findPath`) can lie down and go on in the next picture (`pause`).
+- **The autosave no longer draws a picture of its own** (`shotLater`, `055d`). It copies the next one that is drawn anyway.
+- **Whoever skips the supper at once** waited for the whole search for the strand of the memory in one picture (200 ms); it is looked for in the first seconds now (67 ms).
+- The boat of the memory asked every tree of the island 2,000 times where it may land (21 ms); it asks the ones near it.
+- **Six shaders of hair stood in the book with their old words** since 1.14.42 (the light of dusk on hair), and one of the walk was missing: every device built six for nothing and the right ones in the middle of play, 44 to 53 ms on the way
+  home. `tools/perf/shader-book.cjs --renew` carries a change over to all variants.
+- **Left:** the save itself at the end of the meal (about 50 ms, at a cut), and a face or a piece of cloth that takes up to 40 ms as one step of a body.
+
+`tests/made-once.cjs` plays it and asks who was made, and whether twice.
+
 ## Rules for everything new
 1. **Never ask the chip** (`getParameter`, `isEnabled`, `getUniform`, `getError`, `readPixels`, `checkFramebufferStatus`)
    while playing. The layer answers the common ones; the others still stop the game.
@@ -408,6 +430,7 @@ Work sheet row 58. Branch `claude/kind-turing-ar6khu`; everything named under "T
 | `tests/by-size-walk.cjs` (`HIGH=234`) | Lisuna, a woman in rush and a man in a cloak walk from 2 to 12 metres away, each moment drawn both ways |
 | `tests/by-size-policy.cjs` | Which device has it, the limits, and cloth that goes with the hips between two steps |
 | `tests/plain-rules.cjs` | Seven states of the page look the same with the old rules and the new |
+| `tests/made-once.cjs` | The supper, the raid memory and the run after it as an iPhone: nobody's body is made twice, none for nothing, none in the memory, none in one go when Aulinai comes |
 | `tests/true-light.cjs` (`PART=reach`) | Close shadows keep their reach beside water; lights without numbers are left out |
 | `node tools/perf/tour.cjs` | Every mission: first picture, processor cost, draws, memory |
 
