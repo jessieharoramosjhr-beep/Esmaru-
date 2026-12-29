@@ -1,0 +1,49 @@
+{
+ "label": "E S M A R U   /   29 DECEMBER 2026   •   THE GROUND PUSHES BACK",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Walk, run, lose your footing",
+   "sections": [
+    [
+     "Jessie, 28 and 29 December 2026",
+     "“When you use the joystick, you should just be walking.” “You only have to press the left joystick once.” “It’s a mountainous island made from volcanic ash, she shouldn’t be able to run like the Flash.” “Press a random button within the timed limit or else you fall.” “Super bad falls can kill you.”"
+    ],
+    [
+     "Lisuna’s controls",
+     "The stick only walks. L3 once: she runs; once more: she walks. B crouches; L3 while crouched is a low run. L3 and R3 together: the Eagle Eye."
+    ],
+    [
+     "The ground",
+     "Ash, sand, lava, mud, wind and slopes slow her and take her breath. Uphill costs breath walking too. Downhill she is faster, until it is so steep that she has to brake."
+    ],
+    [
+     "Losing her footing",
+     "Running on loose ground a foot skids: the warning. Run on, and time slows and one button, chosen by chance, has to be pressed in time. Wrong or late: she falls. Walking she never does."
+    ],
+    [
+     "What a fall costs",
+     "Her speed, the slope and the ground decide. Ash bruises, rock breaks. A terrible fall leaves her near death; the next one kills her. “Mission failed”, and one press takes her back to the last safe place. Never on the run after Aulinai."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Walk, run, lose your footing",
+   "sections": [
+    [
+     "Three modules",
+     "055zzzzzzz7 (HH.effort16): what a metre costs. 055zzzzzzzj (HH.gait16): the stick, her speeds and her breath. 055zzzzzzzk (HH.footing16): the skid, the button, the fall, the harm. Research and numbers: docs/RUNNING.md."
+    ],
+    [
+     "Numbers",
+     "Walk 1.8 m/s, run 6.2 fresh (it was 8.8 everywhere), 3.7 at a quarter of her breath, 2 when it is gone; low run 3, crouch 1.15."
+    ],
+    [
+     "Test",
+     "tests/her-gait.cjs, and once more with PART=ground. Every other test runs on the stick alone without falls (window.__runs16 in tests/xbox-pad.cjs)."
+    ]
+   ]
+  }
+ }
+}

@@ -4,6 +4,14 @@ Branch: `gameplay/first-light-landing` (shared with Codex). Never force-push, ne
 unless Jessie asks. Rules: CLAUDE.md. Lisuna's act overview: docs/LISUNA-OPEN-HANDOFF.md ("Resume here", then the
 "Hunting" section at the end).
 
+## How Lisuna walks, runs and falls, 29 Dec: 1.14.42
+Work sheet row 77. Everything about it, with sources and Jessie's words: [RUNNING.md](RUNNING.md).
+- **Files:** `055zzzzzzz7` (`HH.effort16`), `055zzzzzzzj` (`HH.gait16`), `055zzzzzzzk` (`HH.footing16`); `055zzzb` (`follow`: read, slow, page), `055x` (`jc124Crouch`), `055zzz6za` (hair at night), `055zzzzz6` (`tumble`, drops), `055zzz6` (`low`).
+- **Tests:** `node tests/her-gait.cjs`, `PART=ground` and `PART=roll node tests/her-gait.cjs`. Tests of other things keep the old way (`window.__runs16`, set by `tests/xbox-pad.cjs`); set `window.__walks16` before the game loads for the player's way.
+- **Also mended:** where she waits for Asha at the spring, two other lines covered "Wait here until ..." (`055zzzzu`, `055zzzzzzg`).
+- **Not tried** on a real phone or a real pad, and nobody has heard it.
+- **Next:** her recorded steps (`055zzzzzzz8`, parked on `claude/magical-goldberg-t1gneo`), hands on the steepest banks, and Jessie's word on Mateo and free play.
+
 ## Taking Aulinai home, 28 Dec: LIVE in 1.14.41
 Work sheet row 59, built on `claude/magical-goldberg-t1gneo`. Jessie, 28 Dec: "You pick what you think is best for both, and begin, make a song to convey the emotion"; about the song: "Send me the music for approval before it's pushed to main", and that evening, asked which of two: "Let's just keep the codex one until we can fix this one". So the scene has Two Taps, and the cello song (task 57) is parked: [LAST-LINE-SONG.md](LAST-LINE-SONG.md).
 - **What it does and where it comes from:** [GOING-HOME.md](GOING-HOME.md). The song: [Two Taps](GOING-HOME.md#two-taps).

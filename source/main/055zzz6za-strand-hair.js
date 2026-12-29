@@ -220,7 +220,9 @@ sc+=c*.7*clamp(dot(n,lsD)+.3,0.,1.);o=su*(s*hole*mix(.27,.42,max(gr,uWetH))*(1.+
 if(lsU>0.){vec3 lq=(2.*lsHem(n.y)+lsE)*lsE*(lsU*clamp(dot(n,lsQ)*.65+.35,0.,1.));float lt=dot(T2,normalize(lsQ+V)),lw=sqrt(max(0.,1.-lt*lt));o+=lq*(c*.55+sqrt(c)*.030+(vec3(.012,.010,.008)+sqrt(c)*.14)*pow(lw,34.)*hole)*ao*smoothstep(.0,.35,oc+.2*dot(n,lsQ));}
 // the sky and the ground: soft, and as a sheen along the crests
 float sv=dot(T2,V),cv=sqrt(max(0.,1.-sv*sv));vec3 R=normalize(-T2*sv+n*cv*.75+vec3(0.,.12,0.)),e=mix(lsG,lsF,smoothstep(-.30,.55,R.y));
-o+=am*(sqrt(c)*mix(.050,.075,gr)*SQ+c*KA)*ao+(e*e*vec3(1.05,.97,.90)+lsP*lsP*.5)*((mix(vec3(.0072,.0060,.0050),vec3(.0125,.0115,.0105),max(gr,uWetH))*uSh*(1.+(4.-3.*uEye)*uWetH)+c*.34)*pow(max(R.y*.5+.5,0.),2.)*ao*ao*(1.+gr*.5));
+// Dusk and night, under the sky: what is left of its light lies on the crown and the crests. Without it black hair was exactly as dark as a wood at night, and a head seen from behind was gone (Jessie, 28 Dec 2026)
+float dim=3.2*(1.-smoothstep(.03,.30,dot(lsF*lsF,vec3(.3,.59,.11))));
+o+=am*(sqrt(c)*mix(.050,.075,gr)*SQ+c*KA)*ao+(e*e*vec3(1.05,.97,.90)+lsP*lsP*.5)*((mix(vec3(.0072,.0060,.0050),vec3(.0125,.0115,.0105),max(gr,uWetH))*uSh*(1.+(4.-3.*uEye)*uWetH)*(1.+dim)+c*.34)*pow(max(R.y*.5+.5,0.),2.)*ao*ao*(1.+gr*.5));
 // (the game's last colour step cools greys: dark hair would come out blue)
 vec3 wa=vec3(1.10,.955,.90);
 #ifdef BEARD16
