@@ -468,9 +468,13 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
     const t0 = performance.now(), B = HU.bones; if (!B || B.length < 896) return;
     const dist = Math.hypot(x - camEx, z - camEz), q0 = (S.quality ?? 1) === 0 || !!window.EsmaruPerf131?.enabled(); st.dist = dist;
     const cine = !!(opts.cine69 || opts.viewmodel63); let lod = dist > (q0 ? 18 : 34) ? 2 : (st.tier || 0) >= 1 || dist > (q0 ? 10 : 16) ? 1 : 0; if (cine) lod = 0;
+    const Z = HH.bySize16, pz = Z && Z.on && !opts.viewmodel63 ? Z.point(L.vp, dist) : 0;
+    if (pz && pz > Z.sim) lod = pz > Z.lies ? 2 : Math.max(1, lod);
     const lap = typeof SUPPERMAT16 !== 'undefined' ? SUPPERMAT16.lap(dn, B) : null; st.sat16 = !!lap;   /* sitting on the ground (055zzzzzw): a skirt goes by thighs that are swung but not twisted, and what is long goes into the ground instead of standing up on it */
-    const half = !cine && (st.tier || 0) >= 2 && (ISW117.frame & 1) === (st.uid & 1); st.ground = lap ? y - .9 : y; st.seen = t0;
-    if ((st.f !== ISW117.frame && !half) || t0 - (st.tStep || 0) > 55) {
+    const half = ((!cine && (st.tier || 0) >= 2) || (pz && pz > Z.turns)) && (ISW117.frame & 1) === (st.uid & 1); st.ground = lap ? y - .9 : y; st.seen = t0;
+    const due = (st.f !== ISW117.frame && !half) || t0 - (st.tStep || 0) > 55;
+    if ((pz && half) || st.offsetX16 || st.offsetY16 || st.offsetZ16) carryBetweenSteps(st, B, due);
+    if (due) {
       const dt = st.tStep ? Math.min(.6, (t0 - st.tStep) / 1000) : 1 / 60; st.tStep = t0; st.f = ISW117.frame; const ts = performance.now(), Q = typeof STILLCLOTH16 !== 'undefined' && STILLCLOTH16.step ? STILLCLOTH16 : null; try { if (Q && !lap && st.calm16) Q.leave(st);
       if (Q && lap && Q.step(st, B, lap, lod, y, age < 13 && typeof GARB16 !== 'undefined' && !!GARB16.covers && GARB16.covers(dn))) st.dt16 = dt;   /* somebody who sits on the ground: 055zzzzzzzh */
       else { isw118Gather(st, Number(dn.uid), x, z); const all = st.pieces; st.pieces = st.sim16; { const M = people.get(dn), w = M ? Math.max(M.wet, M.rain * .9) : 0; for (const pc of all) { carry(pc, B); if (pc.dp16) pc.damp = pc.dp16 * (1 - .035 * w); } } try { isw117Step(st, B, dt, lod, null); } finally { st.pieces = all; const sc = Math.hypot(B[0], B[1], B[2]) || 1; for (const pc of all) { carry(pc, B); follow(pc, lap || B, sc, lod >= 2 || !st.init && !lap, lap ? y + .022 : undefined); } } st.dt16 = dt; } } catch (err) { ISW117.stat.err = String(err && err.message || err); return; }
@@ -484,6 +488,22 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
       gl.vertexAttribPointer(hp.a.aPos, 3, gl.FLOAT, false, 64, 0); gl.vertexAttribPointer(hp.a.aNor, 3, gl.FLOAT, false, 64, 12); gl.vertexAttribPointer(hp.a.aCol, 3, gl.FLOAT, false, 64, 24); gl.vertexAttribPointer(hp.a.aB, 1, gl.FLOAT, false, 64, 36); gl.vertexAttribPointer(hp.a.aJ, 3, gl.FLOAT, false, 64, 40); gl.vertexAttribPointer(hp.a.aO, 3, gl.FLOAT, false, 64, 52); } catch (_) {}
     const ms = performance.now() - t0; ISW117.stat.ms += ms; api.ms += ms; api.last = dn.castId || dn.uid;
   };
+  // On a skipped step the cloth follows the hips. Apply only the difference from the
+  // previous draw and undo it before simulation, so the offset never becomes velocity.
+  function carryBetweenSteps(st, B, due) {
+    let x = 0, y = 0, z = 0;
+    if (!due && st.f !== ISW117.frame && st.init && st.last && !st.sat16) {
+      x = B[12] - st.last[0]; y = B[13] - st.last[1]; z = B[14] - st.last[2];
+      if (x*x + y*y + z*z > .16) x = y = z = 0;
+    }
+    const dx = x - (st.offsetX16 || 0), dy = y - (st.offsetY16 || 0), dz = z - (st.offsetZ16 || 0);
+    if (!dx && !dy && !dz) return;
+    st.offsetX16 = x; st.offsetY16 = y; st.offsetZ16 = z;
+    for (const pc of st.sim16) {
+      const p = pc.p;
+      for (let i = 0; i < pc.N * 3; i += 3) { p[i] += dx; p[i+1] += dy; p[i+2] += dz; }
+    }
+  }
   /* what is not ours, as 032 draws it */
   function old(st, look, dn, age, x, z, L, B, dist, q0, lod) {
     const pr = isw117Prog(); if (!pr) return; const u = pr.u, a = pr.a, sc = Math.hypot(B[0], B[1], B[2]) || 1; gl.useProgram(pr.p); gl.uniformMatrix4fv(u.uVP, false, L.vp); gl.uniform3f(u.uCam, camEx, camEy, camEz);
