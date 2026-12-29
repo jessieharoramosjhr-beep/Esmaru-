@@ -17,3 +17,16 @@ Claimed 74 and two runs for 75. Port the distance rules onto the current body bu
 ### 2026-12-29 16:08 UTC · [starting revision 23ee2c3](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/23ee2c3)
 
 Ported 74 to cab60b1. Build and syntax pass. Homeward baseline starting in Chromium. Next run tests/by-size.cjs and the cloth tests, then profile both missions. No device results yet.
+
+## Reproduction
+
+Use Node with Playwright and Chromium, esbuild on PATH, then `python3 build.py` and `node --check game/hollow-hearth.js`. Here `source /tmp/env74` selects system Chromium and a temporary esbuild. Run only one browser at a time.
+
+- `node tests/by-size.cjs` compares the same supper views. Read the actual canvas sizes. The prototype used a private function and disabled the scaler, so it could not exercise the floor.
+- `node tests/still-cloth.cjs`, then `PART=0/3 node tests/keilan-clothes.cjs` and repeat with 1/3 and 2/3.
+- `DEVICE=iphone FROM=homeward WALK=1 SECS=70 node tools/perf/play.cjs` and `DEVICE=iphone FROM=supper SECS=300 node tools/perf/play.cjs`. Repeat with DEVICE=chromebook. Keep reports separate. Look for the AFTER THE DARK line and check the marks to confirm progress.
+- Main cab60b1 Homeward, iPhone profile, 70 s, no page errors. After warmup 508 samples, median 48 ms, p99 453.1 ms, worst 833.7 ms, 119 above 100 ms. The host flagged high load. No speed claim from these numbers. The first profile also missed the CPU alignment marker, giving empty causes. Recheck attribution before optimizing.
+
+### 2026-12-29 16:12 UTC · [starting revision 4b78727](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/4b78727)
+
+Homeward baseline on iPhone profile finished with 0 page errors and 119 frames over 100 ms after loading on a busy host. Initial supper test underway. Rerun with corrected scaler access, then check clothing and both profiles. See handoff for commands.
