@@ -21,7 +21,7 @@
 | [docs/CINEMATIC-EMOTION.md](../../CINEMATIC-EMOTION.md) | 28028 |
 | [docs/CINEMATIC-PLAY.md](../../CINEMATIC-PLAY.md) | 12299 |
 | [docs/CLIFFS.md](../../CLIFFS.md) | 4789 |
-| [docs/CLOTHING.md](../../CLOTHING.md) | 48790 |
+| [docs/CLOTHING.md](../../CLOTHING.md) | 54550 |
 | [docs/CONTROLLER-FOLLOWUP.md](../../CONTROLLER-FOLLOWUP.md) | 3925 |
 | [docs/CONTROLLER.md](../../CONTROLLER.md) | 12151 |
 | [docs/COOKING.md](../../COOKING.md) | 9348 |
@@ -38,6 +38,7 @@
 | [docs/FOLLOWING-HER.md](../../FOLLOWING-HER.md) | 3445 |
 | [docs/GOING-HOME.md](../../GOING-HOME.md) | 15051 |
 | [docs/HAIR-AND-LOSS.md](../../HAIR-AND-LOSS.md) | 7774 |
+| [docs/HALEN.md](../../HALEN.md) | 19653 |
 | [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 215175 |
 | [docs/HANDS.md](../../HANDS.md) | 12498 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
@@ -106,4 +107,5 @@
 | [docs/WOUNDS.md](../../WOUNDS.md) | 15330 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 71548 |
+| [docs/opening-music.md](../../opening-music.md) | 2233 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 78398 |
