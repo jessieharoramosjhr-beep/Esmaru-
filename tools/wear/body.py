@@ -63,7 +63,12 @@ class Body:
         s.girdle = json.loads(str(z['x_girdle'])) if s.halves and 'x_girdle' in z.files else None
         if s.girdle: full[:, SEWN:] = H[:, np.array(s.girdle['slot']).T.ravel()]
         s.O = z['O'][:26] * G; s.O = np.concatenate([s.O, s.O[[b for _, b in HALF]], np.repeat(s.O[1:2], 20, 0)])
-        s.skin = np.isin(s.part[s.I[:, 0]], (0, 1)); used = np.unique(s.I[s.skin]); s.of = used; m = np.full(len(s.P), -1); m[used] = np.arange(len(used)); s.T = m[s.I[s.skin]].astype(np.int32); s.p, s.w0, s.n = s.P[used], s.W[used], s.N[used]; s.W = full if s.girdle else np.pad(s.W, ((0, 0), (0, 20))); s.W /= s.W.sum(1, keepdims=True); s.w = s.W[used]; s.w26 = s.w0[:, :26].copy()   # the skin alone; w26: with every half joint shared between its two bones, for telling an arm from a trunk
+        s.help = None
+        if s.halves and not s.girdle:
+            # a body fresh from anatomy.py, whose shoulders nobody has worked out: its skin hangs on two plain helpers a side, blade and shoulder, that rise and roll with the arm. They take the first four of the twenty places
+            import sys; sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'people')); import anatomy
+            s.help = anatomy.helpers(s.O[:26])[:4]; full[:, SEWN:SEWN + 4] = H[:, 26:30]; s.O[SEWN:SEWN + 4] = [h[3] for h in s.help]
+        s.skin = np.isin(s.part[s.I[:, 0]], (0, 1)); used = np.unique(s.I[s.skin]); s.of = used; m = np.full(len(s.P), -1); m[used] = np.arange(len(used)); s.T = m[s.I[s.skin]].astype(np.int32); s.p, s.w0, s.n = s.P[used], s.W[used], s.N[used]; s.W = full if s.girdle or s.help else np.pad(s.W, ((0, 0), (0, 20))); s.W /= s.W.sum(1, keepdims=True); s.w = s.W[used]; s.w26 = s.w0[:, :26].copy()   # the skin alone; w26: with every half joint shared between its two bones, for telling an arm from a trunk
         for k, (a, b) in enumerate(HALF): s.w26[:, a] += s.w0[:, 26 + k] * .5; s.w26[:, b] += s.w0[:, 26 + k] * .5
         s.measure()
 
@@ -81,6 +86,9 @@ class Body:
     def shoulders(s, R, T):
         """where the twenty joints of the shoulders go, as BODYJOINT16 (055zzz7q) reckons it in the game: the arm's turn against the chest is compared with some fifty worked out beforehand (`at`), and the nearest of them, blended, say"""
         out = np.repeat(np.c_[R[1], T[1] - R[1] @ s.O[1]][None], 20, 0); g = s.girdle
+        for i, (p, c, f, at, up) in enumerate(s.help or []):          # write() in 055zzz7q, the four in front
+            r = Rotation.from_matrix(R[p].T @ R[c]).as_rotvec(); ease = lambda x: S(.5, 2.4, x); u = up[3] * ease(abs(r[0])); A = R[p] @ Rotation.from_rotvec([0, 0, u]).as_matrix() @ Rotation.from_rotvec(r * f).as_matrix()
+            out[i] = np.c_[A, (1 - f) * (T[p] + R[p] @ (at - s.O[p])) + f * (T[c] + R[c] @ (at - s.O[c])) + R[p] @ np.array(up[:3]) * ease(np.linalg.norm(r)) - A @ at]
         if not g: return out
         F = np.diag(G); at = np.reshape(g['at'], (-1, 3, 3)); tab = np.reshape(g['free'], (len(g['f']), 1 + len(at), 12)) * g['unit']
         for q, a in enumerate((3, 5)):                              # the table is his left side in the game's axes; the right one in a mirror

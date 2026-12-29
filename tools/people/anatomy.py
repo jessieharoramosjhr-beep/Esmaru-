@@ -179,12 +179,19 @@ FOLDS = [((.105, 1.345, .048), (.176, 1.352, -.008), .020, .016)]
 
 
 class Man:
-    def __init__(s, O):
-        """O: the places of his joints, in these axes"""
-        s.O = O; y, x = table(TRUNK, 1); z0 = np.zeros_like(y); q = np.interp(y, *np.array(sorted(SQUARE)).T); s.trunk = Limb(z0, x, x.copy(), table(TRUNK, 3)[1], table(TRUNK, 4)[1], q, 1, y=y); s.arm, s.leg = {}, {}
+    def __init__(s, O, own=None):
+        """O: the places of his joints, in these axes. own: MAN in the cast file of whoever stands on these bones with another build: how many times as wide and as deep as the tables above he is at each height
+        (TRUNK: y, across, front, back; ARMS and LEGS: y, across, deep), and how much muscle lies on each part of him (muscle: breast, belly, back, arm, leg; fat: the skin over it), 1 being Mateo's"""
+        s.O = O; s.own = own = own or {}; y, x = table(TRUNK, 1); z0 = np.zeros_like(y); q = np.interp(y, *np.array(sorted(SQUARE)).T); s.trunk = Limb(z0, x, x.copy(), table(TRUNK, 3)[1], table(TRUNK, 4)[1], q, 1, y=y); s.arm, s.leg = {}, {}
         for sg in (1, -1):
             sh, el, wr = (O[k] for k in ((3, 4, 19) if sg > 0 else (5, 6, 21))); y, c = table(ARMS, 1, .005); line = lambda k: np.interp(y, [wr[1], el[1], sh[1]], [wr[k], el[k], sh[k]]); bx = np.full(len(y), sg * el[0]); s.arm[sg] = Limb(c + bx, *(table(ARMS, k, .005)[1] for k in (2, 3)), *(table(ARMS, k, .005)[1] + line(2) for k in (4, 5)), None, sg, y=y, cap=(1.345, 1.4260, -.020))
             y, c = table(LEGS, 1); s.leg[sg] = Limb(c, *(table(LEGS, k)[1] for k in (2, 3, 4, 5)), None, sg, y=y)
+        for k, limbs in (('TRUNK', [s.trunk]), ('ARMS', s.arm.values()), ('LEGS', s.leg.values())):
+            if k not in own: continue
+            t = np.array(sorted(own[k]), float); t = t if t.shape[1] == 4 else t[:, [0, 1, 2, 2]]
+            for l in limbs:
+                w, f, b = (gaussian_filter1d(np.interp(l.y, t[:, 0], t[:, c]), 12, mode='nearest') for c in (1, 2, 3)); z = 0 if k != 'ARMS' else (l.front + l.back) / 2
+                l.out, l.in_, l.front, l.back = l.out * w, l.in_ * w, z + (l.front - z) * f, z + (l.back - z) * b
         s.want = {id(l): {c: getattr(l, c).copy() for c in ('out', 'in_', 'front', 'back')} for l in (s.trunk, *s.arm.values(), *s.leg.values())}
 
     def envelope(s, P0, T, own, low, ends):
@@ -206,6 +213,13 @@ class Man:
         for _ in range(60): P[pit] += c * (M @ P - P[pit])
         w = S(.70, .76, y0) * (1 - S(.90, .96, y0)) * (own != 1); k = np.flatnonzero((y0 > .66) & (y0 < 1.0) & (own != 1)); ix = np.full(len(P), -1); ix[k] = np.arange(len(k)); t = ix[T]; t = t[(t >= 0).all(1)]; P = P0 + (P - P0) * ends[:, None]; P[k] += w[k][:, None] * (spread(P[k], t, P[k], .022, twice=True) - P[k]); ends = np.ones(len(P))
         s.armed = S(-.018, .018, dT - dA) * (dA < .04); s.armed[isarm & (low > .9)] = 1; return P0 + (P - P0) * ends[:, None]
+
+    def much(s, part, L=None, y=None):
+        """how much muscle he has there, as a share of Mateo's"""
+        q = s.own.get('muscle')
+        if not q: return 1.
+        if part != 'trunk': return q.get(part, 1.)
+        f = q.get('belly', 1.) + (q.get('breast', 1.) - q.get('belly', 1.)) * S(1.235, 1.265, L.y); return f + (q.get('back', 1.) - f) * S(62, 100, L.a)
 
     # ---- the muscles and bones. Angle, height, half width, how proud (the last two in millimetres)
     def lay_trunk(s, L, L2, m, b, th):
@@ -318,11 +332,11 @@ class Man:
         """his skin. fit: how many times the envelope is corrected so that the finished outline has the sheet's measures"""
         for it in range(fit + 1):
             P = s.envelope(P0, T, own, low, ends); N = normals(P, T); h, h2 = np.zeros(len(P)), np.zeros(len(P)); A = s.armed; y = P[:, 1]; th = 1 + wasted
-            on = (y > .93) & (A < .98); L, L2 = Lay(s.trunk, np.abs(P) * [1, 0, 0] + P * [0, 1, 1], on), Lay(s.trunk, np.abs(P) * [1, 0, 0] + P * [0, 1, 1], on); s.lay_trunk(L, L2, muscle, bone, th); w = (1 - A) * S(.935, .985, y) * (1 - S(1.462, 1.490, y)); L.done(h, w); L2.done(h2, w)
+            on = (y > .93) & (A < .98); L, L2 = Lay(s.trunk, np.abs(P) * [1, 0, 0] + P * [0, 1, 1], on), Lay(s.trunk, np.abs(P) * [1, 0, 0] + P * [0, 1, 1], on); s.lay_trunk(L, L2, muscle * s.much('trunk', L), bone, th); w = (1 - A) * S(.935, .985, y) * (1 - S(1.462, 1.490, y)); L.done(h, w); L2.done(h2, w)
             for q in (1, -1):
-                on = (A > .02) & (P[:, 0] * q > 0) & (y > .90); L, L2 = Lay(s.arm[q], P, on), Lay(s.arm[q], P, on); s.lay_arm(L, L2, muscle, bone, th); L.done(h, A * S(.926, .950, y)); L2.done(h2, A)
-                on = (own == 2) & (P[:, 0] * q > 0) & (y > .05); L, L2 = Lay(s.leg[q], P, on), Lay(s.leg[q], P, on); s.lay_leg(L, L2, muscle, bone, th); w = (1 - S(.76, .86, y)) * S(.095, .120, y); L.done(h, w); L2.done(h2, w)
-            P = s.feet(P, P0, T, h, h2, muscle, bone); N = normals(P, T); y = P[:, 1]; r = np.interp(y, *np.array(FAT).T) * (1 - .35 * A) * np.where(y < .05, .55, 1); h = spread(P, T, h, r * fat); Q = P + N * h[:, None]
+                on = (A > .02) & (P[:, 0] * q > 0) & (y > .90); L, L2 = Lay(s.arm[q], P, on), Lay(s.arm[q], P, on); s.lay_arm(L, L2, muscle * s.much('arm'), bone, th); L.done(h, A * S(.926, .950, y)); L2.done(h2, A)
+                on = (own == 2) & (P[:, 0] * q > 0) & (y > .05); L, L2 = Lay(s.leg[q], P, on), Lay(s.leg[q], P, on); s.lay_leg(L, L2, muscle * s.much('leg'), bone, th); w = (1 - S(.76, .86, y)) * S(.095, .120, y); L.done(h, w); L2.done(h2, w)
+            P = s.feet(P, P0, T, h, h2, muscle, bone); N = normals(P, T); y = P[:, 1]; r = np.interp(y, *np.array(FAT).T) * (1 - .35 * A) * np.where(y < .05, .55, 1); h = spread(P, T, h, r * fat * s.own.get('fat', 1.)); Q = P + N * h[:, None]
             if it < fit: s.correct(Q, own)
         own2 = own[T]; k = ((own2 == 0).any(1)) & ((own2 == 1).any(1)) & (P0[T, 1].mean(1) < 1.345); d = cKDTree(Q[np.unique(T[k])]).query(Q)[0]; t = T[(d[T] < .040).all(1)]; k, t = np.unique(t, return_inverse=True); Q[k] += np.exp(-(d[k] / .015) ** 2)[:, None] * (spread(Q[k], t.reshape(-1, 3), Q[k], .010) - Q[k])
         t = t.reshape(-1, 3); e = np.concatenate([t[:, [0, 1]], t[:, [1, 2]], t[:, [2, 0]]]); M = sp.csr_matrix((np.ones(2 * len(e)), (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), shape=(len(k),) * 2); M = sp.diags(1 / np.asarray(M.sum(1)).ravel()) @ M; w = np.exp(-(d[k] / .008) ** 2)[:, None]   # where the arm's skin runs into the side's the triangles were squeezed to slivers: they are drawn apart again
@@ -375,11 +389,11 @@ def size(m):
     r = np.where(y < .13, .0095, r); r = np.where((y < .035) & (z > .03), .0050, r); r = np.where((y > .80) & (y < .98) & (ax < .17), .024, r); r = np.where(np.hypot(ax - NIPPLE[0], y - NIPPLE[1]) + (z < 0) < .014, .0045, r); return np.where(np.hypot(ax, y - 1.092) + (z < 0) < .014, .0045, r)
 
 
-def ready(z, most=46000, say=print):
+def ready(z, most=46000, say=print, build=None):
     """from the finished person (person.py) his body's mesh, smooth and clean, brought near his measures and cut fine: the light mesh is the first `nl` points (`no` own points, triangles `tl`) of the dense one"""
     G = np.array([-1., 1., -1.]); nh = int(z['nh']); O = z['O'] * G; T = z['I'][(z['I'] >= nh).all(1)] - nh; n = len(z['P']) - nh; X = np.concatenate([z['W'][nh:], z['F'][nh:].reshape(n, -1), z['part'][nh:, None], z['ao'][nh:, None], z['cone'][nh:]], 1); s = Skin(z['P'][nh:], T, z['UV'][nh:], X)
     hd = set(map(tuple, np.round(z['P'][:nh] / 2e-5).astype(np.int64))); ring = np.array([tuple(v) in hd for v in np.round(s.P / 2e-5).astype(np.int64)]); W = np.zeros((len(s.P), 56)); W[s.of] = s.X[:, :56]; y = s.P[:, 1]; rim = (W[:, [*ARM[1], *ARM[-1]]].sum(1) > .5) & (y < .9235); held = np.flatnonzero(ring | rim); at = s.P[held].copy()
-    s.flip(8); s.P = spread(s.P, s.T, s.P, np.where((y < .10) | (y > 1.46), .004, .013), stay=(ring | rim).astype(float), twice=True); own = belongs(s.P, s.T, W); low = 1 - S(1.304, 1.316, s.P[:, 1]); roof = hollow(s.P, normals(s.P, s.T)); s.P = Man(O).envelope(s.P, s.T, own, low, ends(s.P, W, own, roof)); s.P[held] = at; s.flip(6); s.X = np.concatenate([s.X, np.eye(3)[own][s.of], low[s.of, None], roof[s.of, None]], 1)
+    s.flip(8); s.P = spread(s.P, s.T, s.P, np.where((y < .10) | (y > 1.46), .004, .013), stay=(ring | rim).astype(float), twice=True); own = belongs(s.P, s.T, W); low = 1 - S(1.304, 1.316, s.P[:, 1]); roof = hollow(s.P, normals(s.P, s.T)); s.P = Man(O, build).envelope(s.P, s.T, own, low, ends(s.P, W, own, roof)); s.P[held] = at; s.flip(6); s.X = np.concatenate([s.X, np.eye(3)[own][s.of], low[s.of, None], roof[s.of, None]], 1)
     s.refine(size, most, keep=lambda P: (P[:, 1] > 1.488) | ((P[:, 1] < .9235) & (P[:, 1] > .9215))); nl, no, tl = len(s.P), len(s.UV), s.t.copy(); say('light mesh', nl, 'points', len(tl), 'triangles'); s.finer(); X = np.zeros((len(s.P), s.X.shape[1])); X[s.of] = s.X; W = X[:, :56]; own = X[:, -5:-2].argmax(1); s.X = s.X[:, :-5]
     return dict(s=s, W=W, own=own, low=X[:, -2], ends=ends(s.P, W, own, X[:, -1]), O=O, held=held, at=at, nl=nl, no=no, tl=tl)
 
@@ -413,9 +427,9 @@ def relief(z, st, P, W=2048):
     out = np.zeros((W, W, 2), 'f4'); out[m] = f; d, (r, k) = distance_transform_edt(~m, return_indices=True); g_ = (~m) & (d < 6); out[g_] = out[r[g_], k[g_]]; print('relief: leaning', np.percentile(np.hypot(*f.T), [50, 90, 99, 99.9]).round(3)); return out
 
 
-def on(z, say=print, fit=3, **k):
+def on(z, say=print, fit=3, own=None, **k):
     """the whole of it: his finished person with the new body, and what is needed for the relief and for his other states"""
-    st = ready(z, say=say); m = Man(st['O']); P = m.build(st['s'].P, st['s'].T, st['own'], st['low'], st['ends'], fit=fit, **k); P[st['held']] = st['at']; return put(z, st, P), st, m, P
+    st = ready(z, say=say, build=own); m = Man(st['O'], own); P = m.build(st['s'].P, st['s'].T, st['own'], st['low'], st['ends'], fit=fit, **k); P[st['held']] = st['at']; return put(z, st, P), st, m, P
 
 
 # ---------------------------------------------------------------- how the skin goes with the bones

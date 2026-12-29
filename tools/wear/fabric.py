@@ -7,7 +7,7 @@ from an older picture. All of them repeat without a seam (everything is computed
 Channels, first row of the picture is v = 0:
   R, G  relief: 0.5 + 0.5 * normal.xy, x toward +u (across, the weft), y toward +v (along the warp, usually down)
   B     how light the thread is here, 0.5 = the dye as given: gaps between threads are dark, single threads differ a little
-        brocade only: below .47 the ground (0.30 = the ground's dye as given), above .53 the figure in the second dye (0.84 as given)
+        brocade and strip only: below .47 the ground (0.30 = the ground's dye as given), above .53 the figure in the second dye (0.84 as given)
 fabric-trim.jpg holds four small ones, two by two, each 448 pixels with 32 pixels of itself carried on round it:
   leather | leather-worn
   cord    | brass
@@ -16,7 +16,8 @@ Sizes in metres stand in SIZE; the same numbers go into a set's materials as `we
 Run: PYTHONDONTWRITEBYTECODE=1 python tools/wear/fabric.py [name ...] [--out folder]
 What real cloth it follows (docs/research/CASTILIAN-DRESS.md has the sources): shirt linen of 14 to 20 threads a centimetre with slubs; woollen cloth
 fulled until the weave is hidden under felted fibres; 2/2 twill for hose; fustian of linen warp and napped cotton weft; cut velvet; a lampas
-silk with the figure in a thicker, metal-wound weft."""
+silk with the figure in a thicker, metal-wound weft; and West African cotton woven in strips, handspun, thin indigo lines in the warp, strip sewn
+to strip edge to edge (docs/research/NDAMBI-AND-YUSUF.md): one strip fills the picture's height and lies along u, so it runs round the body."""
 import sys, os, json, hashlib
 import numpy as np
 from scipy.ndimage import gaussian_filter, map_coordinates, zoom
@@ -25,7 +26,7 @@ from PIL import Image, ImageDraw, ImageFile
 ImageFile.MAXBLOCK = 1 << 24
 
 N, OUT = 2048, 1024
-SIZE = dict(linen=.08, fulled=.12, twill=.10, fustian=.0801, velvet=.10, brocade=.16, leather=.08, leatherworn=.08, cord=.03, brass=.06)
+SIZE = dict(hide=.17, strip=.13, linen=.08, fulled=.12, twill=.10, fustian=.0801, velvet=.10, brocade=.16, leather=.08, leatherworn=.08, cord=.03, brass=.06)
 Y, X = np.meshgrid((np.arange(N) + .5) / N, (np.arange(N) + .5) / N, indexing='ij')   # X across, Y along
 blur = lambda a, s: gaussian_filter(a, s, mode='wrap')
 
@@ -131,6 +132,25 @@ def velvet(rng):
     a = finish('velvet', H, T, s, .55); m = lambda q: q.reshape(OUT, N // OUT, OUT, N // OUT).mean((1, 3)); a[..., 0] = np.clip(a[..., 0] + m(lx) * .050, 0, 1); a[..., 1] = np.clip(a[..., 1] + m(ly) * .050, 0, 1); return a   # the lean of the pile stands in the relief
 
 
+def hide(rng, locks=74, layers=15, hairs=46, steps=40, fine=7):
+    """goatskin with the hair on (Halen Reed's tunic, 29 Dec 2026; the close-up sheet docs/concepts/keilan/hide-and-rush-detail.png): hair two to four centimetres long lies downwards on the garment (against picture y, which is up on every piece) in flat locks, each
+    a bundle that runs together towards its tip, laid over the one below it like tiles. Dark at the root, bleached at the tip. No thread and no weave in it; the colour of the animal's patches comes from the shader (two dyes)."""
+    s = SIZE['hide']; px = s / N; H = noise(rng, 40) * 2e-5; T = np.full((N, N), .62) + .06 * noise(rng, 200); way = blur(noise(rng, 5), 30) * .34 + noise(rng, 13) * .14      # which way it lies, turning slowly from place to place
+    for b in range(layers):
+        root = rng.random((locks, 2)); L = rng.uniform(.018, .038, locks); wide = rng.uniform(.0016, .0042, locks); tone = rng.normal(1, .13, locks); lean = rng.normal(0, .20, locks); n = locks * hairs; k = np.repeat(np.arange(locks), hairs)
+        off = rng.normal(0, 1, n) * wide[k]; late = rng.uniform(0, .35, n) * L[k]; long = L[k] * rng.uniform(.62, 1.06, n); q = np.linspace(0, 1, steps); x = root[k, 0] + off / s; y = root[k, 1] - late / s; xs, ys = np.zeros((steps, n)), np.zeros((steps, n)); bend = rng.normal(0, .16, n); wave = rng.uniform(0, 6.28, locks)[k]
+        for i, e in enumerate(q):
+            a = -np.pi / 2 - way[(y * N).astype(int) % N, (x * N).astype(int) % N] + lean[k] + bend * e + .16 * np.sin(e * 5. + wave) - off / wide[k] * .085 * (1 - .4 * e); x = x + np.cos(a) * long / steps / s; y = y + np.sin(a) * long / steps / s; xs[i], ys[i] = x, y
+        f = np.linspace(0, steps - 1, (steps - 1) * fine + 1); i = np.minimum(f.astype(int), steps - 2); f = (f - i)[:, None]; xs, ys = xs[i] * (1 - f) + xs[i + 1] * f, ys[i] * (1 - f) + ys[i + 1] * f; q = np.linspace(0, 1, len(xs))      # close enough together for an unbroken line
+        up = np.sin(np.pi * np.clip(q * .86 + .12, 0, 1))[:, None] ** .6 * 1.5e-4 * np.exp(-.5 * (off / wide[k]) ** 2)[None] + rng.uniform(0, 7e-5, n)[None]; tn = (tone[k] * rng.normal(1, .27, n).clip(.35, 1.9))[None] * (.50 + .72 * q[:, None] ** .8); fx, fy = xs * N, ys * N; i0, j0 = np.floor(fx).astype(int), np.floor(fy).astype(int); u, v = fx - i0, fy - j0; thin = (1 - .75 * q[:, None] ** 3) * np.minimum(1, 6.5e-5 / px) * (long / len(q) / px)[None].clip(.3, 2.2) * .95
+        C, U, V = (np.zeros(N * N, np.float32) for _ in range(3))
+        for dj, di, w in ((0, 0, (1 - u) * (1 - v)), (0, 1, u * (1 - v)), (1, 0, (1 - u) * v), (1, 1, u * v)):
+            at_ = (((j0 + dj) % N) * N + (i0 + di) % N).ravel(); w = (w * thin).ravel(); C += np.bincount(at_, w, N * N).astype(np.float32); U += np.bincount(at_, w * up.ravel(), N * N).astype(np.float32); V += np.bincount(at_, w * tn.ravel(), N * N).astype(np.float32)
+        C, U, V = (blur(z.reshape(N, N), .42) for z in (C, U, V)); c = np.clip(C * 1.25, 0, 1); low = blur(H, 9); H = H * (1 - c) + c * (low + U / (C + 1e-6)); under = blur(np.clip(C, 0, 1), 7) * (1 - c); T = T * (1 - .30 * under) * (1 - c) + c * V / (C + 1e-6)      # a lock throws a little shade on what lies beside and under it
+        H -= blur(H, 90) * .5
+    T = hollow(H, T, s, [.0004, .0012], .8); return finish('hide', H, T, s, .80)
+
+
 def bez(p, n=26):
     p = np.asarray(p, float); t = np.linspace(0, 1, n)[:, None]; return (1 - t) ** 3 * p[0] + 3 * (1 - t) ** 2 * t * p[1] + 3 * (1 - t) * t * t * p[2] + t ** 3 * p[3]
 
@@ -174,6 +194,18 @@ def brocade(rng):
     return finish('brocade', H2, None, s, .52, b=lit)
 
 
+def strip(rng, lines=((20, 24), (27, 28), (69, 71), (74, 78), (81, 83), (124, 125), (128, 132))):
+    """one strip, a hand and a half wide: thick and thin handspun cotton. `lines`: which warp threads were dyed with indigo; the weft is undyed, so a line is only blue where the warp lies on top, as in the real cloth.
+    Its two edges are the selvedges, laid edge to edge with the next strip and oversewn with a cotton thread"""
+    s = SIZE['strip']; nx, ny = 152, 132; w_ = line(rng, nx, 256, 6.); H, T, top = weave(rng, nx, ny, [[1, 0], [0, 1]], s, fill=(.98, .92), crimp=.30, slub=.26, wander=.20, twist=(5, 5), fibre=.30, tone=.085, gap=.40)
+    H, T = fibres(H, T, rng, 16000, .0050, 4.0e-5, s, curl=2.4, lift=3.0e-5, tint=1.10, tvar=.12, alpha=.42); T = hollow(H, T, s, [.0004, .0011], .60)
+    ix = np.floor(X * nx + noise(rng, 7) * .30).astype(int) % nx; blue = np.isin(ix, [i for a, b in lines for i in range(a, b)]) & (top > .5); fade = .84 + .10 * pick(w_, ix, Y).clip(-1.5, 1.5) / 1.5                                 # no two threads took the dye alike
+    d = (np.minimum(X, 1 - X)) * s; side = np.where(X < .5, 1., -1.); H = H - 3.4e-4 * np.exp(-(d / .0007) ** 2) + 1.3e-4 * np.exp(-((d - .0022) / .0012) ** 2); T = T * (1 - .42 * np.exp(-(d / .0006) ** 2))                # the two rounded edges and the ditch between them
+    n = 21; ph = np.mod(Y * n - side * d / .0046 + .12 * noise(rng, 11), 1) - .5; on = np.exp(-(ph / .085) ** 2) * np.clip((.0030 - d) / .0006, 0, 1); H = np.maximum(H, H.mean() + on * 4.2e-4 - 1e-4) * (on > .05) + H * (on <= .05); T = T * (1 - on) + on * 1.12     # the sewing thread, slanting over both
+    b = blur((blue & (on < .3)).astype(float), 1.1); T = T / T.mean(); lit = np.where(b > .5, .56 + .28 * np.clip(T * fade, .35, 1.4), np.clip(.30 * T, .03, .45)); a = finish('strip', H, None, s, .60, b=lit)
+    a = a.transpose(1, 0, 2); return a[..., [1, 0, 2]]                                      # laid down: the strip along u
+
+
 def cells(rng, n, size, st=(1, 1), bend=0.):
     """how near the nearest and the second nearest of n scattered points are, on a ring; in units of their mean spacing"""
     y_, x_ = Y[::2, ::2], X[::2, ::2]
@@ -211,8 +243,8 @@ def trim(parts):
     return P
 
 
-MAKE = dict(linen=linen, fulled=fulled, twill=twill, fustian=fustian, velvet=velvet, brocade=brocade, trim=lambda r: trim([leather(r), leather(r, True), cord(r), brass(r)]))
-SEED = dict(linen=11, fulled=12, twill=13, fustian=14, velvet=15, brocade=16, trim=17)
+MAKE = dict(hide=hide, strip=strip, linen=linen, fulled=fulled, twill=twill, fustian=fustian, velvet=velvet, brocade=brocade, trim=lambda r: trim([leather(r), leather(r, True), cord(r), brass(r)]))
+SEED = dict(hide=21, strip=18, linen=11, fulled=12, twill=13, fustian=14, velvet=15, brocade=16, trim=17)
 
 if __name__ == '__main__':
     av = sys.argv[1:]; out = av[av.index('--out') + 1] if '--out' in av else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'game', 'characters', 'wear'); names = [a for i, a in enumerate(av) if a in MAKE] or list(MAKE); os.makedirs(out, exist_ok=True)

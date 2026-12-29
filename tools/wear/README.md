@@ -95,3 +95,11 @@ sleeve gives the wrinkles of worn clothes.
 ## The bytes
 
 As agreed in the notes: see the table in the header of `source/main/055zzz7k-wear.js` and `pack.py` (PT). Game axes (x and z turned against the people's .npz), rest pose, 40 bytes a point. A set with `girdle` has the block `more` too: 8 bytes (four joints, four shares) for each point with a joint above 31, in the order of the points; the four in `points` then share what those leave.
+
+## Hide, stitches and plaits (29 Dec 2026, `sets/halen-plain.py`)
+
+- **`Fabric('hide', ...)`**: goatskin with the hair outside (`fabric.py`, `hide()`; picture `fabric-hide.jpg`). `dye` is the dark back of the animal, `dye2` its bleached flank.
+- **`solids.whip(edge, ...)`** sews over an edge and gives back a list of stitches. Name the edges in the order they are walked. **`solids.plait_belt`**, **`solids.braid`**: plaited belt with a knot and hanging ends; the ends take the sway of the cloth beneath them. **`solids.sandal`**: sole, three straps, lacing. **`strap_far`**: a flat strap for the light net.
+- **`S.cone = dict(front, back, top, full, hips, even)`**: a skirt that stands off the legs. `cut.py` drapes it, `pack.py` evens the shares of the joints from side to side (`even`, cm) and gives `hips` of them to the hips.
+- **Bodies without a girdle table** (everyone but Mateo): cloth over the shoulders hangs on the four helper joints of the skin (`body.py`, `s.help`; `BODYJOINT16`, `plain`). Without them the skin of a lifted shoulder comes out through the back of the tunic.
+- **`FOR = ['work', 'feast', 'sleep', 'cold']`** for somebody who owns one outfit. Without it the set is for every day only, and the game changes them at bedtime into the old wardrobe.

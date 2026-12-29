@@ -98,7 +98,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},600000);
       const fire=props.find(p=>p.tid==='bonfire');window.__fire=[fire.cx,fire.cz];
       window.__row=()=>{const w=window.__line;if(!w)return;const Y=w.yaw,f=[-Math.sin(Y),-Math.cos(Y)],r=[Math.cos(Y),-Math.sin(Y)];
         P.x=w.x;P.z=w.z;P.y=c117Gy(P.x,P.z)+.03;P.vx=P.vy=P.vz=0;P.yaw=Y;P.pitch=w.pitch||0;
-        HU.budget=999;w.at=w.p.map((e,i)=>{const o=(i-(w.p.length-1)/2)*w.gap,d=w.d-Math.abs(o)*.12,x=P.x+f[0]*d+r[0]*o,z=P.z+f[1]*d+r[1]*o;e.x=x;e.z=z;e.y=c117Gy(x,z);return [x,e.y,z,Y+Math.PI-o/w.d*.8]});w.drawn=[]};
+        HU.budget=999;w.at=w.p.map((e,i)=>{const o=(i-(w.p.length-1)/2)*w.gap,d=w.d-Math.abs(o)*.12,x=P.x+f[0]*d+r[0]*o,z=P.z+f[1]*d+r[1]*o;e.x=x;e.z=z;e.y=c117Gy(x,z);e.hidden=false;/* they may have gone indoors meanwhile (Toma and Nessa, 29 Dec) */return [x,e.y,z,Y+Math.PI-o/w.d*.8]});w.drawn=[]};
       window.__read=()=>{const w=window.__line;if(!w||window.__paint)return;const g=gl,W=g.drawingBufferWidth,H=g.drawingBufferHeight,px=new Uint8Array(4),out=[];
         w.p.forEach((e,i)=>{if(!w.drawn[i]){out.push([e.v.name,null]);return}const Q=w.at[i],r=buildHuman(e.v.dna,e.v.age,'everyday'),s=.85*(e.v.scale||1),O=rig97Origins(r.D),hy=O[2][1],hh=r.D.headH;
           let n=0;const c=[0,0,0],at=(a,u,v)=>{const l=[a*hh,hy+u*hh,v*hh].map(q=>q*s),cs=Math.cos(Q[3]),sn=Math.sin(Q[3]),x=Q[0]+l[0]*cs+l[2]*sn,z=Q[2]-l[0]*sn+l[2]*cs,y=Q[1]+l[1],m=mVP;
@@ -111,12 +111,16 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},600000);
     const row=async(name,who,tod,o={})=>{
       await ev(`(()=>{const f=window.__fire,a=${o.a??2.2},d=${o.off??2.6},p=${JSON.stringify(who)}.map(n=>villagers().find(e=>e.v.name.startsWith(n))).filter(Boolean),pr=HH.lisunaDays.live().story.prep16;pr.tod=${tod};
         window.__line={p,x:f[0]+Math.sin(a)*d,z:f[1]+Math.cos(a)*d,yaw:${o.away?'a+Math.PI':'a+'+(o.look??1.2)},d:${o.d??2.1},gap:${o.gap??.62},pitch:${o.pitch??-.02}};window.__faces=null;return p.length})()`);
+      // whoever has not been near yet gets a body over some pictures (055zzzzzzzk)
+      for(let k=0;k<60;k++){await paint(1);const q=await page.evaluate(()=>window.__faces);if(q&&q.length&&q.every(p=>p[1]))break}
       await paint(3);await page.screenshot({path:path.join(OUT,name+'.jpg'),type:'jpeg',quality:88,timeout:120000});
       const f=await page.evaluate(()=>window.__faces);console.log('shot',name);for(const [n,c] of f)console.log('  ',n.padEnd(12),c?say(lab(c)):'not on the picture');return f.filter(q=>q[1]).map(q=>[...q.slice(0,3),tod])};
     const A=['Mira','Asha','Oren','Dara','Ivo'],B=['Amara','Toma','Nessa','Tobin','Bram'],D=['Willa','Lina','Kellan','Hesa','Tavi'],faces=[];
     for(const [n,l] of [['1-day',A],['2-day',B],['3-day',D]])faces.push(...await row(n,l,.3));
     faces.push(...await row('4-dusk',A,.585),...await row('5-dusk',D,.585));
-    faces.push(...await row('6-fire',A,.7,{away:1,off:1.3,d:1.9}),...await row('7-fire',B,.7,{away:1,off:1.3,d:1.9}));
+    // the fire that burns now (the story puts it elsewhere after the start: until 29 Dec everybody stood four metres before it, in the dark, with their backs to it), and she beside it, not between it and them, where her own shadow falls on them
+    await ev(`(()=>{const [x,z]=window.__fire,q=vx84FireSources().filter(s=>s.kind!=='torch').sort((a,b)=>Math.hypot(a.x-x,a.z-z)-Math.hypot(b.x-x,b.z-z))[0];window.__fire=[q.x,q.z];return 1})()`);
+    faces.push(...await row('6-fire',A,.7,{off:1.5,look:1.57,d:2.2}),...await row('7-fire',B,.7,{off:1.5,look:1.57,d:2.2}));
     // white is light and without colour. By day the hue has to be brown too; dusk is red and moonlight blue on everyone
     const seen=faces.map(([n,c,,tod])=>[n,lab(c),tod]),bad=seen.filter(([,q,tod])=>q.L>(tod>.65?45:62)||tod<=.65&&q.L>40&&q.C<14||tod<.5&&(q.h<40||q.h>90));
     ok(seen.length>=22&&!bad.length,'no face looks white in daylight, at dusk or by the fire ('+seen.length+' read'+(bad.length?'; not '+bad.map(b=>b[0]+' '+say(b[1])).join(', '):'')+')');

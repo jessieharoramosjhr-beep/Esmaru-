@@ -218,6 +218,7 @@ it stopped looking like the sheet.**
 | Kellan Fen, 78 | Counter | Dark sleeveless tunic; knee-length cape, tan and dark, with a pale band across the back; dark kilt with tan side panels | Two-tone cape, side panels |
 | Asha Wren, 32 | Singer, keeper of the Weaver's House; Dara's partner | Pale sleeveless dress **to the calf**; patterned mantle on the left shoulder; ochre belt with pouches at both hips | Dress stops at the knee; pouches |
 | Bram Vale, 50 | Roadman | **Pale shirt**; big curly fleece cape to the knee, dark across the shoulders behind; brown kilt with an ochre front panel | Dark top, and a cape that stops at the hip |
+| Halen Reed, 27 | Lives alone by the caves; not in the story yet | Not on the sheet: his own pictures ([HALEN.md](HALEN.md)). Plain: a sleeveless goat-hide tunic to the top of the knee, hair outside, whip-stitched; a belt of two plaits knotted before his left hip; laced sandals. Night watch: shaggy cloak, chest strap, dark sash, net and cord | Plain outfit built 29 Dec 2026 (below). Night watch not yet |
 | Aulinai, 19 | Lisuna's friend | **The same cut as Lisuna's, in her own colours** (Jessie, 25 Dec 2026; see "Aulinai's dress"): soot-dark hide over her right shoulder, red ochre sash knotted at her left hip, sun-bleached palm skirt, dark band with yellow ochre, shells and a sea-shell drop. Torn. Ochre cord at her left wrist, Lisuna's braid up her right arm | Before 25 Dec: a dark hide shift and a ragged rush skirt |
 
 **Hair on the sheet:** long, loose and wavy on most women, Lina in two braids; men tied back in a knot (Soren, Oren, Kellan, Bram) or
@@ -317,6 +318,18 @@ body in `tools/wear/sets/mateo-linen.py`; what a man of his time wore there, wit
 **His usual clothes (`mateo-day`) on the new body, the same day.** Draped again on it, with 1.5 cm less room in the coat, so that he is not bigger than before: round the chest 91 cm dressed (91 before), waist 81 (82), hips 96 (97), on a
 body of 78, 70 and 84. Without the coat 83, 73 and 91. His feet are left out inside the boots, and the red doublet no longer comes through the back of the coat when he sits or reaches. A boot's lace now hangs from the boot; it used to be
 pulled away towards his hips as soon as he bent a leg.
+
+## Halen's hide tunic (29 Dec, WEAR16)
+
+Jessie, 29 Dec 2026, of Halen: "he should look exactly like in the photos, compare from every angle in the photos I provided". The set is `tools/wear/sets/halen-plain.py`; his page is [HALEN.md](HALEN.md).
+
+- **Hide is a cloth of its own** (`kind: 'hide'`, flag 7 in `055zzz7k-wear.js`, picture `fabric-hide.jpg`): short hair lying in locks, dark at the root, bleached in patches, with a shine across its length. It gets wet, dirty and bloody like the rest. No wool, linen, cotton or metal on him.
+- **Thick hide does not cling.** `S.cone` lets a skirt stand off the legs in an even A from the hip down to a level hem; the legs still push it when he climbs or kneels.
+- **Seams are sewn over the edge** (`solids.whip`), the belt is really plaited (`solids.plait_belt`, `braid`), its ends hang and swing with the skirt under them, the sandals are laced (`solids.sandal`).
+- **He owns one outfit** (`FOR = work, feast, sleep, cold`). A set without `FOR` is only for every day: at bedtime the game took his tunic off and stood him there in white drawers from the old wardrobe. Whoever has one set needs this line.
+- **Skin through the hide** in twelve poses: 35 to 112 of 32,638 points, most in the climb.
+
+**Hanging cloth was measured too long, on everybody** (mended 29 Dec, vertex shader of `055zzz7k`). Cloth that hangs free was let down by its length on the model, and the game draws people smaller than their models: the freest point hung 3 cm too low. It made a point in the middle of Halen's hem and at the back of Gil's shirt. Gil and Mateo were compared before and after: Gil's hem is level now, Mateo's is as it was.
 
 ## Why he looked huge in clothes, and what was done (25 Dec, TAILOR16)
 

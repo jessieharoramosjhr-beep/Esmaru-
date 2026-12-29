@@ -4,7 +4,7 @@
    fabric would"; "Fix the physics for all the clothes and make it so that lisuna or Alvaro can wear any outfit in the game without it
    looking funky!"; "I want photorealism, not just realism").
    What: a set is everything one person has on, cut and draped on that body beforehand (tools/wear: pattern, cloth simulation, bake) and
-   drawn here in one treatment for everybody: linen, fulled wool, twill, fustian, velvet, brocade, leather, cord and metal.
+   drawn here in one treatment for everybody: linen, fulled wool, twill, fustian, velvet, brocade, goatskin with its hair (Halen Reed, 29 Dec 2026), leather, cord and metal.
      - the weave is real thread (tools/wear/fabric.py) and fades into plain cloth with distance, without shimmer; wool has a fuzz that
        catches light from behind; linen lets the sun through where it stands off the body; velvet is dark in front and bright at the
        rim; a figure of gilt thread shines as metal does.
@@ -34,8 +34,8 @@ const WEAR16 = (() => {
   const small = () => low() || (() => { try { return iosGpu131 || (navigator.deviceMemory || 8) <= 4 || matchMedia('(pointer:coarse)').matches; } catch (_) { return true; } })();   /* pictures by what the device can hold, not by the quality setting (28 Dec 2026, docs/PERFORMANCE.md) */
   api.range = () => low() ? 10 : 22; api.usable = () => api.on && S.wear16 !== false && !(prog && !prog.p);
   /* ================= 1. the pictures of cloth, shared by everybody ================= */
-  const PIC = new Map(), PICOF = { linen: 'linen', fulled: 'fulled', felt: 'fulled', wool: 'fulled', twill: 'twill', fustian: 'fustian', velvet: 'velvet', brocade: 'brocade' }, CELL = { leather: 0, leatherworn: 1, 'leather-worn': 1, cord: 2, metal: 3, brass: 3, iron: 3 };
-  const NEAR = { fustian: ['twill', 'linen'], twill: ['fustian', 'fulled'], velvet: ['fulled'], fulled: ['twill'], linen: ['fustian'], brocade: ['twill'] };   /* a fifth weave in one set takes the likest of the four */
+  const PIC = new Map(), PICOF = { linen: 'linen', fulled: 'fulled', felt: 'fulled', wool: 'fulled', twill: 'twill', fustian: 'fustian', velvet: 'velvet', brocade: 'brocade', hide: 'hide' }, CELL = { leather: 0, leatherworn: 1, 'leather-worn': 1, cord: 2, metal: 3, brass: 3, iron: 3 };
+  const NEAR = { fustian: ['twill', 'linen'], twill: ['fustian', 'fulled'], velvet: ['fulled'], fulled: ['twill'], linen: ['fustian'], brocade: ['twill'], hide: ['fulled'] };   /* a fifth weave in one set takes the likest of the four */
   let fab = null, grey = null;
   const image = u => ASTC1500.image(u)/* the folds come pressed where the chip reads that (000z) */, frame = () => new Promise(r => { let done = false; const go = () => { if (!done) { done = true; r(); } }; requestAnimationFrame(go); setTimeout(go, 120); });
   function texture(src, wrap, half) {
@@ -50,7 +50,7 @@ const WEAR16 = (() => {
     let p = PIC.get(name); if (!p) { PIC.set(name, p = { t: null, used: 0, n: 0 }); p.wait = image(ROOT + 'fabric-' + name + '.jpg?v=' + (fab && fab.v || 0)).then(async im => { await frame(); if (PIC.get(name) === p) p.t = texture(im, name !== 'trim', small()); }).catch(x => fail('picture', x)); } return p;
   }
   /* ================= 2. which set: the list of what has been made, and who wears what ================= */
-  const WHO = { gil: 'gil-day', hesa: 'hesa-day', tavi: 'tavi-day', mateo: 'mateo-day' }, LINEN = 'mateo-linen', BY = { bathRiver1: LINEN };   /* BY: an outfit of the wardrobe (law.outfit) -> a set. LINEN: the breeches next to the skin, for whoever has them, when everything else is off */
+  const WHO = { 'halen-reed': 'halen-plain', gil: 'gil-day', hesa: 'hesa-day', tavi: 'tavi-day', mateo: 'mateo-day' }, LINEN = 'mateo-linen', BY = { bathRiver1: LINEN };   /* BY: an outfit of the wardrobe (law.outfit) -> a set. LINEN: the breeches next to the skin, for whoever has them, when everything else is off */
   api.who = WHO; api.byOutfit = BY; let asked = 0;
   function list() { if (api.index || asked && performance.now() - asked < 30000) return api.index; asked = performance.now(); Promise.all([fetch(ROOT + 'sets.json').then(r => r.ok ? r.json() : {}), fetch(ROOT + 'fabric.json').then(r => r.ok ? r.json() : null)]).then(([a, b]) => { fab = b || { v: 0, size: {} }; api.fabric = fab; api.index = a; }).catch(x => fail('list', x)); return null; }
   const slugOf = dn => { try { return dn.wearSlug16 || (typeof MATEO16 !== 'undefined' && dn.castId === 'pc.founder' ? 'mateo' : typeof LISUNA_BODY !== 'undefined' && dn.castId === LISUNA_BODY.id ? 'lisuna' : PEOPLEHAIR16.fileOf(dn)); } catch (_) { return null; } };
@@ -118,9 +118,9 @@ const WEAR16 = (() => {
     const P = [], A = e.mA = new Float32Array(MATS * 4), Bm = e.mB = new Float32Array(MATS * 4), Cm = e.mC = new Float32Array(MATS * 4), D = e.mD = new Float32Array(MATS * 4); if (J.materials.length > MATS) throw Error('materials ' + J.materials.length); const size = fab && fab.size || {};
     J.materials.forEach((q, i) => {
       const kind = q.kind || 'fulled', pic = PICOF[kind]; let slot = 8; if (pic) { let k = P.indexOf(pic); if (k < 0 && P.length < 4) { P.push(pic); k = P.length - 1; } if (k < 0) k = Math.max(0, (NEAR[pic] || []).map(a => P.indexOf(a)).find(a => a >= 0) ?? 0); slot = k; } else if (CELL[kind] !== undefined) slot = 4 + CELL[kind];
-      const wool = kind === 'fulled' || kind === 'felt' || kind === 'wool' || kind === 'twill', flag = kind === 'velvet' ? 2 : kind === 'brocade' ? 3 : /leather/.test(kind) ? 4 : slot === 7 ? 5 : kind === 'wood' || kind === 'horn' ? 6 : wool ? 1 : 0, w = q.weave || size[pic || (slot > 3 && slot < 8 ? ['leather', 'leatherworn', 'cord', 'brass'][slot - 4] : '')] || .1;
+      const wool = kind === 'fulled' || kind === 'felt' || kind === 'wool' || kind === 'twill', flag = kind === 'hide' ? 7 : kind === 'velvet' ? 2 : kind === 'brocade' ? 3 : /leather/.test(kind) ? 4 : slot === 7 ? 5 : kind === 'wood' || kind === 'horn' ? 6 : wool ? 1 : 0, w = q.weave || size[pic || (slot > 3 && slot < 8 ? ['leather', 'leatherworn', 'cord', 'brass'][slot - 4] : '')] || .1;
       A.set([q.dye[0], q.dye[1], q.dye[2], slot], i * 4); const d2 = q.dye2 || [q.dye[0] * .5 + .12, q.dye[1] * .5 + .10, q.dye[2] * .5 + .07]; Bm.set([d2[0], d2[1], d2[2], 1 / w], i * 4);
-      Cm.set([q.rough ?? [.72, .92, .80, .62, .52, .34, .45][flag], q.sheen ?? [.25, 1, .6, .15, .05, 0, 0][flag], q.trans ?? (kind === 'linen' ? .5 : 0), flag], i * 4); D.set([q.wear ?? 1, q.mend || 0, q.salt ?? J.salt ?? .35, (q.relief ?? 1) + 10 * Math.min(14, offN[i] > 20 ? Math.round(offBy[i] / offN[i] * (kind === 'linen' ? 500 : 1500)) : 0)], i * 4); });   /* D.w: relief, and ten times how many millimetres nearer this cloth is reckoned when an arm is up (VS, up) */
+      Cm.set([q.rough ?? [.72, .92, .80, .62, .52, .34, .45, .78][flag], q.sheen ?? [.25, 1, .6, .15, .05, 0, 0, .55][flag], q.trans ?? (kind === 'linen' ? .5 : 0), flag], i * 4); D.set([q.wear ?? 1, q.mend || 0, q.salt ?? J.salt ?? .35, (q.relief ?? 1) + 10 * Math.min(14, offN[i] > 20 ? Math.round(offBy[i] / offN[i] * (kind === 'linen' ? 500 : 1500)) : 0)], i * 4); });   /* D.w: relief, and ten times how many millimetres nearer this cloth is reckoned when an arm is up (VS, up) */
     e.pics = P; e.groups = J.groups.map(q => ({ bit: 1 << q.part, name: J.parts[q.part] && J.parts[q.part].name, un: q.unless ? 1 << Math.max(0, J.parts.findIndex(p => p.name === q.unless)) : 0, near: q.near, far: q.far })); e.head = 0; e.cap = 0; J.parts.forEach((p, i) => { if (/^(cap|hat|hood|coif|veil)$/.test(p.name)) e.cap |= 1 << i; });
   }
   function free(e) { for (const b of e.gpu) gl.deleteBuffer(b); e.gpu.length = 0; if (e.fold) gl.deleteTexture(e.fold); if (e.state === 1) { for (const n of e.pics) if (n && PIC.get(n)) PIC.get(n).n--; if (PIC.get('trim')) PIC.get('trim').n--; } e.fold = null; e.vb = e.ib = e.mb = null; e.skin = null; e.near = e.joint = e.limb = e.hide = e.rest = null; e.grown16 = undefined; e.arms = e.legs = null; e.J = null; e.state = 0; }
@@ -159,7 +159,7 @@ void main(){
  if(s>.004){
   float ch=step(12.5,aJ.x)*step(aJ.x,17.5)+step(.5,aJ.x)*step(aJ.x,6.5)+step(25.5,aJ.x)*step(aJ.x,27.5)+step(31.5,aJ.x),j=ch>.5?13.:0.,y0=ch>.5?uO[13].y:uO[11].y,hg=(ch>.5?uHg.y:uHg.x)*smoothstep(0.,.55,s);
   // hanging: straight down from where the body lets go of it, however that body leans
-  if(hg>.001&&p0.y<y0){r0=r1=r2=vec4(0.);jt(j,1.);vec3 h=mv(vec3(p0.x,y0,p0.z));h.y+=p0.y-y0;p=mix(p,h,hg);n=normalize(mix(n,md(n0),hg*.5));}
+  if(hg>.001&&p0.y<y0){r0=r1=r2=vec4(0.);jt(j,1.);vec3 h=mv(vec3(p0.x,y0,p0.z));h.y+=(p0.y-y0)*length(vec3(r0.y,r1.y,r2.y));/* as long as this body is tall: on anybody drawn smaller than the model the freest cloth hung three centimetres low */p=mix(p,h,hg);n=normalize(mix(n,md(n0),hg*.5));}
   float f=s*s,g=sin(m.x*9.+uWi.y*5.3)*.6+sin(m.x*21.-uWi.y*8.7+m.y*6.)*.4;vec3 c=mix(uLg[0].xyz,uLg[3].xyz,.5),q=p-c;
   p+=uSw*mix(s,f,.5)+n*g*uWi.x*f;p.xz+=vec2(q.z,-q.x)*uWi.z*f+q.xz*uWi.w*f;p.y+=dot(uSw,uSw)*2.2*f+length(q.xz)*uWi.w*.35*f;
   if(ch<.5||p0.y<uO[0].y){float e=smoothstep(.02,.22,s);p=cap(p,uLg[0],uLg[1],e);p=cap(p,uLg[1],uLg[2],e);p=cap(p,uLg[3],uLg[4],e);p=cap(p,uLg[4],uLg[5],e);}
@@ -196,7 +196,8 @@ vec3 lightOn(vec3 al,vec3 n,vec3 ng,vec3 v,float ro,float oc,float sh,float tr,f
  if(tr>.004){float t=clamp(-nl*1.15+.12,0.,1.);l+=al*sqrt(max(al,vec3(0.)))*su*(t*tr*lsT*.62);}
  float nh=1.;vec3 r=reflect(-v,n);
  if(fl>4.5&&fl<5.5){vec3 e=mix(lsG,lsF,smoothstep(-.45,.35,r.y));e*=mix(.35,1.25,smoothstep(-.1,.75,r.y));l=al*.10*(am*oc+su*(d*lsS)+fi*(dq*lsU))+me*(e*e*oc*1.15+lsSpec(su,n,v,ro,0.,.9,.35)*1.1);return l;}
- vec3 sp=lsSpec(su,n,v,ro,oc,mix(.035,.045,wet),.12);float ks=fl<1.5?mix(.45,.10,sh):fl<2.5?.06:fl<3.5?.55:fl<4.5?mix(.42,.05,smoothstep(.55,.85,ro)):1.;l+=sp*mix(ks,fl<.5?.6:1.,wet);
+ vec3 sp=lsSpec(su,n,v,ro,oc,mix(.035,.045,wet),.12);float ks=fl<1.5?mix(.45,.10,sh):fl<2.5?.06:fl<3.5?.55:fl<4.5?mix(.42,.05,smoothstep(.55,.85,ro)):fl>6.5?.16:1.;l+=sp*mix(ks,fl<.5?.6:1.,wet);
+ if(fl>6.5){vec3 h=normalize(lsD+v);float a=dot(ty,h),b=pow(max(0.,1.-a*a),18.)*smoothstep(-.1,.3,nl);l+=su*((al*.9+.010)*(b*lsS*.34*oc));}   // hair shines across its length
  if(fl>2.5&&fl<3.5){   // silk: the shine runs along the floating threads; the gilt strip shines in its own colour
   vec3 h=normalize(lsD+v);float a=dot(ty,h),b=pow(max(0.,1.-a*a),46.)*smoothstep(-.1,.25,nl);l+=su*(al*1.6+.012)*(b*lsS*.75)*(1.-me.x*.5);a=dot(ty,r);l+=al*lsF*lsF*pow(max(0.,1.-a*a),6.)*.22*oc;
   if(me.x>.001){float g=pow(max(0.,1.-pow(dot(tx,h),2.)),26.)*smoothstep(-.15,.3,nl);vec3 e=mix(lsG,lsF,smoothstep(-.4,.4,r.y));l+=me*(e*e*oc*.75+su*(lsS*(g*.9+.10*d))+fi*(lsU*.35*dq));}}
@@ -208,9 +209,12 @@ void main(){if(vM.x<-.5)discard;if(uTop>.5&&vP.w<.135)discard;
  float oc=clamp(vM.x,0.,1.)*mix(1.,clamp(f.z*1.02,0.,1.),.92);if(in_>.5)oc*=.55;
  // mending goes on before anything is seen of the weave
  float mend=clamp((mod(vE.w,2.)-.5)/.9-.003,0.,1.),salt=floor(vE.w*.5)/63.;vec4 pa=vec4(0.);if(mend>.001&&in_<.5&&vP.w<9.&&fl<3.5)pa=mended(m,mend,who);float inp=pa.x>.5?smoothstep(-.0004,.0004,pa.w):0.;vec2 q=m;if(pa.x>.5&&pa.x<1.5&&pa.w>0.)q=pa.yz.yx*vec2(1.,-1.)+vec2(.031,.017);
+ if(fl>6.5)q+=(vec2(wN(m*4.3+who),wN(m*4.1+who+40.))-.5)*.075;   // a goat's coat never lies the same way twice: the picture is drawn about a little
  vec3 t=weave(vA.w,q*vB.w);float lv=t.z*2.,n1=wN(m*vec2(31.,27.)+who),n2=wN(m*vec2(7.3,6.1)+who*1.7),n3=wN(m*vec2(163.,151.)+who),h=vP.y-uFeet,wear=clamp(vE.z,0.,1.),fine=1.-smoothstep(1.2,5.,vP.w);vec2 b=(t.xy*2.-1.004)*vM.w;
  vec3 al,me=vec3(0.);float ro=vC.x,sh=vC.y,tr=vC.z*smoothstep(2.,14.,vM.z+vM.y*20.);
  if(fl>2.5&&fl<3.5){float k=mix(clamp((t.z-.30)/.54,0.,1.),smoothstep(.46,.55,t.z),fine);vec3 gd=vA.rgb*(min(t.z,.45)/.30),gi=vB.rgb*(max(t.z-.56,0.)/.28);if(in_>.5)k=1.-k;al=mix(gd,gi*.45,k);me=gi*(k*.75);ro=mix(ro,.42,k);lv=1.;}
+ else if(fl>6.5){   // goatskin with its hair: dark along the back of the animal, bleached at the flanks, and in every lock dark at the root
+  float pc=smoothstep(.30,.74,wN(m*vec2(8.3,5.2)+who*2.3)*.62+wN(m*vec2(23.,11.)+who)*.26+n1*.12);al=mix(vA.rgb,vB.rgb,pc)*mix(1.,lv*lv*.35+lv*.65,.55+.45*fine);al=mix(al,al*vec3(1.12,1.,.86),n2*.35);}
  else{al=vA.rgb*lv;if(fl>4.5&&fl<5.5){me=vA.rgb*(.55+.45*lv)*mix(1.,.45,smoothstep(.45,.8,n2)*.8);al*=.35;ro=mix(ro,.62,smoothstep(.4,.8,n2));}}
  // dye never takes quite evenly, and no two lengths alike
  al*=(.90+.12*n2+.08*n1)*mix(1.,.88+.24*n3,.5*fine);
@@ -234,7 +238,7 @@ void main(){if(vM.x<-.5)discard;if(uTop>.5&&vP.w<.135)discard;
 ${'\n#define step(a,b) 1.\n'}float bz=uBlood*smoothstep(.4,.9,h)*(1.-smoothstep(1.4,1.7,h)),bn=n2*.46+n1*.34+n3*.20+.18-1.05+bz*.8;if(bz>.01){c=mix(c,c*vec3(.66,.24,.19),smoothstep(0.,.10,bn)*.9);c=mix(c,vec3(.23,.022,.016)*(.75+.5*n3),smoothstep(.10,.34,bn)*.88);}
 #undef step
  float w0=clamp(uWet*.16*6.25,0.,1.),wet=max(clamp(w0*1.75-.75*mix(n2,n1,.35)-.35*smoothstep(0.,1.3,h)*(1.-w0),0.,1.)*step(.001,w0),sw*.75);al=c*c*(c*.2+.8);
- float dk=fl<3.5?mix(.40,.50,step(.5,fl)*step(fl,1.5)):.62;al*=mix(1.,dk,wet*(1.-step(4.5,fl)));al=mix(al,al*al/(dot(al,vec3(.3,.59,.11))+1e-4),wet*.22);
+ float dk=fl<3.5?mix(.40,.50,step(.5,fl)*step(fl,1.5)):.62;al*=mix(1.,dk,wet*(1.-step(4.5,fl)*step(fl,6.5)));al=mix(al,al*al/(dot(al,vec3(.3,.59,.11))+1e-4),wet*.22);
  // where wet linen lies on the thigh there is water instead of air between thread and skin: some of the skin's own colour comes through
  if(uSee.z>0.&&fl<.5)al=mix(al,uSkn*(.72+.28*lv),uSee.z*wet*(1.-smoothstep(.2,3.5,vM.z))*(.65+.55*n1)*smoothstep(.05,.2,vC.z));
  ro=mix(ro,fl<.5?.54:.40,wet*.80);sh*=1.-wet*.85;tr*=1.-wet;b*=1.-.55*wet;oc=mix(oc,oc*oc,.25);

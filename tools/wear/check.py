@@ -14,7 +14,7 @@ def read(name):
     from pack import PT
     j = json.load(open(WEAR + name + '.json')); raw = open(WEAR + name + '.bin', 'rb').read(); b = {k: raw[a:a + n] for k, (a, n) in j['blocks'].items()}; r = np.frombuffer(b['points'], PT); W = np.zeros((len(r), BD.NJ)); [np.add.at(W, (np.arange(len(r)), r['j'][:, k]), r['w'][:, k] / 255.) for k in range(4)]
     if 'more' in b: q = np.frombuffer(b['more'], np.uint8).reshape(-1, 8); i = np.where((r['j'] >= BD.SEWN).any(1))[0]; W[i] *= 1 - q[:, 4:].sum(1, keepdims=True) / 255.; [np.add.at(W, (i, q[:, k]), q[:, 4 + k] / 255.) for k in range(4)]
-    g = lambda k: np.concatenate([np.frombuffer(b[k], '<u2')[q[k][0]:q[k][0] + q[k][1]].reshape(-1, 3) for q in j['groups']]).astype(int); return j, r, r['p'] * G, W, g('near'), g('far'), np.frombuffer(b['hide'], np.uint8)
+    g = lambda k: np.concatenate([np.frombuffer(b[k], '<u2')[q[k][0]:q[k][0] + q[k][1]].reshape(-1, 3) for q in j['groups'] if not q.get('unless')]).astype(int); return j, r, r['p'] * G, W, g('near'), g('far'), np.frombuffer(b['hide'], np.uint8)
 
 
 def look(name, poses=None, views=((0, 0), (0, 180)), size=(330, 520), out=None, fold=True):
@@ -25,7 +25,7 @@ def look(name, poses=None, views=((0, 0), (0, 180)), size=(330, 520), out=None, 
 
 
 def main(name, log=print, poses=None, pic=True):
-    j, r, P, W, I0, I1, hide, B, Ts, dye = look(name); M = r['mat']; sl = np.zeros(len(P), bool); [sl.__setitem__(np.cumsum(d), True) for d in j.get('sleeve', {}).values()]; reg = {'arms': (W[:, [3, 4, 5, 6, 18, 19, 20, 21, 26, 27]].sum(1) > .6) | sl, 'legs': W[:, [7, 8, 9, 10, 22, 23, 24, 25, 30, 31]].sum(1) > .6}; reg['trunk'] = ~reg['arms'] & ~reg['legs']; fr = r['sway'] < 20; rows = []; parts = j['parts']
+    j, r, P, W, I0, I1, hide, B, Ts, dye = look(name); M = r['mat']; sl = np.zeros(len(P), bool); [sl.__setitem__(np.cumsum(d).astype(int), True) for d in j.get('sleeve', {}).values()]; reg = {'arms': (W[:, [3, 4, 5, 6, 18, 19, 20, 21, 26, 27]].sum(1) > .6) | sl, 'legs': W[:, [7, 8, 9, 10, 22, 23, 24, 25, 30, 31]].sum(1) > .6}; reg['trunk'] = ~reg['arms'] & ~reg['legs']; fr = r['sway'] < 20; rows = []; parts = j['parts']
     X = B.put(IDLE, P, W); Y = B.put(IDLE); t, w, d = cut.nearest(X, Y, B.T, .3); log('  gap to the skin, mm (median, a tenth lies closer than, a tenth further than), what rests on the body only:')
     for k, m in reg.items():
         m = m & fr & (np.arange(len(P)) < len(P))

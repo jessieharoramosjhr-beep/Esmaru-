@@ -104,6 +104,7 @@ def person(slug, own=None, roots=None):
     for k in ('lips', 'brow', 'hair', 'root', 'freckles', 'red', 'lids', 'pores', 'net', 'ref'):
         if k in W: setattr(L, k, W[k])
     def more(a):
+        if own is not None: nh, e = int(own['nh']), own['eyes'][0]; T = own['I'][(own['I'] < nh).all(1)]; import photofit; a['at'] = raster(own['UV'][:nh], T, a['S'], a['S'], photofit.undo((own['P'][:nh] - [0, e[1], e[2]]) * 1000, own['eyes'], slug))[0][a['m']]          # where each point lies on their own face: millimetres out, up from the pupils, before the ball's middle
         M = Marks(a, L.seed + 1); M.ink = M.scar = None; CAST[slug].marks(M, sys.modules[__name__]); M.cut(); c = M.c
         if M.scar is not None: c = c + M.scar[:, None] * [.32, .42, .46] * np.where(a['lip'] > .4, .8, 1)[:, None]
         if M.ink is not None: L.ink = (M.ink, M.inkc)
@@ -131,6 +132,8 @@ def main(work, me, slug, out, dumps=None, grooms=None, length=None):
     """length: the skin for another length of the same person's hair (SCALPS in the cast file): a shorn head shows skin between its hairs, which no curls would let through"""
     z = np.load(work, allow_pickle=True); p = np.load(me, allow_pickle=True); os.makedirs(out, exist_ok=True); own = getattr(CAST[slug], 'SCALPS', {}).get(length, {}); fn = scalp(slug, p, dumps, grooms, os.path.dirname(me), **own) if grooms and os.path.exists(f'{grooms}/{slug}-groom.npy') else None
     L = person(slug, p, fn); paint(z, out, L, work)
+    if WHO[slug].get('even'):      # how much calmer the skin of neck, chest and arms is than everyone's (its shine above all): on deep brown skin every patch of it shows
+        import lisuna_skin as ls; from PIL import Image; f = out + '/skin-n.png'; im = np.asarray(Image.open(f)).astype(float); W = im.shape[0]; a, b, k = ls.BODYSKIN; i, j, k = int(b * W), int(a * W), int(k * W); q = im[i:i + k, j:j + k]; e = WHO[slug]['even']; q[..., 2] += (q[..., 2].mean() - q[..., 2]) * e; q[..., :2] += (127.5 - q[..., :2]) * e * .35; Image.fromarray(np.round(im).astype('u1')).save(f)
 
 
 if __name__ == '__main__': main(*sys.argv[1:8])

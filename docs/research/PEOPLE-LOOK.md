@@ -2,6 +2,7 @@
 
 For: `tools/people` (the faces and bodies), `tools/hair/people.py` (the hair), PEOPLE16 (`source/main/055zzz7b-people.js`).
 See also `docs/LEADS-LOOK.md` (skin, eyes, teeth and light) and `docs/research/HAIR-LOOK.md` (hair).
+What the skulls and the DNA of the first islanders say about their faces (29 Dec 2026): [FIRST-ISLANDERS-FACES.md](FIRST-ISLANDERS-FACES.md).
 
 Tags: **[J]** Jessie's own words or picture, **[S]** sourced, **[G]** a game inference. "Read as a search summary" means the page
 itself could not be opened from this session's network, only what the search engine quotes from it.

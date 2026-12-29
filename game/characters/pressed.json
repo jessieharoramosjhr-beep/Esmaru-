@@ -126,6 +126,46 @@
 8,
 349716
 ],
+"people/halen-reed-bend": [
+"a3e20fc608c62f9c",
+8,
+349716
+],
+"people/halen-reed-bend-2k": [
+"ee6d04333b7f2a81",
+8,
+1398304
+],
+"people/halen-reed-body": [
+"8041b48d00cee43f",
+8,
+349716
+],
+"people/halen-reed-body-2k": [
+"39bd94939776bbaa",
+8,
+1398304
+],
+"people/halen-reed-bodybend": [
+"718b76c435397a91",
+8,
+349716
+],
+"people/halen-reed-bodybend-2k": [
+"c7ea40d77206a3b5",
+8,
+1398304
+],
+"people/halen-reed-skin": [
+"47b94c0d440d9979",
+6,
+626436
+],
+"people/halen-reed-skin-2k": [
+"12ba6a210979aff5",
+8,
+1398304
+],
 "people/ivo-reed-bend": [
 "3a426c31213a143d",
 8,
@@ -293,6 +333,11 @@
 ],
 "wear/gil-day-fold": [
 "cd88753df166d553",
+6,
+2497872
+],
+"wear/halen-plain-fold": [
+"99d84fc63eee98ce",
 6,
 2497872
 ],

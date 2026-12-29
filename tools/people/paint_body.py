@@ -121,12 +121,18 @@ class Body:
         im, s.m = raster(s.UV[T].reshape(-1, 2), np.arange(n * 3).reshape(-1, 3), W, W, at); Q = im[s.m].astype(float); s.P, N, s.ao, s.Wt, s.Tu, s.Tv = Q[:, :3], Q[:, 3:6], Q[:, 6], Q[:, 7:33], Q[:, 33:36], Q[:, 36:39]; s.N = N / (np.linalg.norm(N, axis=1, keepdims=True) + 1e-9); s.n = len(Q); s.ij = np.argwhere(s.m)
         s.lu, s.lv = np.linalg.norm(s.Tu, axis=1).clip(2e-4, 4e-3), np.linalg.norm(s.Tv, axis=1).clip(2e-4, 4e-3); s.frame = Frame(s.P0[s.nh:], w[s.nh:], s.O); s.f = s.frame.at(s.P, s.Wt); s.tree = cKDTree(s.P); s.P32 = s.P.astype('f4'); s.H, s.R, s.c = np.zeros(s.n), np.zeros(s.n), np.zeros((s.n, 3)); s.brown, s.red, s.dry = np.zeros(s.n), np.zeros(s.n), np.zeros(s.n); s.w = w; s.cr = np.zeros(s.n)
         s.o = {**WHO, **getattr(__import__('cast').CAST.get(slug), 'BODY', {})}; s.r = np.random.default_rng(s.o['seed']); s.Pn = s.P + s.r.uniform(.1, .9, 3)
+        # Q: where each point lay before the body was brought onto his photos (photofit.py): nipples, navel and hair are kept by those places. The same as P for everyone else
+        import photofit; q = photofit.load(slug); s.Q = raster(s.UV[T].reshape(-1, 2), np.arange(n * 3).reshape(-1, 3), W, W, z['P_raw'][T].reshape(-1, 3).astype(float))[0][s.m].astype(float) if q is not None and 'bC' in q else s.P
 
     def flat(s, v, fill=0.): a = np.full((s.W, s.W) + np.shape(v)[1:], fill, float); a[s.m] = v; return a
 
     def spot(s, kind, sg, y, th):
         """the point of the skin at a height and angle on a limb"""
-        f = s.f; w = f.arm if kind == 'arm' else f.leg; k = (kind, sg); s.by = getattr(s, 'by', {})
+        f = s.f; s.by = getattr(s, 'by', {})
+        if kind == 'trunk':                                             # breast and belly: (height, metres beside the middle), seen from the front; sg his left 1 or right -1
+            if kind not in s.by: q = np.where((f.trunk > .4) & (s.N[:, 2] > .1))[0]; s.by[kind] = q, cKDTree(s.P[q][:, :2])
+            q, tr = s.by[kind]; return s.P[q[tr.query([sg * th, y])[1]]]
+        w = f.arm if kind == 'arm' else f.leg; k = (kind, sg)
         if k not in s.by: q = np.where((w > .5) & (f.side == sg))[0]; q = q[np.argsort(f.y[q])]; s.by[k] = q, f.y[q], f.th[q]
         q, Y, T = s.by[k]; a, b = np.searchsorted(Y, [y - .02, y + .02]); return s.P[q[a + np.argmin(((Y[a:b] - y) / .01) ** 2 + (wrapd(T[a:b], th) / 12) ** 2)]]
 
@@ -181,15 +187,15 @@ class Body:
     def nipples(s):
         o, P, f, k0 = s.o, s.P, s.f, 0. if s.built else 1.; X, Y = s.built.NIPPLE if s.built else o['nipple']; a, b = o['areola']; q0 = np.where((f.trunk > .5) & (f.z > 0))[0]
         for sd in (-1, 1):
-            c = P[q0[np.argmin(np.hypot(P[q0, 0] - sd * X, P[q0, 1] - Y))]]; q = np.array(s.tree.query_ball_point(c, .024)); d3 = P[q] - c; nn = s.N[q[np.argmin((d3 ** 2).sum(1))]]; h = np.array([0, 1., 0]) - nn * nn[1]; h /= np.linalg.norm(h); s_ = np.cross(h, nn); u, v = d3 @ s_, d3 @ h; tilt = np.radians(14 * sd); u, v = u * np.cos(tilt) - v * np.sin(tilt), u * np.sin(tilt) + v * np.cos(tilt)
+            c = P[q0[np.argmin(np.hypot(s.Q[q0, 0] - sd * X, s.Q[q0, 1] - Y))]]; q = np.array(s.tree.query_ball_point(c, .024)); d3 = P[q] - c; nn = s.N[q[np.argmin((d3 ** 2).sum(1))]]; h = np.array([0, 1., 0]) - nn * nn[1]; h /= np.linalg.norm(h); s_ = np.cross(h, nn); u, v = d3 @ s_, d3 @ h; tilt = np.radians(14 * sd); u, v = u * np.cos(tilt) - v * np.sin(tilt), u * np.sin(tilt) + v * np.cos(tilt)
             e = np.hypot(u / a, v / b) * (1 + .09 * s.noise(P[q], .0065, 63) + .06 * s.noise(P[q], .0022, 64)); d = np.hypot(u, v) * 1000; are = 1 - S(.72, 1.18, e); tip = 1 - S(1.9, 3.7, d); pat = .86 + .20 * s.noise(P[q], .0018, 67)
-            s.c[q] += (are * pat)[:, None] * [-.41, -.73, -.77] + tip[:, None] * [-.13, -.19, -.22]; fold = rib(s.noise(np.c_[np.arctan2(v, u) * .0045, d * .0007, 0 * d], .0016, 68), 2.2) * are * (1 - tip); s.H[q] += k0 * (1.9 * np.exp(-(d / 2.6) ** 2.4) + .24 * are) - .12 * np.exp(-((d - 4.8) / 1.5) ** 2) - .10 * fold - .10 * np.exp(-(d / .7) ** 2); s.R[q] += .05 * are
+            s.c[q] += o.get('nip', 1.) * ((are * pat)[:, None] * [-.41, -.73, -.77] + tip[:, None] * [-.13, -.19, -.22]); fold = rib(s.noise(np.c_[np.arctan2(v, u) * .0045, d * .0007, 0 * d], .0016, 68), 2.2) * are * (1 - tip); s.H[q] += k0 * (1.9 * np.exp(-(d / 2.6) ** 2.4) + .24 * are) - .12 * np.exp(-((d - 4.8) / 1.5) ** 2) - .10 * fold - .10 * np.exp(-(d / .7) ** 2); s.R[q] += .05 * are
             for _ in range(9): t = s.r.uniform(0, 6.28); g = np.array([np.cos(t) * a, np.sin(t) * b]) * s.r.uniform(.55, .92); k = np.exp(-(np.hypot(u - g[0], v - g[1]) / .00075) ** 2); s.H[q] += .22 * k; s.c[q] += (k * .25)[:, None] * [.12, .10, .08]
             s.keep = getattr(s, 'keep', []) + [(c, .016)]
 
     def navel(s):
         """wider than tall under a small hood, as the sheet has it"""
-        P, f = s.P, s.f; q0 = np.where((f.trunk > .5) & (f.z > 0) & (f.ax < .004))[0]; c = P[q0[np.argmin(np.abs(P[q0, 1] - s.o['navel']))]]; q = np.array(s.tree.query_ball_point(c, .032)); u, v = (P[q, 0] - c[0]) * 1000, (P[q, 1] - c[1]) * 1000; v = v + .012 * u * u; e = (np.hypot(u / 6.6, (P[q, 1] - 1.092) * 1000 / 9.0) if s.built else np.hypot(u / 8.4, v / np.where(v > 0, 5.6, 7.4))) * (1 + .05 * s.noise(P[q], .004, 71)); pit = 1 - S(.35, 1.10, e); k0 = 0. if s.built else 1.; s.H[q] += k0 * (.55 * np.exp(-((e - 1.42) / .30) ** 2) * (.6 + .6 * S(-2, 4, v)) + 1.2 * np.exp(-((np.hypot(u, v + 1.6)) / 2.1) ** 2) - 4.6 * pit) + .16 * pit * rib(s.noise(np.c_[np.arctan2(v, u) * .0040, e * .0010, 0 * e], .0015, 69), 2.0)
+        P, f = s.P, s.f; q0 = np.where((f.trunk > .5) & (f.z > 0) & (f.ax < .004))[0]; c = P[q0[np.argmin(np.abs(s.Q[q0, 1] - s.o['navel']))]]; q = np.array(s.tree.query_ball_point(c, .032)); u, v = (P[q, 0] - c[0]) * 1000, (P[q, 1] - c[1]) * 1000; v = v + .012 * u * u; e = (np.hypot(u / s.o.get('navel_at', (6.6, 9.0))[0], (s.Q[q, 1] - 1.092) * 1000 / s.o.get('navel_at', (6.6, 9.0))[1]) if s.built else np.hypot(u / 8.4, v / np.where(v > 0, 5.6, 7.4))) * (1 + .05 * s.noise(P[q], .004, 71)); pit = 1 - S(.35, 1.10, e); k0 = 0. if s.built else 1.; s.H[q] += k0 * (.55 * np.exp(-((e - 1.42) / .30) ** 2) * (.6 + .6 * S(-2, 4, v)) + 1.2 * np.exp(-((np.hypot(u, v + 1.6)) / 2.1) ** 2) - 4.6 * pit) + .16 * pit * rib(s.noise(np.c_[np.arctan2(v, u) * .0040, e * .0010, 0 * e], .0015, 69), 2.0)
         hood = S(.4, 3.6, v) * pit; deep = 1 - S(.15, .72, e); dk = .5 if s.built else 1.; s.c[q] += dk * (pit[:, None] * [-.30, -.44, -.44] + deep[:, None] * [-.55, -.66, -.66] + hood[:, None] * [-.50, -.62, -.62]) + (np.exp(-((e - 1.15) / .25) ** 2) * .5)[:, None] * [-.10, -.16, -.16]; s.R[q] += .08 * pit; s.keep.append((c, .010))
         for h, x0, x1, dy, k in ((c[1] + .001, .012, .085, .006, .075), (c[1] - .024, .004, .075, .009, .055), (1.170, .010, .062, -.004, .05), (1.214, .012, .060, -.004, .045)):       # the belly's own faint folds across
             for sd in (-1, 1): p = [(sd * a, h + dy * ((a - x0) / (x1 - x0)) ** 1.5 + s.r.normal(0, .0006), .2) for a in np.linspace(x0, x1, 7)]; q1 = np.where((f.trunk > .4) & (f.z > -.02))[0]; t = cKDTree(P[q1][:, :2]); p = P[q1][t.query(np.array(p)[:, :2])[1]]; s.crease(s.path(p), k, .0011, .10, (.3, .5))
@@ -279,12 +285,12 @@ class Body:
         for i in r.choice(s.n, o['freckles'], p=w / w.sum()): R = r.uniform(.0007, .0019); j = np.array(s.tree.query_ball_point(P[i], R * 2)); d = np.linalg.norm(P[j] - P[i], axis=1) / R * (1 + .30 * s.noise(P[j] + i % 97, R, 92)); s.c[j] += ((1 - S(.35, 1.4, d)) * r.uniform(.10, .36))[:, None] * [-.30, -.48, -.58]
         w = body * s.f.trunk * S(1.20, 1.33, y) * (1.3 - .8 * S(-.02, .03, f.z)) + body * .5 * s.am * S(1.30, 1.36, y)
         for i in r.choice(s.n, o['spots'], p=w / w.sum()): R = r.uniform(.0010, .0021); j = np.array(s.tree.query_ball_point(P[i], R * 2.6)); d = np.linalg.norm(P[j] - P[i], axis=1) / R * (1 + .2 * s.noise(P[j] + i % 97, R, 94)); a = r.uniform(.4, 1.); s.red[j] += 1.5 * a * np.exp(-(d / 1.1) ** 2); s.brown[j] += .35 * a * np.exp(-(d / .7) ** 2); s.H[j] += .22 * a * np.exp(-(d / .9) ** 2)
-        for kind, sd, pts, wide, deep, pale in o['scars']:      # paler and smoother than the skin round it, its edge a little browner
-            q, d, e = s.lay(s.path([s.spot(kind, sd, h, a) for h, a in pts]), wide, (.15, .2)); g = np.exp(-d ** 2) * e * (.8 + .35 * s.noise(P[q], .003, 93)); s.H[q] += -deep * g + deep * .6 * np.exp(-((d - 1.6) / .6) ** 2) * e; s.c[q] += (g * pale)[:, None] * [.20, .26, .30] + (np.exp(-((d - 1.7) / .7) ** 2) * e * .25)[:, None] * [-.12, -.2, -.22]; s.R[q] -= .10 * g
+        for kind, sd, pts, wide, deep, pale, *red in o['scars']:      # paler and smoother than the skin round it, its edge a little browner
+            q, d, e = s.lay(s.path([s.spot(kind, sd, h, a) for h, a in pts]), wide, (.15, .2)); g = np.exp(-d ** 2) * e * (.8 + .35 * s.noise(P[q], .003, 93)); s.H[q] += -deep * g + deep * .6 * np.exp(-((d - 1.6) / .6) ** 2) * e; s.c[q] += (g * pale)[:, None] * [.20, .26, .30] + (np.exp(-((d - 1.7) / .7) ** 2) * e * .25)[:, None] * [-.12, -.2, -.22]; s.R[q] -= .10 * g; s.red[q] += (red[0] if red else 0.) * np.exp(-(d / 1.25) ** 2) * e      # red: one that is not old yet
 
     def hairs(s):
         """only what a camera would blur: the brown points of the roots, the shade that lies between close hairs, and the finest hairs as single short strokes. The long ones are real (055zzz7r)"""
-        h = s.hf = hairfield(s.P, s.N, s.Wt, s.O, s.frame, s.o['hair']); hide = 1 - s.linen; dens = h['dens'] * hide; s.c += (1 - np.exp(-dens / 34))[:, None] * [-.12, -.14, -.13]; r = np.random.default_rng(s.o['seed'] + 31); area = s.lu * s.lv * 1e4      # square centimetres to a picture element
+        h = s.hf = hairfield(s.Q, s.N, s.Wt, s.O, s.frame, s.o['hair']); hide = 1 - s.linen; dens = h['dens'] * hide; s.c += (1 - np.exp(-dens / 34))[:, None] * [-.12, -.14, -.13]; r = np.random.default_rng(s.o['seed'] + 31); area = s.lu * s.lv * 1e4      # square centimetres to a picture element
         fine = (6 * s.fore + 5 * s.shin + 3.5 * s.am + 3 * s.f.trunk + 2.5 * s.lg) * hide * (s.nail < .1) * (s.f.foot < .5); ink = np.zeros((s.W, s.W)); dots = np.zeros((s.W, s.W)); IJ = s.ij.astype(float)
         def put(a, i, j, w): i0, j0 = np.floor(i).astype(int).clip(0, s.W - 2), np.floor(j).astype(int).clip(0, s.W - 2); fi, fj = i - i0, j - j0; [np.maximum.at(a, (i0 + di, j0 + dj), w * k) for di, dj, k in ((0, 0, (1 - fi) * (1 - fj)), (1, 0, fi * (1 - fj)), (0, 1, (1 - fi) * fj), (1, 1, fi * fj))]
         def strokes(w, long, dark, spread):
@@ -302,7 +308,7 @@ class Body:
         q = GF(np.random.default_rng(s.o['seed'] + 41).normal(size=(s.W, s.W)), .62)[s.m]; q /= q.std(); col += ((np.clip(q - 1.15, 0, 1.6) * .115 - np.clip(-q - 1.5, 0, 1.3) * .050 + q * .010) * (1 - s.nail) * s.o['mottle'])[:, None] * [-.62, -1., -1.12]
         pore = rib(s.noise(s.Pn, .0015, 52), 2.2) * .6 + .4 * s.noise(s.Pn, .0011, 53); col += (pore * .075 * (1 - s.nail))[:, None] * [-.7, -1, -1.05]; dust = getattr(s, 'dust', np.zeros(s.n))[:, None]; col = np.log(np.exp(col) * (1 - .62 * dust) + .62 * dust * np.array([.150, .108, .072])); col = np.log(np.exp(col) * (1 - s.ink) + s.ink * np.array([.030, .0185, .0120]))
         # shine: oil on chest, shoulders and back, dry on elbows, knees, shins, heels
-        ro = .485 + s.R - .050 * f.trunk * S(1.22, 1.34, y) - .035 * s.am * S(1.26, 1.36, y) + .13 * s.dry.clip(0, 1.2) + .05 * s.cr + .10 * dust[:, 0]; ro = ro * (1 - s.nail) + (.27 + .05 * s.noise(P, .002, 54)) * s.nail
+        o_dull = s.o.get('dull', 0.); ro = .485 + o_dull + s.R - .050 * f.trunk * S(1.22, 1.34, y) - .035 * s.am * S(1.26, 1.36, y) + .13 * s.dry.clip(0, 1.2) + .05 * s.cr + .10 * dust[:, 0]; ro = ro * (1 - s.nail) + (.27 + .05 * s.noise(P, .002, 54)) * s.nail
         col, ro = s.seam(col, ro, out); hide = np.log(lin(np.array(s.o['wrap']) / 255.)) + (s.noise(P, .022, 73) * .06 + s.noise(P, .0035, 74) * .05 + .05 * np.sin(y * 3600) * np.sin((ax + f.z) * 3600))[:, None]; on = s.linen[:, None]; col = col * (1 - on) + hide * on; ro = ro * (1 - on[:, 0]) + .8 * on[:, 0]; s.H *= 1 - s.linen
         # the slopes: how the height changes along the picture and down it, over the true length of a picture element there
         Hm = grow(s.flat(s.H), s.m); da, db = np.gradient(GF(Hm, .30)); su, sv = -db[s.m] / (s.lu * 1000), da[s.m] / (s.lv * 1000)

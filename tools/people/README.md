@@ -78,3 +78,10 @@ clothes are never changed here.
 
 Pictures are kept by address on players' devices (`game/sw.js`). `pack.py` writes a mark of the pictures (`pics`) into the person's `.json` and
 the game asks for `<name>-skin.jpg?v=<pics>`, so a repainted person reaches everyone at once.
+
+## Somebody from pictures (29 Dec 2026, Halen Reed)
+
+- **`photofit.py`** puts a head, a neck and a body onto points read off photographs from the front, half turned and from the side, and says how many millimetres are left. The points of one person lie beside their cast file (`cast/halen-reed-fit.npz`). A side picture is hardly ever quite from the side: its angle is fitted too.
+- **Compare the same view at the same size, laid over each other, for the body as well as the face.** Jessie: "You need to match that more closely, the way that you did with the face."
+- **`beards.py`** paints a beard hair by hair (`bold=`: how thick a painted hair is; too many thin ones turn a moustache grey). **`company.py`**: lips, creases and brow hairs, for each person their own (made for the ship's company, used for Halen too).
+- Order: skin, then body, then pack. `mateo_body.py` stands a man on Mateo's bones and muscles with his own widths.
