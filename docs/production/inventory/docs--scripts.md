@@ -4,7 +4,7 @@
 
 | Path | Bytes |
 |---|---:|
-| [docs/scripts/README.md](../../scripts/README.md) | 10148 |
+| [docs/scripts/README.md](../../scripts/README.md) | 10375 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/Esmaru_A_Broken_Thread_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/a-broken-thread/Esmaru_A_Broken_Thread_Playable_Scene_and_Voice_Lines.docx) | 131315 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/README.md](../../scripts/lisuna/day-01/a-broken-thread/README.md) | 805 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/dialogue.md](../../scripts/lisuna/day-01/a-broken-thread/dialogue.md) | 1771 |
@@ -13,7 +13,7 @@
 | [docs/scripts/lisuna/day-01/a-light-to-come-home-to/README.md](../../scripts/lisuna/day-01/a-light-to-come-home-to/README.md) | 1398 |
 | [docs/scripts/lisuna/day-01/a-light-to-come-home-to/dialogue.md](../../scripts/lisuna/day-01/a-light-to-come-home-to/dialogue.md) | 3202 |
 | [docs/scripts/lisuna/day-01/a-light-to-come-home-to/elevenlabs.md](../../scripts/lisuna/day-01/a-light-to-come-home-to/elevenlabs.md) | 4956 |
-| [docs/scripts/lisuna/day-01/a-place-at-supper/Esmaru_A_Place_at_Supper_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/a-place-at-supper/Esmaru_A_Place_at_Supper_Playable_Scene_and_Voice_Lines.docx) | 440403 |
+| [docs/scripts/lisuna/day-01/a-place-at-supper/Esmaru_A_Place_at_Supper_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/a-place-at-supper/Esmaru_A_Place_at_Supper_Playable_Scene_and_Voice_Lines.docx) | 440869 |
 | [docs/scripts/lisuna/day-01/a-place-at-supper/README.md](../../scripts/lisuna/day-01/a-place-at-supper/README.md) | 7497 |
 | [docs/scripts/lisuna/day-01/a-place-at-supper/dialogue.md](../../scripts/lisuna/day-01/a-place-at-supper/dialogue.md) | 16370 |
 | [docs/scripts/lisuna/day-01/a-place-at-supper/elevenlabs.md](../../scripts/lisuna/day-01/a-place-at-supper/elevenlabs.md) | 27399 |
@@ -26,6 +26,11 @@
 | [docs/scripts/lisuna/day-01/follow-aulinai/README.md](../../scripts/lisuna/day-01/follow-aulinai/README.md) | 1290 |
 | [docs/scripts/lisuna/day-01/follow-aulinai/dialogue.md](../../scripts/lisuna/day-01/follow-aulinai/dialogue.md) | 1756 |
 | [docs/scripts/lisuna/day-01/follow-aulinai/elevenlabs.md](../../scripts/lisuna/day-01/follow-aulinai/elevenlabs.md) | 5126 |
+| [docs/scripts/lisuna/day-01/four-doors/Esmaru_Four_Doors_ElevenLabs_for_iPhone.docx](../../scripts/lisuna/day-01/four-doors/Esmaru_Four_Doors_ElevenLabs_for_iPhone.docx) | 39862 |
+| [docs/scripts/lisuna/day-01/four-doors/Esmaru_Four_Doors_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/four-doors/Esmaru_Four_Doors_Playable_Scene_and_Voice_Lines.docx) | 56574 |
+| [docs/scripts/lisuna/day-01/four-doors/README.md](../../scripts/lisuna/day-01/four-doors/README.md) | 2737 |
+| [docs/scripts/lisuna/day-01/four-doors/dialogue.md](../../scripts/lisuna/day-01/four-doors/dialogue.md) | 2680 |
+| [docs/scripts/lisuna/day-01/four-doors/elevenlabs.md](../../scripts/lisuna/day-01/four-doors/elevenlabs.md) | 9249 |
 | [docs/scripts/lisuna/day-01/the-cliff-watch/Esmaru_The_Cliff_Watch_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/the-cliff-watch/Esmaru_The_Cliff_Watch_Playable_Scene_and_Voice_Lines.docx) | 320954 |
 | [docs/scripts/lisuna/day-01/the-cliff-watch/README.md](../../scripts/lisuna/day-01/the-cliff-watch/README.md) | 1508 |
 | [docs/scripts/lisuna/day-01/the-cliff-watch/dialogue.md](../../scripts/lisuna/day-01/the-cliff-watch/dialogue.md) | 2604 |
@@ -90,9 +95,9 @@
 | [docs/scripts/lisuna/open/the-last-line/README.md](../../scripts/lisuna/open/the-last-line/README.md) | 4884 |
 | [docs/scripts/lisuna/open/the-last-line/dialogue.md](../../scripts/lisuna/open/the-last-line/dialogue.md) | 6401 |
 | [docs/scripts/lisuna/open/the-last-line/elevenlabs.md](../../scripts/lisuna/open/the-last-line/elevenlabs.md) | 26150 |
-| [docs/scripts/main-script/Esmaru_Main_Script.docx](../../scripts/main-script/Esmaru_Main_Script.docx) | 434766 |
-| [docs/scripts/main-script/Esmaru_Main_Script.pdf](../../scripts/main-script/Esmaru_Main_Script.pdf) | 2208051 |
-| [docs/scripts/main-script/README.md](../../scripts/main-script/README.md) | 2655 |
+| [docs/scripts/main-script/Esmaru_Main_Script.docx](../../scripts/main-script/Esmaru_Main_Script.docx) | 439500 |
+| [docs/scripts/main-script/Esmaru_Main_Script.pdf](../../scripts/main-script/Esmaru_Main_Script.pdf) | 2217517 |
+| [docs/scripts/main-script/README.md](../../scripts/main-script/README.md) | 2803 |
 | [docs/scripts/mateo/ash-vale/four-men/Esmaru_Four_Men_Playable_Scene_and_Codex_Brief.docx](../../scripts/mateo/ash-vale/four-men/Esmaru_Four_Men_Playable_Scene_and_Codex_Brief.docx) | 566689 |
 | [docs/scripts/mateo/ash-vale/four-men/README.md](../../scripts/mateo/ash-vale/four-men/README.md) | 2426 |
 | [docs/scripts/mateo/ash-vale/four-men/castilian-sounds.md](../../scripts/mateo/ash-vale/four-men/castilian-sounds.md) | 10541 |

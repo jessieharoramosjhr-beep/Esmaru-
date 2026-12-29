@@ -219,3 +219,5 @@ Development Notes open with it (tools/briefs/update-2026-12-27k-languages-game-w
 28 December update, Finding Aulinai (tools/briefs/update-2026-12-28e-finding-aulinai.json). Five briefs open with a page
 on the signs that lead to her, the Eagle Eye in free play, the recorded voices, how the beach sounds and that no music
 plays there for now: Bible, Gameplay and Controller, Music, Reference Art and Development Notes. The others are untouched.
+
+29 December 2026 · The gust you can hear. Game Bible, Gameplay and Controller, Music and Development Notes cover wind in the open, in trees and through doors. See tools/briefs/update-2026-12-29-wind.json and docs/ISLAND-WIND.md.

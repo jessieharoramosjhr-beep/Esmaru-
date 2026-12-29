@@ -8,9 +8,9 @@
 | [tools/scripts/copy_page.html](../../../tools/scripts/copy_page.html) | 18824 |
 | [tools/scripts/copy_page.py](../../../tools/scripts/copy_page.py) | 4873 |
 | [tools/scripts/main-script/README.md](../../../tools/scripts/main-script/README.md) | 2476 |
-| [tools/scripts/main-script/book.py](../../../tools/scripts/main-script/book.py) | 31743 |
+| [tools/scripts/main-script/book.py](../../../tools/scripts/main-script/book.py) | 32226 |
 | [tools/scripts/main-script/text/a-page-in-the-book.txt](../../../tools/scripts/main-script/text/a-page-in-the-book.txt) | 1849 |
-| [tools/scripts/main-script/text/before-you-sail.txt](../../../tools/scripts/main-script/text/before-you-sail.txt) | 1295 |
+| [tools/scripts/main-script/text/before-you-sail.txt](../../../tools/scripts/main-script/text/before-you-sail.txt) | 1463 |
 | [tools/scripts/main-script/text/bite-night.txt](../../../tools/scripts/main-script/text/bite-night.txt) | 1786 |
 | [tools/scripts/main-script/text/c-cave-lines.txt](../../../tools/scripts/main-script/text/c-cave-lines.txt) | 3343 |
 | [tools/scripts/main-script/text/c-diego.txt](../../../tools/scripts/main-script/text/c-diego.txt) | 750 |
@@ -78,6 +78,7 @@
 | [tools/scripts/missions/follow-aulinai.py](../../../tools/scripts/missions/follow-aulinai.py) | 12448 |
 | [tools/scripts/missions/follow-the-bare-prints.py](../../../tools/scripts/missions/follow-the-bare-prints.py) | 16235 |
 | [tools/scripts/missions/follow-the-castilian.py](../../../tools/scripts/missions/follow-the-castilian.py) | 21304 |
+| [tools/scripts/missions/four-doors.py](../../../tools/scripts/missions/four-doors.py) | 44070 |
 | [tools/scripts/missions/get-to-asha.py](../../../tools/scripts/missions/get-to-asha.py) | 8568 |
 | [tools/scripts/missions/the-cliff-watch.py](../../../tools/scripts/missions/the-cliff-watch.py) | 14831 |
 | [tools/scripts/missions/the-ferry-knot.py](../../../tools/scripts/missions/the-ferry-knot.py) | 9647 |
@@ -93,5 +94,5 @@
 | [tools/scripts/say.py](../../../tools/scripts/say.py) | 3362 |
 | [tools/scripts/take_in.py](../../../tools/scripts/take_in.py) | 2119 |
 | [tools/scripts/tongue_sound.py](../../../tools/scripts/tongue_sound.py) | 1820 |
-| [tools/scripts/voice_script.py](../../../tools/scripts/voice_script.py) | 31481 |
+| [tools/scripts/voice_script.py](../../../tools/scripts/voice_script.py) | 32071 |
 | [tools/scripts/voice_table.py](../../../tools/scripts/voice_table.py) | 2526 |
