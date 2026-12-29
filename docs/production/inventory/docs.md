@@ -43,7 +43,7 @@
 | [docs/IPHONE.md](../../IPHONE.md) | 11303 |
 | [docs/ISLAND-1495.md](../../ISLAND-1495.md) | 34247 |
 | [docs/ISLAND-PEOPLE-1495.md](../../ISLAND-PEOPLE-1495.md) | 5958 |
-| [docs/ISLAND-WIND.md](../../ISLAND-WIND.md) | 3277 |
+| [docs/ISLAND-WIND.md](../../ISLAND-WIND.md) | 3346 |
 | [docs/KEILAN-CHECKER.md](../../KEILAN-CHECKER.md) | 7750 |
 | [docs/KEILAN-DICTIONARY.md](../../KEILAN-DICTIONARY.md) | 23167 |
 | [docs/KILL-MEMORY.md](../../KILL-MEMORY.md) | 9614 |
@@ -103,4 +103,4 @@
 | [docs/WOUNDS.md](../../WOUNDS.md) | 15179 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 68923 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 69108 |
