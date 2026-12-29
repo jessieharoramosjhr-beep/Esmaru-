@@ -46,14 +46,14 @@ HH.gait16 = (() => {
     G.chase = !trail; live = CFG.on && !trail?.run16; if (!live) { G.v = hypot(P.vx, P.vz); return; }
     if (trail !== leg) { HH.footing16?.leg(trail); leg = trail; if (stood && CB.crouch && !trail?.noJump) crouch111(false); }   /* a new walk begins on her feet: a crouch left on from the walk before was the bent back in Jessie's recording */
     kx = inp.mx; kz = inp.mz; k = min(1, hypot(kx, kz)); const moving = k > .05, ask = buttons(b, held);
-    const pace = trail?.pace < 1 ? trail.pace : 0; G.paced = !!pace; const go = kz > .3 && (ask || CFG.always && k > .5), u = clamp((k - .1) / .85, 0, 1);
+    const pace = trail?.pace < 1 ? trail.pace : 0, cap = trail?.cap || 0; G.paced = !!pace || !!cap;   /* cap: metres a second this walk is never faster than (the walk home past the four doors: nobody runs there) */ const go = kz > .3 && (ask || CFG.always && k > .5), u = clamp((k - .1) / .85, 0, 1);
     let v = !moving ? 0 : CB.crouch && !go ? CFG.creep + (CFG.low - CFG.creep) * u : go ? 0 : CFG.stroll + (CFG.walk - CFG.stroll) * u;
     if (go) { let t = top(clamp(P.stam / 100, 0, 1)); if (CB.crouch) t = max(CFG.low + .3, CFG.scurry * min(1, t / CFG.tired)); v = CB.crouch ? CFG.low + (t - CFG.low) * u : min(t, CFG.jog + (t - CFG.jog) * u); }
     const E = HH.effort16, on = E && E.on(), c = on ? E.cost : 1, f = HH.footing16;
     if (on && v > .1) { v = go ? E.rules.slowed(v, c, E.tiredness) * E.rules.brake(E.grade) : max(min(v, .75), v / pow(max(1, c), .3) * (1 - .25 * E.tiredness * min(1, max(0, E.grade) * 5))) * E.rules.brake(E.grade); E.want = v; }   /* what the hill, the ash and the wind leave of it */
     v *= HH.hurt16?.slow() || 1; if (f) v = f.speed(v, go);   /* a slip, or down */
-    if (pace) v = min(v, 4.4 * (k * pace) * (k * pace));   /* a leg's own pace: what she carries, whom she leads, a hurt foot */
-    G.want = v; G.mode = !moving ? 'stand' : CB.crouch ? go ? 'lowrun' : 'low' : go ? 'run' : 'walk'; P.sprint = go && !pace && !CB.crouch;
+    if (cap) v = min(v, cap); if (pace) v = min(v, 4.4 * (k * pace) * (k * pace));   /* a leg's own pace: what she carries, whom she leads, a hurt foot */
+    G.want = v; G.mode = !moving ? 'stand' : CB.crouch ? go ? 'lowrun' : 'low' : go ? 'run' : 'walk'; P.sprint = go && !pace && !cap && !CB.crouch;
     if (go) G.ran += dt; if (moving && !go && !CB.crouch) G.asked += dt;
   };
   /* one fixed step of her: the stick that gives the speed worked out above */

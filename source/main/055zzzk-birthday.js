@@ -533,7 +533,8 @@ HH.birthday16=(()=>{
     // She looks a little lower while her own hands are the thing to see.
     const base=()=>basePitch-.11*handLook;
     if(!way)island.setStage(stage,.572,true);
-    function sit(){ui.hidden=false;island.place(seat,centre);island.observeScene(v);island.setStage(stage,.572,true)}
+    if(way?.doors)for(const s of sounds){s.kept=s.vol;s.vol=0}   // nobody sits at this fire yet: they are all indoors (055zzzzzzzq)
+    function sit(){for(const s of sounds)if(s.kept!=null)s.vol=s.kept;ui.hidden=false;island.place(seat,centre);island.observeScene(v);island.setStage(stage,.572,true)}
     function available(i){
       if(i<0||asked)return false;
       if(i===4)return taken<3&&time-EAT.t0>=3.6&&(palms()||time-downAt()>1.4);

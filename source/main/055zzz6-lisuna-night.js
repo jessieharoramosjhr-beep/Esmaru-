@@ -496,13 +496,18 @@ HH.firstNight=(()=>{
     }else{
       if(edge)Object.assign(story,edge);
       // From the title she has walked up from her rock (HH.walkHome16): the last of the way is the player's, and her people sit round the fire already.
-      const c=!edge&&HH.walkHome16?.way?HH.birthday16.clearing(island.site.start):null,seat=c&&{x:c.x,y:c.y,z:c.z+1.04},way=seat&&HH.walkHome16.way(seat);
+      const c=!edge&&HH.walkHome16?.way?HH.birthday16.clearing(island.site.start):null,seat=c&&{x:c.x,y:c.y,z:c.z+1.04};
+      // Four Doors (055zzzzzzzq): past three doors nobody opens to the one with the light on, the black, the name of the game, and then supper. Its people are inside until then.
+      const past=seat&&HH.walkHome16.woke&&HH.doorsWalk16?.ready(story)?HH.walkHome16.left():null,way=past?{doors:true}:seat&&HH.walkHome16.way(seat);
       meal=HH.birthday16.start(island,wrap,story,()=>{
         stopSupperClock();birthday=null;
         if(!edge)island.checkpoint({leg:'supperReply16',story:{...story}});
         supper();
       },way);
-      if(way){
+      if(past){
+        chase=true;stick=-1;
+        HH.doorsWalk16.start(island,root,story,past,()=>{chase=false;stick=null;meal.sit();birthday=meal;resetSupperClock()});
+      }else if(way){
         chase=true;stick=-1;
         island.travelTo('rockhome',seat,{from:way.from,route:way.route,free:true,quiet:true,thumb:true,noPin:true,noJump:true,tod:.572,reach:1.6,pass:3.4,cast:h=>meal.background(h)},()=>{
           chase=false;stick=null;HH.walkHome16.keep();meal.sit();birthday=meal;resetSupperClock();HH.walkHome16.lift(root);

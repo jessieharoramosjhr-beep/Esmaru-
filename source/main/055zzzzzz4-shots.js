@@ -48,6 +48,7 @@ HH.shots16 = (() => {
     escort: { with: 'Asha Wren', walk: 'asha', cues: [[0, BESIDE, 0, 1], [.2, AHEAD, 0, 1], [.5, BEHIND, 0, 0], [.75, AHEAD, 0, 0]] },
     longway: { with: 'Asha Wren', walk: 'asha', cues: [[0, BESIDE, 0, 1], [.2, AHEAD, 0, 1], [.55, FAR, HELD, 0], [.8, BEHIND, 0, 1]] },
     rockhome: { one: 1, stay: 1, cues: [[0, BEHIND, 0, 1]] },   /* the last of the walk home from her rock (HH.walkHome16): the film goes on, so past a tree the lens comes in close and out again instead of going into her eyes */
+    doors16: { one: 1, stay: 1, cues: [[0, BEHIND, 0, 1]] },   /* past the four doors (055zzzzzzzq): behind her like the end of the film; the pictures at the doors are that scene's own */
     rescue: { one: 1, cues: [[0, BEHIND, 0, 1]] },
     treeline: { one: 1, cues: [[0, BEHIND, 0, 1]] },
     homeward: { cues: [[0, AHEAD, 0, 1], [.35, FAR, HELD, 0], [.7, BESIDE, 0, 1]] },

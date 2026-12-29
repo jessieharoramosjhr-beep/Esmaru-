@@ -79,8 +79,8 @@ HH.fourDoors16 = (() => {
      floor is at 1.01. DZ: the boards, metres from the middle of the house. In the village they hang half a metre inside; these are shut, and stand where a hand can reach them */
   const DZ = 4.36, TAU = 6.2832, lp = (a, b, t) => a + (b - a) * t, sm = (a, b, v) => { v = cl((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
   /* Aulinai's: where a hand has knocked since they were six. The height of a child's knuckles, of a girl's, of a grown woman's; two dents each time, for the two knocks. [S] knuckles are at about the height of the
-     shoulder when an arm is lifted to a door: 0.82 of the body's height; [G] 1.13 m at six, 1.38 m at eleven, 1.62 m now */
-  const DENTS = D.DENTS = { x: .088, half: .024, y: [.93, 1.13, 1.33], deep: [.0065, .0085, .0105], r: [.0135, .0155, .0175] };
+     shoulder when an arm is lifted to a door: 0.82 of the body's height; [G] 1.13 m at six, 1.38 m at eleven, 1.62 m now. People are drawn at .85 of their own metres in this world (Lisuna stands 1.36 m), and so are these */
+  const DENTS = D.DENTS = { x: .088, half: .024, y: [.79, .96, 1.13], deep: [.0065, .0085, .0105], r: [.0135, .0155, .0175] };
   function rope(o, P, r, c, seg) {   /* three strands laid round each other; P: points, a hand apart or closer */
     const L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + hyp(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1], P[i][2] - P[i - 1][2])); const len = L[L.length - 1], n = Math.max(4, Math.round(len / (r * 1.15))), at = q => { let i = 1; while (i < L.length - 1 && L[i] < q) i++; const t = (q - L[i - 1]) / (L[i] - L[i - 1] || 1); return [0, 1, 2].map(k => lp(P[i - 1][k], P[i][k], t)); };
     const C = []; for (let i = 0; i <= n; i++) C.push(at(len * i / n)); for (let k = 0; k < 3; k++) for (let i = 1; i < n; i++) C[i] = C[i].map((v, q) => v * .5 + (C[i - 1][q] + C[i + 1][q]) * .25);

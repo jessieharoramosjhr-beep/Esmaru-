@@ -163,7 +163,7 @@ HH.titleShore16 = (() => {
   /* Seven guides, from her right temple (0) round the back (1 to 5) to her left temple (6). The wind goes to her left. [how low its way lies, in degrees under level; how soon it leaves her back, 0 to 1 along it; how much of it flies] */
   const WAY = T.WAY = [[62, .75, .35], [56, .62, .8], [44, .5, .95], [33, .38, 1], [22, .28, 1], [10, .16, 1], [16, .2, .8]], LONG = T.LONG = { k: 1.28 }, FAN = T.FAN = Float32Array.of(.006, .012, .008, .010), SUNK = new Float32Array(7), SUN0 = [-1, .05, 0];
   { const was = HAIR16.step; HAIR16.step = function (M, st, B, now, ax, ay, az, y) {
-    const r = was.apply(this, arguments); if (!T.live || !M || !M.ok || !st || M.G !== 7 || M.N !== 6 || Math.abs(B[44] - (T.walk ? T.walk.spot.x : T.at.x)) + Math.abs(B[46] - (T.walk ? T.walk.spot.z : T.at.z)) > 2.5 || T.walk && T.walk.calm) return r;
+    const r = was.apply(this, arguments); if (!T.live || !M || !M.ok || !st || M.G !== 7 || M.N !== 6 || Math.abs(B[44] - (T.walk ? T.walk.spot.x : T.at.x)) + Math.abs(B[46] - (T.walk ? T.walk.spot.z : T.at.z)) > 2.5) return r; if (T.walk && T.walk.calm) { if (st.wind) { st.fan = st.sun = null; st.wind = false; } return r; }
     const G = 7, N = 6, t = T.hold != null ? T.hold : now, g0 = gust(t), dx = Math.cos(AIRDIR), dz = Math.sin(AIRDIR), rr = st.rr, x = st.x, d = st.disp, sc = st.sc || 1;
     for (let g = 0; g < G; g++) {
       const w = WAY[g], o0 = g * N * 3, low = w[0] * RAD + .22 * (.6 - g0) + .10 * Math.sin(.41 * t + g * .9), cy = -Math.sin(low), ch = Math.cos(low), f1 = 1.3 * Math.sin(g * .7) + g * .42, f2 = 1.1 * Math.sin(g * .9 + 1) - g * .5, f3 = g * 1.3;

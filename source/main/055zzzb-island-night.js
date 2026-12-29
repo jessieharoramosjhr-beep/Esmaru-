@@ -778,11 +778,12 @@ HH.islandNight=(()=>{
       // In a film shot (055zzzzzz4) she goes where the stick points in the picture; null: her own eyes, as always.
       const shot16=trail?.run16?null:HH.shots16?.steer(ax,held,b,finger,dt,trail,stop);
       if(shot16){inp.mx=0;inp.mz=shot16.k}
+      const lead=trail?.lead;if(lead){inp.mx=0;inp.mz=lead.k}   // lead: a few steps she takes by herself (055zzzzzzzq), on the same legs and ground as the player's
       const gait=HH.gait16?.cfg.on&&!trail?.run16;   // a walk, a run that is asked for, a crouch: 055zzzzzzzj
       if(CB.crouch&&!gait){const k=lowStick16(inp.mx,inp.mz);inp.mx*=k;inp.mz*=k}P.sprint=!gait&&!CB.crouch&&inp.mz>(trail?.run16?.16:.72);
       if(gait)HH.gait16.read(trail,b,held,dt);
       if(trail?.run16&&inp.mz>.16){const a=trail.steer16==null?0:trail.steer16-P.yaw;inp.mz=Math.cos(a);inp.mx=-Math.sin(a);CB.crouch=false}   /* run16: to Aulinai (055zzzzzze) */
-      if(shot16){P.yaw=shot16.yaw;P.pitch=shot16.pitch}
+      if(lead)P.yaw=lead.yaw;else if(shot16){P.yaw=shot16.yaw;P.pitch=shot16.pitch}
       else{P.yaw-=right*real*2.5;P.pitch=clamp(P.pitch-(dz(ax[3]||0)+(finger?clamp(finger.dy/120,-1,1):0))*real*1.8,-1.38,1.14)}
       // The route drives the compass and actors only. Never steer the player
       // back to a cell centre, even at slow walking or crouching speeds.
@@ -835,7 +836,7 @@ HH.islandNight=(()=>{
       }
       recoveryHeld=recover;
       if(trail){
-        const early=trail.tick?.(dt,P,trail,route,progress,b,held);
+        const early=trail.tick?.(dt,P,trail,route,progress,b,held,ax);
         if(early!==undefined){const leg=trail;trail=null;restore();mode='halt';leg.done(early);return}
         const d=dist(P,route[end]),danger=stop==='ridge'&&d<14;
         if(danger){

@@ -72,16 +72,16 @@ HH.walkHome16 = (() => {
   /* ============================ the shots ============================ */
   /* Jessie's ten pictures. pose: what she does; s: where on the way it may start (metres; below 0: from the end); v: how fast; for: seconds; stop: she may stand here while something is still missing.
      orb: degrees round from straight behind her (+ to her right), d: metres away, h: over her feet, aim: what height it looks at, far: metres ahead of her it looks at, fov: degrees up and down; mood: how much of the
-     title's light is left at its end. Each start and orb is tried in turn; most: with more than that in the way it is left out */
+     title's light is left at its end. door: s counts from where the player has to have her (GIVE metres before the first of the four doors, 055zzzzzzzp). spare: only if something is still missing: a quick phone never sees it. Each start and orb is tried in turn; most: with more than that in the way it is left out */
   const SHOTS = W.SHOTS = [
     { name: 'look', pose: 'look', for: 2.7, mood: 1 },
     { name: 'up', pose: 'up', for: 4.0, eye: [1.15, .40, 2.75], to: [.34, .38, 0], up: .24, fov: 31, mood: 1 },
     { name: 'stand', pose: 'stand', for: 2.6, eye: [-.45, .78, 3.05], to: [.66, .52, 0], fov: 32, mood: .96 },
     { name: 'feet', s: [1.3], v: 1.08, for: 3.0, orb: [26], d: 1.7, h: 1.18, aim: .12, far: -.08, fov: 38, mood: .9 },   /* the prints come up out of the sand behind her: they are the loading line */
-    { name: 'foam', s: [3.6], v: 1.08, for: 5.4, orb: [90], d: 4.3, h: 1.15, aim: .76, far: .3, fov: 35, mood: .72, stop: 1, side: 1 },
-    { name: 'bank', s: [16, 19, 22], v: 1.0, for: 5.5, orb: [28, -28, 16, -16, 42, -42], d: 3.3, h: .75, aim: .82, far: .8, fov: 40, mood: .46, most: 4 },
-    { name: 'far', s: [34, 42, 50, 28, 58, 66], v: 1.15, for: 6.5, orb: [24, -24, 40, -40, 58, -58, 8], d: 16, h: 4, clear: 2.4, aim: 1.1, far: 4, fov: 32, mood: .24, still: 1, most: 3 },
-    { name: 'smoke', s: [-39, -43, -36], v: 1.18, for: 6.5, orb: [9, -9, 20, -20, 32, -32], d: 4.2, h: 1.35, aim: 1.15, far: 3, fov: 42, mood: 0, stop: 1, join: 1 }];
+    { name: 'foam', s: [3.6], v: 1.08, for: 5.4, orb: [90], d: 4.3, h: 1.15, aim: .76, far: .3, fov: 35, mood: .72, side: 1 },
+    { name: 'bank', s: [16, 19, 22], v: 1.0, for: 5.5, orb: [28, -28, 16, -16, 42, -42], d: 3.3, h: .75, aim: .82, far: .8, fov: 40, mood: .46, most: 4, spare: 1 },
+    { name: 'far', s: [34, 42, 50, 28, 58, 66], v: 1.15, for: 6.5, orb: [24, -24, 40, -40, 58, -58, 8], d: 16, h: 4, clear: 2.4, aim: 1.1, far: 4, fov: 32, mood: .24, still: 1, most: 3, spare: 1 },
+    { name: 'smoke', door: 1, s: [0, -3, 2], v: 1.18, for: 6.0, orb: [9, -9, 20, -20, 32, -32], d: 4.2, h: 1.35, aim: 1.15, far: 3, fov: 42, mood: 0, stop: 1, join: 1 }];
   const EYE = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0 }, POSE = { k: 0 }, GO = { spd: 0, mvf: 0, anim: 0, look: 0 }, tmp = { x: 0, y: 0, z: 0, yaw: 0 };
   function aim(tx, ty, tz) { const dx = tx - EYE.x, dz = tz - EYE.z; EYE.yaw = atan2(-dx, -dz); EYE.pitch = atan2(ty - EYE.y, hypot(dx, dz)); }
   /* where the game's own lens is when she walks (RIG[BEHIND], 055zzzzzz4): the last shot comes down to it, so the player gets her without a cut */
@@ -94,7 +94,10 @@ HH.walkHome16 = (() => {
     where(still != null ? still : s, tmp); const a = (q.side ? wind(q) : tmp.yaw) + orb * RAD, x = tmp.x + sin(a) * d, z = tmp.z + cos(a) * d; EYE.x = x; EYE.z = z; EYE.y = max(tmp.y + q.h + (j ? (JOIN.h - q.h) * j : 0), c117Gy(x, z) + (q.clear || min(.28, q.h)), W117() + .22);
     where(s, tmp); const f = q.far; aim(tmp.x - sin(tmp.yaw) * f, tmp.y + q.aim + (j ? (JOIN.aim - q.aim) * j : 0), tmp.z - cos(tmp.yaw) * f);
   }
-  const start = (q, i) => i == null && q.at != null ? q.at : q.s[i || 0] < 0 ? max(26, LN.len + q.s[i || 0]) : q.s[i || 0];
+  /* Jessie, 29 Dec 2026, "Let's do your suggested changes": the film ends sooner, so that all the doors are walked by the player. GIVE: six steps and the first two lines before the first of them */
+  const GIVE = 17.5; W.door = 0;
+  function door() { const h = HH.fourDoors16 && HH.fourDoors16.H[0]; W.door = 0; if (!h) return; let b = 1e9; for (let i = 0; i < LN.n; i++) { const d = hypot(LN.x[i] - h.cx, LN.z[i] - h.fz); if (d < b) { b = d; W.door = i * D4; } } }
+  const start = (q, i) => q.door ? q.at != null && i == null ? q.at : max(10, (W.door || LN.len - 14) - GIVE - q.v * q.for + q.s[i || 0]) : i == null && q.at != null ? q.at : q.s[i || 0] < 0 ? max(26, LN.len + q.s[i || 0]) : q.s[i || 0];
   /* the wild bushes of the vale (SC82, 012) are in none of the lists the lens asks: how many of them stand between it and her. A broom is as tall as she is and two metres wide */
   function bushes(x0, y0, z0, x1, y1, z1) {
     if (typeof SC82 === 'undefined' || !SC82.items.length) return 0; const dx = x1 - x0, dz = z1 - z0, L = dx * dx + dz * dz || 1, i0 = floor(min(x0, x1) - 1.5) >> 3, i1 = floor(max(x0, x1) + 1.5) >> 3, j0 = floor(min(z0, z1) - 1.5) >> 3, j1 = floor(max(z0, z1) + 1.5) >> 3; let n = 0;
@@ -113,7 +116,7 @@ HH.walkHome16 = (() => {
   function seek() {   /* one place a picture */
     while (look < SHOTS.length && !SHOTS[look].orb) { look++; tryO = 0; } if (look >= SHOTS.length) return true;
     const q = SHOTS[look], n = q.orb.length, m = q.s.length, one = n * m === 1, i = floor(tryO / n) % m, near = tryO >= n * m, s0 = start(q, i), orb = q.orb[tryO % n], d = q.d * (near && !one ? .7 : 1), last = SHOTS[SHOTS.length - 1];
-    const b = q !== last && q.name === 'far' && s0 + q.v * q.for > LN.len + last.s[0] + 2 ? 99 : free(q, orb, d, s0) + (near ? .4 : 0) + tryO * .01;
+    const b = q !== last && q.name === 'far' && s0 + q.v * q.for > start(last, 0) + 2 ? 99 : free(q, orb, d, s0) + (near ? .4 : 0) + tryO * .01;
     if (!tryO || b < q.bad) { q.bad = b; q.o = orb; q.dd = d; q.at = s0; } if (one || b < .4 || ++tryO >= n * m * 2) { q.skip = q.most != null && q.bad > q.most; look++; tryO = 0; } return look >= SHOTS.length;
   }
 
@@ -126,7 +129,7 @@ HH.walkHome16 = (() => {
 
   /* ============================ the story is chosen ============================ */
   function begin() {
-    if (W.live || !W.on || !T.live || !H.asleep || !H.night) return false; if (!firstEmpty()) return false; if (!line()) { W.err = 'no path'; return false; }
+    if (W.live || !W.on || !T.live || !H.asleep || !H.night) return false; if (!firstEmpty()) return false; if (!line()) { W.err = 'no path'; return false; } door();
     W.live = true; W.err = null; W.shot = -1; W.s = W.v = W.wait = W.waited = 0; W.cuts.length = 0; look = tryO = 0; for (const q of SHOTS) q.o = q.dd = q.at = undefined; ways(); W.last = performance.now(); W.began = W.last; document.body.classList.add('walk16');
     try { audioInit(); } catch (_) {}
     try { if (typeof PEOPLE16 !== 'undefined') PEOPLE16.preload(); } catch (e) { W.err = 'people ' + (e && e.message); } next(); T.walk = W; return true;
@@ -135,7 +138,7 @@ HH.walkHome16 = (() => {
   /* the low boughs hang where her head comes when she stands: from the first cut on, where nobody can compare, the tree leans a little further away */
   const TREE = T.SET[1], TREE0 = TREE.slice();
   function next() {
-    do W.shot++; while (SHOTS[W.shot] && SHOTS[W.shot].skip); W.t = 0; W.wait = 0; TREE[1] = TREE0[1] + (W.shot > 0 ? .55 : 0); TREE[2] = TREE0[2] + (W.shot > 0 ? .22 : 0); const q = SHOTS[W.shot]; W.cuts.push([q ? q.name : 'end', Math.round(performance.now() - W.began)]); if (!q) { W.done = true; return; }
+    do W.shot++; while (SHOTS[W.shot] && (SHOTS[W.shot].skip || SHOTS[W.shot].spare && !W.stay && !need())); W.t = 0; W.wait = 0; TREE[1] = TREE0[1] + (W.shot > 0 ? .55 : 0); TREE[2] = TREE0[2] + (W.shot > 0 ? .22 : 0); const q = SHOTS[W.shot]; W.cuts.push([q ? q.name : 'end', Math.round(performance.now() - W.began)]); if (!q) { W.done = true; return; } W.calm = !!q.join;   /* far from the shore the wind lets go of her hair: from this cut on it is as the player will have it */
     if (q.v) { W.s = start(q); W.v = q.v; W.still = q.still ? W.s + q.v * q.for / 2 : null; feet(); }   /* a cut: her feet begin again where she is now */
   }
   const feet = () => { const F = HH.stride16 && HH.stride16.people && HH.stride16.people.get(c117Dna('Lisuna').dna.uid); if (F && F[0]) F[0].t = -9; };
@@ -146,8 +149,8 @@ HH.walkHome16 = (() => {
   W.stage = STAGE => {
     const now = performance.now(), dt = W.hold != null ? 0 : cl((now - W.last) / 1000, 0, .1); W.last = now; let q = SHOTS[W.shot]; if (!q) { q = SHOTS[SHOTS.length - 1]; W.shot = SHOTS.length - 1; }
     try {
-      seek(); sea(dt); const pushing = q.for - W.t < 1.6 && q.stop && need(); W.wait += ((pushing ? 1 : 0) - W.wait) * (1 - exp(-dt * 2.2)); if (pushing) W.waited += dt;
-      W.t += dt * (pushing ? 0 : 1); if (W.t >= q.for && W.shot < SHOTS.length - 1) { next(); q = SHOTS[W.shot]; } else if (W.t >= q.for && !W.done && !need()) { W.done = true; W.cuts.push(['home', Math.round(now - W.began)]); if (!W.stay) snap = 1; }
+      const step = W.foot; W.foot = false; seek(); sea(dt); const pushing = q.for - W.t < 1.6 && q.stop && need(); W.wait += ((pushing ? 1 : 0) - W.wait) * (1 - exp(-dt * 2.2)); if (pushing) W.waited += dt;
+      W.t += dt * (pushing ? 0 : 1); if (W.t >= q.for && W.shot < SHOTS.length - 1) { next(); q = SHOTS[W.shot]; } else if (W.t >= q.for && !W.done && !need() && (step || W.t > q.for + .7)) {   /* on her next step: the foot comes down, and she is the player's */ W.done = true; W.cuts.push(['home', Math.round(now - W.began)]); if (!W.stay) snap = 1; }
       const u = cl(W.t / q.for, 0, 1), m0 = W.shot ? SHOTS[W.shot - 1].mood : 1; T.LOOK.mood = m0 + (q.mood - m0) * u; let fov = q.fov;
       if (q.pose) {
         const A = T.at; spot.x = A.x; spot.y = A.y; spot.z = A.z; const k = q.pose === 'look' ? 0 : q.pose === 'up' ? min(1, .05 + W.t / UP.time) : 1; W.k = k; skirt(k); hands(k); POSE.k = q.pose === 'look' ? sm(.35, 1.9, W.t) : k;
@@ -197,6 +200,8 @@ HH.walkHome16 = (() => {
     if (!met) return null; const o = []; for (let i = from[B0]; i >= 0 && i !== A0; i = from[i]) o.push({ x: ox + (i % N) * G, y: tall(i), z: oz + floor(i / N) * G }); o.reverse(); return o.filter((q, i) => i % 2 || i === o.length - 1);
   }
   /* The last of the way is the player's: from where the film left her to her own place by the fire. Her people sit there already. null: the act was opened some other way */
+  /* where the film left her, once: her walk goes on past the four doors from there (055zzzzzzzq) */
+  W.left = () => { if (!W.woke) return null; W.woke = false; return W.from; };
   W.way = seat => {
     if (!W.woke) return null; W.woke = false; const f = W.from; let k = 0, b = 1e9; for (let i = floor(f.s / D4); i < LN.n; i++) { const d = hypot(LN.x[i] - seat.x, LN.z[i] - seat.z); if (d < b - .05) { b = d; k = i; } }
     const R16 = [{ x: f.x, y: f.y, z: f.z }], leave = max(f.s, k * D4 - 7); for (let s = f.s + 1; s < leave; s++) { where(s, on); R16.push({ x: on.x, y: on.y, z: on.z }); }
@@ -213,7 +218,7 @@ HH.walkHome16 = (() => {
     const want = document.hidden || S.soundscape === false ? 0 : .5 / (1 + (max(0, W.s) / 15) ** 1.5); AIR.v += (want - AIR.v) * (1 - exp(-dt * 1.1)); if (p.g) p.g.gain.value = AIR.v; else p.a.volume = cl(AIR.v * S.volume, 0, 1);
   }
   function hush() { const p = AIR.p; if (!p) return; AIR.p = null; AIR.v = 0; try { if (p.g) p.g.gain.setTargetAtTime(0, AC.currentTime, .5); else p.a.volume = 0; } catch (_) {} setTimeout(() => MUSICPOOL16.give(p), 2400); }
-  function hear(F, f) { if (!W.live || !heard() || F.uid !== c117Dna('Lisuna').dna.uid) return; FOOT.x = f.px; FOOT.z = f.pz; FOOT.y = c117Gy(f.px, f.pz); HEAR.level = .34 + .14 * hash3(floor(f.px * 9), 0, floor(f.pz * 9), 5); try { effect112(materialSound112(FOOT.x, FOOT.y, FOOT.z, FOOT.y < W117() - .02), HEAR, FOOT); } catch (_) {} }
+  function hear(F, f) { if (!W.live || F.uid !== c117Dna('Lisuna').dna.uid) return; W.foot = true; if (!heard()) return; FOOT.x = f.px; FOOT.z = f.pz; FOOT.y = c117Gy(f.px, f.pz); HEAR.level = .34 + .14 * hash3(floor(f.px * 9), 0, floor(f.pz * 9), 5); try { effect112(materialSound112(FOOT.x, FOOT.y, FOOT.z, FOOT.y < W117() - .02), HEAR, FOOT); } catch (_) {} }
   if (HH.stride16) HH.stride16.down = hear;
 
   /* ============================ the stick on the glass ============================ */

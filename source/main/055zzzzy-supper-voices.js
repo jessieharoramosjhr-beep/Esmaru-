@@ -466,7 +466,9 @@ HH.supperVoice16=(()=>{
       }
     }
   }catch(e){V.error='keilan '+e.message}
-  const api={pages,begin,say,tick,hold,jaw,scene,pick,stop,finish,takes:TAKES,state:V,
+  // For a scene that plays its own takes while she walks (055zzzzzzzq): a row like those of TAKES, fetched, decoded and kept with the others.
+  const raw={load,buffer:t=>bufs.get(t[1])||null,gain:gainOf,env:t=>envs.get(t[1])||null};
+  const api={raw,pages,begin,say,tick,hold,jaw,scene,pick,stop,finish,takes:TAKES,state:V,
     trace(){return {...V,said:V.said.slice(-6),cur:cur?cur.t[1]:'',playing:!!(cur&&cur.n&&!cur.n.ended),after:after?after.t[1]:'',afterPlaying:!!(after&&after.n&&!after.n.ended),buffers:bufs.size,holding:!!(cur&&cur.breath&&holdT<holdFor),page:seq?{take:seq.list[seq.i][0],t:+seq.t.toFixed(2),done:seq.done,playing:!!(seq.n&&!seq.n.ended),who:speaker()}:null}}};
   return api;
 })();
