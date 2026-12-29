@@ -3,6 +3,7 @@
    and "you can't even tell the difference between when she's crouching and when she's not".
      - the stick alone walks, however far it is pushed; half way is a slower walk
      - L3 once: she runs, also after she has stood still; L3 once more: she walks. L3 with R3 opens the eye and changes neither
+     - (her head's height is counted from the ankle of the lower foot: on a slope the ground under her middle says little)
      - B: she is clearly lower and slower than walking, her back is not folded over her head; L3 while she is down: a low run, still crouched, and never by itself
      - a new walk begins on her feet; her breath runs out in one smooth line; on the glass a second finger held runs, tapped crouches
      - the ground pushes back: slower and out of breath uphill and on ash; running on loose ground a foot skids, then a button chosen by chance has to be pressed in time or she falls; walking never
@@ -14,7 +15,7 @@ const send = code => new Promise((ok, no) => { const r = http.request({ port: PO
 const played = async PART => {
   await G('HH.gait16.cfg.always=false;HH.effort16.cfg.use=false;HH.footing16.cfg.on=false;S.shots16="on";0'); log(await store.to('lamp'));
   await G(`(()=>{const d=drawHumanMesh;window.__cam=null;window.__bend={};drawHumanMesh=function(dn,age,a,b,x,y,z,yaw,an,mv,t,op,L){const her=dn&&dn.castId==='orig.lisuna'&&op;if(her&&window.__camOver)op.eyes16=false;const r=d.apply(this,arguments);
-    if(her&&HU.bones){const B=HU.bones,ax=i=>{const m=i*16;return Math.atan2(-(Math.sin(yaw)*B[m+4]+Math.cos(yaw)*B[m+6]),B[m+5])*57.3};window.__bend={chest:Math.round(ax(1)),head:Math.round(ax(2)),high:+(B[45]-y).toFixed(2)}}return r}})()`);
+    if(her&&HU.bones){const B=HU.bones,ax=i=>{const m=i*16;return Math.atan2(-(Math.sin(yaw)*B[m+4]+Math.cos(yaw)*B[m+6]),B[m+5])*57.3};window.__bend={chest:Math.round(ax(1)),head:Math.round(ax(2)),high:+(B[45]-Math.min(B[22*16+13],B[24*16+13])).toFixed(2)}}return r}})()`);
   await page.evaluate(() => { window.__hold(); window.__blind(true); window.__lite = 1; const Q = window.__pl; Q.on = true; Q.k = 1; Q.set = false; Q.ring.length = 0; });
   const check = (c, m) => log((c ? 'PASS ' : 'FAIL ') + m), k = v => page.evaluate(v => { const Q = window.__pl; Q.on = v > 0; Q.k = v || 1; if (!v) for (const i of [0, 1, 2]) window.__padAxis(i, 0); }, v);
   const go = async (s, o = {}) => { const R = (await step(Math.round(s * 30), (o.still ? '' : 'window.__pl.tick();') + 'JSON.stringify([+Math.hypot(P.vx,P.vz).toFixed(2),Math.round(P.stam),HH.gait16.trace().mode])', 30)).map(x => JSON.parse(x)), v = R.slice(-24).map(r => r[0]).sort((a, b) => a - b); return { v: v[v.length >> 1], top: Math.max(...R.map(r => r[0])), R, mode: R.at(-1)[2] }; };
@@ -83,7 +84,8 @@ const played = async PART => {
   log('crouch', c, await J('CB.crouch'), r.mode, 'hers after ' + (.8 * (more + 1)).toFixed(1) + ' s'); check(c && !(await J('CB.crouch')) && r.mode === 'walk', 'crouched at the end of one walk, on her feet at the start of the next');
   await k(0); await page.evaluate(() => { for (const i of [0, 1, 2]) window.__padAxis(i, 0); document.body.classList.remove('pad'); const q = document.querySelector('#secondKnock'), ev = (t, id, x) => q.dispatchEvent(new PointerEvent(t, { pointerId: id, clientX: x, clientY: 200, bubbles: true, pointerType: 'touch' })); q.setPointerCapture = () => {}; window.__finger = ev; ev('pointerdown', 5, 300); });
   r = await go(1.5, { still: 1 }); check(r.top < 2.4 && r.v > .8, 'one finger on the glass walks: ' + r.v + ', at most ' + r.top + ' ' + r.R[0]); await page.evaluate(() => window.__finger('pointerdown', 6, 500)); r = await go(1.5, { still: 1 }); check(r.mode === 'run' && r.top > 3, 'a second one held: she runs ' + r.top);
-  await page.evaluate(() => window.__finger('lostpointercapture', 6, 500)); r = await go(1.2, { still: 1 }); check(r.mode === 'walk', 'let go: she walks ' + r.v); await page.evaluate(() => { window.__finger('pointerdown', 7, 500); window.__finger('lostpointercapture', 7, 500); }); r = await go(.6, { still: 1 }); check(r.mode === 'low', 'tapped: she crouches');
+  await page.evaluate(() => window.__finger('lostpointercapture', 6, 500)); r = await go(1.2, { still: 1 }); check(r.mode === 'walk', 'let go: she walks ' + r.v); for (let i = 0; i < 20 && !(await J('P.onGround&&!HH.landing16?.falling()')); i++) await go(.1, { still: 1 });   /* there is a ledge about here: in the air a tap is for the landing */
+  await page.evaluate(() => { window.__finger('pointerdown', 7, 500); window.__finger('lostpointercapture', 7, 500); }); r = await go(.6, { still: 1 }); check(r.mode === 'low', 'tapped: she crouches: ' + r.mode + ' ' + JSON.stringify(await J('({c:CB.crouch,k:HH.footing16.kind,g:P.onGround,vy:+P.vy.toFixed(1),l:HH.landing16.trace()})')));
   await page.evaluate(() => window.__finger('lostpointercapture', 5, 300));
   check(!errors.length, 'no page errors ' + errors.slice(0, 2).join(' | '));
 };

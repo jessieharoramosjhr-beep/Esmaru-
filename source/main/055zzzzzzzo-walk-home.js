@@ -152,7 +152,7 @@ HH.walkHome16 = (() => {
     do W.shot++; while (SHOTS[W.shot] && (SHOTS[W.shot].skip || SHOTS[W.shot].spare && !W.stay && !need())); W.t = 0; W.wait = 0; TREE[1] = TREE0[1] + (W.shot > 0 ? .55 : 0); TREE[2] = TREE0[2] + (W.shot > 0 ? .22 : 0); TREE[5] = W.shot > 3 ? .001 : TREE0[5];   /* by the foam the lens stands where its trunk is */ const q = SHOTS[W.shot]; W.cuts.push([q ? q.name : 'end', Math.round(performance.now() - W.began)]); if (!q) { W.done = true; return; } W.calm = !!q.join; if (HH.herHair16) { HH.herHair16.reset(); HH.herHair16.u = q.v ? 1 : 0; }   /* far from the shore the wind lets go of her hair: from this cut on it is as the player will have it */
     if (q.v) { W.s = start(q); W.v = q.v; W.still = q.still ? W.s + q.v * q.for / 2 : null; feet(); }   /* a cut: her feet begin again where she is now */
   }
-  const feet = () => { const F = HH.stride16 && HH.stride16.people && HH.stride16.people.get(c117Dna('Lisuna').dna.uid); if (F && F[0]) F[0].t = -9; };
+  const feet = () => { const id = c117Dna('Lisuna').dna.uid, F = HH.stride16 && HH.stride16.people && HH.stride16.people.get(id), n = typeof nat95State === 'function' && nat95State(id); if (F && F[0]) F[0].t = -9; if (n) { n.bodyYaw = undefined; n.bodyW = 0; } };   /* and her body faces the way she goes: it turns after her slowly (023), so for the first second of a cut she swung round, her hair flying */
   /* for the tests: any moment of it */
   W.stay = false; W.go = (i, t) => { W.stay = true; W.shot = i - 1; next(); W.t = t || 0; if (SHOTS[i].v) W.s += SHOTS[i].v * W.t; W.done = false; };
   const spot = W.spot = { x: 0, y: 0, z: 0 };

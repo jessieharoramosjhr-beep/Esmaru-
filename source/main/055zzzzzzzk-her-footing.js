@@ -145,8 +145,8 @@ HH.footing16 = (() => {
     if (!on) { if (before() && (hit === 0 || hit >= 0 && coarse && !pad())) F.brace(); return; } F.left -= real; const right = pad() || !coarse ? hit === F.want : hit >= 0 && hit === (F.want < 2 ? 0 : 2);
     if (hit >= 0) answer(right); else if (F.left <= 0) answer(false);
   };
-  /* a finger on the glass while it is asked for: true, it was for this */
-  F.finger = y => { if (!F.dead && F.kind !== 'reel' && !before()) { if (HH.landing16?.falling()) { HH.landing16.brace(); return true; } return false; } tap = y < innerHeight / 2 ? 0 : 2; return true; };
+  /* a finger on the glass while it is asked for: true, it was for this; 'air', it was for the landing, and kept down it still makes her run */
+  F.finger = y => { if (!F.dead && F.kind !== 'reel' && !before()) { if (HH.landing16?.falling()) { HH.landing16.brace(); return 'air'; } return false; } tap = y < innerHeight / 2 ? 0 : 2; return true; };
   let slow = 1; F.slow = real => { slow += ((F.kind === 'reel' ? CFG.slow : before() ? .5 : 1) - slow) * (1 - Math.exp(-real * 12)); if (slow > .99) slow = 1; return slow; };
   /* out of breath she is less sure on her feet: most at the top of a climb and just after it (HH.breath16) */
   const shaky = () => HH.breath16?.shaky() || 0;

@@ -44,7 +44,7 @@ HH.gait16 = (() => {
   /* once a picture, when the stick, the lens and the leg have had their say. trail: the leg, or null on the run after Aulinai */
   G.read = (trail, b, held, dt) => {
     G.chase = !trail; live = CFG.on && !trail?.run16; if (!live) { G.v = hypot(P.vx, P.vz); return; }
-    if (trail !== leg) { HH.footing16?.leg(trail); leg = trail; if (stood && CB.crouch && !trail?.noJump) crouch111(false); }   /* a new walk begins on her feet: a crouch left on from the walk before was the bent back in Jessie's recording */
+    if (trail !== leg) { HH.footing16?.leg(trail); leg = trail; if (stood && !trail?.noJump) { stood = false; if (CB.crouch) crouch111(false); } }   /* a new walk begins on her feet: a crouch left on from the walk before was the bent back in Jessie's recording */
     kx = inp.mx; kz = inp.mz; k = min(1, hypot(kx, kz)); const moving = k > .05, ask = buttons(b, held);
     const pace = trail?.pace < 1 ? trail.pace : 0, cap = trail?.cap || 0; G.paced = !!pace || !!cap;   /* cap: metres a second this walk is never faster than (the walk home past the four doors: nobody runs there) */ const go = kz > .3 && (ask || CFG.always && k > .5), u = clamp((k - .1) / .85, 0, 1);
     let v = !moving ? 0 : CB.crouch && !go ? CFG.creep + (CFG.low - CFG.creep) * u : go ? 0 : CFG.stroll + (CFG.walk - CFG.stroll) * u;

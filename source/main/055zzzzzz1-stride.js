@@ -320,7 +320,7 @@ HH.stride16 = (() => {
     /* pace */
     const G = GAIT104_T.get(F.uid); F.R = (G && G.R0 && G.R) || REF_R * R.leg * F.sz / ST16.leg * F.step;
     const was = F.was = F.moving; F.moving = F.tread || (F.v > (was ? .09 : .16) && F.still < .045 && (mvf || 0) + F.m > .012) ? 1 : 0;
-    F.low = !CFG.low || o.fight || o.carry63 || F.air > .08 ? 0 : me ? P.onGround && !P.inWater && !P.dead ? stand16(T) : 0 : API.lowOf ? API.lowOf(dn, o) || 0 : 0;
+    { const to = !CFG.low || o.fight || o.carry63 || F.air > .24 ? 0 : API.lowOf ? API.lowOf(dn, o) || 0 : me && !P.inWater && !P.dead ? stand16(T) : 0; F.low = fresh ? to : F.low + clamp(to - F.low, -5 * dt, 5 * dt); }   /* on rough ground and in a low run she is off it for a moment: that is no reason to stand up */
     const ve = scaled(F.v, F.R); F.w = ss(.05, .42, F.v); { const to = st16RunAmt(ve), most = fresh ? 1 : dt * 5; F.r += clamp(to - F.r, -most, most); } F.q = clamp((ve - 3) / 5.8, 0, 1); F.U = R.leg * F.sz; F.V = R.leg * F.sy; F.S = strideM(F.v, F.R); F.s = F.S / F.U;
     F.beta = (F.r < 1 ? (1 - F.r) * st16Duty(0, F.s) : 0) + (F.r > 0 ? F.r * st16Duty(1, F.s) : 0); F.xc = (F.r < 1 ? (1 - F.r) * st16Reach(0, F.s, F.beta) : 0) + (F.r > 0 ? F.r * st16Reach(1, F.s, st16Duty(1, F.s)) : 0);
     if (fresh || F.tread) F.br = 0; else F.br += (clamp((F.v0 - F.v) / dt / 9, -.6, 1) - F.br) * (1 - exp(-dt * 10)); F.v0 = F.v; F.xc += F.br * .11 * (F.back ? -1 : 1);   /* slowing down, the foot is set down further ahead to brake with; speeding up, under the body */
@@ -500,7 +500,7 @@ HH.stride16 = (() => {
       if (begin) { f.fresh = 0; f.ny = ng; f.wx = snap === 1 ? f.sx : nx - F.tx * F.S; f.wz = snap === 1 ? f.sz : nz - F.tz * F.S; over(F, f, nx, nz); f.up = f.uo = 0; f.plan = 0; f.eg = max(E1(f), 0);
         if (snap === 1) { const i = (ng - f.oy) / max(.2, hypot2(nx - f.wx, nz - f.wz)); F.grade += (min(1.2, abs(i)) - F.grade) * .6; F.up = f.rest ? .5 * i : i; } }
       else { f.ny += (ng - f.ny) * (1 - exp(-dt * 16)); if (f.plan) { f.plan = 0; over(F, f, nx, nz); f.eg = max(f.eg, E1(f)); re = 1; } }
-      const held = f.eg > .02 ? -min(.17, .6 * f.eg) * ss(0, .14, u) * (1 - ss(.18, .55, u)) : 0;   /* close in front of a step the foot goes up before it goes on */
+      const held = f.eg > .02 ? -min(.17 + .04 * F.low, (.6 + .3 * F.low) * f.eg) * ss(0, .14 - .07 * F.low, u) * (1 - ss(.18, .55, u)) : 0;   /* close in front of a step the foot goes up before it goes on */
       ax = x + F.ax * (xa * U + va + held) + rx * vb; az = z + F.az * (xa * U + va + held) + rz * vb;
       const gx = nx - f.wx, gz = nz - f.wz, way = clamp(((ax - f.wx) * gx + (az - f.wz) * gz) / max(.0025, gx * gx + gz * gz), 0, 1);   /* the sole follows the line of the ground, and goes over whatever stands up from it in one long curve that begins as the foot leaves */
       { const e = overAt(f, way), to = (e > .003 ? e + min(.014, e) : 0) * ss(0, lerp(.10, .30, min(1, f.eg / .15)), u) * (1 - ss(.88, 1, way)); if (re) f.uo = f.up - to; f.uo *= exp(-dt * 13); f.up = to + f.uo; }
@@ -595,6 +595,7 @@ HH.stride16 = (() => {
   /* jumps start from the legs of this stride */
   { const old = jc124Player; jc124Player = function (A, D, dn, o) {
       const F = CUR.F; if (off() || CUR.dn !== dn || A.legs) return old.apply(this, arguments);
+      if (F.low > .5 && !P.onGround && (P.vy || 0) < 1 && F.air < .25) return;   /* low down the ground drops away from her for a moment, over stones and down a bank: her legs reach after it, that is no jump */
       hush = CFG.low && F.near ? 1 : 0; tableLegs(F); const add = (hipH(F) - 1) * CUR.R.leg; A.legs = LG; A.P0[0] += add;
       let r; try { r = old.apply(this, arguments); } finally { hush = 0; } if (A.legs === LG) { A.legs = null; A.P0[0] -= add; } return r; }; }
   /* ---------- LOW DOWN ----------
@@ -603,7 +604,9 @@ HH.stride16 = (() => {
      look for a place and go over what is in the way, and thigh and shin fold as far as the hips ask. The heel comes up when the ankle can give no more. */
   let hush = 0; const sw16 = stanceWeight16, stand16 = t => sw16(!!CB.crouch, t); stanceWeight16 = function (l, t) { return hush ? 0 : sw16(l, t); };
   HH.on('poseBones:pose', function (A, D, dn, o) {
-    const F = CUR.F; if (!F || CUR.dn !== dn || !A || !(F.low > .001) || A.legs || o && (o.air124 || A.air124)) return;
+    const F = CUR.F; if (!F || CUR.dn !== dn || !A || !(F.low > .001)) return;
+    if (o && (o.air124 || A.air124)) { if (A.legs) { const k = F.low * F.low, L = A.legs; for (let i = 0; i < 4; i++) L[i] = lerp(L[i], i & 1 ? -1.35 : .75, k); A.P0[0] -= .262 * D.legLen * k; A.T1[0] = lerp(A.T1[0], -.34, k); } return; }   /* a jump out of a crouch: the legs stretch as she leaves */
+    if (A.legs) return;
     try {
       const k = F.low, ph = F.ph, s = sin(ph), v = F.v, mv = ss(.05, 1.1, v), fast = ss(1.65, 3.38, v) * mv, up = max(0, F.inc) * F.w, dn1 = max(0, -F.inc) * F.w, side = abs(F.cross) * F.w, T = A.T1, H = A.H1, Q = A.P0;
       Q[0] -= (.262 + .012 * mv - .02 * fast - .03 * up) * D.legLen * k; if (v < .3) Q[0] += sin((A.t || 0) * 1.5) * .006 * (1 - mv) * k;
