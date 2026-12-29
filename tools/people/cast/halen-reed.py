@@ -47,6 +47,21 @@ BONES = [
     ([(60, 24), (60, 38)], -.8, 13., 5)]                                         # the temple
 
 
+def close(P0, P, part):
+    """the lining of the mouth, and whatever else meets the skin at one line, goes along where only the skin was moved: it stood .8 mm off his lips at the corners (tools/creator/check.py found it, 29 Dec 2026)"""
+    from scipy.spatial import cKDTree
+    sk, no = np.flatnonzero(part == 0), np.flatnonzero(part == 3); d, k = cKDTree(P0[sk]).query(P0[no]); on = d < 2e-5
+    if not on.any(): return
+    rim = no[on]; by = P[sk[k[on]]] - P[rim]; d, k = cKDTree(P0[rim]).query(P0[no], k=6); w = 1 / (d + 1e-6) ** 2; P[no] += (by[k] * (w / w.sum(1, keepdims=True))[..., None]).sum(1) * np.exp(-(d[:, :1] / .005) ** 2)
+
+
+def clear(P0, eyes0, P, eyes):
+    """no point of a lid inside the ball it lies on that did not lie in it on the shared head"""
+    for a, b in zip(eyes0, eyes):
+        was = np.linalg.norm(P0 - a[:3], axis=1) - a[3]; v = P - b[:3]; d = np.linalg.norm(v, axis=1); m = (was > -5e-5) & (d < b[3] + 2e-5); P[m] = b[:3] + v[m] / d[m, None] * (b[3] + 2e-5)
+        if m.any(): print('lid points lifted out of the ball:', int(m.sum()))
+
+
 def face(P, I, eyes, part, say=False):
     """the last hand on the finished head (../sculpt.py); P and eyes are changed in place, in metres"""
     import sculpt as K, nose; S, g = K.S, K.g; P0, eyes0 = P.copy(), eyes.copy(); sk = part == 0; x, y, z = P.T; sg = np.sign(x); hd = P[:, 1] > eyes[0, 1] - .175
@@ -62,7 +77,9 @@ def face(P, I, eyes, part, say=False):
     # the fold of the upper lid runs down over the inner corner (three skulls in four of the fifty had the bone for it), and the lid itself hangs low and thick
     u, v, z = mm(); P[:, 1] -= (1.5 * g(u, 20.5, 3.4) * g(v, 1.6, 3.0) + .9 * S(22, 27, u) * S(47, 38, u) * g(v, 6.2, 2.6)) * (z > eyes[0, 2] * 1000 - 4) * sk / 1000; P[:, 2] += .7 * g(u, 19.5, 3.0) * g(v, .4, 3.4) * (z > eyes[0, 2] * 1000 - 2) * sk / 1000
     u, v, z = mm(); P[:, 2] += (1.5 * g(v, -78, 6.) + .8 * g(v, -63, 5.)) * (1 - S(12, 27, u)) * S(20, 34, z) * sk / 1000          # full lips
+    close(P0, P, part)
     import photofit; photofit.carry(P, eyes, 'halen-reed')          # and all of it onto his photos (below)
+    clear(P0, eyes0, P, eyes)
 
 
 # ---------- his photos (../photofit.py): what was read off docs/concepts/halen/face.jpg, in picture elements, so one head fits all three. Jessie, 29 Dec 2026: "he should look exactly like in the photos, compare from every angle"
