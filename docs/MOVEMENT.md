@@ -153,6 +153,16 @@ Jessie, of the walk home: "her walking style does look a little weird. Consideri
   - **Not solved to the end:** the steep stones before house doors (30 to 35 cm high, less than a foot deep): a moving foot still brushes an edge by about 3 cm for a picture or two, a shin by up to 5. Those steps are steeper than people build them.
 - **Gaps:** the study's stride on a treadmill grows uphill, at the treadmill's speed; the shorter steps here are for free walking on steep, uneven ground and are not sourced. No source gave exact degrees, step width or arm swing by grade.
 
+## One step up, in the middle of a walk (29 Dec 2026, `055zzzzzz1-stride.js`, `walkUp`)
+**Before:** a bank or a step between .28 and .72 m stopped the walk, and the body was lifted onto it in about .35 s, however slowly one came. Lisuna, strolling home at 1.4 m/s, covered 1.2 m in that time: she darted.
+- People who step over something while walking keep the length of their step and get slower, the more so the higher it is: in young adults the leading leg's speed fell from about 61 to 48 (a fifth) between a tenth and three tenths of
+  the leg's length, with the step staying the same length [S, read as a search summary only: [obstacle table](https://pmc.ncbi.nlm.nih.gov/articles/PMC4905923/table/tbl_004)].
+- The leading leg does the lifting: it raises the body by straightening on the higher ground [S, same: [curb study](https://www.purdue.edu/hhs/hk/Biomechanics-MotorBehavior/wp-content/uploads/2020/12/2020_CurbKineticSynergies_JOB.pdf)].
+- **Gap:** no study found that measures one step of 30 to 70 cm up out of a steady walk.
+
+**Now [G from the above]:** the step takes as long as its way does at the speed they came with, less six tenths of a per cent for each centimetre of height (a fifth slower at 36 cm). Up to .46 m the walking legs do it, foot by foot on the
+ground that is there; above that the old lifted knee, in the same slower time. Whoever comes running goes up as before. Everybody who is played has it.
+
 ## Cloth on the legs (`055zzzzzz2-cloth-on-legs.js`, `HH.legcloth16`)
 Full strides pushed the legs out through long dresses, and the short tunic already had holes in the old walk.
 - In the people's vertex shader, hanging cloth asks how far each leg stands out past it, front and back, and rests on the

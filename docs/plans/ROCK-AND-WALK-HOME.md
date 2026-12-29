@@ -4,7 +4,9 @@ The main menu is Lisuna on her rock. Choosing The Story makes her get up and wal
 the game needs time she stops, the wind blows, and she walks on. Then the next step is the player's, and [Four Doors](../scripts/lisuna/day-01/four-doors/README.md)
 begins (task 71).
 
-**Status, 28 December 2026: planned, nothing built.** This plan replaces task 61. It was written from reading the code at 1.14.35; what is
+**Status, 29 December 2026: built, and live on `main` in 1.14.61** with 71, 72 and 61. Section 14 says what is where and what is left; the sections before it are the plan as it was made.
+
+**The plan, 28 December 2026.** This plan replaces task 61. It was written from reading the code at 1.14.35; what is
 marked [read] was seen in the code, [G] is a judgment, [P] is proposed and can be changed by Jessie. Nothing here has been run.
 
 ## 1. What Jessie decided, in her words
@@ -213,6 +215,59 @@ To be filled in at step 0.
 `055zzzA` (version line, camera and trees) · `055zzzB` and `game/index.html` (loading pictures, first touch) · `000-b-shader-book` (shaders sent while the title shows: leave it air) ·
 `docs/IPHONE.md` · `docs/PERFORMANCE-MISTAKES.md` · `docs/MOVEMENT.md` · `docs/research/HAIR-MOTION.md`
 
-## 13. Handoff
+## 13. Agreed with Jessie on 29 December 2026
 
-Nothing built. **Next:** claim row 73, then step 0.
+Jessie, after the voice recordings came in, about two changes to the script: "Let's do your suggested changes."
+
+1. **Ivo shouts about 65 ft (20 m) from home,** as the lit door comes into view, not at 30 ft. From his shout to the end of line 09 is about 18 seconds of recorded voice; 30 ft is about 7 seconds of walking. She walks into the laughing.
+2. **The player takes over about 260 ft (80 m) from home,** in the middle of a step and before the first door, so all three doors are walked, never watched. The last shots of the loading walk (bank, far, smoke) play only when a phone needs longer.
+
+Both are written into the script (`tools/scripts/missions/four-doors.py` and the pages made from it).
+
+**Nothing goes live before Jessie has seen a video of the whole thing, rock to front door, with the voices in it, and has said yes.**
+
+## 14. Handoff
+
+Branch `claude/peaceful-bohr-b2y8op`; the row for 73 in `docs/unfinished-work.md` has the newest state. Built so far:
+
+| File | What it does |
+|---|---|
+| `055zzzzzzzm-her-shore.js` | Her rock and the worn path from it to the Reed House, on every story island, the same every time |
+| `055zzzzzzzn-title-shore.js` | The title: she sits on the rock at sunset, on the new Story's own island |
+| `055zzzzzzzo-walk-home.js` | She gets up and walks; that walk is the loading screen |
+| `055zzzzzzzl-wind-hair.js` | The wind in her hair |
+| `055zzzzzzzp-four-doors.js` | The fallen house, the tied house and Aulinai's house beside the path, with their doors. They stay in the world |
+| `055zzzzzzzq-doors-walk.js` | Four Doors itself: from the step on which she is handed to the player to the black, the name of the game and supper. The voices, the captions, the knock |
+| `055zzzk-birthday.js` | The two small cups at supper (72) |
+| `055zzzzf-fallen-rest.js` | A fallen trunk turns or shortens to keep off a path people use every day |
+| `055zzzzx-story-replay.js` | "Walk home" in the list of missions to play again |
+
+**State, 29 December 2026, night: live in 1.14.61.** It plays in one piece from the menu to supper, with the voices and Jessie's two songs. Jessie saw the first video and said "it's honestly a really good start though. I love it", with three
+things to change: her hair floated once she was up, she walked through banks and steps, and her stride should go by the ground. All three are done (`055zzzzzzzu`, `055zzzzzzzs`, and the legs of `HH.stride16`, which everybody has).
+
+**What the looking found, and what was done:**
+
+| Seen | Why | Done |
+|---|---|---|
+| She stood at the door with bent knees and her arms out | A physics step of almost no time marked her as in the air, and she was held still on it | `moveBody` in 001 |
+| She hung in the air as she left the door | She walked while she turned, and the arc took her up on the foot of the wall | She turns on her feet first |
+| A trunk lay across her path | Trees fall by chance and nobody asked the path | `FALLEN16.clear` |
+| A trunk stood before the lens by the foam | The lens stands where the tree by her rock is | That tree is not drawn in that one shot, and comes back |
+| The clay goat could not be seen from the way | It is as big as a hand | The ruin's shot is from the doorway: the goat near, she goes by behind it |
+| Where the film ends the picture turned 25 degrees at once, and for a third of a second there were two of her | The game's own lens stands elsewhere than the film's. A slow turn between them was there at first but did nothing: **"reduce motion" is on for everybody unless they turn it off** (`DEF.reduce` in 000), and tests that turn it off do not see what players see | `HH.shots16.takeOver`: the game's lens starts where the film's stood and glides to its own place in 2.6 s, whatever that setting says |
+| At the same moment she stopped dead until a thumb was on the stick | Nobody told her to go on | She walks on along the path for 5 s or until the thumb is there (`goes` in 055zzzzzzzq). "Hold Y" comes up 5 s later, not on the seam |
+| Her hair was black in full sun, and in the film she had no shadow at all | 031 cast a stiff doll 1.75 m tall for each person of a scene, and her head stood in its chest; in the title its drawing was never made | `055zzzzzzzr`: the shadow of the body as it is drawn, for everybody in an acted scene |
+| A bright green triangle by the door of home | Grass cells inside a house's wall kept the first flat picture of grass | 009 `natFaces` |
+| A black hole in the grass beside Aulinai's house | The ring of earth round a stone house is hidden, and on a slope the fill under it was hidden too | `055zzzzzzzs`, for every stone house |
+| A third of a second of black where the film hands her over, in one recording out of three | Near water the mirror is drawn inside the picture and ends with the same call; the "last picture" was sometimes taken there, from an empty screen | Nothing is taken while something else than the screen is drawn on, and a black one is taken again (`inside`, `dark` in 055zzzzzzzo). Test: `tests/no-black.cjs` |
+| In the last shot of the film she swung round 100 degrees, her hair flying | The drawn body turns after her heading slowly (023), and a cut gave it a new heading | At a cut her body faces the way she goes (`feet`) |
+| She rose stiff-haired, the hair standing off her back | Nothing pressed it down once she moved | `055zzzzzzzu`: weight and wind by hair lock; standing she gathers it and lays it over her right shoulder (from Jessie's own acted video; the video is not in the repository) |
+
+**Found in WebKit (the engine of every iPhone browser) before it went live:** the island behind the menu was asked for while the phone's saves were still opening; it was put aside and forgotten, and the title stayed black for good. It waits for `EsmaruStore.ready` now (`tests/title-late-saves.cjs`). On touch a tap on Aulinai's door counts before and after the word for it is on the screen, as on a controller.
+
+**For whoever writes a test:** `tests/xbox-pad.cjs` begins the Story the old short way (`__filmFirst16`), so forty tests of other things need not walk home first. Set `window.__rockFirst16 = 1` before it to have the opening as players do. In a filmed walk the stick points in the picture: at the tied door the lens looks at her face, and "down" is the door.
+
+**"Do you own slaves?"** is asked in the boat at the end of the first night, where Mateo first appears (`tests/boat-question.cjs` passes, held and freed).
+
+**Left for later:** the small cups at supper looked at from close by; her hand along the ruin's wall and lifting over the goat; sand falling from her hand (storyboard 4); a boulder or two by the path with her hand on it (7);
+other islands walked to the end with the voices (the path itself is tested on six). **What the title shows once a game is under way** is work sheet row 90 and is being talked over with Jessie.

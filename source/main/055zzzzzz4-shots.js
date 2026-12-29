@@ -47,6 +47,8 @@ HH.shots16 = (() => {
     dara: { cues: [[0, BEHIND, 0, 0], [.35, AHEAD, 0, 1], [.88, BESIDE, 0, 0]] },
     escort: { with: 'Asha Wren', walk: 'asha', cues: [[0, BESIDE, 0, 1], [.2, AHEAD, 0, 1], [.5, BEHIND, 0, 0], [.75, AHEAD, 0, 0]] },
     longway: { with: 'Asha Wren', walk: 'asha', cues: [[0, BESIDE, 0, 1], [.2, AHEAD, 0, 1], [.55, FAR, HELD, 0], [.8, BEHIND, 0, 1]] },
+    rockhome: { one: 1, stay: 1, cues: [[0, BEHIND, 0, 1]] },   /* the last of the walk home from her rock (HH.walkHome16): the film goes on, so past a tree the lens comes in close and out again instead of going into her eyes */
+    doors16: { one: 1, stay: 1, cues: [[0, BEHIND, 0, 1]] },   /* past the four doors (055zzzzzzzq): behind her like the end of the film; the pictures at the doors are that scene's own */
     rescue: { one: 1, cues: [[0, BEHIND, 0, 1]] },
     treeline: { one: 1, cues: [[0, BEHIND, 0, 1]] },
     homeward: { cues: [[0, AHEAD, 0, 1], [.35, FAR, HELD, 0], [.7, BESIDE, 0, 1]] },
@@ -215,6 +217,7 @@ HH.shots16 = (() => {
   }
   // The way the walk runs round her; when she has strayed, the way back to it.
   function pathYaw() {
+    if (PLANS[D.leg] && PLANS[D.leg].stay) { const a = min(RT.len, W.s + 1.7), dx = lerpAt(RT.x, a) - P.x, dz = lerpAt(RT.z, a) - P.z; if (dx * dx + dz * dz > .5) return atan2(-dx, -dz); }   /* her last steps home: held forward, the stick brings her back onto the middle of the path (29 Dec: beside it she ran into the old dragon tree at the door) */
     const y = lerpAt(RT.cam, W.s + .8), o = abs(W.off); if (o < 3) return y;
     const a = min(RT.len, W.s + 6), h = atan2(-(lerpAt(RT.x, a) - P.x), -(lerpAt(RT.z, a) - P.z)); return y + wrap(h - y) * clip((o - 3) / 5, 0, .85);
   }
@@ -517,7 +520,7 @@ HH.shots16 = (() => {
   const upOf = () => rig(CUR.kind) ? Z[PATH] + (CUR.kind === CLOSE ? Z[ORB] : RIG[CUR.kind].pan * RAD * (Z[ORB] >= 0 ? 1 : -1)) : CUR.kind ? Z[YAW] : P.yaw;
   let path0 = 0;
   const stick = {
-    on: false, live: true, ref: 0, off: 0, kept: false, a0: 0, view: true, viewAt: -1e9, last: 0, a: 0,
+    on: false, live: true, ref: 0, off: 0, kept: false, a0: 0, view: true, viewAt: -1e9, last: 0, a: 0, face: NaN, way: 0,
     take() { this.kept = false; this.live = rig(CUR.kind); if (this.live) this.off = upOf() - Z[PATH]; else this.ref = upOf(); },
     now() { return this.live ? Z[PATH] + this.off : this.ref; },
     cut() { if (this.on) { if (!this.kept) this.a0 = this.a; this.kept = true; } }
@@ -530,6 +533,7 @@ HH.shots16 = (() => {
       const mx = dead(ax[0] || 0) + (held.has('KeyD') ? 1 : 0) - (held.has('KeyA') ? 1 : 0), mz = (held.has('KeyW') || held.has('ArrowUp') || b[12] || drag ? 1 : -dead(ax[1] || 0)) - (held.has('KeyS') || held.has('ArrowDown') ? 1 : 0);
       const lx = dead(ax[2] || 0) + (drag ? clip(drag.dx / 100, -1, 1) : 0) + (held.has('ArrowRight') ? 1 : 0) - (held.has('ArrowLeft') ? 1 : 0), ly = dead(ax[3] || 0) + (drag ? clip(drag.dy / 120, -1, 1) : 0);
       const k = trail?.freeze || trail?.busy ? 0 : min(1, hypot(mx, mz)), a = atan2(mx, mz), film = wanted() && plan && (live || D.leg === (trail ? leg : 'woods') && M.eyes !== 'start');
+      if (k < .02 || live || stick.kept || abs(a) < 1.6) stick.face = NaN;
       if (k < .02) stick.on = false;
       else {
         if (!stick.on) { stick.on = true; stick.a = a; stick.take(); }
@@ -546,7 +550,12 @@ HH.shots16 = (() => {
         // She turns like a person: quick to start, never in one frame, and slower on her feet through a sharp turn.
         // Through her eyes, with nothing kept from the shot before: pushing aside turns her, and "up" takes the bends of the walk.
         let diff = stick.now() - a - P.yaw; if (live || stick.kept) { diff = wrap(diff); rate += clip(diff * 9, -6.4, 6.4); slow = abs(diff) > 1.9 ? .35 : abs(diff) > 1 ? .7 : 1; }
-        else { rate += -sin(a) * k * (abs(a) > 1.9 ? 3.4 : 2.5) + (dt ? clip(bend / dt, -1.2, 1.2) * cos(a) : 0); slow = abs(a) > 1.9 ? .3 : 1; }
+        else if (abs(a) > 1.9 || stick.face === stick.face) {
+          // Pulled back, she turns round on her feet, the way she faced then plus where the stick points, and walks on. (It was only turned by how far aside the stick was: pulled straight back she walked slowly forward, for ever against a door. 73)
+          if (stick.face !== stick.face) { stick.face = P.yaw; stick.way = 0; } diff = wrap(stick.face - a - P.yaw); if (abs(diff) > 2.6) diff = abs(diff) * (stick.way || (stick.way = diff < 0 ? -1 : 1));
+          rate += clip(diff * 7, -3.4, 3.4); slow = abs(diff) > 1 ? .25 : 1;
+        }
+        else { rate += -sin(a) * k * 2.5 + (dt ? clip(bend / dt, -1.2, 1.2) * cos(a) : 0); slow = 1; }
         HAND.k = k * slow;
       }
       spring(TURN, rate, 22, dt); HAND.yaw = P.yaw + Z[TURN] * dt; return HAND;
@@ -582,15 +591,19 @@ HH.shots16 = (() => {
         if (!rig(CUR.kind)) swing(PATH, pathYaw(), 3.4, 1.15, dt);
         if (MIX.dir >= 0 && !still(plan, dt)) direct(dt);
         D.sweep += dt; if (D.sweep >= .1) { D.sweep = 0; if (CUR.kind) sweep(); }
-        if (CUR.kind && D.tight > (plan.one || left() < 10 || D.away > .5 ? .35 : .15) && !(CUR.kind === BEHIND && D.tight < 1.5 && D.bNow >= .75 && opensAhead())) cutTo(CUR.kind !== BEHIND && ride(BEHIND, 1.5) || eyes(), 'tight');
+        if (CUR.kind && D.tight > (plan.stay && D.bNow >= .5 ? 2.5 : plan.one || left() < 10 || D.away > .5 ? .35 : .15) && !(CUR.kind === BEHIND && D.tight < 1.5 && D.bNow >= .75 && opensAhead())) cutTo(CUR.kind !== BEHIND && ride(BEHIND, 1.5) || eyes(), 'tight');
       }
       if (CUR.kind) operate(dt);
       if (blend(dt, L, a)) { act.camera = SHOT; M.live = true; M.eyes = ''; MIX.seen = true; return; }
       if (!CUR.kind) { M.live = false; MIX.seen = true; M.eyes = held ? W.stray ? 'stray' : 'busy' : 'shot'; return; }
+      if (FROM.on) { FROM.t += dt; const u = min(1, FROM.t / FROM.len), e = 1 - u * u * u * (10 + u * (6 * u - 15)); if (u >= 1) FROM.on = false; SHOT.x += (P.x + FROM.x - SHOT.x) * e; SHOT.y += (P.y + FROM.y - SHOT.y) * e; SHOT.z += (P.z + FROM.z - SHOT.z) * e; SHOT.yaw += wrap(FROM.yaw - SHOT.yaw) * e; SHOT.pitch += (FROM.pitch - SHOT.pitch) * e; SHOT.fov += (FROM.fov - SHOT.fov) * e; }
       act.camera = SHOT; if (a) a.eyes16 = false; M.live = true; M.eyes = ''; MIX.seen = false;
     } catch (e) { M.err = 'stage ' + (e.stack || e); M.live = false; }
     finally { const ms = performance.now() - t0; M.ms += ms; M.frames++; if (ms > M.msMax) M.msMax = ms; }
   }
+  /* A picture of a scene's own ends and the walk is the player's: this lens starts exactly where that one stood, against her, and goes to its own place in len seconds (055zzzzzzzo). e: {x, y, z from her, yaw, pitch, fov in degrees}. With "reduce motion" too (it is on unless somebody turns it off): a slow turn is gentler than a jump of 25 degrees */
+  const FROM = { on: false, t: 0, len: 2.4, x: 0, y: 0, z: 0, yaw: 0, pitch: 0, fov: 45 };
+  function takeOver(e, len) { FROM.on = !!e; if (!e) return; FROM.t = 0; FROM.len = len || 2.4; FROM.x = e.x; FROM.y = e.y; FROM.z = e.z; FROM.yaw = e.yaw; FROM.pitch = e.pitch; FROM.fov = e.fov; }
   // She has stopped. After four seconds the lens comes to her face, side on, and drifts nearer while she stands [S: Until Dawn].
   function still(plan, dt) {
     if (CUR.kind === CLOSE) {
@@ -648,6 +661,8 @@ HH.shots16 = (() => {
     try { if (o && o.chase16 && !o.eyes16 && M.live && !o._an119 && pk119Pose(A, D, dn, o)) { o._an119 = true; o.ol119 = 1; } } catch (e) { M.err = 'pose ' + e.message; }
   }, { id: 'poseBones:pose@shots16', owner: 'lead', order: 1192 });
   function trace() { return { on: wanted(), live: M.live, eyes: M.eyes, err: M.err, leg: RT.leg, len: +RT.len.toFixed(1), s: +W.s.toFixed(1), off: +W.off.toFixed(2), kind: NAME[CUR.kind], side: CUR.side, cue: D.cue, t: +D.t.toFixed(2), next: NXT.ok ? NAME[NXT.kind] : '', tried: D.n, seen: D.seen, k: +Z[BOOM].toFixed(2), orb: Math.round(Z[ORB] / RAD), tight: +D.tight.toFixed(2), mix: +MIX.k.toFixed(2), nCuts: M.nCuts, nMoves: M.nMoves, clutter: G.n, x: SHOT.x, y: SHOT.y, z: SHOT.z, yaw: SHOT.yaw, pitch: SHOT.pitch, fov: SHOT.fov, ms: M.frames ? +(M.ms / M.frames).toFixed(3) : 0, msMax: +M.msMax.toFixed(2), tests: M.tests, frames: M.frames, cuts: M.cuts }; }
-  return { M, steer, stage, rest, shows, trace, PLANS, RIG, SHOT, lab: { MOON, offer, sample, judge, TRY, STEPS, stride, lay, GROUP, survey, RT, W, D, CUR, NXT, G, Z, TRK, RAY, RS, FAN, boom, room, cover, hill, sees, standRoom, backdrop, lerpAt, pathYaw, holds, bake, wall }, get live() { return on(); }, wanted, flip, moon };
+  /* after a picture of a scene's own: a stick still held forward means along the way again, as this lens sees it (what it meant before the cut was the scene's, 055zzzzzzzq) */
+  function anew() { stick.on = stick.kept = false; }
+  return { M, steer, stage, rest, anew, takeOver, shows, trace, PLANS, RIG, SHOT, lab: { MOON, FROM, offer, sample, judge, TRY, STEPS, stride, lay, GROUP, survey, RT, W, D, CUR, NXT, G, Z, TRK, RAY, RS, FAN, boom, room, cover, hill, sees, standRoom, backdrop, lerpAt, pathYaw, holds, bake, wall }, get live() { return on(); }, wanted, flip, moon };
 })();
 /* ===================== [SHOTS 16] END ===================== */

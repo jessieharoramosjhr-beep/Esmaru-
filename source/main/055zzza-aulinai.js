@@ -65,7 +65,7 @@ HH.firstStrand=(()=>{
       if(y<=SEA+1||y>SEA+4||!standOK(x,y,z)||canPlaceProp(PROP_TYPES.body,x,y,z,0)!==null)continue;
       if(![5,-5,5*SX,-5*SX].some(o=>wet[x+z*SX+o]))continue;
       const i=x+z*SX;
-      candidates.push({x,y,z,score:Math.abs(dist-32)+Math.max(0,dist-94)+3*(y-SEA)+(clear[i]?0:near[i]?90:400)});
+      candidates.push({x,y,z,score:Math.abs(dist-32)+Math.max(0,dist-94)+3*(y-SEA)+(clear[i]?0:near[i]?90:400)+(HH.herShore16?.away?.(x,z)||0)});
     }
     // Like cinema117's bay search, reject river mouths. Check room for the hull on both sides.
     for(const q of candidates){

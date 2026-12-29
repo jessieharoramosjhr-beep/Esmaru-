@@ -28,7 +28,7 @@ HH.effort16 = (() => {
   const fail = e => { if (!E.err) { E.err = String(e && e.stack || e).slice(0, 300); console.warn('effort16', e); } };
   function her() { const t = performance.now(); if (t - whoAt > 250 || t < whoAt) { whoAt = t; try { mine = playerDNA()?.castId === 'orig.lisuna'; } catch (_) { mine = false; } } return mine; }
   /* on her own two feet, on land */
-  E.on = () => { if (!CFG.use || !her() || P.flying || P.dead || isCreative()) return false; try { return !(riding() || SW119.swim || PK119.a || P.headWater); } catch (_) { return true; } };
+  E.on = () => { if (!CFG.use || !her() || P.flying || P.dead || isCreative()) return false; try { return !(riding() || SW119.swim || PK119.a && !PK119.a.walk16 || P.headWater); } catch (_) { return true; } };
 
   /* ---------- the pure rules (tests/her-run-rules.cjs runs these alone) ---------- */
   /* === RULES BEGIN === */

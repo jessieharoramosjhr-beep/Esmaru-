@@ -284,7 +284,7 @@ HH.stand16 = (() => {
     if (o.pose117 && !FREE117[o.pose117]) return 0; const F = o.face; if (F && (F.dead || F.lid >= 1)) return 0;
     if (r.e && r.e.rx && r.e.rx._on > 0) return 0;   /* just hit: the blow has the body */
     const a = o.act; let k = 1; if (a) { if (a.raw) return 0; if (a.u && a.uw > 0 && !SOFT[a.u]) k = 1 - a.uw; if (a.g && a.gw > 0 && !(a.g in { sad: 1, grief: 1, happy: 1, elder: 1, tired: 1, skip: 1 })) k = min(k, 1 - a.gw); }
-    if (o.player63) { try { if (P.riding || P.flying || SW119.swim || PK119.a) return 0; if (typeof SIT129 !== 'undefined' && SIT129.on) return 0; } catch (_) {} }
+    if (o.player63) { try { if (P.riding || P.flying || SW119.swim || PK119.a && !PK119.a.walk16) return 0; if (typeof SIT129 !== 'undefined' && SIT129.on) return 0; } catch (_) {} }
     return k;
   }
 

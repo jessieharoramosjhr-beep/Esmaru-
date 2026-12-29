@@ -47,7 +47,7 @@ HH.story16=(()=>{
   const KEPT={...DAY,foldKnock:true,fold:'kept'},TOLD={...DAY,foldKnock:false,fold:'told',account:'seen'};
   const MEET={told:false,bread:false,knocked:false,noise:1,warning:'silent',lamp:'dark',trust:false,cord:'wrist',post:'guard'};
   const CHAPTERS=[
-    ['The Second Knock',[['supper','The birthday supper'],['supperReply16','Follow Aulinai',B0],['crawl16','Crawl to the trees',B0]]],
+    ['The Second Knock',[['doors16','Walk home',{doors16:{}}],['supper','The birthday supper'],['supperReply16','Follow Aulinai',B0],['crawl16','Crawl to the trees',B0]]],
     ['A Light to Come Home To',[['lamp','Reach the homecoming light',N1],['home','Go home to Ralena',{...N1,lamp:'dark'}]]],
     ['The Cliff Watch',[['weaver','Find Asha on the spring path',{...N1,lamp:'dark',trust:false}],
       ['ridge','Reach Ivo below the skyline',{...N1,lamp:'dark',trust:false,cord:'wrist'}]]],
@@ -63,6 +63,8 @@ HH.story16=(()=>{
     // for the fight's outcome: she has the knife, the bone stayed where it was, one wound.
     ['The Third Night',[['homeward','Return to Ralena',MEET],['escape','Leave the village unseen',MEET]]]
   ];
+  // Her walk past the four doors (055zzzzzzzq) comes before the supper and has no leg of its own in the save: story.doors16 is there and not done.
+  const legOf=L=>L?.leg||(L?.story?.doors16&&!L.story.doors16.done&&HH.doorsWalk16?.ready(L.story)?'doors16':null);
   const MISSIONS=[];
   for(const [chapter,list] of CHAPTERS)for(const [id,name,story,also] of list)
     MISSIONS.push({id,name,chapter,leg:id==='supper'?null:id,story:story||null,also:also||[]});
@@ -173,14 +175,14 @@ HH.story16=(()=>{
     if(ns)HH.shore18.nightSave=function(state){
       if(hold)return true;
       const r=ns.apply(this,arguments);
-      try{if(r!==false&&act&&!act.later)checkpointed(state?.leg)}catch(e){note(e)}
+      try{if(r!==false&&act&&!act.later)checkpointed(legOf(state))}catch(e){note(e)}
       return r;
     }; }
   // ---------- her act: where it starts, its island, its end ----------
   { const play0=HH.firstNight.play;
     HH.firstNight.play=function(root,next){
       let later=false,leg=null;
-      try{later=!!HH.whoWakes16?.saved?.();if(!later)leg=HH.shore18?.state?.()?.lisuna?.leg||null}catch(e){note(e)}
+      try{later=!!HH.whoWakes16?.saved?.();if(!later)leg=legOf(HH.shore18?.state?.()?.lisuna)}catch(e){note(e)}
       act={root,later};cur={leg,done:false};last9=true;   // a Start still held from the menu does not open the pause
       if(!later)try{arrive(leg);if(!replay())mark(byLeg(leg)?.id)}catch(e){note(e)}
       const chapter=play0.call(this,root,outcome=>{
@@ -507,7 +509,7 @@ ${rp?`<button data-p="leave">Leave the replay<small>${from?.slot?'Back to your o
     if(!m){setState(null);busy=false;return false}
     wipe();
     setState({run:m.id,from:st.from});
-    HH.firstNight.stage(m.leg?{pending:true,leg:m.leg,story:JSON.parse(JSON.stringify(m.story))}:{pending:true});
+    HH.firstNight.stage(m.leg?{pending:true,leg:m.id==='doors16'?null:m.leg,story:JSON.parse(JSON.stringify(m.story))}:{pending:true});
     // The sisters' question belongs to a new Story of her own; a replay answers it as her last Story did.
     try{const S16=window.SISTERS16,a=S16?.last||'freed';if(S16)S16.pending=a;sessionStorage.setItem('sisters16',a)}catch(_){}
     let ok=false;launching=true;
@@ -534,12 +536,13 @@ ${rp?`<button data-p="leave">Leave the replay<small>${from?.slot?'Back to your o
     const ready=window.EsmaruStore?.ready;
     (ready&&typeof ready.then==='function'?ready:Promise.resolve()).then(wipe,wipe);
   })();
-  Object.assign(api,{chapters:CHAPTERS,missions:MISSIONS,skippable:SKIP,tries:TRIES,played,mark,
-    get open(){return open},get replay(){return replay()},get leg(){return cur.leg}});
+  Object.assign(api,{chapters:CHAPTERS,missions:MISSIONS,skippable:SKIP,tries:TRIES,played,mark});
+  // read anew every time (Object.assign would have copied what they were at the start of the game: until 29 Dec 2026 open was always null)
+  Object.defineProperties(api,{open:{get:()=>open,enumerable:true},replay:{get:()=>replay(),enumerable:true},leg:{get:()=>cur.leg,enumerable:true}});
   if(window.__HH_TEST)Object.assign(api,{
     trace:()=>({open,leg:cur.leg,done:cur.done,tries:tries(),replay:replay(),slot:curSlot,cp:!!ls.get(cpKey(curSlot)),
       start:!!ls.get(startKey()),restart:canRestart(),skip:canSkip(),walk:isl?.leg?.id||null,state:state(),later:!!act?.later,
       sounds:media.length,playing:media.filter(a=>!a.paused).length,held:held.length,played:Object.keys(playedAll())}),
-    fail:tried});
+    fail:tried,go});
   return api;
 })();

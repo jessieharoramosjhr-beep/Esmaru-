@@ -62,6 +62,9 @@ float lsRoof(vec3 w){float s=1.;for(int i=0;i<12;i++){if(float(i)>=uLsK)break;ve
  s*=1.-.62*min(q,1.)*(1.-smoothstep(.55,.95,q));
 #endif
  }return s;}
+#ifdef L116Q
+uniform vec4 uL116V;
+#endif
 #ifdef LSOWN
 float lsOwn(vec4 p,inout vec3 d);   // the program has its own way of telling what a lamp reaches
 #endif
@@ -95,6 +98,12 @@ void lsEye(){const vec3 lu=vec3(.3,.59,.11);float fk=dot(lsE,lu),nt=smoothstep(1
 // Does the light fall inside the part of the sky this point sees? Her nose, brows, chin and head shade her so, from any side.
 void lsCone(vec4 c){vec3 b=normalize(c.xyz);lsS*=smoothstep(c.w-.30,c.w+.18,dot(b,lsD));lsU*=smoothstep(c.w-.30,c.w+.18,dot(b,lsQ));lsBy=b.y;}
 vec3 lsHem(float y){return mix(lsG,lsF,clamp(y*.5+.5,0.,1.));}
+/* When the sun is low the sky is not one even dome: the side it stands on glows, the side behind is dim. a: what the sky gives (linear); uL116V: that glow, and how much dimmer the far side is. 0 = one even dome */
+vec3 lsSide(vec3 a,vec3 n){
+#ifdef L116Q
+ if(uL116V.w>0.&&uL116On>.5){float s=clamp(.5+.5*dot(n,normalize(vec3(uL116D.x,.10,uL116D.z))),0.,1.);return a*mix(1.-uL116V.w,1.,s)+uL116V.rgb*(s*s*s);}
+#endif
+ return a;}
 vec3 lsAO(float o,vec3 a){return max(vec3(o),((o*(2.0404*a-.3324)+(-4.7951*a+.6417))*o+(2.7552*a+.6903))*o);}
 float lsGGX(float nh,float r){float a=r*r;a*=a;float d=nh*nh*(a-1.)+1.;return a/(d*d);}
 float lsLobe(vec3 n,vec3 v,vec3 d,float nv,float r,float f0,float tight){float nl=max(dot(n,d),0.);vec3 h=normalize(d+v);float nh=max(dot(n,h),0.),F=f0+(1.-f0)*pow(1.-max(dot(v,h),0.),5.),k=r*r*.5;
@@ -108,7 +117,7 @@ vec3 lsSkin(vec3 al,vec3 n,vec3 ng,vec3 v,float ro,float oc,float cv,float th,fl
  // A lantern or a fire gives brown skin its warmth already, and the night's extra colour on top of it came out orange (24 Dec, the close-ups in 055zzzzzt). So the more of the light on her is a warm lamp, the less of it: judged for the whole face, not point by point [G].
  {const vec3 lu=vec3(.3,.59,.11);float w=dot(lsE,lu)*smoothstep(.95,1.2,lsE.r/max(lsE.b,1e-4)),o=.5*dot(lsF+lsG,lu)+.5*dot(lsC,lu)*lsS;lsBr*=1.-smoothstep(.12,.42,w/(w+o+1e-4))*(lsNew>.5?.25+.75*smoothstep(.30,.75,dot(lsE,lu)):1.);}
  if(lsNew>.5){lsG=mix(lsG,dot(lsG,vec3(.3,.59,.11))*vec3(1.03,.99,.97),.6);lsF=mix(lsF,dot(lsF,vec3(.3,.59,.11))*vec3(.95,1.,1.10),.35);lsC=mix(lsC,dot(lsC,vec3(.3,.59,.11))*vec3(1.10,.98,.84),.5*(1.-smoothstep(.40,.80,lsC.b/max(lsC.r,1e-3))));float fk=dot(lsE,vec3(.3,.59,.11));fk=.42*smoothstep(.30,.75,fk)+.20*smoothstep(.55,.85,fk);lsE=mix(lsE,dot(lsE,vec3(.3,.59,.11))*vec3(1.,1.03,.95),fk*(1.-smoothstep(.85,1.1,lsE.b/max(lsE.r,1e-3))));lsP=mix(lsP,dot(lsP,vec3(.3,.59,.11))*vec3(1.,1.03,.95),fk*(1.-smoothstep(.85,1.1,lsP.b/max(lsP.r,1e-3))));lsL=lsE*lsE;{float nt=smoothstep(1.,1.2,lsC.b/max(lsC.r,1e-3));lsF=mix(lsF,dot(lsF,vec3(.3,.59,.11))*vec3(1.,1.02,1.),.5*nt);lsC=mix(lsC,dot(lsC,vec3(.3,.59,.11))*vec3(1.,1.02,1.),.5*nt);}}   // what comes up from the ground is dimmer and yellower than the day; an eye, or a camera set for the day, sees half of that yellow and no more; and a third less of the sky's blue, which made shaded arms mauve. A low sun half as red, a near flame four to six tenths less, a far one as it is: he was painted orange [G]. By night half the blue of moon and sky goes as well: brown skin turned violet, and an eye sees hardly any colour then [G]
- vec3 am=lsHem(mix(mix(n.y,ng.y,.5),lsBy,lsBy>-2.?.6:0.))+lsP;am*=am*mix(.45,1.,hs);
+ vec3 am=lsHem(mix(mix(n.y,ng.y,.5),lsBy,lsBy>-2.?.6:0.))+lsP;am=lsSide(am*am,normalize(n+ng))*mix(.45,1.,hs);
  // under a chin, in an armpit, low on a hand most of the light has come off skin already, and some has come through it: redder, never ochre [S: Jimenez et al. 2016, coloured occlusion; how much: G]
  if(lsNew>.5){vec3 t=al/max(dot(al,vec3(.3,.59,.11)),1e-3);t.b=mix(t.b,t.g,.5);am*=mix(vec3(1.),t,min(.55,.22*clamp(.5-.6*ng.y,0.,1.)+.42*(1.-oc)));}
  vec3 hm=lsHem(ng.y),su=(2.*hm+lsC)*lsC;
@@ -126,7 +135,7 @@ vec3 lsSkin(vec3 al,vec3 n,vec3 ng,vec3 v,float ro,float oc,float cv,float th,fl
  float hr=smoothstep(.008,.045,dot(al,vec3(.34)));   // roots painted on the scalp, brows and stubble: hair, not wet-looking skin
  return l+lsSpec(su*hs,n,v,min(1.,ro*mix(1.42,1.22,lsOil)),oc*mix(.4,1.,hs)*mix(.45,1.,dn),.028,.18*lsOil)*(mix(.18,1.,hr)*mix(.72,.92,lsOil)*(1.-lsWt));}
 vec3 lsCloth(vec3 al,vec3 n,vec3 v,float ro,float oc,float wet){
- vec3 am=lsHem(n.y)+lsP;am*=am;vec3 su=(2.*lsHem(n.y)+lsC)*lsC;float d=clamp((dot(n,lsD)+.18)/1.18,0.,1.),nv=1.-max(dot(n,v),0.);
+ vec3 am=lsHem(n.y)+lsP;am=lsSide(am*am,n);vec3 su=(2.*lsHem(n.y)+lsC)*lsC;float d=clamp((dot(n,lsD)+.18)/1.18,0.,1.),nv=1.-max(dot(n,v),0.);
  vec3 l=al*(am*lsAO(oc,al)+su*(d*lsS)+(2.*lsHem(n.y)+lsE)*lsE*(clamp((dot(n,lsQ)+.18)/1.18,0.,1.)*lsU));l+=(al*.6+.02)*(am*.7+su*(d*lsS*.6))*(nv*nv*nv*.5*oc*(1.-wet));
  return l+lsSpec(su,n,v,ro,oc,mix(.03,.04,wet),.1)*mix(.35,1.,wet);}
 ${der ? `vec3 lsT_,lsB_;
@@ -291,7 +300,7 @@ vec3 lwLit(vec3 l,vec3 ng,vec3 v,float oc,float hs){vec3 su=(2.*lsHem(ng.y)+lsC)
  // the white: not white. Warmer and pinker toward the corners, with fine vessels
  float la=abs(q.x)*2.2,ve=pow(1.-abs(n2(vec2(q.x*30.+n2(q.xy*24.)*2.,q.y*46.))-.5)*2.,14.);vec3 sc=mix(uWhite,uWhite*vec3(.80,.60,.50),smoothstep(.75,1.55,la));sc*=1.-vec3(.08,.30,.29)*ve*smoothstep(.45,1.1,la);sc*=mix(vec3(.62,.60,.60),vec3(1.),smoothstep(.98,1.22,r));
  lsLight(0.);vec3 nw=normalize(uR*nl),ns=normalize(uR*q),V=normalize(uCam-vP);float o=vE.x,op=smoothstep(.10,.62,o),up=smoothstep(.15,1.05,e.y+(1.-o)*.5);
- vec3 am=lsHem(ns.y)+lsP;am*=am;vec3 su=(2.*lsHem(ns.y)+lsC)*lsC;vec3 ao=pow(vec3(max(o,.02)),vec3(.75,1.,1.1));
+ vec3 am=lsHem(ns.y)+lsP;am=lsSide(am*am,ns);vec3 su=(2.*lsHem(ns.y)+lsC)*lsC;vec3 ao=pow(vec3(max(o,.02)),vec3(.75,1.,1.1));
  vec3 ld=lsD*uR;float lit=lsS*op*(1.-.6*up),dw=clamp((dot(ns,lsD)+.35)/1.35,0.,1.),ca=.55+.9*pow(clamp(.5-.5*dot(normalize(i+vec2(1e-4)),normalize(vec2(dot(ld,gx),dot(ld,gy))+vec2(1e-4))),0.,1.),2.);   // light bent by the cornea falls on the far side of the iris
  vec3 l=mix(sc*(am*ao+su*(dw*lit)),ir*(am*ao*.9+su*(clamp(dot(ns,lsD)*.8+.2,0.,1.)*lit*ca)),co);
  if(lsU>0.){vec3 lq=(2.*lsHem(ns.y)+lsE)*lsE*(lsU*op*(1.-.45*up));l+=mix(sc*clamp((dot(ns,lsQ)+.35)/1.35,0.,1.),ir*clamp(dot(ns,lsQ)*.8+.2,0.,1.),co)*lq;}

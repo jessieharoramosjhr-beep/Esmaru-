@@ -537,7 +537,7 @@ function firstBank18(s,boat,route,beds,far=8,steps=8,high=3.5){
  }
  function shores(wet,target){const C=[];
   for(let z=5;z<SZ-5;z+=2)for(let x=5;x<SX-5;x+=2){const y=groundY(x,z)+1,d=Math.hypot(x-target.x,z-target.z);if(y<=SEA+1||y>SEA+5||d<42||d>202||!standOK(x,y,z)||accessColl63(x+.5,y+.02,z+.5))continue;if(CAMP70.homes.some(h=>Math.hypot(h.x+h.W/2-x,h.z+h.D/2-z)<34))continue;let coast=false;for(const [dx,dz]of [[4,0],[-4,0],[0,4],[0,-4],[7,0],[-7,0],[0,7],[0,-7],[5,5],[-5,5],[5,-5],[-5,-5]])if(wet[x+dx+(z+dz)*SX])coast=true;if(coast)C.push({x:x+.5,y:y+.02,z:z+.5,score:Math.abs(d-161)+Math.abs(y-SEA-2)*3
-     +Math.max(0,115-d)*2+(lawLOS(x+.5,y+1.55,z+.5,target.x,target.y+1.6,target.z)?26:0)});}
+     +Math.max(0,115-d)*2+(HH.herShore16?.away?.(x,z)||0)+(lawLOS(x+.5,y+1.55,z+.5,target.x,target.y+1.6,target.z)?26:0)});}
   return C.sort((a,b)=>a.score-b.score);
  }
  function berth(s,wet){for(let r=3;r<=8;r++)for(let k=0;k<16;k++){const a=k/16*6.2832,bx=s.x+Math.cos(a)*r,bz=s.z+Math.sin(a)*r;if(!wet[Math.floor(bx)+Math.floor(bz)*SX])continue;for(const yaw of [a+Math.PI/2,a-Math.PI/2,a])if(HH.canoe18.floatable(bx,bz,yaw))return {x:bx,z:bz,yaw};}return null;}
@@ -1291,6 +1291,6 @@ function firstBank18(s,boat,route,beds,far=8,steps=8,high=3.5){
  HH.on('extLoad:after',d=>{M=API.create(d?.neighbours110?.model);seen={...d?.neighbours110?.seen};known={...d?.neighbours110?.known};affiliations={...d?.neighbours110?.affiliations};track=d?.neighbours110?.track||null;groups=[];tasks.clear();cached.clear();clearRoles();scanT=0;},{id:'codex110/neighbourhood-load',owner:'codex',order:200010});
  HH.on('extReset:after',()=>{M=API.create();seen={};known={};affiliations={};track=null;groups=[];tasks.clear();cached.clear();clearRoles();scanT=0;},{id:'codex110/neighbourhood-reset',owner:'codex',order:200010});
  HH.neighbours110={enabled,scan,panel,talk,shouldTalk,donate,recognize,work,nearest,groups:()=>groups.map(g=>({id:g.id,name:g.name,place:g.place,people:g.people})),state:()=>M.state(),model:()=>M,share,waiting,tasks,errors};
- Object.assign(RELEASE83,{version:1,point:12,label:'1.12 · Island Sounds',source:'esmaru-1.14.60-202612292137'});window.Esmaru1=Object.freeze({version:'1.12',title:'Esmaru: Those Who Come Home',build:'esmaru-1.14.60-202612292137'});
+ Object.assign(RELEASE83,{version:1,point:12,label:'1.12 · Island Sounds',source:'esmaru-1.14.61-202612292240'});window.Esmaru1=Object.freeze({version:'1.12',title:'Esmaru: Those Who Come Home',build:'esmaru-1.14.61-202612292240'});
  const screen0=showScreen;showScreen=function(){const r=screen0.apply(this,arguments);M.mode(clock(),isCreative()||!enabled());const v=scr.querySelector('#m94 .ttl .ver');if(v)v.textContent='Version 1.12';return r;};const label=scr.querySelector('#m94 .ttl .ver');if(label)label.textContent='Version 1.12';
 })();

@@ -286,7 +286,7 @@ function l116Casters(cx, cz) {
   try { for (const h of WILD.list) { const dx = h.x - cx, dz = h.z - cz; if (dx * dx + dz * dz < RP) { l116Horse(h); n += 7; } } } catch (_) {}
   try { if (typeof LOOSE !== 'undefined') for (const h of LOOSE) l116Horse(h); } catch (_) {}
   try { if (myHorse && !myHorse.down && Math.hypot(myHorse.x - cx, myHorse.z - cz) < 40) { l116Horse(myHorse); n += 7; } } catch (_) {}
-  if (!bmOn && !P.dead && !(typeof KC !== 'undefined' && KC.on) && !(P.flying && !P.riding)) { if (P.riding && myHorse) l116Person(myHorse.x, myHorse.y + .95, myHorse.z, P.yaw, 1); else l116Person(P.x, P.y, P.z, P.yaw, 1); n += 4; }
+  if (!bmOn && !P.dead && !(typeof KC !== 'undefined' && KC.on) && !(P.flying && !P.riding) && !(HH.bodyShadow16 && HH.bodyShadow16.own())) { if (P.riding && myHorse) l116Person(myHorse.x, myHorse.y + .95, myHorse.z, P.yaw, 1); else l116Person(P.x, P.y, P.z, P.yaw, 1); n += 4; }
   L116.stat.casters = n;
 }
 function l116ShadowPass(st) {
@@ -376,7 +376,7 @@ function l116Before() {
   try { l116Lights(st); } catch (_) { L116.np = 0; }
   try { l116HeightTex(); } catch (err) { L116.fail = 'height ' + (err && err.message); }
   if (L116.sky) { const pr = L116.sky; gl.useProgram(pr.p); gl.uniform1f(pr.u.uL116On, 1); gl.uniform3fv(pr.u.uL116SD, st.sunT); gl.uniform3fv(pr.u.uL116SC, st.glowC);
-    gl.uniform3fv(pr.u.uL116MD, st.moonV); gl.uniform1f(pr.u.uL116MI, st.moonI); if (pr.u.uL116MP) gl.uniform1f(pr.u.uL116MP, st.mph); if (pr.u.uL116T) gl.uniform1f(pr.u.uL116T, (performance.now() / 1000) % 600); if (pr.u.uL116W) gl.uniform1f(pr.u.uL116W, st.wet); if (typeof TLIGHT16 !== 'undefined') TLIGHT16.sky(pr.u); }
+    gl.uniform3fv(pr.u.uL116MD, st.moonV); gl.uniform1f(pr.u.uL116MI, st.moonI); if (pr.u.uL116MP) gl.uniform1f(pr.u.uL116MP, st.mph); if (pr.u.uL116T) gl.uniform1f(pr.u.uL116T, (performance.now() / 1000) % 600); if (pr.u.uL116W) gl.uniform1f(pr.u.uL116W, st.wet); if (pr.u.uCl) gl.uniform2f(pr.u.uCl, L116.cloud || 0, (performance.now() / 1000 * .0045) % 600); if (typeof TLIGHT16 !== 'undefined') TLIGHT16.sky(pr.u); }
   L116.active = true; L116.lastOn = 1;
   L116.rfOk = false; try { l116Reflect(); } catch (err) { L116.refl = false; L116.fail = 'reflect ' + (err && err.message); }
 }
@@ -420,7 +420,7 @@ function l116Camera() {
     if (u.uL116Rf) { gl.uniform1f(u.uL116Rf, rf ? 1 : 0); gl.uniform4f(u.uL116Cp, 0, 1, 0, -(L116.rfY - .02)); }
     if (u.uL116RfOn) { gl.uniform1f(u.uL116RfOn, rOn); gl.uniform1i(u.uL116RfT, 5); gl.uniform2f(u.uL116RfPx, 1 / Math.max(1, L116.rfW), 1 / Math.max(1, L116.rfH)); }
     if (!u.uL116On) continue;
-    gl.uniform1f(u.uL116On, 1); gl.uniform3fv(u.uL116D, st.D); gl.uniform3fv(u.uL116C, st.C); gl.uniform3fv(u.uL116F, st.F); gl.uniform3fv(u.uL116G, st.G);
+    gl.uniform1f(u.uL116On, 1); gl.uniform3fv(u.uL116D, st.D); gl.uniform3fv(u.uL116C, st.C); gl.uniform3fv(u.uL116F, st.F); gl.uniform3fv(u.uL116G, st.G); if (u.uL116V) gl.uniform4fv(u.uL116V, L116.side || (L116.side = new Float32Array(4)));
     gl.uniform3f(u.uL116Cam, camEx, camEy, camEz); if (u.uL116SD) gl.uniform3fv(u.uL116SD, sunDirN); if (u.uL116FS) gl.uniform3fv(u.uL116FS, st.fogS); if (u.uL116ST) gl.uniform3fv(u.uL116ST, L116.skyR);
     gl.uniformMatrix4fv(u.uL116M, false, L116.M); gl.uniform1i(u.uL116Sh, 6); gl.uniform4f(u.uL116SP, tx, taps, bias, depthBias); if (u.uL116Fl) gl.uniform1f(u.uL116Fl, L116.flick || 1); if (u.uL116X && typeof TLIGHT16 !== 'undefined') TLIGHT16.send(u); if (u.uL116Hn) { gl.uniform1i(u.uL116Hn, 7); gl.uniform1f(u.uL116HW, 1 / SX); }
     if (u['uL116PL[0]'] || u.uL116PL) { gl.uniform4fv(u['uL116PL[0]'] || u.uL116PL, L116.pl.subarray(0, L116.NL * 4)); gl.uniform4fv(u['uL116PC[0]'] || u.uL116PC, L116.pc.subarray(0, L116.NL * 4)); if (u['uL116PH[0]'] || u.uL116PH) gl.uniform4fv(u['uL116PH[0]'] || u.uL116PH, L116.ph.subarray(0, L116.NL * 4)); } }
@@ -439,7 +439,7 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform vec3 uTop,uHor,uL116SD,uL116SC,uL116MD;uniform vec4 uSea;uniform float uL116MI,uL116On,uL116MP,uL116T,uL116W;uniform vec4 uL116E,uGl[2],uGc[2];varying vec3 vDir;
+uniform vec3 uTop,uHor,uL116SD,uL116SC,uL116MD;uniform vec4 uSea;uniform vec2 uCl;uniform float uL116MI,uL116On,uL116MP,uL116T,uL116W;uniform vec4 uL116E,uGl[2],uGc[2];varying vec3 vDir;
 vec2 l116pl(vec3 d,vec3 c){vec3 up=abs(c.y)<.97?vec3(0.,1.,0.):vec3(1.,0.,0.);vec3 t1=normalize(cross(up,c));vec3 t2=cross(c,t1);float k=max(dot(d,c),.001);return vec2(dot(d,t1),dot(d,t2))/k;}
 float mh(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
 float mn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mh(i),mh(i+vec2(1.,0.)),f.x),mix(mh(i+vec2(0.,1.)),mh(i+vec2(1.,1.)),f.x),f.y);}
@@ -453,9 +453,12 @@ float twilight=smoothstep(-.09,.015,uL116SD.y)*(1.-smoothstep(.04,.32,uL116SD.y)
 float band=twilight*clr*hz*hz*mu*mu*smoothstep(-.015,.04,y);
 c=mix(c,vec3(1.,.53,.26),.22*band);
 vec3 gl116=uL116SC*(pow(mu,6.)*.09*hz+pow(mu,24.)*.06+pow(mu,240.)*.10*clr+pow(mu,2200.)*.3*clr);c=c+gl116*(1.-c*.7);c=min(c,vec3(.93));c*=mix(.8,1.,smoothstep(-.28,0.,y));float above=smoothstep(-.0012,.0012,y);
+/* high thin cloud, lit from under by a low sun: long combed streaks, closer together toward the horizon (uCl: how much of it, how far it has drifted). 0 in play; the title asks for it (055zzzzzzzn, 29 Dec 2026) */
+if(uCl.x>0.&&y>.004){vec2 q=d.xz/(y+.10);q+=.35*mn(q*.8+4.);float n=mn(q*vec2(1.15,.62)+uCl.y)*.52+mn(q*vec2(2.9,1.5)+vec2(7.,2.)+uCl.y*1.4)*.30+mn(q*vec2(7.4,3.7)+3.)*.18;float a=smoothstep(.47,.78,n)*smoothstep(.012,.075,y)*(1.-smoothstep(.30,.75,y))*uCl.x;
+ c=mix(c,min(mix(uTop,uHor,.72)*1.06+uL116SC*(.05+.42*pow(mu,10.)),vec3(1.)),a);}
 if(mu>.98&&uL116SD.y>-.06){float low=1.-smoothstep(0.,.3,uL116SD.y);vec2 p=l116pl(d,uL116SD);p.y*=1.+.2*low*low;float r=length(p),R=.0112;
   vec3 hot=mix(vec3(1.,.985,.94),vec3(1.,.55,.22),low*low*.9);float set=smoothstep(-.06,-.004,uL116SD.y);float disc=(1.-smoothstep(R*.88,R*1.06,r))*above*set*mix(.35,1.,clr);
-  float e=max(0.,r-R);c+=hot*(exp(-e*120.)*.5+exp(-e*30.)*.08)*(1.-c*.8)*above*set*clr;c=mix(c,hot*mix(1.,.94,low),disc);}
+  float e=max(0.,r-R);c+=hot*(exp(-e*120.)*.5+exp(-e*30.)*.08)*(1.-c*.8)*above*set*clr;c=mix(c,max(c,mix(vec3(1.,.985,.94),vec3(1.,.91,.68),low*low)),disc);}   /* never darker than the sky it stands in: a low sun used to be a brown coin on a bright sky (29 Dec 2026) */
 float mm=max(dot(d,uL116MD),0.);float ill=.5-.5*cos(uL116MP*6.2832);c+=vec3(.5,.62,.95)*uL116MI*(pow(mm,24.)*.035+pow(mm,420.)*.11)*(.25+.75*ill);
 if(mm>.995&&uL116MI>.01){vec2 q=l116pl(d,uL116MD)/.0225;float r=length(q);
   if(r<1.06){float z=sqrt(max(0.,1.-r*r));vec3 n=vec3(q,z);float ph=uL116MP*6.2832;vec3 L=normalize(vec3(sin(ph),.1,-cos(ph)));
@@ -1149,9 +1152,11 @@ function c117Light(x, y, z, r, c, i, fl) { (C117.lights || (C117.lights = [])).p
 HH.on('light116:lights', function (list) { if (C117.lights && C117.lights.length) { if (C117.stage && C117.stage.only) return C117.lights.slice(); for (const l of C117.lights) list.unshift(l); } return list; }, { id: 'claudeA-cinema117-lights', owner: 'claudeA' });
 HH.on('light116:center', function (c) { const st = C117.stage; if (st && st.centre) return st.centre; return c; }, { id: 'claudeA-cinema117-centre', owner: 'claudeA' });
 HH.on('light116:shadow', function (M, PK) { try { c117Shadow(M, PK); c117ActorShadow(M); } catch (_) {} }, { id: 'claudeA-cinema117-shadow', owner: 'claudeA' });
-function c117ActorShadow(M) { const dp = C117.dprog; if (!dp || dp.fail || !C117.cast.length) return; if (!C117.M.pcap) { const d = []; mbEll(d, [0, 1.0, 0], [.2, .5, .14], [1, 1, 1], 6); mbEll(d, [0, 1.62, 0], [.11, .13, .11], [1, 1, 1], 5); mbCyl(d, [-.09, 0, 0], [-.09, .6, 0], .07, .08, 5, [1, 1, 1]); mbCyl(d, [.09, 0, 0], [.09, .6, 0], .07, .08, 5, [1, 1, 1]); c117Upload('pcap', d); }
+let c117ShM = null; const c117DollAt = a => c117Doll(c117ShM, a);
+function c117ActorShadow(M) { c117ShM = M; if (!C117.cast.length || HH.bodyShadow16 && HH.bodyShadow16.draw(M, c117DollAt)) return; for (const a of C117.cast) c117Doll(M, a); }
+function c117Doll(M, one) { const dp = C117.dprog; if (!dp || dp.fail) return; if (!C117.M.pcap) { const d = []; mbEll(d, [0, 1.0, 0], [.2, .5, .14], [1, 1, 1], 6); mbEll(d, [0, 1.62, 0], [.11, .13, .11], [1, 1, 1], 5); mbCyl(d, [-.09, 0, 0], [-.09, .6, 0], .07, .08, 5, [1, 1, 1]); mbCyl(d, [.09, 0, 0], [.09, .6, 0], .07, .08, 5, [1, 1, 1]); c117Upload('pcap', d); }
   const me = C117.M.pcap; gl.useProgram(dp.p); enableAttrs(dp.a.aPos); gl.uniformMatrix4fv(dp.u.uL, false, M); gl.bindBuffer(gl.ARRAY_BUFFER, me.b); gl.vertexAttribPointer(dp.a.aPos, 3, gl.FLOAT, false, 36, 0);
-  for (const a of C117.cast) { const sit = /sit|write|whittle|cup|row|coin|thumb|talkSit/.test(a.pose || ''), low = /^supper/.test(a.pose || '') ? Math.max(0, Math.min(1, -(a.k || 0))) : 1; const Mm = low < 1 ? c117TRS(a.x, a.y, a.z, a.yaw || 0, 0, 0, [1.7 - .7 * low, .5 + .5 * low, 1.6 - .6 * low]) : c117TRS(a.x, a.y + (sit ? -.42 : 0), a.z, a.yaw || 0, 0, 0, sit ? [1, .95, 1] : 1); gl.uniformMatrix4fv(dp.u.uM, false, Mm); gl.drawArrays(gl.TRIANGLES, 0, me.n); } }
+  for (const a of [one]) { const sit = /sit|write|whittle|cup|row|coin|thumb|talkSit/.test(a.pose || ''), low = /^supper/.test(a.pose || '') ? Math.max(0, Math.min(1, -(a.k || 0))) : 1; const Mm = low < 1 ? c117TRS(a.x, a.y, a.z, a.yaw || 0, 0, 0, [1.7 - .7 * low, .5 + .5 * low, 1.6 - .6 * low]) : c117TRS(a.x, a.y + (sit ? -.42 : 0), a.z, a.yaw || 0, 0, 0, sit ? [1, .95, 1] : 1); gl.uniformMatrix4fv(dp.u.uM, false, Mm); gl.drawArrays(gl.TRIANGLES, 0, me.n); } }
 /* the world pieces that are always there: the moored caravel at the dock replaces the old box ship */
 function c117WorldShips() {
   if (S.cinema117 === false) return;
@@ -1587,7 +1592,7 @@ function cm117Exit() {
 CM117.stageFrame = function () { if (!CM117.on) return; for (const a of CM117.actors) c117Cast(a.who, a.x, a.y, a.z, a.yaw, a.pose, { hat: a.who === 'Gil', scarf: a.who === 'Inés' ? 1 : 0, scarfC: [.62, .5, .38], k: (c117Now() * .12) % 1 }); };
 HH.on('render:before', function () { if (CM117.on && !document.getElementById('cm117')) { try { cm117Dom(); cm117Sync(); } catch (_) {} } if (!CM117.on || (typeof CINE84 !== 'undefined' && CINE84.on)) return; try { const was = VB.fov; VB.fov = 0; const asp = cv.width / Math.max(1, cv.height), base = camFovY(asp) * 180 / Math.PI; VB.fov = (asp < 1 ? CM117.fov + 13 : CM117.fov) - base; if (!isFinite(VB.fov)) VB.fov = was; } catch (_) {} }, { id: 'claudeA-cinema117-lens', owner: 'claudeA', order: -50 });
 /* photos: read the frame right after it is drawn, then burn in the grade, the bars and a little grain */
-HH.on('render:after', function () { if (!CM117.shoot || C117.depth > 1) return; const want = CM117.shoot; CM117.shoot = null; try { const W = cv.width, H = cv.height, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); const g = GRADE117[CM117.grade] || null;
+HH.on('render:after', function () { if (!CM117.shoot || C117.depth > 1 || gl.getParameter(gl.FRAMEBUFFER_BINDING)) return;   /* the water's mirror ends here too, with the screen still empty: a black photograph */ const want = CM117.shoot; CM117.shoot = null; try { const W = cv.width, H = cv.height, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); const g = GRADE117[CM117.grade] || null;
     if (g) x.filter = `contrast(${g.con}) saturate(${g.sat}) brightness(${g.bri})`; x.drawImage(cv, 0, 0); x.filter = 'none';
     if (g) { x.globalCompositeOperation = g.blend === 'color' ? 'color' : 'soft-light'; x.fillStyle = g.tint; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over'; const vg = x.createRadialGradient(W / 2, H * .48, Math.min(W, H) * .4, W / 2, H / 2, Math.max(W, H) * .62); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(0,0,0,${g.vig})`); x.fillStyle = vg; x.fillRect(0, 0, W, H); }
     if (CM117.bars) { const h = Math.max(0, (H - W / CM117.bars) / 2); x.fillStyle = '#000'; x.fillRect(0, 0, W, h); x.fillRect(0, H - h, W, h); }

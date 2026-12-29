@@ -54,15 +54,17 @@ const CLOTHES16 = (() => {
   /* a short skirt when she sits, kneels or crouches. The bones only bend it, and the crease at the hip then swallows its front; real cloth is as long as before and slides on
      along the thighs. So the front of the skirt hangs on bones of its own, in the places of her feet (23, 25 and 24: no skirt needs those). The first two: each is the thigh's, moved toward the
      knee by the length of cloth the crease would have taken, which is how far the hip is bent times how far the cloth lies in front of the joint. One upload, nothing made. */
-  /* api.flat: the skirt without the sliding, so a test can see the difference */
+  /* api.flat: the skirt without the sliding, so a test can see the difference. api.ease: [left, right] how much of the sliding, [left, right] how much deeper it lies, in metres: for somebody who sits on the side of
+     one hip with a hand on the other knee, where the skirt has ridden up and lies flat under the arm (055zzzzzzzn). null: as everywhere */
+  api.ease = null;
   let lapB = null; const REACH = .104, HIP = [[7, 23], [9, 25]], p7 = 7 * 16, p9 = 9 * 16;
   function slide(pr, d) {
     const own = HU.bones, O = LISUNA_BODY.origins; if (!O || !own) return; if (!lapB || lapB.length !== own.length) lapB = new Float32Array(own.length); lapB.set(own); let both = 0;
     for (let i = 0; i < 2; i++) {
       const a = HIP[i][0] * 16, b = HIP[i][1] * 16, o = O[HIP[i][0]], q = O[HIP[i][1]], n = Math.hypot(own[a + 4], own[a + 5], own[a + 6]) || 1, x = -own[a + 4] / n, y = -own[a + 5] / n, z = -own[a + 6] / n;
-      const down = -(x * own[4] + y * own[5] + z * own[6]), fore = -(x * own[8] + y * own[9] + z * own[10]), bend = Math.atan2(fore, down), s = (api.flat ? 0 : REACH) * Math.min(2.1, Math.max(0, bend < -1.7 ? 2.1 : bend)), X = q[0] - o[0], Y = q[1] - o[1], Z = q[2] - o[2];
+      const down = -(x * own[4] + y * own[5] + z * own[6]), fore = -(x * own[8] + y * own[9] + z * own[10]), bend = Math.atan2(fore, down), s = (api.flat ? 0 : REACH) * (api.ease ? api.ease[i] : 1) * Math.min(2.1, Math.max(0, bend < -1.7 ? 2.1 : bend)), X = q[0] - o[0], Y = q[1] - o[1], Z = q[2] - o[2];
       /* and its weight brings it down: onto the leg, which is thinner out there, and in at the outer side */
-      const w = Math.min(1, Math.max(0, (bend - .25) / .95)), k1 = w * w * (3 - 2 * w), sink = -.012 * k1 / n, slim = 1 - .15 * k1; for (let k = 0; k < 4; k++) { lapB[b + k] = own[a + k] * slim; lapB[b + 4 + k] = own[a + 4 + k] - .5 * k1 * own[a + 8 + k]; lapB[b + 8 + k] = own[a + 8 + k]; }
+      const w = Math.min(1, Math.max(0, (bend - .25) / .95)), k1 = w * w * (3 - 2 * w), sink = (-.012 - (api.ease ? api.ease[2 + i] : 0)) * k1 / n, slim = 1 - .15 * k1; for (let k = 0; k < 4; k++) { lapB[b + k] = own[a + k] * slim; lapB[b + 4 + k] = own[a + 4 + k] - .5 * k1 * own[a + 8 + k]; lapB[b + 8 + k] = own[a + 8 + k]; }
       lapB[b + 12] = own[a + 12] + lapB[b] * X + lapB[b + 4] * Y + own[a + 8] * (Z + sink) + x * s; lapB[b + 13] = own[a + 13] + lapB[b + 1] * X + lapB[b + 5] * Y + own[a + 9] * (Z + sink) + y * s; lapB[b + 14] = own[a + 14] + lapB[b + 2] * X + lapB[b + 6] * Y + own[a + 10] * (Z + sink) + z * s; api.bend = bend; both += k1 / 2;
     }
     /* the middle of the hem lies on neither leg: half of each, and hanging down between them */

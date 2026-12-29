@@ -93,11 +93,19 @@
       CAMP70.cast['two1125:' + w.key] = uid68(e); if (bed) bed.campaignBed70 = uid68(e);
       settle(e, w, isDark);
     });
-    T();
     try { assignHomes(); } catch (_) {}
-    note(isDark
-      ? 'Two sisters came ashore in the hold under your name: Juana and Ana, the bill of sale says. Raiders from Lanzarote took them from some island as children; you bought them in Seville to speak to islanders for you, and kept them. On the voyage you told the crew they were your ' + word() + 's.' + (word() === 'wife' ? ' Fray Tomás married nobody.' : '') + ' Nobody asked them.'
-      : 'Two sisters came ashore as free members of the company: Hesa and Tavi. Raiders from Lanzarote took them from some island as children. You bought them in Seville and paid the notary for their letters of freedom before you sailed, and hired them to interpret for wages.');
+    T(); note(ashore(isDark));
+  }
+  function ashore(isDark) {
+    return isDark
+      ? 'Two sisters came ashore in the hold under your name: Juana and Ana, the bill of sale says. Raiders from Lanzarote took them from some island as children; you bought them in Seville to speak to islanders for you, and kept them. On the voyage you told the crew they were your ' + (word() === 'wife' ? 'wives' : 'maids') + '.' + (word() === 'wife' ? ' Fray Tomás married nobody.' : '') + ' Nobody asked them.'
+      : 'Two sisters came ashore as free members of the company: Hesa and Tavi. Raiders from Lanzarote took them from some island as children. You bought them in Seville and paid the notary for their letters of freedom before you sailed, and hired them to interpret for wages.';
+  }
+  /* The answer given later, where the story first shows Mateo (055zzr, 055zzz6): nobody has met them yet, so what was set when the company was cast is set again. k: 'held' or 'freed' */
+  function answer(k) {
+    const isDark = k === 'held'; CAMP70.ownSlaves16 = k; const s = S(); if (!s) return false; let n = 0;
+    for (const w of WOMEN) { const e = entOf(w); if (!e) continue; delete s.enslaved[e.v.dna.uid]; rename(e, isDark ? w.imposed : w.own); settle(e, w, isDark); n++; }
+    if (n) { const q = (CAMP70.events || []).find(q => q && q.kind === 'two1125'); if (q) q.text = ashore(isDark); else note(ashore(isDark)); } return n;
   }
   { const old = castCampaign70; castCampaign70 = function () { const r = old.apply(this, arguments); try { spawnTwo(); } catch (err) { try { console.warn('two1125', err); } catch (_) {} } return r; }; }
 
@@ -296,7 +304,7 @@
           note('The Moss hearth came for Hesa and Tavi in the night and could not get them out. They left two bowls of barley on the step.'); } }
     } catch (_) {} }, { id: 'two1125/tick', owner: 'claudeA' });
 
-  HH.two1125 = { women: WOMEN, find: all, isSister: e => !!W(e), isHeld: e => !!(W(e) && held(e)), spawn: spawnTwo, lengua, lesson, kinScene, frayScene, state: () => ({ ...T() }), _t: 0,
+  HH.two1125 = { women: WOMEN, find: all, isSister: e => !!W(e), isHeld: e => !!(W(e) && held(e)), spawn: spawnTwo, answer, lengua, lesson, kinScene, frayScene, state: () => ({ ...T() }), _t: 0,
     /* for Two Steps Out and the days after (055zzzzq, 055zzzzt) */
     release: e => freeOne(e, 'rescued'), goHome, rec: recOf, person, rename, live: T };
 })();

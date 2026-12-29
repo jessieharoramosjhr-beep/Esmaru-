@@ -505,6 +505,7 @@ function g119Build() {
       /* v1.12.5: no gold dunes; see above */
       lv = lava[i]; rp = rope[i]; pc = Math.max(pic[i], Z.alt > 1150 && Z.wet < .46 && n1 > .55 ? Math.min(1, (n1 - .55) * 5) : 0) * (1 - lv);
       rk = Z.cliff || sl >= 3 ? 1 : sl >= 2 ? .55 : Z.ridge && Z.wet < .45 ? .35 : 0; rk *= 1 - lv;
+      { const q16 = HH.herShore16?.look?.(x, z, h); if (q16 === 1) { pb = pc = lv = rk = 0; bs = 1; } else if (q16) { wet += (.95 - wet) * q16; rk *= 1 - .8 * q16; pc *= 1 - q16; lv *= 1 - q16; pb *= 1 - q16; } }   /* Lisuna's bay: clean black sand, and green over it (055zzzzzzzm) */
       for (const f of heirFields) { const fx = f.x ?? f.cx, fz = f.z ?? f.cz; if (fx == null || Math.abs(x - fx) > 3 || Math.abs(z - fz) > 3) continue; const d = Math.hypot(x + .5 - fx, z + .5 - fz); if (d < 2.4) en = Math.max(en, Math.min(1, (2.4 - d) / 1.2)); }
     } else if (h >= 0) { /* seabed */
       const dl = toLand[i], depth = SEA - h; let sl = 0; for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = Math.min(SX - 1, Math.max(0, x + dx)), nz = Math.min(SZ - 1, Math.max(0, z + dz)); sl = Math.max(sl, Math.abs(terrainHeights[nx + nz * SX] - h)); }
@@ -548,8 +549,8 @@ float g9lit(vec2 g){return 1.+clamp(dot(g,L116Ld.xz)/max(L116Ld.y,.26),-.8,1.25)
    0.25 to 0.4 mm. Charcoal when dry, near black when wet; trodden lumps, the wind's ripples where it lies dry, and a few
    grains that catch the sun close to. hi: 0 by the water, 1 up the beach */
 vec3 g9black(G9Q vec3 w,float nr,float hi){vec4 s1=sfS(w.xz*.19),s2=sfS(w.zx*.83+.37);float big=g9n(w.xz*.21+4.);
- vec3 c=mix(vec3(.1,.098,.095),mix(vec3(.172,.167,.16),vec3(.262,.252,.236),smoothstep(.2,.8,big*.6+s1.a*.4)),hi);c*=(.4+1.25*s1.b)*(.5+1.05*s2.b)*mix(.62,1.,s1.a);
- vec2 g=(s1.rg*2.-1.)*.5+(s2.rg*2.-1.)*.3*nr;
+ vec3 c=mix(vec3(.1,.098,.095),mix(vec3(.172,.167,.16),vec3(.262,.252,.236),smoothstep(.2,.8,big*.6+s1.a*.4)),hi);c*=(.72+.60*s1.b)*(.76+.50*s2.b)*mix(.80,1.,s1.a);   /* fine, even crumbs: it was blotched ten to one, like camouflage, and no footprint could be seen on it (29 Dec) */
+ vec2 g=(s1.rg*2.-1.)*.30+(s2.rg*2.-1.)*.20*nr;
  float rp=nr*hi*(1.-smoothstep(5.,13.,vD))*smoothstep(.4,.66,g9n(w.xz*.31+21.));if(rp>.01){float ph=dot(w.xz,uG9Wd)*38.+g9n(w.xz*.9)*9.;g+=uG9Wd*cos(ph)*.24*rp;c*=1.-.07*rp*sin(ph);}
  c*=g9lit(g);
  float nf=nr*(1.-smoothstep(2.5,7.,vD));if(nf>.01){G9Q vec2 gq=w.xz*115.,gi=floor(gq);float gr=g9h(gi);float dot1=step(.982,gr)*(1.-smoothstep(.1,.34,length(fract(gq)-.5)));c+=mix(vec3(.17,.175,.155),vec3(.13,.155,.075),step(.995,gr))*dot1*nf*(.25+.75*L116S)*(.3+.7*uG9Day);}
@@ -666,7 +667,7 @@ vec3 ground(vec3 p,vec2 u){if(uG9On<.5){wornGate16=0.;vec3 c0=ground0(p,u);wornG
  if(sk<.5&&w.y>sea-.3)c=mix(c,gRk,gRkA);
  /* worn paths (055zzv) go on last, over this grass, or the grass hides four fifths of the earth (fix, 16 Dec) */
  if(uPathOn>.5&&sk<.5)c=g9path(w,c,vG.y,nr);
- if(w.y<sea+1.3&&sk<.5&&w.y>sea-.6){float sw=sea+.32+.22*sin(uG9T*.42+w.x*.07+w.z*.05)+.08*sin(uG9T*1.13+w.x*.21);/* the edge of the wash is ragged: on level sand a clean height drew it as rows of squares (fix, 23 Dec) */float hy=w.y+(g9n(w.xz*1.7)-.5)*.2+(g9n(w.xz*5.9+7.)-.5)*.07;float wet=1.-smoothstep(sw-.02,sw+.1,hy);
+ if(w.y<sea+1.3&&sk<.5&&w.y>sea-.6){${W === "vL116W" ? "/* the slope of the whole beach here, out of the height map: each metre square carries one slope of its own, and the wash broke off along their edges in white triangles (fix, 29 Dec) */vec2 hs=texture2D(uL116Hn,(w.xz+.5)*uL116HW).rg*2.-1.;float hq=dot(hs,hs);sl=min(1.,sqrt(hq/max(1.-hq,.01))*.9);" : ""}float sw=sea+.32+.22*sin(uG9T*.42+w.x*.07+w.z*.05)+.08*sin(uG9T*1.13+w.x*.21);/* the edge of the wash is ragged: on level sand a clean height drew it as rows of squares (fix, 23 Dec) */float hy=w.y+(g9n(w.xz*1.7)-.5)*.2+(g9n(w.xz*5.9+7.)-.5)*.07;float wet=1.-smoothstep(sw-.02,sw+.1,hy);
   /* bands, as on a real beach: under the wash; the sand it has just left, dark and shining (the mirror is put on in g119Relink); the
      damp strip up to the last high water, where weed is left lying. Brief: wet sand #242321, dry #49443c */
   float soft=smoothstep(.2,.6,max(A.r,A.g)),damp=(1.-smoothstep(sea+.45,sea+1.1,hy))*(1.-wet);c*=(1.-.5*wet)*(1.-.34*damp*soft);
@@ -968,6 +969,7 @@ function sea119Mesh(name) { let M = SEA119.mesh[name]; if (M) return M;
   const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(m.v), gl.STATIC_DRAW); M = SEA119.mesh[name] = { buf, n: m.v.length / 11 }; return M; }
 
 /* ---------- 2. the shader ---------- */
+/* seen from above the water, what lives in it takes the light that gets down there: little of it when the sun is low (most of it glances off), or a meadow shines noon blue in a red evening sea */
 function sea119Prog() { if (SEA119.prog) return SEA119.prog;
   const vs = `attribute vec3 aP,aN,aC;attribute vec2 aW;attribute vec4 iP,iA,iK;uniform mat4 uVP;uniform float uT,uInk;varying vec3 vC,vW,vN;varying float vK;
   void main(){vec3 p=aP;float k=iK.x,s=aW.x,part=aW.y,ph=iA.y,f=iA.z,am=iA.w;float T=uT*6.2832;
@@ -990,7 +992,7 @@ function sea119Prog() { if (SEA119.prog) return SEA119.prog;
    float dw=uSea-vW.y;
    if(dw>0.){vec2 q=vW.xz*1.25;float t=uT*.7;float c1=abs(sin(q.x+sin(q.y*1.31+t)*1.3+t*.8)),c2=abs(sin(q.y*1.13+sin(q.x*1.71-t*1.1)*1.2-t*.6));float ca=pow(1.-min(c1,c2),7.)*uDay*exp(-dw*.11)*max(n.y,0.);
     if(uInk<.5)c*=1.+ca*1.1;c*=exp(-vec3(.25,.05,.03)*dw*.5)*exp(-dw*.085);
-    if(uCam.y>uSea){vec3 d=vW-uCam;float te=(uSea-uCam.y)/d.y;vec3 e=uCam+d*clamp(te,0.,1.);float path=length(vW-e);c=mix(c,mix(uUFog,vec3(.1,.42,.5),.45)*(.6+.4*uDay),1.-exp(-path*(uInk>.5?.45:.12)));}
+    if(uCam.y>uSea){vec3 d=vW-uCam;float te=(uSea-uCam.y)/d.y;vec3 e=uCam+d*clamp(te,0.,1.);float path=length(vW-e);float lo=smoothstep(.08,.5,uSun.y);c=mix(c*(.35+.65*lo),mix(vec3(.055,.16,.15),mix(uUFog,vec3(.1,.42,.5),.45),lo)*(.6+.4*uDay),1.-exp(-path*(uInk>.5?.45:mix(.5,.12,lo))));}
     else{float path=length(vW-uCam);float f=clamp((path-uFn)/(uFf-uFn),0.,1.);if(uInk>.5)f=max(f,1.-exp(-path*.12));c=mix(c,uUFog,f*f*(3.-2.*f));}}
    else{float d=length(vW-uCam);float f=clamp((d-60.)/120.,0.,1.);c=mix(c,uFogC,f);}
    gl_FragColor=vec4(c,1.);}`;

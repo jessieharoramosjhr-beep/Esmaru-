@@ -420,7 +420,7 @@ const intact82 = h => !!(h && h.style82 && !h.broken81 && !h.removed);
 // Cells stay solid. Never cover a replacement, a building or an occupied site.
 function valeSteps16(h,visit){
   if(!h?.style82||h.removed)return;
-  for(let d=8;d<=10;d++)for(let u=-1;u<=1;u++){
+  for(let d=8;d<=10;d++)for(let u=-1;u<=2;u++){ // the third cell to the east is only laid before Lisuna's own door (055zzzzzzzm)
     const x=h.x+MID81+u,z=h.z+MID81+d,y=h.y+8-d;
     if(inB(x,y,z)&&get(x,y,z)===BID.cpath&&!pcell.has(IDX(x,y,z)))visit(x,y,z,u,d);
   }
@@ -488,7 +488,9 @@ function valeBank16(s,h,grid,seed){
     shoulder.push([p[0]+u*run,lane?g+.98:g+1.005+.1*noise,p[2]+v*run]);
     base.push([p[0]+u*.24,Math.min(g-.36,ground-.7),p[2]+v*.24]);
     /* claudeA 23 Dec 2026: where the ground is near, the sod runs down to it. It used to end in the air as a dark rim */
-    let foot=null;if(H16&&!lane){const near=terrainPoint111(cx+u*7.5,cz+v*7.5),drop=g+1-near;if(Number.isFinite(near)&&drop<1.3){const r=7.25+Math.max(0,drop)*1.15+.2*noise,y=terrainPoint111(cx+u*r,cz+v*r);if(Number.isFinite(y)&&y<g+1.2)foot=[cx+u*r,y-.08,cz+v*r]}}
+    let foot=null;if(H16){const land=HH.underBank16&&HH.underBank16.raw||terrainPoint111,near=land(cx+u*7.5,cz+v*7.5),drop=g+1-near;
+      /* before the door the trodden earth runs down as a ramp where it is less than a step's height of stairs; 055zzzzzzzs stands people on the same numbers */
+      if(Number.isFinite(near)&&drop<(lane?.95:1.3)){const r=7.25+Math.max(0,drop)*(lane?1.7:1.15)+(lane?0:.2*noise),y=land(cx+u*r,cz+v*r);if(Number.isFinite(y)&&y<g+1.2)foot=[cx+u*r,y-.08,cz+v*r]}}
     toe.push(foot);
   }
   function tri(a,b,c,color){
@@ -499,7 +501,7 @@ function valeBank16(s,h,grid,seed){
     const j=(i+1)%n,p=rim[i],q=rim[j],a=base[i],b=base[j];
     const grass=scl82(moss,.96+.33*hash81(i,seed,19));
     tri(p,shoulder[i],q,grass);tri(q,shoulder[i],shoulder[j],grass);
-    const ta=toe[i]||a,tb=toe[j]||b,slope=toe[i]&&toe[j]?mix82(grass,[.2,.2,.115],.35):earth;
+    const ta=toe[i]||a,tb=toe[j]||b,slope=toe[i]&&toe[j]&&!(p[2]-cz>0&&Math.abs(p[0]-cx)<1.5)?mix82(grass,[.2,.2,.115],.35):earth;
     tri(shoulder[i],ta,shoulder[j],slope);tri(shoulder[j],ta,tb,slope);if(toe[i]&&toe[j])continue;
     // A sealed earthen plinth. Drop both corners below the lower contact,
     // including at changes in the natural ground triangles.
@@ -563,7 +565,7 @@ function valeBank16(s,h,grid,seed){
     // Sink the outside ends into rubble. Follow the actual three-cell
     // landing on flat sites and the single-file stair on the steep bank.
     for(const side of [-1,1]){
-      if(Math.abs(u+side)<=1&&get(x+side,y,z)===BID.cpath)continue;
+      if(u+side>=-1&&u+side<=2&&get(x+side,y,z)===BID.cpath)continue;
       for(let j=0;j<3;j++){
         const k=id*3+side+j*19,f=hash81(id,j,side);
         if(typeof HH!=='undefined'&&HH.homes16){HH.homes16.block(s,x+.5+side*(.62+.14*f),y+.8-.34*j,z+.56+.31*j,(f-.5)*.5,.3+.14*f,.21+.05*f,.36+.1*f,k+31,HH.homes16.tone(k,j),{jag:.2,bev:.2});continue;}

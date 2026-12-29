@@ -30,7 +30,7 @@ Show the caption when the recording starts. The caption is the English; the Keil
 | `lisuna_doors_06` | Aulinai? |  | Then a wait, then this | Aulinai? |
 | `lisuna_doors_07` | It’s my birthday today. You’re missing it. |  | Forehead on the boards | Tekaavi nen vikakaavi aatha. Si tesa ma aatha. |
 | `lisuna_doors_08` | She isn’t coming back. I worked it out. | “I worked it out.” at 2.98 s | Turned away from the door. Always said | Ta ma nuvonka. |
-| `ivo_doors_01` | Ralena! Your bread is burning! |  | About 30 feet from home, from inside | Ralena! Sin mavi volsetha! |
+| `ivo_doors_01` | Ralena! Your bread is burning! |  | About 65 feet (20 m) from home, as the lit door comes into view, from inside | Ralena! Sin mavi volsetha! |
 | `ralena_doors_01` | It is not! I’m looking right at it! |  | Straight after Ivo, from inside | Ma volsetha! |
 | `lisuna_doors_09` | I’m eighteen today. My mother is burning the bread. I saw it. | “I saw it.” at 6.08 s | Just short of the light | Tekaavi nen husuha meisilma meis aatha. Nen inu mavi volsetha. |
 | `lisuna_doors_10` | No. Don’t open that one. |  | Only if the player tries the tied door | Mana. Ko ma kaala. |

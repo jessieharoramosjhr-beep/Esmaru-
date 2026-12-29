@@ -179,7 +179,7 @@ function jc124Player(A, D, dn, o) {
   const J = JC124.J, now = performance.now() / 1000;
   let skip = !!(P.flying || P.inWater || P.riding || P.dead);
   try { if (typeof SW119 !== 'undefined' && SW119.swim) skip = true; } catch (_) {}
-  try { if (typeof PK119 !== 'undefined' && (PK119.a || PK119.fx)) skip = true; } catch (_) {}
+  try { if (typeof PK119 !== 'undefined' && (PK119.a && !PK119.a.walk16 || PK119.fx)) skip = true; } catch (_) {}
   if (skip) { J.air = false; J.landT = -9; return; }
   const hv = Math.hypot(P.vx || 0, P.vz || 0);
   const free=!o.fight&&!o.carry63;

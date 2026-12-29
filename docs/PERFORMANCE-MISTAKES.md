@@ -127,8 +127,23 @@ Every plant asked its age when the hour turned; five of the Pale bled in the sam
 - **A module that keeps something between two halves of one job** (set at the head, read at the trunk) must hand it to `HH.bodyKeep` (from 1.14.48), or the next person's value is taken. One person's hairline got onto another like that.
 - **A picture may be drawn twice.** Each mirrored picture of the water made the sun's shadows a tenth shorter and never gave it back: from 44 m to ten centimetres in a minute at the shore. Whatever a second drawing changes, it puts back. Never write `x = x * .9` on something that outlives the picture.
 - **The clock can stand still or jump** (a page that slept, a scene that holds time, a test). A fire whose time ran backwards filled with numbers that are none, and a lamp without a number paints everything it reaches black. Hold the time between two pictures to 0 at least and .05 s at most.
+- **A step can last almost no time.** The fixed step leaves a rest, and that rest can be a millionth of a millionth of a second. Such a step moved a standing body down less than the skin
+  it stands on, so it counted as in the air; a scene that held her still on that very step kept Lisuna in the jump pose at a door (29 Dec, `moveBody` in 001). Whoever asks "is it so *now*?" after a step
+  asks as well: "was it so before, and can a step this short have changed it?" And a scene that holds a person still holds what was true of them a moment ago: look at them, standing, from the side.
 - **A guard that catches an error hides it.** Keep it in `api.err`, and have the test ask `.err === null` and `.on === true`. A module that had switched itself off once looked like a gain in speed.
 - **`try { … } catch` round something that is made in steps** also catches the signal "go on in the next picture". Let that one through: `if (e && e.stop) throw e`.
+- **What is drawn has to be what is walked on** (29 Dec 2026, the opening). Banks and steps were drawn with smooth earth over them and walked on as blocks, so she waded through what one saw. When you draw ground, a bank or a step, give the same shape to
+  `gy`/the feet, and put a wall in the collisions where the picture shows one.
+- **A function that draws must not ask the ground through a wrapper that follows the drawing.** The ground under a bank asked for the ground, which asked the bank. Keep the ground as it was before you wrapped it, and ask that one.
+- **`render:after` is also called for the mirror in the water,** with another picture bound and the screen still empty. A photograph of the screen taken then is black: the hand-over from film to play showed a black third of a second. Look whether a
+  framebuffer is bound first (`tests/no-black.cjs`).
+- **`Object.assign` reads a getter once.** What was "the lens now" became the lens at the moment of loading. Copy with `Object.defineProperties(to, Object.getOwnPropertyDescriptors(from))`, or hand over a function.
+- **A body turns after its heading slowly.** At a cut in a film it still faces the way of the shot before, for a second. Set the body's own turn at the cut as well.
+- **Cloth and hair begin stiff.** Draw a new scene for a few pictures before anybody sees it, or everybody's clothes drop into place in front of the player.
+- **A scene with music of its own asks `HearthSoundtrack.hush`,** or two songs play at once.
+- **A world asked for before the saves are open is put aside and may be forgotten** (`055c-save-store.js`). A phone opens them late, above all after a reload, and the new title stayed black for good. Before you start a world yourself wait for `EsmaruStore.ready`
+  (`isReady()` says whether), and try it with saves that open four seconds late (`tests/title-late-saves.cjs`). In our own Chrome they are always in time, so nothing shows.
+- **Try a touch scene on the glass and with a controller, one after the other.** A finger that walks her, and a scene that waits for a push of the stick, have to know of each other; so does a tap that comes before the word for it is on the screen.
 - **When you let something go,** search for everything else filed under its name. An old body took the outline with it that a skirt hung on.
 
 ## 7. Measuring wrongly
@@ -148,6 +163,8 @@ picture, what it was doing, and every body made. Read its header first.
 - **Both builds, the same place, the same moment.** Two pictures of the shore turned out to be two different shores, and one comparison read the same picture twice and found "no difference".
 - **A test that fails may be wrong itself.** Two of ours gave the game less time than a busy machine needs. Find out which before you change the game, and never make a test softer without saying why in it.
 - **Count as well as time.** How many bodies, questions, new things and triangles is the same on every machine; milliseconds are not.
+- **Test with the settings players have.** "Reduce motion" is on for everybody until they turn it off (`DEF.reduce` in 000), and our tests turn it off. A slow turn of the lens looked right in the test and did not
+  exist for anybody who plays (29 Dec). Leave the settings alone, or test both ways.
 - **A test may be measuring with the thing switched off.** `keilan-clothes` opens the game as a computer, where nothing of `HH.bySize16` is on: it would have passed whatever that did. Give such a test the switch in the address (`QUERY='&bysize=1'`), and let a
   test say whether the thing is on. In the same way a sharpness set by hand (`SMOOTH16.Z.s`) counts for nothing while `autoPerf` is off: ask for two sizes of the canvas.
 - **A test that saves pictures never leaves out `generateMipmap` or `copyTexImage2D`,** not even while it is blind. A texture made meanwhile stays without its smaller copies for good, and the chip then paints cloth black and hair not at all. Both halves of our

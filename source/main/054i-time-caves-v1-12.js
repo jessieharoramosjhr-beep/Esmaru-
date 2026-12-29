@@ -57,7 +57,7 @@ function tcPlace112() {
         for (let s = -2; s <= 2 && ok; s++) { const [a, b] = tcCell112(x, z, d, 0, s); if (hA(a, b) < g) ok = false; }
         for (let k = 3; k <= 8 && ok; k++) for (let s = -2; s <= 2 && ok; s++) { const [a, b] = tcCell112(x, z, d, k, s), h = hA(a, b); if (h < g + (Math.abs(s) < 2 ? roof : roof - 1)) ok = false; sc += h - g; n++; }
         if (ok && !free(x, z, d)) ok = false;
-        if (ok) { const [ex, ez] = tcCell112(x, z, d, 8, 0); if (inVale(x, z) || inVale(ex, ez) || far(x, z) < 85 || nearDock(x, z)) ok = false; }
+        if (ok) { const [ex, ez] = tcCell112(x, z, d, 8, 0); if (inVale(x, z) || inVale(ex, ez) || far(x, z) < 85 || nearDock(x, z) || HH.herShore16?.near?.(x, z)) ok = false; }
         if (ok) cand.push({ x, z, d, g, len: 8, wide: true, sea: true, sc: sc / n + far(x, z) * .05 + R() * 2 }); } }
     cand.sort((a, b) => b.sc - a.sc); TC112.diag.push('sea' + roof + ':' + cand.length);
     for (const c of cand) { if (caves.length >= N) break; if (caves.some(o => Math.hypot(o.x - c.x, o.z - c.z) < 60)) continue; caves.push(c); } }

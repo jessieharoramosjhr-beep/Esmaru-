@@ -35,7 +35,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
 
   await settle(); await walk(24); console.log('    island ' + await J('SEED'));
   const one = await pieces('first start'); ok(one.under < 60, 'behind the loading picture of the island ' + one.under + ' pieces more (every one of the 121 round her until 28 Dec, for nothing)');
-  ok(one.on && !one.err && one.tidied === 1 && one.behind === 400, 'the world was tidied before the first of the ' + one.behind + ' pieces was made (' + one.ms + ' ms, behind the loading screen)');
+  ok(one.on && !one.err && one.tidied === 1 && one.behind >= 400 && one.behind <= 480 /* 400, and since the title is the Story's own island (HH.titleShore16) the seventy or so round her rock, made before another world is chosen */, 'the world was tidied before the first of the ' + one.behind + ' pieces was made (' + one.ms + ' ms, behind the loading screen)');
   ok(one.play < 200 && one.same < 45, 'in the first minute of play ' + one.play + ' pieces were made again because something changed, of them ' + one.same + ' for nothing'); ok(one.safe < 45 && (one.safe === one.safeSame ? one.safe <= 18 : true), 'and ' + one.safe + ' "to be safe", of which ' + one.safeSame + ' came out as they were; ' + one.let + ' more were let go');
   ok(one.compared === 400 && one.differ === 0 && one.stale === 0, 'all ' + one.compared + ' pieces are what they would be if they were made now, but for ' + one.late + ' on the list "to be safe"; no column\'s light is out of date (' + one.stale + ')');
   await after('first start, gone through');

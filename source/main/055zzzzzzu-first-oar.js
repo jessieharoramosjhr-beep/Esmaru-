@@ -14,7 +14,7 @@
 HH.firstOar16 = (() => {
   const { sin, cos, asin, hypot, max, min, PI } = Math, F = { err: null, n: 0, x: 0, z: 0, dx: 0, dz: 0, ok: false, ph: 0, miss: 0 }, ease = v => { v = max(0, min(1, v)); return v * v * (3 - 2 * v); };
   const SEAT = [['Gil', .42]], RATE = 2.0, IN = .72, T = new Float64Array(3);
-  let key = '', from = 0, last = 0;
+  let key = '', from = 0, last = 0, still = 0;
   C117_POSE.oarPull16 = (A, D, k) => { C117_POSE.sit(A, D); A.la = A.ra = .86 + .3 * k; A.lf = A.rf = .85 - .45 * k; A.lz = -.1; A.rz = .1; A.T1[0] = -.20 - .27 * k; A.H1[0] = .10 + .20 * k; };
   C117_POSE.oarSteer16 = (A, D, k) => { C117_POSE.sit(A, D); A.la = .35; A.lf = .9; A.ra = .30; A.rf = 1.0; A.T1[0] = -.10; A.H1[0] = .30 * k; };
   const deep = (x, z) => x > 2 && z > 2 && x < SX - 2 && z < SZ - 2 && terrainHeights[Math.floor(x) + Math.floor(z) * SX] + 1 < W117() - .55;
@@ -27,7 +27,7 @@ HH.firstOar16 = (() => {
   /* t: seconds since this picture began. calls: seconds since Gil's call began (null before it). Returns false when there is no water to lie in */
   function draw(land, t, calls, camera, says, reduce) {
     if (!find(land)) return false; F.n++;
-    const rest = calls === null ? 0 : ease((calls + .5) / .9), dt = max(0, min(.1, t - last)); if (t < last || t < .05) { F.ph = 1.25; from = 0; } last = t; F.ph += dt * RATE * (1 - rest); from += dt * (.85 - .45 * rest);
+    const rest = calls === null ? 0 : ease((calls + .5) / .9), dt = max(0, min(.1, t - last)); if (t < last || t < .05) { F.ph = 1.25; from = still = 0; } last = t; F.ph += dt * RATE * (1 - rest); from += dt * (.85 - .45 * rest) * Math.exp(-still / 3); still = rest < 1 ? 0 : still + dt;   /* with the oars at rest the boat loses its way: a page may stand for as long as the player likes */ F.from = from;
     const y = tideSurf1125(), yaw = c117Yaw(F.dx, F.dz), M = c117TRS(F.x + F.dx * (from - 1.2), y + .02 + sin(t * 1.3) * .025, F.z + F.dz * (from - 1.2), yaw, sin(t * .9) * .012 + .015 * sin(F.ph), sin(t * 1.1) * .025, 1);
     c117Put('shipsBoat16', M); const H = BOAT.H; if (!H) return true;
     const sw = .50 * cos(F.ph) * (1 - rest), wet = ease((sin(F.ph) + .22) / .5) * (1 - rest), near = c117Pt(M, [1, 0, 0]), far = c117Pt(M, [-1, 0, 0]), sd0 = hypot(near[0] - land.x, near[2] - land.z) < hypot(far[0] - land.x, far[2] - land.z) ? 1 : -1; let tip = null;

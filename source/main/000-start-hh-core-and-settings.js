@@ -247,7 +247,8 @@ S.legacyDay16=worldDayMinutes16({});
 function saveSettings(){try{localStorage.setItem('hh_settings',JSON.stringify(S))}catch(e){}}
 
 /* ===================== WORLD CONSTANTS ===================== */
-const HH_WS=(()=>{try{const w=+localStorage.getItem('hh_ws');return [128,320,384].includes(w)?w:256}catch(_){return 256}})(),HH_WY=(()=>{try{const y=+localStorage.getItem('hh_wy');return [64,80].includes(y)?y:48}catch(_){return 48}})(),HH_NEW_WS=(()=>{try{const w=+localStorage.getItem('hh_new_ws');return [256,384].includes(w)?w:320}catch(_){return 320}})(),HH_NEW_WY=(()=>{try{const y=+localStorage.getItem('hh_new_wy');return [48,64].includes(y)?y:80}catch(_){return 80}})()/* 1.13: a new game is made 320 m wide and 80 m tall (the island test link can ask for another size); saves keep theirs */,HSC=.85,PSC=.9;const SX=HH_WS,SZ=HH_WS,SY=HH_WY,SEA=17,CH=16,NCX=SX/CH,NCZ=SZ/CH;
+/* 29 Dec 2026: who has no world yet opens the page on the island a new game is made of, because it is the one behind the title (HH.titleShore16): nothing has to be loaded again when The Story is chosen. Everybody else keeps the size they had. */
+const HH_NEW_WS=(()=>{try{const w=+localStorage.getItem('hh_new_ws');return [256,384].includes(w)?w:320}catch(_){return 320}})(),HH_NEW_WY=(()=>{try{const y=+localStorage.getItem('hh_new_wy');return [48,64].includes(y)?y:80}catch(_){return 80}})(),HH_FIRST16=(()=>{try{const L=localStorage;if(L.getItem('hh_ws')!==null||L.getItem('hh_wy')!==null)return false;for(let i=0;i<L.length;i++)if(/^hh_(save|meta$)/.test(L.key(i)||''))return false;L.setItem('hh_ws',String(HH_NEW_WS));L.setItem('hh_wy',String(HH_NEW_WY));return true}catch(_){return false}})(),HH_WS=(()=>{try{const w=+localStorage.getItem('hh_ws');return [128,320,384].includes(w)?w:256}catch(_){return 256}})(),HH_WY=(()=>{try{const y=+localStorage.getItem('hh_wy');return [64,80].includes(y)?y:48}catch(_){return 48}})()/* 1.13: a new game is made 320 m wide and 80 m tall (the island test link can ask for another size); saves keep theirs */,HSC=.85,PSC=.9;const SX=HH_WS,SZ=HH_WS,SY=HH_WY,SEA=17,CH=16,NCX=SX/CH,NCZ=SZ/CH;
 const world=new Uint8Array(SX*SY*SZ);
 const treeCanopies=[];
 const treeSaplings=[];
@@ -562,7 +563,7 @@ function meshChunk(c){
     const b=world[IDX(x,y,z)];if(!b||b===LEAVES||(b===BID.bush&&!skipBushLump)||(b===LOG&&treeTrunkCells.has(IDX(x,y,z)))||saplingCellSet.has(IDX(x,y,z))||(skinCells&&skinCells.has(IDX(x,y,z))))continue;const d=B[b];
     if((b===GRASS||b===SAND||b===STONE)&&terrainHeights[x+z*SX]===y&&!roadT[x+z*SX]&&!rfBand(x,z)){
       const rockRoll=hash3(x,z,211,SEED),threshold=b===GRASS?.985:b===SAND?.982:.972;
-      if(rockRoll>threshold&&!harvestedStones.has(x+z*SX)){const rx=.13+hash3(x,z,213,SEED)*.15,ry=.09+hash3(x,z,215,SEED)*.105,rz=.13+hash3(x,z,217,SEED)*.16;
+      if(rockRoll>threshold&&!harvestedStones.has(x+z*SX)&&!(HH.herShore16&&HH.herShore16.swept(x+.5,z+.5,b))){const rx=.13+hash3(x,z,213,SEED)*.15,ry=.09+hash3(x,z,215,SEED)*.105,rz=.13+hash3(x,z,217,SEED)*.16;
         const px=x+.2+hash3(x,z,219,SEED)*.6,pz=z+.2+hash3(x,z,221,SEED)*.6;
         const ground=(naturalCornerY(x,z,y+1)+naturalCornerY(x+1,z,y+1)+naturalCornerY(x,z+1,y+1)+naturalCornerY(x+1,z+1,y+1))*.25+.015;
         const kind=Math.min(2,(hash3(x,z,223,SEED)*3)|0);addRock(px,ground+ry*.58,pz,rx,ry,rz,kind,hash3(x,z,225,SEED)*Math.PI);}}

@@ -90,3 +90,17 @@ Tags: **[S]** sourced, **[G]** a game choice made from the sourced facts.
   hair for the MakeHuman people, 032).
 - Wet hair (heavier, clumped, darker) after rain or the sea: the bath wetness value exists (`uWet`) and could raise
   the weight and the friction.
+
+## 10. The opening: wind, weight and a hand (29 Dec 2026, `055zzzzzzzu`)
+Jessie, of the first film: "the hair still looks a little weird. It doesn't look bad at the very start, but then she gets up and then it looks like her hair is floating ... maybe you could have her fix it when she gets up."
+- **What was wrong.** On the title a formula held her hair level in the wind, whatever the wind did. Sitting, it passed; standing, it hung in the air.
+- **Wind [S for the law, G for the numbers].** The push of moving air on a body grows with the square of its speed (aerodynamic drag), so hair hangs in a lull and lifts in a gust. HAIR16 pushes in proportion to the
+  wind it is given, so it is given speed squared over 7.2: 3.4 m/s in a lull (a loose lock leans about 7 degrees off plumb), 12 m/s in a gust (about 58 degrees; the waves carry the tips higher). Waves run down the locks with the same strength, and are nothing in a lull.
+- **After a cut** the wind has blown for 1.7 seconds already, or every cut would begin with hair falling into place.
+- **The hand [from Jessie].** Jessie acted the gesture out for the scene, three takes from behind the right shoulder. Measured from the first: the elbow leads, up in front of the body, and the hand follows over the
+  shoulder (0.7 s); the elbow stays high for about a second and a half while the fingers gather the hair from the far side of the neck, the head bowed away; the lock comes round (0.7 s); the hand slides down it as the head comes up,
+  opens, and falls. The game's is a third shorter while gathering. The two other takes (fingers from the forehead back through the hair, then a toss of the head) are kept in mind for somebody who stands or waits. The recording is private: only these timings are kept.
+- **The hold.** While the hand has the lock every guide runs from its root round the neck (never through it) to the hand, and the rest hangs from the hand. Then the combed shape is the same guides led round the nape
+  (7 cm from the middle of the neck, crossing it at 1.36 m) and down before the shoulder; the pull toward it is 2.2 times that of loose hair, or the lock slides back as she leans.
+- **Kept for anybody:** `HH.herHair16.shape(model, side)`, side 1 or -1.
+- **What to watch.** Short locks follow the same guides as long ones. Led round the neck too high or too wide, their ends stand out at the nape like a bob; low and close they lie on the skin.
