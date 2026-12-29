@@ -1,7 +1,7 @@
 # A new opening. Jessie, 28 December 2026: "How can we level up the intro for the game where lisuna introduces the game?" She chose the walk home told
 # with how each thing is known ("Let's do your pick", then "Perfect let's do it"). It would take the place of the film in tools/lisuna/film.js. Nothing is built.
 M.unbuilt = True
-M.all_in = 'all recorded by Jessie (21 files, 28 December 2026: 15 lines and 6 sounds). They are on her page, not in the game yet'
+M.all_in = 'all recorded by Jessie (21 files, 28 December 2026: 15 lines and 6 sounds). They are in game/audio/voice, and nothing plays them yet'
 M.title = 'Four Doors'
 M.folder = 'lisuna/day-01/four-doors'
 M.sub = 'Lisuna, the evening she turns eighteen. The opening of the game. Playable screenplay, gameplay direction, build brief and voice lines for Lisuna, Ralena, Ivo and Asha'
@@ -273,13 +273,37 @@ M.how = ['Where three dots sit inside a word, that is one word with a small catc
 M.keilan_notes = ['Every line was run through the Keilan checker on 28 December 2026. It reads them as right, and asks for a second look at the first one, because the Keilan says “you also say: how *I* know it”, in the speaker’s own words.',
     'The catch. ||*Nuve…tha, aikil…sen, kaala…ruu, nuvon…ka, volse…tha*: the break always comes before the piece that says how she knows.',
     '“The dead told us.” ||*-ruu* is used for what comes down from the dead and for custom. The caption takes it at its word.']
-M.readme = '''**Record from:** [Four Doors voice lines](https://claude.ai/artifact/T53Nvg6vBQvqRLM4xsyda9), Jessie's private page, with the 15 lines as exact sounds and 6 little sounds. All 21 are there.
+M.readme = '''**Record from:** [Four Doors voice lines](https://claude.ai/artifact/T53Nvg6vBQvqRLM4xsyda9), Jessie's private page; another agent can't open it. It isn't needed: the 21 recordings are in `game/audio/voice/`, listed below.
 
 ## The recordings [G]
 
 - Checked 28 December: 21 files, all whole, all open; nobody but Jessie has listened to them. 106 seconds in all, of which 81 belong to the voices and small sounds and 25 to Asha’s hum.
 - **Asha’s hum is 24.6 s**, longer than the end of the scene was written for. Let it start before Lisuna is through the door and run under the black, or cut it at a breath. Its last note has to be followed by silence.
 - `lisuna_doors_listen` is very quiet (-36 LUFS) and `ralena_doors_01` is the loudest (-16). Level them when they go in.
+
+| File | Folder in `game/audio/voice/` | Length | Loudness |
+|---|---|---|---|
+| `asha_doors_hum.mp3` | `asha/` | 24.61 s | -24.5 LUFS |
+| `asha_doors_laugh.mp3` | `asha/` | 4.44 s | -23.5 LUFS |
+| `ivo_doors_01.mp3` | `ivo/` | 4.05 s | -17.5 LUFS |
+| `ivo_doors_laugh.mp3` | `ivo/` | 5.41 s | -19.2 LUFS |
+| `lisuna_doors_01.mp3` | `lisuna/` | 5.72 s | -22.5 LUFS |
+| `lisuna_doors_02.mp3` | `lisuna/` | 2.59 s | -21.6 LUFS |
+| `lisuna_doors_03.mp3` | `lisuna/` | 5.56 s | -25.3 LUFS |
+| `lisuna_doors_04.mp3` | `lisuna/` | 6.11 s | -25.6 LUFS |
+| `lisuna_doors_05.mp3` | `lisuna/` | 3.24 s | -25.3 LUFS |
+| `lisuna_doors_06.mp3` | `lisuna/` | 1.15 s | -27.8 LUFS |
+| `lisuna_doors_07.mp3` | `lisuna/` | 6.53 s | -24.1 LUFS |
+| `lisuna_doors_08.mp3` | `lisuna/` | 3.63 s | -25.7 LUFS |
+| `lisuna_doors_09.mp3` | `lisuna/` | 6.69 s | -20.6 LUFS |
+| `lisuna_doors_10.mp3` | `lisuna/` | 1.80 s | -22.8 LUFS |
+| `lisuna_doors_11.mp3` | `lisuna/` | 3.71 s | -25.4 LUFS |
+| `lisuna_doors_12.mp3` | `lisuna/` | 2.51 s | -21.4 LUFS |
+| `lisuna_doors_13.mp3` | `lisuna/` | 1.88 s | -17.8 LUFS |
+| `lisuna_doors_laugh.mp3` | `lisuna/` | 3.79 s | -24.4 LUFS |
+| `lisuna_doors_listen.mp3` | `lisuna/` | 3.79 s | -35.6 LUFS |
+| `lisuna_doors_walk.mp3` | `lisuna/` | 7.00 s | -25.8 LUFS |
+| `ralena_doors_01.mp3` | `ralena-ptsd/` | 1.49 s | -16.3 LUFS |
 
 ## Building it
 
