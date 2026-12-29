@@ -390,7 +390,7 @@ HH.stride16 = (() => {
         if ((g >= beta && g < .985) || (behind > .10 && (other.mode === PIN || F.r > .5) && f.g > beta * .35) || behind > .42) { lift(F, f, g >= beta && g < beta + .09 ? beta : clamp(g, .02, .95)); f.rest = !F.was || F.v < .3 ? 1 : 0; snap = 1; }
       } else if (g < f.g - .05) {   /* the stride has come round: down it goes */
         f.mode = PIN; f.pyaw = F.yaw + toe + f.vt; { const k = (landAt - (F.back ? -1 : 1) * F.s * g) * U + f.va, e = sd * (hw + f.vb) + F.lat; f.px = x + F.ax * k + rx * e; f.pz = z + F.az * k + rz * e; } landY(F, f, f.px, f.pz, y); snap = f.u > .75 ? 3 : 2; API.stats.steps++;
-        if (CFG.prints && F.print) printFoot(F, f);
+        if (CFG.prints && F.print) printFoot(F, f); if (API.down) API.down(F, f);   /* down: who wants to hear it (her walk home, 055zzzzzzzo) */
       }
     } else {
       if (f.mode === SWING) { settle(f, T, hx, hz); snap = 1; }

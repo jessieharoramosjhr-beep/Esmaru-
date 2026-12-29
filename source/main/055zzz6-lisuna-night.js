@@ -495,11 +495,19 @@ HH.firstNight=(()=>{
       if(saved.leg==='crawl16')crawl(true);else if(HH.lisunaDays.owns(saved.leg))days(saved.leg);else depart(saved.leg,true);
     }else{
       if(edge)Object.assign(story,edge);
-      birthday=meal=HH.birthday16.start(island,wrap,story,()=>{
+      // From the title she has walked up from her rock (HH.walkHome16): the last of the way is the player's, and her people sit round the fire already.
+      const c=!edge&&HH.walkHome16?.way?HH.birthday16.clearing(island.site.start):null,seat=c&&{x:c.x,y:c.y,z:c.z+1.04},way=seat&&HH.walkHome16.way(seat);
+      meal=HH.birthday16.start(island,wrap,story,()=>{
         stopSupperClock();birthday=null;
         if(!edge)island.checkpoint({leg:'supperReply16',story:{...story}});
         supper();
-      });
+      },way);
+      if(way){
+        chase=true;stick=-1;
+        island.travelTo('rockhome',seat,{from:way.from,route:way.route,free:true,quiet:true,thumb:true,noPin:true,noJump:true,tod:.572,reach:1.6,pass:3.4,cast:h=>meal.background(h)},()=>{
+          chase=false;stick=null;HH.walkHome16.keep();meal.sit();birthday=meal;resetSupperClock();HH.walkHome16.lift(root);
+        });
+      }else birthday=meal;
       if(edge)meal.resumeEdge();
       if(window.__HH_TEST){
         HH.birthday16.trace=()=>meal?.trace();

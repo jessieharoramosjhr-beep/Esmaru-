@@ -77,24 +77,34 @@ HH.walkHome16 = (() => {
     { name: 'look', pose: 'look', for: 2.7, mood: 1 },
     { name: 'up', pose: 'up', for: 4.0, eye: [1.15, .40, 2.75], to: [.34, .38, 0], up: .24, fov: 31, mood: 1 },
     { name: 'stand', pose: 'stand', for: 2.6, eye: [-.45, .78, 3.05], to: [.66, .52, 0], fov: 32, mood: .96 },
-    { name: 'feet', s: [1.3], v: 1.08, for: 3.0, orb: [92], d: 1.3, h: .20, aim: .19, far: .12, fov: 33, mood: .9 },
+    { name: 'feet', s: [1.3], v: 1.08, for: 3.0, orb: [26], d: 1.7, h: 1.18, aim: .12, far: -.08, fov: 38, mood: .9 },   /* the prints come up out of the sand behind her: they are the loading line */
     { name: 'foam', s: [3.6], v: 1.08, for: 5.4, orb: [90], d: 4.3, h: 1.15, aim: .76, far: .3, fov: 35, mood: .72, stop: 1, side: 1 },
     { name: 'bank', s: [16, 19, 22], v: 1.0, for: 5.5, orb: [28, -28, 16, -16, 42, -42], d: 3.3, h: .75, aim: .82, far: .8, fov: 40, mood: .46, most: 4 },
     { name: 'far', s: [34, 42, 50, 28, 58, 66], v: 1.15, for: 6.5, orb: [24, -24, 40, -40, 58, -58, 8], d: 16, h: 4, clear: 2.4, aim: 1.1, far: 4, fov: 32, mood: .24, still: 1, most: 3 },
-    { name: 'smoke', s: [-39, -43, -36], v: 1.18, for: 6.5, orb: [9, -9, 20, -20, 32, -32], d: 4.2, h: 1.35, aim: 1.15, far: 3, fov: 42, mood: 0, stop: 1 }];
+    { name: 'smoke', s: [-39, -43, -36], v: 1.18, for: 6.5, orb: [9, -9, 20, -20, 32, -32], d: 4.2, h: 1.35, aim: 1.15, far: 3, fov: 42, mood: 0, stop: 1, join: 1 }];
   const EYE = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0 }, POSE = { k: 0 }, GO = { spd: 0, mvf: 0, anim: 0, look: 0 }, tmp = { x: 0, y: 0, z: 0, yaw: 0 };
   function aim(tx, ty, tz) { const dx = tx - EYE.x, dz = tz - EYE.z; EYE.yaw = atan2(-dx, -dz); EYE.pitch = atan2(ty - EYE.y, hypot(dx, dz)); }
+  /* where the game's own lens is when she walks (RIG[BEHIND], 055zzzzzz4): the last shot comes down to it, so the player gets her without a cut */
+  const JOIN = { orb: 13, d: 2.75, h: 1.06, aim: .98, fov: 47 };
   /* side: it goes along beside her and keeps looking the same way, whichever way the path bends */
   const wind = q => { const i = min(LN.n - 1, floor((start(q) + q.v * q.for * .5) / D4)); return LN.a[i]; };
   /* the lens of a walking shot when she is at s: beside her on orb, or where it stood when the shot began */
-  function lens(q, s, orb, d, still) {
-    where(still != null ? still : s, tmp); const a = (q.side ? wind(q) : tmp.yaw) + orb * RAD, x = tmp.x + sin(a) * d, z = tmp.z + cos(a) * d; EYE.x = x; EYE.z = z; EYE.y = max(tmp.y + q.h, c117Gy(x, z) + (q.clear || min(.28, q.h)), W117() + .22);
-    where(s, tmp); const f = q.far; aim(tmp.x - sin(tmp.yaw) * f, tmp.y + q.aim, tmp.z - cos(tmp.yaw) * f);
+  function lens(q, s, orb, d, still, j) {
+    if (j) { const J = JOIN, o = orb < 0 ? -J.orb : J.orb; orb += (o - orb) * j; d += (J.d - d) * j; }
+    where(still != null ? still : s, tmp); const a = (q.side ? wind(q) : tmp.yaw) + orb * RAD, x = tmp.x + sin(a) * d, z = tmp.z + cos(a) * d; EYE.x = x; EYE.z = z; EYE.y = max(tmp.y + q.h + (j ? (JOIN.h - q.h) * j : 0), c117Gy(x, z) + (q.clear || min(.28, q.h)), W117() + .22);
+    where(s, tmp); const f = q.far; aim(tmp.x - sin(tmp.yaw) * f, tmp.y + q.aim + (j ? (JOIN.aim - q.aim) * j : 0), tmp.z - cos(tmp.yaw) * f);
   }
   const start = (q, i) => i == null && q.at != null ? q.at : q.s[i || 0] < 0 ? max(26, LN.len + q.s[i || 0]) : q.s[i || 0];
+  /* the wild bushes of the vale (SC82, 012) are in none of the lists the lens asks: how many of them stand between it and her. A broom is as tall as she is and two metres wide */
+  function bushes(x0, y0, z0, x1, y1, z1) {
+    if (typeof SC82 === 'undefined' || !SC82.items.length) return 0; const dx = x1 - x0, dz = z1 - z0, L = dx * dx + dz * dz || 1, i0 = floor(min(x0, x1) - 1.5) >> 3, i1 = floor(max(x0, x1) + 1.5) >> 3, j0 = floor(min(z0, z1) - 1.5) >> 3, j1 = floor(max(z0, z1) + 1.5) >> 3; let n = 0;
+    for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const g = SC82.grid.get(i * 4096 + j); if (!g) continue; for (const f of g.items) { if (f.k !== 'broom' && f.k !== 'shrub') continue; const u = ((f.x - x0) * dx + (f.z - z0) * dz) / L; if (u < -.05 || u > .93) continue; const r = (f.k === 'broom' ? .95 : .55) * f.s, h = (f.k === 'broom' ? 1.95 : .9) * f.sy; if (hypot(x0 + dx * u - f.x, z0 + dz * u - f.z) < r + .15 && y0 + (y1 - y0) * u < f.y + h) n++; } }
+    return n;
+  }
   /* is there anything in the way, from the beginning of the shot to its end */
   function free(q, orb, d, s0) {
     const s1 = s0 + q.v * q.for; let bad = 0;
+    for (let i = 0; i < 7; i++) { const s = s0 + (s1 - s0) * i / 6; lens(q, s, orb, d, q.still ? (s0 + s1) / 2 : null); const { x, y, z } = EYE; where(s, tmp); bad += min(2, bushes(x, y, z, tmp.x, tmp.y + .9, tmp.z)) * (q.still ? .5 : .9); }
     for (let i = 0; i < 4; i++) { const s = s0 + (s1 - s0) * i / 3; lens(q, s, orb, d, q.still ? (s0 + s1) / 2 : null); const { x, y, z } = EYE; where(s, tmp); const hx = tmp.x, hy = tmp.y, hz = tmp.z;
       if (cameraBlocked63(x, y, z)) bad += 3; if (!lawLOS(x, y, z, hx, hy + 1.05, hz)) bad += 3; else if (!lawLOS(x, y, z, hx, hy + .35, hz)) bad += 1; { const room = lisunaLensRoom(x, y, z); if (room < .25) bad += 2; else if (room < 1 && q.d > 3) bad += .5; } if (camSolid106(x, y, z, .3)) bad += 1.5; if (lisunaGrowthBetween(x, y, z, hx, hy + .9, hz)) bad += 1.5; if (lisunaTrunkBetween(x, z, hx, hz)) bad += 1; if (q.still && y > hy + 9) bad += 1; }
     return bad;
@@ -118,6 +128,7 @@ HH.walkHome16 = (() => {
   function begin() {
     if (W.live || !W.on || !T.live || !H.asleep || !H.night) return false; if (!firstEmpty()) return false; if (!line()) { W.err = 'no path'; return false; }
     W.live = true; W.err = null; W.shot = -1; W.s = W.v = W.wait = W.waited = 0; W.cuts.length = 0; look = tryO = 0; for (const q of SHOTS) q.o = q.dd = q.at = undefined; ways(); W.last = performance.now(); W.began = W.last; document.body.classList.add('walk16');
+    try { audioInit(); } catch (_) {}
     try { if (typeof PEOPLE16 !== 'undefined') PEOPLE16.preload(); } catch (e) { W.err = 'people ' + (e && e.message); } next(); T.walk = W; return true;
   }
   W.begin = begin;
@@ -129,14 +140,14 @@ HH.walkHome16 = (() => {
   }
   const feet = () => { const F = HH.stride16 && HH.stride16.people && HH.stride16.people.get(c117Dna('Lisuna').dna.uid); if (F && F[0]) F[0].t = -9; };
   /* for the tests: any moment of it */
-  W.go = (i, t) => { W.shot = i - 1; next(); W.t = t || 0; if (SHOTS[i].v) W.s += SHOTS[i].v * W.t; W.done = false; };
+  W.stay = false; W.go = (i, t) => { W.stay = true; W.shot = i - 1; next(); W.t = t || 0; if (SHOTS[i].v) W.s += SHOTS[i].v * W.t; W.done = false; };
   const spot = W.spot = { x: 0, y: 0, z: 0 };
   /* one picture of it. Called by the title's own shot (055zzzzzzzn), so the whole of the title's frame goes on as it was */
   W.stage = STAGE => {
     const now = performance.now(), dt = W.hold != null ? 0 : cl((now - W.last) / 1000, 0, .1); W.last = now; let q = SHOTS[W.shot]; if (!q) { q = SHOTS[SHOTS.length - 1]; W.shot = SHOTS.length - 1; }
     try {
-      seek(); const pushing = q.for - W.t < 1.6 && q.stop && need(); W.wait += ((pushing ? 1 : 0) - W.wait) * (1 - exp(-dt * 2.2)); if (pushing) W.waited += dt;
-      W.t += dt * (pushing ? 0 : 1); if (W.t >= q.for && W.shot < SHOTS.length - 1) { next(); q = SHOTS[W.shot]; } else if (W.t >= q.for && !W.done) { W.done = true; W.cuts.push(['home', Math.round(now - W.began)]); }
+      seek(); sea(dt); const pushing = q.for - W.t < 1.6 && q.stop && need(); W.wait += ((pushing ? 1 : 0) - W.wait) * (1 - exp(-dt * 2.2)); if (pushing) W.waited += dt;
+      W.t += dt * (pushing ? 0 : 1); if (W.t >= q.for && W.shot < SHOTS.length - 1) { next(); q = SHOTS[W.shot]; } else if (W.t >= q.for && !W.done && !need()) { W.done = true; W.cuts.push(['home', Math.round(now - W.began)]); if (!W.stay) snap = 1; }
       const u = cl(W.t / q.for, 0, 1), m0 = W.shot ? SHOTS[W.shot - 1].mood : 1; T.LOOK.mood = m0 + (q.mood - m0) * u; let fov = q.fov;
       if (q.pose) {
         const A = T.at; spot.x = A.x; spot.y = A.y; spot.z = A.z; const k = q.pose === 'look' ? 0 : q.pose === 'up' ? min(1, .05 + W.t / UP.time) : 1; W.k = k; skirt(k); hands(k); POSE.k = q.pose === 'look' ? sm(.35, 1.9, W.t) : k;
@@ -144,7 +155,7 @@ HH.walkHome16 = (() => {
         if (q.eye) { const e = q.eye, d = 1 - .03 * u; EYE.x = wx(e[0] * d, e[2] * d); EYE.z = wz(e[0] * d, e[2] * d); EYE.y = A.y + e[1]; EYE.y += (q.up || 0) * .5 * sm(.2, .8, k); aim(wx(q.to[0], q.to[2]), A.y + q.to[1] + (q.up || 0) * sm(.2, .8, k), wz(q.to[0], q.to[2])); W.eye = EYE; } else W.eye = null;
       } else {
         for (let i = 0; i < 4; i++) SKIRT[i] = i < 2 ? 1 : 0; const v = q.v * (1 - W.wait); W.v += (v - W.v) * (1 - exp(-dt * 6)); if (W.wait > .97) W.v = 0; W.s = min(LN.len, W.s + W.v * dt); where(W.s, on); spot.x = on.x; spot.y = on.y; spot.z = on.z;
-        GO.spd = W.v; GO.mvf = min(1, W.v / 1.05); GO.anim += W.v * dt * 4.6; GO.look = .5 * W.wait; c117Cast('Lisuna', on.x, on.y, on.z, on.yaw, null, GO); lens(q, W.s, q.o ?? q.orb[0], q.dd ?? q.d, W.still); W.eye = EYE;
+        GO.spd = W.v; GO.mvf = min(1, W.v / 1.05); GO.anim += W.v * dt * 4.6; GO.look = .5 * W.wait; c117Cast('Lisuna', on.x, on.y, on.z, on.yaw, null, GO); const j = q.join ? sm(q.for - 2.6, q.for - .1, W.t) : 0; lens(q, W.s, q.o ?? q.orb[0], q.dd ?? q.d, W.still, j); if (j) fov += (JOIN.fov - fov) * j; W.eye = EYE;
       }
       if (fov) STAGE.lens16 = fov * RAD / camFovY(max(.6, cv.width / max(1, cv.height)));
       const c = STAGE.centre = CEN; c[0] = spot.x; c[1] = spot.y + .5; c[2] = spot.z; STAGE.tod = T.tod + .003 * cl(W.shot / SHOTS.length, 0, 1);
@@ -152,9 +163,81 @@ HH.walkHome16 = (() => {
     return STAGE;
   };
   const CEN = [0, 0, 0];
+
+  /* ============================ she is home: the Story wakes ============================ */
+  /* No page is loaded, no ground made and no sheet drawn. The last picture is kept for half a second while the act begins under it (melt), and she goes on along the same path with the player's own thumb. */
+  let snap = 0, sheet = null;
+  function melt() { try { const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; c.getContext('2d').drawImage(cv, 0, 0); c.id = 'melt16'; c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;transition:opacity ' + (S.reduce ? .2 : .6) + 's ease'; return c; } catch (_) { return null; } }
+  HH.on('render:after', () => { if (!snap || C117.depth > 1) return; snap = 0; sheet = melt(); setTimeout(wake, 0); }, { id: 'render@walkhome16', owner: 'claudeA', order: 100000, stage: 'render#light116' });
+  /* it goes as soon as two pictures have been drawn under it */
+  W.lift = root => { const c = sheet; sheet = null; if (!c) return false; root.appendChild(c); let n = 0; const go = () => { if (++n < 3) return requestAnimationFrame(go); c.style.opacity = 0; setTimeout(() => { c.remove(); c.width = c.height = 0; }, S.reduce ? 260 : 700); }; requestAnimationFrame(go); return true; };
+  /* the last picture, kept over a cut inside the act (she sits down). Asked for right after a picture was drawn */
+  W.keep = () => { sheet = melt(); return !!sheet; };
+  function wake() {
+    if (!W.live || !H.asleep || !H.night) return; const t0 = performance.now(), night = H.night, own = H.S, was = H.keep, at = H.P, hour = H.tod, over = new Map(H.over), had = +over.get('hh_last') || H.slot, slot = firstEmpty();
+    if (!slot) { W.live = false; T.walk = null; openWorlds('Every world slot is full. Delete one to begin the Story.'); return; }
+    where(W.s, on); W.from = { x: on.x, y: on.y, z: on.z, yaw: on.yaw, s: W.s };
+    T.rest(); W.live = false; H.asleep = false; hush(); demo94Teardown('story'); document.body.classList.remove('shore16', 'walk16', 'menu94');
+    for (const k in own) if (JSON.stringify(own[k]) !== JSON.stringify(was[k])) S[k] = own[k]; Object.assign(P, at); if (hour != null) tod = hour; timeFrozen = false;
+    /* what the start wrote into thin air is written down now, in the first empty place, under its own name */
+    curSlot = slot; pendingName = 'The Story'; const L = localStorage, put = (k, v) => { try { v == null ? L.removeItem(k) : L.setItem(k, v); } catch (_) {} };
+    try { const cp = cpKey63(); curSlot = had; const cp0 = cpKey63(); curSlot = slot; const m = JSON.parse(over.get('hh_meta') || '{}')[had] || {}; for (const [k, v] of over) if (k.includes('shore16') && v == null) put(k.replace('shore16', slot), null); put(cp, over.get(cp0)); put(slotKey(slot), over.get(slotKey(had))); metaSet(slot, { ...m, name: 'The Story', mode: 'survival', day: 1, campaign70: true, t: Date.now() }); put('hh_last', String(slot));
+      for (const K of ['hh_points', 'hh_autos']) { const a = JSON.parse(L.getItem(K) || 'null'); if (a && a[slot]) { delete a[slot]; put(K, JSON.stringify(a)); } } } catch (e) { W.err = 'save ' + (e && e.message); }
+    H.over.clear(); H.night = null; hideScreen(); running = true; inMenu = false; paused = false; setHud(true); applySettings();
+    W.woke = true; try { lisunaOpening.apply(null, night); } catch (e) { W.err = 'night ' + (e && e.stack || e); } W.ms = Math.round(performance.now() - t0);
+  }
+  W.wake = wake;
+  /* A way for a body, not for a block: half a metre at a time over the drawn ground, with room for her shoulders past trunks, kerbs and posts (the same question her own steps ask, bodyBlocked111), shortest first. Within 14 m; null: there is none */
+  function round(a, b) {
+    const N = 64, G = .5, ox = (a.x + b.x) / 2 - N * G / 2, oz = (a.z + b.z) / 2 - N * G / 2, id = (x, z) => cl(Math.round((x - ox) / G), 0, N - 1) + cl(Math.round((z - oz) / G), 0, N - 1) * N, A0 = id(a.x, a.z), B0 = id(b.x, b.z), cost = new Float32Array(N * N).fill(1e9), from = new Int16Array(N * N).fill(-1), Y = new Float32Array(N * N).fill(NaN), heap = [];
+    const tall = i => { if (Y[i] === Y[i]) return Y[i]; const x = ox + (i % N) * G, z = oz + floor(i / N) * G, y = terrainSupport111(x, z, .36); return Y[i] = y == null || i !== A0 && i !== B0 && bodyBlocked111(x, y + .002, z, .36, 1.45, true) || waterAt(x, y + .2, z) ? 1e6 : y; };
+    const put = (i, f) => { let k = heap.push([f, i]) - 1; while (k) { const u = k - 1 >> 1; if (heap[u][0] <= f) break; [heap[u], heap[k]] = [heap[k], heap[u]]; k = u; } }, get1 = () => { const t = heap[0], l = heap.pop(); if (heap.length) { let k = 0; for (;;) { let c = k * 2 + 1; if (c >= heap.length) break; if (c + 1 < heap.length && heap[c + 1][0] < heap[c][0]) c++; if (heap[c][0] >= l[0]) break; heap[k] = heap[c]; k = c; } heap[k] = l; } return t[1]; };
+    const bx = B0 % N, bz = floor(B0 / N); cost[A0] = 0; put(A0, 0); let left = N * N, met = false;
+    while (heap.length && left--) { const i = get1(), x = i % N, z = floor(i / N), h = tall(i); if (i === B0) { met = true; break; } for (let q = -1; q <= 1; q++) for (let p = -1; p <= 1; p++) { if (!p && !q || x + p < 0 || z + q < 0 || x + p >= N || z + q >= N) continue; const j = i + p + q * N, y = tall(j), d = G * (p && q ? 1.414 : 1); if (abs(y - h) > d * 1.15) continue; const c = cost[i] + d * (1 + abs(y - h) / d); if (c < cost[j] - .001) { cost[j] = c; from[j] = i; put(j, c + hypot(x + p - bx, z + q - bz) * G); } } }
+    if (!met) return null; const o = []; for (let i = from[B0]; i >= 0 && i !== A0; i = from[i]) o.push({ x: ox + (i % N) * G, y: tall(i), z: oz + floor(i / N) * G }); o.reverse(); return o.filter((q, i) => i % 2 || i === o.length - 1);
+  }
+  /* The last of the way is the player's: from where the film left her to her own place by the fire. Her people sit there already. null: the act was opened some other way */
+  W.way = seat => {
+    if (!W.woke) return null; W.woke = false; const f = W.from; let k = 0, b = 1e9; for (let i = floor(f.s / D4); i < LN.n; i++) { const d = hypot(LN.x[i] - seat.x, LN.z[i] - seat.z); if (d < b - .05) { b = d; k = i; } }
+    const R16 = [{ x: f.x, y: f.y, z: f.z }], leave = max(f.s, k * D4 - 7); for (let s = f.s + 1; s < leave; s++) { where(s, on); R16.push({ x: on.x, y: on.y, z: on.z }); }
+    /* the path goes on to the door; she leaves it a few steps before, round whatever stands there (an old dragon tree, the kerb of the cobbles), to the fire */
+    const e = R16[R16.length - 1], r = round(e, seat); if (r) R16.push(...r); else { const x = seat.x | 0, y = seat.y | 0, z = seat.z | 0, ex = floor(e.x), ez = floor(e.z), ids = findPath(ex, groundY(ex, ez) + 1, ez, i => i === IDX(x, y, z), x, y, z, 20000); if (ids) for (const i of ids) R16.push({ x: i % SX + .5, y: floor(i / (SX * SZ)) + .02, z: floor(i / SX) % SZ + .5 }); } W.round = !!r; R16.push({ x: seat.x, y: seat.y, z: seat.z });
+    return { from: { ...R16[0], yaw: f.yaw }, route: R16 };
+  };
+  /* ============================ what is heard ============================ */
+  /* The surf at her rock, going away behind her, and every step she takes, where the foot comes down (the stride tells: API.down). No music and no words: until her own act there is only the shore. */
+  const AIR = { p: null, v: 0 }, FOOT = { x: 0, y: 0, z: 0 }, HEAR = { level: .4, cooldown: 0 };
+  const heard = () => typeof AC !== 'undefined' && !!AC && AC.state === 'running' && S.volume > 0;
+  function sea(dt) {
+    if (typeof MUSICPOOL16 === 'undefined' || !heard()) return; if (!AIR.p) AIR.p = MUSICPOOL16.take('audio/amb/surf-shingle.mp3', true); const p = AIR.p; if (p.a.paused) MUSICPOOL16.play(p);
+    const want = document.hidden || S.soundscape === false ? 0 : .5 / (1 + (max(0, W.s) / 15) ** 1.5); AIR.v += (want - AIR.v) * (1 - exp(-dt * 1.1)); if (p.g) p.g.gain.value = AIR.v; else p.a.volume = cl(AIR.v * S.volume, 0, 1);
+  }
+  function hush() { const p = AIR.p; if (!p) return; AIR.p = null; AIR.v = 0; try { if (p.g) p.g.gain.setTargetAtTime(0, AC.currentTime, .5); else p.a.volume = 0; } catch (_) {} setTimeout(() => MUSICPOOL16.give(p), 2400); }
+  function hear(F, f) { if (!W.live || !heard() || F.uid !== c117Dna('Lisuna').dna.uid) return; FOOT.x = f.px; FOOT.z = f.pz; FOOT.y = c117Gy(f.px, f.pz); HEAR.level = .34 + .14 * hash3(floor(f.px * 9), 0, floor(f.pz * 9), 5); try { effect112(materialSound112(FOOT.x, FOOT.y, FOOT.z, FOOT.y < W117() - .02), HEAR, FOOT); } catch (_) {} }
+  if (HH.stride16) HH.stride16.down = hear;
+
+  /* ============================ the stick on the glass ============================ */
+  /* Where the film leaves her a phone shows the game's own stick, so the thumb knows at once that she is the player's now. It lies inside her act's page (nothing outside it can be seen or touched). Left thumb: she walks; the other one looks. A controller or keys: no stick. */
+  const K = W.stick = { el: null, knob: null, id: null, x: 0, y: 0, A: [0, 0, 0, 0],
+    axes(g, drag) { const A = K.A; for (let i = 0; i < 4; i++) A[i] = g && g[i] || 0; if (K.id != null) { A[0] = K.x; A[1] = K.y; } if (drag) { A[2] = cl(A[2] + cl(drag.dx / 100, -1, 1), -1, 1); A[3] = cl(A[3] + cl(drag.dy / 120, -1, 1), -1, 1); } return A; } };
+  const glass = () => S.touch === 'on' || S.touch !== 'off' && !PAD.on && matchMedia('(pointer:coarse)').matches;
+  function knob() { K.knob.style.transform = 'translate(' + (K.x * 2.35).toFixed(2) + 'rem,' + (K.y * 2.35).toFixed(2) + 'rem)'; }
+  function pull(e) { const r = K.el.getBoundingClientRect(), R = r.width * .42; let x = (e.clientX - r.left - r.width / 2) / R, y = (e.clientY - r.top - r.height / 2) / R; const m = hypot(x, y); if (m > 1) { x /= m; y /= m; } K.x = x; K.y = y; knob(); }
+  W.thumb = root => {
+    if (!root || !glass()) { if (K.el) { K.el.remove(); K.el = K.knob = K.id = null; K.x = K.y = 0; } return; } if (K.el) return;
+    const el = K.el = document.createElement('section'); el.id = 'stick16'; el.setAttribute('aria-label', 'Walk'); K.knob = el.appendChild(document.createElement('i')); root.appendChild(el);
+    el.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); if (K.id != null) return; K.id = e.pointerId; try { el.setPointerCapture(e.pointerId); } catch (_) {} pull(e); });
+    el.addEventListener('pointermove', e => { if (e.pointerId !== K.id) return; e.stopPropagation(); pull(e); });
+    for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(n, e => { e.stopPropagation(); if (e.pointerId !== K.id) return; K.id = null; K.x = K.y = 0; knob(); });
+  };
+  /* while she walks home nothing of the menu that has gone can be pressed */
+  for (const n of ['click', 'keydown']) window.addEventListener(n, e => { if (!W.live || n === 'keydown' && !/^(Enter|Space|Escape|Arrow|Tab)/.test(e.code)) return; e.stopImmediatePropagation(); e.preventDefault(); }, true);
+
   /* the menu goes: its letters first, then the shade behind them */
-  { const st = document.createElement('style'); st.id = 'walk16css'; st.textContent = `html body.walk16 #screen{opacity:0!important;pointer-events:none!important;transition:opacity 1.1s ease!important}`; document.head.appendChild(st); }
-  { const was = window.__walk16; void was; HH.on('startGame:before', () => { if (W.live) { W.live = false; T.walk = null; document.body.classList.remove('walk16'); } }, { id: 'startGame@walkhome16', owner: 'claudeA', order: -20011 }); }
+  { const st = document.createElement('style'); st.id = 'walk16css'; st.textContent = `html body.walk16 #screen{opacity:0!important;pointer-events:none!important;transition:opacity 1.1s ease!important}
+#stick16{position:absolute;z-index:5;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));width:8.4rem;height:8.4rem;border-radius:50%;background:rgba(16,14,12,.22);border:1.5px solid rgba(255,238,214,.34);touch-action:none;user-select:none;-webkit-user-select:none;animation:stick16 1.2s ease both}#stick16 i{position:absolute;left:50%;top:50%;width:3.4rem;height:3.4rem;margin:-1.7rem 0 0 -1.7rem;border-radius:50%;background:rgba(255,238,214,.3);border:1.5px solid rgba(255,244,228,.5);pointer-events:none}@keyframes stick16{from{opacity:0}}
+body.lefty #stick16{left:auto;right:max(18px,env(safe-area-inset-right))}`; document.head.appendChild(st); }
+  { const was = window.__walk16; void was; HH.on('startGame:before', () => { if (W.live) { W.live = false; T.walk = null; hush(); document.body.classList.remove('walk16'); } }, { id: 'startGame@walkhome16', owner: 'claudeA', order: -20011 }); }
   return W;
 })();
 /* ===================== [WALK HOME 16] END ===================== */

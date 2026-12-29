@@ -47,6 +47,7 @@ HH.shots16 = (() => {
     dara: { cues: [[0, BEHIND, 0, 0], [.35, AHEAD, 0, 1], [.88, BESIDE, 0, 0]] },
     escort: { with: 'Asha Wren', walk: 'asha', cues: [[0, BESIDE, 0, 1], [.2, AHEAD, 0, 1], [.5, BEHIND, 0, 0], [.75, AHEAD, 0, 0]] },
     longway: { with: 'Asha Wren', walk: 'asha', cues: [[0, BESIDE, 0, 1], [.2, AHEAD, 0, 1], [.55, FAR, HELD, 0], [.8, BEHIND, 0, 1]] },
+    rockhome: { one: 1, stay: 1, cues: [[0, BEHIND, 0, 1]] },   /* the last of the walk home from her rock (HH.walkHome16): the film goes on, so past a tree the lens comes in close and out again instead of going into her eyes */
     rescue: { one: 1, cues: [[0, BEHIND, 0, 1]] },
     treeline: { one: 1, cues: [[0, BEHIND, 0, 1]] },
     homeward: { cues: [[0, AHEAD, 0, 1], [.35, FAR, HELD, 0], [.7, BESIDE, 0, 1]] },
@@ -215,6 +216,7 @@ HH.shots16 = (() => {
   }
   // The way the walk runs round her; when she has strayed, the way back to it.
   function pathYaw() {
+    if (PLANS[D.leg] && PLANS[D.leg].stay) { const a = min(RT.len, W.s + 1.7), dx = lerpAt(RT.x, a) - P.x, dz = lerpAt(RT.z, a) - P.z; if (dx * dx + dz * dz > .5) return atan2(-dx, -dz); }   /* her last steps home: held forward, the stick brings her back onto the middle of the path (29 Dec: beside it she ran into the old dragon tree at the door) */
     const y = lerpAt(RT.cam, W.s + .8), o = abs(W.off); if (o < 3) return y;
     const a = min(RT.len, W.s + 6), h = atan2(-(lerpAt(RT.x, a) - P.x), -(lerpAt(RT.z, a) - P.z)); return y + wrap(h - y) * clip((o - 3) / 5, 0, .85);
   }
@@ -575,7 +577,7 @@ HH.shots16 = (() => {
         if (!rig(CUR.kind)) swing(PATH, pathYaw(), 3.4, 1.15, dt);
         if (MIX.dir >= 0 && !still(plan, dt)) direct(dt);
         D.sweep += dt; if (D.sweep >= .1) { D.sweep = 0; if (CUR.kind) sweep(); }
-        if (CUR.kind && D.tight > (plan.one || left() < 10 || D.away > .5 ? .35 : .15) && !(CUR.kind === BEHIND && D.tight < 1.5 && D.bNow >= .75 && opensAhead())) cutTo(CUR.kind !== BEHIND && ride(BEHIND, 1.5) || eyes(), 'tight');
+        if (CUR.kind && D.tight > (plan.stay && D.bNow >= .5 ? 2.5 : plan.one || left() < 10 || D.away > .5 ? .35 : .15) && !(CUR.kind === BEHIND && D.tight < 1.5 && D.bNow >= .75 && opensAhead())) cutTo(CUR.kind !== BEHIND && ride(BEHIND, 1.5) || eyes(), 'tight');
       }
       if (CUR.kind) operate(dt);
       if (blend(dt, L, a)) { act.camera = SHOT; M.live = true; M.eyes = ''; MIX.seen = true; return; }

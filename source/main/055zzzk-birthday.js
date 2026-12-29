@@ -186,7 +186,8 @@ HH.birthday16=(()=>{
     }
     return spot;
   }
-  function start(island,wrap,story,done){
+  // way: she is still walking up to the fire (HH.walkHome16): everything is laid and everybody sits there, and sit() begins the supper.
+  function start(island,wrap,story,done,way){
     const centre=clearing(island.site.start),{x,y,z}=centre;
     const memory=HH.ralenaMemory.create(island);memory.meet();
     // The shot owns translation. Keep its look offset separate from Lisuna's seat.
@@ -290,7 +291,7 @@ HH.birthday16=(()=>{
     }
     const article=wrap.querySelector('article');article.style.display='none';
     wrap.style.pointerEvents='none';button.onclick=()=>{if(!memory.active)pending=true};
-    island.place(seat,centre);island.observeScene(v);
+    ui.hidden=!!way;if(!way){island.place(seat,centre);island.observeScene(v)}
     const gz={want:0,ly:0},lisP={x:0,z:0},G16=[null,null,null,null],G16P=[{x:0,z:0},{x:0,z:0},{x:0,z:0},{x:0,z:0}];
     // the head follows the eyes at about 8 a second; walking guests keep their old drift
     function eyeLook(i,px,pz,a,speaking,off,dtE){
@@ -531,7 +532,8 @@ HH.birthday16=(()=>{
     }
     // She looks a little lower while her own hands are the thing to see.
     const base=()=>basePitch-.11*handLook;
-    island.setStage(stage,.572,true);
+    if(!way)island.setStage(stage,.572,true);
+    function sit(){ui.hidden=false;island.place(seat,centre);island.observeScene(v);island.setStage(stage,.572,true)}
     function available(i){
       if(i<0||asked)return false;
       if(i===4)return taken<3&&time-EAT.t0>=3.6&&(palms()||time-downAt()>1.4);
@@ -683,7 +685,7 @@ HH.birthday16=(()=>{
       finishMeal();
     }
     voice16=HH.supperVoice16?.begin({get memory(){return memory.active},get memoryStarted(){return memory.started},guest,look:v})||null;
-    return {step,resumeEdge,seat,look:v,eye:{up:eyeUp,pitch:basePitch},get quiet(){return silent},get remembering(){return memory.active},background(h){stage(h,true)},key(e){
+    return {step,resumeEdge,sit,seat,look:v,eye:{up:eyeUp,pitch:basePitch},get quiet(){return silent},get remembering(){return memory.active},background(h){stage(h,true)},key(e){
         if(['Enter','Space','KeyE'].includes(e.code))keyHold=true;
         if(!memory.active&&!e.repeat&&choosing()&&(e.code==='KeyQ'||e.code==='KeyE')){queuedHand=e.code==='KeyE'?1:0;return true}
         if(e.code==='KeyW'&&memory.active){if(!e.repeat)tapQueued=true;pushing=true;return true}

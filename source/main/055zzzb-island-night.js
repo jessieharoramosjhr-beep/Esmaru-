@@ -127,8 +127,10 @@ function islandMix16(){
     fxN({f:2800,f2:650,d:.38,v:.12,g:m.level,p:m.pan});
     fxO({f:365,f2:238,d:.21,v:.06,g:m.level,p:m.pan});
   }
+  // On an iPhone a loop that was asked for with no finger on the glass stays silent: the next touch lets it go.
+  function wake(){for(const v of sources)if(v.audio.loop&&v.audio.paused&&!v.audio.ended)v.audio.play().catch(()=>{})}
   function remove(v){const i=sources.indexOf(v);if(i<0)return;sources.splice(i,1);if(v.src){v.src.disconnect();v.pan.disconnect();v.lp.disconnect();v.gain.disconnect()}}
-  return {add,remove,tick,hit,spill,close,get quiet(){return quiet>0}};
+  return {add,remove,tick,hit,spill,close,wake,get quiet(){return quiet>0}};
 }
 HH.islandNight=(()=>{
   const EYE4=[0,0,0,0];
@@ -583,7 +585,7 @@ HH.islandNight=(()=>{
       return dt;
     }
     function guide(q){
-      if(trail?.wood){if(act.marker||!document.getElementById('obj837')?.classList.contains('hidden'))clearGuide();return}
+      if(trail?.wood||trail?.quiet){if(act.marker||!document.getElementById('obj837')?.classList.contains('hidden'))clearGuide();return}
       if(trail?.target)q=trail.target;
       marker.x=q.x;marker.y=q.y;marker.z=q.z;
       marker.title=trail?trail.goal:lost?'Last sight of Aulinai':'Follow Aulinai';
@@ -607,7 +609,8 @@ HH.islandNight=(()=>{
     function controls(on){
       const method=on?'addEventListener':'removeEventListener';
       window[method]('keyup',keysUp,true);window[method]('blur',release);
-      root[method]('pointerdown',pointer);root[method]('pointermove',move);root[method]('lostpointercapture',release);
+      root[method]('pointerdown',pointer);root[method]('pointermove',move);root[method]('lostpointercapture',release);root[method]('touchend',mix.wake,{passive:true});
+      HH.walkHome16?.thumb(on&&trail?.thumb?root:null);
       HH.footing16?.reset();if(on)HH.gait16?.start();wrap.hidden=on;root.style.touchAction=on?'none':'auto';release();
     }
     function reveal16(supper){
@@ -695,6 +698,7 @@ HH.islandNight=(()=>{
     // A leg to any place on the island (055zzzc): from where Lisuna stands, solved by the same pathfinder.
     // free: no exposure, the marker only says where the next objective starts.
     // tick(dt) may end the leg early with a result; cast(helpers) draws companions every frame;
+    // quiet: no words and no marker, only the way (HH.walkHome16).
     // hold() keeps the leg open at the destination (a companion who has not caught up).
     // Keep authored bends on the island. A single shortest path would
     // bypass the headland. Only accept a bend the player can enter and leave.
@@ -717,7 +721,7 @@ HH.islandNight=(()=>{
       route=o.route||o.via&&via16(from,o.via,dest)||walkableLeg([{x:from.x,y:from.y,z:from.z},...link,{x:dest.x,y:dest.y,z:dest.z}]);
       end=route.length-1;progress=0;stop=id;custom=null;
       chapter=o.chapter||'';
-      trail={actor:o.actor,pace:o.pace,goal:o.goal,hint:o.hint,done,exposure:0,free:!!o.free,tod:o.tod,held:o.held,tick:o.tick,cast:o.cast,hold:o.hold,reach:o.reach||1.95,noJump:!!o.noJump};
+      trail={actor:o.actor,pace:o.pace,goal:o.goal,hint:o.hint,done,exposure:0,free:!!o.free,tod:o.tod,held:o.held,tick:o.tick,cast:o.cast,hold:o.hold,reach:o.reach||1.95,pass:o.pass||0,near:99,noJump:!!o.noJump,quiet:!!o.quiet,thumb:!!o.thumb};
       onFoot();document.body.classList.add('pursuit16');mode='chase';sound();controls(true);
       if(!o.founder){FAM.dna=girl?dnaOf(girl):castDNA112('orig.lisuna','f');FAM.age=18}
       if(o.from)place(from);else{furthest=0;stuck=0}
@@ -755,7 +759,8 @@ HH.islandNight=(()=>{
       if(k===1)runner.i--;
     }
     function follow(g,b){
-      const real=delta(),dt=real*(HH.oneEye16?.her(real)||1)*(HH.footing16?.slow(real)||1),ax=g?.axes||[];HH.footing16?.read(b,held,real);
+      const real=delta(),dt=real*(HH.oneEye16?.her(real)||1)*(HH.footing16?.slow(real)||1),thumb=HH.walkHome16?.stick,ax=thumb?.el?thumb.axes(g?.axes,drag):g?.axes||[],finger=thumb?.el?null:drag;   // finger: with a stick on the glass (055zzzzzzzo) the other thumb only looks
+      HH.footing16?.read(b,held,real);
       if(HH.footing16?.dead){   // she fell and did not get up (055zzzzzzzk): only the picture goes on, until one press takes her back
         inp.mx=inp.mz=0;inp.jump=false;P.sprint=false;const back=HH.footing16.page(b,held,real);
         if(back){const w=back.yaw??P.yaw;let bd=1e9;for(let i=0;i<=end;i++){const d=dist(back,route[i]);if(d<bd){bd=d;progress=i}}place(back);P.yaw=w;guide(trail?.free?route[end]:route[Math.min(progress+5,end)])}
@@ -767,18 +772,18 @@ HH.islandNight=(()=>{
         if(reveal.t<7.45){draw();return}
         reveal=null;guide(runner);
       }
-      const right=dz(ax[2]||0)+(drag?clamp(drag.dx/100,-1,1):0)+Number(held.has('ArrowRight'))-Number(held.has('ArrowLeft')),forward=held.has('KeyW')||held.has('ArrowUp')||b[12]||drag;
+      const right=dz(ax[2]||0)+(finger?clamp(finger.dx/100,-1,1):0)+Number(held.has('ArrowRight'))-Number(held.has('ArrowLeft')),forward=held.has('KeyW')||held.has('ArrowUp')||b[12]||finger;
       inp.mx=dz(ax[0]||0)+(held.has('KeyD')?1:0)-(held.has('KeyA')?1:0);
       inp.mz=forward?1:-dz(ax[1]||0)-(held.has('KeyS')?1:0);
       // In a film shot (055zzzzzz4) she goes where the stick points in the picture; null: her own eyes, as always.
-      const shot16=trail?.run16?null:HH.shots16?.steer(ax,held,b,drag,dt,trail,stop);
+      const shot16=trail?.run16?null:HH.shots16?.steer(ax,held,b,finger,dt,trail,stop);
       if(shot16){inp.mx=0;inp.mz=shot16.k}
       const gait=HH.gait16?.cfg.on&&!trail?.run16;   // a walk, a run that is asked for, a crouch: 055zzzzzzzj
       if(CB.crouch&&!gait){const k=lowStick16(inp.mx,inp.mz);inp.mx*=k;inp.mz*=k}P.sprint=!gait&&!CB.crouch&&inp.mz>(trail?.run16?.16:.72);
       if(gait)HH.gait16.read(trail,b,held,dt);
       if(trail?.run16&&inp.mz>.16){const a=trail.steer16==null?0:trail.steer16-P.yaw;inp.mz=Math.cos(a);inp.mx=-Math.sin(a);CB.crouch=false}   /* run16: to Aulinai (055zzzzzze) */
       if(shot16){P.yaw=shot16.yaw;P.pitch=shot16.pitch}
-      else{P.yaw-=right*real*2.5;P.pitch=clamp(P.pitch-(dz(ax[3]||0)+(drag?clamp(drag.dy/120,-1,1):0))*real*1.8,-1.38,1.14)}
+      else{P.yaw-=right*real*2.5;P.pitch=clamp(P.pitch-(dz(ax[3]||0)+(finger?clamp(finger.dy/120,-1,1):0))*real*1.8,-1.38,1.14)}
       // The route drives the compass and actors only. Never steer the player
       // back to a cell centre, even at slow walking or crouching speeds.
       const ahead=Math.min(end,progress+3);
@@ -839,7 +844,8 @@ HH.islandNight=(()=>{
           trail.hint=loud?'Ivo signals down · B / C crouch · ease the stick':'Stay below the skyline · approach Ivo quietly';
         }
         guide(trail.free?route[end]:route[Math.min(progress+5,end)]);draw();guideTick837();
-        if(trail.exposure>=1.45||(d<(trail.reach||1.95)&&Math.abs(P.y-route[end].y)<2.2&&!trail.hold?.())){
+        trail.near=Math.min(trail.near,d);   // pass: she has come this near and is walking on past it: that is there, too
+        if(trail.exposure>=1.45||((d<(trail.reach||1.95)||trail.near<trail.pass&&d>trail.near+.4)&&Math.abs(P.y-route[end].y)<2.2&&!trail.hold?.())){
           const leg=trail;trail=null;restore();mode='halt';leg.done(leg.exposure>=1.45);
         }
         return;

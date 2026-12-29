@@ -46,13 +46,13 @@ HH.titleShore16 = (() => {
   loadingScreen = HH.host('loadingScreen', loadingScreen, 'loadingScreen#shore16'); HH.on('loadingScreen:gate', () => !H.starting, { id: 'loadingScreen@titleshore16', owner: 'claudeA', stage: 'loadingScreen#shore16' });
   /* her act is asked for by the start itself: remembered here, played when she is home */
   { const was = HH.firstNight.take; HH.firstNight.take = function () { return H.starting ? { pending: true } : was.apply(this, arguments); }; }
-  { const was = lisunaOpening; const F = lisunaOpening = function (begin, island) { if (H.starting) { H.night = [].slice.call(arguments); return; } return was.apply(this, arguments); };
+  { const was = lisunaOpening; const F = lisunaOpening = function (begin, island) { if (H.starting) { H.night = [].slice.call(arguments); return; } const W = HH.walkHome16; if (W && (W.live || !island && arguments[2] == null && W.begin && W.begin())) return; return was.apply(this, arguments); };   /* The Story: she gets up and walks home (055zzzzzzzo) */
     Object.defineProperty(F, 'poll', { get: () => was.poll, set: v => { was.poll = v; } }); for (const k of Object.keys(was)) if (k !== 'poll') F[k] = was[k]; }
   /* the ground near the rock first; the rest is built while the menu is read */
   { const was = buildChunkNow; buildChunkNow = function (c) { if (H.starting && SHORE.at && Math.hypot((c.cx + .5) * CH - SHORE.at.x + 24, (c.cz + .5) * CH - SHORE.at.z) > 78) { dirtyChunks.add(chunks.indexOf(c)); H.late++; return; } return was.apply(this, arguments); }; }
   { const was = finishStart; finishStart = function () { const t = performance.now(), r = was.apply(this, arguments); if (H.starting) { T.ms.finish = Math.round(performance.now() - t); sleep(); } return r; }; }
   function sleep() {
-    H.starting = false; H.P = { ...P }; H.S = JSON.parse(JSON.stringify(S)); for (const k in S) if (!(k in H.keep)) delete S[k]; Object.assign(S, H.keep); curSlot = H.slot; H.asleep = true;
+    H.starting = false; H.P = { ...P }; H.tod = tod; H.S = JSON.parse(JSON.stringify(S)); for (const k in S) if (!(k in H.keep)) delete S[k]; Object.assign(S, H.keep); curSlot = H.slot; H.asleep = true;
     DEMO94.on = DEMO94.live = true; DEMO94.boot = false; DEMO94.snap = JSON.parse(JSON.stringify(H.keep)); DEMO94.slot = DEMO94.demoSlot = H.slot; DEMO94.hadSeed = true; DEMO94.oldSeed = window.__seed; applySettings();
     set(); titleScreen(); running = true; inMenu = true; paused = false; setHud(false); document.body.classList.add('menu94world'); for (const el of document.querySelectorAll('#toast>*')) el.remove(); T.ms.asleep = Math.round(performance.now());
   }

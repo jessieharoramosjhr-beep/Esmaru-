@@ -100,6 +100,7 @@ const PEOPLE16 = (() => {
   let painted = 0;
   const raw = () => { let n = 0; for (const i of dirtyChunks) { const c = chunks[i]; if (c && Math.hypot((c.cx + .5) * CH - camEx, (c.cz + .5) * CH - camEz) < 44) n++; } return n; };
   function hold(chapter, root) {
+    if (HH.walkHome16 && HH.walkHome16.lift && HH.walkHome16.lift(root)) { api.held = 0; return chapter; }   /* she walked here from the title: all of it is there, and the last picture of the walk melts into this one */
     const go = chapter.frame, dark = document.createElement('div'), until = performance.now() + 9000; let from = -1, late = 0; dark.id = 'arriving16'; dark.style.cssText = 'position:absolute;inset:0;z-index:4;background:#050403;pointer-events:none;transition:opacity .9s'; root.appendChild(dark); api.held = 0;
     chapter.frame = function () { const now = performance.now(); if (!api.ready() && now < until) { api.held++; return; } if (from < 0) { from = painted; late = now + 2600; }
       const n = painted - from; while (n && raw() && performance.now() - now < 2500) if (!processDirty(1)) break;
