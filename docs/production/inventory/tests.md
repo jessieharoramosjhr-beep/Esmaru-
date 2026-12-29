@@ -91,8 +91,8 @@
 | [tests/hands.cjs](../../../tests/hands.cjs) | 10368 |
 | [tests/heed-play.cjs](../../../tests/heed-play.cjs) | 7000 |
 | [tests/heir-roads.cjs](../../../tests/heir-roads.cjs) | 48591 |
-| [tests/held-plants.cjs](../../../tests/held-plants.cjs) | 12471 |
-| [tests/her-gait.cjs](../../../tests/her-gait.cjs) | 25736 |
+| [tests/held-plants.cjs](../../../tests/held-plants.cjs) | 14885 |
+| [tests/her-gait.cjs](../../../tests/her-gait.cjs) | 25958 |
 | [tests/her-safe-house.cjs](../../../tests/her-safe-house.cjs) | 11646 |
 | [tests/himal.cjs](../../../tests/himal.cjs) | 16237 |
 | [tests/holding-house.cjs](../../../tests/holding-house.cjs) | 13605 |
@@ -170,7 +170,7 @@
 | [tests/plant-life.cjs](../../../tests/plant-life.cjs) | 7467 |
 | [tests/plant-voice.cjs](../../../tests/plant-voice.cjs) | 2618 |
 | [tests/pole-and-flesh.cjs](../../../tests/pole-and-flesh.cjs) | 24831 |
-| [tests/quiet-screen.cjs](../../../tests/quiet-screen.cjs) | 15267 |
+| [tests/quiet-screen.cjs](../../../tests/quiet-screen.cjs) | 15331 |
 | [tests/ralena-memory.cjs](../../../tests/ralena-memory.cjs) | 23910 |
 | [tests/ravine-pad.cjs](../../../tests/ravine-pad.cjs) | 2274 |
 | [tests/river-bath.cjs](../../../tests/river-bath.cjs) | 8455 |
@@ -199,7 +199,7 @@
 | [tests/smooth-frame.cjs](../../../tests/smooth-frame.cjs) | 8502 |
 | [tests/spoken-pages.cjs](../../../tests/spoken-pages.cjs) | 9284 |
 | [tests/standing.cjs](../../../tests/standing.cjs) | 16559 |
-| [tests/start-and-save.cjs](../../../tests/start-and-save.cjs) | 13612 |
+| [tests/start-and-save.cjs](../../../tests/start-and-save.cjs) | 13892 |
 | [tests/step-clock.js](../../../tests/step-clock.js) | 2383 |
 | [tests/still-cloth.cjs](../../../tests/still-cloth.cjs) | 13444 |
 | [tests/stone-check.cjs](../../../tests/stone-check.cjs) | 4275 |
