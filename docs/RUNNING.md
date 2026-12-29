@@ -45,7 +45,29 @@ Later: "Make sure that the terrain is pushing back ... if it's a mountainous isl
 - **Bleeding:** through the blood that was there already ([WOUNDS.md](WOUNDS.md)): hands and knees: the knees and palms; sitting down: palms, elbow, back of the thigh; rolling: shoulder, elbow, knee, back; the hardest ones her brow. Ash and earth take the skin off (`raw`: it wells, runs a little and stops in about two minutes); lava and rock cut. It stains her clothes, clots and heals in days, and people see it.
 - **Death:** she lies where she fell; "Mission failed"; one press (bottom right) and she is back where she last went in safety. **Never on the run after Aulinai or on the run to her body.**
 - Why the button and the warning: Jessie wants it fair, and "you can't just be running through an island like that". The one safe answer is always there: walk.
-- **Not built yet:** her recorded bare-foot steps (`HH.steps16`, on `claude/magical-goldberg-t1gneo`), scrambling with her hands up the steepest banks, the same for Mateo and for free play (`007`, L3 there still runs until you stop).
+- **Not built yet:** her recorded bare-foot steps (`HH.steps16`, on `claude/magical-goldberg-t1gneo`), scrambling with her hands up the steepest banks, Lisuna's run and falls for Mateo and for free play (`007`, L3 there still runs until you stop). What a hill costs them is built since 29 Dec, next section.
+
+## Out of breath on a hill (29 Dec 2026, `055zzzzzzzv`, `HH.breath16`, not on main yet)
+Jessie, 29 Dec 2026: "research how a human would actually like react to that. Like, would they be breathing harder? Would that affect your stamina? Like, how would that actually play out in gameplay in what we have right now?" and "try to add what you find to just, like, the general game too, if you can."
+All of this was read as search summaries; none of the pages could be opened from here.
+- **A hill costs several times the energy [S].** Walking up 45 in 100 takes about 17 J for each kilogram and metre, on the level 1.64 at the best pace, and the cheapest is about 1 in 10 downhill, .81 (Minetti and others 2002, the study in the table above). The best mountain paths climb .20 to .30 (the same).
+- **The breath comes in two parts [S].** It jumps within seconds, then goes on rising for about a minute; in heavy work it never settles while the work lasts. It goes down more slowly than it came up, slower still after hard work ([American Journal of Physiology, Advances 2017](https://journals.physiology.org/doi/full/10.1152/advan.00086.2017)). **So it is hardest at the top and just after it, not at the foot of the hill.**
+- **Deeper first, then faster [S].** Each breath gets bigger, that levels off, then the rate goes up. **Weak source** for 40 to 60 breaths a minute at the top of what a body can do.
+- **Talking [S].** It gets difficult almost exactly where breathing starts to rise faster than the work (the talk test); what is said gets short. **Weak sources** for the number of words in one breath.
+- **Hands on the knees [S, one small study].** Hands on knees after hard work brought the heart down faster in the first minute than hands on the head, with bigger breaths (Western Washington University 2019). One page gives its two figures the wrong way round.
+- **Down the hill [S].** Little breath, but the thighs brake: they tire and ache, and falls are likelier.
+- **Loose ground and a load [S]:** Pandolf's equation, loose sand 2.1 times a hard floor for a walker.
+- **Gaps:** how many breaths a minute at which slope, how many seconds the recovery takes, and hands on thighs while climbing.
+
+| | Before | Now |
+|---|---|---|
+| **Seen** | Everybody breathed with a chest that hardly moved, up to 34 a minute, by speed alone; the collarbones of the whole island rose at the same moment | Speed, slope and ground, and how long it has gone on. 13 a minute at rest, about 16 along a level path, 33 after a minute up 3 in 10, 46 at the end of one's strength. The ribs come forward (about 1.4% on the level, 5% on that hill), the shoulders with them. Old people sooner |
+| **Heard** | Lisuna's recorded panting only after a run of over 3.2 m/s | A climb at a walk brings it as well. The same recording, nothing made by a machine |
+| **Lisuna's stamina** | Hills already slowed her and took breath (above) | The same |
+| **Anybody else who is played** | Up a volcano as on a floor | Up a slope of 4 in 10 a walk goes from 3.6 to 1.9 m/s and takes about 4 of the hundred a second; about 1 in 5 is where a walk neither gives nor takes. Running takes up to 10 a second more |
+
+[G]: how strong each of these is, that the minutes are pressed together two to one, and what an old body has less. People who are not played breathe harder on a hill but do not walk it slower yet.
+**Ideas for Jessie, not built:** hands on her knees when she stands spent, and she gets her breath back sooner for it; words broken off while she is out of breath; being heard panting by Ivo and the men; a panting recording for men.
 
 ## Her steps (built, not on main yet)
 - [S] A foot that lands on the heel and one that lands on the front of the foot sound different ([study](https://pubmed.ncbi.nlm.nih.gov/34911076/)). [G] So a bare foot has a sound of its own under the sound of the ground.

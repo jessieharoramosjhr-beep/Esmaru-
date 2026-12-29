@@ -245,7 +245,7 @@ HH.doorsWalk16 = (() => {
   }
   R.from = 0;   /* for the tests: which door it begins at */
   function* first() {
-    state('PATH'); fetchAll('walk', 1, 2, 3, 4, 10, 13); play(L.walk, .8); while (walked < STEP * 1.5) yield; HH.opening16?.clear(2.2); while (walked < STEP * 6) yield;   /* the song of the way home (055zzzzzzzt) is gone before the first word */
+    state('PATH'); fetchAll('walk', 1, 2, 3, 4, 10, 13); play(L.walk, .8); while (walked < STEP * .6) yield; HH.opening16?.clear(2); while (walked < STEP * 6) yield;   /* the song of the way home (055zzzzzzzt) is gone before the first word */
     yield* line(1); yield* rest(.55); SUN.z = P.z; gaze = SUN; B.sec = .6; yield* rest(.35); yield* line(2); lookOff();
   }
   /* a line said on the way past a house, and the house's own picture for as long as she is before its door */

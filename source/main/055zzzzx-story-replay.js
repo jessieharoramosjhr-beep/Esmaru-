@@ -536,8 +536,9 @@ ${rp?`<button data-p="leave">Leave the replay<small>${from?.slot?'Back to your o
     const ready=window.EsmaruStore?.ready;
     (ready&&typeof ready.then==='function'?ready:Promise.resolve()).then(wipe,wipe);
   })();
-  Object.assign(api,{chapters:CHAPTERS,missions:MISSIONS,skippable:SKIP,tries:TRIES,played,mark,
-    get open(){return open},get replay(){return replay()},get leg(){return cur.leg}});
+  Object.assign(api,{chapters:CHAPTERS,missions:MISSIONS,skippable:SKIP,tries:TRIES,played,mark});
+  // read anew every time (Object.assign would have copied what they were at the start of the game: until 29 Dec 2026 open was always null)
+  Object.defineProperties(api,{open:{get:()=>open,enumerable:true},replay:{get:()=>replay(),enumerable:true},leg:{get:()=>cur.leg,enumerable:true}});
   if(window.__HH_TEST)Object.assign(api,{
     trace:()=>({open,leg:cur.leg,done:cur.done,tries:tries(),replay:replay(),slot:curSlot,cp:!!ls.get(cpKey(curSlot)),
       start:!!ls.get(startKey()),restart:canRestart(),skip:canSkip(),walk:isl?.leg?.id||null,state:state(),later:!!act?.later,

@@ -14,7 +14,7 @@ HH.opening16 = (() => {
   const A = { src: DIR + 'on-the-rock.mp3', gain: .42, p: null, u: 0, to: 0, sec: 2, over: false }, B = { src: DIR + 'the-worn-path.mp3', gain: .57, p: null, u: 0, to: 0, sec: 2, over: false };
   const M = { on: true, err: null, log: [], a: A, b: B }; let last = 0, wait = 0, hushT = 0, went = false, done = false, turn = 0;
   const loud = () => S.music !== false && S.volume > 0 && S.musicLevel !== 0;
-  const still = () => document.hidden || !!(HH.doorsWalk16 && HH.doorsWalk16.live && paused);
+  const still = () => document.hidden || !!(HH.doorsWalk16 && HH.doorsWalk16.live && (paused || HH.story16 && HH.story16.open));
   function start(c, sec) { if (typeof MUSICPOOL16 === 'undefined') return; if (!c.p) c.p = MUSICPOOL16.take(c.src, false); c.over = false; c.to = 1; c.sec = sec; if (M.log.length < 40) M.log.push([c === A ? 'rock' : 'path', Math.round(performance.now())]); }
   function end(c) { if (c.p) MUSICPOOL16.give(c.p); c.p = null; c.u = c.to = 0; }
   function run(c, dt, halt) {

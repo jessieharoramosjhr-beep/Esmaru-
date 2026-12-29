@@ -1,0 +1,85 @@
+/* ===================== [BREATH AND HILLS 16] BEGIN · owner claudeA · HH.breath16 =====================
+   Jessie, 29 Dec 2026, while her legs were being taught to stand on a hill: "research how a human would actually like react to that. Like, would they be breathing harder? Would that affect your stamina? Like, how
+   would that actually play out in gameplay in what we have right now?" and "try to add what you find to just, like, the general game too, if you can."
+
+   What it does, for everybody who is drawn near, whoever is played, in one place:
+   - Work: what a body spends goes by its speed, by the slope under its feet and by the ground (walk, Minetti 2002; run and ground, HH.effort16). Old bodies have less to spend.
+   - Breath follows work with a lag, in two parts: a jump in the first seconds, then a climb over a minute. So the breath is hardest at the top and after it, and it goes down more slowly than it came up. First it gets
+     deeper, then faster. Chest and collarbones rise with it (023 had one breath for all, up to 34 a minute, and hardly to be seen).
+   - Lisuna's own (AFTER16.exert: her shoulders, her first-person view, her recorded panting) took only her running speed; now a climb leaves her out of breath as well.
+   - Whoever else is played (Mateo, a made character, free play) pays for a hill in breath and gives some speed back. Before, only she did (HH.effort16, HH.gait16), and they ran up a volcano as on a floor.
+   Real minutes are pressed together about two to one, as her days are.
+   Research, with what is sourced and what is a guess: docs/RUNNING.md, "Out of breath on a hill". Test: tests/breath-and-hills.cjs.
+   A few multiplies a body and frame; nothing is made after a body's first frame. No save field. */
+HH.breath16 = (() => {
+  'use strict';
+  const { min, max, exp, pow, hypot, sin, abs } = Math, clamp = (x, a, b) => x < a ? a : x > b ? b : x, ss = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
+  const CFG = { on: true, press: 2, lift: 1 };
+  const B = { cfg: CFG, err: null, near: 0, me: { fast: 0, slow: 0, e: 0, x: 0 }, cost: 1, grade: 0, pace: 1 };
+  const fail = e => { if (!B.err) { B.err = String(e && e.stack || e).slice(0, 300); console.warn('breath16', e); } };
+  /* === RULES BEGIN (tests/breath-and-hills.cjs runs these alone) === */
+  /* joules for a kilogram and a metre, walking up a slope i: Minetti et al. 2002 [S] */
+  function walkCost(i) { i = clamp(i, -.45, .45); return ((((280.5 * i - 58.7) * i - 76.8) * i + 51.9) * i + 19.6) * i + 2.5; }
+  const runCost = i => 3.6 * HH.effort16.rules.hillCost(i);
+  /* watts for a kilogram: 1.2 is a body at rest [S]. From a walk into a run between 1.9 and 2.4 m/s */
+  function power(v, i, soil) { if (v < .1) return 1.2; const r = ss(1.9, 2.4, v); return 1.2 + v * (soil || 1) * (walkCost(i) * (1 - r) + runCost(i) * r); }
+  /* how much of what this body has: a fit islander can keep about 16.5 W/kg going, an old one 9.5 [G, from oxygen uptakes of 48 and 28 ml] */
+  const share = (w, old) => clamp((w - 1.2) / (15.3 - 7 * clamp(old || 0, 0, 1)), 0, 1.25);
+  /* how hard it breathes in the end: with the work up to about two thirds, from there on faster than the work (the point where talking gets difficult) [S the bend, G its size] */
+  const vent = x => clamp(.62 * x + 1.15 * max(0, x - .62), 0, 1);
+  /* one body's breath, dt seconds on */
+  function follow(M, x, dt) {
+    const to = vent(x), p = CFG.press, f = .32 * to, s = .68 * to; M.x = x;
+    M.fast += (f - M.fast) * (1 - exp(-dt * p / (f > M.fast ? 6 : 12))); M.slow += (s - M.slow) * (1 - exp(-dt * p / (s > M.slow ? 55 : 75 + 50 * M.slow))); M.e = M.fast + M.slow; return M.e;
+  }
+  const rate = e => 13 + 33 * pow(e, 1.15), deep = e => 1 + 4 * (1 - exp(-3 * e));   /* breaths a minute; how much deeper than at rest: depth comes first and levels off, then the rate goes up [S] */
+  /* what a hill takes from whoever is played: breath a second, and the share of the speed that is left */
+  function toll(cost, run) { const c = max(0, cost - 1); return run ? -min(10, 5 * c) : -min(17, 8 * c); }
+  const left = (cost, tired) => cost <= 1.05 ? 1 : max(.55 - .1 * tired, pow(cost, -(.3 + .2 * tired)));
+  /* === RULES END === */
+  B.rules = { walkCost, runCost, power, share, vent, follow, rate, deep, toll, left };
+
+  /* ---------- everybody near: asked by 023 for each body it draws. st: that body's state there; gap: seconds since it was last drawn ---------- */
+  B.of = (dn, st, gap, v) => {
+    if (!CFG.on) return null; const M = st.breath16 || (st.breath16 = { fast: 0, slow: 0, e: 0, x: 0 });
+    const l = HH.stride16 && HH.stride16.people.get(dn.uid), F = l && l[0];
+    if (mine(dn) && B.me.live) { M.fast = B.me.fast; M.slow = B.me.slow; M.e = B.me.e; return M; }
+    const i = F && F.w > .3 ? F.inc : 0; follow(M, share(power(v, i, 1), F ? F.old : 0), clamp(gap, 0, 8)); return M;
+  };
+  let uid = null, years = 0, askAt = -1e9; function me() { const t = performance.now(); if (t - askAt > 500 || t < askAt) { askAt = t; try { uid = playerDNA().uid; const l = HH.stride16.people.get(uid); if (l && l[0]) years = l[0].old; } catch (_) { uid = null; } } return uid; }
+  const mine = dn => dn.uid === me();
+
+  /* ---------- the chest itself: the ribs come forward and a little out, on her own skin and clothes, without moving neck or arms ---------- */
+  function ribs(dn) {
+    const st = nat95State(dn.uid), M = st.breath16; if (!M || st.br95 == null || M.e < .02) return; const a = (deep(M.e) - 1) * .013 * CFG.lift * (S.reduce ? .5 : 1) * (.5 + .5 * sin(st.br95));
+    for (let k = 0; k < 2; k++) { const o = (k ? 12 : 1) * 16, H = HU.bones, z = 1 + a * (k ? .8 : 1), x = 1 + a * .35; H[o] *= x; H[o + 1] *= x; H[o + 2] *= x; H[o + 8] *= z; H[o + 9] *= z; H[o + 10] *= z; }
+  }
+  { const old = rig97Write; rig97Write = function (base, L, D, dn, o, A) { const r = old.apply(this, arguments); if (CFG.on && dn && !(o && o.fight)) try { const l = HH.stride16.people.get(dn.uid); if (l && l[0].near) ribs(dn); } catch (e) { fail(e); } return r; }; try { window.rig97Write = rig97Write; } catch (_) {} }
+
+  /* ---------- whoever is played ---------- */
+  const foot = () => { if (P.flying || P.dead || IN.on || P.inWater) return false; try { return !(riding() || SW119.swim || PK119.a || BR119.tk || BR119.gnd); } catch (_) { return true; } };
+  let x0 = 0, y0 = 0, z0 = 0, seen = false, cost = 1;
+  function climb(dt) {   /* the slope over the last few metres, as HH.effort16 has it for her */
+    if (!seen) { seen = true; x0 = P.x; y0 = P.y; z0 = P.z; B.grade = 0; return; }
+    if (!P.onGround) return; const ds = hypot(P.x - x0, P.z - z0), dy = P.y - y0; if (ds > 3 || abs(dy) > 3) B.grade = 0; else if (ds > .001) B.grade = clamp(B.grade + (clamp(dy / ds, -2, 2) - B.grade) * (1 - exp(-ds / 2.4)), -.6, .6); if (ds > .001 || ds === 0) { x0 = P.x; y0 = P.y; z0 = P.z; }
+  }
+  { const old = updatePlayer; updatePlayer = function (dt) {
+      const E = HH.effort16; let her = false, on = false, s0 = 0, mx = 0, mz = 0; try { her = !!E && E.on(); on = CFG.on && !her && !!E && !isCreative() && foot(); } catch (e) { fail(e); }
+      if (on) { s0 = P.stam; mx = inp.mx; mz = inp.mz; const k = B.pace = left(cost, 1 - ss(.05, .5, s0 / 100)) * (B.grade < -.27 ? E.rules.brake(B.grade) : 1); inp.mx *= k; inp.mz *= k; } else B.pace = 1;
+      let r; try { r = old.apply(this, arguments); } finally { if (on) { inp.mx = mx; inp.mz = mz; } }
+      try {
+        const t = clamp(+dt || 0, 0, .1), v = hypot(P.vx, P.vz), land = her || foot(); B.me.live = land && !isCreative();
+        if (!land) { seen = false; cost = 1; follow(B.me, v > .5 && !P.flying ? .35 : 0, t); }
+        else {
+          climb(t); const i = her ? E.grade : B.grade; me();
+          if (on) { cost += ((B.grade > 0 ? E.rules.hillCost(B.grade) : 1) - cost) * (1 - exp(-t * 5)); B.cost = cost; if (v > .8 && P.onGround) P.stam = clamp(P.stam + toll(cost, P.sprint) * t, min(s0, P.sprint ? 0 : 2), 100); } else cost = 1;
+          follow(B.me, share(power(v * (!on ? 1 : P.sprint ? .75 : .42), i, her ? E.soil : 1), years), t);   /* the others walk at 4.4 m/s in the old physics and run at 6.4: it counts as the walk and the run it is meant to be */
+        }
+      } catch (e) { fail(e); }
+      return r;
+    }; }
+  B.reset = () => { B.me.fast = B.me.slow = B.me.e = 0; seen = false; cost = 1; B.grade = 0; };
+  B.trace = () => ({ e: +B.me.e.toFixed(3), x: +B.me.x.toFixed(2), bpm: Math.round(rate(B.me.e)), grade: +B.grade.toFixed(2), cost: +cost.toFixed(2), pace: +B.pace.toFixed(2), stam: Math.round(P.stam), err: B.err });
+  return B;
+})();
+/* ===================== [BREATH AND HILLS 16] END ===================== */

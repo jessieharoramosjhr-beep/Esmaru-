@@ -14,7 +14,7 @@ HH.herHair16 = (() => {
   const { sin, cos, min, max, hypot, atan2, sqrt, PI, floor } = Math, cl = (x, a, b) => x < a ? a : x > b ? b : x, sm = (a, b, x) => { const u = cl((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); }, mix = (a, b, t) => a + (b - a) * t;
   const T = HH.titleShore16, W = HH.walkHome16, SM = SUPPERMAT16, FAN = Float32Array.of(0, 0, 0, 0), SUNK = new Float32Array(7), SUN0 = [-1, .05, 0];
   /* u: how far her hand has got with it, 0 to 1 (1: it lies over the shoulder). wind: metres a second at her head now */
-  const H = { err: null, u: 0, wind: 0, eff: 0, on: true, side: 1, grip: new Float32Array(3), live: false, st: null, blow: [1, .85, .5, .42, .46, .5, .5, .4] };
+  const H = { err: null, u: 0, wind: 0, eff: 0, on: true, side: 1, grip: new Float32Array(3), live: false, st: null, blow: [.95, .52, .42, .40, .44, .46, .46, .4] };
 
   /* ---------- over one shoulder ---------- */
   /* bind space of the body: x to her right, y up, z behind her. Round the neck at the hair line, over the muscle between neck and shoulder, down in front of the breast */
@@ -73,7 +73,7 @@ HH.herHair16 = (() => {
 
   /* ---------- the wind ---------- */
   const where = () => T.walk ? T.walk.spot : T.at;
-  function air(now, film) { const i = W && W.live ? min(W.shot, H.blow.length - 1) : 0, g0 = T.gust(now), lvl = film ? i > 0 ? mix(H.blow[max(0, i - 1)], H.blow[i], i === 1 ? sm(0, 3, W.t) : 1) : 1 : 0; H.wind = (3.4 + 8.6 * g0) * lvl; H.eff = H.wind * H.wind / 7.2; H.g0 = g0 * lvl; return H.eff; }   /* what HAIR16 calls wind pushes in proportion; air pushes with the square */
+  function air(now, film) { const i = W && W.live ? min(W.shot, H.blow.length - 1) : 0, g0 = T.gust(now), lvl = film ? i > 0 ? mix(H.blow[max(0, i - 1)], H.blow[i], i === 1 ? .35 + .65 * sm(0, 1.6, W.t) : 1) : 1 : 0; H.wind = (3.4 + 8.6 * g0) * lvl; H.eff = H.wind * H.wind / 7.2; H.g0 = g0 * lvl; return H.eff; }   /* what HAIR16 calls wind pushes in proportion; air pushes with the square */
   const mine = B => { const p = T.live ? where() : P; return p && Math.abs(B[44] - p.x) + Math.abs(B[46] - p.z) < 2.5; };
   { const was = HAIR16.step; HAIR16.step = function (M, st, B, now, ax, ay, az, y) {
       const doors = HH.doorsWalk16 && HH.doorsWalk16.live, film = T.live && !(T.walk && T.walk.calm);
@@ -83,7 +83,7 @@ HH.herHair16 = (() => {
         const Q = over ? k.z : k.m; if (over) comb(k, u); { const s = 1 + .13 * cl(eff / 14, 0, 1) * (1 - sm(.1, .4, u)) + (over ? .10 * sm(.2, .8, u) : 0); for (let i = 0; i < n; i++) Q.len[i] = M.len[i] * s; }   /* pulled, its waves straighten and it is a little longer */
         if (film) { ax = dx * eff; az = dz * eff; ay = eff * (.16 + .10 * sin(.9 * t)); }
         const t0 = st.t, r0 = st.resets; was.call(this, Q, st, B, now, ax, ay, az, y); let dt = st.resets === r0 ? cl(now - t0, 0, .07) : 0;
-        if (st.resets !== r0 && film) { for (let i = 1; i <= 26; i++) { was.call(this, Q, st, B, now + i / 15, ax * (.8 + .2 * sin(i * .5)), ay, az * (.8 + .2 * sin(i * .5)), y); flutter(st, eff, t + i / 15, 1 / 15, dx, dz); } st.t = now; }   /* a cut: the wind has been blowing all the time */
+        if (st.resets !== r0 && (film || over)) { for (let i = 1; i <= 26; i++) { was.call(this, Q, st, B, now + i / 15, ax * (.8 + .2 * sin(i * .5)), ay, az * (.8 + .2 * sin(i * .5)), y); if (film) flutter(st, eff, t + i / 15, 1 / 15, dx, dz); } st.t = now; }   /* a cut: the wind has been blowing all the time */
         if (film) flutter(st, eff * (1 - .8 * sm(.1, .4, u)), t, dt, dx, dz); if (H.tau != null) { world(B, 1, M.O, AT, 0, H.grip, 0); H.known = true; if (over && u < 1) hold(k, st, B, u, dt || 1 / 60); }
         const x = st.x, d = st.disp, rr = k.rr; for (let i = 0; i < n; i++) { const o = i * 3; world(B, 2, M.O, M.rest, o, rr, o); const b = i % M.N ? 1 : 0; d[o] = (x[o] - rr[o]) * b; d[o + 1] = (x[o + 1] - rr[o + 1]) * b; d[o + 2] = (x[o + 2] - rr[o + 2]) * b; }
         const blow = film && !over && T.LOOK.mood > 0; if (blow) { const f = cl(eff / 13, 0, 1.2); FAN[0] = .006 * f; FAN[1] = .010 * f; FAN[2] = .008 * f; FAN[3] = .008 * f; st.fan = FAN; } else st.fan = null; st.wind = blow;

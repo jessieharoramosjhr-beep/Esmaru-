@@ -59,7 +59,7 @@ HH.underBank16 = (() => {
   /* where a foot comes down: on the stone itself. Three stones to a metre, each a step of about a third of a metre (012, valeSteps16) */
   M.tread = (x, z) => { const X = Math.floor(x), Z = Math.floor(z); if (X < 0 || Z < 0 || X >= SX || Z >= SZ || !near) return null; const q = stair(X, Z); if (!q) return null; let dz = z - q.z0 - .5; if (dz < 8) return q.top + .02; const n = Math.floor(dz), t = dz - n; return q.top + .02 - (n - 8) - (t < .53 ? 0 : t < .77 ? .35 : .70); };
   { const was = bodyBlocked111; bodyBlocked111 = function (x, y, z, hw, h) { if (near && !IN.on) { const X = Math.floor(x), Z = Math.floor(z); if (X >= 0 && Z >= 0 && X < SX && Z < SZ) { const n = near[X + Z * SX], q = n ? HS[n - 1] : null; if (q && q.own16 && !q.broken81 && z > q.z + MID + 6 && y < q.y + 1.5 && y + h > q.y + 1) { const T = SET[q.at16 && q.at16.set || '']; for (let i = 0; i < 9; i += 3) { const a = x - q.x - MID - T[i], b = z - q.z - MID - T[i + 1], r = T[i + 2] + hw * .8; if (a * a + b * b < r * r) return true; } } } } return was.apply(this, arguments); }; }
-  if (HH.stride16) HH.stride16.ground = (x, z, fb) => { const t = M.tread(x, z); return t !== null && Math.abs(t - fb) < .62 ? t : rig97GroundY(x, z, fb); };
+  if (HH.stride16) HH.stride16.ground = (x, z, fb) => { const t = M.tread(x, z); return t !== null && Math.abs(t - fb) < .92 ? t : rig97GroundY(x, z, fb); };
   return M;
 })();
 /* ===================== [UNDER THE BANK] END ===================== */

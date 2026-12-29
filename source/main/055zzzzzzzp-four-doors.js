@@ -72,6 +72,9 @@ HH.fourDoors16 = (() => {
     D.H = S.map((q, k) => house(Math.floor(q.x), Math.floor(q.z), q.y, k)); D.H.forEach(build); D.ms = Math.round(performance.now() - t0); return D.H.map((h, k) => [Math.floor(S[k].wx), Math.floor(h.fz)]);
   };
   /* nothing wild grows, and nobody is buried, on a house or before its door */
+  /* where feet come down between the way and each door: how far a spot is from there, in metres (the roadside grass keeps off it: she waded through a tuft at Aulinai's door) */
+  const seg = (x, z, ax, az, bx, bz) => { const dx = bx - ax, dz = bz - az, t = Math.min(1, Math.max(0, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1))); return hyp(x - ax - dx * t, z - az - dz * t); };
+  D.trodden = (x, z) => { let d = 99; for (const h of D.H) { if (hyp(x - h.cx, z - h.cz) > 24) continue; if (h.way === undefined || h.wayOf !== HH.herShore16.path) { const P = h.wayOf = HH.herShore16.path; let b = 1e9; h.way = null; if (P) for (let i = 0; i < P.length; i += 2) { const q = hyp(P[i] - h.cx, P[i + 1] - h.cz - 7.1); if (q < b) { b = q; h.way = [P[i], P[i + 1]]; } } } d = Math.min(d, seg(x, z, h.cx, h.cz + 4, h.cx, h.cz + 7.1)); if (h.way && hyp(h.way[0] - h.cx, h.way[1] - h.cz - 7.1) < 12) d = Math.min(d, seg(x, z, h.cx, h.cz + 7.1, h.way[0], h.way[1])); } return d; };
   D.yard = (x, z, wide) => { for (const h of D.H) if (hyp(x - h.cx, z - h.cz) < 6.9 + (wide || 0) || Math.abs(x - h.cx) < 1.1 + (wide || 0) && z > h.cz && z < h.fz + .5) return true; return false; };
 
   /* ============================ the doors ============================ */
