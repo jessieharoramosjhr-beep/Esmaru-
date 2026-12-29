@@ -149,3 +149,11 @@ Played with `tools/perf/play.cjs` on 1.14.54, an iPhone 13 and a Chromebook. New
 - **iPhone, whole supper with the first of these:** 22 pictures over 40 ms instead of 213, half of them under 8.7 ms instead of 15.5. Homeward as an iPhone with all of them: longest 44 ms instead of 68, half under 5.6 instead of 7.7.
 - `tests/first-sight.cjs` ALL PASS (eight islands: the same place and way, no piece over 6.4 ms). **Not run yet:** `tests/made-once.cjs` (new), `autosave`, `start-and-save`, `bodies-in-steps`, `unseen-bodies`, `supper-skip`, `aulinai-ravine`, `flat-shore`, the four regressions.
 - Running: Homeward and the whole supper as a Chromebook, then the whole supper as an iPhone. **Next:** those tests, the shaders the book lacks (`tools/perf/shader-book.cjs --add`), the numbers into PERFORMANCE.md, release 1.14.55 to main.
+
+### 2026-12-29 19:05 UTC · 75: merged with 1.14.55, six stale shaders, tests running
+
+- **Found:** the shader book still held the words the hair shaders had before 1.14.42. Every device built those six for nothing and the right ones in play. **Mended:** `shader-book.cjs --renew`, and `--add` for the rim of the walk. `--check` says none is missing for these two missions.
+- Merged with main's 1.14.55 (running legs on slopes, landing); only the built game was in conflict and it is built again from source. This goes out as **1.14.57**.
+- The whole supper as an iPhone with everything: 4 pictures over 40 ms (213 before), longest 73 ms (108), 99 of 100 under 16 ms (45). As a Chromebook before: 139 over 40 ms, longest 105; after is running.
+- Plain Node tests pass: `first-sight`, `first-strand`, `flat-shore`, `lisuna-days`, `lisuna-shore`, `lisuna-cinema`, `ralena-memory`, `sisters-wood`, `sisters-music`, `mission-mesh`, `kill-memory`. **`lisuna-route` and `lens-plants` fail on 1.14.54 just the same** (a missing `drawAmbient` in the test's own
+  stage; a young palm's fronds): not from here, not mended here.

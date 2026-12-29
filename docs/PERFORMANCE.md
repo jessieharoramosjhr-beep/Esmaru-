@@ -284,7 +284,7 @@ points at most .32 are visibly another colour, and the brightness is the same to
   that can be seen and spare more. Hair at .0050 would have spared another 290,000, but brow curls and part of a plait were gone: not taken.
 - **A new limit is looked at, not only counted:** at the sharpest and the coarsest picture, faces and hair enlarged, on whole textures ([mistakes](PERFORMANCE-MISTAKES.md)).
 
-## The whole supper and Homeward, played through (1.14.56)
+## The whole supper and Homeward, played through (1.14.57)
 **[M]** Work sheet 75. The birthday supper from the first bite over Ralena's memory of the raid to the run after Aulinai (372 seconds) and Homeward (70 seconds, walking and turning), as an iPhone 13 and as a Chromebook, with
 `tools/perf/play.cjs`, alone on this computer. Before is 1.14.54. Thousandths of a second a picture, from the moment the dark has lifted; a phone needs more, by its own measure, but the same things.
 
@@ -437,6 +437,6 @@ Work sheet row 58. Branch `claude/kind-turing-ar6khu`; everything named under "T
 **Not measured on a real phone or Chromebook.** The milliseconds above are a computer's.
 
 **What is left** has its own numbers on the [work sheet](unfinished-work.md):
-1. **75**: every mission walked as an iPhone 13 and as a Chromebook, and the waits that are known: a whole save (.04 to .07 s every half minute, .18 s at the end of the supper), the town's round every
-   three seconds (up to .065 s), a mattress placed in the supper, somebody's clothes measured in one piece, a change of sharpness.
+1. **75**: 35 of the 37 missions, played through as an iPhone 13 and as a Chromebook the way the supper and Homeward were, and the waits that are known: a whole save (.04 to .07 s every half minute), the town's round every
+   three seconds (up to .065 s), one step of a body that is a single loop (up to .04 s), a change of sharpness.
 2. **76**: small faults in the picture, seen while measuring.
