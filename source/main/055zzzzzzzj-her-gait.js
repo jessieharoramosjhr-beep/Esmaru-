@@ -46,14 +46,14 @@ HH.gait16 = (() => {
     G.chase = !trail; live = CFG.on && !trail?.run16; if (!live) { G.v = hypot(P.vx, P.vz); return; }
     if (trail !== leg) { HH.footing16?.leg(trail); leg = trail; if (stood && CB.crouch && !trail?.noJump) crouch111(false); }   /* a new walk begins on her feet: a crouch left on from the walk before was the bent back in Jessie's recording */
     kx = inp.mx; kz = inp.mz; k = min(1, hypot(kx, kz)); const moving = k > .05, ask = buttons(b, held);
-    const pace = trail?.pace < 1 ? trail.pace : 0; G.paced = !!pace; const go = kz > .3 && (ask || CFG.always && k > .5), u = clamp((k - .1) / .85, 0, 1);
+    const pace = trail?.pace < 1 ? trail.pace : 0, cap = trail?.cap || 0; G.paced = !!pace || !!cap;   /* cap: metres a second this walk is never faster than (the walk home past the four doors: nobody runs there) */ const go = kz > .3 && (ask || CFG.always && k > .5), u = clamp((k - .1) / .85, 0, 1);
     let v = !moving ? 0 : CB.crouch && !go ? CFG.creep + (CFG.low - CFG.creep) * u : go ? 0 : CFG.stroll + (CFG.walk - CFG.stroll) * u;
     if (go) { let t = top(clamp(P.stam / 100, 0, 1)); if (CB.crouch) t = max(CFG.low + .3, CFG.scurry * min(1, t / CFG.tired)); v = CB.crouch ? CFG.low + (t - CFG.low) * u : min(t, CFG.jog + (t - CFG.jog) * u); }
     const E = HH.effort16, on = E && E.on(), c = on ? E.cost : 1, f = HH.footing16;
     if (on && v > .1) { v = go ? E.rules.slowed(v, c, E.tiredness) * E.rules.brake(E.grade) : max(min(v, .75), v / pow(max(1, c), .3) * (1 - .25 * E.tiredness * min(1, max(0, E.grade) * 5))) * E.rules.brake(E.grade); E.want = v; }   /* what the hill, the ash and the wind leave of it */
     v *= HH.hurt16?.slow() || 1; if (f) v = f.speed(v, go);   /* a slip, or down */
-    if (pace) v = min(v, 4.4 * (k * pace) * (k * pace));   /* a leg's own pace: what she carries, whom she leads, a hurt foot */
-    G.want = v; G.mode = !moving ? 'stand' : CB.crouch ? go ? 'lowrun' : 'low' : go ? 'run' : 'walk'; P.sprint = go && !pace && !CB.crouch;
+    if (cap) v = min(v, cap); if (pace) v = min(v, 4.4 * (k * pace) * (k * pace));   /* a leg's own pace: what she carries, whom she leads, a hurt foot */
+    G.want = v; G.mode = !moving ? 'stand' : CB.crouch ? go ? 'lowrun' : 'low' : go ? 'run' : 'walk'; P.sprint = go && !pace && !cap && !CB.crouch;
     if (go) G.ran += dt; if (moving && !go && !CB.crouch) G.asked += dt;
   };
   /* one fixed step of her: the stick that gives the speed worked out above */
@@ -63,9 +63,9 @@ HH.gait16 = (() => {
     G.v = G.want < .05 ? 0 : clamp(G.want, max(0, G.v - 11 * dt), max(G.v, .8) + (G.v < 2 ? 7 : 5) * dt);
     if (sprint && P.stam < CFG.floor) P.stam = CFG.floor;
     const m = sprint ? (sqrt(5.76 + 25.6 * G.v) - 2.4) / 12.8 : sqrt(min(G.v, 4.4) / 4.4), h = hypot(x, z), f = h > .05 ? m / h / (HH.effort16?.on() ? G119.walk || 1 : 1) : 0;   /* 038 slows the stick on sand and lava by itself: that is in the cost here, so it is taken out again */   /* 001: 4.4 m² walking; 001 and 043 together 6.4 m² + 2.4 m running */
-    inp.mx = x * f; inp.mz = z * f; try { updatePlayer(dt); } finally { inp.mx = sx; inp.mz = sz; }
+    inp.mx = x * f; inp.mz = z * f; G.stepping = true; try { updatePlayer(dt); } finally { G.stepping = false; inp.mx = sx; inp.mz = sz; }
     if (!isCreative() && P.onGround && !P.inWater) { const v = hypot(P.vx, P.vz), E = HH.effort16, on = E && E.on(), pace = v * (on ? E.cost : 1) * (CB.crouch ? v > 1.6 ? 1.6 : 1.2 : 1), hold = (CFG.hold + (on ? E.cfg.rhythm * E.flow : 0)) * (on ? E.rules.holds(E.grade) : 1);
-      P.stam = clamp(breath + dt * (pace > hold ? -(pace - hold) * CFG.cost : (hold - pace) * CFG.back), sprint || CB.crouch ? min(breath, CFG.floor) : 0, 100); }
+      P.stam = clamp(breath + dt * (pace > hold ? -(pace - hold) * CFG.cost : (hold - pace) * CFG.back * (HH.breath16 ? 1 - HH.breath16.wind : 1)), sprint || CB.crouch ? min(breath, CFG.floor) : 0, 100); }
     if (sprint) P.sprint = true;
     HH.footing16?.tick(dt, G);
   };

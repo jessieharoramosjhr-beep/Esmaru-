@@ -5,7 +5,7 @@ function coll(x,y,z,hw,h){const x0=Math.floor(x-hw),x1=Math.floor(x+hw),y0=Math.
 /* BEGIN [TRAVERSAL v111] shared surface collision · codex
    The visible terrain is a triangle mesh, not a staircase. Only its natural
    soil is replaced here; walls, props, trunks, caves and interior floors stay solid. */
-const WALK111={version:1,world:null,heights:null,road:null,seed:null,patches:new Map(),slope:1.5,skin:.0001};
+const WALK111={version:1,world:null,heights:null,road:null,seed:null,patches:new Map(),slope:1.5,skin:.0001,kerb:.5/* a foot goes up on an edge this low without a thought (a full block is climbed, as before) */};
 function terrainPatch111(x,z){
   if(typeof natCol!=='function'||!natCol(x,z))return null;
   const i=x+z*SX,gy=terrainHeights[i],cell=IDX(x,gy,z);
@@ -91,6 +91,10 @@ function moveBody(e,dx,dy,dz,hw,h){
         if(top!==null&&top>y0&&top-y0<=.002+Math.abs(d)*WALK111.slope)e.y=top+WALK111.skin;
       }
       if(bodyBlocked111(e.x,e.y,e.z,hw,h,terrain)){
+        // From open ground onto a flat stone: a doorstep, the edge of a paved lane. The drawn ground beside it can lie a hand
+        // lower than the stone, and that hand was a wall (29 Dec: she stopped dead on the way to supper).
+        const low=e.y,rise=terrain&&wasSupported&&dy<=0?Math.floor(low)+1-low:1;   // from where the slope has put the feet by now
+        if(rise<=WALK111.kerb&&!bodyBlocked111(e.x,low+rise+WALK111.skin,e.z,hw,h,true)){e.y=low+rise+WALK111.skin;e.onGround=true;continue;}
         e.y=y0;
         e[axis]=terrain?before:(d>0?Math.floor(e[axis]+hw)-hw-WALK111.skin:Math.floor(e[axis]-hw)+1+hw+WALK111.skin);
         if(axis==='x'){e.hitX=true;e.vx=0}else{e.hitZ=true;e.vz=0}
@@ -110,7 +114,8 @@ function moveBody(e,dx,dy,dz,hw,h){
   }
   // Sprint and acceleration apply a second horizontal correction. Recheck
   // support at the new feet so this move cannot erase a valid next-frame jump.
-  if(!dy&&wasGround&&!e.flying&&!e.inWater){
+  // So can a step of almost no time (29 Dec): what is left over of a picture moves the body down less than the skin it stands on.
+  if((!dy||dy<0&&dy>-WALK111.skin&&!e.onGround)&&wasGround&&!e.flying&&!e.inWater){
     e.onGround=bodyBlocked111(e.x,e.y-.01,e.z,hw,.01,terrain);
   }
 }
@@ -338,7 +343,7 @@ function collectNearbyStone(){
   const px=P.x,pz=P.z;let best=null,bd=1.05;
   for(let z=Math.max(1,Math.floor(pz)-2);z<=Math.min(SZ-2,Math.floor(pz)+2);z++)for(let x=Math.max(1,Math.floor(px)-2);x<=Math.min(SX-2,Math.floor(px)+2);x++){
     const b=get(x,terrainHeights[x+z*SX],z);if(![GRASS,SAND,STONE].includes(b)||harvestedStones.has(x+z*SX))continue;
-    const threshold=b===GRASS?.985:b===SAND?.982:.972;if(hash3(x,z,211,SEED)<=threshold)continue;
+    const threshold=b===GRASS?.985:b===SAND?.982:.972;if(hash3(x,z,211,SEED)<=threshold||HH.herShore16&&HH.herShore16.swept(x+.5,z+.5,b))continue;
     const rx=x+.2+hash3(x,z,219,SEED)*.6,rz=z+.2+hash3(x,z,221,SEED)*.6,dx=rx-px,dz=rz-pz,d=Math.hypot(dx,dz);
     const facing=dx*(-Math.sin(P.yaw))+dz*(-Math.cos(P.yaw));if(d<bd&&facing>-.05){bd=d;best={x,z,idx:x+z*SX}}
   }

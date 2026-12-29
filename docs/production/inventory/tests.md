@@ -28,7 +28,11 @@
 | [tests/body-controls.cjs](../../../tests/body-controls.cjs) | 13011 |
 | [tests/body-hair.cjs](../../../tests/body-hair.cjs) | 11236 |
 | [tests/bowl-and-knot.cjs](../../../tests/bowl-and-knot.cjs) | 11127 |
+| [tests/breath-and-hills.cjs](../../../tests/breath-and-hills.cjs) | 9423 |
 | [tests/bury.cjs](../../../tests/bury.cjs) | 25797 |
+| [tests/by-size-policy.cjs](../../../tests/by-size-policy.cjs) | 2269 |
+| [tests/by-size-walk.cjs](../../../tests/by-size-walk.cjs) | 8035 |
+| [tests/by-size.cjs](../../../tests/by-size.cjs) | 9204 |
 | [tests/canoe-bail.cjs](../../../tests/canoe-bail.cjs) | 9100 |
 | [tests/cap.cjs](../../../tests/cap.cjs) | 2357 |
 | [tests/capture-pets-review.cjs](../../../tests/capture-pets-review.cjs) | 5671 |
@@ -86,12 +90,13 @@
 | [tests/hair-grows.cjs](../../../tests/hair-grows.cjs) | 5292 |
 | [tests/hair-set.cjs](../../../tests/hair-set.cjs) | 5370 |
 | [tests/hair-strands.cjs](../../../tests/hair-strands.cjs) | 8386 |
+| [tests/halen-look.cjs](../../../tests/halen-look.cjs) | 14186 |
 | [tests/hand-map.cjs](../../../tests/hand-map.cjs) | 6011 |
 | [tests/hands-pad.cjs](../../../tests/hands-pad.cjs) | 2276 |
 | [tests/hands.cjs](../../../tests/hands.cjs) | 10368 |
 | [tests/heed-play.cjs](../../../tests/heed-play.cjs) | 7000 |
 | [tests/heir-roads.cjs](../../../tests/heir-roads.cjs) | 48591 |
-| [tests/held-plants.cjs](../../../tests/held-plants.cjs) | 14885 |
+| [tests/held-plants.cjs](../../../tests/held-plants.cjs) | 15988 |
 | [tests/her-gait.cjs](../../../tests/her-gait.cjs) | 25958 |
 | [tests/her-safe-house.cjs](../../../tests/her-safe-house.cjs) | 11646 |
 | [tests/himal.cjs](../../../tests/himal.cjs) | 16237 |
@@ -100,8 +105,8 @@
 | [tests/hunger-body.cjs](../../../tests/hunger-body.cjs) | 24570 |
 | [tests/island-life.cjs](../../../tests/island-life.cjs) | 3188 |
 | [tests/keilan-check.cjs](../../../tests/keilan-check.cjs) | 5647 |
-| [tests/keilan-clothes.cjs](../../../tests/keilan-clothes.cjs) | 14934 |
-| [tests/keilan-look.cjs](../../../tests/keilan-look.cjs) | 14953 |
+| [tests/keilan-clothes.cjs](../../../tests/keilan-clothes.cjs) | 15106 |
+| [tests/keilan-look.cjs](../../../tests/keilan-look.cjs) | 15700 |
 | [tests/keilan-sentences.cjs](../../../tests/keilan-sentences.cjs) | 6956 |
 | [tests/kill-memory.cjs](../../../tests/kill-memory.cjs) | 5480 |
 | [tests/kneeling.cjs](../../../tests/kneeling.cjs) | 10368 |
@@ -110,6 +115,7 @@
 | [tests/landing-ways.cjs](../../../tests/landing-ways.cjs) | 24539 |
 | [tests/last-line-parts.cjs](../../../tests/last-line-parts.cjs) | 33262 |
 | [tests/last-line.cjs](../../../tests/last-line.cjs) | 8084 |
+| [tests/legs-and-ground.cjs](../../../tests/legs-and-ground.cjs) | 10631 |
 | [tests/lens-plants.cjs](../../../tests/lens-plants.cjs) | 2316 |
 | [tests/lisuna-audio.cjs](../../../tests/lisuna-audio.cjs) | 1965 |
 | [tests/lisuna-body.cjs](../../../tests/lisuna-body.cjs) | 9372 |
@@ -134,12 +140,13 @@
 | [tests/mateo-body.cjs](../../../tests/mateo-body.cjs) | 24276 |
 | [tests/mateo-linen.cjs](../../../tests/mateo-linen.cjs) | 10825 |
 | [tests/mateo-model.cjs](../../../tests/mateo-model.cjs) | 30698 |
+| [tests/mission-mesh.cjs](../../../tests/mission-mesh.cjs) | 2310 |
 | [tests/model-sheets.cjs](../../../tests/model-sheets.cjs) | 2928 |
 | [tests/mortal-island.cjs](../../../tests/mortal-island.cjs) | 14340 |
 | [tests/names-belong.cjs](../../../tests/names-belong.cjs) | 5276 |
 | [tests/night-eyes.cjs](../../../tests/night-eyes.cjs) | 15211 |
 | [tests/night-score.cjs](../../../tests/night-score.cjs) | 10645 |
-| [tests/node-island.cjs](../../../tests/node-island.cjs) | 10585 |
+| [tests/node-island.cjs](../../../tests/node-island.cjs) | 11553 |
 | [tests/npc-paths.cjs](../../../tests/npc-paths.cjs) | 9944 |
 | [tests/offline-copy.cjs](../../../tests/offline-copy.cjs) | 11045 |
 | [tests/one-eye.cjs](../../../tests/one-eye.cjs) | 9440 |
@@ -191,6 +198,7 @@
 | [tests/sisters-wood-play.cjs](../../../tests/sisters-wood-play.cjs) | 9845 |
 | [tests/sisters-wood.cjs](../../../tests/sisters-wood.cjs) | 4294 |
 | [tests/skinning-closeup.cjs](../../../tests/skinning-closeup.cjs) | 4246 |
+| [tests/skirt-over-legs.cjs](../../../tests/skirt-over-legs.cjs) | 9024 |
 | [tests/sleep-check.cjs](../../../tests/sleep-check.cjs) | 5289 |
 | [tests/sleep-pad.cjs](../../../tests/sleep-pad.cjs) | 8459 |
 | [tests/slow-work.cjs](../../../tests/slow-work.cjs) | 11754 |
@@ -201,7 +209,7 @@
 | [tests/standing.cjs](../../../tests/standing.cjs) | 16559 |
 | [tests/start-and-save.cjs](../../../tests/start-and-save.cjs) | 13892 |
 | [tests/step-clock.js](../../../tests/step-clock.js) | 2383 |
-| [tests/still-cloth.cjs](../../../tests/still-cloth.cjs) | 13444 |
+| [tests/still-cloth.cjs](../../../tests/still-cloth.cjs) | 13460 |
 | [tests/stone-check.cjs](../../../tests/stone-check.cjs) | 4275 |
 | [tests/story-replay-more.cjs](../../../tests/story-replay-more.cjs) | 7052 |
 | [tests/story-replay.cjs](../../../tests/story-replay.cjs) | 13008 |

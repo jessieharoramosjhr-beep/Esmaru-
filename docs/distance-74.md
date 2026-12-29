@@ -1,6 +1,8 @@
 # Screen size and mission timing · 74 and 75
 
-Work branch `gameplay/distance-74` from main cab60b1. [Tracker](unfinished-work.md) · [Frame rules](PERFORMANCE-MISTAKES.md)
+**74 is finished and live in 1.14.54** (29 Dec 2026). What it does and saves: [PERFORMANCE.md](PERFORMANCE.md), "People who are small in the picture". 75 goes on: the last entry below.
+
+Begun by Codex on `gameplay/distance-74` from main cab60b1, finished on `claude/tender-ramanujan-f7n1rm`. [Tracker](unfinished-work.md) · [Frame rules](PERFORMANCE-MISTAKES.md)
 
 ### 2026-12-29 16:05 UTC · [starting revision cab60b1](https://github.com/jessieharoramosjhr-beep/Esmaru-/commit/cab60b1)
 
@@ -127,4 +129,12 @@ So all of it stays as it was but cloth. **Decision:** in a scene cloth goes by s
 - **What looked like bare hips in the first strips of that walk was the test.** Cloth takes one step a picture, by `ISW117.frame`. The studio counts those with a clock of its own; inside the test's loop it stood still, and it ran between two drawings of the same moment. The loop
   counts now, and all drawings of a moment belong to one picture. What still shows under Toma's and Asha's belt is the hide that is painted on everybody's hips, not skin (`keilan-clothes` looks for skin there, walking and from behind, and finds none).
 - In a scene only (`cine`) a rush stem gets fewer sides by size; outside one it stays as it was.
-- Running now, one browser at a time: `story`, `smooth-frame`, `eagle-eye`, `dragon-tree`, `cliffs`, `still-cloth`, `keilan-clothes` (three parts, `QUERY='&bysize=1'`), `hands`. **Next:** `python3 build.py --release 1.14.53`, main, then the two missions of 75.
+- Running now, one browser at a time: `story`, `smooth-frame`, `eagle-eye`, `dragon-tree`, `cliffs`, `still-cloth`, `keilan-clothes` (three parts, `QUERY='&bysize=1'`), `hands`. **Next:** `python3 build.py --release 1.14.54`, main, then the two missions of 75.
+
+### 2026-12-29 18:15 UTC · 74 into main as 1.14.54
+
+- All pass on the build before the merge: `story`, `smooth-frame`, `eagle-eye`, `dragon-tree`, `cliffs`, `hands` (as a computer), `still-cloth`, `keilan-clothes` in three parts with `QUERY='&bysize=1'`. Pictures looked at: everyone dressed, skirts at the belt.
+- `by-size-walk.cjs` has a phone's own settings now (`quality` 1, and 0 for the lowest sharpness, where the game takes people's detail down as well). As a computer it said 9.8 of a hundred points for Asha Wren at 4 m: a computer keeps the finest cloth to 5.2 m, a phone there only to 1.6 m. With a
+  phone's settings at most 1.6 (Lisuna at 3 m, lowest sharpness). It asks for fewer triangles over the walk, no longer from 8 m on: at the lowest sharpness distance alone had taken everything by then.
+- Merged with main's 1.14.53 (legs on slopes, breath on hills); no file of theirs touches these.
+- **75, next:** main's build before this one against this one, the supper (372 s) and Homeward (70 s, walking), iPhone 13 and Chromebook, alone on the machine, with `tools/perf/play.cjs`. Then mend the longest waits.

@@ -263,7 +263,7 @@ different.
 **The card of the next goal (`objectiveTick837`, `055zzzzzzzd` part 5).** Five modules wrote it one over the other in every picture, and each writing made the browser look at the page. It is worked out ten times a second now, its words are
 gathered, and they go on the page once, when they are others (`tests/quiet-screen.cjs` 4c).
 
-## People who are small in the picture (1.14.53)
+## People who are small in the picture (1.14.54)
 **Detail by size, not by distance (`HH.bySize16`, `055zzzzzzz8`; `?bysize=0`, and `?bysize=1` for a computer).** Phones and Chromebooks only. **[M]** How fine somebody's hair, hands, lashes and clothes were drawn went by metres. But a phone that
 has lowered its sharpness has 234 points from top to bottom where a computer has a thousand, and a lens that comes close makes somebody large who stands far off. `HH.bySize16.point(vp, distance)` says how many metres one point of the
 picture covers there, from the lens and the height that is drawn; whatever is finer than a point can show is left out.

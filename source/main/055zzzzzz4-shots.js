@@ -237,13 +237,20 @@ HH.shots16 = (() => {
   const RAY = new Uint8Array(KM * NF), RS = { m: 0, f: 0, m2: 0, f2: 9 };
   const TRK = GROUP.map(() => ({ m0: 0, n: 0, all: false, o: new Float32Array(WIN + 1), r: new Float32Array(WIN + 1), h: new Float32Array(WIN + 1), t: -9 })), VAL = new Float32Array((WIN + 2) * 18), WAY = new Int8Array((WIN + 1) * 18), SMO = new Float32Array(WIN + 1);
   const groupOf = (kind, side) => kind === BEHIND ? 0 : kind === BESIDE ? (side < 0 ? 1 : 2) : kind === AHEAD ? (side < 0 ? 3 : 4) : -1;
+  // What is in the lens's way, for a box. The top block of natural soil is not: what is seen there is the smooth ground, up to a block lower, and the lens keeps clear of that by its height (29 Dec 2026: on
+  // a path along a slope the unseen corners of the blocks were a wall behind her, and the lens crept up over her head for two seconds).
+  function wall(x, y, z, hw, h) {
+    if (!coll(x, y, z, hw, h)) return false; const y1 = floor(y + h), x1 = floor(x + hw), z1 = floor(z + hw);
+    for (let q = floor(z - hw); q <= z1; q++) for (let p = floor(x - hw); p <= x1; p++) { const top = terrainPatch111(p, q) ? terrainHeights[p + q * SX] : -9; for (let v = floor(y); v <= y1; v++) if (v !== top && solidAt(p, v, q)) return true; }
+    return false;
+  }
   // Clear metres from her chest out to the lens. Walls, rock and ground stop it anywhere. Leaves stop it where the lens would
   // stand in them; with `leaf` (planning) also anywhere between: she runs through ferns, the picture shouldn't.
   function boom(x0, y0, z0, o, d, h, leaf) {
     const ux = sin(o), uz = cos(o), at = q => { const x = x0 + ux * q, z = z0 + uz * q; return max(y0 + .95 + (h - .95) * q / d, c117Gy(x, z) + .42); }; let r = .4;
     for (let q = .75; ; q += .4) {
       if (q > d) q = d; const x = x0 + ux * q, z = z0 + uz * q, y = at(q);
-      if (y > y0 + 2.4 || coll(x, y - .2, z, .2, .4) || leaf && room(x, y, z) < leaf) break; r = q; if (q >= d) break;
+      if (y > y0 + 2.4 || wall(x, y - .2, z, .2, .4) || leaf && room(x, y, z) < leaf) break; r = q; if (q >= d) break;
     }
     if (!leaf) while (r > .75 && room(x0 + ux * r, at(r), z0 + uz * r) < .05) r -= .3;
     return r > .7 ? r : .4;
@@ -485,7 +492,7 @@ HH.shots16 = (() => {
       D.bNow = now; D.k = max(near ? min(1.05, now) : 0, m) / d; if (now < d - .05 && now * 1.02 < Z[DIST] * Z[BOOM]) D.k = min(D.k, (now - .06) / d);
       if (CUR.kind !== CLOSE && m < d * .78 && D.away < .9) aroundHer(R, d, m, g);
       const is = near && D.t > 1 ? min(now, Z[DIST] * Z[BOOM] + .12) : now; D.tight = near ? is < 1 ? D.tight + (now < 1 ? .3 : .06) : now < 1.25 ? D.tight + .1 : 0 : m < (D.t < 5 ? 1.55 : 2) ? D.tight + .06 : max(0, D.tight - .06);   // from the side or from in front it may come a step nearer; crowded for good, it leaves (a shot of under a second was a flash)
-      if (now > 1.5 && Z[DIST] * Z[BOOM] > 1.3 && (coll(SHOT.x, SHOT.y - .16, SHOT.z, .16, .32) || typeof camSolid106 === 'function' && camSolid106(SHOT.x, SHOT.y, SHOT.z, .16))) D.k = min(D.k, Z[BOOM] * .86);   // walls, rock, turf: a whole crown is no wall, room() knows its leaves (under a tree the lens crept into her back)
+      if (now > 1.5 && Z[DIST] * Z[BOOM] > 1.3 && (wall(SHOT.x, SHOT.y - .16, SHOT.z, .16, .32) || typeof camSolid106 === 'function' && camSolid106(SHOT.x, SHOT.y, SHOT.z, .16))) D.k = min(D.k, Z[BOOM] * .86);   // walls, rock, turf: a whole crown is no wall, room() knows its leaves (under a tree the lens crept into her back)
     }
     lensAt(); D.seen = sees(O.x, O.y, O.z, P.x, P.y + 1.15, P.z) || sees(O.x, O.y, O.z, P.x, P.y + .6, P.z); D.lost = D.seen ? 0 : D.lost + .1;
   }
@@ -641,6 +648,6 @@ HH.shots16 = (() => {
     try { if (o && o.chase16 && !o.eyes16 && M.live && !o._an119 && pk119Pose(A, D, dn, o)) { o._an119 = true; o.ol119 = 1; } } catch (e) { M.err = 'pose ' + e.message; }
   }, { id: 'poseBones:pose@shots16', owner: 'lead', order: 1192 });
   function trace() { return { on: wanted(), live: M.live, eyes: M.eyes, err: M.err, leg: RT.leg, len: +RT.len.toFixed(1), s: +W.s.toFixed(1), off: +W.off.toFixed(2), kind: NAME[CUR.kind], side: CUR.side, cue: D.cue, t: +D.t.toFixed(2), next: NXT.ok ? NAME[NXT.kind] : '', tried: D.n, seen: D.seen, k: +Z[BOOM].toFixed(2), orb: Math.round(Z[ORB] / RAD), tight: +D.tight.toFixed(2), mix: +MIX.k.toFixed(2), nCuts: M.nCuts, nMoves: M.nMoves, clutter: G.n, x: SHOT.x, y: SHOT.y, z: SHOT.z, yaw: SHOT.yaw, pitch: SHOT.pitch, fov: SHOT.fov, ms: M.frames ? +(M.ms / M.frames).toFixed(3) : 0, msMax: +M.msMax.toFixed(2), tests: M.tests, frames: M.frames, cuts: M.cuts }; }
-  return { M, steer, stage, rest, shows, trace, PLANS, RIG, SHOT, lab: { MOON, offer, sample, judge, TRY, STEPS, stride, lay, GROUP, survey, RT, W, D, CUR, NXT, G, Z, TRK, RAY, RS, FAN, boom, room, cover, hill, sees, standRoom, backdrop, lerpAt, pathYaw, holds, bake }, get live() { return on(); }, wanted, flip, moon };
+  return { M, steer, stage, rest, shows, trace, PLANS, RIG, SHOT, lab: { MOON, offer, sample, judge, TRY, STEPS, stride, lay, GROUP, survey, RT, W, D, CUR, NXT, G, Z, TRK, RAY, RS, FAN, boom, room, cover, hill, sees, standRoom, backdrop, lerpAt, pathYaw, holds, bake, wall }, get live() { return on(); }, wanted, flip, moon };
 })();
 /* ===================== [SHOTS 16] END ===================== */

@@ -136,6 +136,9 @@ picture, what it was doing, and every body made. Read its header first.
 - **A test that saves pictures never leaves out `generateMipmap` or `copyTexImage2D`,** not even while it is blind. A texture made meanwhile stays without its smaller copies for good, and the chip then paints cloth black and hair not at all. Both halves of our
   comparison were wrong in the same way, so they matched, and the test said ALL PASS over a supper of shorn people in black. Jessie saw it at once: "Why does their clothing look black?" (29 Dec 2026). Leaving them out is for timing only (`tools/perf/play.cjs`, where
   nobody looks). `tests/by-size.cjs` counts such textures now (`hollow`). And hold a test's picture beside the game's own (`qa/`) before you believe it: two halves that agree can both be wrong.
+- **Two drawings of the same moment need every clock held,** not only `performance.now`. Cloth takes one step a picture by `ISW117.frame`; the body studio counts those with a clock of its own, so between two drawings the skirt went on and 37 of a hundred points
+  differed with nothing changed. And inside the test's own loop it did not count at all: skirts took half their steps and slid off the hips, which looked like a fault of the game. Draw everything twice the same way first: that has to come out equal. And give the page the
+  settings of the device it stands for (`quality`), or it compares with a form no phone ever had (`tests/by-size-walk.cjs`, 29 Dec).
 - **Save each picture as soon as it is painted.** A comparison of twelve views ran out of its twenty minutes on a slow computer and left nothing behind.
 - **Say what was not measured.** Nothing here has been measured on a real iPhone or Chromebook. Settings, "How smoothly it ran here" tells it on the device.
 
