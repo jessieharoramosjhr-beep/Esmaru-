@@ -520,7 +520,7 @@ HH.shots16 = (() => {
   const upOf = () => rig(CUR.kind) ? Z[PATH] + (CUR.kind === CLOSE ? Z[ORB] : RIG[CUR.kind].pan * RAD * (Z[ORB] >= 0 ? 1 : -1)) : CUR.kind ? Z[YAW] : P.yaw;
   let path0 = 0;
   const stick = {
-    on: false, live: true, ref: 0, off: 0, kept: false, a0: 0, view: true, viewAt: -1e9, last: 0, a: 0,
+    on: false, live: true, ref: 0, off: 0, kept: false, a0: 0, view: true, viewAt: -1e9, last: 0, a: 0, face: NaN, way: 0,
     take() { this.kept = false; this.live = rig(CUR.kind); if (this.live) this.off = upOf() - Z[PATH]; else this.ref = upOf(); },
     now() { return this.live ? Z[PATH] + this.off : this.ref; },
     cut() { if (this.on) { if (!this.kept) this.a0 = this.a; this.kept = true; } }
@@ -533,6 +533,7 @@ HH.shots16 = (() => {
       const mx = dead(ax[0] || 0) + (held.has('KeyD') ? 1 : 0) - (held.has('KeyA') ? 1 : 0), mz = (held.has('KeyW') || held.has('ArrowUp') || b[12] || drag ? 1 : -dead(ax[1] || 0)) - (held.has('KeyS') || held.has('ArrowDown') ? 1 : 0);
       const lx = dead(ax[2] || 0) + (drag ? clip(drag.dx / 100, -1, 1) : 0) + (held.has('ArrowRight') ? 1 : 0) - (held.has('ArrowLeft') ? 1 : 0), ly = dead(ax[3] || 0) + (drag ? clip(drag.dy / 120, -1, 1) : 0);
       const k = trail?.freeze || trail?.busy ? 0 : min(1, hypot(mx, mz)), a = atan2(mx, mz), film = wanted() && plan && (live || D.leg === (trail ? leg : 'woods') && M.eyes !== 'start');
+      if (k < .02 || live || stick.kept || abs(a) < 1.6) stick.face = NaN;
       if (k < .02) stick.on = false;
       else {
         if (!stick.on) { stick.on = true; stick.a = a; stick.take(); }
@@ -549,7 +550,12 @@ HH.shots16 = (() => {
         // She turns like a person: quick to start, never in one frame, and slower on her feet through a sharp turn.
         // Through her eyes, with nothing kept from the shot before: pushing aside turns her, and "up" takes the bends of the walk.
         let diff = stick.now() - a - P.yaw; if (live || stick.kept) { diff = wrap(diff); rate += clip(diff * 9, -6.4, 6.4); slow = abs(diff) > 1.9 ? .35 : abs(diff) > 1 ? .7 : 1; }
-        else { rate += -sin(a) * k * (abs(a) > 1.9 ? 3.4 : 2.5) + (dt ? clip(bend / dt, -1.2, 1.2) * cos(a) : 0); slow = abs(a) > 1.9 ? .3 : 1; }
+        else if (abs(a) > 1.9 || stick.face === stick.face) {
+          // Pulled back, she turns round on her feet, the way she faced then plus where the stick points, and walks on. (It was only turned by how far aside the stick was: pulled straight back she walked slowly forward, for ever against a door. 73)
+          if (stick.face !== stick.face) { stick.face = P.yaw; stick.way = 0; } diff = wrap(stick.face - a - P.yaw); if (abs(diff) > 2.6) diff = abs(diff) * (stick.way || (stick.way = diff < 0 ? -1 : 1));
+          rate += clip(diff * 7, -3.4, 3.4); slow = abs(diff) > 1 ? .25 : 1;
+        }
+        else { rate += -sin(a) * k * 2.5 + (dt ? clip(bend / dt, -1.2, 1.2) * cos(a) : 0); slow = 1; }
         HAND.k = k * slow;
       }
       spring(TURN, rate, 22, dt); HAND.yaw = P.yaw + Z[TURN] * dt; return HAND;
