@@ -37,7 +37,7 @@
    "sections": [
     [
      "Where",
-     "Landings: 055zzzzzzzw (HH.landing16). updatePlayer in 001 asks land(harm, speed down) as the feet touch, 040 leaves its own roll out when it has been answered. Lisuna's falls: 055zzzzzzzk, F.brace and F.q (0 no press, 1 early, 2 in time). Running legs: 055zzzzzz1, foreUp and ball."
+     "Landings: 055zzzzzzzw (HH.softLanding16). updatePlayer in 001 asks land(harm, speed down) as the feet touch, 040 leaves its own roll out when it has been answered. Lisuna's falls: 055zzzzzzzk, F.brace and F.q (0 no press, 1 early, 2 in time). Running legs: 055zzzzzz1, foreUp and ball."
     ],
     [
      "Crouching",
