@@ -4,7 +4,7 @@
 
 [Listen to the transition](../qa/opening-music/Shore-to-Village.mp3) · 1 min 38 s. Start at 0:40 to hear the handover.
 
-Jessie asked for two songs under one task. The first replaces the familiar music when the game opens. The second grows out of it as Lisuna walks into the village. The two original instrumentals made with Sound are ready for integration. Nothing in the game has changed.
+Jessie asked for two songs under one task. The first replaces the familiar music when the game opens. The second grows out of it as Lisuna walks into the village. **Both play in the game now** (`HH.opening16`, 055zzzzzzzt), on the branch of work-sheet task 73, and go live with the new opening.
 
 ## The two songs
 
@@ -15,8 +15,17 @@ Jessie asked for two songs under one task. The first replaces the familiar music
 
 The preview starts the walk at 0:48 and lets the menu fade out by 0:52 with an equal-power crossfade. In play, follow her getting up after The Story is chosen. The player can leave the menu early or stay on it. Carry the walk through the cut on her footfall without retriggering it. Leave the sea, wind and feet in the scene mix. Fade clear before the first knock or line, whichever comes first. Keep Asha’s hum and the silence after it clear.
 
-## Checks and next step
+## In the game (29 December 2026, `source/main/055zzzzzzzt-opening-music.js`)
+
+- **On the Rock** plays once on the menu. Then forty seconds of sea alone, then once more.
+- **The Worn Path** takes over as she gets up after The Story, over four seconds, both at equal power. It goes on through every cut and into the player's hands without starting again. Whoever presses The Story in the first second and a half hears only the second song.
+- It is gone before her first word. From there to Asha's hum there is no music, and none after it.
+- The sea, the wind and her feet stay in the scene's own mix. The game's other music keeps quiet meanwhile.
+- The second file is 2.6 dB softer than the first (−26.5 and −23.9 LUFS, measured), so it plays that much louder. Off with "Island soundtrack", silent at volume 0, still while the page is hidden or the game is paused.
+- Test: `tests/opening-music.cjs` (a long wait on the menu, a start at once, the handover, gone before the first word, a pause, volume 0).
+
+## Checks on the files
 
 Listened through both drafts and compared the join with and without the overlap. All three WAVs and MP3s decode. The WAVs run 52, 50 and 98 seconds. The preview peaks at −6.7 dBFS. These review files contain music alone.
 
-Next, connect the two tracks to the menu and walk. Test an immediate start, a long menu wait, a pause while loading and a fast approach to the first door against the scene branch. Check on iPhone speakers with voices, effects and music volume zero. None of those in-game tests has run. The title and Four Doors remain with their scene owners.
+**Not checked:** the speakers of a real iPhone.
