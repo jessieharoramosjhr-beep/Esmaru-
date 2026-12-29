@@ -51,7 +51,8 @@ set of clothes through `tools/wear/pack.py` again: which skin a garment hides is
 When a person speaks, `throat()` in `person.py` takes the skin under the chin along with the jaw (before, the jaw slid over a still throat), and `mouth_dark()` in `pack.py` shades the gums and the back of the mouth: no light gets in there.
 
 Switches in `LOOK` and `SKIN` that only some have, so nobody else changes: `LOOK['sharp']` also writes the head's two pictures at 2048
-(`<slug>-skin-2k.jpg`, `-bend-2k.jpg`; phones keep 1024) and shades the eyeballs in smaller steps; `LOOK['lash']` = length of the upper lashes, of the
+(`<slug>-skin-2k.jpg`, `-bend-2k.jpg`; phones keep 1024) and shades the eyeballs in smaller steps; `LOOK['dry']` = 0 to 1, how much of the skin's own grease is gone (a weathered face
+has no white gloss on lip and chin; Halen Reed .6); a beard's `over` = how much closer the drawn hairs stand over the lip than elsewhere; `LOOK['lash']` = length of the upper lashes, of the
 lower ones, width, as shares of Lisuna's (a man's are shorter: long ones read as makeup); `SKIN['brow']['tail']` = how much thinner and lower the outer end
 of the brow is; `stubble(zone=, shade=)` takes a beard zone and a shade of one's own.
 
