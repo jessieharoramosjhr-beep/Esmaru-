@@ -86,12 +86,13 @@
 | [tests/hair-grows.cjs](../../../tests/hair-grows.cjs) | 5292 |
 | [tests/hair-set.cjs](../../../tests/hair-set.cjs) | 5370 |
 | [tests/hair-strands.cjs](../../../tests/hair-strands.cjs) | 8386 |
+| [tests/halen-look.cjs](../../../tests/halen-look.cjs) | 14186 |
 | [tests/hand-map.cjs](../../../tests/hand-map.cjs) | 6011 |
 | [tests/hands-pad.cjs](../../../tests/hands-pad.cjs) | 2276 |
 | [tests/hands.cjs](../../../tests/hands.cjs) | 10368 |
 | [tests/heed-play.cjs](../../../tests/heed-play.cjs) | 7000 |
 | [tests/heir-roads.cjs](../../../tests/heir-roads.cjs) | 48591 |
-| [tests/held-plants.cjs](../../../tests/held-plants.cjs) | 14885 |
+| [tests/held-plants.cjs](../../../tests/held-plants.cjs) | 15988 |
 | [tests/her-gait.cjs](../../../tests/her-gait.cjs) | 25958 |
 | [tests/her-safe-house.cjs](../../../tests/her-safe-house.cjs) | 11646 |
 | [tests/himal.cjs](../../../tests/himal.cjs) | 16237 |
@@ -101,7 +102,7 @@
 | [tests/island-life.cjs](../../../tests/island-life.cjs) | 3188 |
 | [tests/keilan-check.cjs](../../../tests/keilan-check.cjs) | 5647 |
 | [tests/keilan-clothes.cjs](../../../tests/keilan-clothes.cjs) | 14934 |
-| [tests/keilan-look.cjs](../../../tests/keilan-look.cjs) | 14953 |
+| [tests/keilan-look.cjs](../../../tests/keilan-look.cjs) | 15700 |
 | [tests/keilan-sentences.cjs](../../../tests/keilan-sentences.cjs) | 6956 |
 | [tests/kill-memory.cjs](../../../tests/kill-memory.cjs) | 5480 |
 | [tests/kneeling.cjs](../../../tests/kneeling.cjs) | 10368 |
@@ -191,6 +192,7 @@
 | [tests/sisters-wood-play.cjs](../../../tests/sisters-wood-play.cjs) | 9845 |
 | [tests/sisters-wood.cjs](../../../tests/sisters-wood.cjs) | 4294 |
 | [tests/skinning-closeup.cjs](../../../tests/skinning-closeup.cjs) | 4246 |
+| [tests/skirt-over-legs.cjs](../../../tests/skirt-over-legs.cjs) | 9024 |
 | [tests/sleep-check.cjs](../../../tests/sleep-check.cjs) | 5289 |
 | [tests/sleep-pad.cjs](../../../tests/sleep-pad.cjs) | 8459 |
 | [tests/slow-work.cjs](../../../tests/slow-work.cjs) | 11754 |

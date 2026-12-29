@@ -123,3 +123,7 @@
 | [tools/briefs/update-2026-12-29a-footing.json](../../../tools/briefs/update-2026-12-29a-footing.json) | 2429 |
 | [tools/briefs/update-2026-12-29b-roll.json](../../../tools/briefs/update-2026-12-29b-roll.json) | 1601 |
 | [tools/briefs/update-2026-12-29c-fall-voice.json](../../../tools/briefs/update-2026-12-29c-fall-voice.json) | 1545 |
+| [tools/briefs/update-2026-12-29d-halen-reed.json](../../../tools/briefs/update-2026-12-29d-halen-reed.json) | 4063 |
+| [tools/briefs/update-2026-12-29e-halen-night.json](../../../tools/briefs/update-2026-12-29e-halen-night.json) | 3323 |
+| [tools/briefs/update-2026-12-29f-halen-fur.json](../../../tools/briefs/update-2026-12-29f-halen-fur.json) | 2663 |
+| [tools/briefs/update-2026-12-29g-halen-face.json](../../../tools/briefs/update-2026-12-29g-halen-face.json) | 2089 |

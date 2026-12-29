@@ -20,6 +20,8 @@
 
 ## Music, score and recording tools
 
+- [Opening music for 73 and 71](../opening-music.md) · task 89 · two review tracks and their crossfade in `qa/opening-music/`.
+
 - [Two Taps](../../game/audio/music/night/two-taps.m4a) · [Task 59 integration notes](../GOING-HOME.md#two-taps)
 
 - [game/audio/music](../../game/audio/music)

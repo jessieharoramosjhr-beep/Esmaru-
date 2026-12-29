@@ -9,7 +9,7 @@
 | [docs/production/README.md](../README.md) | 4234 |
 | [docs/production/animation.md](../animation.md) | 4626 |
 | [docs/production/archive.md](../archive.md) | 7515 |
-| [docs/production/audio.md](../audio.md) | 2472 |
+| [docs/production/audio.md](../audio.md) | 2602 |
 | [docs/production/characters.md](../characters.md) | 5084 |
 | [docs/production/engineering.md](../engineering.md) | 1657 |
 | [docs/production/gameplay.md](../gameplay.md) | 2277 |

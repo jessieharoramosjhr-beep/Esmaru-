@@ -78,7 +78,7 @@
 | [tools/scripts/missions/follow-aulinai.py](../../../tools/scripts/missions/follow-aulinai.py) | 12448 |
 | [tools/scripts/missions/follow-the-bare-prints.py](../../../tools/scripts/missions/follow-the-bare-prints.py) | 16235 |
 | [tools/scripts/missions/follow-the-castilian.py](../../../tools/scripts/missions/follow-the-castilian.py) | 21304 |
-| [tools/scripts/missions/four-doors.py](../../../tools/scripts/missions/four-doors.py) | 44070 |
+| [tools/scripts/missions/four-doors.py](../../../tools/scripts/missions/four-doors.py) | 49134 |
 | [tools/scripts/missions/get-to-asha.py](../../../tools/scripts/missions/get-to-asha.py) | 8568 |
 | [tools/scripts/missions/the-cliff-watch.py](../../../tools/scripts/missions/the-cliff-watch.py) | 14831 |
 | [tools/scripts/missions/the-ferry-knot.py](../../../tools/scripts/missions/the-ferry-knot.py) | 9647 |
