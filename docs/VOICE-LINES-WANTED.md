@@ -162,11 +162,11 @@ All in `game/audio/voice/lisuna/`. To hook one up: add its name to `TAKES` in 05
 
 ## Lisuna loses her footing (055zzzzzzzk, docs/RUNNING.md), 29 Dec 2026
 The falls already have her voice: `lisuna_hurt_minor_01`, `lisuna_hurt_stab_01`, `lisuna_hurt_severe_01`, `lisuna_hurt_plant_01` and
-`lisuna_pain_persistent_01`, one take of each, so they repeat. Nothing waits for these; they would make it better. No words, two or three takes of each:
+`lisuna_pain_persistent_01`, one take of each, so they repeat. Nothing waits for these; they would make it better. No words, two or three takes of each. Jessie's page to record them from has eight in all (three slips, two rolls, two winded, one last breath), numbered `_01`, `_02`, `_03`:
 
 | File | What it is |
 |---|---|
 | `game/audio/voice/lisuna/lisuna_slip_01.mp3` | [startled, a quick sharp breath in as a foot slips, half a second] Hh—! |
 | `game/audio/voice/lisuna/lisuna_roll_01.mp3` | [tumbling down a slope, breath knocked out in short grunts, about two seconds] Uh— hhn— ah— |
 | `game/audio/voice/lisuna/lisuna_winded_01.mp3` | [lands hard, winded, cannot breathe in, then a first thin breath] Hhk— … hhh… |
-| `game/audio/voice/lisuna/lisuna_last_breath_01.mp3` | [very quiet, one long breath out that ends] Hhhh… |
+| `game/audio/voice/lisuna/lisuna_fall_end_01.mp3` | [very quiet, one long breath out that ends] Hhhh… |

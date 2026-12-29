@@ -89,7 +89,7 @@
 | [tests/hands.cjs](../../../tests/hands.cjs) | 10368 |
 | [tests/heed-play.cjs](../../../tests/heed-play.cjs) | 7000 |
 | [tests/heir-roads.cjs](../../../tests/heir-roads.cjs) | 48591 |
-| [tests/her-gait.cjs](../../../tests/her-gait.cjs) | 23467 |
+| [tests/her-gait.cjs](../../../tests/her-gait.cjs) | 24514 |
 | [tests/her-safe-house.cjs](../../../tests/her-safe-house.cjs) | 11646 |
 | [tests/himal.cjs](../../../tests/himal.cjs) | 16237 |
 | [tests/holding-house.cjs](../../../tests/holding-house.cjs) | 13605 |
@@ -115,7 +115,7 @@
 | [tests/lisuna-clothes.cjs](../../../tests/lisuna-clothes.cjs) | 7941 |
 | [tests/lisuna-days.cjs](../../../tests/lisuna-days.cjs) | 16605 |
 | [tests/lisuna-film.cjs](../../../tests/lisuna-film.cjs) | 2713 |
-| [tests/lisuna-hurt.cjs](../../../tests/lisuna-hurt.cjs) | 13467 |
+| [tests/lisuna-hurt.cjs](../../../tests/lisuna-hurt.cjs) | 14674 |
 | [tests/lisuna-life.cjs](../../../tests/lisuna-life.cjs) | 7882 |
 | [tests/lisuna-night.cjs](../../../tests/lisuna-night.cjs) | 29448 |
 | [tests/lisuna-opening-voice.cjs](../../../tests/lisuna-opening-voice.cjs) | 5954 |
@@ -246,6 +246,6 @@
 | [tests/wild-voices.cjs](../../../tests/wild-voices.cjs) | 2345 |
 | [tests/worn-paths.cjs](../../../tests/worn-paths.cjs) | 13933 |
 | [tests/wounds-models.cjs](../../../tests/wounds-models.cjs) | 11879 |
-| [tests/wounds.cjs](../../../tests/wounds.cjs) | 15816 |
+| [tests/wounds.cjs](../../../tests/wounds.cjs) | 15845 |
 | [tests/xbox-pad.cjs](../../../tests/xbox-pad.cjs) | 5694 |
 | [tests/y-centre.cjs](../../../tests/y-centre.cjs) | 6009 |

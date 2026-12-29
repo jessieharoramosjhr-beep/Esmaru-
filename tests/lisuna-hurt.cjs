@@ -127,16 +127,23 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},900000);
     }
     if(on('fall')){
       await stand("k==='cardon'",8);await page.waitForTimeout(800);
-      for(const [up,key] of [[6.5,/hurt_minor|hurt_stab/],[40,/hurt_severe/]]){
+      for(const [up,key] of [[6.5,/hurt_minor|hurt_stab/],[10,/hurt_stab|hurt_severe/]]){
         await ev('(HH.hurt16.state.said=-99,P.hp=100,P.hurtT=0,1)');await clear();const n=(await T()).log.length;
         await ev(`(P.y+=${up},P.vy=0,P.onGround=false,1)`);
         await until(`__cries.length>0`,60000,'a cry after dropping '+up);
         const heard=await cries(),t=await T(),hp=await ev('P.hp');console.log('dropped',up,JSON.stringify(heard),hp,t.log.slice(n).join(' '),'limp',t.limp);
-        assert.match(heard[0][0],key);assert.ok(hp>=30&&hp<100,'hurt, and still on her feet: '+hp);
+        assert.match(heard[0][0],key);assert.ok(hp>=6&&hp<100,'hurt, and still on her feet: '+hp);if(up>9)assert.ok(hp<60,'a long drop takes much of it: '+hp);
         assert.ok(await ev('HH.islandNight.active&&!P.dead'),'her chapter goes on');
-        if(up>30){assert.ok(t.limp>5,'she limps');await shot('after-the-drop')}
+        if(up>9){assert.ok(t.limp>5,'she limps');await shot('after-the-drop')}
         await page.waitForTimeout(900);
       }
+      // From higher still she does not get up (055zzzzzzzk, Jessie, 28 Dec: "super bad falls can kill you"). One press takes her back.
+      await ev('(HH.hurt16.state.said=-99,P.hp=100,P.hurtT=0,P.y+=40,P.vy=0,P.onGround=false,1)');
+      await until('HH.footing16.dead',60000,'the drop that ends her');await until(`(()=>{const q=document.querySelector('#catch16');return !!q&&q.checkVisibility({visibilityProperty:true})&&!!q.closest('dialog[open]')&&/Mission failed/.test(q.textContent)})()`,60000,'the words');await page.waitForTimeout(600);await shot('the-last-drop');
+      const eye=await ev('HH.footing16.eye');console.log('her eyes over the ground',eye);assert.ok(eye>.15&&eye<.9,'her eyes lie over the ground, not in it: '+eye);
+      assert.ok(await ev('HH.islandNight.active&&!P.dead'),'her chapter is still there');
+      for(let i=0;i<6&&await ev('HH.footing16.dead');i++){await pad.press(page,0,120);await page.waitForTimeout(1200)}
+      assert.equal(await ev('HH.footing16.dead'),false,'one press takes her back');const back=await ev('P.hp');console.log('back with',back);assert.ok(back>=45,'and she can go on: '+back);
     }
     if(on('home')){
       // In the crawl from the landing the same spines get no sound out of her.
