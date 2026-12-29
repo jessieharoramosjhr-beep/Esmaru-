@@ -798,6 +798,7 @@ HH.islandNight=(()=>{
       // In a film shot (055zzzzzz4) she goes where the stick points in the picture; null: her own eyes, as always.
       const shot16=trail?.run16?null:HH.shots16?.steer(ax,held,b,finger,dt,trail,stop);
       if(shot16){inp.mx=0;inp.mz=shot16.k}
+      if(trail)trail.finger16=finger?1:0;   // a finger on the glass without the stick (a controller is on): it walks her, and a scene that waits for a push has to know (055zzzzzzzq)
       const lead=trail?.lead;if(lead){inp.mx=0;inp.mz=lead.k}   // lead: a few steps she takes by herself (055zzzzzzzq), on the same legs and ground as the player's
       const gait=HH.gait16?.cfg.on&&!trail?.run16;   // a walk, a run that is asked for, a crouch: 055zzzzzzzj
       if(CB.crouch&&!gait){const k=lowStick16(inp.mx,inp.mz);inp.mx*=k;inp.mz*=k}P.sprint=!gait&&!CB.crouch&&inp.mz>(trail?.run16?.16:.72);

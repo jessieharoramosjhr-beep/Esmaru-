@@ -34,7 +34,11 @@ HH.titleShore16 = (() => {
     P0.getItem = function (k) { if (mine(this, k) && H.over.has(String(k))) return H.over.get(String(k)); return g.apply(this, arguments); }; }
   const can = () => T.on && S.menuWorld94 !== false && SX === HH_NEW_WS && SY === HH_NEW_WY && SX === 320 && !!SHORE && SHORE.on && c117On();
   function begin() {
-    if (DEMO94.on || DEMO94.realStart || running || H.starting) return; const t0 = performance.now(); T.ms.begin = Math.round(t0);
+    if (DEMO94.on || DEMO94.realStart || running || H.starting) return;
+    /* never before the saved worlds are open (055c). A start that comes too early is put aside there and, for a menu's world that is not on yet, forgotten: she never came, and the title stayed black
+       (29 Dec 2026, in WebKit three times out of six; an iPhone after a reload is slow at it) */
+    { const st = window.EsmaruStore; if (st && !st.isReady()) { if (!H.waits) { H.waits = true; st.ready.then(() => { H.waits = false; begin(); }); } return; } }
+    const t0 = performance.now(); T.ms.begin = Math.round(t0);
     H.keep = JSON.parse(JSON.stringify(S)); H.slot = curSlot; H.over.clear(); H.starting = true; DEMO94.starting = true;
     try { HR3.start = null; } catch (_) {}
     try { CITY112.want = 'firstLight'; campaignIntent70 = true; curSlot = 'shore16'; pendingName = 'The Story'; startGame('survival', false, true); }

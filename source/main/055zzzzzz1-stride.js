@@ -282,7 +282,7 @@ HH.stride16 = (() => {
   /* ---------- the knee-high step, at the pace she walks ----------
      A bank or a step between .28 and .72 m stops the walk, and then 040 lifts the body onto it by itself: over a metre in .35 s, however slowly one walked. Lisuna, strolling home, darted (29 Dec 2026, work sheet 73).
      Who steps up or over something while walking keeps the length of the step and gets slower, the more so the higher it is (docs/MOVEMENT.md, "One step up, in the middle of a walk"). So it takes as long as the way does at the speed they came with; up to .46 m
-     the walking legs do it, foot by foot on the ground that is there, and above that 040's own lifted knee, in the same slower time. Whoever comes running still goes up as before. */
+     the walking legs do it, foot by foot on the ground that is there, and above that 040's own lifted knee, in the same slower time. Whoever comes running still goes up as before. Only for Lisuna on her own feet: everybody else who is played climbs a step as ever (after 1.14.55 nothing about moving changes for all at once). */
   const UP16 = new Float64Array(11), UPX = [0, 0];
   const WALKUP = { path(u, p) { const L = p.d + .38, q = clamp(u, 0, 1) * 10, i = min(9, floor(q)); UPX[0] = L * clamp(u, 0, 1); UPX[1] = lerp(UP16[i], UP16[i + 1], q - i); return UPX; } };
   function walkUp(a, v) {
@@ -292,7 +292,7 @@ HH.stride16 = (() => {
     a.M = WALKUP; a.walk16 = sp;
   }
   function onFootNow() { return !(P.inWater || P.headWater || P.riding || P.flying || CB.crouch); }
-  { const old = pk119Start; pk119Start = function (kind, p) { const v = PG.v, r = old.apply(this, arguments); try { const a = PK119.a; if (r && a && a.kind === 'step' && a.p === p && live()) walkUp(a, v); } catch (e) { fail(e); } return r; }; }
+  { const old = pk119Start; pk119Start = function (kind, p) { let her = false; try { her = kind === 'step' && !!HH.effort16 && HH.effort16.on(); } catch (_) {} const v = PG.v, r = old.apply(this, arguments); try { const a = PK119.a; if (r && her && a && a.kind === 'step' && a.p === p && live()) walkUp(a, v); } catch (e) { fail(e); } return r; }; }
   { const old = pk119Tick; pk119Tick = function () { const a = PK119.a, r = old.apply(this, arguments); if (a && a.walk16) { P.onGround = true; P.vx = a.p.fx * a.walk16; P.vz = a.p.fz * a.walk16; } return r; }; }
   { const old = pk119Pose; pk119Pose = function () { return PK119.a && PK119.a.walk16 ? false : old.apply(this, arguments); }; }
 

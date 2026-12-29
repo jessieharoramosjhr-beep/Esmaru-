@@ -132,6 +132,18 @@ Every plant asked its age when the hour turned; five of the Pale bled in the sam
   asks as well: "was it so before, and can a step this short have changed it?" And a scene that holds a person still holds what was true of them a moment ago: look at them, standing, from the side.
 - **A guard that catches an error hides it.** Keep it in `api.err`, and have the test ask `.err === null` and `.on === true`. A module that had switched itself off once looked like a gain in speed.
 - **`try { … } catch` round something that is made in steps** also catches the signal "go on in the next picture". Let that one through: `if (e && e.stop) throw e`.
+- **What is drawn has to be what is walked on** (29 Dec 2026, the opening). Banks and steps were drawn with smooth earth over them and walked on as blocks, so she waded through what one saw. When you draw ground, a bank or a step, give the same shape to
+  `gy`/the feet, and put a wall in the collisions where the picture shows one.
+- **A function that draws must not ask the ground through a wrapper that follows the drawing.** The ground under a bank asked for the ground, which asked the bank. Keep the ground as it was before you wrapped it, and ask that one.
+- **`render:after` is also called for the mirror in the water,** with another picture bound and the screen still empty. A photograph of the screen taken then is black: the hand-over from film to play showed a black third of a second. Look whether a
+  framebuffer is bound first (`tests/no-black.cjs`).
+- **`Object.assign` reads a getter once.** What was "the lens now" became the lens at the moment of loading. Copy with `Object.defineProperties(to, Object.getOwnPropertyDescriptors(from))`, or hand over a function.
+- **A body turns after its heading slowly.** At a cut in a film it still faces the way of the shot before, for a second. Set the body's own turn at the cut as well.
+- **Cloth and hair begin stiff.** Draw a new scene for a few pictures before anybody sees it, or everybody's clothes drop into place in front of the player.
+- **A scene with music of its own asks `HearthSoundtrack.hush`,** or two songs play at once.
+- **A world asked for before the saves are open is put aside and may be forgotten** (`055c-save-store.js`). A phone opens them late, above all after a reload, and the new title stayed black for good. Before you start a world yourself wait for `EsmaruStore.ready`
+  (`isReady()` says whether), and try it with saves that open four seconds late (`tests/title-late-saves.cjs`). In our own Chrome they are always in time, so nothing shows.
+- **Try a touch scene on the glass and with a controller, one after the other.** A finger that walks her, and a scene that waits for a push of the stick, have to know of each other; so does a tap that comes before the word for it is on the screen.
 - **When you let something go,** search for everything else filed under its name. An old body took the outline with it that a skirt hung on.
 
 ## 7. Measuring wrongly

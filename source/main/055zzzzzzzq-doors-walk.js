@@ -90,9 +90,15 @@ HH.doorsWalk16 = (() => {
     U.out = el.querySelector('output'); U.who = el.querySelector('small'); U.say = el.querySelector('span'); U.late = el.querySelector('em'); U.knock = el.querySelector('button'); U.skip = el.querySelector('b'); U.slit = el.querySelector('.slit');
     U.black = document.createElement('div'); U.black.id = 'black16'; U.black.innerHTML = '<div><strong>Esmaru</strong><span>Those Who Come Home</span></div>'; U.title = U.black.firstChild; root.append(el, U.black);
     U.knock.onpointerdown = e => { e.stopPropagation(); e.preventDefault(); IN.tap = true; }; const up = () => { IN.hold = false; }; U.skip.onpointerdown = e => { e.stopPropagation(); e.preventDefault(); IN.hold = true; try { U.skip.setPointerCapture(e.pointerId); } catch (_) {} }; U.skip.onpointerup = U.skip.onpointercancel = U.skip.onlostpointercapture = up;
-    root.addEventListener('pointerdown', touchDoor);
+    root.addEventListener('pointerdown', touchDoor); root.addEventListener('pointerup', touchDoor);
   }
-  const touchDoor = () => { if (IN.wants) IN.tap = true; };   /* a tap on the door is a knock: the stick on the glass keeps its own touches */
+  /* a tap on the door is a knock: the stick on the glass keeps its own touches. While the word is there the finger counts as it comes down; before that (she is still coming up the last steps) and after it (a third knock) only
+     a short tap does, or the thumb that looks about would knock too. On a controller both have always counted */
+  const TAP = { id: null, t: 0, x: 0, y: 0 };
+  function touchDoor(e) {
+    if (e.type === 'pointerdown') { if (IN.wants) { IN.tap = true; TAP.id = null; } else { TAP.id = e.pointerId; TAP.t = performance.now(); TAP.x = e.clientX; TAP.y = e.clientY; } return; }
+    if (e.pointerId !== TAP.id) return; TAP.id = null; if (R.state === 'DOOR' && performance.now() - TAP.t < 300 && hypot(e.clientX - TAP.x, e.clientY - TAP.y) < 14) IN.tap = true;
+  }
   function show(q) { U.who.textContent = q.who; U.say.textContent = q.cap; U.late.textContent = q.late; U.late.className = ''; U.out.className = 'on'; }
   const pad = () => PAD.on || !navigator.maxTouchPoints, prompt = on => { IN.wants = !!on; if (U.knock.hidden === !!on) { U.knock.hidden = !on; U.el.className = on ? 'ask' : ''; if (on) U.knock.textContent = PAD.on ? 'X · Knock' : navigator.maxTouchPoints ? 'Knock' : 'X · Knock'; } };
 
@@ -103,11 +109,11 @@ HH.doorsWalk16 = (() => {
   function speech(dt) { if (!cur) return; curT += dt; if (cur.late && curT >= cur.at && !U.late.className) { U.late.className = 'on'; R.late.push([cur.n, +curT.toFixed(3)]); } const o = curT >= cur.len; if (shown && (o || curT > cur.end + .3)) { shown = false; U.out.className = ''; } if (o) cur = null; }
 
   /* ============================ the player's hands ============================ */
-  const IN = { x: 0, y: 0, push: 0, off: 0, knock: false, was: false, tap: false, wants: false, hold: false, y4: 0, seenSkip: 0 };
+  const IN = { x: 0, y: 0, push: 0, off: 0, knock: false, was: false, tap: false, wants: false, hold: false, touch: false, y4: 0, seenSkip: 0 };
   const dz = v => abs(v || 0) < .18 ? 0 : v, down = (h, ...k) => k.some(q => h.has(q));
   function input(dt, b, held, ax) {
-    IN.x = cl(dz(ax && ax[0]) + (down(held, 'KeyD') ? 1 : 0) - (down(held, 'KeyA') ? 1 : 0), -1, 1); IN.y = cl(-dz(ax && ax[1]) + (down(held, 'KeyW', 'ArrowUp') || b[12] ? 1 : 0) - (down(held, 'KeyS', 'ArrowDown') ? 1 : 0), -1, 1); IN.push = min(1, hypot(IN.x, IN.y));
-    const x = !!b[2] || down(held, 'KeyX', 'Enter'); IN.knock = x && !IN.was || IN.tap; IN.was = x; IN.tap = false; IN.off = IN.push > .5 && IN.y < .6 ? IN.off + dt : 0;
+    IN.x = cl(dz(ax && ax[0]) + (down(held, 'KeyD') ? 1 : 0) - (down(held, 'KeyA') ? 1 : 0), -1, 1); IN.y = cl(-dz(ax && ax[1]) + (down(held, 'KeyW', 'ArrowUp') || b[12] ? 1 : 0) - (down(held, 'KeyS', 'ArrowDown') ? 1 : 0), -1, 1); if (trail && trail.finger16) IN.y = 1; IN.push = min(1, hypot(IN.x, IN.y));
+    IN.touch = !PAD.on && navigator.maxTouchPoints > 0; const x = !!b[2] || down(held, 'KeyX', 'Enter'); IN.knock = x && !IN.was || IN.tap; IN.was = x; IN.tap = false; IN.off = IN.push > .5 && IN.y < .6 ? IN.off + dt : 0;
     /* hold Y: straight to the title and supper, as the film was skipped */
     const y = !!b[3] || down(held, 'KeyE') || IN.hold; IN.y4 = y ? IN.y4 + dt : 0; IN.seenSkip += dt; const on = y || IN.seenSkip > 5 && (IN.seenSkip < 12 || IN.touch);   /* not at the seam: a sign that comes up there says where the film ended */
     U.skip.className = y && IN.y4 > .15 ? 'go' : on ? 'on' : ''; if (!U.skip.textContent) U.skip.textContent = IN.touch ? 'Hold · Skip to supper' : 'Hold Y · Skip to supper'; const p = min(100, IN.y4 / SKIP * 100) | 0; if (p !== IN.p) { IN.p = p; U.skip.style.setProperty('--p', p + '%'); }
@@ -349,7 +355,7 @@ HH.doorsWalk16 = (() => {
     } catch (e) { R.err = String(e && e.stack || e).slice(0, 500); mem.done = true; R.over = true; black.want = 1; black.a = 1; U.black.style.opacity = 1; }
     if (R.over) { close(); return true; }
   }
-  function close() { R.live = false; prompt(false); hush(.1); for (const v of VOX) if (v.q) stop(v, .3); airOff(); view(''); if (trail) trail.lens16 = undefined; U.root.removeEventListener('pointerdown', touchDoor); U.el.remove(); HAND.k = HAND.to = 0; }
+  function close() { R.live = false; prompt(false); hush(.1); for (const v of VOX) if (v.q) stop(v, .3); airOff(); view(''); if (trail) trail.lens16 = undefined; U.root.removeEventListener('pointerdown', touchDoor); U.root.removeEventListener('pointerup', touchDoor); U.el.remove(); HAND.k = HAND.to = 0; }
   /* o: where the film left her ({x, y, z, yaw}), or null: a save made on the walk begins where the player's part does */
   R.start = (isl, root, st, from, after, next) => {
     const Q = HH.herShore16.path; island = isl; story = st; done = after; NEXT.go = next || null; NEXT.done = false; NEXT.el = document.createElement('div'); NEXT.n = 0; mem = st.doors16 = st.doors16 && typeof st.doors16 === 'object' ? st.doors16 : {}; const n = Q.length / 2, idx = (x, z) => { let b = 1e9, k = 0; for (let i = 0; i < n; i++) { const d = (Q[i * 2] - x) ** 2 + (Q[i * 2 + 1] - z) ** 2; if (d < b) { b = d; k = i; } } return k; };
