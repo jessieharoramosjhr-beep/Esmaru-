@@ -374,7 +374,7 @@
 | [source/main/055zzzzzzzj-weak-spots.js.wip](../../../source/main/055zzzzzzzj-weak-spots.js.wip) | 13856 |
 | [source/main/055zzzzzzzk-aimed-blows.js.wip](../../../source/main/055zzzzzzzk-aimed-blows.js.wip) | 7211 |
 | [source/main/055zzzzzzzk-bodies-in-steps.js](../../../source/main/055zzzzzzzk-bodies-in-steps.js) | 18014 |
-| [source/main/055zzzzzzzk-her-footing.js](../../../source/main/055zzzzzzzk-her-footing.js) | 26687 |
+| [source/main/055zzzzzzzk-her-footing.js](../../../source/main/055zzzzzzzk-her-footing.js) | 27343 |
 | [source/main/055zzzzzzzl-scent.js.wip](../../../source/main/055zzzzzzzl-scent.js.wip) | 10903 |
 | [source/main/055zzzzzzzm-held-plants.js](../../../source/main/055zzzzzzzm-held-plants.js) | 9430 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1223 |
