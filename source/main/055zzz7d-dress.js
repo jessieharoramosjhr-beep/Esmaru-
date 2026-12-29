@@ -138,7 +138,7 @@ const GARB16 = (() => {
     /* where things sit on this body */
     let yB = M.yA - .03 * K, best = 0; for (let y = O[4] + .1 * K; y < M.yA - .008 * K; y += dy) { const r = Math.max(chR(C, y, NA / 2 - 6), chR(C, y, NA / 2 + 6)); if (r > best) { best = r; yB = y; } }
     { const X = M.tips = [0, 0, 9, 0, 0, 9]; for (let i = 0; i < B.n; i++) { const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2], q = x < 0 ? 0 : 3; if (!B.part[i] && y > yB - .05 * K && y < yB + .05 * K && Math.abs(x) > .035 * K && z < X[q + 2]) { X[q] = x; X[q + 1] = y; X[q + 2] = z; } } }   /* the two foremost places of the chest: hide goes over them in one round line */
-    M.yB = yB; M.yW = O[1] + .062 * K; let hw = 0; for (let j = 0; j < NA; j++) hw = Math.max(hw, Math.abs(C.r[(NS - 1) * NA + j] * SI[j])); M.hw = hw; M.shX = ox;
+    M.yB = yB; M.yW = O[1] + .062 * K; let hw = 0; for (let j = 0; j < NA; j++) hw = Math.max(hw, Math.abs(C.r[(NS - 1) * NA + j] * SI[j])); M.hw = hw; M.shX = ox; M.full = cl((M.zc - Math.min(M.tips[2], M.tips[5])) / K / .045 - 3, 0, 1);      /* 0 to 1: full breasts, that stand up past the armpit and out past the ribs: the cloth in front has to reach further round, and the armhole is not cut out of them */
     M.xn = M.nw + .010 * K; M.yS = M.yA + fanR(M, M.xn, NK / 2); M.yE = M.yA + fanR(M, M.shX * .8, NK / 2); return M;   /* beside the neck, and the top of the shoulder there and at its end */
   }
   /* a forearm (0 left, 1 right) or a shin (2, 3) */
@@ -294,17 +294,19 @@ const GARB16 = (() => {
   /* q: y0 where it starts, zone(x, y, z) metres inside the part that is wanted, sash: gathered under one, blouse: how far it falls over it, ease, fold(x, y, z, along, down) */
   const NF = 29, NQ = 10, cA = new Float32Array(NF), cE = new Float32Array(NF), cU = new Float32Array(400), cH = new Float32Array(400), cN = new Int16Array(400), cM = new Int16Array(400);
   function* coat(M, q) {
-    const K = M.K, C = M.C, yA = M.yA, zc = M.zc, dg = .0125 * K, RT = Math.max(3, Math.round((yA - q.y0) / dg) + 1), R = RT * 2 + NK - 1, s = sheet(NF * R + NQ * 2 * RT + 900), Xa = .87 * M.hw, fan = (q.wide || 1.03) * M.shX / Xa, xOf = g => chR(C, yA, g) * Math.sin(g / NA * TAU);
+    const K = M.K, C = M.C, yA = M.yA, zc = M.zc, dg = .0125 * K, RT = Math.max(3, Math.round((yA - q.y0) / dg) + 1), R = RT * 2 + NK - 1, s = sheet(NF * R + NQ * 2 * RT + 900), Xa = (.87 + .10 * M.full) * M.hw, fan = (q.wide || 1.03) * M.shX / Xa, xOf = g => chR(C, yA, g) * Math.sin(g / NA * TAU);
     /* the columns: evenly across chest and back at the armpits, and between them down the sides */
     const gf = new Float32Array(NF), gb = new Float32Array(NF);
     for (let c = 0; c < NF; c++) { const x = Xa * (2 * c / (NF - 1) - 1); let st = x < 0 ? 1 : -1, g = NA / 2; for (let i = 0; i < NA; i++) { g = NA / 2 + st * i * .25; if (Math.abs(xOf(g)) >= Math.abs(x)) break; } gf[c] = g; st = -st; for (let i = 0; i < NA; i++) { g = st * i * .25; if (Math.abs(xOf(g)) >= Math.abs(x)) break; } gb[c] = g; }
     const yr = r => q.y0 + (yA - q.y0) * r / (RT - 1), alive = new Uint8Array(NF * R), id = (c, r) => r * NF + c, zone = q.zone, mg = -.022 * K, v = s.v;
     const put = (i, g, y, r) => { const o = i * ST, a = g / NA * TAU; s.v[o] = Math.sin(a) * r; s.v[o + 1] = y; s.v[o + 2] = zc + Math.cos(a) * r; };
-    s.n = NF * R;
+    s.n = NF * R; const pd = new Float32Array(NF), py = new Float32Array(NF);
     for (let r = 0; r < R; r++) { for (let c = 0; c < NF; c++) {
       const i = id(c, r), o = i * ST;
       if (r < RT || r >= RT + NK - 1) { const g = r < RT ? gf[c] : gb[c], y = yr(r < RT ? r : R - 1 - r); put(i, g, y, chR(C, y, g)); chW(C, y, g, v, o + WT); alive[i] = 1; }
-      else { const k = r - RT + 1, a = Math.PI * k / NK, sa = Math.sin(a), x = Xa * (2 * c / (NF - 1) - 1) * (1 + (fan - 1) * Math.pow(sa, 1.4)), ra = fanR(M, x, k); v[o] = x; v[o + 1] = yA + sa * ra; v[o + 2] = zc - Math.cos(a) * ra; fanW(M, x, k, v, o + WT); alive[i] = ra > 0 ? 1 : 0; }
+      else { const k = r - RT + 1, a = Math.PI * k / NK, sa = Math.sin(a), x = Xa * (2 * c / (NF - 1) - 1) * (1 + (fan - 1) * Math.pow(sa, 1.4)), ra = fanR(M, x, k); v[o] = x; v[o + 1] = yA + sa * ra; v[o + 2] = zc - Math.cos(a) * ra; fanW(M, x, k, v, o + WT); alive[i] = ra > 0 ? 1 : 0;
+        /* behind a full breast the skin falls below the armpit again and these half planes find nothing: the cloth goes on from the breast to the arm in one line, as cloth does */
+        if (ra > 0) { if (k < NK / 2) { pd[c] = zc - v[o + 2]; py[c] = v[o + 1] - yA; } } else if (M.full > 0 && k < NK / 2 && pd[c] > .06 * K) { const h = .006 * K, sl = (py[c] - h) / pd[c], u = sa - sl * Math.cos(a), rb = u > 1e-3 ? Math.min(h / u, pd[c]) : pd[c]; v[o + 1] = yA + sa * rb; v[o + 2] = zc - Math.cos(a) * rb; const from = id(c, r - 1) * ST; for (let b = WT; b < ST; b++) v[o + b] = v[from + b]; alive[i] = 1; } }
       if (alive[i]) { const x = v[o], y = v[o + 1], z = v[o + 2], f = zone(x, y, z, 9), e = .003; if (f < mg && f / Math.max(.5, Math.hypot(zone(x + e, y, z, 9) - f, zone(x, y + e, z, 9) - f) / e) < mg) alive[i] = 0; }
     } if (late()) yield; }
     /* straight from touch to touch, across (above the armpits; below them the trunk's own cuts already are) */
@@ -319,7 +321,7 @@ const GARB16 = (() => {
       for (let r0 = rl; r0 < R - rl;) { if (!alive[id(c, r0)]) { r0++; continue; } let r1 = r0; while (r1 + 1 < R - rl && alive[id(c, r1 + 1)]) r1++; let m = 0;
         for (let r = r0; r <= r1; r++) { const o = id(c, r) * ST; cU[r] = -(v[o + 2] - zc); cH[r] = v[o + 1] - yA; while (m > 1) { const p = cM[m - 2], n = cM[m - 1]; if ((cU[n] - cU[p]) * (cH[r] - cH[n]) - (cH[n] - cH[p]) * (cU[r] - cU[n]) <= 0) m--; else break; } cM[m++] = r; }
         for (let p = 0; p + 1 < m; p++) { const A = cM[p], B = cM[p + 1], oa = id(c, A) * ST, ob = id(c, B) * ST; for (let r = A + 1; r < B; r++) { const o = id(c, r) * ST; let f;
-          if (r < RT || r >= RT + NK - 1) { f = Math.abs(cH[B] - cH[A]) < 1e-6 ? 0 : cl((cH[r] - cH[A]) / (cH[B] - cH[A]), 0, 1); const e = mix(cU[A], cU[B], f), front = r < RT, k = front ? cf : cb, rad = Math.max(front ? e / k : -e / k, 0), a = (front ? gf[c] : gb[c]) / NA * TAU, was = Math.hypot(v[o], v[o + 2] - zc); if (rad > was) { v[o] = Math.sin(a) * rad; v[o + 2] = zc + Math.cos(a) * rad; } }
+          if (r < RT || r >= RT + NK - 1) { f = Math.abs(cH[B] - cH[A]) < 1e-6 ? 0 : cl((cH[r] - cH[A]) / (cH[B] - cH[A]), 0, 1); const e = mix(cU[A], cU[B], f), front = r < RT, k = front ? cf : cb, was = Math.hypot(v[o], v[o + 2] - zc), rad = k > .2   /* a column at the very side of the ribs looks sideways: what it lacks in depth, divided by almost nothing, was a metre (seen on bodies made in the creator) */ ? Math.min(Math.max(front ? e / k : -e / k, 0), was + .05 * K) : 0, a = (front ? gf[c] : gb[c]) / NA * TAU; if (rad > was) { v[o] = Math.sin(a) * rad; v[o + 2] = zc + Math.cos(a) * rad; } }
           else { const a = Math.PI * (r - RT + 1) / NK, sa = Math.sin(a), ca = Math.cos(a), c1 = ca * cH[A] - sa * cU[A], c2 = ca * cH[B] - sa * cU[B]; f = cl(c1 / ((c1 - c2) || 1e-9), 0, 1); v[o + 1] = yA + mix(cH[A], cH[B], f); v[o + 2] = zc - mix(cU[A], cU[B], f); }
           for (let b = WT; b < ST; b++) v[o + b] = mix(v[oa + b], v[ob + b], f); } }
         r0 = r1 + 1; } if (late()) yield; }
@@ -431,9 +433,9 @@ const GARB16 = (() => {
 
   /* ================= 5. the cutter's lines on this body, seen from the front (metres, inside > 0) ================= */
   function cutter(M, fem) {
-    const K = M.K, Xa = .87 * M.hw, xm = .90 * Xa, xo = 1.25 * M.hw, yb = M.yA - (fem ? .026 : .038) * K, H = M.yE - yb, yS = M.yS + .004 * K, xn = M.xn;
+    const K = M.K, Xa = .87 * M.hw, xm = .90 * Xa, xo = 1.25 * M.hw, yb = M.yA - (fem ? .026 : .038) * K, H = M.yE - yb, yS = M.yS + .004 * K, xn = M.xn, full = M.full;
     /* an armhole: w wide at the shoulder, scooped in at chest height, round under the arm */
-    const hole = (w, up = 0) => (x, y) => { const b0 = yb + up * K, xi = xm * (1 + up * 1.8); if (y < b0 - .03 * K) return 1; const t = cl((y - b0) / (H - up * K), 0, 1.2); return (t > .35 ? xi + (w - xi) * sst(.35, 1, t) : xi + (xo - xi) * (1 - Math.sqrt(Math.max(0, 1 - Math.pow((.35 - t) / .35, 2))))) - Math.abs(x); };
+    const hole = (w, up = 0) => (x, y, z) => { const b0 = yb + up * K, xi = xm * (1 + up * 1.8); if (y < b0 - .03 * K) return 1; const t = cl((y - b0) / (H - up * K), 0, 1.2); return (t > .35 ? xi + (w - xi) * sst(.35, 1, t) : xi + (xo - xi) * (1 - Math.sqrt(Math.max(0, 1 - Math.pow((.35 - t) / .35, 2))))) - Math.abs(x) + (z === undefined ? 0 : (1.6 + 5 * full) * Math.max(0, M.zc - z - (.058 - .012 * full) * K)); };      /* the last: what stands well in front of the arm is the breast and not the armhole, however full */
     /* a neckline: how low in front and behind, 1 a V, more a round */
     const scoop = (yf, pf, yk, pk) => (x, y, z) => { const f = z < M.zc, a = Math.abs(x) / xn, l = f ? yf : yk; return l + (yS - l) * Math.pow(a, f ? pf : pk) - y; };
     /* over one shoulder (sg: +1 the right, -1 the left), under the other arm */
@@ -488,7 +490,7 @@ const GARB16 = (() => {
     } else if (w.cut === 'shift') {
       const neck = c.scoop(M.yA + (w.deep ? .034 : .070) * K, w.deep ? 1.25 : 2.1, c.yS - .030 * K, 2.6), l = c.min(neck, hole, tuck); zone = l; B0.fold = hang(.0062 * K, sd); tape(put({ line: l }), neck, hole, tuck);
     } else if (w.cut === 'strip') {
-      const sg = w.sg, a = c.edge(sg * c.xn, c.yS, -sg * c.Xa * .98, M.yW + .035 * K, sg * c.xe, M.yA), b = c.edge(sg * c.xe, c.yE, sg * c.Xa * .30, M.yW + .035 * K, 0, M.yA), k = c.edge(sg * c.xe, c.yE, sg * c.Xa * 1.02, M.yW + .10 * K, 0, M.yA), l = (x, y, z) => Math.min(a(x, y), z < M.zc ? b(x, y) : k(x, y), hole(x, y)); zone = l; B0.fold = pull(-sg * .60, .80, .0062 * K, sd, M); tape(put({ line: l, uneven: 1.3 }), a, hole, (x, y, z) => z < M.zc ? b(x, y) : k(x, y));
+      const sg = w.sg, a = c.edge(sg * c.xn, c.yS, -sg * c.Xa * .98, M.yW + .035 * K, sg * c.xe, M.yA), b = c.edge(sg * c.xe, c.yE, sg * c.Xa * .30, M.yW + .035 * K, 0, M.yA), k = c.edge(sg * c.xe, c.yE, sg * c.Xa * 1.02, M.yW + .10 * K, 0, M.yA), l = (x, y, z) => Math.min(a(x, y), z < M.zc ? b(x, y) : k(x, y), hole(x, y, z)); zone = l; B0.fold = pull(-sg * .60, .80, .0062 * K, sd, M); tape(put({ line: l, uneven: 1.3 }), a, hole, (x, y, z) => z < M.zc ? b(x, y) : k(x, y));
     } else if (w.cut === 'kid') {
       const neck = c.scoop(c.yS - .078 * K, 2.2, c.yS - .026 * K, 2.6), hole2 = c.hole(c.xk, .048) /* a child's armhole is small: the side of the chest stays under the hide */, hem = (x, y) => y - (M.O[25] - .020 * K), l = c.min(neck, hole2, hem); zone = l; Object.assign(B0, { skin: c.min(neck, hole2), y0: M.O[25] - .045 * K, sash: true, kid: true, blouse: .004, wide: 1.12, fold: hang(.0075 * K, sd) }); tape(put({ line: l }), neck, hole2, hem);
     } else return;
@@ -718,7 +720,7 @@ const GARB16 = (() => {
   const caught = new Map(), skins = api.sets; let job = null, frame = 0, clock = 0, mine = null, kids = null, taken = null;
   api.usable = () => api.on && S.garb16 !== false && S.dress16 !== false && S.cloth16 !== false && S.cloth117 !== false && CM.on !== false && !!CM.glsl && !(prog && !prog.p);
   /* whose clothes these are: the Keilan, in the hide and rush of 032. The mixed and mainland dress is not cut here */
-  const lookAt = new WeakMap(); function lookOf(dn, age) { const k = (dn._v || 0) * 1000 + (age ?? 30); let c = lookAt.get(dn); if (c && c.k === k && c.f > frame - 200) return c.l; let l = isw117LookOf(dn, age); if (l && (l.main || l.mix || !l.L || l.L.forest || l.L.meis || l.L.main || l.L.mix || dn.cann)) l = null; lookAt.set(dn, { k, f: frame, l }); return l; }
+  const lookAt = new WeakMap(); function lookOf(dn, age) { const k = (dn._v || 0) * 1000 + (age ?? 30); let c = lookAt.get(dn); if (c && c.k === k && c.f > frame - 200) return c.l; let l = isw117LookOf(dn, age); if (l && (l.main || l.mix || !l.L || l.L.forest || l.L.meis || l.L.main || l.L.mix || dn.cann)) l = null; lookAt.set(dn, { k, f: frame, l }); return l; } api.lookOf = lookOf;
   const keyOf = (dn, age) => dn.uid + ':' + (dn._v || 0) + ':' + ageBucket(age) + ':' + Math.round(dn.fat * 20) + ':' + Math.round(dn.fit * 20);
   /* a body without a model of its own: taken from the build of the old one, as it is drawn. Only pointers to its places and a few bytes a point are kept */
   function take(r, dn, age) {
@@ -758,6 +760,7 @@ const GARB16 = (() => {
   api.early = (dn, age, model) => { if (!api.usable() || !dn || skins.size > room() - 3) return false; const look = lookOf(dn, age); if (!look) return false; const key = model ? (PEOPLE16.sewn(model) ? 'sewn:' : 'model:') + model : keyOf(dn, age), e = skins.get(key);
     if (e) { if (e.used < performance.now()) e.used = performance.now() + EARLY; return true; } skins.set(key, { key, dn, look, model: model || null, state: 0, used: performance.now() + EARLY, d: 99, vb: null, ib: null, lod: null, body: null, O: null }); return true; };
   function start(e) {
+    if (e.model && String(e.model).startsWith('made:')) { e.body = typeof MADEDRAW16 !== 'undefined' ? MADEDRAW16.bodyOf(e.model) : null; if (!e.body) { skins.delete(e.key); return; } e.spot = e.body.spot; e.state = 2; return; }   /* made in the creator (055zzz7g) */
     if (e.model) { e.state = 3; const J = PEOPLE16.sets.get(e.model)?.J; if (!J) { e.state = 0; if (e.used > clock) e.d++; return; } fetch('characters/people/' + e.model + '.bin').then(r => { if (!r.ok) throw Error('bin ' + r.status); return r.arrayBuffer(); }).then(ab => { e.body = modelBody(J, ab); e.spot = e.body.spot; e.state = 2; }).catch(x => { e.state = -1; api.err = String(x && x.message || x); }); return; }
     const c = caught.get(e.key); if (!c) { if (e.used > clock) e.d++; else skins.delete(e.key); return; } c.t = clock;   /* their body or their model isn't there yet: the next one's turn */ e.body = bodyOf(c); e.state = 2;
   }
@@ -779,9 +782,10 @@ const GARB16 = (() => {
     const FIT = new Set(['isl-top', 'isl-trim', 'isl-sash', 'isl-sandal']);
     HH.on('mbGarments:filter', function (G) { if (api.usable() && Array.isArray(G)) for (const q of G) if (q && FIT.has(q.k)) q.over16 = 1; return G; }, { id: 'mbGarments@garb16', owner: 'claudeB', order: 900000, stage: 'mbGarments#islandwear117' });
     /* the linen painted on the supplied bodies is not Keilan (they had none): while they wear their own clothes it takes the colour of the skin
-       beside it, read from their own picture at one place below the throat (uUnd16: where, and on or off) */
-    if (LS.skin) { const skin0 = LS.skin; LS.skin = function () { if (LS.skin.p) return LS.skin.p; const mk = mkProg; mkProg = function (v, f) { const q = ' c=mix(c,vec3(.135,.044,.064)'; return mk.call(this, v, f.split(q).length === 2 ? f.replace(q, ' if(uKind>.5&&uKind<1.5&&uUnd16.z>.5){vec3 sk=texture2D(uMap,uUnd16.xy,4.).rgb;float kb=c.b/max(c.r,.02)-sk.b/max(sk.r,.02),li=max(smoothstep(.035,.10,kb),smoothstep(.62,.72,sk.b/max(sk.r,.02))*smoothstep(.06,.15,-kb));if(li>0.){c=mix(c,sk*(.90+.10*clamp(c.g*1.3,0.,1.)),li);cl*=1.-li;n=normalize(mix(n,ng,li));}}' + q).replace('uniform vec4 uGrain;', 'uniform vec4 uGrain,uUnd16;') : f); }; try { return LS.skin.p = skin0.apply(this, arguments); } finally { mkProg = mk; } }; }
-    const under = e => { const pr = LS.skin && LS.skin.p, u = pr && pr.u.uUnd16; if (!u) return; gl.useProgram(pr.p); if (e && e.spot) gl.uniform4f(u, e.spot[0], e.spot[1], 1, .56); else gl.uniform4f(u, 0, 0, 0, 0); };
+       beside it, read from their own picture at one place below the throat (uUnd16: where, and on or off; 2: somebody made in the creator, whose skin is even enough to look closer: the dark hem of the linen and its pale fringe had stayed
+       as a thin outline across the back and on the inside of the arms, 29 Dec 2026) */
+    if (LS.skin) { const skin0 = LS.skin; LS.skin = function () { if (LS.skin.p) return LS.skin.p; const mk = mkProg; mkProg = function (v, f) { const q = ' c=mix(c,vec3(.135,.044,.064)'; return mk.call(this, v, f.split(q).length === 2 ? f.replace(q, ' if(uKind>.5&&uKind<1.5&&uUnd16.z>.5){vec3 sk=texture2D(uMap,uUnd16.xy,4.).rgb;float kb=c.b/max(c.r,.02)-sk.b/max(sk.r,.02),md=step(1.5,uUnd16.z),li=max(smoothstep(mix(.035,.010,md),mix(.10,.045,md),kb),smoothstep(.62,.72,sk.b/max(sk.r,.02))*smoothstep(.06,.15,-kb));if(li>0.){c=mix(c,sk*mix(.90+.10*clamp(c.g*1.3,0.,1.),1.,md),li);cl*=1.-li;n=normalize(mix(n,ng,li));}}' + q).replace('uniform vec4 uGrain;', 'uniform vec4 uGrain,uUnd16;') : f); }; try { return LS.skin.p = skin0.apply(this, arguments); } finally { mkProg = mk; } }; }
+    const under = e => { const pr = LS.skin && LS.skin.p, u = pr && pr.u.uUnd16; if (!u) return; gl.useProgram(pr.p); if (e && e.spot) gl.uniform4f(u, e.spot[0], e.spot[1], String(e.model).startsWith('made:') ? 2 : 1, .56); else gl.uniform4f(u, 0, 0, 0, 0); };
     /* and on the bodies without a model: skin above the waist, hide round the hips */
     function unlinen(r, dn, l) {
       const v = r.v, sk = skinCol(dn), q = sk[2] / sk[0] * 1.06 + .012, h = isw117Col(l.skirt && l.skirt.c0, 'dark'), O = rig97Origins(r.D); if (!HMB.built || !HMB.mats) return;
@@ -798,7 +802,7 @@ const GARB16 = (() => {
     let bits = null; if (typeof isw117Details === 'function') { const d0 = isw117Details; isw117Details = function (M, D, dn, age, look) { const a = M.v.length / 10, r = d0.apply(this, arguments); if (look && !look.main && !look.mix && look.L && !look.L.forest && !look.L.meis) bits = [dn.uid, a, M.v.length / 10]; return r; }; }
     HH.on('buildHuman:before', function () { bits = null; }, { id: 'buildHuman@garb16-before', owner: 'claudeB', order: -900001 });
     HH.on('buildHuman:filter', function (r, dn, age) { try { if (dn && api.usable() && r && r.stride === 16 && lookOf(dn, age)) { if (bits && bits[0] === dn.uid) for (let i = bits[1]; i < bits[2]; i++) r.v[i * 16 + 12] = Math.floor(r.v[i * 16 + 12]) + .25; const k = lookOf(dn, age); unlinen(r, dn, k.L); if (k.age < 18) lining(r, dn, k.L);
-      const f = PEOPLEHAIR16.fileOf(dn); if (!(f && PEOPLE16.own.has(f))) take(r, dn, age); } } catch (x) { api.err = 'body ' + String(x && x.stack || x).slice(0, 300); } bits = null; return r; }, { id: 'buildHuman@garb16', owner: 'claudeB', order: 900001 });
+      const f = PEOPLEHAIR16.fileOf(dn, age); if (!(f && PEOPLE16.own.has(f))) take(r, dn, age); } } catch (x) { api.err = 'body ' + String(x && x.stack || x).slice(0, 300); } bits = null; return r; }, { id: 'buildHuman@garb16', owner: 'claudeB', order: 900001 });
     /* anyone under eighteen is covered from shoulder to knee, near and far (Jessie) */
     if (typeof isw117Generic === 'function') { const g0 = isw117Generic; isw117Generic = function (dn, role, fem, kid, age) { const L = g0.apply(this, arguments); if (kid || age < 18) { L.top = 'shift'; L.sleeves = 1; if (L.skirt) L.skirt.len = L.skirt.len === 'calf' ? 'calf' : 'knee'; } return L; }; }
     /* under a sewn dress the old skirt goes. It is taken out as the state is asked for, not before: whoever takes a new pose gets a new state in the middle of a drawing
@@ -817,7 +821,7 @@ const GARB16 = (() => {
          rags, but not the ones the story knows by name: Aulinai has her own dress, Lisuna's cord and Lisuna's braid */
       const m = taken, no = opts && (opts.eyes16 || opts.armsOnly63 || opts.legsOnly1411 || opts.corpse63 && PEOPLE16.gone(dn)), sewn = !no && !!dn && !!m && !!PEOPLE16.sewn(m.name); if (sewn) { hide = 2; kids = dn; }
       try { if (dn && !no && api.usable() && !(opts && opts.pale && !sewn && !dn.storyWear16)) { const look = lookOf(dn, age); if (look) {
-        const d = Math.hypot(x - camEx, z - camEz), f = m ? m.name : null, own_ = !m && (() => { const q = PEOPLEHAIR16.fileOf(dn); return !!q && PEOPLE16.own.has(q); })(), e = own_ ? null : ask(m ? (sewn ? 'sewn:' : 'model:') + f : keyOf(dn, age), dn, look, f, d);
+        const d = Math.hypot(x - camEx, z - camEz), f = m ? m.name : null, own_ = !m && (() => { const q = PEOPLEHAIR16.fileOf(dn, age); return !!q && PEOPLE16.own.has(q); })(), e = own_ ? null : (q => !m || !m.pb ? q : q && q.state === 1 ? m.garb = q : m.garb && m.garb.vb ? m.garb : q)(ask(m ? (sewn ? 'sewn:' : 'model:') + f + (m.cut || '') : keyOf(dn, age), dn, look, f, d));
         if (e && e.state === 1 && d < reach() * 1.15) { mine = e; own.set(dn, e); hide = m ? 2 : 1; if (m) under(e); if (look.age < 18) kids = dn; } } } } catch (q) { mine = null; hide = 0; api.err = 'before ' + String(q && q.stack || q).slice(0, 300); }
       gl.useProgram(HU.prog.p); gl.uniform1f(u.uGarb16, hide); HU.now16 = dn; HU.over16 = hide > 1 ? dn : null;   /* nothing of the old body shows: 055zzzzzzx need not send it */
     }, { id: 'drawHumanMesh@garb16', owner: 'claudeB', order: 900001 });

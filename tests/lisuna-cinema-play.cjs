@@ -344,7 +344,8 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal(back.ralena,resist?'fought':'yielded');
       assert.ok(back.memory.stride>15&&back.memory.runDist>8&&back.memory.beats>12&&back.memory.efforts>=1,'run '+back.memory.runDist+' stride '+back.memory.stride);
       // As she whispers, her hand goes to her stomach; watching her is kept for Lisuna's thought the next afternoon.
-      await page.waitForFunction(()=>{const t=__fix111.ev('HH.birthday16.trace()');return t.whisperAt>=0&&t.time-t.whisperAt>1.1},null,{timeout:30000,polling:'raf'});
+      await page.waitForFunction(()=>{const t=__fix111.ev('HH.birthday16.trace()');return t.whisperAt>=0&&(t.belly||t.time-t.whisperAt>1.6)},null,{timeout:30000,polling:'raf'});
+      // Not before she has watched her for .8 s: the supper runs on the clock, and the picture below takes seconds of it on a slow machine. Taken at 1.1 s it cost her the rest of the whisper (28 Dec).
       await page.evaluate(()=>window.__holdTable=true);
       await paint();   // this harness renders only on request: draw the held moment before reading the cast
       const belly=await J('({t:HH.birthday16.trace().time,w:HH.birthday16.trace().whisperAt,cast:C117.cast.filter(a=>a.who==="Mira Vale").map(a=>[a.pose,a.k])})');
@@ -1341,9 +1342,13 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       await ev('HH.birthday16.advanceTo(239)');
       console.log('advancing',await J('HH.birthday16.trace()'));
       await page.waitForSelector('#lisunaNight nav button',{timeout:40000});
+      const nowOn=()=>page.evaluate(()=>({on:document.querySelector('#lisunaNight [aria-current=true]')?.textContent||'',all:[...document.querySelectorAll('#lisunaNight nav button')].map(b=>b.textContent),said:document.querySelector('#lisunaNight p')?.textContent||''}));
       for(const re of [/Wrap half/,/Pass the bowl/,/Keep the lamp/]){
-        assert.match(await page.locator('#lisunaNight [aria-current=true]').textContent(),re);
-        await press(pad.A);
+        try{await page.waitForFunction(re=>new RegExp(re).test(document.querySelector('#lisunaNight [aria-current=true]')?.textContent),re.source,{timeout:30000})}   // a page turns in its own time
+        catch(e){console.log('waiting for',re.source,'and seeing',await nowOn());await shot('supper-end-stuck');throw e}
+        // The first A may only bring the answers up sooner (055zzzzzzl); a player presses again.
+        let n=0;do{await press(pad.A);n++;await page.waitForTimeout(900)}while(n<6&&re.test((await nowOn()).on));
+        console.log('PASS',re.source,'chosen,',n,n>1?'presses':'press');
       }
       const tr=()=>J('HH.islandNight.trace()');
       const at=async(t,name)=>{
@@ -1413,9 +1418,12 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         await page.waitForTimeout(1500);await shot('lead-meet');
         // Jessie, 25 Dec 2026: "I like the you cut it line add it to the script". The only words Aulinai gets out.
         const says=()=>page.locator('#lisunaNight p').textContent();
-        await page.waitForFunction(()=>/rope round her other arm/.test(document.querySelector('#lisunaNight p')?.textContent),null,{timeout:20000});
-        assert.deepEqual(await page.locator('#lisunaNight nav button').allTextContents(),['Hold still.']);await press(pad.A);
-        await page.waitForFunction(()=>/“You cut it\.”/.test(document.querySelector('#lisunaNight p')?.textContent),null,{timeout:20000});
+        // The page is acted, not printed (captions are only what somebody says), so it is read where the scene keeps it.
+        await page.waitForFunction(()=>/rope round her other arm/.test(__fix111.ev('HH.acted16&&HH.acted16.page||""')),null,{timeout:40000});
+        await page.waitForFunction(()=>[...document.querySelectorAll('#lisunaNight nav button')].map(b=>b.textContent).join()==='Hold still.',null,{timeout:40000});
+        // The answer counts once the scene has been played; a press just as it comes up is let go by.
+        for(let i=0;i<30&&await ev("/^Hold still|holding still|rope round her other arm/.test(HH.acted16.page||'')");i++){if(await page.isVisible('#lisunaNight nav')){await page.waitForTimeout(700);await press(pad.A)}await page.waitForTimeout(900)}
+        await page.waitForFunction(()=>/“You cut it\.”/.test(document.querySelector('#lisunaNight p')?.textContent),null,{timeout:40000});
         assert.equal(await page.locator('#lisunaNight small').textContent(),'Aulinai');console.log('she says',await says());
         assert.match(await page.locator('#lisunaNight nav button').first().textContent(),/Put the bread where she can reach it/);
         await page.waitForTimeout(1200);await shot('lead-you-cut-it');
@@ -1527,24 +1535,27 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal(V.error,'');assert.ok(V.buffers<=12,'at most 12 decoded: '+V.buffers);
       console.log('PASS after the table: Ralena 09, Lisuna 15, Ralena 10, Lisuna 17; Keilan words; decoded',V.buffers,'played',V.played);
     }else if(PART==='skip'){
-      // Jessie, 20 Dec: hold Y ten seconds to skip the supper to the memory, and again to skip the memory.
+      // Jessie, 20 Dec: hold Y to skip the supper to the memory, and again to skip the memory; 28 Dec: four seconds, not ten.
       await page.waitForSelector('#table16');await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().time')>0,null,{timeout:90000}); /* the first drawn frame: a slow machine takes its time */
       const meal=()=>J('HH.birthday16.trace()'),hint=()=>page.locator('#table16 b').innerText();
       const hold=async ms=>{await page.evaluate(()=>__padDown(3,true));await page.waitForTimeout(ms);await page.evaluate(()=>__padDown(3,false));await page.waitForTimeout(400)};
       await page.waitForTimeout(1200);
       assert.match(await hint(),/^Hold Y · Skip supper/);
-      await hold(3000);
+      await hold(2000);
       let m=await meal();
-      assert.ok(!m.inside&&!m.asked&&!m.skipped,'a 3 s hold skips nothing');
+      assert.ok(!m.inside&&!m.asked&&!m.skipped,'a 2 s hold skips nothing');
       assert.match(await page.locator('#table16 > button').innerText(),/Listening to Ralena/);
       console.log('PASS a short hold talks to Ralena and skips nothing',m.time.toFixed(1));
+      /* the longest hold the game counted before it cut, in its own seconds */
+      await page.evaluate(()=>{window.held16=0;window.heldTimer16=setInterval(()=>{held16=Math.max(held16,__fix111.ev('HH.birthday16.trace().held'))},20)});
       await page.evaluate(()=>__padDown(3,true));
-      await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().held')>2,null,{timeout:20000});
+      await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().held')>1.2,null,{timeout:20000});
       await shot('skip-hold');
       await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().inside'),null,{timeout:20000});
       m=await meal();
-      assert.ok(m.inside&&m.asked&&m.skipped,'a 10 s hold cuts to the memory');
-      console.log('PASS a 10 s hold of Y skips the supper to Ralena’s memory',m.time);
+      assert.ok(m.inside&&m.asked&&m.skipped,'a 4 s hold cuts to the memory');
+      const longest=await page.evaluate(()=>{clearInterval(heldTimer16);return held16});assert.ok(longest>3&&longest<4,'it cuts at four seconds: '+longest);
+      console.log('PASS a 4 s hold of Y skips the supper to Ralena’s memory',m.time,'longest hold counted',longest.toFixed(2));
       await page.waitForTimeout(2500);
       assert.ok((await meal()).inside,'still holding from the supper does not also skip the memory');
       await page.evaluate(()=>__padDown(3,false));await page.waitForTimeout(500);

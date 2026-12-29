@@ -140,6 +140,7 @@ const BODYCOMP16 = (() => {
       add('measure/measure-thigh-circ-incr', R.map((_, r) => r === 8 ? -s2 * .7 : 0)); add('measure/measure-upperarm-circ-incr', R.map((_, r) => r === 2 ? -s2 * .7 : 0)); add('measure/measure-calf-circ-incr', R.map((_, r) => r === 9 ? -s2 * .6 : 0));
       if (lv.sex === 'f') add('breast/mincup-averagefirmness', R.map((_, r) => r === 3 ? s2 * .8 : 0)); }
     if (st > 0 && gs > .01) deflate(P, Mk, st * adult * gs);
+    if (api.parts) api.parts(dn, age, Rs, Mk);   /* single parts taken from other bodies, and their widths (BODYPARTS16, 055zzjc) */
     /* normals again */
     const N = Rs.N; N.fill(0); const [r0, rn] = MB.R.b0; for (let t = r0; t < r0 + rn; t += 3) { const a = MB.idx[t] * 3, b = MB.idx[t + 1] * 3, c = MB.idx[t + 2] * 3;
       const ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], vx = P[c] - P[a], vy = P[c + 1] - P[a + 1], vz = P[c + 2] - P[a + 2]; const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
@@ -171,7 +172,8 @@ const BODYCOMP16 = (() => {
     const otherChest = fem ? ((other.chest ?? .5) * .3 + (other.fit ?? .4) * .2 + .5 * .5) : (other.chest ?? .5);
     c.chest = mix(same.chest, otherChest, .72, .85, .5, .09);
     for (const k of ['fatMap', 'musMap']) { const A = personal(mo, k), B = personal(fo, k); c[k] = A.map((v, r) => +(1 + ((v * .55 + B[r] * .45) - 1) * .7 + (Math.random() - .5) * .12).toFixed(3)); }
-    c.parents1 = { m: mo.uid, f: fo.uid };
+    c.parents1 = { m: mo.uid, f: fo.uid }; delete c.bp; delete c.bw; delete c.al; delete c.bf;
+    if (typeof BODYPARTS16 !== 'undefined') BODYPARTS16.child(c, mo, fo, sex);      /* and whose shape each part has (055zzjc) */
     return c;
   }
   api.child = child;

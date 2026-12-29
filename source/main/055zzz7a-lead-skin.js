@@ -341,7 +341,7 @@ vec3 lwLit(vec3 l,vec3 ng,vec3 v,float oc,float hs){vec3 su=(2.*lsHem(ng.y)+lsC)
     gl.uniform3fv(u.uH, m.head); gl.uniform4fv(u.uE0, m.eyes[0]); gl.uniform4fv(u.uE1, m.eyes[1]); gl.uniform1f(u.uRad, .0062 / m.eyes[0][3]); gl.uniform3fv(u.uIrisA, m.iris[0]); gl.uniform3fv(u.uIrisB, m.iris[1]);
     const dark = 1 - cl(((L.amb ?? .4) + (L.sunF ?? 1) * (L.lvl ?? 1)) / 1.5, 0, 1); gl.uniform1f(u.uPup, .30 + .24 * dark); gl.uniform1f(u.uWell, a || 0); gl.uniform3fv(u.uWhite, m.white || WHITE);
     enableAttrs(at.aP, at.aE); gl.bindBuffer(gl.ARRAY_BUFFER, m.eyeV); gl.vertexAttribPointer(at.aP, 3, gl.FLOAT, false, 16, 0); gl.vertexAttribPointer(at.aE, 2, gl.UNSIGNED_BYTE, true, 16, 12);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.eyeI); gl.drawElements(gl.TRIANGLES, m.eyeN, gl.UNSIGNED_SHORT, 0); api.eyeDraws++;
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.eyeI); if (m.iris2) { const h = m.eyeN >> 1; gl.drawElements(gl.TRIANGLES, h, gl.UNSIGNED_SHORT, 0); gl.uniform3fv(u.uIrisA, m.iris2[0]); gl.uniform3fv(u.uIrisB, m.iris2[1]); gl.drawElements(gl.TRIANGLES, m.eyeN - h, gl.UNSIGNED_SHORT, h * 2); } else gl.drawElements(gl.TRIANGLES, m.eyeN, gl.UNSIGNED_SHORT, 0); api.eyeDraws++;      /* two eyes of two colours: the left first, then the right */
   };
   api.reach = () => ((typeof S !== 'undefined' && (S.quality ?? 1) === 0) || HU.res < .7 ? 1.2 : 2.6);
   api.drawFine = function (m, f, L, dist) {

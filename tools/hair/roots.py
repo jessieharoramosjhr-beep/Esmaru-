@@ -2,6 +2,7 @@
 and a half, a line of skin at the parting, and short strokes the way the hair is combed. Painted into a person's skin picture,
 so no skin shows between locks and the hairline has no edge.                                                  (numpy, scipy)"""
 from scipy.ndimage import binary_dilation, binary_fill_holes, label
+from scipy.spatial import cKDTree
 from drape import *
 
 
@@ -34,5 +35,9 @@ def roots(H, o, P, noise, part_width=.0011, edge=(-.0035, .0125), ears=True, par
     if even or thin: k = mix(k, S(edge[0], edge[1], inn), even) * (1 - thin * (1 - .30 * noise(P, .0090, 76) - .18 * noise(P, .0030, 77))) * (1 - dots * S(-.25, .75, noise(P, .0009, 78)))
     if not ears: at, off = np.pad(ear_of(H)[0], ((0, 0), (2, 2)), 'wrap'), [np.clip(th / np.pi * H.NT - .5, 0, H.NT - 1), (az / TAU + .5) * H.NA - .5 + 2]; k = k * (1 - S(.25, .75, map_coordinates(at, off, order=1, mode='nearest')))
     if 'bare' in o: c, r0, s, keep = o['bare']; k = k * (keep + (1 - keep) * S(r0 - s, r0 + s, np.degrees(np.arccos(np.clip(d @ np.asarray(c), -1, 1)))))      # a shaved crown (tonsure.py): its middle, how far out it goes and how soft its edge is in degrees, how much of the shade stays
+    if 'rows' in o:                                              # hair braided in rows (styles/braid-rows.py): bare skin at every parting, and from it the hair combed slantwise back to its braid
+        L = np.concatenate(o['rows']); Tg = np.concatenate([unit(np.gradient(x, axis=0)) for x in o['rows']]); far, j = cKDTree(L).query(P); nn = unit(P - H.C); out = P - L[j]; out = unit(out - Tg[j] * dot(out, Tg[j])); f = unit(Tg[j] * .72 + out * .70); u = dot(P, np.cross(nn, f))[:, 0]; w = dot(P, f)[:, 0]
+        hair = noise(np.stack([u, w * .05, u * .3], 1), .0009, 79) * .6 + noise(np.stack([u, w * .09, u * .3], 1), .0022, 80) * .5; k0 = S(edge[0], edge[1], inn); g = o['gap']; far = far + noise(P, .0050, 81) * g * .10 + hair * g * .16
+        return k0 * S(g * .36, g * .78, far) * (.80 + .20 * S(g, g * 3, far)) * (1 - .30 * np.clip(-hair, 0, 1)) * (P[:, 1] > H.C[1] - .125 * H.K)
     if not parting: return k * (P[:, 1] > H.C[1] - .125 * H.K)
     return k * (.42 + .58 * S(part_width * .5, part_width * 1.7, gap)) * (P[:, 1] > H.C[1] - .125 * H.K)

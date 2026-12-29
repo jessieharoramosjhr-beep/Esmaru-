@@ -537,7 +537,7 @@ function randomOutfits(fem,o){o=o||{};const d=()=>(Math.random()*DYES.length)|0;
   return{everyday:ev,work:cp({apron:true,accC:pick([0,1,15]),cloak:false,auto:1}),feast:cp({top:fem?'gown':'tunic',topC:pick([4,6,12,13,8]),belt:true,head:fem?pick(['wreath','circlet','none']):'none',cloak:Math.random()<.5,accC:5}),
     sleep:{top:fem?'chemise':'shirt',topC:14,sleeves:'long',bottom:fem?'none':'hose',botC:14,shoes:'bare',shoeC:0,head:'none',headC:14,belt:false,apron:false,cloak:false,accC:0},
     cold:cp({cloak:true,accC:pick([2,3,6,8,11]),head:Math.random()<.5?'hood':ev.head,headC:pick([2,3,6,8,11]),shoes:'boots',sleeves:'long'})}}
-function randomDNA(sex,o){o=o||{};const fem=sex==='f';const hairStyles=fem?['long','long','bun','braid','bob','pony','curly']:['short','short','crop','curly','long','short','tonsure','bald'];
+function randomDNA(sex,o){o=o||{};const fem=sex==='f';const hairStyles=['long','long','bun','braid','bob','pony','curly','short','short','crop'];if(!fem)hairStyles.push('tonsure','bald');/* any gender, any hairstyle (Jessie, 28 Dec 2026); only going bald and a friar's crown stay with the men by chance */
   const d={uid:HU.uid++ +Math.floor(Math.random()*1e6),_v:1,frame:fem?r01(.12,.15):r01(.88,.15),height:r01(.5,.35),fat:r01(.35,.4),fit:r01(.4,.4),shoulders:r01(.5,.4),chest:r01(.5,.45),hips:r01(.5,.4),legs:r01(.5,.35),
     skin:clamp(o.skin??r01(.4,.9),0,1),freckles:Math.random()<.25?r01(.5,.5):0,blush:r01(fem?.45:.2,.3),eye:(Math.random()*EYE_COLS.length)|0,
     hair:{style:pick(hairStyles),col:pick([0,1,1,2,2,3,4,5,6,7,8])},beard:fem?'none':pick(['none','none','stubble','short','full','mustache']),walk:pick(fem?['normal','graceful','perky','normal','confident']:['normal','confident','swagger','normal','slow','goofy'])};

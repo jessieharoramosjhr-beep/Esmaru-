@@ -1,0 +1,37 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   SKIPPING THE SUPPER",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Four seconds to skip",
+   "sections": [
+    [
+     "Jessie, 28 December 2026",
+     "“That just feels like too long. Make it like 4 or 5 seconds.”"
+    ],
+    [
+     "What changed",
+     "At the birthday supper, hold Y for four seconds to go to Ralena’s memory. Let go and hold it four seconds again to leave the memory. It was ten. A tap of Y still talks and eats."
+    ],
+    [
+     "Everywhere",
+     "On the keyboard hold E, Space or Enter. On a phone hold the words in the corner. The line under them fills as you hold."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Four seconds to skip",
+   "sections": [
+    [
+     "The number",
+     "SKIP in 055zzzk-birthday.js is 4 (it was 10). One number serves the supper and the memory."
+    ],
+    [
+     "Test",
+     "tests/supper-skip.cjs: two seconds skip nothing, the cut comes at four, and a hold carried over from the supper does not skip the memory as well."
+    ]
+   ]
+  }
+ }
+}

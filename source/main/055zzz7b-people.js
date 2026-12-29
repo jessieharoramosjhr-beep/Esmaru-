@@ -16,7 +16,7 @@
    ===================================================================================================================== */
 const PEOPLE16 = (() => {
   const LS = LEADSKIN16, api = { on: true, err: null, draws: 0, far: 0, last: null, sets: new Map() }, root = 'characters/people/';
-  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen', 'aulinai', 'aulinai-before', 'gil', 'arkaitz', 'samuel', 'battista', 'ines', 'diego', 'fray-tomas', 'avela', 'ralena-sister', 'sisters-husband', 'raider']); api.own = OWN;
+  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen', 'aulinai', 'aulinai-before', 'gil', 'arkaitz', 'samuel', 'battista', 'ines', 'diego', 'fray-tomas', 'avela', 'ralena-sister', 'sisters-husband', 'raider', 'ndambi', 'yusuf', 'ndasaro-b', 'ndasaro-c', 'ndasaro-d', 'granada-b', 'granada-c', 'granada-d']); api.own = OWN;
   /* Drawn as broad as they are made. The world draws everybody 7 % narrower (006, `_hsc`, since v25), and whoever was made before 26 Dec 2026 was judged with that. The ship's company after Gil was sculpted at true width, like Mateo
      (055zzz7l does the same for him). It holds for the old figure far off too, so nobody changes width at the distance where the models change */
   const BROAD = new Set(['arkaitz', 'samuel', 'battista', 'ines', 'diego', 'fray-tomas']); api.broad = BROAD;
@@ -70,7 +70,7 @@ const PEOPLE16 = (() => {
      way, never someone nearer than the newcomer, and never her family while they sit at supper. */
   const room = () => low() ? 7 : 14, reach = () => low() ? 26 : 46; let looked = 0, eyeX = 1e9, eyeZ = 0, want = null, wantD = 0, busy = 0, kept = 0, table = false;
   const wear = n => { if (typeof STRAND16 !== 'undefined' && STRAND16.on()) STRAND16.set(n); };
-  function space(d) { let n = 0, out = null; for (const e of api.sets.values()) if (e.state > 0) { n++; if (e.state === 1 && !e.keep && (!out || e.d > out.d)) out = e; } if (n < room()) return true; if (!out || out.d < d + 5) return false; free(out); return n <= room(); }
+  function space(d) { let n = 0, out = null; for (const e of api.sets.values()) if (e.state > 0) { n++; if (e.state === 1 && !e.keep && !e.own && (!out || e.d > out.d)) out = e; } if (n < room()) return true; if (!out || out.d < d + 5) return false; free(out); return n <= room(); }
   function weigh(dn, x, z, dead) {
     const d = dn ? Math.hypot(x - camEx, z - camEz) : 1e9; if (d > reach()) return; const f = PEOPLEHAIR16.fileOf(dn); if (!f || !OWN.has(f)) return; const e = api.sets.get(f);
     if (e && e.state) { if (d < e.d) e.d = d; if (e.state === 1) e.used = performance.now(); } else if (!dead && d < wantD) { want = f; wantD = d; }
@@ -152,13 +152,14 @@ const PEOPLE16 = (() => {
   };
   HH.on('drawHumanMesh:before', function (dn) { broad = !!dn && BROAD.has(PEOPLEHAIR16.fileOf(dn)); }, { id: 'drawHumanMesh@people16broad', owner: 'claudeB', order: 900003 });
   HH.on('drawHumanMesh:after', function () { broad = false; }, { id: 'drawHumanMesh@people16broadafter', owner: 'claudeB', order: 900004 });
+  api.fineAt = 1.7;   /* metres: nearer than this the whole skin is drawn, further off the thinned one. The creator sets it wide while it is open: there somebody stands 4 m off and is looked at through a long lens, and the thinned skin folds behind the shoulder (29 Dec 2026) */
   const read = (hp, k) => hp.u[k] ? Number(gl.getUniform(hp.p, hp.u[k])) || 0 : 0; let tick = 0;
   HH.on('drawHumanMesh:after', function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
     const e = mine; mine = null; if (!e || !dn) return; L = L || {};
     const J = e.J, B = HU.bones, hp = HU.prog, dist = Math.hypot(B[44] - camEx, B[45] - camEy, B[46] - camEz), now = performance.now() / 1000;
     let R = state.get(dn); if (!R) { R = { face: LS.face(), dirt: 0, blood: 0, wet: 0, n: 0 }; state.set(dn, R); }
     if ((R.n++ & 15) === 0) { R.dirt = read(hp, 'uDirt'); R.blood = read(hp, 'uBlood'); R.wet = read(hp, 'uBathWet'); }   // asking the driver stalls it: every sixteenth time is enough
-    const look = LS.read(R.face, dn, !!(opts && opts.talk), now), far = dist > 1.7, hurt = opts?.face?.encounter16 || 0, dirt = hurt ? hurt * .72 : R.dirt;
+    const look = LS.read(R.face, dn, !!(opts && opts.talk), now), far = dist > api.fineAt, hurt = opts?.face?.encounter16 || 0, dirt = hurt ? hurt * .72 : R.dirt;
     const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE1); const old1 = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.activeTexture(gl.TEXTURE0); const old0 = gl.getParameter(gl.TEXTURE_BINDING_2D), eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING), cull = gl.isEnabled(gl.CULL_FACE); gl.disable(gl.CULL_FACE);
     try {
       const pr = LS.skin(), u = pr.u, a = pr.a; LS._pr = pr; gl.useProgram(pr.p); gl.uniform3fv(u['uO[0]'], e.O); gl.uniformMatrix4fv(u.uVP, false, L.vp || mVP); rig97Upload(pr); gl.uniform3f(u.uCam, camEx, camEy, camEz); LS.lamp(u, L);
@@ -169,7 +170,8 @@ const PEOPLE16 = (() => {
       enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW, a.aA, a.aB, a.aC, a.aK, a.aS); gl.bindBuffer(gl.ARRAY_BUFFER, e.vb);
       gl.vertexAttribPointer(a.aP, 3, gl.FLOAT, false, 48, 0); gl.vertexAttribPointer(a.aN, 4, gl.BYTE, true, 48, 12); gl.vertexAttribPointer(a.aUV, 2, gl.UNSIGNED_SHORT, true, 48, 16); gl.vertexAttribPointer(a.aJ, 4, gl.UNSIGNED_BYTE, false, 48, 20); gl.vertexAttribPointer(a.aW, 4, gl.UNSIGNED_BYTE, true, 48, 24);
       gl.vertexAttribPointer(a.aA, 4, gl.BYTE, true, 48, 28); gl.vertexAttribPointer(a.aB, 4, gl.BYTE, true, 48, 32); gl.vertexAttribPointer(a.aC, 4, gl.BYTE, true, 48, 36); gl.vertexAttribPointer(a.aK, 4, gl.UNSIGNED_BYTE, true, 48, 40); gl.vertexAttribPointer(a.aS, 4, gl.BYTE, true, 48, 44);
-      const head = far ? J.farHead : J.head, all = far ? J.far : J.n; gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, far ? e.fb : e.ib); gl.uniform1f(u.uRough, .5);
+      if (e.pb && typeof MADEDRAW16 !== 'undefined') MADEDRAW16.bind(a, e);   /* someone made in the creator (055zzz7g): places and normals of their own over what everybody shares */
+      const cw = e.wear16 || J, head = far ? cw.farHead : cw.head, all = far ? cw.far : cw.n; gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, far ? (e.wear16 || e).fb : (e.wear16 || e).ib);   /* wear16: without the skin that is under their clothes (055zzz7u) */ gl.uniform1f(u.uRough, .5);
       gl.uniform1f(u.uKind, 0); gl.bindTexture(gl.TEXTURE_2D, e.tex[0]); gl.drawElements(gl.TRIANGLES, head, gl.UNSIGNED_SHORT, 0);
       gl.uniform1f(u.uKind, 1); gl.bindTexture(gl.TEXTURE_2D, e.tex[2]); gl.drawElements(gl.TRIANGLES, all - head, gl.UNSIGNED_SHORT, head * 2);
       if (e.dress) { const q = e.dress, lo = dist > 2.6; enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW); gl.vertexAttrib4f(a.aA, 0, 0, 0, 0); gl.vertexAttrib4f(a.aB, 0, 0, 0, 0); gl.vertexAttrib4f(a.aC, 0, 0, 0, 0); gl.vertexAttrib4f(a.aK, 0, 0, 1, 0); /* the last one marks the inside of the mouth: at 1 the whole dress was lit by how far open it was */ gl.vertexAttrib4f(a.aS, 0, 1, 0, -1);

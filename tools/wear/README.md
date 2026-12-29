@@ -115,6 +115,9 @@ sleeve gives the wrinkles of worn clothes.
 - **The skirt under the apron** is a group of its own, drawn only while the apron is off (`under.py`, `OVER`).
 - **Traces of a life:** `letout=(cloth, cm)` a strip of unfaded cloth in the side seams, `seam_down=` a seam round a skirt that was cut down, `piece.line(..., 'fold')` an old hem let down; `solids.patch`, `solids.stitches`
   (hand stitches, `uneven=`), `solids.eyelets`, `solids.lacing(..., spiral=True)`; `piece.o['stiff'] = (x0, x1, y0, y1, bend)` something stiff sewn into the cloth (look where the cloth lies flat first: a stiff piece in a fold turns the hem up).
+## A ragged edge on a packed set
+`smooth.py <set> <part> <from height, m> <skin.npz>` makes a neckline finer and even and lays it on the skin again, without draping the set anew (the settlers' shirt and tunic, 28 Dec 2026). The skin the set was cut on is worked back out of the set itself:
+`node tools/wear/skin.cjs m made.json`, then `smooth.py back made-man made.json skin.npz`. It writes a new number into `sets.json` by itself; after any other change to a packed set by hand run `smooth.py stamp <set>`, or whoever has played before keeps the old cloth.
 
 ## The bytes
 

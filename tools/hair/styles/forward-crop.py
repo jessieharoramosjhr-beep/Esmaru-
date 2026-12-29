@@ -4,7 +4,7 @@ the ears. Sweat and sawdust gather neighbours into small points, so it is never 
 long: its length on top in metres; full: how many hairs; lie: how flat it lies; gather: how far neighbours lean together; stand: how much the front stands up.
 beard: a short one with it, kept with the same shears (x, y: its upper line by distance from the middle of the face; soft: how it thins toward that line at
 the lip and on the cheek; low: its end on the neck; long: its length in metres; hairs: how many; grey: how much of the chin has gone grey, 0 to 1), every hair
-growing out of the skin at its own slant. The skin under it is painted hair by hair with the same numbers (cast/gil.py). hair=False: the beard alone."""
+growing out of the skin at its own slant. wave: how far each lock swings from side to side as it lies, 0 straight. The skin under it is painted hair by hair with the same numbers (cast/gil.py). hair=False: the beard alone."""
 from groom import *
 GREY_AT = [(0., 1.412, .0165, .0150, 1.), (.0235, 1.4275, .0065, .0085, .42), (.0520, 1.448, .0120, .0140, .10)]      # where a beard greys first: the chin, beside it under the corners of the mouth, a few before the ears
 
@@ -49,12 +49,13 @@ def short_beard(P, b, seed=71):
     for q, a, nn, j, d in roots(n): c = way(q, a, nn, d, 5, 1.08); l0, f0 = P.M.nl, P.far.nl; white = r.random() < gr * greyness(a, r); hair_of(P.M, H, c, r.uniform(.000058, .000096) * (1.02 if white else 1), 3, nn, white); carry(l0, f0, j)
 
 
-def grow(P, look={}, long=.023, full=1., lie=.62, gather=.34, stand=.70, beard=None, hair=True, grey=.003, **opt):
+def grow(P, look={}, long=.023, full=1., lie=.62, gather=.34, stand=.70, beard=None, hair=True, grey=.003, wave=0., **opt):
     H, K, C, r = P.H, P.K, P.C, P.rng; A = H.on_scalp(direction(np.array([np.pi * .92]), np.array([25 * DEG])))[0]; B = H.on_scalp(direction(np.array([np.pi * .92]), np.array([27 * DEG])))[0]
     o = dict(part=(A, B), thick=np.array([[0, .0006], [.010, .0024], [.03, .0038], [.6, .0044]]), front=(.10, .9), back=0., side_back=.06, down=.22, leave=(-.2, -.15)); P.groom = o
     # the head without ears (drape.py) loses a few millimetres of the back of the skull, and hair this short would sink into it: the true skull there
     t0, a0 = (np.arange(H.NT) + .5) / H.NT * 180, np.abs((np.arange(H.NA) + .5) / H.NA * 360 - 180); ear = S(60, 72, a0) * S(146, 130, a0) * S(56, 70, t0)[:, None]; H.bare = np.maximum(H.bare, H.full * (1 - ear) + H.bare * ear)
     tips = {}
+    def wavy(q, g, e, n_, l, t): ph = value_noise((q / K @ np.array([31., 23., 27.]))[None] + 60, 11)[0] * 3.2 + t * l / K / .024 * TAU; return (e * np.sin(ph) + n_ * (.55 + .55 * np.cos(ph))) * wave * .0042 * K * S(0, .35, t)      # neighbours swing together: a slow S from side to side and up off the head
 
     def tufts(n, sd, inside, least, up, stray, big, meet, even=True, stand=stand):
         """the way of n locks or hairs from the skin: the way hair grows there, a cowlick here and there, rising and coming down again, neighbours leaning together"""
@@ -63,7 +64,7 @@ def grow(P, look={}, long=.023, full=1., lie=.62, gather=.34, stand=.70, beard=N
         p = H.on_scalp(d); f, nn = comb(H, p, part_side(H, o)(d), o); b = np.cross(nn, f); z = d @ np.array([13., 11., 8.]); w = value_noise(z + 40, 7) * .42 + value_noise(z * 2.3 + 90, 8) * .22 + u.normal(0, stray, len(d)); f = f * np.cos(w)[:, None] + b * np.sin(w)[:, None]; b = np.cross(nn, f)
         front = S(24, 8, inn) * S(62, 34, a); L = K * long * big * np.interp(th / DEG, [0, 40, 70, 95, 112, 140], [1., 1., .74, .50, .42, .24]) * (1 - .45 * S(118, 140, a) * S(12, 1, inn)) * np.interp(inn, [0, 4, 13], [least, .74, 1.]) * u.uniform(.62, 1.16, len(d)); t = np.linspace(0, 1, 9)[:, None]; X = []
         for q, n_, g, e, l, fr in zip(p, nn, f, b, L, front):
-            s = u.uniform(.5, 1.3) * up * (1 + stand * fr); x = q - n_ * .0007 + g * l * t ** 1.12 * (1 - .22 * stand * fr * t) + n_ * l * s * (t - (.74 - .34 * stand * fr) * t ** 2) + e * l * (u.normal(0, .15) * t ** 2 + .035 * np.sin(u.uniform(0, TAU) + t * u.uniform(2., 6.)) * t) - UP * l * .10 * t ** 2; X.append(x)
+            s = u.uniform(.5, 1.3) * up * (1 + stand * fr); x = q - n_ * .0007 + g * l * t ** 1.12 * (1 - .22 * stand * fr * t) + n_ * l * s * (t - (.74 - .34 * stand * fr) * t ** 2) + e * l * (u.normal(0, .15) * t ** 2 + .035 * np.sin(u.uniform(0, TAU) + t * u.uniform(2., 6.)) * t) + (wavy(q, g, e, n_, l, t) if wave else 0) - UP * l * .10 * t ** 2; X.append(x)
         X = np.array(X); E = X[:, -1]
         if meet:                                                    # a point for every handful of neighbours; the finer hair goes to the points of the coarser
             if 'at' not in tips: c = E[u.permutation(len(E))[:max(len(E) // 4, 3)]]; tips['at'] = c

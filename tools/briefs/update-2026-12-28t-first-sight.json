@@ -1,0 +1,37 @@
+{
+ "label": "E S M A R U   /   28 DECEMBER 2026   •   THE RUN FROM THE SUPPER",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Aulinai runs the right way",
+   "sections": [
+    [
+     "What was wrong",
+     "At the end of the supper Aulinai stands among the trees and then runs. On about one island in five she ran back the way she came, past the table and through Lisuna. From those trees she also took the shortest way to the shore, along cliffs if they lay there."
+    ],
+    [
+     "Now",
+     "She stands on the side of the village that leads to her shore, runs on from there, and goes round the drops. She stays ahead: she runs as fast as Lisuna from eight metres, and faster the nearer she comes."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Where she stands, and her way from there",
+   "sections": [
+    [
+     "meeting16",
+     "HH.islandNight.meeting (055zzzb) picks the opening and both halves of the way. If the way would still come back past the seat, she stands on the way itself."
+    ],
+    [
+     "Test the way that is played",
+     "tests/flat-shore.cjs measured the way from the houses, and it was right. The run starts at the supper, and that way was another one. Test from where the player stands."
+    ],
+    [
+     "Tests",
+     "tests/first-sight.cjs asks whole islands without a browser. tests/aulinai-ravine.cjs plays the run and fails if Lisuna comes within 3.2 m."
+    ]
+   ]
+  }
+ }
+}

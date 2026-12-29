@@ -1,0 +1,7 @@
+// node tools/wear/skin.cjs <f|m> <out.json>: the skin of a made person as the game itself forms it (places, ways out, triangles, base64), from the creator opened on them.
+// smooth.py needs one to begin from when it works back what skin a set of clothes was cut on: python tools/wear/smooth.py back <set> <out.json> <skin.npz>. Needs a built game and Playwright.
+const fs=require('fs'),K=require('../../tests/creator/kit.cjs'),[,,sex='f',out='skin-'+sex+'.json']=process.argv;
+K.main(async()=>{const T=await K.page({w:700,h:500});
+ await T.ev(`(()=>{const d=JSON.parse(JSON.stringify(castDNA112('pc.founder','${sex}')));delete d.castId;d.sex='${sex}';d.frame=${sex==='f'?.12:.88};d.uid=777${sex==='f'?401:402};d.fat=d.baseFat=.35;d.fit=d.baseFit=.4;for(const k of ['rf','rm','bw','bp','al'])delete d[k];CREATOR16.open({dna:d,age:24,wait:60000,uid:d.uid,water:false,kin:'castilian',people:'castilian',name:'N'});return 1})()`);
+ await T.until(()=>{const w=CREATOR16.where();return w&&w.shown&&w.phase==='choose'},null,60000);await T.wait(1500);
+ fs.writeFileSync(out,await T.ev(`(()=>{const r=MADEDRAW16.people.get(CREATOR16.now.dna.uid),o=MADEDRAW16.shared(),b=a=>{const u=new Uint8Array(a.buffer,a.byteOffset,a.byteLength);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};return JSON.stringify({pos:b(Float32Array.from(r.pos)),nor:b(Float32Array.from(r.nor)),idx:b(Uint32Array.from(o.idx)),n:o.n})})()`));console.log(out,fs.statSync(out).size)});

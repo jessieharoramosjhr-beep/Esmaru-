@@ -1,0 +1,10 @@
+[
+  { "id": "example.island-woman", "name": "Example", "sex": "f", "age": 34, "people": "keilan", "seed": 12 },
+
+  { "id": "example.settler-man", "name": "Example", "sex": "m", "age": 41, "people": "castilian", "seed": 77,
+    "face": { "brows": "g14", "nose": "g09", "ears": "g22", "jaw": "g36" },
+    "skin": { "depth": 420, "tint": 55, "sun": 45, "lines": 35 },
+    "hair": { "style": "cropped", "colour": "dark brown", "grey": 20, "line": [35, 50, 50, 0], "full": -20 },
+    "beard": "none",
+    "body": { "whole": "b20", "parts": { "belly": "b24", "shoulders": "b22" }, "width": { "shoulders": 65 }, "shape": { "shoulders.slope": -35, "belly.hang": 25 }, "height": 40, "weight": 55, "fitness": 60 } }
+]

@@ -26,6 +26,9 @@ async function open(browser,url='/index.html',view={width:480,height:300},stand=
   const until=async(s,what,ms=90000)=>{const t=Date.now();for(;;){const v=await ev(`(()=>{try{return ${s}}catch(_){return false}})()`);if(v)return v;if(Date.now()-t>ms){console.log('  what stands there: '+await ev(WHERE).catch(e=>e.message));throw Error('waited in vain for '+what)};await page.waitForTimeout(400)}};
   await page.goto('http://127.0.0.1:'+server.address().port+url,{timeout:120000});
   await page.waitForFunction(()=>!document.getElementById('boot110')&&document.querySelector('#screen button')&&window.__fix111,null,{timeout:120000});
+  // The founder and old-save tests need a world from before the editor was offered.
+  // Use only a runtime switch so the same saved world can exercise the basin later.
+  if(!stand)await ev('HEIRFACE16.live=false;0');
   return {ctx,page,errors,ev,until}}
 
 /* The page itself is not tested here (tests/creator-pad.cjs, heirs-creator.cjs): a stand-in answers in its place after a second and a half, with
@@ -60,14 +63,23 @@ const WHO=`({me:FAM.me,gen:FAM.gen,age:FAM.age,cast:FAM.castId112||null,trueName
   err:typeof HEIRFACE16==='undefined'?'no HEIRFACE16':HEIRFACE16.err})`;
 const SAME=['frame','height','headW','headL','jaw','chin','browThick','browY','noseW','noseLen','lipFull','mouthW','eyeSize','eyeGap','cheek','shoulders','hips','legs'];
 const near=(a,b)=>SAME.filter(k=>Math.abs((a[k]??.5)-(b[k]??.5))>1e-6),rgb=(a,b)=>Array.isArray(a)===Array.isArray(b)&&(!a||a.every((v,i)=>Math.abs(v-b[i])<.002));
+// The years panel flushes HR3.queue after the creator closes. Read the Crown notice
+// on the pad as a player would. Any other blocking menu must still fail the test.
+async function crown(g){
+  if(!await g.ev("!!document.getElementById('idn118Ok')"))return;
+  assert.ok(await pad.choose(g.page,'^Go on','#screen'),'continue after the Crown notice');
+  await g.until("!document.getElementById('idn118Ok')",'the Crown notice to close',15000);
+}
 async function drawn(g){ // third person, some pictures of the heir in the world: is it his body that is drawn?
-  return g.ev(`(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));for(let i=0;i<20&&(inMenu||CINE84.on);i++){for(const b of [...document.querySelectorAll('#hr3madeOk,#hr3YearsOk')])b.click();if(CINE84.on)cine84Stop('test');await w(300)}
-    S.camera63='third';const a=ALVARO_MESH.draws,p=CAMERA63.draws;for(let i=0;i<60&&CAMERA63.draws-p<8;i++){if(CINE84.on)cine84Stop('test');S.camera63='third';S.viewmodel=true;if(i%6===5){P.yaw+=.9;P.pitch=-.35}/* a wall behind them pushes the camera into their head: turn */await w(250)}return {his:ALVARO_MESH.draws-a,pictures:CAMERA63.draws-p,why:CAMERA63.draws-p<8?{third:thirdPerson63(),dist:CAMERA63.dist,indoors:!!IN.on,look:!!CAS.on,menu:inMenu,paused,run:running}:0}})()`)}
+  return g.ev(`(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));for(let i=0;i<20&&(inMenu||CINE84.on);i++){for(const b of [...document.querySelectorAll('#hr3madeOk,#hr3YearsOk,#idn118Ok')])b.click();if(CINE84.on)cine84Stop('test');await w(300)}
+    S.camera63='third';const a=ALVARO_MESH.draws,p=CAMERA63.draws;for(let i=0;i<60&&CAMERA63.draws-p<8;i++){if(CINE84.on)cine84Stop('test');S.camera63='third';S.viewmodel=true;if(i%6===5){P.yaw+=.9;P.pitch=-.35}/* A wall behind them pushes the camera into their head. Turn, then wait for a frame even on a slow renderer. */
+      if('__treePaint' in window)window.__treePaint=true;
+      await Promise.all([w(250),new Promise(r=>requestAnimationFrame(r))])}return {his:ALVARO_MESH.draws-a,pictures:CAMERA63.draws-p,why:CAMERA63.draws-p<8?{third:thirdPerson63(),dist:CAMERA63.dist,indoors:!!IN.on,look:!!CAS.on,menu:inMenu,paused,run:running}:0}})()`)}
 async function portrait(g,name){ // from the front, dressed, in the look panel the game has today
-  await g.ev(`(()=>{for(const b of [...document.querySelectorAll('#hr3madeOk,#hr3YearsOk')])b.click();if(typeof CINE84!=='undefined'&&CINE84.on)cine84Stop('test');openCAS(holderPlayer(),{limited:true});CAS.focus='body';return 0})()`).catch(()=>{});
+  await g.ev(`(()=>{for(const b of [...document.querySelectorAll('#hr3madeOk,#hr3YearsOk,#idn118Ok')])b.click();if(typeof CINE84!=='undefined'&&CINE84.on)cine84Stop('test');openCAS(holderPlayer(),{limited:true});CAS.focus='body';return 0})()`).catch(()=>{});
   await g.page.setViewportSize({width:900,height:600});await g.page.waitForTimeout(3500);await g.page.screenshot({path:path.join(OUT,name+'.jpg'),type:'jpeg',quality:88,timeout:90000}).catch(e=>console.log('  no picture: '+e.message.split('\n')[0]));
   await g.ev('casClose(false);0').catch(()=>{});await g.page.setViewportSize({width:480,height:300})}
-async function save(g){await g.ev(`(async()=>{for(const b of [...document.querySelectorAll('#hr3madeOk,#hr3YearsOk')])b.click();const k=P.onGround;P.onGround=true;saveGame(false);P.onGround=k;if(window.EsmaruStore)await EsmaruStore.flush(4000);return 1})()`)}
+async function save(g){await g.ev(`(async()=>{for(const b of [...document.querySelectorAll('#hr3madeOk,#hr3YearsOk,#idn118Ok')])b.click();const k=P.onGround;P.onGround=true;saveGame(false);P.onGround=k;if(window.EsmaruStore)await EsmaruStore.flush(4000);return 1})()`)}
 async function again(g){await g.page.reload({timeout:120000});await g.page.waitForFunction(()=>!document.getElementById('boot110')&&document.querySelector('#screen button')&&window.__fix111,null,{timeout:120000});
   await g.ev('startGame(null,true);0');await g.until('running&&FAM.dna&&villagers().length>0','the saved world',240000);await g.page.waitForTimeout(2500);return g.ev(WHO)}
 /* lost: an heir whose save already held his numbers. How broad or slight she was built (frame) is the one number the game never wrote down at birth (SKIP in 043), so it
@@ -84,11 +96,11 @@ async function heirPart(browser,name,answers,sex){
   herself(q,kid,name,sex);const d=await drawn(g);ok(d.his===0&&d.pictures>=8,name+': '+d.pictures+' pictures of the heir in the world and '+d.his+' of them his body'+(d.why?' '+JSON.stringify(d.why):''));
   await portrait(g,name);await save(g);q=await again(g);console.log('  loaded again',sec());herself(q,kid,name+', saved and loaded',sex);
   await keepWorld(g,name,kid);
-  ok(!g.errors.length,name+': no page errors');return {g,kid}}
+  ok(!g.errors.length,name+': no page errors');await g.ctx.close()}
 /* a world with an heir in it takes two minutes to make: the parts daughter and son leave theirs for the parts that begin with one (outside the repo) */
 const WORLDS=process.env.WORLDS||path.join(require('node:os').tmpdir(),'heir-roads');
 async function keepWorld(g,name,kid){fs.mkdirSync(WORLDS,{recursive:true});const d=await g.page.evaluate(()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^hh_/.test(k)&&k!=='hh_settings')o[k]=localStorage.getItem(k)}return o});fs.writeFileSync(path.join(WORLDS,name+'.json'),JSON.stringify(d));if(kid)fs.writeFileSync(path.join(WORLDS,name+'-born.json'),JSON.stringify(kid));console.log('  world kept: '+name+', '+Math.round(JSON.stringify(d).length/1024)+' KB')}
-async function world(browser,name,mode='done',stand=true){const f=path.join(WORLDS,name+'.json');if(!fs.existsSync(f)){console.log('  no world '+name+' yet: making it');const r=await heirPart(browser,name,...KINDS[name]);await r.g.ctx.close()}
+async function world(browser,name,mode='done',stand=true){const f=path.join(WORLDS,name+'.json');if(!fs.existsSync(f)){console.log('  no world '+name+' yet: making it');await heirPart(browser,name,...KINDS[name])}
   const g=await open(browser,'/index.html',undefined,stand);await g.page.evaluate(async([d,m])=>{sessionStorage.mode=m;window.__mode=m;for(const k in d)localStorage.setItem(k,d[k]);await EsmaruStore.flush(8000)},[JSON.parse(fs.readFileSync(f,'utf8')),mode]);
   /* the browser of someone who played this world before: it opens at the world's own size, as again() does, without a resize in the middle */
   await g.page.reload({timeout:120000});await g.page.waitForFunction(()=>!document.getElementById('boot110')&&document.querySelector('#screen button')&&window.__fix111,null,{timeout:120000});await g.ev('startGame(null,true);0');
@@ -136,6 +148,15 @@ async function page(){let has=true;try{require('jsdom')}catch(_){has=false}if(!h
   C.P118.face16.slept=1;got=null;p=H.open('mirror');for(let i=0;i<80&&!got;i++)await new Promise(q=>setTimeout(q,25));ok(got&&JSON.stringify(got.pages)==='["hair"]','after the first sleep: hair and beard only');for(let i=0;i<40;i++){const w=await T.where();if(w&&w.shown&&(w.phase==='edit'||w.phase==='choose'))break;await T.wait(250)}
   const w=await T.where(),names=await tabs();console.log('  the mirror: page '+w.page+', '+w.phase+', tabs '+names.join(' | '));ok(w.phase==='edit'&&w.page==='hair'&&names.length<=1,'it opens on the hair and has no other page');
   e=await ends();e.put(p);await press(X.MENU);await T.wait(900);for(let i=0;i<3&&T.window.eval('!!CREATOR16.now');i++){await press(X.A);await T.wait(700)}r=await e.wait();ok(r&&r.done&&JSON.stringify(C.FAM.dna.face16.parts)===JSON.stringify(d.face16.parts),'and closes with the same face '+JSON.stringify(r));
+  // A younger heir can inherit a face without being offered the adult editor.
+  const teen=person(9710,'m'),holder={get:()=>teen,age:()=>15,name:()=>'Lope de Lerma'};
+  got=null;r=await H.open('again',holder);
+  ok(r.why==='too young'&&!got&&!teen.face16,'at fifteen the editor stays closed');
+  holder.age=()=>17;p=H.open('again',holder);
+  for(let i=0;i<80&&!got;i++)await new Promise(q=>setTimeout(q,25));
+  ok(got&&got.pages.includes('face')&&!got.pages.includes('body'),'at seventeen the face can be changed without an adult body page');
+  e=await ends();e.put(p);await T.wait(800);T.window.eval('CREATOR16.close(false)');r=await e.wait();
+  ok(r&&!r.done&&!teen.face16&&C.FAM.dna.uid===kid.uid,'leaving the page preserves both identities');
   ok(!H.err&&!K.errors.length,'nothing went wrong '+(H.err||'')+K.errors.join(' ').slice(0,200))}
 
 // ---------- without a browser: the first face, "your mother's", and whose features are whose ----------
@@ -192,7 +213,7 @@ function madeWell(q,a,what,sex){
   ok(!q.menu&&!q.open&&!q.err,what+': the game goes on afterwards '+(q.err||''))}
 async function road(browser,name,answers,sex,panel){
   const g=await open(browser,'/index.html',undefined,true);console.log('  title',sec());await heirsTime(g,answers);const kid=await becomeHeir(g);console.log('  '+kid.name+' takes over',sec());
-  await goOn(g,panel);await g.until('!!(P118.face16&&P118.face16.done)','the made face',60000);await g.page.waitForTimeout(900);const q=await g.ev(FACE),a=await asked(g);madeWell(q,a,name,sex);
+  await goOn(g,panel);await g.until('!!(P118.face16&&P118.face16.done)','the made face',60000);await g.page.waitForTimeout(900);await crown(g);const q=await g.ev(FACE),a=await asked(g);madeWell(q,a,name,sex);
   ok(q.par&&q.par.uid===q.uid&&q.par.fc==='pc.founder',name+': the parents’ looks are kept with the save '+JSON.stringify(q.par));
   const t=Date.now();let f=[];while(Date.now()-t<45000){f=(await films(g)).filter(x=>x.asked>0);if(f.length)break;await g.page.waitForTimeout(700)}
   console.log('  films '+JSON.stringify(await films(g)));ok(!f.length||f.every(x=>x.made&&!x.open),name+': '+(f.length?'the film that follows shows the made face':'no film came in 45 s, so none showed the wrong face'));
@@ -217,8 +238,8 @@ async function home(browser){ // an heir of an old save, at home: the basin, the
   // the old page at the mirror keeps the clothes
   await g.ev(ACT('/^Mirror/'));await g.page.waitForTimeout(1200);const tabs=await g.ev(`({on:CAS.on,own:!!CAS.opts.creator16,tab:CBT.tab,tabs:cbTabs().map(t=>t[0])})`);ok(tabs.on&&!tabs.own&&tabs.tab==='outfit'&&!tabs.tabs.includes('hair')&&tabs.tabs.includes('outfit'),'the mirror: clothes and walk on the old page, no hair rows that would do nothing '+JSON.stringify(tabs));await g.ev('casClose(true);0');q=await g.ev(FACE);ok(!!q.recipe,'and the face is still there after it');
   const e=await g.ev('HEIRFACE16.err');ok(!e,'nothing went wrong '+(e||''));ok(!g.errors.length,'home: no page errors');await g.ctx.close()}
-async function others(browser){ // everybody else: "Play as", a birthday, the ending with kin and with a new person, Creative, the founder never
-  const g=await world(browser,'son');await g.ev(`HEIRFACE16.again();0`);
+async function others(browser){ // Play as, a birthday, the ending with kin and with a new person, the founder never
+  let g=await world(browser,'son');await g.ev(`HEIRFACE16.again();0`);
   const child=(name,age,sex)=>`(()=>{const e=spawnMob('villager',P.x+1,P.y,P.z);initVillager(e,{name:'${name}',age:${age},edu:1,parent:FAM.me,kin:'child'});e.v.sex='${sex}';const mo=villagers().find(q=>q!==e&&sexOf(q)!==(FAM.sex||'m')&&(q.v.age??0)>20);e.v.parents66=[{id:uid68(mo),name:mo.v.name}];e.v.dna=inheritDNA(FAM.dna,mo.v.dna,'${sex}');e.v.dna.parents=[FAM.dna.uid,mo.v.dna.uid];return uid68(e)})()`;
   const by=id=>`villagers().find(e=>uid68(e)==='${id}'||String(uid68(e))==='${id}')`;
   let id=await g.ev(child('Lope de Lerma',21,'m')),n=(await asked(g)).length;await g.ev(`switchTo(${by(id)});0`);await g.until(`window.__asked.length===${n+1}&&!!(P118.face16&&P118.face16.done&&P118.face16.uid===FAM.dna.uid)&&!CAS.on`,'"Play as" a grown son',60000);let q=await g.ev(FACE),a=await asked(g);
@@ -229,6 +250,11 @@ async function others(browser){ // everybody else: "Play as", a birthday, the en
   // the ending: a relative of the house, then a new person
   id=await g.ev(child('Pedro de Lerma',25,'m'));n=(await asked(g)).length;await g.ev(`(()=>{const C=city112();census112(true);const p=pid112(${by(id)}),sn=C.snapshot(),gen=(sn.succession&&sn.succession.generation)||1;sn.succession={generation:gen,stage:'choosing',candidates:[p]};C.load(sn);openSuccession112();return 0})()`);
   await g.until(`!!document.querySelector('#screen [id^="succ112-"]')`,'the panel after the ending');await pad.choose(g.page,'^Pedro','#screen').then(v=>v||g.ev(`document.querySelector('#screen [id^="succ112-"]').click();0`));await g.until(`window.__asked.length===${n+1}&&!!FAM.dna.face16&&!CAS.on`,'kin after the ending',60000);a=await asked(g);q=await g.ev(FACE);ok(a[n].road==='D'&&/Pedro/.test(q.me)&&a[n].f&&q.sex[0]==='m','the ending, a relative takes over: the page comes '+JSON.stringify({road:a[n].road,me:q.me,sex:q.sex}));
+  // These are alternative endings. Reuse the original save so the first ending's
+  // succession film cannot replace the second ending's choice of a new person.
+  ok(!g.errors.length,'kin: no page errors');
+  await g.ctx.close();
+  g=await world(browser,'son');
   n=(await asked(g)).length;await g.ev(`(()=>{const C=city112(),sn=C.snapshot();sn.succession={generation:(sn.succession&&sn.succession.generation)||1,stage:'choosing',candidates:[]};C.load(sn);openSuccession112();return 0})()`);await g.until(`!!document.getElementById('succ112NewK')`,'the panel for a new person');await g.ev(`document.getElementById('succ112NewK').click();0`);await g.until(`window.__asked.length===${n+1}&&!!FAM.dna.face16&&!CAS.on`,'a new person',60000);a=await asked(g);q=await g.ev(FACE);
   ok(a[n].road==='new'&&a[n].kin==='keilan'&&!a[n].m&&!a[n].f&&a[n].tone[0]>=600&&!q.recipe.from,'the ending, a new Keilan person: the page in place of the old one, no parents, only the browns '+JSON.stringify({road:a[n].road,kin:a[n].kin,tone:a[n].tone,skin:q.recipe.skin.m}));
   // somebody of the cast and the founder never
@@ -246,7 +272,7 @@ const KINDS={daughter:[['dark','deal','open','df'],'f'],son:[['light','kept','bo
 const PARTS={daughter:b=>heirPart(b,'daughter',...KINDS.daughter),son:b=>heirPart(b,'son',...KINDS.son),
   roadA:b=>road(b,'after First Light',KINDS.son[0],'m','hr3YearsOk'),roadB:b=>road(b,'after the Dark Path',['dark','stayed','closed','dk'],'f','hr3madeOk'),home,others,life,oldsave:oldSave,trueold:trueOld,mix,page};
 const SETS={stamp:['daughter','son','oldsave'],roads:['roadA','roadB','others','life'],saves:['home']},PLAIN=new Set(['mix','page']);
-module.exports={open,heirsTime,becomeHeir,save,again,portrait,ok,WHO,server};
+module.exports={open,crown,heirsTime,becomeHeir,save,again,portrait,ok,WHO,server};
 if(require.main===module)(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const need=want=>want.some(p=>!PLAIN.has(p)),want=(process.argv.slice(2).length?process.argv.slice(2):['stamp']).flatMap(a=>SETS[a]||[a]),browser=need(want)?await chromium.launch({...(process.env.CHROME?{executablePath:process.env.CHROME}:{channel:'chromium'}),args:ARGS}):null;
   try{for(const p of want){console.log('== '+p,sec());await PARTS[p](browser)}console.log(fails?'FAIL':skipped?'ALL PASS, but skipped: '+skipped:'ALL PASS',sec())}catch(e){fails++;console.log('FAIL',e.stack||e)}
   clearTimeout(kill);if(browser)await browser.close().catch(()=>{});server.close();process.exit(fails?1:0)})();

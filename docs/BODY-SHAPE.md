@@ -336,3 +336,65 @@ really smart ones need to be max weight".
   shows (once per kind per world, logged as `pale16-seen`).
 - **Gap:** no real-world source applies. Starvation and obesity themselves follow the sourced sections above; their
   link to a Pale's mind does not.
+
+## 9. Where the parts sit, and their shape (055zzjd, BODYFORM16)
+
+Jessie, 29 Dec 2026: "Alongside being able to adjust the size of the breast, you should be able to adjust where on the chest
+they are. And kind of be able to adjust [...] different things around it so it looks more natural and is more customizable.
+Because those look fake and don't look very good." And: "I feel like you could use that concept for other parts of the body
+customization, in my opinion."
+
+The parts of the creator's Body page come from our own finished models (BODYPARTS16). This section is about what those parts
+do once they are on somebody else, and what a hand can change about them besides the size.
+
+These sources were read as abstracts and search extracts; the full texts could not be opened from this session.
+
+**Breasts**
+
+- **[S]** They stand on the ribs from about the second to the sixth rib, and from the edge of the breastbone to the middle of
+  the side ([NCBI Bookshelf, NBK567792](https://www.ncbi.nlm.nih.gov/books/NBK567792/);
+  [Taylor & Francis b13375-11](https://www.taylorfrancis.com/books/9780429072567/chapters/10.1201/b13375-11)).
+- **[S]** The fold underneath lies nearest the sixth rib, but by several centimetres higher or lower from one woman to the
+  next: mean 5.33 mm from it, from 24 mm on one side of it to 39.5 mm on the other
+  ([Clinical Anatomy 2020](https://katalog.lib.cas.cz/KNAV/EdsRecord/cmedm,31087339)). So "where on the chest they are" is a
+  real difference between people, and the slider's range (about 3 cm down, 2.4 cm up) stays inside it.
+- **[S]** A heavier woman's stand on a wider base; how high they stand hardly changes with weight
+  ([FAU 360483836](https://cris.fau.de/publications/360483836)).
+- **[S, a study of what people prefer, criticised for its altered photographs]** The upper part is a little smaller than the
+  lower one (45 to 55), its line straight or slightly hollow; the lower part is round
+  ([ASPS on Mallucci and Branford](https://www.plasticsurgery.org/news/press-releases/plastic-surgery-researchers-ask-whats-the-perfect-breast);
+  criticism: [PMC8479290](https://pmc.ncbi.nlm.nih.gov/articles/PMC8479290/)). **[G]** We use only the outline from it: long
+  and nearly straight above, round below. A half ball with a ledge on top is what Jessie called fake.
+- **[S]** What makes them hang: age, weight, size, the number of pregnancies, a large loss of weight; smoking in one study and
+  not in another. Breastfeeding is not among the causes
+  ([PubMed 19083576](https://ncbi.nlm.nih.gov/pubmed/19083576), [20354434](https://ncbi.nlm.nih.gov/pubmed/20354434)).
+  **[G]** In the game size and age do it by themselves, and a slider adds or takes away.
+- **[S]** Most women's two are not alike: a difference of more than 5 mm in 41.4%, of more than 50 ml in 50.6%
+  ([PMC6952140](https://pmc.ncbi.nlm.nih.gov/articles/PMC6952140)); some difference in 91% in another group
+  ([PRHSJ 1669](https://prhsj.rcm.upr.edu/index.php/prhsj/article/download/1669/1181)). **[G]** Everybody's two differ by a
+  few millimetres and a few hundredths of their size, which side is told from who they are.
+- **[S, a surgeon's target, not an average]** 21 to 21.5 cm from the notch of the breastbone to the nipple
+  ([PubMed 21301308](https://pubmed.ncbi.nlm.nih.gov/21301308/)).
+
+**Seat and hips**
+
+- **[S]** Four outlines of a seat are told apart, after where it is fullest: above, below, all round, or square
+  ([PMC2884922](https://pmc.ncbi.nlm.nih.gov/articles/PMC2884922), [PubMed 29519484](https://pubmed.ncbi.nlm.nih.gov/29519484/)).
+  **[G]** They come out of four sliders: upper part, lower part, sides, place.
+- **[S]** The fold under it is a band of fibres that ties the skin down, so it stays while the flesh above it changes
+  ([Surg Radiol Anat 2020](https://link.springer.com/article/10.1007/s00276-020-02636-y)). Men have a hollow at the side
+  ([Duke 1568573](https://scholars.duke.edu/publication/1568573)).
+- **[S]** Of 2,488 women measured, the lower body comes in three kinds: curved, tilted at the hip, and straight
+  ([Cornell, eCommons 1813/33528](https://ecommons.cornell.edu/bitstream/1813/33528/1/hs436.pdf)).
+
+**Everything else** (the slope of the shoulders, how they are carried, the lower ribs, where a waist is narrowest, where a
+belly is roundest and whether it hangs, the inside of the thighs, how high the calf muscle sits): **[G]**, by eye, on our own
+models, within what our thirty-six bodies show among themselves.
+
+**Gaps:** no numbers were found for how much the slope of the shoulders differs between people, for the distance from
+breastbone to nipple by age and weight, or for how common a dip at the hip joint is.
+
+**How it is used.** Every part has two to eight of these as sliders, and the plainest in the hand: A moves a part higher or
+lower where it sits (a woman's breasts also together or apart), Y is the size, X the shape, and pulled down with X it hangs.
+They are kept as `bf` in the genes, are drawn from eighteen on, and are part of the random mix, so that no two people the game
+makes stand alike. A child has them from both parents, more from the one of the same sex.

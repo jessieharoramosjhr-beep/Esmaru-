@@ -428,7 +428,7 @@ function mhbBuild(M,D,dn,age,out,skin,kid){const S=mhbShape(dn,age);if(!S)return
     if(c){dx/=c;dy/=c;dz/=c;HMB.dbg=[dx,dy,dz,c];const y1=(6.0-f)*s,y0=y1-.4*s;const HN=HMH.N;const SH=SHN;for(let i=0;i<n;i++){const h=MB.hv[i];if(h>=0){W[i*3]=Q[h*3]+O[2][0];W[i*3+1]=Q[h*3+1]+O[2][1];W[i*3+2]=Q[h*3+2]+O[2][2];if(HN){let x=HN[h*3]+WN[i*3],y=HN[h*3+1]+WN[i*3+1],z=HN[h*3+2]+WN[i*3+2];const l=Math.hypot(x,y,z)||1;WN[i*3]=x/l;WN[i*3+1]=y/l;WN[i*3+2]=z/l;SH.set(h,[x/l,y/l,z/l])}BN[i]=2;continue}
         const y=W[i*3+1];if(y>y0){const t=Math.max(0,Math.min(1,(y-y0)/(y1-y0)));const e=t*t*(3-2*t);W[i*3]+=dx*e;W[i*3+1]+=dy*e;W[i*3+2]+=dz*e}}}}
   if(SHN.size&&HMH.vix&&HMH.skin){const X=HMH.vix,b0=HMH.skin[0];for(let k=0;k<X.length&&b0+k<HMH.skin[1];k++){const nn=SHN.get(X[k]);if(nn){const o=(b0+k)*10;M.v[o+3]=nn[0];M.v[o+4]=nn[1];M.v[o+5]=nn[2]}}}
-  for(let i=0;i<n;i++)if(BN[i]===1&&P[i*3+1]>J.neck[1]+.02)BN[i]=2;
+  for(let i=0;i<n;i++)if(BN[i]===1&&(S.y0?S.y0[i]:P[i*3+1])>J.neck[1]+.02)BN[i]=2;/* y0: how high it sat before a chosen part (055zzjc) moved it: a broad shoulder is no neck, and must not turn with the head */
   {let m=0;for(let i=0;i<n*3;i++)m=Math.max(m,Math.abs(W[i]));HMB.wmax=m}
   /* skin colour: lighter palms and soles, pinker knuckles, knees and elbows, nails */
   const lt=i=>MB.lt[i]/1e4;const sk=skinCol(dn);const col=new Array(n);for(let i=0;i<n;i++){const g=MB.gc[i];let c=sk;const t=lt(i);

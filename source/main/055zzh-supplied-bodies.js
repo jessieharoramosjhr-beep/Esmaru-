@@ -22,7 +22,10 @@
    a gut is well past that [G]). docs/BODY-SHAPE.md §7.
    Starved (Jessie, 16 Dec: a starved man and a starved woman): starve1 (055zzj, 0..1) moves a body from its sculpt to
    that sex's starved sculpt (starved.json, a target only); the generic low-fat and low-muscle macros fade for that
-   share. Where a halfway body exists (starved-mid.json; for the men, the first starved man), it is the sculpt at starve1 ½. The native band and
+   share. Since 28 Dec 2026 the starved bodies are drawn over a real skeleton (Jessie: "you should be able to see the tailbone ...
+   everything"; tools/people/starved, docs/plans/BODY-TYPES.md), and starved.json also says how far each point of the detailed skin
+   stands off the body by then (`off`, one list per level): the ribs, the spine and the hip rims come in, the muscles go out, by starve1.
+   Where a halfway body exists (starved-mid.json; for the men, the first starved man), it is the sculpt at starve1 ½. The native band and
    underlinen are not drawn over the sculpts' own (below). */
 const SUPPLIED_BODY = (() => {
   const api = { ready: false, error: null, built: 0, native: 0, last: null, keys: { f: 'woman1', m: 'man1' } };
@@ -41,7 +44,7 @@ const SUPPLIED_BODY = (() => {
   function register(sex) {
     const D = DATA[sex]; if (!D || !mhbInit()) return false; const name = 'supplied/' + D.meta.key;
     if (!MB.T[name]) { const t = D.meta.target; MB.T[name] = { i: new Uint16Array(b64(t.i)), o: new Int16Array(b64(t.o)), s: t.s }; MHB.JT[name] = D.meta.JT; }
-    for (const F of [FAT[sex], STARVE[sex], MID[sex]]) if (F && !MB.T['supplied/' + F.key]) { const t = F.target; MB.T['supplied/' + F.key] = smoothFrom(name, { i: new Uint16Array(b64(t.i)), o: new Int16Array(b64(t.o)), s: t.s }); MHB.JT['supplied/' + F.key] = F.JT; }
+    for (const F of [FAT[sex], STARVE[sex], MID[sex]]) if (F && !MB.T['supplied/' + F.key]) { const t = F.target; MB.T['supplied/' + F.key] = smoothFrom(name, { i: new Uint16Array(b64(t.i)), o: new Int16Array(b64(t.o)), s: t.s }, F.sm); MHB.JT['supplied/' + F.key] = F.JT; }
     return true;
   }
   /* Each extra sculpt (max weight, starved) was fitted with its own underwear on, so its target carries the ridges of
@@ -50,7 +53,8 @@ const SUPPLIED_BODY = (() => {
      from the base target is smoothed over the body's surface: the broad change of shape stays, both sets of underwear
      ridges leave the difference, and the base sculpt's hems sit where its skin expects them. */
   const SMOOTH_PASSES = 8;
-  function smoothFrom(baseName, T) {
+  function smoothFrom(baseName, T, passes) {
+    if (passes === 0) return T; /* a shape without underwear of its own has no ridges to lose */
     try {
       const B = MB.T[baseName], n = MB.n; if (!B || !MB.idx || !MB.R || !MB.R.b0) return T;
       const D = new Float32Array(n * 3); for (let j = 0; j < T.i.length; j++) { const i = T.i[j] * 3; D[i] += T.o[j * 3] * T.s; D[i + 1] += T.o[j * 3 + 1] * T.s; D[i + 2] += T.o[j * 3 + 2] * T.s; }
@@ -59,7 +63,7 @@ const SUPPLIED_BODY = (() => {
       const [r0, rn] = MB.R.b0, idx = MB.idx, deg = new Uint16Array(n), body = new Uint8Array(n);
       for (let t = r0; t < r0 + rn; t += 3) for (let e = 0; e < 3; e++) { const a = idx[t + e]; deg[a] += 2; body[a] = 1; }
       const S = new Float32Array(n * 3);
-      for (let it = 0; it < SMOOTH_PASSES; it++) { S.fill(0);
+      for (let it = 0; it < (passes ?? SMOOTH_PASSES); it++) { S.fill(0);
         for (let t = r0; t < r0 + rn; t += 3) for (let e = 0; e < 3; e++) { const a = idx[t + e] * 3, b = idx[t + (e + 1) % 3] * 3, c = idx[t + (e + 2) % 3] * 3;
           S[a] += D[b] + D[c]; S[a + 1] += D[b + 1] + D[c + 1]; S[a + 2] += D[b + 2] + D[c + 2]; }
         for (let i = 0; i < n; i++) if (body[i] && deg[i]) { const k = i * 3, g = 1 / deg[i]; D[k] = D[k] * .5 + S[k] * g * .5; D[k + 1] = D[k + 1] * .5 + S[k + 1] * g * .5; D[k + 2] = D[k + 2] * .5 + S[k + 2] * g * .5; } }
@@ -179,6 +183,8 @@ const SUPPLIED_BODY = (() => {
     }
     return (L.offS = A);
   }
+  /* the starved skin's own stand-off, unpacked once per level of detail */
+  function starvedOff(sex, li, nv) { const SV = STARVE[sex]; if (!SV || !SV.off || !SV.off[li]) return null; if (!SV.offA) SV.offA = []; const A = SV.offA[li] || (SV.offA[li] = new Int16Array(b64(SV.off[li]))); return A.length === nv ? A : null; }
   let PEND = null;
   { const _b = mhbBuild; mhbBuild = function (M, D, dn, age, out, skin, kid) {
     const r = _b.apply(this, arguments); PEND = null;
@@ -210,7 +216,8 @@ const SUPPLIED_BODY = (() => {
     SF.GA.forEach((q, k) => { const F = SF.FV[k]; const o = q.off * lodMul; for (let i = 0; i < n; i++) { const v = F[i]; if (v > cov[i] && !q.over16) cov[i] = v; if (v > 0 && o < lift[i]) lift[i] = o; } });
     const CL = .012;
     /* the native neck stays from just below the head's ring; the sculpt stops under it */
-    let ring = 1e9; for (let i = 0; i < n; i++) if (MB.hv[i] >= 0 && P[i * 3 + 1] < ring) ring = P[i * 3 + 1];
+    const Y0 = SF.S.y0, yOf = i => Y0 ? Y0[i] : P[i * 3 + 1]; /* y0: before a chosen part moved it (055zzjc), so the cut runs along the same ring of the neck on everybody */
+    let ring = 1e9; for (let i = 0; i < n; i++) if (MB.hv[i] >= 0 && yOf(i) < ring) ring = yOf(i);
     const neckCut = ring - meta.neckRel;
     /* place every sculpt vertex */
     const V = new Float32Array(nv * 3), C = new Float32Array(nv * 3), BO = new Uint8Array(nv), B2 = new Uint8Array(nv), WW = new Float32Array(nv), Y = new Float32Array(nv), CV = new Uint8Array(nv);
@@ -218,6 +225,7 @@ const SUPPLIED_BODY = (() => {
     /* the belly, in MakeHuman's own frame (it faces +z): hips up to the lower chest, the front of the torso */
     const gut = gutOf(dn, sex), OS = gut > .01 ? smoothOff(L) : null;
     const hy = (J.hpL[1] + J.hpR[1]) / 2, ny_ = J.neck[1], bz = (J.hpL[2] + J.hpR[2]) / 2; api.lastGut = gut;
+    const thin = tOf(dn.fat) > 0 ? 0 : Math.max(0, Math.min(1, dn.starve1 || 0)), SO = thin > .01 ? starvedOff(sex, li, nv) : null; api.lastThin = SO ? thin : 0;
     for (let k = 0; k < nv; k++) {
       const t = b0 + L.tri[k] * 3, a = idx[t], b = idx[t + 1], c = idx[t + 2]; const u = L.uv[k * 2] / 65535, v = L.uv[k * 2 + 1] / 65535, w = Math.max(0, 1 - u - v);
       let nx = N[a * 3] * u + N[b * 3] * v + N[c * 3] * w, ny = N[a * 3 + 1] * u + N[b * 3 + 1] * v + N[c * 3 + 1] * w, nz = N[a * 3 + 2] * u + N[b * 3 + 2] * v + N[c * 3 + 2] * w;
@@ -228,9 +236,10 @@ const SUPPLIED_BODY = (() => {
       if (OS) { const py = P[a * 3 + 1] * u + P[b * 3 + 1] * v + P[c * 3 + 1] * w, pz = P[a * 3 + 2] * u + P[b * 3 + 2] * v + P[c * 3 + 2] * w, h = (py - hy) / (ny_ - hy);
         const bw = gut * sst(.0, .12, h) * (1 - sst(.5, .62, h)) * sst(0, .5, pz - bz) * (BN[a] <= 1 ? 1 : 0);
         if (bw > 0) { on_ += (OS[k * 3] * OQ * s - on_) * bw; ot += (OS[k * 3 + 1] * OQ * s - ot) * bw; ob += (OS[k * 3 + 2] * OQ * s - ob) * bw; } }
+      if (SO) { on_ += (SO[k] * OQ * s - on_) * thin; ot *= 1 - thin; ob *= 1 - thin; }
       const covered = cov[a] > CL && cov[b] > CL && cov[c] > CL; CV[k] = covered ? 1 : 0;
       const lf = Math.min(lift[a], lift[b], lift[c]); if (lf < 9 && on_ > lf * .55) on_ = lf * .55; /* never through the cloth */
-      const y = P[a * 3 + 1] * u + P[b * 3 + 1] * v + P[c * 3 + 1] * w; Y[k] = y; if (y > neckCut - .02) on_ -= .0015; /* the native neck wins the overlap */
+      const y = yOf(a) * u + yOf(b) * v + yOf(c) * w; Y[k] = y; if (y > neckCut - .02) on_ -= .0015; /* the native neck wins the overlap */
       V[k * 3] = W[a * 3] * u + W[b * 3] * v + W[c * 3] * w + nx * on_ + ex * ot + fx * ob;
       V[k * 3 + 1] = W[a * 3 + 1] * u + W[b * 3 + 1] * v + W[c * 3 + 1] * w + ny * on_ + ey * ot + fy * ob;
       V[k * 3 + 2] = W[a * 3 + 2] * u + W[b * 3 + 2] * v + W[c * 3 + 2] * w + nz * on_ + ez * ot + fz * ob;
@@ -258,9 +267,9 @@ const SUPPLIED_BODY = (() => {
       for (const k of [a, b, c]) push(lin ? lv : sv, lin ? lvx : vx, lin ? lb : sb, k, lin); }
     const nk = [], nkx = []; const RG = SF.RG;
     for (let t = RG[0]; t < RG[0] + RG[1]; t += 3) { const ids = [idx[t], idx[t + 1], idx[t + 2]];
-      if (!(P[ids[0] * 3 + 1] >= neckCut && P[ids[1] * 3 + 1] >= neckCut && P[ids[2] * 3 + 1] >= neckCut)) continue;
+      const y0 = yOf(ids[0]), y1 = yOf(ids[1]), y2 = yOf(ids[2]); if (Math.max(y0, y1, y2) < neckCut || Math.min(y0, y1, y2) < neckCut - .45) continue; /* one row further down than the cut, tucked under the sculpt: no gap opens when the head turns */
       if (cov[ids[0]] > CL && cov[ids[1]] > CL && cov[ids[2]] > CL) continue;
-      for (const i of ids) { const b = BN[i], o = O[b]; nk.push(W[i * 3] - o[0], W[i * 3 + 1] - o[1], W[i * 3 + 2] - o[2], SF.WN[i * 3], SF.WN[i * 3 + 1], SF.WN[i * 3 + 2], ...(SF.col[i] || sk), b); nkx.push(i); } }
+      for (const i of ids) { const b = BN[i], o = O[b], in_ = yOf(i) < neckCut ? .004 : 0; nk.push(W[i * 3] - o[0] - N[i * 3] * in_, W[i * 3 + 1] - o[1] - N[i * 3 + 1] * in_, W[i * 3 + 2] - o[2] - N[i * 3 + 2] * in_, SF.WN[i * 3], SF.WN[i * 3 + 1], SF.WN[i * 3 + 2], ...(SF.col[i] || sk), b); nkx.push(i); } }
     /* splice into M.v over the old skin range, and shift what follows */
     const [a0, a1] = HMB.skin, start = HMB.r[0]; const tail = M.v.slice(a1 * 10); M.v.length = a0 * 10;
     for (const A of [sv, nk, lv]) for (let i = 0; i < A.length; i++) M.v.push(A[i]);

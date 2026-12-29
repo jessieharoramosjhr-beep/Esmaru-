@@ -4,6 +4,10 @@
 
 Start with [CLAUDE.md](../../CLAUDE.md), the applicable handoff, and [tests](../../tests). Run one heavy browser test at a time. After a code change, build, syntax-check, play the relevant virtual controller test, and inspect output images. Historical reports are not certification of a later build or physical device.
 
+## Heir creator
+
+Start with `node tests/made-person.cjs` and `node tests/creator-tiles.cjs files`. Run the browser suites one at a time. Check [the handoff](../HEIR-CREATOR-HANDOFF.md) for the release gates and [the control harness](../../tests/creator/kit.cjs) for the difference between layout and real rendering tests.
+
 ## All runnable tests
 
 - [tests/alvaro-body.cjs](../../tests/alvaro-body.cjs)
@@ -33,6 +37,10 @@ Start with [CLAUDE.md](../../CLAUDE.md), the applicable handoff, and [tests](../
 - [tests/controller-gravity.cjs](../../tests/controller-gravity.cjs)
 - [tests/controller-resume.cjs](../../tests/controller-resume.cjs)
 - [tests/controller-world-fixes.cjs](../../tests/controller-world-fixes.cjs)
+- [tests/creator-pad.cjs](../../tests/creator-pad.cjs)
+- [tests/creator-pages.cjs](../../tests/creator-pages.cjs)
+- [tests/creator-tiles.cjs](../../tests/creator-tiles.cjs)
+- [tests/creator-touch.cjs](../../tests/creator-touch.cjs)
 - [tests/death-save.cjs](../../tests/death-save.cjs)
 - [tests/desire-lines.cjs](../../tests/desire-lines.cjs)
 - [tests/dev-tools.cjs](../../tests/dev-tools.cjs)
@@ -54,6 +62,8 @@ Start with [CLAUDE.md](../../CLAUDE.md), the applicable handoff, and [tests](../
 - [tests/gravity.cjs](../../tests/gravity.cjs)
 - [tests/ground-combat.cjs](../../tests/ground-combat.cjs)
 - [tests/heed-play.cjs](../../tests/heed-play.cjs)
+- [tests/heir-roads.cjs](../../tests/heir-roads.cjs)
+- [tests/heirs-creator.cjs](../../tests/heirs-creator.cjs)
 - [tests/holding-house.cjs](../../tests/holding-house.cjs)
 - [tests/houses-check.cjs](../../tests/houses-check.cjs)
 - [tests/hunger-body.cjs](../../tests/hunger-body.cjs)
@@ -77,6 +87,8 @@ Start with [CLAUDE.md](../../CLAUDE.md), the applicable handoff, and [tests](../
 - [tests/lisuna-warning.cjs](../../tests/lisuna-warning.cjs)
 - [tests/living-web.cjs](../../tests/living-web.cjs)
 - [tests/low-run.cjs](../../tests/low-run.cjs)
+- [tests/made-draw.cjs](../../tests/made-draw.cjs)
+- [tests/made-person.cjs](../../tests/made-person.cjs)
 - [tests/mateo-body.cjs](../../tests/mateo-body.cjs)
 - [tests/mateo-linen.cjs](../../tests/mateo-linen.cjs)
 - [tests/model-sheets.cjs](../../tests/model-sheets.cjs)

@@ -13,28 +13,31 @@
 const PEOPLEHAIR16 = (() => {
   const S16 = STRAND16, api = { on: true, err: null, draws: 0, bare: 0, last: null }, FAR = 42;
   /* everyone with a head of hair of their own */
-  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen', 'aulinai', 'aulinai-before', 'gil', 'arkaitz', 'samuel', 'battista', 'ines', 'diego', 'fray-tomas', 'avela', 'ralena-sister', 'sisters-husband', 'raider']);
+  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen', 'aulinai', 'aulinai-before', 'gil', 'arkaitz', 'samuel', 'battista', 'ines', 'diego', 'fray-tomas', 'avela', 'ralena-sister', 'sisters-husband', 'raider', 'ndambi', 'yusuf', 'ndasaro-b', 'ndasaro-c', 'ndasaro-d', 'granada-b', 'granada-c', 'granada-d']);
   /* the four beside her in Ralena's memory of the raid (055zzzl), by the ids it makes them from (Jessie, 28 Dec 2026) */
   const RAID = { 'memory.father': 'avela', 'memory.sister': 'ralena-sister', 'memory.brother': 'sisters-husband', 'memory.raider': 'raider' };
   const slugs = new Map(), state = new WeakMap(), wear = new Map();
   /* the name a person goes by in the cast: 'mira-vale' for Ralena. Looked up once a person */
   function slug(dn) {
-    let s = slugs.get(dn.uid); if (s && s.id === dn.castId && s.wear === dn.storyWear16 && s.was === dn.before16) return s.slug; let n = '';
-    if (RAID[dn.castId]) n = RAID[dn.castId]; else if (dn.castId && String(dn.castId).startsWith('orig.')) n = String(dn.castId).slice(5); else if (dn.castId && String(dn.castId).startsWith('crew.')) n = String(dn.castId).slice(5); /* the ship's company: 'crew.gil' is 'gil' (who of them has a model of their own: OWN) */ else try { n = (dn.storyWear16 || originalWearName(dn) || '').toLowerCase().replace(/[^a-z]+/g, '-'); } catch (_) {}
+    let s = slugs.get(dn.uid); if (s && s.id === dn.castId && s.who === dn.who16 && s.wear === dn.storyWear16 && s.was === dn.before16) return s.slug; let n = '';
+    if ((dn.who16 || RAID[dn.castId])) n = dn.who16 || RAID[dn.castId]; /* who16: Ndambi and Yusuf, who come on the second ship (docs/SECOND-SHIP.md): named by the ship that brings them */ else if (dn.castId && String(dn.castId).startsWith('orig.')) n = String(dn.castId).slice(5); else if (dn.castId && String(dn.castId).startsWith('crew.')) n = String(dn.castId).slice(5); /* the ship's company: 'crew.gil' is 'gil' (who of them has a model of their own: OWN) */ else try { n = (dn.storyWear16 || originalWearName(dn) || '').toLowerCase().replace(/[^a-z]+/g, '-'); } catch (_) {}
     if (n === 'mira-vale' && dn.hhOriginalAge < 45) n = 'ralena-young'; /* Ralena is old and white-haired now (Jessie, 24 Dec 2026); in her memory of the raid (055zzzl) she is thirty-two and dark: a model of her own */
     if (slugs.size > 400) slugs.clear(); if (n === 'aulinai' && dn.before16) n = 'aulinai-before'; /* the living, brown Aulinai, kept for flashbacks (Jessie, 24 Dec 2026): dna.before16. In the story as it is played she is Pale */
-    slugs.set(dn.uid, { id: dn.castId, wear: dn.storyWear16, was: dn.before16, slug: n }); return n;
+    slugs.set(dn.uid, { id: dn.castId, who: dn.who16, wear: dn.storyWear16, was: dn.before16, slug: n }); return n;
   }
   /* the head of hair a person wears, or null: not for the leads (their own modules), nor for the pale, who are drawn as they are */
-  function fileOf(dn) {
-    if (!api.on || !S16.on() || !dn || dn.cann || dn.castId === 'orig.lisuna' || dn.castId === 'pc.founder') return null; if (typeof FAM !== 'undefined' && dn === FAM.dna) return null;
+  function fileOf(dn, age) {
+    if (!api.on || !S16.on() || !dn || dn.cann || dn.castId === 'orig.lisuna' || dn.castId === 'pc.founder') return null;
+    /* a made face (055zzz7g) comes before the player is shut out of the people's hair: the heir is FAM.dna */
+    if (dn.face16 && typeof MADEDRAW16 !== 'undefined' && MADEDRAW16.wants(dn, age)) return MADEDRAW16.name(dn);
+    if (typeof FAM !== 'undefined' && dn === FAM.dna) return null;
     const s = slug(dn); return s && OWN.has(s) ? s : null;
   }
   api.fileOf = fileOf; api.own = OWN; S16.takes = dn => { const f = fileOf(dn); if (!f) return false; const e = S16.sets.get(f); return !e || e.state >= 0; };
   /* what is on the head, noted as the mesh is built */
   if (typeof phase3Hair === 'function') {
     const hair0 = phase3Hair;
-    phase3Hair = function (M, D, dn, age, out) { try { if (dn && fileOf(dn)) wear.set(dn.uid, out && out.head || 'none'); } catch (_) {} return hair0.apply(this, arguments); };
+    phase3Hair = function (M, D, dn, age, out) { try { if (dn && fileOf(dn, age)) wear.set(dn.uid, out && out.head || 'none'); } catch (_) {} return hair0.apply(this, arguments); };
   }
   /* the body's program learns to leave the old hair out (1), or skin, face and hair for someone with a model of their own (2,
      PEOPLE16, 055zzz7b): those triangles are sent off the picture */
@@ -48,16 +51,17 @@ const PEOPLEHAIR16 = (() => {
     HU.prog = null;
   }
   const COVER = new Set(['hood', 'coif', 'veil']), BRIM = new Set(['cap', 'straw', 'kettle', 'chaperon']), HAT = [.052, -.32, 0];
+  const WORN = { set: null, slug: null, off: 0 };   /* the sewn clothes of a made person have no veil or hood in them: with those on, the old wardrobe's is gone, and what it hid has to be seen (28 Dec 2026: a bare painted scalp) */
   let frame = 0, sims = 0, mine = null;
   HH.on('render:before', function () { frame++; sims = 0; }, { id: 'render@peoplehair16', owner: 'claudeB', order: 6, stage: 'render#light116' });
   const skip = o => !!(o && (o.eyes16 || o.armsOnly63 || o.legsOnly1411));
   HH.on('drawHumanMesh:before', function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, opts, L) {
     mine = null; const u = HU.prog && HU.prog.u; if (!u || !u.uBare16) return;
     try {
-      const f = dn && !skip(opts) && (age ?? 30) > 12 ? fileOf(dn) : null, d = f ? Math.hypot(x - camEx, z - camEz) : 0; let bare = 0;
+      const f = dn && !skip(opts) && ((age ?? 30) > 12 || dn.face16) ? fileOf(dn, age) : null, d = f ? Math.hypot(x - camEx, z - camEz) : 0; let bare = 0;
       if (f) {   /* their own face and their own hair come together: the hair is groomed on that head */
         const P = typeof PEOPLE16 !== 'undefined' ? PEOPLE16.take(dn, f, d, opts) : undefined;
-        if (P !== null && d < FAR) { const e = S16.set(f), hood = COVER.has(wear.get(dn.uid)); if (e.state === 1 && S16.pictured()) { if (!hood) mine = e; bare = P ? 2 : hood ? 0 : 1; } else if (P) PEOPLE16.drop(); if (bare) api.bare++; }
+        if (P !== null && d < FAR) { const e = S16.set(f), hood = COVER.has(wear.get(dn.uid)) && !(dn.face16 && typeof WEAR16 !== 'undefined' && WEAR16.worn && WEAR16.worn(dn, age, ok, d, WORN)); if (e.state === 1 && S16.pictured()) { if (!hood) mine = e; bare = P ? 2 : hood ? 0 : 1; } else if (P) PEOPLE16.drop(); if (bare) api.bare++; }
       }
       gl.useProgram(HU.prog.p); gl.uniform1f(u.uBare16, bare);
     } catch (e) { mine = null; api.err = String(e && e.stack || e).slice(0, 300); }
