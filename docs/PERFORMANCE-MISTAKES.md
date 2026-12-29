@@ -44,6 +44,8 @@ This was the commonest one, and it is what Jessie felt as a freeze.
 - **Near is a second first time.** A person's body was there, and still the picture stopped once more at ten metres: their fine hands were fitted to their wrists, and their hair stood still for sixteen seconds of its own time to
   find out how it hangs, all in the picture in which they were first seen near. Look for `if (!x.made) x.made = …` inside anything that draws, and give it a way to be done beforehand.
 - A step has to be small in the worst case too. One of the forty steps of a body was still 120 ms, because it was one loop over everything.
+- **Write a new mesh once, where it goes.** A plant's points were copied into a second list, sorted back into the first and copied a third time for the chip: 3.1 ms for 12,000 triangles instead of .9, in the picture in which it is first seen
+  (`leaf16Sort`, `055zzzzz5`; 1.14.53). The same numbers in the same order, proven byte for byte: `tests/mission-mesh.cjs`, `?mesh75=old`.
 - **Is there something to take it from already?** A second body was made for the measures alone while one with the very same measures lay in the list. Ask the list before you make anything.
 - **The same result, proven.** Make it both ways and compare every number (`tools/perf/same-bodies.cjs`). A difference means something is shared between the steps (section 6).
 
@@ -95,6 +97,10 @@ Every plant asked its age when the hour turned; five of the Pale bled in the sam
 - **One writer for one thing on the page.** Five modules wrote the card of the next goal one over the other, in every picture. If you must change what another module writes, change its text before it writes, or let both write into
   a value that goes on the page once (`055zzzzzzzd`).
 - **Look whether it is in view first.** 38 houses were drawn and up to 35 of them stood behind the player.
+- **Metres don't say how large somebody is in the picture.** Hair, hands, lashes and hanging cloth chose their finest form by distance, with distances found on a computer's screen. A phone has half as many points up and down, so it was given
+  far more than it can show. Ask how many metres one point of the picture covers (`HH.bySize16.point`, `055zzzzzzz8`; `?bysize=0`): it knows the lens and the sharpness too. **And measure each part alone:** hair, hands and lashes spared nearly all of it and
+  nobody could tell; cloth spared the least and was the only one that showed.
+- **Cloth that is worked out in every second picture has to go along in the one between,** or a walker's skirt hangs a step behind the legs. And what was added is taken off again before the next step, or it becomes speed (`carryBetweenSteps`, `055zzz7c`).
 - **Every new shader goes in the book** (`tools/perf/shader-book.cjs`), or it is built in the middle of play.
 - **The quality setting is not the device.** An iPhone on Balanced loaded pictures of a computer's size, 182 MB that were never seen. Ask `iosGpu131` or `deviceMemory`.
 - **Something that moves by at most one step a picture is slower on a slow device.** Aulinai went to the next step of her path and threw away what was left of the picture's time; Lisuna's own walk is worked out in sixtieths and loses nothing. With 8 pictures a second Lisuna caught up with her (3.08 m, 1.14.40). Use up the whole time of the picture in a loop (`left` in `055zzzb`, 1.14.45), and play a chase once with few pictures a second.
@@ -130,6 +136,15 @@ picture, what it was doing, and every body made. Read its header first.
 - **Count as well as time.** How many bodies, questions, new things and triangles is the same on every machine; milliseconds are not.
 - **Test with the settings players have.** "Reduce motion" is on for everybody until they turn it off (`DEF.reduce` in 000), and our tests turn it off. A slow turn of the lens looked right in the test and did not
   exist for anybody who plays (29 Dec). Leave the settings alone, or test both ways.
+- **A test may be measuring with the thing switched off.** `keilan-clothes` opens the game as a computer, where nothing of `HH.bySize16` is on: it would have passed whatever that did. Give such a test the switch in the address (`QUERY='&bysize=1'`), and let a
+  test say whether the thing is on. In the same way a sharpness set by hand (`SMOOTH16.Z.s`) counts for nothing while `autoPerf` is off: ask for two sizes of the canvas.
+- **A test that saves pictures never leaves out `generateMipmap` or `copyTexImage2D`,** not even while it is blind. A texture made meanwhile stays without its smaller copies for good, and the chip then paints cloth black and hair not at all. Both halves of our
+  comparison were wrong in the same way, so they matched, and the test said ALL PASS over a supper of shorn people in black. Jessie saw it at once: "Why does their clothing look black?" (29 Dec 2026). Leaving them out is for timing only (`tools/perf/play.cjs`, where
+  nobody looks). `tests/by-size.cjs` counts such textures now (`hollow`). And hold a test's picture beside the game's own (`qa/`) before you believe it: two halves that agree can both be wrong.
+- **Two drawings of the same moment need every clock held,** not only `performance.now`. Cloth takes one step a picture by `ISW117.frame`; the body studio counts those with a clock of its own, so between two drawings the skirt went on and 37 of a hundred points
+  differed with nothing changed. And inside the test's own loop it did not count at all: skirts took half their steps and slid off the hips, which looked like a fault of the game. Draw everything twice the same way first: that has to come out equal. And give the page the
+  settings of the device it stands for (`quality`), or it compares with a form no phone ever had (`tests/by-size-walk.cjs`, 29 Dec).
+- **Save each picture as soon as it is painted.** A comparison of twelve views ran out of its twenty minutes on a slow computer and left nothing behind.
 - **Say what was not measured.** Nothing here has been measured on a real iPhone or Chromebook. Settings, "How smoothly it ran here" tells it on the device.
 
 ## When you find a new one

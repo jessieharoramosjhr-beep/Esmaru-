@@ -120,6 +120,12 @@
 | [tools/briefs/update-2026-12-28s-skip.json](../../../tools/briefs/update-2026-12-28s-skip.json) | 1312 |
 | [tools/briefs/update-2026-12-28t-first-sight.json](../../../tools/briefs/update-2026-12-28t-first-sight.json) | 1665 |
 | [tools/briefs/update-2026-12-29-wind.json](../../../tools/briefs/update-2026-12-29-wind.json) | 3584 |
+| [tools/briefs/update-2026-12-29a-by-size.json](../../../tools/briefs/update-2026-12-29a-by-size.json) | 1899 |
 | [tools/briefs/update-2026-12-29a-footing.json](../../../tools/briefs/update-2026-12-29a-footing.json) | 2429 |
 | [tools/briefs/update-2026-12-29b-roll.json](../../../tools/briefs/update-2026-12-29b-roll.json) | 1601 |
 | [tools/briefs/update-2026-12-29c-fall-voice.json](../../../tools/briefs/update-2026-12-29c-fall-voice.json) | 1545 |
+| [tools/briefs/update-2026-12-29d-halen-reed.json](../../../tools/briefs/update-2026-12-29d-halen-reed.json) | 4063 |
+| [tools/briefs/update-2026-12-29e-halen-night.json](../../../tools/briefs/update-2026-12-29e-halen-night.json) | 3323 |
+| [tools/briefs/update-2026-12-29f-halen-fur.json](../../../tools/briefs/update-2026-12-29f-halen-fur.json) | 2663 |
+| [tools/briefs/update-2026-12-29g-halen-face.json](../../../tools/briefs/update-2026-12-29g-halen-face.json) | 2089 |
+| [tools/briefs/update-2026-12-29h-hills-breath-falls.json](../../../tools/briefs/update-2026-12-29h-hills-breath-falls.json) | 2839 |

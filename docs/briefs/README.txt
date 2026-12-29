@@ -221,3 +221,5 @@ on the signs that lead to her, the Eagle Eye in free play, the recorded voices, 
 plays there for now: Bible, Gameplay and Controller, Music, Reference Art and Development Notes. The others are untouched.
 
 29 December 2026 · The gust you can hear. Game Bible, Gameplay and Controller, Music and Development Notes cover wind in the open, in trees and through doors. See tools/briefs/update-2026-12-29-wind.json and docs/ISLAND-WIND.md.
+
+29 December 2026 · Detail by size in the picture. Development Notes open with a page on how people are drawn on phones and Chromebooks (work sheet 74). See tools/briefs/update-2026-12-29a-by-size.json and docs/PERFORMANCE.md.

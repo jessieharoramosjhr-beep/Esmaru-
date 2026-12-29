@@ -263,6 +263,27 @@ different.
 **The card of the next goal (`objectiveTick837`, `055zzzzzzzd` part 5).** Five modules wrote it one over the other in every picture, and each writing made the browser look at the page. It is worked out ten times a second now, its words are
 gathered, and they go on the page once, when they are others (`tests/quiet-screen.cjs` 4c).
 
+## People who are small in the picture (1.14.54)
+**Detail by size, not by distance (`HH.bySize16`, `055zzzzzzz8`; `?bysize=0`, and `?bysize=1` for a computer).** Phones and Chromebooks only. **[M]** How fine somebody's hair, hands, lashes and clothes were drawn went by metres. But a phone that
+has lowered its sharpness has 234 points from top to bottom where a computer has a thousand, and a lens that comes close makes somebody large who stands far off. `HH.bySize16.point(vp, distance)` says how many metres one point of the
+picture covers there, from the lens and the height that is drawn; whatever is finer than a point can show is left out.
+
+| Part | Limit, metres in one point | What happens beyond it |
+|---|---|---|
+| Hair, every lock | .0075 (`hair`) | the shorter list of locks |
+| Its soft edge | .0060 (`soft`); from .0016 (`whole`) over the three outer layers only | |
+| Hands | .0022 (`hand`) | the plain hand |
+| Lashes and brows | .0030 (`fine`) | left out |
+| Cloth, in a scene | .0085 (`cloth`), .030 (`sheet`); .0120 (`stems`) | the middle and the coarsest sheet; fewer sides to a rush stem |
+| Cloth, outside a scene | the old distances stay, size can only add to them | |
+| How often cloth moves | .010 (`sim`), .020 (`turns`), .045 (`lies`) | plainer steps, every second picture (it goes along with the hips in between), hanging still |
+
+*The birthday supper, six views, at an iPhone's sharpest and coarsest picture (`tests/by-size.cjs`):* **1,529,000 triangles a picture instead of 1,824,000.** At the coarsest the views down the table go from about 1,890,000 to 1,525,000. Of a hundred
+points at most .32 are visibly another colour, and the brightness is the same to .02 of 255. It has not been timed on a phone.
+- **The limits were measured one by one** (table in [the handoff](distance-74.md)). All together hid that one of them, cloth at .0016, was behind nearly every point that changed (2.8 to 3.1 of a hundred), while hair, hands and lashes cost nothing
+  that can be seen and spare more. Hair at .0050 would have spared another 290,000, but brow curls and part of a plait were gone: not taken.
+- **A new limit is looked at, not only counted:** at the sharpest and the coarsest picture, faces and hair enlarged, on whole textures ([mistakes](PERFORMANCE-MISTAKES.md)).
+
 ## Rules for everything new
 1. **Never ask the chip** (`getParameter`, `isEnabled`, `getUniform`, `getError`, `readPixels`, `checkFramebufferStatus`)
    while playing. The layer answers the common ones; the others still stop the game.
@@ -287,6 +308,7 @@ gathered, and they go on the page once, when they are others (`tests/quiet-scree
 **What a test browser on a computer without a graphics chip gets wrong.** It paints with the processor and falls behind; the page then waits for it, up
 to 31 seconds, and that looks like a stop of the game. Leaving out `drawArrays` and `drawElements` is not enough: also leave out `clear`, `generateMipmap`,
 `copyTexImage2D`, `copyTexSubImage2D` and the instanced draws, or read only the processor's profile.
+**Only while you time.** A test that saves or compares pictures must let `generateMipmap` and the copies through from the first picture on, or cloth comes out black and hair is missing (29 Dec, [mistakes](PERFORMANCE-MISTAKES.md)).
 
 ```
 FROM=homeward SECS=70 WALK=1 node tools/perf/play.cjs      plays one mission (or the supper) with the controller: the long pictures and what each was doing
@@ -382,6 +404,9 @@ Work sheet row 58. Branch `claude/kind-turing-ar6khu`; everything named under "T
 | `tests/still-cloth.cjs` | Seated people's clothes lie still, keep out of the body, go with an arm and come back to the same folds; after a cut they lie in place in the first picture |
 | `tests/rooms-in-steps.cjs` | No picture waits long for a room; the room is there before you are; the shell never gives way to nothing; the same light |
 | `tests/held-plants.cjs` | Plants kept from picture to picture: none missing that could be seen, all where they stood, a felled tree gone at once, the same picture |
+| `tests/by-size.cjs` | The supper from six places, sharp and coarse, drawn with everything and by size: triangles, points that are visibly another colour, brightness, and that no texture is without its smaller copies |
+| `tests/by-size-walk.cjs` (`HIGH=234`) | Lisuna, a woman in rush and a man in a cloak walk from 2 to 12 metres away, each moment drawn both ways |
+| `tests/by-size-policy.cjs` | Which device has it, the limits, and cloth that goes with the hips between two steps |
 | `tests/plain-rules.cjs` | Seven states of the page look the same with the old rules and the new |
 | `tests/true-light.cjs` (`PART=reach`) | Close shadows keep their reach beside water; lights without numbers are left out |
 | `node tools/perf/tour.cjs` | Every mission: first picture, processor cost, draws, memory |
@@ -389,7 +414,6 @@ Work sheet row 58. Branch `claude/kind-turing-ar6khu`; everything named under "T
 **Not measured on a real phone or Chromebook.** The milliseconds above are a computer's.
 
 **What is left** has its own numbers on the [work sheet](unfinished-work.md):
-1. **74**: fewer triangles for people who are small in the picture (written, `055zzzzzzz8-by-size.js` and a few lines in `055zzz7c` on the side branch; not tested, not looked at).
-2. **75**: every mission walked as an iPhone 13 and as a Chromebook, and the waits that are known: a whole save (.04 to .07 s every half minute, .18 s at the end of the supper), the town's round every
+1. **75**: every mission walked as an iPhone 13 and as a Chromebook, and the waits that are known: a whole save (.04 to .07 s every half minute, .18 s at the end of the supper), the town's round every
    three seconds (up to .065 s), a mattress placed in the supper, somebody's clothes measured in one piece, a change of sharpness.
-3. **76**: small faults in the picture, seen while measuring.
+2. **76**: small faults in the picture, seen while measuring.

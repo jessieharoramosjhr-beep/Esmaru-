@@ -4,7 +4,7 @@
 
 | Path | Bytes |
 |---|---:|
-| [docs/scripts/README.md](../../scripts/README.md) | 10389 |
+| [docs/scripts/README.md](../../scripts/README.md) | 10429 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/Esmaru_A_Broken_Thread_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/a-broken-thread/Esmaru_A_Broken_Thread_Playable_Scene_and_Voice_Lines.docx) | 131315 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/README.md](../../scripts/lisuna/day-01/a-broken-thread/README.md) | 805 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/dialogue.md](../../scripts/lisuna/day-01/a-broken-thread/dialogue.md) | 1771 |
@@ -28,7 +28,7 @@
 | [docs/scripts/lisuna/day-01/follow-aulinai/elevenlabs.md](../../scripts/lisuna/day-01/follow-aulinai/elevenlabs.md) | 5126 |
 | [docs/scripts/lisuna/day-01/four-doors/Esmaru_Four_Doors_ElevenLabs_for_iPhone.docx](../../scripts/lisuna/day-01/four-doors/Esmaru_Four_Doors_ElevenLabs_for_iPhone.docx) | 39862 |
 | [docs/scripts/lisuna/day-01/four-doors/Esmaru_Four_Doors_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/four-doors/Esmaru_Four_Doors_Playable_Scene_and_Voice_Lines.docx) | 56574 |
-| [docs/scripts/lisuna/day-01/four-doors/README.md](../../scripts/lisuna/day-01/four-doors/README.md) | 2737 |
+| [docs/scripts/lisuna/day-01/four-doors/README.md](../../scripts/lisuna/day-01/four-doors/README.md) | 7801 |
 | [docs/scripts/lisuna/day-01/four-doors/dialogue.md](../../scripts/lisuna/day-01/four-doors/dialogue.md) | 2680 |
 | [docs/scripts/lisuna/day-01/four-doors/elevenlabs.md](../../scripts/lisuna/day-01/four-doors/elevenlabs.md) | 9249 |
 | [docs/scripts/lisuna/day-01/the-cliff-watch/Esmaru_The_Cliff_Watch_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/the-cliff-watch/Esmaru_The_Cliff_Watch_Playable_Scene_and_Voice_Lines.docx) | 320954 |

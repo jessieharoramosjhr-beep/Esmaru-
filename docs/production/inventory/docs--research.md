@@ -4,16 +4,17 @@
 
 | Path | Bytes |
 |---|---:|
-| [docs/research/BODY-ANATOMY.md](../../research/BODY-ANATOMY.md) | 39014 |
+| [docs/research/BODY-ANATOMY.md](../../research/BODY-ANATOMY.md) | 39085 |
 | [docs/research/CASTILIAN-DRESS.md](../../research/CASTILIAN-DRESS.md) | 29521 |
 | [docs/research/CASTILIAN-FACES.md](../../research/CASTILIAN-FACES.md) | 43586 |
 | [docs/research/CLOTH-MATERIALS.md](../../research/CLOTH-MATERIALS.md) | 5525 |
 | [docs/research/DRINK-AND-HUNGER.md](../../research/DRINK-AND-HUNGER.md) | 3284 |
+| [docs/research/FIRST-ISLANDERS-FACES.md](../../research/FIRST-ISLANDERS-FACES.md) | 6354 |
 | [docs/research/HAIR-LOOK.md](../../research/HAIR-LOOK.md) | 11149 |
 | [docs/research/HAIR-MOTION.md](../../research/HAIR-MOTION.md) | 7283 |
 | [docs/research/NDAMBI-AND-YUSUF.md](../../research/NDAMBI-AND-YUSUF.md) | 26575 |
 | [docs/research/NOSE-ANATOMY.md](../../research/NOSE-ANATOMY.md) | 22869 |
-| [docs/research/PEOPLE-LOOK.md](../../research/PEOPLE-LOOK.md) | 12667 |
+| [docs/research/PEOPLE-LOOK.md](../../research/PEOPLE-LOOK.md) | 12809 |
 | [docs/research/captivity-and-survival.md](../../research/captivity-and-survival.md) | 14144 |
 | [docs/research/movement/anatomy.md](../../research/movement/anatomy.md) | 56919 |
 | [docs/research/movement/blows-unfinished.md](../../research/movement/blows-unfinished.md) | 16804 |

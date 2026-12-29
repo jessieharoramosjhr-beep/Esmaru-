@@ -21,7 +21,7 @@
 | [docs/CINEMATIC-EMOTION.md](../../CINEMATIC-EMOTION.md) | 28028 |
 | [docs/CINEMATIC-PLAY.md](../../CINEMATIC-PLAY.md) | 12299 |
 | [docs/CLIFFS.md](../../CLIFFS.md) | 4789 |
-| [docs/CLOTHING.md](../../CLOTHING.md) | 48790 |
+| [docs/CLOTHING.md](../../CLOTHING.md) | 54550 |
 | [docs/CONTROLLER-FOLLOWUP.md](../../CONTROLLER-FOLLOWUP.md) | 3925 |
 | [docs/CONTROLLER.md](../../CONTROLLER.md) | 12151 |
 | [docs/COOKING.md](../../COOKING.md) | 9348 |
@@ -38,6 +38,7 @@
 | [docs/FOLLOWING-HER.md](../../FOLLOWING-HER.md) | 3445 |
 | [docs/GOING-HOME.md](../../GOING-HOME.md) | 15051 |
 | [docs/HAIR-AND-LOSS.md](../../HAIR-AND-LOSS.md) | 7774 |
+| [docs/HALEN.md](../../HALEN.md) | 19653 |
 | [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 215175 |
 | [docs/HANDS.md](../../HANDS.md) | 12498 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
@@ -68,7 +69,7 @@
 | [docs/MATEO.md](../../MATEO.md) | 39726 |
 | [docs/MISSION-CRAFT.md](../../MISSION-CRAFT.md) | 5649 |
 | [docs/MOVEMENT-HANDOFF.md](../../MOVEMENT-HANDOFF.md) | 32927 |
-| [docs/MOVEMENT.md](../../MOVEMENT.md) | 13619 |
+| [docs/MOVEMENT.md](../../MOVEMENT.md) | 17545 |
 | [docs/MOVIE-MODE.md](../../MOVIE-MODE.md) | 13177 |
 | [docs/NIGHT-EYES.md](../../NIGHT-EYES.md) | 8494 |
 | [docs/NIGHT-SCORE.md](../../NIGHT-SCORE.md) | 11261 |
@@ -78,13 +79,13 @@
 | [docs/PALE-FACES.md](../../PALE-FACES.md) | 6307 |
 | [docs/PALE-FEEDING.md](../../PALE-FEEDING.md) | 7788 |
 | [docs/PALE-PERFORMANCE.md](../../PALE-PERFORMANCE.md) | 10066 |
-| [docs/PERFORMANCE-MISTAKES.md](../../PERFORMANCE-MISTAKES.md) | 15919 |
-| [docs/PERFORMANCE.md](../../PERFORMANCE.md) | 38696 |
+| [docs/PERFORMANCE-MISTAKES.md](../../PERFORMANCE-MISTAKES.md) | 19105 |
+| [docs/PERFORMANCE.md](../../PERFORMANCE.md) | 41536 |
 | [docs/PLACE-SOUND.md](../../PLACE-SOUND.md) | 4631 |
 | [docs/PLANTS.md](../../PLANTS.md) | 51879 |
 | [docs/RIVER-BATHING.md](../../RIVER-BATHING.md) | 5051 |
 | [docs/ROCKSTAR-STANDARD.md](../../ROCKSTAR-STANDARD.md) | 13780 |
-| [docs/RUNNING.md](../../RUNNING.md) | 13536 |
+| [docs/RUNNING.md](../../RUNNING.md) | 19850 |
 | [docs/SEA-CAVES.md](../../SEA-CAVES.md) | 19645 |
 | [docs/SECOND-SHIP.md](../../SECOND-SHIP.md) | 5441 |
 | [docs/SHEPHERDS-POLE.md](../../SHEPHERDS-POLE.md) | 11916 |
@@ -104,6 +105,7 @@
 | [docs/WORLD-SERVICES-AND-SAVES.md](../../WORLD-SERVICES-AND-SAVES.md) | 3220 |
 | [docs/WORN-PATHS.md](../../WORN-PATHS.md) | 11643 |
 | [docs/WOUNDS.md](../../WOUNDS.md) | 15330 |
+| [docs/distance-74.md](../../distance-74.md) | 15194 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 71548 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 81155 |
