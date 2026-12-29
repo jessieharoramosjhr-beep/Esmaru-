@@ -605,11 +605,11 @@ HH.stride16 = (() => {
   let hush = 0; const sw16 = stanceWeight16, stand16 = t => sw16(!!CB.crouch, t); stanceWeight16 = function (l, t) { return hush ? 0 : sw16(l, t); };
   HH.on('poseBones:pose', function (A, D, dn, o) {
     const F = CUR.F; if (!F || CUR.dn !== dn || !A || !(F.low > .001)) return;
-    if (o && (o.air124 || A.air124)) { if (A.legs) { const k = F.low * F.low, L = A.legs; for (let i = 0; i < 4; i++) L[i] = lerp(L[i], i & 1 ? -1.35 : .75, k); A.P0[0] -= .262 * D.legLen * k; A.T1[0] = lerp(A.T1[0], -.34, k); } return; }   /* a jump out of a crouch: the legs stretch as she leaves */
+    if (o && (o.air124 || A.air124)) { if (A.legs) { const k = F.low * F.low, L = A.legs; for (let i = 0; i < 4; i++) L[i] = lerp(L[i], i & 1 ? -1.35 : .75, k); A.P0[0] -= .325 * D.legLen * k; A.T1[0] = lerp(A.T1[0], -.34, k); } return; }   /* a jump out of a crouch: the legs stretch as she leaves */
     if (A.legs) return;
     try {
       const k = F.low, ph = F.ph, s = sin(ph), v = F.v, mv = ss(.05, 1.1, v), fast = ss(1.65, 3.38, v) * mv, up = max(0, F.inc) * F.w, dn1 = max(0, -F.inc) * F.w, side = abs(F.cross) * F.w, T = A.T1, H = A.H1, Q = A.P0;
-      Q[0] -= (.262 + .012 * mv - .02 * fast - .03 * up) * D.legLen * k; if (v < .3) Q[0] += sin((A.t || 0) * 1.5) * .006 * (1 - mv) * k;
+      Q[0] -= (.325 + .010 * mv - .050 * fast - .05 * up) * D.legLen * k; if (v < .3) Q[0] += sin((A.t || 0) * 1.5) * .006 * (1 - mv) * k;
       Q[2] = lerp(Q[2] || 0, -s * .08 * mv, k); Q[3] = lerp(Q[3] || 0, -sin(ph - .63) * .04 * mv, k); if (side > .02) Q[3] += .20 * F.cross * F.w * k;
       /* uphill the trunk leans over the front foot, downhill it comes back over the heels */
       const lean = .34 + .06 * mv + .075 * fast + .34 * min(.5, up) - .42 * min(.5, dn1), h0 = H[0] || 0;

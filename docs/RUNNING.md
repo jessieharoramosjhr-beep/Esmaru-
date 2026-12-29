@@ -122,6 +122,7 @@ Jessie, on an iPhone 13, a few hours after it went live: "there's been a lot of 
 - Every rule above had been tried on one real slope and one real wall. Nobody had simply run across the island, which is all small ups and downs. `node tests/open-run.cjs` does that now: sixty ways, running, crouched and walking, with the rules switched off and on.
 - What it found in 1.14.56: 18 % slower over ordinary ground, running and walking; the bar down a tenth sooner, and in the hills empty after two short runs; the body thrown into the pose of a hard landing for 8 % of the time, because any step down of 1.6 m counted as a landing; crouched, half the breath came back.
 - Now: the slope is taken over about ten metres and the first 15 in 100 are free, a climb takes at most a quarter of the speed, crouching costs nothing extra off Lisuna's own walks, the landing pose comes only when it hurts, when jump was pressed, or when one stood still. Over ordinary ground: 24.4 m in four seconds against 25.3 without any of it, the same breath, no landing poses.
+- Crouched she was hardly lower than walking: on the slope of the test her head came down 13 cm, where the old crouch gave 48 (part of that was her feet in the earth). The hips go down a third of a leg now, five centimetres more, and her head 25 cm (`tests/her-gait.cjs` asks for 16 at least). It had been in no test I ran, only in this one, which was left for later (1.14.59).
 - A finger that tapped to crouch while the feet were off the ground for a moment (running over bumps they often are) was taken for "Land softly" and did nothing. That now counts only in a real fall (3.6 m/s down and more).
 
 ## Low down: crouching and the low run (29 Dec 2026, `055zzzzzz1`, `HH.stride16`)
@@ -139,7 +140,7 @@ Jessie, 29 Dec 2026: "Also, see how the footing would affect like crouching and 
 As soon as anybody crouched, the footing of the walk was off and an older pose drove the legs. Measured: toes 3 to 7 cm in level ground, up to 19 cm in steps, and the foot she stood on slid along at .24 to .29 m/s.
 
 ### How it is now [G, built on the above]
-- **The same legs as walking.** The crouch only says how low the hips are (.55 m instead of .75), how the back leans and where the arms are. The feet stand still, lie on the slope, look for a place and go over what is in the way; thigh and shin fold as far as the hips ask.
+- **The same legs as walking.** The crouch only says how low the hips are (.50 m instead of .75), how the back leans and where the arms are. The feet stand still, lie on the slope, look for a place and go over what is in the way; thigh and shin fold as far as the hips ask.
 - **The foot:** set down nearly flat, not on its heel; the heel rises when the shin leans further than the ankle bends. Feet a little wider, toes and knees turned a little out, so the shins do not cross. Steps 18 % shorter.
 - **On a slope:** uphill the back leans further over the front foot and the hands come near the ground; downhill she sits back over her heels; on a steep one the arms go out from the sides.
 - **Breath:** walking crouched costs 1.55 times as much, the low run 1.45. Lisuna gets her breath back slower while she is down, and on a hill it runs out sooner; so it does for everybody else who is played.
