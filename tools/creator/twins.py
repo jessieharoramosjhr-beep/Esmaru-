@@ -58,6 +58,7 @@ def build(tpl, dumps, out, g):
     t1 = time.time()
     if g in NOBODY: p.light()
     np.savez_compressed(f'{out}/{g}.npz', P=p.P, N=p.N, I=p.I, UV=p.UV, W=p.W, F=p.F, part=p.part, **(dict(ao=p.ao, cone=p.cone) if g in NOBODY else {}), eyes=p.eyes, nh=p.nh, O=p.O, K=p.K, ring=p.ring, cut=p.cut, seam=p.W0[p.t['hv'] >= 0], skull=p.skull(), names=p.t['names'], size=p.size, D=json.dumps(p.J['D']), body=d, **state, **{f'x_{k}_{q}': v for k, x in zip(('teeth', 'tongue'), p.x) for q, v in x.items()})
+    if own and hasattr(CAST[who], 'last'): import last as outline; outline.main(who, [(f'{out}/{g}.npz', f'{out}/{g}.npz')])          # and the last hand on skull, cheeks and jaw (tools/people/last.py): without it Halen's part had a jaw 9 mm beside his own
     print(g, 'made in %.0f s, light %.0f s' % (t1 - t0, time.time() - t1), 'points', len(p.P), flush=True)
 
 

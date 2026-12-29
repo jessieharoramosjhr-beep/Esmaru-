@@ -34,10 +34,10 @@ def carried(hairs, lash, t, z):
 
 def shorter(fine, k):
     """a man's lashes: k = (length of the upper ones, of the lower ones, width), as shares of Lisuna's. Everybody else keeps hers"""
-    if not k: return fine
+    if not k: return fine          # k[3], if given: mm by which the lower ones start below the wet edge of the lid (on a lid that was raised their roots stood in the white of the eye, a row of dots)
     hairs, lash = fine; out = []
     for n, (X, D, wd, tone, op) in enumerate(hairs):
-        if n < lash: f = k[0] if X[-1][1] > X[0][1] - .0006 else k[1]; X = X[0] + (X - X[0]) * f; D = D[0] + (D - D[0]) * f; wd = wd * k[2]
+        if n < lash: f = k[0] if X[-1][1] > X[0][1] - .0006 else k[1]; X = X[0] + (X - X[0]) * f; D = D[0] + (D - D[0]) * f; wd = wd * k[2]; X = X + ([0, -k[3] * 1e-3, k[3] * .3e-3] if len(k) > 3 and f == k[1] else 0.)
         out.append((X, D, wd, tone, op))
     return out, lash
 
@@ -65,8 +65,8 @@ def tuck_mouth(z, room=.0010, most=.008):
     L, moved, names = I[(part[I] == 3).all(1)], set(), [str(n) for n in z['names']]; ways = [Vector(d).normalized() for d in ((0, 0, 1), (.66, 0, .75), (-.66, 0, .75))]
     for _ in range(4):
         push = np.zeros((len(P), 3))
-        for k in (names.index('smile'), names.index('pucker')):
-            X = P + F[:, k]; t = BVHTree.FromPolygons(X.tolist(), T); lip = X[q][np.argmax(X[q, 2])]
+        for k, much in ((names.index('smile'), 1.), (names.index('smile'), .75), (names.index('smile'), .45), (names.index('pucker'), 1.)):
+            X = P + F[:, k] * much; t = BVHTree.FromPolygons(X.tolist(), T); lip = X[q][np.argmax(X[q, 2])]
             for i in q[(X[q, 2] > lip[2] - .045) & ((abs(X[q, 0]) > .024) | (X[q, 1] > lip[1] + .004))]:
                 p = Vector(X[i])
                 if sum(t.ray_cast(p + d * .0001, d, .10)[0] is None for d in ways) < 2: continue
@@ -159,12 +159,24 @@ def calm(V, I, low, high):
     k = w[inv] > 0; V['n'][k, :3] = np.round(M[inv][k] * 127).astype(V['n'].dtype); return int(k.sum())
 
 
+def frown(z, most=.85):
+    """a frown of their own in place of the shared field for the inner ends of the brows (F, column 4). That one was made for sorrow: played backwards it only slants the brows, so the game stopped it at a fifth, and nobody with a model of their own could frown
+    (Jessie, 29 Dec 2026: "when he's making that expression ... his eyebrows arch a little bit more than what you show in yours"). Measured on Halen's portrait against his calm face: the inner ends go 2.5 mm down and 2.3 mm towards each other, the outer half
+    rises 2.3, so that the arch peaks two thirds of the way out. The same field the other way round is sorrow: inner ends up, outer ends down. LOOK's `frown` turns it on, with the folds that belong to it (uFrown16 in 055zzz7a)"""
+    n = len(z['F']); F = z['F'].reshape(n, 6, 3); P = z['P'][:n]; e = z['eyes'][:, :3].mean(0); q = (P - e) * 1000; u, v = np.abs(q[:, 0]), q[:, 1]; S = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
+    up = S(-3, 5, v) * S(46, 24, v) * S(-34, -20, q[:, 2]); F[:, 4] = 0; F[:, 4, 0] = np.sign(q[:, 0]) * 2.3 * S(2.5, 9, u) * S(40, 16, u) * up; F[:, 4, 1] = (2.5 * np.exp(-((u - 9) / 14) ** 2) - 2.3 * S(27, 44, u) * S(74, 52, u)) * up; F[:, 4] /= most * 1000; z['F'] = F.reshape(z['F'].shape)
+
+
+OWN = lambda slug: ([-1. if LOOK[slug].get('frown') else -.2] if LOOK[slug].get('frown') or LOOK[slug].get('smile') else []) + ([LOOK[slug]['smile']] if LOOK[slug].get('smile') else [])      # morph's seventh and eighth numbers (055zzz7a, api.morph)
 def person(L, t, folder, dumps, grooms, slug, brow=260):
     z = dict(np.load(f'{folder}/{slug}.npz', allow_pickle=True)); pics = f'{folder}/{slug}/'; nh, O = int(z['nh']), z['O'].astype(float); J = json.load(open(f'{dumps}/{slug}.json')); W = z['W'].copy(); W[:, 19] += W[:, 26:41].sum(1); W[:, 21] += W[:, 41:56].sum(1); z['W'] = W[:, :26]
+    if LOOK[slug].get('frown'): frown(z)
+    if hasattr(CAST[slug], 'SMILE_AT'): import smile; smile.own(z, CAST[slug].SMILE_AT)
     tuck_mouth(z)
     if 'WH' not in z: under_clothes(z, J)      # a body of its own (anatomy.py) is shown bare: his clothes are fitted to it, not it to them. The old way drew his shins and hips in by up to 2.5 cm
     shade = np.ones(len(z['P'])); f = f'{grooms}/{slug}-shade.npy'; own = np.load(f) if os.path.exists(f) else shade; shade = spread_over(z['P'], own) * mouth_dark(z); z['x_teeth_at'], z['x_tongue_at'] = t['x_teeth_P'], t['x_tongue_P']; cut = float(z['cut']); high = lambda b: (0, O[b][1], 0)
-    V, I, head, sc = skin_block(z, None, shade, dict(elbow=high(4), wrist=high(19)), O[19][1] + cut, np.concatenate([t['hP'], z['P'][nh:]])); mid = z['eyes'][:, :3].mean(0) + [0, 0, .04 - t['eyes'][:, 2].mean()]; mid[0] = 0; E, EI = eye_block(z, *((34, 64) if LOOK[slug].get('sharp') else (18, 28)), mid=mid)
+    V, I, head, sc = skin_block(z, None, shade, dict(elbow=high(4), wrist=high(19)), O[19][1] + cut, np.concatenate([t['hP'], z['P'][nh:]])); mid = z['eyes'][:, :3].mean(0) + [0, 0, .04 - t['eyes'][:, 2].mean()]; mid[0] = 0; E, EI = eye_block(z, *((34, 64) if LOOK[slug].get('sharp') else (18, 28)), mid=mid, under=LOOK[slug].get('under', 0.))
+    if 'wings' in LOOK[slug]: q = np.abs(V['p'][:nh, 0]) < .030; V['k'][:nh, 1] = np.where(q, V['k'][:nh, 1] * LOOK[slug]['wings'], V['k'][:nh, 1])          # how much light comes through the wings of the nose, as a share of everyone's: full brown skin lets hardly any through, his glowed orange
     if 'WH' in z: hung(V, z, high(4)[1], O[19][1] + cut, high(19)[1])
     if 'calm' in LOOK[slug]: print('   neck evened out,', calm(V, I, *LOOK[slug]['calm']), 'points')
     fine = shorter(carried(*hair_list(L, np.load(pics + 'brows.npz'), brow), t, z), LOOK[slug].get('lash')); H, HI, hs, nl, count = pack_hairs(*fine); wr, ring = cuffs(z, O, pics + 'body.png'); P = V['p'].astype(float); a, b = I[:head // 3], I[head // 3:]; lift = z['x_lift'] if 'x_lift' in z else None; lift = lift if lift is None else np.pad(lift, ((0, len(P) - len(lift)), (0, 0))); la, lb = lighter(P, a, 7600, .0016), lighter(P, b, 4200, .0030) if lift is None else lighter(P, b, 5000, .0060, lift)
@@ -176,8 +188,8 @@ def person(L, t, folder, dumps, grooms, slug, brow=260):
     blocks, at, data = {}, 0, b''
     for nm, q in (('skin', V), ('skinI', I.astype('<u2')), ('farI', np.concatenate([la, lb]).astype('<u2')), *((('phoneI', lighter(P, b, 25500, .0012).astype('<u2')),) if len(b) > 26000 else ()), ('eye', E), ('eyeI', EI.astype('<u2')), ('hair', H), ('hairI', HI.astype('<u2')), *lay, *((('shape', sh[own]),) if 'x_shape' in z else ())): q = q.tobytes(); q += b'\0' * (-len(q) % 4); blocks[nm] = [at, len(q)]; data += q; at += len(q)
     r = lambda v: [round(float(x), 5) for x in v]; look = LOOK[slug]; q = np.argmin(((t['hP'] - [[-.032, 1.499, .056]]) ** 2).sum(1)); q2 = np.argmin(((t['hP'] - [[-.014, 1.441, .070]]) ** 2).sum(1)); K = float(z['skull'][3]) / .982; gr = skin_tone(pics)
-    js = dict(version=1, who=slug, origins=[r(o) for o in O[:26]], blocks=blocks, head=head, n=int(I.size), farHead=int(la.size), far=int(la.size + lb.size), eyes=[r(np.r_[e[:3] * G, e[3]]) for e in z['eyes']], eyeIndices=int(EI.size), fine=dict(indices=int(HI.size), lash=nl, hairs=count), morph=[round(s, 6) for s in sc], fineMorph=[round(s, 6) for s in hs],
-              hands=dict(sex=look['sex'], wr=wr, ring=ring, sk=[round(float(v), 3) for v in np.mean(ring, (0, 1))]), dims={k: round(float(v), 4) for k, v in J['D'].items() if isinstance(v, (int, float))}, iris=look['iris'], tones=look['tones'], **{k: look[k] for k in ('white', 'dry') if k in look}, eyeM=r([*(z['P'][q] * G), .043 * K]), lipM=r([*(z['P'][q2] * G), .018 * K]), tone=gr)
+    js = dict(version=1, who=slug, origins=[r(o) for o in O[:26]], blocks=blocks, head=head, n=int(I.size), farHead=int(la.size), far=int(la.size + lb.size), eyes=[r(np.r_[e[:3] * G, e[3]]) for e in z['eyes']], eyeIndices=int(EI.size), fine=dict(indices=int(HI.size), lash=nl, hairs=count), morph=[round(s, 6) for s in sc] + OWN(slug), fineMorph=[round(s, 6) for s in hs] + OWN(slug),
+              hands=dict(sex=look['sex'], wr=wr, ring=ring, sk=[round(float(v), 3) for v in np.mean(ring, (0, 1))]), dims={k: round(float(v), 4) for k, v in J['D'].items() if isinstance(v, (int, float))}, iris=look['iris'], tones=look['tones'], **{k: look[k] for k in ('white', 'dry', 'wide', 'glint', 'frown', 'smile', 'irisR', 'fill', 'rest', 'clean') if k in look}, eyeM=r([*(z['P'][q] * G), .043 * K]), lipM=r([*(z['P'][q2] * G), .018 * K]), tone=gr)
     if 'WH' in z: import anatomy; hp = anatomy.helpers(O * G); js.update(phone=blocks['phoneI'][1] // 6 * 3 if 'phoneI' in blocks else 0, helpers=[r(h[3] * G) for h in hp], helperOf=[int(h[1]) for h in hp], joints=[[int(h[0]), int(h[1]), h[2], round(-h[4][0], 4), h[4][1], round(-h[4][2], 4), round(-h[4][3], 4)] for h in hp]);
     if 'x_girdle' in z: gd = json.loads(str(z['x_girdle'])); js['helperOf'] += [3, 5] * 10; js['girdle'] = gd; gd['limb'] = limbs(V, z['x_part'])      # the shoulders' own joints and where they go for every way of holding the arm (shoulder/)
     js.update({'layers': js_lay} if js_lay else {})
