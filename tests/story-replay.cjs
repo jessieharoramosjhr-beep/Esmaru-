@@ -62,10 +62,10 @@ const server=http.createServer((req,res)=>{
     console.log('  chapters',list.chapters.join(' | '));
     console.log('  open',list.missions.join(' | '),'· locked',list.locked.length);
     assert.equal(list.chapters.length,10);assert.equal(list.chapters[0],'The Second Knock');
-    assert.deepEqual(list.missions,['The birthday supper','Follow Aulinai','Crawl to the trees','Reach the homecoming light'],'open up to the lamp her story reached');
-    assert.equal(list.locked.length,17,"21 missions, 4 open");assert.ok(list.locked.some(l=>l.id==="home"));
+    assert.deepEqual(list.missions,['Walk home','The birthday supper','Follow Aulinai','Crawl to the trees','Reach the homecoming light'],'open up to the lamp her story reached');
+    assert.equal(list.locked.length,17,"22 missions, 5 open");assert.ok(list.locked.some(l=>l.id==="home"));
     assert.ok(list.locked.every(l=>l.off&&/^Locked/.test(l.text)&&!/Go home|Pale/.test(l.text)),'locked: disabled, no name');
-    assert.deepEqual((await J('HH.story16.trace().played')).sort(),['crawl16','lamp','supper','supperReply16']);
+    assert.deepEqual((await J('HH.story16.trace().played')).sort(),['crawl16','doors16','lamp','supper','supperReply16']);
     await shot('story-list',false);
     await page.evaluate(()=>document.querySelector('#screen [data-lock16]')?.scrollIntoView({block:'center'}));
     await shot('story-list-locked',false);
@@ -157,7 +157,7 @@ const server=http.createServer((req,res)=>{
       return {keys:k.filter(x=>/^hh_save_7|^hh_shot_7_/.test(x)),meta7:JSON.parse(localStorage.getItem('hh_meta')||'{}')[7]||null,ix:JSON.parse(localStorage.getItem('hh_story16')||'{}')[7]||null,ss:sessionStorage.getItem('story16')}});
     console.log('  left',JSON.stringify(left));
     assert.deepEqual(left,{keys:[],meta7:null,ix:null,ss:null});
-    assert.deepEqual((await J('HH.story16.trace().played')).sort(),['crawl16','lamp','supper','supperReply16'],'a replay opens nothing: home stays locked');
+    assert.deepEqual((await J('HH.story16.trace().played')).sort(),['crawl16','doors16','lamp','supper','supperReply16'],'a replay opens nothing: home stays locked');
     assert.notEqual(await ev('curSlot'),7);
     await shot('title-after',false);
     assert.deepEqual(errors,[]);

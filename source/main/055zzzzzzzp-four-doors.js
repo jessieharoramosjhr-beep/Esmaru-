@@ -99,6 +99,12 @@ HH.fourDoors16 = (() => {
       (u, v) => { const k = Math.min(nf, Math.round(u * (nf + 3))), y = (rows[Math.round(v * nv)] + rows[Math.min(nv, Math.round(v * nv) + 1)]) / 2, x = X + ((k + .5) / nf * 2 - 1) * w, d = cl(pit(x, y) * .9, 0, 1), foot = 1 - .35 * sm(y0 + .30, y0, y), rub = S ? .35 * Math.exp(-Math.pow((x - cx - S.x) / .055, 2)) * sm(y0 + .62, y0 + .95, y) * sm(y0 + 1.62, y0 + 1.35, y) : 0; const c = base.map((b, j) => b * foot * (1 + rub * [.14, .09, .03][j])); return d > .02 ? c.map((b, j) => lp(b, [.215, .162, .120][j], d * .92)) : c; }, true, true);
     for (const v of [0, 1]) grid(3, 1, (a, b) => [X + (a * 2 - 1) * w * .96, v ? y1 - .002 : y0 + .002, z + (b * 2 - 1) * .013 + tw * (a * 2 - 1) * (v ? y1 - y0 - .8 : -.8)], (a, b) => [a * .1, b * .02], 12, base, !v);
   }
+  /* the bank is cut for the door: dry stones hold it back on both sides, laid when the house was built */
+  function edges(o, courses) {
+    const { s, g, cx, cz, sd, rnd } = o, put = { V: { push(x, y, z, a, b, c, r, q, w) { s.v(x, y, z, x, y, a, b, c, r, q, w, 8); } } }, skin = HH.homes16.block; let id = 200;
+    for (const k of [-1, 1]) for (let r = 0, y = 1; r < courses; r++) { const c = .19 + rnd(id, 141) * .05; for (let z = 4.37 - rnd(id, 142) * .03; z < 5.36 - r * .16;) { const w = .24 + rnd(id, 143) * .20, b = BASALT82[Math.floor(rnd(id, 144) * 6)], q = .86 + rnd(id, 145) * .42, t = [b[0] * q * .80, b[1] * q * .97, b[2] * q * 1.02]; id++;
+      skin(put, cx + k * (.735 + r * .02 + rnd(id, 146) * .02), g + y + c / 2, cz + z + w / 2, -k * Math.PI / 2 + (rnd(id, 147) - .5) * .10, w / 2 - .005, c / 2 + .003, .15, sd + id * 2.3, () => t); z += w; } y += c; }
+  }
   function* shutDoor(o) {
     const { s, h, g, cx, cz, sd, rnd, nz, col, grid, pole, lump } = o, Z = cz + DZ, her = h.id === 2;
     /* the clay round the doorway, and the lintel: the village's own, but nobody has mended it */
@@ -109,6 +115,7 @@ HH.fourDoors16 = (() => {
     /* the step: trodden earth and a flat stone. Hers is walked on every day; before the tied door the grass has come back */
     grid(12, 8, (u, v) => { const z = lp(DZ - .08, 5.05, v), x = (u * 2 - 1) * .98; return [cx + x, g + 1.018 + (vn82(x * 4 + sd, 2, z * 4) - .5) * .014 + .05 * sm(.62, .95, Math.abs(x)) - .03 * sm(4.85, 5.05, z), cz + z]; }, (u, v, p) => [p[0], p[2]], 2, [1, .1, 1], true);
     lump(cx + .03, g + 1.022, cz + 4.72, .56, .035, .20, .03, .2, sd + 77, 8, col(BASALT82[2], 1.15), 16, 5, { sq: .6 });
+    edges(o, 3);
     grid(1, 1, (a, b) => [cx + (a * 2 - 1) * .6, g + lp(1, 2.95, b), Z - .075], (a, b) => [a, b], 4, [.012, .010, .009], false); yield 1;
     /* the boards, gray with age: sun and salt have taken the brown out of them */
     const x0 = cx - .535, W = 1.07 / 6, y0 = g + 1.045, y1 = g + 2.835; for (let i = 0; i < 6; i++) { const X = x0 + (i + .5) * W, w = W * (.477 - .012 * rnd(i, 57)) - (her && (i === 1 || i === 2) ? .004 : 0), c = col([.350, .356, .350], .74 + rnd(i, 59) * .40); board(o, i, X, w, y0 + rnd(i, 58) * .025, y1 - rnd(i, 60) * .06, Z, c, her && i === 3); yield 1; }
@@ -140,6 +147,7 @@ HH.fourDoors16 = (() => {
     const beam = (x0, y0, z0, x1, y1, z1, r, k) => { const P = []; for (let j = 0; j <= 5; j++) { const t = j / 5; P.push({ p: [cx + lp(x0, x1, t) + (rnd(k * 7 + j, 91) - .5) * .05, g + lp(y0, y1, t) - .06 * Math.sin(t * Math.PI) + (rnd(k * 7 + j, 92) - .5) * .04, cz + lp(z0, z1, t) + (rnd(k * 7 + j, 93) - .5) * .05], r: r * (1 - t * .22) * (1 + (rnd(k * 5 + j, 94) - .5) * .2) }); } pole(P, 4, col([.285, .29, .28], .7 + rnd(k, 95) * .5), 9); OCC.push([cx + x1, cz + z1, r * 2, g + 1, g + 1.4]); };
     beam(-3.1, 2.75, -1.5, .5, 1.28, -.75, .085, 1); beam(-2.1, 2.55, -2.75, -.35, 1.55, .55, .078, 2); beam(.2, 2.2, -3.35, -.6, 1.6, -.6, .082, 3); beam(-3.35, 2.2, .35, -1.0, 1.5, -.9, .07, 4); beam(2.6, 2.5, -2.2, 1.45, 1.16, -.2, .08, 5); beam(-1.6, 1.46, .3, 1.0, 1.22, -1.9, .07, 6); beam(1.2, 1.12, .2, 2.75, 1.16, -.9, .062, 7);
     for (let i = 0; i < 16; i++) { const a = rnd(i, 96) * TAU, r = Math.sqrt(rnd(i, 97)) * 1.5, x = HX + Math.sin(a) * r, z = HZ + Math.cos(a) * r * .8, q = .13 + rnd(i, 98) * .17; if (z > 2) continue; lump(cx + x, g + 1.03 + hump(x, z), cz + z, q * 1.25, q * .34, q, rnd(i, 99) * 6, .35, sd + i * 5.7, 8, col(BASALT82[(i + 2) % 6], .9 + rnd(i, 100) * .4), 10, 6, { sq: .6 }); } yield 1;
+    edges(o, 3);
     /* on a step of the stones by the door, as high as a small child reaches, a goat made of clay */
     const G = D.goat(h); goat(o, G.x, G.y, G.z, .35);
   }

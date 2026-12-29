@@ -58,7 +58,7 @@ const FALLEN16 = { on: true, solved: 0, turned: 0, cut: 0, M: new Map() };
   const solve = (E, x, y, z, yaw0, sx, sy) => {
     const Lw = LEN * sx; let best = -1, by = yaw0;
     for (let k = 0; k < 16; k++) {
-      const j = k === 0 ? 0 : (k & 1) ? (k + 1) >> 1 : -(k >> 1), yaw = yaw0 + j * Math.PI / 8, L = restLen(x, y, z, yaw, sx, sy);
+      const j = k === 0 ? 0 : (k & 1) ? (k + 1) >> 1 : -(k >> 1), yaw = yaw0 + j * Math.PI / 8, L0 = restLen(x, y, z, yaw, sx, sy), L = FALLEN16.clear ? Math.min(L0, FALLEN16.clear(x, z, yaw, L0, sx, sy)) : L0;   /* clear: metres of it that keep off a way people use every day (055zzzzzzzm) */
       if (L > best + .25) { best = L; by = yaw; }
       if (best >= Lw - 1e-3) break;
     }

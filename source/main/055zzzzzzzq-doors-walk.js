@@ -126,7 +126,7 @@ HH.doorsWalk16 = (() => {
   let DT = .016;
   function* go(pts, v, tol) {   /* pts: x, z, x, z ... */
     leading = true; for (let i = 0; i < pts.length; i += 2) { const x = pts[i], z = pts[i + 1], last = i + 2 >= pts.length; let t = 0, best = 1e9, still = 0;
-      for (;;) { const d = near(x, z); if (d < (last ? tol || .12 : .5)) break; t += DT; if (d < best - .02) { best = d; still = 0; } else still += DT; if (still > 1.4 || t > 14) break; const a = atan2(-(x - P.x), -(z - P.z)), off = abs(wrap(a - P.yaw)); LEAD.yaw = P.yaw + cl(wrap(a - P.yaw) * 5, -2.6, 2.6) * DT; LEAD.k = off > 1.6 ? .15 : 1; cap = min(v, off > 1 ? .5 : 9, last ? max(.32, d * 1.7) : 9); yield; } }
+      for (;;) { const d = near(x, z); if (d < (last ? tol || .12 : .5)) break; t += DT; if (d < best - .02) { best = d; still = 0; } else still += DT; if (still > 1.4 || t > 14) break; const a = atan2(-(x - P.x), -(z - P.z)), off = abs(wrap(a - P.yaw)); LEAD.yaw = P.yaw + cl(wrap(a - P.yaw) * 5, -2.6, 2.6) * DT; LEAD.k = off > 1.7 ? .02 : off > .8 ? .15 : 1; /* she turns on her feet before she walks: walking while she turned took her round in an arc, against the foot of the wall and up on it (29 Dec) */ cap = min(v, off > 1 ? .5 : 9, last ? max(.32, d * 1.7) : 9); yield; } }
     leading = false; cap = CAP;
   }
   /* The player only says go: as long as the stick is held forward, more or less, she keeps to the path, round every corner of it (on some islands it doubles back where the ground steps down, and a stick held forward took her
@@ -193,7 +193,7 @@ HH.doorsWalk16 = (() => {
   function lens(h) {
     const drift = S.reduce ? 0 : min(1, viewT / 6), G = H && H.y + 1.01, dir = way[cl(I[2] + 5, 0, N - 1)].x > (H ? H.cx : 0) ? 1 : -1;
     switch (R.view) {
-      case 'ruin': { const q = D.H[0], g = q.y + 1.01; CAM.x = q.cx - .62 + drift * .05; CAM.y = g + .98; CAM.z = q.cz + 1.35; AIM.x = q.cx + .16; AIM.y = g + .92; AIM.z = q.cz + 6; CAM.fov = 46; break; }
+      case 'ruin': { const q = D.H[0], G = D.goat(q), e = G.x > q.cx ? 1 : -1; CAM.x = q.cx + e * (.16 + drift * .03); CAM.y = G.y + .15; CAM.z = G.z - .98; AIM.x = G.x - e * .20; AIM.y = G.y + .10; AIM.z = G.z + .1; CAM.fov = 38; break; }   /* from the doorway: the goat a child made, near, and Lisuna going by behind it */
       case 'tied': { const q = D.H[1]; CAM.x = q.cx + (P.x - q.cx) * .72; CAM.z = P.z + 2.25; CAM.y = max(c117Gy(CAM.x, CAM.z), c117Gy(P.x, P.z)) + 1.05; AIM.x = q.cx + (P.x - q.cx) * .45; AIM.y = q.y + 1.01 + .72; AIM.z = q.cz + 4.4; CAM.fov = 43; break; }
       case 'door': CAM.x = H.cx + .50 - drift * .05; CAM.y = G + 1.32; CAM.z = H.cz + 5.62 - drift * .10; AIM.x = H.cx + .05; AIM.y = G + 1.00; AIM.z = H.cz + 4.36; CAM.fov = 38; break;
       case 'wait': CAM.x = H.cx + 1.12; CAM.y = G + 1.10; CAM.z = H.cz + 5.72 - drift * .12; AIM.x = H.cx - .02; AIM.y = G + 1.06; AIM.z = H.cz + 4.62; CAM.fov = 34; break;
@@ -221,7 +221,7 @@ HH.doorsWalk16 = (() => {
   }
   function cast(h) {
     const c = C117.cast; let me = null; for (let i = c.length - 1; i >= 0; i--) if (c[i].who === 'Lisuna') { me = c[i]; break; } if (!me) return; B.uid = me.dna.uid; if (HH.reach16) HH.reach16.watch(me.dna);
-    if (R.state === 'DOOR' || R.state === 'SLIT') c117Light(H.cx + 1.3, H.y + 3.1, H.cz + 6.6, 4.6, COLD, .62, false);   /* the blue of the evening in the shade before her door */
+    if (R.state === 'DOOR' || R.state === 'SLIT') c117Light(H.cx + 1.3, H.y + 3.1, H.cz + 6.6, 4.6, COLD, .38, false);   /* the blue of the evening in the shade before her door */
     if (B.near > .001) me.z -= B.near; if (cur && cur.who === her) me.talk = curT < cur.end; family(); const wants = HH.shots16 ? HH.shots16.wanted() : true; if (R.view && (R.view === 'slit' || wants && !R.skipped) && lens(h)) me.eyes16 = false; if (B.near > .1 && me.eyes16) return; hands(me);
   }
 

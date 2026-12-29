@@ -144,10 +144,18 @@ HH.herShore16 = (() => {
     /* the three houses beside it (055zzzzzzzp) are found along the plain way; then the way goes by their doors */
     trunks(); let Q = by([[D.x, D.z]]); if (Q) { const doors = HH.fourDoors16 && HH.fourDoors16.raise(even(P.concat(Q), 1), Math.round(l / 2)); if (doors) { trunks(); Q = by(doors.concat([[D.x, D.z]])); } } if (!Q) { R.lost = worldSeed(); R.err = 'no way home'; return; }
     const L = P.concat(Q, [D.x + .5, D.z + .5]);
-    R.path = even(smooth(L, 10, true), 1).map(v => Math.round(v * 20) / 20); R.pathMs = Math.round(performance.now() - t0); R.trod = -1; stems = null; if (WORN()) WORN().rebuild(); for (let i = 0; i < R.path.length; i += 6) { const k = (Math.floor(R.path[i]) >> 4) + (Math.floor(R.path[i + 1]) >> 4) * NCX; if (chunks[k] && chunks[k].built) dirtyChunks.add(k); }   /* pieces of ground already made lose the stones in the way */
+    R.path = even(smooth(L, 10, true), 1).map(v => Math.round(v * 20) / 20); R.pathMs = Math.round(performance.now() - t0); R.trod = -1; stems = null; relaid(); if (WORN()) WORN().rebuild(); for (let i = 0; i < R.path.length; i += 6) { const k = (Math.floor(R.path[i]) >> 4) + (Math.floor(R.path[i + 1]) >> 4) * NCX; if (chunks[k] && chunks[k].built) dirtyChunks.add(k); }   /* pieces of ground already made lose the stones in the way */
   }
   const close = (x, z) => { const P = R.path; let d = 1e9; if (P) for (let i = 0; i < P.length; i += 2) { const a = P[i] - x, b = P[i + 1] - z, q = a * a + b * b; if (q < d) d = q; } return Math.sqrt(d); };   /* how far from the way home */
   const worldSeed = () => SEED, WORN = () => window.WORN16;
+  /* Nobody leaves a trunk lying across the way they walk every day: a fallen tree (054, laid to rest by 055zzzzf) is turned to where it keeps off it, or cut where it would not (29 Dec: on her own island one as
+     thick as she is tall lay over it, and she walked through the wood). r: half as thick as it is there, and room for her shoulders */
+  if (typeof FALLEN16 !== 'undefined') FALLEN16.clear = (x, z, yaw, L, sx, sy) => {
+    const P = R.path; if (!P || !mine() || close(x, z) > L + 3) return L; const c = Math.cos(yaw), s = -Math.sin(yaw);
+    for (let d = 0; d <= L; d += .5) { const u = d / sx, r = (u < 3.2 ? .34 - .14 * u / 3.2 : .2) * sy + .75, X = x + c * d, Z = z + s * d; for (let i = 0; i < P.length; i += 2) { const a = P[i] - X, b = P[i + 1] - Z; if (a * a + b * b < r * r) return Math.max(0, d - .6); } }
+    return L;
+  };
+  const relaid = () => { if (typeof FALLEN16 !== 'undefined') FALLEN16.M.clear(); };
   /* black sand shows no earth: there it is a trampled hollow, and footprints */
   if (WORN()) { const W = WORN(), was = W.extra; W.extra = put => { if (was) was(put); const P = R.path; if (!P) return; for (let i = 0; i + 3 < P.length; i += 2) for (let k = 0; k < 4; k++) { const x = P[i] + (P[i + 2] - P[i]) * k / 4, z = P[i + 1] + (P[i + 3] - P[i + 1]) * k / 4, on = look(x, z, groundY(Math.floor(x), Math.floor(z))) === 1, w = .62 + .10 * Math.sin(x * .63 - z * .47) + .05 * Math.sin(x * 1.9 + z), hi = on ? 0 : 238;
       if (hi) for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) { const v = 1 - Math.hypot(a, b) * .42 / (1.75 * w); if (v > 0) put(x + a * .42, z + b * .42, Math.round(hi * Math.min(1, v * 1.25)), false); } } }; }
@@ -158,7 +166,7 @@ HH.herShore16 = (() => {
   { let own = 0; const was = canPlaceProp; canPlaceProp = function (t, x, y, z, rot) { if (own && R.path && R.at && mine()) { const w = (rot & 1 ? t.d : t.w) || 1, d = (rot & 1 ? t.w : t.d) || 1; if (close(x + w / 2, z + d / 2) < Math.hypot(w, d) / 2 + .7) return 'the way home goes here'; } return was.apply(this, arguments); };
     const w1 = placeWell70, w2 = placeGilTimber70; placeWell70 = function () { own++; try { return w1.apply(this, arguments); } finally { own--; } }; placeGilTimber70 = function () { own++; try { return w2.apply(this, arguments); } finally { own--; } }; }
   HH.on('extSave:filter', d => { if (R.path && mine()) d.shore16 = { p: R.path.map(v => Math.round(v * 20)) }; return d; }, { id: 'hershore16/save', owner: 'claudeA', order: 99474 });
-  HH.on('extLoad:filter', (r, d) => { const q = d && d.shore16; R.path = q && Array.isArray(q.p) && q.p.length > 8 ? q.p.map(v => v / 20) : null; R.trod = -1; return r; }, { id: 'hershore16/load', owner: 'claudeA', order: 99474 });
+  HH.on('extLoad:filter', (r, d) => { const q = d && d.shore16; R.path = q && Array.isArray(q.p) && q.p.length > 8 ? q.p.map(v => v / 20) : null; R.trod = -1; relaid(); return r; }, { id: 'hershore16/load', owner: 'claudeA', order: 99474 });
   { const was = generate; generate = function () { R.path = null; R.lost = null; return was.apply(this, arguments); }; }
   Object.assign(R, { swept, shoreAt, share, ground, place, mine, near, look, away, bush, way, door, close });
   return R;
