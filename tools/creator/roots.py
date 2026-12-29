@@ -43,7 +43,7 @@ def one(style, file, who, lis, heads, dumps, folders):
         o = np.load(f, allow_pickle=True).item(); H = salon.person(dumps, who, heads, os.path.dirname(f))[0].H; nh = int(p['nh']); P, UV, I = p['P'][:nh], p['UV'][:nh], p['I'][(p['I'] < nh).all(1)]; I = I[(p['part'][:nh][I] == 0).all(1)]
     s = np.load(sh)[:len(P)].astype(float) if sh else np.ones(len(P)); im, m = raster(UV, I, W, W, np.c_[P, s[:len(P)]]); Q = im[m][:, :3].astype(float); R = np.zeros((W, W)); r = np.zeros(len(Q)); q = Q[:, 1] > 1.37 if who == 'lisuna' else np.ones(len(Q), bool)
     r[q] = grown(H, o, Q[q], noise3).clip(0, 1); r = 1 - (1 - r) ** (UNDER.get(style, SKINS(who).get('under', 1.))); R[m] = r; R = grow(R, m); L = np.ones((W, W))      # both go on past the edge of the picture's islands: cut off there, a pale line of bare skin ran over the crown and down behind the ear
-    ; L[m] = im[m][:, 3].clip(0, 1); L = grow(L, m)
+    L[m] = im[m][:, 3].clip(0, 1); L = grow(L, m)
     a = np.stack([R, L], 2).reshape(N, 2, N, 2, 2).mean((1, 3)); a = np.dstack([a, np.zeros((N, N))]); f = OUT + f'root-{style}.jpg'; Image.fromarray((a.clip(0, 1) * 255 + .5).astype('u1')).save(f, quality=80, optimize=True, subsampling=0); return os.path.getsize(f) // 1024, r, Q, sh
 
 

@@ -97,7 +97,8 @@ def main(tpl, work, folder):
             refs[who] = 'ref-' + 'abcdefghijklnopqrstuvwxyz'[len(refs)]; put(refs[who], P / UNIT, 'i16')
         styles[k] = dict(file=f, root=f'root-{k}.jpg', ref=refs[who], **({'nape': 1} if k in NAPE else {})); styles[k].update({} if os.path.exists(OUT + f'root-{k}.jpg') else {'root': None})
     beards = []      # grown on nobody-m, so that head comes along
-    if J0 and J0.get('beards'): beards = J0['beards']; put('ref-m', was('ref-m'), 'i16')      # the head they were grown on has not moved
+    if J0 and J0.get('beards'):      # the head they were grown on has not moved; a new one joins them
+        beards = J0['beards']; put('ref-m', was('ref-m'), 'i16'); beards += [dict(id=i, word=w, file=f'beard-{i}' if os.path.exists(OUT + f'beard-{i}.bin') else None, root=f'root-beard-{i}.jpg', ref='ref-m') for i, w, _ in BEARDS if i not in [b['id'] for b in beards] and os.path.exists(OUT + f'root-beard-{i}.jpg')]
     elif os.path.exists(f'{work}/nobody-m.npz') and glob.glob(OUT + 'root-beard-*.jpg'):
         n = np.load(f'{work}/nobody-m.npz', allow_pickle=True); put('ref-m', (n['P'][:NH] - n['O'][2]) * G / UNIT, 'i16')
         for i, w, _ in BEARDS:
