@@ -564,7 +564,16 @@ HH.islandNight=(()=>{
       c117Light(q.x,h+.24,q.z,5,[1,.46,.16],mode==='halt'?1.35:1,true);
     }
     const helpers={get lens(){return lens},home:homeSide,camera,light,yaw,dist,get beat(){return beat},talk:who=>speaker===who&&beat<speech,says:who=>says16(who,speaker===who&&beat<speech),get P(){return P}};
+    // The scene that comes next, built while the picture is black (055zzzzzzzq): go() runs with its stage, her place in it and her eyes, and
+    // then everything is put back. The scene that is over isn't drawn in that picture. HERE16: one object, used again.
+    const HERE16={};let unseen=false;
+    function behind(fn,t,seat,face,v,go){
+      const m=mode,c=custom,d=todFix,o=observer,l=act.camera,f=furthest,k=stuck;Object.assign(HERE16,P);
+      try{place(seat);P.yaw=yaw(P,face);mode='halt';custom=fn;todFix=t;observer=v;unseen=true;return go()}
+      finally{mode=m;custom=c;todFix=d;observer=o;act.camera=l;furthest=f;stuck=k;Object.assign(P,HERE16)}
+    }
     function draw(){
+      if(unseen){unseen=false;return}
       // Pace only the expensive paint. Read buttons and advance every cue on every poll.
       if(document.hidden||window.EsmaruPerf131&&!window.EsmaruPerf131.acceptFrame(performance.now()))return;
       HU.builds=0;buildBudget();render();
@@ -952,7 +961,7 @@ HH.islandNight=(()=>{
         // Asha and Ivo stand on the last point: she stops in front of them, as she does when she walks there.
         if(q&&b&&(stop==='weaver'||stop==='ridge')){const d=dist(b,q)||1,x=q.x+(b.x-q.x)/d*1.6,z=q.z+(b.z-q.z)/d*1.6;P.x=x;P.z=z;P.y=c117Gy(x,z)+.05;P.yaw=yaw(P,q)}
         const leg=trail;trail=null;restore();mode='halt';leg.done(false);return true},
-      setStage(fn,t,halt=false){custom=fn;todFix=t??null;if(halt)mode='halt'},
+      behind,setStage(fn,t,halt=false){custom=fn;todFix=t??null;if(halt)mode='halt'},
       place(q,face){place(q);if(face)P.yaw=yaw(P,face)},
       get site(){return {start,beach,ridge:ridge.at(-1),land:shore.land,aulinai:site===shore.aulinai?site:null,sea}},setLamp(on){lamp=on},key:keysDown,observing:()=>Math.abs(look)<.28&&Math.abs(tilt)<.23,look:lookAround,releaseLook:()=>controls(false),resetSea(){seaTime=gaze=0;CB.crouch=false},paint(){delta();draw()},get mode(){return mode}};
   }

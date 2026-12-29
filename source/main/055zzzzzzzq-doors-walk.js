@@ -306,8 +306,12 @@ HH.doorsWalk16 = (() => {
     try { island.checkpoint({ story: { ...story } }); } catch (e) { R.err = 'save ' + (e && e.message); }   /* in the black, where nobody can see it take its time */
     /* the end of the song: if she is still in the lines before it, it goes on to the third at her next breath */
     if (!skipped) { if (!hum || !hum.q) { hum = play(L.hum, .8); hum.t = LINE3; } else if (hum.t < LINE3 - 2.2) { const cutAt = [2.0, 4.15, 6.2, 7.87, 8.9, 10.9, 12.0, 14.0, 15.65].find(b => b > hum.t) || hum.t; while (hum.q === L.hum && hum.t < cutAt) yield; stop(hum, .25); hum = play(L.hum, .8); hum.t = LINE3 - .35; } while (hum.q === L.hum && hum.t < L.hum.end) yield; yield* rest(2.4); }
-    U.title.className = 'on'; yield* rest(5); U.title.className = ''; yield* rest(1.4); R.over = true;
+    U.title.className = 'on'; yield* rest(5); U.title.className = ''; yield* rest(1.4); for (let t = 0; t < 4 && NEXT.go && NEXT.n < 24; t += DT) yield; R.over = true;
   }
+  /* The black before supper is long, and nobody can look behind it: the table is built there, everybody is dressed, and the cloth, which begins as stiff as a board in the pose it was cut in, falls into its folds
+     (29 Dec 2026: the film for Jessie showed Asha's shawl standing out like a plank for the first second of the supper). First WARM16's own steps, then plain pictures for the cloth; n counts those */
+  const NEXT = { go: null, done: false, el: null, n: 0 }, warmed = () => HH.warm16 ? HH.warm16.step(NEXT.el, false, false) : true, plain = () => { if (window.EsmaruPerf131 && !EsmaruPerf131.acceptFrame(performance.now())) return; NEXT.n++; HU.builds = 0; buildBudget(); render(); };
+  function behind() { if (!NEXT.go || R.state !== 'TITLE' || black.a < 1) return; try { if (!NEXT.done) NEXT.done = !!NEXT.go(warmed); else NEXT.go(plain); } catch (e) { NEXT.go = null; R.err = 'next ' + (e && e.stack || e); } }
   let beats = null;
 
   /* ---------- beside the beats: standing still, going astray, the tied door ---------- */
@@ -337,7 +341,7 @@ HH.doorsWalk16 = (() => {
   function tick(dt, me, tr, route, progress, b, held, ax) {
     if (!R.live) return; trail = tr; DT = dt; R.t += dt; viewT += dt;
     try {
-      input(dt, b, held, ax); place(); if (R.state !== 'TITLE') aside(dt); if (beats.next().done) R.over = true; speech(dt); hits(); body(dt); voices(dt); air(dt); dark(dt);
+      input(dt, b, held, ax); place(); if (R.state !== 'TITLE') aside(dt); if (beats.next().done) R.over = true; speech(dt); hits(); body(dt); voices(dt); air(dt); dark(dt); behind();
       if (R.state === 'DOOR' && SIDE.armed === false || abs(P.z - D.H[1].cz - 4.36) > 1.6) SIDE.armed = true;
       if (anew && !R.view && !leading && HH.shots16.live) { anew = false; HH.shots16.anew(); }
       if (goes > 0) goes = IN.push > .3 || leading || tr.freeze || R.view ? 0 : goes - dt; const on = goes > .15 ? min(1, goes / .9) : 0, own = !leading && !tr.freeze && (on || keeps()); if (own) along(dt, on); tr.lead = leading || own ? LEAD : null; tr.cap = cap; if (!leading && tr.freeze) tr.cap = .01;
@@ -346,8 +350,8 @@ HH.doorsWalk16 = (() => {
   }
   function close() { R.live = false; prompt(false); hush(.1); for (const v of VOX) if (v.q) stop(v, .3); airOff(); view(''); if (trail) trail.lens16 = undefined; U.root.removeEventListener('pointerdown', touchDoor); U.el.remove(); HAND.k = HAND.to = 0; }
   /* o: where the film left her ({x, y, z, yaw}), or null: a save made on the walk begins where the player's part does */
-  R.start = (isl, root, st, from, after) => {
-    const Q = HH.herShore16.path; island = isl; story = st; done = after; mem = st.doors16 = st.doors16 && typeof st.doors16 === 'object' ? st.doors16 : {}; const n = Q.length / 2, idx = (x, z) => { let b = 1e9, k = 0; for (let i = 0; i < n; i++) { const d = (Q[i * 2] - x) ** 2 + (Q[i * 2 + 1] - z) ** 2; if (d < b) { b = d; k = i; } } return k; };
+  R.start = (isl, root, st, from, after, next) => {
+    const Q = HH.herShore16.path; island = isl; story = st; done = after; NEXT.go = next || null; NEXT.done = false; NEXT.el = document.createElement('div'); NEXT.n = 0; mem = st.doors16 = st.doors16 && typeof st.doors16 === 'object' ? st.doors16 : {}; const n = Q.length / 2, idx = (x, z) => { let b = 1e9, k = 0; for (let i = 0; i < n; i++) { const d = (Q[i * 2] - x) ** 2 + (Q[i * 2 + 1] - z) ** 2; if (d < b) { b = d; k = i; } } return k; };
     const J = D.H.map(h => idx(h.cx, h.fz)); let i0 = from ? idx(from.x, from.z) : max(0, J[0] - 18); if (i0 > J[0] - 8) i0 = max(0, J[0] - 8); if (R.from) { from = null; i0 = R.from < 4 ? J[R.from - 1] - 5 : n - 30; } way = []; for (let i = i0; i < n; i++) way.push({ x: Q[i * 2], z: Q[i * 2 + 1], y: c117Gy(Q[i * 2], Q[i * 2 + 1]) }); if (from) way[0] = { x: from.x, y: from.y, z: from.z }; N = way.length; I = J.map(k => k - i0);
     const h = home = { ...VALE63.structures[2] }; home.cx = h.x + 4.5; home.cz = h.z + 4.5; let f = null; for (const p of props) if (p.tid === 'hearth' && hypot(p.cx - home.cx, p.cz - home.cz) < 4) f = p; FIRE.x = f ? f.cx : home.cx; FIRE.z = f ? f.cz : home.cz; FIRE.y = home.y + 1.01; DOORWAY.x = home.cx; DOORWAY.y = home.y + 2; DOORWAY.z = home.cz + 4.4; H = D.H[2]; T.x = H.cx - .08; T.z = H.cz + 4.80;
     for (const p of props) if (p.sw119 !== undefined || p.open105 !== undefined || /door/.test(p.tid)) if (hypot(p.cx - home.cx, p.cz - home.cz - 3.8) < 1.6) { p.open105 = true; p.sw119 = 1; }   /* the door stands open: that is what the light comes out of */
@@ -358,7 +362,7 @@ HH.doorsWalk16 = (() => {
     try { HH.shots16.takeOver(from && from.eye, 2.6); } catch (_) {} return true;
   };
   R.hand = HAND; R.body = B; R.cam = CAM;   /* for the lab */
-  R.trace = () => ({ live: R.live, state: R.state, t: +R.t.toFixed(2), at: R.at, N, I, left: left(), far: +far.toFixed(2), view: R.view, cur: cur && cur.n, said: R.said.slice(), knocks: R.knocks.slice(), late: R.late.slice(), log: R.log.slice(), mem: mem && { ...mem }, err: R.err, cap: +cap.toFixed(2), leading, playing: VOX.filter(v => v.q).map(v => [v.q.n, +v.t.toFixed(1), !!v.src]), black: +black.a.toFixed(2) });
+  R.trace = () => ({ live: R.live, state: R.state, t: +R.t.toFixed(2), at: R.at, N, I, left: left(), far: +far.toFixed(2), view: R.view, cur: cur && cur.n, said: R.said.slice(), knocks: R.knocks.slice(), late: R.late.slice(), log: R.log.slice(), mem: mem && { ...mem }, err: R.err, cap: +cap.toFixed(2), leading, playing: VOX.filter(v => v.q).map(v => [v.q.n, +v.t.toFixed(1), !!v.src]), black: +black.a.toFixed(2), next: [NEXT.done, NEXT.n] });
   return R;
 })();
 /* ===================== [DOORS WALK 16] END ===================== */

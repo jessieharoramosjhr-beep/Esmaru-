@@ -518,7 +518,7 @@ HH.firstNight=(()=>{
       },way);
       if(past){
         chase=true;stick=-1;
-        HH.doorsWalk16.start(island,root,story,from,()=>{chase=false;stick=null;meal.sit();birthday=meal;resetSupperClock()});
+        HH.doorsWalk16.start(island,root,story,from,()=>{chase=false;stick=null;meal.sit();birthday=meal;resetSupperClock()},meal.behind);
       }else if(way){
         chase=true;stick=-1;
         island.travelTo('rockhome',seat,{from:way.from,route:way.route,free:true,quiet:true,thumb:true,noPin:true,noJump:true,tod:.572,reach:1.6,pass:3.4,cast:h=>meal.background(h)},()=>{

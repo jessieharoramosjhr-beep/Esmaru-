@@ -729,7 +729,7 @@ HH.birthday16=(()=>{
       finishMeal();
     }
     voice16=HH.supperVoice16?.begin({get memory(){return memory.active},get memoryStarted(){return memory.started},guest,look:v})||null;
-    return {step,resumeEdge,sit,seat,look:v,eye:{up:eyeUp,pitch:basePitch},get quiet(){return silent},get remembering(){return memory.active},background(h){stage(h,true)},key(e){
+    return {step,resumeEdge,sit,behind:go=>island.behind(stage,.572,seat,centre,v,go),seat,look:v,eye:{up:eyeUp,pitch:basePitch},get quiet(){return silent},get remembering(){return memory.active},background(h){stage(h,true)},key(e){
         if(['Enter','Space','KeyE'].includes(e.code))keyHold=true;
         if(!memory.active&&!e.repeat&&choosing()&&(e.code==='KeyQ'||e.code==='KeyE')){queuedHand=e.code==='KeyE'?1:0;return true}
         if(e.code==='KeyW'&&memory.active){if(!e.repeat)tapQueued=true;pushing=true;return true}
