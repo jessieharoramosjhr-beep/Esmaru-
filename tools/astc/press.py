@@ -23,7 +23,8 @@ LIST = os.path.join(ROOT, 'pressed.json')
 SETS = ['animals/*.jpg', 'people/*.jpg', 'lisuna/*-1k.jpg', 'hands/*.jpg', 'wear/*-fold.jpg']
 RULES = [(8, 40.0), (6, 37.5), (5, 36.0)]      # block size, the likeness it has to reach
 # The horse's two pictures are hair beside hair, data in three colours; what differs is single hairs. Twin and JPG side by side, eye, muzzle and coat, look the same (30 Dec 2026, work sheet 91): 42 MB on the chip become 7.
-HAIR = {'animals/horse-': [(5, 31.0)]}
+# The goat's pictures are 2048 across; a phone would get the JPG at half size, 21 to 26 dB, so 30 is far nearer to it (work sheet 46).
+HAIR = {'animals/horse-': [(5, 31.0)], 'animals/goat-': [(6, 30.0), (5, 30.0)]}
 
 
 def fingerprint(path):

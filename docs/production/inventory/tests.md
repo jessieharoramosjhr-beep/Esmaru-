@@ -12,7 +12,7 @@
 | [tests/alvaro-life-voice.cjs](../../../tests/alvaro-life-voice.cjs) | 16748 |
 | [tests/alvaro-outfit.cjs](../../../tests/alvaro-outfit.cjs) | 14552 |
 | [tests/alvaro-weight.cjs](../../../tests/alvaro-weight.cjs) | 8335 |
-| [tests/asked-once.cjs](../../../tests/asked-once.cjs) | 11227 |
+| [tests/asked-once.cjs](../../../tests/asked-once.cjs) | 11614 |
 | [tests/audio.cjs](../../../tests/audio.cjs) | 19655 |
 | [tests/aulinai-lead.cjs](../../../tests/aulinai-lead.cjs) | 502 |
 | [tests/aulinai-look.cjs](../../../tests/aulinai-look.cjs) | 12405 |
@@ -85,6 +85,8 @@
 | [tests/four-doors.cjs](../../../tests/four-doors.cjs) | 20151 |
 | [tests/gil.cjs](../../../tests/gil.cjs) | 14403 |
 | [tests/gl-memory.cjs](../../../tests/gl-memory.cjs) | 10510 |
+| [tests/goat-look.cjs](../../../tests/goat-look.cjs) | 14463 |
+| [tests/goat-world.cjs](../../../tests/goat-world.cjs) | 11675 |
 | [tests/going-home-parts.cjs](../../../tests/going-home-parts.cjs) | 35249 |
 | [tests/going-home.cjs](../../../tests/going-home.cjs) | 8652 |
 | [tests/gravity.cjs](../../../tests/gravity.cjs) | 7073 |
@@ -125,7 +127,7 @@
 | [tests/lens-plants.cjs](../../../tests/lens-plants.cjs) | 2416 |
 | [tests/lisuna-audio.cjs](../../../tests/lisuna-audio.cjs) | 1965 |
 | [tests/lisuna-body.cjs](../../../tests/lisuna-body.cjs) | 9372 |
-| [tests/lisuna-cinema-play.cjs](../../../tests/lisuna-cinema-play.cjs) | 155701 |
+| [tests/lisuna-cinema-play.cjs](../../../tests/lisuna-cinema-play.cjs) | 159295 |
 | [tests/lisuna-cinema.cjs](../../../tests/lisuna-cinema.cjs) | 6182 |
 | [tests/lisuna-clothes.cjs](../../../tests/lisuna-clothes.cjs) | 7941 |
 | [tests/lisuna-days.cjs](../../../tests/lisuna-days.cjs) | 16605 |
@@ -212,7 +214,7 @@
 | [tests/sisters-story.cjs](../../../tests/sisters-story.cjs) | 23303 |
 | [tests/sisters-wood-play.cjs](../../../tests/sisters-wood-play.cjs) | 9845 |
 | [tests/sisters-wood.cjs](../../../tests/sisters-wood.cjs) | 4294 |
-| [tests/skinning-closeup.cjs](../../../tests/skinning-closeup.cjs) | 4246 |
+| [tests/skinning-closeup.cjs](../../../tests/skinning-closeup.cjs) | 5721 |
 | [tests/skirt-over-legs.cjs](../../../tests/skirt-over-legs.cjs) | 9270 |
 | [tests/sleep-check.cjs](../../../tests/sleep-check.cjs) | 5289 |
 | [tests/sleep-pad.cjs](../../../tests/sleep-pad.cjs) | 8459 |

@@ -2,6 +2,7 @@
 
   source/main/*.js   pieces of the main game script, joined in name order
   source/*.js        small standalone modules, copied into game/ as they are
+  source/studio/*.js the studio for pictures, videos and scenes: joined into game/studio/studio.js, fetched only when it is opened
 
 Needs esbuild: put it on PATH (npm i -g esbuild) or set ESBUILD to its path.
 Run:  python build.py
@@ -102,6 +103,20 @@ for module in (B / 'source/soundtrack').glob('*.js'):
     subprocess.run([e, str(module), '--minify-whitespace', '--legal-comments=none',
                     '--charset=utf8', '--log-level=error',
                     '--outfile=' + str(D / 'soundtrack' / module.name)], check=True)
+
+# 4b. The studio (HH.photo16 and what belongs to it, docs/PHOTO-MODE.md): the makers' tool for pictures, videos and scenes. It is a
+#     file of its own that is fetched only when somebody opens it, so nobody who just plays pays for it (30 Dec 2026).
+studio = sorted((B / 'source/studio').glob('*.js'))
+if studio:
+    (D / 'studio').mkdir(exist_ok=True)
+    whole = D / '.studio.tmp.js'
+    whole.write_text(''.join(p.read_text(encoding='utf-8') for p in studio), encoding='utf-8', newline='')
+    try:
+        subprocess.run([e, str(whole), '--minify-whitespace', '--legal-comments=none', '--charset=utf8', '--log-level=error',
+                        '--log-override:assign-to-constant=error', '--outfile=' + str(D / 'studio/studio.js')], check=True)
+    finally:
+        whole.unlink(missing_ok=True)
+    print(f'Built game/studio/studio.js from {len(studio)} files in source/studio/.')
 
 # 5. The list the offline copy goes by (game/sw.js): every file of this build, a fingerprint of its content and its size.
 #    After everything else is written: a file whose fingerprint is not the listed one is never kept.

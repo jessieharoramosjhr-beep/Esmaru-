@@ -54,6 +54,7 @@ Each system shows in all four of these:
 - **Animation:** add pose layers on the rig through `poseBones:pose`, plus stateless GPU effects. Show each stage of a
   state (cold, sickness, injury, decay) where you can see it. Prefer Jessie's mocap clips when they exist; build by hand
   until they arrive.
+  - **Every pose made in the studio goes into its library** (Jessie, 30 Dec 2026: "each time they use this tool to save the poses that they do in the library"). The studio is the developers' photo mode (`HH.photo16`, `docs/PHOTO-MODE.md`). It files the poses by itself whenever a shot is saved, taken or exported, in `game/studio/library.json`: name each person's pose in the shot, commit the file, and look in it before you make a new pose.
 - **Dialogue:** lines for each stage, warnings (the Keilan in their own language, `KEILAN72`), and reactions from
   witnesses, crew and family. The island remembers.
   - **Grow the languages while you write** (Jessie, 27 Dec 2026: "As you write the scripts for the mainland people, make sure

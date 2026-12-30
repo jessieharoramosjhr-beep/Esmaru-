@@ -1,0 +1,124 @@
+# The studio: the developers' photo mode
+
+A photographer's studio inside the island, for the people who make the game: pictures, videos and new scenes, made with the game's own people, places and light. `HH.photo16` and the 14 files of `source/studio/`; nothing of it is loaded until it is opened. The old Cinema mode for players (CM117) is something else and stays as it is.
+
+**The rule that goes with it** (Jessie, 30 Dec 2026): every pose made in the studio goes into its library, `game/studio/library.json`. The studio files them by itself whenever a shot is saved, taken or exported. Give each pose a name (`poseName`), commit the file, and look there before you make a new pose.
+
+**Reference pictures are never game art.** Jessie's own pictures show what to aim for; they stay out of the game and out of this repository.
+
+## Everything that was asked for
+
+State: **built** (works, not tried on everything yet) · **tested** (played or shot, and looked at) · **next** (the nine loading pictures are done, 30 Dec 2026) · **parked**.
+Work and dates are in row 93 of [the work sheet](unfinished-work.md). Words in quotes are Jessie's, 30 Dec 2026.
+
+### Camera
+| What | State |
+|---|---|
+| Lens, zoom, focus, depth of field slider ("that would be really good, yeah") | tested in shots |
+| "All the tools that a professional photographer would have": aperture, shutter, ISO, white balance, filters, film looks, grain, vignette, flare, tilt, level, histogram, bursts | built |
+| "Zoom in, like, super, super far in" | built |
+| "Change it from first person to third person or custom view" | built |
+| Grid and framing guide | built |
+| Camera spots and paths between them ("Yeah, I like that") | built |
+| Photo button and record button, with the voices ("you should be able to record videos and take photos") | built |
+| **Angles** button: a few dynamic angles for what is in the shot ("you should be able to make the angle more dynamic") | next |
+
+### Light
+| What | State |
+|---|---|
+| Sun and moon you can move, tied to the hour ("make it so that there's two lighting tools", "add it") | built |
+| Studio lamps you drag: softbox, stage light, bulb and the rest; size, beam, reach, colour, people only or place only ("drag the lighting. Kind of like how you would in a photo shoot") | tested in shots |
+| Three-point light in one press | built |
+| Lamps on the older bodies too (now only Lisuna, Mateo and everybody with a model of their own) | next |
+
+### People
+| What | State |
+|---|---|
+| Add anybody from the island | built |
+| Pose any part of the body, fingers and toes included ("from any part of the body, like from the rig and the skeleton") | tested in shots; dragging by hand still to be tried on a phone |
+| Expressions, and each muscle of the face by itself when zoomed in | built |
+| The face moved by dragging on it, the mouth following a voice | built |
+| Looks: the character customization tool ("connect the character customization tool to this as well") | built |
+| New people on the spot, and the kid of two people | built |
+| Wounds on people, with the blood running down and into their clothes | tested in a shot |
+| Wounds on animals | next |
+| Muscles on new people and kids | next |
+| Older, upward only | parked ("doesn't seem like it's very important for this") |
+
+### World
+| What | State |
+|---|---|
+| Any time, place and weather; fog and wind | built |
+| Tap the map to go there | built |
+| Add plants, homes, animals, boats, any object by name; the build book opens from here | built |
+| Move anything; raise, lower, smooth and paint the ground | built |
+| Eraser: only what you circled goes ("not the whole object") | tested in shots |
+| **Keep**: what was changed stays in the game | next |
+
+### Collision
+| What | State |
+|---|---|
+| Added by hand "around like body parts, objects, stuff like that, ground", "not just walls" | next |
+| See, move, shrink or take away what is there already; Keep writes it into the game | next |
+
+### Freeze
+| What | State |
+|---|---|
+| "Freeze any element": water, wind, clouds, rain, fire, animals, people; a switch each, Freeze all, a slider for the exact moment | next |
+
+### Scene and missions
+| What | State |
+|---|---|
+| Scene builder: moments, moves, voice lines, captions, ready-made beginnings ("create scenes like really, really fast") | built; a small new scene is still to be made and timed with it |
+| Voice lines uploaded or recorded in the studio | built |
+| Open it "even while playing inside of a mission"; the mission stands still and goes on where it was | next |
+| "Skip through any part of the mission. Kind of like a video": a bar for scenes that play by themselves, a jump to each step of the parts you play, and a replay of the last stretch | next |
+
+### Library
+| What | State |
+|---|---|
+| Poses, lights, looks, faces and whole shots, usable by any scene | built |
+| Reference picture laid over the shot (Photo tab) | built |
+| One-tap export into the loading pictures | built |
+| Players get in with cheats on and a cheat code (`OBSCURA`; Jessie may choose another word): Cheats page, then the button in the pause menu | tested (`tests/photo-mode.cjs`) |
+| The pages in the groups Camera, Light, People, World, Freeze, Scene, Library ("make sure to organize it all nicely") | next |
+
+## Taking a shot from the command line
+
+```
+node tools/photo/shoot.cjs --open 8917                                  # a studio that stays open (about a minute)
+node tools/photo/shoot.cjs tools/photo/shots/supper.json --to 8917 -w 836 -n 3 -o /tmp/look    # a quick look
+node tools/photo/shoot.cjs tools/photo/shots/supper.json --to 8917 -n 14 -o /tmp/final         # full size; files its poses in game/studio/library.json
+node tools/photo/shoot.cjs --close 8917
+```
+
+`-n` is how many pictures are laid over one another: 2 or 3 to look, 12 or more for the real one (soft shadows, blur and edges become smooth). The camera waits until everybody's model, hair and clothes are there.
+
+## A shot, field by field
+
+One JSON object. Metres; the shot has its own place to stand on, `x` to the right, `y` up, `z` towards the lens (so what the lens sees has a negative `z`).
+
+- **`place`** `{ x, z, y, yaw }`: where on the island. `yaw` in **radians**. With `y` high over the sea and `empty: true` (nobody and no animal of the island) it is an empty stage.
+- **`cam`** `{ p, at, fov, focus, blur }` and the camera's own numbers (08-camera.js).
+- **`hour`**, **`sky`** `{ top, hor, cloud, … }`, **`moon`** `{ az, el, full }`, **`amb`** (light from everywhere).
+- **`key`** the sun or moon of the shot: `az` 0 = straight ahead, away from us; -90 = from the left; 180 = from behind us. `el` its height. `soft` how wide it looks.
+- **`lamps`**: `kind, p, aim, c, i, r, size, inner, outer, shadow, who: 'people' | 'world', gloss`. **Only the first 8 count**: put the ones that matter first. In a night picture `.05` to `.7` is already a lot.
+- **`people`**: `who, p, yaw` (degrees; 180 looks at us), `pose, turn` (any bone, degrees), `reach` (a hand or foot to a place: `p, of, fwd, face, pole`), `hands` (a named shape or 20 numbers), `face, eyes, nod, torso`; `erase` (balls cut out of the body and the clothes on it), `slim`, `bald`, `pallor` 0 to 1 (blood gone from the skin; below 0 the sun has been on it: browner), with `bald` it is one of the Pale: bare scalp, sunken eyes and cheeks; `bare: true` (the clothes sewn or cut for them stay off: for a close-up of an arm only), `grime` 0 to 1 (dirt, veins and dark nails on the hands), `noShade`.
+- **`hair`** `[r, g, b, shine]`: how the sky lies in dark hair. **`skin`**: fine relief for close lenses. **`clock`**: the second of breath and sway everybody is caught at.
+- **`things`**: `m` (a thing of the game) or `gen` (a shape made on the spot), `p, r, s, tint, a, add, em, on: { who, bone }`, `mat`.
+  - `gen.kind`: sheet, pebble, stones, tube, ribbon, drape, lathe, blade, trunk, coil, plait, tassel, cord, knotcord, fringe, loaf, mat, fur, cave, grass, fern, flowers, pine, dragon.
+  - `mat.k`: plain, sand, shore, stone, hair, weave, bark, bread, clay, wood, bone, metal, hide, liquid, fruit, meal, leaf, cloth. A bigger `sc` makes smaller features. `bark` with `extra[3]` = N is the bark of a Canary pine, N plates round the trunk. For a trunk right at the lens the plates are real: `gen { kind: 'trunk', slab: N, deep, arc: [from, to], yr: [from, to], long, jag, slant, soft, n, m }` with `extra[3]` = -1; give `arc` and `yr` only what the lens sees and put the points there (900 by 860 has clean edges, 540 by 820 has saw teeth). `sheet` with `ropes { gap, h, bend, wander, to }` is lava that ran like cloth. `weave` with `extra[2]` near 1 is even in colour.
+  - Soft light in the air: `mat { k: 'plain', extra: [1, 0, power, 1] }`, `em: 1, add: true, a`.
+- **`grade`** `{ ev, con, sat, gain, vig, burn }`.
+
+## What goes wrong easily
+
+- **A thing that works only while a lamp is lit.** `bare` was first tied to the lamps' own switch and did nothing in the braid picture, which has none. A field of a shot must not depend on another field.
+- **A body rolled by chance.** Somebody the story hasn't cast yet got a new body each time the studio opened, and an arm fitted in one session lay eight centimetres short in the next. Everybody in `roles` (01-shot.js) is now rolled from a fixed number.
+- **A shape that throws itself out.** The store of made shapes keeps about eighty and drops the oldest: a new one has to be stamped the moment it is made. Pictures with more shapes than that lost their rocks and trees at full size only.
+- More than eight lamps: the ninth and later are dropped without a word.
+- Lamps, `pallor` and `bald` reach only people with a model of their own.
+- Somebody's clothes are cut to their body a moment after the model has loaded. The camera waits for it; a picture taken another way must wait too (`GARB16.whole` stops counting).
+- Two people who are the same person (`who`) share one skin: `pallor` on one is on both.
+- **A wound written by hand** needs its side: on the trunk (`part: 0`) `th: 3.14` is the front and `th: 0` the back, `side` metres to the side, `y` metres above the hip. Tapping in the studio finds all three by itself. Until 30 Dec 2026 the blood of a wound at the front ran from the wrong side of the cut.
+- An arm reaches about 0.35 m from the shoulder here. If a hand stops short of its place, move the body.
