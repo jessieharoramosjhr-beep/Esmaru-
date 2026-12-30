@@ -15,6 +15,12 @@
 - [Development and handoffs](briefs/current/DEVELOPMENT-BRIEF.md): current branch, source map, known work and verification.
 - [Decisions and conflicts](briefs/current/DECISIONS.md): dated overrides, not-yet-built decisions and questions not to guess.
 
+## Current production workflow (main)
+
+- [Production library](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/production/README.md) and [unfinished work / active claims](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/unfinished-work.md#active-claims): recheck before starting; use the current branch's handoff.
+- [Studio guide](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/STUDIO-GUIDE.md): the shared in-game visual review, same-view before/after shots, named pose library, scene staging and saved bug moments. [Edit an existing scene](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/EDIT-A-SCENE.md) covers reversible scene overlays; [Photo and replay reference](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/PHOTO-MODE.md) distinguishes developer Studio from player Photo mode.
+- [Place claims map](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/place-map/README.md): coordinate terrain, paths, plants, houses and lighting before changing a place; character, mission and camera work keeps its own claim.
+
 ## Original reference library
 
 [Briefs and their searchable text companions](briefs/README.md). The supplied Word/PDF documents are updated only with new release sections; each has a regenerated searchable text with its SHA-256. Earlier release notes are history, not the current version of every system.

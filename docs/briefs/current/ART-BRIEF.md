@@ -26,6 +26,10 @@ The Pale were humans of multiple origins. They are frightening because they are 
 
 ## Production and review
 
+**30 Dec visual workflow:** use the game's own [Studio](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/STUDIO-GUIDE.md) for visual checks and staging. Reuse and name poses in `game/studio/library.json`; inspect the same camera, hour and light before and after, not just the new picture. [Edit an existing scene](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/EDIT-A-SCENE.md) explains camera, lighting and pose overlays; check `game/studio/edits.json` before changing a scene. Reference images and saved player moments stay out of the repo. Coordinate physical changes with the [place claims map](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/place-map/README.md).
+
+**Loading art:** four chosen images are live in 1.14.71 (supper, prints and ship, three pairs of eyes, the knife). Jessie canceled the remaining images. Hint at the story through objects, details and atmosphere instead of revealing the whole scene. [Work sheet, row 93](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/unfinished-work.md).
+
 - Original visual bible: [Reference Art Brief](../Esmaru-v1.10-Reference-Art-Brief.docx) and its [searchable text](../source-text/reference-art.md); full images and source formatting remain in the Word file.
 - [Island art refs](../../island/refs), [character concepts](../../concepts/README.md), [river motion](../../RIVER-BATHING.md), [carrying/bathing/wardrobe/pets](../../CARRY-BATH-WARDROBE-PETS.md), [source assets](../../../source/README.md), [QA screenshot catalog](../../catalog/qa.md).
 - Keep exact author reference file, version, capture/asset date, status, intended use and license/provenance. For source and runtime model distinguish original from fitted/retargeted/baked output. Never overwrite the only source file or claim a procedural pose is mocap.

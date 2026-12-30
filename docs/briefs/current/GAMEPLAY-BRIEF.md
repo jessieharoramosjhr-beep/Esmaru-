@@ -15,6 +15,10 @@ Weather and a 32-day year drive the field, coast, people and sickness. Food, wat
 - **Coast/land:** canoe leaks and patching, surf and dangerous terrain, swimming, paths and seasonal water. Use the existing collision/support model. [Canoe](../../CANOE.md), [sea caves](../../SEA-CAVES.md), [worn paths](../../WORN-PATHS.md).
 - **Movement and interaction:** Use the common pose/body controller, actual work and actor location. Existing statuses (custody, knockdown, death) must not be bypassed by a new input lock. Consult current button map before modifying it.
 
+## Continue framing (30 Dec)
+
+[A] Task 90: after opening, show the saved player seated at an appropriate natural spot around the island (steps, paths, rocks); if none is near, use the ground at the saved location. Preserve the saved hour, weather, clothing, character, checkpoint and previous story decisions. Continue uses getting up and walking as loading; subtle idle movement and camera drift and a Studio preview are part of the direction. Approved and queued, not implemented beyond the existing shore-rock opening. [Current task and order](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/unfinished-work.md); [Studio guide](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/STUDIO-GUIDE.md). No forced replay of Four Doors or answered sisters’ status. Physical iPhone ejection remains under investigation (73), not a Continue outcome.
+
 ## Sharp tongue: kind or sharp speech, a staple
 
 **21 Dec 2026 · [A] Jessie:** a sharp-tongued way to speak is a staple mechanic for every playable character, not a one-scene feature ([decision](DECISIONS.md)). It replaces the idea of a plain insult button. **Status:** approved; the body controls already have it for Álvaro (D-pad right, `runSocial` insult/greet in `055zzz1`); not yet built for Lisuna or the supper. Lines below are drafts [G].
