@@ -1,0 +1,35 @@
+{
+ "label": "E S M A R U   /   30 DECEMBER 2026   •   FIRE AND LIGHT",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "What a wood fire looks like",
+   "sections": [
+    ["Jessie's order for the village, 30 December 2026", "Fire and light first, then the spring, the ground round the houses, signs of living, each house its own, weather that leaves marks, movement."],
+    ["The flame", "Glowing soot, in thin sheets. One looks through it. One sheet is orange, several behind one another are yellow. It is torn off at the top and never has an edge. By day it is pale and has no halo; at night it is the brightest thing there is, with a small one.", "qa/fire/1-by-day.jpg"],
+    ["What it burns in", "A mound of pale ash with darker patches, black crumbs of charcoal, logs that lean together: raw at the outer end, charred in small squares at the inner. Coals are dark on top and glow underneath, and more when the wind blows. The flames start on the logs and coals.", "qa/fire/3-the-coals-by-day.jpg"],
+    ["Round it", "Bare trodden earth for two and a half metres. People stand there every day; nothing grows.", "qa/fire/2-at-night.jpg"],
+    ["Smoke", "Soft and grey, thinner as it rises. It also comes out at the top of every roof where somebody is at home."]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "A fire is something you can step into",
+   "sections": [
+    ["The ring", "The stones are a step high: she steps over them. The burning logs in the middle stop her, and standing there burns, as before."],
+    ["People", "Villagers walk round a fire."],
+    ["A camp fire", "What somebody lays with a camp fire is the same hearth, less than half as big: stones, ash, logs, coals. The supper fire too."],
+    ["Nothing new to press", "No button has changed."]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Fires: where they are and how to add one",
+   "sections": [
+    ["Files", "source/main/055zzzzzzzzh-fire-in-the-wood.js (HH.hearth16) lays what a fire burns in; source/main/055zzj-fire-look.js draws flame, sparks and smoke. Research with sources: docs/FIRE.md."],
+    ["Another fire", "Give the prop a size in SIZE and it gets ash, logs, coals, shapes that stop a body, bare ground, and flames that start on its logs (M.wood)."],
+    ["Shapes that stop a body", "They belong to one island. They are cleared when a new one is made. After adding any, run node tests/story-after-story.cjs."],
+    ["Tests", "tests/fire-in-the-wood.cjs, tests/fire-look.cjs, tests/story-after-story.cjs."]
+   ]
+  }
+ }
+}
