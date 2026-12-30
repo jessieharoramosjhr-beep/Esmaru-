@@ -42,7 +42,7 @@ const BONE16 = (() => {
 
   /* In the hand: short, pale, and nothing like a Castilian knife. 034's view-model helpers. */
   HH.on('drawViewModel:after', function (vb) {
-    try { const w = cbWeapon(); if (!w || w.id !== 'ivuus16') return; const pose = vmPose(), G = { p: pose.p, R: vmEuler(pose.r[0], pose.r[1], pose.r[2]) };
+    try { if (thirdPerson63() && CAMERA63.dist >= .55) return; const w = cbWeapon(); if (!w || w.id !== 'ivuus16') return; const pose = vmPose(), G = { p: pose.p, R: vmEuler(pose.r[0], pose.r[1], pose.r[2]) };
       const bone = [.87, .84, .74], grip = [.54, .45, .3], bind = [.74, .64, .45];
       vmBox(G, 0, .16, 0, .012, .12, .028, bone, vb);
       vmBox(G, 0, .3, 0, .008, .035, .018, bone, vb);
