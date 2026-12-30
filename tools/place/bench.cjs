@@ -16,14 +16,16 @@ if (has('--open')) {
     const G = s => page.evaluate(x => { try { const r = window.__fix111.ev(x); return typeof r === 'string' ? r : JSON.stringify(r); } catch (e) { return 'ERR ' + (e.stack || e.message).slice(0, 600); } }, s);
     for (let i = 0; i < 8; i++) { const o = await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(b => b.getClientRects().length && /^(Back|Close|Keep|Later|Begin|Continue|Not now|Go on)/i.test(b.innerText.trim())); if (!b) return false; b.click(); return true; }); if (!o) break; await page.waitForTimeout(250); }
     /* it draws only when it is asked to, so an open bench costs next to nothing */
-    await G(`(()=>{const o=render;window.__hold=true;render=function(){if(!window.__hold||window.__paint){window.__paint=false;return o.apply(this,arguments)}};window.__hour=.4;setInterval(()=>{P.hp=Math.max(P.hp,60);P.stam=Math.max(P.stam||0,60);tod=window.__hour},400);return 1})()`);
+    await G(`(()=>{const o=render;window.__hold=true;render=function(){if(!window.__hold||window.__paint){window.__paint=false;const r=o.apply(this,arguments);window.__size=[...document.querySelectorAll('canvas')].map(c=>c.width+'x'+c.height).join();return r}};window.__hour=.4;setInterval(()=>{P.hp=Math.max(P.hp,60);P.stam=Math.max(P.stam||0,60);tod=window.__hour},400);return 1})()`);
     const paint = async n => { for (let i = 0; i < n; i++) { await page.evaluate(() => { window.__paint = true; }); await page.waitForFunction(() => !window.__paint, null, { timeout: 60000 }); } };
     http.createServer((q, r) => { let b = ''; q.on('data', d => b += d); q.on('end', async () => { try { const o = JSON.parse(b), out = []; if (o.close) { r.end('closed'); await browser.close(); server.close(); process.exit(0); }
       if (o.load) out.push('loaded ' + (await G(o.load + '\n;1'))); if (o.ev) out.push(await G(o.ev));
       if (o.stand) { const [x, z, yaw, pitch] = o.stand; await G(`(()=>{const y=terrainPoint111(${x},${z});P.x=${x};P.z=${z};P.y=(y===null?groundY(Math.floor(${x}),Math.floor(${z}))+1:y)+.02;P.vx=P.vy=P.vz=0;P.yaw=${yaw || 0};P.pitch=${pitch || 0};return 1})()`); }
       if (o.hour !== undefined) await G('window.__hour=tod=' + o.hour); if (o.third !== undefined) await G(`S.camera63='${o.third ? 'third' : 'first'}'`);
       if (o.hand) out.push(await G(`(()=>{const id=${JSON.stringify(o.hand)};inv[id]=Math.max(1,inv[id]|0);hotbar[0]=id;sel=0;CB.holster=false;HAND1214.inspect=${o.at ? `{p:[${o.at.slice(0, 3)}],r:[${o.at.slice(3, 6)}]}` : 'null'};const w=cbWeapon();return [w&&w.id,HH.tools16&&HH.tools16.keyOf(w),HH.tools16&&HH.tools16.err,HAND1214.err]})()`));
-      if (o.out) { await page.waitForTimeout(o.hand ? 700 : 100); await paint(o.n || 3); await page.screenshot({ path: o.out, type: 'jpeg', quality: 92 }); out.push(o.out); }
+      if (o.out) { await page.waitForTimeout(o.hand ? 700 : 100); await paint(o.n || 3);
+        /* the game changes its own resolution while nothing is drawn, and a canvas that changes size is empty: then the picture is black. Drawn and taken again until the size held still */
+        for (let k = 0; k < 4; k++) { await page.screenshot({ path: o.out, type: 'jpeg', quality: 92 }); if (await page.evaluate(() => window.__size === [...document.querySelectorAll('canvas')].map(c => c.width + 'x' + c.height).join())) break; await paint(1); } out.push(o.out); }
       if (errors.length) out.push('page errors: ' + errors.splice(0).join(' | ').slice(0, 600)); r.end(out.join('\n')); } catch (e) { r.end('ERR ' + e.message.slice(0, 500)); } }); }).listen(+val('--open'), () => console.log('the bench is open on ' + val('--open')));
   }).catch(e => { console.log('ERR', e.message); process.exit(1); });
 } else {

@@ -160,7 +160,7 @@ function stripsDraw831() {
   const T = LOOK831.tips, sc = 1.45, N = Math.min(110, LOOK831.strips || LOOK831.PAST_DEAD);
   const low = LOOK831.tipsLow ||= T.slice().sort((a, b) => a[1] - b[1]).slice(0, Math.max(4, Math.ceil(T.length / 3)));
   const high = LOOK831.tipsHigh ||= T.slice().sort((a, b) => b[1] - a[1]).slice(0, Math.max(4, Math.ceil(T.length / 2)));
-  const I0 = typeof DRAGON_TREE !== 'undefined' && DRAGON_TREE.inst, I = I0 && performance.now() - I0.at < 2000 && Math.abs(I0.x - t.x) < 1 && Math.abs(I0.z - t.z) < 1 ? I0 : null;
+  const I0 = typeof DRAGON_TREE !== 'undefined' && DRAGON_TREE.inst, I = I0 && (LOOK831.tied || performance.now() - I0.at < 2000) /* the tree does not walk away: where it was last drawn is where it is. After two seconds without a picture its strips hung in the sky above it (30 Dec 2026) */ && Math.abs(I0.x - t.x) < 1 && Math.abs(I0.z - t.z) < 1 ? I0 : null;
   for (let i = 0; i < N; i++) {
     const S = stripLook831(i), pool = S.low ? low : i < LOOK831.PAST_DEAD * .34 ? high : T, tip = pool[Math.floor(S.r * 997) % pool.length];
     /* hang a little inward and below the leaf rosette, along the branch */
