@@ -108,9 +108,9 @@
 | [tests/himal.cjs](../../../tests/himal.cjs) | 16237 |
 | [tests/holding-house.cjs](../../../tests/holding-house.cjs) | 13605 |
 | [tests/horse-game.cjs](../../../tests/horse-game.cjs) | 10395 |
-| [tests/horse-look.cjs](../../../tests/horse-look.cjs) | 11198 |
-| [tests/horses-saddle.cjs](../../../tests/horses-saddle.cjs) | 19325 |
-| [tests/horses-tame.cjs](../../../tests/horses-tame.cjs) | 11650 |
+| [tests/horse-look.cjs](../../../tests/horse-look.cjs) | 12252 |
+| [tests/horses-saddle.cjs](../../../tests/horses-saddle.cjs) | 19551 |
+| [tests/horses-tame.cjs](../../../tests/horses-tame.cjs) | 12459 |
 | [tests/houses-check.cjs](../../../tests/houses-check.cjs) | 5227 |
 | [tests/hunger-body.cjs](../../../tests/hunger-body.cjs) | 24570 |
 | [tests/island-life.cjs](../../../tests/island-life.cjs) | 3188 |

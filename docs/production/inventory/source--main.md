@@ -393,8 +393,8 @@
 | [source/main/055zzzzzzzw-landing.js](../../../source/main/055zzzzzzzw-landing.js) | 9255 |
 | [source/main/055zzzzzzzx-goat.js](../../../source/main/055zzzzzzzx-goat.js) | 76778 |
 | [source/main/055zzzzzzzx-studio-door.js](../../../source/main/055zzzzzzzx-studio-door.js) | 4420 |
-| [source/main/055zzzzzzzy-horse.js](../../../source/main/055zzzzzzzy-horse.js) | 82347 |
-| [source/main/055zzzzzzzz-wild-horses.js](../../../source/main/055zzzzzzzz-wild-horses.js) | 56064 |
+| [source/main/055zzzzzzzy-horse.js](../../../source/main/055zzzzzzzy-horse.js) | 84061 |
+| [source/main/055zzzzzzzz-wild-horses.js](../../../source/main/055zzzzzzzz-wild-horses.js) | 56535 |
 | [source/main/055zzzzzzzza-horse-people.js](../../../source/main/055zzzzzzzza-horse-people.js) | 19117 |
 | [source/main/055zzzzzzzzb-saddle.js](../../../source/main/055zzzzzzzzb-saddle.js) | 48331 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1223 |

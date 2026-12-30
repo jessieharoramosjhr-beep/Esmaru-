@@ -19,6 +19,7 @@
 - **Y beside your own horse is getting on,** ahead of the list of things to do at that spot; twice is looking after her. RT is the right hand, LT the left, wherever there is something to hold.
 - **In the saddle both hands hold the reins,** whenever no weapon is out: `V.rein` in `HH.wild16` (how far ahead of the seat, how high, how far apart, the hands' turn, how far the reins lie out round the neck). `hreins16` ends the reins where the hands are; they come back when you slow her, go to the side you turn to. Without a saddle the hands are in the mane (`V.mane`).
 - **At a walk two hooves carry at least,** out of standing still too. Until 1.14.68 a horse that set off suddenly had all four in the air for a moment: each hoof that fell behind stepped after her without asking how many were up already. `horse-look` counts from the first picture on now.
+- **A shut eye is painted from the shape of the lid,** not from the hide on it (body shader, `cz`): the lid comes down by stretching a strip a few millimetres high over the whole ball, and until 1.14.68 its paint became a grey, streaky film, so a horse that blinked in the shade looked blind. `HORSE16.labBlink` shuts her eye for the test (`node tests/horse-look.cjs lid`).
 - **On the first ride she turns off a tree or a wall before her face** (`shut` in `HH.wild16`).
 - **The wind does not move the last locks of the mane while a saddle is on** (`uYw.w` in `HORSE16`), or they blow through its bow.
 - **One lesson a day.** A test sets `h.next = 0`.

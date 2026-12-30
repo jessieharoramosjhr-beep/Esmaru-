@@ -9,7 +9,7 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | Folder | Files | Blob bytes |
 |---|---:|---:|
 | [.github](.github.md) | 1 | 2337 |
-| [docs](docs.md) | 110 | 1860931 |
+| [docs](docs.md) | 110 | 1861819 |
 | [docs/animals](docs--animals.md) | 4 | 67190 |
 | [docs/briefs](docs--briefs.md) | 12 | 113755169 |
 | [docs/concepts](docs--concepts.md) | 24 | 71137267 |
@@ -20,7 +20,7 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [docs/reference](docs--reference.md) | 7 | 5399220 |
 | [docs/research](docs--research.md) | 24 | 519593 |
 | [docs/scripts](docs--scripts.md) | 123 | 17236540 |
-| [game](game.md) | 23 | 30291288 |
+| [game](game.md) | 23 | 30292886 |
 | [game/audio](game--audio.md) | 1 | 680 |
 | [game/audio/amb](game--audio--amb.md) | 17 | 1754445 |
 | [game/audio/fauna](game--audio--fauna.md) | 10 | 141150 |
@@ -37,16 +37,16 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [game/studio](game--studio.md) | 3 | 394450 |
 | [game/vendor](game--vendor.md) | 3 | 1033246 |
 | [handoff](handoff.md) | 4 | 144597 |
-| [qa](qa.md) | 1233 | 520604821 |
+| [qa](qa.md) | 1234 | 520810796 |
 | [root](root.md) | 14 | 4404157 |
 | [source](source.md) | 7 | 66653 |
 | [source/characters](source--characters.md) | 28 | 306810519 |
 | [source/flora](source--flora.md) | 1 | 29263660 |
-| [source/main](source--main.md) | 395 | 18626671 |
+| [source/main](source--main.md) | 395 | 18628856 |
 | [source/models](source--models.md) | 1 | 4269908 |
 | [source/soundtrack](source--soundtrack.md) | 4 | 120573 |
 | [source/studio](source--studio.md) | 14 | 504027 |
-| [tests](tests.md) | 281 | 2992476 |
+| [tests](tests.md) | 281 | 2994565 |
 | [tools](tools.md) | 4 | 72620 |
 | [tools/alvaro](tools--alvaro.md) | 4 | 32805 |
 | [tools/animals](tools--animals.md) | 27 | 203052 |
@@ -77,4 +77,4 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [tools/tongues](tools--tongues.md) | 10 | 96383 |
 | [tools/wear](tools--wear.md) | 35 | 2158446 |
 | [validation](validation.md) | 29 | 1534905 |
-| **Total** | **4413** | **1649849279** |
+| **Total** | **4414** | **1650062014** |

@@ -1,6 +1,6 @@
 // node tests/horse-look.cjs [part ...]: the horse (055zzzzzzzy, HORSE16) in the character room, one picture at a time on a clock the test turns. Work sheet 91.
 // Jessie, 30 Dec 2026: "that the bodies look realistic, that it looks like it has fur, that the faces are detailed ... The eyes shouldn't look dead".
-//   face, coats, cob, walk, trot, canter, gallop, eat, stand, wild, tack: a sheet each in qa/horse/<part>.jpg for the eye to judge, and what can be counted: no hoof slides while it stands, how many hooves are off the ground
+//   face, lid, coats, cob, walk, trot, canter, gallop, eat, stand, wild, tack: a sheet each in qa/horse/<part>.jpg for the eye to judge, and what can be counted: no hoof slides while it stands, how many hooves are off the ground
 //   in each gait, the lips reach the ground, a horse wears nothing nobody put on it, no page errors.
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http');const {chromium}=require('playwright'),pad=require('./xbox-pad.cjs');
 const ROOT=path.resolve(process.env.GAME||path.join(__dirname,'../game')),OUT=process.env.OUT||path.join(__dirname,'../qa/horse');fs.mkdirSync(OUT,{recursive:true});
@@ -28,6 +28,10 @@ const SETUP=`(()=>{cancelAnimationFrame(CHARLAB.raf);c117Gy=function(x,z){return
     const look=async(o,lens,n=4,js='')=>{await ev(`window.__a=__horse(${JSON.stringify(o)});1`);if(js)await ev(js);for(let i=0;i<n;i++)await ev(`__room([__a],${JSON.stringify({...FAR,...lens,pic:i===n-1?1:0})},40)`);return shot()};
     const PARTS={
       face:async()=>{const f=[];for(const c of [{fov:15,eye:[-2.3,1.75,-2.2],at:[0,1.58,-1.02]},{fov:15,eye:[.25,1.6,-3.6],at:[0,1.58,-1.05]},{fov:6,eye:[-1.6,1.72,-1.9],at:[-.07,1.62,-1.09]},{fov:9,eye:[-1.7,1.42,-2.2],at:[-.02,1.42,-1.22]}])f.push(await look({},c));await sheet('face',f,2)},
+      lid:async()=>{const f=[],c={fov:3.4,eye:[-1.6,1.80,-1.9],at:[-.084,1.632,-1.085]};for(const b of [.06,.35,.6,.9])f.push(await look({},c,4,'HORSE16.labBlink='+b+';1'));await ev('HORSE16.labBlink=null;1');await sheet('lid',f,2);
+        /* how brown it is, from grey (0) to pure red (1): the middle of the shut lid, and the coat beside it */
+        const w=await page.evaluate(async u=>{const i=new Image();i.src=u;await i.decode();const k=document.createElement('canvas');k.width=i.width;k.height=i.height;const x=k.getContext('2d');x.drawImage(i,0,0);return[[.14,.55],[.62,.62]].map(([a,b])=>{const d=x.getImageData(i.width*a|0,i.height*b|0,i.width*.10|0,i.height*.12|0).data;let r=0,g=0;for(let n=0;n<d.length;n+=4){r+=d[n];g+=d[n+2]}return +((r-g)/Math.max(r,1)).toFixed(2)})},f[3]);
+        ok(w[0]>w[1]*.6,'a shut eye is a lid with hair on it, not a grey film: '+w[0]+', the coat beside it '+w[1])},
       coats:async()=>{const f=[],C=[[.45,.28,.14],[.62,.36,.18],[.2,.15,.12],[.72,.7,.66],[.55,.42,.3],[.5,.45,.36],[.33,.3,.28],[.8,.76,.68],[.42,.3,.2]];for(let i=0;i<9;i++)f.push(await look({coat:C[i],seed:.3+i*.77},SIDE));await sheet('coats',f,3)},
       cob:async()=>{const f=[];for(const c of [SIDE,{fov:28,eye:[-3.4,1.4,-4.0],at:[0,.92,-.12]},{fov:28,eye:[-3.2,1.6,3.8],at:[0,.92,.1]},{fov:16,eye:[-2.3,1.6,-2.2],at:[0,1.5,-.98]}])f.push(await look({breed16:'cob',coat:[.32,.2,.12],seed:1.7},c));await sheet('cob',f,2)},
     };
