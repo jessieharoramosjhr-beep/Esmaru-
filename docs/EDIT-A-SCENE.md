@@ -37,6 +37,9 @@ node tools/photo/edit-scene.cjs drop ID                         out again
 
 Order of work: `walk` or `see` to know what is there, write the entry, `try` it and **look at both pictures**, `put` it, commit.
 
+An example, tried and not put into the game: the supper at second 135 from the grass behind Lisuna, with a little more light from the fire. One entry with `cam`, `lights` and Ralena's `face`:
+[before and after](../qa/scene-edits/example-supper-before-after.jpg).
+
 ## An entry
 
 ```json
