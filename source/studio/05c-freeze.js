@@ -93,6 +93,10 @@ HH.freeze16 = (() => {
   /* the low clouds and the birds under them are drawn in one go: apart when only one of the two stands still */
   { const was = skyDraw, R = HH.routes1208 && HH.routes1208.state, NONE = []; skyDraw = function (sk, amb, fog, dt) { if (!any || !R || NOW.clouds == null && NOW.animals == null) return was.apply(this, arguments); const go = (c, b) => { const c0 = R.clouds, b0 = SKY.birds; if (!c && c0) R.clouds = NONE; if (!b) SKY.birds = NONE; try { return scope(b && !c ? NOW.animals : NOW.clouds, was, this, [sk, amb, fog, b && NOW.animals != null ? 0 : dt]); } finally { if (!c && c0) R.clouds = c0; if (!b) SKY.birds = b0; } }; if (NOW.clouds != null && NOW.animals != null && R.clouds) return go(true, true); go(true, false); return go(false, true); }; }
 
+  /* The low cloud between the hills (039) goes with the wind and lays its shadow on the land, and the camera's own place in it settles over seconds: it shortened how far the sun's shadows reach, so everybody's shadow crept while all stood
+     still. Held where it was at that time, and settled at once. How fast it went then nobody wrote down: as fast as when it was stopped */
+  { const was = fog9Camera; let sp = null; fog9Camera = function (dt) { if (!any || NOW.clouds == null || !FOG119.w) { sp = null; return was.apply(this, arguments); } const F = FOG119; if (sp == null) sp = .45 + max(0, windNow() - .3) * .5; const t = NOW.clouds / 1000 - F.t0; F.w[0] = F.wd[0] * t * sp; F.w[1] = F.wd[1] * t * sp; return was.call(this, 60); }; }
+
   /* Rain, falling leaves, dust in the sun and fireflies are moved and drawn in one go (007). What is frozen is put back beforehand by exactly the step it is about to take, so that it is drawn where it was, and afterwards
      it is where it was. The slider takes the drops on from there: they fall, and come in again at the top */
   const KEEP = { d: null, leaf: null, mote: null, fly: null, at: 0 };
