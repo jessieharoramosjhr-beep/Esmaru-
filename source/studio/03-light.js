@@ -46,7 +46,10 @@ HH.photoLight16 = (() => {
 
   /* ---------- the lamps of this picture, as numbers ---------- */
   const PL = new Float32Array(N * 4), PC = new Float32Array(N * 4), QC = [new Float32Array(N * 4), new Float32Array(N * 4)], A = new Float32Array(N * 4), B = new Float32Array(N * 4), C = new Float32Array(N * 4), D = new Float32Array(N * 4), W0 = [0, 0, 0], W1 = [0, 0, 0], MX = Array.from({ length: 8 }, () => new Float32Array(16)), EYE = new Float32Array(16); let count = 0, need = false, split = false, sun = 0;
-  const LIVE = []; M.live = LIVE; M.any = () => (S.shot.strokes || []).length > 0 || S.shot.shade !== 0 && !!(S.shot.things.length || S.shot.people.length);
+  const LIVE = []; M.live = LIVE; /* Shade where things meet: by itself in a picture that was set up here. A moment of the game looks as the game showed it, and opens as fast (it cost all the world's shaders built anew, five times the wait), until something is put into it or lit
+     by hand, or the slider is moved. quick: many small tries in a row (13-angles) do without */
+  const mine16 = q => !q.tape && !q.off; M.quick = false; M.auto = () => { const s = S.shot; return s.tape ? s.things.some(mine16) || s.people.some(mine16) || s.lamps.some(mine16) : s.things.length > 0 || s.people.length > 0; };
+  M.meets = () => { const v = S.shot.shade; return !M.quick && (v == null ? M.auto() : v > 0); }; M.any = () => (S.shot.strokes || []).length > 0 || M.meets();
   function gather() {
     count = 0; split = false; let tile = 0, more = false; A.fill(0); B.fill(0); C.fill(0); D.fill(0); LIVE.length = 0; const s = S.shot;
     for (const l of s.lamps) { if (l.off || l.i === 0 || count >= N) continue; if (l.solo && false) continue; const o = count * 4, c = colour(l), i = l.i == null ? 1 : l.i, who = l.who || 'all'; S.toWorld(W0, l.p); S.toWorld(W1, aim(l)); let ax = W1[0] - W0[0], ay = W1[1] - W0[1], az = W1[2] - W0[2], q = hypot(ax, ay, az); if (q < 1e-4) { ax = 0; ay = -1; az = 0; q = 1; } ax /= q; ay /= q; az /= q;
@@ -163,7 +166,7 @@ float phL(vec4 P,vec4 A,vec4 B,vec4 C,vec4 S,L116Q vec3 w){if(P.w<=0.)return 0.;
     KVP.set(mVP); try { tell(true); mVP.set(m); gl.disable(gl.BLEND); gl.enable = c => { if (c !== gl.BLEND) en.call(gl, c); }; gl.useProgram = p => { up.call(gl, p); const y = ok.has(p); cm.call(gl, y, y, y, y); dm.call(gl, y); }; gl.depthMask = gl.colorMask = () => {}; C117.horses = null; c117DrawActors(null); }
     finally { for (const f of F) if (own[f]) gl[f] = own[f]; else delete gl[f]; gl.colorMask(true, true, true, true); gl.depthMask(true); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); mVP.set(KVP); C117.q = q0; C117.horses = h0; tell(false); deep = false; } }
   { const was = c117ActorShadow; c117ActorShadow = function (m) { if (!S.on || !M.on || !OLD.size || S.fast || S.off3 || M.lazy || deep || !C117.cast.length || !MINE && L116.R > 10 && !C117.depth) return was.apply(this, arguments); try { bodies(m); } catch (e) { bad('bodies', e); return was.apply(this, arguments); } }; }
-  let turn = 0, seen0 = false; const PP = [0, 0], shade = () => { const v = S.shot.shade; return (v == null ? 1 : v) > 0 ; };
+  let turn = 0, seen0 = false; const PP = [0, 0], shade = M.meets;
   { const was = l116ShadowPass; l116ShadowPass = function (st) {
     if (!S.on || S.off3 || MINE) return was.apply(this, arguments);
     try { const n = gather(); if (need) { learnAll(); M.on = true; } else if (HH.photoMuscles16 && HH.photoMuscles16.any && HH.photoMuscles16.any() || HH.photoSkin16 && HH.photoSkin16.want && HH.photoSkin16.want()) learnFaces(); if (need && !S.fast && !(M.still && M.done)) { const T = M.T = min(M.big ? 1024 : 512, L116.N); if (!sheet || sheet.T !== T) { if (sheet) gl.deleteTexture(sheet.t); sheet = { T, t: tex(T * 4, T * 4) }; M.done = false; }

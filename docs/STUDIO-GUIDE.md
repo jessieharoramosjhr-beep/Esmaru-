@@ -14,7 +14,7 @@ node tools/photo/shoot.cjs --close 8917                always close it: it uses 
 ```json
 { "name": "well", "place": { "x": 168, "z": 176, "yaw": 0 }, "hour": 18.5,
   "cam": { "p": [0, 1.6, 4], "at": [0, 1, 0], "fov": 40 },
-  "people": [{ "who": "Lisuna", "p": [0, 0, 0], "yaw": 0, "pose": "stand" }] }
+  "people": [{ "who": "Lisuna", "p": [0, 0, 0], "yaw": 0 }] }
 ```
 Start from a finished one in `tools/photo/shots/`. Take the place of what you built from the running game (`P.x`, `P.z`). Try with `-w 836 -n 3`; the real picture without `-w` and with `-n 14`. **Look at every picture yourself before you send it.**
 

@@ -137,7 +137,7 @@ Page **Light, Lamps**. A new shot is lit by one set of rules; shots from before 
 
 | Field of a shot | What it is |
 |---|---|
-| `shade` 0 to 2, `shadeR` metres | how dark it gets where things meet, and how far round |
+| `shade` 0 to 2, `shadeR` metres | how dark it gets where things meet, and how far round. By itself in a picture that was set up; in a moment of play only once something is put in or lit by hand, or this is set (it needs other shaders, and opening from play took five times as long) |
 | `lamp.shadow: false` | this lamp throws none (a soft fill). Leave it out: every lamp throws a shadow |
 | `lamp.who` | only people or only the place. **Don't:** then the people look stuck on the picture |
 | `strokes` | paint: `{ ev, r, c, who, pts }`. `ev` stops lighter or darker, `r` metres, `who` when it was painted on somebody or on what they hold, and it goes along with them |
@@ -175,6 +175,8 @@ Whoever may use the studio (developer tools, or the cheat word) has the last fou
 - **What went wrong:** errors and every wait longer than a quarter of a second, red on the bar and in a list; a tap goes there.
 - **Save for an agent:** one file (`moment-….json`, one to a few MB) to give to whoever has to find the bug. Jessie sends it in the chat like a screenshot.
 
+- **The game closed by itself:** every five seconds the last minute is also put away in the browser (0.2 ms of work each time on the test computer, not yet measured on a phone). If the game dies, the next start still has it: **Replay** then begins with "Save that minute for an agent". Up to the last five seconds before the end are missing, and there is no sound. Tried by killing the page: 33 seconds were still there.
+
 **You were given such a file.** Do not try to make the bug happen again; open it:
 
 ```
@@ -189,7 +191,7 @@ For **before and after**, build the older version in a tree of its own (`git wor
 
 What is in it: all 56 bones, face, clothes and hands of everybody who was drawn; every other creature within 70 m; the lens; hour and weather; the things and lights of a scene; the player's own numbers; buttons, keys, fingers; the problem report; the island as it would be saved. **It is somebody's game: keep the file and its pictures out of the repository** (`qa/photo/moments/` is ignored by git).
 
-What is not in it: dust, sparks and blood in the air; what was built or dug during that minute (the island is as it was at the end); anything further than 70 m that is not a person. If the page itself dies, the tape dies with it.
+What is not in it: dust, sparks and blood in the air; what was built or dug during that minute (the island is as it was at the end); anything further than 70 m that is not a person.
 
 ## Taking a shot from the command line
 
