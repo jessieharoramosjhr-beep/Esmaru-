@@ -6,7 +6,7 @@ One command makes everything the game reads (about 30 seconds):
 cd tools/animals/bull && python3 -B export.py ../../../game/characters/animals   # needs what the goat needs
 ```
 
-It writes `bull.json`, `bull.bin`, `bull-paint.jpg` and `bull-coat.jpg`. The game side is `source/main/055zzzzzzzy-bull.js` (`BULL16`), on the
+It writes `bull.json`, `bull.bin`, `bull-paint.jpg` and `bull-coat.jpg`. The game side is `source/main/055zzzzzzzz-bull.js` (`BULL16`), on the
 shared part `HERD16` in `055zzzzzzzx-goat.js`. What it is modelled on, with sources: `docs/animals/BULLS.md`. The files are laid out as the
 goat's (`../goat/README.md`).
 

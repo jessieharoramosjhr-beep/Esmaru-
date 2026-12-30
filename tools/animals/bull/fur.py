@@ -19,14 +19,14 @@ def zones(P,Nn,A):
     # ---- the face
     q=P.copy();q[:,0]=x;s=(q-HEAD_O)@HEAD_A/HS;b=(q-HEAD_O)@HEAD_B;nb_=Nn@HEAD_B;es=(EYE-HEAD_O)@HEAD_A/HS;eb=(EYE-HEAD_O)@HEAD_B
     d=np.sqrt(((s-es)*HS)**2+((b-eb)*1.25)**2+((x-EYE[0]-.006)*.55)**2);rg=r2*.7+r3*.5
-    muz=S(.143,.160,s+rg*.016)*S(.202,.194,s);chin=S(-.046,-.058,b+rg*.01)*S(.128,.148,s);Lf=np.clip(np.maximum(muz*1.2,chin*1.05),0,1)                              # the pale ring round the muzzle
+    muz=S(.160,.187,s+rg*.030+.004*np.sin(b*160)-.10*np.clip(x-.030,0,.02))*S(.214,.206,s);chin=S(-.046,-.060,b+rg*.014)*S(.150,.178,s+rg*.02);Lf=np.clip(np.maximum(muz*1.05,chin*.9),0,1)                              # the pale ring round the muzzle
     Df=np.clip(.55+.6*S(.10,.02,s)-.35*S(.05,.10,s)*S(.16,.12,s)+rg*.5,0,1);bridge=S(.030,.014,x+rg*.010)*S(.05,.4,nb_)*S(.055,.080,s)*S(.150,.125,s);Df=np.maximum(Df*(1-.35*bridge),0)
     Df*=1-np.clip(Lf*1.1,0,1)
     ring=G(d-.0165-rg*.003,.0050);Rf=np.clip(.40+.35*bridge+.30*ring+.45*S(.04,-.01,s)*S(-.01,.015,b)+.7*(fbm(Q,30,41)-.5),0,1)
-    lash=S(.0135,.0115,d);nu,nv=(x-.0225)*.80+(b+.0125)*.60,-(x-.0225)*.60+(b+.0125)*.80;nv=nv+30*nu*nu;fr=S(.1880,.1945,s+rg*.004)
-    slit=np.sqrt((nu/.0095)**2+(nv/(.0036+.10*np.clip(nu+.005,0,.010)))**2);pad=fr*S(.0330,.0260,x+rg*.006)*S(-.0400,-.0340,b+rg*.004)*S(.0140,.0080,b+rg*.004)                       # the bare black nose between and round the nostrils
+    lash=S(.0135,.0115,d);nu,nv=(x-.0262)*.45+(b-.0005)*.89,-(x-.0262)*.89+(b-.0005)*.45;nv=nv+30*nu*nu;fr=S(.1880,.1945,s+rg*.004)
+    slit=np.sqrt((nu/.0100)**2+(nv/(.0042+.10*np.clip(nu+.005,0,.010)))**2);pad=fr*S(.0330,.0260,x+rg*.006)*S(-.0400,-.0340,b+rg*.004)*S(.0140,.0080,b+rg*.004)                       # the bare black nose between and round the nostrils
     lip=G(b-jawline(s),.0040)*S(.146,.162,s);phil=G(x,.0013)*S(.196,.202,s)*S(-.012,-.020,b);Kf=np.clip(np.maximum.reduce([lash,pad,lip*.9]),0,1);nos=S(1.15,.75,slit)*S(.182,.188,s)
-    Lf*=1-np.maximum(pad,lip);Df=np.maximum.reduce([Df*(1-pad),nos,phil*.8,lash*.9,pad*.45]);Lf*=1-nos
+    Lf*=1-np.maximum(pad,lip);Df=np.maximum.reduce([Df*(1-pad),nos,phil*.8,lash*.9,pad*.25]);Lf*=1-nos
     gs,gb=s/.0065,b/.0070+.5*np.floor(s/.0065);dot=G(np.hypot(gs-np.round(gs),gb-np.round(gb)),.10)*S(.150,.160,s)*S(.188,.183,s)*S(-.044,-.040,b)*S(.000,-.008,b);Df=np.maximum(Df,dot*.8)
     Tf=np.full(len(P),.08);curl=S(.060,.020,s+rg*.02)*S(-.012,.004,b)*S(.060,.048,x);lnf=.0030+.0025*S(.06,-.02,s)+.0070*curl
     z=lambda a,c: a*(1-hd)+c*hd
@@ -36,7 +36,7 @@ def hornpaint(u,v,w,h):
     q=np.stack([u.ravel()*.34,v.ravel()*.09,np.zeros(w*h)],1);n1=fbm(q*np.array([.18,1,1]),190,51).reshape(h,w);n2=fbm(q,46,52).reshape(h,w);n3=noise(q*np.array([.10,1,1]),520,53).reshape(h,w)
     ri=np.sin((u*.34+.012*n2)*2*np.pi/.015)*S(.26,.02,u);tip=S(.58,.90,u+.20*(n1-.5)+.10*(n2-.5));ck=S(.72,.80,n3)*S(.5,.1,u)
     i=np.stack([np.clip(tip*.96+.22*(.5-ri*.5)*S(.30,.02,u)+.30*(n2-.5)*S(.7,.3,u)+ck*.35,0,1),np.clip((.42+.25*(n1-.5))*(1-tip)*S(.0,.12,u),0,1),np.clip(.66+.40*(n1-.5)+.25*(n2-.5),0,1),np.clip(.4+n2*.3,0,1)],2);return i,.45+.12*ri-.20*ck+.18*(n1-.5)
-_g.hornpaint=hornpaint;_g.EARS=(.42,.55);_g.HOOFD,_g.HOOFK=.92,.45;_g.SKIN=((.085,.074,.072),(.085,.074,.072))
+_g.hornpaint=hornpaint;_g.EARS=(.10,.62);_g.HOOFD,_g.HOOFK=.92,.45;_g.SKIN=((.215,.198,.195),(.215,.198,.195))
 _g.zones=zones;paint=_g.paint
 # one coat: two hair colours, dark, pale, how strong dark, pale and rust stand (the same numbers as BULL16 in the game)
-_g.COATS['black']=((.040,.031,.027),(.115,.086,.066),(.020,.017,.016),(.66,.585,.46),.85,.95,1.,None);_g.COATS['chestnut']=((.165,.080,.045),(.36,.19,.105),(.060,.036,.028),(.70,.60,.46),.80,.90,.8,None);COATS=_g.COATS;colour=_g.colour
+_g.COATS['black']=((.078,.066,.061),(.155,.114,.088),(.050,.045,.044),(.63,.565,.46),.85,.90,1.,None);_g.COATS['chestnut']=((.165,.080,.045),(.36,.19,.105),(.060,.036,.028),(.70,.60,.46),.80,.90,.8,None);COATS=_g.COATS;colour=_g.colour

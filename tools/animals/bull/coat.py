@@ -27,7 +27,7 @@ def cards(kind,V,Nn,al,F,i4,w8,paint,seed=3):
     raw=paint;soft=np.stack([uniform_filter(paint[...,c],15) for c in range(paint.shape[2])],2);n0=paint.shape[0];ear=C(grp(W,'earR','eartipR','earL','eartipL'));brush=(tl>.5)*(y<.375);out=[];short=[]
     REG=[('coat',np.where((hd>.3)|(ear>.05)|(brush>0),0,1.)*np.where(y<.32,.8,1.),8000 if calf else 11500,.95*L0+.0008,.0030,.09),('face',(hd>.3)*(ear<.05)*(L0>.001)*(s<.186)*1.,2600 if calf else 4200,.95*L0+.0004,.0019,.10),
      ('curl',(hd>.4)*(s>-.05)*(s<.052)*(b>-.006)*(x<.058),500 if calf else 1500 if bull else 800,.0130 if bull else .0095,.0024,.55),
-     ('crest',(x<.014)*(nn[:,1]>.1)*(hd<.5)*(nk>.3),200 if calf else 900,.0135 if bull else .009,.0026,.42),
+     ('crest',(x<.016)*(nn[:,1]>.1)*(hd<.5)*(nk>.3),200 if calf else 1000,.0100 if bull else .008,.0022,.16),
      ('fringe',(nn[:,1]<-.4)*(y<.46)*(y>.31)*(f>-.22)*(f<.36),220 if calf else 700,.0125,.0026,.18),
      ('brush',brush*1.,500 if calf else 1500,.070,.0026,.10),('heel',(y>.055)*(y<.100)*(nn[:,2]<-.25),160 if calf else 420,.0135,.0024,.25)]
     for nm,d,n,L,wd,st in REG:
@@ -36,7 +36,7 @@ def cards(kind,V,Nn,al,F,i4,w8,paint,seed=3):
         t=r.choice(len(T),n,p=p/p.sum());u,v=r.random(n),r.random(n);k=u+v>1;u[k],v[k]=1-u[k],1-v[k];B=np.stack([1-u-v,u,v],1);I=T[t];o=np.zeros(n,CARD);mix=lambda A: (A[I]*B[:,:,None]).sum(1);nr=_n(mix(Nn));fl=_n(_n(mix(al['f']))+r.normal(0,.16,(n,3)))
         if nm=='brush': fl=_n(np.array([0,-1.,0])+nr*.20+r.normal(0,.09,(n,3)))
         if nm=='curl': fl=_n(fl+r.normal(0,.55,(n,3))+nr*.35)
-        if nm=='crest': fl=_n(np.array([0,.25,-1.])+nr*.4+r.normal(0,.16,(n,3)))
+        if nm=='crest': fl=_n(np.array([0,.02,-1.])+nr*.10+r.normal(0,.12,(n,3)))
         if nm in('fringe','heel'): fl=_n(fl*.6+np.array([0,-.8,0])+r.normal(0,.12,(n,3)))
         l=(L[t] if np.ndim(L) else L)*r.uniform(.65,1.15,n)*(g if nm!='coat' else .8 if calf else 1.)
         if nm=='brush': l*=np.clip(.55+.45*(mix(R0)[:,1]-.305)/.05,.5,1.05)

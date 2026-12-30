@@ -41,7 +41,7 @@ Started 30 Dec 2026. Jessie: "start working on the bulls that we have in the gam
 - No numbers were found for the trot or the gallop, in three searches. **[G]** The game takes them from the horse's gallop (stride and
   time on the ground against speed) scaled to a bull's legs, slower and shorter.
 
-### In the game (`BULL16`, `source/main/055zzzzzzzy-bull.js`)
+### In the game (`BULL16`, `source/main/055zzzzzzzz-bull.js`)
 
 | What | Number | From |
 |---|---|---|
