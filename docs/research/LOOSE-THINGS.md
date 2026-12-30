@@ -37,6 +37,8 @@ Jessie, 30 Dec 2026: "If it's like a light object, it should fly away, it should
 | Small stone | 0.1 to 3 kg | skitters from a walking foot | skips and trips over its own corners | no |
 | Loose stone of the island | 20 kg | stops her | a hand's breadth; hurts her toes. Can still be gathered for a grave | no |
 
+What lies still follows the ground: dig it away under a jar and the jar falls; where the ground rises, it is lifted with it (two things are looked at in every picture).
+
 A stone laid on a grave is never loose. The Keilan bury their own under stones; the churchyard is the Castilians' way.
 
 ## Adding a thing

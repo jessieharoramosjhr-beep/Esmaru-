@@ -78,6 +78,7 @@ Start with [CLAUDE.md](../../CLAUDE.md), the applicable handoff, and [tests](../
 - [tests/lisuna-warning.cjs](../../tests/lisuna-warning.cjs)
 - [tests/living-web.cjs](../../tests/living-web.cjs)
 - [tests/low-run.cjs](../../tests/low-run.cjs)
+- [Pots, baskets and stones: kicked, broken, kept](../../tests/loose-things.cjs) (`PART=there|kinds|pad|keep|look`)
 - [tests/mateo-body.cjs](../../tests/mateo-body.cjs)
 - [tests/mateo-linen.cjs](../../tests/mateo-linen.cjs)
 - [tests/model-sheets.cjs](../../tests/model-sheets.cjs)
