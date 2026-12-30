@@ -46,10 +46,10 @@ HH.saddle16 = (() => {
   const left = t => { const n = t - hours(); return n > 30 ? 'two days' : n > 16 ? 'until tomorrow' : n > 3 ? 'some hours' : 'nearly'; }, far = p => p < .04 ? '' : p < .3 ? ' · begun' : p < .55 ? ' · half done' : p < .8 ? ' · more than half' : ' · nearly done';
 
   /* ---------- a place for a trestle: level, and free ---------- */
-  const flat = (x, z, y) => { const h = X.gy(x, z); return h > SEA + .6 && Math.abs(h - y) < .7 && Math.abs(X.gy(x + .5, z) - h) < .22 && Math.abs(X.gy(x, z + .5) - h) < .22 && !coll(x, h + .12, z, .42, 1.3) ? h : null; };
+  const flat = (x, z, y) => { const h = X.gy(x, z); return h > SEA + .6 && Math.abs(h - y) < .7 && Math.abs(X.gy(x + .5, z) - h) < .22 && Math.abs(X.gy(x, z + .5) - h) < .22 && !coll(x, h + .45, z, .42, 1) ? h : null; };
   function stand() { for (const d of [1.5, 1.9, 2.4]) for (const a of [0, .5, -.5, 1, -1, 1.6, -1.6]) { const x = P.x - Math.sin(P.yaw + a) * d, z = P.z - Math.cos(P.yaw + a) * d, y = flat(x, z, P.y); if (y == null || L.list.some(r => Math.hypot(r.x - x, r.z - z) < 1.4)) continue; const r = make(x, y, z, P.yaw + a + Math.PI / 2, 'stand'); L.list.push(r); tick18(.6); thud(r, .6); return r; } return null; }
   const make = (x, y, z, yaw, on) => ({ x, y, z, yaw: wrap(yaw), on, step: 1, p: 0, bad: 0, t: 0, sk: 0, t2: 0, fit: 0, name: '', clasp: 0, paid: 0, kind: 0, sc: .98 });
-  { const was = craft; craft = function (r) { const v = was.apply(this, arguments); try { if (v && r && r.out === 'trestle16') W.put = 1; } catch (e) { bad(e, 'craft'); } return v; }; }
+  { const was = craft; craft = function (r) { const n = inv.trestle16 || 0, v = was.apply(this, arguments); if ((inv.trestle16 || 0) > n) W.put = 1; return v; }; }
   function putTrestle() { W.put = 0; if (!(inv.trestle16 > 0) || IN.on) return false; const r = stand(); if (!r) { toast('sad16', 'No level ground for it here.', 2600); return false; } takeItem('trestle16', 1); return true; }
 
   /* ---------- where you are, and what your hands could do there ---------- */
