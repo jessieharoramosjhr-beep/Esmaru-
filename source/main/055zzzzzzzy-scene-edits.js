@@ -6,7 +6,7 @@
    "Save this into the scene") or by an agent from the command line (tools/photo/edit-scene.cjs). docs/EDIT-A-SCENE.md
 
    An entry:  { id, name, at, in, from, to, ease, ... what is different }
-     at      which part of which scene: "page:" and the first words of a page (055zzzzzzl knows it by them too), or "shot:" and the tag of a film's shot (031)
+     at      which part of which scene: "supper" (055zzzk, seconds of the supper's own clock), "page:" and the first words of a page (055zzzzzzl knows it by them too), or "shot:" and the tag of a film's shot (031)
      in      the person everything is measured from: metres from where the scene puts them, turned as they are turned. A scene is played wherever the player stands, so a place on the island would be of no use
      from,to seconds into it (to: null is until its end); ease: seconds in which it comes and goes
      cam     { p: [x, y, z], yaw, pitch, fov, glide }   degrees. A cut, unless glide says in how many seconds
@@ -24,7 +24,10 @@ HH.edits16 = (() => {
   const ss = u => { u = u < 0 ? 0 : u > 1 ? 1 : u; return u * u * (3 - 2 * u); };
 
   /* ---------- the entries ---------- */
-  let ALL = [], ver = 0; const join = () => { const by = new Map(); for (const e of M.repo) by.set(e.id, e); for (const e of M.own) { const o = by.get(e.id); if (!o || String(e.when || '') >= String(o.when || '')) by.set(e.id, e); } ALL = [...by.values()].filter(e => e && e.at && !e.off); ver++; };
+  const bare = s => String(s || '').replace(/^[“"]|[”"]$/g, '').replace(/\s+/g, ' ').trim();
+  /* what is said at the supper is a list of its own; other words have no recorded take, and are silent by themselves */
+  const SAID = new Map(); function table() { const L = HH.birthday16 && HH.birthday16.script; if (!L) return; for (const [l, w] of SAID) l[2] = w; SAID.clear(); for (const e of ALL) if (e.at === 'supper' && e.say) for (const s of e.say) for (const l of L) if (bare(l[2]) === bare(s.was)) { if (!SAID.has(l)) SAID.set(l, l[2]); l[2] = bare(s.now); } }
+  let ALL = [], ver = 0; const join = () => { const by = new Map(); for (const e of M.repo) by.set(e.id, e); for (const e of M.own) { const o = by.get(e.id); if (!o || String(e.when || '') >= String(o.when || '')) by.set(e.id, e); } ALL = [...by.values()].filter(e => e && e.at && !e.off); ver++; try { table(); } catch (e) { bad('table', e); } };
   M.all = () => ALL; M.set = l => { M.repo = l || []; join(); };
   const keep = () => { join(); const s = JSON.stringify(M.own); try { localStorage.setItem(KEPT, s); return localStorage.getItem(KEPT) === s; } catch (_) { return false; } };
   /* what was changed on this device and is not in the game yet: only where the studio may be opened */
@@ -34,9 +37,12 @@ HH.edits16 = (() => {
 
   /* ---------- where in which scene ---------- */
   const words = s => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 60); let page0 = null, pageK = '', shot0 = null, shotK = '';
-  function where() { const s = CINE84.on ? CINE84.shots[CINE84.i] : null; if (s) { if (s !== shot0) { shot0 = s; shotK = 'shot:' + (s.tag || CINE84.i); } M.key = shotK; M.t = CINE84.st; return true; } const a = HH.acted16; if (a && a.page) { if (a.page !== page0) { page0 = a.page; pageK = 'page:' + words(a.page); } M.key = pageK; M.t = a.now.on ? a.now.t : a.t; return true; } M.key = ''; return false; }
+  function where() { const s = CINE84.on ? CINE84.shots[CINE84.i] : null; if (s) { if (s !== shot0) { shot0 = s; shotK = 'shot:' + (s.tag || CINE84.i); if (ALL.length) film(s); } M.key = shotK; M.t = CINE84.st; return true; } const a = HH.acted16; if (a && a.page) { if (a.page !== page0) { page0 = a.page; pageK = 'page:' + words(a.page); } M.key = pageK; M.t = a.now.on ? a.now.t : a.t; return true; } if (meal && meal.time > 0 && !meal.remembering) { M.key = 'supper'; M.t = meal.time; return true; } M.key = ''; return false; }
+  /* the birthday supper (055zzzk) is one scene of four minutes on a clock of its own */
+  let meal = null; { const B = HH.birthday16, was = B && B.start; if (was) B.start = function () { const r = was.apply(this, arguments), end = r.close; r.close = function () { if (meal === r) meal = null; return end.apply(this, arguments); }; meal = r; return r; }; }
   M.keyOf = text => 'page:' + words(text);
   const NM = new Map(), name = w => { let n = NM.get(w); if (n === undefined) { const a = HH.acted16; n = a ? a.name(w) : w; n = String(n || '').split(' ')[0]; NM.set(w, n); } return n; }; M.name = name;
+  function film(s) { for (const e of ALL) if (e.at === shotK && e.say) for (const w of e.say) for (const k of ['caption', 'caption2']) if (s[k] && bare(s[k]) === bare(w.was)) s[k] = w.now; }
   /* everybody's place as the scene gave it, before anything here moved them */
   const P0 = new Float64Array(4 * 24), WHO = []; let N0 = 0; function places() { const c = C117.cast; N0 = min(24, c.length); WHO.length = N0; for (let i = 0; i < N0; i++) { const q = c[i]; WHO[i] = name(q.who); P0[i * 4] = q.x; P0[i * 4 + 1] = q.y; P0[i * 4 + 2] = q.z; P0[i * 4 + 3] = q.yaw; } }
   const lead = () => { for (let i = 0; i < N0; i++) if (WHO[i] !== 'Lisuna' && WHO[i] !== 'Mateo') return i; return N0 ? 0 : -1; };
@@ -87,7 +93,6 @@ HH.edits16 = (() => {
   { const was = cinematicFrame69; cinematicFrame69 = function () { const c = was.apply(this, arguments); if (!(CAM.w > 0)) return c; const o = OUT, k = c ? CAM.w : 1; if (k >= 1) { o.x = CAM.x; o.y = CAM.y; o.z = CAM.z; o.yaw = CAM.yaw; o.pitch = CAM.pitch; } else { let d = (CAM.yaw - c.yaw) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; o.x = c.x + (CAM.x - c.x) * k; o.y = c.y + (CAM.y - c.y) * k; o.z = c.z + (CAM.z - c.z) * k; o.yaw = c.yaw + d * k; o.pitch = c.pitch + (CAM.pitch - c.pitch) * k; } return o; }; }
 
   /* ---------- the words ---------- */
-  const bare = s => String(s || '').replace(/^[“"]|[”"]$/g, '').replace(/\s+/g, ' ').trim();
   { const A = HH.acted16, was = A && A.begin; if (was) A.begin = function (title, text) { const r = was.apply(this, arguments); try { if (r && M.on && ALL.length) { const k = M.keyOf(text); for (const e of ALL) if (e.at === k && e.say) for (const s of e.say) for (const l of r.L) if (bare(l.say) === bare(s.was)) { l.say = '“' + bare(s.now) + '”'; if (s.who) l.who = s.who; if (l.take >= 0 && r.cue && r.cue.mute) r.cue.mute(l.take); } } } catch (e) { bad('words', e); } return r; }; }
   return M;
 })();
