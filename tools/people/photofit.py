@@ -2,7 +2,7 @@
 onto all of them at once.
 
 Why: Jessie, 29 Dec 2026, of Halen Reed: "he should look exactly like in the photos, compare from every angle in the photos I provided". Laid over a photo as if that were an exact front or side view, a model is corrected
-wrongly: his "side" photo is turned 76 degrees and not 90, and he looks up from under his brows in the front one. The photos are measured, never used as pictures.
+wrongly: his "half turned" photo is turned 26 degrees and not 45, his head is tilted in each of them, and in one he lifts his chin. How deep a head is cannot be read from its side view alone (`deep` below). The photos are measured, never used as pictures.
 
 In the cast file:   PHOTOS = dict(<view>=dict(start=(yaw, pitch, roll), size=mm to a picture element, at=(x, y) of the point between the pupils, middle=(x, y) the outline is seen from, outline=[(x, y), ...]))
                     MARKS = dict(<name>=(where on the head, {view: (x, y)}, {view: (x, y)}, how sure in mm))        the first dict: his left side or the middle; the second: his right
@@ -38,11 +38,39 @@ def whole(w, X, E):
     return F, Fe
 
 
+def deep(q, X):
+    """before the photos: how far the ears, the corners of the jaw and the skull over them go back from the face, mm (the back of the head goes a third of it). A side photo alone can't tell a short head from one that is turned a little towards you:
+    left free, the fit took Halen's profile for a head turned 76 degrees, and he came out 14 mm short from ear to nose ("it doesn't come out long enough from the side", Jessie, 29 Dec 2026)"""
+    y, z = X[:, 1], X[:, 2]; o = np.zeros_like(X); o[:, 2] = -q * (S(8, -72, z) - .67 * S(-88, -178, z)) * S(-178, -128, y); return o
+
+
+def undeep(q, X):
+    Y = X.copy()
+    for _ in range(14): Y = X - deep(q, Y)
+    return Y
+
+
+def broad(q, X):
+    """after the photos: a head as broad as it looks to people. q: how much broader everything gets (share), the skull over the ears on top of that (mm to each side), ears and jaw corners further back (mm). X: mm from the middle
+    between the pupils. No photo shows a skull under its hair, and a photo taken from close by makes every face narrow: Jessie, 29 Dec 2026, of Halen Reed: "I think the head is too, like, it's not wide enough\""""
+    x, y, z = X.T; g = S(-180, -122, y); o = np.zeros_like(X)
+    o[:, 0] = x * (q[0] * g + q[1] / 72. * np.exp(-((y - 42) / 46.) ** 2) * S(15, -65, z)); return o + deep(q[2], X)
+
+
+def broad_(q, X, E):
+    """broad(), but a ball and its lids go as one piece"""
+    F, Fe = broad(q, X), broad(q, E)
+    for e, f in zip(E, Fe): t = ((1 - S(17, 34, np.linalg.norm((X - e) * [1, 1.05, 1], axis=1))) * (X[:, 2] > e[2] - 14))[:, None]; F = F * (1 - t) + f * t
+    return F, Fe
+
+
 def carry(P, eyes, slug):
     """P (metres) and eyes changed in place"""
     w = load(slug)
     if w is None: return
+    if 'deep' in w: P += deep(float(w['deep']), P * 1000 - [0, *eyes[:, 1:3].mean(0) * 1000]) / 1000          # 0 at the eyes and in front of them
     E = eyes[:, :3] * 1000; mid = np.array([0, *E.mean(0)[1:]]); F, Fe = whole(w, P * 1000 - mid, E - mid); P += F / 1000; eyes[:, :3] += Fe / 1000; print('onto the photos: moved by at most %.1f mm' % np.linalg.norm(F, axis=1).max())
+    if 'broad' in w: E = eyes[:, :3] * 1000; mid = np.array([0, *E.mean(0)[1:]]); F, Fe = broad_(w['broad'], P * 1000 - mid, E - mid); P += F / 1000; eyes[:, :3] += Fe / 1000; print('and broader: moved by at most %.1f mm' % np.linalg.norm(F, axis=1).max())
 
 
 def undo(at, eyes, slug):
@@ -50,10 +78,15 @@ def undo(at, eyes, slug):
     w = load(slug)
     if w is None: return at
     E1 = np.array([[abs(eyes[0, 0]) * 1000, 0, 0.], [-abs(eyes[0, 0]) * 1000, 0, 0]]); E0 = E1.copy()
+    if 'broad' in w:
+        for _ in range(12): E0 = E1 - broad(w['broad'], E0)
+        X = at.copy()
+        for _ in range(8): X = at - broad_(w['broad'], X, E0)[0]
+        at, E1 = X, E0.copy()
     for _ in range(12): E0 = E1 - field(w, E0) + field(w, E0)[:, :] * [0, 1, 1]          # the frame goes up and forward with the balls; only out and in is left
     f = field(w, E0)[0] * [0, 1, 1]; X = at.copy()
     for _ in range(8): X = at + f - whole(w, X, E0)[0]
-    return X
+    return undeep(float(w['deep']), X) if 'deep' in w else X
 
 
 def solve(head, slug):
@@ -71,7 +104,7 @@ def solve(head, slug):
         if k == 'eye': return eye.copy(), np.array([q[0], q[1], q[2] if len(q) > 2 else ray('f', *q)[2]]) - eye
         if k == 'ear': return P[np.argmax(np.where(P[:, 1] < 15, P[:, 0], 0))], None
         return ray(k, *q), None
-    names = list(c.MARKS); X0, off = zip(*[place(c.MARKS[n][0]) for n in names]); X0 = np.array(X0); off = np.array([np.zeros(3) if o is None else o for o in off])
+    names = list(c.MARKS); X0, off = zip(*[place(c.MARKS[n][0]) for n in names]); X0 = np.array(X0); off = np.array([np.zeros(3) if o is None else o for o in off]); jaw = np.array([ray('f', *q) for q in c.JAW[0]]); dp = getattr(c, 'DEEP', 0.); X0, P, jaw = (v + deep(dp, v) for v in (X0, P, jaw))
     # the points that carry the shift: the marks, and more spread over the head, closer on the face
     k = np.flatnonzero((part == 0) & (P[:, 1] > -150) & (P[:, 0] >= -.5)); Q = P[k]; close = np.where((Q[:, 2] > -10) & (Q[:, 1] < 30), 2.2, 1.); C = list(X0); D = np.min([np.linalg.norm(Q - q, axis=1) for q in C], 0)
     for _ in range(190): i = np.argmax(D * close); C.append(Q[i]); D = np.minimum(D, np.linalg.norm(Q - Q[i], axis=1))
@@ -81,7 +114,7 @@ def solve(head, slug):
         cy, sy, cp, sp, cr, sr = np.cos(yaw), np.sin(yaw), np.cos(pit), np.sin(pit), np.cos(rol), np.sin(rol); return np.array([[cr, -sr, 0], [sr, cr, 0], [0, 0, 1]]) @ np.array([[1, 0, 0], [0, cp, -sp], [0, sp, cp]]) @ np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]])
     def cam(q, X): Y = X @ rot(*q[:3]).T; k = D_ / (D_ - Y[:, 2]) / q[5]; return np.c_[q[3] + Y[:, 0] * k, q[4] - Y[:, 1] * k]
     F = c.PHOTOS; pose = {v: np.array([*np.radians(f['start']), *f['at'], f['size']]) for v, f in F.items()}; first = {v: p.copy() for v, p in pose.items()}; g = np.zeros((n, 3)); Rl = rows(X0); O = [(v, i, sd, np.array(a, float), c.MARKS[m][3] * F[v].get('loose', 1)) for i, m in enumerate(names) for sd, q in ((1, c.MARKS[m][1]), (-1, c.MARKS[m][2])) for v, a in q.items()]
-    skin = (part == 0) & (P[:, 1] > -135); face = np.flatnonzero(skin & (P[:, 1] > np.interp(P[:, 2], [-75, -60, 25, 60], [-62, -90, -121, -121])) & (np.abs(P[:, 0]) < 71) & (P[:, 2] > -78)); line = np.flatnonzero(skin & (np.abs(P[:, 0]) < 9) & (P[:, 2] > -35)); jaw = np.array([ray('f', *q) for q in c.JAW[0]]); base = dict(face=P[face], line=P[line], jaw=jaw); R = {k: rows(v) for k, v in base.items()}
+    skin = (part == 0) & (P[:, 1] > -135); face = np.flatnonzero(skin & (P[:, 1] > np.interp(P[:, 2], [-75, -60, 25, 60], [-62, -90, -121, -121])) & (np.abs(P[:, 0]) < 71) & (P[:, 2] > -78)); line = np.flatnonzero(skin & (np.abs(P[:, 0]) < 9) & (P[:, 2] > -35)); base = dict(face=P[face], line=P[line], jaw=jaw); R = {k: rows(v) for k, v in base.items()}
 
     def outline(v, X):
         """for each stretch of the drawn line the head's own outermost point, seen from the middle of the face"""
@@ -95,7 +128,7 @@ def solve(head, slug):
         for i, p in enumerate(cam(pose[v], X['jaw'])): t = (((p - L[:-1]) * d).sum(1) / (d * d).sum(1)).clip(0, 1); q = L[:-1] + t[:, None] * d; j = np.argmin(((p - q) ** 2).sum(1)); con.append((v, 'jaw', i, q[j], np.array([-d[j, 1], d[j, 0]]) / np.linalg.norm(d[j]), 1.6))
         for v in F:          # the photo's angle, for the head as it is
             l = [(XL[i] * [sd, 1, 1], a, w) for vv, i, sd, a, w in O if vv == v]; o = [(X[k][i], a, nn, w) for vv, k, i, a, nn, w in con if vv == v]; Xl, al, wl = (np.array(q) for q in zip(*l)); Xc, ac, nc, wc = (np.array(q) for q in zip(*o)); K, p0, free = F[v]['size'], first[v], F[v].get('free', .12)
-            res = lambda q: np.r_[((cam(q, Xl) - al) * K / wl[:, None]).ravel(), ((cam(q, Xc) - ac) * nc).sum(1) * K / wc, (q[0] - p0[0]) / free, (q[1] - p0[1]) / .12, (q[2] - p0[2]) / .06, (q[5] / K - 1) / .03]; pose[v] = least_squares(res, pose[v], loss='soft_l1', f_scale=2.5, x_scale=[.05, .05, .05, 3, 3, .01]).x
+            res = lambda q: np.r_[((cam(q, Xl) - al) * K / wl[:, None]).ravel(), ((cam(q, Xc) - ac) * nc).sum(1) * K / wc, (q[0] - p0[0]) / free, (q[1] - p0[1]) / F[v].get('nod', .12), (q[2] - p0[2]) / F[v].get('lean', .06), (q[5] / K - 1) / .03]; pose[v] = least_squares(res, pose[v], loss='soft_l1', f_scale=2.5, x_scale=[.05, .05, .05, 3, 3, .01]).x
         A, b = [], []          # the head, for the angles as they are
         def add(v, x, r, sd, a, w, nn=None):
             q = pose[v]; Rm = rot(*q[:3]); Y = Rm @ (x * [sd, 1, 1]); k = D_ / (D_ - Y[2]); J = np.array([[k, 0, Y[0] * k / (D_ - Y[2])], [0, -k, -Y[1] * k / (D_ - Y[2])]]) @ Rm * [sd, 1, 1]; e = (a - cam(q, (x * [sd, 1, 1])[None])[0]) * q[5]
@@ -106,7 +139,7 @@ def solve(head, slug):
         A = np.array(A); g += .8 * (np.linalg.solve(A.T @ A + np.eye(3 * n), A.T @ (np.array(b) + A @ g.T.ravel())).reshape(3, n).T - g)
     XL = X0 + off + moved(Rl, g); X = {k: v + moved(R[k], g) for k, v in base.items()}; print('photo: yaw, pitch, roll in degrees, place, size', *('\n  %-6s %6.1f %6.1f %6.1f   %7.1f %6.1f  %.4f   outline off by %.2f mm, at most %.2f' % (v, *np.degrees(q[:3]), *q[3:], *(lambda d: (d.mean(), d.max()))(np.array([abs(nn @ (cam(q, X[k][i][None])[0] - a)) * q[5] for vv, k, i, a, nn, w in con if vv == v]))) for v, q in pose.items()))
     for i, m in enumerate(names): print('  %-10s moved %5.1f %5.1f %5.1f   left over (across, up):' % (m, *moved(Rl, g)[i]), '  '.join('%s%s %.1f %.1f' % (v, '' if sd > 0 else ' right', *(lambda d: (d[0], -d[1]))((cam(pose[v], (XL[i] * [sd, 1, 1])[None])[0] - a) * pose[v][5])) for v, j, sd, a, w in O if j == i))
-    a = np.c_[np.linalg.solve(Lx.T, g[:, 0]), np.linalg.solve(Ly.T, g[:, 1:])]; np.savez_compressed(f'{HERE}/cast/{slug}-fit.npz', C=C.astype('f4'), a=a, mid=mid, **{'pose_' + v: q for v, q in pose.items()})
+    a = np.c_[np.linalg.solve(Lx.T, g[:, 0]), np.linalg.solve(Ly.T, g[:, 1:])]; np.savez_compressed(f'{HERE}/cast/{slug}-fit.npz', C=C.astype('f4'), a=a, mid=mid, deep=dp, **({'broad': np.array(c.BROAD, float)} if hasattr(c, 'BROAD') else {}), **{'pose_' + v: q for v, q in pose.items()})
 
 
 def gate(X):

@@ -1,0 +1,117 @@
+{
+ "label": "E S M A R U   /   29 DECEMBER 2026   •   HALEN REED, FROM JESSIE'S OWN LINES",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "A likeness comes from lines, not from shadows",
+   "sections": [
+    [
+     "Never paint a photo's light on a face",
+     "Jessie, 29 December 2026: 'you keep trying to draw the shading, and that is just part of the art. That's literally just shading from the lighting in the photo.' Shape is read from outlines and from the lines Jessie draws. The light in the game makes the shadows by itself."
+    ],
+    [
+     "Look from a few steps away",
+     "Jessie, of Halen in the running game: 'he looks scary as hell', then 'Is the paint interfering with the lighting?' It was. Beside the photo he matched; at play distance painted shade and the game's shade added up to black holes for eyes. Skin paint holds hue, spots and hair, never light and dark. Judge every face at play distance by day, at dusk and by a fire, with a resting face that is not a scowl."
+    ],
+    [
+     "A photo is skin in light",
+     "Jessie, of Halen in the game: 'His skin color looks way too light. Keep in mind that in the references, he's in light. So that's him lit up.' A colour read off a picture is skin times lamp. Paint the skin darker than it reads and let the island's own sun bring it up; compare in the running game by day. Face and arms are one brown."
+    ],
+    [
+     "Wrinkles are carved, bronze is colour",
+     "Jessie: 'I wanted you to carve it out from the model, not paint it on', and 'You could have like natural bronzing without it being shade'. A fold is a groove in the head and in the relief. The skin picture holds pigment only: bronze, freckles, redness, the purple under his eyes, set softly and judged in natural light, close and from a few steps."
+    ],
+    [
+     "A body is seen in its poses",
+     "Jessie: 'his arms and his body shape looks really crazy in gameplay'. A body that matches the sheet with the arms held out can still be wrong with them hanging: measure limbs in depth too, look at every pose the game uses, and see that a sleeveless garment lies on the ribs."
+    ],
+    [
+     "A head belongs to a body",
+     "Jessie, of Halen's whole figure: 'his head looks too wide, and maybe needs to be like longer.' A portrait can't show how big a head is on its body. Stand the whole figure beside the whole sheet, eyes at one height, one scale both ways, and measure eyes, cheekbones, jaw, ears and hair before calling a face done."
+    ],
+    [
+     "Bare clay first",
+     "Jessie, of Halen: the jaw must be 'more pronounced', and the beard covered 'all of it'. A beard or hair can't stand in for a jaw or a skull that isn't there. Shape the bare head against the portraits, jaw edge, corner under the ear, skull under the hair, then let hair grow on it. A short beard ends at the jawbone: hairs down the neck make a man look run-down."
+    ],
+    [
+     "Crooked stays crooked",
+     "Halen Reed's nose leans a little to his left, goes in where it meets the brow and has long, open nostrils. No evening out, no straightening: what makes a face one person's is what is not even."
+    ],
+    [
+     "Handsome, not only alike",
+     "Numbers can match and the face still look wrong. Judge with the same expression, the same light and the same angle, line by line: inner corners of the eyes with their pink bed, the crease of the lid, the bow of the lip, single hairs in a moustache."
+    ],
+    [
+     "A face that moves",
+     "Brows arch and folds deepen between them, over the nose and under the eyes when he frowns; at rest they are barely there."
+    ],
+    [
+     "A smile is cheeks and eyes",
+     "Jessie: 'lol get the smile down', then a sheet on which Halen smiles. The corners go up and out more than the middle, the cheeks rise and swell, the lower lids come up, the brows lift a little, folds open beside nose and mouth. A mouth alone looks sly. Judge it with the head held as on the picture."
+    ],
+    [
+     "Hair follows drawn lines",
+     "Jessie: 'his hair looks a mess'. Every lock one sees is traced on the pictures and swings with its neighbours in one wave. Most of the mass is dark; light runs over a few strands and copper sits at the ends."
+    ],
+    [
+     "The hairline belongs to the person",
+     "Jessie: 'you need to either pull the hair back or make the forehead bigger'. Halen's own line has high corners beside a low middle; the shared line lay up to a centimetre too low. Measure how much forehead shows before changing the forehead."
+    ],
+    [
+     "Nobody plucks brows on this island",
+     "A close middle six to seven millimetres high, each side its own, and loose hairs round it: a fan at the inner end, long ones hanging free under the outer half, a few that catch the light."
+    ],
+    [
+     "Follow the light along an outline",
+     "Round an eye the light changes every few millimetres: a dark socket by the nose, bright skin under the outer brow, a thin dark fold, the lid darkest over the iris. Compare place by place, with the head at the same tilt."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "1.14.62: a face from drawn lines",
+   "sections": [
+    [
+     "Drawings are measurements",
+     "A drawing on a comparison picture is laid back onto the photo by the picture itself, found by its colour and carried onto the head through the photo's lens. Then the lines lie over the bare clay from all sides, and the clay is moved until they fit. docs/HALEN.md, tools/people/README.md."
+    ],
+    [
+     "A smile of one's own",
+     "SMILE_AT in a person's cast file, tools/people/smile.py, the folds in lsSmile (055zzz7a). Places are taken off a picture whose camera is found from what a smile leaves alone. Laughs no longer shut his eyes, and a blink during a smile still does. tests/halen-look.cjs checks it."
+    ],
+    [
+     "New in a person's file",
+     "wide: drawn as broad as made (everybody else is still 7 % narrower in the open world). glint: an eye in the shade of its lid with one catch light. irisR: the size of the iris. frown: a frown of one's own with folds that deepen. All off for everybody who does not ask."
+    ],
+    [
+     "Paint without light, and light from in front",
+     "unlit() in tools/people/cast/halen-reed.py brings the slow part of painted light and dark back to a third. fill (055zzz7a, uFill16) gives a face light from in front, rest a resting face; both off for whoever does not ask."
+    ],
+    [
+     "Colour as a target",
+     "rings() in Halen's cast file sets the skin under his eyes to a share of his cheek's colour after unlit(), whatever a photo had left there. carve() cuts folds into the head, slim() measures arms in depth, S.ribs and S.arms keep a sleeveless garment on the trunk, clean in LOOK keeps the game's dirt off a person, and 055zzzzzz3 holds each person's own way of standing."
+    ],
+    [
+     "The shader book",
+     "The skin, eye and lash programs of 055zzz7a changed, and with lsTan the light every skin, hair and cloth shares: 22 texts in game/story/shader-book.json. Off for everybody who does not ask."
+    ],
+    [
+     "Look under a fault before painting over it",
+     "Bags under his eyes looked sewn on through four rounds of paint. The lower lid stood 4.5 mm out over the cheek; one cut through the head showed it."
+    ],
+    [
+     "Hair that is dark inside",
+     "tools/hair/groom.py takes a share of the light per lock (deep on the mesh): neighbours differ, so a head of hair stops being one even brown. tools/hair/styles/half-tied-curls.json holds the traced locks, in degrees from the wearer's own hairline."
+    ],
+    [
+     "The outline as a last touch",
+     "last() in a cast file and tools/people/last.py move a finished head onto drawn lines (skull, cheeks, jaw) in a minute, with every move of the face, slopes and baked light. Then hair, skin, body, pack, press."
+    ],
+    [
+     "Neighbours in a picture bleed",
+     "Halen had a pink, ragged ring at the root of his neck, for three reasons. The match between head and body blurred the head's picture, and the gums lie beside the neck there: soften among skin only (seam() in tools/people/paint_body.py). The dots just past the edge of his head had no place and were painted as 'between the eyes' (grow in tools/people/skin.py). And his light from in front was given to the head alone: light that belongs to a person belongs to head and body both."
+    ]
+   ]
+  }
+ }
+}
