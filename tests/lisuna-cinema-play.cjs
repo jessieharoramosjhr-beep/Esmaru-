@@ -1178,6 +1178,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       }else if(PART==='goats'){
         // Oren's round-up: go round wide, then walk in behind the furthest goat, on the stick, never sprinting.
         await plan(/goats down/);
+        await ev('HH.gait16.cfg.always=false,0');   // the pad helper runs on the stick alone (tests/xbox-pad.cjs); here she has to walk, as a player does, or they split
         const q=await J(prep+'.goats16');console.log('pen',q);assert.ok(q,'a pen under the rock was found');
         await near('(()=>{const q='+prep+'.goats16;return {x:q.x+Math.sin(q.a)*2,y:q.y,z:q.z+Math.cos(q.a)*2}})()');
         await ev('(()=>{const q='+prep+'.goats16;P.yaw=c117Yaw(q.x-P.x,q.z-P.z);return 1})()');
@@ -1195,7 +1196,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         const ox=Math.sin(q.a),oz=Math.cos(q.a);
         const way=[[q.x+oz*9+ox*4,q.z-ox*9+oz*4],[q.x+oz*9+ox*19,q.z-ox*9+oz*19],[q.x+ox*19,q.z+oz*19]];
         let w=0,h=await herd(),shotHerd=false,maxV=0;
-        await pad.axis(page,1,-.62);
+        await pad.axis(page,1,-1);
         for(const until=Date.now()+170000;Date.now()<until&&h;){
           let tx,tz;
           if(w<way.length){[tx,tz]=way[w]}
@@ -1207,7 +1208,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
           maxV=Math.max(maxV,await ev('Math.hypot(P.vx,P.vz)'));
           if(!shotHerd&&w>=way.length){
             shotHerd=true;await ev('(()=>{const h='+H+',f=h.goats.filter(e=>!e.h16);let x=0,z=0;for(const e of f){x+=e.x;z+=e.z}P.yaw=c117Yaw(x/f.length-P.x,z/f.length-P.z);P.pitch=-.22;return 1})()');
-            await pad.axis(page,1,0);await page.waitForTimeout(500);await shot('goats-herd');await pad.axis(page,1,-.62);
+            await pad.axis(page,1,0);await page.waitForTimeout(500);await shot('goats-herd');await pad.axis(page,1,-1);
           }
           if(await page.evaluate(()=>[...document.querySelectorAll('#lisunaNight nav button')].some(b=>b.offsetParent&&/alone|path/.test(b.innerText))))break;
           h=await herd();await page.waitForTimeout(110);
@@ -1927,9 +1928,9 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal(score.silent,true,'no music in the quiet morning');
       const still=await J('HH.lisunaMorning.debug()');console.log('morning',still);
       assert.ok(still.goats>=2,'Oren\'s goats are there');
-      // she turns to them and the lens goes to the one at the thorn; then back to her
-      {const near=await page.waitForFunction(()=>__fix111.ev("HH.acted16.lens")==='goatHead',null,{timeout:20000}).then(()=>1,()=>0);assert.ok(near,'the lens goes to the goat');for(let i=0;i<4;i++)await paint();await shot('quiet-goat')}
-      await page.waitForTimeout(2500);await paint();await shot('quiet-morning');
+      // first the place, then she turns to them and the lens goes to the one at the thorn. What is acted goes by painted pictures, .18 s at most for each: told here to take longer steps
+      {const lens=async(dt,n)=>{await ev('HH.acted16.dt='+dt);for(let i=0;i<n;i++)await paint();return ev('HH.acted16.lens')};
+      await lens(.3,2);await shot('quiet-morning');const at=await lens(1.1,3);assert.equal(at,'goatHead','the lens goes to the goat');await lens(.05,2);await shot('quiet-goat');await ev('HH.acted16.dt=undefined')}
       await page.waitForFunction(()=>/tell Mother/.test(document.querySelector('#lisunaNight h2')?.textContent||''),null,{timeout:20000});
       // the words come one after the other now, as she thinks them (055zzzzzzl): read them while they do
       let card='';for(const until=Date.now()+25000;Date.now()<until&&!/Where the bowl is/.test(card);){const now=(await J('HH.lisunaMorning.debug()')).card||'';if(!card.endsWith(now)){card+=' '+now;console.log('she thinks',JSON.stringify(now),'on the page:',JSON.stringify(await page.evaluate(()=>[...document.body.querySelectorAll('*')].filter(e=>!e.children.length&&e.offsetParent&&/Where the bowl/.test(e.textContent)).map(e=>(e.id||e.className||e.tagName)))))}await page.waitForTimeout(150)}
