@@ -6,12 +6,13 @@
      node tools/photo/shoot.cjs --ev "HH.photo16.everybody()" --to 8917      a question to the game in the open studio
      node tools/photo/shoot.cjs --page try.js --to 8917                      a script of your own with the page in its hands: module.exports = async ({ page, ev, take }) => ...
      node tools/photo/shoot.cjs --close 8917
+   A picture at its own size files the poses in it in game/studio/library.json (commit that file); a try (-w) does not, unless --file is given.
    -w and -n change size and exposures for a try; without them the shot's own size and 24. SEED=... another island (a shot can name its own: "island"). */
 'use strict';
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path');
 const ROOT = path.join(__dirname, '../../game'), OUT0 = path.join(__dirname, '../../qa/photo');
 const TYPE = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4' };
-const A = process.argv.slice(2), opt = {}, files = []; for (let i = 0; i < A.length; i++) { const m = /^--?(open|to|close|ev|o|w|n|q|png|js|page)$/.exec(A[i]); if (!m) files.push(A[i]); else opt[m[1]] = m[1] === 'png' ? true : A[++i]; }
+const A = process.argv.slice(2), opt = {}, files = []; for (let i = 0; i < A.length; i++) { const m = /^--?(open|to|close|ev|o|w|n|q|png|js|page|file)$/.exec(A[i]); if (!m) files.push(A[i]); else opt[m[1]] = m[1] === 'png' || m[1] === 'file' ? true : A[++i]; }
 const SEED = +process.env.SEED || 905357006;
 
 async function studio(seed) {
@@ -35,6 +36,8 @@ async function studio(seed) {
   return { page, ev, take, errors, close: async () => { await browser.close(); server.close(); } };
 }
 const post = (port, p, body) => new Promise((res, rej) => { const q = http.request({ host: '127.0.0.1', port, path: p, method: 'POST' }, r => { const b = []; r.on('data', d => b.push(d)); r.on('end', () => res({ code: r.statusCode, h: r.headers, data: Buffer.concat(b) })); }); q.on('error', rej); q.setTimeout(0); q.end(body || ''); });
+const LIB = path.join(ROOT, 'studio/library.json'), KINDS = ['poses', 'lights', 'cams', 'looks', 'shots', 'scenes', 'seats', 'people'];
+function keep(list, from) { const o = JSON.parse(fs.readFileSync(LIB, 'utf8')), all = o.poses.filter(e => e.from !== from).concat(list); o.poses = all; fs.writeFileSync(LIB, '{"v":1,\n' + KINDS.map(k => JSON.stringify(k) + ':[' + ((o[k] || []).length ? '\n' + o[k].map(e => JSON.stringify(e)).join(',\n') + '\n' : '') + ']').join(',\n') + ',\n"names":' + JSON.stringify(o.names || {}) + '}\n'); return list.length; }
 const read = f => { const s = JSON.parse(fs.readFileSync(f, 'utf8')); s.name = s.name || path.basename(f, '.json'); return s; };
 const name = (f, png) => { const d = opt.o || OUT0; fs.mkdirSync(d, { recursive: true }); return path.join(d, path.basename(f, '.json') + (png ? '.png' : '.jpg')); };
 
@@ -54,6 +57,7 @@ const name = (f, png) => { const d = opt.o || OUT0; fs.mkdirSync(d, { recursive:
   if (!files.length) { console.log(fs.readFileSync(__filename, 'utf8').split('*/')[0]); return; }
   let T = null; for (const f of files) { const s = read(f), q = `w=${opt.w || ''}&n=${opt.n || ''}&q=${opt.q || ''}${opt.png ? '&png=1' : ''}`; let data, secs, err;
     if (opt.to) { const r = await post(opt.to, '/take?' + q, JSON.stringify(s)); if (r.code !== 200) { console.log(f + ': ' + r.data); process.exitCode = 1; continue; } data = r.data; secs = r.h['x-secs']; err = decodeURIComponent(r.h['x-err'] || ''); } else { T = T || await studio(s.island || SEED); const p = await T.take(s, opt); data = p.data; secs = p.secs.toFixed(1); err = [p.err, ...T.errors.splice(0)].filter(Boolean).join(' | '); }
+    if (!opt.w || opt.file) { /* a real picture, not a try: its poses go into the game's library (Jessie, 30 Dec 2026) */ const ask = 'HH.photoLib16.ofShot()', raw = opt.to ? (await post(opt.to, '/ev', ask)).data.toString() : await T.ev(ask); try { console.log('  library: ' + keep(JSON.parse(raw.split('\n')[0]), s.name) + ' poses'); } catch (e) { console.log('  library: ' + raw.slice(0, 200)); process.exitCode = 1; } }
     const o = name(f, opt.png); fs.writeFileSync(o, data); console.log(o + '  ' + secs + ' s' + (err ? '  ' + err : '')); if (err) process.exitCode = 1; }
   if (T) await T.close();
 })().catch(e => { console.error(e); process.exit(1); });

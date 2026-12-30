@@ -8,7 +8,7 @@ A photographer's studio inside the island, for the people who make the game: pic
 
 ## Everything that was asked for
 
-State: **built** (works, not tried on everything yet) · **tested** (played or shot, and looked at) · **next** (after the nine loading pictures) · **parked**.
+State: **built** (works, not tried on everything yet) · **tested** (played or shot, and looked at) · **next** (the nine loading pictures are done, 30 Dec 2026) · **parked**.
 Work and dates are in row 91 of [the work sheet](unfinished-work.md). Words in quotes are Jessie's, 30 Dec 2026.
 
 ### Camera
@@ -88,7 +88,7 @@ Work and dates are in row 91 of [the work sheet](unfinished-work.md). Words in q
 ```
 node tools/photo/shoot.cjs --open 8917                                  # a studio that stays open (about a minute)
 node tools/photo/shoot.cjs tools/photo/shots/supper.json --to 8917 -w 836 -n 3 -o /tmp/look    # a quick look
-node tools/photo/shoot.cjs tools/photo/shots/supper.json --to 8917 -n 14 -o /tmp/final         # full size
+node tools/photo/shoot.cjs tools/photo/shots/supper.json --to 8917 -n 14 -o /tmp/final         # full size; files its poses in game/studio/library.json
 node tools/photo/shoot.cjs --close 8917
 ```
 
@@ -103,16 +103,19 @@ One JSON object. Metres; the shot has its own place to stand on, `x` to the righ
 - **`hour`**, **`sky`** `{ top, hor, cloud, … }`, **`moon`** `{ az, el, full }`, **`amb`** (light from everywhere).
 - **`key`** the sun or moon of the shot: `az` 0 = straight ahead, away from us; -90 = from the left; 180 = from behind us. `el` its height. `soft` how wide it looks.
 - **`lamps`**: `kind, p, aim, c, i, r, size, inner, outer, shadow, who: 'people' | 'world', gloss`. **Only the first 8 count**: put the ones that matter first. In a night picture `.05` to `.7` is already a lot.
-- **`people`**: `who, p, yaw` (degrees; 180 looks at us), `pose, turn` (any bone, degrees), `reach` (a hand or foot to a place: `p, of, fwd, face, pole`), `hands` (a named shape or 20 numbers), `face, eyes, nod, torso`; `erase` (balls cut out of the body), `slim`, `bald`, `pallor` 0 to 1 (blood gone from the skin), `grime` 0 to 1 (dirt, veins and dark nails on the hands), `noShade`.
+- **`people`**: `who, p, yaw` (degrees; 180 looks at us), `pose, turn` (any bone, degrees), `reach` (a hand or foot to a place: `p, of, fwd, face, pole`), `hands` (a named shape or 20 numbers), `face, eyes, nod, torso`; `erase` (balls cut out of the body and the clothes on it), `slim`, `bald`, `pallor` 0 to 1 (blood gone from the skin; below 0 the sun has been on it: browner), with `bald` it is one of the Pale: bare scalp, sunken eyes and cheeks; `bare: true` (the clothes sewn or cut for them stay off: for a close-up of an arm only), `grime` 0 to 1 (dirt, veins and dark nails on the hands), `noShade`.
 - **`hair`** `[r, g, b, shine]`: how the sky lies in dark hair. **`skin`**: fine relief for close lenses. **`clock`**: the second of breath and sway everybody is caught at.
 - **`things`**: `m` (a thing of the game) or `gen` (a shape made on the spot), `p, r, s, tint, a, add, em, on: { who, bone }`, `mat`.
   - `gen.kind`: sheet, pebble, stones, tube, ribbon, drape, lathe, blade, trunk, coil, plait, tassel, cord, knotcord, fringe, loaf, mat, fur, cave, grass, fern, flowers, pine, dragon.
-  - `mat.k`: plain, sand, shore, stone, hair, weave, bark, bread, clay, wood, bone, metal, hide, liquid, fruit, meal, leaf, cloth. A bigger `sc` makes smaller features. `bark` with `extra[3]` = N is the bark of a Canary pine, N plates round the trunk. `weave` with `extra[2]` near 1 is even in colour.
+  - `mat.k`: plain, sand, shore, stone, hair, weave, bark, bread, clay, wood, bone, metal, hide, liquid, fruit, meal, leaf, cloth. A bigger `sc` makes smaller features. `bark` with `extra[3]` = N is the bark of a Canary pine, N plates round the trunk. For a trunk right at the lens the plates are real: `gen { kind: 'trunk', slab: N, deep, arc: [from, to], yr: [from, to], long, jag, slant, soft, n, m }` with `extra[3]` = -1; give `arc` and `yr` only what the lens sees and put the points there (900 by 860 has clean edges, 540 by 820 has saw teeth). `sheet` with `ropes { gap, h, bend, wander, to }` is lava that ran like cloth. `weave` with `extra[2]` near 1 is even in colour.
   - Soft light in the air: `mat { k: 'plain', extra: [1, 0, power, 1] }`, `em: 1, add: true, a`.
 - **`grade`** `{ ev, con, sat, gain, vig, burn }`.
 
 ## What goes wrong easily
 
+- **A thing that works only while a lamp is lit.** `bare` was first tied to the lamps' own switch and did nothing in the braid picture, which has none. A field of a shot must not depend on another field.
+- **A body rolled by chance.** Somebody the story hasn't cast yet got a new body each time the studio opened, and an arm fitted in one session lay eight centimetres short in the next. Everybody in `roles` (01-shot.js) is now rolled from a fixed number.
+- **A shape that throws itself out.** The store of made shapes keeps about eighty and drops the oldest: a new one has to be stamped the moment it is made. Pictures with more shapes than that lost their rocks and trees at full size only.
 - More than eight lamps: the ninth and later are dropped without a word.
 - Lamps, `pallor` and `bald` reach only people with a model of their own.
 - Somebody's clothes are cut to their body a moment after the model has loaded. The camera waits for it; a picture taken another way must wait too (`GARB16.whole` stops counting).
