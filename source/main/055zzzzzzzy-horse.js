@@ -25,7 +25,7 @@ const HORSE16 = (() => {
     dun: { at: [.55, .42, .3], c: [[.40, .275, .155], [.655, .50, .335], [.070, .050, .044], [.76, .66, .50], [.040, .030, .028], [.26, .19, .13]], k: [1, .55, .6], d: [0, 1, 0] },
     grulla: { at: [.5, .45, .36], c: [[.235, .212, .190], [.46, .42, .37], [.050, .044, .043], [.62, .57, .49], [.035, .030, .030], [.20, .18, .165]], k: [1, .45, .7], d: [0, 1, 0] },
     steel: { at: [.33, .3, .28], c: [[.125, .120, .125], [.355, .345, .345], [.050, .048, .052], [.50, .48, .46], [.045, .043, .046], [.22, .215, .215]], k: [.9, .35, .8], d: [.55, 0, .35] },
-    pale: { at: [.8, .76, .68], c: [[.66, .635, .595], [.93, .91, .87], [.42, .40, .385], [.94, .925, .90], [.55, .53, .50], [.90, .88, .84]], k: [.42, .3, .5], d: [.12, 0, 0] },
+    pale: { at: [.8, .76, .68], c: [[.56, .54, .51], [.79, .775, .745], [.36, .345, .33], [.82, .805, .78], [.47, .455, .43], [.76, .74, .71]], k: [.42, .3, .5], d: [.12, 0, 0] },
     seal: { at: [.32, .2, .12], c: [[.115, .062, .036], [.265, .150, .082], [.030, .023, .022], [.47, .29, .155], [.020, .016, .015], [.075, .055, .046]], k: [1, .6, .9], d: [0, 0, 0] },
     sorrel: { at: [.42, .3, .2], c: [[.28, .155, .085], [.52, .315, .185], [.27, .135, .070], [.70, .52, .35], [.36, .215, .115], [.70, .52, .34]], k: [.3, .5, .7], d: [0, 0, .12] } };
   const NAMES = Object.keys(COATS); api.coats = COATS;
@@ -132,7 +132,7 @@ void main(){float e=vE.x,id=vE.y*255.,a=vT.w*.5+.5,kd=vM.x,r=.5,cv=0.;
  if(kd<3.5){float m=clamp(floor(vM.z*900.),4.,14.);a+=((sin(e*5.+id)-sin(id))*.10+(sin(e*13.+id*3.)-sin(id*3.))*.03)*e;float s=a*m+id*.37,i=floor(s),f=abs(fract(s)-.5)*2.;r=h1(i+id*7.3);float px=${der ? 'fwidth(s)' : 'vP.w*.3'},len=.70+.30*r,w=(1.-smoothstep(.55,1.,e/len)*.9)*1.35;w=mix(w,1.6*(1.-e*.35),smoothstep(.30,.95,px));if(a<0.||a>1.||w<f||e>len)discard;cv=1.-f;}
  vec3 v=normalize(uCam-vP.xyz),t=normalize(vT.xyz),n=normalize(vN.xyz);if(dot(n,v)<0.)n=normalize(n-v*dot(n,v)*1.6);n=normalize(n+cross(t,v)*((r-.5)*1.3));lsLight(0.);lsEye();
  float tn=clamp(vM.y*.55+.45*r+(e-.4)*.14,0.,1.);vec3 c=mix(uCo[4],uCo[5],tn*tn);if(kd>2.5&&kd<3.5){vec3 u=tint(vec4(uK.x*.9,.0,tn,.5),vQ);c=u;}else if(kd>3.5)c=kd>4.5?mix(vec3(.05),vec3(.55,.52,.48),step(.5,uX.w)):vec3(.022,.017,.016);else if(kd<1.5){float w=white(vec3(vQ.x*.3,vQ.y,vQ.z));c=mix(c,vec3(.86,.84,.80)*(.75+.35*tn),w*.0);}
- vec3 al=lsLin(clamp(c,0.,1.))*mix(1.,.55,uWet);float oc=clamp(vN.w,0.,1.)*mix(.72,1.,cv);gl_FragColor=vec4(post(lsOut(furLit(al,n,t,v,oc,uWet,1.25)),vP.w),uAlpha);}`;
+ vec3 al=lsLin(clamp(c,0.,1.))*mix(1.,.55,uWet);float oc=clamp(vN.w,0.,1.)*mix(.72,1.,cv);gl_FragColor=vec4(post(lsOut(furLit(al,n,t,v,oc,uWet,.95)),vP.w),uAlpha);}`;
   /* saddle and harness: leather, cloth, iron, wood, rope, each worked out from where a point lies along its own piece */
   const VT = () => `precision highp float;attribute vec3 aP;attribute vec2 aO,aS;attribute vec4 aN,aJ,aW;attribute vec2 aU;uniform mat4 uVP;uniform vec3 uCam;uniform vec4 uSee;varying vec4 vN,vP,vU;varying vec3 vQ,vT;${SKIN}
 void main(){four(aJ,aW);vec3 q=aP*${S1},p=mv(q);float m=aO.x;vN=vec4(normalize(md(aN.xyz)),aO.y*.00392157);vP=vec4(p,length(p-uCam));vU=vec4(aU,m,aS.y*.001);vQ=q;vT=md(vec3(1.,0.,0.));gl_Position=uVP*vec4(p,1.);if((m<.5?uSee.x:m<1.5?uSee.y:m<2.5?uSee.z:uSee.w)<.5)gl_Position=vec4(2.,2.,2.,1.);}`;
