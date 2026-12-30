@@ -3,7 +3,7 @@
      holes    the finder (tools/place) goes round every house of the village: nowhere can one look in under the bank or the steps
      as it was   with the raised land switched off the same finder finds the holes: the check sees what it is there to see
      feet     what is drawn is what one stands on, all round every house
-     pad      behind three houses the stick walks her up the slope to the wall: she never sinks in, never hangs in the air
+     pad      behind three houses the stick walks her up the slope to the wall: she never sinks in, never hangs in the air, the stones stop her where they are drawn, her eye stays by her head; and in by the door
      paint    rock is painted only where the land as drawn is steep
    Run from the repository root: node tests/house-ground.cjs   (PART=holes|feet|pad|paint|look for one) */
 process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.argv[2] = 'First Light';
@@ -33,15 +33,21 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   }
 
   if (on('feet')) {
-    const r = await J(`(()=>{const o={n:0,off:0,worst:0,at:null,err:HH.underBank16.err};for(const h of ${HOUSES}){const cx=h.x+MID81+.5,cz=h.z+MID81+.5;for(let k=0;k<72;k++)for(let r=8.9;r<13;r+=.37){const a=k/72*6.2832,x=cx+Math.sin(a)*r,z=cz+Math.cos(a)*r,y=terrainPoint111(x,z),d=HH.rooted16.at(x,z);if(y===null||d!==d||!natCol(Math.floor(x),Math.floor(z))||HH.crags16.steep(Math.floor(x),Math.floor(z))&&!HH.underBank16.raised(Math.floor(x),Math.floor(z)))continue;o.n++;const e=Math.abs(y-d);if(e>.12)o.off++;if(e>o.worst){o.worst=+e.toFixed(2);o.at=[+(x-cx).toFixed(1),+(z-cz).toFixed(1),h.name]}}}return o})()`);
+    const r = await J(`(()=>{const o={n:0,off:0,worst:0,at:null,err:HH.underBank16.err};for(const h of ${HOUSES}){const cx=h.x+MID81+.5,cz=h.z+MID81+.5;for(let k=0;k<72;k++)for(let r=8.9;r<13;r+=.37){const a=k/72*6.2832,x=cx+Math.sin(a)*r,z=cz+Math.cos(a)*r,y=terrainPoint111(x,z),d0=HH.rooted16.at(x,z),d=Math.max(d0,HH.underBank16.bank(x,z));/* the bank of the house lies over the land */if(y===null||d!==d||!natCol(Math.floor(x),Math.floor(z))||HH.crags16.steep(Math.floor(x),Math.floor(z))&&!HH.underBank16.raised(Math.floor(x),Math.floor(z)))continue;o.n++;const e=Math.abs(y-d);if(e>.12)o.off++;if(e>o.worst){o.worst=+e.toFixed(2);o.at=[+(x-cx).toFixed(1),+(z-cz).toFixed(1),h.name]}}}return o})()`);
     console.log('   ', JSON.stringify(r)); ok(!r.err && r.n > 800 && r.off / r.n < .02, 'what is drawn round the houses is what one stands on (' + r.off + ' of ' + r.n + ' places differ by more than a hand)');
   }
 
   if (on('pad')) {
-    const H = await J(HOUSES + `.map(h=>[h.name||h.kind,h.x+MID81+.5,h.z+MID81+.5,h.y+1])`); let k = 0;
+    const H = await J(HOUSES + `.map(h=>[h.name||h.kind,h.x+MID81+.5,h.z+MID81+.5,h.y+1,h.broken81|0])`); let k = 0;
+    /* what is watched while she walks: does she sink in, does she hang in the air (nearer than 7.6 m she stands on the bank, whose edge is rounder than her foot), and where her eye is when the wall stops her */
+    const watch = h => G(`(()=>{window.__dip=0;window.__air=0;window.__n=0;window.__eye=0;window.__in=99;clearInterval(window.__di);window.__di=setInterval(()=>{const r=Math.hypot(P.x-(${h[1]}),P.z-(${h[2]}));window.__eye=Math.max(window.__eye,Math.hypot(camEx-P.x,camEz-P.z));window.__in=Math.min(window.__in,Math.hypot(camEx-(${h[1]}),camEz-(${h[2]})));const y=terrainPoint111(P.x,P.z);if(y===null)return;const g=Math.max(y,HH.underBank16.bank(P.x,P.z));window.__n++;window.__dip=Math.min(window.__dip,P.y-g);if(P.onGround&&r>7.6)window.__air=Math.max(window.__air,P.y-g)},50);return 1})()`);
+    const seen = h => J('[window.__dip,window.__air,window.__n,Math.hypot(P.x-(' + h[1] + '),P.z-(' + h[2] + ')),window.__eye,window.__in]');
     for (const [re, ux, uz] of [[/Potter/, -1, .12], [/Reed/, .1, -1], [/Weaver/, -.12, -1]]) { const h = H.find(q => re.test(q[0])); if (!h) { ok(false, 'no house ' + re); continue; } const l = Math.hypot(ux, uz), x = h[1] + ux / l * 12.2, z = h[2] + uz / l * 12.2;
-      await G(`(()=>{window.__dip=0;window.__air=0;window.__n=0;clearInterval(window.__di);window.__di=setInterval(()=>{const y=terrainPoint111(P.x,P.z);if(y===null)return;const b=HH.underBank16.bank(P.x,P.z),g=Math.max(y,b);window.__n++;window.__dip=Math.min(window.__dip,P.y-g);if(P.onGround)window.__air=Math.max(window.__air,P.y-g)},50);return 1})()`);
-      const p = await walk(x, z, h[1], h[2], 5200), s = await J('[window.__dip,window.__air,window.__n,Math.hypot(P.x-(' + h[1] + '),P.z-(' + h[2] + '))]'); console.log('    ' + h[0], JSON.stringify(p), JSON.stringify(s.map(v => +(+v).toFixed(2)))); ok(s[0] > -.35 && s[1] < .5, h[0] + ': going up behind it she neither sinks in nor hangs in the air (' + s[0].toFixed(2) + ', ' + s[1].toFixed(2) + ')'); ok(s[3] < 11, 'and gets nearer to the wall: ' + s[3].toFixed(1) + ' m'); await shot('p' + ++k, 2); }
+      await watch(h); const p = await walk(x, z, h[1], h[2], 5200); await paint(2); await page.waitForTimeout(120); const s = await seen(h); console.log('    ' + h[0], JSON.stringify(p), JSON.stringify(s.map(v => +(+v).toFixed(2)))); ok(s[0] > -.35 && s[1] < .5, h[0] + ': going up behind it she neither sinks in nor hangs in the air (' + s[0].toFixed(2) + ', ' + s[1].toFixed(2) + ')'); ok(s[3] < 11, 'and gets nearer to the wall: ' + s[3].toFixed(1) + ' m'); ok(s[3] > 5.25, 'the stones stop her where they are drawn, 5.1 m from the middle'); ok(s[5] > 5.1 && s[4] < .5, 'her eye stays by her head, ' + s[4].toFixed(2) + ' m at most, and outside the wall'); await shot('p' + ++k, 2); }
+    /* and in by the door: the ring is open there */
+    { const h = H.find(q => /Reed/.test(q[0]) && !q[4]) || H.find(q => !q[4]); await watch(h); await walk(h[1], h[2] + 7.4, h[1], h[2], 2600); const s = await seen(h); ok(s[3] < 3.2, h[0] + ': through the door she walks in, to ' + s[3].toFixed(1) + ' m from the middle'); }
+    /* a wall that has fallen is open where it has fallen */
+    { const r = await J(`(()=>{const L=[];HH.underBank16.ring(L,q=>q);return ${HOUSES}.map(h=>{const Q=L.filter(q=>Math.hypot(q.p[0]-(h.x+MID81+.5),q.p[2]-(h.z+MID81+.5))<5.2);return[h.name||h.kind,h.broken81|0,Q.length,Q.filter(q=>q.s[1]<2.6).length]})})()`); console.log('    pieces of wall [house, fallen, pieces, low ones]', JSON.stringify(r)); ok(r.filter(q => !q[1]).every(q => q[2] === 20 && !q[3]) && r.filter(q => q[1] > 1).every(q => q[2] < 20 || q[3] > 0), 'a whole wall is closed all round but for the door, a fallen one is open where it fell'); }
     await G('clearInterval(window.__di)');
   }
 
