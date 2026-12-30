@@ -12,7 +12,7 @@ def zones(P,Nn,A):
     body=np.clip(1-hd-tl,0,1)
     # the points: dark from knee and hock down, running up the front of the leg
     knee=.60+.10*S(-.2,.8,nf);hock=.66+.10*S(-.2,.8,nf);D=np.maximum(lf*S(knee+.05,knee-.10,y+rag*.17),lh*S(hock+.05,hock-.11,y+rag*.17));D*=1-.35*(lf+lh)*S(.12,.07,y+rag*.02)
-    D=np.maximum(D,S(.036,.016,x+rag*.014)*S(.05,.45,ny)*S(.33,.42,f+rag*.03)*S(1.15,1.25,y))      # under the mane the hide has the mane's own colour, so its parting never shows as a bright line
+    D=np.maximum(D,S(.078,.040,x+rag*.020)*S(-.25,.20,ny)*S(.33,.42,f+rag*.03)*S(1.15,1.25,y))      # under the mane the hide has the mane's own colour, so its parting never shows as a bright line
     L=body*np.maximum(S(-.35,-.85,ny+rag*.3)*S(.45,.30,f)*(y>.80)*.9,S(-.20,-.70,nx+rag*.3)*S(1.0,.90,y)*S(.62,.74,y)*.8);L=np.maximum(L,body*np.exp(-(((y-.98)/.09)**2+((f+.27)/.10)**2))*S(-.1,-.7,ny)*.8)      # belly, inside of the legs, flank
     R=.30+.42*S(.10,.75,ny)*S(1.05,1.30,y)+.18*nk*S(1.25,1.55,y)+.55*(fbm(Q,7,31)-.5)+.30*(fbm(Q,19,37)-.5)+.12*(lf+lh)
     K=np.exp(-((x/.024)**2+((y-1.14)/.085)**2)**2)*S(-.66,-.72,f)*S(-.1,-.5,nf)
@@ -22,6 +22,7 @@ def zones(P,Nn,A):
     s=(q-HEAD_O)@HEAD_A;b=(q-HEAD_O)@HEAD_B;e=q-EYE;ax,fw,up=EYEF;u,v,o=e@fw,e@up,e@ax;d=np.sqrt((u/.0212)**2+(v/np.where(v>0,.0160,.0125))**2);ed=np.linalg.norm(e,axis=1)
     muz=S(.415,.515,s+rag*.05);lips=S(.035,.012,np.abs(b+.063))*S(.45,.50,s)
     Df=np.maximum(muz*.80,.42*S(.058,.030,ed+rag*.02));Df=np.maximum(Df,.30*S(.24,.30,s)*S(.44,.36,s)*S(.02,.05,b)*S(.03,.0,x))
+    Df=np.maximum(Df,S(.060,.030,x+rag*.016)*S(.105,.070,s+rag*.03)*S(-.02,.03,b))      # the poll, under the mane and the forelock
     Lf=np.exp(-((s-.465-rag*.03)/.045)**2)*.85*S(-.12,-.02,b+.05);Lf=np.maximum(Lf,np.exp(-((ed-.040-rag*.012)/.013)**2)*.40);Lf=np.maximum(Lf,S(-.075,-.11,b)*S(.10,.2,s)*.45);Df=Df*(1-.55*Lf)
     lid=S(1.75,1.10,d)*S(-.004,.004,o)*S(.045,.032,ed);n0=head(.520,.004,.0600);nd=np.linalg.norm(q-n0,axis=1);nose=S(.040,.020,nd+rag*.012);lp=np.maximum(np.exp(-((b+.0640)/.0100)**2)*S(.445,.475,s),S(.555,.585,s+rag*.02)*.8);Kf=np.clip(np.maximum.reduce([lid,nose,lp]),0,1);Df=np.maximum(Df,np.maximum(lid*.75,np.maximum(nose,lp)*.70))
     Rf=.35+.5*(fbm(Q,16,41)-.5)+.25*S(.25,.05,s)+.15*muz;lnf=.0058+.004*S(.10,.0,s)-.0025*muz;z=lambda a,c: a*(1-hd)+c*hd
