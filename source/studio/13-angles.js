@@ -52,7 +52,9 @@ HH.photoAngles16 = (() => {
   function ideas(a) {
     const c = LN.own(S.shot.cam), head = at(a, 'head'), chest = at(a, 'chest'), hip = at(a, 'pelvis'), up = head[1] - hip[1], len = hypot(head[0] - hip[0], up, head[2] - hip[2]) || 1, lies = up / len < .45, f = way(a, lies ? 'chest' : 'head', 2, -1), L = [];
     let front = lies ? atan2(head[0] - hip[0], head[2] - hip[2]) / RAD + 90 : atan2(f[0], f[2]) / RAD; const now = atan2(c.p[0] - chest[0], c.p[2] - chest[2]) / RAD; if (lies && abs(wrap(now - front)) > 90) front += 180; const side = wrap(now - front) >= 0 ? 1 : -1, all = points(a), bust = points(a, 'bust'), half = points(a, 'half');
-    const add = (n, why, q) => { L.push(Object.assign({ n, why }, q, { az: q.free != null ? q.free : front + q.az * side, other: q.free != null ? null : front - q.az * side })); };
+    /* whoever looks to one side stands on the other, and so has the picture before them (Palmer, Gardner and Wickens 2008: people like it best so) */
+    const room = (az, u) => { const v = sin((front - az) * RAD); return !u || lies || abs(v) < .12 ? u || 0 : -Math.sign(v) * abs(u); };
+    const add = (n, why, q) => { L.push(Object.assign({ n, why }, q, { az: q.free != null ? q.free : front + q.az * side, other: q.free != null ? null : front - q.az * side, u: room(q.free != null ? q.free : front + q.az * side, q.u) })); };
     if (!lies) {
       add('From below', 'they stand tall', { az: 28, el: -16, fov: mm(24), pts: all, fill: .93, u: -.2 * side });
       add('From the grass', 'the land comes first', { az: 42, el: -6, fov: mm(20), pts: all, fill: .6, u: .3 * side, v: .16, floor: .1 });

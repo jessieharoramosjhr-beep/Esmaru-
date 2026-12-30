@@ -1,6 +1,6 @@
 # The studio: the developers' photo mode
 
-A photographer's studio inside the island, for the people who make the game: pictures, videos and new scenes, made with the game's own people, places and light. `HH.photo16` and the 14 files of `source/studio/`; nothing of it is loaded until it is opened. The old Cinema mode for players (CM117) is something else and stays as it is.
+A photographer's studio inside the island, for the people who make the game: pictures, videos and new scenes, made with the game's own people, places and light. `HH.photo16` and the 18 files of `source/studio/`; nothing of it is loaded until it is opened. The old Cinema mode for players (CM117) is something else and stays as it is.
 
 **The rule that goes with it** (Jessie, 30 Dec 2026): every pose made in the studio goes into its library, `game/studio/library.json`. The studio files them by itself whenever a shot is saved, taken or exported. Give each pose a name (`poseName`), commit the file, and look there before you make a new pose.
 
@@ -21,7 +21,7 @@ Work and dates are in row 93 of [the work sheet](unfinished-work.md). Words in q
 | Grid and framing guide | built |
 | Camera spots and paths between them ("Yeah, I like that") | built |
 | Photo button and record button, with the voices ("you should be able to record videos and take photos") | built |
-| **Angles** button: a few dynamic angles for what is in the shot ("you should be able to make the angle more dynamic") | next |
+| **Angles** page: small pictures from every place a photographer would try, more like the one chosen, and by hand ("you should be able to make the angle more dynamic") | tested in the supper and in the woods at night, phone upright and on its side |
 
 ### Light
 | What | State |
@@ -64,15 +64,15 @@ Work and dates are in row 93 of [the work sheet](unfinished-work.md). Words in q
 ### Freeze
 | What | State |
 |---|---|
-| "Freeze any element": water, wind, clouds, rain, fire, animals, people; a switch each, Freeze all, a slider for the exact moment | next |
+| "Freeze any element": water, wind, clouds, rain, fire, animals, people; a switch each, Freeze all, a slider for the exact moment | tested: with everything frozen nothing in the picture moves; each switch alone stops only its own part |
 
 ### Scene and missions
 | What | State |
 |---|---|
 | Scene builder: moments, moves, voice lines, captions, ready-made beginnings ("create scenes like really, really fast") | built; a small new scene is still to be made and timed with it |
 | Voice lines uploaded or recorded in the studio | built |
-| Open it "even while playing inside of a mission"; the mission stands still and goes on where it was | next |
-| "Skip through any part of the mission. Kind of like a video": a bar for scenes that play by themselves, a jump to each step of the parts you play, and a replay of the last stretch | next |
+| Open it "even while playing inside of a mission"; the mission stands still and goes on where it was | tested in the supper, a walking mission and a film |
+| "Skip through any part of the mission. Kind of like a video": a bar for scenes that play by themselves, a jump to each step of the parts you play, and a replay of the last stretch | tested: bar, replay, film; the jump from the studio's list still to be played |
 
 ### Library
 | What | State |
@@ -81,7 +81,28 @@ Work and dates are in row 93 of [the work sheet](unfinished-work.md). Words in q
 | Reference picture laid over the shot (Photo tab) | built |
 | One-tap export into the loading pictures | built |
 | Players get in with cheats on and a cheat code (`OBSCURA`; Jessie may choose another word): Cheats page, then the button in the pause menu | tested (`tests/photo-mode.cjs`) |
-| The pages in the groups Camera, Light, People, World, Freeze, Scene, Library ("make sure to organize it all nicely") | next |
+| The pages in the groups Camera, Light, People, World, Freeze, Scene, Library ("make sure to organize it all nicely") | built |
+
+## Angles: what each one does to a picture
+
+`source/studio/13-angles.js`, page Camera, Angles. **[S]** found in a source, **[G]** our own reading of it. Read on 30 Dec 2026, as abstracts and summaries, not the whole papers.
+
+| In the studio | What it does | Where from |
+|---|---|---|
+| From below, From the grass | Somebody seen from below eye height is rated stronger and more active | **[S]** Kraft 1987, *Memory & Cognition* 15; Mandell and Shaw 1973, both as told in [Baranowski and Hecht 2018](https://experimental.psychologie.uni-mainz.de/files/2024/06/2018BaranowskiHecht_Camera_Angle.pdf). Not every study finds it, and from far below or above trust can fall as well |
+| Looking down on them | Weak, passive, small | **[S]** the same |
+| Nearer and wider / further and longer | A short lens stretches depth, a long one presses the land flat; a face looks rounder near by and flatter from afar | **[S]** [Cooper, Piazza and Banks 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC4114730) |
+| A face from very near | Rated less trustworthy, less able and less attractive than the same face from further off, and nobody notices why. Good for a threat, wrong for somebody we should love: go further back with a longer lens | **[S]** [Bryan, Perona and Adolphs 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3448657); **[G]** the advice |
+| Where they stand | Whoever looks to one side stands on the other side and has the picture before them. The page does this by itself | **[S]** Palmer, Gardner and Wickens 2008, *Spatial Vision*, as told by [their laboratory](https://palmerlab.berkeley.edu/spatial.html) |
+| Light from the side | Brings out relief: skin, cloth, stone | **[S]** as craft: [B&H on texture](https://www.bhphotovideo.com/explora/photography/tips-and-solutions/lighting-to-photograph-textures) |
+| Against the light | The front goes dark, the outline speaks | **[G]** a custom of the craft; no study looked for |
+| Leaning | Unease. Known since the German silent films | **[G]** a custom of the craft. **Gap:** no experiment was found that measured it |
+
+How it works: a camera is worked out from the side it looks from, how large the person is and where in the picture they stand; by hand only the angle changes. A place is offered only if the person can really be seen from it: the depth of what stands in between, then the same picture once without them. If a tree is in the way it tries the other side, then nearer with a wider lens. Dark pictures are shown lighter in the list, and the list says so.
+
+## Freeze: the field `still`
+
+`shot.still` `{ at, later, water, wind, clouds, rain, fire, animals, people }`: `at` = the moment (ms) everything is held at; a part is `{ t, d }` when it is held by itself, `false` when it runs although the rest is held. `source/studio/05c-freeze.js` hands the frozen parts another clock; nothing of the game's own files is changed.
 
 ## Taking a shot from the command line
 
@@ -112,6 +133,10 @@ One JSON object. Metres; the shot has its own place to stand on, `x` to the righ
 - **`grade`** `{ ev, con, sat, gain, vig, burn }`.
 
 ## What goes wrong easily
+
+- **A camera that is not a number.** One picture taken with it left the whole island black, because the game's own "eye" (`M.ex`, 055zzzzzy) eases from its last value and never came back from NaN. The studio now refuses such a camera, and the eye starts again.
+- **A picture taken outside the desk's frame** needs `S.fitAt = [0, 0]` as well as `S.fit`: the desk shifts the picture into its frame, and small pictures came out aimed too low.
+- **Somebody through whose eyes we look is not drawn,** so their bones are empty until `S.bake(i)`.
 
 - **A thing that works only while a lamp is lit.** `bare` was first tied to the lamps' own switch and did nothing in the braid picture, which has none. A field of a shot must not depend on another field.
 - **A body rolled by chance.** Somebody the story hasn't cast yet got a new body each time the studio opened, and an arm fitted in one session lay eight centimetres short in the next. Everybody in `roles` (01-shot.js) is now rolled from a fixed number.
