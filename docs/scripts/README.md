@@ -59,6 +59,12 @@ Scripts only; none of these is built, and each waits for Jessie's read.
 | [What You Paid For](mateo/ash-vale/what-you-paid-for/) | Gil wants Tavi back | dialogue sheet |
 | [Four Men](mateo/ash-vale/four-men/) | the camp looks for whoever killed Gil | dialogue sheet |
 
+Played on either road, and built (1.14.68). The story in it waits for Jessie's yes:
+
+| Part | When | Voices |
+|---|---|---|
+| [The Horses](mateo/ash-vale/the-horses/) | from the day the first settlers' ship is in: the dead man's horses come ashore | dialogue sheet, nothing recorded |
+
 ## Writing for ElevenLabs
 
 Jessie, 28 December: "make sure to look at 11 Labs, like, just like guidelines so that you know how to best write these lines out. I really

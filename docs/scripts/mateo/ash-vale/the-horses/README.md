@@ -31,3 +31,4 @@ The dead man's horses come ashore. Everybody on the island believes they are Mat
 - A native read of the Castilian before anybody records it, and Jessie's yes to the Keilan lines (they use only words that are in the dictionary; the checker calls them right).
 - Oren's thanks and the lines people call out as he passes have not been watched in play yet, only read.
 - Nobody has written what Lisuna's people say when they first see one. She is not in this part.
+- If Gil is gone (*Four Men*, or he was paid or sold the name), nobody is left who can tell Mateo what the horses were called. The game shows the five names from the start all the same. Better would be “the bay mare” until Gil has said it.
