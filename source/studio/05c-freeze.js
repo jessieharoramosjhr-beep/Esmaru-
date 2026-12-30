@@ -9,10 +9,11 @@
    - What the graphics chip moves (waves, leaves, clouds, flames) is told the time as a number, program by program. While something is frozen the studio listens to those numbers: one that is the present time, sent to a
      program that draws water, is swapped for the water's own time. Which program draws what is read from what it asks for (kindOf).
    - What is worked out on the processor (rain, falling leaves, sparks, cloth, hair, birds) is a handful of functions; each runs with the clock of what it draws (scope).
-   - Cloth, hair and flames are not a function of the time: they are worked out step by step from the picture before. So they get a clock that runs on for a moment whenever somebody is moved, and then holds.
+   - Cloth, hair and flames are not a function of the time: they are worked out step by step from the picture before. So cloth and hair get a clock that runs on for a moment whenever somebody is moved, and then holds;
+     flames and smoke one that runs only as far as their slider is dragged.
 
-   In a shot: clock (milliseconds; everything stands at this moment) and still { water: { t, d } or false, ... } for whatever has a moment of its own, or runs all the same. A moment of a mission (05b) brings its clock with
-   it: gone back in time, the sea and the fires go back too.
+   In a shot: still { at: the moment everything stands at (milliseconds), later: seconds after it, water: { t, d } or false, ... } where whatever is named has a moment of its own, or runs all the same (false). A moment of a
+   mission (05b) brings its own `at`: gone back in time, the sea and the fires go back too. (clock, in a shot, is older and only for bodies: the second of breath and sway they are caught at.)
 
    Cost: nothing while nothing is frozen, and nothing at all in play: the listening is put in when the studio needs it and taken out again when it closes. */
 HH.freeze16 = (() => {
@@ -26,24 +27,26 @@ HH.freeze16 = (() => {
   let depth = 0, out = null;   /* how deep inside a scope we are, and the clock outside it */
   const real = () => depth ? out ? out() : Performance.prototype.now.call(performance) : performance.now();   /* what the clock says outside: in a picture that is being taken it is held already */
   /* the time of one element in milliseconds, or null: it runs */
-  M.at = k => { const s = S.shot; if (!s) return null; const q = s.still && s.still[k]; if (q === false) return null; if (q) return (q.t ?? s.clock ?? 0) + (q.d || 0) * 1000; return s.clock != null ? s.clock + (s.later || 0) * 1000 : null; };
-  M.is = k => M.at(k) != null; M.all = () => IDS.every(M.is); M.any = () => IDS.some(M.is);
-  M.set = (k, on) => { const s = S.shot, q = s.still || (s.still = {}); if (on) { if (s.clock != null) delete q[k]; else q[k] = { t: Math.round(real()), d: 0 }; } else if (s.clock != null) q[k] = false; else delete q[k]; wake(); };
-  M.setAll = on => { const s = S.shot; delete s.still; delete s.later; if (on) s.clock = Math.round(real()); else { delete s.clock; if (s.tape) { s.still = {}; for (const k of IDS) s.still[k] = false; } } wake(); };
-  M.later = k => { const s = S.shot, q = s.still && s.still[k]; return q ? q.d || 0 : s.later || 0; };
-  M.setLater = (k, v) => { const s = S.shot; if (!k) { s.later = v; if (!v) delete s.later; } else { const q = s.still || (s.still = {}); if (!q[k]) q[k] = { t: s.clock != null ? s.clock : Math.round(real()), d: 0 }; q[k].d = v; } };
+  M.at = k => { const q = S.shot && S.shot.still, o = q && q[k]; if (!q || o === false) return null; if (o) return (o.t ?? q.at ?? 0) + (o.d || 0) * 1000; return q.at != null ? q.at + (q.later || 0) * 1000 : null; };
+  M.is = k => M.at(k) != null; M.all = () => IDS.every(M.is); M.any = () => IDS.some(M.is); M.whole = () => !!S.shot.still && S.shot.still.at != null;
+  const still = () => S.shot.still || (S.shot.still = {}), tidy = () => { const q = S.shot.still; if (q && !Object.keys(q).length) delete S.shot.still; };
+  M.set = (k, on) => { const q = still(); if (on) { if (q.at != null) delete q[k]; else q[k] = { t: Math.round(real()), d: 0 }; } else if (q.at != null) q[k] = false; else delete q[k]; tidy(); wake(); };
+  M.setAll = on => { const q = S.shot.still = {}; if (on) q.at = Math.round(S.shot.tape && HH.tape16 && HH.tape16.time ? HH.tape16.time : real()); else if (S.shot.tape) for (const k of IDS) q[k] = false; tidy(); wake(); };
+  M.later = k => { const q = S.shot.still; return !q ? 0 : k && q[k] ? q[k].d || 0 : q.later || 0; };
+  M.setLater = (k, v) => { const q = still(); if (!k) { q.later = v; if (!v) delete q.later; } else { if (!q[k]) q[k] = { t: q.at ?? Math.round(real()), d: 0 }; q[k].d = v; } };
 
   /* ---------- the clock of what is worked out step by step ---------- */
-  let soft = 0, softAt = 0, busy = 0, dirty = -1, lastT = NaN; const wake = M.wake = ms => { busy = max(busy, Date.now() + (ms || 1800)); };
+  let blaze = 0, goal = 0, fireAt = null, soft = 0, softAt = 0, busy = 0, dirty = -1, lastT = NaN; const wake = M.wake = ms => { busy = max(busy, Date.now() + (ms || 1800)); };
   const NOW = {}; let any = false, F0 = 0, wind = 0, windK = '';
   S.dressed.push(() => wake(2600));
   S.before.push(() => { try {
     any = false; for (const k of IDS) { const t = NOW[k] = M.at(k); if (t != null) any = true; } const t = real(); F0 = t / 1000; if (S.dirty !== dirty) { dirty = S.dirty; wake(); } const T = HH.tape16; if (T && T.on && T.t !== lastT) { lastT = T.t; wake(700); }
-    if (any && !M.on) listen(); else if (!any && M.on) deaf(); if (!any) { softAt = 0; windK = ''; return; }
+    if (any && !M.on) listen(); else if (!any && M.on) deaf(); if (!any) { softAt = 0; windK = ''; fireAt = null; return; }
     if (!softAt) { soft = t; softAt = t; } if (Date.now() < busy) soft += min(120, max(0, t - softAt)); softAt = t;
+    if (NOW.fire == null) fireAt = null; else { if (fireAt == null) blaze = goal = t; else if (fireAt !== NOW.fire) goal = min(blaze + 2500, goal + abs(NOW.fire - fireAt)); fireAt = NOW.fire; blaze += min(80, goal - blaze); }
     if (NOW.wind != null) { const w = S.shot.weather, k = (w.wind ?? 'x') + '|' + NOW.wind; if (k !== windK) { windK = k; wind = NaN; } }
   } catch (e) { bad('before', e); } });
-  S.closing.push(() => { any = false; for (const k of IDS) NOW[k] = null; softAt = 0; windK = ''; deaf(); });
+  S.closing.push(() => { any = false; for (const k of IDS) NOW[k] = null; softAt = 0; fireAt = null; windK = ''; deaf(); });
 
   /* ---------- the graphics chip ---------- */
   const KIND = new WeakMap(), LAPS = [600, 1000, 3600, 97, 628.3185, 1e4, 1e9]; let cur = null, own = null;
@@ -59,7 +62,7 @@ HH.freeze16 = (() => {
   /* v is the present time, in one of the ways it is written: seconds, going round after ten minutes, a thousand seconds and so on. The window is as wide as this picture has taken so far */
   function swap(v, t) { if (!(v >= 0)) return v; const a = F0, b = real() / 1000; for (let i = 0; i < LAPS.length; i++) { const n = LAPS[i], x = a % n, y = b % n; if (y >= x ? v >= x - .002 && v <= y + .002 : v >= x - .002 || v <= y + .002) { M.swaps++; return t / 1000 % n; } } return v; }
   /* only what is called a time is one: a brightness can be as large as the hour by chance */
-  const NAMES = new WeakMap(), nameOf = l => { if (!l) return ''; let n = NAMES.get(l); if (n === undefined) { n = ''; const p = l.prog16 || cur; if (p && p.loc16) for (const [k, v] of p.loc16) if (v === l) { n = k; break; } NAMES.set(l, n); } return n; }, TIME = /(?:Time|Tm|TmV|Now|Flick|Glow|[0-9]T)$|^uT$/;
+  const NAMES = new WeakMap(), nameOf = l => { if (!l) return ''; let n = NAMES.get(l); if (n === undefined) { n = ''; const p = l.prog16 || cur; if (p && p.loc16) for (const [k, v] of p.loc16) if (v === l) { n = k; break; } NAMES.set(l, n); } return n; }, TIME = /(?:Time|Tm|TmV|Ts|Now|Flick|Glow|[0-9]T)$|^uT$/;
   const DRIFT = .0045;   /* the clouds' own pace (l116Before) */
   function listen() { if (M.on) return; M.on = true; own = {}; for (const n of ['useProgram', 'uniform1f', 'uniform2f', 'uniform4f']) own[n] = [Object.prototype.hasOwnProperty.call(gl, n), gl[n]]; try { cur = gl.getParameter(gl.CURRENT_PROGRAM); } catch (_) { cur = null; }
     const u = own.useProgram[1], f1 = own.uniform1f[1], f2 = own.uniform2f[1], f4 = own.uniform4f[1], still = l => { const k = kindOf(cur); return k ? NOW[k === 'house' ? nameOf(l) === 'uTmV' ? 'wind' : 'fire' : k] : null; };
@@ -75,13 +78,16 @@ HH.freeze16 = (() => {
   const put = f => { if (f) performance.now = f; else delete performance.now; }, has = () => Object.prototype.hasOwnProperty.call(performance, 'now') ? performance.now : null;
   function scope(T, f, me, args) { if (T == null && !depth) return f.apply(me, args); const was = has(); if (!depth) out = was; depth++; put(T == null ? out : () => T); try { return f.apply(me, args); } finally { depth--; put(was); } }
   const wrap = (k, get, set) => { try { const f = get(); if (typeof f === 'function') set(function () { return any ? scope(typeof k === 'function' ? k() : NOW[k], f, this, arguments) : f.apply(this, arguments); }); } catch (e) { bad('wrap ' + k, e); } };
-  const softly = k => () => NOW[k] != null ? soft : null;
+  const softly = k => () => NOW[k] != null ? k === 'fire' ? blaze : soft : null;
   wrap('fire', () => l116Lights, f => { l116Lights = f; }); wrap('fire', () => draw119, f => { draw119 = f; }); wrap(softly('fire'), () => tickFire119, f => { tickFire119 = f; }); wrap('fire', () => smokeDraw, f => { smokeDraw = f; }); wrap(softly('fire'), () => islandHearthFx831, f => { islandHearthFx831 = f; });
   wrap(softly('wind'), () => isw117Draw, f => { isw117Draw = f; });
   wrap('animals', () => faunaDrawHook72, f => { faunaDrawHook72 = f; }); wrap('animals', () => drawRigs, f => { drawRigs = f; });
-  wrap('people', () => drawHumanoid63, f => { drawHumanoid63 = f; }); wrap('people', () => c117DrawActors, f => { c117DrawActors = f; }); wrap('people', () => drawHumanMesh, f => { drawHumanMesh = f; });   /* the islanders are only lined up in the first, and drawn later in the last */
+  wrap('water', () => rhDraw113, f => { rhDraw113 = f; }); wrap('people', () => drawHumanoid63, f => { drawHumanoid63 = f; }); wrap('people', () => c117DrawActors, f => { c117DrawActors = f; }); wrap('people', () => drawHumanMesh, f => { drawHumanMesh = f; });   /* the islanders are only lined up in the first, and drawn later in the last */
   if (typeof HAIR16 !== 'undefined' && HAIR16.step) { const was = HAIR16.step; HAIR16.step = function (m, st, B, now, a, b, c, y) { return was.call(this, m, st, B, !any ? now : NOW.wind != null ? soft / 1000 : depth ? real() / 1000 : now, a, b, c, y); }; }
   { const was = windNow; windNow = function () { if (!any || NOW.wind == null) return was.apply(this, arguments); if (wind !== wind) wind = was.apply(this, arguments); return wind; }; }
+  /* the sea's own creatures do not live on; its plants, and the current they stand in, belong to the water */
+  { const was = sea119Live; sea119Live = function () { return any && NOW.animals != null ? undefined : was.apply(this, arguments); }; }
+  { const was = sea119Draw; sea119Draw = function () { if (!any || NOW.water == null) return was.apply(this, arguments); const t = SEA119.time; SEA119.time = NOW.water / 1000 - SEA119.t0; try { return was.apply(this, arguments); } finally { SEA119.time = t; } }; }
   { const was = birds90; birds90 = function (dt) { return any && NOW.animals != null ? scope(NOW.animals, was, this, [0]) : was.apply(this, arguments); }; }
 
   /* the low clouds and the birds under them are drawn in one go: apart when only one of the two stands still */

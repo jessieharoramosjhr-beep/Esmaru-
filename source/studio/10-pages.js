@@ -112,7 +112,7 @@
     const sec = v => abs(v) < .03 ? 'as it was' : (v > 0 ? '+' : '−') + abs(v).toFixed(1) + ' s', shown = () => { M.wait = 0; M.redraw(); };
     b.append(ui.note(S.shot.tape ? 'This moment of the game stands still, the sea, the wind and the fires with it: drag the bar under the picture and they go along. Switch off whatever should move all the same.' : 'What is frozen stays exactly as it is, in this picture and whenever you open it again. The slider picks the moment: a wave a little higher, a flame a little to the left.'),
       ui.flip('Freeze everything', FZ.all, v => { FZ.setAll(v); shown(); }));
-    if (S.shot.clock != null && FZ.any()) b.append(ui.slide('The moment', { min: -10, max: 20, step: .05, def: 0, say: sec, get: () => FZ.later(), set: v => FZ.setLater(null, v) }));
+    if (FZ.whole()) b.append(ui.slide('The moment', { min: -10, max: 20, step: .05, def: 0, say: sec, get: () => FZ.later(), set: v => FZ.setLater(null, v) }));
     b.append(ui.head('One by one'));
     for (const [k, n, tip] of FZ.KINDS) { b.append(ui.flip(n, () => FZ.is(k), v => { FZ.set(k, v); shown(); }, { tip })); if (tip) b.append(el('p', 'sub', tip)); if (FZ.is(k) && k !== 'people') b.append(ui.slide('Its own moment', { min: -10, max: 20, step: .05, def: FZ.later(), say: sec, get: () => FZ.later(k), set: v => FZ.setLater(k, v) })); }
   });

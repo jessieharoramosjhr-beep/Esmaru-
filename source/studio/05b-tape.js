@@ -81,7 +81,7 @@ HH.tape16 = (() => {
     /* the lens of the scene, until somebody takes the camera into their own hands */
     if (M.lens) { const c = camOf(a, b, u), k = q.cam; put3(k.p, c); k.yaw = f3(wrap(c[3] - S.o.yaw) / RAD); k.pitch = f3(c[4] / RAD); k.fov = f3(c[5]); k.view = 'set'; }
     if (q.tod == null && q.hour == null || q.tod === KEPT.tod) { q.tod = KEPT.tod = a.tod; q.hour = null; } const w = q.weather; for (const [f, v] of [['rain', a.rain], ['fog', a.fog], ['kind', a.kind]]) if (w[f] === undefined || w[f] === KEPT[f]) w[f] = KEPT[f] = v;
-    q.clock = round(a.now + (b ? (b.now - a.now) * u : 0));   /* the sea, the wind and the fires of that moment too (05c) */
+    M.time = round(a.now + (b ? (b.now - a.now) * u : 0)); if (!q.still) q.still = {}; q.still.at = M.time;   /* the sea, the wind and the fires of that moment too (05c) */
     /* people */
     for (const p of a.people) if (!q.people.some(e => e.tape === p.k)) { const g = GUEST.get(p.uid) || { who: 'Somebody' }, e = { who: g.who, id: idFor(q.people, S.sayName ? S.sayName(g.who) : g.who), tape: p.k, p: [0, 0, 0], yaw: 0 }; q.people.push(e); fresh = true; } if (fresh) { S.dress(); }
     for (const c of S.cast) { const e = c.p; if (!e.tape) continue; const p = a.people.find(r => r.k === e.tape) || near(e.tape, i); if (!p) { if (!e.gone) { e.gone = true; e.off = true; } continue; } if (e.gone) { delete e.gone; e.off = false; } const r = b && b.people.find(x => x.k === e.tape), k = r ? u : 0, m = (x, y) => x + (y - x) * k; put3(V3, [m(p.x, r ? r.x : 0), m(p.y, r ? r.y : 0), m(p.z, r ? r.z : 0)]); moved(e, V3[0], V3[1], V3[2], wrap(p.yaw + (r ? wrap(r.yaw - p.yaw) * k : 0) - S.o.yaw) / RAD);
