@@ -1,0 +1,59 @@
+/* The land runs up to the stone houses (055zzzzzzzs HH.underBank16, 012 valeBank16, 055zzzzzl, 038), on the virtual Xbox controller. Jessie, 30 Dec 2026: "Look for any floating plants, houses, stones, objects, and
+   fix that! Make sure to fill in any and mesh everything naturally and add natural and great collisions. For example many off the house paths/steps float".
+     holes    the finder (tools/place) goes round every house of the village: nowhere can one look in under the bank or the steps
+     as it was   with the raised land switched off the same finder finds the holes: the check sees what it is there to see
+     feet     what is drawn is what one stands on, all round every house
+     pad      behind three houses the stick walks her up the slope to the wall: she never sinks in, never hangs in the air
+     paint    rock is painted only where the land as drawn is steep
+   Run from the repository root: node tests/house-ground.cjs   (PART=holes|feet|pad|paint|look for one) */
+process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.argv[2] = 'First Light';
+const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'house-ground'), PART = process.env.PART || 'all', on = p => PART === 'all' || PART === p; fs.mkdirSync(OUT, { recursive: true });
+const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 600000);
+require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
+  const G = s => page.evaluate(x => { try { return window.__fix111.ev(x); } catch (e) { return 'ERR ' + (e.stack || e.message).slice(0, 400); } }, s), J = async s => { const r = await G('JSON.stringify(' + s + ')'); try { return JSON.parse(r); } catch (_) { return r; } };
+  let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
+  for (let i = 0; i < 8; i++) { const o = await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(b => b.getClientRects().length && /^(Back|Close|Keep|Later|Begin|Continue|Not now|Go on)/i.test(b.innerText.trim())); if (!b) return false; b.click(); return true; }); if (!o) break; await page.waitForTimeout(250); }
+  await G(`(()=>{const o=render;window.__hold=true;render=function(){if(!window.__hold||window.__paint){window.__paint=false;return o.apply(this,arguments)}};setInterval(()=>{P.hp=Math.max(P.hp,60);P.stam=Math.max(P.stam||0,60);tod=.4},500);return 1})()`);
+  const paint = async n => { for (let i = 0; i < n; i++) { await page.evaluate(() => { window.__paint = true; }); await page.waitForFunction(() => !window.__paint, null, { timeout: 120000 }); } };
+  const shot = async (name, n = 3) => { await paint(n); await page.screenshot({ path: path.join(OUT, name + '.jpg'), type: 'jpeg', quality: 88, timeout: 120000 }); };
+  const go = (x, z, tx, tz) => G(`(()=>{const y=terrainPoint111(${x},${z});P.x=${x};P.z=${z};P.y=(y===null?groundY(Math.floor(${x}),Math.floor(${z}))+1:y)+.01;P.vx=P.vy=P.vz=0;P.onGround=true;P.yaw=Math.atan2(-(${tx}-P.x),-(${tz}-P.z));P.pitch=-.32;return 1})()`);
+  await page.waitForTimeout(1000);
+  /* the settlers' things step aside while the island is still hers: for this test they are there */
+  await G(`(()=>{const C=HH.common16;if(C&&C.hidden&&C.back)C.back();return 1})()`);
+  const walk = async (x, z, tx, tz, ms) => { await go(x, z, tx, tz); await G('(()=>{window.__near=99;clearInterval(window.__nt);window.__nt=setInterval(()=>{const p=window.__had;if(p)window.__near=Math.min(window.__near,Math.hypot(P.x-p.cx,P.z-p.cz))},8);return 1})()'); await page.evaluate(() => window.__padAxis(1, -1)); await page.waitForTimeout(ms); await page.evaluate(() => window.__padAxis(1, 0)); await page.waitForTimeout(150); return J('[P.x,P.z,P.y]'); };
+  await G(fs.readFileSync(path.join(__dirname, '..', 'tools', 'place', 'floating-page.js'), 'utf8') + ';0');
+  await paint(3);
+  const HOUSES = `VALE63.structures.filter(h=>h&&h.style82&&!h.removed&&Math.hypot(h.x+4.5-168,h.z+4.5-168)<44)`;
+  const look = async () => J(HOUSES + `.map(h=>{const R=__float.house(h);let a=0,b=0;for(const q of R.holes){if(q.open>a)a=q.open;b+=q.open}return{n:h.name||h.kind,worst:+a.toFixed(2),all:+b.toFixed(2),at:R.at.slice(0,2)}})`);
+
+  if (on('holes')) {
+    const r = await look(); console.log('   ', JSON.stringify(r)); ok(r.length >= 6 && r.every(h => h.worst < .5), 'nowhere can one look in under a house (the widest gap ' + Math.max(...r.map(h => h.worst)) + ' m2)');
+    await G(`(()=>{const M=HH.underBank16;M.bedOn=false;M.remake();for(let i=0;i<chunks.length;i++)if(chunks[i]&&Math.hypot(chunks[i].cx*CH+CH/2-168,chunks[i].cz*CH+CH/2-168)<70)dirtyChunks.add(i);return 1})()`); await page.waitForFunction(() => { window.__paint = true; return window.__fix111.ev('dirtyChunks.size') === 0; }, null, { timeout: 90000, polling: 250 }); const was = await look(); console.log('    without it', JSON.stringify(was)); ok(Math.max(...was.map(h => h.worst)) > 1.5, 'without the raised land there are holes, and they are found (' + Math.max(...was.map(h => h.worst)) + ' m2)');
+    await G(`(()=>{const M=HH.underBank16;M.bedOn=true;M.remake();for(let i=0;i<chunks.length;i++)if(chunks[i]&&Math.hypot(chunks[i].cx*CH+CH/2-168,chunks[i].cz*CH+CH/2-168)<70)dirtyChunks.add(i);return 1})()`); await page.waitForFunction(() => { window.__paint = true; return window.__fix111.ev('dirtyChunks.size') === 0; }, null, { timeout: 90000, polling: 250 }); const back = await look(); ok(back.every(h => h.worst < .5), 'put back, they are closed again: a house that comes or goes takes its ground with it');
+  }
+
+  if (on('feet')) {
+    const r = await J(`(()=>{const o={n:0,off:0,worst:0,at:null,err:HH.underBank16.err};for(const h of ${HOUSES}){const cx=h.x+MID81+.5,cz=h.z+MID81+.5;for(let k=0;k<72;k++)for(let r=8.9;r<13;r+=.37){const a=k/72*6.2832,x=cx+Math.sin(a)*r,z=cz+Math.cos(a)*r,y=terrainPoint111(x,z),d=HH.rooted16.at(x,z);if(y===null||d!==d||!natCol(Math.floor(x),Math.floor(z))||HH.crags16.steep(Math.floor(x),Math.floor(z))&&!HH.underBank16.raised(Math.floor(x),Math.floor(z)))continue;o.n++;const e=Math.abs(y-d);if(e>.12)o.off++;if(e>o.worst){o.worst=+e.toFixed(2);o.at=[+(x-cx).toFixed(1),+(z-cz).toFixed(1),h.name]}}}return o})()`);
+    console.log('   ', JSON.stringify(r)); ok(!r.err && r.n > 800 && r.off / r.n < .02, 'what is drawn round the houses is what one stands on (' + r.off + ' of ' + r.n + ' places differ by more than a hand)');
+  }
+
+  if (on('pad')) {
+    const H = await J(HOUSES + `.map(h=>[h.name||h.kind,h.x+MID81+.5,h.z+MID81+.5,h.y+1])`); let k = 0;
+    for (const [re, ux, uz] of [[/Potter/, -1, .12], [/Reed/, .1, -1], [/Weaver/, -.12, -1]]) { const h = H.find(q => re.test(q[0])); if (!h) { ok(false, 'no house ' + re); continue; } const l = Math.hypot(ux, uz), x = h[1] + ux / l * 12.2, z = h[2] + uz / l * 12.2;
+      await G(`(()=>{window.__dip=0;window.__air=0;window.__n=0;clearInterval(window.__di);window.__di=setInterval(()=>{const y=terrainPoint111(P.x,P.z);if(y===null)return;const b=HH.underBank16.bank(P.x,P.z),g=Math.max(y,b);window.__n++;window.__dip=Math.min(window.__dip,P.y-g);if(P.onGround)window.__air=Math.max(window.__air,P.y-g)},50);return 1})()`);
+      const p = await walk(x, z, h[1], h[2], 5200), s = await J('[window.__dip,window.__air,window.__n,Math.hypot(P.x-(' + h[1] + '),P.z-(' + h[2] + '))]'); console.log('    ' + h[0], JSON.stringify(p), JSON.stringify(s.map(v => +(+v).toFixed(2)))); ok(s[0] > -.35 && s[1] < .5, h[0] + ': going up behind it she neither sinks in nor hangs in the air (' + s[0].toFixed(2) + ', ' + s[1].toFixed(2) + ')'); ok(s[3] < 11, 'and gets nearer to the wall: ' + s[3].toFixed(1) + ' m'); await shot('p' + ++k, 2); }
+    await G('clearInterval(window.__di)');
+  }
+
+  if (on('paint')) {
+    const r = await J(`(()=>{const o={level:0,rock:0,steep:0};for(const h of ${HOUSES}){const cx=h.x+MID81+.5,cz=h.z+MID81+.5;for(let z=Math.floor(cz-10);z<cz+10;z++)for(let x=Math.floor(cx-10);x<cx+10;x++){if(Math.hypot(x+.5-cx,z+.5-cz)>10||!natCol(x,z))continue;const y=terrainHeights[x+z*SX]+1,a=naturalCornerY(x,z,y),b=naturalCornerY(x+1,z,y),c=naturalCornerY(x,z+1,y),e=naturalCornerY(x+1,z+1,y),s=Math.hypot(b+e-a-c,c+e-a-b)*.5,q=G119.B[(x+z*SX)*4];if(s<.6){o.level++;if(q>70)o.rock++}else if(s>1.5&&G119.rk0[x+z*SX]>200&&q>200)o.steep++}}return o})()`);
+    console.log('   ', JSON.stringify(r)); ok(r.level > 300 && r.rock === 0, 'no bare rock on level turf round the houses (' + r.level + ' places)');
+  }
+
+  if (on('look')) {
+    const H = await J(HOUSES + `.map(h=>[h.name||h.kind,h.x+MID81+.5,h.z+MID81+.5,h.y+1])`); let k = 0;
+    for (const [re, ux, uz] of [[/Potter/, -12.5, 2], [/Reed/, 4, -12.5], [/Weaver/, -3, -12.5]]) { const h = H.find(q => re.test(q[0])); if (!h) continue; await go(h[1] + ux, h[2] + uz, h[1], h[2]); await G('P.pitch=0'); await page.waitForTimeout(500); await shot('b' + ++k, 6); }
+  }
+  ok(!errors.length, 'no page errors ' + errors.slice(0, 3).join(' | ')); console.log(fails ? fails + ' FAILED' : 'ALL PASS');
+  clearTimeout(T); await browser.close(); server.close(); process.exit(fails ? 1 : 0);
+}).catch(e => { console.log('ERR', e.stack || e.message); process.exit(1); });
