@@ -1,4 +1,4 @@
-/* ===================== [THE ISLAND GOAT v1.14.65] BEGIN ===================== */
+/* ===================== [THE ISLAND GOAT v1.14.66] BEGIN ===================== */
 /* GOAT16 (30 Dec 2026, work sheet 46). Jessie: "Improve the goat animation, would it be easier to build new ones or improve our current ones", "Don't just use any goat, though. Do research on the goats that were there at the
    time ... be accurate", "Add a lot of paint ... make sure that it looks like fur around the body and then around the face. That's where I want you to give it detail", "not necessarily shading. The lighting in the game
    should do that. More like coloring".
@@ -407,4 +407,4 @@ void main(){float e=vE.x,id=vE.y*255.,m=mix(4.5,5.5,vE.z),a=vT.w*.5+.5;a+=(sin(e
   api.state = e => { const G = all.get(e); return G && { kind: KIND[G.kind], coat: G.coat, gait: G.gait, v: +G.v.toFixed(2), ph: +G.ph.toFixed(2), graze: +G.g.toFixed(2), lie: +G.lie.toFixed(2), legs: G.legs.map(q => [q.up ? 1 : 0, +q.x.toFixed(4), +q.y.toFixed(4), +q.z.toFixed(4)]), jaw: +G.jaw.toFixed(3) }; };
   window.GOAT16 = api; return api;
 })();
-/* ===================== [THE ISLAND GOAT v1.14.65] END ===================== */
+/* ===================== [THE ISLAND GOAT v1.14.66] END ===================== */

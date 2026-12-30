@@ -314,7 +314,7 @@ What it was, the dearest first:
 
 `tests/made-once.cjs` plays it and asks who was made, and whether twice.
 
-## The goats (1.14.65)
+## The goats (1.14.66)
 **[M]** Work sheet 46. Walking and turning for 70 seconds from Ralena's spring with goats about, as an iPhone 13, with `tools/perf/play.cjs` (`FROM=spring SECS=70 WALK=1`), alone on this computer. Before is main with the old
 hand-built goats (1.14.63). Thousandths of a second a picture, from the moment the dark has lifted; a phone needs more, by its own measure, but the same things.
 
