@@ -31,6 +31,10 @@ Started 30 Dec 2026. Jessie: "start working on the bulls that we have in the gam
 - **[S]** Pawing throws the earth back and over his back. Whoever leaves should keep him in sight and go slowly: turning and running invites being chased. [11] [13]
 - **[S]** Snorting, bellowing and swinging the head come before a charge. [14]
   A study of wild-living bulls was looked for and not found.
+- **[S]** What the horns do: among 1,239 people hurt by bulls' horns in the rings of Spain, Portugal and southern France (2012 to 2019) most wounds were in the thigh
+  and groin, and a fifth of those had a large blood vessel torn; 0.48 % died, with surgeons at the ringside. [18] In an English trauma centre 73 % of the injuries by bulls
+  were major trauma. [19] Bleeding in the head, broken skulls and necks come from the fall after the blow, not from the horn. [20]
+- How high a bull throws a person: no study was found.
 - **[G]** For the game: it stands its ground and shows itself side on, head low, before it charges. Whoever stops and backs away is let go.
 
 ## 4. How it moves
@@ -41,11 +45,11 @@ Started 30 Dec 2026. Jessie: "start working on the bulls that we have in the gam
 - No numbers were found for the trot or the gallop, in three searches. **[G]** The game takes them from the horse's gallop (stride and
   time on the ground against speed) scaled to a bull's legs, slower and shorter.
 
-### In the game (`BULL16`, `source/main/055zzzzzzzy-bull.js`)
+### In the game (`BULL16`, `source/main/055zzzzzzzz-bull.js`)
 
 | What | Number | From |
 |---|---|---|
-| Undisturbed | grazes, wanders, lies down to chew: most of the night, now and then by day | as cattle do [G] |
+| Undisturbed | grazes (only on grass: not on sand, stone, gravel or in the water), wanders, lies down to chew: most of the night, now and then by day | as cattle do [G] |
 | Notices you | 13.5 m in the open; 3.2 m if you crouch out of its sight; nobody through a wall | [G] |
 | Head up, stands | until you come nearer than 9 m, or 7 seconds | [G] |
 | Broadside, back arched, a bellow | 2.8 s | [S] what he does, [G] how long |
@@ -53,7 +57,15 @@ Started 30 Dec 2026. Jessie: "start working on the bulls that we have in the gam
 | Lets you go | past 10 m | [S] six metres, more for an animal of this size [G] |
 | Charges | nearer than 4.6 m, if you run within 8 m, if you hurt it, or when the pawing is over | [S] that running sets him off |
 | The charge | 5.8 m/s; the last 4.4 m are a straight line, so stepping aside works; then it needs its length and more to stop and wheel round; three times at most | [G] |
-| The horns | 22 damage as before, thrown into the air | [S] Schneeberger |
+| The horns | 45 of 100 (it was 22), and thrown about a metre into the air; the game's gentle first days halve it | [S] Schneeberger, [18] [19]; [G] the numbers |
+| After the horns | He has made his point: he turns his back and goes, and nobody is gored twice who does not come after him. The first build stood over the fallen and took them again a few seconds later, three times, until they were dead | [G] |
+| Horses | He keeps away from a herd, minds nobody who works among horses or sits on one, unless he is hurt or somebody comes within 4.6 m | [G]: a wild horse is won by standing still for minutes; `tests/horses-tame.cjs` found him killing the player there |
+
+| A blow | makes him turn on you; it doesn't lift or push a beast of this weight | [G] |
+| Dead | falls on his side and lies on the ground as it is; if nobody saw him fall he is lying already | [G] |
+| Skinned | on his back; the hide is laid out on the real ground and the grass under it is pressed flat (`HH.sward16.press`) | the briefs |
+
+Played in `tests/bull-world.cjs` (the open island, on the controller) and looked at in `tests/bull-look.cjs` (the character room). Pictures: `qa/bull/`.
 
 ## 5. Were there cattle on the islands before the conquest?
 
@@ -88,3 +100,6 @@ Started 30 Dec 2026. Jessie: "start working on the bulls that we have in the gam
 15. [US patent 11,013,216: jaw movements while ruminating](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11013216) (extract)
 16. [Balch 1958, British Journal of Nutrition: the act of eating in cattle](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/89401E25E2B0C99DF6A68730AB67D288/S0007114558000453a.pdf/observations-on-the-act-of-eating-in-cattle.pdf) (extract)
 17. [Sensors 2025, 25(4), 1210: jaw movements while grazing](https://www.mdpi.com/1424-8220/25/4/1210) (extract)
+18. [Reguera-Teba and others, Scientific Reports 2021: eight years of bullfighting injuries](https://www.nature.com/articles/s41598-021-94524-7) (extract)
+19. [Cattle-related trauma, a five-year review in an adult major trauma centre, 2021](https://eld.bl.uk/catalog/100179801327_0x000001) (extract)
+20. [Patterns and management of unprovoked bull attack injuries, a case series](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9883671/) (extract)

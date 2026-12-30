@@ -1,6 +1,16 @@
 {
 "about": "made by tools/astc/press.py: the fingerprint of the JPG, block size, bytes on the graphics chip",
 "pictures": {
+"animals/bull-coat": [
+"8b9d53de7c0e7727",
+6,
+2497872
+],
+"animals/bull-paint": [
+"a145e531bab397d5",
+5,
+3589840
+],
 "animals/goat-coat": [
 "dacc59de049dee2a",
 6,

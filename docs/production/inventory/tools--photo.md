@@ -16,3 +16,9 @@
 | [tools/photo/shots/prints-and-ship.json](../../../tools/photo/shots/prints-and-ship.json) | 15168 |
 | [tools/photo/shots/she-listens.json](../../../tools/photo/shots/she-listens.json) | 226980 |
 | [tools/photo/shots/supper.json](../../../tools/photo/shots/supper.json) | 146398 |
+| [tools/photo/waiting/boat-at-night.jpg](../../../tools/photo/waiting/boat-at-night.jpg) | 139163 |
+| [tools/photo/waiting/braid.jpg](../../../tools/photo/waiting/braid.jpg) | 217616 |
+| [tools/photo/waiting/bread-in-two.jpg](../../../tools/photo/waiting/bread-in-two.jpg) | 154408 |
+| [tools/photo/waiting/hand-on-the-tree.jpg](../../../tools/photo/waiting/hand-on-the-tree.jpg) | 195121 |
+| [tools/photo/waiting/knife-and-bone.jpg](../../../tools/photo/waiting/knife-and-bone.jpg) | 177878 |
+| [tools/photo/waiting/she-listens.jpg](../../../tools/photo/waiting/she-listens.jpg) | 228610 |

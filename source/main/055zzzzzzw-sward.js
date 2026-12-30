@@ -29,6 +29,7 @@ HH.sward16 = (() => {
   function put(cx, cz, o) {
     const V = W.V, r0 = hash81(cx, cz, 1601), r1 = hash81(cx, cz, 1602), r2 = hash81(cx, cz, 1603), x = (cx + .06 + .88 * r0) * W.C, z = (cz + .06 + .88 * r1) * W.C, X = Math.floor(x), Z = Math.floor(z); V[o + 4] = V[o + 5] = V[o + 6] = 0; V[o] = x; V[o + 2] = z;
     const w0 = IB82.swept; if (w0 && w0.on && (x - w0.x) * (x - w0.x) + (z - w0.z) * (z - w0.z) < w0.r2) return;   /* ground people have cleared to sit on: at the birthday supper it stood up through the mat and hid the food (28 Dec) */
+    if (flat.on) { const a = x - flat.x, c = z - flat.z, l = a * flat.dx + c * flat.dz, q = a * flat.dz - c * flat.dx; if (l * l < flat.l * flat.l && q * q < flat.w * flat.w) return; }   /* a hide spread out on it */
     if (X < 2 || Z < 2 || X > SX - 3 || Z > SZ - 3) return; const g = groundY(X, Z); if (g < SEA + 1) return; const b = world[IDX(X, g, Z)]; if (b !== GRASS || get(X, g + 1, Z)) return;
     const A = G119.A, B = G119.B; let wet = .5; if (A && B) { const i = (X + Z * SX) * 4; if (A[i] > 90 || A[i + 1] > 90 || A[i + 2] > 110 || A[i + 3] > 110 || B[i] > 110 || B[i + 2] > 110 || G119.C && G119.C[i + 1] > 60) return; wet = B[i + 3] / 255; }
     if (typeof roadG !== 'undefined' && roadG[X + Z * SX]) return;
@@ -40,6 +41,11 @@ HH.sward16 = (() => {
     const grow = .42 + 1.0 * gn(x * .45 + 3, z * .45 + 9), h = W.h * (.72 + .56 * r1) * grow * (1.12 - .4 * dry) * (.5 + .5 * full) * (1 - .2 * Math.min(1, st)), w = W.w * (.8 + .4 * r0) * (.85 + .15 * full), t = W.t * (.82 + .34 * pv), dd = Math.max(0, dry - .25);
     V[o + 1] = y - .014; V[o + 3] = r2 * 97; V[o + 4] = w; V[o + 5] = h; V[o + 6] = w; V[o + 7] = lean(y1 - y) * 64 + lean(y2 - y);   /* how the ground slopes, so the whole foot of a clump lies on it */ V[o + 8] = t * (1 + .34 * dd); V[o + 9] = t * (1 + .14 * dd); V[o + 10] = t * (1 - .06 * dd); V[o + 11] = 0;
   }
+  /* a skinned animal's hide spread on the ground lies on the grass, which goes flat under it: where, which way it lies, half its length and half its width.
+     Only the places under it are worked out again, a couple of hundred. The grass stands up when the hide has been gone for a while (30 Dec 2026, work sheet 92) */
+  const flat = { on: false, x: 0, z: 0, dx: 0, dz: 1, l: 0, w: 0, t: 0 };
+  function redo() { if (!W.key || !(W.N > 0)) return; const r = Math.hypot(flat.l, flat.w) + .3, C = W.C, k = W.key, N = W.N; for (let j = Math.floor((flat.z - r) / C); j <= (flat.z + r) / C; j++) for (let i = Math.floor((flat.x - r) / C); i <= (flat.x + r) / C; i++) { const s = mod(i, N) + mod(j, N) * N; if (k[s * 2] === i && k[s * 2 + 1] === j) { put(i, j, s * 12); dirty = true; } } }
+  function press(x, z, dx, dz, l, w) { const q = Math.hypot(dx, dz) || 1, now = performance.now(), same = flat.on && Math.abs(x - flat.x) + Math.abs(z - flat.z) < .1 && Math.abs(l - flat.l) + Math.abs(w - flat.w) < .12; flat.t = now; if (same) return; if (flat.on) { flat.on = false; redo(); } flat.x = x; flat.z = z; flat.dx = dx / q; flat.dz = dz / q; flat.l = l; flat.w = w; flat.on = true; redo(); }
   function size() { const q = window.EsmaruPerf131?.enabled() ? 0 : S.quality ?? 1, small = q === 0 || typeof iosGpu131 !== 'undefined' && iosGpu131; W.R = q === 0 ? 4.5 : small ? 5.5 : q >= 2 ? 11 : 9; W.C = small ? .27 : .2; const N = Math.ceil(W.R * 2 / W.C) + 4; if (N === W.N) return; W.N = N; W.V = new Float32Array(N * N * 12); W.key = new Int32Array(N * N * 2).fill(1e9); W.full = true; }
   const mod = (a, n) => ((a % n) + n) % n; let ox = 1e9, oz = 1e9, turn = 0, seen = '', dirty = false, swX = 0, swZ = 0;
   /* step the carpet after the lens: only what is new is worked out, a few hundred places a frame at most, and 24 old ones are looked at again so new paths and floors show */
@@ -48,6 +54,7 @@ HH.sward16 = (() => {
     const N = W.N, C = W.C, a = Math.floor(x / C / 3) * 3 + 1 - (N >> 1), b = Math.floor(z / C / 3) * 3 + 1 - (N >> 1), k = W.key, ver = (typeof worldVer !== 'undefined' ? worldVer : 0) + ':' + (HH.worn16 ? HH.worn16.builds : 0); if (ver !== seen) { seen = ver; turn = 0; }
     let left = W.full ? N * N : 700; W.full = false;
     if (a !== ox || b !== oz || W.more) { ox = a; oz = b; W.more = false; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const cx = a + i, cz = b + j, s = mod(cx, N) + mod(cz, N) * N; if (k[s * 2] === cx && k[s * 2 + 1] === cz) continue; if (left-- <= 0) { W.more = true; W.V[s * 12 + 5] = 0; continue; } k[s * 2] = cx; k[s * 2 + 1] = cz; if (put(cx, cz, s * 12) === -1) { k[s * 2 + 1] = 1e9; W.more = true; } dirty = true; } }
+    if (flat.on && performance.now() - flat.t > 90000) { flat.on = false; redo(); }
     for (let n = 0; n < 24; n++) { const s = turn = (turn + 1) % (N * N); if (k[s * 2] > 1e8) continue; if (k[s * 2 + 1] > 1e8) continue; const o = s * 12, h = W.V[o + 5], y = W.V[o + 1]; put(k[s * 2], k[s * 2 + 1], o); if (h !== W.V[o + 5] || y !== W.V[o + 1]) dirty = true; }
   }
   const ready = () => W.on && !W.err && LW16.ready && LEAF16.ok && G119.on && !IN.on && !bmOn && (S.quality ?? 1) >= 0;
@@ -66,7 +73,7 @@ HH.sward16 = (() => {
     } catch (e) { W.err = String(e && e.stack || e).slice(0, 500); logErr?.(W.err, 'sward'); }
     return r; }; }
   HH.on('extLoad:after', () => { W.full = true; if (W.key) W.key.fill(1e9); ox = 1e9; }, { id: 'sward16/load', owner: 'claudeA', order: 191200 });
-  return { state: W, put, follow };
+  return { state: W, put, follow, press, flat };
 })();
 window.SWARD16 = SWARD16;
 /* ===================== [SWARD 16] END ===================== */

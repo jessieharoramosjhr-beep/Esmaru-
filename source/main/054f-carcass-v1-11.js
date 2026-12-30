@@ -177,8 +177,7 @@ function fleshCol111(F, belly) {
 const PROFT111 = new WeakMap();
 const PROFS111 = {
   base: [[-.5, .1, .14, 1], [-.47, .5, .6, 1], [-.4, .78, .9, 1], [-.28, .9, 1.05, .99], [-.1, .93, 1.08, 1], [.1, .9, 1.0, 1.02], [.28, .85, .94, 1.03], [.4, .84, .9, 1.02], [.47, .55, .62, 1], [.5, .1, .14, 1]],
-  boar72: [[-.5, .12, .12, 1], [-.46, .6, .62, 1], [-.36, .92, .95, 1], [-.15, 1.0, 1.0, 1], [.1, 1.0, .98, 1.01], [.3, 1.04, 1.0, 1.02], [.42, .9, .88, 1.01], [.48, .5, .5, 1], [.5, .1, .1, 1]],
-  aurochs72: [[-.5, .12, .16, 1], [-.45, .6, .78, 1], [-.35, .88, 1.12, .98], [-.15, .95, 1.14, .99], [.1, .9, 1.0, 1.01], [.3, .88, .95, 1.02], [.42, .82, .86, 1.02], [.48, .5, .55, 1], [.5, .1, .14, 1]] };
+  boar72: [[-.5, .12, .12, 1], [-.46, .6, .62, 1], [-.36, .92, .95, 1], [-.15, 1.0, 1.0, 1], [.1, 1.0, .98, 1.01], [.3, 1.04, 1.0, 1.02], [.42, .9, .88, 1.01], [.48, .5, .5, 1], [.5, .1, .1, 1]] };
 function prof111(o) { /* the barrel, as a function of z */
   const L = o.len, g = o.girth, hy = o.belly, R = PROFS111[PROFT111.get(o)] || PROFS111.base;
   return z => { const u = z / L; let i = 0; while (i < R.length - 2 && u > R[i + 1][0]) i++; const a = R[i], b = R[i + 1], k = Math.max(0, Math.min(1, (u - a[0]) / (b[0] - a[0]))), s = k * k * (3 - 2 * k);
@@ -207,8 +206,8 @@ function carcMeshes111(type, o, F) {
   K.coil = part111(V => ell111(V, [0, 0, 0], [1, .45, .45], 12, 6, p => { const k = noise111(p[0] * 14, p[1] * 14, p[2] * 14); return [.82 + k * .1, .66 + k * .1, .62, 3]; }, 3));
   K.liver = part111(V => ell111(V, [0, 0, 0], [1, .3, .7], 12, 6, () => [.3, .06, .07, 3], 3));
   K.lung = part111(V => ell111(V, [0, 0, 0], [1, .55, .7], 12, 6, p => [.9, .62 + noise111(p[0] * 20, p[1] * 20, p[2] * 20) * .1, .66, 3], 3));
-  K.blade = part111(V => loft111(V, [{ t: 0, rx: .004, rz: .011 }, { t: -.08, rx: .002, rz: .009, cz: .002 }, { t: -.11, rx: .0005, rz: .001, cz: .007 }], 'y', 8, () => [.78, .79, .8, 3], 3, 2));
-  K.handle = part111(V => loft111(V, [{ t: .07, rx: .009, rz: .012 }, { t: 0, rx: .008, rz: .011 }], 'y', 8, () => [.36, .22, .12, 1], 1, 1));
+  K.blade = part111(V => loft111(V, [{ t: 0, rx: .004, rz: .011 }, { t: -.08, rx: .002, rz: .009, cz: .002 }, { t: -.11, rx: .0005, rz: .001, cz: .007 }], 'y', 8, () => [.40, .41, .42, 3], 3, 2));   /* the knife's iron, not white */
+  K.handle = part111(V => loft111(V, [{ t: .07, rx: .009, rz: .012 }, { t: 0, rx: .008, rz: .011 }], 'y', 8, () => [.17, .105, .06, 1], 1, 1));
   return FUR111.M[key] = K;
 }
 /* a furred segment for the legs and head, in the animal's coat (built per colour) */
@@ -218,7 +217,7 @@ function coatBlob111(c) { const key = 'coatb111_' + c.map(v => v.toFixed(2)).joi
   return FUR111.M[key] = part111(V => ell111(V, [0, 0, 0], [1, 1, 1], 16, 9, p => mul111(c, .9 + .2 * noise111(p[0] * 9, p[1] * 9, p[2] * 9)), 0)); }
 
 /* ---------- the hide: two halves, rebuilt each frame as they peel away and drape ---------- */
-const HIDEBUF111 = new Float32Array((17 * 23 * 2 + 60) * 6 * 12);
+const HIDEBUF111 = new Float32Array((35 * 31 * 2 + 130) * 6 * 12);
 /* the free flap's fall from where it leaves the body to the ground: a soft S (it rolls over, slopes, and settles flat),
    sampled by arc length; h is the drop, the curve reaches out about as far as it falls */
 const DRAPE111 = new Map();
@@ -230,8 +229,8 @@ function drape111(h) { const key = Math.round(h * 200); if (DRAPE111.has(key)) r
   const r = { len, w, at }; if (DRAPE111.size > 400) DRAPE111.clear(); DRAPE111.set(key, r); return r; }
 /* 30 Dec 2026 (work sheet 46): the spread hide was a white plate with straight edges. A real one is as wide as what it covered: tabs where the legs were, a ragged line where the knife went, the hair showing past the rim;
    its flesh side is a dull greyish pink, tan where fat stayed on it, dark red where shreds of the skin's own muscle did, and wettest near the body */
-function hideHalf111(o, sd, D, zc, mode, coat, dk, F, inside) {
-  const pf = prof111(o), L = o.len, g = o.girth, hy = o.belly, NZ = 16, NA = 22, yG = hy + g * .98 - .012, P = [], th = .006 + g * .02; /* the ground, lifted a hair so the spread hide never fights the grass */
+function hideHalf111(o, sd, D, zc, mode, coat, dk, F, inside, lay) {   /* lay(x, z): how far the ground there is from the flat (055zzzzzzzx) */
+  const pf = prof111(o), L = o.len, g = o.girth, hy = o.belly, NZ = o.fine16 ? 34 : 16, NA = o.fine16 ? 30 : 22, thin = o.fine16 ? .36 : 1, yG = hy + g * .98 - .012, P = [], th = (.006 + g * .02) * thin; /* the ground, lifted a hair so the spread hide never fights the grass */
   const zOff = mode === 'hang' ? 1 : 0;
   for (let i = 0; i <= NZ; i++) { const z = -L * .5 + L * i / NZ, q = pf(z), rx = q.rx * 1.035, ry = q.ry * 1.035, row = [];
     const ph = Math.PI * (1 - D), Hx = sd * Math.sin(ph) * rx, Hy = q.cy + Math.cos(ph) * ry, ar = Math.max((rx + ry) * .5, g * .8); /* a hide is wider than the neck and rump it covered: the free flap keeps its width to the ends */
@@ -239,11 +238,12 @@ function hideHalf111(o, sd, D, zc, mode, coat, dk, F, inside) {
       if (phi <= ph + 1e-4) { row.push([sd * Math.sin(phi) * rx, q.cy + Math.cos(phi) * ry, z]); continue; }
       /* a detached flap: out from the hinge, then hanging under gravity (to the ground, or down past the head when hung) */
       const tab = Math.exp(-Math.pow((z / L + .27) * 13, 2)) + Math.exp(-Math.pow((z / L - .31) * 13, 2)), out = (phi - ph) / Math.max(.2, Math.PI - ph), end = Math.pow(Math.abs(z) * 2 / L, 6);
-      let s = (phi - ph) * ar * (1 + (.46 * tab - .10 + .20 * (noise111(z * 23, sd * 4 + 7, 2.5) - .5)) * out * out); const zw = z + L * out * (.05 * (noise111(phi * 5 + 3, sd * 9, 4.5) - .5) - Math.sign(z) * .05 * out) * end, xo = sd * Math.max(Math.abs(Hx) + .02, rx * 1.12), l1 = Math.abs(xo - Hx);
-      if (s <= l1) { row.push([Hx + sd * s, Hy, zw]); continue; } s -= l1;
+      let s = (phi - ph) * ar * (1 + (.46 * tab - .10 + (o.fine16 ? .15 * (noise111(z * 17, sd * 4 + 7, 2.5) - .5) + .05 * (noise111(z * 61, sd * 4 + 7, 5.5) - .5) : .20 * (noise111(z * 23, sd * 4 + 7, 2.5) - .5))) * out * out); const zw = z + L * out * (.05 * (noise111(phi * 5 + 3, sd * 9, 4.5) - .5) - Math.sign(z) * .05 * out) * end, xo = sd * Math.max(Math.abs(Hx) + .02, rx * 1.12), l1 = Math.abs(xo - Hx);
+      const over = (x, y) => lay ? Math.min(y, yG + lay(x, zw)) : y;   /* never under the ground there; he lies upside down, so less is higher */
+      if (s <= l1) { row.push([Hx + sd * s, over(Hx + sd * s, Hy), zw]); continue; } s -= l1;
       if (zOff) { row.push([xo + sd * s * .15, Hy, z - s]); continue; }
-      const C2 = drape111(Math.max(0, yG - Hy)); if (s <= C2.len) { const [dx, dy] = C2.at(s); row.push([xo + sd * dx, Hy + dy, zw]); continue; } s -= C2.len;
-      row.push([xo + sd * (C2.w + s), yG, zw]); }
+      const C2 = drape111(Math.max(0, yG - Hy)); if (s <= C2.len) { const [dx, dy] = C2.at(s), x2 = xo + sd * dx; row.push([x2, over(x2, Hy + dy + (lay ? lay(x2, zw) * s / C2.len : 0)), zw]); continue; } s -= C2.len;
+      const x3 = xo + sd * (C2.w + s); row.push([x3, yG + (lay ? lay(x3, zw) : 0), zw]); }
     P.push(row); }
   let n = 0; const B = HIDEBUF111, put = (p, nn, c, kind, u, v) => { B[n++] = p[0]; B[n++] = p[1]; B[n++] = p[2]; B[n++] = nn[0]; B[n++] = nn[1]; B[n++] = nn[2]; B[n++] = c[0]; B[n++] = c[1]; B[n++] = c[2]; B[n++] = u; B[n++] = v; B[n++] = kind; };
   const N = (i, j) => { const a = P[Math.min(NZ, i + 1)][j], b = P[Math.max(0, i - 1)][j], c2 = P[i][Math.min(NA, j + 1)], d = P[i][Math.max(0, j - 1)]; const t1 = [a[0] - b[0], a[1] - b[1], a[2] - b[2]], t2 = [c2[0] - d[0], c2[1] - d[1], c2[2] - d[2]]; return nrm111([t1[1] * t2[2] - t1[2] * t2[1], t1[2] * t2[0] - t1[0] * t2[2], t1[0] * t2[1] - t1[1] * t2[0]]).map(v => v * fl); };
@@ -253,14 +253,16 @@ function hideHalf111(o, sd, D, zc, mode, coat, dk, F, inside) {
   const inC = (p, j) => { const x = p[0] + p[1] * .7, z = p[2], big = noise111(x * 11 + 3, sd * 5, z * 11), mid = noise111(x * 29, 8.5, z * 23), fine = noise111(x * 70, 3.5, z * 60), wet = 1 - sst111(0, .45, j / NA - (1 - D));
     let c = mix111(mul111(F.inner, .60), [.54, .41, .41], .35 + .5 * big); c = mix111(c, [.60, .49, .34], sst111(.52, .8, 1 - big) * sst111(.35, .7, mid) * .75); c = mix111(c, [.40, .13, .12], sst111(.60, .80, mid) * sst111(.3, .7, fine) * .7 + wet * .22);
     return mul111(c, .86 + .26 * fine); };
+  /* each point is shared by six corners: its lie and its two colours are worked out once */
+  const once = f => { const m = []; return (a, b) => m[a * 64 + b] || (m[a * 64 + b] = f(a, b)); }, Np = once(N), Ip = once((a, b) => inC(P[a][b], b)), Op = once((a, b) => outC(P[a][b], b));
   for (let i = 0; i < NZ; i++) { const zi = -L * .5 + L * i / NZ, zi1 = -L * .5 + L * (i + 1) / NZ; if (zc != null && zi1 > zc + 1e-4) continue;
     for (let j = 0; j < NA; j++) { if (o.flap16 && (j + 1) / NA <= 1 - D) continue; /* GOAT16 (055zzzzzzzx) draws the hide that is still on the body itself */
       const q0 = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j], [i + 1, j + 1], [i, j + 1]], q = sd < 0 ? [q0[0], q0[2], q0[1], q0[3], q0[5], q0[4]] : q0; /* a mirrored half winds the other way: swap so each face shows on its own side */
-      for (const [a, b] of q) { const p = P[a][b], nn = N(a, b); if (inside) put(p, nn, inC(p), 3, a * .05, b * .05); else put(p, nn, outC(p, b), 0, a * L / NZ, b * .03); }
-      for (const [a, b] of [q[0], q[2], q[1], q[3], q[5], q[4]]) { const p = P[a][b], nn = N(a, b); const pi = [p[0] - nn[0] * th, p[1] - nn[1] * th, p[2] - nn[2] * th]; if (inside) put(pi, nn.map(v => -v), outC(p, b), 0, a * .05, b * .03); else put(pi, nn.map(v => -v), inC(p, b), 3, a * .05, b * .05); } } }
+      for (const [a, b] of q) { const p = P[a][b], nn = Np(a, b); if (inside) put(p, nn, inC(p), 3.25, a * .05, b * .05); else put(p, nn, Op(a, b), 0, a * L / NZ, b * .03); }
+      for (const [a, b] of [q[0], q[2], q[1], q[3], q[5], q[4]]) { const p = P[a][b], nn = Np(a, b); const pi = [p[0] - nn[0] * th, p[1] - nn[1] * th, p[2] - nn[2] * th]; if (inside) put(pi, nn.map(v => -v), Op(a, b), 0, a * .05, b * .03); else put(pi, nn.map(v => -v), Ip(a, b), 3.25, a * .05, b * .05); } } }
   /* the hair shows past the rim: a narrow fringe round the free edge, lying flat, its outer line uneven */
   if (!inside && D > .25) { const free = j => Math.PI * j / NA > Math.PI * (1 - D) + .12, cut = i => zc != null && -L * .5 + L * i / NZ > zc + 1e-4;
-    const strip = (a, b, ox, oz) => { const A = P[a[0]][a[1]], B2 = P[b[0]][b[1]], w = q => .012 + .022 * noise111(q[0] * 61, q[1] * 31, q[2] * 61), wa = w(A), wb = w(B2), up = th + .003, A2 = [A[0] + ox * wa, A[1] + .004, A[2] + oz * wa], B3 = [B2[0] + ox * wb, B2[1] + .004, B2[2] + oz * wb], A0 = [A[0] - ox * .006, A[1] - up, A[2] - oz * .006], B0 = [B2[0] - ox * .006, B2[1] - up, B2[2] - oz * .006];
+    const strip = (a, b, ox, oz) => { const A = P[a[0]][a[1]], B2 = P[b[0]][b[1]], w = q => (.012 + .022 * noise111(q[0] * 61, q[1] * 31, q[2] * 61)) * (o.fine16 ? .55 : 1), wa = w(A), wb = w(B2), up = th + .003, A2 = [A[0] + ox * wa, A[1] + .004, A[2] + oz * wa], B3 = [B2[0] + ox * wb, B2[1] + .004, B2[2] + oz * wb], A0 = [A[0] - ox * .006, A[1] - up, A[2] - oz * .006], B0 = [B2[0] - ox * .006, B2[1] - up, B2[2] - oz * .006];
       const f = (B0[2] - A0[2]) * (A2[0] - A0[0]) - (B0[0] - A0[0]) * (A2[2] - A0[2]) , T = [A0, B0, B3, A0, B3, A2], Q = f < 0 ? T : [A0, B3, B0, A0, A2, B3]; for (const q of Q) put(q, [ox * .35, -.93, oz * .35], outC(q, NA), 0, (q[0] + q[2]) * .9, (q[2] - q[0]) * .9); };
     for (let i = 0; i < NZ; i++) if (!cut(i + 1)) strip([i, NA], [i + 1, NA], sd, 0);
     for (let j = 0; j < NA; j++) if (free(j)) { strip([0, j], [0, j + 1], 0, -1); if (zc == null) strip([NZ, j], [NZ, j + 1], 0, 1); } }
@@ -271,8 +273,6 @@ function hideHalf111(o, sd, D, zc, mode, coat, dk, F, inside) {
 function coatHead111(c) { const key = 'coath111_' + (c ? c.map(v => v.toFixed(2)).join('_') : 'bare'); if (FUR111.M[key]) return FUR111.M[key];
   const col = c ? p => mul111(c, .88 + .24 * noise111(p[0] * 30, p[1] * 30, p[2] * 30)) : p => mix111([.62, .2, .2], [.86, .78, .78], .3 + .4 * noise111(p[0] * 20, p[1] * 20, p[2] * 20));
   return FUR111.M[key] = part111(V => loft111(V, [{ t: 0, rx: .7, rz: .72 }, { t: -.14, rx: .96, rz: 1 }, { t: -.42, rx: .88, rz: .9 }, { t: -.74, rx: .6, rz: .66 }, { t: -.94, rx: .48, rz: .54 }, { t: -1, rx: .26, rz: .3 }], 'y', 14, col, c ? 0 : 3, 1)); }
-function hornUnit111() { const key = 'hornu111'; if (FUR111.M[key]) return FUR111.M[key];
-  return FUR111.M[key] = part111(V => loft111(V, [{ t: 0, rx: 1, rz: 1 }, { t: -.5, rx: .7, rz: .7 }, { t: -1, rx: .18, rz: .18 }], 'y', 9, p => mix111([.4, .34, .26], [.62, .56, .46], .5 + .5 * Math.sin(p[1] * 260)), 1, 1)); }
 function headParts111(W, type, hp, hd, o, coat, dk, K, side, hung) {
   const R = o.headR, Lh = o.head * .95, up0 = hung ? [0, 1, 0] : [0, 1, 0];
   let sx = [hd[1] * up0[2] - hd[2] * up0[1], hd[2] * up0[0] - hd[0] * up0[2], hd[0] * up0[1] - hd[1] * up0[0]]; sx = nrm111(sx);
@@ -282,10 +282,6 @@ function headParts111(W, type, hp, hd, o, coat, dk, K, side, hung) {
   for (const s2 of [-1, 1]) {
     if (coat) { /* ears, lying back along the neck */ const ep = at(Lh * .12, s2 * R * .78, R * .45), ed = nrm111([-hd[0] * .7 + sx[0] * s2 * .6 + up[0] * .2, -hd[1] * .7 + sx[1] * s2 * .6 + up[1] * .2, -hd[2] * .7 + sx[2] * s2 * .6 + up[2] * .2]);
       fd111(seg111(W, ep, ed, R * .28, (o.ear || R * .7) * .9), coatUnit111(dk || coat)); }
-    if (type === 'aurochs72') { /* horns: from the poll, out and forward */
-      const hl = Lh * .75, hr = R * .24; let p = at(Lh * .18, s2 * R * .42, R * .82);
-      for (let k = 0; k < 3; k++) { const d = nrm111([sx[0] * s2 * (1 - k * .3) + hd[0] * k * .5 + up[0] * .3, sx[1] * s2 * (1 - k * .3) + hd[1] * k * .5 + up[1] * .3, sx[2] * s2 * (1 - k * .3) + hd[2] * k * .5 + up[2] * .3]);
-        const l = hl / 3; fd111(seg111(W, p, d, hr * (1 - k * .28), l * 1.05), hornUnit111()); p = [p[0] + d[0] * l, p[1] + d[1] * l, p[2] + d[2] * l]; } }
     if (coat) fd111(seg111(W, at(Lh * .38, s2 * R * .74, R * .3), nrm111([hd[0] + sx[0] * s2 * .2, hd[1] + sx[1] * s2 * .2, hd[2] + sx[2] * s2 * .2]), .004 + R * .02, R * .3), K.line); /* the closed eye */
   }
   if (coat) for (const s2 of [-1, 1]) fd111(seg111(W, at(Lh * .985, s2 * R * .14, R * .1), hd, R * .07, .01), K.line); /* nostrils */
@@ -299,16 +295,13 @@ function livingHead111(W, e, M, coat, dk, hung, side, neckToo) {
   const c = coat;
   const N = mM(W, mT(0, o.belly * 1.05, -o.len * .42), mRx(hung ? -Math.PI / 2 : -1.15));
   if (neckToo) hm(N, null, B.neck, c, .3);
-  if (X === 'aurochs' && neckToo) hm(mM(N, mT(0, o.neck * .2, .12)), null, B.dewlap, c, .2);
   const Hd = hung ? mM(N, mT(0, o.neck, 0), mRx(Math.PI / 2)) : mM(N, mT(0, o.neck, 0), mRx(Math.PI / 2 + .25), mRz(side * 1.3));
   hm(Hd, null, B.head, c, .3);
-  if (X === 'aurochs') { hm(mM(Hd, mT(0, -o.headR * .12, -o.head * .88)), null, B.muzzle, [.38, .35, .32], .25); hm(mM(Hd, mT(0, o.headR * .85, -o.head * .02)), null, B.curl, [.16, .11, .08], .1); }
   if (X === 'wolf' && B.muzzle) hm(mM(Hd, mT(0, -o.headR * .35, -o.head * .7)), null, B.muzzle, mix111(c, [.72, .68, .6], .6), .2);
   for (const sd of [-1, 1]) {
     hm(mM(Hd, mT(sd * o.headR * .5, o.headR * .35, -o.head * .35), mS(1.15, .3, 1.1)), null, B.eye, mul111(c, .55), .2); /* the lid, shut */
     if (B.ear) hm(mM(Hd, mT(sd * o.headR * .55, o.headR * .62, o.head * .1), mRz(-sd * .9), mRx(.75)), null, B.ear, c, .2); /* fallen back */
-    if (X === 'aurochs' && B.hornR) hm(mM(Hd, mT(sd * o.headR * .62, o.headR * .78, -o.head * .05), mRz(-sd * 1.5708)), null, sd > 0 ? B.hornR : B.hornL, [.8, .74, .6], .35);
-    else if (X === 'deer' && B.beam && (e.q72 || 1) > 1) { const big = (e.q72 || 1) === 3, Bm = mM(Hd, mT(sd * o.headR * .45, o.headR * .9, o.head * .05), mRz(-sd * .42), mRx(.35)), sc = big ? 1 : .45; hm(mM(Bm, mS(sc, sc, sc)), null, B.beam, [.78, .72, .6], .3); if (big) for (const [k, a] of [[.12, -.9], [.26, -.75], [.4, -.6]]) hm(mM(Bm, mT(0, k, 0), mRx(a)), null, B.tine, [.78, .72, .6], .3); }
+    if (X === 'deer' && B.beam && (e.q72 || 1) > 1) { const big = (e.q72 || 1) === 3, Bm = mM(Hd, mT(sd * o.headR * .45, o.headR * .9, o.head * .05), mRz(-sd * .42), mRx(.35)), sc = big ? 1 : .45; hm(mM(Bm, mS(sc, sc, sc)), null, B.beam, [.78, .72, .6], .3); if (big) for (const [k, a] of [[.12, -.9], [.26, -.75], [.4, -.6]]) hm(mM(Bm, mT(0, k, 0), mRx(a)), null, B.tine, [.78, .72, .6], .3); }
     else if (e.type === 'boar72' && B.horn) hm(mM(Hd, mT(sd * o.snoutR * .9, -o.headR * .15, -o.head * .78), mRz(-sd * .35), mRx(-.25)), null, B.horn, [.9, .86, .76], .3); /* the tusks, at the snout */
   }
   /* the tongue, just showing (a dead animal's mouth falls open a little) */
@@ -343,7 +336,7 @@ function drawBigCarc111(e, M, coat, dk, t) {
     /* the belly line: drawn by the knife, then gaping as the sides come away */
     const pf = prof111(o), blen = open; if (blen > 0 && (C.gut || 0) < 1) { const n = 10; for (let i = 0; i < n; i++) { const u0 = i / n, u1 = (i + 1) / n; if (u0 > blen) break; const z0 = -L * .46 + L * .9 * u0, z1 = -L * .46 + L * .9 * Math.min(u1, blen), q0 = pf(z0), q1 = pf(z1); const p0 = [0, q0.cy - q0.ry * 1.03, z0], p1 = [0, q1.cy - q1.ry * 1.03, z1], d = nrm111([p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]]), ln = Math.hypot(p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]); fd111(seg111(W, p0, d, .0035 + gap * .3 + g * .01, ln), K.line); } }
     /* legs: up in the air and splayed on its back; bare where skinned; stumps where the shanks came off; a skin strip left on a pig's foot */
-    const legsBare = Math.min(1, (C.legs || 0) * .4 + Math.max(Dl, Dr)), shOff = (plan === 'openhang' && (C.shanks || 0) >= 1) || (e.type === 'aurochs72' && (C.ring || 0) >= 1);
+    const legsBare = Math.min(1, (C.legs || 0) * .4 + Math.max(Dl, Dr)), shOff = (plan === 'openhang' && (C.shanks || 0) >= 1);
     for (let li = 0; li < 4; li++) { const fr = li < 2, sd = li % 2 ? 1 : -1, hip = [sd * g * .62, hy - g * .45, (fr ? -1 : 1) * L * .32];
       const bareHere = plan === 'cased' ? (fr ? (C.fore || 0) > .5 : zc != null && zc < hip[2]) : legsBare > .45;
       const twitch = RAG111.amp(e) * Math.sin(t * 11 + li * 1.7) * .25;
@@ -371,7 +364,7 @@ function drawBigCarc111(e, M, coat, dk, t) {
     /* the open belly and the guts beside it */
     const gut = C.gut || 0; if (gut > 0) { const q = pf(0); fd111(mM(W, mT(0, q.cy - q.ry * .86, L * .02), mS(g * .3 * Math.min(1, gut * 2), g * .14, L * .36 * Math.min(1, gut * 3))), K.cavity);
       const G = hung ? groundW(S.hang.x, surfaceY(S.hang.x, S.hang.z), S.hang.z) : groundW(e.x, e.y, e.z), gk = Math.min(1, gut * 1.6), off = hung ? 0 : g * 1.9 * side;
-      const big = e.type === 'aurochs72' || e.type === 'deer'; /* ruminants: the great paunch */
+      const big = e.type === 'deer'; /* ruminants: the great paunch */
       if (big) fd111(mM(G, mT(off, g * .5 * gk, .05), mS(g * .75 * gk, g * .75 * gk, g * .75 * gk)), K.rumen);
       for (let i = 0; i < 6; i++) fd111(mM(G, mT(off + Math.cos(i * 2.1) * g * .5, g * .12, -.1 + Math.sin(i * 2.1) * g * .5), mRy(i * 1.3), mS(g * .3 * gk, g * .3 * gk, g * .3 * gk)), K.coil);
       if (gut > .5) { fd111(mM(G, mT(off + g * .7, g * .08, -g * .6), mS(g * .42, g * .42, g * .42)), K.liver); fd111(mM(G, mT(off - g * .5, g * .1, -g * .8), mS(g * .35, g * .35, g * .35)), K.lung); } }
@@ -384,7 +377,7 @@ function drawBigCarc111(e, M, coat, dk, t) {
       else if (step.ch === 'legs' || step.ch === 'ring' || step.ch === 'shanks') { const li = Math.min(3, Math.floor(p * 4)), fr = li < 2, sd = li % 2 ? 1 : -1, f = (p * 4) % 1; const hip = [sd * g * .62, hy - g * .45, (fr ? -1 : 1) * L * .32], d1 = nrm111([sd * .38, -1, fr ? -.3 : .35]), u = step.ch === 'legs' ? 1 - f : 1; tip = [hip[0] + d1[0] * o.leg * .55 * u, hip[1] + d1[1] * o.leg * .55 * u, hip[2] + d1[2] * o.leg * .55 * u]; dir = d1; }
       else if (step.ch === 'sideL' || step.ch === 'sideR' || step.ch === 'sides') { const sd = step.ch === 'sideR' ? 1 : -1, D = sd < 0 ? Dl : Dr, ph = Math.PI * (1 - D), z = Math.sin(t * 3.1) * L * .35, q = pf(z); tip = [sd * Math.sin(ph) * q.rx, q.cy + Math.cos(ph) * q.ry, z]; }
       else { const z = zc != null ? zc : 0, q = pf(Math.max(-L * .5, Math.min(L * .5, z))); tip = [0, q.cy - q.ry, z]; }
-      if (tip) { const saw = Math.sin(t * 10) * .012; const T = [tip[0] + dir[0] * saw, tip[1] + dir[1] * saw - .02, tip[2] + dir[2] * saw]; const KW = mM(W, mT(T[0], T[1], T[2]), mRx(.9), mRz(.4)); fd111(KW, K.blade); fd111(mM(KW, mT(0, .075, 0)), K.handle);
+      if (tip) { const saw = Math.sin(t * 10) * .012; const T = [tip[0] + dir[0] * saw, tip[1] + dir[1] * saw - .02, tip[2] + dir[2] * saw]; const KW = mM(W, mT(T[0], T[1], T[2]), mRx(.9), mRz(.4)); fd111(KW, K.blade); fd111(mM(KW, mT(0, -.003, 0)), K.handle);
         const wp = [W[0] * T[0] + W[4] * T[1] + W[8] * T[2] + W[12], W[1] * T[0] + W[5] * T[1] + W[9] * T[2] + W[13], W[2] * T[0] + W[6] * T[1] + W[10] * T[2] + W[14]]; CARC111.tip = wp; } }
   } finally { restoreProgE(); }
   return true;

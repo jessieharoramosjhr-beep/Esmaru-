@@ -121,6 +121,8 @@ Every plant asked its age when the hour turned; five of the Pale bled in the sam
 - **Look only where there can be something.** The worth of the land looked for a road on 81 squares round each of its places, on an island with hardly a road. First mark where roads are, once, then look there.
 - **One writer for one thing on the page.** Five modules wrote the card of the next goal one over the other, in every picture. If you must change what another module writes, change its text before it writes, or let both write into
   a value that goes on the page once (`055zzzzzzzd`).
+- **What moves slowly isn't laid out anew in every picture** (30 Dec 2026). While the bull was skinned its hide, two thousand points, was worked out thirty times a second for a hand that moves a centimetre: 5.6 ms a picture.
+  Round the measure it depends on to a step nobody can see (here 1 in 120) and make it anew only when that number changes (`kept` in `055zzzzzzzx`).
 - **Look whether it is in view first.** 38 houses were drawn and up to 35 of them stood behind the player.
 - **Metres don't say how large somebody is in the picture.** Hair, hands, lashes and hanging cloth chose their finest form by distance, with distances found on a computer's screen. A phone has half as many points up and down, so it was given
   far more than it can show. Ask how many metres one point of the picture covers (`HH.bySize16.point`, `055zzzzzzz8`; `?bysize=0`): it knows the lens and the sharpness too. **And measure each part alone:** hair, hands and lashes spared nearly all of it and
@@ -202,6 +204,9 @@ picture, what it was doing, and every body made. Read its header first.
 - **An iPhone's browser is WebKit, not Chrome.** Our iPhone profile is Chrome with an iPhone's name: another memory, another collector, another compiler. WebKit can be had here: `apt-get install webkit2gtk-driver xvfb`, then `WebKitWebDriver` drives `MiniBrowser`
   and `JSC_logGC=1` prints every collection. In it a walk through the island takes 1.8 GB at first and 2.3 GB after half a minute (without a graphics chip, so a good part is the painting; the live numbers and lists are 320 to 460 MB, 820 at the most while loading).
 - **Say what was not measured.** Nothing here has been measured on a real iPhone or Chromebook. Settings, "How smoothly it ran here" tells it on the device.
+
+- **A test that ends well has shown nothing if its pictures show something else** (30 Dec 2026). `carcass-closeup.cjs` said all was well, and all its pictures were of the character maker standing open over the world; `skinning-closeup.cjs` looked over the
+  rabbit into the grass. Let a test turn the eye onto its thing itself, and let it fail when a picture is black (`shot` in `bull-world.cjs`).
 
 ## When you find a new one
 Add it to the section it belongs to, in this form: what was wrong (with the number), how it showed, how to prevent it. Then:

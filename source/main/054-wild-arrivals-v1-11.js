@@ -213,6 +213,7 @@ function furProg111() {
 void main(){vec4 wp=uModel*vec4(aPos,1.);vW=wp.xyz;gl_Position=uVP*wp;vN=normalize((uModel*vec4(aNor,0.)).xyz);vV=uCam-wp.xyz;vD=length(vV);vC=aCol;vF=aF;}`,
 `precision mediump float;uniform vec4 uColor;uniform vec3 uSkyCol,uSunD,uSunC;uniform float uSkyLevel,uAmb,uSunF,uBL,uShade,uSunUp,uInk,uNight;uniform vec4 uRim,uFlesh,uFlesh2,uPeel;varying vec3 vN,vV,vC,vF,vW;varying float vD;${FOGF}
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float vn2(vec2 p){vec2 i=floor(p),f=fract(p);f*=f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+1.),f.x),f.y);}
 void main(){vec3 n=normalize(vN);vec3 V=normalize(vV);float facing=dot(n,V);if(facing<0.){n=-n;facing=-facing;}
 vec3 L=length(uSunD)>.1?normalize(uSunD):normalize(vec3(.4,.8,-.45));float key=uShade*uSunUp;float ndl=dot(n,L);float kind=vF.z;
 float fd=dot(vW,uPeel.xyz)+uPeel.w;float fm=uFlesh.a*smoothstep(-.002,.002,fd);float lip=uFlesh.a*(1.-smoothstep(0.,.024,-fd))*step(fd,0.);if(fm>.5)kind=3.;
@@ -225,9 +226,9 @@ if(uFlesh.a>0.){float mv=.86+.26*sin(vW.x*95.+sin(vW.z*61.+vW.y*40.)*2.4)*sin(vW
 vec3 fl=mix(uFlesh.rgb*mv,uFlesh2.rgb,fas*uFlesh2.a);fl=mix(fl,vec3(.42,.04,.05),spot*.8);alb=mix(alb,fl,fm);alb=mix(alb,alb*.55+vec3(.06,.05,.05),lip*.85);}
 float d=clamp((ndl+.35)/1.35,0.,1.);float s=.46+.54*d*key+.26*(1.-key)*(n.y*.5+.5);
 vec3 hemi=mix(vec3(.72,.66,.58),vec3(1.04,1.04,1.07),n.y*.5+.5);
-vec3 lit=max(uSkyCol*uSkyLevel*uSunF,vec3(.8,.88,1.)*uAmb)+vec3(1.,.74,.44)*uBL;
-vec3 H=normalize(L+V);float nh=max(dot(n,H),0.);
-float spec=(kind>2.5?pow(nh,110.)*2.2+pow(nh,12.)*.12:kind>.5&&kind<1.5?pow(nh,28.)*.22:pow(nh,9.)*.08*fur)*max(key,.25);
+vec3 lit=max(uSkyCol*uSkyLevel*uSunF,vec3(.8,.88,1.)*uAmb)+vec3(1.,.74,.44)*uBL;if(kind>2.5&&kind<3.5)lit=mix(lit,vec3(dot(lit,vec3(.30,.59,.11)))*vec3(1.14,.98,.89),.82);/* raw flesh keeps its red in the shade: red light travels about in it, blue is swallowed */
+vec3 H=normalize(L+V);float skin=step(3.1,kind)*step(kind,3.4),dew=0.,dw2=0.;if(skin>.5){dew=vn2(vF.xy*34.);dw2=vn2(vF.yx*61.+7.);}/* the flesh side of a hide: damp in places, never one long streak */float nh=max(dot(normalize(n+skin*vec3(dew-.5,0.,dw2-.5)*.34),H),0.);
+float spec=(skin>.5?pow(nh,30.)*(.03+.36*dew*dw2):kind>2.5?pow(nh,110.)*2.2+pow(nh,12.)*.12:kind>.5&&kind<1.5?pow(nh,28.)*.22:pow(nh,9.)*.08*fur)*max(key,.25);
 float thru=(kind>1.5&&kind<2.5)?pow(max(0.,dot(-V,L)),2.)*.9*key+max(0.,-ndl)*.35*key:0.;
 float edge=pow(1.-facing,2.2);float rimL=edge*(.12+.55*uRim.w)*fur*max(0.,dot(n,normalize(uRim.xyz+vec3(0.,.0001,0.))))+edge*.1*fur*key*max(0.,ndl);
 vec3 c=alb*lit*s*hemi*mix(vec3(1.),uSunC,d*key*.6)+lit*spec+alb*lit*thru*vec3(1.,.5,.42)+lit*rimL*mix(vC,vec3(1.),.35);

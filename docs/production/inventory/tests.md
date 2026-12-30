@@ -30,6 +30,8 @@
 | [tests/body-hair.cjs](../../../tests/body-hair.cjs) | 11236 |
 | [tests/bowl-and-knot.cjs](../../../tests/bowl-and-knot.cjs) | 11127 |
 | [tests/breath-and-hills.cjs](../../../tests/breath-and-hills.cjs) | 10835 |
+| [tests/bull-look.cjs](../../../tests/bull-look.cjs) | 12578 |
+| [tests/bull-world.cjs](../../../tests/bull-world.cjs) | 14344 |
 | [tests/bury.cjs](../../../tests/bury.cjs) | 25797 |
 | [tests/by-size-policy.cjs](../../../tests/by-size-policy.cjs) | 2269 |
 | [tests/by-size-walk.cjs](../../../tests/by-size-walk.cjs) | 8035 |
@@ -37,7 +39,7 @@
 | [tests/canoe-bail.cjs](../../../tests/canoe-bail.cjs) | 9100 |
 | [tests/cap.cjs](../../../tests/cap.cjs) | 2357 |
 | [tests/capture-pets-review.cjs](../../../tests/capture-pets-review.cjs) | 5671 |
-| [tests/carcass-closeup.cjs](../../../tests/carcass-closeup.cjs) | 4432 |
+| [tests/carcass-closeup.cjs](../../../tests/carcass-closeup.cjs) | 5745 |
 | [tests/cave-wash.cjs](../../../tests/cave-wash.cjs) | 776 |
 | [tests/caves-carve.cjs](../../../tests/caves-carve.cjs) | 12126 |
 | [tests/caves-look.cjs](../../../tests/caves-look.cjs) | 8393 |
@@ -147,7 +149,7 @@
 | [tests/lisuna-vigil.cjs](../../../tests/lisuna-vigil.cjs) | 4275 |
 | [tests/lisuna-warning.cjs](../../../tests/lisuna-warning.cjs) | 1371 |
 | [tests/living-web.cjs](../../../tests/living-web.cjs) | 10583 |
-| [tests/loading-pictures.cjs](../../../tests/loading-pictures.cjs) | 4835 |
+| [tests/loading-pictures.cjs](../../../tests/loading-pictures.cjs) | 5116 |
 | [tests/low-run.cjs](../../../tests/low-run.cjs) | 6609 |
 | [tests/made-once.cjs](../../../tests/made-once.cjs) | 6264 |
 | [tests/mateo-body.cjs](../../../tests/mateo-body.cjs) | 24276 |
@@ -221,7 +223,7 @@
 | [tests/sisters-story.cjs](../../../tests/sisters-story.cjs) | 23303 |
 | [tests/sisters-wood-play.cjs](../../../tests/sisters-wood-play.cjs) | 9845 |
 | [tests/sisters-wood.cjs](../../../tests/sisters-wood.cjs) | 4294 |
-| [tests/skinning-closeup.cjs](../../../tests/skinning-closeup.cjs) | 5721 |
+| [tests/skinning-closeup.cjs](../../../tests/skinning-closeup.cjs) | 5767 |
 | [tests/skirt-over-legs.cjs](../../../tests/skirt-over-legs.cjs) | 9270 |
 | [tests/sleep-check.cjs](../../../tests/sleep-check.cjs) | 5289 |
 | [tests/sleep-pad.cjs](../../../tests/sleep-pad.cjs) | 8459 |

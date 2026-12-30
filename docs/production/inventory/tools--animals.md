@@ -5,11 +5,11 @@
 | Path | Bytes |
 |---|---:|
 | [tools/animals/bull/README.md](../../../tools/animals/bull/README.md) | 1254 |
-| [tools/animals/bull/coat.py](../../../tools/animals/bull/coat.py) | 5912 |
+| [tools/animals/bull/coat.py](../../../tools/animals/bull/coat.py) | 5914 |
 | [tools/animals/bull/export.py](../../../tools/animals/bull/export.py) | 359 |
-| [tools/animals/bull/fur.py](../../../tools/animals/bull/fur.py) | 5248 |
+| [tools/animals/bull/fur.py](../../../tools/animals/bull/fur.py) | 5300 |
 | [tools/animals/bull/parts.py](../../../tools/animals/bull/parts.py) | 3710 |
-| [tools/animals/bull/shape.py](../../../tools/animals/bull/shape.py) | 8133 |
+| [tools/animals/bull/shape.py](../../../tools/animals/bull/shape.py) | 8234 |
 | [tools/animals/bull/skeleton.py](../../../tools/animals/bull/skeleton.py) | 2881 |
 | [tools/animals/goat/README.md](../../../tools/animals/goat/README.md) | 3025 |
 | [tools/animals/goat/coat.py](../../../tools/animals/goat/coat.py) | 8319 |
