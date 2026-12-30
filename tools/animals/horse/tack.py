@@ -96,4 +96,28 @@ def make(A):
         for sg in (1,-1): b.append(pipe(np.array([[sg*(.02+.30*t),1.36-.86*t,z+k*.07*t] for t in np.linspace(0,1,6)]),.026,3,7))
         b.append(pipe(np.array([[x,.86,z+k*.04] for x in np.linspace(-.20,.20,5)]),.018,3,6))
     o['stand']=b
+    # ---- the bare tree (fuste) the saddle is built on: two bars along the back, one each side of the spine, and the two bows that hold them apart [S: HORSES.md, making a saddle; the shapes G]
+    bar=lambda u,v,a,f: .008+.016*S(0,.16,np.minimum(u,1-u))**.5*S(0,.22,np.minimum(v,1-v))**.5;bars=over(A,.268,-.172,.30,.80,18,9,bar,shape=lambda F,a,U,V: (F,a+.05*(U-.5)**2*4*np.sign(a)));o['bars']=both([grid(bars,3)])
+    for nm,f0,h,w,g in (('bow1',.222,.140,.66,.055),('bow2',-.128,.122,.80,.050)):      # each its own list, one behind the other: the maker sees them come one by one
+        a=np.linspace(-.86,.86,37);t=np.abs(a);D=np.stack([np.sin(a),np.cos(a),0*a],1);lo=.010+g*S(.42,.10,t);hi=np.maximum(lo+.004,.024+h*np.clip(np.cos(np.clip(t/w,0,1)*pi/2),0,1)**.62*S(.90,.70,t));q=[]
+        for e,k in ((-.013,1),(.013,1)):
+            O=np.stack([0*a,0*a+1.10,0*a+f0+e],1);q.append((onskin(A,O,D,lo),onskin(A,O,D,hi)))
+        (a0,b0),(a1,b1)=q;m0,m1=(a0+b0)/2,(a1+b1)/2
+        o[nm]=[grid(np.stack([a0,m0,b0],1),3),grid(np.stack([b0,(b0+b1)/2+D*.003,b1],1),3),grid(np.stack([b1,m1,a1],1),3),grid(np.stack([a1,a0],1),3)]
+    # ---- what the maker holds. Built round their own middle: x to the right, y away from the work, f away from the maker [G: a shave with two handles and a needle are the same tools everywhere; no picture of an island one]
+    sk=lambda *q: np.array(q,float)
+    x=np.linspace(-.135,.135,13);e=.0035*(1-(x/.135)**2);bl=np.stack([np.stack([x,0*x+.004,0*x-.018-e],1),np.stack([x,0*x+.0035,0*x+.010],1),np.stack([x,0*x-.0035,0*x+.010],1),np.stack([x,0*x+.001,0*x-.019-e],1)],1);K_=[grid(np.concatenate([bl,bl[:,:1]],1),2)]      # the edge faces the maker: it is drawn
+    for g_ in (1,-1): K_+=[pipe(sk((g_*.130,0,.006),(g_*.150,0,.004),(g_*.158,.002,-.014),(g_*.160,.004,-.040)),[.0055,.0050,.0045,.0040],2,6),pipe(sk((g_*.160,.004,-.034),(g_*.160,.005,-.060),(g_*.161,.006,-.095),(g_*.161,.007,-.125),(g_*.161,.007,-.134)),[.0110,.0145,.0155,.0135,.0040],3,8)]
+    o['knife']=K_
+    o['needle']=[pipe(sk((0,0,-.036),(0,0,-.030),(0,0,0),(0,0,.030),(0,0,.040)),[.0014,.0020,.0018,.0012,.0002],2,6)]
+    o['thread']=[pipe(sk((0,0,0),(0,.33,0),(0,.66,0),(0,1.,0)),.0011,4,4)]
+    rg=np.random.default_rng(7);o['straw']=[pipe(np.stack([rg.normal(0,.016)+np.linspace(-1,1,6)*rg.uniform(.05,.085)+rg.normal(0,.004,6),np.abs(rg.normal(0,.013))+.010*np.sin(np.linspace(0,3,6)+rg.uniform(0,6)),np.cumsum(rg.normal(0,.006,6))+rg.normal(0,.018)],1),.0016,4,4) for _ in range(38)]
+    # a green stick bent over the back where the saddle's front bow will stand: her shape, to take to the wood
+    a=np.linspace(-1.18,1.18,31);o['gauge']=[pipe(onskin(A,np.stack([0*a,0*a+1.10,0*a+.19],1),np.stack([np.sin(a),np.cos(a),0*a],1),.012),.0085*(1-.35*np.linspace(0,1,31)),3,7)]
+    # ---- a halter of soft rope: round the nose, up both cheeks, behind the ears; nothing under the throat (on a bent neck it ran into the skin); the rope to lead by is tied under the chin [S: Rufus, HORSES.md 6]
+    a=np.linspace(0,2*pi,41)[:-1];nose=onskin(A,hp(0*a+.335,0*a-.030,0.),ha(a),.0062,.25);H_=[pipe(nose,.0068,4,6,True)]
+    a=np.linspace(-1.58,1.58,29);s=-.018+.064*S(.6,1.58,np.abs(a));H_.append(pipe(onskin(A,hp(s,0*a-.035,0.),ha(a),.0062,.30),.0068,4,6))
+    q=np.linspace(0,1,24);s_=.046+q*(.335-.046);b_=np.interp(q,[0,.3,.65,1],[-.030,-.058,-.070,-.062]);side=onskin(A,hp(s_,b_,0.),np.tile(X([[1.,0,0]]),(24,1)),.0062,.2);H_+=both([pipe(side,.0068,4,6)])
+    chin=nose[20];dn=-HEAD_B;H_+=[ring(chin+dn*.010,HEAD_A,X([1.,0,0]),.012,.0085,4),pipe(np.stack([chin+dn*k for k in (.004,.014,.024,.036)]),[.010,.0135,.0125,.008],4,7)]
+    o['halter']=H_;o['_knot']=chin+dn*.036
     return o,rein

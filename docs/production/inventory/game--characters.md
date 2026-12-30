@@ -14,8 +14,8 @@
 | [game/characters/animals/horse-coat.jpg](../../../game/characters/animals/horse-coat.jpg) | 2009893 |
 | [game/characters/animals/horse-paint.astz](../../../game/characters/animals/horse-paint.astz) | 2747744 |
 | [game/characters/animals/horse-paint.jpg](../../../game/characters/animals/horse-paint.jpg) | 2371664 |
-| [game/characters/animals/horse.bin](../../../game/characters/animals/horse.bin) | 4704724 |
-| [game/characters/animals/horse.json](../../../game/characters/animals/horse.json) | 3407 |
+| [game/characters/animals/horse.bin](../../../game/characters/animals/horse.bin) | 4916704 |
+| [game/characters/animals/horse.json](../../../game/characters/animals/horse.json) | 4150 |
 | [game/characters/astc.json](../../../game/characters/astc.json) | 644 |
 | [game/characters/cheto/albedo.2k.astc](../../../game/characters/cheto/albedo.2k.astc) | 1871452 |
 | [game/characters/cheto/albedo.astc](../../../game/characters/cheto/albedo.astc) | 626436 |

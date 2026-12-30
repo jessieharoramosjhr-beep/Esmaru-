@@ -116,6 +116,28 @@ start trading with them", then "it should be more powerful and … more durable 
   wooden staff of scraped juniper, slightly uneven and hand-made, polished with fat, with a pointed goat-horn tip fitted
   on the lower end. No metal, no carving, no decoration. Isolated object, lying straight."
 
+### The saddle (made 30 Dec)
+
+The second great item, and the first that needs other people \[G\]. It is built and playable: `source/main/055zzzzzzzzb-saddle.js`, played through by `tests/horses-saddle.cjs`. Why it is in the story: [HORSES-IN-THE-STORY.md](HORSES-IN-THE-STORY.md). What it copies: [animals/HORSES.md](animals/HORSES.md), 7 and 8.
+
+| Step | What you do with your hands | What it takes | How long |
+| --- | --- | --- | --- |
+| A trestle | Make it from the crafting list; it sets itself down on level ground | 2 planks, 4 sticks | at once |
+| Her back | Stand beside her and hold RT: a green stick is bent over her withers and keeps the shape | 1 stick | a few seconds |
+| The tree | Hold RT along the wood, let go at the end; past the end is a slip. First the two bars, then one bow, then the other | 1 log, 2 planks; leaves 3 bark | 12 strokes |
+| The wet hide | LT keeps the hide tight, RT sews | 1 hide, 2 fibre | 10 stitches, then it dries for 18 hours |
+| Leather, your own | Scrape, two days in the bark, work the fat in | 2 hides, 2 bark, 1 tallow | about 60 hours |
+| Leather, Nessa’s | Bring her three hides. Two come back | 3 hides | 44 hours |
+| The cover | Two needles: left, right, left. The same hand twice is a poor stitch | 2 leather, 2 fibre | 16 stitches |
+| The pads | Hold RT until the straw pushes back in your hand, then let go | 6 fibre | 4 handfuls |
+| Girth, stirrups, bit | Two needles again | 1 rope, 2 iron, or 1 iron and Bram’s clasp | 8 stitches |
+
+- **No bar and no number.** The work itself shows how far it is, and the pad’s rumble tells the hand when to stop.
+- **A slip is never the end.** It makes a worse saddle, and a worse saddle rubs.
+- **It is a thing in the world.** It stands on the trestle until somebody lifts it, is carried in both arms, can be put down in the grass, and is laid on the horse from beside her. It is never on a horse by itself.
+- **It fits one back.** On another it rubs and she tires. The girth is taken up twice; once is not enough and at a gallop it turns under you.
+- The pattern for later items: stand at the thing, right trigger is the right hand, left trigger the left, and each step changes what stands there.
+
 ### Materials come from the living land
 
 - Each material has a place and a season, hooked into the Canary year (`WEB16`) and the field \[G\]. For example: obsidian on the high lava fields, clay after the rains, rush by the water, skins from the goats you keep.

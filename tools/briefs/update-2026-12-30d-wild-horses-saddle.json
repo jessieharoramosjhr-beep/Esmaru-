@@ -1,0 +1,49 @@
+{
+ "label": "E S M A R U   /   30 DECEMBER 2026   •   WILD HORSES AND THE SADDLE",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "The dead man's horses come ashore",
+   "sections": [
+    ["What Jessie asked", "“I want wild horses in the game. That you could tame.” And: “Don't just make it basic though. Read the story briefs, read the script, read about the characters ... figure out how this would fit into the story and fit well. That way it's not just like a random mechanic.”"],
+    ["The story, a proposal until Jessie says yes", "In the film Don Álvaro offers the wagons if they leave him his horses, and dies. His house believes he sailed and sends the horses after him. The late ship puts them over the side in sight of land for want of water, and five swim in. Everybody believes they are Mateo's. They don't know him. To say “they are not mine” is to say “I am not him”."],
+    ["Who has a part in it", "Battista has the bill. Gil held the rope that day and is the only one who knows. Oren wants them off the upper grass or in the pot. Bram has every word for a horse from his father and has never touched one; he may be given one of his own. Nessa makes the leather and keeps one hide in three. A settler who sees a gentleman tie a halter or sew a girth says so, and it is remembered."],
+    ["The mare", "The bay the others follow, la Zurda, lets nobody come to her from the left. The game never says why."],
+    ["When", "In Mateo's time from the day the first settlers' ship is in. In the heirs' time the wild horses are the foals of those nobody caught. Never in Lisuna's days."],
+    ["Waiting for Jessie's yes", "That these are Álvaro's own horses. Whether the game may say he was left-handed. Whether Bram gets a horse, and whether having one makes him stay. The five names: la Zurda, Peregrino, Morcillo, Canela, Lucero. Everything is in docs/HORSES-IN-THE-STORY.md."]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Taming a horse and making a saddle",
+   "sections": [
+    ["Going near", "No button, no bar, no number. How fast you walk, from which side, whether you stare, how long you stand still. Her ears, her head and her feet tell you. Step back when she worries, and she thinks better of you. She takes one lesson a day."],
+    ["The hand, the halter, the walk home", "RT is your right hand. Hold it on her neck while she lets you, let go before she asks. Then the halter, of rope you made: hold when she stands, give when she pulls. She follows on the rope at a walk."],
+    ["The first ride", "Y beside your own horse gets you on; twice is looking after her. The first ride is bareback, before there is any saddle. She throws you left, right or forward: you slide that way and see it, and lean the other way with the left stick. Fall off and you are hurt, not sent back to a save. Bareback you can go anywhere, a little slower at a gallop, she tires sooner, and a hard turn at speed throws you."],
+    ["The saddle", "Craft a trestle, bend a green stick over her back, then work at the trestle: RT is the right hand, LT the left. Hold RT along the wood and let go at the end. LT keeps the wet hide tight while RT sews. Two needles go left, right, left. Straw goes in until it pushes back. Between them, hide dries and leather lies in bark for days. A slip makes a worse saddle, never a lost one."],
+    ["Putting it on", "It is never on a horse by itself. Lift it, carry it, lay it on from beside her, take up the girth, walk her a few steps, take it up again. Left loose, it turns under you at a gallop. Made for another back, it rubs until she won't have it. In the saddle both hands hold the reins: they come back when you slow her and go to the side you turn to."],
+    ["Horses that are bought", "The stable sells a horse bare, too, and stands a saddle made to its back outside."]
+   ]
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "The saddle stands by itself",
+   "sections": [
+    ["What Jessie asked", "“Do make a saddle for the game, but don't put it on the horse. Make sure that it does fit the horse.”"],
+    ["You see it being made", "Each step changes what stands on the trestle: two pale bars, one bow, the other bow, the wet hide that dries tight, tanned leather, pads, girth and stirrups. Both hands hold the tool that the step needs: a two-handled shave, needles and thread, a fistful of straw. Shavings fall."],
+    ["Hands", "Elbows hang and stay close. An elbow that sticks out shows the open end of a sleeve and reads as a doll's arm. Without a saddle the hands are in the mane, with one they hold the reins, and the reins lie round her neck, not through it."],
+    ["Sources", "Fitting, girth and leather: docs/animals/HORSES.md, 7 and 8. No picture of a saddler's shave or needle from the islands was found, so those are drawn from the trade in general."]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Wild horses and the saddle: how it is built",
+   "sections": [
+    ["Modules", "055zzzzzzzz-wild-horses.js (HH.wild16): the band, how a horse takes you, hand, halter, rope, bareback. 055zzzzzzzza-horse-people.js (HH.horsefolk16): what people say. 055zzzzzzzzb-saddle.js (HH.saddle16): the trestle, the steps, the girth, the wrong back. New fields d.wild16 and d.saddle16 are optional, so older saves load."],
+    ["A clock that ran twice", "010's hook and the town's own tick both called wildTick, so everything about wild horses went at double speed as soon as there was a town. It is thought about once a step now. See docs/PERFORMANCE-MISTAKES.md."],
+    ["A led horse got stuck at block corners", "The step that lifts her feet over an edge looked at one point only. It now has a number of metres that she may lift them for, taken from how far away free ground is, and looks again at once when a step fails."],
+    ["Y beside a horse", "Y asked first what could be done at that spot, and on the island there is always something (tracks, a fire), so with a controller nobody got on. Your own horse, in front of you with nobody nearer, now comes first. A horse that somebody is handling (h.wait16) keeps her head up; when she could start grazing, Bram's hand hung in the air beside her neck."],
+    ["Give the picture back", "Whoever draws with its own program inside drawRigs must call restoreProgE() afterwards. Without it the next thing, a blanket, was drawn with the horse's program, as red streaks beside the hand."],
+    ["Tests", "tests/horses-tame.cjs and tests/horses-saddle.cjs play all of it on the virtual pad, with tests/horse-game.cjs as their shared harness. Pictures: qa/horses-tame, qa/horses-saddle. Not tried on an iPhone."]
+   ]
+  }
+ }
+}

@@ -107,7 +107,10 @@
 | [tests/her-shore.cjs](../../../tests/her-shore.cjs) | 4490 |
 | [tests/himal.cjs](../../../tests/himal.cjs) | 16237 |
 | [tests/holding-house.cjs](../../../tests/holding-house.cjs) | 13605 |
-| [tests/horse-look.cjs](../../../tests/horse-look.cjs) | 11198 |
+| [tests/horse-game.cjs](../../../tests/horse-game.cjs) | 10395 |
+| [tests/horse-look.cjs](../../../tests/horse-look.cjs) | 12252 |
+| [tests/horses-saddle.cjs](../../../tests/horses-saddle.cjs) | 19551 |
+| [tests/horses-tame.cjs](../../../tests/horses-tame.cjs) | 13635 |
 | [tests/houses-check.cjs](../../../tests/houses-check.cjs) | 5227 |
 | [tests/hunger-body.cjs](../../../tests/hunger-body.cjs) | 24570 |
 | [tests/island-life.cjs](../../../tests/island-life.cjs) | 3188 |
@@ -144,6 +147,7 @@
 | [tests/lisuna-vigil.cjs](../../../tests/lisuna-vigil.cjs) | 4275 |
 | [tests/lisuna-warning.cjs](../../../tests/lisuna-warning.cjs) | 1371 |
 | [tests/living-web.cjs](../../../tests/living-web.cjs) | 10583 |
+| [tests/loading-pictures.cjs](../../../tests/loading-pictures.cjs) | 4835 |
 | [tests/low-run.cjs](../../../tests/low-run.cjs) | 6609 |
 | [tests/made-once.cjs](../../../tests/made-once.cjs) | 6264 |
 | [tests/mateo-body.cjs](../../../tests/mateo-body.cjs) | 24276 |
@@ -185,6 +189,9 @@
 | [tests/paths-check.cjs](../../../tests/paths-check.cjs) | 10227 |
 | [tests/people-look.cjs](../../../tests/people-look.cjs) | 13708 |
 | [tests/pet-rigs.cjs](../../../tests/pet-rigs.cjs) | 1326 |
+| [tests/photo-mission.cjs](../../../tests/photo-mission.cjs) | 9496 |
+| [tests/photo-mode.cjs](../../../tests/photo-mode.cjs) | 5074 |
+| [tests/photo-solid.cjs](../../../tests/photo-solid.cjs) | 13547 |
 | [tests/place-sound-part.cjs](../../../tests/place-sound-part.cjs) | 10339 |
 | [tests/place-sound.cjs](../../../tests/place-sound.cjs) | 1095 |
 | [tests/plain-rules.cjs](../../../tests/plain-rules.cjs) | 15606 |
@@ -225,7 +232,7 @@
 | [tests/spoken-pages.cjs](../../../tests/spoken-pages.cjs) | 9284 |
 | [tests/standing.cjs](../../../tests/standing.cjs) | 16559 |
 | [tests/start-and-save.cjs](../../../tests/start-and-save.cjs) | 14057 |
-| [tests/step-clock.js](../../../tests/step-clock.js) | 2383 |
+| [tests/step-clock.js](../../../tests/step-clock.js) | 2791 |
 | [tests/still-cloth.cjs](../../../tests/still-cloth.cjs) | 13460 |
 | [tests/stone-check.cjs](../../../tests/stone-check.cjs) | 4275 |
 | [tests/story-replay-more.cjs](../../../tests/story-replay-more.cjs) | 7052 |

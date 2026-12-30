@@ -17,11 +17,11 @@
 | [source/main/007-create-a-sim.js](../../../source/main/007-create-a-sim.js) | 194675 |
 | [source/main/008-combat-v104.js](../../../source/main/008-combat-v104.js) | 160930 |
 | [source/main/009-level-up-v25-talk-life-sky-games-outlaws-decor.js](../../../source/main/009-level-up-v25-talk-life-sky-games-outlaws-decor.js) | 189343 |
-| [source/main/010-combat-phase-2-v48-horses-and-riders-red-dead-st.js](../../../source/main/010-combat-phase-2-v48-horses-and-riders-red-dead-st.js) | 231778 |
+| [source/main/010-combat-phase-2-v48-horses-and-riders-red-dead-st.js](../../../source/main/010-combat-phase-2-v48-horses-and-riders-red-dead-st.js) | 231996 |
 | [source/main/011-phase-2c-v54-the-face-scan.js](../../../source/main/011-phase-2c-v54-the-face-scan.js) | 1389347 |
 | [source/main/012-v82-the-look-pass-owner-2-november.js](../../../source/main/012-v82-the-look-pass-owner-2-november.js) | 171038 |
 | [source/main/013-v83-1-light-and-dread.js](../../../source/main/013-v83-1-light-and-dread.js) | 97810 |
-| [source/main/014-town-view-overhead-city-builder.js](../../../source/main/014-town-view-overhead-city-builder.js) | 146307 |
+| [source/main/014-town-view-overhead-city-builder.js](../../../source/main/014-town-view-overhead-city-builder.js) | 146358 |
 | [source/main/015-story-v85.js](../../../source/main/015-story-v85.js) | 53424 |
 | [source/main/016-piece-01.js](../../../source/main/016-piece-01.js) | 39277 |
 | [source/main/017-piece-02.js](../../../source/main/017-piece-02.js) | 134968 |
@@ -265,7 +265,7 @@
 | [source/main/055zzzzu-water-food.js](../../../source/main/055zzzzu-water-food.js) | 16720 |
 | [source/main/055zzzzv-bite-night.js](../../../source/main/055zzzzv-bite-night.js) | 20644 |
 | [source/main/055zzzzw-hand-motion.js](../../../source/main/055zzzzw-hand-motion.js) | 8668 |
-| [source/main/055zzzzx-story-replay.js](../../../source/main/055zzzzx-story-replay.js) | 33229 |
+| [source/main/055zzzzx-story-replay.js](../../../source/main/055zzzzx-story-replay.js) | 34470 |
 | [source/main/055zzzzy-supper-voices.js](../../../source/main/055zzzzy-supper-voices.js) | 36441 |
 | [source/main/055zzzzz-landing-crawl.js](../../../source/main/055zzzzz-landing-crawl.js) | 73497 |
 | [source/main/055zzzzz-real-surfaces.js](../../../source/main/055zzzzz-real-surfaces.js) | 16957 |
@@ -286,7 +286,7 @@
 | [source/main/055zzzzzb-bodies.js](../../../source/main/055zzzzzb-bodies.js) | 27434 |
 | [source/main/055zzzzze-wounds.js](../../../source/main/055zzzzze-wounds.js) | 32129 |
 | [source/main/055zzzzzf-wound-motion.js](../../../source/main/055zzzzzf-wound-motion.js) | 19437 |
-| [source/main/055zzzzzg-blood-maps.js](../../../source/main/055zzzzzg-blood-maps.js) | 49878 |
+| [source/main/055zzzzzg-blood-maps.js](../../../source/main/055zzzzzg-blood-maps.js) | 51475 |
 | [source/main/055zzzzzh-bleeding.js](../../../source/main/055zzzzzh-bleeding.js) | 50078 |
 | [source/main/055zzzzzi-blood-on-things.js](../../../source/main/055zzzzzi-blood-on-things.js) | 16924 |
 | [source/main/055zzzzzj-avela.js](../../../source/main/055zzzzzj-avela.js) | 8976 |
@@ -304,7 +304,7 @@
 | [source/main/055zzzzzv-clear-of-the-roots.js](../../../source/main/055zzzzzv-clear-of-the-roots.js) | 3957 |
 | [source/main/055zzzzzw-on-the-ground.js](../../../source/main/055zzzzzw-on-the-ground.js) | 61939 |
 | [source/main/055zzzzzx-spine-scratches.js](../../../source/main/055zzzzzx-spine-scratches.js) | 8124 |
-| [source/main/055zzzzzy-true-light.js](../../../source/main/055zzzzzy-true-light.js) | 23164 |
+| [source/main/055zzzzzy-true-light.js](../../../source/main/055zzzzzy-true-light.js) | 23331 |
 | [source/main/055zzzzzz-himal.js](../../../source/main/055zzzzzz-himal.js) | 50666 |
 | [source/main/055zzzzzz1-stride.js](../../../source/main/055zzzzzz1-stride.js) | 107878 |
 | [source/main/055zzzzzz2-cloth-on-legs.js](../../../source/main/055zzzzzz2-cloth-on-legs.js) | 12189 |
@@ -317,7 +317,7 @@
 | [source/main/055zzzzzz9-blows.js](../../../source/main/055zzzzzz9-blows.js) | 67945 |
 | [source/main/055zzzzzz9b-kneeling.js](../../../source/main/055zzzzzz9b-kneeling.js) | 19275 |
 | [source/main/055zzzzzzb-bury.js](../../../source/main/055zzzzzzb-bury.js) | 56805 |
-| [source/main/055zzzzzzc-lift.js](../../../source/main/055zzzzzzc-lift.js) | 38062 |
+| [source/main/055zzzzzzc-lift.js](../../../source/main/055zzzzzzc-lift.js) | 38541 |
 | [source/main/055zzzzzzd-last-things.js](../../../source/main/055zzzzzzd-last-things.js) | 20402 |
 | [source/main/055zzzzzzd-pale-body.js](../../../source/main/055zzzzzzd-pale-body.js) | 6349 |
 | [source/main/055zzzzzzd-set-down.js](../../../source/main/055zzzzzzd-set-down.js) | 19187 |
@@ -392,6 +392,11 @@
 | [source/main/055zzzzzzzv-breath-and-hills.js](../../../source/main/055zzzzzzzv-breath-and-hills.js) | 11943 |
 | [source/main/055zzzzzzzw-landing.js](../../../source/main/055zzzzzzzw-landing.js) | 9255 |
 | [source/main/055zzzzzzzx-goat.js](../../../source/main/055zzzzzzzx-goat.js) | 76778 |
-| [source/main/055zzzzzzzy-horse.js](../../../source/main/055zzzzzzzy-horse.js) | 78350 |
+| [source/main/055zzzzzzzx-studio-door.js](../../../source/main/055zzzzzzzx-studio-door.js) | 6694 |
+| [source/main/055zzzzzzzy-horse.js](../../../source/main/055zzzzzzzy-horse.js) | 84291 |
+| [source/main/055zzzzzzzy-solids.js](../../../source/main/055zzzzzzzy-solids.js) | 15385 |
+| [source/main/055zzzzzzzz-wild-horses.js](../../../source/main/055zzzzzzzz-wild-horses.js) | 57540 |
+| [source/main/055zzzzzzzza-horse-people.js](../../../source/main/055zzzzzzzza-horse-people.js) | 19117 |
+| [source/main/055zzzzzzzzb-saddle.js](../../../source/main/055zzzzzzzzb-saddle.js) | 48331 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1223 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 173048 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 175801 |
