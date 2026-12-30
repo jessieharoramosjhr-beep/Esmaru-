@@ -9,7 +9,7 @@ A photographer's studio inside the island, for the people who make the game: pic
 ## Everything that was asked for
 
 State: **built** (works, not tried on everything yet) · **tested** (played or shot, and looked at) · **next** (the nine loading pictures are done, 30 Dec 2026) · **parked**.
-Work and dates are in row 92 of [the work sheet](unfinished-work.md). Words in quotes are Jessie's, 30 Dec 2026.
+Work and dates are in row 93 of [the work sheet](unfinished-work.md). Words in quotes are Jessie's, 30 Dec 2026.
 
 ### Camera
 | What | State |

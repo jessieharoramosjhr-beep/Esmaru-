@@ -31,7 +31,8 @@ HH.roundUp16=(()=>{
       }
     }
   };
-  C117_BUILD.thorn16=d=>{
+  // The pen and the thorns are laid in real stone and real twigs by 055zzzzzzq; these stand in only if that is switched off.
+  C117_BUILD.gate16=C117_BUILD.thorn16=d=>{
     for(let i=0;i<5;i++)mbCyl(d,[-.6+i*.3,0,0],[-.5+i*.24,.62+.1*(i%2),.12],.025,.008,4,[.28,.22,.15]);
     mbCyl(d,[-.7,.3,0],[.7,.34,.04],.03,.02,4,[.3,.24,.16]);
   };
@@ -94,6 +95,7 @@ HH.roundUp16=(()=>{
   function bleat(e){
     if(!herd)return;herd.at.x=e.x;herd.at.y=e.y+.6;herd.at.z=e.z;
     try{herd.audio.currentTime=0;herd.audio.play()?.catch?.(()=>{})}catch(_){}
+    if(typeof GOAT16!=='undefined')GOAT16.cry(e);
   }
   function move(e,wx,wz,speed,dt){
     const l=Math.hypot(wx,wz);
@@ -226,7 +228,7 @@ HH.roundUp16=(()=>{
     let speaker='Oren';
     stage(h=>{
       c117Put('pen16',c117TRS(q.x,y,q.z,q.a));
-      c117Put('thorn16',c117TRS(q.x+ox*1.75,y,q.z+oz*1.75,q.a));
+      c117Put('gate16',c117TRS(q.x+ox*1.9,c117Gy(q.x+ox*1.9,q.z+oz*1.9),q.z+oz*1.9,q.a));
       c117Cast('Oren Clay',q.x+ox*2.3+oz*.7,y,q.z+oz*2.3-ox*.7,q.a-.4,'watch',{talk:speaker==='Oren'});
       c117Cast('Lisuna',lx,ly,lz,q.a,'watch',{talk:speaker==='Lisuna'});
       view(h,'goats16',{x:q.x+ox*1.6,y:y+1,z:q.z+oz*1.6},4.2,.9,q.a+Math.PI/2,.2);

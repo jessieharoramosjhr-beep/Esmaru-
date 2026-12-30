@@ -227,3 +227,5 @@ plays there for now: Bible, Gameplay and Controller, Music, Reference Art and De
 29 December 2026 · The supper and Homeward, played through. Development Notes open with a page on what made the birthday supper stutter and how it was mended (work sheet 75, two missions). See tools/briefs/update-2026-12-29j-supper-homeward.json and docs/PERFORMANCE.md.
 
 29 December 2026 · Clothes: never through, and no undershirts. The Reference Art brief, the Game Bible and the Development Notes open with what the Keilan women wear and how clothes are kept from letting the body through (work sheet 80). See tools/briefs/update-2026-12-29l-clothes-through.json and docs/CLOTHING.md.
+
+30 December 2026 · The islanders' own goat. The Reference Art brief, the Game Bible, Gameplay and Controller and Development Notes open with one new goat for the whole game: what it is modelled on, its coats, how it moves, how it dies and is skinned (work sheet 46). See tools/briefs/update-2026-12-30b-the-goats.json and docs/animals/GOATS.md.

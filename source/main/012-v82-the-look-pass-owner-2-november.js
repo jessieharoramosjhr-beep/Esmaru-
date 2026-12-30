@@ -942,7 +942,6 @@ function makePen82() {
     return;
   }
 }
-const GOATCOAT82 = [[[.47, .33, .2], [.24, .17, .11]], [[.86, .84, .78], [.6, .56, .5]], [[.13, .11, .1], [.07, .06, .06]], [[.82, .8, .74], [.36, .25, .16]], [[.62, .48, .32], [.4, .3, .2]]];
 function penGoats82() { const pen = V82.pen; return pen ? ents.filter(g => !g.dead && g.type === 'goat72' && (g.penHome82 || Math.hypot(g.x - pen.x, g.z - pen.z) < pen.r + .5)) : []; }
 { let t = 0;  HH.on("tick:filter",function(r,dt){ t -= dt; if (t > 0 || !running || !V82.pen) return r; t = 4;
   try {
@@ -972,9 +971,9 @@ function penGoats82() { const pen = V82.pen; return pen ? ents.filter(g => !g.de
   e.stT = (e.stT || 0) - dt; if (e.stT <= 0) { e.stT = 2 + Math.random() * 4; const a = Math.random() * 6.283; e.wx = Math.random() < .5 ? Math.cos(a) : 0; e.wz = e.wx ? Math.sin(a) : 0; e.graze72 = Math.random() < .5 ? 3 : 0; }
   if (e.graze72 > 0) e.graze72 -= dt; if (e.wx || e.wz) steer(e, e.x + e.wx, e.z + e.wz, .5, dt);
 }; }
-/* ---------- 8. animals from the owner's sheets (refs 03 aurochs and wolf, 04 lizard, 06 goat) ---------- */
+/* ---------- 8. animals from the owner's sheets (refs 03 aurochs and wolf, 04 lizard); the goat is GOAT16 (055zzzzzzzx) ---------- */
 function hornMesh82(L, r0, side, back) {
-  /* a horn that leaves the skull sideways (its local y), then sweeps forward and up (aurochs) or back over the neck (goat) */
+  /* a horn that leaves the skull sideways (its local y), then sweeps forward and up (aurochs) */
   const rings = []; for (let i = 0; i <= 8; i++) { const t = i / 8, a = t * (back ? 1.5 : 1.25); rings.push({ t: Math.sin(a) / (back ? 1.5 : 1.25) * L * (back ? .55 : .9), rx: r0 * (1 - t * .85), rz: r0 * (1 - t * .85), cx: side * (back ? (1 - Math.cos(a)) * L * .12 : -(1 - Math.cos(a)) * L * .32), cz: back ? (1 - Math.cos(a)) * L * .62 : -Math.sin(a * .9) * L * .42 }); }
   return L72(rings, 'y', 9);
 }
@@ -986,9 +985,6 @@ function hornMesh82(L, r0, side, back) {
       M.stripe = L72([-1.0, -.75, -.5, -.25, 0, .3, .6, .9].map(t => ({ t, rx: .05, ry: .025, cy: hy + g + .012 + .15 * Math.exp(-(((t + .5) / .34) ** 2)) })), 'z', 6);
       M.dewlap = E72([0, 0, 0], [.1, .2, .22], 10, 6); M.muzzle = E72([0, 0, 0], [.15, .12, .13], 10, 6); M.curl = E72([0, 0, 0], [.17, .1, .1], 10, 5); M.tuft = E72([0, 0, 0], [.07, .14, .07], 8, 5);
       M.hornR = hornMesh82(1.04, .1105, 1, false); M.hornL = hornMesh82(1.04, .1105, -1, false); M.tip = E72([0, 0, 0], [.022, .06, .022], 6, 4); M._x = 'aurochs'; return M; },
-    goat72: () => { const M = quadMesh72({ len: .78, girth: .18, belly: .52, neck: .2, neckR: .1, head: .28, headR: .1, snoutR: .062, ear: .1, earR: .045, leg: .44, legR: .045, tail: .1 });
-      M.hornR = hornMesh82(.62, .05, 1, true); M.hornL = hornMesh82(.62, .05, -1, true); M.hornRs = hornMesh82(.3, .04, 1, true); M.hornLs = hornMesh82(.3, .04, -1, true);
-      M.beard = L72([{ t: 0, rx: .035, rz: .03 }, { t: -.1, rx: .025, rz: .02 }, { t: -.14, rx: .004, rz: .004 }], 'y', 6); M.belly = E72([0, .48, 0], [.13, .1, .3], 10, 5); M.saddle = E72([0, .62, .05], [.15, .07, .3], 10, 5); M._x = 'goat'; return M; },
     wolf72: () => { const M = quadMesh72({ len: 1.05, girth: .2, belly: .55, neck: .2, neckR: .14, head: .34, headR: .12, snoutR: .062, ear: .15, earR: .06, leg: .5, legR: .052, tail: .5, tailBush: 1 });
       M.ruff = E72([0, 0, 0], [.21, .22, .2], 12, 7); M.saddle = E72([0, .72, .05], [.17, .08, .42], 12, 6); M.chestP = E72([0, .5, -.38], [.15, .17, .16], 10, 6); M.muzzle = E72([0, 0, 0], [.055, .05, .1], 9, 5); M.tip = E72([0, 0, 0], [.05, .09, .05], 8, 5); M._x = 'wolf'; return M; },
     lizard72: () => { const M = quadMesh72({ len: 1.0, girth: .16, belly: .17, neck: .14, neckR: .11, head: .38, headR: .12, snoutR: .085, ear: 0, earR: 0, leg: .22, legR: .055, tail: 0 });
@@ -998,21 +994,19 @@ function hornMesh82(L, r0, side, back) {
   if (!make) return old.apply(this, arguments);
   return FMESH[type] = { parts: make(), shape: type === 'lizard72' ? 'lizard' : 'quad' };
 }; }
-Object.assign(FCOAT72, { rabbit: [[.66, .55, .41], [.4, .32, .23]], deer: [[.55, .37, .22], [.3, .2, .12]], aurochs72: [[.08, .07, .065], [.04, .035, .032]], goat72: GOATCOAT82[0], wolf72: [[.47, .44, .4], [.25, .23, .21]], lizard72: [[.24, .19, .14], [.62, .3, .1]] });
+Object.assign(FCOAT72, { rabbit: [[.66, .55, .41], [.4, .32, .23]], deer: [[.55, .37, .22], [.3, .2, .12]], aurochs72: [[.08, .07, .065], [.04, .035, .032]], wolf72: [[.47, .44, .4], [.25, .23, .21]], lizard72: [[.24, .19, .14], [.62, .3, .1]] });
 function drawQuad82(B, M, coat, dk, e, step, walk, down, t) {
-  const o = M._o, TAU = 6.2832, X = M._x, herd = X === 'goat' && (e.penHome82 || e.herd81 || e.coat82);
+  const o = M._o, TAU = 6.2832, X = M._x;
   /* v111 claudeB: a rabbit bounds (body lifts and rocks with the stride); everything else carries the body level */
   const body = X === 'rabbit' && !down ? mM(B, mT(0, Math.abs(Math.sin(step * Math.PI)) * .08 * walk, 0), mRx(Math.sin(step * TAU) * .14 * walk)) : B;
-  if (X === 'goat') { const k = GOATCOAT82[e.coat82 ?? (e.coat82 = herd ? 1 + (e.v ? uid68(e) : (Math.random() * 1e6) | 0) % 4 : 0)]; /* lead 119.2: herd goats have no villager record, so uid68 threw every frame (playthrough) */ coat = k[0]; dk = k[1]; }
-  const pale = X === 'wolf' ? [.72, .68, .6] : X === 'goat' ? mix82(coat, [.82, .76, .64], .5) : coat;
+  const pale = X === 'wolf' ? [.72, .68, .6] : coat;
   hm(body, null, M.barrel, coat, .3); hm(body, null, M.chest, coat, .3); if (M.chestP) hm(body, null, M.chestP, pale, .2); hm(body, null, M.rump, coat, .3);
   if (X === 'aurochs') { hm(body, null, M.hump, coat, .35); hm(body, null, M.stripe, [.62, .55, .42], .2); }
-  if (X === 'goat') { hm(body, null, M.belly, pale, .2); if (e.coat82 === 3 || !herd) hm(body, null, M.saddle, dk, .2); }
   if (X === 'wolf') hm(body, null, M.saddle, dk, .2);
-  const lx = o.girth * .78, lz = o.len * .32, half = o.leg * .5, hoofC = X === 'wolf' ? [.18, .16, .15] : [dk[0] * .6, dk[1] * .6, dk[2] * .6], legC = X === 'goat' ? dk : X === 'wolf' ? mix82(coat, pale, .5) : coat;
+  const lx = o.girth * .78, lz = o.len * .32, half = o.leg * .5, hoofC = X === 'wolf' ? [.18, .16, .15] : [dk[0] * .6, dk[1] * .6, dk[2] * .6], legC = X === 'wolf' ? mix82(coat, pale, .5) : coat;
   const offs = X === 'rabbit' ? [[-lx, -lz, 0], [lx, -lz, .06], [-lx, lz, .5], [lx, lz, .56]] : [[-lx, -lz, 0], [lx, -lz, .5], [-lx, lz, .5], [lx, lz, 0]];
   if (X === 'deer') hm(body, mT(0, o.belly * 1.02, o.len * .49), M.rumpP, [.88, .84, .76], .2);
-  for (let i = 0; i < 4; i++) { const sw = down ? (i < 2 ? .6 : -.5) : Math.sin((step + offs[i][2]) * TAU) * .5 * walk, kn = down ? .4 : Math.max(0, Math.cos((step + offs[i][2]) * TAU)) * .6 * walk; legSwing72(body, M, offs[i][0], o.leg, offs[i][1], half, sw, kn, i < 2 && X === 'goat' ? mix82(coat, dk, .5) : legC, hoofC); }
+  for (let i = 0; i < 4; i++) { const sw = down ? (i < 2 ? .6 : -.5) : Math.sin((step + offs[i][2]) * TAU) * .5 * walk, kn = down ? .4 : Math.max(0, Math.cos((step + offs[i][2]) * TAU)) * .6 * walk; legSwing72(body, M, offs[i][0], o.leg, offs[i][1], half, sw, kn, legC, hoofC); }
   if (M.tail) { const sw = Math.sin(t * 1.6) * (o.tailBush ? .15 : .5) * (down ? .1 : 1), T = mM(body, mT(0, o.belly * .9, o.len * .46), mRx(X === 'wolf' ? -.45 : X === 'aurochs' ? -.12 : -2.3), mRz(sw)); hm(T, null, M.tail, X === 'rabbit' ? [.9, .88, .84] : o.tailBush ? mix82(coat, dk, .4) : coat, .2); if (M.tip) hm(mM(T, mT(0, -o.tail * .95, 0)), null, M.tip, X === 'wolf' ? [.12, .11, .1] : dk, .2); if (X === 'aurochs') hm(mM(T, mT(0, -o.tail, 0)), null, M.tuft, [.05, .04, .04], .1); }
   const grazeV = (e.graze72 || 0) > 0 ? -.5 : 0, na = -.5 + grazeV + (down ? .3 : 0) + Math.sin(t * .6) * .03;
   const N = mM(body, mT(0, o.belly * 1.05, -o.len * .42), mRx(na)); hm(N, null, M.neck, coat, .3);
@@ -1021,13 +1015,11 @@ function drawQuad82(B, M, coat, dk, e, step, walk, down, t) {
   const Hd = mM(N, mT(0, o.neck, 0), mRx(-na - .3 + grazeV * .5)); hm(Hd, null, M.head, coat, .3);
   if (X === 'aurochs') { hm(mM(Hd, mT(0, -o.headR * .12, -o.head * .88)), null, M.muzzle, [.38, .35, .32], .25); hm(mM(Hd, mT(0, o.headR * .85, -o.head * .02)), null, M.curl, [.16, .11, .08], .1); }
   if (X === 'wolf') hm(mM(Hd, mT(0, -o.headR * .35, -o.head * .7)), null, M.muzzle, pale, .2);
-  if (X === 'goat') hm(mM(Hd, mT(0, -o.headR * .7, -o.head * .72)), null, M.beard, dk, .1);
   for (const sd of [-1, 1]) {
     hm(mM(Hd, mT(sd * o.headR * .5, o.headR * .35, -o.head * .35)), null, M.eye, X === 'wolf' ? [.72, .55, .18] : [.05, .04, .035], 1.1);
     if (M.ear) { const ew = Math.sin(t * .9 + sd) * .1; hm(mM(Hd, mT(sd * o.headR * .55, o.headR * .72, o.head * .08), mRz(-sd * (X === 'wolf' ? .12 : .3)), mRx(-.2 + ew)), null, M.ear, coat, .2); }
     if (X === 'aurochs') { const Hn = mM(Hd, mT(sd * o.headR * .62, o.headR * .78, -o.head * .05), mRz(-sd * 1.5708)); hm(Hn, null, sd > 0 ? M.hornR : M.hornL, [.8, .74, .6], .35); }
     if (X === 'deer' && (e.q72 || 1) > 1) { const big = (e.q72 || 1) === 3, Bm = mM(Hd, mT(sd * o.headR * .45, o.headR * .9, o.head * .05), mRz(-sd * .42), mRx(.35)), sc = big ? 1 : .45; hm(mM(Bm, mS(sc, sc, sc)), null, M.beam, [.78, .72, .6], .3); if (big) for (const [k, a] of [[.12, -.9], [.26, -.75], [.4, -.6]]) hm(mM(Bm, mT(0, k, 0), mRx(a)), null, M.tine, [.78, .72, .6], .3); }
-    if (X === 'goat') { const Hn = mM(Hd, mT(sd * o.headR * .35, o.headR * .9, o.head * .05), mRz(-sd * .25)); hm(Hn, null, herd ? (sd > 0 ? M.hornRs : M.hornLs) : (sd > 0 ? M.hornR : M.hornL), [.42, .36, .28], .3); }
   }
 }
 { const old = drawQuad72; drawQuad72 = function (B, M) { if (M && M._x) return drawQuad82.apply(this, arguments); return old.apply(this, arguments); }; }

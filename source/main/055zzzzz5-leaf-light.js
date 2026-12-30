@@ -92,11 +92,11 @@ vec3 move16(vec3 p,float h,float w,float ph,float ty,float v,float inst,out floa
  float ff=uTime*uFr.w+dot(p,vec3(3.1,2.3,2.7))+bp;d+=vec3(sin(ff),.6*sin(ff*1.+1.7),cos(ff))*uMw.x*k*w*sw*step(.5,ty);
  return d;}
 `;
-const LEAFVS16 = `precision highp float;attribute vec3 aPos,aNor,aCol;attribute vec4 iA,iB,iC;uniform mat4 uVP;uniform vec3 uCam,uLkF;uniform vec4 uHt,uPk9,uSw,uTip;uniform vec2 uPu9[4];
+const LEAFVS16 = `precision highp float;attribute vec3 aPos,aNor,aCol;attribute vec4 iA,iB,iC;uniform mat4 uVP;uniform vec3 uCam,uLkF;uniform vec4 uHt,uPk9,uSw,uTip,uLy9;uniform vec2 uPu9[4];
 varying vec3 vUv;varying vec4 vK,vTi,vMo;
 ${MOVE16}void main(){float c=cos(iA.w),s=sin(iA.w);vec3 ci=floor(aCol+.0005),cf=clamp((aCol-ci)/.96,0.,1.);float w=max(length(aNor)-1.,0.),inst=rnd16(iA.xz);
  vec3 q=aPos*iB.xyz;if(uPk9.w>0.)q.y*=1.-smoothstep(uPk9.w*.62,uPk9.w,length(iA.xz-uCam.xz));/* the sward (055zzzzzzw) sinks into the ground picture at its rim */float h=max(q.y,0.);vec3 wp=vec3(c*q.x+s*q.z,q.y,-s*q.x+c*q.z)+iA.xyz;float gu,li=iB.w;if(uPk9.w>0.){float ga=floor(iB.w/64.);wp.y+=dot(wp.xz-iA.xz,(vec2(ga,iB.w-ga*64.)-32.)/24.);li=1.;}wp+=move16(wp,h,w,cf.z,ci.z,ci.y,inst,gu);wp+=spring16(iA.xz,h,uMo.w*iB.y);if(uRn16>0.)wp.y+=drop16(cf.z,w*step(.5,ci.z),inst);
- if(uPk9.x>0.){for(int k9=0;k9<4;k9++){vec2 dp9=wp.xz-uPu9[k9];float dd9=length(dp9);float r9=uPk9.y*max(iB.x,.7);if(dd9<r9){float f9=(r9-dd9)/r9;f9=f9*f9*(3.-2.*f9);float hh9=clamp(q.y/uPk9.z,0.,1.);wp.xz+=dp9/(dd9+.05)*f9*uPk9.x*hh9;wp.y-=f9*uPk9.x*.3*hh9*hh9;}}}
+ if(uPk9.x>0.){for(int k9=0;k9<4;k9++){vec2 dp9=wp.xz-uPu9[k9];float dd9=length(dp9);float l9=uLy9[k9],r9=uPk9.y*max(iB.x,.7)*(1.+.5*l9);if(dd9<r9){float f9=(r9-dd9)/r9;f9=f9*f9*(3.-2.*f9);float hh9=clamp(q.y/uPk9.z,0.,1.);wp.xz+=dp9/(dd9+.05)*f9*uPk9.x*hh9;wp.y-=f9*uPk9.x*.3*hh9*hh9+l9*min(1.,f9*2.2)*h*.84;/* a body lies on it: pressed flat, not only parted */}}}
  if(uHt.x>0.){vec2 to=uCam.xz-iA.xz;float dl=length(to)+.001;float seen=dot(normalize(iA.xyz+vec3(0.,2.,0.)-uCam),uLkF);float lean=uHt.x*smoothstep(.86,.3,seen)*smoothstep(46.,8.,dl);float tw=step(.9,fract(sin(floor(uTime*2.3+iA.x*1.7)*12.9898+iA.z*.31)*43758.5453));wp.xz+=to/dl*h*h*.022*lean+vec2(.7,.45)*h*h*.012*tw*uHt.x*sin(uTime*31.+iA.x);}
  vec3 nq=aNor/max(abs(iB.xyz),vec3(.001));vec3 n=normalize(vec3(c*nq.x+s*nq.z,nq.y,-s*nq.x+c*nq.z));
  if(uTip.z!=0.){vec3 r9=wp-iA.xyz;float a9=dot(r9.xz,uTip.xy),b9=r9.y;r9.xz+=uTip.xy*(a9*uTip.w+b9*uTip.z-a9);r9.y=b9*uTip.w-a9*uTip.z;wp=iA.xyz+r9;a9=dot(n.xz,uTip.xy);b9=n.y;n.xz+=uTip.xy*(a9*uTip.w+b9*uTip.z-a9);n.y=b9*uTip.w-a9*uTip.z;}
@@ -251,7 +251,7 @@ function leaf16Pass(pr, leaf, sk, amb, fogNear, fogFar, fogCol) {
   const u = pr.u, A = pr.a, ext = IB.ext, q = S.quality ?? 1; gl.useProgram(pr.p); enableAttrs(A.aPos, A.aNor, A.aCol, A.iA, A.iB, A.iC);
   gl.uniformMatrix4fv(u.uVP, false, mVP); gl.uniform3f(u.uCam, camEx, camEy, camEz); gl.uniform3fv(u.uSkyCol, sk.sc); gl.uniform1f(u.uSkyLevel, sk.lvl); gl.uniform1f(u.uAmb, amb); setFogU(pr, fogNear, fogFar, fogCol); gl.uniform1f(u.uTime, LW16.t);
   { const F = typeof PLANTFEEL16 !== 'undefined' ? PLANTFEEL16 : null; if (u.uWt16) gl.uniform2f(u.uWt16, F ? F.wet : 0, F ? F.dew : 0); if (u.uEn16) gl.uniform1f(u.uEn16, F ? F.end : 1e5); }
-  const pu = u['uPu9[0]'] || u.uPu9; if (pu) gl.uniform2fv(pu, F119.pu); gl.uniform4f(u.uTip, 0, 0, 0, 1);
+  const pu = u['uPu9[0]'] || u.uPu9; if (pu) gl.uniform2fv(pu, F119.pu); if (u.uLy9) gl.uniform4fv(u.uLy9, VX89.lie); gl.uniform4f(u.uTip, 0, 0, 0, 1);
   if (leaf) { gl.uniform1i(u.uLeaf16, 0); if (u.uForm16) gl.uniform1i(u.uForm16, 2); gl.uniform1f(u.uQ16, LEAF16.form ? 1 : 0); gl.uniform1f(u.uTs, LW16.t); } else gl.uniform1i(u.uBark16, 0);
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, leaf ? LEAF16.tex : LEAF16.bark);
   if (leaf) { gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, LEAF16.form); gl.activeTexture(gl.TEXTURE0); }

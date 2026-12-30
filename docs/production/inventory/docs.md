@@ -79,8 +79,8 @@
 | [docs/PALE-FACES.md](../../PALE-FACES.md) | 6307 |
 | [docs/PALE-FEEDING.md](../../PALE-FEEDING.md) | 8258 |
 | [docs/PALE-PERFORMANCE.md](../../PALE-PERFORMANCE.md) | 10066 |
-| [docs/PERFORMANCE-MISTAKES.md](../../PERFORMANCE-MISTAKES.md) | 30067 |
-| [docs/PERFORMANCE.md](../../PERFORMANCE.md) | 45532 |
+| [docs/PERFORMANCE-MISTAKES.md](../../PERFORMANCE-MISTAKES.md) | 31065 |
+| [docs/PERFORMANCE.md](../../PERFORMANCE.md) | 47353 |
 | [docs/PLACE-SOUND.md](../../PLACE-SOUND.md) | 4631 |
 | [docs/PLANTS.md](../../PLANTS.md) | 51879 |
 | [docs/RIVER-BATHING.md](../../RIVER-BATHING.md) | 5051 |
@@ -110,4 +110,4 @@
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
 | [docs/opening-music.md](../../opening-music.md) | 2970 |
 | [docs/raid-four-80.md](../../raid-four-80.md) | 2833 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 99801 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 102613 |

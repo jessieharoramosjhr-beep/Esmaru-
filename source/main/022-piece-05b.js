@@ -8,7 +8,7 @@
    5. Moths: at night, small moths circle every lamp, torch and lit door within reach.
    6. Sun motes: dust that drifts and catches the light when you look toward a low sun.
    All of it respects Settings > Drawn motion (1, 2, 5, 6), Living fire (4), Drawn look (3) and Reduce motion. */
-const VX89 = { pu: new Float32Array(8), puLoc: null, puProg: null, dust: [], dustT: new WeakMap(), lamps: [], lampT: 0, motes: [], smoke: [] };
+const VX89 = { pu: new Float32Array(8), lie: new Float32Array(4), puLoc: null, puProg: null, dust: [], dustT: new WeakMap(), lamps: [], lampT: 0, motes: [], smoke: [] };
 const live89 = () => S.motion84 !== false; /* Reduce motion (on by default) means fewer particles and no camera shake, not a still world */
 const few89 = () => S.reduce ? .55 : 1;
 /* ---- 1. plants part around feet (patches the instanced shader before v84's gust patch sees it) ---- */
@@ -19,11 +19,11 @@ const few89 = () => S.reduce ? .55 : 1;
   }
   return old.call(this, vs, fs); }; }
 function pushers89() {
-  const a = VX89.pu; for (let i = 0; i < 8; i++) a[i] = 1e5; if (!live89() || IN.on || CAS.on) return a;
+  const a = VX89.pu; for (let i = 0; i < 8; i++) a[i] = 1e5; const L = VX89.lie; L[0] = L[1] = L[2] = L[3] = 0; if (!live89() || IN.on || CAS.on) return a;
   let n = 0; if (!bmOn) { a[0] = P.x; a[1] = P.z; n = 1; }
   const near = []; const add = e => { if (!e || e.dead || e.hidden) return; const d = (e.x - camEx) ** 2 + (e.z - camEz) ** 2; if (d < 400) near.push([d, e]); };
   try { for (const e of villagers()) add(e); for (const e of ents) if (e.type !== 'villager') add(e); } catch (_) {}
-  near.sort((p, q) => p[0] - q[0]); for (const [, e] of near) { if (n >= 4) break; a[n * 2] = e.x; a[n * 2 + 1] = e.z; n++; } return a;
+  near.sort((p, q) => p[0] - q[0]); for (const [, e] of near) { if (n >= 4) break; a[n * 2] = e.x; a[n * 2 + 1] = e.z; L[n] = (e.carcass72 || e.down72) && e.hold111 !== 1 ? 1 : 0; n++; }   /* 30 Dec: a body presses the grass flat (055zzzzz5) */ return a;
 }
 function setPushers89() {
   const pr = IB.prog; if (!pr || !pr.p) return; if (VX89.puProg !== pr.p) { VX89.puProg = pr.p; VX89.puLoc = gl.getUniformLocation(pr.p, 'uPu[0]') || gl.getUniformLocation(pr.p, 'uPu'); }

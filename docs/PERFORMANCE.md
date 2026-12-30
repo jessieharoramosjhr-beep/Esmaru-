@@ -314,6 +314,24 @@ What it was, the dearest first:
 
 `tests/made-once.cjs` plays it and asks who was made, and whether twice.
 
+## The goats (1.14.66)
+**[M]** Work sheet 46. Walking and turning for 70 seconds from Ralena's spring with goats about, as an iPhone 13, with `tools/perf/play.cjs` (`FROM=spring SECS=70 WALK=1`), alone on this computer. Before is main with the old
+hand-built goats (1.14.63). Thousandths of a second a picture, from the moment the dark has lifted; a phone needs more, by its own measure, but the same things.
+
+| | Pictures | Half under | 9 of 10 under | 99 of 100 under | Longest | Over 40 |
+|---|---|---|---|---|---|---|
+| Walking from the spring | 1963 → 1831 | 7.9 → **6.9** | 15.3 → **13.6** | 27.3 → **26.4** | 61 → **54** | 4 → **3** |
+
+Nobody has timed this on a real phone.
+
+- **What a goat costs:** 15,500 triangles near, 4,000 from 7.5 m (4.5 m on a phone), 930 from 24 m (16 m); loose fur only to 10 m (6 m), thinner with the distance. Three goats close by: 9 draws, 66,000 triangles on a phone, 145,000 on a computer,
+  half a thousandth to one thousandth of a second of script.
+- **Its files (7 to 7.6 MB) are asked for before a goat is seen:** within 130 m, or 15 s after the first picture; they go to the chip a piece a picture. Its two pictures have pressed twins (`tools/astc/press.py`): 6 MB on the chip
+  instead of 11, and ten decibels nearer to the original than the half-size pictures a phone would get. (The walk above was timed before the twins were there.) The old shapes were made at first sight, in one picture of
+  72 to 101 thousandths.
+- **The first try was slower than the old goats** (9.6 and 17.8 instead of 7.9 and 15.3), and it was not the goats: the list of tree trunks of `055zzzzzzzb` was laid out anew again and again for a rounding. See
+  [Performance mistakes](PERFORMANCE-MISTAKES.md). Measure before and after with the same walk, or the wrong thing gets the blame.
+
 ## Rules for everything new
 1. **Never ask the chip** (`getParameter`, `isEnabled`, `getUniform`, `getError`, `readPixels`, `checkFramebufferStatus`)
    while playing. The layer answers the common ones; the others still stop the game.
