@@ -850,7 +850,7 @@ function updateHUD(dt){
   $('#clock').innerHTML=(night?'Night ':'Day ')+dayCount+' · '+String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')+'<small>'+(town.hall?calTag()+' · ':'')+nxt+'</small>'}
 /* goals */
 const GOALS=[
- {id:'crate',txt:'Search the old keep: open the supply crate (aim and press USE)',done:()=>G.crate},
+ {id:'crate',txt:'Open the cask that came off the ship (aim and press USE)',done:()=>G.crate},
  {id:'log',txt:'Gather wood: hold INTERACT on a tree trunk',done:()=>G.log>0},
  {id:'planks',txt:'Open Bag > Craft and make planks',done:()=>G.planks},
  {id:'bench',txt:'Craft a workbench and place it',done:()=>G.bench},
@@ -1039,7 +1039,7 @@ function startGame(newMode,cont){
       step()},30)},30)}
 function finishStart(loaded){mode=mode;applySettings();hideScreen();running=true;inMenu=false;paused=false;setHud(true);
   $('#stats').style.display=isCreative()?'none':'grid';$('#mood').style.display='none';syncTerrainButton();terrainMode(false);refreshHotbar();checkGoals();renderGoals();clockT=0;resize();
-  if(!loaded)toast('hello',isCreative()?'Sandbox. Open the Build Book to start building. Hold Menu for Creative tools.':'You rowed across from the mainland to escape the king. Open your supply crate in the clearing using Interact.',7000);if(!loaded)tutNewGame();
+  if(!loaded)toast('hello',isCreative()?'Sandbox. Open the Build Book to start building. Hold Menu for Creative tools.':'You rowed across from the mainland to escape the king. Your supplies are in the cask near the fire. Open it with Interact.',7000);if(!loaded)tutNewGame();
   if(matchMedia('(pointer:fine)').matches&&!matchMedia('(pointer:coarse)').matches){try{$('#look').requestPointerLock()}catch(_){}}}
 let last=performance.now(),saveT=25;
 function tick(dt){

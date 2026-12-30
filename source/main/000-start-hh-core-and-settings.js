@@ -506,8 +506,7 @@ function buildRuins(cx,cz,gy,H){
     for(let y=hn+1;y<=Math.min(SY-1,Math.max(h0,hn)+14);y++)world[IDX(x,y,z)]=AIR;
     for(let y=0;y<=hn;y++){const i=IDX(x,y,z);if(y===hn)world[i]=GRASS;else if(y>h0||!world[i]||world[i]===WATER)world[i]=DIRT}
     H[x+z*SX]=hn;terrainHeights[x+z*SX]=hn}
-  // a fresh clearing: no ruins, just the supply crate you rowed over with and a few stones for a fire ring
-  world[IDX(cx-2,gy+1,cz-2)]=BID.crate;
+  // a fresh clearing. The supply crate that lay here as a block is gone (30 Dec 2026): its supplies are in the ship's cask, 055zzzzzzzzf
   spawn.x=cx+.5;spawn.z=cz+8.5;spawn.y=gy+1.01;spawn.crateX=cx;spawn.crateZ=cz;spawn.gy=gy;spawn.cx=cx;spawn.cz=cz;spawn.hallX=cx+5;spawn.hallZ=cz+10}
 function scatterRuins(H){
   let made=0;for(let k=0;k<40&&made<5;k++){const x=(10+hash3(k,31,1,SEED)*(SX-26))|0,z=(10+hash3(k,32,1,SEED)*(SZ-26))|0;

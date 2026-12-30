@@ -96,14 +96,14 @@ void main(){vec3 V=normalize(uCam-vW);if(vK>.5){float x=vK-1.5,y=vL.y*7.+uT*5.5,
   function solid(p, on) { for (const [x, z] of propCells(p.t, p.x, p.z, p.rot)) for (let k = 0; k < p.t.hc; k++) { const i = IDX(x, p.y + k, z); if (on) { pcell.set(i, p); if (p.t.block) psolid[i] = 1; } else { pcell.delete(i); psolid[i] = 0; } } }
   const bare = t => Object.assign({}, t, { parts: [], emit: 0, light: 0, warm: false });
   function hide() {
-    if (C.hidden) return; C.hidden = { props: [], crate: -1 };
+    if (C.hidden) return; C.hidden = { props: [] };
     for (const p of props) { if (p.tid === 'hall') { C.hidden.props.push({ p, t: p.t, hall: true }); p.t = flagless(p.t); continue; } if (!founding(p)) continue; const h = { p, t: p.t, L: lights.get(p.lightKey) }; solid(p, false); if (h.L) { lights.delete(p.lightKey); relight(h.L.x, h.L.y, h.L.z, h.L.r); } p.t = bare(p.t); C.hidden.props.push(h); }
-    const i = IDX(spawn.cx - 2, spawn.gy + 1, spawn.cz - 2); if (world[i] === BID.crate) { world[i] = AIR; C.hidden.crate = i; markBox(spawn.cx - 3, spawn.gy, spawn.cz - 3, spawn.cx - 1, spawn.gy + 2, spawn.cz - 1); } CEM63.dirty = true; syncCemetery63(); worldVer++;
+    CEM63.dirty = true; syncCemetery63(); worldVer++;
   }
   function back() {
     const H = C.hidden; if (!H) return; C.hidden = null;
     for (const h of H.props) { if (!props.includes(h.p)) continue; h.p.t = h.t; if (h.hall) continue; solid(h.p, true); if (h.L) { lights.set(h.p.lightKey, h.L); relight(h.L.x, h.L.y, h.L.z, h.L.r); } }
-    if (H.crate >= 0 && world[H.crate] === AIR) { world[H.crate] = BID.crate; markBox(spawn.cx - 3, spawn.gy, spawn.cz - 3, spawn.cx - 1, spawn.gy + 2, spawn.cz - 1); } CEM63.dirty = true; syncCemetery63(); worldVer++;
+    CEM63.dirty = true; syncCemetery63(); worldVer++;
   }
   function list() {
     if (C.ver === worldVer) return C.list; C.ver = worldVer; C.list.length = 0; let sp = null; const h = town.hall;

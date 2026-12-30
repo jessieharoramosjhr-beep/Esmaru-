@@ -141,7 +141,7 @@ const tut={on:false,step:0,start:null,flags:{},done:false};
 const tutCount=k=>{let n=0;for(let i=0;i<zone.length;i++)if(zone[i]===k)n++;return n};
 const TUT=[
  {t:'Look around',d:'Walk with the left stick and look around with the right stick.',hl:null,done:()=>tut.start&&Math.hypot(P.x-tut.start[0],P.z-tut.start[1])>6},
- {t:'Open your supply crate',d:'You rowed here with one crate of supplies. It sits in the clearing. Aim at it and press USE.',hl:'#bPlace',done:()=>G.crate},
+ {t:'Open the ship\'s cask',d:'You rowed here with one cask of supplies. It stands in the clearing. Aim at it and press USE.',hl:'#bPlace',done:()=>G.crate},
  {t:'Gather wood',d:'Aim at a tree trunk and hold INTERACT. Logs go into your bag.',hl:'#bMine',done:()=>G.log>0},
  {t:'Plan a shelter',d:'Open the Guide from the Menu, choose Blueprints, open the Wild tab and choose the Lean-to Shelter. Aim at open ground and press A to place it.',hl:'#bBuild',done:()=>G.bpl},
  {t:'Build it',d:'Walk to the little flag on the blueprint and press USE. Your logs go in piece by piece. Keep chopping and adding until it is finished.',hl:'#bPlace',done:()=>G.bpdone},

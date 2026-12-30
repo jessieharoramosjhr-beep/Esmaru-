@@ -270,7 +270,7 @@ function l116Casters(cx, cz) {
       let yaw = 0; try { const M = typeof IB82 !== 'undefined' && IB82.M[m]; if (M && M.yaw) yaw = hash81(Math.floor(x * 4), Math.floor(z * 4), 77) * 6.2832; } catch (_) {}
       l116Add(m, x, y, z, yaw, q[4], q[5], q[6]); n++; }
   }
-  for (const p of props) { const dx = p.cx - cx, dz = p.cz - cz; if (dx * dx + dz * dz > R2 || !p.t || !p.t.parts) continue; const a = (p.rot || 0) * Math.PI / 2, c = Math.cos(a), s = Math.sin(a);
+  for (const p of props) { const dx = p.cx - cx, dz = p.cz - cz; if (dx * dx + dz * dz > R2 || !p.t || !p.t.parts) continue; const a = (p.rot || 0) * Math.PI / 2, c = Math.cos(a), s = Math.sin(a); if (HH.made16 && HH.made16.on && HH.made16.cast(p, p.visualYaw1 ?? a)) { n++; continue; }
     for (const q of p.t.parts) { if (q[7]) continue; const lx = q[0], lz = q[2]; l116Add('box', p.cx + c * lx + s * lz, p.y + q[1], p.cz - s * lx + c * lz, a, q[3], q[4], q[5]); n++; } }
   const RP = 40 * 40;
   for (const e of ents) { const dx = e.x - cx, dz = e.z - cz; if (dx * dx + dz * dz > RP || !l116Still(e)) continue;

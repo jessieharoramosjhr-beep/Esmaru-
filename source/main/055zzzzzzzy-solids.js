@@ -15,7 +15,7 @@
    Cost: with no shape on this island one comparison. Else the shapes lie in a net of 4 m squares and only those of the square are asked. Nothing is made while playing (docs/PERFORMANCE-MISTAKES.md). */
 HH.solid16 = (() => {
   const KEPT = /*SOLIDS16*/[]/*END*/;
-  const M = { err: null, any: false, n: 0, kept: KEPT.slice(), here: [], shot: [] }, { sin, cos, min, max, abs, hypot, sqrt, floor, PI } = Math, RAD = PI / 180, CELL = 4, STEP = .5, SKIN = .0001, NONE = -1e9; let L = [], LIVE = [], NET = new Map(), opens = 0, pn = -1, sd = null;
+  const M = { err: null, any: false, n: 0, kept: KEPT.slice(), here: [], shot: [], more: [] /* shapes other modules lay round what they built: f(list, make, frame) when the pieces on the island change */ }, { sin, cos, min, max, abs, hypot, sqrt, floor, PI } = Math, RAD = PI / 180, CELL = 4, STEP = .5, SKIN = .0001, NONE = -1e9; let L = [], LIVE = [], NET = new Map(), opens = 0, pn = -1, sd = null;
   const bad = (w, e) => { if (!M.err) { M.err = w + ': ' + String(e && e.stack || e).slice(0, 300); try { logErr(M.err, 'solid16'); } catch (_) {} } }, cl = (v, a, b) => v < a ? a : v > b ? b : v;
 
   /* ---------- a shape in the world ---------- */
@@ -61,11 +61,11 @@ HH.solid16 = (() => {
   const FP = new Float64Array(16); M.frame = (p, o) => { const m = o || FP, y = p.visualYaw1 != null ? p.visualYaw1 : (p.rot || 0) * PI / 2, c = cos(y), s = sin(y); m.fill(0); m[0] = c; m[2] = -s; m[5] = 1; m[8] = s; m[10] = c; m[12] = p.cx; m[13] = p.y; m[14] = p.cz; m[15] = 1; return m; };
   const put = o => { const a = floor((o.x - o.R - .6) / CELL), b = floor((o.x + o.R + .6) / CELL), c = floor((o.z - o.R - .6) / CELL), d = floor((o.z + o.R + .6) / CELL); for (let j = c; j <= d; j++) for (let i = a; i <= b; i++) { const k = i + j * 4096; let q = NET.get(k); if (!q) NET.set(k, q = []); q.push(o); } };
   function gather() {
-    pn = props.length; sd = SEED; L = []; LIVE = []; NET = new Map(); opens = 0; const all = M.kept.concat(M.here); let byProp = null;
+    M.stale = false; pn = props.length; sd = SEED; L = []; LIVE = []; NET = new Map(); opens = 0; const all = M.kept.concat(M.here); let byProp = null;
     for (const s of all) try { if (s.on && s.on.who) LIVE.push({ s, o: make(s, null), t: -1e9 }); else if (s.on && s.on.prop) (byProp || (byProp = [])).push(s); else if (s.seed == null || s.seed === SEED) L.push(make(s, null)); } catch (e) { bad('shape', e); }
-    if (byProp) for (const p of props) for (const s of byProp) if (p.tid === s.on.prop) L.push(make(s, M.frame(p))); for (const s of M.shot) L.push(s); for (const o of L) { put(o); if (o.open) opens++; } M.n = L.length; M.any = !!(L.length || LIVE.length);
+    if (byProp) for (const p of props) for (const s of byProp) if (p.tid === s.on.prop) L.push(make(s, M.frame(p))); for (const s of M.shot) L.push(s); for (const f of M.more) try { f(L, make, M.frame); } catch (e) { bad('more', e); } for (const o of L) { put(o); if (o.open) opens++; } M.n = L.length; M.any = !!(L.length || LIVE.length);
   }
-  M.gather = gather; const fresh = () => { if (pn !== props.length || sd !== SEED) gather(); };
+  M.gather = gather; const fresh = () => { if (M.stale || pn !== props.length || sd !== SEED) gather(); };
   const cellOf = (x, z) => NET.get(floor(x / CELL) + floor(z / CELL) * 4096), clockNow = () => performance.now();
   /* the parts of somebody's body move with them: where they were drawn last. Only asked while there is such a shape */
   HH.on('drawHumanMesh:after', function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, o, Q) { if (!LIVE.length || !dn || Q && Q.vp === mCAS || o && (o.viewmodel63 || o.armsOnly63 || o.eyes16)) return; for (const q of LIVE) { const w = q.s.on; if (w.cast ? dn.castId === w.cast : dn.uid === w.uid) { const m = HM.w[w.bone | 0]; if (m) { make(q.s, m, q.o); q.t = clockNow(); } } } }, { id: 'claudeA/solid16:bodies', owner: 'claudeA', order: 240001 });
@@ -84,7 +84,7 @@ HH.solid16 = (() => {
   /* a low edge: up on it, if it is low all the way and there is room above it */
   const FAN = [[1, 0], [.77, .64], [.77, -.64], [.17, .98], [.17, -.98]];
   function up(e, o, X, Z, ux, uz, hw, h) { let t = NONE; const r = hw + .03; for (let k = 0; k < 5; k++) { const f = FAN[k][0] * r, s = FAN[k][1] * r; t = max(t, top(o, X + ux * f - uz * s, Z + uz * f + ux * s)); } t = max(t, top(o, X + ux * (hw + .3), Z + uz * (hw + .3))); if (t <= e.y + .001 || t > e.y + STEP || hit(X, t + SKIN, Z, hw, h)) return false; e.x = X; e.z = Z; e.y = t + SKIN; e.onGround = true; e.hitX = e.hitZ = false; return true; }
-  { const was = moveBody; moveBody = function (e, dx, dy, dz, hw, h) { if (!M.any) { if (M.kept.length + M.here.length) fresh(); if (!M.any) return was.apply(this, arguments); } fresh(); const w0 = who, x0 = e.x, z0 = e.z, g = e.onGround; who = e; try { const r = was.apply(this, arguments);
+  { const was = moveBody; moveBody = function (e, dx, dy, dz, hw, h) { if (!M.any) { if (M.kept.length + M.here.length + M.more.length) fresh(); if (!M.any) return was.apply(this, arguments); } fresh(); const w0 = who, x0 = e.x, z0 = e.z, g = e.onGround; who = e; try { const r = was.apply(this, arguments);
       if ((e.hitX || e.hitZ) && !e.flying && !inside()) { const X = x0 + dx, Z = z0 + dz, l = hypot(dx, dz), o = l > 1e-5 && hit(X, e.y, Z, hw, h); if (o && !(g && dy <= 0 && !e.inWater && up(e, o, X, Z, dx / l, dz / l, hw, h))) { /* along its side: what is left of the step, less what goes into it */
         far(o, e.x, cl(o.y, e.y + .3, e.y + h - .3), e.z); const n = hypot(N[0], N[2]); if (n > .2) { const nx = N[0] / n, nz = N[2] / n, rx = X - e.x, rz = Z - e.z, q = rx * nx + rz * nz; if (q < 0) { const sx = rx - nx * q, sz = rz - nz * q; if (sx * sx + sz * sz > 1e-7) { const a = e.hitX, b = e.hitZ, og = e.onGround; was.call(this, e, sx, 0, sz, hw, h); e.hitX = e.hitX || a; e.hitZ = e.hitZ || b; e.onGround = e.onGround || og; } } } } } return r; } finally { who = w0; } }; }
   { const was = standOK; standOK = function (x, y, z) { const r = was.apply(this, arguments); return r && M.any && hit(x + .5, y + .02, z + .5, .25, 1.6) ? false : r; }; }
@@ -97,7 +97,7 @@ HH.solid16 = (() => {
   /* the shapes of a shot or a scene, already in the world, for as long as it lasts */
   M.lend = list => { M.shot = list || []; gather(); };
   try { if (localStorage.getItem(KEY)) M.here = JSON.parse(localStorage.getItem(KEY)); } catch (_) { M.here = []; }
-  setInterval(() => { try { if (running && (M.kept.length || M.here.length)) fresh(); } catch (_) {} }, 1000);
+  setInterval(() => { try { if (running && (M.kept.length || M.here.length || M.more.length)) fresh(); } catch (_) {} }, 1000);
   return M;
 })();
 /* ===================== [SOLIDS 16] END ===================== */
