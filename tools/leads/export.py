@@ -67,8 +67,9 @@ def skin_block(z, ring, shade=None, joints=None, cut=WRIST_CUT, at=None):
     return r, I, int(head.sum()) * 3, sc
 
 
-def eye_block(z, rows=18, cols=28, mid=(0, 1.505, .04)):
-    """the front of each eyeball, and how open every point of it is between her lids at rest"""
+def eye_block(z, rows=18, cols=28, mid=(0, 1.505, .04), under=0.):
+    """the front of each eyeball, and how open every point of it is between her lids at rest. under: what lies just beneath a lid gets this share of the light beside it. Without it such a point is black, and when a frown or a
+    glance draws the lid away its row of points shows as small black teeth along the lashes (seen on Halen Reed close up, 29 Dec 2026)"""
     P, I, part = z['P'], z['I'], z['part']; near = (np.abs(P[I].mean(1) - np.array(mid)) < [.075, .035, .05]).all(1); t = BVHTree.FromPolygons(P.tolist(), I[near].tolist()); k = np.arange(40) + .5; ph = np.arccos(1 - k / 40); th = np.pi * (1 + 5 ** .5) * k; D = np.stack([np.cos(th) * np.sin(ph), np.sin(th) * np.sin(ph), np.cos(ph)], 1); pts, idx = [], []
     for s, (x, y, zz, r) in enumerate(z['eyes']):
         base = len(pts)
@@ -78,7 +79,10 @@ def eye_block(z, rows=18, cols=28, mid=(0, 1.505, .04)):
                 for q in range(40): h = t.ray_cast(o, Vector(R[q]), .03); m += D[q, 2] * (1 if h[0] is None else min(1, h[3] / .03) ** .8)
                 pts.append((*p, m / D[:, 2].sum(), s))
                 if i < rows: c, d, e, f = base + i * cols + j, base + i * cols + (j + 1) % cols, base + (i + 1) * cols + j, base + (i + 1) * cols + (j + 1) % cols; idx += [(c, e, f), (c, f, d)]
-    Q = np.array(pts); r = np.zeros(len(Q), dtype=[('p', '<f4', 3), ('a', 'u1'), ('s', 'u1'), ('_', 'u1', 2)]); r['p'] = Q[:, :3] * G; r['a'] = np.round(Q[:, 3].clip(0, 1) * 255); r['s'] = Q[:, 4]; return r, np.array(idx)
+    Q = np.array(pts)
+    if under:
+        for s in (0, 1): k = np.flatnonzero(Q[:, 4] == s); a = Q[k, 3]; d = np.linalg.norm(Q[k, None, :3] - Q[None, k, :3], axis=2) * 1000; Q[k, 3] = np.maximum(a, under * (a[None] * np.clip((3.4 - d) / 1.6, 0, 1)).max(1))
+    r = np.zeros(len(Q), dtype=[('p', '<f4', 3), ('a', 'u1'), ('s', 'u1'), ('_', 'u1', 2)]); r['p'] = Q[:, :3] * G; r['a'] = np.round(Q[:, 3].clip(0, 1) * 255); r['s'] = Q[:, 4]; return r, np.array(idx)
 
 
 def hair_block(z, brows): return pack_hairs(*hair_list(z, brows))

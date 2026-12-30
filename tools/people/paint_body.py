@@ -177,6 +177,12 @@ class Body:
         s.red += lg * (.10 * (1 - S(an + .05, kn, y)) - .20 * ga(th, -8, 16) * (y < kn - .05) * S(an + .05, an + .10, y)); s.red += .17 * S(.35, .75, f.foot) + .20 * fore * (1 - S(wr, wr + .09, y)); s.dry += .30 * lg * ga(th, 0, 45) * g1(y, .32, .12) + .20 * S(.35, .75, f.foot)
         s.fore, s.shin, s.vee, s.am, s.lg = fore, shin, vee, am, lg
 
+    def parts(s):
+        """hue=dict(upper=, fore=, leg=, foot=): what else one part of him is, in the logarithm of linear light (red, green, blue), read off his own sheets against his face and never a shade"""
+        h = s.o.get('hue')
+        if not h: return 0.
+        f, el = s.f, s.O[4, 1]; am, lg, ft = S(.35, .75, f.arm), S(.35, .75, f.leg), S(.35, .75, f.foot); lo = 1 - S(el - .02, el + .06, s.Q[:, 1] if hasattr(s, 'Q') else s.P[:, 1]); lg = lg * (1 - ft); return sum((w[:, None] * np.array(h.get(k, (0., 0., 0.)), float) for k, w in dict(upper=am * (1 - lo), fore=am * lo, leg=lg, foot=ft).items()), 0.)
+
     def mottle(s):
         """no skin is one colour: patches of more and less brown and, apart from them, of more and less blood, from a hand's breadth down to a pinhead; on thighs, arms and lower legs
         a faint net where the blood runs slower"""
@@ -303,13 +309,13 @@ class Body:
     def paint(s, out, form=None):
         import skin; L = skin.person(s.slug); f, P, O = s.f, s.P, s.O; y, ax = f.y, f.ax; arm = f.arm; edge = s.noise(P, .030, 71) * .0035 + s.noise(P, .006, 72) * .0009; hip, waist = O[7, 1], O[0, 1]; hi, lo = s.o['linen']; top = waist + hi - .012 * S(-.02, .10, f.z) + edge; low = hip + lo + .070 * S(.03, .17, ax) + edge; s.linen = S(-.0006, .0006, y - low) * S(-.0006, .0006, top - y) * (arm < .5)
         s.built = __import__('anatomy') if form is not None else None; s.nail = np.zeros(s.n); s.zones(); s.mottle(); s.nipples(); s.navel(); s.folds(); s.veins(); s.feet(); s.marks(); s.hairs()
-        base = np.log(lin(np.asarray(L.tone, float))) + [-.035, -.045, -.05]; s.cr = s.cr.clip(0, 1); col = base + s.brown[:, None] * BROWN + s.red[:, None] * RED + s.dry[:, None] * DRY * (.35 + .5 * s.noise(P, .004, 51))[:, None].clip(0, 1) * .55 + s.c + s.cr[:, None] * [-.13, -.21, -.21]
+        base = np.log(lin(np.asarray(L.tone, float))) + [-.035, -.045, -.05]; s.cr = s.cr.clip(0, 1); col = base + s.parts() + s.brown[:, None] * np.array(s.o.get('brown', BROWN)) + s.red[:, None] * RED + s.dry[:, None] * DRY * (.35 + .5 * s.noise(P, .004, 51))[:, None].clip(0, 1) * .55 + s.c + s.cr[:, None] * [-.13, -.21, -.21]
         # points of brown, pale points between them, as many as there are picture elements to hold them: what makes skin skin at arm's length
         q = GF(np.random.default_rng(s.o['seed'] + 41).normal(size=(s.W, s.W)), .62)[s.m]; q /= q.std(); col += ((np.clip(q - 1.15, 0, 1.6) * .115 - np.clip(-q - 1.5, 0, 1.3) * .050 + q * .010) * (1 - s.nail) * s.o['mottle'])[:, None] * [-.62, -1., -1.12]
         pore = rib(s.noise(s.Pn, .0015, 52), 2.2) * .6 + .4 * s.noise(s.Pn, .0011, 53); col += (pore * .075 * (1 - s.nail))[:, None] * [-.7, -1, -1.05]; dust = getattr(s, 'dust', np.zeros(s.n))[:, None]; col = np.log(np.exp(col) * (1 - .62 * dust) + .62 * dust * np.array([.150, .108, .072])); col = np.log(np.exp(col) * (1 - s.ink) + s.ink * np.array([.030, .0185, .0120]))
         # shine: oil on chest, shoulders and back, dry on elbows, knees, shins, heels
         o_dull = s.o.get('dull', 0.); ro = .485 + o_dull + s.R - .050 * f.trunk * S(1.22, 1.34, y) - .035 * s.am * S(1.26, 1.36, y) + .13 * s.dry.clip(0, 1.2) + .05 * s.cr + .10 * dust[:, 0]; ro = ro * (1 - s.nail) + (.27 + .05 * s.noise(P, .002, 54)) * s.nail
-        col, ro = s.seam(col, ro, out); hide = np.log(lin(np.array(s.o['wrap']) / 255.)) + (s.noise(P, .022, 73) * .06 + s.noise(P, .0035, 74) * .05 + .05 * np.sin(y * 3600) * np.sin((ax + f.z) * 3600))[:, None]; on = s.linen[:, None]; col = col * (1 - on) + hide * on; ro = ro * (1 - on[:, 0]) + .8 * on[:, 0]; s.H *= 1 - s.linen
+        col, ro = s.seam(col, ro, out); col = s.o['over'](s, col) if s.o.get('over') else col; hide = np.log(lin(np.array(s.o['wrap']) / 255.)) + (s.noise(P, .022, 73) * .06 + s.noise(P, .0035, 74) * .05 + .05 * np.sin(y * 3600) * np.sin((ax + f.z) * 3600))[:, None]; on = s.linen[:, None]; col = col * (1 - on) + hide * on; ro = ro * (1 - on[:, 0]) + .8 * on[:, 0]; s.H *= 1 - s.linen
         # the slopes: how the height changes along the picture and down it, over the true length of a picture element there
         Hm = grow(s.flat(s.H), s.m); da, db = np.gradient(GF(Hm, .30)); su, sv = -db[s.m] / (s.lu * 1000), da[s.m] / (s.lv * 1000)
         if form is not None: a = np.load(form) if isinstance(form, str) else form; a = a if a.shape[0] == s.W else np.repeat(np.repeat(a, 2, 0), 2, 1); a = s.gentle(a); su, sv = su + a[:, 0] * (1 - s.linen), sv + a[:, 1] * (1 - s.linen)
@@ -325,7 +331,8 @@ class Body:
     def seam(s, col, ro, out):
         """matched to the head's two pictures all the way round the neck, fading out over seven centimetres, so no line shows"""
         P0, UV, nh, P, W = s.P0, s.UV, s.nh, s.P, s.W; pic = lambda n: np.asarray(Image.open(out + '/' + n).convert('RGB')) / 255.; hd = pic('skin.png'); f, inv = weld(P0, 2e-5); own = np.zeros((len(f), 2), int) - 1; own[inv[np.arange(nh)], 0] = np.arange(nh); own[inv[np.arange(nh, len(P0))], 1] = np.arange(nh, len(P0)); q = own[(own >= 0).all(1)]
-        at = lambda im, uv: np.stack([map_coordinates(im[..., c], [(1 - uv[:, 1]) * im.shape[0] - .5, uv[:, 0] * im.shape[1] - .5], order=1, mode='nearest') for c in range(im.shape[2])], 1); soft = lambda a: np.stack([GF(a[..., c], 6) for c in range(3)], 2); want = np.log(lin(at(soft(hd), UV[q[:, 0]])).clip(1e-4)); rough = at(soft(pic('skin-n.png')), UV[q[:, 0]])[:, 2]; at3 = P0[q[:, 1]]
+        at = lambda im, uv: np.stack([map_coordinates(im[..., c], [(1 - uv[:, 1]) * im.shape[0] - .5, uv[:, 0] * im.shape[1] - .5], order=1, mode='nearest') for c in range(im.shape[2])], 1); hw = hd.shape[0]; I = s.z['I']; I = I[(I < nh).all(1)]; I = I[(s.z['part'][:nh][I] == 0).all(1)]; on = raster(UV[:nh], I, hw, hw, np.ones((nh, 1)))[1].astype(float); near = GF(on, 6) + 1e-4; soft = lambda a: np.stack([GF(a[..., c] * on, 6) / near for c in range(3)], 2)          # softened among the skin's own picture elements only: the gums lie right beside the neck in that picture, and their pink ran into the body (Halen had a pink ring at the root of his neck, 29 Dec 2026)
+        want = np.log(lin(at(soft(hd), UV[q[:, 0]])).clip(1e-4)); rough = at(soft(pic('skin-n.png')), UV[q[:, 0]])[:, 2]; at3 = P0[q[:, 1]]
         d, j = cKDTree(at3).query(P, k=6); e = 1 / (d + .001) ** 2; e /= e.sum(1, keepdims=True); fall = (1 - S(.0, .070, d[:, 0])) * (s.f.arm < .4); own_px = s.tree.query(at3, k=24)[1]; step = []
         for _ in range(4): D = want - col[own_px].mean(1); step.append(float(np.abs(D).mean().round(4))); col = col + (D[j] * e[..., None]).sum(1) * fall[:, None]
         D = rough - ro[own_px].mean(1); ro = ro + (D[j] * e).sum(1) * fall; print('seam points', len(q), 'colour step, round by round', step, 'roughness step', float(np.abs(D).mean().round(3))); return col, ro

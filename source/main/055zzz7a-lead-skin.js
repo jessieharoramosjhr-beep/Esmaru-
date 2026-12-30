@@ -27,7 +27,7 @@ const LEADSKIN16 = (() => {
   api.glsl = `
 uniform vec3 uSkyCol,uLight,uSky;uniform float uAmbient,uLevel,uKeyStrength,uBounce;
 vec3 lsG,lsF,lsC,lsD,lsP;float lsS,lsT,lsBr;float lsBy;   // from below, from the sky, the sun: colour and direction, lamps all round; the sun's shadow, and past an ear
-vec3 lsQ,lsE,lsL;float lsU;float lsOil;float lsWt=0.,lsNew=0.;   // lsWt: how much of the skin's own shine lies under water; lsNew: 1 for a person whose caller asks for it (uWat16.w): light in hollows has come off her own skin   // the fires and lamps near her, taken together: which way, how strong and what colour, the same as plain light, and how much of it comes from that side
+vec3 lsQ,lsE,lsL;float lsU;float lsOil;float lsWt=0.,lsNew=0.,lsTan=0.,lsFil=0.;   // lsTan: 0 to 1, skin whose pigment keeps the red in though the paint is light (lsSkin). lsWt: how much of the skin's own shine lies under water; lsNew: 1 for a person whose caller asks for it (uWat16.w): light in hollows has come off her own skin   // the fires and lamps near her, taken together: which way, how strong and what colour, the same as plain light, and how much of it comes from that side
 // The game's fire colour (1,.38,.11), and its low sun, are made for a picture that greys them again. An eye at a fire, or at dusk, has got
 // used to that light: there skin goes golden, not red. Same brightness, less colour.
 vec3 lsTone(vec3 c,float e){float m=max(c.r,max(c.g,c.b));if(m<1e-4)return vec3(0.);vec3 t=pow(c/m,vec3(e));return t*(dot(c,vec3(.3,.59,.11))/dot(t,vec3(.3,.59,.11)));}
@@ -121,13 +121,16 @@ vec3 lsSkin(vec3 al,vec3 n,vec3 ng,vec3 v,float ro,float oc,float cv,float th,fl
  // under a chin, in an armpit, low on a hand most of the light has come off skin already, and some has come through it: redder, never ochre [S: Jimenez et al. 2016, coloured occlusion; how much: G]
  if(lsNew>.5){vec3 t=al/max(dot(al,vec3(.3,.59,.11)),1e-3);t.b=mix(t.b,t.g,.5);am*=mix(vec3(1.),t,min(.55,.22*clamp(.5-.6*ng.y,0.,1.)+.42*(1.-oc)));}
  vec3 hm=lsHem(ng.y),su=(2.*hm+lsC)*lsC;
+ // (lsTan: Halen is as light as Mateo in linear red and yet a brown man in the sun; judged by his paint alone the edge of every shadow glowed orange on him, the lit cheek beside his nose most, 29 Dec)
  // light that comes back up out of brown skin has crossed its pigment twice: less of it, and nearly none past a wrinkle. As much as in light skin drew every fold in orange thread (Lina, 25 Dec) [G]
- float mk=smoothstep(.15,.38,al.r),kr=mix(.38,.85,mk),kg=mix(.20,.45,mk),er=mix(.88,.62,mk),eg=mix(.96,.88,mk);
+ float mk=smoothstep(.15,.38,al.r)*(1.-lsTan),kr=mix(.38,.85,mk),kg=mix(.20,.45,mk),er=mix(.88,.62,mk),eg=mix(.96,.88,mk);
  vec3 w=(vec3(.46,.17,.08)*cv+vec3(.06,.025,.012))*mix(vec3(.26,.34,.40),vec3(1.),mk),nl=vec3(dot(normalize(mix(n,ng,kr)),lsD),dot(normalize(mix(n,ng,kg)),lsD),dot(n,lsD)),d=clamp((nl+w)/(1.+w),0.,1.);
  float s=lsS*hs;vec3 sh=vec3(pow(s,er),pow(s,eg),s),l=al*(am*lsAO(oc,al)+su*d*sh);
  if(lsU>0.){vec3 f=vec3(dot(normalize(mix(n,ng,kr)),lsQ),dot(normalize(mix(n,ng,kg)),lsQ),dot(n,lsQ));float u=lsU*hs;l+=al*(2.*hm+lsE)*lsE*clamp((f+w+.05)/(1.05+w),0.,1.)*vec3(pow(u,er+.06),pow(u,eg),u);}
  if(th>.02){float b=clamp((.35-dot(ng,lsD))/1.35,0.,1.),f=clamp(dot(v,-lsD),0.,1.);l+=su*vec3(.62,.115,.035)*(th*b*(.22+.78*f*f)*lsT*hs);}
  float nv=1.-max(dot(ng,v),0.),dn=smoothstep(-.65,.05,ng.y);l+=al*(am*.5+su*(lsS*hs*.30*clamp(dot(ng,lsD)+.45,0.,1.)))*(nv*nv*nv*.55*oc*dn);   // the down on her skin catches light at the rim, but not under the jaw, where a pale strip ran round it like a strap (Mateo, 25 Dec)
+ // lsFil: what a face gets back from in front, off the ground and whoever stands there. Without it a dark-browed man under a noon sun has black holes for eyes at play distance (Halen: "he looks scary as hell", Jessie, 29 Dec; photographers hold up a white cloth for the same reason) [G]
+ if(lsFil>0.){vec3 fl=lsHem(0.)+lsP;l+=al*(fl*fl+lsE*lsE*lsU*.10)*(lsFil*(.35+.65*max(dot(ng,v),0.))*mix(oc,1.,.45));}
  // Brown skin stays brown in strong light (Jessie: "none of these people look white"). An eye, or a camera, closes down for a sunlit face; so past the light a lit cheek has on Jessie's own sheet, more light adds much less. First for the whole face alike, so its shape keeps its shade, then for the brightest places.
  vec3 wh=am+su*lsS;if(lsU>0.)wh+=(2.*hm+lsE)*lsE*lsU;float E=dot(wh,vec3(.3,.59,.11));l*=E>1.15?(1.15+(E-1.15)*.22)/E:1.;float Y=dot(l,vec3(.3,.59,.11));l*=Y>.135?(.135+(Y-.135)*.42)/Y:1.;
  // An eye gets used to the colour of the night: under blue moonlight brown skin still looks brown beside everything else. Only where the light on it is bluer than the skin itself, never by a fire [G].
@@ -231,7 +234,7 @@ vec3 lwLit(vec3 l,vec3 ng,vec3 v,float oc,float hs){vec3 su=(2.*lsHem(ng.y)+lsC)
  if(uLift>0.){vec4 q=uVP*vec4(mix(p.xyz,uCam,min(.5,uLift/vD)),1.);gl_Position.z=q.z/q.w*gl_Position.w;}}`,
  `${api.ext}precision highp float;
  uniform sampler2D uMap,uNrm;uniform vec3 uCam;uniform float uPale16,uEyes16,uInjury,uDirt,uBlood,uWet,uAlpha,uFeet,uKind,uRough;uniform vec4 uGrain;
- uniform float uSkin,uFade,uDry16;uniform vec4 uRot;varying float vOl;varying vec3 vInjury;varying vec2 vUV,vR16;varying vec3 vN,vP;varying float vD;varying vec4 vK,vC;${FOGF}${api.glsl}
+ uniform float uSkin,uFade,uDry16,uFill16;uniform vec4 uFrown16;uniform vec4 uRot;varying float vOl;varying vec3 vInjury;varying vec2 vUV,vR16;varying vec3 vN,vP;varying float vD;varying vec4 vK,vC;${FOGF}${api.glsl}
  uniform vec4 uBody16;   // a body with a picture of its own relief: x it has one (-1: the head that sits on it), y how strongly muscle, bone and veins stand out (0 fat, 1 as made, 1.6 gaunt), z the finest grain, w 1 a computer. The grain comes in the slot of the beard's roots (uBrdT): those are read on a head and the grain on a body, never both, and a skin may read eight pictures, no more: some phones have no ninth
  ${api.water}
  uniform sampler2D uBrdT;uniform vec4 uBrdA,uBrdB;uniform vec3 uBrdC,uBrdS,uBrdR;   // a beard's roots (BEARDLOOK16, 055zzz6zc): which kind; shade, how dark the roots are, how long, how close; and for moustache, chin and cheeks apart how much of the shade and of the roots. All zero: none
@@ -242,6 +245,18 @@ vec3 lwLit(vec3 l,vec3 ng,vec3 v,float oc,float hs){vec3 su=(2.*lsHem(ng.y)+lsC)
  // the hairs of a beard where they come out of the skin: one in every square of a fine net, set anywhere in it, lying down and to one side. g: place in the net, w: a picture point in it, d: how close they stand
  float lsRoot(vec2 g,float w,float d,float l,float s){vec2 i=floor(g),f=fract(g);float a=lsNh(i+s),b=lsNh(i.yx+s*1.7),c=lsNh(i*1.3+s*2.3);if(c>d)return 0.;
   vec2 u=normalize(vec2((b-.5)*1.5,1.)),r=vec2(.12+.76*a,.06+(.88-l*.8)*b),q=f-r;l*=.55+.45*a;float t=clamp(dot(q,u)/l,0.,1.),h=.036*(1.25-.75*t),e=length(q-u*(t*l));return (1.-smoothstep(max(0.,h-w*.5),h+w*.7,e))*min(1.,h/(w*.45));}
+ // how deep a fold of the moving face is at a place on the resting head (mm from the middle, mm above the pupils); below nought it swells
+ float lsFold(vec2 q){float u=abs(q.x),w=q.y,s=q.x<0.?1.:.9,t=clamp((21.5-w)/13.5,0.,1.),d=u-4.9-5.6*t*t-.35*sin(w*.55+q.x*.2),e=smoothstep(25.,17.,w)*smoothstep(4.6,8.6,w)*s,h=e*(.72*exp(-d*d*.50)+.52*exp(-(d-1.4)*(d-1.4)*.11)-.28*exp(-(d+3.1)*(d+3.1)*.28));
+  d=w-5.4-.03*u*u;h+=.30*exp(-d*d*.30)*smoothstep(8.5,2.5,u);d=w+6.8+(u-12.)*.80;h+=.62*s*(exp(-d*d*.55)*.8+exp(-d*d*.09)*.32)*smoothstep(10.5,14.5,u)*smoothstep(37.,25.,u);h*=uFrown16.x;
+  if(uFrown16.y>.01)h+=uFrown16.y*(.17+.17*sin(u*.13+w*.9+q.x*.05))*pow(.5+.5*cos((w-33.+2.2*sin(u*.085)+.9*sin(q.x*.115+w*.21)+.35*sin(q.x*.37))*(.70+.0012*u)),5.)*smoothstep(26.,31.,w)*smoothstep(55.,48.,w)*smoothstep(46.,30.,u);return h;}
+ // the folds of a smile, by the same places, and how far the cheek swells (mm). Jessie, 29 Dec 2026: "lol get the smile down", with a sheet on which he smiles: from beside the nose round the end of the moustache and down, a second one outside it, the bag drawn out to a long line under the apple of the cheek, three short ones at the outer corner of the eye
+ vec2 lsSmile(vec2 q){float u=abs(q.x),w=q.y,s=q.x<0.?1.:.88,t=(w+60.)/32.,f=39.65+t*(-11.85+t*(-25.48+t*(24.53+t*(11.29-t*18.31)))),k=(-11.85+t*(-50.96+t*(73.59+t*(45.16-t*91.55))))/32.,d=(u-f)/sqrt(1.+k*k),e=smoothstep(-20.,-48.,w)*smoothstep(-92.,-68.,w)*(.42+.58*exp(-(w+61.)*(w+61.)*.0052)),g=e*exp(-d*d*.30),h=.80*g+.50*e*exp(-(d-1.6)*(d-1.6)*.045),y=-1.15*g+.9*e*exp(-(d-4.6)*(d-4.6)*.085);
+  d=u-56.+.013*(w+48.)*(w+48.);e=smoothstep(-36.,-48.,w)*smoothstep(-80.,-66.,w);g=e*exp(-d*d*.17);h+=.34*g+.14*e*exp(-d*d*.03);y-=.6*g;
+  d=u-46.+.03*(w+59.5)*(w+59.5);e=smoothstep(-44.,-54.,w)*smoothstep(-74.,-64.,w)*step(q.x,0.);g=e*exp(-d*d*.35);h+=.28*g;y-=.35*g;
+  t=(u-38.)/22.;d=(w+13.75+t*(.63+t*(3.48+t*7.88)))*.94;e=smoothstep(17.,27.,u)*smoothstep(63.,54.,u);g=e*exp(-d*d*.45);h+=.48*g+.22*e*exp(-(d+1.)*(d+1.)*.09);y-=.5*g;
+  d=w+10.8+.02*(u-49.)*(u-49.);e=smoothstep(38.,45.,u)*smoothstep(61.,54.,u);g=e*exp(-d*d*.9);h+=.40*g;y-=.35*g;
+  e=smoothstep(49.,52.,u)*smoothstep(66.,57.,u);d=w+5.-.22*(u-50.);g=exp(-d*d*1.5);d=w+6.8+.13*(u-50.);g=e*(.8*g+exp(-d*d*1.3));h+=.40*g;y-=.32*g;
+  y+=3.0*exp(-(u-41.)*(u-41.)*.0062-(w+38.)*(w+38.)*.0066);return vec2(h*s,y)*uFrown16.w;}
  void main(){if(uEyes16>.5&&(vInjury.z>1.335||vD<.135))discard;
  vec3 v=normalize(uCam-vP),ng=normalize(vN);if(uKind>1.5&&dot(ng,v)<0.)ng=-ng;vec3 n=ng,c=texture2D(uMap,vUV).rgb;float ro=uRough,oc=clamp(vK.x,0.,1.),cl=uKind>1.5?1.:0.;
  ${der ? `lsFrame(vP,vUV);float lsW=length(vec2(dFdx(vUV.x),dFdy(vUV.y))+vec2(dFdy(vUV.x),dFdx(vUV.y)))*390.;
@@ -255,6 +270,12 @@ vec3 lwLit(vec3 l,vec3 ng,vec3 v,float oc,float hs){vec3 su=(2.*lsHem(ng.y)+lsC)
   if(k>0.){vec3 m=texture2D(uNrm,uGrain.xy+abs(fract(vUV*uGrain.w)*2.-1.)*uGrain.z).xyz;n=lsBend(ng,(m.xy*2.-1.004)*k*.95);ro=mix(ro+.08,m.z+.08,k);}
   k=(1.-smoothstep(1.8,5.5,vD))*(1.-cl)*uSkin;if(k>0.){vec2 e=vec2(1./2048.,0.);vec3 w=vec3(.45,.45,.1);float g=dot(c,w);n=lsBend(n,vec2(g-dot(texture2D(uMap,vUV+e.xy).rgb,w),dot(texture2D(uMap,vUV+e.yx).rgb,w)-g)*k);}}   // creases, folds and hairs: what is painted darker lies deeper (tools/leads/body_paint.py)
  else{float k=1.-smoothstep(2.,9.,vD);if(k>0.){vec2 e=vec2(1./2048.,0.);float g=dot(c,vec3(.4,.5,.1)),gx=dot(texture2D(uMap,vUV+e.xy).rgb,vec3(.4,.5,.1))-g,gy=dot(texture2D(uMap,vUV+e.yx).rgb,vec3(.4,.5,.1))-g;n=lsBend(ng,vec2(-gx,gy)*k*2.2);}}` : `if(uKind<.5)ro=texture2D(uNrm,vUV).z;else if(uKind<1.5)cl=smoothstep(.62,.74,c.b/max(c.r,.02))*(1.-uPale16);`}
+ // The folds a face makes when it moves (Halen Reed; Jessie, 29 Dec 2026: "When he like makes different facial expressions, the little wrinkles between his eyebrows are more prominent"). uFrown16: how far he frowns, how far he lifts his brows, how high his eyes stand; all by the place on the resting head, in mm.
+ // Read off his portrait: two folds that stand between the brows and bend out along their inner ends, a short one across the root of the nose, the line from beside the nose out under the eye drawn deeper; and, brows up, three light ones across the forehead
+ if(uKind<.5&&uFrown16.x+uFrown16.y>.01&&vR16.y<-.075){vec2 q=vec2(vR16.x,vInjury.z-uFrown16.z)*1000.;if(q.y<58.&&q.y>-32.){float h=lsFold(q);c*=max(vec3(.5),1.-h*vec3(.14,.22,.24));oc*=1.-.62*clamp(h,0.,1.);ro=min(1.,ro+.12*max(h,0.));
+  ${der ? `vec3 x_=dFdx(vP),y_=dFdy(vP),r1=cross(y_,n),r2=cross(n,x_);float dt=dot(x_,r1);if(abs(dt)>1e-14)n=normalize(abs(dt)*n+sign(dt)*((lsFold(q+dFdx(q))-h)*r1+(lsFold(q+dFdy(q))-h)*r2)*.0013);` : ''}}}
+ if(uKind<.5&&uFrown16.w>.01&&vR16.y<-.045){vec2 q=vec2(vR16.x,vInjury.z-uFrown16.z)*1000.;if(q.y<3.&&q.y>-100.){vec2 h=lsSmile(q);c*=max(vec3(.5),1.-h.x*vec3(.14,.22,.24));oc*=1.-.60*clamp(h.x,0.,1.);ro=min(1.,ro+.10*h.x);
+  ${der ? `vec3 x_=dFdx(vP),y_=dFdy(vP),r1=cross(y_,n),r2=cross(n,x_);float dt=dot(x_,r1);if(abs(dt)>1e-14)n=normalize(abs(dt)*n+sign(dt)*((lsSmile(q+dFdx(q)).y-h.y)*r1+(lsSmile(q+dFdy(q)).y-h.y)*r2)*.0015);` : ''}}}
  if(uBrdB.y>0.&&uKind<.5){vec2 q=(vUV-vec2(0.,.26))*vec2(1.25,2.08333);float d=dot(texture2D(uBrdT,vec2(q.x,clamp(q.y,0.,1.)*.5+uBrdA.w)).rgb,uBrdA.rgb)*step(0.,q.y)*step(q.y,1.);
   if(d>.01){vec3 a=vec3(texture2D(uBrdT,vec2(q.x,clamp(q.y,.004,.996)*.5+.5)).gb,0.);a.z=max(0.,1.-a.x-a.y);float sh=dot(a,uBrdS),rt=dot(a,uBrdR),w=${der ? 'lsW' : 'vD*.55'},n=.5+.5*lsNo(vUV*130.),k=(1.-(1.-lsRoot(vUV*390.,w,d,(uBrdB.z*rt),3.))*(1.-.9*lsRoot(vUV*390.+vec2(.47,.53),w,d*.85,(uBrdB.z*rt),11.)));k=mix(k,d*(uBrdB.z*rt)*.22,smoothstep(.35,.9,w));
    c=mix(c,c*mix(vec3(1.),vec3(.36,.29,.25),min(1.,uBrdB.x*sh)),smoothstep(.0,.9,d)*(.80+.20*n));c=mix(c,uBrdC,k*uBrdB.y*rt*.86);ro=min(1.,ro+.12*d*uBrdB.x*sh);}}
@@ -271,7 +292,7 @@ vec3 lwLit(vec3 l,vec3 ng,vec3 v,float oc,float hs){vec3 su=(2.*lsHem(ng.y)+lsC)
  vec3 dc=c*vec3(.43,.34,.25);if(abs(uBody16.x)>.5&&uDirt>.02){vec3 r=lsTurn(vec3(vR16.x,vInjury.z*.66,vR16.y)*75.);float a=lsN3(r*.16+17.)*.62+lsN3(r*.55+5.)*.38,b=lsN3(r*2.1+3.),lo=1.-smoothstep(.25,.85,h),ar=smoothstep(.17,.23,abs(vR16.x));float fc=smoothstep(1.45,1.56,vInjury.z),m=.32+.20*lo+.13*ar+.22*(1.-smoothstep(.02,.16,h))-.05*fc;dirt=clamp(uDirt*(1.15-.45*fc)*(.10+.26*b+.70*smoothstep(1.-m-.16,1.-m+.26,a+.30*(b-.5)))*(.72+.28*max(lo,ar)),0.,.78);dc=mix(c*vec3(.44,.36,.28),vec3(.31,.200,.092)*(.7+.6*b),.50);}
  c=mix(c,dc,dirt);c=mix(c,vec3(.09,.003,.002),stain);if(bl>0.){c=c*exp(-bl*vec3(.90,2.30,3.10))+vec3(.085,.012,.004)*(1.-exp(-bl*1.4));stain=min(.9,bl*.8)*.4;oc*=1.-.4*min(1.,bl);}ro=mix(mix(ro,.75,dirt),.3,stain);
  vec3 al=lsLin(c)*mix(1.,cl>.5?.5:uWat16.x>0.?1.:.80,uWet);ro=mix(ro,cl>.5?.45:uWat16.x>0.?ro:.20,uWet*.85);lsLight(vK.z);${der ? `lsNew=step(.5,uWat16.w);
- float wk=(uWat16.x+uWat16.z>.004&&uKind<1.5)?(1.-cl)*clamp(vK.x*3.-.2,0.,1.):0.;if(wk>0.){lwSet(vec3(vR16.x,vInjury.z,vR16.y),vP,n,ng,oc,1.-step(.5,uKind));lwL*=wk;lwC*=wk;al=mix(al,pow(max(al,vec3(1e-4)),vec3(1.11)),lwL*(1.-.5*lwC));lsWt=max(lwL,lwC)*.85;}` : ''}lsOil=(uKind>.5?.15:mix(.15,lsOil,vOl))*(1.-uDry16);if(vC.w>-.9)lsCone(vC);
+ float wk=(uWat16.x+uWat16.z>.004&&uKind<1.5)?(1.-cl)*clamp(vK.x*3.-.2,0.,1.):0.;if(wk>0.){lwSet(vec3(vR16.x,vInjury.z,vR16.y),vP,n,ng,oc,1.-step(.5,uKind));lwL*=wk;lwC*=wk;al=mix(al,pow(max(al,vec3(1e-4)),vec3(1.11)),lwL*(1.-.5*lwC));lsWt=max(lwL,lwC)*.85;}` : ''}lsOil=(uKind>.5?.15:mix(.15,lsOil,vOl))*(1.-uDry16);lsTan=min(1.,uDry16*1.5);lsFil=uKind<1.5?uFill16*smoothstep(-.24,-.12,vInjury.z-uFrown16.z):0.;if(vC.w>-.9)lsCone(vC);
  vec3 l=cl<.01?lsSkin(al,n,ng,v,ro,oc,vK.y,vK.z,vK.w):cl>.99?lsCloth(al,n,v,ro,oc,uWet):mix(lsSkin(al,n,ng,v,ro,oc,vK.y,vK.z,vK.w),lsCloth(al,n,v,ro,oc,uWet),cl);
  if(uFade>0.&&uKind>.5&&uKind<1.5){float q=gl_FrontFacing?smoothstep(.06,.40,-dot(ng,v)):1.;if(q>0.)l=mix(l,al*vec3(1.,.74,.64)*clamp(dot(l,vec3(.30,.59,.11))*1.1,.42,.62),q);}   // where a lifted shoulder is folded one looks between two lips of skin, whose smoothed faces look away from the eye: the dark of a crease, not a grey shine
  ${der ? 'if(wk>0.&&lwL+lwC>.004)l=lwLit(l,ng,v,oc,mix(.35,1.,vK.w));' : ''}
@@ -284,7 +305,7 @@ vec3 lwLit(vec3 l,vec3 ng,vec3 v,float oc,float hs){vec3 su=(2.*lsHem(ng.y)+lsC)
  attribute vec3 aP;attribute vec2 aE;uniform mat4 uVP;uniform vec3 uCam,uH;uniform vec4 uE0,uE1;varying vec3 vQ,vN,vP;varying float vD;varying vec2 vE;
  ${rig97BoneSrc()}
  void main(){mat4 A=boneAt(2.);vec4 e=aE.y>.5/255.?uE1:uE0;vQ=(aP-e.xyz)/e.w;vN=(A*vec4(vQ,0.)).xyz;vE=vec2(aE.x,aE.y*255.);vec4 p=A*vec4(aP-uH,1.);vP=p.xyz;vD=length(p.xyz-uCam);gl_Position=uVP*p;}`,
- `${api.ext}precision highp float;uniform vec3 uCam,uIrisA,uIrisB;uniform mat3 uR;uniform vec4 uGz;uniform float uPup,uAlpha,uRad,uWell;uniform vec3 uWhite;varying vec3 vQ,vN,vP;varying float vD;varying vec2 vE;${FOGF}${api.glsl}
+ `${api.ext}precision highp float;uniform vec3 uCam,uIrisA,uIrisB;uniform mat3 uR;uniform vec4 uGz;uniform float uPup,uAlpha,uRad,uWell,uGlint,uFill16;uniform vec3 uWhite;varying vec3 vQ,vN,vP;varying float vD;varying vec2 vE;${FOGF}${api.glsl}
  float h1(float n){return fract(sin(n*12.9898)*43758.5453);}
  float rn(float x,float p,float s){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h1(mod(i,p)+s),h1(mod(i+1.,p)+s),f);}
  float n2(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);float a=i.x+i.y*57.;return mix(mix(h1(a),h1(a+1.),f.x),mix(h1(a+57.),h1(a+58.),f.x),f.y);}
@@ -294,8 +315,8 @@ vec3 lwLit(vec3 l,vec3 ng,vec3 v,float oc,float hs){vec3 su=(2.*lsHem(ng.y)+lsC)
  // the iris lies behind the clear cornea, so it shifts as she turns
  vec3 t=refract(-v,nc,.75);vec2 i=e+vec2(dot(t,gx),dot(t,gy))/max(.35,abs(dot(t,g)))*(1.-min(r*r,1.))*.30;
  float ro=length(i),a=atan(i.y,i.x)/6.28318+.5,f=rn(a*52.+sin(ro*6.+vE.y)*.5,52.,3.)*.45+rn(a*118.+sin(ro*11.)*.9,118.,9.)*.35+rn(a*236.,236.,17.)*.20,col=smoothstep(uPup,1.,ro);
- vec3 ir=mix(uIrisB,uIrisA,smoothstep(.10,.62,col+(f-.5)*.35));ir*=.52+.95*f;ir*=1.+.5*exp(-pow((ro-uPup-.16-(f-.5)*.10)/.075,2.));   // the ring round the pupil
- ir*=mix(1.,.16,smoothstep(.76,1.02,ro));ir=mix(vec3(.0025),ir,smoothstep(uPup-.035,uPup+.035,ro+(f-.5)*.02))*vec3(1.10,.955,.90);   // (the last colour step greens dark browns)
+ vec3 ir=mix(uIrisB,uIrisA,smoothstep(.10,.62,col+(f-.5)*.35));ir*=.52+.95*f;ir*=1.+(.5-.42*uGlint)*exp(-pow((ro-uPup-.16-(f-.5)*.10)/.075,2.));   // the ring round the pupil
+ ir*=mix(1.,.16+.20*uGlint,smoothstep(.76,1.02,ro));ir=mix(vec3(.0025),ir,smoothstep(uPup-.035,uPup+.035,ro+(f-.5)*.02))*vec3(1.10,.955,.90);   // (the last colour step greens dark browns)
 
  // the white: not white. Warmer and pinker toward the corners, with fine vessels
  float la=abs(q.x)*2.2,ve=pow(1.-abs(n2(vec2(q.x*30.+n2(q.xy*24.)*2.,q.y*46.))-.5)*2.,14.);vec3 sc=mix(uWhite,uWhite*vec3(.80,.60,.50),smoothstep(.75,1.55,la));sc*=1.-vec3(.08,.30,.29)*ve*smoothstep(.45,1.1,la);sc*=mix(vec3(.62,.60,.60),vec3(1.),smoothstep(.98,1.22,r));
@@ -305,10 +326,12 @@ vec3 lwLit(vec3 l,vec3 ng,vec3 v,float oc,float hs){vec3 su=(2.*lsHem(ng.y)+lsC)
  vec3 l=mix(sc*(am*ao+su*(dw*lit)),ir*(am*ao*.9+su*(clamp(dot(ns,lsD)*.8+.2,0.,1.)*lit*ca)),co);
  if(lsU>0.){vec3 lq=(2.*lsHem(ns.y)+lsE)*lsE*(lsU*op*(1.-.45*up));l+=mix(sc*clamp((dot(ns,lsQ)+.35)/1.35,0.,1.),ir*clamp(dot(ns,lsQ)*.8+.2,0.,1.),co)*lq;}
  float nv=max(dot(nw,V),.03),F=.025+.975*pow(1.-nv,5.);vec3 R=reflect(-V,nw),h=normalize(lsD+V);float sk=smoothstep(-.12,.30,R.y)*(1.-.85*smoothstep(.55,.95,R.y));
- vec3 en=mix(lsG*lsG*.35,lsF*lsF*.75,sk);l+=en*F*mix(.35,1.,op)*(1.-.8*up);   // sky over a dark lash line
+ if(uGlint>0.){l*=1.-uGlint*.42*smoothstep(-.20,.62,e.y);vec3 fl=lsHem(0.)+lsP;l+=mix(sc,ir,co)*(fl*fl+lsE*lsE*lsU*.10)*(uFill16*(.40+.60*op)*(1.-.35*up));l*=mix(vec3(1.),vec3(.64,.47,.40),uGlint*(1.-co)*smoothstep(.62,.90,vE.y<.5?q.x:-q.x));l*=1.-uGlint*co*.80*(1.-smoothstep(uPup-.05,uPup+.05,ro));}   // under a heavy lid the upper half of the iris lies in its shade and that of the lashes
+ vec3 en=mix(lsG*lsG*.35,lsF*lsF*.75,sk);l+=en*F*mix(.35,1.,op)*(1.-.8*up)*(1.-.75*uGlint);if(uGlint>0.){vec3 gd=normalize(normalize(vec3(V.x,0.,V.z))+lsD*vec3(.55,.0,.55)*lsS+vec3(0.,.72,0.));vec3 gx2=normalize(vec3(V.z,1e-4,-V.x)),gr=R-gd;l+=(lsF*lsF*1.1+su*lsS*.35)*(uGlint*co*(1.-smoothstep(.10,.36,abs(dot(gr,gx2))))*(1.-smoothstep(.01,.15,abs(dot(gr,cross(gx2,V)))))*smoothstep(.05,.30,o)*.21);}   // sky over a dark lash line
  float nh=max(dot(nw,h),0.);l+=su*(lsGGX(nh,mix(.34,.25,co))*.25*(.025+.975*pow(1.-max(dot(V,h),0.),5.))*step(0.,dot(nw,lsD))*lsS*smoothstep(.10,.40,o));
  if(lsU>0.){vec3 hq=normalize(lsQ+V);l+=lsL*(lsGGX(max(dot(nw,hq),0.),mix(.36,.27,co))*.25*(.025+.975*pow(1.-max(dot(V,hq),0.),5.))*step(0.,dot(nw,lsQ))*lsU*smoothstep(.10,.40,o));}
  l+=vec3(.9,.95,1.)*uWell*pow(1.-op,2.)*.05;
+ if(uGlint>0.)l*=mix(vec3(1.),vec3(1.10,.66,.38),uGlint*co*(1.-smoothstep(.004,.05,dot(l,vec3(.3,.59,.11)))));   // the picture's last step adds blue to everything dark: a black pupil stood there navy
  gl_FragColor=vec4(post(lsOut(l),vD),uAlpha);}`);
   };
   /* ---------- lashes, brow hairs ---------- */
@@ -320,9 +343,9 @@ vec3 lwLit(vec3 l,vec3 ng,vec3 v,float oc,float hs){vec3 su=(2.*lsHem(ng.y)+lsC)
  void main(){mat4 A=boneAt(2.);vec3 p=(A*vec4(morph(aP)-uH,1.)).xyz,T=normalize((A*vec4(aT.xyz,0.)).xyz),V=uCam-p;float d=length(V),hw=aK.x*5.1e-5,w=max(hw,uPx*d);   // never thinner than two picture points with soft sides, or a lash breaks up into dots (Mateo's close-ups, 25 Dec)
 
  p+=normalize(cross(T,V)+vec3(1e-6))*(aT.w>0.?w:-w);vS=aT.w>0.?1.:-1.;vK=vec4(hw/w,aK.yzw);vT=T;vN=normalize((A*vec4(aP-uH-vec3(0.,.09,.02),0.)).xyz);vP=p;vD=d;gl_Position=uVP*vec4(p,1.);}`,
- `${api.ext}precision highp float;uniform vec3 uCam,uTone[2];uniform float uAlpha,uFade,uWhich;varying vec3 vN,vP,vT;varying float vD;varying vec4 vK;varying float vS;${FOGF}${api.glsl}
+ `${api.ext}precision highp float;uniform vec3 uCam,uTone[2];uniform float uAlpha,uFade,uWhich;varying vec3 vN,vP,vT;varying float vD;varying vec4 vK;varying float vS;uniform float uGlint;${FOGF}${api.glsl}
  void main(){float a=min(1.,vK.x*2.)*(1.-smoothstep(.55*vK.x,1.,abs(vS)))*uFade*uAlpha;if(a<.012)discard;lsLight(0.);vec3 V=normalize(uCam-vP),h=normalize(lsD+V);float t=dot(vT,lsD),s=sqrt(max(0.,1.-t*t)),th=dot(vT,h),k=pow(max(0.,1.-th*th),40.);
- vec3 c=(uWhich<.5?uTone[0]:uTone[1])*(vK.z*2.),am=lsHem(vN.y)+lsP,su=(2.*lsHem(vN.y)+lsC)*lsC;am*=am;vec3 l=c*(am*vK.w+su*(s*lsS*clamp(dot(vN,lsD)+.6,0.,1.)*.8)+(2.*lsHem(vN.y)+lsE)*lsE*(lsU*clamp(dot(vN,lsQ)+.5,0.,1.)*.7))+su*(k*lsS*(uWhich<.5?.018:.006))*clamp(dot(vN,lsD)+.4,0.,1.);
+ vec3 c=(uWhich<.5?uTone[0]:uTone[1])*(vK.z*2.),am=lsHem(vN.y)+lsP,su=(2.*lsHem(vN.y)+lsC)*lsC;am*=am;vec3 l=c*(am*vK.w+su*(s*lsS*clamp(dot(vN,lsD)+.6,0.,1.)*.8)+(2.*lsHem(vN.y)+lsE)*lsE*(lsU*clamp(dot(vN,lsQ)+.5,0.,1.)*.7))+su*(k*lsS*(uWhich<.5?.018-.016*uGlint:.006))*clamp(dot(vN,lsD)+.4,0.,1.);
  gl_FragColor=vec4(post(lsOut(l),vD),a);}`);
   };
   /* ---------- drawing: m is what the lead's own module loaded; f its face this frame ---------- */
@@ -335,20 +358,20 @@ vec3 lwLit(vec3 l,vec3 ng,vec3 v,float oc,float hs){vec3 su=(2.*lsHem(ng.y)+lsC)
     return f;
   };
   const cl = (v, a, b) => v < a ? a : v > b ? b : v;
-  api.morph = function (u, f, s) {   /* blink: past the point where the lids meet; brow: up or down on the same field */
+  api.morph = function (u, f, s) {   /* blink: past the point where the lids meet; brow: up or down on the same field; an eighth number in s: whose smile closes the lids by itself (tools/people/smile.py), by how much: the lids then stay out of what the game closes on top, or a laugh shuts them, and a blink has only the rest of the way to go; a seventh: how far down the inner ends may go (below nought). -.2 for whoever has no frown of their own: the shared field was made for sorrow, and played backwards it is not a frown */
     if (u.uOpen) gl.uniform1f(u.uOpen, cl(f.jaw * 4, 0, 1));
     /* the upper lid rides on the eye: it goes down with a look down and up with a look up. Left where it was, every glance at something low showed white or the whole iris, and calm people looked startled */
-    const g = cl(f.gy || 0, -1.15, 1.15), lid = cl(f.lid, 0, 1), ride = g < 0 ? -g * .46 : -g * .20;
-    gl.uniform3f(u.uM0, (lid * 1.02 + ride * (1 - lid) - cl(f.wide, 0, 1) * .16) * s[0], cl(f.jaw, 0, 1) * .62 * s[1], cl(f.smile, -.5, 1) * .75 * s[2]);
-    gl.uniform3f(u.uM1, cl(f.brow, -.6, 1) * .8 * s[3], cl(f.browIn, -.2, 1) * .85 * s[4], cl(f.pucker, 0, 1) * s[5]);
+    const g = cl(f.gy || 0, -1.15, 1.15), lid = cl(f.lid, 0, 1), ride = g < 0 ? -g * .46 : -g * .20, own = s[7] || 0, sm = own ? cl(f.smile, 0, 1) : 0, q = own ? cl((lid - .45 * sm) / (1 - .45 * sm), 0, 1) : lid;
+    gl.uniform3f(u.uM0, ((q * 1.02 + ride * (1 - q)) * (1 - own * sm) - cl(f.wide, 0, 1) * .16) * s[0], cl(f.jaw, 0, 1) * .62 * s[1], cl(f.smile, own ? -.3 : -.5, 1) * .75 * s[2]);
+    gl.uniform3f(u.uM1, cl(f.brow, -.6, 1) * .8 * s[3], cl(f.browIn, s[6] || -.2, 1) * .85 * s[4], cl(f.pucker, 0, 1) * s[5]);
   };
   const R9 = new Float32Array(9), G4 = new Float32Array(4);
   api.drawEyes = function (m, f, L, B, a) {
     const pr = use(api.eyes()), u = pr.u, at = pr.a; gl.uniformMatrix4fv(u.uVP, false, L.vp || mVP); rig97Upload(pr); gl.uniform3f(u.uCam, camEx, camEy, camEz); api.lamp(u, L); gl.uniform1f(u.uAlpha, L.a ?? 1);
     for (let i = 0; i < 3; i++) for (let k = 0; k < 3; k++) R9[i * 3 + k] = B[32 + i * 4 + k]; gl.uniformMatrix3fv(u.uR, false, R9);
     const x = cl(f.gx, -1.15, 1.15) * .40, y = cl(f.gy, -1.15, 1.15) * .28; G4[0] = x + .012; G4[2] = x - .012; G4[1] = G4[3] = y - .01; gl.uniform4fv(u.uGz, G4);
-    gl.uniform3fv(u.uH, m.head); gl.uniform4fv(u.uE0, m.eyes[0]); gl.uniform4fv(u.uE1, m.eyes[1]); gl.uniform1f(u.uRad, .0062 / m.eyes[0][3]); gl.uniform3fv(u.uIrisA, m.iris[0]); gl.uniform3fv(u.uIrisB, m.iris[1]);
-    const dark = 1 - cl(((L.amb ?? .4) + (L.sunF ?? 1) * (L.lvl ?? 1)) / 1.5, 0, 1); gl.uniform1f(u.uPup, .30 + .24 * dark); gl.uniform1f(u.uWell, a || 0); gl.uniform3fv(u.uWhite, m.white || WHITE);
+    gl.uniform3fv(u.uH, m.head); gl.uniform4fv(u.uE0, m.eyes[0]); gl.uniform4fv(u.uE1, m.eyes[1]); gl.uniform1f(u.uRad, (m.irisR || .0062) / m.eyes[0][3]); gl.uniform3fv(u.uIrisA, m.iris[0]); gl.uniform3fv(u.uIrisB, m.iris[1]);
+    const dark = 1 - cl(((L.amb ?? .4) + (L.sunF ?? 1) * (L.lvl ?? 1)) / 1.5, 0, 1); gl.uniform1f(u.uPup, .30 + .24 * dark); gl.uniform1f(u.uWell, a || 0); gl.uniform3fv(u.uWhite, m.white || WHITE); gl.uniform1f(u.uGlint, m.glint || 0); gl.uniform1f(u.uFill16, m.fill || 0);
     enableAttrs(at.aP, at.aE); gl.bindBuffer(gl.ARRAY_BUFFER, m.eyeV); gl.vertexAttribPointer(at.aP, 3, gl.FLOAT, false, 16, 0); gl.vertexAttribPointer(at.aE, 2, gl.UNSIGNED_BYTE, true, 16, 12);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.eyeI); gl.drawElements(gl.TRIANGLES, m.eyeN, gl.UNSIGNED_SHORT, 0); api.eyeDraws++;
   };
@@ -356,7 +379,7 @@ vec3 lwLit(vec3 l,vec3 ng,vec3 v,float oc,float hs){vec3 su=(2.*lsHem(ng.y)+lsC)
   api.drawFine = function (m, f, L, dist) {
     const vp = L.vp || mVP, Z = HH.bySize16, far = Z && Z.on ? Math.min(api.reach(), Z.fine / Z.point(vp, 1)) : api.reach(); if (dist > far) return;
     const pr = use(api.fine()), u = pr.u, at = pr.a; gl.uniformMatrix4fv(u.uVP, false, vp); rig97Upload(pr); gl.uniform3f(u.uCam, camEx, camEy, camEz); api.lamp(u, L); gl.uniform1f(u.uAlpha, L.a ?? 1);
-    gl.uniform3fv(u.uH, m.head); gl.uniform1f(u.uPx, 2 / (Math.hypot(vp[1], vp[5], vp[9]) * (gl.drawingBufferHeight || 720))); gl.uniform1f(u.uFade, cl((far - dist) / (far * .3), 0, 1)); api.morph(u, f, m.fineMorph); gl.uniform3fv(u['uTone[0]'], m.tones);
+    gl.uniform3fv(u.uH, m.head); gl.uniform1f(u.uPx, 2 / (Math.hypot(vp[1], vp[5], vp[9]) * (gl.drawingBufferHeight || 720))); gl.uniform1f(u.uFade, cl((far - dist) / (far * .3), 0, 1)); api.morph(u, f, m.fineMorph); gl.uniform3fv(u['uTone[0]'], m.tones); gl.uniform1f(u.uGlint, m.glint || 0);
     enableAttrs(at.aP, at.aT, at.aA, at.aB, at.aC, at.aK); gl.bindBuffer(gl.ARRAY_BUFFER, m.fineV); gl.vertexAttribPointer(at.aP, 3, gl.FLOAT, false, 32, 0); gl.vertexAttribPointer(at.aT, 4, gl.BYTE, true, 32, 12);
     gl.vertexAttribPointer(at.aA, 4, gl.BYTE, true, 32, 16); gl.vertexAttribPointer(at.aB, 4, gl.BYTE, true, 32, 20); gl.vertexAttribPointer(at.aC, 4, gl.BYTE, true, 32, 24); gl.vertexAttribPointer(at.aK, 4, gl.UNSIGNED_BYTE, true, 32, 28);
     const bl = gl.isEnabled(gl.BLEND); if (!bl) gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.fineI);

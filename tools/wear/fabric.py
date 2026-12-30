@@ -26,7 +26,7 @@ from PIL import Image, ImageDraw, ImageFile
 ImageFile.MAXBLOCK = 1 << 24
 
 N, OUT = 2048, 1024
-SIZE = dict(hide=.17, strip=.13, linen=.08, fulled=.12, twill=.10, fustian=.0801, velvet=.10, brocade=.16, leather=.08, leatherworn=.08, cord=.03, brass=.06)
+SIZE = dict(hide=.13, strip=.13, linen=.08, fulled=.12, twill=.10, fustian=.0801, velvet=.10, brocade=.16, leather=.08, leatherworn=.08, cord=.03, brass=.06)
 Y, X = np.meshgrid((np.arange(N) + .5) / N, (np.arange(N) + .5) / N, indexing='ij')   # X across, Y along
 blur = lambda a, s: gaussian_filter(a, s, mode='wrap')
 
@@ -132,22 +132,22 @@ def velvet(rng):
     a = finish('velvet', H, T, s, .55); m = lambda q: q.reshape(OUT, N // OUT, OUT, N // OUT).mean((1, 3)); a[..., 0] = np.clip(a[..., 0] + m(lx) * .050, 0, 1); a[..., 1] = np.clip(a[..., 1] + m(ly) * .050, 0, 1); return a   # the lean of the pile stands in the relief
 
 
-def hide(rng, locks=74, layers=15, hairs=46, steps=40, fine=7):
-    """goatskin with the hair on (Halen Reed's tunic, 29 Dec 2026; the close-up sheet docs/concepts/keilan/hide-and-rush-detail.png): hair two to four centimetres long lies downwards on the garment (against picture y, which is up on every piece) in flat locks, each
-    a bundle that runs together towards its tip, laid over the one below it like tiles. Dark at the root, bleached at the tip. No thread and no weave in it; the colour of the animal's patches comes from the shader (two dyes)."""
-    s = SIZE['hide']; px = s / N; H = noise(rng, 40) * 2e-5; T = np.full((N, N), .62) + .06 * noise(rng, 200); way = blur(noise(rng, 5), 30) * .34 + noise(rng, 13) * .14      # which way it lies, turning slowly from place to place
+def hide(rng, locks=430, layers=13, hairs=26, steps=14, fine=5):
+    """goatskin with the hair on, as Halen Reed's tunic is on Jessie's sheet (docs/concepts/halen/plain-tunic.jpg, close to): worn short, half a centimetre to a centimetre and a half, lying downwards on the garment (against picture y, which is up on every piece) in small flat wisps that turn a little this way
+    and that; between them one sees down to the dark roots, and only the tips are bleached. Until the evening of 29 Dec 2026 it was two to four centimetres long, and beside his face it looked like a fur coat. No thread and no weave in it; the animal's patches come from the shader (two dyes)."""
+    s = SIZE['hide']; px = s / N; H = noise(rng, 60) * 2e-5; T = np.full((N, N), .34) + .05 * noise(rng, 260); way = blur(noise(rng, 6), 24) * .42 + noise(rng, 17) * .34; big = blur(noise(rng, 9), 10)      # which way it lies, turning from place to place; and how bleached
     for b in range(layers):
-        root = rng.random((locks, 2)); L = rng.uniform(.018, .038, locks); wide = rng.uniform(.0016, .0042, locks); tone = rng.normal(1, .13, locks); lean = rng.normal(0, .20, locks); n = locks * hairs; k = np.repeat(np.arange(locks), hairs)
-        off = rng.normal(0, 1, n) * wide[k]; late = rng.uniform(0, .35, n) * L[k]; long = L[k] * rng.uniform(.62, 1.06, n); q = np.linspace(0, 1, steps); x = root[k, 0] + off / s; y = root[k, 1] - late / s; xs, ys = np.zeros((steps, n)), np.zeros((steps, n)); bend = rng.normal(0, .16, n); wave = rng.uniform(0, 6.28, locks)[k]
+        root = rng.random((locks, 2)); L = rng.uniform(.005, .0145, locks); wide = rng.uniform(.0005, .0015, locks); rx, ry = (root[:, 0] * N).astype(int) % N, (root[:, 1] * N).astype(int) % N; tone = (rng.normal(1, .20, locks) + .16 * big[ry, rx]).clip(.45, 1.7); lean = rng.normal(0, .34, locks); n = locks * hairs; k = np.repeat(np.arange(locks), hairs)
+        off = rng.normal(0, 1, n) * wide[k]; late = rng.uniform(0, .35, n) * L[k]; long = L[k] * rng.uniform(.55, 1.08, n); q = np.linspace(0, 1, steps); x = root[k, 0] + off / s; y = root[k, 1] - late / s; xs, ys = np.zeros((steps, n)), np.zeros((steps, n)); bend = rng.normal(0, .30, n); wave = rng.uniform(0, 6.28, locks)[k]
         for i, e in enumerate(q):
-            a = -np.pi / 2 - way[(y * N).astype(int) % N, (x * N).astype(int) % N] + lean[k] + bend * e + .16 * np.sin(e * 5. + wave) - off / wide[k] * .085 * (1 - .4 * e); x = x + np.cos(a) * long / steps / s; y = y + np.sin(a) * long / steps / s; xs[i], ys[i] = x, y
+            a = -np.pi / 2 - way[(y * N).astype(int) % N, (x * N).astype(int) % N] + lean[k] + bend * e + .20 * np.sin(e * 4. + wave) - off / wide[k] * .13 * (1 - .4 * e); x = x + np.cos(a) * long / steps / s; y = y + np.sin(a) * long / steps / s; xs[i], ys[i] = x, y
         f = np.linspace(0, steps - 1, (steps - 1) * fine + 1); i = np.minimum(f.astype(int), steps - 2); f = (f - i)[:, None]; xs, ys = xs[i] * (1 - f) + xs[i + 1] * f, ys[i] * (1 - f) + ys[i + 1] * f; q = np.linspace(0, 1, len(xs))      # close enough together for an unbroken line
-        up = np.sin(np.pi * np.clip(q * .86 + .12, 0, 1))[:, None] ** .6 * 1.5e-4 * np.exp(-.5 * (off / wide[k]) ** 2)[None] + rng.uniform(0, 7e-5, n)[None]; tn = (tone[k] * rng.normal(1, .27, n).clip(.35, 1.9))[None] * (.50 + .72 * q[:, None] ** .8); fx, fy = xs * N, ys * N; i0, j0 = np.floor(fx).astype(int), np.floor(fy).astype(int); u, v = fx - i0, fy - j0; thin = (1 - .75 * q[:, None] ** 3) * np.minimum(1, 6.5e-5 / px) * (long / len(q) / px)[None].clip(.3, 2.2) * .95
+        up = np.sin(np.pi * np.clip(q * .86 + .12, 0, 1))[:, None] ** .6 * 1.3e-4 * np.exp(-.5 * (off / wide[k]) ** 2)[None] + rng.uniform(0, 6e-5, n)[None]; tn = (tone[k] * rng.normal(1, .30, n).clip(.35, 2.))[None] * (.40 + 1.05 * q[:, None] ** 1.3); fx, fy = xs * N, ys * N; i0, j0 = np.floor(fx).astype(int), np.floor(fy).astype(int); u, v = fx - i0, fy - j0; thin = (1 - .75 * q[:, None] ** 3) * np.minimum(1, 6.5e-5 / px) * (long / len(q) / px)[None].clip(.3, 2.2) * 1.05
         C, U, V = (np.zeros(N * N, np.float32) for _ in range(3))
         for dj, di, w in ((0, 0, (1 - u) * (1 - v)), (0, 1, u * (1 - v)), (1, 0, (1 - u) * v), (1, 1, u * v)):
             at_ = (((j0 + dj) % N) * N + (i0 + di) % N).ravel(); w = (w * thin).ravel(); C += np.bincount(at_, w, N * N).astype(np.float32); U += np.bincount(at_, w * up.ravel(), N * N).astype(np.float32); V += np.bincount(at_, w * tn.ravel(), N * N).astype(np.float32)
-        C, U, V = (blur(z.reshape(N, N), .42) for z in (C, U, V)); c = np.clip(C * 1.25, 0, 1); low = blur(H, 9); H = H * (1 - c) + c * (low + U / (C + 1e-6)); under = blur(np.clip(C, 0, 1), 7) * (1 - c); T = T * (1 - .30 * under) * (1 - c) + c * V / (C + 1e-6)      # a lock throws a little shade on what lies beside and under it
-        H -= blur(H, 90) * .5
+        C, U, V = (blur(z.reshape(N, N), .40) for z in (C, U, V)); c = np.clip(C * 1.2, 0, 1); low = blur(H, 7); H = H * (1 - c) + c * (low + U / (C + 1e-6)); under = blur(np.clip(C, 0, 1), 5) * (1 - c); T = T * (1 - .34 * under) * (1 - c) + c * V / (C + 1e-6)      # a wisp throws a little shade on what lies beside and under it
+        H -= blur(H, 80) * .5
     T = hollow(H, T, s, [.0004, .0012], .8); return finish('hide', H, T, s, .80)
 
 
