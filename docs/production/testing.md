@@ -123,6 +123,7 @@ Start with [CLAUDE.md](../../CLAUDE.md), the applicable handoff, and [tests](../
 - [tests/stone-check.cjs](../../tests/stone-check.cjs)
 - [tests/story-start.cjs](../../tests/story-start.cjs)
 - [tests/story.cjs](../../tests/story.cjs)
+- [One story begun after another in the same game: nothing of the last island is in the way (no browser, a minute)](../../tests/story-after-story.cjs)
 - [tests/strays-closeup.cjs](../../tests/strays-closeup.cjs)
 - [tests/strike-pad.cjs](../../tests/strike-pad.cjs)
 - [tests/supper-controller.cjs](../../tests/supper-controller.cjs)

@@ -10,6 +10,8 @@ Task 96 on [the work sheet](unfinished-work.md). Branch `claude/happy-thompson-z
 | The ground round the houses, and walls that are solid where their stones are | `055zzzzzzzs-under-the-bank.js`, `012` (steps go into the earth, stepping stones lie on it), `055zzzzzl`, `038`, `tests/house-ground.cjs` | with 1.14.78 |
 | Her eye by a wall | `cameraSolve104` in `025-charlab-96-debug-harness.js` | with 1.14.78 |
 | Tools and weapons in the hand, first and third person | `055zzzzzzzzg-tools-in-hand.js`, [TOOLS.md](research/TOOLS.md), `tests/tools-in-hand.cjs` | with 1.14.78 |
+| The fires: what they burn in, the flame, the ground round them, their shapes | `055zzzzzzzzh-fire-in-the-wood.js`, `055zzj-fire-look.js`, [FIRE.md](FIRE.md), `tests/fire-in-the-wood.cjs`, `tests/fire-look.cjs` | side branch, goes out after 1.14.78 |
+| Shapes of the old island cleared when a new one is made | `055zzzzzzzy-solids.js`, `tests/story-after-story.cjs` | with 1.14.78 |
 | Throwing stones | `055zzzzzzzze-throwing.js` | in the game but off (`?throw=on`), not tested |
 | Finding what floats | `tools/place/floating.cjs` | works; the village is clean |
 | The workbench | `tools/place/bench.cjs` | works |
@@ -20,11 +22,14 @@ Task 96 on [the work sheet](unfinished-work.md). Branch `claude/happy-thompson-z
 2. `node tools/photo/shoot.cjs --page tools/place/floating.cjs` lists what touches nothing.
 3. Research, build, collision with it, a test on the controller, pictures looked at, briefs, `main`.
 
+## What to watch when you build something that stops a body
+
+`HH.solid16.more.push(f)` lays shapes for what you built. `standOK` asks them while a story is being laid out: beds, parcels, people. So after any new shape run `node tests/story-after-story.cjs` (a minute, no browser). Tests of the story that name no `SEED` play on another island every time: give `SEED=905357006` when you compare two runs.
+
 ## Still to mend, seen in the pictures
 
 - An old villager's cape stood up stiff behind his back while he crouched (Kellan Fen, seen on the workbench, where few pictures are drawn): look whether it happens in play.
 - People's own boxes: staff, log and stool in villagers' hands (`b106Geo` in `025`), lances and clubs of 013, dropped tools and tool pictures in the menu.
-- The hearth's smoke is grey cubes (`013` near line 241). Fire by day is cartoon red.
 - Bare felt-like turf on the slopes behind the Weaver's: it needs blades.
 - Grass through the spring's pool; its water flat and black. White tiles on the stream near 155, 135.
 - A twin path with a strip of grass from the Reed House steps.

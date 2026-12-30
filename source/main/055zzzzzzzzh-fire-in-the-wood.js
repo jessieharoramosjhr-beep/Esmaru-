@@ -57,6 +57,9 @@ HH.hearth16 = (() => {
   /* ---------- what stops a body: the ring is a step (a hand and a half high), the logs that lean together are not ---------- */
   const RING = []; { let a = 0, i = 0; while (a < 6.1) { const w = .2 + hash81(i, 3, 91) * .16, da = w * 1.75 / .98; a += da / 2; RING.push({ k: 'box', s: [.34, .42, w * 1.8], p: [cos(a) * .98, .06, sin(a) * .98], r: [-a * 180 / PI, 0, 0] }); a += da / 2 + .03; i++; } }   /* the same stones as rock82hearth (055zzzzz8) */
   const COREWOOD = { k: 'rod', s: [.30, .62], p: [0, .31, 0] };
+  /* nor does one of the island's own stones lie in the coals: whoever laid the fire moved it (asked by 000 meshChunk and by 055zzzzzzzzd) */
+  const inFire = (x, z) => { for (const p of fires16()) if (hypot(p.cx - x, p.cz - z) < 1.7 * M.size(p)) return true; return false; };
+  if (HH.herShore16 && HH.herShore16.swept) { const was = HH.herShore16.swept; HH.herShore16.swept = function (x, z) { return was.apply(this, arguments) || inFire(x, z); }; }
   M.shapes = (L, make, frame) => { for (const p of fires16()) { const F = frame(p), z = M.size(p); if (z < 1) { L.push(make({ k: 'rod', s: [.50, .42], p: [0, .03, 0] }, F)); L.push(make({ k: 'rod', s: [.16, .34], p: [0, .17, 0] }, F)); continue; } for (const s of RING) L.push(make(s, F)); L.push(make(COREWOOD, F)); } };
   if (HH.solid16 && HH.solid16.more) HH.solid16.more.push(M.shapes);
 

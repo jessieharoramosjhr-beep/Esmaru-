@@ -174,12 +174,14 @@ const FL16 = (() => {
   }
   /* ---------- gather instances: [x y z w | axis xyz h | T fade seed kind] ---------- */
   function build(map) {
-    const need = (O.nt + O.nsp + O.nsm + map.size * 2 + 8) * 12; if (!FX119.q || FX119.q.length < need) FX119.q = new Float32Array(Math.max(need, (NT + NSP + NSM + MAXS * 2 + 8) * 12));
+    const HSM = map === FX119.sims && typeof SMK831 !== 'undefined' ? SMK831.p : null, nh = HSM ? HSM.length : 0;   /* the smoke of the homes' own hearths, out at the top of the roof (013, 027): it was boxes */
+    const need = (O.nt + O.nsp + O.nsm + nh + map.size * 2 + 8) * 12; if (!FX119.q || FX119.q.length < need) FX119.q = new Float32Array(Math.max(need, (NT + NSP + NSM + 240 + MAXS * 2 + 8) * 12));
     const d = FX119.q; let o = 0; const push = (x, y, z, w, ax, ay, az, h, Tv, f, seed, kind) => { d[o] = x; d[o + 1] = y; d[o + 2] = z; d[o + 3] = w; d[o + 4] = ax; d[o + 5] = ay; d[o + 6] = az; d[o + 7] = h; d[o + 8] = Tv; d[o + 9] = f; d[o + 10] = seed; d[o + 11] = kind; o += 12; };
     for (let i = 0; i < O.nsm; i++) { const m = i * SMS, k = SM[m + 6] / SM[m + 7], type = SM[m + 12], hgt = Math.max(0, SM[m + 1] - SM[m + 11]), s0 = SM[m + 8];
       const sz = s0 * (1 + k * (type === 6 ? 1.6 : 3.2)) + hgt * (type === 6 ? .13 : .05), warm = Math.max(0, 1 - hgt / (type === 6 ? 5 : 1.8));
       const op = Math.min(1, k * (type === 6 ? 5 : 2.5)) * Math.pow(1 - k, type === 6 ? 1.1 : 1) * (type === 6 ? .95 : type === 5 ? .55 : .5);
       push(SM[m], SM[m + 1], SM[m + 2], sz, SM[m + 9] * 1.3 + SM[m + 6] * SM[m + 13], 1, k, sz * 2, warm, op, SM[m + 9], type); }
+    for (let i = 0; i < nh; i++) { const p = HSM[i], k = p.a / 6, sz = p.s * (.75 + p.a * .16); push(p.x, p.y, p.z, sz, p.s * 40 + p.a * .12, 1, k, sz * 2, 0, .46 * Math.min(1, p.a * 1.6) * (1 - k) * Math.min(1, .55 + p.s * .3), p.s * 97 % 50, 2); }
     let gk = .8; try { gk = O.gk ?? .24 - .19 * Math.min(1, skyState().lvl || 1); } catch (_) {}   /* by day nobody sees a halo round a fire */
     for (const s of map.values()) { if (!s.seen) continue; const g = (s.kind === 'big' ? 4.2 : s.big ? 1.4 + s.D * 1.4 : s.torch ? .9 : s.body ? 1.3 : 1.6 + s.D) * (.85 + .25 * s.puff) * Math.min(1, .3 + s.g);
       push(s.x + s.cx * .3, s.y + s.Lr * .35 + (s.body ? .7 : 0), s.z + s.cz * .3, g, 0, 1, 0, g * 2, 1, Math.min(1.2, .55 + s.heat * .5) * Math.min(1, s.g + .2) * gk, 0, 3);

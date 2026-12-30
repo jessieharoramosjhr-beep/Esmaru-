@@ -33,8 +33,10 @@ This was the commonest one, and it is what Jessie felt as a freeze.
 | The room of a round house | .3 s |
 | The hands and the hair of somebody seen *near* for the first time | .07 s and .1 s |
 | The near shape of the old dragon tree (500 heads of leaves) | .1 s |
+| A kind of made thing (cask, bed, boat's cargo: 101 kinds) the first time one was seen | .02 to .05 s each, several in one picture |
 
 **Prevent it:**
+- **Write the maker so that it can stop.** 055zzzzzzzzf makes a thing as a list of small steps (`M.steps`), begins when one is 40 m off, nearest first, also behind her, and spends 2 ms a picture on it (a phone 1.2; more where pictures are slow, so that it is still ready in time). The longest single step is 5 ms. `tests/carpentry.cjs` PART=cost walks every kind and fails when one step gets long.
 - Write it as steps from the start: a list of small jobs and a function that does them until 2 to 5 ms are used up, then goes on in the next picture. `HH.slow16` runs such work for the island; `HH.rooms16` (`055zzzzzzh`),
   the sea caves (`049`, `054k`) and the lava tubes (`055zzs`) are patterns to copy.
 - Begin well before it can be seen (rooms at 34 m, ready 7 m before the door), nearest first.
