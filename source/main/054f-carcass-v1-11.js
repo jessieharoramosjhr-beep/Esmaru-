@@ -239,9 +239,10 @@ function hideHalf111(o, sd, D, zc, mode, coat, dk, F, inside, lay) {   /* lay(x,
       /* a detached flap: out from the hinge, then hanging under gravity (to the ground, or down past the head when hung) */
       const tab = Math.exp(-Math.pow((z / L + .27) * 13, 2)) + Math.exp(-Math.pow((z / L - .31) * 13, 2)), out = (phi - ph) / Math.max(.2, Math.PI - ph), end = Math.pow(Math.abs(z) * 2 / L, 6);
       let s = (phi - ph) * ar * (1 + (.46 * tab - .10 + (o.fine16 ? .15 * (noise111(z * 17, sd * 4 + 7, 2.5) - .5) + .05 * (noise111(z * 61, sd * 4 + 7, 5.5) - .5) : .20 * (noise111(z * 23, sd * 4 + 7, 2.5) - .5))) * out * out); const zw = z + L * out * (.05 * (noise111(phi * 5 + 3, sd * 9, 4.5) - .5) - Math.sign(z) * .05 * out) * end, xo = sd * Math.max(Math.abs(Hx) + .02, rx * 1.12), l1 = Math.abs(xo - Hx);
-      if (s <= l1) { row.push([Hx + sd * s, Hy, zw]); continue; } s -= l1;
+      const over = (x, y) => lay ? Math.min(y, yG + lay(x, zw)) : y;   /* never under the ground there; he lies upside down, so less is higher */
+      if (s <= l1) { row.push([Hx + sd * s, over(Hx + sd * s, Hy), zw]); continue; } s -= l1;
       if (zOff) { row.push([xo + sd * s * .15, Hy, z - s]); continue; }
-      const C2 = drape111(Math.max(0, yG - Hy)); if (s <= C2.len) { const [dx, dy] = C2.at(s), x2 = xo + sd * dx; row.push([x2, Hy + dy + (lay ? lay(x2, zw) * s / C2.len : 0), zw]); continue; } s -= C2.len;
+      const C2 = drape111(Math.max(0, yG - Hy)); if (s <= C2.len) { const [dx, dy] = C2.at(s), x2 = xo + sd * dx; row.push([x2, over(x2, Hy + dy + (lay ? lay(x2, zw) * s / C2.len : 0)), zw]); continue; } s -= C2.len;
       const x3 = xo + sd * (C2.w + s); row.push([x3, yG + (lay ? lay(x3, zw) : 0), zw]); }
     P.push(row); }
   let n = 0; const B = HIDEBUF111, put = (p, nn, c, kind, u, v) => { B[n++] = p[0]; B[n++] = p[1]; B[n++] = p[2]; B[n++] = nn[0]; B[n++] = nn[1]; B[n++] = nn[2]; B[n++] = c[0]; B[n++] = c[1]; B[n++] = c[2]; B[n++] = u; B[n++] = v; B[n++] = kind; };
