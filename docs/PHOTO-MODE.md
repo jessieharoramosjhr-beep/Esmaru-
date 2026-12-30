@@ -101,6 +101,25 @@ Work and dates are in row 93 of [the work sheet](unfinished-work.md). Words in q
 
 How it works: a camera is worked out from the side it looks from, how large the person is and where in the picture they stand; by hand only the angle changes. A place is offered only if the person can really be seen from it: the depth of what stands in between, then the same picture once without them. If a tree is in the way it tries the other side, then nearer with a wider lens. Dark pictures are shown lighter in the list, and the list says so.
 
+## The face: which muscle moves what
+
+`source/studio/06c-muscles.js`, page People, Face. The names follow the Facial Action Coding System (Ekman, Friesen 1978; Ekman, Friesen, Hager 2002), which gives every visible change of a face a number (action unit, AU). Read on 30 Dec 2026 as search summaries of the pages named; the pages themselves could not be opened from here, and neither could the manual.
+
+| In the studio | Muscle and AU | Where from |
+|---|---|---|
+| Inner brow | frontalis, inner part, AU1 | **[S]** [excerpt of the manual, WPI](https://web.cs.wpi.edu/~matt/courses/cs563/talks/face_anim/ekman.html) |
+| Brows pulled together | corrugator, AU4 | **[S]** [IEEE Technology Navigator](https://technav.ieee.org/topic/action-units/) |
+| Cheek | orbicularis oculi, the outer ring, AU6 | **[S]** [table of human, chimpanzee and macaque faces, PMC2826128](https://pmc.ncbi.nlm.nih.gov/articles/PMC2826128) |
+| Nose wrinkled | levator labii superioris alaeque nasi, AU9 | **[S]** the same |
+| Upper lip | levator labii superioris, AU10 | **[S]** [table of faces in pain, PMC7347182](https://pmc.ncbi.nlm.nih.gov/articles/PMC7347182/table/pone.0235545.t001) |
+| Corner up | zygomaticus major, AU12 | **[S]** the same |
+| Corner down | depressor anguli oris, AU15 | **[S]** the same |
+| Corner out | risorius, AU20 | **[S]** the same |
+| Chin pushed up | mentalis, AU17 | **[S]** PMC2826128 |
+| Outer brow AU2, lids AU5, AU7, AU43, corner in AU14, lower lip AU16, lips pressed AU23, AU24, jaw AU29, AU30, AU31, cheeks AU34, AU35, nostrils AU38, AU39 | as named in the studio | **Gap:** not confirmed from a source here |
+
+FACS counts what is seen, not muscles: some action units take two muscles, and for a few no muscle is given. How far each pull goes, in millimetres, is set by eye on these heads **[G]**.
+
 ## Freeze: the field `still`
 
 `shot.still` `{ at, later, water, wind, clouds, rain, fire, animals, people }`: `at` = the moment (ms) everything is held at; a part is `{ t, d }` when it is held by itself, `false` when it runs although the rest is held. `source/studio/05c-freeze.js` hands the frozen parts another clock; nothing of the game's own files is changed.
@@ -150,9 +169,16 @@ One JSON object. Metres; the shot has its own place to stand on, `x` to the righ
   - `mat.k`: plain, sand, shore, stone, hair, weave, bark, bread, clay, wood, bone, metal, hide, liquid, fruit, meal, leaf, cloth. A bigger `sc` makes smaller features. `bark` with `extra[3]` = N is the bark of a Canary pine, N plates round the trunk. For a trunk right at the lens the plates are real: `gen { kind: 'trunk', slab: N, deep, arc: [from, to], yr: [from, to], long, jag, slant, soft, n, m }` with `extra[3]` = -1; give `arc` and `yr` only what the lens sees and put the points there (900 by 860 has clean edges, 540 by 820 has saw teeth). `sheet` with `ropes { gap, h, bend, wander, to }` is lava that ran like cloth. `weave` with `extra[2]` near 1 is even in colour.
   - Soft light in the air: `mat { k: 'plain', extra: [1, 0, power, 1] }`, `em: 1, add: true, a`.
 - **`grade`** `{ ev, con, sat, gain, vig, burn }`.
+- **`solids`**: shapes laid on by hand in this picture (see "Solid" above).
+- **`still`** `{ at, later, water, wind, … }`: what stands still, and at which moment (see "Freeze" above).
+- **`tape: true`**: the shot is a moment of what was just played. The people and things in it carry `tape` (which one of the game's they are) and `by` `[x, y, z, turn]`, how far they were moved by hand, so that this stays when the bar goes to another moment. Saved as a shot of its own, every pose is written out and `tape` is gone; `live` then holds the scene's own lights.
+- **`dark: true`**: without the scene's own lights.
 
 ## What goes wrong easily
 
+- **A finger that comes while the fine picture is being made.** The desk makes a slow, fine picture a moment after the last change. A tap or the shutter pressed in that second was lost; now the fine picture stops and the finger is heard (`WAIT`, `quit` in 09-desk.js). In a test, wait until `!HH.photo16.busy`, or set `HH.photoDesk16.fine = false`.
+- **A switch that is never put back.** `055zzzzx-story-replay.js` set `busy` when a part of the story was begun and left it set, so from inside one part no other could be started. Whoever sets such a flag puts it back where the work ends, in the good case as well.
+- **Opening twice.** Pressing F8 again while the studio was still coming in opened it twice, and the second time it noted "the game is paused" as the state to go back to. `open()` now hands back the opening that is already under way.
 - **What was moved by hand in a mission is kept on the thing itself** (`by`, 05b-tape.js). It was only remembered beside it, and an undo, which makes everything anew, put people back where the tape had them: one undo took two steps.
 - **The trunk is not one straight piece.** An oval round the lowest bone alone missed the chest of anybody who sits or leans forward, and an arm behind the neck counted as free.
 - **A camera that is not a number.** One picture taken with it left the whole island black, because the game's own "eye" (`M.ex`, 055zzzzzy) eases from its last value and never came back from NaN. The studio now refuses such a camera, and the eye starts again.
