@@ -70,8 +70,21 @@ HH.underBank16 = (() => {
     WALK111.patches.clear();
     for (const L of [box, BOX]) for (let k = 0; k < L.length; k += 5) { let ax = 1e9, bx = -1, az = 1e9, bz = -1; for (let z = Math.max(1, L[k + 1]); z <= Math.min(SZ - 2, L[k + 3]); z++) for (let x = Math.max(1, L[k]); x <= Math.min(SX - 2, L[k + 2]); x++) { const i = x + z * SX; if (BED[i] === OLD[i]) continue; if (x < ax) ax = x; if (x > bx) bx = x; if (z < az) az = z; if (z > bz) bz = z; }
       if (bx > 0) markBox(ax - 1, 0, az - 1, bx + 1, L[k + 4], bz + 1); }
-    BOX = box;
+    BOX = box; paint(true);
   }
+  /* ---------- the paint ----------
+     Rock is painted where one block stands two or three above the next (038). Round a house those are the hidden blocks of its own ring, so slabs of bare rock lay on level grass, and the earth that comes up to
+     the house was rock from top to bottom. Here it goes by the land as it is drawn: turf up to about 37 degrees, rock from about 56. It only ever takes rock away. up: send the rows to the graphics card. */
+  let WAS = [];
+  const paint = M.paint = up => { if (typeof G119 === 'undefined' || !G119.B || !G119.rk0 || G119.rk0.length !== SX * SZ) return; const A = G119.B, K = G119.rk0, rows = []; let n = 0;
+    for (const L of [WAS, HS]) for (const h of L) { const cx = h.x + MID, cz = h.z + MID, z0 = Math.max(1, Math.floor(cz - 14)), z1 = Math.min(SZ - 2, Math.ceil(cz + 14)), x0 = Math.max(1, Math.floor(cx - 14)), x1 = Math.min(SX - 2, Math.ceil(cx + 14)); let any = false;
+      for (let z = z0; z <= z1; z++) for (let x = x0; x <= x1; x++) { const i = x + z * SX, r0 = K[i]; if (!r0 || Math.hypot(x + .5 - cx, z + .5 - cz) > 14) continue; let r = r0, d = 99; for (let k = 0; k < HS.length; k++) { const q = Math.hypot(x + .5 - HS[k].x - MID, z + .5 - HS[k].z - MID); if (q < d) d = q; }   /* the nearest house says */
+        if (d < 14 && natCol(x, z)) { const y = terrainHeights[i] + 1, a = naturalCornerY(x, z, y), b = naturalCornerY(x + 1, z, y), c = naturalCornerY(x, z + 1, y), e = naturalCornerY(x + 1, z + 1, y), s = Math.hypot(b + e - a - c, c + e - a - b) * .5, t = Math.max(0, Math.min(1, (s - .75) / .75)), k = Math.max(0, Math.min(1, (d - 11) / 3)), v = 255 * t * t * (3 - 2 * t); r = Math.round(Math.min(r0, v + (r0 - v) * k)); }
+        if (A[i * 4] !== r) { A[i * 4] = r; any = true; n++; } }
+      if (any) rows.push(z0, z1); }
+    WAS = HS.slice(); if (!n) return; M.painted = n;
+    if (up && G119.tex[1]) { gl.activeTexture(gl.TEXTURE0 + G119U[1]); gl.bindTexture(gl.TEXTURE_2D, G119.tex[1]); for (let k = 0; k < rows.length; k += 2) gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, rows[k], SX, rows[k + 1] - rows[k] + 1, gl.RGBA, gl.UNSIGNED_BYTE, A.subarray(rows[k] * SX * 4, (rows[k + 1] + 1) * SX * 4)); gl.activeTexture(gl.TEXTURE0); }
+    const W = window.SWARD16; if (W && W.key) { W.key.fill(1e9); W.more = true; }   /* and grass grows there again */ };
   /* the higher of the two, joined with a hollow and not with a crease */
   const lift = M.lift = (vx, vz, r) => { if (!bedN || vx < 1 || vz < 1 || vx >= SX || vz >= SZ) return r; const b = BED[vx + vz * SX]; if (!b) return r; const d = b - r; if (d > 6 || d < -.5) return r; return Math.max(b, r) + (d < .5 ? (.5 - Math.abs(d)) * (.5 - Math.abs(d)) * .5 : 0); };
   /* does the bed carry this column? asked by the crags (055zzzzzl) and the ground's paint (038) */

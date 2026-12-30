@@ -501,8 +501,11 @@ function valeBank16(s,h,grid,seed){
     const j=(i+1)%n,p=rim[i],q=rim[j],a=base[i],b=base[j];
     const grass=scl82(moss,.96+.33*hash81(i,seed,19));
     tri(p,shoulder[i],q,grass);tri(q,shoulder[i],shoulder[j],grass);
-    const ta=toe[i]||a,tb=toe[j]||b,slope=toe[i]&&toe[j]&&!(p[2]-cz>0&&Math.abs(p[0]-cx)<1.5)?mix82(grass,[.2,.2,.115],.35):earth;
-    tri(shoulder[i],ta,shoulder[j],slope);tri(shoulder[j],ta,tb,slope);if(toe[i]&&toe[j])continue;
+    const ta=toe[i]||a,tb=toe[j]||b,sod=toe[i]&&toe[j]&&!(p[2]-cz>0&&Math.abs(p[0]-cx)<1.5);
+    /* 30 Dec 2026: the sod goes over the edge in a round, and not in a crease with another green below it: three strips between shoulder and foot, their light turning from flat to the lie of the slope */
+    if(sod){const ring=(k,t)=>{const S0=shoulder[k],F=k===i?ta:tb,e=.12*Math.sin(t*Math.PI)*Math.min(1.4,S0[1]-F[1]),x=S0[0]+(F[0]-S0[0])*t,z=S0[2]+(F[2]-S0[2])*t,d=Math.hypot(F[0]-S0[0],F[2]-S0[2])||1,l=Math.max(0,S0[1]-F[1])/d*Math.min(1,.25+t*1.1),o=[x-cx,z-cz],ol=Math.hypot(o[0],o[1])||1,n=nrm82([o[0]/ol*l,1,o[1]/ol*l]);return{p:[x,S0[1]+(F[1]-S0[1])*(t*.72+t*t*.28)+e*(1-t),z],n,c:scl82(moss,(.96+.33*hash81(k,seed,19))*(1-.16*t)*(.92+.16*hash81(k*3+(t*8|0),seed,23)))}};
+      let A=ring(i,0),B=ring(j,0);for(const t of [.3,.64,1]){const C=ring(i,t),D=ring(j,t);for(const q of [A,C,B,B,C,D])s.v(q.p[0],q.p[1],q.p[2],q.n[0],q.n[1],q.n[2],q.c);A=C;B=D}continue}
+    tri(shoulder[i],ta,shoulder[j],earth);tri(shoulder[j],ta,tb,earth);if(toe[i]&&toe[j])continue;
     // A sealed earthen plinth. Drop both corners below the lower contact,
     // including at changes in the natural ground triangles.
     const low=Math.min(a[1],b[1]),l=[a[0],low,a[2]],r=[b[0],low,b[2]];
