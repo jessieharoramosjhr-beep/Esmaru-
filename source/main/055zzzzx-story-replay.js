@@ -210,6 +210,7 @@ HH.story16=(()=>{
     set(fn){inner=typeof fn==='function'?fn:null;if(!inner)gone()}});
   const canPause=()=>!!act&&!open&&!!HH.islandNight?.active&&!!document.getElementById('secondKnock');
   function outer(inputOnly){
+    if(open==='studio'){if(!inputOnly)HH.photo16?.tick();return}
     if(open){if(!inputOnly)menuTick();return}
     if(cur.done&&act&&!act.later&&replay()){complete();return}
     const r=inner(inputOnly);
@@ -217,6 +218,24 @@ HH.story16=(()=>{
     if(s&&!last9&&canPause())pause();
     last9=s;
     return r;
+  }
+  // The makers' studio (docs/PHOTO-MODE.md) opened inside her act, from the pause or straight from play. The act stands still as it
+  // does in the pause, and the studio draws the pictures; shut again, it goes on, or the pause is there again.
+  let before=null;
+  function studio(on){
+    if(on){
+      if(open==='studio')return true;
+      if(!act||open&&open!=='pause'||!open&&!canPause())return false;
+      before=open;if(!open)freeze(true);
+      if(PAD.focus&&panel?.contains(PAD.focus))padFocus(null);
+      if(panel)panel.hidden=true;if(btn)btn.hidden=true;
+      open='studio';return true;
+    }
+    if(open!=='studio')return false;
+    open=before;before=null;nav.last=0;
+    if(open==='pause'&&panel){panel.hidden=false;first(panel)}
+    else{open=null;if(btn)btn.hidden=false;freeze(false)}
+    return true;
   }
   function gone(){
     if(open==='screen')putBack();
@@ -303,6 +322,7 @@ HH.story16=(()=>{
 ${canRestart()?`<button data-p="restart">Restart checkpoint<small>Back to the last checkpoint${n?' · tried '+times:''}</small></button>`:''}
 ${canSkip()?`<button data-p="skip">Skip checkpoint<small>You have tried this ${times}. Go on from where this part ends.</small></button>`:''}
 <button data-p="settings">Settings</button>
+${HH.studio16?.allowed?.()?'<button data-p="studio">Studio<small>Pictures and videos of this moment, and of the last minutes</small></button>':''}
 ${rp?`<button data-p="leave">Leave the replay<small>${from?.slot?'Back to your own game':'Back to the title'}</small></button>`
     :`<button data-p="quit">Save and go to title<small>Continue picks up at the last checkpoint</small></button>`}</nav>
 <footer>↑ ↓ Choose　 A / Enter Select　 B / Esc Resume</footer></div>`);
@@ -336,6 +356,7 @@ ${rp?`<button data-p="leave">Leave the replay<small>${from?.slot?'Back to your o
     if(k==='restart')return restart();
     if(k==='skip')return skip();
     if(k==='settings')return settings();
+    if(k==='studio')return HH.studio16.open();
     if(k==='quit')return quit();
     if(k==='leave')return leave();
     if(k==='again')return again();
@@ -426,6 +447,7 @@ ${rp?`<button data-p="leave">Leave the replay<small>${from?.slot?'Back to your o
   // Keyboard: registered before her act's own listener (window, capture), so Escape reaches the pause first.
   addEventListener('keydown',e=>{
     if(!act)return;
+    if(open==='studio')return;
     if(open){
       e.stopImmediatePropagation();
       const root=menuRoot();if(!root)return;
@@ -536,7 +558,7 @@ ${rp?`<button data-p="leave">Leave the replay<small>${from?.slot?'Back to your o
     const ready=window.EsmaruStore?.ready;
     (ready&&typeof ready.then==='function'?ready:Promise.resolve()).then(wipe,wipe);
   })();
-  Object.assign(api,{chapters:CHAPTERS,missions:MISSIONS,skippable:SKIP,tries:TRIES,played,mark});
+  Object.assign(api,{chapters:CHAPTERS,missions:MISSIONS,skippable:SKIP,tries:TRIES,played,mark,studio,go});
   // read anew every time (Object.assign would have copied what they were at the start of the game: until 29 Dec 2026 open was always null)
   Object.defineProperties(api,{open:{get:()=>open,enumerable:true},replay:{get:()=>replay(),enumerable:true},leg:{get:()=>cur.leg,enumerable:true}});
   if(window.__HH_TEST)Object.assign(api,{

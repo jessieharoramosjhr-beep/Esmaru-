@@ -848,8 +848,8 @@ function cine84Frame() {
   if (!CINE84.on) return old.apply(this, arguments);
   const g = padGet(); if (!g) return; const B = g.buttons.map(b => !!(b && (b.pressed || b.value > .5))), any = B.some((b, i) => b && !CINE84.prev[i]); CINE84.prev = B;
   if (any && CINE84.grace <= 0 && CINE84.opts.skippable !== false) { cine84Stop('skipped'); PAD.prev = B; } }; }
-addEventListener('keydown', e => { if (!CINE84.on) return; e.preventDefault(); e.stopImmediatePropagation(); if (CINE84.grace <= 0 && CINE84.opts.skippable !== false) cine84Stop('skipped'); }, true);
-addEventListener('pointerdown', e => { if (!CINE84.on || e.target.closest?.('#screen,#scene69,#cine84 .skip106')) return; if (CINE84.grace <= 0 && CINE84.opts.skippable !== false) cine84Stop('skipped'); }, true);
+addEventListener('keydown', e => { if (!CINE84.on || e.key === 'F8' || HH.photo16?.on) return; e.preventDefault(); e.stopImmediatePropagation(); if (CINE84.grace <= 0 && CINE84.opts.skippable !== false) cine84Stop('skipped'); }, true);
+addEventListener('pointerdown', e => { if (!CINE84.on || e.target.closest?.('#screen,#scene69,#cine84 .skip106,#studio16b,#pd')) return; if (CINE84.grace <= 0 && CINE84.opts.skippable !== false) cine84Stop('skipped'); }, true);
 /* the first landfall: once per world, after the notebook closes and you can move */
 function landfall84(dt) {
   if (VX84.lfDone || S.cine84 === false) return; VX84.lfT += dt; if (VX84.lfT < 2.5) return;

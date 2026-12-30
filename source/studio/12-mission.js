@@ -1,0 +1,41 @@
+/* ===================== [MISSION DESK 16] BEGIN · owner claudeA =====================
+   The Mission page and its bar: back and forth through what was just played, like a video (05b-tape.js keeps it).
+
+   Jessie, 30 Dec 2026: "The photograph tool should be available even while playing inside of a mission" · "skip through any part of the mission. Kind of like a video" · "So that you could like capture any part".
+
+   The bar stands under the picture on every page as long as the shot is a moment of the game: drag it and the people go back to what they did, with whatever was changed on them by hand still on them. What has not been
+   played yet cannot be looked at, with two ways round it: a film that runs by itself is taken down whole, and the story can be begun at any of its parts (on an island of its own; nobody's game is touched). */
+(() => {
+  'use strict';
+  const S = HH.photo16, SC = HH.scene16, LB = HH.photoLib16, TP = HH.tape16, M = HH.photoDesk16; if (!M || M.err || !M.page || !TP || !TP.put) return;
+  const { min, max, round, abs, floor } = Math, cl = (v, a, b) => v < a ? a : v > b ? b : v, ui = M.ui, { el, sync } = ui, live = () => TP.on && S.on && S.shot.tape && TP.has(), clock = t => { t = max(0, t); return floor(t / 60) + ':' + ('0' + floor(t % 60)).slice(-2); }, now = () => TP.t - TP.from();
+  const go = t => { TP.stop(); TP.put(t); M.touch(); if (B) paint(); }, play = o => { if (TP.playing) { TP.stop(); M.redraw(); return; } M.setMode(null); TP.play(o); M.redraw(); };
+  TP.changed = () => { if (M.on) M.redraw(); }; M.playTape = play; M.goTape = go;
+
+  M.page('mission', 'Mission', (b, ui) => {
+    const F = TP.film();
+    if (live()) {
+      b.append(ui.note(TP.to() - TP.from() > 2 ? 'The game stands still behind the studio. Drag the bar under the picture to go back through what was played; close the studio and it goes on from where it was.' : 'The game stands still behind the studio, and goes on from here when you close it. Play a little and open the studio again: then there is something to go back through.'),
+        ui.row(ui.btn(TP.playing ? 'Stop' : 'Play', () => play(), 'go'), ui.btn('Film it', film)), ui.pick([[.25, '¼'], [.5, '½'], [1, 'As it was'], [2, '2×']], () => TP.speed, v => { TP.speed = v; }, { quiet: true }), ui.flip('The scene’s own camera', () => TP.lens, v => { TP.lens = v; if (v) TP.put(TP.t); }, { tip: 'Off as soon as you move the camera yourself' }), ui.flip('The scene’s own lights', () => !S.shot.dark, v => { if (v) delete S.shot.dark; else S.shot.dark = true; }));
+      if (F && TP.to() - TP.from() < F.len - 1) b.append(ui.row(ui.btn('Load the whole film (' + clock(F.len) + ')', async bt => { TP.stop(); await TP.wind(k => { bt.textContent = 'Loading ' + round(k * 100) + '%'; }); S.shot.people = S.shot.people.filter(p => !p.tape || p.mine); S.shot.things = S.shot.things.filter(p => !p.tape); S.dress(); TP.put(F.at); M.redraw(); })));
+      const L = TP.lines(); if (L.length) { b.append(ui.head('What was said')); for (const l of L.slice(-40)) b.append(el('div', 'it', el('span', '', l.say), el('small', '', clock(l.t - TP.from())), { onclick: () => go(l.t + .3) })); }
+      b.append(ui.head('More'), ui.row(ui.btn('Make a scene from here', async () => { TP.write(); await SC.open(SC.fresh(S.shot, 'scene')); M.go('scene', null); }), M.before && ui.btn('My last shot', () => { const s = M.before; M.mark('shot'); S.shot = S.fill(s); S.shot.tape = false; S.dress(); S.go(); M.done(); M.measure(); M.select(null); M.redraw(); })));
+    } else b.append(ui.note('This shot stands by itself. Open the studio while you play, in a mission or a film, and the last four minutes can be gone through here like a video.'), TP.has() && ui.row(ui.btn('Back to the game’s moment', () => { const s = TP.shot(); M.mark('shot'); S.shot = S.fill(s); S.dress(); S.go(); M.done(); M.measure(); M.select(null); M.redraw(); }, 'go')));
+    /* the parts of the story */
+    const T = HH.story16; if (T && T.chapters && T.go) { b.append(ui.head('Go to a part of the story', 'on an island of its own; your game stays as it is')); for (const [t, list] of T.chapters) { b.append(el('p', 'note', t)); for (const [id, n] of list) { const r = el('div', 'it', el('span', '', n)); r.onclick = () => { if (r.sure) return leave(id); r.sure = true; r.classList.add('on'); r.firstChild.append(el('small', '', 'Tap again: the studio closes and this part begins')); }; b.append(r); } } }
+  }, 'Mission');
+  const leave = id => { const T = HH.story16, m = T.missions.find(q => q.id === id); if (!m) return; M.close(); T.go(m); };
+  const film = async () => { if (!live()) return; TP.stop(); TP.write(); const p = M.record({}); TP.play({}).then(() => setTimeout(() => { if (SC.recording()) SC.stopRecording(); }, 120)); await p; };
+
+  /* ---------- the bar ---------- */
+  let B = null, C = null, X = null, PB = null, drag = false, cuts = [], cutN = -1; const W = () => C.clientWidth, x2t = x => TP.from() + cl((x - 9) / max(1, W() - 18), 0, 1) * (TP.to() - TP.from()), t2x = t => 9 + (t - TP.from()) / max(.01, TP.to() - TP.from()) * (W() - 18);
+  function show() { const on = live() && !SC.scene && !M.bare && TP.to() - TP.from() > .3; if (on && !B) { const step = (t, l, d) => { const b = el('button', '', t, { type: 'button', title: l }); b.setAttribute('aria-label', l); b.onclick = () => go(TP.t + d); return b; }; PB = el('button', 'pl', '▶', { type: 'button' }); PB.setAttribute('aria-label', 'Play'); PB.onclick = () => play(); C = el('canvas'); C.setAttribute('role', 'slider'); C.setAttribute('aria-label', 'The moment'); X = C.getContext('2d'); B = el('div', 'time tape', PB, step('‹', 'A little back', -.1), C, step('›', 'A little on', .1));
+      C.onpointerdown = e => { drag = true; C.setPointerCapture(e.pointerId); go(x2t(e.clientX - C.getBoundingClientRect().left)); }; C.onpointermove = e => { if (drag) go(x2t(e.clientX - C.getBoundingClientRect().left)); }; C.onpointerup = C.onpointercancel = () => { if (!drag) return; drag = false; TP.write(); M.sync(); }; M.root().append(B); M.measure(); } if (!on && B) { B.remove(); B = C = null; M.measure(); } }
+  function place() { if (!B) return; const pg = M.root().querySelector('.page').getBoundingClientRect(), rl = M.root().querySelector('.rail').getBoundingClientRect(), tall = innerWidth < innerHeight * .9, up = tall ? innerHeight - (M.shut ? rl.top : pg.top) : 0; B.style.width = (tall ? innerWidth : M.shut ? rl.left : pg.left) - 16 + 'px'; B.style.bottom = up + 4 + 'px'; }
+  M.always(() => { show(); place(); if (B) sync(paint); });
+  function paint() { if (!B) return; const w = W(), h = C.clientHeight, d = min(2, devicePixelRatio || 1); if (C.width !== round(w * d)) C.width = round(w * d); if (C.height !== round(h * d)) C.height = round(h * d); X.setTransform(d, 0, 0, d, 0, 0); X.clearRect(0, 0, w, h); if (cutN !== TP.R.length) { cutN = TP.R.length; cuts = TP.cuts(); } PB.textContent = TP.playing ? '❚❚' : '▶'; const y = 24, x = t2x(TP.t); X.fillStyle = '#4a4741'; X.fillRect(9, y - 2, w - 18, 4); X.fillStyle = '#e2a53a'; X.fillRect(9, y - 2, max(0, x - 9), 4); X.fillStyle = '#f3ead8'; for (const c of cuts) X.fillRect(t2x(c) - .75, y - 6, 1.5, 12); for (const l of TP.lines()) { X.fillStyle = '#6f9fc0'; X.fillRect(t2x(l.t), y + 8, 3, 3); }
+    X.fillStyle = '#f3ead8'; X.beginPath(); X.arc(x, y, 8, 0, 6.3); X.fill(); X.font = '500 11px system-ui,sans-serif'; X.fillStyle = '#d8cdb8'; X.textAlign = 'left'; X.fillText(clock(now()), 9, 11); X.textAlign = 'right'; X.fillText(clock(TP.to() - TP.from()), w - 9, 11); const say = TP.now && TP.now.say; if (say) { X.textAlign = 'center'; X.fillStyle = '#f3ead8'; let s = say; while (s.length > 4 && X.measureText(s).width > w - 110) s = s.slice(0, -3); X.fillText(s === say ? s : s + '…', w / 2, 11); } C.setAttribute('aria-valuetext', clock(now())); }
+  S.before.push(() => { if (B && TP.playing) paint(); });
+  const key0 = M.onKey; M.onKey = (k, e) => { if (key0 && key0(k, e)) return true; if (!live() || SC.scene) return false; if (k === 'arrowleft' || k === 'arrowright') { go(TP.t + (k === 'arrowleft' ? -1 : 1) * (e.shiftKey ? 1 : .1)); return true; } if (k === 'p') { play(); return true; } return false; };
+})();
+/* ===================== [MISSION DESK 16] END ===================== */
