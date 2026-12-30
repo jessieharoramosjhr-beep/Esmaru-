@@ -5,15 +5,13 @@
 //   people   Battista's bill, Gil and the names, Oren with and without somebody to translate, Bram, his hand on her neck, and she is given to him.
 // Pictures for the eye: qa/horses-tame/*.jpg. The parts start their own game, so they can run at the same time: node tests/horses-tame.cjs catch & node tests/horses-tame.cjs people
 const {game,ok,pad,ARRIVE,MEADOW,talking,run}=require('./horse-game.cjs');
-/* what stands in the way when nothing is offered */
-const WHY=`(()=>{const h=WILD.list[0],H=HH.wild16.H;return JSON.stringify([running,bmOn,IN.on,inMenu,P.riding,TAME.on,P.dead,!!HH.wild16.LEAD.h,!!ACT.cur,!!BODY63.carry,BODY63.phase,!!CB.lock,document.hidden,PAD.on,BODYPAD16.world(),h.name,h.st,h.step,h.tr,h.wary16,H.can,H.on,Math.hypot(h.x-P.x,h.z-P.z),h.y-P.y,h.eye16,window.__side,window.__wait,HH.wild16.V.err])})()`;
 const PARTS={
   async catch(){const g=await game('catch');try{const {ev,step,till,press,snap,errors}=g;ok(await g.boot(()=>ev(`(startCampaign70('darkPath'),1)`)),'catch: the story starts');
     const a=await ev(ARRIVE);ok(a[0]&&a[1]===5&&a[2]>=4,'five horses come with the first ship and swim for it '+a);await ev(`(()=>{for(let i=0;i<2400;i++)HH.wild16.tick(.05);return 1})()`);
     const out=await ev(`WILD.list.map(h=>[h.name,h.st,+(h.y-SEA).toFixed(1),+(h.y-surfY(h.x,h.z)).toFixed(2)])`);ok(out.every(h=>h[1]!=='swim'&&h[2]>.6&&Math.abs(h[3])<.4),'all five stand on the grass '+JSON.stringify(out));
     await ev(MEADOW(16));let t=await till(`WILD.list.some(h=>h.st==='flee')`,14,`__come(WILD.list[0],true)`);ok(t>0,'run at them and they go ('+t+' s)');await snap('1-they-go');
     await ev(`(__still(),1)`);await ev(MEADOW(12));t=await till(`HH.wild16.H.can==='hand'`,150,`__come(WILD.list[0])`);const s1=await ev(`HH.wild16.state()`);ok(t>18,'walk, and stand when she worries: after '+t+' s your hand is near enough, trust '+s1.herd[0][3]);ok(!s1.herd.some(h=>h[1]==='flee'),'and nobody has run');await snap('2-near-enough',true);
-    t=await till(`WILD.list[0].step>=2`,90,`__stroke(WILD.list[0])`);ok(t>6,'the hand: held, and taken off when she asks for it ('+t+' s)'+(t>6?'':' '+await ev(WHY)));await ev(`(window.__padDown(7,false),1)`);await step(4);
+    t=await till(`WILD.list[0].step>=2`,90,`__stroke(WILD.list[0])`);ok(t>6,'the hand: held, and taken off when she asks for it ('+t+' s)');await ev(`(window.__padDown(7,false),1)`);await step(4);
     ok(await ev(`HH.wild16.H.can!=='hand'&&WILD.list[0].next>HH.wild16.hours()`),'then she has had enough for today');
     await ev(`(WILD.list[0].next=0,giveItem('rope',2),1)`);const r0=await ev(`haveAny('rope')`);t=await till(`HH.wild16.H.can==='halter'`,120,`__come(WILD.list[0])`);ok(t>0,'the next time, with a rope in the bag, it is the halter ('+t+' s)');
     t=await till(`HH.wild16.H.on&&HH.wild16.H.prog>.25`,30,`__stroke(WILD.list[0])`);await snap('3-over-the-nose');t=await till(`!!HH.wild16.LEAD.h`,90,`__stroke(WILD.list[0])`);await ev(`(window.__padDown(7,false),1)`);ok(t>0&&await ev(`WILD.list[0].halter16&&haveAny('rope')===${r0}-1`),'the halter is on, made of one rope, and she is on the end of it ('+t+' s)');
