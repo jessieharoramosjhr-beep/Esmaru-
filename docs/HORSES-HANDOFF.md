@@ -17,6 +17,8 @@
 - **No horse wears a saddle until somebody lays one on it** (Jessie). The stable sells it bare as well. People who ride or drive for a living (patrols, carts) keep their working tack.
 - **No bar and no number.** The horse's ears, head and feet are the gauge; the thing on the trestle shows how far the work is.
 - **Y beside your own horse is getting on,** ahead of the list of things to do at that spot; twice is looking after her. RT is the right hand, LT the left, wherever there is something to hold.
+- **In the saddle both hands hold the reins,** whenever no weapon is out: `V.rein` in `HH.wild16` (how far ahead of the seat, how high, how far apart, the hands' turn, how far the reins lie out round the neck). `hreins16` ends the reins where the hands are; they come back when you slow her, go to the side you turn to. Without a saddle the hands are in the mane (`V.mane`).
+- **The wind does not move the last locks of the mane while a saddle is on** (`uYw.w` in `HORSE16`), or they blow through its bow.
 - **One lesson a day.** A test sets `h.next = 0`.
 - **Whoever draws with a program of their own calls `restoreProgE()` afterwards.**
 
