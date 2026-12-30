@@ -131,3 +131,7 @@
 | [tools/briefs/update-2026-12-29h-hills-breath-falls.json](../../../tools/briefs/update-2026-12-29h-hills-breath-falls.json) | 2839 |
 | [tools/briefs/update-2026-12-29i-running-crouching-landing.json](../../../tools/briefs/update-2026-12-29i-running-crouching-landing.json) | 3617 |
 | [tools/briefs/update-2026-12-29j-supper-homeward.json](../../../tools/briefs/update-2026-12-29j-supper-homeward.json) | 2303 |
+| [tools/briefs/update-2026-12-29k-halen-lines.json](../../../tools/briefs/update-2026-12-29k-halen-lines.json) | 8669 |
+| [tools/briefs/update-2026-12-29k-the-new-opening.json](../../../tools/briefs/update-2026-12-29k-the-new-opening.json) | 4003 |
+| [tools/briefs/update-2026-12-29l-clothes-through.json](../../../tools/briefs/update-2026-12-29l-clothes-through.json) | 3833 |
+| [tools/briefs/update-2026-12-29l-halen-body.json](../../../tools/briefs/update-2026-12-29l-halen-body.json) | 6856 |

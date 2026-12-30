@@ -1,0 +1,66 @@
+{
+ "label": "E S M A R U   /   29 DECEMBER 2026   •   NOTHING THROUGH THE CLOTHES",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Clothes: never through, and no undershirts",
+   "sections": [
+    [
+     "Jessie's rule",
+     "\"They either have to like fit, be baggy, or be tight, but never going through.\" No skin and no older garment may show through another, on any body, in any pose."
+    ],
+    [
+     "No undershirts",
+     "\"All the undershirts that the women are wearing, take those off.\" A grown Keilan woman with a shawl wears the shawl alone. The others wear a narrow hide band across the chest, with shoulders, back and waist bare. The chest stays covered in every pose, and anyone under 18 keeps the whole shift. Where an older page, a prompt or the sheet of fifteen puts a shirt, a top or a dress under a shawl or cape, this page wins."
+    ],
+    [
+     "Left as they were",
+     "Lina's dress and Aulinai's dress, which are their own garments with nothing over them, Lisuna's outfits, and women in mixed or mainland dress."
+    ],
+    [
+     "Avela, Ralena's sister and her husband",
+     "They wear the same clothes in every game now: his pale strap and dark rush skirt, her woven shawl, her husband's brown strap."
+    ],
+    [
+     "For whoever draws or builds a garment",
+     "Decide for each piece whether it fits, hangs or is tied tight, and look at it walking, running and kneeling on a heavy, a thin and a tall body. docs/CLOTHING.md has the rest."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "What the Keilan women wear",
+   "sections": [
+    [
+     "Decided by Jessie, 29 December 2026",
+     "The women wear no undershirts: covering up like that came with the colonists. A shawl is worn alone; whoever has none wears a narrow hide band. The chest stays covered, and the young keep their shift from shoulder to knee."
+    ],
+    [
+     "What the history says",
+     "It depended on the island. Gran Canaria fits best: about 1453 people there were described as wearing next to nothing. Tenerife was different: Espinosa wrote in 1594 that women there held it improper to show their chest or feet. The Keilan are their own people, so this is their custom and not a claim about one island. Sources are in docs/CLOTHING.md."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Nothing comes through the clothes",
+   "sections": [
+    [
+     "What was wrong",
+     "The pictures of the raid's people showed brown patches at chest, shoulders and waist: old clothes drawn over new bodies while the new ones were still being cut. Behind that were real faults. Hanging cloth was kept off the old body's limbs. Skirts were pushed to the wrong side of a fast leg, and then drawn back to a place inside a bent one."
+    ],
+    [
+     "What holds now",
+     "A model and its clothes appear together. Cloth is kept off the limbs of the body it is on. Each strip of a skirt knows which side of the legs it belongs on, and a cape which side of the arm. Skin that clothes lie on counts as a little deeper than it is when the picture decides what is in front."
+    ],
+    [
+     "The check",
+     "tests/clothes-through.cjs measures where skin stands in front of cloth, on eight people walking, running, kneeling and with their hands up. tests/keilan-clothes.cjs asks that everybody is covered in every pose. Look at the pictures of both."
+    ],
+    [
+     "Still open",
+     "The sewn clothes are made for one named person each and do not go on anybody else yet (work sheet 89). Climbing, swimming, riding and sleeping have not been looked at."
+    ]
+   ]
+  }
+ }
+}

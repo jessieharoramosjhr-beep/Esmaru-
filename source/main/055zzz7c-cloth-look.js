@@ -161,7 +161,7 @@ uniform vec4 uQ[${QN}];uniform vec4 uJg,uJs,uJu,uJf,uJe,uJt,uJw,uJx,uJk;
    uJf: gathers under the sash (m), folds (m), folds round, thickness (m). uJe: skins sewn side by side, how far their hems slant (m), tears (m), the top edge shows (1)
    uJt: stems: from (m down), spread of it, length, spread of it. uJw: their width, how far they stand off, how far they drift sideways (m), tip (0 blunt, 1 pointed)
    uJx: bulge of a bag (m), a cut on a slant: how much (m) and where, metres a pixel covers at one metre */
-${shadow ? 'uniform mat4 uL;' : `uniform mat4 uVP;uniform vec3 uCam;varying vec3 vN,vP;varying float vD;varying vec4 vA,vB;`}
+${shadow ? 'uniform mat4 uL;' : `uniform mat4 uVP;uniform vec3 uCam;uniform float uNr;varying vec3 vN,vP;varying float vD;varying vec4 vA,vB;`}
 const mat4 KB=mat4(.0555556,.8888889,.0555556,0.,-.5,0.,.5,0.,.8333333,-2.,1.5,-.3333333,-.3888889,1.1666667,-1.1666667,.3888889);
 vec4 P4,PU,PV;
 float h1(float n){return fract(sin(n*12.9898+uJs.w*1.37)*43758.5453);}
@@ -200,7 +200,7 @@ void main(){
   vec3 p=P4.xyz+N*(d+uJu.z*mix(.2,1.,smoothstep(0.,.10,t))+uJf.w*.5+up)+D*ov${shadow ? ';float hw=uJw.x*.5*(1.-s*.5);p+=T*aA.z*hw;gl_Position=uL*vec4(p,1.);}' : `,V=uCam-p;float ds=length(V);vec3 Sd=normalize(cross(D,V)+vec3(1e-5));if(dot(Sd,T)<0.)Sd=-Sd;
   float w=uJw.x*.5*(.62+.76*aB.y)*mix(1.,1.-s*s*.92,uJw.w)*(uJk.x>1.5&&uJk.x<2.5?mix(.18,1.,smoothstep(0.,.28,s)):1.),hw=max(w,uJx.w*ds*.6);p+=Sd*aA.z*hw;vec3 F=V/ds;vN=normalize(mix(N,F,.30)+Sd*aA.z*.55);vP=p;
   vA=vec4(u,t,(1.-s)*L,P4.w*(.52+.48*aB.w)*mix(.62,1.,smoothstep(0.,.06,s*L)));vB=vec4(2.,aA.z*hw,aA.w,w/hw);}`}
- ${shadow ? '' : 'vD=length(vP-uCam);vec3 q=vP+(uCam-vP)*(min(.012,vD*.02)/max(vD,.05));gl_Position=uVP*vec4(vP,1.);vec4 z=uVP*vec4(q,1.);gl_Position.z=z.z/z.w*gl_Position.w;'}}`;
+ ${shadow ? '' : 'vD=length(vP-uCam);vec3 q=vP+(uCam-vP)*(min(uNr,vD*.02)/max(vD,.05));gl_Position=uVP*vec4(vP,1.);vec4 z=uVP*vec4(q,1.);gl_Position.z=z.z/z.w*gl_Position.w;'}}`;
   const FS = blood => `${api.ext}precision highp float;
 uniform vec3 uCam,uK0,uK1,uK2,uKi;uniform vec4 uJs,uJe,uJk,uKl,uKb;uniform float uKa;${blood ? 'uniform vec4 uBq;uniform vec3 uJb;' : ''}
 /* uJk: what it is made of, what its inside is, which way round (1 stems), a band at the top (m). uKl: clothMat's look. uKb: wet, dirt, blood, where the feet are */
@@ -243,7 +243,7 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
     let W0 = 0, W1 = 0, H = 0; for (let a = 0; a < C - (pc.closed ? 0 : 1); a++) { const i = a * R, j = ((a + 1) % C) * R, e = R - 1; W0 += Math.hypot(rm[i * 3] - rm[j * 3], rm[i * 3 + 1] - rm[j * 3 + 1], rm[i * 3 + 2] - rm[j * 3 + 2]); W1 += Math.hypot(rm[(i + e) * 3] - rm[(j + e) * 3], rm[(i + e) * 3 + 1] - rm[(j + e) * 3 + 1], rm[(i + e) * 3 + 2] - rm[(j + e) * 3 + 2]); }
     for (let a = 0; a < C; a++) for (let r = 1; r < R; r++) { const i = (a * R + r) * 3, j = i - 3; H += Math.hypot(rm[i] - rm[j], rm[i + 1] - rm[j + 1], rm[i + 2] - rm[j + 2]); } W0 *= sx; W1 *= sx; H *= sx / C;
     const mat = pc.mat === 'palm' ? 'rush' : pc.mat, k = api.kindOf(Object.assign({}, sp, { mat }), seed), hide = mat === 'hide', fur = mat === 'fur', rush = mat === 'rush', plait = mat === 'plait', ca = k.colA, cb = k.colB, rag = look.rag ? 1 : 0;
-    const d = { kind: k.kind, inn: hide || fur ? 1 : k.kind, c0: ca, c1: cb, c2: api.col(sp.c2, 'soot'), ci: hide || fur ? [ca[0] * .5 + .115, ca[1] * .5 + .072, ca[2] * .5 + .040] : ca.map(v => v * .6), look: k.look, sets: [], small: false,
+    const d = { kind: k.kind, inn: hide || fur ? 1 : k.kind, c0: ca, c1: cb, c2: api.col(sp.c2, 'soot'), ci: hide || fur ? [ca[0] * .5 + .115, ca[1] * .5 + .072, ca[2] * .5 + .040] : ca.map(v => v * (rush ? .95 : .6)), /* loose rush is the same stems inside as out; how little light comes in there is worked out apart (vA.w). Darkened twice, the inside of a dark skirt was a black scrap between the stems of its hem (29 Dec 2026) */ look: k.look, sets: [], small: false,
       s: [W0, W1, H, seed], u: [0, 0, .001, 1], f: [0, 0, 0, .004], e: [0, 0, 0, 0], x: [0, 0, 0, 0], band: 0, t0: 1 };
     const fr = (sp.fringe || 0) * H, und = pc.und16;
     if (sk) {
@@ -283,18 +283,84 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
   function close(M, F) { for (let s = 0; s < M.n; s++) { const o = s * SA; let any = 0; for (let k = 0; k < SA; k++) any += F[o + k] > 0; if (!any) { if (s) F.copyWithin(o, o - SA, o); continue; } if (any < SA) for (let k = 0; k < SA; k++) if (!(F[o + k] > 0)) { let a = 1, b = 1; while (!(F[o + (k + SA - a) % SA] > 0)) a++; while (!(F[o + (k + b) % SA] > 0)) b++; F[o + k] = -(Math.abs(F[o + (k + SA - a) % SA]) * b + F[o + (k + b) % SA] * a) / (a + b); } for (let k = 0; k < SA; k++) F[o + k] = Math.abs(F[o + k]); } }
   const skirtR = (P, y, th) => P.m16 ? at(P.m16, P.m16.core, y, th) : isw117RadDir(P.core, y, th), wideR = (P, y, th) => P.m16 ? at(P.m16, P.m16.full, y, th) : isw117RadDir(P.full, y, th);
   if (typeof PEOPLE16 !== 'undefined' && PEOPLE16.take) { const t0 = PEOPLE16.take; PEOPLE16.take = function (dn, name) { const e = t0.apply(this, arguments); if (e && dn) NAMES.set(Number(dn.uid), name); return e; }; }
+  /* What cloth is kept off, limb by limb (032 isw117Bodies). Until 29 Dec 2026 that was the OLD body's arms and legs also for people with a model of their own, so elbows, upper arms and knees came
+     through capes, shawls and skirts (Jessie: "they either have to like fit, be baggy, or be tight, but never going through"). And cloth is a net of small flat pieces: over a round arm the middle of a
+     piece lies up to 9 mm deeper than its corners, so arms and knees count as that much thicker than they are */
+  const THICK = new Map([[3, .009], [4, .009], [5, .009], [6, .009], [18, .010], [20, .010], [7, .004], [8, .005], [9, .004], [10, .005]]);
+  function roomy(list, K) { for (const e of list) { const g = (THICK.get(e.b) || 0) * K, B = e.P; if (!g || B.roomy16) continue; B.roomy16 = true; for (let i = 0; i < B.r.length; i++) if (B.r[i] > 0) B.r[i] += g; B.rmax += g; } return list; }
+  function limbs(F, U, n, J, K) {   /* the model's own points, sorted by the bone they ride on; where two bones share a point both have it, so a bent elbow has no gap */
+    const per = new Map(); for (let i = 0; i < n; i++) for (let j = 0; j < 4; j++) { const w = U[i * 48 + 24 + j], q = U[i * 48 + 20 + j], o = J.origins[q]; if (w < 96 || !o) continue; let L = per.get(q); if (!L) per.set(q, L = []); L.push(F[i * 12] - o[0], F[i * 12 + 1] - o[1], F[i * 12 + 2] - o[2]); }
+    /* The trunk is one thing round which cloth lies, but at the ends of its bones the belly rides on one and the back on the next: half a ring, and 032 rounds the missing half out to a full one. In front of
+       Avela stood 8 cm of nothing that pushed the band of his skirt out like a shelf (29 Dec 2026). So each of its bones has all of the trunk that lies as high as its own part does */
+    const T = [], own = q => q < 2 || q === 11 || q === 12; for (let i = 0; i < n; i++) { let w = 0; for (let j = 0; j < 4; j++) if (own(U[i * 48 + 20 + j])) w += U[i * 48 + 24 + j]; if (w > 127) T.push(F[i * 12], F[i * 12 + 1], F[i * 12 + 2]); }
+    for (const b of [0, 11, 12, 1]) { const L = per.get(b), o = J.origins[b]; if (!L || L.length < 90) continue; const y = new Float32Array(L.length / 3); for (let i = 0; i < y.length; i++) y[i] = L[i * 3 + 1]; y.sort(); const lo = y[Math.floor(y.length * .03)] + o[1], hi = y[Math.floor(y.length * .97)] + o[1], R = [];
+      for (let i = 0; i < T.length; i += 3) if (T[i + 1] >= lo && T[i + 1] <= hi) R.push(T[i] - o[0], T[i + 1] - o[1], T[i + 2] - o[2]); per.set(b, R); }
+    const bones = new Map(); for (const b of ISW117_BONES) { const L = per.get(b); if (!L || L.length < 90) continue; const B = isw117Slices(L, b === 0 || b === 1 || b === 11 || b === 12 || b === 2 ? 20 : 12, .028 * K, 3, 16); if (B) bones.set(b, B); }
+    const list = roomy([...bones].map(([b, B]) => ({ b, P: B })), K); return list.some(e => e.b === 0) && list.some(e => e.b === 3) ? { bones, list, k0: Math.max(0, list.findIndex(e => e.b === 0)) } : null;
+  }
+  /* A skirt goes all the way round, so where each part of it belongs is known: its front in front of the legs, its back behind them, its sides outside, whatever the legs do. 032 pushes cloth off a leg
+     to the nearest side; a thigh that came up fast was half through by the next step, and the front of the skirt was then pushed out behind it: at a run the leg stood outside a rush skirt (29 Dec 2026).
+     Here a point of a skirt that a leg has reached goes out the way its own strip hangs, in the leg's own space (up over a raised thigh, on top of a calf that is kicked back). What is only beside the
+     leg is left to 032, and a point far behind it too, or the fold between two knees would jump. No memory kept, nothing allocated a step. */
+  const LEGS16 = new Set([7, 8, 9, 10]), SKIRT = new Set(['skirt', 'over']), HIT16 = new Float32Array(3);
+  /* The same for a cape and the upper arms under it: an elbow swung back went through the hide instead of lifting it. Only the strips that hang on the arm's own side, and only from close by (6 cm): an
+     arm that has come out in front of the cape stays out, and the cape hangs behind it. Forearms are left to 032: they come and go under the edge */
+  const ARMS16 = new Set([3, 5]);
+  /* A step asks three times for every point and once for every cell, and most of a skirt hangs nowhere near a leg: the first time round, who is within 2.5 cm of being touched is written down (`near16`, one bit a limb), and after that only those are asked */
+  const NEAR = .025; let near = 0;
+  function ways(pc) {   /* the way out for each strip, square to the hang of the cloth beside it */
+    const C = pc.C, R = pc.R, M = pc.restM, W = new Float32Array(C * 2), r = R >> 1; for (let a = 0; a < C; a++) { const i = ((pc.closed ? (a + C - 1) % C : Math.max(0, a - 1)) * R + r) * 3, j = ((pc.closed ? (a + 1) % C : Math.min(C - 1, a + 1)) * R + r) * 3, o = (a * R + r) * 3; let x = -(M[j + 2] - M[i + 2]), z = M[j] - M[i]; const d = Math.hypot(x, z) || 1, k = x * M[o] + z * M[o + 2] < 0 ? -1 / d : 1 / d; W[a * 2] = x * k; W[a * 2 + 1] = z * k; }
+    return pc.ways16 = W;
+  }
+  function wide(P) { const n = P.r.length / P.NS, w = new Float32Array(P.NS); for (let s = 0; s < P.NS; s++) for (let a = 0; a < n; a++) w[s] = Math.max(w[s], P.r[s * n + a]); return P.wide16 = w; }   /* how wide a limb is at each height, once */
+  function outward(P, bo, B, inv, io, p, o, ux, uz, m, sc, far) {   /* 1: moved, and HIT16 holds by how much */
+    const x = p[o], y0 = p[o + 1], z = p[o + 2], ly = inv[io + 1] * x + inv[io + 5] * y0 + inv[io + 9] * z + inv[io + 13]; near = 0; if (ly < P.y0 - P.dy * .3 || ly > P.y1 + P.dy * .3) { near = ly > P.y0 - P.dy * .3 - NEAR && ly < P.y1 + P.dy * .3 + NEAR ? 1 : 0; return 0; }
+    let yy = (ly - P.y0) / P.dy, s = 0; yy = yy < 0 ? 0 : yy > P.NS - 1 ? P.NS - 1 : yy; if (P.NS > 1) { s = yy | 0; if (s > P.NS - 2) s = P.NS - 2; } const f = P.NS > 1 ? yy - s : 0, s1 = P.NS > 1 ? s + 1 : s, cx = P.cx[s] + (P.cx[s1] - P.cx[s]) * f, cz = P.cz[s] + (P.cz[s1] - P.cz[s]) * f;
+    const dx = inv[io] * x + inv[io + 4] * y0 + inv[io + 8] * z + inv[io + 12] - cx, dz = inv[io + 2] * x + inv[io + 6] * y0 + inv[io + 10] * z + inv[io + 14] - cz, mm = m / sc, side = dx * -uz + dz * ux, along = dx * ux + dz * uz, wd = P.wide16 || wide(P), big = wd[s] + (wd[s1] - wd[s]) * f + mm;
+    if (along >= big || side > big || side < -big || along < -big - far) { near = along < big + NEAR && side < big + NEAR && side > -big - NEAR && along > -big - far - NEAR ? 1 : 0; return 0; } near = 1;
+    let up = Math.sqrt(Math.max(0, big * big - side * side)), R = big; for (let k = 0; k < 2; k++) { R = isw117Rad(P, ly, Math.atan2(up * uz + side * ux, up * ux - side * uz)) + mm; up = Math.sqrt(Math.max(0, R * R - side * side)); }
+    if (along >= up || Math.abs(side) > R * .86) return 0;
+    const g = up - along, gx = ux * g, gz = uz * g, wx = B[bo] * gx + B[bo + 8] * gz, wy = B[bo + 1] * gx + B[bo + 9] * gz, wz = B[bo + 2] * gx + B[bo + 10] * gz; p[o] += wx; p[o + 1] += wy; p[o + 2] += wz; HIT16[0] = wx; HIT16[1] = wy; HIT16[2] = wz; return 1;
+  }
+  function legsIn(st, pc, B, sc, cells) {
+    const cape = pc.kind === 'cape', LIMB = cape ? ARMS16 : LEGS16, far = cape ? .06 : .25, L = st.P.list, S = st.sphA, inv = st.invA, W = pc.ways16 || ways(pc), p = pc.p, q = pc.q, R = pc.R, C = pc.C, m = pc.margin * sc * (cells ? .8 : 1), amax = cells && !pc.closed ? C - 1 : C, c3 = ISW117_CELL, F = pc.near16 || (pc.near16 = new Uint8Array(pc.N)), first = !cells && pc.first16 !== false; let bit = 1; if (first) { F.fill(0); pc.first16 = false; }
+    for (let c = 0; c < pc.nc; c++) { const k = pc.cand[c], b = L[k].b; if (!LIMB.has(b)) continue; const I = bit, side = Math.sign(st.P.O[b][0]), off = cape ? -.4 : -.7 /* the other half of a skirt hangs on the other leg */, P = L[k].P, sx = S[k * 4], sy = S[k * 4 + 1], sz = S[k * 4 + 2], sr = S[k * 4 + 3] + m + far * sc, sr2 = sr * sr;
+      for (let a = 0; a < amax; a++) { const ux = W[a * 2], uz = W[a * 2 + 1]; if (side * ux < off) continue; const a1 = a + 1 === C ? 0 : a + 1; for (let r = 1; r < (cells ? R - 1 : R); r++) { const i = a * R + r, o = i * 3;
+        if (!cells) { if (!first && !(F[i] & I) || !pc.inv[i]) continue; const dx = p[o] - sx, dy = p[o + 1] - sy, dz = p[o + 2] - sz; if (dx * dx + dy * dy + dz * dz > sr2) continue; const out = outward(P, b * 16, B, inv, k * 16, p, o, ux, uz, m, sc, far); if (near) F[i] |= I; if (!out) continue; if (cape) pc.sideT[i] = 0;
+          /* the push of a leg moves the cloth on; a point brought back from the wrong side is not thrown */ const d = Math.hypot(HIT16[0], HIT16[1], HIT16[2]), g = d > .02 * sc ? 1 - .02 * sc / d : 0; q[o] += HIT16[0] * g; q[o + 1] += HIT16[1] * g; q[o + 2] += HIT16[2] * g; pc.hit[i] = 1; continue; }
+        /* the middle of a cell, of its upper edge and of its side: a thigh finds its way through the widest gap */
+        const i1 = a1 * R + r, o1 = i1 * 3; if (!((F[i] | F[i + 1] | F[i1] | F[i1 + 1]) & I)) continue; for (let g3 = 0; g3 < 3; g3++) { const A = o, D = g3 === 0 ? o1 + 3 : g3 === 1 ? o1 : o + 3; for (let e = 0; e < 3; e++) c3[e] = g3 ? (p[A + e] + p[D + e]) * .5 : (p[o + e] + p[o + 3 + e] + p[o1 + e] + p[o1 + 3 + e]) * .25;
+          const dx = c3[0] - sx, dy = c3[1] - sy, dz = c3[2] - sz; if (dx * dx + dy * dy + dz * dz > sr2) continue;
+          const vx = g3 === 2 ? ux : ux + W[a1 * 2], vz = g3 === 2 ? uz : uz + W[a1 * 2 + 1], v = Math.hypot(vx, vz) || 1; if (!outward(P, b * 16, B, inv, k * 16, c3, 0, vx / v, vz / v, m, sc, far)) continue; const d = Math.hypot(HIT16[0], HIT16[1], HIT16[2]), g = d > .05 * sc ? .05 * sc / d : 1;
+          for (let e = 0; e < 3; e++) { const w = HIT16[e] * g; p[A + e] += w; p[D + e] += w; if (!g3) { p[o + 3 + e] += w; p[o1 + e] += w; } } } } }
+      bit <<= 1; }
+  }
+  /* follow() draws a skirt back towards where hips, thighs and shins together would carry it, and with a bent knee that place is inside the leg: it goes out by the same rule. 1: it was, and HIT16 is the way */
+  const NOLEGS = typeof location !== 'undefined' && /[?&]legs=0/.test(location.search), AIM16 = new Float32Array(3);
+  function clear(st, pc, B, sc, i) {
+    const L = st.P.list, S = st.sphA, W = pc.ways16 || ways(pc), a = (i / pc.R | 0) * 2; let hx = 0, hy = 0, hz = 0, n = 0;
+    for (let c = 0; c < pc.nc; c++) { const k = pc.cand[c], b = L[k].b; if (!LEGS16.has(b)) continue; const dx = AIM16[0] - S[k * 4], dy = AIM16[1] - S[k * 4 + 1], dz = AIM16[2] - S[k * 4 + 2], r = S[k * 4 + 3] + .25 * sc; if (dx * dx + dy * dy + dz * dz > r * r || !outward(L[k].P, b * 16, B, st.invA, k * 16, AIM16, 0, W[a], W[a + 1], 0, sc, .25)) continue; hx += HIT16[0]; hy += HIT16[1]; hz += HIT16[2]; n = 1; }
+    if (n) { const d = Math.hypot(hx, hy, hz); if (d < 1e-5) return 0; HIT16[0] = hx / d; HIT16[1] = hy / d; HIT16[2] = hz / d; } return n;
+  }
+  if (typeof isw117Bodies === 'function' && !NOLEGS) { const b0 = isw117Bodies, c0 = isw117Cells, d0 = isw117Cand;
+    isw117Cand = function (st, pc, sc) { pc.first16 = true; return d0.apply(this, arguments); };
+    isw117Bodies = function (st, pc, B, sc) { if ((SKIRT.has(pc.kind) || pc.kind === 'cape') && pc.restM) legsIn(st, pc, B, sc, false); return b0.apply(this, arguments); };
+    isw117Cells = function (st, pc, B, sc) { if ((SKIRT.has(pc.kind) || pc.kind === 'cape') && pc.restM) legsIn(st, pc, B, sc, true); return c0.apply(this, arguments); }; }
   function ownBody(name, id, P) {   /* measured once a person; only the slices are kept */
     const key = id + name; let b = OWNB.get(key); if (b) return b.core ? b : null; const e = PEOPLE16.sets.get(name); if (!e || !e.J) return null; OWNB.set(key, b = {}); if (OWNB.size > 40) OWNB.delete(OWNB.keys().next().value); const J = e.J, O = P.O;
     fetch('characters/people/' + name + '.bin').then(q => q.arrayBuffer()).then(bin => { const t = J.blocks.skin[0], n = J.blocks.skin[1] / 48 | 0, F = new Float32Array(bin, t, n * 12), U = new Uint8Array(bin, t, n * 48), V = new Float32Array(n * 3), I = new Uint8Array(n), T = new Uint16Array(bin, J.blocks.skinI[0], J.blocks.skinI[1] / 2);
       for (let i = 0; i < n; i++) { let m = 0, w = 0; for (let j = 0; j < 4; j++) { const g = U[i * 48 + 24 + j], q = U[i * 48 + 20 + j], o = J.origins[q], h = O[q]; if (g > U[i * 48 + 24 + m]) m = j; if (!g || !o || !h) continue; w += g; for (let c = 0; c < 3; c++) V[i * 3 + c] += g * (F[i * 12 + c] - o[c] + h[c]); } for (let c = 0; c < 3; c++) V[i * 3 + c] /= w || 1; I[i] = U[i * 48 + 20 + m]; }
       const M = slices(P); for (let q = 0; q < T.length; q += 3) { const a = T[q] * 3, c = T[q + 1] * 3, d = T[q + 2] * 3, j = I[T[q]], K1 = ISW117_CORE.has(j); if (!K1 && (!ISW117_ARMS.has(j) || j === 19 || j === 21)) continue; cutTri(M, M.full, K1 ? M.core : null, null, null, V[a], V[a + 1], V[a + 2], V[c], V[c + 1], V[c + 2], V[d], V[d + 1], V[d + 2]); }
-      Object.assign(b, M); }).catch(x => { api.err = 'body ' + String(x && x.message || x); });
+      b.limb16 = limbs(F, U, n, J, P.K); Object.assign(b, M); }).catch(x => { b.bad = true; api.err = 'body ' + String(x && x.message || x); });
     return null;
   }
+  /* is the outline there that a skirt or a cape of theirs is cut to? Asked before their new body is drawn (055zzz7d, dressed). Cut before that, it was cut round the old body in its old clothes, and the
+     waistband stood a hand's breadth off the new one like a shelf (Avela and his brother in law, 29 Dec 2026). Asking is what fetches it; a file that doesn't come is not waited for */
+  api.known = (dn, name) => { const P = on16() && name ? ISW117.prof.get(Number(dn.uid)) || HH.unseen16 && HH.unseen16.outline && HH.unseen16.outline(dn.uid) : null; if (!P || !P.m16 || P.kept16 !== 'old') return true; const b = OWNB.get(Number(dn.uid) + name); return !!(b ? b.core || b.bad : ownBody(name, Number(dn.uid), P)); };
   const measure = api.measure = function (r, dn) { try { const P = on16() && dn && ISW117.prof.get(Number(dn.uid)); if (P && r && r.v && r.stride === 16) { const V = r.v, O = P.O, M = slices(P), W = slices(P), q = new Float32Array(9);   /* M: all of it but the hair; W: its clothes alone */
     for (let t = 0; t + 2 < r.n; t += 3) { const tag = Math.round(V[t * 16 + 12]) % 32; if (tag === 2) continue; let j = 0; for (let e = 0; e < 3; e++) { const o = (t + e) * 16, b0 = Math.floor(V[o + 9] + .02), b2 = Math.round(V[o + 10]), s = V[o + 11] > .5 && b2 !== b0 && b2 >= 0 && b2 < 56, b = s ? b2 : b0, h = O[b] || O[0]; if (!e) j = b; for (let c = 0; c < 3; c++) q[e * 3 + c] = V[o + c] + (s ? V[o + 13 + c] : 0) + h[c]; }
       const K1 = ISW117_CORE.has(j); if (!K1 && (!ISW117_ARMS.has(j) || j === 19 || j === 21)) continue; const w = CLOTH.has(tag); cutTri(M, M.full, K1 ? M.core : null, w ? W.full : null, w && K1 ? W.core : null, q[0], q[1], q[2], q[3], q[4], q[5], q[6], q[7], q[8]); }
-    close(M, M.core); close(M, M.full); P.m16 = M; P.wear16 = W; P.kept16 = 'old'; } } catch (x) { api.err = 'slices ' + String(x && x.message || x); } return r; };   /* also for a lead, whose body is a file of its own (055zzzzzzg) */
+    close(M, M.core); close(M, M.full); P.m16 = M; P.wear16 = W; P.kept16 = 'old'; } if (P) roomy(P.list, P.K); } catch (x) { api.err = 'slices ' + String(x && x.message || x); } return r; };   /* also for a lead, whose body is a file of its own (055zzzzzzg) */
   HH.on('buildHuman:filter', measure, { id: 'buildHuman@cloth16', owner: 'claudeB', order: 900010 });
   /* slices measured on a body whose proportions have changed since: one row more or less, or a little higher. Read off at the same part of the body and
      brought to its size. Until 27 Dec they were copied as they were; a row too many threw, and her skirt was not drawn again (Ralena, one run in three) */
@@ -305,7 +371,7 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
     const id = Number(dn.uid), P = ISW117.prof.get(id), name = NAMES.get(id); if (!P || !P.m16 || P.kept16 === 'garb') return P; const g = typeof GARB16 !== 'undefined' && GARB16.body ? GARB16.body(dn) : null, b = name ? ownBody(name, id, P) : null; if (!g && (!b || P.kept16 === 'own')) return P; if (name && !b) return P;
     const M = slices(P), W = P.wear16, src = b || P.m16, wear = !g && W ? slices(P) : null; for (const k of ['core', 'full']) { onto(M, src, k); if (wear) { onto(wear, W, k); for (let i = 0; i < M[k].length; i++) if (wear[k][i] > M[k][i]) M[k][i] = wear[k][i]; } close(M, M[k]); }
     if (g) for (let s = 0; s < M.n; s++) { const y = M.y0 + s * M.dy - P.O[0][1] + g.O[1], q = (y - g.y0) / g.dy; if (q < 0 || q > g.NS - 1.01 || y < g.O[1] - .10 * P.K || y > g.O[1] + .25 * P.K) continue; const a = q | 0, f = q - a; for (let k = 0; k < SA; k++) { const u = k / SA * g.NA, c = u | 0, h = u - c, v = z => (g.r[z * g.NA + c % g.NA] * (1 - h) + g.r[z * g.NA + (c + 1) % g.NA] * h); M.core[s * SA + k] = v(a) * (1 - f) + v(a + 1) * f; } }
-    const Q = Object.assign({}, P, { m16: M, kept16: g ? 'garb' : 'own' }); if (g) Q.wear16 = null; ISW117.prof.set(id, Q); return Q;
+    const Q = Object.assign({}, P, { m16: M, kept16: g ? 'garb' : 'own' }, b && b.limb16); if (g) Q.wear16 = null; ISW117.prof.set(id, Q); return Q;
   };
   /* ---------- 3b. how a garment is cut: the shape its cloth has at rest. 032 made it, stiff and off the body; here it gets its own ---------- */
   const TAU = Math.PI * 2, wave = (th, s) => Math.sin(th * 5 + s) * .55 + Math.sin(th * 7 + s * 2.1) * .30 + Math.sin(th * 3 + s * 1.3) * .25;
@@ -370,12 +436,12 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
   }
   const LEG = [0, 7, 9, 8, 10];
   /* floor: where the ground is under somebody who sits on it (055zzzzzw). Then a skirt is let go further, so its own weight takes it down between the thighs and over the shins, and what reaches the ground lies on it */
-  function follow(pc, B, sc, hard, floor) {
+  function follow(pc, B, sc, hard, floor, st) {
     const G = pc.leg16; if (!G) return; const p = pc.p, q = pc.q, low = floor !== undefined, slack = low ? 1.9 : 1;
     for (let i = 0; i < pc.N; i++) { const o = i * 24, i3 = i * 3; let x = 0, y = 0, z = 0, nx = 0, ny = 0, nz = 0; const ax = G[o + 20], az = G[o + 21];
       for (let b = 0; b < 5; b++) { const w = G[o + b * 4]; if (w < .001) continue; const m = LEG[b] * 16, u = G[o + b * 4 + 1], v = G[o + b * 4 + 2], t = G[o + b * 4 + 3]; x += w * (B[m] * u + B[m + 4] * v + B[m + 8] * t + B[m + 12]); y += w * (B[m + 1] * u + B[m + 5] * v + B[m + 9] * t + B[m + 13]); z += w * (B[m + 2] * u + B[m + 6] * v + B[m + 10] * t + B[m + 14]); nx += w * (B[m] * ax + B[m + 8] * az); ny += w * (B[m + 1] * ax + B[m + 9] * az); nz += w * (B[m + 2] * ax + B[m + 10] * az); }
-      if (!pc.inv[i]) continue; if (low && y < floor) y = floor; if (hard) { p[i3] = q[i3] = x; p[i3 + 1] = q[i3 + 1] = y; p[i3 + 2] = q[i3 + 2] = z; continue; }
-      let dx = p[i3] - x, dy = p[i3 + 1] - y, dz = p[i3 + 2] - z; const l = Math.hypot(nx, ny, nz) || 1, lim = G[o + 22] * sc * slack, back = G[o + 23] * sc, d = Math.hypot(dx, dy, dz), was0 = dx, was1 = dy, was2 = dz;
+      if (!pc.inv[i]) continue; let out = 0; if (st && !NOLEGS && st.invA && pc.cand) { AIM16[0] = x; AIM16[1] = y; AIM16[2] = z; if (clear(st, pc, B, sc, i)) { out = 1; x = AIM16[0]; y = AIM16[1]; z = AIM16[2]; nx = HIT16[0]; ny = HIT16[1]; nz = HIT16[2]; } } if (low && y < floor) y = floor; if (hard) { p[i3] = q[i3] = x; p[i3 + 1] = q[i3 + 1] = y; p[i3 + 2] = q[i3 + 2] = z; continue; }
+      let dx = p[i3] - x, dy = p[i3 + 1] - y, dz = p[i3 + 2] - z; const l = Math.hypot(nx, ny, nz) || 1, lim = G[o + 22] * sc * slack, back = out ? Math.min(G[o + 23], .010) * sc : G[o + 23] * sc, d = Math.hypot(dx, dy, dz), was0 = dx, was1 = dy, was2 = dz;
       if (d > lim * 1.8 + .05) { p[i3] = q[i3] = x; p[i3 + 1] = q[i3 + 1] = y; p[i3 + 2] = q[i3 + 2] = z; continue; } if (d > lim) { const k = lim / d; dx *= k; dy *= k; dz *= k; }
       const s = (dx * nx + dy * ny + dz * nz) / l; if (s < -back) { const k = (-back - s) / l; dx += nx * k; dy += ny * k; dz += nz * k; }
       const ex = dx - was0, ey = dy - was1, ez = dz - was2; if (ex || ey || ez) { p[i3] += ex; p[i3 + 1] += ey; p[i3 + 2] += ez; q[i3] += ex * .9; q[i3 + 1] += ey * .9; q[i3 + 2] += ez * .9; }
@@ -452,7 +518,7 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
       if (shift && pc.pinB === 0) continue; if (!takes(pc) || look.rag && (pc.kind === 'pouch' || pc.kind === 'tie')) continue; const d = pc.c16 && pc.t16 === (look.rag ? 1 : 0) ? pc.c16 : describe(pc, look, sx, sy, Number(dn.uid) || 7);
       if (d.small) { if (lod === 2 && dist > 26) continue; if (pc.at16 !== st.f) { drape(st, pc, sx, pc.at16 === undefined ? 1 : st.dt16 || .016); pc.at16 = st.f; } } fill(pc); gl.uniform4fv(u['uQ[0]'], Q4.length === pc.C * pc.r16 * 4 ? Q4 : Q4.subarray(0, pc.C * pc.r16 * 4));
       try { isw117Uniforms(pr, pc, look, dn, age); if (u.uJb && pc.g16) gl.uniform3f(u.uJb, pc.g16.top, pc.g16.end - pc.g16.top, d.u[1]); } catch (_) {}
-      gl.uniform4f(u.uJg, pc.C, pc.r16, pc.closed ? 1 : 0, 0); f4(u.uJs, d.s); gl.uniform4f(u.uJu, d.u[0], d.u[1], d.u[2], pc.flip); f4(u.uJf, d.f); f4(u.uJe, d.e); gl.uniform4f(u.uJx, d.x[0], d.x[1], d.x[2], px); gl.uniform4f(u.uJk, d.kind, d.inn, pc.kind === 'skirt' && look.L && look.L.cord ? 2 : 0, d.band); f4(u.uKl, d.look); gl.uniform3fv(u.uK0, d.c0); gl.uniform3fv(u.uK1, d.c1); gl.uniform3fv(u.uK2, d.c2); gl.uniform3fv(u.uKi, d.ci);
+      gl.uniform4f(u.uJg, pc.C, pc.r16, pc.closed ? 1 : 0, 0); f4(u.uJs, d.s); gl.uniform4f(u.uJu, d.u[0], d.u[1], d.u[2], pc.flip); f4(u.uJf, d.f); f4(u.uJe, d.e); gl.uniform1f(u.uNr, pc.kind === 'cape' || pc.kind === 'shawl' ? .024 : .012);/* how far in front of what it touches it counts, when it is asked which of the two is seen: over shoulders and arms more, beside hands less */ gl.uniform4f(u.uJx, d.x[0], d.x[1], d.x[2], px); gl.uniform4f(u.uJk, d.kind, d.inn, pc.kind === 'skirt' && look.L && look.L.cord ? 2 : 0, d.band); f4(u.uKl, d.look); gl.uniform3fv(u.uK0, d.c0); gl.uniform3fv(u.uK1, d.c1); gl.uniform3fv(u.uK2, d.c2); gl.uniform3fv(u.uKi, d.ci);
       const G = d.small ? lod ? S3.bitFar : S3.bit : lod === 0 ? S3.near : lod === 1 ? S3.mid : S3.far; put(G, a); gl.drawElements(gl.TRIANGLES, G.n, gl.UNSIGNED_SHORT, 0); count(G.n, G.nv);
       if (lod < 2) for (const q of d.sets) { const T = lean ? S3.stemLean : lod ? S3.stemMid : S3.stem, n = Math.floor(T.count * q.n), from = Math.floor(T.count * (q.from || 0)); put(T, a); gl.uniform4f(u.uJg, pc.C, pc.r16, pc.closed ? 1 : 0, 1); gl.uniform4f(u.uJk, q.kind, q.kind, 1, 0); f4(u.uJt, q.t); gl.uniform4f(u.uJw, q.w[0] * (lod && !lean ? 1.7 : 1), q.w[1], q.w[2], q.w[3]);
         gl.drawElements(gl.TRIANGLES, n * T.per, gl.UNSIGNED_SHORT, from * T.per * 2); count(n * T.per, n * T.pv); }
@@ -478,7 +544,7 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
     if (due) {
       const dt = st.tStep ? Math.min(.6, (t0 - st.tStep) / 1000) : 1 / 60; st.tStep = t0; st.f = ISW117.frame; const ts = performance.now(), Q = typeof STILLCLOTH16 !== 'undefined' && STILLCLOTH16.step ? STILLCLOTH16 : null; try { if (Q && !lap && st.calm16) Q.leave(st);
       if (Q && lap && Q.step(st, B, lap, lod, y, age < 13 && typeof GARB16 !== 'undefined' && !!GARB16.covers && GARB16.covers(dn))) st.dt16 = dt;   /* somebody who sits on the ground: 055zzzzzzzh */
-      else { isw118Gather(st, Number(dn.uid), x, z); const all = st.pieces; st.pieces = st.sim16; { const M = people.get(dn), w = M ? Math.max(M.wet, M.rain * .9) : 0; for (const pc of all) { carry(pc, B); if (pc.dp16) pc.damp = pc.dp16 * (1 - .035 * w); } } try { isw117Step(st, B, dt, lod, null); } finally { st.pieces = all; const sc = Math.hypot(B[0], B[1], B[2]) || 1; for (const pc of all) { carry(pc, B); follow(pc, lap || B, sc, lod >= 2 || !st.init && !lap, lap ? y + .022 : undefined); } } st.dt16 = dt; } } catch (err) { ISW117.stat.err = String(err && err.message || err); return; }
+      else { isw118Gather(st, Number(dn.uid), x, z); const all = st.pieces; st.pieces = st.sim16; { const M = people.get(dn), w = M ? Math.max(M.wet, M.rain * .9) : 0; for (const pc of all) { carry(pc, B); if (pc.dp16) pc.damp = pc.dp16 * (1 - .035 * w); } } try { isw117Step(st, B, dt, lod, null); } finally { st.pieces = all; const sc = Math.hypot(B[0], B[1], B[2]) || 1; for (const pc of all) { carry(pc, B); follow(pc, lap || B, sc, lod >= 2 || !st.init && !lap, lap ? y + .022 : undefined, lod < 2 && !lap ? st : null); } } st.dt16 = dt; } } catch (err) { ISW117.stat.err = String(err && err.message || err); return; }
       ISW117.stat.simMs = (ISW117.stat.simMs || 0) + performance.now() - ts; ISW117.stat.steps = (ISW117.stat.steps || 0) + 1; if (!st.init) { for (const pc of st.pieces) isw117Orient(pc, B); st.init = true; }
     }
     let ours = 0, theirs = 0; for (const pc of st.pieces) if (takes(pc)) ours++; else theirs++;

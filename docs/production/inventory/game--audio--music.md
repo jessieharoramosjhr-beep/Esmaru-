@@ -44,6 +44,8 @@
 | [game/audio/music/night/tide.m4a](../../../game/audio/music/night/tide.m4a) | 203546 |
 | [game/audio/music/night/two-taps.m4a](../../../game/audio/music/night/two-taps.m4a) | 847952 |
 | [game/audio/music/night/woods.m4a](../../../game/audio/music/night/woods.m4a) | 745964 |
+| [game/audio/music/opening/on-the-rock.mp3](../../../game/audio/music/opening/on-the-rock.mp3) | 835724 |
+| [game/audio/music/opening/the-worn-path.mp3](../../../game/audio/music/opening/the-worn-path.mp3) | 799436 |
 | [game/audio/music/polished2/RESEARCH-AND-CREDITS.md](../../../game/audio/music/polished2/RESEARCH-AND-CREDITS.md) | 7861 |
 | [game/audio/music/polished2/bigbaka-children.m4a](../../../game/audio/music/polished2/bigbaka-children.m4a) | 1728260 |
 | [game/audio/music/polished2/bigbaka-hearth.m4a](../../../game/audio/music/polished2/bigbaka-hearth.m4a) | 1620187 |

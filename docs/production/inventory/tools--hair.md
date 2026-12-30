@@ -7,12 +7,12 @@
 | [tools/hair/atlas.py](../../../tools/hair/atlas.py) | 11505 |
 | [tools/hair/body.py](../../../tools/hair/body.py) | 12808 |
 | [tools/hair/drape.py](../../../tools/hair/drape.py) | 13943 |
-| [tools/hair/groom.py](../../../tools/hair/groom.py) | 42945 |
+| [tools/hair/groom.py](../../../tools/hair/groom.py) | 43236 |
 | [tools/hair/growth.py](../../../tools/hair/growth.py) | 19409 |
 | [tools/hair/lisuna.py](../../../tools/hair/lisuna.py) | 11003 |
 | [tools/hair/lisuna_styles.py](../../../tools/hair/lisuna_styles.py) | 12297 |
 | [tools/hair/locks.py](../../../tools/hair/locks.py) | 5607 |
-| [tools/hair/longcurls.py](../../../tools/hair/longcurls.py) | 39490 |
+| [tools/hair/longcurls.py](../../../tools/hair/longcurls.py) | 42311 |
 | [tools/hair/nap.py](../../../tools/hair/nap.py) | 7758 |
 | [tools/hair/people.py](../../../tools/hair/people.py) | 3460 |
 | [tools/hair/ringlets.py](../../../tools/hair/ringlets.py) | 19279 |
@@ -25,7 +25,8 @@
 | [tools/hair/styles/dark-waves.py](../../../tools/hair/styles/dark-waves.py) | 1101 |
 | [tools/hair/styles/forward-crop.py](../../../tools/hair/styles/forward-crop.py) | 12172 |
 | [tools/hair/styles/full-curls.py](../../../tools/hair/styles/full-curls.py) | 24211 |
-| [tools/hair/styles/half-tied-curls.py](../../../tools/hair/styles/half-tied-curls.py) | 12489 |
+| [tools/hair/styles/half-tied-curls.json](../../../tools/hair/styles/half-tied-curls.json) | 24651 |
+| [tools/hair/styles/half-tied-curls.py](../../../tools/hair/styles/half-tied-curls.py) | 17862 |
 | [tools/hair/styles/loose-long.py](../../../tools/hair/styles/loose-long.py) | 18117 |
 | [tools/hair/styles/loose-waves.py](../../../tools/hair/styles/loose-waves.py) | 32561 |
 | [tools/hair/styles/pinned-braid.py](../../../tools/hair/styles/pinned-braid.py) | 13457 |

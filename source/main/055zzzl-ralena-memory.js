@@ -509,7 +509,10 @@ HH.ralenaMemory=(()=>{
       hhOriginalRole:'walker',hhOriginalAge:age,mix118:0,out:originalWearPlainOutfits()});
     const younger=32;
     const ralena=make('Ralena',islandWear({...town.dna,hair:{...town.dna.hair,col:0},uid:991700},younger),younger);
-    const kin=(id,sex)=>castDNA112('memory.'+id,sex,{skinRGB:town.dna.skinRGB});
+    // Always the same three people in the same clothes: what somebody generic wears is drawn from their number (032 isw117Generic), and a new number every time dressed them anew in
+    // every game. These are the numbers of the pictures Jessie has seen (tests/raid-look.cjs, 29 Dec 2026): his pale strap and dark rush skirt, her woven shawl, her husband's brown strap.
+    const NUMBER={father:92027,sister:92025,brother:92028};
+    const kin=(id,sex)=>castDNA112('memory.'+id,sex,{skinRGB:town.dna.skinRGB,uid:NUMBER[id]});
     const father=make('Husband',kin('father','m'),27),raider=make('Raider',castDNA112('memory.raider','m'),34);
     const sister=make('Sister',kin('sister','f'),25),brother=make('Brother in law',kin('brother','m'),28);
     for(const p of [father,sister,brother])islandWear(p.dna,p.age);
@@ -558,9 +561,9 @@ HH.ralenaMemory=(()=>{
     /* Her people, made behind the dark the supper opens with, and asked for once more while the table still talks, should any have been let go: until 28 Dec 2026 a phone made all nine of them again in every picture of
        the raid (055zzzo, docs/PERFORMANCE.md). First whoever is seen first */
     const near=()=>!closed;
-    function meet(){const A=HH.phoneFaces16;if(!A||!A.ahead)return;A.ahead([father,raider,sister,brother,...pale].map(p=>({dna:p.dna,age:p.age,when:near})).concat({dna:ralena.dna,age:ralena.age,measures:true,when:near}));dress();job=setTimeout(scout,2500)}   // and the strand it happens on is looked for in the first seconds: whoever skipped the supper waited for all of it in one picture (86 ms, 29 Dec)
+    function meet(){const A=HH.phoneFaces16;if(!A||!A.ahead)return;A.ahead([father,raider,sister,brother,...pale].map(p=>({dna:p.dna,age:p.age,when:near})).concat({dna:ralena.dna,age:ralena.age,measures:true,when:near},{dna:raider.dna,age:raider.age,detail:A.FAR,when:near}));/* he rows away, farther than his model is drawn: his plain body has to be there by then, or it was made in the middle of the memory (25 ms, 29 Dec) */dress();job=setTimeout(scout,2500)}   // and the strand it happens on is looked for in the first seconds: whoever skipped the supper waited for all of it in one picture (86 ms, 29 Dec)
     /* and what they wear is cut in the first minutes of the supper, a thousandth or two a picture: until it is, the clothes they had before show, and a body nobody needs is made to wear them */
-    function dress(){const G=typeof GARB16!=='undefined'?GARB16:null;if(G&&G.early){for(const p of [father,raider,sister,brother])G.early(p.dna,p.age,PEOPLEHAIR16.fileOf(p.dna,p.age));G.early(ralena.dna,ralena.age,PEOPLEHAIR16.fileOf(ralena.dna,ralena.age))}}
+    function dress(){if(typeof WEAR16!=='undefined'&&WEAR16.usable()){const w=WEAR16.setOf(raider.dna,raider.age,'everyday');if(w)WEAR16.take(w.set,w.slug,0)}/* his sewn clothes are fetched beforehand too */const G=typeof GARB16!=='undefined'?GARB16:null;if(G&&G.early){for(const p of [father,raider,sister,brother])G.early(p.dna,p.age,PEOPLEHAIR16.fileOf(p.dna,p.age));G.early(ralena.dna,ralena.age,PEOPLEHAIR16.fileOf(ralena.dna,ralena.age))}}
     function warm(){scout();prime();load(0);load(1);meet()}
     function silence(){if(source){source.stop();source.disconnect();source=null}}
     function play(){

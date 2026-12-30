@@ -4,6 +4,7 @@
    small they stood and never drawn; and Aulinai's was made in one go in the picture she steps out of the trees in.
      1. at the table: the same body (whose, how old it is, which clothes, how fine) is never made a second time, and none is made and lost;
      2. in the memory: none of its people is made, they were all ready behind the dark. One or two neighbours who still waited when the supper was skipped may come, in steps (back at the table the scene's clock stands still while Ralena breathes: that is not the memory any more);
+        And whoever has a model of their own there is drawn with it from the first picture on: until 29 Dec their old body stood in for one to three pictures (the raider, who rows away farther than his is drawn, is not counted);
      3. from the memory to the run after Aulinai: no body is made in one go, hers is there before she is, and where she stands was worked out beforehand;
      4. no page errors.
    The table first (TABLE seconds, 25), then the supper is skipped to the memory (hold Y) and played on to the run. About four minutes.
@@ -15,6 +16,7 @@ const probe = () => { const iv = setInterval(() => { if (!(window.__fix111 && wi
     const part=()=>{const B=HH.birthday16.trace?.();if(HH.islandNight.active&&document.body.classList.contains('pursuit16'))return 'run';if(!window.__q?.on)return 'dark';if(!B)return 'dark';return B.inside?'memory':B.ralena||B.time>223.9?'after':'table'};
     const b0=buildHuman;buildHuman=function(dn,age,ok){const a=T(),r=b0.apply(this,arguments),ms=T()-a,c=C117.cast.find(q=>q.dna&&q.dna.uid===dn.uid),e=ents.find(e=>e&&e.v&&e.v.dna&&e.v.dna.uid===dn.uid);
       R.made.push([part(),[dn.uid,dn._v,ok,HU.res].join(':'),(c&&c.who)||(e&&e.v.name)||dn.storyWear16||'?',ms>1.5?+ms.toFixed(0):0,c?1:0]);return r};
+    R.old={};const tk=PEOPLE16.take;PEOPLE16.take=function(dn,name,dist){const e=tk.apply(this,arguments);if(e===null&&dist<10&&PEOPLE16.own.has(name)&&part()==='memory')R.old[name]=(R.old[name]||0)+1;else if(e&&part()==='memory')R.worn=(R.worn||0)+1;return e};
     setInterval(()=>{R.lost=HH.bodySteps16.lost;const p=part();if(p!==where){where=p;R.parts.push(p)}window.__say=JSON.stringify(R)},200)})()`); }, 200); };
 fs.writeFileSync(path.join(dir, 'probe.js'), '(' + probe + ')()');
 const run = env => { const r = spawnSync(process.execPath, [path.join(__dirname, '../tools/perf/play.cjs')], { env: { ...process.env, INIT: path.join(dir, 'probe.js'), FROM: 'supper', DEVICE: 'iphone', OUT: dir, ...env }, encoding: 'utf8', timeout: 420000, maxBuffer: 1e8 });
@@ -27,6 +29,7 @@ ok(!twice(t).length && !a.R.lost, 'at the table (' + TABLE + ' s) ' + t.length +
 const b = run({ SECS: '128', MEMORY: '1' }), of = p => b.R.made.filter(m => m[0] === p); console.log('     ', b.line, JSON.stringify(b.R.parts), b.long);
 ok((b.R.parts || []).includes('memory') && (b.R.parts || []).includes('run'), 'it was played through the memory to the run after Aulinai: ' + JSON.stringify(b.R.parts));
 const mem = of('memory'), its = mem.filter(m => m[4] || m[3]); ok(!its.length && mem.length <= 2, 'in the memory of the raid none of its people was made (' + its.length + '), neighbours who still waited, in steps: ' + JSON.stringify(mem.slice(0, 5)));
+ok(b.R.worn > 500 && !Object.keys(b.R.old).length, 'in the memory everybody near is in the body of their own from the first picture: ' + b.R.worn + ' times drawn, the old one stood in for ' + JSON.stringify(b.R.old));
 const whole = of('after').concat(of('run')).filter(m => m[3]); ok(!whole.length, 'from there to the run no body was made in one go: ' + JSON.stringify(whole));
 ok(of('after').some(m => /Aulinai/.test(m[2])) && !of('run').some(m => /Aulinai/.test(m[2])), 'Aulinai was ready before she came');
 ok(!b.R.lost && !twice(b.R.made.filter(m => m[0] !== 'dark')).length, 'none made twice, none lost ' + JSON.stringify(twice(b.R.made.filter(m => m[0] !== 'dark')).slice(0, 4)));

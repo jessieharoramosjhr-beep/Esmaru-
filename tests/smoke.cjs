@@ -32,7 +32,7 @@ const server = http.createServer((req, res) => {
     await page.waitForFunction(() => !document.getElementById('boot110') && /The Story|First Light/.test(document.body.innerText), null, { timeout: 180000 });
     const titleMs = Date.now() - t0;
     // Some buttons are added a second or two after the menu appears, so wait for this one.
-    const label = mode === 'First Light' ? 'The Story' : mode;
+    const label = mode === 'First Light' ? 'The Story' : mode === 'Empty Sandbox' ? 'Sandbox' : mode;
     const pick = m => [...document.querySelectorAll('#screen button')].find(b => b.textContent.replace(/\s+/g, ' ').includes(m));
     let found = false, shown = false;
     for (let i = 0; i < 60 && !found; i++) {
