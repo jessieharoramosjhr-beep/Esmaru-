@@ -257,13 +257,6 @@ function l116Person(x, y, z, yaw, k) {
   l116Add('ell81', x, y + 1.06 * k, z, yaw, .25 * k, .5 * k, .16 * k); l116Add('ell81', x, y + .46 * k, z, yaw, .19 * k, .46 * k, .13 * k);
   l116Add('ell81', x, y + 1.62 * k, z, yaw, .11 * k, .13 * k, .11 * k); l116Add('ell81', x, y + 1.32 * k, z, yaw, .3 * k, .12 * k, .13 * k);
 }
-function l116Horse(h) {
-  const yw = h.yaw || 0, s = Math.sin(yw), c = Math.cos(yw), fx = -s, fz = -c, gz = h.graze || 0;
-  l116Add('ell81', h.x, h.y + 1.2, h.z, yw, .3, .34, .82);
-  l116Add('ell81', h.x + fx * (.85 + gz * .2), h.y + 1.62 - gz * .9, h.z + fz * (.85 + gz * .2), yw, .14, .42, .16);
-  l116Add('ell81', h.x + fx * (1.15 + gz * .2), h.y + 1.92 - gz * 1.35, h.z + fz * (1.15 + gz * .2), yw, .12, .14, .3);
-  for (const [lx, lz] of [[-.17, -.56], [.17, -.56], [-.17, .58], [.17, .58]]) l116Add('ell81', h.x + c * lx + s * lz, h.y + .52, h.z - s * lx + c * lz, yw, .07, .52, .07);
-}
 function l116Casters(cx, cz) {
   for (const g of L116C.g.values()) g.n = 0; const R = L116.R + 10, R2 = R * R; let n = 0;
   const season = typeof treeSeason === 'function' ? treeSeason() : 0;
@@ -283,9 +276,7 @@ function l116Casters(cx, cz) {
   for (const e of ents) { const dx = e.x - cx, dz = e.z - cz; if (dx * dx + dz * dz > RP || !l116Still(e)) continue;
     if (e.type === 'villager' || e.type === 'reeve' || e.type === 'husk' || e.v) { const k = e.v && (e.v.age ?? 30) < 13 ? .62 + Math.max(0, (e.v.age || 0)) * .028 : 1; l116Person(e.x, e.y, e.z, e.yaw || 0, k); n += 4; }
     else { const F = typeof FAUNA72 !== 'undefined' && FAUNA72[e.type]; const w = F && F.w || .35, h = F && F.h || .4; l116Add('ell81', e.x, e.y + h * .62, e.z, e.yaw || 0, w * .5, h * .42, w * 1.1); n++; } }
-  try { for (const h of WILD.list) { const dx = h.x - cx, dz = h.z - cz; if (dx * dx + dz * dz < RP) { l116Horse(h); n += 7; } } } catch (_) {}
-  try { if (typeof LOOSE !== 'undefined') for (const h of LOOSE) l116Horse(h); } catch (_) {}
-  try { if (myHorse && !myHorse.down && Math.hypot(myHorse.x - cx, myHorse.z - cz) < 40) { l116Horse(myHorse); n += 7; } } catch (_) {}
+  /* horses cast their own shadow, as they stand in the picture: HORSE16 on light116:shadow */
   if (!bmOn && !P.dead && !(typeof KC !== 'undefined' && KC.on) && !(P.flying && !P.riding) && !(HH.bodyShadow16 && HH.bodyShadow16.own())) { if (P.riding && myHorse) l116Person(myHorse.x, myHorse.y + .95, myHorse.z, P.yaw, 1); else l116Person(P.x, P.y, P.z, P.yaw, 1); n += 4; }
   L116.stat.casters = n;
 }
@@ -1319,7 +1310,7 @@ function c117OpeningShots(from, to) {
       (u, t) => { const z1 = wz(u), z2 = z1 + 9; c117Put('road', c117TRS(R[0], R[1], R[2], 0, 0, 0, 1));
         for (const [z, k] of [[z1, 0], [z2, 1]]) { const sway = Math.sin(t * 2.1 + k) * .015; c117Put('wagon', c117TRS(R[0] + (k ? .3 : 0), R[1] + Math.abs(Math.sin(t * 2.4 + k)) * .015, R[2] + z, 0, 0, sway, 1));
           const lp = F((k ? .3 : 0), 2.12, z - 1.85); c117Put('glow', c117TRS(lp[0], lp[1], lp[2], 0, 0, 0, .7), { add: true, tint: K117.glass, a: .45 }); c117Light(lp[0], lp[1] - .2, lp[2], 10, [1, .58, .25], 2.2, true);
-          const hp = F((k ? .3 : 0), 0, z - 4.6); c117Horse({ x: hp[0], y: hp[1], z: hp[2], yaw: 0, spd: 1.35, ph: (t * .62 + k * .3) % 1, coat: k ? [.3, .2, .12] : [.42, .3, .2], seed: k + 1 }); }
+          const hp = F((k ? .3 : 0), 0, z - 4.6); c117Horse({ x: hp[0], y: hp[1], z: hp[2], yaw: 0, spd: 1.35, ph: (t * .62 + k * .3) % 1, coat: k ? [.3, .2, .12] : [.42, .3, .2], seed: k + 1, harness: true, bridle: true }); }
         { const lp = F(0, 2.0, z1 - 1.85); c117Beam(lp, [lp[0], R[1], lp[2]], .9, 1.7, [1, .62, .3], .07); }
         const fz = z1 + 1.2, an = t * 6.4; c117Rim(F(1.8, 0, fz), c117Cam(), [.5, .62, 1], 1.1, 3.5); c117Cast('Inés', F(1.75, 0, 0)[0], R[1], F(0, 0, fz)[2], 0, 'stand', { mvf: 1, anim: an, scarf: 1, scarfC: [.62, .5, .38], ok: 'cold' });
         c117Cast('Child', F(2.35, 0, 0)[0], R[1], F(0, 0, fz + .2)[2], 0, 'stand', { mvf: 1, anim: an * 1.3 + 1, ok: 'cold' });

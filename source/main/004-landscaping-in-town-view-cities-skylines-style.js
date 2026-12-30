@@ -236,13 +236,6 @@ function realmTick(dt){if(!running||!town.hall)return;if(!net.gate)setupKingsRoa
    highway, vehicles route around congestion, and a traffic view shows flow. Here horses are the cars and ox carts and
    wagons are the trucks. Riders and carts are vehicles that travel the road network you built. */
 const HORSE_COATS=[[.45,.28,.14],[.62,.36,.18],[.2,.15,.12],[.72,.7,.66],[.55,.42,.3]];
-const MODEL_HORSE=[
- {p:[-.2,.9,-.55],s:[.14,.9,.14],c:[.3,.2,.12],sw:1,hc:1},{p:[.2,.9,-.55],s:[.14,.9,.14],c:[.3,.2,.12],sw:-1,hc:1},{p:[-.2,.9,.55],s:[.14,.9,.14],c:[.3,.2,.12],sw:-1,hc:1},{p:[.2,.9,.55],s:[.14,.9,.14],c:[.3,.2,.12],sw:1,hc:1},
- {p:[0,1.15,0],s:[.55,.55,1.35],c:[.45,.28,.14],hc:1},{p:[0,1.55,-.68],s:[.26,.6,.32],c:[.45,.28,.14],hc:1},{p:[0,1.86,-.9],s:[.24,.26,.56],c:[.45,.28,.14],hc:1},
- {p:[0,1.72,-.58],s:[.08,.5,.36],c:[.15,.1,.08]},{p:[-.08,2.04,-.74],s:[.05,.12,.05],c:[.2,.14,.1]},{p:[.08,2.04,-.74],s:[.05,.12,.05],c:[.2,.14,.1]},
- {p:[0,1.38,.68],s:[.1,.6,.12],c:[.15,.1,.08],fix:.35},{p:[-.09,1.9,-1.13],s:[.04,.04,.02],c:[.05,.05,.05]},{p:[.09,1.9,-1.13],s:[.04,.04,.02],c:[.05,.05,.05]}];
-const MODEL_SADDLE=[{p:[0,1.47,0],s:[.6,.1,.55],c:[.42,.18,.12]},{p:[0,1.38,0],s:[.62,.2,.7],c:[.6,.15,.12]}];
-const MODEL_RIDER=MODELS.villager.map((q,i)=>i<2?Object.assign({},q,{fix:-1.35}):q);
 const MODEL_CART=[{p:[0,.78,1.55],s:[1.1,.14,1.4],c:[.5,.34,.2]},{p:[-.55,.95,1.55],s:[.06,.3,1.4],c:[.4,.27,.16]},{p:[.55,.95,1.55],s:[.06,.3,1.4],c:[.4,.27,.16]},{p:[0,.95,2.22],s:[1.1,.3,.06],c:[.4,.27,.16]},
  {p:[-.62,.38,1.15],s:[.08,.72,.72],c:[.3,.2,.12]},{p:[.62,.38,1.15],s:[.08,.72,.72],c:[.3,.2,.12]},{p:[-.62,.38,1.95],s:[.08,.72,.72],c:[.3,.2,.12]},{p:[.62,.38,1.95],s:[.08,.72,.72],c:[.3,.2,.12]},
  {p:[-.3,.95,.62],s:[.06,.06,1.1],c:[.4,.27,.16]},{p:[.3,.95,.62],s:[.06,.06,1.1],c:[.4,.27,.16]}];
@@ -308,9 +301,9 @@ let myHorse=null;
 const riding=()=>!!(P.riding&&myHorse);
 function horseSpeed(){return HORSE_BREEDS[myHorse.breed].walk*(1+myHorse.bond*.08)}
 function horseGallop(){return myHorse.stam>3?HORSE_BREEDS[myHorse.breed].gallop*(1+myHorse.bond*.1):horseSpeed()}
-function buyHorse(breed){const g=groundY(Math.floor(P.x+1.5),Math.floor(P.z+1.5));myHorse={breed,name:HORSE_NAMES[(Math.random()*HORSE_NAMES.length)|0],x:P.x+1.5,y:(g>0?g+1:P.y),z:P.z+1.5,yaw:P.yaw,coat:HORSE_COATS[(Math.random()*HORSE_COATS.length)|0],bond:0,stam:100,anim:0,mv:0};syncHorseBtn()}
+function buyHorse(breed){const g=groundY(Math.floor(P.x+1.5),Math.floor(P.z+1.5));myHorse={breed,name:HORSE_NAMES[(Math.random()*HORSE_NAMES.length)|0],x:P.x+1.5,y:(g>0?g+1:P.y),z:P.z+1.5,yaw:P.yaw,coat:HORSE_COATS[(Math.random()*HORSE_COATS.length)|0],seed:Math.random(),saddled:false,bond:0,stam:100,anim:0,mv:0};syncHorseBtn()}
 function horseBtn(){if(!myHorse)return;if(P.riding){dismount();return}const d=Math.hypot(myHorse.x-P.x,myHorse.z-P.z);if(d<3.2){mount();return}myHorse.called=true;sfx.chime();toast('whistle','You whistle for '+myHorse.name+'.',2000)}
-function mount(){if(!myHorse)return;P.riding=true;P.x=myHorse.x;P.z=myHorse.z;P.y=Math.max(P.y,myHorse.y);P.eye=2.45;P.h=2.5;myHorse.called=false;toast('mount','You climb onto '+myHorse.name+'. RUN to gallop.',2500);syncHorseBtn();G.ride=1}
+function mount(){if(!myHorse)return;P.riding=true;P.x=myHorse.x;P.z=myHorse.z;P.y=Math.max(P.y,myHorse.y);P.eye=HORSE16.eye(myHorse);P.h=2.5;myHorse.called=false;toast('mount','You climb onto '+myHorse.name+'. RUN to gallop.',2500);syncHorseBtn();G.ride=1}
 function dismount(){if(!myHorse)return;P.riding=false;P.eye=1.62*HSC;P.h=1.78*HSC;myHorse.x=P.x;myHorse.z=P.z;myHorse.y=P.y;myHorse.yaw=P.yaw;const sx=Math.cos(P.yaw)*1.1,sz=-Math.sin(P.yaw)*1.1;if(!solidAt(Math.floor(P.x+sx),Math.floor(P.y+.5),Math.floor(P.z+sz)))P.x+=sx,P.z+=sz;syncHorseBtn()}
 function horseTick(dt){if(!myHorse)return;const h=myHorse;
   if(P.riding){h.x=P.x;h.z=P.z;h.y=P.y;h.yaw=P.yaw;const mv=Math.hypot(P.vx,P.vz);h.mv=Math.min(1,mv/4);h.anim+=dt*mv*1.5;const gal=P.sprint&&mv>6;if(gal&&!isCreative())h.stam=Math.max(0,h.stam-14*(1-h.bond*.4)*dt);else h.stam=Math.min(100,h.stam+12*dt);if(mv>1)h.bond=Math.min(1,h.bond+dt*.0006);return}
@@ -709,7 +702,7 @@ function renderInterior(){const sc=IN.sc;const W=cv.width,H=cv.height;gl.viewpor
   /* people */
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
   const shadow=(x,z,r)=>{inBox(x,.02,z,r,.02,r,[0,0,0],1,.25)};
-  for(const h of sc.horses){shadow(h.x,h.z,1.4);drawHorse({x:h.x,y:0,z:h.z,yaw:h.yaw,coat:h.coat,spd:0,ph:IN.t*.1,graze:.1})}
+  for(const h of sc.horses){shadow(h.x,h.z,1.4);{const v=hput16(hview16(h),h.x,0,h.z,h.yaw,h.coat,h.yaw+.2);v.inside16=true;drawHorse(v)}}
   for(const n of sc.npcs){shadow(n.x,n.z,.7);const s=n.kid?.66:1;const bob=S.reduce?0:Math.sin(n.a*2)*.015;
     const talking=DLG&&DLG.npc===n||lisScene78()&&CINE69.scene?.actor===n.e;humanAt(n.e,n.x,bob,n.z,n.yaw,IN.t*5,0,1,servicePose66(n,talking))}
   if((sc.kind!=='home'||HOME65.drawPlayer)&&!lisScene78()){shadow(IN.px,IN.pz,.7);humanAt(null,IN.px,0,IN.pz,IN.yaw,IN.anim,IN.mv,1,{});}
@@ -773,7 +766,7 @@ function openNeeds(){if(document.pointerLockElement)document.exitPointerLock();i
 /* ---------- timed actions with an action queue (Sims) ---------- */
 const ACT={cur:null};
 function startAct(a){ACT.cur=Object.assign({t:0},a);if(a.sit){P.sitY=P.y;P.eyeS=P.eye}actUI();if(a.start)a.start()}
-function stopAct(done){const a=ACT.cur;if(!a)return;ACT.cur=null;if(a.sit&&P.eyeS){P.eye=P.riding?2.45:1.62*HSC}if(done&&a.end)a.end();actUI()}
+function stopAct(done){const a=ACT.cur;if(!a)return;ACT.cur=null;if(a.sit&&P.eyeS){P.eye=P.riding?HORSE16.eye(myHorse):1.62*HSC}if(done&&a.end)a.end();actUI()}
 function actTick(dt){const a=ACT.cur;if(!a)return;const[kx,kz]=kbMove();if(Math.hypot(inp.mx+kx,inp.mz+kz)>.25||inMenu&&!a.menuOK){stopAct(false);return}
   a.t+=dt;if(a.sit){P.eye=Math.max(1.05,P.eye-dt*2);if(a.at){P.x+=(a.at[0]-P.x)*Math.min(1,dt*6);P.z+=(a.at[1]-P.z)*Math.min(1,dt*6)}}
   if(a.tick)a.tick(dt);const u=$('#actq u');if(u)u.style.width=(a.dur?Math.min(100,a.t/a.dur*100):100)+'%';if(a.dur&&a.t>=a.dur)stopAct(true)}
