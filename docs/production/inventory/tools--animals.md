@@ -49,3 +49,10 @@
 | [tools/animals/rabbit/shape.py](../../../tools/animals/rabbit/shape.py) | 5672 |
 | [tools/animals/rabbit/skeleton.py](../../../tools/animals/rabbit/skeleton.py) | 6353 |
 | [tools/animals/shaders-used.cjs](../../../tools/animals/shaders-used.cjs) | 1806 |
+| [tools/animals/wolf/coat.py](../../../tools/animals/wolf/coat.py) | 6065 |
+| [tools/animals/wolf/export.py](../../../tools/animals/wolf/export.py) | 352 |
+| [tools/animals/wolf/fur.py](../../../tools/animals/wolf/fur.py) | 7702 |
+| [tools/animals/wolf/look_clay.py](../../../tools/animals/wolf/look_clay.py) | 891 |
+| [tools/animals/wolf/parts.py](../../../tools/animals/wolf/parts.py) | 2510 |
+| [tools/animals/wolf/shape.py](../../../tools/animals/wolf/shape.py) | 7124 |
+| [tools/animals/wolf/skeleton.py](../../../tools/animals/wolf/skeleton.py) | 6040 |

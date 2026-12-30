@@ -12,7 +12,7 @@
 | [tests/alvaro-life-voice.cjs](../../../tests/alvaro-life-voice.cjs) | 16748 |
 | [tests/alvaro-outfit.cjs](../../../tests/alvaro-outfit.cjs) | 14552 |
 | [tests/alvaro-weight.cjs](../../../tests/alvaro-weight.cjs) | 8335 |
-| [tests/asked-once.cjs](../../../tests/asked-once.cjs) | 11614 |
+| [tests/asked-once.cjs](../../../tests/asked-once.cjs) | 11873 |
 | [tests/audio.cjs](../../../tests/audio.cjs) | 19655 |
 | [tests/aulinai-lead.cjs](../../../tests/aulinai-lead.cjs) | 502 |
 | [tests/aulinai-look.cjs](../../../tests/aulinai-look.cjs) | 12405 |
@@ -64,7 +64,7 @@
 | [tests/desire-lines.cjs](../../../tests/desire-lines.cjs) | 13859 |
 | [tests/dev-tools.cjs](../../../tests/dev-tools.cjs) | 13356 |
 | [tests/don-alvaro-retopo.cjs](../../../tests/don-alvaro-retopo.cjs) | 2297 |
-| [tests/dragon-tree.cjs](../../../tests/dragon-tree.cjs) | 7386 |
+| [tests/dragon-tree.cjs](../../../tests/dragon-tree.cjs) | 13912 |
 | [tests/eagle-eye.cjs](../../../tests/eagle-eye.cjs) | 13345 |
 | [tests/eaten-alive.cjs](../../../tests/eaten-alive.cjs) | 11978 |
 | [tests/encounter-motion.cjs](../../../tests/encounter-motion.cjs) | 2764 |

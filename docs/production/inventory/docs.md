@@ -6,7 +6,7 @@
 |---|---:|
 | [docs/ALVARO-APPEARANCE.md](../../ALVARO-APPEARANCE.md) | 11970 |
 | [docs/ALVARO-VOICE.md](../../ALVARO-VOICE.md) | 7776 |
-| [docs/ANIMALS-HANDOFF.md](../../ANIMALS-HANDOFF.md) | 5417 |
+| [docs/ANIMALS-HANDOFF.md](../../ANIMALS-HANDOFF.md) | 10543 |
 | [docs/ARRIVALS-NOTES.md](../../ARRIVALS-NOTES.md) | 5110 |
 | [docs/AUDIO-RESEARCH.md](../../AUDIO-RESEARCH.md) | 26409 |
 | [docs/BITE-NIGHT.md](../../BITE-NIGHT.md) | 9562 |
@@ -82,11 +82,11 @@
 | [docs/PALE-FACES.md](../../PALE-FACES.md) | 6307 |
 | [docs/PALE-FEEDING.md](../../PALE-FEEDING.md) | 8258 |
 | [docs/PALE-PERFORMANCE.md](../../PALE-PERFORMANCE.md) | 10066 |
-| [docs/PERFORMANCE-MISTAKES.md](../../PERFORMANCE-MISTAKES.md) | 32916 |
+| [docs/PERFORMANCE-MISTAKES.md](../../PERFORMANCE-MISTAKES.md) | 33424 |
 | [docs/PERFORMANCE.md](../../PERFORMANCE.md) | 50248 |
 | [docs/PHOTO-MODE.md](../../PHOTO-MODE.md) | 20254 |
 | [docs/PLACE-SOUND.md](../../PLACE-SOUND.md) | 4631 |
-| [docs/PLANTS.md](../../PLANTS.md) | 51879 |
+| [docs/PLANTS.md](../../PLANTS.md) | 52560 |
 | [docs/RIVER-BATHING.md](../../RIVER-BATHING.md) | 5051 |
 | [docs/ROCKSTAR-STANDARD.md](../../ROCKSTAR-STANDARD.md) | 13780 |
 | [docs/RUNNING.md](../../RUNNING.md) | 31245 |
@@ -114,4 +114,4 @@
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
 | [docs/opening-music.md](../../opening-music.md) | 2970 |
 | [docs/raid-four-80.md](../../raid-four-80.md) | 2833 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 118235 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 122498 |
