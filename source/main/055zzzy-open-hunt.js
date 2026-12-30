@@ -84,7 +84,7 @@ HH.openHunt16=(()=>{
     if(k==='aim'){A.ra=2.35;A.rf=1.45;A.rz=.35;A.la=1.05;A.lf=.15;A.lz=-.05;A.T1[0]=.05}
     else if(k==='throw'){const u=Math.min(1,POSE.t/.32);A.ra=2.35-1.9*u;A.rf=1.45-1.25*u;A.rz=.35-.3*u;A.la=1.05-.7*u;A.lf=.3;A.T1[0]=.05-.32*u;A.H1[0]=-.12*u}
     else if(k==='kneel'){A.P0[0]=D.legLen*.55;A.legs=[.35,-2.3,1.55,-1.6];A.T1[0]=-.45;A.H1[0]=-.4;A.ra=1.0+.12*Math.sin(POSE.t*7);A.rf=.9;A.la=.85;A.lf=.7;A.lz=-.1;A.rz=.1}
-    else if(k==='shoulder'){A.la=A.ra=2.25;A.lf=A.rf=1.75;A.lz=-.25;A.rz=.25;A.T1[0]=-.12;A.H1[0]=-.06}
+    else if(k==='shoulder'){A.la=A.ra=.34;A.lf=A.rf=2.12;A.lz=-.16;A.rz=.16;A.T1[0]=-.14;A.H1[0]=-.10}   // 30 Dec: its legs come forward over her shoulders (055zzzzzzzx) and she holds them together at her chest, bent a little under the weight
     else if(k==='hand'){A.ra=.18;A.rf=.25;A.rz=.06}
   },{id:'claudeA/openHunt16:pose',owner:'claudeA',order:9160});
 
@@ -160,7 +160,7 @@ HH.openHunt16=(()=>{
     for(const [dx,dz,kind] of [[0,0,'goat'],[2.2,1.4,'kid'],[-1.8,2.4,'goat']]){
       const x=site.x+dx,z=site.z+dz,y=c117Gy(x,z);
       const e=spawnMob('goat72',x,y+.02,z);if(!e)continue;
-      Object.assign(e,{lisuna16:1,guanil16:1,kind16:kind,coat82:goats.length===2?2:0,sz111:kind==='kid'?.62:1,onGround:true,
+      Object.assign(e,{lisuna16:1,guanil16:1,kind16:kind,coat82:goats.length===2?2:0,sz111:kind==='kid'?.62:1,young111:kind==='kid',onGround:true,
         hp16:kind==='kid'?1:2,mode16:'graze',t16:Math.random()*4,lame16:0,stun16:0,hx16:dx,hz16:dz,kill16:0});
       goats.push(e);
     }
@@ -178,7 +178,7 @@ HH.openHunt16=(()=>{
   // A kill on the ground, drawn by the carcass code (054f: the fall, the paddling, the ragdoll, the guirres' share).
   function corpse(k){
     const e=spawnMob(k.kind==='lizard'?'lizard72':'goat72',k.x,k.y,k.z);if(!e)return null;
-    Object.assign(e,{lisuna16:1,kind16:k.kind,sz111:k.kind==='kid'?.62:k.kind==='lizard'?.55:1,coat82:0,state:'dead',down72:true,hp:1,
+    Object.assign(e,{lisuna16:1,kind16:k.kind,sz111:k.kind==='kid'?.62:k.kind==='lizard'?.55:1,young111:k.kind==='kid',coat82:0,state:'dead',down72:true,hp:1,
       carcass72:{q:2,at:0,was:1},kill16:1,k16:k});   // k16: its record, so its rot (055zzzzb) survives a reload
     return e;
   }
@@ -228,7 +228,7 @@ HH.openHunt16=(()=>{
       if(e.mode16==='flee')return;
       const dx=e.x-P.x,dz=e.z-P.z,l=Math.hypot(dx,dz)||1,a=Math.atan2(dx/l,dz/l)+(Math.random()-.5)*.9;
       e.mode16='flee';e.t16=3.5+Math.random()*1.5;e.px16=Math.sin(a);e.pz16=Math.cos(a);
-      if(!band.look){band.look=1;band.scares++;sound('bleat','audio/fauna/goat-bleat.mp3',e,30,.9)}
+      if(!band.look){band.look=1;band.scares++;sound('bleat','audio/fauna/goat-bleat.mp3',e,30,.9);GOAT16.cry(e)}
     }
     // Where a stone leaves her hand, aimed at e (with a lead for its speed) or straight ahead.
     function launch(e){
@@ -259,7 +259,7 @@ HH.openHunt16=(()=>{
       sound('clack','audio/sfx/stone-impact.mp3',e,24,.8);
       if(e.kind16==='lizard'){kill(e,'dead');think('The stone takes it on the rock. It doesn’t run.',4);return}
       e.hp16--;
-      sound('bleat','audio/fauna/goat-bleat.mp3',e,34,1);
+      sound('bleat','audio/fauna/goat-bleat.mp3',e,34,1);GOAT16.cry(e);
       if(e.hp16<=0||Math.random()<.3){
         e.mode16='stun';e.t16=STUN;e.vx=e.vz=0;Object.assign(e,{down72:true,state:'dead'});
         scare(e.x,e.z,40);
@@ -370,7 +370,9 @@ HH.openHunt16=(()=>{
       const k=R.kills[carry],sw=Math.sin(performance.now()/1000*7.5)*.03*Math.min(1,Math.hypot(P.vx||0,P.vz||0)/2);
       if(k.kind==='lizard'){
         e.x=P.x-Math.sin(P.yaw)*.1-Math.cos(P.yaw)*.32;e.z=P.z-Math.cos(P.yaw)*.1+Math.sin(P.yaw)*.32;e.y=P.y+.62+sw;e.yaw=P.yaw;
-      }else{e.x=P.x+Math.sin(P.yaw)*.06;e.z=P.z+Math.cos(P.yaw)*.06;e.y=P.y+(k.kind==='kid'?1.22:1.12)+sw;e.yaw=P.yaw+Math.PI/2}
+      }else{
+        // 30 Dec: hung from her eyes as they are drawn (feetVis), not from the block she stands on: on a hill that was 30 cm out and its legs stood in her face
+        const eye=(typeof feetVis==='function'?feetVis():P.y)+(P.eye||1.6);e.x=P.x-Math.sin(P.yaw)*.10;e.z=P.z-Math.cos(P.yaw)*.10;e.y=eye-(k.kind==='kid'?.38:.50)+sw;e.yaw=P.yaw+Math.PI/2}
       e.hold111=1;e.vx=e.vz=0;
     }
     function nearestKill(r){

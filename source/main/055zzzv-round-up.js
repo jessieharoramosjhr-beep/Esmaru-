@@ -94,6 +94,7 @@ HH.roundUp16=(()=>{
   function bleat(e){
     if(!herd)return;herd.at.x=e.x;herd.at.y=e.y+.6;herd.at.z=e.z;
     try{herd.audio.currentTime=0;herd.audio.play()?.catch?.(()=>{})}catch(_){}
+    if(typeof GOAT16!=='undefined')GOAT16.cry(e);
   }
   function move(e,wx,wz,speed,dt){
     const l=Math.hypot(wx,wz);

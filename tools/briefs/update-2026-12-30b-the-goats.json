@@ -1,0 +1,46 @@
+{
+ "label": "E S M A R U   /   30 DECEMBER 2026   •   THE GOATS",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "The goats: the islanders' own animal, painted hair by hair",
+   "sections": [
+    ["Jessie's direction, 30 December 2026", "\"Don't just use any goat, though. Do research on the goats that were there at the time. And, like, all that, try to be, like, accurate.\" On the first model: \"That GOAT model is not finished. Add a lot of paint... make sure that it looks like fur around the body and then around the face.\" \"Not necessarily shading. The lighting in the game should do that. More like um coloring.\" \"And fur.\""],
+    ["Which goat", "The islanders' goat as it still lived wild in the Caldera de Taburiente until the 1960s, and as two of them stand stuffed in El Museo Canario. Small, compact, deep in the chest, on hard thin legs. A doe is 64 cm at the withers, a buck 72. Not a modern dairy goat: no long hanging ears, no huge udder, no wattles, and never without horns."],
+    ["Horns, head, beard", "The buck's horns are flat, broad at the root, nearly touching, and sweep out sideways in a half turn. The doe's are thin and rise and curve back. A domed forehead, a straight face, a dark muzzle with a paler rim, amber eyes with the flat pupil. Ears short and held out sideways. A long dark beard on the buck, a tuft on the doe, buds instead of horns on a kid."],
+    ["Coats", "Wild goats are dun with a black stripe down the back, a band down each shoulder, black throat, chest and leg fronts, or nearly black with tan muzzle and knees. Kept goats are many-coloured, after the herders' own colour words: puipana (white and cinnamon), firanca (dark grey), jórana (black with a red belly), baya (cinnamon with a black stripe)."],
+    ["How the coat is made", "Colour only, painted hair by hair along the way the hair lies, with no light or shadow in it. The game's light does the rest. Near the eye loose hair stands on it: short on the body, long on the ridge of the back, the throat, the beard and the hocks. Lips, nose, the inside of the ears and the horny kneeling patches are bare."],
+    ["Dead, skinned, rotting", "All on the same body. It lies on the ground as the ground is, in pressed grass, with its blood on the earth. Skinning, a kid's skin drawn off whole, swelling, slipping hair, leather or bare ribs. The older goats are gone from the game. Sources: docs/animals/GOATS.md."]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "The goats of the islands",
+   "sections": [
+    ["One goat everywhere", "Oren's fold, the wild band above the village, the round-up under the rock, Lisuna's morning, the hunt, her dreams of the kill, the pens and the pasture all show the same animal: the islanders' own goat from before the conquest."],
+    ["Two kinds", "The jaira is tame and kept near the houses. The guanil is loose and wild on the slopes, smaller, dun with black markings. Both words are the islanders' own and are sourced."],
+    ["What they do", "They walk, trot and bound, setting each hoof on its own ground. They browse a thorn at the height of a hand and a half, chew, scratch, look up when they have her scent and then run. A herd lies down to chew the cud."],
+    ["What the past says", "Goats came with the first people from North Africa and one of their lines is found only here. Meat, milk, hide, bone, horn and fat were all used, and goats lie in graves and offerings. No source gives the colours of the herds in the 1400s; the herders' colour words are the best hint. Sources and gaps: docs/animals/GOATS.md."]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "The goat in the hunt: on the hill, on her shoulders, under the knife",
+   "sections": [
+    ["Before the throw", "The band looks up first, all heads towards her, and then runs. That look is the warning: the wind is behind her or she came too fast. The kid runs with its mother and has a kid's body."],
+    ["Down", "A dead goat lies on the slope as the slope is, with the grass pressed flat round it, so it can be found again. Its blood is on the ground once it lies still. Y lifts it, holding Y dresses it where it lies."],
+    ["On her shoulders", "It lies across the back of her neck. Looking ahead the view is free; looking down she sees its legs come over her shoulders into her hands. Y puts it down."],
+    ["Same buttons", "Nothing new to learn: only what is seen has changed. Played on the virtual controller in tests/goat-world.cjs."]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "The goats: one model, and the old ones gone",
+   "sections": [
+    ["Where it is", "source/main/055zzzzzzzx-goat.js (GOAT16) draws every goat. Files in game/characters/animals, built by tools/animals/goat (README there). The hand-built goats of 011, 012, 054f, the rot, the morning and the dream are taken out."],
+    ["How to place one", "spawnMob('goat72', ...) as before. Say its age: young111 true or false. The spawner draws lots for it, and a grown goat of the hunt came out with a kid's body because only its size was set. For a goat in a scene without a life of its own: GOAT16.show(name, {...}) each picture."],
+    ["Cost", "Three meshes by distance and loose hair only near the eye, fewer on a phone. The files are asked for when a goat is within 130 metres, or fifteen seconds after the first picture. The numbers are in docs/PERFORMANCE.md."],
+    ["Learned", "Two rules for the same thing (what is a kid?) made the animal anew in every picture. One question, one function: isKid111. In docs/PERFORMANCE-MISTAKES.md."],
+    ["Tests", "goat-look.cjs (the body in a studio, by part), goat-world.cjs (the hunt on the hill with the controller), kill-memory.cjs, round-up.cjs."]
+   ]
+  }
+ }
+}

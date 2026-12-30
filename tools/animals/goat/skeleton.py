@@ -1,7 +1,7 @@
 """The goat's bones at rest: the islanders' own goat (the Caldera de Taburiente and Desertas goats, docs/animals/GOATS.md),
 69 cm at the withers here; the game scales the doe to 64 and the buck to 72.
 Every place is (x to its right side, y up, f forward), metres, hooves on y = 0. The game looks along -z: z = -f (export.py).
-The numbers of the bones are the numbers in source/main/055zzzzzzzq-goat.js (BONES there is this list)."""
+The numbers of the bones are the numbers in source/main/055zzzzzzzx-goat.js (BONES there is this list)."""
 import numpy as np
 
 HEAD_O=np.array([0.,.822,.418])                    # where the skull turns on the first neck bone

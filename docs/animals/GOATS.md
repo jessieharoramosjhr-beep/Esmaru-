@@ -88,11 +88,25 @@ jórana and dun. No goat has the hanging ears or huge udder of a modern dairy go
 - **[G]** Lying down, a goat kneels on its wrists first and then folds the hind legs; it gets up hind end first. Sourced here only for
   cattle, which are ruminants too. [20]
 
-## 6. Gaps
+## 6. How it is made in the game (30 Dec 2026)
+
+One goat, everywhere a goat is: `source/main/055zzzzzzzx-goat.js` (`GOAT16`), files in `game/characters/animals/`, built by the tools in `tools/animals/goat/`. The older goats, and the two drawn by hand for Lisuna's morning, are gone.
+
+- **Body.** Doe, buck and kid on one mesh with 43 bones, from the bones out: a skeleton, muscle, then skin.
+- **Coat.** Painted hair by hair in colour only, no light or shade in it, and nine coats from section 3. The game's own light does the rest. Within ten metres loose hair stands on it: short on the body, long on the back ridge, beard and hocks. On a phone within six, and fewer. [G] for the lengths.
+- **The bare places.** The horny patches on wrists and breastbone that a goat kneels on, the inside of the ears, the lips and the nose have no fur. [G] from photographs.
+- **Movement.** Every hoof is set down and stays where it is set until it lifts. Walk, trot and bound follow section 5. On a hill each leg reaches for its own ground and the trunk leans with it.
+- **Dead.** It falls on its side, slides if the hill is steep, and lies on the ground as it is drawn. Grass is pressed flat under it. Blood runs onto the ground once it lies still.
+- **Skinned.** The steps are the ones of `054f`: on the back, cuts down the legs and along the belly, the sides peeled, hung by the hocks and drawn off. A kid's skin comes off whole, as for a bag.
+- **Rotting and eaten.** Swelling, green on the belly, hair slipping, then leather over the ribs or bare bone, as `ROT16` says for the days and the weather.
+- **Carried.** Across the back of the neck, belly to it, fore legs over one shoulder and hind legs over the other. [G] This is how herders carry a sheep or a goat in many countries; no source for the islands was looked for.
+
+## 7. Gaps
 
 - No height at the withers for a goat from a dig was found. Meco's 1992 and 1994 studies of Villaverde very likely hold bone
   measurements; the ULPGC library refuses automatic readers, so only search extracts of them were read.
 - No source says what colours the herds had in the 1400s. The colour words are the best hint.
+- How the islanders carried a killed goat home was not looked for.
 - No goat-specific numbers for stride length, or for trot and gallop timing.
 - Whether the Desertas goats were pure Canary goats is disputed ([1] and [4] against [2]).
 

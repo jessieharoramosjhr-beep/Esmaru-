@@ -92,7 +92,7 @@ const KIND111 = { goat72: 'openhang', deer: 'openhang', boar72: 'flat', aurochs7
 /* how long it takes against a goat: a bull is a long job */
 const SIZEK111 = { aurochs72: 2.4, boar72: 1.3, deer: 1.2, wolf72: 1.4, lynx72: 1.2, seal72: 1.6, crane72: 1.2, vulture72: 1.2, shiprat111: .5, rat72: .6, dove72: .6, viper72: .8 };
 /* a young goat is skinned whole, for a zurrón; it draws as a cased skin */
-function isKid111(e) { return !!(e && e.type === 'goat72' && (e.young111 || (e.sz111 && e.sz111 < .62))); }
+function isKid111(e) { return !!(e && e.type === 'goat72' && (e.young111 || e.kind16 === 'kid' || (e.sz111 && e.sz111 < .62))); }
 function kindOf111(e) { return isKid111(e) ? 'cased' : KIND111[e && e.type]; }
 function isStray111(e) { return !!(e && (e.stray107 || e.K && STRAYNAMES111.has(e.K.name) || (e.pet111 && e.pet111.stray) || STRAYNAMES111.has(e.name111))); }
 { const old = skinPlan111; skinPlan111 = function (e) {
@@ -472,6 +472,8 @@ for (const nm of ['drawQuad72', 'drawBird72', 'drawSeal72', 'drawTortoise72', 'd
   try { for (const e of ents) { if (!e.carcass72 || e.dead) continue; const dx = e.x - camEx, dz = e.z - camEz; if (dx * dx + dz * dz > 1600) continue; const r = e.rag111; if (!r) continue;
     const a = (performance.now() - r.t0) / 1000, w = Math.min(.55, ((e.def && e.def.w) || .3) * .45), k = Math.min(1, a / 30) * (e.skin111 ? 1.2 : 1), dry = Math.min(1, a / 300), sf = sunFrac(Math.floor(e.x), Math.floor(e.y + 1), Math.floor(e.z));
     const yaw = e.yaw || 0, hx = -Math.sin(yaw), hz = -Math.cos(yaw), sd = e.side72 > 0 ? 1 : -1, L = ((e.def && e.def.w) || .3) * .5, cx = e.x + hx * L * .7 + Math.cos(yaw) * sd * w * .25, cz = e.z + hz * L * .7 - Math.sin(yaw) * sd * w * .25, by = surfaceY(cx, cz) + .006;
+    /* 30 Dec 2026: it runs out onto the ground as it is drawn (HH.bleed16) and dries there like all other blood. The discs below lay at the height of a block, in the air or under the turf on a hill */
+    const B16 = typeof HH !== 'undefined' && HH.bleed16; if (B16 && B16.state.on && typeof c117Gy === 'function') { if (r.air || Math.abs(r.vx || 0) + Math.abs(r.vz || 0) > .05 || e.hold111 === 1 || a < .8) continue; if (e.k16 && e.bled16 == null && e.k16.bled) e.bled16 = 1e9; const V = 1.5e5 * Math.min(6, (((e.def && e.def.w) || .3) / .3) ** 2) * (e.sz111 || 1) ** 2 * (e.skin111 ? 1.8 : 1) * (1 - Math.exp(-a / 11)), more = V - (e.bled16 || 0); if (more > 9e3) { const d = Math.min(.6, ((e.def && e.def.h) || .6) * .5) * (e.sz111 || 1), px = e.x + hx * d, pz = e.z + hz * d; B16.land(px, c117Gy(px, pz), pz, more, 0, -1, 0, true); e.bled16 = V; if (e.k16) e.k16.bled = 1; } continue; }
     const seed = e.seed72 || ((e.x * 7 + e.z * 13) % 1), col = [.24 - dry * .1, .015, .02 + dry * .01];
     for (let i = 0; i < 4; i++) { const ang = seed * 9 + i * 1.7, off = i ? w * .35 * k : 0, R = w * (i ? .45 : .7) * (.25 + .75 * k) * (1 - i * .08);
       ibAdd('ell81', cx + Math.cos(ang) * off, by + i * .0005, cz + Math.sin(ang) * off, ang, R, .003, R * (.6 + .3 * ((i * .37 + seed) % 1)), col[0], col[1], col[2], 1, 0, sf * .8, 0); } } } catch (_) { }

@@ -336,17 +336,8 @@ HH.killMemory16=(()=>{
     if(m.kind==='person')c117Cast(m.who||(m.sex==='f'?'Woman':'Man'),V.x,V.y,V.z,vy,V.down?'lie':'stand',CUR.dna?{dna:CUR.dna}:undefined);
     else if(m.kind==='lizard')c117Put('lizard16',c117TRS(V.x,V.y+(V.down?.04:0),V.z,vy,0,V.down?2.6:0,1));
     else{
-      const c=m.id%3,s=m.kind==='kid'?.62:1,sy=Math.sin(vy),cy=Math.cos(vy);
-      if(V.down){
-        // On its side: rolled about its length, then moved back so the body lies on the spot (the roll swings it ~0.57 m).
-        const rl=1.45,sr=Math.sin(rl),cr=Math.cos(rl),o=.57*s,bx=V.x+o*cy,bz=V.z-o*sy,by=V.y+.1*s;
-        c117Put('goatBody16_'+c,c117TRS(bx,by,bz,vy,0,rl,s));
-        const lx=-.68*s*sr,ly=.68*s*cr,lz=-.33*s;   // the neck, carried round by the roll
-        c117Put('goatHead16_'+c,c117TRS(bx+cy*lx+sy*lz,by+ly,bz-sy*lx+cy*lz,vy,turn?.35:0,rl,s));
-      }else{
-        c117Put('goatBody16_'+c,c117TRS(V.x,V.y,V.z,vy,0,0,s));
-        c117Put('goatHead16_'+c,c117TRS(V.x-.33*s*sy,V.y+.68*s,V.z-.33*s*cy,vy,turn?.15:-.9+Math.sin(t*5)*.04,0,s));
-      }
+      // the same goat it was (GOAT16 stands it in the dream's place while it is asked for): eating, then looking at her, then on its side
+      GOAT16.show('dream',{x:V.x,y:V.y,z:V.z,yaw:vy,coat82:[0,0,2][m.id%3],sz111:m.kind==='kid'?.62:1,kind16:m.kind,down72:!!V.down,graze72:V.down||turn?0:3,look16:turn&&!V.down?H:null});
     }
     // the lens
     const cp=Math.cos(H.pitch),fx=-Math.sin(H.yaw)*cp,fy=Math.sin(H.pitch),fz=-Math.cos(H.yaw)*cp,eye=H.y+EYE;

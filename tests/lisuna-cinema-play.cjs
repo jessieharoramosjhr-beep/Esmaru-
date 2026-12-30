@@ -979,8 +979,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         await ev(`(()=>{const g=${H}.debug().band.goats.find(e=>e.mode16==='stun'),a=Math.atan2(-(g.x-P.x),-(g.z-P.z));P.x=g.x+Math.sin(a)*3.2;P.z=g.z+Math.cos(a)*3.2;P.y=c117Gy(P.x,P.z)+.02;P.vx=P.vz=0;P.yaw=a;P.pitch=-.35;return 1})()`);
         await pad.axis(page,1,-.6);await page.waitForTimeout(900);await pad.axis(page,1,0);
         await ev(`(()=>{const g=${H}.debug().band.goats.find(e=>e.mode16==='stun');P.x=g.x+1.2;P.z=g.z;P.y=c117Gy(P.x,P.z)+.02;P.vx=P.vz=0;P.yaw=Math.atan2(-(g.x-P.x),-(g.z-P.z));P.pitch=-.6;return 1})()`);
-        await page.waitForTimeout(300);
-        assert.match(await page.locator('#obj837 p').innerText(),/Finish it/);
+        await page.waitForFunction(()=>/Finish it/.test(document.querySelector('#obj837 p')?.innerText||''),null,{timeout:8000,polling:100});   // .3 s was less than one picture on a busy machine
         await press(pad.Y);
         await page.waitForFunction(k=>__fix111.ev(k+'.trace().made')>=1,K,{timeout:40000});
         k=await Kt();console.log('memory',JSON.stringify(k.list));
@@ -1039,6 +1038,9 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         // The harness paints only on request, and in her island the rot runs from the draw: paint a few frames.
         for(let k=0;k<6&&!(await J(G+'.rot16a?.add16>=0'));k++){await paint();await page.waitForTimeout(400)}
         assert.ok(await J(G+'.rot16a?.add16>=0'),'the rot has started on the left goat');
+        // Come back to it before the days are laid on it: 50 m off the body is put away, and the one that lies there when she is back is made anew from its record (30 Dec 2026).
+        await ev(`(()=>{const e=${G},k=${prep}.hunt16.kills[${i}];P.x=(e||k).x+2.2;P.z=(e||k).z+1.6;P.y=c117Gy(P.x,P.z)+.02;P.vx=P.vz=0;return 1})()`);
+        for(let k=0;k<12&&!(await J(G+'?.rot16a?.add16>=0'));k++){await paint();await page.waitForTimeout(400)}
         const look=async(stage,days)=>{
           await ev(`(()=>{const e=${G},r=e.rot16a;for(let d=0;d<${days};d++)ROT16.decay(r,24);r.L=ROT16.lookOf(r);return 1})()`);
           // Stand 2.7 m off (past the 2.4 m pick-up reach) and look down at it.
@@ -1048,6 +1050,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
           const st=await J(`${A}.stageOf(${G})`),f0=await J(`${A}.STATS.flies`),d0=await J(`${A}.STATS.drawn`);
           await paint();await paint();
           const tr=await J(`${A}.trace()`),f1=tr.flies,d1=tr.drawn,rec=await J(`${prep}.hunt16.kills[${i}].rot16`);
+          if(process.env.DEBUG)console.log(JSON.stringify(await J(`(()=>{const e=${G};return {r:e.rot16a,dead:e.dead,skin:!!e.skin111,car:!!e.carcass72,st:${prep}.hunt16.kills[${i}].st,err:${A}.STATS.err,d:HH.openHunt16.debug().live.length}})()`)));
           console.log('rot',stage,st,'add',rec,'said:',said,'drawn',d1-d0,'flies',f1-f0);
           await shot('rot-'+stage);
           return {st,said,flies:f1-f0,drawn:d1-d0,rec};
@@ -1090,8 +1093,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         }
         assert.ok(hit,'a stone dropped a goat');
         await ev(`(()=>{const g=${H}.debug().band.goats.find(e=>e.mode16==='stun');P.x=g.x+1.2;P.z=g.z;P.y=c117Gy(P.x,P.z)+.02;P.vx=P.vz=0;return 1})()`);
-        await page.waitForTimeout(300);
-        assert.match(await page.locator('#obj837 p').innerText(),/Finish it/);
+        await page.waitForFunction(()=>/Finish it/.test(document.querySelector('#obj837 p')?.innerText||''),null,{timeout:8000,polling:100});   // .3 s was less than one picture on a busy machine
         await press(pad.Y);await page.waitForTimeout(1600);
         t=await T();assert.equal(t.kills[0],(hit[0])+':dead');
         await shot('stones-kill');
@@ -1176,8 +1178,12 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         const q=await J(prep+'.goats16');console.log('pen',q);assert.ok(q,'a pen under the rock was found');
         await near('(()=>{const q='+prep+'.goats16;return {x:q.x+Math.sin(q.a)*2,y:q.y,z:q.z+Math.cos(q.a)*2}})()');
         await ev('(()=>{const q='+prep+'.goats16;P.yaw=c117Yaw(q.x-P.x,q.z-P.z);return 1})()');
-        await page.waitForTimeout(600);await shot('goats-oren');await press(pad.Y);
-        await page.waitForSelector('#lisunaNight nav button',{timeout:6000});
+        await page.waitForTimeout(600);for(let k=0;k<6;k++)await paint();await shot('goats-oren');
+        for(let k=0;k<40&&!(await page.isVisible('#lisunaNight'));k++){if(k%8===0)await press(pad.Y);await page.waitForTimeout(250)}
+        // The talk is acted now: it goes on with the pictures, and the answer comes when he has said his piece (30 Dec 2026).
+        const answer=()=>page.evaluate(()=>[...document.querySelectorAll('#lisunaNight nav button')].some(b=>b.offsetParent&&b.innerText));
+        for(const until=Date.now()+60000;Date.now()<until&&!(await answer());){await paint();await page.waitForTimeout(150)}
+        assert.ok(await answer(),'Oren has said his piece');
         assert.match(await title(),/high goats/);await page.waitForTimeout(1500);await shot('goats-talk');
         await press(pad.A);await page.waitForTimeout(900);
         const H='HH.roundUp16.trace()';
