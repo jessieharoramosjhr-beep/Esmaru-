@@ -31,7 +31,7 @@ HH.scene16 = (() => {
   function diff(a, b) { const o = {}; for (const k in LISTS) { const f = LISTS[k]; for (const e of b[k] || []) { const w = (a[k] || []).find(q => q[f] === e[f]); if (!w) continue; const c = {}; for (const n in e) if (n !== f && n[0] !== '_' && !same(e[n], w[n])) c[n] = copy(e[n]); for (const n in w) if (!(n in e)) c[n] = null; if (Object.keys(c).length) (o[k] || (o[k] = {}))[e[f]] = c; } } for (const k of TOP) if (!same(a[k], b[k])) o[k] = b[k] === undefined ? null : copy(b[k]); return o; }
 
   /* ---------- making and changing ---------- */
-  M.fresh = (shot, n) => { if (HH.tape16) HH.tape16.write(); const s = name(S.fill(shot || S.shot)); delete s.tape; return { v: 1, kind: 'scene', name: n || s.name || 'scene', shot: s, moments: [{ t: 0, cut: true, set: {} }], lines: [], sounds: [], fades: [], files: {} }; };
+  M.fresh = (shot, n) => { if (HH.tape16) HH.tape16.write(); const s = name(S.fill(shot || S.shot)); delete s.tape; delete s.clock; delete s.later; /* in a scene the sea and the wind run on */ return { v: 1, kind: 'scene', name: n || s.name || 'scene', shot: s, moments: [{ t: 0, cut: true, set: {} }], lines: [], sounds: [], fades: [], files: {} }; };
   M.open = async sc => { M.stop(); M.scene = sc; name(sc.shot); if (!sc.moments || !sc.moments.length) sc.moments = [{ t: 0, cut: true, set: {} }]; for (const k of ['lines', 'sounds', 'fades']) sc[k] = sc[k] || []; sc.files = sc.files || {}; M.at = 0; await voices(); M.go(0); return sc; };
   M.shut = () => { M.stop(); M.scene = null; B = null; };
   /* the studio shows moment i, to be looked at and changed */
