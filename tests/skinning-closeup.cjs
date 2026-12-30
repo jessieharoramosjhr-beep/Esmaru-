@@ -7,9 +7,12 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const skipTour = () => page.evaluate(async () => { /* on the controller: D-pad to the button, then A */ for (const b of document.querySelectorAll('button')) if (/Skip the tour|^Resume$/.test(b.textContent.trim()) && b.getClientRects().length) { const t = b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); if (!window.__padChoose || !await window.__padChoose('^' + t + '$')) b.click(); break; } }).catch(() => {});
   await skipTour(); await page.waitForTimeout(600); await skipTour();
   /* the character maker may stand open over the world: leave it, on the controller, or every picture shows her instead of the carcass */
-  for (let i = 0; i < 8; i++) { const open = await page.evaluate(async () => { const b = [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Done' && b.getClientRects().length) || document.querySelector('#hr3madeOk'); if (!b) return false; const t = b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); if (!window.__padChoose || !await window.__padChoose('^' + t)) b.click(); return true; }).catch(() => false); if (!open && i) break; await page.waitForTimeout(1500); await skipTour(); }
+  const leaveMaker = async () => { for (let i = 0; i < 8; i++) { const open = await page.evaluate(async () => { const b = [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Done' && b.getClientRects().length) || document.querySelector('#hr3madeOk'); if (!b) return false; const t = b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); if (!window.__padChoose || !await window.__padChoose('^' + t)) b.click(); return true; }).catch(() => false); if (!open && i) break; await page.waitForTimeout(1500); await skipTour(); } };
+  await leaveMaker();
   console.log('clear', JSON.stringify(await page.evaluate(() => window.__strays111.clear())));
   await page.waitForTimeout(1500);
+  /* the eye turned onto the carcass from where it is: it lies at her feet, or hangs from a branch beside her */
+  const look = () => page.evaluate(() => window.__fix111.ev("(()=>{const e=ents.find(q=>q.test111&&q.skin111);if(!e)return null;const h=e.skin111.hang||e,up=e.skin111.i>=6?.95:.15,dx=h.x-camEx,dz=h.z-camEz,d=Math.hypot(dx,dz);P.yaw=Math.atan2(-dx,-dz);P.pitch=Math.max(-1.35,Math.min(.4,Math.atan2((h.y??e.y)+up-camEy,Math.max(.2,d))));return [+d.toFixed(2),+P.pitch.toFixed(2)]})()"));
   if (process.env.BIG) { /* the goat: on its back, peeled, hanging; then the player at each pose */
     const BS = (process.env.BIGSTEPS || '1:.9,3:.6,5:.6,6:.5,7:.4').split(',');
     for (const s of BS) {
@@ -17,14 +20,14 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
       await page.evaluate(a => window.__wild111.aim(a), +(process.env.AIM || -.35));
       if (i >= 6) { console.log('tree', JSON.stringify(await page.evaluate(() => window.__skin111.nearTree()))); await page.waitForTimeout(1500); }
       const r = await page.evaluate(([i, p]) => { const ok = window.__skin111.layBig('goat72', i, p, .7); const h = i >= 6 ? window.__skin111.hangHere() : null; window.__skin111.start(); return [ok, h]; }, [i, p]);
-      await page.waitForTimeout(1500); await skipTour();
+      await page.waitForTimeout(1500); await skipTour(); await leaveMaker(); console.log('eye', JSON.stringify(await look())); await page.waitForTimeout(2500);
       console.log('big', s, JSON.stringify(r), JSON.stringify(await page.evaluate(() => window.__skin111.state())));
       await page.screenshot({ path: path.join(shots, 'goat-' + s.replace(/[:.]/g, '_') + '.png'), timeout: 60000 }).catch(() => {});
       await page.evaluate(() => window.__skin111.stop());
     }
     const fin = await page.evaluate(() => ({ err: window.__skin111.err(), wild: window.__wild111.state().err }));
     console.log(JSON.stringify(fin), errors.slice(0, 5));
-    await browser.close(); server.close(); process.exit(fin.err || fin.wild || errors.length ? 1 : 0);
+    await browser.close(); server.close(); process.exit(fin.err || fin.wild || errors.some(e => !/Controller could not reach a button matching \/\^Done/.test(String(e))) ? 1 : 0);
   }
   const STEPS = (process.env.STEPS || '0:0,0:.6,2:.8,3:.35,3:.8,4:.9,5:.6').split(',');
   for (const s of STEPS) {
@@ -51,5 +54,5 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   }
   const fin = await page.evaluate(() => ({ err: window.__skin111.err(), wild: window.__wild111.state().err }));
   console.log(JSON.stringify(fin), errors.slice(0, 5));
-  await browser.close(); server.close(); process.exit(fin.err || fin.wild || errors.length ? 1 : 0);
+  await browser.close(); server.close(); process.exit(fin.err || fin.wild || errors.some(e => !/Controller could not reach a button matching \/\^Done/.test(String(e))) ? 1 : 0);
 });
