@@ -116,7 +116,7 @@ docs/WOUNDS.md,docs,15330,2f48f8623f79f90a0e340370d4490f898dde77c8
 docs/animals/HORSES.md,docs/animals,10711,63ca4c7c4f8c9ed81648e4c36c507eda59e05246
 docs/animals/WILD-ARRIVALS-RESEARCH.md,docs/animals,29108,2f5032f068809d72012b98c3bdb558e0a2ae7f38
 docs/briefs/.gitattributes,docs/briefs,28,61e72f926a14785d5fb34b4092624434cf273f3f
-docs/briefs/Esmaru-v1.10-Development-Notes.pdf,docs/briefs,7697213,a01ac43918ea9662a760e7b00d273817944d5f3e
+docs/briefs/Esmaru-v1.10-Development-Notes.pdf,docs/briefs,7762711,db920b08a491bb2493dec7f04500e7705a8b4a6d
 docs/briefs/Esmaru-v1.10-Game-Bible.docx,docs/briefs,8364165,039f2d76364a633adc3000b94bea5bc80addc803
 docs/briefs/Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf,docs/briefs,5529630,607daaa77678ad9ffc8bb9ce1775caa941b76f2f
 docs/briefs/Esmaru-v1.10-Language-Brief.pdf,docs/briefs,2233673,845ec2dcc56658ecf8fee3517e0208583bce066c
@@ -124,7 +124,7 @@ docs/briefs/Esmaru-v1.10-Mainland-Peoples-Brief.pdf,docs/briefs,1358020,46b09a8b
 docs/briefs/Esmaru-v1.10-Music-Brief.pdf,docs/briefs,2315337,341a953c5590d1a41d4ee7f57b3dfe7c84079239
 docs/briefs/Esmaru-v1.10-Plant-Brief.pdf,docs/briefs,1474373,e2d64f16f334d3d15fd6f326f9d0e3970f4fe9e3
 docs/briefs/Esmaru-v1.10-Playtest-Screenshots.pdf,docs/briefs,65476846,3b34ce4d1da74c9fbc8d6f49aab6ec94afd1b328
-docs/briefs/Esmaru-v1.10-Reference-Art-Brief.docx,docs/briefs,18048792,1d78558c0cbabdf66152d9ce466f0f53b7d24580
+docs/briefs/Esmaru-v1.10-Reference-Art-Brief.docx,docs/briefs,18049386,ffcefc5228854755f664ab0d2bc371c841aab046
 docs/briefs/PLAYTEST-LOG.md,docs/briefs,9481,7c0e47181be96a35816356269ed3eab0b3f65692
 docs/briefs/README.txt,docs/briefs,22667,397b5562967a19de975166ca46e6be5713ba16fc
 docs/concepts/halen/build.jpg,docs/concepts,86605,38dd274d8e3d7decaebb46e0c24e066d623f7eb5
@@ -380,7 +380,7 @@ docs/scripts/open/feet-to-the-sea/Esmaru_Feet_to_the_Sea_Playable_Scene_and_Voic
 docs/scripts/open/feet-to-the-sea/README.md,docs/scripts,2123,4e901b5aced46cf3e3af7cf7e29f11bdd2ebf900
 docs/scripts/open/feet-to-the-sea/dialogue.md,docs/scripts,7783,72f982d2e3aa3fa864899e24525ce169600d0d3a
 docs/scripts/open/feet-to-the-sea/elevenlabs.md,docs/scripts,20027,e3009bd3ecbe07b3c1c11c8b29bbc7ee59b9065c
-docs/unfinished-work.md,docs,98414,110bc231c087388afb6d8e488d8054256cb87348
+docs/unfinished-work.md,docs,99801,142db9ae9c2771e48bcd84813fe3ac13b12d1004
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
 game/audio/READ-ME.txt,game/audio,680,71571d15471c92dc8662b088adc783691a3705e8
 game/audio/amb/MANIFEST.json,game/audio/amb,18109,24891f5e8f17352aa0b1eb0a829ddfb5827bf9cb
@@ -1403,7 +1403,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,13976653,f31395b3148c49152460a3a9d08ff5efbf9231be
+game/hollow-hearth.js,game,13976661,fe0e7010cd8667aad0ea7fa6f7cbe076c989ba99
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -1430,7 +1430,7 @@ game/images/title/FONTS-LICENSE.txt,game/images,8859,05c5ede35374685d7be200c7a10
 game/images/title/menu-italic.woff2,game/images,17668,173b64fb27df01503d298afc8ac0e2dcf532cade
 game/images/title/menu.woff2,game/images,18200,8ccea5858507f7649a39aa45bc699fae15ac1391
 game/images/title/name.woff2,game/images,21864,ac337c5b87047927f7a45851216b5f100d0773c9
-game/index.html,game,88552,a4dca364694a46982b5e4d78c9e60d87ad2f54ce
+game/index.html,game,88552,d348f172ebfba2b227bd31cb4d728679d5d1808f
 game/lisuna-opening.mp4,game,4547845,ac6e18793c0dcc09e8ceeccbf9e1b911a8988bf6
 game/manifest.json,game,658,996a380b7f2713387a306da748423529e65fef5d
 game/mh-data.js,game,5479123,f3271bc7f335037a3f3de5590ab5e56f71fce084
@@ -1475,7 +1475,7 @@ game/story/quests/hostages-v115.json,game/story,19431,dab907b4990487e77fdfa677d2
 game/story/quests/quests-v115.json,game/story,55812,1e62ca2838293042e26e5e328cfeea7e3d00be2d
 game/story/scenes/dark-path-intro.json,game/story,8469,57dc72762f05678f85e0230994fa01657da379f3
 game/story/shader-book.json,game/story,1546162,6b4bb7782c8b54a23afe33d3d3f893a982aea818
-game/sw.js,game,14229,891ec1287a9948ea713ab0eb1caa8566e296a658
+game/sw.js,game,14229,b39e7027c2f00a2f1c90d679a7db27a5dea25cd0
 game/tree-law.js,game,5189,f13a4d290c4d7bf693d9551cdf7f11e44cf1f314
 game/vendor/LICENSE-face-api.txt,game/vendor,1093,2fafbb10f03612df4be170842302c07d82d6bee6
 game/vendor/face-api.min.js,game/vendor,663829,93ca07ec67cccef74d80e67aad293252a2ee0388
@@ -1912,6 +1912,9 @@ qa/hands/pad-guard.png,qa,1010599,e59aae934010fd759c754846791cd0a30727b882
 qa/hands/pad-sword.png,qa,876279,b47dd68de76ec44503718f177ff6bd83fcf7d2b9
 qa/hands/villager-1-hand.png,qa,222597,2c1b37b46d604890dea54433d5294616e41fda98
 qa/hands/villager-2-handB.png,qa,211752,c6f4dc84218838c109c010cfaec31f9f2ed75e73
+qa/heir-roads/daughter.jpg,qa,69817,b4b9f3f3dbcf6174f802fe6965d6d69449a032d2
+qa/heir-roads/oldsave-before.jpg,qa,49495,b33c177073c7019720315f8d3cd425f656c7d835
+qa/heir-roads/son.jpg,qa,66333,02e022612a6c18814fee3cc927c413ba4da988f5
 qa/held-plants/held_150.jpg,qa,388449,d736e5ea246167fe41f63af24ea41aa8ebc6ab66
 qa/held-plants/held_20.jpg,qa,431098,b1cf6ac166d5cdeb50af010c3a8c213f38dac49d
 qa/held-plants/held_260.jpg,qa,328814,e3b37271b361e85f49db59ccc767d0940e3f2801
@@ -2749,14 +2752,14 @@ source/main/041-outlaw-v119-1.js,source/main,367608,43f2576d8f81e0ca2097f7405b84
 source/main/042-v119-3-claude-a-nc3-the-english-and-the-french.js,source/main,254540,2628a5f6cb6bdfc483afc2bfa3008d450080a233
 source/main/043-live-v119-3.js,source/main,181664,db38c9389c8d63b03a005e708ea95451e5e0f2c4
 source/main/044-customize-v119-3.js,source/main,210979,0fc828d22a69b3d93aebd2a9b99000981ecd5d5b
-source/main/045-the-island-atlas-one-painted-map-for-the-corner.js,source/main,249075,b41931ba009c2016e43d2cf0bd1de11cafb726ad
+source/main/045-the-island-atlas-one-painted-map-for-the-corner.js,source/main,249401,f803b4a5008405838a90027f966f3a8001854931
 source/main/046-tongue-teachers-castilian-by-district-crossing-h.js,source/main,149907,a7beeb31db09ea9a61c0cb6d3482c0259f94db39
 source/main/047-creative-v120.js,source/main,138107,890b7c0919d28babf184e5f344ab629e18510ac8
 source/main/048-creative-wardrobe-v120-1.js,source/main,90262,56137ed329a124c5077aaaf0301c99263752f793
 source/main/049-creator-life-v120-5.js,source/main,235779,a00b730e37b6d30f1882a2a9e4e842b859816b15
-source/main/050-creative-play-v1-1.js,source/main,199514,fa84b231e64371f4187e767957ba732b8333d154
+source/main/050-creative-play-v1-1.js,source/main,199514,6a9a935ac60c03d9f719d034c61190e7b6ec7f05
 source/main/051-resistance-v1-3.js,source/main,98494,80b648bbd5a5799429bb98e3fbf8e752fa693764
-source/main/052-homes-in-a-day-v1-6.js,source/main,240081,626e0ddb1544bfee48584136556695b5c8c28c8c
+source/main/052-homes-in-a-day-v1-6.js,source/main,240081,bcc0c231c2f64066f861d3069cbbc0b8225c04e7
 source/main/053-neighbours-and-common-ground-v1-10.js,source/main,99,d318fc30fe2cde85bc837f2972d327497804c7a9
 source/main/054-plant-life.js,source/main,39512,b6ce1a2b0657a8665083381df076ed1732f617ee
 source/main/054-wild-arrivals-v1-11.js,source/main,75047,3433e405046591fdf905f13bac0f9710e9a0c2ee
@@ -3539,6 +3542,7 @@ tools/briefs/update-2026-12-29k-the-new-opening.json,tools/briefs,4003,67105677e
 tools/briefs/update-2026-12-29l-clothes-through.json,tools/briefs,3833,a6d9e28317a1e70fcb6a4376d84b36fabfd48ead
 tools/briefs/update-2026-12-29l-halen-body.json,tools/briefs,6856,762ccf1e0e9b8f14fc526b71e2d1d37c3deeceac
 tools/briefs/update-2026-12-30a-on-a-phone.json,tools/briefs,1548,37cc6d776b2cf5559945cd0f4d4c2f399eaf644d
+tools/briefs/update-2026-12-30b-horses.json,tools/briefs,3106,a669975024a1e15120453cc66cc0b0a9dc00d60a
 tools/build-sfx.py,tools,4773,1c2993284903b9083f29c67bd32c163571a8348f
 tools/catalog-repo.py,tools,5261,90ade2fefbc58b02c347c1a5bbea3247c3112541
 tools/cheto/export_model.py,tools/cheto,10198,b473cb9945cea88c8b5c5c22bcf41cbad109d6be

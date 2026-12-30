@@ -136,3 +136,4 @@
 | [tools/briefs/update-2026-12-29l-clothes-through.json](../../../tools/briefs/update-2026-12-29l-clothes-through.json) | 3833 |
 | [tools/briefs/update-2026-12-29l-halen-body.json](../../../tools/briefs/update-2026-12-29l-halen-body.json) | 6856 |
 | [tools/briefs/update-2026-12-30a-on-a-phone.json](../../../tools/briefs/update-2026-12-30a-on-a-phone.json) | 1548 |
+| [tools/briefs/update-2026-12-30b-horses.json](../../../tools/briefs/update-2026-12-30b-horses.json) | 3106 |

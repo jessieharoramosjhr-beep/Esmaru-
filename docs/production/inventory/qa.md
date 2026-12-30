@@ -431,6 +431,9 @@
 | [qa/hands/pad-sword.png](../../../qa/hands/pad-sword.png) | 876279 |
 | [qa/hands/villager-1-hand.png](../../../qa/hands/villager-1-hand.png) | 222597 |
 | [qa/hands/villager-2-handB.png](../../../qa/hands/villager-2-handB.png) | 211752 |
+| [qa/heir-roads/daughter.jpg](../../../qa/heir-roads/daughter.jpg) | 69817 |
+| [qa/heir-roads/oldsave-before.jpg](../../../qa/heir-roads/oldsave-before.jpg) | 49495 |
+| [qa/heir-roads/son.jpg](../../../qa/heir-roads/son.jpg) | 66333 |
 | [qa/held-plants/held_150.jpg](../../../qa/held-plants/held_150.jpg) | 388449 |
 | [qa/held-plants/held_20.jpg](../../../qa/held-plants/held_20.jpg) | 431098 |
 | [qa/held-plants/held_260.jpg](../../../qa/held-plants/held_260.jpg) | 328814 |

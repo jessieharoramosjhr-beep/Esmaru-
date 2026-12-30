@@ -52,7 +52,7 @@
 | [source/main/042-v119-3-claude-a-nc3-the-english-and-the-french.js](../../../source/main/042-v119-3-claude-a-nc3-the-english-and-the-french.js) | 254540 |
 | [source/main/043-live-v119-3.js](../../../source/main/043-live-v119-3.js) | 181664 |
 | [source/main/044-customize-v119-3.js](../../../source/main/044-customize-v119-3.js) | 210979 |
-| [source/main/045-the-island-atlas-one-painted-map-for-the-corner.js](../../../source/main/045-the-island-atlas-one-painted-map-for-the-corner.js) | 249075 |
+| [source/main/045-the-island-atlas-one-painted-map-for-the-corner.js](../../../source/main/045-the-island-atlas-one-painted-map-for-the-corner.js) | 249401 |
 | [source/main/046-tongue-teachers-castilian-by-district-crossing-h.js](../../../source/main/046-tongue-teachers-castilian-by-district-crossing-h.js) | 149907 |
 | [source/main/047-creative-v120.js](../../../source/main/047-creative-v120.js) | 138107 |
 | [source/main/048-creative-wardrobe-v120-1.js](../../../source/main/048-creative-wardrobe-v120-1.js) | 90262 |
