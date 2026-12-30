@@ -8,7 +8,7 @@ entry in `game/studio/edits.json`, and laid over the scene each time it plays. T
 | Part | What it is |
 |---|---|
 | `source/main/055zzzzzzzy-scene-edits.js` (`HH.edits16`) | Lays the entries over the scenes. In the game, for everybody |
-| `game/studio/edits.json` | The entries that are in the game |
+| `game/studio/edits.json` | The entries that are in the game. `build.py` writes them into the game's own file, so players load nothing extra: **build after `put` and `drop`** |
 | `source/studio/18-edit-scene.js` (`HH.editScene16`) | "Edit this scene", on the Replay page of the studio. For the makers only, never in the players' Photo mode |
 | `tools/photo/edit-scene.cjs` | The same from the command line, for agents |
 | `tests/scene-edits.cjs`, `tests/scene-edit-page.cjs` | The tests |
@@ -31,7 +31,7 @@ node tools/photo/edit-scene.cjs walk lamp                       every page of th
 node tools/photo/edit-scene.cjs see lamp -p "When I was" -t 2   one moment
 node tools/photo/edit-scene.cjs try my.json lamp                before and after, side by side
 node tools/photo/edit-scene.cjs do my.js supper -t 40           a script of yours with the studio's own tools (reach, fingers, face), at that moment; writes the entry
-node tools/photo/edit-scene.cjs put my.json                     into the game: commit game/studio/edits.json
+node tools/photo/edit-scene.cjs put my.json                     into the game: then python3 build.py, and commit
 node tools/photo/edit-scene.cjs drop ID                         out again
 ```
 

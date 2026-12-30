@@ -33,7 +33,7 @@ HH.edits16 = (() => {
   /* what was changed on this device and is not in the game yet: only where the studio may be opened */
   M.mine = () => { try { const l = JSON.parse(localStorage.getItem(KEPT) || '[]'); if (Array.isArray(l)) { M.own = l; join(); } } catch (_) {} return M.own; };
   M.add = e => { M.own = M.own.filter(q => q.id !== e.id).concat(e); return keep(); }; M.remove = id => { const r = M.repo.some(e => e.id === id); M.own = M.own.filter(q => q.id !== id); if (r) M.own.push({ id, at: '', off: true, when: new Date().toISOString() }); return keep(); };
-  M.ready = fetch('studio/edits.json').then(r => r.ok ? r.json() : null).then(f => { if (f && Array.isArray(f.edits)) M.set(f.edits); }).catch(() => {}); setTimeout(() => { if (HH.studio16 && HH.studio16.allowed()) M.mine(); }, 3000);
+  setTimeout(() => { if (HH.studio16 && HH.studio16.allowed()) M.mine(); }, 3000);
 
   /* ---------- where in which scene ---------- */
   const words = s => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 60); let page0 = null, pageK = '', shot0 = null, shotK = '';
@@ -94,6 +94,8 @@ HH.edits16 = (() => {
 
   /* ---------- the words ---------- */
   { const A = HH.acted16, was = A && A.begin; if (was) A.begin = function (title, text) { const r = was.apply(this, arguments); try { if (r && M.on && ALL.length) { const k = M.keyOf(text); for (const e of ALL) if (e.at === k && e.say) for (const s of e.say) for (const l of r.L) if (bare(l.say) === bare(s.was)) { l.say = '“' + bare(s.now) + '”'; if (s.who) l.who = s.who; if (l.take >= 0 && r.cue && r.cue.mute) r.cue.mute(l.take); } } } catch (e) { bad('words', e); } return r; }; }
+  /* what is in the game: build.py writes game/studio/edits.json in here, so a player's game asks for no other file and has it without a network */
+  M.set(/*EDITS16*/[]/*END*/);
   return M;
 })();
 /* ===================== [SCENE EDITS 16] END ===================== */

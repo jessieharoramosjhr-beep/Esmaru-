@@ -76,6 +76,9 @@ with open(joined, 'w', encoding='utf-8', newline='') as out:
         if '/*SOLIDS16*/' in text:   # the shapes laid round things by hand in the studio (055zzzzzzzy-solids.js)
             kept = D / 'studio/solids.json'
             text = re.sub(r'/\*SOLIDS16\*/.*?/\*END\*/', lambda m: json.dumps(json.loads(kept.read_text(encoding='utf-8')), separators=(',', ':')) if kept.exists() else '[]', text, count=1)
+        if '/*EDITS16*/' in text:   # what was changed in a scene without its code (055zzzzzzzy-scene-edits.js, docs/EDIT-A-SCENE.md)
+            kept = D / 'studio/edits.json'
+            text = re.sub(r'/\*EDITS16\*/.*?/\*END\*/', lambda m: json.dumps(json.loads(kept.read_text(encoding='utf-8')).get('edits', []), separators=(',', ':'), ensure_ascii=False) if kept.exists() else '[]', text, count=1)
         out.write(text)
 
 # 2. Compress whitespace only. Names are kept because hooks and QA look functions up by name.
