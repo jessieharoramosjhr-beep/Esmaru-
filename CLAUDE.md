@@ -95,6 +95,11 @@ Each system shows in all four of these:
   instead of rebuilding every frame.
 
 ## 6. Build as you play: test on the controller
+- **Use the studio for everything that has to be seen: [how to use it](docs/STUDIO-GUIDE.md)** (Jessie, 30 Dec 2026: "make sure to give instructions to all the agents to use it with instructions on how to use it as well. Like, it's
+  gonna be an essential tool that is gonna be used to create, make the game, catch photos, all of that").
+  - Look at what you built: `tools/photo/shoot.cjs`. Before and after, concepts, new poses and scenes: the same tool.
+  - A bug somebody saw is a file (`moment-….json`, the whole last minute): `node tools/photo/moment.cjs FILE` shows it from every side. Never ask Jessie to make a bug happen again when there is a file.
+  - Your own tests keep the last minute when something fails: `tools/photo/keep-moment.cjs`.
 - **Every feature gets a test in `tests/`,** played on the virtual Xbox controller (`tests/xbox-pad.cjs`,
   `tests/wild-arrivals.cjs`).
   - It checks real outcomes in the right direction.

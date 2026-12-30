@@ -1,6 +1,6 @@
 # The studio: the developers' photo mode
 
-A photographer's studio inside the island, for the people who make the game: pictures, videos and new scenes, made with the game's own people, places and light. `HH.photo16` and the 23 files of `source/studio/`; nothing of it is loaded until it is opened. The old Cinema mode for players (CM117) is something else and stays as it is.
+A photographer's studio inside the island, for the people who make the game: pictures, videos and new scenes, made with the game's own people, places and light. `HH.photo16` and the 24 files of `source/studio/`; nothing of it is loaded until it is opened. The old Cinema mode for players (CM117) is something else and stays as it is.
 
 **The rule that goes with it** (Jessie, 30 Dec 2026): every pose made in the studio goes into its library, `game/studio/library.json`. The studio files them by itself whenever a shot is saved, taken or exported. Give each pose a name (`poseName`), commit the file, and look there before you make a new pose.
 
@@ -78,6 +78,9 @@ Work and dates are in row 93 of [the work sheet](unfinished-work.md). Words in q
 | Voice lines uploaded or recorded in the studio | built |
 | Open it "even while playing inside of a mission"; the mission stands still and goes on where it was | tested in the supper, a walking mission and a film |
 | "Skip through any part of the mission. Kind of like a video": a bar for scenes that play by themselves, a jump to each step of the parts you play, and a replay of the last stretch | tested (`tests/photo-mission.cjs`): bar, replay, film, any part of the story begun from the list |
+| "Save that last minute", "even if you weren't actively trying to record", with its sound | built (Replay page: **Save as a video**), see "The last minute" |
+| "Within the video [...] change the camera, the lighting": from any moment on, cut or glide | built (Replay page: **Change from here on**) |
+| "If I catch a bug even, it's easier to catch it. Instead of having to recreate it" | built (Replay page: **Save for an agent**, `tools/photo/moment.cjs`) |
 
 ### Library
 | What | State |
@@ -163,6 +166,31 @@ Page **World, Solid**. *Lay it round what I tap*: an arm or a leg gets a round b
 
 A shape: `{ k: 'ball' | 'rod' | 'box' | 'floor', p, r: [turn, lean, roll], s, open, on, name }`; `s` is [radius], [radius, length] or [width, height, depth]; a floor has `step, n, m, h`. In a shot they are `shot.solids`, measured in the shot.
 
+## The last minute: a video, and a file for an agent
+Whoever may use the studio (developer tools, or the cheat word) has the last four minutes kept while they play, ten times a second. Nobody has to have been recording. Open the studio (pause menu, F8, or the small camera in a scene), page **Replay**:
+
+- **Save as a video:** 15 s, 30 s, a minute or all of it, filmed with the camera and light one sees now. It takes as long as the moment lasted. The sound is the one that was heard, for the last 65 seconds.
+- **A picture anywhere in it:** drag the bar, press the photo button. Everything of the studio works on that moment.
+- **Change from here on:** from this moment another camera, other light, another hour, until the next change. "Glide there" lets the camera travel to it for two seconds instead of cutting. An ochre diamond on the bar marks each.
+- **What went wrong:** errors and every wait longer than a quarter of a second, red on the bar and in a list; a tap goes there.
+- **Save for an agent:** one file (`moment-….json`, one to a few MB) to give to whoever has to find the bug. Jessie sends it in the chat like a screenshot.
+
+**You were given such a file.** Do not try to make the bug happen again; open it:
+
+```
+node tools/photo/moment.cjs FILE                      what went wrong and when; second by second where the player was, how fast, on the ground or not, the longest wait, what was pressed
+node tools/photo/moment.cjs FILE --sheet 12           twelve moments on one sheet
+node tools/photo/moment.cjs FILE --at 41.5            the picture that was seen
+node tools/photo/moment.cjs FILE --at 41.5 --around   the same moment from the front, both sides, behind and above
+node tools/photo/moment.cjs FILE --at 41.5 --against ../old/game     before and after, side by side
+```
+
+For **before and after**, build the older version in a tree of its own (`git worktree add --detach /somewhere/old COMMIT`, `python3 build.py` in it) and give its `game` folder. The moment, the camera and the light are the same in both, so whatever differs is what was changed. A build from before this tool gets today's studio put into it.
+
+What is in it: all 56 bones, face, clothes and hands of everybody who was drawn; every other creature within 70 m; the lens; hour and weather; the things and lights of a scene; the player's own numbers; buttons, keys, fingers; the problem report; the island as it would be saved. **It is somebody's game: keep the file and its pictures out of the repository** (`qa/photo/moments/` is ignored by git).
+
+What is not in it: dust, sparks and blood in the air; what was built or dug during that minute (the island is as it was at the end); anything further than 70 m that is not a person. If the page itself dies, the tape dies with it.
+
 ## Taking a shot from the command line
 
 ```
@@ -215,3 +243,4 @@ One JSON object. Metres; the shot has its own place to stand on, `x` to the righ
 - Two people who are the same person (`who`) share one skin: `pallor` on one is on both.
 - **A wound written by hand** needs its side: on the trunk (`part: 0`) `th: 3.14` is the front and `th: 0` the back, `side` metres to the side, `y` metres above the hip. Tapping in the studio finds all three by itself. Until 30 Dec 2026 the blood of a wound at the front ran from the wrong side of the cut.
 - An arm reaches about 0.35 m from the shoulder here. If a hand stops short of its place, move the body.
+- **The grain of soft light moved on in the open view** (30 Dec 2026): it turns from picture to picture so that many laid over one another become smooth, but in the open view, one picture at a time, everything frozen shimmered. It moves on only while a picture is being taken (`QV[3]`, 03-light.js).

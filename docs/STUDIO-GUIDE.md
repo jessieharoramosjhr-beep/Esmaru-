@@ -1,0 +1,50 @@
+# The studio: how every agent uses it
+
+Jessie, 30 Dec 2026: "it's gonna be an essential tool that is gonna be used to create, make the game, catch photos, all of that", "give instructions to all the agents to use it with instructions on how to use it as well".
+
+**Use it for:** seeing what you built (from any side, at any hour, in any weather) · before and after pictures · finding a bug from a moment that was kept · poses and new scenes · pictures and concepts for Jessie. It is the game's own people, places and light, so what it shows is what the game shows. Everything it can do, page by page and field by field: [PHOTO-MODE.md](PHOTO-MODE.md).
+
+## 1. Look at something
+```
+node tools/photo/shoot.cjs --open 8917                 a studio that stays open: a minute to load, then each picture takes seconds
+node tools/photo/shoot.cjs my.json --to 8917 -w 836 -n 3 -o /tmp/look
+node tools/photo/shoot.cjs --close 8917                always close it: it uses a whole processor
+```
+`my.json`, the least that is needed. `place` is where on the island (metres; `yaw` which way it faces), everything else is measured from there: right, up, back.
+```json
+{ "name": "well", "place": { "x": 168, "z": 176, "yaw": 0 }, "hour": 18.5,
+  "cam": { "p": [0, 1.6, 4], "at": [0, 1, 0], "fov": 40 },
+  "people": [{ "who": "Lisuna", "p": [0, 0, 0], "yaw": 0, "pose": "stand" }] }
+```
+Start from a finished one in `tools/photo/shots/`. Take the place of what you built from the running game (`P.x`, `P.z`). Try with `-w 836 -n 3`; the real picture without `-w` and with `-n 14`. **Look at every picture yourself before you send it.**
+
+## 2. A bug: open the moment, do not make it happen again
+Jessie can send you a file `moment-….json` (in the studio: Replay, **Save for an agent**; after the game threw them out: **Save that minute for an agent**). It holds the whole last minute.
+```
+node tools/photo/moment.cjs FILE                       what went wrong and when, where the player was, frame waits, buttons
+node tools/photo/moment.cjs FILE --sheet 12            the minute on one sheet
+node tools/photo/moment.cjs FILE --at 41.5 --around    one moment from the front, both sides, behind and above
+```
+**In your own tests** keep the moment too, so a fault that comes once in ten runs is caught the first time:
+```js
+const moment = require('../tools/photo/keep-moment.cjs');
+await moment.start(page);                              // once the game runs
+if (failed) await moment.save(page, 'fell-through');   // then open it as above
+```
+
+## 3. Before and after
+```
+git worktree add --detach /somewhere/old COMMIT        and in it: python3 build.py
+node tools/photo/moment.cjs FILE --at 41.5 --against /somewhere/old/game
+```
+The same second, the same camera, the same light in both. For a place instead of a moment take the same shot file in both trees. Send Jessie the pair, not only the after.
+
+## 4. In the game itself
+Developer tools (F8 or the button), or the word on the Cheats page, then Studio in the pause menu. It opens in the middle of play, of a mission or a film, and everything stands still. **Camera, Light** (lamps, paint light or shade, throw a shadow, **Shine**), **People** (body, hands joint by joint, face muscle by muscle, clothes, wounds), **World** (anything that has a name, the ground, eraser), **Freeze, Scene** (Replay and the scene builder), **Library**. A new scene: Scene, Scene builder, "For the game" gives one file with the voices inside; put it into `game/studio/scenes/` and it plays with `HH.studio16.play('NAME')`.
+
+## 5. What goes with it
+- **Poses go into the library.** Real pictures file theirs in `game/studio/library.json` by themselves: give each a name (`poseName`), commit the file, and look there before you make a new one.
+- **Reference pictures and moment files stay out of the repository.** A moment is somebody's game.
+- **Light one thing, light all:** lamps shine on everything and throw shadows. Do not set `shadow: false` or `who` on a lamp, or a thing looks pasted in.
+- Hands: read "Every joint by itself" in [HANDS.md](HANDS.md) first. Touching ground, or another body: use reach, "lay it down" and "close on it", not guessed angles.
+- Something missing or broken in the tool: write it in row 93 of [the work sheet](unfinished-work.md); do not build a second one.

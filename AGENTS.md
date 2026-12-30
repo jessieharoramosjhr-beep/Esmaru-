@@ -31,6 +31,8 @@ In short:
   the body model, sickness, the dead, memory and approval.
 - **Make each system show in all four places:** gameplay, animation (pose layers and Jessie's mocap), dialogue, and sound
   and look.
+- **Use the studio, the game's own photo and scene tool, for everything that has to be seen: [how to use it](docs/STUDIO-GUIDE.md)** (Jessie, 30 Dec 2026: "it's gonna be an essential tool that is gonna be used to create, make the game, catch photos, all of that").
+  Look at what you built with `tools/photo/shoot.cjs`; send Jessie before and after pictures; make new poses and scenes in it. **A bug: never ask for it to be made again.** Open the moment file with `node tools/photo/moment.cjs FILE`, and keep moments in your own tests with `tools/photo/keep-moment.cjs`.
 - **Every pose made in the studio goes into its library** (Jessie, 30 Dec 2026: "each time they use this tool to save the poses that they do in the library"). The studio is the developers' photo mode
   (`HH.photo16`, [guide](docs/PHOTO-MODE.md)): pictures, videos and new scenes with the game's own people. It files the poses in `game/studio/library.json` by itself; name each one, commit the file, and look there before you make a new pose.
 - **Grow the languages while you write** (Jessie, 27 Dec 2026: "As you write the scripts for the mainland people, make sure to like develop their languages as you do that").
