@@ -74,6 +74,8 @@ HH.underBank16 = (() => {
   }
   /* the higher of the two, joined with a hollow and not with a crease */
   const lift = M.lift = (vx, vz, r) => { if (!bedN || vx < 1 || vz < 1 || vx >= SX || vz >= SZ) return r; const b = BED[vx + vz * SX]; if (!b) return r; const d = b - r; if (d > 6 || d < -.5) return r; return Math.max(b, r) + (d < .5 ? (.5 - Math.abs(d)) * (.5 - Math.abs(d)) * .5 : 0); };
+  /* does the bed carry this column? asked by the crags (055zzzzzl) and the ground's paint (038) */
+  M.raised = (x, z) => { if (ver !== worldVer) houses(); if (!bedN || x < 1 || z < 1 || x >= SX - 2 || z >= SZ - 2) return false; for (let k = 0; k < 4; k++) { const vx = x + (k & 1), vz = z + (k >> 1), b = BED[vx + vz * SX]; if (b && b > mean(vx, vz, b) - .1) return true; } return false; };
   { const was = naturalCornerY; naturalCornerY = function (vx, vz, fb) { const r = was(vx, vz, fb); if (ver !== worldVer) houses(); return lift(vx, vz, r); }; }
   function houses() {   /* the list is looked at again when the world has changed; the table is made again only when a house has come, gone or moved */
     if (ver === worldVer && near && near.length === SX * SZ) return; ver = worldVer; const A = typeof VALE63 !== 'undefined' && VALE63.structures || [], B = HH.fourDoors16 ? HH.fourDoors16.H : []; let q = SEED | 0; for (let k = 0; k < 2; k++) { const L = k ? B : A; for (let i = 0; i < L.length; i++) { const h = L[i]; if (h && h.style82 && !h.removed) q = Math.imul(q ^ (h.x + h.z * 512 + h.y * 262144 + (h.broken81 ? 7 : 0) + k), 16777619) | 0; } }
