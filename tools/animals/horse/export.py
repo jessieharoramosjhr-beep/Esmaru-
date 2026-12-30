@@ -165,6 +165,10 @@ for nm,ps in TK.items():
     ti[nm]=np.concatenate(li)
 tv=np.concatenate(tv);tc=tv.copy();tc['p']=np.round(tocob(tv['p']/SC,tv['j'].astype(int),tv['w'].astype(float))*SC);say('tack',len(tv),{k:len(v) for k,v in ti.items()});assert len(tv)<65536
 rc,kc=(tocob(q[None],np.array([[N['head']]*4]),np.array([[1.,0,0,0]]))[0] for q in (rein,knot))
+# places a hand goes to, on the left skin (the other side is the same with x turned): how high, how far forward, on which bone
+HAND={}
+for nm,y,z_,b in (('crest',1.62,.72,'neck3'),('neck',1.46,.66,'neck2'),('shoulder',1.22,.42,'chest'),('withers',1.40,.26,'chest'),('girth',.80,.24,'chest'),('flank',1.18,-.10,'back'),('cheek',*(HEAD_O+HEAD_A*.20+HEAD_B*-.09)[1:],'head'),('nose',*(HEAD_O+HEAD_A*.335+HEAD_B*-.01)[1:],'head')):
+    d=np.hypot(Vb[:,1]-y,Vb[:,2]-z_);near=np.where((d<max(.03,np.sort(d)[12]))&(Vb[:,0]>=0))[0];q=Vb[near[np.argmax(Vb[near,0])]];HAND[nm]=(b,q,tocob(q[None],np.array([[N[b]]*4]),np.array([[1.,0,0,0]]))[0])
 np.savez(os.path.join(TMP,'horse-all.npz'),p=PP,n=NN,i0=IX[0],i1=IX[1],i2=IX[2],uv=al['uv'],m=al['m'],I=I_,H=H_,K=SK_,tp=tv['p']/SC,tn=tv['n']/127.,**{'t_'+k:v for k,v in ti.items()},hp=LONG[0][0]['p']/SC,ha=LONG[0][0]['a'],hb=LONG[0][0]['b'],hd=LONG[0][0]['d']/127.,hn=LONG[0][0]['n']/127.,ht=LONG[0][1],hc=LONG[1][0]['p']/SC,hct=LONG[1][1],hcb=LONG[1][0]['b'],hca=LONG[1][0]['a'],hcd=LONG[1][0]['d']/127.,hcn=LONG[1][0]['n']/127.)
 # ---------------------------------------------------------------- write
 z=lambda a: a*np.array([1,1,-1.]);s8=lambda a,w=None: np.c_[np.round(np.clip(a,-1,1)*127),np.zeros(len(a)) if w is None else w].astype(np.int8);blob=[];off={}      # the game looks along -z
@@ -185,5 +189,5 @@ for k,v in ti.items(): put('t_'+k,v[:,::-1].astype('<u2'))
 open(os.path.join(OUT,'horse.bin'),'wb').write(b''.join(blob));import zlib
 rz=lambda r: np.round(z(np.atleast_2d(r)),4).tolist();v_=zlib.crc32(b''.join(blob)+open(os.path.join(OUT,'horse-paint.jpg'),'rb').read())%1000000
 seat=[float(p['p'][:,1][(np.abs(p['p'][:,0])<400)&(np.abs(p['p'][:,2]/SC-.05)<.03)&(p['m']==0)].max()/SC) for p in (tv,tc)]
-json.dump({'v':v_,'n':o,'scale':1/SC,'bones':BONES,'parent':PARENT,'rest':{'riding':rz(REST),'cob':rz(KR)},'off':off,'lash':LONG[0][3],'eyeat':rz(EYE)[0],'head':[rz(HEAD_O)[0],rz(HEAD_A)[0],rz(HEAD_B)[0]],'tacklow':round(float(tv['p'][np.unique(ti['saddle'])][:,1].min()/SC),4),'rein':{'riding':rz(rein)[0],'cob':rz(rc)[0]},'knot':{'riding':rz(knot)[0],'cob':rz(kc)[0]},'seat':dict(zip(KIND,np.round(seat,3).tolist())),'eye':{'ax':rz(axE)[0],'fw':rz(fwE)[0],'up':rz(upE)[0]}},open(os.path.join(OUT,'horse.json'),'w'),separators=(',',':'))
+json.dump({'v':v_,'n':o,'scale':1/SC,'bones':BONES,'parent':PARENT,'rest':{'riding':rz(REST),'cob':rz(KR)},'off':off,'lash':LONG[0][3],'eyeat':rz(EYE)[0],'head':[rz(HEAD_O)[0],rz(HEAD_A)[0],rz(HEAD_B)[0]],'tacklow':round(float(tv['p'][np.unique(ti['saddle'])][:,1].min()/SC),4),'rein':{'riding':rz(rein)[0],'cob':rz(rc)[0]},'knot':{'riding':rz(knot)[0],'cob':rz(kc)[0]},'hand':{k:[N[b],*rz(q)[0],*rz(c)[0]] for k,(b,q,c) in HAND.items()},'seat':dict(zip(KIND,np.round(seat,3).tolist())),'eye':{'ax':rz(axE)[0],'fw':rz(fwE)[0],'up':rz(upE)[0]}},open(os.path.join(OUT,'horse.json'),'w'),separators=(',',':'))
 say('written',os.path.getsize(os.path.join(OUT,'horse.bin')),'seat',seat)
