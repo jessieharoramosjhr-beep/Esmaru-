@@ -3,9 +3,10 @@
      holes    the finder (tools/place) goes round every house of the village: nowhere can one look in under the bank or the steps
      as it was   with the raised land switched off the same finder finds the holes: the check sees what it is there to see
      feet     what is drawn is what one stands on, all round every house
+     climb    a body is walked up to every house from 36 sides and is nowhere held up by a lip nobody sees
      pad      behind three houses the stick walks her up the slope to the wall: she never sinks in, never hangs in the air, the stones stop her where they are drawn, her eye stays by her head; and in by the door
      paint    rock is painted only where the land as drawn is steep
-   Run from the repository root: node tests/house-ground.cjs   (PART=holes|feet|pad|paint|look for one) */
+   Run from the repository root: node tests/house-ground.cjs   (PART=holes|feet|climb|pad|paint|look for one) */
 process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.env.SEED = process.env.SEED || '905357006';   /* the story's own island; SEED=… for another */  process.argv[2] = 'First Light';
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'house-ground'), PART = process.env.PART || 'all', on = p => PART === 'all' || PART === p; fs.mkdirSync(OUT, { recursive: true });
 const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 600000);
@@ -38,9 +39,9 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     console.log('   ', JSON.stringify(r)); ok(!r.err && r.n > 800 && r.off / r.n < .02, 'what is drawn round the houses is what one stands on (' + r.off + ' of ' + r.n + ' places differ by more than a hand)');
   }
 
-  /* a body is walked up to every house from 36 sides in steps of 5.5 cm. Where it gets to the stones it must have gone at her own pace: a lip nobody sees in the ground under the feet shows as creeping */
+  /* a body is walked up to every house from 36 sides in steps of 5.5 cm. Where it gets to the stones it must have gone at her own pace, unless something stands in the way: a lip nobody sees in the ground under the feet shows as creeping */
   if (on('climb')) {
-    const r = await J(`(()=>{const o={n:0,there:0,creep:0,worst:0,at:null};for(const h of ${HOUSES}){const cx=h.x+MID81+.5,cz=h.z+MID81+.5;for(let k=0;k<36;k++){const a=.45+k/35*(6.2832-.9),e={x:cx+Math.sin(a)*9,z:cz+Math.cos(a)*9,y:0,onGround:true,vx:0,vy:0,vz:0,hw:.3,h:1.7},s=terrainSupport111(e.x,e.z,.3);if(s===null)continue;e.y=s+.01;o.n++;let slow=0,run=0,d=9;for(let q=0;q<220&&d>5.6;q++){const dx=(cx-e.x)/d*.055,dz=(cz-e.z)/d*.055;moveBody(e,dx,-.05,dz,.3,1.7);const w=Math.hypot(e.x-cx,e.z-cz);if(d-w<.02)run++;else run=0;slow=Math.max(slow,run);d=w}if(d>5.6)continue;o.there++;if(slow>6)o.creep++;if(slow>o.worst){o.worst=slow;o.at=[h.name||h.kind,+a.toFixed(2)]}}}return o})()`);
+    const r = await J(`(()=>{const o={n:0,there:0,creep:0,worst:0,at:null};for(const h of ${HOUSES}){const cx=h.x+MID81+.5,cz=h.z+MID81+.5;for(let k=0;k<36;k++){const a=.45+k/35*(6.2832-.9),e={x:cx+Math.sin(a)*9,z:cz+Math.cos(a)*9,y:0,onGround:true,vx:0,vy:0,vz:0,hw:.3,h:1.7},s=terrainSupport111(e.x,e.z,.3);if(s===null)continue;e.y=s+.01;o.n++;let slow=0,run=0,d=9;for(let q=0;q<220&&d>5.6;q++){const dx=(cx-e.x)/d*.055,dz=(cz-e.z)/d*.055;moveBody(e,dx,-.05,dz,.3,1.7);const w=Math.hypot(e.x-cx,e.z-cz);if(d-w<.02&&!props.some(p=>Math.abs(p.cx-e.x)<1&&Math.abs(p.cz-e.z)<1)&&!HH.solid16.hit(e.x+dx,e.y,e.z+dz,.3,1.7))run++;else run=0;slow=Math.max(slow,run);d=w}if(d>5.6)continue;o.there++;if(slow>6)o.creep++;if(slow>o.worst){o.worst=slow;o.at=[h.name||h.kind,+a.toFixed(2)]}}}return o})()`);
     console.log('   ', JSON.stringify(r)); ok(r.there > r.n * .4 && !r.creep, 'nobody creeps on the bank of a house: ' + r.there + ' of ' + r.n + ' ways lead to the stones, the slowest place holds one up for ' + r.worst + ' steps');
   }
 

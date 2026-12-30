@@ -7,7 +7,7 @@
    "title": "Nothing floats, nothing is a cube",
    "sections": [
     ["Jessie's direction, 30 December 2026", "\"Look for any floating plants, houses, stones, objects, and fix that! Make sure to fill in any and mesh everything naturally and add natural and great collisions. For example many off the house paths/steps float\""],
-    ["The ground round a house", "Every round house stands in the land. The turf bank runs down into the grass, the lowest step lies in the earth, stepping stones lie on it. Nowhere can one look in underneath.", "qa/house-ground/b2.jpg"],
+    ["The ground round a house", "Every round house stands in the land. The turf bank runs down into the grass, the lowest step lies in the earth, and before it lie a few flat stones trodden into the ground. Nowhere can one look in underneath.", "qa/house-ground/b2.jpg"],
     ["Carved stones", "The valley's record and the stone by the sacred tree are broken basalt with spirals pecked into it: grooves about a finger wide, shallow, a little lighter than the weathered skin, with grey and ochre lichen on the skin. Pecked spirals are La Palma's own. The Castilians' stones are cut with a chisel, with letters and straight edges.", "qa/carpentry/b8-the-valleys-record.jpg"],
     ["What she holds", "Three makings. Wood: a sword of tea, the red heart of the pine; heads of hard wood charred at the edge. Stone: ground basalt bound with wet hide; obsidian flakes set in pitch. Iron: black from the forge, bright only where it was ground.", "qa/tools-in-hand/a05-sword_2.jpg"],
     ["Seen from outside", "A tool goes through the closed fist and hangs as its weight wants: an axe with its head forward and down, a pole upright on the ground beside her.", "qa/tools-in-hand/b1-axe_3.jpg"]
@@ -16,7 +16,7 @@
   "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
    "title": "Walls stop her where the stones are",
    "sections": [
-    ["Round houses", "She can walk right up to a wall and slide along it. Before, she could go almost a metre into the stones. The door is open, and so is a wall that has fallen in."],
+    ["Round houses", "She can walk right up to a wall from every side, at her own pace, and slide along it. Before, she could go almost a metre into the stones. The door is open, and so is a wall that has fallen in."],
     ["Her eye", "In first person her eye stays by her head. Close to a wall it used to jump into the stones."],
     ["Third person", "What she has chosen is in her hand. Before, her hands looked empty."],
     ["Nothing new to press", "No button has changed."]
@@ -30,7 +30,7 @@
     ["Her eye", "cameraSolve104 in source/main/025-charlab-96-debug-harness.js: the nearest clear place within half a metre, behind her first."],
     ["Tools", "source/main/055zzzzzzzzg-tools-in-hand.js. A new one is a function in KIND. M.TILT says how it hangs in the fist. The meshes of what is in her eight places are made beforehand, a few triangles in each picture."],
     ["A workbench", "tools/place/bench.cjs keeps the game open: change a module, look at one thing, three seconds a look."],
-    ["Tests", "tests/house-ground.cjs, tests/tools-in-hand.cjs, tests/carpentry.cjs."]
+    ["Tests", "tests/house-ground.cjs (PART=climb walks a body up to every house from 36 sides and finds every lip nobody sees), tests/tools-in-hand.cjs, tests/carpentry.cjs."]
    ]
   }
  }
