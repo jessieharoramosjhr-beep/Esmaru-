@@ -154,7 +154,12 @@ const PALE_VOICE = (() => {
   }
   HH.on('tick:filter', function (r, dt) { try { hurtTick(Math.min(.1, dt || 0)); bodyTick(); } catch (_) {} return r; }, { id: 'alvaroHurtVoice', owner: 'lead', order: 99100 });
   PALE_ENCOUNTERS.on((beat, s, i) => { const key = FOR[beat]; if (key) say(key, beat); });
-  // Decode early, once sound is allowed, so the first line is not lost to loading.
-  { const init = audioInit; audioInit = function () { const r = init.apply(this, arguments); try { if (AC && isFounder()) load(); } catch (_) {} return r; }; }
+  // Decode early, once sound is allowed and he is the one being played, so the first line is not lost to loading.
+  // Not while the title or Lisuna's walk is up: his fifty-two lines are 25 MB decoded, and there they lay in a phone's
+  // memory for nobody (measured 29 Dec 2026). The look below starts them on his first second of play.
+  const his = () => !!AC && running && !inMenu && !film() && !document.querySelector('#secondKnock[open]') && isFounder();
+  { const init = audioInit; audioInit = function () { const r = init.apply(this, arguments); try { if (his()) load(); } catch (_) {} return r; }; }
+  let look = 0;
+  HH.on('tick:filter', function (r, dt) { try { if ((look += dt || 0) > 1) { look = 0; if ((!api.loading || ctx !== AC) && his()) load(); } } catch (_) {} return r; }, { id: 'alvaroVoiceReady', owner: 'lead', order: 99101 });
   return api;
 })();

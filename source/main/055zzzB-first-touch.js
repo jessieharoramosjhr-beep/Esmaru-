@@ -17,6 +17,11 @@
    4. Opened in landscape, an iOS Home Screen app can keep a stale portrait size for a moment and lay the page out on the
       left [S: WebKit bugs 170595, 218983 report stale sizes in resize/orientation handlers]. The size is re-measured for
       the first 20 s and after every resize or rotation, and the game's resize() runs whenever it changed.
+   5. The edge of the screen (30 Dec 2026; Jessie, iPhone 13: "every time I try to run … it keeps kicking me out"). In Safari a finger
+      that starts at the left or right edge and moves inward turns the page back or forward and leaves the game, and touch-action:none
+      does not stop it [S: WebKit bug 239416]. The left thumb that walks her often starts there. A touchstart held back at the edge does
+      stop it, from iOS 13.4 [S: pqina.nl, "Blocking navigation gestures on iOS 13.4"]. Whether this is what threw Jessie out is not known
+      [G]; no iPhone was at hand to try it. Buttons and lists at the edge are left alone, for a held-back touch gives no click.
    Cost: timers at 4 Hz or less, no per-frame work beyond a frame counter. No save fields. */
 const WAKE16 = { frames: 0, woke: 0, chip: null, w: 0, h: 0, fixes: 0, t0: performance.now(), lastRun: -1 };
 function wakeAudio16() {
@@ -28,6 +33,15 @@ function wakeAudio16() {
 function wakeState16() { try { return AC ? AC.state : 'none'; } catch (_) { return 'none'; } }
 function wakeTouch16() { try { return matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window; } catch (_) { return false; } }
 for (const ev of ['touchend', 'click']) document.addEventListener(ev, e => { if (e.isTrusted && wakeState16() !== 'running') wakeAudio16(); }, { capture: true, passive: true });
+WAKE16.edge = 32; WAKE16.held = 0;
+if ('ontouchstart' in window) document.addEventListener('touchstart', e => {
+  try {
+    const t = e.changedTouches[0]; if (!t || !e.cancelable || (t.clientX > WAKE16.edge && t.clientX < innerWidth - WAKE16.edge)) return;
+    if (!running && !document.querySelector('#secondKnock[open]')) return;                       /* the title and its menus scroll and click as ever */
+    if (e.target.closest && e.target.closest('button,a,input,select,textarea,label,summary,[role=button],[onclick],.panel')) return;
+    e.preventDefault(); WAKE16.held++;
+  } catch (_) {}
+}, { capture: true, passive: false });
 HH.on('render:after', function () { WAKE16.frames++; }, { id: 'render@wake16:frames', owner: 'claudeA', order: 99100, stage: null, direct: null });
 /* the loading screen holds while there is nothing to see behind it */
 window.__bootHold16 = function () {

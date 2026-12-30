@@ -92,6 +92,9 @@ Every plant asked its age when the hour turned; five of the Pale bled in the sam
 - *Asked too often.* The whole of her story was copied to read one field (`HH.shore18.state()`; use `view()`). The list of what can be done here was made three times a picture. The harbour was looked for along the whole shore twice a second.
 
 **Prevent it:** switch on a counter for your new thing, stand still for a minute, and read it. It should be nought.
+- **Sound nobody will hear is memory too.** A minute of decoded sound is 10 MB (44,100 numbers a second, four bytes each), whatever the file weighs. Álvaro's 52 lines were decoded at the first sound of any kind, so 25 of the 60 MB of
+  sound on the title and in Lisuna's story were his, where nobody plays him. A voice is loaded when the person can speak (`his()` in `055zjv`), not when sound begins. How to count: wrap `decodeAudioData`, keep a `WeakRef` to each
+  buffer with its address, and add up what is still alive, by folder.
 
 ## 5. Small things in every picture
 - **Never ask the graphics chip** (`getParameter`, `isBuffer`, `getError`, `readPixels` and the like): the page waits until the chip has finished everything. 176 questions a picture made the first supper stop at every turn of the camera.

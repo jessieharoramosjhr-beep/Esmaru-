@@ -14,6 +14,10 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     console.log('who', await G(`JSON.stringify({cast: FAM.dna && FAM.dna.castId, me: FAM.me, running, inMenu, paused})`));
     check(await G(`FAM.dna && FAM.dna.castId === 'pc.founder'`), 'First Light player is the founder, Álvaro');
 
+    /* the test counts seconds: nothing is drawn but its own photographs, or one picture of a computer without a graphics chip is longer than a line of his */
+    const draw = on => page.evaluate(on => { const x = document.getElementById('gl').getContext('webgl').getExtension('ANGLE_instanced_arrays');
+      for (const [P, ks] of [[WebGLRenderingContext.prototype, ['drawArrays', 'drawElements']], [x && Object.getPrototypeOf(x), ['drawArraysInstancedANGLE', 'drawElementsInstancedANGLE']]]) if (P) for (const k of ks) { P['_' + k] = P['_' + k] || P[k]; P[k] = on ? P['_' + k] : function () {}; } }, on);
+    await draw(false);
     /* 1. the recordings decode in the game's own audio context */
     const dec = await page.evaluate(async () => { const ev = window.__fix111.ev; ev('audioInit()'); await ev('PALE_VOICE.load()');
       return ev(`JSON.stringify({ err: PALE_VOICE.err || null, d: Object.fromEntries(Object.entries(PALE_VOICE.buffers).map(([k, b]) => [k, +b.duration.toFixed(2)])) })`); });
@@ -98,7 +102,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     const shots = process.env.SHOTS || require('path').join(__dirname, '..', 'qa', 'voice-hud');
     const ringShot = async name => { const box = await page.evaluate(() => { const a = document.getElementById('hud119').getBoundingClientRect(), m = document.getElementById('mm111'); const b = m && !m.classList.contains('hidden') ? m.getBoundingClientRect() : a;
         const x = Math.max(0, Math.min(a.left, b.left) - 16), y = Math.max(0, Math.min(a.top, b.top) - 70); return { x, y, width: Math.min(innerWidth - x, Math.max(a.right, b.right) - x + 260), height: Math.min(innerHeight - y, Math.max(a.bottom, b.bottom) - y + 16) }; });
-      await page.screenshot({ path: require('path').join(shots, name + '.png'), clip: box }).catch(e => console.log('shot', e.message)); };
+      await draw(true); await page.waitForTimeout(400);
+      await page.screenshot({ path: require('path').join(shots, name + '.png'), clip: box }).catch(e => console.log('shot', e.message)); await draw(false); };
     const hud = () => G(`JSON.stringify({ stats: getComputedStyle(document.getElementById('stats')).display, rings: !document.getElementById('hud119').classList.contains('off'),
       h: document.querySelector('#hud119 .c.h').className, s: document.querySelector('#hud119 .c.s').className, hcore: +document.querySelector('#hud119 .c.h .core').getAttribute('y'), scoreY: +document.querySelector('#hud119 .c.s .core').getAttribute('y'),
       htext: document.querySelector('#hud119 .c.h').getAttribute('aria-valuetext'), sub: (document.getElementById('subs') || {}).innerText || '' })`).then(JSON.parse);
