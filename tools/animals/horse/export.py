@@ -149,22 +149,22 @@ for k in (0,1):
         for q in ('p','r'): v[q]=np.round(tocob(v[q]/SC,v['j'].astype(int),v['w'].astype(float))*SC)
     LONG.append((v,t0,t1,len(la[1])));say('long hair',len(v),'triangles',len(t0),len(t1));assert len(v)<65536
 # ---------------------------------------------------------------- tack: weights from the skin under it, stirrups from their own two bones after the body's
-TK,rein=tack.make(A);tr=cKDTree(Vb);tv=[];ti={};o2=0;TD=np.dtype([('p','<i2',3),('m','u1'),('o','u1'),('n','i1',3),('q','i1'),('j','u1',4),('w','u1',4),('u','u1',2),('s','<u2')])      # 24 bytes: place, made of, how open, out, -, bones, weights, place on the piece, its length (mm)
+TK,rein=tack.make(A);knot=TK.pop('_knot');tr=cKDTree(Vb);tv=[];ti={};o2=0;TD=np.dtype([('p','<i2',3),('m','u1'),('o','u1'),('n','i1',3),('q','i1'),('j','u1',4),('w','u1',4),('u','u1',2),('s','<u2')])      # 24 bytes: place, made of, how open, out, -, bones, weights, place on the piece, its length (mm)
 for nm,ps in TK.items():
     li=[]
     for v,t,mat,u in ps:
         v=np.asarray(v,float);d,i=tr.query(v,k=6);w=1/(d+.01);w/=w.sum(1,keepdims=True);WW=(Wb[i]*w[:,:,None]).sum(1)
-        if nm in ('saddle','stirrup'): WW[:]=0;WW[:,N['back']]=.80;WW[:,N['chest']]=.20                          # the tree is stiff
+        if nm in ('saddle','stirrup','tree'): WW[:]=0;WW[:,N['back']]=.80;WW[:,N['chest']]=.20                          # the tree is stiff
         elif nm in ('bags','blanket'): rs=[N[n] for n in ('pelvis','loin','back','chest')];q=np.zeros_like(WW);q[:,rs]=WW[:,rs]+1e-3;WW=q/q.sum(1,keepdims=True)
         elif nm=='stand': WW[:]=0;WW[:,N['back']]=1
-        elif nm=='bridle': q=np.zeros_like(WW);jw=WW[:,N['jaw']]*(((v-HEAD_O)@HEAD_B)<-.10);q[:,N['head']]=1-jw;q[:,N['jaw']]=jw;WW=q
+        elif nm in ('bridle','halter'): q=np.zeros_like(WW);jw=WW[:,N['jaw']]*(((v-HEAD_O)@HEAD_B)<-.10);q[:,N['head']]=1-jw;q[:,N['jaw']]=jw;WW=q
         g=np.cross(v[t[:,1]]-v[t[:,0]],v[t[:,2]]-v[t[:,0]]);n=np.zeros_like(v);[np.add.at(n,t[:,c],g) for c in range(3)];n=norm(n);out=np.array([(clay.field(*A,*(p+q*.004))-clay.field(*A,*(p-q*.004))) for p,q in zip(v[::7],n[::7])]).mean()
         if out<0: n=-n;t=t[:,::-1]
         j,w=four(WW);a=np.zeros(len(v),TD);a['p']=np.round(v*SC);a['m']=mat;a['n']=np.round(n*127);a['j']=j;a['w']=w;a['u']=np.round(u*255);r=int(round(u[:,0].max()*0+1));L_=np.linalg.norm(np.diff(v.reshape(-1,3)[:: max(1,int((u[:,0]==0).sum()))],axis=0),axis=1).sum();a['s']=min(65535,round(L_*1000));a['o']=np.round(np.clip(.35+.65*clay.many(*A,v+n*.02)/.02,.2,1)*255)
         tv.append(a);li.append(t+o2);o2+=len(v)
     ti[nm]=np.concatenate(li)
 tv=np.concatenate(tv);tc=tv.copy();tc['p']=np.round(tocob(tv['p']/SC,tv['j'].astype(int),tv['w'].astype(float))*SC);say('tack',len(tv),{k:len(v) for k,v in ti.items()});assert len(tv)<65536
-rc=tocob(rein[None],np.array([[N['head']]*4]),np.array([[1.,0,0,0]]))[0]
+rc,kc=(tocob(q[None],np.array([[N['head']]*4]),np.array([[1.,0,0,0]]))[0] for q in (rein,knot))
 np.savez(os.path.join(TMP,'horse-all.npz'),p=PP,n=NN,i0=IX[0],i1=IX[1],i2=IX[2],uv=al['uv'],m=al['m'],I=I_,H=H_,K=SK_,tp=tv['p']/SC,tn=tv['n']/127.,**{'t_'+k:v for k,v in ti.items()},hp=LONG[0][0]['p']/SC,ha=LONG[0][0]['a'],hb=LONG[0][0]['b'],hd=LONG[0][0]['d']/127.,hn=LONG[0][0]['n']/127.,ht=LONG[0][1],hc=LONG[1][0]['p']/SC,hct=LONG[1][1],hcb=LONG[1][0]['b'],hca=LONG[1][0]['a'],hcd=LONG[1][0]['d']/127.,hcn=LONG[1][0]['n']/127.)
 # ---------------------------------------------------------------- write
 z=lambda a: a*np.array([1,1,-1.]);s8=lambda a,w=None: np.c_[np.round(np.clip(a,-1,1)*127),np.zeros(len(a)) if w is None else w].astype(np.int8);blob=[];off={}      # the game looks along -z
@@ -185,5 +185,5 @@ for k,v in ti.items(): put('t_'+k,v[:,::-1].astype('<u2'))
 open(os.path.join(OUT,'horse.bin'),'wb').write(b''.join(blob));import zlib
 rz=lambda r: np.round(z(np.atleast_2d(r)),4).tolist();v_=zlib.crc32(b''.join(blob)+open(os.path.join(OUT,'horse-paint.jpg'),'rb').read())%1000000
 seat=[float(p['p'][:,1][(np.abs(p['p'][:,0])<400)&(np.abs(p['p'][:,2]/SC-.05)<.03)&(p['m']==0)].max()/SC) for p in (tv,tc)]
-json.dump({'v':v_,'n':o,'scale':1/SC,'bones':BONES,'parent':PARENT,'rest':{'riding':rz(REST),'cob':rz(KR)},'off':off,'lash':LONG[0][3],'eyeat':rz(EYE)[0],'head':[rz(HEAD_O)[0],rz(HEAD_A)[0],rz(HEAD_B)[0]],'tacklow':round(float(tv['p'][np.unique(ti['saddle'])][:,1].min()/SC),4),'rein':{'riding':rz(rein)[0],'cob':rz(rc)[0]},'seat':dict(zip(KIND,np.round(seat,3).tolist())),'eye':{'ax':rz(axE)[0],'fw':rz(fwE)[0],'up':rz(upE)[0]}},open(os.path.join(OUT,'horse.json'),'w'),separators=(',',':'))
+json.dump({'v':v_,'n':o,'scale':1/SC,'bones':BONES,'parent':PARENT,'rest':{'riding':rz(REST),'cob':rz(KR)},'off':off,'lash':LONG[0][3],'eyeat':rz(EYE)[0],'head':[rz(HEAD_O)[0],rz(HEAD_A)[0],rz(HEAD_B)[0]],'tacklow':round(float(tv['p'][np.unique(ti['saddle'])][:,1].min()/SC),4),'rein':{'riding':rz(rein)[0],'cob':rz(rc)[0]},'knot':{'riding':rz(knot)[0],'cob':rz(kc)[0]},'seat':dict(zip(KIND,np.round(seat,3).tolist())),'eye':{'ax':rz(axE)[0],'fw':rz(fwE)[0],'up':rz(upE)[0]}},open(os.path.join(OUT,'horse.json'),'w'),separators=(',',':'))
 say('written',os.path.getsize(os.path.join(OUT,'horse.bin')),'seat',seat)

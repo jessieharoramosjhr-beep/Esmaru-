@@ -96,4 +96,20 @@ def make(A):
         for sg in (1,-1): b.append(pipe(np.array([[sg*(.02+.30*t),1.36-.86*t,z+k*.07*t] for t in np.linspace(0,1,6)]),.026,3,7))
         b.append(pipe(np.array([[x,.86,z+k*.04] for x in np.linspace(-.20,.20,5)]),.018,3,6))
     o['stand']=b
+    # ---- the bare tree (fuste) the saddle is built on: two bars along the back, one each side of the spine, and the two bows that hold them apart [S: HORSES.md, making a saddle; the shapes G]
+    bar=lambda u,v,a,f: .008+.016*S(0,.16,np.minimum(u,1-u))**.5*S(0,.22,np.minimum(v,1-v))**.5;bars=over(A,.268,-.172,.30,.80,18,9,bar,shape=lambda F,a,U,V: (F,a+.05*(U-.5)**2*4*np.sign(a)));T_=both([grid(bars,3)])
+    for f0,h,w,g in ((.222,.140,.66,.055),(-.128,.122,.80,.050)):
+        a=np.linspace(-.86,.86,37);t=np.abs(a);D=np.stack([np.sin(a),np.cos(a),0*a],1);lo=.010+g*S(.42,.10,t);hi=np.maximum(lo+.004,.024+h*np.clip(np.cos(np.clip(t/w,0,1)*pi/2),0,1)**.62*S(.90,.70,t));q=[]
+        for e,k in ((-.013,1),(.013,1)):
+            O=np.stack([0*a,0*a+1.10,0*a+f0+e],1);q.append((onskin(A,O,D,lo),onskin(A,O,D,hi)))
+        (a0,b0),(a1,b1)=q;m0,m1=(a0+b0)/2,(a1+b1)/2
+        T_+=[grid(np.stack([a0,m0,b0],1),3),grid(np.stack([b0,(b0+b1)/2+D*.003,b1],1),3),grid(np.stack([b1,m1,a1],1),3),grid(np.stack([a1,a0],1),3)]
+    o['tree']=T_
+    # ---- a halter of soft rope: round the nose, up both cheeks, behind the ears, under the throat; the rope to lead by is tied under the chin [S: Rufus, HORSES.md 6]
+    a=np.linspace(0,2*pi,41)[:-1];nose=onskin(A,hp(0*a+.335,0*a-.030,0.),ha(a),.0062,.25);H_=[pipe(nose,.0068,4,6,True)]
+    a=np.linspace(-2.35,2.35,37);s=-.018+.060*S(.6,1.6,np.abs(a));H_.append(pipe(onskin(A,hp(s,0*a-.035,0.),ha(a),.0062,.30),.0068,4,6))
+    q=np.linspace(0,1,24);s_=.046+q*(.335-.046);b_=np.interp(q,[0,.3,.65,1],[-.030,-.058,-.070,-.062]);side=onskin(A,hp(s_,b_,0.),np.tile(X([[1.,0,0]]),(24,1)),.0062,.2);H_+=both([pipe(side,.0068,4,6)])
+    a=np.linspace(1.5,2*pi-1.5,29);t=np.minimum(a,2*pi-a);s=.048+.075*S(1.5,3.0,t);H_.append(pipe(onskin(A,hp(s,0*a-.050,0.),ha(a),.0062+.010*S(1.8,2.6,t),.34),.0060,4,6))
+    chin=nose[20];dn=-HEAD_B;H_+=[ring(chin+dn*.010,HEAD_A,X([1.,0,0]),.012,.0085,4),pipe(np.stack([chin+dn*k for k in (.004,.014,.024,.036)]),[.010,.0135,.0125,.008],4,7)]
+    o['halter']=H_;o['_knot']=chin+dn*.036
     return o,rein
