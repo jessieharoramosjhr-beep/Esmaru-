@@ -18,7 +18,7 @@
    ground keep their place: roof turf (055zzzzz7), the flowers on the roofs (013) and the ring round the spring (055zzzzz8).
 
    Cost: 8 KB for each piece of ground, worked out once when it is built; a few reads from a table for each plant drawn. Nothing is allocated in a frame. */
-const ROOT16 = { on: true, err: null, chunks: 0, ms: 0, hid: 0, hold: 0 };
+const ROOT16 = { on: true, err: null, chunks: 0, ms: 0, hid: 0, hold: 0, under: null };
 HH.rooted16 = (() => {
   const M = ROOT16, Q = 4, N = CH * Q + 1, NONE = -32768, K = Object.create(null), A = { y: 0, gx: 0, gz: 0, k: 0, lo: 0 }, F = { x: 0, y: 0, z: 0 };
   /* ---------- the ground as it is drawn ---------- */
@@ -64,6 +64,7 @@ HH.rooted16 = (() => {
     F.x = x; F.y = y; F.z = z; let k = K[n]; if (k === undefined) k = kind(n); if (!k || !M.on || (M.hold && n !== 'lav835')) return true;
     if (--floorT < 0) { floorT = 60000; floors(); } if (x > 0 && z > 0 && x < SX && z < SZ && FLOOR[Math.floor(x) + Math.floor(z) * SX]) { M.hid++; return false; }
     if (M.swept && k[3] < 2 && Math.hypot(x - M.swept.x, z - M.swept.z) < M.swept.r) { M.hid++; return false; }   /* a patch somebody keeps clear to work on (055zzzzzzz4) */
+    if (M.under !== null && k[3] < 2 && M.under(x, z)) { M.hid++; return false; }   /* a pot, a basket or a log stands there (055zzzzzzzzd) */
     if (k[3] === 2) { const i = stand(x, z) * 2; if (SH[i] || SH[i + 1]) { x = F.x += SH[i] * .01; z = F.z += SH[i + 1] * .01; } }
     const q = find(x, z); if (q < 0) return false; if (!q) return k[3] !== 0;
     const s = Math.sqrt(A.gx * A.gx + A.gz * A.gz);
