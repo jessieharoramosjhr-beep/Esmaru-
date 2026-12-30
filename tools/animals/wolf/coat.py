@@ -1,4 +1,4 @@
-"""The wolf's coat: which way the hair lies, how long it is, and the loose fur (as ../goat/coat.py): a ruff on neck and shoulders, long hair along back and belly, short on face and legs, the brush of the tail, whiskers."""
+"""The wolf's coat: which way the hair lies, how long it is, and the loose fur (as ../goat/coat.py): a ruff on neck and shoulders, long hair along back and belly, short on face and legs, the brush of the tail. No whiskers: a strand a third of a millimetre thick drawn as a card became a black tuft from two metres off."""
 import os,importlib.util,numpy as np
 from skeleton import *
 import fur
@@ -27,8 +27,7 @@ def cards(kind,V,Nn,al,F,i4,w8,paint,seed=3):
      ('ruff',body*(f>.10)*(y>.46)*np.maximum(nk,S(.10,.20,f)*S(.50,.58,y)),700 if cub else 3000,.0420,.0036,.22),('back',body*(nn[:,1]>.35)*(y>.60)*(f<.16),260 if cub else 1000,.0300,.0032,.20),
      ('cheek',(hd>.3)*(ear<.05)*(s<.055)*(s>-.03)*(x>.045)*(b<.012),160 if cub else 620,.0270,.0028,.22),('belly',body*(nn[:,1]<-.35)*(y<.54)*(y>.34)*(f>-.26)*(f<.33),240 if cub else 900,.0260,.0030,.22),
      ('tail',(tl>=.4)*1.,420 if cub else 1700,.0420,.0036,.24),('butt',body*(f<-.31)*(y>.40)*(y<.60)*(nn[:,2]<-.2),120 if cub else 520,.0270,.0030,.22),
-     ('root',(hd>.5)*(ear<.05)*(s>-.012)*(s<.030)*(b>.020)*(x>.018),70 if cub else 260,.0200,.0024,.40),
-     ('whisk',(hd>.5)*(s>.145)*(s<.180)*(b>-.036)*(b<-.018)*(x>.012),14,.055,.0001,.498)]
+     ('root',(hd>.5)*(ear<.05)*(s>-.012)*(s<.030)*(b>.020)*(x>.018),70 if cub else 260,.0200,.0024,.40)]
     for nm,d,n,L,wd,st in REG:
         p=a*d;n=int(n)
         if n==0 or p.sum()<=0: continue

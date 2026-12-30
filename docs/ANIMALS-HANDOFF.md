@@ -15,7 +15,7 @@ Written 30 Dec 2026, last changed 17:50 UTC, so that any agent can go on from he
 | Goat, black bull | Live (1.14.66, 1.14.71). |
 | **Rabbit, dune hare, kit** | **Live, 1.14.72.** Module `source/main/055zzzzzzzzz-rabbit.js` (`RABBIT16`), tools `tools/animals/rabbit` (README there), research `docs/animals/RABBITS.md`, tests `rabbit-look` (passed) and `rabbit-world` (19 lines passed, 2 failed through the test itself, corrected). |
 | **Deer** | **Live, 1.14.72.** Module `source/main/055zzzzzzzzzz-deer.js` (`DEER16`), tools `tools/animals/deer` (README there), research [DEER.md](animals/DEER.md), tests `deer-look` (passed) and `deer-world` (parts 1 to 3 passed on a page kept open; 4 dead and skinned, 5 how the island sets them down: in the round). Old drawing taken out of 001, 011, 012 and 054f. |
-| **Wolf** | **Begun, not in the game.** Research [WOLVES.md](animals/WOLVES.md); `tools/animals/wolf`: bones and body (`skeleton.py`, `shape.py`, `parts.py`) looked at in clay and good; paint and coat (`fur.py`, `coat.py`) written, not looked at yet. |
+| **Wolf** | Module `source/main/055zzzzzzzzzzz-wolf.js` (`WOLF16`), tools `tools/animals/wolf` (README there), research [WOLVES.md](animals/WOLVES.md), tests `tests/wolf-look.cjs` and `tests/wolf-world.cjs`. Old drawing taken out of 011, 012 and 054f. State: see the last line of row 95. |
 | Others still built from simple pieces | moss lynx, hill pig, ship cat, ship rat, barrow rat, ground dove, blue reedhen, ash crane, night shearwater, bobo auk, bone owl, bonebreaker vulture, storm eagle, seal, stoneback tortoise, ember lizard, horned viper, lamp centipede. **Jessie asked "what else do you see": this list is the answer and has not been given yet.** |
 
 ## Next step 1: finish the test round on 1.14.72
@@ -28,17 +28,13 @@ Written 30 Dec 2026, last changed 17:50 UTC, so that any agent can go on from he
 ## Found on 30 Dec: the bodies drawn from further away were torn
 Every animal made with `tools/animals/*/export.py` (horses, goats and bull too, live on main) had pale streaks over back and flanks from seven metres on: four in ten triangles of the lighter bodies reached from one piece of the painted picture to another. `tools/animals/coarser.py` makes these lists anew, inside the pieces and along the seams, with the same number of triangles; `export.py` now calls it at the end. Its `SAY=1` counts the torn ones: it must say next to none.
 
-## Next step 2: the wolf, then the others
-**First make the shaders of a dead animal shared.** `DEAD` and `FLESH` in `055zzzzzzzx-goat.js` have each animal's measures (`where`, `cut`, `meat`) written into their text, so every new animal brings four more large shaders into the book (139 now). Give those measures as uniforms instead: neck and head lines, leg heights, back line, meat colours. The living ones share theirs already.
+## Next step 2: the other animals
+The way each one is made, in order: read the brief and the sheet, research the right kind (page in `docs/animals`), copy the nearest folder in `tools/animals` (paws: `rabbit` or `wolf`; hooves: `deer`), look at the clay (`look_clay.py`) and the paint (`look_paint.py`), then `export.py`. Copy the nearest module and give `HERD16` its measures, take the old drawing out of 001, 011, 012, 054f, copy `*-look` and `*-world` tests. Then the press rule, shader book, performance page, briefs, release.
+- **A hunter's mouth:** `GAPE` in `skeleton.py` and `teeth()` in `parts.py`, from the wolf. Next in line for it: lynx, seal, rats, pig.
+- **The shaders of a dead animal** (`DEAD` and `FLESH` in `055zzzzzzzx-goat.js`) have each animal's measures (`where`, `cut`, `meat`) written into their text, so every new animal brings four more large ones into the book. Give those measures as uniforms before many more are added.
+- Birds, tortoise, lizard, viper and centipede do not fit the four-legged plan; they need their own.
 
-**Decided (say so to Jessie):** an island race, grey and long legged as the brief says, 66 cm at the shoulder, between the African wolf (about 40) and the grey wolf (about 80); the white tail tip is the Falklands wolf's.
-1. `GOATTMP=/some/folder/wolf python3 -B tools/animals/wolf/export.py /some/folder/wolf/out` (40 s or more; python with numpy, pillow, scipy, scikit-image, numba, trimesh, xatlas, fast-simplification). Clay without the paint: `tools/animals/wolf/look_clay.py out.jpg`.
-2. Look at the paint: `TMPA=/some/folder/ python3 -B tools/animals/look_paint.py wolf dog out.jpg` (coats `dog`, `she`). Correct `fur.py`: saddle, pale cheeks and spots over the eyes, black nose, claws and pads, white tail tip.
-3. Module `source/main/055zzzzzzzzzzz-wolf.js`, `WOLF16 = HERD16({…})`, copied from the rabbit's (paws, round pupil: `pupil` below 0) and the deer's (gaits): walk, a long trot, a gallop. The coats' numbers stand in `fur.py` as well. `kinds:['dog','she','cub']`, `type:'wolf72'`, amber eyes.
-4. How it lives now: threes, at night, in the woods (011: `wolf72`, 012, 054e to 054g). Sources gathered: wolves mostly flee from people; they watch, single one out and make it run; prey that stands its ground is often left.
-5. Files into `game/characters/animals/`, a rule in `tools/astc/press.py`, `wolf-look` and `wolf-world` tests, the old drawing out of 011 and 012, shader book, performance page, briefs, release, as for the deer.
-
-Then the list above.
+The list is in the table above.
 
 ## Good to know
 - Research sites that refuse: www.wildlifeonline.me.uk is not among the hosts this environment allows (Jessie can add it in the environment's settings); Wikimedia answered "too many requests" on 30 Dec.

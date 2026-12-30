@@ -17,7 +17,7 @@
       dusk: [[.175, .160, .145], [.400, .368, .325], [.042, .038, .037], [.66, .63, .57], [0, 0, 0], .92, .86, .70, 0, 1, 0], cub: [[.200, .168, .135], [.400, .335, .262], [.060, .050, .044], [.62, .57, .49], [0, 0, 0], .70, .75, .80, 0, 1, 0] },
     skin: [[.100, .090, .088], [.100, .090, .088]], iris: [[.36, .215, .065], [.70, .49, .19]], pupil: -.34, lev: 0, horn: [.5, .30, .55],
     toe: .028, duty: [.65, .07], swing: .46, gaits: [1.35, 1.08, 4.7, 3.9], lam: 2.55, hi: [.045, .075, .11, .85], cud: 0, mud: 1.2,
-    fall: .42, axis: .560, lay: .098, press: .02, jaw: .150, squint: .15, flex: 1.15, drop: .515, eat: -.42, reach: -2.3, dip: [.10, .09, .16], tug: 5.8, lip: [0, -.126, -.215], arch: .10,
+    fall: .42, axis: .560, lay: .098, press: .02, jaw: .150, squint: .24, flex: 1.15, drop: .515, eat: -.42, reach: -2.3, dip: [.10, .09, .16], tug: 5.8, lip: [0, -.126, -.215], arch: .10,
     neck: { run: [-.34, .16], trot: [-.32, .12], walk: [-.26, .08], see: [-.04, .04], lie: [-.10, -.02], still: [-.24, .06], threat: [-.62, .20], howl: [.55, 1.02] },
     foldF: [.02, .05, 1.48, 1.42, .35, .20, .02], foldH: [.55, -.38, 1.27, .95, .35, 0, .10],
     /* hanging; level in a run; up when it is sure of itself; between the legs when it is not */
@@ -47,6 +47,7 @@ float isHead(vec3 q){return 0.;}
     prof: [[-.5, .30, .45, 1.0], [-.40, .67, 1.30, .998], [-.32, .80, 1.55, .995], [-.155, .95, 1.60, .989], [-.054, .965, 1.49, .999], [.06, .945, 1.38, 1.018], [.176, .90, 1.27, 1.040], [.297, .86, 1.20, 1.060], [.405, .80, 1.07, 1.070], [.48, .62, .81, 1.076], [.5, .34, .46, 1.09]],
     live(api, all) {
       const f = FAUNA72.wolf72, is = e => !!e && e.type === 'wolf72', able = o => is(o) && !o.dead && !o.carcass72 && !o.ko72 && !o.down72 && !o.hold72 && !o.drag72 && !o.onHorse72, dark = () => { const h = gameHour(); return h >= 19 || h < 5.5; };
+      const torch = () => { const h = held(); return !!h && /torch|lantern/.test(h.id || '') && !(typeof TORCH16 !== 'undefined' && TORCH16.dark()); };   // a burning one in the hand
       const stand = e => { e.dirx = e.dirz = e.wantSp = 0; e.graze72 = 0; }, hyp = Math.hypot, rnd = Math.random;
       /* whoever flees from a wolf flees from the wolf, not from you */
       { const old = wildFlee110; wildFlee110 = function (e, tx, tz, sp, dt) { const h = e && e.hunted16; if (h) { if (e.t16h > api.now16 && !h.dead) return old.call(this, e, h.x, h.z, sp, dt); e.hunted16 = null; } return old.apply(this, arguments); }; } api.now16 = 0; HH.on('tick:filter', (r, dt) => { api.now16 += dt; return r; }, { id: 'tick@wolf16', owner: 'claudeB' });
@@ -59,7 +60,7 @@ float isHead(vec3 q){return 0.;}
       /* what the pack thinks, once a step, by the one that leads */
       function think(K, dt) {
         const L = K.L, a = L[0], night = dark(), n = L.length; K.t += dt; K.quiet = mx(0, K.quiet - dt); K.seen = mx(0, K.seen - dt); let d = 99; for (let i = 0; i < n; i++) d = mn(d, L[i].wolf16.d); K.d = d;
-        const fire = !!(lit72(a) || litAt && litAt(P.x, P.y, P.z)), v = hyp(P.vx || 0, P.vz || 0), run = v > 4.6; K.fire = fire;
+        const fire = !!(lit72(a) || litAt(P.x, P.y, P.z) || torch()), v = hyp(P.vx || 0, P.vz || 0), run = v > 4.6; K.fire = fire;
         if (K.m === '') {
           if (K.seen > 0 && d < (night ? 24 : 26) && (K.quiet <= 0 || d < 9) && !P.dead) { to(K, 'look'); K.nerve = night ? 34 + 13 * mn(4, n) + (P.hp < 45 ? 18 : 0) + (K.food ? 12 : 0) + rnd() * 14 - (K.quiet > 0 ? 45 : 0) : 0; K.prey = null; return; }
           if ((K.look -= dt) <= 0) { K.look = 1; const c = night && !lit72(a) ? nearestCarrion72(a, 32) : null; K.food = c && hyp(c.x - P.x, c.z - P.z) > 5 ? c : null; }

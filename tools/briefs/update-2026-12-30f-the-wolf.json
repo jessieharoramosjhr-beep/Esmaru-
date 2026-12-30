@@ -1,0 +1,101 @@
+{
+ "label": "E S M A R U   /   30 DECEMBER 2026   •   THE ASH WOLF",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "The ash wolf: grey, long legged, and three of them",
+   "sections": [
+    [
+     "Jessie's direction, 30 December 2026",
+     "\"Make new models for the bunnies, for the deers, and what else do you see in the game? I think the wolves.\" Then: \"you can start the wolf.\""
+    ],
+    [
+     "The animal",
+     "Sixty-six centimetres at the shoulder, between the golden wolf of Africa and the grey wolf. Long thin legs, a deep narrow chest, a long narrow muzzle, upright ears, amber eyes with a round pupil."
+    ],
+    [
+     "The coat",
+     "Banded grey hair with a dark saddle, tawny on nose, brow and outer legs, pale on cheeks, throat, belly and inner legs, and a white tip to the tail, as the lost Falklands wolf had. A ruff on neck and shoulders. Some are tawnier, some darker. Colour only, hair by hair, most of it in the face.",
+     "qa/wolf/stand.jpg"
+    ],
+    [
+     "The mouth",
+     "It opens on real teeth: small ones in front, long canines, cheek teeth, a tongue and a roof to the mouth. They show when it threatens, snaps and howls. The eye stays modest.",
+     "qa/wolf/moods.jpg"
+    ],
+    [
+     "Dead and skinned",
+     "It lies on its side. The hide is drawn off toward the head like a sleeve, as trappers do it."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "The wolves of the island",
+   "sections": [
+    [
+     "By day",
+     "Three of them lie together, out of sight. Come near and they get up, look at you, and are gone."
+    ],
+    [
+     "By night",
+     "They go in a line, each in the tracks of the one before. One begins to howl, a second joins, then the third. They hunt deer and goats, and eat together from one body."
+    ],
+    [
+     "When they meet you at night",
+     "They look first. Then they go round you, one always behind your back. They are testing you. Whoever stands and turns to them is left alone. Whoever runs is hunted. A fire, company, or one of them badly hurt sends them off. Somebody near you may warn you: \"Wolves. Stand still. Don't run, and don't show them your back.\""
+    ],
+    [
+     "What is real and what is ours",
+     "No wild dog ever lived on the Canary Islands; dogs came with the first settlers. The ash wolf is a thing of Esmaru's own island and is not to be told as Canarian history. That wolves mostly flee from people, and that they watch, close in and leave what stands its ground, comes from studies. Sources and gaps: docs/animals/WOLVES.md."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Wolves at night: stand and face them",
+   "sections": [
+    [
+     "What changed",
+     "A wolf ran straight at you and bit, day and night. Now the day is safe and the night is a test of nerve."
+    ],
+    [
+     "How to come through",
+     "Stop. Keep turning toward the nearest one with the right stick. They stay six to eight metres off and give up before long. Walk away only when they have gone. Pressing the left stick to run is the worst thing you can do."
+    ],
+    [
+     "What helps",
+     "A fire or a torch, somebody beside you, a horse, or hurting one badly. Being wounded yourself makes them bolder, and so does a body they want to eat."
+    ],
+    [
+     "Played",
+     "On the virtual controller in tests/wolf-world.cjs. The buttons, the skinning and what it gives have not changed."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "The wolf on the shared animal maker",
+   "sections": [
+    [
+     "What was built",
+     "Dog, she-wolf and cub on one body, in source/main/055zzzzzzzzzzz-wolf.js (WOLF16), with the numbers it gives to HERD16. New in the maker: a mouth that is cut open and filled with teeth, a howl, a narrowed eye. The hand-built wolf of three older modules is gone."
+    ],
+    [
+     "The pack",
+     "One object for each pack holds its courage and what it is doing; the first one thinks for all, once a step. Prey that is hunted runs from the wolf and not from the player (hunted16)."
+    ],
+    [
+     "Still missing",
+     "No recording of a wolf's growl: a real cat's growl at half speed stands in for it. Cost: table in docs/PERFORMANCE.md, not timed on a real phone."
+    ],
+    [
+     "How to make or change it",
+     "tools/animals/wolf (README there). The colours stand twice, in fur.py and in the module."
+    ],
+    [
+     "What comes next",
+     "The other animals still put together from simple pieces, listed in docs/ANIMALS-HANDOFF.md, work sheet row 95."
+    ]
+   ]
+  }
+ }
+}
