@@ -1,0 +1,74 @@
+{
+ "label": "E S M A R U   /   30 DECEMBER 2026   •   THE DRAGON TREES",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Plant-Brief.pdf": {
+   "title": "The dragon trees: grown from how the plant grows",
+   "sections": [
+    [
+     "Jessie's direction, 30 December 2026",
+     "About the sacred tree in Lisuna's village: \"if it's unsavable, just make a new one.\" It was, so it is new. And: \"if you work on something that's within the village and it just so happens to be something that is also outside the village, go ahead and replace that.\" So every dragon tree on the island has the new bark and leaves."
+    ],
+    [
+     "The old tree",
+     "After the thousand-year-old tree at Icod. The trunk is a bundle: clusters of aerial roots start at the lowest forks, grow down, cling and turn to wood. It is narrowest a bit under half way up, and there nine limbs leave together. Five more orders of forks end in 500 rosettes. From below, a net of bare limbs; from the side, an umbrella as wide as the tree is tall."
+    ],
+    [
+     "Bark",
+     "Every leaf that ever grew leaves a scar round the stem. Young limbs are brown and ringed, like sausages end to end, one for each flowering. The old trunk is silver, its rings nearly worn away, with rust in the cracks."
+    ],
+    [
+     "Leaves and fruit",
+     "Leaves only at the ends of the youngest branches, up to 60 cm long, stiff, grey-green, the inner ones up and the outer ones hanging. Orange berries stand in the crown in late summer and autumn."
+    ],
+    [
+     "Where it is written down",
+     "docs/research/DRAGON-TREE.md, with the sources and the gaps. Three of the reference photographs are of the Socotra species; only the density of its limbs was used."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "The dragon trees, and what every new thing in the world owes",
+   "sections": [
+    [
+     "The sacred tree is new",
+     "A trunk of fused roots, limbs with knuckles where they fork, and a thin cap of sword leaves over a net of bare wood. The red strips for the dead are torn cloth tied round real limbs, the oldest highest; the new ones hang on the roots at the height of a hand."
+    ],
+    [
+     "Not one skin for all ages",
+     "Young wood is brown and ringed, old wood silver and smooth. The change follows the thickness of the limb, with no line where trunk and limb meet."
+    ],
+    [
+     "Made for the village, used everywhere",
+     "Jessie, 30 December 2026: what is remade for Lisuna's village and also stands outside it is replaced there too."
+    ],
+    [
+     "Solid, and in its own way",
+     "Jessie, 30 December 2026: \"Make sure any models you make has proper collision built alongside it,\" the ground included, and \"if it's like a light object, it should fly away [...] keeping each object in mind, not just giving it general like physics.\" A tree stops you at its bark. A pot rolls or breaks, a basket slides and spills, a great stone does not move."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "The dragon trees: one skeleton for the mesh, the strips and the collision",
+   "sections": [
+    [
+     "Where it is",
+     "source/main/055zzzzzzzzc-old-dragon-tree.js (HH.oldDragon16). Bark: uBr.w 2 in 055zzzzz5. The scan (055zzb) loads only with ?oldtree=scan, which saves 1.1 MB."
+    ],
+    [
+     "Collision",
+     "reach(): how far the wood reaches at 40 turns and 9 heights, traced once from the folds, roots and toes the mesh is made of. plTrunkHit asks it, so people, animals and the player are stopped by the same wood. The other dragon trees are as thick to walk into as they are drawn."
+    ],
+    [
+     "Cost",
+     "Near 86,000 triangles up to 34 m (50,000 and 15 m on a phone), then 16,000, beyond 80 m 4,000. The near mesh and the collision are made a little in every picture once you are within 75 m; made in one go they took 97 ms on a fast computer."
+    ],
+    [
+     "Test",
+     "tests/dragon-tree.cjs walks her at the trunk from every open side with the controller, compares the mesh made in steps with the one made in one go, and checks that every strip is tied to wood."
+    ]
+   ]
+  }
+ }
+}
