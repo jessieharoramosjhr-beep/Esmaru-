@@ -62,7 +62,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
 
   if (on('look')) {
     const H = await J(HOUSES + `.map(h=>[h.name||h.kind,h.x+MID81+.5,h.z+MID81+.5,h.y+1])`); let k = 0;
-    for (const [re, ux, uz] of [[/Potter/, -12.5, 2], [/Reed/, 4, -12.5], [/Weaver/, -3, -12.5]]) { const h = H.find(q => re.test(q[0])); if (!h) continue; await go(h[1] + ux, h[2] + uz, h[1], h[2]); await G('P.pitch=0'); await page.waitForTimeout(500); await shot('b' + ++k, 6); }
+    for (const [re, ux, uz] of [[/Potter/, -12.5, 2], [/Reed/, 4, -12.5], [/Weaver/, -3, -12.5]]) { const h = H.find(q => re.test(q[0])); if (!h) { ok(false, 'no house ' + re + ' to photograph: ' + JSON.stringify(H).slice(0, 200)); continue; } await go(h[1] + ux, h[2] + uz, h[1], h[2]); await G('P.pitch=0'); await page.waitForTimeout(500); await shot('b' + ++k, 6); ok(fs.statSync(path.join(OUT, 'b' + k + '.jpg')).size > 60000, 'a picture of ' + h[0] + ', b' + k); }
   }
   ok(!errors.length, 'no page errors ' + errors.slice(0, 3).join(' | ')); console.log(fails ? fails + ' FAILED' : 'ALL PASS');
   clearTimeout(T); await browser.close(); server.close(); process.exit(fails ? 1 : 0);
