@@ -191,6 +191,7 @@ HH.story16=(()=>{
         return next(outcome);
       });
       try{if(matchMedia('(pointer:coarse)').matches)corner()}catch(_){}
+      if(act)act.chapter=chapter;
       return chapter;
     }; }
   { const b0=HH.islandNight.begin;
@@ -266,6 +267,7 @@ HH.story16=(()=>{
         for(const a of media)if(!a.paused&&!a.ended&&!held.includes(a)){a.pause();held.push(a)}
       }else{
         if(suspended){suspended=false;AC?.resume?.()}
+        act?.chapter?.rest?.();   // the supper counts seconds, not pictures: without this a minute of pause was a minute of supper nobody saw
         for(const a of held.splice(0))a.play().catch(()=>{});
       }
     }catch(e){note(e)}

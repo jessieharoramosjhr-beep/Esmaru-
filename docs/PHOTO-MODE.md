@@ -82,6 +82,11 @@ Work and dates are in row 93 of [the work sheet](unfinished-work.md). Words in q
 | "Within the video [...] change the camera, the lighting": from any moment on, cut or glide | built (Replay page: **Change from here on**) |
 | "If I catch a bug even, it's easier to catch it. Instead of having to recreate it" | built (Replay page: **Save for an agent**, `tools/photo/moment.cjs`) |
 
+### Edit a scene that is in the game
+
+Jessie, 30 Dec 2026: "Can the photo dev tool be used to edit existing scenes?" Yes: Replay, "Edit this scene". What is changed at a moment of the supper, of a page of her act or of a film is kept as a small entry and laid over
+the scene whenever it plays; two taps take it away. How, for makers and for agents: [Change a scene](EDIT-A-SCENE.md).
+
 ### Library
 | What | State |
 |---|---|

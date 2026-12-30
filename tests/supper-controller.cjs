@@ -16,7 +16,7 @@ function node(){
 const document={body:node(),createElement:node,getElementById:()=>null,hidden:false,
   addEventListener:(type,fn)=>listeners.set(type,fn),removeEventListener:type=>listeners.delete(type)};
 const pad={axes:[0,0,0,0],buttons:Array.from({length:18},()=>({pressed:false,value:0}))};
-const memory={started:false,active:false,result:'yielded',whisperAtTable(){},skip(){},get prompt(){return ''},warm(){warm++},begin(){starts++;this.active=this.started=true},
+const memory={started:false,active:false,result:'yielded',meet(){},whisperAtTable(){},skip(){},get prompt(){return ''},warm(){warm++},begin(){starts++;this.active=this.started=true},
   step(){this.active=false},trace(){return {}},close(){}};
 let stage,ralena;
 const island={site:{start:{x:0,y:23,z:0}},mix:{add:audio=>({audio}),hit(){hit++}},
