@@ -1,6 +1,8 @@
 /* ===================== [OLD DRAGON TREE 16] BEGIN · owner claudeA · HH.oldDragon16 =====================
    Jessie, 30 Dec 2026, about the sacred dragon tree in Lisuna's village: "it's looking like shit, low key", then "if it's unsavable, just make a new one", with
-   two photographs of the thousand-year-old tree at Icod to look at (for the look only: nothing of them is in the game).
+   photographs of the thousand-year-old tree at Icod and of others to look at (for the look only: nothing of them is in the game). Then: "if you work on something
+   that's within the village and it just so happens to be something that is also outside the village, go ahead and replace that", and "make sure any models you make
+   has proper collision built alongside it".
 
    The tree before this one (055zzb) was a scan whose trunk was one smooth funnel, with no branches under its leaves and the leaves baked into a skin. It could not be mended.
 
@@ -8,13 +10,19 @@
      trunk    a bundle. [S] Clusters of aerial roots start at the lowest branches, grow down the trunk, cling to it and become part of it. So every great limb
               runs on down through the trunk to the ground as its own fold, with thinner roots wandering over them, and the furrows between them are dark.
      base     the folds flare and run out into the ground like wax that has melted.
-     waist    narrowest a bit under half way up; there about ten limbs leave together.
-     crown    each limb forks, and each fork forks again, five times over, into some six hundred ends: from below a pale net, from the side an umbrella as wide as the tree is tall.
-     leaves   only at the ends: one rosette of sword leaves each, a thin cap over the net. Orange fruit in it from late summer (the season is the year's own).
-   It keeps the place, the name of its mesh, its sway, its haunting, its shadow, the cutting and the strips for the dead. The strips are tied to its real branches.
+     waist    narrowest a bit under half way up; there nine limbs leave together.
+     crown    each limb forks, and each fork forks again, five times over, into five hundred ends: from below a net, from the side an umbrella as wide as the tree is tall.
+     leaves   only at the ends: one rosette of sword leaves each, a thin cap over the net. Its berries stand in it in late summer and autumn.
+     bark     055zzzzz5 (uBr.w 2): the scars of the leaves, brown and ringed on young limbs, silver and nearly smooth on the old trunk.
+   It keeps the place, the name of its mesh, its sway, its haunting, its shadow, the cutting and the strips for the dead. The strips are tied to its real limbs.
 
-   Three levels from one skeleton, so it does not change shape as you come nearer. Built once by code, not from a file: 0.7 MB less to load than the scan.
-   Cost: near under 40,000 triangles (the scan had 68,000), beyond 34 m a third of that, beyond 80 m a tenth. Nothing is worked out in a frame. */
+   The island's other dragon trees get the same bark and the same leaves (kin). Their five ages, sizes and shapes are those of 055zzzzz4.
+
+   Collision comes from the same skeleton as the mesh: how far the wood reaches at 40 turns and 9 heights (reach). The others are as thick to walk into as they are drawn.
+
+   Cost: three levels from one skeleton. Near 86,000 triangles up to 34 m (the scan had 68,000 at every distance; a phone gets 50,000 up to 15 m), then 16,000, beyond 80 m
+   4,000. The near one and the collision are worked out a little in every picture once you are within 75 m, and never on the rest of the island; until the near one is ready
+   the middle one is drawn. Nothing is loaded for it (the scan was 1.1 MB). Off with ?oldtree=scan. */
 const OLDDRAGON16 = { on: true, err: null, ms: 0, tris: {}, ends: 0 };
 HH.oldDragon16 = (() => {
   const M = OLDDRAGON16; if (typeof limb16 !== 'function' || typeof card16 !== 'function' || !IB82.M.dragold82 || /[?&]oldtree=scan/.test(location.search)) { M.on = false; return M; }
@@ -59,6 +67,8 @@ HH.oldDragon16 = (() => {
   }
   /* dark in the furrows: how much of the way out of the bundle is shut by its neighbours */
   const furrow = (own, p, d) => { let o = 0; for (const P of SK.folds) { if (P === own) continue; const q = SK.near([p[0] + d[0] * .16, p[1], p[2] + d[2] * .16], P); if (q < .22) o = Math.max(o, 1 - Math.max(0, q + .1) / .32); } return 1 - .82 * clamp(o, 0, 1); };
+  /* what the builders do piece by piece: done at once, or written down to be done a few at a time */
+  let jobs = null; const tube = (s, P, o) => { if (jobs) jobs.push(() => limb16(s, P, o)); else limb16(s, P, o); }, piece = f => { if (jobs) jobs.push(f); else f(); }, lite = () => S.phone1202 === true;
   function wood(s, l) {
     const S = skeleton(), top = p => .5 + .5 * sm16(.35, 1.02, Math.hypot(p[0], p[2]) / W * .85 + (H - p[1]) / H * .55), foot = p => .55 + .45 * sm16(0, .5, p[1]);
     /* a limb's own skin: folded and swollen, more so low on the trunk */
@@ -67,25 +77,25 @@ HH.oldDragon16 = (() => {
       const P = c.fold.map(q => ({ p: q.p, r: q.r })), e = P[P.length - 1], d0 = nrm82(sub119(e.p, P[P.length - 2].p)), L = len(sub119(c.p, e.p)), m = [e.p[0] + d0[0] * L * .36 + (c.p[0] - e.p[0]) * .22, e.p[1] + d0[1] * L * .36 + (c.p[1] - e.p[1]) * .2, e.p[2] + d0[2] * L * .36 + (c.p[2] - e.p[2]) * .22], r1 = rad(c.n);
       const n = l === 2 ? 2 : l ? 3 : 6; for (let j = 1; j <= n; j++) { const t = j / n, p = bez119(e.p, m, c.p, t); P.push({ p, r: e.r + (r1 * 1.05 - e.r) * Math.pow(t, .8) }); } c.dir = nrm82(sub119(c.p, bez119(e.p, m, c.p, .9))); knuckle(P, c.p, c.dir, r1 * 1.05, l);
       const Q = l === 2 ? P.filter((q, j) => !(j % 3) || j > P.length - 2) : l ? P.filter((q, j) => !(j % 2) || j > P.length - 3) : fine(P, 2), own = c.fold;
-      limb16(s, Q, { seg: [16, 9, 5][l], rep: 3, tile: .62, v0: i * .37, w0: 0, w1: .05, ph: i * .13, tip: [-.25, young(c.n) + .1], rf: skin(i, 1), sh: p => { if (p[1] > FORK + .7) return top(p); const a = Math.atan2(p[2] - axisAt(own, p[1], 2), p[0] - axisAt(own, p[1], 0)); return foot(p) * furrow(own, p, [Math.cos(a), 0, Math.sin(a)]); } });
+      tube(s, Q, { seg: [16, 9, 5][l], rep: 3, tile: .62, v0: i * .37, w0: 0, w1: .05, ph: i * .13, tip: [-.25, young(c.n) + .1], rf: skin(i, 1), sh: p => { if (p[1] > FORK + .7) return top(p); const a = Math.atan2(p[2] - axisAt(own, p[1], 2), p[0] - axisAt(own, p[1], 0)); return foot(p) * furrow(own, p, [Math.cos(a), 0, Math.sin(a)]); } });
     });
-    limb16(s, [[-.9, 1.7], [.2, 1.42], [1, 1.08], [2.6, .82], [4.4, .66], [5.6, .66], [FORK + .1, .5], [FORK + .5, .1]].map(([y, q]) => ({ p: [0, y, 0], r: q })), { seg: [12, 7, 5][l], rep: 4, tile: .62, ph: .5, sh: .2 });
-    if (l < 2) S.roots.forEach((P, i) => { if (l && i % 2) return; limb16(s, (l ? P.filter((q, j) => !(j % 2)) : P).slice().reverse(), { seg: l ? 4 : 7, rep: 1, tile: .34, v0: i * .3, rf: l ? null : (a, f) => 1 + .16 * Math.sin(a * 2 + f * 17 + i) + .08 * Math.sin(f * 41 + i), sh: p => foot(p) * (.55 + .45 * sm16(-.04, .12, S.bundle(p))) }); });
+    tube(s, [[-.9, 1.7], [.2, 1.42], [1, 1.08], [2.6, .82], [4.4, .66], [5.6, .66], [FORK + .1, .5], [FORK + .5, .1]].map(([y, q]) => ({ p: [0, y, 0], r: q })), { seg: [12, 7, 5][l], rep: 4, tile: .62, ph: .5, sh: .2 });
+    if (l < 2) S.roots.forEach((P, i) => { if (l && i % 2) return; tube(s, (l ? P.filter((q, j) => !(j % 2)) : P).slice().reverse(), { seg: l ? 4 : 7, rep: 1, tile: .34, v0: i * .3, rf: l ? null : (a, f) => 1 + .16 * Math.sin(a * 2 + f * 17 + i) + .08 * Math.sin(f * 41 + i), sh: p => foot(p) * (.55 + .45 * sm16(-.04, .12, S.bundle(p))) }); });
     /* the toes: the folds run out over the ground and under it */
-    if (l < 2) S.toes.forEach((P, i) => { if (l && i % 2) return; limb16(s, l ? P : fine(P, 2), { seg: l ? 4 : 7, rep: 1, tile: .4, v0: i * .31 % 1, rf: l ? null : (q, f) => 1 + .14 * Math.sin(q * 3 + f * 9 + i), sh: p => .4 + .6 * sm16(0, .55, p[1]) }); });
+    if (l < 2) S.toes.forEach((P, i) => { if (l && i % 2) return; tube(s, l ? P : fine(P, 2), { seg: l ? 4 : 7, rep: 1, tile: .4, v0: i * .31 % 1, rf: l ? null : (q, f) => 1 + .14 * Math.sin(q * 3 + f * 9 + i), sh: p => .4 + .6 * sm16(0, .55, p[1]) }); });
     /* the forks. [S] A branch grows some ten years, flowers and forks: each length is a little sausage, thin where it starts, thick where it ends */
     const draw = (from, r0, dir, c, depth) => { const r1 = rad(c.n), d = sub119(c.p, from), L = len(d), m = [from[0] + dir[0] * L * .24 + d[0] * .32, from[1] + dir[1] * L * .24 + d[1] * .25, from[2] + dir[2] * L * .24 + d[2] * .32], e = nrm82(sub119(c.p, m)), thin = l === 2 && r1 < .1, P = [];
       if (!thin) { const n = l === 2 ? 1 : c.k ? (l ? 2 : c.lv > 1 ? 5 : c.lv ? 4 : 3) : l ? 1 : L > 1 ? 2 : 1, rs = Math.min(r0 * .8, r1 * 1.12);
         for (let j = 0; j <= n; j++) { const t = j / n; P.push({ p: bez119(from, m, c.p, t), r: (rs * (1 - t) + r1 * t) * (l || n < 2 ? 1 : .90 + .19 * Math.sin(Math.PI * Math.pow(t, 1.5) * .8) + (n > 3 && j === 2 ? -.055 : 0)) }); }
         if (c.k && (l ? r1 > .14 : r1 > .11)) knuckle(P, c.p, e, r1, l);
-        limb16(s, P, { seg: l === 2 ? 3 : l ? (r1 > .14 ? 5 : 3) : r1 > .24 ? 9 : r1 > .13 ? 7 : r1 > .09 ? 6 : 5, rep: r1 > .28 ? 3 : r1 > .13 ? 2 : 1, tile: .42, v0: Math.abs(c.p[0] * 3.1 + c.p[2] * 1.7) % 1, w0: .05 * depth, w1: .05 * depth + .05, ph: (c.p[0] * .7 + c.p[2] * 1.3 + 40) % 1, tip: [young(c.n * 1.5), young(c.n)], sh: top }); }
+        tube(s, P, { seg: l === 2 ? 3 : l ? (r1 > .14 ? 5 : 3) : r1 > .24 ? 9 : r1 > .13 ? 7 : r1 > .09 ? 6 : c.k ? 5 : 4, rep: r1 > .28 ? 3 : r1 > .13 ? 2 : 1, tile: .42, v0: Math.abs(c.p[0] * 3.1 + c.p[2] * 1.7) % 1, w0: .05 * depth, w1: .05 * depth + .05, ph: (c.p[0] * .7 + c.p[2] * 1.3 + 40) % 1, tip: [young(c.n * 1.5), young(c.n)], sh: top }); }
       if (c.k) for (const q of c.k) draw(at16(c.p, e, -r1 * .35), r1, e, q, depth + 1); else c.up = e; };
     for (const c of S.limbs) for (const q of c.k) draw(at16(c.p, c.dir, -rad(c.n) * .3), rad(c.n), c.dir, q, 1);
   }
   const rad = n => .062 * Math.pow(n, .46), young = n => clamp(1.12 - Math.log(n) / 4.4, 0, 1);
   const axisAt = (P, y, k) => { for (let i = 0; i < P.length - 1; i++) if (y <= P[i + 1].p[1]) { const t = clamp((y - P[i].p[1]) / (P[i + 1].p[1] - P[i].p[1]), 0, 1); return P[i].p[k] + (P[i + 1].p[k] - P[i].p[k]) * t; } return P[P.length - 1].p[k]; };
   /* where a limb hands over to its forks it ends in a round knuckle, not a cut pipe */
-  function knuckle(P, p, d, r, l) { if (l) { P.push({ p: at16(p, d, r * .7), r: r * .55 }); return; } P.push({ p: at16(p, d, r * .42), r: r * .90 }); P.push({ p: at16(p, d, r * .74), r: r * .62 }); P.push({ p: at16(p, d, r * .92), r: r * .2 }); }
+  function knuckle(P, p, d, r, l) { if (l || r < .16) { P.push({ p: at16(p, d, r * .7), r: r * .55 }); return; } P.push({ p: at16(p, d, r * .42), r: r * .90 }); P.push({ p: at16(p, d, r * .74), r: r * .62 }); P.push({ p: at16(p, d, r * .92), r: r * .2 }); }
   /* more rows along a tube, on a smooth curve through the ones it has */
   function fine(P, m) { const O = []; for (let i = 0; i < P.length - 1; i++) { const a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], d = P[Math.min(P.length - 1, i + 2)]; for (let j = 0; j < m; j++) { const t = j / m, h = (x, y, z, w) => .5 * (2 * y + (z - x) * t + (2 * x - 5 * y + 4 * z - w) * t * t + (3 * y - x - 3 * z + w) * t * t * t); O.push({ p: [h(a.p[0], b.p[0], c.p[0], d.p[0]), h(a.p[1], b.p[1], c.p[1], d.p[1]), h(a.p[2], b.p[2], c.p[2], d.p[2])], r: h(a.r, b.r, c.r, d.r) }); } } O.push(P[P.length - 1]); return O; }
   /* ---------- the leaves ----------
@@ -101,25 +111,50 @@ HH.oldDragon16 = (() => {
   }
   const tilt = [.12, .62, 1.02, 1.32, .84, 1.5];
   function rosettes(s, l) {
-    const S = skeleton(), R = rng16(4.4 + l), n = [0, 4, 3][l], sz = [0, .84, 1.24][l]; let i = -1;
-    for (const e of S.ends) { i++; if (l === 2 && i % 2) continue;
+    const S = skeleton(), R = rng16(4.4 + l), n = [0, 4, 3][l], sz = [0, .84, 1.24][l]; let at = -1;
+    const few = !l && lite(); for (const e of S.ends) { const i = ++at; if (l === 2 && i % 2) continue; piece(() => {
       const q = Math.hypot(e[0], e[2]) / W, d = nrm82([e[0] / W * 1.05 * q, 1, e[2] / W * 1.05 * q]), ph = (e[0] * .7 + e[2] * 1.3 + 40) % 1, open = .62 + .38 * sm16(.1, .8, q + .4), az0 = R() * TW, k = .86 + .28 * R();
-      if (!l) { const m = q < .45 ? 18 : 25, o = { n: d, ph, k: 0, dr: 0, s0: .16, s1: 1 }; for (let j = 0; j < m; j++) { const f = (j + .5) / m, t = .14 + 1.62 * Math.pow(f, .82) + (R() - .5) * .16; o.k = i + j; o.dr = R() * .86; o.s0 = open * (.36 - .14 * f); o.s1 = open * (1 - .15 * f); leafBlade(s, at16(e, d, .07 - .16 * f), d, az0 + j * 2.39996, t, (.80 + .18 * R() - .12 * f) * k, .080 + .02 * R(), .30 + .5 * f + .3 * R(), o); }
+      if (!l) { const m = few ? q < .45 ? 10 : 14 : q < .45 ? 18 : 25, o = { n: d, ph, k: 0, dr: 0, s0: .16, s1: 1 }; for (let j = 0; j < m; j++) { const f = (j + .5) / m, t = .14 + 1.62 * Math.pow(f, .82) + (R() - .5) * .16; o.k = i + j; o.dr = R() * .86; o.s0 = open * (.36 - .14 * f); o.s1 = open * (1 - .15 * f); leafBlade(s, at16(e, d, .07 - .16 * f), d, az0 + j * 2.39996, t, (.80 + .18 * R() - .12 * f) * k, (few ? .118 : .080) + .02 * R(), .30 + .5 * f + .3 * R(), o); }
         /* the dead ones under it */
-        for (let j = i % 3; j < 4; j++) { o.k = j; o.dr = .97 + .03 * R(); o.s0 = .3; o.s1 = .55; leafBlade(s, at16(e, d, -.1), d, az0 + j * 1.7, 2.0 + .5 * R(), .42 + .2 * R(), .042, .5 * R(), o); } continue; }
+        for (let j = i % 3; j < 4; j++) { o.k = j; o.dr = .97 + .03 * R(); o.s0 = .3; o.s1 = .55; leafBlade(s, at16(e, d, -.1), d, az0 + j * 1.7, 2.0 + .5 * R(), .42 + .2 * R(), .042, .5 * R(), o); } return; }
       for (let j = 0; j < n; j++) { const az = az0 + j * 2.39996, t = l === 2 ? .5 + .4 * j : tilt[(j + i) % 6], a = side16(d, az), up = nrm82([d[0] * Math.cos(t) + a[0] * Math.sin(t), d[1] * Math.cos(t) + a[1] * Math.sin(t), d[2] * Math.cos(t) + a[2] * Math.sin(t)]), sv = nrm82(cross82(up, d)), nn = nrm82([d[0] * .45 + up[0] * .4, d[1] * .45 + .45, d[2] * .45 + up[2] * .4]);
-        card16(s, i % 5 === 0 && t > 1.1 ? 'swordD' : 'sword', at16(e, d, -.05), up, sv, sz * k * (t < .3 ? .92 : 1), { n: nn, nk: .55, s0: open * .4, s1: open, w0: .24, w1: .62, ph, dr: R() * .86, seg: 1 }); } }
+        card16(s, i % 5 === 0 && t > 1.1 ? 'swordD' : 'sword', at16(e, d, -.05), up, sv, sz * k * (t < .3 ? .92 : 1), { n: nn, nk: .55, s0: open * .4, s1: open, w0: .24, w1: .62, ph, dr: R() * .86, seg: 1 }); } }); }
   }
   /* [S] pale panicles, then orange berries, standing over the leaves in late summer and autumn. A mesh of its own, drawn in its season */
   function fruit(s, l) { const S = skeleton(), R = rng16(8.8); S.ends.forEach((e, i) => { if (i % 4 !== 1 || l === 2 && i % 8 !== 1) return; const q = Math.hypot(e[0], e[2]) / W, up = nrm82([e[0] / W * .7 + (R() - .5) * .3, 1, e[2] / W * .7 + (R() - .5) * .3]); for (let j = 0; j < (l ? 1 : 2); j++) card16(s, 'panic', at16(e, up, .12), up, side16(up, R() * TW), .62 + .2 * R(), { n: up, nk: .7, s0: .8, s1: 1, w0: .24, w1: .7, ph: (e[0] * .7 + e[2] * 1.3 + 40) % 1, dr: .2 + .3 * R() }); }); }
   /* ---------- it takes the old tree's name ---------- */
+  /* ---------- the near one, a little in every picture ----------
+     It is 86,000 triangles: made in one picture it stopped the game for a fifth of a second on a fast computer. The wood is written first and the leaves after it, straight
+     into one long list, so nothing has to be sorted or copied at the end; then it goes to the graphics chip in slices */
+  let SINK = null, J = 0, woodJobs = 0, near = null, sent = 0; const SLICE = 27 * 4000;
+  let made = null; function begin() { if (near) return; if (made && made.w) { rosettes(world(SINK), 0, jobs = made); jobs = null; near = made; made = null; J = 0; M.wood = 0; return; } if (SINK) return; SINK = { n: 0, V: new Float32Array(27 * (lite() ? 56000 : 92000)), v(x, y, z, a, b, c, k) { let V = this.V, n = this.n; if (n + 9 > V.length) { const G = new Float32Array(V.length + 27 * 8000); G.set(V); this.V = V = G; } V[n] = x; V[n + 1] = y; V[n + 2] = z; V[n + 3] = a; V[n + 4] = b; V[n + 5] = c; V[n + 6] = k[0]; V[n + 7] = k[1]; V[n + 8] = k[2]; this.n = n + 9; } };
+    made = jobs = []; try { wood(world(SINK), 0); woodJobs = made.length; made.w = true; } finally { jobs = null; } }
+  function step() { if (J >= near.length) return true; if (J === woodJobs) M.wood = SINK.n; near[J++](); return J >= near.length; }
+  function done(m) { m.n0 = M.wood / 9; M.tris.dragold82 = SINK.n / 27; M.ready = true; m.near0 = 34; m.mid0 = 80; F119.lod(); SINK = near = made = null; }
+  /* the list, its corners (as ib82Mesh keeps them) and the buffer, slice by slice; true when it can be drawn */
+  function send(m) { const V = SINK.V, n = SINK.n; if (!sent) { m.old16b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, m.old16b); gl.bufferData(gl.ARRAY_BUFFER, n * 4, gl.STATIC_DRAW); m.P = new Int16Array(n / 3); m.k = 15 / 32767; } else gl.bindBuffer(gl.ARRAY_BUFFER, m.old16b);
+    const e = Math.min(n, sent + SLICE); gl.bufferSubData(gl.ARRAY_BUFFER, sent * 4, V.subarray(sent, e)); for (let i = sent, o = sent / 3; i < e; i += 9) { m.P[o++] = Math.round(V[i] / m.k); m.P[o++] = Math.round(V[i + 1] / m.k); m.P[o++] = Math.round(V[i + 2] / m.k); }
+    sent = e; if (e < n) return false; sent = 0; m.n = n / 9; m.buf = m.old16b; m.old16b = null; done(m); return true; }
+  let old = null, oldAt = null, oldN = -1; const sacred = () => { if (oldAt !== treeCanopies || oldN !== treeCanopies.length || old && !old.sacred81) { oldAt = treeCanopies; oldN = treeCanopies.length; old = null; for (let i = 0; i < oldN; i++) if (treeCanopies[i] && treeCanopies[i].sacred81) { old = treeCanopies[i]; break; } } return old; };
+  function ahead() {
+    if (!M.on || !running || M.ready && REACH) return; const t = sacred(); if (!t || (camEx - t.x) ** 2 + (camEz - t.z) ** 2 > 75 * 75 || HH.slow16 && HH.slow16.busy && HH.slow16.busy()) return;
+    const m = IB82.M.dragold82, t0 = performance.now(), end = t0 + (S.phone1202 === true ? 1.6 : 2.5);
+    if (!REACH) { while (performance.now() < end && !reachStep()); return; }
+    if (m.buf) { M.ready = true; return; } if (!LW16.ready || !leaf16Bake()) return;
+    if (!near) { begin(); M.most = Math.max(M.most || 0, performance.now() - t0); return; } while (J < near.length) { step(); if (performance.now() > end) { M.most = Math.max(M.most || 0, performance.now() - t0); return; } } send(m); M.most = Math.max(M.most || 0, performance.now() - t0); }
+  /* the background maker of meshes (036) leaves it to us */
+  if (typeof warm119 === 'function') { const old = warm119; let out = false; warm119 = function () { if (!out && F119.warm && M.on) { const i = F119.warm.indexOf('dragold82'); if (i >= 0) F119.warm.splice(i, 1); out = true; } return old.apply(this, arguments); }; }
+  if (F119.lod) { const old = F119.lod; F119.lod = function () { const r = old.apply(this, arguments); if (M.on && !M.ready && IB82.M.dragold82) IB82.M.dragold82.near = .01; return r; }; }
+  HH.on('render:before', function () { try { ahead(); } catch (e) { M.err = String(e && e.stack || e).slice(0, 300); M.ready = true; } }, { id: 'olddragon16', owner: 'claudeA' });
+
   function install() {
     const t0 = performance.now(), D = IB82.M, o = { sway: .05, H: 12.7, yaw: false, push: [0, 0, 1, 0], gloss: 0 };
     PLANT16.dragold = Object.assign({}, PLANT16.dragon, { yg: '#A9B59A', g: 2.45, ls: [.5, .5, 18, .5], bk: { s: [.12, .46, .42, 0], a: '#4b4541', b: '#b3aaa2', r: .05, k: 2 } }); YEAR16.dragold = { yg: [0, .8, .5, .8] }; if (WKEY16) WKEY16.dragold = 'dragonold'; HAUNT16.add('dragold');
     for (const [suf, l] of [['', 0], ['M', 1], ['L', 2]]) for (const [name, fn] of [['dragold82', (s, l) => { wood(s, l); rosettes(s, l); }], ['dragold82fr', fruit]]) {
       const id = name + suf, was = D[id]; if (was) for (const b of ['buf', 'ibuf']) if (was[b]) { try { gl.deleteBuffer(was[b]); } catch (_) {} was[b] = null; }
       ib82Def(id, s => s, o); const m = D[id]; m.P = null; m.V = m.I = null; m.scan1500 = false; m.old16 = true; m.leaf16 = { key: 'dragold', base: name, lv: l, rec: null };
-      m.build = m.b16 = s => { const t = performance.now(); if (!leaf16Bake()) { m.leaf16 = null; return; } fn(world(s), l); leaf16Sort(m, s); M.tris[id] = s.V.length / 27; M.ms += performance.now() - t; }; if (!suf) { m.near = 34; m.mid = 80; } }
+      m.build = m.b16 = s => { if (!leaf16Bake()) { m.leaf16 = null; return; } if (id === 'dragold82') { while (!near) begin(); while (!step()); s.V = SINK.V.subarray(0, SINK.n); done(m); return; } fn(world(s), l); leaf16Sort(m, s); M.tris[id] = s.V.length / 27; }; if (!suf) { m.near = m.near0 = 34; m.mid = m.mid0 = 80; } }
+    M.ready = false; SINK = jobs = near = made = null; J = sent = 0; D.dragold82.near = .01; F119.lod();
     M.ends = skeleton().ends.length; cloth(); tips(); M.ms = performance.now() - t0;
   }
   /* the strips for the dead (013). The old ones are tied to limbs, the oldest highest. The new ones, for those who die in this story, are where a hand can reach:
@@ -175,30 +210,32 @@ HH.oldDragon16 = (() => {
   }
   function others() { if (typeof dragon16 === 'function') dragon16 = kin; PLANT16.dragon.bk = { s: [0, .42, .5, 0], a: '#4f4a45', b: '#b0a89f', r: .035, k: 2 }; PLANT16.dragon.g = 2.2; PLANT16.dragon.yg = '#A9B59A'; YEAR16.dragon = Object.assign({}, YEAR16.dragon, { yg: [0, .8, .5, .8] }); PLANT16.dragon.ls = [.5, .45, 18, .45];
     /* the trunk that stops you is the one you see: 054 went by the age alone, and the drawn one was up to a hand thicker */
-    if (typeof plDressTree === 'function') { const old = plDressTree, wide = [.1, .115, .19, .41, .68]; plDressTree = function (tr) { const k = old.apply(this, arguments); if (tr && k && tr._phase === 'live' && k.startsWith('dragS')) { const q = k.split(':'), a = wide[+k[5]] * Math.max(+q[1], +q[3]); if (a > tr._rad) tr._rad = a; } return k; }; } }
+    if (typeof plDressTree === 'function') { const old = plDressTree, wide = [.1, .115, .19, .41, .8]; plDressTree = function (tr) { const k = old.apply(this, arguments); if (tr && k && tr._phase === 'live' && k.startsWith('dragS')) { const q = k.split(':'), a = wide[+k[5]] * Math.max(+q[1], +q[3]); if (a > tr._rad) tr._rad = a; } return tr && k && k !== 'gone' && tr.sacred81 && ripe() ? k + ':ripe' : k; }; }
+    { const old = treeModel; treeModel = function (sp) { const r = old.apply(this, arguments); if (sp !== 'dragonold' || !ripe() || !r || r.length !== 1 || r[0][0] !== 'dragold82') return r; const f = r[0].slice(); f[0] = 'dragold82fr'; return [r[0], f]; }; } }
+  const ripe = () => LW16.y > .60 && LW16.y < .94;
 
   /* ---------- it stands in the way as it looks (Jessie, 30 Dec: "make sure any models you make has proper collision built alongside it") ----------
      How far the wood reaches at each of 40 turns and 9 heights, measured once from the same skeleton the mesh is made of, roots and toes with it. Roots lower than a hand are stepped over */
   const HTS = [.26, .7, 1.2, 1.8, 2.5, 3.3, 4.2, 5.1, 6], NA = 40; let REACH = null;
-  function reach() {
-    if (REACH) return REACH; const S = skeleton(), all = S.folds.concat(S.roots, S.toes), T = new Float32Array(HTS.length * NA);
-    HTS.forEach((y, h) => { for (let i = 0; i < NA; i++) { const a = i / NA * TW, c = Math.cos(a), q = Math.sin(a); let t = 3.6; for (let k = 0; k < 40 && t > .5; k++) { let d = 9; const p = [c * t, y, q * t]; for (const P of all) { const e = S.near(p, P); if (e < d) d = e; } if (d < .015) break; t -= Math.max(.02, Math.min(d, .5)); } T[h * NA + i] = t; } });
-    return REACH = T;
-  }
+  let RT = null, ri = 0;
+  function reachStep() { const S = skeleton(), all = S.folds.concat(S.roots, S.toes); if (!RT) { RT = new Float32Array(HTS.length * NA); ri = 0; }
+    for (let k = 0; k < 4 && ri < RT.length; k++, ri++) { const y = HTS[Math.floor(ri / NA)], a = ri % NA / NA * TW, c = Math.cos(a), q = Math.sin(a), p = [0, y, 0]; let t = 3.6; for (let k = 0; k < 40 && t > .5; k++) { let d = 9; p[0] = c * t; p[2] = q * t; for (const P of all) { const e = S.near(p, P); if (e < d) d = e; } if (d < .015) break; t -= Math.max(.02, Math.min(d, .5)); } RT[ri] = t; }
+    if (ri < RT.length) return false; REACH = RT; RT = null; return true; }
+  function reach() { while (!REACH) reachStep(); return REACH; }
   /* does something hw wide with its feet at y touch the wood? It is tested at its feet and up to a man's height, for a trunk that leans out over it */
   M.touches = (t, x, y, z, hw) => {
     const dx = x - t.x, dz = z - t.z, d = Math.hypot(dx, dz); if (d > 4.4 + hw) return false; const T = reach(), I = typeof DRAGON_TREE !== 'undefined' && DRAGON_TREE.inst, yaw = I && I.yaw || 0; let a = (Math.atan2(dz, dx) + yaw) / TW * NA; a = (a % NA + NA) % NA; const i = Math.floor(a) % NA, j = (i + 1) % NA, f = a - Math.floor(a), y0 = y - t.y; if (y0 > HTS[HTS.length - 1] || y0 < -1.2) return false;
     for (let h = 0; h < HTS.length; h++) { if (HTS[h] < y0 + .1 && h < HTS.length - 1 && HTS[h + 1] < y0 + .1) continue; if (HTS[h] > y0 + 1.7) break; const b = h * NA; if (d < T[b + i] * (1 - f) + T[b + j] * f + hw) return true; }
     return false; };
   M.reach = reach;
-  if (typeof plTrunkHit === 'function') { const old = plTrunkHit; let tree = null, at = -1; plTrunkHit = function (x, y, z, hw) {
+  if (typeof plTrunkHit === 'function') { const old = plTrunkHit; plTrunkHit = function (x, y, z, hw) {
     if (!M.on) return old.apply(this, arguments);
-    if (!tree || treeCanopies[at] !== tree) { tree = null; at = treeCanopies.findIndex(t => t && t.sacred81); if (at >= 0) tree = treeCanopies[at]; }
+    const tree = sacred();
     if (!tree || Math.abs(x - tree.x) > 5 || Math.abs(z - tree.z) > 5 || tree._phase && tree._phase !== 'live') return old.apply(this, arguments);
-    const was = tree._rad; tree._rad = 0; try { if (old.apply(this, arguments)) return true; } finally { tree._rad = was; } return M.touches(tree, x, y, z, hw || .3); }; }
+    const was = tree._rad; tree._rad = 0; try { if (old.apply(this, arguments)) return true; } finally { tree._rad = was; } return M.touches(tree, x, y, z, (hw || .3) + .12); }; }
 
   try { others(); install(); } catch (e) { M.err = String(e && e.stack || e).slice(0, 500); M.on = false; try { console.error('old dragon tree', M.err); } catch (_) {} }
-  M.skeleton = skeleton; M.redo = () => { SK = REACH = null; install(); };
+  M.skeleton = skeleton; M.redo = () => { SK = REACH = RT = null; install(); };
   return M;
 })();
 window.OLDDRAGON16 = OLDDRAGON16;

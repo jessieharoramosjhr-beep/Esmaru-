@@ -185,8 +185,10 @@ void main(){
    vec4 st=texture2D(uBark16,vec2(vUv.x*.61+sd*.13,vUv.y*.09+sd*.07)),wv=texture2D(uBark16,vec2(vUv.x*.31+sd*.3,vUv.y*.47));float lip=smoothstep(.0,.055,e16),rim=smoothstep(.17,.05,e16)*lip,pe=smoothstep(.60,.78,id*.8+.45*(t0.b-.5)+.16);
    vec3 yo=mix(mix(mix(vec3(.225,.190,.155),vec3(.330,.290,.245),bz),mix(vec3(.205,.135,.085),vec3(.285,.215,.155),bz),smoothstep(.55,1.,yg)),vec3(.42,.375,.315),pe*.45*nr)*mix(.80,1.16,wv.b)*mix(1.,mix(.84,1.12,id),nr);
    yo=mix(yo,vec3(.30,.140,.068),rim*.38*nr);yo=mix(yo,vec3(.060,.032,.020),(1.-lip)*mix(.12,.78,nr));
-   vec3 ol=mix(uBa,uBb,smoothstep(.12,.82,h))*mix(.80,1.14,bz)*mix(.50,1.12,smoothstep(.22,.62,st.g))*mix(vec3(1.),vec3(1.06,.95,.86),smoothstep(.45,.7,bl.g));ol=mix(ol,vec3(.42,.43,.35),smoothstep(.62,.74,bl.r+.2*(t0.b-.5))*.35);ol*=1.-.34*(1.-lip)*nr;
+   vec3 ol=mix(uBa,uBb,smoothstep(.12,.82,h))*mix(.80,1.14,bz)*mix(.50,1.12,smoothstep(.16,.70,st.g+.22*(t0.g-.5)))*mix(vec3(1.),vec3(1.06,.95,.86),smoothstep(.45,.7,bl.g));ol=mix(ol,vec3(.40,.40,.345),smoothstep(.50,.86,bl.r+.35*(t0.b-.5)+.25*(t0.g-.5))*.30);ol*=1.-.34*(1.-lip)*nr;
    al=mix(ol,yo,smoothstep(.04,.5,yg));cav=mix(.5+.5*smoothstep(0.,.5,h),mix(.9,.35+.65*lip,nr),smoothstep(.04,.5,yg));shn=mix(.03,.085,yg);
+   /* with your face to it: the grain, the pores and the hair cracks */
+   if(D<3.5){float ck=smoothstep(3.5,1.,D);vec4 f1=texture2D(uBark16,vUv.xy*vec2(7.,5.)+.21),f2=texture2D(uBark16,vUv.xy*vec2(19.,13.)+.63);al*=mix(1.,(.58+.78*smoothstep(.1,.8,f1.g))*(.80+.40*f2.b)*(1.-.45*smoothstep(.30,.16,f2.g)),ck);}
    al*=mix(.62,1.,smoothstep(0.,.45,hy));
   }else{
    cav=.5+.5*smoothstep(0.,.55,h);al=mix(uBa,uBb,smoothstep(.02,.9,h))*mix(.74,1.24,bz);
