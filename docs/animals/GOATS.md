@@ -71,6 +71,14 @@ jórana and dun. No goat has the hanging ears or huge udder of a modern dairy go
 - **[S]** Meat, milk, hides, bone, horn and fat were all used; goats turn up in offerings and graves. [3] [7]
 - **[S]** The Caldera's goats were hunted on the cliffs; the meat was good, strong, rather dry, without the fat of tame stock; horns
   became the tips of fishing rods, skins shoes and *zurrones*. [1]
+- **[S]** Two sorts of enclosure. A *gambuesa* is the big one for a drive: more or less round, a double wall of dry stone about a
+  metre high. [21] A *goro* is a small place fenced with stones for a few goats. [22]
+- **[G]** Oren's pen under the rock is a *goro*: a low half ring of dry stone against the rock, closed with cut thorn. How a small pen
+  was closed is not in what was read.
+- **[S]** The *aulaga* (*Launaea arborescens*) is the thorn bush of the dry slopes, all spiny zigzag stems with hardly a leaf. It is what
+  is left where goats graze: on Fuerteventura it leads the scrub that stands up to them. [23]
+- **[G]** So the bush by Lisuna's wall is an aulaga, and the goats nibble the green tips. No source was found that says how much of it
+  they really eat.
 
 ## 5. How a goat moves
 
@@ -107,6 +115,7 @@ One goat, everywhere a goat is: `source/main/055zzzzzzzx-goat.js` (`GOAT16`), fi
   measurements; the ULPGC library refuses automatic readers, so only search extracts of them were read.
 - No source says what colours the herds had in the 1400s. The colour words are the best hint.
 - How the islanders carried a killed goat home was not looked for.
+- How a small pen was closed, and how much aulaga goats eat: looked for on 30 Dec, not found.
 - No goat-specific numbers for stride length, or for trot and gallop timing.
 - Whether the Desertas goats were pure Canary goats is disputed ([1] and [4] against [2]).
 
@@ -132,3 +141,6 @@ One goat, everywhere a goat is: `source/main/055zzzzzzzx-goat.js` (`GOAT16`), fi
 18. [Efficiency of chewing in goats and sheep, British Journal of Nutrition](https://resolve.cambridge.org/core/journals/british-journal-of-nutrition/article/efficiency-of-chewing-during-eating-and-ruminating-in-goats-and-sheep/9C0EB21EFE4DB33207724B1EF0AAC3BB) (extract)
 19. [Briefer et al. 2015, QMUL](https://www.qmul.ac.uk/news/latest-news/2014/se/animal-welfare-could-be-improved-by-new-understanding-of-their-emotions.html) (extract)
 20. [Rising behaviour, cattle (BOKU)](https://tierwohltraining.boku.ac.at/description-rising-behaviour/) (extract)
+21. [RAE historical dictionary: gambuesa](https://www.rae.es/tdhle/gambuesa), quoting Bethencourt 1900 (extract)
+22. [RAE historical dictionary: goro](https://www.rae.es/tdhle/goro), quoting Alvarez Delgado (extract)
+23. [Biodiversidad Canarias](https://www.biodiversidadcanarias.es/biota/documento/F00934/citada/F01584?lang=en) and a study of extensive grazing on Fuerteventura at the ULPGC library (search extracts only)

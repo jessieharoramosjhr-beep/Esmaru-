@@ -7,6 +7,7 @@
    Research (docs/LISUNA-DAYS.md, section 3): [S] dry stone without mortar, "ripio" wedged between, the biggest stones low; a gambuesa wall is double and about a metre high.
    [G] the size of each stone, the fallen ones, the bare floor.
    How: one baked mesh of the houses' broken blocks (055zzzzz7) with 055zzzzz8's stones for the rubble, drawn with the ground's own stones, so it has their light, their shadow and their lichen. The day still asks for 'stoneRing16' and stands it where it did.
+   30 Dec 2026: Oren's pen for the round-up and the thorn the goats browse are laid here too.
    Frame rules: built once; one draw; nothing made in a frame. The floor is built once for the place it lies on.
    ===================================================================================================================== */
 const FOLD16 = { on: true, err: null, n: 0, at: null, left: 0, drawn: 0 };
@@ -22,14 +23,14 @@ HH.fold16 = FOLD16;
     for (let k = 0; k < 3; k++) { const p = (t < 0 ? (3 - k) % 3 : k) * 9; out.v(Q[p], Q[p + 1], Q[p + 2], Q[p + 3], Q[p + 4], Q[p + 5], [Q[p + 6], Q[p + 7], Q[p + 8]]); } } } };
   const block = (s, x, y, z, a, hw, hh, hd, seed, c, o) => { out = s; nq = 0; HH.homes16.block(into, x, y, z, a, hw, hh, hd, seed, c, o); };
   /* one face of the wall: the lowest free place gets the next stone, so no joint runs up through two of them */
-  function face(s, side, far) {
-    const r0 = R + side * .165, N = far ? 48 : 96, A0 = GAP, arc = TAU - GAP * 2, st = arc / N, H = new Float32Array(N).fill(-.55); let id = side > 0 ? 1000 : 3000;
+  function face(s, side, far, o) {
+    const r0 = (o ? o.R : R) + side * .165, N = o ? o.N : far ? 48 : 96, A0 = o ? o.A0 : GAP, arc = o ? o.arc : TAU - GAP * 2, TOP = o ? o.top : .80, st = arc / N, H = new Float32Array(N).fill(-.55); let id = (side > 0 ? 1000 : 3000) + (o ? o.id : 0);
     for (let guard = 0; guard < 900; guard++) {
-      let i0 = -1, m = .80; for (let i = 0; i < N; i++) if (H[i] < m) { m = H[i]; i0 = i; } if (i0 < 0) break;
+      let i0 = -1, m = TOP; for (let i = 0; i < N; i++) if (H[i] < m) { m = H[i]; i0 = i; } if (i0 < 0) break;
       while (i0 > 0 && H[i0 - 1] - m < .04) i0--; let span = 1; while (span < 9 && i0 + span < N && H[i0 + span] - m < .055) span++;
       const low = 1 - Math.max(0, Math.min(1, (m + .2) / 1.0)), r = h1(id, 1), r2 = h1(id, 2); let want = Math.round((.20 + low * .20 + r * .16) / (st * r0)); let w = Math.min(span, Math.max(1, want)); if (span - w === 1) w = span; if (i0 + w > N) w = N - i0;
       let b = -9; for (let k = 0; k < w; k++) b = Math.max(b, H[i0 + k]);
-      let h = .10 + low * .11 + r2 * .10; if (w * st * r0 < .15) h = Math.min(h, .11); if (b + h > .84) h = Math.max(.06, .84 - b); const a = A0 + (i0 + w / 2) * st, hw = w * st * r0 / 2, out = r0 + (h1(id, 3) - .5) * .06;
+      let h = .10 + low * .11 + r2 * .10; if (w * st * r0 < .15) h = Math.min(h, .11); if (b + h > TOP + .04) h = Math.max(.06, TOP + .04 - b); const a = A0 + (i0 + w / 2) * st, hw = w * st * r0 / 2, out = r0 + (h1(id, 3) - .5) * .06;
       for (let k = 0; k < w; k++) H[i0 + k] = b + h * (.93 + h1(id, 9 + k) * .06);
       block(s, Math.sin(a) * out, b + h / 2, Math.cos(a) * out, (side > 0 ? a : a + Math.PI) + (h1(id, 4) - .5) * .12, hw - .004, h / 2 + .003, .15 + h1(id, 5) * .03, id * .37 + 3, col(id, .4), { jag: .26, bev: .30 }); id++; F.n++;
       /* a wedge in the joint */ if (!far && h1(id, 6) < .42 && b > -.2) { const q = a + (hw + .01) / r0, o = r0 + side * .11; rock(s, { x: Math.sin(q) * o, y: b + h * (.2 + h1(id, 7) * .6), z: Math.cos(q) * o, rx: .045, ry: .028 + h1(id, 8) * .02, rz: .05, yaw: q + 1, tilt: .3, seed: id + .5, seg: 7, ring: 5, cuts: 9, edge: 12, col: col(id + 500, .1) }); }
@@ -44,6 +45,32 @@ HH.fold16 = FOLD16;
     for (const k of [1, -1]) { let y = -.5, i = 0; while (y < .80) { const h = .17 + h1(i, 31 + k) * .10, a = k > 0 ? GAP - .02 : TAU - GAP + .02; for (const f of [1, -1]) block(s, Math.sin(a) * (R + f * .165), y + h / 2, Math.cos(a) * (R + f * .165), f > 0 ? a : a + Math.PI, .17 + h1(i, 33 + k) * .03, h / 2 + .003, .17, i * 3.1 + 40 + k * 3 + f, col(i + 9000 + k * 50 + f, .4), { jag: .2, bev: .26 }); y += h * .96; i++; } }
     /* fallen ones, in the grass outside */ if (!far) for (let i = 0; i < 9; i++) { const a = GAP + .3 + h1(i, 41) * (TAU - GAP * 2 - .6), r = R + .52 + h1(i, 42) * .55, q = .07 + h1(i, 43) * .09; rock(s, { x: Math.sin(a) * r, y: q * .32, z: Math.cos(a) * r, rx: q * 1.3, ry: q * .8, rz: q, yaw: i * 2, tilt: h1(i, 44) * .5, seed: i * 4.7 + 90, seg: 9, ring: 6, cuts: 12, edge: 15, col: col(i + 9500, .6) }); }
   }
+  /* Oren's pen under the rock (055zzzv, 30 Dec 2026: it was two rows of white balls, with a goat of flesh and hair standing in it): a goro, a low half ring of the same dry stone, open towards
+     the slope, its two ends running out against the rock. Put up in a morning, so it is lower and rougher than the fold and has no cope but what lay about */
+  function pen(s) {
+    const n0 = F.n, PR = 1.9, w = F.penAt, lie = (u, v) => w && typeof c117Gy === 'function' ? c117Gy(w[0] + u * Math.cos(w[3]) + v * Math.sin(w[3]), w[2] - u * Math.sin(w[3]) + v * Math.cos(w[3])) - w[1] : 0;   /* the loose ones lie on the hill it stands on */ for (const g of [1, -1]) {
+      const o = { R: PR, N: 32, A0: g > 0 ? .42 : -1.98, arc: 1.56, top: .56, id: g > 0 ? 20000 : 26000 }; face(s, 1, false, o); face(s, -1, false, o);
+      for (let i = 0; i < 40; i++) { const a = o.A0 + .03 + 1.5 * i / 40, r = PR + (h1(i, 81 + g) - .5) * .20; rock(s, { x: Math.sin(a) * r, y: .52 + h1(i, 83 + g) * .09, z: Math.cos(a) * r, rx: .06 + h1(i, 85 + g) * .05, ry: .045, rz: .065, yaw: i * 1.3, tilt: (h1(i, 87 + g) - .5) * .6, seed: i * 1.9 + 47 + g, seg: 7, ring: 5, cuts: 9, edge: 12, col: col(i + 11000 + g * 60, .05) }); }
+      for (let a = o.A0 + .04, i = 0; a < o.A0 + 1.5; i++) { const w = .13 + h1(i, 91 + g) * .13, da = w * 2 / PR; if (h1(i, 93 + g) > .28) { const m = a + da / 2, hh = .05 + h1(i, 95 + g) * .04; for (const f of [1, -1]) block(s, Math.sin(m) * (PR + f * .14), .60 + hh, Math.cos(m) * (PR + f * .14), (f > 0 ? m : m + Math.PI) + (h1(i, 97 + g) - .5) * .3, w - .004, hh, .15, i * 2.3 + 31 + g + f, col(i + 12000 + g * 80 + f, .5), { jag: .3, bev: .3 }); } a += da; }
+      { let y = -.5, i = 0; const a = g * .42; while (y < .54) { const h = .18 + h1(i, 99 + g) * .10; for (const f of [1, -1]) block(s, Math.sin(a) * (PR + f * .165), y + h / 2, Math.cos(a) * (PR + f * .165), f > 0 ? a : a + Math.PI, .16, h / 2 + .003, .17, i * 3.1 + 70 + g * 3 + f, col(i + 13000 + g * 50 + f, .4), { jag: .24, bev: .28 }); y += h * .96; i++; } }
+    }
+    for (let i = 0; i < 7; i++) { const a = (h1(i, 101) - .5) * 3.6, r = PR + .5 + h1(i, 102) * .5, q = .06 + h1(i, 103) * .09, X = Math.sin(a) * r, Z = Math.cos(a) * r; if (Math.abs(a) < .5) continue; rock(s, { x: X, y: lie(X, Z) + q * .3, z: Math.cos(a) * r, rx: q * 1.3, ry: q * .8, rz: q, yaw: i * 2, tilt: h1(i, 104) * .5, seed: i * 4.7 + 190, seg: 9, ring: 6, cuts: 12, edge: 15, col: col(i + 14500, .6) }); }
+    F.n = n0;
+  }
+  ib82Def('rock82pen16', pen, { yaw: false });
+  /* the thorn the goats pull at, and the branch Oren drags across the gap: aulaga, the grey-green bush of zigzag spines that covers the dry slopes of the islands (docs/animals/GOATS.md, section 4).
+     Twigs that turn at every joint and fork at the turn, thinner each time, the last ones bare spines. dry: cut long ago, grey-brown, and lying on its side */
+  function thorn(s, dry) {
+    const c = (k, id) => { const f = h1(id, 111), g = dry ? [.30, .255, .195] : k > 1 ? [.30, .335, .20] : k ? [.27, .285, .185] : [.235, .20, .15]; return () => scl82(g, .78 + f * .5); }; let id = 0;
+    const twig = (p, d, l, r, k) => { const n = k > 2 ? 1 : k > 1 ? 3 : 4, P = [{ p: p.slice(), r }]; let q = p.slice(), z = 1; const e = [d[2], 0, -d[0]], me = id++;
+      for (let i = 0; i < n; i++) { const w = .42 * z * (.7 + h1(me, 112 + i) * .6), u = (h1(me, 116 + i) - .5) * .5, v = unit([d[0] + e[0] * w, d[1] + u + .10, d[2] + e[2] * w]), L = l * (.8 + h1(me, 120 + i) * .4) / n; z = -z; q = [q[0] + v[0] * L, Math.max(.01, q[1] + v[1] * L), q[2] + v[2] * L]; P.push({ p: q.slice(), r: r * (1 - (i + 1) / n * .7) }); if (k < 3) { const a = z * (.8 + h1(me, 124 + i) * .5), b = Math.cos(a), h = Math.sin(a); twig(q, unit([v[0] * b + v[2] * h, v[1] * .6 + .25 * (h1(me, 128 + i) - .2), v[2] * b - v[0] * h]), l * .52, r * .55, k + 1 + (k && h1(me, 132 + i) < .4 ? 1 : 0)); } }
+      tube82(s, P, { seg: 3, col: c(k, me) }); };
+    const unit = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+    if (dry) for (let i = 0; i < 7; i++) { const t = i / 6, a = -1.45 + 2.9 * h1(i, 141); twig([-.72 + t * 1.2, .10 + h1(i, 142) * .16, (h1(i, 143) - .5) * .2], unit([.8, .28 * Math.sin(a) + .22, .55 * Math.cos(a) * (i % 2 ? 1 : -1)]), .62, .011, 0); }
+    else for (let i = 0; i < 9; i++) { const a = i * 2.399 + h1(i, 144), v = .5 + h1(i, 145) * .9; twig([Math.cos(a) * .03, .0, Math.sin(a) * .03], unit([Math.cos(a) * v, 1, Math.sin(a) * v]), .66, .010, 0); }
+  }
+  ib82Def('thorn16bush', s => thorn(s, false), { yaw: false });
+  ib82Def('thorn16gate', s => thorn(s, true), { yaw: false });
   if (typeof SKIN16 !== 'undefined') { const was = SKIN16.STONE; SKIN16.STONE = { test: n => was.test(n) || n === 'fold16wall' }; }   /* the basalt skin of the house walls (055zzzzz1) */
   ib82Def('fold16wall', s => wall(s, false), { yaw: false });
   /* the stone by the post he sits on, worn flat by years of milking */
@@ -81,8 +108,8 @@ HH.fold16 = FOLD16;
   const surfaceAt = (x, z) => { let y = NaN; try { y = HH.rooted16.at(x, z); } catch (_) {} return y === y && y !== undefined ? y : groundY(Math.floor(x), Math.floor(z)) + 1; };
   /* things of stone that a scene asks for as a prop, drawn instead with the village's own stones, which have the rock's texture and stand in its light: her seat in the morning (055zzzzk)
      and the graves she digs above the goat cliffs in the days after (055zzzzt), which were 34 smooth eggs. The burial ground's fresh mound lies across, theirs along: a quarter turn */
-  const LAID = { step16: ['rock82step16', 0], cairn16: ['himal16m3', Math.PI / 2], lampStones16: ['rock82lamp16', 0] }, NOW = []; for (let i = 0; i < 6; i++) NOW.push({ n: '', x: 0, y: 0, z: 0, a: 0, left: 0 });
-  function lay(L, m) { let e = null; for (const q of NOW) { if (q.left > 0 && q.n === L[0] && Math.abs(q.x - m[12]) + Math.abs(q.z - m[14]) < .02) { e = q; break; } if (q.left <= 0 && !e) e = q; } if (!e) return; e.n = L[0]; e.x = m[12]; e.y = m[13]; e.z = m[14]; e.a = Math.atan2(m[8], m[10]) + L[1]; e.left = 3; }
+  const LAID = { step16: ['rock82step16', 0], cairn16: ['himal16m3', Math.PI / 2], lampStones16: ['rock82lamp16', 0], pen16: ['rock82pen16', 0], thorn16: ['thorn16bush', 0], gate16: ['thorn16gate', 0] }, NOW = []; for (let i = 0; i < 6; i++) NOW.push({ n: '', x: 0, y: 0, z: 0, a: 0, left: 0 });
+  function lay(L, m) { let e = null; for (const q of NOW) { if (q.left > 0 && q.n === L[0] && Math.abs(q.x - m[12]) + Math.abs(q.z - m[14]) < .02) { e = q; break; } if (q.left <= 0 && !e) e = q; } if (!e) return; e.n = L[0]; e.x = m[12]; e.y = m[13]; e.z = m[14]; e.a = Math.atan2(m[8], m[10]) + L[1]; e.left = 3; if (L[0] === 'rock82pen16' && !F.penAt) F.penAt = [e.x, e.y, e.z, e.a]; }
   function laid() { const G = HH.rooted16 && HH.rooted16.state; for (const q of NOW) { if (q.left-- <= 0) { q.left = 0; continue; } if (G) G.hold++; try { const X = clamp(Math.floor(q.x), 0, SX - 1), Y = clamp(Math.floor(q.y) + 1, 0, SY - 1), Z = clamp(Math.floor(q.z), 0, SZ - 1); ibAdd(q.n, q.x, q.y, q.z, q.a, 1, 1, 1, 1, 1, 1, 1, 0, sunFrac(X, Math.min(SY - 1, Y + 1), Z), blight[IDX(X, Y, Z)] / 10); } catch (e) { F.err = String(e && e.stack || e).slice(0, 260); } finally { if (G) G.hold--; } } }
   /* the day and the dream both ask for the old ring: from here on it is this one */
   { const was = c117Put; c117Put = function (name, m, o) { if (F.on && m && LAID[name]) return lay(LAID[name], m); if (name === 'stoneRing16' && F.on && m) { F.at ||= new Float64Array(4); F.at[0] = m[12]; F.at[1] = m[13]; F.at[2] = m[14]; F.at[3] = Math.atan2(m[8], m[10]); F.left = 4; return; } if (name === 'post16' && F.on && m) { F.post ||= new Float64Array(4); F.post[0] = m[12]; F.post[1] = m[13]; F.post[2] = m[14]; F.post[3] = Math.atan2(m[8], m[10]); } return was.apply(this, arguments); }; }

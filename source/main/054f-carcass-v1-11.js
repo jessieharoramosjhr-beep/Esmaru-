@@ -429,6 +429,8 @@ const RAG111 = { cur: null,
 function rotAxis111(ax, ang) { const [x, y, z] = nrm111(ax), c = Math.cos(ang), s = Math.sin(ang), t = 1 - c;
   return m4111([t * x * x + c, t * x * y + s * z, t * x * z - s * y, 0, t * x * y - s * z, t * y * y + c, t * y * z + s * x, 0, t * x * z + s * y, t * y * z - s * x, t * z * z + c, 0, 0, 0, 0, 1]); }
 /* the ground is 1 m blocks: the slope is a plane fitted to the block tops round the body (5 by 5), not one step's edge */
+/* how steep it is where something lies: the hill as it is drawn. Reckoned from the steps of the blocks, every edge of a step was a cliff and a dead goat slid down a mild hill for ever (30 Dec 2026) */
+function lean111(x, z) { if (typeof c117Gy !== 'function') return grad111(x, z); const d = .45; return [(c117Gy(x + d, z) - c117Gy(x - d, z)) / (2 * d), (c117Gy(x, z + d) - c117Gy(x, z - d)) / (2 * d)]; }
 function grad111(x, z) { const h0 = surfaceY(x, z); let sx = 0, sz = 0, n = 0;
   for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) { if (!i && !j) continue; let h = surfaceY(x + i, z + j); if (h < 0) continue; h = Math.max(h0 - 3, Math.min(h0 + 3, h)); sx += i * (h - h0); sz += j * (h - h0); n++; }
   return n ? [sx / 20, sz / 20] : [0, 0]; }
@@ -436,9 +438,10 @@ function ragPhys111(e, r, now) {
   const dt = Math.min(.05, Math.max(0, (now - (r.last || now)) / 1000)); r.last = now;
   if (r.vx == null) { const sp = Math.hypot(e.vx || 0, e.vz || 0), k = sp > 6 ? 6 / sp : 1; r.vx = (e.vx || 0) * k; r.vz = (e.vz || 0) * k; r.tum = 0; r.n = [0, 1, 0]; }
   const held = (typeof CARRY72 !== 'undefined' && CARRY72.e === e) || e.drag72 || e.carried63 || e.onHorse72 || e.hold111 || (e.skin111 && (e.skin111.i > 0 || e.skin111.p > 0));
-  const [gx, gz] = grad111(e.x, e.z), sl = Math.hypot(gx, gz);
+  if (!r.g || r.gx !== e.x || r.gz !== e.z) { r.g = lean111(e.x, e.z); r.gx = e.x; r.gz = e.z; }   /* asked again only once it has moved */
+  const gx = r.g[0], gz = r.g[1], sl = Math.hypot(gx, gz);
   if (!held && dt > 0) {
-    const G = 9.8, cosT = 1 / Math.sqrt(1 + sl * sl), sinT = sl * cosT, sp = Math.hypot(r.vx, r.vz), muS = .7, muK = .5;
+    const G = 9.8, cosT = 1 / Math.sqrt(1 + sl * sl), sinT = sl * cosT, sp = Math.hypot(r.vx, r.vz), muS = r.still > .8 ? 1.15 : .7, muK = .5;   /* once it has lain still it has bedded in */
     if (!r.air && (sp > .02 || sl > muS)) { /* downhill pull minus sliding friction */
       const dx = sl > 1e-4 ? -gx / sl : 0, dz = sl > 1e-4 ? -gz / sl : 0; r.vx += dx * G * sinT * dt; r.vz += dz * G * sinT * dt;
       const sp2 = Math.hypot(r.vx, r.vz), fr = muK * G * cosT * dt; if (sp2 <= fr) { r.vx = r.vz = 0; } else { r.vx -= r.vx / sp2 * fr; r.vz -= r.vz / sp2 * fr; } }
@@ -447,7 +450,7 @@ function ragPhys111(e, r, now) {
     else { e.x = nx; e.z = nz; }
     /* over a ledge it drops under its own weight, and lands with a thud (and a roll if it came down hard) */
     const floor = surfaceY(e.x, e.z); if (floor >= 0) { if (e.y > floor + .02) { r.air = 1; r.vy = (r.vy || 0) - G * dt; e.y = Math.max(floor, e.y + r.vy * dt); if (e.y <= floor) { r.air = 0; if (r.vy < -3) r.tum += Math.sign(r.vx || 1) * .9; r.vy = 0; } } else { e.y = floor; r.air = 0; r.vy = 0; } }
-    const v = Math.hypot(r.vx, r.vz); if (v > 1.6 && sl > .55) r.tum += v * dt / Math.max(.12, ((e.def && e.def.w) || .3) * .5); /* rolling like a log */
+    const v = Math.hypot(r.vx, r.vz); r.still = v < .05 && !r.air ? (r.still || 0) + dt : 0; if (v > 1.6 && sl > .55) r.tum += v * dt / Math.max(.12, ((e.def && e.def.w) || .3) * .5); /* rolling like a log */
     else if (r.tum) { const k = Math.round(r.tum / Math.PI) * Math.PI; r.tum += (k - r.tum) * Math.min(1, dt * 6); } /* comes to rest on its side or its back */
   }
   /* lie along the ground: the slope's normal, eased */

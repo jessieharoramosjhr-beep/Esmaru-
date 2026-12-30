@@ -58,9 +58,9 @@ HH.lisunaMorning=(()=>{
     }
     M.sun=+sun.toFixed(2);M.tod=tod;
     const sx=-oz,sz=ox,list=[];let mx=0,my=0,mz=0;
-    // Behind her and off to the sides, in the ground the lens looks at past her, never nearer to it than six metres: dark shapes in the thorn. The herd's own model does
-    // not hold up close (27 Dec: a barrel on four sticks, right beside her). Each has a few places to try, the best first.
-    for(const [turn,...spots] of [[.9,[-4.6,3.9],[-3.2,5.2],[-6.2,2.4],[-1.4,6.4]],[-2.1,[-6.8,-3.6],[-4.8,-4.8],[-2.6,-6.2],[-1.2,-6.8]],[2.6,[-7.8,1.6],[-6.6,5.6],[-7.2,-5.4],[-2.2,7.2]]]){
+    // Behind her and off to the sides, in the ground the lens looks at past her. The first of them is near enough to see it chew (30 Dec: the herd has a body that holds up
+    // close now; until then none stood nearer than six metres). Each has a few places to try, the best first.
+    for(const [turn,...spots] of [[.9,[-1.7,2.5],[-1.5,-2.6],[-2.6,2.9],[-2.4,-3.1],[-4.6,3.9],[-3.2,5.2],[-6.2,2.4],[-1.4,6.4]],[-2.1,[-6.8,-3.6],[-4.8,-4.8],[-2.6,-6.2],[-1.2,-6.8]],[2.6,[-7.8,1.6],[-6.6,5.6],[-7.2,-5.4],[-2.2,7.2]]]){
       let x=0,y=0,z=0,ok=false;
       for(const [f,side] of spots){x=q.x+ox*f+sx*side;z=q.z+oz*f+sz*side;y=c117Gy(x,z);if(Math.abs(y-q.y)<1.7&&!solid(x,y,z)&&!list.some(a=>Math.hypot(a.x-x,a.z-z)<1.6)){ok=true;break}}
       if(!ok)continue;

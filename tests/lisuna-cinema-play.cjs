@@ -1042,25 +1042,28 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         await ev(`(()=>{const e=${G},k=${prep}.hunt16.kills[${i}];P.x=(e||k).x+2.2;P.z=(e||k).z+1.6;P.y=c117Gy(P.x,P.z)+.02;P.vx=P.vz=0;return 1})()`);
         for(let k=0;k<12&&!(await J(G+'?.rot16a?.add16>=0'));k++){await paint();await page.waitForTimeout(400)}
         const look=async(stage,days)=>{
-          await ev(`(()=>{const e=${G},r=e.rot16a;for(let d=0;d<${days};d++)ROT16.decay(r,24);r.L=ROT16.lookOf(r);return 1})()`);
+          // Day by day until it has come that far: a cool day (13 °C) leaves a goat fresh that a warm one has swollen. `days` is the most it may take.
+          const took=await ev(`(()=>{const e=${G},r=e.rot16a,O=['fresh','bloat','active','advanced','remains','leather'],w=O.indexOf('${stage}');let d=0;while(d<${days}&&O.indexOf(ROT16.stageOf(r))<w){ROT16.decay(r,24);d++}r.L=ROT16.lookOf(r);return d})()`);
           // Stand 2.7 m off (past the 2.4 m pick-up reach) and look down at it.
           await ev(`(()=>{const e=${G};P.x=e.x+2.2;P.z=e.z+1.6;P.y=c117Gy(P.x,P.z)+.02;P.vx=P.vz=0;P.yaw=Math.atan2(-(e.x-P.x),-(e.z-P.z));P.pitch=Math.atan2(e.y+.2-(P.y+1.6),2.7);return 1})()`);
           await page.waitForTimeout(1500);
           const said=await page.locator('#obj837 p').innerText().catch(()=>'');
           const st=await J(`${A}.stageOf(${G})`),f0=await J(`${A}.STATS.flies`),d0=await J(`${A}.STATS.drawn`);
-          await paint();await paint();
+          for(let k=0;k<8;k++){await paint();if(k>1&&(await J(`${prep}.hunt16.kills[${i}].rot16?.[0]||0`))>1)break;await page.waitForTimeout(200)}
           const tr=await J(`${A}.trace()`),f1=tr.flies,d1=tr.drawn,rec=await J(`${prep}.hunt16.kills[${i}].rot16`);
           if(process.env.DEBUG)console.log(JSON.stringify(await J(`(()=>{const e=${G};return {r:e.rot16a,dead:e.dead,skin:!!e.skin111,car:!!e.carcass72,st:${prep}.hunt16.kills[${i}].st,err:${A}.STATS.err,d:HH.openHunt16.debug().live.length}})()`)));
-          console.log('rot',stage,st,'add',rec,'said:',said,'drawn',d1-d0,'flies',f1-f0);
+          console.log('rot',stage,st,'after',took,'days, add',rec,'said:',said,'drawn',d1-d0,'flies',f1-f0);
           await shot('rot-'+stage);
           return {st,said,flies:f1-f0,drawn:d1-d0,rec};
         };
-        let r=await look('bloat',1);
-        assert.ok(['bloat','active'].includes(r.st),'a day on, it has turned');assert.ok(r.drawn>0,'drawn with the rot look');
+        let r=await look('bloat',3);
+        assert.ok(['bloat','active'].includes(r.st),'within three days it has turned');assert.ok(r.drawn>0,'drawn with the rot look');
         assert.ok(r.rec&&r.rec[0]>0,'the rot is on its record (survives a reload)');
-        r=await look('active',2);assert.ok(['active','advanced'].includes(r.st));assert.ok(r.flies>0,'flies over it');
+        r=await look('active',5);assert.ok(['active','advanced'].includes(r.st));
+        // 055zzzzzb draws the ground and the flies of animals too now; it counts them anew in every picture.
+        const f16=await J('typeof BODY16!=="undefined"&&BODY16.on?[BODY16.flies,BODY16.err]:null');console.log('flies',f16);assert.ok(f16?f16[0]>0&&!f16[1]:r.flies>0,'flies over it');
         assert.match(r.said,/flies|smell|swelling|stiff/,'she says so as she passes');
-        r=await look('remains',12);assert.ok(['remains','leather'].includes(r.st),'bones or leather in the end');
+        r=await look('remains',24);assert.ok(['remains','leather'].includes(r.st),'bones or leather in the end');
         console.log('PASS animals rot: stages, look, flies, her thoughts, kept on the record');
       }else if(PART==='stones'){
         // Hunting (055zzzy): stone a guanil, finish it, shoulder it home to Mother; leave a lizard; the third morning.
@@ -1179,10 +1182,10 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         await near('(()=>{const q='+prep+'.goats16;return {x:q.x+Math.sin(q.a)*2,y:q.y,z:q.z+Math.cos(q.a)*2}})()');
         await ev('(()=>{const q='+prep+'.goats16;P.yaw=c117Yaw(q.x-P.x,q.z-P.z);return 1})()');
         await page.waitForTimeout(600);for(let k=0;k<6;k++)await paint();await shot('goats-oren');
-        for(let k=0;k<40&&!(await page.isVisible('#lisunaNight'));k++){if(k%8===0)await press(pad.Y);await page.waitForTimeout(250)}
-        // The talk is acted now: it goes on with the pictures, and the answer comes when he has said his piece (30 Dec 2026).
+        for(let k=0;k<6&&!/high goats/.test(await title());k++){await press(pad.Y);await page.waitForTimeout(1200)}
+        // The talk is acted now: the answer comes when he has said his piece (30 Dec 2026).
         const answer=()=>page.evaluate(()=>[...document.querySelectorAll('#lisunaNight nav button')].some(b=>b.offsetParent&&b.innerText));
-        for(const until=Date.now()+60000;Date.now()<until&&!(await answer());){await paint();await page.waitForTimeout(150)}
+        for(const until=Date.now()+60000;Date.now()<until&&!(await answer());)await page.waitForTimeout(150);   // no pictures meanwhile: each one here holds the page for seconds and the talk stands still
         assert.ok(await answer(),'Oren has said his piece');
         assert.match(await title(),/high goats/);await page.waitForTimeout(1500);await shot('goats-talk');
         await press(pad.A);await page.waitForTimeout(900);
@@ -1219,7 +1222,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
         if(process.env.SHARP)await press(pad.DOWN);
         await press(pad.A);await page.waitForTimeout(900);await press(pad.A);await page.waitForTimeout(600);
         assert.equal(await ev('HH.shore18.state().lisuna.story.prep16.family.oren'),process.env.SHARP?-1:1);
-        assert.equal(await ev('ents.filter(e=>e.lisuna16).length'),0,'the goats leave with the round-up');
+        assert.equal(await ev('ents.filter(e=>e.lisuna16&&e.h16!==undefined).length'),0,'the goats leave with the round-up');   // the wild band up the slope stays: it is lisuna16 too
         console.log('PASS brought Oren’s goats down under the rock and saved the reply');
       }else if(PART==='pool'){
         console.log('shore',await ev('SEA119.gath.length'));
@@ -1905,7 +1908,8 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.ok(rumbles.length>0,'the rope is felt in the pad');
       console.log('scene',await title());
       if(/Before first light|failed|sits down/i.test(await page.locator('#lisunaNight p').textContent()))throw new Error('the rope walk did not reach the trees: '+await page.locator('#lisunaNight p').textContent());
-      assert.match(await title(),/The treeline \/ Dara/);
+      // No name under it: Dara's words are not meant for her, and since the scene is acted a name stands only where somebody is heard (30 Dec 2026).
+      assert.match(await title(),/^The treeline/);
       const c=await cine();console.log(c);
       assert.ok(c.inner.includes('name'),'the name is unheard');
       assert.equal(c.ducked,true,'the island falls silent while Dara speaks');
@@ -1924,7 +1928,8 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.ok(still.goats>=2,'Oren\'s goats are there');
       await page.waitForTimeout(3500);await paint();await shot('quiet-morning');
       await page.waitForFunction(()=>/tell Mother/.test(document.querySelector('#lisunaNight h2')?.textContent||''),null,{timeout:20000});
-      const card=await page.locator('#lisunaNight p').textContent();console.log('card',JSON.stringify(card));
+      // the words come one after the other now, as she thinks them (055zzzzzzl): read them while they do
+      let card='';for(const until=Date.now()+25000;Date.now()<until&&!/Where the bowl is/.test(card);){const now=(await J('HH.lisunaMorning.debug()')).card||'';if(!card.endsWith(now)){card+=' '+now;console.log('she thinks',JSON.stringify(now),'on the page:',JSON.stringify(await page.evaluate(()=>[...document.body.querySelectorAll('*')].filter(e=>!e.children.length&&e.offsetParent&&/Where the bowl/.test(e.textContent)).map(e=>(e.id||e.className||e.tagName)))))}await page.waitForTimeout(150)}
       assert.match(card,/Where the bowl is/);
       await shot('quiet-card');
       await focusAndPress(/Go in/);
