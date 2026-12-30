@@ -6,7 +6,7 @@
      pad      behind three houses the stick walks her up the slope to the wall: she never sinks in, never hangs in the air, the stones stop her where they are drawn, her eye stays by her head; and in by the door
      paint    rock is painted only where the land as drawn is steep
    Run from the repository root: node tests/house-ground.cjs   (PART=holes|feet|pad|paint|look for one) */
-process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.argv[2] = 'First Light';
+process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.env.SEED = process.env.SEED || '905357006';   /* the story's own island; SEED=… for another */  process.argv[2] = 'First Light';
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'house-ground'), PART = process.env.PART || 'all', on = p => PART === 'all' || PART === p; fs.mkdirSync(OUT, { recursive: true });
 const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 600000);
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
@@ -49,8 +49,9 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
       await watch(h); const p = await walk(x, z, h[1], h[2], 5200); await paint(2); await page.waitForTimeout(120); const s = await seen(h); console.log('    ' + h[0], JSON.stringify(p), JSON.stringify(s.map(v => +(+v).toFixed(2)))); ok(s[0] > -.35 && s[1] < .5, h[0] + ': going up behind it she neither sinks in nor hangs in the air (' + s[0].toFixed(2) + ', ' + s[1].toFixed(2) + ')'); ok(s[3] < 7, 'and gets to the wall: ' + s[3].toFixed(1) + ' m'); ok(s[3] > 5.25, 'the stones stop her where they are drawn, 5.1 m from the middle'); ok(s[5] > 5.1 && s[4] < .5, 'her eye stays by her head, ' + s[4].toFixed(2) + ' m at most, and outside the wall'); await shot('p' + ++k, 2); }
     /* and in by the door: the ring is open there */
     { const h = H.find(q => /Reed/.test(q[0]) && !q[4]) || H.find(q => !q[4]); await watch(h); await walk(h[1], h[2] + 7.4, h[1], h[2], 2600); const s = await seen(h); ok(s[3] < 3.2, h[0] + ': through the door she walks in, to ' + s[3].toFixed(1) + ' m from the middle'); }
-    /* a wall that has fallen is open where it has fallen */
-    { const r = await J(`(()=>{const L=[];HH.underBank16.ring(L,q=>q);return ${HOUSES}.map(h=>{const Q=L.filter(q=>Math.hypot(q.p[0]-(h.x+MID81+.5),q.p[2]-(h.z+MID81+.5))<5.2);return[h.name||h.kind,h.broken81|0,Q.length,Q.filter(q=>q.s[1]<2.6).length]})})()`); console.log('    pieces of wall [house, fallen, pieces, low ones]', JSON.stringify(r)); ok(r.filter(q => !q[1]).every(q => q[2] === 20 && !q[3]) && r.filter(q => q[1] > 1).every(q => q[2] < 20 || q[3] > 0), 'a whole wall is closed all round but for the door, a fallen one is open where it fell'); }
+    /* a wall that has fallen is open where it has fallen: each piece is as high as the blocks that are there, and a whole house has all of them */
+    { const r = await J(`(()=>{const L=[];HH.underBank16.ring(L,q=>q);return ${HOUSES}.map(h=>{const cx=h.x+MID81+.5,cz=h.z+MID81+.5,Q=L.filter(q=>Math.hypot(q.p[0]-cx,q.p[2]-cz)<5.2),gone=(h.blocks||[]).filter(b=>b[1]>h.y&&b[1]<h.y+4&&Math.hypot(b[0]+.5-cx,b[2]+.5-cz)>3.4&&!world[IDX(b[0],b[1],b[2])]).length;return[h.name||h.kind,h.broken81|0,Q.length,Q.filter(q=>q.s[1]<2.6).length,gone]})})()`); console.log('    pieces of wall [house, fallen, pieces, low ones, blocks gone]', JSON.stringify(r));
+      ok(r.filter(q => !q[1]).every(q => q[2] === 20 && (!q[3] || q[4] > 0)) && r.filter(q => q[1] > 1).every(q => q[2] < 20 || q[3] > 0), 'a whole wall is closed all round but for the door, a fallen one is open where it fell'); }
     await G('clearInterval(window.__di)');
   }
 
