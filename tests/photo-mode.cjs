@@ -1,5 +1,5 @@
-/* The studio (HH.photo16, docs/PHOTO-MODE.md) from the player's side: nothing of it is there until it is asked for; the word on the Cheats page puts a button in the pause menu; it opens, takes a picture,
-   closes, and leaves the game as it was: the same functions' results, the clock running, no hook left busy, no page errors.
+/* The studio (HH.photo16, docs/PHOTO-MODE.md) for whoever may use it: nothing of it is there until then; the button stands in the pause menu; it opens, takes a picture,
+   closes, and leaves the game as it was (that nobody else gets in: studio-lock.cjs): the same functions' results, the clock running, no hook left busy, no page errors.
      node tests/photo-mode.cjs                  picture: qa/photo/studio-open.png */
 'use strict';
 const http = require('http'), fs = require('fs'), path = require('path'), { chromium } = require('playwright'), R = path.join(__dirname, '../game'), Q = path.join(__dirname, '../qa/photo');
@@ -13,8 +13,7 @@ const T = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', 
   await until('HH.studio16&&document.querySelector("#screen button")&&!document.getElementById("boot110")'); await ev('S.quality=0;0'); await ev('startGame("creative");0'); await until('running', 240000); console.log('  in the world'); await ev('(paused&&resumeGame(),0)'); await p.waitForTimeout(4000);
   ok(!asked.length && await ev('!HH.photo16&&!HH.studio16.ready'), 'nothing of the studio is loaded while somebody just plays'); ok(!await ev('HH.studio16.allowed()'), 'and it is shut');
   await ev('openPause();0'); await p.waitForTimeout(300); ok(!await ev('!!scr.querySelector("#studio16")'), 'no button in the pause menu');
-  await ev('cheatsScreen72();0'); await p.waitForTimeout(300); const place = await ev('!!scr.querySelector("#code16")'); ok(place, 'a place for a word on the Cheats page'); if (!place) console.log('  ', await ev('JSON.stringify([HH.studio16.err,scr.innerHTML.slice(0,600)])'));
-  await p.evaluate(() => { const i = document.querySelector('#code16'); i.value = 'obscura'; i.dispatchEvent(new Event('change')); }); ok(await ev('HH.studio16.allowed()'), 'the word opens it');
+  await ev('cheatsScreen72();0'); await p.waitForTimeout(300); ok(!await ev('!!scr.querySelector("#code16")'), 'no word on the Cheats page opens it'); await ev('S.studio16=true;0'); ok(await ev('HH.studio16.allowed()'), 'on a machine of ours it is open');
   await ev('openPause();0'); await p.waitForTimeout(300); ok(await ev('!!scr.querySelector("#studio16")'), 'the button stands in the pause menu');
   const was = JSON.parse(await ev('JSON.stringify([P.x,P.z,P.y])')); await p.evaluate(() => document.querySelector('#studio16').click());
   await until('HH.studio16.ready&&HH.photo16&&HH.photo16.on', 60000).catch(() => {}); await p.waitForTimeout(3000); ok(await ev('!!(HH.photo16&&HH.photo16.on)'), 'the studio opens from the button'); console.log('  ', await ev('JSON.stringify([HH.studio16.err,HH.photo16&&HH.photo16.err,HH.photoDesk16&&HH.photoDesk16.err])'));

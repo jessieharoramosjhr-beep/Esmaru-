@@ -28,7 +28,7 @@ HH.titleShore16 = (() => {
   /* ============================ the Story's island, asleep ============================ */
   const H = T.held = { starting: false, asleep: false, hold: false, over: new Map(), night: null, P: null, S: null, keep: null, slot: null, err: null, late: 0 };
   /* every write to the saves is held back until she gets up. While the start itself runs, what it wrote is what it reads */
-  { const P0 = Storage.prototype, g = P0.getItem, s = P0.setItem, r = P0.removeItem, mine = (st, k) => H.starting && (st === window.localStorage || st === window.sessionStorage);
+  { const P0 = Storage.prototype, g = P0.getItem, s = P0.setItem, r = P0.removeItem, mine = (st, k) => H.starting && String(k) !== 'hh_studio16key' && (st === window.localStorage || st === window.sessionStorage);
     P0.setItem = function (k, v) { if (mine(this, k)) { H.over.set(String(k), String(v)); return; } return s.apply(this, arguments); };
     P0.removeItem = function (k) { if (mine(this, k)) { H.over.set(String(k), null); return; } return r.apply(this, arguments); };
     P0.getItem = function (k) { if (mine(this, k) && H.over.has(String(k))) return H.over.get(String(k)); return g.apply(this, arguments); }; }

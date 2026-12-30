@@ -113,14 +113,18 @@ for module in (B / 'source/soundtrack').glob('*.js'):
 studio = sorted((B / 'source/studio').glob('*.js'))
 if studio:
     (D / 'studio').mkdir(exist_ok=True)
+    # Two files from the one source. studio.js is the makers' (only on a device with the key). photo.js is the players' Photo mode (Jessie, 30 Dec 2026: "don't add the stuff that can actually
+    # change the game, just the photo stuff"): whole files are left out, and whatever stands behind `if (MAKER)` is cut out of the others, so it is not in what players are sent.
+    MAKERS = {'05d-last-minute.js', '06b-people.js', '11-scenes.js', '12-mission.js', '14-solid.js'}
+    assert MAKERS <= {p.name for p in studio}, 'a file of the studio has another name now: see to it that players do not get it'
     whole = D / '.studio.tmp.js'
-    whole.write_text(''.join(p.read_text(encoding='utf-8') for p in studio), encoding='utf-8', newline='')
-    try:
-        subprocess.run([e, str(whole), '--minify-whitespace', '--legal-comments=none', '--charset=utf8', '--log-level=error',
-                        '--log-override:assign-to-constant=error', '--outfile=' + str(D / 'studio/studio.js')], check=True)
-    finally:
-        whole.unlink(missing_ok=True)
-    print(f'Built game/studio/studio.js from {len(studio)} files in source/studio/.')
+    for out, parts, more in (('studio.js', studio, ['--define:MAKER=true']), ('photo.js', [p for p in studio if p.name not in MAKERS], ['--define:MAKER=false', '--minify-syntax'])):
+        whole.write_text(''.join(p.read_text(encoding='utf-8') for p in parts), encoding='utf-8', newline='')
+        try:
+            subprocess.run([e, str(whole), '--minify-whitespace', '--legal-comments=none', '--charset=utf8', '--log-level=error', '--log-override:assign-to-constant=error', *more, '--outfile=' + str(D / 'studio' / out)], check=True)
+        finally:
+            whole.unlink(missing_ok=True)
+        print(f'Built game/studio/{out} from {len(parts)} files in source/studio/.')
 
 # 5. The list the offline copy goes by (game/sw.js): every file of this build, a fingerprint of its content and its size.
 #    After everything else is written: a file whose fingerprint is not the listed one is never kept.

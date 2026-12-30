@@ -1,0 +1,53 @@
+{
+ "label": "E S M A R U   /   30 DECEMBER 2026   •   PHOTO MODE FOR PLAYERS, THE STUDIO FOR US",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Photo mode for players; the studio stays with us",
+   "sections": [
+    [
+     "Jessie's direction, 30 December 2026",
+     "\"Make sure players can't access the dev tool it's too risky now that it can change actual game scenes.\" Earlier pages that say players open it with a word on the Cheats page no longer hold."
+    ],
+    [
+     "Who gets in",
+     "A device that was given Jessie's key, once: by a link, or typed after seven taps on the word \"Settings\". The game's files hold only a one-way sum of the key. The developer tools in Settings do not open the studio, and nothing of it is sent to anybody without the key."
+    ],
+    [
+     "For agents",
+     "A game served from your own machine needs no key: docs/STUDIO-GUIDE.md. Never add another way in, and never write the key into the repository. tests/studio-lock.cjs plays a player at a public address who tries every way."
+    ],
+    [
+     "What it can change",
+     "Only the device it is used on. A change reaches everybody only when an agent puts it into the repository."
+    ],
+    [
+     "Photo mode",
+     "\"Upgrade our photo tool in game with the tools in the dev tool but don't add the stuff that can actually change the game, just the photo stuff.\" In the pause menu, where Cinema mode stood: camera and lens, depth of field, sun and moon, lamps, light painted by hand, shine, weather, freezing, and the pose, hands and face of whoever is there. Cinema mode's moving shots are reached from its Camera page. Nothing of the island, the story or the saved game changes."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "The door of the studio, and two tools from one source",
+   "sections": [
+    [
+     "How it is shut",
+     "source/main/055zzzzzzzx-studio-door.js. LOCK is SHA-256 of PBKDF2 (SHA-256, 310 000 rounds) of the key. A device keeps the middle sum, which only the key gives. tools/photo/new-key.cjs makes a new key and writes only the new LOCK; every device then needs the new key once."
+    ],
+    [
+     "Rules",
+     "load(), open() and the desk each ask allowed() for themselves. A studio scene that is part of the game brings the studio for its own playing only: it keeps no minutes and opens for nobody."
+    ],
+    [
+     "What it cannot do",
+     "The repository is public. Somebody who builds their own copy of the game has the studio in that copy. They cannot change the live game with it."
+    ],
+    [
+     "Two files from one source",
+     "build.py makes studio.js (all of it) and photo.js (the players'). Files listed in MAKERS are left out of the second and code behind if (MAKER) is cut away. Whoever adds a tool to the studio decides which it is; in doubt it is for makers only. tests/photo-player.cjs checks it."
+    ]
+   ]
+  }
+ }
+}
