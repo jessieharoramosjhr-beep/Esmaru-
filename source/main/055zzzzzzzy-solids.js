@@ -65,6 +65,9 @@ HH.solid16 = (() => {
     for (const s of all) try { if (s.on && s.on.who) LIVE.push({ s, o: make(s, null), t: -1e9 }); else if (s.on && s.on.prop) (byProp || (byProp = [])).push(s); else if (s.seed == null || s.seed === SEED) L.push(make(s, null)); } catch (e) { bad('shape', e); }
     if (byProp) for (const p of props) for (const s of byProp) if (p.tid === s.on.prop) L.push(make(s, M.frame(p))); for (const s of M.shot) L.push(s); for (const f of M.more) try { f(L, make, M.frame); } catch (e) { bad('more', e); } for (const o of L) { put(o); if (o.open) opens++; } M.n = L.length; M.any = !!(L.length || LIVE.length);
   }
+  /* a new island: the shapes of the old one go with it. standOK asks without looking which island they are from, and a story begun after another found no room for its beds, or no way for the parcel, and broke off at the landing (30 Dec 2026, tests/story-after-story.cjs) */
+  M.clear = () => { L = []; LIVE = []; NET = new Map(); opens = 0; M.n = 0; M.any = false; M.stale = true; };
+  if (typeof generate === 'function') { const was = generate; generate = function () { M.clear(); return was.apply(this, arguments); }; }
   M.gather = gather; const fresh = () => { if (M.stale || pn !== props.length || sd !== SEED) gather(); };
   const cellOf = (x, z) => NET.get(floor(x / CELL) + floor(z / CELL) * 4096), clockNow = () => performance.now();
   /* the parts of somebody's body move with them: where they were drawn last. Only asked while there is such a shape */
