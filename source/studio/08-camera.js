@@ -1,0 +1,67 @@
+/* ===================== [PHOTO CAMERA 16] BEGIN · owner claudeA · HH.photoCamera16 =====================
+   The camera itself: what a photographer has in the hand and in the bag.
+
+   Jessie, 30 Dec 2026: "a depth of field slider, that would be really good, yeah. Basically, add all the tools that a professional photographer would have, so that we could use that in the photo dev tool."
+
+   Written in the shot's cam: fov (or in millimetres through mm()), f the aperture number, sh the shutter in seconds, iso, mode 'auto' | 'manual', comp (stops), wb (kelvin), tint, nd (stops of a grey filter),
+   pol (polariser, 0 to 1), veil (a diffusion filter), grad { stops, at, soft }, flare, ca (colour at the edges), bend (barrel + or cushion -), blades (corners of the opening, 0 round), oval (1 round, up to 2: the
+   tall soft lights of a cinema lens), tilt (degrees the plane of sharpness leans), film (a look), aspect.
+   How the numbers work, as on a full frame camera (36 x 24 mm):
+     angle       2 atan(half the film / focal length)                                          the opening   focal length / f, in mm: that is what cam.blur is made of
+     exposure    EV = log2(f² / seconds) at ISO 100, one more for each doubling of ISO [S: Exposure value, Wikipedia; ISO 2720]. The light there is, in EV: 15 in the sun, 12 at a low sun, 7 at dusk, 5 by a fire, -2 under
+                 a full moon [S for the usual table; G for what lies between]. In auto the picture stays as bright as it is and the camera says which shutter it would take; in manual it gets as bright as the three say
+     sharp from  s(H - f)/(H + s - 2f) to s(H - f)/(H - s), H = f²/(N c) + f, c = .03 mm  [S: any handbook of optics; c is the usual figure for full frame]
+     shutter     the picture is taken over that time: waves, leaves, hair and people go on moving through it. Seconds make water smooth, as they do in the world
+     ISO         grain, doubling with every two stops */
+HH.photoCamera16 = (() => {
+  'use strict';
+  const S = HH.photo16, M = { err: null }; if (!S || !S.open) return M; const { min, max, sqrt, atan, tan, pow, log2, hypot, abs, PI, floor, round, cos, sin } = Math, RAD = PI / 180, cl = (v, a, b) => v < a ? a : v > b ? b : v;
+  const asp = () => { const s = S.shot && S.shot.size || [3, 2]; return s[0] / s[1]; };
+  M.fov = (mm, a) => { a = a || asp(); return +(2 * atan((a >= 1 ? 18 / a : 18) / mm) / RAD).toFixed(3); }; M.mm = (fov, a) => { a = a || asp(); return (a >= 1 ? 18 / a : 18) / tan(fov * RAD / 2); };
+  M.LENSES = [[16, 'Ultra wide'], [24, 'Wide'], [35, 'Street'], [50, 'What the eye sees'], [85, 'Portrait'], [105, 'Close-up'], [135, 'Long portrait'], [200, 'Far away']]; M.STOPS = [1.2, 1.4, 1.8, 2, 2.8, 4, 5.6, 8, 11, 16, 22]; M.SHUTTERS = [1 / 4000, 1 / 2000, 1 / 1000, 1 / 500, 1 / 250, 1 / 125, 1 / 60, 1 / 30, 1 / 15, 1 / 8, 1 / 4, 1 / 2, 1, 2, 4, 8, 15, 30]; M.ISOS = [50, 100, 200, 400, 800, 1600, 3200, 6400, 12800];
+  M.ASPECTS = { '16:9': 16 / 9, '3:2': 1.5, '4:3': 4 / 3, '1:1': 1, '4:5': .8, '2:3': 2 / 3, '9:16': 9 / 16, '1.85:1': 1.85, '2.39:1': 2.39 };
+  M.say = s => s >= .35 ? +s.toFixed(1) + ' s' : '1/' + round(1 / s);
+  /* how much light there is, in EV at ISO 100 */
+  M.meter = () => { const s = S.shot, at = S.sunAt(), e = at.el, w = s.weather || {}, l = [[-18, -2 - (1 - at.moon.full) * 3], [-8, 0], [-4, 4], [-1, 8], [3, 11], [10, 13], [25, 14.6], [60, 15]]; let v = l[l.length - 1][1]; for (let i = 1; i < l.length; i++) if (e < l[i][0]) { const t = cl((e - l[i - 1][0]) / (l[i][0] - l[i - 1][0]), 0, 1); v = l[i - 1][1] + (l[i][1] - l[i - 1][1]) * t; break; } v -= max(w.rain || 0, (w.fog || 0) * .7, w.snow ? .4 : 0) * 2.6; if ((s.lamps || []).some(q => !q.off && q.i !== 0)) v = max(v, 6); return +v.toFixed(2); };
+  /* the shutter the camera takes by itself */
+  M.auto = c => { const N = c.f || 4, t = N * N / pow(2, M.meter() + log2((c.iso || 100) / 100) - (c.nd || 0) + (c.comp || 0)); return cl(t, 1 / 8000, 30); };
+  /* stops brighter or darker than the light of the place: what the darkroom is told */
+  M.stops = c => c.mode === 'manual' && c.sh ? cl(M.meter() - log2((c.f || 4) ** 2 / c.sh) + log2((c.iso || 100) / 100) - (c.nd || 0), -8, 8) : c.comp || 0;
+  M.opening = c => c.f ? M.mm(c.fov) / c.f : c.blur || 0; M.time = c => c.sh ? c.sh : 0;
+  M.sharp = c => { const f = M.mm(c.fov), N = c.f || (c.blur ? f / c.blur : 64), s = S.focus() * 1000, H = f * f / (N * .03) + f; return [s * (H - f) / (H + s - 2 * f) / 1000, s >= H ? Infinity : s * (H - f) / (H - s) / 1000]; };
+  /* white: what light counts as white. 5600 is daylight; set it to 3200 and a flame looks white and the day blue */
+  const black = k => { k = cl(k, 1500, 15000) / 100; const r = k <= 66 ? 1 : cl(1.2929 * pow(k - 60, -.1332), 0, 1), g = k <= 66 ? cl(.39008 * Math.log(k) - .63184, 0, 1) : cl(1.1299 * pow(k - 60, -.0755), 0, 1), b = k >= 66 ? 1 : k <= 19 ? 0 : cl(.54321 * Math.log(k - 10) - 1.19625, 0, 1); return [r, g, max(b, .05)]; };
+  M.white = c => { if (!c.wb && !c.tint) return null; const a = black(5600), b = black(c.wb || 5600), g = [a[0] / b[0], a[1] / b[1], a[2] / b[2]].map(v => pow(v, .9)), t = (c.tint || 0) * .22; g[1] *= 1 - t; const l = g[0] * .3 + g[1] * .59 + g[2] * .11; return g.map(v => v / l); };
+
+  /* ---------- looks ---------- */
+  M.FILMS = { 'As it is': {}, 'Warm portrait': { con: 1.04, sat: .96, vib: .1, lift: [.012, .008, .004], light: [.03, .015, -.02], dark: [.012, .004, .006], shoulder: .74 }, 'Cool morning': { con: .98, sat: .86, dark: [-.004, .008, .026], light: [-.012, .002, .016] }, 'Slide': { con: 1.2, sat: 1.18, pivot: .4, shoulder: .84, toe: .04 }, 'Faded print': { con: .86, sat: .78, lift: [.05, .042, .03], light: [.01, 0, -.03], shoulder: .7 }, 'Night cinema': { con: 1.12, sat: .92, dark: [-.014, .008, .03], light: [.05, .02, -.03], toe: .05, shoulder: .78 }, 'By the fire': { con: 1.08, sat: 1.02, gain: [1.08, 1, .9], dark: [.014, .002, -.004], light: [.04, .015, -.03], shoulder: .74 }, 'Sea and slate': { con: 1.06, sat: .74, dark: [-.008, .006, .016], light: [-.006, .006, .008], toe: .035 }, 'Golden hour': { con: 1.03, sat: 1.06, gain: [1.07, 1, .88], light: [.03, .012, -.03], shoulder: .72 }, 'Black and white': { sat: 0, con: 1.14, toe: .03, shoulder: .8 }, 'Soft black and white': { sat: 0, con: .94, lift: [.03, .03, .03], shoulder: .72 }, 'Old plate': { sat: 0, con: .98, lift: [.07, .045, .012], light: [.02, 0, -.06], vig: .5, shoulder: .7 }, 'Bleached': { sat: .5, con: 1.28, shoulder: .84, toe: .05 } };
+  /* the grade that the camera and the shot give together */
+  M.grade = g => { const s = S.shot, c = s.cam, f = M.FILMS[c.film] || null, o = Object.assign({}, f, g || s.grade); if (f && (g || s.grade)) for (const k of ['con', 'sat']) if (f[k] != null && (g || s.grade)[k] != null) o[k] = f[k] * (g || s.grade)[k]; o.ev = (o.ev || 0) + M.stops(c); const w = M.white(c); if (w) { const G = o.gain || [1, 1, 1]; o.gain = [G[0] * w[0], G[1] * w[1], G[2] * w[2]]; } if (c.iso) o.grain = max((g || s.grade).grain ?? 0, .0055 * sqrt(c.iso / 100)); if (c.veil) { o.bloom = max(o.bloom || 0, c.veil * .5); o.bloomR = max(o.bloomR || 0, .03 + c.veil * .03); o.bloomAt = min(o.bloomAt ?? .55, .42); } return o; };
+
+  /* ---------- the glass ---------- */
+  /* what the lens does to the light before the film: bent lines, colours that part at the edges, a dark filter over the sky, the flare of a sun in the picture. The light itself is kept, so the darkroom can start again */
+  let memo = null; const PJ = [0, 0, 0, 0];
+  function sunIn(w, h) { const s = M.lit || S.lit; if (!s) return null; const d = s.useSun ? s.sunT || s.D : s.moonV; if (!d) return null; for (let i = 0; i < 4; i++) PJ[i] = VP[i] * d[0] + VP[4 + i] * d[1] + VP[8 + i] * d[2]; if (PJ[3] <= .05) return null; return { x: (PJ[0] / PJ[3] * .5 + .5) * w, y: (.5 - PJ[1] / PJ[3] * .5) * h, moon: !s.useSun, up: d[1] }; }
+  const VP = new Float32Array(16); M.note = () => { VP.set(mVP); M.lit = S.lit; };
+  M.glass = function (A) {
+    const c = S.seen(), q = S.shot.cam, set = [q.ca || 0, q.bend || 0, q.flare || 0, JSON.stringify(q.grad || 0), q.blades || 0]; if (!q.ca && !q.bend && !q.flare && !q.grad) return A.d; const key = A.n + '|' + A.stamp + '|' + set.join(); if (memo && memo.key === key && memo.of === A.d) return memo.d; void c; const { w, h, n } = A; let d = A.d;
+    if (q.ca || q.bend) { const o = new Float32Array(d.length), K = (q.bend || 0) * .16, CA = (q.ca || 0) * .006, cx = (w - 1) / 2, cy = (h - 1) / 2, R2 = cx * cx + cy * cy, edge = K > 0 ? 1 / (1 + K) : 1; for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++) { const dx = x - cx, dy = y - cy, r2 = (dx * dx + dy * dy) / R2, k = (1 + K * r2) * edge; for (let ch = 0; ch < 3; ch++, i++) { const m = k * (1 + (ch - 1) * CA * r2), X = cl(cx + dx * m, 0, w - 1.001), Y = cl(cy + dy * m, 0, h - 1.001), a = X | 0, b = Y | 0, fx = X - a, fy = Y - b, p = (b * w + a) * 3 + ch; o[i] = (d[p] * (1 - fx) + d[p + 3] * fx) * (1 - fy) + (d[p + w * 3] * (1 - fx) + d[p + w * 3 + 3] * fx) * fy; } } d = o; }
+    if (q.grad) { if (d === A.d) d = d.slice(); const g = q.grad, at = (g.at ?? .4) * h, so = max(.02, g.soft ?? .3) * h; for (let y = 0; y < h; y++) { const t = cl((at + so / 2 - y) / so, 0, 1), m = pow(2, -(g.stops || 1) * t * t * (3 - 2 * t)); for (let i = y * w * 3, e = i + w * 3; i < e; i++) d[i] *= m; } }
+    if (q.flare) { const s = sunIn(w, h); if (s && s.x > -w * .3 && s.x < w * 1.3 && s.y > -h * .5 && s.y < h * 1.3) { if (d === A.d) d = d.slice(); const inx = round(s.x), iny = round(s.y); let see = .55; if (inx > 2 && iny > 2 && inx < w - 3 && iny < h - 3) { let b = 0, m = 0; for (let j = -2; j < 3; j++) for (let i = -2; i < 3; i++) { const p = ((iny + j) * w + inx + i) * 3; b += (A.d[p] + A.d[p + 1] + A.d[p + 2]) / 3 / n; m++; } see = cl((b / m - .55) / .35, 0, 1); } const F = q.flare * see * n * (s.moon ? .15 : 1), col = s.moon ? [.8, .9, 1] : s.up < .3 ? [1, .72, .42] : [1, .94, .84];
+      if (F > .001) { const veil = hypot(w, h) * .55, st = q.blades ? q.blades * (q.blades % 2 ? 2 : 1) : 14; for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i += 3) { const dx = x - s.x, dy = y - s.y, r = hypot(dx, dy), a = Math.atan2(dy, dx), v = .10 * pow(max(0, 1 - r / veil), 2.4) + .5 * Math.exp(-r / (h * .035)) + .16 * pow(abs(cos(a * st / 2)), 60) * Math.exp(-r / (h * .16)); d[i] += v * F * col[0]; d[i + 1] += v * F * col[1]; d[i + 2] += v * F * col[2]; }
+        /* light thrown to and fro between the glasses: rings on the line through the middle */ const mx = w / 2 - s.x, my = h / 2 - s.y; for (const [t, r, C, p] of [[.55, .022, [.5, .9, .7], .05], [.86, .045, [1, .7, .4], .028], [1.28, .016, [.6, .8, 1], .06], [1.5, .07, [.5, .75, 1], .02], [1.9, .11, [1, .6, .35], .016], [2.25, .035, [.55, 1, .7], .035]]) { const X = s.x + mx * t, Y = s.y + my * t, R = r * h, N = q.blades || 0; for (let y = max(0, floor(Y - R)); y < min(h, Y + R); y++) for (let x = max(0, floor(X - R)); x < min(w, X + R); x++) { const dx = x - X, dy = y - Y; let e = hypot(dx, dy) / R; if (N > 3) { const a = Math.atan2(dy, dx), sg = 2 * PI / N; e = e * cos(((a % sg) + sg) % sg - sg / 2) / cos(PI / N); } if (e >= 1) continue; const v = F * p * (.55 + .45 * pow(e, 4)) * min(1, (1 - e) * 9), i = (y * w + x) * 3; d[i] += v * C[0]; d[i + 1] += v * C[1]; d[i + 2] += v * C[2]; } } } } }
+    memo = { key, d, of: A.d }; return d; };
+  /* where in the opening an exposure looks through: a round hole, one with corners, or an oval one. The soft lights in a picture have the shape of the hole */
+  M.hole = (j, c) => { const N = c.blades || 0; if (N > 3) { const a = Math.atan2(j.ly, j.lx), sg = 2 * PI / N, k = cos(PI / N) / cos(((a % sg) + sg) % sg - sg / 2); j.lx *= k; j.ly *= k; } if (c.oval > 1) j.lx /= c.oval; };
+  /* the polariser takes the shine of the sky: it goes deeper, and the haze thins */
+  { const was = skyState; skyState = function () { const s = was.apply(this, arguments), p = S.on && C117.depth && S.shot && S.shot.cam.pol; if (p) { for (let i = 0; i < 3; i++) { s.top[i] *= 1 - p * [.42, .34, .2][i]; s.hor[i] *= 1 - p * .12; } } return s; }; }
+
+  /* ---------- several at once ---------- */
+  /* bracketing: the same picture a step darker, right and a step lighter. A burst: n pictures, a tenth of a second apart, of what moves */
+  M.bracket = async (o, step) => { const g = S.shot.grade || {}, first = await S.take(o); step = step || 1.5; return [S.develop(Object.assign({}, g, { ev: (g.ev || 0) - step })), first, S.develop(Object.assign({}, g, { ev: (g.ev || 0) + step }))]; };
+  M.burst = async (o, n, dt) => { const out = [], t0 = performance.now(); for (let i = 0; i < (n || 5); i++) out.push(await S.take(Object.assign({}, o, { clock: t0 + i * (dt || 100), settle: i ? false : undefined, file: i ? false : undefined }))); return out; };
+  /* what is in the picture, dark to light: 64 heaps, and how much of it is lost in black or in white */
+  M.tones = (px, n) => { const h = new Float32Array(64); let b = 0, w = 0; for (let i = 0; i < n * 4; i += 4) { const l = (px[i] * .3 + px[i + 1] * .59 + px[i + 2] * .11) | 0; h[l >> 2]++; if (l < 3) b++; else if (l > 252) w++; } let m = 1; for (let i = 0; i < 64; i++) m = max(m, h[i]); for (let i = 0; i < 64; i++) h[i] /= m; return { h, black: b / n, white: w / n }; };
+  return M;
+})();
+/* ===================== [PHOTO CAMERA 16] END ===================== */

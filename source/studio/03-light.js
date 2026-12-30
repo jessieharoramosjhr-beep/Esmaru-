@@ -59,7 +59,7 @@ HH.photoLight16 = (() => {
 
   /* ---------- the world's shaders learn it, and forget it ---------- */
   const GLX = `
-uniform vec4 uPhA[${N}],uPhB[${N}],uPhC[${N}],uPhD[${N}];uniform sampler2D uPhS;uniform vec4 uPhQ;uniform vec4 uEr[32];uniform float uErN;
+uniform vec4 uPhA[${N}],uPhB[${N}],uPhC[${N}],uPhD[${N}];uniform sampler2D uPhS;uniform vec4 uPhQ;uniform vec4 uEr[64];uniform float uErN;
 L116Q float phZ(L116Q vec2 u,vec2 o){return l116u(texture2D(uPhS,o+clamp(u,.003,.997)*.5));}
 /* how much of a lamp gets to w: 1 at what it is aimed at when it is set to 100 %, whatever the distance; from there it falls off with the square of the distance, as light does [S], and ends softly at its reach.
    Then its beam, and what stands in it. P lamp and reach, A where it looks and its outer edge, B its right hand and inner edge, C which quarter of the sheet, how wide, near and far, S how wide it is itself, -, how far off what it is aimed at stands */
@@ -97,7 +97,7 @@ float phL(vec4 P,vec4 A,vec4 B,vec4 C,vec4 S,L116Q vec3 w){if(P.w<=0.)return 0.;
     if (thing) { if (!put('if(r2<R2){float a=1.-r2/R2,iq=', 'if(r2<R2){float k6=uPhD[i].w>.5?sqrt(' + L('vL116W') + '):-1.;float a=1.-r2/R2,iq=') || !put('vec3 c=uL116PC[i].rgb*a*o1;', 'vec3 c=uL116PC[i].rgb*(k6<0.?a:k6)*o1;')) return null; }
     put('vec3 s5=uL116PC[i].rgb*', 'vec3 s5=uL116PC[i].rgb*(uPhD[i].w>.5?sqrt(' + L('p') + '):1.)*');
     const k = out.search(/vec3 l116Pz\b/); out = out.slice(0, k) + GLX + out.slice(k); const mm = /void\s+main\s*\(\s*\)\s*\{/.exec(out); if (!mm) return null; const e = mm.index + mm[0].length;
-    return out.slice(0, e) + 'if(uErN>.5)for(int i=0;i<32;i++){if(float(i)>=uErN)break;vec4 e16=uEr[i];if(distance(vL116W,e16.xyz)<e16.w)discard;}' + out.slice(e);
+    return out.slice(0, e) + 'if(uErN>.5)for(int i=0;i<64;i++){if(float(i)>=uErN)break;vec4 e16=uEr[i];if(distance(vL116W,e16.xyz)<e16.w)discard;}' + out.slice(e);
   }
   const OLD = new Map(); let UNIT = 0;
   /* built by hand: the game's own builder would teach these sources everything a second time. The corners keep their numbers, so what is bound stays bound */
@@ -131,18 +131,18 @@ float phL(vec4 P,vec4 A,vec4 B,vec4 C,vec4 S,L116Q vec3 w){if(P.w<=0.)return 0.;
     let n = count; if (!own) for (let i = 0; i < N && n < N; i++) if (L116.pl[i * 4 + 3] > 0) { for (let k = 0; k < 4; k++) { PL[n * 4 + k] = L116.pl[i * 4 + k]; PC[n * 4 + k] = QC[0][n * 4 + k] = QC[1][n * 4 + k] = L116.pc[i * 4 + k]; } n++; } for (; n < N; n++) PL[n * 4 + 3] = 0; L116.pl.set(PL); L116.pc.set(PC); L116.ph.fill(0); L116.np = n; return r; }; }
 
   /* ---------- what each shader is told ---------- */
-  const ER = new Float32Array(128); let world = 0;
+  const ER = new Float32Array(256); let world = 0;
   M.bites = [];   /* what the eraser took out of the island itself: [x, y, z, r] in the world */
   function bite(pr, list, n) { const u = pr.u; if (!u.uErN) return; gl.uniform1f(u.uErN, n); if (n) gl.uniform4fv(u['uEr[0]'] || u.uEr, list); }
   { const was = l116Camera; l116Camera = function () { const r = was.apply(this, arguments); if (!S.on || !M.on || !L116.active) return r; try {
-      const seen = sheet && M.tiles ? 1 : 0; gl.activeTexture(gl.TEXTURE0 + UNIT); gl.bindTexture(gl.TEXTURE_2D, sheet ? sheet.t : null); gl.activeTexture(gl.TEXTURE0); world = min(32, M.bites.length); for (let i = 0; i < world; i++) ER.set(M.bites[i], i * 4);
+      const seen = sheet && M.tiles ? 1 : 0; gl.activeTexture(gl.TEXTURE0 + UNIT); gl.bindTexture(gl.TEXTURE_2D, sheet ? sheet.t : null); gl.activeTexture(gl.TEXTURE0); world = min(64, M.bites.length); for (let i = 0; i < world; i++) ER.set(M.bites[i], i * 4);
       for (const pr of OLD.keys()) { const u = pr.u; if (!u.uPhQ && !u['uPhA[0]']) continue; gl.useProgram(pr.p); gl.uniform4fv(u['uPhA[0]'] || u.uPhA, A); gl.uniform4fv(u['uPhB[0]'] || u.uPhB, B); gl.uniform4fv(u['uPhC[0]'] || u.uPhC, C); gl.uniform4fv(u['uPhD[0]'] || u.uPhD, D); if (u.uPhQ) gl.uniform4f(u.uPhQ, S.fast ? 0 : seen, M.lazy ? 0 : 1, S.fast ? 1 : M.lazy ? 4 : M.soft, stamp % 64); if (u.uPhS) gl.uniform1i(u.uPhS, UNIT); if (split && (u['uL116PC[0]'] || u.uL116PC)) gl.uniform4fv(u['uL116PC[0]'] || u.uL116PC, QC[pr.who16]); bite(pr, ER, pr.who16 || pr.thing16 ? 0 : world); }
       stamp++; gl.useProgram(progT.p); } catch (e) { bad('camera', e); } return r; }; }
 
   /* ---------- the eraser: bites out of one body or one thing ---------- */
   /* they are kept where they were bitten: on a bone, or in the thing's own metres, so they stay gone from every side and go along when it moves. { b: bone, p, r } */
-  const BT = new Float32Array(128); function onBody(a) { const L = a.p.erase; let n = 0; for (const e of L) { if (n >= 32) break; const m = (e.b || 0) * 16, W = a.W, k = n * 4; if (!W[15]) break; for (let i = 0; i < 3; i++) BT[k + i] = W[m + i] * e.p[0] + W[m + 4 + i] * e.p[1] + W[m + 8 + i] * e.p[2] + W[m + 12 + i]; BT[k + 3] = e.r; n++; } return n; }
-  function onThing(it, X) { let n = 0; const s = hypot(X[0], X[1], X[2]); for (const e of it.erase) { if (n >= 32) break; const k = n * 4; for (let i = 0; i < 3; i++) BT[k + i] = X[i] * e.p[0] + X[4 + i] * e.p[1] + X[8 + i] * e.p[2] + X[12 + i]; BT[k + 3] = e.r * s; n++; } return n; }
+  const BT = new Float32Array(256); function onBody(a) { const L = a.p.erase; let n = 0; for (const e of L) { if (n >= 64) break; const m = (e.b || 0) * 16, W = a.W, k = n * 4; if (!W[15]) break; for (let i = 0; i < 3; i++) BT[k + i] = W[m + i] * e.p[0] + W[m + 4 + i] * e.p[1] + W[m + 8 + i] * e.p[2] + W[m + 12 + i]; BT[k + 3] = e.r; n++; } return n; }
+  function onThing(it, X) { let n = 0; const s = hypot(X[0], X[1], X[2]); for (const e of it.erase) { if (n >= 64) break; const k = n * 4; for (let i = 0; i < 3; i++) BT[k + i] = X[i] * e.p[0] + X[4 + i] * e.p[1] + X[8 + i] * e.p[2] + X[12 + i]; BT[k + 3] = e.r * s; n++; } return n; }
   const people = (n) => { const was = gl.getParameter(gl.CURRENT_PROGRAM); for (const pr of OLD.keys()) if (pr.who16) { gl.useProgram(pr.p); bite(pr, BT, n); } gl.useProgram(was); };
   let bitten = null; HH.on('drawHumanMesh:before', function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, o, L) { if (!M.on || !S.on || !o || o.pose117 !== 'photo16') return; const a = S.cast[o.k117]; if (a && a.p.erase && a.p.erase.length) { bitten = a; people(onBody(a)); } }, { id: 'drawHumanMesh:before@photoLight16', owner: 'claudeA', order: 99990 });
   HH.on('drawHumanMesh:after', function () { if (!bitten) return; bitten = null; people(0); }, { id: 'drawHumanMesh:after@photoLight16', owner: 'claudeA', order: 99990 });
@@ -159,11 +159,14 @@ float phL(vec4 P,vec4 A,vec4 B,vec4 C,vec4 S,L116Q vec3 w){if(P.w<=0.)return 0.;
   const shadow0 = l116ShadowPass;
   function back(o, x, y, d) { const z = d * 2 - 1, w = INV[3] * x + INV[7] * y + INV[11] * z + INV[15]; for (let i = 0; i < 3; i++) o[i] = (INV[i] * x + INV[4 + i] * y + INV[8 + i] * z + INV[12 + i]) / w; return o; }
   /* x, y in shares of the canvas (0 to 1, from the top left), r how far round it. Gives a grid of what is seen there: { n, at(i, j) -> { kind: 'person' | 'thing' | 'world' | null, i, it, w: [x, y, z], d } } and the middle one, with the way it faces */
+  const LIMBS = [[0, 11, .2], [11, 1, .2], [1, 13, .19], [13, 2, .13], [3, 4, .1], [4, 19, .09], [5, 6, .1], [6, 21, .09], [7, 8, .15], [8, 22, .12], [9, 10, .15], [10, 24, .12], [22, 23, .08], [24, 25, .08], [7, 9, .2]];
   M.look = function (x, y, r, o) {
     o = o || {}; const n = o.n || RES, cx = x * 2 - 1, cy = 1 - y * 2, asp = cv.width / max(1, cv.height), hx = (r || .012) * 2, hy = hx * asp, m = crop(cx, cy, hx, hy); if (!l116Inv(mVP, INV)) return null; const best = new Float32Array(n * n).fill(1), id = new Int16Array(n * n).fill(-1), T = []; let was = 0;
     const lay = (d, t) => { let k = -1; for (let i = 0; i < d.length; i++) if (d[i] < best[i] - 1e-7) { best[i] = d[i]; if (k < 0) { k = T.length; T.push(t); } id[i] = k; } };
+    const dressed = [];   /* what people wear is drawn with the island, not with the bodies: what lies on somebody's bones is theirs */
+    const wearer = w => { for (const a of S.cast) { const W = a.W; if (a.p.off || !W[15] || hypot(W[12] - w[0], W[13] - w[1], W[14] - w[2]) > 1.5) continue; for (const [b, c, r] of LIMBS) { const p = b * 16 + 12, q = c * 16 + 12, x = W[q] - W[p], y = W[q + 1] - W[p + 1], z = W[q + 2] - W[p + 2], t = max(0, min(1, ((w[0] - W[p]) * x + (w[1] - W[p + 1]) * y + (w[2] - W[p + 2]) * z) / (x * x + y * y + z * z || 1))); if (hypot(w[0] - W[p] - x * t, w[1] - W[p + 1] - y * t, w[2] - W[p + 2] - z * t) < r) return dressed[a.i] || (dressed[a.i] = { kind: 'person', i: a.i, it: a.p, a, worn: true }); } } return null; };
     try { if (!o.only || o.only === 'world') lay(depths(n, m, { world: true }), { kind: 'world' }); if (!o.only || o.only === 'person') for (const a of S.cast) { if (a.p.off) continue; const c = C117.cast.filter(q => q === a.opt); lay(depths(n, m, { c: c.length ? c : [a.opt] }), { kind: 'person', i: a.i, it: a.p, a }); } if (!o.only || o.only === 'thing') { const all = C117.q.filter(q => q.it), any = all.length ? depths(n, m, { q: all }) : null; if (any && any.some((d, i) => d < best[i])) for (const q of all) lay(depths(n, m, { q: [q] }), { kind: 'thing', it: q.it, q }); } } catch (e) { bad('look', e); }
-    const at = (i, j) => { const k = j * n + i, t = T[id[k]]; if (!t || id[k] < 0) return null; return Object.assign({ d: best[k], w: back([0, 0, 0], cx + ((i + .5) / n * 2 - 1) * hx, cy + ((j + .5) / n * 2 - 1) * hy, best[k]) }, t); };
+    const at = (i, j) => { const k = j * n + i, t = T[id[k]]; if (!t || id[k] < 0) return null; const w = back([0, 0, 0], cx + ((i + .5) / n * 2 - 1) * hx, cy + ((j + .5) / n * 2 - 1) * hy, best[k]); return Object.assign({ d: best[k], w }, t.kind === 'world' && best[k] < 1 && wearer(w) || t); };
     const h = n >> 1, mid = at(h, h); if (mid) { const f = (i, j) => { const q = at(i, j); return q && hypot(q.w[0] - mid.w[0], q.w[1] - mid.w[1], q.w[2] - mid.w[2]) < .4 ? q.w : null; }, a = f(h + 2, h) || f(h + 1, h), b = f(h - 2, h) || f(h - 1, h) || mid.w, c = f(h, h + 2) || f(h, h + 1), e = f(h, h - 2) || f(h, h - 1) || mid.w; let N1 = [0, 1, 0]; if (a && c) { const u = [a[0] - b[0], a[1] - b[1], a[2] - b[2]], v = [c[0] - e[0], c[1] - e[1], c[2] - e[2]]; N1 = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; const l = hypot(...N1) || 1; N1 = N1.map(q => q / l); if (N1[0] * (camEx - mid.w[0]) + N1[1] * (camEy - mid.w[1]) + N1[2] * (camEz - mid.w[2]) < 0) N1 = N1.map(q => -q); } mid.n = N1; mid.s = S.toShot([0, 0, 0], mid.w); }
     return { n, at, mid, targets: T };
   };
