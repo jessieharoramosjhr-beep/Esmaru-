@@ -39,6 +39,11 @@ node tools/photo/moment.cjs FILE --at 41.5 --against /somewhere/old/game
 ```
 The same second, the same camera, the same light in both. For a place instead of a moment take the same shot file in both trees. Send Jessie the pair, not only the after.
 
+## 3b. Change a scene that is already in the game
+
+Do not go looking for the line in the code. `node tools/photo/edit-scene.cjs walk PART` writes down what a scene holds, `try` shows your change before and after, `put` puts it into the game as an entry of its own. In the studio: Replay,
+"Edit this scene". All of it: [Change a scene](EDIT-A-SCENE.md). **Before you change how a page of the story looks in its code, look in `game/studio/edits.json`:** somebody may have laid something over it.
+
 ## 4. In the game itself
 **Not for players** (Jessie, 30 Dec 2026: "Make sure players can't access the dev tool"). A game served from your own machine: `S.studio16 = true`, then F8 or Studio in the pause menu. The live game: only on a device that was given Jessie's key. Never write the key anywhere, never add another way in; `node tests/studio-lock.cjs` tries them all. It opens in the middle of play, of a mission or a film, and everything stands still. **Camera, Light** (lamps, paint light or shade, throw a shadow, **Shine**), **People** (body, hands joint by joint, face muscle by muscle, clothes, wounds), **World** (anything that has a name, the ground, eraser), **Freeze, Scene** (Replay and the scene builder), **Library**. A new scene: Scene, Scene builder, "For the game" gives one file with the voices inside; put it into `game/studio/scenes/` and it plays with `HH.studio16.play('NAME')`.
 

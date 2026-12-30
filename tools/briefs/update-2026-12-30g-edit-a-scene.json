@@ -1,0 +1,49 @@
+{
+ "label": "E S M A R U   /   30 DECEMBER 2026   •   CHANGE A SCENE WITHOUT ITS CODE",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Change a scene that is already in the game",
+   "sections": [
+    [
+     "Jessie's direction, 30 December 2026",
+     "\"Can the photo dev tool be used to edit existing scenes?\" and \"Yes I want it to be so that the agents can easily make changes to the game.\""
+    ],
+    [
+     "How it works",
+     "What is different is kept as a small entry in game/studio/edits.json and laid over the scene while it plays: the camera, lamps, the hour, somebody's place, bones and face, a thing, a line in other words. The scene's code stays as it is. An entry taken out leaves the scene as it was."
+    ],
+    [
+     "For agents",
+     "node tools/photo/edit-scene.cjs: walk writes down what a scene holds, see shows one moment, try gives before and after, do runs a script with the studio's own tools, put puts it into the game. Look at both pictures before put. Guide: docs/EDIT-A-SCENE.md."
+    ],
+    [
+     "Before you edit a scene's code",
+     "Look in game/studio/edits.json first: somebody may have laid something over the same page."
+    ],
+    [
+     "Mended on the way",
+     "The birthday supper counts seconds, not pictures. It ran on by as long as the pause, the studio or Photo mode was open. The act's clock is set again on Resume."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "A pause during the supper is a pause",
+   "sections": [
+    [
+     "What was wrong",
+     "After a minute in the pause menu or in Photo mode the birthday supper went on a minute later, and what was said meanwhile was never heard."
+    ],
+    [
+     "What it does now",
+     "The supper goes on from the second at which it was stopped. Test: tests/scene-edit-page.cjs."
+    ],
+    [
+     "Recorded lines",
+     "When the words of a recorded line are changed, its old recording is silent until there is a new take. The agent says which line needs one."
+    ]
+   ]
+  }
+ }
+}

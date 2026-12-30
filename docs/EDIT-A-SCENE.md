@@ -66,6 +66,7 @@ Order of work: `walk` or `see` to know what is there, write the entry, `try` it 
 ## What to know
 
 - **A line with a recorded voice is silent when its words are changed.** The recording still says the old ones. Tell Jessie which line needs a new take.
+- **A new camera can stand behind a bush or inside a wall.** The scene was only ever cleared for its own cameras. The picture after `try` shows it.
 - Captions stay what somebody says, never a description (CLAUDE.md, section 3).
 - A leg that is bent further is no longer pulled to the ground by the game: look at the feet.
 - Not in an entry: houses, plants, animals, the ground, blood and wounds, clothes, new people, a tilted camera, the beam of a lamp, the darkroom. The studio says so when it leaves something out. These still belong in the scene's code.
