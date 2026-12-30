@@ -59,6 +59,8 @@
 | [tests/controller-world-fixes.cjs](../../../tests/controller-world-fixes.cjs) | 15638 |
 | [tests/day-rates.cjs](../../../tests/day-rates.cjs) | 1560 |
 | [tests/death-save.cjs](../../../tests/death-save.cjs) | 12133 |
+| [tests/deer-look.cjs](../../../tests/deer-look.cjs) | 12003 |
+| [tests/deer-world.cjs](../../../tests/deer-world.cjs) | 14986 |
 | [tests/desire-lines.cjs](../../../tests/desire-lines.cjs) | 13859 |
 | [tests/dev-tools.cjs](../../../tests/dev-tools.cjs) | 13356 |
 | [tests/don-alvaro-retopo.cjs](../../../tests/don-alvaro-retopo.cjs) | 2297 |
@@ -149,7 +151,7 @@
 | [tests/lisuna-vigil.cjs](../../../tests/lisuna-vigil.cjs) | 4275 |
 | [tests/lisuna-warning.cjs](../../../tests/lisuna-warning.cjs) | 1371 |
 | [tests/living-web.cjs](../../../tests/living-web.cjs) | 10583 |
-| [tests/loading-pictures.cjs](../../../tests/loading-pictures.cjs) | 5116 |
+| [tests/loading-pictures.cjs](../../../tests/loading-pictures.cjs) | 5141 |
 | [tests/low-run.cjs](../../../tests/low-run.cjs) | 6609 |
 | [tests/made-once.cjs](../../../tests/made-once.cjs) | 6264 |
 | [tests/mateo-body.cjs](../../../tests/mateo-body.cjs) | 24276 |
@@ -202,6 +204,8 @@
 | [tests/plant-voice.cjs](../../../tests/plant-voice.cjs) | 2618 |
 | [tests/pole-and-flesh.cjs](../../../tests/pole-and-flesh.cjs) | 24831 |
 | [tests/quiet-screen.cjs](../../../tests/quiet-screen.cjs) | 15331 |
+| [tests/rabbit-look.cjs](../../../tests/rabbit-look.cjs) | 12533 |
+| [tests/rabbit-world.cjs](../../../tests/rabbit-world.cjs) | 16702 |
 | [tests/raid-look.cjs](../../../tests/raid-look.cjs) | 9010 |
 | [tests/ralena-memory.cjs](../../../tests/ralena-memory.cjs) | 23910 |
 | [tests/ravine-pad.cjs](../../../tests/ravine-pad.cjs) | 2274 |

@@ -6,6 +6,7 @@
 |---|---:|
 | [game/images/esmaru-cover-1.0.jpg](../../../game/images/esmaru-cover-1.0.jpg) | 155337 |
 | [game/images/loading/cave-eyes.jpg](../../../game/images/loading/cave-eyes.jpg) | 219463 |
+| [game/images/loading/knife-and-bone.jpg](../../../game/images/loading/knife-and-bone.jpg) | 236931 |
 | [game/images/loading/prints-and-ship.jpg](../../../game/images/loading/prints-and-ship.jpg) | 198999 |
 | [game/images/loading/supper.jpg](../../../game/images/loading/supper.jpg) | 180782 |
 | [game/images/opening/01-ruts.jpg](../../../game/images/opening/01-ruts.jpg) | 43382 |
