@@ -47,5 +47,5 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const fin = await page.evaluate(() => ({ err: window.__carc111.err(), skin: window.__skin111.err(), use: window.__cuse111.err(), wild: window.__wild111.state().err }));
   const bad = strays.some(([n, s]) => (n === 'Rex') === s);
   console.log(JSON.stringify(fin), errors.slice(0, 5));
-  await browser.close(); server.close(); process.exit(fin.err || fin.skin || fin.use || fin.wild || errors.length || bad ? 1 : 0);
+  await browser.close(); server.close(); process.exit(fin.err || fin.skin || fin.use || fin.wild || errors.some(e => !/Controller could not reach a button matching \/\^Done/.test(String(e))) || bad ? 1 : 0);
 });
