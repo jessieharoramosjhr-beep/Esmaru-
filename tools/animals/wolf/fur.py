@@ -55,7 +55,7 @@ def ears(u,ed,inn,n):
     return np.clip(.20+.22*n+rim*.60+.30*S(.80,1.,u),0,1),np.clip(.25*S(.70,.9,ed)*S(.5,.2,u),0,1),np.zeros_like(u)
 _g.EARP=ears;_g.EARK=30;_g.SKIN=((.100,.090,.088),(.100,.090,.088));_g.zones=zones;paint=_g.paint
 # one coat each: two hair colours, dark, pale, how strong dark, pale and rust stand (the same numbers as WOLF16 in the game)
-_g.COATS['dog']=((.235,.212,.186),(.500,.462,.405),(.052,.047,.045),(.735,.705,.640),.88,.90,.80,None);_g.COATS['she']=((.255,.222,.186),(.520,.470,.395),(.058,.050,.046),(.745,.710,.635),.80,.90,.95,None);COATS=_g.COATS;colour=_g.colour
+_g.COATS['dog']=((.250,.212,.166),(.510,.452,.368),(.066,.053,.043),(.740,.690,.595),.82,.90,.90,None);_g.COATS['she']=((.270,.222,.166),(.530,.460,.358),(.072,.056,.044),(.750,.695,.590),.75,.90,1.0,None);COATS=_g.COATS;colour=_g.colour
 def toothpaint(u,v,w,h):
     """in the horn's place on the plan: ivory, yellower and with a brown line at the gum"""
     n=fbm(np.stack([u.ravel()*.05,v.ravel()*.05,np.zeros(w*h)],1),260,61).reshape(h,w)-.5;return np.stack([np.clip(S(.10,.0,u)*.55+.10*n,0,1),np.clip(.80+.20*S(.1,.6,u)+.15*n,0,1),np.clip(.62+.24*S(.0,.5,u)+.12*n,0,1),np.full((h,w),.5)],2),np.full((h,w),.5)

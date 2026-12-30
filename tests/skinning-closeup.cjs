@@ -2,6 +2,8 @@
    player kneeling over it, and fails on any error.  SHOTS=dir node tests/skinning-closeup.cjs "Empty Sandbox" */
 const path = require('path');
 process.env.START_ONLY = '1';
+// one picture in eight is drawn: a computer without a graphics chip needs seconds for each, and 25 minutes went by before the knife had moved (30 Dec 2026)
+{ const f = path.join(require('os').tmpdir(), 'skinning-pre.js'); require('fs').writeFileSync(f, "(()=>{const id=setInterval(()=>{if(window.__fix111){clearInterval(id);__fix111.ev('const render0k=render;let n0k=0;render=function(){if(n0k++%8===0)render0k()}')}},10)})()"); process.env.PRE_INIT = f; }
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
   const shots = process.env.SHOTS || '.', W = 1280, H = 720, out = [];
   const skipTour = () => page.evaluate(async () => { /* on the controller: D-pad to the button, then A */ for (const b of document.querySelectorAll('button')) if (/Skip the tour|^Resume$/.test(b.textContent.trim()) && b.getClientRects().length) { const t = b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); if (!window.__padChoose || !await window.__padChoose('^' + t + '$')) b.click(); break; } }).catch(() => {});

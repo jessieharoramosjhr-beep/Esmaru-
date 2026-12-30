@@ -13,8 +13,8 @@
   const WOLF16 = window.WOLF16 = HERD16({
     id: 'wolf16', name: 'wolf', type: 'wolf72', file: 'wolf', kinds: ['dog', 'she', 'cub'], far: 1.15,
     /* two hair colours, the dark marking, pale hair, patches (none); how strong dark, pale and rust stand (tools/animals/wolf/fur.py has the same numbers). Ash; tawnier; darker */
-    coats: { ash: [[.235, .212, .186], [.500, .462, .405], [.052, .047, .045], [.735, .705, .640], [0, 0, 0], .88, .90, .80, 0, 1, 0], tawny: [[.255, .222, .186], [.520, .470, .395], [.058, .050, .046], [.745, .710, .635], [0, 0, 0], .80, .90, .95, 0, 1, 0],
-      dusk: [[.175, .160, .145], [.400, .368, .325], [.042, .038, .037], [.66, .63, .57], [0, 0, 0], .92, .86, .70, 0, 1, 0], cub: [[.200, .168, .135], [.400, .335, .262], [.060, .050, .044], [.62, .57, .49], [0, 0, 0], .70, .75, .80, 0, 1, 0] },
+    coats: { ash: [[.250, .212, .166], [.510, .452, .368], [.066, .053, .043], [.740, .690, .595], [0, 0, 0], .82, .90, .90, 0, 1, 0], tawny: [[.270, .222, .166], [.530, .460, .358], [.072, .056, .044], [.750, .695, .590], [0, 0, 0], .75, .90, 1.0, 0, 1, 0],
+      dusk: [[.188, .160, .128], [.410, .362, .295], [.052, .043, .037], [.665, .615, .525], [0, 0, 0], .88, .86, .80, 0, 1, 0], cub: [[.200, .168, .135], [.400, .335, .262], [.060, .050, .044], [.62, .57, .49], [0, 0, 0], .70, .75, .80, 0, 1, 0] },
     skin: [[.100, .090, .088], [.100, .090, .088]], iris: [[.36, .215, .065], [.70, .49, .19]], pupil: -.34, lev: 0, horn: [.5, .30, .55],
     toe: .028, duty: [.65, .07], swing: .46, gaits: [1.35, 1.08, 4.7, 3.9], lam: 2.55, hi: [.045, .075, .11, .85], cud: 0, mud: 1.2,
     fall: .42, axis: .560, lay: .098, press: .02, jaw: .150, squint: .24, flex: 1.15, drop: .515, eat: -.42, reach: -2.3, dip: [.10, .09, .16], tug: 5.8, lip: [0, -.126, -.215], arch: .10,
@@ -89,7 +89,7 @@ float isHead(vec3 q){return 0.;}
       const old = brain72; brain72 = function (e, dt) {
         if (!is(e) || e.pet111 || e.carcass72 || e.wolf16 === 0 || e.bait72 || e.act111 || e.herd81) return old.apply(this, arguments);
         const W = e.wolf16 || join(e), K = W.K, L = K.L, dx = P.x - e.x, dz = P.z - e.z, d = hyp(dx, dz) || .01;
-        while (L.length && !able(L[0]) && L[0] !== e) { if (L[0].carcass72 || L[0].ko72 || L[0].hp <= 0) { K.nerve -= 40; if (K.m === '') to(K, 'off'); } L.shift(); }
+        for (let i = L.length - 1; i >= 0; i--) { const o = L[i]; if (o === e || able(o)) continue; if (o.carcass72 || o.ko72 || o.hp <= 0) { K.nerve -= 60; if (K.m === '') to(K, 'off'); } if (K.go === o) K.go = null; L.splice(i, 1); }   // any of them, not only the one that leads
         if (L.indexOf(e) < 0) L.push(e); const rank = L.indexOf(e), night = dark();
         stand(e); e.t = (e.t || 0) + dt; if (e.hurt > 0) e.hurt -= dt; e.atkCd = mx(0, (e.atkCd || 0) - dt); e.meek16 = 0; e.threat16 = 0; e.look16 = null; if (e.howl16 > 0) e.howl16 = mx(0, e.howl16 - dt); if (d > 90) { e.dead = true; const i = L.indexOf(e); if (i >= 0) L.splice(i, 1); return; }
         W.d = d; W.back = mx(0, W.back - dt); if ((W.chk -= dt) <= 0) { W.chk = .3; const hid = CB.crouch && !P.sprint && !sawPlayer72(e); W.sees = !P.dead && !IN.on && Math.abs(P.y - e.y) < 6 && d < (hid ? 6 : 26) && lawLOS(e.x, e.y + .7, e.z, P.x, P.y + 1.2, P.z); if (rank === 0 && K.m !== '') { let c = 0; for (const v of villagers()) if (!v.dead && !v.hidden && !v.ko72 && hyp(v.x - P.x, v.z - P.z) < 9) c++; K.mates = c; } } if (W.sees) K.seen = 5;

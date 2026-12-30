@@ -37,7 +37,7 @@ def cards(kind,V,Nn,al,F,i4,w8,paint,seed=3):
         l=(L[t] if np.ndim(L) else L)*r.uniform(.65,1.15,n)*(g if nm!='coat' else .85 if cub else 1.)
         o['p']=np.round((mix(V)-nr*.0014)*20000);o['l']=np.clip(l*1000,2,255);o['b']=np.clip(wd*(g if cub and not lon else 1)*10000*r.uniform(.8,1.2,n),1 if lon else 6,255);o['n']=np.round(nr*127);o['d']=np.round(fl*127);o['s']=r.integers(0,256,n);o['k']=int(st*255);j=I[np.arange(n),B.argmax(1)];o['j']=i4[j];o['w']=w8[j]
         uv=mix(al['uv'])*n0;X,Y=np.clip(uv[:,0].astype(int),0,n0-1),np.clip(uv[:,1].astype(int),0,n0-1);pm=soft[Y,X].copy();ao=np.maximum(mix(m)[:,3],.35);pm[:,2]=np.clip(.5+(.62*pm[:,2]+.38*raw[Y,X][:,2]-.5)*.85+r.normal(0,.12,n),0,1)
-        if nm in('coat','ruff','back','tail'): tk=r.random(n)<.12+pm[:,0]*.85;pm[:,0]=np.where(tk,r.uniform(.55,.95,n),pm[:,0]*.45)*(1-pm[:,1]*.85)      # some hairs show their black tip, the others their pale band
+        if nm in('coat','ruff','back','tail'): tk=r.random(n)<.03+pm[:,0]*.85;pm[:,0]=np.where(tk,r.uniform(.30,.55,n)+.42*pm[:,0],pm[:,0]*.55)*(1-pm[:,1]*.85)      # some hairs show their black tip, the others their pale band
         if lon: pm[:,0]=.55;pm[:,1]=0;ao[:]=1
         if nm not in('coat','face'): ao=np.maximum(ao,.72)
         o['m']=np.round(np.clip(pm,0,1)*255);o['w'][:,3]=np.round(np.clip(ao,0,1)*255);(short if nm in('coat','face') else out).append(o)
