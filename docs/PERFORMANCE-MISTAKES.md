@@ -63,6 +63,12 @@ This was the commonest one, and it is what Jessie felt as a freeze.
   because on a phone 051 lets go of an outline while its owner is not in the picture, and a missing one counted as "not needed". So: whoever adds a condition to "ready" adds it to `early`/`ahead` too, and "I have nothing on this" is never the
   same answer as "it is ready". And somebody who walks or rows out of the reach of their own model needs the plain body by then: ask for both. `tests/made-once.cjs` counts all three.
 
+- **The first kick was the dear one** (30 Dec, `055zzzzzzzzd`). A stone's or a pot's shape for the physics, and the meshes of its pieces, were made when it was first touched: up to 14.6 ms in that picture, and next to nothing ever after, so
+  an average never showed it. They are now made one at a time, one every fourth picture, while the thing only stands near her (`ready()`). Anything that is made on first *use* has the same trap as what is made on first *sight*: list what the
+  first use needs, and make it while she walks up to it. Measure the longest picture of the first use, not of the tenth.
+- **What lies still has to cost nothing.** Four hundred things with physics are affordable because all but a few are asleep: no steps, no contacts, only drawing. Two traps: a round piece that rocks on one point never falls asleep (ours turned for twelve
+  seconds; what touches at one point is slowed too now), and a sleeper does not see that its ground has gone (two sleepers a picture are looked at, not all of them).
+
 ## 2. "Something changed", so everything is done again
 Plants grow, fires are lit, trees fall: the island counted 1,680 changes in ninety seconds. Sky, light, fog, map and roads of the whole island were worked out anew after any of them, 80 to 160 ms each time.
 

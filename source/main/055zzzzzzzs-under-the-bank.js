@@ -9,7 +9,7 @@
    same number); what shows of the ground under the ring is the same grass as its neighbours.
    29 Dec, after Jessie saw the walk home ("she was able to walk through like the grass, like the one that is surrounding the houses ... She was able to walk through some of the stairs, just like some of the
    objects ... and it took out the realism"): what is drawn round a house is now also what one stands on and bumps into. The bank from where its blocks end to its foot; the flights of split stone before a
-   door, which were blocks a metre high to the feet, are a stair to walk on, and each foot finds its own tread; the pots and the basket beside a door are solid.
+   door, which were blocks a metre high to the feet, are a stair to walk on, and each foot finds its own tread. (The pots and the basket beside a door are things that move: 055zzzzzzzzd.)
    Cost: four reads of a small table for each corner asked for; the table is made again only when the houses change. */
 HH.underBank16 = (() => {
   const M = { err: null, n: 0 }; let of = null, T = null, size = 0;   /* T: for each column whose top is a hidden block of earth, the height of the ground under it + 1; else 0 */
@@ -33,7 +33,7 @@ HH.underBank16 = (() => {
       for (let q = k; q < k + 32; q += 8) { V[q + 1] = mean(V[q], V[q + 2], y); V[q + 3] = -1; V[q + 4] = gEnc(V[q], V[q + 2], 0, 0); if (V[q + 5] < .8) V[q + 5] = .8; if (V[q + 7] < .8) V[q + 7] = .8; } }
   } catch (e) { M.err = String(e && e.message || e); } return r; }; }
   /* ---------- what one stands on round a house ---------- */
-  const MID = MID81 + .5, SET = {}; for (const k in HH.homes16.DOORSET) { const L = HH.homes16.DOORSET[k]; SET[k] = []; L.forEach((q, i) => SET[k].push(q[0], q[1] + 4.75, i ? q[2] : .20)); }   /* the basket and the pots by a door (055zzzzz7), from the middle of the house: x, z, how wide */
+  const MID = MID81 + .5;
   let HS = [], near = null, sig = 0, ver = -1; const STAIR = new Map();
   function houses() {   /* the list is looked at again when the world has changed; the table is made again only when a house has come, gone or moved */
     if (ver === worldVer && near && near.length === SX * SZ) return; ver = worldVer; const A = typeof VALE63 !== 'undefined' && VALE63.structures || [], B = HH.fourDoors16 ? HH.fourDoors16.H : []; let q = SEED | 0; for (let k = 0; k < 2; k++) { const L = k ? B : A; for (let i = 0; i < L.length; i++) { const h = L[i]; if (h && h.style82 && !h.removed) q = Math.imul(q ^ (h.x + h.z * 512 + h.y * 262144 + (h.broken81 ? 7 : 0) + k), 16777619) | 0; } }
@@ -58,7 +58,7 @@ HH.underBank16 = (() => {
   { const was = terrainSupport111; terrainSupport111 = function (x, z, hw) { const r = was.apply(this, arguments); if (r === null || !near || IN.on) return r; const k = M.bank(x, z); return k > r && k - r < 1.2 ? k : r; }; }
   /* where a foot comes down: on the stone itself. Three stones to a metre, each a step of about a third of a metre (012, valeSteps16) */
   M.tread = (x, z) => { const X = Math.floor(x), Z = Math.floor(z); if (X < 0 || Z < 0 || X >= SX || Z >= SZ || !near) return null; const q = stair(X, Z); if (!q) return null; let dz = z - q.z0 - .5; if (dz < 8) return q.top + .02; const n = Math.floor(dz), t = dz - n; return q.top + .02 - (n - 8) - (t < .53 ? 0 : t < .77 ? .35 : .70); };
-  { const was = bodyBlocked111; bodyBlocked111 = function (x, y, z, hw, h) { if (near && !IN.on) { const X = Math.floor(x), Z = Math.floor(z); if (X >= 0 && Z >= 0 && X < SX && Z < SZ) { const n = near[X + Z * SX], q = n ? HS[n - 1] : null; if (q && q.own16 && !q.broken81 && z > q.z + MID + 6 && y < q.y + 1.5 && y + h > q.y + 1) { const T = SET[q.at16 && q.at16.set || '']; for (let i = 0; i < 9; i += 3) { const a = x - q.x - MID - T[i], b = z - q.z - MID - T[i + 1], r = T[i + 2] + hw * .8; if (a * a + b * b < r * r) return true; } } } } return was.apply(this, arguments); }; }
+  /* the basket and the pots by a door were walls here; they are things that move now (055zzzzzzzzd), and stop her as far as their weight does */
   if (HH.stride16) HH.stride16.ground = (x, z, fb) => { const t = M.tread(x, z); return t !== null && Math.abs(t - fb) < .92 ? t : rig97GroundY(x, z, fb); };
   return M;
 })();

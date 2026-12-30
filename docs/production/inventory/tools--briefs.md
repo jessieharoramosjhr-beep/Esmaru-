@@ -144,4 +144,7 @@
 | [tools/briefs/update-2026-12-30d-rabbits.json](../../../tools/briefs/update-2026-12-30d-rabbits.json) | 4787 |
 | [tools/briefs/update-2026-12-30d-studio-in-a-mission.json](../../../tools/briefs/update-2026-12-30d-studio-in-a-mission.json) | 2993 |
 | [tools/briefs/update-2026-12-30d-wild-horses-saddle.json](../../../tools/briefs/update-2026-12-30d-wild-horses-saddle.json) | 6909 |
+| [tools/briefs/update-2026-12-30e-last-minute.json](../../../tools/briefs/update-2026-12-30e-last-minute.json) | 3744 |
 | [tools/briefs/update-2026-12-30e-the-deer.json](../../../tools/briefs/update-2026-12-30e-the-deer.json) | 4039 |
+| [tools/briefs/update-2026-12-30f-loose-things.json](../../../tools/briefs/update-2026-12-30f-loose-things.json) | 4825 |
+| [tools/briefs/update-2026-12-30f-not-for-players.json](../../../tools/briefs/update-2026-12-30f-not-for-players.json) | 3131 |

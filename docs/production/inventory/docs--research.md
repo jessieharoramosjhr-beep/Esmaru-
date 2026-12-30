@@ -13,6 +13,7 @@
 | [docs/research/FIRST-ISLANDERS-FACES.md](../../research/FIRST-ISLANDERS-FACES.md) | 6354 |
 | [docs/research/HAIR-LOOK.md](../../research/HAIR-LOOK.md) | 11149 |
 | [docs/research/HAIR-MOTION.md](../../research/HAIR-MOTION.md) | 9712 |
+| [docs/research/LOOSE-THINGS.md](../../research/LOOSE-THINGS.md) | 6701 |
 | [docs/research/NDAMBI-AND-YUSUF.md](../../research/NDAMBI-AND-YUSUF.md) | 26575 |
 | [docs/research/NOSE-ANATOMY.md](../../research/NOSE-ANATOMY.md) | 22869 |
 | [docs/research/PEOPLE-LOOK.md](../../research/PEOPLE-LOOK.md) | 12809 |

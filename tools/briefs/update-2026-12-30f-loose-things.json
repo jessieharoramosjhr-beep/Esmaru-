@@ -1,0 +1,110 @@
+{
+ "label": "E S M A R U   /   30 DECEMBER 2026   •   THINGS THAT MOVE WHEN YOU TOUCH THEM",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Pots, baskets, logs and stones: handled, not placed",
+   "sections": [
+    [
+     "Jessie's direction, 30 December 2026",
+     "\"If it's like a light object, it should fly away [...] keeping each object in mind, not just giving it general like physics.\" \"Little objects like rocks or like pots she can kick, she could break.\" Of a woven basket: \"It could bend, but it can't, like, break like the clay pot.\""
+    ],
+    [
+     "Clay",
+     "Built by hand, without a wheel, and fired in the open: warm buff to orange, paler and darker by the fire's reach, the wall thick and a little uneven, the lip thinner. A cooking pot is black outside. Broken, it is its own pieces, curved, with the raw clay at the edge.",
+     "qa/loose-things/a3-jar-in-pieces.jpg"
+    ],
+    [
+     "Rush and wood",
+     "A basket is coiled rush, tan and dry, light enough to roll on its rim; a blow presses it in and it springs back, and a very hard one leaves it lopsided. A log to sit on shows its rings and bark; firewood is a real broken branch.",
+     "qa/loose-things/b1-every-kind.jpg"
+    ],
+    [
+     "Where they stand",
+     "By each door, at the common fire, at the spring and at the potter's place, on the side people do not walk. Grass does not grow through what stands on it."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "The things people own can be moved, broken and missed",
+   "sections": [
+    [
+     "What it means in the world",
+     "A jar holds a household's water or barley. Kicked over, it runs out and stays out; broken, it is gone until somebody has made another, some days later. Whoever saw it remembers who did it."
+    ],
+    [
+     "The stones",
+     "The small ones lie everywhere and skitter from a foot. The big ones are the stones the Keilan lay on their dead: one that was moved can still be gathered for a grave, and one that lies on a grave is never loose. The churchyard is the Castilians' way."
+    ],
+    [
+     "What is real and what is ours",
+     "The shapes and sizes of the clay come from measured vessels of the Canary Islands. How much a pot takes before it breaks is ours. Sources and gaps: docs/research/LOOSE-THINGS.md."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "X kicks what lies in front of her",
+   "sections": [
+    [
+     "The kick",
+     "X kicks a stone, a pot, a basket, a log. Held in a fight it is the hard kick, and clay breaks. A stone of twenty kilos hardly moves and hurts her toes: she limps for a moment."
+    ],
+    [
+     "Walking into things",
+     "What is light goes ahead of her feet. What is heavy stops her until she leans on it; a full jar tips over and rolls. A stick rolls out from under her."
+    ],
+    [
+     "What stays",
+     "Everything lies where it came to rest, also after a save. Pieces are swept up the next day; a broken pot is made again after about four days. Dig the ground away under a jar and it falls."
+    ],
+    [
+     "Next",
+     "Picking up a stone with Y and throwing it with the right trigger, at any time (Jessie, 30 December 2026)."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+   "title": "Loose things, 30 December 2026",
+   "images": [
+    [
+     "qa/loose-things/a1-jar.jpg",
+     "A storage jar on the path."
+    ],
+    [
+     "qa/loose-things/a3-jar-in-pieces.jpg",
+     "After a hard kick: thirteen pieces and the barley."
+    ],
+    [
+     "qa/loose-things/b1-every-kind.jpg",
+     "Every kind: jar, log, basket, cooking pot, bowl, stick, stones."
+    ],
+    [
+     "qa/loose-things/b2-by-a-door.jpg",
+     "By a door."
+    ],
+    [
+     "qa/loose-things/b3-the-potters-place.jpg",
+     "The potter's place."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "HH.loose16: how to put a thing in the world that moves",
+   "sections": [
+    [
+     "Each thing by its own numbers",
+     "A record per kind: weight, what is in it, the points it stands, rolls and lands on, bounce, grip, what breaks it, its sound. There is no general physics object. Four lines add a kind: docs/research/LOOSE-THINGS.md, \"Adding a thing\"."
+    ],
+    [
+     "Cost",
+     "A hundred and twenty steps a second only for what moves. Middle picture 0 ms, 99 of 100 under 0.2 ms. Shapes are made while she walks up to a thing, never at the first kick."
+    ],
+    [
+     "Checks",
+     "tests/loose-things.cjs, five parts: there, kinds, pad, keep, look. ?loose=off turns it all off."
+    ]
+   ]
+  }
+ }
+}

@@ -32,7 +32,7 @@
 | [tests/breath-and-hills.cjs](../../../tests/breath-and-hills.cjs) | 10835 |
 | [tests/bull-look.cjs](../../../tests/bull-look.cjs) | 12578 |
 | [tests/bull-world.cjs](../../../tests/bull-world.cjs) | 14344 |
-| [tests/bury.cjs](../../../tests/bury.cjs) | 25797 |
+| [tests/bury.cjs](../../../tests/bury.cjs) | 25864 |
 | [tests/by-size-policy.cjs](../../../tests/by-size-policy.cjs) | 2269 |
 | [tests/by-size-walk.cjs](../../../tests/by-size-walk.cjs) | 8035 |
 | [tests/by-size.cjs](../../../tests/by-size.cjs) | 9204 |
@@ -152,6 +152,7 @@
 | [tests/lisuna-warning.cjs](../../../tests/lisuna-warning.cjs) | 1371 |
 | [tests/living-web.cjs](../../../tests/living-web.cjs) | 10583 |
 | [tests/loading-pictures.cjs](../../../tests/loading-pictures.cjs) | 5141 |
+| [tests/loose-things.cjs](../../../tests/loose-things.cjs) | 18958 |
 | [tests/low-run.cjs](../../../tests/low-run.cjs) | 6609 |
 | [tests/made-once.cjs](../../../tests/made-once.cjs) | 6264 |
 | [tests/mateo-body.cjs](../../../tests/mateo-body.cjs) | 24276 |
@@ -193,8 +194,12 @@
 | [tests/paths-check.cjs](../../../tests/paths-check.cjs) | 10227 |
 | [tests/people-look.cjs](../../../tests/people-look.cjs) | 13708 |
 | [tests/pet-rigs.cjs](../../../tests/pet-rigs.cjs) | 1326 |
-| [tests/photo-mission.cjs](../../../tests/photo-mission.cjs) | 9496 |
-| [tests/photo-mode.cjs](../../../tests/photo-mode.cjs) | 5074 |
+| [tests/photo-hands.cjs](../../../tests/photo-hands.cjs) | 9416 |
+| [tests/photo-light.cjs](../../../tests/photo-light.cjs) | 12164 |
+| [tests/photo-mission.cjs](../../../tests/photo-mission.cjs) | 10944 |
+| [tests/photo-mode.cjs](../../../tests/photo-mode.cjs) | 4866 |
+| [tests/photo-moment.cjs](../../../tests/photo-moment.cjs) | 13902 |
+| [tests/photo-player.cjs](../../../tests/photo-player.cjs) | 12870 |
 | [tests/photo-solid.cjs](../../../tests/photo-solid.cjs) | 13547 |
 | [tests/place-sound-part.cjs](../../../tests/place-sound-part.cjs) | 10339 |
 | [tests/place-sound.cjs](../../../tests/place-sound.cjs) | 1095 |
@@ -250,6 +255,7 @@
 | [tests/stride.cjs](../../../tests/stride.cjs) | 20181 |
 | [tests/strike-pad.cjs](../../../tests/strike-pad.cjs) | 1341 |
 | [tests/strokes.cjs](../../../tests/strokes.cjs) | 11188 |
+| [tests/studio-lock.cjs](../../../tests/studio-lock.cjs) | 7987 |
 | [tests/supper-controller.cjs](../../../tests/supper-controller.cjs) | 9040 |
 | [tests/supper-ground.cjs](../../../tests/supper-ground.cjs) | 25193 |
 | [tests/supper-skip.cjs](../../../tests/supper-skip.cjs) | 438 |
