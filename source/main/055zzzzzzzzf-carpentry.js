@@ -256,6 +256,7 @@ HH.made16 = (() => {
   function free(p) { if (p._mf16) return; p._mf16 = 1; for (const [x, z] of propCells(p.t, p.x, p.z, p.rot)) for (let k = 0; k < p.t.hc; k++) { const i = IDX(x, p.y + k, z); if (pcell.get(i) === p) psolid[i] = 0; } p._ms16 = null; }
   if (HH.solid16 && HH.solid16.more) {
     HH.solid16.more.push(shapes); M.shapes = shapes;
+    if (HH.underBank16 && HH.underBank16.ring) HH.solid16.more.push(HH.underBank16.ring);   /* the round walls of the houses (055zzzzzzzs, which is laid in before the shapes are there) */
     { const old = addProp; addProp = function () { const p = old.apply(this, arguments); if (p && own(p) && p.t.parts.length) { free(p); HH.solid16.stale = true; } return p; }; }
     /* the settlers' things step aside while the island is still hers (055zzzzz8): their shapes with them */
     if (HH.common16) for (const k of ['hide', 'back']) { const old = HH.common16[k]; HH.common16[k] = function () { const r = old.apply(this, arguments); for (const p of props) p._mf16 = 0; HH.solid16.stale = true; return r; }; }

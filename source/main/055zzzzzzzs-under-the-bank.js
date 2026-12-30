@@ -116,6 +116,19 @@ HH.underBank16 = (() => {
   M.tread = (x, z) => { const X = Math.floor(x), Z = Math.floor(z); if (X < 0 || Z < 0 || X >= SX || Z >= SZ || !near) return null; const q = stair(X, Z); if (!q) return null; let dz = z - q.z0 - .5; if (dz < 8) return q.top + .02; const n = Math.floor(dz), t = dz - n; return q.top + .02 - (n - 8) - (t < .53 ? 0 : t < .77 ? .35 : .70); };
   /* the basket and the pots by a door were walls here; they are things that move now (055zzzzzzzzd), and stop her as far as their weight does */
   if (HH.stride16) HH.stride16.ground = (x, z, fb) => { const t = M.tread(x, z); return t !== null && Math.abs(t - fb) < .92 ? t : rig97GroundY(x, z, fb); };
+
+  /* ---- the wall itself (30 Dec 2026) ----
+     The wall one sees is round, its stones out to 5.06 m from the middle; the blocks inside it are a stepped square that ends between 3.9 and 4.5. From behind and from the corners one walked up to a metre
+     into the stones and saw them from within. Now twenty shapes stand in the wall, from the doorposts round, as high as the stones there still are: a wall somebody has broken through is open where it is
+     broken. The room inside keeps its size (its blocks end nearer the middle than these). Asked for by HH.solid16 (055zzzzzzzy) when houses or props change; nothing here runs in a frame. */
+  const NR = 20, A0 = .24, DA = (Math.PI * 2 - A0 * 2) / NR, RI = 4.24, RO = 5.07, WR = 2 * RO * Math.tan(DA / 2) + .02; M.wallOn = !/[?&]walls=off/.test(location.search); M.ringN = 0;
+  M.ring = (L, make) => {
+    M.ringN = 0; if (!M.wallOn) return; houses(); for (const h of HS) { const cx = h.x + MID, cz = h.z + MID, g = h.y, shell = new Set((h.blocks || []).map(b => IDX(b[0], b[1], b[2])));
+      const there = (a, y) => { for (const r of [4.25, 3.9, 3.65, 4.45]) { const x = Math.floor(cx + Math.sin(a) * r), z = Math.floor(cz + Math.cos(a) * r); if (inB(x, y, z) && shell.has(IDX(x, y, z)) && world[IDX(x, y, z)]) return true; } return false; };   /* as 012 asks before it lays a stone */
+      for (let i = 0; i < NR; i++) { const a = A0 + DA * (i + .5); let k = 0; while (k < 3 && there(a, g + 1 + k)) k++; if (!k) continue; const y0 = g + .5, y1 = g + 1 + k - (k < 3 ? .08 : .12), r = (RI + RO) / 2; L.push(make({ k: 'box', s: [WR, y1 - y0, RO - RI], p: [cx + Math.sin(a) * r, (y0 + y1) / 2, cz + Math.cos(a) * r], r: [a * 180 / Math.PI, 0, 0] }, null)); M.ringN++; } }
+  };
+  /* the wall is drawn anew when one of its blocks goes or comes: then its shapes are too */
+  if (typeof islMesh82 === 'function') { const was = islMesh82; islMesh82 = function () { if (HH.solid16) HH.solid16.stale = true; return was.apply(this, arguments); }; }
   return M;
 })();
 /* ===================== [UNDER THE BANK] END ===================== */
