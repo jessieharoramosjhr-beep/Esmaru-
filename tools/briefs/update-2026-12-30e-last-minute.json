@@ -1,0 +1,63 @@
+{
+ "label": "E S M A R U   /   30 DECEMBER 2026   •   THE LAST MINUTE, AND LIGHT BY HAND",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "The studio: light by hand, shine, and hands that move like hands",
+   "sections": [
+    [
+     "Jessie's direction, 30 December 2026",
+     "\"Make sure that everything that's in one photo gets lit in the same way.\" \"Manually add light to wherever you want to light it. And also shadows.\" \"Like a Shiny tool.\" \"It's gonna be an essential tool that is gonna be used to create, make the game, catch photos, all of that.\" Every agent uses it from now on: docs/STUDIO-GUIDE.md."
+    ],
+    [
+     "One light for everything",
+     "In the studio stone, clay, wood, bread, cloth and skin take the same lamp the same way, and what is set down throws its shadow and has shade where it touches. Light and shade can be rubbed on with a finger, one spot lit, a shadow thrown; a blade polished, a line of shine drawn, a glint set on its tip."
+    ],
+    [
+     "Hands",
+     "Every joint of every finger, the wrist and the turn of the arm can be pulled, none further than a real one goes. A hand lies down on what is before it and closes until it meets it. Limits, sources and Jessie's own filmed hand: docs/HANDS.md."
+    ],
+    [
+     "The loading pictures",
+     "Four, chosen by Jessie: the supper, the prints and the ship, the three pairs of eyes, and the knife held low by somebody we do not see. The others are not to be made.",
+     "qa/photo/loading-knife.jpg"
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "The last minute of play, kept",
+   "sections": [
+    [
+     "Jessie's direction, 30 December 2026",
+     "\"Say you were playing the game and you saw something that was crazy, you can go into the photo dev tool and then save that last minute.\" \"If I catch a bug even, it's easier to catch it. Instead of having to recreate it.\""
+    ],
+    [
+     "How it works",
+     "For whoever has the studio open to them, the last four minutes are kept while they play. Pause, Studio, Replay: save the last 15 seconds, 30 seconds, minute or all of it as a video with its sound; take a picture anywhere in it; from any moment on change the camera or the light, cut or glided to. Errors and long waits stand red on the bar."
+    ],
+    [
+     "For an agent",
+     "\"Save for an agent\" makes one file of the whole minute: people, animals, light, buttons, frame waits, errors and the island. tools/photo/moment.cjs opens it from every side, and puts two builds side by side for before and after. If the game throws somebody out, the minute before is still there at the next start."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "The studio is everybody's tool: how agents use it",
+   "sections": [
+    [
+     "Jessie's direction, 30 December 2026",
+     "\"Make sure to give instructions to all the agents to use it with instructions on how to use it as well.\" They are in docs/STUDIO-GUIDE.md, and CLAUDE.md, AGENTS.md and the work sheet point there."
+    ],
+    [
+     "What for",
+     "Look at what was built (tools/photo/shoot.cjs). Before and after. New poses, which go into the library, and new scenes. A bug somebody saw: open its file with tools/photo/moment.cjs, do not make it happen again. Tests keep the last minute when something fails (tools/photo/keep-moment.cjs)."
+    ],
+    [
+     "What stays out of the repository",
+     "Reference pictures, and moment files: a moment is somebody's game."
+    ]
+   ]
+  }
+ }
+}

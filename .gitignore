@@ -2,3 +2,4 @@
 game/files.json
 # what Python leaves behind when a tool imports another
 __pycache__/
+qa/photo/moments/
