@@ -144,7 +144,7 @@ HH.wild16 = (() => {
   const rope = () => { try { return isCreative() || haveAny('rope') > 0; } catch (_) { return false; } };
   function offer() { /* what there is to do with the nearest one, if it lets you */
     if (!running || bmOn || IN.on || inMenu || P.riding || TAME.on || P.dead || LEAD.h || ACT.cur || BODY63.carry || BODY63.phase || CB.lock) return ''; let b = null, bd = V.hand; for (const h of WILD.list) { if (h.st === 'flee' || h.st === 'swim' || h.st === 'off') continue; const dx = h.x - P.x, dz = h.z - P.z; if (dx * dx + dz * dz > 9 || Math.abs(h.y - P.y) > 1.2) continue; const d = spot(h); if (d < bd && H.see > .1 && H.s * (h.shy || -H.s) < 0) { b = h; bd = d; } }
-    if (!b) return ''; spot(b); H.near = b; if (b.own16) return ''; if (b.halter16) return 'rope'; if (b.tr < .34 || resting(b) || b.wary16 > .6) return ''; return b.step === 2 && b.tr >= .5 && rope() ? 'halter' : 'hand'; }
+    if (!b) return ''; spot(b); H.near = b; if (b.own16) return ''; if (b.halter16 && b.step > 2) return 'rope'; if (b.tr < .34 || resting(b) || b.wary16 > .6) return ''; return b.step === 2 && b.tr >= .5 && rope() ? 'halter' : 'hand'; }
   /* the mane falls to its right: there your hand lies on the hair, a hand's breadth off the skin */
   function reachOn(h) { for (const q of h.hold16) { q.s = H.side; if (q.at === 'neck' || q.at === 'crest') q.out = H.side > 0 ? .085 : .028; } }
   /* one short step in, to where an arm reaches, turned to the neck: the last bit nobody should have to steer by hand */
@@ -154,7 +154,7 @@ HH.wild16 = (() => {
   function handOff() { if (H.on && H.h) { H.h.pull = 0; } H.on = false; H.held = 0; }
   function handTick(dt) {
     H.can = H.on ? H.can : offer(); const press = H.touch || !!keys.KeyF || PAD.on && typeof BODYPAD16 !== 'undefined' && !!BODYPAD16.raw[7] && BODYPAD16.world(), down = press && !H.was; H.was = press; H.k += ((H.on ? 1 : 0) - H.k) * Math.min(1, dt * (H.on ? 4 : 7)); if (H.h && H.kind === 'halter') { const h = H.h, q = h.slide16; if (h.halter16 && H.prog < .44 && h !== LEAD.h) { q[4] = (1 - ss(H.k)) * .42; if (!H.on && H.k < .06) { h.halter16 = false; h.lead16 = null; q[0] = q[4] = 0; } } else q[0] = q[4] = 0; }
-    if (!H.on) { if (down && H.can === 'rope') take(H.near); else if (down && (H.can === 'hand' || H.can === 'halter')) { if (H.h !== H.near || H.kind !== H.can) { H.prog = 0; H.good = 0; } H.h = H.near; H.kind = H.can; H.side = H.s; H.on = true; H.held = 0; H.ask = 0; H.asks = rnd(2.2, 3.8); H.late = 0; P.vx = P.vz = 0; reachOn(H.h); } else if (H.h && H.k < .02) { H.h = null; } return; }
+    if (!H.on) { if (down && H.can === 'rope') take(H.near); else if (down && (H.can === 'hand' || H.can === 'halter')) { if (H.h !== H.near || H.kind !== H.can) { H.prog = H.near.halter16 ? .5 : 0; H.good = 0; } H.h = H.near; H.kind = H.can; H.side = H.s; H.on = true; H.held = 0; H.ask = 0; H.asks = rnd(2.2, 3.8); H.late = 0; P.vx = P.vz = 0; reachOn(H.h); } else if (H.h && H.k < .02) { H.h = null; } return; }
     if (Math.hypot(inp.mx || 0, inp.mz || 0) > .55 && H.held > .4) { handOff(); return; }   /* you walk away */
     const h = H.h; near(h, dt); spot(h); if (H.dn > V.hand + .35 || h.st === 'flee' || !WILD.list.includes(h)) { handOff(); return; } H.held += dt; H.t += dt; H.stroke += dt * (H.ask > 0 ? .4 : 1); h.st = 'stand'; h.t = 5;
     if (H.kind === 'halter') { h.halter16 = true; h.lead16 = LEAD.hand; const k = h.slide16[0]; h.slide16[0] = 1 - ss((H.prog - .06) / .38); if (k > 0 && !(h.slide16[0] > 0)) tick18(.25); }
