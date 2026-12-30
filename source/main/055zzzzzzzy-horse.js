@@ -98,7 +98,8 @@ void main(){vec3 v=normalize(uCam-vP.xyz),n=normalize(vN.xyz),t=normalize(vT.xyz
   vec3 al=lsLin(c),hm=lsHem(n.y)+lsP,su=(2.*lsHem(n.y)+lsC)*lsC;float up=smoothstep(.62,.10,q.y),in_=clamp(dot(normalize(n*.55-v*.45),-lsD)*.5+.5,0.,1.);
   l=al*(hm*hm*mix(.30,1.,up)+su*((clamp(dot(n,lsD)*.8+.2,0.,1.)*.8+pow(in_,3.)*.9)*lsS*mix(.35,1.,up))+(2.*lsHem(n.y)+lsE)*lsE*(clamp(dot(n,lsQ)*.8+.2,0.,1.)*lsU));
   vec3 R=reflect(-v,n);float nv=max(dot(n,v),0.),f=.030+.80*pow(1.-nv,5.),sk=smoothstep(-.04,.10,R.y+.03*(gN(vec3(R.xz*7.,1.))-.5)),li=mix(1.,.12,smoothstep(.30,.75,R.y-.15+q.y*.9));vec3 en=mix(lsG*lsG*.55,lsF*lsF*(1.05+.5*smoothstep(.5,.0,R.y)),sk)*li;
-  l+=en*f*mix(.9,2.2,smoothstep(.05,.45,R.y))+lsSpec(su,n,v,.105,1.,.05,.35)*2.6;l=mix(l,l*.35,smoothstep(.52,.70,q.y)*.8);}
+  l+=en*f*mix(.9,2.2,smoothstep(.05,.45,R.y));{float nw=max(nv,.03);vec3 s_=su*(lsLobe(n,v,lsD,nw,.105,.05,.35)*lsS);if(lsU>0.)s_+=lsL*(lsLobe(n,v,lsQ,nw,.165,.05,.35)*lsU);l+=s_*2.6;}   // the sun and a flame only: the sky is in the mirror above already, and a second time all over the ball it made a blind, grey eye in the shade of trees
+  l=mix(l,l*.35,smoothstep(.52,.70,q.y)*.8);}
  else{vec3 a=texture2D(uA,vU.xy).xyz,b=texture2D(uB,vU.xy).xyz;float ho=clamp(vT.w,0.,1.),sk=b.z*(1.-ho);
   ${der ? 'if(uNear>.01){float h=b.x;vec2 ux=dFdx(vU.xy),uy=dFdy(vU.xy),dh=vec2(texture2D(uB,vU.xy+ux).x-h,texture2D(uB,vU.xy+uy).x-h);vec3 px=dFdx(vP.xyz),py=dFdy(vP.xyz),r1=cross(py,n),r2=cross(n,px);float dt=dot(px,r1);vec3 gd=sign(dt)*(dh.x*r1+dh.y*r2)*(mix(.0011,.0010,ho)*uNear)/max(abs(dt),1e-12);gd/=1.+length(gd)*1.1;n=normalize(n-gd);}' : ''}
   vec3 c=tint(vec4(a.xy*(1.-ho),a.z,b.y),vQ);vec3 kd=mix(mix(vec3(.115,.092,.088),vec3(.26,.20,.18),uX.w),vec3(.66,.47,.43),gW)*(.62+.76*a.z);c=mix(c,kd,sk);
@@ -224,7 +225,7 @@ void main(){vec3 v=normalize(uCam-vP.xyz),n=normalize(vN.xyz);if(dot(n,v)<0.&&!g
     let g = G.gait; if (g < 1 && v > 2.0 * big) g = 1; else if (g === 1 && v < 1.7 * big) g = 0; if (g < 2 && v > 4.6 * big) g = 2; else if (g === 2 && v < 4.0 * big) g = 1; if (g < 3 && v > 8.0 * big) g = 3; else if (g === 3 && v < 7.2 * big) g = 2; G.gait = g;
     const lam = cl(2.4 * hip * Math.pow(v * v / (9.81 * hip), .34), .45 * hip, 8), dph = go ? Math.min(.24, v * dt / lam) : 0; G.ph += dph; if (G.ph >= 1) G.ph -= 1;
     let duty = g === 0 ? .66 - .08 * cl(v / 1.8, 0, 1) : g === 1 ? .46 - .10 * sm(2, 4.6, v) : g === 2 ? .37 - .05 * sm(4.6, 8, v) : .27 - .07 * sm(8, 13, v); duty = Math.min(duty, .86 * hip / Math.max(.2, lam)); const per = go ? lam / v : .9, trav = duty * lam, dirx = v > .02 ? G.vx / v : 0, dirz = v > .02 ? G.vz / v : 0, nar = g === 0 ? .96 : g === 1 ? .82 : .72;
-    for (let k = 0; k < 4; k++) G.off[k] = ez(G.off[k], BEAT[g][k], 5, dt); G.duty = duty; G.stood = go || G.turn > .3 ? 0 : G.stood + dt; const gr = G.g; G.air = ez(G.air, h.air ? 1 : 0, 12, dt);
+    for (let k = 0; k < 4; k++) G.off[k] = ez(G.off[k], BEAT[g][k], 5, dt); G.duty = duty; G.stood = go || G.turn > .3 ? 0 : G.stood + dt; const gr = G.g; G.air = ez(G.air, h.air || W.swim16 ? 1 : 0, 12, dt);
     /* --- the hooves --- */
     let moving = 0; for (let k = 0; k < 4; k++) if (L[k].up) moving++; const lead = hs(G.s, 30) > .5 ? 0 : 1;
     for (let k = 0; k < 4; k++) {
@@ -310,6 +311,8 @@ void main(){vec3 v=normalize(uCam-vP.xyz),n=normalize(vN.xyz);if(dot(n,v)<0.&&!g
       JM[d] = m00 * cc + m20 * ss; JM[d + 1] = m01 * cc + m21 * ss; JM[d + 2] = m02 * cc + m22 * ss; JM[d + 3] = tx * cc + tz * ss + h.x; JM[d + 4] = m10 * sc; JM[d + 5] = m11 * sc; JM[d + 6] = m12 * sc; JM[d + 7] = ty * sc + h.y; JM[d + 8] = -m00 * ss + m20 * cc; JM[d + 9] = -m01 * ss + m21 * cc; JM[d + 10] = -m02 * ss + m22 * cc; JM[d + 11] = -tx * ss + tz * cc + h.z; }
     /* where whoever sits on it sits now: the place, how far the back is tipped, and to which side */
     { const d = b.back * 12, y_ = r.seat, z_ = .03, S_ = G.seat; S_[0] = JM[d + 1] * y_ + JM[d + 2] * z_ + JM[d + 3]; S_[1] = JM[d + 5] * y_ + JM[d + 6] * z_ + JM[d + 7]; S_[2] = JM[d + 9] * y_ + JM[d + 10] * z_ + JM[d + 11]; const k = b.back * 9; S_[3] = Math.asin(cl(R[k + 7], -1, 1)); S_[4] = Math.asin(cl(R[k + 3], -1, 1)); }
+    /* places a hand is on just now: who.hold16 = [{ at: 'neck', s: 1 its right side or -1 its left, out: metres off the skin, p: where that is in the world, f: in which picture }] */
+    { const Q = (h.who || h).hold16; if (Q && J.hand) for (let i = 0; i < Q.length; i++) { const q = Q[i], e = J.hand[q.at]; if (!e) continue; const d = e[0] * 12, k = G.kind ? 4 : 1, x_ = (e[k] + (q.out || 0)) * q.s, y_ = e[k + 1], z_ = e[k + 2], p = q.p; for (let j = 0; j < 3; j++) p[j] = JM[d + j * 4] * x_ + JM[d + j * 4 + 1] * y_ + JM[d + j * 4 + 2] * z_ + JM[d + j * 4 + 3]; q.f = count; } }
   }
   /* ================= 6. drawing ================= */
   const KEEP = [null, null], L = { sc: null, amb: .4, lvl: 1, sunF: 1, bl: 0, fogNear: 40, fogFar: 200, fogCol: null }, ext = gl.getExtension('ANGLE_instanced_arrays'), TC = new Float32Array([.30, .17, .09, .42, .12, .10, .34, .34, .36, .40, .28, .17, .52, .44, .31]), LEATHER = [.30, .17, .09], CLOTH = [.42, .12, .10];
@@ -345,7 +348,7 @@ void main(){vec3 v=normalize(uCam-vP.xyz),n=normalize(vN.xyz);if(dot(n,v)<0.&&!g
     /* mane, tail, forelock, fetlocks, lashes; far away fewer and broader ones */
     { const pr = PR[2], w = pr.u, z = pr.a, k = KIND[G.kind], ne = dist < (lw ? 5 : 11) && !mir, q = li[G.kind][ne ? 0 : 1], tot = J.off['l' + (ne ? 0 : 1) + k][1], las = ne && dist > 4.5 ? J.lash : 0, part = ne ? (lw ? .55 : dist < 6 ? 1 : .6) : dist < 24 ? 1 : dist < 55 ? .5 : .28, n = Math.round((tot - las) * part / 3) * 3, down_ = Math.min(1, G.side ? G.roll : 0);
       use(pr, fade); coatU(w, G, r); gl.uniform4f(w.uWi, G.t % 628.3185, wx * .13, 0, wz * .13); gl.uniform4f(w.uSw, G.mx, G.my, G.mz, 1 - down_); gl.uniform4f(w.uYw, Math.cos(h.yaw || 0), Math.sin(h.yaw || 0), ne ? (part < .9 ? 1.25 : 1) : part > .9 ? 1.15 : part > .4 ? 1.6 : 2.1, 0); gl.uniform2f(w.uFs, sc, 1 + G.shag); enableAttrs(z.aP, z.aE, z.aN, z.aD, z.aJ, z.aW, z.aM, z.aR); locks(z, G.kind, true); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, q); gl.drawElements(gl.TRIANGLES, n, gl.UNSIGNED_SHORT, las * 2); api.draws++; api.tris += n / 3; }
-    if (h.saddle) tack(G.kind, h.blanket === false ? TO.t_saddle[0] : TO.t_blanket[0], TO.t_bags[0] - (h.blanket === false ? TO.t_saddle[0] : TO.t_blanket[0]), h, fade); if (h.bags) tack(G.kind, TO.t_bags[0], TO.t_bags[1], h, fade); if (h.bridle && dist < 45) { tack(G.kind, TO.t_bridle[0], TO.t_bridle[1], h, fade); if (h.reins16 && dist < 14) reins(G, h, r, fade); } if (h.halter && dist < 45) { tack(G.kind, TO.t_halter[0], TO.t_halter[1], h, fade); if (h.lead16 && dist < 24) reins(G, h, r, fade, h.lead16); } if (h.harness) tack(G.kind, TO.t_harness[0], TO.t_harness[1], h, fade);
+    if (h.saddle) tack(G.kind, h.blanket === false ? TO.t_saddle[0] : TO.t_blanket[0], TO.t_bags[0] - (h.blanket === false ? TO.t_saddle[0] : TO.t_blanket[0]), h, fade); if (h.bags) tack(G.kind, TO.t_bags[0], TO.t_bags[1], h, fade); if (h.bridle && dist < 45) { tack(G.kind, TO.t_bridle[0], TO.t_bridle[1], h, fade); if (h.reins16 && dist < 14) reins(G, h, r, fade); } { const w = h.who || h; if ((h.halter || w.halter16) && dist < 45) { tack(G.kind, TO.t_halter[0], TO.t_halter[1], h, fade); if (w.lead16 && dist < 24) reins(G, h, r, fade, w.lead16); } } if (h.harness) tack(G.kind, TO.t_harness[0], TO.t_harness[1], h, fade);
     end(); api.seen = count; api.ms += performance.now() - r0; return true;
   };
   /* the reins: from the bit to the hands (or to the bow of the saddle), hanging in a curve. Three joints a side: where they begin, where they end, and the point that pulls the middle down.
@@ -388,6 +391,8 @@ void main(){four(aJ,aW);vec3 q=aP*${S1},o=aR.xyz*${S1},p=mv(q);float hg=aR.w*(1.
   api.eye = h => { const b = BREEDS[h && h.breed] || BREEDS.rider; return (J && J.seat ? J.seat[KIND[b[0]]] : b[0] ? 1.40 : 1.47) * b[1] + .78 * HSC; };
   api.of = h => all.get(h) || null; api.rigs = RIG; api.pieces = TO;
   api.lab = { all, B, R, P3, find, pose: () => JM, parts: () => PR.map(p => !!(p && p.p)), shadow: () => !!(sprog && sprog.p && sl && sl.p) };
+  /* the same animal under another record (a wild one that has become yours): it goes on from the pose it stands in */
+  api.move = (a, b) => { const G = all.get(a); if (G) { all.set(b, G); all.delete(a); } };
   api.state = h => { const G = find(h); return { kind: KIND[G.kind], coat: G.coat, gait: G.gait, v: +G.v.toFixed(2), ph: +G.ph.toFixed(3), graze: +G.g.toFixed(2), rear: +G.rr.toFixed(2), buck: +G.bk.toFixed(2), side: +G.roll.toFixed(2), ear: G.ear.map(v => +v.toFixed(2)), blink: +G.blink.toFixed(2), seat: [...G.seat].map(v => +v.toFixed(3)), legs: G.legs.map(q => [q.up ? 1 : 0, +q.x.toFixed(4), +q.y.toFixed(4), +q.z.toFixed(4)]) }; };
   if (typeof window !== 'undefined') window.HORSE16 = api;
   return api;
