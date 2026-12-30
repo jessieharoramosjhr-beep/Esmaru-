@@ -26,10 +26,11 @@ HH.saddle16 = (() => {
   const hides = () => GOOD.reduce((n, k) => n + haveAny(k), 0);
   function takeHides(n, poor) { let q = 0; const k = poor ? [...GOOD].reverse() : GOOD; for (let i = 0; i < n; i++) for (const id of k) if (haveAny(id) > 0) { takeItem(id, 1); q += id === 'pelt1_72' ? -1 : 0; break; } return q; }
   /* a log lies on your shoulder or by the trestle, never in a bag (CARRY78): one that lies within reach is there to be used */
-  const by = () => haveAny('log') + (typeof logDropsNear78 === 'function' ? logDropsNear78(3.2).length : 0), logs = () => { if (haveAny('log') < 1) { const d = logDropsNear78(3.2)[0]; if (d) { worldDrops.splice(worldDrops.indexOf(d), 1); return; } } takeItem('log', 1); };
+  const by = () => haveAny('log') + (typeof logDropsNear78 === 'function' ? logDropsNear78(4).length : 0), logs = () => { if (!(inv.log > 0)) { const d = logDropsNear78(4)[0]; if (d) { worldDrops.splice(worldDrops.indexOf(d), 1); return; } } takeItem('log', 1); };
   /* both hands are wanted: what is on the shoulder goes down, what is in the hand goes to the belt */
-  const bare = () => { try { if (haveAny('log') > 0 && !free()) dropLogs78('set'); CB.holster = true; } catch (e) { bad(e, 'bare'); } };
-  const has = need => { if (free()) return true; for (const k in need) if ((k === 'hide' ? hides() : k === 'log' ? by() : haveAny(k)) < need[k]) return false; return true; };
+  const bare = () => { try { if (inv.log > 0 && !free()) dropLogs78('set'); CB.holster = true; } catch (e) { bad(e, 'bare'); } };
+  const own = k => k === 'hide' ? hides() : k === 'log' ? by() : haveAny(k), has = need => { if (free()) return true; for (const k in need) if (own(k) < need[k]) return false; return true; };
+  const lacks = need => { const o = {}; for (const k in need) if (own(k) < need[k]) o[k] = need[k] - own(k); return o; };
   const WORDS = { log: ['a log', ' logs'], planks: ['a plank', ' planks'], stick: ['a stick', ' sticks'], hide: ['a hide', ' hides'], fiber: ['fibre for thread', ' fibre'], leather16: ['leather', ' leathers'], hbark16: ['bark', ' bark'], tallow111: ['tallow', ' tallow'], rope: ['a rope', ' ropes'], iron_ingot: ['an iron ingot', ' iron ingots'] };
   const text = need => { const a = Object.entries(need).map(([k, n]) => n > 1 ? n + WORDS[k][1] : WORDS[k][0]); return a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0]; };
 
@@ -180,7 +181,7 @@ HH.saddle16 = (() => {
     case 'carry': CTX.title = L.carry.name ? 'A saddle for ' + L.carry.name : 'A saddle'; return one(3, 'Put it down', 's16'); case 'green': CTX.title = h.name + ' has not carried anybody yet'; return one(3, 'Put it down', 's16'); case 'lay': CTX.title = h.name; return [[2, 'Hold · lay it on ' + (h.sex === 'm' ? 'his' : 'her') + ' back'], [3, 'Put it down', 's16']];
     case 'tie': CTX.title = h.name; return one(2, h.sad16.g < .3 ? 'Hold · take up the girth' : 'Hold · take it up again'); case 'measure': CTX.title = h.name; return one(2, haveAny('stick') || free() ? 'Hold · bend the stick over ' + (h.sex === 'm' ? 'his' : 'her') + ' back' : 'You need a green stick');
     case 'whole': CTX.title = r.name ? 'A saddle for ' + r.name : 'A saddle'; return one(3, 'Lift it', 's16');
-    case 'work': { const q = W.on ? W.r : r, j = job(q); CTX.title = j.title + far(q.p); if (j.wait || !j.how) return one(3, j.say, 's16n'); if (q.paid !== q.step + q.sk * .1 && !has(j.need)) return one(3, 'It needs ' + text(j.need), 's16n'); return j.how === 'stitch' ? [[6, 'The left needle'], [2, 'The right needle']] : j.how === 'tight' ? [[6, 'Hold · keep the hide tight'], [2, 'Stitch']] : one(2, j.say); } } return null; }
+    case 'work': { const q = W.on ? W.r : r, j = job(q); CTX.title = j.title + far(q.p); if (j.wait || !j.how) return one(3, j.say, 's16n'); if (q.paid !== q.step + q.sk * .1 && !has(j.need)) return one(3, 'It still needs ' + text(lacks(j.need)), 's16n'); return j.how === 'stitch' ? [[6, 'The left needle'], [2, 'The right needle']] : j.how === 'tight' ? [[6, 'Hold · keep the hide tight'], [2, 'Stitch']] : one(2, j.say); } } return null; }
   { const was = promptContext70; promptContext70 = function () { const c = was.apply(this, arguments); if (c && !c.plain && !W.on && !L.carry || !running || bmOn || IN.on || inMenu || !C.k && !W.on) return c; try { const q = rows(); if (!q) return c; CTX.rows = q; return CTX; } catch (e) { bad(e, 'prompt'); return c; } }; }
   function act() { if (L.carry) { set(); return true; } if (C.k === 'whole') { lift(C.r); return true; } return C.k === 'work'; }
   { const was = promptRun70; promptRun70 = function (k) { if (k === 's16') return act(); if (k === 's16n') return true; return was.apply(this, arguments); }; }
