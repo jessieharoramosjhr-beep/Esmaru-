@@ -12,6 +12,7 @@ def zones(P,Nn,A):
     body=np.clip(1-hd-tl,0,1)
     # the points: dark from knee and hock down, running up the front of the leg
     knee=.60+.10*S(-.2,.8,nf);hock=.66+.10*S(-.2,.8,nf);D=np.maximum(lf*S(knee+.05,knee-.10,y+rag*.17),lh*S(hock+.05,hock-.11,y+rag*.17));D*=1-.35*(lf+lh)*S(.12,.07,y+rag*.02)
+    D=np.maximum(D,S(.036,.016,x+rag*.014)*S(.05,.45,ny)*S(.33,.42,f+rag*.03)*S(1.15,1.25,y))      # under the mane the hide has the mane's own colour, so its parting never shows as a bright line
     L=body*np.maximum(S(-.35,-.85,ny+rag*.3)*S(.45,.30,f)*(y>.80)*.9,S(-.20,-.70,nx+rag*.3)*S(1.0,.90,y)*S(.62,.74,y)*.8);L=np.maximum(L,body*np.exp(-(((y-.98)/.09)**2+((f+.27)/.10)**2))*S(-.1,-.7,ny)*.8)      # belly, inside of the legs, flank
     R=.30+.42*S(.10,.75,ny)*S(1.05,1.30,y)+.18*nk*S(1.25,1.55,y)+.55*(fbm(Q,7,31)-.5)+.30*(fbm(Q,19,37)-.5)+.12*(lf+lh)
     K=np.exp(-((x/.024)**2+((y-1.14)/.085)**2)**2)*S(-.66,-.72,f)*S(-.1,-.5,nf)

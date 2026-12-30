@@ -50,22 +50,28 @@ function seatHuman(e,x,y,z,yaw,gal,ph,bench,speed){const L=rideL(sunFrac(Math.fl
     drawHumanMesh(dn,age,ok,null,x,y-D.legLen*.5*HSC,z,yaw,0,0,performance.now()/1000+((dn.uid||1)%100),{fight:{st:'ride',k:1,gal,ph,rock,bench:!!bench},splay:bench?0:.48,sw:[0,0,0]},L)
   }catch(err){logErr(err&&err.message,'rider');return true}finally{HU.res=res;restoreProgE()}return true}
 function rigProxy(r,role){const k=role+'P';if(!r[k]){r[k]={type:'villager',v:{name:role==='guard'?'Guard':role==='rd'?pk(['Tom Rider','Will Drover','Hugh Walker','Ada Traveller','Joan Pilgrim']):'Carter',age:28+Math.floor(Math.random()*30),sex:'m'},x:r.x,z:r.z,tint:r.coat}}return r[k]}
-const LOOSE=[],DEADH=[];let SEATY=1.47,BENCHY=1.02;
+const LOOSE=[],DEADH=[];
+/* what HORSE16 is told about a horse, one lasting note for each (never a new object in a picture). who: the horse, the cart or the rider it belongs to */
+const HVIEW16=new WeakMap();function hview16(who){let v=HVIEW16.get(who);if(!v){v={who,x:0,y:0,z:0,yaw:0};HVIEW16.set(who,v)}return v}
+function hput16(v,x,y,z,yaw,coat,seed){v.x=x;v.y=y;v.z=z;v.yaw=yaw;v.coat=coat;v.seed=seed;return v}
+/* where the hands of whoever rides it are, for the reins */
+function hreins16(v,yaw){const S=HORSE16.seatOf(v.who),r=v.hands16||(v.hands16=[0,0,0,.05]);v.reins16=S?r:null;if(!S)return;r[0]=S[0]-Math.sin(yaw)*.34;r[1]=S[1]+.24;r[2]=S[2]-Math.cos(yaw)*.34}let SEATY=1.47,BENCHY=1.02;
 function rigSpeed(r){return(RIG_SPEED[r.kind]||3)*(r.slow||1)*(r.flee?2.2:1)}
 drawRigs=function(){const far2=110*110,near2=110*110;
   for(const r of rigs){if(r.wait>0)continue;const dx=r.x-camEx,dz=r.z-camEz,d2=dx*dx+dz*dz;if(d2>far2)continue;if(!frusSphere(r.x,r.y+1.2,r.z,3))continue;const sf=sunFrac(Math.floor(r.x),Math.floor(r.y+1),Math.floor(r.z));gl.uniform1f(progE.u.uSunF,sf);gl.uniform1f(progE.u.uBL,0);gl.uniform1f(progE.u.uEmit,0);
     const sp=r.visSp??rigSpeed(r);const ph=r.visSp!=null?(performance.now()/1000*r.visSp*.12)%1:r.anim*.085;const cs=Math.cos(r.yaw),sn=Math.sin(r.yaw);const W=(lx,lz)=>[r.x+cs*lx+sn*lz,r.z-sn*lx+cs*lz];
-    const isCart=r.kind==='cart'||r.kind==='wagon';drawHorse({x:r.x,y:r.y,z:r.z,yaw:r.yaw,ph,spd:sp,coat:r.coat,seed:(r.from||1)*.13,saddle:!isCart,bridle:true});
+    const isCart=r.kind==='cart'||r.kind==='wagon';{const v=hput16(hview16(r),r.x,r.y,r.z,r.yaw,r.coat,(r.from||1)*.13+(r.coat?r.coat[0]:0));v.saddle=!isCart;v.harness=isCart;v.bridle=true;v.ridden=!isCart;v.breed16=r.kind==='patrol'?'courser':null;if(!isCart)hreins16(v,r.yaw);drawHorse(v)}
     if(isCart){const parts=MODEL_CART.concat(r.cargo&&!r.back?[{p:[0,1.02,1.55],s:[.9,.32,1.1],c:CARGO_COL[r.cargo]||CARGO_COL.goods}]:[]).concat(r.kind==='wagon'?MODEL_CANOPY:[]);drawParts(parts,r.x,r.y,r.z,r.yaw,r.anim,1,{});
       const near=d2<near2;const seat=W(r.guard?-.22:0,.95);seatHuman(rigProxy(r,'drv'),seat[0],r.y+BENCHY,seat[1],r.yaw,r.flee?1:0,ph,true);
       if(r.guard){const gs=W(.26,.95);seatHuman(rigProxy(r,'guard'),gs[0],r.y+BENCHY,gs[1],r.yaw,0,ph,true)}}
     else seatHuman(r.owner||rigProxy(r,r.kind==='patrol'?'guard':'rd'),r.x,r.y+SEATY,r.z,r.yaw,sp>8?1:sp>5?.5:0,ph,false,sp)}
-  for(const h of LOOSE){gl.uniform1f(progE.u.uSunF,sunFrac(Math.floor(h.x),Math.floor(h.y+1),Math.floor(h.z)));drawHorse(h)}
-  for(const h of DEADH){gl.uniform1f(progE.u.uSunF,sunFrac(Math.floor(h.x),Math.floor(h.y+1),Math.floor(h.z)));drawHorse(Object.assign({},h,{down:1}))}
-  for(const h of WILD.list){const dx=h.x-camEx,dz=h.z-camEz;if(dx*dx+dz*dz>far2)continue;gl.uniform1f(progE.u.uSunF,sunFrac(Math.floor(h.x),Math.floor(h.y+1),Math.floor(h.z)));if(TAME.on&&TAME.h===h){const ph=TAME.dir==='fwd';drawHorse(Object.assign({},h,{spd:0,graze:0,buck:ph?0:TAME.bk,rear:ph?TAME.bk:0}))}else drawHorse(h)}
-  if(myHorse){const h=myHorse;const ride=P.riding;const x=ride?P.x:h.x,y=ride?P.y:h.y,z=ride?P.z:h.z,yaw=ride?P.yaw:h.yaw;gl.uniform1f(progE.u.uSunF,sunFrac(Math.floor(x),Math.floor(y+1),Math.floor(z)));
-    const sp=ride?Math.hypot(P.vx||0,P.vz||0):(h.mv||0)*7;h.ph=((h.ph||0)+(HSE.dt||0)*sp*.12)%1;const tk=TACK[h.saddleK||'riding']||TACK.riding;
-    drawHorse({x,y,z,yaw,ph:h.ph,spd:sp,coat:h.coat,seed:.7,saddle:!h.wild||h.saddled,saddleC:tk.c,blanket:BLANKETS[h.blanketK||'red']||BLANKETS.red,bags:!!h.bags,bridle:true,down:h.downT>0?1:0,rear:h.rearT>0?Math.sin(Math.min(1,h.rearT/.9)*Math.PI):0,graze:!ride&&!(h.mv>0)&&Math.sin(performance.now()/4000)>.4?1:0})}}
+  for(const h of LOOSE){const v=hput16(hview16(h),h.x,h.y,h.z,h.yaw,h.coat,h.seed);v.saddle=h.saddle;v.bridle=h.bridle;v.reins16=1;v.graze=h.graze;v.flee=h.flee;drawHorse(v)}
+  for(const h of DEADH){const v=hput16(hview16(h),h.x,h.y,h.z,h.yaw,h.coat,h.seed);v.saddle=h.saddle;v.breed16=h.breed;v.down=1;v.dead=1;v.side=h.side;v.lain16=h.lain16;drawHorse(v)}
+  for(const h of WILD.list){const dx=h.x-camEx,dz=h.z-camEz;if(dx*dx+dz*dz>far2)continue;const v=hput16(hview16(h),h.x,h.y,h.z,h.yaw,h.coat,h.seed),on=TAME.on&&TAME.h===h,ph=on&&TAME.dir==='fwd';v.breed16=h.breed;v.wild=true;v.sock=h.sock;v.dirt=.5;v.graze=on?0:h.graze;v.buck=on&&!ph?TAME.bk:0;v.rear=on&&ph?TAME.bk:0;v.fear=on?.7:h.st==='flee'?.8:0;v.halter=h.halter16;drawHorse(v)}
+  if(myHorse){const h=myHorse,ride=P.riding,v=hview16(h);hput16(v,ride?P.x:h.x,ride?P.y:h.y,ride?P.z:h.z,ride?P.yaw:h.yaw,h.coat,h.seed??.7);const tk=TACK[h.saddleK||'riding']||TACK.riding;
+    v.breed16=h.breed;v.sock=h.sock;v.dirt=h.dirt;v.ridden=ride;v.air=ride&&!P.onGround&&P.vy>.5;v.saddle=horseSaddled16(h);v.saddleC=tk.c;v.blanket=BLANKETS[h.blanketK||'red']||BLANKETS.red;v.bags=!!h.bags&&v.saddle;v.bridle=h.bridled??v.saddle;v.down=h.downT>0?1:0;v.rear=h.rearT>0?Math.sin(Math.min(1,h.rearT/.9)*Math.PI):0;v.graze=!ride&&!(h.mv>0)&&!h.called&&Math.sin(performance.now()/7000)>-.2?1:0;if(ride)hreins16(v,P.yaw);else v.reins16=1;drawHorse(v)}}
+/* a horse of yours wears a saddle once you have put one on it (Jessie, 30 Dec 2026: "make a saddle for the game, but don't put it on the horse"). Horses of older saves, which always had one, keep it */
+function horseSaddled16(h){return !!h&&(h.saddled??!h.wild)}
 
 /* ---------- 3. hitting riders, wagons and horses ---------- */
 function rigLocal(r,x,z){const dx=x-r.x,dz=z-r.z,cs=Math.cos(r.yaw),sn=Math.sin(r.yaw);return[cs*dx-sn*dz,sn*dx+cs*dz]}
@@ -116,7 +122,7 @@ function horseCareTick(dt){if(!myHorse)return;const h=myHorse;hFix(h);HSE.dt=dt;
   if(h.downT>0){h.called=false;h.mv=0;h.downT-=dt;if(h.downT<=0){horseDies(h)}}
   const lv=hLevel(h);if(h._lv&&lv>h._lv){toast('bond','Bond level '+lv+' with '+h.name+'. '+(['','','No longer throws you when struck.','Tires less at a gallop.','Fearless. A little faster, and no longer rears when hit.'][lv]||''),4000)}h._lv=lv}
 function horseDown(h){if(h.downT>0)return;h.downT=90;h.hp=0;if(P.riding){dismount();P.vy=4*launchScale1145;try{damagePlayer(6,'fall')}catch(_){}}toast('hdown',h.name+' is down and bleeding. Use a Horse Reviver quickly, or lose them.',6000);cbMsg(h.name+' is down','bad');try{bloodPool(h.x,h.z,.8,.12,h.y)}catch(_){}}
-function horseDies(h){DEADH.push({x:h.x,y:h.y,z:h.z,yaw:h.yaw,coat:h.coat,seed:.7,saddle:true,side:1,t:0});crier(h.name+' is dead.');toast('hdead',h.name+' is dead. You will need another horse.',6000);myHorse=null;try{syncHorseBtn()}catch(_){}}
+function horseDies(h){DEADH.push({x:h.x,y:h.y,z:h.z,yaw:h.yaw,coat:h.coat,seed:h.seed??.7,breed:h.breed,saddle:horseSaddled16(h),side:1,t:0,lain16:1});crier(h.name+' is dead.');toast('hdead',h.name+' is dead. You will need another horse.',6000);myHorse=null;try{syncHorseBtn()}catch(_){}}
 /* hits taken in the saddle can land on the horse, and a green horse may throw you */
 {const _ph=cbPlayerHurt;cbPlayerHurt=function(e,dmg,src){if(P.riding&&myHorse&&Math.random()<.4){const h=myHorse;hFix(h);const war=h.saddleK==='war'?.75:1;h.hp-=dmg*1.5*war;if(hLevel(h)<4)h.rearT=.9;try{SFX.neigh&&SFX.neigh()}catch(_){}if(h.hp<=0){horseDown(h);return}
     if(hLevel(h)<=1&&dmg>6&&Math.random()<.35&&!isCreative()){dismount();P.vy=5*launchScale1145;toast('thrown',h.name+' panics and throws you.',2500)}return}return _ph.apply(this,arguments)}}
@@ -164,7 +170,7 @@ function wildTick(dt){if(!running||bmOn&&!WILD.list.length)return;if(WILD.seed!=
 const TAME={on:false,h:null,t:0,ok:0,fail:0,dir:null,dirT:0,bk:0};
 function tameAct(h){if(h.st==='flee'){toast('tm','It is spooked. Let the herd settle.',1500);return}h.calm=Math.min(1.2,h.calm+.26);h.ag=Math.max(0,h.ag-.1);h.st='graze';h.t=6;if(h.calm<1){cbMsg('Easy... easy now ('+Math.round(h.calm*100)+'%)','combo');return}
   /* mount up and start the bucking */
-  TAME.on=true;TAME.h=h;TAME.t=0;TAME.ok=0;TAME.fail=0;TAME.dir=null;TAME.dirT=.9;TAME.ex=P.x+1.1;TAME.ez=P.z;P.x=h.x;P.z=h.z;P.y=h.y;P.eye=2.45;P.vx=P.vz=0;cbMsg('Hold on! Lean against the bucks','master')}
+  TAME.on=true;TAME.h=h;TAME.t=0;TAME.ok=0;TAME.fail=0;TAME.dir=null;TAME.dirT=.9;TAME.ex=P.x+1.1;TAME.ez=P.z;P.x=h.x;P.z=h.z;P.y=h.y;P.eye=HORSE16.eye(h);P.vx=P.vz=0;cbMsg('Hold on! Lean against the bucks','master')}
 function tameTick(dt){if(!TAME.on)return;const h=TAME.h;TAME.t+=dt;P.x=h.x;P.z=h.z;P.y=Math.max(P.y,h.y);P.vx=P.vz=0;
   TAME.dirT-=dt;TAME.bk=Math.max(0,TAME.bk-dt*2.5);
   if(!TAME.dir&&TAME.dirT<=0){TAME.dir=pk(['left','right','fwd']);TAME.dirT=.9;TAME.bk=1;try{SFX.neigh&&SFX.neigh()}catch(_){}if(PAD.on)try{rumble(.7,.5,180)}catch(_){}P.yaw+=TAME.dir==='left'?.35:TAME.dir==='right'?-.35:0;VB.ky=(VB.ky||0)+(TAME.dir==='left'?.08:-.08)}
@@ -172,7 +178,7 @@ function tameTick(dt){if(!TAME.on)return;const h=TAME.h;TAME.t+=dt;P.x=h.x;P.z=h
     if(good){TAME.ok++;TAME.dir=null;TAME.dirT=.55+Math.random()*.5;cbMsg('Good! '+TAME.ok+'/3','good')}else if(bad||TAME.dirT<=0){TAME.fail++;TAME.dir=null;TAME.dirT=.7;cbMsg('Losing it!','bad')}}
   if(TAME.ok>=3){tameWin(h)}else if(TAME.fail>=2){tameLose(h)}}
 function tameWin(h){TAME.on=false;const i=WILD.list.indexOf(h);if(i>=0)WILD.list.splice(i,1);if(myHorse){if(STB.list.length<3){STB.list.push(myHorse);toast('stb',myHorse.name+' has gone to the stable.',3000)}}
-  myHorse={breed:h.breed,name:HORSE_NAMES[(Math.random()*HORSE_NAMES.length)|0],x:h.x,y:h.y,z:h.z,yaw:h.yaw,coat:h.coat,bond:.04,stam:100,hp:100,hunger:70,dirt:.4,anim:0,mv:0,called:false,wild:1,saddled:false};
+  myHorse={breed:h.breed,name:HORSE_NAMES[(Math.random()*HORSE_NAMES.length)|0],x:h.x,y:h.y,z:h.z,yaw:h.yaw,coat:h.coat,seed:h.seed,sock:h.sock,bond:.04,stam:100,hp:100,hunger:70,dirt:.4,anim:0,mv:0,called:false,wild:1,saddled:false};
   mount();toast('tamed','Broken! You call the horse '+myHorse.name+'. Riding bareback until a stable fits a saddle.',5000);cbMsg('Horse broken','master')}
 function tameLose(h){TAME.on=false;P.eye=HSC*1.62;P.vy=5*launchScale1145;P.x+=1.2;try{damagePlayer(5,'fall')}catch(_){}h.st='flee';h.t=5;h.fx=(h.x-P.x)||1;h.fz=(h.z-P.z)||0;const l=Math.hypot(h.fx,h.fz)||1;h.fx/=l;h.fz/=l;h.calm=0;toast('thrown','Thrown! It bolts. Find it again and start over.',3000)}
 function tameUI(){let b=$('#bTame');const w=!P.riding&&!TAME.on?nearWild(4.5):null;if(!b){b=document.createElement('button');b.id='bTame';b.className='hbtn round';b.textContent='CALM';$('#hud').appendChild(b);b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();audioInit();horseBtn()})}
@@ -466,7 +472,8 @@ else{m.passT-=dt;const fwd=[Math.cos(m.dir),Math.sin(m.dir)];const ahead=(dx*-Ma
 else{m.wT-=dt;tx=e.x+(-Math.sin(m.dir)+dz/d)*4;tz=e.z+(-Math.cos(m.dir)-dx/d)*4;sp=7;if(m.wT<=0)m.mode='charge'}}
 const want=Math.atan2(-(tx-e.x),-(tz-e.z));let dd=want-m.dir;while(dd>Math.PI)dd-=6.2832;while(dd<-Math.PI)dd+=6.2832;m.dir+=Math.max(-2.1*dt,Math.min(2.1*dt,dd));m.spd+=(sp-m.spd)*Math.min(1,dt*1.6);const nx=e.x-Math.sin(m.dir)*m.spd*dt,nz=e.z-Math.cos(m.dir)*m.spd*dt;const g0=groundY(Math.floor(e.x),Math.floor(e.z)),g1=groundY(Math.floor(nx),Math.floor(nz));if(g1>SEA&&g1-g0<=1&&!solidAt(Math.floor(nx),g1+1,Math.floor(nz))&&!solidAt(Math.floor(nx),g1+2,Math.floor(nz))){e.x=nx;e.z=nz}else{m.dir+=1.3*m.orbit;m.spd*=.5}
 const s=typeof surfY==='function'?surfY(e.x,e.z):null;e.y=s!=null?s:groundY(Math.floor(e.x),Math.floor(e.z))+1;e.vy=0;e.yaw=m.dir;e.dirx=e.dirz=0;m.ph=(m.ph+dt*m.spd*.12)%1;return true}
-{const _dr=drawRigs;drawRigs=function(){const r=_dr.apply(this,arguments);try{for(const e of ents){if(!e.mount||!e.hidden||e.dead)continue;const dx=e.x-camEx,dz=e.z-camEz;if(dx*dx+dz*dz>110*110)continue;const m=e.mount;gl.uniform1f(progE.u.uSunF,sunFrac(Math.floor(e.x),Math.floor(e.y+1),Math.floor(e.z)));gl.uniform1f(progE.u.uBL,0);gl.uniform1f(progE.u.uEmit,0);drawHorse({x:e.x,y:e.y,z:e.z,yaw:m.dir,ph:m.ph,spd:m.spd,coat:m.coat,seed:(e.v&&e.v.name||'').length*.1,saddle:true,bridle:true,saddleC:[.2,.13,.08],blanket:[.15,.12,.1]});seatHuman(e,e.x,e.y+SEATY,e.z,m.dir,m.spd>8?1:m.spd>5?.5:0,m.ph,false,m.spd)}}catch(err){console.warn('rdraw',err)}return r}}
+const RIDER_LEATHER16=[.2,.13,.08],RIDER_CLOTH16=[.15,.12,.1];
+{const _dr=drawRigs;drawRigs=function(){const r=_dr.apply(this,arguments);try{for(const e of ents){if(!e.mount||!e.hidden||e.dead)continue;const dx=e.x-camEx,dz=e.z-camEz;if(dx*dx+dz*dz>110*110)continue;const m=e.mount;gl.uniform1f(progE.u.uSunF,sunFrac(Math.floor(e.x),Math.floor(e.y+1),Math.floor(e.z)));gl.uniform1f(progE.u.uBL,0);gl.uniform1f(progE.u.uEmit,0);{const v=hput16(hview16(m),e.x,e.y,e.z,m.dir,m.coat,(e.v&&e.v.name||'').length*.1+.03);v.saddle=v.bridle=v.ridden=true;v.saddleC=RIDER_LEATHER16;v.blanket=RIDER_CLOTH16;hreins16(v,m.dir);drawHorse(v)}seatHuman(e,e.x,e.y+SEATY,e.z,m.dir,m.spd>8?1:m.spd>5?.5:0,m.ph,false,m.spd)}}catch(err){console.warn('rdraw',err)}return r}}
 {const _ca=cbArrows;cbArrows=function(dt){try{for(const a of CB.arrows){if(a.stuck)continue;for(let s=1;s<=6;s++){const f=s/6;const x=a.x+a.vx*dt*f,y=a.y+a.vy*dt*f,z=a.z+a.vz*dt*f;const h=riderHit(x,y,z);if(!h)continue;a.stuck=true;a.life=.1;if(h.part==='rider'){const e=h.e;const ry=y-e.y-SEATY+.05;dismountE(e,'arrow');a.x=e.x;a.z=e.z;a.y=e.y+Math.max(.2,ry);try{cbArrowHit(e,a)}catch(_){}}else riderHorseHit(h.e,(a.dmg||10)*1.4);break}}}catch(err){console.warn('rarrow',err)}return _ca.apply(this,arguments)}}
 const CROWD={t:0,center:null,sayT:0,was:false};const CIVIC_DUTY73=new Set(['work','school','healer','gil70','fray70','case70','supper70','repair70','watch70','care71','carePatient71','claim71','lesson72','gather68','move69','leave69','return69']);function hasCivicDuty73(e){return!!(e?.working||e?.v?.visit66?.kind==='work'||CIVIC_DUTY73.has(e?.v?.cur));}
 /* v105 bea: the crowd's lines live in [STORY v105] BEA_BARKS105.fight.bystander (one pool) */function crowdTick(dt){CROWD.t-=dt;if(CROWD.t>0)return;CROWD.t=.5;let br=null;for(const e of villagers()){if(e.brawl&&!e.dead&&Math.hypot(e.x-P.x,e.z-P.z)<12){br=e;break}}

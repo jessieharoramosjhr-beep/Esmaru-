@@ -18,8 +18,8 @@ const HORSE16 = (() => {
   /* two hair colours, the dark points, the pale places, the long hair (its two colours); then how strong points, pale places and soot stand; dapples, a stripe down the back, white hairs through the coat (roan).
      "at": the game's own coat number this one answers to. Which colours Castile had [S: HORSES.md, coats]; the numbers themselves are taken from photographs [G] */
   const COATS = {
-    bay: { at: [.45, .28, .14], c: [[.20, .085, .035], [.42, .205, .095], [.035, .026, .024], [.58, .40, .24], [.022, .017, .016], [.085, .060, .048]], k: [1, .45, 1], d: [0, 0, 0] },
-    chestnut: { at: [.62, .36, .18], c: [[.26, .115, .050], [.50, .255, .120], [.24, .115, .060], [.62, .42, .26], [.22, .105, .050], [.52, .31, .165]], k: [.4, .3, .8], d: [0, 0, 0] },
+    bay: { at: [.45, .28, .14], c: [[.165, .088, .050], [.37, .212, .125], [.035, .026, .024], [.58, .40, .24], [.022, .017, .016], [.085, .060, .048]], k: [1, .45, 1], d: [0, 0, 0] },
+    chestnut: { at: [.62, .36, .18], c: [[.235, .122, .066], [.46, .262, .148], [.24, .115, .060], [.62, .42, .26], [.22, .105, .050], [.52, .31, .165]], k: [.4, .3, .8], d: [0, 0, 0] },
     dark: { at: [.2, .15, .12], c: [[.045, .032, .028], [.125, .086, .066], [.022, .018, .018], [.33, .21, .12], [.018, .015, .015], [.066, .054, .049]], k: [1, .40, .7], d: [0, 0, 0] },
     dapple: { at: [.72, .7, .66], c: [[.40, .40, .41], [.80, .79, .77], [.15, .15, .16], [.86, .85, .83], [.20, .20, .21], [.66, .65, .64]], k: [.75, .45, .9], d: [.85, 0, 0] },
     dun: { at: [.55, .42, .3], c: [[.40, .275, .155], [.655, .50, .335], [.070, .050, .044], [.76, .66, .50], [.040, .030, .028], [.26, .19, .13]], k: [1, .55, .6], d: [0, 1, 0] },
@@ -27,7 +27,7 @@ const HORSE16 = (() => {
     steel: { at: [.33, .3, .28], c: [[.125, .120, .125], [.355, .345, .345], [.050, .048, .052], [.50, .48, .46], [.045, .043, .046], [.22, .215, .215]], k: [.9, .35, .8], d: [.55, 0, .35] },
     pale: { at: [.8, .76, .68], c: [[.66, .635, .595], [.93, .91, .87], [.42, .40, .385], [.94, .925, .90], [.55, .53, .50], [.90, .88, .84]], k: [.42, .3, .5], d: [.12, 0, 0] },
     seal: { at: [.32, .2, .12], c: [[.115, .062, .036], [.265, .150, .082], [.030, .023, .022], [.47, .29, .155], [.020, .016, .015], [.075, .055, .046]], k: [1, .6, .9], d: [0, 0, 0] },
-    sorrel: { at: [.42, .3, .2], c: [[.30, .150, .072], [.56, .315, .165], [.27, .135, .070], [.70, .52, .35], [.36, .215, .115], [.70, .52, .34]], k: [.3, .5, .7], d: [0, 0, .12] } };
+    sorrel: { at: [.42, .3, .2], c: [[.28, .155, .085], [.52, .315, .185], [.27, .135, .070], [.70, .52, .35], [.36, .215, .115], [.70, .52, .34]], k: [.3, .5, .7], d: [0, 0, .12] } };
   const NAMES = Object.keys(COATS); api.coats = COATS;
   function coatOf(h) { if (COATS[h.coat16]) return h.coat16; const c = h.coat || COATS.bay.at; let n = 'bay', b = 9; for (const k of NAMES) { const a = COATS[k].at, d = (a[0] - c[0]) * (a[0] - c[0]) + (a[1] - c[1]) * (a[1] - c[1]) + (a[2] - c[2]) * (a[2] - c[2]); if (d < b) { b = d; n = k; } } return n; }
   /* which body, and how big: a height at the withers of 1.43 (cob) to 1.53 m; most horses of the time stood under 1.48 [S: HORSES.md, size]. h: how shaggy */
@@ -329,9 +329,9 @@ void main(){vec3 v=normalize(uCam-vP.xyz),n=normalize(vN.xyz);if(dot(n,v)<0.&&!g
     gl.drawElements(gl.TRIANGLES, num, gl.UNSIGNED_SHORT, from * 2); api.draws++; api.tris += num / 3;
   }
   api.draw = function (h, fade) {
-    const F = HU.frame; if (!F || !api.ready) return false; const r0 = performance.now(); now = clock(); const mir = mirror(), G = find(h), r = RIG[G.kind], sc = G.sc, dist = Math.hypot(h.x - camEx, h.y + 1.2 * sc - camEy, h.z - camEz), view = mir || api.labLight || h.ridden || frusSphere(h.x, h.y + 1.1 * sc, h.z, 1.9 * sc); if (!view && (dist > 22 || mir) || dist > haze()) return false;
+    const F = HU.frame; if (!F || !api.ready) return false; const r0 = performance.now(); now = clock(); const mir = mirror(), G = find(h), r = RIG[G.kind], sc = G.sc, dist = Math.hypot(h.x - camEx, h.y + 1.2 * sc - camEy, h.z - camEz), view = mir || api.labLight || h.ridden || h.inside16 || frusSphere(h.x, h.y + 1.1 * sc, h.z, 1.9 * sc); if (!view && (dist > 22 || mir) || dist > haze()) return false;
     G.h = h; if (G.f !== count) { G.f = count; api.count = (api.count || 0) + 1; step(G, h, r); } pose(G, h, r); G.seen = count; api.sat = G; cast(G); if (!view) { api.ms += performance.now() - r0; return true; }   /* a second time in the same picture (the water's mirror) it stands exactly as before */
-    const lw = low(), lod = dist < (lw ? 4.5 : 7.5) ? 0 : dist < (lw ? 16 : 24) ? 1 : 2, day = cl((F.sk.lvl - .35) * 2, 0, 1); light(h.x, h.y, h.z); begin();
+    const lw = low(), lod = dist < (lw ? 4.5 : 7.5) ? 0 : dist < (lw ? 16 : 24) ? 1 : 2, day = cl((F.sk.lvl - .35) * 2, 0, 1); light(h.x, h.y, h.z); if (h.inside16) { L.sunF = .25; L.bl = .5; } begin();
     for (let i = 0; i < 2; i++) { gl.activeTexture(gl.TEXTURE0 + i); KEEP[i] = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.bindTexture(gl.TEXTURE_2D, i ? texB : texA); }
     { const pr = PR[0], u = pr.u, a = pr.a, lv = -.3157 + cl(G.lev, -1.1, .7), W = h.who || h; use(pr, fade); coatU(u, G, r); gl.uniform1i(u.uA, 0); gl.uniform1i(u.uB, 1); gl.uniform4f(u.uEy, Math.cos(lv), Math.sin(lv), .150 + .13 * (1 - day), 0); gl.uniform1f(u.uNear, 1 - sm(lw ? 3 : 5, lw ? 6 : 10, dist)); gl.uniform1f(u.uFeet, h.y); gl.uniform1f(u.uMud, cl(h.dirt ?? W.dirt ?? .12, 0, 1));
       enableAttrs(a.aP, a.aN, a.aU, a.aF, a.aJ, a.aW, a.aMa, a.aMb); body(a, G.kind, true); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib[lod]); const n = J.off['i' + lod][1]; gl.drawElements(gl.TRIANGLES, n, gl.UNSIGNED_SHORT, 0); api.draws++; api.tris += n / 3; }
@@ -382,6 +382,9 @@ void main(){four(aJ,aW);vec3 q=aP*${S1},o=aR.xyz*${S1},p=mv(q);float hg=aR.w*(1.
   api.show = function (h) { if (!h) return; if (!api.ready) { if (performance.now() > again) api.load(); return; } try { api.draw(h); } catch (x) { fail('draw', x); } restoreProgE(); };
   /* for whoever sits on the horse that was drawn last, if it stands here: the seat's place, how far the back is tipped, to which side */
   api.under = (x, z) => { const G = api.sat; return G && G.f === count && Math.abs(G.x - x) < .6 && Math.abs(G.z - z) < .6 ? G.seat : null; };
+  /* the same for one horse, as it stood in the last picture. eye: how high the eyes of a grown rider are over the ground, sitting on it */
+  api.seatOf = who => { const G = all.get(who); return G && count - G.f < 3 ? G.seat : null; };
+  api.eye = h => { const b = BREEDS[h && h.breed] || BREEDS.rider; return (J && J.seat ? J.seat[KIND[b[0]]] : b[0] ? 1.40 : 1.47) * b[1] + .78 * HSC; };
   api.of = h => all.get(h) || null; api.rigs = RIG; api.pieces = TO;
   api.lab = { all, B, R, P3, find, pose: () => JM, parts: () => PR.map(p => !!(p && p.p)), shadow: () => !!(sprog && sprog.p && sl && sl.p) };
   api.state = h => { const G = find(h); return { kind: KIND[G.kind], coat: G.coat, gait: G.gait, v: +G.v.toFixed(2), ph: +G.ph.toFixed(3), graze: +G.g.toFixed(2), rear: +G.rr.toFixed(2), buck: +G.bk.toFixed(2), side: +G.roll.toFixed(2), ear: G.ear.map(v => +v.toFixed(2)), blink: +G.blink.toFixed(2), seat: [...G.seat].map(v => +v.toFixed(3)), legs: G.legs.map(q => [q.up ? 1 : 0, +q.x.toFixed(4), +q.y.toFixed(4), +q.z.toFixed(4)]) }; };

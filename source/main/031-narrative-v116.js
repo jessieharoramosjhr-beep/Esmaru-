@@ -1310,7 +1310,7 @@ function c117OpeningShots(from, to) {
       (u, t) => { const z1 = wz(u), z2 = z1 + 9; c117Put('road', c117TRS(R[0], R[1], R[2], 0, 0, 0, 1));
         for (const [z, k] of [[z1, 0], [z2, 1]]) { const sway = Math.sin(t * 2.1 + k) * .015; c117Put('wagon', c117TRS(R[0] + (k ? .3 : 0), R[1] + Math.abs(Math.sin(t * 2.4 + k)) * .015, R[2] + z, 0, 0, sway, 1));
           const lp = F((k ? .3 : 0), 2.12, z - 1.85); c117Put('glow', c117TRS(lp[0], lp[1], lp[2], 0, 0, 0, .7), { add: true, tint: K117.glass, a: .45 }); c117Light(lp[0], lp[1] - .2, lp[2], 10, [1, .58, .25], 2.2, true);
-          const hp = F((k ? .3 : 0), 0, z - 4.6); c117Horse({ x: hp[0], y: hp[1], z: hp[2], yaw: 0, spd: 1.35, ph: (t * .62 + k * .3) % 1, coat: k ? [.3, .2, .12] : [.42, .3, .2], seed: k + 1 }); }
+          const hp = F((k ? .3 : 0), 0, z - 4.6); c117Horse({ x: hp[0], y: hp[1], z: hp[2], yaw: 0, spd: 1.35, ph: (t * .62 + k * .3) % 1, coat: k ? [.3, .2, .12] : [.42, .3, .2], seed: k + 1, harness: true, bridle: true }); }
         { const lp = F(0, 2.0, z1 - 1.85); c117Beam(lp, [lp[0], R[1], lp[2]], .9, 1.7, [1, .62, .3], .07); }
         const fz = z1 + 1.2, an = t * 6.4; c117Rim(F(1.8, 0, fz), c117Cam(), [.5, .62, 1], 1.1, 3.5); c117Cast('Inés', F(1.75, 0, 0)[0], R[1], F(0, 0, fz)[2], 0, 'stand', { mvf: 1, anim: an, scarf: 1, scarfC: [.62, .5, .38], ok: 'cold' });
         c117Cast('Child', F(2.35, 0, 0)[0], R[1], F(0, 0, fz + .2)[2], 0, 'stand', { mvf: 1, anim: an * 1.3 + 1, ok: 'cold' });
