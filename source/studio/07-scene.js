@@ -162,7 +162,7 @@ HH.scene16 = (() => {
   M.record = o => { if (rec || typeof MediaRecorder === 'undefined' || !cv.captureStream) return null; o = o || {}; const c = document.createElement('canvas'), k = min(1, 1920 / max(cv.width, cv.height)); c.width = round(cv.width * k / 2) * 2; c.height = round(cv.height * k / 2) * 2; const x = c.getContext('2d', { alpha: false }), ac = AUD(), dest = ac && ac.createMediaStreamDestination ? ac.createMediaStreamDestination() : null, st = c.captureStream(30); if (dest) { if (!o.scene && master) master.connect(dest); for (const t of dest.stream.getAudioTracks()) st.addTrack(t); } const type = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t)) || '', R = new MediaRecorder(st, Object.assign({ videoBitsPerSecond: 16e6 }, type ? { mimeType: type } : {})), bits = []; R.ondataavailable = e => { if (e.data && e.data.size) bits.push(e.data); };
     const end = new Promise(ok => { R.onstop = () => { for (const t of st.getTracks()) t.stop(); if (dest && !o.scene && master) try { master.disconnect(dest); } catch (_) {} rec = null; ok(new Blob(bits, { type: R.mimeType || type || 'video/webm' })); }; }); rec = { R, end, draw: () => { x.drawImage(cv, 0, 0, c.width, c.height); paint(x, c.width, c.height); } }; const L = HH.photoLight16; R.start(500); if (o.scene) M.play({ from: 0, to: dest, stay: false }).then(() => setTimeout(() => M.stopRecording(), 120)); void L; return end; };
   M.stopRecording = () => { if (!rec) return null; const e = rec.end; if (rec.R.state !== 'inactive') rec.R.stop(); return e; };
-  HH.on('render:after', () => { if (rec && !C117.depth) try { rec.draw(); } catch (e) { bad('record', e); } }, { id: 'render@scene16', owner: 'claudeA', order: 100004 });
+  HH.on('render:after', () => { if (rec && !C117.depth) try { rec.draw(); } catch (e) { bad('record', e); } }, { id: 'render@scene16', owner: 'claudeA', order: 100004, stage: 'render#light116' });
 
   /* ---------- in the game ---------- */
   /* a scene of game/studio/scenes/, played where it was made or somewhere else (o.place: { x, z, yaw }). Ends by itself or when it is skipped (stop()); everything is then as it was */
@@ -205,6 +205,7 @@ HH.scene16 = (() => {
   /* ready-made beginnings */
   M.STARTS = [{ n: 'Two people talk', d: 'They stand facing each other. Type the lines, or upload the voices, and it films itself.', s: 'Lisuna: You came back.\nMateo (tired): I had nowhere else to go.' }, { n: 'Somebody comes', d: 'One waits, the other walks up to them.', s: '* wide\n[Mateo walks to Lisuna]\nLisuna (wary): Stay there.' }, { n: 'Alone with a thought', d: 'One person, one small thought, a slow camera.', s: '* lead Lisuna\n= 1.5\nLisuna (tender): Tomorrow, then.' }, { n: 'Through somebody\'s eyes', d: 'First person, and somebody speaks to you.', s: '* first person Lisuna\nMateo: Look at me.\nMateo (tender): Breathe.' }];
   M.text = sc => JSON.stringify(sc || M.scene);
+  M.edited = () => { B = null; };   /* something was changed by hand: the plan is worked out again before it plays */
   S.closing.push(() => { M.stop(); M.scene = null; B = null; });
   return M;
 })();
