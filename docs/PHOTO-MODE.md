@@ -1,6 +1,6 @@
 # The studio: the developers' photo mode
 
-A photographer's studio inside the island, for the people who make the game: pictures, videos and new scenes, made with the game's own people, places and light. `HH.photo16` and the 19 files of `source/studio/`; nothing of it is loaded until it is opened. The old Cinema mode for players (CM117) is something else and stays as it is.
+A photographer's studio inside the island, for the people who make the game: pictures, videos and new scenes, made with the game's own people, places and light. `HH.photo16` and the 23 files of `source/studio/`; nothing of it is loaded until it is opened. The old Cinema mode for players (CM117) is something else and stays as it is.
 
 **The rule that goes with it** (Jessie, 30 Dec 2026): every pose made in the studio goes into its library, `game/studio/library.json`. The studio files them by itself whenever a shot is saved, taken or exported. Give each pose a name (`poseName`), commit the file, and look there before you make a new pose.
 
@@ -29,6 +29,10 @@ Work and dates are in row 93 of [the work sheet](unfinished-work.md). Words in q
 | Sun and moon you can move, tied to the hour ("make it so that there's two lighting tools", "add it") | built |
 | Studio lamps you drag: softbox, stage light, bulb and the rest; size, beam, reach, colour, people only or place only ("drag the lighting. Kind of like how you would in a photo shoot") | tested in shots |
 | Three-point light in one press | built |
+| One light for all: "make sure that everything that's in one photo gets lit in the same way". Skin, cloth, hair, rock, wood, plants and the sea take the same lamp the same way, and every lamp throws the shadow of everything | tested: one lamp on nine materials and on skin |
+| Dark where things meet, so nothing looks laid on top of the picture | tested in shots |
+| "Manually add light to wherever you want", and shadows: paint light, paint shade, rub out, light one spot, throw a shadow (leaves, a palm frond, a window, slats, a board) | built |
+| **Shine**: "add lighting to the knife so it looks like it's shining", "like a Shiny tool". Brush shine on, a glint where one taps, polish a whole thing | tested on the knife |
 | Lamps on the older bodies too (now only Lisuna, Mateo and everybody with a model of their own) | next |
 
 ### People
@@ -123,6 +127,23 @@ FACS counts what is seen, not muscles: some action units take two muscles, and f
 ## Freeze: the field `still`
 
 `shot.still` `{ at, later, water, wind, clouds, rain, fire, animals, people }`: `at` = the moment (ms) everything is held at; a part is `{ t, d }` when it is held by itself, `false` when it runs although the rest is held. `source/studio/05c-freeze.js` hands the frozen parts another clock; nothing of the game's own files is changed.
+
+## Light: one for everything, and by hand
+
+Page **Light, Lamps**. A new shot is lit by one set of rules; shots from before 30 Dec 2026 that should open as they were taken carry `oldLight: true`.
+
+| Field of a shot | What it is |
+|---|---|
+| `shade` 0 to 2, `shadeR` metres | how dark it gets where things meet, and how far round |
+| `lamp.shadow: false` | this lamp throws none (a soft fill). Leave it out: every lamp throws a shadow |
+| `lamp.who` | only people or only the place. **Don't:** then the people look stuck on the picture |
+| `strokes` | paint: `{ ev, r, c, who, pts }`. `ev` stops lighter or darker, `r` metres, `who` when it was painted on somebody or on what they hold, and it goes along with them |
+| `strokes[].sh` | shine: white hot along the middle of the brush, and round it the thing's own marks come up |
+| `strokes[].star`, `turn` | a glint: a hot point with six thin rays, `star` = their length as a share of the picture's height. It is drawn in the darkroom and only if the lens can see the point |
+| things with `only: 'shadow'` | an unseen card in front of a lamp (gobo) |
+| `nightEye` 0 to 1 | colours fade in the dark as they do for the eye; 0 for a camera |
+
+**A blade that shines** (`tools/photo/shots/knife-and-bone.json`): one thin stroke from the guard to the tip along the upper edge, strength .5, 11 mm wide, gold; one glint on the tip, 7 % long; one low lamp from the side the edge is turned to. Brush it on the edge that faces the light, never on both.
 
 ## Solid: collision laid on by hand
 
