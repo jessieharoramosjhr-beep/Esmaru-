@@ -72,6 +72,7 @@ const FL16 = (() => {
       const r = (p.rot || 0) * Math.PI / 2, cs = Math.cos(r), sn = Math.sin(r); if (!p._fid16) p._fid16 = 'p' + p.id;
       const wd = HH.hearth16?.wood?.(p); if (wd) { const z16 = HH.hearth16.size(p); add(p._fid16, p.cx, p.y + .09, p.cz, .95 * z16, 'wood', z16 < 1 ? 48 : 0); if (O.nsrc) O.src[O.nsrc - 1].wood = wd; continue; }   /* it burns from its coals and along its logs, not at the tips of them (055zzzzzzzzh) */
       if (HH.rooms16?.ash?.(p)) { add(p._fid16, p.cx, p.y + .10, p.cz, .34, 'fire'); continue; }   /* a hearth in a whole Keilan room burns in its own ash (055zzzzzzh) */
+      if (p.tid === 'torch' && HH.made16?.on) { add(p._fid16, p.cx + .015 * cs + .01 * sn, p.y + 1.55 + (p._my16 || 0), p.cz - .015 * sn + .01 * cs, .22, 'torch', 12); continue; }   /* round the whole upper half of its head of pitch and splinters (055zzzzzzzzf), not a wick on top of it */
       add(p._fid16, p.cx + fq[0] * cs + fq[2] * sn, p.y + fq[1], p.cz - fq[0] * sn + fq[2] * cs, Math.max(.22, Math.max(fq[3], fq[5])), p.tid === 'torch' ? 'torch' : 'fire'); }
     const cf = BID.campfire; if (cf) { if (!O.cfScan) scanCF(); for (const [k, L] of lights) { if (typeof k !== 'number' || world[k] !== cf) continue; const dx = L.x + .5 - cx, dz = L.z + .5 - cz; if (dx * dx + dz * dz > R2) continue; const cw = HH.hearth16?.camp?.(k, L.x, L.y, L.z); add(cid('b', k), L.x + .5, L.y + .08, L.z + .5, cw ? .46 : .55, cw ? 'wood' : 'fire', cw ? 34 : 0); if (cw && O.nsrc) O.src[O.nsrc - 1].wood = cw; } }
     for (const f of fires) { const dx = f.x - cx, dz = f.z - cz; if (dx * dx + dz * dz > 170 * 170) continue; const H = houseEm(f), b = f.burn || 0, out = 1 - Math.min(1, f.out || 0);
@@ -87,7 +88,7 @@ const FL16 = (() => {
   }
   /* ---------- sims ---------- */
   function spec(F) { const k = F.kind; let D, Qv;
-    if (k === 'torch') { D = .1; Qv = 5; } else if (k === 'big') { D = 2.2; Qv = 1500; } else if (k === 'sheet') { D = F.s; Qv = F.Q || 900; } else if (k === 'patch') { D = F.s || .6; Qv = F.Q || 45; } else if (k === 'body') { D = .45; Qv = 70; } else if (k === 'wood') { D = F.s; Qv = F.Q || 60 + 130 * F.s; } else { D = Math.min(.85, Math.max(.32, F.s * 1.15)); Qv = 30 + 140 * (D - .3); }
+    if (k === 'torch') { D = F.Q ? .15 : .1; Qv = F.Q || 5; } else if (k === 'big') { D = 2.2; Qv = 1500; } else if (k === 'sheet') { D = F.s; Qv = F.Q || 900; } else if (k === 'patch') { D = F.s || .6; Qv = F.Q || 45; } else if (k === 'body') { D = .45; Qv = 70; } else if (k === 'wood') { D = F.s; Qv = F.Q || 60 + 130 * F.s; } else { D = Math.min(.85, Math.max(.32, F.s * 1.15)); Qv = 30 + 140 * (D - .3); }
     return { D, Q: Qv, L: Math.max(k === 'torch' ? .22 : .3, .235 * Math.pow(Qv, .4) - 1.02 * D), f: 1.68 / Math.sqrt(D) }; }
   function sim(F, map) {
     let s = map.get(F.id); if (s) return s; if (!FREE.length) return null; const sp = spec(F);
@@ -113,7 +114,7 @@ const FL16 = (() => {
         x = s.x + Math.cos(a) * r + Math.cos(yw) * sd; z = s.z + Math.sin(a) * r - Math.sin(yw) * sd; y = s.y + .95 + (Math.pow(R(), .8) * 1.45 - .85) * cov; } }
     else if (s.wood && R() < .62) { /* out of the wood that is burning: anywhere on the charred half of a log, from its under side */ const W = s.wood, k = (R() * (W.length / 6) | 0) * 6, t = R(); x = W[k] + (W[k + 3] - W[k]) * t + (R() - .5) * .05; y = W[k + 1] + (W[k + 4] - W[k + 1]) * t - .02; z = W[k + 2] + (W[k + 5] - W[k + 2]) * t + (R() - .5) * .05; }
     else if (s.bx || s.bz) { const u = (R() - .5) * s.D; x = s.x - s.bz * u + s.bx * .1; z = s.z + s.bx * u + s.bz * .1; y = s.y + R() * .5; }
-    else { const a = R() * 6.2832, r = Math.sqrt(R()) * s.D * (s.torch ? .3 : s.big ? .45 : .38); x = s.x + Math.cos(a) * r; z = s.z + Math.sin(a) * r; }
+    else { const a = R() * 6.2832, head = s.torch && s.D > .12, r = head ? .035 + R() * .06 : Math.sqrt(R()) * s.D * (s.torch ? .3 : s.big ? .45 : .38); x = s.x + Math.cos(a) * r; z = s.z + Math.sin(a) * r; if (head) y = s.y - .09 + R() * .2; }
     /* somebody running: born all along the way they came since the last step, not all where they are now (at a slow frame rate nothing trailed) */ if (s.body && Math.abs(s.dx) + Math.abs(s.dz) < 2.5) { const u = R(); x -= (s.dx || 0) * u; z -= (s.dz || 0) * u; }
     const life = s.body ? .28 + R() * .3 : (.38 + R() * .32) * Math.sqrt(s.Lr / .6) * (s.big ? 1.15 : 1), v0 = (s.body ? .9 : s.Lr / life) * (.45 + R() * .25);
     TP[o] = x; TP[o + 1] = y; TP[o + 2] = z; TP[o + 3] = 0; TP[o + 4] = v0; TP[o + 5] = 0; TP[o + 6] = 0; TP[o + 7] = life;
