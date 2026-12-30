@@ -117,7 +117,7 @@ const TLIGHT16 = (() => {
     let roof = 0; for (let k = 0; k < 9; k++) { const u = cl(x + RX[k], 0, X - 1), v = cl(z + RZ[k], 0, Z - 1); if (topOpq[u + v * SX] > camEy + .6) roof += k ? .075 : .4; } want += .62 * roof * day; M.roof = roof;
     /* looking into the sun the lens closes: land and people go dark against it, and the sky keeps its colour */
     const T = st.sunT, mu = T ? -(mView[2] * T[0] + mView[6] * T[1] + mView[10] * T[2]) : 0, k = cl((mu - .55) / .42, 0, 1); want *= 1 - .26 * k * k * (3 - 2 * k) * sun * cl(1.3 - st.s, 0, 1);
-    M.ex += (want - M.ex) * (first ? 1 : 1 - Math.exp(-dt / .9));
+    M.ex += (want - M.ex) * (first ? 1 : 1 - Math.exp(-dt / .9)); if (!(M.ex > 0 && M.ex < 9)) M.ex = 1.05;   /* one picture taken from nowhere (a camera that is not a number) must not leave the island black for good: 30 Dec 2026 */
     const wet = st.wet || 0, fog = WX.fog || 0, still = cl(1 - Math.abs(st.s) * 3.2, 0, 1); M.haze = .0013 + .0012 * still + .003 * wet + .012 * fog; M.dim = cl(-st.s * 3.4 + .1, 0, 1) * .94; M.glow = (.004 + .008 * still * (1 - wet) + .035 * fog + .012 * wet) * cl(1.15 - st.s * 3, 0, 1);
     M.ms += (performance.now() - t0 - M.ms) * .1;
   }

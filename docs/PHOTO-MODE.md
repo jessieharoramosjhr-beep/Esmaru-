@@ -1,6 +1,6 @@
 # The studio: the developers' photo mode
 
-A photographer's studio inside the island, for the people who make the game: pictures, videos and new scenes, made with the game's own people, places and light. `HH.photo16` and the 14 files of `source/studio/`; nothing of it is loaded until it is opened. The old Cinema mode for players (CM117) is something else and stays as it is.
+A photographer's studio inside the island, for the people who make the game: pictures, videos and new scenes, made with the game's own people, places and light. `HH.photo16` and the 19 files of `source/studio/`; nothing of it is loaded until it is opened. The old Cinema mode for players (CM117) is something else and stays as it is.
 
 **The rule that goes with it** (Jessie, 30 Dec 2026): every pose made in the studio goes into its library, `game/studio/library.json`. The studio files them by itself whenever a shot is saved, taken or exported. Give each pose a name (`poseName`), commit the file, and look there before you make a new pose.
 
@@ -21,7 +21,7 @@ Work and dates are in row 93 of [the work sheet](unfinished-work.md). Words in q
 | Grid and framing guide | built |
 | Camera spots and paths between them ("Yeah, I like that") | built |
 | Photo button and record button, with the voices ("you should be able to record videos and take photos") | built |
-| **Angles** button: a few dynamic angles for what is in the shot ("you should be able to make the angle more dynamic") | next |
+| **Angles** page: small pictures from every place a photographer would try, more like the one chosen, and by hand ("you should be able to make the angle more dynamic") | tested in the supper and in the woods at night, phone upright and on its side |
 
 ### Light
 | What | State |
@@ -58,21 +58,22 @@ Work and dates are in row 93 of [the work sheet](unfinished-work.md). Words in q
 ### Collision
 | What | State |
 |---|---|
-| Added by hand "around like body parts, objects, stuff like that, ground", "not just walls" | next |
-| See, move, shrink or take away what is there already; Keep writes it into the game | next |
+| Added by hand "around like body parts, objects, stuff like that, ground", "not just walls" (World, **Solid**) | tested: a barrel, a torch, a block, a tree, an arm, the ground |
+| See, move, shrink or take away what is there already; Keep writes it into the game | tested on the controller |
+| Hands and feet that are dragged stop at skin, things and ground; arms that run through a body find their own way round it | tested at the supper |
 
 ### Freeze
 | What | State |
 |---|---|
-| "Freeze any element": water, wind, clouds, rain, fire, animals, people; a switch each, Freeze all, a slider for the exact moment | next |
+| "Freeze any element": water, wind, clouds, rain, fire, animals, people; a switch each, Freeze all, a slider for the exact moment | tested: with everything frozen nothing in the picture moves; each switch alone stops only its own part |
 
 ### Scene and missions
 | What | State |
 |---|---|
 | Scene builder: moments, moves, voice lines, captions, ready-made beginnings ("create scenes like really, really fast") | built; a small new scene is still to be made and timed with it |
 | Voice lines uploaded or recorded in the studio | built |
-| Open it "even while playing inside of a mission"; the mission stands still and goes on where it was | next |
-| "Skip through any part of the mission. Kind of like a video": a bar for scenes that play by themselves, a jump to each step of the parts you play, and a replay of the last stretch | next |
+| Open it "even while playing inside of a mission"; the mission stands still and goes on where it was | tested in the supper, a walking mission and a film |
+| "Skip through any part of the mission. Kind of like a video": a bar for scenes that play by themselves, a jump to each step of the parts you play, and a replay of the last stretch | tested (`tests/photo-mission.cjs`): bar, replay, film, any part of the story begun from the list |
 
 ### Library
 | What | State |
@@ -81,7 +82,65 @@ Work and dates are in row 93 of [the work sheet](unfinished-work.md). Words in q
 | Reference picture laid over the shot (Photo tab) | built |
 | One-tap export into the loading pictures | built |
 | Players get in with cheats on and a cheat code (`OBSCURA`; Jessie may choose another word): Cheats page, then the button in the pause menu | tested (`tests/photo-mode.cjs`) |
-| The pages in the groups Camera, Light, People, World, Freeze, Scene, Library ("make sure to organize it all nicely") | next |
+| The pages in the groups Camera, Light, People, World, Freeze, Scene, Library ("make sure to organize it all nicely") | built |
+
+## Angles: what each one does to a picture
+
+`source/studio/13-angles.js`, page Camera, Angles. **[S]** found in a source, **[G]** our own reading of it. Read on 30 Dec 2026, as abstracts and summaries, not the whole papers.
+
+| In the studio | What it does | Where from |
+|---|---|---|
+| From below, From the grass | Somebody seen from below eye height is rated stronger and more active | **[S]** Kraft 1987, *Memory & Cognition* 15; Mandell and Shaw 1973, both as told in [Baranowski and Hecht 2018](https://experimental.psychologie.uni-mainz.de/files/2024/06/2018BaranowskiHecht_Camera_Angle.pdf). Not every study finds it, and from far below or above trust can fall as well |
+| Looking down on them | Weak, passive, small | **[S]** the same |
+| Nearer and wider / further and longer | A short lens stretches depth, a long one presses the land flat; a face looks rounder near by and flatter from afar | **[S]** [Cooper, Piazza and Banks 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC4114730) |
+| A face from very near | Rated less trustworthy, less able and less attractive than the same face from further off, and nobody notices why. Good for a threat, wrong for somebody we should love: go further back with a longer lens | **[S]** [Bryan, Perona and Adolphs 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3448657); **[G]** the advice |
+| Where they stand | Whoever looks to one side stands on the other side and has the picture before them. The page does this by itself | **[S]** Palmer, Gardner and Wickens 2008, *Spatial Vision*, as told by [their laboratory](https://palmerlab.berkeley.edu/spatial.html) |
+| Light from the side | Brings out relief: skin, cloth, stone | **[S]** as craft: [B&H on texture](https://www.bhphotovideo.com/explora/photography/tips-and-solutions/lighting-to-photograph-textures) |
+| Against the light | The front goes dark, the outline speaks | **[G]** a custom of the craft; no study looked for |
+| Leaning | Unease. Known since the German silent films | **[G]** a custom of the craft. **Gap:** no experiment was found that measured it |
+
+How it works: a camera is worked out from the side it looks from, how large the person is and where in the picture they stand; by hand only the angle changes. A place is offered only if the person can really be seen from it: the depth of what stands in between, then the same picture once without them. If a tree is in the way it tries the other side, then nearer with a wider lens. Dark pictures are shown lighter in the list, and the list says so.
+
+## The face: which muscle moves what
+
+`source/studio/06c-muscles.js`, page People, Face. The names follow the Facial Action Coding System (Ekman, Friesen 1978; Ekman, Friesen, Hager 2002), which gives every visible change of a face a number (action unit, AU). Read on 30 Dec 2026 as search summaries of the pages named; the pages themselves could not be opened from here, and neither could the manual.
+
+| In the studio | Muscle and AU | Where from |
+|---|---|---|
+| Inner brow | frontalis, inner part, AU1 | **[S]** [excerpt of the manual, WPI](https://web.cs.wpi.edu/~matt/courses/cs563/talks/face_anim/ekman.html) |
+| Brows pulled together | corrugator, AU4 | **[S]** [IEEE Technology Navigator](https://technav.ieee.org/topic/action-units/) |
+| Cheek | orbicularis oculi, the outer ring, AU6 | **[S]** [table of human, chimpanzee and macaque faces, PMC2826128](https://pmc.ncbi.nlm.nih.gov/articles/PMC2826128) |
+| Nose wrinkled | levator labii superioris alaeque nasi, AU9 | **[S]** the same |
+| Upper lip | levator labii superioris, AU10 | **[S]** [table of faces in pain, PMC7347182](https://pmc.ncbi.nlm.nih.gov/articles/PMC7347182/table/pone.0235545.t001) |
+| Corner up | zygomaticus major, AU12 | **[S]** the same |
+| Corner down | depressor anguli oris, AU15 | **[S]** the same |
+| Corner out | risorius, AU20 | **[S]** the same |
+| Chin pushed up | mentalis, AU17 | **[S]** PMC2826128 |
+| Outer brow AU2, lids AU5, AU7, AU43, corner in AU14, lower lip AU16, lips pressed AU23, AU24, jaw AU29, AU30, AU31, cheeks AU34, AU35, nostrils AU38, AU39 | as named in the studio | **Gap:** not confirmed from a source here |
+
+FACS counts what is seen, not muscles: some action units take two muscles, and for a few no muscle is given. How far each pull goes, in millimetres, is set by eye on these heads **[G]**.
+
+## Freeze: the field `still`
+
+`shot.still` `{ at, later, water, wind, clouds, rain, fire, animals, people }`: `at` = the moment (ms) everything is held at; a part is `{ t, d }` when it is held by itself, `false` when it runs although the rest is held. `source/studio/05c-freeze.js` hands the frozen parts another clock; nothing of the game's own files is changed.
+
+## Solid: collision laid on by hand
+
+Page **World, Solid**. *Lay it round what I tap*: an arm or a leg gets a round bar that moves with it, a thing a box or a bar as big as it is drawn, the ground a floor that lies on what one sees (a net of 25 cm). *Nothing should stop me here* is the other way: a place where the island's blocks stop somebody though nothing is there. Every shape has marks to drag: its middle, its ends, its sides.
+
+**In the studio** a hand or foot that is dragged stops at these shapes, at everybody's skin and at the ground, and when it is let go the elbow or knee finds a way that goes through nothing. *Take them out of each other* does the same for everybody in the picture. The bodies are ovals round the bones with the measures the blood runs on (`HB` in `055zzzzzg`), the trunk swept from the lowest rib to the neck, because it bends there.
+
+**In the game** `HH.solid16` (`source/main/055zzzzzzzy-solids.js`) puts the kept shapes into the one question every step asks (`bodyBlocked111`), into the height one stands at (`terrainSupport111`), and into the islanders' paths (`standOK`). Up to half a metre is stepped up on; along a slanted side one slides. With no shape on the island it costs one comparison; with thirty near, under a millionth of a second a step.
+
+| Kept as | Where it is |
+|---|---|
+| a place (`seed`, `p`) | on that island only |
+| `on: { prop: 'barrel' }` | round every barrel, on every island |
+| `on: { cast }` or `{ uid }`, `bone` | on that person's body, wherever they are |
+
+*Keep these in the game* makes them solid on this device at once and hands over `solids.json`. **To make them so for everybody, put that file at `game/studio/solids.json` and build**: `build.py` writes it into the game.
+
+A shape: `{ k: 'ball' | 'rod' | 'box' | 'floor', p, r: [turn, lean, roll], s, open, on, name }`; `s` is [radius], [radius, length] or [width, height, depth]; a floor has `step, n, m, h`. In a shot they are `shot.solids`, measured in the shot.
 
 ## Taking a shot from the command line
 
@@ -110,8 +169,21 @@ One JSON object. Metres; the shot has its own place to stand on, `x` to the righ
   - `mat.k`: plain, sand, shore, stone, hair, weave, bark, bread, clay, wood, bone, metal, hide, liquid, fruit, meal, leaf, cloth. A bigger `sc` makes smaller features. `bark` with `extra[3]` = N is the bark of a Canary pine, N plates round the trunk. For a trunk right at the lens the plates are real: `gen { kind: 'trunk', slab: N, deep, arc: [from, to], yr: [from, to], long, jag, slant, soft, n, m }` with `extra[3]` = -1; give `arc` and `yr` only what the lens sees and put the points there (900 by 860 has clean edges, 540 by 820 has saw teeth). `sheet` with `ropes { gap, h, bend, wander, to }` is lava that ran like cloth. `weave` with `extra[2]` near 1 is even in colour.
   - Soft light in the air: `mat { k: 'plain', extra: [1, 0, power, 1] }`, `em: 1, add: true, a`.
 - **`grade`** `{ ev, con, sat, gain, vig, burn }`.
+- **`solids`**: shapes laid on by hand in this picture (see "Solid" above).
+- **`still`** `{ at, later, water, wind, … }`: what stands still, and at which moment (see "Freeze" above).
+- **`tape: true`**: the shot is a moment of what was just played. The people and things in it carry `tape` (which one of the game's they are) and `by` `[x, y, z, turn]`, how far they were moved by hand, so that this stays when the bar goes to another moment. Saved as a shot of its own, every pose is written out and `tape` is gone; `live` then holds the scene's own lights.
+- **`dark: true`**: without the scene's own lights.
 
 ## What goes wrong easily
+
+- **A finger that comes while the fine picture is being made.** The desk makes a slow, fine picture a moment after the last change. A tap or the shutter pressed in that second was lost; now the fine picture stops and the finger is heard (`WAIT`, `quit` in 09-desk.js). In a test, wait until `!HH.photo16.busy`, or set `HH.photoDesk16.fine = false`.
+- **A switch that is never put back.** `055zzzzx-story-replay.js` set `busy` when a part of the story was begun and left it set, so from inside one part no other could be started. Whoever sets such a flag puts it back where the work ends, in the good case as well.
+- **Opening twice.** Pressing F8 again while the studio was still coming in opened it twice, and the second time it noted "the game is paused" as the state to go back to. `open()` now hands back the opening that is already under way.
+- **What was moved by hand in a mission is kept on the thing itself** (`by`, 05b-tape.js). It was only remembered beside it, and an undo, which makes everything anew, put people back where the tape had them: one undo took two steps.
+- **The trunk is not one straight piece.** An oval round the lowest bone alone missed the chest of anybody who sits or leans forward, and an arm behind the neck counted as free.
+- **A camera that is not a number.** One picture taken with it left the whole island black, because the game's own "eye" (`M.ex`, 055zzzzzy) eases from its last value and never came back from NaN. The studio now refuses such a camera, and the eye starts again.
+- **A picture taken outside the desk's frame** needs `S.fitAt = [0, 0]` as well as `S.fit`: the desk shifts the picture into its frame, and small pictures came out aimed too low.
+- **Somebody through whose eyes we look is not drawn,** so their bones are empty until `S.bake(i)`.
 
 - **A thing that works only while a lamp is lit.** `bare` was first tied to the lamps' own switch and did nothing in the braid picture, which has none. A field of a shot must not depend on another field.
 - **A body rolled by chance.** Somebody the story hasn't cast yet got a new body each time the studio opened, and an arm fitted in one session lay eight centimetres short in the next. Everybody in `roles` (01-shot.js) is now rolled from a fixed number.

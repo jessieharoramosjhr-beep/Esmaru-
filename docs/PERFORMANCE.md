@@ -332,7 +332,7 @@ Nobody has timed this on a real phone.
 - **The first try was slower than the old goats** (9.6 and 17.8 instead of 7.9 and 15.3), and it was not the goats: the list of tree trunks of `055zzzzzzzb` was laid out anew again and again for a rounding. See
   [Performance mistakes](PERFORMANCE-MISTAKES.md). Measure before and after with the same walk, or the wrong thing gets the blame.
 
-## The black bull (1.14.68)
+## The black bull (1.14.69)
 **[M]** Work sheet 92. As an iPhone 13, in the village, alone on this computer. He is made by the goat's maker, so everything said above for the goats holds for him; he is larger, so he keeps his finer body further off.
 
 | Metres away | Draws | Triangles (body and loose hair) | Script, thousandths of a second |

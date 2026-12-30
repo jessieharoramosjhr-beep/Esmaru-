@@ -1,0 +1,18 @@
+{"label": "E S M A R U   /   30 DECEMBER 2026   •   THE STUDIO", "footer": "Current direction   /   Earlier editions follow for reference", "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+"briefs": {
+"Esmaru-v1.10-Development-Notes.pdf": {"title": "The studio, inside a mission", "sections": [
+["Open it anywhere", "Jessie: “The photograph tool should be available even while playing inside of a mission.” F8, the small camera at the edge of the picture, or the pause menu. The mission stands still and goes on where it was."],
+["Through a mission like a video", "The last four minutes are kept (05b-tape.js). A bar under the picture goes back through them; what is moved by hand stays moved at every moment. Film it makes a video of the stretch. The list of the story's parts begins any of them on an island of its own."],
+["Freeze", "Water, wind, clouds, rain, fires, animals and people each stand still by themselves, at their own moment (05c-freeze.js)."],
+["Angles", "“You should be able to make the angle more dynamic.” Show me angles walks round whoever the picture is about and offers ten to fourteen; each has a reason, and its source stands in docs/PHOTO-MODE.md."],
+["Collision by hand", "“Around like body parts, objects, stuff like that, ground.” “Not just walls.” Tap a thing and a shape is laid round it. Kept, it stops everybody in play: game/studio/solids.json, read by HH.solid16. A step costs about half a microsecond more with thirty shapes near."]]},
+"Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {"title": "What stops her, laid on by hand", "sections": [
+["What is new", "Balls, bars, boxes, floors and open places can be laid on the island from the studio and kept in the game. They hold for everybody who walks: her, the crew, animals."],
+["How it feels", "Up to half a metre is stepped up on, as before. Higher stops her, and along a slanted side she slides instead of sticking. A bar at chest height stops her; one above her head doesn't."],
+["An open place", "The other way round: where the game stops her at nothing she can see, an open place takes the stop away."],
+["For players", "The studio opens with a word on the Cheats page and then stands in the pause menu. Whoever never types it carries none of it."]]},
+"Esmaru-v1.10-Reference-Art-Brief.docx": {"title": "Angles, and hands that don't go through", "sections": [
+["From where", "Low and wide makes somebody strong; from above, small. Against the light only the outline speaks; from the side every form shows. The Angles page takes each of these round whoever the picture is about."],
+["Nothing goes through anything", "A hand or foot that is dragged stops at skin, at things and at the ground. An arm that runs through a chest finds its own way round it, as an arm does."],
+["The face", "Every muscle that moves the skin has a pull of its own, left and right apart, named after the Facial Action Coding System."]]}
+}}
