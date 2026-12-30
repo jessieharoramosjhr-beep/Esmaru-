@@ -10,10 +10,10 @@
      shot()      this moment as a shot            seek(t)    another moment, between two pictures the bodies are blended
      play()      as it was, in its own time       write()    what is seen is written into the shot (a pose is a pose: it can go into the library)
      film(f, l)  a film that runs by itself (CINE84) can be asked for any of its seconds, also those nobody has seen yet
-   Nothing of this runs for somebody who only plays: it comes with the studio (HH.studio16), and that comes only when the cheat word or the developer tools are on. */
+   Nothing of this runs for somebody who only plays: it comes with the studio (HH.studio16), and that comes only on a device with Jessie's key, and on the machines of whoever builds the game. */
 HH.tape16 = (() => {
   'use strict';
-  const S = HH.photo16; const M = { err: null, rec: true, on: false, hz: 10, most: 240, t: 0, playing: false, speed: 1, lens: true, now: null, marks: [], ms: 0, adds: [], puts: [], first: [] /* 05d: what else is kept, and laid over the island again */ }; if (!S || !S.open) return M;
+  const S = HH.photo16; const M = { err: null, rec: MAKER, on: false, hz: 10, most: 240, t: 0, playing: false, speed: 1, lens: true, now: null, marks: [], ms: 0, adds: [], puts: [], first: [] /* 05d: what else is kept, and laid over the island again */ }; if (!S || !S.open) return M;
   const { sin, cos, min, max, hypot, atan2, abs, PI, floor, round, sqrt } = Math, RAD = PI / 180, cl = (v, a, b) => v < a ? a : v > b ? b : v, f3 = v => +v.toFixed(3), f4 = v => +v.toFixed(4), wrap = a => atan2(sin(a), cos(a)), copy = o => o === undefined ? o : JSON.parse(JSON.stringify(o));
   const bad = (w, e) => { if (!M.err) { M.err = w + ': ' + String(e && e.stack || e).slice(0, 500); try { logErr(M.err, 'tape16'); } catch (_) {} } };
   const N = 56, QN = S.QN, PAR = RIG97.par, FACE = ['lid', 'jaw', 'smile', 'brow', 'browIn', 'wide', 'pucker', 'gx', 'gy'];

@@ -1,6 +1,6 @@
 # The studio: the developers' photo mode
 
-A photographer's studio inside the island, for the people who make the game: pictures, videos and new scenes, made with the game's own people, places and light. `HH.photo16` and the 24 files of `source/studio/`; nothing of it is loaded until it is opened. The old Cinema mode for players (CM117) is something else and stays as it is.
+A photographer's studio inside the island, for the people who make the game: pictures, videos and new scenes, made with the game's own people, places and light. `HH.photo16` and the 24 files of `source/studio/`; nothing of it is loaded until it is opened. Players have a tool of their own, made from the same source: see "Photo mode, for players". The old Cinema mode (CM117, moving shots and reels) stays and is reached from it.
 
 **The rule that goes with it** (Jessie, 30 Dec 2026): every pose made in the studio goes into its library, `game/studio/library.json`. The studio files them by itself whenever a shot is saved, taken or exported. Give each pose a name (`poseName`), commit the file, and look there before you make a new pose.
 
@@ -88,8 +88,27 @@ Work and dates are in row 93 of [the work sheet](unfinished-work.md). Words in q
 | Poses, lights, looks, faces and whole shots, usable by any scene | built |
 | Reference picture laid over the shot (Photo tab) | built |
 | One-tap export into the loading pictures | built |
-| Players get in with cheats on and a cheat code (`OBSCURA`; Jessie may choose another word): Cheats page, then the button in the pause menu | tested (`tests/photo-mode.cjs`) |
+| ~~Players get in with a cheat code~~ **Players do not get in** (Jessie, later on 30 Dec: "Make sure players can't access the dev tool it's too risky now that it can change actual game scenes"): only a device that was given Jessie's key, by a link once or typed (Settings, seven taps on the word "Settings"). The game holds only a one-way sum of the key; the developer tools in Settings no longer open the studio | tested as a player at a public address (`tests/studio-lock.cjs`) |
 | The pages in the groups Camera, Light, People, World, Freeze, Scene, Library ("make sure to organize it all nicely") | built |
+
+## Photo mode, for players
+
+Jessie, 30 Dec 2026: "Seperate the dev tool and upgrade our photo tool in game with the tools in the dev tool but don't add the stuff that can actually change the game, just the photo stuff". Live from 1.14.75: pause menu, **Photo mode** (where Cinema mode stood), also in the pause menu of the story.
+
+| Players have | Only the makers have |
+|---|---|
+| Camera: lens, depth of field, exposure, filters, films, darkroom, angles, a photo to match, camera spots, video | Things, plants, homes, animals; ground, eraser, solid, map |
+| Light: sun and moon, studio lamps, painted light and shade, thrown shadows, shine | New people, kids, looks, wounds, things in the hand |
+| People who are there, and themselves: pose, hands, face, where they look; anybody of the island added to the picture, as Cinema mode could | Scene builder, Replay, the last minute, jumping through missions |
+| Weather, wind, season; freezing | The library in the repository, loading pictures, shots as files |
+| Poses, lights and camera spots kept on their own device | Edits of scenes |
+
+- **One source, two files.** `build.py` makes `game/studio/studio.js` (all of it) and `game/studio/photo.js`. Whole files are left out of the second (`MAKERS` in build.py), and whatever stands behind `if (MAKER)` is cut out of the rest: it is not hidden from players, it is not sent to them.
+- **When you add a tool to the studio, decide which it is.** Whatever can change the land, a person, a scene, the story or a file goes behind `if (MAKER)` or into a file listed in `MAKERS`. In doubt: makers only. `node tests/photo-player.cjs` checks it.
+- The world is what it was when Photo mode closes: nothing is saved while it is open, and a shot with land, homes or wounds written into it loses them (`S.fill`).
+- The camera stays within 40 m of where the player stands (or 12 m beyond the scene's own camera): land further off would have to be built first, which a phone pays for.
+- **While the title's island stands, nothing is written to the device** but what `KEPT94` in `023-visuals-v94.js` names (the settings, and the studio's key): a `localStorage.setItem` there is dropped without an error. The key was typed on the title, was accepted, and was gone at the next start; `tests/studio-lock.cjs b` found it. Whatever is set on the title and has to stay goes into that list, and reads itself back before it says so.
+- It lives in a room of its own (`HH.studio16.photoRoom`), so it can lie beside the studio on a device with the key.
 
 ## Angles: what each one does to a picture
 
@@ -167,7 +186,7 @@ Page **World, Solid**. *Lay it round what I tap*: an arm or a leg gets a round b
 A shape: `{ k: 'ball' | 'rod' | 'box' | 'floor', p, r: [turn, lean, roll], s, open, on, name }`; `s` is [radius], [radius, length] or [width, height, depth]; a floor has `step, n, m, h`. In a shot they are `shot.solids`, measured in the shot.
 
 ## The last minute: a video, and a file for an agent
-Whoever may use the studio (developer tools, or the cheat word) has the last four minutes kept while they play, ten times a second. Nobody has to have been recording. Open the studio (pause menu, F8, or the small camera in a scene), page **Replay**:
+Whoever may use the studio (a device with Jessie's key, or an agent's own machine) has the last four minutes kept while they play, ten times a second. Nobody has to have been recording. Open the studio (pause menu, F8, or the small camera in a scene), page **Replay**:
 
 - **Save as a video:** 15 s, 30 s, a minute or all of it, filmed with the camera and light one sees now. It takes as long as the moment lasted. The sound is the one that was heard, for the last 65 seconds.
 - **A picture anywhere in it:** drag the bar, press the photo button. Everything of the studio works on that moment.

@@ -322,6 +322,7 @@ HH.story16=(()=>{
 ${canRestart()?`<button data-p="restart">Restart checkpoint<small>Back to the last checkpoint${n?' · tried '+times:''}</small></button>`:''}
 ${canSkip()?`<button data-p="skip">Skip checkpoint<small>You have tried this ${times}. Go on from where this part ends.</small></button>`:''}
 <button data-p="settings">Settings</button>
+${HH.studio16?.photo?'<button data-p="photo">Photo mode<small>Stop the moment and take a picture of it</small></button>':''}
 ${HH.studio16?.allowed?.()?'<button data-p="studio">Studio<small>Pictures and videos of this moment, and of the last minutes</small></button>':''}
 ${rp?`<button data-p="leave">Leave the replay<small>${from?.slot?'Back to your own game':'Back to the title'}</small></button>`
     :`<button data-p="quit">Save and go to title<small>Continue picks up at the last checkpoint</small></button>`}</nav>
@@ -357,6 +358,7 @@ ${rp?`<button data-p="leave">Leave the replay<small>${from?.slot?'Back to your o
     if(k==='skip')return skip();
     if(k==='settings')return settings();
     if(k==='studio')return HH.studio16.open();
+    if(k==='photo')return HH.studio16.photo();
     if(k==='quit')return quit();
     if(k==='leave')return leave();
     if(k==='again')return again();

@@ -25,7 +25,9 @@ HH.photo16 = (() => {
 
   /* ---------- the shot ---------- */
   const BLANK = () => ({ v: 1, name: 'shot', size: [1672, 941], place: { x: P.x, z: P.z, yaw: P.yaw }, tod: null, hour: null, weather: {}, cam: { p: [0, 1.6, 3], yaw: 0, pitch: 0, roll: 0, fov: 40, focus: 3, blur: 0 }, people: [], things: [], lamps: [], key: null, sky: null, grade: {} });
-  const fill = s => { const b = BLANK(), o = Object.assign(b, JSON.parse(JSON.stringify(s || {}))); o.cam = o.cam && o.cam.view && o.cam.view !== 'set' ? Object.assign({ p: [0, 1.6, 3], yaw: 0, pitch: 0, roll: 0 }, o.cam) : Object.assign(BLANK().cam, o.cam);   /* a view brings its own lens and its own sharpness: nothing is filled in for it */ for (const k of ['people', 'things', 'lamps', 'nature']) if (!Array.isArray(o[k])) o[k] = []; o.weather = o.weather || {}; o.grade = o.grade || {}; return o; };
+  const fill = s => { const b = BLANK(), o = Object.assign(b, JSON.parse(JSON.stringify(s || {}))); o.cam = o.cam && o.cam.view && o.cam.view !== 'set' ? Object.assign({ p: [0, 1.6, 3], yaw: 0, pitch: 0, roll: 0 }, o.cam) : Object.assign(BLANK().cam, o.cam);   /* a view brings its own lens and its own sharpness: nothing is filled in for it */ for (const k of ['people', 'things', 'lamps', 'nature']) if (!Array.isArray(o[k])) o[k] = []; o.weather = o.weather || {}; o.grade = o.grade || {};
+    if (!MAKER) { for (const k of ['land', 'paint', 'bites', 'gone', 'moved', 'homes', 'props', 'animals', 'blood', 'solids', 'empty']) delete o[k]; o.nature = []; o.things = o.things.filter(q => q && q.tape); for (const p of o.people) if (p) for (const k of ['made', 'wounds', 'erase', 'look']) delete p[k]; }   /* the players' Photo mode: whatever is written in a shot, it changes no land, no house and nobody */
+    return o; };
   /* from the shot to the world */
   const wx = (x, z) => M.o.x + M.o.c * x + M.o.s * z, wz = (x, z) => M.o.z - M.o.s * x + M.o.c * z;
   const toWorld = (o, p) => { o[0] = wx(p[0], p[2]); o[1] = M.o.y + p[1]; o[2] = wz(p[0], p[2]); return o; };
