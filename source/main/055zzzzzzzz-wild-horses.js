@@ -12,7 +12,7 @@
      2 the hand       hold RT while it lets you, let go before it leaves.
      3 the halter     rope. Hold while it stands, give when it pulls. Then you have it on the rope and it learns to walk with you: RT is not needed, only your pace.
      4 the first ride bareback, on Y. The bucking game of 010, longer or shorter by how well it knows you. A fall hurts, and you can try again; nothing is loaded.
-   Riding bareback afterwards: a slower gallop, sooner tired, and off you come if you turn it hard at speed. The saddle (055zzzzzzzza) takes that away.
+   Riding bareback afterwards: a slower gallop, sooner tired, and off you come if you turn it hard at speed. The saddle (055zzzzzzzzb) takes that away.
 
    Cause and effect: they eat the grass where they stand and dung it (WEB16), so they move on to where it is green; each one caught is grass for Oren's goats again. A lit torch, a drawn blade, running and
    shouting send them off, and the whole band goes when one does. One that is come at from behind kicks.

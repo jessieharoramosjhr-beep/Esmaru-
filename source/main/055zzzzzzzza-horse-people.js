@@ -86,12 +86,14 @@ HH.horsefolk16 = (() => {
       { id: 'give', text: '“No. ' + (h.sex === 'm' ? 'He’s' : 'She’s') + ' yours.”', run: () => { give(e, h); answer(e, 'given', '“Fifty years I’ve wanted something that could take me away from here.” … “Now I don’t know which way to point ' + her(h) + '.”'); } },
       { id: 'yes', text: '“Yes.”', run: () => { F().gift = -dayCount; answer(e, 'back', '“Of course.”'); } }, leave]); }
   function give(e, h) {
-    X.drop(); let x = h.x, z = h.z; try { const q = campaignHome70(3), c = q && (q.door || q.lot); if (c) for (let i = 0; i < 24; i++) { const a = i * 2.4, r = 5 + i * .3, X_ = c.x + Math.sin(a) * r, Z_ = c.z + Math.cos(a) * r, y = X.gy(X_, Z_); if (Math.abs(y - (c.y ?? y)) < 1.6 && !coll(X_, y + .7, Z_, .6, 1.4)) { x = X_; z = Z_; break; } } } catch (_) {}
+    X.drop(); if (HH.saddle16) HH.saddle16.shed(h); let x = h.x, z = h.z; try { const q = campaignHome70(3), c = q && (q.door || q.lot); if (c) for (let i = 0; i < 24; i++) { const a = i * 2.4, r = 5 + i * .3, X_ = c.x + Math.sin(a) * r, Z_ = c.z + Math.cos(a) * r, y = X.gy(X_, Z_); if (Math.abs(y - (c.y ?? y)) < 1.6 && !coll(X_, y + .7, Z_, .6, 1.4)) { x = X_; z = Z_; break; } } } catch (_) {}
     const g = X.make({ id: h.id16, name: h.name, sex: h.sex, shy: h.shy16, breed: h.breed, coat: 'bay', sock: h.sock, seed: h.seed, tr: .95, step: 4, halter16: true }, h.x, h.z, x, z); g.coat = h.coat; g.yaw = h.yaw; g.own16 = e.v.name; WILD.list.push(g); if (HORSE16.move) HORSE16.move(h, g); myHorse = null; try { syncHorseBtn(); } catch (_) {}
     F().gift = 1; addFriend(e, 14); note(e, 'gift16', 'He gave me ' + nameOf(h) + '. ' + she(h) + ' stands by my door.'); log('Don Álvaro gave ' + nameOf(h) + ' to Bram Vale.', e); keep(); }
 
   /* ---------- who has something to say, and how you get to it ---------- */
-  function topic(e) {
+  const MORE = [];   /* what others add to it: 055zzzzzzzzb, the saddle */
+  function topic(e) { const t = own(e); if (t || !on() || !e || !e.v || e.dead || e.v.captive) return t; for (const m of MORE) { const q = m(e); if (q) return q; } return null; }
+  function own(e) {
     if (!on() || !e || !e.v || e.dead || e.v.captive) return null; const f = F(), n = e.v.name;
     if (n === 'Battista') return f.paper ? null : { n: 'The paper about the horses', t: '“You have a paper for me.”', fn: paper, h: 'Don Álvaro. A word about your horses.' };
     if (n === 'Gil') return f.gil || !(f.paper || X.W.caught || grass()) ? null : { n: 'The horses', t: '“You’ve seen the horses.”', fn: gil, h: 'You’ve seen what came ashore.' };
@@ -104,6 +106,6 @@ HH.horsefolk16 = (() => {
   let slow = 0; const WHO = ['Battista', 'Gil', 'Oren Clay', 'Bram Vale'];
   function tick(d) { const dt = typeof d === 'number' && d < 1 ? d : .016; if (!running) return; try { if (T.b) touchTick(dt); if ((slow -= dt) > 0) return; slow = .5; if (!on() || IN.on || inMenu || P.riding || CB.lock) return; const f = F(); for (const n of WHO) { if (f.hail[n]) continue; const e = X.person(n); if (!e || e.hidden || e.v.sleeping || dist(e, P) > 8 || Math.abs(e.y - P.y) > 3) continue; const t = topic(e); if (!t || !t.h) continue; f.hail[n] = 1; try { faceTo(e, P.x - e.x, P.z - e.z, 20, 1); } catch (_) {} npcSay(e, t.h, 4200); break; } } catch (e) { bad(e, 'tick'); } }
   HH.on('vibeTick:before', tick, { id: 'tick@horsefolk16', owner: 'claudeB' });
-  return { V, T, F, topic, touch, give, grass, yours, tick };
+  return { V, T, F, MORE, say, answer, leave, end, note, log, keep, on, topic, touch, give, grass, yours, tick };
 })();
 /* ===================== [THE HORSES' PEOPLE] END ===================== */
