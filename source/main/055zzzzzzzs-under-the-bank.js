@@ -127,6 +127,9 @@ HH.underBank16 = (() => {
       const there = (a, y) => { for (const r of [4.25, 3.9, 3.65, 4.45]) { const x = Math.floor(cx + Math.sin(a) * r), z = Math.floor(cz + Math.cos(a) * r); if (inB(x, y, z) && shell.has(IDX(x, y, z)) && world[IDX(x, y, z)]) return true; } return false; };   /* as 012 asks before it lays a stone */
       for (let i = 0; i < NR; i++) { const a = A0 + DA * (i + .5); let k = 0; while (k < 3 && there(a, g + 1 + k)) k++; if (!k) continue; const y0 = g + .5, y1 = g + 1 + k - (k < 3 ? .08 : .12), r = (RI + RO) / 2; L.push(make({ k: 'box', s: [WR, y1 - y0, RO - RI], p: [cx + Math.sin(a) * r, (y0 + y1) / 2, cz + Math.cos(a) * r], r: [a * 180 / Math.PI, 0, 0] }, null)); M.ringN++; } }
   };
+  /* walking into one of the island's old ruins climbs it (055zg-shore-climb). Where a ruin stood against a home, that took her up on somebody's roof: a house is climbed only by one who jumps for it */
+  M.atWall = (x, z) => { houses(); for (const h of HS) { const u = x - h.x - MID, v = z - h.z - MID; if (u * u + v * v < 5.6 * 5.6) return true; } return false; };
+  if (typeof shoreStone113 === 'function') { const was = shoreStone113; shoreStone113 = function (p) { return was.apply(this, arguments) && !M.atWall(p.x + p.fx * p.d, p.z + p.fz * p.d); }; }
   /* the wall is drawn anew when one of its blocks goes or comes: then its shapes are too */
   if (typeof islMesh82 === 'function') { const was = islMesh82; islMesh82 = function () { if (HH.solid16) HH.solid16.stale = true; return was.apply(this, arguments); }; }
   return M;
