@@ -5,12 +5,12 @@ _s=importlib.util.spec_from_file_location('goat_parts',os.path.join(os.path.dirn
 _norm,_face=_g._norm,_g._face;horn=None
 def ear(n=17,m=11):
     """an upright ear, broad at the root, rounded at the tip, open to the front and a little to the side; hollow and back are two skins, thick with fur"""
-    O=EARO-EARD*.012;D=EARD;hol=_norm(np.array([.60,.0,.80]));hol=_norm(hol-D*(hol@D));sd=np.cross(D,hol);sd=sd if sd[0]>0 else -sd
-    u=np.r_[np.linspace(0,.86,n-4),.915,.955,.985,1.];v=np.linspace(-1,1,m);w=np.interp(u,[0,.12,.30,.50,.70,.84,.93,.985,1],[.0350,.0370,.0360,.0320,.0255,.0185,.0118,.0054,.0008]);cup=np.interp(u,[0,.12,.35,.7,1],[1.45,1.25,.98,.70,.4]);LN=EARL+.012;out=[]
+    O=EARO-EARD*.012;D=EARD;hol=_norm(np.array([.45,.0,.89]));hol=_norm(hol-D*(hol@D));sd=np.cross(D,hol);sd=sd if sd[0]>0 else -sd
+    u=np.r_[np.linspace(0,.86,n-4),.915,.955,.985,1.];v=np.linspace(-1,1,m);w=np.interp(u,[0,.12,.30,.50,.70,.84,.93,.985,1],[.0350,.0370,.0360,.0320,.0255,.0185,.0118,.0054,.0008]);cup=np.interp(u,[0,.12,.35,.7,1],[1.10,.95,.75,.52,.30]);LN=EARL+.012;out=[]
     for k,th in ((0,.0018),(1,-.0018)):
         P=np.empty((n,m,3))
         for i in range(n):
-            a=v*cup[i];R=w[i]/max(np.sin(min(cup[i],1.5)),.2);P[i]=O+D*(LN*u[i])+sd[None]*(R*np.sin(a)[:,None])+hol[None]*((R*(1-np.cos(a))-R*.62-.006*np.sin(u[i]*3.1))[:,None])+hol*th
+            a=v*cup[i];R=w[i]/max(np.sin(min(cup[i],1.5)),.2);P[i]=O+D*(LN*u[i])+sd[None]*(R*np.sin(a)[:,None])+hol[None]*((R*(1-np.cos(a))-R*(1-np.cos(cup[i]))*.55-.003*np.sin(u[i]*3.1))[:,None])+hol*th
         g=_norm(np.cross(np.gradient(P,axis=1),np.gradient(P,axis=0)));s=1 if (g[n//2,m//2]@hol)>0 else -1;g=g*s*(1 if k==0 else -1);t=[]
         for i in range(n-1):
             for j in range(m-1): a,b,c,d=i*m+j,i*m+j+1,(i+1)*m+j,(i+1)*m+j+1;t+=[(a,b,c),(b,d,c)]
@@ -42,8 +42,8 @@ def teeth():
             for j in range(m): e,f_,g,h=k*m+j,k*m+(j+1)%m,(k+1)*m+j,(k+1)*m+(j+1)%m;t+=[(e,f_,g),(f_,h,g)]
         for j in range(m): t.append((2*m+j,2*m+(j+1)%m,3*m))
         V=np.array(V);ax=np.array([p for p in c for _ in range(m)]+[tip-HEAD_B*d*.004]);n=_norm(V-ax);return V,_face(V,np.array(t),n),n,np.array(U)
-    up=[(.1790,.0098,.0165,.0032,-1,.0030)]+[(.1985-.0012*i*i,.0022+.0040*i,.0058,.0019,-1,0) for i in range(3)]+[(.1650-.0135*i,.0122+.0024*i,[.0055,.0068,.0080,.0115,.0070][i],[.0028,.0034,.0040,.0052,.0044][i],-1,0) for i in range(5)]
-    lo=[(.1870,.0084,.0145,.0030,1,.0026)]+[(.1960-.0010*i*i,.0018+.0034*i,.0050,.0017,1,0) for i in range(3)]+[(.1720-.0135*i,.0098+.0023*i,[.0050,.0060,.0070,.0080,.0098][i],[.0026,.0032,.0038,.0042,.0050][i],1,0) for i in range(5)];out=[]
+    up=[(.1780,.0088,.0160,.0032,-1,.0030)]+[(.1965-.0012*i*i,.0022+.0040*i,.0058,.0019,-1,0) for i in range(3)]+[(.1650-.0135*i,.0100+.0024*i,[.0055,.0068,.0080,.0115,.0070][i],[.0028,.0034,.0040,.0052,.0044][i],-1,0) for i in range(5)]
+    lo=[(.1860,.0074,.0140,.0030,1,.0026)]+[(.1935-.0010*i*i,.0018+.0034*i,.0050,.0017,1,0) for i in range(3)]+[(.1720-.0135*i,.0076+.0023*i,[.0050,.0060,.0070,.0080,.0098][i],[.0026,.0032,.0038,.0042,.0050][i],1,0) for i in range(5)];out=[]
     for L,bone in ((up,'head'),(lo,'jaw')):
         V=[];T=[];Nn=[];U=[];k=0
         for a in L: v,t,n,u=one(*a);V.append(v);T.append(t+k);Nn.append(n);U.append(u);k+=len(v)

@@ -3,6 +3,8 @@
    CASES="type:step:progress:distance:aim,..." SHOTS=dir node tests/carcass-closeup.cjs "Empty Sandbox" */
 const path = require('path');
 process.env.START_ONLY = '1';
+// one picture in eight is drawn: a computer without a graphics chip needs seconds for each (30 Dec 2026)
+{ const f = require('path').join(require('os').tmpdir(), 'carcass-pre.js'); require('fs').writeFileSync(f, "(()=>{const id=setInterval(()=>{if(window.__fix111){clearInterval(id);__fix111.ev('const render0k=render;let n0k=0;render=function(){if(n0k++%8===0)render0k()}')}},10)})()"); process.env.PRE_INIT = f; }
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
   const shots = process.env.SHOTS || '.';
   const skipTour = () => page.evaluate(async () => { /* on the controller: D-pad to the button, then A */ for (const b of document.querySelectorAll('button')) if (/Skip the tour|^Resume$/.test(b.textContent.trim()) && b.getClientRects().length) { const t = b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); if (!window.__padChoose || !await window.__padChoose('^' + t + '$')) b.click(); break; } }).catch(() => {});
