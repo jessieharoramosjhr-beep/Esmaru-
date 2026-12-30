@@ -112,6 +112,10 @@ Every plant asked its age when the hour turned; five of the Pale bled in the sam
 - *Ready once is not ready now.* Aulinai's body was made behind the dark the supper opens with. Four minutes later the ten people of the memory had thrown it out, and she was made in the picture she steps out of the trees in (.11 s).
   **After a large scene ask again for what the next one needs** (`ahead16` in `055zzzb`).
 - *Never at rest.* Cloth on people who sit jumped a centimetre in every picture, for a push left most of its speed behind. Anything that moves by forces needs friction and a point where it lies still, and still means no work.
+- *A wait for something that will never come.* The studio waited before each picture until everybody was dressed, and counted people 18 m away too, for whom nothing is sewn at that distance: a full minute each time (30 Dec). **Whoever waits asks
+  only for what is really on its way, and says what it waits for when the time runs out.**
+- *A clock that runs on.* The birthday supper counts seconds by the clock and not by its pictures, so a minute of pause was a minute of supper nobody saw (30 Dec, 1.14.77). **Whatever counts real time sets its clock again when play goes on:**
+  after the pause, the studio, Photo mode and a hidden tab (`act.chapter.rest()` in `055zzzzx`).
 - *Asked too often.* The whole of her story was copied to read one field (`HH.shore18.state()`; use `view()`). The list of what can be done here was made three times a picture. The harbour was looked for along the whole shore twice a second.
 
 **Prevent it:** switch on a counter for your new thing, stand still for a minute, and read it. It should be nought.

@@ -1,7 +1,7 @@
 /* Photo mode without a hand on it (HH.photo16, docs/PHOTO-MODE.md): starts the game, loads the island of the shot and makes the picture.
      node tools/photo/shoot.cjs tools/photo/shots/braid.json                 one picture, qa/photo/braid.jpg
      node tools/photo/shoot.cjs a.json b.json -o out -w 836 -n 8 -q 92       several, smaller, 8 exposures each
-     node tools/photo/shoot.cjs --open 8917                                  keeps the studio open (the island takes a minute to load, a picture then takes seconds)
+     node tools/photo/shoot.cjs --open 8917                                  keeps the studio open (the island takes a minute to load, a try then about half a minute)
      node tools/photo/shoot.cjs a.json --to 8917 -w 836 -n 4                 a picture in the open studio
      node tools/photo/shoot.cjs --ev "HH.photo16.everybody()" --to 8917      a question to the game in the open studio
      node tools/photo/shoot.cjs --page try.js --to 8917                      a script of your own with the page in its hands: module.exports = async ({ page, ev, take }) => ...
