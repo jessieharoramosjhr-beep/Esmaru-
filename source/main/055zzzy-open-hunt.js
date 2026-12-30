@@ -317,6 +317,8 @@ HH.openHunt16=(()=>{
         left++;
         const dx=e.x-P.x,dz=e.z-P.z,d=Math.hypot(dx,dz)||1e-3;
         if(d>90){e.vx=e.vz=0;continue}
+        // The ground gone from under it (dug away, or it was set down in the air): it falls. It used to hang there, for nothing within a goat's step was near.
+        {const over=e.y-c117Gy(e.x,e.z);if(over>(e.fall16?.03:.7)){e.fall16=(e.fall16||0)+9.8*dt;e.y-=Math.min(over-.02,e.fall16*dt);continue}e.fall16=0}
         if(e.mode16==='stun'){
           if((e.t16-=dt)<=0){e.mode16='flee';e.lame16=1;e.t16=8;e.down72=false;e.state='wander';think('It gets up. It’s going.',3)}
           continue;
