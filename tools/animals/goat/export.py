@@ -1,11 +1,12 @@
-"""Clay to game: python3 export.py [out folder] [--quick]. Writes goat.bin, goat.json and goat-coat.jpg (game/characters/animals).
+"""Clay to game: python3 export.py [out folder] [--quick]. Writes goat.bin, goat.json, goat-paint.jpg and goat-coat.jpg (game/characters/animals).
 One set of points and triangles serves doe, buck and kid; only the places differ. Bytes: see README.md here."""
 import sys,os,json,time,numpy as np,scipy.sparse as sp
 from scipy.sparse.linalg import splu
 from scipy.spatial import cKDTree
 import shape,parts
 from skeleton import *
-from coat import masks,flow,hairlen,cards,paint
+from coat import masks,flow,hairlen,cards
+from fur import paint
 Q='--quick' in sys.argv;OUT=next((a for a in sys.argv[1:] if a[0]!='-'),None) or os.path.join(os.path.dirname(__file__),'../../../game/characters/animals');TMP=os.environ.get('GOATTMP','/tmp');T0=time.time()
 def say(*a): print(*a,round(time.time()-T0,1),flush=True)
 def decimate(v,t,goal,big=None):
@@ -27,7 +28,7 @@ f=os.path.join(TMP,'goat-half%s.npz'%('q' if Q else ''));src=max(os.path.getmtim
 if os.path.exists(f) and os.path.getmtime(f)>src: d=np.load(f);hv,ht,hn=d['v'],d['t'],d['n']
 else: hv,ht,hn=shape.cut(.0034 if Q else .0022);np.savez(f,v=hv,t=ht,n=hn)
 say('half',len(hv),len(ht))
-V,F=decimate(hv,ht,6000,blown(hv));V[V[:,0]<.0004,0]=0.
+V,F=decimate(hv,ht,6000,blown(hv));V[V[:,0]<.0004,0]=0.;e_=np.sort(np.r_[F[:,:2],F[:,1:],F[:,[2,0]]],1);q_,c_=np.unique(e_,axis=0,return_counts=True);V[np.unique(q_[c_==1]),0]=0.      # the open edge lies in the middle, or a crack shows along the back
 A=shape.packed();mid=V[:,0]==0
 k,i=cKDTree(hv).query(V);Nn=hn[i].copy();Nn[mid,0]=0;Nn/=np.linalg.norm(Nn,axis=1,keepdims=True)
 say('near',len(V),len(F))
@@ -82,8 +83,10 @@ KV=kid(V,W);lo=KV[:,1].min();KV[:,1]-=lo;KR[:,1]-=lo;KV[mid,0]=0.;KN=shape.norma
 say('buck moved at most',round(chg.max(),3),'kid stands',round(KV[(fz<.2)&(fz>.1),1].max(),3))
 # ---------------------------------------------------------------- the coat map's plan: the right half spread out flat
 import xatlas
-at=xatlas.Atlas();at.add_mesh(V.astype(np.float32),F.astype(np.uint32),Nn.astype(np.float32));co=xatlas.ChartOptions();co.max_cost=3.;co.normal_seam_weight=.3;po=xatlas.PackOptions();po.resolution=1024;po.padding=4;po.bruteForce=False;at.generate(co,po);vm,F2,uv=at[0]
-say('plan',at.chart_count,'pieces, filled',round(float(at.utilization),2),at.width,at.height);uv=np.array(uv,float)*np.array([at.width,at.height])/max(at.width,at.height)
+def wide(v): p=blown(v);c=HEAD_O+HEAD_A*.10;r=np.linalg.norm(v-c,axis=1);k=np.clip(1-(r-.10)/.26,0,1);k=(k*k*(3-2*k))[:,None];return p+(p-c)*k*.35      # the face gets more than twice the picture
+at=xatlas.Atlas();at.add_mesh(wide(V).astype(np.float32),F.astype(np.uint32),shape.normals(wide(V),F,mid).astype(np.float32));co=xatlas.ChartOptions();co.max_cost=7.;co.normal_seam_weight=.2;co.max_iterations=3;po=xatlas.PackOptions();po.resolution=2048;po.padding=8;po.bruteForce=False;at.generate(co,po);vm,F2,uv=at[0]
+PX=2048;FOOT=300;BOX={'hollow':(12,PX-FOOT+16,560,262),'back':(588,PX-FOOT+16,560,262),'horn':(1164,PX-FOOT+16,872,262)};k_=min(PX/at.width,(PX-FOOT)/at.height);uv=np.array(uv,float)*np.array([at.width,at.height])*k_/PX;inbox=lambda n,a,b: np.stack([(BOX[n][0]+3+a*(BOX[n][2]-6))/PX,(BOX[n][1]+3+b*(BOX[n][3]-6))/PX],1)
+say('plan',at.chart_count,'pieces, filled',round(float(at.utilization),2),at.width,at.height,'scale',round(k_,2))
 V,Nn,BV,BN,KV,KN,W,hard=(a[vm] for a in (V,Nn,BV,BN,KV,KN,W,hard));F=F2.astype(int);mid=V[:,0]==0
 # ---------------------------------------------------------------- put together: skin, ears, eyes, horns, both sides
 FL=flow(V,Nn,W);MK=masks(V,Nn,W,A);HL=hairlen(V,W)
@@ -96,10 +99,10 @@ def strip(r,c,a,b,V_,Nn_):      # a coarser list over the same points
     return parts._face(V_,np.array(t),Nn_)
 def add(kinds,uvw,w,m,h,fl,lists): PART.append(({'p':[k[0] for k in kinds],'n':[k[1] for k in kinds],'f':fl,'uv':uvw,'w':w,'m':m,'h':h},lists))
 def mk(n,**k): m=np.zeros((n,8));[m.__setitem__((slice(None),j),v) for j,v in ((['stripe','band','pale','ao','horn','bare','face','eye'].index(a),b) for a,b in k.items())];return m
-for q in parts.ear(): v,t,n,u,back=q;we=np.zeros((len(v),nb_));a=np.clip((u[:,0]-.35)/.4,0,1);a=a*a*(3-2*a);h=np.clip(1-u[:,0]/.12,0,1)*.7;we[:,N['eartipR']]=a;we[:,N['earR']]=(1-a)*(1-h);we[:,N['head']]=(1-a)*h;kv=kid(v,we);d=parts._norm(np.tile(np.array([1.,.1,-.02]),(len(v),1)));add([(v,n),(v,n),(kv,n)],np.stack([u[:,0]*.1,u[:,1]*.1],1),we,mk(len(v),ao=.55+.45*np.clip(u[:,0]*2,0,1) if not back else .9,pale=.0 if back else .55,bare=.0 if back else .30+.35*(1-np.abs(u[:,1]*2-1))),np.full(len(v),.004),d,[t,strip(15,9,3,2,v,n),strip(15,9,7,4,v,n) if back else np.zeros((0,3),int)])
+for q in parts.ear(): v,t,n,u,back=q;we=np.zeros((len(v),nb_));a=np.clip((u[:,0]-.35)/.4,0,1);a=a*a*(3-2*a);h=np.clip(1-u[:,0]/.12,0,1)*.7;we[:,N['eartipR']]=a;we[:,N['earR']]=(1-a)*(1-h);we[:,N['head']]=(1-a)*h;kv=kid(v,we);d=parts._norm(np.tile(np.array([1.,.1,-.02]),(len(v),1)));add([(v,n),(v,n),(kv,n)],inbox('back' if back else 'hollow',u[:,0],u[:,1]),we,mk(len(v),ao=.55+.45*np.clip(u[:,0]*2,0,1) if not back else .9,pale=.0 if back else .55,bare=.0 if back else .30+.35*(1-np.abs(u[:,1]*2-1))),np.full(len(v),.004),d,[t,strip(15,9,3,2,v,n),strip(15,9,7,4,v,n) if back else np.zeros((0,3),int)])
 v,t,n,u=parts.eye();we=one('head',len(v));kv=kid(v,we);add([(v,n),(v,n),(kv,n)],u*.4+.5,we,mk(len(v),ao=1.,eye=1.),np.zeros(len(v)),np.tile(HEAD_A,(len(v),1)),[t,strip(9,15,2,2,v,n),np.zeros((0,3),int)])
 hb,hd_,hk=parts.horn('buck'),parts.horn('doe'),parts.horn('bud');we=one('horns',len(hb[0]));kv=kid(hk[0],we)
-add([(hb[0]*0+hd_[0],hd_[2]),(hb[0],hb[2]),(kv,hk[2])],np.stack([hb[3][:,0]/hb[3][:,0].max(),hb[3][:,1]],1),we,mk(len(hb[0]),ao=np.clip(.45+hb[3][:,0]*14,0,1),horn=1.),np.zeros(len(hb[0])),np.tile(HEAD_B,(len(hb[0]),1)),[hd_[1],strip(40,15,3,2,hd_[0],hd_[2]),strip(40,15,8,4,hd_[0],hd_[2])])
+add([(hb[0]*0+hd_[0],hd_[2]),(hb[0],hb[2]),(kv,hk[2])],inbox('horn',hb[3][:,0]/hb[3][:,0].max(),hb[3][:,1]),we,mk(len(hb[0]),ao=np.clip(.45+hb[3][:,0]*14,0,1),horn=1.),np.zeros(len(hb[0])),np.tile(HEAD_B,(len(hb[0]),1)),[hd_[1],strip(40,15,3,2,hd_[0],hd_[2]),strip(40,15,8,4,hd_[0],hd_[2])])
 # the body's coarser lists point at the same points as the near one
 def coarse(goal):
     v,t=decimate(V0,F0,goal);k=cKDTree(V).query(v)[1];t=k[t];t=t[(t[:,0]!=t[:,1])&(t[:,1]!=t[:,2])&(t[:,2]!=t[:,0])];g=np.cross(V[t[:,1]]-V[t[:,0]],V[t[:,2]]-V[t[:,0]]);b=(g*Nn[t].sum(1)).sum(1)<0;t[b]=t[b][:,::-1];return t
@@ -117,7 +120,10 @@ al={k:np.concatenate(v) for k,v in al.items()};PP=[np.concatenate(x) for x in PP
 i4=np.argsort(-al['w'],1)[:,:4];w4=np.take_along_axis(al['w'],i4,1);w4[w4<.012]=0;w4/=w4.sum(1,keepdims=True);w8=np.round(w4*255).astype(int);w8[:,0]+=255-w8.sum(1)
 say('points',o,'triangles',[len(x) for x in IX])
 np.savez(os.path.join(TMP,'goat-all.npz'),p=PP,n=NN,w=al['w'],m=al['m'],f=al['f'],h=al['h'],uv=al['uv'],i0=IX[0],i1=IX[1],i2=IX[2],kr=KR)
-al['rest']=PP[0];CD=[cards(k,PP[k],NN[k],al,IX[0],i4,w8) for k in range(3)];say('hairs',[len(c) for c in CD])
+os.makedirs(OUT,exist_ok=True)
+g_=lambda *n: sum(W[:,N[m]] for m in n);AT=np.clip(np.stack([g_('head','jaw'),g_('neck1','neck2','neck3'),g_('humerusR','radiusR','cannonR','pasternR','hoofR'),g_('tibiaR','metatarsusR','hpasternR','hhoofR'),g_('tail','tailtip'),g_('udder')],1),0,1)
+PI=paint(V,Nn,F,uv,flow(V,Nn,W),AT,MK[:,4],BOX,PX,OUT,Q);np.savez(os.path.join(TMP,'goat-paint.npz'),I=PI[0],H=PI[1],K=PI[2])
+al['rest']=PP[0];CD=[cards(k,PP[k],NN[k],al,IX[0],i4,w8,PI[0]) for k in range(3)];SHORT=[c[1] for c in CD];CD=[c[0] for c in CD];say('loose hairs',[len(c) for c in CD],'short',SHORT)
 # ---------------------------------------------------------------- write
 os.makedirs(OUT,exist_ok=True);SC=20000.
 z=lambda a: a*np.array([1,1,-1.])                 # the game looks along -z
@@ -132,5 +138,5 @@ for i in range(3): put('i%d'%i,IX[i][:,::-1].astype('<u2'))     # mirrored in z,
 for k,nm in enumerate(('doe','buck','kid')): c=CD[k];c['p'][:,2]*=-1;c['n'][:,2]*=-1;c['d'][:,2]*=-1;put('c'+nm,c)
 open(os.path.join(OUT,'goat.bin'),'wb').write(b''.join(blob))
 rz=lambda r: np.round(z(r),4).tolist();v_=int(os.path.getmtime(os.path.join(OUT,'goat.bin')))%1000000
-json.dump({'v':v_,'n':o,'scale':1/SC,'bones':BONES,'parent':PARENT,'rest':{'doe':rz(REST),'buck':rz(REST),'kid':rz(KR)},'off':off,'withers':{'doe':.69,'buck':.70,'kid':round(float(KR[N['scapulaR'],1]+.03),3)}},open(os.path.join(OUT,'goat.json'),'w'),separators=(',',':'))
-paint(V,Nn,F,uv,flow(V,Nn,W),MK,HL,1024,os.path.join(OUT,'goat-coat.jpg'),Q);say('written',os.path.getsize(os.path.join(OUT,'goat.bin')),os.path.getsize(os.path.join(OUT,'goat-coat.jpg')))
+json.dump({'v':v_,'n':o,'scale':1/SC,'bones':BONES,'parent':PARENT,'rest':{'doe':rz(REST),'buck':rz(REST),'kid':rz(KR)},'off':off,'short':dict(zip(('doe','buck','kid'),SHORT)),'withers':{'doe':.69,'buck':.70,'kid':round(float(KR[N['scapulaR'],1]+.03),3)}},open(os.path.join(OUT,'goat.json'),'w'),separators=(',',':'))
+say('written',os.path.getsize(os.path.join(OUT,'goat.bin')),os.path.getsize(os.path.join(OUT,'goat-coat.jpg')))

@@ -1,4 +1,4 @@
-"""The coat: which way the hair lies, how long it is, where the markings are (the Taburiente and Desertas goats, docs/animals/GOATS.md), the loose locks, and the map of hairs."""
+"""The coat: which way the hair lies, how long it is, where the markings are (the Taburiente and Desertas goats, docs/animals/GOATS.md), and the loose fur. The paint: fur.py."""
 import numpy as np, numba as nb
 from skeleton import *
 _n=lambda a: a/(np.linalg.norm(a,axis=-1,keepdims=True)+1e-12)
@@ -27,20 +27,20 @@ def masks(V,Nn,W,A):
     M[:,3]=np.clip(ao*1.12,.12,1);M[:,4]=S(.0365,.0335,y)
     nos=hd*S(.192,.200,s)*S(-.030,-.022,b);lip=hd*np.exp(-((b+.0335)/.0042)**2)*S(.150,.165,s);cal=grp(W,'cannonR','radiusR')*np.exp(-(((y-.222)/.017)**2+((x-.066)/.011)**2))*S(.35,.7,Nn[:,2]);ud=W[:,N['udder']]*S(.45,.41,y)*.8;lid=hd*np.exp(-(((s-.080)/.0165)**2+((b-.013)/.0095)**2)**2)*S(.036,.041,x);an=np.exp(-((x/.012)**2+((y-.60)/.03)**2))*(f<-.38)
     M[:,5]=np.clip(nos+lip+cal+ud+lid+an,0,1);M[:,6]=hd*S(.0,.05,s);M[:,7]=.5*hd*S(.0042,.0030,np.abs(b+.0335))*S(.155,.170,s)*S(.030,.022,x)*S(.75,.95,np.abs(Nn@HEAD_B));return M
-CARD=np.dtype([('p','<i2',3),('l','u1'),('b','u1'),('n','i1',3),('s','u1'),('d','i1',3),('k','u1'),('j','u1',4),('w','u1',4),('m','u1',4)])     # 32 bytes: root, length (1 = 1 mm), width (1 = 0.1 mm), out, chance, lie, stiffness, bones, weights, stripe band pale ao
-def cards(kind,V,Nn,al,F,i4,w8,seed=3):
-    """locks of hair standing off the coat: a thin scatter over the body for its outline, and the crest, beard, mane, fringe, tail and breeches where the hair is long"""
+CARD=np.dtype([('p','<i2',3),('l','u1'),('b','u1'),('n','i1',3),('s','u1'),('d','i1',3),('k','u1'),('j','u1',4),('w','u1',4),('m','u1',4)])     # 28 bytes: root, length (1 = 1 mm), width (1 = 0.1 mm), out, chance, lie, stiffness, bones, three weights and how open, dark pale tone rust
+def cards(kind,V,Nn,al,F,i4,w8,paint,seed=3):
+    """locks of hair standing off the coat: a thin scatter over the body for its outline, and the crest, beard, mane, fringe, tail and breeches where the hair is long. First the short fur, then the long: returns both and how many are short. Each has the colour painted under its root"""
     r=np.random.default_rng(seed+kind);W=al['w'];m=al['m'];ok=(al['h']>0)[F].all(1)&(m[:,4][F].max(1)<.1)&(m[:,7][F].max(1)<.1)&(m[:,5][F].mean(1)<.5);T=F[ok];a=np.linalg.norm(np.cross(V[T[:,1]]-V[T[:,0]],V[T[:,2]]-V[T[:,0]]),axis=1)/2
     C=lambda k: (k[T].mean(1));buck,kid=kind==1,kind==2;g=.58 if kid else 1.
     R0=al['rest'];x,y,f=np.abs(C(R0[:,0])),C(R0[:,1]),C(R0[:,2]);nn=_n(Nn[T].mean(1));s=(R0[T].mean(1)-HEAD_O)@HEAD_A/.93;b=(R0[T].mean(1)-HEAD_O)@HEAD_B
-    hd=C(grp(W,'head','jaw'));nk=C(grp(W,'neck1','neck2','neck3'));tl=C(grp(W,'tail','tailtip'));L0=C(al['h']);out=[]
-    REG=[('coat',np.where(hd>.3,.35,1.)*np.where(y<.30,.55,1.),2600,1.35*L0+.002,.0052,.10),
-     ('crest',(x<.010)*(nn[:,1]>-.2)*(hd<.5)*((f<.30)*(f>-.30)*(y>.60)+(nk>.35)*(nn[:,2]<.2)),0 if kid else 620,.042 if not buck else .050,.0050,.62),
-     ('beard',(hd>.5)*(s>.105)*(s<.168)*(b<-.045)*(x<.014),0 if kid else (420 if buck else 120),.165 if buck else .075,.0045,.30),
-     ('mane',((nk>.4)*(nn[:,2]>.15)*(x<.05)+(f>.24)*(y>.38)*(y<.56)*(nn[:,2]>.35)*(hd<.3))>0,900 if buck else 160,.085 if buck else .030,.0060,.20),
-     ('fringe',(nn[:,1]<-.35)*(f>-.18)*(f<.20)*(y<.45)*(y>.36),260 if kid else 520,.030,.0055,.25),
-     ('breech',(f<-.30)*(y>.40)*(y<.60)*(nn[:,2]<-.35),140 if kid else (560 if buck else 380),.040 if buck else .030,.0058,.22),
-     ('tail',tl>.6,160 if kid else 320,.048,.0048,.40),('brow',(hd>.5)*(s>-.01)*(s<.052)*(b>.028)*(x<.030),60 if kid else (260 if buck else 170),.030 if buck else .022,.0046,.35)]
+    hd=C(grp(W,'head','jaw'));nk=C(grp(W,'neck1','neck2','neck3'));tl=C(grp(W,'tail','tailtip'));L0=C(al['h']);out=[];short=[];from scipy.ndimage import uniform_filter;raw=paint;paint=np.stack([uniform_filter(paint[...,c],15) for c in range(paint.shape[2])],2)
+    ear=C(grp(W,'earR','eartipR','earL','eartipL'));REG=[('coat',np.where((hd>.3)|(ear>.05),0,1.)*np.where(y<.30,.9,1.),7200 if kid else 10500,.92*L0+.001,.0044,.10),('face',(hd>.3)*(ear<.05)*(L0>.001)*1.,2600 if kid else 3600,1.05*L0+.0006,.0026,.12),
+     ('crest',(x<.010)*(nn[:,1]>-.2)*(hd<.5)*((f<.30)*(f>-.30)*(y>.60)+(nk>.35)*(nn[:,2]<.2)),0 if kid else 1100,.040 if not buck else .050,.0030,.62),
+     ('beard',(hd>.5)*(s>.105)*(s<.168)*(b<-.045)*(x<.014),0 if kid else (760 if buck else 200),.165 if buck else .075,.0030,.30),
+     ('mane',np.maximum(S(.45,1.,nk)*S(.0,.35,nn[:,2])*S(.058,.020,x)*S(.86,.70,y),(f>.24)*S(.38,.42,y)*S(.60,.54,y)*S(.25,.5,nn[:,2])*(hd<.3)),2100 if buck else 160,(.022+.060*S(.80,.58,y)) if buck else .030,.0032,.16),
+     ('fringe',(nn[:,1]<-.35)*(f>-.18)*(f<.20)*(y<.45)*(y>.36),380 if kid else 820,.026,.0034,.22),
+     ('breech',(f<-.30)*(y>.40)*(y<.60)*(nn[:,2]<-.35),140 if kid else (820 if buck else 560),.038 if buck else .028,.0034,.20),
+     ('tail',tl>.6,240 if kid else 480,.046,.0032,.40),('brow',(hd>.5)*(s>-.01)*(s<.052)*(b>.028)*(x<.030),60 if kid else (380 if buck else 240),.028 if buck else .020,.0030,.35)]
     for nm,d,n,L,wd,st in REG:
         p=a*d;n=int(n)
         if n==0 or p.sum()<=0: continue
@@ -56,46 +56,9 @@ def cards(kind,V,Nn,al,F,i4,w8,seed=3):
         if nm=='beard': mm[:,1]=1.
         if nm=='mane': mm[:,1]=np.maximum(mm[:,1],.85)
         if nm=='brow': mm[:,1]=np.maximum(mm[:,1],.6)
-        o['m']=np.round(np.clip(mm,0,1)*255);out.append(o)
-    o=np.concatenate(out);return o[r.permutation(len(o))]           # in no order, so that a shorter list thins the hair evenly
-# ---------------------------------------------------------------- the map: every hair of the coat drawn where it grows
-@nb.njit
-def _plan(UV,T,n):
-    M=np.full((n,n),-1,np.int32)
-    for t in range(T.shape[0]):
-        a,b,c=UV[T[t,0]]*n,UV[T[t,1]]*n,UV[T[t,2]]*n;ar=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
-        if abs(ar)<1e-9: continue
-        for y in range(max(0,int(min(a[1],b[1],c[1])-1)),min(n,int(max(a[1],b[1],c[1])+2))):
-            for x in range(max(0,int(min(a[0],b[0],c[0])-1)),min(n,int(max(a[0],b[0],c[0])+2))):
-                px,py=x+.5,y+.5;u=((b[0]-px)*(c[1]-py)-(b[1]-py)*(c[0]-px))/ar;v=((c[0]-px)*(a[1]-py)-(c[1]-py)*(a[0]-px))/ar
-                if u>-.02 and v>-.02 and 1-u-v>-.02: M[y,x]=t
-    return M
-@nb.njit
-def _hairs(M,DU,LN,root,rnd,n,lum,hgt,tone):
-    for i in range(root.shape[0]):
-        x,y=root[i,0]*n,root[i,1]*n;t=int(root[i,2]);L=LN[t]*(.6+.8*rnd[i,0]);d0,d1=DU[t,0],DU[t,1];q=(rnd[i,1]-.5)*.7;c,s=np.cos(q),np.sin(q);bend=(rnd[i,2]-.5)*.05;k=(rnd[i,3]-.5);pxm=np.sqrt(d0*d0+d1*d1)*n
-        if pxm<=0 or L<=0: continue
-        steps=int(L*pxm)+1;wd=.55+.65*rnd[i,4]
-        for j in range(steps):
-            a=j/steps;xi,yi=int(x),int(y)
-            if xi<0 or yi<0 or xi>=n or yi>=n or M[yi,xi]<0: break
-            t=M[yi,xi];dx,dy=DU[t,0]*c-DU[t,1]*s,DU[t,0]*s+DU[t,1]*c;l=np.sqrt(dx*dx+dy*dy)+1e-9;dx/=l;dy/=l
-            v=.30+.62*a+.30*k;w=wd*(1-a*a*.8);h=.15+.85*a
-            for ox in range(-1,2):
-                for oy in range(-1,2):
-                    X,Y=xi+ox,yi+oy
-                    if X<0 or Y<0 or X>=n or Y>=n or M[Y,X]<0: continue
-                    e=abs((X+.5-x)*dy-(Y+.5-y)*dx);al=max(0.,min(1.,w+.5-e))*(.35+.55*(1-a))
-                    if al>0: lum[Y,X]+=(v-lum[Y,X])*al;hgt[Y,X]+=(h-hgt[Y,X])*al;tone[Y,X]+=(.5+k*.9-tone[Y,X])*al
-            x+=dx;y+=dy;c,s=c-s*bend,s+c*bend
-def paint(V,Nn,F,uv,fl,MK,HL,n,out,quick):
-    """red: how bright the hair is, dark at the roots; green: how high it lies; blue: its own tone, so that no two locks are alike"""
-    from PIL import Image
-    r=np.random.default_rng(5);M=_plan(uv,F,n);a,b,c=(V[F[:,i]] for i in range(3));e1,e2=b-a,c-a;u1,u2=uv[F[:,1]]-uv[F[:,0]],uv[F[:,2]]-uv[F[:,0]];d=_n(fl[F].sum(1))
-    g11,g12,g22=(e1*e1).sum(1),(e1*e2).sum(1),(e2*e2).sum(1);p1,p2=(d*e1).sum(1),(d*e2).sum(1);det=g11*g22-g12*g12+1e-18;s,t=(p1*g22-p2*g12)/det,(p2*g11-p1*g12)/det;DU=u1*s[:,None]+u2*t[:,None]
-    ar=np.linalg.norm(np.cross(e1,e2),axis=1)/2;L=HL[F].mean(1);bare=MK[:,5][F].mean(1)+MK[:,4][F].mean(1)+(MK[:,7][F].mean(1)>.05);L=np.where(bare>.6,0,L*(1-.6*np.clip(bare,0,1)));k=int((120000 if quick else 420000));p=ar*(L>0)/np.maximum(L,.004);T=r.choice(len(F),k,p=p/p.sum());u,v=r.random(k),r.random(k);w=u+v>1;u[w],v[w]=1-u[w],1-v[w]
-    R=uv[F[T,0]]+u1[T]*u[:,None]+u2[T]*v[:,None];lum=np.full((n,n),.42,np.float32);hgt=np.full((n,n),.25,np.float32);tone=np.full((n,n),.5,np.float32)
-    _hairs(M,DU,L,np.c_[R,T].astype(np.float64),r.random((k,5)),n,lum,hgt,tone);I=np.stack([lum,hgt,tone],2)
-    # clumps: locks a finger wide lie a little lighter or darker together (noise by place on the goat, so no seam shows)
-    from scipy import ndimage as nd
-    m=M<0;ix=nd.distance_transform_edt(m,return_distances=False,return_indices=True);I=I[ix[0],ix[1]];Image.fromarray((np.clip(I,0,1)*255).astype(np.uint8)).save(out,quality=88,subsampling=0);return M
+        uv=mix(al['uv'])*paint.shape[0];pm=paint[np.clip(uv[:,1].astype(int),0,paint.shape[0]-1),np.clip(uv[:,0].astype(int),0,paint.shape[0]-1)].copy();ao=np.maximum(mm[:,3],.35);pm[:,2]=.55*pm[:,2]+.45*raw[np.clip(uv[:,1].astype(int),0,paint.shape[0]-1),np.clip(uv[:,0].astype(int),0,paint.shape[0]-1)][:,2];pm[:,2]=np.clip(.5+(pm[:,2]-.5)*.8+r.normal(0,.10 if nm in('coat','face') else .20,n),0,1)
+        if nm in('crest','beard','mane','brow'): pm[:,0]=np.maximum(pm[:,0],mm[:,0] if nm=='crest' else mm[:,1])*r.uniform(.55,.95,n);pm[:,1]*=.25
+        if nm=='mane': pm[:,0]=np.maximum(paint[np.clip(uv[:,1].astype(int),0,paint.shape[0]-1),np.clip(uv[:,0].astype(int),0,paint.shape[0]-1)][:,0],pm[:,0]*np.clip((.80-mix(V)[:,1])/.22,0,1))
+        if nm not in('coat','face'): ao=np.maximum(ao,.72)
+        o['m']=np.round(np.clip(pm,0,1)*255);o['w'][:,3]=np.round(np.clip(ao,0,1)*255);(short if nm in('coat','face') else out).append(o)
+    a,b=np.concatenate(short),np.concatenate(out);return np.concatenate([a[r.permutation(len(a))],b[r.permutation(len(b))]]),len(a)           # in no order, so that a shorter list thins the hair evenly

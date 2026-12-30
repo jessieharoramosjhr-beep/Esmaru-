@@ -30,10 +30,10 @@ def describe(buck=False):
     ell('pelvis',(.040,.598,-.392),(.018,.018,.018),0,.028)                         # pin bone
     ell('loin',(.154,.590,-.185),(.060,.060,.050),.35,.050,-1)                      # the hollow of the flank
     # ---- shoulder and foreleg
-    cone('scapula',(.034,.634,.185),(.072,.492,.285),.024,.034+.004*B,.040)
+    cone('scapula',(.034,.634,.185),(.066,.496,.268),.024,.032+.004*B,.044)
     cone('scapula',(.052,.596,.165),(.084,.500,.225),.024,.038,.040)
     ell('humerus',(.086,.456,.205),(.031,.064,.052),.55,.036)                       # triceps
-    cone('humerus',(.074,.490,.282),(.076,.392,.190),.036+.003*B,.030,.046)
+    cone('humerus',(.066,.494,.268),(.074,.392,.190),.032+.003*B,.030,.050)
     ell('chest',(.034,.470,.298),(.040+.006*B,.064,.036),.1,.050)                   # breast muscle
     cone('radius',(.075,.388,.176),(.072,.325,.187),.0330,.0285,.022);cone('radius',(.072,.325,.187),(.067,.232,.188),.0272,.0172,.018)
     ell('radius',(.074,.402,.150),(.012,.020,.012),0,.016)                          # point of the elbow
@@ -67,13 +67,14 @@ def describe(buck=False):
     cone('jaw',h(.060,-.0580,.0170),h(.160,-.0440,.0110),.0095,.0085,.018)         # the branch of the lower jaw
     ell('jaw',h(.186,-.0385,.0050),(.0160,.0085,.0200),pit,.010)                   # lower lip and chin
     ell('head',h(.196,-.0060,.0145),(.0120,.0125,.0160),pit,.010)                  # wing of the nose
-    ell('head',h(.200,-.0250,.0105),(.0135,.0085,.0145),pit,.009)                  # upper lip
+    ell('head',h(.198,-.0225,.0095),(.0150,.0105,.0160),pit,.016)                  # upper lip
     E=head(.080,.0130,.0445)                                                        # the eye, 25 mm across
     ell('head',tuple(E+np.array([-.0035,0,0])),(.0150,.0150,.0180),pit,.007)
     ell('head',tuple(E+np.array([.0105,0,0])),(.0130,.0084,.0140),pit-.16,.0024,-1)   # the opening between the lids
-    ell('head',h(.2095,-.0030,.0155),(.0060,.0026,.0075),pit+.85,.0024,-1,.55)     # nostril
+    #  (the nostril itself is painted: carved this small it folded when the mesh was thinned)
+    # ell('head',h(.2095,-.0030,.0155),(.0060,.0026,.0075),pit+.85,.0024,-1,.55)     # nostril
     ell('jaw',h(.206,-.0335,.000),(.0360,.0030,.0520),pit-.035,.0022,-1)   # the line of the mouth
-    cone('head',h(.2215,-.012,0),h(.2185,-.0290,0),.0012,.0014,.0022,-1)            # the split in the upper lip
+    # cone('head',h(.2215,-.012,0),h(.2185,-.0290,0),.0012,.0014,.0022,-1)            # the split in the upper lip
     # ---- tail, udder or purse
     cone('tail',(0,.642,-.372),(0,.655,-.425),.020,.013,.024);cone('tailtip',(0,.655,-.425),(0,.665,-.478),.012,.007,.012)
     if buck: ell('udder',(.016,.432,-.262),(.026,.056,.034),.08,.014);ell('udder',(.013,.470,-.255),(.022,.040,.030),0,.024)
