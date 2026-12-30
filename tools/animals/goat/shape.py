@@ -14,7 +14,7 @@ def loft(bones,k,pts,pear=0.):
     from scipy.interpolate import PchipInterpolator,CubicSpline
     q=np.array([list(p)+([pear] if len(p)==5 else []) for p in pts],float);s=np.r_[0,np.cumsum(np.hypot(np.diff(q[:,0]),np.diff(q[:,1])))]
     n=int(max(24,min(90,s[-1]/.008)));S=np.linspace(0,s[-1],n);o=np.empty((n,6));o[:,:2]=CubicSpline(s,q[:,:2])(S);o[:,2:]=PchipInterpolator(s,q[:,2:])(S);LOFTS.append(([N[b] for b in bones],k,o))
-def hoof(bone,c,s,k=.002): _add(2,bone,k,1,*c,s)
+def hoof(bone,c,s,k=.002,g=1.): _add(2,bone,k,1,*c,s,g)
 def P(n): return REST[N[n]]
 
 def describe(buck=False):
@@ -97,9 +97,9 @@ def _smax(a,b,k):
 @nb.njit(fastmath=True)
 def _prim(r,x,y,f):
     if r[0]==2:      # one claw: flat sole, sloping front wall, narrowing to the toe
-        px,py,pz=x-r[4],y-r[5],f-r[6];q=max(0.,pz)/.030;hw=(.0112-.0045*q*q)*(1.-.10*py/.03)
+        g=r[8] if r[8]>0 else 1.;px,py,pz=(x-r[4])/g,(y-r[5])/g,(f-r[6])/g;q=max(0.,pz)/.030;hw=(.0112-.0045*q*q)*(1.-.10*py/.03)     # r[8]: a bigger claw (the bull's)
         a=(pz-.0300+py*.72)*.81;b=-.0215-pz;c=abs(px+r[7]*.0012*q)-hw;e=(py-.0315-.10*pz)*.98
-        return _smax(_smax(_smax(a,b,.007),_smax(c,-py,.0022),.005),e,.004)
+        return g*_smax(_smax(_smax(a,b,.007),_smax(c,-py,.0022),.005),e,.004)
     if r[0]==0:
         ax,ay,az,bx,by,bz,ra,rb=r[4],r[5],r[6],r[7],r[8],r[9],r[10],r[11]
         ux,uy,uz=bx-ax,by-ay,bz-az;px,py,pz=x-ax,y-ay,f-az;l2=ux*ux+uy*uy+uz*uz
