@@ -153,15 +153,21 @@ const LEAFMAIN16 = cloud => `void main(){
  if(on){vec3 Hv=normalize(L+V),Ng=normalize(mix(N,Nl,.6));float g=uLs.y*pow(max(dot(Ng,Hv),0.),uLs.z)*(1.-.8*dk)/(1.+D*.035),fz=pow(1.-clamp(dot(N,V),0.,1.),4.)*uLs.w;col+=S0*(SC*g*sv*f.a*1.1+Fs*fz*ao*.3);
   if(wt>.02){float w1=pow(max(dot(Ng,Hv),0.),70.),fw=.03+.5*pow(1.-clamp(dot(Ng,V),0.,1.),5.);col+=S0*wt*(SC*w1*sv*.55/(1.+D*.05)+Fs*fw*ao*(.12+.3*uWt16.x))*(1.-bead);if(bead>0.)col+=S0*bead*(SC*pow(max(dot(Nb,Hv),0.),160.)*(.15+.85*sv)*2.6+Fs*(.04+.4*pow(1.-clamp(dot(Nb,V),0.,1.),3.))*.6);}}
  gl_FragColor=vec4(post(col,D),1.);}`;
-const BARKMAIN16 = cloud => `void main(){
+/* a dragon tree's skin (uBr.w 2). [S] every leaf that ever grew on a stem leaves its scar: long flat lenses that go round it in a slanting net, each with a lip above.
+   e is 0 in the crack between them and .5 in the middle of one; up runs from its lower edge to its upper; id is its own number */
+const BARKMAIN16 = cloud => `float scar16(vec2 u,float s,out float id,out float up){vec2 q=vec2(u.x*2.,u.y*12.);q.y+=.20*sin(u.x*12.566+s)+.10*sin(u.x*31.416+u.y*12.566+s*2.)+.05*sin(u.x*56.55-u.y*31.416);
+ vec2 d=vec2(q.x+q.y,q.x-q.y),c=floor(d),f=d-c-.5;up=f.x-f.y;id=wh16(vec2(mod(c.x+c.y,4.),mod(c.x-c.y,24.))+floor(s*3.));return .5-max(abs(f.x),abs(f.y));}
+float sk16(float e,float up){return smoothstep(0.,.13,e)*(.72+.4*up);}
+void main(){
  if(thin16(vMo.w)>.5||uL116Rf>.5&&dot(uL116Cp.xyz,vL116W)+uL116Cp.w<0.)discard;bool on=uL116On>.5;float D=vMo.w,op=.9,sv=1.;vec2 dU=dFdx(vUv.xy),dV=dFdy(vUv.xy);
  vec4 t0=texture2D(uBark16,vUv.xy),t1=texture2D(uBark16,vUv.xy+dU),t2=texture2D(uBark16,vUv.xy+dV),bl=texture2D(uBark16,vUv.xy*.23+vMo.zz*3.);
  vec3 V=uL116Cam-vL116W,N=on?normalize(vN116):vec3(0.,1.,0.),L=vec3(.503,.704,.352),SC=vec3(.85),Fs=vec3(.55,.6,.7),Gs=vec3(.45,.42,.36);V/=max(length(V),.001);if(on&&dot(N,V)<0.)N=-N;
  vec3 Ng=N,al;float cav=1.,shn=.03;
  if(vK.w<.5){al=vK.rgb;shn=.12;}else{
-  op=vK.x;float tip=vK.y,h=dot(t0,uBs),bz=bl.b,hy=vUv.z,nd=smoothstep(9.,2.,D);if(uBr.w<.5){vec4 t3=texture2D(uBark16,vUv.xy*vec2(2.7,3.3)+.37);h=mix(h,h*.72+.28*dot(t3,mix(uBs,vec4(0.,.5,.5,0.),.5)),nd);}vec3 gr=vec3(0.);
-  if(on){vec3 dX=dFdx(vL116W),dY=dFdy(vL116W),r1=cross(dY,N),r2=cross(N,dX);float dt=dot(dX,r1);gr=sign(dt)*((dot(t1,uBs)-h)*r1+(dot(t2,uBs)-h)*r2);N=normalize(max(abs(dt),1e-9)*N-gr*uBr.x/(1.+D*.06));}
-  if(uBr.w>.5){
+  op=vK.x;float tip=vK.y,h=dot(t0,uBs),bz=bl.b,hy=vUv.z,nd=smoothstep(9.,2.,D);if(abs(uBr.w-1.)>.5){vec4 t3=texture2D(uBark16,vUv.xy*vec2(2.7,3.3)+.37);h=mix(h,h*.72+.28*dot(t3,mix(uBs,vec4(0.,.5,.5,0.),.5)),nd);}vec3 gr=vec3(0.);
+  float yg=clamp(tip,0.,1.),sd=vK.z*40.,id=.5,up16=0.,e16=.3,hk=0.,nr=0.;if(uBr.w>1.5){e16=scar16(vUv.xy,sd,id,up16);hk=sk16(e16,up16);nr=smoothstep(.62,.14,(abs(dU.y)+abs(dV.y))*12.+(abs(dU.x)+abs(dV.x))*2.)*mix(.25,1.,smoothstep(.03,.4,yg));}
+  if(on){vec3 dX=dFdx(vL116W),dY=dFdy(vL116W),r1=cross(dY,N),r2=cross(N,dX);float dt=dot(dX,r1);gr=sign(dt)*((dot(t1,uBs)-h)*r1+(dot(t2,uBs)-h)*r2);if(uBr.w>1.5){gr*=mix(1.,.3,yg);if(nr>.01){float a,b,e1=scar16(vUv.xy+dU,sd,a,b);vec2 hh=vec2(sk16(e1,b),0.);e1=scar16(vUv.xy+dV,sd,a,b);hh.y=sk16(e1,b);gr+=sign(dt)*((hh.x-hk)*r1+(hh.y-hk)*r2)*nr*mix(.007,.016,yg)/uBr.x;}}N=normalize(max(abs(dt),1e-9)*N-gr*uBr.x/(1.+D*.06));}
+  if(uBr.w>.5&&uBr.w<1.5){
    /* cardon (055zzzzz4). e is 0 on an edge and 1 in the middle of a face; tip 0 is dead wood, .14 the old foot, 1 the growing end.
       Hollow faces, a thin hard edge with a dark mark at every pair of spines, faint seams across, grey-green with patches of grey bark where it is old, yellow where it is new */
    float a5=vUv.x*4.,fa=fract(a5)-.5,e=abs(fract(a5+.5)-.5)*2.,nr=smoothstep(20.,4.,D),fr=smoothstep(60.,16.,D),dead=step(tip,.05);
@@ -173,6 +179,15 @@ const BARKMAIN16 = cloud => `void main(){
    al=mix(al,mix(vec3(.1,.088,.07),vec3(.27,.245,.21),t0.g),smoothstep(.32,.15,tip+.1*(bz-.5))*.8);
    if(dead>.5){vec4 w=texture2D(uBark16,vUv.xy*vec2(2.,.55)+.31);al=mix(vec3(.040,.029,.020),vec3(.215,.150,.088),smoothstep(.15,.8,w.g*.65+t0.g*.35))*(.7+.55*bz);al=mix(al,vec3(.27,.25,.225),smoothstep(.55,.75,bl.r)*.6);}
    cav=mix(1.-.34*e*e,.55+.45*smoothstep(0.,.5,h),dead);shn=mix(.07,.02,dead)*(1.-pt);
+  }else if(uBr.w>1.5){
+   /* [S] young limbs are brown and ringed, the skin of the scars grey, peeling pale in places, rust in every crack. An old trunk is silver, split along its length,
+      its rings nearly worn away and streaked dark where the rain runs down it */
+   vec4 st=texture2D(uBark16,vec2(vUv.x*.61+sd*.13,vUv.y*.09+sd*.07)),wv=texture2D(uBark16,vec2(vUv.x*.31+sd*.3,vUv.y*.47));float lip=smoothstep(.0,.055,e16),rim=smoothstep(.17,.05,e16)*lip,pe=smoothstep(.60,.78,id*.8+.45*(t0.b-.5)+.16);
+   vec3 yo=mix(mix(mix(vec3(.225,.190,.155),vec3(.330,.290,.245),bz),mix(vec3(.205,.135,.085),vec3(.285,.215,.155),bz),smoothstep(.55,1.,yg)),vec3(.42,.375,.315),pe*.45*nr)*mix(.80,1.16,wv.b)*mix(1.,mix(.84,1.12,id),nr);
+   yo=mix(yo,vec3(.30,.140,.068),rim*.38*nr);yo=mix(yo,vec3(.060,.032,.020),(1.-lip)*mix(.12,.78,nr));
+   vec3 ol=mix(uBa,uBb,smoothstep(.12,.82,h))*mix(.80,1.14,bz)*mix(.50,1.12,smoothstep(.22,.62,st.g))*mix(vec3(1.),vec3(1.06,.95,.86),smoothstep(.45,.7,bl.g));ol=mix(ol,vec3(.42,.43,.35),smoothstep(.62,.74,bl.r+.2*(t0.b-.5))*.35);ol*=1.-.34*(1.-lip)*nr;
+   al=mix(ol,yo,smoothstep(.04,.5,yg));cav=mix(.5+.5*smoothstep(0.,.5,h),mix(.9,.35+.65*lip,nr),smoothstep(.04,.5,yg));shn=mix(.03,.085,yg);
+   al*=mix(.62,1.,smoothstep(0.,.45,hy));
   }else{
    cav=.5+.5*smoothstep(0.,.55,h);al=mix(uBa,uBb,smoothstep(.02,.9,h))*mix(.74,1.24,bz);
    /* [S] the pine that sprouts again after fire: some stand black at the foot */

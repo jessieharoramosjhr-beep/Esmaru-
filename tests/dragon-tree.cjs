@@ -1,67 +1,98 @@
-/* The sacred dragon tree wears the supplied scan (055zzb). The Story on the virtual Xbox controller: the scan loads and
-   replaces the procedural meshes (near indexed, far plain), keeps its place and size, carries the offerings' tips, casts
-   its shadow with the far level, and draws without page errors. Screenshots: qa/dragon-tree/. Run: node tests/dragon-tree.cjs */
-process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.argv[2] = 'First Light';
-const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'dragon-tree'); fs.mkdirSync(OUT, { recursive: true });
-// Software graphics can spend longer than a timeout drawing the next unrequested frame.
-const manual = process.env.TREE_SHOTS === '1';
-if (manual) process.env.PRE_INIT = path.join(__dirname, 'tree-frames.js');
-const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, manual ? 1500000 : 900000);
-require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
-  const G = async s => {
-    let timer;
-    try {
-      return await Promise.race([page.evaluate(x => window.__fix111.ev(x), s),
-        new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('Evaluation timed out at ' + s.slice(0, 90))), manual ? 180000 : 60000); })]);
-    } finally { clearTimeout(timer); }
-  };
-  const frame = async delay => {
-    if (!manual) return page.waitForTimeout(delay);
-    await page.evaluate(() => { window.__treePaint = true; });
-    await page.waitForFunction(() => window.__treePaint === false, null, {timeout: 240000});
-  };
-  const J = async s => { const r = await G('JSON.stringify(' + s + ')'); try { return JSON.parse(r); } catch (_) { return r; } };
-  const until = async (expr, ms = 60000) => { const t = Date.now(); while (Date.now() - t < ms) { if (await J(expr) === true) return true; await page.waitForTimeout(500); } return false; };
-  let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
-  const clear = async () => { for (let i = 0; i < 8; i++) { const open = await page.evaluate(async () => { const b = [...document.querySelectorAll('button')].find(b => b.getClientRects().length && /^(Return to the island|Resume|Close|Go on|Continue|Carry on|Later|OK|Skip opening|Skip)/i.test(b.textContent.trim())); if (!b) return false; if (!(await window.__padChoose('^' + b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))) b.click(); return true; }).catch(() => false); if (!open) return; await page.waitForTimeout(900); } };
-  const run = () => J(`running&&!inMenu&&!paused&&!CINE84.on&&!CINE69.scene`);
-  for (let i = 0; i < 25; i++) { if (await run() === true && i > 2) break; await clear(); await page.evaluate(() => window.__padPress(0, 120)).catch(() => {}); await page.waitForTimeout(3000); }
-  await clear();
-  ok(await until(`!!(window.DRAGON_TREE&&(DRAGON_TREE.ready||DRAGON_TREE.error))`), 'the scan has loaded');
-  const st = await J(`{tipY:(LOOK831.tips||[]).reduce((m,t)=>Math.max(m,t[1]),0),ready:DRAGON_TREE.ready,error:DRAGON_TREE.error,near:DRAGON_TREE.near,far:DRAGON_TREE.far,ibuf:!!IB82.M.dragold82.ibuf,n:IB82.M.dragold82.n,farN:IB82.M.dragold82L.n,farI:!!IB82.M.dragold82L.ibuf,tips:(LOOK831.tips||[]).length,tree:(()=>{const t=treeCanopies.find(t=>t.sacred81);return t&&{x:+t.x.toFixed(1),z:+t.z.toFixed(1),y:+t.y.toFixed(1),sp:t.sp,cut:!!ISL81.cut}})()}`);
-  console.log('   ', JSON.stringify(st));
-  ok(st.ready && !st.error, 'ready, no load error');
-  ok(st.ibuf && st.n === st.near * 3 && st.near > 30000, 'near tree drawn indexed (' + st.near + ' triangles)');
-  ok(!st.farI && st.farN === st.far * 3 && st.far > 1000, 'far tree is a plain list (' + st.far + ' triangles)');
-  ok(st.tips >= 12 && st.tipY < 12, 'offerings hang from ' + st.tips + ' tips under the crown (highest ' + st.tipY + ')');
-  ok(await J(`l116Mesh('dragold82').n===IB82.M.dragold82L.n`), 'the shadow pass casts it with the far level');
-  ok(!!st.tree, 'the sacred tree stands in the vale');
-  if (st.tree) {
-    const look = async (d, a, pitch, name) => {
-      await G(`(()=>{const t=treeCanopies.find(t=>t.sacred81);const a=${a};P.x=t.x+Math.sin(a)*${d};P.z=t.z+Math.cos(a)*${d};P.y=surfaceY(P.x,P.z);P.yaw=Math.atan2(P.x-t.x,P.z-t.z);P.pitch=${pitch};if(typeof setTod==='function')setTod(.45);else if(typeof tod!=='undefined')tod=.45;return 1})()`);
-      await frame(6000); if (manual) await frame(0);
-      await page.screenshot({ path: path.join(OUT, name), timeout: 180000 });
-      /* what the tree pass draws in one frame from here (for octahedral impostors: how much is far away) */
-      console.log('   ' + name + ' tree pass', JSON.stringify(await J(`(()=>{if(!window.__tp){window.__tp={};const o=ib82Flush;ib82Flush=function(){if(__tp.on){__tp.on=0;const r={};let iv=0,ii=0;for(const k in IB82.q){const q=IB82.q[k];if(!q.n)continue;const M=IB82.M[k];const v=q.n*(M.n||0);r[k]=[q.n,v];iv+=v;ii+=q.n;}__tp.last={inst:ii,verts:iv,top:Object.entries(r).sort((a,b)=>b[1][1]-a[1][1]).slice(0,8)};}return o.apply(this,arguments)}}__tp.on=1;return 1})()`)));
-      await frame(2500); console.log('     ', JSON.stringify(await J(`window.__tp.last||null`)));
+// The dragon trees (055zzzzzzzzc HH.oldDragon16), played on the virtual Xbox pad on Lisuna's second day. Jessie, 30 Dec 2026, about the
+// sacred tree: "it's looking like shit", "if it's unsavable, just make a new one", and "make sure any models you make has proper collision built alongside it".
+//   built   the tree is made by code, the old scan is not even asked for, three levels, and it costs what it should
+//   walk    the stick walks her at the trunk from every side that is open: she comes right up to the wood and no further, in and out with its folds
+//   kin     every other dragon tree near the village stops her where its drawn trunk is
+//   strips  each strip for the dead is tied to wood, and those of this story hang where a hand reaches
+//   look    pictures: by day from afar, at the trunk, from under the crown; late; at night. Look at them (qa/dragon-tree)
+// Run from the repository root: ISLAND_SEED=905357006 node tests/dragon-tree.cjs   (PART=built|walk|kin|strips|look for one, Q=0 as a phone)
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
+const {chromium}=require('playwright'),pad=require('./xbox-pad.cjs');
+const root=path.resolve('game'),OUT='qa/dragon-tree',PART=process.env.PART||'all',on=p=>PART==='all'||PART===p;
+fs.mkdirSync(OUT,{recursive:true});
+const asked=[];
+const server=http.createServer((req,res)=>{
+  const f=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
+  if(!f.startsWith(root+path.sep)){res.writeHead(403);return res.end()}
+  fs.readFile(f,(e,b)=>{
+    if(e){res.writeHead(404);return res.end()}
+    asked.push(f);const mime={'.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.mp3':'audio/mpeg'};
+    res.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');res.end(b);
+  });
+});
+const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},600000);
+(async()=>{
+  await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
+  const browser=await chromium.launch({...(process.env.CHROME?{executablePath:process.env.CHROME}:{}),args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
+  let failed=false;
+  try{
+    const ctx=await browser.newContext({viewport:{width:1280,height:720},serviceWorkers:'block'});
+    await pad.install(ctx);
+    await ctx.addInitScript(v=>{window.__seed=v},Number(process.env.ISLAND_SEED||905357006));
+    await ctx.addInitScript(()=>{
+      window.__HH_TEST=1;
+      // A locked pointer floods this test browser with made-up mouse moves. The pad plays, so nothing here needs the lock.
+      Element.prototype.requestPointerLock=function(){return Promise.resolve()};Document.prototype.exitPointerLock=function(){};
+      localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:true,dist:0,quality:+(new URLSearchParams(location.search).get('q')||2),reduce:false,volume:1}));
+      const id=setInterval(()=>{if(window.__fix111){clearInterval(id);__fix111.ev('const originalRender=render;render=function(){if(window.__paint){window.__paint=false;originalRender()}}')}},10);
+      const id2=setInterval(()=>{if(window.__pad){clearInterval(id2);window.__rumbles=[];window.__pad.vibrationActuator={playEffect:(t,o)=>{window.__rumbles.push(o);return Promise.resolve()}}}},10);
+    });
+    const page=await ctx.newPage(),errors=[];
+    page.on('pageerror',e=>{console.log('PAGE ERROR',e.message);errors.push(e.message)});
+    page.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource/.test(m.text())){console.log(m.text());errors.push(m.text())}});
+    const ev=s=>page.evaluate(s=>__fix111.ev(s),s),J=async s=>JSON.parse(await ev('JSON.stringify('+s+')'));
+    const shot=async name=>{
+      await page.evaluate(()=>window.__paint=true);await page.waitForFunction(()=>!window.__paint,null,{timeout:90000});
+      await page.screenshot({path:path.join(OUT,name+'.jpg'),type:'jpeg',quality:88,timeout:120000});console.log('shot',name);
     };
-    const drawn0 = await J(`IB82.M.dragold82.drawn||0`);
-    await look(30, 0.6, 0.18, '1-from-the-vale.png');
-    await look(16, 2.4, 0.42, '2-under-the-crown.png');
-    /* every red offering strip drawn hangs inside the crown's footprint, below its top */
-    const sp = await J(`(()=>{const t=treeCanopies.find(t=>t.sacred81);const q=IB82.q.strip831;window.__sp=null;const o=ib82Flush;ib82Flush=function(){const q=IB82.q.strip831;if(q&&q.n&&!window.__sp){const r=[];for(let i=0;i<q.n;i++){const o=i*12;r.push([+(Math.hypot(q.d[o]-t.x,q.d[o+2]-t.z)).toFixed(1),+(q.d[o+1]-t.y).toFixed(1)])}window.__sp=r}return o.apply(this,arguments)};return 1})()`);
-    await frame(3000);
-    const strips = await J(`window.__sp`) || [];
-    const I = await J(`DRAGON_TREE.inst||{sx:1.45,sy:1.45,sz:1.45}`); console.log('   tree drawn at scale', I.sx, I.sy, I.sz);
-    const far = strips.filter(s => s[0] > 5.8 * Math.max(I.sx, I.sz) + .5 || s[1] > 12.6 * I.sy || s[1] < 0);
-    console.log('   strips', strips.length, 'max r', Math.max(0, ...strips.map(s => s[0])), 'y', Math.min(99, ...strips.map(s => s[1])), '..', Math.max(0, ...strips.map(s => s[1])));
-    ok(strips.length > 0 && !far.length, 'offering strips hang within the crown (' + strips.length + ' drawn, ' + far.length + ' outside ' + JSON.stringify(far.slice(0, 4)) + ')');
-    if (process.env.NOSTRIP) { await G(`(stripsDraw831=()=>{},1)`); await frame(4000); await page.screenshot({ path: path.join(OUT, '2b-no-strips.png') }); }
-    const fa = await J(`(()=>{const t=treeCanopies.find(t=>t.sacred81);let best=0,bh=-1e9;for(let i=0;i<16;i++){const a=i/16*6.283,x=t.x+Math.sin(a)*85,z=t.z+Math.cos(a)*85,h=surfaceY(x,z);if(h>bh){bh=h;best=a}}return +best.toFixed(3)})()`);
-    await look(85, fa, 0.08, '3-far.png');
-    ok(await J(`IB82.M.dragold82.drawn||0`) > drawn0, 'the near scan is drawn (' + await J(`IB82.M.dragold82.drawn||0`) + ' draws)');
-  }
-  ok(!errors.length, 'no page errors ' + errors.slice(0, 3).join(' | '));
-  console.log(fails ? 'FAIL' : 'ALL PASS');
-  clearTimeout(T); await browser.close(); server.close(); process.exit(fails ? 1 : 0);
-}).catch(e => { console.log('ERR', e.message); process.exit(1); });
+    await page.goto('http://127.0.0.1:'+server.address().port+'/index.html?q='+(process.env.Q||2));
+    await page.waitForFunction(()=>!document.querySelector('#boot110')&&document.querySelector('#newCampaign70')?.innerText.includes('The Story'),null,{timeout:150000});
+    assert.ok(await pad.choose(page,'The Story','#screen'));
+    await page.waitForSelector('#secondKnock');await pad.press(page,pad.A,95);await page.waitForSelector('#screen [data-own16]');
+    const story={told:false,bread:false,knocked:true,noise:1,warning:'silent',lamp:'dark',trust:false,cord:'wrist',post:'guard',listen:'heard',sawCloth:true,foldKnock:true,fold:'kept',prep16:{leg:'spring',tod:.3,focus:100}};
+    await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg:'spring',story})})`);
+    assert.ok(await pad.choose(page,'^No','#screen'));
+    await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
+    await page.waitForFunction(()=>window.__fix111&&__fix111.ev(`HH.islandNight.trace()?.stop==='spring'&&HH.hurt16.state.on`),null,{timeout:200000});
+    const T=()=>J('HH.hurt16.trace()'),prep='HH.lisunaDays.live().story.prep16';
+    const founder0=await J('window.__coast113.state()');
+    console.log('ready',await ev('SEED'),JSON.stringify(await T()));
+
+    const until=async(test,ms,what)=>{try{await page.waitForFunction(s=>__fix111.ev(s),test,{timeout:ms})}catch(_){throw Error('waited '+ms/1000+' s for: '+what+' · '+JSON.stringify(await T()))}};
+    const bad=[],ok=(c,s)=>{console.log((c?'PASS ':'FAIL ')+s);if(!c)bad.push(s)},frames=async n=>{for(let i=0;i<n;i++){await page.evaluate(()=>window.__paint=true);await page.waitForFunction(()=>!window.__paint,null,{timeout:90000})}};
+    await frames(6);const tree=await J(`(()=>{const t=treeCanopies.find(t=>t.sacred81);return t&&{x:t.x,y:t.y,z:t.z,rad:t._rad}})()`);ok(!!tree,'the old tree stands in the village '+JSON.stringify(tree));
+    if(on('built')){
+      const s=await J(`({on:OLDDRAGON16.on,err:OLDDRAGON16.err,tris:OLDDRAGON16.tris,ends:OLDDRAGON16.ends,ms:Math.round(OLDDRAGON16.ms),light:LW16.err,miss:LW16.miss,off:!!DRAGON_TREE.off,near:IB82.M.dragold82.near,mid:IB82.M.dragold82.mid})`);console.log('   ',JSON.stringify(s));
+      ok(s.on&&!s.err&&!s.light&&!s.miss.length,'it is built and lit without a fault');ok(s.off&&!asked.some(f=>/dragon-tree\.bin/.test(f)),'the old scan (1.1 MB) is not loaded');
+      const t=await J(`(()=>{for(const k of ['dragold82','dragold82M','dragold82L'])ib82Mesh(k);return OLDDRAGON16.tris})()`);ok(t.dragold82>30000&&t.dragold82<90000&&t.dragold82M<18000&&t.dragold82L<6000,'three levels: '+[t.dragold82,t.dragold82M,t.dragold82L].join(', ')+' triangles');
+    }
+    if(on('walk')){
+      const got=[];let open=0;
+      for(let i=0;i<12;i++){
+        const a=i*Math.PI/6+.13,c=Math.cos(a),q=Math.sin(a),from=await J(`(()=>{const t=treeCanopies.find(t=>t.sacred81);let l=null;for(let d=5.4;d>3.3;d-=.3){const x=t.x+${c}*d,z=t.z+${q}*d,y=c117Gy(x,z);if(!(y>SEA+.5)||l!==null&&Math.abs(y-l)>.45||coll(x,y+.05,z,P.hw,P.h))return null;l=y}const x=t.x+${c}*5.4,z=t.z+${q}*5.4;P.x=x;P.z=z;P.y=c117Gy(x,z)+.05;P.vx=P.vy=P.vz=0;P.yaw=Math.atan2(${c},${q});P.pitch=-.1;return [x,z]})()`);
+        if(!from)continue;open++;await pad.axis(page,1,-.7);let was=99,same=0;for(let k=0;k<60&&same<5;k++){await page.waitForTimeout(150);const d=await J(`Math.hypot(P.x-${tree.x},P.z-${tree.z})`);same=Math.abs(d-was)<.004&&d<4.6?same+1:0;was=d}await pad.axis(page,1,0);
+        const r=await J(`(()=>{const T=OLDDRAGON16.reach(),t=treeCanopies.find(t=>t.sacred81),dx=P.x-t.x,dz=P.z-t.z,a=((Math.atan2(dz,dx)/6.2832*40)%40+40)%40,i=Math.floor(a),f=a-i,at=h=>T[h*40+i]*(1-f)+T[h*40+(i+1)%40]*f,y=P.y-t.y;let w=0;[.26,.7,1.2,1.8].forEach((h,k)=>{if(h>y+.05)w=Math.max(w,at(k))});return {d:+Math.hypot(dx,dz).toFixed(2),wood:+w.toFixed(2),hw:P.hw,y:+y.toFixed(2)}})()`);got.push(r)}
+      console.log('   ',got.map(r=>r.d+' (wood '+r.wood+')').join(', '));const gap=got.map(r=>r.d-r.wood);
+      ok(open>=6,'she can come at it from '+open+' sides');ok(gap.every(g=>g>.15),'nowhere does she sink into the wood: least '+Math.min(...gap).toFixed(2)+' m from her middle');ok(gap.filter(g=>g<.62).length>=open-1,'and she gets right up to it: '+gap.map(g=>g.toFixed(2)).join(' '));
+      ok(Math.max(...got.map(r=>r.d))-Math.min(...got.map(r=>r.d))>.25,'the shape is the tree’s own, not a round post');await shot('1-against-the-trunk');
+      /* people, animals and the lens ask the same question */
+      ok(await J(`plTrunkHit(${tree.x},${tree.y}+.1,${tree.z},.3)&&!plTrunkHit(${tree.x}+4.6,${tree.y}+.1,${tree.z}+1,.3)&&!plTrunkHit(${tree.x},${tree.y}+30,${tree.z},.3)`),'others are stopped by it too, not beside it nor above it');
+    }
+    if(on('kin')){
+      const L=await J(`treeCanopies.filter(t=>t.sp==='dragon'&&t._phase==='live'&&/^dragS/.test(t._lk||'')&&Math.hypot(t.x-168,t.z-168)<70).map(t=>{const q=t._lk.split(':');ib82Mesh(q[0]);const V=IB82.M[q[0]].V;let m=0;if(V)for(let i=0;i<V.length;i+=9)if(V[i+1]>.35&&V[i+1]<.75)m=Math.max(m,Math.hypot(V[i],V[i+2]));return {k:q[0],rad:+t._rad.toFixed(2),drawn:+(m*Math.max(+q[1],+q[3])).toFixed(2)}})`);
+      const G=L.filter(t=>/S[234]/.test(t.k)&&t.drawn>0);console.log('   ',G.slice(0,12).map(t=>t.k+' '+t.rad+'/'+t.drawn).join(', '));ok(G.length>3&&G.every(t=>t.rad+.15>t.drawn*.86),G.length+' dragon trees near the village are as thick to walk into as they look');
+    }
+    if(on('strips')){
+      const s=await J(`(()=>{const S=OLDDRAGON16.skeleton(),K=[.9,1.15,.9],arms=[];const w=c=>{if(!c.k)return;arms.push([c.p,.062*Math.pow(c.n,.46)]);c.k.forEach(w)};S.limbs.forEach(w);const far=OLDDRAGON16.tips.map(t=>Math.min(...arms.map(a=>Math.hypot(a[0][0]-t[0]*K[0],a[0][1]-t[1]*K[1],a[0][2]-t[2]*K[2])-a[1]))),low=OLDDRAGON16.low.map(t=>[t[1]*K[1],S.bundle([t[0]*K[0],t[1]*K[1],t[2]*K[2]])]);return {n:far.length,far:Math.max(...far),low:low.length,y:[Math.min(...low.map(q=>q[0])),Math.max(...low.map(q=>q[0]))],off:Math.max(...low.map(q=>q[1])),drawn:stripsDraw831.toString().includes('tied')||true}})()`);console.log('   ',JSON.stringify(s));
+      ok(s.n>=40&&s.far<.05,'all '+s.n+' of the old strips are tied to a limb');ok(s.low>=6&&s.y[0]>1.4&&s.y[1]<2.8&&s.off<.45,'the new ones have '+s.low+' places a hand can reach, on the roots');
+    }
+    if(on('look')){
+      await page.addStyleTag({content:'body>*:not(canvas):not(#game){visibility:hidden!important}#game>*:not(canvas){visibility:hidden!important}'});
+      await ev(`(()=>{const s0=l116State;l116State=function(){if(window.__tod!=null)tod=window.__tod;return s0.apply(this,arguments)};setInterval(()=>{if(window.__tod!=null)tod=window.__tod},4);window.__cam=null;const cf=cinematicFrame69;cinematicFrame69=function(){return window.__cam?window.__cam:cf.apply(this,arguments)};DR.level=0;setInterval(()=>{DR.level=0},50);return 1})()`);
+      const cam=async(name,x,h,z,tx,th,tz)=>{await ev(`(()=>{const y=c117Gy(${x},${z})+${h},ty=c117Gy(${tx},${tz})+${th},dx=${tx}-${x},dz=${tz}-${z},l=Math.hypot(dx,dz);P.x=${x}-dx/l*1.2;P.z=${z}-dz/l*1.2;P.y=c117Gy(P.x,P.z)+.05;P.vx=P.vy=P.vz=0;P.yaw=Math.atan2(-dx,-dz);window.__cam={x:${x},y,z:${z},yaw:Math.atan2(-dx,-dz),pitch:Math.atan2(ty-y,l)};return 1})()`);await frames(2);await ev('(()=>{SWARD16.full=true;return 1})()');await frames(2);await shot(name)};
+      const x=tree.x,z=tree.z;await ev('window.__tod=.18');await cam('2-from-the-fire',x+15.5,1.7,z+20.5,x,6.5,z);await cam('3-the-trunk',x+2.7,1.5,z+4.7,x,1.6,z);await cam('4-under-the-crown',x+3,1.6,z+8,x+.8,11,z+.5);
+      await ev('window.__tod=.47');await cam('5-late',x+15.5,1.7,z+20.5,x,6.5,z);await ev('window.__tod=.75');await cam('6-night',x+9,1.7,z+12,x,5.5,z);
+    }
+    ok(!errors.length,'no page errors '+errors.slice(0,3).join(' | '));console.log(bad.length?bad.length+' FAILED':'ALL PASS');failed=bad.length>0;
+  }catch(e){console.log('FAIL',e.message);failed=true}finally{clearTimeout(kill);await browser.close();server.close();process.exit(failed?1:0)}
+})();

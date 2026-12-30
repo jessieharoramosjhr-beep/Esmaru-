@@ -147,7 +147,7 @@ function treeHaunt831(name) {
    why each person died; that is told by people, not cloth. */
 function stripLook831(i) {
   const P = LOOK831.PAST_DEAD, r = hash81(i * 17 + 3, 11, 831), r2 = hash81(i * 29 + 5, 13, 831);
-  if (i >= P) return { r, r2, low: true, L: .85 + r2 * .3, w: .09 + r * .03, c: [.68, .045, .04] };
+  if (i >= P) return { r, r2, low: true, L: .85 + r2 * .3, w: .09 + r * .03, c: [.50, .036, .03] };
   const age = 1 - i / P; /* 1 = oldest */
   if (age > .66) return { r, r2, L: .22 + r2 * .3, w: .045 + r * .03, c: [.6 - r * .06, .44 - r * .04, .42 - r * .04] };
   if (age > .33) return { r, r2, L: .4 + r2 * .4, w: .06 + r * .03, c: [.47, .14 + r * .04, .1] };
@@ -164,11 +164,13 @@ function stripsDraw831() {
   for (let i = 0; i < N; i++) {
     const S = stripLook831(i), pool = S.low ? low : i < LOOK831.PAST_DEAD * .34 ? high : T, tip = pool[Math.floor(S.r * 997) % pool.length];
     /* hang a little inward and below the leaf rosette, along the branch */
-    const fx = tip[0] * (.82 + S.r2 * .1), fy = tip[1] - .25 - S.r * .35, fz = tip[2] * (.82 + S.r * .1);
+    let fx = tip[0] * (.82 + S.r2 * .1), fy = tip[1] - .25 - S.r * .35, fz = tip[2] * (.82 + S.r * .1), yaw = S.r * 6.28, dp = .02;
+    /* 30 Dec 2026: the new old tree (055zzzzzzzzc) says exactly where on its wood each is tied, how it is turned and how long it can be there */
+    if (LOOK831.tied) { fx = tip[0]; fy = tip[1]; fz = tip[2]; yaw = tip[3] + (S.low ? (S.r - .5) * .5 : 0); S.L *= tip[4]; dp = S.low ? .30 * S.L : .16; if (S.low) S.w *= .8; }
     /* 15 Dec 2026: on the tree as drawn (DRAGON_TREE.inst: its scale per axis and turn), not an assumed 1.45 */
     if (I) { const qx = fx * I.sx, qz = fz * I.sz, c = Math.cos(I.yaw), s = Math.sin(I.yaw);
-      ib82Add('strip831', I.x + c * qx + s * qz, I.y + fy * I.sy - S.L, I.z - s * qx + c * qz, S.r * 6.28, S.w, S.L, .02, S.c[0], S.c[1], S.c[2], 1, 0); continue; }
-    ib82Add('strip831', t.x + fx * sc, t.y + fy * sc - S.L, t.z + fz * sc, S.r * 6.28, S.w, S.L, .02, S.c[0], S.c[1], S.c[2], 1, 0);
+      ib82Add('strip831', I.x + c * qx + s * qz, I.y + fy * I.sy - S.L, I.z - s * qx + c * qz, yaw, S.w, S.L, dp, S.c[0], S.c[1], S.c[2], 1, 0); continue; }
+    ib82Add('strip831', t.x + fx * sc, t.y + fy * sc - S.L, t.z + fz * sc, yaw, S.w, S.L, dp, S.c[0], S.c[1], S.c[2], 1, 0);
   }
 }
 /* A cloth strip, tied at the top (y = 1) and ragged at the bottom (y = 0). Two sided; the pass disables culling. */
