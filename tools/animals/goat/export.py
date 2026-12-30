@@ -155,3 +155,4 @@ open(os.path.join(OUT,NAME+'.bin'),'wb').write(b''.join(blob))
 rz=lambda r: np.round(z(r),4).tolist();v_=int(os.path.getmtime(os.path.join(OUT,NAME+'.bin')))%1000000
 json.dump({'v':v_,'n':o,'scale':1/SC,'bones':BONES,'parent':PARENT,'rest':dict(zip(KIND,(rz(REST),rz(SR),rz(KR)))),'off':off,'short':dict(zip(KIND,SHORT)),'withers':dict(zip(KIND,(*WITHERS,round(float(KR[N['scapulaR'],1]+.03),3))))},open(os.path.join(OUT,NAME+'.json'),'w'),separators=(',',':'))
 say('written',os.path.getsize(os.path.join(OUT,NAME+'.bin')),os.path.getsize(os.path.join(OUT,NAME+'-coat.jpg')))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'));import coarser;coarser.one(os.path.join(OUT,NAME))      # the lighter bodies again, so that no triangle leaves its piece of the picture (see there)
