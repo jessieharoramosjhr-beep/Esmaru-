@@ -233,15 +233,17 @@ void main(){vec3 v=normalize(uCam-vP.xyz),n=normalize(vN.xyz);if(dot(n,v)<0.&&!g
       const q = L[k], home = r.L[k].home, hx = home[0] * sc * nar, hz = (home[2] + (k < 2 && gr > .4 ? (k === lead ? -.27 : .13) : 0)) * sc, wx = h.x + hx * c + hz * s, wz = h.z - hx * s + hz * c; let p = G.ph - G.off[k]; p -= Math.floor(p); const er = Math.hypot(q.x - wx, q.z - wz);
       if (!q.up) {
         q.on = Math.min(1, q.on + dt * 6); let up = false; if (er > .75 * sc && !go) { q.x = wx; q.z = wz; q.y = gy(wx, wz, h.y); }
-        if (go) { if (p < duty) q.done = false; up = p >= duty && p < duty + (1 - duty) * .6 && !q.done || er > trav * .5 + .30 * sc; if (up) { q.T = cl((1 - duty) * per, .13, .75); q.hi = (g === 0 ? .055 : g === 1 ? .12 : g === 2 ? .15 : .19) * sc * (k > 1 ? .80 : 1); } }
+        if (go) { if (p < duty) q.done = false; up = p >= duty && p < duty + (1 - duty) * .6 && !q.done || er > trav * .5 + .30 * sc;
+          /* at a walk two hooves carry at least: whoever fell behind when it set off waits for a turn, and no hoof ever leaves the ground as the third while it can still reach */ if (up && g === 0 && (moving > 2 || moving > 1 && er < trav * .5 + .85 * sc)) up = false;
+          if (up) { moving++; q.T = cl((1 - duty) * per, .13, .75); q.hi = (g === 0 ? .055 : g === 1 ? .12 : g === 2 ? .15 : .19) * sc * (k > 1 ? .80 : 1); } }
         else if (er > (moving ? .30 : .075) * sc && moving < 2 && !fallen && rr < .1 && bk < .1) { up = true; q.T = .34 + .08 * hs(G.s, 40 + k); q.hi = .05 * sc; moving++; }
         if (up) { q.up = true; q.s = 0; q.sx = q.x; q.sy = q.y; q.sz = q.z; q.done = true; q.n = 0; }
         const late = go ? sm(.72, 1.02, p / duty) : 0, load = go ? Math.sin(Math.PI * cl(p / duty, 0, 1)) : .25; q.pr = ez(q.pr, load, 30, dt);   /* the fetlock sinks as the weight comes over it; the heel comes off before the hoof does */
         const tip = !go && k > 1 && G.rest === k - 1 ? G.restA : 0; q.a = ez(q.a, -late * (g ? .70 : .52) - tip * .62, 28, dt); q.lift = 0;
       }
       if (q.up) {
-        if (go) { const lp = p < duty ? (q.s > .55 ? .045 : Math.min(.45, (1 - p) * per)) : Math.max(.05, (1 - p) * per); q.T = Math.max(.05, lp / Math.max(.02, 1 - q.s)); }   /* it comes down on its own beat, however it came to leave the ground */
-        q.s += dt / q.T; const rest = Math.max(0, 1 - q.s) * q.T, ahead = go ? trav * .5 : 0; q.tx = wx + G.vx * rest + dirx * ahead; q.tz = wz + G.vz * rest + dirz * ahead; if (!(q.n++ & 3) || q.s >= 1) q.ty = gy(q.tx, q.tz, h.y); q.pr = ez(q.pr, 0, 20, dt);
+        if (go) { const lp = p < duty ? (q.s > .55 ? .045 : Math.min(g ? .45 : .30, (1 - p) * per)) : Math.max(.05, (1 - p) * per); q.T = Math.max(.05, lp / Math.max(.02, 1 - q.s)); }   /* it comes down on its own beat, however it came to leave the ground */
+        q.s += dt / q.T; const rest = Math.max(0, 1 - q.s) * q.T, ahead = !go ? 0 : g || p >= duty ? trav * .5 : trav * (.5 - Math.min(1, (p + rest / per) / duty));   /* a step to catch up lands where that hoof ought to be by then */ q.tx = wx + G.vx * rest + dirx * ahead; q.tz = wz + G.vz * rest + dirz * ahead; if (!(q.n++ & 3) || q.s >= 1) q.ty = gy(q.tx, q.tz, h.y); q.pr = ez(q.pr, 0, 20, dt);
         if (q.s >= 1) { q.up = false; q.on = 0; q.x = q.tx; q.y = q.ty; q.z = q.tz; q.a = go ? .10 : 0; q.lift = 0; moving--; }
         else { const u = q.s, w = u * u * (3 - 2 * u), l = Math.sin(Math.PI * Math.pow(u, .80)); q.x = q.sx + (q.tx - q.sx) * w; q.z = q.sz + (q.tz - q.sz) * w; q.lift = l; q.y = Math.max(q.sy, q.sy + (q.ty - q.sy) * w) * .5 + (q.sy + (q.ty - q.sy) * w) * .5 + q.hi * l + Math.max(0, q.ty - q.sy) * l * .35; const back = Math.sin(Math.PI * cl(u * 1.12, 0, 1)); q.a = ez(q.a, -back * (go ? (g ? 1.25 : .90) : .5) * (k > 1 ? .8 : 1) + .12 * sm(.75, 1, u), 26, dt); }
       }
