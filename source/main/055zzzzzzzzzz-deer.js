@@ -1,4 +1,4 @@
-/* ===================== [THE RED DEER v1.14.73] BEGIN ===================== */
+/* ===================== [THE RED DEER v1.14.72] BEGIN ===================== */
 /* DEER16 (30 Dec 2026, work sheet 95). Jessie: "Make new models for the bunnies, for the deers, and what else do you see in the game? I think the wolves."
    What: a small red deer of the Barbary kind: stag 1.10 m at the shoulder, hind .95 m, calf. Dark brown with faint pale spots, a pale rump, antlers with a brow tine, a middle tine and a fork, no second tine [S: docs/animals/DEER.md 2].
    No wild deer ever lived on the Canaries [S: DEER.md 1]: it is Esmaru's own, after the nearest kind across the water.
@@ -38,7 +38,7 @@ float isHead(vec3 q){return 0.;}
     O: { len: .74, girth: .105, belly: .55, leg: .47, legR: .021, neck: .28, neckR: .055, head: .23, headR: .05, flap16: 1 }, real: { len: 1.10, girth: .16, belly: .84, leg: .72, legR: .033, neck: .43, neckR: .085, head: .35, headR: .075 }, flesh: 'goat', meat: ['vec3(.235,.050,.045)', 'vec3(.385,.120,.100)', 'vec3(.60,.46,.48)', 'vec3(.74,.67,.56)', '.80,1.10'],   // dark, and leaner than a goat [docs/animals/WILD-ARRIVALS-RESEARCH.md]
     prof: [[-.5, .43, .57, 1.02], [-.41, .62, 1.05, 1.0], [-.304, .84, 1.44, .984], [-.236, .905, 1.45, .982], [-.155, .95, 1.40, .98], [-.06, .99, 1.33, .985], [.047, .99, 1.27, .997], [.155, .95, 1.20, 1.018], [.277, .93, 1.12, 1.044], [.39, .86, 1.03, 1.058], [.5, .57, .67, 1.073]],
     live(api, all) {
-      MOBS.deer.flee = 18;   // it was nine metres: a deer that lets you walk up to it is none. Crouched and unseen you still come as near as before (011)
+      /* it runs from whoever runs at it within eighteen metres or walks within eleven (MOBS.deer.flee, 001; it was nine and five). Crouched and unseen you still come close (011) */
       const is = e => e.type === 'deer', free = o => is(o) && !o.dead && !o.carcass72 && !o.ko72 && !o.down72 && !o.hold72 && !o.drag72 && !o.onHorse72;
       const mind = e => e.deer16 || (e.deer16 = { fled: 0, t: 0, look: 0, seen: 0, chk: Math.random(), rest: 0, warn: 0, lead: null, roar: 20 + Math.random() * 40, ang: Math.random() * 6.28 });
       const stand = e => { e.dirx = e.dirz = e.wantSp = 0; e.graze72 = 0; };
@@ -73,4 +73,4 @@ float isHead(vec3 q){return 0.;}
     }
   });
 }
-/* ===================== [THE RED DEER v1.14.73] END ===================== */
+/* ===================== [THE RED DEER v1.14.72] END ===================== */
