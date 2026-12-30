@@ -2,6 +2,7 @@
 Half of it is described (its right side, x > 0); the other half is the mirror image. shape() -> points, triangles, and how near each point lies to each bone's own solids."""
 import numpy as np, numba as nb
 from skeleton import N,REST,HEAD_O,HEAD_A,HEAD_B,head
+import skeleton as SK
 
 ROWS=[]          # kind, bone, k, sign, 16 numbers
 def _n(b): return N[b] if b in N else N[b+'R']      # a limb's solids are its right side's
@@ -187,7 +188,7 @@ def cut(step,box=None,buck=False,smooth=10):
     n=np.empty_like(v);snap(*A,v,n,2);v[mid,0]=0.
     # the rings a bent tube leaves are ironed out, but not on the face and the feet, where every edge is meant
     E=np.r_[t[:,:2],t[:,1:],t[:,[2,0]]];E=np.r_[E,E[:,::-1]];W=sp.csr_matrix((np.ones(len(E)),(E[:,0],E[:,1])),(len(v),)*2);W.data[:]=1.;W=sp.diags(1/np.asarray(W.sum(1)).ravel())@W
-    s=(v-HEAD_O)@HEAD_A;k=np.clip((v[:,1]-.10)/.05,0,1)*np.where((s>.03)&(v[:,1]>.6),0.,1.);k=k[:,None]
+    s=(v-HEAD_O)@HEAD_A;k=np.clip((v[:,1]-.10)/.05,0,1)*np.where((s>.03)&(v[:,1]>.6),0.,1.);k=k if not hasattr(SK,'soft') else SK.soft(v);k=k[:,None]      # soft: another animal says itself where nothing may be ironed
     for i in range(smooth):
         for m in (.55,-.57): v=v+(W@v-v)*m*k;v[mid,0]=0.
     n=normals(v,t,mid);return v,t,n

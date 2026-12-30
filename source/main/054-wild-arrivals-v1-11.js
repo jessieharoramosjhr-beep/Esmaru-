@@ -513,93 +513,17 @@ function drawRat111(e, B, down, t) {
 }
 
 /* ===== the rabbit (Oryctolagus cuniculus): about 40 cm, high round rump, long hind feet, 8 to 9 cm ears with black rims ===== */
-const RABCOAT111 = { back: [.46, .38, .29], tick: [.2, .16, .12], tickL: [.66, .58, .45], belly: [.88, .84, .76], nape: [.66, .42, .22], ear: [.5, .42, .33], earIn: [.78, .62, .56], rim: [.06, .05, .045], scutTop: [.22, .18, .15], scutUnder: [.97, .96, .94] };
+const RABCOAT111 = { back: [.46, .38, .29] };   // the colour of the tufts that fly in a fight (054b). The animal itself: RABBIT16, 055zzzzzzzzz
 /* wild rabbits are agouti, but individuals run sandier or greyer; a few in a hundred are black (melanistic) */
 const RABVAR111 = [{ k: [1, 1, 1], w: 55 }, { k: [1.12, 1.05, .92], w: 20 }, { k: [.92, .95, 1.02], w: 20 }, { k: [.22, .21, .21], w: 5, black: 1 }];
-function rabCol111(part, v) {
-  const C = RABCOAT111, Vv = RABVAR111[v || 0];
-  return (p, n, u, a, al) => {
-    const nz = noise111(p[0] * 90, p[1] * 90, p[2] * 90), gr = hash111(p[0] * 1100 | 0, p[1] * 1100 | 0, p[2] * 1100 | 0);
-    let c = mix111(C.belly, C.back, sst111(-.5, .1, n[1])); c = mix111(c, gr > .6 ? C.tickL : C.tick, gr > .82 || gr < .2 ? .5 : 0); /* agouti ticking */
-    if (part === 'neck' && n[1] > -.2 && n[2] > -.3) c = mix111(c, C.nape, .7);
-    if (part === 'head') { const eyeRing = Math.hypot(Math.abs(p[0]) - .029, p[1] - .012, p[2] + .02) < .017 && Math.abs(p[0]) > .02; if (eyeRing) c = mix111(c, C.belly, .7); if (p[1] < -.02) c = mix111(c, C.belly, .6); }
-    if (part === 'foot') c = mix111(C.belly, C.back, .35);
-    if (Vv.black) c = mul111(mix111(c, [.2, .18, .17], .8), 1); else c = [c[0] * Vv.k[0], c[1] * Vv.k[1], c[2] * Vv.k[2]];
-    return mul111(c, .93 + .14 * nz);
-  };
-}
-function rabBuild111(v) {
-  v = v || 0; if (FUR111.M['rab' + v]) return FUR111.M['rab' + v]; const C = RABCOAT111, M = { _x: 'rabbit111' }, rabCol111v = part => rabCol111(part, v);
-  M.body = part111(V => loft111(V, [{ t: -.17, rx: .022, ry: .026, cy: .118 }, { t: -.15, rx: .052, ry: .06, cy: .118, bot: 1.1 }, { t: -.11, rx: .066, ry: .078, cy: .124, bot: 1.1 }, { t: -.05, rx: .074, ry: .088, cy: .135 }, { t: .02, rx: .082, ry: .096, cy: .146 }, { t: .08, rx: .088, ry: .098, cy: .15 }, { t: .13, rx: .082, ry: .088, cy: .146 }, { t: .165, rx: .062, ry: .066, cy: .14 }, { t: .186, rx: .034, ry: .036, cy: .135 }, { t: .196, rx: .008, ry: .01, cy: .135 }], 'z', 26, rabCol111v('body'), 0, 3));
-  M.haunch = part111(V => ell111(V, [0, 0, 0], [.03, .058, .072], 14, 8, rabCol111v('body'), 0));
-  M.neck = part111(V => loft111(V, [{ t: -.01, rx: .046, rz: .05 }, { t: .03, rx: .04, rz: .042 }, { t: .05, rx: .035, rz: .036 }], 'y', 16, rabCol111v('neck'), 0, 3));
-  M.head = part111(V => loft111(V, [{ t: .042, rx: .022, ry: .026, cy: .004 }, { t: .03, rx: .036, ry: .04, cy: .004 }, { t: .008, rx: .043, ry: .045, cy: 0, bot: 1.05 }, { t: -.018, rx: .04, ry: .039, cy: -.008, bot: 1.1 }, { t: -.045, rx: .031, ry: .029, cy: -.015 }, { t: -.064, rx: .022, ry: .021, cy: -.019 }, { t: -.075, rx: .013, ry: .013, cy: -.02 }, { t: -.08, rx: .003, ry: .003, cy: -.02 }], 'z', 22, rabCol111v('head'), 0, 3));
-  M.eye = part111(V => ell111(V, [0, 0, 0], [.0105, .012, .011], 14, 8, () => [.05, .03, .02, 3], 3));
-  M.nose = part111(V => ell111(V, [0, 0, 0], [.009, .006, .005], 10, 6, () => [.68, .52, .48, 3], 3));
-  M.lip = part111(V => ell111(V, [0, 0, 0], [.011, .009, .009], 10, 6, () => C.belly, 0));
-  M.ear = part111(V => loft111(V, [{ t: 0, rx: .011, rz: .008, cz: .002 }, { t: .015, rx: .017, rz: .005, cz: -.001 }, { t: .04, rx: .02, rz: .0042, cz: -.003 }, { t: .065, rx: .017, rz: .0035, cz: -.003 }, { t: .082, rx: .01, rz: .003, cz: -.002 }, { t: .09, rx: .003, rz: .002 }, { t: .092, rx: .0005, rz: .0005 }], 'y', 16,
-    (p, n) => { const top = sst111(.07, .08, p[1]), edge = sst111(.8, 1, Math.abs(p[0]) / Math.max(.004, .02 * (1 - Math.abs(p[1] - .042) / .06))) * sst111(.04, .075, p[1]); const inner = n[2] < -.3 && Math.abs(p[0]) < .014; let c = inner ? C.earIn : C.ear; c = mix111(c, C.rim, Math.max(top, edge)); return [...c, 2]; }, 2, 3));
-  M.whisk = part111(V => loft111(V, [{ t: 0, rx: .0006, rz: .0006 }, { t: .05, rx: .00015, rz: .00015 }], 'y', 4, () => [.86, .84, .8, 1], 1, 1));
-  M.scut = part111(V => ell111(V, [0, 0, 0], [.024, .028, .02], 12, 7, (p, n) => mix111(C.scutUnder, C.scutTop, sst111(-.2, .3, n[2] * -1 + n[1] * .3)), 0));
-  const lc = rabCol111v('leg'), fc = rabCol111v('foot');
-  M.thigh = part111(V => loft111(V, [{ t: .02, rx: .026, rz: .04 }, { t: -.03, rx: .022, rz: .032 }, { t: -.07, rx: .014, rz: .018 }], 'y', 14, lc, 0, 3));
-  M.shin = part111(V => loft111(V, [{ t: .006, rx: .013, rz: .016 }, { t: -.075, rx: .008, rz: .01 }], 'y', 10, lc, 0, 2));
-  M.hfoot = part111(V => loft111(V, [{ t: .01, rx: .01, ry: .009, cy: .008 }, { t: -.03, rx: .013, ry: .009, cy: .008 }, { t: -.07, rx: .012, ry: .007, cy: .007 }, { t: -.088, rx: .006, ry: .005, cy: .006 }, { t: -.092, rx: .001, ry: .001, cy: .006 }], 'z', 12, fc, 0, 3));
-  M.arm = part111(V => loft111(V, [{ t: .01, rx: .016, rz: .02 }, { t: -.05, rx: .009, rz: .011 }], 'y', 10, lc, 0, 2));
-  M.fore = part111(V => loft111(V, [{ t: .004, rx: .008, rz: .009 }, { t: -.045, rx: .0065, rz: .007 }], 'y', 10, fc, 0, 2));
-  M.paw = part111(V => ell111(V, [0, .004, -.008], [.008, .005, .013], 10, 6, fc, 0));
-  return FUR111.M['rab' + v] = M;
-}
-function drawRabbit111(e, B, down, t, step, walkIn) {
-  const M = rabBuild111(e.coat111 || 0), A = a111(e), TAU = 6.2832, sp = A.sp || Math.hypot(e.vx || 0, e.vz || 0), ph = A.ph || 0, d = dist111(e, P.x, P.z);
-  const act = e.act111 && !down ? A.mode : null, box = act === 'box', leap = act === 'leap', young = e.young111 ? 1 : 0;
-  const flee = e.state === 'flee' || act === 'rout', thump = (e.flag111 || 0) > 2.35, moving = sp > .25 && !box, run = flee || sp > 2.4, alert = !moving && !flee && !box && d < 11 && !down, graze = !moving && !alert && !down && !box;
-  const hopK = moving ? Math.sin(Math.min(1, (ph % 1) / .62) * Math.PI) * ((ph % 1) < .62 ? 1 : 0) : 0, hp = ph % 1;
-  let body = B;
-  if (down) body = B;
-  else if (box) body = mM(B, mT(0, 0, .12), mRx(.95 + Math.sin(t * 12) * .06), mT(0, .03, -.12)); /* standing up, cuffing each other */
-  else if (leap) body = mM(B, mT(0, Math.abs(Math.sin(t * 5)) * .32, 0), mRy(Math.sin(t * 5) * .9), mRz(Math.sin(t * 2.5) * .3)); /* the vertical leap and twist of a buck fight */
-  else if (alert) body = mM(B, mT(0, .0, .12), mRx(.55), mT(0, .015, -.12)); /* up on the haunches, watching */
-  else if (moving) body = mM(B, mT(0, hopK * (run ? .13 : .06), 0), mRx((hp < .3 ? .25 : hp < .62 ? -.2 : 0) * (run ? 1.2 : .7)));
-  if (thump) body = mM(body, mT(0, .012, .1), mRx(-.12), mT(0, 0, -.1));
-  fd111(body, M.body);
-  /* hind legs: folded under the haunch at rest with the long foot flat; driving back together on the push; tucked in the air */
-  for (const sd of [-1, 1]) {
-    let n0 = 1.25, n1 = -2.35, foot = 0;
-    if (moving) { if (hp < .3) { const k = hp / .3; n0 = 1.1 - k * 1.8; n1 = -2.2 + k * 1.5; foot = -k * .9; } else if (hp < .62) { n0 = .9; n1 = -2.0; foot = .2; } else { n0 = 1.25; n1 = -2.3; } }
-    if (alert || box) { n0 = .85; n1 = -2.0; } if (leap) { n0 = .2 + Math.sin(t * 10) * .4; n1 = -.9; foot = -.4; } if (thump) { n0 = .4; n1 = -1.2; foot = -.4; } if (down) { n0 = -.5; n1 = -.4; }
-    fd111(mM(body, mT(sd * .056, .118, .1), mRx(-.25)), M.haunch);
-    const end = limb111(body, [sd * .055, .105, .12], [M.thigh, M.shin], [.07, .075], [n0, n1]); fd111(mM(end, mRx(foot), mT(0, -.006, .062)), M.hfoot);
-  }
-  /* forelegs: under the chest at rest; reaching forward to land in a hop, one a little ahead of the other */
-  for (const sd of [-1, 1]) {
-    let n0 = .05, n1 = -.05; if (moving) { if (hp > .4) { const k = Math.min(1, (hp - .4) / .3) + (sd > 0 ? .1 : 0); n0 = .9 - k * .9; n1 = .2; } else { n0 = -.6; n1 = .9; } }
-    if (alert) { n0 = .6; n1 = .9; } if (box) { n0 = 1.45 + Math.sin(t * 14 + sd * 2.2) * .6; n1 = .25; } if (leap) { n0 = .9; n1 = .6; } if (graze) { n0 = .25; n1 = -.1; } if (down) { n0 = .9; n1 = .2; }
-    const end = limb111(body, [sd * .03, .105, -.12], [M.arm, M.fore], [.05, .045], [n0, n1]); fd111(end, M.paw);
-  }
-  /* the tail: a dark tuft held down at rest; flipped up to show the white underside as it runs */
-  fd111(mM(body, mT(0, .16, .19), mRx((e.flag111 || 0) > 0 ? -1.2 : .25)), M.scut);
-  /* neck, head and ears */
-  const na = graze ? .7 + Math.sin(t * 1.3) * .08 : alert || box ? -.55 : -.2, hk = young ? 1.25 : 1;
-  const N = mM(body, mT(0, .16, -.125), mRx(na)); fd111(N, M.neck);
-  const Hd = mM(N, mT(0, .05, -.01), mRy(alert ? Math.sin(t * .8) * .4 : 0), mRx(-na + (graze ? .5 : 0)), mT(0, .02, 0), mS(hk, hk, hk)); fd111(Hd, M.head);
-  const tw = 1 + Math.sin(t * (graze ? 14 : alert ? 22 : 8)) * .18;
-  fd111(mM(Hd, mT(0, -.012, -.077), mS(tw, tw, 1)), M.nose); fd111(mM(Hd, mT(0, -.026, -.066)), M.lip);
-  for (const sd of [-1, 1]) {
-    fd111(mM(Hd, mT(sd * .031, .012, -.02), mRy(-sd * .2)), M.eye);
-    const back = run || box || leap ? 1.25 : alert ? -.1 : moving ? .5 : .3, swiv = alert ? Math.sin(t * 1.1 + sd * 1.7) * .4 : 0;
-    fd111(mM(Hd, mT(sd * .013, .036, .022), mRy(swiv), mRz(-sd * (alert ? .08 : .16)), mRx(back), mS(1, young ? .72 : 1, 1)), M.ear);
-    for (let w = 0; w < 4; w++) fd111(mM(Hd, mT(sd * .012, -.016, -.07), mRz(-sd * (1.3 + w * .1)), mRx(-.25 + w * .12)), M.whisk);
-  }
-}
 { const old = buildFauna72; buildFauna72 = function (type) {
   if (FMESH[type]) return FMESH[type];
-  if (type === 'cat111' || type === 'shiprat111' || type === 'rat72' || type === 'rabbit') return FMESH[type] = { parts: { _x: type === 'cat111' ? 'cat' : type === 'rabbit' ? 'rabbit111' : 'rat', _o: { len: .4, girth: .1, belly: .2, leg: .2, neck: .1, head: .1, headR: .05 } }, shape: 'quad' };
+  if (type === 'cat111' || type === 'shiprat111' || type === 'rat72') return FMESH[type] = { parts: { _x: type === 'cat111' ? 'cat' : 'rat', _o: { len: .4, girth: .1, belly: .2, leg: .2, neck: .1, head: .1, headR: .05 } }, shape: 'quad' };
   return old.apply(this, arguments); }; }
 { const old = drawQuad72; drawQuad72 = function (B, M, coat, dk, e, step, walk, down, t) {
-  const x = M && M._x; if (x !== 'cat' && x !== 'rat' && x !== 'rabbit111') return old.apply(this, arguments);
+  const x = M && M._x; if (x !== 'cat' && x !== 'rat') return old.apply(this, arguments);
   if (!furBegin111(e)) return; try { const sz = size111(e); if (sz !== 1) B = mM(B, mS(sz, sz, sz)); try { softShadow?.(e.x, e.y, e.z, (x === 'rat' ? .12 : .22) * sz, (x === 'rat' ? .25 : .45) * sz); } catch (_) { }
-    if (x === 'cat') drawCat111(e, B, down, t); else if (x === 'rat') drawRat111(e, B, down, t); else drawRabbit111(e, B, down, t, step, walk);
+    if (x === 'cat') drawCat111(e, B, down, t); else drawRat111(e, B, down, t);
   } catch (err) { ARR111.err = 'draw ' + e.type + ': ' + (err && err.message); } finally { hmBegin(e.x, e.y, e.z); } }; }
 /* ---------- 5. what the player can know: the study card and the animals' page ---------- */
 { const old = study72; study72 = function (e) { const r = old.apply(this, arguments); try { const f = fauna72(e); if (f && f.arrival) toast('study111', f.label + ' · ' + f.es + ' · ' + f.kei + ' (a Castilian word). It came on the ships. ' + (e.type === 'cat111' ? 'It hunts the lizards, doves and rats, which never learned to run from it.' : 'It eats seeds, bread and the eggs of birds that nest on the ground.'), 6500); else if (e?.type === 'rabbit') toast('study111', 'Rabbit · conejo · koneho (a Castilian word). The settlers let them go for the hunting. They eat the island\'s own plants to the root.', 6500); } catch (_) { } return r; }; }

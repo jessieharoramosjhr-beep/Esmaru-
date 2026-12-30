@@ -108,7 +108,7 @@ function petStep111(e, dt) {
   if (e && !e.pet111 && e.type === 'rabbit' && calmFor111(e) && dist111(e, P.x, P.z) < 6) { e.state = 'idle'; e.vx = e.vz = 0; }
   return old.apply(this, arguments); }; }
 /* goats (and any older-drawn animal) at their own size: kids are small */
-{ const old = drawQuad72; drawQuad72 = function (B, M, coat, dk, e) { const x = M && M._x; if (e && e.sz111 && e.sz111 !== 1 && x !== 'cat' && x !== 'rat' && x !== 'rabbit111') { const s = size111(e); arguments[0] = mM(B, mS(s, s, s)); } return old.apply(this, arguments); }; }
+{ const old = drawQuad72; drawQuad72 = function (B, M, coat, dk, e) { const x = M && M._x; if (e && e.sz111 && e.sz111 !== 1 && x !== 'cat' && x !== 'rat') { const s = size111(e); arguments[0] = mM(B, mS(s, s, s)); } return old.apply(this, arguments); }; }
 /* hitting a pet, or a trusting animal, breaks its trust */
 { const old = makeCarcass72; makeCarcass72 = function (e, H) { try { if (e && e.pet111 && H) { const R = petsRec111(); R.list.splice(R.list.indexOf(e.pet111), 1); petSay111(e.pet111.name + ' is dead by your hand.'); e.pet111 = null; } } catch (_) { } return old.apply(this, arguments); }; }
 /* ---------- the strays: befriend and adopt ---------- */

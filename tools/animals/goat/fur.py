@@ -106,6 +106,8 @@ def hornpaint(u,v,w,h):
     q=np.stack([u.ravel()*.5,v.ravel()*.09,np.zeros(w*h)],1);n1=fbm(q*np.array([.25,1,1]),160,51).reshape(h,w);n2=fbm(q,60,52).reshape(h,w);g=u*.5+.006*n2;ri=np.sin((g+.016*n2)*2*np.pi/.0125)*S(1.,.55,u)*(.55+.7*n2);fine=np.sin(g*2*np.pi/.0031+n2*14)*S(1,.3,u)*(n2-.2);ck=S(.70,.76,noise(q*np.array([.12,1,1]),420,53).reshape(h,w))
     i=np.stack([np.clip(.24+.22*(.5-ri*.5)*S(.02,.10,u)-.24*S(.45,1.,u)+.45*(n2-.5)+ck*.35,0,1),np.clip(.25*S(.35,.95,u)+.35*(n2-.45)*S(.1,.4,u)+.18*ri,0,1),np.clip(.56+.75*(n1-.5)+.45*(n2-.5)+.07*fine,0,1),np.clip(.4+n2*.3,0,1)],2);return i,.45+.22*ri+.10*fine-.25*ck+.25*(n1-.5)
 HOOFD,HOOFK=.50,0.;SKIN=((.265,.190,.170),(.50,.37,.32))      # how far the dark takes horn and hoof down, how much darker the hooves are than that; dark and light skin
+EARP=None          # another animal's own ears: f(how far from root to tip, how near the rim, the hollow?, noise) -> dark, pale, bare
+EARK=9            # one hair to so many dots in the hollow of the ear
 EARS=(.80,0.)      # how much pale hair stands in the hollow of the ear, how dark its back is besides
 def paint(V,Nn,F,uv,fl,A,horn,boxes,n,out,quick=False,seed=5):
     """V, Nn, F, uv: the right half and its plan; fl: how the hair lies; A: head, neck, foreleg, hind leg, tail, udder at each point; horn: hooves; boxes: where ears and horn stand on the plan"""
@@ -138,8 +140,9 @@ def paint(V,Nn,F,uv,fl,A,horn,boxes,n,out,quick=False,seed=5):
         if nm=='horn':
             i,hh=hornpaint(u,v,w,h);I[y0:y0+h,x0:x0+w]=i;H[y0:y0+h,x0:x0+w]=hh;continue
         inn=nm=='hollow';ed=np.abs(v*2-1);d_=S(.80,.97,ed+.4*(noise(p,300,54).reshape(h,w)-.5))*.85+S(.86,1.,u)*.6;d_=np.maximum(d_,(0 if inn else .22+.35*S(.4,.0,u)));d_=np.maximum(d_,EARS[1]);l_=(EARS[0]*S(.62,.30,ed)*S(.95,.5,u)+.15*EARS[0]/.8) if inn else .15*S(.5,.9,ed);k_=(.55*S(.75,.25,ed)*S(.75,.15,u)) if inn else np.zeros_like(u)
+        if EARP: d_,l_,k_=EARP(u,ed,inn,noise(p,300,54).reshape(h,w)-.5)
         m=np.zeros((h,w),np.int32);dU=np.zeros((h,w,2));dU[...,0]=w/.12*1.;dU[...,1]=(v-.5)*(1.4 if inn else .5)*h/.05;i=np.stack([d_,l_,.42+.5*(noise(p,800,55).reshape(h,w)-.5),np.full((h,w),.55)],2).astype(np.float32);hh=np.full((h,w),.2,np.float32)
-        kk=int(w*h/(9 if inn else 3.2));rx,ry=r.random(kk),r.random(kk);ix,iy=(rx*w).astype(int),(ry*h).astype(int);dkh=(r.random(kk)<d_[iy,ix])*r.uniform(.7,1,kk);plh=(r.random(kk)<l_[iy,ix])*r.uniform(.7,1,kk)*(dkh==0);o=np.argsort(-rx+r.normal(0,.01,kk))
+        kk=int(w*h/(EARK if inn else 3.2));rx,ry=r.random(kk),r.random(kk);ix,iy=(rx*w).astype(int),(ry*h).astype(int);dkh=(r.random(kk)<d_[iy,ix])*r.uniform(.7,1,kk);plh=(r.random(kk)<l_[iy,ix])*r.uniform(.7,1,kk)*(dkh==0);o=np.argsort(-rx+r.normal(0,.01,kk))
         _hairs(m,dU,np.stack([rx*w,ry*h],1)[o],np.stack([dkh,plh,np.clip(r.normal(.5,.2,kk),0,1),np.clip(r.normal(.55,.15,kk),0,1),(r.random(kk)<.2)*.6],1)[o],(r.uniform(.7,1.2,kk)*(.014 if inn else .007)),np.full(kk,.0006),r.normal(0,.22,kk),r.random((kk,1)),i,hh,np.zeros(kk));I[y0:y0+h,x0:x0+w]=i;H[y0:y0+h,x0:x0+w]=hh;SK[y0:y0+h,x0:x0+w]=k_*(hh<.45);ok[y0:y0+h,x0:x0+w]=True
         ok[y0:y0+h,x0:x0+w]=True
     if 'horn' in boxes: x0,y0,w,h=boxes['horn'];ok[y0:y0+h,x0:x0+w]=True

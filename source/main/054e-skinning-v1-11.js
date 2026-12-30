@@ -134,70 +134,7 @@ ACTpose('skin111', (A, w, t, D, o) => {
 { const old = cbWeapon; cbWeapon = function () { return ACT.cur?.skin111 ? null : old.apply(this, arguments); }; } /* tools and weapons are put down to skin */
 { const old = playerPose63; playerPose63 = function () { const o = old.apply(this, arguments); if (ACT.cur?.skin111 && !o.fight && !o.carry63) { o.work = true; o.act = { u: 'skin111', uw: 1, ut: ACT.cur.t, ud: 999, v: 0 }; } return o; }; }
 
-/* ---------- the rabbit, step by step ---------- */
-const MEAT111 = [.8, .52, .52], FAT111 = [.93, .88, .86]; /* a skinned rabbit is pale pink under a thin silvery membrane */
-function meatCol111(p) { const nz = noise111(p[0] * 120, p[1] * 120, p[2] * 120), m = sst111(.55, .85, nz); const c = mix111(MEAT111, FAT111, .25 + m * .45); return [c[0], c[1], c[2], 3]; } /* wet: the membrane shines */
-function skinBuild111() {
-  if (FUR111.M.skin111) return FUR111.M.skin111; const K = {};
-  /* the skinned body: the same lines as the rabbit, slimmer, with no fur on it */
-  K.body = part111(V => loft111(V, [{ t: -.16, rx: .02, ry: .022, cy: .118 }, { t: -.14, rx: .042, ry: .048, cy: .118 }, { t: -.1, rx: .052, ry: .062, cy: .124 }, { t: -.04, rx: .056, ry: .068, cy: .133 }, { t: .03, rx: .062, ry: .074, cy: .142 }, { t: .09, rx: .07, ry: .078, cy: .146 }, { t: .14, rx: .066, ry: .07, cy: .142 }, { t: .172, rx: .046, ry: .05, cy: .138 }, { t: .186, rx: .006, ry: .008, cy: .135 }], 'z', 22, meatCol111, 3, 2));
-  K.thigh = part111(V => loft111(V, [{ t: .02, rx: .02, rz: .032 }, { t: -.03, rx: .017, rz: .025 }, { t: -.07, rx: .01, rz: .013 }], 'y', 12, meatCol111, 3, 2));
-  K.shin = part111(V => loft111(V, [{ t: .006, rx: .009, rz: .012 }, { t: -.075, rx: .006, rz: .007 }], 'y', 8, meatCol111, 3, 2));
-  K.arm = part111(V => loft111(V, [{ t: .01, rx: .012, rz: .015 }, { t: -.05, rx: .007, rz: .008 }], 'y', 8, meatCol111, 3, 2));
-  K.fore = part111(V => loft111(V, [{ t: .004, rx: .006, rz: .007 }, { t: -.045, rx: .005, rz: .005 }], 'y', 8, meatCol111, 3, 2));
-  K.neck = part111(V => loft111(V, [{ t: -.01, rx: .03, rz: .032 }, { t: .04, rx: .022, rz: .024 }], 'y', 12, meatCol111, 3, 2));
-  K.cut = part111(V => ell111(V, [0, 0, 0], [.004, .012, .004], 8, 5, () => [.45, .05, .05, 3], 3)); /* a cut end */
-  K.nick = part111(V => ell111(V, [0, 0, 0], [.03, .004, .006], 10, 5, () => [.5, .08, .07, 3], 3));
-  K.liver = part111(V => ell111(V, [0, 0, 0], [.03, .012, .022], 10, 6, () => [.3, .06, .06, 3], 3, .2, 3));
-  K.gut = part111(V => ell111(V, [0, 0, 0], [.04, .018, .03], 12, 6, (p) => { const k = noise111(p[0] * 90, p[1] * 90, p[2] * 90); return [.72 + k * .1, .58 + k * .1, .52, 3]; }, 3, .35, 7));
-  K.inside = part111(V => ell111(V, [0, 0, 0], [.05, .02, .05], 12, 6, () => [.9, .84, .78, 3], 3, .3, 11)); /* the skin inside out */
-  return FUR111.M.skin111 = K;
-}
-function skinRoll111(v) { const k = 'roll111_' + (v || 0); if (FUR111.M[k]) return FUR111.M[k]; return FUR111.M[k] = part111(V => ell111(V, [0, 0, 0], [.076, .088, .024], 18, 8, rabCol111('body', v), 0, .25, 5)); }
-function drawSkinRab111(e, B, t) {
-  const plan = SKINSTEPS111.rabbit, S = e.skin111, M = rabBuild111(e.coat111 || 0), K = skinBuild111(), roll = skinRoll111(e.coat111 || 0);
-  const at = k => plan.findIndex(s => s.k === k), done = k => S.i > at(k), now = k => S.i === at(k);
-  const feet = done('feet') ? 4 : now('feet') ? Math.min(4, Math.floor(S.p * 4 + .05)) : 0, tailOff = done('tail') || (now('tail') && S.p > .6);
-  const nicked = done('nick') || (now('nick') && S.p > .55), pull = done('pull') ? 1 : now('pull') ? S.p : 0, headOff = done('head') || (now('head') && S.p > .7), gut = now('gut') ? S.p : 0;
-  const ease = x => x * x * (3 - 2 * x), q = ease(Math.min(1, pull)), rearOff = q > .7, frontBack = q > .85;
-  /* the pile beside it: feet, tail, the back half of the skin, then the head with the front half; the guts last */
-  const side = (y, z) => mM(B, mT(0, y, z));
-  for (let i = 0; i < feet; i++) fd111(mM(side(.17 + (i % 2) * .03, -.08 + i * .045), mRx(1.4 + i * .3)), i < 2 ? M.hfoot : M.paw);
-  if (tailOff) fd111(side(.19, .12), M.scut);
-  if (rearOff) { fd111(mM(side(.24, .04), mS(.7, .7, 1.6)), K.inside); fd111(mM(side(.24, .04), mS(.6, .6, .9)), roll); }
-  if (headOff) { const H = mM(side(.25, -.13), mRx(-.3)); fd111(mM(H, mS(.8, .8, 1.4)), K.inside); fd111(mM(H, mT(0, 0, -.06), mS(.55, .55, .8)), roll); const Hd = mM(H, mT(0, .01, -.1), mRx(1.5)); fd111(Hd, M.head); for (const sd of [-1, 1]) { fd111(mM(Hd, mT(sd * .031, .012, -.02)), M.eye); fd111(mM(Hd, mT(sd * .013, .036, .022), mRz(-sd * .5), mRx(1.3)), M.ear); } }
-  if (gut > .1) { const g = Math.min(1, (gut - .1) / .6); fd111(mM(side(-.17, .02), mS(g, g, g)), K.gut); fd111(mM(side(-.16, -.05), mS(g, g, g)), K.liver); }
-  /* the body: whole fur until the cut; then the skinned body shows between two halves of skin sliding apart */
-  const shrink = 1 - gut * .12;
-  if (!nicked) fd111(B, M.body);
-  else {
-    fd111(mM(B, mS(shrink, shrink, 1)), K.body);
-    if (q < 1) {
-      const fr = Math.max(.08, .5 * (1 - q)), rr = Math.max(.04, .5 * (1 - q * 1.15)), lift = 1.06;
-      if (!rearOff) { fd111(mM(B, mT(0, 0, .196 + q * .05), mS(lift, lift, rr), mT(0, 0, -.196)), M.body); fd111(mM(B, mT(0, .14, .196 - .366 * rr + q * .05)), roll); }
-      if (!headOff) { const sl = frontBack ? .08 : fr; fd111(mM(B, mT(0, 0, -.17), mS(lift, lift, sl), mT(0, 0, .17)), M.body); fd111(mM(B, mT(0, .13, -.17 + .366 * sl)), roll); }
-    } else if (!headOff) fd111(mM(B, mT(0, .125, -.13), mS(.8, .8, 1.2)), roll); /* the front half bunched round the neck, over the head */
-    if (!q) fd111(mM(B, mT(0, .232, .01)), K.nick);
-  }
-  /* legs, stretched out as it lies; furred or bare; cut ends where the feet were */
-  const bareH = rearOff || q > .55, bareF = q > .8;
-  for (const sd of [-1, 1]) {
-    const end = limb111(B, [sd * .05, .105, .12], bareH ? [K.thigh, K.shin] : [M.thigh, M.shin], [.07, .075], [-1.35, -.15]); /* stretched out behind, as it lies */
-    if (feet < (sd < 0 ? 1 : 2)) fd111(mM(end, mT(0, -.006, .062)), M.hfoot); else fd111(end, K.cut);
-    const endF = limb111(B, [sd * .03, .105, -.12], bareF ? [K.arm, K.fore] : [M.arm, M.fore], [.05, .045], [1.3, .1]); /* stretched out in front */
-    if (feet < (sd < 0 ? 3 : 4)) fd111(endF, M.paw); else fd111(endF, K.cut);
-  }
-  if (!tailOff) fd111(mM(B, mT(0, .16, .19), mRx(.25)), M.scut);
-  /* neck and head stay on until the head step; bare neck once the front skin is over it */
-  if (!headOff) {
-    const N = mM(B, mT(0, .16, -.125), mRx(-.2)); fd111(N, frontBack ? K.neck : M.neck);
-    if (!frontBack) { const Hd = mM(N, mT(0, .05, -.01), mRx(.2), mT(0, .02, 0)); fd111(Hd, M.head); fd111(mM(Hd, mT(0, -.012, -.077)), M.nose); for (const sd of [-1, 1]) { fd111(mM(Hd, mT(sd * .031, .012, -.02), mRy(-sd * .2)), M.eye); fd111(mM(Hd, mT(sd * .013, .036, .022), mRz(-sd * .16), mRx(1.25)), M.ear); } }
-  } else fd111(mM(B, mT(0, .15, -.15)), K.cut);
-}
-{ const old = drawRabbit111; drawRabbit111 = function (e, B) {
-  if (e && e.skin111 && e.carcass72) { try { drawSkinRab111(e, B, performance.now() / 1000); return; } catch (err) { SKIN111.err = String(err && err.message || err); } }
-  return old.apply(this, arguments); }; }
-
+/* the rabbit on the ground, step by step: RABBIT16 (055zzzzzzzzz) draws it from e.skin111 */
 /* the bowl under the neck while it bleeds, and the hide on the ground once it is off */
 { const old = drawProps; drawProps = function () {
   try { const a = ACT.cur, e = a && a.skin111; if (e && e.skin111 && e.type !== 'rabbit' && SKIN111.bowl) { const S = e.skin111, sf = sunFrac(Math.floor(e.x), Math.floor(e.y + 1), Math.floor(e.z)), fx = Math.sin(e.yaw || 0), fz = Math.cos(e.yaw || 0);

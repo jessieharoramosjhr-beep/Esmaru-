@@ -632,7 +632,7 @@ HH.playfix1194 = PF1194;
     drawQuad72 = HH.host('drawQuad72', drawQuad72, 'drawQuad72#sol1194');
     legSwing72 = HH.host('legSwing72', legSwing72, 'legSwing72#sol1194');
     mvOn('drawQuad72:gate', function (B, M, coat, dk, e, step, walk, down, t) { try {
-        if (GT.inner || !MV.cfg.gaits || !e || down || !M || !M._o || M._x === 'rabbit' || M._x === 'lizard') return true;
+        if (GT.inner || !MV.cfg.gaits || !e || down || !M || !M._o || M._x === 'lizard') return true;
         const sp = Math.sqrt((e.vx || 0) * (e.vx || 0) + (e.vz || 0) * (e.vz || 0)), o = M._o, G = gaitW(e, sp, (o.leg || .4) * 1.15, typeof t === 'number' ? t : performance.now() / 1000);
         if (!(walk > .02)) return true; const rotary = M._x === 'wolf' || M._x === 'lynx' || /wolf|lynx|dog/.test(e.type || '');
         const [bob, rock] = gaitBody(G.w, step || 0, Math.min(1, walk)), lenH = (o.len || 1) * .5;
