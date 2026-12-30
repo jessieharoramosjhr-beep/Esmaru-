@@ -40,7 +40,7 @@ Work and dates are in row 92 of [the work sheet](unfinished-work.md). Words in q
 | The face moved by dragging on it, the mouth following a voice | built |
 | Looks: the character customization tool ("connect the character customization tool to this as well") | built |
 | New people on the spot, and the kid of two people | built |
-| Wounds on people | built |
+| Wounds on people, with the blood running down and into their clothes | tested in a shot |
 | Wounds on animals | next |
 | Muscles on new people and kids | next |
 | Older, upward only | parked ("doesn't seem like it's very important for this") |
@@ -80,7 +80,7 @@ Work and dates are in row 92 of [the work sheet](unfinished-work.md). Words in q
 | Poses, lights, looks, faces and whole shots, usable by any scene | built |
 | Reference picture laid over the shot (Photo tab) | built |
 | One-tap export into the loading pictures | built |
-| Players get in with cheats on and a cheat code (`OBSCURA`; Jessie may choose another word) | next |
+| Players get in with cheats on and a cheat code (`OBSCURA`; Jessie may choose another word): Cheats page, then the button in the pause menu | tested (`tests/photo-mode.cjs`) |
 | The pages in the groups Camera, Light, People, World, Freeze, Scene, Library ("make sure to organize it all nicely") | next |
 
 ## Taking a shot from the command line
@@ -120,4 +120,5 @@ One JSON object. Metres; the shot has its own place to stand on, `x` to the righ
 - Lamps, `pallor` and `bald` reach only people with a model of their own.
 - Somebody's clothes are cut to their body a moment after the model has loaded. The camera waits for it; a picture taken another way must wait too (`GARB16.whole` stops counting).
 - Two people who are the same person (`who`) share one skin: `pallor` on one is on both.
+- **A wound written by hand** needs its side: on the trunk (`part: 0`) `th: 3.14` is the front and `th: 0` the back, `side` metres to the side, `y` metres above the hip. Tapping in the studio finds all three by itself. Until 30 Dec 2026 the blood of a wound at the front ran from the wrong side of the cut.
 - An arm reaches about 0.35 m from the shoulder here. If a hand stops short of its place, move the body.

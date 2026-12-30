@@ -31,6 +31,8 @@ In short:
   the body model, sickness, the dead, memory and approval.
 - **Make each system show in all four places:** gameplay, animation (pose layers and Jessie's mocap), dialogue, and sound
   and look.
+- **Every pose made in the studio goes into its library** (Jessie, 30 Dec 2026: "each time they use this tool to save the poses that they do in the library"). The studio is the developers' photo mode
+  (`HH.photo16`, [guide](docs/PHOTO-MODE.md)): pictures, videos and new scenes with the game's own people. It files the poses in `game/studio/library.json` by itself; name each one, commit the file, and look there before you make a new pose.
 - **Grow the languages while you write** (Jessie, 27 Dec 2026: "As you write the scripts for the mainland people, make sure to like develop their languages as you do that").
   Every language has a dictionary in `docs/languages/` and a checker, `node tools/tongues/check.cjs` ([guide](docs/LANGUAGE-CHECKERS.md)). New words wait for Jessie's yes.
 - **Treat the world as mortal and serious.** Handle history (the Keilan, the enslaved, the conquest) with care.

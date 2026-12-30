@@ -100,6 +100,8 @@ Since 24 Dec the Keilan with faces of their own, and Lisuna, are drawn by anothe
 took blood and their bare skin took none: a cut across Toma's chest bled down his kilt from nowhere.
 
 - **Their skin now takes the same marks and the same map as every other body.** Runs follow the body, set and turn brown, and wash off.
+- **The sewn clothes take it too, since 30 Dec 2026** (`055zzz7k`: doublets, shirts, coats, hose; 1.14.66). Until then a man in them bled and stayed clean. What he bleeds soaks through at the same place, wool full of blood is dark red
+  while it is wet and brown when dry, never black, and a blade leaves its slit in the cloth. Whoever changes that shader renews the shader book by hand for its one pair: `--renew` with only this shader spreads the change over other bodies' texts.
 - **[G]** The place on the body is worked out for each dot on the screen from the model at rest. Worked out at the corners of the mesh it broke
   into a zigzag at the elbow.
 - **[G]** No wound lands within 6 cm of the fold of an elbow or knee: the skin there stretches with every step, and the mark with it.
