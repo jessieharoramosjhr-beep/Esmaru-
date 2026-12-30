@@ -1,5 +1,5 @@
 /* ===================== [PHOTO MODE 16] BEGIN · owner claudeA · HH.photo16 =====================
-   A photographer's studio inside the island, for the people who make the game. This file is the shot itself; what is dragged and pressed is in the next one (055zzzzzzzy, HH.photoDesk16).
+   A photographer's studio inside the island, for the people who make the game. This file is the shot itself; the lamps are 03, what is dragged and pressed is 05 (HH.photoDesk16). All of source/studio is fetched only when the studio is opened (HH.studio16).
 
    Jessie, 30 Dec 2026: "Make a photo mode specifically for devs that will make it easier for you to do this type of work and for future work" · "you should be able to like drag the lighting. Kind of like
    how you would in a photo shoot, and place it wherever in the photo in the shot" · "make it so that in the photo mode you can easily adjust their pose from any part of the body, like from the rig and the
@@ -118,7 +118,7 @@ HH.photo16 = (() => {
       a.look = Object.assign({}, typeof p.face === 'string' ? M.faces[p.face] : p.face); a.opt = { k: i, airborne: true, seed: 0 }; if (p.held) a.opt.held = p.held; for (const k of ['pale', 'eff', 'ok', 'hat', 'scarf', 'scarfC', 'fight', 'corpse16', 'hide']) if (p[k] != null) a.opt[k] = p[k]; a.opt.face = Object.assign({ lid: a.look.lid || 0, jaw: a.look.jaw || 0 }, p.old); return a; });
     M.dirty++;
   }
-  M.dirty = 0;
+  M.dirty = 0; M.closing = [() => HH.photoLight16 && HH.photoLight16.close()];
 
   /* ---------- the stage: what is drawn, asked once a picture ---------- */
   const STAGE = {}, SHOT = { dur: 1, act117: () => { try { return stage(); } catch (e) { bad('stage', e); return STAGE; } } }, OUT = { kind: null, s: 0, day: 0, dir: 0, base: 0, on: false }, V = v3(), V2 = v3();
@@ -129,7 +129,7 @@ HH.photo16 = (() => {
     if (s.amb != null) STAGE.amb = s.amb; if (s.sunF != null) STAGE.sunF = s.sunF; if (s.bl != null) STAGE.bl = s.bl; if (w.mist) STAGE.marine16 = { near: w.mist.near, far: w.mist.far, color: w.mist.color || [.4, .44, .5] };
     for (const a of M.cast) { const p = a.p; if (p.off) continue; const q = p.p || [0, null, 0], x = wx(q[0], q[2]), z = wz(q[0], q[2]), y = q[1] == null ? c117Gy(x, z) : M.o.y + q[1], o = a.opt; a.x = x; a.y = y; a.z = z; a.yaw = M.o.yaw + (p.yaw || 0) * RAD; o.who = p.who; o.dna = a.dna; o.age = a.age; o.x = x; o.y = y; o.z = z; o.yaw = a.yaw; o.pose = 'photo16'; C117.cast.push(o); if (a.e) C117.hid.push(a.e); }
     for (const t of s.things) { if (t.off || !t.m && !t.gen) continue; if (t.mat || t.gen || t.on) { if (HH.matter16) HH.matter16.put(t); continue; } toWorld(V, t.p || [0, 0, 0]); if (t.ground) V[1] = c117Gy(V[0], V[2]) + (t.p[1] || 0); const r = t.r || [0, 0, 0]; if (C117.M[t.m] || C117_BUILD[t.m]) c117Put(t.m, c117TRS(V[0], V[1], V[2], M.o.yaw + (r[1] || 0) * RAD, (r[0] || 0) * RAD, (r[2] || 0) * RAD, t.s || 1), { tint: t.tint, em: t.em, a: t.a, add: t.add, bl: t.bl, amb: t.amb, sunF: t.sunF, cast: t.cast }); }
-    for (const l of s.lamps) { if (l.off) continue; toWorld(V, l.p); const c = l.c || WARM; if (l.i !== 0) c117Light(V[0], V[1], V[2], l.r || 6, c, l.i == null ? 1 : l.i, false); if (l.glow) c117Put('glow', c117TRS(V[0], V[1], V[2], 0, 0, 0, l.glow), { add: true, tint: c, a: l.glowA ?? .5 }); if (l.to) { toWorld(V2, l.to); c117Beam([V[0], V[1], V[2]], [V2[0], V2[1], V2[2]], l.r0 ?? .1, l.r1 ?? .8, c, l.beam ?? .12); } }
+    for (const l of s.lamps) { if (l.off) continue; toWorld(V, l.p); const c = HH.photoLight16 ? HH.photoLight16.colour(l) : l.c || WARM; if (l.i !== 0 && !HH.photoLight16) c117Light(V[0], V[1], V[2], l.r || 6, c, l.i == null ? 1 : l.i, false); if (l.glow) c117Put('glow', c117TRS(V[0], V[1], V[2], 0, 0, 0, l.glow), { add: true, tint: c, a: l.glowA ?? .5 }); if (l.beam) { toWorld(V2, HH.photoLight16 ? HH.photoLight16.aim(l) : l.to); c117Beam([V[0], V[1], V[2]], [V2[0], V2[1], V2[2]], l.r0 ?? .1, l.r1 ?? .8, c, l.beam ?? .12); } }
     for (const e of s.extra || []) { const f = M.extra[e.do]; if (f && !e.off) f(e, M); }
     if (s.empty) for (const e of ents) if (e && !e.hidden && (s.empty === true || hypot(e.x - M.o.x, e.z - M.o.z) < s.empty)) C117.hid.push(e);
     if (C117.depth === 1) weather(w); return STAGE;
@@ -179,7 +179,7 @@ HH.photo16 = (() => {
   }
   /* the ground is made round the player: he stands, unseen, where the lens is */
   function go() { const c = M.shot.cam; lay(); P.x = cl(wx(c.p[0], c.p[2]), 2, SX - 2); P.z = cl(wz(c.p[0], c.p[2]), 2, SZ - 2); P.y = M.o.y + max(c.p[1], 0) + .5; P.yaw = M.o.yaw; if (M.shot.key && M.shot.key.wide) L116.R = M.shot.key.wide; else if (kept) L116.R = kept.R; }
-  function close() { if (!M.on) return; M.on = false; M.cast = []; thaw(); const k = kept; kept = null; if (k) { Object.assign(P, { x: k.x, y: k.y, z: k.z, yaw: k.yaw, pitch: k.pitch, vx: k.vx, vy: k.vy, vz: k.vz, flying: k.fly }); L116.R = k.R; } if (L116.side) L116.side.fill(0); L116.cloud = 0; document.body.classList.remove('photo16'); inMenu = !!(k && k.title); paused = false; try { setHud(!inMenu); } catch (_) {} }
+  function close() { if (!M.on) return; M.on = false; for (const f of M.closing) try { f(); } catch (e) { bad('close', e); } M.cast = []; thaw(); const k = kept; kept = null; if (k) { Object.assign(P, { x: k.x, y: k.y, z: k.z, yaw: k.yaw, pitch: k.pitch, vx: k.vx, vy: k.vy, vz: k.vz, flying: k.fly }); L116.R = k.R; } if (L116.side) L116.side.fill(0); L116.cloud = 0; document.body.classList.remove('photo16'); inMenu = !!(k && k.title); paused = false; try { setHud(!inMenu); } catch (_) {} }
   HH.on('startGame:before', () => { if (M.on) close(); }, { id: 'startGame@photo16', owner: 'claudeA', order: -20020 });
   /* time stands still: waves, wind, hair and flames stay as they are in this picture */
   let real = null; function freeze(ms) { if (real) return; const t = ms != null ? ms : performance.now(); real = performance.now; M.hold = t; performance.now = () => M.hold; } function thaw() { if (!real) return; delete performance.now; real = null; M.hold = null; }
@@ -195,7 +195,7 @@ HH.photo16 = (() => {
   /* everything that is made a little at a time (people, ground, cloth) made to the end before the first exposure */
   async function settle(most) { const t0 = Date.now(); let quiet = 0; while (quiet < 4 && Date.now() - t0 < (most || 60000)) { const a = dirtyChunks.size, b = HU.builds; HU.builds = 0; await new Promise(r => setTimeout(r, 0)); render(); quiet = dirtyChunks.size === a && !HU.builds && !dirtyChunks.size ? quiet + 1 : 0; try { buildBudget(); } catch (_) {} } return Date.now() - t0; }
   /* o: { w, h, n exposures, clock ms, settle }. Gives back a canvas */
-  async function take(o) { o = Object.assign({ w: M.shot.size[0], h: M.shot.size[1], n: 24 }, o); const mine = !real; M.busy = true; const T = M.ms = {}; let t0 = Date.now(); const lap = n => { const t = Date.now(); T[n] = t - t0; t0 = t; }; try { if (o.settle !== false) { size = [320, Math.round(320 * o.h / o.w)]; resize(); M.settled = await settle(o.settle); lap('settle'); } begin(o.w, o.h); if (mine) freeze(o.clock); render(); lap('first'); render(); for (let i = 0; i < o.n; i++) { sample(i, o.n); if (o.tell) o.tell((i + 1) / o.n); await new Promise(r => setTimeout(r, 0)); } lap('exposures'); const c = develop(o.grade); lap('develop'); return c; } finally { end(); if (mine) thaw(); M.busy = false; } }
+  async function take(o) { o = Object.assign({ w: M.shot.size[0], h: M.shot.size[1], n: 24 }, o); const mine = !real; M.busy = true; const T = M.ms = {}; let t0 = Date.now(); const lap = n => { const t = Date.now(); T[n] = t - t0; t0 = t; }; try { if (o.settle !== false) { size = [320, Math.round(320 * o.h / o.w)]; resize(); M.fast = true; try { M.settled = await settle(o.settle); } finally { M.fast = false; } lap('settle'); } begin(o.w, o.h); if (mine) freeze(o.clock); render(); lap('first'); render(); for (let i = 0; i < o.n; i++) { sample(i, o.n); if (o.tell) o.tell((i + 1) / o.n); await new Promise(r => setTimeout(r, 0)); } lap('exposures'); const c = develop(o.grade); lap('develop'); return c; } finally { end(); if (mine) thaw(); M.busy = false; } }
 
   /* ---------- the darkroom ---------- */
   /* ev exposure in stops; gain [r, g, b]; con contrast round pivot; sat; vib: only where there is little colour; lift, dark, light: what is added to the shadows, to dark and to light parts; bloom, bloomR (share of the
