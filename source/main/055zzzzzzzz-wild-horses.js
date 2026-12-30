@@ -210,6 +210,13 @@ HH.wild16 = (() => {
     if (h.slip >= 1) { h.slip = 0; h.stam = Math.max(0, h.stam - 10); dismount(); P.vy = 4 * launchScale1145; try { damagePlayer(6, 'fall'); } catch (_) {} sound('snort', h); } }
   { const was = horseGallop; horseGallop = function () { const v = was.apply(this, arguments); return myHorse && !horseSaddled16(myHorse) ? v * .86 : v; }; }
 
+  /* where your eyes are on a horse, any horse: over the seat, wherever that is.
+     When she rears it goes half a metre back and a hand up, and her neck comes up through the place where it was. And eyes in a branch or a bush are pushed up to 1.4 m ahead along the look, out of the leaves (025, for someone on foot): on a horse that is the inside of her head, and it happened under every tree. A rider rides through the leaves. */
+  { const was = cameraSolve104; cameraSolve104 = function (mode) { const h = myHorse;
+      if (mode === 'cine' || !h || !(P.riding || TAME.on && TAME.h === h) || !V.on || CAMERA63.active || bmOn || IN.on || inMenu || CAS.on || MSC104.active) return was.apply(this, arguments);
+      const q = HORSE16.seatOf(h), w = q ? Math.min(1, q[7] * 6) : 0; if (w > 0) { camEx += Math.sin(h.yaw) * q[5] * w; camEz += Math.cos(h.yaw) * q[5] * w; if (!TAME.on) camEy += q[6] * w; }
+      CAM104.x = camEx; CAM104.y = camEy; CAM104.z = camEz; CAM104.mode = 'saddle'; return null; }; }
+
   /* ---------- who sees whose hands ---------- */
   const TELLS = { halter: 'My brother-in-law ties that knot. He drives mules.', girth: 'Look at him with that strap. You’d think he’d done it for wages.', saddle: 'A Lerma, sewing leather. My mother won’t believe it.' };
   function seen(h, what) { if (!story() || era() > 1) return false; const b = person('Bram Vale'), knows = !!(W.folk && W.folk.mules); if (b && Math.hypot(b.x - P.x, b.z - P.z) < (knows ? 22 : 7)) { if (!W.said['tie-' + what]) { W.said['tie-' + what] = 1; npcSay(b, knows ? 'I showed him that one.' : what === 'halter' ? 'Cabestro. That is the word. Let me say I tied it.' : 'Cincha. Give it here. A man like you has a boy for that.', 4400); } return false; }
