@@ -88,6 +88,7 @@ HH.lisunaMorning=(()=>{
   function draw(g,t){
     if(!real)herd(g);
     if(g.list.length)HH.acted16?.mark?.('goats',g.list[0].x,g.list[0].y+.7,g.list[0].z);   // what she turns her head to when one of them calls
+    if(g.list.length){const a=g.list[0];HH.acted16?.mark?.('goatHead',a.x-Math.sin(a.yaw)*.30,a.y+.52,a.z-Math.cos(a.yaw)*.30)}   // and what we see then: it pulls at the thorn
     for(const a of g.list){
       if(a.e){
         const e=a.e,w=Math.sin(t*.41+a.ph);

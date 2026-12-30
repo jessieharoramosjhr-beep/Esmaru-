@@ -1913,6 +1913,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       const c=await cine();console.log(c);
       assert.ok(c.inner.includes('name'),'the name is unheard');
       assert.equal(c.ducked,true,'the island falls silent while Dara speaks');
+      for(let i=0;i<14;i++){await paint();if((await page.screenshot({type:'png'})).length>60000)break;await page.waitForTimeout(700)}   // the lens has moved: it is dark until that place is built
       await shot('cine-name');
       await page.waitForFunction(()=>!__fix111.ev('HH.lisunaCinema.debug().ducked'),null,{timeout:30000});
       console.log('PASS the treeline: the rope rumbles, the name is unheard, the island comes back');
@@ -1926,7 +1927,9 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.equal(score.silent,true,'no music in the quiet morning');
       const still=await J('HH.lisunaMorning.debug()');console.log('morning',still);
       assert.ok(still.goats>=2,'Oren\'s goats are there');
-      await page.waitForTimeout(3500);await paint();await shot('quiet-morning');
+      // she turns to them and the lens goes to the one at the thorn; then back to her
+      {const near=await page.waitForFunction(()=>__fix111.ev("HH.acted16.lens")==='goatHead',null,{timeout:20000}).then(()=>1,()=>0);assert.ok(near,'the lens goes to the goat');for(let i=0;i<4;i++)await paint();await shot('quiet-goat')}
+      await page.waitForTimeout(2500);await paint();await shot('quiet-morning');
       await page.waitForFunction(()=>/tell Mother/.test(document.querySelector('#lisunaNight h2')?.textContent||''),null,{timeout:20000});
       // the words come one after the other now, as she thinks them (055zzzzzzl): read them while they do
       let card='';for(const until=Date.now()+25000;Date.now()<until&&!/Where the bowl is/.test(card);){const now=(await J('HH.lisunaMorning.debug()')).card||'';if(!card.endsWith(now)){card+=' '+now;console.log('she thinks',JSON.stringify(now),'on the page:',JSON.stringify(await page.evaluate(()=>[...document.body.querySelectorAll('*')].filter(e=>!e.children.length&&e.offsetParent&&/Where the bowl/.test(e.textContent)).map(e=>(e.id||e.className||e.tagName)))))}await page.waitForTimeout(150)}

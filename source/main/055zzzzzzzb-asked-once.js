@@ -29,11 +29,12 @@ HH.once16 = (() => {
     const lay = () => {
       const L = treeCanopies, N = L.length; nx = Math.ceil(SX / Q); nz = Math.ceil(SZ / Q); if (X.length < N) { X = new Float32Array(N + 256); Z = new Float32Array(N + 256); R = new Float32Array(N + 256); } if (from.length < nx * nz + 1) from = new Uint16Array(nx * nz + 1);
       from.fill(0); T.length = N; let sum = 0;
-      for (let i = 0; i < N; i++) { const t = L[i]; T[i] = t; X[i] = t ? t.x : 0; Z[i] = t ? t.z : 0; R[i] = Math.max(1.2, t && t._rad || 0); if (!t) continue; const r = R[i] + 2.05; for (let z = sq(Z[i] - r, nz), z1 = sq(Z[i] + r, nz); z <= z1; z++) for (let x = sq(X[i] - r, nx), x1 = sq(X[i] + r, nx); x <= x1; x++) { from[x + z * nx]++; sum++; } }
+      for (let i = 0; i < N; i++) { const t = L[i]; T[i] = t; X[i] = t ? t.x : 0; Z[i] = t ? t.z : 0; R[i] = Math.max(1.2, (t && t._rad || 0) * 1.04 + .05); if (!t) continue; const r = R[i] + 2.05; for (let z = sq(Z[i] - r, nz), z1 = sq(Z[i] + r, nz); z <= z1; z++) for (let x = sq(X[i] - r, nx), x1 = sq(X[i] + r, nx); x <= x1; x++) { from[x + z * nx]++; sum++; } }
       if (sum > 65000) { api.on = false; return; } if (list.length < sum) list = new Uint16Array(sum + 512);
       let s = 0; for (let q = 0; q < nx * nz; q++) { s += from[q]; from[q] = s; } from[nx * nz] = s;
       for (let i = N - 1; i >= 0; i--) { if (!T[i]) continue; const r = R[i] + 2.05; for (let z = sq(Z[i] - r, nz), z1 = sq(Z[i] + r, nz); z <= z1; z++) for (let x = sq(X[i] - r, nx), x1 = sq(X[i] + r, nx); x <= x1; x++) list[--from[x + z * nx]] = i; }
       n = N; at = 0; api.laid++; };
+    /* R has room to grow in: a Float32Array rounds, half of the thick trunks came out a hair thinner than they are, were "grown" at the next look, and the whole island was laid anew for nearly every body that asked (30 Dec 2026) */
     /* is what is written down still so? A few trees every time, so that one that grew, moved or took another's place is found within a picture or two */
     const still = k => { const L = treeCanopies; for (; k > 0 && n; k--) { if (++at >= n) at = 0; const t = L[at]; if (t !== T[at] || t && (t.x !== T[at].x || Math.abs(t.x - X[at]) > .001 || Math.abs(t.z - Z[at]) > .001 || (t._rad || 0) > R[at])) return false; } return true; };
     plTrunkHit = function (x, y, z, hw) {
