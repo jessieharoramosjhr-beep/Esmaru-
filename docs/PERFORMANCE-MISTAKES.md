@@ -84,6 +84,11 @@ Plants grow, fires are lit, trees fall: the island counted 1,680 changes in nine
   It also hides mistakes: with the round gone, a corner of ground was found that nobody had told about digging two metres away. Ask how far each thing looks (light, cliffs, water) and send back everything within that, and only what comes out different.
   Look at every door it comes in by: the round was tamed in play, and the island's loading picture still made all 121 pieces round the player again.
 
+- **A new nicety was on for everybody, and it needed every shader of the world built again** (30 Dec 2026, the studio, caught before it went out). Shade where things meet came on by itself in any picture with somebody in it, so also in a moment of play that was only opened to be looked at.
+  Opening the studio in the middle of the supper took 92 s on the test computer instead of 17, and each of the small pictures of "Show me angles" several times as long. It showed only as a test that ran out of time; "the machine is busy" was the wrong guess. Now it takes 14 s.
+  **Prevent it:** what needs other shaders comes on when somebody asks for it, or when there is something for it to do that was not there before. Before you ship, time the ordinary way in (open, and nothing else) against the version that is live, both alone on the machine.
+  Many small tries in a row (`HH.photoLight16.quick`) do without the costly part.
+
 ## 3. All of them in the same picture
 Every plant asked its age when the hour turned; five of the Pale bled in the same picture; four people wanted their clothes cut in one (.14 s).
 

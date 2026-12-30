@@ -1,6 +1,6 @@
 # The studio: the developers' photo mode
 
-A photographer's studio inside the island, for the people who make the game: pictures, videos and new scenes, made with the game's own people, places and light. `HH.photo16` and the 19 files of `source/studio/`; nothing of it is loaded until it is opened. The old Cinema mode for players (CM117) is something else and stays as it is.
+A photographer's studio inside the island, for the people who make the game: pictures, videos and new scenes, made with the game's own people, places and light. `HH.photo16` and the 24 files of `source/studio/`; nothing of it is loaded until it is opened. The old Cinema mode for players (CM117) is something else and stays as it is.
 
 **The rule that goes with it** (Jessie, 30 Dec 2026): every pose made in the studio goes into its library, `game/studio/library.json`. The studio files them by itself whenever a shot is saved, taken or exported. Give each pose a name (`poseName`), commit the file, and look there before you make a new pose.
 
@@ -29,6 +29,10 @@ Work and dates are in row 93 of [the work sheet](unfinished-work.md). Words in q
 | Sun and moon you can move, tied to the hour ("make it so that there's two lighting tools", "add it") | built |
 | Studio lamps you drag: softbox, stage light, bulb and the rest; size, beam, reach, colour, people only or place only ("drag the lighting. Kind of like how you would in a photo shoot") | tested in shots |
 | Three-point light in one press | built |
+| One light for all: "make sure that everything that's in one photo gets lit in the same way". Skin, cloth, hair, rock, wood, plants and the sea take the same lamp the same way, and every lamp throws the shadow of everything | tested: one lamp on nine materials and on skin |
+| Dark where things meet, so nothing looks laid on top of the picture | tested in shots |
+| "Manually add light to wherever you want", and shadows: paint light, paint shade, rub out, light one spot, throw a shadow (leaves, a palm frond, a window, slats, a board) | built |
+| **Shine**: "add lighting to the knife so it looks like it's shining", "like a Shiny tool". Brush shine on, a glint where one taps, polish a whole thing | tested on the knife |
 | Lamps on the older bodies too (now only Lisuna, Mateo and everybody with a model of their own) | next |
 
 ### People
@@ -74,6 +78,9 @@ Work and dates are in row 93 of [the work sheet](unfinished-work.md). Words in q
 | Voice lines uploaded or recorded in the studio | built |
 | Open it "even while playing inside of a mission"; the mission stands still and goes on where it was | tested in the supper, a walking mission and a film |
 | "Skip through any part of the mission. Kind of like a video": a bar for scenes that play by themselves, a jump to each step of the parts you play, and a replay of the last stretch | tested (`tests/photo-mission.cjs`): bar, replay, film, any part of the story begun from the list |
+| "Save that last minute", "even if you weren't actively trying to record", with its sound | built (Replay page: **Save as a video**), see "The last minute" |
+| "Within the video [...] change the camera, the lighting": from any moment on, cut or glide | built (Replay page: **Change from here on**) |
+| "If I catch a bug even, it's easier to catch it. Instead of having to recreate it" | built (Replay page: **Save for an agent**, `tools/photo/moment.cjs`) |
 
 ### Library
 | What | State |
@@ -124,6 +131,23 @@ FACS counts what is seen, not muscles: some action units take two muscles, and f
 
 `shot.still` `{ at, later, water, wind, clouds, rain, fire, animals, people }`: `at` = the moment (ms) everything is held at; a part is `{ t, d }` when it is held by itself, `false` when it runs although the rest is held. `source/studio/05c-freeze.js` hands the frozen parts another clock; nothing of the game's own files is changed.
 
+## Light: one for everything, and by hand
+
+Page **Light, Lamps**. A new shot is lit by one set of rules; shots from before 30 Dec 2026 that should open as they were taken carry `oldLight: true`.
+
+| Field of a shot | What it is |
+|---|---|
+| `shade` 0 to 2, `shadeR` metres | how dark it gets where things meet, and how far round. By itself in a picture that was set up; in a moment of play only once something is put in or lit by hand, or this is set (it needs other shaders, and opening from play took five times as long) |
+| `lamp.shadow: false` | this lamp throws none (a soft fill). Leave it out: every lamp throws a shadow |
+| `lamp.who` | only people or only the place. **Don't:** then the people look stuck on the picture |
+| `strokes` | paint: `{ ev, r, c, who, pts }`. `ev` stops lighter or darker, `r` metres, `who` when it was painted on somebody or on what they hold, and it goes along with them |
+| `strokes[].sh` | shine: white hot along the middle of the brush, and round it the thing's own marks come up |
+| `strokes[].star`, `turn` | a glint: a hot point with six thin rays, `star` = their length as a share of the picture's height. It is drawn in the darkroom and only if the lens can see the point |
+| things with `only: 'shadow'` | an unseen card in front of a lamp (gobo) |
+| `nightEye` 0 to 1 | colours fade in the dark as they do for the eye; 0 for a camera |
+
+**A blade that shines** (`tools/photo/shots/knife-and-bone.json`): one thin stroke from the guard to the tip along the upper edge, strength .5, 11 mm wide, gold; one glint on the tip, 7 % long; one low lamp from the side the edge is turned to. Brush it on the edge that faces the light, never on both.
+
 ## Solid: collision laid on by hand
 
 Page **World, Solid**. *Lay it round what I tap*: an arm or a leg gets a round bar that moves with it, a thing a box or a bar as big as it is drawn, the ground a floor that lies on what one sees (a net of 25 cm). *Nothing should stop me here* is the other way: a place where the island's blocks stop somebody though nothing is there. Every shape has marks to drag: its middle, its ends, its sides.
@@ -141,6 +165,33 @@ Page **World, Solid**. *Lay it round what I tap*: an arm or a leg gets a round b
 *Keep these in the game* makes them solid on this device at once and hands over `solids.json`. **To make them so for everybody, put that file at `game/studio/solids.json` and build**: `build.py` writes it into the game.
 
 A shape: `{ k: 'ball' | 'rod' | 'box' | 'floor', p, r: [turn, lean, roll], s, open, on, name }`; `s` is [radius], [radius, length] or [width, height, depth]; a floor has `step, n, m, h`. In a shot they are `shot.solids`, measured in the shot.
+
+## The last minute: a video, and a file for an agent
+Whoever may use the studio (developer tools, or the cheat word) has the last four minutes kept while they play, ten times a second. Nobody has to have been recording. Open the studio (pause menu, F8, or the small camera in a scene), page **Replay**:
+
+- **Save as a video:** 15 s, 30 s, a minute or all of it, filmed with the camera and light one sees now. It takes as long as the moment lasted. The sound is the one that was heard, for the last 65 seconds.
+- **A picture anywhere in it:** drag the bar, press the photo button. Everything of the studio works on that moment.
+- **Change from here on:** from this moment another camera, other light, another hour, until the next change. "Glide there" lets the camera travel to it for two seconds instead of cutting. An ochre diamond on the bar marks each.
+- **What went wrong:** errors and every wait longer than a quarter of a second, red on the bar and in a list; a tap goes there.
+- **Save for an agent:** one file (`moment-….json`, one to a few MB) to give to whoever has to find the bug. Jessie sends it in the chat like a screenshot.
+
+- **The game closed by itself:** every five seconds the last minute is also put away in the browser (0.2 ms of work each time on the test computer, not yet measured on a phone). If the game dies, the next start still has it: **Replay** then begins with "Save that minute for an agent". Up to the last five seconds before the end are missing, and there is no sound. Tried by killing the page: 33 seconds were still there.
+
+**You were given such a file.** Do not try to make the bug happen again; open it:
+
+```
+node tools/photo/moment.cjs FILE                      what went wrong and when; second by second where the player was, how fast, on the ground or not, the longest wait, what was pressed
+node tools/photo/moment.cjs FILE --sheet 12           twelve moments on one sheet
+node tools/photo/moment.cjs FILE --at 41.5            the picture that was seen
+node tools/photo/moment.cjs FILE --at 41.5 --around   the same moment from the front, both sides, behind and above
+node tools/photo/moment.cjs FILE --at 41.5 --against ../old/game     before and after, side by side
+```
+
+For **before and after**, build the older version in a tree of its own (`git worktree add --detach /somewhere/old COMMIT`, `python3 build.py` in it) and give its `game` folder. The moment, the camera and the light are the same in both, so whatever differs is what was changed. A build from before this tool gets today's studio put into it.
+
+What is in it: all 56 bones, face, clothes and hands of everybody who was drawn; every other creature within 70 m; the lens; hour and weather; the things and lights of a scene; the player's own numbers; buttons, keys, fingers; the problem report; the island as it would be saved. **It is somebody's game: keep the file and its pictures out of the repository** (`qa/photo/moments/` is ignored by git).
+
+What is not in it: dust, sparks and blood in the air; what was built or dug during that minute (the island is as it was at the end); anything further than 70 m that is not a person.
 
 ## Taking a shot from the command line
 
@@ -194,3 +245,5 @@ One JSON object. Metres; the shot has its own place to stand on, `x` to the righ
 - Two people who are the same person (`who`) share one skin: `pallor` on one is on both.
 - **A wound written by hand** needs its side: on the trunk (`part: 0`) `th: 3.14` is the front and `th: 0` the back, `side` metres to the side, `y` metres above the hip. Tapping in the studio finds all three by itself. Until 30 Dec 2026 the blood of a wound at the front ran from the wrong side of the cut.
 - An arm reaches about 0.35 m from the shoulder here. If a hand stops short of its place, move the body.
+- **The grain of soft light moved on in the open view** (30 Dec 2026): it turns from picture to picture so that many laid over one another become smooth, but in the open view, one picture at a time, everything frozen shimmered. It moves on only while a picture is being taken (`QV[3]`, 03-light.js).
+- **The low clouds between the hills drifted on while everything was frozen** (30 Dec 2026), and with them how far the sun's shadows reach: every shadow crept by part of a pixel. Found by writing down every number of the light while the picture stood still. They stand still with "Clouds and stars" now (`fog9Camera`, 05c-freeze.js).
