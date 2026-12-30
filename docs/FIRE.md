@@ -92,6 +92,33 @@ inference from sourced facts. Gaps are named at the end.
 - **Fire as danger.** People caught in a running fire flee downhill and into the wind (the Keilan know this, newcomers
   often don't); those trapped upslope are burned, and the dead stay where they fell (ROT16).
 
+## What a flame looks like (30 Dec 2026)
+
+Jessie, 30 Dec 2026, "Yes that works" to: fire and light first. For the shader in `055zzj-fire-look.js` and `055zzzzzzzzh-fire-in-the-wood.js`.
+All of it was read in search summaries, not in the full papers.
+
+- **[S] The light of a wood fire is glowing soot.** Fine grains of carbon are carried up in the hot gas and glow like the wire of a stove
+  ([American Scientist, "Soot: Giver and Taker of Light"](https://www.americanscientist.org/node/3267), [WTAMU](https://wtamu.edu/~cbaird/sq/2013/06/21/how-does-plasma-make-a-campfire-flame-orange/)).
+- **[S] The soot is at about 1,400 °C.** Hotter is whiter, cooler is redder (American Scientist, the same page).
+- **[S, weak] The orange is partly sodium** out of the wood (one of the pages the same search found, not checked). **[S] A flame without soot is blue**: that is gas, not glowing grains, and in a wood fire one sees it only near the bottom
+  ([Flame](https://www.wikipedia.org/wiki/Flame)).
+- **[G] So one looks through a flame.** It adds light to what is behind it and hides nearly nothing. One thin sheet is orange, two or three behind one another are yellow, many are nearly white. In a photograph the picture itself runs from
+  orange over yellow to white where there is too much light. A flame is never a red shape with an edge.
+- **[G] By day it is pale.** The same light lies over a sunlit land. At night the eye and the lens open, and it is bright yellow.
+- **[S] Where the flames start:** the heat drives gas out of the wood from about 200 °C, fast above 300 °C, and that gas burns *outside* the wood
+  ([a review](https://pmc.ncbi.nlm.nih.gov/articles/PMC9308566)). [G] So the flames sit on the logs that are being heated and over the coals, not at the tips.
+
+## What lies under it
+
+- **[S] 20 to 30 % of the wood's weight is left as charcoal**, which then burns with very short flames or none, at more than 1,100 °C
+  ([Ceramic Arts Network](https://ceramicartsnetwork.org/daily/article/wood-firing-basics); it is about kilns). The other stages go on at the same time in one fire.
+- **[S] The skin of a glowing coal is at about 930 °C; ash forms on it and falls off** ([University of Maryland](https://drum.lib.umd.edu/handle/1903/27222),
+  [Berkeley](https://cfp.berkeley.edu/research/temperature-measurement-of-glowing-firebrands)). [G] So a coal is dark and grey on top and bright underneath and between, and brighter when the wind blows on it.
+- **[G] What we lay under a fire:** pale ash in the middle, black charcoal round it, logs charred in small squares at the inner end and raw at the outer, glowing coals, bare trodden earth for two and a half metres round about.
+- **[S, weak] On La Palma** the cave of El Tendal has much charcoal and ash from daily life in it, and more than 36,000 pieces of charcoal from the islands have been named under the microscope, pine and tree heath among them
+  ([ULL](https://www.ull.es/portal/hipotesis/?p=39171)). **Gap:** no description of a ring of stones round an open village fire was found. Ours is [G].
+- **Gaps:** how bright a wood flame is against a sunlit meadow, in numbers; how thick the sheet of soot is in a camp fire.
+
 ## People on fire, and the burned dead
 
 **Clothes on fire.**
