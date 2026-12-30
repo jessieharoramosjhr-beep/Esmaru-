@@ -30,13 +30,13 @@ HH.reach16 = (() => {
   const J = new Float64Array(3);
   { const was = poseBones; poseBones = function (b, D, dn, an, mv, t, o) {
     /* everybody a scene draws has the field pose117; on her own feet (055zzzc) it is null, and until 28 Dec she was left out here: her hand never moved */ if (!busy || inside || !o || o.pose117 === undefined || !dn) return was.apply(this, arguments); const q = by.get(+dn.uid); if (!q || !q.on) return was.apply(this, arguments);
-    let r; inside = true; cur = q; try {
+    let r; inside = true; cur = q; R.last = !(q.k[0] > 0 || q.k[1] > 0); /* the pose that stays: 055zzzzzzzy lays its changes on that one only */ try {
       if (q.k[0] > 0 || q.k[1] > 0) {
         /* first with the arms wherever the pose has them: the shoulders come out of this */ const k0 = q.k[0], k1 = q.k[1]; q.e[0].fill(0); q.e[1].fill(0); full = true; q.A.fill(0); q.A[1] = q.A[4] = .3; r = was.apply(this, arguments);
         for (let it = 0; it < 3; it++) {
           for (let s = 0; s < 2; s++) { if (!q.k[s]) continue; const m = HM.w[s ? 17 : 16], S0 = HM.w[s ? 5 : 3], e = q.e[s], p = q.p[s], X = p[0] + e[0] - S0[12], Y = p[1] + e[1] - S0[13], Z = p[2] + e[2] - S0[14], c = i => (m[i] * X + m[i + 1] * Y + m[i + 2] * Z) / (m[i] * m[i] + m[i + 1] * m[i + 1] + m[i + 2] * m[i + 2] || 1);
             HH.lift16.limb(J, D, s, c(0), c(4), c(8), s ? q.out[1] : -q.out[0]); const i = s * 3; q.A[i] = J[0]; q.A[i + 1] = J[1]; q.A[i + 2] = J[2]; }
-          r = was.apply(this, arguments);
+          R.last = it === 2; r = was.apply(this, arguments);
           for (let s = 0; s < 2; s++) { if (!q.k[s]) continue; const h = HM.w[s ? 21 : 19], e = q.e[s], p = q.p[s], X = p[0] - h[12] + h[4] * PALM, Y = p[1] - h[13] + h[5] * PALM, Z = p[2] - h[14] + h[6] * PALM; q.miss[s] = Math.hypot(X, Y, Z); if (it < 2) { e[0] += X < -.1 ? -.1 : X > .1 ? .1 : X; e[1] += Y < -.1 ? -.1 : Y > .1 ? .1 : Y; e[2] += Z < -.1 ? -.1 : Z > .1 ? .1 : Z; } }
         }
         full = false; if (k0 > 0 && k0 < 1 || k1 > 0 && k1 < 1) r = was.apply(this, arguments); R.solved++; R.miss = Math.max(k0 === 1 ? q.miss[0] : 0, k1 === 1 ? q.miss[1] : 0);

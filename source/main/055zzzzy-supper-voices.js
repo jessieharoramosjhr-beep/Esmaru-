@@ -365,7 +365,7 @@ HH.supperVoice16=(()=>{
     let len=0;for(const [n,gap] of p[1])len+=gap+T(n)[4];
     const q=begin2(p[1]);
     // A paragraph with no voice of its own that follows a spoken one waits for it (not for a remembered line).
-    return {len,takes:p[1].map((c,k)=>({k,part:c[2],who:WHO[T(c[0])[0]]||'',say:T(c[0])[6]})),began:k=>q.done||q.started[k]!==undefined,shown:i=>{
+    return {len,takes:p[1].map((c,k)=>({k,part:c[2],who:WHO[T(c[0])[0]]||'',say:T(c[0])[6]})),mute:k=>{q.mute=(q.mute||0)|1<<k},began:k=>q.done||q.started[k]!==undefined,shown:i=>{
       let before=-1;
       for(let k=0;k<q.list.length;k++){if(q.list[k][2]===i)return q.done||q.started[k]!==undefined;if(q.list[k][2]<i&&!PAST.has(q.list[k][0]))before=k}
       return before<0||q.done||q.i>before||q.i===before&&q.started[before]>T(q.list[before][0])[4]-.25;
@@ -382,7 +382,7 @@ HH.supperVoice16=(()=>{
     if(q.t<0){q.t=Math.min(0,q.t+dt);return}
     if(q.started[q.i]===undefined){
       if(ok()&&AC.state==='running'&&!bufs.has(t[1])&&q.wait<1.2){q.wait+=dt;return}   // a slow network: give the take a moment
-      q.started[q.i]=0;q.n=voice(t,0);V.lastAfter=t[1];V.pages=(V.pages||0)+1;if(V.said.length<80)V.said.push(t[1]);
+      q.started[q.i]=0;q.n=q.mute>>q.i&1?null:voice(t,0);   /* mute: this line was given other words (055zzzzzzzy) */V.lastAfter=t[1];V.pages=(V.pages||0)+1;if(V.said.length<80)V.said.push(t[1]);
       if(q.n&&FAR.has(t[1])&&AC.createBiquadFilter){
         const f=q.far=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=1500;
         try{q.n.g.disconnect();q.n.g.connect(f);f.connect(q.n.p||master);q.n.g.gain.value*=.6}catch(_){}
@@ -397,7 +397,7 @@ HH.supperVoice16=(()=>{
         }catch(_){}
       }
     }else{
-      if(!q.n&&bufs.has(t[1])&&q.t<t[4]-.2&&ok()&&AC.state==='running')q.n=voice(t,q.t);   // back from a hidden tab
+      if(!q.n&&!(q.mute>>q.i&1)&&bufs.has(t[1])&&q.t<t[4]-.2&&ok()&&AC.state==='running')q.n=voice(t,q.t);   // back from a hidden tab
       // The sound leads: after a dropped frame the page catches up with the voice instead of trailing it.
       const step=Math.max(dt,q.n?(q.n.ended?t[4]:Math.min(t[4],AC.currentTime-q.n.at))-q.t:0);
       q.t+=step;q.started[q.i]+=step;
