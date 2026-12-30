@@ -11,7 +11,7 @@
      soaks     cloth drinks it until it is full, then passes it to the threads beside it, a little further down than up; hide takes little
      drips     where it reaches the finger tips, the hem or the underside, it hangs until a drop is heavy enough, then falls (055zzzzzh)
      dries     the wet film sets, the shine goes, and the red turns brown, quickly in the first hours and slowly over the days
-   The map is drawn on the skin, the sewn clothes, the loose skirts and capes, and on the bodies of Álvaro, Mateo and Lisuna. It stays until it
+   The map is drawn on the skin, the clothes cut in the game, the sewn clothes (055zzz7k, since 30 Dec 2026), the loose skirts and capes, and on the bodies of Álvaro, Mateo and Lisuna. It stays until it
    is washed off: a bath, the sea, a little by rain. It is in the save.
 
    Research and sources: docs/WOUNDS.md. [S] thin film flow; blood drying and browning; cloth drinks along its yarns and a plain weave spreads
@@ -104,6 +104,9 @@ HH.blood16 = (() => {
   /* ---------- the shaders of other modules take the same map; added as they are compiled, so those files stay as they are ---------- */
   const EX = [], EXT_VS = lp => `{float bn=floor(aJ.x+.5);vec3 bl=${lp};float wr=-9.;float wy=0.;if(bn<.5)wr=0.;else if(bn<1.5){wr=0.;wy=uWo.x;}else if(bn<2.5)wr=2.;else if(bn<3.5)wr=3.;else if(bn<4.5){wr=3.;wy=uWp.y;}else if(bn<5.5)wr=5.;else if(bn<6.5){wr=5.;wy=uWp.y;}else if(bn<7.5)wr=7.;else if(bn<8.5){wr=7.;wy=uWq.x;}else if(bn<9.5)wr=9.;else if(bn<10.5){wr=9.;wy=uWq.x;}else if(bn<11.5){wr=0.;wy=uWo.y;}else if(bn<12.5){wr=0.;wy=uWo.z;}else if(bn<13.5){wr=0.;wy=uWo.w;}else if(bn<14.5){wr=0.;wy=uWp.x;}else if(bn<15.5)wr=2.;else if(bn<17.5){wr=0.;bl.x+=bn<16.5?-uWq.w:uWq.w;wy=uWq.z;}else if(bn<18.5){wr=3.;wy=uWp.z;}else if(bn<19.5){wr=3.;wy=uWp.w;}else if(bn<20.5){wr=5.;wy=uWp.z;}else if(bn<21.5){wr=5.;wy=uWp.w;}else if(bn<23.5){wr=7.;wy=uWq.y;}else if(bn<25.5){wr=9.;wy=uWq.y;}else if(bn<40.5){wr=3.;wy=uWp.w-.07;}else{wr=5.;wy=uWp.w-.07;}vWq=vec4(bl+vec3(0.,wy,0.),wr);}`;
   const VU = 'uniform vec4 uWo,uWp,uWq;varying vec4 vWq;';
+  const LEADQ = `uniform vec3 uO[26];varying vec4 vRq;vec4 wQ;
+void wqSet(){vec3 a,b;float w=0.;if(vRq.w>.5){if(vRq.x<0.){a=uO[3];b=uO[19];w=3.;}else{a=uO[5];b=uO[21];w=5.;}}else if(vRq.w<-.5){if(vRq.y>uO[13].y){a=b=uO[2];w=2.;}else if(vRq.x<0.){a=uO[7];b=uO[22];w=7.;}else{a=uO[9];b=uO[24];w=9.;}}else{a=uO[0];b=uO[14];}
+ float d=a.y-b.y,t=abs(d)<.01?0.:clamp((a.y-vRq.y)/d,0.,1.);wQ=vec4(vRq.x-mix(a.x,b.x,t),vRq.y-a.y,vRq.z-mix(a.z,b.z,t),w);}`, SEWNQ = LEADQ.replace('uO[26]', 'uO[27]');
   function patch(vs, fs) {
     const one = (s, a, b, what) => { const n = s.split(a).length - 1; if (n !== 1) { M.patched.push('miss ' + what + ' x' + n); throw Error(what); } return s.replace(a, () => b); };
     if (/uBmT/.test(fs)) return null;
@@ -117,11 +120,15 @@ HH.blood16 = (() => {
       const v = one(vs, /void\s+main\s*\(\s*\)\s*\{/.exec(vs)[0], 'varying vec4 vRq;void main(){{float b=floor(aJ.x+.5);vRq=vec4(aP,b<1.5?0.:b<2.5?-1.:b<6.5?1.:b<10.5?-1.:b<14.5?0.:b<15.5?-1.:b<17.5?0.:b<21.5?1.:b<25.5?-1.:1.);}', 'lead vs');
       let f = one(fs, 'ro=mix(mix(ro,.75,dirt),.3,stain);', 'ro=mix(mix(ro,.75,dirt),.3,stain);if(uBm.x>.5||uWn>.5||uWd.x>0.||uWd.z>0.){wqSet();if(uBm.x>.5)c=bmBody(c,wQ,cl*.48,0.);wounds(c,1.-cl,cl,0.,0.,n);bmWet=max(bmWet,wWet);n=normalize(mix(n,ng,bmWet*.6));}', 'lead fs');
       f = one(f, 'uWet*.85);lsLight(', 'uWet*.85);ro=mix(ro,.17,bmWet*.9);lsLight(', 'lead wet'); const at = f.search(/void\s+main\s*\(/);
-      f = f.slice(0, at) + `uniform vec3 uO[26];varying vec4 vRq;vec4 wQ;
-void wqSet(){vec3 a,b;float w=0.;if(vRq.w>.5){if(vRq.x<0.){a=uO[3];b=uO[19];w=3.;}else{a=uO[5];b=uO[21];w=5.;}}else if(vRq.w<-.5){if(vRq.y>uO[13].y){a=b=uO[2];w=2.;}else if(vRq.x<0.){a=uO[7];b=uO[22];w=7.;}else{a=uO[9];b=uO[24];w=9.;}}else{a=uO[0];b=uO[14];}
- float d=a.y-b.y,t=abs(d)<.01?0.:clamp((a.y-vRq.y)/d,0.,1.);wQ=vec4(vRq.x-mix(a.x,b.x,t),vRq.y-a.y,vRq.z-mix(a.z,b.z,t),w);}` +
+      f = f.slice(0, at) + LEADQ +
         /* this skin is lit in real light, where the old body's near-black flesh went quite black: the inside of a cut stays wet and red */
         WOUND16_GL.replace('varying vec4 vWq;', '').split('vWq').join('wQ').replace('vec3(.43,.062,.045),vec3(.055,.006,.006)', 'vec3(.52,.095,.07),vec3(.20,.024,.022)') + BM16_GL + f.slice(at); M.patched.push('lead'); return [v, f, 'lead']; }
+    /* the sewn clothes (055zzz7k): doublets, shirts, coats, hose. Until 30 Dec 2026 a wound under them left them clean. The same sum from the point's place at rest as for the skins above, and the same map, so what a man bleeds soaks
+       through every layer at the same place, and a blade leaves its slit in them */
+    if (vs.includes('attribute vec3 aP;attribute vec4 aN,aU,aJ2,aW2;') && fs.includes('uniform sampler2D uFold,uF0')) {
+      const v = one(vs, /void\s+main\s*\(\s*\)\s*\{/.exec(vs)[0], 'varying vec4 vRq;void main(){{float b=floor(aJ.x+.5);vRq=vec4(aP,b<1.5?0.:b<2.5?-1.:b<6.5?1.:b<10.5?-1.:b<14.5?0.:b<15.5?-1.:b<17.5?0.:b<21.5?1.:b<25.5?-1.:b<27.5?1.:b<31.5?-1.:1.);}', 'sewn vs');
+      let f = one(fs, '#undef step\n', '#undef step\nif(uBm.x>.5||uWn>.5||uWd.x>0.||uWd.z>0.){float cw=fl>6.5?.55:fl>3.5?.45:1.;wqSet();if(uBm.x>.5){vec3 c0=c;c=bmBody(c,wQ,cw,0.);/* wool full of blood is dark red while it is wet and brown when it has dried, never black (Jessie, 24 Dec) */float q=clamp(1.-dot(c,vec3(1.))/max(dot(c0,vec3(1.)),.01),0.,1.);c=mix(c,mix(vec3(.23,.095,.06),vec3(.36,.035,.03),clamp(bmWet*2.5,0.,1.))*(.75+.45*n1),q*.72);}wounds(c,0.,1.,0.,0.,n);bmWet=max(bmWet,wWet);ro=mix(ro,.30,bmWet*.85);sh*=1.-bmWet;}', 'sewn fs');
+      const at = f.search(/void\s+main\s*\(/); f = f.slice(0, at) + SEWNQ + WOUND16_GL.replace('varying vec4 vWq;', '').split('vWq').join('wQ') + BM16_GL + f.slice(at); M.patched.push('sewn'); return [v, f, 'sewn']; }
     if (vs.includes('attribute vec3 aP,aN,aO;') && fs.includes('uSkin')) return mesh(vs, fs, 'aP', '0.', 'hands');
     if (fs.includes('uniform vec4 uPat,uMat,uHem,uX') && fs.includes('/* ---- light ---- */')) { let f = one(fs, '/* ---- light ---- */', 'if(uBm.x>.5&&uBq.y>.01&&isHair<.5){float bA=fract(1.-(uBq.x+vUV.x*uBq.y)*.1591549);c=bmLook(c,vec2(clamp(bA*128.,1.2,126.8),clamp(vK,1.2,206.)),mix(1.,.6,isHide),0.);}', 'cloth c'); f = one(f, 'vec3 col=c*lit*s*hemi*ao*warm', 'spec+=bmWet*(uSunC*pow(max(dot(n,normalize(Ld+V)),0.),56.)*.55*key+lit*.05*fz);vec3 col=c*lit*s*hemi*ao*warm', 'cloth wet'); const at = f.search(/void\s+main\s*\(/); f = f.slice(0, at) + 'uniform vec4 uBq;' + BM16_GL + f.slice(at); M.patched.push('cloth'); return [vs, f, 'cloth']; }
     return null;

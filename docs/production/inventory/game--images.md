@@ -5,10 +5,15 @@
 | Path | Bytes |
 |---|---:|
 | [game/images/esmaru-cover-1.0.jpg](../../../game/images/esmaru-cover-1.0.jpg) | 155337 |
-| [game/images/loading/loading-1.jpg](../../../game/images/loading/loading-1.jpg) | 226392 |
-| [game/images/loading/loading-2.jpg](../../../game/images/loading/loading-2.jpg) | 158681 |
-| [game/images/loading/loading-3.jpg](../../../game/images/loading/loading-3.jpg) | 204521 |
-| [game/images/loading/loading-4.jpg](../../../game/images/loading/loading-4.jpg) | 212264 |
+| [game/images/loading/boat-at-night.jpg](../../../game/images/loading/boat-at-night.jpg) | 139163 |
+| [game/images/loading/braid.jpg](../../../game/images/loading/braid.jpg) | 217616 |
+| [game/images/loading/bread-in-two.jpg](../../../game/images/loading/bread-in-two.jpg) | 154408 |
+| [game/images/loading/cave-eyes.jpg](../../../game/images/loading/cave-eyes.jpg) | 219463 |
+| [game/images/loading/hand-on-the-tree.jpg](../../../game/images/loading/hand-on-the-tree.jpg) | 195121 |
+| [game/images/loading/knife-and-bone.jpg](../../../game/images/loading/knife-and-bone.jpg) | 177878 |
+| [game/images/loading/prints-and-ship.jpg](../../../game/images/loading/prints-and-ship.jpg) | 198999 |
+| [game/images/loading/she-listens.jpg](../../../game/images/loading/she-listens.jpg) | 228610 |
+| [game/images/loading/supper.jpg](../../../game/images/loading/supper.jpg) | 180782 |
 | [game/images/opening/01-ruts.jpg](../../../game/images/opening/01-ruts.jpg) | 43382 |
 | [game/images/opening/02-stained-gold.jpg](../../../game/images/opening/02-stained-gold.jpg) | 47065 |
 | [game/images/opening/03-charter-thumb.jpg](../../../game/images/opening/03-charter-thumb.jpg) | 103531 |

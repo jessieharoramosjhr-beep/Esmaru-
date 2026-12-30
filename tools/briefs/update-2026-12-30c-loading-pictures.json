@@ -1,0 +1,74 @@
+{
+ "label": "E S M A R U   /   30 DECEMBER 2026   •   THE LOADING PICTURES",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Nine loading pictures, acted by our own people",
+   "sections": [
+    [
+     "What Jessie asked",
+     "“Use these as a reference. Don't actually use these. And try to capture all of these photos within the gameplays. Using the models as actors.” And: “Try to get the lighting in the photos as close as possible. You can change the lighting even if it doesn't look natural.”"
+    ],
+    [
+     "What stands there now",
+     "Nine pictures in place of the four painted ones: two hands and a braid on black sand; Lisuna listening behind a trunk; four pale fingers round a tree; supper on the mat; bread broken in two; his dagger in her fist; footprints and a ship upside down on the water; a boat coming in with a lantern; three pairs of eyes in the lava tube. A different one each time."
+    ],
+    [
+     "The rule",
+     "Reference pictures show what to aim for and are never game art. What the game shows is made in the game: its people, its island, its light."
+    ],
+    [
+     "Show without telling",
+     "The braid picture belongs to the morning Lisuna finds her friend on the beach. It shows two hands and a braid. Never a face, a body or a wound: whoever hasn't played it must not learn what happened."
+    ],
+    [
+     "How the light was matched",
+     "One main light where the reference has it, a dim fill, then colour. At night the lamps are a tenth of what one expects. Warm light on brown skin, never white: the living Keilan stay brown under a moon. The Pale have a bare scalp, sunken eyes and hollow cheeks."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "The studio: pictures, poses and scenes",
+   "sections": [
+    [
+     "What it is",
+     "A photographer's studio inside the game for the people who make it (HH.photo16, source/studio/, docs/PHOTO-MODE.md). It is a file of its own and is loaded only when it is opened, so play pays nothing for it."
+    ],
+    [
+     "A shot is a file",
+     "Every picture is one JSON file in tools/photo/shots/: place, lens, light, people, things. Change a number, take it again. tools/photo/shoot.cjs takes it from the command line."
+    ],
+    [
+     "Every pose is kept",
+     "A picture at its own size files the poses in it in game/studio/library.json, with their names. Look there before making a new pose, and commit the file. The nine pictures left seventeen."
+    ],
+    [
+     "Always the first picture",
+     "The loading screen had shown its first picture to everybody since it was made: with nothing kept yet the browser answers null, and +null is 0. Read a stored number only after asking whether there is one. One visit doesn't show such a fault; open the page a dozen times."
+    ],
+    [
+     "Still to come",
+     "Opening it inside a mission, moving through a mission like a video, freezing water, wind and fire each by itself, collision placed by hand, an Angles button. The list with its state is in docs/PHOTO-MODE.md."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Playtest-Screenshots.pdf": {
+   "title": "The nine loading pictures",
+   "images": [
+    [
+     "qa/photo/nine-loading-pictures.jpg",
+     "All nine, acted by the game's own people in its own world and taken in the studio."
+    ],
+    [
+     "qa/photo/loading-on-a-phone.jpg",
+     "How each one is cropped on an upright phone, with the title on it."
+    ],
+    [
+     "qa/photo/braid-low.jpg",
+     "The braid from lower down and closer: a second version, for Jessie to choose."
+    ]
+   ]
+  }
+ }
+}
