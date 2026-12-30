@@ -6,12 +6,12 @@ Task 96 on [the work sheet](unfinished-work.md). Branch `claude/happy-thompson-z
 |---|---|---|
 | Dragon trees | `055zzzzzzzzc-old-dragon-tree.js`, [DRAGON-TREE.md](research/DRAGON-TREE.md) | live, 1.14.73 |
 | Pots, baskets, stones | `055zzzzzzzzd-loose-things.js`, [LOOSE-THINGS.md](research/LOOSE-THINGS.md), `tests/loose-things.cjs` | live, 1.14.76 |
-| Everything drawn from flat boxes, the crate, and the two carved stones | `055zzzzzzzzf-carpentry.js`, [CASKS.md](research/CASKS.md), [CARVED-STONES.md](research/CARVED-STONES.md), `tests/carpentry.cjs` | with 1.14.78 |
-| The ground round the houses, and walls that are solid where their stones are | `055zzzzzzzs-under-the-bank.js`, `012` (steps go into the earth, stepping stones lie on it), `055zzzzzl`, `038`, `tests/house-ground.cjs` | with 1.14.78 |
-| Her eye by a wall | `cameraSolve104` in `025-charlab-96-debug-harness.js` | with 1.14.78 |
-| Tools and weapons in the hand, first and third person | `055zzzzzzzzg-tools-in-hand.js`, [TOOLS.md](research/TOOLS.md), `tests/tools-in-hand.cjs` | with 1.14.78 |
-| The fires: what they burn in, the flame, the ground round them, their shapes | `055zzzzzzzzh-fire-in-the-wood.js`, `055zzj-fire-look.js`, [FIRE.md](FIRE.md), `tests/fire-in-the-wood.cjs`, `tests/fire-look.cjs` | side branch, goes out after 1.14.78 |
-| Shapes of the old island cleared when a new one is made | `055zzzzzzzy-solids.js`, `tests/story-after-story.cjs` | with 1.14.78 |
+| Everything drawn from flat boxes, the crate, and the two carved stones | `055zzzzzzzzf-carpentry.js`, [CASKS.md](research/CASKS.md), [CARVED-STONES.md](research/CARVED-STONES.md), `tests/carpentry.cjs` | with 1.14.79 |
+| The ground round the houses, and walls that are solid where their stones are | `055zzzzzzzs-under-the-bank.js`, `012` (steps go into the earth, stepping stones lie on it), `055zzzzzl`, `038`, `tests/house-ground.cjs` | with 1.14.79 |
+| Her eye by a wall | `cameraSolve104` in `025-charlab-96-debug-harness.js` | with 1.14.79 |
+| Tools and weapons in the hand, first and third person | `055zzzzzzzzg-tools-in-hand.js`, [TOOLS.md](research/TOOLS.md), `tests/tools-in-hand.cjs` | with 1.14.79 |
+| The fires: what they burn in, the flame, the ground round them, their shapes | `055zzzzzzzzh-fire-in-the-wood.js`, `055zzj-fire-look.js`, [FIRE.md](FIRE.md), `tests/fire-in-the-wood.cjs`, `tests/fire-look.cjs` | side branch, goes out as 1.14.80 |
+| Shapes of the old island cleared when a new one is made | `055zzzzzzzy-solids.js`, `tests/story-after-story.cjs` | with 1.14.79 |
 | Throwing stones | `055zzzzzzzze-throwing.js` | in the game but off (`?throw=on`), not tested |
 | Finding what floats | `tools/place/floating.cjs` | works; the village is clean |
 | The workbench | `tools/place/bench.cjs` | works |
