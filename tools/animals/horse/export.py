@@ -154,11 +154,12 @@ for nm,ps in TK.items():
     li=[]
     for v,t,mat,u in ps:
         v=np.asarray(v,float);d,i=tr.query(v,k=6);w=1/(d+.01);w/=w.sum(1,keepdims=True);WW=(Wb[i]*w[:,:,None]).sum(1)
-        if nm in ('saddle','stirrup','tree'): WW[:]=0;WW[:,N['back']]=.80;WW[:,N['chest']]=.20                          # the tree is stiff
+        if nm in ('saddle','stirrup','bars','bow1','bow2','gauge'): WW[:]=0;WW[:,N['back']]=.80;WW[:,N['chest']]=.20                          # the tree is stiff
         elif nm in ('bags','blanket'): rs=[N[n] for n in ('pelvis','loin','back','chest')];q=np.zeros_like(WW);q[:,rs]=WW[:,rs]+1e-3;WW=q/q.sum(1,keepdims=True)
-        elif nm=='stand': WW[:]=0;WW[:,N['back']]=1
+        elif nm in ('stand','knife','needle','thread','straw'): WW[:]=0;WW[:,N['back']]=1
         elif nm in ('bridle','halter'): q=np.zeros_like(WW);jw=WW[:,N['jaw']]*(((v-HEAD_O)@HEAD_B)<-.10);q[:,N['head']]=1-jw;q[:,N['jaw']]=jw;WW=q
         g=np.cross(v[t[:,1]]-v[t[:,0]],v[t[:,2]]-v[t[:,0]]);n=np.zeros_like(v);[np.add.at(n,t[:,c],g) for c in range(3)];n=norm(n);out=np.array([(clay.field(*A,*(p+q*.004))-clay.field(*A,*(p-q*.004))) for p,q in zip(v[::7],n[::7])]).mean()
+        if nm in ('knife','needle','thread','straw'): out=np.einsum('ij,ij->i',v[t[:,0]],np.cross(v[t[:,1]],v[t[:,2]])).sum()      # held things: which way is out is asked of themselves
         if out<0: n=-n;t=t[:,::-1]
         j,w=four(WW);a=np.zeros(len(v),TD);a['p']=np.round(v*SC);a['m']=mat;a['n']=np.round(n*127);a['j']=j;a['w']=w;a['u']=np.round(u*255);r=int(round(u[:,0].max()*0+1));L_=np.linalg.norm(np.diff(v.reshape(-1,3)[:: max(1,int((u[:,0]==0).sum()))],axis=0),axis=1).sum();a['s']=min(65535,round(L_*1000));a['o']=np.round(np.clip(.35+.65*clay.many(*A,v+n*.02)/.02,.2,1)*255)
         tv.append(a);li.append(t+o2);o2+=len(v)
