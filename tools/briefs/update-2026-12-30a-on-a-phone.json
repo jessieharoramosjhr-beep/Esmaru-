@@ -1,0 +1,28 @@
+{
+ "label": "E S M A R U   /   30 DECEMBER 2026   •   ON A PHONE",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "On a phone: the edge of the screen, and sound nobody hears",
+   "sections": [
+    [
+     "Jessie's report",
+     "\"It keeps kicking me out, and I'm playing on iPhone 13.\" Running and crouching were mended in 1.14.58 and 1.14.59. Being thrown out has not been seen on our machines and its cause is not proven."
+    ],
+    [
+     "The edge of the screen (1.14.64)",
+     "Safari turns the page when a finger starts at the left or right edge, and the page's own touch setting does not stop it. While somebody is played, a finger within 32 pixels of either edge is held back from the browser. It still walks her, and buttons at the edge keep their click. Not tried on an iPhone."
+    ],
+    [
+     "Sound that is loaded for somebody",
+     "A voice is loaded when its person can speak, not at the first sound of any kind. Álvaro's 52 lines were 25 of 60 MB on the title and in Lisuna's story, where nobody plays him."
+    ],
+    [
+     "Measured",
+     "Twelve minutes of running, crouching and jumping on an iPhone profile: memory level, no picture longer than a quarter of a second in the open. The vision of a Time Cave still builds its city in one picture of 3 to 4 seconds, behind its dark: open."
+    ]
+   ]
+  }
+ }
+}
