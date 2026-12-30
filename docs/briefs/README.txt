@@ -229,3 +229,5 @@ plays there for now: Bible, Gameplay and Controller, Music, Reference Art and De
 29 December 2026 · Clothes: never through, and no undershirts. The Reference Art brief, the Game Bible and the Development Notes open with what the Keilan women wear and how clothes are kept from letting the body through (work sheet 80). See tools/briefs/update-2026-12-29l-clothes-through.json and docs/CLOTHING.md.
 
 30 December 2026 · The islanders' own goat. The Reference Art brief, the Game Bible, Gameplay and Controller and Development Notes open with one new goat for the whole game: what it is modelled on, its coats, how it moves, how it dies and is skinned (work sheet 46). See tools/briefs/update-2026-12-30b-the-goats.json and docs/animals/GOATS.md.
+
+30 December 2026 · The black bull. The Reference Art brief, the Game Bible, Gameplay and Controller and Development Notes open with the aurochs as it stands in the game: what it looks like (with the sheet the brief asked for), how it warns, charges and lets go, and the maker it shares with the goats (work sheet 92). See tools/briefs/update-2026-12-30c-the-black-bull.json and docs/animals/BULLS.md.
