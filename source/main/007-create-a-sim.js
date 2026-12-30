@@ -979,9 +979,10 @@ function drawViewModel(vb,sk,amb,fogNear,fogFar,fogCol){if(bmOn||IN.on||!running
     return}
   if(bow){const draw=CB.aim?Math.min(1,CB.aim.t/.85):0;const wood=[.33,.2,.09],str=[.85,.8,.68];const g=[-.17+draw*.07,-.12-(1-draw)*.07,.66];
     const top=[g[0]+.03,g[1]+.33,g[2]-.07],bot=[g[0]+.03,g[1]-.33,g[2]-.07],mt=[g[0]+.01,g[1]+.17,g[2]+.02],mb=[g[0]+.01,g[1]-.17,g[2]+.02];
-    vmSeg(g,mt,.022,wood,vb);vmSeg(mt,top,.016,wood,vb);vmSeg(g,mb,.022,wood,vb);vmSeg(mb,bot,.016,wood,vb);vmHand105({p:g,R:vmEuler(0,0,0)},-1,skin,vb,'bow');/* v1.12.14 claudeA: the bow hand closes round a wrapped riser */vmArm(g,-1,[-.06,-.2,-.24],skin,sleeve,[.3,.22,.15],vb);
-    const h=[g[0]+.05+draw*.07,g[1]-.01,g[2]-.06-draw*.3];vmSeg(top,h,.004,str,vb);vmSeg(h,bot,.004,str,vb);
-    if(draw>.04||CB.aim){vmSeg(h,[g[0]+.005,g[1]+.005,g[2]+.2],.011,[.55,.42,.26],vb);vmSeg([g[0]+.004,g[1]+.004,g[2]+.17],[g[0]+.003,g[1]+.003,g[2]+.23],.022,[.62,.64,.66],vb)}
+    const h=[g[0]+.05+draw*.07,g[1]-.01,g[2]-.06-draw*.3],own=HH.tools16&&HH.tools16.bow&&HH.tools16.bow(g,mt,top,mb,bot,h,draw>.04||!!CB.aim,vb,null,fogCol,200,400),sg=own?()=>{}:vmSeg;/* 055zzzzzzzzg: a real bow; the sticks only if it cannot be drawn */
+    sg(g,mt,.022,wood,vb);sg(mt,top,.016,wood,vb);sg(g,mb,.022,wood,vb);sg(mb,bot,.016,wood,vb);vmHand105({p:g,R:vmEuler(0,0,0)},-1,skin,vb,'bow');/* v1.12.14 claudeA: the bow hand closes round a wrapped riser */vmArm(g,-1,[-.06,-.2,-.24],skin,sleeve,[.3,.22,.15],vb);
+    sg(top,h,.004,str,vb);sg(h,bot,.004,str,vb);
+    if(draw>.04||CB.aim){sg(h,[g[0]+.005,g[1]+.005,g[2]+.2],.011,[.55,.42,.26],vb);sg([g[0]+.004,g[1]+.004,g[2]+.17],[g[0]+.003,g[1]+.003,g[2]+.23],.022,[.62,.64,.66],vb)}
     vmHand105({p:h,R:vmEuler(-.2,0,0)},1,skin,vb,'draw');/* the string in the crease of three fingers */vmArm(h,1,[.12,-.12,-.16],skin,sleeve,[.3,.22,.15],vb);return}
   const pose=vmPose();const G={p:pose.p,R:vmEuler(pose.r[0],pose.r[1],pose.r[2])};const ty=w.tool.type,tier=w.tool.tier;const metal=tier===1?[.55,.4,.24]:tier===2?[.55,.56,.58]:[.82,.86,.9],wood=[.4,.27,.14],dark=[.2,.16,.12];
   /* v105 claudeB: a mitten hand closed on the grip */vmHand105(G,1,skin,vb);vmArm(G.p,1,null,skin,sleeve,[.3,.22,.15],vb);
