@@ -1,0 +1,15 @@
+{
+ "about": "Who works on which part of the island. Change your part here, run python3 tools/place/claims.py, push both files. state: claimed, done or free.",
+ "parts": [
+  {"n": 1, "name": "Lisuna's village", "x": 168, "z": 168, "r": 44, "state": "claimed", "who": "Claude, row 96", "since": "30 Dec 2026", "label": [168, 142]},
+  {"n": 2, "name": "Her rock and the south-west shore", "x": 84, "z": 226, "state": "free", "label": [84, 200]},
+  {"n": 3, "name": "The west woods", "x": 64, "z": 148, "state": "free", "label": [66, 143]},
+  {"n": 4, "name": "The river and the north-west", "x": 106, "z": 90, "state": "free", "label": [92, 100]},
+  {"n": 5, "name": "Himal and the north meadow", "x": 168, "z": 70, "state": "free", "label": [172, 58]},
+  {"n": 6, "name": "The black north-east", "x": 240, "z": 68, "state": "free", "label": [238, 78]},
+  {"n": 7, "name": "The east woods", "x": 230, "z": 130, "state": "free", "label": [236, 122]},
+  {"n": 8, "name": "The cinder fields", "x": 221, "z": 190, "state": "free", "label": [238, 184]},
+  {"n": 9, "name": "The pale east shore", "x": 250, "z": 224, "state": "free", "label": [248, 212]},
+  {"n": 10, "name": "The south woods", "x": 160, "z": 246, "state": "free", "label": [160, 244]}
+ ]
+}

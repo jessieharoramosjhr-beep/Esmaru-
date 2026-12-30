@@ -6,6 +6,8 @@ This is the standard for every change, by Claude or any other agent. The rules b
 
 Open [Unfinished work and agent claims](docs/unfinished-work.md) before starting and follow [the checkpoint instructions](AGENTS.md#keep-the-unfinished-work-sheet-current). Claim the task immediately. Update and push the sheet as you work, after each meaningful change, test run or blocker, and before any pause or handover. Always leave the last working state, what failed or remains untested, the branch and checkpoint, and one concrete next step. Keep the detailed handoff too. Do not wait until the task is finished.
 
+**Working on a place? Claim it on the map** (Jessie, 30 Dec 2026: "highlight the village part that you're working on, and then put it on the tracker so that if another agent starts to do the same work but on a different part of the island, they can do the same thing, like claim that part. So that they work only on that part."). The map and how to claim: [docs/place-map/README.md](docs/place-map/README.md).
+
 **Every 5 minutes** (Jessie, 27 Dec 2026: "make sure to update the tracker every 5 minutes"). While you are working, your row is never older than five minutes: the time, what is done, what is running, what comes next.
 
 **Other people's rows too** (Jessie, 28 Dec 2026: "Push to main as you finish anything, check to see to if you're changed have anything to with other task and if so add notes for them, off if you did it take it off"). Before each push to main go through the whole sheet: whatever your change touches gets a short note in that task's row (what changed, which file, what to watch), and what you finished moves to the completion log.
