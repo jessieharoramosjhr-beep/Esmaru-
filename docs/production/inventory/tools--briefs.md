@@ -139,4 +139,5 @@
 | [tools/briefs/update-2026-12-30b-horses.json](../../../tools/briefs/update-2026-12-30b-horses.json) | 3106 |
 | [tools/briefs/update-2026-12-30b-the-goats.json](../../../tools/briefs/update-2026-12-30b-the-goats.json) | 7372 |
 | [tools/briefs/update-2026-12-30c-loading-pictures.json](../../../tools/briefs/update-2026-12-30c-loading-pictures.json) | 3803 |
+| [tools/briefs/update-2026-12-30d-studio-in-a-mission.json](../../../tools/briefs/update-2026-12-30d-studio-in-a-mission.json) | 2993 |
 | [tools/briefs/update-2026-12-30d-wild-horses-saddle.json](../../../tools/briefs/update-2026-12-30d-wild-horses-saddle.json) | 6909 |

@@ -72,7 +72,11 @@ if not parts:
 joined = D / '.joined.tmp.js'
 with open(joined, 'w', encoding='utf-8', newline='') as out:
     for p in parts:
-        out.write(p.read_text(encoding='utf-8'))
+        text = p.read_text(encoding='utf-8')
+        if '/*SOLIDS16*/' in text:   # the shapes laid round things by hand in the studio (055zzzzzzzy-solids.js)
+            kept = D / 'studio/solids.json'
+            text = re.sub(r'/\*SOLIDS16\*/.*?/\*END\*/', lambda m: json.dumps(json.loads(kept.read_text(encoding='utf-8')), separators=(',', ':')) if kept.exists() else '[]', text, count=1)
+        out.write(text)
 
 # 2. Compress whitespace only. Names are kept because hooks and QA look functions up by name.
 t = D / '.build.tmp'

@@ -110,7 +110,7 @@
 | [tests/horse-game.cjs](../../../tests/horse-game.cjs) | 10395 |
 | [tests/horse-look.cjs](../../../tests/horse-look.cjs) | 12252 |
 | [tests/horses-saddle.cjs](../../../tests/horses-saddle.cjs) | 19551 |
-| [tests/horses-tame.cjs](../../../tests/horses-tame.cjs) | 12459 |
+| [tests/horses-tame.cjs](../../../tests/horses-tame.cjs) | 13635 |
 | [tests/houses-check.cjs](../../../tests/houses-check.cjs) | 5227 |
 | [tests/hunger-body.cjs](../../../tests/hunger-body.cjs) | 24570 |
 | [tests/island-life.cjs](../../../tests/island-life.cjs) | 3188 |
@@ -189,7 +189,9 @@
 | [tests/paths-check.cjs](../../../tests/paths-check.cjs) | 10227 |
 | [tests/people-look.cjs](../../../tests/people-look.cjs) | 13708 |
 | [tests/pet-rigs.cjs](../../../tests/pet-rigs.cjs) | 1326 |
+| [tests/photo-mission.cjs](../../../tests/photo-mission.cjs) | 9496 |
 | [tests/photo-mode.cjs](../../../tests/photo-mode.cjs) | 5074 |
+| [tests/photo-solid.cjs](../../../tests/photo-solid.cjs) | 13547 |
 | [tests/place-sound-part.cjs](../../../tests/place-sound-part.cjs) | 10339 |
 | [tests/place-sound.cjs](../../../tests/place-sound.cjs) | 1095 |
 | [tests/plain-rules.cjs](../../../tests/plain-rules.cjs) | 15606 |

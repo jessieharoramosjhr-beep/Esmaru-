@@ -59,7 +59,7 @@ Scripts only; none of these is built, and each waits for Jessie's read.
 | [What You Paid For](mateo/ash-vale/what-you-paid-for/) | Gil wants Tavi back | dialogue sheet |
 | [Four Men](mateo/ash-vale/four-men/) | the camp looks for whoever killed Gil | dialogue sheet |
 
-Played on either road, and built (1.14.68). The story in it waits for Jessie's yes:
+Played on either road, and built (1.14.69). The story in it waits for Jessie's yes:
 
 | Part | When | Voices |
 |---|---|---|
