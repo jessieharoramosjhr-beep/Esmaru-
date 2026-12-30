@@ -88,6 +88,18 @@ Jessie, 28 Dec 2026: "The offline version of the game is also not up to date lik
   touched, so presses before that are ignored. The first tap focuses the page.
   - **Gap:** no source covers Home Screen apps specifically. Only Jessie's phone can confirm it.
 
+## The edge of the screen (`055zzzB` part 5, 1.14.64)
+Jessie, 29 Dec 2026, iPhone 13: "every time I try to run … It keeps kicking me out." The cause is **not proven**; this is one way it can happen, closed.
+- [S] In Safari a finger that starts at the left or right edge and moves inward turns the page back or forward. `touch-action: none`, which the game has, does not stop it
+  ([WebKit bug 239416](https://lists.webkit.org/pipermail/webkit-unassigned/2022-April/1031543.html)).
+- [S] From iOS 13.4 a `touchstart` that is held back (`preventDefault`, not passive) at the edge does stop it ([PQINA, "Blocking navigation gestures on iOS 13.4"](https://pqina.nl/blog/blocking-navigation-gestures-on-ios-13-4)).
+- [G] The left thumb that walks her comes down near that edge, and most when it pushes to run. As an app on the Home Screen there is usually no page to go back to, so there it should not have happened.
+- During play a finger within 32 px of either edge is held back. It still walks her; buttons and lists at the edge keep their click; the title and the menus are as before. `tests/screen-edge.cjs`.
+- **Gaps:** not tried on an iPhone. The swipe up from the lower edge, which leaves for the Home Screen, belongs to the phone, and we found no way for a page to hold it back.
+
+What else was looked at for the same report: on an iPhone profile twelve minutes of running, crouching and jumping leave the memory level (graphics buffers between 235 and 335 MB, the game's own memory about 90 MB), no page errors,
+no lost graphics. A fall at a run cost three and a half times as much for a day, so missions ended in "Mission failed"; that was mended in 1.14.58.
+
 ## The page on the left side (`055zzzB`)
 - **[S] iOS can keep a stale size.** Opened or turned to landscape, iOS can report the old portrait size in resize and
   orientation handlers, and Home Screen apps have had their own landscape layout bugs.
