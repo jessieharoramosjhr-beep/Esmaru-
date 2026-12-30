@@ -249,7 +249,7 @@ function hideHalf111(o, sd, D, zc, mode, coat, dk, F, inside) {
   const outC = (p, j) => { const k = .88 + .24 * noise111(p[0] * 40, p[1] * 40, p[2] * 40), dark = sst111(.75, 1, j / NA) * .25; return mul111(mix111(coat, dk, dark), k); }; /* paler or darker toward the belly */
   const inC = p => { const sp = hash111(p[0] * 500 | 0, p[1] * 500 | 0, p[2] * 500 | 0) > .975 ? .55 : 0; return mix111(mul111(F.inner, .94 + .1 * noise111(p[0] * 50, p[1] * 50, p[2] * 50)), [.5, .06, .06], sp); };
   for (let i = 0; i < NZ; i++) { const zi = -L * .5 + L * i / NZ, zi1 = -L * .5 + L * (i + 1) / NZ; if (zc != null && zi1 > zc + 1e-4) continue;
-    for (let j = 0; j < NA; j++) {
+    for (let j = 0; j < NA; j++) { if (o.flap16 && (j + 1) / NA <= 1 - D) continue; /* GOAT16 (055zzzzzzzx) draws the hide that is still on the body itself */
       const q0 = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j], [i + 1, j + 1], [i, j + 1]], q = sd < 0 ? [q0[0], q0[2], q0[1], q0[3], q0[5], q0[4]] : q0; /* a mirrored half winds the other way: swap so each face shows on its own side */
       for (const [a, b] of q) { const p = P[a][b], nn = N(a, b); if (inside) put(p, nn, inC(p), 3, a * .05, b * .05); else put(p, nn, outC(p, b), 0, a * L / NZ, b * .03); }
       for (const [a, b] of [q[0], q[2], q[1], q[3], q[5], q[4]]) { const p = P[a][b], nn = N(a, b); const pi = [p[0] - nn[0] * th, p[1] - nn[1] * th, p[2] - nn[2] * th]; if (inside) put(pi, nn.map(v => -v), outC(p, b), 0, a * .05, b * .03); else put(pi, nn.map(v => -v), inC(p), 3, a * .05, b * .05); } } }
@@ -271,10 +271,9 @@ function headParts111(W, type, hp, hd, o, coat, dk, K, side, hung) {
   for (const s2 of [-1, 1]) {
     if (coat) { /* ears, lying back along the neck */ const ep = at(Lh * .12, s2 * R * .78, R * .45), ed = nrm111([-hd[0] * .7 + sx[0] * s2 * .6 + up[0] * .2, -hd[1] * .7 + sx[1] * s2 * .6 + up[1] * .2, -hd[2] * .7 + sx[2] * s2 * .6 + up[2] * .2]);
       fd111(seg111(W, ep, ed, R * .28, (o.ear || R * .7) * .9), coatUnit111(dk || coat)); }
-    if (type === 'goat72' || type === 'aurochs72') { /* horns: from the poll, sweeping back (goat) or out and forward (bull) */
-      const goat = type === 'goat72', hl = goat ? Lh * .9 : Lh * .75, hr = R * (goat ? .2 : .24); let p = at(Lh * .18, s2 * R * .42, R * .82);
-      for (let k = 0; k < 3; k++) { const d = goat ? nrm111([-hd[0] * (1 + k * .4) + up[0] * (.9 - k * .5) + sx[0] * s2 * .25, -hd[1] * (1 + k * .4) + up[1] * (.9 - k * .5) + sx[1] * s2 * .25, -hd[2] * (1 + k * .4) + up[2] * (.9 - k * .5) + sx[2] * s2 * .25])
-          : nrm111([sx[0] * s2 * (1 - k * .3) + hd[0] * k * .5 + up[0] * .3, sx[1] * s2 * (1 - k * .3) + hd[1] * k * .5 + up[1] * .3, sx[2] * s2 * (1 - k * .3) + hd[2] * k * .5 + up[2] * .3]);
+    if (type === 'aurochs72') { /* horns: from the poll, out and forward */
+      const hl = Lh * .75, hr = R * .24; let p = at(Lh * .18, s2 * R * .42, R * .82);
+      for (let k = 0; k < 3; k++) { const d = nrm111([sx[0] * s2 * (1 - k * .3) + hd[0] * k * .5 + up[0] * .3, sx[1] * s2 * (1 - k * .3) + hd[1] * k * .5 + up[1] * .3, sx[2] * s2 * (1 - k * .3) + hd[2] * k * .5 + up[2] * .3]);
         const l = hl / 3; fd111(seg111(W, p, d, hr * (1 - k * .28), l * 1.05), hornUnit111()); p = [p[0] + d[0] * l, p[1] + d[1] * l, p[2] + d[2] * l]; } }
     if (coat) fd111(seg111(W, at(Lh * .38, s2 * R * .74, R * .3), nrm111([hd[0] + sx[0] * s2 * .2, hd[1] + sx[1] * s2 * .2, hd[2] + sx[2] * s2 * .2]), .004 + R * .02, R * .3), K.line); /* the closed eye */
   }
@@ -286,7 +285,7 @@ function neckDir111(hung) { return hung ? [0, 0, -1] : [0, .41, -.91]; }
 function livingHead111(W, e, M, coat, dk, hung, side, neckToo) {
   const o = M._o, X = M._x, B = M; if (!B.head || !B.neck) return false;
   if (typeof HMS !== 'undefined' && !HMS.on && !hmBegin(e.x, e.y, e.z)) return false;
-  let c = coat, d = dk; if (X === 'goat' && typeof GOATCOAT82 !== 'undefined' && e.coat82 != null) { const k = GOATCOAT82[e.coat82]; if (k) { c = k[0]; d = k[1]; } }
+  const c = coat;
   const N = mM(W, mT(0, o.belly * 1.05, -o.len * .42), mRx(hung ? -Math.PI / 2 : -1.15));
   if (neckToo) hm(N, null, B.neck, c, .3);
   if (X === 'aurochs' && neckToo) hm(mM(N, mT(0, o.neck * .2, .12)), null, B.dewlap, c, .2);
@@ -294,13 +293,10 @@ function livingHead111(W, e, M, coat, dk, hung, side, neckToo) {
   hm(Hd, null, B.head, c, .3);
   if (X === 'aurochs') { hm(mM(Hd, mT(0, -o.headR * .12, -o.head * .88)), null, B.muzzle, [.38, .35, .32], .25); hm(mM(Hd, mT(0, o.headR * .85, -o.head * .02)), null, B.curl, [.16, .11, .08], .1); }
   if (X === 'wolf' && B.muzzle) hm(mM(Hd, mT(0, -o.headR * .35, -o.head * .7)), null, B.muzzle, mix111(c, [.72, .68, .6], .6), .2);
-  if (X === 'goat' && B.beard) hm(mM(Hd, mT(0, -o.headR * .7, -o.head * .72), mRx(.5)), null, B.beard, d, .1);
-  const herd = X === 'goat' && (e.penHome82 || e.herd81 || e.coat82);
   for (const sd of [-1, 1]) {
     hm(mM(Hd, mT(sd * o.headR * .5, o.headR * .35, -o.head * .35), mS(1.15, .3, 1.1)), null, B.eye, mul111(c, .55), .2); /* the lid, shut */
     if (B.ear) hm(mM(Hd, mT(sd * o.headR * .55, o.headR * .62, o.head * .1), mRz(-sd * .9), mRx(.75)), null, B.ear, c, .2); /* fallen back */
     if (X === 'aurochs' && B.hornR) hm(mM(Hd, mT(sd * o.headR * .62, o.headR * .78, -o.head * .05), mRz(-sd * 1.5708)), null, sd > 0 ? B.hornR : B.hornL, [.8, .74, .6], .35);
-    else if (X === 'goat' && B.hornR) hm(mM(Hd, mT(sd * o.headR * .35, o.headR * .9, o.head * .05), mRz(-sd * .25)), null, herd ? (sd > 0 ? B.hornRs : B.hornLs) : (sd > 0 ? B.hornR : B.hornL), [.42, .36, .28], .3);
     else if (X === 'deer' && B.beam && (e.q72 || 1) > 1) { const big = (e.q72 || 1) === 3, Bm = mM(Hd, mT(sd * o.headR * .45, o.headR * .9, o.head * .05), mRz(-sd * .42), mRx(.35)), sc = big ? 1 : .45; hm(mM(Bm, mS(sc, sc, sc)), null, B.beam, [.78, .72, .6], .3); if (big) for (const [k, a] of [[.12, -.9], [.26, -.75], [.4, -.6]]) hm(mM(Bm, mT(0, k, 0), mRx(a)), null, B.tine, [.78, .72, .6], .3); }
     else if (e.type === 'boar72' && B.horn) hm(mM(Hd, mT(sd * o.snoutR * .9, -o.headR * .15, -o.head * .78), mRz(-sd * .35), mRx(-.25)), null, B.horn, [.9, .86, .76], .3); /* the tusks, at the snout */
   }
@@ -364,7 +360,7 @@ function drawBigCarc111(e, M, coat, dk, t) {
     /* the open belly and the guts beside it */
     const gut = C.gut || 0; if (gut > 0) { const q = pf(0); fd111(mM(W, mT(0, q.cy - q.ry * .86, L * .02), mS(g * .3 * Math.min(1, gut * 2), g * .14, L * .36 * Math.min(1, gut * 3))), K.cavity);
       const G = hung ? groundW(S.hang.x, surfaceY(S.hang.x, S.hang.z), S.hang.z) : groundW(e.x, e.y, e.z), gk = Math.min(1, gut * 1.6), off = hung ? 0 : g * 1.9 * side;
-      const big = e.type === 'aurochs72' || e.type === 'goat72' || e.type === 'deer'; /* ruminants: the great paunch */
+      const big = e.type === 'aurochs72' || e.type === 'deer'; /* ruminants: the great paunch */
       if (big) fd111(mM(G, mT(off, g * .5 * gk, .05), mS(g * .75 * gk, g * .75 * gk, g * .75 * gk)), K.rumen);
       for (let i = 0; i < 6; i++) fd111(mM(G, mT(off + Math.cos(i * 2.1) * g * .5, g * .12, -.1 + Math.sin(i * 2.1) * g * .5), mRy(i * 1.3), mS(g * .3 * gk, g * .3 * gk, g * .3 * gk)), K.coil);
       if (gut > .5) { fd111(mM(G, mT(off + g * .7, g * .08, -g * .6), mS(g * .42, g * .42, g * .42)), K.liver); fd111(mM(G, mT(off - g * .5, g * .1, -g * .8), mS(g * .35, g * .35, g * .35)), K.lung); } }

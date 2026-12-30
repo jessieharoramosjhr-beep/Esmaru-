@@ -84,16 +84,14 @@ HH.animalRot16 = (() => {
     const r = e && e.rot16a;
     if (!r || !r.L || !isCarc(e) || (r.add16 || 0) < 4 || typeof FCOAT72 === 'undefined' || !FCOAT72[e.type]) return old.apply(this, arguments);
     const col = FCOAT72[e.type], L = r.L, leather = (r.dry16 || 0) > .55;
-    // Herd and wild goats take their coat from GOATCOAT82 (012, 054f), everything else from FCOAT72: swap whichever is used.
-    const gi = e.type === 'goat72' && typeof GOATCOAT82 !== 'undefined' && e.coat82 != null && GOATCOAT82[e.coat82] ? e.coat82 : -1, gcol = gi >= 0 ? GOATCOAT82[gi] : null;
-    const src = gcol || col;
-    tint(C0, src[0], L, leather); tint(C1, src[1], L, leather);
-    FCOAT72[e.type] = PAIR; if (gcol) GOATCOAT82[gi] = PAIR;
+    // The goat rots on its own body (GOAT16, 055zzzzzzzx, reads rot16a itself); this is everything else.
+    tint(C0, col[0], L, leather); tint(C1, col[1], L, leather);
+    FCOAT72[e.type] = PAIR;
     const sz = e.sz111, ea = e.eaten111;
     e.sz111 = (sz || 1) * (1 + .14 * Math.max(0, L[3]));           // the bloat
     if (L[2] > 1) e.eaten111 = Math.max(ea || 0, .45 + .35 * clamp(L[2] - 1, 0, 1)); // sunk to hide and bone
     STATS.drawn++;
-    try { return old.apply(this, arguments); } finally { FCOAT72[e.type] = col; if (gcol) GOATCOAT82[gi] = gcol; e.sz111 = sz; e.eaten111 = ea; }
+    try { return old.apply(this, arguments); } finally { FCOAT72[e.type] = col; e.sz111 = sz; e.eaten111 = ea; }
   }; }
   // ---------- a stain under it, and flies while there is flesh (stateless: positions from time) ----------
   HH.on('drawProps:filter', function (r) {
