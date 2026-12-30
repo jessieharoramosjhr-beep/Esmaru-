@@ -537,7 +537,8 @@ ${rp?`<button data-p="leave">Leave the replay<small>${from?.slot?'Back to your o
     let ok=false;launching=true;
     try{ok=startCampaign70('firstLight')!==false}catch(e){note(e)}
     finally{launching=false;restoreLast(st.from)}
-    if(!ok){setState(null);HH.firstNight.stage(null);busy=false}
+    if(!ok){setState(null);HH.firstNight.stage(null)}
+    busy=false;   // it has begun: from here another one can be chosen (until 30 Dec 2026 the button did nothing in a replay)
     return ok;
   }
   function whenTitle(fn){
