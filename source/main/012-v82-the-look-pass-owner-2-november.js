@@ -293,7 +293,8 @@ function cover16() {
   for (const g of SC82.grid.values()) {
     const dx = g.x - fx, dz = g.z - fz; if (dx * dx + dz * dz > D * D) continue;
     if (!frusSphere(g.x, g.y + 1, g.z, 8)) continue;
-    if (g.ver !== ver) { g.ver = ver; for (const it of g.items) gcValid82(it); }
+    const c16 = chunks[(g.x >> 4) + (g.z >> 4) * NCX], ver16 = ver + (c16 && c16.rootN16 || 0) * 1e-3;   /* and when this piece of ground has been built anew */
+    if (g.ver !== ver16) { g.ver = ver16; for (const it of g.items) gcValid82(it); }
     for (const it of g.items) {
       if (!it.ok) continue; const ex = it.x - fx, ez = it.z - fz, far = GC82[it.k].far * q;
       if (ex * ex + ez * ez > far * far) continue;

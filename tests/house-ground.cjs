@@ -3,10 +3,11 @@
      holes    the finder (tools/place) goes round every house of the village: nowhere can one look in under the bank or the steps
      as it was   with the raised land switched off the same finder finds the holes: the check sees what it is there to see
      feet     what is drawn is what one stands on, all round every house
+     stones   the loose stones of the island are dug into the slope they lie on
      climb    a body is walked up to every house from 36 sides and is nowhere held up by a lip nobody sees
      pad      behind three houses the stick walks her up the slope to the wall: she never sinks in, never hangs in the air, the stones stop her where they are drawn, her eye stays by her head; and in by the door
      paint    rock is painted only where the land as drawn is steep
-   Run from the repository root: node tests/house-ground.cjs   (PART=holes|feet|climb|pad|paint|look for one) */
+   Run from the repository root: node tests/house-ground.cjs   (PART=holes|feet|stones|climb|pad|paint|look for one) */
 process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.env.SEED = process.env.SEED || '905357006';   /* the story's own island; SEED=… for another */  process.argv[2] = 'First Light';
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'house-ground'), PART = process.env.PART || 'all', on = p => PART === 'all' || PART === p; fs.mkdirSync(OUT, { recursive: true });
 const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 600000);
@@ -37,6 +38,12 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   if (on('feet')) {
     const r = await J(`(()=>{const o={n:0,off:0,worst:0,at:null,err:HH.underBank16.err};for(const h of ${HOUSES}){const cx=h.x+MID81+.5,cz=h.z+MID81+.5;for(let k=0;k<72;k++)for(let r=8.9;r<13;r+=.37){const a=k/72*6.2832,x=cx+Math.sin(a)*r,z=cz+Math.cos(a)*r,y=terrainPoint111(x,z),d0=HH.rooted16.at(x,z),d=Math.max(d0,HH.underBank16.bank(x,z));/* the bank of the house lies over the land */if(y===null||d!==d||!natCol(Math.floor(x),Math.floor(z))||HH.crags16.steep(Math.floor(x),Math.floor(z))&&!HH.underBank16.raised(Math.floor(x),Math.floor(z)))continue;o.n++;const e=Math.abs(y-d);if(e>.12)o.off++;if(e>o.worst){o.worst=+e.toFixed(2);o.at=[+(x-cx).toFixed(1),+(z-cz).toFixed(1),h.name]}}}return o})()`);
     console.log('   ', JSON.stringify(r)); ok(!r.err && r.n > 800 && r.off / r.n < .02, 'what is drawn round the houses is what one stands on (' + r.off + ' of ' + r.n + ' places differ by more than a hand)');
+  }
+
+  /* the island's loose stones lie in the ground: the rim of none of them is more than a hand over the ground that is drawn (152 of 588 were, some by a metre) */
+  if (on('stones')) {
+    const r = await J(`(()=>{const o={n:0,hang:0,steep:0,worst:0,at:null},at=HH.rooted16.at;for(const g of SC82.grid.values())for(const it of g.items){if(it.k!=='rock')continue;const y0=at(it.x,it.z);if(y0!==y0)continue;gcValid82(it);if(it.steep)o.steep++;if(!it.ok)continue;o.n++;let lo=9e9;for(let a=0;a<6.2;a+=.785){const y=at(it.x+Math.cos(a)*.6*it.s,it.z+Math.sin(a)*.6*it.s);if(y===y&&y<lo)lo=y}const gap=it.y-lo;if(gap>.10)o.hang++;if(gap>o.worst){o.worst=+gap.toFixed(2);o.at=[+it.x.toFixed(1),+it.z.toFixed(1),+it.s.toFixed(2)]}}return o})()`);
+    console.log('   ', JSON.stringify(r)); ok(r.n > 150 && !r.hang, 'no loose stone sticks out into the air: ' + r.n + ' stones, the worst rim ' + r.worst + ' m over the ground; ' + r.steep + ' places are too steep to hold one');
   }
 
   /* a body is walked up to every house from 36 sides in steps of 5.5 cm. Where it gets to the stones it must have gone at her own pace, unless something stands in the way: a lip nobody sees in the ground under the feet shows as creeping */

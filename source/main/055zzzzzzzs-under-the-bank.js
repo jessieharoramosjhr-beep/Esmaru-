@@ -125,6 +125,16 @@ HH.underBank16 = (() => {
   { const was = bodyBlocked111; bodyBlocked111 = function () { body++; try { return was.apply(this, arguments); } finally { body--; } }; }
   { const was = terrainPoint111; terrainPoint111 = function (x, z) { const r = was.apply(this, arguments); if (r === null || !near || IN.on) return r; const k = M.bank(x, z); return k > r && k - r < 1.2 ? k : r; }; }
   { const was = terrainSupport111; terrainSupport111 = function (x, z, hw) { let r; body++; try { r = was.apply(this, arguments); } finally { body--; } if (r === null || !near || IN.on) return r; const k = M.bank(x, z); return k > r && k - r < 1.2 ? k : r; }; }
+  /* A loose stone lies in the ground, not on it (30 Dec 2026). It was dug in by a set share of its height only, so on a slope 152 of 588 stones round the vale stuck out into the air on their low side, some by more than a
+     metre (Jessie: "Look for any floating plants, houses, stones, objects, and fix that!"). Now its rim is nowhere more than a finger over the ground that is drawn (055zzzzzs), a third of its height stays above the
+     middle, it is smaller where that cannot be, and where the slope is too steep for even half of it to hold there is no loose stone: it would have rolled down. Worked out again only when its ground is built anew. */
+  const seat = it => {
+    const at = HH.rooted16 && HH.rooted16.at, c = chunks[(it.cx >> 4) + (it.cz >> 4) * NCX], v = c && c.root16 ? c.rootN16 : -1; if (!at || v < 0) return; if (it.rv === v) { if (it.y16 !== undefined) it.y = it.y16; return; } it.rv = v; it.y16 = undefined;
+    if (it.s0 === undefined) { it.s0 = it.s; it.sy0 = it.sy; } it.s = it.s0; it.sy = it.sy0; it.steep = false; const base = at(it.x, it.z); if (base !== base) return;
+    let k = 1, drop = 0; for (let n = 0; n < 3; n++) { let lo = base; const a = .66 * it.s0 * k; for (let i = 0; i < 8; i++) { const g = at(it.x + Math.cos(i * .7854) * a, it.z + Math.sin(i * .7854) * a), h = g === g ? g : base - .5; if (h < lo) lo = h; } drop = base - lo; const may = .30 * it.sy0 * Math.max(.62, k) + .03; if (drop <= may) break; k *= Math.max(.45, may / drop * .97); if (k < .42) { it.steep = true; return; } }
+    it.s = it.s0 * k; it.sy = it.sy0 * Math.max(.62, k); it.y = it.y16 = base - Math.max(.1 * it.sy + .06, drop - .02);
+  };
+  { const was = gcValid82; gcValid82 = function (it) { was.apply(this, arguments); if (it.k === 'rock') { seat(it); if (it.steep) it.ok = false; } }; }   /* after 048, which sets it back on top of the ground */
   /* where a foot comes down: on the stone itself. Three stones to a metre, each a step of about a third of a metre (012, valeSteps16) */
   M.tread = (x, z) => { const X = Math.floor(x), Z = Math.floor(z); if (X < 0 || Z < 0 || X >= SX || Z >= SZ || !near) return null; const q = stair(X, Z); if (!q) return null; let dz = z - q.z0 - .5; if (dz < 8) return q.top + .02; const n = Math.floor(dz), t = dz - n; return q.top + .02 - (n - 8) - (t < .53 ? 0 : t < .77 ? .35 : .70); };
   /* the basket and the pots by a door were walls here; they are things that move now (055zzzzzzzzd), and stop her as far as their weight does */
