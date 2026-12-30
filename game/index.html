@@ -529,7 +529,7 @@ body.killcam #kcBars{display:block}body.killcam #hud,body.killcam #touch,body.ki
 (function(){
   var el=document.getElementById('boot110'),pic=el.querySelector('.pic'),bar=el.querySelector('.bar i'),msg=document.getElementById('boot110msg'),gone=false,lvl=.04;
   /* one picture per session, so a reload (a new Story resizes the island) comes back to the same scene, already loaded */
-  var n=-1;try{n=+sessionStorage.getItem('hh_boot16')}catch(_){}
+  var n=-1;try{var n0=sessionStorage.getItem('hh_boot16');if(n0!==null)n=+n0}catch(_){}   /* nothing kept yet is null, and +null is 0: until 30 Dec 2026 everybody saw the first picture, always */
   var NAMES=['knife-and-bone','braid','cave-eyes','prints-and-ship','supper','hand-on-the-tree','bread-in-two','boat-at-night','she-listens'],N=NAMES.length,last=-1;
   if(!(n>=0&&n<N)){try{var l0=localStorage.getItem('hh_boot16_last');if(l0!==null)last=+l0}catch(_){}
     n=last>=0&&last<N?(last+1+Math.floor(Math.random()*(N-1)))%N:Math.floor(Math.random()*N);
