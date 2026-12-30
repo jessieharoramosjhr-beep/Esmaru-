@@ -225,7 +225,7 @@ if(uFlesh.a>0.){float mv=.86+.26*sin(vW.x*95.+sin(vW.z*61.+vW.y*40.)*2.4)*sin(vW
 vec3 fl=mix(uFlesh.rgb*mv,uFlesh2.rgb,fas*uFlesh2.a);fl=mix(fl,vec3(.42,.04,.05),spot*.8);alb=mix(alb,fl,fm);alb=mix(alb,alb*.55+vec3(.06,.05,.05),lip*.85);}
 float d=clamp((ndl+.35)/1.35,0.,1.);float s=.46+.54*d*key+.26*(1.-key)*(n.y*.5+.5);
 vec3 hemi=mix(vec3(.72,.66,.58),vec3(1.04,1.04,1.07),n.y*.5+.5);
-vec3 lit=max(uSkyCol*uSkyLevel*uSunF,vec3(.8,.88,1.)*uAmb)+vec3(1.,.74,.44)*uBL;
+vec3 lit=max(uSkyCol*uSkyLevel*uSunF,vec3(.80,.88,1.)*uAmb)+vec3(1.,.74,.44)*uBL;
 vec3 H=normalize(L+V);float nh=max(dot(n,H),0.);
 float spec=(kind>2.5?pow(nh,110.)*2.2+pow(nh,12.)*.12:kind>.5&&kind<1.5?pow(nh,28.)*.22:pow(nh,9.)*.08*fur)*max(key,.25);
 float thru=(kind>1.5&&kind<2.5)?pow(max(0.,dot(-V,L)),2.)*.9*key+max(0.,-ndl)*.35*key:0.;
