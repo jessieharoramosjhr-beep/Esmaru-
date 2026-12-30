@@ -17,6 +17,8 @@ HH.underBank16 = (() => {
   function table() {
     if (of === skinCells && size === SX * SZ && T) return T; of = skinCells; const n = SX * SZ; if (size !== n || !T) { T = new Uint8Array(n); size = n; } else if (M.n) T.fill(0); M.n = 0; if (!skinCells) return T;
     for (const i of skinCells) { const j = i % n, y = (i - j) / n; if (T[j] || terrainHeights[j] !== y || !EARTH.has(world[i])) continue; let k = y - 1; while (k > 0 && (skinCells.has(k * n + j) || !world[k * n + j])) k--; if (y - k <= 3 && EARTH.has(world[k * n + j])) { T[j] = k + 1; M.n++; } }
+    /* and the flat stones before the stairs lie in ground that is drawn (012, valeLow16) */
+    for (const L of [typeof VALE63 !== 'undefined' && VALE63.structures || [], HH.fourDoors16 ? HH.fourDoors16.H : []]) for (const h of L) if (h && h.style82 && !h.removed) valeSteps16(h, (x, y, z) => { const j = x + z * SX; if (!T[j] && valeLow16(x, y, z) && terrainHeights[j] === y && !skinCells.has(IDX(x, y, z))) { T[j] = y + 1; M.n++; } });
     return T;
   }
   M.table = table; const at = (t, i) => t[i] || terrainHeights[i] + 1, mean = (vx, vz, y) => { if (vx < 1 || vz < 1 || vx >= SX || vz >= SZ) return y; const i = vx + vz * SX; return (at(T, i) + at(T, i - 1) + at(T, i - SX) + at(T, i - SX - 1)) * .25; };

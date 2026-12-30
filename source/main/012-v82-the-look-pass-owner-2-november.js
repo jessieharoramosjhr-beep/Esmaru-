@@ -425,11 +425,13 @@ function valeSteps16(h,visit){
     if(inB(x,y,z)&&get(x,y,z)===BID.cpath&&!pcell.has(IDX(x,y,z)))visit(x,y,z,u,d);
   }
 }
+/* the lowest of them where the ground runs on level before it: that is no step, it is ground with flat stones trodden into it */
+function valeLow16(x,y,z){return inB(x,y,z+1)&&terrainHeights[x+(z+1)*SX]>=y&&get(x,y,z+1)!==BID.cpath;}
 /* The blocks under the drawn house are hidden; inside an intact round house everything but the floor is drawn. */
 { const old = islHideCells81; islHideCells81 = function (h) {
   if (!h?.style82 || h.removed) return old.apply(this, arguments);
   const out = []; for (const [x, y, z, b] of h.blocks) if ((b !== BID.cpath || h.broken81 && inside82(x - h.x, z - h.z)) && get(x, y, z) === b) out.push(IDX(x, y, z));
-  valeSteps16(h,(x,y,z)=>out.push(IDX(x,y,z)));
+  valeSteps16(h,(x,y,z)=>{if(!valeLow16(x,y,z))out.push(IDX(x,y,z));});   /* under the flat stones the ground is drawn (055zzzzzzzs, 30 Dec 2026: there was a hole there, black at its edges, with a slab as thin as paper over it) */
   return out;
 }; }
 /* the island look for beds inside a round house: the mat, skins and pillow are drawn in the firelit pass */
@@ -540,6 +542,18 @@ function valeBank16(s,h,grid,seed){
   // seal the riser even where adjacent slabs are very different widths.
   valeSteps16(h,(x,y,z,u,d)=>{
     const id=seed+13*d+u;
+    if(valeLow16(x,y,z)&&typeof HH!=='undefined'&&HH.homes16){
+      const a=naturalCornerY(x,z,y+1),b=naturalCornerY(x+1,z,y+1),c=naturalCornerY(x,z+1,y+1),e=naturalCornerY(x+1,z+1,y+1);
+      const west=get(x-1,y,z)!==BID.cpath,east=get(x+1,y,z)!==BID.cpath;
+      for(let j=0;j<2;j++){
+        const f=hash81(id,j,41),q=hash81(id,j,42),w=hash81(id,j,43);
+        if(j&&(west||east)&&f<.45)continue;   /* the front row has gaps at its ends */
+        const px=.5+(f-.5)*.12+(j?(q-.5)*.3:0),pz=j?.80+q*.1:.33+q*.05,u1=Math.max(0,Math.min(1,px)),v1=Math.min(1,pz);
+        const top=(a*(1-u1)+b*u1)*(1-v1)+(c*(1-u1)+e*u1)*v1+.025+.03*w,hw=j?.27+.13*w:.42+.05*w,hd=j?.17+.06*f:.25+.04*f;
+        HH.homes16.block(s,x+px,top-.15,z+pz,(q-.5)*.22,hw,.15,hd,id*2.7+j*5+7,HH.homes16.tone(id+j,j+3),{jag:.26,bev:.2});
+      }
+      return;
+    }
     const ring=(level,reach,bevel,k)=>{
       const left=x-(u===-1?.08+.13*hash81(id,1,5):.012)+bevel;
       const right=x+1+(u===1?.1+.16*hash81(id,2,6):.012)-bevel;
