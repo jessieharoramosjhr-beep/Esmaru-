@@ -37,6 +37,7 @@ This was the commonest one, and it is what Jessie felt as a freeze.
 
 **Prevent it:**
 - **Write the maker so that it can stop.** 055zzzzzzzzf makes a thing as a list of small steps (`M.steps`), begins when one is 40 m off, nearest first, also behind her, and spends 2 ms a picture on it (a phone 1.2; more where pictures are slow, so that it is still ready in time). The longest single step is 5 ms. `tests/carpentry.cjs` PART=cost walks every kind and fails when one step gets long.
+- **The game draws with WebGL 1.** `gl.bufferSubData(target, at, data, from, length)` belongs to WebGL 2: here it writes nothing and reports nothing, so a mesh sent in slices stays empty and what it was made for is invisible (055zzzzzzzzf, found on 30 Dec in a picture, before it went live). Send `data.subarray(from, to)`. The tests had passed because they counted meshes and corners.
 - Write it as steps from the start: a list of small jobs and a function that does them until 2 to 5 ms are used up, then goes on in the next picture. `HH.slow16` runs such work for the island; `HH.rooms16` (`055zzzzzzh`),
   the sea caves (`049`, `054k`) and the lava tubes (`055zzs`) are patterns to copy.
 - Begin well before it can be seen (rooms at 34 m, ready 7 m before the door), nearest first.
@@ -223,6 +224,8 @@ picture, what it was doing, and every body made. Read its header first.
 
 - **A test that ends well has shown nothing if its pictures show something else** (30 Dec 2026). `carcass-closeup.cjs` said all was well, and all its pictures were of the character maker standing open over the world; `skinning-closeup.cjs` looked over the
   rabbit into the grass. Let a test turn the eye onto its thing itself, and let it fail when a picture is black (`shot` in `bull-world.cjs`).
+
+- **Made is not seen.** A test for something drawn compares the picture with it and without it (`__sees()` in `tests/carpentry.cjs`: the middle of the picture, twice), or somebody looks at the picture it saved. A test that saves no picture, or a black one, must fail.
 
 ## When you find a new one
 Add it to the section it belongs to, in this form: what was wrong (with the number), how it showed, how to prevent it. Then:
