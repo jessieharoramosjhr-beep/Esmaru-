@@ -34,7 +34,7 @@ HH.underBank16 = (() => {
   } catch (e) { M.err = String(e && e.message || e); } return r; }; }
   /* ---------- what one stands on round a house ---------- */
   const MID = MID81 + .5;
-  let HS = [], near = null, sig = 0, ver = -1; const STAIR = new Map();
+  let HS = [], near = null, sig = 0, ver = -1; const STAIR = new Map(), SOD = new Map(); let body = 0;
   /* ---------- the bed: the land comes up to the house ----------
      The bank of a house and the stairs before it were set beside the hill: the land knew nothing of them, its corners stayed where they were, and one looked through under the stones, or the bank ended in a
      straight wall of earth with a few stones sticking out of it (Jessie, 30 Dec 2026: "many off the house paths/steps float", "Make sure to fill in any and mesh everything naturally"). Now the corners of the
@@ -92,7 +92,7 @@ HH.underBank16 = (() => {
   { const was = naturalCornerY; naturalCornerY = function (vx, vz, fb) { const r = was(vx, vz, fb); if (ver !== worldVer) houses(); return lift(vx, vz, r); }; }
   function houses() {   /* the list is looked at again when the world has changed; the table is made again only when a house has come, gone or moved */
     if (ver === worldVer && near && near.length === SX * SZ) return; ver = worldVer; const A = typeof VALE63 !== 'undefined' && VALE63.structures || [], B = HH.fourDoors16 ? HH.fourDoors16.H : []; let q = SEED | 0; for (let k = 0; k < 2; k++) { const L = k ? B : A; for (let i = 0; i < L.length; i++) { const h = L[i]; if (h && h.style82 && !h.removed) q = Math.imul(q ^ (h.x + h.z * 512 + h.y * 262144 + (h.broken81 ? 7 : 0) + k), 16777619) | 0; } }
-    if (q === sig && near && near.length === SX * SZ) { bedCheck(); return; } sig = q; if (!near || near.length !== SX * SZ) near = new Uint8Array(SX * SZ); else near.fill(0); HS = []; STAIR.clear();
+    if (q === sig && near && near.length === SX * SZ) { bedCheck(); return; } sig = q; if (!near || near.length !== SX * SZ) near = new Uint8Array(SX * SZ); else near.fill(0); HS = []; STAIR.clear(); SOD.clear();
     for (const L of [A, B]) for (const h of L) { if (!h || !h.style82 || h.removed || HS.length > 250) continue; HS.push(h); const cx = h.x + MID, cz = h.z + MID, n = HS.length; h.own16 = L === A; for (let z = Math.max(0, Math.floor(cz - 9)); z <= Math.min(SZ - 1, cz + 9); z++) for (let x = Math.max(0, Math.floor(cx - 9)); x <= Math.min(SX - 1, cx + 9); x++) { const d = Math.hypot(x + .5 - cx, z + .5 - cz), o = near[x + z * SX]; if (d < 9.4 && (!o || d < Math.hypot(x + .5 - HS[o - 1].x - MID, z + .5 - HS[o - 1].z - MID))) near[x + z * SX] = n; }
       if (h.own16) for (let d = 8; d <= 10; d++) for (let u = -1; u <= 2; u++) { const x = h.x + MID81 + u, z = h.z + MID81 + d; if (inB(x, h.y + 8 - d, z)) STAIR.set(x + z * SX, { y: h.y + 8 - d, top: h.y + 1, z0: h.z + MID81, gy: 0, a: 0, b: 0, c: 0, d: 0 }); } }
     bedCheck();
@@ -109,9 +109,17 @@ HH.underBank16 = (() => {
   const ramp = (q, dz) => q.top - Math.max(0, dz - 8.25);
   { const was = terrainPatch111; terrainPatch111 = function (x, z) {   /* a flight of steps carries the body like a slope that touches the noses of its stones */
       if (x >= 0 && z >= 0 && x < SX && z < SZ && !IN.on) { houses(); const q = stair(x, z); if (q) { const dz = z - q.z0, low = !stair(x, z + 1); q.gy = q.y; q.a = q.b = ramp(q, dz - .5); q.c = q.d = ramp(q, dz + .5); if (low) { const m = naturalCornerY(x, z + 1, q.c), n = naturalCornerY(x + 1, z + 1, q.d); if (Math.abs(m - q.c) < .9) q.c = m; if (Math.abs(n - q.d) < .9) q.d = n; } return q; } }
+      if (body && near && x >= 0 && z >= 0 && x < SX && z < SZ && !IN.on) { const q = sod(x, z); if (q) return q; }
       return was.apply(this, arguments); }; }
+  /* The earth bank is two rings of blocks, one and two metres high, and 012 draws a slope of half a metre in their place. To a body they were still the blocks: whoever walked up to a house from behind was
+     stopped by a step nobody sees, climbed it after half a second, then the next, and stood on the roof (30 Dec 2026). To a body these squares are now the slope that is drawn. Only to a body: whoever asks
+     for open ground to plant or to build on is still told that there is none. */
+  const sod = (x, z) => { const n = near[x + z * SX]; if (!n) return null; const i = x + z * SX, gy = terrainHeights[i]; let q = SOD.get(i); if (q && q.gy === gy && q.ver === worldVer) return q.on ? q : null; const h = HS[n - 1]; if (!h) return null; if (!q) SOD.set(i, q = { gy: 0, ver: 0, on: false, a: 0, b: 0, c: 0, d: 0 });
+    q.gy = gy; q.ver = worldVer; const cell = IDX(x, gy, z); q.on = gy > h.y && gy <= h.y + 2 && !psolid[cell] && !WSOL[cell] && typeof skinCells !== 'undefined' && !!skinCells && skinCells.has(cell) && natCol(x, z); if (!q.on) return null;
+    const at = (X, Z) => Math.max(h.y + 1, bankOf(h, X, Z)); q.a = at(x, z); q.b = at(x + 1, z); q.c = at(x, z + 1); q.d = at(x + 1, z + 1); return q; };
+  { const was = bodyBlocked111; bodyBlocked111 = function () { body++; try { return was.apply(this, arguments); } finally { body--; } }; }
   { const was = terrainPoint111; terrainPoint111 = function (x, z) { const r = was.apply(this, arguments); if (r === null || !near || IN.on) return r; const k = M.bank(x, z); return k > r && k - r < 1.2 ? k : r; }; }
-  { const was = terrainSupport111; terrainSupport111 = function (x, z, hw) { const r = was.apply(this, arguments); if (r === null || !near || IN.on) return r; const k = M.bank(x, z); return k > r && k - r < 1.2 ? k : r; }; }
+  { const was = terrainSupport111; terrainSupport111 = function (x, z, hw) { let r; body++; try { r = was.apply(this, arguments); } finally { body--; } if (r === null || !near || IN.on) return r; const k = M.bank(x, z); return k > r && k - r < 1.2 ? k : r; }; }
   /* where a foot comes down: on the stone itself. Three stones to a metre, each a step of about a third of a metre (012, valeSteps16) */
   M.tread = (x, z) => { const X = Math.floor(x), Z = Math.floor(z); if (X < 0 || Z < 0 || X >= SX || Z >= SZ || !near) return null; const q = stair(X, Z); if (!q) return null; let dz = z - q.z0 - .5; if (dz < 8) return q.top + .02; const n = Math.floor(dz), t = dz - n; return q.top + .02 - (n - 8) - (t < .53 ? 0 : t < .77 ? .35 : .70); };
   /* the basket and the pots by a door were walls here; they are things that move now (055zzzzzzzzd), and stop her as far as their weight does */
