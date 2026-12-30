@@ -18,7 +18,7 @@
    Saves: nothing. Off: ?made=off. Test: tests/carpentry.cjs */
 HH.made16 = (() => {
   const M = { on: !/[?&]made=off/.test(location.search), err: null, meshes: 0, drawn: 0, wait: 0, ms: 0, HAND: {} }; if (!M.on) return M;
-  const { sin, cos, min, max, abs, hypot, floor, round, sqrt, PI } = Math, TW = PI * 2, bad = (w, e) => { if (!M.err) { M.err = w + ': ' + String(e && e.stack || e).slice(0, 400); try { logErr(M.err, 'made16'); } catch (_) {} } };
+  const { sin, cos, min, max, abs, hypot, floor, round, sqrt, pow, atan2, PI } = Math, TW = PI * 2, bad = (w, e) => { if (!M.err) { M.err = w + ': ' + String(e && e.stack || e).slice(0, 400); try { logErr(M.err, 'made16'); } catch (_) {} } };
   const cl = (v, a, b) => v < a ? a : v > b ? b : v, rnd = (a, b = 0, c = 0) => hash81(floor(a) + 401, floor(b) + 733, floor(c) + 97), vtx = (s, p, n, c) => s.v(p[0], p[1], p[2], n[0], n[1], n[2], c);
 
   /* ============================ what it is made of ============================ */
@@ -173,6 +173,29 @@ HH.made16 = (() => {
 
   /* ============================ which mesh a thing has ============================ */
   let seq = 0, PAL = null; const NEARR = 9, CASKS = { barrel: 1, barrels: 1, keg: 1, shorecache18: 1 }, BY = new Map(), TODO = [];
+  /* ---- the carved stones ----
+     The valley's record was a pale box with a cream lid, and the spiral by the dragon tree was painted on an egg. Both are slabs of the island's own basalt now, broken and
+     not hewn, set deep in the ground, one weathered face pecked. [S] islanders pecked spirals, twin spirals and meanders into basalt, the groove one or two centimetres wide and
+     shallow, sometimes rubbed smooth after (docs/research/CARVED-STONES.md). The groove itself is cut in the surface (mdSk16), so it stays sharp with the eye right at it.
+     A stone is what is left between broken planes: [nx, ny, nz, distance], the edges rubbed a little round. */
+  const CARVE = t => [.252 * t, .247 * t, .2445 * t];
+  function slab(s, o) {
+    const P = o.planes.map(q => { const l = hypot(q[0], q[1], q[2]); return [q[0] / l, q[1] / l, q[2] / l, q[3]]; }), c = o.c, sd = o.sd, E = o.ext, col = CARVE(o.t || 1), K = o.k || 26, at = d => { const l = hypot(d[0], d[1], d[2]), x = d[0] / l, y = d[1] / l, z = d[2] / l; let a = 0; for (const q of P) { const t = (x * q[0] + y * q[1] + z * q[2]) / q[3]; if (t > 0) a += pow(t, K); } let R = pow(a, -1 / K); R *= 1 + (fbm82(x * 2.1 + sd, y * 2.1, z * 2.1 - sd) - .5) * (z > .4 ? .05 : .16) + (vn82(x * 7 + sd, y * 7, z * 7) - .5) * (z > .4 ? .012 : .05); return [c[0] + x * R, c[1] + y * R, c[2] + z * R]; };
+    const v = d => { const p = at(d), l = hypot(d[0], d[1], d[2]), w = d.map(k => k / l), u = nrm82(cross82(w, abs(w[1]) < .9 ? [0, 1, 0] : [1, 0, 0])), t = cross82(w, u), h = .035, A = at(w.map((k, i) => k + u[i] * h)), B = at(w.map((k, i) => k - u[i] * h)), C = at(w.map((k, i) => k + t[i] * h)), D = at(w.map((k, i) => k - t[i] * h)); let n = nrm82(cross82([A[0] - B[0], A[1] - B[1], A[2] - B[2]], [C[0] - D[0], C[1] - D[1], C[2] - D[2]])); if (n[0] * w[0] + n[1] * w[1] + n[2] * w[2] < 0) n = n.map(k => -k); return [p, n]; };
+    const n = o.n || 14, G = [], quad = (a, b, e, f) => { for (const t of [[a, b, e], [a, e, f]]) { const q = cross82([t[1][0][0] - t[0][0][0], t[1][0][1] - t[0][0][1], t[1][0][2] - t[0][0][2]], [t[2][0][0] - t[0][0][0], t[2][0][1] - t[0][0][1], t[2][0][2] - t[0][0][2]]), m = t[0][1]; const g = q[0] * m[0] + q[1] * m[1] + q[2] * m[2] < 0 ? [t[0], t[2], t[1]] : t; for (const k of g) vtx(s, k[0], k[1], col); } };
+    for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) G.push(v([(i / n * 2 - 1) * E[0], (j / n * 2 - 1) * E[1], E[2]])); const g = (i, j) => G[j * (n + 1) + i]; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) quad(g(i, j), g(i + 1, j), g(i + 1, j + 1), g(i, j + 1));
+    /* from the edge of the face round to the middle of the back */
+    const L = []; for (let i = 0; i < n; i++) L.push([i, 0]); for (let j = 0; j < n; j++) L.push([n, j]); for (let i = n; i > 0; i--) L.push([i, n]); for (let j = n; j > 0; j--) L.push([0, j]); const Z = 8, dirs = L.map(([i, j]) => { const x = (i / n * 2 - 1) * E[0], y = (j / n * 2 - 1) * E[1]; return [atan2(y, x), atan2(hypot(x, y), E[2])]; }); let R = L.map(([i, j]) => g(i, j)); for (let k = 1; k <= Z; k++) { const Q = dirs.map(([a, b]) => { const h = b + (PI - .0001 - b) * k / Z; return v([sin(h) * cos(a), sin(h) * sin(a), cos(h)]); }); for (let i = 0; i < L.length; i++) { const e = (i + 1) % L.length; quad(R[i], R[e], Q[e], Q[i]); } R = Q; }
+  }
+  HAND.vale_record = (T, s, deep) => slab(s, { c: [0, .12, 0], ext: [.44, .42, .15], sd: 3.1, planes: [[.03, .20, 1, .155], [-.1, -.1, -1, .17], [-1, .16, .10, .40], [1, .10, .05, .385], [.10, 1, .02, .46], [-.75, 1, .1, .465], [.9, .72, -.2, .47], [0, -1, 0, .30 + min(deep, .6)]] });
+  ib82Def('made16spiral', s => slab(s, { c: [0, .40, 0], ext: [.36, .72, .15], sd: 8.3, t: 1.14, planes: [[-.04, .10, 1, .165], [.1, -.05, -1, .19], [-1, .10, .12, .345], [1, .17, .02, .33], [.34, 1, .05, .735], [-.8, 1, .1, .62], [1, .75, -.2, .60], [0, -1, 0, .95]] }));
+  /* where it stands: by the sacred dragon tree, on the side away from the houses (as 013 had it). It weighs some three hundred kilos: it stops whoever walks into it and does not move */
+  const SPI = { t: null, v: -1, x: 0, y: 0, z: 0, a: 0, on: false }; M.spiral = SPI;
+  function spiralAt() {
+    let t = SPI.t; if (!t || !treeCanopies.includes(t)) { t = SPI.t = treeCanopies.find(q => q.sacred81) || null; SPI.v = -1; } if (!t) return SPI.on = false; if (SPI.v === worldVer) return SPI.on; SPI.v = worldVer; const c = valeCentre82(); let ax = t.x - (c ? c.x : t.x - 1), az = t.z - (c ? c.z : t.z); const l = hypot(ax, az) || 1; ax /= l; az /= l; SPI.x = t.x + ax * 6.2 - az * 2.2; SPI.z = t.z + az * 6.2 + ax * 2.2; SPI.a = atan2(-(t.x - SPI.x), -(t.z - SPI.z)) + .25; /* its face to the people who come to the tree (it had its back to them) */ let y = 1e9; for (let i = 0; i < 4; i++) { const g = terrainPoint111(SPI.x + (i & 1 ? .3 : -.3), SPI.z + (i & 2 ? .2 : -.2)); if (Number.isFinite(g)) y = min(y, g); } SPI.y = y < 1e8 ? y : groundY(floor(SPI.x), floor(SPI.z)) + 1; return SPI.on = true;
+  }
+  if (typeof spiralDraw834 === 'function') spiralDraw834 = () => { if (!spiralAt()) return; const dx = SPI.x - camEx, dz = SPI.z - camEz; if (dx * dx + dz * dz > 3600 || !frusSphere(SPI.x, SPI.y + .5, SPI.z, 1.2)) return; ibAdd('made16spiral', SPI.x, SPI.y, SPI.z, SPI.a, 1, 1, 1, 1, 1, 1, 1, 0); };
+
   const listOf = p => (p.t === p._gt1125 && p._gb1125) ? p._gb1125.parts : p.t.parts;
   function entry(p, parts) {
     if (p._pl16) return PAL || (PAL = make('pallet', parts, 'pallet')); let e = parts._made16; if (e !== undefined) return e; if (LOGS[p.tid]) return parts._made16 = { logs: 1 }; if (p.tid === 'door' || p.tid === 'cage' || p.tid === 'bpmark' || BY.size > 240) return null; /* doors turn and are made anew for it (040): they have their own */ if (!parts.length || parts.every(q => q[7])) return parts._made16 = null;
@@ -211,19 +234,22 @@ HH.made16 = (() => {
 
   /* ============================ what stops a body: the pieces themselves ============================ */
   /* A kind that is in here no longer fills whole squares: one walks up to the staves of the cask, not to the corner of its cell, and the ground runs on smooth under it. */
-  const NOT = /door|gate|cage|hall|hearth|household|body|bpmark|tower|graveyard|ship$|ship72|mill|rug|housing|markpost|grave|ford|cmx/i, own = p => PROP_TYPES[p.tid] && (PROP_TYPES[p.tid].block || p.tid === 'shorecache18') && !p.houseService1 && !NOT.test(p.tid) && !ROUND81[p.tid];
+  const NOT = /door|gate|cage|hall|hearth|household|body|bpmark|tower|graveyard|ship$|ship72|mill|rug|housing|markpost|grave|ford|cmx/i, own = p => PROP_TYPES[p.tid] && (PROP_TYPES[p.tid].block || p.tid === 'shorecache18' || p.tid === 'vale_record') && !p.houseService1 && !NOT.test(p.tid) && !ROUND81[p.tid];
   const SOLID = {
     barrel: [{ k: 'rod', s: [.302, .80], p: [0, .37, 0] }, { k: 'box', s: [.42, .75, .42], p: [0, .375, 0] }],
     barrels: [{ k: 'rod', s: [.24, .72], p: [-.24, .33, -.26] }, { k: 'rod', s: [.24, .72], p: [.27, .33, -.22] }, { k: 'rod', s: [.24, .70], p: [0, .235, .30], r: [0, 0, 90] }],
     keg: [{ k: 'rod', s: [.275, .74], p: [0, .52, 0], r: [0, 0, 90] }, { k: 'box', s: [.56, .5, .6], p: [0, .15, 0] }],
     chest: [{ k: 'box', s: [.86, .52, .58], p: [0, .26, 0] }],
+    vale_record: [{ k: 'box', s: [.76, 1.0, .29], p: [0, .06, -.01] }],
     torch: [{ k: 'rod', s: [.055, 1.9], p: [0, .72, 0] }],
     bed: [{ k: 'box', s: [.94, .72, 1.88], p: [0, .12, 0] }, { k: 'box', s: [.94, .9, .08], p: [0, .4, .92] }],
     well: [0, 45, 90, 135].map(a => ({ k: 'box', s: [1.84, 1.2, .76], p: [0, .16, 0], r: [a, 0, 0] })).concat([-.8, .8].map(x => ({ k: 'rod', s: [.07, 2.2], p: [x, 1, 0] }))),
     shorecache18: [{ k: 'rod', s: [.24, .7], p: [-.42, .33, -.18] }, { k: 'rod', s: [.24, .7], p: [.30, .232, -.34], r: [0, 0, 90] }, { k: 'box', s: [.86, .30, .54], p: [.34, .14, .22] }, { k: 'box', s: [.40, .5, .5], p: [.33, .25, .20] }],
     chop: [{ k: 'rod', s: [.275, .75], p: [0, .12, 0] }], stool: [{ k: 'rod', s: [.19, .42], p: [0, .2, 0] }], bench2: [{ k: 'box', s: [1.8, .5, .34], p: [0, .23, 0] }]
   };
+  const SPF = new Float32Array(16);
   function shapes(L, make, frame) {
+    if (spiralAt()) { setTRS(SPF, SPI.x, SPI.y, SPI.z, SPI.a, 1, 1, 1); L.push(make({ k: 'box', s: [.60, 1.5, .31], p: [0, .28, 0] }, SPF)); }
     for (let i = 0; i < props.length; i++) { const p = props[i]; if (!own(p)) continue; const parts = listOf(p); if (!parts || !parts.length) continue; free(p); seat(p); const F = frame(p); F[13] += p._my16 || 0; const H = SOLID[p.tid]; if (H && HAND[p.tid]) { for (const s of H) L.push(make(s, F)); continue; }
       let n = 0; for (const q of parts) { const lo = q[1] - q[4] / 2; if (q[7] || lo > 1.75 || q[4] < .03 && lo < .1 || n > 14) continue; n++; const dn = lo < .07 ? .5 : 0; L.push(make({ k: 'box', s: [max(.03, q[3]), q[4] + dn, max(.03, q[5])], p: [q[0], q[1] - dn / 2, q[2]] }, F)); } }
   }
@@ -250,12 +276,21 @@ HH.made16 = (() => {
   /* ============================ the surface ============================ */
   const SKIN = `
 /* what people made: the colour of a corner tells the stuff (r by g) and, for wood, the way its grain runs (b by g) */
+/* a carved slab: weathered basalt with lichen, and on its face twin spirals with grooves running round them both (the record), or one great spiral (by the dragon tree) */
+vec3 mdCarve(SFQ vec3 o,vec3 on,vec3 n0,vec3 C){vec3 n1=skStone(o+3.,n0,C*1.1,1.9,1.,.10);vec4 a=sfS(o.xy*2.7+o.z*1.9),b=sfS(o.xy*11.+o.zz*7.);float up=.5+.5*n0.y,li=smoothstep(.56,.66,a.b*.72+b.b*.28)*(.45+.55*up);
+ gSk=mix(gSk,vec3(.40,.41,.35)*(.55+.75*b.b),li*.62);gSk=mix(gSk,vec3(.42,.27,.09)*(.6+.6*b.b),smoothstep(.70,.76,a.a*.5+b.b*.5)*.35*up);gSk*=mix(.62,1.,smoothstep(-.02,.16,o.y+.05*a.b));
+ float f=smoothstep(.50,.80,n0.z);if(f>0.){bool two=C.g<.265;SFQ vec2 q=o.xy-(two?vec2(-.012,.285):vec2(.0,.60));q+=(a.xy-.5)*.020+(b.xy-.5)*.004;SFQ float p=two?.041:.046,R=two?.098:.225;vec2 c1=two?vec2(-.112,.012):vec2(0.),c2=two?vec2(.112,-.008):vec2(0.);vec2 g1=q-c1,g2=q-c2;float d1=length(g1),d2=length(g2);bool l=d1<d2||!two;vec2 g=l?g1:g2;float d=l?d1:d2;
+  float t=atan(g.y,g.x)/6.2831853*(l?1.:-1.),ph=d/p-(d<R?t+(l?0.:.5):(R/p-floor(R/p))),x=(fract(ph)-.5)*p,lim=two?R+.085:R;if(!two&&d>=R){/* the end of the line runs down the stone */x=(q.x+.5*p*.2)-.02*sin(q.y*16.);x=q.y<-R*.55?q.x-.225*0.-.03*sin(q.y*13.)+0.:1.;g=vec2(1.,0.);d=.05;lim=1.;if(q.y<-.50)x=1.;}
+  float w=.0085+.0035*(b.a-.5),D=1./gl_FragCoord.w,e=.0018+D*.0011,k=smoothstep(w+e,w-e,abs(x))*step(d,lim)*step(.012,d)*f*smoothstep(.02,.12,o.y);k*=mix(1.,smoothstep(.20,.42,a.b),.75);
+  float s=clamp(x/w,-1.4,1.4),v=smoothstep(9.,2.5,D);gSk=mix(gSk,vec3(.335,.318,.285)*(.62+.75*b.b),k*.62);gSkO*=1.-.42*k*(1.-.4*abs(s));n1=normalize(n1+vec3(normalize(g+1e-5)*s*(1.-smoothstep(1.,1.4,abs(s)))*.75*k*v,0.)+vec3(b.xy-.5,0.)*k*v*.7);}
+ return n1;}
 vec3 mdSk16(SFQ vec3 o,vec3 on,vec3 N,vec3 C){vec3 n0=normalize(on+vec3(0.,1e-5,0.)),n1=n0;float g=max(C.g,.0001),m=C.r/g,k=C.b/g;
  if(m>1.24&&m<1.55&&k<.95){vec3 X=k<.46?vec3(1.,0.,0.):k<.68?vec3(0.,1.,0.):vec3(0.,0.,1.);C.b=g*.62;float en=abs(dot(n0,X));SFQ float al=dot(o,X);
   if(en>.75){/* cut across: rings and cracks */vec3 a=X.yzx,b=X.zxy;SFQ vec2 q=vec2(dot(o,a),dot(o,b));float w=sfS(q*3.).b,r=length(q+vec2(C.r*.3,-C.g*.4)),f=fract(r*95.+w*2.2);gSk=C*(.62+.22*smoothstep(0.,.5,f)*smoothstep(1.,.62,f)+.42*w);gSkO=1.;}
   else{/* along the grain: fibres, cracks, and the strokes of the axe across it */vec3 t=normalize(cross(X,n0)+vec3(1e-4));SFQ float u=dot(o,t)+dot(o,n0)*.37;vec4 a=sfR(vec2(u*1.9+C.r*7.,al*.10+C.r*3.)),b=sfS(vec2(u*5.5+C.g*9.,al*.42)),d=sfS(vec2(u*17.,al*1.1)+C.r*5.);
    float s=al*11.+u*4.5+sin(al*3.+C.r*40.)*.7,h=fract(s)-.5,cr=smoothstep(.40,.27,a.b)*.8;gSk=C*(.42+.62*b.b+.62*d.b)*(1.-.62*cr)*(.975+.05*smoothstep(-.5,.5,h));gSk=mix(gSk,vec3(dot(gSk,vec3(.34)))*vec3(1.04,1.,.93),.34*smoothstep(.42,.62,b.a*.5+a.b*.5));gSkO=mix(1.,.45,cr);
    n1=normalize(n0+t*((a.x*2.-1.)*.55+(b.x*2.-1.)*.5+(d.x*2.-1.)*.28)+X*(h*.05+(b.y*2.-1.)*.04));}}
+ else if(m<1.075&&k>.976&&k<1.){n1=mdCarve(o,on,n0,C);}
  else if(m<1.075&&k>.86&&k<1.){n1=skStone(o+C*9.,n0,C*1.15,2.6,.85,0.);gSk*=1.08;}
  else if(m>.9&&m<1.075&&k>=1.){/* iron: black from the forge, brown where the rain got at it */vec4 a=sfS(o.xz*7.+o.y*5.),b=sfS(o.xy*19.+o.z*11.);float r=smoothstep(.45,.62,a.b);gSk=mix(C*(.7+.7*b.b),vec3(.125,.062,.034)*(.6+.8*b.b),r*.75);n1=normalize(n0+vec3(a.x-.5,b.x-.5,a.y-.5)*.5);gSkO=.85;}
  else if(m>1.55&&m<2.2){vec4 a=sfS(vec2(atan(o.x,o.z)*.3,o.y*3.)+C.rg*3.),b=sfS(o.xz*4.+o.y*3.);gSk=C*(.62+.34*a.b+.42*b.b);n1=normalize(n0+vec3(b.x-.5,a.y-.5,b.y-.5)*.28);gSkO=1.;}
