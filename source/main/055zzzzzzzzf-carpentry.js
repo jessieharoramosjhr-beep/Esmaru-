@@ -210,7 +210,8 @@ HH.made16 = (() => {
   const deepOf = v => v === 4 ? 2.6 : v & 1 ? .55 : 0, farOf = v => v === 2 || v === 3;
   /* ---- made in slices ----
      A smithy's gear is 13,000 triangles, 20 ms on a phone in the one picture in which it first comes into sight. So a thing is asked for from 40 metres off, also behind her,
-     nearest first, and made one board or stone after another for a couple of milliseconds in each picture; until it is whole the old boxes stand there (M.take). */
+     nearest first, and made one board or stone after another for a couple of milliseconds in each picture; in the first seconds of a game, and after a pause, for longer. Until it is whole nothing is drawn:
+     the pale boxes themselves are never seen again (M.take). */
   const JOB = { on: false, e: null, v: 0, i: 0, ph: 0, k: 1e-6, n: 0, at: 0, V: null, m: null, s: null }, WANT = { e: null, v: 0, d: 1e9 }; M.most = 0; M.sliced = 0;
   JOB.s = { v(x, y, z, a, b, c, q) { let V = JOB.V, n = JOB.n; if (n + 9 > V.length) { const G = new Float32Array(V.length + 200000); G.set(V); JOB.V = V = G; } V[n] = x; V[n + 1] = y; V[n + 2] = z; V[n + 3] = a; V[n + 4] = b; V[n + 5] = c; V[n + 6] = q[0]; V[n + 7] = q[1]; V[n + 8] = q[2]; JOB.n = n + 9; const g = max(abs(x), abs(y), abs(z)); if (g > JOB.k) JOB.k = g; } };
   const REC = { q: [], v(x, y, z, a, b, c, q) { JOB.s.v(x, y, z, a, b, c, q); } };
@@ -225,15 +226,17 @@ HH.made16 = (() => {
   /* for the test: a kind made one step at a time, [steps, the longest, all of it, triangles] in ms */
   M.steps = (tid, v = 1) => { const t = PROP_TYPES[tid], e = t && t.parts && entry({ tid, t }, t.parts); if (!e || e.logs || JOB.on) return null; const m = IB82.M[e.n + 'v' + v]; if (!m) return null; const was = [m.buf, m.n, m.P, m.k]; m.buf = null; begin(e, v); let n = 0, w = 0, all = 0; while (JOB.on && n < 5000) { const a = performance.now(); step(a); const d = performance.now() - a; all += d; if (d > w) w = d; n++; } const r = [n, +w.toFixed(1), +all.toFixed(1), m.n / 3]; if (was[0]) { gl.deleteBuffer(m.buf); [m.buf, m.n, m.P, m.k] = was; } return r; };
   const WHITE = [0, 0, 0], atOnce = () => HH.photo16 && HH.photo16.idle || HH.warm16 && HH.warm16.busy && pic < 60;
-  function ahead(near) { if (!JOB.on) { if (!WANT.e) { if (JOB.V && !M.wait) JOB.V = null; return; } if (HH.slow16 && HH.slow16.busy && HH.slow16.busy()) return; begin(WANT.e, WANT.v); }
-    const t0 = performance.now(), gone = min(500, t0 - (JOB.last || t0)); JOB.last = t0; step(t0 + max((S.phone1202 === true ? 1.4 : 2.5) * (near < 14 ? 1.6 : 1), gone > 60 ? gone * .12 : 0));   /* where a picture takes long anyway, a part of that time and not a few ms */ const t = performance.now() - t0; if (t > M.most) { M.most = t; M.mostOf = JOB.e.tid; } }
+  let drew = 0, began = 0, sd0 = null; const fresh16 = () => { const t = performance.now(); if (t - drew > 1500 || sd0 !== SEED) { began = t; sd0 = SEED; } drew = t; return t - began < 3500; };   /* somebody has just come in */
+  function ahead(near) {
+    const start = fresh16(); if (!JOB.on) { if (!WANT.e) { if (JOB.V && !M.wait) JOB.V = null; return; } if (near > 16 && !start && HH.slow16 && HH.slow16.busy && HH.slow16.busy()) return; /* what is far waits for the island's own slow work; what is near does not */ begin(WANT.e, WANT.v); }
+    const t0 = performance.now(), gone = min(500, t0 - (JOB.last || t0)); JOB.last = t0; step(t0 + max((S.phone1202 === true ? 1.4 : 2.5) * (near < 14 ? 1.6 : 1) * (start ? 6 : 1), gone > 60 ? gone * .12 : 0));   /* where a picture takes long anyway, a part of that time and not a few ms */ const t = performance.now() - t0; if (t > M.most) { M.most = t; M.mostOf = JOB.e.tid; } }
   /* small things stand on the ground itself; what has legs or a wall goes on into it */
   const SMALL = { vale_clue: .24, bed: .6, shorecache18: .55, barrel: .27, barrels: .45, chest: .4, hay: .45, haybale: .5, keg: 0, stool: 0, bucket: .2 };
   function seat(p) { const k = p.y + p.cx * 7 + p.cz * 131; if (p._ms16 === k && p._mv16 === worldVer) return; p._ms16 = k; p._mv16 = worldVer; p._md16 = 0; p._my16 = 0; p._pl16 = 0; try { const a = terrainPatch111(floor(p.cx), floor(p.cz)); if (!a || abs(a.gy - (p.y - 1)) > 1) return; p._md16 = 1; p._pl16 = p.tid === 'bed' && !p.lot && (typeof outdoors837 !== 'function' || outdoors837(p)) ? 1 : 0; const r = SMALL[p.tid]; if (r) { let m = 0, lo = 1e9; for (let i = 0; i < 4; i++) { const g = terrainPoint111(p.cx + (i & 1 ? r : -r), p.cz + (i & 2 ? r : -r)); if (!Number.isFinite(g)) { p._md16 = 0; return; } m += g / 4; lo = min(lo, g); } p._my16 = p.tid === 'bed' ? cl(m - p.y, -.25, .12) : cl((m + lo) / 2 - .012 - p.y, -1.2, .9); } else { let lo = 1e9; const w = max(.3, (p.W || 1) * .45), d = max(.3, (p.D || 1) * .45); for (let i = 0; i < 9; i++) { const k = i < 4 ? 1 : i < 8 ? .6 : 0, g = terrainPoint111(p.cx + (i & 1 ? w : -w) * k, p.cz + (i & 2 ? d : -d) * k); lo = min(lo, Number.isFinite(g) ? g : p.y - 1); } if (lo < p.y - .5) p._md16 = 2; /* it stands over an edge: it goes on down */ } } catch (_) {} }
   M.seat = seat; M.dark = { shorecache18: 1 };   /* no light of its own any more */
   ib82Def('made16glow', s => lmp16(s, { x: 0, y: 0, z: 0, rx: .5, ry: .5, rz: .5, seg: 9, ring: 7, sq: .8, rough: .06, seed: 3, col: () => [1, 1, 1] }));
   /* called by the fire's prop pass (055zzj): true when the thing is built here. Only counted there, it is drawn with the plants and loose things */
-  M.take = p => { const parts = listOf(p); if (!parts || !parts.length) return true; const e = entry(p, parts); if (!e) return false; if (e.logs) return M.logs(p, parts); const v0 = p._md16 === 2 ? 4 : p._md16 ? 1 : 0; return !!(e.ready[v0] || v0 < 2 && e.ready[v0 + 2]); };
+  M.take = p => { const parts = listOf(p); if (!parts || !parts.length) return true; const e = entry(p, parts); if (!e) return false; if (e.logs) return M.logs(p, parts); return true; };
   M.logs = p => p.t.parts.length > 0;
   let pic = 0;
   function one(p, dx, dz, lo) {
