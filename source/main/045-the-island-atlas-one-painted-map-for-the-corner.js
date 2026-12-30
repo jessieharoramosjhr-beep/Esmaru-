@@ -1049,7 +1049,9 @@ function map8TrackMesh() { const V = [], R = map8Routes(), hsh = (a, b) => { con
   const ok = (x, z) => { const X = Math.floor(x), Z = Math.floor(z); if (X < 1 || Z < 1 || X >= SX - 1 || Z >= SZ - 1) return false; const i = X + Z * SX, h = terrainHeights[i]; if (h < SEA + 1) return false;
     if (typeof topOpq !== 'undefined' && topOpq[i] > h + 1) return false; try { if (lotAt && lotAt[i]) return false; } catch (_) {} return true; };
   const yAt = (x, z) => { const y = surfY(x, z); return Number.isFinite(y) ? y : null; };
-  const earth = [.6, .44, .26], dust = [.68, .54, .35], verge = [.5, .5, .25];
+  /* the earth of the island's other paths (038, g9path; docs/WORN-PATHS.md). It was .60 .44 .26, from before the houses' light and stone skins (055zzzzz1): in the sun the tracks through the village were white, and
+     their grassy edge too, for only what is greener than it is red is turf there (30 Dec 2026) */
+  const earth = [.132, .101, .067], dust = [.168, .130, .085], verge = [.100, .135, .050];
   const push = (p, c) => V.push(p[0], p[1], p[2], 0, 1, 0, c[0], c[1], c[2], 0);
   for (const r of R) { const P = r.pts; if (!P || P.length < 2) continue; const S = []; /* resample the route every 0.8 m */
     for (let i = 0; i < P.length - 1; i++) { const [x0, z0] = P[i], [x1, z1] = P[i + 1], L = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.ceil(L / .8)); for (let k = 0; k < n; k++) S.push([x0 + (x1 - x0) * k / n, z0 + (z1 - z0) * k / n]); }

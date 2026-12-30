@@ -4,6 +4,12 @@
 
 | Path | Bytes |
 |---|---:|
+| [game/characters/animals/horse-coat.astz](../../../game/characters/animals/horse-coat.astz) | 2810544 |
+| [game/characters/animals/horse-coat.jpg](../../../game/characters/animals/horse-coat.jpg) | 2009893 |
+| [game/characters/animals/horse-paint.astz](../../../game/characters/animals/horse-paint.astz) | 2747744 |
+| [game/characters/animals/horse-paint.jpg](../../../game/characters/animals/horse-paint.jpg) | 2371664 |
+| [game/characters/animals/horse.bin](../../../game/characters/animals/horse.bin) | 4704724 |
+| [game/characters/animals/horse.json](../../../game/characters/animals/horse.json) | 3407 |
 | [game/characters/astc.json](../../../game/characters/astc.json) | 644 |
 | [game/characters/cheto/albedo.2k.astc](../../../game/characters/cheto/albedo.2k.astc) | 1871452 |
 | [game/characters/cheto/albedo.astc](../../../game/characters/cheto/albedo.astc) | 626436 |
@@ -399,7 +405,7 @@
 | [game/characters/people/willa-reed-skin.jpg](../../../game/characters/people/willa-reed-skin.jpg) | 73777 |
 | [game/characters/people/willa-reed.bin](../../../game/characters/people/willa-reed.bin) | 2029576 |
 | [game/characters/people/willa-reed.json](../../../game/characters/people/willa-reed.json) | 2392 |
-| [game/characters/pressed.json](../../../game/characters/pressed.json) | 5162 |
+| [game/characters/pressed.json](../../../game/characters/pressed.json) | 5279 |
 | [game/characters/sofia/albedo.png](../../../game/characters/sofia/albedo.png) | 184 |
 | [game/characters/sofia/mesh.bin](../../../game/characters/sofia/mesh.bin) | 2603520 |
 | [game/characters/sofia/model.json](../../../game/characters/sofia/model.json) | 1533 |

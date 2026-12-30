@@ -1,0 +1,27 @@
+{
+ "label": "E S M A R U   /   30 DECEMBER 2026   •   THE HORSES",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "The horses have real bodies",
+   "sections": [
+    ["What Jessie asked", "“Make sure the horses have realism, that the bodies look realistic, that it looks like it has fur, that the faces are detailed ... The eyes shouldn't look dead.” And: “Research horse anatomy and then find pictures of real horses online, and then, yeah, build the models off that.”"],
+    ["The model", "One horse, made from the bones out and measured against photographs of real ones, in two builds: a light riding horse of 1.47 m at the withers and a broad, low-legged cob. Small, because the horses of the time were: most medieval ones stood under 1.48 m. Ten coats, from bay to dapple grey to near white. The box horses are out of the game."],
+    ["Coat and face", "The coat is painted hair by hair, colour and no shade; the light of the game does the shading, and a coat shines along its hairs. Short hair stands off the outline, mane and tail are loose locks that swing. The eye has depth, a wet front that mirrors sky and ground, and a pupil that stays level when the head goes down. Lids blink, ears turn, nostrils widen after a run."],
+    ["Bare until somebody fits it", "The horse wears nothing. Saddle, blanket, girth, bags, bridle and harness are their own pieces, laid on its body so that they fit, and the saddle can stand on a trestle or lie on the ground."],
+    ["Pictures", "Photographs were used to measure and compare. They are not in the game."]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "The horses: what draws them, and what they cost",
+   "sections": [
+    ["One horse for everything", "Every horse in the game, the player's, wild ones, the cart's, the patrol's and the dead, goes through one drawing call (HORSE16, 055zzzzzzzy). The shapes of the old box horse, its rider and its saddle are gone from six files. How the model is made: tools/animals/horse/README.md. Sources: docs/animals/HORSES.md."],
+    ["Movement", "Walk, trot, canter and gallop follow the measured order and timing of the feet. A hoof set down stays where it is until it lifts: 0.00 mm of sliding in the test."],
+    ["Cost", "Three calls for a bare horse near by, about 64,000 triangles with its hair; three finenesses by distance, sooner on a phone. Files load only once there can be horses, a piece in each picture. Its two pictures take 7 MB on an iPhone's chip instead of 42."],
+    ["White paths in the heirs' time, fixed", "The tracks between the villages were painted in colours from before the houses' new light, three times too bright, and the sun bleached them white. They have the colour of the island's other paths now."],
+    ["Tests", "horse-look (new), story, eagle-eye, smooth-frame, dragon-tree and heir-roads pass. Not tried on an iPhone."]
+   ]
+  }
+ }
+}

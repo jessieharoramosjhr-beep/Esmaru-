@@ -218,7 +218,7 @@ function coatBlob111(c) { const key = 'coatb111_' + c.map(v => v.toFixed(2)).joi
   return FUR111.M[key] = part111(V => ell111(V, [0, 0, 0], [1, 1, 1], 16, 9, p => mul111(c, .9 + .2 * noise111(p[0] * 9, p[1] * 9, p[2] * 9)), 0)); }
 
 /* ---------- the hide: two halves, rebuilt each frame as they peel away and drape ---------- */
-const HIDEBUF111 = new Float32Array(17 * 23 * 6 * 12 * 2);
+const HIDEBUF111 = new Float32Array((17 * 23 * 2 + 60) * 6 * 12);
 /* the free flap's fall from where it leaves the body to the ground: a soft S (it rolls over, slopes, and settles flat),
    sampled by arc length; h is the drop, the curve reaches out about as far as it falls */
 const DRAPE111 = new Map();
@@ -228,6 +228,8 @@ function drape111(h) { const key = Math.round(h * 200); if (DRAPE111.has(key)) r
   const Ls = [0]; for (let i = 1; i < P.length; i++) Ls.push(Ls[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
   const len = Ls[Ls.length - 1], at = s => { let i = 1; while (i < Ls.length - 1 && Ls[i] < s) i++; const k = (s - Ls[i - 1]) / ((Ls[i] - Ls[i - 1]) || 1); return [P[i - 1][0] + (P[i][0] - P[i - 1][0]) * k, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * k]; };
   const r = { len, w, at }; if (DRAPE111.size > 400) DRAPE111.clear(); DRAPE111.set(key, r); return r; }
+/* 30 Dec 2026 (work sheet 46): the spread hide was a white plate with straight edges. A real one is as wide as what it covered: tabs where the legs were, a ragged line where the knife went, the hair showing past the rim;
+   its flesh side is a dull greyish pink, tan where fat stayed on it, dark red where shreds of the skin's own muscle did, and wettest near the body */
 function hideHalf111(o, sd, D, zc, mode, coat, dk, F, inside) {
   const pf = prof111(o), L = o.len, g = o.girth, hy = o.belly, NZ = 16, NA = 22, yG = hy + g * .98 - .012, P = [], th = .006 + g * .02; /* the ground, lifted a hair so the spread hide never fights the grass */
   const zOff = mode === 'hang' ? 1 : 0;
@@ -236,23 +238,32 @@ function hideHalf111(o, sd, D, zc, mode, coat, dk, F, inside) {
     for (let j = 0; j <= NA; j++) { const phi = Math.PI * j / NA;
       if (phi <= ph + 1e-4) { row.push([sd * Math.sin(phi) * rx, q.cy + Math.cos(phi) * ry, z]); continue; }
       /* a detached flap: out from the hinge, then hanging under gravity (to the ground, or down past the head when hung) */
-      let s = (phi - ph) * ar; const xo = sd * Math.max(Math.abs(Hx) + .02, rx * 1.12), l1 = Math.abs(xo - Hx);
-      if (s <= l1) { row.push([Hx + sd * s, Hy, z]); continue; } s -= l1;
+      const tab = Math.exp(-Math.pow((z / L + .27) * 13, 2)) + Math.exp(-Math.pow((z / L - .31) * 13, 2)), out = (phi - ph) / Math.max(.2, Math.PI - ph), end = Math.pow(Math.abs(z) * 2 / L, 6);
+      let s = (phi - ph) * ar * (1 + (.46 * tab - .10 + .20 * (noise111(z * 23, sd * 4 + 7, 2.5) - .5)) * out * out); const zw = z + L * out * (.05 * (noise111(phi * 5 + 3, sd * 9, 4.5) - .5) - Math.sign(z) * .05 * out) * end, xo = sd * Math.max(Math.abs(Hx) + .02, rx * 1.12), l1 = Math.abs(xo - Hx);
+      if (s <= l1) { row.push([Hx + sd * s, Hy, zw]); continue; } s -= l1;
       if (zOff) { row.push([xo + sd * s * .15, Hy, z - s]); continue; }
-      const C2 = drape111(Math.max(0, yG - Hy)); if (s <= C2.len) { const [dx, dy] = C2.at(s); row.push([xo + sd * dx, Hy + dy, z]); continue; } s -= C2.len;
-      row.push([xo + sd * (C2.w + s), yG, z]); }
+      const C2 = drape111(Math.max(0, yG - Hy)); if (s <= C2.len) { const [dx, dy] = C2.at(s); row.push([xo + sd * dx, Hy + dy, zw]); continue; } s -= C2.len;
+      row.push([xo + sd * (C2.w + s), yG, zw]); }
     P.push(row); }
   let n = 0; const B = HIDEBUF111, put = (p, nn, c, kind, u, v) => { B[n++] = p[0]; B[n++] = p[1]; B[n++] = p[2]; B[n++] = nn[0]; B[n++] = nn[1]; B[n++] = nn[2]; B[n++] = c[0]; B[n++] = c[1]; B[n++] = c[2]; B[n++] = u; B[n++] = v; B[n++] = kind; };
   const N = (i, j) => { const a = P[Math.min(NZ, i + 1)][j], b = P[Math.max(0, i - 1)][j], c2 = P[i][Math.min(NA, j + 1)], d = P[i][Math.max(0, j - 1)]; const t1 = [a[0] - b[0], a[1] - b[1], a[2] - b[2]], t2 = [c2[0] - d[0], c2[1] - d[1], c2[2] - d[2]]; return nrm111([t1[1] * t2[2] - t1[2] * t2[1], t1[2] * t2[0] - t1[0] * t2[2], t1[0] * t2[1] - t1[1] * t2[0]]).map(v => v * fl); };
   /* which way is out: where the hide still lies on the body its normal must point away from the body's axis (mirroring a half flips the cross product) */
   const fl = (() => { const i = NZ >> 1, p = P[i][0], q = pf(p[2]); let fl0 = 1; const a = P[Math.min(NZ, i + 1)][0], b = P[Math.max(0, i - 1)][0], c2 = P[i][1], d = P[i][0]; const t1 = [a[0] - b[0], a[1] - b[1], a[2] - b[2]], t2 = [c2[0] - d[0], c2[1] - d[1], c2[2] - d[2]]; const nn = [t1[1] * t2[2] - t1[2] * t2[1], t1[2] * t2[0] - t1[0] * t2[2], t1[0] * t2[1] - t1[1] * t2[0]]; if (nn[0] * p[0] + nn[1] * (p[1] - q.cy) < 0) fl0 = -1; return fl0; })();
   const outC = (p, j) => { const k = .88 + .24 * noise111(p[0] * 40, p[1] * 40, p[2] * 40), dark = sst111(.75, 1, j / NA) * .25; return mul111(mix111(coat, dk, dark), k); }; /* paler or darker toward the belly */
-  const inC = p => { const sp = hash111(p[0] * 500 | 0, p[1] * 500 | 0, p[2] * 500 | 0) > .975 ? .55 : 0; return mix111(mul111(F.inner, .94 + .1 * noise111(p[0] * 50, p[1] * 50, p[2] * 50)), [.5, .06, .06], sp); };
+  const inC = (p, j) => { const x = p[0] + p[1] * .7, z = p[2], big = noise111(x * 11 + 3, sd * 5, z * 11), mid = noise111(x * 29, 8.5, z * 23), fine = noise111(x * 70, 3.5, z * 60), wet = 1 - sst111(0, .45, j / NA - (1 - D));
+    let c = mix111(mul111(F.inner, .60), [.54, .41, .41], .35 + .5 * big); c = mix111(c, [.60, .49, .34], sst111(.52, .8, 1 - big) * sst111(.35, .7, mid) * .75); c = mix111(c, [.40, .13, .12], sst111(.60, .80, mid) * sst111(.3, .7, fine) * .7 + wet * .22);
+    return mul111(c, .86 + .26 * fine); };
   for (let i = 0; i < NZ; i++) { const zi = -L * .5 + L * i / NZ, zi1 = -L * .5 + L * (i + 1) / NZ; if (zc != null && zi1 > zc + 1e-4) continue;
     for (let j = 0; j < NA; j++) { if (o.flap16 && (j + 1) / NA <= 1 - D) continue; /* GOAT16 (055zzzzzzzx) draws the hide that is still on the body itself */
       const q0 = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j], [i + 1, j + 1], [i, j + 1]], q = sd < 0 ? [q0[0], q0[2], q0[1], q0[3], q0[5], q0[4]] : q0; /* a mirrored half winds the other way: swap so each face shows on its own side */
       for (const [a, b] of q) { const p = P[a][b], nn = N(a, b); if (inside) put(p, nn, inC(p), 3, a * .05, b * .05); else put(p, nn, outC(p, b), 0, a * L / NZ, b * .03); }
-      for (const [a, b] of [q[0], q[2], q[1], q[3], q[5], q[4]]) { const p = P[a][b], nn = N(a, b); const pi = [p[0] - nn[0] * th, p[1] - nn[1] * th, p[2] - nn[2] * th]; if (inside) put(pi, nn.map(v => -v), outC(p, b), 0, a * .05, b * .03); else put(pi, nn.map(v => -v), inC(p), 3, a * .05, b * .05); } } }
+      for (const [a, b] of [q[0], q[2], q[1], q[3], q[5], q[4]]) { const p = P[a][b], nn = N(a, b); const pi = [p[0] - nn[0] * th, p[1] - nn[1] * th, p[2] - nn[2] * th]; if (inside) put(pi, nn.map(v => -v), outC(p, b), 0, a * .05, b * .03); else put(pi, nn.map(v => -v), inC(p, b), 3, a * .05, b * .05); } } }
+  /* the hair shows past the rim: a narrow fringe round the free edge, lying flat, its outer line uneven */
+  if (!inside && D > .25) { const free = j => Math.PI * j / NA > Math.PI * (1 - D) + .12, cut = i => zc != null && -L * .5 + L * i / NZ > zc + 1e-4;
+    const strip = (a, b, ox, oz) => { const A = P[a[0]][a[1]], B2 = P[b[0]][b[1]], w = q => .012 + .022 * noise111(q[0] * 61, q[1] * 31, q[2] * 61), wa = w(A), wb = w(B2), up = th + .003, A2 = [A[0] + ox * wa, A[1] + .004, A[2] + oz * wa], B3 = [B2[0] + ox * wb, B2[1] + .004, B2[2] + oz * wb], A0 = [A[0] - ox * .006, A[1] - up, A[2] - oz * .006], B0 = [B2[0] - ox * .006, B2[1] - up, B2[2] - oz * .006];
+      const f = (B0[2] - A0[2]) * (A2[0] - A0[0]) - (B0[0] - A0[0]) * (A2[2] - A0[2]) , T = [A0, B0, B3, A0, B3, A2], Q = f < 0 ? T : [A0, B3, B0, A0, A2, B3]; for (const q of Q) put(q, [ox * .35, -.93, oz * .35], outC(q, NA), 0, (q[0] + q[2]) * .9, (q[2] - q[0]) * .9); };
+    for (let i = 0; i < NZ; i++) if (!cut(i + 1)) strip([i, NA], [i + 1, NA], sd, 0);
+    for (let j = 0; j < NA; j++) if (free(j)) { strip([0, j], [0, j + 1], 0, -1); if (zc == null) strip([NZ, j], [NZ, j + 1], 0, 1); } }
   return B.subarray(0, n);
 }
 

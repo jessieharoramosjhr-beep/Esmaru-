@@ -469,20 +469,8 @@ try { HH.on('actionsFor:filter', function (o) { try {
     for (const k of Object.keys(o)) if (isNaN(+k)) out[k] = o[k]; fx3Hit('questions'); return out; } catch (e) { return o; } }, { id: 'live3/questionFold', owner: 'claudeA', order: 99010 }); } catch (e) { live3Err('F11', e); }
 
 /* ---------- 3. speed (PF3) ---------- */
-/* P1 wild horses: every horse was ~31 separate draws at full detail at any distance (12 horses at 60-100 m = 372 draws a frame, half of all draws).
-   Past 30 m the small parts go (eyes, nostrils, ears, hooves, upper leg caps, the second tail piece, tack details); past 60 m only body, neck,
-   head, mane and lower legs remain; past the haze (where FOG v119 dissolves trees) they are not drawn at all. */
-const PF3 = { lod: 0, skipped: 0, drawn: 0, sets: null };
-function pf3Sets() { if (PF3.sets || typeof HMESH === 'undefined' || !HMESH.ok) return PF3.sets; const M = HMESH;
-  const small = new Set([M.eye, M.nostril, M.ear, M.hoof, M.pommel].filter(Boolean)), mid = new Set([...small, M.shoulder, M.quarter, M.tail2, M.muzzle, M.withers, M.croup, M.blanket, M.gaskin].filter(Boolean));
-  PF3.sets = [null, small, mid]; return PF3.sets; }
-if (typeof hm === 'function') { const _hm = hm; hm = function (par, M, mesh) { if (PF3.lod) { const S = PF3.sets && PF3.sets[PF3.lod]; if (S && S.has(mesh)) { PF3.skipped++; return; } } return _hm.apply(this, arguments); }; }
-if (typeof drawHorse === 'function') { const _dh = drawHorse; drawHorse = function (h) {
-  if (!h || bmOn || (typeof CAS !== 'undefined' && CAS.on) || h === (typeof myHorse !== 'undefined' ? myHorse : null) || P.riding) return _dh.apply(this, arguments);
-  const d = Math.hypot(h.x - camEx, h.z - camEz); const haze = typeof FOG119 !== 'undefined' && FOG119.on && FOG119.treeD ? FOG119.treeD + 6 : 1e9;
-  if (d > haze) { PF3.skipped += 31; return; } pf3Sets(); PF3.lod = d > 60 ? 2 : d > 30 ? 1 : 0; PF3.drawn++;
-  try { return _dh.apply(this, arguments); } finally { PF3.lod = 0; } }; }
-window.PERF_1193 = { horses: () => ({ drawn: PF3.drawn, skipped: PF3.skipped }) };
+/* P1 wild horses: thinning out the lofted horse with the distance stood here. HORSE16 (055zzzzzzzy) has a coarser mesh for each distance and draws nothing past the haze. */
+window.PERF_1193 = { horses: () => ({ drawn: HORSE16.count, skipped: 0 }) };
 
 /* ---------- 4. detail (DT3) ---------- */
 /* D1 the settlers' trees. Near the colony's buildings FLORA v119 brings back the settlers' trees, but they were drawn with the old blocky
