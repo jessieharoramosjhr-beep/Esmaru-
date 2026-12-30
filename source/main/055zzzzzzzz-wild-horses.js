@@ -21,7 +21,7 @@
    Performance (PERFORMANCE-MISTAKES.md): at most fifteen horses, thought about within 140 m only; no new objects a picture; the search for a meadow runs once, forty places a picture. */
 HH.wild16 = (() => {
   'use strict';
-  const V = { err: null, far: 140, hand: 1.35, rest: 4, need: 60, on: true };
+  const V = { look: [.17, -.12], arm: [1.5, -.5, .3], tie: [.9, -.1, .3], err: null, far: 140, hand: 1.35, gap: .34, rest: 4, need: 60, on: true };
   const bad = (e, w) => { V.err = (w || '') + ' ' + String(e && e.stack || e).slice(0, 300); };
   const cl = (v, a, b) => v < a ? a : v > b ? b : v, ss = t => { t = cl(t, 0, 1); return t * t * (3 - 2 * t); }, wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), rnd = (a, b) => a + Math.random() * (b - a);
   const gy = (x, z) => { let y; try { y = surfY(x, z); } catch (_) {} return Number.isFinite(y) && y > 0 ? y : groundY(Math.floor(x), Math.floor(z)) + 1; };
@@ -44,7 +44,7 @@ HH.wild16 = (() => {
   const calmed = h => 1 - h.wary16, his = h => h.sex === 'f' ? 'her' : h.sex === 'm' ? 'his' : 'its';
 
   /* ---------- a horse in the band. What is only for the moment is kept off the save ---------- */
-  const POINTS = () => [{ at: 'neck', s: 1, out: .012, p: new Float64Array(3), f: -9 }, { at: 'shoulder', s: 1, out: .012, p: new Float64Array(3), f: -9 }, { at: 'nose', s: 1, out: .02, p: new Float64Array(3), f: -9 }, { at: 'cheek', s: 1, out: .02, p: new Float64Array(3), f: -9 }];
+  const POINTS = () => [{ at: 'neck', s: 1, out: .030, p: new Float64Array(3), f: -9 }, { at: 'shoulder', s: 1, out: .012, p: new Float64Array(3), f: -9 }, { at: 'nose', s: 1, out: .02, p: new Float64Array(3), f: -9 }, { at: 'cheek', s: 1, out: .02, p: new Float64Array(3), f: -9 }, { at: 'crest', s: 1, out: .035, p: new Float64Array(3), f: -9 }];
   const quiet = (h, k, v) => Object.defineProperty(h, k, { value: v, writable: true, configurable: true, enumerable: false });
   function wake(h) { for (const [k, v] of [['wary16', .15], ['hold16', POINTS()], ['lead16', null], ['lick16', 0], ['fear16', 0], ['still', 0], ['px', P.x], ['pz', P.z], ['back', 0], ['cool', 0], ['pull', 0], ['snort', 0], ['swim16', false], ['graze', 0], ['spd', 0], ['ph', 0], ['calm', 0], ['ag', 0], ['kick', 0], ['look16', 0], ['turn16', 0], ['hand16', (h.seed || 0) > .5 ? 1 : -1], ['hop', 0]]) quiet(h, k, v); return h; }
   function make(d, x, z, hx, hz) { const c = typeof HORSE16 !== 'undefined' && HORSE16.coats && HORSE16.coats[d.coat]; return wake({ id: d.id, name: d.name, sex: d.sex, shy: d.shy || 0, nerve: d.nerve || 1, breed: d.breed, coat: c ? c.at : d.coat, sock: !!d.sock, seed: d.seed, x, z, y: gy(x, z), yaw: rnd(0, 6.28), hx, hz, st: 'graze', t: rnd(0, 5), tr: d.tr || 0, step: d.step || 1, next: d.next || 0, led: d.led || 0, halter16: !!d.halter16 }); }
@@ -52,12 +52,14 @@ HH.wild16 = (() => {
   /* ---------- where they live: open grass, high up, away from the houses. Looked for forty places a picture ---------- */
   const SEEK = { on: false, n: 0, x: 0, z: 0, s: -1e9, then: null };
   function seek(then) { SEEK.on = true; SEEK.n = 0; SEEK.s = -1e9; SEEK.then = then; }
+  /* nothing over that place: no crown, no trunk, no roof */
+  const sky = (x, y, z) => { for (let i = 1; i < 18 && y + i < SY; i++) if (world[IDX(x, y + i, z)]) return false; return true; };
   function seekStep() {
-    const h = town.hall, cx = h ? h.cx : SX / 2, cz = h ? h.cz : SZ / 2; for (let i = 0; i < 40 && SEEK.n < 1600; i++, SEEK.n++) {
+    const h = town.hall, cx = h ? h.cx : SX / 2, cz = h ? h.cz : SZ / 2; for (let i = 0; i < 40 && SEEK.n < 2400; i++, SEEK.n++) {
       const x = 8 + Math.random() * (SX - 16), z = 8 + Math.random() * (SZ - 16), d = Math.hypot(x - cx, z - cz); if (d < 45 || d > 130) continue; const g = groundY(Math.floor(x), Math.floor(z)); if (g < SEA + 3 || world[IDX(Math.floor(x), g, Math.floor(z))] !== GRASS) continue;
-      let ok = 0; for (let b = -8; b <= 8; b += 4) for (let a = -8; a <= 8; a += 4) { const q = groundY(Math.floor(x + a), Math.floor(z + b)); if (Math.abs(q - g) < 3 && !get(Math.floor(x + a), q + 1, Math.floor(z + b)) && !get(Math.floor(x + a), q + 2, Math.floor(z + b))) ok++; } if (ok < 20) continue;
-      const s = ok * .4 + g * .35 - Math.abs(d - 75) * .06; if (s > SEEK.s) { SEEK.s = s; SEEK.x = x; SEEK.z = z; } }
-    if (SEEK.n >= 1600) { SEEK.on = false; const f = SEEK.then; SEEK.then = null; if (SEEK.s > -1e8 && f) f(SEEK.x, SEEK.z); } }
+      let ok = 0; for (let b = -9; b <= 9; b += 4.5) for (let a = -9; a <= 9; a += 4.5) { const X = Math.floor(x + a), Z = Math.floor(z + b), q = groundY(X, Z); if (Math.abs(q - g) < 4 && sky(X, q, Z)) ok++; } if (ok < 9) continue; let near = false; for (const p of props) if (Math.abs(p.x - x) < 34 && Math.abs(p.z - z) < 34) { near = true; break; } if (near) continue;   /* not where people live, and never among the graves */
+      const s = ok * 1.0 + g * .12 - Math.abs(d - 75) * .05; if (s > SEEK.s) { SEEK.s = s; SEEK.x = x; SEEK.z = z; } }
+    if (SEEK.n >= 2400) { SEEK.on = false; const f = SEEK.then; SEEK.then = null; if (SEEK.s > -1e8 && f) f(SEEK.x, SEEK.z); } }
 
   /* ---------- the ship: five horses over the side in sight of the island ---------- */
   const wet = (x, z) => x > 2 && z > 2 && x < SX - 3 && z < SZ - 3 && waterAt(x, SEA + .2, z), SHORE = { x: 0, z: 0, s: 0, c: 0, r: 1e9 };
@@ -140,11 +142,18 @@ HH.wild16 = (() => {
   function offer() { /* what there is to do with the nearest one, if it lets you */
     if (!running || bmOn || IN.on || inMenu || P.riding || TAME.on || P.dead || LEAD.h || ACT.cur || BODY63.carry || BODY63.phase || CB.lock) return ''; let b = null, bd = V.hand; for (const h of WILD.list) { if (h.st === 'flee' || h.st === 'swim' || h.st === 'off') continue; const dx = h.x - P.x, dz = h.z - P.z; if (dx * dx + dz * dz > 9 || Math.abs(h.y - P.y) > 1.2) continue; const d = spot(h); if (d < bd && H.see > .1 && H.s * (h.shy || -H.s) < 0) { b = h; bd = d; } }
     if (!b) return ''; spot(b); H.near = b; if (b.halter16) return 'rope'; if (b.tr < .34 || resting(b) || b.wary16 > .6) return ''; return b.step === 2 && b.tr >= .5 && rope() ? 'halter' : 'hand'; }
+  /* the mane falls to its right: there your hand lies on the hair, a hand's breadth off the skin */
+  function reachOn(h) { for (const q of h.hold16) { q.s = H.side; if (q.at === 'neck' || q.at === 'crest') q.out = H.side > 0 ? .085 : .028; } }
+  /* one short step in, to where an arm reaches, turned to the neck: the last bit nobody should have to steer by hand */
+  function near(h, dt) {
+    const n = h.hold16[H.kind === 'halter' ? 3 : 0]; if (n.f < 0) return; const sx = Math.cos(h.yaw) * H.side, sz = -Math.sin(h.yaw) * H.side, fx = -Math.sin(h.yaw), fz = -Math.cos(h.yaw), f = -.02, x = n.p[0] + sx * V.gap + fx * f, z = n.p[2] + sz * V.gap + fz * f, dx = x - P.x, dz = z - P.z, l = Math.hypot(dx, dz), k = Math.min(1, .95 * dt / (l || 1)), nx = P.x + dx * k, nz = P.z + dz * k; if (l > .02 && !coll(nx, P.y + .5, nz, .22, 1.1)) { P.x = nx; P.z = nz; }
+    if (H.held < 1.6) { const e = Math.min(1, dt * 3.2), tx = n.p[0] + fx * (f + .10), tz = n.p[2] + fz * (f + .10); P.yaw += wrap(Math.atan2(P.x - tx, P.z - tz) - P.yaw) * e; P.pitch += (cl(Math.atan2(n.p[1] + .07 - P.y - P.eye, Math.hypot(n.p[0] - P.x, n.p[2] - P.z)) + V.look[H.kind === 'halter' ? 1 : 0], -.75, .3) - P.pitch) * e; } }
   function handOff() { if (H.on && H.h) { H.h.pull = 0; } H.on = false; H.held = 0; }
   function handTick(dt) {
     H.can = H.on ? H.can : offer(); const press = H.touch || !!keys.KeyF || PAD.on && typeof BODYPAD16 !== 'undefined' && !!BODYPAD16.raw[7] && BODYPAD16.world(), down = press && !H.was; H.was = press; H.k += ((H.on ? 1 : 0) - H.k) * Math.min(1, dt * (H.on ? 4 : 7));
-    if (!H.on) { if (down && H.can === 'rope') take(H.near); else if (down && (H.can === 'hand' || H.can === 'halter')) { if (H.h !== H.near || H.kind !== H.can) { H.prog = 0; H.good = 0; } H.h = H.near; H.kind = H.can; H.side = H.s; H.on = true; H.held = 0; H.ask = 0; H.asks = rnd(2.2, 3.8); H.late = 0; P.vx = P.vz = 0; for (const q of H.h.hold16) q.s = H.side; } else if (H.h && H.k < .02) { H.h = null; } return; }
-    const h = H.h; spot(h); if (H.dn > V.hand + .35 || h.st === 'flee' || !WILD.list.includes(h)) { handOff(); return; } H.held += dt; H.t += dt; H.stroke += dt * (H.ask > 0 ? .4 : 1); h.st = 'stand'; h.t = 5;
+    if (!H.on) { if (down && H.can === 'rope') take(H.near); else if (down && (H.can === 'hand' || H.can === 'halter')) { if (H.h !== H.near || H.kind !== H.can) { H.prog = 0; H.good = 0; } H.h = H.near; H.kind = H.can; H.side = H.s; H.on = true; H.held = 0; H.ask = 0; H.asks = rnd(2.2, 3.8); H.late = 0; P.vx = P.vz = 0; reachOn(H.h); } else if (H.h && H.k < .02) { H.h = null; } return; }
+    if (Math.hypot(inp.mx || 0, inp.mz || 0) > .55 && H.held > .4) { handOff(); return; }   /* you walk away */
+    const h = H.h; near(h, dt); spot(h); if (H.dn > V.hand + .35 || h.st === 'flee' || !WILD.list.includes(h)) { handOff(); return; } H.held += dt; H.t += dt; H.stroke += dt * (H.ask > 0 ? .4 : 1); h.st = 'stand'; h.t = 5;
     if (H.kind === 'halter' && H.prog > .45 && !h.halter16) { h.halter16 = true; tick18(.25); } if (H.kind === 'halter') { h.lead16 = h.halter16 ? LEAD.hand : null; }
     if (!press) { /* let go. At the right moment it is worth more than all the stroking */
       if (H.ask > .1) { H.good++; h.tr = Math.min(1, h.tr + .05); h.wary16 = Math.max(0, h.wary16 - .30); h.lick16 = 2.2; sound('blow', h); } h.pull = 0; H.on = false; if (H.kind === 'halter' && !(H.good >= 3 && H.prog >= 1)) { if (H.prog < .45) h.halter16 = false; h.lead16 = null; } finish(h); return; }
@@ -226,14 +235,14 @@ HH.wild16 = (() => {
   { const was = openCare; openCare = function () { const r = was.apply(this, arguments); try { const h = myHorse, p = scr.querySelector('.panel .small'); if (h && p && h.halter16 && !(h.downT > 0)) { const b = document.createElement('button'); b.className = 'btn'; b.textContent = 'Lead on the rope'; b.onclick = e => { e.stopPropagation(); closePanel(); take(h); }; p.parentNode.insertBefore(b, p); } } catch (e) { bad(e, 'care'); } return r; }; }
 
   /* ---------- your hands, from your own eyes ---------- */
-  const O = { hand: 'flat', roll: 0, rollL: 0, rollR: -.5, out: .15, wrist: -.35, clear: false, back: .04, low: .2 }, A = new Float64Array(3), B = new Float64Array(3), R0 = new Float64Array(3), L0 = new Float64Array(3);
+  const O = { real: true, hand: 'flat', roll: 0, rollL: 0, rollR: -.5, out: .15, wrist: -.35, clear: false, back: .04, low: .17 }, A = new Float64Array(3), B = new Float64Array(3), R0 = new Float64Array(3), L0 = new Float64Array(3);
   function rest(v, s) { const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw); v[0] = P.x + fx * .22 - fz * .24 * s; v[1] = P.y + P.eye - .68; v[2] = P.z + fz * .22 + fx * .24 * s; }
   const mix = (o, a, b, k) => { for (let i = 0; i < 3; i++) o[i] = a[i] + (b[i] - a[i]) * k; };
   function hands(L) {
     rest(R0, 1); rest(L0, -1); const h = H.h; if (LEAD.h && !(H.k > .02)) { const q = LEAD.hand; O.hand = 'grip'; O.rollR = .2; O.wrist = .1; O.out = .1; HH.lift16.arms(L0[0], L0[1], L0[2], q[0], q[1], q[2], L, O); return; }
     if (!h || !h.hold16) return; const n = h.hold16[0], s = h.hold16[1], no = h.hold16[2], ch = h.hold16[3], k = ss(H.k); if (n.f < 0) return;
-    if (H.kind === 'halter') { const u = ss(H.prog / .45), w = ss((H.prog - .45) / .4), t = Math.sin(H.stroke * 1.6) * .02; mix(A, no.p, ch.p, .15 + .75 * w); A[1] += t; mix(B, s.p, no.p, u * (1 - w)); mix(B, B, ch.p, w * .8); B[1] -= .05 * w - t; O.hand = 'pinch'; O.rollR = -.3; O.wrist = 0; O.out = .25; mix(A, R0, A, k); mix(B, L0, B, k); const f = H.side > 0; HH.lift16.arms(B[0], B[1], B[2], A[0], A[1], A[2], L, O); LEAD.hand[0] = B[0]; LEAD.hand[1] = B[1]; LEAD.hand[2] = B[2]; LEAD.hand[3] = .75; return; }
-    /* down the neck with the hair, off, and back to the top */ const c = (H.stroke * .42) % 1, down = ss(c / .68), back = ss((c - .68) / .32), u = down * (1 - back); mix(A, n.p, s.p, u * .72); const lift = .05 * Math.sin(back * 3.1416) * (c > .68 ? 1 : 0), sx = Math.cos(h.yaw) * H.side, sz = -Math.sin(h.yaw) * H.side; A[0] += sx * lift; A[2] += sz * lift; mix(A, R0, A, k); O.hand = 'flat'; O.rollR = -.55; O.wrist = -.45; O.out = .2; HH.lift16.arms(L0[0], L0[1], L0[2], A[0], A[1], A[2], L, O); }
+    if (H.kind === 'halter') { const u = ss(H.prog / .45), w = ss((H.prog - .45) / .4), t = Math.sin(H.stroke * 1.6) * .02; mix(A, no.p, ch.p, .15 + .75 * w); A[1] += t; mix(B, s.p, no.p, u * (1 - w)); mix(B, B, ch.p, w * .8); B[1] -= .05 * w - t; O.hand = 'pinch'; O.rollR = V.tie[0]; O.rollL = -V.tie[0]; O.wrist = V.tie[1]; O.out = V.tie[2]; mix(A, R0, A, k); mix(B, L0, B, k); const f = H.side > 0; HH.lift16.arms(B[0], B[1], B[2], A[0], A[1], A[2], L, O); LEAD.hand[0] = B[0]; LEAD.hand[1] = B[1]; LEAD.hand[2] = B[2]; LEAD.hand[3] = .75; return; }
+    /* down the neck with the hair, off, and back to the top */ const c = (H.stroke * .42) % 1, down = ss(c / .68), back = ss((c - .68) / .32), u = down * (1 - back); mix(B, h.hold16[4].p, n.p, .42); mix(A, n.p, s.p, .20); mix(A, B, A, u); const lift = .05 * Math.sin(back * 3.1416) * (c > .68 ? 1 : 0), sx = Math.cos(h.yaw) * H.side, sz = -Math.sin(h.yaw) * H.side; A[0] += sx * lift; A[2] += sz * lift; mix(A, R0, A, k); O.hand = 'flat'; O.rollR = V.arm[0]; O.rollL = 0; O.wrist = V.arm[1]; O.out = V.arm[2]; HH.lift16.arms(L0[0], L0[1], L0[2], A[0], A[1], A[2], L, O); }
   { const was = drawViewModel; drawViewModel = function (vb, sk, amb, fogNear, fogFar, fogCol) { if (!running || !(H.k > .02 && H.h || LEAD.h) || bmOn || IN.on || P.riding || thirdPerson63() || S.viewmodel === false || BODY63.carry || CINE69.scene) return was.apply(this, arguments); try { if (typeof L116 !== 'undefined' && L116.refl) return; hands(HH.lift16.lit(sk, amb, fogCol)); } catch (e) { bad(e, 'hands'); restoreProgE(); } }; }
   { const was = playerPose63; playerPose63 = function () { const o = was.apply(this, arguments); if ((H.on || LEAD.h) && !o.fight && !o.carry63) { o.work = true; o.act = { u: 'i_smooth', uw: H.on ? H.k : .5, ut: H.stroke, ud: 999, v: 0 }; } return o; }; }
 
@@ -243,7 +252,7 @@ HH.wild16 = (() => {
   HH.on('extLoad:after', d => { try { reset(); const q = d && d.wild16; if (myHorse) dress(myHorse); for (const h of STB.list) dress(h); if (!q) return; const herd = q.herd || []; W = { ...fresh(), ...q }; delete W.herd; if (!W.said) W.said = {}; for (const e of herd) { if (!HORSE_BREEDS[e.breed] || !Number.isFinite(e.x) || !Number.isFinite(e.z)) continue; const h = make(e, e.swim ? e.hx : e.x, e.swim ? e.hz : e.z, e.hx, e.hz); h.coat = e.coat; h.name = e.name; WILD.list.push(h); } WILD.seed = SEED; } catch (e) { bad(e, 'load'); } }, { id: 'wild16/load', owner: 'claudeB' });
   function reset() { W = fresh(); WILD.list.length = 0; WILD.seed = null; H.h = H.near = null; H.on = H.touch = false; H.k = 0; H.can = ''; LEAD.h = null; SEEK.on = false; ate = -1; slow = 0; }
   { const was = extReset; extReset = function () { const r = was.apply(this, arguments); reset(); return r; }; }
-  return { V, H, LEAD, SHORE, tick, FIVE, get W() { return W; }, ashore, take, drop, own, swap, kept, seen, bolt, first, sound, reset, make, person, story, era, hours, dress, gy, go,
+  return { V, H, O, LEAD, SHORE, SEEK, seek, tick, FIVE, get W() { return W; }, ashore, take, drop, own, swap, kept, seen, bolt, first, sound, reset, make, person, story, era, hours, dress, gy, go,
     state: () => ({ err: V.err, born: W.born, caught: W.caught, doubt: W.doubt, can: H.can, on: H.on, prog: +H.prog.toFixed(2), good: H.good || 0, ask: +H.ask.toFixed(2), lead: LEAD.h ? LEAD.h.name : null, herd: WILD.list.map(h => [h.name || h.breed, h.st, h.step, +h.tr.toFixed(2), +h.wary16.toFixed(2), +Math.hypot(h.x - P.x, h.z - P.z).toFixed(1), +(h.led || 0).toFixed(0)]) }) };
 })();
 /* ===================== [WILD HORSES] END ===================== */
