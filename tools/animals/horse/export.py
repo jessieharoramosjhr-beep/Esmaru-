@@ -92,7 +92,21 @@ gW=lambda *n: sum(W[:,N[m]] for m in n);FL=coat.flow(V,Nn,W);HL=coat.hairlen(V,W
 n0=head(.520,-.004,.040);inn=(np.linalg.norm(V-head(.512,-.006,.036),axis=1)<.034)*np.clip((.50-open_(V,Nn))/.2,0,1)          # inside the nostril: dark and wet
 e=V-EYE;sock=(np.linalg.norm(e,axis=1)<EYER+.0008)*(e@axE>-.002)*.45
 MK=mk(len(V),ao=open_(V,Nn),horn=np.clip((.0865-V[:,1])/.003,0,1)*(np.abs(V[:,2]-np.where(V[:,2]>0,.515,-.65))<.2),face=gW('head','jaw','nose','lip','lidR'),eye=np.maximum(inn*.5,sock))
-P={'p':[V,CV],'n':[Nn,CN],'f':FL,'uv':uv,'w':W,'m':MK,'h':HL};PART=[(P,[F])];one=lambda b,n: np.eye(nb_)[np.full(n,N[b])]
+from scipy.sparse import coo_matrix
+_,at_=np.unique(np.round(V*2e5).astype(np.int64),axis=0,return_inverse=True);at_=at_.ravel();nw=at_.max()+1;Fw=at_[F];i_,j_=np.r_[Fw[:,0],Fw[:,1],Fw[:,2]],np.r_[Fw[:,1],Fw[:,2],Fw[:,0]]          # the points of the skin, not those of the plan: at a seam of the plan two of them are one
+NB_=coo_matrix((np.ones(len(i_)*2),(np.r_[i_,j_],np.r_[j_,i_])),shape=(nw,nw)).tocsr();NB_.data[:]=1
+dg=np.asarray(NB_.sum(1)).ravel()[:,None]+1e-9
+def one_(a): b=np.zeros((nw,a.shape[1]));np.add.at(b,at_,a);return b/np.bincount(at_,minlength=nw)[:,None]
+def even(d,n=60):          # for the light only: which way the hair lies changes little by little there, or the shine on it ends in a hard line where neck and shoulder meet
+    k=.7*(1-.75*one_(np.clip(gW('head','jaw','nose','lip','lidR'),0,1)[:,None]));d=norm(one_(d));m=norm(one_(Nn))
+    for _ in range(n): d=d+k*((NB_@d)/dg-d);d=norm(d-m*(d*m).sum(1,keepdims=True))
+    return d[at_]
+def soft(M,n=26):       # the ridge of the shoulder blade under muscle and skin: no edge there, only a turn of the light
+    k=one_((.7*S_(.90,1.02,V[:,1])*S_(1.50,1.42,V[:,1])*S_(.10,.24,V[:,2])*S_(.72,.60,V[:,2])*S_(.05,.10,np.abs(V[:,0])))[:,None]);M0=M;M=norm(one_(M))
+    for _ in range(n): M=norm(M+k*((NB_@M)/dg-M))
+    return np.where(k[at_]>.01,M[at_],M0)
+S_=lambda a,b,x: (lambda t: t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))
+P={'p':[V,CV],'n':[soft(Nn),soft(CN)],'f':even(FL),'uv':uv,'w':W,'m':MK,'h':HL};PART=[(P,[F])];one=lambda b,n: np.eye(nb_)[np.full(n,N[b])]
 def strip(r,c,a,b,V_,Nn_):      # a coarser list over the same points
     I=np.unique(np.r_[np.arange(0,r,a),r-1]);J=np.unique(np.r_[np.arange(0,c,b),c-1]);t=[]
     for x,y in zip(I[:-1],I[1:]):

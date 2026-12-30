@@ -576,12 +576,8 @@ function stepCellOK(x,z,fy){if(x<0||z<0||x>=SX||z>=SZ)return false;const i=x+z*S
 {const _mb=moveBody;moveBody=function(e,dx,dy,dz,hw,h){const x0=e.x,y0=e.y,z0=e.z,g0=e.onGround;const r=_mb.apply(this,arguments);try{const walker=e===P?(!P.flying&&!P.inWater&&!P.riding):(e.type==='villager'||e.type==='reeve');if(walker&&terrainPoint111(e.x,e.z)===null&&(e.hitX||e.hitZ)&&(g0||e.onGround||e===P&&P.vy<=0)&&(dx||dz)){const tx=x0+dx,tz=z0+dz;const fy=Math.floor(y0+.02);let ok=true,any=false;for(let zz=Math.floor(tz-hw);zz<=Math.floor(tz+hw)&&ok;zz++)for(let xx=Math.floor(tx-hw);xx<=Math.floor(tx+hw)&&ok;xx++){if(!solidAt(xx,fy,zz))continue;any=true;if(!stepCellOK(xx,zz,fy)||solidAt(xx,fy+1,zz))ok=false}
 if(ok&&any){const ny=fy+1+1e-4;if(!coll(tx,ny,tz,hw,h)){e.x=tx;e.z=tz;e.y=ny;e.onGround=true;if(e.vy<0)e.vy=0;e.hitX=e.hitZ=false}}}}catch(_){}return r}}
 
-/* ===================== v60: A REAL HORSE, REAL WHEELS =====================
-   The horse was a stack of boxes. It is now sculpted: a barrel body that is deep at the chest and round at the
-   croup, a crested neck, a head with jowls, a tapering face and a soft muzzle, ears, eyes and nostrils, shoulders
-   and hindquarters that move with the legs, forearms, knees, cannons, fetlocks and hooves, a hanging tail and a
-   mane. It is lit by the sun like the people (soft shade, a little sheen on the coat). The gait, rearing,
-   bucking, grazing and falling animations are the same as before. Carts get round spoked wheels that turn. */
+/* ===================== v60: REAL WHEELS =====================
+   Rounded shapes (hmLoft, hmEll) with a program that lights them like the people, and carts on round spoked wheels that turn. The horse that was sculpted here in November is gone: HORSE16 (055zzzzzzzy, 30 Dec 2026). */
 
 const HMESH={ok:false};
 function hmLoft(rings,axis,o){o=o||{};const S=o.seg||16,V=[];const R=rings.length;const pt=(r,a)=>{const c=Math.cos(a),s=Math.sin(a);
@@ -600,33 +596,6 @@ function hmEll(c,r,seg,ring){const V=[];seg=seg||12;ring=ring||8;const p=(i,j)=>
   for(let i=0;i<ring;i++)for(let j=0;j<seg;j++){const q=[p(i,j),p(i+1,j),p(i+1,j+1),p(i,j+1)];for(const k of[0,1,2,0,2,3])V.push(...q[k][0],...q[k][1])}return V}
 function hmBuf(V){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(V),gl.STATIC_DRAW);return{b,n:V.length/6}}
 function hmInit(){if(HMESH.ok)return true;try{const M={};
-  /* body: z from the chest (front, -z) to the buttock (+z) */
-  const sc=(L,k)=>L.map(r=>Object.assign({},r,{t:r.t*k}));
-  M.barrel=hmLoft(sc([{t:-.94,rx:.05,ry:.08,cy:1.2},{t:-.9,rx:.15,ry:.2,cy:1.2},{t:-.8,rx:.22,ry:.29,cy:1.19},{t:-.62,rx:.25,ry:.33,cy:1.17},{t:-.35,rx:.265,ry:.32,cy:1.15},{t:-.05,rx:.28,ry:.305,cy:1.15},
-    {t:.25,rx:.275,ry:.29,cy:1.18},{t:.5,rx:.27,ry:.3,cy:1.23},{t:.72,rx:.245,ry:.29,cy:1.25},{t:.86,rx:.18,ry:.24,cy:1.24},{t:.94,rx:.08,ry:.14,cy:1.24},{t:.97,rx:.02,ry:.04,cy:1.24}],.85),'z',{seg:22});
-  /* the withers and the croup, a little higher than the barrel line */
-  M.withers=hmEll([0,1.46,-.5],[.12,.07,.22],12,6);M.croup=hmEll([0,1.5,.47],[.2,.08,.25],12,6);
-  /* shoulder and hindquarter, drawn with the legs */
-  M.shoulder=hmEll([0,.12,0],[.09,.26,.17],12,8);M.quarter=hmEll([0,.12,.04],[.1,.28,.23],12,8);
-  /* forearm and gaskin: y down from the joint */
-  M.fore=hmLoft([{t:.1,rx:.09,rz:.12},{t:-.05,rx:.085,rz:.11},{t:-.25,rx:.068,rz:.085,cz:-.005},{t:-.42,rx:.052,rz:.06},{t:-.5,rx:.058,rz:.06},{t:-.54,rx:.04,rz:.04}],'y',{seg:12});
-  M.gaskin=hmLoft([{t:.12,rx:.1,rz:.17,cz:.03},{t:-.05,rx:.095,rz:.16,cz:.04},{t:-.25,rx:.07,rz:.1,cz:.05},{t:-.44,rx:.05,rz:.075,cz:.06},{t:-.52,rx:.055,rz:.07,cz:.06},{t:-.56,rx:.04,rz:.04,cz:.04}],'y',{seg:12});
-  /* cannon, fetlock, pastern and hoof */
-  M.cannon=hmLoft([{t:.03,rx:.05,rz:.055},{t:-.05,rx:.038,rz:.045},{t:-.32,rx:.034,rz:.042},{t:-.38,rx:.046,rz:.05,cz:.008},{t:-.42,rx:.04,rz:.042,cz:-.004},{t:-.45,rx:.04,rz:.04,cz:-.012}],'y',{seg:10});
-  M.hoof=hmLoft([{t:0,rx:.042,rz:.042,cz:-.012},{t:-.05,rx:.058,rz:.062,cz:-.02},{t:-.075,rx:.064,rz:.07,cz:-.024},{t:-.08,rx:.0,rz:.0,cz:-.024}],'y',{seg:12});
-  /* neck: up the local y from the base on the chest to the poll */
-  M.neck=hmLoft([{t:-.24,rx:.21,rz:.34,cz:.04},{t:0,rx:.19,rz:.32,cz:.03},{t:.25,rx:.16,rz:.27,cz:.02},{t:.48,rx:.13,rz:.21,cz:0},{t:.66,rx:.11,rz:.16,cz:-.02},{t:.76,rx:.1,rz:.13,cz:-.03}],'y',{seg:16});
-  M.mane=hmLoft([{t:-.12,rx:.02,rz:.035,cz:.35},{t:.05,rx:.03,rz:.05,cz:.33},{t:.3,rx:.032,rz:.055,cz:.28},{t:.52,rx:.03,rz:.05,cz:.22},{t:.7,rx:.026,rz:.045,cz:.16},{t:.8,rx:.015,rz:.03,cz:.12}],'y',{seg:8});
-  /* head: forward along -z from the poll */
-  M.head=hmLoft(sc([{t:.12,rx:.06,ry:.07,cy:.01},{t:.07,rx:.1,ry:.13,cy:-.01},{t:-.04,rx:.115,ry:.16,cy:-.05},{t:-.16,rx:.1,ry:.13,cy:-.03},{t:-.3,rx:.085,ry:.1,cy:-.015},{t:-.42,rx:.075,ry:.09,cy:-.02},
-    {t:-.5,rx:.075,ry:.088,cy:-.03},{t:-.56,rx:.062,ry:.07,cy:-.035},{t:-.59,rx:.03,ry:.035,cy:-.035}],.9),'z',{seg:16});
-  M.muzzle=hmEll([0,-.045,-.45],[.075,.078,.068],10,6);M.eye=hmEll([0,0,0],[.022,.024,.026],8,5);M.nostril=hmEll([0,0,0],[.013,.018,.01],6,4);
-  M.ear=hmLoft([{t:0,rx:.03,rz:.022},{t:.06,rx:.032,rz:.024},{t:.12,rx:.016,rz:.014},{t:.15,rx:.002,rz:.002}],'y',{seg:8});
-  M.tail1=hmLoft([{t:.04,rx:.05,rz:.05},{t:-.15,rx:.06,rz:.065},{t:-.36,rx:.075,rz:.08}],'y',{seg:10});M.tail2=hmLoft([{t:.04,rx:.075,rz:.08},{t:-.2,rx:.085,rz:.09},{t:-.42,rx:.06,rz:.07},{t:-.52,rx:.025,rz:.03}],'y',{seg:10});
-  /* tack */
-  M.blanket=hmLoft([{t:-.38,rx:.31,ry:.06,cy:1.46},{t:-.3,rx:.32,ry:.07,cy:1.47},{t:.2,rx:.32,ry:.07,cy:1.48},{t:.28,rx:.31,ry:.06,cy:1.48}],'z',{seg:16});
-  M.saddle=hmLoft([{t:-.3,rx:.17,ry:.09,cy:1.53},{t:-.24,rx:.22,ry:.12,cy:1.53},{t:.05,rx:.23,ry:.08,cy:1.52},{t:.2,rx:.21,ry:.12,cy:1.54},{t:.26,rx:.15,ry:.09,cy:1.54}],'z',{seg:14});
-  M.pommel=hmEll([0,1.66,-.24],[.06,.07,.06],8,5);
   /* a spoked wheel facing x */
   {const V=[];const R=.36,r0=.3,hub=.07,th=.06,S=22;const ring=(rad,x)=>{const out=[];for(let j=0;j<=S;j++){const a=j/S*Math.PI*2;out.push([x,Math.sin(a)*rad,Math.cos(a)*rad])}return out};
     const quad=(a,b,c,d,n)=>{for(const p of[a,b,c,a,c,d])V.push(p[0],p[1],p[2],n[0],n[1],n[2])};
@@ -644,8 +613,8 @@ void main(){vec3 n=normalize(vN);vec3 V=normalize(vV);if(dot(n,V)<0.)n=-n;vec3 L
 float s=.5+.5*d*key+.26*(1.-key)*(n.y*.5+.5);vec3 hemi=mix(vec3(.78,.72,.64),vec3(1.03,1.03,1.05),n.y*.5+.5);vec3 lit=(max(uSkyCol*uSkyLevel*uSunF,vec3(.80,.88,1.)*uAmb)+vec3(1.,.74,.44)*uBL);
 vec3 H=normalize(L+V);float sp=pow(max(dot(n,H),0.),24.)*uSheen*key;float rim=pow(1.-max(dot(n,V),0.),3.)*.12;vec3 c=uColor.rgb*lit*(s+rim)*hemi*mix(vec3(1.),uSunC,d*key*.6)+lit*sp;
 gl_FragColor=vec4(post(c,vD),uColor.a);}`);
-  HMESH.ok=true;return true}catch(err){console.warn('horse mesh',err);HMESH.fail=1;return false}}
-/* draw state for one horse: the program, light and fog */
+  HMESH.ok=true;return true}catch(err){console.warn('wheel mesh',err);HMESH.fail=1;return false}}
+/* draw state: the program, light and fog */
 const HMS={on:false};
 function hmBegin(x,y,z){const pr=HMESH.prog;gl.useProgram(pr.p);enableAttrs(pr.a.aPos,pr.a.aNor);const F=HU.frame;if(!F)return false;const sf=sunFrac(Math.floor(x),Math.floor(y+1),Math.floor(z));
   gl.uniformMatrix4fv(pr.u.uVP,false,mVP);gl.uniform3f(pr.u.uCam,camEx,camEy,camEz);gl.uniform3fv(pr.u.uSkyCol,F.sk.sc);gl.uniform1f(pr.u.uSkyLevel,F.sk.lvl);gl.uniform1f(pr.u.uAmb,F.amb);gl.uniform1f(pr.u.uSunF,sf);gl.uniform1f(pr.u.uBL,0);
@@ -653,35 +622,6 @@ function hmBegin(x,y,z){const pr=HMESH.prog;gl.useProgram(pr.p);enableAttrs(pr.a
 function hmEnd(){HMS.on=false;restoreProgE()}
 function hm(par,M,mesh,c,sheen){const pr=HMESH.prog;const W=M?mM(par,M):par;gl.uniformMatrix4fv(pr.u.uModel,false,W);gl.uniform4f(pr.u.uColor,c[0],c[1],c[2],1);gl.uniform1f(pr.u.uSheen,sheen||0);
   gl.bindBuffer(gl.ARRAY_BUFFER,mesh.b);gl.vertexAttribPointer(pr.a.aPos,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(pr.a.aNor,3,gl.FLOAT,false,24,12);gl.drawArrays(gl.TRIANGLES,0,mesh.n)}
-/* ---------- the horse ---------- */
-{const _dh=drawHorse;drawHorse=function(h){if(!HMESH.ok&&!hmInit())return _dh(h);if(!hmBegin(h.x,h.y,h.z))return _dh(h);try{drawHorseSmooth(h)}catch(err){console.warn('horse',err)}finally{hmEnd()}}}
-function drawHorseSmooth(h){const c=h.coat||[.45,.28,.14],dk=[c[0]*.55,c[1]*.5,c[2]*.48],mane=h.mane||(c[0]>.6?[.3,.28,.26]:[.1,.08,.07]),hoof=[.13,.11,.1];const sock=h.sock?[.85,.82,.76]:[c[0]*.82,c[1]*.78,c[2]*.75];const sh=.35;
-  const g=gaitOf(h.spd||0),G=g?GAIT[g]:null,ph=(h.ph||0)%1,TAU=6.2832,t=(performance.now()/1000)+(h.seed||0)*10;
-  const bob=G?Math.abs(Math.sin(ph*TAU*(g==='trot'?2:1)))*G.b:Math.sin(t*1.3)*.004,rock=G&&(g==='gallop'||g==='canter')?Math.sin(ph*TAU)*.07:0;
-  const dn=h.down||0,rear=h.rear||0,buck=h.buck||0;
-  let B=mM(mT(h.x,h.y+bob,h.z),mRy(h.yaw||0));
-  if(dn>0)B=mM(B,mT(0,.2*dn,0),mRz(1.45*dn*(h.side||1)));if(rear>0)B=mM(B,mT(0,.9,.55),mRx(-.75*rear),mT(0,-.9,-.55));if(buck>0)B=mM(B,mT(0,.9,-.55),mRx(.42*buck),mT(0,-.9,.55));
-  B=mM(B,mT(0,1.2,0),mRx(rock),mT(0,-1.2,0));const breathe=1+Math.sin(t*(G?3.2:1.4))*.012;
-  hm(B,mS(breathe,breathe,1),HMESH.barrel,c,sh);hm(B,null,HMESH.withers,c,sh);hm(B,null,HMESH.croup,c,sh);
-  /* legs */
-  const LP=[[-.17,1.0,-.56],[.17,1.0,-.56],[-.17,1.04,.58],[.17,1.04,.58]];
-  for(let i=0;i<4;i++){const front=i<2;let a=0,kn=0;if(G){const s=Math.sin((ph+G.o[i])*TAU),cs=Math.cos((ph+G.o[i])*TAU);a=G.a*s;kn=Math.max(0,cs)*G.k}else if(!dn){a=(h.idle||0)*(i===3?.08:0)}
-    if(rear>0&&front){a=.95*rear;kn=1.3*rear}if(buck>0&&!front){a=-.85*buck;kn=-.2}if(dn>0){a=a*(1-dn)+(front?.5:-.4)*dn;kn=kn*(1-dn)+.3*dn}
-    const J=mM(B,mT(...LP[i]),mRx(a));hm(J,mT(0,0,0),front?HMESH.shoulder:HMESH.quarter,c,sh);hm(J,null,front?HMESH.fore:HMESH.gaskin,c,sh);
-    const K=mM(J,mT(0,front?-.5:-.52,front?0:.06),mRx(front?-kn:kn*.75));hm(K,null,HMESH.cannon,sock,sh*.6);const Hf=mM(K,mT(0,-.44,0),mRx(front?-kn*.25:kn*.2));hm(Hf,null,HMESH.hoof,hoof,.4)}
-  /* neck and head */
-  let na=-.86+(G?Math.sin(ph*TAU*2)*(g==='gallop'?.1:.05):Math.sin(t*.5)*.03)+(h.graze||0)*1.25-rear*.3;if(dn>0)na=na*(1-dn)+.6*dn;
-  const N=mM(B,mT(0,1.3,-.72),mRx(na));hm(N,null,HMESH.neck,c,sh);hm(N,null,HMESH.mane,mane,.2);
-  const Hd=mM(N,mT(0,.72,-.05),mRx(.2-(h.graze||0)*.2+rear*.2+Math.sin(t*.7)*.03));hm(Hd,null,HMESH.head,c,sh);hm(Hd,null,HMESH.muzzle,[c[0]*.72,c[1]*.7,c[2]*.7],.3);
-  for(const sd of[-1,1]){hm(Hd,mT(sd*.1,.02,-.11),HMESH.eye,[.05,.04,.035],1.2);hm(Hd,mT(sd*.035,-.05,-.51),HMESH.nostril,[.06,.04,.035],0);const ew=Math.sin(t*.9+sd)*.12;hm(Hd,mM(mT(sd*.06,.12,.06),mRz(-sd*.25),mRx(-.25+ew)),HMESH.ear,dk,sh)}
-    if(h.bridle){const br=[.18,.12,.08];hm(Hd,mM(mT(0,-.03,-.36),mS(1.06,.3,.3)),HMESH.muzzle,br,.4);hm(Hd,mM(mT(0,.03,.0),mS(1.1,1.05,.12)),HMESH.muzzle,br,.4)}
-  /* tail */
-  const sw=Math.sin(t*1.7+(h.seed||0)*7)*.35*(G?.4:1),lift=G&&g==='gallop'?.75:G&&g==='canter'?.45:.12;
-  const Tl=mM(B,mT(0,1.4,.79),mRx(.25+lift),mRz(sw*.3));hm(Tl,null,HMESH.tail1,mane,.2);const T2=mM(Tl,mT(0,-.34,0),mRx(-.15-lift*.5),mRz(sw*.4));hm(T2,null,HMESH.tail2,mane,.2);
-  /* tack */
-  if(h.saddle){const sc=h.saddleC||[.3,.17,.09],bc=h.blanket||[.42,.12,.1];hm(B,null,HMESH.blanket,bc,.1);hm(B,null,HMESH.saddle,sc,.6);hm(B,null,HMESH.pommel,sc,.6);
-    for(const sd of[-1,1]){hm(B,mM(mT(sd*.3,1.28,-.02),mS(.25,2.6,.3)),HMESH.eye,[.16,.11,.07],.3);hm(B,mM(mT(sd*.3,1.08,-.02),mS(1.6,.8,1.8)),HMESH.eye,[.42,.42,.45],1.4)}
-    if(h.bags)for(const sd of[-1,1])hm(B,mM(mT(sd*.31,1.34,.4),mS(.9,2.2,2.3)),HMESH.muzzle,[.36,.26,.15],.3)}}
 /* ---------- cart wheels ---------- */
 {const W=[];for(let i=MODEL_CART.length-1;i>=0;i--){const p=MODEL_CART[i];if(Math.abs(p.s[1]-.72)<.01&&Math.abs(p.s[2]-.72)<.01){W.push(p.p);MODEL_CART.splice(i,1)}}MODEL_CART.wheels=W}
 {const _dp=drawParts;drawParts=function(mdl,x,y,z,yaw,anim,mvf,o){const r=_dp.apply(this,arguments);try{if(mdl&&mdl.wheels!==undefined||mdl&&mdl[0]===MODEL_CART[0]){const W=MODEL_CART.wheels;if(W&&W.length&&(HMESH.ok||hmInit())&&hmBegin(x,y,z)){const B=mM(mT(x,y,z),mRy(yaw||0));

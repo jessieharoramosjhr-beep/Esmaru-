@@ -602,8 +602,8 @@ HH.playfix1194 = PF1194;
        walk (lateral 4-beat) .25 .75 0 .5 · trot (diagonal pairs) 0 .5 .5 0 · canter (3-beat, right lead) .33 .66 0 .33
        gallop: hoofed animals transverse .5 .6 0 .1, dogs/wolves/cats rotary .6 .5 0 .1.
      Hooks only, nothing edited: ClaudeB's drawQuad72/drawQuad82 (goats, deer, boar, wolves, aurochs, lynx; herd goats too) through
-     a host on drawQuad72 and on legSwing72 (the leg it draws); the strays' dogs and cats through a filter on strayPose107; the
-     horses' own GAIT table (drawHorseSmooth) only gets the blend between gaits. Rabbits keep their bound, birds their take-off. */
+     a host on drawQuad72 and on legSwing72 (the leg it draws); the strays' dogs and cats through a filter on strayPose107. Horses
+     have their own gaits in HORSE16 (055zzzzzzzy). Rabbits keep their bound, birds their take-off. */
   const GT = { names: ['walk', 'trot', 'canter', 'gallop'],
     off: { walk: [.25, .75, 0, .5], trot: [0, .5, .5, 0], canter: [.33, .66, 0, .33], gallop: [.5, .6, 0, .1], gallopR: [.6, .5, 0, .1] },
     amp: { walk: .34, trot: .5, canter: .62, gallop: .8 }, knee: { walk: .45, trot: .75, canter: .95, gallop: 1.2 },
@@ -660,20 +660,6 @@ HH.playfix1194 = PF1194;
         const [bob, rock] = gaitBody(G.w, step, walk); if (bob || rock) for (let j = per * 4; j < o.length; j++) { const q = o[j]; q[1] += (bob * .3 - q[2] * rock * .5) * S2; }
         GT.stat.stray++; return o; } catch (_) { return o; } }, { id: 'strayPose107:filter@move1194', owner: 'sol', stage: 'strayPose107#sol1194' });
   }
-  /* horses already have a four-gait table (GAIT, gaitOf); they switched gaits in one frame. v2 blends the table over 0.35 s. */
-  if (typeof drawHorseSmooth === 'function' && typeof GAIT !== 'undefined' && typeof gaitOf === 'function') {
-    drawHorseSmooth = HH.host('drawHorseSmooth', drawHorseSmooth, 'drawHorseSmooth#sol1194');
-    const HB = new WeakMap(), keep = {}; let held = null;
-    const lerpO = (a, b, k) => { let d = b - a; d -= Math.round(d); return ((a + d * k) % 1 + 1) % 1; };
-    mvOn('drawHorseSmooth:before', function (h) { try { if (held) { GAIT[held.g] = held.v; held = null; } if (!MV.cfg.gaits || !h) return; const g = gaitOf(h.spd || 0); if (!g) { HB.delete(h); return; }
-        const tn = performance.now() / 1000; let st = HB.get(h); if (!st) { HB.set(h, st = { g, from: null, t0: tn }); return; }
-        if (st.g !== g) { st.from = { o: (st.cur || GAIT[st.g]).o.slice(), a: (st.cur || GAIT[st.g]).a, k: (st.cur || GAIT[st.g]).k, b: (st.cur || GAIT[st.g]).b }; st.g = g; st.t0 = tn; }
-        if (!st.from) { st.cur = null; return; } const u = Math.min(1, (tn - st.t0) / .35); if (u >= 1) { st.from = null; st.cur = null; return; }
-        const T = GAIT[g], F = st.from, k = u * u * (3 - 2 * u); st.cur = { o: T.o.map((x, i) => lerpO(F.o[i], x, k)), a: F.a + (T.a - F.a) * k, k: F.k + (T.k - F.k) * k, b: F.b + (T.b - F.b) * k };
-        keep.g = g; keep.v = GAIT[g]; GAIT[g] = st.cur; held = keep; GT.stat.horse++; } catch (_) {} }, { id: 'drawHorseSmooth:before@move1194', owner: 'sol', stage: 'drawHorseSmooth#sol1194' });
-    mvOn('drawHorseSmooth:after', function () { if (held) { GAIT[held.g] = held.v; held = null; } }, { id: 'drawHorseSmooth:after@move1194', owner: 'sol', stage: 'drawHorseSmooth#sol1194' });
-  }
-
   /* ---------- 8. matched to Jessie's clips (v2, Jessie 13:59: "everything should match the videos as closely as possible").
      Measured from ref-videos v1-v4 with ffmpeg (ref-frames/INDEX.md; the numbers and method are in the handoff's per-movement table).
      Ratios are kept exactly; absolute speeds hang off the game's jog (4.4 m/s, the full-stick run every system is tuned to):

@@ -32,36 +32,9 @@ function hbx(par,M,sx,sy,sz,c,hang){const W=mM(par,M,hang?mT(0,-sy/2,0):mT(0,0,0
 /* ---------- 1. the horse ---------- */
 const GAIT={walk:{o:[.25,.75,0,.5],a:.36,k:.55,b:.015},trot:{o:[0,.5,.5,0],a:.5,k:.85,b:.05},canter:{o:[.42,.55,0,.12],a:.62,k:1,b:.06},gallop:{o:[.48,.6,0,.12],a:.82,k:1.25,b:.08}};
 function gaitOf(sp){return sp<.25?null:sp<2.8?'walk':sp<5.6?'trot':sp<8.2?'canter':'gallop'}
-function drawHorse(h){const c=h.coat||[.45,.28,.14],dk=[c[0]*.55,c[1]*.5,c[2]*.48],mane=h.mane||(c[0]>.6?[.3,.28,.26]:[.1,.08,.07]),hoof=[.12,.1,.09];const sock=h.sock?[.85,.82,.76]:[c[0]*.7,c[1]*.66,c[2]*.62];
-  const g=gaitOf(h.spd||0),G=g?GAIT[g]:null,ph=(h.ph||0)%1,TAU=6.2832,t=(performance.now()/1000)+(h.seed||0)*10;
-  const bob=G?Math.abs(Math.sin(ph*TAU*(g==='trot'?2:1)))*G.b:0,rock=G&&(g==='gallop'||g==='canter')?Math.sin(ph*TAU)*.07:0;
-  const dn=h.down||0,rear=h.rear||0,buck=h.buck||0;
-  let B=mM(mT(h.x,h.y+bob,h.z),mRy(h.yaw||0));
-  if(dn>0)B=mM(B,mT(0,.2*dn,0),mRz(1.45*dn*(h.side||1)));
-  if(rear>0)B=mM(B,mT(0,.9,.55),mRx(-.75*rear),mT(0,-.9,-.55));
-  if(buck>0)B=mM(B,mT(0,.9,-.55),mRx(.42*buck),mT(0,-.9,.55));
-  B=mM(B,mT(0,1.2,0),mRx(rock),mT(0,-1.2,0));
-  /* body */
-  hbx(B,mT(0,1.2,0),.5,.54,1.22,c);hbx(B,mT(0,1.16,-.56),.46,.5,.38,c);hbx(B,mT(0,1.24,.55),.5,.52,.44,[c[0]*.96,c[1]*.96,c[2]*.96]);hbx(B,mT(0,.97,0),.38,.12,.9,[c[0]*.85,c[1]*.85,c[2]*.85]);
-  /* legs: front left, front right, hind left, hind right */
-  const LP=[[-.16,1.0,-.56],[.16,1.0,-.56],[-.16,1.04,.58],[.16,1.04,.58]];
-  for(let i=0;i<4;i++){const front=i<2;let a=0,kn=0;if(G){const s=Math.sin((ph+G.o[i])*TAU),cs=Math.cos((ph+G.o[i])*TAU);a=G.a*s;kn=Math.max(0,cs)*G.k}
-    else if(!dn){a=(h.idle||0)*(i===3?.08:0)}
-    if(rear>0&&front){a=.95*rear;kn=1.3*rear}if(buck>0&&!front){a=-.85*buck;kn=-.2}if(dn>0){a=a*(1-dn)+(front?.5:-.4)*dn;kn=kn*(1-dn)+.3*dn}
-    const J=mM(B,mT(...LP[i]),mRx(a));hbx(J,mT(0,0,0),front?.13:.15,.52,front?.15:.2,c,true);
-    const K=mM(J,mT(0,-.5,front?0:.04),mRx(front?-kn:kn*.75));hbx(K,mT(0,0,0),.085,.44,.09,sock,true);hbx(K,mT(0,-.46,-.015),.11,.08,.13,hoof)}
-  /* neck and head */
-  let na=-.7+(G?Math.sin(ph*TAU*2)*(g==='gallop'?.1:.05):0)+(h.graze||0)*1.25-rear*.3;if(dn>0)na=na*(1-dn)+.6*dn;
-  const N=mM(B,mT(0,1.36,-.66),mRx(na));hbx(N,mT(0,.36,-.04),.22,.78,.34,c);hbx(N,mT(0,.36,.13),.07,.74,.12,mane);
-  const Hd=mM(N,mT(0,.74,-.08),mRx(.55-(h.graze||0)*.2+rear*.2));hbx(Hd,mT(0,-.02,-.22),.2,.22,.52,c);hbx(Hd,mT(0,-.07,-.48),.16,.17,.14,[c[0]*.75,c[1]*.75,c[2]*.75]);
-  hbx(Hd,mT(-.07,.16,.02),.05,.12,.05,dk);hbx(Hd,mT(.07,.16,.02),.05,.12,.05,dk);hbx(Hd,mT(-.105,.02,-.24),.02,.04,.04,[.04,.04,.04]);hbx(Hd,mT(.105,.02,-.24),.02,.04,.04,[.04,.04,.04]);
-  if(h.bridle)hbx(Hd,mT(0,-.04,-.36),.215,.04,.04,[.18,.12,.08]);
-  /* tail */
-  const sw=Math.sin(t*1.7+(h.seed||0)*7)*.35*(G?.4:1),lift=G&&g==='gallop'?.75:G&&g==='canter'?.45:.12;
-  const Tl=mM(B,mT(0,1.38,.78),mRx(.25+lift),mRz(sw*.3));hbx(Tl,mT(0,0,0),.1,.36,.1,mane,true);const T2=mM(Tl,mT(0,-.34,0),mRx(-.15-lift*.5),mRz(sw*.4));hbx(T2,mT(0,0,0),.13,.48,.12,mane,true);
-  /* tack */
-  if(h.saddle){const sc=h.saddleC||[.3,.17,.09],bc=h.blanket||[.42,.12,.1];hbx(B,mT(0,1.47,-.02),.58,.05,.7,bc);hbx(B,mT(0,1.52,-.02),.42,.09,.48,sc);hbx(B,mT(0,1.6,-.22),.18,.12,.1,sc);
-    for(const sd of[-1,1]){hbx(B,mT(sd*.29,1.3,-.02),.02,.34,.04,[.16,.11,.07]);hbx(B,mT(sd*.29,1.1,-.02),.07,.04,.1,[.4,.4,.42])}if(h.bags)for(const sd of[-1,1])hbx(B,mT(sd*.3,1.32,.38),.1,.26,.26,[.36,.26,.15])}}
+/* Every horse in the game goes through here. Its body, coat, tack and movement are HORSE16 (055zzzzzzzy, 30 Dec 2026); the boxes that stood here are gone. h: x, y, z, yaw, coat, seed, graze, rear, buck, down;
+   who: the lasting object it stands for (its own marks and hooves go with that), saddle, saddleC, blanket, bags, bridle, harness: what it wears */
+function drawHorse(h){HORSE16.show(h)}
 
 /* ---------- 2. seated people ---------- */
 function rideL(sf){const F=HU.frame;if(!F)return null;return{vp:mVP,sc:F.sk.sc,lvl:F.sk.lvl,amb:F.amb,sunF:sf,bl:0,fogNear:F.fogNear,fogFar:F.fogFar,fogCol:F.fogCol,a:1}}
@@ -72,16 +45,12 @@ function seatHuman(e,x,y,z,yaw,gal,ph,bench,speed){const L=rideL(sunFrac(Math.fl
     /* Share the world mesh budget. Waiting for a body never flashes the old box rider. */
     if(!picked)return true;HU.res=picked;
     const D=bodyDims(dn,ageBucket(age));let rock=0;
-    if(!bench){const gait=gaitOf(speed??(gal?gal> .5?9:6:0)),G=gait&&GAIT[gait];
-      if(G){y+=Math.abs(Math.sin(ph*Math.PI*2*(gait==='trot'?2:1)))*G.b;
-        if(gait==='gallop'||gait==='canter')rock=Math.sin(ph*Math.PI*2)*.07}
-      const off=-(SEATY-1.2)*Math.sin(rock)-.02;x+=Math.sin(yaw)*off;z+=Math.cos(yaw)*off;
-      y+=(SEATY-1.2)*(Math.cos(rock)-1)}
+    if(!bench){const on=HORSE16.under(x,z);if(on){x=on[0];y=on[1]+.02;z=on[2];rock=-on[3]*.5}}   /* he sits where the saddle is in this very picture (HORSE16) */
     /* y names the pelvis contact point, independent of the rider's height. */
     drawHumanMesh(dn,age,ok,null,x,y-D.legLen*.5*HSC,z,yaw,0,0,performance.now()/1000+((dn.uid||1)%100),{fight:{st:'ride',k:1,gal,ph,rock,bench:!!bench},splay:bench?0:.48,sw:[0,0,0]},L)
   }catch(err){logErr(err&&err.message,'rider');return true}finally{HU.res=res;restoreProgE()}return true}
 function rigProxy(r,role){const k=role+'P';if(!r[k]){r[k]={type:'villager',v:{name:role==='guard'?'Guard':role==='rd'?pk(['Tom Rider','Will Drover','Hugh Walker','Ada Traveller','Joan Pilgrim']):'Carter',age:28+Math.floor(Math.random()*30),sex:'m'},x:r.x,z:r.z,tint:r.coat}}return r[k]}
-const LOOSE=[],DEADH=[];let SEATY=1.64,BENCHY=1.02;
+const LOOSE=[],DEADH=[];let SEATY=1.47,BENCHY=1.02;
 function rigSpeed(r){return(RIG_SPEED[r.kind]||3)*(r.slow||1)*(r.flee?2.2:1)}
 drawRigs=function(){const far2=110*110,near2=110*110;
   for(const r of rigs){if(r.wait>0)continue;const dx=r.x-camEx,dz=r.z-camEz,d2=dx*dx+dz*dz;if(d2>far2)continue;if(!frusSphere(r.x,r.y+1.2,r.z,3))continue;const sf=sunFrac(Math.floor(r.x),Math.floor(r.y+1),Math.floor(r.z));gl.uniform1f(progE.u.uSunF,sf);gl.uniform1f(progE.u.uBL,0);gl.uniform1f(progE.u.uEmit,0);

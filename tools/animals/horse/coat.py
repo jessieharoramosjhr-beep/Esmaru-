@@ -51,12 +51,12 @@ def long(A,Vb,Wb,scale,kind=0,seed=11):
     def lay(P0,D0,L,off,g,n,wob,wd,kd,flex,bones=None): sets.append((P0,D0,L,off,g,n,wob,wd,kd,flex,bones))
     U=lambda n,a,b: r.uniform(a,b,n)
     # mane: from the withers to behind the ears, most of it on the right side
-    n=330 if kind==0 else 420;t=(np.arange(n)+r.random(n))/n;f=.40+(.915-.40)*t;y=_topline(A,f);sd=np.where(r.random(n)<.86,1.,-1.);x=sd*np.abs(r.normal(0,.007,n))+.002*sd
-    lm=np.interp(t,[0,.10,.35,.75,1],[.12,.24,.36,.36,.27])*(1. if kind==0 else 1.10)*U(n,.70,1.10);d=_n(np.stack([sd*U(n,.55,1.0),U(n,.10,.55),r.normal(-.12,.14,n)],1));lay(np.stack([x,y-.004,f],1),d,lm,.004+.016*r.random(n)**1.3,U(n,.34,.55),9,np.stack([U(n,0,6.28),U(n,0,6.28),U(n,.02,.09)],1),U(n,.0085,.0165)*(1. if kind==0 else 1.1),0,1.)
-    # stubble at the roots of the mane, standing up: so the crest is not a bare line
-    n=200;f=U(n,.44,.93);y=_topline(A,f);lay(np.stack([r.normal(0,.006,n),y-.003,f],1),_n(np.stack([r.normal(0,.35,n),np.ones(n),r.normal(-.5,.3,n)],1)),U(n,.03,.075),np.full(n,.002),U(n,.05,.25),4,np.stack([U(n,0,6.28),U(n,0,6.28),U(n,.02,.10)],1),U(n,.005,.009),0,.35)
+    n=700 if kind==0 else 760;t=(np.arange(n)+r.random(n))/n;f=.40+(.915-.40)*t;y=_topline(A,f);sd=np.where(r.random(n)<.86,1.,-1.);x=sd*np.abs(r.normal(0,.007,n))+.002*sd
+    lm=np.interp(t,[0,.10,.35,.75,1],[.12,.24,.36,.36,.27])*(1. if kind==0 else 1.10)*U(n,.70,1.10);d=_n(np.stack([sd*U(n,.55,1.0),U(n,.10,.55),r.normal(-.12,.14,n)],1));lay(np.stack([x,y-.004,f],1),d,lm,.004+.016*r.random(n)**1.3,U(n,.34,.55),9,np.stack([U(n,0,6.28),U(n,0,6.28),U(n,.02,.09)],1),U(n,.0050,.0115)*(1. if kind==0 else 1.1),0,1.)
+    # the shortest hairs at the roots of the mane: they rise a finger's breadth and lie over with the rest, so the crest is neither a bare line nor a brush
+    n=240;f=U(n,.44,.93);y=_topline(A,f);sd=np.where(r.random(n)<.80,1.,-1.);lay(np.stack([sd*np.abs(r.normal(0,.006,n)),y-.003,f],1),_n(np.stack([sd*U(n,.35,1.1),U(n,.35,.8),r.normal(-.45,.25,n)],1)),U(n,.025,.070),np.full(n,.002),U(n,.25,.50),4,np.stack([U(n,0,6.28),U(n,0,6.28),U(n,.02,.08)],1),U(n,.003,.006),0,.35)
     # forelock: from between the ears down over the forehead
-    n=78 if kind==0 else 104;s=U(n,-.030,.030);x=r.normal(0,.017,n);P=HEAD_O+HEAD_A*s[:,None]+HEAD_B*(.050+.004*r.random(n))[:,None]+np.stack([x,0*x,0*x],1);lay(P,_n(HEAD_A*.8+HEAD_B*.42+np.stack([x*9+r.normal(0,.12,n),0*x,0*x],1)),U(n,.13,.26)*(1. if kind==0 else 1.15),.003+.012*r.random(n),U(n,.20,.42),7,np.stack([U(n,0,6.28),U(n,0,6.28),U(n,.02,.07)],1),U(n,.0065,.0125),1,.8)
+    n=96 if kind==0 else 130;s=U(n,-.030,.030);x=r.normal(0,.017,n);P=HEAD_O+HEAD_A*s[:,None]+HEAD_B*(.050+.004*r.random(n))[:,None]+np.stack([x,0*x,0*x],1);lay(P,_n(HEAD_A*.8+HEAD_B*.42+np.stack([x*9+r.normal(0,.12,n),0*x,0*x],1)),U(n,.13,.26)*(1. if kind==0 else 1.15),.003+.012*r.random(n),U(n,.20,.42),7,np.stack([U(n,0,6.28),U(n,0,6.28),U(n,.02,.07)],1),U(n,.0040,.0085),1,.8)
     # tail: off the whole dock, the undermost hair the longest
     n=430 if kind==0 else 460;q=r.random(n)**.8;a=U(n,-1.9,1.9);path=np.array([[1.292,-.716],[1.262,-.788],[1.19,-.812],[1.110,-.832]]);yy=np.interp(q*3,[0,1,2,3],path[:,0]);ff=np.interp(q*3,[0,1,2,3],path[:,1]);rd=np.interp(q,[0,.4,1],[.034,.028,.016]);P=np.stack([np.sin(a)*rd,yy+np.cos(a)*rd*.45,ff-np.cos(a)*rd*.55],1)
     lt=np.interp(q,[0,.5,1],[.62,.80,.82])*U(n,.62,1.08)*(1. if kind==0 else .92);lay(P,_n(np.stack([np.sin(a)*.42,np.full(n,.05)-.5*q,-.75-.2*np.cos(a)],1)),lt,.004+.020*r.random(n),U(n,.30,.42),12,np.stack([U(n,0,6.28),U(n,0,6.28),U(n,.015,.055)],1),U(n,.011,.020),2,1.)
@@ -67,7 +67,7 @@ def long(A,Vb,Wb,scale,kind=0,seed=11):
             n=54;an=U(n,0,6.28);fc=.507 if not hind else -.661;P=np.stack([cx+np.sin(an)*.050,np.full(n,.100),fc+np.cos(an)*.052],1);nn=np.empty_like(P);clay.snap(*A,P,nn,8);lay(P,_n(nn*.35+np.array([0,-1.,0])+r.normal(0,.10,(n,3))),U(n,.016,.028),np.full(n,.0015),U(n,.2,.4),3,np.stack([U(n,0,6.28),U(n,0,6.28),U(n,.01,.04)],1),U(n,.004,.0065),3,.05)
     V=[];T0=[];T1=[];o=0;cen=[]
     for P0,D0,L,off,g,n,wob,wd,kd,flex,_ in sets:
-        m=len(P0);Q=np.empty((m,n,3));fall(*A,P0.astype(float),D0.astype(float),L.astype(float),off.astype(float),g.astype(float),n,wob.astype(float),Q);d=_n(np.gradient(Q,axis=1));nn=np.empty((m*n,3));clay.snap(*A,Q.reshape(-1,3).copy(),nn,0);nn=nn.reshape(m,n,3)
+        m=len(P0);Q=np.empty((m,n,3));fall(*A,P0.astype(float),D0.astype(float),L.astype(float),off.astype(float),g.astype(float),n,wob.astype(float),Q);[Q.__setitem__((slice(None),slice(1,-1)),.25*Q[:,:-2]+.5*Q[:,1:-1]+.25*Q[:,2:]) for _ in range(3 if n>5 else 1)];d=_n(np.gradient(Q,axis=1));nn=np.empty((m*n,3));clay.snap(*A,Q.reshape(-1,3).copy(),nn,0);nn=nn.reshape(m,n,3)
         if kd==2: c=np.stack([np.zeros(m*n),Q[...,1].ravel(),np.full(m*n,-.80)],1).reshape(m,n,3);nn=_n((Q-c)*np.array([1,0,1])+1e-6)
         nn=_n(nn-d*(nn*d).sum(-1,keepdims=True));dd,i=tr.query(Q.reshape(-1,3),k=4,workers=4);w=1/(dd+.004);w/=w.sum(1,keepdims=True);WW=(Wb[i]*w[:,:,None]).sum(1)
         if kd==2:       # the tail hangs on its own bones, by height
@@ -95,8 +95,8 @@ def lashes(Vb,Wb,scale,seed=21):
         V.append(v.ravel());T.append(np.array([[o+k*2,o+k*2+1,o+k*2+2] if q==0 else [o+k*2+1,o+k*2+3,o+k*2+2] for k in range(n-1) for q in (0,1)]));o+=n*2
     for sg in (1,-1):
         X=np.array([sg,1,1.]);lid=N['lidR' if sg>0 else 'lidL']
-        for i in range(46):
-            u=np.interp(i+r.random()*.8,[0,46],[-.0185,.0165]);v=.0142*1.12*max(0.,1-abs(u/.0212)**1.75)**(1/1.75)+r.normal(0,.0006);a=np.sqrt(max(0,R*R-u*u-v*v));P=EYE+ax*a+fw*u+up*v;D=_n(ax*1.0+up*(.10+r.normal(0,.08))+fw*(u*16+r.normal(0,.10)));hair(P*X,D*X,r.uniform(.015,.025)*(1-.3*abs(u/.02)),.0011,lid,up*X*.75-np.array([0,.25,0]))
+        for i in range(72):
+            u=np.interp(i+r.random()*.8,[0,72],[-.0185,.0165]);v=.0142*1.12*max(0.,1-abs(u/.0212)**1.75)**(1/1.75)+r.normal(0,.0006);a=np.sqrt(max(0,R*R-u*u-v*v));P=EYE+ax*a+fw*u+up*v;D=_n(ax*1.0+up*(-.12+r.normal(0,.12))+fw*(u*16+r.normal(0,.10)));hair(P*X,D*X,r.uniform(.016,.029)*(1-.3*abs(u/.02)),.00042,lid,up*X*.42-np.array([0,.30,0]))
         for i in range(26):      # feelers
             if i<20: P=head(r.uniform(.50,.575),r.uniform(-.098,-.030),.030);j=N['lip'] if (P-HEAD_O)@HEAD_B<-.064 else N['nose']
             else: P=EYE+fw*r.uniform(-.01,.02)-up*.034;j=N['head']
