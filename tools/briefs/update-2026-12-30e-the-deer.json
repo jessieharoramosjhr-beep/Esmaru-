@@ -1,0 +1,88 @@
+{
+ "label": "E S M A R U   /   30 DECEMBER 2026   •   THE DEER",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "The deer: small, dark, and light on its feet",
+   "sections": [
+    [
+     "Jessie's direction, 30 December 2026",
+     "\"Make new models for the bunnies, for the deers, and what else do you see in the game? I think the wolves.\""
+    ],
+    [
+     "The animal",
+     "A small red deer of the Barbary kind, the nearest wild deer to the islands. The stag stands 1.10 m at the shoulder, the hind .95 m. Long legs, a long narrow face, large ears, a dark mane on the stag. The antlers have a tine over the brow, one in the middle and a fork at the top, and no second tine."
+    ],
+    [
+     "The coat",
+     "Dark brown with faint pale spots on back and flanks, a pale rump, pale inner legs and belly, a dark line down the back, a bare black nose, the slit of the gland before the eye. The hind is redder. The calf is chestnut with round white spots in rows. Colour only, hair by hair, most of it in the face.",
+     "qa/deer/stand.jpg"
+    ],
+    [
+     "Through the year",
+     "No antlers in spring, growing ones in summer, whole ones in autumn and winter. A young stag's are small."
+    ],
+    [
+     "Dead and skinned",
+     "It lies on its side with the head on its antlers. Skinned on its back and then hung by the hind legs, like the goat: dark, lean meat, hardly any fat."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "The deer of the open grass",
+   "sections": [
+    [
+     "What they do",
+     "A few hinds keep together and follow one of them, with a calf from spring to autumn and now and then a stag. They graze, lie down at noon to chew, and get up again. In autumn the big stag roars."
+    ],
+    [
+     "When you come",
+     "One lifts its head and looks. Come on, and it goes; when one goes, all go, at a gallop with their tails up. Far enough away they stop, turn and look back at you."
+    ],
+    [
+     "What is real and what is ours",
+     "No wild deer ever lived on the Canary Islands. The deer is a thing of Esmaru's own island and is not to be told as Canarian history. Its looks are those of the Barbary stag of North Africa. Sources and gaps: docs/animals/DEER.md."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Hunting deer: be seen last",
+   "sections": [
+    [
+     "How near you get",
+     "A deer runs from somebody running within eighteen metres and from somebody walking within eleven. It was nine and five, and it let itself be walked up to. Crouched and out of its sight you still come close. The wind carries your smell as before."
+    ],
+    [
+     "It can't be run down",
+     "It gallops at about seven metres a second and warns the others. When it stops to look back, stand still: that is the moment for a shot."
+    ],
+    [
+     "Played",
+     "On the virtual controller in tests/deer-world.cjs. The buttons, the skinning and what it gives have not changed."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "The deer on the shared animal maker",
+   "sections": [
+    [
+     "What was built",
+     "Stag, hind and calf on one body, in source/main/055zzzzzzzzzz-deer.js (DEER16), with the numbers it gives to HERD16. New in the maker: a bone that can grow (the antlers) and round spots in rows. The hand-built deer of four older modules is gone."
+    ],
+    [
+     "How to make or change it",
+     "tools/animals/deer (README there). The colours stand twice, in fur.py and in the module."
+    ],
+    [
+     "Cost",
+     "Table in docs/PERFORMANCE.md. Not timed on a real phone."
+    ],
+    [
+     "What comes next",
+     "The wolf: docs/animals/WOLVES.md. Then the other animals still put together from simple pieces, listed in docs/ANIMALS-HANDOFF.md, work sheet row 95."
+    ]
+   ]
+  }
+ }
+}

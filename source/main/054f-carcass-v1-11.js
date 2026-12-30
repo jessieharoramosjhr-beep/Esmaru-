@@ -301,8 +301,7 @@ function livingHead111(W, e, M, coat, dk, hung, side, neckToo) {
   for (const sd of [-1, 1]) {
     hm(mM(Hd, mT(sd * o.headR * .5, o.headR * .35, -o.head * .35), mS(1.15, .3, 1.1)), null, B.eye, mul111(c, .55), .2); /* the lid, shut */
     if (B.ear) hm(mM(Hd, mT(sd * o.headR * .55, o.headR * .62, o.head * .1), mRz(-sd * .9), mRx(.75)), null, B.ear, c, .2); /* fallen back */
-    if (X === 'deer' && B.beam && (e.q72 || 1) > 1) { const big = (e.q72 || 1) === 3, Bm = mM(Hd, mT(sd * o.headR * .45, o.headR * .9, o.head * .05), mRz(-sd * .42), mRx(.35)), sc = big ? 1 : .45; hm(mM(Bm, mS(sc, sc, sc)), null, B.beam, [.78, .72, .6], .3); if (big) for (const [k, a] of [[.12, -.9], [.26, -.75], [.4, -.6]]) hm(mM(Bm, mT(0, k, 0), mRx(a)), null, B.tine, [.78, .72, .6], .3); }
-    else if (e.type === 'boar72' && B.horn) hm(mM(Hd, mT(sd * o.snoutR * .9, -o.headR * .15, -o.head * .78), mRz(-sd * .35), mRx(-.25)), null, B.horn, [.9, .86, .76], .3); /* the tusks, at the snout */
+    if (e.type === 'boar72' && B.horn) hm(mM(Hd, mT(sd * o.snoutR * .9, -o.headR * .15, -o.head * .78), mRz(-sd * .35), mRx(-.25)), null, B.horn, [.9, .86, .76], .3); /* the tusks, at the snout */
   }
   /* the tongue, just showing (a dead animal's mouth falls open a little) */
   if (B.eye) hm(mM(Hd, mT(0, -o.headR * .42, -o.head * .86), mS(.9, .35, 1.4)), null, B.eye, [.62, .32, .34], .4);
@@ -364,8 +363,6 @@ function drawBigCarc111(e, M, coat, dk, t) {
     /* the open belly and the guts beside it */
     const gut = C.gut || 0; if (gut > 0) { const q = pf(0); fd111(mM(W, mT(0, q.cy - q.ry * .86, L * .02), mS(g * .3 * Math.min(1, gut * 2), g * .14, L * .36 * Math.min(1, gut * 3))), K.cavity);
       const G = hung ? groundW(S.hang.x, surfaceY(S.hang.x, S.hang.z), S.hang.z) : groundW(e.x, e.y, e.z), gk = Math.min(1, gut * 1.6), off = hung ? 0 : g * 1.9 * side;
-      const big = e.type === 'deer'; /* ruminants: the great paunch */
-      if (big) fd111(mM(G, mT(off, g * .5 * gk, .05), mS(g * .75 * gk, g * .75 * gk, g * .75 * gk)), K.rumen);
       for (let i = 0; i < 6; i++) fd111(mM(G, mT(off + Math.cos(i * 2.1) * g * .5, g * .12, -.1 + Math.sin(i * 2.1) * g * .5), mRy(i * 1.3), mS(g * .3 * gk, g * .3 * gk, g * .3 * gk)), K.coil);
       if (gut > .5) { fd111(mM(G, mT(off + g * .7, g * .08, -g * .6), mS(g * .42, g * .42, g * .42)), K.liver); fd111(mM(G, mT(off - g * .5, g * .1, -g * .8), mS(g * .35, g * .35, g * .35)), K.lung); } }
     /* the finished hide: spread on the ground beside the tree once it is off the hanging carcass; a pig's or bull's lies under it */

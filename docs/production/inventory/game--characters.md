@@ -10,6 +10,12 @@
 | [game/characters/animals/bull-paint.jpg](../../../game/characters/animals/bull-paint.jpg) | 3356438 |
 | [game/characters/animals/bull.bin](../../../game/characters/animals/bull.bin) | 2216312 |
 | [game/characters/animals/bull.json](../../../game/characters/animals/bull.json) | 3592 |
+| [game/characters/animals/deer-coat.astz](../../../game/characters/animals/deer-coat.astz) | 2139213 |
+| [game/characters/animals/deer-coat.jpg](../../../game/characters/animals/deer-coat.jpg) | 2468157 |
+| [game/characters/animals/deer-paint.astz](../../../game/characters/animals/deer-paint.astz) | 3051057 |
+| [game/characters/animals/deer-paint.jpg](../../../game/characters/animals/deer-paint.jpg) | 3352666 |
+| [game/characters/animals/deer.bin](../../../game/characters/animals/deer.bin) | 2312660 |
+| [game/characters/animals/deer.json](../../../game/characters/animals/deer.json) | 3586 |
 | [game/characters/animals/goat-coat.astz](../../../game/characters/animals/goat-coat.astz) | 2069502 |
 | [game/characters/animals/goat-coat.jpg](../../../game/characters/animals/goat-coat.jpg) | 2371024 |
 | [game/characters/animals/goat-paint.astz](../../../game/characters/animals/goat-paint.astz) | 2964528 |
@@ -22,6 +28,12 @@
 | [game/characters/animals/horse-paint.jpg](../../../game/characters/animals/horse-paint.jpg) | 2371664 |
 | [game/characters/animals/horse.bin](../../../game/characters/animals/horse.bin) | 4916704 |
 | [game/characters/animals/horse.json](../../../game/characters/animals/horse.json) | 4150 |
+| [game/characters/animals/rabbit-coat.astz](../../../game/characters/animals/rabbit-coat.astz) | 2080670 |
+| [game/characters/animals/rabbit-coat.jpg](../../../game/characters/animals/rabbit-coat.jpg) | 2513166 |
+| [game/characters/animals/rabbit-paint.astz](../../../game/characters/animals/rabbit-paint.astz) | 2960886 |
+| [game/characters/animals/rabbit-paint.jpg](../../../game/characters/animals/rabbit-paint.jpg) | 3673277 |
+| [game/characters/animals/rabbit.bin](../../../game/characters/animals/rabbit.bin) | 1896488 |
+| [game/characters/animals/rabbit.json](../../../game/characters/animals/rabbit.json) | 3691 |
 | [game/characters/astc.json](../../../game/characters/astc.json) | 644 |
 | [game/characters/cheto/albedo.2k.astc](../../../game/characters/cheto/albedo.2k.astc) | 1871452 |
 | [game/characters/cheto/albedo.astc](../../../game/characters/cheto/albedo.astc) | 626436 |
@@ -417,7 +429,7 @@
 | [game/characters/people/willa-reed-skin.jpg](../../../game/characters/people/willa-reed-skin.jpg) | 73777 |
 | [game/characters/people/willa-reed.bin](../../../game/characters/people/willa-reed.bin) | 2029576 |
 | [game/characters/people/willa-reed.json](../../../game/characters/people/willa-reed.json) | 2392 |
-| [game/characters/pressed.json](../../../game/characters/pressed.json) | 5509 |
+| [game/characters/pressed.json](../../../game/characters/pressed.json) | 5743 |
 | [game/characters/sofia/albedo.png](../../../game/characters/sofia/albedo.png) | 184 |
 | [game/characters/sofia/mesh.bin](../../../game/characters/sofia/mesh.bin) | 2603520 |
 | [game/characters/sofia/model.json](../../../game/characters/sofia/model.json) | 1533 |

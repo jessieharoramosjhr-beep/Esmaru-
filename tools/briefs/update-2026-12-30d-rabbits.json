@@ -1,0 +1,92 @@
+{
+ "label": "E S M A R U   /   30 DECEMBER 2026   •   RABBITS AND DUNE HARES",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Rabbits and the dune hare: small, grey-brown, hair by hair",
+   "sections": [
+    [
+     "Jessie's direction, 30 December 2026",
+     "\"Make new models for the bunnies, for the deers, and what else do you see in the game? I think the wolves.\" And on the first pictures: \"The eye on your model is like scarily huge.\" The eye was made smaller. That holds for every animal: a real eye, never a toy's."
+    ],
+    [
+     "The rabbit",
+     "The wild European rabbit the ships brought, small and grey-brown as the island ones are. Two colours in every hair, a rusty nape, pale belly and eye ring, the tail dark above and white below. Some are browner, some paler, a few in a hundred black. The young are rounder, with short ears and a short face."
+    ],
+    [
+     "The dune hare",
+     "Longer and leaner, on long legs, with longer black-tipped ears and a sandy coat. It stands where the rabbits are not yet: before the ships come."
+    ],
+    [
+     "Colour and light",
+     "Colour only, painted hair by hair, most of it in the face; the light of the game makes the shadow. In shade a rabbit goes dark and brown, never blue-grey. Loose hair stands on it within arm's length.",
+     "qa/rabbit/world-near.jpg"
+    ],
+    [
+     "Dead and skinned",
+     "It lies on the ground as it is, hangs from the hand by the hind legs, and is skinned as in Jessie's video: feet, tail, a nick across the back, and the skin pulled both ways like a sleeve. Pale pink meat under a thin silvery skin."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "Rabbits, their young, and the dune hare",
+   "sections": [
+    [
+     "What they are",
+     "Rabbits came with the ships and spread. Before that the open sand has the dune hare. Both are food, and both have a skin worth keeping."
+    ],
+    [
+     "What they do",
+     "They never walk: they creep while they eat, hop, and run. Left alone they crop the grass, sit, wash their faces with both paws, stand up to look, and lie down. Two bucks fight standing up. The young one keeps near its mother."
+    ],
+    [
+     "When you come",
+     "First it stops with its ears up. Nearer it presses itself flat to the ground. Then it thumps with both hind feet, which warns the others, and runs with the white of its tail showing."
+    ],
+    [
+     "What is real and what is ours",
+     "The rabbit was brought to the islands by the Europeans. No source was found for wild hares on the Canary Islands: the dune hare is a thing of Esmaru's own island and is not to be told as Canarian history. Sources: docs/animals/RABBITS.md."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Rabbits: read the ears",
+   "sections": [
+    [
+     "What it tells you",
+     "Ears up and still: it knows somebody is there. Flat on the ground: you are nearly too near. A thump: it goes now, and so do the others. Crouching brings you closer than walking."
+    ],
+    [
+     "In the hand and under the knife",
+     "Picked up, it hangs head down at her side. Skinning is done by hand, step by step, with the same buttons as before: feet, tail, the nick, the pull, the head, the belly. The dune hare is skinned and carried in the same way now."
+    ],
+    [
+     "Played",
+     "On the virtual controller in tests/rabbit-world.cjs. The buttons have not changed."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Rabbits and dune hares on the shared animal maker",
+   "sections": [
+    [
+     "What was built",
+     "One body on bones, three kinds (rabbit, hare, kit), painted and furred, in source/main/055zzzzzzzzz-rabbit.js (RABBIT16). It gives its numbers to HERD16, the maker that already draws goats and the bull. New in the maker: an animal that hops, a round pupil, a skin pulled both ways from the back. The hand-built rabbit and hare are gone."
+    ],
+    [
+     "How to make or change it",
+     "tools/animals/rabbit (README there): shape, parts, paint, coat, export. The coats' numbers stand twice, in fur.py and in the module, and must be the same."
+    ],
+    [
+     "Cost",
+     "One draw of 870 to 3,700 triangles at the distances where it is nearly always seen; 47,000 to 63,500 within two and a half metres. Table in docs/PERFORMANCE.md. Not timed on a real phone."
+    ],
+    [
+     "What comes next",
+     "The deer has its own page of the same day; the wolf is researched. Start with docs/ANIMALS-HANDOFF.md, work sheet row 95."
+    ]
+   ]
+  }
+ }
+}

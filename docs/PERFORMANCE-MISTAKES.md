@@ -32,6 +32,7 @@ This was the commonest one, and it is what Jessie felt as a freeze.
 | A lava tube | .14 to .37 s |
 | The room of a round house | .3 s |
 | The hands and the hair of somebody seen *near* for the first time | .07 s and .1 s |
+| The near shape of the old dragon tree (500 heads of leaves) | .1 s |
 
 **Prevent it:**
 - Write it as steps from the start: a list of small jobs and a function that does them until 2 to 5 ms are used up, then goes on in the next picture. `HH.slow16` runs such work for the island; `HH.rooms16` (`055zzzzzzh`),
@@ -43,6 +44,8 @@ This was the commonest one, and it is what Jessie felt as a freeze.
   somebody who was not there yet, and far off.
 - **Near is a second first time.** A person's body was there, and still the picture stopped once more at ten metres: their fine hands were fitted to their wrists, and their hair stood still for sixteen seconds of its own time to
   find out how it hangs, all in the picture in which they were first seen near. Look for `if (!x.made) x.made = …` inside anything that draws, and give it a way to be done beforehand.
+- **Writing the list of small jobs is a job too.** The dragon tree's shape was cut into steps of 2 ms (`begin`, `step`, `send`, `done` in `055zzzzzzzzc`), and the picture still stopped for 11 ms: working out *which* steps there would be was one
+  loop over the whole tree. That went into steps as well, and so did handing the finished shape to the graphics chip. Time every part of it, the first and the last too (30 Dec 2026, 1.14.73).
 - A step has to be small in the worst case too. One of the forty steps of a body was still 120 ms, because it was one loop over everything.
 - **One search for a way across the island is 25 to 100 ms** (`findPath` with 30,000 steps), and a scene asks for several. Give it `pause` as its last word (`{until}`): it lies down when the time is up and goes on where it was
   when it is asked again (`waySteps` in `055zzza`, `meetingSteps16` in `055zzzb`; the same way comes out, `tests/first-sight.cjs`).

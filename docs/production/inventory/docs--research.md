@@ -8,6 +8,7 @@
 | [docs/research/CASTILIAN-DRESS.md](../../research/CASTILIAN-DRESS.md) | 29521 |
 | [docs/research/CASTILIAN-FACES.md](../../research/CASTILIAN-FACES.md) | 43586 |
 | [docs/research/CLOTH-MATERIALS.md](../../research/CLOTH-MATERIALS.md) | 5525 |
+| [docs/research/DRAGON-TREE.md](../../research/DRAGON-TREE.md) | 4213 |
 | [docs/research/DRINK-AND-HUNGER.md](../../research/DRINK-AND-HUNGER.md) | 3284 |
 | [docs/research/FIRST-ISLANDERS-FACES.md](../../research/FIRST-ISLANDERS-FACES.md) | 6354 |
 | [docs/research/HAIR-LOOK.md](../../research/HAIR-LOOK.md) | 11149 |

@@ -5,7 +5,9 @@
      far:  3.6k triangles, beyond 75 m and as the shadow caster (031 l116Mesh), like the old light mesh
    They replace the procedural 'dragold82' and 'dragold82L' meshes, so the tree keeps its place, its size (13 units, set
    at 1.45), its sway, shadow, haunting, its cutting and every story beat. Its rosette tips carry the offerings (013 LOOK831).
-   Until the file arrives, or if it cannot load, the procedural tree stands as before. Debug: window.DRAGON_TREE */
+   Until the file arrives, or if it cannot load, the procedural tree stands as before. Debug: window.DRAGON_TREE
+   30 Dec 2026: Jessie found it looked bad up close, and the tree is now built by 055zzzzzzzzc. The scan is loaded only with ?oldtree=scan. What this module
+   still does for the new tree: it notes how the tree is really drawn (DRAGON_TREE.inst), which the strips, the light and the collision read. */
 const DRAGON_TREE = (() => {
   const api = { ready: false, error: null, meta: null, near: 0, far: 0 };
   const base = 'flora/dragon-tree';
@@ -36,6 +38,7 @@ const DRAGON_TREE = (() => {
     api.near = near.I.length / 3; api.far = FV.length / 27; api.meta = meta; api.ready = true;
   }
   api.loading = (async () => {
+    if (!/[?&]oldtree=scan/.test(location.search)) { api.off = true; return; }
     try {
       const [meta, ab] = await Promise.all([fetch(base + '.json').then(r => { if (!r.ok) throw Error('dragon-tree.json ' + r.status); return r.json(); }),
         fetch(base + '.bin').then(r => { if (!r.ok) throw Error('dragon-tree.bin ' + r.status); return r.arrayBuffer(); })]);

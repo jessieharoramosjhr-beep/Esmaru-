@@ -987,16 +987,14 @@ function penGoats82() { const pen = V82.pen; return pen ? ents.filter(g => !g.de
 Object.assign(FCOAT72, { rabbit: [[.66, .55, .41], [.4, .32, .23]], deer: [[.55, .37, .22], [.3, .2, .12]], aurochs72: [[.08, .07, .065], [.04, .035, .032]], wolf72: [[.47, .44, .4], [.25, .23, .21]], lizard72: [[.24, .19, .14], [.62, .3, .1]] });
 function drawQuad82(B, M, coat, dk, e, step, walk, down, t) {
   const o = M._o, TAU = 6.2832, X = M._x;
-  /* v111 claudeB: a rabbit bounds (body lifts and rocks with the stride); everything else carries the body level */
-  const body = X === 'rabbit' && !down ? mM(B, mT(0, Math.abs(Math.sin(step * Math.PI)) * .08 * walk, 0), mRx(Math.sin(step * TAU) * .14 * walk)) : B;
+  const body = B;
   const pale = X === 'wolf' ? [.72, .68, .6] : coat;
   hm(body, null, M.barrel, coat, .3); hm(body, null, M.chest, coat, .3); if (M.chestP) hm(body, null, M.chestP, pale, .2); hm(body, null, M.rump, coat, .3);
   if (X === 'wolf') hm(body, null, M.saddle, dk, .2);
   const lx = o.girth * .78, lz = o.len * .32, half = o.leg * .5, hoofC = X === 'wolf' ? [.18, .16, .15] : [dk[0] * .6, dk[1] * .6, dk[2] * .6], legC = X === 'wolf' ? mix82(coat, pale, .5) : coat;
-  const offs = X === 'rabbit' ? [[-lx, -lz, 0], [lx, -lz, .06], [-lx, lz, .5], [lx, lz, .56]] : [[-lx, -lz, 0], [lx, -lz, .5], [-lx, lz, .5], [lx, lz, 0]];
-  if (X === 'deer') hm(body, mT(0, o.belly * 1.02, o.len * .49), M.rumpP, [.88, .84, .76], .2);
+  const offs = [[-lx, -lz, 0], [lx, -lz, .5], [-lx, lz, .5], [lx, lz, 0]];
   for (let i = 0; i < 4; i++) { const sw = down ? (i < 2 ? .6 : -.5) : Math.sin((step + offs[i][2]) * TAU) * .5 * walk, kn = down ? .4 : Math.max(0, Math.cos((step + offs[i][2]) * TAU)) * .6 * walk; legSwing72(body, M, offs[i][0], o.leg, offs[i][1], half, sw, kn, legC, hoofC); }
-  if (M.tail) { const sw = Math.sin(t * 1.6) * (o.tailBush ? .15 : .5) * (down ? .1 : 1), T = mM(body, mT(0, o.belly * .9, o.len * .46), mRx(X === 'wolf' ? -.45 : -2.3), mRz(sw)); hm(T, null, M.tail, X === 'rabbit' ? [.9, .88, .84] : o.tailBush ? mix82(coat, dk, .4) : coat, .2); if (M.tip) hm(mM(T, mT(0, -o.tail * .95, 0)), null, M.tip, X === 'wolf' ? [.12, .11, .1] : dk, .2); if (X === 'aurochs') hm(mM(T, mT(0, -o.tail, 0)), null, M.tuft, [.05, .04, .04], .1); }
+  if (M.tail) { const sw = Math.sin(t * 1.6) * (o.tailBush ? .15 : .5) * (down ? .1 : 1), T = mM(body, mT(0, o.belly * .9, o.len * .46), mRx(X === 'wolf' ? -.45 : -2.3), mRz(sw)); hm(T, null, M.tail, o.tailBush ? mix82(coat, dk, .4) : coat, .2); if (M.tip) hm(mM(T, mT(0, -o.tail * .95, 0)), null, M.tip, X === 'wolf' ? [.12, .11, .1] : dk, .2); if (X === 'aurochs') hm(mM(T, mT(0, -o.tail, 0)), null, M.tuft, [.05, .04, .04], .1); }
   const grazeV = (e.graze72 || 0) > 0 ? -.5 : 0, na = -.5 + grazeV + (down ? .3 : 0) + Math.sin(t * .6) * .03;
   const N = mM(body, mT(0, o.belly * 1.05, -o.len * .42), mRx(na)); hm(N, null, M.neck, coat, .3);
   if (X === 'wolf') hm(mM(N, mT(0, o.neck * .35, 0)), null, M.ruff, mix82(coat, pale, .3), .2);
@@ -1006,7 +1004,6 @@ function drawQuad82(B, M, coat, dk, e, step, walk, down, t) {
     hm(mM(Hd, mT(sd * o.headR * .5, o.headR * .35, -o.head * .35)), null, M.eye, X === 'wolf' ? [.72, .55, .18] : [.05, .04, .035], 1.1);
     if (M.ear) { const ew = Math.sin(t * .9 + sd) * .1; hm(mM(Hd, mT(sd * o.headR * .55, o.headR * .72, o.head * .08), mRz(-sd * (X === 'wolf' ? .12 : .3)), mRx(-.2 + ew)), null, M.ear, coat, .2); }
     if (X === 'aurochs') { const Hn = mM(Hd, mT(sd * o.headR * .62, o.headR * .78, -o.head * .05), mRz(-sd * 1.5708)); hm(Hn, null, sd > 0 ? M.hornR : M.hornL, [.8, .74, .6], .35); }
-    if (X === 'deer' && (e.q72 || 1) > 1) { const big = (e.q72 || 1) === 3, Bm = mM(Hd, mT(sd * o.headR * .45, o.headR * .9, o.head * .05), mRz(-sd * .42), mRx(.35)), sc = big ? 1 : .45; hm(mM(Bm, mS(sc, sc, sc)), null, M.beam, [.78, .72, .6], .3); if (big) for (const [k, a] of [[.12, -.9], [.26, -.75], [.4, -.6]]) hm(mM(Bm, mT(0, k, 0), mRx(a)), null, M.tine, [.78, .72, .6], .3); }
   }
 }
 { const old = drawQuad72; drawQuad72 = function (B, M) { if (M && M._x) return drawQuad82.apply(this, arguments); return old.apply(this, arguments); }; }

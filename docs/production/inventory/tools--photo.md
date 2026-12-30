@@ -20,5 +20,4 @@
 | [tools/photo/waiting/braid.jpg](../../../tools/photo/waiting/braid.jpg) | 217616 |
 | [tools/photo/waiting/bread-in-two.jpg](../../../tools/photo/waiting/bread-in-two.jpg) | 154408 |
 | [tools/photo/waiting/hand-on-the-tree.jpg](../../../tools/photo/waiting/hand-on-the-tree.jpg) | 195121 |
-| [tools/photo/waiting/knife-and-bone.jpg](../../../tools/photo/waiting/knife-and-bone.jpg) | 177878 |
 | [tools/photo/waiting/she-listens.jpg](../../../tools/photo/waiting/she-listens.jpg) | 228610 |

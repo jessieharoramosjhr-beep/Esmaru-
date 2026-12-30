@@ -140,5 +140,8 @@
 | [tools/briefs/update-2026-12-30b-the-goats.json](../../../tools/briefs/update-2026-12-30b-the-goats.json) | 7372 |
 | [tools/briefs/update-2026-12-30c-loading-pictures.json](../../../tools/briefs/update-2026-12-30c-loading-pictures.json) | 3803 |
 | [tools/briefs/update-2026-12-30c-the-black-bull.json](../../../tools/briefs/update-2026-12-30c-the-black-bull.json) | 7000 |
+| [tools/briefs/update-2026-12-30d-dragon-trees.json](../../../tools/briefs/update-2026-12-30d-dragon-trees.json) | 4341 |
+| [tools/briefs/update-2026-12-30d-rabbits.json](../../../tools/briefs/update-2026-12-30d-rabbits.json) | 4787 |
 | [tools/briefs/update-2026-12-30d-studio-in-a-mission.json](../../../tools/briefs/update-2026-12-30d-studio-in-a-mission.json) | 2993 |
 | [tools/briefs/update-2026-12-30d-wild-horses-saddle.json](../../../tools/briefs/update-2026-12-30d-wild-horses-saddle.json) | 6909 |
+| [tools/briefs/update-2026-12-30e-the-deer.json](../../../tools/briefs/update-2026-12-30e-the-deer.json) | 4039 |

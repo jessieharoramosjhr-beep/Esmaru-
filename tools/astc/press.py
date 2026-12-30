@@ -24,7 +24,7 @@ SETS = ['animals/*.jpg', 'people/*.jpg', 'lisuna/*-1k.jpg', 'hands/*.jpg', 'wear
 RULES = [(8, 40.0), (6, 37.5), (5, 36.0)]      # block size, the likeness it has to reach
 # The horse's two pictures are hair beside hair, data in three colours; what differs is single hairs. Twin and JPG side by side, eye, muzzle and coat, look the same (30 Dec 2026, work sheet 91): 42 MB on the chip become 7.
 # The goat's and the bull's pictures are 2048 across; a phone would get the JPG at half size, 21 to 26 dB, so 30 is far nearer to it (work sheets 46, 92).
-HAIR = {'animals/horse-': [(5, 31.0)], 'animals/goat-': [(6, 30.0), (5, 30.0)], 'animals/bull-': [(6, 30.0), (5, 30.0)]}
+HAIR = {'animals/horse-': [(5, 31.0)], 'animals/goat-': [(6, 30.0), (5, 30.0)], 'animals/bull-': [(6, 30.0), (5, 30.0)], 'animals/rabbit-': [(6, 30.0), (5, 29.0)], 'animals/deer-': [(6, 30.0), (5, 29.0)]}
 
 
 def fingerprint(path):
