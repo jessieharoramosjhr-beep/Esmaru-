@@ -11,7 +11,7 @@
 HH.photoLib16 = (() => {
   'use strict';
   const S = HH.photo16, M = { err: null, ready: false, fresh: { poses: [] } }; if (!S || !S.open) return M; const { min, max, hypot, abs, acos, PI } = Math;
-  const KINDS = ['poses', 'lights', 'cams', 'looks', 'shots', 'scenes', 'seats'], blank = () => ({ v: 1, poses: [], lights: [], cams: [], looks: [], shots: [], scenes: [], seats: [], names: {} }); M.all = blank(); M.own = blank();
+  const KINDS = ['poses', 'lights', 'cams', 'looks', 'shots', 'scenes', 'seats', 'people'], blank = () => ({ v: 1, poses: [], lights: [], cams: [], looks: [], shots: [], scenes: [], seats: [], people: [], names: {} }); M.all = blank(); M.own = blank();
   /* ---------- the browser's own cupboard ---------- */
   let DB = null; const db = () => DB || (DB = new Promise((ok, no) => { const r = indexedDB.open('hh-studio16', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }));
   M.get = k => db().then(d => new Promise((ok, no) => { const q = d.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); })).catch(() => undefined);

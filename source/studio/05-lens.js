@@ -18,7 +18,7 @@ HH.photoLens16 = (() => {
   M.goes = { first: 1, third: 1, back: 1, lead: 1 };
   const FOV = { first: 58, third: 46, shoulder: 30, face: 26, eyes: 17, two: 34, wide: 42, back: 40, lead: 36, low: 40, above: 40, hands: 26 }, BL = { first: 0, third: 2, shoulder: 14, face: 16, eyes: 14, two: 8, wide: 0, back: 6, lead: 9, low: 5, above: 3, hands: 14 };
   const OUT = { p: [0, 0, 0], at: [0, 0, 0], yaw: 0, pitch: 0, roll: 0, fov: 40, focus: 3, blur: 0, focusOn: null, shift: null }, A = [0, 0, 0], B = [0, 0, 0], FA = [0, 0], H = [0, 0, 0], ON = { who: 0, bone: 'head' };
-  const pick = (w, i) => { if (w == null) return S.cast[i] || null; const k = S.who(w); return k >= 0 ? S.cast[k] : null; };
+  const pick = (w, i) => { if (w == null) return S.cast[i] || null; const k = S.who(w); return k >= 0 ? S.cast[k] : S.cast.find(q => q.p.who === w) || S.cast[i] || null; };
   /* the place between somebody's eyes, in the shot */
   function eye(o, a) { const w = a.W; if (w && w[15]) { H[0] = w[44] + w[36] * .1 - w[40] * .02; H[1] = w[45] + w[37] * .1 - w[41] * .02; H[2] = w[46] + w[38] * .1 - w[42] * .02; return S.toShot(o, H); } const p = a.p.p || [0, 0, 0]; o[0] = p[0]; o[2] = p[2]; o[1] = (p[1] == null ? S.ground(p[0], p[2]) : p[1]) + 1.42 * (a.p.size || 1); return o; }
   /* which way somebody's body faces, in the shot: at play a body turns before its place in the shot is written, so it is asked from the bones */
