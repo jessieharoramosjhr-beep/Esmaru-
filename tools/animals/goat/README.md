@@ -1,5 +1,8 @@
 # The goat, from bones to files
 
+The black bull (`../bull`) is cut with the same tools: its `skeleton.py`, `shape.py`, `parts.py`, `fur.py` and `coat.py` hold only what is
+its own, and it runs this `export.py`. Whatever you change here, make both and look at both.
+
 One command makes everything the game reads (about 25 seconds):
 
 ```

@@ -28,14 +28,32 @@ Started 30 Dec 2026. Jessie: "start working on the bulls that we have in the gam
 - **[S]** Hunted: fifteen small flint points from arrows lay with the Prejlerup bull. [2]
 - **[S]** A bull's threat, as cattle handlers are taught it: first he shows himself broadside with his back arched, then the head goes
   down, he paws the ground and rubs or horns it. If the other backs off to about six metres (20 feet), it usually ends there. [11]
+- **[S]** Pawing throws the earth back and over his back. Whoever leaves should keep him in sight and go slowly: turning and running invites being chased. [11] [13]
+- **[S]** Snorting, bellowing and swinging the head come before a charge. [14]
   A study of wild-living bulls was looked for and not found.
 - **[G]** For the game: it stands its ground and shows itself side on, head low, before it charges. Whoever stops and backs away is let go.
 
 ## 4. How it moves
 
 - **[S]** Cattle walk at about 1.2 m/s with a stride of about 1.68 m; a fore foot is on the ground 67 % of the stride and a hind foot 64 %. [7]
-- No numbers were found for the trot or the gallop, in two searches. **[G]** The game takes them from the horse's gallop (stride and
+- **[S]** Chewing the cud: 60 to 70 jaw movements a minute, 40 to 85 at the outside. [15] An older measurement gives 55. [16]
+- **[S]** Grazing: jaw movements cluster round 60 a minute. [17] Eating hay or concentrates in a stall is faster, 75 to 90. [16]
+- No numbers were found for the trot or the gallop, in three searches. **[G]** The game takes them from the horse's gallop (stride and
   time on the ground against speed) scaled to a bull's legs, slower and shorter.
+
+### In the game (`BULL16`, `source/main/055zzzzzzzy-bull.js`)
+
+| What | Number | From |
+|---|---|---|
+| Undisturbed | grazes, wanders, lies down to chew: most of the night, now and then by day | as cattle do [G] |
+| Notices you | 13.5 m in the open; 3.2 m if you crouch out of its sight; nobody through a wall | [G] |
+| Head up, stands | until you come nearer than 9 m, or 7 seconds | [G] |
+| Broadside, back arched, a bellow | 2.8 s | [S] what he does, [G] how long |
+| Head down, pawing, earth flying | up to 4.4 s; **as long as you go back it goes on waiting** | [S] / [G] |
+| Lets you go | past 10 m | [S] six metres, more for an animal of this size [G] |
+| Charges | nearer than 4.6 m, if you run within 8 m, if you hurt it, or when the pawing is over | [S] that running sets him off |
+| The charge | 5.8 m/s; the last 4.4 m are a straight line, so stepping aside works; then it needs its length and more to stop and wheel round; three times at most | [G] |
+| The horns | 22 damage as before, thrown into the air | [S] Schneeberger |
 
 ## 5. Were there cattle on the islands before the conquest?
 
@@ -65,3 +83,8 @@ Started 30 Dec 2026. Jessie: "start working on the bulls that we have in the gam
 10. [Oklahoma State: Canary Island cattle](https://breeds.okstate.edu/cattle/canary-island-cattle.html) (extract)
 11. [University of California, Agricultural Labor Management: bull behaviour](https://nature.berkeley.edu/ucce50/ag-labor/7article/article29.htm) (extract)
 12. [Morphometry of an aurochs skull from the Tuchola Forest, Acta Theriologica 35](https://rcin.org.pl/ibs//Content/11742/PDF/BI002_2613_Cz-40-2_Acta-T35-nr9-89-109_o.pdf) (extract; that the 67 cm belong to this paper is taken from a search summary)
+13. [On Pasture, 2018: signs of aggression](https://onpasture.com/2018/04/02/be-safe-around-your-livestock-by-understanding-signs-of-aggression) (extract)
+14. [ScienceInsights: what to do if a cow charges](https://scienceinsights.org/what-to-do-if-a-cow-charges-you-key-steps/): a popular page (extract)
+15. [US patent 11,013,216: jaw movements while ruminating](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11013216) (extract)
+16. [Balch 1958, British Journal of Nutrition: the act of eating in cattle](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/89401E25E2B0C99DF6A68730AB67D288/S0007114558000453a.pdf/observations-on-the-act-of-eating-in-cattle.pdf) (extract)
+17. [Sensors 2025, 25(4), 1210: jaw movements while grazing](https://www.mdpi.com/1424-8220/25/4/1210) (extract)
