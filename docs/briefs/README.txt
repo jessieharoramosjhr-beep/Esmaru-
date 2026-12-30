@@ -227,3 +227,5 @@ plays there for now: Bible, Gameplay and Controller, Music, Reference Art and De
 29 December 2026 · The supper and Homeward, played through. Development Notes open with a page on what made the birthday supper stutter and how it was mended (work sheet 75, two missions). See tools/briefs/update-2026-12-29j-supper-homeward.json and docs/PERFORMANCE.md.
 
 29 December 2026 · Clothes: never through, and no undershirts. The Reference Art brief, the Game Bible and the Development Notes open with what the Keilan women wear and how clothes are kept from letting the body through (work sheet 80). See tools/briefs/update-2026-12-29l-clothes-through.json and docs/CLOTHING.md.
+
+30 December 2026 · The horses. The Reference Art brief and the Development Notes open with the new horses: what they were built from, how the coat, face and eyes are made, and that no horse wears a saddle until somebody fits one (work sheet 91). See tools/briefs/update-2026-12-30b-horses.json, docs/animals/HORSES.md and tools/animals/horse/README.md.
