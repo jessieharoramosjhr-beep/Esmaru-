@@ -77,7 +77,7 @@
     ],
     [
      "Cost",
-     "One new mesh a picture, instances after that. tests/carpentry.cjs (PART=cost) measures it."
+     "A kind is made in slices of 2 to 4 ms from 40 metres off, before it is seen; until then the old boxes stand there. After that it is drawn as copies. tests/carpentry.cjs (PART=cost) measures it."
     ],
     [
      "Studio",

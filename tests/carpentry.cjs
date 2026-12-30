@@ -57,8 +57,10 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   }
 
   if (on('cost')) {
-    const r = await J(`(()=>{const M=HH.made16,o={};for(const q of [1,0]){const was=S.quality;S.quality=q;const t=[];for(let i=0;i<60;i++){const a=performance.now();M.draw();t.push(performance.now()-a);for(const n in IB82.q)IB82.q[n].n=0;for(const n in IB.q)IB.q[n].n=0}t.sort((a,b)=>a-b);o['q'+q]=[+t[30].toFixed(3),+t[57].toFixed(3),M.drawn];S.quality=was}o.ms=+M.ms.toFixed(1);o.meshes=M.meshes;return o})()`);
+    const r = await J(`(()=>{const M=HH.made16,o={};for(const q of [1,0]){const was=S.quality;S.quality=q;const t=[];for(let i=0;i<60;i++){const a=performance.now();M.draw();t.push(performance.now()-a);for(const n in IB82.q)IB82.q[n].n=0;for(const n in IB.q)IB.q[n].n=0}t.sort((a,b)=>a-b);o['q'+q]=[+t[30].toFixed(3),+t[57].toFixed(3),M.drawn];S.quality=was}o.ms=+M.ms.toFixed(1);o.meshes=M.meshes;o.sliced=M.sliced;o.most=+M.most.toFixed(1);o.of=M.mostOf;return o})()`);
     console.log('   ', JSON.stringify(r)); ok(r.q1[0] < .6 && r.q0[0] < .6, 'a picture pays under .6 ms for it');
+    const t = await J(`(()=>{const M=HH.made16,o=[];for(const k in PROP_TYPES){const t=PROP_TYPES[k];if(!t||!t.parts||!t.parts.length)continue;let b=null;for(let i=0;i<3;i++){const r=M.steps(k,1);if(!r){b=null;break}if(!b||r[1]<b[1])b=r}if(b)o.push([k,...b])}o.sort((a,b)=>b[2]-a[2]);return [o.length,o.slice(0,4),M.err]})()`);
+    console.log('    in slices [kind, steps, longest ms, all ms, triangles]', JSON.stringify(t)); ok(t[0] > 90 && !t[2] && t[1][0][2] < 12, 'every kind is made in small steps, the longest ' + t[1][0][2] + ' ms (' + t[1][0][0] + ')');
   }
 
   if (on('look')) {
