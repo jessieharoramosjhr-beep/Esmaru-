@@ -2,6 +2,9 @@
 
 This extends the game's existing consumption ledger (`eatCorpse71`, `feedLiving71`, `memoryMeal71`), individual trust (`bondFed72`), cognition (`mind72`) and adult Pale relationships/families. It does not create a second progression or offspring system. Consuming distinct people already carries memories and increases cognition; that is Esmaru's fiction, not a claim about real biology.
 
+**What they eat (Jessie, 29 Dec 2026): "They do not want animal meat, they will only eat humans."** Said about Halen Reed, who tried many times to feed his brother Joss animals ([HALEN.md](HALEN.md#his-brother)). It holds for every Pale: an animal, alive, dead or cooked, is never an offering, and none of them hunts the herd.
+Checked in the sources the same evening: nothing makes a Pale eat an animal; the feeding below knows people's remains and living people only.
+
 ## Playing the loop
 
 With a knife equipped, interact with an adult person's remains and choose **Prepare the remains for a Pale**. Preparation takes time, uses the filmed tool-hand motion, and can be cancelled by moving or fighting. Partial preparation remains on the body; finishing makes it ready. The existing carry/set-down flow retains that state.

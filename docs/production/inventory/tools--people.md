@@ -4,11 +4,12 @@
 
 | Path | Bytes |
 |---|---:|
-| [tools/people/README.md](../../../tools/people/README.md) | 11776 |
+| [tools/people/README.md](../../../tools/people/README.md) | 21495 |
 | [tools/people/anatomy.py](../../../tools/people/anatomy.py) | 75185 |
 | [tools/people/beards.py](../../../tools/people/beards.py) | 9667 |
 | [tools/people/body.py](../../../tools/people/body.py) | 7929 |
 | [tools/people/body_uv.py](../../../tools/people/body_uv.py) | 6941 |
+| [tools/people/canthus.py](../../../tools/people/canthus.py) | 10514 |
 | [tools/people/cast/__init__.py](../../../tools/people/cast/__init__.py) | 664 |
 | [tools/people/cast/asha-wren.py](../../../tools/people/cast/asha-wren.py) | 1767 |
 | [tools/people/cast/aulinai-before.py](../../../tools/people/cast/aulinai-before.py) | 4265 |
@@ -16,8 +17,8 @@
 | [tools/people/cast/avela.py](../../../tools/people/cast/avela.py) | 2809 |
 | [tools/people/cast/dara-wren.py](../../../tools/people/cast/dara-wren.py) | 1841 |
 | [tools/people/cast/gil.py](../../../tools/people/cast/gil.py) | 15647 |
-| [tools/people/cast/halen-reed-fit.npz](../../../tools/people/cast/halen-reed-fit.npz) | 32886 |
-| [tools/people/cast/halen-reed.py](../../../tools/people/cast/halen-reed.py) | 34207 |
+| [tools/people/cast/halen-reed-fit.npz](../../../tools/people/cast/halen-reed-fit.npz) | 38404 |
+| [tools/people/cast/halen-reed.py](../../../tools/people/cast/halen-reed.py) | 115474 |
 | [tools/people/cast/ivo-reed.py](../../../tools/people/cast/ivo-reed.py) | 1917 |
 | [tools/people/cast/mateo.py](../../../tools/people/cast/mateo.py) | 24097 |
 | [tools/people/cast/mira-vale.py](../../../tools/people/cast/mira-vale.py) | 2504 |
@@ -33,7 +34,10 @@
 | [tools/people/dress.py](../../../tools/people/dress.py) | 44361 |
 | [tools/people/dump.cjs](../../../tools/people/dump.cjs) | 10113 |
 | [tools/people/faces.py](../../../tools/people/faces.py) | 3230 |
+| [tools/people/graft.py](../../../tools/people/graft.py) | 6657 |
+| [tools/people/grow.py](../../../tools/people/grow.py) | 5208 |
 | [tools/people/heads.py](../../../tools/people/heads.py) | 4474 |
+| [tools/people/last.py](../../../tools/people/last.py) | 3566 |
 | [tools/people/lids.py](../../../tools/people/lids.py) | 3579 |
 | [tools/people/lisuna_outfits.py](../../../tools/people/lisuna_outfits.py) | 47411 |
 | [tools/people/lod.mjs](../../../tools/people/lod.mjs) | 1511 |
@@ -41,12 +45,13 @@
 | [tools/people/mateo_body.cjs](../../../tools/people/mateo_body.cjs) | 639 |
 | [tools/people/mateo_body.py](../../../tools/people/mateo_body.py) | 16811 |
 | [tools/people/model-sheets.py](../../../tools/people/model-sheets.py) | 3401 |
-| [tools/people/nose.py](../../../tools/people/nose.py) | 12922 |
+| [tools/people/nose.py](../../../tools/people/nose.py) | 13844 |
 | [tools/people/outline.py](../../../tools/people/outline.py) | 4393 |
-| [tools/people/pack.py](../../../tools/people/pack.py) | 22587 |
-| [tools/people/paint_body.py](../../../tools/people/paint_body.py) | 53567 |
+| [tools/people/pack.py](../../../tools/people/pack.py) | 25614 |
+| [tools/people/paint_body.py](../../../tools/people/paint_body.py) | 54701 |
 | [tools/people/person.py](../../../tools/people/person.py) | 20899 |
-| [tools/people/photofit.py](../../../tools/people/photofit.py) | 19421 |
+| [tools/people/photofit.py](../../../tools/people/photofit.py) | 21983 |
+| [tools/people/round.py](../../../tools/people/round.py) | 5038 |
 | [tools/people/sculpt.py](../../../tools/people/sculpt.py) | 12894 |
 | [tools/people/shoulder/body.py](../../../tools/people/shoulder/body.py) | 646 |
 | [tools/people/shoulder/el.cpp](../../../tools/people/shoulder/el.cpp) | 4840 |
@@ -67,6 +72,8 @@
 | [tools/people/shoulder/sides.py](../../../tools/people/shoulder/sides.py) | 5597 |
 | [tools/people/shoulder/sim.py](../../../tools/people/shoulder/sim.py) | 6427 |
 | [tools/people/shoulder/truth.py](../../../tools/people/shoulder/truth.py) | 1602 |
-| [tools/people/skin.py](../../../tools/people/skin.py) | 16900 |
+| [tools/people/skin.py](../../../tools/people/skin.py) | 17414 |
+| [tools/people/smile.py](../../../tools/people/smile.py) | 4740 |
 | [tools/people/template.py](../../../tools/people/template.py) | 13560 |
+| [tools/people/touch.py](../../../tools/people/touch.py) | 3567 |
 | [tools/people/unlap.py](../../../tools/people/unlap.py) | 4124 |

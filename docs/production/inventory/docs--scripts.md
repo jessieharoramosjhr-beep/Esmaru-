@@ -26,9 +26,9 @@
 | [docs/scripts/lisuna/day-01/follow-aulinai/README.md](../../scripts/lisuna/day-01/follow-aulinai/README.md) | 1290 |
 | [docs/scripts/lisuna/day-01/follow-aulinai/dialogue.md](../../scripts/lisuna/day-01/follow-aulinai/dialogue.md) | 1756 |
 | [docs/scripts/lisuna/day-01/follow-aulinai/elevenlabs.md](../../scripts/lisuna/day-01/follow-aulinai/elevenlabs.md) | 5126 |
-| [docs/scripts/lisuna/day-01/four-doors/Esmaru_Four_Doors_ElevenLabs_for_iPhone.docx](../../scripts/lisuna/day-01/four-doors/Esmaru_Four_Doors_ElevenLabs_for_iPhone.docx) | 39862 |
-| [docs/scripts/lisuna/day-01/four-doors/Esmaru_Four_Doors_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/four-doors/Esmaru_Four_Doors_Playable_Scene_and_Voice_Lines.docx) | 56574 |
-| [docs/scripts/lisuna/day-01/four-doors/README.md](../../scripts/lisuna/day-01/four-doors/README.md) | 7801 |
+| [docs/scripts/lisuna/day-01/four-doors/Esmaru_Four_Doors_ElevenLabs_for_iPhone.docx](../../scripts/lisuna/day-01/four-doors/Esmaru_Four_Doors_ElevenLabs_for_iPhone.docx) | 40139 |
+| [docs/scripts/lisuna/day-01/four-doors/Esmaru_Four_Doors_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/four-doors/Esmaru_Four_Doors_Playable_Scene_and_Voice_Lines.docx) | 57086 |
+| [docs/scripts/lisuna/day-01/four-doors/README.md](../../scripts/lisuna/day-01/four-doors/README.md) | 7841 |
 | [docs/scripts/lisuna/day-01/four-doors/dialogue.md](../../scripts/lisuna/day-01/four-doors/dialogue.md) | 2680 |
 | [docs/scripts/lisuna/day-01/four-doors/elevenlabs.md](../../scripts/lisuna/day-01/four-doors/elevenlabs.md) | 9249 |
 | [docs/scripts/lisuna/day-01/the-cliff-watch/Esmaru_The_Cliff_Watch_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/the-cliff-watch/Esmaru_The_Cliff_Watch_Playable_Scene_and_Voice_Lines.docx) | 320954 |

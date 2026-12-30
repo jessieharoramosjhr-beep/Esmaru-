@@ -55,7 +55,7 @@ const PEOPLE16 = (() => {
       const put = (t, n) => { const b = buffer(t, new Uint8Array(bin, J.blocks[n][0], J.blocks[n][1])); e.gpu.push(b); return b; };
       e.J = J; e.vb = put(V, 'skin'); await frame(); if (small && J.phone) { const l = new Uint16Array(J.head + J.phone); l.set(new Uint16Array(bin, J.blocks.skinI[0], J.head)); l.set(new Uint16Array(bin, J.blocks.phoneI[0], J.phone), J.head); J.n = l.length; e.gpu.push(e.ib = buffer(E, l)); } else e.ib = put(E, 'skinI'); e.fb = put(E, 'farI'); await frame();
       e.face = { eyeV: put(V, 'eye'), eyeI: put(E, 'eyeI'), eyeN: J.eyeIndices, eyes: J.eyes.map(v => new Float32Array(v)), fineV: put(V, 'hair'), fineI: put(E, 'hairI'), fineN: J.fine.indices, lashN: J.fine.lash, head: new Float32Array(J.origins[2]), fineMorph: J.fineMorph,
-        iris: J.iris.map(v => new Float32Array(v)), white: new Float32Array(J.white || [.43, .375, .315]), tones: new Float32Array(J.tones) };
+        iris: J.iris.map(v => new Float32Array(v)), white: new Float32Array(J.white || [.43, .375, .315]), glint: J.glint || 0, irisR: J.irisR || 0, fill: J.fill || 0, tones: new Float32Array(J.tones) };
       const phone = low(); for (let i = 0; i < 3; i++) { await frame(); e.tex[i] = texture(ims[i], own ? small && (i === 1 || i === 2 && !ims[3]) : phone && i > 0); }
       e.bend = e.grain = null; for (let i = 3; i < 5; i++) if (ims[i]) { await frame(); e.tex.push(e[i > 3 ? 'grain' : 'bend'] = texture(ims[i], small, i > 3)); }
       e.O = new Float32Array(78); J.origins.forEach((o, i) => e.O.set(o, i * 3)); e.Ox = null; if (J.helpers && J.helpers.length === 10) { e.Ox = new Float32Array(30); J.helpers.forEach((o, i) => e.Ox.set(o, i * 3)); } e.hands = null; if (own && J.dims) measure(e); e.state = 1;
@@ -70,6 +70,14 @@ const PEOPLE16 = (() => {
   }
   { const dims0 = bodyDims; bodyDims = function (dn) { const D = dims0.apply(this, arguments), e = bodied(dn); if (e) Object.assign(D, e.dims); return D; };
     const orig0 = rig97Origins; rig97Origins = function (D) { const e = D && D.own16 ? BODIED.get(D.own16) : null; return e ? e.O56.map(p => p.slice()) : orig0.apply(this, arguments); }; }
+  /* The open world draws everybody 7 % narrower than they are made (006, `_hsc`; from v25, for the old block people). Whoever says `wide` in their model file is posed as broad and as deep as they are, wherever their whole
+     body is drawn; clothes and hair hang on the same bones and follow. Mateo has the same in 055zzz7l. Halen Reed was made after photos, and it took back a tenth of his face: "the head is too, like, it's not wide enough"
+     (Jessie, 29 Dec 2026). Everybody else was made and judged with it and stays as they are until each is looked at again */
+  { const pose0 = poseBones; poseBones = function (b, D) {
+    const e = D && D.own16 ? BODIED.get(D.own16) : null;
+    if (e && e.J.wide) { const w = Math.hypot(b[0], b[1], b[2]), k = Math.hypot(b[4], b[5], b[6]) / w; if (k > 1.01 && k < 1.2) { b[0] *= k; b[1] *= k; b[2] *= k; b[8] *= k; b[9] *= k; b[10] *= k; } }
+    return pose0.apply(this, arguments);
+  }; }
   function free(e) {
     BODIED.delete(e.name);
     for (const b of e.gpu) gl.deleteBuffer(b); for (const t of e.tex) if (t) gl.deleteTexture(t); if (e.hands) for (const l of e.hands.lod) { gl.deleteBuffer(l.vb); gl.deleteBuffer(l.ib); }
@@ -168,13 +176,14 @@ const PEOPLE16 = (() => {
     const e = mine; mine = null; if (!e || !dn) return; L = L || {};
     const J = e.J, B = HU.bones, hp = HU.prog, dist = Math.hypot(B[44] - camEx, B[45] - camEy, B[46] - camEz), now = performance.now() / 1000;
     let R = state.get(dn); if (!R) { R = { face: LS.face(), dirt: 0, blood: 0, wet: 0, n: 0 }; state.set(dn, R); }
-    if ((R.n++ & 15) === 0) { R.dirt = read(hp, 'uDirt'); R.blood = read(hp, 'uBlood'); R.wet = read(hp, 'uBathWet'); }   // asking the driver stalls it: every sixteenth time is enough
-    const look = LS.read(R.face, dn, !!(opts && opts.talk), now), far = dist > 1.7, hurt = opts?.face?.encounter16 || 0, dirt = hurt ? hurt * .72 : R.dirt;
+    if ((R.n++ & 15) === 0) { R.dirt = read(hp, 'uDirt') * (1 - (J.clean || 0)); R.blood = read(hp, 'uBlood'); R.wet = read(hp, 'uBathWet'); }   // asking the driver stalls it: every sixteenth time is enough
+    const look = LS.read(R.face, dn, !!(opts && opts.talk), now); if (J.rest) { const q = Math.max(0, 1 - Math.abs(look.browIn) * 2 - Math.max(0, -look.smile) * 2 - Math.max(0, look.smile)); look.smile += J.rest[0] * q; look.brow += J.rest[1] * q; look.browIn += J.rest[2] * q; }   /* rest: how he looks when nothing moves him; a face at rest is not always nought of everything */
+    const far = dist > 1.7, hurt = opts?.face?.encounter16 || 0, dirt = hurt ? hurt * .72 : R.dirt;
     const unit = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE1); const old1 = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.activeTexture(gl.TEXTURE0); const old0 = gl.getParameter(gl.TEXTURE_BINDING_2D), eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING), cull = gl.isEnabled(gl.CULL_FACE); let old3 = null; gl.disable(gl.CULL_FACE);
     try {
       const pr = LS.skin(), u = pr.u, a = pr.a; LS._pr = pr; gl.useProgram(pr.p); gl.uniform3fv(u['uO[0]'], e.O); gl.uniformMatrix4fv(u.uVP, false, L.vp || mVP); const BJ = e.Ox && typeof BODYJOINT16 !== 'undefined' ? BODYJOINT16 : null; if (BJ) { gl.uniform3fv(u['uOx[0]'], e.Ox); BJ.write(e, null); } rig97Upload(pr); if (BJ) BJ.back(); gl.uniform3f(u.uCam, camEx, camEy, camEz); LS.lamp(u, L);
       gl.uniform1f(u.uAlpha, L.a ?? 1); gl.uniform1f(u.uFeet, y); gl.uniform1f(u.uDirt, dirt); gl.uniform1f(u.uBlood, R.blood); gl.uniform1f(u.uEyes16, 0); gl.uniform1f(u.uPale16, J.tone && J.tone[2] > J.tone[0] * .74 ? 1 : 0);   /* the Pale: their skin is as blue as linen is, and the program told the two apart by that (arms and legs were lit as cloth) */
-      gl.uniform1f(u.uInjury, hurt); gl.uniform1f(u.uWet, R.wet); if (J.dry && u.uDry16) gl.uniform1f(u.uDry16, J.dry);   /* dry: 0 to 1, a face without the skin's own grease on it (Halen Reed, 29 Dec 2026). The program is everybody's, so it goes back to 0 below */ const rot = opts && opts.corpse63 && lookOfDead(dn) || ALIVE; gl.uniform4fv(u.uRot, rot);
+      gl.uniform1f(u.uInjury, hurt); gl.uniform1f(u.uWet, R.wet); if (J.dry && u.uDry16) gl.uniform1f(u.uDry16, J.dry); if (J.fill && u.uFill16) gl.uniform1f(u.uFill16, J.fill); if (J.frown && u.uFrown16) gl.uniform4f(u.uFrown16, Math.min(1, Math.max(0, -look.browIn)) * J.frown, Math.min(1, Math.max(0, look.brow)) * J.frown, J.eyes[0][1], J.smile ? Math.min(1, Math.max(0, look.smile)) : 0);   /* dry: 0 to 1, a face without the skin's own grease on it (Halen Reed, 29 Dec 2026). The program is everybody's, so it goes back to 0 below */ const rot = opts && opts.corpse63 && lookOfDead(dn) || ALIVE; gl.uniform4fv(u.uRot, rot);
       gl.uniform4f(u.uEyeM, J.eyeM[0], J.eyeM[1], J.eyeM[2], J.eyeM[3]); gl.uniform4f(u.uLipM, J.lipM[0], J.lipM[1], J.lipM[2], J.lipM[3]); gl.uniform4f(u.uGrain, .7655, .5435, .207, 25.4); LS.morph(u, look, J.morph);
       gl.uniform1i(u.uMap, 0); gl.uniform1i(u.uNrm, 1); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, e.tex[1]); gl.activeTexture(gl.TEXTURE0);
       enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW, a.aA, a.aB, a.aC, a.aK, a.aS); gl.bindBuffer(gl.ARRAY_BUFFER, e.vb);
@@ -184,7 +193,7 @@ const PEOPLE16 = (() => {
       gl.uniform1f(u.uKind, 0); const rel = e.bend && u.uBody16; if (rel) gl.uniform4f(u.uBody16, -1, 1, 0, 0);   /* -1: the head of such a body, so dirt lies on it as on the neck below; without it the two met in a ragged line */ gl.bindTexture(gl.TEXTURE_2D, e.tex[0]); gl.drawElements(gl.TRIANGLES, head, gl.UNSIGNED_SHORT, 0);
       gl.uniform1f(u.uKind, 1); gl.bindTexture(gl.TEXTURE_2D, e.tex[2]);
       if (rel) { gl.uniform4f(u.uBody16, 1, 1, e.grain ? 1 : 0, low() ? 0 : 1); gl.uniform1i(u.uBrdT, 3); gl.activeTexture(gl.TEXTURE3); old3 = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.bindTexture(gl.TEXTURE_2D, e.grain || e.bend); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, e.bend); gl.activeTexture(gl.TEXTURE0); }
-      gl.drawElements(gl.TRIANGLES, all - head, gl.UNSIGNED_SHORT, head * 2); if (J.dry && u.uDry16) gl.uniform1f(u.uDry16, 0);
+      gl.drawElements(gl.TRIANGLES, all - head, gl.UNSIGNED_SHORT, head * 2); if (J.dry && u.uDry16) gl.uniform1f(u.uDry16, 0); if (J.fill && u.uFill16) gl.uniform1f(u.uFill16, 0); if (J.frown && u.uFrown16) gl.uniform4f(u.uFrown16, 0, 0, 0, 0);
       if (rel) { gl.uniform4f(u.uBody16, 0, 1, 0, 0); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, old3); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, e.tex[1]); gl.activeTexture(gl.TEXTURE0); }
       if (e.dress) { const q = e.dress, lo = dist > 2.6; enableAttrs(a.aP, a.aN, a.aUV, a.aJ, a.aW); gl.vertexAttrib4f(a.aA, 0, 0, 0, 0); gl.vertexAttrib4f(a.aB, 0, 0, 0, 0); gl.vertexAttrib4f(a.aC, 0, 0, 0, 0); gl.vertexAttrib4f(a.aK, 0, 0, 1, 0); /* the last one marks the inside of the mouth: at 1 the whole dress was lit by how far open it was */ gl.vertexAttrib4f(a.aS, 0, 1, 0, -1);
         gl.uniform1f(u.uLift, api.lift); gl.uniform1f(u.uKind, 2); gl.uniform1f(u.uRough, q.rough); gl.bindTexture(gl.TEXTURE_2D, q.tex); gl.bindBuffer(gl.ARRAY_BUFFER, q.vb); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, q.ib);

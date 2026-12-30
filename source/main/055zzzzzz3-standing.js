@@ -247,6 +247,7 @@ HH.stand16 = (() => {
     'Oren Clay': { w: { hang: 3, wrist: 4 }, wide: 1, calm: 1.2 }, 'Dara Wren': { w: { hang: 1.5, clasp: 3, wrist: 3 }, calm: 1.8, amp: .5 }, 'Asha Wren': { w: { hang: 2.5, sashR: 3.5, sashL: 1.5 }, amp: 1.15 },
     'Ivo Reed': { w: { hang: 6, wrist: .6 }, even: 1, calm: 1.6 }, 'Willa Reed': { w: { hang: 3, clasp: 3 }, even: 1, calm: 1.6 }, 'Aulinai': { w: { hang: 4, wrist: 2, clasp: 1.5 } },
     'Gil': { w: { hang: 2.5, belts: 4, beltR: 1.5 }, wide: 1, even: .6 }, 'Samuel': { w: { hang: 1.5, behind: 5 }, calm: 1.4, even: .5 }, 'Hesa': { w: { hang: 6, fold: .6 }, amp: .7 }, 'Tavi': { w: { hang: 4, wrist: 2, clasp: 1.5 }, amp: .8 },
+    'Halen Reed': { w: { hang: 8, fold: .8 }, amp: .8 },   /* ten years alone: nobody to clasp his hands for; they hang, as on Jessie's sheets */
     'Mateo': { w: { hang: 5, beltR: 2.2, belts: .5 }, amp: .9 } };
   /* the scenes' own ways of standing (031 and the days): 1 = as this layer sees fit, a name = this way */
   const HEARTH = { hang: 3, warm: 4, clasp: 1.2, rub: 1.4, fold: .8 };

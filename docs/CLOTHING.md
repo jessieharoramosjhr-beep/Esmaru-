@@ -365,9 +365,14 @@ Jessie, 29 Dec 2026, of Halen: "he should look exactly like in the photos, compa
 - **Thick hide does not cling.** `S.cone` lets a skirt stand off the legs in an even A from the hip down to a level hem; the legs still push it when he climbs or kneels.
 - **Seams are sewn over the edge** (`solids.whip`), the belt is really plaited (`solids.plait_belt`, `braid`), its ends hang and swing with the skirt under them, the sandals are laced (`solids.sandal`).
 - **He owns one outfit** (`FOR = work, feast, sleep, cold`). A set without `FOR` is only for every day: at bedtime the game took his tunic off and stood him there in white drawers from the old wardrobe. Whoever has one set needs this line.
-- **Skin through the hide** in twelve poses: 35 to 112 of 32,638 points, most in the climb.
+- **Under the arms it lies on his ribs** (`S.ribs`, `S.arms`, evening of 29 Dec): a stiff sleeveless garment dries 2 cm off the body there, and when the arm hangs the armhole flares over it like a small wing. `S.ribs = (110, 131, .0045, .0045)` brings the sides in to 9 mm at most after draping, `S.arms = .35` keeps those points on the trunk's joints.
+- **Skin through the hide** in twelve poses: 60 to 269 of 34,336 points (standing 60, the climb 269).
+- **The collar in front is 1.6 cm deeper** (`S.dip`): cut on the cloth as it hangs, every point near the edge taking the place of the one below it, so shoulders and seams stay. `SKIN_TO = .012`: his skin is drawn only 12 mm in under the hide's edges; at 22 a spot of each shoulder came through beside the collar when he lifted his arms.
+- The two neck lengths of the pattern are written as numbers: with his finished neck the tape measured front and back the other way round, and the thongs found no seam.
 
 **Hanging cloth was measured too long, on everybody** (mended 29 Dec, vertex shader of `055zzz7k`). Cloth that hangs free was let down by its length on the model, and the game draws people smaller than their models: the freest point hung 3 cm too low. It made a point in the middle of Halen's hem and at the back of Gil's shirt. Gil and Mateo were compared before and after: Gil's hem is level now, Mateo's is as it was.
+
+**Worn short and dark (1.14.62).** Beside his face the tunic looked drawn: pale, with hair two to four centimetres long like a fur coat, breaking into small shards wherever the hide creased. On Jessie's sheet the hair is worn down to about a centimetre, dark at the root, and the hide is darker than his arm (.69 of it; ours was 1.25). The picture `fabric-hide.jpg` is drawn anew (`hide()` in `tools/wear/fabric.py`), the two dyes are close to each other so that the patches stay quiet, thongs are thicker with pale tops, belt and sandals a redder brown. `S.comb = ('front', 'back')` lays the picture on the cloth as it lies now instead of as it was cut (`combed()` in `pack.py`): that took the shards out. The neckline is round (it hung as a V) and deeper, the hem 12% narrower, both as on the sheet (`CARRY` in the set).
 
 ## Halen's night-watch clothes, and skirts that go over the leg (29 Dec, WEAR16)
 
@@ -375,7 +380,7 @@ The set is `tools/wear/sets/halen-night.py`, after Jessie's first sheet of him (
 
 - **He puts it on when a scene says so** (`dna.wear16 = 'halen-night'`, and `delete dna.wear16` afterwards). By himself he has the tunic on, day and night.
 - **Matched by measuring, not by eye (1.14.51):** the same place on Jessie's picture and on ours in the same light, average colour and red against blue. Skirt, sash and hide had been half again too bright and too green; next to each other the eye had only said "greyish".
-- **Its long hair is hair (1.14.51):** every blade of the cloak is cut into single hairs in pointed locks, dark at the root, no two of one length; from afar, where single hairs would only flicker, they are drawn together. Before, it was bare blades, and from near by it looked like strips of black paper. For any shaggy hide after this one: kind `'fur'`, tools/wear/README.md.
+- **Its long hair is hair (1.14.51):** every blade of the cloak is cut into single hairs in pointed locks, dark at the root, no two of one length; from afar, where single hairs would only flicker, they are drawn together. Before, it was bare blades, and from near by it looked like strips of black paper. For any shaggy hide after this one: kind `'fur'`, tools/wear/README.md. From 1.14.55 its hair is a very dark brown and no longer bluish black (black dye turned blue under the sky), and both his outfits are cut again to his new neck and shoulders.
 - **What it costs:** 62,300 points, about 83,000 triangles near and 14,000 from afar, 3.2 MB, plus one picture. That is three to four times his tunic: fine for one man in a scene, wrong for a crowd.
 - **What he carries** is in `tools/wear/gear.py`, one maker for each thing, for whoever needs a net, a bag, a coil of cord or a shaggy cloak next.
 

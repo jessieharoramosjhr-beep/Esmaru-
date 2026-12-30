@@ -227,6 +227,8 @@ def write(P, out, look, hold=1, coll=None, nb=None, pic=None, cov=None, tight=0.
     M, F = P.M.done(), P.far.done(); H = P.H; G = np.array(P.G) if P.G else np.stack([np.linspace(P.C + [0, .1, 0], P.C + [0, -.3, -.1], 6)]); used = np.unique(np.r_[0, len(P.Q)]); up = P.Q[:, 1] > P.o[1] - .30
     n = P.shade[1] if P.shade else unit(P.Q - P.C); near = P.Q[:, 1] > P.o[1] - .42; sh = np.ones(len(P.Q)); oc, sh[near] = openness(M, H, extra=(P.Q[near], n[near]), cov=cov); of = openness(F, H, cov=cov);
     if tight: oc, of = (o * (1 - tight + tight * np.clip(openness(m, H, .0025, .012, cov=cov) * 1.35, 0, 1)) for m, o in ((M, oc), (F, of)))
+    for m, o, of_ in ((M, oc, P.M), (F, of, P.far)):            # deep: {lock: share of the light}: thick wild hair is dark between its strands, more than the shade of the mass alone tells
+        if getattr(of_, 'deep', None): o *= np.array([of_.deep.get(j, 1.) for j in range(m.nl)])[m.L]
     if hasattr(P.M, 'calm'):                                   # cropped hair is one surface: the shade of the whole head on it, and only a little of its own neighbour's, or every lock is a scale with a dark edge
         def even(m, o): k = m.K == HAIR; q = m.P[k]; j = cKDTree(q).query(q, 40, workers=2)[1]; o = o.copy(); o[k] = o[k] * P.M.calm + o[k][j].mean(1) * (1 - P.M.calm); return o
         F.calm = P.M.calm; M.calm = P.M.calm; oc, of = even(M, oc), even(F, of)

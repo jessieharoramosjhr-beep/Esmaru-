@@ -10,6 +10,7 @@ belted, worn once (sitting, bending, lifting a knee and an arm, so the creases o
     python tools/wear/bake.py <set>         # light net and <set>-fold.jpg
     python tools/wear/pack.py <set>         # game/characters/wear/<set>.*, then the table and the picture of twelve poses (pack.py <set> check: only those)
     python tools/wear/refit.py <set> <slug> # the same clothes cut again on another body: <set>@<slug>.*
+    python tools/wear/carry.py <slug before> <slug> <set>  # finished clothes brought along when the body under them grew (tools/people/README.md, A body made larger)
 
 `make.sh <set> [quick]` does all of it. Needs numpy, scipy, Pillow, g++ (the solver `cloth.cpp` is compiled the first time) and node with "meshoptimizer".
 
@@ -61,6 +62,9 @@ gathers `edge='c-d'` holds only that edge. `S.fall = (friction, creases)`: befor
 - `S.calm = [([(piece, edge) ...], cm, rounds)]`: evens out the heap of net along a gathered seam.
 - `S.roll = (pieces, cm)`: the last hand's breadth above a band under the knee is laid as one roll that climbs out of the seam; where the cloth had sunk down onto the band the roll reaches further up, to where it hangs 3 cm above it. `S.lie = (part, metres, metres)` brings a frill in to the skin, and `S.ruffle = (pieces, metres, cm)` lays the
   frill above a drawstring by rule: it stands as high as it was cut, and its edge goes in and out in waves of about that many cm.
+- `S.ribs = (low, high, gap, soft)` (cm, cm, metres, metres) brings the sides of a sleeveless garment in to the ribs between two heights; `S.arms = .35` lets nothing of the body's piece hang on an arm by more than that share (`.8` without it).
+- `S.dip = (piece, depth, half width, reach)` (cm) cuts a neckline deeper in the middle on the cloth as it hangs. `SKIN_TO = metres` in a set: how far in under an edge the skin is still drawn (.022 without it).
+- `cut.dip(..., bow=2.2)`, or `CARRY['neck']` for `carry.py`: a neckline that hangs as a V becomes round, measured on the body. `S.comb = (pieces)` lays the picture of the cloth along it as it lies now: after `dip`, `ribs` or `cone` the pattern no longer fits, and hair broke into small shards.
 - `S.iron = pieces` evens out single triangles of the net that ended up turned over (they show as little dark tears), and `pack.py` does the same for its shorter lists (`lay_flat`).
 - All of this happens after the cloth has hung. `python tools/wear/cut.py <set> after` does only this last part again on the settled cloth (seconds instead of minutes); then `bake.py` and `pack.py`.
 - **How cloth comes to rest is partly luck.** The same breeches hung well once and with one leg twisted the next time, a fold in it that never opened; a hair's breadth in his body decides. So look at `drape.jpg`, and when it hangs well keep it: `python tools/wear/cut.py <set> keep` writes `sets/<set>-hung.npz`,

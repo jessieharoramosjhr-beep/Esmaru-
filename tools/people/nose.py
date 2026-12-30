@@ -41,15 +41,18 @@ def egg(p, c, r, yaw):
 
 class Solid:
     """how far a place lies outside the nose (less than 0: inside)"""
-    def __init__(s, N, face): t = np.array(N['side'], float)[::-1]; s.N, s.face = dict(N, line=lambda v: line(np.clip(v, t[0, 0], t[-1, 0]))), face; line = PchipInterpolator(*t.T)
+    def __init__(s, N, face):
+        t = np.array(N['side'], float)[::-1]; s.N, s.face = dict(N, line=lambda v: line(np.clip(v, t[0, 0], t[-1, 0]))), face; line = PchipInterpolator(*t.T)
+        if 'below' in N: b = np.array(N['below'], float); b = np.r_[b, b[b[:, 0] > 0] * [-1, 1, 1]]; s.below = RBFInterpolator(b[:, :2], b[:, 2], kernel='thin_plate_spline', smoothing=N.get('below_soft', .3))
 
     def __call__(s, p):
         N = s.N; p = p.copy(); p[:, 0] = np.sqrt(p[:, 0] ** 2 + .04); u, v, z = p.T; T = N['line'](v); a = at(v, N['top']); w = at(v, N['walls'])
         top = (z - T) * .86; wall = (u - a + (z - T) * w) / np.sqrt(1 + w * w); roof = smax(top, wall, N['edge']); roof = smax(roof, (N['roof_to'] - v), 5)
         t = N['tip']; tip = cone(p, (0, t['v'], t['z']), (t['u'], t['v'] + t.get('lift', 0), t['z']), t['r'], t['r']); body = smin(roof, tip, N['soft_tip'])
         q = N['wing']; wing = egg(p, q['at'], q['r'], q['yaw']); body = smin(body, wing, np.interp(z, [q['at'][2], q['at'][2] + q['r'][0]], q['groove']))
-        under = (at(z, N['rim']) - v) + 9 * S(4.5, 1.5, u); body = smax(body, under, N['roll'])                          # everything ends below in the edge of the wings
-        c = N['column']; col = np.min([cone(p, (0, *a_[:2]), (0, *b_[:2]), a_[2], b_[2]) for a_, b_ in zip(c[:-1], c[1:])], axis=0); body = smin(body, col, 3.)
+        if 'below' in N: body = smax(body, s.below(np.c_[u, np.clip(z, -6, 24)]) - v, N['roll']); dep, wid = N.get('moat', (0., 1.)); return smin(body, s.face(u, v, z) + dep * np.exp(-(wing / wid) ** 2) * S(-28, -33, v) * S(-48.5, -45, v) * S(12, 16, u), at(v, N['cheek']))          # the whole underside given as one sheet: tip, column, sill and wing run into each other
+        under = (at(z, N['rim']) - N.get('hang', 0.) * S(*N.get('hang_at', (13., 17.)), u) - v) + 9 * S(*N.get('free', (4.5, 1.5)), u); body = smax(body, under, N['roll'])                          # everything ends below in the edge of the wings
+        c = N['column']; col = np.min([cone(p, (0, *a_[:2]), (0, *b_[:2]), a_[2], b_[2]) for a_, b_ in zip(c[:-1], c[1:])], axis=0); body = smin(body, col, N.get('soft_column', 3.))
         f = s.face(u, v, z); return smin(body, f, at(v, N['cheek']))
 
     def out(s, p, h=.05): d = s(p); return d, np.stack([(s(p + h * e) - s(p - h * e)) / (2 * h) for e in np.eye(3)], 1)
@@ -93,9 +96,9 @@ def build(P, I, eyes, part, N, pole=POLE, say=True):
     P[:] = P + ((q - start) / 1000)[inv] * (np.abs(q - start).max(1) > 1e-6)[inv][:, None]; return body
 
 
-def dark(M, L, pole=POLE, wide=0.):
+def dark(M, L, pole=POLE, wide=0., edge=1.):
     """the inside of the nostrils in the skin's picture: warm and dark, deep brown-red at the edge and nearly black within (skin.py's marks call it)"""
-    a = M.a; one, inv, A = K.rough_net(a['I'], a['P0']); w = np.zeros(len(one)); deep = np.interp(np.arange(9), [0, 4, 5, 6, 7, 8], [1, .90 + .10 * wide, .58 + .38 * wide, .24 + .38 * wide, .08 + .10 * wide, 0])          # wide: 1 for an opening one looks into from the front, dark right to its edge
+    a = M.a; one, inv, A = K.rough_net(a['I'], a['P0']); w = np.zeros(len(one)); e6, e7 = edge if isinstance(edge, tuple) else (edge, edge); deep = np.interp(np.arange(9), [0, 4, 5, 6, 7, 8], [1, .90 + .10 * wide, .58 + .38 * wide, (.24 + .38 * wide) * e6, (.08 + .10 * wide) * e7, 0])          # edge: how much of it the rim gets, or (the rim, the skin round it): with 0 for the second nothing outside the opening is dark, or it looks drawn round; wide: 1 for an opening one looks into from the front, dark right to its edge
     for j in pole: d = dijkstra(A, indices=inv[j], unweighted=True, limit=8); k = np.isfinite(d); w[k] = np.maximum(w[k], deep[d[k].astype(int)])
     T = a['I'][a['part'][a['I'][:, 0]] != 1]; q = L.raster(a['UV'], T, a['S'], a['S'], w[inv][:, None])[0][a['m']][:, 0] * a['sk']; M.c += q[:, None] * [-1.7, -2.5, -2.6]; M.R += .25 * q; M.H *= 1 - q
 

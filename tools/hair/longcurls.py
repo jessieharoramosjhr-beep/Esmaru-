@@ -161,14 +161,24 @@ class Long:
         X = np.stack(X, 1); return [gaussian_filter1d(x[:max(int(L[i] / ds), 8)], 1.4, axis=0, mode='nearest') for i, x in enumerate(X)]
 
     def thong(s, at, n0, hold, turns=3.6, ends=.045, seed=8, tab=None):
-        """a leather cord wound a few times round the hair and knotted, its two ends hanging. tab: (half its width, its length, how far it stands out over the tail) for a strip of hide instead, that is wound flat and hangs with one broad end"""
+        """a leather cord wound a few times round the hair and knotted, its two ends hanging. tab: (half its width, its length, how far it stands out over the tail) for a strip of hide instead, that is wound flat and hangs with one broad end; or a list of such strips, each with (…, lean, twist)"""
         K, M, u = s.K, s.M, np.random.default_rng(seed); up = unit(UP - n0 * (UP @ n0)); sd = np.cross(up, n0); k = 72; t = np.linspace(0, 1, k)[:, None]; q = TAU * turns * t; c = at + n0 * ((t - .5) * .0130 * K + .0009 * K * np.sin(q * .5 + 1)) + (up * np.cos(q) + sd * np.sin(q)) * hold * K * (1 + .05 * np.sin(q * 1.3)); T = unit(np.gradient(c, axis=0)); N = unit(up * np.cos(q) + sd * np.sin(q)); tube(M, c, (N, np.cross(T, N)), .0019 * K, .0012 * K, 5, .05, k, 7, layer=20, kind=CORD)
         for x, w, e in ((c[::6], N[::6], k // 6),): strip(s.F, s.H, x, (.0065, .0065, .0065), 5, e, 2, out=w, v=(0, 1), kind=CORD, layer=20, smooth=0)
-        if tab:
-            w_, l_, o_ = tab; z = np.linspace(0, 1, 16)[:, None]; r_ = hold * K * 1.08; bow = np.minimum(z / .34, 1.); a_ = bow * np.pi * .5          # up over the winding, out over the tail and down
-            y = at + n0 * (.004 * K + np.sin(a_) * o_ * K) + up * (np.cos(a_) * r_ * .55 + r_ * .5) - UP * (np.maximum(z - .28, 0) / .72 * l_ * K) + sd * (.004 * K * np.sin(z * 2.6)) - n0 * (np.maximum(z - .5, 0) ** 2 * .030 * K); T = unit(np.gradient(y, axis=0)); N = np.cross(sd + 0 * T, T); N = unit(np.where((N @ n0 + N @ UP)[:, None] < 0, -N, N)); B_ = np.cross(T, N)
-            tube(M, y, (N, B_), w_ * K, .0011 * K, 6, .05, 16, 6, layer=21, kind=CORD); strip(s.F, s.H, y[::3], (w_ * 2, w_ * 2, w_ * 2), 5, 5, 2, out=N[::3], v=(0, 1), kind=CORD, layer=20, smooth=0); return
+        for w_, l_, o_, lean, twist in ([tuple(tab) + (0., 0.)] if tab and np.ndim(tab[0]) == 0 else tab or ()):          # lean: how far its free end goes to one side, metres; twist: how far it turns on its way, radians, so that one sees its broad side from beside him too
+            z = np.linspace(0, 1, 16)[:, None]; r_ = hold * K * 1.08; bow = np.minimum(z / .34, 1.); a_ = bow * np.pi * .5          # up over the winding, out over the tail and down
+            y = at + n0 * (.004 * K + np.sin(a_) * o_ * K) + up * (np.cos(a_) * r_ * .55 + r_ * .5) - UP * (np.maximum(z - .28, 0) / .72 * l_ * K) + sd * (.004 * K * np.sin(z * 2.6) + lean * K * z ** 1.3) - n0 * (np.maximum(z - .5, 0) ** 2 * .030 * K); T = unit(np.gradient(y, axis=0)); N = np.cross(sd + 0 * T, T); N = unit(np.where((N @ n0 + N @ UP)[:, None] < 0, -N, N)); B_ = np.cross(T, N); a_ = twist * np.minimum(z / .5, 1.); N, B_ = N * np.cos(a_) + B_ * np.sin(a_), B_ * np.cos(a_) - N * np.sin(a_)
+            tube(M, y, (N, B_), w_ * K, .0011 * K, 6, .05, 16, 6, layer=21, kind=CORD); strip(s.F, s.H, y[::3], (w_ * 2, w_ * 2, w_ * 2), 5, 5, 2, out=N[::3], v=(0, 1), kind=CORD, layer=20, smooth=0)
+        if tab is not None: return
         for j in (-1, 1): e = unit(-UP + sd * .50 * j + n0 * .30); z = np.linspace(0, 1, 12)[:, None]; y = c[-1] + n0 * .002 * K + z * e * ends * u.uniform(.8, 1.2) * K + (n0 * np.sin(z * 3) + sd * j * np.sin(z * 5)) * .0035 * K; y = s.H.lift(y, .0030)[0]; T = unit(np.gradient(y, axis=0)); N = unit(n0 - T * dot(np.broadcast_to(n0, T.shape), T)); tube(M, y, (N, np.cross(T, N)), .0016 * K, .0010 * K, 5, .05, 12, 5, layer=20, kind=CORD)
+
+    def ends_of_hide(s, at, n0, hold, X, R, ends):
+        """the free ends of a strip of hide that lie on the side of the tail, where one sees them from beside him. X, R: the tail's locks and the width of their curls. ends: (half its width, its length, which side: his left 1 or right -1, its way at the start and at the end in degrees: 0 straight back, 90 straight down)
+        The strip looks up how far the curls reach where it passes and lies on them: guessed distances put it inside the tail or hanging in the air (Halen, 29 Dec 2026)"""
+        K, M = s.K, s.M; p = np.concatenate(X); r = np.concatenate([np.full(len(x), k) for x, k in zip(X, R)]); m = 18; z = np.linspace(0, 1, m)
+        for w_, l_, side, a0, a1 in ends:
+            sd = np.array([float(side), 0, 0]); sd = unit(sd - n0 * (sd @ n0)); dn = unit(-UP + n0 * (UP @ n0)); g = np.radians(a0 + (a1 - a0) * z); d = np.cos(g)[:, None] * n0 + np.sin(g)[:, None] * dn; c = at + n0 * .002 * K + dn * -.004 * K + np.cumsum(d, 0) * (l_ * K / m)
+            out = np.array([(lambda q, h: np.percentile((q - at) @ sd + .55 * h, 88) if len(q) > 3 else np.nan)(p[k], r[k]) for k in (np.linalg.norm((p - x) - ((p - x) @ sd)[:, None] * sd, axis=1) < .011 * K for x in c)]); ok = ~np.isnan(out); out = np.interp(z, z[ok], out[ok]) if ok.any() else np.full(m, hold * K); out[0] = max(out[0], hold * K * 1.05); out = gaussian_filter1d(np.maximum.accumulate(out[::-1])[::-1] * .3 + out * .7, 2., mode='nearest') + .0022 * K
+            y = c + sd * out[:, None]; T = unit(np.gradient(y, axis=0)); N = unit(sd - T * dot(np.broadcast_to(sd, T.shape), T)); tube(M, y, (N, np.cross(T, N)), w_ * K, .0011 * K, 6, .05, m, 6, layer=21, kind=CORD); strip(s.F, s.H, y[::3], (w_ * 2, w_ * 2, w_ * 2), 5, 5, 2, out=N[::3], v=(0, 1), kind=CORD, layer=20, smooth=0)
 
     def places(s, n, sd, inside, soft, till=None, ok=None):
         u = np.random.default_rng(sd); fit = lambda q: (s.inn(q) > inside - 3) & ((s.inn(q) < till) if till else True) & (ok(q) if ok else True); q = spread(int(n), fit, sd, k=8, hi=1.95); i = s.inn(q); return q[(u.random(len(q)) < S(inside - soft * .4, inside + soft * .6, i)) & ~s.ear(q)]
@@ -204,16 +214,18 @@ class Long:
         r = s.r
         for i, ax in enumerate(X): x, T, N, B, g, f, fl, t, _ = s.wind(ax, (len(ax) - 1) * .005 * s.K, s.K * r.uniform(*waves), s.K * r.uniform(*turn), r.uniform(0, TAU), 1, .35, s.seed + sd + i); e = B * np.sin(f)[:, None] + N * (np.cos(f) * fl)[:, None]; R_.card(s.M, s.H, s.clear(x + e * g[:, None], least), r.choice(cells or W_.THIN), s.K * r.uniform(*half), rows, bend=e, mirror=r.random() < .5, layer=layer, thin=(.10 + .90 * S(0, .22, t)) * (1 - .45 * S(.70, 1., t)))
 
-    def fallen(s, T, sd, w=.0030, slip=5.6, one=4.2, fine=.18, most=60):
+    def fallen(s, T, sd, w=.0030, slip=5.6, one=4.2, fine=.18, most=60, close=None, fore=.35, from_=0.):
         """locks the hand did not take along: they come up out of the hair behind the line, over it, and hang beside the face, off the skin by no more than their own curl.
-        T: degrees from the middle, degrees behind the line, length, how far they lean (across the face -, away from it +), how wide they wind and how much hair one turn takes (shares)"""
+        T: degrees from the middle, degrees behind the line, length, how far they lean (across the face -, away from it +), how wide they wind and how much hair one turn takes (shares)
+        close: a function of the degrees from the middle: how much of the usual distance from the forehead a lock keeps. At 1 a wide curl over the brow stands three centimetres off it, which only shows from the side; fore: how far forward they start (.35: over the brow; 0: beside it); from_: how far up in the hair they are first seen, a share (0: at the skin, and then a long lock lies like a bar between skin and curl)"""
         H, K, C = s.H, s.K, s.C
         for i, (a, back, L, lean, wide, turn) in enumerate(T):
-            az = np.array([a * DEG]); q = direction(az, H.hairline(az) - back * DEG)[0]; p = H.on_scalp(q[None], 0.)[0]; L = L * K; m = int(L / (.005 * K)) + 1; side = np.sign(a); d = unit(unit(p - C) * .30 + np.array([side * .45, 0, .35])); x = [p]; R = s.curl * wide
+            near_ = 1. if close is None else float(close(abs(a)))
+            az = np.array([a * DEG]); q = direction(az, H.hairline(az) - back * DEG)[0]; p = H.on_scalp(q[None], 0.)[0]; L = L * K; m = int(L / (.005 * K)) + 1; side = np.sign(a); d = unit(unit(p - C) * .30 + np.array([side * .45, 0, fore])); x = [p]; R = s.curl * wide
             for j in range(1, m):
-                t = j / m; r = s.radius(j * .005 * K, L, R); use = np.sqrt(1 - min((TAU * r / s.turn / turn) ** 2, .70)); d = unit(mix(unit(-UP + np.array([lean * side, 0, -.04])), d, .72)); y = x[-1] + d * .005 * K * use; w_ = unit(y - C)[None]; hair = float(S(-9, 3, (H.hairline(angles(w_)[0]) - angles(w_)[1])[0] / DEG)); off = float(mix((.0030 + .0030 * np.sin(np.pi * min(t * 1.6, 1.))) * K + .55 * r, s.lie_over * s.volume(w_)[0] + .3 * r, hair)) * float(S(-.004, .016, j * .005))
+                t = j / m; r = s.radius(j * .005 * K, L, R); use = np.sqrt(1 - min((TAU * r / s.turn / turn) ** 2, .70)); d = unit(mix(unit(-UP + np.array([lean * side, 0, -.04])), d, .72)); y = x[-1] + d * .005 * K * use; w_ = unit(y - C)[None]; hair = float(S(-9, 3, (H.hairline(angles(w_)[0]) - angles(w_)[1])[0] / DEG)); off = float(mix((.0030 + .0030 * np.sin(np.pi * min(t * 1.6, 1.))) * K * near_ + .55 * r * near_, s.lie_over * s.volume(w_)[0] + .3 * r, hair)) * float(S(-.004, .016, j * .005))
                 y, nb, h = H.lift(y[None], off); y, nb, h = y[0], nb[0], h[0]; y = y - nb * max(h - off, 0) * .40 * (y[1] > C[1] - .085 * K and h < .06); x.append(y)
-            x = np.array(x); x = mix(gaussian_filter1d(x, 3.2, axis=0, mode='nearest'), gaussian_filter1d(x, 1.5, axis=0, mode='nearest'), S(8, 16, np.arange(m))[:, None]); x[0] = p; s.clump(i, q, x, L, R, s.turn * turn, 1., s.seed + sd, 0, slip, one, w * 1.15, layer=8, fine=fine, rough=1.25, most=most, neck=.45)
+            x = np.array(x); x = mix(gaussian_filter1d(x, 3.2, axis=0, mode='nearest'), gaussian_filter1d(x, 1.5, axis=0, mode='nearest'), S(8, 16, np.arange(m))[:, None]); x[0] = mix(p, x[1], from_); s.clump(i, q, x, L, R, s.turn * turn, 1., s.seed + sd, 0, slip, one, w * 1.15, layer=8, fine=fine, rough=1.25, most=most, neck=.45)
 
     def brim(s, n, sd=121, to=84.):
         """under a cap: what grows at the brow runs up and back beneath the band; to: how far round to the side, degrees"""

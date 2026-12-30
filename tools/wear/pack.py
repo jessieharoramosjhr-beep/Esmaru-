@@ -28,7 +28,7 @@ def weights(B, st, z, X):
     """for every point of the dense cloth (joined seams): the joints of body.py; and how freely it hangs"""
     of, T, reg0, lay = z['of'], z['T'], z['region'], z['layer']; n = of.max() + 1; x = mean(of, X); reg = np.zeros(n, int); reg[of[::-1]] = reg0[::-1]; P = B.put(IDLE); W = np.zeros((n, BD.NJ)); D = np.zeros(n)
     arm = {q: B.w26[:, list(BD.ARM[q])].sum(1) for q in 'LR'}; leg = {q: B.w26[:, list(BD.LEG[q])].sum(1) for q in 'LR'}; low = B.w26[:, [4, 6, 18, 19, 20, 21]].sum(1)
-    ok = {0: (low < .05) & (arm['L'] + arm['R'] < .8), 1: arm['L'] > .04, 2: arm['R'] > .04, 3: (leg['R'] < .5) & (low < .05), 4: (leg['L'] < .5) & (low < .05), 5: np.ones(len(P), bool), 6: np.ones(len(P), bool)}
+    ok = {0: (low < .05) & (arm['L'] + arm['R'] < getattr(st, 'arms', .8)), 1: arm['L'] > .04, 2: arm['R'] > .04, 3: (leg['R'] < .5) & (low < .05), 4: (leg['L'] < .5) & (low < .05), 5: np.ones(len(P), bool), 6: np.ones(len(P), bool)}
     for r in np.unique(reg): m = reg == r; t = B.T[ok[r][B.T].all(1)]; i, w, d = cut.nearest(x[m], P, t, .6); W[m] = np.einsum('ij,ijk->ik', w, B.w[t[i]]); D[m] = np.maximum(d, 0)
     e = of[np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]])]; e = e[e[:, 0] != e[:, 1]]; e = np.unique(np.sort(e, 1), axis=0); i, j = np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]]; A = coo_matrix((np.ones(len(i)), (i, j)), (n, n)).tocsr(); deg = np.asarray(A.sum(1)).ravel().clip(1); A = coo_matrix((1 / deg[A.tocoo().row], (A.tocoo().row, A.tocoo().col)), (n, n)).tocsr()
     h = float(z['h']); W = even_out(A, W, int(24 / h)); hang = step(.012, .06, D)[:, None]; W2 = even_out(A, W, int(90 / h ** 1.5), lock=1 - hang); W = W * (1 - hang) + W2 * hang; W /= W.sum(1, keepdims=True)
@@ -128,8 +128,19 @@ def lay_flat(X, N, T, of, still, rounds=24, most=.005, log=print):
     log(f'  triangles turned over: {first}, now {bad.sum()}'); return X + (P - old)[o]
 
 
+def combed(X, U, pc, only, reach=.016):
+    """S.comb = (pieces): the picture on them follows the cloth as it lies now. The set's own shapings (ribs, cone, dip: cut.py) and a crease leave triangles whose place on the pattern no longer fits their place on him, and hair drawn by the pattern broke into little shards there (Halen Reed's tunic, 29 Dec 2026).
+    So every point takes the place the cloth within three centimetres says it has. U: cm on the pattern; returns new ones"""
+    U = U.astype(float).copy()
+    for p in only:
+        m = np.where(pc == p)[0]; x = X[m]; d, j = cKDTree(x).query(x, 90); w = np.exp(-.5 * (d / reach) ** 2) + 1e-9
+        for _ in range(2):
+            u = U[m]; cx = (x[j] * w[:, :, None]).sum(1) / w.sum(1)[:, None]; cu = (u[j] * w[:, :, None]).sum(1) / w.sum(1)[:, None]; A = x[j] - cx[:, None]; G = np.einsum('ni,nia,nib->nab', w, A, A) + np.eye(3) * 1e-7 * w.sum(1)[:, None, None]; R = np.einsum('ni,nia,nib->nab', w, A, u[j] - cu[:, None]); U[m] = cu + np.einsum('na,nab->nb', x - cx, np.linalg.solve(G, R))
+    return U
+
+
 def build(name, log=print, X=None, B=None, light=None):
-    M = cut.load(name); B = B or Body(M.WHO); st = cut.Set(name, B); M.cut(st, B); z = dict(np.load(f'{WORK}/{name}/drape.npz')); l = dict(np.load(f'{WORK}/{name}/light.npz')) if light is None else light; X = z['X'] if X is None else X; U, pc, of = z['U'], z['pc'], z['of']; L0, L1 = l['L0'], l['L1']; ln = l['ln']
+    M = cut.load(name); B = B or Body(M.WHO); st = cut.Set(name, B); M.cut(st, B); z = dict(np.load(f'{WORK}/{name}/drape.npz')); l = dict(np.load(f'{WORK}/{name}/light.npz')) if light is None else light; X = z['X'] if X is None else X; U, pc, of = z['U'], z['pc'], z['of']; U = combed(X, U, pc, [i for i, p in enumerate(st.pieces) if p.name in st.comb]) if getattr(st, 'comb', None) else U; L0, L1 = l['L0'], l['L1']; ln = l['ln']
     # the weights always anew: the body's own may have changed since the pictures were baked
     W, sway, D = weights(B, st, z, X); W, sway, D = W[of], sway[of], D[of]; W0 = W
     if B.girdle or B.help: w_ = B.w; B.w = np.pad(B.w0, ((0, 0), (0, BD.NJ - B.w0.shape[1]))); W0 = weights(B, st, z, X)[0][of]; B.w = w_      # the same without the shoulders' own joints: tells a sleeve from a back

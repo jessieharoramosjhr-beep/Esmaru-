@@ -9,4 +9,4 @@
 | [game/story/quests/hostages-v115.json](../../../game/story/quests/hostages-v115.json) | 19431 |
 | [game/story/quests/quests-v115.json](../../../game/story/quests/quests-v115.json) | 55812 |
 | [game/story/scenes/dark-path-intro.json](../../../game/story/scenes/dark-path-intro.json) | 8469 |
-| [game/story/shader-book.json](../../../game/story/shader-book.json) | 1424611 |
+| [game/story/shader-book.json](../../../game/story/shader-book.json) | 1544458 |

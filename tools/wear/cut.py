@@ -466,6 +466,23 @@ def lie(N, X, of, name, low, soft, log=print):
     BP = B.put(IDLE); t, w, d = nearest(P[k], BP, B.T, .2); s = np.einsum('ij,ijk->ik', w, BP[B.T[np.maximum(t, 0)]]); v = P[k] - s; r = np.linalg.norm(v, axis=1); far = (t >= 0) & (d > low); r1 = low + soft * np.tanh((r - low) / soft); P[k[far]] = (s + v * (r1 / r.clip(1e-9))[:, None])[far]; log(f'  brought in to the skin: {int(far.sum())} points of {name}, the furthest stood off {r[far].max() * 1000 if far.any() else 0:.0f} mm'); return P[of]
 
 
+def ribs(N, X, of, low, high, gap, soft, log=print):
+    """S.ribs = (low, high, gap, soft), cm, cm, metres, metres: a sleeveless garment of stiff hide stands off the ribs below the arm, and as soon as the arm hangs its armhole flares over it like a wing. Between these heights its sides come in to the ribs: nearer than `gap` stays, nothing stands further off than gap + soft"""
+    B = N.set.B; m = of.max() + 1; c = np.bincount(of); P = np.stack([np.bincount(of, X[:, j], m) for j in range(3)], 1) / c[:, None]; BP = B.put(IDLE); arm = B.w26[:, [3, 4, 5, 6, 18, 19, 20, 21]].sum(1); T = B.T[(arm[B.T] < .30).all(1)]; st_ = lambda a, b, v: (lambda t: t * t * (3 - 2 * t))(np.clip((v - a) / (b - a), 0, 1))
+    reg = np.zeros(m, int); reg[of] = N.region; y = P[:, 1] * 100; f = (reg == 0) * st_(low - 6, low + 6, y) * st_(high + 4, high - 2, y); k = np.where(f > 0)[0]; t, w, d = nearest(P[k], BP, T, .2); s = np.einsum('ij,ijk->ik', w, BP[T[np.maximum(t, 0)]]); v = P[k] - s; r = np.linalg.norm(v, axis=1); f = f[k] * st_(.45, .85, np.abs(v[:, 0]) / r.clip(1e-9)) * st_(.085, .115, np.abs(P[k][:, 0])); far = (t >= 0) & (d > gap)
+    r1 = gap + soft * np.tanh((r - gap) / soft); g = np.zeros(m); g[k[far]] = f[far]; old = P.copy(); P[k[far]] += ((s + v * (r1 / r.clip(1e-9))[:, None] - P[k]) * f[:, None])[far]; ease(N, P, of, np.minimum(1, g * 2) * .5, 6); log(f'  in to the ribs: {int(far.sum())} points, by at most {np.linalg.norm(P - old, axis=1).max() * 1000:.0f} mm'); return P[of]
+
+
+def dip(N, X, of, piece, depth, wide, reach=11., log=print, bow=None):
+    """S.dip = (piece, depth, half width, reach), cm: a neckline cut that much deeper in the middle, on the cloth as it came to rest: near the edge every point takes the place of the one below it, so all of them stay on the same surface and the seams to the sides stay where they are"""
+    from scipy.interpolate import LinearNDInterpolator, NearestNDInterpolator; i = [p.name for p in N.set.pieces].index(piece); k = np.flatnonzero(N.pc == i); U = N.U[k]; x, y = U.T; g = np.clip(1 - (x / wide) ** 2, 0, 1) ** 1.5; near = np.abs(x) < wide + .6
+    bx = np.arange(-wide, wide + .1, .7); top = np.array([y[near & (np.abs(x - b) < .8)].max() for b in bx]); edge = np.interp(x, bx, top)
+    if bow is not None:   # bow: what hangs as a V becomes a round neck: at the sides as high as it is, in the middle `depth` lower, a half ellipse between them (bow = how full, 2 = an ellipse), measured on the body and not on the pattern
+        q = np.array([k[near & (np.abs(x - b) < .8)][np.argmax(y[near & (np.abs(x - b) < .8)])] for b in bx]); h = X[q, 1] * 100; h = np.convolve(np.pad(h, 2, 'edge'), np.ones(5) / 5, 'valid'); low = h[len(h) // 2] - depth; end = .5 * (h[0] + h[-1]); goal = low + (end - low) * (1 - (1 - np.abs(bx / wide).clip(0, 1) ** bow) ** (1 / bow)); g = np.interp(x, bx, (h - goal).clip(0)) / depth; log('  hangs', h.round(1).tolist(), 'to', goal.round(1).tolist())
+    t = np.clip((y - edge + reach) / reach, 0, 1); d = depth * g * t * t * (3 - 2 * t); m = d > 1e-4; V = U[m] - np.stack([0 * d[m], d[m]], 1)
+    f = LinearNDInterpolator(U, X[k]); Y = f(V); bad = ~np.isfinite(Y[:, 0]); Y[bad] = NearestNDInterpolator(U, X[k])(V[bad]); out = X.copy(); out[k[m]] = Y; c = np.bincount(of); log(f'  neckline {depth} cm deeper: {int(m.sum())} points'); return np.stack([np.bincount(of, out[:, j]) / c for j in range(3)], 1)[of]
+
+
 def ease(N, P, of, f, rounds):
     """each welded point moved toward the middle of its neighbours, f = how much (0..1), and kept off the skin (in place)"""
     m = len(P); T = of[N.T]; e = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]); e = np.concatenate([e, e[:, ::-1]]); deg = np.bincount(e[:, 0], minlength=m).clip(1); near = lambda a: np.stack([np.bincount(e[:, 0], a[e[:, 1], j], m) for j in range(3)], 1) / deg[:, None]; BP = N.set.B.put(IDLE); k = np.where(f > 0)[0]
@@ -570,6 +587,8 @@ def finish(st, N, X, of):
     if getattr(st, 'lie', None): X = lie(N, X, of, *st.lie)
     if getattr(st, 'ruffle', None): X = ruffle(N, X, of, *st.ruffle)
     if getattr(st, 'roll', None): X = roll(N, X, of, *st.roll)
+    if getattr(st, 'ribs', None): X = ribs(N, X, of, *st.ribs)
+    if getattr(st, 'dip', None): X = dip(N, X, of, *st.dip)
     if getattr(st, 'iron', None): X = iron(N, X, of, st.iron)
     if getattr(st, 'cone', None): X = cone(N, X, of, **st.cone)
     if getattr(st, 'pleats', None): X = pleats(N, X, of, **st.pleats)

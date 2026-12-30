@@ -8,6 +8,7 @@
 | [docs/concepts/halen/face.jpg](../../concepts/halen/face.jpg) | 396167 |
 | [docs/concepts/halen/night-watch.jpg](../../concepts/halen/night-watch.jpg) | 310241 |
 | [docs/concepts/halen/plain-tunic.jpg](../../concepts/halen/plain-tunic.jpg) | 253715 |
+| [docs/concepts/halen/smile.jpg](../../concepts/halen/smile.jpg) | 355430 |
 | [docs/concepts/halen/whole.jpg](../../concepts/halen/whole.jpg) | 347827 |
 | [docs/concepts/keilan/fifteen-sheet.png](../../concepts/keilan/fifteen-sheet.png) | 3153702 |
 | [docs/concepts/keilan/hide-and-rush-detail.png](../../concepts/keilan/hide-and-rush-detail.png) | 2814317 |

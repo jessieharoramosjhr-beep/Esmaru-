@@ -1,0 +1,98 @@
+{
+ "label": "E S M A R U   /   29 DECEMBER 2026   •   HALEN REED, A BODY THAT MATCHES HIS FACE",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "A body as real as the face on it",
+   "sections": [
+    [
+     "Never one without the other",
+     "Jessie, 29 December 2026, of Halen: 'The fact that his face looks so realistic and then everything else on him just looks like all cartoony', and 'Make sure his body matches his face.' A detailed face on a smooth body looks uncanny. Skin, veins, freckles, dust, hands, feet and clothes get the same care as the face, in the same release."
+    ],
+    [
+     "Muscle without fat",
+     "Jessie, of his neck: 'it's kind of muscular without it looking like fat', then 'it should be his neck, and then that one muscle that connects you to the shoulders', with the Adam's apple and 'the little muscles on his neck' in sight. Upright sides to a finger under the chin, then one muscle out to each shoulder; two bands from behind the ears to the pit of the neck; a hollow above each collar bone. A smooth thick neck reads as fat, one that widens from the jaw as a wedge, one carved deep as lumps."
+    ],
+    [
+     "A made picture can be wrong about a body",
+     "Jessie: 'Keep in mind that the reference photo is AI generated, so it might not be anatomically correct', and 'You know what the human body looks like, though.' Face, hair, colour and clothes follow the reference. Where its anatomy and a real body disagree, the real body and Jessie's own drawn lines decide. Begin from one of our finished people whose part is good."
+    ],
+    [
+     "Look from the side and from behind",
+     "Jessie, seeing him from the side: 'He looks hunchback lmao.' From the front nobody had noticed. A back comes out slowly from the neck, the head stands over the shoulders, and the arms hang from the middle of the side, not from behind the ribs. After every change to neck, shoulders or back look at the whole person from all four sides."
+    ],
+    [
+     "A mark stays a mark",
+     "Jessie: 'the little mole by his eye got all blurred out, and now it just looks like discoloration instead of the mole.' A mole people know somebody by is as large as on the reference, dark, with a clean edge, and stands alone: no freckles within half a centimetre of it. Look at it from a step away, not only close up."
+    ],
+    [
+     "A grown man on the tape measure",
+     "'His body looks like a kid.' It matched a picture and had a boy's waist (68 cm). Measure a body with a tape against real people of that age, height and work. Halen is now 182 cm: Jessie asked for as tall as is reasonable by the research on the first islanders. He is a skilled hunter: well fed, strong, never drawn hungry."
+    ],
+    [
+     "One man, one skin",
+     "Neck, arms, hands, legs and feet each keep the hue they have on his sheets against his face. Hands had come out pink beside a yellow upper arm. Feet carry the dust of the path."
+    ],
+    [
+     "Hide worn short",
+     "A goatskin tunic worn for years has hair of about a centimetre, dark at the root, darker than the arm beside it. Long pale fur looks drawn. The neck is round and shows the throat."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "What the Pale eat, and what Halen tried",
+   "sections": [
+    [
+     "Only people",
+     "Jessie, 29 December 2026: 'They do not want animal meat, they will only eat humans.' This holds for every Pale One. An animal laid at a treeline feeds nobody. docs/PALE-FEEDING.md."
+    ],
+    [
+     "Halen and his brother",
+     "He has tried many times to feed Joss animals. That is why he learned to hunt so well, besides having been cast out. It did not work. He is not starved: he eats what he hunts. docs/HALEN.md."
+    ],
+    [
+     "Still waiting for Jessie",
+     "Nobody meets Halen in the story yet. Hunting missions with Lisuna are an idea for later and are not begun until Jessie says so."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "A body made larger, and hide worn short (1.14.62)",
+   "sections": [
+    [
+     "How a finished body grows",
+     "tall() and strength() in tools/people/cast/halen-reed.py; tools/people/grow.py runs them on the finished body, tools/wear/carry.py brings the finished clothes along without cutting or draping again (the pattern keeps its old measures: CUT). How to: tools/people/README.md, A body made larger."
+    ],
+    [
+     "A neck, or any part, from a body that has a good one",
+     "All our people share one net of points. tools/people/graft.py takes a region over from a giver and sets it between this person's own edges with a bending (biharmonic) shift, so no step shows. neck() in the cast file adds what is his own. Points without a place in the giver's picture go where their neighbours go; without that, spikes."
+    ],
+    [
+     "Posture, and the list for far off",
+     "upright() (BACK_IN, HEAD_BACK) and ARMS_ON in the cast file set back, head and arms; everybody on the shared net has shoulder joints at 27 % of the chest's depth from the back, the sheet has 37 %. LOOK throat=1 keeps more triangles at neck and shoulders in the list drawn from 1.7 m on: one long edge had run straight across his throat (pack.py)."
+    ],
+    [
+     "Round shoulders",
+     "A shoulder that is round with the arm hanging can stand out as a corner with folded arms. tools/people/round.py rounds it in the poses the person takes and turns the mean back to the resting body (half a minute, after grow.py). Look at every body with folded arms too."
+    ],
+    [
+     "Joints and skin count depth the other way",
+     "Joints hold minus for forward, the skin plus. Mixing them put the forearms 2.7 cm behind the hands. Teeth and tongue are apart from the head and must rise with it."
+    ],
+    [
+     "Hue by part",
+     "BODY may hold hue = dict(upper, fore, leg, foot), in the logarithm of linear light (paint_body.py). Never a shade, only what a part's colour is against the face."
+    ],
+    [
+     "Cloth pictures on shaped cloth",
+     "After a neckline, ribs or a cone the pattern no longer fits the cloth and hair breaks into shards. S.comb = (pieces) in a set lays the picture along the cloth as it lies (pack.py)."
+    ],
+    [
+     "A skirt over a high knee",
+     "The open run of 1.14.59 lifts the knee to the hip, and the thigh came out at the top of short skirts. over() in 055zzz7k-wear.js takes close cloth along too, the more the higher the thigh is; at a walk nothing changes. Test: tests/skirt-over-legs.cjs. Its limit for running counts bare knees under a lifted hem too, so look at all sixteen moments."
+    ]
+   ]
+  }
+ }
+}

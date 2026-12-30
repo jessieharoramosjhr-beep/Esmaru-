@@ -21,7 +21,7 @@
 | [docs/CINEMATIC-EMOTION.md](../../CINEMATIC-EMOTION.md) | 28028 |
 | [docs/CINEMATIC-PLAY.md](../../CINEMATIC-PLAY.md) | 12299 |
 | [docs/CLIFFS.md](../../CLIFFS.md) | 4789 |
-| [docs/CLOTHING.md](../../CLOTHING.md) | 54550 |
+| [docs/CLOTHING.md](../../CLOTHING.md) | 62631 |
 | [docs/CONTROLLER-FOLLOWUP.md](../../CONTROLLER-FOLLOWUP.md) | 3925 |
 | [docs/CONTROLLER.md](../../CONTROLLER.md) | 12151 |
 | [docs/COOKING.md](../../COOKING.md) | 9348 |
@@ -38,7 +38,7 @@
 | [docs/FOLLOWING-HER.md](../../FOLLOWING-HER.md) | 3445 |
 | [docs/GOING-HOME.md](../../GOING-HOME.md) | 15051 |
 | [docs/HAIR-AND-LOSS.md](../../HAIR-AND-LOSS.md) | 7774 |
-| [docs/HALEN.md](../../HALEN.md) | 19653 |
+| [docs/HALEN.md](../../HALEN.md) | 56185 |
 | [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 215175 |
 | [docs/HANDS.md](../../HANDS.md) | 12498 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
@@ -69,7 +69,7 @@
 | [docs/MATEO.md](../../MATEO.md) | 39726 |
 | [docs/MISSION-CRAFT.md](../../MISSION-CRAFT.md) | 5649 |
 | [docs/MOVEMENT-HANDOFF.md](../../MOVEMENT-HANDOFF.md) | 32927 |
-| [docs/MOVEMENT.md](../../MOVEMENT.md) | 18071 |
+| [docs/MOVEMENT.md](../../MOVEMENT.md) | 19505 |
 | [docs/MOVIE-MODE.md](../../MOVIE-MODE.md) | 13177 |
 | [docs/NIGHT-EYES.md](../../NIGHT-EYES.md) | 8494 |
 | [docs/NIGHT-SCORE.md](../../NIGHT-SCORE.md) | 11261 |
@@ -77,9 +77,9 @@
 | [docs/PALE-BITE.md](../../PALE-BITE.md) | 16585 |
 | [docs/PALE-CHILDREN.md](../../PALE-CHILDREN.md) | 3969 |
 | [docs/PALE-FACES.md](../../PALE-FACES.md) | 6307 |
-| [docs/PALE-FEEDING.md](../../PALE-FEEDING.md) | 7788 |
+| [docs/PALE-FEEDING.md](../../PALE-FEEDING.md) | 8258 |
 | [docs/PALE-PERFORMANCE.md](../../PALE-PERFORMANCE.md) | 10066 |
-| [docs/PERFORMANCE-MISTAKES.md](../../PERFORMANCE-MISTAKES.md) | 24025 |
+| [docs/PERFORMANCE-MISTAKES.md](../../PERFORMANCE-MISTAKES.md) | 29532 |
 | [docs/PERFORMANCE.md](../../PERFORMANCE.md) | 45532 |
 | [docs/PLACE-SOUND.md](../../PLACE-SOUND.md) | 4631 |
 | [docs/PLANTS.md](../../PLANTS.md) | 51879 |
@@ -108,4 +108,6 @@
 | [docs/distance-74.md](../../distance-74.md) | 20868 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 90898 |
+| [docs/opening-music.md](../../opening-music.md) | 2970 |
+| [docs/raid-four-80.md](../../raid-four-80.md) | 2833 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 94425 |
