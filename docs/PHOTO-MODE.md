@@ -8,7 +8,7 @@ A photographer's studio inside the island, for the people who make the game: pic
 
 ## Everything that was asked for
 
-State: **built** (works, not tried on everything yet) · **tested** (played or shot, and looked at) · **next** (the nine loading pictures are done, 30 Dec 2026) · **parked**.
+State: **built** (works, not tried on everything yet) · **tested** (played or shot, and looked at) · **next** (the loading screen shows the three Jessie chose on 30 Dec 2026: supper, prints and ship, three pairs of eyes; the other six wait in `tools/photo/waiting/` and are being retaken) · **parked**.
 Work and dates are in row 93 of [the work sheet](unfinished-work.md). Words in quotes are Jessie's, 30 Dec 2026.
 
 ### Camera

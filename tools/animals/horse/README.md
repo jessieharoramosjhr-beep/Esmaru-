@@ -18,7 +18,7 @@ Needs numpy, scipy, numba, scikit-image, pillow, xatlas, bpy. Then `python3 buil
 | `parts.py` | Ears, eyes, lashes |
 | `coat.py` | Which way the hair lies and how long it is; the loose short hair; mane, tail, forelock and fetlocks as locks that fell over the body once |
 | `fur.py`, `paintlib.py` | The paint, hair by hair, colour only. `zones` says where dark points, pale places, soot and bare skin are |
-| `tack.py` | Saddle, blanket, girth, stirrups, bags, bridle, harness and the wooden stand, laid on the body that is there, so they fit it |
+| `tack.py` | Saddle, blanket, girth, stirrups, bags, bridle, harness and the wooden stand, laid on the body that is there, so they fit it; and what a saddle is made of and with: `bars`, `bow1`, `bow2` (the tree, piece by piece), `knife` (the two-handled shave), `needle`, `thread`, `straw`, `gauge` (the green stick) |
 | `export.py` | Half a body made, thinned to three finenesses, unfolded, mirrored, weighted to the bones, packed |
 | `look.py`, `preview.py` | To look without the game |
 

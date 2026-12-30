@@ -11,6 +11,13 @@ What a horse in Esmaru looks like, how it moves, how it is tamed and what it wea
 - After that the islands were a stop on the way: chronicles say the horses taken to Hispaniola came from Castile by way of the Canaries [S: [PLoS ONE 0270600](https://dx.doi.org/10.1371/journal.pone.0270600)].
 - **Gap:** no source was found for horses gone wild on the Canaries. Goats did [S]. The wild herds of the game are its own invention, and need a reason in the story: [HORSES-IN-THE-STORY.md](../HORSES-IN-THE-STORY.md).
 
+### Horses at sea (30 December 2026)
+
+- Sailors called the water between Spain and the Canaries *el Golfo de las Yeguas*, the gulf of the mares, because brood mares died there on the crossing [S: [Observatoire de Paris, dictionary, "horse latitudes"](https://dictionary.obspm.fr/terms/horse-latitudes/)].
+- That they were put over the side for want of water is an old explanation. No account from the time says that anybody did it [S: [Biology Insights](https://biologyinsights.com/why-are-they-called-the-horse-latitudes/)]. The game uses it for Mateo's horses, in sight of land [G]: [HORSES-IN-THE-STORY.md](../HORSES-IN-THE-STORY.md).
+- Horses of the conquest had names of their own, and men wrote them down: Bernal Díaz lists Cortés's horses one by one, chapter XXIII, among them one called *el Arriero*, the muleteer [S, extract: [Noticonquista, UNAM](https://noticonquista.unam.mx)]. The five names in the game are ours [G].
+- **Gaps:** how much water a horse was given a day on a ship of the 1490s; any record of horses swimming ashore on these islands.
+
 ## 2. Size and build
 
 | What | Number | Source |
@@ -69,6 +76,11 @@ Sources: [Rufus's training method](https://literallyhorsecrazy.blogspot.com/2020
 
 This is also what Jessie asked for: wild horses one can tame, and a saddle that is not on the horse.
 
+### Going near, and going away again (30 December 2026)
+
+- Young horses that were let step away from a person had a lower heart rate afterwards, and later went up to somebody they did not know by themselves [S, extract: [Noldus, on horse training studies](https://noldus.com/blog/horse-training-methods)]. So in the game a step back at the right moment is worth more than ten steps forward.
+- What the player reads is the horse and nothing else: ears, head, how it stands. No bar and no number [G].
+
 ## 7. Saddles
 
 - Two ways of riding in Castile: *a la brida*, long stirrups and straight legs, the heavy cavalry; *a la jineta*, short stirrups and bent knees, the light one, learnt from the Muslims of al-Andalus [S: [Nogales Rincón, ULL](https://www.ull.es/revistas/index.php/cemyr/article/view/5636), [Bibliothèque mondiale du cheval](https://labibliothequemondialeducheval.org/en/p/299/a-la-brida-and-a-la-gineta.html)]. The *jineta* saddle resembled the *silla vaquera* still used in Spain [S, same].
@@ -76,11 +88,38 @@ This is also what Jessie asked for: wild horses one can tame, and a saddle that 
 - A saddle is built on a **tree** (*fuste*) of wood. Rawhide goes on wet, is sewn in place and dried slowly: it shrinks, and holds the wood [S: [Stormes](https://eclectic-horseman.com/?p=370), about later saddles]. A saddle of about 1400 to 1420 is limewood, rawhide, birch bark and staghorn [S: [Met, at FIT](https://fashionhistory.fitnyc.edu/1400-1420-artist-unknown-saddle/)].
 - **Gaps:** no description of the parts of a *jineta* saddle of the 1400s; nothing on the saddlers of Castile and their rules; nothing on saddlers in the Canaries.
 
+### Fitting it (30 December 2026)
+
+- The shape of a back is taken by bending something that keeps its bend over the withers, just behind the shoulder blade, and drawing round it [S: [The Horse](https://thehorse.com/128434/fitting-the-saddle-to-the-withers/)]. Today it is a strip of lead or wire; in the game a green stick [G].
+- Two to three fingers have to fit between the withers and the front bow, with the rider up [S, same].
+- A saddle made for another back presses in the wrong place, and it shows as sores [S, same]. In the game it rubs, she tires sooner, and at last she won't have it on until her back has healed bare [G].
+
+### The girth
+
+- It is taken up a little, the horse is walked a few steps, and it is taken up again; and once more with the rider up [S: [Rutgers](https://esc.rutgers.edu/fact_sheet/saddling-and-bridling-horses-safely/)].
+- That a horse fills its chest and holds its breath against it is what riders say. It tenses its muscles; it does not hold its breath [S: [Equus](https://equusmagazine.com/behavior/blowing-up-a-girthing-myth)]. Bram says it the old way, because that is how his father would have.
+
 ## 8. Leather on the islands
 
 - The islanders cured skins, and coloured and tanned them with **pine bark** [S, extracts: *La tecnología de piel y cuero*, El Museo Canario 1997, in ULPGC's archive accedacris, record 24250].
 - After the conquest tanneries stood in the main towns. Hides lay in jars with **lime**, warm water and **sumac**, brought from La Palma and Madeira; barks of heather, faya, myrtle and lentisk were used too [S, extracts, same and [core.ac.uk 61907127](https://core.ac.uk/download/61907127.pdf)].
 - **Gaps:** who did the work, for how many months, and at what price.
+
+- The bark of the tree heath, *brezo*, was used as well as sumac, and goatskins worked here, *cordobanes*, were sent to the Indies [S, extract: [ULPGC, Memoria Digital de Canarias](https://mdc.ulpgc.es/files/original/75f7a34ccc1b0e4dab3ee46503ea6a7297b5272a.pdf)]. *Cordobán* is goatskin tanned with sumac, fine and strong, the leather of good saddles [S, general].
+
+### A saddle, out of what the island has [G, put together from the above]
+
+| Piece | In the game | Where it comes from |
+|---|---|---|
+| Something to work on | A trestle: two planks, four sticks | the woodpile |
+| Her shape | A green stick bent over her back | any stick, and a horse that stands for it |
+| The tree, *fuste* | One log and two planks, shaved | Gil finds a fork that grew as a fork |
+| What holds it together | One raw hide, sewn on wet with fibre; dries most of a day | hunting, or Oren's thanks |
+| The leather | Two hides, scraped, two days in the bark of that same log, tallow worked in. Or three to Nessa, who keeps one | the hearth, the pines |
+| The pads | Straw (fibre) | grass |
+| Girth, stirrups, bit, buckle | A rope and two irons; one iron less with Bram's clasp | the ship, or Bram |
+
+- No picture of a shave or a saddler's needle from the islands was found: the two-handled shave, the straight needle and the trestle in the game are drawn from tools of the trade in general [G].
 
 ## 9. Sources for the shape
 
