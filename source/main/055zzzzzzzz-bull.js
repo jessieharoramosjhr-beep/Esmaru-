@@ -3,7 +3,8 @@
    What: the huge black wild bull of the briefs (aurochs72), after the real aurochs: 1.75 m at the shoulder, high in front and light behind, long straight face, horns of 70 cm out, forward and in, black with a pale line down the
    back and a pale ring round the muzzle [S: docs/animals/BULLS.md 2]. Same bones, same fur and same programs as the goat (HERD16, 055zzzzzzzx); only its own files, measures and ways stand here.
    Its temper: it is not looking for a fight. It eats, looks up, and lets you be. Come nearer than nine metres and it warns, as bulls do: broadside with the back arched, then head down, pawing the ground. Stop and back away
-   and it lets you go; come on, or turn and run close to it, and it charges [S: BULLS.md 3]. The last metres of a charge are a straight line: it can't turn, you can. Who is caught is thrown.
+   and it lets you go; come on, or turn and run close to it, and it charges [S: BULLS.md 3]. The last metres of a charge are a straight line: it can't turn, you can. Who is caught is thrown, once: then it goes [G].
+   It keeps away from horses and minds nobody who works among them or sits on one, unless it is hurt or somebody walks right up to it (the wild horses are won by standing still for minutes).
    How it is made: tools/animals/bull (README.md there). The hand-built aurochs of 011, 012 and 054f is gone. Costs as the goat: 15,500 triangles near, 4,000 further off, 930 far away. */
 const BULL16 = window.BULL16 = HERD16({
   id: 'bull16', name: 'aurochs', type: 'aurochs72', file: 'bull', kinds: ['bull', 'cow', 'calf'], far: 1.8,
@@ -53,18 +54,21 @@ float isHead(vec3 q){return step(-.045,(q.y-.728)*.30+(-q.z-.50)*.95);}
     /* somebody who knows says what to do. One of the islanders says it in Keilan, in words they already have */
     const say = (e, k) => { const T = e.bull16; if (T.said & k) return; T.said |= k; let who = null, b = 18; for (const v of villagers()) { if (v.dead || v.hidden || v.ko72 || v.v && v.v.sleeping) continue; const d = Math.hypot(v.x - P.x, v.z - P.z); if (d < b) { b = d; who = v; } } if (!who) return;
       const kei = (tongueOf72(who)?.keilan || 0) >= 60; npcSay(who, k === 1 ? kei ? keilanLine72(WARN16) : 'That’s a bull. Don’t run. Go back from him, slowly.' : k === 2 ? 'Get something between you and him! He’s turning round!' : 'He’s letting you go. Keep walking.', 3600); };
+    /* somebody with horses round them is no stranger to him: he keeps away from a herd, and minds nobody in it who does not come right up to him (work sheet 91: a horse is won standing still, for minutes) */
+    const herd = () => { if (P.riding) return true; const W = HH.wild16; if (W && W.LEAD && W.LEAD.h) return true; const L = typeof WILD !== 'undefined' && WILD.list; if (L) for (let i = 0; i < L.length; i++) { const h = L[i]; if (!h.dead && Math.abs(h.x - P.x) < 16 && Math.abs(h.z - P.z) < 16) return true; } return false; };
     const old = brain72; brain72 = function (e, dt) {
       if (!e || e.type !== 'aurochs72' || e.carcass72 || e.bull16 === 0) return old.apply(this, arguments);
-      const T = e.bull16 || (e.bull16 = { s: '', t: 0, line: 0, n: 0, d: 99, away: 0, see: 0, sees: false, quiet: 0, said: 0, side: 1, lx: 0, lz: 0, rest: 0, hurt: 0, turf: 0, bare: false }), f = FAUNA72.aurochs72, dx = P.x - e.x, dz = P.z - e.z, d = Math.hypot(dx, dz) || .01, G = all.get(e);
+      const T = e.bull16 || (e.bull16 = { s: '', t: 0, line: 0, n: 0, d: 99, away: 0, see: 0, sees: false, quiet: 0, said: 0, side: 1, lx: 0, lz: 0, rest: 0, hurt: 0, turf: 0, bare: false, herd: false, mad: 0 }), f = FAUNA72.aurochs72, dx = P.x - e.x, dz = P.z - e.z, d = Math.hypot(dx, dz) || .01, G = all.get(e);
       /* a blow that throws a rabbit does not lift eight hundred kilos */
       if (e.hurt > T.hurt) { if (e.vy > 0) e.vy = 0; e.vx *= .12; e.vz *= .12; } T.hurt = e.hurt || 0;
       /* does it know somebody is there: a crouching one only close by or seen, nobody through a wall */
-      if ((T.see -= dt) <= 0) { T.see = .25; const hid = CB.crouch && !P.sprint && !sawPlayer72(e); T.sees = !P.dead && !IN.on && Math.abs(P.y - e.y) < 5 && d < (hid ? 3.2 : FAR) && lawLOS(e.x, e.y + 1.4, e.z, P.x, P.y + 1.2, P.z); T.away = (d - T.d) / .25; T.d = d; }
-      T.quiet = Math.max(0, T.quiet - dt); if (T.s !== '') { e.t = (e.t || 0) + dt; if (e.hurt > 0) e.hurt -= dt; e.atkCd = Math.max(0, (e.atkCd || 0) - dt); if (d > 90) { e.dead = true; return; } }
-      if (e.hurt > 0 && T.s !== 'charge' && T.s !== 'over' && !P.dead && d < 40) { go(e, T, 'charge'); T.n = 0; }
+      if ((T.see -= dt) <= 0) { T.see = .25; const hid = CB.crouch && !P.sprint && !sawPlayer72(e); T.sees = !P.dead && !IN.on && Math.abs(P.y - e.y) < 5 && d < (hid ? 3.2 : FAR) && lawLOS(e.x, e.y + 1.4, e.z, P.x, P.y + 1.2, P.z); T.away = (d - T.d) / .25; T.d = d; T.herd = d < 60 && herd(); }
+      T.quiet = Math.max(0, T.quiet - dt); T.mad = Math.max(0, T.mad - dt); if (T.s !== '') { e.t = (e.t || 0) + dt; if (e.hurt > 0) e.hurt -= dt; e.atkCd = Math.max(0, (e.atkCd || 0) - dt); if (d > 90) { e.dead = true; return; } }
+      if (e.hurt > 0 && T.s !== 'charge' && T.s !== 'over' && !P.dead && d < 40) { go(e, T, 'charge'); T.n = 0; T.mad = 14; }
       const ran = Math.hypot(P.vx || 0, P.vz || 0) > 5.5; T.t += dt; e.look16 = T.s && T.s !== 'charge' && T.s !== 'over' ? P : null; e.threat16 = T.s === 'side' ? .55 : T.s === 'paw' ? 1 : 0; e.paw16 = T.s === 'paw' && T.t > .5 ? 1 : 0;
       if (T.s === '') {
-        if (T.sees && !e.calm72 && (d < NEAR || T.quiet <= 0)) { go(e, T, 'look'); stop(e); return; }
+        if (T.herd && d < 26 && d > TOO && !e.calm72 && !(e.bait72 || e.herd81)) { e.lie16 = 0; e.graze72 = 0; steer(e, e.x - dx, e.z - dz, f.speed * .3, dt); return; }
+        if (T.sees && !e.calm72 && (d < NEAR || T.quiet <= 0) && (!T.herd || d < TOO)) { go(e, T, 'look'); stop(e); return; }
         /* undisturbed: it grazes and wanders as before, and lies down to chew */
         if (G && !(e.bait72 || e.herd81)) { if (e.lie16 > 0) { e.lie16 = d < 6 && !e.calm72 ? 0 : Math.max(0, e.lie16 - dt); e.dirx = e.dirz = e.wantSp = 0; e.graze72 = 0; if (e.lie16 > 0) { if (d > 90) e.dead = true; return; } }
           if (G.lie > .12) { e.dirx = e.dirz = e.wantSp = 0; return; }
@@ -77,25 +81,27 @@ float isHead(vec3 q){return step(-.045,(q.y-.728)*.30+(-q.z-.50)*.95);}
         if (T.t > 7 || !T.sees && T.t > 3) { go(e, T, ''); T.quiet = 14; } return;
       }
       if (T.s === 'side') {   /* broadside, the back arched: look how big I am */
-        stop(e); faceTo(e, dz * T.side, -dx * T.side, 2.2, dt); if (d > NEAR + 2.5) return go(e, T, 'let'); if (d < TOO && T.t > .7 || ran && d < 7 && T.t > .5) return go(e, T, 'charge'); if (T.t > 2.8) { go(e, T, 'paw'); blow(e, .9); } return;
+        stop(e); faceTo(e, dz * T.side, -dx * T.side, 2.2, dt); if (d > NEAR + 2.5) return go(e, T, 'let'); if (d < TOO && T.t > (ran || T.away < -.3 ? .7 : 2.4) || ran && d < 7 && T.t > .5) return go(e, T, 'charge');   /* who only stands there gets time to think */ if (T.t > 2.8) { go(e, T, 'paw'); blow(e, .9); } return;
       }
       if (T.s === 'paw') {   /* head down, the ground flies. As long as you go back, it goes on waiting */
         stop(e); faceTo(e, dx, dz, 2.6, dt); if (T.away > .25) T.t = Math.min(T.t, 2.2); if (d > NEAR + 1) { say(e, 4); return go(e, T, 'let'); } if (d < TOO || ran && d < 8 || T.t > 4.4) { go(e, T, 'charge'); T.n = 0; blow(e, 1); } return;
       }
+      /* you are down, and that was all he wanted. He turns his back and goes: nobody is gored twice who does not come after him [G] */
+      if (T.s === 'off') { e.graze72 = 0; e.lie16 = 0; steer(e, e.x - dx, e.z - dz, f.speed * (T.t < 3 ? .75 : .4), dt); if (T.t > 1.5) say(e, 4); if (d > 24 || T.t > 14) { go(e, T, ''); T.quiet = 45; } return; }
       if (T.s === 'let') { stop(e); if (d < NEAR - 1.5 && T.t > 1) return go(e, T, 'side'); if (T.t > 4.5) { go(e, T, ''); T.quiet = 20; } return; }
       if (T.s === 'charge') {
-        if (P.dead || d > 26 || T.t > 7 || IN.on) { go(e, T, 'let'); return; }
+        if (P.dead || d > 26 || T.t > 7 || IN.on || P.riding && T.mad <= 0) { go(e, T, 'let'); return; }
         e.graze72 = 0; e.lie16 = 0; if (T.t < .28) { e.dirx = e.dirz = e.wantSp = 0; faceTo(e, dx, dz, 7, dt); return; }   // it drops onto its hocks and goes
         if (!T.line && d < 4.4 && T.t > .5) { T.line = 1; const l = 1 / d; T.lx = dx * l; T.lz = dz * l; } const sp = f.speed * 1.45 * Math.min(1, .35 + (T.t - .28) * .9);
         if (T.line) { e.dirx = T.lx; e.dirz = T.lz; e.wantSp = sp; } else steer(e, P.x, P.z, sp, dt);
         const s = Math.sin(e.yaw), c = Math.cos(e.yaw), hx = e.x - s * 1.35 - P.x, hz = e.z - c * 1.35 - P.z;   // the horns are well in front of its middle
         if ((Math.hypot(hx, hz) < 1.05 || d < 1.25) && Math.abs(P.y - e.y) < 1.7 && e.atkCd <= 0 && Math.hypot(e.vx, e.vz) > 1.2 && lawLOS(e.x, e.y + .9, e.z, P.x, P.y + .8, P.z)) {
-          e.atkCd = 1.3; e.toss16 = api.clock != null ? api.clock : performance.now(); damagePlayer(HORN16, 'Black aurochs', e.x, e.z); P.vy = 8 * launchScale1145; P.vx -= s * 5; P.vz -= c * 5; T.n = 9; say(e, 2); T.lx = -s; T.lz = -c; go(e, T, 'over'); if (!S.reduce) BR119.shake = Math.max(BR119.shake, .9); return; }
+          e.atkCd = 1.3; e.toss16 = api.clock != null ? api.clock : performance.now(); damagePlayer(HORN16, 'Black aurochs', e.x, e.z); if (!P.riding) { P.vy = 8 * launchScale1145; P.vx -= s * 5; P.vz -= c * 5; } T.n = 9; say(e, 2); T.lx = -s; T.lz = -c; go(e, T, 'over'); if (!S.reduce) BR119.shake = Math.max(BR119.shake, .9); return; }
         if (T.line && (dx * T.lx + dz * T.lz < -1.2)) { T.n++; if (T.n === 1) say(e, 2); go(e, T, 'over'); } return;
       }
       if (T.s === 'over') {   /* past you: it needs its length and more to stop, then wheels round. Three times at most, then it has made its point */
         if (T.t < 1.0) { e.dirx = T.lx; e.dirz = T.lz; e.wantSp = f.speed * 1.3 * (1 - T.t * .75); return; } stop(e); faceTo(e, dx, dz, 2.4, dt);
-        if (T.t > 2.4) { if (T.n < 3 && d < 14 && T.sees && !P.dead && T.away < .8) { go(e, T, 'charge'); blow(e, .9); } else go(e, T, 'let'); } return;
+        if (T.t > 2.4) { if (T.n > 8) { go(e, T, 'off'); return; } if (T.n < 3 && d < 14 && T.sees && !P.dead && T.away < .8) { go(e, T, 'charge'); blow(e, .9); } else go(e, T, 'let'); } return;
       }
       go(e, T, '');
     };

@@ -58,6 +58,8 @@ Started 30 Dec 2026. Jessie: "start working on the bulls that we have in the gam
 | Charges | nearer than 4.6 m, if you run within 8 m, if you hurt it, or when the pawing is over | [S] that running sets him off |
 | The charge | 5.8 m/s; the last 4.4 m are a straight line, so stepping aside works; then it needs its length and more to stop and wheel round; three times at most | [G] |
 | The horns | 45 of 100 (it was 22), and thrown about a metre into the air; the game's gentle first days halve it | [S] Schneeberger, [18] [19]; [G] the numbers |
+| After the horns | He has made his point: he turns his back and goes, and nobody is gored twice who does not come after him. The first build stood over the fallen and took them again a few seconds later, three times, until they were dead | [G] |
+| Horses | He keeps away from a herd, minds nobody who works among horses or sits on one, unless he is hurt or somebody comes within 4.6 m | [G]: a wild horse is won by standing still for minutes; `tests/horses-tame.cjs` found him killing the player there |
 
 | A blow | makes him turn on you; it doesn't lift or push a beast of this weight | [G] |
 | Dead | falls on his side and lies on the ground as it is; if nobody saw him fall he is lying already | [G] |

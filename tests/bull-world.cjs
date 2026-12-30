@@ -2,7 +2,7 @@
 // Jessie, 30 Dec 2026: "start working on the bulls that we have in the game. You should be able to see information about them in the briefs, but also do your own research."
 //   1. undisturbed he grazes; a picture of him from the side, from the front and in the charge, with somebody beside him (the sheet the Reference Art brief asks for)
 //   2. she walks up to him on the stick: head up, broadside, pawing; she walks backwards and he lets her go
-//   3. she stands still too near: he charges, she steps aside on the stick and he goes past; she stands still again and is thrown
+//   3. she stands still too near: he charges, she steps aside on the stick and he goes past; she stands still again and is thrown, once; then he goes
 //   4. a blow does not lift him; dead he lies on the ground, and is skinned with the knife on his back, the hide under him
 //   5. no old bull left in the code; no page errors
 // Pictures: qa/bull/world-*.jpg.
@@ -43,6 +43,7 @@ const play=async({page,errors,ev,J})=>{
   await again();await place(AT,8.4);await look('__b',1);let line=false,past=false,min=99;const v0=[];for(let i=0;i<500;i++){const q=await J('[__b.bull16?.s,__b.bull16?.line,Math.hypot(P.x-__b.x,P.z-__b.z),P.hp,__b.bull16?.t,Math.hypot(__b.vx,__b.vz)]');if(q[0]==='charge'){v0.push(q[5]);if((q[1]||q[2]<5.6)&&!line){line=true;await pad.axis(page,0,1)}min=Math.min(min,q[2])}if(q[0]==='over'){past=q[3]>=99;break}if(q[0]==='let'&&line)break;await page.waitForTimeout(25)}await pad.axis(page,0,0);
   ok(line,'she stays where she is: he charges, up to '+Math.max(0,...v0).toFixed(1)+' m/s');ok(past,'a step to the side and he goes past her, '+min.toFixed(1)+' m from his middle');await look('__b',1);await paint(3);await shot('past');
   await again();await place(AT,8.4);await look('__b',1);let thrown=0,left=100,pic=false;for(let i=0;i<700;i++){const q=await st();if(q.s==='charge'&&q.d<6&&!pic){pic=true;await shot('charge')}left=Math.min(left,q.hp);thrown=Math.max(thrown,q.y);if(left<99&&q.y<.1&&thrown>.3)break;await page.waitForTimeout(25)}ok(left<80,'she stands still: the horns take her, '+(100-left)+' of 100');ok(thrown>.8,'and throw her '+thrown.toFixed(1)+' m into the air');
+  {const h0=(await st()).hp;await ev('CB.crouch=false;P.sprint=false;1');let far=0,low=h0;for(let i=0;i<260;i++){const q=await st();far=Math.max(far,q.d);low=Math.min(low,q.hp);if(q.d>15)break;await page.waitForTimeout(60)}await page.waitForTimeout(6000);const q=await st();low=Math.min(low,q.hp);ok(far>12&&low>=h0-1,'then he turns his back and goes, '+Math.max(far,q.d).toFixed(0)+' m, and doesn\'t gore her a second time ('+h0+', '+low+')')}
   const lines=await J('__b.bull16?.said||0');console.log('   warnings said by bystanders (1 don\'t run, 2 get something between you, 4 he lets you go):',lines);
   // 4. a blow doesn't lift him; dead he lies on the ground; skinned on his back
   await again();await ev('__b.calm72=1;P.hp=100;1');await page.waitForTimeout(200);let hop=0;await ev('__b.hurt=.3;__b.vy=4.5;__b.vx=5;1');for(let i=0;i<20;i++){hop=Math.max(hop,(await st()).up);await page.waitForTimeout(30)}ok(hop<.25,'a blow doesn\'t lift him ('+hop.toFixed(2)+' m)');
