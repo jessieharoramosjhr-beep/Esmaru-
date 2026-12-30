@@ -5,8 +5,8 @@ _s=importlib.util.spec_from_file_location('goat_parts',os.path.join(os.path.dirn
 _norm,_face=_g._norm,_g._face;horn=None
 def ear(n=17,m=11):
     """an upright ear, broad at the root, rounded at the tip, open to the front and a little to the side; hollow and back are two skins, thick with fur"""
-    O=EARO-EARD*.012;D=EARD;hol=_norm(np.array([.34,.0,.94]));hol=_norm(hol-D*(hol@D));sd=np.cross(D,hol);sd=sd if sd[0]>0 else -sd
-    u=np.r_[np.linspace(0,.86,n-4),.915,.955,.985,1.];v=np.linspace(-1,1,m);w=np.interp(u,[0,.12,.30,.50,.70,.84,.93,.985,1],[.0350,.0370,.0360,.0320,.0255,.0185,.0118,.0054,.0008]);cup=np.interp(u,[0,.12,.35,.7,1],[1.75,1.55,1.20,.85,.5]);LN=EARL+.012;out=[]
+    O=EARO-EARD*.012;D=EARD;hol=_norm(np.array([.60,.0,.80]));hol=_norm(hol-D*(hol@D));sd=np.cross(D,hol);sd=sd if sd[0]>0 else -sd
+    u=np.r_[np.linspace(0,.86,n-4),.915,.955,.985,1.];v=np.linspace(-1,1,m);w=np.interp(u,[0,.12,.30,.50,.70,.84,.93,.985,1],[.0350,.0370,.0360,.0320,.0255,.0185,.0118,.0054,.0008]);cup=np.interp(u,[0,.12,.35,.7,1],[1.45,1.25,.98,.70,.4]);LN=EARL+.012;out=[]
     for k,th in ((0,.0018),(1,-.0018)):
         P=np.empty((n,m,3))
         for i in range(n):
@@ -28,3 +28,38 @@ def eye(r=9,c=14):
         for j in range(c): a,b,d,e=i*(c+1)+j,i*(c+1)+j+1,(i+1)*(c+1)+j,(i+1)*(c+1)+j+1;t+=[(a,b,d),(b,e,d)]
     return V,_face(V,np.array(t),n),n,np.array(U)
 EARN=(17,11);EARHAIR=EARD
+def teeth():
+    """what a wolf shows when it threatens: incisors, the long canines, the cheek teeth, above and below; and the tongue. They stand in the flesh of the other jaw while the mouth is shut. (points, triangles, normals, uv 0 to 1, bone, what they are)"""
+    from skeleton import jawline
+    def one(s,x,L,r,d,back=0.):                                      # root on the gum, pointed; d: 1 up, -1 down
+        b0=float(jawline(s))-d*.0035;c=[];R=[]
+        for k,(l,w) in enumerate(((0,1.),(.38,.90),(.74,.55))): c.append(head(s-back*l*l/HS,b0+d*L*l,x));R.append(r*w)
+        tip=head(s-back/HS,b0+d*L,x);m=6;V=[];U=[]
+        for k,(p,q) in enumerate(zip(c,R)):
+            for j in range(m): a=j/m*2*np.pi;V.append(p+HEAD_A*np.cos(a)*q*1.25+np.array([1.,0,0])*np.sin(a)*q*.85);U.append((k*.3,j/m))
+        V.append(tip);U.append((.95,.5));t=[]
+        for k in range(2):
+            for j in range(m): e,f_,g,h=k*m+j,k*m+(j+1)%m,(k+1)*m+j,(k+1)*m+(j+1)%m;t+=[(e,f_,g),(f_,h,g)]
+        for j in range(m): t.append((2*m+j,2*m+(j+1)%m,3*m))
+        V=np.array(V);ax=np.array([p for p in c for _ in range(m)]+[tip-HEAD_B*d*.004]);n=_norm(V-ax);return V,_face(V,np.array(t),n),n,np.array(U)
+    up=[(.1800,.0128,.0205,.0036,-1,.0035)]+[(.1985-.0012*i*i,.0022+.0040*i,.0058,.0019,-1,0) for i in range(3)]+[(.1660-.0135*i,.0160+.0021*i,[.0055,.0068,.0080,.0115,.0070][i],[.0028,.0034,.0040,.0052,.0044][i],-1,0) for i in range(5)]
+    lo=[(.1870,.0112,.0175,.0034,1,.0030)]+[(.1960-.0010*i*i,.0018+.0034*i,.0050,.0017,1,0) for i in range(3)]+[(.1730-.0135*i,.0128+.0021*i,[.0050,.0060,.0070,.0080,.0098][i],[.0026,.0032,.0038,.0042,.0050][i],1,0) for i in range(5)];out=[]
+    for L,bone in ((up,'head'),(lo,'jaw')):
+        V=[];T=[];Nn=[];U=[];k=0
+        for a in L: v,t,n,u=one(*a);V.append(v);T.append(t+k);Nn.append(n);U.append(u);k+=len(v)
+        out.append((np.concatenate(V),np.concatenate(T),np.concatenate(Nn),np.concatenate(U),bone,'tooth'))
+    ss=np.linspace(.085,.196,9);xs=np.array([0,.45,.85,1.]);w=np.interp(ss,[.085,.15,.185,.196],[.0170,.0135,.0110,.0035]);V=[];U=[]
+    for i,s in enumerate(ss):
+        for x in xs: V.append(head(s,float(jawline(s))-.0010+.0040*np.cos(x*1.4)-.0028*(x<.01)-.0030*(i==8),x*w[i]));U.append((.5,.5))
+    V=np.array(V);t=[]
+    for i in range(8):
+        for j in range(3): a,b,c,d=i*4+j,i*4+j+1,(i+1)*4+j,(i+1)*4+j+1;t+=[(a,b,c),(b,d,c)]
+    n=_norm(np.tile(HEAD_B,(len(V),1))+np.c_[V[:,0]*60,np.zeros((len(V),2))]);out.append((V,_face(V,np.array(t),n),n,np.array(U),'jaw','tongue'))
+    # the roof of the mouth and its floor, from lip to lip
+    ss=np.linspace(.088,.2035,11);w=np.interp(ss,[.088,.115,.150,.185,.198,.2035],[.0270,.0255,.0215,.0170,.0110,.0030]);xs=np.array([0,.4,.75,1.])
+    for d,bone in ((1,'head'),(-1,'jaw')):
+        V=np.array([head(s,float(jawline(s))+d*(.0012+.0085*(1-x*x)*min(1.,(.2045-s)/.02)),x*w[i]) for i,s in enumerate(ss) for x in xs]);t=[]
+        for i in range(10):
+            for j in range(3): a,b,c,e=i*4+j,i*4+j+1,(i+1)*4+j,(i+1)*4+j+1;t+=[(a,b,c),(b,e,c)]
+        n=_norm(np.tile(-d*HEAD_B,(len(V),1))-np.c_[V[:,0]*25,np.zeros((len(V),2))]);out.append((V,_face(V,np.array(t),n),n,np.full((len(V),2),.5),bone,'tongue'))
+    return out

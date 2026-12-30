@@ -297,7 +297,6 @@ function livingHead111(W, e, M, coat, dk, hung, side, neckToo) {
   if (neckToo) hm(N, null, B.neck, c, .3);
   const Hd = hung ? mM(N, mT(0, o.neck, 0), mRx(Math.PI / 2)) : mM(N, mT(0, o.neck, 0), mRx(Math.PI / 2 + .25), mRz(side * 1.3));
   hm(Hd, null, B.head, c, .3);
-  if (X === 'wolf' && B.muzzle) hm(mM(Hd, mT(0, -o.headR * .35, -o.head * .7)), null, B.muzzle, mix111(c, [.72, .68, .6], .6), .2);
   for (const sd of [-1, 1]) {
     hm(mM(Hd, mT(sd * o.headR * .5, o.headR * .35, -o.head * .35), mS(1.15, .3, 1.1)), null, B.eye, mul111(c, .55), .2); /* the lid, shut */
     if (B.ear) hm(mM(Hd, mT(sd * o.headR * .55, o.headR * .62, o.head * .1), mRz(-sd * .9), mRx(.75)), null, B.ear, c, .2); /* fallen back */

@@ -28,19 +28,18 @@ def cards(kind,V,Nn,al,F,i4,w8,paint,seed=3):
      ('cheek',(hd>.3)*(ear<.05)*(s<.055)*(s>-.03)*(x>.045)*(b<.012),160 if cub else 620,.0270,.0028,.22),('belly',body*(nn[:,1]<-.35)*(y<.54)*(y>.34)*(f>-.26)*(f<.33),240 if cub else 900,.0260,.0030,.22),
      ('tail',(tl>=.4)*1.,420 if cub else 1700,.0420,.0036,.24),('butt',body*(f<-.31)*(y>.40)*(y<.60)*(nn[:,2]<-.2),120 if cub else 520,.0270,.0030,.22),
      ('root',(hd>.5)*(ear<.05)*(s>-.012)*(s<.030)*(b>.020)*(x>.018),70 if cub else 260,.0200,.0024,.40),
-     ('whisk',(hd>.5)*(s>.145)*(s<.180)*(b>-.036)*(b<-.018)*(x>.012),26,.085,.0006,.498),('lash',(hd>.5)*(s>.078)*(s<.092)*(b>.026)*(x>.018)*(x<.040),4,.040,.0006,.498)]
+     ('whisk',(hd>.5)*(s>.145)*(s<.180)*(b>-.036)*(b<-.018)*(x>.012),14,.055,.0001,.498)]
     for nm,d,n,L,wd,st in REG:
         p=a*d;n=int(n)
         if n==0 or p.sum()<=0: continue
-        t=r.choice(len(T),n,p=p/p.sum());u,v=r.random(n),r.random(n);k=u+v>1;u[k],v[k]=1-u[k],1-v[k];B=np.stack([1-u-v,u,v],1);I=T[t];o=np.zeros(n,CARD);mix=lambda A: (A[I]*B[:,:,None]).sum(1);nr=_n(mix(Nn));fl=_n(_n(mix(al['f']))+r.normal(0,.15,(n,3)));lon=nm in('whisk','lash')
+        t=r.choice(len(T),n,p=p/p.sum());u,v=r.random(n),r.random(n);k=u+v>1;u[k],v[k]=1-u[k],1-v[k];B=np.stack([1-u-v,u,v],1);I=T[t];o=np.zeros(n,CARD);mix=lambda A: (A[I]*B[:,:,None]).sum(1);nr=_n(mix(Nn));fl=_n(_n(mix(al['f']))+r.normal(0,.15,(n,3)));lon=nm=='whisk'
         if nm=='root': fl=_n(np.array([0,.9,.1])+nr*.5+r.normal(0,.15,(n,3)))
         if nm=='whisk': fl=_n(np.stack([np.sign(mix(R0)[:,0])*r.uniform(.7,1.1,n),r.uniform(-.55,.10,n),r.uniform(-.85,-.15,n)],1))
-        if nm=='lash': fl=_n(np.stack([np.sign(mix(R0)[:,0])*r.uniform(.4,.8,n),r.uniform(.4,.8,n),r.uniform(-.1,.4,n)],1))
         l=(L[t] if np.ndim(L) else L)*r.uniform(.65,1.15,n)*(g if nm!='coat' else .85 if cub else 1.)
-        o['p']=np.round((mix(V)-nr*.0014)*20000);o['l']=np.clip(l*1000,2,255);o['b']=np.clip(wd*(g if cub and not lon else 1)*10000*r.uniform(.8,1.2,n),4 if lon else 6,255);o['n']=np.round(nr*127);o['d']=np.round(fl*127);o['s']=r.integers(0,256,n);o['k']=int(st*255);j=I[np.arange(n),B.argmax(1)];o['j']=i4[j];o['w']=w8[j]
+        o['p']=np.round((mix(V)-nr*.0014)*20000);o['l']=np.clip(l*1000,2,255);o['b']=np.clip(wd*(g if cub and not lon else 1)*10000*r.uniform(.8,1.2,n),1 if lon else 6,255);o['n']=np.round(nr*127);o['d']=np.round(fl*127);o['s']=r.integers(0,256,n);o['k']=int(st*255);j=I[np.arange(n),B.argmax(1)];o['j']=i4[j];o['w']=w8[j]
         uv=mix(al['uv'])*n0;X,Y=np.clip(uv[:,0].astype(int),0,n0-1),np.clip(uv[:,1].astype(int),0,n0-1);pm=soft[Y,X].copy();ao=np.maximum(mix(m)[:,3],.35);pm[:,2]=np.clip(.5+(.62*pm[:,2]+.38*raw[Y,X][:,2]-.5)*.85+r.normal(0,.12,n),0,1)
         if nm in('coat','ruff','back','tail'): tk=r.random(n)<.12+pm[:,0]*.85;pm[:,0]=np.where(tk,r.uniform(.55,.95,n),pm[:,0]*.45)*(1-pm[:,1]*.85)      # some hairs show their black tip, the others their pale band
-        if lon: pm[:,0]=.95;pm[:,1]=0;ao[:]=1
+        if lon: pm[:,0]=.55;pm[:,1]=0;ao[:]=1
         if nm not in('coat','face'): ao=np.maximum(ao,.72)
         o['m']=np.round(np.clip(pm,0,1)*255);o['w'][:,3]=np.round(np.clip(ao,0,1)*255);(short if nm in('coat','face') else out).append(o)
     a,b=np.concatenate(short),np.concatenate(out);return np.concatenate([a[r.permutation(len(a))],b[r.permutation(len(b))]]),len(a)

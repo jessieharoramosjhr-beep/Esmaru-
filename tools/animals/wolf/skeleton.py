@@ -5,7 +5,7 @@ KIND: the dog wolf, the she-wolf (drawn out of him bone by bone: SECOND), the cu
 import numpy as np
 NAME='wolf';KIND=('dog','she','cub');BASE=False
 SIZE=.94;HS=1.20
-FEET=(.206,-.300);FX=.055;FACE=(.62,.420);FACEB=.095;WITHERS=(.70,.672);LEGY=.30;NEARF=6200
+FEET=(.206,-.300);FX=.055;FACE=(.62,.420);FACEB=.095;WITHERS=(.70,.672);LEGY=.30;GAPE=.112;NEARF=6200
 BOXC=((0.,-.008,-.560),(.190,.990,.760))                            # where the body is cut out
 jawline=lambda s: -.0375-.0135*np.clip((.160-s)/.075,0,1)-.004*np.clip((s-.19)/.02,0,1)
 HEAD_O=np.array([0.,.808,.428])

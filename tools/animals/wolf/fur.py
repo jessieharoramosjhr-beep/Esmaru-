@@ -42,7 +42,7 @@ def zones(P,Nn,A):
     c1=S(.0070,.0020,np.abs((b-eb)+(s-es)*HS*.52)+rg*.003)*S(-.004,.004,s-es)*S(.024,.012,s-es)*S(.018,.026,ex+.012-x)      # from the inner corner toward the nose
     tail_=S(.0055,.0015,np.abs((b-eb)-(es-s)*HS*.34)+rg*.003)*S(.010,.016,es-s)*S(.050,.026,es-s)*S(.030,.040,x)                    # from the outer corner toward the ear
     Df=np.clip(crown*(.26+.34*S(.40,.66,fbm(Q,60,23)))+nose_*(.12+.16*S(.012,.004,x))+c1*.55+tail_*.62+rg*.22,0,1)*(1-Lf*.85);Tf=np.clip(crown*.55+.18+rg*.6,0,.85)*(1-Lf)
-    lash=S(.0142,.0118,d);tip=S(.1925,.1965,s+rg*.002);lea=tip*S(.0185,.0150,x+rg*.002)*S(-.0185,-.0150,b+rg*.0015);nos=np.sqrt(((x-.0090)/.0044)**2+((b+.0085)/.0036)**2);nos=S(1.15,.75,nos)*tip;phil=G(x,.0010)*S(.194,.200,s)*S(-.012,-.018,b)
+    lash=S(.0120,.0100,d);tip=S(.1925,.1965,s+rg*.002);lea=tip*S(.0185,.0150,x+rg*.002)*S(-.0185,-.0150,b+rg*.0015);nos=np.sqrt(((x-.0090)/.0044)**2+((b+.0085)/.0036)**2);nos=S(1.15,.75,nos)*tip;phil=G(x,.0010)*S(.194,.200,s)*S(-.012,-.018,b)
     lip=G(b-jl,.0030)*S(.098,.118,s)*S(.206,.200,s);Kf=np.clip(np.maximum.reduce([lash*.9,lea,lip*.95]),0,1);kf=np.maximum.reduce([lash,lea,lip*.85]);Df=np.maximum.reduce([Df*(1-kf),lash*.95,lea*(.86+.10*r3),nos,phil,lip*.80]);Lf*=1-np.clip(kf,0,1)
     gs,gb=s/.0066,b/.0062+.5*np.floor(s/.0066);dot=G(np.hypot(gs-np.round(gs),gb-np.round(gb)),.11)*S(.140,.152,s)*S(.186,.180,s)*S(jl+.004,jl+.008,b)*S(-.014,-.018,b);Df=np.maximum(Df,dot*.75)
     Rf=np.clip(.34+.44*nose_+.20*S(.030,.055,s)*S(.10,.08,s)*S(-.01,.01,b)+.40*(fbm(Q,26,41)-.5),0,1);lnf=.0052+.0100*S(.055,-.005,s)+.0110*cheek*S(.075,.030,s)-.0022*S(.100,.140,s);lnf=np.where(Kf>.6,0,lnf)
@@ -56,3 +56,7 @@ def ears(u,ed,inn,n):
 _g.EARP=ears;_g.EARK=30;_g.SKIN=((.100,.090,.088),(.100,.090,.088));_g.zones=zones;paint=_g.paint
 # one coat each: two hair colours, dark, pale, how strong dark, pale and rust stand (the same numbers as WOLF16 in the game)
 _g.COATS['dog']=((.235,.212,.186),(.500,.462,.405),(.052,.047,.045),(.735,.705,.640),.88,.90,.80,None);_g.COATS['she']=((.255,.222,.186),(.520,.470,.395),(.058,.050,.046),(.745,.710,.635),.80,.90,.95,None);COATS=_g.COATS;colour=_g.colour
+def toothpaint(u,v,w,h):
+    """in the horn's place on the plan: ivory, yellower and with a brown line at the gum"""
+    n=fbm(np.stack([u.ravel()*.05,v.ravel()*.05,np.zeros(w*h)],1),260,61).reshape(h,w)-.5;return np.stack([np.clip(S(.10,.0,u)*.55+.10*n,0,1),np.clip(.80+.20*S(.1,.6,u)+.15*n,0,1),np.clip(.62+.24*S(.0,.5,u)+.12*n,0,1),np.full((h,w),.5)],2),np.full((h,w),.5)
+_g.hornpaint=toothpaint

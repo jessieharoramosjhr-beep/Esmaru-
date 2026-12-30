@@ -101,6 +101,9 @@ at=xatlas.Atlas();at.add_mesh(wide(V).astype(np.float32),F.astype(np.uint32),sha
 PX=2048;FOOT=300;BOX={'hollow':(12,PX-FOOT+16,560,262),'back':(588,PX-FOOT+16,560,262),'horn':(1164,PX-FOOT+16,872,262)};k_=min(PX/at.width,(PX-FOOT)/at.height);uv=np.array(uv,float)*np.array([at.width,at.height])*k_/PX;inbox=lambda n,a,b: np.stack([(BOX[n][0]+3+a*(BOX[n][2]-6))/PX,(BOX[n][1]+3+b*(BOX[n][3]-6))/PX],1)
 say('plan',at.chart_count,'pieces, filled',round(float(at.utilization),2),at.width,at.height,'scale',round(k_,2))
 V,Nn,BV,BN,KV,KN,W,hard=(a[vm] for a in (V,Nn,BV,BN,KV,KN,W,hard));F=F2.astype(int);mid=V[:,0]==0
+if hasattr(sys.modules['skeleton'],'GAPE'):                          # a mouth that opens wide: from here forward every point goes with one jaw or the other, and the skin between the lips is cut
+    _s=(V-HEAD_O)@HEAD_A/HS;_b=(V-HEAD_O)@HEAD_B;_g0=sys.modules['skeleton'].GAPE;_on=(V[:,1]>FACE[0])&(V[:,2]>FACE[1])&(np.abs(_b-jawline(_s))<.05);_k=np.clip((_s-_g0+.012)/.012,0,1)*_on;_lo=(_b<jawline(_s))*1.;_t=W[:,N['jaw']]+W[:,N['head']]
+    W[:,N['jaw']]=W[:,N['jaw']]*(1-_k)+_t*_lo*_k;W[:,N['head']]=_t-W[:,N['jaw']];_m=_lo[F];_cut=(_m.max(1)>_m.min(1))&(_s[F].mean(1)>_g0)&_on[F].all(1);F=F[~_cut];say('mouth cut open, triangles',int(_cut.sum()))
 # ---------------------------------------------------------------- put together: skin, ears, eyes, horns, both sides
 FL=flow(V,Nn,W);MK=masks(V,Nn,W,A);HL=hairlen(V,W)
 P={'p':[V,BV,KV],'n':[Nn,BN,KN],'f':FL,'uv':uv,'w':W,'m':MK,'h':HL};PART=[(P,[F])]
@@ -117,6 +120,8 @@ for q in parts.ear(): v,t,n,u,back=q;we=np.zeros((len(v),nb_));a=np.clip((u[:,0]
 v,t,n,u=parts.eye();we=one('head',len(v)) if not SECOND else one('lidR',len(v));kv=kid(v,we);add([(v,n),(second(v,we) if second else v,n),(kv,n)],u*.4+.5,we,mk(len(v),ao=1.,eye=1.),np.zeros(len(v)),np.tile(HEAD_A,(len(v),1)),[t,strip(9,15,2,2,v,n),np.zeros((0,3),int)])
 if parts.horn: hb,hd_,hk=parts.horn(KIND[1]),parts.horn(KIND[0]),parts.horn('bud');we=one('horns',len(hb[0]));kv=kid(hk[0],we)
 if parts.horn: add([(hb[0]*0+hd_[0],hd_[2]),(hb[0],hb[2]),(kv,hk[2])],inbox('horn',hb[3][:,0]/hb[3][:,0].max(),hb[3][:,1]),we,mk(len(hb[0]),ao=np.clip(.45+hb[3][:,0]*14,0,1),horn=1.),np.zeros(len(hb[0])),np.tile(HEAD_B,(len(hb[0]),1)),[hd_[1],*(getattr(parts,'HORNLOD',None) or (strip(40,15,3,2,hd_[0],hd_[2]),strip(40,15,8,4,hd_[0],hd_[2])))])
+if hasattr(parts,'teeth'):                                           # a hunter's teeth and tongue: near only
+    for v,t,n,u,b,what in parts.teeth(): we=one(b,len(v));kv=kid(v,we);no=np.zeros((0,3),int);add([(v,n),(second(v,we) if second else v,n),(kv,n)],inbox('horn',u[:,0],u[:,1]),we,mk(len(v),ao=.55+.45*u[:,0],horn=1.) if what=='tooth' else mk(len(v),ao=.75,eye=.6),np.zeros(len(v)),np.tile(HEAD_A,(len(v),1)),[t,no,no])
 # the body's coarser lists point at the same points as the near one
 def coarse(goal):
     v,t=decimate(V0,F0,goal);k=cKDTree(V).query(v)[1];t=k[t];t=t[(t[:,0]!=t[:,1])&(t[:,1]!=t[:,2])&(t[:,2]!=t[:,0])];g=np.cross(V[t[:,1]]-V[t[:,0]],V[t[:,2]]-V[t[:,0]]);b=(g*Nn[t].sum(1)).sum(1)<0;t[b]=t[b][:,::-1];return t
