@@ -557,7 +557,7 @@ function valeBank16(s,h,grid,seed){
     for(let k=0;k<3;k++){
       const f=hash81(id,k,17),col=BASALT82[Math.floor(f*6)];
       const top=y+1.02-k*.35,reach=.01+.225*k+f*.075;
-      const lip=ring(top,reach,.042,k),mid=ring(top-.062,reach,0,k),foot=ring(top-.31,reach-.035,.04,k);
+      const lip=ring(top,reach,.042,k),mid=ring(top-.062,reach,0,k),foot=ring(top-(k===2?.62:.31)/* the lowest goes into the earth (30 Dec 2026: it hung over it) */,reach-.035,.04,k);
       if(last)join(last,lip,dark);
       else for(let j=1;j<5;j++)tri(lip[0],lip[j],lip[j+1],scl82(col,1.16));
       join(lip,mid,scl82(col,1.08));join(mid,foot,col);last=foot;
@@ -633,7 +633,11 @@ function islMesh82(h) {
   if (!H16) for (const sgn of [-1, 1]) { const a = sgn * .27; for (let j = 0; j < 3; j++) { const hy = [.38, .36, .3][j], y = g + 1 + [.38, 1.12, 1.78][j]; lump82(s, { x: cx + Math.sin(a) * (R + .06), y, z: cz + Math.cos(a) * (R + .06), rx: .28 - j * .02, ry: hy, rz: .34, yaw: -a + Math.PI / 2 + (j - 1) * .08, seg: 9, ring: 5, rough: .18, sq: .5, seed: sd + sgn * 3 + j, col: stoneCol82(BASALT82[(j + 1) % 6], sd + sgn + j) }); } }
   if (!H16 && broken !== 2) lump82(s, { x: cx, y: g + 3.3, z: cz + R + .1, rx: 1.12, ry: .19, rz: .38, seg: 12, ring: 5, rough: .12, sq: .45, seed: sd + 5, col: stoneCol82(BASALT82[3], sd + 5) });
   lump82(s, { x: cx, y: g + 1.03, z: cz + R + .15, rx: .72, ry: .07, rz: .42, seg: 8, ring: 3, rough: .15, seed: sd + 6, col: stoneCol82(BASALT82[2], sd + 6, .3) });
-  for (let j = 0; j < 4; j++) lump82(s, { x: cx + (hash81(j, h.x, 1) - .5) * .25, y: g + 1.02, z: cz + R + .95 + j * .72, rx: .32 + hash81(j, 2, h.z) * .1, ry: .05, rz: .26, yaw: hash81(j, 3, 4) * 3, seg: 8, ring: 3, rough: .2, seed: sd + 20 + j, col: stoneCol82(BASALT82[(j + 2) % 6], sd + j, .5) });
+  /* claudeA 30 Dec 2026: they lay at one height whatever the ground did, and the outer ones hung in the air over a slope. Beyond the bank each lies on the land there is, tilted as it is */
+  for (let j = 0; j < 4; j++) { const x = cx + (hash81(j, h.x, 1) - .5) * .25, z = cz + R + .95 + j * .72, land = HH.underBank16 && HH.underBank16.raw || terrainPoint111; let y = g + 1.02, dx = 0, dz = 0;
+    if (z - cz > 7.05) { const c = land(x, z), e = land(x + .3, z), w = land(x - .3, z), n = land(x, z - .3), t = land(x, z + .3); if (c === null || c > g + 1.6 || c < g - 3) continue; y = c + .015; if (e !== null && w !== null) dx = (e - w) / .6; if (n !== null && t !== null) dz = (t - n) / .6; }
+    const from = V.length; lump82(s, { x, y, z, rx: .32 + hash81(j, 2, h.z) * .1, ry: .05, rz: .26, yaw: hash81(j, 3, 4) * 3, seg: 8, ring: 3, rough: .2, seed: sd + 20 + j, col: stoneCol82(BASALT82[(j + 2) % 6], sd + j, .5) });
+    if (dx || dz) for (let k = from; k < V.length; k += 10) V[k + 1] += (V[k] - x) * dx + (V[k + 2] - z) * dz; }
   /* the cut through the bank to the door, lined with low stone */
   if (H16?.cheeks) H16.cheeks(s, c16); else for (const sgn of [-1, 1]) for (let j = 0; j < 4; j++) { const z = cz + R + .3 + j * .5, x = cx + sgn * .92; lump82(s, { x, y: g + 1.25, z, rx: .24, ry: .26, rz: .28, seg: 7, ring: 4, rough: .25, seed: sd + j * 13 + sgn, col: stoneCol82(BASALT82[(j + 2) % 6], sd + j) }); lump82(s, { x, y: g + 1.72, z: z + .1, rx: .2, ry: .19, rz: .26, seg: 7, ring: 3, rough: .25, seed: sd + j * 7 + sgn, col: stoneCol82(BASALT82[j % 6], sd + j + 1) }); }
   /* the living roof: an earth dome under grass, tufts and flowers (refs 01, 02) */

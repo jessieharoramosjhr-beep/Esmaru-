@@ -30,16 +30,53 @@ HH.underBank16 = (() => {
   { const was = meshChunk; meshChunk = function (c) { const r = was.apply(this, arguments); try {
     const t = table(); if (!M.n) return r; const V = r.V, x0 = c.cx * CH, z0 = c.cz * CH; let any = false; for (let z = z0; z < z0 + CH && !any; z++) for (let x = x0; x < x0 + CH; x++) if (t[x + z * SX]) { any = true; break; } if (!any) return r;
     for (let k = 0; k + 31 < V.length; k += 32) { const y = V[k + 1]; if (V[k + 9] !== y || V[k + 17] !== y || V[k + 25] !== y) continue; const x = Math.min(V[k], V[k + 8], V[k + 16]), z = Math.min(V[k + 2], V[k + 10], V[k + 18]); if (t[x + z * SX] !== y) continue;
-      for (let q = k; q < k + 32; q += 8) { V[q + 1] = mean(V[q], V[q + 2], y); V[q + 3] = -1; V[q + 4] = gEnc(V[q], V[q + 2], 0, 0); if (V[q + 5] < .8) V[q + 5] = .8; if (V[q + 7] < .8) V[q + 7] = .8; } }
+      for (let q = k; q < k + 32; q += 8) { V[q + 1] = M.lift(V[q], V[q + 2], mean(V[q], V[q + 2], y)); V[q + 3] = -1; V[q + 4] = gEnc(V[q], V[q + 2], 0, 0); if (V[q + 5] < .8) V[q + 5] = .8; if (V[q + 7] < .8) V[q + 7] = .8; } }
   } catch (e) { M.err = String(e && e.message || e); } return r; }; }
   /* ---------- what one stands on round a house ---------- */
   const MID = MID81 + .5;
   let HS = [], near = null, sig = 0, ver = -1; const STAIR = new Map();
+  /* ---------- the bed: the land comes up to the house ----------
+     The bank of a house and the stairs before it were set beside the hill: the land knew nothing of them, its corners stayed where they were, and one looked through under the stones, or the bank ended in a
+     straight wall of earth with a few stones sticking out of it (Jessie, 30 Dec 2026: "many off the house paths/steps float", "Make sure to fill in any and mesh everything naturally"). Now the corners of the
+     land itself come up: all round the house they run from the foot of the bank down to the hillside as earth lies, about 30 degrees, a little different in every direction, steeper where the hill is steep,
+     and hollow at the bottom where it meets the old ground; beside and before the stairs they come up to the stones. It is the land: grass, plants, feet, pots and stones all go by it. No block is laid, so
+     old saves have it too, and a house that falls or goes takes its bed with it. BED: for each corner how high it has to be at least, 0 where nothing is asked. Kept away from: roads and lots, water, other
+     people's floors, and anything built. Worked out when a house comes, goes or gets its stairs; after that one read a corner. ?beds=off leaves the land as it was. */
+  let BED = null, OLD = null, bedN = 0, bedSig = -1, BOX = []; M.beds = () => bedN; M.bedOn = !/[?&]beds=off/.test(location.search); M.remake = () => { bedSig = -1; ver = -1; houses(); };
+  const laid = (h, u, d) => { const x = h.x + MID81 + u, z = h.z + MID81 + d, y = h.y + 8 - d; return inB(x, y, z) && terrainHeights[x + z * SX] === y && world[IDX(x, y, z)] === BID.cpath; };
+  /* the stairs are laid a few blocks after the house stands: looked at whenever the world has changed */
+  function bedCheck() { let q = SEED | 0; for (const h of HS) if (h.own16) for (let d = 8; d <= 10; d++) for (let u = -1; u <= 2; u++) q = Math.imul(q ^ (laid(h, u, d) ? 5 + u + d * 8 : 1), 16777619) | 0; q ^= sig; if (q === bedSig && BED && BED.length === SX * SZ) return; bedSig = q; try { beds(); } catch (e) { M.err = 'bed ' + (e && e.message); } }
+  const open_ = (vx, vz) => { for (let k = 0; k < 4; k++) { const x = vx - (k & 1), z = vz - (k >> 1), i = x + z * SX; if (roadT[i] || lotAt[i] > 0 || !natCol(x, z)) return false; const y = terrainHeights[i] + 1; if (y < SY && world[IDX(x, y, z)] === WATER) return false; } return true; };
+  function beds() {
+    const n = SX * SZ; if (!BED || BED.length !== n) { BED = new Float32Array(n); OLD = new Float32Array(n); BOX = []; } else { const t = OLD; OLD = BED; BED = t; BED.fill(0); } bedN = 0; const box = [];
+    if (M.bedOn) for (const h of HS) {
+      const z0 = h.z + MID81, x0 = h.x + MID81, cx = x0 + .5, cz = z0 + .5, top = h.y + 1, w = hash81(h.x, h.z, 5) * 6.2832; let lo = 9, hi = -9, end = 0;
+      if (h.own16) for (let d = 8; d <= 10; d++) for (let u = -1; u <= 2; u++) if (laid(h, u, d)) { if (u < lo) lo = u; if (u > hi) hi = u; end = d; }
+      const X0 = x0 + lo, X1 = x0 + hi + 1, Z0 = z0 + 8, Z1 = z0 + end + 1; let any = false;
+      for (let vz = Math.max(2, z0 - 14); vz <= Math.min(SZ - 3, z0 + 15); vz++) for (let vx = Math.max(2, x0 - 14); vx <= Math.min(SX - 3, x0 + 15); vx++) {
+        const u = vx - cx, v = vz - cz, rr = Math.hypot(u, v), i = vx + vz * SX; let y = 0;
+        if (rr > 7 && rr < 15 && open_(vx, vz)) { const a = Math.atan2(u, v), e = Math.max(0, rr - 7.4), k = .56 + .09 * Math.sin(a * 2 + w) + .05 * Math.sin(a * 5 + w * 2);
+          y = top - .1 - k * Math.min(e, 3) - 1.15 * Math.max(0, e - 3) - Math.min(1, e) * .16 * hash81(vx, vz, 7);
+          for (const o of HS) if (o !== h) { const d = Math.hypot(vx - o.x - MID, vz - o.z - MID); if (d < 7) y = 0; else if (d < 14) y = Math.min(y, o.y + .9 + .5 * (d - 7.2)); } }
+        if (end && vz >= Z0) { const ex = Math.max(0, X0 - vx, vx - X1), ez = Math.max(0, vz - Z1), s = top - Math.max(0, Math.min(vz, Z1) - z0 - 8.25);
+          if (ex < 6) { y = Math.min(y, s - .1 - .55 * ez + .5 * Math.max(0, ex - .5));   /* the mound keeps off the stairs */
+            const e = Math.max(0, ex - .6), t = ez > 0 || vz === Z1 ? s - .06 - .55 * ez - .7 * ex : s - .2 - .8 * Math.hypot(e, ez); if (ez < 4) y = Math.max(y, t); } }
+        if (y < 2 || y <= BED[i]) continue; BED[i] = y; bedN++; any = true; }
+      if (any) box.push(x0 - 15, z0 - 15, x0 + 16, z0 + 16, h.y + 3); }
+    WALK111.patches.clear();
+    for (const L of [box, BOX]) for (let k = 0; k < L.length; k += 5) { let ax = 1e9, bx = -1, az = 1e9, bz = -1; for (let z = Math.max(1, L[k + 1]); z <= Math.min(SZ - 2, L[k + 3]); z++) for (let x = Math.max(1, L[k]); x <= Math.min(SX - 2, L[k + 2]); x++) { const i = x + z * SX; if (BED[i] === OLD[i]) continue; if (x < ax) ax = x; if (x > bx) bx = x; if (z < az) az = z; if (z > bz) bz = z; }
+      if (bx > 0) markBox(ax - 1, 0, az - 1, bx + 1, L[k + 4], bz + 1); }
+    BOX = box;
+  }
+  /* the higher of the two, joined with a hollow and not with a crease */
+  const lift = M.lift = (vx, vz, r) => { if (!bedN || vx < 1 || vz < 1 || vx >= SX || vz >= SZ) return r; const b = BED[vx + vz * SX]; if (!b) return r; const d = b - r; if (d > 6 || d < -.5) return r; return Math.max(b, r) + (d < .5 ? (.5 - Math.abs(d)) * (.5 - Math.abs(d)) * .5 : 0); };
+  { const was = naturalCornerY; naturalCornerY = function (vx, vz, fb) { const r = was(vx, vz, fb); if (ver !== worldVer) houses(); return lift(vx, vz, r); }; }
   function houses() {   /* the list is looked at again when the world has changed; the table is made again only when a house has come, gone or moved */
     if (ver === worldVer && near && near.length === SX * SZ) return; ver = worldVer; const A = typeof VALE63 !== 'undefined' && VALE63.structures || [], B = HH.fourDoors16 ? HH.fourDoors16.H : []; let q = SEED | 0; for (let k = 0; k < 2; k++) { const L = k ? B : A; for (let i = 0; i < L.length; i++) { const h = L[i]; if (h && h.style82 && !h.removed) q = Math.imul(q ^ (h.x + h.z * 512 + h.y * 262144 + (h.broken81 ? 7 : 0) + k), 16777619) | 0; } }
-    if (q === sig && near && near.length === SX * SZ) return; sig = q; if (!near || near.length !== SX * SZ) near = new Uint8Array(SX * SZ); else near.fill(0); HS = []; STAIR.clear();
+    if (q === sig && near && near.length === SX * SZ) { bedCheck(); return; } sig = q; if (!near || near.length !== SX * SZ) near = new Uint8Array(SX * SZ); else near.fill(0); HS = []; STAIR.clear();
     for (const L of [A, B]) for (const h of L) { if (!h || !h.style82 || h.removed || HS.length > 250) continue; HS.push(h); const cx = h.x + MID, cz = h.z + MID, n = HS.length; h.own16 = L === A; for (let z = Math.max(0, Math.floor(cz - 9)); z <= Math.min(SZ - 1, cz + 9); z++) for (let x = Math.max(0, Math.floor(cx - 9)); x <= Math.min(SX - 1, cx + 9); x++) { const d = Math.hypot(x + .5 - cx, z + .5 - cz), o = near[x + z * SX]; if (d < 9.4 && (!o || d < Math.hypot(x + .5 - HS[o - 1].x - MID, z + .5 - HS[o - 1].z - MID))) near[x + z * SX] = n; }
       if (h.own16) for (let d = 8; d <= 10; d++) for (let u = -1; u <= 2; u++) { const x = h.x + MID81 + u, z = h.z + MID81 + d; if (inB(x, h.y + 8 - d, z)) STAIR.set(x + z * SX, { y: h.y + 8 - d, top: h.y + 1, z0: h.z + MID81, gy: 0, a: 0, b: 0, c: 0, d: 0 }); } }
+    bedCheck();
   }
   M.raw = (x, z) => raw(x, z);   /* the bare land, for whoever draws the bank itself (012) */
   /* where the ground falls away under the bank by less than a man's waist the sod runs on down to it as a slope (012, valeBank16: the same numbers) */
