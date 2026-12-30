@@ -10,7 +10,7 @@
 HH.studio16 = (() => {
   const M = { ready: false, err: null, word: 'OBSCURA' }; let going = null;
   /* a direct eval, so that the studio stands inside the game's own scope as every module does: it wraps some of the game's functions, once, when it first comes in */
-  const load = () => going || (going = fetch('studio/studio.js').then(r => { if (!r.ok) throw new Error('studio ' + r.status); return r.text(); }).then(s => { eval(s + '\n//# sourceURL=studio.js'); M.ready = true; return M; }).catch(e => { going = null; M.err = String(e && e.stack || e).slice(0, 400); try { logErr(M.err, 'studio16'); } catch (_) {} throw e; }));
+  const load = () => going || (going = fetch('studio/studio.js').then(r => { if (!r.ok) throw new Error('studio ' + r.status); return r.text(); }).then(s => { eval(s + '\n//# sourceURL=studio.js'); M.ready = true; return M; }).catch(e => { going = null; if (!M.err) M.err = String(e && e.stack || e).slice(0, 400); try { logErr(M.err, 'studio16'); } catch (_) {} throw e; }));
   const allowed = () => { try { return !!(S.studio16 || typeof DEV16 !== 'undefined' && DEV16.on); } catch (_) { return false; } };
   async function open(shot) { try { await load(); } catch (_) { try { toast('studio16', 'The studio could not be loaded. It needs the internet the first time.', 3200); } catch (_) {} return false; } try { closePanel(); } catch (_) {} return HH.photoDesk16 ? HH.photoDesk16.open(shot) : HH.photo16.open(shot || {}); }
   /* a scene made in the studio (game/studio/scenes/<name>.json), played in the game */
