@@ -84,7 +84,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},600000);
       ok(await J(`plTrunkHit(${tree.x},${tree.y}+.1,${tree.z},.3)&&!plTrunkHit(${tree.x}+4.6,${tree.y}+.1,${tree.z}+1,.3)&&!plTrunkHit(${tree.x},${tree.y}+30,${tree.z},.3)`),'others are stopped by it too, not beside it nor above it');
     }
     if(on('kin')){
-      const L=await J(`treeCanopies.filter(t=>t.sp==='dragon'&&t._phase==='live'&&/^dragS/.test(t._lk||'')&&Math.hypot(t.x-168,t.z-168)<80).map(t=>{const q=t._lk.split(':');ib82Mesh(q[0]);const M=IB82.M[q[0]],V=M.P,k=M.k,A=new Array(16).fill(0),w=Math.max(+q[1],+q[3]);for(let i=0;V&&i<V.length;i+=3){const y=V[i+1]*k;if(y<.3||y>.6)continue;const h=Math.floor((Math.atan2(V[i+2],V[i])/6.2832+1)*16)%16;A[h]=Math.max(A[h],Math.hypot(V[i]*k,V[i+2]*k))}return {k:q[0],rad:+t._rad.toFixed(2),drawn:+(A.reduce((a,b)=>a+b,0)/16*w).toFixed(2)}})`);
+      const L=await J(`treeCanopies.filter(t=>t.sp==='dragon'&&t._phase==='live'&&/^dragS/.test(t._lk||'')&&Math.hypot(t.x-168,t.z-168)<80).map(t=>{const q=t._lk.split(':');ib82Mesh(q[0]);const M=IB82.M[q[0]],V=M.P,k=M.k,A=new Array(16).fill(0),w=Math.max(+q[1],+q[3]);for(let i=0;V&&i<V.length;i+=3){const y=V[i+1]*k;if(y<.3||y>.6)continue;const h=Math.floor((Math.atan2(V[i+2],V[i])/6.2832+1)*16)%16;A[h]=Math.max(A[h],Math.hypot(V[i]*k,V[i+2]*k))}return {k:q[0],rad:+t._rad.toFixed(2),drawn:+(A.reduce((a,b)=>a+b,0)/(A.filter(a=>a).length||1)*w).toFixed(2)}})`);
       const G=L.filter(t=>/S[234]/.test(t.k)&&t.drawn>0);console.log('   ',G.slice(0,12).map(t=>t.k+' '+t.rad+'/'+t.drawn).join(', '));ok(G.length>3&&G.every(t=>t.rad>t.drawn*.8&&t.rad<t.drawn*1.5+.1),G.length+' dragon trees near the village are as thick to walk into as they look at the knee');
     }
     if(on('strips')){

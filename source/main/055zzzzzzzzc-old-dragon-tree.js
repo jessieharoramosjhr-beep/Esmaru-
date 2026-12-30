@@ -135,7 +135,7 @@ HH.oldDragon16 = (() => {
   function send(m) { const V = SINK.V, n = SINK.n; if (!sent) { m.old16b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, m.old16b); gl.bufferData(gl.ARRAY_BUFFER, n * 4, gl.STATIC_DRAW); m.P = new Int16Array(n / 3); m.k = 15 / 32767; } else gl.bindBuffer(gl.ARRAY_BUFFER, m.old16b);
     const e = Math.min(n, sent + SLICE); gl.bufferSubData(gl.ARRAY_BUFFER, sent * 4, V.subarray(sent, e)); for (let i = sent, o = sent / 3; i < e; i += 9) { m.P[o++] = Math.round(V[i] / m.k); m.P[o++] = Math.round(V[i + 1] / m.k); m.P[o++] = Math.round(V[i + 2] / m.k); }
     sent = e; if (e < n) return false; sent = 0; m.n = n / 9; m.buf = m.old16b; m.old16b = null; done(m); return true; }
-  let old = null, oldAt = null, oldN = -1; const sacred = () => { if (oldAt !== treeCanopies || oldN !== treeCanopies.length || old && !old.sacred81) { oldAt = treeCanopies; oldN = treeCanopies.length; old = null; for (let i = 0; i < oldN; i++) if (treeCanopies[i] && treeCanopies[i].sacred81) { old = treeCanopies[i]; break; } } return old; };
+  let old = null, oldAt = null, oldN = -1, oldI = 0; const sacred = () => { if (oldAt !== treeCanopies || oldN !== treeCanopies.length || old && (treeCanopies[oldI] !== old || !old.sacred81)) { oldAt = treeCanopies; oldN = treeCanopies.length; old = null; for (let i = 0; i < oldN; i++) if (treeCanopies[i] && treeCanopies[i].sacred81) { old = treeCanopies[i]; oldI = i; break; } } return old; };
   function ahead() {
     if (!M.on || !running || M.ready && REACH) return; const t = sacred(); if (!t || (camEx - t.x) ** 2 + (camEz - t.z) ** 2 > 75 * 75 || HH.slow16 && HH.slow16.busy && HH.slow16.busy()) return;
     const m = IB82.M.dragold82, t0 = performance.now(), end = t0 + (S.phone1202 === true ? 1.6 : 2.5);
