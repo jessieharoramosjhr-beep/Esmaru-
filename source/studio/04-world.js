@@ -42,7 +42,7 @@ HH.photoWorld16 = (() => {
   M.name = (key, n) => { M.names[key] = n; CAT = null; };
 
   /* ---------- into the shot ---------- */
-  const LISTS = ['homes', 'props', 'animals', 'gone', 'moved', 'bites', 'blood']; const list = n => S.shot[n] || (S.shot[n] = []); M.list = list;
+  const LISTS = ['homes', 'props', 'animals', 'gone', 'moved', 'bites', 'blood', 'solids']; const list = n => S.shot[n] || (S.shot[n] = []); M.list = list;
   /* p: where, in the shot. Gives { list, it }: which list of the shot it went to, and what was written */
   M.put = function (key, p, o) {
     const i = key.indexOf(':'), k = key.slice(0, i), id = key.slice(i + 1), q = p.map(v => +v.toFixed(3)), g = [q[0], 0, q[2]]; let it, L; o = o || {}; const yaw = o.yaw != null ? o.yaw : 0;

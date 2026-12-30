@@ -1,6 +1,6 @@
 # The studio: the developers' photo mode
 
-A photographer's studio inside the island, for the people who make the game: pictures, videos and new scenes, made with the game's own people, places and light. `HH.photo16` and the 18 files of `source/studio/`; nothing of it is loaded until it is opened. The old Cinema mode for players (CM117) is something else and stays as it is.
+A photographer's studio inside the island, for the people who make the game: pictures, videos and new scenes, made with the game's own people, places and light. `HH.photo16` and the 19 files of `source/studio/`; nothing of it is loaded until it is opened. The old Cinema mode for players (CM117) is something else and stays as it is.
 
 **The rule that goes with it** (Jessie, 30 Dec 2026): every pose made in the studio goes into its library, `game/studio/library.json`. The studio files them by itself whenever a shot is saved, taken or exported. Give each pose a name (`poseName`), commit the file, and look there before you make a new pose.
 
@@ -58,8 +58,9 @@ Work and dates are in row 93 of [the work sheet](unfinished-work.md). Words in q
 ### Collision
 | What | State |
 |---|---|
-| Added by hand "around like body parts, objects, stuff like that, ground", "not just walls" | next |
-| See, move, shrink or take away what is there already; Keep writes it into the game | next |
+| Added by hand "around like body parts, objects, stuff like that, ground", "not just walls" (World, **Solid**) | tested: a barrel, a torch, a block, a tree, an arm, the ground |
+| See, move, shrink or take away what is there already; Keep writes it into the game | tested on the controller |
+| Hands and feet that are dragged stop at skin, things and ground; arms that run through a body find their own way round it | tested at the supper |
 
 ### Freeze
 | What | State |
@@ -104,6 +105,24 @@ How it works: a camera is worked out from the side it looks from, how large the 
 
 `shot.still` `{ at, later, water, wind, clouds, rain, fire, animals, people }`: `at` = the moment (ms) everything is held at; a part is `{ t, d }` when it is held by itself, `false` when it runs although the rest is held. `source/studio/05c-freeze.js` hands the frozen parts another clock; nothing of the game's own files is changed.
 
+## Solid: collision laid on by hand
+
+Page **World, Solid**. *Lay it round what I tap*: an arm or a leg gets a round bar that moves with it, a thing a box or a bar as big as it is drawn, the ground a floor that lies on what one sees (a net of 25 cm). *Nothing should stop me here* is the other way: a place where the island's blocks stop somebody though nothing is there. Every shape has marks to drag: its middle, its ends, its sides.
+
+**In the studio** a hand or foot that is dragged stops at these shapes, at everybody's skin and at the ground, and when it is let go the elbow or knee finds a way that goes through nothing. *Take them out of each other* does the same for everybody in the picture. The bodies are ovals round the bones with the measures the blood runs on (`HB` in `055zzzzzg`), the trunk swept from the lowest rib to the neck, because it bends there.
+
+**In the game** `HH.solid16` (`source/main/055zzzzzzzy-solids.js`) puts the kept shapes into the one question every step asks (`bodyBlocked111`), into the height one stands at (`terrainSupport111`), and into the islanders' paths (`standOK`). Up to half a metre is stepped up on; along a slanted side one slides. With no shape on the island it costs one comparison; with thirty near, under a millionth of a second a step.
+
+| Kept as | Where it is |
+|---|---|
+| a place (`seed`, `p`) | on that island only |
+| `on: { prop: 'barrel' }` | round every barrel, on every island |
+| `on: { cast }` or `{ uid }`, `bone` | on that person's body, wherever they are |
+
+*Keep these in the game* makes them solid on this device at once and hands over `solids.json`. **To make them so for everybody, put that file at `game/studio/solids.json` and build**: `build.py` writes it into the game.
+
+A shape: `{ k: 'ball' | 'rod' | 'box' | 'floor', p, r: [turn, lean, roll], s, open, on, name }`; `s` is [radius], [radius, length] or [width, height, depth]; a floor has `step, n, m, h`. In a shot they are `shot.solids`, measured in the shot.
+
 ## Taking a shot from the command line
 
 ```
@@ -134,6 +153,8 @@ One JSON object. Metres; the shot has its own place to stand on, `x` to the righ
 
 ## What goes wrong easily
 
+- **What was moved by hand in a mission is kept on the thing itself** (`by`, 05b-tape.js). It was only remembered beside it, and an undo, which makes everything anew, put people back where the tape had them: one undo took two steps.
+- **The trunk is not one straight piece.** An oval round the lowest bone alone missed the chest of anybody who sits or leans forward, and an arm behind the neck counted as free.
 - **A camera that is not a number.** One picture taken with it left the whole island black, because the game's own "eye" (`M.ex`, 055zzzzzy) eases from its last value and never came back from NaN. The studio now refuses such a camera, and the eye starts again.
 - **A picture taken outside the desk's frame** needs `S.fitAt = [0, 0]` as well as `S.fit`: the desk shifts the picture into its frame, and small pictures came out aimed too low.
 - **Somebody through whose eyes we look is not drawn,** so their bones are empty until `S.bake(i)`.
