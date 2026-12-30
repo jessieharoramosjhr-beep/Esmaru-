@@ -157,6 +157,11 @@ Every plant asked its age when the hour turned; five of the Pale bled in the sam
   (`isReady()` says whether), and try it with saves that open four seconds late (`tests/title-late-saves.cjs`). In our own Chrome they are always in time, so nothing shows.
 - **Try a touch scene on the glass and with a controller, one after the other.** A finger that walks her, and a scene that waits for a push of the stick, have to know of each other; so does a tap that comes before the word for it is on the screen.
 - **When you let something go,** search for everything else filed under its name. An old body took the outline with it that a skirt hung on.
+- **One clock, called from two places, runs twice as fast** (30 Dec 2026, the wild horses). 010's hook and the town's own tick (`extraTick` in 002) both called `wildTick`, so horses grazed, calmed down and took fright at double speed, and cost
+  double, but only once there was a town: a test on empty land shows nothing. Before you hang something on a tick, search for its name: `grep -n "yourTick(" source/main/*.js` should find one call. If there are two, let the function answer nothing
+  and do the work in the one place you own.
+- **Give the graphics program back.** Whoever draws with a program of their own between the bodies calls `restoreProgE()` when they are done. The next one doesn't ask; a saddle blanket was drawn with the horse's program and lay as red streaks beside the
+  player's hand (30 Dec).
 
 ## 7. Measuring wrongly
 We lost more time here than with any of the bugs.
