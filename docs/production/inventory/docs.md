@@ -25,7 +25,7 @@
 | [docs/CONTROLLER-FOLLOWUP.md](../../CONTROLLER-FOLLOWUP.md) | 3925 |
 | [docs/CONTROLLER.md](../../CONTROLLER.md) | 12151 |
 | [docs/COOKING.md](../../COOKING.md) | 9348 |
-| [docs/CRAFTING.md](../../CRAFTING.md) | 15764 |
+| [docs/CRAFTING.md](../../CRAFTING.md) | 17965 |
 | [docs/DAYLIGHT-51.md](../../DAYLIGHT-51.md) | 4913 |
 | [docs/DEV-TOOLS.md](../../DEV-TOOLS.md) | 4591 |
 | [docs/DIEGOS-HAND.md](../../DIEGOS-HAND.md) | 3376 |
@@ -41,6 +41,8 @@
 | [docs/HALEN.md](../../HALEN.md) | 56185 |
 | [docs/HANDOFF-LIVE.md](../../HANDOFF-LIVE.md) | 215175 |
 | [docs/HANDS.md](../../HANDS.md) | 12498 |
+| [docs/HORSES-HANDOFF.md](../../HORSES-HANDOFF.md) | 2773 |
+| [docs/HORSES-IN-THE-STORY.md](../../HORSES-IN-THE-STORY.md) | 7310 |
 | [docs/INVASIVES.md](../../INVASIVES.md) | 10751 |
 | [docs/IPHONE.md](../../IPHONE.md) | 12970 |
 | [docs/ISLAND-1495.md](../../ISLAND-1495.md) | 34247 |
@@ -79,8 +81,9 @@
 | [docs/PALE-FACES.md](../../PALE-FACES.md) | 6307 |
 | [docs/PALE-FEEDING.md](../../PALE-FEEDING.md) | 8258 |
 | [docs/PALE-PERFORMANCE.md](../../PALE-PERFORMANCE.md) | 10066 |
-| [docs/PERFORMANCE-MISTAKES.md](../../PERFORMANCE-MISTAKES.md) | 31065 |
+| [docs/PERFORMANCE-MISTAKES.md](../../PERFORMANCE-MISTAKES.md) | 32143 |
 | [docs/PERFORMANCE.md](../../PERFORMANCE.md) | 47353 |
+| [docs/PHOTO-MODE.md](../../PHOTO-MODE.md) | 10390 |
 | [docs/PLACE-SOUND.md](../../PLACE-SOUND.md) | 4631 |
 | [docs/PLANTS.md](../../PLANTS.md) | 51879 |
 | [docs/RIVER-BATHING.md](../../RIVER-BATHING.md) | 5051 |
@@ -104,10 +107,10 @@
 | [docs/WHISTLE-HEARD.md](../../WHISTLE-HEARD.md) | 4120 |
 | [docs/WORLD-SERVICES-AND-SAVES.md](../../WORLD-SERVICES-AND-SAVES.md) | 3220 |
 | [docs/WORN-PATHS.md](../../WORN-PATHS.md) | 11643 |
-| [docs/WOUNDS.md](../../WOUNDS.md) | 15330 |
+| [docs/WOUNDS.md](../../WOUNDS.md) | 15812 |
 | [docs/distance-74.md](../../distance-74.md) | 20868 |
 | [docs/don-alvaro-meshy-handoff.md](../../don-alvaro-meshy-handoff.md) | 2114 |
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
 | [docs/opening-music.md](../../opening-music.md) | 2970 |
 | [docs/raid-four-80.md](../../raid-four-80.md) | 2833 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 102613 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 107472 |

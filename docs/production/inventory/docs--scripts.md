@@ -4,7 +4,7 @@
 
 | Path | Bytes |
 |---|---:|
-| [docs/scripts/README.md](../../scripts/README.md) | 10429 |
+| [docs/scripts/README.md](../../scripts/README.md) | 10715 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/Esmaru_A_Broken_Thread_Playable_Scene_and_Voice_Lines.docx](../../scripts/lisuna/day-01/a-broken-thread/Esmaru_A_Broken_Thread_Playable_Scene_and_Voice_Lines.docx) | 131315 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/README.md](../../scripts/lisuna/day-01/a-broken-thread/README.md) | 805 |
 | [docs/scripts/lisuna/day-01/a-broken-thread/dialogue.md](../../scripts/lisuna/day-01/a-broken-thread/dialogue.md) | 1771 |
@@ -102,6 +102,8 @@
 | [docs/scripts/mateo/ash-vale/four-men/README.md](../../scripts/mateo/ash-vale/four-men/README.md) | 2426 |
 | [docs/scripts/mateo/ash-vale/four-men/castilian-sounds.md](../../scripts/mateo/ash-vale/four-men/castilian-sounds.md) | 10541 |
 | [docs/scripts/mateo/ash-vale/four-men/dialogue.md](../../scripts/mateo/ash-vale/four-men/dialogue.md) | 7762 |
+| [docs/scripts/mateo/ash-vale/the-horses/README.md](../../scripts/mateo/ash-vale/the-horses/README.md) | 2937 |
+| [docs/scripts/mateo/ash-vale/the-horses/dialogue.md](../../scripts/mateo/ash-vale/the-horses/dialogue.md) | 12335 |
 | [docs/scripts/mateo/ash-vale/the-names-on-the-list/Esmaru_The_Names_on_the_List_ElevenLabs_for_iPhone.docx](../../scripts/mateo/ash-vale/the-names-on-the-list/Esmaru_The_Names_on_the_List_ElevenLabs_for_iPhone.docx) | 52105 |
 | [docs/scripts/mateo/ash-vale/the-names-on-the-list/Esmaru_The_Names_on_the_List_Playable_Scene_and_Voice_Lines.docx](../../scripts/mateo/ash-vale/the-names-on-the-list/Esmaru_The_Names_on_the_List_Playable_Scene_and_Voice_Lines.docx) | 67084 |
 | [docs/scripts/mateo/ash-vale/the-names-on-the-list/README.md](../../scripts/mateo/ash-vale/the-names-on-the-list/README.md) | 5148 |
