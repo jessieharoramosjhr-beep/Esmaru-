@@ -44,10 +44,10 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     console.log('   ', JSON.stringify(s)); ok(s.n > 3 && !s.w.length, 'what stands on the land stands on it (' + s.n + ')');
   }
 
-  const walk = async (x, z, tx, tz, ms) => { await go(x, z, tx, tz); await page.evaluate(() => window.__padAxis(1, -1)); await page.waitForTimeout(ms); await page.evaluate(() => window.__padAxis(1, 0)); await page.waitForTimeout(150); return J('[P.x,P.z,P.y]'); };
+  const walk = async (x, z, tx, tz, ms) => { await go(x, z, tx, tz); await G('(()=>{window.__near=99;clearInterval(window.__nt);window.__nt=setInterval(()=>{const p=window.__had;if(p)window.__near=Math.min(window.__near,Math.hypot(P.x-p.cx,P.z-p.cz))},8);return 1})()'); await page.evaluate(() => window.__padAxis(1, -1)); await page.waitForTimeout(ms); await page.evaluate(() => window.__padAxis(1, 0)); await page.waitForTimeout(150); return J('[P.x,P.z,P.y]'); };
   if (on('pad')) {
     const c = await J(`__stand('barrel',${at[0]},${at[1]})`); await page.waitForTimeout(300); const free = await J(`(()=>{const p=window.__had;return psolid[IDX(p.x,p.y,p.z)]})()`); ok(free === 0, 'its square is open ground');
-    let p = await walk(c[0] - 2.2, c[1], c[0], c[1], 3200), d = Math.hypot(p[0] - c[0], p[1] - c[1]); console.log('    straight at it', JSON.stringify(p), d.toFixed(2)); ok(d > .48 && d < .85, 'she stops at the staves of the cask, ' + d.toFixed(2) + ' m from its middle');
+    let p = await walk(c[0] - 2.2, c[1], c[0], c[1], 3200), d = await G('window.__near'); console.log('    straight at it', JSON.stringify(p), d.toFixed(2)); ok(d > .48 && d < .75, 'she comes up to the staves of the cask and no further, ' + d.toFixed(2) + ' m from its middle');
     p = await walk(c[0] - 2.2, c[1] + .72, c[0] + 2, c[1] + .72, 3600); console.log('    past it', JSON.stringify(p)); ok(p[0] > c[0] + .5, 'beside it she walks past, over the corner of its square');
     p = await walk(c[0] - 2.2, c[1] + .22, c[0] + 2, c[1] + .22, 5200); console.log('    half at it', JSON.stringify(p)); ok(p[0] > c[0] + .2, 'touching it with one shoulder she slides round it');
     const t = await J(`__stand('table',${at[0]},${at[1]})`); p = await walk(t[0], t[1] - 2.6, t[0], t[1], 3400); const e = await J(`(()=>{const b=Math.max(...PROP_TYPES.table.parts.map(q=>Math.abs(q[2])+q[5]/2));return b})()`); console.log('    the table', JSON.stringify(p), 'half as deep as', e); ok(p[1] < t[1] - e - .1 && p[1] > t[1] - e - .75, 'a table stops her at its edge');

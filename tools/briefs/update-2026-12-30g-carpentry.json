@@ -1,0 +1,89 @@
+{
+ "label": "E S M A R U   /   30 DECEMBER 2026   •   WHAT PEOPLE MAKE IS MADE OF PIECES",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "No smooth boxes: casks, tables, wells and beds",
+   "sections": [
+    [
+     "Jessie's direction, 30 December 2026",
+     "\"Get rid of any thing that looks like this\" (with a picture of the pale crate beside the Reed House)."
+    ],
+    [
+     "The rule",
+     "Nothing people made is one smooth block of one colour. A table is boards with gaps, each its own tone, on legs that are poles. A wall is stones. A roof is tiles or thatch with an edge. If a thing could be drawn with a single box, it is not finished."
+    ],
+    [
+     "The ship's cask",
+     "Oak staves of unequal width; split wooden hoops lying close together at both ends, tied with pale willow; no iron; hardly any belly; a merchant's mark cut in the bare middle. This is how casks of about 1500 looked on Iberian ships. Metal hoops belong to a later time.",
+     "qa/carpentry/a1-the-ships-cask.jpg"
+    ],
+    [
+     "The settlers at the landing",
+     "They came over in a canoe with casks, sacks and rope. They sleep on cut branches between two logs, with sailcloth and an undyed blanket, not in bedsteads."
+    ],
+    [
+     "The well",
+     "One roof, of boards. A round wall of field stones, two posts, a windlass, a rope, a staved bucket.",
+     "qa/carpentry/b6-well.jpg"
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "The supplies are in the ship's cask",
+   "sections": [
+    [
+     "What changed",
+     "The supply crate in the clearing is gone, in new games and old ones. What lay in it (an axe, food, lanterns, sticks, wheat) is in the cask that came off the ship. Whoever has not taken it yet opens the cask."
+    ],
+    [
+     "Whose things these are",
+     "Casks, tables, chests and the framed well are the Castilians'. The Keilan have clay, woven rush, stone, hide and wood that is hardly worked. Before the ships none of the settlers' things stand in the village."
+    ],
+    [
+     "What is real and what is ours",
+     "The cask follows measured casks from sixteenth-century wrecks. How the settlers laid out their camp is ours. Sources and gaps: docs/research/CASKS.md."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Walking among what people made",
+   "sections": [
+    [
+     "Close to things",
+     "She walks right up to the staves of a cask or the edge of a table and slides along them. Before, every thing filled the whole square it stood on, and she stopped at a wall she could not see."
+    ],
+    [
+     "Opening the cask",
+     "Look at the ship's cask and press the interact button: Open the ship's cask. Once."
+    ],
+    [
+     "Still to come",
+     "An empty cask that can be tipped and rolled, and a full one that cannot."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Boxes become pieces: source/main/055zzzzzzzzf-carpentry.js",
+   "sections": [
+    [
+     "How",
+     "Each list of boxes in PROP_TYPES is read once and turned into one mesh: boards, poles, stones, cloth, tiles, thatch, shrubs. New props need nothing: write the list as before. For something by hand add HH.made16.HAND[kind]."
+    ],
+    [
+     "Collision",
+     "HH.solid16.more takes a function that lays shapes round what a module built. The carpentry gives the pieces, so the square itself is open ground."
+    ],
+    [
+     "Cost",
+     "One new mesh a picture, instances after that. tests/carpentry.cjs (PART=cost) measures it."
+    ],
+    [
+     "Studio",
+     "Look at a kind with tools/photo/shoot.cjs before and after you change it."
+    ]
+   ]
+  }
+ }
+}
