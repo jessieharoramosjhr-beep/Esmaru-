@@ -46,11 +46,14 @@ HH.tools16 = (() => {
     o.wind = (y0, y1, turns, r, w, t, stuff, c, off) => { const n = max(8, floor(turns * 13)), P = [], N = []; for (let i = 0; i <= n; i++) { const u = i / n, h = u * turns * TW + y0 * 37, y = mix(y0, y1, u), R = r(y) + t * .35, m = off ? off(y) : [0, 0]; P.push([m[0] + cos(h) * R, y, m[1] + sin(h) * R]); N.push([cos(h), 0, sin(h)]); } o.band(P, N, w, t, stuff, c); };
     /* a head that lies across the haft. st: stations along x, each { x, t: top, b: bottom, z: half its thickness, p: how square, cv: how far the edge bows out, br } */
     o.head = (st, K, stuff, c) => { o.loft(st.map(s => { const r = [], f = (u, sg) => { const v = 2 * u - 1, z = s.z * pow(max(0, 1 - pow(abs(v), s.p || 6)), 1 / (s.p || 6)), y = mix(s.b, s.t, u), x = s.x + (s.cv ? s.cv * (1 - v * v) : 0); r.push([x, y, max(z, s.z * (s.e || .12)) * sg]); }; for (let j = 0; j <= K; j++) f(j / K, 1); for (let j = K; j >= 0; j--) f(j / K, -1); return r; }), stuff, c); };
-    o.done = () => { /* round where it is round, sharp where two faces meet at more than 38 degrees */
-      const F = T.map(t => crs(sub(t[1], t[0]), sub(t[2], t[0]))), U = F.map(nrm), at = new Map(), key = p => ((Math.round(p[0] * 2e4) + 8192) * 65536 + Math.round(p[1] * 2e4) + 32768) * 16384 + Math.round(p[2] * 2e4) + 8192, out = new Float32Array(T.length * 36); let k = 0;
-      T.forEach((t, i) => { for (let j = 0; j < 3; j++) { const q = key(t[j]); let l = at.get(q); if (!l) at.set(q, l = []); l.push(i); } });
-      T.forEach((t, i) => { for (let j = 0; j < 3; j++) { const p = t[j], n = [0, 0, 0]; for (const f of at.get(key(p))) if (dot(U[f], U[i]) > t[5]) { n[0] += F[f][0]; n[1] += F[f][1]; n[2] += F[f][2]; } const N = nrm(n), c = typeof t[4] === 'function' ? t[4](p, N) : t[4]; out.set([p[0], p[1], p[2], N[0], N[1], N[2], c[0][0], c[0][1], c[0][2], c[1] === undefined ? 1 : c[1], t[3], c[2] || 0], k); k += 12; } });
-      return out; };
+    /* round where it is round, sharp where two faces meet at more than 38 degrees. In slices: step(end) works until that time and says true when out is whole */
+    let F = null, U = null, at = null, k = 0, n = 0, ph = 0; const key = p => ((Math.round(p[0] * 2e4) + 8192) * 65536 + Math.round(p[1] * 2e4) + 32768) * 16384 + Math.round(p[2] * 2e4) + 8192;
+    o.step = end => { if (!ph) { F = []; U = []; at = new Map(); o.out = new Float32Array(T.length * 36); ph = 1; }
+      for (; ph === 1 && n < T.length; n++) { const t = T[n], f = crs(sub(t[1], t[0]), sub(t[2], t[0])); F.push(f); U.push(nrm(f)); for (let j = 0; j < 3; j++) { const q = key(t[j]); let l = at.get(q); if (!l) at.set(q, l = []); l.push(n); } if (!(n & 63) && performance.now() > end) { n++; return false; } }
+      if (ph === 1) { ph = 2; n = 0; }
+      for (; n < T.length; n++) { const t = T[n]; for (let j = 0; j < 3; j++) { const p = t[j], m = [0, 0, 0]; for (const f of at.get(key(p))) if (dot(U[f], U[n]) > t[5]) { m[0] += F[f][0]; m[1] += F[f][1]; m[2] += F[f][2]; } const N = nrm(m), c = typeof t[4] === 'function' ? t[4](p, N) : t[4], O = o.out; O[k++] = p[0]; O[k++] = p[1]; O[k++] = p[2]; O[k++] = N[0]; O[k++] = N[1]; O[k++] = N[2]; O[k++] = c[0][0]; O[k++] = c[0][1]; O[k++] = c[0][2]; O[k++] = c[1] === undefined ? 1 : c[1]; O[k++] = t[3]; O[k++] = c[2] || 0; } if (!(n & 31) && performance.now() > end) { n++; return n >= T.length; } }
+      return true; };
+    o.done = () => { while (!o.step(Infinity)); return o.out; };
     return o; }
   const span = (a, b, n) => { const r = []; for (let i = 0; i <= n; i++) r.push(a + (b - a) * i / n); return r; };
   const hold = r => y => y > -.075 && y < .075;   /* where the hand closes the haft is as thick as the fingers were solved for (GRIPS in 055t) */
@@ -194,7 +197,13 @@ void main(){vec3 N=normalize(vN),V=normalize(uEye-vP),al=vC,o=vO;float m=vX.y,ao
   const BUF = {}, Gm = new Float32Array(16), Mm = new Float32Array(16), ZERO = [0, 0, 0];
   const keyOf = w => { if (!w || !w.tool) return null; const t = w.tool.type, n = w.tool.tier | 0; if (w.id === 'ivuus16') return 'bone'; if (t === 'dagger') return 'dagger2'; if (t === 'club' || t === 'staff' || t === 'pole') return t; const k = t + cl(n, t === 'mace' ? 2 : 1, 3); return KIND[k] ? k : null; };
   M.keyOf = keyOf; M.KIND = KIND;
-  function mesh(k) { let b = BUF[k]; if (b !== undefined) return b; const t0 = performance.now(); try { const v = KIND[k]().done(); b = { b: gl.createBuffer(), n: v.length / 12 }; gl.bindBuffer(gl.ARRAY_BUFFER, b.b); gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW); M.tris[k] = b.n / 3; M.ms[k] = +(performance.now() - t0).toFixed(1); } catch (e) { bad(k, e); b = null; } return BUF[k] = b; }
+  /* what stands in her eight places is made beforehand, a few triangles in each picture; what is wanted before it is ready is finished at once */
+  const LOT = { k: '', o: null }; let look = 0; M.most = 0;
+  function put(k, v, ms) { const b = BUF[k] = { b: gl.createBuffer(), n: v.length / 12 }; gl.bindBuffer(gl.ARRAY_BUFFER, b.b); gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW); M.tris[k] = b.n / 3; M.ms[k] = +ms.toFixed(1); return b; }
+  function mesh(k) { const b = BUF[k]; if (b !== undefined) return b; const t0 = performance.now(); try { const o = LOT.k === k ? LOT.o : KIND[k](); if (LOT.k === k) { LOT.k = ''; LOT.o = null; } return put(k, o.done(), performance.now() - t0); } catch (e) { bad(k, e); return BUF[k] = null; } }
+  M.ahead = () => { if (M.err || !M.on) return; if (!LOT.k) { const it = hotbar[look = (look + 1) % hotbar.length], k = it && ITEMS[it] ? keyOf(ITEMS[it]) : null; if (!k || BUF[k] !== undefined || HH.slow16 && HH.slow16.busy && HH.slow16.busy()) return; }
+    const t0 = performance.now(); try { if (!LOT.k) { const k = keyOf(ITEMS[hotbar[look]]); LOT.o = KIND[k](); LOT.k = k; } else if (LOT.o.step(t0 + (S.phone1202 === true ? 1.2 : 2))) { const k = LOT.k, o = LOT.o; LOT.k = ''; LOT.o = null; put(k, o.out, 0); } } catch (e) { bad('ahead', e); LOT.k = ''; LOT.o = null; } const t = performance.now() - t0; if (t > M.most) M.most = t; };
+  HH.on('render:before', () => { M.ahead(); }, { id: 'tools16:ahead', owner: 'claude1' });
   M.mesh = mesh;
   function ready(vb, Lt, fog, near, far, caps, nc, G) {
     const p = prog(), u = p.u; gl.useProgram(p.p); const R = vb.r, U = vb.u, F = vb.f, o = vb.origin; Mm[0] = R[0]; Mm[1] = R[1]; Mm[2] = R[2]; Mm[4] = U[0]; Mm[5] = U[1]; Mm[6] = U[2]; Mm[8] = F[0]; Mm[9] = F[1]; Mm[10] = F[2]; Mm[12] = o ? o[0] : camEx; Mm[13] = o ? o[1] : camEy; Mm[14] = o ? o[2] : camEz; Mm[15] = 1; Mm[3] = Mm[7] = Mm[11] = 0;

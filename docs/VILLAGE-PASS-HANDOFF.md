@@ -5,10 +5,14 @@ Task 96 on [the work sheet](unfinished-work.md). Branch `claude/happy-thompson-z
 | Piece | Files | State |
 |---|---|---|
 | Dragon trees | `055zzzzzzzzc-old-dragon-tree.js`, [DRAGON-TREE.md](research/DRAGON-TREE.md) | live, 1.14.73 |
-| Pots, baskets, stones | `055zzzzzzzzd-loose-things.js`, [LOOSE-THINGS.md](research/LOOSE-THINGS.md), `tests/loose-things.cjs` | live, 1.14.75 |
-| Everything drawn from flat boxes, and the crate | `055zzzzzzzzf-carpentry.js`, [CASKS.md](research/CASKS.md), `tests/carpentry.cjs` | on the branch |
-| Throwing stones | `055zzzzzzzze-throwing.js` | on the branch, not tested |
-| What floats | `055zzzzzzzs-under-the-bank.js` (the land comes up to each house), `012` (stairs go into the earth, stepping stones lie on the land), `tools/place/floating.cjs` (finds it) | on the branch, the backs of three houses still open |
+| Pots, baskets, stones | `055zzzzzzzzd-loose-things.js`, [LOOSE-THINGS.md](research/LOOSE-THINGS.md), `tests/loose-things.cjs` | live, 1.14.76 |
+| Everything drawn from flat boxes, the crate, and the two carved stones | `055zzzzzzzzf-carpentry.js`, [CASKS.md](research/CASKS.md), [CARVED-STONES.md](research/CARVED-STONES.md), `tests/carpentry.cjs` | with 1.14.78 |
+| The ground round the houses, and walls that are solid where their stones are | `055zzzzzzzs-under-the-bank.js`, `012` (steps go into the earth, stepping stones lie on it), `055zzzzzl`, `038`, `tests/house-ground.cjs` | with 1.14.78 |
+| Her eye by a wall | `cameraSolve104` in `025-charlab-96-debug-harness.js` | with 1.14.78 |
+| Tools and weapons in the hand, first and third person | `055zzzzzzzzg-tools-in-hand.js`, [TOOLS.md](research/TOOLS.md), `tests/tools-in-hand.cjs` | with 1.14.78 |
+| Throwing stones | `055zzzzzzzze-throwing.js` | in the game but off (`?throw=on`), not tested |
+| Finding what floats | `tools/place/floating.cjs` | works; the village is clean |
+| The workbench | `tools/place/bench.cjs` | works |
 
 ## How it is worked
 
@@ -18,15 +22,15 @@ Task 96 on [the work sheet](unfinished-work.md). Branch `claude/happy-thompson-z
 
 ## Still to mend, seen in the pictures
 
-- Rocks and pebbles behind the Reed House at 160.3, 146.6 and 156.7, 149.6 that hang; single stones by six doors.
-- Gaps at the backs of the Potter's, the Reed House and the Weaver's: `under-the-bank` skips corners that touch the house's own hidden ground.
+- An old villager's cape stood up stiff behind his back while he crouched (Kellan Fen, seen on the workbench, where few pictures are drawn): look whether it happens in play.
+- People's own boxes: staff, log and stool in villagers' hands (`b106Geo` in `025`), lances and clubs of 013, dropped tools and tool pictures in the menu.
 - The hearth's smoke is grey cubes (`013` near line 241). Fire by day is cartoon red.
-- House banks like painted slabs with a hard edge at the door; hard-edged square ground tiles.
+- Bare felt-like turf on the slopes behind the Weaver's: it needs blades.
 - Grass through the spring's pool; its water flat and black. White tiles on the stream near 155, 135.
-- The spiral stone looks like an egg. A twin path with a strip of grass from the Reed House steps.
+- A twin path with a strip of grass from the Reed House steps.
 - Far trees show a dither grid; pine trunks look like brick.
 - Not looked at yet: rain, fog, wind, sound, villagers' movement, a phone.
 
 ## Next
 
-Carpentry: finish the test, put it on `main`. Then what floats, then throwing. Then Jessie's order: fire and light, the spring, the ground round the houses, signs of living, each house its own, weather that leaves marks, movement.
+Throwing: test it, switch it on. Then Jessie's order: fire and light, the spring, the ground round the houses (its grass), signs of living, each house its own, weather that leaves marks, movement. Then `docs/PLACE-PASS.md`, the guide for the other places.

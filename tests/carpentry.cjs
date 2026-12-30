@@ -16,7 +16,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   for (let i = 0; i < 8; i++) { const o = await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(b => b.getClientRects().length && /^(Back|Close|Keep|Later|Begin|Continue|Not now|Go on)/i.test(b.innerText.trim())); if (!b) return false; b.click(); return true; }); if (!o) break; await page.waitForTimeout(250); }
   await G(`(()=>{const o=render;window.__hold=true;render=function(){if(!window.__hold||window.__paint){window.__paint=false;return o.apply(this,arguments)}};setInterval(()=>{P.hp=Math.max(P.hp,60);P.stam=Math.max(P.stam||0,60);tod=.4},500);return 1})()`);
   const paint = async n => { for (let i = 0; i < n; i++) { await page.evaluate(() => { window.__paint = true; }); await page.waitForFunction(() => !window.__paint, null, { timeout: 120000 }); } };
-  const shot = async (name, n = 3) => { await paint(n); await page.screenshot({ path: path.join(OUT, name + '.jpg'), type: 'jpeg', quality: 88, timeout: 120000 }); };
+  /* the game changes the size of its picture now and then, and an emptied canvas is black: then once more */
+  const shot = async (name, n = 3) => { for (let k = 0; k < 4; k++) { await paint(n); const a = await G('gl.canvas.width'); await page.screenshot({ path: path.join(OUT, name + '.jpg'), type: 'jpeg', quality: 88, timeout: 120000 }); if (a === await G('gl.canvas.width') && fs.statSync(path.join(OUT, name + '.jpg')).size > 60000) break; } };
   const go = (x, z, tx, tz) => G(`(()=>{const y=terrainPoint111(${x},${z});P.x=${x};P.z=${z};P.y=(y===null?groundY(Math.floor(${x}),Math.floor(${z}))+1:y)+.01;P.vx=P.vy=P.vz=0;P.onGround=true;P.yaw=Math.atan2(-(${tx}-P.x),-(${tz}-P.z));P.pitch=-.32;return 1})()`);
   await page.waitForTimeout(1000);
   /* the settlers' things step aside while the island is still hers: for this test they are there */
@@ -62,6 +63,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
 
   if (on('look')) {
     let k = 0; for (const n of ['barrels', 'chest', 'table', 'haybale', 'market', 'well']) { const c = await J(`__stand('${n}',${at[0]},${at[1]})`); if (!c || typeof c === 'string') { console.log('    ' + n, c); continue; } const f = n === 'well' || n === 'market' ? 3.4 : 1.9; await go(c[0] - f * .75, c[1] + f, c[0], c[1]); await G('P.pitch=' + (f > 2 ? '-.12' : '-.5')); await shot('b' + ++k + '-' + n, 6); } await G('__unstand()');
+    /* the carved stones stand in the valley itself: from in front, where the grooves are */
+    for (const [name, q] of [['the-valleys-record', `(()=>{const p=props.find(p=>p.tid==='vale_record');return p?[p.cx,p.cz,p.visualYaw1??p.rot*Math.PI/2]:null})()`], ['the-stone-by-the-tree', `(()=>{const s=HH.made16.spiral;return s&&s.on!==false?[s.x,s.z,s.a]:null})()`]]) { const c = await J(q); if (!c || typeof c === 'string') { console.log('    ' + name, c); continue; } const f = 1.9; await go(c[0] + Math.sin(c[2]) * f, c[1] + Math.cos(c[2]) * f, c[0], c[1]); await G('P.pitch=-.45'); await shot('b' + (name[4] === 'v' ? 8 : 9) + '-' + name, 6); }
   }
   ok(!errors.length, 'no page errors ' + errors.slice(0, 3).join(' | ')); console.log(fails ? fails + ' FAILED' : 'ALL PASS');
   clearTimeout(T); await browser.close(); server.close(); process.exit(fails ? 1 : 0);

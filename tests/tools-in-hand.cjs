@@ -24,6 +24,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const IDS = await J(`Object.keys(ITEMS).filter(k=>ITEMS[k].tool&&/^(axe|pick|sword|mace|dagger|club|staff|pole|bow)$/.test(ITEMS[k].tool.type))`); console.log('    ' + IDS.join(' '));
 
   if (on('kinds')) {
+    /* what stands in her eight places is made beforehand, in slices: chosen, it is there at once */
+    { await G("hotbar[3]='sword_2';hotbar[4]='axe_2';hotbar[5]='club118';HH.tools16.most=0;1"); await page.waitForFunction(() => { window.__paint = true; return window.__fix111.ev("['sword2','axe2','club'].every(k=>HH.tools16.tris[k])"); }, null, { timeout: 120000, polling: 60 }).catch(() => {}); const r = await J("[['sword2','axe2','club'].map(k=>HH.tools16.tris[k]|0),+HH.tools16.most.toFixed(1),HH.tools16.err]"); console.log('    beforehand', JSON.stringify(r)); ok(r[0].every(n => n > 300) && r[1] < 12, 'three tools in her places were made before they were in the hand, the longest slice ' + r[1] + ' ms (two browsers on this machine)'); await G('hotbar[3]=hotbar[4]=hotbar[5]=null;1'); }
     const r = await J(`(()=>{const M=HH.tools16,o={};for(const id of ${JSON.stringify(IDS)}){const k=M.keyOf({...ITEMS[id],id});if(!k){o[id]=ITEMS[id].tool.type;continue}const m=M.mesh(k);o[id]=m?[k,m.n/3,M.ms[k]]:null}return{o,err:M.err}})()`); console.log('   ', JSON.stringify(r));
     const V = Object.entries(r.o); ok(!r.err && V.length >= 16 && V.every(([, v]) => v === 'bow' || v && v[1] > 300 && v[1] < 6000), 'every one of the ' + V.length + ' has its shape, none empty, none above 6,000 triangles'); ok(V.every(([, v]) => v === 'bow' || v[2] < 120), 'the slowest is made in ' + Math.max(...V.map(([, v]) => v === 'bow' ? 0 : v[2])) + ' ms, once');
   }
