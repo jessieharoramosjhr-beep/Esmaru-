@@ -8,7 +8,7 @@
    thumb), turned over (+ palm down, 0 thumb up)], in degrees, against the forearm. The arm may be held anywhere (p.reach): the wrist goes with it.
    What a hand can do (docs/HANDS.md, with the sources): every joint has its limits; the end joint goes with the middle one; a finger that bends takes its neighbour along, the ring and the little finger most; fingers cannot spread once they are bent;
    the wrist back closes the fingers a little, the wrist forward opens them.
-   THE FILM: Jessie's own right hand (IMG_2792, 30 Dec 2026, 23 seconds), every joint 30 times a second, read by tools/mocap/hand-film.py: the game's own hand laid into the picture. Only the numbers are here, never the film. The older recordings
+   THE FILM: Jessie's own right hand (IMG_2792, 30 Dec 2026, 23 seconds), every joint 30 times a second, read by tools/mocap/hand-film/: the game's own hand laid into the picture. Only the numbers are here, never the film. The older recordings
    (IMG_2510 to 2533) can be run through the same way.
    ============================================================ */
 (() => {
