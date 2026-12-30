@@ -6,10 +6,12 @@
 
 **Done**
 - 1.14.60: Avela, Ralena's sister, her husband and the raider have their own models in Ralena's memory of the raid (`055zzz7b`, `055zzz6zb`, `055zzz7k`, `055zzzl`).
-- @VERSION@: their clothes, and everybody else's of the same make, no longer let the body through; the Keilan women wear no undershirts. What was wrong and how it is held now: [CLOTHING.md](CLOTHING.md), "Clothes that nothing comes through".
+- 1.14.63: their clothes, and everybody else's of the same make, no longer let the body through; the Keilan women wear no undershirts. What was wrong and how it is held now: [CLOTHING.md](CLOTHING.md), "Clothes that nothing comes through".
 
 - Found by looking at the pictures of that, and mended with it: Avela's and the husband's waistband stood out in front (a trunk outline of half rings, `limbs`); the raider's trousers hung partly on his pelvis (`tools/wear/onlegs.py`); in the memory the old bodies
   stood in for one to three pictures and the raider's was made while he rowed away (`known`, `outline`, `meet`).
+
+- On the way: the shader book was brought up to date (left behind since 1.14.61); `tests/smoke.cjs` and `tests/wild-arrivals.cjs` know the sandbox by its new name; `tests/unseen-bodies.cjs` counts points that differ by more than one step.
 
 **Decisions**
 - The chest stays covered in every pose (Jessie, 24 December), so under a shawl worn alone lies a close piece of the shawl's own weave, with gussets at the armpits. Women without a shawl wear a narrow band. Under-18s keep the whole shift.

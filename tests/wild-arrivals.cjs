@@ -8,7 +8,7 @@ const ROOT = path.join(__dirname, '..', 'game');
 const TYPES = { '.mp4': 'video/mp4', '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.m4a': 'audio/mp4', '.mp3': 'audio/mpeg', '.css': 'text/css' };
 const MODE0 = process.argv[2] || 'The Heir’s Time';
 /* First Light and the Dark Path are one Story on the title now (055zz): "First Light" picks The Story; "The Dark Path" starts that route directly */
-const DARK = /^(The )?Dark Path$/i.test(MODE0), MODE = /^First Light$/i.test(MODE0) || DARK ? 'The Story' : MODE0;
+const DARK = /^(The )?Dark Path$/i.test(MODE0), MODE = /^First Light$/i.test(MODE0) || DARK ? 'The Story' : /^Empty Sandbox$/i.test(MODE0) ? 'Sandbox' : MODE0;   /* the title calls it Sandbox since 1.14.61 (055zzzzzzzn) */
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html';
   const f = path.join(ROOT, path.normalize(p)); if (!f.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
