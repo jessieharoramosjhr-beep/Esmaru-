@@ -8,7 +8,9 @@ HEAD_O=np.array([0.,1.775,.955])                         # where the skull turns
 _a=np.array([0.,-.743,.669]);HEAD_A=_a/np.linalg.norm(_a)     # along the face, from the poll to the lips
 HEAD_B=np.array([0.,HEAD_A[2],-HEAD_A[1]])               # out of the forehead
 def head(s,b,x=0.): return HEAD_O+HEAD_A*s+HEAD_B*b+np.array([x,0,0])
-EYE=head(.185,.004,.0840);EYER=.0212
+EYE=head(.185,.004,.0840);EYER=.0225
+def eyeframe(): u=lambda a: a/np.linalg.norm(a);ax=u(np.array([.90,.12,.42]));fw=HEAD_A*.829+HEAD_B*.559;fw=u(fw-ax*(fw@ax));up=np.cross(ax,fw);return ax,fw,(up if up[1]>0 else -up)      # out of the eye, toward its inner corner (34 degrees flatter than the face, from photographs), up
+EYEF=eyeframe()
 
 MID=[('pelvis',(0,1.300,-.480)),('loin',(0,1.300,-.280)),('back',(0,1.285,.000)),('chest',(0,1.230,.300)),
      ('neck1',(0,1.250,.500)),('neck2',(0,1.390,.670)),('neck3',(0,1.570,.815)),('head',tuple(HEAD_O)),('jaw',tuple(head(.090,-.050)))]

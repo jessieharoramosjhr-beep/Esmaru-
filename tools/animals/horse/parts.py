@@ -12,12 +12,11 @@ def ear(n=17,m=13):
     for k,th in ((0,.0016),(1,-.0016)):
         P=np.empty((n,m,3))
         for i in range(n):
-            a=v*cup[i];w=r[i]/max(np.sin(min(cup[i],1.5708)),.4);P[i]=O+D*(.178*u[i]-.014)+sd*(w*np.sin(a)*(1-.10*u[i]))[:,None]+hol*((w*(1-np.cos(a))-.026+.016*np.sin(u[i]*2.4)-.004*u[i]**3)[:,None])-sd*(.014*u[i]**2*1.0)
+            a=v*cup[i];w=r[i]/max(np.sin(min(cup[i],1.5708)),.4);P[i]=O+D*(.190*u[i]-.028)+sd*(w*np.sin(a)*(1-.10*u[i]))[:,None]+hol*((w*(1-np.cos(a))-.026+.016*np.sin(u[i]*2.4)-.004*u[i]**3)[:,None])-sd*(.014*u[i]**2*1.0)
             P[i]+=(_n(hol*np.cos(a)[:,None]-sd*np.sin(a)[:,None]))*th*(1-.6*u[i])
         g=_n(np.cross(np.gradient(P,axis=1),np.gradient(P,axis=0)));s=1 if (g[n//2,m//2]@hol)>0 else -1;g=g*s*(1 if k==0 else -1);V=P.reshape(-1,3);N_=g.reshape(-1,3);out.append((V,face(V,net(n,m),N_),N_,np.stack([np.repeat(u,m),np.tile(v*.5+.5,n)],1),k))
     return out
-def eyeframe(): ax=_n(np.array([.90,.12,.42]));fw=_n(HEAD_A-ax*(HEAD_A@ax));up=np.cross(ax,fw);return ax,fw,(up if up[1]>0 else -up)      # out of the eye, toward the nose, up
-def eye(r=12,c=22):
+def eye(r=18,c=32):
     """the ball, flattened behind, with the bulge of the cornea; uv = where on it seen along its own axis: the shader paints iris and pupil there"""
     ax,fw,up=eyeframe();V=[];U=[]
     for i in range(r):
