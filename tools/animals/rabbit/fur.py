@@ -36,4 +36,4 @@ def ears(u,ed,inn,n):
     return np.clip(.34+.14*n+rim*.6+tip*.65,0,1),np.clip(.40*S(.70,.9,ed)*S(.6,.3,u),0,1),np.zeros_like(u)
 _g.EARP=ears;_g.EARK=34;_g.SKIN=((.52,.37,.32),(.52,.37,.32));_g.zones=zones;paint=_g.paint
 # one coat each: two hair colours, dark, pale, how strong dark, pale and rust stand (the same numbers as RABBIT16 in the game)
-_g.COATS['rabbit']=((.275,.230,.185),(.610,.520,.405),(.070,.060,.052),(.86,.835,.785),.80,.95,.80,None);_g.COATS['hare']=((.375,.300,.215),(.760,.640,.470),(.070,.058,.050),(.90,.87,.80),.66,.95,.75,None);COATS=_g.COATS;colour=_g.colour
+_g.COATS['rabbit']=((.215,.160,.110),(.520,.410,.285),(.062,.050,.042),(.80,.765,.69),.80,.92,.78,None);_g.COATS['hare']=((.300,.220,.140),(.630,.500,.335),(.066,.052,.042),(.83,.79,.70),.68,.92,.70,None);COATS=_g.COATS;colour=_g.colour

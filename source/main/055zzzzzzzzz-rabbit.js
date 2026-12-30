@@ -5,7 +5,7 @@
    How it moves [S: RABBITS.md 4]: never a walk. Both hind feet push and land together, the fore feet come down one after the other; slowly, it creeps: fore feet forward, then the rump follows. Faster, the back bends and stretches
    and there are moments with no foot on the ground. What it does when nobody disturbs it: crops grass, creeping; sits with its back round and its long hind feet flat; sits up and looks; washes its face with both paws; lies down.
    Somebody near: it stops, ears up. Nearer, it presses itself to the ground, ears flat. Then it thumps with its hind feet (054) and runs, the white of its tail showing.
-   The hand-built rabbit of 054 and 054e and the hare of 011 are gone. Costs as the goat, on a smaller scale: 13,700 triangles within 3.4 m, 3,700 to 11 m, 880 beyond; most of the time it is the last. */
+   The hand-built rabbit of 054 and 054e and the hare of 011 are gone. Costs as the goat, with every distance at .45: the body is 13,700 triangles within 3.4 m, 3,700 to 11 m, 880 beyond, where it is nearly always; the loose fur adds up to 49,000 at arm's length and none beyond 4.5 m (2.7 m on a phone, and there less than half as much). */
 {
   /* how it holds itself. All lengths in the measures of the grown rabbit's file (four times life), K: how long this one's legs are against that */
   const SIT = [-.208, .34, 2.4], UP = [-.012, 1.02, .6], WASH = [-.085, .62, 1.2], FLAT = [-.235, .10, 1.5], CREEP = [-.075, .03, .75], K_ = r => r.hip / .56;
@@ -48,10 +48,10 @@
   const RABBIT16 = window.RABBIT16 = HERD16({
     id: 'rabbit16', name: 'rabbit', type: 'rabbit', types: ['rabbit', 'hare72'], file: 'rabbit', kinds: ['rabbit', 'hare', 'kit'], far: .45, mud: 9, hop,
     /* two hair colours, the dark marking, pale hair, patches (none); how strong dark, pale and rust stand (tools/animals/rabbit/fur.py has the same numbers). Grey-brown; browner; paler, as in the dry south; black, a few in a hundred [S: RABBITS.md 2]; the hare */
-    coats: { grey: [[.275, .230, .185], [.610, .520, .405], [.070, .060, .052], [.86, .835, .785], [0, 0, 0], .80, .95, .80, 0, 1, 0], brown: [[.262, .205, .155], [.590, .480, .355], [.066, .055, .046], [.86, .825, .76], [0, 0, 0], .78, .95, .80, 0, 1, 0],
-      pale: [[.375, .325, .260], [.735, .655, .525], [.110, .095, .080], [.89, .865, .815], [0, 0, 0], .66, .95, .75, 0, 1, 0], black: [[.060, .054, .050], [.150, .132, .118], [.035, .032, .030], [.23, .205, .185], [0, 0, 0], .80, .75, .30, 0, 1, 0],
-      hare: [[.375, .300, .215], [.760, .640, .470], [.070, .058, .050], [.90, .87, .80], [0, 0, 0], .66, .95, .75, 0, 1, 0] },
-    skin: [[.330, .225, .195], [.560, .395, .345]], iris: [[.105, .055, .030], [.215, .125, .068]], pupil: -.50, lev: 0, horn: [.5, .30, 0],
+    coats: { grey: [[.215, .160, .110], [.520, .410, .285], [.062, .050, .042], [.80, .765, .69], [0, 0, 0], .80, .92, .78, 0, 1, 0], brown: [[.215, .148, .094], [.510, .382, .245], [.060, .046, .036], [.80, .755, .67], [0, 0, 0], .78, .92, .82, 0, 1, 0],
+      pale: [[.280, .220, .155], [.600, .495, .355], [.082, .066, .052], [.82, .785, .71], [0, 0, 0], .68, .92, .74, 0, 1, 0], black: [[.060, .054, .050], [.150, .132, .118], [.035, .032, .030], [.23, .205, .185], [0, 0, 0], .80, .75, .30, 0, 1, 0],
+      hare: [[.300, .220, .140], [.630, .500, .335], [.066, .052, .042], [.83, .79, .70], [0, 0, 0], .68, .92, .70, 0, 1, 0] },
+    skin: [[.330, .225, .195], [.560, .395, .345]], iris: [[.105, .055, .030], [.215, .125, .068]], pupil: -.50, lev: 0, horn: [.5, .30, .55],
     /* right fore, left fore, right hind, left hind: when each comes down. Creeping; hopping; running */
     beat: [[0, .16, .56, .56], [.50, .62, 0, 0], [.50, .63, 0, .03]], gaits: [1.2, .9, 4.4, 3.7], lam: 3.0, duty: [.64, .06], swing: .26, hi: [.050, .10, .17, .85], cud: 0,
     toe: .034, fall: .24, axes: [.555, .685, .315], ps: [1, .872, 1.77], lay: .150, press: .03, jaw: .05, eat: -.38, reach: -1.5, dip: [.02, .05, .16], drop: .385, tug: 7.5, lip: [0, -.162, -.150], arch: 0,
@@ -86,7 +86,7 @@ float isTail(vec3 q){return step(.432,q.z)*step(.50,q.y);}
       sm_[0] = C.head > .7 ? .8 : q > .85 ? .3 : 0; sm_[1] = C.feet >= 1 ? 4 : Math.min(4, Math.floor(C.feet * 4 + .05)); sm_[3] = C.tail > .6 ? 1 : 0; sm_[2] = C.gut;
     },
     O: { len: .88, girth: .20, belly: .54, leg: .36, legR: .035, neck: .12, neckR: .08, head: .24, headR: .08 }, real: { len: .25, girth: .057, belly: .15, leg: .10, legR: .010, neck: .035, neckR: .023, head: .07, headR: .024 }, reals: { hare72: { len: .32, girth: .068, belly: .22, leg: .17, legR: .012, neck: .05, neckR: .025, head: .09, headR: .026 } },
-    flesh: 'small', meat: ['vec3(.460,.225,.200)', 'vec3(.620,.360,.320)', 'vec3(.745,.630,.625)', 'vec3(.820,.750,.665)', '.74,1.05'],   // pale pink under a thin silvery skin [054e, after Jessie's video]
+    flesh: 'small', meat: ['vec3(.390,.182,.160)', 'vec3(.530,.298,.262)', 'vec3(.650,.548,.540)', 'vec3(.735,.668,.590)', '.74,1.05'],   // pale pink under a thin silvery skin [054e, after Jessie's video]
     prof: [[-.5, .60, .55, 1.05], [-.32, .79, .64, 1.01], [-.14, .80, .68, .98], [0, 1.0, .73, 1.01], [.14, 1.19, .78, 1.02], [.32, 1.06, .75, 1.01], [.45, .70, .60, .98], [.5, .42, .40, .97]],
     live(api) {
       /* it goes a short way and stays long. Now and then it creeps on while it eats [S: RABBITS.md 5] */
