@@ -106,6 +106,6 @@ HH.horsefolk16 = (() => {
   let slow = 0; const WHO = ['Battista', 'Gil', 'Oren Clay', 'Bram Vale'];
   function tick(d) { const dt = typeof d === 'number' && d < 1 ? d : .016; if (!running) return; try { if (T.b) touchTick(dt); if ((slow -= dt) > 0) return; slow = .5; if (!on() || IN.on || inMenu || P.riding || CB.lock) return; const f = F(); for (const n of WHO) { if (f.hail[n]) continue; const e = X.person(n); if (!e || e.hidden || e.v.sleeping || dist(e, P) > 8 || Math.abs(e.y - P.y) > 3) continue; const t = topic(e); if (!t || !t.h) continue; f.hail[n] = 1; try { faceTo(e, P.x - e.x, P.z - e.z, 20, 1); } catch (_) {} npcSay(e, t.h, 4200); break; } } catch (e) { bad(e, 'tick'); } }
   HH.on('vibeTick:before', tick, { id: 'tick@horsefolk16', owner: 'claudeB' });
-  return { V, T, F, MORE, say, answer, leave, end, note, log, keep, on, topic, touch, give, grass, yours, tick };
+  return { V, T, PT, F, MORE, say, answer, leave, end, note, log, keep, on, topic, touch, give, grass, yours, tick };
 })();
 /* ===================== [THE HORSES' PEOPLE] END ===================== */
