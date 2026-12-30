@@ -4,6 +4,12 @@
 
 | Path | Bytes |
 |---|---:|
+| [game/characters/animals/goat-coat.astz](../../../game/characters/animals/goat-coat.astz) | 2069502 |
+| [game/characters/animals/goat-coat.jpg](../../../game/characters/animals/goat-coat.jpg) | 2371024 |
+| [game/characters/animals/goat-paint.astz](../../../game/characters/animals/goat-paint.astz) | 2964528 |
+| [game/characters/animals/goat-paint.jpg](../../../game/characters/animals/goat-paint.jpg) | 3281191 |
+| [game/characters/animals/goat.bin](../../../game/characters/animals/goat.bin) | 2079376 |
+| [game/characters/animals/goat.json](../../../game/characters/animals/goat.json) | 3608 |
 | [game/characters/animals/horse-coat.astz](../../../game/characters/animals/horse-coat.astz) | 2810544 |
 | [game/characters/animals/horse-coat.jpg](../../../game/characters/animals/horse-coat.jpg) | 2009893 |
 | [game/characters/animals/horse-paint.astz](../../../game/characters/animals/horse-paint.astz) | 2747744 |
@@ -405,7 +411,7 @@
 | [game/characters/people/willa-reed-skin.jpg](../../../game/characters/people/willa-reed-skin.jpg) | 73777 |
 | [game/characters/people/willa-reed.bin](../../../game/characters/people/willa-reed.bin) | 2029576 |
 | [game/characters/people/willa-reed.json](../../../game/characters/people/willa-reed.json) | 2392 |
-| [game/characters/pressed.json](../../../game/characters/pressed.json) | 5279 |
+| [game/characters/pressed.json](../../../game/characters/pressed.json) | 5394 |
 | [game/characters/sofia/albedo.png](../../../game/characters/sofia/albedo.png) | 184 |
 | [game/characters/sofia/mesh.bin](../../../game/characters/sofia/mesh.bin) | 2603520 |
 | [game/characters/sofia/model.json](../../../game/characters/sofia/model.json) | 1533 |
