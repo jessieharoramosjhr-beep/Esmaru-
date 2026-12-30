@@ -76,6 +76,7 @@ def make(A):
     a=np.linspace(0,2*pi,33);br.append(strap(A,hp(0*a+.372,0*a-.030,0.),ha(a),A1,.020,off,0,far=.25,thick=.003))                                         # noseband
     a=np.linspace(-1.55,1.55,23);s=.074-.030*np.abs(a)/1.55;br.append(strap(A,hp(s,0*a-.020,0.),ha(a),A1,.019,off,0,far=.25,thick=.003))                  # browband
     a=np.linspace(-2.35,2.35,31);s=-.018+.060*S(.6,1.6,np.abs(a));br.append(strap(A,hp(s,0*a-.035,0.),ha(a),A1,.021,off+.001,0,far=.30,thick=.003))                 # behind the ears
+    a=np.linspace(1.5,2*pi-1.5,29);t=np.minimum(a,2*pi-a);s=.048+.075*S(1.5,3.0,t);br.append(strap(A,hp(s,0*a-.050,0.),ha(a),A1,.015,off+.004*S(1.8,2.6,t),0,far=.34,thick=.003))   # throat
     path=X([[.046,-.030],[.12,-.052],[.21,-.066],[.30,-.066],[.372,-.056],[.430,-.056],[.468,-.060]]);q=np.linspace(0,1,26);cs=np.r_[0,np.cumsum(np.linalg.norm(np.diff(path,axis=0),axis=1))];cs/=cs[-1]
     s_,b_=np.interp(q,cs,path[:,0]),np.interp(q,cs,path[:,1]);O=hp(s_,b_,0.);tw=_n(np.gradient(O,axis=0));w=np.stack([0*q,-tw[:,2],tw[:,1]],1);c=onskin(A,O,np.tile(X([[1.,0,0]]),(26,1)),off,.2)
     v=np.linspace(-1,1,5);P=np.empty((26,5,3))
@@ -108,7 +109,6 @@ def make(A):
     a=np.linspace(0,2*pi,41)[:-1];nose=onskin(A,hp(0*a+.335,0*a-.030,0.),ha(a),.0062,.25);H_=[pipe(nose,.0068,4,6,True)]
     a=np.linspace(-1.58,1.58,29);s=-.018+.064*S(.6,1.58,np.abs(a));H_.append(pipe(onskin(A,hp(s,0*a-.035,0.),ha(a),.0062,.30),.0068,4,6))
     q=np.linspace(0,1,24);s_=.046+q*(.335-.046);b_=np.interp(q,[0,.3,.65,1],[-.030,-.058,-.070,-.062]);side=onskin(A,hp(s_,b_,0.),np.tile(X([[1.,0,0]]),(24,1)),.0062,.2);H_+=both([pipe(side,.0068,4,6)])
-    a=np.linspace(1.5,2*pi-1.5,29);t=np.minimum(a,2*pi-a);s=.048+.075*S(1.5,3.0,t);H_.append(pipe(onskin(A,hp(s,0*a-.050,0.),ha(a),.0062+.010*S(1.8,2.6,t),.34),.0060,4,6))
     chin=nose[20];dn=-HEAD_B;H_+=[ring(chin+dn*.010,HEAD_A,X([1.,0,0]),.012,.0085,4),pipe(np.stack([chin+dn*k for k in (.004,.014,.024,.036)]),[.010,.0135,.0125,.008],4,7)]
     o['halter']=H_;o['_knot']=chin+dn*.036
     return o,rein
