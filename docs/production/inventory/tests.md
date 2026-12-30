@@ -82,7 +82,7 @@
 | [tests/first-touch.cjs](../../../tests/first-touch.cjs) | 11756 |
 | [tests/flat-shore.cjs](../../../tests/flat-shore.cjs) | 3417 |
 | [tests/fog-lite.cjs](../../../tests/fog-lite.cjs) | 8783 |
-| [tests/four-doors.cjs](../../../tests/four-doors.cjs) | 19929 |
+| [tests/four-doors.cjs](../../../tests/four-doors.cjs) | 20151 |
 | [tests/gil.cjs](../../../tests/gil.cjs) | 14403 |
 | [tests/gl-memory.cjs](../../../tests/gl-memory.cjs) | 10510 |
 | [tests/going-home-parts.cjs](../../../tests/going-home-parts.cjs) | 35249 |
@@ -105,6 +105,7 @@
 | [tests/her-shore.cjs](../../../tests/her-shore.cjs) | 4490 |
 | [tests/himal.cjs](../../../tests/himal.cjs) | 16237 |
 | [tests/holding-house.cjs](../../../tests/holding-house.cjs) | 13605 |
+| [tests/horse-look.cjs](../../../tests/horse-look.cjs) | 11198 |
 | [tests/houses-check.cjs](../../../tests/houses-check.cjs) | 5227 |
 | [tests/hunger-body.cjs](../../../tests/hunger-body.cjs) | 24570 |
 | [tests/island-life.cjs](../../../tests/island-life.cjs) | 3188 |
@@ -177,7 +178,7 @@
 | [tests/pale-bodies.cjs](../../../tests/pale-bodies.cjs) | 9061 |
 | [tests/pale-household.cjs](../../../tests/pale-household.cjs) | 1010 |
 | [tests/pale-performance.cjs](../../../tests/pale-performance.cjs) | 27164 |
-| [tests/pale-voice.cjs](../../../tests/pale-voice.cjs) | 16575 |
+| [tests/pale-voice.cjs](../../../tests/pale-voice.cjs) | 17280 |
 | [tests/pale-walk.cjs](../../../tests/pale-walk.cjs) | 9513 |
 | [tests/paths-check.cjs](../../../tests/paths-check.cjs) | 10227 |
 | [tests/people-look.cjs](../../../tests/people-look.cjs) | 13708 |
@@ -200,6 +201,7 @@
 | [tests/rooted-plants.cjs](../../../tests/rooted-plants.cjs) | 9726 |
 | [tests/round-up.cjs](../../../tests/round-up.cjs) | 4580 |
 | [tests/scent.cjs](../../../tests/scent.cjs) | 7207 |
+| [tests/screen-edge.cjs](../../../tests/screen-edge.cjs) | 4880 |
 | [tests/ship-watch.cjs](../../../tests/ship-watch.cjs) | 1588 |
 | [tests/shore-rest.cjs](../../../tests/shore-rest.cjs) | 2373 |
 | [tests/short-hair-wind.cjs](../../../tests/short-hair-wind.cjs) | 2379 |

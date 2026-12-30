@@ -20,8 +20,10 @@ from concurrent.futures import ProcessPoolExecutor
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'game', 'characters'))
 LIST = os.path.join(ROOT, 'pressed.json')
-SETS = ['people/*.jpg', 'lisuna/*-1k.jpg', 'hands/*.jpg', 'wear/*-fold.jpg']
+SETS = ['animals/*.jpg', 'people/*.jpg', 'lisuna/*-1k.jpg', 'hands/*.jpg', 'wear/*-fold.jpg']
 RULES = [(8, 40.0), (6, 37.5), (5, 36.0)]      # block size, the likeness it has to reach
+# The horse's two pictures are hair beside hair, data in three colours; what differs is single hairs. Twin and JPG side by side, eye, muzzle and coat, look the same (30 Dec 2026, work sheet 91): 42 MB on the chip become 7.
+HAIR = {'animals/horse-': [(5, 31.0)]}
 
 
 def fingerprint(path):
@@ -36,7 +38,7 @@ def press(name):
     if min(im.size) < 64 or any(n & (n - 1) for n in im.size):
         return name, None, 'size %dx%d' % im.size
     want = np.asarray(im).astype(np.float32); swz = A.ASTCSwizzle.from_str('RGBA'); why = ''
-    for block, least in RULES:
+    for block, least in next((r for k, r in HAIR.items() if name.startswith(k)), RULES):
         ctx = A.ASTCContext(A.ASTCConfig(A.ASTCProfile.LDR, block, block, 1, 60, 0))
         enc = lambda p: ctx.compress(A.ASTCImage(A.ASTCType.U8, p.width, p.height, 1, p.convert('RGBA').tobytes()), swz)
         top = enc(im); out = A.ASTCImage(A.ASTCType.U8, im.width, im.height, 1); ctx.decompress(top, out, swz)
