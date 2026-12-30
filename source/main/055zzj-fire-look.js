@@ -312,7 +312,8 @@ HH.on('drawProps:gate', function () {
     if (p._lv !== worldVer) { p._lv = worldVer; p._sun = sunFrac(Math.floor(p.cx), p.y + 1, Math.floor(p.cz)); p._bl = blight[IDX(clamp(Math.floor(p.cx), 0, SX - 1), clamp(p.y, 0, SY - 1), clamp(Math.floor(p.cz), 0, SZ - 1))] / 10; }
     const a = p.visualYaw1 ?? p.rot * Math.PI / 2, c = Math.cos(a), s = Math.sin(a); const fire = fl && FL16.flamePart(p.t, p.tid) && (p.cx - camEx) ** 2 + (p.cz - camEz) ** 2 < 61 * 61;
     const made = HH.made16 && HH.made16.on && HH.made16.take(p);   /* 055zzzzzzzzf builds it out of real pieces: only what glows is left for here */
-    for (const qp of p.t.parts) { if (made && !qp[7]) continue; if (fire && qp[7]) { const col = qp[6]; if (col && col[0] >= .8 && col[2] <= .5) { hid++; continue; } } const lx = qp[0], lz = qp[2], col = qp[6];
+    for (const qp of p.t.parts) { if (made && (!qp[7] || HH.made16.dark[p.tid])) continue; if (fire && qp[7]) { const col = qp[6]; if (col && col[0] >= .8 && col[2] <= .5) { hid++; continue; } } const lx = qp[0], lz = qp[2], col = qp[6];
+      if (made) { ibAdd('made16glow', p.cx + c * lx + s * lz, p.y + qp[1] + (p._my16 || 0), p.cz - s * lx + c * lz, a, qp[3] * .82, qp[4] * .86, qp[5] * .82, col[0] * .86, col[1] * .62, col[2] * .34, 1, 1, p._sun, p._bl); continue; }
       ibAdd('cube', p.cx + c * lx + s * lz, p.y + qp[1], p.cz - s * lx + c * lz, a, qp[3], qp[4], qp[5], col[0], col[1], col[2], 1, qp[7] ? 1 : 0, p._sun, p._bl); } }
   /* campfire blocks: eight stones round a coal bed and two crossed logs; burnt black when the fire is out */
   const cfb = BID.campfire; let ncf = 0; if (cfb) { if (!FL16.O.cfScan) { FL16.O.cfScan = true; for (let i = 0; i < world.length; i++) if (world[i] === cfb) FL16.O.cf.add(i); }
