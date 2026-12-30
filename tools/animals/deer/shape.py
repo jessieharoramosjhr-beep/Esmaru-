@@ -50,6 +50,7 @@ def describe(buck=True):
     cone('head',h(.026,.0200,.0240),h(.024,.0290+.015*B,.0265+.0020*B),.0130+.0030*B,.0095+.0035*B,.018)                      # the stalk an antler stands on; a hind has only the swelling
     ell('jaw',h(.054,-.0370,.0320),(.0115,.0290,.0330),pit,.026)                    # chewing muscle
     cone('jaw',h(.060,-.0640,.0175),h(.162,-.0440,.0110),.0095,.0082,.018)          # the branch of the lower jaw
+    cone('jaw',h(.074,-.0420,.0300),h(.158,-.0345,.0150),.0140,.0098,.022)          # the cheek: flesh fills the hollow between cheekbone and jaw
     ell('jaw',h(.190,-.0362,.0040),(.0165,.0100,.0215),pit,.012)                    # lower lip and chin
     ell('head',h(.196,-.0060,.0150),(.0125,.0130,.0170),pit,.010)                   # wing of the nose
     ell('head',h(.197,-.0225,.0100),(.0155,.0105,.0165),pit,.016)                   # upper lip

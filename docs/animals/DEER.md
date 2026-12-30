@@ -18,5 +18,9 @@ Work sheet 95. **[S]** sourced, **[G]** a game inference. Most lines come from s
 - On the watch it stands with the head upright **[S]** ([Durham](https://durham-repository.worktribe.com/OutputFile/1210606)); more so where it is disturbed and far from cover **[S]** ([Jayakody 2008](https://researchonline.jcu.edu.au/42540/1/42540%20Jayakody%20et%20al%202008.pdf)).
 - Black-tailed deer, another species, hold the tail up in flight **[S]** ([AGRIS](https://agris.fao.org/search/en/records/65dfe7ac4c5aef494fe68aec)).
 
-## 4. Gaps
-No measured stride or gait numbers for red deer, no flight distance, no good source for the alarm bark and the stiff-legged bounce, no shoulder height for the Barbary stag itself.
+## 4. Gaps and what the game makes of them
+- **The game's own [G]:** antlers fall in early spring, grow through the summer and are whole from autumn on (red deer in general do so; no page read for the Barbary kind's months). A few hinds follow one of them; a calf goes with them from spring to autumn. They see somebody at 26 m, run from a runner at 18 m and from a walker at 11 m, at about 7 m/s, all when one goes; then they stop and look back. The big stag roars in autumn.
+- No measured stride or gait numbers for red deer, no flight distance, no good source for the alarm bark and the stiff-legged bounce, no shoulder height for the Barbary stag itself.
+
+## 5. In the game
+`source/main/055zzzzzzzzzz-deer.js` (`DEER16`), made with `tools/animals/deer` (README there), tested by `tests/deer-look.cjs` and `tests/deer-world.cjs`.

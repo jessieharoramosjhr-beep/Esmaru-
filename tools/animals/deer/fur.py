@@ -47,4 +47,4 @@ def hornpaint(u,v,w,h):
 _g.hornpaint=hornpaint;_g.EARS=(.88,.10);_g.EARK=12;_g.HOOFD,_g.HOOFK=.86,.50;_g.SKIN=((.105,.090,.085),(.105,.090,.085))
 _g.zones=zones;paint=_g.paint
 # one coat: two hair colours, dark, pale, how strong dark, pale and rust stand (the same numbers as DEER16 in the game)
-_g.COATS['stag']=((.165,.110,.072),(.375,.262,.170),(.058,.042,.034),(.66,.535,.375),.80,.90,.85,None);_g.COATS['hind']=((.205,.130,.080),(.440,.300,.188),(.070,.050,.038),(.72,.60,.44),.72,.90,.85,None);COATS=_g.COATS;colour=_g.colour
+_g.COATS['stag']=((.165,.110,.072),(.375,.262,.170),(.058,.042,.034),(.66,.535,.375),.80,.90,.85,None);_g.COATS['hind']=((.182,.124,.080),(.368,.266,.172),(.066,.049,.038),(.66,.55,.41),.74,.90,.85,None);COATS=_g.COATS;colour=_g.colour

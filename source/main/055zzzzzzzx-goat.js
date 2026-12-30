@@ -93,7 +93,7 @@ void main(){r0=r1=r2=vec4(0.);jt(aJ.x,aW.x);jt(aJ.y,aW.y);jt(aJ.z,aW.z);jt(aJ.w,
 float gH(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
 float gN(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec2 e=vec2(0.,1.);return mix(mix(mix(gH(i),gH(i+e.yxx),f.x),mix(gH(i+e.xyx),gH(i+e.yyx),f.x),f.y),mix(mix(gH(i+e.xxy),gH(i+e.yxy),f.x),mix(gH(i+e.xyy),gH(i+e.yyy),f.x),f.y),f.z);}
 vec3 tint(vec4 m,vec3 q){vec3 c=mix(uCo[0],uCo[1],m.z);c*=1.+(m.w-.5)*uK.z*vec3(.34,-.02,-.36);
- if(uPa.x<0.){vec2 g=q.zy*vec2(19.,20.);g.x+=.5*mod(floor(g.y),2.);vec3 i=vec3(floor(g),q.x>0.?1.:2.)+floor(uPa.y);vec2 f=fract(g)-.5-(vec2(gH(i),gH(i+7.))-.5)*.44;c=mix(c,uCo[4]*(.72+.55*m.z),smoothstep(.05,-.05,length(f)-uK.w*(.65+.7*gH(i+3.))+(m.z-.5)*.12)*smoothstep(-uPa.x,.03-uPa.x,q.y)*smoothstep(-.34,-.27,q.z));}   // a fawn's: round, in rows, on the back and the flanks only
+ if(uPa.x<0.){vec2 g=q.zy*vec2(19.,20.);g.x+=.5*mod(floor(g.y),2.);vec3 i=vec3(floor(g),q.x>0.?1.:2.)+floor(uPa.y);vec2 f=fract(g)-.5-(vec2(gH(i),gH(i+7.))-.5)*.62;f*=vec2(.8+.5*gH(i+5.),1.);c=mix(c,uCo[4]*(.66+.6*m.z),smoothstep(.07,-.07,length(f)-uK.w*(.5+.9*gH(i+3.))+(m.z-.5)*.24)*smoothstep(-uPa.x,.03-uPa.x,q.y)*smoothstep(-.34,-.27,q.z));}   // a fawn's: round, in rows, on the back and the flanks only
  else if(uK.w>0.){vec3 s=vec3(q.x,q.y,q.z)*uPa.x+uPa.y;float n=gN(s)*.55+gN(s*2.1+3.)*.29+gN(s*4.3+7.)*.16;c=mix(c,uCo[4]*(.72+.55*m.z),smoothstep(-.03,.03,uK.w-n+(m.z-.5)*.16));}
  c=mix(c,uCo[2]*(.55+m.z),m.x*uK.x);return mix(c,uCo[3]*(.76+.42*m.z),m.y*uK.y);}`;
   /* light on hair: it goes along the hair, not off a plane [S: Kajiya and Kay 1989], and a coat is soft at its edge. The paint has no shade in it: all of that comes from here */
