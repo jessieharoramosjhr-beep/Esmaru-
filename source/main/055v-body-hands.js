@@ -370,6 +370,11 @@ const BHANDS = { on: true, built: 0, failed: 0, err: null, st: new Map(), lastPr
     for (let f = 0; f < 5; f++) for (let j = 0; j < 4; j++) { const o = f * 4 + j; goal[o] += (sh[f][j] - goal[o]) * k * (s === lead ? 1 : .8); if (f && j < 2) goal[o] += ready * .16; }
     return k;
   }
+  /* twenty numbers written into the finger bones as they are: no spring, no life of its own, no mending of a recording. For whoever sets a hand by hand (the studio, 06e-hands). side: 0 left, 1 right */
+  B.put = function (L, D, side, a) { const sd = side ? 1 : -1, base = side ? 41 : 26, J = layOf(D)[side], X = AX[side];
+    for (let f = 1; f < 5; f++) { const g = f * 4, fan = a[g + 3] * (1 - ez((a[g] - .5) / .9)); for (let k = 0; k < 3; k++) { const q = J[f][k], i = base + f * 3 + k; if (k) { const p = J[f][k - 1]; hTRS(L[i], q[0] - p[0], q[1] - p[1], q[2] - p[2], 0, 0, -sd * a[g + k]); } else hTRS(L[i], q[0], q[1], q[2], fan, 0, -sd * a[g]); } }
+    rotTo(R1, X.A, a[1]); rotTo(R2, X.F, a[0]); bone3(L[base], R1, R2, J[0][0][0], J[0][0][1], J[0][0][2]);
+    for (let k = 1; k < 3; k++) { const q = J[0][k], p = J[0][k - 1]; rotTo(R1, X.F, a[k + 1]); bone3(L[base + k], R1, null, q[0] - p[0], q[1] - p[1], q[2] - p[2]); } };
   const newState = () => ({ a: new Float32Array(20), v: new Float32Array(20), t: 0, seen: 0, kind: '', at: 0, wf: 0, pitch: 0, om: 0, on: false });
   const oldWrite = rig97WriteFingers;
   rig97WriteFingers = function (L, D, o, t, dn, far) {

@@ -71,7 +71,35 @@ something solid was over that one square of ground, and gave the hand no dayligh
 ([LIGHT.md](LIGHT.md#the-light-where-you-stand-28-dec-2026-onelight16-11436)). In a room they take the warmth of the fire off the walls, in a cave the sleeve no longer shines, and by night they are not blue.
 Test: `tests/one-light.cjs`. Give anything new that is drawn before her eyes the light of `HH.oneLight16.own()` or `.lamp()`, never one of its own.
 
+## Every joint by itself (30 Dec 2026, 1.14.71)
+Jessie: "You should be able to move the knuckles, the wrist. You should be able to move the hand into any position", and "research hand anatomy, and find out how it moves". In the studio (People, **Hands**) every joint can be
+pulled, or a moment of Jessie's own filmed hand taken as a start. `source/studio/06e-hands.js` holds the limits, `15-hands.js` the page. All papers here were read as search extracts.
+
+| What | How far | Where from |
+|---|---|---|
+| Knuckles | about 86° index, 84 to 87° the others | **[S]** 390 hands, [PMC11436331](https://pmc.ncbi.nlm.nih.gov/articles/PMC11436331) |
+| Middle joints | about 97° index down to 92° little | **[S]** the same |
+| End joints | 82 to 85° | **[S]** the same |
+| Bent back at the knuckle | the little finger most, 26 ± 6° | **[S]** [PMC4372184](https://pmc.ncbi.nlm.nih.gov/articles/PMC4372184), [PMC6558380](https://pmc.ncbi.nlm.nih.gov/articles/PMC6558380), [PMC9218764](https://pmc.ncbi.nlm.nih.gov/articles/PMC9218764) |
+| Fingers apart | 25 to 30°, most with the fingers straight, hardly any in a fist | **[S]** Kenhub, "Metacarpophalangeal joints" |
+| End joint with the middle joint | goes along with it, between a third and two thirds | **[S]** [PMC5167409](https://pmc.ncbi.nlm.nih.gov/articles/PMC5167409). In Jessie's film .53 to .65 |
+| A finger takes its neighbour along | ring and little most, the index least | **[S]** [PMC3943934](https://pmc.ncbi.nlm.nih.gov/articles/PMC3943934), [PMC7367296](https://pmc.ncbi.nlm.nih.gov/articles/PMC7367296), [PMC4237861](https://pmc.ncbi.nlm.nih.gov/articles/PMC4237861). In the film middle, ring and little move together (.83 to .98), the index on its own (.44 to .75) |
+| Root of the thumb | 76° to and fro, 43° out and in, 23° turning | **[S]** [PMC3653006](https://pmc.ncbi.nlm.nih.gov/articles/PMC3653006), [PMC8991865](https://pmc.ncbi.nlm.nih.gov/articles/PMC8991865) |
+| Wrist | 74° to the palm, 66° back, 28° to the little finger, 19° to the thumb | **[S]** 120 adults, Synapse KoreaMed, article 1122791 |
+| Wrist in daily work | bent back and to the thumb, or forward and to the little finger: "the dart thrower" | **[S]** [PMC3016043](https://pmc.ncbi.nlm.nih.gov/articles/PMC3016043), [PMC6104201](https://pmc.ncbi.nlm.nih.gov/articles/PMC6104201) |
+| Wrist back closes the fingers, wrist forward opens them | a little, by itself | **[S]** [PMC6436119](https://pmc.ncbi.nlm.nih.gov/articles/PMC6436119) |
+| The palm cups | the little finger's bone 10 to 15°, the ring's about 10° | **[S]** Radiopaedia, article 83565 |
+| How fast | 300 to 450° a second at the fastest | measured in the film |
+| The arm turned over | | **Gap:** no source found for the degrees; set by the film (58° to 95°) and by eye **[G]** |
+
+**A fist round a handle** (the knife picture, `tools/photo/shots/knife-and-bone.json`), and what goes wrong **[G]**:
+- The handle lies across the roots of the fingers, not in their tips: 9 cm from the wrist, not 11.
+- Knuckles, middle joints and end joints about 70, 85 and 41°. The fingers lean towards each other when they close: index -9°, little +7° sideways. Spread as in an open hand, the index sticks out like a bump.
+- The thumb lies along the handle or over the fingers. Pushed in behind the handle it leaves a hole between its root and the first knuckle: from the back of the hand that looks like a dent.
+- The wrist is in line with the arm. With the arm at 50° down the blade then points level by itself.
+
 ## Tests
+- `tests/photo-hands.cjs`: the hands page of the studio, pulled about with a real mouse. Pictures: `qa/photo/hands-*.png`.
 - `tests/own-sleeve.cjs`: his sleeve in first person, played as Mateo on the pad. Pictures: `qa/own-sleeve/`.
 - `tests/hands.cjs` (about a minute): the character lab. `PART=pad`: first person on the virtual Xbox controller. Pictures: `qa/hands/`.
 - It checks that skin shows in every picture: a shader fault once left Mateo undrawn while every number still looked right.
