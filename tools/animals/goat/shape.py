@@ -8,83 +8,97 @@ def _n(b): return N[b] if b in N else N[b+'R']      # a limb's solids are its ri
 def _add(kind,bone,k,sign,*v): ROWS.append([kind,_n(bone),k,sign]+list(v)+[0.]*(16-len(v)))
 def cone(bone,a,b,ra,rb,k=.02,sign=1): _add(0,bone,k,sign,*a,*b,ra,rb)
 def ell(bone,c,r,pitch=0.,k=.02,sign=1,yaw=0.): _add(1,bone,k,sign,*c,*r,np.sin(pitch),np.cos(pitch),np.sin(yaw),np.cos(yaw))
-LOFTS=[]         # bone list, k, array (points, 7): y, f, half width, up, down, squareness, and the direction "up" follows from the line
-def loft(bones,k,pts): LOFTS.append(([N[b] for b in bones],k,np.array(pts,float)))
+LOFTS=[]         # bone list, k, array (points, 6): y, f, half width, up, down, pear (how much narrower the top is than the bottom)
+def loft(bones,k,pts,pear=0.):
+    """a tube along a line in the middle plane, its points joined by a smooth curve"""
+    from scipy.interpolate import PchipInterpolator,CubicSpline
+    q=np.array([list(p)+([pear] if len(p)==5 else []) for p in pts],float);s=np.r_[0,np.cumsum(np.hypot(np.diff(q[:,0]),np.diff(q[:,1])))]
+    n=int(max(24,min(90,s[-1]/.008)));S=np.linspace(0,s[-1],n);o=np.empty((n,6));o[:,:2]=CubicSpline(s,q[:,:2])(S);o[:,2:]=PchipInterpolator(s,q[:,2:])(S);LOFTS.append(([N[b] for b in bones],k,o))
+def hoof(bone,c,s,k=.002): _add(2,bone,k,1,*c,s)
 def P(n): return REST[N[n]]
 
-def describe():
-    ROWS.clear();LOFTS.clear()
+def describe(buck=False):
+    ROWS.clear();LOFTS.clear();B=1. if buck else 0.
     # ---- trunk: y, f, half width, up, down (croup to breastbone)
     loft(['pelvis','loin','back','chest'],.030,[
-        (.585,-.392,.030,.040,.050),(.590,-.360,.062,.072,.085),(.600,-.310,.086,.086,.120),(.600,-.250,.096,.089,.150),(.592,-.190,.104,.092,.178),(.580,-.120,.116,.099,.208),
-        (.568,-.040,.122,.106,.216),(.560,.040,.116,.114,.206),(.556,.110,.103,.126,.192),(.556,.170,.090,.138,.182),(.548,.220,.080,.143,.166),(.532,.270,.070,.130,.134),(.515,.315,.050,.092,.085),(.505,.342,.026,.050,.045)])
-    ell('belly',(.045,.430,-.055),(.075,.082,.170),.05,.05)                    # the gut hangs low and a little to the sides
-    ell('chest',(.000,.402,.215),(.045,.040,.105),-.10,.035)                   # breastbone
-    cone('chest',(.012,.690,.205),(.010,.664,.060),.016,.012,.018);cone('back',(.008,.666,.060),(.008,.668,-.110),.011,.011,.016);cone('loin',(.008,.668,-.110),(.010,.678,-.230),.012,.014,.016)
-    ell('pelvis',(.070,.656,-.212),(.020,.017,.030),.2,.022)                    # hip bone
-    ell('pelvis',(.044,.592,-.382),(.017,.019,.020),0,.020)                     # pin bone
-    ell('loin',(.116,.560,-.205),(.032,.060,.040),.35,.035,-1)                  # the hollow of the flank
+        (.582,-.372,.058,.060,.074),(.598,-.320,.084,.084,.112),(.602,-.260,.096,.088,.138),(.596,-.190,.105,.090,.160),(.584,-.115,.115,.096,.186+.006*B),
+        (.570,-.035,.121,.104,.202+.008*B),(.562,.045,.117,.112,.200+.012*B),(.557,.115,.106,.124,.190+.014*B),(.556,.175,.094+.004*B,.136,.182+.014*B),(.546,.225,.083+.007*B,.138,.166+.012*B),(.530,.272,.070+.012*B,.124,.134+.010*B),(.512,.314,.050+.012*B,.088,.088+.008*B),(.500,.344,.020+.010*B,.036,.036)],.16)
+    if not buck: ell('belly',(.042,.432,-.060),(.074,.074,.165),.05,.05)            # the gut hangs low and a little to the sides
+    ell('chest',(.000,.402-.010*B,.215),(.050+.01*B,.044,.110),-.10,.055)           # breastbone
+    cone('chest',(.009,.662,.262),(.009,.686,.170),.012,.014,.040);cone('chest',(.009,.686,.170),(.008,.669,.060),.014,.011,.022);cone('back',(.007,.670,.060),(.007,.670,-.110),.0095,.0095,.018);cone('loin',(.007,.670,-.110),(.009,.680,-.230),.010,.012,.018)
+    ell('pelvis',(.066,.660,-.218),(.022,.014,.034),.25,.034)                       # hip bone
+    ell('pelvis',(.040,.598,-.392),(.018,.018,.018),0,.028)                         # pin bone
+    ell('loin',(.154,.590,-.185),(.060,.060,.050),.35,.050,-1)                      # the hollow of the flank
     # ---- shoulder and foreleg
-    cone('scapula',(.044,.655,.185),(.074,.492,.285),.026,.034,.030)
-    cone('scapula',(.060,.610,.165),(.086,.500,.225),.024,.036,.030)
-    ell('humerus',(.088,.452,.205),(.030,.062,.048),.55,.030)                   # triceps
-    cone('humerus',(.080,.487,.288),(.076,.392,.190),.036,.029,.026)
-    ell('chest',(.034,.470,.300),(.036,.058,.034),.1,.030)                      # breast muscle
-    cone('radius',(.075,.388,.176),(.072,.330,.186),.030,.0255,.018);cone('radius',(.072,.330,.186),(.067,.232,.188),.0245,.0150,.014)
-    ell('radius',(.074,.402,.150),(.012,.020,.012),0,.012)                      # point of the elbow
-    cone('radius',(.071,.345,.170),(.066,.235,.172),.013,.0075,.010)
-    ell('cannon',(.066,.214,.189),(.0185,.024,.0190),0,.010);ell('cannon',(.066,.212,.170),(.010,.014,.008),0,.008)
-    cone('cannon',(.0655,.200,.189),(.064,.100,.183),.0128,.0125,.008);cone('cannon',(.0655,.196,.176),(.064,.100,.168),.0062,.0072,.006)
-    leg('',.064,.180,.204,.0)
+    cone('scapula',(.034,.634,.185),(.072,.492,.285),.024,.034+.004*B,.040)
+    cone('scapula',(.052,.596,.165),(.084,.500,.225),.024,.038,.040)
+    ell('humerus',(.086,.456,.205),(.031,.064,.052),.55,.036)                       # triceps
+    cone('humerus',(.074,.490,.282),(.076,.392,.190),.036+.003*B,.030,.046)
+    ell('chest',(.034,.470,.298),(.040+.006*B,.064,.036),.1,.050)                   # breast muscle
+    cone('radius',(.075,.388,.176),(.072,.325,.187),.0330,.0285,.022);cone('radius',(.072,.325,.187),(.067,.232,.188),.0272,.0172,.018)
+    ell('radius',(.074,.402,.150),(.012,.020,.012),0,.016)                          # point of the elbow
+    cone('radius',(.071,.345,.170),(.066,.235,.173),.0125,.0072,.012)
+    ell('cannon',(.066,.214,.190),(.0190,.0255,.0190),0,.012);ell('cannon',(.066,.210,.171),(.0095,.0130,.0072),0,.009)
+    cone('cannon',(.0655,.200,.189),(.064,.100,.183),.0144,.0140,.009);cone('cannon',(.0655,.196,.177),(.064,.100,.169),.0066,.0076,.008)
+    leg('',.064,.180,.204)
     # ---- haunch and hind leg
-    ell('femur',(.066,.545,-.268),(.050,.092,.092),-.25,.035)
-    cone('femur',(.074,.560,-.290),(.094,.420,-.190),.052,.043,.030)
-    cone('femur',(.062,.565,-.345),(.076,.440,-.275),.040,.034,.030)            # behind the thigh
-    ell('femur',(.050,.480,-.235),(.036,.070,.060),-.3,.030)
-    ell('tibia',(.094,.418,-.166),(.022,.026,.018),0,.016)                      # kneecap
-    cone('tibia',(.090,.415,-.188),(.078,.335,-.252),.037,.0265,.020);cone('tibia',(.078,.335,-.252),(.067,.258,-.312),.0245,.0150,.014)
-    cone('tibia',(.077,.375,-.268),(.067,.284,-.349),.016,.0066,.012)           # the cord above the hock
-    ell('metatarsus',(.066,.250,-.322),(.0165,.026,.0200),.3,.010);cone('metatarsus',(.066,.252,-.336),(.066,.283,-.352),.0098,.0090,.008)
-    cone('metatarsus',(.0655,.236,-.320),(.064,.100,-.303),.0132,.0125,.008);cone('metatarsus',(.0655,.246,-.342),(.064,.100,-.317),.0066,.0074,.006)
-    leg('h',.064,-.302,-.277,.0)
+    ell('femur',(.064,.548,-.268),(.050,.092,.094),-.25,.045)
+    cone('femur',(.072,.560,-.290),(.092,.420,-.190),.053,.044,.040)
+    cone('femur',(.058,.570,-.350),(.074,.435,-.280),.041,.036,.040)                # behind the thigh
+    ell('femur',(.046,.480,-.245),(.036,.075,.066),-.3,.040)
+    ell('tibia',(.092,.420,-.168),(.020,.026,.016),0,.022)                          # kneecap
+    cone('tibia',(.089,.415,-.190),(.078,.335,-.254),.040,.0300,.026);cone('tibia',(.078,.335,-.254),(.067,.258,-.312),.0280,.0170,.018)
+    cone('tibia',(.077,.372,-.272),(.067,.290,-.342),.0180,.0078,.022)              # the cord above the hock
+    cone('tibia',(.074,.350,-.268),(.067,.276,-.328),.0100,.0070,.018)              # and the skin between cord and bone
+    ell('metatarsus',(.066,.250,-.322),(.0170,.0265,.0205),.3,.012);cone('metatarsus',(.066,.252,-.336),(.066,.285,-.350),.0100,.0092,.012)
+    cone('metatarsus',(.0655,.236,-.320),(.064,.100,-.303),.0148,.0140,.009);cone('metatarsus',(.0655,.246,-.341),(.064,.100,-.316),.0070,.0078,.009)
+    leg('h',.064,-.302,-.277)
     # ---- neck
-    loft(['chest','neck1','neck2','neck3','head'],.030,[(.560,.215,.066,.100,.120),(.592,.275,.055,.076,.090),(.655,.325,.044,.058,.064),(.720,.366,.038,.050,.053),(.780,.400,.037,.048,.049),(.826,.424,.036,.043,.044)])
-    cone('neck1',(.022,.470,.318),(.016,.660,.372),.022,.014,.020);cone('neck3',(.016,.660,.372),(.010,.770,.440),.014,.013,.016)   # the windpipe and the long muscle beside it
-    # ---- head: s along the face, b out of the forehead, half width, up, down
-    H=[(-.012,-.004,.024,.022,.030),(.010,.000,.035,.034,.044),(.036,.004,.0405,.037,.052),(.062,.004,.0425,.036,.053),(.088,.002,.0375,.031,.046),(.115,-.001,.0300,.0265,.0375),(.145,-.004,.0245,.0225,.0300),(.172,-.0065,.0222,.0200,.0250),(.196,-.009,.0212,.0175,.0220),(.211,-.011,.0165,.0130,.0170),(.219,-.0125,.0080,.0065,.0090)]
-    loft(['head'],.010,[(*(head(s,b)[1:]),w,u,d) for s,b,w,u,d in H])
-    h=lambda s,b,x=0.: tuple(head(s,b,x));pit=-np.arcsin(HEAD_A[1])*-1
-    ell('head',h(.066,.0235,.0345),(.0105,.0070,.0200),pit,.008)               # the ridge over the eye
-    ell('head',h(.104,-.006,.0310),(.0060,.0070,.0230),pit,.010)               # cheekbone, running forward
-    ell('head',h(.034,.030,.013),(.0160,.0150,.0190),pit,.012)                 # where the horns sit
-    ell('jaw',h(.050,-.036,.0290),(.0120,.0250,.0260),pit,.014)                # chewing muscle
-    cone('jaw',h(.066,-.050,.018),h(.150,-.0345,.0085),.0095,.0075,.010)       # the branch of the lower jaw
-    ell('jaw',h(.188,-.0265,.0060),(.0120,.0068,.0180),pit,.007)               # lower lip and chin
-    ell('head',h(.200,-.0100,.0125),(.0088,.0092,.0140),pit,.007)              # wing of the nose
-    ell('head',h(.202,-.0195,.0100),(.0090,.0060,.0130),pit,.005)              # upper lip
-    E=head(.078,.0120,.0395)                                                    # the eye, 25 mm across
-    ell('head',tuple(E+HEAD_A*0+np.array([-.0012,0,0])),(.0165,.0150,.0172),pit,.005)
-    ell('head',tuple(E+np.array([.0128,0,0])),(.0128,.0082,.0132),pit-.18,.0022,-1)   # the opening between the lids
-    ell('head',h(.2105,-.0065,.0120),(.0042,.0026,.0066),pit+.75,.0025,-1,.45)       # nostril
-    cone('jaw',h(.150,-.0232,.0260),h(.224,-.0218,.0000),.0011,.0012,.0016,-1);cone('jaw',h(.206,-.0222,.0170),h(.226,-.0218,.000),.0011,.0012,.0016,-1)   # the line of the mouth
-    cone('head',h(.2235,-.004,0),h(.2205,-.0200,0),.0010,.0010,.0018,-1)        # the split in the upper lip
-    # ---- tail and udder
-    cone('tail',(0,.648,-.372),(0,.652,-.425),.019,.013,.018);cone('tailtip',(0,.652,-.425),(0,.640,-.480),.012,.007,.012)
-    ell('udder',(.030,.420,-.232),(.036,.052,.050),.1,.022);cone('udder',(.036,.392,-.224),(.043,.350,-.214),.0165,.0085,.016)
+    loft(['chest','neck1','neck2','neck3','head'],.042,[(.552,.195,.050,.086,.100),(.572,.240,.060+.010*B,.094+.008*B,.112+.012*B),(.610,.288,.054+.014*B,.076+.014*B,.090+.018*B),(.665,.330,.046+.014*B,.060+.016*B,.068+.018*B),(.722,.366,.041+.013*B,.051+.014*B,.057+.015*B),(.780,.398,.039+.010*B,.047+.009*B,.052+.011*B),(.816,.416,.035+.005*B,.034,.046+.006*B)],.10)
+    cone('neck1',(.018,.480,.318),(.014,.660,.376),.022,.014,.030);cone('neck3',(.014,.660,.376),(.010,.768,.440),.014,.013,.024)   # the windpipe
+    # ---- head: s along the face, b out of the forehead, half width, up, down; wider above than below
+    H=[(-.022,-.008,.016,.016,.022),(-.010,-.004,.030,.027,.038),(.010,.000,.0395,.0350,.050),(.034,.003,.0455,.0385,.060),(.058,.004,.0485,.0380,.065),(.080,.003,.0475,.0350,.063),(.102,.001,.0415,.0312,.0565),(.126,-.002,.0355,.0282,.0500),(.150,-.004,.0315,.0258,.0445),(.172,-.006,.0298,.0236,.0395),(.192,-.008,.0285,.0212,.0335),(.207,-.0095,.0235,.0168,.0250)]
+    loft(['head'],.010,[(*(head(s,b)[1:]),w,u,d) for s,b,w,u,d in H],-.16)
+    h=lambda s,b,x=0.: tuple(head(s,b,x));pit=np.arcsin(-HEAD_A[1])
+    ell('head',h(.066,.0255,.0365),(.0120,.0065,.0210),pit,.012)                   # the ridge over the eye
+    ell('head',h(.108,-.0100,.0350),(.0060,.0065,.0290),pit,.014)                  # cheekbone, running forward
+    ell('head',h(.034,.0290,.014+.006*B),(.0190+.004*B,.0120,.0220+.004*B),pit,.022)             # where the horns sit, and the domed brow
+    ell('jaw',h(.052,-.0340,.0300),(.0120,.0260,.0280),pit,.018)                   # chewing muscle
+    cone('jaw',h(.060,-.0580,.0170),h(.160,-.0440,.0110),.0095,.0085,.018)         # the branch of the lower jaw
+    ell('jaw',h(.186,-.0385,.0050),(.0160,.0085,.0200),pit,.010)                   # lower lip and chin
+    ell('head',h(.196,-.0060,.0145),(.0120,.0125,.0160),pit,.010)                  # wing of the nose
+    ell('head',h(.200,-.0250,.0105),(.0135,.0085,.0145),pit,.009)                  # upper lip
+    E=head(.080,.0130,.0445)                                                        # the eye, 25 mm across
+    ell('head',tuple(E+np.array([-.0035,0,0])),(.0150,.0150,.0180),pit,.007)
+    ell('head',tuple(E+np.array([.0105,0,0])),(.0130,.0084,.0140),pit-.16,.0024,-1)   # the opening between the lids
+    ell('head',h(.2095,-.0030,.0155),(.0060,.0026,.0075),pit+.85,.0024,-1,.55)     # nostril
+    ell('jaw',h(.206,-.0335,.000),(.0360,.0030,.0520),pit-.035,.0022,-1)   # the line of the mouth
+    cone('head',h(.2215,-.012,0),h(.2185,-.0290,0),.0012,.0014,.0022,-1)            # the split in the upper lip
+    # ---- tail, udder or purse
+    cone('tail',(0,.642,-.372),(0,.655,-.425),.020,.013,.024);cone('tailtip',(0,.655,-.425),(0,.665,-.478),.012,.007,.012)
+    if buck: ell('udder',(.016,.432,-.262),(.026,.056,.034),.08,.014);ell('udder',(.013,.470,-.255),(.022,.040,.030),0,.024)
+    else: ell('udder',(.026,.432,-.236),(.034,.040,.044),.1,.024);cone('udder',(.032,.408,-.228),(.036,.380,-.220),.0125,.0065,.014)
 
-def leg(h,x,ff,fc,_):
+def leg(h,x,ff,fc):
     """From the fetlock down: two toes with a hoof each, the pair of small claws behind."""
-    pa,ho=h+'pastern',h+'hoof';d=1.
-    ell(pa,(x,.088,ff-.001),(.0170,.0190,.0180),0,.009);ell(pa,(x,.084,ff-.016),(.0110,.0120,.0080),0,.007)
+    pa,ho=h+'pastern',h+'hoof'
+    ell(pa,(x,.088,ff-.001),(.0178,.0195,.0180),0,.010);ell(pa,(x,.084,ff-.016),(.0115,.0120,.0080),0,.008)
     for s in (-1,1):
-        cone(pa,(x+s*.0055,.086,ff+.002),(x+s*.0088,.042,fc-.004),.0118,.0105,.006)
-        cone(pa,(x+s*.0100,.076,ff-.019),(x+s*.0118,.064,ff-.023),.0050,.0030,.003)     # dewclaw
-        c=x+s*.0108
-        cone(ho,(c,.0290,fc-.008),(c+s*.0003,.0105,fc+.026),.0112,.0068,.005);cone(ho,(c,.0240,fc-.020),(c,.0092,fc-.013),.0098,.0088,.006);cone(ho,(c,.0092,fc-.013),(c+s*.0006,.0080,fc+.022),.0092,.0080,.005)
-        cone(ho,(c,.0360,fc-.012),(c,.0330,fc+.004),.0116,.0112,.004)                    # the band where hair ends and horn begins
+        cone(pa,(x+s*.0055,.086,ff+.002),(x+s*.0095,.040,fc-.006),.0122,.0112,.007)
+        cone(pa,(x+s*.0100,.076,ff-.018),(x+s*.0115,.065,ff-.022),.0052,.0032,.004)     # dewclaw
+        hoof(ho,(x+s*.0118,0.,fc-.004),s)
+        cone(ho,(x+s*.0112,.0340,fc-.016),(x+s*.0112,.0345,fc+.002),.0112,.0106,.005)    # the band where hair ends and horn begins
 
 @nb.njit(fastmath=True)
+def _smax(a,b,k):
+    h=k-abs(a-b);m=a if a>b else b
+    return m if h<=0 else m+h*h/(4*k)
+@nb.njit(fastmath=True)
 def _prim(r,x,y,f):
+    if r[0]==2:      # one claw: flat sole, sloping front wall, narrowing to the toe
+        px,py,pz=x-r[4],y-r[5],f-r[6];q=max(0.,pz)/.030;hw=(.0112-.0045*q*q)*(1.-.10*py/.03)
+        a=(pz-.0300+py*.72)*.81;b=-.0215-pz;c=abs(px+r[7]*.0012*q)-hw;e=(py-.0315-.10*pz)*.98
+        return _smax(_smax(_smax(a,b,.007),_smax(c,-py,.0022),.005),e,.004)
     if r[0]==0:
         ax,ay,az,bx,by,bz,ra,rb=r[4],r[5],r[6],r[7],r[8],r[9],r[10],r[11]
         ux,uy,uz=bx-ax,by-ay,bz-az;px,py,pz=x-ax,y-ay,f-az;l2=ux*ux+uy*uy+uz*uz
@@ -106,10 +120,11 @@ def _loft(L,x,y,f):
     if i>0 and t<.5: q=.5-t;uy+=(L[i,0]-L[i-1,0]-uy)*q;uz+=(L[i,1]-L[i-1,1]-uz)*q
     if i<n-2 and t>.5: q=t-.5;uy+=(L[i+2,0]-L[i+1,0]-uy)*q;uz+=(L[i+2,1]-L[i+1,1]-uz)*q
     l=np.sqrt(uy*uy+uz*uz);uy/=l;uz/=l;py,pz=y-(L[i,0]+(L[i+1,0]-L[i,0])*t),f-(L[i,1]+(L[i+1,1]-L[i,1])*t)
-    al=py*uy+pz*uz;h=py*uz-pz*uy;s=t*t*(3-2*t)*.5+t*.5
-    w=L[i,2]+(L[i+1,2]-L[i,2])*s;v=(L[i,3]+(L[i+1,3]-L[i,3])*s) if h>0 else (L[i,4]+(L[i+1,4]-L[i,4])*s)
-    a,b=x/w,h/v;k0=np.sqrt(a*a+b*b);a/=w;b/=v;k1=np.sqrt(a*a+b*b);d=k0*(k0-1.)/k1 if k1>1e-6 else -min(w,v)
-    if al>0 and i==n-2 and t>=1. or al<0 and i==0 and t<=0.: d=np.sqrt(max(d,0.)**2+al*al) if d>0 else max(d,abs(al))
+    al=py*uy+pz*uz;h=py*uz-pz*uy
+    w=L[i,2]+(L[i+1,2]-L[i,2])*t;v=(L[i,3]+(L[i+1,3]-L[i,3])*t) if h>0 else (L[i,4]+(L[i+1,4]-L[i,4])*t)
+    q=h/v;q=-1.2 if q<-1.2 else 1.2 if q>1.2 else q;w=w*(1.-L[i,5]*q)
+    c=al/min(w,v) if (al>0 and i==n-2 and t>=1. or al<0 and i==0 and t<=0.) else 0.
+    a,b=x/w,h/v;k0=np.sqrt(a*a+b*b+c*c);a/=w;b/=v;c/=min(w,v);k1=np.sqrt(a*a+b*b+c*c);d=k0*(k0-1.)/k1 if k1>1e-6 else -min(w,v)
     return d,i+t
 @nb.njit(fastmath=True)
 def _smin(a,b,k):
@@ -160,9 +175,26 @@ def near(R,LL,LN,LB,LS,V,nb_):
             if R[j,3]>0:
                 b=int(R[j,1]);D[i,b]=min(D[i,b],_prim(R[j],x,y,f))
     return D
-def packed():
-    describe();R=np.array(ROWS,float);LL=np.concatenate([l[2] for l in LOFTS]);LN=np.array([len(l[2]) for l in LOFTS]);LK=np.array([l[1] for l in LOFTS]);return R,LL,LN,LK
-def cut(step,box=None):
+def packed(buck=False):
+    describe(buck);R=np.array(ROWS,float);LL=np.concatenate([l[2] for l in LOFTS]);LN=np.array([len(l[2]) for l in LOFTS]);LK=np.array([l[1] for l in LOFTS]);return R,LL,LN,LK
+def cut(step,box=None,buck=False,smooth=10):
+    """the right half of the body, open along the middle plane x = 0"""
     from skimage.measure import marching_cubes
-    A=packed();lo,hi=box or ((-.170,-.004,-.500),(.170,.900,.620));xs,ys,fs=(np.arange(l,h+step,step) for l,h in zip(lo,hi))
-    G=grid(*A,xs,ys,fs);v,t,_,_=marching_cubes(G,0.,spacing=(step,)*3);v=v+np.array(lo);n=np.empty_like(v);snap(*A,v,n,2);return v,t[:,::-1].copy(),n
+    import scipy.sparse as sp
+    A=packed(buck);lo,hi=box or ((0.,-.006,-.520),(.170,.900,.640));xs,ys,fs=(np.arange(l,h+step,step) for l,h in zip(lo,hi))
+    G=grid(*A,xs,ys,fs);v,t,_,_=marching_cubes(G,0.,spacing=(step,)*3);v=v+np.array(lo);t=t.copy();mid=v[:,0]<1e-7
+    n=np.empty_like(v);snap(*A,v,n,2);v[mid,0]=0.
+    # the rings a bent tube leaves are ironed out, but not on the face and the feet, where every edge is meant
+    E=np.r_[t[:,:2],t[:,1:],t[:,[2,0]]];E=np.r_[E,E[:,::-1]];W=sp.csr_matrix((np.ones(len(E)),(E[:,0],E[:,1])),(len(v),)*2);W.data[:]=1.;W=sp.diags(1/np.asarray(W.sum(1)).ravel())@W
+    s=(v-HEAD_O)@HEAD_A;k=np.clip((v[:,1]-.10)/.05,0,1)*np.where((s>.03)&(v[:,1]>.6),0.,1.);k=k[:,None]
+    for i in range(smooth):
+        for m in (.55,-.57): v=v+(W@v-v)*m*k;v[mid,0]=0.
+    n=normals(v,t,mid);return v,t,n
+def normals(v,t,mid=None):
+    c=np.cross(v[t[:,1]]-v[t[:,0]],v[t[:,2]]-v[t[:,0]]);n=np.zeros_like(v)
+    for i in range(3): np.add.at(n,t[:,i],c)
+    if mid is not None: n[mid,0]=0.
+    return n/(np.linalg.norm(n,axis=1,keepdims=True)+1e-12)
+def mirror(v,t,n):
+    """the other half, sharing the points on the middle plane"""
+    m=np.where(v[:,0]>0)[0];w=np.arange(len(v));w[m]=len(v)+np.arange(len(m));f=np.array([-1,1,1]);return np.r_[v,v[m]*f],np.r_[t,w[t][:,::-1]],np.r_[n,n[m]*f]

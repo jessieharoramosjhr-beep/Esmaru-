@@ -1,4 +1,5 @@
-"""The goat's bones at rest: a doe of the islands, 70 cm at the withers (Canary breeds stand 65 to 80 cm, docs/animals/GOATS.md).
+"""The goat's bones at rest: the islanders' own goat (the Caldera de Taburiente and Desertas goats, docs/animals/GOATS.md),
+69 cm at the withers here; the game scales the doe to 64 and the buck to 72.
 Every place is (x to its right side, y up, f forward), metres, hooves on y = 0. The game looks along -z: z = -f (export.py).
 The numbers of the bones are the numbers in source/main/055zzzzzzzq-goat.js (BONES there is this list)."""
 import numpy as np
@@ -6,11 +7,11 @@ import numpy as np
 HEAD_O=np.array([0.,.822,.418])                    # where the skull turns on the first neck bone
 _a=np.array([0.,-.60,.80]);HEAD_A=_a/np.linalg.norm(_a)   # along the face, from the poll to the lips
 HEAD_B=np.array([0.,HEAD_A[2],-HEAD_A[1]])         # out of the forehead
-def head(s,b,x=0.): return HEAD_O+HEAD_A*s+HEAD_B*b+np.array([x,0,0])
+def head(s,b,x=0.): return HEAD_O+HEAD_A*s*.93+HEAD_B*b+np.array([x,0,0])
 
 MID=[('pelvis',(0,.600,-.290)),('loin',(0,.625,-.150)),('back',(0,.610,.010)),('chest',(0,.560,.170)),
      ('neck1',(0,.555,.265)),('neck2',(0,.655,.325)),('neck3',(0,.745,.378)),('head',tuple(HEAD_O)),('jaw',tuple(head(.030,-.030)))]
-SIDE=[('ear',tuple(head(.018,.022,.040))),('eartip',tuple(head(.012,.040,.105))),('lid',tuple(head(.078,.012,.0395))),
+SIDE=[('ear',tuple(head(.020,.010,.042))),('eartip',tuple(head(.004,.022,.108))),('lid',tuple(head(.080,.013,.0445))),
       ('scapula',(.040,.650,.200)),('humerus',(.078,.487,.292)),('radius',(.074,.388,.180)),('cannon',(.066,.212,.188)),('pastern',(.064,.086,.180)),('hoof',(.064,.036,.204)),
       ('femur',(.068,.548,-.292)),('tibia',(.092,.416,-.176)),('metatarsus',(.066,.246,-.322)),('hpastern',(.064,.086,-.302)),('hhoof',(.064,.036,-.277))]
 LAST=[('tail',(0,.650,-.375)),('tailtip',(0,.655,-.430)),('belly',(0,.440,-.060)),('udder',(0,.440,-.235)),('horns',tuple(head(.030,.045))),('beard',tuple(head(.135,-.040)))]
