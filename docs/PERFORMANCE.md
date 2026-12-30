@@ -348,6 +348,22 @@ Nobody has timed this on a real phone.
 - **Skinning him** lays the hide out anew only when it has moved by a centimetre and a half, and the grass under it is worked out again only when the hide has moved: some hundred places, not the whole carpet.
 - Nobody has timed this on a real phone.
 
+## Rabbits and dune hares (1.14.72)
+Work sheet 95. Made by the goat's maker, with every distance at .45 of the goat's, because they are small. **Worked out from the lists it draws,** not timed: the code is the goat's own, so the script time should be the goat's (.2 to .4 thousandths of a second each).
+
+| Metres away | Draws | Triangles, computer | Triangles, a phone on low |
+|---|---|---|---|
+| .7 (in the hand) | 3 | 63,500 | 42,300 |
+| 1.5 | 3 | 58,100 | 36,500 |
+| 2.5 | 3 | 47,100 | 11,200 |
+| 3.5 | 3, phone 1 | 23,300 | 3,700 |
+| 6 | 1 | 3,700 | 3,700 |
+| 12 and beyond | 1 | 870 | 870 |
+
+- A rabbit that sees you runs at four to five metres, so it is nearly always one draw of 870 to 3,700 triangles. The dear distances are the hand and the knife.
+- **How far a fine body reaches goes by the size of the animal** (`far` in its numbers): the same distances for a rabbit as for a goat would draw 13,700 triangles for an animal of twenty dots.
+- Nobody has timed this on a real phone.
+
 ## Rules for everything new
 1. **Never ask the chip** (`getParameter`, `isEnabled`, `getUniform`, `getError`, `readPixels`, `checkFramebufferStatus`)
    while playing. The layer answers the common ones; the others still stop the game.

@@ -234,4 +234,6 @@ plays there for now: Bible, Gameplay and Controller, Music, Reference Art and De
 
 30 December 2026 · The black bull. The Reference Art brief, the Game Bible, Gameplay and Controller and Development Notes open with the aurochs as it stands in the game: what it looks like (with the sheet the brief asked for), how it warns, charges and lets go, and the maker it shares with the goats (work sheet 92). See tools/briefs/update-2026-12-30c-the-black-bull.json and docs/animals/BULLS.md.
 
+30 December 2026 · Rabbits and dune hares. The Reference Art brief, the Game Bible, Gameplay and Controller and Development Notes open with the new rabbit, its young and the dune hare: how they look, how they live and flee, what is real and what is ours, how they are made (work sheet 95). See tools/briefs/update-2026-12-30d-rabbits.json and docs/animals/RABBITS.md.
+
 30 December 2026 · Wild horses and the saddle. The Game Bible, Gameplay and Controller, Reference Art and Development Notes open with the dead man's horses coming ashore, how one is tamed and ridden, and how a saddle is made by hand and laid on (work sheet 91, 1.14.69). The story in it waits for Jessie's yes. See tools/briefs/update-2026-12-30d-wild-horses-saddle.json, docs/HORSES-IN-THE-STORY.md and docs/animals/HORSES.md.
