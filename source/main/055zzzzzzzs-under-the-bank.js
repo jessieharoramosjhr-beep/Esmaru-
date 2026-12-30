@@ -38,7 +38,7 @@ HH.underBank16 = (() => {
   /* ---------- the bed: the land comes up to the house ----------
      The bank of a house and the stairs before it were set beside the hill: the land knew nothing of them, its corners stayed where they were, and one looked through under the stones, or the bank ended in a
      straight wall of earth with a few stones sticking out of it (Jessie, 30 Dec 2026: "many off the house paths/steps float", "Make sure to fill in any and mesh everything naturally"). Now the corners of the
-     land itself come up: all round the house they run from the foot of the bank down to the hillside as earth lies, about 30 degrees, a little different in every direction, steeper where the hill is steep,
+     land itself come up: all round the house they run from the foot of the bank down to the hillside as earth lies, about 30 degrees, a little different in every direction, as steep as the hill where the hill is steeper,
      and hollow at the bottom where it meets the old ground; beside and before the stairs they come up to the stones. It is the land: grass, plants, feet, pots and stones all go by it. No block is laid, so
      old saves have it too, and a house that falls or goes takes its bed with it. BED: for each corner how high it has to be at least, 0 where nothing is asked. Kept away from: roads and lots, water, other
      people's floors, and anything built. Worked out when a house comes, goes or gets its stairs; after that one read a corner. ?beds=off leaves the land as it was. */
@@ -47,16 +47,20 @@ HH.underBank16 = (() => {
   /* the stairs are laid a few blocks after the house stands: looked at whenever the world has changed */
   function bedCheck() { let q = SEED | 0; for (const h of HS) if (h.own16) for (let d = 8; d <= 10; d++) for (let u = -1; u <= 2; u++) q = Math.imul(q ^ (laid(h, u, d) ? 5 + u + d * 8 : 1), 16777619) | 0; q ^= sig; if (q === bedSig && BED && BED.length === SX * SZ) return; bedSig = q; try { beds(); } catch (e) { M.err = 'bed ' + (e && e.message); } }
   const open_ = (vx, vz, h) => { for (let k = 0; k < 4; k++) { const x = vx - (k & 1), z = vz - (k >> 1), i = x + z * SX; if (roadT[i] || lotAt[i] > 0 || !natCol(x, z) && !(T[i] || skinCells && skinCells.has(terrainHeights[i] * SX * SZ + i) && Math.hypot(x + .5 - h.x - MID, z + .5 - h.z - MID) < 9.2)) return false;   /* the hidden blocks of the house itself do not stop its own bed: they did, and behind three houses one looked in under the bank */ const y = terrainHeights[i] + 1; if (y < SY && world[IDX(x, y, z)] === WATER) return false; } return true; };
+  const RN = 40, REACH = 4.2, RG = new Float32Array(RN), RS = new Float32Array(RN);
   function beds() {
     const n = SX * SZ; if (!BED || BED.length !== n) { BED = new Float32Array(n); OLD = new Float32Array(n); BOX = []; } else { const t = OLD; OLD = BED; BED = t; BED.fill(0); } bedN = 0; const box = []; table();
     if (M.bedOn) for (const h of HS) {
       const z0 = h.z + MID81, x0 = h.x + MID81, cx = x0 + .5, cz = z0 + .5, top = h.y + 1, w = hash81(h.x, h.z, 5) * 6.2832; let lo = 9, hi = -9, end = 0;
       if (h.own16) for (let d = 8; d <= 10; d++) for (let u = -1; u <= 2; u++) if (laid(h, u, d)) { if (u < lo) lo = u; if (u > hi) hi = u; end = d; }
       const X0 = x0 + lo, X1 = x0 + hi + 1, Z0 = z0 + 8, Z1 = z0 + end + 1; let any = false;
+      /* where the hill is, four metres out from the foot of the bank, all the way round: the bed comes down to that and no further out. (It ran on at its own slope at first, and where the hill falls faster it stood metres above it, on walls: 30 Dec) */
+      for (let k = 0; k < RN; k++) { const a = k / RN * 6.283185, gx = Math.max(2, Math.min(SX - 3, Math.round(cx + Math.sin(a) * (7.4 + REACH)))), gz = Math.max(2, Math.min(SZ - 3, Math.round(cz + Math.cos(a) * (7.4 + REACH)))); RS[k] = mean(gx, gz, top); } for (let k = 0; k < RN; k++) RG[k] = (RS[(k + RN - 1) % RN] + 2 * RS[k] + RS[(k + 1) % RN]) / 4;
       for (let vz = Math.max(2, z0 - 14); vz <= Math.min(SZ - 3, z0 + 15); vz++) for (let vx = Math.max(2, x0 - 14); vx <= Math.min(SX - 3, x0 + 15); vx++) {
         const u = vx - cx, v = vz - cz, rr = Math.hypot(u, v), i = vx + vz * SX; let y = 0;
-        if (rr > 7 && rr < 15 && open_(vx, vz, h)) { const a = Math.atan2(u, v), e = Math.max(0, rr - 7.4), k = .56 + .09 * Math.sin(a * 2 + w) + .05 * Math.sin(a * 5 + w * 2);
-          y = top - .1 - k * Math.min(e, 3) - 1.15 * Math.max(0, e - 3) - Math.min(1, e) * .16 * hash81(vx, vz, 7);
+        if (rr > 5.2 && rr <= 7) { if (open_(vx, vz, h)) y = top - .14; }   /* just under the bank itself: without it the land fell away again before it reached the bank's foot */
+        else if (rr > 7 && rr < 15 && open_(vx, vz, h)) { const a = Math.atan2(u, v), e = Math.max(0, rr - 7.4), k = .56 + .09 * Math.sin(a * 2 + w) + .05 * Math.sin(a * 5 + w * 2), t = Math.min(1, e / REACH), q = ((a / 6.283185 + 1) * RN) % RN, j = q | 0, g = RG[j] + (RG[(j + 1) % RN] - RG[j]) * (q - j), drop = Math.max(0, top - .1 - g);
+          if (t < 1) y = top - .1 - Math.max(k * e, drop * (1 - Math.pow(1 - t, 1.25))) - Math.min(1, e) * .16 * hash81(vx, vz, 7);
           for (const o of HS) if (o !== h) { const d = Math.hypot(vx - o.x - MID, vz - o.z - MID); if (d < 7) y = 0; else if (d < 14) y = Math.min(y, o.y + .9 + .5 * (d - 7.2)); } }
         if (end && vz >= Z0) { const ex = Math.max(0, X0 - vx, vx - X1), ez = Math.max(0, vz - Z1), s = top - Math.max(0, Math.min(vz, Z1) - z0 - 8.25);
           if (ex < 6) { y = Math.min(y, s - .1 - .55 * ez + .5 * Math.max(0, ex - .5));   /* the mound keeps off the stairs */
