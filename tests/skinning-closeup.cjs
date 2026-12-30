@@ -6,6 +6,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const shots = process.env.SHOTS || '.', W = 1280, H = 720, out = [];
   const skipTour = () => page.evaluate(async () => { /* on the controller: D-pad to the button, then A */ for (const b of document.querySelectorAll('button')) if (/Skip the tour|^Resume$/.test(b.textContent.trim()) && b.getClientRects().length) { const t = b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); if (!window.__padChoose || !await window.__padChoose('^' + t + '$')) b.click(); break; } }).catch(() => {});
   await skipTour(); await page.waitForTimeout(600); await skipTour();
+  /* the character maker may stand open over the world: leave it, on the controller, or every picture shows her instead of the carcass */
+  for (let i = 0; i < 8; i++) { const open = await page.evaluate(async () => { const b = [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Done' && b.getClientRects().length) || document.querySelector('#hr3madeOk'); if (!b) return false; const t = b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); if (!window.__padChoose || !await window.__padChoose('^' + t)) b.click(); return true; }).catch(() => false); if (!open && i) break; await page.waitForTimeout(1500); await skipTour(); }
   console.log('clear', JSON.stringify(await page.evaluate(() => window.__strays111.clear())));
   await page.waitForTimeout(1500);
   if (process.env.BIG) { /* the goat: on its back, peeled, hanging; then the player at each pose */

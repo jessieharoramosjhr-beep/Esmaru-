@@ -44,7 +44,7 @@ def zones(P,Nn,A):
     K=ud*S(.445,.405,y)*.85+np.exp(-((x/.011)**2+((y-.603)/.028)**2))*S(-.375,-.385,f)
     K=np.maximum(K,lf*np.exp(-(((y-.222)/.0165)**2+((x-.066)/.0115)**2)**1.5)*S(.30,.65,nf))                                    # the patch it kneels on
     # ---- the face
-    q=P.copy();q[:,0]=x;s=(q-HEAD_O)@HEAD_A/.93;b=(q-HEAD_O)@HEAD_B;nb_,ns=Nn@HEAD_B,Nn@HEAD_A;E=EYE;es=(E-HEAD_O)@HEAD_A/.93;eb=(E-HEAD_O)@HEAD_B
+    q=P.copy();q[:,0]=x;s=(q-HEAD_O)@HEAD_A/HS;b=(q-HEAD_O)@HEAD_B;nb_,ns=Nn@HEAD_B,Nn@HEAD_A;E=EYE;es=(E-HEAD_O)@HEAD_A/HS;eb=(E-HEAD_O)@HEAD_B
     d=np.sqrt(((s-es)*.93)**2+((b-eb)*1.25)**2+((x-E[0]-.008)*.55)**2);Df=np.zeros(len(P));Lf=Df.copy();rg=r2*.7+r3*.5;up=S(.05,.5,nb_)
     tuft=S(-.055,-.02,s)*S(.062,.040,s+rg*.030)*S(.014,.030,b+rg*.02);Df=np.maximum(Df,tuft*.95)
     bridge=S(.017-.004*S(.1,.16,s),.007,x+rg*.010)*up*S(.045,.065,s)*S(.176,.140,s+rg*.03);Df=np.maximum(Df,bridge*.72)                                    # down the middle of the nose
@@ -101,6 +101,12 @@ def _hairs(M,DU,root,col,L,W,ang,rnd,I,H,A0):
                     I[Y,X,0]+=(dk-I[Y,X,0])*al;I[Y,X,1]+=(pl-I[Y,X,1])*al;I[Y,X,2]+=(tn-I[Y,X,2])*al;I[Y,X,3]+=(col[i,3]-I[Y,X,3])*al;H[Y,X]+=(h-H[Y,X])*al
             x+=dx;y+=dy;c,s=c-s*bend,s+c*bend
     return E
+def hornpaint(u,v,w,h):
+    """the horn's own picture: u from the root to the tip, v round it"""
+    q=np.stack([u.ravel()*.5,v.ravel()*.09,np.zeros(w*h)],1);n1=fbm(q*np.array([.25,1,1]),160,51).reshape(h,w);n2=fbm(q,60,52).reshape(h,w);g=u*.5+.006*n2;ri=np.sin((g+.016*n2)*2*np.pi/.0125)*S(1.,.55,u)*(.55+.7*n2);fine=np.sin(g*2*np.pi/.0031+n2*14)*S(1,.3,u)*(n2-.2);ck=S(.70,.76,noise(q*np.array([.12,1,1]),420,53).reshape(h,w))
+    i=np.stack([np.clip(.24+.22*(.5-ri*.5)*S(.02,.10,u)-.24*S(.45,1.,u)+.45*(n2-.5)+ck*.35,0,1),np.clip(.25*S(.35,.95,u)+.35*(n2-.45)*S(.1,.4,u)+.18*ri,0,1),np.clip(.56+.75*(n1-.5)+.45*(n2-.5)+.07*fine,0,1),np.clip(.4+n2*.3,0,1)],2);return i,.45+.22*ri+.10*fine-.25*ck+.25*(n1-.5)
+HOOFD,HOOFK=.50,0.;SKIN=((.265,.190,.170),(.50,.37,.32))      # how far the dark takes horn and hoof down, how much darker the hooves are than that; dark and light skin
+EARS=(.80,0.)      # how much pale hair stands in the hollow of the ear, how dark its back is besides
 def paint(V,Nn,F,uv,fl,A,horn,boxes,n,out,quick=False,seed=5):
     """V, Nn, F, uv: the right half and its plan; fl: how the hair lies; A: head, neck, foreleg, hind leg, tail, udder at each point; horn: hooves; boxes: where ears and horn stand on the plan"""
     from PIL import Image
@@ -114,7 +120,7 @@ def paint(V,Nn,F,uv,fl,A,horn,boxes,n,out,quick=False,seed=5):
     Z=np.stack(zones(X[:,:3],X[:,3:6],X[:,8:14]),1).astype(np.float32);D,L,T,R,K,ln=Z.T;hf=np.clip(X[:,14],0,1);DUi=O[...,6:8].astype(np.float64);P=X[:,:3];Q=np.abs(P)*np.array([1,1,1])
     # under the hair: skin, and wool that is a little greyer. Hoof: rings of growth, scratches, the worn rim
     I=np.zeros((n,n,4),np.float32);H=np.zeros((n,n),np.float32);tn=.35+.5*(noise(P,900,2)-.5)+.5*(fbm(P,160,4)-.5);ring=.5+.5*np.sin(P[:,1]*2*np.pi/.0055+fbm(P,60,8)*7);hoof=.42+.14*ring+.18*(noise(P*np.array([1,.10,1]),260,6)-.5)+.5*(fbm(P,70,7)-.5);tn=tn*(1-hf)+hoof*hf
-    sk=np.clip(K,0,1);poor=noise(P,1500,12);tn=np.where(sk>.3,.45+.6*(fbm(P,330,14)-.5)+.35*(poor-.5),tn);dk=D*(1-hf)+hf*(.35+.5*(fbm(P,45,16)-.5)+.45*S(.026,.036,P[:,1]));pl=L*(1-hf)+hf*.55*S(.010,.002,P[:,1]);I[ys,xs]=np.stack([dk,pl,tn,R],1);H[ys,xs]=.20*(1-hf)+hf*(.4+.25*ring)
+    sk=np.clip(K,0,1);poor=noise(P,1500,12);tn=np.where(sk>.3,.45+.6*(fbm(P,330,14)-.5)+.35*(poor-.5),tn);dk=D*(1-hf)+hf*(HOOFK+.35+.5*(fbm(P,45,16)-.5)+.45*S(.026,.036,P[:,1]));pl=L*(1-hf)+hf*.55*S(.010,.002,P[:,1]);I[ys,xs]=np.stack([dk,pl,tn,R],1);H[ys,xs]=.20*(1-hf)+hf*(.4+.25*ring)
     # hairs: as many as cover the hide about three times over
     pxm=np.linalg.norm(DUi[ys,xs],axis=1);grow=(ln>.001)*(1-S(.35,.75,K))*(hf<.4);wd=np.where(X[:,8]>.5,.00050,.00082);cov=(1/(np.maximum(ln,.003)*wd*.62))/(pxm**2+1e-9)*grow*(1.5 if quick else 4.2);cnt=r.poisson(np.minimum(cov,3));root=np.repeat(np.arange(len(ys)),cnt)
     k=len(root);jx=r.random((k,2));rt=np.stack([xs[root]+jx[:,0],ys[root]+jx[:,1]],1).astype(np.float64);p=P[root];lock=np.floor(p/np.where(X[root,8]>.5,.0038,.0075)[:,None]+noise(p,55,18)[:,None]*1.6).astype(np.int64);lr=np.array([_h(*q) for q in (lock+1000)]) if False else _locks(lock+1000)
@@ -130,16 +136,15 @@ def paint(V,Nn,F,uv,fl,A,horn,boxes,n,out,quick=False,seed=5):
     for nm,(x0,y0,w,h) in boxes.items():
         u,v=np.meshgrid((np.arange(w)+.5)/w,(np.arange(h)+.5)/h);p=np.stack([u.ravel()*.12,v.ravel()*.05,np.full(w*h,.3 if nm=='back' else .7)],1)
         if nm=='horn':
-            q=np.stack([u.ravel()*.5,v.ravel()*.09,np.zeros(w*h)],1);n1=fbm(q*np.array([.25,1,1]),160,51).reshape(h,w);n2=fbm(q,60,52).reshape(h,w);g=u*.5+.006*n2;ri=np.sin((g+.016*n2)*2*np.pi/.0125)*S(1.,.55,u)*(.55+.7*n2);fine=np.sin(g*2*np.pi/.0031+n2*14)*S(1,.3,u)*(n2-.2);ck=S(.70,.76,noise(q*np.array([.12,1,1]),420,53).reshape(h,w))
-            i=np.stack([np.clip(.24+.22*(.5-ri*.5)*S(.02,.10,u)-.24*S(.45,1.,u)+.45*(n2-.5)+ck*.35,0,1),np.clip(.25*S(.35,.95,u)+.35*(n2-.45)*S(.1,.4,u)+.18*ri,0,1),np.clip(.56+.75*(n1-.5)+.45*(n2-.5)+.07*fine,0,1),np.clip(.4+n2*.3,0,1)],2);I[y0:y0+h,x0:x0+w]=i;H[y0:y0+h,x0:x0+w]=.45+.22*ri+.10*fine-.25*ck+.25*(n1-.5);continue
-        inn=nm=='hollow';ed=np.abs(v*2-1);d_=S(.80,.97,ed+.4*(noise(p,300,54).reshape(h,w)-.5))*.85+S(.86,1.,u)*.6;d_=np.maximum(d_,(0 if inn else .22+.35*S(.4,.0,u)));l_=(.80*S(.62,.30,ed)*S(.95,.5,u)+.15) if inn else .15*S(.5,.9,ed);k_=(.55*S(.75,.25,ed)*S(.75,.15,u)) if inn else np.zeros_like(u)
+            i,hh=hornpaint(u,v,w,h);I[y0:y0+h,x0:x0+w]=i;H[y0:y0+h,x0:x0+w]=hh;continue
+        inn=nm=='hollow';ed=np.abs(v*2-1);d_=S(.80,.97,ed+.4*(noise(p,300,54).reshape(h,w)-.5))*.85+S(.86,1.,u)*.6;d_=np.maximum(d_,(0 if inn else .22+.35*S(.4,.0,u)));d_=np.maximum(d_,EARS[1]);l_=(EARS[0]*S(.62,.30,ed)*S(.95,.5,u)+.15*EARS[0]/.8) if inn else .15*S(.5,.9,ed);k_=(.55*S(.75,.25,ed)*S(.75,.15,u)) if inn else np.zeros_like(u)
         m=np.zeros((h,w),np.int32);dU=np.zeros((h,w,2));dU[...,0]=w/.12*1.;dU[...,1]=(v-.5)*(1.4 if inn else .5)*h/.05;i=np.stack([d_,l_,.42+.5*(noise(p,800,55).reshape(h,w)-.5),np.full((h,w),.55)],2).astype(np.float32);hh=np.full((h,w),.2,np.float32)
         kk=int(w*h/(9 if inn else 3.2));rx,ry=r.random(kk),r.random(kk);ix,iy=(rx*w).astype(int),(ry*h).astype(int);dkh=(r.random(kk)<d_[iy,ix])*r.uniform(.7,1,kk);plh=(r.random(kk)<l_[iy,ix])*r.uniform(.7,1,kk)*(dkh==0);o=np.argsort(-rx+r.normal(0,.01,kk))
         _hairs(m,dU,np.stack([rx*w,ry*h],1)[o],np.stack([dkh,plh,np.clip(r.normal(.5,.2,kk),0,1),np.clip(r.normal(.55,.15,kk),0,1),(r.random(kk)<.2)*.6],1)[o],(r.uniform(.7,1.2,kk)*(.014 if inn else .007)),np.full(kk,.0006),r.normal(0,.22,kk),r.random((kk,1)),i,hh,np.zeros(kk));I[y0:y0+h,x0:x0+w]=i;H[y0:y0+h,x0:x0+w]=hh;SK[y0:y0+h,x0:x0+w]=k_*(hh<.45);ok[y0:y0+h,x0:x0+w]=True
         ok[y0:y0+h,x0:x0+w]=True
     if 'horn' in boxes: x0,y0,w,h=boxes['horn'];ok[y0:y0+h,x0:x0+w]=True
     ix=nd.distance_transform_edt(~ok,return_distances=False,return_indices=True);sv=lambda a,f,q: Image.fromarray((np.clip(a[ix[0],ix[1]],0,1)*255+.5).astype(np.uint8)).save(os.path.join(out,f),quality=q,subsampling=0)
-    sv(I[...,:3],'goat-paint.jpg',90);sv(np.stack([H,I[...,3],SK],2),'goat-coat.jpg',88);return I,H,SK
+    sv(I[...,:3],NAME+'-paint.jpg',90);sv(np.stack([H,I[...,3],SK],2),NAME+'-coat.jpg',88);return I,H,SK
 @nb.njit
 def _locks(q):
     o=np.empty((q.shape[0],3))
@@ -154,4 +159,4 @@ COATS={'dun':((.36,.27,.185),(.66,.535,.385),(.085,.062,.050),(.80,.725,.60),.96
 def colour(co,I,H,SK,horn,eye=None,patch=None):
     lo,hi,dk,pl,kd,kp,kr,pt=[np.array(c) if isinstance(c,tuple) and i<4 else c for i,c in enumerate(COATS[co])];D,L,T,R=(I[...,i:i+1] for i in range(4));c=lo+(hi-lo)*T;c=c*(1+(R-.5)*kr*np.array([.34,-.02,-.36]))
     if pt is not None and patch is not None: p=S(pt[1]+.10,pt[1]+.05,1-patch-(T[...,0]-.5)*.20)[...,None];c=c+(np.array(pt[0])*(.72+.55*T)-c)*p
-    c=c+(dk*(.55+1.*T)-c)*D*kd;c=c+(pl*(.76+.42*T)-c)*L*kp;sk=np.array([.265,.190,.170]) if co not in('puipana','omana','ambracasaca') else np.array([.50,.37,.32]);c=c+(sk*(.55+.9*T)*(1-.72*D)-c)*SK[...,None];h=np.array([.40,.335,.265]);hc=h*(.45+1.1*T)*(1-.50*D)+np.array([.62,.55,.43])*L*.45;return c+(hc-c)*horn[...,None]
+    c=c+(dk*(.55+1.*T)-c)*D*kd;c=c+(pl*(.76+.42*T)-c)*L*kp;sk=np.array(SKIN[0] if co not in('puipana','omana','ambracasaca') else SKIN[1]);c=c+(sk*(.55+.9*T)*(1-.72*D)-c)*SK[...,None];h=np.array([.40,.335,.265]);hc=h*(.45+1.1*T)*(1-HOOFD*D)+np.array([.62,.55,.43])*L*.45;return c+(hc-c)*horn[...,None]

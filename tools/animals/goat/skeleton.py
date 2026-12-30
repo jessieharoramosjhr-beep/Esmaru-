@@ -4,10 +4,15 @@ Every place is (x to its right side, y up, f forward), metres, hooves on y = 0. 
 The numbers of the bones are the numbers in source/main/055zzzzzzzx-goat.js (BONES there is this list)."""
 import numpy as np
 
+NAME='goat';KIND=('doe','buck','kid');BASE=False        # the files' name; the three bodies: the first is modelled (buck=BASE), the second drawn out of it, the third grown down from it
+SIZE=1.;HS=.93                                            # how much larger the game makes it; how long the face is along s
+FEET=(.195,-.287);FX=.064;FACE=(.58,.40);WITHERS=(.69,.70)   # where the feet stand (forward; to the side), the face lies over and before this, how high the shoulder of the first two is
+jawline=lambda s: -.0325-.02*np.clip((.150-s)/.09,0,1)-.004*np.clip((s-.19)/.03,0,1)      # between upper and lower jaw, out of the face
+
 HEAD_O=np.array([0.,.822,.418])                    # where the skull turns on the first neck bone
 _a=np.array([0.,-.60,.80]);HEAD_A=_a/np.linalg.norm(_a)   # along the face, from the poll to the lips
 HEAD_B=np.array([0.,HEAD_A[2],-HEAD_A[1]])         # out of the forehead
-def head(s,b,x=0.): return HEAD_O+HEAD_A*s*.93+HEAD_B*b+np.array([x,0,0])
+def head(s,b,x=0.): return HEAD_O+HEAD_A*s*HS+HEAD_B*b+np.array([x,0,0])
 
 MID=[('pelvis',(0,.600,-.290)),('loin',(0,.625,-.150)),('back',(0,.610,.010)),('chest',(0,.560,.170)),
      ('neck1',(0,.555,.265)),('neck2',(0,.655,.325)),('neck3',(0,.745,.378)),('head',tuple(HEAD_O)),('jaw',tuple(head(.030,-.030)))]

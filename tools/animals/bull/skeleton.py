@@ -2,7 +2,10 @@
 It is built at two fifths of its size: .70 here is 1.75 m at the withers. The game makes it 2.5 times as large (SIZE).
 Every place is (x to its right side, y up, f forward), hooves on y = 0."""
 import numpy as np
+NAME='bull';KIND=('bull','cow','calf');BASE=True
 SIZE=2.5;HS=1.22                                                    # HS: how long the face is against the goat's plan of a face (s runs from the poll, 0, to the lips, .207)
+FEET=(.202,-.296);FX=.067;FACE=(.50,.475);WITHERS=(.712,.690)
+jawline=lambda s: -.0475-.040*np.clip((.150-s)/.10,0,1)-.004*np.clip((s-.19)/.03,0,1)
 HEAD_O=np.array([0.,.728,.500])
 _a=np.array([0.,-.74,.67]);HEAD_A=_a/np.linalg.norm(_a)            # along the face, from the poll to the lips
 HEAD_B=np.array([0.,HEAD_A[2],-HEAD_A[1]])                         # out of the forehead

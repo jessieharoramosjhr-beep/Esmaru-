@@ -1,4 +1,4 @@
-"""Clay to game: python3 export.py [out folder] [--quick]. Writes goat.bin, goat.json, goat-paint.jpg and goat-coat.jpg (game/characters/animals).
+"""Clay to game: python3 export.py [out folder] [--quick]. Writes goat.bin, goat.json, goat-paint.jpg and goat-coat.jpg (game/characters/animals). ../bull/export.py makes the bull with the same lines.
 One set of points and triangles serves doe, buck and kid; only the places differ. Bytes: see README.md here."""
 import sys,os,json,time,numpy as np,scipy.sparse as sp
 from scipy.sparse.linalg import splu
@@ -20,16 +20,16 @@ def decimate(v,t,goal,big=None):
         d,i=cKDTree(big).query(V,k=3);w=1/(d+1e-6);w/=w.sum(1,keepdims=True);V=(v[i]*w[:,:,None]).sum(1)
     return V,F
 def blown(v):
-    p=v.copy();c=HEAD_O+HEAD_A*.10;r=np.linalg.norm(v-c,axis=1);k=np.clip(1-(r-.08)/.34,0,1);k=(k*k*(3-2*k))[:,None];p=p+(v-c)*k*1.0      # slowly enough that nothing folds over
-    for f in (.195,-.287): k=(np.clip((.13-v[:,1])/.07,0,1)*(np.abs(v[:,2]-f)<.09))[:,None];p=p+(v-np.array([.064,.04,f]))*k*.45
+    p=v.copy();c=HEAD_O+HEAD_A*.10*HS/.93;r=np.linalg.norm(v-c,axis=1);k=np.clip(1-(r-.08*HS/.93)/.34,0,1);k=(k*k*(3-2*k))[:,None];p=p+(v-c)*k*1.0      # slowly enough that nothing folds over
+    for f in FEET: k=(np.clip((.13-v[:,1])/.07,0,1)*(np.abs(v[:,2]-f)<.09))[:,None];p=p+(v-np.array([FX,.04,f]))*k*.45
     p[v[:,0]<1e-7,0]=0.;return p
 # ---------------------------------------------------------------- the right half, in three finenesses
-f=os.path.join(TMP,'goat-half%s.npz'%('q' if Q else ''));src=max(os.path.getmtime(os.path.join(os.path.dirname(os.path.abspath(__file__)),n)) for n in ('shape.py','skeleton.py'))
+f=os.path.join(TMP,NAME+'-half%s.npz'%('q' if Q else ''));src=max(os.path.getmtime(os.path.join(os.path.dirname(os.path.abspath(shape.__file__)),n)) for n in ('shape.py',))
 if os.path.exists(f) and os.path.getmtime(f)>src: d=np.load(f);hv,ht,hn=d['v'],d['t'],d['n']
-else: hv,ht,hn=shape.cut(.0034 if Q else .0022);np.savez(f,v=hv,t=ht,n=hn)
+else: hv,ht,hn=shape.cut(.0034 if Q else .0022,buck=BASE);np.savez(f,v=hv,t=ht,n=hn)
 say('half',len(hv),len(ht))
 V,F=decimate(hv,ht,6000,blown(hv));V[V[:,0]<.0004,0]=0.;e_=np.sort(np.r_[F[:,:2],F[:,1:],F[:,[2,0]]],1);q_,c_=np.unique(e_,axis=0,return_counts=True);V[np.unique(q_[c_==1]),0]=0.      # the open edge lies in the middle, or a crack shows along the back
-A=shape.packed();mid=V[:,0]==0
+A=shape.packed(BASE);mid=V[:,0]==0
 k,i=cKDTree(hv).query(V);Nn=hn[i].copy();Nn[mid,0]=0;Nn/=np.linalg.norm(Nn,axis=1,keepdims=True)
 say('near',len(V),len(F))
 # ---------------------------------------------------------------- which bone moves what: the nearest solid's bone, blended over a length that suits the place
@@ -37,7 +37,7 @@ nb_=len(BONES);D=np.empty((len(V),0));LL=A[1];LN=A[2]
 prim=np.array([[shape._prim(r,abs(p[0]),p[1],p[2]) if r[3]>0 else 9. for r in A[0]] for p in V]);tube=[];o=0
 for n in LN: tube.append([shape._loft(LL[o:o+n],p[0],p[1],p[2])[0] for p in V]);o+=n
 tube=np.array(tube).T;hard=A[0][prim.argmin(1),1].astype(int);pd=prim.min(1);td=tube.min(1);ti=tube.argmin(1);fz=V[:,2];hy=V[:,1]
-spine=np.select([fz<-.150,fz<.010,fz<.170],[N['pelvis'],N['loin'],N['back']],N['chest'])
+spine=np.select([fz<REST[N['loin'],2],fz<REST[N['back'],2],fz<REST[N['chest'],2]],[N['pelvis'],N['loin'],N['back']],N['chest'])
 ax=np.array([REST[N[n]] for n in ('chest','neck1','neck2','neck3','head')])
 def along(p):      # how far up the neck
     b=np.zeros(len(p));best=np.full(len(p),9.)
@@ -45,9 +45,9 @@ def along(p):      # how far up the neck
         a,c=ax[j],ax[j+1];u=c-a;t=np.clip(((p-a)@u)/(u@u),0,1);d=np.linalg.norm(p-(a+u*t[:,None])*np.array([0,1,1]),axis=1);m=d<best-1e-9;best[m]=d[m];b[m]=j+t[m]
     return b
 al=along(V);neck=np.select([al<1.,al<2.,al<3.,al<3.999],[N['chest'],N['neck1'],N['neck2'],N['neck3']],N['head'])
-useT=(td<pd+.004);hard=np.where(useT,np.select([ti==0,ti==1],[spine,neck],N['head']),hard)
-s_=(V-HEAD_O)@HEAD_A/.93;b_=(V-HEAD_O)@HEAD_B;isH=(s_>.035)&(V[:,1]>.58)&(fz>.40);jawline=-.0325-.02*np.clip((.150-s_)/.09,0,1)-.004*np.clip((s_-.19)/.03,0,1)
-hard=np.where(isH,np.where(b_<jawline,N['jaw'],N['head']),np.where(hard==N['jaw'],neck,hard))
+useT=(td<pd+.004);tailb=np.where(hy>REST[N['tailtip'],1],N['tail'],N['tailtip']);hard=np.where(useT,np.select([ti==0,ti==1,ti==2],[spine,neck,np.full(len(V),N['head'])],tailb),hard)
+s_=(V-HEAD_O)@HEAD_A/HS;b_=(V-HEAD_O)@HEAD_B;isH=(s_>.035)&(V[:,1]>FACE[0])&(fz>FACE[1]);jl=jawline(s_)
+hard=np.where(isH,np.where(b_<jl,N['jaw'],N['head']),np.where(hard==N['jaw'],neck,hard))
 E_=np.r_[F[:,:2],F[:,1:],F[:,[2,0]]];ln=np.linalg.norm(V[E_[:,0]]-V[E_[:,1]],axis=1)
 def lap():
     K=sp.lil_matrix((len(V),)*2);I,J,W=[],[],[]
@@ -57,7 +57,7 @@ def lap():
     for i in range(3): np.add.at(ar,F[:,i],g)
     return sp.diags(np.asarray(W.sum(1)).ravel())-W,ar
 K,area=lap();trunk=np.isin(hard,[N[n] for n in ('pelvis','loin','back','chest','belly')])|np.isin(hard,[N['scapulaR'],N['femurR']])
-ll=np.where(trunk,.040,np.where(np.isin(hard,[N['neck1'],N['neck2'],N['neck3']]),.030,np.where(hy<.36,.0085+.012*np.clip((hy-.12)/.24,0,1),.022)));ll=np.where(isH,np.where((s_>.115)&(np.abs(b_-jawline)<.030),.0045,.026),ll);ll=np.where((V[:,1]>.60)&(fz>.33)&~isH,.036,ll)
+ll=np.where(trunk,.040,np.where(np.isin(hard,[N['neck1'],N['neck2'],N['neck3']]),.030,np.where(hy<.36,.0085+.012*np.clip((hy-.12)/.24,0,1),.022)));ll=np.where(isH,np.where((s_>.115)&(np.abs(b_-jl)<.030),.0045,.026),ll);ll=np.where((V[:,1]>FACE[0]+.02)&(fz>FACE[1]-.07)&~isH,.036,ll)
 M=sp.diags(area/ll**2);LU=splu((K+M).tocsc());used=np.unique(hard);W=np.zeros((len(V),nb_))
 for b in used: W[:,b]=LU.solve(area/ll**2*(hard==b))
 W=np.clip(W,0,None);W/=W.sum(1,keepdims=True)
@@ -69,7 +69,7 @@ def reach(v,buck,turns=26):
     d=p-v;R=sp.csr_matrix((np.ones(2*len(E_)),(np.r_[E_[:,0],E_[:,1]],np.r_[E_[:,1],E_[:,0]])),(len(v),)*2);R=sp.diags(1/np.asarray(R.sum(1)).ravel())@R
     for t in range(3): d=.5*d+.5*(R@d);d[mid,0]=0.
     p=v+d;shape.snap(*B,p,n,1);p[mid,0]=0.;n[mid,0]=0.;return p,n/np.linalg.norm(n,axis=1,keepdims=True)
-BV,_=reach(V,True);BN=shape.normals(BV,F,mid);DN=Nn
+BV,_=reach(V,not BASE);BN=shape.normals(BV,F,mid);DN=Nn
 chg=np.linalg.norm(BV-V,axis=1);BN=np.where(chg[:,None]>.0012,BN,Nn)
 Hm=np.stack([HEAD_A,HEAD_B,np.array([1.,0,0])]);diag=lambda x,y,z: np.diag([x,y,z]);hd=lambda a,b,x: Hm.T@np.diag([a,b,x])@Hm
 g=.58;KS={'pelvis':diag(.80,.78,.80),'loin':diag(.74,.76,.78),'back':diag(.72,.78,.78),'chest':diag(.78,.82,.84),'neck1':diag(.90,.88,.92),'neck2':diag(.94,.88,.94),'neck3':diag(1.02,.94,1.0),'head':hd(1.16,1.46,1.50),'jaw':hd(1.16,1.34,1.44),'ear':hd(1.32,1.32,1.32),'eartip':hd(1.32,1.32,1.32),'lid':hd(1.35,1.35,1.35),
@@ -80,10 +80,10 @@ while len(order)<nb_: order+=[i for i in range(nb_) if i not in order and PARENT
 for i in order: p=PARENT[i];KR[i]=REST[i]*g if p<0 else KR[p]+KM[p]@(REST[i]-REST[p])
 def kid(v,w): return sum(w[:,b:b+1]*(KR[b]+(v-REST[b])@KM[b].T) for b in range(nb_) if w[:,b].max()>0)
 KV=kid(V,W);lo=KV[:,1].min();KV[:,1]-=lo;KR[:,1]-=lo;KV[mid,0]=0.;KN=shape.normals(KV,F,mid)
-say('buck moved at most',round(chg.max(),3),'kid stands',round(KV[(fz<.2)&(fz>.1),1].max(),3))
+say(KIND[1],'moved at most',round(chg.max(),3),KIND[2],'stands',round(KV[(fz<.2)&(fz>.1),1].max(),3))
 # ---------------------------------------------------------------- the coat map's plan: the right half spread out flat
 import xatlas
-def wide(v): p=blown(v);c=HEAD_O+HEAD_A*.10;r=np.linalg.norm(v-c,axis=1);k=np.clip(1-(r-.10)/.26,0,1);k=(k*k*(3-2*k))[:,None];return p+(p-c)*k*.35      # the face gets more than twice the picture
+def wide(v): p=blown(v);c=HEAD_O+HEAD_A*.10*HS/.93;r=np.linalg.norm(v-c,axis=1);k=np.clip(1-(r-.10*HS/.93)/.26,0,1);k=(k*k*(3-2*k))[:,None];return p+(p-c)*k*.35      # the face gets more than twice the picture
 at=xatlas.Atlas();at.add_mesh(wide(V).astype(np.float32),F.astype(np.uint32),shape.normals(wide(V),F,mid).astype(np.float32));co=xatlas.ChartOptions();co.max_cost=7.;co.normal_seam_weight=.2;co.max_iterations=3;po=xatlas.PackOptions();po.resolution=2048;po.padding=8;po.bruteForce=False;at.generate(co,po);vm,F2,uv=at[0]
 PX=2048;FOOT=300;BOX={'hollow':(12,PX-FOOT+16,560,262),'back':(588,PX-FOOT+16,560,262),'horn':(1164,PX-FOOT+16,872,262)};k_=min(PX/at.width,(PX-FOOT)/at.height);uv=np.array(uv,float)*np.array([at.width,at.height])*k_/PX;inbox=lambda n,a,b: np.stack([(BOX[n][0]+3+a*(BOX[n][2]-6))/PX,(BOX[n][1]+3+b*(BOX[n][3]-6))/PX],1)
 say('plan',at.chart_count,'pieces, filled',round(float(at.utilization),2),at.width,at.height,'scale',round(k_,2))
@@ -101,7 +101,7 @@ def add(kinds,uvw,w,m,h,fl,lists): PART.append(({'p':[k[0] for k in kinds],'n':[
 def mk(n,**k): m=np.zeros((n,8));[m.__setitem__((slice(None),j),v) for j,v in ((['stripe','band','pale','ao','horn','bare','face','eye'].index(a),b) for a,b in k.items())];return m
 for q in parts.ear(): v,t,n,u,back=q;we=np.zeros((len(v),nb_));a=np.clip((u[:,0]-.35)/.4,0,1);a=a*a*(3-2*a);h=np.clip(1-u[:,0]/.12,0,1)*.7;we[:,N['eartipR']]=a;we[:,N['earR']]=(1-a)*(1-h);we[:,N['head']]=(1-a)*h;kv=kid(v,we);d=parts._norm(np.tile(np.array([1.,.1,-.02]),(len(v),1)));add([(v,n),(v,n),(kv,n)],inbox('back' if back else 'hollow',u[:,0],u[:,1]),we,mk(len(v),ao=.55+.45*np.clip(u[:,0]*2,0,1) if not back else .9,pale=.0 if back else .55,bare=.0 if back else .30+.35*(1-np.abs(u[:,1]*2-1))),np.full(len(v),.004),d,[t,strip(15,9,3,2,v,n),strip(15,9,7,4,v,n) if back else np.zeros((0,3),int)])
 v,t,n,u=parts.eye();we=one('head',len(v));kv=kid(v,we);add([(v,n),(v,n),(kv,n)],u*.4+.5,we,mk(len(v),ao=1.,eye=1.),np.zeros(len(v)),np.tile(HEAD_A,(len(v),1)),[t,strip(9,15,2,2,v,n),np.zeros((0,3),int)])
-hb,hd_,hk=parts.horn('buck'),parts.horn('doe'),parts.horn('bud');we=one('horns',len(hb[0]));kv=kid(hk[0],we)
+hb,hd_,hk=parts.horn(KIND[1]),parts.horn(KIND[0]),parts.horn('bud');we=one('horns',len(hb[0]));kv=kid(hk[0],we)
 add([(hb[0]*0+hd_[0],hd_[2]),(hb[0],hb[2]),(kv,hk[2])],inbox('horn',hb[3][:,0]/hb[3][:,0].max(),hb[3][:,1]),we,mk(len(hb[0]),ao=np.clip(.45+hb[3][:,0]*14,0,1),horn=1.),np.zeros(len(hb[0])),np.tile(HEAD_B,(len(hb[0]),1)),[hd_[1],strip(40,15,3,2,hd_[0],hd_[2]),strip(40,15,8,4,hd_[0],hd_[2])])
 # the body's coarser lists point at the same points as the near one
 def coarse(goal):
@@ -119,10 +119,10 @@ for p,ls in PART:
 al={k:np.concatenate(v) for k,v in al.items()};PP=[np.concatenate(x) for x in PP];NN=[np.concatenate(x) for x in NN];IX=[np.concatenate(x).astype(int) for x in IX]
 i4=np.argsort(-al['w'],1)[:,:4];w4=np.take_along_axis(al['w'],i4,1);w4[w4<.012]=0;w4/=w4.sum(1,keepdims=True);w8=np.round(w4*255).astype(int);w8[:,0]+=255-w8.sum(1)
 say('points',o,'triangles',[len(x) for x in IX])
-np.savez(os.path.join(TMP,'goat-all.npz'),p=PP,n=NN,w=al['w'],m=al['m'],f=al['f'],h=al['h'],uv=al['uv'],i0=IX[0],i1=IX[1],i2=IX[2],kr=KR)
+np.savez(os.path.join(TMP,NAME+'-all.npz'),p=PP,n=NN,w=al['w'],m=al['m'],f=al['f'],h=al['h'],uv=al['uv'],i0=IX[0],i1=IX[1],i2=IX[2],kr=KR)
 os.makedirs(OUT,exist_ok=True)
 g_=lambda *n: sum(W[:,N[m]] for m in n);AT=np.clip(np.stack([g_('head','jaw'),g_('neck1','neck2','neck3'),g_('humerusR','radiusR','cannonR','pasternR','hoofR'),g_('tibiaR','metatarsusR','hpasternR','hhoofR'),g_('tail','tailtip'),g_('udder')],1),0,1)
-PI=paint(V,Nn,F,uv,flow(V,Nn,W),AT,MK[:,4],BOX,PX,OUT,Q);np.savez(os.path.join(TMP,'goat-paint.npz'),I=PI[0],H=PI[1],K=PI[2])
+PI=paint(V,Nn,F,uv,flow(V,Nn,W),AT,MK[:,4],BOX,PX,OUT,Q);np.savez(os.path.join(TMP,NAME+'-paint.npz'),I=PI[0],H=PI[1],K=PI[2])
 al['rest']=PP[0];CD=[cards(k,PP[k],NN[k],al,IX[0],i4,w8,PI[0]) for k in range(3)];SHORT=[c[1] for c in CD];CD=[c[0] for c in CD];say('loose hairs',[len(c) for c in CD],'short',SHORT)
 # ---------------------------------------------------------------- write
 os.makedirs(OUT,exist_ok=True);SC=20000.
@@ -133,10 +133,10 @@ def put(k,a):
     b=a.tobytes();b+=b'\0'*(-len(b)%4);off[k]=[sum(len(x) for x in blob),a.size];blob.append(b)
 dt=np.dtype([('uv','<u2',2),('f','i1',4),('j','u1',4),('w','u1',4),('m','u1',8)]);S_=np.zeros(o,dt);S_['uv']=np.round(np.clip(al['uv'],0,1)*65535);S_['f']=s8(z(al['f']));S_['j']=i4;S_['w']=w8;S_['m']=np.round(np.clip(al['m'],0,1)*255);put('shared',S_)
 dk=np.dtype([('p','<i2',4),('n','i1',4)])
-for k,nm in enumerate(('doe','buck','kid')): a=np.zeros(o,dk);a['p'][:,:3]=np.round(z(PP[k])*SC);a['p'][:,3]=np.round(al['h']*SC);a['n']=s8(z(NN[k]));put(nm,a)
+for k,nm in enumerate(KIND): a=np.zeros(o,dk);a['p'][:,:3]=np.round(z(PP[k])*SC);a['p'][:,3]=np.round(al['h']*SC);a['n']=s8(z(NN[k]));put(nm,a)
 for i in range(3): put('i%d'%i,IX[i][:,::-1].astype('<u2'))     # mirrored in z, so the winding turns
-for k,nm in enumerate(('doe','buck','kid')): c=CD[k];c['p'][:,2]*=-1;c['n'][:,2]*=-1;c['d'][:,2]*=-1;put('c'+nm,c)
-open(os.path.join(OUT,'goat.bin'),'wb').write(b''.join(blob))
-rz=lambda r: np.round(z(r),4).tolist();v_=int(os.path.getmtime(os.path.join(OUT,'goat.bin')))%1000000
-json.dump({'v':v_,'n':o,'scale':1/SC,'bones':BONES,'parent':PARENT,'rest':{'doe':rz(REST),'buck':rz(REST),'kid':rz(KR)},'off':off,'short':dict(zip(('doe','buck','kid'),SHORT)),'withers':{'doe':.69,'buck':.70,'kid':round(float(KR[N['scapulaR'],1]+.03),3)}},open(os.path.join(OUT,'goat.json'),'w'),separators=(',',':'))
-say('written',os.path.getsize(os.path.join(OUT,'goat.bin')),os.path.getsize(os.path.join(OUT,'goat-coat.jpg')))
+for k,nm in enumerate(KIND): c=CD[k];c['p'][:,2]*=-1;c['n'][:,2]*=-1;c['d'][:,2]*=-1;put('c'+nm,c)
+open(os.path.join(OUT,NAME+'.bin'),'wb').write(b''.join(blob))
+rz=lambda r: np.round(z(r),4).tolist();v_=int(os.path.getmtime(os.path.join(OUT,NAME+'.bin')))%1000000
+json.dump({'v':v_,'n':o,'scale':1/SC,'bones':BONES,'parent':PARENT,'rest':dict(zip(KIND,(rz(REST),rz(REST),rz(KR)))),'off':off,'short':dict(zip(KIND,SHORT)),'withers':dict(zip(KIND,(*WITHERS,round(float(KR[N['scapulaR'],1]+.03),3))))},open(os.path.join(OUT,NAME+'.json'),'w'),separators=(',',':'))
+say('written',os.path.getsize(os.path.join(OUT,NAME+'.bin')),os.path.getsize(os.path.join(OUT,NAME+'-coat.jpg')))

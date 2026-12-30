@@ -4,7 +4,7 @@ from skeleton import *
 _n=lambda a: a/(np.linalg.norm(a,axis=-1,keepdims=True)+1e-12)
 S=lambda a,b,x: (lambda t: t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))
 def grp(W,*n): return sum(W[:,N[m]] for m in n)
-def _head(V): return (V-HEAD_O)@HEAD_A/.93,(V-HEAD_O)@HEAD_B
+def _head(V): return (V-HEAD_O)@HEAD_A/HS,(V-HEAD_O)@HEAD_B
 def flow(V,Nn,W):
     x,y,f=np.abs(V[:,0]),V[:,1],V[:,2];z=np.zeros(len(V));trunk=np.stack([z,-.10-.95*S(.05,.12,x)*1.-.0*y,-1+z],1)
     neck=np.tile(np.array([0,-.80,-.62]),(len(V),1));leg=np.tile(np.array([0,-1.,-.10]),(len(V),1));face=-HEAD_A+HEAD_B*.12+np.stack([.45*S(.0,.03,x),z,z],1);tail=np.tile(np.array([0,.05,-1.]),(len(V),1))
@@ -32,7 +32,7 @@ def cards(kind,V,Nn,al,F,i4,w8,paint,seed=3):
     """locks of hair standing off the coat: a thin scatter over the body for its outline, and the crest, beard, mane, fringe, tail and breeches where the hair is long. First the short fur, then the long: returns both and how many are short. Each has the colour painted under its root"""
     r=np.random.default_rng(seed+kind);W=al['w'];m=al['m'];ok=(al['h']>0)[F].all(1)&(m[:,4][F].max(1)<.1)&(m[:,7][F].max(1)<.1)&(m[:,5][F].mean(1)<.5);T=F[ok];a=np.linalg.norm(np.cross(V[T[:,1]]-V[T[:,0]],V[T[:,2]]-V[T[:,0]]),axis=1)/2
     C=lambda k: (k[T].mean(1));buck,kid=kind==1,kind==2;g=.58 if kid else 1.
-    R0=al['rest'];x,y,f=np.abs(C(R0[:,0])),C(R0[:,1]),C(R0[:,2]);nn=_n(Nn[T].mean(1));s=(R0[T].mean(1)-HEAD_O)@HEAD_A/.93;b=(R0[T].mean(1)-HEAD_O)@HEAD_B
+    R0=al['rest'];x,y,f=np.abs(C(R0[:,0])),C(R0[:,1]),C(R0[:,2]);nn=_n(Nn[T].mean(1));s=(R0[T].mean(1)-HEAD_O)@HEAD_A/HS;b=(R0[T].mean(1)-HEAD_O)@HEAD_B
     hd=C(grp(W,'head','jaw'));nk=C(grp(W,'neck1','neck2','neck3'));tl=C(grp(W,'tail','tailtip'));L0=C(al['h']);out=[];short=[];from scipy.ndimage import uniform_filter;raw=paint;paint=np.stack([uniform_filter(paint[...,c],15) for c in range(paint.shape[2])],2)
     ear=C(grp(W,'earR','eartipR','earL','eartipL'));REG=[('coat',np.where((hd>.3)|(ear>.05),0,1.)*np.where(y<.30,.9,1.),7200 if kid else 10500,.92*L0+.001,.0044,.10),('face',(hd>.3)*(ear<.05)*(L0>.001)*1.,2600 if kid else 3600,1.05*L0+.0006,.0026,.12),
      ('crest',(x<.010)*(nn[:,1]>-.2)*(hd<.5)*((f<.30)*(f>-.30)*(y>.60)+(nk>.35)*(nn[:,2]<.2)),0 if kid else 1100,.040 if not buck else .050,.0030,.62),
