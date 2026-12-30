@@ -38,6 +38,12 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     console.log('   ', JSON.stringify(r)); ok(!r.err && r.n > 800 && r.off / r.n < .02, 'what is drawn round the houses is what one stands on (' + r.off + ' of ' + r.n + ' places differ by more than a hand)');
   }
 
+  /* a body is walked up to every house from 36 sides in steps of 5.5 cm. Where it gets to the stones it must have gone at her own pace: a lip nobody sees in the ground under the feet shows as creeping */
+  if (on('climb')) {
+    const r = await J(`(()=>{const o={n:0,there:0,creep:0,worst:0,at:null};for(const h of ${HOUSES}){const cx=h.x+MID81+.5,cz=h.z+MID81+.5;for(let k=0;k<36;k++){const a=.45+k/35*(6.2832-.9),e={x:cx+Math.sin(a)*9,z:cz+Math.cos(a)*9,y:0,onGround:true,vx:0,vy:0,vz:0,hw:.3,h:1.7},s=terrainSupport111(e.x,e.z,.3);if(s===null)continue;e.y=s+.01;o.n++;let slow=0,run=0,d=9;for(let q=0;q<220&&d>5.6;q++){const dx=(cx-e.x)/d*.055,dz=(cz-e.z)/d*.055;moveBody(e,dx,-.05,dz,.3,1.7);const w=Math.hypot(e.x-cx,e.z-cz);if(d-w<.02)run++;else run=0;slow=Math.max(slow,run);d=w}if(d>5.6)continue;o.there++;if(slow>6)o.creep++;if(slow>o.worst){o.worst=slow;o.at=[h.name||h.kind,+a.toFixed(2)]}}}return o})()`);
+    console.log('   ', JSON.stringify(r)); ok(r.there > r.n * .4 && !r.creep, 'nobody creeps on the bank of a house: ' + r.there + ' of ' + r.n + ' ways lead to the stones, the slowest place holds one up for ' + r.worst + ' steps');
+  }
+
   if (on('pad')) {
     const H = await J(HOUSES + `.map(h=>[h.name||h.kind,h.x+MID81+.5,h.z+MID81+.5,h.y+1,h.broken81|0])`); let k = 0;
     /* what is watched while she walks: does she sink in, does she hang in the air (nearer than 7.6 m she stands on the bank, whose edge is rounder than her foot), and where her eye is when the wall stops her */

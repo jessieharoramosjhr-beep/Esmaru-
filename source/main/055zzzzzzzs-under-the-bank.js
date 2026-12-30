@@ -118,7 +118,8 @@ HH.underBank16 = (() => {
      for open ground to plant or to build on is still told that there is none. */
   const sod = (x, z) => { const n = near[x + z * SX]; if (!n) return null; const i = x + z * SX, gy = terrainHeights[i]; let q = SOD.get(i); if (q && q.gy === gy && q.ver === worldVer) return q.on ? q : null; const h = HS[n - 1]; if (!h) return null; if (!q) SOD.set(i, q = { gy: 0, ver: 0, on: false, a: 0, b: 0, c: 0, d: 0 });
     q.gy = gy; q.ver = worldVer; const cell = IDX(x, gy, z); q.on = gy > h.y && gy <= h.y + 2 && !psolid[cell] && !WSOL[cell] && typeof skinCells !== 'undefined' && !!skinCells && skinCells.has(cell) && natCol(x, z); if (!q.on) return null;
-    const at = (X, Z) => Math.max(h.y + 1, bankOf(h, X, Z)); q.a = at(x, z); q.b = at(x + 1, z); q.c = at(x, z + 1); q.d = at(x + 1, z + 1); return q; };
+    /* flat: the slope itself is laid on it where the body stands (terrainSupport111 below). With the slope in the corners too the square began with a lip of a third of a metre that nobody sees, and one crept over it at a tenth of one's pace */
+    q.a = q.b = q.c = q.d = h.y + 1; return q; };
   { const was = bodyBlocked111; bodyBlocked111 = function () { body++; try { return was.apply(this, arguments); } finally { body--; } }; }
   { const was = terrainPoint111; terrainPoint111 = function (x, z) { const r = was.apply(this, arguments); if (r === null || !near || IN.on) return r; const k = M.bank(x, z); return k > r && k - r < 1.2 ? k : r; }; }
   { const was = terrainSupport111; terrainSupport111 = function (x, z, hw) { let r; body++; try { r = was.apply(this, arguments); } finally { body--; } if (r === null || !near || IN.on) return r; const k = M.bank(x, z); return k > r && k - r < 1.2 ? k : r; }; }
