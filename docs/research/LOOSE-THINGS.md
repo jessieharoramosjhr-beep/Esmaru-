@@ -31,7 +31,7 @@ Jessie, 30 Dec 2026: "If it's like a light object, it should fly away, it should
 | Storage jar | 7 kg, 22 full | stops her; she leans, it tips over and rolls on its belly; barley or water runs out | goes over | on stone, or from a hard kick; 13 pieces |
 | Cooking pot | 3 kg | slides ahead of her, rolls in a circle | two or three metres | 9 pieces, black outside |
 | Bowl | 0.7 kg | skitters off her foot, spins on its base | far | 6 pieces |
-| Basket | 0.9 kg | hops away | farthest, rolls on its rim | never: it gives. The barley comes out |
+| Basket | 0.9 kg | hops away | farthest, rolls on its rim | never: it **bends** (Jessie, 30 Dec 2026: "It could bend, but it can't, like, break like the clay pot."). A blow presses it in on that side and it springs back in half a second; a very hard one, or somebody landing on it, leaves it a little lopsided or flatter. The barley comes out |
 | Log to sit on | 15 kg | stops her, then slides | rocks; hurts her toes | no |
 | Firewood | 0.6 kg | rolls from under her | spins end over end | no |
 | Small stone | 0.1 to 3 kg | skitters from a walking foot | skips and trips over its own corners | no |
