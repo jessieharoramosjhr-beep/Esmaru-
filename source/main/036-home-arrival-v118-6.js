@@ -616,7 +616,7 @@
         if (b.dataset.a === 'bag') { b.hidden = true; b.style.display = 'none'; continue; } /* "Bag and crafting" was listed twice; the hub's own entry stays */
         if (PRIMARY1187(b)) { prim.appendChild(b); continue; }
         const g = PG1187.find(([, , f]) => { try { return f(b); } catch (_) { return false; } }); R.querySelector('.p1187g-' + (g ? g[0] : 'more') + ' .p1187b').appendChild(b); }
-      const order = ['resume', 'save', 'settings', 'controllerSetup71', 'title']; [...prim.children].sort((a, b) => order.indexOf(a.dataset.a || a.id) - order.indexOf(b.dataset.a || b.id)).forEach(b => prim.appendChild(b));
+      const order = ['resume', 'save', 'cm117b' /* Photo mode */, 'studio16', 'settings', 'controllerSetup71', 'title']; [...prim.children].sort((a, b) => order.indexOf(a.dataset.a || a.id) - order.indexOf(b.dataset.a || b.id)).forEach(b => prim.appendChild(b));
       for (const p of [...panel.querySelectorAll(':scope > p.small, :scope > p, :scope > div:not(.p1187L):not(.p1187R)')]) { if (p.querySelector && p.querySelector('button')) { p.style.display = 'none'; continue; } foot.appendChild(p); }
       for (const sec of R.querySelectorAll('.p1187g')) if (!sec.hidden) sec.style.display = sec.querySelector('.p1187b').children.length ? '' : 'none';
     } catch (err) { err1187(err, 'pause layout'); }

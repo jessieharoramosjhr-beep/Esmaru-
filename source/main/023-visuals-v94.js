@@ -84,9 +84,9 @@ if (!running && inMenu && scr && scr.querySelector('.panel [data-a=new-creative]
 /* ===================== [SHELL v105] BEGIN · codex ===================== */
 const DEMO94 = { on: false, live: false, boot: false, starting: false, realStart: false, snap: null, seed: 93093, wait: 0 };
 if (S.menuWorld94 === undefined) S.menuWorld94 = true;
-{ const ps = Storage.prototype.setItem, pr = Storage.prototype.removeItem, pc = Storage.prototype.clear;
-  Storage.prototype.setItem = function (k, v) { if (demo94IsSandbox() && this === window.localStorage && String(k) !== 'hh_settings') return; return ps.apply(this, arguments); };
-  Storage.prototype.removeItem = function (k) { if (demo94IsSandbox() && this === window.localStorage && String(k) !== 'hh_settings') return; return pr.apply(this, arguments); };
+{ const ps = Storage.prototype.setItem, pr = Storage.prototype.removeItem, pc = Storage.prototype.clear; const KEPT94 = /^hh_(settings|studio16key)$/;   /* what is written for good while the title's island stands: the settings, and the key of the studio (055zzzzzzzx), which is typed there and was forgotten at the next start */
+  Storage.prototype.setItem = function (k, v) { if (demo94IsSandbox() && this === window.localStorage && !KEPT94.test(String(k))) return; return ps.apply(this, arguments); };
+  Storage.prototype.removeItem = function (k) { if (demo94IsSandbox() && this === window.localStorage && !KEPT94.test(String(k))) return; return pr.apply(this, arguments); };
   Storage.prototype.clear = function () { if (demo94IsSandbox() && this === window.localStorage) return; return pc.apply(this, arguments); };
 }
 function demo94Start() {
