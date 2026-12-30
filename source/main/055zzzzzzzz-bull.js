@@ -1,4 +1,4 @@
-/* ===================== [THE BLACK BULL v1.14.70] BEGIN ===================== */
+/* ===================== [THE BLACK BULL v1.14.71] BEGIN ===================== */
 /* BULL16 (30 Dec 2026, work sheet 92). Jessie: "start working on the bulls that we have in the game. You should be able to see information about them in the briefs, but also do your own research."
    What: the huge black wild bull of the briefs (aurochs72), after the real aurochs: 1.75 m at the shoulder, high in front and light behind, long straight face, horns of 70 cm out, forward and in, black with a pale line down the
    back and a pale ring round the muzzle [S: docs/animals/BULLS.md 2]. Same bones, same fur and same programs as the goat (HERD16, 055zzzzzzzx); only its own files, measures and ways stand here.
@@ -111,4 +111,4 @@ const HORN16 = 45;   // he has warned three times by then: eight hundred kilos b
 const SAND16 = [.12, .115, .11], SOIL16 = [.25, .19, .135], WARN16 = { id: 'bull16', k: 'Urasken. Tesa tavu.', en: 'The black bull. Wait here.' };
 /* what flies up from under a hoof: black sand, or earth */
 function EARTH16(q) { return materialSound112(q.x, q.y, q.z, false) === 'stepSand' ? SAND16 : SOIL16; }
-/* ===================== [THE BLACK BULL v1.14.70] END ===================== */
+/* ===================== [THE BLACK BULL v1.14.71] END ===================== */
