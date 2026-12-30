@@ -35,7 +35,7 @@ def fall(R,LL,LN,LK,GG,GP,P0,D0,L,off,grav,n,wob,out):
                 if s>=o: break
                 gx=clay.field(R,LL,LN,LK,GG,GP,q[0]+e,q[1],q[2])-clay.field(R,LL,LN,LK,GG,GP,q[0]-e,q[1],q[2]);gy=clay.field(R,LL,LN,LK,GG,GP,q[0],q[1]+e,q[2])-clay.field(R,LL,LN,LK,GG,GP,q[0],q[1]-e,q[2]);gz=clay.field(R,LL,LN,LK,GG,GP,q[0],q[1],q[2]+e)-clay.field(R,LL,LN,LK,GG,GP,q[0],q[1],q[2]-e);l=np.sqrt(gx*gx+gy*gy+gz*gz)+1e-9;h=o-s;q[0]+=gx/l*h;q[1]+=gy/l*h;q[2]+=gz/l*h
             d=q-p;l=np.sqrt((d*d).sum())+1e-9;d/=l;p=p+d*st if l>st*1.6 else q;out[i,k]=p
-LONG=np.dtype([('p','<i2',3),('a','i1'),('e','u1'),('n','i1',3),('id','u1'),('d','i1',3),('x','u1'),('j','u1',4),('w','u1',4),('t','u1'),('o','u1'),('k','u1'),('b','u1')])      # 28 bytes: middle line, side (-1 or 1), how far along, out, chance, lie, how freely it swings, bones, weights, tone, how open, kind (0 mane 1 forelock 2 tail 3 fetlock 4 lash), half width (1 = 0.2 mm)
+LONG=np.dtype([('p','<i2',3),('a','i1'),('e','u1'),('n','i1',3),('id','u1'),('d','i1',3),('x','u1'),('j','u1',4),('w','u1',4),('t','u1'),('o','u1'),('k','u1'),('b','u1'),('r','<i2',3),('g','<i2')])      # 36 bytes: middle line, side (-1 or 1), how far along, out, chance, lie, how freely it swings, bones, weights, tone, how open, kind (0 mane 1 forelock 2 tail 3 fetlock 4 lash), half width (1 = 0.2 mm), its root, how much it hangs by its own weight whichever way the neck is held (mane, forelock)
 def _topline(A,fs):
     """the top of the neck at each f"""
     o=[]
@@ -73,11 +73,12 @@ def long(A,Vb,Wb,scale,kind=0,seed=11):
         if kd==2:       # the tail hangs on its own bones, by height
             yb=np.array([REST[N['tail%d'%b],1] for b in (1,2,3,4,5)]);yv=Q[...,1].ravel();pos=np.interp(-yv,-yb,np.arange(5));WW=np.zeros_like(WW);lo=np.floor(pos).astype(int);hi=np.minimum(4,lo+1);fr=pos-lo;bx=np.array([N['tail%d'%b] for b in (1,2,3,4,5)]);WW[np.arange(len(yv)),bx[lo]]+=1-fr;WW[np.arange(len(yv)),bx[hi]]+=fr
         if kd==1: WW[:]=0;WW[:,N['head']]=1
+        if kd in (0,3): WW=np.repeat(WW.reshape(m,n,-1)[:,:1],n,axis=1).reshape(m*n,-1)      # a lock rides on the bones at its root
         j4=np.argsort(-WW,1)[:,:4];w4=np.take_along_axis(WW,j4,1);w4/=w4.sum(1,keepdims=True);w8=np.round(w4*255).astype(int);w8[:,0]+=255-w8.sum(1)
         e=np.tile(np.linspace(0,1,n),m);idn=np.repeat(r.integers(0,256,m),n);tone=np.repeat(np.clip(r.normal(.5,.20,m),0,1),n);dep=np.repeat(off/(off.max()+1e-9),n)
         v=np.zeros((m*n,2),LONG);p3=Q.reshape(-1,3)
         for s in (0,1):
-            v['p'][:,s]=np.round(p3*scale);v['a'][:,s]=127*(1 if s else -1);v['e'][:,s]=np.round(e*255);v['n'][:,s]=np.round(nn.reshape(-1,3)*127);v['id'][:,s]=idn;v['d'][:,s]=np.round(d.reshape(-1,3)*127);v['x'][:,s]=np.round(np.clip(flex*e**1.6,0,1)*255);v['j'][:,s]=j4;v['w'][:,s]=w8;v['t'][:,s]=np.round(tone*255);v['o'][:,s]=np.round((.45+.55*np.clip(dep+e*.4,0,1))*255);v['k'][:,s]=kd;v['b'][:,s]=np.clip(np.repeat(wd,n)*5000,2,255)
+            v['p'][:,s]=np.round(p3*scale);v['a'][:,s]=127*(1 if s else -1);v['e'][:,s]=np.round(e*255);v['n'][:,s]=np.round(nn.reshape(-1,3)*127);v['id'][:,s]=idn;v['d'][:,s]=np.round(d.reshape(-1,3)*127);v['x'][:,s]=np.round(np.clip(flex*e**1.6,0,1)*255);v['j'][:,s]=j4;v['w'][:,s]=w8;v['t'][:,s]=np.round(tone*255);v['o'][:,s]=np.round((.45+.55*np.clip(dep+e*.4,0,1))*255);v['k'][:,s]=kd;v['b'][:,s]=np.clip(np.repeat(wd,n)*5000,2,255);v['r'][:,s]=np.round(np.repeat(Q[:,0],n,axis=0)*scale);v['g'][:,s]={0:30000,1:14000}.get(kd,0)
         V.append(v.ravel());b=o+np.arange(m)[:,None]*n*2+np.arange(n-1)[None]*2;t=np.stack([b,b+1,b+2,b+1,b+3,b+2],-1);T0+=[t[i].reshape(-1,3) for i in range(m)];o+=m*n*2
         c=np.arange(0,n,2) if n>4 else np.arange(n);c=np.unique(np.r_[c,n-1]);b=o-m*n*2+np.arange(m)[:,None]*n*2;q=np.stack([np.stack([b[:,0]+a*2,b[:,0]+a*2+1,b[:,0]+z*2,b[:,0]+a*2+1,b[:,0]+z*2+1,b[:,0]+z*2],-1) for a,z in zip(c[:-1],c[1:])],1)
         if kd!=3: T1+=[q[i].reshape(-1,3) for i in range(0,m,2 if kd!=2 else 2)]
@@ -89,7 +90,7 @@ def lashes(Vb,Wb,scale,seed=21):
         nonlocal o
         n=4;p=P0.copy();d=D0.copy();v=np.zeros((n,2),LONG)
         for k in range(n):
-            for s in (0,1): v['p'][k,s]=np.round(p*scale);v['a'][k,s]=127*(1 if s else -1);v['e'][k,s]=round(k/(n-1)*255);v['n'][k,s]=np.round(_n(ax*np.array([np.sign(P0[0]),1,1]))*127);v['d'][k,s]=np.round(d*127);v['id'][k,s]=r.integers(0,256) if k==0 and s==0 else v['id'][0,0];v['x'][k,s]=0;v['j'][k,s]=[j,0,0,0];v['w'][k,s]=[255,0,0,0];v['t'][k,s]=60;v['o'][k,s]=255;v['k'][k,s]=kd;v['b'][k,s]=max(1,round(wd*5000))
+            for s in (0,1): v['p'][k,s]=np.round(p*scale);v['a'][k,s]=127*(1 if s else -1);v['e'][k,s]=round(k/(n-1)*255);v['n'][k,s]=np.round(_n(ax*np.array([np.sign(P0[0]),1,1]))*127);v['d'][k,s]=np.round(d*127);v['id'][k,s]=r.integers(0,256) if k==0 and s==0 else v['id'][0,0];v['x'][k,s]=0;v['j'][k,s]=[j,0,0,0];v['w'][k,s]=[255,0,0,0];v['t'][k,s]=60;v['o'][k,s]=255;v['k'][k,s]=kd;v['b'][k,s]=max(1,round(wd*5000));v['r'][k,s]=v['p'][0,0]
             d=_n(d+curl/(n-1));p=p+d*L/(n-1)
         V.append(v.ravel());T.append(np.array([[o+k*2,o+k*2+1,o+k*2+2] if q==0 else [o+k*2+1,o+k*2+3,o+k*2+2] for k in range(n-1) for q in (0,1)]));o+=n*2
     for sg in (1,-1):

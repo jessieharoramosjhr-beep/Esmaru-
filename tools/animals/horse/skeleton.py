@@ -1,7 +1,7 @@
 """The horse's bones at rest: the Castilian riding horse of the 1400s (docs/animals/HORSES.md), 1.47 m at the withers here; the game
 scales it for each breed. Measured on photographs of real horses standing side on, joint angles after goniometer studies.
 Every place is (x to its right side, y up, f forward), metres, hooves on y = 0. The game looks along -z: z = -f (export.py).
-The order of the bones is the order in source/main/055zzzzzzzx-horse.js."""
+The order of the bones is the order in source/main/055zzzzzzzy-horse.js."""
 import numpy as np
 
 HEAD_O=np.array([0.,1.775,.955])                         # where the skull turns on the first neck bone

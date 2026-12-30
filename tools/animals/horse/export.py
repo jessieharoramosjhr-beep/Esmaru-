@@ -131,7 +131,8 @@ def tocob(p,j,w):      # hair and tack go with the bones as the skin does
 la=coat.lashes(Vb,Wb,SC)
 for k in (0,1):
     v,t0,t1=coat.long(A,Vb,Wb,SC,k);n=len(v);v=np.concatenate([v,la[0]]);t0=np.concatenate([la[1]+n,t0])
-    if k: v['p']=np.round(tocob(v['p']/SC,v['j'].astype(int),v['w'].astype(float))*SC)
+    if k:
+        for q in ('p','r'): v[q]=np.round(tocob(v[q]/SC,v['j'].astype(int),v['w'].astype(float))*SC)
     LONG.append((v,t0,t1,len(la[1])));say('long hair',len(v),'triangles',len(t0),len(t1));assert len(v)<65536
 # ---------------------------------------------------------------- tack: weights from the skin under it, stirrups from their own two bones after the body's
 TK,rein=tack.make(A);tr=cKDTree(Vb);tv=[];ti={};o2=0;TD=np.dtype([('p','<i2',3),('m','u1'),('o','u1'),('n','i1',3),('q','i1'),('j','u1',4),('w','u1',4),('u','u1',2),('s','<u2')])      # 24 bytes: place, made of, how open, out, -, bones, weights, place on the piece, its length (mm)
@@ -141,6 +142,7 @@ for nm,ps in TK.items():
         v=np.asarray(v,float);d,i=tr.query(v,k=6);w=1/(d+.01);w/=w.sum(1,keepdims=True);WW=(Wb[i]*w[:,:,None]).sum(1)
         if nm in ('saddle','stirrup'): WW[:]=0;WW[:,N['back']]=.80;WW[:,N['chest']]=.20                          # the tree is stiff
         elif nm in ('bags','blanket'): rs=[N[n] for n in ('pelvis','loin','back','chest')];q=np.zeros_like(WW);q[:,rs]=WW[:,rs]+1e-3;WW=q/q.sum(1,keepdims=True)
+        elif nm=='stand': WW[:]=0;WW[:,N['back']]=1
         elif nm=='bridle': q=np.zeros_like(WW);jw=WW[:,N['jaw']]*(((v-HEAD_O)@HEAD_B)<-.10);q[:,N['head']]=1-jw;q[:,N['jaw']]=jw;WW=q
         g=np.cross(v[t[:,1]]-v[t[:,0]],v[t[:,2]]-v[t[:,0]]);n=np.zeros_like(v);[np.add.at(n,t[:,c],g) for c in range(3)];n=norm(n);out=np.array([(clay.field(*A,*(p+q*.004))-clay.field(*A,*(p-q*.004))) for p,q in zip(v[::7],n[::7])]).mean()
         if out<0: n=-n;t=t[:,::-1]
@@ -163,11 +165,11 @@ def back(a,*names):
 for k,nm in enumerate(KIND): a=np.zeros(o,dk);a['p'][:,:3]=np.round(z(PP[k])*SC);a['p'][:,3]=np.round(al['h']*SC);a['n']=s8(z(NN[k]));put(nm,a)
 for i in range(3): put('i%d'%i,IX[i][:,::-1].astype('<u2'))     # mirrored in z, so the winding turns
 put('short',back(SHORT,'p','n','d'));sc_=SHORT.copy();sc_['p']=np.round(tocob(SHORT['p']/SC,SHORT['j'].astype(int),np.c_[SHORT['w'][:,:3],np.zeros(len(SHORT))].astype(float)+1e-9)*SC);put('shortcob',back(sc_,'p','n','d'))
-for k,nm in enumerate(KIND): v,t0,t1,nl=LONG[k];put('l'+nm,back(v,'p','n','d'));put('l0'+nm,t0[:,::-1].astype('<u2'));put('l1'+nm,t1[:,::-1].astype('<u2'))
+for k,nm in enumerate(KIND): v,t0,t1,nl=LONG[k];put('l'+nm,back(v,'p','n','d','r'));put('l0'+nm,t0[:,::-1].astype('<u2'));put('l1'+nm,t1[:,::-1].astype('<u2'))
 put('t'+KIND[0],back(tv,'p','n'));put('t'+KIND[1],back(tc,'p','n'))
 for k,v in ti.items(): put('t_'+k,v[:,::-1].astype('<u2'))
 open(os.path.join(OUT,'horse.bin'),'wb').write(b''.join(blob));import zlib
 rz=lambda r: np.round(z(np.atleast_2d(r)),4).tolist();v_=zlib.crc32(b''.join(blob)+open(os.path.join(OUT,'horse-paint.jpg'),'rb').read())%1000000
 seat=[float(p['p'][:,1][(np.abs(p['p'][:,0])<400)&(np.abs(p['p'][:,2]/SC-.05)<.03)&(p['m']==0)].max()/SC) for p in (tv,tc)]
-json.dump({'v':v_,'n':o,'scale':1/SC,'bones':BONES,'parent':PARENT,'rest':{'riding':rz(REST),'cob':rz(KR)},'off':off,'lash':LONG[0][3],'rein':{'riding':rz(rein)[0],'cob':rz(rc)[0]},'seat':dict(zip(KIND,np.round(seat,3).tolist())),'eye':{'ax':rz(axE)[0],'fw':rz(fwE)[0],'up':rz(upE)[0]}},open(os.path.join(OUT,'horse.json'),'w'),separators=(',',':'))
+json.dump({'v':v_,'n':o,'scale':1/SC,'bones':BONES,'parent':PARENT,'rest':{'riding':rz(REST),'cob':rz(KR)},'off':off,'lash':LONG[0][3],'eyeat':rz(EYE)[0],'head':[rz(HEAD_O)[0],rz(HEAD_A)[0],rz(HEAD_B)[0]],'tacklow':round(float(tv['p'][np.unique(ti['saddle'])][:,1].min()/SC),4),'rein':{'riding':rz(rein)[0],'cob':rz(rc)[0]},'seat':dict(zip(KIND,np.round(seat,3).tolist())),'eye':{'ax':rz(axE)[0],'fw':rz(fwE)[0],'up':rz(upE)[0]}},open(os.path.join(OUT,'horse.json'),'w'),separators=(',',':'))
 say('written',os.path.getsize(os.path.join(OUT,'horse.bin')),'seat',seat)

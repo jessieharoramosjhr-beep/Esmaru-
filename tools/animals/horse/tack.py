@@ -90,4 +90,10 @@ def make(A):
     ham=[pipe((C+nn*.018+D*.018)[2:17],np.interp(np.arange(15),[0,2,12,14],[.006,.011,.011,.007]),3,6)];rope=[]
     tr=X([[.262,1.115,.500],[.300,1.105,.330],[.330,1.085,.10],[.345,1.05,-.16],[.335,1.00,-.44],[.330,.96,-.80],[.330,.93,-1.12]]);t=np.linspace(0,1,26);cu=np.linspace(0,1,7);tr=np.stack([np.interp(t,cu,tr[:,i]) for i in range(3)],1);y=tr.copy();y[:,0]=0;q=onskin(A,y,np.tile(X([[1.,0,0]]),(26,1)),.012,.5);tr[:,0]=np.maximum(tr[:,0],q[:,0]);tr[:,0]=np.convolve(np.pad(tr[:,0],2,'edge'),np.ones(5)/5,'valid');rope.append(pipe(tr,.0085,4,6))
     a=np.linspace(0,2*pi,49);O=np.stack([0*a,0*a+1.10,0*a+.12+.10*S(1.6,3.0,np.minimum(a,2*pi-a))],1);D=np.stack([np.sin(a),np.cos(a),0*a],1);o['harness']=[col,*both(ham),*both(rope),strap(A,O,D,X([[0,0,1.]]),.085,.008,0,thick=.010)]
+    # ---- a trestle for the saddle when it is off the horse: a rounded rail on four legs [G]
+    b=[pipe(np.array([[0,1.372,z] for z in np.linspace(-.34,.40,9)]),.055,3,9)]
+    for z,k in ((-.26,-1),(.32,1)):
+        for sg in (1,-1): b.append(pipe(np.array([[sg*(.02+.30*t),1.36-.86*t,z+k*.07*t] for t in np.linspace(0,1,6)]),.026,3,7))
+        b.append(pipe(np.array([[x,.86,z+k*.04] for x in np.linspace(-.20,.20,5)]),.018,3,6))
+    o['stand']=b
     return o,rein
