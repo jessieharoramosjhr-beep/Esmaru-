@@ -1,0 +1,111 @@
+{
+ "label": "E S M A R U   /   30 DECEMBER 2026   •   THE BLACK BULL",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "The black bull: the aurochs, painted hair by hair",
+   "sections": [
+    [
+     "Jessie's direction, 30 December 2026",
+     "\"Start working on the bulls that we have in the game. You should be able to see information about them in the briefs, but also do your own research.\" The brief asked for a huge black wild bull with long forward horns and a pale stripe down the back. That is what stands in the game now."
+    ],
+    [
+     "The animal",
+     "A bull 175 cm at the withers, on legs longer and slimmer than a farm bull's. A high hump of muscle over the shoulders, light hindquarters, a long straight face. The horns are 70 cm, out and up at the root, then forward and in, then up at the tips; pale, with dark points. The cow is smaller and chestnut, the calf chestnut and without horns."
+    ],
+    [
+     "The coat",
+     "Black that goes brown where the sun has bleached it: flank, saddle, belly. A narrow pale stripe down the back and a pale ring round the muzzle. The nose is bare and wet. Curls between the horns. Colour only, painted hair by hair, with no light or shadow in it; near the eye loose hair stands on it. In the sun a black coat shines in single hairs, never like plastic."
+    ],
+    [
+     "The reference sheet",
+     "The side, the front and the charge beside a person, as this brief asked, are taken in the game's own daylight: qa/bull/world-sheet-side.jpg, world-sheet-front.jpg and world-sheet-charge.jpg."
+    ],
+    [
+     "Dead and skinned",
+     "He lies on his side on the ground as it is. He is skinned on his back: a ring cut round each foot, the lower legs off, cuts down the legs and the belly, one side peeled and then the other, until the hide lies on the grass under him like a sheet, black hair showing past the rim. Cream fat in patches over dark red meat with a silvery skin. Raw flesh stays red in the shade; it does not turn blue. Sources: docs/animals/BULLS.md."
+    ]
+   ],
+   "fixes": [
+    [
+     "The goat is done (30 December 2026, first pages). Still wanted: aurochs, wolf, lynx",
+     "The goat and the aurochs are done (30 December 2026, first pages). Still wanted: wolf, lynx",
+     "part"
+    ],
+    [
+     "Animals: black aurochs, ember lizard, ash wolf first (the goat is done, 30 December 2026)",
+     "Animals: ember lizard, ash wolf first (the goat and the black aurochs are done, 30 December 2026)",
+     "part"
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Game-Bible.docx": {
+   "title": "The black bull of the open grass",
+   "sections": [
+    [
+     "What he is",
+     "The aurochs, urasken in Keilan: a wild black bull that grazes the open grass, alone or with one other. He belongs to nobody. He is in the open island and the Sandbox; Lisuna's days have no bulls."
+    ],
+    [
+     "What he does",
+     "He grazes, wanders, and lies down to chew the cud, most of all at night. He doesn't hunt anybody. When somebody comes near he lifts his head and looks; nearer, he stands side on with his back arched and bellows; then he drops his head and paws, and the earth flies. Whoever goes back slowly is let go. Whoever comes on, runs or hurts him is charged."
+    ],
+    [
+     "The people know him",
+     "Anybody who knows him says so in time: \"That's a bull. Don't run. Go back from him, slowly.\" An islander says it in Keilan with words they already have: Urasken. Tesa tavu."
+    ],
+    [
+     "What is real and what is ours",
+     "His looks and his warnings are those of the real aurochs and of bulls, from sources. No source was found for wild aurochs on the Canary Islands, nor for cattle there before the Europeans came. The black bull is a thing of Esmaru's own island and is not to be told as Canarian history."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "The black bull: read him, and he lets you go",
+   "sections": [
+    [
+     "His warnings",
+     "He sees you at about thirteen metres in the open; crouched and out of his sight, only at three. Head up: he has seen you. Broadside, back arched, a bellow: near enough. Head down and pawing: the last warning. As long as you go back he waits, and past ten metres he lets you go."
+    ],
+    [
+     "The charge",
+     "He charges when you come closer than four and a half metres, when you run near him, when you hurt him, or when the pawing is over and you still stand there. The last four metres are a straight line. A step to the side with the left stick and he goes past, needs his own length and more to stop, and wheels round. Three times at most."
+    ],
+    [
+     "The horns",
+     "45 of 100, where it was 22, and thrown about a metre into the air. The game's gentle first days halve it. After three warnings it is meant to be a mistake that is remembered."
+    ],
+    [
+     "Felt and heard",
+     "A low bellow, a hard breath before he comes, the ground under his feet when he is near. The same buttons as before. Played on the virtual controller in tests/bull-world.cjs."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "The black bull, and one maker for herd animals",
+   "sections": [
+    [
+     "Where it is",
+     "source/main/055zzzzzzzz-bull.js (BULL16) says what a bull is: measures, coats, gaits, temper. The body, the bones, the fur, the dead and the skinned are made by HERD16 in 055zzzzzzzx-goat.js, the same maker as the goats'. Files in game/characters/animals, built by tools/animals/bull. The hand-built aurochs of 011, 012 and 054f is taken out."
+    ],
+    [
+     "Another animal the same way",
+     "Shape and paint it with a copy of tools/animals/bull, then give HERD16 its numbers. What only one kind needs is a setting there, not a copy of the maker."
+    ],
+    [
+     "Found by playing",
+     "The bull was perfect in the character room and invisible on the island: the drawing loop passes over any animal without a list in MODELS, and the old list had gone out with the old model. The maker now sees to the list. A model is not done until it has been seen in the open game."
+    ],
+    [
+     "Grass under a hide",
+     "HH.sward16.press(x, z, dx, dz, l, w) lays the near grass flat under something spread on the ground, for as long as it is asked for and a minute and a half longer."
+    ],
+    [
+     "Tests",
+     "bull-look.cjs (the body in a studio, by part) and bull-world.cjs (warnings, charge, sidestep, horns, death and skinning in the open game, on the controller). bull-world takes about ten minutes on a computer without a graphics chip."
+    ]
+   ]
+  }
+ }
+}

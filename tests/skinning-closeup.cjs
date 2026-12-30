@@ -34,7 +34,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     const [i, p] = s.split(':').map(Number);
     await page.evaluate(a => window.__wild111.aim(a), +(process.env.AIM || -.8));
     out.push(await page.evaluate(([i, p]) => window.__skin111.lay(i, p, .7, 0), [i, p]));
-    await page.waitForTimeout(900);
+    await page.waitForTimeout(300); await look(); await page.waitForTimeout(900);
     const w = await page.evaluate(() => window.__wild111.where()), cw = 240, ch = 170;
     const clip = w ? { x: Math.max(0, Math.min(W - cw, w[0] * W - cw / 2)), y: Math.max(0, Math.min(H - ch, w[1] * H - ch / 2)), width: cw, height: ch } : undefined;
     await page.screenshot({ path: path.join(shots, 'skin-' + s.replace(/[:.]/g, '_') + '.png'), clip, timeout: 60000 }).catch(() => {});

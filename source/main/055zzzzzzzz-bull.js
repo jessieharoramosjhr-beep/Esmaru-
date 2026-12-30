@@ -1,6 +1,6 @@
 /* ===================== [THE BLACK BULL v1.14.67] BEGIN ===================== */
 /* BULL16 (30 Dec 2026, work sheet 92). Jessie: "start working on the bulls that we have in the game. You should be able to see information about them in the briefs, but also do your own research."
-   What: the huge black wild bull of the briefs (aurochs72), after the real aurochs: 1.8 m at the shoulder, high in front and light behind, long straight face, horns of 70 cm out, forward and in, black with a pale line down the
+   What: the huge black wild bull of the briefs (aurochs72), after the real aurochs: 1.75 m at the shoulder, high in front and light behind, long straight face, horns of 70 cm out, forward and in, black with a pale line down the
    back and a pale ring round the muzzle [S: docs/animals/BULLS.md 2]. Same bones, same fur and same programs as the goat (HERD16, 055zzzzzzzx); only its own files, measures and ways stand here.
    Its temper: it is not looking for a fight. It eats, looks up, and lets you be. Come nearer than nine metres and it warns, as bulls do: broadside with the back arched, then head down, pawing the ground. Stop and back away
    and it lets you go; come on, or turn and run close to it, and it charges [S: BULLS.md 3]. The last metres of a charge are a straight line: it can't turn, you can. Who is caught is thrown.
@@ -30,7 +30,7 @@ float isHead(vec3 q){return step(-.045,(q.y-.728)*.30+(-q.z-.50)*.95);}
 `, cut: ['.46', '.222', '.262', '.226', '.270', '.266'],
   young: e => !!e.young111,
   who: (e, h, h2, kid) => ({ coat: kid || e.cow16 ? 'chestnut' : 'black', kind: kid ? 2 : e.cow16 ? 1 : 0 }),
-  size: (G, J) => (G.kid ? 1.02 / J.withers.calf : G.kind === 1 ? 2.02 : 2.30 + .012 * G.s) * (G.e.sz111 || 1),
+  size: (G, J) => (G.kid ? 1.02 / J.withers.calf : G.kind === 1 ? 2.17 : 2.40 + .018 * G.s) * (G.e.sz111 || 1),
   /* on its back, the lower legs off, cut down the legs and the belly, one side peeled and then the other; the head stays as it is until the neck is bare */
   knife(C, S_, G, sk, sm_, rp, es) {
     const l = C.sideL || 0, r = C.sideR || 0, gut = C.gut || 0; sk[0] = l; sk[1] = r; sk[2] = 9; sk[3] = (l + r) / 2; rp[3] = l + r < .3 ? -(C.legs || 0) : 0; sm_[0] = (C.spread || 0) > .4 || gut > 0 ? 1 : 0; sm_[1] = (C.ring || 0) >= 1 ? 1 : 0; sm_[3] = C.belly || 0;
@@ -55,7 +55,9 @@ float isHead(vec3 q){return step(-.045,(q.y-.728)*.30+(-q.z-.50)*.95);}
       const kei = (tongueOf72(who)?.keilan || 0) >= 60; npcSay(who, k === 1 ? kei ? keilanLine72(WARN16) : 'That’s a bull. Don’t run. Go back from him, slowly.' : k === 2 ? 'Get something between you and him! He’s turning round!' : 'He’s letting you go. Keep walking.', 3600); };
     const old = brain72; brain72 = function (e, dt) {
       if (!e || e.type !== 'aurochs72' || e.carcass72 || e.bull16 === 0) return old.apply(this, arguments);
-      const T = e.bull16 || (e.bull16 = { s: '', t: 0, line: 0, n: 0, d: 99, away: 0, see: 0, sees: false, quiet: 0, said: 0, side: 1, lx: 0, lz: 0, rest: 0 }), f = FAUNA72.aurochs72, dx = P.x - e.x, dz = P.z - e.z, d = Math.hypot(dx, dz) || .01, G = all.get(e);
+      const T = e.bull16 || (e.bull16 = { s: '', t: 0, line: 0, n: 0, d: 99, away: 0, see: 0, sees: false, quiet: 0, said: 0, side: 1, lx: 0, lz: 0, rest: 0, hurt: 0, turf: 0, bare: false }), f = FAUNA72.aurochs72, dx = P.x - e.x, dz = P.z - e.z, d = Math.hypot(dx, dz) || .01, G = all.get(e);
+      /* a blow that throws a rabbit does not lift eight hundred kilos */
+      if (e.hurt > T.hurt) { if (e.vy > 0) e.vy = 0; e.vx *= .12; e.vz *= .12; } T.hurt = e.hurt || 0;
       /* does it know somebody is there: a crouching one only close by or seen, nobody through a wall */
       if ((T.see -= dt) <= 0) { T.see = .25; const hid = CB.crouch && !P.sprint && !sawPlayer72(e); T.sees = !P.dead && !IN.on && Math.abs(P.y - e.y) < 5 && d < (hid ? 3.2 : FAR) && lawLOS(e.x, e.y + 1.4, e.z, P.x, P.y + 1.2, P.z); T.away = (d - T.d) / .25; T.d = d; }
       T.quiet = Math.max(0, T.quiet - dt); if (T.s !== '') { e.t = (e.t || 0) + dt; if (e.hurt > 0) e.hurt -= dt; e.atkCd = Math.max(0, (e.atkCd || 0) - dt); if (d > 90) { e.dead = true; return; } }
@@ -67,7 +69,8 @@ float isHead(vec3 q){return step(-.045,(q.y-.728)*.30+(-q.z-.50)*.95);}
         if (G && !(e.bait72 || e.herd81)) { if (e.lie16 > 0) { e.lie16 = d < 6 && !e.calm72 ? 0 : Math.max(0, e.lie16 - dt); e.dirx = e.dirz = e.wantSp = 0; e.graze72 = 0; if (e.lie16 > 0) { if (d > 90) e.dead = true; return; } }
           if (G.lie > .12) { e.dirx = e.dirz = e.wantSp = 0; return; }
           if (G.v < .05 && !(e.graze72 > 0) && (T.rest += dt) > 2) { T.rest = 0; const h = gameHour(), night = h < 6 || h > 20.5; if (Math.random() < (night ? .5 : .10)) e.lie16 = 60 + Math.random() * 140; } }
-        const c = e.calm72; e.calm72 = 1; const r = old.apply(this, arguments); e.calm72 = c; return r;   // the old temper charged whoever came within six metres
+        const c = e.calm72; e.calm72 = 1; const r = old.apply(this, arguments); e.calm72 = c;
+        if ((T.turf -= dt) <= 0) { T.turf = 1.5; T.bare = /Sand|Water|Stone|Gravel|Wood/.test(materialSound112(e.x, e.y, e.z, false)); } if (T.bare && !e.bait72) e.graze72 = 0; return r;   // nothing to eat on sand and rock   // the old temper charged whoever came within six metres
       }
       if (T.s === 'look') {   /* the head goes up and it stands; nothing more, unless you come on */
         stop(e); if (d < NEAR && T.sees && T.t > .6 || d < TOO) { go(e, T, 'side'); T.side = dx * Math.cos(e.yaw) - dz * Math.sin(e.yaw) > 0 ? 1 : -1; voice111(e, 'cattle-low', { range: 70, vol: .85, rate: .74 }); say(e, 1); return; }
@@ -87,7 +90,7 @@ float isHead(vec3 q){return step(-.045,(q.y-.728)*.30+(-q.z-.50)*.95);}
         if (T.line) { e.dirx = T.lx; e.dirz = T.lz; e.wantSp = sp; } else steer(e, P.x, P.z, sp, dt);
         const s = Math.sin(e.yaw), c = Math.cos(e.yaw), hx = e.x - s * 1.35 - P.x, hz = e.z - c * 1.35 - P.z;   // the horns are well in front of its middle
         if ((Math.hypot(hx, hz) < 1.05 || d < 1.25) && Math.abs(P.y - e.y) < 1.7 && e.atkCd <= 0 && Math.hypot(e.vx, e.vz) > 1.2 && lawLOS(e.x, e.y + .9, e.z, P.x, P.y + .8, P.z)) {
-          e.atkCd = 1.3; e.toss16 = api.clock != null ? api.clock : performance.now(); damagePlayer(f.bite, 'Black aurochs', e.x, e.z); P.vy = 6 * launchScale1145; P.vx -= s * 5; P.vz -= c * 5; T.n = 9; say(e, 2); T.lx = -s; T.lz = -c; go(e, T, 'over'); if (!S.reduce) BR119.shake = Math.max(BR119.shake, .9); return; }
+          e.atkCd = 1.3; e.toss16 = api.clock != null ? api.clock : performance.now(); damagePlayer(HORN16, 'Black aurochs', e.x, e.z); P.vy = 8 * launchScale1145; P.vx -= s * 5; P.vz -= c * 5; T.n = 9; say(e, 2); T.lx = -s; T.lz = -c; go(e, T, 'over'); if (!S.reduce) BR119.shake = Math.max(BR119.shake, .9); return; }
         if (T.line && (dx * T.lx + dz * T.lz < -1.2)) { T.n++; if (T.n === 1) say(e, 2); go(e, T, 'over'); } return;
       }
       if (T.s === 'over') {   /* past you: it needs its length and more to stop, then wheels round. Three times at most, then it has made its point */
@@ -98,6 +101,7 @@ float isHead(vec3 q){return step(-.045,(q.y-.728)*.30+(-q.z-.50)*.95);}
     };
   }
 });
+const HORN16 = 45;   // he has warned three times by then: eight hundred kilos behind two horns is no bite [BULLS.md 3]
 const SAND16 = [.12, .115, .11], SOIL16 = [.25, .19, .135], WARN16 = { id: 'bull16', k: 'Urasken. Tesa tavu.', en: 'The black bull. Wait here.' };
 /* what flies up from under a hoof: black sand, or earth */
 function EARTH16(q) { return materialSound112(q.x, q.y, q.z, false) === 'stepSand' ? SAND16 : SOIL16; }

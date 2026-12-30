@@ -332,6 +332,22 @@ Nobody has timed this on a real phone.
 - **The first try was slower than the old goats** (9.6 and 17.8 instead of 7.9 and 15.3), and it was not the goats: the list of tree trunks of `055zzzzzzzb` was laid out anew again and again for a rounding. See
   [Performance mistakes](PERFORMANCE-MISTAKES.md). Measure before and after with the same walk, or the wrong thing gets the blame.
 
+## The black bull (1.14.67)
+**[M]** Work sheet 92. As an iPhone 13, in the village, alone on this computer. He is made by the goat's maker, so everything said above for the goats holds for him; he is larger, so he keeps his finer body further off.
+
+| Metres away | Draws | Triangles (body and loose hair) | Script, thousandths of a second |
+|---|---|---|---|
+| 3 | 3 | 77,000 | .2 to .4 |
+| 6 | 3 | 71,000 | .2 |
+| 13 | 3 | 45,000 | .2 |
+| 20 and 32 | 1 | 4,000 | .2 |
+| 50 | 1 | 940 | .3 |
+
+- At most two stand together, and none in Lisuna's days. A computer draws 66,000 to 82,000 near.
+- **His files:** 8 MB, asked for within 130 m; pressed twins for phones (`bull-paint.astz`, `bull-coat.astz`), 5 MB on the chip.
+- **Skinning him** lays the hide out anew only when it has moved by a centimetre and a half, and the grass under it is worked out again only when the hide has moved: some hundred places, not the whole carpet.
+- Nobody has timed this on a real phone.
+
 ## Rules for everything new
 1. **Never ask the chip** (`getParameter`, `isEnabled`, `getUniform`, `getError`, `readPixels`, `checkFramebufferStatus`)
    while playing. The layer answers the common ones; the others still stop the game.

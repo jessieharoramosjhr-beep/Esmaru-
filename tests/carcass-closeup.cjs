@@ -7,14 +7,19 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   const shots = process.env.SHOTS || '.';
   const skipTour = () => page.evaluate(async () => { /* on the controller: D-pad to the button, then A */ for (const b of document.querySelectorAll('button')) if (/Skip the tour|^Resume$/.test(b.textContent.trim()) && b.getClientRects().length) { const t = b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); if (!window.__padChoose || !await window.__padChoose('^' + t + '$')) b.click(); break; } }).catch(() => {});
   await skipTour(); await page.waitForTimeout(600); await skipTour();
+  /* the character maker may stand open over the world: leave it, on the controller, or every picture shows her instead of the carcass */
+  const leaveMaker = async () => { for (let i = 0; i < 8; i++) { const open = await page.evaluate(async () => { const b = [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Done' && b.getClientRects().length) || document.querySelector('#hr3madeOk'); if (!b) return false; const t = b.textContent.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); if (!window.__padChoose || !await window.__padChoose('^' + t)) b.click(); return true; }).catch(() => false); if (!open && i) break; await page.waitForTimeout(1500); await skipTour(); } };
+  await leaveMaker();
   console.log('clear', JSON.stringify(await page.evaluate(() => window.__strays111.clear())));
   await page.waitForTimeout(1200);
   const CASES = (process.env.CASES || 'goat72:3:.6:1.4:-.5,goat72:5:.6:1.4:-.5,boar72:5:.7:1.6:-.5,aurochs72:6:.5:2.6:-.45,cat111:2:.6:.8:-.7,dove72:1:.6:.8:-.7').split(',');
+  /* stand off from it a little and turn the eye onto it: the camera used to look over it, and every picture was of grass (30 Dec 2026) */
+  const look = d => page.evaluate(d => window.__fix111.ev(`(()=>{const e=ents.find(q=>q.test111&&(q.skin111||q.carcass72));if(!e)return null;P.x=e.x+${d}*.7;P.z=e.z+${d}*.7;P.y=surfaceY(P.x,P.z)+.03;P.vx=P.vy=P.vz=0;P.yaw=Math.atan2(-(e.x-P.x),-(e.z-P.z));P.pitch=Math.atan2(e.y+.2-(P.y+1.5),${d});return +Math.hypot(e.x-P.x,e.z-P.z).toFixed(2)})()`), d);
   for (const c of CASES) {
     const [type, i, p, d, aim, side, young] = c.split(':');
     await page.evaluate(a => window.__wild111.aim(a), +(aim || -.5));
     const r = await page.evaluate(([t, i, p, d, s, y]) => window.__carc111.lay(t, i, p, d, s, y), [type, +i, +p, +(d || 1), +(side || 0), !!young]);
-    await page.evaluate(() => { const e = window.__wild111.where(); window.__carcWhere = e; });
+    await look(+(d || 1)); await page.evaluate(() => { const e = window.__wild111.where(); window.__carcWhere = e; });
     await page.waitForTimeout(1200); await skipTour();
     console.log('lay', c, r, JSON.stringify(await page.evaluate(() => window.__carc111.err())));
     await skipTour(); await page.waitForTimeout(400); await skipTour(); await page.waitForTimeout(300);

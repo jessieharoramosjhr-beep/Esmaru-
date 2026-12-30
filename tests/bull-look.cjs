@@ -1,7 +1,7 @@
 // node tests/bull-look.cjs [part ...]: the black bull (055zzzzzzzz, BULL16) in the character room, one picture at a time on a clock the test turns. Work sheet 92.
 // Jessie, 30 Dec 2026: "start working on the bulls that we have in the game. You should be able to see information about them in the briefs, but also do your own research."
-//   face, stand, sheet (side, front and charging beside a person, as the Reference Art brief asks), walk, trot, charge, eat, rest, threat, skin, rot: a sheet each in qa/bull/<part>.jpg for the eye to judge, and what can be counted:
-//   no hoof slides while it stands, how much a stride is, the lips reach the ground, no page errors.
+//   face, stand, walk, trot, charge, eat, rest, threat, skin, rot: a sheet each in qa/bull/<part>.jpg for the eye to judge, and what can be counted:
+//   no hoof slides while it stands, how much a stride is, the lips reach the ground, no page errors. The sheet the Reference Art brief asks for (side, front and charging beside a person) is taken out in the world by tests/bull-world.cjs.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');const {chromium}=require('playwright'),pad=require('./xbox-pad.cjs');
 const ROOT=path.resolve(process.env.GAME||path.join(__dirname,'../game')),OUT=process.env.OUT||path.join(__dirname,'../qa/bull');fs.mkdirSync(OUT,{recursive:true});
 const TY={'.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg'};

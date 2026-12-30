@@ -206,8 +206,8 @@ function carcMeshes111(type, o, F) {
   K.coil = part111(V => ell111(V, [0, 0, 0], [1, .45, .45], 12, 6, p => { const k = noise111(p[0] * 14, p[1] * 14, p[2] * 14); return [.82 + k * .1, .66 + k * .1, .62, 3]; }, 3));
   K.liver = part111(V => ell111(V, [0, 0, 0], [1, .3, .7], 12, 6, () => [.3, .06, .07, 3], 3));
   K.lung = part111(V => ell111(V, [0, 0, 0], [1, .55, .7], 12, 6, p => [.9, .62 + noise111(p[0] * 20, p[1] * 20, p[2] * 20) * .1, .66, 3], 3));
-  K.blade = part111(V => loft111(V, [{ t: 0, rx: .004, rz: .011 }, { t: -.08, rx: .002, rz: .009, cz: .002 }, { t: -.11, rx: .0005, rz: .001, cz: .007 }], 'y', 8, () => [.78, .79, .8, 3], 3, 2));
-  K.handle = part111(V => loft111(V, [{ t: .07, rx: .009, rz: .012 }, { t: 0, rx: .008, rz: .011 }], 'y', 8, () => [.36, .22, .12, 1], 1, 1));
+  K.blade = part111(V => loft111(V, [{ t: 0, rx: .004, rz: .011 }, { t: -.08, rx: .002, rz: .009, cz: .002 }, { t: -.11, rx: .0005, rz: .001, cz: .007 }], 'y', 8, () => [.40, .41, .42, 3], 3, 2));   /* the knife's iron, not white */
+  K.handle = part111(V => loft111(V, [{ t: .07, rx: .009, rz: .012 }, { t: 0, rx: .008, rz: .011 }], 'y', 8, () => [.17, .105, .06, 1], 1, 1));
   return FUR111.M[key] = K;
 }
 /* a furred segment for the legs and head, in the animal's coat (built per colour) */
@@ -229,7 +229,7 @@ function drape111(h) { const key = Math.round(h * 200); if (DRAPE111.has(key)) r
   const r = { len, w, at }; if (DRAPE111.size > 400) DRAPE111.clear(); DRAPE111.set(key, r); return r; }
 /* 30 Dec 2026 (work sheet 46): the spread hide was a white plate with straight edges. A real one is as wide as what it covered: tabs where the legs were, a ragged line where the knife went, the hair showing past the rim;
    its flesh side is a dull greyish pink, tan where fat stayed on it, dark red where shreds of the skin's own muscle did, and wettest near the body */
-function hideHalf111(o, sd, D, zc, mode, coat, dk, F, inside) {
+function hideHalf111(o, sd, D, zc, mode, coat, dk, F, inside, lay) {   /* lay(x, z): how far the ground there is from the flat (055zzzzzzzx) */
   const pf = prof111(o), L = o.len, g = o.girth, hy = o.belly, NZ = o.fine16 ? 34 : 16, NA = o.fine16 ? 30 : 22, thin = o.fine16 ? .36 : 1, yG = hy + g * .98 - .012, P = [], th = (.006 + g * .02) * thin; /* the ground, lifted a hair so the spread hide never fights the grass */
   const zOff = mode === 'hang' ? 1 : 0;
   for (let i = 0; i <= NZ; i++) { const z = -L * .5 + L * i / NZ, q = pf(z), rx = q.rx * 1.035, ry = q.ry * 1.035, row = [];
@@ -241,8 +241,8 @@ function hideHalf111(o, sd, D, zc, mode, coat, dk, F, inside) {
       let s = (phi - ph) * ar * (1 + (.46 * tab - .10 + (o.fine16 ? .15 * (noise111(z * 17, sd * 4 + 7, 2.5) - .5) + .05 * (noise111(z * 61, sd * 4 + 7, 5.5) - .5) : .20 * (noise111(z * 23, sd * 4 + 7, 2.5) - .5))) * out * out); const zw = z + L * out * (.05 * (noise111(phi * 5 + 3, sd * 9, 4.5) - .5) - Math.sign(z) * .05 * out) * end, xo = sd * Math.max(Math.abs(Hx) + .02, rx * 1.12), l1 = Math.abs(xo - Hx);
       if (s <= l1) { row.push([Hx + sd * s, Hy, zw]); continue; } s -= l1;
       if (zOff) { row.push([xo + sd * s * .15, Hy, z - s]); continue; }
-      const C2 = drape111(Math.max(0, yG - Hy)); if (s <= C2.len) { const [dx, dy] = C2.at(s); row.push([xo + sd * dx, Hy + dy, zw]); continue; } s -= C2.len;
-      row.push([xo + sd * (C2.w + s), yG, zw]); }
+      const C2 = drape111(Math.max(0, yG - Hy)); if (s <= C2.len) { const [dx, dy] = C2.at(s), x2 = xo + sd * dx; row.push([x2, Hy + dy + (lay ? lay(x2, zw) * s / C2.len : 0), zw]); continue; } s -= C2.len;
+      const x3 = xo + sd * (C2.w + s); row.push([x3, yG + (lay ? lay(x3, zw) : 0), zw]); }
     P.push(row); }
   let n = 0; const B = HIDEBUF111, put = (p, nn, c, kind, u, v) => { B[n++] = p[0]; B[n++] = p[1]; B[n++] = p[2]; B[n++] = nn[0]; B[n++] = nn[1]; B[n++] = nn[2]; B[n++] = c[0]; B[n++] = c[1]; B[n++] = c[2]; B[n++] = u; B[n++] = v; B[n++] = kind; };
   const N = (i, j) => { const a = P[Math.min(NZ, i + 1)][j], b = P[Math.max(0, i - 1)][j], c2 = P[i][Math.min(NA, j + 1)], d = P[i][Math.max(0, j - 1)]; const t1 = [a[0] - b[0], a[1] - b[1], a[2] - b[2]], t2 = [c2[0] - d[0], c2[1] - d[1], c2[2] - d[2]]; return nrm111([t1[1] * t2[2] - t1[2] * t2[1], t1[2] * t2[0] - t1[0] * t2[2], t1[0] * t2[1] - t1[1] * t2[0]]).map(v => v * fl); };
@@ -257,8 +257,8 @@ function hideHalf111(o, sd, D, zc, mode, coat, dk, F, inside) {
   for (let i = 0; i < NZ; i++) { const zi = -L * .5 + L * i / NZ, zi1 = -L * .5 + L * (i + 1) / NZ; if (zc != null && zi1 > zc + 1e-4) continue;
     for (let j = 0; j < NA; j++) { if (o.flap16 && (j + 1) / NA <= 1 - D) continue; /* GOAT16 (055zzzzzzzx) draws the hide that is still on the body itself */
       const q0 = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j], [i + 1, j + 1], [i, j + 1]], q = sd < 0 ? [q0[0], q0[2], q0[1], q0[3], q0[5], q0[4]] : q0; /* a mirrored half winds the other way: swap so each face shows on its own side */
-      for (const [a, b] of q) { const p = P[a][b], nn = Np(a, b); if (inside) put(p, nn, inC(p), 3, a * .05, b * .05); else put(p, nn, Op(a, b), 0, a * L / NZ, b * .03); }
-      for (const [a, b] of [q[0], q[2], q[1], q[3], q[5], q[4]]) { const p = P[a][b], nn = Np(a, b); const pi = [p[0] - nn[0] * th, p[1] - nn[1] * th, p[2] - nn[2] * th]; if (inside) put(pi, nn.map(v => -v), Op(a, b), 0, a * .05, b * .03); else put(pi, nn.map(v => -v), Ip(a, b), 3, a * .05, b * .05); } } }
+      for (const [a, b] of q) { const p = P[a][b], nn = Np(a, b); if (inside) put(p, nn, inC(p), 3.25, a * .05, b * .05); else put(p, nn, Op(a, b), 0, a * L / NZ, b * .03); }
+      for (const [a, b] of [q[0], q[2], q[1], q[3], q[5], q[4]]) { const p = P[a][b], nn = Np(a, b); const pi = [p[0] - nn[0] * th, p[1] - nn[1] * th, p[2] - nn[2] * th]; if (inside) put(pi, nn.map(v => -v), Op(a, b), 0, a * .05, b * .03); else put(pi, nn.map(v => -v), Ip(a, b), 3.25, a * .05, b * .05); } } }
   /* the hair shows past the rim: a narrow fringe round the free edge, lying flat, its outer line uneven */
   if (!inside && D > .25) { const free = j => Math.PI * j / NA > Math.PI * (1 - D) + .12, cut = i => zc != null && -L * .5 + L * i / NZ > zc + 1e-4;
     const strip = (a, b, ox, oz) => { const A = P[a[0]][a[1]], B2 = P[b[0]][b[1]], w = q => (.012 + .022 * noise111(q[0] * 61, q[1] * 31, q[2] * 61)) * (o.fine16 ? .55 : 1), wa = w(A), wb = w(B2), up = th + .003, A2 = [A[0] + ox * wa, A[1] + .004, A[2] + oz * wa], B3 = [B2[0] + ox * wb, B2[1] + .004, B2[2] + oz * wb], A0 = [A[0] - ox * .006, A[1] - up, A[2] - oz * .006], B0 = [B2[0] - ox * .006, B2[1] - up, B2[2] - oz * .006];
@@ -376,7 +376,7 @@ function drawBigCarc111(e, M, coat, dk, t) {
       else if (step.ch === 'legs' || step.ch === 'ring' || step.ch === 'shanks') { const li = Math.min(3, Math.floor(p * 4)), fr = li < 2, sd = li % 2 ? 1 : -1, f = (p * 4) % 1; const hip = [sd * g * .62, hy - g * .45, (fr ? -1 : 1) * L * .32], d1 = nrm111([sd * .38, -1, fr ? -.3 : .35]), u = step.ch === 'legs' ? 1 - f : 1; tip = [hip[0] + d1[0] * o.leg * .55 * u, hip[1] + d1[1] * o.leg * .55 * u, hip[2] + d1[2] * o.leg * .55 * u]; dir = d1; }
       else if (step.ch === 'sideL' || step.ch === 'sideR' || step.ch === 'sides') { const sd = step.ch === 'sideR' ? 1 : -1, D = sd < 0 ? Dl : Dr, ph = Math.PI * (1 - D), z = Math.sin(t * 3.1) * L * .35, q = pf(z); tip = [sd * Math.sin(ph) * q.rx, q.cy + Math.cos(ph) * q.ry, z]; }
       else { const z = zc != null ? zc : 0, q = pf(Math.max(-L * .5, Math.min(L * .5, z))); tip = [0, q.cy - q.ry, z]; }
-      if (tip) { const saw = Math.sin(t * 10) * .012; const T = [tip[0] + dir[0] * saw, tip[1] + dir[1] * saw - .02, tip[2] + dir[2] * saw]; const KW = mM(W, mT(T[0], T[1], T[2]), mRx(.9), mRz(.4)); fd111(KW, K.blade); fd111(mM(KW, mT(0, .075, 0)), K.handle);
+      if (tip) { const saw = Math.sin(t * 10) * .012; const T = [tip[0] + dir[0] * saw, tip[1] + dir[1] * saw - .02, tip[2] + dir[2] * saw]; const KW = mM(W, mT(T[0], T[1], T[2]), mRx(.9), mRz(.4)); fd111(KW, K.blade); fd111(mM(KW, mT(0, -.003, 0)), K.handle);
         const wp = [W[0] * T[0] + W[4] * T[1] + W[8] * T[2] + W[12], W[1] * T[0] + W[5] * T[1] + W[9] * T[2] + W[13], W[2] * T[0] + W[6] * T[1] + W[10] * T[2] + W[14]]; CARC111.tip = wp; } }
   } finally { restoreProgE(); }
   return true;
