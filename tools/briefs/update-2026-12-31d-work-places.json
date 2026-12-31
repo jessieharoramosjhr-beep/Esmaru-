@@ -1,0 +1,35 @@
+{
+ "label": "E S M A R U   /   31 DECEMBER 2026   •   WHERE PEOPLE WORK",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "The places where people work",
+   "sections": [
+    ["Work in progress, not a prop", "Every work place shows a job half done: a skin laced to its frame and half scraped, a mat rolled up at the end that is finished, a staff white on one side and in its bark on the other, a wall that still steps down.", "qa/work-places/1-hide.jpg"],
+    ["On the slope", "Nothing stands at the height of a block. A foot, a stone, a stem of rush each rests on the ground as it runs there, and the ground is trodden bare where the worker stands."],
+    ["Field stone", "Loose stones are the rock of the houses: grey basalt with gas holes, each with its own cracks, darker toward the earth.", "qa/work-places/6-fieldwall.jpg"],
+    ["From what is known", "Rush and palm sewn or twined, skins scraped with obsidian, clay trodden with straw, dry stone without mortar. No loom and no metal. Research: docs/research/WORK-PLACES.md."]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Walking through a work place",
+   "sections": [
+    ["What stops her", "The posts of a frame, a chopping block, a heap of stones and a wall that is going up stop her at their own edge. Over a mat and trodden clay she walks."],
+    ["What gives way", "A tied bundle of rush weighs a kilo: it flies from a kick and never breaks. A net hangs in the wind and swings when she brushes past. Small stones skitter, a pot breaks, a basket bends."],
+    ["Nothing new to press", "X kicks, as everywhere."]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Work places: how they work",
+   "sections": [
+    ["File", "source/main/055zzzzzzzzm-work-places.js (HH.work16). A kind is one record: build, solid, lies, bare."],
+    ["Laying a thing on a slope", "g(x, z) gives the ground at a spot, from the middle of the place. Never use the block's height."],
+    ["Stopping a body", "A shape whose top is lower than half a metre is stepped up on. A heap or a block that should stop her has to end higher, or she walks over it."],
+    ["Colour that moves a picture", "Never shift where a texture is read by a value that changes across the thing: it is drawn out into combed lines. Use a step that is the same all over one piece."],
+    ["A test that waits for the thing", "A walk timed by the clock passes on a busy machine because nobody arrives. Walk until she stands still."],
+    ["Test", "node tests/work-places.cjs, PART=stand,cost,walk,loose,look."]
+   ]
+  }
+ }
+}

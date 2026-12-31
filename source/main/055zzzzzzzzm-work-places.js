@@ -132,7 +132,7 @@ HH.work16 = (() => {
         for (let i = 0; i < 9; i++) { const x = (rnd(i, 86) - .5) * .34, z = .05 + (rnd(i, 87) - .5) * .34, c = wood(1.9, 0); T.bld(s, { p: [x, top + .004, z], d: nrm82([sin(i * 5), .5, cos(i * 5)]), len: .06, w: .009, droop: 1.6, seg: 4, cf: () => c }); }
         flake(s, .50, g(.52, .58) + .088, .56, .055, .9, sd + 1); flake(s, .57, g(.52, .58) + .084, .62, .038, 2.4, sd + 2); flake(s, .10, top + .012, .0, .042, 1.7, sd + 6);
       },
-      solid: g => [{ k: 'rod', s: [.25, .75], p: [0, g(0, .05) + .10, .05] }]
+      solid: g => [{ k: 'rod', s: [.25, .75], p: [0, g(0, .05) + .17, .05] }]   /* what ends lower than half a metre is stepped up on (HH.solid16): nobody walks over a chopping block */
     },
     /* field stones brought together, the big ones beneath */
     stones81: {
@@ -144,7 +144,7 @@ HH.work16 = (() => {
         for (let i = 0; i < 9; i++) { const a = rnd(i, 88, sd) * TW, r = .50 + rnd(i, 89, sd) * .20, w = .08 + rnd(i, 90, sd) * .08, x = sin(a) * r, z = cos(a) * r; rock(s, x, g(x, z) + w * .22, z, w, w * .62, w * .8, i * 3 + sd, .8 + rnd(i, 87) * .3, { yaw: a * 3, seg: 8, ring: 5 }); }
         strew(s, g, 22, -.85, .85, -.75, .85, (i, x, y, z, a, b) => { const r = .02 + b * .03; rock(s, x, y + r * .3, z, r * 2, r * 1.3, r * 1.7, i + sd, .9 + a * .3, { seg: 6, ring: 4 }); });
       },
-      solid: g => [{ k: 'ball', s: [.40], p: [0, g(0, 0) + .05, 0] }, { k: 'box', s: [.86, .36, .86], p: [0, g(0, 0) + .06, 0] }]
+      solid: g => [{ k: 'ball', s: [.42], p: [0, g(0, 0) + .15, 0] }, { k: 'box', s: [.80, .36, .80], p: [0, g(0, 0) + .06, 0], r: [45, 0, 0] }]   /* loose stones, heaped: one goes round */
     },
     /* a dry wall going up: two faces and small stones between them, no mortar; finished on one side, stepping down to the first course on the other */
     fieldwall81: {
