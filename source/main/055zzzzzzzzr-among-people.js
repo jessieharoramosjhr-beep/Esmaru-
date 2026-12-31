@@ -12,7 +12,7 @@
    The gaits themselves are 055zzzzzz1's. Off with ?among=off. State: HH.among16. */
 (() => {
   if (typeof faceTo !== 'function' || typeof followStep !== 'function') return;
-  const M = HH.among16 = { on: !/[?&]among=off/.test(location.search), ahead: 7, WALK: 2.9, STAND: 1.7, HASTE: 6.5, ACC: 9, cuts: 0, gave: 0, freed: 0, apart: 0, err: null };
+  const M = HH.among16 = { on: !/[?&]among=off/.test(location.search), ahead: 7, WALK: 2.9, STAND: 1.7, HASTE: 6.5, ACC: 9, ROOM: .86, cuts: 0, gave: 0, freed: 0, apart: 0, err: null };
   const PI2 = Math.PI * 2, wrap = d => { d %= PI2; return d > Math.PI ? d - PI2 : d < -Math.PI ? d + PI2 : d; };
   const person = e => e.type === 'villager' && e.v && !e.dead;
   /* anyone who fights, flees or is thrown about keeps the quick turn */
@@ -55,9 +55,9 @@
       const L = footTraffic11410.get(c + j * SX + i); if (!L) continue;
       for (let k = 0; k < L.length; k++) {
         const b = L[k]; if (b === e || Math.abs(b.y - e.y) > .9) continue;
-        const x = b.x - e.x, z = b.z - e.z, f = x * dx + z * dz; if (f < .1 || f > 1.9) continue;
-        const s = x * -dz + z * dx, gap = .66 - Math.abs(s); if (gap <= 0) continue; /* s: how far to my right they are */
-        side += (Math.abs(s) < .08 ? 1 : s > 0 ? -1 : 1) * gap * (2 - f);
+        const x = b.x - e.x, z = b.z - e.z, f = x * dx + z * dz; if (f < .1 || f > 3.4) continue;
+        const s = x * -dz + z * dx, gap = M.ROOM - Math.abs(s); if (gap <= 0) continue; /* s: how far to my right they are; walkers change course only when they would pass closer than about a metre, and they do it early [S] */
+        side += (Math.abs(s) < .08 ? 1 : s > 0 ? -1 : 1) * gap * Math.min(1, (3.6 - f) * .5);
       }
     }
     const w = e._way16 || 0, n = w + (Math.max(-.85, Math.min(.85, side)) - w) * Math.min(1, dt * 5); e._way16 = Math.abs(n) < .01 ? 0 : n;
