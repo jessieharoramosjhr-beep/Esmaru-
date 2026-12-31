@@ -645,9 +645,13 @@ vec3 g9grass(G9Q vec3 w,float nr,float wetc){float pv=g9n(w.xz*.13)*.6+g9n(w.xz*
  /* farther off than the blades that stand by themselves it is tufts a hand to a foot wide, each with a light side and a dark one. They were smooth noise in two colours, and a hillside looked like felt (31 Dec 2026) */
  float fa=smoothstep(4.5,9.,vD)*(1.-smoothstep(40.,95.,vD));c*=1.+fa*(t.b-.47)*1.5;c=mix(c,c*vec3(1.34,1.22,1.0),fa*smoothstep(.50,.66,t.b)*(.25+.5*dry));
  /* the soil shows where the sward is thin: dark volcanic earth, most of it on the dry side */
- float gp=g9n(w.xz*.61+21.)*.40+g9n(w.xz*1.83+w.zx*.4+5.)*.30+t.b*.36,th=.60-.20*st-.06*salt*(1.-st)-.05*(dry-.35);
+ float gp=g9n(w.xz*.61+21.)*.26+g9n(w.xz*1.83+w.zx*.4+5.)*.26+g9n(w.xz*4.7+vec2(13.,2.))*.20+t.b*.30,th=.60-.20*st-.06*salt*(1.-st)-.05*(dry-.35);
  float br=smoothstep(th,th+.13,gp)*(1.-.75*a.b*nr)*mix(.62+.3*st,1.,nr);
- if(br>.01){vec4 g=sfS(w.xz*.71+.51);vec3 so=mix(vec3(.124,.098,.072),mix(vec3(.168,.112,.080),vec3(.118,.092,.074),g9n(w.xz*.29+11.)),st);so*=(.42+.6*b.b+.62*g.b);so=mix(so,vec3(.185,.170,.152)*(.45+1.1*g.b),st*smoothstep(.56,.64,g.b)*.7);c=mix(c,so*g9lit((g.rg*2.-1.)*.5),br*.9);}
+ if(br>.01){vec4 g=sfS(w.xz*.71+.51),g2=sfS(w.zx*.33+.29);
+  /* dark and fine where it is moist; dry slopes are a pale stony grey-buff with a reddish seam here and there, and full of basalt chips. [S] the same pictures */
+  vec3 so=mix(vec3(.124,.100,.076),mix(vec3(.186,.160,.130),vec3(.172,.126,.094),smoothstep(.45,.75,g9n(w.xz*.19+11.))),clamp(st*.55+dry*.7,0.,1.));so*=(.40+.55*b.b+.68*g.b);
+  float chip=smoothstep(.53,.60,g.b)*(.35+.65*st);so=mix(so,mix(vec3(.105,.101,.098),vec3(.215,.200,.180),step(.62,g.b)*.8)*(.6+.8*g.b),chip*.8);float big=smoothstep(.56,.62,g2.b)*st;so=mix(so,vec3(.150,.143,.135)*(.5+1.*g2.b),big*.8);
+  c=mix(c,so*g9lit((g.rg*2.-1.)*.5*(1.-.5*big)+(g2.rg*2.-1.)*.55*big),br*.92);}
  return c*g9lit((a.rg*2.-1.)*.42*nr*(1.-br)+(b.rg*2.-1.)*.3*br+(t.rg*2.-1.)*.62*fa*(1.-.5*br));}
 /* what lies under pines: a mat of last years' needles, a hand and more long, pale buff from a step away, some of this summer's still red-brown. [S] 5.7 cm deep in a Canary pine wood (Molina and others, 2016) [G] the colours, from pictures. Nearly nothing grows through it */
 vec3 g9needle(G9Q vec3 w,float nr){G9Q vec2 p=w.xz+vec2(g9n(w.xz*.7+2.),g9n(w.xz*.7+31.))*.35;vec4 a=sfT(vec2(p.x*.42+p.y*.13,p.y*1.30-p.x*.40)),b=sfT(vec2(p.y*.40-p.x*.16,p.x*1.22+p.y*.49)+.37),l=sfS(w.xz*.31+.2);
