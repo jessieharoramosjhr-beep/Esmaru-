@@ -12,7 +12,7 @@
    The gaits themselves are 055zzzzzz1's. Off with ?among=off. State: HH.among16. */
 (() => {
   if (typeof faceTo !== 'function' || typeof followStep !== 'function') return;
-  const M = HH.among16 = { on: !/[?&]among=off/.test(location.search), ahead: 7, WALK: 2.9, STAND: 1.7, HASTE: 6.5, ACC: 9, ROOM: .86, cuts: 0, gave: 0, freed: 0, apart: 0, herd: 0, kept: 0, err: null };
+  const M = HH.among16 = { on: !/[?&]among=off/.test(location.search), ahead: 7, WALK: 2.9, STAND: 1.7, HASTE: 6.5, ACC: 9, ROOM: .86, cuts: 0, gave: 0, freed: 0, apart: 0, herd: 0, kept: 0, began: 0, err: null };
   const PI2 = Math.PI * 2, wrap = d => { d %= PI2; return d > Math.PI ? d - PI2 : d < -Math.PI ? d + PI2 : d; };
   const person = e => e.type === 'villager' && e.v && !e.dead;
   /* anyone who fights, flees or is thrown about keeps the quick turn */
@@ -105,8 +105,14 @@
     };
     islWorkSpot81 = function (e) {
       const s = was.apply(this, arguments); if (!s || !M.on || s.task !== 'herd') return s; seek(s);
-      const R = e.v.rt81; if (R && R.rx != null && R.seen16 !== R.k) { R.seen16 = R.k; const X = Math.floor(R.rx), Z = Math.floor(R.rz), y = groundY(X, Z) + 1; if (Math.abs(y - s.y) > 1.5 || !standOK(X, y, Z) || inPen(R.rx, R.rz, .7)) { R.rx = s.x; R.rz = s.z; } }
+      const R = e.v.rt81; if (R && R.rx != null && R.seen16 !== R.k) { R.seen16 = R.k; const X = Math.floor(R.rx), Z = Math.floor(R.rz), y = groundY(X, Z) + 1; if (Math.abs(y - s.y) > 1.5 || !standOK(X, y, Z) || inPen(R.rx, R.rz, .7) || !findPath(Math.floor(s.x), s.y, Math.floor(s.z), id => id === IDX(X, y, Z), X, y, Z, 160)) { R.rx = s.x; R.rz = s.z; } }
       return s; }; }
+  /* The search began only from a square with nothing on it: whoever stood where a small thing lies (a bundle, a bowl) had no way to anywhere. It begins from the free square beside them now */
+  { const was = findPath; findPath = function (sx, sy, sz, goal, gx, gy, gz, maxN, hw, avoid, pause) {
+      const r = was.apply(this, arguments); if (r || pause || !M.on) return r;
+      if (standOK(sx, sy, sz) || standOK(sx, sy - 1, sz) || standOK(sx, sy + 1, sz) || standOK(sx, sy - 2, sz)) return r;
+      let bx = 0, by = 0, bz = 0, bd = 1e9; for (let dz = -1; dz <= 1; dz++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dz) continue; const d = Math.hypot(sx + dx - gx, sz + dz - gz) + (dx && dz ? .6 : 0); if (d >= bd) continue; for (let k = 0; k < 3; k++) { const y = sy + (k === 1 ? -1 : k === 2 ? 1 : 0); if (standOK(sx + dx, y, sz + dz)) { bx = sx + dx; by = y; bz = sz + dz; bd = d; break; } } }
+      if (bd > 1e8) return r; M.began++; const p = was.call(this, bx, by, bz, goal, gx, gy, gz, maxN, hw, avoid); if (p) p.unshift(IDX(bx, by, bz)); return p; }; }
   /* Who finds no way three times is set down by the fire (002). Nobody is, while she can see them go or come */
   { const was = rescueVillager, seen = (x, z) => { const dx = x - P.x, dz = z - P.z, d = Math.hypot(dx, dz); return d < 8 || d < 70 && (-Math.sin(P.yaw) * dx - Math.cos(P.yaw) * dz) > d * .2; };
     rescueVillager = function (e) { const h = town.hall; if (M.on && h && (seen(e.x, e.z) || seen(h.cx, h.cz))) { M.kept++; return; } return was.apply(this, arguments); }; }
