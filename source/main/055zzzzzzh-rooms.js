@@ -117,11 +117,11 @@ void main(){
   float ft=1.-smoothstep(.0,.36,yf+(L2-.47)*.9);al*=mix(vec3(1.),vec3(.52,.47,.43),ft);al*=.90+.20*smoothstep(.40,.55,L2);al=mix(mix(vec3(dot(al,vec3(.3,.59,.11))),al,.62)*vec3(.60,.615,.63),al,vC.g); /* green below 1: clay nobody has mended, rained gray */
   ao*=mix(.62,1.,a.a);N=normalize(N+T*d.x+B*d.y);gl0=.05+.10*sm;ro=.45;
  }else if(m<2.5){ /* trodden earth */
-  vec2 q=vW.xz;vec4 a=sfS(q*.47),b=sfS(q*2.1+.2),c=texture2D(uTd,q/2.3+.13);float L1=soft(q*.075),L2=soft(q*.27+.4);float path=1.-smoothstep(.25,.95,abs(q.x-uRm.x+(L2-.47)*1.2)+max(0.,-(q.y-uRm.z)-.2));
+  vec2 q=uRm.w>1.1?vQ:vW.xz;/* in a ruin earth stands upright too, and brings its own place in the picture */vec4 a=sfS(q*.47),b=sfS(q*2.1+.2),c=texture2D(uTd,q/2.3+.13);float L1=soft(q*.075),L2=soft(q*.27+.4);float path=1.-smoothstep(.25,.95,abs(q.x-uRm.x+(L2-.47)*1.2)+max(0.,-(q.y-uRm.z)-.2));
   al=mix(vec3(.455,.352,.255),vec3(.335,.255,.185),smoothstep(.38,.58,L1*.5+L2*.5))*(.44+1.16*a.b)*(.62+.8*b.b);al*=mix(vec3(.5,.45,.42),vec3(1.),smoothstep(.12,.6,c.a));al=mix(al,al*1.14,path);al=mix(mix(vec3(dot(al,vec3(.3,.59,.11))),al,.7)*vec3(.62,.63,.63),al,vC.g);
   float stw=smoothstep(.77,.86,c.b)*smoothstep(.47,.56,L2);al=mix(al,vec3(.66,.555,.36)*(.55+.6*c.b),stw*.85);
   float ash=1.-smoothstep(.45,1.55,rf+(L2-.47)*2.6+(a.b-.47)*.9);al=mix(al,mix(vec3(.36,.345,.33),vec3(.52,.50,.48),b.b)*(.6+.6*a.b),ash*.78);al=mix(al,vec3(.055,.05,.048),smoothstep(.62,.70,b.b*.55+a.b*.45+ash*.10)*ash);
-  vec2 d=(a.xy*2.-1.)*mix(.62,.34,path)+(b.xy*2.-1.)*mix(.52,.30,path)+(c.xy*2.-1.)*.22;ao*=mix(.62,1.,a.a)*mix(.78,1.,b.a);N=normalize(N+vec3(d.x,0.,d.y));gl0=.04+.11*path;ro=.34;
+  vec2 d=(a.xy*2.-1.)*mix(.62,.34,path)+(b.xy*2.-1.)*mix(.52,.30,path)+(c.xy*2.-1.)*.22;ao*=mix(.62,1.,a.a)*mix(.78,1.,b.a);N=normalize(N+(abs(G.y)<.5?T*d.x+B*d.y:vec3(d.x,0.,d.y)));gl0=.04+.11*path;ro=.34;
  }else if(m<3.5){ /* branches overhead */
   vec4 a=texture2D(uTs,vQ),b=texture2D(uTs,vQ*vec2(2.,2.)+.37);float L2=soft(vQ*.31);al=mix(vec3(.40,.30,.20),vec3(.29,.215,.15),L2)*(.28+1.5*a.b)*(.75+.5*b.b);al*=mix(.18,1.,smoothstep(.05,.85,a.a));float sm=smoothstep(.12,.92,(y-2.95)/1.85+(L2-.47)*.6);al*=mix(vec3(.80),vec3(.15,.125,.11),sm);
   vec2 d=(a.xy*2.-1.)*1.5+(b.xy*2.-1.)*.35;ao*=mix(.25,1.,a.a);N=normalize(N+T*d.x+B*d.y);gl0=.05+.16*sm;ro=.35;
