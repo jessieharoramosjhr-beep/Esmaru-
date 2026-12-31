@@ -841,7 +841,7 @@ const GARB16 = (() => {
       if (!dn || !api.usable() || opts && (opts.pale && !dn.storyWear16 || opts.corpse63 && PEOPLE16.gone(dn)) || PEOPLE16.sewn(name) || typeof WEAR16 !== 'undefined' && WEAR16.wearing(dn)) return true;
       const m = PEOPLE16.sets.get(name); if (!m || m.state !== 1) return true; const look = lookOf(dn, years); if (!look) return true;   /* no model there yet, or not in the Keilan's own clothes: nothing to wait for */
       const e = ask('model:' + name, dn, look, name, dist), cut = CLOTH16.known(dn, name); if (e && e.state === 1 && cut && dist < reach() * 1.15) return true;
-      m.used = m.drawn = performance.now(); m.at = dist; if (dist < m.d) m.d = dist; api.whole++; return false;
+      m.used = m.drawn = performance.now(); m.at = dist; if (dist < m.d) m.d = dist; if (dist < reach() * 1.15) api.whole++;   /* further off nothing is cut for them, so nobody need wait for it (a picture in the studio did, a minute each time) */ return false;
     };
     const take0 = PEOPLE16.take, drop0 = PEOPLE16.drop; PEOPLE16.take = function (dn, name, dist, opts) { return taken = dressed(dn, name, dist, opts) && take0.apply(this, arguments) || null; }; PEOPLE16.drop = function () { taken = null; return drop0.apply(this, arguments); };
     HH.on('drawHumanMesh:before', function (dn, age) { taken = null; mine = null; kids = null; years = age ?? 30; HU.now16 = HU.over16 = null; }, { id: 'drawHumanMesh@garb16-first', owner: 'claudeB', order: 899999 });

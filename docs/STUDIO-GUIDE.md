@@ -6,17 +6,17 @@ Jessie, 30 Dec 2026: "it's gonna be an essential tool that is gonna be used to c
 
 ## 1. Look at something
 ```
-node tools/photo/shoot.cjs --open 8917                 a studio that stays open: a minute to load, then each picture takes seconds
+node tools/photo/shoot.cjs --open 8917                 a studio that stays open: a minute to load; then a try is about half a minute, the first at a new place a minute
 node tools/photo/shoot.cjs my.json --to 8917 -w 836 -n 3 -o /tmp/look
 node tools/photo/shoot.cjs --close 8917                always close it: it uses a whole processor
 ```
 `my.json`, the least that is needed. `place` is where on the island (metres; `yaw` which way it faces), everything else is measured from there: right, up, back.
 ```json
-{ "name": "well", "place": { "x": 168, "z": 176, "yaw": 0 }, "hour": 18.5,
+{ "name": "well", "place": { "x": 168, "z": 176, "yaw": 0 }, "hour": 16.5,
   "cam": { "p": [0, 1.6, 4], "at": [0, 1, 0], "fov": 40 },
-  "people": [{ "who": "Lisuna", "p": [0, 0, 0], "yaw": 0 }] }
+  "people": [{ "who": "Lisuna", "p": [0, 0, 0], "yaw": 155 }] }
 ```
-Start from a finished one in `tools/photo/shots/`. Take the place of what you built from the running game (`P.x`, `P.z`). Try with `-w 836 -n 3`; the real picture without `-w` and with `-n 14`. **Look at every picture yourself before you send it.**
+`yaw` 0 of a person looks away from the camera, 180 at it. Start from a finished one in `tools/photo/shots/`. Take the place of what you built from the running game (`P.x`, `P.z`). Try with `-w 836 -n 3`; the real picture without `-w` and with `-n 14`. **Look at every picture yourself before you send it.**
 
 ## 2. A bug: open the moment, do not make it happen again
 Jessie can send you a file `moment-….json` (in the studio: Replay, **Save for an agent**; after the game threw them out: **Save that minute for an agent**). It holds the whole last minute.

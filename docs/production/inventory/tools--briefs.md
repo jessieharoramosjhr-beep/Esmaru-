@@ -148,3 +148,6 @@
 | [tools/briefs/update-2026-12-30e-the-deer.json](../../../tools/briefs/update-2026-12-30e-the-deer.json) | 4039 |
 | [tools/briefs/update-2026-12-30f-loose-things.json](../../../tools/briefs/update-2026-12-30f-loose-things.json) | 4825 |
 | [tools/briefs/update-2026-12-30f-not-for-players.json](../../../tools/briefs/update-2026-12-30f-not-for-players.json) | 3131 |
+| [tools/briefs/update-2026-12-30g-carpentry.json](../../../tools/briefs/update-2026-12-30g-carpentry.json) | 3975 |
+| [tools/briefs/update-2026-12-30g-edit-a-scene.json](../../../tools/briefs/update-2026-12-30g-edit-a-scene.json) | 2241 |
+| [tools/briefs/update-2026-12-30h-ground-walls-tools.json](../../../tools/briefs/update-2026-12-30h-ground-walls-tools.json) | 3744 |

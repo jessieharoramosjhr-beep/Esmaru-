@@ -4,11 +4,12 @@
 
 | Path | Bytes |
 |---|---:|
+| [tools/photo/edit-scene.cjs](../../../tools/photo/edit-scene.cjs) | 19252 |
 | [tools/photo/keep-moment.cjs](../../../tools/photo/keep-moment.cjs) | 1812 |
 | [tools/photo/landmarks.py](../../../tools/photo/landmarks.py) | 5359 |
 | [tools/photo/moment.cjs](../../../tools/photo/moment.cjs) | 11043 |
 | [tools/photo/new-key.cjs](../../../tools/photo/new-key.cjs) | 1191 |
-| [tools/photo/shoot.cjs](../../../tools/photo/shoot.cjs) | 9930 |
+| [tools/photo/shoot.cjs](../../../tools/photo/shoot.cjs) | 9932 |
 | [tools/photo/shots/boat-at-night.json](../../../tools/photo/shots/boat-at-night.json) | 53608 |
 | [tools/photo/shots/braid-low.json](../../../tools/photo/shots/braid-low.json) | 47495 |
 | [tools/photo/shots/braid.json](../../../tools/photo/shots/braid.json) | 47573 |

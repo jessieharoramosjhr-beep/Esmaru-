@@ -40,6 +40,7 @@
 | [tests/cap.cjs](../../../tests/cap.cjs) | 2357 |
 | [tests/capture-pets-review.cjs](../../../tests/capture-pets-review.cjs) | 5671 |
 | [tests/carcass-closeup.cjs](../../../tests/carcass-closeup.cjs) | 5745 |
+| [tests/carpentry.cjs](../../../tests/carpentry.cjs) | 14547 |
 | [tests/cave-wash.cjs](../../../tests/cave-wash.cjs) | 776 |
 | [tests/caves-carve.cjs](../../../tests/caves-carve.cjs) | 12126 |
 | [tests/caves-look.cjs](../../../tests/caves-look.cjs) | 8393 |
@@ -115,6 +116,7 @@
 | [tests/horse-look.cjs](../../../tests/horse-look.cjs) | 12252 |
 | [tests/horses-saddle.cjs](../../../tests/horses-saddle.cjs) | 19551 |
 | [tests/horses-tame.cjs](../../../tests/horses-tame.cjs) | 13635 |
+| [tests/house-ground.cjs](../../../tests/house-ground.cjs) | 17657 |
 | [tests/houses-check.cjs](../../../tests/houses-check.cjs) | 5227 |
 | [tests/hunger-body.cjs](../../../tests/hunger-body.cjs) | 24570 |
 | [tests/island-life.cjs](../../../tests/island-life.cjs) | 3188 |
@@ -134,7 +136,7 @@
 | [tests/lens-plants.cjs](../../../tests/lens-plants.cjs) | 2416 |
 | [tests/lisuna-audio.cjs](../../../tests/lisuna-audio.cjs) | 1965 |
 | [tests/lisuna-body.cjs](../../../tests/lisuna-body.cjs) | 9372 |
-| [tests/lisuna-cinema-play.cjs](../../../tests/lisuna-cinema-play.cjs) | 159295 |
+| [tests/lisuna-cinema-play.cjs](../../../tests/lisuna-cinema-play.cjs) | 160445 |
 | [tests/lisuna-cinema.cjs](../../../tests/lisuna-cinema.cjs) | 6182 |
 | [tests/lisuna-clothes.cjs](../../../tests/lisuna-clothes.cjs) | 7941 |
 | [tests/lisuna-days.cjs](../../../tests/lisuna-days.cjs) | 16605 |
@@ -152,7 +154,7 @@
 | [tests/lisuna-warning.cjs](../../../tests/lisuna-warning.cjs) | 1371 |
 | [tests/living-web.cjs](../../../tests/living-web.cjs) | 10583 |
 | [tests/loading-pictures.cjs](../../../tests/loading-pictures.cjs) | 5141 |
-| [tests/loose-things.cjs](../../../tests/loose-things.cjs) | 18958 |
+| [tests/loose-things.cjs](../../../tests/loose-things.cjs) | 19106 |
 | [tests/low-run.cjs](../../../tests/low-run.cjs) | 6609 |
 | [tests/made-once.cjs](../../../tests/made-once.cjs) | 6264 |
 | [tests/mateo-body.cjs](../../../tests/mateo-body.cjs) | 24276 |
@@ -220,6 +222,8 @@
 | [tests/rooms.cjs](../../../tests/rooms.cjs) | 868 |
 | [tests/rooted-plants.cjs](../../../tests/rooted-plants.cjs) | 9726 |
 | [tests/round-up.cjs](../../../tests/round-up.cjs) | 4580 |
+| [tests/scene-edit-page.cjs](../../../tests/scene-edit-page.cjs) | 10927 |
+| [tests/scene-edits.cjs](../../../tests/scene-edits.cjs) | 14244 |
 | [tests/scent.cjs](../../../tests/scent.cjs) | 7207 |
 | [tests/screen-edge.cjs](../../../tests/screen-edge.cjs) | 4880 |
 | [tests/ship-watch.cjs](../../../tests/ship-watch.cjs) | 1588 |
@@ -246,6 +250,7 @@
 | [tests/step-clock.js](../../../tests/step-clock.js) | 2791 |
 | [tests/still-cloth.cjs](../../../tests/still-cloth.cjs) | 13460 |
 | [tests/stone-check.cjs](../../../tests/stone-check.cjs) | 4275 |
+| [tests/story-after-story.cjs](../../../tests/story-after-story.cjs) | 1993 |
 | [tests/story-replay-more.cjs](../../../tests/story-replay-more.cjs) | 7052 |
 | [tests/story-replay.cjs](../../../tests/story-replay.cjs) | 13040 |
 | [tests/story-start.cjs](../../../tests/story-start.cjs) | 7470 |
@@ -256,7 +261,7 @@
 | [tests/strike-pad.cjs](../../../tests/strike-pad.cjs) | 1341 |
 | [tests/strokes.cjs](../../../tests/strokes.cjs) | 11188 |
 | [tests/studio-lock.cjs](../../../tests/studio-lock.cjs) | 7987 |
-| [tests/supper-controller.cjs](../../../tests/supper-controller.cjs) | 9040 |
+| [tests/supper-controller.cjs](../../../tests/supper-controller.cjs) | 9049 |
 | [tests/supper-ground.cjs](../../../tests/supper-ground.cjs) | 25193 |
 | [tests/supper-skip.cjs](../../../tests/supper-skip.cjs) | 438 |
 | [tests/supper-voices.cjs](../../../tests/supper-voices.cjs) | 534 |
@@ -272,6 +277,7 @@
 | [tests/title-late-saves.cjs](../../../tests/title-late-saves.cjs) | 5029 |
 | [tests/tongues-book.cjs](../../../tests/tongues-book.cjs) | 5038 |
 | [tests/tongues-check.cjs](../../../tests/tongues-check.cjs) | 10178 |
+| [tests/tools-in-hand.cjs](../../../tests/tools-in-hand.cjs) | 10495 |
 | [tests/torch.cjs](../../../tests/torch.cjs) | 12764 |
 | [tests/tree-frames.js](../../../tests/tree-frames.js) | 427 |
 | [tests/true-light.cjs](../../../tests/true-light.cjs) | 25370 |

@@ -57,7 +57,8 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     await ctx.addInitScript(()=>{
       window.__HH_TEST=1;
       localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:true,dist:0,quality:1,reduce:true}));
-      const id=setInterval(()=>{if(window.__fix111){clearInterval(id);__fix111.ev('const originalRender=render;window.__origRender=render;render=function(){if(window.__paint){window.__paint=false;originalRender()}}')}},10);
+      /* the clock can be held: the first pictures build their shaders, which takes a software renderer 12 s, and the supper would run on meanwhile */{const P=performance,real=P.now.bind(P);let off=0,held=null;P.now=()=>held??real()-off;window.__hold=on=>{if(on)held??=real()-off;else if(held!==null){off=real()-held;held=null}}}
+      const id=setInterval(()=>{if(window.__fix111){clearInterval(id);__fix111.ev('const originalRender=render;window.__origRender=()=>originalRender();render=function(){if(window.__paint){window.__paint=false;originalRender()}}')}},10);
       // A pad that can rumble, so the rope's rumble is measured where the game sends it.
       const id2=setInterval(()=>{if(window.__pad){clearInterval(id2);window.__rumbles=[];window.__pad.vibrationActuator={playEffect:(t,o)=>{window.__rumbles.push(o);return Promise.resolve()}}}},10);
     });
@@ -1451,6 +1452,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       // holds for it, mouths follow it, talking over a line fades it, a hidden tab stops it, and Ralena breathes after
       // the memory before she refuses. After the table: her line, Lisuna's two answers and the knock's question.
       await page.waitForSelector('#table16');await page.waitForFunction(()=>__fix111.ev('HH.birthday16.trace().time')>0,null,{timeout:90000}); /* the first drawn frame: a slow machine takes its time */
+      await page.evaluate(()=>{window.__hold(true);const g=document.querySelector('canvas#c,canvas').getContext('webgl2'),px=new Uint8Array(4);for(let k=0;k<4;k++){window.__origRender();if(g)g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px)}window.__hold(false)});
       const meal=()=>J('HH.birthday16.trace()'),vo=async()=>(await meal()).voice,cap=()=>page.locator('#table16 span').textContent();
       const until=async(js,ms=20000)=>page.waitForFunction(js=>!!__fix111.ev(js),js,{timeout:ms});
       assert.ok(await ev('!!HH.supperVoice16&&HH.supperVoice16.takes.filter(t=>/_supper_|_breath_|_ravine_/.test(t[1])).length===59'),'57 supper takes and 2 at the ravine');
@@ -1476,7 +1478,8 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       assert.ok(t16>=15.95&&t16>=t9+7.1&&t16<t9+14,'Lisuna at 16 s, after Ivo’s take: '+t9+' '+t16);
       console.log('PASS the caption holds for the take; Lisuna waits to 16 s',t16.toFixed(2),await J('HH.supperVoice16.state.said'));
       // Talk over the next line on the pad: it fades and Ralena answers in her take, caption held for 6.5 s.
-      await until('(t=>t.voice.playing&&t.who!==0&&t.who!==-1)(HH.birthday16.trace())',30000);
+      // Not while everybody looks at Dara's hands: nobody can be spoken to then. The button says when she can.
+      await until('(t=>t.voice.playing&&t.who!==0&&t.who!==-1&&t.focus===0)(HH.birthday16.trace())&&(b=>b&&!b.hidden&&!b.disabled)(document.querySelector("#table16 button"))',60000);
       const faded=(await vo()).faded;console.log('talking over',(await vo()).cur);
       await press(pad.A);
       await until('HH.birthday16.trace().voice.cur==="ralena_supper_11"',4000);
@@ -1522,15 +1525,14 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       console.log('PASS "He left us." and Lisuna’s answer, "Ena, inu."');
       // After the table.
       await page.waitForSelector('#lisunaNight nav button',{timeout:40000});
-      await until('HH.supperVoice16.trace().after==="ralena_supper_09"',8000);
-      await until('HH.supperVoice16.trace().afterPlaying',6000);
+      // The page is acted and said before its answers come up, so each take is looked for among those that were started.
+      let played=(await J('HH.supperVoice16.state')).played;const heard=async t=>{await until('HH.supperVoice16.state.lastAfter==="'+t+'"||HH.supperVoice16.state.said.some(x=>x.split("@")[0]==="'+t+'")',30000);await until('HH.supperVoice16.state.played>='+played,8000);console.log('heard',t,played=(await J('HH.supperVoice16.state')).played)};
+      await heard('ralena_supper_09');
       await shot('voices-after');
       for(const [re,take] of [[/Wrap half/,'lisuna_supper_15'],[/Pass the bowl/,'ralena_supper_10'],[/Keep the lamp/,'lisuna_supper_17']]){
-        assert.match(await page.locator('#lisunaNight [aria-current=true]').textContent(),re);
+        await page.waitForFunction(r=>new RegExp(r).test(document.querySelector('#lisunaNight:not([hidden]) nav:not([hidden]) [aria-current=true]')?.textContent||''),re.source,{timeout:60000});await page.waitForTimeout(600);
         await press(pad.A);
-        await until('HH.supperVoice16.trace().after==="'+take+'"',6000);
-        await until('HH.supperVoice16.trace().afterPlaying',6000);
-        console.log('heard',take);
+        await heard(take);
       }
       // The ravine lines, as their pages open (recognition() in 055zzz6 passes the page text the same way).
       for(const [text,take] of [['“You remember.”\n\nTwo soft taps answer. Then she runs.','lisuna_ravine_remember_01'],
