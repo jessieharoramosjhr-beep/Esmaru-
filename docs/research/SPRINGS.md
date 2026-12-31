@@ -1,6 +1,6 @@
 # Springs: how the village's water should look
 
-For the village spring (`rock82spring` in `source/main/055zzzzz8-the-common.js`), 30 December 2026. Jessie's order for the village: fire and light, then the spring.
+For the village spring (`source/main/055zzzzzzzzi-spring.js`, `HH.spring16`), 30 and 31 December 2026. Jessie's order for the village: fire and light, then the spring.
 **[S]** = from a source, **[G]** = a game inference. Several papers could only be read as a search extract, because this machine cannot open their sites; those are marked *(extract)*.
 
 ## Where the water comes out
@@ -22,6 +22,15 @@ For the village spring (`rock82spring` in `source/main/055zzzzz8-the-common.js`)
 
 ## The story
 - In Keilan a spring is *elaveesa*, the water's door. Aulinai "used to put her whole face in the spring and come up laughing with her hair full of water" (The Long Way). So the pool must be wide and clear enough for a face, and quiet enough to see one in.
+
+## What was built (31 December 2026)
+- A shelf of basalt in fitted broken blocks, with the red baked layer under it hollowed out; the water comes out between the two and falls as a thread. The hillside comes up behind it.
+- A pool sunk 36 cm into the ground, wide enough for a face, with pebbles and silt on its floor; you see them through the water. A kerb of fitted stones, a slab to kneel on, a stone for the jar.
+- Dark wet rock where the water runs, moss in cushions within reach of the splash, maidenhair under the lip, dry grey rock above.
+- How much it gives follows the water in the ground at that place (`WEB16`): full after rain, half as thick when the ground is dry. **[G]**
+- Rings from the thread, from rain and from her feet; the sky, the shelf and the nearest fire lie in the water. It sounds within sixteen metres.
+- She can wade in and out. The rock stops her. Nothing wild grows or lies in it.
+- Not built: the overflow where goats drink, brookweed, the lime crust on the moss.
 
 ## Not found
 How the islanders lined or kept a village spring; how much a small spring gives; what colour the films on Canary basalt are, from a source. No picture was found that could be opened from here.

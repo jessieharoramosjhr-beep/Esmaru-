@@ -10,11 +10,12 @@ Task 96 on [the work sheet](unfinished-work.md). Branch `claude/happy-thompson-z
 | The ground round the houses, and walls that are solid where their stones are | `055zzzzzzzs-under-the-bank.js`, `012` (steps go into the earth, stepping stones lie on it), `055zzzzzl`, `038`, `tests/house-ground.cjs` | with 1.14.79 |
 | Her eye by a wall | `cameraSolve104` in `025-charlab-96-debug-harness.js` | with 1.14.79 |
 | Tools and weapons in the hand, first and third person | `055zzzzzzzzg-tools-in-hand.js`, [TOOLS.md](research/TOOLS.md), `tests/tools-in-hand.cjs` | with 1.14.79 |
-| The fires: what they burn in, the flame, the ground round them, their shapes | `055zzzzzzzzh-fire-in-the-wood.js`, `055zzj-fire-look.js`, [FIRE.md](FIRE.md), `tests/fire-in-the-wood.cjs`, `tests/fire-look.cjs` | side branch, goes out as 1.14.80 |
+| The fires: what they burn in, the flame, the ground round them, their shapes | `055zzzzzzzzh-fire-in-the-wood.js`, `055zzj-fire-look.js`, [FIRE.md](FIRE.md), `tests/fire-in-the-wood.cjs`, `tests/fire-look.cjs` | with 1.14.80 |
+| The spring: shelf, pool, water, the ground dug out for it | `055zzzzzzzzi-spring.js`, [SPRINGS.md](research/SPRINGS.md), `tests/spring.cjs` | side branch, goes out next |
 | Shapes of the old island cleared when a new one is made | `055zzzzzzzy-solids.js`, `tests/story-after-story.cjs` | with 1.14.79 |
 | Throwing stones | `055zzzzzzzze-throwing.js` | in the game but off (`?throw=on`), not tested |
 | Finding what floats | `tools/place/floating.cjs` | works; the village is clean |
-| The workbench | `tools/place/bench.cjs` | works |
+| The workbench; `--who .4,.35` says which code painted that point of the picture | `tools/place/bench.cjs` | works |
 
 ## How it is worked
 
@@ -35,11 +36,11 @@ Two sorts of stones lie about, and both hung in the air on slopes until 1.14.79.
 - An old villager's cape stood up stiff behind his back while he crouched (Kellan Fen, seen on the workbench, where few pictures are drawn): look whether it happens in play.
 - People's own boxes: staff, log and stool in villagers' hands (`b106Geo` in `025`), lances and clubs of 013, dropped tools and tool pictures in the menu.
 - Bare felt-like turf on the slopes behind the Weaver's: it needs blades.
-- Grass through the spring's pool; its water flat and black. White tiles on the stream near 155, 135.
+- White tiles on the stream near 155, 135.
 - A twin path with a strip of grass from the Reed House steps.
 - Far trees show a dither grid; pine trunks look like brick.
 - Not looked at yet: rain, fog, wind, sound, villagers' movement, a phone.
 
 ## Next
 
-Throwing: test it, switch it on. Then Jessie's order: fire and light, the spring, the ground round the houses (its grass), signs of living, each house its own, weather that leaves marks, movement. Then `docs/PLACE-PASS.md`, the guide for the other places.
+Throwing: test it, switch it on. Then Jessie's order (fire and light, and the spring, are done): the ground round the houses (its grass), signs of living, each house its own, weather that leaves marks, movement. Then `docs/PLACE-PASS.md`, the guide for the other places.
