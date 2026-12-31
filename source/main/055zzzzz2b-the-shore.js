@@ -60,10 +60,10 @@ HH.shore16 = (() => {
   const B = { y: null, h: null, gen: -1, of: 0 }, KW = [1, 7, 21, 35, 35, 21, 7, 1]; let gen = 0, busy = 0; M.beach = B; M.smooth = true;
   { const was = generate; generate = function () { busy++; try { return was.apply(this, arguments); } finally { busy--; gen++; } }; }
   function beaches() {
-    const n = SX, T = terrainHeights; B.gen = gen; B.of = n; if (!B.y || B.y.length !== n * n) { B.y = new Float32Array(n * n); B.h = new Int16Array(n * n); } B.y.fill(-1); B.h.set(T); let k = 0;
+    const n = SX, T = terrainHeights; B.gen = gen; B.of = n; if (!B.y || B.y.length !== n * n) { B.y = new Float32Array(n * n); B.h = new Int16Array(n * n); } B.y.fill(-1); B.h.set(T); let k = 0; const R = HH.herShore16 && HH.herShore16.at; /* round her rock the sand stays as low as it was: the sea stands before it, and nobody steps onto it from there (tests/her-rock.cjs) */
     const low = i => T[i] >= SEA - 4 && T[i] <= SEA + 4, soft = (x, z, i) => { const h = T[i]; if (!low(i) || roadT[i] || lotAt[i] > 0) return false; const b = world[IDX(x, h, z)]; return b === SAND || h < SEA && NATB.has(b); };
     for (let z = 4; z < n - 4; z++) for (let x = 4; x < n - 4; x++) { const i = x + z * n; if (!low(i) || !soft(x, z, i) || !soft(x - 1, z, i - 1) || !soft(x, z - 1, i - n) || !soft(x - 1, z - 1, i - n - 1)) continue;
-      let m = 0, w = 0; for (let b = 0; b < 8; b++) for (let a = 0; a < 8; a++) { const j = i + a - 4 + (b - 4) * n; if (!low(j)) continue; const q = KW[a] * KW[b]; m += T[j] * q; w += q; } const four = (T[i] + T[i - 1] + T[i - n] + T[i - n - 1]) * .25; B.y[i] = cl(m / w, four - .6, four + .6) + 1; k++; }
+      let m = 0, w = 0; for (let b = 0; b < 8; b++) for (let a = 0; a < 8; a++) { const j = i + a - 4 + (b - 4) * n; if (!low(j)) continue; const q = KW[a] * KW[b]; m += T[j] * q; w += q; } const four = (T[i] + T[i - 1] + T[i - n] + T[i - n - 1]) * .25; const near = R ? cl((Math.hypot(x - R.x, z - R.z) - 2.5) / 3, 0, 1) : 1; B.y[i] = four + (cl(m / w, four - .6, four + .6) - four) * near * near * (3 - 2 * near) + 1; k++; }
     M.corners = k;
   }
   { const was = naturalCornerY; naturalCornerY = function (vx, vz, fb) {
@@ -78,7 +78,7 @@ HH.shore16 = (() => {
   M.water = (pr, drawM, uw) => { const u = pr.u; if (!u.uSrfG) return; if (!drawM) { G[2] = 0; G[3] = 0; if (M.on && !uw && D && uSrfNear()) { if (!net || M.fine !== (S.phone1202 !== true && (S.quality ?? 1) > 0)) weave(); const q = M.cell * 2; G[0] = Math.round(camEx / q) * q; G[1] = Math.round(camEz / q) * q; G[2] = half; } gl.uniform4f(u.uSrfG, G[0], G[1], G[2], 0); return; }
     if (G[2]) { gl.uniform4f(u.uSrfG, G[0], G[1], G[2], 1); if (u.uSrfT) gl.uniform1f(u.uSrfT, tideOff1125()); gl.depthMask(true); drawM(net); gl.depthMask(false); } gl.uniform4f(u.uSrfG, 0, 0, 0, 0); };
   /* is there a shore within its reach at all? Asked of the map, a few places */
-  const uSrfNear = () => { for (let k = 0; k < 9; k++) { const x = camEx + (k % 3 - 1) * half * .66, z = camEz + (Math.floor(k / 3) - 1) * half * .66; if (Math.abs(M.out(x, z)) < 24) return true; } return !half; };
+  const uSrfNear = () => { for (let k = 0; k < 9; k++) { const x = camEx + (k % 3 - 1) * half * .66, z = camEz + (Math.floor(k / 3) - 1) * half * .66; const o = M.out(x, z); if (o > -13 && o < 24) return true; /* the map ends 14 m inland and 26 m out */ } return !half; };
   M.net = () => G[2];
   M.frame = u => {
     if (!u.uSrf) return; const now = performance.now() / 1000, dt = M.at ? cl(now - M.at, 0, .25) : 0; M.at = now;

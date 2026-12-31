@@ -21,8 +21,8 @@ function terrainPatch111(x,z){
 }
 function terrainPoint111(x,z){
   const ix=Math.floor(x),iz=Math.floor(z),p=terrainPatch111(ix,iz);if(!p)return null;
-  const u=x-ix,v=z-iz;
-  return u+v<=1?p.a+(p.b-p.a)*u+(p.c-p.a)*v:p.d+(p.c-p.d)*(1-u)+(p.b-p.d)*(1-v);
+  const u=x-ix,v=z-iz,y=u+v<=1?p.a+(p.b-p.a)*u+(p.c-p.a)*v:p.d+(p.c-p.d)*(1-u)+(p.b-p.d)*(1-v);
+  return WALK111.fine?WALK111.fine(ix,iz,x,z,y):y;/* on carved rock the ground is finer than a metre: 055zzzzzs1 */
 }
 function terrainSupport111(x,z,hw){
   // Maxima of the clipped triangles occur at rectangle corners or their diagonal intersections.
@@ -30,10 +30,11 @@ function terrainSupport111(x,z,hw){
   for(let iz=Math.floor(z0);iz<=Math.floor(z1);iz++)for(let ix=Math.floor(x0);ix<=Math.floor(x1);ix++){
     const p=terrainPatch111(ix,iz);if(!p)continue;
     const u0=Math.max(0,x0-ix),u1=Math.min(1,x1-ix),v0=Math.max(0,z0-iz),v1=Math.min(1,z1-iz);
-    const sample=(u,v)=>{const y=u+v<=1?p.a+(p.b-p.a)*u+(p.c-p.a)*v:p.d+(p.c-p.d)*(1-u)+(p.b-p.d)*(1-v);top=top===null?y:Math.max(top,y)};
+    const F=WALK111.fine,rock=F&&WALK111.rock(ix,iz),sample=(u,v)=>{let y=u+v<=1?p.a+(p.b-p.a)*u+(p.c-p.a)*v:p.d+(p.c-p.d)*(1-u)+(p.b-p.d)*(1-v);if(rock)y=F(ix,iz,ix+u,iz+v,y);top=top===null?y:Math.max(top,y)};
     sample(u0,v0);sample(u0,v1);sample(u1,v0);sample(u1,v1);
     for(const u of[u0,u1])if(1-u>=v0&&1-u<=v1)sample(u,1-u);
     for(const v of[v0,v1])if(1-v>=u0&&1-v<=u1)sample(1-v,v);
+    if(rock)for(let a=Math.ceil(u0*4);a<=u1*4;a++)for(let b=Math.ceil(v0*4);b<=v1*4;b++)sample(a*.25,b*.25);
   }/* v116 claudeB: river stepping stones are part of the walked surface, so feet go up and over them like ground */if(typeof st116FordSupport==='function'){const f=st116FordSupport(x,z,hw);if(f!==null)top=top===null?f:Math.max(top,f)}return top;
 }
 function bodyBlocked111(x,y,z,hw,h,smooth){
