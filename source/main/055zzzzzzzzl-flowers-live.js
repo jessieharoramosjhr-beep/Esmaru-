@@ -24,8 +24,8 @@ HH.flowersLive16 = (() => {
   const F = HH.flowers16; if (!F || !F.sp) return null; const { min, max, floor, sin, cos, abs, hypot, exp, atan2, sqrt } = Math, TAU = 6.2831853, L = { on: true, err: null, hits: 0, flat: 0, petals: 0, bees: 0, eaten: 0, scent: 0, n: 0 };
   /* what a walking step leaves broken (0..1), how slowly it lifts (s), how far from its foot a sole still catches it, days till new growth hides it, whether it turns its heads up again, how it takes to being
      brushed: turns a second, damping, how readily it is dragged, how far it leans, how near one must pass */
-  const G = { rom: [.35, 1.6, .13, 1.4, 0, [2.6, .16, .9, .06, .34]], but: [.92, 3.2, .24, 5, 0, [1.7, .11, .8, .26, .52]], ech: [.72, 2.6, .20, 3, 1, [1.5, .12, .75, .26, .50]], cal: [.80, 2.4, .19, 4, 0, [2.0, .16, .85, .12, .44]], ali: [.40, 1.8, .17, 6, 0, [2.8, .20, .7, .06, .38]],
-    asp: [.66, 3.0, .20, 4, 0, [.95, .08, .6, .38, .55]], lav: [.34, 1.5, .26, 6, 1, [1.4, .15, .55, .24, .62]], mar: [.38, 1.6, .24, 6, 0, [1.8, .18, .5, .16, .58]], lot: [.42, 1.8, .19, 3, 1, [3.0, .22, .6, .03, .38]], cin: [.90, 3.0, .19, 5, 0, [1.8, .13, .8, .18, .46]] };
+  const G = { rom: [.35, 1.6, .13, 1.4, 0, [2.6, .16, .9, .06, .34]], but: [.92, 3.2, .24, 5, 0, [1.7, .11, .8, .26, .52]], ech: [.84, 2.6, .20, 3, 1, [1.5, .12, .75, .26, .50]], cal: [.86, 2.4, .19, 4, 0, [2.0, .16, .85, .12, .44]], ali: [.40, 1.8, .17, 6, 0, [2.8, .20, .7, .06, .38]],
+    asp: [.80, 3.0, .20, 4, 0, [.95, .08, .6, .38, .55]], lav: [.40, 1.5, .26, 6, 1, [1.4, .15, .55, .24, .62]], mar: [.46, 1.6, .24, 6, 0, [1.8, .18, .5, .16, .58]], lot: [.42, 1.8, .19, 3, 1, [3.0, .22, .6, .03, .38]], cin: [.90, 3.0, .19, 5, 0, [1.8, .13, .8, .18, .46]] };
   const K = F.sp.map(p => G[p.k]), EAT = F.sp.map(p => /rom|cal|ali|mar|lot/.test(p.k) ? 1 : 0), PETAL = F.sp.map(p => ({ rom: 1, but: 2, ech: 2, cal: 1, ali: 1, asp: 2, lav: 1, mar: 1, lot: 1, cin: 1 })[p.k]);
   const { LV, DR, WL, CP } = F.live, NE = F.near16;      /* by place: how flat (0..15) and which way, how brown, whether it was cropped; and the list of the near ones */
   const day = () => (typeof dayCount === 'number' ? dayCount : 1) + max(0, min(.999, tod || 0)), phone = () => (S.quality ?? 1) === 0;
@@ -34,7 +34,8 @@ HH.flowersLive16 = (() => {
   const DEAD = new Map(), CAP = 420;   /* place -> { c how broken, a the way it lies, t the day, i its slot, w which kind, e cropped } */
   const shown = (r, now) => { const k = K[r.w], a = max(0, now - r.t); return r.c * (k[4] ? .42 + .58 * exp(-a / .7) : 1) * exp(-Math.pow(a / k[3], 2) * .7); };
   const slopeAt = (x, y, z, a) => { let q = 0; try { const h = terrainPoint111(x + cos(a) * .35, z + sin(a) * .35); if (h != null) q = (h - y) / .35; } catch (_) {} return max(-3, min(3, Math.round(q / .2))) + 3; };
-  const put = (i, lv, r) => { LV[i] = max(0, min(15, Math.round(lv * 15))); DR[i] = r.d; };
+  /* a stem that is half broken leans far more than half: what a foot leaves lies low */
+  const flat = v => max(0, min(15, Math.round(Math.pow(max(0, v), .72) * 15))), put = (i, lv, r) => { LV[i] = flat(lv); DR[i] = r.d; };
   function age() { const now = day(); L.flat = 0; for (const [k, r] of DEAD) { const s = shown(r, now), old = now - r.t; if (s < .05 && !(r.e > now)) { if (F.keyAt(r.i) === k) { LV[r.i] = WL[r.i] = CP[r.i] = 0; } DEAD.delete(k); continue; } L.flat++; if (F.keyAt(r.i) !== k) continue; let on = false; for (let j = 0; j < AN; j++) if (A[j].i === r.i) on = true; if (!on) put(r.i, s, r);
     WL[r.i] = r.c > .5 && !K[r.w][4] ? 255 * min(1, max(0, (old - .15) / .6)) * min(1, s * 1.6) : 0; CP[r.i] = r.e > now ? 1 : 0; } }
   /* a place that comes into view again */
@@ -48,7 +49,7 @@ HH.flowersLive16 = (() => {
     let q = null; for (let n = 0; n < AN; n++) if (A[n].i === i) q = A[n]; if (!q) { q = AN < A.length ? A[AN++] : A[0]; q.i = i; q.v = had; } q.r = r; q.hold = .22; q.tau = k[1]; q.top = min(1, .55 + .5 * w * hit); L.hits++;
     if (st >= 2 && st <= 3 && had < .5) for (let n = 0, m = PETAL[kd] + (Math.random() < w * .6 ? 2 : 0); n < m; n++) petal(j, .25);
     if (F.sp[kd].k === 'lav') L.scent = min(1, L.scent + .35 * hit); }
-  function lift(dt) { for (let n = 0; n < AN; n++) { const q = A[n], end = shown(q.r, day()); if (q.hold > 0) { q.hold -= dt; q.v += (q.top - q.v) * min(1, dt * 16); } else q.v += (end - q.v) * min(1, dt / q.tau * 1.6); LV[q.i] = max(0, min(15, Math.round(q.v * 15))); DR[q.i] = q.r.d; if (q.hold <= 0 && abs(q.v - end) < .02) { put(q.i, end, q.r); A[n] = A[--AN]; A[AN] = q; n--; } } }
+  function lift(dt) { for (let n = 0; n < AN; n++) { const q = A[n], end = shown(q.r, day()); if (q.hold > 0) { q.hold -= dt; q.v += (q.top - q.v) * min(1, dt * 16); } else q.v += (end - q.v) * min(1, dt / q.tau * 1.6); LV[q.i] = flat(q.v); DR[q.i] = q.r.d; if (q.hold <= 0 && abs(q.v - end) < .02) { put(q.i, end, q.r); A[n] = A[--AN]; A[AN] = q; n--; } } }
   /* a foot comes down at x, z: size of the foot, weight (1 a grown person walking), the way it goes */
   function foot(x, z, size, w, a) { let any = -1; for (let j = 0; j < NE.n; j++) { const dx = NE.x[j] - x, dz = NE.z[j] - z, R = K[NE.k[j]][2] + size, d = dx * dx + dz * dz; if (d > R * R) continue; const e = sqrt(d) / R; press(j, w, a + (Math.random() - .5) * .7, 1 - .55 * e * e); any = j; } return any; }
   L.foot = foot;

@@ -321,7 +321,7 @@ const FLO16 = HH.flowers16 = (() => {
   const draw = (k, r) => { const L = TAB[k]; for (let i = 0; i < L.length; i += 2) if (r <= L[i]) return L[i + 1]; return L[L.length - 1]; };
 
   /* ---------- 4. the meshes: each is made when it is first wanted, a few thousandths of a second's worth a frame, and until then the plant wears another of its models ---------- */
-  PLANT16.flo = Object.assign({}, PLANT16.grass, { g: 1, eg: -2, mv: [1.45, .20, 0, .5], ls: [.30, .06, 16, .05], ln: .6, sp: .06, dry: '#bd9d6c' }); WKEY16.flo = 'grass';
+  PLANT16.flo = Object.assign({}, PLANT16.grass, { g: 1, eg: -2, mv: [1.45, .20, 0, .5], ls: [.30, .06, 16, .05], ln: .6, sp: .06, dry: '#9c8055' }); WKEY16.flo = 'grass';
   const NST = 7, NM = [], Q = [], ME = []; const def = (name, H, give, lv, fn) => { ib82Def(name, () => {}, { sway: .12, H, yaw: true, push: [give * .55, H > .4 ? .50 : .34, max(.12, H), .35] }); const m = IB82.M[name]; m.leaf16 = { key: 'flo', base: name, lv, rec: null, sheet: M }; m.build = s => { try { fn(s); } catch (e) { M.err = M.err || name + ' ' + String(e && e.stack || e).slice(0, 300); } if (!s.V.length) for (let i = 0; i < 3; i++) corner16(s, [0, 0, 0], U16, 0, 0, 0, 1, 0, 1, 0); leaf16Sort(m, s); }; return (IB82.q[name] = { n: 0, d: new Float32Array(12 * 32) }); };
   const HALF = { rom: 1, but: 1, cal: 1, asp: 1, cin: 1 };
   for (const p of SP) { NM.push([]); for (let st = 0; st < NST; st++) for (let l = 0; l < 2; l++) { const i = p.i * NST * 2 + st * 2 + l; if (st === 3 && !HALF[p.k]) { Q[i] = Q[i - 2]; ME[i] = ME[i - 2]; NM[p.i].push(NM[p.i][NM[p.i].length - 2]); continue; } const n = 'flo16' + p.k + st + (l ? 'M' : ''); NM[p.i].push(n); Q[i] = def(n, p.H, p.give, l, s => PL[p.k](s, l, st)); ME[i] = n; } }
