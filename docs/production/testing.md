@@ -93,6 +93,7 @@ Start with [CLAUDE.md](../../CLAUDE.md), the applicable handoff, and [tests](../
 - [tests/living-web.cjs](../../tests/living-web.cjs)
 - [tests/low-run.cjs](../../tests/low-run.cjs)
 - [Pots, baskets and stones: kicked, broken, kept](../../tests/loose-things.cjs) (`PART=there|kinds|pad|keep|look`)
+- [The village's Keilan words: sound rules, checker, every sentence, and who says them beside what, in the rain and by which flower](../../tests/village-words.cjs) (`PART=words` needs no browser)
 - [Casks, tables, wells and sheds made of pieces, their collision, and no more crate](../../tests/carpentry.cjs) (`PART=gone|pieces|pad|cost|look`)
 - [tests/mateo-body.cjs](../../tests/mateo-body.cjs)
 - [tests/mateo-linen.cjs](../../tests/mateo-linen.cjs)
