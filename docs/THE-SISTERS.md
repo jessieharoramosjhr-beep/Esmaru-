@@ -70,6 +70,8 @@ Studio can record, drop or batch-attach voice files. In source/studio/07-scene.j
 
 - 2026-12-31 18:37 UTC · ecb7a8d4. Dragon Tree reached the spring on island 905357006 and is painting the warm-up frames. The alternate graphics profile for the next scaler run restores the normal resolution range. No new game edits.
 
+- 2026-12-31 18:42 UTC · 3fd9ddbe. The tree, light and retired scan checks passed. The software renderer needs minutes for six frames. Added FULL=0 to test the incremental builder between GPU paints, preserving every assertion, controller walk and camera capture. Use this if the full run times out.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
