@@ -111,12 +111,21 @@ HH.woodStage=(()=>{
       audio.preload='auto';
       return {audio,i,q:actors[speaker]};
     }
+    function dispose(take){
+      take.audio.pause();
+      take.meter?.disconnect();
+      island.mix.remove(take.channel);
+    }
     function stop(){
       resume=false;
       if(!live)return;
-      live.audio.pause();
-      live.meter?.disconnect();
-      island.mix.remove(live.channel);live=null;
+      const take=live,gain=take.channel.gain?.gain;
+      live=null;
+      if(!closed&&gain&&!take.audio.paused&&!take.audio.ended){
+        take.channel.vol=0;
+        gain.setTargetAtTime(0,AC.currentTime,.012);
+        setTimeout(()=>dispose(take),65);
+      }else dispose(take);
     }
     function visibility(){
       if(!live)return;
@@ -131,6 +140,8 @@ HH.woodStage=(()=>{
       live=next?.i===i?next:load(i);
       next=null;
       const v=live.channel=island.mix.add(live.audio,live.q,i===29?32:15,1);
+      v.speech=true;
+      v.center=i===60;
       if(v.src&&AC.createAnalyser){
         live.meter=AC.createAnalyser();live.meter.fftSize=samples.length;
         v.src.connect(live.meter);
@@ -194,7 +205,7 @@ HH.woodStage=(()=>{
       if(i===12)sound.music('Tavi',6.4,.19);
       if(free){
         if(i===23)sound.effect('swish',H,.22);
-        if(i===29||i===54||i===56)sound.music();
+        if(i===21||i===29||i===54||i===56)sound.music();
         if(i===61)sound.music('danger',10,.26);
         return;
       }
@@ -209,7 +220,7 @@ HH.woodStage=(()=>{
       if(i>=0){
         const a=(free?script[i][1]==='Man':i===26||script[i][1]==='Crewman')?G:script[i][1]==='Lisuna'?P:script[i][1]==='Hesa'?H:T;
         sub.hidden=Math.hypot(a.x-P.x,a.z-P.z)>(i===(free?29:26)?33:24)||
-          t>len-(free?(i===21?3:i===31?1.9:i===28?.8:i===48?2:i===50?1.35:.27):(i===32?2.25:i===28?1.9:.27));
+          t>len-(free?(i===21?3:i===31?1.9:i===28?.8:i===50?2:.27):(i===32?2.25:i===28?1.9:.27));
       }
       sound.tick(dt,!sub.hidden);
     }

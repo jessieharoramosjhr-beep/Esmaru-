@@ -282,7 +282,7 @@ HH.sistersWood=(()=>{
       if(free){
         if(i===18&&dist(P,hesa)<18)w.heardFree=true;
         if(i===21){
-          duration+=3;
+          duration=seconds[i]+3;
           if(dist(P,hesa)<18){
             w.heardComeHome=true;
             memory(hesa,'home','She asked me to come home with her.');
@@ -295,14 +295,13 @@ HH.sistersWood=(()=>{
         }
         if(i===28)duration+=.8;
         if(i===31)duration+=2;
-        if(i===48)duration+=2;
         if(i===44&&dist(P,guard)<18)w.heardWife=true;
         if(i===48){
           if(dist(P,guard)<18)w.heardAlvaroKnew=true;
           memory(hesa,'heardAlvaroKnew','Gil told me Don Álvaro already knew.');
           memory(tavi,'heardAlvaroKnew','I heard him tell Hesa. Don Álvaro knew.');
         }
-        if(i===50)duration+=1.35;
+        if(i===50)duration=seconds[i]+2;
       }else{
         if(i===32)duration+=2.35; // Hesa draws breath, cannot answer.
         if(i===18)duration=1.74;
@@ -532,7 +531,7 @@ HH.sistersWood=(()=>{
         alert=seen>.45;
         if(threat){
           const open=range<6.4&&(challengeable(guard)||challengeable(rear));
-          show.prompt(open?'Hold RT / F · Confront':null);
+          show.prompt(open&&!(free&&line===50)?'Hold RT / F · Confront':null);
           hold=rt&&open?hold+dt:0;
           if(hold>=.72){show.prompt(null);challenge();return}
           if(alert&&(!spotted||phase==='FOLLOWING')){
