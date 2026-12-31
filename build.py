@@ -55,10 +55,11 @@ if '--release' in sys.argv:
     print_ = print_.hexdigest()[:16]
     same = f"const PRINT = '{print_}'" in worker and old.startswith(f'esmaru-{version}-')
     new = old if same else 'esmaru-' + version + '-' + datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d%H%M')
-    olds, news = old[len('esmaru-'):], new[len('esmaru-'):]
+    news = new[len('esmaru-'):]
     for f in [D / 'index.html', D / 'sw.js', *sorted((B / 'source/main').glob('*.js'))]:
         text = f.read_text(encoding='utf-8')
-        changed = text.replace('esmaru-v' + olds, 'esmaru-v' + news).replace('esmaru-' + olds, 'esmaru-' + news)
+        # every tag, not only the last one: after a merge two files kept an older one, and the title told another version than the worker (31 Dec 2026)
+        changed = re.sub(r'esmaru-(v?)[\d.]+-\d{12}', lambda m: 'esmaru-' + m.group(1) + news, text)
         if f.name == 'sw.js':
             changed = re.sub(r"const PRINT = '[0-9a-f]*'", f"const PRINT = '{print_}'", changed)
         if changed != text:
