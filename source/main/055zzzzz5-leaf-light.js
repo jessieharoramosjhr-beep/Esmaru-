@@ -36,7 +36,7 @@ const PLANT16 = {
   cardon: { mv: [1, 0, 0, 0], eg: -1, g: 1.3, ls: [0, .4, 26, .1], ln: .4, sp: .05, dry: '#C3B49C', bk: { s: [0, 0, 1, 0], a: '#6d7a58', b: '#99a37c', r: .003, k: 1 } },
   tabaiba: { g: 1.32, mv: [.3, 1.6, 0, .4], ls: [.34, .07, 14, .1], ln: .55, sp: .1, dry: '#C4AB88', bk: { s: [.08, .32, .6, 0], a: '#48433a', b: '#918876', r: .018 } },
   rush: { mv: [0, 2, 0, .3], ls: [.3, .14, 22, .06], ln: .45, sp: .08, dry: '#C5AF83', bk: { s: [0, 0, 1, 0], a: '#3F5840', b: '#6f8052', r: .002 } },
-  bracken: { g: 1.25, mv: [.15, 1.1, .05, .3], ls: [.6, .05, 12, .1], ln: .55, sp: .07, dry: '#9A7444', yg: '#93A84E', bk: { s: [0, 0, 1, 0], a: '#5a4a30', b: '#8d7449', r: .002 } },
+  bracken: { g: 1.12, mv: [.15, 1.1, .05, .3], ls: [.42, .05, 12, .1], ln: .55, sp: .07, dry: '#9A7444', yg: '#93A84E', bk: { s: [0, 0, 1, 0], a: '#5a4a30', b: '#8d7449', r: .002 } },
   orchil: { mv: [0, 0, 0, 0], ls: [.1, 0, 10, 0], ln: .5, sp: .05, dry: '#C1C0AA', bk: { s: [.3, .1, .6, 0], a: '#24211f', b: '#6a635b', r: .02 } },
   tajinaste: { mv: [.4, 1.8, 0, .25], ls: [.4, .12, 16, .22], ln: .5, sp: .1, dry: '#9A8A6A', bk: { s: [0, 1, 0, 0], a: '#5d5a44', b: '#97907a', r: .004 } },
   fig: { mv: [.3, 1.2, 0, .22], ls: [.9, .16, 20, .16], ln: .6, sp: .28, dry: '#C9A544', yg: '#9DBB5A', bk: { s: [0, 0, 1, 0], a: '#6d675d', b: '#b1aa9c', r: .008 } },
@@ -201,6 +201,12 @@ void main(){
    al*=mix(.62,1.,smoothstep(0.,.45,hy));
   }else{
    cav=.5+.5*smoothstep(0.,.55,h);al=mix(uBa,uBb,smoothstep(.02,.9,h))*mix(.74,1.24,bz);
+   /* the island's pine. [S] very thick bark, scaly and fissured, in a pattern of red-brown and buff (Gymnosperm Database; docs/research/WORK-PLACES.md, 31 Dec 2026). Each plate is a stack of thin flakes: weathered
+      grey-buff outside, cinnamon where one has just come off. The furrows are brown and dusty and now wide, now closed. With one colour to a plate and black lines of one width it looked like paving */
+   if(uBs.x>.9){vec4 f1=texture2D(uBark16,vUv.xy*vec2(2.3,3.1)+.17),f2=texture2D(uBark16,vUv.xy*vec2(5.9,7.3)+.61),f3=texture2D(uBark16,vUv.xy*vec2(.37,.29)+.43);
+    float w=h+(f3.b-.5)*.34+(f1.b-.5)*.22,ck=1.-smoothstep(.06,.42,w),fl=smoothstep(.30,.62,f1.r*.42+f2.r*.18*nd+f3.b*.40+(h-.5)*.22+.09*(1.-nd)),ed=smoothstep(.34,.12,f1.r)*(.35+.65*nd);
+    vec3 buff=mix(vec3(.255,.205,.168),vec3(.430,.372,.318),clamp(f1.b*.55+f2.b*.55,0.,1.)),cin=mix(vec3(.215,.112,.066),vec3(.350,.200,.122),clamp(f2.g*.5+f1.b*.6,0.,1.));
+    al=mix(cin,buff,fl)*mix(.78,1.16,bz)*(1.-.34*ed);al=mix(al,vec3(.072,.044,.031)*(.7+.8*f2.b),ck*.88);cav=.66+.34*smoothstep(0.,.45,w);}
    /* [S] the pine that sprouts again after fire: some stand black at the foot */
    float bn=uBr.z*step(.55,vMo.z)*smoothstep(3.6,.4,hy+2.2*(bz-.5));al=mix(al,vec3(.02,.018,.017)*(.6+h),bn*.86);
    float ms=uBr.y*smoothstep(-.05,.75,dot(Ng,vec3(.5,.45,-.5))+.55*(bz-.45))*smoothstep(9.,.5,hy);al=mix(al,mix(vec3(.09,.12,.03),vec3(.26,.3,.13),bz*bz+.3*h),ms);
