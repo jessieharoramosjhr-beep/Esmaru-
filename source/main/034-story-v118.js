@@ -26,7 +26,7 @@ HH.on('iconURL:filter', function (r, id) { if (id !== 'club118' && id !== 'staff
   else { for (let i = 0; i < 14; i++) px(1 + i, 14 - i, '#8a6236', 1, 1); px(4, 10, '#d8c39a', 2, 2); px(10, 4, '#d8c39a', 2, 2); }
   return iconCache[id] = c.toDataURL(); }, { id: 'iconURL@ko118', owner: 'claudeB', stage: 'iconURL#rope118' });
 /* the first person view: a knotted club, or a long staff held across the hand with two fibre bindings */
-HH.on('drawViewModel:after', function (vb) { try { const w = cbWeapon(); if (!w || (w.tool.type !== 'club' && w.tool.type !== 'staff')) return; const pose = vmPose(), G = { p: pose.p, R: vmEuler(pose.r[0], pose.r[1], pose.r[2]) };
+HH.on('drawViewModel:after', function (vb) { try { if (thirdPerson63() && CAMERA63.dist >= .55) return; /* seen from outside it is on the body (055zzzzzzzzg), not before the eye: a beam as tall as a house stood in the picture */ const w = cbWeapon(); if (!w || (w.tool.type !== 'club' && w.tool.type !== 'staff')) return; const pose = vmPose(), G = { p: pose.p, R: vmEuler(pose.r[0], pose.r[1], pose.r[2]) };
   const wood = [.42, .29, .15], dark = [.3, .2, .1], bind = [.78, .68, .48];
   if (w.tool.type === 'club') { vmBox(G, 0, .1, 0, .038, .36, .038, wood, vb); vmBox(G, 0, .38, 0, .07, .22, .07, wood, vb); vmBox(G, 0, .5, 0, .085, .1, .085, dark, vb); vmBox(G, .045, .42, 0, .03, .04, .03, dark, vb); vmBox(G, -.04, .33, .02, .025, .035, .03, dark, vb); vmBox(G, 0, -.02, 0, .045, .05, .045, bind, vb); }
   else { vmBox(G, 0, .25, 0, .03, 1.5, .03, wood, vb); vmBox(G, 0, -.05, 0, .038, .05, .038, bind, vb); vmBox(G, 0, .62, 0, .036, .05, .036, bind, vb); vmBox(G, 0, .99, 0, .034, .03, .034, dark, vb); }

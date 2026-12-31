@@ -506,8 +506,7 @@ function buildRuins(cx,cz,gy,H){
     for(let y=hn+1;y<=Math.min(SY-1,Math.max(h0,hn)+14);y++)world[IDX(x,y,z)]=AIR;
     for(let y=0;y<=hn;y++){const i=IDX(x,y,z);if(y===hn)world[i]=GRASS;else if(y>h0||!world[i]||world[i]===WATER)world[i]=DIRT}
     H[x+z*SX]=hn;terrainHeights[x+z*SX]=hn}
-  // a fresh clearing: no ruins, just the supply crate you rowed over with and a few stones for a fire ring
-  world[IDX(cx-2,gy+1,cz-2)]=BID.crate;
+  // a fresh clearing. The supply crate that lay here as a block is gone (30 Dec 2026): its supplies are in the ship's cask, 055zzzzzzzzf
   spawn.x=cx+.5;spawn.z=cz+8.5;spawn.y=gy+1.01;spawn.crateX=cx;spawn.crateZ=cz;spawn.gy=gy;spawn.cx=cx;spawn.cz=cz;spawn.hallX=cx+5;spawn.hallZ=cz+10}
 function scatterRuins(H){
   let made=0;for(let k=0;k<40&&made<5;k++){const x=(10+hash3(k,31,1,SEED)*(SX-26))|0,z=(10+hash3(k,32,1,SEED)*(SZ-26))|0;
@@ -565,7 +564,9 @@ function meshChunk(c){
       const rockRoll=hash3(x,z,211,SEED),threshold=b===GRASS?.985:b===SAND?.982:.972;
       if(rockRoll>threshold&&!harvestedStones.has(x+z*SX)&&!(HH.herShore16&&HH.herShore16.swept(x+.5,z+.5,b))){const rx=.13+hash3(x,z,213,SEED)*.15,ry=.09+hash3(x,z,215,SEED)*.105,rz=.13+hash3(x,z,217,SEED)*.16;
         const px=x+.2+hash3(x,z,219,SEED)*.6,pz=z+.2+hash3(x,z,221,SEED)*.6;
-        const ground=(naturalCornerY(x,z,y+1)+naturalCornerY(x+1,z,y+1)+naturalCornerY(x,z+1,y+1)+naturalCornerY(x+1,z+1,y+1))*.25+.015;
+        /* claude1 31 Dec 2026: on the ground where it lies, not at the mean height of its square metre (on a slope it hung up to half a metre in the air), and as deep in the slope as its low side needs */
+        const n00=naturalCornerY(x,z,y+1),n10=naturalCornerY(x+1,z,y+1),n01=naturalCornerY(x,z+1,y+1),n11=naturalCornerY(x+1,z+1,y+1),fu=px-x,fv=pz-z,up=fu+fv<=1,gu=up?n10-n00:n11-n01,gv=up?n01-n00:n11-n10;
+        const ground=(up?n00+gu*fu+gv*fv:n11-gu*(1-fu)-gv*(1-fv))+.015-Math.min(ry*1.1,Math.hypot(gu,gv)*Math.max(rx,rz)*.7);
         const kind=Math.min(2,(hash3(x,z,223,SEED)*3)|0);addRock(px,ground+ry*.58,pz,rx,ry,rz,kind,hash3(x,z,225,SEED)*Math.PI);}}
     /* 1.13.1: the old flat grass triangles and flat flowers are gone; grass is the ground shader, the swaying tufts and the wildflowers (031, 055zc) */
     if(b===WATER){

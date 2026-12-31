@@ -92,6 +92,7 @@ function fpBare1214() { return HAND1214.bare ? HAND1214.bare.apply(null, argumen
     pick: { yc: 0, r: [[-.1, .0164], [.5, .0156]], y0: -.1, y1: .5, mat: 4, col: WOOD, skip: [[.036, .6, .036, .2, 0]] },
     club: { yc: 0, r: [[-.08, .0172], [.28, .0214]], y0: -.08, y1: .28, mat: 4, col: [.42, .29, .15], bind: [-.045, .005, .0194, [.78, .68, .48]], skip: [[.038, .36, .038, .1, 0], [.045, .05, .045, -.02, 0]] },
     staff: { yc: 0, r: [[-.5, .0146], [1, .0142]], y0: -.5, y1: 1, mat: 4, col: [.42, .29, .15], bind: [-.075, -.025, .017, [.78, .68, .48]], skip: [[.03, 1.5, .03, .25, 0], [.038, .05, .038, -.05, 0]] },
+    pole: { yc: 0, r: [[-.5, .0187], [-.3, .0165], [.95, .0151]], y0: -.36, y1: .95, mat: 4, col: [.46, .33, .18], skip: [[.032, .65, .032, .3, 0], [.041, .045, .041, -.02, 0]] },
     bow: { yc: 0, r: [[-.055, .0166], [.055, .0166]], y0: -.055, y1: .055, mat: 5, col: [.3, .2, .12], skip: [] } /* a leather wrap round the riser */
   };
   const rAt = (g, y) => { if (g.bind && y >= g.bind[0] && y <= g.bind[1]) return g.bind[2]; const R = g.r; if (y <= R[0][0]) return R[0][1]; for (let i = 1; i < R.length; i++) if (y <= R[i][0]) { const k = (y - R[i - 1][0]) / (R[i][0] - R[i - 1][0]); return R[i - 1][1] + (R[i][1] - R[i - 1][1]) * k; } return R[R.length - 1][1]; };
@@ -432,10 +433,10 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
         if (g.bind) for (const yb of [g.bind[0] - .0003, g.bind[0] + .0003, g.bind[1] - .0003, g.bind[1] + .0003]) ys.push(yb); ys.sort((p, q) => p - q);
         W = g.rings16 = ys.map(y => ({ y, r: rAt(g, y) * (endK.get(y) || 1), b: !!(g.bind && y > g.bind[0] && y < g.bind[1]) })); }
       const px = G.p[0], py = G.p[1], pz = G.p[2];
-      for (let k = 0; k < W.length && nv + HM <= MAXV; k++) { const y = W[k].y, r = W[k].r, inB = W[k].b, col = inB ? g.bind[3] : g.col, mat = (inB ? 6 : g.mat) + 60, cx = px + b[0] * y, cy = py + b[1] * y, cz = pz + b[2] * y;
+      for (let k = 0; !J.tool16 && k < W.length && nv + HM <= MAXV; k++) { const y = W[k].y, r = W[k].r, inB = W[k].b, col = inB ? g.bind[3] : g.col, mat = (inB ? 6 : g.mat) + 60, cx = px + b[0] * y, cy = py + b[1] * y, cz = pz + b[2] * y;
         for (let j = 0; j < HM; j++) { const x = CH16[j], z = SH16[j], o2 = nv * ST, c3 = nv * 3; VB[o2] = cx + (a[0] * x + c[0] * z) * r; VB[o2 + 1] = cy + (a[1] * x + c[1] * z) * r; VB[o2 + 2] = cz + (a[2] * x + c[2] * z) * r;
           VB[o2 + 6] = col[0]; VB[o2 + 7] = col[1]; VB[o2 + 8] = col[2]; VB[o2 + 9] = 1; VB[o2 + 10] = mat; VB[o2 + 11] = y; VB[o2 + 12] = j / HM; VB[o2 + 13] = 0; CEN[c3] = cx; CEN[c3 + 1] = cy; CEN[c3 + 2] = cz; PART[nv] = 6; nv++; } }
-      grid(ho, W.length, HM, true); hg = { g, G, b }; }
+      if (!J.tool16) grid(ho, W.length, HM, true); hg = { g, G, b }; }   /* tool16: the thing itself is drawn by 055zzzzzzzzg */
     /* the sleeve, rolled to mid-forearm: cloth round the arm and never through it. Each ring is the forearm's own cross-section
        pushed outward along its radius: a rolled cuff with a lip that turns in toward the skin, then the sleeve with slack that
        hangs to the ground side and swings a little after the arm moves, and folds that bunch toward the elbow. All offsets are
@@ -503,7 +504,7 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     const u = pr.u; gl.uniformMatrix4fv(u.uVP, false, mVP); gl.uniformMatrix4fv(u.uM, false, Mm); gl.uniform3f(u.uCam, camEx, camEy, camEz);
     gl.uniform3fv(u.uSunV, Lt.sunV); gl.uniform3fv(u.uSunC, Lt.sunC); gl.uniform3fv(u.uSky, Lt.sky); gl.uniform3fv(u.uGnd, Lt.gnd); gl.uniform3fv(u.uBLc, Lt.bl); if (u.uBlV) gl.uniform3fv(u.uBlV, Lt.blV); gl.uniform3fv(u.uUpV, Lt.up);
     const nc = Math.min(14, caps.length); for (let i = 0; i < nc; i++) { const C = caps[i], sr = C.r * .86; CAPU.set([C.a[0], C.a[1], C.a[2], sr, C.b[0], C.b[1], C.b[2], C.part], i * 8); /* a part never shadows itself */ }
-    if (u['uCaps[0]']) gl.uniform4fv(u['uCaps[0]'], CAPU); gl.uniform1f(u.uNC, H.ncOv ?? nc); if (u.uDbg) gl.uniform1f(u.uDbg, H.dbgMode || 0); if (u.uSkG) gl.uniform2f(u.uSkG, ...(H.skG || [.4, .12]));
+    H.CAPU = CAPU; H.nc = nc; if (u['uCaps[0]']) gl.uniform4fv(u['uCaps[0]'], CAPU); gl.uniform1f(u.uNC, H.ncOv ?? nc); if (u.uDbg) gl.uniform1f(u.uDbg, H.dbgMode || 0); if (u.uSkG) gl.uniform2f(u.uSkG, ...(H.skG || [.4, .12]));
     const A = H.args || []; setFogU(pr, 200, 400, A[5] || [.7, .8, .9]); if (u.uShd) gl.uniform1f(u.uShd, 0);
     const unit = gl.getParameter(gl.ACTIVE_TEXTURE), map = sculpt ? BHANDS.map(sculpt.sex) : null; gl.activeTexture(gl.TEXTURE0); const oldT = gl.getParameter(gl.TEXTURE_BINDING_2D); if (map) gl.bindTexture(gl.TEXTURE_2D, map); gl.uniform1i(u.uHMap, 0); gl.uniform1f(u.uHOn, map ? 1 : 0); gl.uniform3fv(u.uHSkin, J.T.dors);
     const cull = gl.isEnabled(gl.CULL_FACE); if (cull) gl.disable(gl.CULL_FACE);
@@ -615,13 +616,14 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
       let t = dt; while (t > 1e-6) { const h = Math.min(t, 1 / 120); t -= h; for (let c = 0; c < 3; c++) { const a = 81 * (tg[c] - st.cl[c]) - 2 * .32 * 9 * st.clv[c]; st.clv[c] += a * h; st.cl[c] += st.clv[c] * h; } } }
     const his = his16(), J = { his, side, key: pz.key + (fresh ? "+" : ""), O: fr.O, L: fr.L, F: fr.F, D: fr.D, S, thick: th, T: tones(H.skinOv || (his && his.J.hands && his.J.hands.sk) || job.skin), ang: st.a, cup: st.cup, sp: st.sp, thd: st.thd, thr: st.thr, ad, vb: job.vb, G, grip: g && pz.k === 'grip' ? g : null,
       Ed: Edist, up: [job.vb.r[1], job.vb.u[1], job.vb.f[1]], clv: st.cl, slv: job.sleeve || [.42, .32, .22], cuf: job.cuff || [.3, .22, .15] };
-    J.own = typeof OWNSLEEVE16 !== 'undefined' ? OWNSLEEVE16.on(J) : null; build(J); const Lt = H.light || (H.light = frameLight(job.vb)); draw(J, Lt); if (J.own) { OWNSLEEVE16.draw(J, H.Mm); restoreProgE(); }
+    J.own = typeof OWNSLEEVE16 !== 'undefined' ? OWNSLEEVE16.on(J) : null; const w16 = g && pz.k === 'grip' && pz.ty !== 'bow' && HH.tools16 && HH.tools16.has ? cbWeapon() : null; J.tool16 = !!w16 && HH.tools16.has(w16); build(J); const Lt = H.light || (H.light = frameLight(job.vb)); draw(J, Lt); if (J.own) { OWNSLEEVE16.draw(J, H.Mm); restoreProgE(); } const held16 = J.tool16 && HH.tools16.view(G, w16, job.vb, Lt);
     if (H.debug) { let mn = [9, 9, 9], mx = [-9, -9, -9]; for (let k = 0; k < nv; k++) if (PART[k] !== 6) for (let c = 0; c < 3; c++) { mn[c] = Math.min(mn[c], VB[k * ST + c]); mx[c] = Math.max(mx[c], VB[k * ST + c]); }
       H.dbg = { side, pose: pz.key, Gp: G.p, O: fr.O, L: fr.L, F: fr.F, D: fr.D, ad, nv, mn, mx, hmn: mn, hmx: mx, sunV: Lt.sunV, sunC: Lt.sunC, sky: Lt.sky, vis: H.vis }; }
-    if (J.grip) { H.skip = J.grip.skip; H.qa = { t: now, ty: pz.ty, side, ...J.qa, ang: Array.from(st.a).map(x => +x.toFixed(3)) }; }
+    if (J.grip) { H.skip = held16 ? 1 : J.grip.skip; H.qa = { t: now, ty: pz.ty, side, ...J.qa, ang: Array.from(st.a).map(x => +x.toFixed(3)) }; }
     else if (pz.k !== 'grip') H.qaFree = { t: now, side, pose: pz.k, ...J.qa };
   }
   function fail(e) { H.err = String(e && e.stack || e).slice(0, 400); H.failed = true; try { logErr('hands1214: ' + (e && e.message), 'hands1214'); } catch (_) {} }
+  H.light1 = vb => H.light || (H.light = frameLight(vb));   /* the light of this picture, for what the hand holds (055zzzzzzzzg) */
   const oldHand = vmHand105, oldArm = vmArm, oldBox = vmBox;
   function drawJob(job) { try { drawJob0(job); H.drew++; } catch (e) { fail(e); try { restoreProgE(); oldHand(job.G, job.side, job.skin, job.vb); oldArm(job.G.p, job.side, job.el || null, job.skin, job.sleeve || [.42, .32, .22], job.cuff || [.3, .22, .15], job.vb); } catch (_) {} } }
   const near = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) < 1e-6;
@@ -635,7 +637,7 @@ void main(){vec3 N=normalize(vN);float pt=floor(vX.y*.1+.01),m=vX.y-pt*10.,ao=vX
     if (!live()) return oldArm.apply(this, arguments);
     const k = H.pend.findIndex(j => j.side === side && near(j.G.p, h)); if (k >= 0) { const j = H.pend.splice(k, 1)[0]; j.el = el; j.sleeve = sleeve; j.cuff = cuff; drawJob(j); return; }
     H.arms.push({ h: h.slice(), side, el, skin, sleeve, cuff, vb }); };
-  vmBox = function (G, ox, oy, oz, sx, sy, sz) { const k = H.skip; if (k && H.inDVM > 0) for (const q of k) if (Math.abs(sx - q[0]) < 1e-6 && Math.abs(sy - q[1]) < 1e-6 && Math.abs(sz - q[2]) < 1e-6 && Math.abs(oy - q[3]) < 1e-6 && Math.abs(oz - q[4]) < 1e-6) return; return oldBox.apply(this, arguments); };
+  vmBox = function (G, ox, oy, oz, sx, sy, sz) { const k = H.skip; if (k === 1 && H.inDVM > 0) return; if (k && H.inDVM > 0) for (const q of k) if (Math.abs(sx - q[0]) < 1e-6 && Math.abs(sy - q[1]) < 1e-6 && Math.abs(sz - q[2]) < 1e-6 && Math.abs(oy - q[3]) < 1e-6 && Math.abs(oz - q[4]) < 1e-6) return; return oldBox.apply(this, arguments); };
   function flush() {
     const P0 = H.pend.splice(0), A0 = H.arms.splice(0); if (!P0.length && !A0.length) return; restoreProgE(); gl.depthMask(true);
     for (const j of P0) drawJob(j); for (const a of A0) try { oldArm(a.h, a.side, a.el, a.skin, a.sleeve, a.cuff, a.vb); } catch (_) {} }

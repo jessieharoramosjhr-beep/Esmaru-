@@ -519,7 +519,7 @@ function g119Build() {
     B[o] = clampB(rk); B[o + 1] = clampB(sg); B[o + 2] = clampB(pb); B[o + 3] = clampB(wet);
     C[o] = clampB(rp); C[o + 1] = clampB(en); const lee=shelf119(se,h,rk,pb,lv,h>SEA?toSea[i]:toLand[i]);
     C[o + 2] = 128+Math.round(lee*127-alg*128); C[o + 3] = clampB(fdir[i] >= 0 ? fdir[i] : n2); }
-  G119.A = A; G119.B = B; G119.C = C;
+  G119.A = A; G119.B = B; G119.C = C; { const K = G119.rk0 = new Uint8Array(N); for (let i = 0; i < N; i++) K[i] = B[i * 4]; } try { HH.underBank16?.paint?.(false); } catch (e) { G119.err = 'bed paint: ' + (e && e.message || e); }   /* round a house rock is only where the land as drawn is steep (055zzzzzzzs) */
   const up = (k, data) => { let t = G119.tex[k]; if (!t) t = G119.tex[k] = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + G119U[k]); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, SX, SZ, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); };
   up(0, A); up(1, B); up(2, C); gl.activeTexture(gl.TEXTURE0);

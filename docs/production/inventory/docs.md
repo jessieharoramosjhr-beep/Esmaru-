@@ -32,8 +32,9 @@
 | [docs/DIEGOS-HAND.md](../../DIEGOS-HAND.md) | 3376 |
 | [docs/EAGLE-EYE-SENSES.md](../../EAGLE-EYE-SENSES.md) | 22120 |
 | [docs/EAT16-VOICE-LINES.md](../../EAT16-VOICE-LINES.md) | 8380 |
+| [docs/EDIT-A-SCENE.md](../../EDIT-A-SCENE.md) | 6035 |
 | [docs/ENCOUNTER-MOTION.md](../../ENCOUNTER-MOTION.md) | 4200 |
-| [docs/FIRE.md](../../FIRE.md) | 16040 |
+| [docs/FIRE.md](../../FIRE.md) | 19233 |
 | [docs/FIRST-BODY.md](../../FIRST-BODY.md) | 7370 |
 | [docs/FIRST-ENCOUNTER.md](../../FIRST-ENCOUNTER.md) | 17170 |
 | [docs/FOLLOWING-HER.md](../../FOLLOWING-HER.md) | 3445 |
@@ -82,9 +83,9 @@
 | [docs/PALE-FACES.md](../../PALE-FACES.md) | 6307 |
 | [docs/PALE-FEEDING.md](../../PALE-FEEDING.md) | 8258 |
 | [docs/PALE-PERFORMANCE.md](../../PALE-PERFORMANCE.md) | 10066 |
-| [docs/PERFORMANCE-MISTAKES.md](../../PERFORMANCE-MISTAKES.md) | 35375 |
+| [docs/PERFORMANCE-MISTAKES.md](../../PERFORMANCE-MISTAKES.md) | 37239 |
 | [docs/PERFORMANCE.md](../../PERFORMANCE.md) | 50248 |
-| [docs/PHOTO-MODE.md](../../PHOTO-MODE.md) | 29853 |
+| [docs/PHOTO-MODE.md](../../PHOTO-MODE.md) | 30238 |
 | [docs/PLACE-SOUND.md](../../PLACE-SOUND.md) | 4631 |
 | [docs/PLANTS.md](../../PLANTS.md) | 52560 |
 | [docs/RIVER-BATHING.md](../../RIVER-BATHING.md) | 5051 |
@@ -94,7 +95,7 @@
 | [docs/SECOND-SHIP.md](../../SECOND-SHIP.md) | 5441 |
 | [docs/SHEPHERDS-POLE.md](../../SHEPHERDS-POLE.md) | 11916 |
 | [docs/STORY-REPLAY.md](../../STORY-REPLAY.md) | 8279 |
-| [docs/STUDIO-GUIDE.md](../../STUDIO-GUIDE.md) | 4822 |
+| [docs/STUDIO-GUIDE.md](../../STUDIO-GUIDE.md) | 5415 |
 | [docs/SUPPER-ON-THE-GROUND.md](../../SUPPER-ON-THE-GROUND.md) | 10870 |
 | [docs/SUPPER-VOICES.md](../../SUPPER-VOICES.md) | 4746 |
 | [docs/TEST-CRASH.md](../../TEST-CRASH.md) | 3434 |
@@ -103,7 +104,7 @@
 | [docs/THE-SISTERS.md](../../THE-SISTERS.md) | 20039 |
 | [docs/THE-WEIGHT-OF-A-NAME.md](../../THE-WEIGHT-OF-A-NAME.md) | 5730 |
 | [docs/VILLAGE-DAY.md](../../VILLAGE-DAY.md) | 6029 |
-| [docs/VILLAGE-PASS-HANDOFF.md](../../VILLAGE-PASS-HANDOFF.md) | 2438 |
+| [docs/VILLAGE-PASS-HANDOFF.md](../../VILLAGE-PASS-HANDOFF.md) | 4495 |
 | [docs/VILLAGE-REALISM.md](../../VILLAGE-REALISM.md) | 30222 |
 | [docs/VOICE-LINES-WANTED.md](../../VOICE-LINES-WANTED.md) | 14622 |
 | [docs/WATER-FOOD.md](../../WATER-FOOD.md) | 7545 |
@@ -116,4 +117,4 @@
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
 | [docs/opening-music.md](../../opening-music.md) | 2970 |
 | [docs/raid-four-80.md](../../raid-four-80.md) | 2833 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 125156 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 130515 |

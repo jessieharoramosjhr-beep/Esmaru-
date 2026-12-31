@@ -467,6 +467,7 @@ useProp=HH.host("useProp",useProp,"useProp#public",true);
 const CAM104 = { x: null, y: null, z: null, mode: '', radius: .32 };
 const MSC104 = { active: false, ready: false, name: null, from: null, eye: null, target: null, cut: false, blendMs: 0, blendT0: 0, blendFrom: null, cycleTimer: 0, cycleMs: 0, pathT0: 0, saved: null, staged: [], spawned: [], framed: false, torn: false };
 
+const eyeOut104 = { x: NaN, y: 0, z: 0, dx: 0, dz: 0, sx: 0, sz: 0 };
 function cameraBlocked104(x, y, z, r) {
   r = r == null ? CAM104.radius : r;
   try {
@@ -606,18 +607,14 @@ function cameraSolve104(mode, cam) {
       return null;
     }
     /* first person: if the eye sits in a rock or wall, pull it into the open */
+    /* claudeA 30 Dec 2026: it looked for that open place 1.4 m ahead along the look and took it though it was blocked too: pressed to the back of a house her eye went a metre INTO the wall, and one saw its
+       stones from within. Now the nearest clear place is taken, behind her first, never farther than half a metre from her own head; where there is none the eye stays where her head is. */
     if (cameraBlocked104(camEx, camEy, camEz, .22)) {
-      const yaw = (typeof P !== 'undefined') ? P.yaw : 0, pitch = (typeof P !== 'undefined') ? P.pitch : 0;
-      const ahead = cameraLookAt104(camEx, camEy, camEz, yaw, pitch, 1.4);
-      let p = cameraClearOrbit104(camEx, camEy, camEz, ahead.x, ahead.y, ahead.z, .22);
-      if (cameraBlocked104(p.x, p.y, p.z, .22)) {
-        /* try backing out along -look */
-        const back = cameraLookAt104(camEx, camEy, camEz, yaw, pitch, -.6);
-        p = cameraPullAlong104(back.x, back.y, back.z, ahead.x, ahead.y, ahead.z, .22);
-      }
-      const s = cameraSmooth104(p, CAM104.mode !== 'fps', .22);
-      CAM104.mode = 'fps';
-      camEx = s.x; camEy = s.y; camEz = s.z;
+      const yaw = (typeof P !== 'undefined') ? P.yaw : 0; let px = camEx, pz = camEz;
+      if (eyeOut104.x !== camEx || eyeOut104.z !== camEz || Math.abs(eyeOut104.y - camEy) > .06) { eyeOut104.x = camEx; eyeOut104.y = camEy; eyeOut104.z = camEz; eyeOut104.dx = eyeOut104.dz = 0;
+        for (let k = 0; k < 24; k++) { const d = .14 + (k >> 3) * .15, a = yaw + ((k & 7) + 1 >> 1) * (k & 1 ? 1 : -1) * Math.PI / 4, x = camEx + Math.sin(a) * d, z = camEz + Math.cos(a) * d; if (!cameraBlocked104(x, camEy, z, .22)) { eyeOut104.dx = x - camEx; eyeOut104.dz = z - camEz; break; } } }
+      px += eyeOut104.dx; pz += eyeOut104.dz; if (CAM104.mode !== 'fps') { eyeOut104.sx = eyeOut104.sz = 0; } const q = Math.min(1, ((typeof HSE !== 'undefined' && HSE.dt) || .016) * 10); eyeOut104.sx += (px - camEx - eyeOut104.sx) * q; eyeOut104.sz += (pz - camEz - eyeOut104.sz) * q;
+      CAM104.mode = 'fps'; camEx += eyeOut104.sx; camEz += eyeOut104.sz; CAM104.x = camEx; CAM104.y = camEy; CAM104.z = camEz;
     } else if (CAM104.mode === 'fps') {
       CAM104.x = camEx; CAM104.y = camEy; CAM104.z = camEz; CAM104.mode = 'fps-clear';
     }

@@ -160,7 +160,7 @@ function stripsDraw831() {
   const T = LOOK831.tips, sc = 1.45, N = Math.min(110, LOOK831.strips || LOOK831.PAST_DEAD);
   const low = LOOK831.tipsLow ||= T.slice().sort((a, b) => a[1] - b[1]).slice(0, Math.max(4, Math.ceil(T.length / 3)));
   const high = LOOK831.tipsHigh ||= T.slice().sort((a, b) => b[1] - a[1]).slice(0, Math.max(4, Math.ceil(T.length / 2)));
-  const I0 = typeof DRAGON_TREE !== 'undefined' && DRAGON_TREE.inst, I = I0 && performance.now() - I0.at < 2000 && Math.abs(I0.x - t.x) < 1 && Math.abs(I0.z - t.z) < 1 ? I0 : null;
+  const I0 = typeof DRAGON_TREE !== 'undefined' && DRAGON_TREE.inst, I = I0 && (LOOK831.tied || performance.now() - I0.at < 2000) /* the tree does not walk away: where it was last drawn is where it is. After two seconds without a picture its strips hung in the sky above it (30 Dec 2026) */ && Math.abs(I0.x - t.x) < 1 && Math.abs(I0.z - t.z) < 1 ? I0 : null;
   for (let i = 0; i < N; i++) {
     const S = stripLook831(i), pool = S.low ? low : i < LOOK831.PAST_DEAD * .34 ? high : T, tip = pool[Math.floor(S.r * 997) % pool.length];
     /* hang a little inward and below the leaf rosette, along the branch */
@@ -257,7 +257,7 @@ function islandHearthFx831() {
   }
   if (SMK831.p.length > 160) SMK831.p.splice(0, SMK831.p.length - 160);
   const K = LOOK831.k;
-  for (let i = SMK831.p.length - 1; i >= 0; i--) { const p = SMK831.p[i]; p.a += dt; p.y += dt * (.7 + .2 * p.a); p.x += dt * (wind * .9 + .12); p.z += dt * wind * .3; p.s += dt * .3; if (p.a > 6) { SMK831.p.splice(i, 1); continue; }
+  for (let i = SMK831.p.length - 1; i >= 0; i--) { const p = SMK831.p[i]; p.a += dt; p.y += dt * (.7 + .2 * p.a); p.x += dt * (wind * .9 + .12); p.z += dt * wind * .3; p.s += dt * .3; if (p.a > 6) { SMK831.p.splice(i, 1); continue; } if (typeof FL16 !== 'undefined' && S.flames84 !== false) continue; /* drawn soft, with the smoke of the fires (055zzj) */
     const al = .42 * (1 - p.a / 6) * Math.min(1, p.a * 3), g = .44 + p.a * .03 - K * .06; ibAdd('cube', p.x, p.y, p.z, p.a * .6, p.s, p.s * .8, p.s, g, g * .99, g * .97, al, 0, 1, 0); }
 }
 /* ---------- first-night brightness note (v83.2) ----------
