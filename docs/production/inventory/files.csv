@@ -114,13 +114,13 @@ docs/THE-MOMENT.md,docs,8633,d98d80195f507c337eb26425d84c8745b6899041
 docs/THE-SISTERS.md,docs,20039,161f802093867a244d893d2b139b01984294a3d3
 docs/THE-WEIGHT-OF-A-NAME.md,docs,5730,fe8c863bdb58ba723d9e2085b7ad497539ee538a
 docs/VILLAGE-DAY.md,docs,6029,f53c8791f5256848630446c13f377c7e85f5c931
-docs/VILLAGE-PASS-HANDOFF.md,docs,5356,b4a65522ac6e78f3ba420905e15597de5dfff7c5
+docs/VILLAGE-PASS-HANDOFF.md,docs,5535,df6c190eca3bb3fd7f416f2a6a0505e901b0efcd
 docs/VILLAGE-REALISM.md,docs,30222,309ca80b6ad0641c5507c784d9676b51a3eee0a2
 docs/VOICE-LINES-WANTED.md,docs,14622,d5dc50d13ad05532b00a8fcd8fb2d81d15c79abc
 docs/WATER-FOOD.md,docs,7545,0e877aea536970d6bf62051f271626ed9afeb75b
 docs/WHISTLE-HEARD.md,docs,4120,22c0ff3b5bd9f70d8cdb366abbcb9e93b5d279bf
 docs/WORLD-SERVICES-AND-SAVES.md,docs,3220,31e849f0dd0959518a633e5d6d833b5200c3a62b
-docs/WORN-PATHS.md,docs,11643,4477636c4e409282ca0eadf136ff04bd6e8f7e9a
+docs/WORN-PATHS.md,docs,12851,1be456c5cdf461cdb85f2adcc3c4e48e4addf61f
 docs/WOUNDS.md,docs,15812,4ce0703a597f179efa836c062a864800d90f8177
 docs/animals/BULLS.md,docs/animals,10807,b7b91706d8ee829d35f53924c541448c7986cec2
 docs/animals/DEER.md,docs/animals,3703,480ed9d188cfd192af7a80dffcba22801012a42f
@@ -138,7 +138,7 @@ docs/briefs/Esmaru-v1.10-Mainland-Peoples-Brief.pdf,docs/briefs,1358020,46b09a8b
 docs/briefs/Esmaru-v1.10-Music-Brief.pdf,docs/briefs,2315337,341a953c5590d1a41d4ee7f57b3dfe7c84079239
 docs/briefs/Esmaru-v1.10-Plant-Brief.pdf,docs/briefs,1605476,2381207b0650be64585a5250517d704b32bd38fa
 docs/briefs/Esmaru-v1.10-Playtest-Screenshots.pdf,docs/briefs,67703015,a0f9f891724e6eca5a69cc4edeca0de4fcc75f4e
-docs/briefs/Esmaru-v1.10-Reference-Art-Brief.docx,docs/briefs,23494517,5ec2c88e91d3985e51dcde8dbce4c8b9c938a2c9
+docs/briefs/Esmaru-v1.10-Reference-Art-Brief.docx,docs/briefs,23712064,c4f029913d34cd4ca5c9d638e27044c9a2c307e4
 docs/briefs/PLAYTEST-LOG.md,docs/briefs,9481,7c0e47181be96a35816356269ed3eab0b3f65692
 docs/briefs/README.txt,docs/briefs,24952,c140c0f49a12f9456305ff7d03b3981a59339de1
 docs/concepts/halen/build.jpg,docs/concepts,86605,38dd274d8e3d7decaebb46e0c24e066d623f7eb5
@@ -244,7 +244,7 @@ docs/production/gameplay.md,docs/production,2277,bb0126d7173cf479d1c508158618760
 docs/production/mocap.md,docs/production,3858,d0074ccd80bbd46c05ac3a5697f15ee8095800f8
 docs/production/people-and-culture.md,docs/production,9548,becec86b73dbb07f46ca6fcf4436cf84080b4ae9
 docs/production/story.md,docs/production,6635,bfc25fcdaeec6f3d2ffc76fab16fe2acf3018ffa
-docs/production/testing.md,docs/production,12968,b75f5b6b223787d645ade96eeca23c0924a02326
+docs/production/testing.md,docs/production,13060,27ec6e30dd34d965e43151e467b859af05616e8c
 docs/production/world.md,docs/production,3114,1615243a3895557c36ecaf73c53e7ce6abc17e09
 docs/raid-four-80.md,docs,2833,7908f6d6b97aae3300c19551249ff8f0eed6d3c7
 docs/reference/Esmaru-Canary-Islands-Plant-Reference.pdf,docs/reference,141718,00c685dafc5a857a66edb9f830b60feb2a3b2547
@@ -410,7 +410,7 @@ docs/scripts/open/feet-to-the-sea/Esmaru_Feet_to_the_Sea_Playable_Scene_and_Voic
 docs/scripts/open/feet-to-the-sea/README.md,docs/scripts,2123,4e901b5aced46cf3e3af7cf7e29f11bdd2ebf900
 docs/scripts/open/feet-to-the-sea/dialogue.md,docs/scripts,7783,72f982d2e3aa3fa864899e24525ce169600d0d3a
 docs/scripts/open/feet-to-the-sea/elevenlabs.md,docs/scripts,20027,e3009bd3ecbe07b3c1c11c8b29bbc7ee59b9065c
-docs/unfinished-work.md,docs,141006,bf6e0a89b10bcb227b1cb66276f927edcab5058f
+docs/unfinished-work.md,docs,140988,70c234da22cc3ba9e5f84664994d29f03ae4c9f6
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
 game/audio/READ-ME.txt,game/audio,680,71571d15471c92dc8662b088adc783691a3705e8
 game/audio/amb/MANIFEST.json,game/audio/amb,18109,24891f5e8f17352aa0b1eb0a829ddfb5827bf9cb
@@ -1457,7 +1457,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,14540437,0b93f0651cdcd2a9169c35c8b6b240e8b8608f64
+game/hollow-hearth.js,game,14541052,6b28f4e5c10f972caf4cf2d497624b8d23d568a2
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -1484,7 +1484,7 @@ game/images/title/FONTS-LICENSE.txt,game/images,8859,05c5ede35374685d7be200c7a10
 game/images/title/menu-italic.woff2,game/images,17668,173b64fb27df01503d298afc8ac0e2dcf532cade
 game/images/title/menu.woff2,game/images,18200,8ccea5858507f7649a39aa45bc699fae15ac1391
 game/images/title/name.woff2,game/images,21864,ac337c5b87047927f7a45851216b5f100d0773c9
-game/index.html,game,89128,ab8a5410f8d445fb75c711dabc04a14cca86b7b7
+game/index.html,game,89128,78c38468c912aa2288bf8f88b4a7c5ad7d52772a
 game/lisuna-opening.mp4,game,4547845,ac6e18793c0dcc09e8ceeccbf9e1b911a8988bf6
 game/manifest.json,game,658,996a380b7f2713387a306da748423529e65fef5d
 game/mh-data.js,game,5479123,f3271bc7f335037a3f3de5590ab5e56f71fce084
@@ -1534,8 +1534,8 @@ game/studio/faces.json,game/studio,9393,c64926d9803a79a27ca3be398a07e14213a67531
 game/studio/library.json,game/studio,26554,cb3e36584cd3436872b929c2268d94025d437e9a
 game/studio/photo.js,game/studio,453863,0de4201dbb3df57264f209d6a085cce094d5ff64
 game/studio/studio.js,game/studio,637947,0f0096afb11d78f4f22680e75cfc789f6d5ddfa2
-game/studio/where.json,game/studio,22310,c0c8e6b31031d3425b01b05403a6821a6837974d
-game/sw.js,game,14237,c103533ea7011282fd837e84d6cec86039769da3
+game/studio/where.json,game/studio,22310,3168eb653db82ed109d3f64b951564d0ae562e5e
+game/sw.js,game,14237,b944411b9233a6b5b4ff6844851087fa14f8b41d
 game/tree-law.js,game,5189,f13a4d290c4d7bf693d9551cdf7f11e44cf1f314
 game/vendor/LICENSE-face-api.txt,game/vendor,1093,2fafbb10f03612df4be170842302c07d82d6bee6
 game/vendor/face-api.min.js,game/vendor,663829,93ca07ec67cccef74d80e67aad293252a2ee0388
@@ -2479,6 +2479,8 @@ qa/one-sea/high-water.jpg,qa,86814,86a5a39f3bff864c41b7d63390ffb06c0a45373d
 qa/one-sea/low-water-before.jpg,qa,121342,a067ddaf0e8d7fbb376a3c854503bd4ef172976d
 qa/one-sea/low-water.jpg,qa,107542,354027cc0189df11603cccc06d3a050921f59562
 qa/one-sea/middle-water.jpg,qa,97944,b86a845b7925f7e6d1a564315bb2cb616c95eb3d
+qa/one-trail/1-down-to-the-square.jpg,qa,217513,15ef34d15cdb9a1540999be9890251bffcd5a1f0
+qa/one-trail/2-the-square.jpg,qa,249264,4ca82d0f5d01a0b26846a9587c07a189aa16a032
 qa/only-words/1-her-face-first.jpg,qa,31522,04cc11bd16aa26260ac14fb8db4ad73bd1e667c8
 qa/only-words/2-mission-failed.jpg,qa,42491,898f0bd3ea3b530a80260caad35c282a475e0777
 qa/only-words/3-down.jpg,qa,43019,c176414c848a838ff839c309615c7b196a81c32b
@@ -3078,9 +3080,9 @@ source/main/046-tongue-teachers-castilian-by-district-crossing-h.js,source/main,
 source/main/047-creative-v120.js,source/main,138107,890b7c0919d28babf184e5f344ab629e18510ac8
 source/main/048-creative-wardrobe-v120-1.js,source/main,90262,56137ed329a124c5077aaaf0301c99263752f793
 source/main/049-creator-life-v120-5.js,source/main,235779,a00b730e37b6d30f1882a2a9e4e842b859816b15
-source/main/050-creative-play-v1-1.js,source/main,199514,680e0f34937f78b0461870957aa4ca1c6da7021e
+source/main/050-creative-play-v1-1.js,source/main,199514,a7336ffd86a4e348f8e481d8f26cb1a401950bdd
 source/main/051-resistance-v1-3.js,source/main,98494,80b648bbd5a5799429bb98e3fbf8e752fa693764
-source/main/052-homes-in-a-day-v1-6.js,source/main,240081,49d79668d46348f00dbf30e327631615c1826a38
+source/main/052-homes-in-a-day-v1-6.js,source/main,240081,3ffe30b99ab343bfa96bc741bc9da1e6f045c03e
 source/main/053-neighbours-and-common-ground-v1-10.js,source/main,99,d318fc30fe2cde85bc837f2972d327497804c7a9
 source/main/054-plant-life.js,source/main,39512,b6ce1a2b0657a8665083381df076ed1732f617ee
 source/main/054-wild-arrivals-v1-11.js,source/main,66779,631999796ce581d355baa4b514286a38da252d7a
@@ -3200,7 +3202,7 @@ source/main/055zzt-place-first.js,source/main,1610,3cf8e7ff3e372f0af1c0c20ecd069
 source/main/055zzu-hud-tidy.js,source/main,1030,04071c1963aa7b44dd61fadd33e59f3f86935f7f
 source/main/055zzu1-cave-sound.js,source/main,5338,f51e646a37be51ae4af34b0bd4889b73ada0fd48
 source/main/055zzv-cave-map.js,source/main,10575,939d589cb5db9842f6e8cd8afe7ea3418d1de10a
-source/main/055zzv-worn-paths.js,source/main,17488,113eec193844fb6b2cc8282bbe7b2632e7ab0e87
+source/main/055zzv-worn-paths.js,source/main,18723,3a529f84660ec76eaab4e0dc18952ad3e758a389
 source/main/055zzw-fire-bites.js,source/main,6986,10e1244a87884f8bbd69922723e87ba359f18c75
 source/main/055zzx-rt-throw.js,source/main,8367,cadb87613213489807117aede934768b1fb2e6d5
 source/main/055zzy-desire-lines.js,source/main,11507,6f0e3cdde89868511efc75db113df3c3fc2fac1e
@@ -3435,7 +3437,7 @@ source/main/055zzzzzzzzm-her-rock.js,source/main,6450,7b92143552b8a3e090a1047572
 source/main/055zzzzzzzzz-rabbit.js,source/main,14657,daafadf37d4673bfb1ab67c7c5130093db0dd36b
 source/main/055zzzzzzzzzz-deer.js,source/main,10372,643424af309d32485e3674ab5863e9964f94ea21
 source/main/056-close-and-service-worker.js,source/main,1223,8c78bdb650d784cd23f1330dcdea79532d5f934a
-source/main/INDEX.md,source/main,187303,fc88b4156e6cff60798ce255eb9c22b8c77e5ea1
+source/main/INDEX.md,source/main,187384,0019d74728ab84025ce7d3e2435ac50e20e475ff
 source/models/craft/shepherd-pole.glb,source/models,4269908,03095c0b2ea4c6cf3531f8e5b9c970258376e656
 source/neighbourhood-stories.js,source,7641,45c19f35ac162149b3a17f49a7a223f733d09175
 source/plant-life.js,source,25880,7f8da1abf1607c8b484f07d8ee80322c8f18bdad
@@ -3654,6 +3656,7 @@ tests/one-eye.cjs,tests,9440,66a83657d3e884eaa7348416c03ceedd1b56ee51
 tests/one-light.cjs,tests,15237,19fe04bd280e15a7c60fa8c9bde7603066ba9348
 tests/one-name.cjs,tests,1446,ece9751c3425d56ff9bd40eae8c97f8e347e1203
 tests/one-sea.cjs,tests,5873,00db814ac197ec8cb4f856c735bba979faf27b72
+tests/one-trail.cjs,tests,5221,2133cbe610482d1e99e59731bc4b2e205f125d84
 tests/only-words-mateo.cjs,tests,14557,6c6efb56cf2c0c00bd5b20f05e0972d15490a107
 tests/only-words-supper.cjs,tests,7400,bc4bb9bd3121607de05554fac4c4ab60429cdaf4
 tests/only-words.cjs,tests,11377,f780042593d8efe9262c2efc94ebc69681087b1c
@@ -4013,6 +4016,7 @@ tools/briefs/update-2026-12-31a-makers-tools.json,tools/briefs,2071,85b4143fb5ca
 tools/briefs/update-2026-12-31a-spring.json,tools/briefs,3081,09bca9a924590bc21ce3f4a05af3444d09a11251
 tools/briefs/update-2026-12-31b-turf.json,tools/briefs,2644,737b86e6901e877b18bf071a1f840ff39099888a
 tools/briefs/update-2026-12-31c-flowers.json,tools/briefs,4579,23fa325d3786577c5f9aad838214dfcacee94519
+tools/briefs/update-2026-12-31e-one-trail.json,tools/briefs,768,4bb1ae37a61897afa19c1b431160cfa24d4edad0
 tools/build-sfx.py,tools,4773,1c2993284903b9083f29c67bd32c163571a8348f
 tools/catalog-repo.py,tools,5261,90ade2fefbc58b02c347c1a5bbea3247c3112541
 tools/cheto/export_model.py,tools/cheto,10198,b473cb9945cea88c8b5c5c22bcf41cbad109d6be
