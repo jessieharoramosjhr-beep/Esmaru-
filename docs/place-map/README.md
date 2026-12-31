@@ -15,8 +15,8 @@
 | 6. The black north-east | free |  |  | x 240, z 68 |
 | 7. The east woods | free |  |  | x 230, z 130 |
 | 8. The cinder fields | free |  |  | x 221, z 190 |
-| 9. The pale east shore | free |  |  | x 250, z 224 |
-| 10. The south woods | free |  |  | x 160, z 246 |
+| 9. The pale east shore | claimed | Claude, row 99 | 31 Dec 2026 | x 250, z 224 |
+| 10. The south woods | claimed | Claude, row 99 | 31 Dec 2026 | x 160, z 246 |
 <!-- /claims -->
 
 ## Claim a part
