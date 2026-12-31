@@ -74,6 +74,12 @@ Work and dates are in row 93 of [the work sheet](unfinished-work.md). Words in q
 ### Scene and missions
 | What | State |
 |---|---|
+| **Asked for on 31 Dec, for the makers only** (Jessie passed on what the agent of the village would want, then: "Do all of it."). In this order: | |
+| 1. No minute of waiting after every change: "cutting that out so updates show straight away would be the biggest win" | to build. `tools/place/bench.cjs --load` already lays one changed file into the running game in three seconds: bring that into the studio, for its own files and the game's |
+| 2. "Tap anything in the game to see what it is and which file it comes from, with a button that flags it on the tracker" | to build. `bench.cjs --who` already says which line of the game drew a point |
+| 3. "A workbench that shows one object on its own, up close, under different lighting, and updates live as it's changed" | to build, on 1 |
+| 4. "A 'check this place' button that marks things floating in the air, holes in the ground and spots you can walk through" | to build. `tools/place/floating.cjs` already finds what floats and what one looks in under |
+| 5. "One sheet that shows the same view in every lighting and weather, and on a phone" | to build |
 | Tap a spot and they walk there ("like The Sims where you like press a spot and they walk there", "customize it so they could run or like different stuff") | built and tried, 31 Dec: Scene builder, Walk ([how](NEW-SCENE.md)); the game's own walk along a way round what stands there; `tests/scene-walk.cjs` |
 | Scene builder: moments, moves, voice lines, captions, ready-made beginnings ("create scenes like really, really fast") | built and tried: nine typed lines became a scene of 16 s in under half a second, with its cuts, its light and its captions ([how](NEW-SCENE.md)); `tests/new-scene.cjs` |
 | Voice lines uploaded or recorded in the studio | built |
