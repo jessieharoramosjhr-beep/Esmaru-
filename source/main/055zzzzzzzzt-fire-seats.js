@@ -52,7 +52,7 @@ HH.seats16 = (() => {
   };
   K.extra.push((L, AT) => {
     M.at = []; M.n = 0; try { const f = props.find(p => p.tid === 'bonfire'); if (!f) return; M.at = plan(f.cx, f.cz, terrainPoint111(f.cx, f.cz) ?? f.y); M.n = M.at.length; K.kinds.ring81e.bare = M.at.map(q => [q.x, q.z, .62]); if (!M.n) return; const key = f.cx + ',' + f.cz + ',' + f.y + ',' + SEED;
-      if (KEPT !== key) { KEPT = key; SC82.ver = -2; /* what grows there is looked at afresh */ P0 = { id: 921001, tid: 'ring81e', t: null, x: floor(f.cx), z: floor(f.cz), rot: 0, cx: f.cx, cz: f.cz, y: f.y, seed: SEED, visualYaw1: 0, W: 1, D: 1, lx: f.cx + R, lz: f.cz, ly: 1 }; }
+      if (KEPT !== key) { KEPT = key; for (const g of SC82.grid.values()) g.ver = -1; /* what grows there is looked at afresh */ P0 = { id: 921001, tid: 'ring81e', t: null, x: floor(f.cx), z: floor(f.cz), rot: 0, cx: f.cx, cz: f.cz, y: f.y, seed: SEED, visualYaw1: 0, W: 1, D: 1, lx: f.cx + R, lz: f.cz, ly: 1 }; }
       L.push(P0); for (const q of M.at) AT.push([f.cx + q.x, f.cz + q.z]); } catch (e) { M.err = String(e && e.stack || e).slice(0, 300); } });
   /* no bush grows through a seat, nor so close that nobody could sit there */
   if (typeof gcValid82 === 'function') { const was = gcValid82; gcValid82 = function (it) { was.apply(this, arguments); if (!it.ok || !P0 || it.k === 'rock') return; const x = it.x - P0.cx, z = it.z - P0.cz; if (x * x + z * z > 18) return; const d = it.k === 'tuft' || it.k === 'flw' ? .3 : 1.45; for (const q of M.at) if (hypot(q.x - x, q.z - z) < d) { it.ok = false; return; } }; }
