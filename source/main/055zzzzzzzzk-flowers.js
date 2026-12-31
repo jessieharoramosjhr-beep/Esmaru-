@@ -212,6 +212,8 @@ const FLO16 = HH.flowers16 = (() => {
     M.ms = +(performance.now() - t0).toFixed(1); return M.ok;
   }
   M.cells = CE; M.bake = bake;
+  /* painted with the game's own leaf sheet, while the island is being made: never in the first picture one plays */
+  { const was = leaf16Bake; leaf16Bake = function () { const first = !LEAF16.tried, r = was.apply(this, arguments); if (first && r && M.on) bake(); return r; }; }
 
   /* ---------- 2. each plant, put together from the pictures. l 0 close, 1 middle. st, the seven models of each: 0 young leaves, 1 in bud, 2 open, 3 half shut, 4 shut or bowed by rain, 5 in seed, 6 dry.
      One unit is 1.12 m, cm below is a centimetre; sizes from the research page, the smallest flowers a sixth larger so an eye finds them [G] ---------- */
@@ -398,9 +400,9 @@ const FLO16 = HH.flowers16 = (() => {
     if (M.step) { M.step(); M.drawLive(loose); }
     if (wants) make(); else M.wait = 0;
   }
-  { const was = ib82Flush; ib82Flush = function () { if (M.on && !M.err && LW16.ready && LW16.on && LEAF16.ok && (M.ok || bake())) try { hand(); } catch (e) { M.err = 'hand ' + String(e && e.stack || e).slice(0, 400); } return was.apply(this, arguments); }; }
+  { const was = ib82Flush; ib82Flush = function () { if (M.on && !M.err && LW16.ready && LW16.on && LEAF16.ok && (M.ok || bake())) try { const t0 = performance.now(); hand(); M.took = performance.now() - t0; } catch (e) { M.err = 'hand ' + String(e && e.stack || e).slice(0, 400); } return was.apply(this, arguments); }; }
   /* ---------- 8. their shadows: what stands within five metres throws its own on the turf, in the middle shape; what lies flat throws none. Not on phones ---------- */
-  M.cast = 0; if (typeof l116Casters === 'function') { const was = l116Casters; l116Casters = function (cx, cz) { let n = was.apply(this, arguments) || 0; M.cast = 0; if (M.on && M.ok && !M.err && !IN.on && (S.quality ?? 1) > 0) for (let i = 0; i < NE.n; i++) { if (LV[NE.c[i]] > 3 || (NE.x[i] - camEx) ** 2 + (NE.z[i] - camEz) ** 2 > 25) continue; const m = NM[NE.k[i]][NE.s[i] * 2 + 1]; if (!IB82.M[m] || !IB82.M[m].buf) continue; l116Add(m, NE.x[i], NE.y[i], NE.z[i], NE.a[i], NE.w[i], NE.w[i], NE.w[i]); M.cast++; n++; } return n; }; }
+  M.took = 0; /* ms the last picture took, all of it, for tests */ M.cast = 0; if (typeof l116Casters === 'function') { const was = l116Casters; l116Casters = function (cx, cz) { let n = was.apply(this, arguments) || 0; M.cast = 0; if (M.on && M.ok && !M.err && !IN.on && (S.quality ?? 1) > 0) for (let i = 0; i < NE.n; i++) { if (LV[NE.c[i]] > 3 || (NE.x[i] - camEx) ** 2 + (NE.z[i] - camEz) ** 2 > 25) continue; const m = NM[NE.k[i]][NE.s[i] * 2 + 1]; if (!IB82.M[m] || !IB82.M[m].buf) continue; l116Add(m, NE.x[i], NE.y[i], NE.z[i], NE.a[i], NE.w[i], NE.w[i], NE.w[i]); M.cast++; n++; } return n; }; }
   HH.on('startGame:before', forget, { id: 'claude1/flowers16:new', owner: 'claude1', order: 180300 });
   M.forget = forget; M.at = (x, y, z, kind) => SP[WHO[code(x, y, z, kind === 2, kind === 1)]].k;
   return M;
