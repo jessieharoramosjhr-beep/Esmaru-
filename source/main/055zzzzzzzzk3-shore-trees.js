@@ -54,7 +54,7 @@ HH.shoreTrees16 = (() => {
   }
   const KIND = { tama16: { key: 'tama', H: 4, fn: tama, sway: .22, near: 17 }, faya16: { key: 'faya', H: 6, fn: faya, sway: .13, near: 16 } };
   try {
-    PLANT16.tama = { mv: [.9, 1.7, 0, .26], ls: [.40, .05, 12, .10], ln: .5, sp: .22, dry: '#8E7750', yg: '#A3AE7C', bk: { s: [.35, .65, 0, 0], a: '#43352c', b: '#94806d', r: .022, m: .25 } };
+    PLANT16.tama = { mv: [.9, 1.7, 0, .26], ls: [.40, .05, 12, .10], ln: .5, sp: .22, dry: '#8E7750', yg: '#A3AE7C', bk: { s: [.35, .65, 0, 0], a: '#35322f', b: '#827d76', r: .022, m: .18 } };
     PLANT16.faya = Object.assign({}, PLANT16.laurel, { dry: '#97793F', yg: '#93A758', bk: { s: [.25, .15, .6, 0], a: '#3f362d', b: '#857664', r: .024, m: .7 } });
     WKEY16.tama = 'heath'; WKEY16.faya = 'laurel'; if (typeof HAUNT16 !== 'undefined') { HAUNT16.add('tama'); HAUNT16.add('faya'); }
     { const was = plWindKey; plWindKey = function (n) { return /^tama16/.test(n) ? 'heath' : /^faya16/.test(n) ? 'laurel' : was.apply(this, arguments); }; }
@@ -89,6 +89,6 @@ HH.shoreTrees16 = (() => {
 
   /* for whoever changes a twig or a shape with the studio open */
   M.again = () => { M.err = null; for (const k in KIND) for (let v = 0; v < 3; v++) for (const look of ['g', 'f', 'b']) for (const f of ['', 'M', 'L']) { const m = IB82.M[k + look + v + f]; if (m && m.buf) { gl.deleteBuffer(m.buf); m.buf = null; m.P = null; } } return G.again(); };
-  M.kinds = KIND; return M;
+  M.kinds = KIND; M.mine = mine; return M;
 })();
 /* ===================== [SHORE TREES 16] END ===================== */
