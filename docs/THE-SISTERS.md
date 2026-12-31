@@ -80,6 +80,8 @@ Studio can record, drop or batch-attach voice files. In source/studio/07-scene.j
 
 - 2026-12-31 18:54 UTC · 8bb23d98. All six tree shots, seven approach directions, 33 nearby collisions and strips passed. Low graphics draw distance was 15.3 m, below the desktop assertion. Retesting built at default quality. Restored the missing validation directory for the audio report. Story choice in progress.
 
+- 2026-12-31 18:59 UTC · 4e028c82. Audio report and held arrival passed. First Light passed testimony, reunion and save checks, then timed out reading the personal conversation at sisters-story.cjs line 140. Checking the current dialogue selector and the dark route.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
