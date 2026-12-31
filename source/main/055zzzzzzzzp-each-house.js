@@ -93,7 +93,7 @@ HH.each16 = (() => {
   const PUT = { hearth: ['lamp81e', w => w.sg * .405], potter: ['line81e', w => w.a], reed: ['climb81e', w => w.a], weaver: ['cord81e', w => w.a], shut: ['prop81e', w => w.a], empty: ['fall81e', w => w.a] };
   let HERE = []; const KEPT = new Map();
   K.extra.push((L, AT) => { HERE = []; M.laid = 0; for (const h of VALE63.structures || []) { if (!h || h.removed || h.broken81 || !h.style82) continue; const w = M.of(h), q = PUT[w.k]; if (!q) continue; const a = q[1](w), X = w.cx + sin(a) * FACE, Z = w.cz + cos(a) * FACE, key = h.x + ',' + h.z + q[0]; let p = KEPT.get(key);
-    if (!p || p.seed !== SEED || p.y !== h.y + 1) KEPT.set(key, p = { id: 910001 + (h.x * 331 + h.z) % 9973, tid: q[0], t: null, x: floor(X), z: floor(Z), rot: 0, cx: X, cz: Z, y: h.y + 1, seed: SEED, visualYaw1: a, W: 1, D: 1, who: w }); L.push(p); AT.push([X + sin(a) * .7, Z + cos(a) * .7]); HERE.push(p); M.laid++; } });
+    if (!p || p.seed !== SEED || p.y !== h.y + 1) KEPT.set(key, p = { id: 910001 + (h.x * 331 + h.z) % 9973, tid: q[0], t: null, x: floor(X), z: floor(Z), rot: 0, cx: X, cz: Z, y: h.y + 1, seed: SEED, visualYaw1: a, W: 1, D: 1, who: w, lx: X + sin(a) * 1.1, lz: Z + cos(a) * 1.1, ly: 1 }); L.push(p); AT.push([X + sin(a) * .7, Z + cos(a) * .7]); HERE.push(p); M.laid++; } });
   M.places = () => HERE;
 
   /* ============================ Lina's herbs: each bundle hangs from its own knot and swings by itself ============================ */
