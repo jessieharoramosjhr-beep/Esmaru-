@@ -68,6 +68,26 @@ Dated sightings in a month, January to December, counted from an open record of 
 - The pine sprouts again from its trunk after fire, in tufts along the bark **[S]** ([J. G. Pausas](https://jgpausas.blogs.uv.es/), [PMC4134779](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4134779/)).
 - On dry lower slopes to the south: Cistus monspeliensis, Canary sage, Echium aculeatum; on moist northern ones heath and faya **[S]** (MITECO 9550).
 
+## Dead trees (31 Dec 2026)
+The game lets trees die and stand for years before they fall. All of them had the shape of a pine: a dead palm was a wooden cone a metre thick.
+- **Palm.** Only its end bud can grow **[S]** ([ULPGC, on palms of one trunk](https://mdc.ulpgc.es/files/original/8cf712fafb296d53c6c3c6db8cfe1b338ed5a2b6.pdf)). When the heart rots the outer leaves
+  hang down first and the middle one stands, then the palm dies **[S]** ([Spanish plant health bulletin](https://mapa.gob.es/ministerio/pags/Biblioteca/Revistas/pdf%5Fplagas%2FBSVP%2D28%2D01%2D033%2D041%2Epdf)).
+  So: a ringed grey column no thicker than a living palm's, a few brown leaves hanging against it. How long it stands: no source found **[G]**.
+- **Juniper** (*sabina*). Bent by the wind; its wood was the strong wood of the islands, for roofs on El Hierro and for weapons, and was cut heavily after the conquest **[S]**
+  ([LIFE project, Tenerife](https://www.tenerife.es/life/adjuntos/Actas_coloquio.pdf), [macaronesian.org](https://www.macaronesian.org/en/show/sabina-canaria-juniperus-turbinata-ssp-canariensis)).
+  About fifty dated pictures from the islands: old trunks are grey to silver, not orange; dead limbs stay on the tree with their thin twigs. That a dead one stands for decades: **[G]**, no source found.
+- **Dragon tree.** The trunk looks like many strands grown together, which are its aerial roots **[S]** ([Trees, 2014](https://link.springer.com/article/10.1007/s00468-014-0987-0)). Twenty-four pictures: arms grey and tan,
+  silver on old ones, brown only at the young ends. Ours looked like red coral from afar. How a fallen one breaks up: no source found, blunt arms and pieces are **[G]**.
+- **Laurel, tree heath.** The living limbs without leaves, laurels still hung with lichen **[G]**.
+- **Pine.** The trunk goes straight into the ground, with grey plates and dark cracks; a burnt or dead one keeps its branch stubs in rings round the trunk (pictures, Tenerife, La Palma, Gran Canaria).
+
+## The slope behind the beach (31 Dec 2026)
+From pictures on Tenerife, La Gomera and Gran Canaria (iNaturalist, by place and date; for our eyes only):
+- The ground is pale, grey-buff, stony, with chips of basalt in it, not brown garden soil.
+- Grass and shrubs stand in single tufts with bare ground between them; each tuft comes out of one point and leans out.
+- Under pines nothing but a pale buff mat of needles, single red-brown ones on top, stones coming through.
+In the game: `038` (`g9grass`, `g9needle`), the standing grass `055zzzzzzw`, the needles `055zzzzzzzzk3`.
+
 ## What they are good for
 
 What people did or are said to have done with them. **None of this is advice for a real person.** Strength of the source is given, because some of it is thin.
@@ -93,3 +113,10 @@ A warning for whoever reads on: remedies written down for "lechuga de mar" often
 - `source/main/055zzzzzzzzk3-shore-trees.js` (`HH.shoreTrees16`): tamarisk and faya as trees of the tree system: felled, bumped into, casting a shadow. Three looks: green, in flower, in fruit or winter.
 - Words and lines of the islanders: `docs/languages/keilan.md`.
 - Test: `tests/shore-plants.cjs`.
+- `source/main/055zzzzzzzzk5-plant-uses.js` (`HH.plantUses16`): eating, drying, poultice, brews, the flower for a grave. One press of Y picks; holding it opens the list when there is more to do there.
+- `source/main/055zzzzzzzzk6-dead-trees.js` (`HH.deadTrees16`): the dead trees. Test for the uses: `tests/plant-uses.cjs`.
+
+### Scurvy, as the game counts it
+Signs come after about 4 to 12 weeks without vitamin C **[S]** ([StatPearls](https://www.statpearls.com/point-of-care/28798)); with it the person feels better in a few days and the signs are gone in one to two weeks **[S]**
+([MSD Manual](https://www.msdmanuals.com/professional/nutritional-disorders/vitamin-deficiency-dependency-and-toxicity/vitamin-c-deficiency)). The game's year has 32 days, so the days are shortened to fit **[G]**. How much vitamin C
+sea lettuce holds: nobody we found has measured it.
