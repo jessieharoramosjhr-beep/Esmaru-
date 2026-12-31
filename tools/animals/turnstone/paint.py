@@ -35,7 +35,7 @@ def line(px, py, pts, w, soft):
     t = np.clip(((X - a[:, 0]) * dx + (Y - a[:, 1]) * dy) / (dx * dx + dy * dy), 0, 1); r = np.sqrt((X - a[:, 0] - t * dx) ** 2 + (Y - a[:, 1] - t * dy) ** 2) - (np.asarray(w)[:-1] + (np.asarray(w)[1:] - np.asarray(w)[:-1]) * t); return sm(soft, -soft, np.min(r, -1))
 
 # ---------------------------------------------------------------- where on the bird is what (px, py: seen from the side; ax: mm from the middle)
-WHITE = C(.935, .935, .93); BLACK = C(.060, .053, .056); CHEST = C(.545, .255, .115); CHESTL = C(.70, .40, .20); BRN = C(.245, .197, .160); BRNM = C(.375, .312, .255); FRI = C(.60, .535, .455); DKBR = C(.125, .104, .094)
+WHITE = C(.875, .872, .862); BLACK = C(.060, .053, .056); CHEST = C(.470, .255, .150); CHESTL = C(.68, .46, .29); BRN = C(.222, .188, .160); BRNM = C(.340, .294, .250); FRI = C(.55, .50, .44); DKBR = C(.108, .093, .087)
 def marks(px, py, ax):
     edge = np.interp(py, [225, 262, 300, 350, 400, 440, 466, 486, 500], [440, 404, 411, 409, 404, 395, 380, 352, 300]) - 88 * np.exp(-(ax / 7.0) ** 2) + 9 * np.sin(py * .11 + ax) * (ax > 9)
     m = {}
@@ -51,7 +51,7 @@ def marks(px, py, ax):
     whisk = line(px, py, [(152, 236), (176, 238), (204, 246)], [2.5, 3, 5], 3)
     crown = sm(148, 132, py + np.maximum(0, px - 260) * -.12) * (px < 372); ear = line(px, py, [(300, 134), (318, 128)], [6, 6], 4)
     up = sm(268, 240, py) * sm(380, 400, px); m.update(side=side, band=band, wedge=wedge, neck=neck, throat=throat, head=head, lore=lore, malar=np.maximum(malar, whisk), crown=crown, ear=ear, back=up)
-    m['low'] = sm(735, 775, px + 6 * np.sin(ax * 1.1)) * up; m['rump'] = sm(905, 925, px - ax * 1.6) * sm(1092, 1066, px + ax * 4.2) * up
+    m['low'] = sm(610, 650, px + 6 * np.sin(ax * 1.1) - ax * 2.0) * up; m['rump'] = sm(905, 925, px - ax * 1.6) * sm(1092, 1066, px + ax * 4.2) * up
     return m
 def dress(px, py, ax, r, r2):
     """a feather's own colours in winter and in the breeding dress: ground, shaft streak, edge; how wide the edge (part of the width), how much of it, how much streak"""
@@ -66,14 +66,14 @@ def dress(px, py, ax, r, r2):
     B = hard(np.maximum(m['band'], m['neck']))
     # winter: the breast is dark brown, nearly black in two bars, paler and mottled between them, with pale flecks
     pale = hard(m['wedge'] * .85); fl = (r2 > .80)
-    put(w, B, DKBR * t, DKBR * .7, DKBR * 1.9, .16, .25 + .35 * r, .35); put(w, B * pale, mix(BRNM * 1.05, C(.56, .50, .435), (.75 * r)), BRN * .9, C(.66, .61, .55), .26, .5, .75); put(w, B * fl * (1 - pale) * (px < 300), BRNM, BRN, C(.55, .49, .42), .28, .7, .4)
+    put(w, B, DKBR * t, DKBR * .7, DKBR * 1.9, .16, .25 + .35 * r, .35); put(w, B * pale, mix(BRNM * .80, C(.47, .425, .375), (.75 * r)), BRN * .8, C(.60, .56, .51), .26, .45, .85); put(w, B * fl * (1 - pale) * (px < 300), BRNM, BRN, C(.55, .49, .42), .28, .7, .4)
     put(s, neat(np.maximum(m['band'], m['neck'])), BLACK * t, BLACK * .8, BLACK * 1.5, .15, .2, .2); put(s, neat(m['wedge']), WHITE, WHITE * .92, WHITE, .2, 0, .1)
     # the back: dark feathers with a narrow pale hem; breeding: black with chestnut in long bands
     K_ = hard(m['back']); put(w, K_, BRN * t, BRN * .66, FRI * (.80 + .3 * r)[:, None], .17, .80, .6); red = ((ax > 5.5) & (ax < 13) | (r > .82)).astype(float); put(s, K_, BLACK * t, BLACK * .8, CHESTL, .15, .30, .3); put(s, K_ * red, CHEST * t, BLACK * 1.5, CHESTL, .22, .5, .45)
     lo = hard(m['low']); put(w, lo, WHITE, WHITE * .94, WHITE, .2, 0, .06); put(s, lo, WHITE, WHITE * .94, WHITE, .2, 0, .06); ru = hard(m['rump']); put(w, ru, BLACK * 1.35, BLACK, BLACK * 2.2, .15, .3, .3); put(s, ru, BLACK * 1.2, BLACK, BLACK * 2, .15, .3, .3)
     # the head
-    hd = hard(m['head']); nk = hard(m['side']) * (1 - hd); put(w, nk, mix(BRNM, C(.46, .405, .345), .5 * r) * (.80 + .3 * r2)[:, None], DKBR * 1.1, C(.56, .50, .43), .25, .55, .8); put(w, hd, mix(BRNM * 1.10, C(.58, .515, .44), .85 * r) * (.80 + .4 * r2)[:, None], DKBR * 1.15, C(.68, .62, .545), .28, .60, .95)
-    cr = hd * hard(m['crown']); put(w, cr, BRN * 1.45 * t, DKBR * .85, C(.60, .525, .44), .24, .65, 1.0)
+    hd = hard(m['head']); nk = hard(m['side']) * (1 - hd); put(w, nk, mix(BRNM * .9, C(.42, .375, .325), .5 * r) * (.80 + .3 * r2)[:, None], DKBR * 1.1, C(.56, .50, .43), .25, .55, .8); put(w, hd, mix(BRNM * 1.0, C(.52, .47, .41), .80 * r) * (.80 + .4 * r2)[:, None], DKBR * 1.15, C(.63, .58, .52), .28, .50, 1.0)
+    cr = hd * hard(m['crown']); put(w, cr, BRN * 1.30 * t, DKBR * .85, C(.54, .485, .42), .24, .50, 1.0)
     dk = hd * hard(np.maximum(m['lore'] * .9, m['malar'] * .62)); put(w, dk, DKBR * 1.35 * t, DKBR, BRNM * 1.05, .2, .35, .5)
     ck = hd * hard(poly(px, py, [(156, 184), (190, 186), (200, 206), (192, 232), (158, 232)], 6) * .8); put(w, ck, C(.60, .55, .485) * t, BRNM, C(.74, .70, .65), .25, .5, .5)   # paler round the bill
     su = hd * hard(poly(px, py, [(196, 148), (236, 142), (292, 146), (330, 164), (322, 178), (280, 162), (238, 156)], 6) * .8); put(w, su, C(.62, .565, .49) * t, BRNM * .9, C(.74, .69, .62), .25, .5, .7)   # and a pale brow
@@ -92,7 +92,7 @@ def feather(al, ac, L, Wd, w, s, seed, soft=1., split=.5, kind=''):
     q = al * L - np.abs(ac) * half * 1.25; b1 = noise(q / .00030 + seed * 77, np.abs(ac) * 1.6 + np.sign(ac) * 9 + seed); b2 = noise(q / .00085 + seed * 13, np.abs(ac) * 1.1 + np.sign(ac) * 5); gap = sm(.80, .95, b2) * sm(.25, .9, np.abs(ac)) * split * sm(.2, .6, al)
     shaft = np.exp(-(ac * half / (.00016 + .00012 * (1 - al))) ** 2) * sm(1.02, .8, al)
     def col(d):
-        ew = d['ew'] * half * 2; e = sm(ew * 1.15, ew * .45, tipd) * d['ea'] * sm(.18, .45, al); st = np.exp(-(ac / (.20 + .52 * al)) ** 2) * d['sa'] * (.45 + .55 * sm(.35, .75, al)); c = mix(np.broadcast_to(d['base'], al.shape + (3,)), d['dark'], st); c = mix(c, d['dark'] * .8, shaft * min(1, d['sa'] * 1.1))
+        ew = d['ew'] * half * 2; e = sm(ew * 1.25, ew * .40, tipd) * d['ea'] * sm(.18, .45, al) * np.clip(.25 + 1.05 * noise(al * 6 + seed * 171, np.sign(ac) * 3 + seed * 47), 0, 1); st = np.exp(-(ac / (.20 + .52 * al)) ** 2) * d['sa'] * (.45 + .55 * sm(.35, .75, al)); c = mix(np.broadcast_to(d['base'], al.shape + (3,)), d['dark'], st); c = mix(c, d['dark'] * .8, shaft * min(1, d['sa'] * 1.1))
         if 'ter' in d: c = mix(c, d['ter'][0], d['ter'][1](al, ac))
         return mix(c, d['edge'], e)
     cw, cs = col(w), col(s); tone = (.88 + .24 * b1 - .10 * gap)[..., None]; base = (.74 + .26 * sm(.05, .55, al))[..., None]; lum = lambda c: np.mean(c, -1, keepdims=True); k = 1 - .62 * sm(.5, .9, lum(cw)); k2 = 1 - .62 * sm(.5, .9, lum(cs))   # white is hardly shaded by its barbs
@@ -134,22 +134,22 @@ def body_feathers():
 
 # ---------------------------------------------------------------- the wing's own feathers: what each kind looks like. k picks between a few of a kind
 def style(kind, k, r):
-    d = lambda base, dark, edge, ew, ea, sa, **o: dict(base=C(*base), dark=C(*dark), edge=C(*edge), ew=ew, ea=ea, sa=sa, **o); t = .86 + .30 * r; T = lambda c: tuple(np.asarray(c) * t); br, dk, fr = (.385, .315, .250), (.150, .120, .100), (.70, .635, .55)
+    d = lambda base, dark, edge, ew, ea, sa, **o: dict(base=C(*base), dark=C(*dark), edge=C(*edge), ew=ew, ea=ea, sa=sa, **o); t = .86 + .30 * r; T = lambda c: tuple(np.asarray(c) * t); br, dk, fr = (.350, .300, .252), (.128, .108, .096), (.655, .605, .54)
     if kind == 'prim': c = d(T((.108, .088, .080)), (.06, .05, .05), (.36, .31, .27), .06, .55, .4); return c, dict(c)
     if kind == 'sec': c = d(T((.150, .122, .108)), (.08, .065, .06), (.70, .67, .62), .09, .7, .4); return c, dict(c)
-    if kind == 'tert': return d(T((.350, .285, .225)), (.165, .130, .108), (.66, .585, .49), .075, .85, .70), d(T((.300, .205, .150)), (.07, .055, .052), (.66, .38, .20), .15, .85, .8)
+    if kind == 'tert': return d(T((.322, .272, .226)), (.142, .117, .101), (.63, .575, .50), .075, .75, .78), d(T((.250, .180, .140)), (.065, .052, .050), (.66, .47, .33), .13, .85, .9)
     if kind == 'great':
-        w = d(T(br), dk, (.72, .665, .585) if k % 3 else (.86, .83, .78), .10, .90, .62); return w, (d(T((.500, .270, .145)), (.085, .06, .055), (.76, .55, .37), .11, .8, .85) if k % 3 != 1 else d(T((.30, .19, .13)), (.07, .055, .05), (.76, .50, .30), .15, .9, .75))
+        w = d(T(br), dk, (.72, .665, .585) if k % 3 else (.86, .83, .78), .10, .90, .62); return w, (d(T((.455, .285, .180)), (.075, .055, .052), (.80, .67, .52), .10, .8, .95) if k % 3 != 1 else d(T((.17, .115, .09)), (.055, .045, .045), (.76, .58, .41), .13, .9, .75))
     if kind == 'med':
-        w = d(T(br), dk, fr if k % 4 else (.88, .86, .82), .12, .92, .75); return w, (d(T((.485, .245, .120)), (.08, .055, .05), (.72, .48, .30), .13, .75, .9) if k % 2 else d(T((.11, .085, .078)), (.05, .045, .045), (.70, .40, .20), .17, .85, .5))
-    if kind == 'less': return d(T((.330, .270, .215)), (.14, .11, .095), fr, .14, .8, .7), (d(T((.50, .245, .115)), (.08, .06, .055), (.68, .40, .22), .15, .6, .6) if k % 3 == 0 else d(T((.075, .062, .060)), (.045, .04, .042), (.36, .21, .13), .15, .6, .3))
+        w = d(T(br), dk, fr if k % 4 else (.88, .86, .82), .12, .92, .75); return w, (d(T((.440, .255, .155)), (.07, .05, .048), (.76, .59, .43), .12, .75, .95) if k % 2 else d(T((.085, .068, .064)), (.045, .04, .042), (.66, .43, .27), .15, .85, .5))
+    if kind == 'less': return d(T((.300, .256, .215)), (.12, .10, .090), fr, .14, .7, .8), (d(T((.42, .235, .140)), (.07, .055, .052), (.66, .47, .32), .15, .6, .7) if k % 3 == 0 else d(T((.075, .062, .060)), (.045, .04, .042), (.36, .21, .13), .15, .6, .3))
     if kind == 'scap':
-        w = d(T((.360, .292, .232)), (.125, .098, .083), fr if k % 5 else (.90, .88, .84), .105, .95, .92)
-        if k % 3 == 0: s = d(T((.530, .245, .110)), (.09, .058, .052), (.70, .41, .22), .12, .5, .45)
+        w = d(T((.325, .277, .232)), (.108, .090, .081), fr if k % 5 else (.84, .81, .76), .105, .85, 1.0)
+        if k % 3 == 0: s = d(T((.455, .245, .145)), (.08, .055, .050), (.72, .53, .37), .11, .6, .55)
         elif k % 3 == 1: s = d(T((.085, .068, .064)), (.045, .04, .042), (.62, .32, .15), .14, .85, .3)
-        else: s = d(T((.480, .225, .105)), (.055, .045, .048), (.72, .46, .27), .13, .7, 1.0)
+        else: s = d(T((.420, .230, .140)), (.050, .042, .046), (.74, .57, .42), .12, .75, 1.15)
         return w, s
-    if kind in ('white', 'flank'): c = d((.93, .93, .925), (.86, .86, .86), (.95, .95, .95), .2, 0, .06); return c, dict(c)
+    if kind in ('white', 'flank'): c = d((.87, .867, .857), (.80, .80, .795), (.89, .89, .885), .2, 0, .06); return c, dict(c)
     if kind == 'black': return d(T((.128, .106, .096)), (.08, .068, .064), (.27, .225, .19), .15, .5, .4), d(T((.062, .055, .058)), (.045, .04, .044), (.10, .088, .088), .15, .3, .2)
     if kind == 'bar':   # a great covert of the open wing: brown with a broad white end; they make the bar
         ter = (np.array([.93, .93, .925]), lambda al, ac: sm(.50, .62, al + .10 * np.abs(ac) + .04 * (r - .5))); a, b = style('great', 1, r); a = dict(a, ter=ter, ea=0); return a, dict(a)
@@ -188,7 +188,7 @@ def bill_leg():
     W[Y:Y + RH, X:X + RW] = c; S[Y:Y + RH, X:X + RW] = c * .72; H[Y:Y + RH, X:X + RW] = .5 + .18 * (noise(u * 26, v * 60) - .5) - .35 * nos - .15 * gro; A[Y:Y + RH, X:X + RW] = 1 - .5 * nos; O[Y:Y + RH, X:X + RW] = .5
     # the leg: u round it, 0 in front; v from the heel joint (0) to the toes' ends (1). Broad plates in front, a net of small ones at the back and sides
     X, Y, RW, RH = rect('leg'); u, v = np.meshgrid((np.arange(RW) + .5) / RW, (np.arange(RH) + .5) / RH); fr = np.abs((u + .5) % 1 - .5) * 2; pl = np.abs((v * 34 + .4 * noise(u * 5, v * 40)) % 1 - .5) * 2; r_ = np.floor(v * 46); hx = np.abs((u * 12 + .5 * (r_ % 2)) % 1 - .5) * 2; hy = np.abs((v * 46) % 1 - .5) * 2; net = np.maximum(sm(.78, .98, hx), sm(.72, .97, hy)); pla = sm(.80, .98, pl); g = mix(pla, net, sm(.30, .46, fr))
-    n = noise(u * 7, v * 22); c = mix(np.broadcast_to(C(.80, .335, .125), u.shape + (3,)), C(.90, .465, .205), n); c = mix(c, C(.50, .165, .075), .62 * g); c = mix(c, C(.62, .215, .10), .5 * sm(.5, .9, noise(u * 3 + 9, v * 6)))
+    n = noise(u * 7, v * 22); c = mix(np.broadcast_to(C(.735, .335, .160), u.shape + (3,)), C(.84, .455, .250), n); c = mix(c, C(.44, .165, .090), .70 * g); c = mix(c, C(.54, .215, .125), .6 * sm(.5, .9, noise(u * 3 + 9, v * 6)))
     W[Y:Y + RH, X:X + RW] = c; S[Y:Y + RH, X:X + RW] = c * C(1.06, .84, .66); H[Y:Y + RH, X:X + RW] = .62 - .42 * g; A[Y:Y + RH, X:X + RW] = 1 - .35 * g; O[Y:Y + RH, X:X + RW] = .5
 def eyering():
     """the thin pale lid round the eye, broken before and behind, with a dark edge: laid over the feathers of the face"""

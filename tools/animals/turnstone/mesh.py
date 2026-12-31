@@ -37,14 +37,19 @@ def shell(S, rows, cols, side, drop):
     e = np.minimum(1, 9 * np.minimum(A / Af + .0, 1.15 - A / Af)); lay = -drop + (.0010 if not drop else 0) * smooth(0, .15, B) * 1.; P = P + n * np.asarray(lay)[..., None]; P[:, -1] -= n[:, -1] * .0012; P[0] -= n[0] * .0010
     if side < 0: P = P * [-1, 1, 1]; n = n * [-1, 1, 1]
     S.grid(P, ao4(n, .8 + .2 * (1 - B)), 0, [0, 0, 0, 90], uv('wing' if side > 0 else 'wingL', A / Af, B), flip=side < 0)
+def shoulder(S, rows, cols, side):
+    """in flight the long shoulder feathers still lie along the back, left and right of its white stripe"""
+    a = np.linspace(.02, .50, rows); b = np.linspace(.21, .58, cols); A, B = np.meshgrid(a, b, indexing='ij'); A = np.where(A > .4, A - .10 * np.abs(B - .30) / .2, A); P = wing_(A * Af, B); _, _, n, _, _ = metric(wing_, np.clip(A * Af, .004, .99), B, 3e-3); n = n * np.sign(n[..., :1] + 1e-9); P = P - n * .0012
+    if side < 0: P = P * [-1, 1, 1]; n = n * [-1, 1, 1]
+    S.grid(P, ao4(n, .95), 0, [0, 0, 0, 90], uv('wing' if side > 0 else 'wingL', A, B), flip=side < 0)
 def pick_tile(kind, i):
     ks = [k for k, n in enumerate(KINDS) if n == (kind if kind != 'flank' else 'white')]; return ks[i % len(ks)]
-def plumes(S, side):
+def plumes(S, side, keep=None):
     """every feather of the folded wing and the shoulder as a curved leaf of its own"""
     F = feathers(); cnt = {}; R = np.random.RandomState(5 if side > 0 else 6)
-    for kind, px, py, deg, L, Wd, hh, i in sorted(F, key=lambda f: f[6]):
-        L *= .001; Wd *= .001; a, b = wing_at_(px, py); big = kind in ('prim', 'tert', 'sec'); na, nc = (8, 5) if big else (6, 5); al = np.linspace(0, 1, na) ** .9; al[-1] = .985; al[-2] = max(al[-2], .90) if na > 6 else al[-2]
-        c = np.linspace(-1, 1, nc); AL, AC = np.meshgrid(al, c, indexing='ij'); wv = np.maximum(outline(AL), .16) ; wv[-1] = np.sqrt(1 - .985 ** 2) + .12; an = np.radians(deg + (R.rand() - .5) * 3); aa = np.full(na, a); bb = np.full(na, b); A = np.zeros((na, nc)); B = np.zeros((na, nc))
+    for kind, px, py, deg, L, Wd, hh, i in sorted(F if keep is None else filter(keep, F), key=lambda f: f[6]):
+        q = 0 if kind in ('prim', 'tert', 'sec') else 1; L *= .001 * (1 + q * .26 * (R.rand() - .4)); Wd *= .001 * (1 + q * .22 * (R.rand() - .4)); a, b = wing_at_(px, py); big = kind in ('prim', 'tert', 'sec'); na, nc = (8, 5) if big else (6, 5); al = np.linspace(0, 1, na) ** .9; al[-1] = .985; al[-2] = max(al[-2], .90) if na > 6 else al[-2]
+        c = np.linspace(-1, 1, nc); AL, AC = np.meshgrid(al, c, indexing='ij'); wv = np.maximum(outline(AL), .16) ; wv[-1] = np.sqrt(1 - .985 ** 2) + .12; an = np.radians(deg + (R.rand() - .5) * (4 if big else 13)); aa = np.full(na, a); bb = np.full(na, b); A = np.zeros((na, nc)); B = np.zeros((na, nc))
         for k in range(na):
             if k:
                 du, dv, _, _, _ = metric(wing_, np.array([aa[k - 1]]), np.array([np.clip(bb[k - 1], .02, .99)])); d = (al[k] - al[k - 1]) * L; aa[k] = aa[k - 1] + np.cos(an) * d / du[0]; bb[k] = bb[k - 1] + np.sin(an) * d / dv[0]
@@ -74,18 +79,18 @@ def eyes(S, rings, segs):
 def tail(S, na, nc):
     """twelve feathers, or one leaf for each side"""
     for j in range(12):
-        k = min(j, 11 - j); i = 5 - k; L = .0535 - .0006 * i; Wd = .0118; al = np.linspace(.0, .985, na); c = np.linspace(-1, 1, nc); AL, AC = np.meshgrid(al, c, indexing='ij'); wv = np.maximum(outline(AL), .3); wv[-1] = .42; y = .00022 * (5 - i) + .0006 * AL ** 2 - AC ** 2 * .0006 * (AL + .2) + (AC * (1 if j < 6 else -1)) * .00045; P = np.stack([AC * wv * Wd / 2, y, AL * L], -1); n = nrm(P); n = n * np.sign(n[..., 1:2]); u = .5 + .5 * np.clip(AC * wv, -1, 1); u = u if j >= 6 else 1 - u; S.grid(P, ao4(n, .75 + .25 * AL), 0, [2, 4, j * 20, 40 + j * 12], uv('rect', (i + .03 + .94 * u) / 6, AL * .99, 1))
+        k = min(j, 11 - j); i = 5 - k; L = .0500 - .0006 * i; Wd = .0118; al = np.linspace(.0, .985, na); c = np.linspace(-1, 1, nc); AL, AC = np.meshgrid(al, c, indexing='ij'); wv = np.maximum(outline(AL), .3); wv[-1] = .42; y = .00022 * (5 - i) + .0006 * AL ** 2 - AC ** 2 * .0006 * (AL + .2) + (AC * (1 if j < 6 else -1)) * .00045; P = np.stack([AC * wv * Wd / 2, y, AL * L], -1); n = nrm(P); n = n * np.sign(n[..., 1:2]); u = .5 + .5 * np.clip(AC * wv, -1, 1); u = u if j >= 6 else 1 - u; S.grid(P, ao4(n, .75 + .25 * AL), 0, [2, 4, j * 20, 40 + j * 12], uv('rect', (i + .03 + .94 * u) / 6, AL * .99, 1))
 def leg(S, side, seg, rows, toes=1):
     part = 6 if side > 0 else 9; g = np.linspace(0, 2 * np.pi, seg + 1); ox, oz = np.sin(g), -np.cos(g)    # begins in front
-    def tube(ys, rx, rz, cz, sg, stuff, uvf, w=0, ao=1.):
-        ys, rx, rz, cz = map(np.asarray, (ys, rx, rz, cz)); P = np.stack([ox * rx[:, None], ys[:, None] + 0 * ox, oz * rz[:, None] + cz[:, None]], -1); n = np.stack([ox + 0 * ys[:, None], 0 * ox + 0 * ys[:, None], oz + 0 * ys[:, None]], -1); S.grid(P, ao4(n, np.asarray(ao)[..., None] if np.ndim(ao) else ao), w, [part, stuff, sg, 0], uvf(ys))
+    def tube(ys, rx, rz, cz, sg, stuff, uvf, w=0, ao=1., rag=0., tone=0.):
+        ys, rx, rz, cz = map(np.asarray, (ys, rx, rz, cz)); P = np.stack([ox * rx[:, None], ys[:, None] + 0 * ox, oz * rz[:, None] + cz[:, None]], -1); n = np.stack([ox + 0 * ys[:, None], 0 * ox + 0 * ys[:, None], oz + 0 * ys[:, None]], -1); P[-1, :, 1] += rag * np.where(np.arange(len(g)) % 2, 1, -.4) * (np.arange(len(g)) < len(g) - 1); P[-1, -1] = P[-1, 0]; KK = np.zeros(P.shape[:2] + (4,)); KK[:] = [part, stuff, sg, 0]; KK[..., 3] = np.asarray(tone)[..., None] if np.ndim(tone) else tone; S.grid(P, ao4(n, np.asarray(ao)[..., None] if np.ndim(ao) else ao), w, KK, uvf(ys))
     # what shows above the heel: the trousers of white feathers, then a finger's breadth of bare leg
-    if toes: tube([-.004, .006, .014, .022, .0292], [.0080, .0074, .0052, .0034, .0019], [.0125, .0108, .0074, .0047, .0024], [-.001, 0, 0, 0, 0], 0, 0, lambda y: uvt(13, .1 + .8 * np.abs(g / np.pi - 1), np.clip(y[:, None] / .045 + .25, .1, .95)), ao=[.5, .55, .6, .7, .6])
+    if toes: tube([-.004, .006, .014, .022, .0292], [.0084, .0080, .0060, .0040, .0021], [.0130, .0116, .0086, .0057, .0028], [-.001, 0, 0, 0, 0], 0, 0, lambda y: uvt(13, .1 + .8 * np.abs(g / np.pi - 1), np.clip(y[:, None] / .045 + .25, .1, .95)), ao=[.5, .55, .6, .62, .5], rag=.0030, tone=[110, 105, 95, 60, 5])   # ragged below, and a little soiled
     lv = lambda v0, v1: (lambda y: uv('leg', g / 2 / np.pi, v0 + (v1 - v0) * (y[:, None] - y[0]) / (y[-1] - y[0])))
-    if toes: tube([.017, .025, .029, .0322, .0350], [.0014, .0015, .0017, .0022, .0018], [.0018, .0018, .0021, .0028, .0022], [0, 0, 0, .0001, .0002], 0, 3, lv(.0, .16))
-    y = np.linspace(0, 1, rows); tube(y * L2, np.interp(y, [0, .06, .16, .5, .88, 1], [.0019, .0022, .00150, .00128, .00150, .00225]), np.interp(y, [0, .06, .16, .5, .88, 1], [.0024, .0029, .00205, .00172, .00185, .00225]), np.interp(y, [0, .1, 1], [.0003, .0003, 0]), 1, 3, lv(.02, .70))
+    if toes: tube([.017, .025, .029, .0322, .0355], [.0017, .0018, .0021, .0027, .0022], [.0021, .0022, .0026, .0034, .0027], [0, 0, 0, .0001, .0002], 0, 3, lv(.0, .16))
+    y = np.linspace(0, 1, rows); tube(y * L2, np.interp(y, [0, .06, .16, .5, .88, 1], [.0023, .0027, .00195, .00168, .00190, .00260]), np.interp(y, [0, .06, .16, .5, .88, 1], [.0029, .0035, .00265, .00225, .00235, .00260]), np.interp(y, [0, .1, 1], [.0003, .0003, 0]), 1, 3, lv(.02, .70))
     # toes lie along -z; three forward, the short one behind stands a little higher
-    for k, (an, L, r0, y0) in enumerate([(0, .0245, .00162, .0016), (-34, .0205, .00148, .0015), (36, .0212, .00148, .0015), (170, .0086, .00112, .0044)]):
+    for k, (an, L, r0, y0) in enumerate([(0, .0245, .00190, .0018), (-34, .0205, .00172, .0017), (36, .0212, .00172, .0017), (170, .0086, .00130, .0046)]):
         an = np.radians(an * side if k < 3 else an * side); n = 9 if toes and k < 3 else 6 if toes else 3; f = np.linspace(0, 1, n); m = max(4, seg - 2) if toes else 3; h = np.linspace(0, 2 * np.pi, m + 1); pad = 1 + .16 * np.cos(f * 2 * np.pi * (3 if k == 0 else 2.5)); claw = smooth(.78, .84, f); r = r0 * np.interp(f, [0, .1, .76, .84, 1], [1.22, 1.05, .80, .46, .05]) * (pad if toes else 1); y = np.interp(f, [0, .2, .76, .87, 1], [y0 + .0010, r0 * .95, r0 * .78, r0 * 1.15, r0 * .12]) if k < 3 else np.interp(f, [0, .6, .8, 1], [y0 + .0008, .0030, .0020, .0002])
         z = f * L; d = np.array([-np.sin(an) * -1, 0, -np.cos(an)]); q = np.array([np.cos(an), 0, np.sin(an) * 1.]); q = np.array([-d[2], 0, d[0]]); P = z[:, None, None] * d + (np.cos(h) * r[:, None] * 1.06)[..., None] * q + ((np.sin(h) * r[:, None]) + y[:, None])[..., None] * np.array([0, 1., 0]); N = np.cos(h)[None, :, None] * q + np.sin(h)[None, :, None] * np.array([0, 1., 0]) + 0 * P; U = uv('leg', .5 + (h / 2 / np.pi - .25), .72 + .26 * f[:, None]) if 0 else uv('leg', np.abs(((h / 2 / np.pi - .25) + .5) % 1 - .5) * .9, .70 + .28 * f[:, None]); KK = np.zeros(P.shape[:2] + (4,)); KK[:] = [part, 3, 2, 0]; KK[..., 3] = claw[:, None] * 255; S.grid(P, ao4(N, .72 + .28 * np.clip(np.sin(h), 0, 1)[None] + 0 * f[:, None]), z[:, None] / .03, KK, U)
 # ---------------------------------------------------------------- the open wing: leaves that hang on the arm. t: where on it (0 shoulder, 1 elbow, 2 wrist, 3 the hand's end); an: the way they point when it is open, from straight back (0) to outward (90)
@@ -130,6 +135,9 @@ def build():
         else: S.grid(np.array([[[-.007, .001, .01], [.007, .001, .01]], [[-.008, .001, .053], [.008, .001, .053]]]), np.broadcast_to([0, 1., 0, .9], (2, 2, 4)), 0, [2, 4, 110, 50], uv('rect', [[.05, .30], [.05, .30]], [[.3, .3], [.97, .97]]))
         for side in (1, -1): leg(S, side, *[(8, 9), (4, 3), (3, 2)][lod], toes=lod < 2)
         cut.append(tot())
+        for side in (1, -1): shoulder(S, *[(9, 6), (5, 3), (2, 2)][lod], side)
+        if lod == 0:
+            for side in (1, -1): plumes(S, side, lambda f: f[0] == 'scap' and .195 < f[2])
         for part in (7, 8): open_wing(S, part, lod)
         cut.append(tot()); P, N, Kk, Uu, Ii = S.out(); assert len(P) < 65536; q = np.zeros(len(P), dtype=[('p', '<i2', 4), ('n', 'i1', 4), ('k', 'u1', 4), ('u', '<u2', 2)]); q['p'][:, :3] = np.clip(np.round(P[:, :3] * 1e5), -32767, 32767); q['p'][:, 3] = np.round(np.clip(P[:, 3], 0, 1) * 32767); q['n'] = np.round(np.clip(N, -1, 1) * 127); q['k'] = np.clip(np.round(Kk), 0, 255); q['u'] = np.round(np.clip(Uu, 0, 1) * 65535); V.append(q); I.append(Ii.astype('<u2').ravel()); L.append(dict(v=len(q), i=Ii.size, cut=cut))
     return V, I, L
