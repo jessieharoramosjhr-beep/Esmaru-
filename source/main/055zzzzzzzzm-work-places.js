@@ -216,7 +216,7 @@ HH.work16 = (() => {
     let any = moved; for (const p of LIST) { const w = p._wk16 || (p._wk16 = { p, a: 0, g: null, key: '', slot: null, q: 0, v: 0, sun: 1, bl: 0 }), u = spotOf(p), a = p.visualYaw1 ?? (u ? atan2(u[0], u[1]) : p.rot * PI / 2), g = groundOf(p, a); let k = round(a * 50) + ''; for (let i = 0; i < 9; i++) k += ',' + round(g((i % 3 - 1) * .6, (floor(i / 3) - 1) * .6) * 60); w.sun = sunFrac(floor(p.cx), p.y + 1, floor(p.cz)); w.bl = blight[IDX(cl(floor(p.cx), 0, SX - 1), cl(p.y, 0, SY - 1), cl(floor(p.cz), 0, SZ - 1))] / 10; if (k !== w.key) { w.key = k; w.a = a; w.g = g; p.gy16 = p.y + (p.tid === 'quern81' ? g(0, -.08) : 0); if (w.slot) w.slot.stale = true; any = true; } }
     if (any) { bareAt(); HH.solid16.stale = true; if (HH.worn16 && HH.worn16.rebuild) HH.worn16.rebuild(); } return LIST;
   }
-  M.list = list;
+  M.list = list; M.again = () => { ln = -1; again = 0; };
   /* where it stands. 011 (placeWork81) goes round the house at 7.6 m and takes the first free block: a quern stood on a bank of fifty degrees, one end in the air (31 Dec 2026), and the herb bowl inside the low wall of the entrance.
      Nobody kneels to grind on a bank: what is worked at on the ground looks for the most level free spot within a few steps, and whoever works there comes with it. Worked out from the block it was given and the ground alone, so an island and an
      old save come out the same each time */
