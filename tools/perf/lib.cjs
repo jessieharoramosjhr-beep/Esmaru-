@@ -34,7 +34,7 @@ exports.meter=()=>{
     wrap('linkProgram',(o,a)=>{M.cur.links++});
     wrap('drawArrays',(o,a)=>draw(a[2]));wrap('drawElements',(o,a)=>draw(a[1]));wrap('drawArraysInstanced',(o,a)=>draw(a[2],0,a[3]));wrap('drawElementsInstanced',(o,a)=>draw(a[1],0,a[4]));
     const up=(kind,b)=>{if(!M.on||b<65536)return;const w=kind+' '+who();const q=M.up[w]||(M.up[w]={n:0,b:0});q.n++;q.b+=b};
-    const by=(o,k,b)=>{if(b>=65536&&!M.by.has(o))M.by.set(o,k+' '+who())};const setT=(t,lvl,b)=>{if(!t)return;by(t,'tex',b);let m=M.tex.get(t);if(!m){m={};M.tex.set(t,m)}M.texBytes+=b-(m[lvl]||0);m[lvl]=b;};
+    const by=(o,k,b)=>{if(b>=(window.__gmMin||65536)&&!M.by.has(o))M.by.set(o,k+' '+who())};const setT=(t,lvl,b)=>{if(!t)return;by(t,'tex',b);let m=M.tex.get(t);if(!m){m={};M.tex.set(t,m)}M.texBytes+=b-(m[lvl]||0);m[lvl]=b;};
     const tb=a=>{let w,h,f=a[2];if(typeof a[3]==='number'&&a.length>=9){w=a[3];h=a[4]}else{const s=a[a.length-1];if(!s)return 0;w=s.width||s.videoWidth;h=s.height||s.videoHeight}return w*h*(BPP[f]||4)};
     wrap('texImage2D',(o,a)=>{const b=tb(a);M.cur.texUp+=b;const k=(a[0]>=34069&&a[0]<=34074)?34067:a[0];setT(bound[unit+'|'+k],a[0]+'.'+a[1],b);up('texImage2D '+(typeof a[3]==='number'?a[3]+'x'+a[4]:''),b)});
     wrap('texSubImage2D',(o,a)=>{const b=typeof a[4]==='number'&&typeof a[5]==='number'&&a.length>=9?a[4]*a[5]*4:0;M.cur.texUp+=b;up('texSubImage2D',b)});
