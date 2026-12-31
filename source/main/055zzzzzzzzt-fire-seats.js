@@ -32,7 +32,7 @@ HH.seats16 = (() => {
         /* what carries it: one squat block, or two stones side by side; they go on into the ground */
         if (q.i % 3 === 1) put(q, 0, under / 2 - .09, 0, q.w * .96, under + .20, q.d * 1.0, k + 1, .74, { rough: .17 }); else for (const e of [-1, 1]) put(q, e * q.w * (.25 + rnd(k, 45 + e, 3) * .03), under / 2 - .09, (rnd(k, 5 + e, 3) - .5) * .09, q.w * (.46 + rnd(k, 15 + e, 3) * .10), under + .20, q.d * (.88 + rnd(k, 25 + e, 3) * .22), k + 3 + e, .62 + rnd(k, 35 + e, 3) * .26, { rough: .19, yaw: q.a + (rnd(k, 55 + e, 3) - .5) * .5 });
         /* the slab one sits on: flatter than any other stone here, and paler where it is worn */
-        put(q, (rnd(k, 61, 3) - .5) * .05, top - t / 2, (rnd(k, 62, 3) - .5) * .04, q.w * 1.02, t, q.d * 1.06, k + 9, .88, { seg: 14, ring: 7, sq: .42, rough: .115 });
+        put(q, (rnd(k, 61, 3) - .5) * .05, top - t / 2, (rnd(k, 62, 3) - .5) * .04, q.w * 1.02, t, q.d * 1.06, k + 9, .88, { seg: 14, ring: 7, sq: .42, rough: q.skin ? .07 : .115 });
         if (q.back) put(q, .05, .36, -q.d * .64, q.w * .86, .92, .19, k + 11, .78, { seg: 12, ring: 9, sq: .56, rough: .20 });
       }
       fine();
@@ -43,7 +43,7 @@ HH.seats16 = (() => {
         /* a goatskin over it, hair up, its edges hanging down in front and behind */
         const y = g(q.x, q.z) + q.h, HX = q.w * .50, HZ = q.d * .52, wide = q.back ? 1.10 : .98, long = q.back ? .92 : .98;
         push(s, b => skin(b, (u, v, d) => { const X = u * wide + .02 * sin(v * 9 + q.i), Z0 = -v * long + (q.back ? .13 : .04), Zb = -HZ * .60, Z = q.back && Z0 < Zb ? Zb - (Zb - Z0) * .10 : Z0 /* against the stone behind it lies in folds */, ox = max(0, abs(X) - HX), oz = max(0, abs(Z) - HZ), far = ox + oz, o = [0, 0]; into(q, sign(X) * (min(abs(X), HX) + ox * .16), sign(Z) * (min(abs(Z), HZ) + oz * .16), o);
-          const drop = far - .035 * (1 - Math.exp(-far / .035)); return [o[0], max(y + .026 + d * .6 + (Z < Zb ? (Zb - Z0) * .22 : 0) - drop * .96, g(o[0], o[1]) + .008), o[1]]; },
+          const drop = far - .035 * (1 - Math.exp(-far / .035)); return [o[0], max(y + .034 + d * .6 + (Z < Zb ? (Zb - Z0) * .22 : 0) - drop * .96, g(o[0], o[1]) + .008), o[1]]; },
           /* a goat: dark along the back, paler to the belly and the legs, which are the edges */
           (u, v, w) => mix(COAT((q.i % 2 ? .62 : .95) * (.86 + vn82(u * 14 + q.i, v * 14, sd) * .28)), COAT((q.i % 2 ? 1.25 : 2.3) * (.86 + vn82(u * 14, v * 14 + q.i, sd) * .28)), sm(.03, .34, abs(u) + abs(v) * .22)), (u, v, w) => FLESH(.62 + vn82(u * 13, v * 13, 4) * .25)));
       }
