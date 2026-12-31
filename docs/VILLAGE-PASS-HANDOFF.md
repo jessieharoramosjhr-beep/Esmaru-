@@ -61,4 +61,4 @@ Two sorts of stones lie about, and both hung in the air on slopes until 1.14.79.
 
 ## Next
 
-Part 1 of the map is walked and mended but for the list above. [PLACE-PASS.md](PLACE-PASS.md), the guide for the other places, is written, with `tools/place/walk.cjs`. Then throwing (written, off: `?throw=on`; test and arm pictures missing). Jessie plays the village on the phone next and gives this agent another part of the island.
+Part 1 of the map is done (set to done on the map, 31 December); what is left is the list above and row 96b of the work sheet, free to take. Throwing waits there (written, off: `?throw=on`; test and arm pictures missing). [PLACE-PASS.md](PLACE-PASS.md) is the guide for the other places, with `tools/place/walk.cjs`.

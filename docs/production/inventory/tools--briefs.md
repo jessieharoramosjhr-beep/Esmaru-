@@ -167,3 +167,5 @@
 | [tools/briefs/update-2026-12-31i-weather-marks.json](../../../tools/briefs/update-2026-12-31i-weather-marks.json) | 3510 |
 | [tools/briefs/update-2026-12-31j-among-people.json](../../../tools/briefs/update-2026-12-31j-among-people.json) | 2869 |
 | [tools/briefs/update-2026-12-31k-small-things.json](../../../tools/briefs/update-2026-12-31k-small-things.json) | 3767 |
+| [tools/briefs/update-2026-12-31l-seats-and-clay.json](../../../tools/briefs/update-2026-12-31l-seats-and-clay.json) | 2370 |
+| [tools/briefs/update-2026-12-31m-village-words.json](../../../tools/briefs/update-2026-12-31m-village-words.json) | 1631 |
