@@ -2,6 +2,8 @@
 
 How the island’s plants move in the wind, and how they sow themselves. The species are the ones already in the game. Nothing here replaces the dragon tree, the Canary pine, the laurel, the sabina, the spurges, or the other native plants with something else.
 
+**The ten flowers** have a page of their own: [docs/research/FLOWERS.md](research/FLOWERS.md): which month each blooms, what each looks like in bud, open, in seed and dry, how they shut in rain, and what feet, goats, wind and bees do to them (31 Dec 2026).
+
 **The plant brief is `docs/briefs/Esmaru-v1.10-Plant-Brief.pdf`** (Jessie, 25 Dec 2026: "There should also be a plant brief"): what a plant must look like, how it is lit and how it moves, what each one is, and the atlas behind it. This file holds the research and the how.
 
 Art direction for the twelve native organisms and six crops is the field atlas `docs/reference/Esmaru-Canary-Islands-Plant-Reference.pdf` (18 pages; also the back part of the plant brief). Its elevations, scales, palettes and wind notes are targets, not measurements. The PDF has no embedded photographs and no account details. It does name photographers in credits (for example Gerda Arendt, CC0, for the El Pinar pine). Those are citations, so the file is kept in the repo.

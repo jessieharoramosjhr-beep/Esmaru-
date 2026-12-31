@@ -82,6 +82,9 @@ vec3 spring16(vec2 foot,float h,float top){vec3 d=vec3(0.);for(int i=0;i<8;i++){
 /* a raindrop strikes a spray: it dips and comes back up */
 float drop16(float ph,float w,float inst){float t=uTime*1.7+ph*17.+inst*5.,a=floor(t),f=t-a;return -uRn16*w*step(.45,rnd16(vec2(a,ph*91.+inst)))*exp(-f*5.)*sin(f*15.)*.045;}
 float gust16(vec2 p,float t){float s=dot(p,uMo.xy),c=dot(p,vec2(-uMo.y,uMo.x));return smoothstep(-.6,1.2,sin(s*.16-t*.952949+sin(c*.09+t*.125664)*1.2)*.55+sin(s*.41-t*2.094395+c*.11)*.25+sin(s*.043-t*.20944)*.45);}
+/* a flower that was trodden on (055zzzzzzzzl): how flat (15 steps), which way (24) and on what slope (7) are counted in the whole turns of its yaw. Each stalk breaks low down, at its own height, and lies its own way; leaves are pressed */
+vec3 lie16(vec3 p,vec3 f,float yaw,float ph){float K=floor(yaw*.15915494+.0005),lv=mod(K,16.)/15.;if(lv<=0.)return p;float r=floor(K/16.),d=mod(r,24.)*.26179939,s=(floor(r/24.)-3.)*.2,a=d+(fract(ph*5.3)-.5)*1.7,hh=max(p.y-f.y,0.),kn=.012+.045*fract(ph*7.3),b=max(hh-kn,0.),t=lv*(1.30+.24*fract(ph*3.7));
+ p.xz+=vec2(cos(a),sin(a))*b*sin(t)*.94;p.y=f.y+min(hh,kn)*(1.-.72*lv)+b*cos(t)+lv*(.004+.012*ph);p.y+=dot(p.xz-f.xz,vec2(cos(d),sin(d)))*s*lv;return p;}
 vec3 move16(vec3 p,float h,float w,float ph,float ty,float v,float inst,out float gu){
  gu=gust16(p.xz,uTime);float late=gust16(p.xz,uTime-.9),gb=mix(gu,late,uMw.z),k=iB.y,th=inst*6.2832+uMw.w;vec2 wd=uMo.xy,pw=vec2(-wd.y,wd.x);
  float u=clamp(h/max(uMo.w*k,.05),0.,1.3),tr=pow(max(u,.0005),uMv.y)*uMv.x*k,hold=.3+uMw.y*gu;
@@ -95,7 +98,7 @@ vec3 move16(vec3 p,float h,float w,float ph,float ty,float v,float inst,out floa
 const LEAFVS16 = `precision highp float;attribute vec3 aPos,aNor,aCol;attribute vec4 iA,iB,iC;uniform mat4 uVP;uniform vec3 uCam,uLkF;uniform vec4 uHt,uPk9,uSw,uTip,uLy9;uniform vec2 uPu9[4];
 varying vec3 vUv;varying vec4 vK,vTi,vMo;
 ${MOVE16}void main(){float c=cos(iA.w),s=sin(iA.w);vec3 ci=floor(aCol+.0005),cf=clamp((aCol-ci)/.96,0.,1.);float w=max(length(aNor)-1.,0.),inst=rnd16(iA.xz);
- vec3 q=aPos*iB.xyz;if(uPk9.w>0.)q.y*=1.-smoothstep(uPk9.w*.62,uPk9.w,length(iA.xz-uCam.xz));/* the sward (055zzzzzzw) sinks into the ground picture at its rim */float h=max(q.y,0.);vec3 wp=vec3(c*q.x+s*q.z,q.y,-s*q.x+c*q.z)+iA.xyz;float gu,li=iB.w;if(uPk9.w>0.){float ga=floor(iB.w/64.);wp.y+=dot(wp.xz-iA.xz,(vec2(ga,iB.w-ga*64.)-32.)/24.);li=1.;}wp+=move16(wp,h,w,cf.z,ci.z,ci.y,inst,gu);wp+=spring16(iA.xz,h,uMo.w*iB.y);if(uRn16>0.)wp.y+=drop16(cf.z,w*step(.5,ci.z),inst);
+ vec3 q=aPos*iB.xyz;if(uPk9.w>0.)q.y*=1.-smoothstep(uPk9.w*.62,uPk9.w,length(iA.xz-uCam.xz));/* the sward (055zzzzzzw) sinks into the ground picture at its rim */float h=max(q.y,0.);vec3 wp=vec3(c*q.x+s*q.z,q.y,-s*q.x+c*q.z)+iA.xyz;float gu,li=iB.w;if(uPk9.w>0.){float ga=floor(iB.w/64.);wp.y+=dot(wp.xz-iA.xz,(vec2(ga,iB.w-ga*64.)-32.)/24.);li=1.;}wp+=move16(wp,h,w,cf.z,ci.z,ci.y,inst,gu);wp+=spring16(iA.xz,h,uMo.w*iB.y);if(uRn16>0.)wp.y+=drop16(cf.z,w*step(.5,ci.z),inst);if(uPk9.w<-.5)wp=lie16(wp,iA.xyz,iA.w,cf.z);
  if(uPk9.x>0.){for(int k9=0;k9<4;k9++){vec2 dp9=wp.xz-uPu9[k9];float dd9=length(dp9);float l9=uLy9[k9],r9=uPk9.y*max(iB.x,.7)*(1.+.5*l9);if(dd9<r9){float f9=(r9-dd9)/r9;f9=f9*f9*(3.-2.*f9);float hh9=clamp(q.y/uPk9.z,0.,1.);wp.xz+=dp9/(dd9+.05)*f9*uPk9.x*hh9;wp.y-=f9*uPk9.x*.3*hh9*hh9+l9*min(1.,f9*2.2)*h*.84;/* a body lies on it: pressed flat, not only parted */}}}
  if(uHt.x>0.){vec2 to=uCam.xz-iA.xz;float dl=length(to)+.001;float seen=dot(normalize(iA.xyz+vec3(0.,2.,0.)-uCam),uLkF);float lean=uHt.x*smoothstep(.86,.3,seen)*smoothstep(46.,8.,dl);float tw=step(.9,fract(sin(floor(uTime*2.3+iA.x*1.7)*12.9898+iA.z*.31)*43758.5453));wp.xz+=to/dl*h*h*.022*lean+vec2(.7,.45)*h*h*.012*tw*uHt.x*sin(uTime*31.+iA.x);}
  vec3 nq=aNor/max(abs(iB.xyz),vec3(.001));vec3 n=normalize(vec3(c*nq.x+s*nq.z,nq.y,-s*nq.x+c*nq.z));
@@ -126,7 +129,7 @@ const LEAFMAIN16 = cloud => `void main(){
  vec3 V=uL116Cam-vL116W;float D=vMo.w;vec3 dX=dFdx(vL116W),dY=dFdy(vL116W);vec2 ux=dFdx(vUv.xy),uy=dFdy(vUv.xy);
  V/=max(length(V),.001);vec3 F=cross(dX,dY);F/=max(length(F),1e-9);if(dot(F,V)<0.)F=-F;float ed=on?dot(F,V):1.;
  /* a spray seen from its edge would show as a line, and one against the lens as a wall: both thin away */
- if(t.a<.5+.42*max(uEg,0.)*smoothstep(.3,.07,ed)+.55*step(-.5,uEg)*smoothstep(1.4,.5,D))discard; /* but a spine (uEg -1) stays however close you put your eye */
+ if(t.a<.5+.42*max(uEg,0.)*smoothstep(.3,.07,ed)+.55*step(-.5,uEg)*smoothstep(1.4,.5,D)+.5*step(uEg,-1.5)*step(.25,vUv.x)*step(.125,vUv.y)*step(vUv.y,.375)*smoothstep(.40,.12,ed))discard; /* but a spine (uEg -1) stays however close you put your eye */
  /* colour: the sheet, this tree's own shade of green, this spray's age, the season */
  float dr=vK.y;vec3 al=t.rgb*t.rgb*.86*uLm.w*vTi.rgb;al*=mix(vec3(.9,.97,.92),vec3(1.1,1.03,.95),vMo.z)*mix(1.1,.9,fract(dr*5.7+vK.z*2.3));
  float lu=dot(al,vec3(.3,.59,.11));al=mix(al,uYg.rgb*(.25+lu*4.2/uLm.w),(1.-smoothstep(uYg.w*.4,uYg.w+.02,dr))*.62*step(.001,uYg.w));
@@ -148,9 +151,11 @@ const LEAFMAIN16 = cloud => `void main(){
  /* rain, and dew at dawn: a film of water darkens a leaf and shines; close by it stands in beads that each catch the light */
  float wt=clamp(uWt16.x*mix(.45,1.,op)+uWt16.y*smoothstep(1.7,.2,vUv.z)*(.35+.65*up),0.,1.),bead=0.;vec3 Nb=Nl;
  if(wt>.02){al*=1.-.30*wt*(1.-.5*step(uEg,-.5));if(D<4.&&uEg>-.5){vec2 g=vUv.xy*vec2(2048.,1024.)/6.5,c=floor(g),q=fract(g)-.5;float h1=wh16(c),r=.10+.30*wh16(c+7.)*wt;q-=(vec2(wh16(c+3.),wh16(c+5.))-.5)*.4;float l=length(q)/r;if(h1<.5*wt&&l<1.){bead=(1.-smoothstep(.75,1.,l))*smoothstep(4.,2.2,D);Nb=normalize(Nl+(T16*q.x+U16*q.y)/r*1.5);al*=1.-.25*bead;}}}
+ /* a petal lets its own colour through, not green (uEg -2: the flowers, 055zzzzzzzzk) */
+ float pe16=step(uEg,-1.5)*(1.-smoothstep(.0,.05,t.g-max(t.r,t.b)));{float pk=pe16*smoothstep(.40,.72,max(t.r,t.b))*(1.-dk);al=max(vec3(0.),mix(vec3(dot(al,vec3(.3,.59,.11))),al,1.+.32*pk))*(1.+.30*pk);}/* and it throws back several times the light a blade of grass does */TH=mix(TH,vec3(dot(TH,vec3(.33))),pe16);
  vec3 lit=max(E,A)+PT+TH+vec3(1.,.62,.32)*.3*(on?uL116Fl:1.)*vTi.w;
- vec3 col=al*lit*.97+(al*vec3(1.15,1.5,.42)+vec3(.006,.012,0.)*(1.-dk))*TR;
- if(on){vec3 Hv=normalize(L+V),Ng=normalize(mix(N,Nl,.6));float g=uLs.y*pow(max(dot(Ng,Hv),0.),uLs.z)*(1.-.8*dk)/(1.+D*.035),fz=pow(1.-clamp(dot(N,V),0.,1.),4.)*uLs.w;col+=S0*(SC*g*sv*f.a*1.1+Fs*fz*ao*.3);
+ vec3 col=al*lit*.97+mix(al*vec3(1.15,1.5,.42)+vec3(.006,.012,0.)*(1.-dk),al*vec3(1.25,1.12,.96),pe16)*TR;
+ if(on){vec3 Hv=normalize(L+V),Ng=normalize(mix(N,Nl,.6));float g=uLs.y*pow(max(dot(Ng,Hv),0.),uLs.z)*(1.-.8*dk)/(1.+D*.035),fz=pow(1.-clamp(dot(N,V),0.,1.),4.)*uLs.w;col+=S0*(SC*g*sv*f.a*1.1+Fs*fz*ao*.3)*(1.-.65*pe16);
   if(wt>.02){float w1=pow(max(dot(Ng,Hv),0.),70.),fw=.03+.5*pow(1.-clamp(dot(Ng,V),0.,1.),5.);col+=S0*wt*(SC*w1*sv*.55/(1.+D*.05)+Fs*fw*ao*(.12+.3*uWt16.x))*(1.-bead);if(bead>0.)col+=S0*bead*(SC*pow(max(dot(Nb,Hv),0.),160.)*(.15+.85*sv)*2.6+Fs*(.04+.4*pow(1.-clamp(dot(Nb,V),0.,1.),3.))*.6);}}
  gl_FragColor=vec4(post(col,D),1.);}`;
 /* a dragon tree's skin (uBr.w 2). [S] every leaf that ever grew on a stem leaves its scar: long flat lenses that go round it in a slanting net, each with a lip above.
@@ -231,7 +236,7 @@ function leaf16Rec(name, M) {
 function leaf16Year(R, L) {
   if (R.frame === LW16.frame) return; R.frame = LW16.frame; const Y = R.Y, y = LW16.y; R.swap = Y && Y.swap && !R.own ? year16(y, Y.swap) : 0; R.y = Y && Y.yg ? year16(y, Y.yg) : 0; R.dr = Y && Y.dry ? year16(y, Y.dry) : 0;
   if (L.key === 'grass' || L.key === 'flower') R.dr = L.key === 'flower' ? .06 : Math.min(.92, .12 + .8 * (typeof G119 !== 'undefined' && G119.dry != null ? G119.dry : .4));
-  else if (L.key === 'cereal') R.dr = [0, .02, .16, .97, 1][L.st ?? 3]; else if (L.key === 'dead' || L.key === 'straw') R.dr = 1; else if (L.key === 'orchil') R.dr = .1; if (R.own && L.key !== 'almond') { R.dr = L.key === 'fig' && y > .6 && y < .84 ? .7 : 0; }
+  else if (L.key === 'cereal') R.dr = [0, .02, .16, .97, 1][L.st ?? 3]; else if (L.key === 'dead' || L.key === 'straw') R.dr = 1; else if (L.key === 'orchil') R.dr = .1; else if (L.key === 'flo') R.dr = .35; if (R.own && L.key !== 'almond') { R.dr = L.key === 'fig' && y > .6 && y < .84 ? .7 : 0; }
 }
 let leaf16Clock = -1;
 function leaf16Frame() {
@@ -260,10 +265,11 @@ function leaf16Gather() {
   return o;
 }
 function leaf16Set(u, leaf, M, R) {
-  const L = M.leaf16, K = R.K; leaf16Year(R, L); leaf16Move(u, R); const P = M.push; gl.uniform4f(u.uPk9, P ? P[0] : 0, P ? P[1] : 0, P ? P[2] : 1, 0); if (u.uHt) gl.uniform4f(u.uHt, typeof treeHaunt831 === 'function' && HAUNT16.has(L.key) ? treeHaunt831('pine82') : 0, 0, 0, 0);
+  const L = M.leaf16, K = R.K; leaf16Year(R, L); leaf16Move(u, R); const P = M.push; gl.uniform4f(u.uPk9, P ? P[0] : 0, P ? P[1] : 0, P ? P[2] : 1, L.key === 'flo' ? -1 : 0); if (u.uHt) gl.uniform4f(u.uHt, typeof treeHaunt831 === 'function' && HAUNT16.has(L.key) ? treeHaunt831('pine82') : 0, 0, 0, 0);
     if (leaf) { const l = K.ls; gl.uniform4f(u.uLs, l[0], l[1], l[2], l[3]); gl.uniform4f(u.uLm, K.ln, K.sp, LW16.still ? 0 : Math.min(1, R.W.flutter * 7) * LW16.wind, R.gain); gl.uniform4f(u.uDy, R.dry[0], R.dry[1], R.dry[2], R.dr); gl.uniform4f(u.uYg, R.yg[0], R.yg[1], R.yg[2], R.y); gl.uniform1f(u.uEg, K.eg ?? 1); }
     else { const b = K.bk; gl.uniform4f(u.uBs, b.s[0], b.s[1], b.s[2], b.s[3]); gl.uniform4f(u.uBr, b.r, b.m || 0, b.f || 0, b.k || 0); gl.uniform3f(u.uBa, R.ba[0], R.ba[1], R.ba[2]); gl.uniform3f(u.uBb, R.bb[0], R.bb[1], R.bb[2]); }
 }
+function leaf16Sheet(s, u) { s = s || LEAF16; gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, s.form); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, s.tex); gl.uniform1f(u.uQ16, s.form ? 1 : 0); }
 function leaf16Pass(pr, leaf, sk, amb, fogNear, fogFar, fogCol) {
   const u = pr.u, A = pr.a, ext = IB.ext, q = S.quality ?? 1; gl.useProgram(pr.p); enableAttrs(A.aPos, A.aNor, A.aCol, A.iA, A.iB, A.iC);
   gl.uniformMatrix4fv(u.uVP, false, mVP); gl.uniform3f(u.uCam, camEx, camEy, camEz); gl.uniform3fv(u.uSkyCol, sk.sc); gl.uniform1f(u.uSkyLevel, sk.lvl); gl.uniform1f(u.uAmb, amb); setFogU(pr, fogNear, fogFar, fogCol); gl.uniform1f(u.uTime, LW16.t);
@@ -272,14 +278,16 @@ function leaf16Pass(pr, leaf, sk, amb, fogNear, fogFar, fogCol) {
   if (leaf) { gl.uniform1i(u.uLeaf16, 0); if (u.uForm16) gl.uniform1i(u.uForm16, 2); gl.uniform1f(u.uQ16, LEAF16.form ? 1 : 0); gl.uniform1f(u.uTs, LW16.t); } else gl.uniform1i(u.uBark16, 0);
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, leaf ? LEAF16.tex : LEAF16.bark);
   if (leaf) { gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, LEAF16.form); gl.activeTexture(gl.TEXTURE0); }
-  for (const a of [A.iA, A.iB, A.iC]) ext.vertexAttribDivisorANGLE(a, 1);
+  for (const a of [A.iA, A.iB, A.iC]) ext.vertexAttribDivisorANGLE(a, 1); let sheet = null;
   for (let i = 0; i < LW16.n; i++) {
-    const M = LW16.nm[i], n0 = leaf ? M.n0 : 0, n = leaf ? M.n - M.n0 : M.n0; if (n <= 0) continue; const R = leaf16Rec(M.lname, M); leaf16Set(u, leaf, M, R);
+    const M = LW16.nm[i], n0 = leaf ? M.n0 : 0, n = leaf ? M.n - M.n0 : M.n0; if (n <= 0) continue;
+    /* a mesh with a picture sheet of its own (the flowers, 055zzzzzzzzk) */
+    if (leaf && (M.leaf16.sheet || null) !== sheet) leaf16Sheet(sheet = M.leaf16.sheet || null, u); const R = leaf16Rec(M.lname, M); leaf16Set(u, leaf, M, R);
     gl.bindBuffer(gl.ARRAY_BUFFER, M.buf); gl.vertexAttribPointer(A.aPos, 3, gl.FLOAT, false, 36, 0); if (A.aNor !== undefined) gl.vertexAttribPointer(A.aNor, 3, gl.FLOAT, false, 36, 12); gl.vertexAttribPointer(A.aCol, 3, gl.FLOAT, false, 36, 24);
     const o = LW16.off[i] * 48; gl.bindBuffer(gl.ARRAY_BUFFER, LW16.buf); gl.vertexAttribPointer(A.iA, 4, gl.FLOAT, false, 48, o); gl.vertexAttribPointer(A.iB, 4, gl.FLOAT, false, 48, o + 16); gl.vertexAttribPointer(A.iC, 4, gl.FLOAT, false, 48, o + 32);
     ext.drawArraysInstancedANGLE(gl.TRIANGLES, n0, n, LW16.cnt[i]); LW16.st.tris += n / 3 * LW16.cnt[i];
   }
-  if (TT.fall.length) leaf16Falls(pr, leaf);
+  if (leaf && sheet) leaf16Sheet(null, u); if (TT.fall.length) leaf16Falls(pr, leaf);
   for (const a of [A.iA, A.iB, A.iC]) ext.vertexAttribDivisorANGLE(a, 0);
 }
 { const old = ib82Flush; ib82Flush = function (sk, amb, fogNear, fogFar, fogCol) {

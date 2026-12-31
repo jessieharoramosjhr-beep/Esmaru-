@@ -2,6 +2,8 @@
 
 [G] These climate sources guide the fictional Caribbean and Canary island blend in [Esmaru in 1495](ISLAND-1495.md). Keep the seasonal winds and swell.
 
+Which wild flowers bloom in which month, counted from 121,432 sightings on the islands: [docs/research/FLOWERS.md](research/FLOWERS.md) (31 Dec 2026).
+
 These are the sources behind `055zzd-living-web.js` (WEB16) and the waves that follow it (MORTAL16, SICK16, ROT16, the
 BG3 layer). Tags in the code and the plan:
 - **[S]** sourced;

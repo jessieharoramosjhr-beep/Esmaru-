@@ -13,7 +13,7 @@
 | [docs/BODY-PHYSICS.md](../../BODY-PHYSICS.md) | 45835 |
 | [docs/BODY-SHAPE.md](../../BODY-SHAPE.md) | 26223 |
 | [docs/BURIAL.md](../../BURIAL.md) | 15218 |
-| [docs/CANARY-YEAR.md](../../CANARY-YEAR.md) | 16273 |
+| [docs/CANARY-YEAR.md](../../CANARY-YEAR.md) | 16425 |
 | [docs/CANOE.md](../../CANOE.md) | 4411 |
 | [docs/CARRY-BATH-WARDROBE-PETS.md](../../CARRY-BATH-WARDROBE-PETS.md) | 3587 |
 | [docs/CAVE-DIALOGUE.md](../../CAVE-DIALOGUE.md) | 12076 |
@@ -86,10 +86,10 @@
 | [docs/PALE-FEEDING.md](../../PALE-FEEDING.md) | 8258 |
 | [docs/PALE-PERFORMANCE.md](../../PALE-PERFORMANCE.md) | 10066 |
 | [docs/PERFORMANCE-MISTAKES.md](../../PERFORMANCE-MISTAKES.md) | 39184 |
-| [docs/PERFORMANCE.md](../../PERFORMANCE.md) | 50248 |
+| [docs/PERFORMANCE.md](../../PERFORMANCE.md) | 51296 |
 | [docs/PHOTO-MODE.md](../../PHOTO-MODE.md) | 32520 |
 | [docs/PLACE-SOUND.md](../../PLACE-SOUND.md) | 4631 |
-| [docs/PLANTS.md](../../PLANTS.md) | 52560 |
+| [docs/PLANTS.md](../../PLANTS.md) | 52818 |
 | [docs/RIVER-BATHING.md](../../RIVER-BATHING.md) | 5051 |
 | [docs/ROCKSTAR-STANDARD.md](../../ROCKSTAR-STANDARD.md) | 13780 |
 | [docs/RUNNING.md](../../RUNNING.md) | 31245 |
@@ -106,7 +106,7 @@
 | [docs/THE-SISTERS.md](../../THE-SISTERS.md) | 20039 |
 | [docs/THE-WEIGHT-OF-A-NAME.md](../../THE-WEIGHT-OF-A-NAME.md) | 5730 |
 | [docs/VILLAGE-DAY.md](../../VILLAGE-DAY.md) | 6029 |
-| [docs/VILLAGE-PASS-HANDOFF.md](../../VILLAGE-PASS-HANDOFF.md) | 4916 |
+| [docs/VILLAGE-PASS-HANDOFF.md](../../VILLAGE-PASS-HANDOFF.md) | 5356 |
 | [docs/VILLAGE-REALISM.md](../../VILLAGE-REALISM.md) | 30222 |
 | [docs/VOICE-LINES-WANTED.md](../../VOICE-LINES-WANTED.md) | 14622 |
 | [docs/WATER-FOOD.md](../../WATER-FOOD.md) | 7545 |
@@ -119,4 +119,4 @@
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
 | [docs/opening-music.md](../../opening-music.md) | 2970 |
 | [docs/raid-four-80.md](../../raid-four-80.md) | 2833 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 136479 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 137657 |

@@ -44,7 +44,9 @@ const CELL16 = (() => {
   return C;
 })();
 /* ---------- the modelling kit. x to the right, y up, z toward the eye, all in pixels of the sheet ---------- */
-function leaf16Kit() {
+/* cells, out: a sheet of its own can be made with the same tools (the flowers, 055zzzzzzzzk): where its pictures sit, and where the result goes */
+function leaf16Kit(cells) {
+  const CE = cells || CELL16;
   let D = new Float32Array(12 * 190000), n = 0, sd = 1, X0 = 0, Y0 = 0; const jobs = [], sin = Math.sin, cos = Math.cos;
   const R = () => { sd = sd + 0x6D2B79F5 | 0; let t = Math.imul(sd ^ sd >>> 15, 1 | sd); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const nz = v => { const l = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
@@ -55,8 +57,8 @@ function leaf16Kit() {
   const V = (p, q, f, c, k, a, b, kd) => { if (n + 12 > D.length) { const e = new Float32Array(D.length * 2); e.set(D); D = e; } D[n] = X0 + p[0]; D[n + 1] = Y0 - p[1]; D[n + 2] = p[2]; D[n + 3] = q[0] * f; D[n + 4] = q[1] * f; D[n + 5] = q[2] * f; D[n + 6] = c[0] * k; D[n + 7] = c[1] * k; D[n + 8] = c[2] * k; D[n + 9] = a; D[n + 10] = b; D[n + 11] = kd; n += 12; };
   const cell = (name, seed, lie, fn) => jobs.push([name, seed, lie, fn]);
   /* the pictures are modelled and taken a few at a time, one half of the sheet and then the other, so a phone never holds more than some ten megabytes of leaves */
-  const run = out => { const half = j => CELL16[j[0]][0] >= 1024 ? 1 : 0; let side = 0, sum = 0, runs = []; const give = () => { if (n) out(D.subarray(0, n), runs, side); sum += n; n = 0; runs = []; };
-    for (const j of jobs.sort((a, b) => half(a) - half(b))) { const [name, seed, lie, fn] = j, c = CELL16[name]; if (half(j) !== side || n > 12 * 85000) give(); side = half(j); const from = n / 12; sd = seed * 7919 + 13; X0 = lie ? c[0] : c[0] + c[2] / 2; Y0 = lie === 2 ? c[1] + c[3] / 2 : c[1] + c[3]; fn(c[2], c[3]); runs.push([from, n / 12 - from, c, name]); } give(); return sum / 36; };
+  const run = out => { const half = j => CE[j[0]][0] >= 1024 ? 1 : 0; let side = 0, sum = 0, runs = []; const give = () => { if (n) out(D.subarray(0, n), runs, side); sum += n; n = 0; runs = []; };
+    for (const j of jobs.sort((a, b) => half(a) - half(b))) { const [name, seed, lie, fn] = j, c = CE[name]; if (half(j) !== side || n > 12 * 85000) give(); side = half(j); const from = n / 12; sd = seed * 7919 + 13; X0 = lie ? c[0] : c[0] + c[2] / 2; Y0 = lie === 2 ? c[1] + c[3] / 2 : c[1] + c[3]; fn(c[2], c[3]); runs.push([from, n / 12 - from, c, name]); } give(); return sum / 36; };
   const curve = (p, d, L, g, b, m) => { const P = [p]; let e = nz(d), q = p; for (let i = 0; i < m; i++) { if (b) e = nz(ad(e, g, b / m)); q = ad(q, e, L / m); P.push(q); } return P; };
   const at = (P, t) => { const f = Math.min(P.length - 1.001, Math.max(0, t * (P.length - 1))), i = Math.floor(f), a = P[i], b = P[i + 1]; return { p: mx(a, b, f - i), d: nz(ad(b, a, -1)) }; };
   /* square to d, at angle f round it */
@@ -89,7 +91,7 @@ function leaf16Kit() {
   const hand = (p, d, u, r, c, o) => { const e = nz(d), s = nz(cr(e, u)), up = cr(s, e), M = o.m || 44, H = ad(p, e, r * .32), lob = o.lob, f = up[2] < 0 ? -1 : 1, cl = f < 0 ? o.back : c, pt = (a, q) => { const x = cos(a) * q, y = sin(a) * q; let best = 9, bi = 0; lob.forEach(([la], i) => { const z = Math.abs(a - la); if (z < best) { best = z; bi = i; } }); const da = a - lob[bi][0], z = q * (.16 * Math.abs(da) - .14 * q / r) * 1.1; return { p: [H[0] + e[0] * x + s[0] * y + up[0] * z, H[1] + e[1] * x + s[1] * y + up[1] * z, H[2] + e[2] * x + s[2] * y + up[2] * z], n: nz([up[0] - s[0] * da * .5 + e[0] * .25 * q / r, up[1] - s[1] * da * .5 + e[1] * .25 * q / r, up[2] - s[2] * da * .5 + e[2] * .25 * q / r]) }; };
     let q0 = null; for (let i = 0; i <= M; i++) { const a = -2.9 + 5.8 * i / M; let q = o.sinus, w = 0; for (const [la, ll] of lob) { const z = (a - la) / o.fat, k = Math.exp(-Math.pow(Math.abs(z), o.blunt)); if (k * (ll - o.sinus) > w) w = k * (ll - o.sinus); } q = (q + w) * r * (1 + (o.teeth || 0) * sin(a * 30)); if (Math.abs(a) > 2.5) q *= 1 - (Math.abs(a) - 2.5) * 1.6; const x = pt(a, Math.max(.05 * r, q)), y = pt(a, Math.max(.03 * r, q * .5)); if (q0) { const kk = o.k || 1; for (const [A, na, ra] of [[H, up, 0], [q0[1].p, q0[1].n, .5], [y.p, y.n, .5], [q0[1].p, q0[1].n, .5], [q0[0].p, q0[0].n, 1], [x.p, x.n, 1], [q0[1].p, q0[1].n, .5], [x.p, x.n, 1], [y.p, y.n, .5]]) V(A, na, f, cl, kk * (1.04 - .1 * ra), .5, ra, f < 0 ? 5.5 : 5); } q0 = [x, y]; }
     for (const [la, ll] of lob) { const a = pt(la, r * ll * .5), b = pt(la, r * ll * .9), lift = ad([0, 0, 0], up, f * .7); cord([ad(ad(p, e, r * .04), lift, 1), ad(a.p, lift, 1), ad(b.p, lift, 1)], r * .02, r * .006, o.vein, { kd: 2, k: o.k }); } };
-  return { R, nz, ad, cr, mx, tone, cell, curve, at, round, W, blade, cord, wood, pin, ball, hand, run };
+  return { V, R, nz, ad, cr, mx, tone, cell, curve, at, round, W, blade, cord, wood, pin, ball, hand, run };
 }
 /* ---------- every spray in the brief ---------- */
 function leaf16Shapes() {
@@ -198,8 +200,8 @@ function leaf16Shapes() {
 }
 /* every level is made from the one before by whole leaves of colour (clear texels do not count), then each cut-out is thickened until it
    covers as much of its square as the full-size one. Last, colour is spread under the clear parts so edges never go dark */
-function leaf16Mips(px, W, H) {
-  const lv = [{ d: px, w: W, h: H }], cells = Object.values(CELL16), k0 = W / 2048, base = cells.map(c => { let n = 0, t = 0; const x1 = Math.round((c[0] + c[2]) * k0), y1 = Math.round((c[1] + c[3]) * k0); for (let y = Math.round(c[1] * k0); y < y1; y++) for (let x = Math.round(c[0] * k0); x < x1; x++) { t++; if (px[(x + y * W) * 4 + 3] >= 128) n++; } return n / t; });
+function leaf16Mips(px, W, H, CE) {
+  const lv = [{ d: px, w: W, h: H }], cells = Object.values(CE || CELL16), k0 = W / 2048, base = cells.map(c => { let n = 0, t = 0; const x1 = Math.round((c[0] + c[2]) * k0), y1 = Math.round((c[1] + c[3]) * k0); for (let y = Math.round(c[1] * k0); y < y1; y++) for (let x = Math.round(c[0] * k0); x < x1; x++) { t++; if (px[(x + y * W) * 4 + 3] >= 128) n++; } return n / t; });
   const raw = [px]; let w = W, h = H; const hist = new Uint32Array(256);
   while (w > 1 || h > 1) { const s = raw[raw.length - 1], w2 = Math.max(1, w >> 1), h2 = Math.max(1, h >> 1), d = new Uint8Array(w2 * h2 * 4), sx = w > 1 ? 1 : 0, sy = h > 1 ? w : 0;
     for (let y = 0; y < h2; y++) for (let x = 0; x < w2; x++) { const i = ((x << (w > 1 ? 1 : 0)) + (y << (h > 1 ? 1 : 0)) * w) * 4, a = i, b = i + sx * 4, c = i + sy * 4, e = c + sx * 4, A = s[a + 3], Bb = s[b + 3], C = s[c + 3], E = s[e + 3], T = A + Bb + C + E, o = (x + y * w2) * 4; if (T) { d[o] = (s[a] * A + s[b] * Bb + s[c] * C + s[e] * E) / T; d[o + 1] = (s[a + 1] * A + s[b + 1] * Bb + s[c + 1] * C + s[e + 1] * E) / T; d[o + 2] = (s[a + 2] * A + s[b + 2] * Bb + s[c + 2] * C + s[e + 2] * E) / T; d[o + 3] = T >> 2; } }
@@ -275,14 +277,15 @@ void main(){vec4 c=texture2D(uC,vU);if(c.a<.01){gl_FragColor=uMode>.5&&uMode<1.5
  if(uMode<.5)gl_FragColor=vec4(c.rgb/c.a,c.a);
  else if(uMode<1.5)gl_FragColor=vec4(f.rg,f.a,ao);
  else{vec2 n=f.rg*2.-1.;float nz=sqrt(max(0.,1.-dot(n,n)));gl_FragColor=vec4(c.rgb/c.a*(.45+.62*max(0.,n.y*.55+nz*.72))*(.35+.65*ao),c.a);}}`;
-function leaf16Shoot(K, W, H) {
+function leaf16Shoot(K, W, H, out) {
+  const LEAF = out || LEAF16;
   const k = W / 2048, SS = 2, TW = W / 2, mk = typeof L116 !== 'undefined' && L116.mk0 ? L116.mk0 : mkProg, G = gl, st = 48;
   const was = [G.getParameter(G.FRAMEBUFFER_BINDING), G.getParameter(G.VIEWPORT), G.getParameter(G.CURRENT_PROGRAM), G.isEnabled(G.BLEND), G.isEnabled(G.DEPTH_TEST), G.isEnabled(G.CULL_FACE), G.isEnabled(G.SCISSOR_TEST), G.getParameter(G.DEPTH_FUNC), G.getParameter(G.DEPTH_WRITEMASK), G.getParameter(G.COLOR_CLEAR_VALUE), G.getParameter(G.RENDERBUFFER_BINDING)];
   const texN = (w, h, f) => { const t = G.createTexture(); G.bindTexture(G.TEXTURE_2D, t); G.texImage2D(G.TEXTURE_2D, 0, G.RGBA, w, h, 0, G.RGBA, G.UNSIGNED_BYTE, null); for (const [a, v] of [[G.TEXTURE_MIN_FILTER, f], [G.TEXTURE_MAG_FILTER, f], [G.TEXTURE_WRAP_S, G.CLAMP_TO_EDGE], [G.TEXTURE_WRAP_T, G.CLAMP_TO_EDGE]]) G.texParameteri(G.TEXTURE_2D, a, v); return t; };
   const progs = []; let A, B, C, F, fbo, rb, buf, quad, now = -1; const px = new Uint8Array(W * H * 4);
   const fb = t => { G.bindFramebuffer(G.FRAMEBUFFER, fbo); G.framebufferTexture2D(G.FRAMEBUFFER, G.COLOR_ATTACHMENT0, G.TEXTURE_2D, t, 0); };
   try {
-    G.activeTexture(G.TEXTURE0); A = texN(TW * SS, H * SS, G.LINEAR); B = texN(TW * SS, H * SS, G.LINEAR); C = texN(W, H, G.LINEAR); F = LEAF16.sm ? null : texN(W, H, G.LINEAR); G.bindTexture(G.TEXTURE_2D, null);
+    G.activeTexture(G.TEXTURE0); A = texN(TW * SS, H * SS, G.LINEAR); B = texN(TW * SS, H * SS, G.LINEAR); C = texN(W, H, G.LINEAR); F = LEAF.sm ? null : texN(W, H, G.LINEAR); G.bindTexture(G.TEXTURE_2D, null);
     fbo = G.createFramebuffer(); rb = G.createRenderbuffer(); G.bindRenderbuffer(G.RENDERBUFFER, rb); G.renderbufferStorage(G.RENDERBUFFER, G.DEPTH_COMPONENT16, TW * SS, H * SS); buf = G.createBuffer(); quad = G.createBuffer(); G.bindBuffer(G.ARRAY_BUFFER, quad); G.bufferData(G.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1]), G.STATIC_DRAW);
     const pc = mk(LEAF16_VS, LEAF16_COL), pf = mk(LEAF16_VS, LEAF16_FORM), ps = mk('attribute vec2 aQ;varying vec2 vU;void main(){vU=aQ*.5+.5;gl_Position=vec4(aQ,0.,1.);}', LEAF16_SET); progs.push(pc, pf, ps);
     G.disable(G.BLEND); G.disable(G.CULL_FACE); G.depthFunc(G.LEQUAL); G.depthMask(true);
@@ -294,21 +297,21 @@ function leaf16Shoot(K, W, H) {
       for (const [mode, t] of F ? [[0, C], [1, F]] : [[2, C]]) { fb(t); G.viewport(side * TW, 0, TW, H); G.uniform1f(ps.u.uMode, mode); G.drawArrays(G.TRIANGLES, 0, 6); }
       G.activeTexture(G.TEXTURE1); G.bindTexture(G.TEXTURE_2D, w1); G.activeTexture(G.TEXTURE0); G.bindTexture(G.TEXTURE_2D, null);
     };
-    LEAF16.tris = K.run((D, runs, side) => {
+    LEAF.tris = K.run((D, runs, side) => {
       const first = side !== now; if (first && now >= 0) settle(now); now = side; G.bindBuffer(G.ARRAY_BUFFER, buf); G.bufferData(G.ARRAY_BUFFER, D, G.STREAM_DRAW);
       for (const [pr, t] of [[pc, A], [pf, B]]) { aim(t, first); G.enable(G.SCISSOR_TEST); G.useProgram(pr.p); G.uniform4f(pr.u.uT, side * 1024, 0, 2 / 1024, 2 / 1024); if (pr.u.uSS) G.uniform1f(pr.u.uSS, SS * k); const At = pr.a, has = [['aPos', 0], ['aNor', 12], ['aCol', 24], ['aUV', 36]].filter(q => At[q[0]] !== undefined); enableAttrs(...has.map(q => At[q[0]])); G.bindBuffer(G.ARRAY_BUFFER, buf); for (const [n, o] of has) G.vertexAttribPointer(At[n], 3, G.FLOAT, false, st, o);
         for (const [from, n, c] of runs) { const m = SS * k; G.scissor((c[0] - side * 1024 + 1) * m, (c[1] + (c[1] % 256 === 128 || c[1] === 0 ? 1 : 0)) * m, (c[2] - 2) * m, (c[3] - 1) * m); G.drawArrays(G.TRIANGLES, from, n); } }
     });
     settle(now);
     fb(C); G.pixelStorei(G.PACK_ALIGNMENT, 1); G.readPixels(0, 0, W, H, G.RGBA, G.UNSIGNED_BYTE, px);
-    if (F) { G.bindFramebuffer(G.FRAMEBUFFER, was[0]); G.bindTexture(G.TEXTURE_2D, F); G.generateMipmap(G.TEXTURE_2D); G.texParameteri(G.TEXTURE_2D, G.TEXTURE_MIN_FILTER, G.LINEAR_MIPMAP_LINEAR); } LEAF16.form = F; F = null; return px;
+    if (F) { G.bindFramebuffer(G.FRAMEBUFFER, was[0]); G.bindTexture(G.TEXTURE_2D, F); G.generateMipmap(G.TEXTURE_2D); G.texParameteri(G.TEXTURE_2D, G.TEXTURE_MIN_FILTER, G.LINEAR_MIPMAP_LINEAR); } LEAF.form = F; F = null; return px;
   } finally {
     if (was[6]) G.enable(G.SCISSOR_TEST); else G.disable(G.SCISSOR_TEST); G.bindFramebuffer(G.FRAMEBUFFER, was[0]); G.bindRenderbuffer(G.RENDERBUFFER, was[10]); G.viewport(...was[1]); G.useProgram(was[2]); if (was[3]) G.enable(G.BLEND); if (was[4]) G.enable(G.DEPTH_TEST); else G.disable(G.DEPTH_TEST); if (was[5]) G.enable(G.CULL_FACE); G.depthFunc(was[7]); G.depthMask(was[8]); G.clearColor(...was[9]);
     for (const t of [A, B, C, F]) if (t) G.deleteTexture(t); if (fbo) G.deleteFramebuffer(fbo); if (rb) G.deleteRenderbuffer(rb); if (buf) G.deleteBuffer(buf); if (quad) G.deleteBuffer(quad); for (const p of progs) G.deleteProgram(p.p);
   }
 }
 /* how much of its square each picture fills: the cards are cut to this, so a phone does not work on empty glass */
-function leaf16Boxes(px, W, H) { const k = W / 2048; for (const nm in CELL16) { const c = CELL16[nm], x0 = c[0] * k, y0 = c[1] * k, x1 = (c[0] + c[2]) * k, y1 = (c[1] + c[3]) * k; let a = 1e9, b = 1e9, e = -1, f = -1; for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (px[(x + y * W) * 4 + 3] > 100) { if (x < a) a = x; if (x > e) e = x; if (y < b) b = y; if (y > f) f = y; } LEAF16.box[nm] = e < 0 ? [c[0], c[1], c[0] + c[2], c[1] + c[3]] : [Math.max(c[0], a / k - 1.5), Math.max(c[1], b / k - 1.5), Math.min(c[0] + c[2], (e + 1) / k + 1.5), Math.min(c[1] + c[3], (f + 1) / k + 1.5)]; } }
+function leaf16Boxes(px, W, H, CE, out) { const k = W / 2048; CE = CE || CELL16; out = out || LEAF16; for (const nm in CE) { const c = CE[nm], x0 = c[0] * k, y0 = c[1] * k, x1 = (c[0] + c[2]) * k, y1 = (c[1] + c[3]) * k; let a = 1e9, b = 1e9, e = -1, f = -1; for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (px[(x + y * W) * 4 + 3] > 100) { if (x < a) a = x; if (x > e) e = x; if (y < b) b = y; if (y > f) f = y; } out.box[nm] = e < 0 ? [c[0], c[1], c[0] + c[2], c[1] + c[3]] : [Math.max(c[0], a / k - 1.5), Math.max(c[1], b / k - 1.5), Math.min(c[0] + c[2], (e + 1) / k + 1.5), Math.min(c[1] + c[3], (f + 1) / k + 1.5)]; } }
 /* made once, the first time a plant is drawn. If anything fails the old plants stay */
 function leaf16Bake() {
   if (LEAF16.tried) return LEAF16.ok; LEAF16.tried = true; const t0 = performance.now(), was = gl.getParameter(gl.ACTIVE_TEXTURE);
