@@ -50,6 +50,8 @@ Studio can record, drop or batch-attach voice files. In source/studio/07-scene.j
 
 - 2026-12-31 18:02 UTC · 51c2ff5c. Merged weather release 8bf6f9c4, rebuilt 1.14.93 and checked syntax. The earlier lab stopped with the workspace after both model checks passed. Replaying Free on Paper, then checking the full sheets and controller regressions.
 
+- 2026-12-31 18:05 UTC · 0e5d0cd0. Studio now knows Hesa and Tavi on a fresh island. Added the six timed S06 voices to the Studio file. Build, syntax, both studio roles, 65 decoded takes, 25 Keilan lines, old saves and scene logic passed. Voiced replay is rendering.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.

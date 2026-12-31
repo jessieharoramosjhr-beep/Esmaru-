@@ -17,7 +17,7 @@
 
 Fifteen Keilan cues use [checked words and literal sentence readings](keilan-check.txt). Run `node tools/keilan/check.cjs --no-learn --file docs/scripts/lisuna/day-02/the-sisters-free-on-paper/keilan-check.txt`. The 25 sentences have 79 word occurrences. The checker tests grammar against close readings, not exact literary equivalence. For S07.42 the whispered childhood word is **Mana** (No). The 50 Spanish cues follow the project’s [Castilian sound guide](castilian-sounds.md). The accent is a performance choice, not a reconstruction of 1495 pronunciation.
 
-[Studio rehearsal](offer.scene.json) contains the camera and timing of S06. Import in Scene Builder for blocking. The playable version adapts this to the party and terrain on the current island. The rehearsal uses stand-ins.
+[Studio rehearsal](offer.scene.json) contains the camera and timing of S06. Import in Scene Builder for blocking. The playable version adapts this to the party and terrain on the current island. Choose Hesa and Tavi by name to use their own models, even before they land. The six lines from S06.23 through S06.28 use the game’s MP3 files and English captions. Open the rehearsal in the game’s Studio so it can resolve the audio paths. To replace a recording, attach it to its matching line, check the speaker and play through once. Keep the cue number in the filename.
 
 | Beat | What the player can do |
 |---|---|

@@ -54,3 +54,25 @@ stage.cue(56);stage.cue(61);
 S.volume=0;stage.cue(62);assert.equal(takes().length,0);
 stage.close();assert.equal(events.size,0);assert.equal(channels.size,0);
 console.log('PASS 65 recorded takes, timing, placement, thought, interruption, visibility, mute, unavailable audio and cleanup');
+
+// An imported rehearsal must match the game even on a fresh Studio island.
+const offer=JSON.parse(fs.readFileSync('docs/scripts/lisuna/day-02/the-sisters-free-on-paper/offer.scene.json','utf8'));
+const source=fs.readFileSync('source/studio/01-shot.js','utf8'),M={};
+vm.runInNewContext(source.slice(source.indexOf('  const PALE ='),source.indexOf('  const ALIAS = M.alias')),{M});
+for(const [name,age] of [['Hesa',24],['Tavi',21]]){
+  const role=M.roles[name];
+  assert.equal(role[0],age);
+  assert.equal(role[2].castId,'orig.two1125-'+name.toLowerCase());
+}
+assert.equal(offer.lines.length,6);
+let time=0;
+for(const [k,l] of offer.lines.entries()){
+  const i=23+k,[cue,speaker,,caption]=lines[i],name=speaker.toLowerCase();
+  assert.equal(offer.shot.people.find(a=>a.id===l.who).who,speaker);
+  assert.equal(l.file,'audio/voice/'+name+'/'+name+'_paper_'+cue.toLowerCase().replace('.','_')+'.mp3');
+  assert.equal(l.text,caption);
+  assert.equal(l.d,seconds[i]);
+  assert.equal(l.t,+time.toFixed(2));
+  time+=seconds[i]+.32;
+}
+console.log('PASS Studio roles and six timed lines in the offer rehearsal');
