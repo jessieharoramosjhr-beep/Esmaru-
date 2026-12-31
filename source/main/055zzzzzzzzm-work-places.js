@@ -208,7 +208,7 @@ HH.work16 = (() => {
   /* who works at it decides which way it looks */
   const spotOf = p => { for (const h of VALE63.structures || []) for (const k in h && h.work81 || {}) { const s = h.work81[k]; if (s.prop === p.id) return [s.x - p.cx, s.z - p.cz]; if (s.wall === p.id) return [s.wx - p.cx, s.wz - p.cz]; } return null; };
   function groundOf(p, a) { const c = cos(a), n = sin(a), at = (x, z) => { let y = null; try { y = terrainPoint111(p.cx + c * x + n * z, p.cz - n * x + c * z); } catch (_) {} return y !== null && Number.isFinite(y) && abs(y - p.y) < 2.6 ? y - p.y : NaN; }; return (x, z) => { for (let k = 1; k > -.1; k -= .25) { const y = at(x * k, z * k); if (y === y) return y; } return 0; }; }
-  const SLOTS = [], NS = 26; let LIST = [], ln = -1, lv = -1, ls = null, again = 0;
+  const SLOTS = [], NS = 40; /* more than stand on any island: with one too few the farthest was left out (27 in the village, 31 Dec) */  let LIST = [], ln = -1, lv = -1, ls = null, again = 0;
   /* the things of this island; looked through again when a piece is set down or taken up, and when the ground has changed */
   function list() {
     const now = performance.now(); if (ln === props.length && lv === worldVer && ls === SEED) return LIST; if (ls === SEED && ln === props.length && now < again) return LIST; again = now + 700; const moved = ln !== props.length || ls !== SEED; ln = props.length; lv = worldVer; ls = SEED;
