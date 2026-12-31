@@ -45,7 +45,7 @@ function limb16(s, pts, o) {
 /* one spray. root: where its twig leaves the wood; up: the way it grows; side: its width; H: how tall its whole square would stand.
    o: n the way the crown faces here, nk how much of that to use, w0 w1 swing at foot and top, s0 s1 openness, seg rows, fold, droop */
 function card16(s, cell, root, up, side, H, o) {
-  const c = CELL16[cell], b = LEAF16.box[cell] || [c[0], c[1], c[0] + c[2], c[1] + c[3]], k = H / c[3], bot = c[1] + c[3], mid = c[0] + c[2] / 2, seg = o.seg || 1, fold = o.fold || 0, face = cross82(side, up), nk = o.nk ?? .75, N = o.n || U16;
+  const c = o.at || CELL16[cell], b = o.box || LEAF16.box[cell] || [c[0], c[1], c[0] + c[2], c[1] + c[3]], k = H / c[3], bot = c[1] + c[3], mid = c[0] + c[2] / 2, seg = o.seg || 1, fold = o.fold || 0, face = cross82(side, up), nk = o.nk ?? .75, N = o.n || U16;
   const sg = face[0] * N[0] + face[1] * N[1] + face[2] * N[2] < 0 ? -1 : 1, X = fold ? [b[0] - mid, 0, b[2] - mid] : [b[0] - mid, b[2] - mid], y0 = bot - b[3], y1 = bot - b[1], dr = o.droop || 0, G = [];
   for (let i = 0; i <= seg; i++) { const y = y0 + (y1 - y0) * i / seg, t = y / c[3], q = at16(root, up, y * k), row = []; q[1] -= dr * H * t * t; if (dr) { const f = 1 - .5 * dr * dr * t * t; q[0] = root[0] + (q[0] - root[0]) * f; q[2] = root[2] + (q[2] - root[2]) * f; }
     for (const x of X) { const p = at16(at16(q, side, x * k), face, sg * -fold * Math.abs(x) * k), e = fold ? (x < 0 ? -1 : x > 0 ? 1 : 0) * fold * .8 : 0; row.push([p, [N[0] * nk + (face[0] * sg + side[0] * e) * (1 - nk), N[1] * nk + (face[1] * sg + side[1] * e) * (1 - nk), N[2] * nk + (face[2] * sg + side[2] * e) * (1 - nk)], mid + x, bot - 1 - Math.max(0, y - 1), t]); }

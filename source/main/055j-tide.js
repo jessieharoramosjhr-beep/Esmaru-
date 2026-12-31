@@ -57,7 +57,7 @@ function tideSheet1125(drawM) { const H = TIDE1125; if (!H.tidal) return; const 
   const label = p => (p && p.t && p.t.label) || 'things';
   /* the ships' dock (011 buildDock72, at sea level for the arrivals) is a pier on piles: the tide runs under it */
   const onDock = (x, z) => { try { const S = campaignOn70() && society72(), D = S && S.dock72; if (!D) return false; const dx = x - D.x, dz = z - D.z, k = dx * D.dx + dz * D.dz, sd = -dx * D.dz + dz * D.dx; return k >= -1 && k <= D.len + 1 && Math.abs(sd) <= 2; } catch (_) { return false; } };
-  const skip = p => !p || !p.t || p.t.cat === 'Hidden' || p.tid === 'body' || p.lot || p.t.fixed || p.tid === 'hall';
+  const skip = p => !p || !p.t || p.t.cat === 'Hidden' || p.tid === 'body' || p.lot || p.t.fixed || p.tid === 'hall' || p.tid.startsWith('ford116');   /* the stepping stones of a ford lie in the water: the tide took them away and said so (31 Dec 2026) */
   function placedWarn(p) { try { if (!T.ready || skip(p) || !running || demo94IsSandbox()) return; if (p.y > tideHigh1125() + .05 || !tidal(p.cx, p.cz)) return; if (Math.hypot(p.cx - P.x, p.cz - P.z) > 14) return;
       toast('tide1125', 'Below the high-water line. A big tide will reach this ' + label(p).toLowerCase() + ' and the sea will take it.', 5500); } catch (_) {} }
   { const old = addProp; addProp = function () { const p = old.apply(this, arguments); placedWarn(p); return p; }; }

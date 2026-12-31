@@ -806,7 +806,7 @@ function render(){if(CAS.on){renderCAS();return}if(IN.on){renderInterior();retur
   if(typeof flushSoftShadows==='function')flushSoftShadows();flushHumans();drawRigs();
   // Physical resource drops: logs are elongated and bark-colored; stones and ore are compact chunks.
   gl.uniform1f(progE.u.uEmit,0);
-  for(const d of worldDrops){const dx=d.x-camEx,dz=d.z-camEz;if(dx*dx+dz*dz>(far+5)*(far+5))continue;
+  for(const d of worldDrops){if(HH.drop16&&HH.drop16.draws(d))continue;const dx=d.x-camEx,dz=d.z-camEz;if(dx*dx+dz*dz>(far+5)*(far+5))continue;
     if(d.id==='log'){const lean=Math.sin(d.rot)*.08;setTRS(tA,d.x,d.y,d.z,d.rot,.94,.16,.17);gl.uniformMatrix4fv(progE.u.uModel,false,tA);gl.uniform4f(progE.u.uColor,.34,.19,.085,1);gl.drawArrays(gl.TRIANGLES,0,cubeV.length/6);setTRS(tA,d.x+Math.cos(d.rot)*.46,d.y+.005,d.z-Math.sin(d.rot)*.46,d.rot,.07,.145,.145);gl.uniformMatrix4fv(progE.u.uModel,false,tA);gl.uniform4f(progE.u.uColor,.68,.49,.27,1);gl.drawArrays(gl.TRIANGLES,0,cubeV.length/6);setTRS(tA,d.x-Math.cos(d.rot)*.46,d.y+.005,d.z+Math.sin(d.rot)*.46,d.rot,.07,.145,.145);gl.uniformMatrix4fv(progE.u.uModel,false,tA);gl.uniform4f(progE.u.uColor,.59,.39,.20,1);gl.drawArrays(gl.TRIANGLES,0,cubeV.length/6)}
     else{setTRS(tA,d.x,d.y,d.z,d.rot,.23,.18,.22);gl.uniformMatrix4fv(progE.u.uModel,false,tA);const c=d.id==='coal'?[.17,.17,.19,1]:d.id==='iron_raw'?[.55,.43,.37,1]:[.48,.49,.47,1];gl.uniform4fv(progE.u.uColor,c);gl.drawArrays(gl.TRIANGLES,0,cubeV.length/6)}
   }

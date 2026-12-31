@@ -1,0 +1,16 @@
+{
+ "label": "E S M A R U   /   31 DECEMBER 2026   •   BACK WHERE YOU WERE",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "If the phone closes the game, it opens where you were",
+   "sections": [
+    ["Not on the title", "A phone closes a page that holds too much. If that happens in the middle of play, the game opens again at the last save, with one tap and without the title: in the world at the same spot, or in the same part of the story."],
+    ["Only then", "Whoever leaves the game or puts the phone away gets the title as before, with Continue on it. If it happens more than three times in ten minutes the title stays as well, so that nobody is caught in a circle."],
+    ["No black in between", "The loading picture stays until the game can be seen."],
+    ["It holds less", "After ten minutes of walking about the game keeps a good hundred megabytes less than before, and a look into another time is given back as soon as it is over. Every new thing says where it puts away what it was made of."]
+   ]
+  }
+ }
+}

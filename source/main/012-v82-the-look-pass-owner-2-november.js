@@ -130,8 +130,8 @@ const IB82 = { prog: null, buf: null, M: {}, q: {}, st: { inst: 0, verts: 0 } };
 function ib82Def(name, build, o) { IB82.M[name] = Object.assign({ build, buf: null, n: 0, sway: 0, H: 1, yaw: false }, o || {}); }
 function ib82Mesh(name) {
   const m = IB82.M[name]; if (m.buf) return m;
-  const s = sink82('ib'); m.build(s); const V = s.V instanceof Float32Array ? s.V : new Float32Array(s.V); m.n = V.length / 9;
-  m.buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, m.buf); gl.bufferData(gl.ARRAY_BUFFER, V, gl.STATIC_DRAW);
+  const s = sink82('ib'); m.build(s); const V = s.V; m.n = V.length / 9;
+  m.buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, m.buf); GLMEM16.points(gl, V, 9, 'f3 n3 u3', gl.STATIC_DRAW);
   /* The graphics chip has it now. Every mesh also stayed here whole, 40 MB of them on a phone, for three places that ask where its corners are (055zzzzg, 055zzzzzi, 055zzzzzz4):
      the corners alone, in two bytes a number, are a sixth of that. A corner: m.P[i], m.P[i + 1], m.P[i + 2], each times m.k. */
   let k = 1e-6; for (let i = 0; i < V.length; i += 9) k = Math.max(k, Math.abs(V[i]), Math.abs(V[i + 1]), Math.abs(V[i + 2]));
@@ -631,7 +631,7 @@ function islMesh82(h) {
   // neither expose the sky above a lintel nor seal a player-made breach.
   valeWall16(s,cx,g,cz,R,wallAt);
   /* claudeA 23 Dec 2026: 055zzzzz7 lays the wall in broken basalt, with the slabs, beam ends, sod and grass of a low roof. Without it, the old field stones */
-  const H16 = HH.homes16, c16 = { cx, cz, g, R, sd, wallAt, bankY, cut, broken };
+  const H16 = HH.homes16, E16 = HH.each16 && HH.each16.on && !h.room16 ? HH.each16 : null, c16 = { cx, cz, g, R, sd, wallAt, bankY, cut, broken, each: E16 ? E16.of(h) : null };   /* each: who lives in it, and what that does to its walls and its roof (055zzzzzzzzp) */
   if (H16) { H16.wall(s, c16); H16.eave(s, c16); }
   /* big field stones in rough courses, lichen on their tops (ref 02, the house close-up) */
   for (let k = 0; k < (H16 ? 0 : 5); k++) {
@@ -665,7 +665,7 @@ function islMesh82(h) {
   if (broken !== 2) {
     let present = 0, total = 0; for (const [x, y, z, b] of h.blocks) if (y >= g + 4 && (b === BID.dirt || b === BID.slate || b === BID.beam)) { total++; if (get(x, y, z) === b) present++; }
     if (total && present / total > .85) {
-      const RN = 15, SG = 48, gc = grassCol82(sd), pt = (i, k) => { const t = i / RN, r = (RE82 - .02) * (1 - t), a = k / SG * 6.2832, x = cx + Math.sin(a) * r, z = cz + Math.cos(a) * r; return [x, g + (i === 0 ? YE82 - .14 : domeY82(r)) + (fbm82(x * .6, 3, z * .6) - .5) * .26 * (1 - t * .3) + (vn82(x * 1.7, 1, z * 1.7) - .5) * .1, z]; };
+      const RN = 15, SG = 48, gc = E16 ? E16.turf(c16.each, grassCol82(sd)) : grassCol82(sd), pt = (i, k) => { const t = i / RN, r = (RE82 - .02) * (1 - t), a = k / SG * 6.2832, x = cx + Math.sin(a) * r, z = cz + Math.cos(a) * r; return [x, g + (i === 0 ? YE82 - .14 : domeY82(r)) + (fbm82(x * .6, 3, z * .6) - .5) * .26 * (1 - t * .3) + (vn82(x * 1.7, 1, z * 1.7) - .5) * .1 - (E16 ? E16.sag(c16.each, x, z) : 0), z]; };
       const G = []; for (let i = 0; i <= RN; i++) { const row = []; for (let k = 0; k < SG; k++) row.push(pt(i, k)); G.push(row); }
       for (let i = 0; i < RN; i++) for (let k = 0; k < SG; k++) { if (broken === 1 && Math.cos((k + .5) / SG * 6.2832) < 0) continue; const q = [G[i][k], G[i + 1][k], G[i + 1][(k + 1) % SG], G[i][k], G[i + 1][(k + 1) % SG], G[i][(k + 1) % SG]]; const n = nrm82(cross82([q[1][0] - q[0][0], q[1][1] - q[0][1], q[1][2] - q[0][2]], [q[2][0] - q[0][0], q[2][1] - q[0][1], q[2][2] - q[0][2]])), nn = n[1] < 0 ? [-n[0], -n[1], -n[2]] : n; for (let j = 0; j < 6; j++) { const p = q[j], ii = j === 1 || j === 2 || j === 4 ? i + 1 : i; s.v(p[0], p[1], p[2], nn[0], nn[1], nn[2], ii === 0 ? mix82(gc(p, nn), [.2, .17, .12], .3) : gc(p, nn)); } }
       if (H16) H16.sod(s, c16, SG, k => broken === 1 && Math.cos((k + .5) / SG * 6.2832) < 0 ? null : G[0][k]);
@@ -676,7 +676,7 @@ function islMesh82(h) {
         const x = cx + Math.sin(a) * r, z = cz + Math.cos(a) * r; if (broken === 1 && z < cz) continue;
         blade82(s, { p: [x, g + YE82 + .06, z], d: [Math.sin(a) * .35, -.15, Math.cos(a) * .35], len: .38 + hash81(i, sd, 82) * .42, w: .035 + hash81(i, sd, 83) * .035, droop: .7, seg: 3, c0: [.3, .36, .17], c1: [.38, .35, .19] });
       }
-      roof16 = (r, x, z) => g + domeY82(r) + (fbm82(x * .6, 3, z * .6) - .5) * .22;
+      roof16 = (r, x, z) => g + domeY82(r) + (fbm82(x * .6, 3, z * .6) - .5) * .22 - (E16 ? E16.sag(c16.each, x, z) : 0);
       if (!H16) tufts82(s, 360, i => { const r = RE82 * Math.sqrt(hash81(i, sd, 11)) * .97, a = hash81(sd, i, 12) * 6.2832, x = cx + Math.sin(a) * r, z = cz + Math.cos(a) * r; return broken === 1 && z < cz ? null : [x, g + domeY82(r) + (fbm82(x * .6, 3, z * .6) - .5) * .22, z]; }, sd, { len: .36, flowers: .2 });
     } else for (const [x, y, z, b] of h.blocks) if (b === BID.dirt && get(x, y, z) === b && get(x, y + 1, z) !== b) lump82(s, { x: x + .5, y: y + .62, z: z + .5, rx: .72, ry: .42, rz: .72, seg: 8, ring: 4, rough: .3, seed: x * 7 + z, col: grassCol82(sd) });
   }
@@ -686,7 +686,8 @@ function islMesh82(h) {
     if (!Y16) for (let k = 0; k < NA; k++) for (let i = 0; i < NR; i++) { const q = [G[k][i], G[k + 1][i], G[k + 1][i + 1], G[k][i], G[k + 1][i + 1], G[k][i + 1]]; let n = nrm82(cross82([q[1][0] - q[0][0], q[1][1] - q[0][1], q[1][2] - q[0][2]], [q[2][0] - q[0][0], q[2][1] - q[0][1], q[2][2] - q[0][2]])); if (n[1] < 0) n = [-n[0], -n[1], -n[2]]; for (const p of q) s.v(p[0], p[1], p[2], n[0], n[1], n[2], i >= NR - 1 ? mix82(gc(p, n), [.34, .27, .19], .25) : gc(p, n)); }
     if (!Y16) for (const sgn of [-1, 1]) { const a = sgn * A0; for (let i = 0; i < NR; i++) { const r0 = R - .12 + i / NR * 2.35, r1 = R - .12 + (i + 1) / NR * 2.35, n = [Math.cos(a) * sgn, 0, -Math.sin(a) * sgn], P = (r, y) => [cx + Math.sin(a) * r, y, cz + Math.cos(a) * r]; for (const q of [P(r0, g + 1), P(r1, g + 1), P(r1, bankY(r1)), P(r0, g + 1), P(r1, bankY(r1)), P(r0, bankY(r0))]) s.v(q[0], q[1], q[2], n[0], n[1], n[2], [.3, .23, .16]); } }
     valeBank16(s,h,G,sd);
-    if (H16) H16.grass(h, c16, roof16, bankY); else tufts82(s, 140, i => { const a = A0 + hash81(i, sd, 21) * (6.2832 - 2 * A0), rr = R + hash81(sd, i, 22) * 2.1, x = cx + Math.sin(a) * rr, z = cz + Math.cos(a) * rr; return [x, bankY(rr), z]; }, sd + 7, { len: .28, flowers: .18 });
+    if (E16 && broken) E16.outside(s, c16, h, grassCol82(sd));
+    if (H16) { H16.grass(h, c16, roof16, bankY); if (E16 && broken) E16.grow(h); } else tufts82(s, 140, i => { const a = A0 + hash81(i, sd, 21) * (6.2832 - 2 * A0), rr = R + hash81(sd, i, 22) * 2.1, x = cx + Math.sin(a) * rr, z = cz + Math.cos(a) * rr; return [x, bankY(rr), z]; }, sd + 7, { len: .28, flowers: .18 });
     for (let i = 0; i < 9; i++) { const a = A0 + hash81(i, sd, 31) * (6.2832 - 2 * A0), rr = R + .9 + hash81(sd, i, 32) * 1.3; const lx = cx + Math.sin(a) * rr, lz = cz + Math.cos(a) * rr, ly = Y16 ? Y16.bank(lx, lz) : bankY(rr); lump82(s, { x: lx, y: (ly > 0 ? ly : bankY(rr, a)) + .04, z: lz, rx: .22 + hash81(i, 3, sd) * .2, ry: .14, rz: .2, seg: 8, ring: 4, rough: .25, seed: sd + i * 3, col: stoneCol82(BASALT82[i % 6], sd + i) }); }
   }
   /* where the roof drips: small gravel the rain has washed clean, in a broken line under the eave (docs/research/YARDS.md). Half in the earth and no higher than two fingers, so nothing to stumble over */
@@ -929,12 +930,11 @@ function islDynamic82(far) {
     if (p.tid !== 'quern81') continue; const dx = p.cx - camEx, dz = p.cz - camEz; if (dx * dx + dz * dz > F2) continue;
     const A = quernAxis82(p), [ux, uz] = A.u, w = villagers().find(e => e.v.cur === 'isl81' && e.working81 && e.v.pose68 === 'i_quern' && Math.hypot(e.x - p.cx, e.z - p.cz) < 1.6);
     const off = w ? Math.sin(quernPhase82(uid68(w) % 3, now)) * .13 - .02 : -.16; p.qa81 = off;
-    const c = BASALT82[1]; ibAdd('ell81', p.cx + ux * (.08 + off), p.y + .27, p.cz + uz * (.08 + off), A.yaw, .1, .06, .17, c[0] * 1.1, c[1] * 1.1, c[2] * 1.1, 1, 0, 1, 0);
+    const c = BASALT82[1]; ibAdd('made16hand', p.cx + ux * (.08 + off), (p.gy16 ?? p.y) + .268, p.cz + uz * (.08 + off), A.yaw, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0);
   }
   for (const e of villagers()) {
     if (!e.carry81 || e.hidden) continue; const dx = e.x - camEx, dz = e.z - camEz; if (dx * dx + dz * dz > F2) continue;
-    const fx = -Math.sin(e.yaw || 0), fz = -Math.cos(e.yaw || 0), c = STONE81[uid68(e) % 6];
-    ibAdd('ell81', e.x + fx * .32, e.y + .78, e.z + fz * .32, e.yaw || 0, .2, .12, .15, c[0], c[1], c[2], 1, 0, 1, 0);
+    if (HH.work16 && HH.work16.stone) HH.work16.stone(e);   /* 055zzzzzzzzm: between the hands */
   }
 }
 islDynamic81 = islDynamic82;

@@ -230,15 +230,17 @@ HH.woodStage=(()=>{
       const grab=i===18,reverse=i===10||i===25,wide=i===6||i===12||grab;
       const q=reverse?P:i===17?T:i===40?G:H;
       const yaw=q===G?c117Yaw(P.x-G.x,P.z-G.z):c117Yaw(P.x-H.x,P.z-H.z);
-      const mx=wide?(H.x+T.x+P.x)/3:q.x,mz=wide?(H.z+T.z+P.z)/3:q.z;
-      const height=q.y+(wide?(i===12?1.76:free&&grab?.94:1.02):q===T?1.20:1.35);
-      const ranges=q===G?[1.38,1.75,2.1]:q===T?[1.8,2.35,3.1]:[wide?(grab?2.38:3.45):1.54];
-      const axis=reverse?Math.PI-.64:wide?1.23:q===T?.12:.46;
-      for(const range of ranges)for(const turn of [0,.28,-.28,.54,-.42,.82,-.76,1.18,-1.14]){
-        const a=yaw+axis+turn,x=mx-Math.sin(a)*range,z=mz-Math.cos(a)*range,y=q.y+(grab?(free?1.14:1.29):1.47);
+      const pair=free&&grab;
+      const mx=pair?(H.x+P.x)*.5:wide?(H.x+T.x+P.x)/3:q.x,mz=pair?(H.z+P.z)*.5:wide?(H.z+T.z+P.z)/3:q.z;
+      const height=pair?(H.y+P.y)*.5+.81:q.y+(wide?(i===12?1.76:1.02):q===T?1.20:free&&q===H?1.10:1.35);
+      const ranges=pair?[2.38,2.18,1.95]:q===G?[1.38,1.75,2.1]:q===T?[1.8,2.35,3.1]:[wide?(grab?2.38:3.45):1.54];
+      const axis=pair?Math.PI/2:reverse?Math.PI-.64:wide?1.23:q===T?.12:.46;
+      const turns=pair?[0,Math.PI,.28,-.28,2.86,3.42,.54,-.54,2.6,3.68]:[0,.28,-.28,.54,-.42,.82,-.76,1.18,-1.14];
+      for(const range of ranges)for(const turn of turns){
+        const a=yaw+axis+turn,x=mx-Math.sin(a)*range,z=mz-Math.cos(a)*range,y=pair?Math.max(H.y,P.y)+1.14:q.y+(grab?1.29:1.47);
         // A close actor can be inside a plant's visual envelope. Check
         // the near corridor and the voxel line all the way to her face.
-        const f=q===T?.55:1;
+        const f=q===T?.55:pair?.74:1;
         if(c117Gy(x,z)>y-.4||lisunaLensRoom(x,y,z)<.15||lisunaTrunkBetween(x,z,x+(mx-x)*.84,z+(mz-z)*.84)
             ||!lawLOS(x,y,z,mx,height,mz)||lisunaGrowthBetween(x,y,z,x+(mx-x)*f,y+(height-y)*f,z+(mz-z)*f))continue;
         if(!reverse&&!wide&&Math.hypot(x-P.x,z-P.z)<.52)continue;
@@ -261,7 +263,17 @@ HH.woodStage=(()=>{
       if(S.reduce||CB.crouch||!player||!player.eyes16||(i!==40&&Math.hypot(H.x-P.x,H.z-P.z)>4.4))return;
       if(i!==6&&i!==7&&i!==10&&i!==12&&i!==15&&i!==17&&i!==18&&i!==25&&i!==40)return;
       if(!cut){cut=true;shot=solve(i);pan=P.yaw;tilt=P.pitch}
-      if(!shot||Math.hypot(P.x-shot.px,P.z-shot.pz)>.5)return;
+      if(!shot){
+        // If the slope leaves no safe side angle, follow the hands from
+        // Lisuna's eyes. Preserve her controls and the normal field of view.
+        if(free&&i===18){
+          const l=h.lens,d=Math.hypot(H.x-l.x,H.z-l.z);
+          const aim=Math.atan2(H.y+1.01-l.y,d);
+          l.pitch+=(aim-tilt)*ease(Math.min(t,len-t)/.35);
+        }
+        return;
+      }
+      if(Math.hypot(P.x-shot.px,P.z-shot.pz)>.5)return;
       const a=shot,l=h.lens,u=ease(Math.min(t,len-t)/.35);
       const x=l.x+(a.x-l.x)*u,y=l.y+(a.y-l.y)*u,z=l.z+(a.z-l.z)*u;
       if(u<1&&(coll(x,y,z,.09,.11)||lisunaLensRoom(x,y,z)<0))return;

@@ -1,8 +1,9 @@
-/* Runs inside the game (tools/place/floating.cjs puts it there). What floats: of everything that is drawn round a place, which pieces have air under them.
+/* Used by "Check this place" (23-check.js) and by tools/place/floating.cjs. Only for the makers: not in the players' Photo mode. Was tools/place/floating-page.js. What floats: of everything that is drawn round a place, which pieces have air under them.
    A shape is first taken apart into the pieces that hang together (corners in the same spot). Every piece is laid on a grid of eight centimetres, seen from above. In each cell: how far is it from the
    underside of the piece down to the nearest thing below it, the ground, a block of the world, or another piece? A piece that touches nothing anywhere floats. One that touches with less than a fifth of
    itself, and has a hand's breadth of air under half of the rest, hangs over. What leans in the air by its nature (leaves, roofs, lintels, smoke) is told apart by where its underside is: over .7 m is not looked at. */
 (() => {
+  if (typeof MAKER !== 'undefined' && !MAKER || !HH.rooted16) return;
   const CS = .08, F = window.__float = {}, { floor, min, max, hypot, cos, sin } = Math;
   /* the ground as it is drawn (055zzzzzs takes it from the mesh itself), or the top of a block somebody built. Where no ground is drawn at all, under a stair or a floor, the lowest drawn within a metre: that is where one looks in */
   const R = HH.rooted16, drawn = (x, z) => { let y = R.at(x, z); if (y === y) return y; let lo = 1e9; for (let r = .3; r < 1.3 && lo > 1e8; r += .3) for (let k = 0; k < 8; k++) { y = R.at(x + cos(k * .7854) * r, z + sin(k * .7854) * r); if (y < lo) lo = y; } return lo < 1e8 ? lo : -1e9; };
@@ -32,13 +33,14 @@
   /* ---------- everything that is drawn many times over: plants, stones, props, trees ----------
      rec(true) writes down what goes to the graphics chip, whatever the lens sees, at the place it really gets (055zzzzzs moves plants to their ground on the way). A thing whose foot has no ground under it is then
      looked at together with all that stands within a metre: does it rest on, lean on or hang in something else? */
-  const REC = F.all = new Map(); let on = false; const V8 = new Map(), SKIP = /^(glow831|fall11|crown$|smoke|flame)/, seen = [];
+  const REC = F.all = new Map(); let on = false; const V8 = new Map(), SKIP = /^(glow831|strip831|fall11|crown$|smoke|flame)/ /* strip831: what hangs in the boughs of the dragon tree */, seen = [];
   F.rec = v => { on = v; if (!F.hooked) { F.hooked = true;
     const grab = (Q, st) => { if (on) for (const n in Q) { const q = Q[n]; for (let i = 0; i < q.n; i++) { const o = i * st, d = q.d; if (st === 14 && d[o + 11] < .5) continue; const k = n + '|' + Math.round(d[o] * 50) + '|' + Math.round(d[o + 1] * 50) + '|' + Math.round(d[o + 2] * 50) + '|' + Math.round(d[o + 4] * 50) + '|' + Math.round(d[o + 6] * 50); if (!REC.has(k)) REC.set(k, { n, old: st === 14, x: d[o], y: d[o + 1], z: d[o + 2], yaw: d[o + 3], sx: d[o + 4], sy: d[o + 5], sz: d[o + 6] }); } } };
     { const o = ib82Flush; ib82Flush = function () { grab(IB82.q, 12); return o.apply(this, arguments); }; } { const o = ibFlush; ibFlush = function () { grab(IB.q, 14); return o.apply(this, arguments); }; }
     { const o = frusSphere; frusSphere = function () { return on || o.apply(this, arguments); }; } { const o = frusBox; frusBox = function () { return on || o.apply(this, arguments); }; } } return REC.size; };
   const mesh = (n, old) => { let m = V8.get(n); if (m) return m; if (old) { const v = n === 'trunk' ? trunkV : n === 'crown' ? crownV : cubeV, p = new Float32Array(v.length / 2); for (let i = 0, o = 0; i < v.length; i += 6) { p[o++] = v[i]; p[o++] = v[i + 1]; p[o++] = v[i + 2]; } m = p; } else { const M = IB82.M[n]; if (!M || !M.P || M.ibuf) m = null; else { m = new Float32Array(M.P.length); for (let i = 0; i < m.length; i++) m[i] = M.P[i] * M.k; } } V8.set(n, m); return m; };
   const place = r => { const m = mesh(r.n, r.old); if (!m) return null; const p = new Float32Array(m.length), c = cos(r.yaw), s = sin(r.yaw); for (let i = 0; i < m.length; i += 3) { const x = m[i] * r.sx, y = m[i + 1] * r.sy, z = m[i + 2] * r.sz; p[i] = c * x + s * z + r.x; p[i + 1] = y + r.y; p[i + 2] = -s * x + c * z + r.z; } return p; };
+  F.place = place; F.skip = SKIP; F.tris = tris;
   /* how far the thing is off the ground at the lowest place it could touch it; negative: it is in the earth */
   F.gap = r => { if (r.yaw > 5000) return 0; const p = place(r); if (!p) return 0; let lo = 1e9, hi = -1e9; for (let i = 1; i < p.length; i += 3) { if (p[i] < lo) lo = p[i]; if (p[i] > hi) hi = p[i]; } r.y0 = lo; r.y1 = hi; const lim = lo + max(.05, (hi - lo) * .3), st = max(1, floor(p.length / 3 / 400)) * 3; let g = 1e9; for (let i = 0; i < p.length; i += st) if (p[i + 1] < lim) { const h = p[i + 1] - landY(p[i], p[i + 2], p[i + 1]); if (h < g) { g = h; if (g < .02) return g; } } return g; };
   /* what in this circle floats; houses are taken along as things to rest on */

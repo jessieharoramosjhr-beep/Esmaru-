@@ -519,7 +519,7 @@ void main(){vec3 lit=max(uSkyCol*uSkyLevel*uSunF,vec3(.80,.88,1.)*uAmb)*vS;gl_Fr
   r.EV=[];r.EI=[];r.RV=[[],[],[]];r.RI=[[],[],[]];r.FV=[[],[],[]];r.FI=[[],[],[]];return r}}
 {const _bc=buildChunkNow;buildChunkNow=function(c){_bc(c);if(!c._di)return;const V=c._dv,I=c._di;c._dv=c._di=null;
   if(!I.length){if(c.deco){gl.deleteBuffer(c.deco.vb);gl.deleteBuffer(c.deco.ib);c.deco=null}return}
-  const m=c.deco||{vb:gl.createBuffer(),ib:gl.createBuffer(),n:0};gl.bindBuffer(gl.ARRAY_BUFFER,m.vb);gl.bufferData(gl.ARRAY_BUFFER,V,gl.STATIC_DRAW);
+  const m=c.deco||{vb:gl.createBuffer(),ib:gl.createBuffer(),n:0};gl.bindBuffer(gl.ARRAY_BUFFER,m.vb);GLMEM16.points(gl,V,10,'f3 n3 c3 f1',gl.STATIC_DRAW);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);m.idx32=I instanceof Uint32Array;gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,I,gl.STATIC_DRAW);m.n=I.length;c.deco=m}}
 function drawDeco(vis,sk,amb,fogNear,fogFar,fogCol){const pr=vProg();gl.useProgram(pr.p);enableAttrs(pr.a.aPos,pr.a.aNor,pr.a.aCol,pr.a.aW);gl.uniformMatrix4fv(pr.u.uVP,false,mVP);gl.uniform1f(pr.u.uTime,(performance.now()/1000)%600);gl.uniform1f(pr.u.uWind,windNow());gl.uniform3f(pr.u.uCam,camEx,camEy,camEz);
   gl.uniform3fv(pr.u.uSkyCol,sk.sc);gl.uniform1f(pr.u.uSkyLevel,sk.lvl);gl.uniform1f(pr.u.uAmb,amb);gl.uniform1f(pr.u.uSunF,.9);setFogU(pr,fogNear,fogFar,fogCol);gl.disable(gl.CULL_FACE);

@@ -78,6 +78,13 @@ Jessie, 16 December: "the paths are intersections all ugly". Jessie sent four ph
   painted earth in muted ochre and ash with loose field stone at the edges. There is nothing modern: no kerbs, ruts or
   painted lines.
 
+## Two trails a stride apart are one (31 December)
+Down to the square two trails ran side by side, half a metre to a metre of grass between them, where the road list has a lane and a footpath next to each other. From the ground it read as the green strip Jessie had ruled out on 16 December ("just the path").
+
+- **What happens in the world.** People who walk side by side, pass one another or step round a puddle tread the ground between two lines as well. Trails that run together widen into one bare tread, and a strip of grass only stays where nobody has a reason to step [G, from the width and wetness findings above].
+- **In the game** [G]. `joinNear` in `055zzv-worn-paths.js` goes over the wear map once, when it is made. Ground that is not worn, with worn ground on two opposite sides less than about a metre and a half apart, becomes worn as far as the weaker of the two. Two hundred and sixty-odd spots of the map changed on the story's island; it takes about 40 ms while the island is made and nothing in play. Where trails part, the wedge of grass between them stays.
+- **Test:** `tests/one-trail.cjs` measures the longest strip left between two trails and looks at the way down to the square.
+
 ## Desire lines (TREAD16, `source/main/055zzy-desire-lines.js`)
 Jessie, 16 December: "If villagers walk a path consistently, it will naturally appear on its own without player having
 to set it." The Game Bible expects the same: by the heir's time "eighteen years of feet have worn them into the world …

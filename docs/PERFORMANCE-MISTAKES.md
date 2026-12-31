@@ -12,7 +12,7 @@ A picture has 16 ms if the game is to run at sixty a second, and 33 ms at thirty
 1. **Does anything get made in play?** (a mesh, a texture, a body, a room, a list for the whole island) Then make it in small steps, before it can be seen. Section 1.
 2. **What sets it off?** If the answer is "something changed", which something? Section 2.
 3. **How many can want it in the same picture?** Try it after a cut, at nightfall, in a crowd. Section 3.
-4. **Does it ever stop?** Watch it for a minute while nothing happens. The work has to go to nothing. Section 4.
+4. **Does it ever stop?** Watch it for a minute while nothing happens. The work has to go to nothing. Section 4. **And does what it made go away** when it is no longer needed? Section 8.
 5. **Does it ask the graphics chip or the page a question?** Section 5.
 6. **Does it make new objects in every picture?** Section 5.
 7. **Does it depend on a shared value** that somebody else changes in the middle of a picture? Section 6.
@@ -233,6 +233,21 @@ picture, what it was doing, and every body made. Read its header first.
   rabbit into the grass. Let a test turn the eye onto its thing itself, and let it fail when a picture is black (`shot` in `bull-world.cjs`).
 
 - **Made is not seen.** A test for something drawn compares the picture with it and without it (`__sees()` in `tests/carpentry.cjs`: the middle of the picture, twice), or somebody looks at the picture it saved. A test that saves no picture, or a black one, must fail.
+
+## 8. Holding too much, and throwing away too much
+An iPhone gives one page about as much memory as it likes and says nothing; a page that asks for more is closed, and the player stands on the title. Jessie, iPhone 13, 30 Dec 2026: "When it kicks me out, it usually just takes me to the main
+title screen again." The game rose from 440 to 890 MB in ten minutes, and to 1,190 for a moment (31 Dec, [PERFORMANCE.md](PERFORMANCE.md), "What an iPhone holds after ten minutes").
+
+- *Made for six seconds, kept for the evening.* A look into another time in a cave makes the whole island a second time, 2,100 pieces and 90 MB. It was deleted only when another look needed the place. **Whoever makes something for one occasion writes, in the same hour,
+  the line that takes it away when that is over** (`HH.putAway16`). Delete on the chip (`deleteBuffer`, `deleteTexture`) as well as in the page.
+- *A new list each time.* `new Float32Array(...)` for every room, every plant, every search, every picture of a scene: over 300 MB in the first minute after Play, thrown away at once. The browser tidies up when it likes, and until then it all counts. **Keep one desk
+  and use it again** (`DESK` in `055zzzzzzh`), empty it first, and put it away when nothing has needed it for a while. A list that doubles when it is full wastes up to half of itself: grow by a half.
+- *A copy only to send it.* Many lists were copied into one so that they could go to the chip in one call. `GLMEM16.points` takes them one behind the other.
+- *Four bytes for a number that needs one.* A direction and a colour look the same in one byte.
+- *Once made, never given back.* A room, a body, a carved cave somebody saw once stays for good unless somebody says when it may go. Say it with a distance and a time, so that nobody who turns round finds it missing.
+
+**Prevent it:** `WHO=1 SECS=330 node tools/perf/long-play.cjs` before and after, on the same way (`QUERY` for switches). It names who holds the memory and who makes the lists that are thrown away. The tidied line has to stop rising. And
+play your occasion twice: what is held after the second time has to be what was held after the first (`tests/long-memory.cjs`).
 
 ## When you find a new one
 Add it to the section it belongs to, in this form: what was wrong (with the number), how it showed, how to prevent it. Then:

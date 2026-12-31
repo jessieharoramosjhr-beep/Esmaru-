@@ -135,8 +135,9 @@ HH.herShore16 = (() => {
      From cell to cell in 16 directions, over the ground as it is drawn and walked on */
   const TO = [[1, 0], [2, 1], [1, 1], [1, 2], [0, 1], [-1, 2], [-1, 1], [-2, 1], [-1, 0], [-2, -1], [-1, -1], [-1, -2], [0, -1], [1, -2], [1, -1], [2, -1]], TURN = .30;
   const effort = g => { g = Math.abs(g); const q = g * g; return 1 + 20.8 * q - 23.5 * q * Math.min(q, .3) + (g > .3 ? 26 * (g - .3) : 0) + (g > .5 ? 60 * (g - .5) : 0); };
+  let desk = null;   /* what a search for a way writes on: 15 MB on a big island. One for all the searches of a founding, put away four seconds later (31 Dec 2026: ten of them were 150 MB in one go) */
   function worn(ax, az, bx, bz, head) {
-    const N = SX * SZ, F = new Int16Array(N).fill(-1), Y = new Float32Array(N), LAID = new Uint8Array(N) /* paving, a floor: flat to its edge, so only a low kerb can be taken there */, G = new Float32Array(N * 16).fill(1e9), from = new Int32Array(N * 16).fill(-1), heap = [], cost = [];
+    const N = SX * SZ, W = desk && desk.N === N ? desk : (setTimeout(() => { desk = null; }, 4000), desk = { N, F: new Int16Array(N), Y: new Float32Array(N), LAID: new Uint8Array(N), G: new Float32Array(N * 16), from: new Int32Array(N * 16), done: new Uint8Array(N * 16) }), F = W.F.fill(-1), Y = W.Y.fill(0), LAID = W.LAID.fill(0) /* paving, a floor: flat to its edge, so only a low kerb can be taken there */, G = W.G.fill(1e9), from = W.from.fill(-1), heap = [], cost = [];
     /* each cell is crossed at its middle, or, where there is no room, a hand or two beside it: between two houses there is just room for one person */
     const OX = new Int8Array(N), OZ = new Int8Array(N), NEAR = [0, 0, 1, 0, -1, 0, 0, 1, 0, -1, 1, 1, 1, -1, -1, 1, -1, -1];
     const at = i => { let f = F[i]; if (f === -1) { const x = i % SX, z = (i - x) / SX, h = foot(x, z); f = -2; if (h >= SEA) for (let k = 0; k < 18; k += 2) if (fits(x + .5 + NEAR[k] * .3, z + .5 + NEAR[k + 1] * .3)) { f = h; OX[i] = NEAR[k] * 30; OZ[i] = NEAR[k + 1] * 30; break; } F[i] = f; if (f > 0) { const y = terrainPoint111(x + .5 + OX[i] / 100, z + .5 + OZ[i] / 100); Y[i] = y == null ? h + 1 : y; if (y == null) LAID[i] = 1; } } return f; };
@@ -145,7 +146,7 @@ HH.herShore16 = (() => {
     const pop = () => { const k = heap[0], l = heap.pop(), c = cost.pop(), n = heap.length; if (n) { let i = 0; for (;;) { let a = i * 2 + 1; if (a >= n) break; if (a + 1 < n && cost[a + 1] < cost[a]) a++; if (cost[a] >= c) break; heap[i] = heap[a]; cost[i] = cost[a]; i = a; } heap[i] = l; cost[i] = c; } return k; };
     const step = (x, z) => !!HH.underBank16 && HH.underBank16.tread(x + .5, z + .5) !== null;   /* a flight of stones before a door: steep, but laid to be climbed */
     const rest = (x, z) => Math.hypot(bx - x, bz - z) * .8, s = ax + az * SX; if (at(s) < 0) return null; for (let d = 0; d < 16; d++) { let t = Math.abs(d - head) % 16; if (t > 8) t = 16 - t; G[s * 16 + d] = t * TURN; push(s * 16 + d, t * TURN + rest(ax, az)); }
-    let n = 0; const done = new Uint8Array(N * 16);
+    let n = 0; const done = W.done.fill(0);
     while (heap.length) {
       const k = pop(); if (done[k]) continue; done[k] = 1; n++; const d = k & 15, i = k >> 4, x = i % SX, z = (i - x) / SX; if (Math.abs(x - bx) <= 1 && Math.abs(z - bz) <= 1) { const P = []; for (let q = k; q >= 0; q = from[q]) { const j = q >> 4; P.push((j - j % SX) / SX + .5 + OZ[j] / 100, j % SX + .5 + OX[j] / 100); } R.looked = n; return P.reverse(); }
       for (let t = -4; t <= 4; t++) {

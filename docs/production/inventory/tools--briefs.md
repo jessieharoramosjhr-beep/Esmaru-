@@ -151,7 +151,15 @@
 | [tools/briefs/update-2026-12-30g-carpentry.json](../../../tools/briefs/update-2026-12-30g-carpentry.json) | 3975 |
 | [tools/briefs/update-2026-12-30g-edit-a-scene.json](../../../tools/briefs/update-2026-12-30g-edit-a-scene.json) | 2241 |
 | [tools/briefs/update-2026-12-30h-ground-walls-tools.json](../../../tools/briefs/update-2026-12-30h-ground-walls-tools.json) | 3744 |
+| [tools/briefs/update-2026-12-30h-new-scene.json](../../../tools/briefs/update-2026-12-30h-new-scene.json) | 2946 |
 | [tools/briefs/update-2026-12-30i-fire.json](../../../tools/briefs/update-2026-12-30i-fire.json) | 2778 |
-| [tools/briefs/update-2026-12-31-paper.json](../../../tools/briefs/update-2026-12-31-paper.json) | 6532 |
+| [tools/briefs/update-2026-12-31-paper.json](../../../tools/briefs/update-2026-12-31-paper.json) | 6796 |
+| [tools/briefs/update-2026-12-31a-makers-tools.json](../../../tools/briefs/update-2026-12-31a-makers-tools.json) | 2071 |
 | [tools/briefs/update-2026-12-31a-spring.json](../../../tools/briefs/update-2026-12-31a-spring.json) | 3081 |
 | [tools/briefs/update-2026-12-31b-turf.json](../../../tools/briefs/update-2026-12-31b-turf.json) | 2644 |
+| [tools/briefs/update-2026-12-31c-flowers.json](../../../tools/briefs/update-2026-12-31c-flowers.json) | 4579 |
+| [tools/briefs/update-2026-12-31d-work-places.json](../../../tools/briefs/update-2026-12-31d-work-places.json) | 3962 |
+| [tools/briefs/update-2026-12-31e-one-trail.json](../../../tools/briefs/update-2026-12-31e-one-trail.json) | 768 |
+| [tools/briefs/update-2026-12-31f-back-again.json](../../../tools/briefs/update-2026-12-31f-back-again.json) | 1247 |
+| [tools/briefs/update-2026-12-31g-signs-of-living.json](../../../tools/briefs/update-2026-12-31g-signs-of-living.json) | 2976 |
+| [tools/briefs/update-2026-12-31h-each-house.json](../../../tools/briefs/update-2026-12-31h-each-house.json) | 2979 |

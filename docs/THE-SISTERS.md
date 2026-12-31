@@ -22,6 +22,10 @@ Jessie requested the freed woods encounter on 31 December. Use Studio for stagin
 
 - 2026-12-31 10:21 UTC · Resumed. 65 voice checks, 25 Keilan sentences, Lisuna days, open days and score passed. Live audio plays. Pad retry still stalled at Mission failed. Tree fixture missed title, story interrupted. Integrate 1.14.91, verify latest title flow and rerun.
 
+- 2026-12-31 10:22 UTC · Merged code from 1.14.91. Reapplying the scene brief pages, checking retry and the camera on the hill, then running regressions.
+
+- 2026-12-31 10:24 UTC · Merged ed8dcf0 with the 65 voices and preserved the newer brief pages. First 1.14.92 build, syntax, voice coverage and both story simulations pass. Adjusted close-up and hand angles. Checking retry in Chromium before the four regression runs.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.

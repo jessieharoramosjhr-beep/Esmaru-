@@ -103,7 +103,7 @@
 | [game/audio/voice/eat16/eat_m_scream_01.mp3](../../../game/audio/voice/eat16/eat_m_scream_01.mp3) | 48283 |
 | [game/audio/voice/eat16/eat_m_scream_02.mp3](../../../game/audio/voice/eat16/eat_m_scream_02.mp3) | 259353 |
 | [game/audio/voice/elder/elder_last_01.mp3](../../../game/audio/voice/elder/elder_last_01.mp3) | 77541 |
-| [game/audio/voice/gil/CREDITS.md](../../../game/audio/voice/gil/CREDITS.md) | 4439 |
+| [game/audio/voice/gil/CREDITS.md](../../../game/audio/voice/gil/CREDITS.md) | 4459 |
 | [game/audio/voice/gil/gil_paper_s05_29.mp3](../../../game/audio/voice/gil/gil_paper_s05_29.mp3) | 48283 |
 | [game/audio/voice/gil/gil_paper_s07_33.mp3](../../../game/audio/voice/gil/gil_paper_s07_33.mp3) | 44522 |
 | [game/audio/voice/gil/gil_paper_s07_36.mp3](../../../game/audio/voice/gil/gil_paper_s07_36.mp3) | 39506 |
@@ -122,7 +122,7 @@
 | [game/audio/voice/gil/gil_paper_s09_59.mp3](../../../game/audio/voice/gil/gil_paper_s09_59.mp3) | 35327 |
 | [game/audio/voice/gil/gil_paper_s12_62.mp3](../../../game/audio/voice/gil/gil_paper_s12_62.mp3) | 44522 |
 | [game/audio/voice/gil/gil_watch_01.mp3](../../../game/audio/voice/gil/gil_watch_01.mp3) | 40760 |
-| [game/audio/voice/hesa/CREDITS.md](../../../game/audio/voice/hesa/CREDITS.md) | 3862 |
+| [game/audio/voice/hesa/CREDITS.md](../../../game/audio/voice/hesa/CREDITS.md) | 3882 |
 | [game/audio/voice/hesa/hesa_paper_s01_01.mp3](../../../game/audio/voice/hesa/hesa_paper_s01_01.mp3) | 53299 |
 | [game/audio/voice/hesa/hesa_paper_s01_05.mp3](../../../game/audio/voice/hesa/hesa_paper_s01_05.mp3) | 37834 |
 | [game/audio/voice/hesa/hesa_paper_s03_07.mp3](../../../game/audio/voice/hesa/hesa_paper_s03_07.mp3) | 44522 |
@@ -154,7 +154,7 @@
 | [game/audio/voice/ivo/ivo_watch_02.mp3](../../../game/audio/voice/ivo/ivo_watch_02.mp3) | 121426 |
 | [game/audio/voice/ivo/ivo_watch_03.mp3](../../../game/audio/voice/ivo/ivo_watch_03.mp3) | 112231 |
 | [game/audio/voice/ivo/ivo_watch_04.mp3](../../../game/audio/voice/ivo/ivo_watch_04.mp3) | 114739 |
-| [game/audio/voice/lisuna/CREDITS.md](../../../game/audio/voice/lisuna/CREDITS.md) | 23802 |
+| [game/audio/voice/lisuna/CREDITS.md](../../../game/audio/voice/lisuna/CREDITS.md) | 23822 |
 | [game/audio/voice/lisuna/lisuna_angry_bastard_01.mp3](../../../game/audio/voice/lisuna/lisuna_angry_bastard_01.mp3) | 48283 |
 | [game/audio/voice/lisuna/lisuna_angry_fuckyou_01.mp3](../../../game/audio/voice/lisuna/lisuna_angry_fuckyou_01.mp3) | 44522 |
 | [game/audio/voice/lisuna/lisuna_bowl_01.mp3](../../../game/audio/voice/lisuna/lisuna_bowl_01.mp3) | 73779 |
@@ -384,7 +384,7 @@
 | [game/audio/voice/ralena-ptsd/ralena_supper_12.mp3](../../../game/audio/voice/ralena-ptsd/ralena_supper_12.mp3) | 99274 |
 | [game/audio/voice/ralena-ptsd/ralena_supper_whisper.mp3](../../../game/audio/voice/ralena-ptsd/ralena_supper_whisper.mp3) | 47030 |
 | [game/audio/voice/ralena-ptsd/ralena_supper_whisper_soft.mp3](../../../game/audio/voice/ralena-ptsd/ralena_supper_whisper_soft.mp3) | 65002 |
-| [game/audio/voice/tavi/CREDITS.md](../../../game/audio/voice/tavi/CREDITS.md) | 3614 |
+| [game/audio/voice/tavi/CREDITS.md](../../../game/audio/voice/tavi/CREDITS.md) | 3634 |
 | [game/audio/voice/tavi/tavi_paper_s01_00.mp3](../../../game/audio/voice/tavi/tavi_paper_s01_00.mp3) | 72525 |
 | [game/audio/voice/tavi/tavi_paper_s01_02.mp3](../../../game/audio/voice/tavi/tavi_paper_s01_02.mp3) | 62494 |
 | [game/audio/voice/tavi/tavi_paper_s01_03.mp3](../../../game/audio/voice/tavi/tavi_paper_s01_03.mp3) | 87990 |
