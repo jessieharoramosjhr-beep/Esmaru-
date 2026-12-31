@@ -1,0 +1,36 @@
+{
+ "label": "E S M A R U   /   31 DECEMBER 2026   •   CHANGES SHOW AT ONCE, AND FOUR NEW TOOLS FOR THE MAKERS",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "A change shows in the open game within a second",
+   "sections": [
+    [
+     "Jessie's direction, 31 December 2026",
+     "\"The tool takes nearly a minute to reopen after every change, so cutting that out so updates show straight away would be the biggest win.\" And four more tools, \"for the people making the game only, never for players\"."
+    ],
+    [
+     "Changes show at once",
+     "The open studio runs straight from the source files. Save a file, take the next picture: the change is in it, colours of hair and skin and the shapes of stones and plants too. What cannot be laid into a running game makes the studio start again by itself, with the same shot. Guide: docs/LIVE-CHANGES.md."
+    ],
+    [
+     "What is this?",
+     "Tap anything: its name, where it stands, the file its model is built in and the file that draws it. A button flags it on the work sheet, with a picture, under \"Seen in the game\"."
+    ],
+    [
+     "Workbench, and one sheet",
+     "One thing alone on an empty stage, turned and close up, under eight lights. And one view from dawn to night, in fog, rain, storm and snow, and as a phone draws it, on one sheet."
+    ],
+    [
+     "Check this place",
+     "Marks what floats, holes in the ground, where feet do not meet it, and what is solid to look at but is walked straight through."
+    ],
+    [
+     "For agents",
+     "Never build or start the studio again just to see a change. Look at new things on the workbench first, then at their place on the one sheet, then check the place. Look at \"Seen in the game\" at the start of a task. Commands: docs/STUDIO-GUIDE.md, 1b to 1e. Tests: tests/live-changes.cjs, tests/makers-tools.cjs."
+    ]
+   ]
+  }
+ }
+}

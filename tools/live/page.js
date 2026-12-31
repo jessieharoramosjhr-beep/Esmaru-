@@ -1,0 +1,67 @@
+/* page.js: the side of the live studio that stands in the page (docs/LIVE-CHANGES.md). It keeps what parts.cjs has numbered, and puts a new function in the place of an old one wherever that one is held. Never part of the game. */
+(() => {
+  'use strict';
+  const U = [], DOOR = [], RET = [], W = window, swaps = new Map(), def = Object.defineProperty; let rooms = null;
+  /* a function that is handed to another function which keeps it for itself (HH.host): handed over in a box, so that it can be changed */
+  W.__lvP = f => { if (typeof f !== 'function') return f; const c = { f }; CL.push(c); const g = function () { return c.f.apply(this, arguments); }; def(g, 'name', { value: f.name, configurable: true }); def(g, 'length', { value: f.length, configurable: true }); return g; };
+  const called = (f, n) => { if (n && !f.name) try { def(f, 'name', { value: n, configurable: true }); } catch (_) {} return f; };
+  W.__lvL = (id, f, n) => U[id] = called(f, n); W.__lvF = (ids, fs) => { for (let i = 0; i < ids.length; i++) U[ids[i]] = fs[i]; }; W.__lvD = (id, door) => { DOOR[id] = door; };
+  W.__lvR = function (id, v) { if (arguments.length < 2) return RET[id]; return RET[id] = v; }; W.__lvT = f => { try { return f(); } catch (_) { return undefined; } };
+  W.__lvN = (id, f, n) => { const o = U[id]; U[id] = called(f, n); if (o && o !== f) { Object.assign(f, o); if (o.prototype && f.prototype && typeof o.prototype === 'object') f.prototype = o.prototype; for (const [a, b] of swaps) if (b === o) swaps.set(a, f); swaps.set(o, f); } return f; };
+  /* a table of which some entries read differently now: those are written, the ones no longer in the file go, all else stays as it is */
+  W.__lvK = (o, all, some, gone) => { if (!o || typeof o !== 'object' && typeof o !== 'function' || Object.isFrozen(o)) return W.__lvM(o, all()); for (const k of gone) delete o[k]; const n = some(), d = Object.getOwnPropertyDescriptors(n); for (const k in d) { const a = o[k], b = d[k].value; if (typeof a === 'function' && typeof b === 'function' && a !== b) swaps.set(a, b); if ('value' in d[k]) try { d[k].value = plain(a) && plain(b) && a !== b ? W.__lvM(a, b) : b; } catch (_) {} try { def(o, k, d[k]); } catch (_) {} } return o; };
+  W.__lvG = (door, n) => ask(door, n);   /* a name that came later, handed in to a room that was there before */
+  /* a value in the place of another: what others hold on to stays the same thing and gets the new contents */
+  const plain = v => v && typeof v === 'object' && (Object.getPrototypeOf(v) === Object.prototype || Object.getPrototypeOf(v) === null);
+  W.__lvM = (o, n, keep) => { if (o === n) return n;
+    if (typeof o === 'function' && typeof n === 'function') { if (o !== n) { for (const [a, b] of swaps) if (b === o) swaps.set(a, n); swaps.set(o, n); } return n; }
+    if (Array.isArray(o) && Array.isArray(n)) { o.length = 0; for (const v of n) o.push(v); return o; }
+    if (plain(o) && plain(n)) { const d = Object.getOwnPropertyDescriptors(n); if (!keep) for (const k of Object.keys(o)) if (!(k in d)) delete o[k]; for (const k in d) { const a = o[k], b = d[k].value; if (typeof a === 'function' && typeof b === 'function' && a !== b) swaps.set(a, b); try { def(o, k, d[k]); } catch (_) {} } return o; }
+    if (o instanceof Map && n instanceof Map) { o.clear(); n.forEach((v, k) => o.set(k, v)); return o; } if (o instanceof Set && n instanceof Set) { o.clear(); n.forEach(v => o.add(v)); return o; }
+    if (ArrayBuffer.isView(o) && ArrayBuffer.isView(n) && o.constructor === n.constructor && o.length === n.length) { o.set(n); return o; }
+    return n; };
+  /* a hook of the game that is not wanted any more */
+  W.__lvH = { gone(id) { let R = null; for (const [k, v] of held('registry')) if (v && typeof v === 'object') { R = v; const ids = ask(k, 'ids'), cut = l => { for (let i = l.length - 1; i >= 0; i--) if (l[i] && l[i].id === id) l.splice(i, 1); }; for (const n in v) cut(v[n]); for (const m of ['stages', 'publicHosts']) { const g = ask(k, m); if (g) for (const n in g) for (const p of ['before', 'after', 'gate', 'filter', 'entries']) if (g[n] && g[n][p]) cut(g[n][p]); } if (ids) ids.delete(id); } } };
+  const ask = (door, name) => { try { return DOOR[door](`typeof ${name}==='undefined'?undefined:${name}`); } catch (_) { return undefined; } };
+  const held = name => { const out = []; if (rooms) for (const [d, ns] of rooms) if (ns.includes(name)) out.push([d, ask(d, name)]); return out; };
+  /* listeners and clocks hold functions where nobody can look: they are kept in a list from the start */
+  const L = [], add = EventTarget.prototype.addEventListener, rem = EventTarget.prototype.removeEventListener;
+  EventTarget.prototype.addEventListener = function (t, f, o) { if (typeof f === 'function' && (this === W || this === document || this instanceof Element)) L.push([new WeakRef(this), t, f, o]); return add.call(this, t, f, o); };
+  EventTarget.prototype.removeEventListener = function (t, f, o) { for (let i = L.length - 1; i >= 0; i--) if (L[i][1] === t && L[i][2] === f && L[i][0].deref() === this) L.splice(i, 1); let g = f; while (swaps0.has(g)) g = swaps0.get(g); if (g !== f) rem.call(this, t, g, o); return rem.call(this, t, f, o); };
+  const swaps0 = new Map(), hit = new Set(), clock = W.setInterval, CL = []; W.setInterval = (f, ms, ...a) => { if (typeof f !== 'function') return clock(f, ms, ...a); const c = { f }; CL.push(c); return clock(() => c.f(...a), ms); };
+  /* where a line of the running game stands in source/: from a stack, [{ fn, file, line }] */
+  let maps = {}; const of = (k, line) => { const m = maps[k]; if (!m) return null; let a = 0, b = m.length - 1; while (a < b) { const c = (a + b + 1) >> 1; if (m[c][0] <= line) a = c; else b = c - 1; } return { file: m[a][1], line: line - m[a][0] + 1 }; };
+  const where = st => String(st).split('\n').map(q => { const m = /(?:at (?:async )?(?:new )?([^\s(]+(?: \[as [^\]]+\])?) \()?((?:https?:[^\s()]*?|[\w./-]*?)(hollow-hearth|studio|source\/(?:main|studio)\/[\w.-]+)\.js(?:\?[^:\s)]*)?):(\d+):(\d+)/.exec(q); if (!m) return null; const w = /^source/.test(m[3]) ? { file: m[3] + '.js', line: +m[4] } : of(m[3] === 'studio' ? 'studio' : 'main', +m[4]); return w && { fn: (m[1] || '').replace(/^(Object|Array|Module)\./, ''), ...w }; }).filter(Boolean);
+  /* a shader program is known by its words: one that holds most of a text that is not in the file any more is made again */
+  Error.stackTraceLimit = 30; const TEXT = new WeakMap(), isP = v => v instanceof WebGLProgram;
+  const byText = (p, L) => { while (p.of16) p = p.of16; let t = TEXT.get(p); if (t === undefined) { t = ''; try { const g = (held('gl').find(h => h[1] && h[1].getShaderSource) || [])[1]; for (const s of g.getAttachedShaders(p) || []) t += g.getShaderSource(s) + '\n'; } catch (_) {} TEXT.set(p, t); } return L.some(g => { let n = 0; for (const l of g) if (t.includes(l)) n++; return n && n >= g.length * .4; }); };
+  const holds = (v, f) => { if (!v || typeof v !== 'object') return false; if (isP(v)) return byText(v, f); if (Object.getPrototypeOf(v) !== Object.prototype) return false; for (const k of ['p', 'prog', 'program', 'pr']) { const q = Object.getOwnPropertyDescriptor(v, k); if (q && q.value && isP(q.value)) return byText(q.value, f); } return false; };
+  let wipe = null, stuck = [];
+  /* everywhere an old function is held: the names of every room, what hangs on them, listeners, clocks, the buttons of the page */
+  function put() { if (!swaps.size && !wipe) return 0; for (const [a, b] of swaps) if (typeof b === 'function') swaps0.set(a, b); let n = 0; const seen = new Set(), todo = []; const see = v => { if (v && (typeof v === 'object' || typeof v === 'function') && !seen.has(v)) { seen.add(v); todo.push(v); } };
+    for (const [d, ns] of rooms) { const r = look(d, ns); if (!r) continue; n += r.put(swaps, hit); if (wipe) for (const k of r.wipe(v => holds(v, wipe.lines), wipe.lazy[d] || [])) stuck.push([d, k]); for (const v of r.get()) see(v); }
+    see(W.HH); for (const v of U) see(v); for (const v of RET) see(v);
+    for (let i = 0; i < todo.length && i < 600000; i++) { const o = todo[i]; if (ArrayBuffer.isView(o) || o instanceof ArrayBuffer || o instanceof Node || o === W || o instanceof Promise || /^(WebGL|Audio|GPU|CSS)/.test(o.constructor && o.constructor.name || '')) continue;
+      if (Array.isArray(o)) { const e = o[0]; if (o.length > 50 && typeof e === 'number') continue; if (wipe) for (let k = o.length - 1; k >= 0; k--) if (holds(o[k], wipe.lines)) { if (o === wipe.list) o.splice(k, 1); else o[k] = undefined; } for (let k = 0; k < o.length; k++) { const v = o[k]; if (typeof v === 'function' && swaps.has(v)) { hit.add(v); o[k] = swaps.get(v); n++; } see(o[k]); } continue; }
+      if (o instanceof Map) { for (const [k, v] of o) { if (wipe && (holds(v, wipe.lines) || holds(k, wipe.lines))) { o.delete(k); continue; } if (typeof v === 'function' && swaps.has(v)) { hit.add(v); o.set(k, swaps.get(v)); n++; } see(o.get(k)); } continue; }
+      if (o instanceof Set) { for (const v of [...o]) { if (typeof v === 'function' && swaps.has(v)) { hit.add(v); o.delete(v); o.add(swaps.get(v)); n++; } see(v); } continue; }
+      let ks; try { ks = Object.getOwnPropertyNames(o); } catch (_) { continue; } if (ks.length > 20000) continue;
+      for (const k of ks) { if (typeof o === 'function' && (k === 'prototype' || k === 'caller' || k === 'arguments')) continue; const d = Object.getOwnPropertyDescriptor(o, k); if (!d || d.get || d.set) { if (d && (swaps.has(d.get) || swaps.has(d.set)) && d.configurable) { def(o, k, { ...d, get: swaps.get(d.get) || d.get, set: swaps.get(d.set) || d.set }); n++; } continue; } const v = d.value; if (wipe && d.writable && !(k === 'p' && isP(v)) && holds(v, wipe.lines)) { o[k] = null; continue; } if (typeof v === 'function' && swaps.has(v)) { hit.add(v); try { if (d.writable) o[k] = swaps.get(v); else def(o, k, { ...d, value: swaps.get(v) }); n++; } catch (_) {} see(swaps.get(v)); } else see(v); } }
+    for (const l of L) if (swaps.has(l[2])) { const t = l[0].deref(); if (!t) continue; hit.add(l[2]); rem.call(t, l[1], l[2], l[3]); l[2] = swaps.get(l[2]); add.call(t, l[1], l[2], l[3]); n++; }
+    for (const c of CL) if (swaps.has(c.f)) { hit.add(c.f); c.f = swaps.get(c.f); n++; }
+    for (const e of document.querySelectorAll('*')) for (const k of ['onclick', 'oninput', 'onchange', 'onpointerdown', 'onpointermove', 'onpointerup', 'onkeydown']) if (e[k] && swaps.has(e[k])) { hit.add(e[k]); e[k] = swaps.get(e[k]); n++; }
+    lost = [...swaps.keys()].filter(f => !hit.has(f)).map(f => f.name || '(no name)'); hit.clear(); swaps.clear(); return n; }
+  let lost = [];
+  const LOOK = new Map(); function look(d, ns) { const key = ns.length; let r = LOOK.get(d); if (r && r.key === key && r.door === DOOR[d]) return r; if (!DOOR[d]) return null;
+    const one = n => `try{if(typeof ${n}==='function'&&s.has(${n})){h.add(${n});${n}=s.get(${n});c++}}catch(_){}`, all = ns.map(n => `t(()=>${n})`).join(), t = '(f=>{try{return f()}catch(_){}})';
+    try { r = DOOR[d](`({put:(s,h)=>{let c=0;${ns.map(one).join('')}return c},get:()=>{const t=${t};return[${all}]},wipe:(h,lazy)=>{const out=[];${ns.map(n => `try{if(typeof ${n}==='object'&&h(${n})){if(lazy.includes('${n}'))${n}=null;else out.push('${n}')}}catch(_){}`).join('')}return out}})`); r.key = key; r.door = DOOR[d]; LOOK.set(d, r); return r; } catch (e) { return null; } }
+  /* the models of plants, stones and small things (IB82, 012): [name, the words of its build function], those that are not in the list yet */
+  const LIB = () => { const l = held('IB82')[0]; return l && l[1] && l[1].M || {}; };
+  const models = known => { const K = new Set(known), M = LIB(); return Object.keys(M).filter(n => !K.has(n) && typeof M[n].build === 'function').map(n => [n, String(M[n].build)]); };
+  /* built again, those that were in use: the rest is built when it is first needed, as always. The one that is held everywhere stays the same thing and gets a new shape */
+  const build = names => { const M = LIB(), mk = held('ib82Mesh')[0], g = held('gl')[0]; let n = 0; if (!mk || !g) return 0; for (const k of names) { const m = M[k]; if (!m || !m.buf) continue; const old = m.buf; m.buf = null; for (const q of ['stone16', 'lz16', 'md16']) delete m[q]; try { mk[1](k); g[1].deleteBuffer(old); n++; } catch (e) { m.buf = old; } } return n; };
+  /* does: [{door, code}] from parts.cjs; names: the rooms with their names, once at the start and again for what has grown */
+  W.__live16 = { U, DOOR, RET, where, of, models, build, get maps() { return maps; }, set maps(m) { maps = m; }, lay(does, names, file, glsl) { const t0 = performance.now(), out = { put: 0, err: null, ms: 0 }; if (names) { rooms = rooms || new Map(); for (const [d, ns] of names) rooms.set(d, ns); }
+    for (const p of does) { if (!DOOR[p.door]) { out.err = 'no door ' + p.door + ' (' + p.say + ')'; break; } try { DOOR[p.door](p.code + '\n//# sourceURL=' + file); } catch (e) { out.err = p.say + ': ' + String(e && e.stack || e).slice(0, 500); break; } }
+    lost = []; stuck = []; wipe = glsl && !out.err ? glsl : null; if (wipe) { const l = held('L116').find(h => h[1]); wipe.list = l && l[1].progs; }   /* the one list that is gone through picture by picture */ try { out.put = put(); } catch (e) { out.err = 'put: ' + e.stack; } wipe = null; out.lost = lost; out.stuck = stuck; out.ms = Math.round(performance.now() - t0); return out; } };
+})();

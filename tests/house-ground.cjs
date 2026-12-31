@@ -24,7 +24,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   /* the settlers' things step aside while the island is still hers: for this test they are there */
   await G(`(()=>{const C=HH.common16;if(C&&C.hidden&&C.back)C.back();return 1})()`);
   const walk = async (x, z, tx, tz, ms) => { await go(x, z, tx, tz); await G('(()=>{window.__near=99;clearInterval(window.__nt);window.__nt=setInterval(()=>{const p=window.__had;if(p)window.__near=Math.min(window.__near,Math.hypot(P.x-p.cx,P.z-p.cz))},8);return 1})()'); await page.evaluate(() => window.__padAxis(1, -1)); if (ms > 0) await page.waitForTimeout(ms); else { /* until she gets no nearer: a slow machine only takes longer, and at a wall she slides along it and would walk on past the house */ let q = null, still = 0; const t = Date.now(); while (Date.now() - t < -ms && still < 3) { await page.waitForTimeout(200); const p = await J('Math.hypot(P.x-(' + tx + '),P.z-(' + tz + '))'); still = q !== null && p > q - .03 ? still + 1 : 0; q = q === null ? p : Math.min(p, q); } } await page.evaluate(() => window.__padAxis(1, 0)); await page.waitForTimeout(150); return J('[P.x,P.z,P.y]'); };
-  await G(fs.readFileSync(path.join(__dirname, '..', 'tools', 'place', 'floating-page.js'), 'utf8') + ';0');
+  await G(fs.readFileSync(path.join(__dirname, '..', 'source', 'studio', '22-floats.js'), 'utf8') + ';0');
   await paint(3);
   const HOUSES = `VALE63.structures.filter(h=>h&&h.style82&&!h.removed&&Math.hypot(h.x+4.5-168,h.z+4.5-168)<44)`;
   const look = async () => J(HOUSES + `.map(h=>{const R=__float.house(h);let a=0,b=0;for(const q of R.holes){if(q.open>a)a=q.open;b+=q.open}return{n:h.name||h.kind,worst:+a.toFixed(2),all:+b.toFixed(2),at:R.at.slice(0,2)}})`);

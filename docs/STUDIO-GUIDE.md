@@ -18,6 +18,28 @@ node tools/photo/shoot.cjs --close 8917                always close it: it uses 
 ```
 `yaw` 0 of a person looks away from the camera, 180 at it. Start from a finished one in `tools/photo/shots/`. Take the place of what you built from the running game (`P.x`, `P.z`). Try with `-w 836 -n 3`; the real picture without `-w` and with `-n 14`. **Look at every picture yourself before you send it.**
 
+## 1b. Change the code and see it at once
+**Never close and open the studio, and never build, just to see a change** (Jessie, 31 Dec 2026: "the tool takes nearly a minute to reopen after every change, so cutting that out so updates show straight away would be the biggest win"). `--open` runs straight from `source/`. Save the file, ask for the next picture: the change is in it, a second at most is added. It says what it laid in; what cannot be laid into a running game makes it start again by itself, with the same shot. All of it: [Changes show at once](LIVE-CHANGES.md).
+
+## 1c. One thing alone, and one view in every light
+```
+node tools/photo/workbench.cjs "table" --to 8917                          one thing on an empty stage, eight lights on one sheet
+node tools/photo/workbench.cjs "table" --to 8917 --light side --watch     one light, and a new picture after every change you save
+node tools/photo/workbench.cjs x --to 8917 --find chair                   what it is called
+node tools/photo/sheet.cjs my.json --to 8917                              one view: dawn to night, fog, rain, storm, snow, and as a phone draws it
+```
+In the studio: World, **Workbench** and **One sheet**. Look at what you made on the bench first, under `side` (every dent shows) and `behind`; then where it stands, on the one sheet. **Before you say that something is finished, look at its sheet:** what is right at noon is often wrong at dusk, in the rain or on a phone.
+
+## 1d. What is this, and which file is it in?
+In the studio: World, **What is this?**, and tap. It says what the thing is, the file its model is built in, the file that draws it, and where it stands. From outside: `node tools/photo/shoot.cjs --to 8917 --ev "HH.what16.words(HH.what16.look(.5,.6))"` (across and down, 0 to 1).
+**Flag it on the tracker** puts it into "Seen in the game" on [the work sheet](unfinished-work.md), with a picture. Flags that Jessie sends from the live game: `node tools/photo/flags.cjs` brings them onto the sheet. **At the start of a task run it, and look whether one of them is in the part you work on.** Done: `node tools/photo/flags.cjs --done F3 "what was done"`.
+
+## 1e. Is anything wrong here?
+```
+node tools/photo/check-place.cjs --to 8917 --at 168,168 -r 14        a list, and a picture with a numbered ring round each
+```
+In the studio: World, **Check this place**. It marks what floats, where no ground is drawn or one looks in under a house, where the feet do not meet the ground one sees, and what is solid to look at but is walked straight through. It asks the same question that stops the player. **After you changed a place, or put anything down in it, run it there** before you say it is finished. It does not know everything: look at each ring before you change something.
+
 ## 2. A bug: open the moment, do not make it happen again
 Jessie can send you a file `moment-….json` (in the studio: Replay, **Save for an agent**; after the game threw them out: **Save that minute for an agent**). It holds the whole last minute.
 ```

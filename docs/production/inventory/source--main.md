@@ -306,9 +306,9 @@
 | [source/main/055zzzzzx-spine-scratches.js](../../../source/main/055zzzzzx-spine-scratches.js) | 8124 |
 | [source/main/055zzzzzy-true-light.js](../../../source/main/055zzzzzy-true-light.js) | 23331 |
 | [source/main/055zzzzzz-himal.js](../../../source/main/055zzzzzz-himal.js) | 50666 |
-| [source/main/055zzzzzz1-stride.js](../../../source/main/055zzzzzz1-stride.js) | 107878 |
+| [source/main/055zzzzzz1-stride.js](../../../source/main/055zzzzzz1-stride.js) | 107982 |
 | [source/main/055zzzzzz2-cloth-on-legs.js](../../../source/main/055zzzzzz2-cloth-on-legs.js) | 12189 |
-| [source/main/055zzzzzz3-standing.js](../../../source/main/055zzzzzz3-standing.js) | 68562 |
+| [source/main/055zzzzzz3-standing.js](../../../source/main/055zzzzzz3-standing.js) | 68761 |
 | [source/main/055zzzzzz4-shots.js](../../../source/main/055zzzzzz4-shots.js) | 70388 |
 | [source/main/055zzzzzz5-every-landing.js](../../../source/main/055zzzzzz5-every-landing.js) | 12534 |
 | [source/main/055zzzzzz6-one-sea.js](../../../source/main/055zzzzzz6-one-sea.js) | 1989 |
@@ -381,7 +381,7 @@
 | [source/main/055zzzzzzzl-wind-hair.js](../../../source/main/055zzzzzzzl-wind-hair.js) | 12249 |
 | [source/main/055zzzzzzzm-held-plants.js](../../../source/main/055zzzzzzzm-held-plants.js) | 9430 |
 | [source/main/055zzzzzzzm-her-shore.js](../../../source/main/055zzzzzzzm-her-shore.js) | 33177 |
-| [source/main/055zzzzzzzn-title-shore.js](../../../source/main/055zzzzzzzn-title-shore.js) | 34883 |
+| [source/main/055zzzzzzzn-title-shore.js](../../../source/main/055zzzzzzzn-title-shore.js) | 35424 |
 | [source/main/055zzzzzzzo-walk-home.js](../../../source/main/055zzzzzzzo-walk-home.js) | 38667 |
 | [source/main/055zzzzzzzp-four-doors.js](../../../source/main/055zzzzzzzp-four-doors.js) | 34938 |
 | [source/main/055zzzzzzzq-doors-walk.js](../../../source/main/055zzzzzzzq-doors-walk.js) | 51308 |
@@ -411,4 +411,4 @@
 | [source/main/055zzzzzzzzz-rabbit.js](../../../source/main/055zzzzzzzzz-rabbit.js) | 14657 |
 | [source/main/055zzzzzzzzzz-deer.js](../../../source/main/055zzzzzzzzzz-deer.js) | 10372 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1223 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 185267 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 185330 |

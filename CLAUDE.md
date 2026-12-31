@@ -100,6 +100,8 @@ Each system shows in all four of these:
 - **Use the studio for everything that has to be seen: [how to use it](docs/STUDIO-GUIDE.md)** (Jessie, 30 Dec 2026: "make sure to give instructions to all the agents to use it with instructions on how to use it as well. Like, it's
   gonna be an essential tool that is gonna be used to create, make the game, catch photos, all of that").
   - Look at what you built: `tools/photo/shoot.cjs`. Before and after, concepts, new poses and scenes: the same tool.
+  - It runs straight from `source/`: never build or start it again just to see a change, it is there within a second ([how](docs/LIVE-CHANGES.md)). One thing alone in every light: `tools/photo/workbench.cjs`. One view in every light, weather and on a phone: `tools/photo/sheet.cjs`. What floats, gapes or is walked through: `tools/photo/check-place.cjs`.
+  - What Jessie tapped and flagged in the game: `node tools/photo/flags.cjs` brings it onto the work sheet ("Seen in the game"). Look there at the start of a task.
   - A bug somebody saw is a file (`moment-….json`, the whole last minute): `node tools/photo/moment.cjs FILE` shows it from every side. Never ask Jessie to make a bug happen again when there is a file.
   - Your own tests keep the last minute when something fails: `tools/photo/keep-moment.cjs`.
 - **Every feature gets a test in `tests/`,** played on the virtual Xbox controller (`tests/xbox-pad.cjs`,

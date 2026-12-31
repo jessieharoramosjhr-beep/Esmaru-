@@ -117,7 +117,7 @@
 | [tests/horse-look.cjs](../../../tests/horse-look.cjs) | 12252 |
 | [tests/horses-saddle.cjs](../../../tests/horses-saddle.cjs) | 19551 |
 | [tests/horses-tame.cjs](../../../tests/horses-tame.cjs) | 13635 |
-| [tests/house-ground.cjs](../../../tests/house-ground.cjs) | 17657 |
+| [tests/house-ground.cjs](../../../tests/house-ground.cjs) | 17655 |
 | [tests/houses-check.cjs](../../../tests/houses-check.cjs) | 5227 |
 | [tests/hunger-body.cjs](../../../tests/hunger-body.cjs) | 24570 |
 | [tests/island-life.cjs](../../../tests/island-life.cjs) | 3188 |
@@ -153,11 +153,13 @@
 | [tests/lisuna-talk.cjs](../../../tests/lisuna-talk.cjs) | 15078 |
 | [tests/lisuna-vigil.cjs](../../../tests/lisuna-vigil.cjs) | 4275 |
 | [tests/lisuna-warning.cjs](../../../tests/lisuna-warning.cjs) | 1371 |
+| [tests/live-changes.cjs](../../../tests/live-changes.cjs) | 9993 |
 | [tests/living-web.cjs](../../../tests/living-web.cjs) | 10583 |
 | [tests/loading-pictures.cjs](../../../tests/loading-pictures.cjs) | 5141 |
 | [tests/loose-things.cjs](../../../tests/loose-things.cjs) | 19106 |
 | [tests/low-run.cjs](../../../tests/low-run.cjs) | 6609 |
 | [tests/made-once.cjs](../../../tests/made-once.cjs) | 6264 |
+| [tests/makers-tools.cjs](../../../tests/makers-tools.cjs) | 12320 |
 | [tests/mateo-body.cjs](../../../tests/mateo-body.cjs) | 24276 |
 | [tests/mateo-linen.cjs](../../../tests/mateo-linen.cjs) | 10825 |
 | [tests/mateo-model.cjs](../../../tests/mateo-model.cjs) | 30698 |
@@ -165,6 +167,7 @@
 | [tests/model-sheets.cjs](../../../tests/model-sheets.cjs) | 2928 |
 | [tests/mortal-island.cjs](../../../tests/mortal-island.cjs) | 14340 |
 | [tests/names-belong.cjs](../../../tests/names-belong.cjs) | 5276 |
+| [tests/new-scene.cjs](../../../tests/new-scene.cjs) | 11291 |
 | [tests/night-eyes.cjs](../../../tests/night-eyes.cjs) | 15211 |
 | [tests/night-score.cjs](../../../tests/night-score.cjs) | 10645 |
 | [tests/no-black.cjs](../../../tests/no-black.cjs) | 4063 |
@@ -203,7 +206,7 @@
 | [tests/photo-mode.cjs](../../../tests/photo-mode.cjs) | 4866 |
 | [tests/photo-moment.cjs](../../../tests/photo-moment.cjs) | 13902 |
 | [tests/photo-player.cjs](../../../tests/photo-player.cjs) | 12870 |
-| [tests/photo-solid.cjs](../../../tests/photo-solid.cjs) | 13547 |
+| [tests/photo-solid.cjs](../../../tests/photo-solid.cjs) | 13640 |
 | [tests/place-sound-part.cjs](../../../tests/place-sound-part.cjs) | 10339 |
 | [tests/place-sound.cjs](../../../tests/place-sound.cjs) | 1095 |
 | [tests/plain-rules.cjs](../../../tests/plain-rules.cjs) | 15606 |
@@ -223,8 +226,9 @@
 | [tests/rooms.cjs](../../../tests/rooms.cjs) | 868 |
 | [tests/rooted-plants.cjs](../../../tests/rooted-plants.cjs) | 9726 |
 | [tests/round-up.cjs](../../../tests/round-up.cjs) | 4580 |
-| [tests/scene-edit-page.cjs](../../../tests/scene-edit-page.cjs) | 10927 |
+| [tests/scene-edit-page.cjs](../../../tests/scene-edit-page.cjs) | 11369 |
 | [tests/scene-edits.cjs](../../../tests/scene-edits.cjs) | 14244 |
+| [tests/scene-walk.cjs](../../../tests/scene-walk.cjs) | 14972 |
 | [tests/scent.cjs](../../../tests/scent.cjs) | 7207 |
 | [tests/screen-edge.cjs](../../../tests/screen-edge.cjs) | 4880 |
 | [tests/ship-watch.cjs](../../../tests/ship-watch.cjs) | 1588 |

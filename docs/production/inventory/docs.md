@@ -70,11 +70,13 @@
 | [docs/LISUNA-PLAN.md](../../LISUNA-PLAN.md) | 3323 |
 | [docs/LISUNA-VOICE-LINES-HANDOFF.md](../../LISUNA-VOICE-LINES-HANDOFF.md) | 2448 |
 | [docs/LISUNA.md](../../LISUNA.md) | 11958 |
+| [docs/LIVE-CHANGES.md](../../LIVE-CHANGES.md) | 5448 |
 | [docs/MATEO.md](../../MATEO.md) | 39726 |
 | [docs/MISSION-CRAFT.md](../../MISSION-CRAFT.md) | 5649 |
 | [docs/MOVEMENT-HANDOFF.md](../../MOVEMENT-HANDOFF.md) | 32927 |
-| [docs/MOVEMENT.md](../../MOVEMENT.md) | 19505 |
+| [docs/MOVEMENT.md](../../MOVEMENT.md) | 22363 |
 | [docs/MOVIE-MODE.md](../../MOVIE-MODE.md) | 13177 |
+| [docs/NEW-SCENE.md](../../NEW-SCENE.md) | 6823 |
 | [docs/NIGHT-EYES.md](../../NIGHT-EYES.md) | 8494 |
 | [docs/NIGHT-SCORE.md](../../NIGHT-SCORE.md) | 11261 |
 | [docs/OPEN-AIR-SOUND.md](../../OPEN-AIR-SOUND.md) | 5607 |
@@ -83,9 +85,9 @@
 | [docs/PALE-FACES.md](../../PALE-FACES.md) | 6307 |
 | [docs/PALE-FEEDING.md](../../PALE-FEEDING.md) | 8258 |
 | [docs/PALE-PERFORMANCE.md](../../PALE-PERFORMANCE.md) | 10066 |
-| [docs/PERFORMANCE-MISTAKES.md](../../PERFORMANCE-MISTAKES.md) | 37239 |
+| [docs/PERFORMANCE-MISTAKES.md](../../PERFORMANCE-MISTAKES.md) | 39184 |
 | [docs/PERFORMANCE.md](../../PERFORMANCE.md) | 50248 |
-| [docs/PHOTO-MODE.md](../../PHOTO-MODE.md) | 30238 |
+| [docs/PHOTO-MODE.md](../../PHOTO-MODE.md) | 32520 |
 | [docs/PLACE-SOUND.md](../../PLACE-SOUND.md) | 4631 |
 | [docs/PLANTS.md](../../PLANTS.md) | 52560 |
 | [docs/RIVER-BATHING.md](../../RIVER-BATHING.md) | 5051 |
@@ -95,7 +97,7 @@
 | [docs/SECOND-SHIP.md](../../SECOND-SHIP.md) | 5441 |
 | [docs/SHEPHERDS-POLE.md](../../SHEPHERDS-POLE.md) | 11916 |
 | [docs/STORY-REPLAY.md](../../STORY-REPLAY.md) | 8279 |
-| [docs/STUDIO-GUIDE.md](../../STUDIO-GUIDE.md) | 5415 |
+| [docs/STUDIO-GUIDE.md](../../STUDIO-GUIDE.md) | 8967 |
 | [docs/SUPPER-ON-THE-GROUND.md](../../SUPPER-ON-THE-GROUND.md) | 10870 |
 | [docs/SUPPER-VOICES.md](../../SUPPER-VOICES.md) | 4746 |
 | [docs/TEST-CRASH.md](../../TEST-CRASH.md) | 3434 |
@@ -117,4 +119,4 @@
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
 | [docs/opening-music.md](../../opening-music.md) | 2970 |
 | [docs/raid-four-80.md](../../raid-four-80.md) | 2833 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 132907 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 136479 |
