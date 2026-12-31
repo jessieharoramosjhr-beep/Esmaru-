@@ -36,7 +36,10 @@ HH.homes16 = (() => {
     for (const i of [4, 5, 6, 7]) tri(F(i, 0), F(i, 1), F(i, 2));
   }
   /* mostly dark basalt, some weathered brown, a few pale ones; the lichen is small and sits on top */
-  const tone = (seed, k) => { const f = hash81(Math.floor(seed * 7), k, 613), g = hash81(k, Math.floor(seed * 7), 614), b = f < .12 ? [.36, .3, .235] : f < .2 ? [.42, .395, .35] : BASALT82[Math.floor(f * 60) % 6]; return stoneCol82(scl82(b, .72 + g * .5), seed + k, .45); };
+  let EACH = null, HUE = null;   /* who lives in the house that is being built, and what that does to its stones (HH.each16, 055zzzzzzzzp); null: nobody asks */
+  const own = (c, f) => { const E = HH.each16; EACH = E && E.on && c.each ? c.each : null; HUE = EACH ? E.hue(c, EACH) : null; try { f(); } finally { EACH = HUE = null; } };
+  const tone = (seed, k, light, bare) => { const h0 = HUE, q0 = tone0(seed, k, light, bare); return h0 ? (p, n) => h0(q0(p, n), p, n) : q0; };
+  const tone0 = (seed, k, light = 1, bare) => { const f = hash81(Math.floor(seed * 7), k, 613), g = hash81(k, Math.floor(seed * 7), 614), b = f < .12 ? [.36, .3, .235] : f < .2 ? [.42, .395, .35] : BASALT82[Math.floor(f * 60) % 6]; return stoneCol82(scl82(b, (.72 + g * .5) * light), seed + k, bare ? .04 : .45); };
   function wall(s, c) {
     const { cx, cz, g, R, sd, wallAt, bankY, cut, broken } = c, N = 236, st = 6.2832 / N, w1 = st * R, top = g + 3.88, H = new Float32Array(N), ang = i => { const a = (i + .5) * st; return a > Math.PI ? a - 6.2832 : a; };
     const low = Math.max(g + .98, bankY(R) - .34); let id = 0;
@@ -45,13 +48,13 @@ HH.homes16 = (() => {
       let i0 = -1, m = top - .07; for (let i = 0; i < N; i++) if (H[i] < m) { m = H[i]; i0 = i; } if (i0 < 0) break;
       for (let k = 0; k < 4 && H[(i0 + N - 1) % N] - m < .05; k++) i0 = (i0 + N - 1) % N;
       let span = 1; while (span < 12 && H[(i0 + span) % N] - m < .06) span++;
-      const r = hash81(id, sd, 21), r2 = hash81(sd, id, 22), big = r2 < .16; let w = Math.min(span, big ? 7 + Math.floor(r * 4) : 3 + Math.floor(r * 4)); if (span - w === 1) w = span;
+      const r = hash81(id, sd, 21), r2 = hash81(sd, id, 22), one = EACH ? HH.each16.stone(EACH, (i0 + 2) * st, m + .15) : null, big = r2 < .16 && !(one && one.w); let w = Math.min(span, one && one.w ? one.w + Math.floor(r * 2) : big ? 7 + Math.floor(r * 4) : 3 + Math.floor(r * 4)); if (span - w === 1) w = span;
       let base = 0; for (let k = 0; k < w; k++) base = Math.max(base, H[(i0 + k) % N]);
-      let h = w < 3 ? .1 + r2 * .1 : (big ? .34 + r * .16 : .19 + hash81(id, sd, 23) * .17); if (base + h > top - .13) h = top - base; h = Math.min(h, .56);
+      let h = w < 3 ? .1 + r2 * .1 : one && one.h ? one.h + r2 * .06 : (big ? .34 + r * .16 : .19 + hash81(id, sd, 23) * .17); if (base + h > top - .13) h = top - base; h = Math.min(h, .56);
       const a = (i0 + w / 2) * st, y = base + h / 2, seed = sd + id * 3.7; id++;
       for (let k = 0; k < w; k++) H[(i0 + k) % N] = base + h - hash81(id, k, 24) * .02;
-      if (!wallAt(a, Math.min(y, g + 3.5))) continue;
-      const out = R - .05 + (hash81(id, 3, sd) - .5) * .07; block(s, cx + Math.sin(a) * out, y, cz + Math.cos(a) * out, a + (hash81(id, 4, sd) - .5) * .06, w * w1 / 2 - .008, h / 2 + .004, .27, seed, tone(seed, id));
+      if (!wallAt(a, Math.min(y, g + 3.5)) || one && one.gone) continue;
+      const out = R - .05 + (hash81(id, 3, sd) - .5) * .07 + (one && one.out || 0); block(s, cx + Math.sin(a) * out, y, cz + Math.cos(a) * out, a + (hash81(id, 4, sd) - .5) * .06, w * w1 / 2 - .008, h / 2 + .004, .27, seed, tone(seed, id, one && one.tone || 1, one && one.bare));
     }
     /* the doorway: tall stones on both sides, one long stone over it */
     for (const sg of [-1, 1]) { let y = g + 1; for (let j = 0; j < 3; j++) { const h = [.8, .72, .56][j], a = sg * .285; block(s, cx + Math.sin(a) * (R + .02), y + h / 2, cz + Math.cos(a) * (R + .02), a * .4, .27 - j * .015, h / 2 + .004, .36, sd + sg * 5 + j, tone(sd + sg, j), { jag: .12, bev: .16 }); y += h; } }
@@ -60,8 +63,8 @@ HH.homes16 = (() => {
   }
   function eave(s, c) {   /* slabs on the wall head, the ends of the roof beams on them */
     const { cx, cz, g, R, sd, wallAt } = c;
-    for (let a = 0, i = 0; a < 6.2; i++) { const w = .26 + hash81(i, sd, 31) * .26, da = w * 2 / R, m = a + da / 2; a += da; if (!wallAt(m, g + 3.5)) continue; const o = R - .02 + hash81(sd, i, 32) * .1; block(s, cx + Math.sin(m) * o, g + 3.93 + hash81(i, 2, sd) * .02, cz + Math.cos(m) * o, m, w - .008, .05 + hash81(i, sd, 33) * .025, .4, sd + i * 2.3 + 300, tone(sd + 9, i), { jag: .14, bev: .5 }); }
-    for (let i = 0; i < 38; i++) { const m = (i + .3 + hash81(i, sd, 34) * .4) / 38 * 6.2832; if (!wallAt(m, g + 3.5)) continue; const q = r => [cx + Math.sin(m) * r, g + 4.055 + (R - r) * .1, cz + Math.cos(m) * r], r1 = R + .3 + hash81(sd, i, 35) * .13, k = .05 + hash81(i, 5, sd) * .02;
+    for (let a = 0, i = 0; a < 6.2; i++) { const w = .26 + hash81(i, sd, 31) * .26, da = w * 2 / R, m = a + da / 2; a += da; if (!wallAt(m, g + 3.5) || EACH && HH.each16.lost(EACH, m, i)) continue; const o = R - .02 + hash81(sd, i, 32) * .1; block(s, cx + Math.sin(m) * o, g + 3.93 + hash81(i, 2, sd) * .02, cz + Math.cos(m) * o, m, w - .008, .05 + hash81(i, sd, 33) * .025, .4, sd + i * 2.3 + 300, tone(sd + 9, i), { jag: .14, bev: .5 }); }
+    for (let i = 0; i < 38; i++) { const m = (i + .3 + hash81(i, sd, 34) * .4) / 38 * 6.2832, down = EACH && HH.each16.lost(EACH, m, i) ? 1 : 0; if (!wallAt(m, g + 3.5)) continue; const q = r => [cx + Math.sin(m) * r, g + 4.055 + (R - r) * .1 - down * Math.max(0, r - R + .5) * (.42 + .2 * hash81(i, 9, sd)), cz + Math.cos(m) * r], r1 = R + .3 + hash81(sd, i, 35) * .13, k = .05 + hash81(i, 5, sd) * .02;
       tube82(s, [{ p: q(R - .5), r: k }, { p: q(r1), r: k * .92 }], { seg: 6, cap: true, col: (p, n) => { const e = Math.abs(n[0] * Math.sin(m) + n[2] * Math.cos(m)) > .8; return e ? [.33, .235, .14] : [.2, .135, .085]; } }); }
   }
   /* the cut through the bank to the door: a cheek of dry stone on each side, its courses stepping down with the earth it holds back (it was two rows of round stones, one standing on the other in the air) */
@@ -80,7 +83,7 @@ HH.homes16 = (() => {
   /* what grows on the roof and the bank: a list, drawn with the plants */
   function grass(h, c, roofY, bankAt) {
     const L = [], { cx, cz, sd, R, broken } = c, add = (m, x, y, z, k) => L.push({ m, x, y, z, a: hash81(k, sd, 61) * 6.2832, s: .62 + hash81(sd, k, 62) * .5, sy: .55 + hash81(k, 63, sd) * .55 });
-    if (roofY) for (let i = 0; i < 128; i++) { const rim = i < 62, a = rim ? (i + hash81(i, sd, 64) * .9) / 62 * 6.2832 : hash81(sd, i, 65) * 6.2832, r = rim ? RE82 - .1 - hash81(i, 3, sd) * .22 : (RE82 - .5) * Math.sqrt(hash81(i, sd, 66)), x = cx + Math.sin(a) * r, z = cz + Math.cos(a) * r; if (broken === 1 && z < cz) continue; const f = !rim && hash81(i, sd, 67) < .16; add(f ? 'edgef116' + i % 3 : 'edgeg116' + i % 3, x, roofY(r, x, z) - .04, z, i); }
+    if (roofY) for (let i = 0; i < 128; i++) { const rim = i < 62, a = rim ? (i + hash81(i, sd, 64) * .9) / 62 * 6.2832 : hash81(sd, i, 65) * 6.2832, r = rim ? RE82 - .1 - hash81(i, 3, sd) * .22 : (RE82 - .5) * Math.sqrt(hash81(i, sd, 66)), x = cx + Math.sin(a) * r, z = cz + Math.cos(a) * r; if (broken === 1 && z < cz) continue; const f = !rim && hash81(i, sd, 67) < .16, t = c.each && HH.each16 && HH.each16.on ? HH.each16.tuft(c.each, x, z) : 1; if (!t) continue; add(f ? 'edgef116' + i % 3 : 'edgeg116' + i % 3, x, roofY(r, x, z) - .04, z, i); if (t !== 1) { const b = L[L.length - 1]; b.s *= .9 + .25 * t; b.sy *= t; } }
     for (let i = 0; i < 46; i++) { const a = .56 + hash81(i, sd, 71) * (6.2832 - 1.12), r = R + .35 + hash81(sd, i, 72) * 1.9, x = cx + Math.sin(a) * r, z = cz + Math.cos(a) * r, f = hash81(i, sd, 73) < .2; add(f ? 'edgef116' + i % 3 : 'edgeg116' + i % 3, x, bankAt(r, a) - .04, z, i + 200); }
     HOME16.tufts.set(h.x + ':' + h.z, { x: cx, y: h.y + 3, z: cz, L, h, seed: SEED });
   }
@@ -104,7 +107,7 @@ HH.homes16 = (() => {
       if (c.ver !== worldVer) { c.ver = worldVer; const X = Math.floor(c.x), Z = Math.floor(c.z + 2.2); c.sun = sunFrac(X, h.y + 2, Z); c.bl = blight[IDX(clamp(X, 0, SX - 1), clamp(h.y + 1, 0, SY - 1), clamp(Z, 0, SZ - 1))] / 10; let n = 0, t = 0; for (const [x, y, z, b] of h.blocks) if (y === h.y + 2) { t++; if (get(x, y, z) === b) n++; } c.ok = n > t * .8; c.m = 'door16things'; }
       if (c.ok) ib82Add(c.m, c.x, h.y + 1, c.z, 0, 1, 1, 1, 1, 1, 1, c.sun, c.bl); }
   }
-  return { block, tone, wall, eave, cheeks, sod, grass, drawGrass, drawDoor, state: HOME16 };
+  return { block, tone, wall: (s, c) => own(c, () => wall(s, c)), eave: (s, c) => own(c, () => eave(s, c)), cheeks: (s, c) => own(c, () => cheeks(s, c)), sod, grass, drawGrass, drawDoor, state: HOME16 };
 })();
 { const old = scatterDraw82; scatterDraw82 = function () { const r = old.apply(this, arguments); if (!IN.on && LW16.ready) try { HH.homes16.drawGrass(); HH.homes16.drawDoor(); } catch (e) { HOME16.err = e && e.message; } return r; }; }
 /* a save made under the tall roof keeps its hidden earth, and you would bump into it: take off what stands above the low one */
