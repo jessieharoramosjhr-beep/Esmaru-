@@ -318,18 +318,21 @@ const FLO16 = HH.flowers16 = (() => {
   const draw = (k, r) => { const L = TAB[k]; for (let i = 0; i < L.length; i += 2) if (r <= L[i]) return L[i + 1]; return L[L.length - 1]; };
 
   /* ---------- 4. the meshes: each is made when it is first wanted, a few thousandths of a second's worth a frame, and until then the plant wears another of its models ---------- */
-  PLANT16.flo = Object.assign({}, PLANT16.grass, { g: 1, eg: -2, mv: [0, 1, 0, .5], ls: [.30, .06, 16, .05], ln: .6, sp: .06, dry: '#bd9d6c' }); WKEY16.flo = 'grass';
-  const NST = 7, NM = [], Q = [], ME = []; const def = (name, H, give, lv, fn) => { ib82Def(name, () => {}, { sway: .12, H, yaw: true, push: [give, .55, max(.12, H), .35] }); const m = IB82.M[name]; m.leaf16 = { key: 'flo', base: name, lv, rec: null, sheet: M }; m.build = s => { try { fn(s); } catch (e) { M.err = M.err || name + ' ' + String(e && e.stack || e).slice(0, 300); } if (!s.V.length) for (let i = 0; i < 3; i++) corner16(s, [0, 0, 0], U16, 0, 0, 0, 1, 0, 1, 0); leaf16Sort(m, s); }; return (IB82.q[name] = { n: 0, d: new Float32Array(12 * 32) }); };
+  PLANT16.flo = Object.assign({}, PLANT16.grass, { g: 1, eg: -2, mv: [1.15, .35, 0, .5], ls: [.30, .06, 16, .05], ln: .6, sp: .06, dry: '#bd9d6c' }); WKEY16.flo = 'grass';
+  const NST = 7, NM = [], Q = [], ME = []; const def = (name, H, give, lv, fn) => { ib82Def(name, () => {}, { sway: .12, H, yaw: true, push: [give * .55, H > .4 ? .50 : .34, max(.12, H), .35] }); const m = IB82.M[name]; m.leaf16 = { key: 'flo', base: name, lv, rec: null, sheet: M }; m.build = s => { try { fn(s); } catch (e) { M.err = M.err || name + ' ' + String(e && e.stack || e).slice(0, 300); } if (!s.V.length) for (let i = 0; i < 3; i++) corner16(s, [0, 0, 0], U16, 0, 0, 0, 1, 0, 1, 0); leaf16Sort(m, s); }; return (IB82.q[name] = { n: 0, d: new Float32Array(12 * 32) }); };
   const HALF = { rom: 1, but: 1, cal: 1, asp: 1, cin: 1 };
   for (const p of SP) { NM.push([]); for (let st = 0; st < NST; st++) for (let l = 0; l < 2; l++) { const i = p.i * NST * 2 + st * 2 + l; if (st === 3 && !HALF[p.k]) { Q[i] = Q[i - 2]; ME[i] = ME[i - 2]; NM[p.i].push(NM[p.i][NM[p.i].length - 2]); continue; } const n = 'flo16' + p.k + st + (l ? 'M' : ''); NM[p.i].push(n); Q[i] = def(n, p.H, p.give, l, s => PL[p.k](s, l, st)); ME[i] = n; } }
   const QF = def('flo16farL', 1, .2, 2, s => { for (let k = 0; k < 3; k++) fc(s, 'far', [0, 0, 0], U16, [cos(k * 1.0472), 0, sin(k * 1.0472)], 1, { n: U16, nk: .7, s0: .85, s1: 1, w0: .2, w1: .4, ph: k * .3 }); });
+  const PC = { ech: 'echF', ali: 'ali1', lav: 'lavG', lot: 'lotS' }, PR = { rom: 1.7, but: 2.2, ech: 1.5, cal: 1.1, ali: .6, asp: 2.5, lav: .9, mar: 1.6, lot: 1.2, cin: 1.4 }, QP = SP.map(p => def('flo16pet' + p.k, .05, 0, 0, s => { if (PC[p.k]) fc(s, PC[p.k], [-PR[p.k] * cm * .5, .002, 0], [1, .12, 0], [0, 0, 1], PR[p.k] * cm, { n: U16, nk: .6, s0: 1, s1: 1 }); else petal3(s, p.k, [-PR[p.k] * cm * .5, .001, 0], [1, 0, 0], U16, 0, PR[p.k] * cm, .25, -.35, 2, 1, { w: 0, sh: 1, ph: .3, hol: .35 }); }));
   M.names = NM; M.sp = SP; M.PL = PL; M.wait = 0; const want = new Int16Array(24); let wants = 0; const ALT = [2, 1, 5, 4, 0, 6];
   const meshOf = (k, st, l) => { const i = k * NST * 2 + st * 2 + l; if (IB82.M[ME[i]].buf) return i; if (wants < want.length) { let h = 0; while (h < wants && want[h] !== i) h++; if (h === wants) want[wants++] = i; } for (let a = 0; a < 6; a++) { const j = k * NST * 2 + ALT[a] * 2 + l; if ((ALT[a] === 0) === (st === 0) && (ALT[a] === 6) === (st === 6) && IB82.M[ME[j]].buf) return j; } return -1; };
   const make = () => { M.wait = wants; const t = performance.now(); let i = 0; while (i < wants && (!i || performance.now() - t < 4)) ib82Mesh(ME[want[i++]]); wants = 0; };
 
   /* ---------- 5. which flower stands here. Asked once for a place, then remembered ---------- */
-  const N = 1 << 13, KEY = new Int32Array(N), WHO = new Uint8Array(N), RND = new Uint8Array(N); let shade = null, shadeN = -1, homes = [], homesT = -1;
-  const forget = () => { KEY.fill(0); shadeN = -1; homesT = -1; }; M.forget = forget;
+  const N = 1 << 13, KEY = new Int32Array(N), WHO = new Uint8Array(N), RND = new Uint8Array(N), LV = new Uint8Array(N), DR = new Uint8Array(N), WL = new Uint8Array(N), CP = new Uint8Array(N);
+  /* the ones round you, for 055zzzzzzzzl: where, which kind, which of its models, its place here */
+  const NM16 = 256, NE = { n: 0, x: new Float32Array(NM16), y: new Float32Array(NM16), z: new Float32Array(NM16), k: new Uint8Array(NM16), s: new Uint8Array(NM16), c: new Uint16Array(NM16) }; M.near16 = NE; M.live = { LV, DR, WL, CP }; M.keyAt = i => i < 0 ? 0 : KEY[i]; let shade = null, shadeN = -1, homes = [], homesT = -1;
+  const forget = () => { KEY.fill(0); LV.fill(0); WL.fill(0); CP.fill(0); shadeN = -1; homesT = -1; }; M.forget = forget;
   function shades() { const T = typeof treeCanopies !== 'undefined' ? treeCanopies : []; if (T.length === shadeN) return; shadeN = T.length; if (!shade) shade = new Uint8Array(SX * SZ); shade.fill(0); for (const t of T) { if (t.felled) continue; const r = t.h > 5 ? 2.6 : 1.6; for (let z = max(0, floor(t.z - r)); z <= min(SZ - 1, t.z + r); z++) for (let x = max(0, floor(t.x - r)); x <= min(SX - 1, t.x + r); x++) if ((x + .5 - t.x) ** 2 + (z + .5 - t.z) ** 2 < r * r) shade[x + z * SX] = 1; } }
   function place(x, y, z, bed, edge) {
     const X = floor(x), Z = floor(z); if (X < 2 || Z < 2 || X >= SX - 2 || Z >= SZ - 2) return IX.cal; if (worldVer !== homesT) { homesT = worldVer; homes = (typeof VALE63 !== 'undefined' && VALE63.structures || []).filter(h => h && h.style82 && !h.removed); shades(); }
@@ -340,7 +343,7 @@ const FLO16 = HH.flowers16 = (() => {
     /* in open grass one kind takes a patch, with a few of the others in it; the patches have crooked edges */
     const w = 5.5, px = floor((x + 1.7 * sin(z * .55)) / w), pz = floor((z + 1.7 * sin(x * .5 + 2)) / w); return draw('grass', r < .72 ? hash81(px, pz, 2152) : (r - .72) / .28);
   }
-  const code = (x, y, z, bed, edge) => { const k = (floor(x * 16) * 8192 + floor(z * 16) + 1) | 0; let i = Math.imul(k, 2654435761) >>> 19; for (let t = 0; t < 6; t++, i = (i + 1) & (N - 1)) { if (KEY[i] === k) return i; if (KEY[i] === 0) break; } KEY[i] = k; WHO[i] = place(x, y, z, bed, edge); RND[i] = floor(hash81(floor(x * 16) + 7, floor(z * 16), 2153) * 256); return i; };
+  const code = (x, y, z, bed, edge) => { const k = (floor(x * 16) * 8192 + floor(z * 16) + 1) | 0; let i = Math.imul(k, 2654435761) >>> 19; for (let t = 0; t < 6; t++, i = (i + 1) & (N - 1)) { if (KEY[i] === k) return i; if (KEY[i] === 0) break; } KEY[i] = k; WHO[i] = place(x, y, z, bed, edge); RND[i] = floor(hash81(floor(x * 16) + 7, floor(z * 16), 2153) * 256); if (M.recall) M.recall(i, k); return i; };
 
   /* ---------- 6. the year, the ground and the sky: which of its models a plant wears ----------
      The year deals each plant its age. Where the ground is dry (the island's own water, 055zzd) more of them have set seed and died back; where it is wet more are green. cut holds, for dry and for wet ground,
@@ -357,19 +360,24 @@ const FLO16 = HH.flowers16 = (() => {
 
   /* ---------- 7. handing over: just before the plants are drawn, each old clump becomes its flower ---------- */
   const OLD = []; for (let v = 0; v < 3; v++) OLD.push(['flw82' + v, 0], ['edgef116m' + v, 0], ['edgef116' + v, 1]); OLD.push(['lav835', 2]);
+  /* how flat it lies, which way and on what slope ride along with its turn, as whole turns (read in the shader, 055zzzzz5): 16 steps, 24 ways, 7 slopes */
+  const turn = (y, lv, dr) => { y %= TAU; if (y < 0) y += TAU; return lv ? y * .999 + TAU * (lv + 16 * dr) : y; }, TAU = 6.283185307;
+  /* one loose petal */
+  const loose = (k, x, y, z, yaw, s) => { const t = QP[k]; room(t); const e = t.d, b = t.n * 12; t.n++; e[b] = x; e[b + 1] = y; e[b + 2] = z; e[b + 3] = turn(yaw, 0, 0); e[b + 4] = e[b + 5] = e[b + 6] = s; e[b + 7] = 1; e[b + 8] = e[b + 9] = e[b + 10] = 1; e[b + 11] = 0; };
   const room = q => { if ((q.n + 1) * 12 > q.d.length) { const d = new Float32Array(q.d.length * 2); d.set(q.d); q.d = d; } };
   function hand() {
-    year(); sky(); const ph = (S.quality ?? 1) === 0, near = ph ? 3.2 : 6.5, midd = ph ? 10 : 17, n2 = near * near, m2 = midd * midd, b2 = m2 * 4.8, F = typeof WEB16 !== 'undefined' && WEB16.F && WEB16.F.built ? WEB16.F.water : null; M.n = M.near = M.mid = M.far = 0;
+    year(); sky(); const ph = (S.quality ?? 1) === 0, near = ph ? 3.2 : 6.5, midd = ph ? 10 : 17, n2 = near * near, m2 = midd * midd, b2 = m2 * 4.8, F = typeof WEB16 !== 'undefined' && WEB16.F && WEB16.F.built ? WEB16.F.water : null; M.n = M.near = M.mid = M.far = NE.n = 0; const e2 = ph ? 64 : 196;
     for (let o = 0; o < OLD.length; o++) { const q = IB82.q[OLD[o][0]]; if (!q || !q.n) continue; const kind = OLD[o][1], d = q.d; for (let i = 0, a = 0; i < q.n; i++, a += 12) {
-      const x = d[a], y = d[a + 1], z = d[a + 2], c = code(x, y, z, kind === 2, kind === 1), p = M.force ? SP[IX[M.force]] : SP[WHO[c]], r = RND[c], wt = F && F[WEB16.ci(x, z)] < .34 ? 0 : 6; let st = -1; for (let k = 0; k < 5; k++) if (r < p.cut[wt + k]) { st = AGE[k]; break; } if (M.stage != null) st = M.stage; if (st < 0) continue; const dx = x - camEx, dz = z - camEz, dd = dx * dx + dz * dz, far = dd > (p.big ? b2 : m2); if (far && st !== 2) continue; if (st === 2) st = posture(p, r);
-      let t = QF; if (!far) { const w = meshOf(p.i, st, dd < n2 ? 0 : 1); if (w < 0) continue; t = Q[w]; } const k = .84 + (r & 63) / 170, lt = .93 + (r & 31) / 240; room(t); const e = t.d, b = t.n * 12; t.n++; e[b] = x; e[b + 2] = z; e[b + 3] = d[a + 3]; e[b + 7] = d[a + 7]; e[b + 11] = d[a + 11];
+      const x = d[a], y = d[a + 1], z = d[a + 2], c = code(x, y, z, kind === 2, kind === 1), p = M.force ? SP[IX[M.force]] : SP[WHO[c]], r = RND[c], wt = F && F[WEB16.ci(x, z)] < .34 ? 0 : 6; let st = -1; for (let k = 0; k < 5; k++) if (r < p.cut[wt + k]) { st = AGE[k]; break; } if (M.stage != null) st = M.stage; if (CP[c] && st > 0) st = 0; if (st < 0) continue; const dx = x - camEx, dz = z - camEz, dd = dx * dx + dz * dz, far = dd > (p.big ? b2 : m2); if (far && st !== 2) continue; if (st === 2) st = posture(p, r); if (dd < e2 && NE.n < NM16) { const m = NE.n++; NE.x[m] = x; NE.y[m] = y; NE.z[m] = z; NE.k[m] = p.i; NE.s[m] = st; NE.c[m] = c; }
+      let t = QF; if (!far) { const w = meshOf(p.i, st, dd < n2 ? 0 : 1); if (w < 0) continue; t = Q[w]; } const k = (.84 + (r & 63) / 170) * (CP[c] ? .55 : 1), lt = .93 + (r & 31) / 240, br = WL[c] / 255; room(t); const e = t.d, b = t.n * 12; t.n++; e[b] = x; e[b + 2] = z; e[b + 3] = turn(d[a + 3], LV[c], DR[c]); e[b + 7] = d[a + 7]; e[b + 11] = d[a + 11];
       if (far) { M.far++; const H = p.H * k, sh = st === 2 || !p.sun ? 1 : .72; e[b + 1] = y + H * (p.H > .4 ? .45 : .2); e[b + 4] = e[b + 6] = p.wide * k * .8 * sh; e[b + 5] = H * (p.H > .4 ? .6 : .85); e[b + 8] = p.far[0] * lt; e[b + 9] = p.far[1] * lt; e[b + 10] = p.far[2] * lt; }
-      else { if (dd < n2) M.near++; else M.mid++; e[b + 1] = y + .012; e[b + 4] = e[b + 5] = e[b + 6] = k; e[b + 8] = lt; e[b + 9] = lt; e[b + 10] = lt; } M.n++; } q.n = 0; }
+      else { if (dd < n2) M.near++; else M.mid++; e[b + 1] = y + .012; e[b + 4] = e[b + 5] = e[b + 6] = k; e[b + 8] = lt * (1 + .10 * br); e[b + 9] = lt * (1 - .28 * br); e[b + 10] = lt * (1 - .42 * br); } M.n++; } q.n = 0; }
+    if (M.step) { M.step(); M.drawLive(loose); }
     if (wants) make(); else M.wait = 0;
   }
   { const was = ib82Flush; ib82Flush = function () { if (M.on && !M.err && LW16.ready && LW16.on && LEAF16.ok && (M.ok || bake())) try { hand(); } catch (e) { M.err = 'hand ' + String(e && e.stack || e).slice(0, 400); } return was.apply(this, arguments); }; }
   HH.on('startGame:before', forget, { id: 'claude1/flowers16:new', owner: 'claude1', order: 180300 });
-  M.at = (x, y, z, kind) => SP[WHO[code(x, y, z, kind === 2, kind === 1)]].k;
+  M.forget = forget; M.at = (x, y, z, kind) => SP[WHO[code(x, y, z, kind === 2, kind === 1)]].k;
   return M;
 })();
 /* ===================== [FLOWERS 16] END ===================== */

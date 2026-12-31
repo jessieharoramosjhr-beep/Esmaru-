@@ -82,6 +82,9 @@ vec3 spring16(vec2 foot,float h,float top){vec3 d=vec3(0.);for(int i=0;i<8;i++){
 /* a raindrop strikes a spray: it dips and comes back up */
 float drop16(float ph,float w,float inst){float t=uTime*1.7+ph*17.+inst*5.,a=floor(t),f=t-a;return -uRn16*w*step(.45,rnd16(vec2(a,ph*91.+inst)))*exp(-f*5.)*sin(f*15.)*.045;}
 float gust16(vec2 p,float t){float s=dot(p,uMo.xy),c=dot(p,vec2(-uMo.y,uMo.x));return smoothstep(-.6,1.2,sin(s*.16-t*.952949+sin(c*.09+t*.125664)*1.2)*.55+sin(s*.41-t*2.094395+c*.11)*.25+sin(s*.043-t*.20944)*.45);}
+/* a flower that was trodden on (055zzzzzzzzl): how flat (15 steps), which way (24) and on what slope (7) are counted in the whole turns of its yaw. Each stalk breaks low down, at its own height, and lies its own way; leaves are pressed */
+vec3 lie16(vec3 p,vec3 f,float yaw,float ph){float K=floor(yaw*.15915494+.0005),lv=mod(K,16.)/15.;if(lv<=0.)return p;float r=floor(K/16.),d=mod(r,24.)*.26179939,s=(floor(r/24.)-3.)*.2,a=d+(fract(ph*5.3)-.5)*1.7,hh=max(p.y-f.y,0.),kn=.012+.045*fract(ph*7.3),b=max(hh-kn,0.),t=lv*(1.30+.24*fract(ph*3.7));
+ p.xz+=vec2(cos(a),sin(a))*b*sin(t)*.94;p.y=f.y+min(hh,kn)*(1.-.72*lv)+b*cos(t)+lv*(.004+.012*ph);p.y+=dot(p.xz-f.xz,vec2(cos(d),sin(d)))*s*lv;return p;}
 vec3 move16(vec3 p,float h,float w,float ph,float ty,float v,float inst,out float gu){
  gu=gust16(p.xz,uTime);float late=gust16(p.xz,uTime-.9),gb=mix(gu,late,uMw.z),k=iB.y,th=inst*6.2832+uMw.w;vec2 wd=uMo.xy,pw=vec2(-wd.y,wd.x);
  float u=clamp(h/max(uMo.w*k,.05),0.,1.3),tr=pow(max(u,.0005),uMv.y)*uMv.x*k,hold=.3+uMw.y*gu;
@@ -95,7 +98,7 @@ vec3 move16(vec3 p,float h,float w,float ph,float ty,float v,float inst,out floa
 const LEAFVS16 = `precision highp float;attribute vec3 aPos,aNor,aCol;attribute vec4 iA,iB,iC;uniform mat4 uVP;uniform vec3 uCam,uLkF;uniform vec4 uHt,uPk9,uSw,uTip,uLy9;uniform vec2 uPu9[4];
 varying vec3 vUv;varying vec4 vK,vTi,vMo;
 ${MOVE16}void main(){float c=cos(iA.w),s=sin(iA.w);vec3 ci=floor(aCol+.0005),cf=clamp((aCol-ci)/.96,0.,1.);float w=max(length(aNor)-1.,0.),inst=rnd16(iA.xz);
- vec3 q=aPos*iB.xyz;if(uPk9.w>0.)q.y*=1.-smoothstep(uPk9.w*.62,uPk9.w,length(iA.xz-uCam.xz));/* the sward (055zzzzzzw) sinks into the ground picture at its rim */float h=max(q.y,0.);vec3 wp=vec3(c*q.x+s*q.z,q.y,-s*q.x+c*q.z)+iA.xyz;float gu,li=iB.w;if(uPk9.w>0.){float ga=floor(iB.w/64.);wp.y+=dot(wp.xz-iA.xz,(vec2(ga,iB.w-ga*64.)-32.)/24.);li=1.;}wp+=move16(wp,h,w,cf.z,ci.z,ci.y,inst,gu);wp+=spring16(iA.xz,h,uMo.w*iB.y);if(uRn16>0.)wp.y+=drop16(cf.z,w*step(.5,ci.z),inst);
+ vec3 q=aPos*iB.xyz;if(uPk9.w>0.)q.y*=1.-smoothstep(uPk9.w*.62,uPk9.w,length(iA.xz-uCam.xz));/* the sward (055zzzzzzw) sinks into the ground picture at its rim */float h=max(q.y,0.);vec3 wp=vec3(c*q.x+s*q.z,q.y,-s*q.x+c*q.z)+iA.xyz;float gu,li=iB.w;if(uPk9.w>0.){float ga=floor(iB.w/64.);wp.y+=dot(wp.xz-iA.xz,(vec2(ga,iB.w-ga*64.)-32.)/24.);li=1.;}wp+=move16(wp,h,w,cf.z,ci.z,ci.y,inst,gu);wp+=spring16(iA.xz,h,uMo.w*iB.y);if(uRn16>0.)wp.y+=drop16(cf.z,w*step(.5,ci.z),inst);if(uPk9.w<-.5)wp=lie16(wp,iA.xyz,iA.w,cf.z);
  if(uPk9.x>0.){for(int k9=0;k9<4;k9++){vec2 dp9=wp.xz-uPu9[k9];float dd9=length(dp9);float l9=uLy9[k9],r9=uPk9.y*max(iB.x,.7)*(1.+.5*l9);if(dd9<r9){float f9=(r9-dd9)/r9;f9=f9*f9*(3.-2.*f9);float hh9=clamp(q.y/uPk9.z,0.,1.);wp.xz+=dp9/(dd9+.05)*f9*uPk9.x*hh9;wp.y-=f9*uPk9.x*.3*hh9*hh9+l9*min(1.,f9*2.2)*h*.84;/* a body lies on it: pressed flat, not only parted */}}}
  if(uHt.x>0.){vec2 to=uCam.xz-iA.xz;float dl=length(to)+.001;float seen=dot(normalize(iA.xyz+vec3(0.,2.,0.)-uCam),uLkF);float lean=uHt.x*smoothstep(.86,.3,seen)*smoothstep(46.,8.,dl);float tw=step(.9,fract(sin(floor(uTime*2.3+iA.x*1.7)*12.9898+iA.z*.31)*43758.5453));wp.xz+=to/dl*h*h*.022*lean+vec2(.7,.45)*h*h*.012*tw*uHt.x*sin(uTime*31.+iA.x);}
  vec3 nq=aNor/max(abs(iB.xyz),vec3(.001));vec3 n=normalize(vec3(c*nq.x+s*nq.z,nq.y,-s*nq.x+c*nq.z));
@@ -262,7 +265,7 @@ function leaf16Gather() {
   return o;
 }
 function leaf16Set(u, leaf, M, R) {
-  const L = M.leaf16, K = R.K; leaf16Year(R, L); leaf16Move(u, R); const P = M.push; gl.uniform4f(u.uPk9, P ? P[0] : 0, P ? P[1] : 0, P ? P[2] : 1, 0); if (u.uHt) gl.uniform4f(u.uHt, typeof treeHaunt831 === 'function' && HAUNT16.has(L.key) ? treeHaunt831('pine82') : 0, 0, 0, 0);
+  const L = M.leaf16, K = R.K; leaf16Year(R, L); leaf16Move(u, R); const P = M.push; gl.uniform4f(u.uPk9, P ? P[0] : 0, P ? P[1] : 0, P ? P[2] : 1, L.key === 'flo' ? -1 : 0); if (u.uHt) gl.uniform4f(u.uHt, typeof treeHaunt831 === 'function' && HAUNT16.has(L.key) ? treeHaunt831('pine82') : 0, 0, 0, 0);
     if (leaf) { const l = K.ls; gl.uniform4f(u.uLs, l[0], l[1], l[2], l[3]); gl.uniform4f(u.uLm, K.ln, K.sp, LW16.still ? 0 : Math.min(1, R.W.flutter * 7) * LW16.wind, R.gain); gl.uniform4f(u.uDy, R.dry[0], R.dry[1], R.dry[2], R.dr); gl.uniform4f(u.uYg, R.yg[0], R.yg[1], R.yg[2], R.y); gl.uniform1f(u.uEg, K.eg ?? 1); }
     else { const b = K.bk; gl.uniform4f(u.uBs, b.s[0], b.s[1], b.s[2], b.s[3]); gl.uniform4f(u.uBr, b.r, b.m || 0, b.f || 0, b.k || 0); gl.uniform3f(u.uBa, R.ba[0], R.ba[1], R.ba[2]); gl.uniform3f(u.uBb, R.bb[0], R.bb[1], R.bb[2]); }
 }
