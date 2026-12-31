@@ -68,6 +68,8 @@ Studio can record, drop or batch-attach voice files. In source/studio/07-scene.j
 
 - 2026-12-31 18:33 UTC · d4bcf314. Smooth Frame failed three scaler checks with my low-quality setting, which caps the range at 0.60 to 0.65. Retrying at the default quality after Dragon Tree with the same assertions. Fixed steps, phone shadows and page checks passed.
 
+- 2026-12-31 18:37 UTC · ecb7a8d4. Dragon Tree reached the spring on island 905357006 and is painting the warm-up frames. The alternate graphics profile for the next scaler run restores the normal resolution range. No new game edits.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
