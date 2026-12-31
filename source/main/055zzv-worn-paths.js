@@ -64,6 +64,16 @@
     }
     A.homePaths=approaches.length;
   }
+  /* two trails side by side are one trail. Feet do not keep off a strip of grass a stride wide between them: what lies between two worn sides less than a metre and a half apart is worn as well
+     (31 Dec 2026: from the Reed House to the square a strip of grass ran down the middle; Jessie wants no such strip). A fork stays a fork: it opens where the two are farther apart */
+  let src = null;
+  function joinNear(D) {
+    if (!src || src.length !== N * N) src = new Uint8Array(N * N); for (let i = 0; i < src.length; i++) src[i] = D[i * 2]; let n = 0; const G = 3, W1 = 120;
+    for (let z = G; z < N - G; z++) for (let x = G, i = z * N + G; x < N - G; x++, i++) { if (src[i] >= W1) continue; let best = 0;
+      for (let q = 0; q < 4; q++) { const s = q === 0 ? 1 : q === 1 ? N : q === 2 ? N + 1 : N - 1, far = q < 2 ? 3 : 2; let a = 0, b = 0, da = 0, db = 0; for (let k = 1; k <= far; k++) { if (!da && src[i + s * k] >= W1) { a = src[i + s * k]; da = k; } if (!db && src[i - s * k] >= W1) { b = src[i - s * k]; db = k; } } if (da && db && da + db <= far + 1) best = Math.max(best, Math.min(a, b)); }
+      if (best) { D[i * 2] = Math.max(D[i * 2], Math.round(best * .92)); n++; } }
+    return n;
+  }
   function build() {
     const t0 = performance.now();
     if (!A.data) A.data = new Uint8Array(N * N * 2);
@@ -88,6 +98,7 @@
     frontPaths16(put);
     /* desire lines (055zzy TREAD16): ground worn by feet alone, with no path laid, joins the same map */
     if (A.extra) try { A.extra(put); } catch (e) { A.err = String(e && e.message || e); }
+    A.joined = joinNear(D);
     if (!A.tex || A.lost) { A.tex = gl.createTexture(); A.lost = false; }
     const act = gl.getParameter(gl.ACTIVE_TEXTURE); gl.activeTexture(gl.TEXTURE9); gl.bindTexture(gl.TEXTURE_2D, A.tex);
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);

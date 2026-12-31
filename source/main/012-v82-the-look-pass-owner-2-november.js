@@ -929,7 +929,7 @@ function islDynamic82(far) {
     if (p.tid !== 'quern81') continue; const dx = p.cx - camEx, dz = p.cz - camEz; if (dx * dx + dz * dz > F2) continue;
     const A = quernAxis82(p), [ux, uz] = A.u, w = villagers().find(e => e.v.cur === 'isl81' && e.working81 && e.v.pose68 === 'i_quern' && Math.hypot(e.x - p.cx, e.z - p.cz) < 1.6);
     const off = w ? Math.sin(quernPhase82(uid68(w) % 3, now)) * .13 - .02 : -.16; p.qa81 = off;
-    const c = BASALT82[1]; ibAdd('ell81', p.cx + ux * (.08 + off), p.y + .27, p.cz + uz * (.08 + off), A.yaw, .1, .06, .17, c[0] * 1.1, c[1] * 1.1, c[2] * 1.1, 1, 0, 1, 0);
+    const c = BASALT82[1]; ibAdd('made16hand', p.cx + ux * (.08 + off), (p.gy16 ?? p.y) + .268, p.cz + uz * (.08 + off), A.yaw, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0);
   }
   for (const e of villagers()) {
     if (!e.carry81 || e.hidden) continue; const dx = e.x - camEx, dz = e.z - camEz; if (dx * dx + dz * dz > F2) continue;

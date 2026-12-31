@@ -30,3 +30,20 @@ For the yards of Lisuna's village and every other Keilan village, 31 December 20
 
 ## Not found
 Any drawing or excavation plan of an open-air work place at a Canary village. How big the mats were. How the islanders dried their nets.
+
+## What is made of it, and where
+`source/main/055zzzzzzzzm-work-places.js` (`HH.work16`). The places themselves and who works at them are older (011 `TASK81`, `WORK81`); what stood there was lumps at the height of a block, in the air on one side and under the ground on the other.
+
+| Place | Pieces | What stops a body | Loose beside it |
+|---|---|---|---|
+| Hide | two uprights, two bars, two props, thongs at seventeen points, the skin, scrapings, bark, a stone with two scrapers | frame and props | a pot of bark water, a bowl |
+| Clay | a ring of trodden wet clay with footprints and straw, the dug heap, a digging stick | heap and stick; the clay is walked on | a jar of water, a basket |
+| Net | two forked sticks, a pole, the net with a tear, knots, small stones along its foot, a coil of cord and a needle | the sticks; the net is light, it swings and gives way | a basket |
+| Rush | sixty-two stems twined nineteen times, rolled up at one end, loose at the other | the roll only | three tied bundles, one kilo each: they fly |
+| Carving | a pine block with cuts, a staff half in its bark, a bowl begun, chips and shavings, sharp stones | the block | a log, two sticks |
+| Wall | five courses with two faces, through stones, wedges and fill, stepping down | the wall, step by step | a flat stone, two small ones |
+| Heap | three layers of field stones, small ones round it | the heap | four small ones to kick or throw, one heavy |
+| Quern | a basalt slab with a worn top on a goatskin, meal, spilled barley, the hand stone | the slab | a bowl of barley, a basket |
+| Herbs | a clay bowl on three stones, ash and dry leaves | the bowl | none |
+
+What to watch when another is added: everything is laid by `g(x, z)`, the ground at that spot, never by the height of the block; a thing drawn from both sides needs its two sides a few millimetres apart; a round sheet has no light of its own in its middle point.
