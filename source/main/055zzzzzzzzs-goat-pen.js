@@ -36,7 +36,7 @@ HH.pen16 = (() => {
     build(s, g, sd, fine) {
       const q = of(g), p = [0, 0], n = [0, 0], full = measure(q), cut = (run, r, e, end) => end ? 0 : (rnd(run, r * 3 + e, 5) - .5) * .30;   /* where a course crosses from one piece into the next: both know the same place */
       /* a stone in the wall: l how far along, o how far out of the middle (+ is into the pen) */
-      const lay = (l, y, o, w, h, d, k, t, op) => { const u = uOf(l); at(q, u, p); side(q, u, n); const x = p[0] + n[0] * o, z = p[1] + n[1] * o; K.rock(s, x, g(p[0], p[1]) * .5 + g(x, z) * .5 + y, z, w, h, d, k, t, Object.assign({ yaw: atan2(n[0], n[1]) + (rnd(k, 8, sd) - .5) * .16, seg: 8, ring: 5, sq: .48 }, op)); };
+      const lay = (l, y, o, w, h, d, k, t, op) => { const u = uOf(l); at(q, u, p); side(q, u, n); const x = p[0] + n[0] * o, z = p[1] + n[1] * o; K.rock(s, x, g(p[0], p[1]) * .5 + g(x, z) * .5 + y, z, w, h, d, k, t, Object.assign({ yaw: atan2(n[0], n[1]) + (rnd(k, 8, sd) - .5) * .16, seg: 8, ring: 4, sq: .48 }, op)); };
       const face = e => { let y = 0; for (let r = 0; r < ROW.length; r++) { const H = ROW[r], a = cut(q.run, r, e > 0 ? 1 : 0, q.first), b = full + cut(q.next, r, e > 0 ? 1 : 0, q.last), m = max(2, Math.round((b - a) / (r ? .31 : .40))), W = []; let sum = 0; for (let i = 0; i < m; i++) { const v = .68 + rnd(sd, r * 9 + i, e + 3) * .64; W.push(v); sum += v; }
         let l = a; for (let i = 0; i < m; i++) { const w = W[i] / sum * (b - a), k = sd * 13 + r * 29 + i * 3 + (e > 0 ? 7 : 0), dn = r ? 0 : .17; lay(l + w / 2, y + H / 2 - dn / 2 + (rnd(k, 104) - .5) * .02, e * (.155 - r * .014) + (rnd(k, 105) - .5) * .035, w * 1.02, H * (1.04 + (rnd(k, 103) - .5) * .16) + dn, .30 + rnd(k, 106) * .05, k, .62 + rnd(k, 107) * .40); l += w; } y += H; } };
       face(-1);
@@ -47,10 +47,10 @@ HH.pen16 = (() => {
       fine();
       face(1);
       /* wedges in the gaps, crumbs at the foot */
-      for (let i = 0; i < 22; i++) { const e = i & 1 ? 1 : -1, r = 1 + floor(rnd(sd, i, 111) * 4), y = ROW.slice(0, r).reduce((a, b) => a + b, 0), w = .045 + rnd(sd, i, 113) * .045; lay(full * (.04 + rnd(sd, i, 112) * .92), y, e * (.285 - r * .014), w * 1.3, w * .75, w, i * 11 + sd, .8, { seg: 6, ring: 4 }); }
-      for (let i = 0; i < 9; i++) { const l = full * rnd(sd, i, 121), o = (rnd(sd, i, 122) < .7 ? -1 : 1) * (.36 + rnd(sd, i, 123) * .26), w = .04 + rnd(sd, i, 124) ** 2 * .13; lay(l, w * .16, o, w * 1.3, w * .8, w, i * 7 + sd, .74, { seg: 7, ring: 5, yaw: i }); }
+      for (let i = 0; i < 12; i++) { const e = i & 1 ? 1 : -1, r = 1 + floor(rnd(sd, i, 111) * 4), y = ROW.slice(0, r).reduce((a, b) => a + b, 0), w = .045 + rnd(sd, i, 113) * .045; lay(full * (.04 + rnd(sd, i, 112) * .92), y, e * (.285 - r * .014), w * 1.3, w * .75, w, i * 11 + sd, .8, { seg: 5, ring: 3 }); }
+      for (let i = 0; i < 9; i++) { const l = full * rnd(sd, i, 121), o = (rnd(sd, i, 122) < .7 ? -1 : 1) * (.36 + rnd(sd, i, 123) * .26), w = .04 + rnd(sd, i, 124) ** 2 * .13; lay(l, w * .16, o, w * 1.3, w * .8, w, i * 7 + sd, .74, { seg: 6, ring: 4, yaw: i }); }
       /* droppings, trodden about */
-      for (let i = 0; i < 18; i++) { const x = (rnd(sd, i, 81) - .5) * 1.1, z = .40 + rnd(sd, i, 82) * 1.35, r = .0065 + rnd(sd, i, 83) * .003; T.lmp(s, { x, y: g(x, z) + r * .7, z, rx: r, ry: r * .85, rz: r * 1.35, yaw: rnd(sd, i, 84) * 6, seg: 5, ring: 4, rough: .05, seed: i, col: () => DUNG(.8 + rnd(sd, i, 85) * .5) }); }
+      for (let i = 0; i < 18; i++) { const x = (rnd(sd, i, 81) - .5) * 1.1, z = .40 + rnd(sd, i, 82) * 1.35, r = .0065 + rnd(sd, i, 83) * .003; T.lmp(s, { x, y: g(x, z) + r * .7, z, rx: r, ry: r * .85, rz: r * 1.35, yaw: rnd(sd, i, 84) * 6, seg: 4, ring: 3, rough: .05, seed: i, col: () => DUNG(.8 + rnd(sd, i, 85) * .5) }); }
     },
     solid(g) {
       const q = of(g), R = [], p = [0, 0], o = [0, 0]; for (const [u, v] of [[0, .5], [.5, 1]]) { at(q, u, p); at(q, v, o); const l = hypot(o[0] - p[0], o[1] - p[1]), x = (p[0] + o[0]) / 2, z = (p[1] + o[1]) / 2, y0 = min(g(p[0], p[1]), g(o[0], o[1])) - .15, y1 = (g(p[0], p[1]) + g(o[0], o[1])) / 2 + HIGH; R.push({ k: 'box', s: [l + .08, y1 - y0, .46], p: [x, (y0 + y1) / 2, z], r: [atan2(-(o[1] - p[1]), o[0] - p[0]) * 180 / PI, 0, 0] }); }
