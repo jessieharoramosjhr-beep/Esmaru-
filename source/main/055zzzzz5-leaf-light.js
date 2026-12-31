@@ -152,10 +152,10 @@ const LEAFMAIN16 = cloud => `void main(){
  float wt=clamp(uWt16.x*mix(.45,1.,op)+uWt16.y*smoothstep(1.7,.2,vUv.z)*(.35+.65*up),0.,1.),bead=0.;vec3 Nb=Nl;
  if(wt>.02){al*=1.-.30*wt*(1.-.5*step(uEg,-.5));if(D<4.&&uEg>-.5){vec2 g=vUv.xy*vec2(2048.,1024.)/6.5,c=floor(g),q=fract(g)-.5;float h1=wh16(c),r=.10+.30*wh16(c+7.)*wt;q-=(vec2(wh16(c+3.),wh16(c+5.))-.5)*.4;float l=length(q)/r;if(h1<.5*wt&&l<1.){bead=(1.-smoothstep(.75,1.,l))*smoothstep(4.,2.2,D);Nb=normalize(Nl+(T16*q.x+U16*q.y)/r*1.5);al*=1.-.25*bead;}}}
  /* a petal lets its own colour through, not green (uEg -2: the flowers, 055zzzzzzzzk) */
- float pe16=step(uEg,-1.5)*(1.-smoothstep(.0,.05,t.g-max(t.r,t.b)));al*=1.+.75*pe16*smoothstep(.40,.72,max(t.r,t.b))*(1.-dk);/* and it throws back several times the light a blade of grass does */TH=mix(TH,vec3(dot(TH,vec3(.33))),pe16);
+ float pe16=step(uEg,-1.5)*(1.-smoothstep(.0,.05,t.g-max(t.r,t.b)));{float pk=pe16*smoothstep(.40,.72,max(t.r,t.b))*(1.-dk);al=max(vec3(0.),mix(vec3(dot(al,vec3(.3,.59,.11))),al,1.+.32*pk))*(1.+.30*pk);}/* and it throws back several times the light a blade of grass does */TH=mix(TH,vec3(dot(TH,vec3(.33))),pe16);
  vec3 lit=max(E,A)+PT+TH+vec3(1.,.62,.32)*.3*(on?uL116Fl:1.)*vTi.w;
  vec3 col=al*lit*.97+mix(al*vec3(1.15,1.5,.42)+vec3(.006,.012,0.)*(1.-dk),al*vec3(1.25,1.12,.96),pe16)*TR;
- if(on){vec3 Hv=normalize(L+V),Ng=normalize(mix(N,Nl,.6));float g=uLs.y*pow(max(dot(Ng,Hv),0.),uLs.z)*(1.-.8*dk)/(1.+D*.035),fz=pow(1.-clamp(dot(N,V),0.,1.),4.)*uLs.w;col+=S0*(SC*g*sv*f.a*1.1+Fs*fz*ao*.3);
+ if(on){vec3 Hv=normalize(L+V),Ng=normalize(mix(N,Nl,.6));float g=uLs.y*pow(max(dot(Ng,Hv),0.),uLs.z)*(1.-.8*dk)/(1.+D*.035),fz=pow(1.-clamp(dot(N,V),0.,1.),4.)*uLs.w;col+=S0*(SC*g*sv*f.a*1.1+Fs*fz*ao*.3)*(1.-.65*pe16);
   if(wt>.02){float w1=pow(max(dot(Ng,Hv),0.),70.),fw=.03+.5*pow(1.-clamp(dot(Ng,V),0.,1.),5.);col+=S0*wt*(SC*w1*sv*.55/(1.+D*.05)+Fs*fw*ao*(.12+.3*uWt16.x))*(1.-bead);if(bead>0.)col+=S0*bead*(SC*pow(max(dot(Nb,Hv),0.),160.)*(.15+.85*sv)*2.6+Fs*(.04+.4*pow(1.-clamp(dot(Nb,V),0.,1.),3.))*.6);}}
  gl_FragColor=vec4(post(col,D),1.);}`;
 /* a dragon tree's skin (uBr.w 2). [S] every leaf that ever grew on a stem leaves its scar: long flat lenses that go round it in a slanting net, each with a lip above.
