@@ -26,6 +26,10 @@ Task 96 on [the work sheet](unfinished-work.md). Branch `claude/happy-thompson-z
 
 `HH.solid16.more.push(f)` lays shapes for what you built. `standOK` asks them while a story is being laid out: beds, parcels, people. So after any new shape run `node tests/story-after-story.cjs` (a minute, no browser). Tests of the story that name no `SEED` play on another island every time: give `SEED=905357006` when you compare two runs.
 
+## Stones on a slope
+
+Two sorts of stones lie about, and both hung in the air on slopes until 1.14.79. The larger loose ones (`SC82`, module 012) were seated in the slope, and then module 048, which wraps `gcValid82` later, put each back on top of the ground: a fix has to sit after the last module that writes the same value (now `055zzzzzzzs`). The small ones baked into the ground (000, `meshChunk`) were laid at the mean height of their square metre: on a slope that is up to half a metre off. Ask for the ground **where the thing lies**, not for its square. `PART=stones node tests/house-ground.cjs` looks at every one of both sorts near the village.
+
 ## Still to mend, seen in the pictures
 
 - An old villager's cape stood up stiff behind his back while he crouched (Kellan Fen, seen on the workbench, where few pictures are drawn): look whether it happens in play.
