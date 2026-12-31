@@ -160,7 +160,7 @@ void main(){
  E+=uSn*(sn*L116S+sh*.11)*max(dot(N,uSd),0.);
  vec3 pv=uPa.xyz-vW;float p2=dot(pv,pv);E+=uSn*uPa.w*vec3(1.,.86,.68)*max(0.,dot(N,pv)*inversesqrt(p2+.01)*.8+.2)*.5/(p2+.55)*ao;
  E*=uGain;E/=1.+.42*max(E.r,max(E.g,E.b)); /* film holds the brightest part back: the sill does not burn out */
- {float dz=vW.z-uRm.z,ow=smoothstep(3.72,4.42,dz)*(1.-lf)*mix(smoothstep(4.0,4.08,dz),1.,uRm.w);ow=max(ow,smoothstep(.15,.7,N.z)*smoothstep(3.90,3.97,dz)*mix(1.,1.-lf,uRm.w));if(uRm.w>1.5)ow=1.;al*=mix(1.,.80,ow);if(ow>0.)E=mix(E,uDay*(.42+.58*max(0.,N.y*.5+.5))*mix(.45,1.,ao)+uSn*L116S*max(dot(N,uSd),0.),ow);}
+ {float dz=vW.z-uRm.z,ow=smoothstep(3.72,4.42,dz)*(1.-lf)*mix(smoothstep(4.0,4.08,dz),1.,uRm.w);ow=max(ow,smoothstep(.15,.7,N.z)*smoothstep(3.90,3.97,dz)*mix(1.,1.-lf,uRm.w));if(uRm.w>1.5)ow=1.;else if(uRm.w>1.1)ow=max(ow,mix(.20,1.,smoothstep(2.4,-.7,dz)));al*=mix(1.,.80,ow);if(ow>0.)E=mix(E,uDay*(.42+.58*max(0.,N.y*.5+.5))*mix(.45,1.,ao)+uSn*L116S*max(dot(N,uSd),0.),ow);}
  /* fires: the island's own, with the shadows of who sits round them; the relief is put back in, since they are reckoned for a smooth wall */
  vec3 fv=vec3(uFi.x,uFi.y+.38,uFi.z)-vW;float fd=length(fv);fv/=fd;float bump=clamp((dot(N,fv)+.12)/(max(dot(G,fv),0.)+.12),.25,1.9);
  #ifdef L116Q
@@ -185,6 +185,7 @@ void main(){
   const DESK = []; let deskAt = 0; class Bag { constructor() { this.f = DESK.pop() || new Float32Array(14 * 60000); this.n = 0; } grow() { const g = new Float32Array(Math.ceil(this.f.length / 14 * 1.5) * 14); g.set(this.f); this.f = g; }
     done() { this.f.fill(0, 0, this.n * 14); if (DESK.length < 2) DESK.push(this.f); this.f = null; clearTimeout(deskAt); deskAt = setTimeout(() => { DESK.length = 0; }, 20000); }
     v(x, y, z, u, w, nx, ny, nz, r, g, b, m) { let o = this.n * 14; if (o + 14 > this.f.length) this.grow(); const f = this.f; f[o++] = x; f[o++] = y; f[o++] = z; f[o++] = u; f[o++] = w; f[o++] = nx; f[o++] = ny; f[o++] = nz; f[o++] = r; f[o++] = g; f[o++] = b; f[o++] = m; this.n++; } }
+  const OPEN = h => h.open16 ? 2 : HH.each16 && HH.each16.on && h.broken81 && !h.room16 ? (h.broken81 === 2 ? 2 : 1.25) : 0, OWN = h => h.room16 || (HH.each16 && HH.each16.room ? HH.each16.room(h) : null);   /* how open to the sky (2: no roof at all, 1.25: the back half of it gone), and who builds what is in it when it is not a room to live in: the two empty houses of the village are 055zzzzzzzzp's */
   function* build(h) {
     const low = window.EsmaruPerf131?.enabled() || (S.quality ?? 1) === 0, FUR = low ? 5 : 9, g = h.y, cx = h.x + MID81 + .5, cz = h.z + MID81 + .5, sd = (h.x * 7 + h.z * 13) % 97, props82 = roomProps82(h), hearth = props82.find(p => p.tid === 'hearth'), s = new Bag(), rnd = (a, b) => hash81(a, b, sd + 401), nz = (x, y, z) => vn82(x + sd, y, z);
     const col = (c, k) => [cl(c[0] * k, 0, 1), cl(c[1] * k, 0, 1), cl(c[2] * k, 0, 1)], ring = (r, a, y) => [cx + Math.sin(a) * r, g + y, cz + Math.cos(a) * r];
@@ -213,7 +214,7 @@ void main(){
     /* what stands in the way of the daylight: x, z, radius, foot, top */
     const OCC = []; let ring0 = 0, ring1 = 0; const wall0 = Math.asin(.665 / RL);
     /* a house that is not one of the village's six brings what is in it itself: h.room16, with these same tools (055zzzzzzzp: the three doors on the way home) */
-    let shell = 0, mid = 0; if (h.room16) { yield* h.room16({ s, h, g, cx, cz, sd, low, rnd, nz, col, ring, grid, pole, lathe, lump, OCC }); shell = mid = s.n; } else {
+    let shell = 0, mid = 0; if (OWN(h)) { yield* OWN(h)({ s, h, g, cx, cz, sd, low, rnd, nz, col, ring, grid, pole, lathe, lump, OCC }); shell = mid = s.n; } else {
     /* ---- the shell ---- */
     grid(84, 24, (u, v) => { const r = Math.pow(v, .86) * (RL + .07), a = u * TAU, p = ring(r, a, 0); p[1] = g + FY + (fbm82(p[0] * .8, 5, p[2] * .8) - .5) * .034 * ss(0, .5, r) + (vn82(p[0] * 4, 9, p[2] * 4) - .5) * .006 + ss(RL - .17, RL + .05, r) * .10 * (.7 + .6 * nz(p[0] * 2, 1, p[2] * 2)) * (p[2] > cz ? ss(.50, .72, Math.abs(p[0] - cx)) : 1); return p; }, (u, v, p) => [p[0], p[2]], 2, [1, 1, 1], false, true); yield 1;
     grid(116, 20, (u, v) => { const a = wall0 + u * (TAU - 2 * wall0), y = .99 + v * 2.07, r = RL + .008 + (fbm82(Math.sin(a) * 3.2 + sd, y * 1.2, Math.cos(a) * 3.2) - .5) * .085 + .018 * Math.sin((y - 1) / 2 * Math.PI) - ss(2.75, 3.06, y) * .03; return ring(r, a, y); }, (u, v, p) => [(wall0 + u * (TAU - 2 * wall0)) / TAU * 30 * .7162, .99 + v * 2.07], 1, [1, 1, 1], true); yield 1;
@@ -336,7 +337,7 @@ void main(){
     s.done(); return { data: out, n, shell, mid, cx, cz, g, sd, hearth: hearth ? [hearth.cx, g + FY, hearth.cz] : null };
   }
   /* ---------- 4. drawing ---------- */
-  const takes = h => R.on && !R.err && !!h && (!h.broken81 || !!h.room16) && !h.removed, WHO = new Float32Array(NW * 4), who = (h, m) => { WHO.fill(0); let n = 0; const add = (x, y, z, r) => { if (n >= NW || Math.hypot(x - m.cx, z - m.cz) > RL + 1.6 || Math.abs(y - m.g - 1) > 1.4) return; WHO[n * 4] = x; WHO[n * 4 + 1] = y; WHO[n * 4 + 2] = z; WHO[n * 4 + 3] = r; n++; };
+  const takes = h => R.on && !R.err && !!h && (!h.broken81 || !!OWN(h)) && !h.removed, WHO = new Float32Array(NW * 4), who = (h, m) => { WHO.fill(0); let n = 0; const add = (x, y, z, r) => { if (n >= NW || Math.hypot(x - m.cx, z - m.cz) > RL + 1.6 || Math.abs(y - m.g - 1) > 1.4) return; WHO[n * 4] = x; WHO[n * 4 + 1] = y; WHO[n * 4 + 2] = z; WHO[n * 4 + 3] = r; n++; };
     if (C117.stage || C117.cast.length) for (let i = 0; i < C117.cast.length; i++) { const c = C117.cast[i]; add(c.x, c.y, c.z, .19); }
     if (!C117.stage) { if (!P.dead) add(P.x, P.y, P.z, .19); for (let i = 0; i < ents.length && n < NW; i++) { const e = ents[i]; if (e.dead || e.hidden || !e.v) continue; const dx = e.x - m.cx, dz = e.z - m.cz; if (dx * dx + dz * dz < 26) add(e.x, e.y, e.z, .19); } } return n; };
   const NEARBY = 110, li = v => v * v * (.2 + .8 * v), D3 = [0, 0, 0], T3 = [0, 0, 0], S3 = [0, 0, 0], E3 = [0, 0, 0]; let job = null, aside = null;   /* the room being made, and one that waits because a nearer one goes first */
@@ -348,7 +349,7 @@ void main(){
     const dark = !!(HH.warm16 && HH.warm16.busy), t0 = performance.now(); step((!m.ok || !m.buf) && d2 < 17 ? 1e9 : dark ? 60 : d2 < NEARBY ? 7 : d2 < 400 ? 4 : 3); R.work = performance.now() - t0; if (R.work > R.most) R.most = R.work;
   }
   /* from behind nothing of a room can be seen: the only ways in for the eye are the door, which looks south, and from above the smoke hole */
-  const hidden = (h, dz, d2) => !R.all && !h.open16 && dz > -2 && d2 > 28.1 && camEy < h.y + 5;
+  const hidden = (h, dz, d2) => !R.all && !OPEN(h) && dz > -2 && d2 > 28.1 && camEy < h.y + 5;
   /* the village's six, and what stands elsewhere on the island and is drawn by this file too (R.extra). One list, made again only when one of the two has changed */
   R.extra = null; let all = null, all0 = null, all1 = null; const homes = () => { const L = VALE63.structures; if (!R.extra || !R.extra.length || !L) return L; if (all0 !== L || all1 !== R.extra || all.length !== L.length + R.extra.length) { all0 = L; all1 = R.extra; all = L.concat(R.extra); } return all; };
   /* how many houses near by have no room yet, for whoever waits behind the dark (055zzzzzzz) */
@@ -365,10 +366,10 @@ void main(){
         /* the day outside, as light and not as screen colour: sky and lit ground for the door, sky for the hole, and the sun alone */
         const st = L116.active && L116.st, F = st ? st.F : null, G = st ? st.G : null, C = st ? st.C : null; for (let k = 0; k < 3; k++) { const b = sk.sc[k] * sk.lvl, f = F ? F[k] : .8, g = G ? G[k] : .5, c = C ? C[k] : .4; D3[k] = li(Math.min(1.6, b * (f * .72 + g * .34 + c * .34))) * R.tune[2]; T3[k] = li(Math.min(1.6, b * (f + c * .15))); S3[k] = st && st.D[1] > 0 ? Math.max(0, li(Math.min(2, b * (f + c))) - li(b * f)) * R.tune[3] * (.3 + .7 * cl((st.s ?? 1) * 4, 0, 1)) : 0; /* the moon through the smoke hole is a breath of light, not a lamp */ E3[k] = Math.min(1.5, b * (F ? 1.18 : 1.05)); }
         gl.uniform3fv(u.uDay, D3); gl.uniform3fv(u.uTop, T3); gl.uniform3fv(u.uSn, S3); gl.uniform3fv(u.uEm, E3); if (st) gl.uniform3fv(u.uSd, st.D); else gl.uniform3f(u.uSd, 0, 1, 0); const fl = .88 + .12 * Math.sin(now * 11.3) * Math.sin(now * 6.1 + 1.3); gl.uniform1f(u.uFlick, fl); gl.uniform1f(u.uGain, R.gain); if (u.uHz) gl.uniform1f(u.uHz, R.haze); gl.uniform4f(u.uTn, R.tune[0], R.tune[1], 0, 0); if (u.uWhy) gl.uniform4f(u.uWhy, now % 1000, 0, 0, 0); SM = window.EsmaruPerf131?.enabled() ? 0 : 1; gl.disable(gl.CULL_FACE); }
-      const u = pr.u, o = h.leaf16 != null ? h.leaf16 : m.door ? (m.door.sw119 == null ? (m.door.open105 === false ? 0 : 1) : m.door.sw119) : 1, open = h.open16 ? 2 : .035 + .965 * o * o * (3 - 2 * o); /* 2: there is no roof, the whole sky looks in */ m.open = open; gl.uniform4f(u.uRm, m.cx, m.g, m.cz, open); gl.uniform4f(u.uFi, m.hearth ? m.hearth[0] : m.cx, m.g + FY, m.hearth ? m.hearth[2] : m.cz, m.lit); gl.uniform1f(u.uPt, m.sd % 3); { const ph = o * o * (3 - 2 * o) * Math.PI * .5 * (m.door && m.door.dir119 || -1); gl.uniform4f(u.uLf, m.cx - .56, m.cz + 4.0, Math.cos(ph), Math.sin(ph)); }
+      const u = pr.u, o = h.leaf16 != null ? h.leaf16 : m.door ? (m.door.sw119 == null ? (m.door.open105 === false ? 0 : 1) : m.door.sw119) : 1, open = OPEN(h) || .035 + .965 * o * o * (3 - 2 * o); /* 2: there is no roof, the whole sky looks in */ m.open = open; gl.uniform4f(u.uRm, m.cx, m.g, m.cz, open); gl.uniform4f(u.uFi, m.hearth ? m.hearth[0] : m.cx, m.g + FY, m.hearth ? m.hearth[2] : m.cz, m.lit); gl.uniform1f(u.uPt, m.sd % 3); { const ph = o * o * (3 - 2 * o) * Math.PI * .5 * (m.door && m.door.dir119 || -1); gl.uniform4f(u.uLf, m.cx - .56, m.cz + 4.0, Math.cos(ph), Math.sin(ph)); }
       /* where the sun through the door lands, and how big a patch: it lights the room again from there */
       let pw = 0, px = m.cx, py = m.g + 1.02, pz = m.cz; const sd = L116.active && L116.st ? L116.st.D : null; if (sd && sd[2] > .05 && sd[1] > 0) { const t = 1.15 * sd[2] / Math.max(.08, sd[1]), hx = -sd[0] / sd[2] * (1.0 + t); const zz = 4.4 - t; if (Math.abs(hx) < 2.4) { pw = open * Math.min(1, sd[2]) * 1.5 * cl(1 - Math.abs(hx) / 2.6, 0, 1); px = m.cx + hx; pz = m.cz + Math.max(-2.8, Math.min(3.1, zz)); py = m.g + 1.02 + (zz < -2.8 ? .6 : 0); } } gl.uniform4f(u.uPa, px, py, pz, pw);
-      if (u.uSm) gl.uniform1f(u.uSm, h.open16 ? 0 : SM); who(h, m); const loc = u['uWho[0]'] || u.uWho; if (loc) gl.uniform4fv(loc, WHO);
+      if (u.uSm) gl.uniform1f(u.uSm, OPEN(h) ? 0 : SM); who(h, m); const loc = u['uWho[0]'] || u.uWho; if (loc) gl.uniform4fv(loc, WHO);
       gl.bindBuffer(gl.ARRAY_BUFFER, m.buf); const a = pr.a; gl.vertexAttribPointer(a.aPos, 3, gl.FLOAT, false, 32, 0); gl.vertexAttribPointer(a.aUV, 2, gl.FLOAT, false, 32, 12); gl.vertexAttribPointer(a.aNor, 3, gl.BYTE, true, 32, 20); gl.vertexAttribPointer(a.aCol, 4, gl.UNSIGNED_BYTE, true, 32, 24); gl.vertexAttribPointer(a.aL, 4, gl.UNSIGNED_BYTE, true, 32, 28);
       const nn = d2 > 20 * 20 ? m.shell : d2 > 13 * 13 ? m.mid : m.n; gl.drawArrays(gl.TRIANGLES, 0, nn); R.drawn += nn; m.drew = nn; }
     if (need && !L116.refl) make(need, needM, needD); else if (!need) job = aside = null;

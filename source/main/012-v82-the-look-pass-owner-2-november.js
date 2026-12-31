@@ -631,7 +631,7 @@ function islMesh82(h) {
   // neither expose the sky above a lintel nor seal a player-made breach.
   valeWall16(s,cx,g,cz,R,wallAt);
   /* claudeA 23 Dec 2026: 055zzzzz7 lays the wall in broken basalt, with the slabs, beam ends, sod and grass of a low roof. Without it, the old field stones */
-  const H16 = HH.homes16, E16 = HH.each16 && HH.each16.on && !broken ? HH.each16 : null, c16 = { cx, cz, g, R, sd, wallAt, bankY, cut, broken, each: E16 ? E16.of(h) : null };   /* each: who lives in it, and what that does to its walls and its roof (055zzzzzzzzp) */
+  const H16 = HH.homes16, E16 = HH.each16 && HH.each16.on && !h.room16 ? HH.each16 : null, c16 = { cx, cz, g, R, sd, wallAt, bankY, cut, broken, each: E16 ? E16.of(h) : null };   /* each: who lives in it, and what that does to its walls and its roof (055zzzzzzzzp) */
   if (H16) { H16.wall(s, c16); H16.eave(s, c16); }
   /* big field stones in rough courses, lichen on their tops (ref 02, the house close-up) */
   for (let k = 0; k < (H16 ? 0 : 5); k++) {
@@ -686,7 +686,8 @@ function islMesh82(h) {
     if (!Y16) for (let k = 0; k < NA; k++) for (let i = 0; i < NR; i++) { const q = [G[k][i], G[k + 1][i], G[k + 1][i + 1], G[k][i], G[k + 1][i + 1], G[k][i + 1]]; let n = nrm82(cross82([q[1][0] - q[0][0], q[1][1] - q[0][1], q[1][2] - q[0][2]], [q[2][0] - q[0][0], q[2][1] - q[0][1], q[2][2] - q[0][2]])); if (n[1] < 0) n = [-n[0], -n[1], -n[2]]; for (const p of q) s.v(p[0], p[1], p[2], n[0], n[1], n[2], i >= NR - 1 ? mix82(gc(p, n), [.34, .27, .19], .25) : gc(p, n)); }
     if (!Y16) for (const sgn of [-1, 1]) { const a = sgn * A0; for (let i = 0; i < NR; i++) { const r0 = R - .12 + i / NR * 2.35, r1 = R - .12 + (i + 1) / NR * 2.35, n = [Math.cos(a) * sgn, 0, -Math.sin(a) * sgn], P = (r, y) => [cx + Math.sin(a) * r, y, cz + Math.cos(a) * r]; for (const q of [P(r0, g + 1), P(r1, g + 1), P(r1, bankY(r1)), P(r0, g + 1), P(r1, bankY(r1)), P(r0, bankY(r0))]) s.v(q[0], q[1], q[2], n[0], n[1], n[2], [.3, .23, .16]); } }
     valeBank16(s,h,G,sd);
-    if (H16) H16.grass(h, c16, roof16, bankY); else tufts82(s, 140, i => { const a = A0 + hash81(i, sd, 21) * (6.2832 - 2 * A0), rr = R + hash81(sd, i, 22) * 2.1, x = cx + Math.sin(a) * rr, z = cz + Math.cos(a) * rr; return [x, bankY(rr), z]; }, sd + 7, { len: .28, flowers: .18 });
+    if (E16 && broken) E16.outside(s, c16, h, grassCol82(sd));
+    if (H16) { H16.grass(h, c16, roof16, bankY); if (E16 && broken) E16.grow(h); } else tufts82(s, 140, i => { const a = A0 + hash81(i, sd, 21) * (6.2832 - 2 * A0), rr = R + hash81(sd, i, 22) * 2.1, x = cx + Math.sin(a) * rr, z = cz + Math.cos(a) * rr; return [x, bankY(rr), z]; }, sd + 7, { len: .28, flowers: .18 });
     for (let i = 0; i < 9; i++) { const a = A0 + hash81(i, sd, 31) * (6.2832 - 2 * A0), rr = R + .9 + hash81(sd, i, 32) * 1.3; const lx = cx + Math.sin(a) * rr, lz = cz + Math.cos(a) * rr, ly = Y16 ? Y16.bank(lx, lz) : bankY(rr); lump82(s, { x: lx, y: (ly > 0 ? ly : bankY(rr, a)) + .04, z: lz, rx: .22 + hash81(i, 3, sd) * .2, ry: .14, rz: .2, seg: 8, ring: 4, rough: .25, seed: sd + i * 3, col: stoneCol82(BASALT82[i % 6], sd + i) }); }
   }
   /* where the roof drips: small gravel the rain has washed clean, in a broken line under the eave (docs/research/YARDS.md). Half in the earth and no higher than two fingers, so nothing to stumble over */

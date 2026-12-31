@@ -33,6 +33,7 @@ HH.homes16 = (() => {
       const q = [F(4, 2), F(5, 2), F(7, 2), F(6, 2)], m = [(h(50) - .5) * hw * .8, (h(51) - .5) * hh * .8, hd * (1 + (h(52) - .38) * .5)];
       for (let k = 0; k < 4; k++) { const A = q[k], B = q[(k + 1) % 4], u = [A[0][0] - m[0], A[0][1] - m[1], A[0][2] - m[2]], v = [B[0][0] - m[0], B[0][1] - m[1], B[0][2] - m[2]]; let n = unit(cross82(u, v)); if (n[2] < 0) n = [-n[0], -n[1], -n[2]]; split(m, A[0], B[0], n, V3(n, A[1], .35), V3(n, B[1], .35), o?.fine | 0); }
     }
+    if (o?.back) quad(F(0, 2), F(1, 2), F(3, 2), F(2, 2));   /* where a wall has fallen it is seen from behind too */
     quad(F(2, 1), F(3, 1), F(7, 1), F(6, 1)); quad(F(0, 1), F(1, 1), F(5, 1), F(4, 1)); quad(F(1, 0), F(3, 0), F(7, 0), F(5, 0)); quad(F(0, 0), F(2, 0), F(6, 0), F(4, 0));
     for (const [i, j, p, q] of [[4, 5, 2, 1], [6, 7, 2, 1], [4, 6, 2, 0], [5, 7, 2, 0], [0, 4, 0, 1], [1, 5, 0, 1], [2, 6, 0, 1], [3, 7, 0, 1]]) quad(F(i, p), F(j, p), F(j, q), F(i, q));
     for (const i of [4, 5, 6, 7]) tri(F(i, 0), F(i, 1), F(i, 2));
@@ -56,7 +57,7 @@ HH.homes16 = (() => {
       const a = (i0 + w / 2) * st, y = base + h / 2, seed = sd + id * 3.7; id++;
       for (let k = 0; k < w; k++) H[(i0 + k) % N] = base + h - hash81(id, k, 24) * .02;
       if (!wallAt(a, Math.min(y, g + 3.5)) || one && one.gone) continue;
-      const out = R - .05 + (hash81(id, 3, sd) - .5) * .07 + (one && one.out || 0); block(s, cx + Math.sin(a) * out, y, cz + Math.cos(a) * out, a + (hash81(id, 4, sd) - .5) * .06, w * w1 / 2 - .008, h / 2 + .004, .27, seed, tone(seed, id, one && one.tone || 1, one && one.bare), EACH && Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) < .5 ? { fine: 1 } : undefined);
+      const out = R - .05 + (hash81(id, 3, sd) - .5) * .07 + (one && one.out || 0); block(s, cx + Math.sin(a) * out, y, cz + Math.cos(a) * out, a + (hash81(id, 4, sd) - .5) * .06, w * w1 / 2 - .008, h / 2 + .004, .27, seed, tone(seed, id, one && one.tone || 1, one && one.bare), EACH && Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) < .5 ? { fine: 1, back: broken } : broken ? { back: true } : undefined);
     }
     /* the doorway: tall stones on both sides, one long stone over it */
     for (const sg of [-1, 1]) { let y = g + 1; for (let j = 0; j < 3; j++) { const h = [.8, .72, .56][j], a = sg * .285; block(s, cx + Math.sin(a) * (R + .02), y + h / 2, cz + Math.cos(a) * (R + .02), a * .4, .27 - j * .015, h / 2 + .004, .36, sd + sg * 5 + j, tone(sd + sg, j), { jag: .12, bev: .16, fine: EACH ? 2 : 0 }); y += h; } }
@@ -67,7 +68,7 @@ HH.homes16 = (() => {
     const { cx, cz, g, R, sd, wallAt } = c;
     for (let a = 0, i = 0; a < 6.2; i++) { const w = .26 + hash81(i, sd, 31) * .26, da = w * 2 / R, m = a + da / 2; a += da; if (!wallAt(m, g + 3.5) || EACH && HH.each16.lost(EACH, m, i)) continue; const o = R - .02 + hash81(sd, i, 32) * .1; block(s, cx + Math.sin(m) * o, g + 3.93 + hash81(i, 2, sd) * .02, cz + Math.cos(m) * o, m, w - .008, .05 + hash81(i, sd, 33) * .025, .4, sd + i * 2.3 + 300, tone(sd + 9, i), { jag: .14, bev: .5, fine: EACH && Math.cos(m) > .9 ? 1 : 0 }); }
     for (let i = 0; i < 38; i++) { const m = (i + .3 + hash81(i, sd, 34) * .4) / 38 * 6.2832, down = EACH && HH.each16.lost(EACH, m, i) ? 1 : 0; if (!wallAt(m, g + 3.5)) continue; const q = r => [cx + Math.sin(m) * r, g + 4.055 + (R - r) * .1 - down * Math.max(0, r - R + .5) * (.42 + .2 * hash81(i, 9, sd)), cz + Math.cos(m) * r], r1 = R + .3 + hash81(sd, i, 35) * .13, k = .05 + hash81(i, 5, sd) * .02;
-      tube82(s, [{ p: q(R - .5), r: k }, { p: q(r1), r: k * .92 }], { seg: 6, cap: true, col: (p, n) => { const e = Math.abs(n[0] * Math.sin(m) + n[2] * Math.cos(m)) > .8; return e ? [.33, .235, .14] : [.2, .135, .085]; } }); }
+      tube82(s, [{ p: q(R - .5), r: k }, { p: q(r1), r: k * .92 }], { seg: 6, cap: true, col: (p, n) => { const e = Math.abs(n[0] * Math.sin(m) + n[2] * Math.cos(m)) > .8; return c.broken ? [.175, .155, .130] : e ? [.33, .235, .14] : [.2, .135, .085]; } }); }
   }
   /* the cut through the bank to the door: a cheek of dry stone on each side, its courses stepping down with the earth it holds back (it was two rows of round stones, one standing on the other in the air) */
   function cheeks(s, c) {
