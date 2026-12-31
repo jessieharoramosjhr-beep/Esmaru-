@@ -13,6 +13,6 @@
 | [docs/briefs/Esmaru-v1.10-Music-Brief.pdf](../../briefs/Esmaru-v1.10-Music-Brief.pdf) | 2315337 |
 | [docs/briefs/Esmaru-v1.10-Plant-Brief.pdf](../../briefs/Esmaru-v1.10-Plant-Brief.pdf) | 1605476 |
 | [docs/briefs/Esmaru-v1.10-Playtest-Screenshots.pdf](../../briefs/Esmaru-v1.10-Playtest-Screenshots.pdf) | 67703015 |
-| [docs/briefs/Esmaru-v1.10-Reference-Art-Brief.docx](../../briefs/Esmaru-v1.10-Reference-Art-Brief.docx) | 23494517 |
+| [docs/briefs/Esmaru-v1.10-Reference-Art-Brief.docx](../../briefs/Esmaru-v1.10-Reference-Art-Brief.docx) | 23712064 |
 | [docs/briefs/PLAYTEST-LOG.md](../../briefs/PLAYTEST-LOG.md) | 9481 |
 | [docs/briefs/README.txt](../../briefs/README.txt) | 24952 |
