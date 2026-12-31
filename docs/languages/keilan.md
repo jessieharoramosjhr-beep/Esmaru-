@@ -2,7 +2,7 @@
 
 The island’s own tongue, spoken by the Keilan. The oldest and deepest language in the game.
 
-**562 words.** [PDF for a phone](keilan.pdf) · [All the languages](README.md)
+**639 words.** [PDF for a phone](keilan.pdf) · [All the languages](README.md)
 
 ## How it works
 
@@ -39,6 +39,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **aroru** | storm |  |
 | **aslu** | to play |  |
 | **atel** | net | new root |
+| **atelnel** | a netting needle (net stick) |  |
 | **athi** | seed |  |
 | **atho** | father |  |
 | **aulimaan** | storm eagle |  |
@@ -53,7 +54,10 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 |---|---|---|
 | **ekumas** | cloud |  |
 | **ela** | water |  |
+| **elakuleno** | a water jar (water pot) |  |
+| **elakumo** | a pool, the basin of a spring (water bowl) |  |
 | **elakuthe** | to be baptised; literally to take the water |  |
+| **elaliki** | the island buttercup (water flower) |  |
 | **elatol** | river; literally water path |  |
 | **elaveesa** | a spring | ela (water) + veesa (door): the water's door |
 | **elve** | answer |  |
@@ -70,6 +74,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **ethun** | to use | new root |
 | **eto** | never |  |
 | **eval** | walk |  |
+| **evalnel** | a staff (walking stick) |  |
 
 ### H
 
@@ -78,8 +83,10 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **hai** | who? |  |
 | **haulel** | steam; literally hot breath, from hauli |  |
 | **hauli** | breath |  |
+| **hauliki** | the island lavender (breath flower) |  |
 | **haumal** | horse; the tall beast the Castilians ride |  |
 | **havun** | smoke |  |
+| **havunloska** | soot (smoke ash) |  |
 | **heimes** | quiet |  |
 | **heme** | chicken |  |
 | **hen** | what? |  |
@@ -129,12 +136,14 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **huva** | sleep |  |
 | **huvaveel** | bedroll | huva sleep + veel cloth |
 | **huvel** | bed, sleeping place |  |
+| **huveltesen** | a slab, a flat stone (bed stone) |  |
 
 ### I
 
 | Keilan | English | How it is made |
 |---|---|---|
 | **ihel** | the rains |  |
+| **iheliki** | the sand crocus (flower of the rains) |  |
 | **-il-** | past |  |
 | **ilma** | five |  |
 | **ilmaan** | six |  |
@@ -177,12 +186,14 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **kaun** | when? |  |
 | **kauthes** | again |  |
 | **kehel** | skin |  |
+| **kehelkosu** | the frame a skin is stretched in (skin tree) |  |
 | **kehi** | good |  |
 | **kei** | if |  |
 | **keila** | hearth |  |
 | **keilakitha** | hearth marks, the island script |  |
 | **Keilan** | the language; the people of the hearth |  |
 | **keilatan** | keeper: an adult who holds a hearth and its land |  |
+| **keilatesen** | a hearthstone |  |
 | **keilun** | sword |  |
 | **keivami** | toasted barley meal, eaten stirred into milk or water (the settlers call it gofio, as on the Canaries) |  |
 | **keivamikosu** | faya, the tree whose dried berries are ground into the meal ("meal tree") | keivami (toasted meal) + kosu (tree) |
@@ -192,6 +203,8 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **kemau** | to press | new root |
 | **kenau** | god |  |
 | **keremi** | goat |  |
+| **keremikehel** | a goatskin |  |
+| **keremitamo** | the goats’ pen of dry stone (goat house) |  |
 | **kero** | ancestor |  |
 | **kesa** | cut |  |
 | **kesamolu** | a piece, a slice | kesa (cut) + molu (thing) |
@@ -206,6 +219,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **kithakosu** | keyboard | kitha mark + kosu wood |
 | **kithanoma** | to write (mark-give) |  |
 | **kithatamo** | book (house of marks) |  |
+| **kithatesen** | a stone with marks cut in it |  |
 | **kithavasta** | the kept mark: a written agreement both sides keep (what the Castilians call las paces) |  |
 | **kitheke** | to read (literally to see marks) |  |
 | **kitheketan** | the friar; literally one who reads marks aloud |  |
@@ -217,14 +231,25 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **kolte** | spirit |  |
 | **koro** | light (not heavy) |  |
 | **kosa** | there |  |
+| **kosaho** | a log (tree bone) |  |
 | **kosla** | sickness |  |
 | **kosu** | tree |  |
+| **kosukehel** | bark (tree skin) |  |
+| **kosukesa** | an axe (tree cutter) |  |
+| **kosukuleno** | a barrel, a cask (tree pot) |  |
+| **kosunatau** | a club (tree blow) |  |
+| **kosunel** | a stick |  |
 | **kosunute** | a branch | kosu (tree) + nute (hand): a tree's hand |
+| **kosuvavu** | a crate, a chest (tree basket) |  |
 | **kosuviiken** | pine nut | kosu tree + viiken nut |
+| **kosuvosa** | the red sap of the dragon tree (tree’s blood) |  |
 | **kosvu** | break |  |
 | **kotii** | palm oil |  |
 | **kula** | ask |  |
 | **kuleno** | pot |  |
+| **kulenokosvu** | a sherd, a broken pot |  |
+| **kulenoluthe** | potter’s clay (pot earth) |  |
+| **kulenotan** | a potter (pot one) |  |
 | **kumo** | bowl |  |
 | **kune** | meat |  |
 | **kuthe** | take |  |
@@ -244,6 +269,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **lakenel** | tally stick |  |
 | **lakesu** | count |  |
 | **lakus** | red |  |
+| **lakusluthe** | red ochre (red earth) |  |
 | **lameki** | flatbread of island grain |  |
 | **lamul** | ring, loop | new root |
 | **lasele** | crocodile |  |
@@ -261,24 +287,34 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **lenu** | say, speak |  |
 | **lerata** | the dry season |  |
 | **letheen** | dry |  |
+| **lethesitel** | straw, dry grass |  |
 | **leve** | also |  |
 | **-li** | plural of people and animals |  |
 | **liisai** | pain |  |
 | **like** | weak |  |
 | **liki** | flower |  |
+| **likikatu** | the stalk of a flower (flower neck) |  |
+| **likikivo** | a bud (flower child) |  |
+| **likinule** | a petal (flower leaf) |  |
 | **likitemi** | sea lavender, whose papery flowers stay on when they are dead ("the flower that stays") | liki (flower) + temi (to remain) |
 | **lirel** | dusk |  |
+| **lireliki** | the cineraria, mauve in the shade (dusk flower) |  |
 | **lise** | medicine |  |
 | **lisu** | rain |  |
+| **lisukumo** | a puddle (rain bowl) |  |
 | **livo** | rice |  |
 | **lolvon** | chain, shackle |  |
 | **losinthu** | dream |  |
 | **loska** | ash |  |
+| **loskamiholo** | the heap by the door: ash, shells, bones (ash hill) |  |
 | **lotun** | back |  |
 | **lulnei** | trader |  |
 | **lumi** | foot |  |
 | **lumikitha** | a footprint | lumi (foot) + kitha (mark) |
+| **lumikosu** | the notched pole one climbs to the roof by (foot tree) |  |
+| **lumitesen** | a step, a stepping stone (foot stone) |  |
 | **luthe** | earth, soil |  |
+| **luthenel** | a digging stick (earth stick) |  |
 
 ### M
 
@@ -297,7 +333,9 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **maveste** | not-guest: one who broke guesthood |  |
 | **mavi** | bread |  |
 | **mavilun** | wheat; literally bread field |  |
+| **maviluthe** | flour, meal (bread earth) |  |
 | **mavisel** | the end or crust of a loaf | mavi (bread) + sel, as in olvunsel, the edge of the woods |
+| **mavitesen** | a quern (bread stone) |  |
 | **meirin** | very |  |
 | **meis** | three |  |
 | **meisilma** | fifteen; three hands |  |
@@ -305,6 +343,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **metho** | drum |  |
 | **miholo** | hill |  |
 | **milol** | star |  |
+| **miloliki** | the asphodel (star flower) |  |
 | **mimi** | wake |  |
 | **mirehun** | blue reedhen |  |
 | **mokis** | from |  |
@@ -320,6 +359,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **musen** | foul, filthy; what spoils water |  |
 | **muvi** | with |  |
 | **muvu** | black |  |
+| **muvutesen** | obsidian (black stone) |  |
 
 ### N
 
@@ -330,6 +370,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **nale** | swear an oath |  |
 | **nasi** | we (with you) |  |
 | **natau** | a blow, a hit | new root |
+| **nataumolu** | a hammer, a mace (blow thing) |  |
 | **naurol** | heavy |  |
 | **-ne** | question |  |
 | **ne** | I, me |  |
@@ -345,6 +386,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **nesis** | big |  |
 | **nethuso** | price |  |
 | **neti** | work |  |
+| **netikehel** | leather (worked skin) |  |
 | **netikosu** | workbench | neti work + kosu tree |
 | **netimolu** | tool | neti work + molu thing |
 | **nitelmaan** | shrine |  |
@@ -363,6 +405,8 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **nutekatu** | the wrist | nute (hand) + katu (neck): the neck of the hand |
 | **nutekosvu** | the elbow | nute (hand) + kosvu (break): where the arm breaks |
 | **nutemolu** | the hand row (hotbar) | nute hand + molu thing |
+| **nutenule** | the mallow (hand leaf) |  |
+| **nutetesen** | the stone pushed over the quern (hand stone) |  |
 | **nuve** | come home, return |  |
 | **nuvetan** | the Pale; literally those who come home |  |
 | **nuvikei** | night shearwater |  |
@@ -378,6 +422,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **olvun** | forest |  |
 | **olvunki** | uphill, inland |  |
 | **olvunsel** | the edge of the woods, where food is left for the Pale |  |
+| **olvunule** | bracken, fern (forest leaf) |  |
 | **-on-** | future |  |
 | **orili** | remember |  |
 | **orilikitha** | bookmark | orili remember + kitha mark (vastakitha is taken: a Crown paper) |
@@ -392,6 +437,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **-ra** | with, by, told by |  |
 | **raanii** | root |  |
 | **raho** | bee, honey |  |
+| **raholiki** | the purple viper’s bugloss (bee flower) |  |
 | **raleta** | ash crane |  |
 | **ranol** | run |  |
 | **rarel** | to play; a game | new root |
@@ -416,7 +462,10 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **rosi** | peace |  |
 | **rosnun** | bring |  |
 | **rote** | gift |  |
+| **rotetami** | a dyed thong tied to the old tree as a gift (gift rope) |  |
 | **rovi** | rush, the reed cut for fibre | new root |
+| **rovitami** | cord of rush |  |
+| **roviveel** | a mat of rush (rush cloth) |  |
 | **ruka** | gold |  |
 | **rulensi** | life |  |
 | **-ruu** | carried: from the dead, from custom; used for definitions |  |
@@ -433,6 +482,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **sailautho** | after |  |
 | **samel** | smoke of burned herbs |  |
 | **sameli** | the herb burned in bloom season |  |
+| **samelkumo** | the bowl the herbs smoulder in (smoke bowl) |  |
 | **samelsau** | a smoke bath of burned herbs (the Originals’ way of getting clean) |  |
 | **sanu** | place |  |
 | **sanva** | mercy |  |
@@ -455,10 +505,12 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **silvaru** | moss lynx |  |
 | **silvel** | cold time of year |  |
 | **silvu** | cold |  |
+| **silvuloska** | snow (cold ash) |  |
 | **sise** | salt |  |
 | **sisethauto** | salado, the silver bush behind the beach ("salt-hair") | sise (salt) + thauto (hair) |
 | **sisun** | face |  |
 | **sitel** | grass |  |
+| **siteluthe** | turf, sod (grass earth) |  |
 | **sive** | false |  |
 | **sohethu** | leopard |  |
 | **solotin** | hill pig |  |
@@ -477,6 +529,11 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **suri** | cow, cattle |  |
 | **suthumin** | wind |  |
 | **suun** | fire |  |
+| **suunaho** | charcoal (fire bone) |  |
+| **suunathi** | an ember (fire seed) |  |
+| **suunkosu** | firewood (fire tree) |  |
+| **suunlemai** | a flame (fire’s tongue) |  |
+| **suunliki** | the trefoil, yellow going to red (fire flower) |  |
 | **suunluthe** | brick | suun fire + luthe earth |
 
 ### T
@@ -485,6 +542,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 |---|---|---|
 | **ta** | he, she, they (one person) |  |
 | **taaren** | sun |  |
+| **taarenliki** | the marguerite (sun flower) |  |
 | **taaresen** | coin; literally sun-stone, for the gold the Castilians count |  |
 | **tale** | they (several) |  |
 | **talo** | person |  |
@@ -494,7 +552,10 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **tamensu** | a house whose people are gone (taken or dead) |  |
 | **tami** | rope |  |
 | **tamo** | house |  |
+| **tamokeske** | a roof (the house’s head) |  |
+| **tamolumi** | a floor (the house’s foot) |  |
 | **tamosen** | household: everyone who sleeps at one hearth |  |
+| **tamothon** | the drip from the eaves (the house’s tears) |  |
 | **tamovasta** | one kept in a house against their will: a hostage |  |
 | **tano** | long |  |
 | **tasin** | small |  |
@@ -517,7 +578,13 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **tesa** | here |  |
 | **tesen** | stone |  |
 | **tesenkai** | limpet ("stone-clinger") |  |
+| **tesenkesa** | a pick (stone cutter) |  |
+| **tesenliki** | the island alison, white on rock and wall (stone flower) |  |
+| **tesenlotun** | a dry stone wall (stone’s back) |  |
+| **tesenmiholo** | a heap of stones (stone hill) |  |
 | **tesenthilu** | the ruddy turnstone, the small shore bird that turns stones over ("stone-turner") | tesen (stone) + thilu (to twist, to turn), as in tesenkai, stone-clinger |
+| **tesenvaalu** | gravel (stone sand) |  |
+| **tesenveel** | moss (stone’s cloth) |  |
 | **tesumal** | ember lizard |  |
 | **tevon** | farmer |  |
 | **-tha** | I saw it |  |
@@ -560,6 +627,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **tihun** | far |  |
 | **tiru** | clean |  |
 | **tithul** | sit |  |
+| **tithultesen** | a stone to sit on |  |
 | **titoi** | yesterday |  |
 | **titu** | palm wine, beer |  |
 | **tiva** | swim |  |
@@ -591,6 +659,9 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **ulumai** | cloud; the wet cloud that lies on the slopes |  |
 | **ulumaivena** | the cloud sea: the cloud lying below the high ground like water |  |
 | **ulun** | field |  |
+| **ulunathi** | barley (field seed) |  |
+| **ulunliki** | the field marigold (field flower) |  |
+| **uluntesen** | a field stone |  |
 | **urasken** | black aurochs |  |
 | **uthu** | hate |  |
 
@@ -601,6 +672,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **vaalu** | sand |  |
 | **vaana** | speech, a language; to speak |  |
 | **vaanakaala** | to explain (open speech) |  |
+| **vaanalamul** | the ring of seats round the common fire, where people speak (speech ring) |  |
 | **vailo** | to change |  |
 | **vaise** | to share a table with |  |
 | **vanu** | word, speech |  |
@@ -615,12 +687,14 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **veelsun** | a stinking rag: an insult for Castilian clothes |  |
 | **veeltami** | a thread | veel (cloth) + tami (rope) |
 | **veesa** | door |  |
+| **veesakosu** | a doorpost (door tree) |  |
 | **veesatan** | door one: an adult who is neither keeper nor walker, or both, and stands between hearth and path |  |
 | **veevunain** | baby |  |
 | **veiso** | because |  |
 | **veken** | fight |  |
 | **velthe** | wound | new root |
 | **vena** | sea |  |
+| **venaho** | a shell (sea bone) |  |
 | **venaki** | downhill, seaward (used instead of compass points) |  |
 | **venakitha** | sea-marks: European writing (neutral) |  |
 | **venanule** | sea lettuce, the thick-leaved plant of the spray that sailors and islanders eat ("sea leaf") | vena (sea) + nule (leaf), as in venatamo |
@@ -632,6 +706,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **veste** | guest, stranger |  |
 | **vetatha** | thunder |  |
 | **viiken** | nut | new root |
+| **viikenkosu** | the island pine (nut tree) |  |
 | **vika** | be born |  |
 | **vikakaavi** | a birthday | vika (be born) + kaavi (day) |
 | **vilnas** | mud |  |
@@ -642,8 +717,10 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **voi** | where? |  |
 | **voleka** | ground dove |  |
 | **volse** | burn |  |
+| **volsenule** | the nettle (burning leaf) |  |
 | **voote** | belly |  |
 | **vosa** | blood |  |
+| **vosakosu** | the dragon tree (blood tree) |  |
 | **vosatan** | blood-one: a killer of people at the hearth |  |
 | **vuha** | voice |  |
 | **vumon** | laugh |  |
@@ -673,8 +750,10 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | ash crane | **raleta** |
 | ash wolf | **kaumoti** |
 | ask | **kula** |
+| the asphodel (star flower) | **miloliki** |
 | at | **thonku** |
 | at night | **humeisa** |
+| an axe (tree cutter) | **kosukesa** |
 
 ### B (English)
 
@@ -686,6 +765,9 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | a bad smell | **sunel** |
 | bag | **hokavavu** |
 | bandage | **romaveel** |
+| bark (tree skin) | **kosukehel** |
+| barley (field seed) | **ulunathi** |
+| a barrel, a cask (tree pot) | **kosukuleno** |
 | barrow rat | **murisa** |
 | basket | **vavu** |
 | bathe | **sauli** |
@@ -726,6 +808,8 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | bookmark | **orilikitha** |
 | bow | **kuunes** |
 | bowl | **kumo** |
+| the bowl the herbs smoulder in (smoke bowl) | **samelkumo** |
+| bracken, fern (forest leaf) | **olvunule** |
 | a branch | **kosunute** |
 | brand | **rokol** |
 | brass | **huke** |
@@ -736,7 +820,9 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | brick | **suunluthe** |
 | bring | **rosnun** |
 | a broken Keeping | **aanve** |
+| a broken pot | **kulenokosvu** |
 | bronze | **huke** |
+| a bud (flower child) | **likikivo** |
 | build | **othii** |
 | bundle | **thohiiri** |
 | burn | **volse** |
@@ -760,15 +846,18 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | change | **vailo** |
 | chapel, church | **laumetamo** |
 | chapter | **sesu** |
+| charcoal (fire bone) | **suunaho** |
 | chicken | **heme** |
 | chief | **rike** |
 | child | **kivo** |
 | a child of both hearths | **tolkivo** |
 | choose | **selii** |
+| the cineraria, mauve in the shade (dusk flower) | **lireliki** |
 | clean | **saulin**, **tiru** |
 | close | **tulme** |
 | cloth | **veel** |
 | cloud | **ekumas**, **ulumai** |
+| a club (tree blow) | **kosunatau** |
 | code | **rarelkitha** |
 | coin | **venathathan**, **taaresen** |
 | cold | **silvu** |
@@ -778,11 +867,13 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | a coming of age | **thamei** |
 | controller | **rarelmolu** |
 | cook | **isku** |
+| cord of rush | **rovitami** |
 | cough | **hesu** |
 | count | **lakesu**, **lake** |
 | cow | **suri** |
 | cowrie | **thathan** |
 | crab | **rasau** |
+| a crate, a chest (tree basket) | **kosuvavu** |
 | critique (weighing speech) | **aumivaana** |
 | crocodile | **lasele** |
 | a Crown paper, any written law | **vastakitha** |
@@ -806,17 +897,24 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | deer | **malno** |
 | description (see speech) | **thekevaana** |
 | die | **henta** |
+| a digging stick (earth stick) | **luthenel** |
 | dog | **vohaume** |
 | door | **veesa** |
 | door one: an adult who is neither keeper nor walker, or both | **veesatan** |
+| a doorpost (door tree) | **veesakosu** |
 | downhill, seaward (used instead of compass points) | **venaki** |
+| the dragon tree (blood tree) | **vosakosu** |
 | dream | **losinthu** |
 | drink | **ithe** |
+| the drip from the eaves (the house’s tears) | **tamothon** |
 | drum | **metho** |
 | dry | **letheen** |
+| dry grass | **lethesitel** |
 | the dry season | **lerata** |
+| a dry stone wall (stone’s back) | **tesenlotun** |
 | dune hare | **lasivo** |
 | dusk | **lirel** |
+| a dyed thong tied to the old tree as a gift (gift rope) | **rotetami** |
 
 ### E (English)
 
@@ -829,6 +927,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | eight | **ilmameis** |
 | the elbow | **nutekosvu** |
 | elder | **tamaru** |
+| an ember (fire seed) | **suunathi** |
 | ember lizard | **tesumal** |
 | empty | **ensu** |
 | empty-headed | **ensukeske** |
@@ -856,19 +955,25 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | to feed (literally to give eating) | **molnoma** |
 | few | **thinlis** |
 | field | **ulun** |
+| the field marigold (field flower) | **ulunliki** |
+| a field stone | **uluntesen** |
 | fifteen | **meisilma** |
 | fig, the settlers’ tree (loanword from higo) | **hiko** |
 | fight | **veken** |
 | find | **therin** |
 | fire | **suun** |
+| firewood (fire tree) | **suunkosu** |
 | first hand | **thara** |
 | fish | **maise** |
 | fisher | **ruvu** |
 | a fishing ground under a closing | **mailo** |
 | five | **ilma** |
 | fix | **thukin** |
+| a flame (fire’s tongue) | **suunlemai** |
 | flatbread of island grain | **lameki** |
 | flee | **nusmo** |
+| a floor (the house’s foot) | **tamolumi** |
+| flour, meal (bread earth) | **maviluthe** |
 | flower | **liki** |
 | food | **anai** |
 | foot | **lumi** |
@@ -877,6 +982,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | forget | **ulme** |
 | foul, filthy | **musen** |
 | four | **kathu** |
+| the frame a skin is stretched in (skin tree) | **kehelkosu** |
 | free, unheld | **kaalan** |
 | freedom | **masothol** |
 | the friar | **kitheketan** |
@@ -898,6 +1004,8 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | glad | **lenkee** |
 | go | **tole** |
 | goat | **keremi** |
+| the goats’ pen of dry stone (goat house) | **keremitamo** |
+| a goatskin | **keremikehel** |
 | god | **kenau** |
 | gold | **ruka** |
 | good | **kehi** |
@@ -907,6 +1015,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | grass | **sitel** |
 | grave | **himal** |
 | grave stone | **himaltesen** |
+| gravel (stone sand) | **tesenvaalu** |
 | green | **hotal** |
 | ground dove | **voleka** |
 | a grove under a cutting ban | **kesmun** |
@@ -918,6 +1027,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | English | Keilan |
 |---|---|
 | hair | **thauto** |
+| a hammer, a mace (blow thing) | **nataumolu** |
 | hand | **nute** |
 | a hand of hands | **ilmilma** |
 | the hand row (hotbar) | **nutemolu** |
@@ -928,10 +1038,13 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | head | **keske** |
 | healer | **sasvu** |
 | healthy | **rethau** |
+| the heap by the door: ash, shells, bones (ash hill) | **loskamiholo** |
+| a heap of stones (stone hill) | **tesenmiholo** |
 | hear | **silo** |
 | heart | **keivun** |
 | hearth | **keila** |
 | hearth marks | **keilakitha** |
+| a hearthstone | **keilatesen** |
 | heavy | **naurol** |
 | heir | **thaalkivo** |
 | help | **remus** |
@@ -966,6 +1079,10 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | inland | **olvunki** |
 | iron | **neka** |
 | island | **Esmaru** |
+| the island alison, white on rock and wall (stone flower) | **tesenliki** |
+| the island buttercup (water flower) | **elaliki** |
+| the island lavender (breath flower) | **hauliki** |
+| the island pine (nut tree) | **viikenkosu** |
 | the island script | **keilakitha** |
 
 ### J (English)
@@ -1004,6 +1121,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | law | **tathireil** |
 | leaf | **nule** |
 | learn | **vaumi** |
+| leather (worked skin) | **netikehel** |
 | leopard | **sohethu** |
 | a liar | **sulotan** |
 | lie | **sulo** |
@@ -1028,6 +1146,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | literally water path | **elatol** |
 | a little | **thinlis** |
 | live | **alve** |
+| a log (tree bone) | **kosaho** |
 | long | **tano** |
 | loop | **lamul** |
 | lord | **rike** |
@@ -1039,13 +1158,16 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | English | Keilan |
 |---|---|
 | make | **noku** |
+| the mallow (hand leaf) | **nutenule** |
 | man | **sethelnee** |
 | many | **olsu** |
+| the marguerite (sun flower) | **taarenliki** |
 | a mark | **kitha** |
 | mark-maker: the friar who writes in the European marks | **kithetan** |
 | market | **munmi** |
 | mask | **mome** |
 | master | **sovamo** |
+| a mat of rush (rush cloth) | **roviveel** |
 | me | **ne** |
 | meat | **kune** |
 | medicine | **lise** |
@@ -1056,6 +1178,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | money | **thathan** |
 | monkey | **roolthula** |
 | moon | **olme** |
+| moss (stone’s cloth) | **tesenveel** |
 | moss lynx | **silvaru** |
 | mother | **inu** |
 | mother's brother | **ruuntalvai** |
@@ -1072,6 +1195,8 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | near | **thethel** |
 | neck | **katu** |
 | net | **atel** |
+| a netting needle (net stick) | **atelnel** |
+| the nettle (burning leaf) | **volsenule** |
 | never | **eto** |
 | new | **kivon**, **reihau** |
 | night | **humei** |
@@ -1082,6 +1207,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | not | **ma** |
 | not yet chosen | **kivomu** |
 | not-guest: one who broke guesthood | **maveste** |
+| the notched pole one climbs to the roof by (foot tree) | **lumikosu** |
 | now | **teku** |
 | number | **lake** |
 | nut | **viiken** |
@@ -1091,6 +1217,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | English | Keilan |
 |---|---|
 | oath | **thintinvun** |
+| obsidian (black stone) | **muvutesen** |
 | old | **tama** |
 | on top of | **sika** |
 | one | **aan** |
@@ -1123,6 +1250,8 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | people | **taloli** |
 | the people of the hearth | **Keilan** |
 | person | **talo** |
+| a petal (flower leaf) | **likinule** |
+| a pick (stone cutter) | **tesenkesa** |
 | picture | **reivohe** |
 | a piece | **kesamolu** |
 | pine nut | **kosuviiken** |
@@ -1133,19 +1262,25 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | player | **rareltalo** |
 | please | **noka** |
 | the pollen season | **ruvei** |
+| a pool, the basin of a spring (water bowl) | **elakumo** |
 | pot | **kuleno** |
+| a potter (pot one) | **kulenotan** |
+| potter’s clay (pot earth) | **kulenoluthe** |
 | praise-singer | **sanvoi** |
 | pray | **hulavaana** |
 | prayer (call-speech) | **hulavaana** |
 | press | **kemau** |
 | price | **nethuso** |
 | problem | **solvas** |
+| a puddle (rain bowl) | **lisukumo** |
+| the purple viper’s bugloss (bee flower) | **raholiki** |
 
 ### Q (English)
 
 | English | Keilan |
 |---|---|
 | quarrel | **tovel** |
+| a quern (bread stone) | **mavitesen** |
 | quick | **theiru** |
 | quiet | **heimes** |
 
@@ -1159,6 +1294,8 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | to read (literally to see marks) | **kitheke** |
 | recipe | **nokutolmi** |
 | red | **lakus** |
+| red ochre (red earth) | **lakusluthe** |
+| the red sap of the dragon tree (tree’s blood) | **kosuvosa** |
 | the reed cut for fibre | **rovi** |
 | remain | **temi** |
 | remember | **orili** |
@@ -1167,6 +1304,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | ring | **lamul** |
 | river | **thevoi**, **elatol** |
 | road | **tolmi** |
+| a roof (the house’s head) | **tamokeske** |
 | root | **raanii** |
 | rope | **tami** |
 | rotten-skin: an insult for Castilians | **sunkehel** |
@@ -1182,6 +1320,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | said fondly inside the house and not outside it | **tolkivo** |
 | salt | **sise** |
 | sand | **sotoin**, **vaalu** |
+| the sand crocus (flower of the rains) | **iheliki** |
 | say | **lenu** |
 | scar | **rokol** |
 | sea | **vena** |
@@ -1198,7 +1337,9 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | seven | **ilmatavi** |
 | shackle | **lolvon** |
 | to share a table with | **vaise** |
+| a shell (sea bone) | **venaho** |
 | shellfish | **remo** |
+| a sherd | **kulenokosvu** |
 | ship | **venatamo** |
 | shore | **soro** |
 | short | **muhaa** |
@@ -1212,6 +1353,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | six | **ilmaan** |
 | skin | **kehel** |
 | sky | **hulil** |
+| a slab, a flat stone (bed stone) | **huveltesen** |
 | sleep | **huva** |
 | sleeping mat | **hirail** |
 | sleeping place | **huvel** |
@@ -1226,9 +1368,11 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | the smoke from a hearth no one keeps | **olsamel** |
 | smoke of burned herbs | **samel** |
 | snake | **thesine** |
+| snow (cold ash) | **silvuloska** |
 | soil | **luthe** |
 | some | **temes** |
 | song | **laume** |
+| soot (smoke ash) | **havunloska** |
 | sound | **hisnehi** |
 | sow | **ulu** |
 | speak | **lenu**, **vaana** |
@@ -1238,19 +1382,27 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | spirit | **kolte** |
 | spouse | **kaimon** |
 | a spring | **elaveesa** |
+| a staff (walking stick) | **evalnel** |
+| the stalk of a flower (flower neck) | **likikatu** |
 | stand | **thota** |
 | star | **milol** |
 | steal | **nelve** |
 | steam | **haulel** |
+| a step, a stepping stone (foot stone) | **lumitesen** |
+| a stick | **kosunel** |
 | a stink | **sunel** |
 | stink | **sunu** |
 | a stinking rag: an insult for Castilian clothes | **veelsun** |
 | stone | **tesen** |
+| the stone pushed over the quern (hand stone) | **nutetesen** |
+| a stone to sit on | **tithultesen** |
+| a stone with marks cut in it | **kithatesen** |
 | stoneback tortoise | **temalos** |
 | storm | **aroru** |
 | storm eagle | **aulimaan** |
 | story | **tolmivaana** |
 | stranger | **veste** |
+| straw | **lethesitel** |
 | strong | **sasil** |
 | stupid | **ensukeske** |
 | sun | **taaren** |
@@ -1297,8 +1449,10 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | town | **laveruun** |
 | trader | **lulnei** |
 | tree | **kosu** |
+| the trefoil, yellow going to red (fire flower) | **suunliki** |
 | true | **aano** |
 | try | **thosus** |
+| turf, sod (grass earth) | **siteluthe** |
 | twenty | **kathilma** |
 | twenty-five | **ilmilma** |
 | twin | **himutis** |
@@ -1336,6 +1490,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | wash | **selvis**, **sauli**, **sove** |
 | washed | **saulin** |
 | water | **ela** |
+| a water jar (water pot) | **elakuleno** |
 | wave | **thoiku**, **nutehula** |
 | a wave of the hand | **nutehula** |
 | we (not you) | **nera** |
@@ -1462,6 +1617,53 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **Hivakosu sise hivaruu.** | The weeping tree weeps salt. So the old ones say. *The tamarisk sweats salt out of its leaves.* |
 | **Kaaviveel kaavi aan alveruu.** | The day-cloth lives one day. So the old ones say. *The rockrose drops its petals by evening.* |
 | **Keivamikosu anai nomaruu.** | The meal tree gives food. So the old ones say. *The faya's dried berries are ground into the meal.* |
+
+### • The village: trees and flowers
+
+| Keilan | English |
+|---|---|
+| **Vosakosu tama aaruu.** | The blood tree is old. So it was always told. |
+| **Rotetami vosakosusa roma.** | Tie the gift cord to the blood tree. |
+| **Viikenkosu suunsa ma hentaruu.** | A pine does not die in a fire. It never has. |
+| **Iheliki! Ihel aikiltha.** | The rain flower! The rains have come. |
+| **Elaliki ela thasvaka.** | The water flower wants water. |
+| **Raho raholiki kaimoruu.** | The bee loves the bee flower. It always has. |
+| **Tesenliki tesenve vikatha.** | The stone flower is born out of the stone. |
+| **Keremi miloliki ma moloruu.** | A goat does not eat the star flower. None ever has. |
+| **Hauliki tamoki rosnun.** | Bring breath flower home. |
+| **Taarenliki taaren theketha.** | The sun flower is looking at the sun. |
+| **Lireliki humensa alvetha.** | The dusk flower lives where it is dark. |
+| **Volsenule! Ma kuthe.** | Burning leaf! Do not pick it. |
+| **Likikivo rimankul kaalonka.** | The bud will open tomorrow, I would say. |
+| **Suthumin likinule kuthiltha.** | The wind took the petals. |
+| **Likikatu huthin temitha.** | Only the stalk remains. |
+
+### • The village: work, fire and weather
+
+| Keilan | English |
+|---|---|
+| **Vaanalamulsa tithul.** | Sit in the speaking ring. |
+| **Si suunkosu hokilne?** | Did you carry firewood? |
+| **Suunathi vasta.** | Keep the ember. |
+| **Suun aikoruu.** | The fire comes. It always has. |
+| **Havunloska sin sisunsa aatha.** | There is soot on your face. |
+| **Kulenotan elakuleno nokutha.** | The potter is making a water jar. |
+| **Kivo kuleno kosviltha.** | A child broke the pot. |
+| **Lethesitel rosnun.** | Bring straw. |
+| **Keremikehel letheen aatha.** | The goatskin is dry. |
+| **Rovitami like aaka.** | The cord is weak, I would say. |
+| **Mavitesen naurol aatha.** | The quern is heavy. |
+| **Ne maviluthe nokontha.** | I will make flour. |
+| **Lisu tesenlotun kosviltha.** | The rain broke the wall. |
+| **Uluntesen rosnun.** | Bring field stones. |
+| **Kosukesa voi aane?** | Where is the axe? |
+| **Keremi voi aane?** | Where is the goat? |
+| **Keremitamosa aatha.** | In the pen. |
+| **Kulenokosvu lumi kesiltha.** | A sherd cut my foot. |
+| **Tamokeske uhuun aatha.** | The roof is wet. |
+| **Si tamothon silone?** | Do you hear the eaves drip? |
+| **Lumitesensa tole.** | Walk on the stepping stones. |
+| **Silvuloska! Theke!** | Snow! Look! |
 
 How the Originals’ names work is in [NAMES.md](../NAMES.md).
 

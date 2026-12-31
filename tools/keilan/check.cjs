@@ -293,5 +293,5 @@ function main(argv) {
   return count.unknown || count.sound || lines.some(l => l.verdict === 'WRONG') ? 1 : 0;
 }
 
-if (require.main === module) process.exit(main(process.argv.slice(2)));
+if (require.main === module) process.exitCode = main(process.argv.slice(2));   // not process.exit: it cut off the last lines when the answer went through a pipe
 module.exports = {checkSentences, grammar, checkWord, checkText, summarise, sound, analyse, learn, approve, dictionaryDoc};

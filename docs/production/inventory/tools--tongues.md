@@ -13,4 +13,4 @@
 | [tools/tongues/grammar.md](../../../tools/tongues/grammar.md) | 8360 |
 | [tools/tongues/grown.txt](../../../tools/tongues/grown.txt) | 8555 |
 | [tools/tongues/lib.cjs](../../../tools/tongues/lib.cjs) | 6847 |
-| [tools/tongues/sentences.txt](../../../tools/tongues/sentences.txt) | 4076 |
+| [tools/tongues/sentences.txt](../../../tools/tongues/sentences.txt) | 7692 |

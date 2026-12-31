@@ -20,7 +20,7 @@ HH.work16 = (() => {
   const FLESH = t => [.50 * t, .305 * t, .1025 * t], TAN = t => [.225 * t, .137 * t, .0592 * t], WET = t => [.098 * t, .060 * t, .0174 * t], DUG = t => [.175 * t, .107 * t, .031 * t], RUSH = t => [.118 * t, .136 * t, .058 * t], FUR = t => [.105 * t, .0965 * t, .082 * t], BARK = t => [.150 * t, .088 * t, .056 * t], FLINT = [.082, .0785, .0745], MEAL = t => [.50 * t, .475 * t, .416 * t];
 
   /* ============================ small tools ============================ */
-  const COAT = t => [.165 * t, .1005 * t, .0432 * t];   /* a brown goat */
+  const COAT = t => [.33 * t, .201 * t, .201 * .385 * t];   /* a brown goat, hair on: the blue says so to mdSk16, which halves it again. A corner's colour is kept in 255 steps, so a dark one cannot carry a fine difference: twice as bright, it can */
   const push = (s, f, a, b, c) => s.q.push([f, a, b, c]);
   /* a line of cord wound round something upright, or round a bar that lies along x */
   const wind = (s, c, r, turns, h, th, col, along) => { const L = [], n = turns * 9; for (let k = 0; k <= n; k++) { const a = k / 9 * TW, u = (k / n - .5) * h; L.push(along ? [c[0] + u, c[1] + cos(a) * r, c[2] + sin(a) * r] : [c[0] + cos(a) * r, c[1] + u, c[2] + sin(a) * r]); } T.cord(s, L, th, col, 4); };
@@ -186,7 +186,7 @@ HH.work16 = (() => {
       solid: g => [{ k: 'box', s: [.42, .26, .76], p: [0, g(0, -.08) + .08, -.08] }]
     }
   };
-  M.kinds = W; M.rock = rock; M.tool = { push, rnd, cl, sm, sheet }; M.extra = [];   /* extra: places that are not somebody's piece of work and no prop: f(list, taken, free, rise) lays them down (055zzzzzzzzo) */
+  M.kinds = W; M.rock = rock; M.tool = { push, rnd, cl, sm, sheet, skin, COAT, FLESH }; M.extra = [];   /* extra: places that are not somebody's piece of work and no prop: f(list, taken, free, rise) lays them down (055zzzzzzzzo) */
   /* the hand stone: a beach stone, long and flat, that two hands push to and fro (012 islDynamic82 lays it) */
   ib82Def('made16hand', s => T.lmp({ v: s.v.bind(s) }, { x: 0, y: 0, z: 0, rx: .092, ry: .052, rz: .175, seg: 14, ring: 9, sq: .92, rough: .07, seed: 4, col: q => STONE(.60 + vn82(q[0] * 9, q[1] * 9, q[2] * 9) * .16) }));
   /* the stone somebody carries to the wall (012 islDynamic82). It was a pale egg that hung before the hips while the hands were at the chest. A field stone now, between the two palms wherever they are: what the body did in the last picture says where
@@ -250,7 +250,7 @@ HH.work16 = (() => {
   let born = 0, seen = 0;
   function draw() {
     const L = list(), ph = (S.quality ?? 1) === 0, fx = bmOn ? bm.fx : camEx, fz = bmOn ? bm.fz : camEz, t = performance.now(); if (t - seen > 1500) born = t; seen = t; let n = 0, want = null, wd = 1e9; M.wait = 0;
-    for (let i = 0; i < L.length; i++) { const p = L[i], k = W[p.tid], w = p._wk16, dx = p.cx - fx, dz = p.cz - fz, dd = dx * dx + dz * dz, far = k.far * (ph ? .62 : 1); if (dd > far * far) continue; const q = w.slot; if (!q || !q.ready || q.stale) { M.wait++; if (dd < wd) { wd = dd; want = p; } if (!q || !q.ready) continue; } if (!frusSphere(p.cx, p.y + .7, p.cz, 1.7)) continue; const near = ph ? 8 : 14, a = w.a; n++; ibAdd(NAME(q.i) + (dd < near * near ? '' : 'f'), p.cx, p.y, p.cz, a, 1, 1, 1, 1, 1, 1, 1, 0, w.sun, w.bl); if (q.veil && (dd < (ph ? 400 : 1200))) ibAdd(NAME(q.i) + 'n', p.cx, p.y, p.cz, a, 1, 1, 1 + sway(p, w), 1, 1, 1, 1, 0, w.sun, w.bl); }
+    for (let i = 0; i < L.length; i++) { const p = L[i], k = W[p.tid], w = p._wk16, dx = p.cx - fx, dz = p.cz - fz, dd = dx * dx + dz * dz, far = k.far * (ph ? .62 : 1); if (dd > far * far) continue; const q = w.slot; if (!q || !q.ready || q.stale) { M.wait++; if (dd < wd) { wd = dd; want = p; } if (!q || !q.ready) continue; } if (!frusSphere(p.cx, p.y + .7, p.cz, k.rad || 1.7)) continue; const near = ph ? 8 : 14, a = w.a; n++; ibAdd(NAME(q.i) + (dd < near * near ? '' : 'f'), p.cx, p.y, p.cz, a, 1, 1, 1, 1, 1, 1, 1, 0, w.sun, w.bl); if (q.veil && (dd < (ph ? 400 : 1200))) ibAdd(NAME(q.i) + 'n', p.cx, p.y, p.cz, a, 1, 1, 1 + sway(p, w), 1, 1, 1, 1, 0, w.sun, w.bl); }
     M.drawn = n; if (L116 && L116.refl) return; M.frame++; if (!J.q && want) { const q = slotFor(want); if (q) begin(q); } if (J.q) { const still = HH.photo16 && HH.photo16.idle, t0 = performance.now(), b = still ? 60 : (S.phone1202 === true ? 1.3 : 2.2) * (t - born < 3500 ? 6 : 1); step(t0 + b); const u = performance.now() - t0; if (u > M.most) M.most = u; } else if (J.V && !M.wait) J.V = null;
   }
   /* the net: the wind breathes in it, and whoever brushes past sets it swinging. A spring with little weight */
