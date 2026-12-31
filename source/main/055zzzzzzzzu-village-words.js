@@ -100,6 +100,8 @@ HH.vwords16 = (() => {
     { w: 'kosukuleno', gloss: 'a barrel, a cask (tree pot)', short: 'barrel', pos: 'noun', tier: 2 },
     { w: 'kosuvavu', gloss: 'a crate, a chest (tree basket)', short: 'crate', pos: 'noun', tier: 2 }
   ];
+  /* in the Language Brief, but not in the game's book until now */
+  const OLD = [{ short: 'scraper', w: 'kesel', gloss: 'the curved wooden scraper for a skin', pos: 'noun', tier: 2 }];
   /* id | what is said | word for word | English | the words: form=root+ending, only where the form is not the root itself */
   const LINES = [
     'treeA | Vosakosu tama aaruu. | blood.tree old be-carried | The blood tree is old. So it was always told. | aaruu=aa+ruu',
@@ -182,7 +184,7 @@ HH.vwords16 = (() => {
     'caskB | Ma kaala. | not open | Do not open it. | '
   ];
   try {
-    for (const L of WORDS) { if (LEX72.has(L.w)) continue; const S = marksWord72(L.w).map(q => q.join('')), k = S.length - 1, at = /aa|ee|ii|oo|uu|ai|ei|au|oi/.test(S[k]) || !k ? k : k - 1; L.say = S.map((q, i) => i === at ? q.toUpperCase() : q).join('.'); KEILAN72.lexicon.push(L); LEX72.set(L.w, L); M.words++; }
+    for (const L of WORDS.concat(OLD)) { if (LEX72.has(L.w)) continue; const S = marksWord72(L.w).map(q => q.join('')), k = S.length - 1, at = /aa|ee|ii|oo|uu|ai|ei|au|oi/.test(S[k]) || !k ? k : k - 1; L.say = S.map((q, i) => i === at ? q.toUpperCase() : q).join('.'); KEILAN72.lexicon.push(L); LEX72.set(L.w, L); M.words++; }
     for (const l of LINES) { const [id, k, gloss, en, f] = l.split('|').map(q => q.trim()), F = {}; for (const q of f.split(' ')) if (q) { const [a, b] = q.split('='); F[a] = b.split('+'); }
       const words = k.replace(/[.,!?]/g, '').split(' ').map(f => { const r = F[f.toLowerCase()] || [f.toLowerCase()]; return { f, lemma: r[0], sfx: r.slice(1) }; }); KEILAN72.phrases.push({ id: 'vw16' + id, k, gloss, en, use: 'village things', words }); M.lines++; }
   } catch (e) { M.err = 'words: ' + String(e && e.stack || e).slice(0, 300); M.on = false; return M; }
