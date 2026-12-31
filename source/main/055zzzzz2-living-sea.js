@@ -68,16 +68,15 @@ void g9water(vec3 lt){
  float fm=clamp((vL.z-1.)*.5,0.,1.);if(fm>.01){fm=smoothstep(.2,1.,fm+(g9n(p.xz*.37+uG9T*.05)*.6+g9n(p.xz*1.3-uG9T*.07)*.4-.55)*1.3)*(1.-.6*lee)*srg16;}
  float farf=smoothstep(35.,120.,D),cap=smoothstep(.62,.95,a.b*.45+l.b*.62)*op16*smoothstep(.17,.3,uG9S.x)*(1.-smoothstep(90.,200.,D));
  float fo=max(g9lace(a.a*.6+b.a*.4,fm*.62,farf)*step(.02,fm),g9lace(a.a,cap*.55,farf)*step(.03,cap)*.8);
- fo=max(fo,sf16);if(fo>.01){c=mix(c,post(vec3(.7,.725,.71)*mix(1.,sfl16,step(.001,sfl16))*lt,0.),fo);al=mix(al,1.,fo);}
+ fo=max(fo,sf16);if(fo>.01){c=mix(c,post(mix(vec3(.20,.145,.10),vec3(.7,.725,.71),uG9Day)/* by the moon it is a pale grey, it does not glow blue */*mix(1.,sfl16,step(.001,sfl16))*lt,0.),fo);al=mix(al,1.,fo);}
  /* the sun or the moon on the water: how many wavelets lean the right way to throw it at you */
  {vec3 H=normalize(V+L116Ld);vec2 dh=-H.xz/max(H.y,.05)-sl;float v2=2.*(su*su*.55+.0011);float gl16=exp(-dot(dh,dh)/v2)/v2*(.02+.98*pow(1.-max(dot(V,H),0.),5.))/(4.*max(V.y+su*.5,.05)*H.y*H.y*H.y*H.y);
   /* it flashes, it does not shine evenly: far off each flash is smaller than a pixel, so they are read from the web at a size that suits the distance */
   if(gl16*L116S>.004){float z16=log2(max(D,3.)*.26),z0=floor(z16);G9Q vec2 qs=q*exp2(-z0)+vec2(T*.03,0.);float sk16=mix(sfV(qs).b,sfV(qs*.5+.3).b,z16-z0);gl16*=mix(1.,smoothstep(.44,.82,sk16)*4.6,.88);}
   vec3 sp=uL116C*min(gl16*1.05,2.6)*L116S*(1.-fo)*uL116On*step(0.,L116Ld.y);c+=sp;al=max(al,min(1.,dot(sp,vec3(.5))));}
  /* against the sun the thin tops of the waves let its light through, green: the slope that leans toward you, more when it is low (Jessie, 25 Dec) */
- if(uL116On>.5&&L116Ld.y>0.){float ag=max(dot(-vh,normalize(L116Ld.xz+1e-4)),0.),lean=max(-dot(sl,vh),0.);vec3 th=vec3(.03,.30,.235)*uL116C*L116S*ag*ag*ag*smoothstep(.02,.30,lean)*(1.-.75*L116Ld.y)*(1.-V.y)*(.25+.75*op16)*(1.-F)*.9;c+=th;al=max(al,min(1.,dot(th,vec3(1.2))));
-  /* and over a shallow bed they gather it into moving nets of light */
-  if(salt>.5&&dw<3.2&&D<40.){vec2 q5=q*.43;float n1=sfV(q5+vec2(T*.021,T*.013)).b,n2=sfV(q5*1.31-vec2(T*.017,-T*.011)+.4).b,ca=1.-abs(n1-n2)*7.;ca=ca>0.?ca*ca*ca:0.;vec3 cs=uL116C*ca*L116S*L116Ld.y*exp(-dw*vec3(1.1,.42,.4))*smoothstep(.05,.45,dw)*(1.-F)*(1.-smoothstep(22.,40.,D))*.30;c+=cs;al=max(al,min(1.,dot(cs,vec3(.8))));}}
+ if(uL116On>.5&&L116Ld.y>0.){float ag=max(dot(-vh,normalize(L116Ld.xz+1e-4)),0.),lean=max(-dot(sl,vh),0.);vec3 th=vec3(.03,.30,.235)*uL116C*L116S*ag*ag*ag*smoothstep(.02,.30,lean)*(1.-.75*L116Ld.y)*(1.-V.y)*(.25+.75*op16)*(1.-F)*.9;c+=th;al=max(al,min(1.,dot(th,vec3(1.2))));}
+  /* (the net of light over a shallow bed lies on the bed itself, in ground() of 038. A second one was drawn here on the water's surface: blue lightning beside the first; out, 31 Dec) */
  /* fires and lamps on the water: the same leaning wavelets, so a flame draws a broken path toward you */
  if(uL116On>.5)for(int i=0;i<G9NL;i++){vec4 p5=uL116PL[i];if(p5.w>0.){G9Q vec3 d5=p5.xyz-p;float r5=max(length(d5),.2);vec3 H=normalize(V+d5/r5);vec2 dh=-H.xz/max(H.y,.05)-sl;float v5=2.*(su*su*.55+.0016),g5=exp(-dot(dh,dh)/v5)/v5*(.02+.98*pow(1.-max(dot(V,H),0.),5.))/(4.*max(V.y+su*.5,.05)*H.y*H.y*H.y*H.y);
   vec3 s5=uL116PC[i].rgb*min(g5*1.5/(r5+.4),1.5)*(1.-fo);c+=s5;al=max(al,min(1.,dot(s5,vec3(.6))));}}

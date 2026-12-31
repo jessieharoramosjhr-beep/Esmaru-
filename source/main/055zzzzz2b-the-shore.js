@@ -13,7 +13,10 @@
      the waves  every few seconds one comes in from 20 m out, slower and steeper as it gets shallow, breaks where the water is as deep as the wave is high, and runs up the sand as far as its strength
                 carries it. Its height and its rhythm are those of the swell of the weather (WEB16). Bays and river mouths lie quieter. All of it is worked out in the two shaders that draw
                 the ground (038) and the sea (055zzzzz2), from one clock, so the foam in the water and the film on the sand are one wave.
-   Frame rules: no geometry, no lists, four numbers a picture. The map is one more half of a picture that is there anyway. Test: tests/shore-surf.cjs */
+     the beach  sand comes down to the water in one slope instead of quarter-metre steps (naturalCornerY, so it is drawn and stood on alike).
+     the body   within 27 m of the camera the sea by the shore is a net of half-metre squares whose corners the graphics card lifts by the same words (SHORE16_VERT): a wave has a back and a front.
+   Frame rules: the net is made once (11,881 corners; 4,225 on a phone, 25 m) and drawn only where a shore is within reach; nothing is made or sent per picture but eight numbers. The map is one more half of a
+   picture that is there anyway. Test: tests/shore-surf.cjs */
 HH.shore16 = (() => {
   const M = { on: true, err: null, ms: 0, full: 0, part: 0, clock: 0, h: 0, up: 0, period: 7, at: 0, hold: null };
   const LOW = SEA - 2.6, SPAN = 5.1, L0 = SEA + .18, L1 = SEA + 1.30, S0 = 26, SW = 40; /* the numbers of the map; the shader has the same (words) */
@@ -52,15 +55,15 @@ HH.shore16 = (() => {
   M.out = (x, z) => { if (!D) return 99; const u = cl(x, 0, N - 1.001), v = cl(z, 0, N - 1.001), a = Math.floor(u), b = Math.floor(v), p = u - a, q = v - b, i = a + b * N, k = tideK(), f = j => { const s = H[j] > L0 ? near[j] : -near[j], t = H[j] > L1 ? far[j] : -far[j]; return -(s + (t - s) * k); }; return (f(i) * (1 - p) + f(i + 1) * p) * (1 - q) + (f(i + N) * (1 - p) + f(i + N + 1) * p) * q; };
   M.open = (x, z) => open ? open(x, z) : 0;
   /* the lie of a beach. The ground's corners are the mean of four columns, so a beach came down to the water in quarters of a metre, with a crease along each, and the sea's edge ran in corners like a stair.
-     On sand, and on the bed before it, a corner now takes the mean of thirty-six columns, the near ones most. It is the ground itself (naturalCornerY): what is drawn is what is stood on. Worked out once for an
+     On sand, and on the bed before it, a corner now takes the mean of sixty-four columns, the near ones most. It is the ground itself (naturalCornerY): what is drawn is what is stood on. Worked out once for an
      island, from the ground as it was made; where somebody digs or builds, the four columns are others than they were, and the old rule holds there */
-  const B = { y: null, h: null, gen: -1, of: 0 }, KW = [1, 5, 10, 10, 5, 1]; let gen = 0, busy = 0; M.beach = B; M.smooth = true;
+  const B = { y: null, h: null, gen: -1, of: 0 }, KW = [1, 7, 21, 35, 35, 21, 7, 1]; let gen = 0, busy = 0; M.beach = B; M.smooth = true;
   { const was = generate; generate = function () { busy++; try { return was.apply(this, arguments); } finally { busy--; gen++; } }; }
   function beaches() {
     const n = SX, T = terrainHeights; B.gen = gen; B.of = n; if (!B.y || B.y.length !== n * n) { B.y = new Float32Array(n * n); B.h = new Int16Array(n * n); } B.y.fill(-1); B.h.set(T); let k = 0;
     const low = i => T[i] >= SEA - 4 && T[i] <= SEA + 4, soft = (x, z, i) => { const h = T[i]; if (!low(i) || roadT[i] || lotAt[i] > 0) return false; const b = world[IDX(x, h, z)]; return b === SAND || h < SEA && NATB.has(b); };
     for (let z = 4; z < n - 4; z++) for (let x = 4; x < n - 4; x++) { const i = x + z * n; if (!low(i) || !soft(x, z, i) || !soft(x - 1, z, i - 1) || !soft(x, z - 1, i - n) || !soft(x - 1, z - 1, i - n - 1)) continue;
-      let m = 0, w = 0; for (let b = 0; b < 6; b++) for (let a = 0; a < 6; a++) { const j = i + a - 3 + (b - 3) * n; if (!low(j)) continue; const q = KW[a] * KW[b]; m += T[j] * q; w += q; } const four = (T[i] + T[i - 1] + T[i - n] + T[i - n - 1]) * .25; B.y[i] = cl(m / w, four - .6, four + .6) + 1; k++; }
+      let m = 0, w = 0; for (let b = 0; b < 8; b++) for (let a = 0; a < 8; a++) { const j = i + a - 4 + (b - 4) * n; if (!low(j)) continue; const q = KW[a] * KW[b]; m += T[j] * q; w += q; } const four = (T[i] + T[i - 1] + T[i - n] + T[i - n - 1]) * .25; B.y[i] = cl(m / w, four - .6, four + .6) + 1; k++; }
     M.corners = k;
   }
   { const was = naturalCornerY; naturalCornerY = function (vx, vz, fb) {
@@ -76,6 +79,7 @@ HH.shore16 = (() => {
     if (G[2]) { gl.uniform4f(u.uSrfG, G[0], G[1], G[2], 1); if (u.uSrfT) gl.uniform1f(u.uSrfT, tideOff1125()); gl.depthMask(true); drawM(net); gl.depthMask(false); } gl.uniform4f(u.uSrfG, 0, 0, 0, 0); };
   /* is there a shore within its reach at all? Asked of the map, a few places */
   const uSrfNear = () => { for (let k = 0; k < 9; k++) { const x = camEx + (k % 3 - 1) * half * .66, z = camEz + (Math.floor(k / 3) - 1) * half * .66; if (Math.abs(M.out(x, z)) < 24) return true; } return !half; };
+  M.net = () => G[2];
   M.frame = u => {
     if (!u.uSrf) return; const now = performance.now() / 1000, dt = M.at ? cl(now - M.at, 0, .25) : 0; M.at = now;
     let s = .4; try { const I = isl119(), x = camEx, z = camEz; s = WEB16.swellAt(cl(x, 2, SX - 3), cl(z, 2, SZ - 3)); } catch (_) {}
@@ -128,7 +132,7 @@ const SHORE16_WASH = () => `if(w.y<sea+1.6&&sk<.5&&w.y>sea-.6){
   float e=max(fm-hy,0.),ew=.014+sl*.26,rs=1.-smoothstep(.34,.60,u),fo=0.,cv=film*flat16*max(exp(-e/ew)*mix(.46,1.06,rs),exp(-e/(ew*7.))*mix(.34,.76,rs)*(.55+.9*g9n(w.xz*.9+k*1.7)))*smoothstep(.0,.05,r0);
   cv=max(cv,exp(-abs(hy-r0)/(.003+sl*.026))*step(.5,u)*exp(-(fr-.36)*5.)*.7*flat16*soft);cv*=smoothstep(-.30,.0,w.y-sea);
   if(cv>.02){vec2 dn=hs/max(sqrt(hq),.02);G9Q vec2 fp=w.xz+dn*min(fm/max(sl,.07),3.5);float nw=1.-smoothstep(4.,16.,vD);fo=srLace(sfV(fp*.61).a*mix(.5,.30,nw)+sfV(fp*1.63+.3).a*.32+sfV(fp*4.1).a*.18+(nw>.01?sfV(fp*11.).a*.20*nw:0.),min(cv,1.08),smoothstep(16.,60.,vD));}
-  c=mix(c,vec3(.60,.625,.61)*(.55+.55*smoothstep(.2,.8,sfV(w.xz*3.3).b*.5+min(cv,1.)*.5)),fo*.92);gWet*=1.-fo;}`;
+  c=mix(c,mix(vec3(.17,.125,.085),vec3(.60,.625,.61),uG9Day)*(.55+.55*smoothstep(.2,.8,sfV(w.xz*3.3).b*.5+min(cv,1.)*.5)),fo*.92);gWet*=1.-fo;}`;
 /* what it does to the water: in g9water of 055zzzzz2, before the light is worked out. sl the slope of the water, dw how deep it is, D how far off. Leaves: sf16 the breakers' foam, ed16 nought at the very edge,
    srg16 how much of the surf round rocks is up just now */
 const SHORE16_SEA = () => `float sf16=0.,ed16=1.,srg16=.5,sfl16=0.;if(salt>.5){float d=srD(so16),in16=max(abs(p.x-uSrfG.x),abs(p.z-uSrfG.y));bool mine=uSrfG.z>0.&&in16<uSrfG.z&&d<20.5&&so16.a>.01;
