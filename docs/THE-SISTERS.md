@@ -36,6 +36,8 @@ Studio can record, drop or batch-attach voice files. In source/studio/07-scene.j
 
 - 2026-12-31 10:32 UTC · ce6a9be. Story passed including freedom notices, controller, branch and save. FFmpeg decoded all takes and detected signal. Lengths within 50 ms of credits. Scene controller running, then held route and regressions. No ElevenLabs voice ID in the Hesa sample.
 
+- 2026-12-31 10:37 UTC · 2011267. Confirmed live first call and hand shot, corrected close-up aim. Jessie requests models now. Recovered Hesa and Tavi from handoff/2026-12-26/sisters/sisters.bundle at fe15533. Bring the character, hair and gown files forward without replacing the current coat and cloth engine.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.

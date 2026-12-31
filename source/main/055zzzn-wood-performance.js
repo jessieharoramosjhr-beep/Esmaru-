@@ -233,6 +233,9 @@ HH.woodStage=(()=>{
       const pair=free&&grab;
       const mx=pair?(H.x+P.x)*.5:wide?(H.x+T.x+P.x)/3:q.x,mz=pair?(H.z+P.z)*.5:wide?(H.z+T.z+P.z)/3:q.z;
       const height=pair?(H.y+P.y)*.5+.81:q.y+(wide?(i===12?1.76:1.02):q===T?1.20:free&&q===H?1.10:1.35);
+      // Test the sightline to her face separately from the framing point
+      // below it. A fern at chest height need not cancel the close-up.
+      const sight=free&&!wide&&q===H?q.y+1.35:height;
       const ranges=pair?[2.38,2.18,1.95]:q===G?[1.38,1.75,2.1]:q===T?[1.8,2.35,3.1]:[wide?(grab?2.38:3.45):1.54];
       const axis=pair?Math.PI/2:reverse?Math.PI-.64:wide?1.23:q===T?.12:.46;
       const turns=pair?[0,Math.PI,.28,-.28,2.86,3.42,.54,-.54,2.6,3.68]:[0,.28,-.28,.54,-.42,.82,-.76,1.18,-1.14];
@@ -242,7 +245,7 @@ HH.woodStage=(()=>{
         // the near corridor and the voxel line all the way to her face.
         const f=q===T?.55:pair?.74:1;
         if(c117Gy(x,z)>y-.4||lisunaLensRoom(x,y,z)<.15||lisunaTrunkBetween(x,z,x+(mx-x)*.84,z+(mz-z)*.84)
-            ||!lawLOS(x,y,z,mx,height,mz)||lisunaGrowthBetween(x,y,z,x+(mx-x)*f,y+(height-y)*f,z+(mz-z)*f))continue;
+            ||!lawLOS(x,y,z,mx,sight,mz)||lisunaGrowthBetween(x,y,z,x+(mx-x)*f,y+(sight-y)*f,z+(mz-z)*f))continue;
         if(!reverse&&!wide&&Math.hypot(x-P.x,z-P.z)<.52)continue;
         if(q===G){
           const occludes=a=>{
@@ -264,11 +267,11 @@ HH.woodStage=(()=>{
       if(i!==6&&i!==7&&i!==10&&i!==12&&i!==15&&i!==17&&i!==18&&i!==25&&i!==40)return;
       if(!cut){cut=true;shot=solve(i);pan=P.yaw;tilt=P.pitch}
       if(!shot){
-        // If the slope leaves no safe side angle, follow the hands from
+        // If the slope leaves no safe side angle, follow Hesa from
         // Lisuna's eyes. Preserve her controls and the normal field of view.
-        if(free&&i===18){
+        if(free&&(i===18||i===7||i===15)){
           const l=h.lens,d=Math.hypot(H.x-l.x,H.z-l.z);
-          const aim=Math.atan2(H.y+1.01-l.y,d);
+          const aim=Math.atan2(H.y+(i===18?.95:1.10)-l.y,d);
           l.pitch+=(aim-tilt)*ease(Math.min(t,len-t)/.35);
         }
         return;
