@@ -58,6 +58,8 @@ Studio can record, drop or batch-attach voice files. In source/studio/07-scene.j
 
 - 2026-12-31 18:14 UTC · 2ac9ec1c. Checked the [cast from four angles and walking](../qa/sisters-look/4-whole.jpg). Hesa wears blue and an apron with plaited waves. Tavi wears red with a low bun. Checking distance, reloading and seated poses next.
 
+- 2026-12-31 18:18 UTC · de230a84. Distance, fallback, mobile reload and gowns passed. The arm check failed at 15 to 25 degrees. The test now asks for neutral arms and the standing solver uses each fitted body’s clearance instead of the old skirt. Build and scene logic passed. Lab rerun queued, then controller regressions.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.

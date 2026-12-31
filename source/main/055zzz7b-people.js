@@ -173,7 +173,25 @@ const PEOPLE16 = (() => {
   };
   api.drop = () => { mine = null; };
   HH.on('drawHumanMesh:before', function (dn, age, ok, eff) {      /* after PEOPLEHAIR16 has asked, before the pose is reckoned */
-    gown = null; if (!dn || dn.uid === undefined || !HANG.has(PEOPLEHAIR16.fileOf(dn))) return; const m = meshFor(dn, age, ok, eff); if (m && m.D) m.D.armRoom16 = mine ? mine.room : null; if (mine) gown = dn;
+    gown = null; if (!dn || dn.uid === undefined || !HANG.has(PEOPLEHAIR16.fileOf(dn))) return; const m = meshFor(dn, age, ok, eff); if (m && m.D) {
+      const D = m.D, room = mine ? mine.room : null;
+      // Standing caches the fallback body's arm clearance. Use a separate
+      // solution for the fitted gown, including on a return from long range.
+      if (D.gownRoom16 != room) {
+        if (room == null) {
+          D.fittedHang16 = D.hang16;
+          D.hang16 = D.distantHang16;
+        } else {
+          D.distantHang16 = D.hang16;
+          D.distantRoom16 = D.body16?.room;
+          D.hang16 = D.fittedHang16;
+        }
+        if (D.hang16) D.hang16.M.room = room ?? D.distantRoom16;
+        D.gownRoom16 = room;
+      }
+      D.armRoom16 = room;
+    }
+    if (mine) gown = dn;
   }, { id: 'drawHumanMesh@people16arms', owner: 'claudeB', order: 900001 });
   /* A story pose sets the shoulder and the elbow, for everybody alike; on these two bodies a hand could end inside the belly or the skirt. So once the bones stand, wrist and palm are looked up as the hips see them, and an
      arm that is in there goes outward or forward, whichever is nearer, until the palm lies on the cloth. Only somebody in a wide skirt, only with her own model; the everyday walk is not touched (its arms hang free, `room`) */
