@@ -13,7 +13,7 @@
    What stops a body: the posts, the stones, the block, each with a shape of its own (HH.solid16). A net is light: it hangs in the wind and gives way. A pot, a basket, a bundle of rush and the loose stones beside
    them are loose things (055zzzzzzzzd): kicked, they fly, roll or break as they would. */
 HH.work16 = (() => {
-  const M = { on: true, err: null, made: 0, most: 0, wait: 0, drawn: 0, tris: 0 }, T = HH.made16.tools, { sin, cos, min, max, abs, sqrt, floor, round, hypot, atan2, PI } = Math, TW = PI * 2, { PALE, STONE, WOOL, CLAY, wood } = T;
+  const M = { on: true, err: null, moved: 0, made: 0, most: 0, wait: 0, drawn: 0, tris: 0 }, T = HH.made16.tools, { sin, cos, min, max, abs, sqrt, floor, round, hypot, atan2, PI } = Math, TW = PI * 2, { PALE, STONE, WOOL, CLAY, wood } = T;
   const bad = (w, e) => { if (!M.err) { M.err = w + ': ' + String(e && e.stack || e).slice(0, 400); try { logErr(M.err, 'work16'); } catch (_) {} } }, rnd = (a, b = 0, c = 0) => hash81(round(a * 7) | 0, (b * 13 | 0) + 5, (c * 11 | 0) + 3), cl = (v, a, b) => v < a ? a : v > b ? b : v, sm = (a, b, x) => { x = cl((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
   const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
   /* the surface tells what a thing is made of by the hue of its colour (055zzzzzzzzf mdSk16). Leather and wet earth are told by their blue: .335 of the green a scraped skin, .43 a tanned one, .29 earth; what is seen is worked out there */
@@ -132,7 +132,7 @@ HH.work16 = (() => {
         for (let i = 0; i < 9; i++) { const x = (rnd(i, 86) - .5) * .34, z = .05 + (rnd(i, 87) - .5) * .34, c = wood(1.9, 0); T.bld(s, { p: [x, top + .004, z], d: nrm82([sin(i * 5), .5, cos(i * 5)]), len: .06, w: .009, droop: 1.6, seg: 4, cf: () => c }); }
         flake(s, .50, g(.52, .58) + .088, .56, .055, .9, sd + 1); flake(s, .57, g(.52, .58) + .084, .62, .038, 2.4, sd + 2); flake(s, .10, top + .012, .0, .042, 1.7, sd + 6);
       },
-      solid: g => [{ k: 'rod', s: [.25, .75], p: [0, g(0, .05) + .17, .05] }]   /* what ends lower than half a metre is stepped up on (HH.solid16): nobody walks over a chopping block */
+      solid: g => [0, 45].map(r => ({ k: 'box', s: [.42, .70, .42], p: [0, g(0, .05) + .21, .05], r: [r, 0, 0] }))   /* what ends lower than half a metre is stepped up on, and a round top is climbed little by little (HH.solid16): nobody walks over a chopping block */
     },
     /* field stones brought together, the big ones beneath */
     stones81: {
@@ -144,7 +144,7 @@ HH.work16 = (() => {
         for (let i = 0; i < 9; i++) { const a = rnd(i, 88, sd) * TW, r = .50 + rnd(i, 89, sd) * .20, w = .08 + rnd(i, 90, sd) * .08, x = sin(a) * r, z = cos(a) * r; rock(s, x, g(x, z) + w * .22, z, w, w * .62, w * .8, i * 3 + sd, .8 + rnd(i, 87) * .3, { yaw: a * 3, seg: 8, ring: 5 }); }
         strew(s, g, 22, -.85, .85, -.75, .85, (i, x, y, z, a, b) => { const r = .02 + b * .03; rock(s, x, y + r * .3, z, r * 2, r * 1.3, r * 1.7, i + sd, .9 + a * .3, { seg: 6, ring: 4 }); });
       },
-      solid: g => [{ k: 'ball', s: [.42], p: [0, g(0, 0) + .15, 0] }, { k: 'box', s: [.80, .36, .80], p: [0, g(0, 0) + .06, 0], r: [45, 0, 0] }]   /* loose stones, heaped: one goes round */
+      solid: g => [0, 45].map(r => ({ k: 'box', s: [.76, .80, .76], p: [0, g(0, 0) + .17, 0], r: [r, 0, 0] }))   /* loose stones, heaped: one goes round */
     },
     /* a dry wall going up: two faces and small stones between them, no mortar; finished on one side, stepping down to the first course on the other */
     fieldwall81: {
@@ -173,8 +173,11 @@ HH.work16 = (() => {
       far: 40, bare: [[0, -.05, .56]], lies: [['bowl', -.50, .34, { fill: .7 }], ['basket', .56, -.26, { fill: .6 }]],
       build(s, g, sd, fine) {
         const y = g(0, -.08); push(s, q => skin(q, (u, v, d) => { const x = u * 1.25, z = -.12 - v * 1.12; return [x, g(x, z) + .016 + abs(d) * .7, z]; }, (u, v, t) => mix(COAT(.55 + vn82(u * 11, v * 11, sd) * .7), FLESH(.62 + vn82(u * 13, v * 13, 4) * .25), sm(.52, .60, fbm82(u * 3 + sd, v * 3, 2)))));
-        T.lmp(s, { x: 0, y: y + .095, z: -.08, rx: .205, ry: .118, rz: .375, seg: 14, ring: 9, sq: .62, rough: .12, flat: .6, seed: sd, col: q => STONE((q[1] > y + .16 ? .86 : .62) * (.8 + vn82(q[0] * 9, q[1] * 9, q[2] * 9) * .4)) });
-        T.lmp(s, { x: 0, y: y + .200, z: -.08, rx: .100, ry: .014, rz: .22, seg: 14, ring: 4, sq: .9, rough: .30, seed: sd + 2, col: q => MEAL(.40 + vn82(q[0] * 14, 1, q[2] * 14) * .62) });
+        /* the slab leans as the ground does; what is still open under it is wedged with stones, as anybody would */
+        const kz = max(-.22, min(.22, (g(0, .28) - g(0, -.44)) / .72)), kx = max(-.16, min(.16, (g(.19, -.08) - g(-.19, -.08)) / .38)), LN = o => push(s, q => T.lmp({ v: (X, Y, Z, a, b, c, w) => q.v(X, Y + kx * X + kz * (Z + .08), Z, a, b, c, w) }, o));
+        for (const [X, Z] of [[-.15, .22], [.15, .22], [-.15, -.38], [.15, -.38], [0, .27], [0, -.43]]) { const low = y + kx * X + kz * (Z + .08) - .005, gap = low - g(X, Z); if (gap > .022) rock(s, X * 1.08, g(X, Z) + gap * .42, Z * 1.05, .10 + gap * .5, gap * 1.25 + .02, .10 + gap * .4, round(X * 90 + Z * 31) + sd, .8, { yaw: X * 9 }); }
+        LN({ x: 0, y: y + .095, z: -.08, rx: .205, ry: .118, rz: .375, seg: 14, ring: 9, sq: .62, rough: .12, flat: .6, seed: sd, col: q => STONE((q[1] > y + .16 ? .86 : .62) * (.8 + vn82(q[0] * 9, q[1] * 9, q[2] * 9) * .4)) });
+        LN({ x: 0, y: y + .200, z: -.08, rx: .100, ry: .014, rz: .22, seg: 14, ring: 4, sq: .9, rough: .30, seed: sd + 2, col: q => MEAL(.40 + vn82(q[0] * 14, 1, q[2] * 14) * .62) });
         T.lmp(s, { x: .01, y: g(0, -.56) + .035, z: -.56, rx: .135, ry: .050, rz: .105, seg: 11, ring: 6, rough: .1, seed: sd + 4, col: () => MEAL(1) });
         fine();
         for (let i = 0; i < 80; i++) { const a = rnd(i, 131) * TW, r = .20 + rnd(i, 132) * .34, x = sin(a) * r, z = -.10 + cos(a) * r * 1.2; if (abs(x) < .2 && z > -.45 && z < .28) continue; const c = i % 2 ? PALE(1.0 + rnd(i, 133) * .3) : MEAL(.9); T.lmp(s, { x, y: g(x, z) + .024, z, rx: .0085, ry: .0035, rz: .0035, yaw: a * 7, seg: 5, ring: 3, seed: i, col: () => c }); }
@@ -197,15 +200,26 @@ HH.work16 = (() => {
   /* the things of this island; looked through again when a piece is set down or taken up, and when the ground has changed */
   function list() {
     const now = performance.now(); if (ln === props.length && lv === worldVer && ls === SEED) return LIST; if (ls === SEED && ln === props.length && now < again) return LIST; again = now + 700; const moved = ln !== props.length || ls !== SEED; ln = props.length; lv = worldVer; ls = SEED;
-    if (moved) { LIST = []; for (const p of props) if (W[p.tid] && p.t) { LIST.push(p); if (p.tid === 'smoke81') try { bowl(p); } catch (e) { bad(p.tid, e); } } for (const q of SLOTS) if (q.p && !LIST.includes(q.p)) free(q); }
+    if (moved) { LIST = []; AT.length = 0; M.moved = 0; for (const p of props) if (W[p.tid] && p.t) { LIST.push(p); if (!p._wk16) try { settle(p); } catch (e) { bad(p.tid, e); } } for (const q of SLOTS) if (q.p && !LIST.includes(q.p)) free(q); }
     let any = moved; for (const p of LIST) { const w = p._wk16 || (p._wk16 = { p, a: 0, g: null, key: '', slot: null, q: 0, v: 0, sun: 1, bl: 0 }), u = spotOf(p), a = p.visualYaw1 ?? (u ? atan2(u[0], u[1]) : p.rot * PI / 2), g = groundOf(p, a); let k = round(a * 50) + ''; for (let i = 0; i < 9; i++) k += ',' + round(g((i % 3 - 1) * .6, (floor(i / 3) - 1) * .6) * 60); w.sun = sunFrac(floor(p.cx), p.y + 1, floor(p.cz)); w.bl = blight[IDX(cl(floor(p.cx), 0, SX - 1), cl(p.y, 0, SY - 1), cl(floor(p.cz), 0, SZ - 1))] / 10; if (k !== w.key) { w.key = k; w.a = a; w.g = g; p.gy16 = p.y + (p.tid === 'quern81' ? g(0, -.08) : 0); if (w.slot) w.slot.stale = true; any = true; } }
     if (any) { bareAt(); HH.solid16.stale = true; if (HH.worn16 && HH.worn16.rebuild) HH.worn16.rebuild(); } return LIST;
   }
   M.list = list;
-  /* the herb bowl was set one step right of the door (011 placeWork81), where the low wall of the entrance has stood since 12 November: inside the wall. It stands on the earth at the end of that wall now, and whoever smokes the doorway stands
-     behind it, looking in at the door. Set from the house each time, so an old save comes right too */
-  function bowl(p) { for (const h of VALE63.structures || []) for (const k in h && h.work81 || {}) { const s = h.work81[k]; if (s.prop !== p.id || s.task !== 'smoke') continue; const dx = h.x + MID81 + .5, dz = h.z + N81 - .5; for (const [x, z] of [[2.0, 3.8], [2.5, 3.4], [2.3, 4.6], [-2.0, 3.8], [-2.5, 3.4]]) { const X = dx + x, Z = dz + z, L = hypot(x, z), wx = X + x / L * .95, wz = Z + z / L * .95, ok = (a, b) => { const i = floor(a) + floor(b) * SX, y = terrainPoint111(a, b); return !roadG[i] && Number.isFinite(y) && abs(y - p.y) < 1.2; }; if (!ok(X, Z) || !ok(wx, wz) || abs(terrainPoint111(X, Z) - terrainPoint111(wx, wz)) > .45) continue; p.cx = X; p.cz = Z; s.x = wx; s.z = wz; s.y = groundY(floor(wx), floor(wz)) + 1; return; } return; } }
-
+  /* where it stands. 011 (placeWork81) goes round the house at 7.6 m and takes the first free block: a quern stood on a bank of fifty degrees, one end in the air (31 Dec 2026), and the herb bowl inside the low wall of the entrance.
+     Nobody kneels to grind on a bank: what is worked at on the ground looks for the most level free spot within a few steps, and whoever works there comes with it. Worked out from the block it was given and the ground alone, so an island and an
+     old save come out the same each time */
+  const LEVEL = { quern81: .24, mud81: .30, rush81: .26, carve81: .34, hide81: .42 }, AT = [];
+  const rise = (x, z, r) => { let a = 1e9, b = -1e9; for (let i = 0; i < 8; i++) { const y = terrainPoint111(x + sin(i * .7854) * r, z + cos(i * .7854) * r); if (y === null || !Number.isFinite(y)) return 9; a = min(a, y); b = max(b, y); } return b - a; };
+  const clear = (x, z, y0) => { const y = terrainPoint111(x, z); return y !== null && Number.isFinite(y) && abs(y - y0) < 1.6 && !roadG[floor(x) + floor(z) * SX] && !bodyBlocked111(x, y + .06, z, .34, 1.7); };
+  function settle(p) {
+    for (const h of VALE63.structures || []) for (const k in h && h.work81 || {}) {
+      const s = h.work81[k]; if (s.prop !== p.id) continue; const X = p.x + .5, Z = p.z + .5, set = (x, z, wx, wz) => { p.cx = x; p.cz = z; s.x = wx; s.z = wz; s.y = groundY(floor(wx), floor(wz)) + 1; AT.push([x, z], [wx, wz]); };
+      if (s.task === 'smoke') { const dx = h.x + MID81 + .5, dz = h.z + N81 - .5; for (const [x, z] of [[2.0, 3.8], [2.5, 3.4], [2.3, 4.6], [-2.0, 3.8], [-2.5, 3.4]]) { const L = hypot(x, z), x1 = dx + x, z1 = dz + z, wx = x1 + x / L * .95, wz = z1 + z / L * .95; if (clear(x1, z1, p.y) && clear(wx, wz, p.y) && abs(terrainPoint111(x1, z1) - terrainPoint111(wx, wz)) < .45) return set(x1, z1, wx, wz); } return; }
+      const lim = LEVEL[p.tid], cx = h.x + MID81 + .5, cz = h.z + MID81 + .5; if (!lim) { AT.push([X, Z]); return; } const have = rise(X, Z, .55); if (have <= lim) { AT.push([X, Z]); return; } let b = have, bx = X, bz = Z;
+      for (let i = -8; i <= 8; i++) for (let j = -8; j <= 8; j++) { const x = X + i * .5, z = Z + j * .5, far = hypot(i, j) * .5; if (far > 4 || hypot(x - cx, z - cz) < 6.6) continue; let v = far * .07; if (v >= b) continue; const q = rise(x, z, .55); v += max(q, lim * .6); if (v >= b || AT.some(a => hypot(a[0] - x, a[1] - z) < 1.9)) continue; const L = hypot(cx - x, cz - z), wx = x + (cx - x) / L * 1.05, wz = z + (cz - z) / L * 1.05; if (!clear(x, z, p.y) || !clear(wx, wz, p.y) || rise(wx, wz, .3) > .4) continue; b = v; bx = x; bz = z; }
+      const L = hypot(cx - bx, cz - bz); set(bx, bz, bx + (cx - bx) / L * 1.05, bz + (cz - bz) / L * 1.05); s.fx = bx; s.fz = bz; M.moved++; return;
+    }
+  }
   /* ============================ made in slices ============================ */
   const NAME = i => 'made16wk' + i; for (let i = 0; i < NS; i++) { SLOTS.push({ i, p: null, ready: false, stale: false, veil: false }); for (const e of ['', 'f', 'n']) ib82Def(NAME(i) + e, s => s.v(0, 0, 0, 0, 1, 0, [0, 0, 0])); }
   function free(q) { if (q.p && q.p._wk16) q.p._wk16.slot = null; q.p = null; q.ready = false; q.veil = false; const a = IB82.M[NAME(q.i)], n = IB82.M[NAME(q.i) + 'n']; if (a.wk16b) gl.deleteBuffer(a.wk16b); if (n.wk16b) gl.deleteBuffer(n.wk16b); a.wk16b = n.wk16b = null; if (J.q === q) J.q = null; }
