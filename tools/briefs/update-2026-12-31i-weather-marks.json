@@ -1,0 +1,82 @@
+{
+ "label": "E S M A R U   /   31 DECEMBER 2026   •   WEATHER THAT LEAVES MARKS",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Weather that leaves marks",
+   "sections": [
+    [
+     "Rain is thin and has no colour of its own",
+     "A drop is a lens: it shows the sky. Rain is seen against dark trees and earth, hardly against the sky, and glows for a moment beside a fire. Never a bar that can be counted.",
+     "qa/weather-marks/2-storm.jpg"
+    ],
+    [
+     "The first drops, then the wet",
+     "A shower begins with single dark spots on dusty earth and stone. Then everything it falls on is darker, not shinier. Only standing water mirrors, and what stands under a roof or a crown stays dry the longest.",
+     "qa/weather-marks/1-first-drops.jpg"
+    ],
+    [
+     "Puddles and drying",
+     "Water stands in the hollows of trodden earth, with the sky and the line of the trees on it and the rings of the drops. It dries from the high places down; the puddles go last.",
+     "qa/weather-marks/4-drying.jpg"
+    ],
+    [
+     "Snow",
+     "It belongs to the heights. It lies on what looks up: ground, ledges, roofs, never on a trunk or a wall."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "The ground remembers the rain",
+   "sections": [
+    [
+     "Read the weather off the ground",
+     "How wet the land is, how deep the puddles stand and whether the eaves still drip tells how long ago it rained. A windy noon dries it in a few hours, a still winter's day hardly does."
+    ],
+    [
+     "Steps",
+     "A foot in a puddle splashes and is heard. Bare wet earth gives under the foot."
+    ],
+    [
+     "Shelter can be seen and heard",
+     "No drop falls under a roof or inside a crown. Under leaves the rain is louder, under turf it is far off."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Music-Brief.pdf": {
+   "title": "Three voices of rain",
+   "sections": [
+    [
+     "Leaves, earth, water",
+     "Rain on leaves patters in two bands, low and high. On bare earth it is dull. In standing water each drop rings through the bubble it shuts in, the smaller the higher. The hiss of the rain lies over all three."
+    ],
+    [
+     "After the rain",
+     "The eaves and the trees go on dripping for about an hour of the day. In the quiet after a storm these single drops carry the scene; leave room for them."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Weather that leaves marks",
+   "sections": [
+    [
+     "Files",
+     "055zzzzzzzzq-weather-marks.js (HH.marks16) keeps how wet the top of each 8 m of land is, from the weather, wind, heat and sun of WEB16. The look is in the light every surface shares: L116WET in 031, puddles in 038, leaves and bark in 055zzzzz5."
+    ],
+    [
+     "Hold a weather for a picture",
+     "HH.marks16.set(wet, puddles, rain, snow), each 0 to 1; set(null) lets go. In the studio too."
+    ],
+    [
+     "No new picture for the ground",
+     "The ground's shader already reads sixteen pictures, the most an iPhone allows. Wetness goes in as numbers, never as another texture."
+    ],
+    [
+     "A thing without a normal",
+     "Leaves and bark have mains of their own. A shared effect that asks which way a surface looks must be told there too, or snow lies on trunks."
+    ]
+   ]
+  }
+ }
+}

@@ -162,3 +162,4 @@
 | [tools/briefs/update-2026-12-31f-back-again.json](../../../tools/briefs/update-2026-12-31f-back-again.json) | 1247 |
 | [tools/briefs/update-2026-12-31g-signs-of-living.json](../../../tools/briefs/update-2026-12-31g-signs-of-living.json) | 2976 |
 | [tools/briefs/update-2026-12-31h-each-house.json](../../../tools/briefs/update-2026-12-31h-each-house.json) | 2979 |
+| [tools/briefs/update-2026-12-31i-weather-marks.json](../../../tools/briefs/update-2026-12-31i-weather-marks.json) | 3510 |
