@@ -23,7 +23,7 @@ HH.each16 = (() => {
     w = { h, k, name: h.name, sx: spawn.cx, sz: spawn.cz, cx, cz, g: h.y, a, sg: a < 0 ? -1 : 1, fire: k !== 'shut' && k !== 'empty' && !h.broken81, sunk: k === 'shut' ? .34 : k === 'empty' ? .46 : 0, wet: k === 'empty' ? 1 : k === 'shut' ? .8 : .42, sd: (h.x * 7 + h.z * 13) % 97 }; WHO.set(h, w); return w; };
 
   /* ============================ the wall ============================ */
-  const SOOT = [.045, .040, .037], HAND = [.135, .105, .078], MOSS = [.150, .185, .070], EARTH = [.250, .185, .120], OCHRE = [.38, .105, .055];
+  const SOOT = [.040, .036, .033], HAND = [.110, .092, .074], MOSS = [.115, .185, .060], EARTH = [.215, .165, .115], OCHRE = [.40, .070, .040];   /* the wall's paint knows moss and ochre by these (skHome, 055zzzzz1) */
   M.hue = (c, w) => (col, p, n) => {
     const x = p[0] - c.cx, z = p[2] - c.cz, y = p[1] - c.g, a = Math.atan2(x, z), r = hypot(x, z), v = fbm82(p[0] * 2.1 + w.sd, p[1] * 2.1, p[2] * 2.1), f = vn82(p[0] * 6.3, p[1] * 6.3 + w.sd, p[2] * 6.3);
     /* green where it stays wet: the north side, and a hand's breadth over the turf */
