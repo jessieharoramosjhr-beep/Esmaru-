@@ -1,0 +1,12 @@
+{"label": "E S M A R U   /   31 DECEMBER 2026   •   SEATS, SKINS, WOOD AND CLAY", "footer": "Current direction   /   Earlier editions follow for reference", "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.", "briefs": {
+"Esmaru-v1.10-Reference-Art-Brief.docx": {"title": "Seats of stone, hewn wood, pots without a wheel", "sections": [
+["Round the common fire", "Seven low seats of flat stones in a ring, a tagoror, one higher than the rest with a stone to lean on, goatskins with the hair on over three of them. It stands instead of four sawn stumps: nobody on the island has a saw. No source tells how high such a seat was or how they were ordered; ours is an inference."],
+["Cut wood", "Every end of a log is hewn: strokes of an axe side by side, years of uneven width round a heart that is never in the middle, dark resin in the heart, three or four cracks from the rim. Never a flat cut with circles."],
+["Clay", "Pots are built up by hand and fired in the open. Out of round, the lip not level; brown and gritty outside with dark clouds from the fire; finer and redder within, where the ochre was rubbed in; dark the deeper one looks. Never round and bright as a flower pot."],
+["Goatskin", "With the hair on it lies in strands that turn with the hide, dark along the back. Without the hair it is pale and dull."]]},
+"Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {"title": "The ring of seats", "sections": [
+["What it does", "A seat stops a body and is stepped up on with a step of her own; between two of them one walks to the fire. The ring is open towards the next fire. Bushes do not grow through it. The bowls beside the seats can be kicked and broken like all others."],
+["Everywhere", "Hewn ends and hand-built pots hold on the whole island, for every log and every pot."]]},
+"Esmaru-v1.10-Development-Notes.pdf": {"title": "One place, one kind", "sections": [
+["Modules", "055zzzzzzzzt-fire-seats.js (HH.seats16, off with ?seats=off) is one kind of HH.work16. The surfaces of wood and hide are in mdSk16 (055zzzzzzzzf), those of loose things in lzSk16 (055zzzzzzzzd)."],
+["For the other parts of the island", "docs/PLACE-PASS.md tells how a part is worked through; tools/place/walk.cjs photographs a whole part from fixed spots, and the same spots again afterwards, old beside new."]]}}}

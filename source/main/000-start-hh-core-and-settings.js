@@ -555,7 +555,7 @@ function meshChunk(c){
   const x0=c.cx*CH,z0=c.cz*CH;const V=[],I=[],WV=[],WI=[],EV=[],EI=[],RV=[[],[],[]],RI=[[],[],[]],FV=[[],[],[]],FI=[[],[],[]];let nv=0,wn=0,en=0;
   // Small faceted stones soften the transition between grassy ground, beaches, and exposed rock.
   // They are decorative world-space meshes: no collision, no harvesting, and deterministic per seed.
-  const addRock=(cx,cy,cz,rx,ry,rz,kind,rot)=>{const v=RV[kind],ix=RI[kind],cs=Math.cos(rot),sn=Math.sin(rot),base=v.length/6;
+  const addRock=(cx,cy,cz,rx,ry,rz,kind,rot)=>{const crownV=fieldV[(rot*97|0)%3],v=RV[kind],ix=RI[kind],cs=Math.cos(rot),sn=Math.sin(rot),base=v.length/6;
     for(let i=0;i<crownV.length;i+=6){const px=crownV[i],py=crownV[i+1],pz=crownV[i+2],nx=crownV[i+3],ny=crownV[i+4],nz=crownV[i+5];
       const rnx=nx*cs-nz*sn,rnz=nx*sn+nz*cs,nl=Math.hypot(rnx,ny,rnz)||1;v.push(cx+(px*rx*cs-pz*rz*sn),cy+py*ry,cz+(px*rx*sn+pz*rz*cs),rnx/nl,ny/nl,rnz/nl);ix.push(base+(i/6));}};
   for(let y=0;y<SY;y++)for(let z=z0;z<z0+CH;z++)for(let x=x0;x<x0+CH;x++){
@@ -719,6 +719,12 @@ function buildHouseTrim(){
 
 // Low-poly sphere used for rounded tree crowns, replacing cubic leaf silhouettes.
 const crownV=(()=>{const a=[],rings=6,segs=9;const p=(r,t)=>[Math.sin(r)*Math.cos(t),Math.cos(r),Math.sin(r)*Math.sin(t)];for(let y=0;y<rings;y++){const r0=Math.PI*y/rings,r1=Math.PI*(y+1)/rings;for(let x=0;x<segs;x++){const t0=2*Math.PI*x/segs,t1=2*Math.PI*(x+1)/segs;const q=[p(r0,t0),p(r1,t0),p(r1,t1),p(r0,t0),p(r1,t1),p(r0,t1)];for(const v of q)a.push(v[0],v[1],v[2],v[0],v[1],v[2]);}}return new Float32Array(a)})();
+/* 31 Dec 2026: the loose stones baked into the ground were this same smooth ball, like potatoes. Three broken pieces of basalt with exactly as many corners (055zzzzzzzs counts them): flat faces where it split, the edges a little worn */
+const fieldV=[0,1,2].map(v=>{const h=(a,b)=>{const q=Math.sin(a*127.1+b*311.7+v*74.7)*43758.5453;return q-Math.floor(q)},N=[],D=[],pw=v===2?9:16;for(let k=0;k<11;k++){const y=h(k,1)*2-1,a=h(k,2)*6.2832,r=Math.sqrt(1-y*y);N.push([r*Math.cos(a),y,r*Math.sin(a)]);D.push(.56+h(k,3)*.4)}
+  const at=(x,y,z)=>{let q=1;for(let i=0;i<11;i++){const t=(x*N[i][0]+y*N[i][1]+z*N[i][2])/D[i];if(t>0)q+=Math.pow(t,pw)}return Math.pow(q,-1/pw)*1.16*(1+.05*Math.sin(x*7+v)*Math.sin(z*6+y*5))},V=new Float32Array(crownV);
+  for(let i=0;i<V.length;i+=6){const m=at(V[i],V[i+1],V[i+2]);V[i]*=m;V[i+1]*=m;V[i+2]*=m}
+  for(let i=0;i<V.length;i+=18){const u=[V[i+6]-V[i],V[i+7]-V[i+1],V[i+8]-V[i+2]],w=[V[i+12]-V[i],V[i+13]-V[i+1],V[i+14]-V[i+2]];let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],l=Math.hypot(n[0],n[1],n[2]);if(l<1e-7)continue;const s=n[0]*V[i]+n[1]*V[i+1]+n[2]*V[i+2]<0?-1:1;for(let k=0;k<18;k+=6)for(let j=0;j<3;j++)V[i+k+3+j]=V[i+k+3+j]*.35+n[j]/l*s*.65}
+  return V});
 const crownBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,crownBuf);gl.bufferData(gl.ARRAY_BUFFER,crownV,gl.STATIC_DRAW);
 // A low-poly gable roof overlay gives automatically grown homes a continuous roof silhouette.
 // The underlying roof blocks remain in the world for room validation, edits, and collision logic.

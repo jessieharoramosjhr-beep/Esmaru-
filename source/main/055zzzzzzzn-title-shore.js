@@ -234,6 +234,6 @@ html body.shore16 #padCheck{display:none!important}
 @keyframes s16in{from{opacity:0}to{opacity:1}}
 @media(orientation:portrait){html body.shore16 #m94{--v:min(1.15vw,.62vh);--x:13vw}html body.shore16.menu94 #screen{background:none}html body.shore16 #m94 .ttl{top:calc(6vh + env(safe-area-inset-top))}html body.shore16 #m94 .ttl .esmaruName{font-size:15vw}html body.shore16 #m94 .ttl .esmaruSubtitle{font-size:4.4vw}html body.shore16 #m94 .col{top:auto;bottom:calc(6.5vh + env(safe-area-inset-bottom))}html body.shore16 #m94 .ttl .ver{bottom:calc(2.4vh + env(safe-area-inset-bottom))}}`; document.head.appendChild(st); }
   try { if (inMenu && !running && scr && !scr.classList.contains('hidden') && scr.querySelector('.panel')) titleScreen(); } catch (e) { T.err = String(e && e.message || e); }
-  return Object.assign(T, { top, SET, FACE, begin, set, sm, ease: (a, b, x) => sm(a, b, x) });
+  return Object.assign(T, { top, broad, SEAT, tree: { BOUGH, curve }, /* for the broken rock and the tarajal of 055zzzzzzzzk4 */ SET, FACE, begin, set, sm, ease: (a, b, x) => sm(a, b, x) });
 })();
 /* ===================== [TITLE SHORE 16] END ===================== */

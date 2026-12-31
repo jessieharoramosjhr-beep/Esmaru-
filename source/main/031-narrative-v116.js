@@ -164,7 +164,7 @@ function l116Patch(vs, fs) {
   let water = '';
   if (terrain && body.indexOf('vec3 Hh=normalize(Vv+L116Ld);') >= 0) {
     water = 'uniform float uL116RfOn;uniform sampler2D uL116RfT;uniform vec2 uL116RfPx;';
-    body = body.replace('vec3 Hh=normalize(Vv+L116Ld);', 'if(uL116On>.5){float dp116=1.-texture2D(uL116Hn,(vL116W.xz+.5)*uL116HW).a;t.rgb=mix(t.rgb,t.rgb*vec3(.42,.6,.72),dp116*.75);}if(uL116RfOn>.5){vec2 ru=gl_FragCoord.xy*uL116RfPx;ru.y=1.-ru.y;ru+=nw.xz*vec2(.9,1.3)*.05*(1.-clamp(vD/70.,0.,.75));vec3 rc=texture2D(uL116RfT,clamp(ru,.002,.998)).rgb;float fr=.2+.8*pow(1.-max(Vv.y,0.),4.);float pl=1.-smoothstep(.35,1.4,abs(vP.y+uL116Cp.w));L116R=vec4(rc,fr*.92*pl);}vec3 Hh=normalize(Vv+L116Ld);');
+    body = body.replace('vec3 Hh=normalize(Vv+L116Ld);', 'if(uL116On>.5){float dp116=1.-HN16(vL116W.xz).a;t.rgb=mix(t.rgb,t.rgb*vec3(.42,.6,.72),dp116*.75);}if(uL116RfOn>.5){vec2 ru=gl_FragCoord.xy*uL116RfPx;ru.y=1.-ru.y;ru+=nw.xz*vec2(.9,1.3)*.05*(1.-clamp(vD/70.,0.,.75));vec3 rc=texture2D(uL116RfT,clamp(ru,.002,.998)).rgb;float fr=.2+.8*pow(1.-max(Vv.y,0.),4.);float pl=1.-smoothstep(.35,1.4,abs(vP.y+uL116Cp.w));L116R=vec4(rc,fr*.92*pl);}vec3 Hh=normalize(Vv+L116Ld);');
     body = body.replace('pow(max(dot(nw,Hh),0.),110.)*.55*uSkyLevel;', 'pow(max(dot(nw,Hh),0.),110.)*.55*uSkyLevel*(uL116On>.5?(.15+.85*L116S)*1.6:1.);if(uL116On>.5)L116Sp=uL116C*(pow(max(dot(nw,Hh),0.),700.)*4.+pow(max(dot(nw,Hh),0.),60.)*.25)*L116S;');
     body = body.replace('vec3 c=post(t.rgb*lit,vD);gl_FragColor=vec4(c,t.a*uAlpha);', 'vec3 c=post(t.rgb*lit,vD);float rf116=L116R.a*(1.-smoothstep(uFogNear,uFogFar,vD));c=mix(c,L116R.rgb,rf116)+L116Sp*(1.-smoothstep(uFogNear,uFogFar,vD));gl_FragColor=vec4(c,mix(t.a*uAlpha,1.,max(rf116*.7,min(1.,dot(L116Sp,vec3(.4))))));');
   }
@@ -177,8 +177,8 @@ function l116Patch(vs, fs) {
   if (ownKey) key = 'float kI116=clamp(dot(uL116C,vec3(.45)),0.,1.);L116K=uSkyCol*mix(vec3(1.),mix(hem116*1.25,vec3(1.),sh116),kI116);';
   else key = `float w116=${wrap};float d116=clamp((dot(n116,uL116D)+w116)/(1.+w116),0.,1.);vec3 vd116=normalize(vL116W-uL116Cam);float tr116=${trans}*pow(max(dot(vd116,uL116D),0.),4.);`
     + 'L116K=uSkyCol*(hem116+uL116C*(d116*sh116+tr116*(.35+.65*sh116)));';
-  const hnU = (terrain || grass) ? 'uniform sampler2D uL116Hn;uniform float uL116HW;' : '';
-  const hnUse = (terrain || grass) ? `{vec4 hn116=texture2D(uL116Hn,(vL116W.xz+.5)*uL116HW);vec2 q116=hn116.rg*2.-1.;vec3 g116=vec3(q116.x,sqrt(max(0.,1.-dot(q116,q116))),q116.y);` + (grass ? 'n116=g116;}' : 'if(n116.y>.3&&abs(vL116W.y-hn116.b*' + SY.toFixed(1) + ')<.45)n116=g116;}') : '';
+  const hnU = (terrain || grass) ? 'uniform sampler2D uL116Hn;uniform float uL116HW;\n#define HN16(q) texture2D(uL116Hn,vec2(min(((q).x+.5)*uL116HW,.9984)*.5,((q).y+.5)*uL116HW))\n' : '';
+  const hnUse = (terrain || grass) ? `{vec4 hn116=HN16(vL116W.xz);vec2 q116=hn116.rg*2.-1.;vec3 g116=vec3(q116.x,sqrt(max(0.,1.-dot(q116,q116))),q116.y);` + (grass ? 'n116=g116;}' : 'if(n116.y>.3&&abs(vL116W.y-hn116.b*' + SY.toFixed(1) + ')<.45)n116=g116;}') : '';
   const pro = 'if(uL116Rf>.5&&dot(uL116Cp.xyz,vL116W)+uL116Cp.w<0.)discard;L116R=vec4(0.);L116Sp=vec3(0.);' + 'L116Ld=normalize(vec3(.4,.8,-.45));L116K=uSkyCol;L116A=vec3(.80,.88,1.);L116P=vec3(0.);L116B=vec3(1.,.74,.44);L116S=1.;'
     + `if(uL116On>.5){vec3 n116=${nrm};vec3 V116=uL116Cam-vL116W;if(dot(n116,V116)<0.)n116=-n116;` + hnUse
     + 'L116Ld=uL116D;float sh116=l116sh(vL116W+uL116D*' + loff + ',n116);L116S=sh116;float up116=clamp(n116.y*.5+.5,0.,1.);vec3 hem116=mix(uL116G,uL116F,up116);{float o16=l116open(vL116W);hem116*=o16;' + (wxk ? 'L116O=o16;' : '') + '}hem116*=mix(vec3(1.),vec3(1.34,1.37,1.42),up116*(1.-sh116)*clamp(uL116C.r,0.,1.));' + key
@@ -334,6 +334,8 @@ function l116ShadowPass(st) {
 /* deep water (a bed 3 or more below the sea surface): Claude B's deep river stretches, and the deep sea, read darker from the bank */
 function l116DeepAt(x, z) { try { return world[IDX(x, SEA, z)] === WATER && groundY(x, z) <= SEA - 3; } catch (_) { return false; } }
 /* the ground's own smooth normal, from the walkable terrain surface (so slopes shade softly instead of in triangles) */
+/* the shore's half of the picture, from the heights that were just worked out. The picture has to be the bound one (also called by 055zzzzzzza, which makes the heights in strips) */
+function l116Shore(H) { const N = SX, R = HH.shore16; if (!R) return; try { if (R.lay(H, N, N + 1) || !L116.hnShore) { const d = R.data(); if (d) { gl.texSubImage2D(gl.TEXTURE_2D, 0, N, 0, N, N, gl.RGBA, gl.UNSIGNED_BYTE, d); L116.hnShore = true; } } } catch (e) { R.err = 'map ' + (e && e.message); } }
 function l116HeightTex() {
   const now = performance.now() / 1000; /* keyed on the road grade too (each rfBuild makes a new RF.y, as 001 WALK111 checks): a new road reshapes the ground without a block change (fix, 16 Dec) */ const rfy = typeof RF !== 'undefined' ? RF.y : null; if (L116.hnTex && ((L116.hnV === worldVer && L116.hnRF === rfy) || now - L116.hnT < 2.5)) return; L116.hnV = worldVer; L116.hnRF = rfy; L116.hnT = now;
   const N = SX, H = new Float32Array((N + 1) * (N + 1)), D = new Uint8Array(N * N * 4);
@@ -345,7 +347,9 @@ function l116HeightTex() {
   for (let z = 0; z < N; z++) for (let x = 0; x < N; x++) { const dx = (hAt(x - 1, z) - hAt(x + 1, z)) * .5, dz = (hAt(x, z - 1) - hAt(x, z + 1)) * .5, l = Math.hypot(dx, 1, dz), o = (x + z * N) * 4;
     D[o] = Math.round((dx / l * .5 + .5) * 255); D[o + 1] = Math.round((dz / l * .5 + .5) * 255); /* height over the whole world height SY (it was /48, from before the island grew to 80 m: ground above 48 m lost its smooth normals) */ D[o + 2] = Math.round(clamp(hAt(x, z) / SY, 0, 1) * 255); D[o + 3] = l116DeepAt(x, z) ? 0 : HH.light16 ? HH.light16.open(x, z) : 255; /* on land: how much open sky, 055zzzzz9 */ }
   if (!L116.hnTex) L116.hnTex = gl.createTexture(); gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, L116.hnTex); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, D);
+  /* the picture is twice as wide as the island: on the left what is worked out here (HN16 reads it), on the right the shore, in steps of 2 cm (055zzzzz2b, SHO16). Every one of our sixteen places for pictures is taken, so the two share one */
+  if (L116.hnN !== N) { L116.hnN = N; gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N * 2, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); L116.hnShore = false; } gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, N, N, gl.RGBA, gl.UNSIGNED_BYTE, D);
+  l116Shore(H);
   for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
   gl.activeTexture(gl.TEXTURE0);
 }

@@ -51,10 +51,10 @@
 | [docs/ISLAND-PEOPLE-1495.md](../../ISLAND-PEOPLE-1495.md) | 5958 |
 | [docs/ISLAND-WIND.md](../../ISLAND-WIND.md) | 3346 |
 | [docs/KEILAN-CHECKER.md](../../KEILAN-CHECKER.md) | 7750 |
-| [docs/KEILAN-DICTIONARY.md](../../KEILAN-DICTIONARY.md) | 23167 |
+| [docs/KEILAN-DICTIONARY.md](../../KEILAN-DICTIONARY.md) | 29092 |
 | [docs/KILL-MEMORY.md](../../KILL-MEMORY.md) | 9614 |
 | [docs/LANDING-CRAWL.md](../../LANDING-CRAWL.md) | 33271 |
-| [docs/LANGUAGE-CHECKERS.md](../../LANGUAGE-CHECKERS.md) | 11548 |
+| [docs/LANGUAGE-CHECKERS.md](../../LANGUAGE-CHECKERS.md) | 12187 |
 | [docs/LAST-LINE-SONG.md](../../LAST-LINE-SONG.md) | 13055 |
 | [docs/LEADS-LOOK.md](../../LEADS-LOOK.md) | 11712 |
 | [docs/LIGHT-IN-SHADE.md](../../LIGHT-IN-SHADE.md) | 7821 |
@@ -70,7 +70,7 @@
 | [docs/LISUNA-PLAN.md](../../LISUNA-PLAN.md) | 3323 |
 | [docs/LISUNA-VOICE-LINES-HANDOFF.md](../../LISUNA-VOICE-LINES-HANDOFF.md) | 2448 |
 | [docs/LISUNA.md](../../LISUNA.md) | 11958 |
-| [docs/LIVE-CHANGES.md](../../LIVE-CHANGES.md) | 5448 |
+| [docs/LIVE-CHANGES.md](../../LIVE-CHANGES.md) | 5685 |
 | [docs/MATEO.md](../../MATEO.md) | 39726 |
 | [docs/MISSION-CRAFT.md](../../MISSION-CRAFT.md) | 5649 |
 | [docs/MOVEMENT-HANDOFF.md](../../MOVEMENT-HANDOFF.md) | 32927 |
@@ -88,14 +88,16 @@
 | [docs/PERFORMANCE-MISTAKES.md](../../PERFORMANCE-MISTAKES.md) | 41452 |
 | [docs/PERFORMANCE.md](../../PERFORMANCE.md) | 55290 |
 | [docs/PHOTO-MODE.md](../../PHOTO-MODE.md) | 32520 |
+| [docs/PLACE-PASS.md](../../PLACE-PASS.md) | 10549 |
 | [docs/PLACE-SOUND.md](../../PLACE-SOUND.md) | 4631 |
-| [docs/PLANTS.md](../../PLANTS.md) | 52818 |
+| [docs/PLANTS.md](../../PLANTS.md) | 53432 |
 | [docs/RIVER-BATHING.md](../../RIVER-BATHING.md) | 5051 |
 | [docs/ROCKSTAR-STANDARD.md](../../ROCKSTAR-STANDARD.md) | 13780 |
 | [docs/RUNNING.md](../../RUNNING.md) | 31245 |
 | [docs/SEA-CAVES.md](../../SEA-CAVES.md) | 19645 |
 | [docs/SECOND-SHIP.md](../../SECOND-SHIP.md) | 5441 |
 | [docs/SHEPHERDS-POLE.md](../../SHEPHERDS-POLE.md) | 11916 |
+| [docs/SHORE.md](../../SHORE.md) | 13410 |
 | [docs/STORY-REPLAY.md](../../STORY-REPLAY.md) | 8279 |
 | [docs/STUDIO-GUIDE.md](../../STUDIO-GUIDE.md) | 8967 |
 | [docs/SUPPER-ON-THE-GROUND.md](../../SUPPER-ON-THE-GROUND.md) | 10870 |
@@ -106,7 +108,7 @@
 | [docs/THE-SISTERS.md](../../THE-SISTERS.md) | 34759 |
 | [docs/THE-WEIGHT-OF-A-NAME.md](../../THE-WEIGHT-OF-A-NAME.md) | 5730 |
 | [docs/VILLAGE-DAY.md](../../VILLAGE-DAY.md) | 6029 |
-| [docs/VILLAGE-PASS-HANDOFF.md](../../VILLAGE-PASS-HANDOFF.md) | 9387 |
+| [docs/VILLAGE-PASS-HANDOFF.md](../../VILLAGE-PASS-HANDOFF.md) | 10212 |
 | [docs/VILLAGE-REALISM.md](../../VILLAGE-REALISM.md) | 30222 |
 | [docs/VOICE-LINES-WANTED.md](../../VOICE-LINES-WANTED.md) | 14622 |
 | [docs/WATER-FOOD.md](../../WATER-FOOD.md) | 7545 |
@@ -119,4 +121,4 @@
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
 | [docs/opening-music.md](../../opening-music.md) | 2970 |
 | [docs/raid-four-80.md](../../raid-four-80.md) | 2833 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 156612 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 165592 |

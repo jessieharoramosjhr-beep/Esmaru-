@@ -125,6 +125,12 @@ They are read now, 198 words that were missing in the five languages: *wound, ba
 Of its 127 lines, 11 still break a rule and 6 hold a word or form it does not know; most are begging, such as *Ne ma veken*, where the verb does not say how the
 speaker knows. A person begging may well drop it. `node tools/tongues/check.cjs --game` lists them.
 
+## Words for things built on the island
+
+Jessie, 31 December 2026, for the plants and things of Lisuna's village: "make sure that there's a word for it in their language" and "don't check in with me. Just use the sentence and word checker." The 77 words stand in `055zzzzzzzzu-village-words.js`, with what each is made of in [VILLAGE-WORDS.md](research/VILLAGE-WORDS.md), and how to add one.
+
+The Keilan checker takes a word that is in the game's list as known and does not look at its sounds any more. `PART=words node tests/village-words.cjs` does: sounds, no word twice, no word that meant something else before, every sentence RIGHT.
+
 ## Against real languages
 
 The Language Brief says no word of the mainland languages is taken from a real one. On 27 December 2026 all 1,289 words of Saro, Tálo and

@@ -301,6 +301,11 @@
    "kind": "noun",
    "src": "brief 1.1 words (049)"
   },
+  "atelnel": {
+   "gloss": "a netting needle (net stick)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
   "athi": {
    "gloss": "seed",
    "kind": "noun",
@@ -346,10 +351,25 @@
    "kind": "noun",
    "src": "brief dictionary"
   },
+  "elakuleno": {
+   "gloss": "a water jar (water pot)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
+  "elakumo": {
+   "gloss": "a pool, the basin of a spring (water bowl)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
   "elakuthe": {
    "gloss": "to be baptised; literally to take the water",
    "kind": "verb",
    "src": "game: 042-v119-3-claude-a-nc3-the-english-and-the-french.js"
+  },
+  "elaliki": {
+   "gloss": "the island buttercup (water flower)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
   },
   "elatol": {
    "gloss": "river; literally water path",
@@ -416,6 +436,11 @@
    "kind": "verb",
    "src": "brief dictionary"
   },
+  "evalnel": {
+   "gloss": "a staff (walking stick)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
   "hai": {
    "gloss": "who?",
    "kind": "question",
@@ -431,6 +456,11 @@
    "kind": "noun",
    "src": "brief dictionary"
   },
+  "hauliki": {
+   "gloss": "the island lavender (breath flower)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
   "haumal": {
    "gloss": "horse; the tall beast the Castilians ride",
    "kind": "animal",
@@ -440,6 +470,11 @@
    "gloss": "smoke",
    "kind": "noun",
    "src": "brief dictionary"
+  },
+  "havunloska": {
+   "gloss": "soot (smoke ash)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
   },
   "heimes": {
    "gloss": "quiet",
@@ -671,10 +706,20 @@
    "kind": "noun",
    "src": "KEILAN72 lexicon"
   },
+  "huveltesen": {
+   "gloss": "a slab, a flat stone (bed stone)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
   "ihel": {
    "gloss": "the rains",
    "kind": "noun",
    "src": "brief dictionary"
+  },
+  "iheliki": {
+   "gloss": "the sand crocus (flower of the rains)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
   },
   "ilma": {
    "gloss": "five",
@@ -846,6 +891,11 @@
    "kind": "noun",
    "src": "brief dictionary"
   },
+  "kehelkosu": {
+   "gloss": "the frame a skin is stretched in (skin tree)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
   "kehi": {
    "gloss": "good",
    "kind": "adjective",
@@ -875,6 +925,11 @@
    "gloss": "keeper: an adult who holds a hearth and its land",
    "kind": "person",
    "src": "KEILAN72 lexicon"
+  },
+  "keilatesen": {
+   "gloss": "a hearthstone",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
   },
   "keilun": {
    "gloss": "sword",
@@ -915,6 +970,16 @@
    "gloss": "goat",
    "kind": "animal",
    "src": "brief dictionary"
+  },
+  "keremikehel": {
+   "gloss": "a goatskin",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
+  "keremitamo": {
+   "gloss": "the goats’ pen of dry stone (goat house)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
   },
   "kero": {
    "gloss": "ancestor",
@@ -976,6 +1041,11 @@
    "kind": "noun",
    "src": "brief Keilan culture words"
   },
+  "kithatesen": {
+   "gloss": "a stone with marks cut in it",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
   "kithavasta": {
    "gloss": "the kept mark: a written agreement both sides keep (what the Castilians call las paces)",
    "kind": "noun",
@@ -1031,6 +1101,11 @@
    "kind": "adverb",
    "src": "brief dictionary"
   },
+  "kosaho": {
+   "gloss": "a log (tree bone)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
   "kosla": {
    "gloss": "sickness",
    "kind": "noun",
@@ -1041,10 +1116,45 @@
    "kind": "noun",
    "src": "brief dictionary"
   },
+  "kosukehel": {
+   "gloss": "bark (tree skin)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
+  "kosukesa": {
+   "gloss": "an axe (tree cutter)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
+  "kosukuleno": {
+   "gloss": "a barrel, a cask (tree pot)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
+  "kosunatau": {
+   "gloss": "a club (tree blow)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
+  "kosunel": {
+   "gloss": "a stick",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
+  "kosuvavu": {
+   "gloss": "a crate, a chest (tree basket)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
   "kosuviiken": {
    "gloss": "pine nut (kosu tree + viiken nut)",
    "kind": "noun",
    "src": "brief 1.1 words (049)"
+  },
+  "kosuvosa": {
+   "gloss": "the red sap of the dragon tree (tree’s blood)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
   },
   "kosvu": {
    "gloss": "break",
@@ -1065,6 +1175,21 @@
    "gloss": "pot",
    "kind": "noun",
    "src": "brief dictionary"
+  },
+  "kulenokosvu": {
+   "gloss": "a sherd, a broken pot",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
+  "kulenoluthe": {
+   "gloss": "potter’s clay (pot earth)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
+  "kulenotan": {
+   "gloss": "a potter (pot one)",
+   "kind": "person",
+   "src": "game: 055zzzzzzzzu-village-words.js"
   },
   "kumo": {
    "gloss": "bowl",
@@ -1135,6 +1260,11 @@
    "gloss": "red",
    "kind": "adjective",
    "src": "brief dictionary"
+  },
+  "lakusluthe": {
+   "gloss": "red ochre (red earth)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
   },
   "lameki": {
    "gloss": "flatbread of island grain",
@@ -1221,6 +1351,11 @@
    "kind": "adjective",
    "src": "brief dictionary"
   },
+  "lethesitel": {
+   "gloss": "straw, dry grass",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
   "leve": {
    "gloss": "also",
    "kind": "adverb",
@@ -1236,10 +1371,30 @@
    "kind": "noun",
    "src": "brief dictionary"
   },
+  "likikatu": {
+   "gloss": "the stalk of a flower (flower neck)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
+  "likikivo": {
+   "gloss": "a bud (flower child)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
+  "likinule": {
+   "gloss": "a petal (flower leaf)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
   "lirel": {
    "gloss": "dusk",
    "kind": "noun",
    "src": "brief dictionary"
+  },
+  "lireliki": {
+   "gloss": "the cineraria, mauve in the shade (dusk flower)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
   },
   "lise": {
    "gloss": "medicine",
@@ -1250,6 +1405,11 @@
    "gloss": "rain",
    "kind": "noun",
    "src": "brief dictionary"
+  },
+  "lisukumo": {
+   "gloss": "a puddle (rain bowl)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
   },
   "livo": {
    "gloss": "rice",
@@ -1271,6 +1431,11 @@
    "kind": "noun",
    "src": "brief dictionary"
   },
+  "loskamiholo": {
+   "gloss": "the heap by the door: ash, shells, bones (ash hill)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
   "lotun": {
    "gloss": "back",
    "kind": "noun",
@@ -1286,10 +1451,25 @@
    "kind": "noun",
    "src": "brief dictionary"
   },
+  "lumikosu": {
+   "gloss": "the notched pole one climbs to the roof by (foot tree)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
+  "lumitesen": {
+   "gloss": "a step, a stepping stone (foot stone)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
   "luthe": {
    "gloss": "earth, soil",
    "kind": "noun",
    "src": "brief dictionary"
+  },
+  "luthenel": {
+   "gloss": "a digging stick (earth stick)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
   },
   "ma": {
    "gloss": "not",
@@ -1351,6 +1531,16 @@
    "kind": "noun",
    "src": "game: 042-v119-3-claude-a-nc3-the-english-and-the-french.js"
   },
+  "maviluthe": {
+   "gloss": "flour, meal (bread earth)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
+  "mavitesen": {
+   "gloss": "a quern (bread stone)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
   "meirin": {
    "gloss": "very",
    "kind": "adverb",
@@ -1385,6 +1575,11 @@
    "gloss": "star",
    "kind": "noun",
    "src": "brief dictionary"
+  },
+  "miloliki": {
+   "gloss": "the asphodel (star flower)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
   },
   "mimi": {
    "gloss": "wake",
@@ -1461,6 +1656,11 @@
    "kind": "adjective",
    "src": "brief dictionary"
   },
+  "muvutesen": {
+   "gloss": "obsidian (black stone)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
   "nala": {
    "gloss": "hold",
    "kind": "verb",
@@ -1480,6 +1680,11 @@
    "gloss": "a blow, a hit (new root)",
    "kind": "noun",
    "src": "brief 1.1 words (049)"
+  },
+  "nataumolu": {
+   "gloss": "a hammer, a mace (blow thing)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
   },
   "naurol": {
    "gloss": "heavy",
@@ -1545,6 +1750,11 @@
    "gloss": "work",
    "kind": "verb",
    "src": "brief dictionary"
+  },
+  "netikehel": {
+   "gloss": "leather (worked skin)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
   },
   "netikosu": {
    "gloss": "workbench (neti work + kosu tree)",
@@ -1616,6 +1826,16 @@
    "kind": "noun",
    "src": "brief 1.1 words (049)"
   },
+  "nutenule": {
+   "gloss": "the mallow (hand leaf)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
+  "nutetesen": {
+   "gloss": "the stone pushed over the quern (hand stone)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
   "nuve": {
    "gloss": "come home, return",
    "kind": "verb",
@@ -1666,6 +1886,11 @@
    "kind": "noun",
    "src": "game: 041-outlaw-v119-1.js"
   },
+  "olvunule": {
+   "gloss": "bracken, fern (forest leaf)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
   "orili": {
    "gloss": "remember",
    "kind": "verb",
@@ -1700,6 +1925,11 @@
    "gloss": "bee, honey",
    "kind": "animal",
    "src": "brief dictionary"
+  },
+  "raholiki": {
+   "gloss": "the purple viper’s bugloss (bee flower)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
   },
   "raleta": {
    "gloss": "ash crane",
@@ -1811,10 +2041,25 @@
    "kind": "noun",
    "src": "brief dictionary"
   },
+  "rotetami": {
+   "gloss": "a dyed thong tied to the old tree as a gift (gift rope)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
   "rovi": {
    "gloss": "rush, the reed cut for fibre (new root)",
    "kind": "noun",
    "src": "brief 1.1 words (049)"
+  },
+  "rovitami": {
+   "gloss": "cord of rush",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
+  "roviveel": {
+   "gloss": "a mat of rush (rush cloth)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
   },
   "ruka": {
    "gloss": "gold",
@@ -1860,6 +2105,11 @@
    "gloss": "the herb burned in bloom season",
    "kind": "noun",
    "src": "KEILAN72 lexicon"
+  },
+  "samelkumo": {
+   "gloss": "the bowl the herbs smoulder in (smoke bowl)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
   },
   "samelsau": {
    "gloss": "a smoke bath of burned herbs (the Originals’ way of getting clean)",
@@ -1961,6 +2211,11 @@
    "kind": "adjective",
    "src": "brief dictionary"
   },
+  "silvuloska": {
+   "gloss": "snow (cold ash)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
   "sise": {
    "gloss": "salt",
    "kind": "noun",
@@ -1975,6 +2230,11 @@
    "gloss": "grass",
    "kind": "noun",
    "src": "brief dictionary"
+  },
+  "siteluthe": {
+   "gloss": "turf, sod (grass earth)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
   },
   "sive": {
    "gloss": "false",
@@ -2061,6 +2321,31 @@
    "kind": "noun",
    "src": "brief dictionary"
   },
+  "suunaho": {
+   "gloss": "charcoal (fire bone)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
+  "suunathi": {
+   "gloss": "an ember (fire seed)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
+  "suunkosu": {
+   "gloss": "firewood (fire tree)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
+  "suunlemai": {
+   "gloss": "a flame (fire’s tongue)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
+  "suunliki": {
+   "gloss": "the trefoil, yellow going to red (fire flower)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
   "suunluthe": {
    "gloss": "brick (suun fire + luthe earth)",
    "kind": "noun",
@@ -2075,6 +2360,11 @@
    "gloss": "sun",
    "kind": "noun",
    "src": "brief dictionary"
+  },
+  "taarenliki": {
+   "gloss": "the marguerite (sun flower)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
   },
   "taaresen": {
    "gloss": "coin; literally sun-stone, for the gold the Castilians count",
@@ -2121,10 +2411,25 @@
    "kind": "noun",
    "src": "brief dictionary"
   },
+  "tamokeske": {
+   "gloss": "a roof (the house’s head)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
+  "tamolumi": {
+   "gloss": "a floor (the house’s foot)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
   "tamosen": {
    "gloss": "household: everyone who sleeps at one hearth",
    "kind": "noun",
    "src": "KEILAN72 lexicon"
+  },
+  "tamothon": {
+   "gloss": "the drip from the eaves (the house’s tears)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
   },
   "tamovasta": {
    "gloss": "one kept in a house against their will: a hostage",
@@ -2230,6 +2535,36 @@
    "gloss": "limpet (\"stone-clinger\")",
    "kind": "animal",
    "src": "game: 041-outlaw-v119-1.js"
+  },
+  "tesenkesa": {
+   "gloss": "a pick (stone cutter)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
+  "tesenliki": {
+   "gloss": "the island alison, white on rock and wall (stone flower)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
+  "tesenlotun": {
+   "gloss": "a dry stone wall (stone’s back)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
+  "tesenmiholo": {
+   "gloss": "a heap of stones (stone hill)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
+  "tesenvaalu": {
+   "gloss": "gravel (stone sand)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
+  "tesenveel": {
+   "gloss": "moss (stone’s cloth)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
   },
   "tesumal": {
    "gloss": "ember lizard",
@@ -2421,6 +2756,11 @@
    "kind": "verb",
    "src": "brief dictionary"
   },
+  "tithultesen": {
+   "gloss": "a stone to sit on",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
   "titoi": {
    "gloss": "yesterday",
    "kind": "adverb",
@@ -2551,6 +2891,21 @@
    "kind": "noun",
    "src": "brief dictionary"
   },
+  "ulunathi": {
+   "gloss": "barley (field seed)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
+  "ulunliki": {
+   "gloss": "the field marigold (field flower)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
+  "uluntesen": {
+   "gloss": "a field stone",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
   "urasken": {
    "gloss": "black aurochs",
    "kind": "animal",
@@ -2575,6 +2930,11 @@
    "gloss": "to explain (open speech)",
    "kind": "verb",
    "src": "brief Keilan culture words"
+  },
+  "vaanalamul": {
+   "gloss": "the ring of seats round the common fire, where people speak (speech ring)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
   },
   "vailo": {
    "gloss": "to change",
@@ -2636,6 +2996,11 @@
    "kind": "noun",
    "src": "brief dictionary"
   },
+  "veesakosu": {
+   "gloss": "a doorpost (door tree)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
   "veesatan": {
    "gloss": "door one: an adult who is neither keeper nor walker, or both, and stands between hearth and path",
    "kind": "person",
@@ -2665,6 +3030,11 @@
    "gloss": "sea",
    "kind": "noun",
    "src": "brief dictionary"
+  },
+  "venaho": {
+   "gloss": "a shell (sea bone)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
   },
   "venaki": {
    "gloss": "downhill, seaward (used instead of compass points)",
@@ -2716,6 +3086,11 @@
    "kind": "noun",
    "src": "brief 1.1 words (049)"
   },
+  "viikenkosu": {
+   "gloss": "the island pine (nut tree)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
   "vika": {
    "gloss": "be born",
    "kind": "verb",
@@ -2761,6 +3136,11 @@
    "kind": "verb",
    "src": "brief dictionary"
   },
+  "volsenule": {
+   "gloss": "the nettle (burning leaf)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
+  },
   "voote": {
    "gloss": "belly",
    "kind": "noun",
@@ -2770,6 +3150,11 @@
    "gloss": "blood",
    "kind": "noun",
    "src": "brief dictionary"
+  },
+  "vosakosu": {
+   "gloss": "the dragon tree (blood tree)",
+   "kind": "noun",
+   "src": "game: 055zzzzzzzzu-village-words.js"
   },
   "vosatan": {
    "gloss": "blood-one: a killer of people at the hearth",

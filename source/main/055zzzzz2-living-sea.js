@@ -39,7 +39,7 @@ const float G9SY=${(SEA + .88).toFixed(2)};
 float g9lace(float t,float cover,float far){return mix(smoothstep(1.02-cover,1.24-cover*.9,t),cover*cover*.5,far);}
 void g9water(vec3 lt){
  G9Q vec3 p=vP;float salt=1.-step(.5,abs(p.y-G9SY));p.y+=uG9S.w*salt;vec3 V=uCamF-p;float D=length(V);V/=max(D,.01);
- float dw=max(0.,p.y-texture2D(uL116Hn,(p.xz+.5)*uL116HW).b*${SY.toFixed(1)});if(salt<.5)dw=min(dw,2.);
+ vec4 so16=SHO16(p.xz);float hb16=HN16(p.xz).b*${SY.toFixed(1)};hb16=so16.r>.02?so16.r*5.1+${(SEA - 2.6).toFixed(1)}:min(hb16,${(SEA - 2.5).toFixed(1)});float dw=max(0.,p.y-hb16);if(salt<.5)dw=min(dw,2.);
  float op16=smoothstep(1.2,5.,dw)*salt,lee=max(0.,texture2D(uG9C,p.xz/float(SXF)).b*1.992-.996)*salt;
  float s1=uG9S.x*.707*mix(.62,1.,op16)*(1.-.4*lee)*mix(.3,1.,salt);
  vec2 wd=uG9Wd,wp=vec2(-wd.y,wd.x);G9Q vec2 q=vec2(dot(p.xz,wd),dot(p.xz,wp));G9Q float T=uG9T;
@@ -47,6 +47,7 @@ void g9water(vec3 lt){
  vec4 a=sfV(vec2(q.x-T*.82,q.y)/8.3),b=sfV(vec2(q2.x-T*.44,q2.y+T*.05)/3.1+.37),l=sfV(vec2(q3.x-T*2.2,q3.y)/37.);
  vec2 ga=a.rg*2.-1.,gb=b.rg*2.-1.,gl=l.rg*2.-1.;gb=vec2(gb.x*.891-gb.y*.454,gb.x*.454+gb.y*.891);gl=vec2(gl.x*.94+gl.y*.342,gl.y*.94-gl.x*.342);
  vec2 g=(ga*2.5+gb*2.1+gl*1.5*op16)*s1;vec2 sl=wd*g.x+wp*g.y;
+ ${SHORE16_SEA()}
  /* what is too small or too far to draw still scatters the light: s2 is how much */
  float un=1.-exp(-D*.045),su=s1*sqrt(mix(.07,1.,un));
  vec2 vh=V.xz/max(length(V.xz),1e-3);float ms=su*su/(max(V.y,0.)+.8*su+1e-4);
@@ -64,19 +65,18 @@ void g9water(vec3 lt){
  /* foam: the surf's own (the mesh says where), and white caps on open water when the wind is up */
  /* where the surf works at the shore. The mesh only knows which corners touch land, so noise breaks its edge up; it swells and thins in time
     with the wash on the sand (038), and a sheltered cove has little */
- float fm=clamp((vL.z-1.)*.5,0.,1.);if(fm>.01){float sg16=.5+.5*sin(uG9T*.42+p.x*.07+p.z*.05);fm=smoothstep(.2,1.,fm+(g9n(p.xz*.37+uG9T*.05)*.6+g9n(p.xz*1.3-uG9T*.07)*.4-.55)*1.3)*(.35+.65*sg16)*(1.-.6*lee);}
+ float fm=clamp((vL.z-1.)*.5,0.,1.);if(fm>.01){fm=smoothstep(.2,1.,fm+(g9n(p.xz*.37+uG9T*.05)*.6+g9n(p.xz*1.3-uG9T*.07)*.4-.55)*1.3)*(1.-.6*lee)*srg16;}
  float farf=smoothstep(35.,120.,D),cap=smoothstep(.62,.95,a.b*.45+l.b*.62)*op16*smoothstep(.17,.3,uG9S.x)*(1.-smoothstep(90.,200.,D));
  float fo=max(g9lace(a.a*.6+b.a*.4,fm*.62,farf)*step(.02,fm),g9lace(a.a,cap*.55,farf)*step(.03,cap)*.8);
- if(fo>.01){c=mix(c,post(vec3(.7,.725,.71)*lt,0.),fo);al=mix(al,1.,fo);}
+ fo=max(fo,sf16);if(fo>.01){c=mix(c,post(mix(vec3(.20,.145,.10),vec3(.7,.725,.71),uG9Day)/* by the moon it is a pale grey, it does not glow blue */*mix(1.,sfl16,step(.001,sfl16))*lt,0.),fo);al=mix(al,1.,fo);}
  /* the sun or the moon on the water: how many wavelets lean the right way to throw it at you */
  {vec3 H=normalize(V+L116Ld);vec2 dh=-H.xz/max(H.y,.05)-sl;float v2=2.*(su*su*.55+.0011);float gl16=exp(-dot(dh,dh)/v2)/v2*(.02+.98*pow(1.-max(dot(V,H),0.),5.))/(4.*max(V.y+su*.5,.05)*H.y*H.y*H.y*H.y);
   /* it flashes, it does not shine evenly: far off each flash is smaller than a pixel, so they are read from the web at a size that suits the distance */
   if(gl16*L116S>.004){float z16=log2(max(D,3.)*.26),z0=floor(z16);G9Q vec2 qs=q*exp2(-z0)+vec2(T*.03,0.);float sk16=mix(sfV(qs).b,sfV(qs*.5+.3).b,z16-z0);gl16*=mix(1.,smoothstep(.44,.82,sk16)*4.6,.88);}
   vec3 sp=uL116C*min(gl16*1.05,2.6)*L116S*(1.-fo)*uL116On*step(0.,L116Ld.y);c+=sp;al=max(al,min(1.,dot(sp,vec3(.5))));}
  /* against the sun the thin tops of the waves let its light through, green: the slope that leans toward you, more when it is low (Jessie, 25 Dec) */
- if(uL116On>.5&&L116Ld.y>0.){float ag=max(dot(-vh,normalize(L116Ld.xz+1e-4)),0.),lean=max(-dot(sl,vh),0.);vec3 th=vec3(.03,.30,.235)*uL116C*L116S*ag*ag*ag*smoothstep(.02,.30,lean)*(1.-.75*L116Ld.y)*(1.-V.y)*(.25+.75*op16)*(1.-F)*.9;c+=th;al=max(al,min(1.,dot(th,vec3(1.2))));
-  /* and over a shallow bed they gather it into moving nets of light */
-  if(salt>.5&&dw<3.2&&D<40.){vec2 q5=q*.43;float n1=sfV(q5+vec2(T*.021,T*.013)).b,n2=sfV(q5*1.31-vec2(T*.017,-T*.011)+.4).b,ca=1.-abs(n1-n2)*7.;ca=ca>0.?ca*ca*ca:0.;vec3 cs=uL116C*ca*L116S*L116Ld.y*exp(-dw*vec3(1.1,.42,.4))*smoothstep(.05,.45,dw)*(1.-F)*(1.-smoothstep(22.,40.,D))*.30;c+=cs;al=max(al,min(1.,dot(cs,vec3(.8))));}}
+ if(uL116On>.5&&L116Ld.y>0.){float ag=max(dot(-vh,normalize(L116Ld.xz+1e-4)),0.),lean=max(-dot(sl,vh),0.);vec3 th=vec3(.03,.30,.235)*uL116C*L116S*ag*ag*ag*smoothstep(.02,.30,lean)*(1.-.75*L116Ld.y)*(1.-V.y)*(.25+.75*op16)*(1.-F)*.9;c+=th;al=max(al,min(1.,dot(th,vec3(1.2))));}
+  /* (the net of light over a shallow bed lies on the bed itself, in ground() of 038. A second one was drawn here on the water's surface: blue lightning beside the first; out, 31 Dec) */
  /* fires and lamps on the water: the same leaning wavelets, so a flame draws a broken path toward you */
  if(uL116On>.5)for(int i=0;i<G9NL;i++){vec4 p5=uL116PL[i];if(p5.w>0.){G9Q vec3 d5=p5.xyz-p;float r5=max(length(d5),.2);vec3 H=normalize(V+d5/r5);vec2 dh=-H.xz/max(H.y,.05)-sl;float v5=2.*(su*su*.55+.0016),g5=exp(-dot(dh,dh)/v5)/v5*(.02+.98*pow(1.-max(dot(V,H),0.),5.))/(4.*max(V.y+su*.5,.05)*H.y*H.y*H.y*H.y);
   vec3 s5=uL116PC[i].rgb*min(g5*1.5/(r5+.4),1.5)*(1.-fo);c+=s5;al=max(al,min(1.,dot(s5,vec3(.6))));}}
@@ -84,7 +84,8 @@ void g9water(vec3 lt){
 #ifdef F9MIST
  c=f9Mist(c);
 #endif
- gl_FragColor=vec4(c,al);}
+ /* in the last hand's breadth the water is a film on the sand, and the sand draws that itself (055zzzzz2b): no hard edge */
+ al*=ed16;gl_FragColor=vec4(c,al);}
 `;
 /* the same sums for the sky's lower edge: what the shader above comes to when the distance runs out */
 function sea16Aces(v) { v = Math.max(0, v * 1.05); const c = (v * (2.51 * v + .03)) / (v * (2.43 * v + .59) + .14); return (c + (c * c * (3 - 2 * c) - c) * .2) * .95; }

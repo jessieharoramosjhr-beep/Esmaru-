@@ -8,5 +8,5 @@
 | [game/studio/faces.json](../../../game/studio/faces.json) | 9393 |
 | [game/studio/library.json](../../../game/studio/library.json) | 26554 |
 | [game/studio/photo.js](../../../game/studio/photo.js) | 454028 |
-| [game/studio/studio.js](../../../game/studio/studio.js) | 638106 |
-| [game/studio/where.json](../../../game/studio/where.json) | 22759 |
+| [game/studio/studio.js](../../../game/studio/studio.js) | 638181 |
+| [game/studio/where.json](../../../game/studio/where.json) | 23306 |

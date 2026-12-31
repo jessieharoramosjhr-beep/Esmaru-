@@ -52,7 +52,7 @@ const DRAGON_TREE = (() => {
   /* the shadow pass draws plain triangle lists: the indexed near tree casts with its far level */
   { const old = l116Mesh; l116Mesh = function (name) { if (name === 'dragold82' && IB82.M.dragold82?.ibuf) name = 'dragold82L'; return old.call(this, name); }; }
   /* the offerings hang from the tree as it is actually drawn: other blocks reshape its instance (scale per axis, turn) */
-  { const old = ib82Add; ib82Add = function (name, x, y, z, yaw, sx, sy, sz) { if (name === 'dragold82' || name === 'dragold82L') { const t = api.inst || (api.inst = {}); t.x = x; t.y = y; t.z = z; t.yaw = yaw; t.sx = sx; t.sy = sy; t.sz = sz; t.at = performance.now(); } return old.apply(this, arguments); }; }
+  { const old = ib82Add; ib82Add = function (name, x, y, z, yaw, sx, sy, sz) { if (name === 'dragold82' || name === 'dragold82M' || name === 'dragold82L') { const t = api.inst || (api.inst = {}); t.x = x; t.y = y; t.z = z; t.yaw = yaw; t.sx = sx; t.sy = sy; t.sz = sz; t.at = performance.now(); } return old.apply(this, arguments); }; }
   window.DRAGON_TREE = api;
   return api;
 })();

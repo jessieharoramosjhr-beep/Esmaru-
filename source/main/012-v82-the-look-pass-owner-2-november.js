@@ -216,7 +216,7 @@ const FALL82 = { on: false };
 }; }
 /* ---------- 4. ground cover (refs 01, 02): lichen basalt, glossy shrubs in flower, yellow broom, ferns, grass, wildflowers ---------- */
 const GC82 = {
-  rock: { n: 3, far: 72 }, shrub: { n: 2, far: 60 }, broom: { n: 1, far: 60 }, fern: { n: 1, far: 38 }, tuft: { n: 3, far: 30 }, flw: { n: 3, far: 36 }
+  rock: { n: 3, far: 72 }, shrub: { n: 2, far: 80 }, broom: { n: 1, far: 80 }, fern: { n: 1, far: 56 }, tuft: { n: 3, far: 58 }, flw: { n: 3, far: 36 } /* a hill went bald at 30 paces: tufts, broom and shrubs are cards of 30 to 108 points now (055zzzzz4), and can be drawn twice as far (31 Dec 2026). cover16 looks as far as 76 x quality + 6 */
 };
 for (let v = 0; v < 3; v++) ib82Def('rock82' + v, s => lump82(s, { x: 0, y: 0, z: 0, rx: .6, ry: .42 - v * .05, rz: .5 + v * .06, seg: 11, ring: 6, rough: .24, flat: .4, seed: v * 3.7 + 1, col: stoneCol82(BASALT82[v * 2], v * 3.7) }), { yaw: false });
 for (let v = 0; v < 2; v++) ib82Def('shrub82' + v, s => {
@@ -259,7 +259,7 @@ function scatterBuild82() {
     if (p < .012) kind = 'rock'; else if (p < .024) kind = 'shrub'; else if (p < .034) kind = 'broom'; else if (p < .056) kind = 'fern'; else if (p < .1) kind = 'flw'; else kind = 'tuft';
     const gy = groundY(x, z); if (gy < SEA + 1) continue;
     const b = get(x, gy, z); if (!(b === GRASS || (kind === 'rock' && (b === DIRT || b === STONE)))) continue;
-    if (get(x, gy + 1, z) !== AIR) continue;
+    { const up = get(x, gy + 1, z); if (up !== AIR && up !== LEAVES) continue; }   /* a crown's leaf block low over a slope is never drawn and stops nothing from growing (31 Dec 2026) */
     if (H.some(h => Math.hypot(x + .5 - h.x, z + .5 - h.z) < BERMR81 + 1.7)) continue;
     if (hall && Math.hypot(x - hall.cx, z - hall.cz) < 5) continue;
     if (sac && Math.hypot(x + .5 - sac.x, z + .5 - sac.z) < 2.2) continue;
@@ -281,7 +281,7 @@ function scatterBuild82() {
 function worn82(x, z) { const W = HH.worn16, D = W && W.data; if (!D) return 0; const N = SX * 2, X = Math.floor(x * 2), Z = Math.floor(z * 2); return X >= 0 && Z >= 0 && X < N && Z < N ? D[(X + Z * N) * 2] : 0; }
 function gcValid82(it) {
   const x = it.cx, z = it.cz, b = get(x, it.gy, z), i = x + z * SX;
-  it.ok = (b === GRASS || (it.k === 'rock' && (b === DIRT || b === STONE))) && get(x, it.gy + 1, z) === AIR && !pcell.has(IDX(x, it.gy + 1, z)) && !roadG[i] && !lotAt[i];
+  it.ok = (b === GRASS || (it.k === 'rock' && (b === DIRT || b === STONE))) && (get(x, it.gy + 1, z) === AIR || get(x, it.gy + 1, z) === LEAVES) && !pcell.has(IDX(x, it.gy + 1, z)) && !roadG[i] && !lotAt[i];
   if (it.ok) { it.sun = sunFrac(x, it.gy + 1, z); it.bl = blight[IDX(x, Math.min(SY - 1, it.gy + 1), z)] / 10; }
 }
 /* claudeA 23 Dec 2026: seen through the player's own eyes a plant stays where it is, and only the leaves against the lens thin out (055zzzzz5). The follow camera still looks past the bush it is in */

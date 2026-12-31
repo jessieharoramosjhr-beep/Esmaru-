@@ -20,10 +20,14 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | aailtha | be + past + I saw it myself | Ne tesa ma aailtha. |
 | aaka | be + I worked it out | Ta Aulinai aaka. |
 | aane | be + question | Inu, nen athon sisun kaivo aane? |
+| aaruu | be + carried: custom, the dead | Vosakosu tama aaruu. |
 | aatha | be + I saw it myself | Aulinai le ne, tesa kivo tavi huthin aatha. |
 | aikil | come + past | Ilu hen ta aikil, ne thekiltha. |
 | aikilsen | come + past + I was told | Ilu hilirel aikilsen. |
+| aikiltha | come + past + I saw it myself | Ihel aikiltha. |
+| aikoruu | come + carried: custom, the dead | Suun aikoruu. |
 | aikotha | come + I saw it myself | Humei aikotha. |
+| alvetha | live + I saw it myself | Lireliki humensa alvetha. |
 | athon | father + of | Inu, nen athon sisun kaivo aane? |
 | aumitha | to weigh, to judge + I saw it myself | Ta nerethu aumitha. |
 | elaveesasa | a spring + at, in | Tekaavi elaveesasa lumikitha thekiltha. |
@@ -31,21 +35,30 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | evaltha | walk + I saw it myself | Ne sira evaltha. |
 | hain | who? + of | Hain? |
 | henetha | hide + I saw it myself | Ne Ivove kesamolu henetha. |
+| hentaruu | die + carried: custom, the dead | Viikenkosu suunsa ma hentaruu. |
 | hentil | die + past | Aulinai hentil… |
 | hetiltha | teach + past + I saw it myself | Ne taki laume hetiltha. |
 | himutisli | twin + plural | Himutisli husuha tavilma tavi. |
 | hivasutha | sad + I saw it myself | Inu, ne hivasutha. |
 | hokaruu | carry + carried: custom, the dead | Ne naurol hokaruu. |
+| hokilne | carry + past + question | Si suunkosu hokilne? |
 | hokilsen | carry + past + I was told | Inu ne hokilsen. |
+| hokiltha | carry + past + I saw it myself | Nera uluntesen hokiltha. |
 | hokontha | carry + future + I saw it myself | Ne tesen hokontha. |
 | hularuu | call + carried: custom, the dead | Thusan nuvil taloli nuvetan nera hularuu. |
+| humensa | dark + at, in | Lireliki humensa alvetha. |
 | huvonka | sleep + future + I worked it out | Si tutho thilu kei, kehi huvonka. |
 | inura | mother + with, by | Inura: suthumin kehi aa kei, maiseli tesave silosen. |
 | inuve | mother + from | Teku ne tensika: tan inuve. |
+| kaalonka | open + future + I worked it out | Likikivo rimankul kaalonka. |
+| kaimoruu | love + carried: custom, the dead | Raho raholiki kaimoruu. |
+| kastilan | Castilian, Castilians (loanword) + of | Te kastilan kosukuleno aaka. |
+| keremitamosa | the goats’ pen of dry stone (goat house) + at, in | Keremitamosa aatha. |
 | kesiltha | cut + past + I saw it myself | Ne ilmameis kesiltha. |
 | kosusa | tree + at, in | Ne ta kosusa naliltha. |
 | kosviltha | break + past + I saw it myself | Nen nutesa thethel kosviltha. |
 | kuthilsen | take + past + I was told | Venatamo nen selenli kuthilsen. |
+| kuthiltha | take + past + I saw it myself | Suthumin likinule kuthiltha. |
 | lakara | tooth + with, by | Aulinai ko lakara romiltha. |
 | lasonilka | sing + past + I worked it out | Si te lasonilka. |
 | lasoniltha | sing + past + I saw it myself | Ne te lasoniltha, Asha. |
@@ -54,12 +67,15 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | lenontha | say, speak + future + I saw it myself | Ne te ma lenontha. |
 | lenutha | say, speak + I saw it myself | Si neki eto lenutha. |
 | losinthutha | dream + I saw it myself | Ne tan sisun losinthutha, osi nerethu sin sisun theketha. |
+| loskamiholosa | the heap by the door: ash, shells, bones (ash hill) + at, in | Venaho loskamiholosa aatha. |
 | lotunki | back + toward | Ta lotunki nerethu thekiltha: Si evalne? |
 | lotunsa | back + at, in | Sin keske lotunsa ainul thoiketha. |
 | lumisa | foot + at, in | Ethonluu ta huse ko tolmi meis lumisa ranoliltha. |
+| lumitesensa | a step, a stepping stone (foot stone) + at, in | Lumitesensa tole. |
 | maiseli | fish + plural | Inura: suthumin kehi aa kei, maiseli tesave silosen. |
 | mimonka | wake + future + I worked it out | Ta ma mimonka. |
 | molilne | eat + past + question | Si molilne? |
+| moloruu | eat + carried: custom, the dead | Keremi miloliki ma moloruu. |
 | naliltha | hold + past + I saw it myself | Ne ta kosusa naliltha. |
 | nasin | we (with you) + of | Himal nasin aatha. |
 | nasive | we (with you) + from | Ta nasive toliltha. |
@@ -72,6 +88,7 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | nokutha | make + I saw it myself | Tan tamo eval kei, tavi nokutha. |
 | nomiltha | give + past + I saw it myself | Ne taki nomiltha. |
 | nunuki | grandparent + toward | Sin inu le ne, te sin nunuki nokiltha. |
+| nunuli | grandparent + plural | Nunuli thekeruu. |
 | nutehuliltha | to wave; a wave of the hand + past + I saw it myself | Ne Aulinaiki nutehuliltha. |
 | nutesa | hand + at, in | Nen nutesa thethel kosviltha. |
 | nuvil | come home, return + past | Thusan nuvil taloli nuvetan nera hularuu. |
@@ -82,31 +99,40 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | ranoliltha | run + past + I saw it myself | Ethonluu ta huse ko tolmi meis lumisa ranoliltha. |
 | romiltha | bind, chain + past + I saw it myself | Aulinai ko lakara romiltha. |
 | rosnunontha | bring + future + I saw it myself | Ne aulin rosnunontha. |
+| roviveelsa | a mat of rush (rush cloth) + at, in | Roviveelsa aatha. |
 | sanusa | place + at, in | Tan sanusa nomiltha. |
+| sauliltha | to wash, to bathe + past + I saw it myself | Ne tekaavi ma sauliltha. |
 | selasa | side + at, in | Aan selasa si vumonseltha, ilu tavi. |
 | selenli | sibling + plural | Venatamo nen selenli kuthilsen. |
 | selvisiltha | wash + past + I saw it myself | Ne veel selvisiltha. |
 | siki | you (one person) + toward | Siki ne vastiltha. |
 | sililne | you (several) + past + question | Hen sililne? |
+| silone | hear + question | Si tamothon silone? |
 | silontha | hear + of + I saw it myself | Ne te nesara ma silontha. |
 | silosen | hear + I was told | Inura: suthumin kehi aa kei, maiseli tesave silosen. |
 | silotha | hear + I saw it myself | Anai molo, ne silotha. |
 | sin | you (one person) + of | Sin nute kaala. |
 | sira | you (one person) + with, by | Ne sira evaltha. |
+| sisunsa | face + at, in | Havunloska sin sisunsa aatha. |
+| suunsa | fire + at, in | Viikenkosu suunsa ma hentaruu. |
 | taki | he, she, they (one + toward | Ne taki nomiltha. |
 | tamaruli | elder + plural | Nen tamaruli, Esmaru kauthes nokilsen husuha ilmilmatavi. |
 | tamoki | house + toward | Tamoki tole, Asha. |
 | tan | he, she, they (one + of | Tan tamo eval kei, tavi nokutha. |
+| temitha | to remain + I saw it myself | Likikatu huthin temitha. |
 | temonka | to remain + future + I worked it out | Teku temonka. |
 | temulilne | to be stuck + past + question | Ko humeisa sile kosusa temulilne? |
 | temuliltha | to be stuck + past + I saw it myself | Nera ma temuliltha. |
 | tensika | know + I worked it out | Teku ne tensika: tan inuve. |
 | tensitha | know + I saw it myself | Teku ne ma tensitha. |
 | tesave | here + from | Inura: suthumin kehi aa kei, maiseli tesave silosen. |
+| tesenve | stone + from | Tesenliki tesenve vikatha. |
+| thasvaka | want + I worked it out | Elaliki ela thasvaka. |
 | thasvilka | want + past + I worked it out | Si remus thasvilka. |
 | thasviltha | want + past + I saw it myself | Ne kaala thasviltha. |
 | thautosa | hair + at, in | Mavathi sin thautosa aatha. |
 | thekene | see + question | sin inu thekene? |
+| thekeruu | see + carried: custom, the dead | Nunuli thekeruu. |
 | theketha | see + I saw it myself | Ne tan sisun losinthutha, osi nerethu sin sisun theketha. |
 | thekiltha | see + past + I saw it myself | Ta lotunki nerethu thekiltha: Si evalne? |
 | thekonka | see + future + I worked it out | Ivo thekonka. |
@@ -120,11 +146,17 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | toliltha | go + past + I saw it myself | Ta nasive toliltha. |
 | tolmiki | road, path + toward | Inu, ne ma nuve kei, soro tolmiki talo hula. |
 | ulmontha | forget + future + I saw it myself | Ne ulmontha. |
+| ulunsa | field + at, in | Ulunliki ulunsa aatha. |
+| vaanalamulsa | the ring of seats round the common fire, where people speak (speech ring) + at, in | Vaanalamulsa tithul. |
 | vastiltha | keep, guard + past + I saw it myself | Inu ne, mavi volse, vastiltha. |
 | vastontha | keep, guard + future + I saw it myself | Ne keila vastontha. |
+| veesasa | door + at, in | Samelkumo veesasa aatha. |
 | venatamoki | ship + toward | Nen atho ko venatamoki tolilne? |
+| vikatha | be born + I saw it myself | Tesenliki tesenve vikatha. |
 | vikilsen | be born + past + I was told | Ne vikilsen; tale nerethu nokilsen. |
 | vikiltha | be born + past + I saw it myself | Tekaavi ta vikiltha. |
+| volsiltha | burn + past + I saw it myself | Volsenule nen kehel volsiltha. |
+| vosakosusa | the dragon tree (blood tree) + at, in | Rotetami vosakosusa roma. |
 | vumonseltha | to smile; a smile + I saw it myself | Aan selasa si vumonseltha, ilu tavi. |
 
 ## Roots
@@ -147,7 +179,9 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | alve | live |
 | anai | food |
 | aroru | storm |
+| aslu | to play |
 | atel | net (new root) |
+| atelnel | a netting needle (net stick) |
 | athi | seed |
 | atho | father |
 | aulimaan | storm eagle |
@@ -157,7 +191,10 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | aunsi | the warmth of the dead in the hearth smoke |
 | ekumas | cloud |
 | ela | water |
+| elakuleno | a water jar (water pot) |
+| elakumo | a pool, the basin of a spring (water bowl) |
 | elakuthe | to be baptised; literally to take the water |
+| elaliki | the island buttercup (water flower) |
 | elatol | river; literally water path |
 | elaveesa | a spring |
 | elve | answer |
@@ -170,14 +207,18 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | esmaru | the island; literally true ground |
 | esutha | hunter |
 | ethonluu | before |
+| ethu | thanks |
 | ethun | to use (new root) |
 | eto | never |
 | eval | walk |
+| evalnel | a staff (walking stick) |
 | hai | who? |
 | haulel | steam; literally hot breath, from hauli |
 | hauli | breath |
+| hauliki | the island lavender (breath flower) |
 | haumal | horse; the tall beast the Castilians ride |
 | havun | smoke |
+| havunloska | soot (smoke ash) |
 | heimes | quiet |
 | heme | chicken |
 | hen | what? |
@@ -195,6 +236,7 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | hisnehi | sound (new root) |
 | hiva | weep |
 | hivasu | sad |
+| hoinul | slow |
 | hoka | carry |
 | hokatan | one who is held, a slave; literally one carried off |
 | hokavavu | bag (hoka carry + vavu basket) |
@@ -224,7 +266,9 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | huva | sleep |
 | huvaveel | bedroll (huva sleep + veel cloth) |
 | huvel | bed, sleeping place |
+| huveltesen | a slab, a flat stone (bed stone) |
 | ihel | the rains |
+| iheliki | the sand crocus (flower of the rains) |
 | ilma | five |
 | ilmaan | six |
 | ilmakathu | nine |
@@ -259,12 +303,14 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | kaun | when? |
 | kauthes | again |
 | kehel | skin |
+| kehelkosu | the frame a skin is stretched in (skin tree) |
 | kehi | good |
 | kei | if |
 | keila | hearth |
 | keilakitha | hearth marks, the island script |
 | keilan | the hearth people; their language |
 | keilatan | keeper: an adult who holds a hearth and its land |
+| keilatesen | a hearthstone |
 | keilun | sword |
 | keivami | toasted barley meal, eaten stirred into milk or water (the settlers call it gofio, as on the Canaries) |
 | keivu | hot |
@@ -273,6 +319,8 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | kemau | to press (new root) |
 | kenau | god |
 | keremi | goat |
+| keremikehel | a goatskin |
+| keremitamo | the goats’ pen of dry stone (goat house) |
 | kero | ancestor |
 | kesa | cut |
 | kesamolu | a piece, a slice |
@@ -286,6 +334,7 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | kithakosu | keyboard (kitha mark + kosu wood) |
 | kithanoma | to write (mark-give) |
 | kithatamo | book (house of marks) |
+| kithatesen | a stone with marks cut in it |
 | kithavasta | the kept mark: a written agreement both sides keep (what the Castilians call las paces) |
 | kitheke | to read (literally to see marks) |
 | kitheketan | the friar; literally one who reads marks aloud |
@@ -297,14 +346,25 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | kolte | spirit |
 | koro | light (not heavy) |
 | kosa | there |
+| kosaho | a log (tree bone) |
 | kosla | sickness |
 | kosu | tree |
+| kosukehel | bark (tree skin) |
+| kosukesa | an axe (tree cutter) |
+| kosukuleno | a barrel, a cask (tree pot) |
+| kosunatau | a club (tree blow) |
+| kosunel | a stick |
 | kosunute | a branch |
+| kosuvavu | a crate, a chest (tree basket) |
 | kosuviiken | pine nut (kosu tree + viiken nut) |
+| kosuvosa | the red sap of the dragon tree (tree’s blood) |
 | kosvu | break |
 | kotii | palm oil |
 | kula | ask |
 | kuleno | pot |
+| kulenokosvu | a sherd, a broken pot |
+| kulenoluthe | potter’s clay (pot earth) |
+| kulenotan | a potter (pot one) |
 | kumo | bowl |
 | kune | meat |
 | kuthe | take |
@@ -319,6 +379,7 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | lakenel | tally stick |
 | lakesu | count |
 | lakus | red |
+| lakusluthe | red ochre (red earth) |
 | lameki | flatbread of island grain |
 | lamul | ring, loop (new root) |
 | lasele | crocodile |
@@ -336,21 +397,32 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | lenu | say, speak |
 | lerata | the dry season |
 | letheen | dry |
+| lethesitel | straw, dry grass |
 | leve | also |
+| liisai | pain |
 | like | weak |
 | liki | flower |
+| likikatu | the stalk of a flower (flower neck) |
+| likikivo | a bud (flower child) |
+| likinule | a petal (flower leaf) |
 | lirel | dusk |
+| lireliki | the cineraria, mauve in the shade (dusk flower) |
 | lise | medicine |
 | lisu | rain |
+| lisukumo | a puddle (rain bowl) |
 | livo | rice |
 | lolvon | chain, shackle |
 | losinthu | dream |
 | loska | ash |
+| loskamiholo | the heap by the door: ash, shells, bones (ash hill) |
 | lotun | back |
 | lulnei | trader |
 | lumi | foot |
 | lumikitha | a footprint |
+| lumikosu | the notched pole one climbs to the roof by (foot tree) |
+| lumitesen | a step, a stepping stone (foot stone) |
 | luthe | earth, soil |
+| luthenel | a digging stick (earth stick) |
 | ma | not |
 | mailo | a fishing ground under a closing |
 | maise | fish |
@@ -364,7 +436,9 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | maveste | not-guest: one who broke guesthood |
 | mavi | bread |
 | mavilun | wheat; literally bread field |
+| maviluthe | flour, meal (bread earth) |
 | mavisel | the end or crust of a loaf |
+| mavitesen | a quern (bread stone) |
 | meirin | very |
 | meis | three |
 | meisilma | fifteen; three hands |
@@ -372,6 +446,7 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | metho | drum |
 | miholo | hill |
 | milol | star |
+| miloliki | the asphodel (star flower) |
 | mimi | wake |
 | mirehun | blue reedhen |
 | mokis | from |
@@ -387,10 +462,12 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | musen | foul, filthy; what spoils water |
 | muvi | with |
 | muvu | black |
+| muvutesen | obsidian (black stone) |
 | nala | hold |
 | nale | swear an oath |
 | nasi | we (with you) |
 | natau | a blow, a hit (new root) |
+| nataumolu | a hammer, a mace (blow thing) |
 | naurol | heavy |
 | ne | I, me |
 | nehus | bad |
@@ -405,11 +482,13 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | nesis | big |
 | nethuso | price |
 | neti | work |
+| netikehel | leather (worked skin) |
 | netikosu | workbench (neti work + kosu tree) |
 | netimolu | tool (neti work + molu thing) |
 | nitelmaan | shrine |
 | noinisthe | friend |
 | noisun | white, pale |
+| noka | please |
 | noku | make |
 | nokutolmi | recipe (noku make + tolmi path) |
 | noma | give |
@@ -422,6 +501,8 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | nutekatu | the wrist |
 | nutekosvu | the elbow |
 | nutemolu | the hand row (hotbar) (nute hand + molu thing) |
+| nutenule | the mallow (hand leaf) |
+| nutetesen | the stone pushed over the quern (hand stone) |
 | nuve | come home, return |
 | nuvetan | the Pale; literally those who come home |
 | nuvikei | night shearwater |
@@ -432,6 +513,7 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | olvun | forest |
 | olvunki | uphill, inland |
 | olvunsel | the edge of the woods, where food is left for the Pale |
+| olvunule | bracken, fern (forest leaf) |
 | orili | remember |
 | orilikitha | bookmark (orili remember + kitha mark (vastakitha is taken: a Crown paper)) |
 | osi | but |
@@ -439,6 +521,7 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | othon | tears |
 | raanii | root |
 | raho | bee, honey |
+| raholiki | the purple viper’s bugloss (bee flower) |
 | raleta | ash crane |
 | ranol | run |
 | rarel | to play; a game (new root) |
@@ -447,6 +530,7 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | rareltalo | player (rarel play + talo person) |
 | rasau | crab |
 | reerun | widow, widower |
+| reihau | new |
 | reivohe | picture (new root) |
 | remo | oyster, shellfish |
 | remus | help |
@@ -462,7 +546,10 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | rosi | peace |
 | rosnun | bring |
 | rote | gift |
+| rotetami | a dyed thong tied to the old tree as a gift (gift rope) |
 | rovi | rush, the reed cut for fibre (new root) |
+| rovitami | cord of rush |
+| roviveel | a mat of rush (rush cloth) |
 | ruka | gold |
 | rulensi | life |
 | ruukan | one who carries the dead's knowledge (a grave keeper, or a Pale who has eaten) |
@@ -472,8 +559,10 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | sailautho | after |
 | samel | smoke of burned herbs |
 | sameli | the herb burned in bloom season |
+| samelkumo | the bowl the herbs smoulder in (smoke bowl) |
 | samelsau | a smoke bath of burned herbs (the Originals’ way of getting clean) |
 | sanu | place |
+| sanva | mercy |
 | sanvoi | praise-singer, |
 | sasil | strong |
 | sasvu | healer |
@@ -492,13 +581,16 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | silvaru | moss lynx |
 | silvel | cold time of year |
 | silvu | cold |
+| silvuloska | snow (cold ash) |
 | sise | salt |
 | sisun | face |
 | sitel | grass |
+| siteluthe | turf, sod (grass earth) |
 | sive | false |
 | sohethu | leopard |
 | solotin | hill pig |
 | solvas | problem (new root) |
+| sonkin | late |
 | soro | shore |
 | sotoin | sand |
 | sovamo | master, owner of a |
@@ -512,9 +604,15 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | suri | cow, cattle |
 | suthumin | wind |
 | suun | fire |
+| suunaho | charcoal (fire bone) |
+| suunathi | an ember (fire seed) |
+| suunkosu | firewood (fire tree) |
+| suunlemai | a flame (fire’s tongue) |
+| suunliki | the trefoil, yellow going to red (fire flower) |
 | suunluthe | brick (suun fire + luthe earth) |
 | ta | he, she, they (one |
 | taaren | sun |
+| taarenliki | the marguerite (sun flower) |
 | taaresen | coin; literally sun-stone, for the gold the Castilians count |
 | tale | they (several) |
 | talo | person |
@@ -524,7 +622,10 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | tamensu | a house whose people are gone (taken or dead) |
 | tami | rope |
 | tamo | house |
+| tamokeske | a roof (the house’s head) |
+| tamolumi | a floor (the house’s foot) |
 | tamosen | household: everyone who sleeps at one hearth |
+| tamothon | the drip from the eaves (the house’s tears) |
 | tamovasta | one kept in a house against their will: a hostage |
 | tano | long |
 | tasin | small |
@@ -547,6 +648,12 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | tesa | here |
 | tesen | stone |
 | tesenkai | limpet ("stone-clinger") |
+| tesenkesa | a pick (stone cutter) |
+| tesenliki | the island alison, white on rock and wall (stone flower) |
+| tesenlotun | a dry stone wall (stone’s back) |
+| tesenmiholo | a heap of stones (stone hill) |
+| tesenvaalu | gravel (stone sand) |
+| tesenveel | moss (stone’s cloth) |
 | tesumal | ember lizard |
 | tevon | farmer |
 | thaal | land held by a hearth, by use not by sale |
@@ -573,6 +680,7 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | thoike | have |
 | thoiku | wave |
 | thonku | in, at |
+| thonu | enough |
 | thosus | to try; a test (new root) |
 | thota | stand |
 | thukin | to fix, to mend (new root) |
@@ -587,6 +695,7 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | tihun | far |
 | tiru | clean |
 | tithul | sit |
+| tithultesen | a stone to sit on |
 | titoi | yesterday |
 | titu | palm wine, beer |
 | tiva | swim |
@@ -613,11 +722,15 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | ulumai | cloud; the wet cloud that lies on the slopes |
 | ulumaivena | the cloud sea: the cloud lying below the high ground like water |
 | ulun | field |
+| ulunathi | barley (field seed) |
+| ulunliki | the field marigold (field flower) |
+| uluntesen | a field stone |
 | urasken | black aurochs |
 | uthu | hate |
 | vaalu | sand |
 | vaana | speech, a language; to speak |
 | vaanakaala | to explain (open speech) |
+| vaanalamul | the ring of seats round the common fire, where people speak (speech ring) |
 | vailo | to change |
 | vaise | to share a table with |
 | vanu | word, speech |
@@ -631,12 +744,14 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | veelsun | a stinking rag: an insult for Castilian clothes |
 | veeltami | a thread |
 | veesa | door |
+| veesakosu | a doorpost (door tree) |
 | veesatan | door one: an adult who is neither keeper nor walker, or both, and stands between hearth and path |
 | veevunain | baby |
 | veiso | because |
 | veken | fight |
 | velthe | wound (new root) |
 | vena | sea |
+| venaho | a shell (sea bone) |
 | venaki | downhill, seaward (used instead of compass points) |
 | venakitha | sea-marks: European writing (neutral) |
 | venatamo | ship |
@@ -647,6 +762,7 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | veste | guest, stranger |
 | vetatha | thunder |
 | viiken | nut (new root) |
+| viikenkosu | the island pine (nut tree) |
 | vika | be born |
 | vikakaavi | a birthday |
 | vilnas | mud |
@@ -657,8 +773,10 @@ Built by rule, not listed in the brief. Approve with `node tools/keilan/check.cj
 | voi | where? |
 | voleka | ground dove |
 | volse | burn |
+| volsenule | the nettle (burning leaf) |
 | voote | belly |
 | vosa | blood |
+| vosakosu | the dragon tree (blood tree) |
 | vosatan | blood-one: a killer of people at the hearth |
 | vuha | voice |
 | vumon | laugh |

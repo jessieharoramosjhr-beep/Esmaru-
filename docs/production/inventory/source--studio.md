@@ -35,4 +35,4 @@
 | [source/studio/20-sheet.js](../../../source/studio/20-sheet.js) | 6423 |
 | [source/studio/21-bench.js](../../../source/studio/21-bench.js) | 8021 |
 | [source/studio/22-floats.js](../../../source/studio/22-floats.js) | 12706 |
-| [source/studio/23-check.js](../../../source/studio/23-check.js) | 14495 |
+| [source/studio/23-check.js](../../../source/studio/23-check.js) | 14678 |

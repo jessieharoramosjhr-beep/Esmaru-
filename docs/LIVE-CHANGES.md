@@ -33,6 +33,7 @@ Every request looks at the files first (`--to`, `--ev`, `--page`, `--js`, the wo
 | Inside a function | the new one takes the place of the old one everywhere it is held: names, objects, hooks, listeners, clocks, buttons |
 | A value (`const SPEED = 3`), a table, a list | set anew; what was worked out from it in the same room is worked out again. A table keeps being the same thing, so whoever holds it sees the new contents |
 | A shader | the programs made from that text are made again, the next time they are needed |
+| The shader of the ground and the sea (`progT`: `G119GLSL` in 038, `SEA16_GLSL`, `SHORE16_...`) | linked again in the running game, about 2 s ("the ground and the sea linked again"); until 31 Dec 2026 this was a new start of a minute |
 | A model of a plant, a stone, a small thing (`ib82Def`) | the models of that file are built again |
 | A hook (`HH.on(..., { id })`) | the old one is taken out, the new one put in. Taken out of the file: taken out of the game |
 | A new function, a new name, a new line at the level of a module | made, run once |
