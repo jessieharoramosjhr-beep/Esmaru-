@@ -62,8 +62,10 @@ HH.shore16 = (() => {
   function beaches() {
     const n = SX, T = terrainHeights; B.gen = gen; B.of = n; if (!B.y || B.y.length !== n * n) { B.y = new Float32Array(n * n); B.h = new Int16Array(n * n); } B.y.fill(-1); B.h.set(T); let k = 0; const R = HH.herShore16 && HH.herShore16.at; /* round her rock the sand stays as low as it was: the sea stands before it, and nobody steps onto it from there (tests/her-rock.cjs) */
     const low = i => T[i] >= SEA - 4 && T[i] <= SEA + 4, soft = (x, z, i) => { const h = T[i]; if (!low(i) || roadT[i] || lotAt[i] > 0) return false; const b = world[IDX(x, h, z)]; return b === SAND || h < SEA && NATB.has(b); };
-    for (let z = 4; z < n - 4; z++) for (let x = 4; x < n - 4; x++) { const i = x + z * n; if (!low(i) || !soft(x, z, i) || !soft(x - 1, z, i - 1) || !soft(x, z - 1, i - n) || !soft(x - 1, z - 1, i - n - 1)) continue;
-      let m = 0, w = 0; for (let b = 0; b < 8; b++) for (let a = 0; a < 8; a++) { const j = i + a - 4 + (b - 4) * n; if (!low(j)) continue; const q = KW[a] * KW[b]; m += T[j] * q; w += q; } const four = (T[i] + T[i - 1] + T[i - n] + T[i - n - 1]) * .25; const near = R ? cl((Math.hypot(x - R.x, z - R.z) - 2.5) / 3, 0, 1) : 1; B.y[i] = four + (cl(m / w, four - .6, four + .6) - four) * near * near * (3 - 2 * near) + 1; k++; }
+    for (let z = 4; z < n - 4; z++) for (let x = 4; x < n - 4; x++) { const i = x + z * n; if (!low(i) && !low(i - 1) && !low(i - n) && !low(i - n - 1)) continue;
+      /* at the foot of a cliff the corner belongs to the sand: the mean of its sandy columns, and not halfway up the rock (31 Dec 2026) */
+      let sn = 0, st = 0, wall = 1e9; for (let c = 0; c < 4; c++) { const j = i - (c & 1) - (c >> 1) * n; if (soft(x - (c & 1), z - (c >> 1), j)) { sn++; st += T[j]; } else wall = Math.min(wall, natCol(x - (c & 1), z - (c >> 1)) && !roadT[j] && !(lotAt[j] > 0) ? T[j] : -9); } if (!sn || sn < 4 && wall < st / sn + 3) continue;
+      let m = 0, w = 0; for (let b = 0; b < 8; b++) for (let a = 0; a < 8; a++) { const j = i + a - 4 + (b - 4) * n; if (!low(j)) continue; const q = KW[a] * KW[b]; m += T[j] * q; w += q; } const four = st / sn; const near = R ? cl((Math.hypot(x - R.x, z - R.z) - 2.5) / 3, 0, 1) : 1; B.y[i] = four + (cl(m / w, four - .6, four + .6) - four) * near * near * (3 - 2 * near) + 1; k++; }
     M.corners = k;
   }
   { const was = naturalCornerY; naturalCornerY = function (vx, vz, fb) {
