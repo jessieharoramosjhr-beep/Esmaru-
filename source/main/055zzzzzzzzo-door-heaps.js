@@ -61,6 +61,6 @@ HH.heap16 = (() => {
   let lx = 0, lz = 0, on = false;
   setInterval(() => { try { if (M.later && HH.worn16 && HH.worn16.cells) { M.later = false; K.again(); } if (!running || IN.on || !P.onGround) { on = false; return; } let p = null; for (let i = 0; i < HERE.length; i++) { const q = HERE[i]; if (q._wk16 && q._wk16.g && hypot((P.x - q.cx) / .95, (P.z - q.cz) / .80) < 1 && Math.abs(P.y - q.y) < 1.2) { p = q; break; } } if (!p) { on = false; return; }
     if (on && hypot(P.x - lx, P.z - lz) < .52) return; const run = Math.hypot(P.vx || 0, P.vz || 0); if (!on || hypot(P.x - lx, P.z - lz) >= .52) { lx = P.x; lz = P.z; on = true; if (run < .25) return; M.crunched++; if (HH.loose16 && HH.loose16.sound) HH.loose16.sound('bit', P.x, P.y, P.z, .45 + min(.8, run * .14)); if (run > 2.6) for (let k = 0; k < 6 && parts.length < 160; k++) parts.push({ x: P.x + (Math.random() - .5) * .3, y: P.y + .05, z: P.z + (Math.random() - .5) * .3, vx: (Math.random() - .5) * .8, vy: .3 + Math.random() * .5, vz: (Math.random() - .5) * .8, life: .5 + Math.random() * .4, s: .02 + Math.random() * .03, c: [.42, .41, .43] }); } } catch (e) { bad(e); } }, 90);
-  M.heaps = () => HERE; return M;
+  M.heaps = () => HERE; M.by = (x, z, r) => { for (let i = 0; i < HERE.length; i++) if ((HERE[i].cx - x) ** 2 + (HERE[i].cz - z) ** 2 < r * r) return true; return false; }; return M;
 })();
 /* ===================== [DOOR HEAPS 16] END ===================== */
