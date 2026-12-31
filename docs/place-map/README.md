@@ -7,7 +7,7 @@
 <!-- claims -->
 | Part | State | Who | Since | Middle |
 |---|---|---|---|---|
-| 1. Lisuna's village | claimed | Claude, row 96 | 30 Dec 2026 | x 168, z 168, 44 round it |
+| 1. Lisuna's village | done | Claude, row 96 | 30 Dec 2026 | x 168, z 168, 44 round it |
 | 2. Her rock and the south-west shore | claimed | Claude, row 97 | 31 Dec 2026 | x 84, z 226 |
 | 3. The west woods | free |  |  | x 64, z 148 |
 | 4. The river and the north-west | free |  |  | x 106, z 90 |

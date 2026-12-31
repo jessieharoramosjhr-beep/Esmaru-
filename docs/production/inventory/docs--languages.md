@@ -9,8 +9,8 @@
 | [docs/languages/bigbaka.pdf](../../languages/bigbaka.pdf) | 136950 |
 | [docs/languages/hiromb.md](../../languages/hiromb.md) | 39103 |
 | [docs/languages/hiromb.pdf](../../languages/hiromb.pdf) | 146258 |
-| [docs/languages/keilan.md](../../languages/keilan.md) | 42035 |
-| [docs/languages/keilan.pdf](../../languages/keilan.pdf) | 152048 |
+| [docs/languages/keilan.md](../../languages/keilan.md) | 54311 |
+| [docs/languages/keilan.pdf](../../languages/keilan.pdf) | 182628 |
 | [docs/languages/saro.md](../../languages/saro.md) | 39100 |
 | [docs/languages/saro.pdf](../../languages/saro.pdf) | 146701 |
 | [docs/languages/talo.md](../../languages/talo.md) | 40259 |

@@ -51,10 +51,10 @@
 | [docs/ISLAND-PEOPLE-1495.md](../../ISLAND-PEOPLE-1495.md) | 5958 |
 | [docs/ISLAND-WIND.md](../../ISLAND-WIND.md) | 3346 |
 | [docs/KEILAN-CHECKER.md](../../KEILAN-CHECKER.md) | 7750 |
-| [docs/KEILAN-DICTIONARY.md](../../KEILAN-DICTIONARY.md) | 23167 |
+| [docs/KEILAN-DICTIONARY.md](../../KEILAN-DICTIONARY.md) | 29092 |
 | [docs/KILL-MEMORY.md](../../KILL-MEMORY.md) | 9614 |
 | [docs/LANDING-CRAWL.md](../../LANDING-CRAWL.md) | 33271 |
-| [docs/LANGUAGE-CHECKERS.md](../../LANGUAGE-CHECKERS.md) | 11548 |
+| [docs/LANGUAGE-CHECKERS.md](../../LANGUAGE-CHECKERS.md) | 12187 |
 | [docs/LAST-LINE-SONG.md](../../LAST-LINE-SONG.md) | 13055 |
 | [docs/LEADS-LOOK.md](../../LEADS-LOOK.md) | 11712 |
 | [docs/LIGHT-IN-SHADE.md](../../LIGHT-IN-SHADE.md) | 7821 |
@@ -97,7 +97,7 @@
 | [docs/SEA-CAVES.md](../../SEA-CAVES.md) | 19645 |
 | [docs/SECOND-SHIP.md](../../SECOND-SHIP.md) | 5441 |
 | [docs/SHEPHERDS-POLE.md](../../SHEPHERDS-POLE.md) | 11916 |
-| [docs/SHORE.md](../../SHORE.md) | 11082 |
+| [docs/SHORE.md](../../SHORE.md) | 13410 |
 | [docs/STORY-REPLAY.md](../../STORY-REPLAY.md) | 8279 |
 | [docs/STUDIO-GUIDE.md](../../STUDIO-GUIDE.md) | 8967 |
 | [docs/SUPPER-ON-THE-GROUND.md](../../SUPPER-ON-THE-GROUND.md) | 10870 |
@@ -108,7 +108,7 @@
 | [docs/THE-SISTERS.md](../../THE-SISTERS.md) | 34759 |
 | [docs/THE-WEIGHT-OF-A-NAME.md](../../THE-WEIGHT-OF-A-NAME.md) | 5730 |
 | [docs/VILLAGE-DAY.md](../../VILLAGE-DAY.md) | 6029 |
-| [docs/VILLAGE-PASS-HANDOFF.md](../../VILLAGE-PASS-HANDOFF.md) | 9566 |
+| [docs/VILLAGE-PASS-HANDOFF.md](../../VILLAGE-PASS-HANDOFF.md) | 10212 |
 | [docs/VILLAGE-REALISM.md](../../VILLAGE-REALISM.md) | 30222 |
 | [docs/VOICE-LINES-WANTED.md](../../VOICE-LINES-WANTED.md) | 14622 |
 | [docs/WATER-FOOD.md](../../WATER-FOOD.md) | 7545 |
@@ -121,4 +121,4 @@
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
 | [docs/opening-music.md](../../opening-music.md) | 2970 |
 | [docs/raid-four-80.md](../../raid-four-80.md) | 2833 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 162380 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 165592 |
