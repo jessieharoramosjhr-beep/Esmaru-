@@ -24,7 +24,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server }) => {
   const site = await G(`(() => { const ok = (x, z) => { const g = terrainHeights[x + z * SX]; if (g <= SEA + 1) return false; for (let dz = -14; dz <= 14; dz += 2) for (let dx = -14; dx <= 14; dx += 2) { const X = x + dx, Z = z + dz; if (X < 3 || Z < 3 || X >= SX - 3 || Z >= SZ - 3) return false; const h = terrainHeights[X + Z * SX]; if (Math.abs(h - g) > 3 || lotAt[X + Z * SX] || roadG[X + Z * SX] || world[IDX(X, h + 1, Z)] === WATER) return false; } return !props.some(p => Math.hypot(p.cx - x, p.cz - z) < 12); };
     for (let r = 0; r < 220; r += 3) for (let a = 0; a < 16; a++) { const x = Math.round(P.x + Math.sin(a * .39) * r), z = Math.round(P.z + Math.cos(a * .39) * r); if (x > 16 && z > 16 && x < SX - 16 && z < SZ - 16 && ok(x, z)) return [x, z]; } return null; })()`);
   if (!site || typeof site === 'string') { console.log('FAIL no open ground', site); await browser.close(); server.close(); process.exit(1); }
-  const [X, Z] = site; console.log('    site', site);
+  const [X, Z] = site; console.log('    site', site, 'on island', await G('SEED'), '(play it again with SEED=)');
   /* the ends of the arc, and the bulge 6 m north of the straight line between them */
   const A = [X - 11, Z], Bp = [X + 11, Z];
   /* the route search before any path exists, as a baseline */

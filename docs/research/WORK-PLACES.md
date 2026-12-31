@@ -36,6 +36,17 @@ Jessie, 31 December 2026: "do research on the Canary Islands of the time period,
 - **[G]** The gap is closed at night with a branch of dry thorn (*aulaga*), as Oren does in Lisuna's second day (`055zzzzzzq`). By day it lies pulled aside.
 - **Not found:** how the gap of a pen was closed; how high a small goro was; any wooden pen of the islanders.
 
+## Seats by the fire
+- **[S]** *Tagoror*: a round place of stones where the islanders met; the word means a gathering. The seats are slabs set in a circle, with an outer circle of large stones; the leader sat on the highest stone and the councillors nearer or farther by rank; skins were laid over the seats ([Gobierno de Canarias, *tagoror*](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Tagoror), *extract*).
+- **[S]** A chronicler: they held council in the open, sitting on stones set in a ring, on flat hills; kings and leading people of Tenerife had a small square with large stone seats before their houses ([RAE, *tagoror*](https://www.rae.es/tdhle/tag%C3%B3ror%20o%20tagoror), *extract*). On Gran Canaria seats cut in the rock are known by that name ([ULPGC, Pervivencia aborigen](https://accedacris.ulpgc.es/bitstream/10553/59898/1/PervivenciaAborigen.pdf), *extract*).
+- **[G]** So round the common fire of Lisuna's village stand seven low seats of flat stones, a gap towards the houses, the highest opposite the gap with a stone to lean on, goatskins over three (`055zzzzzzzzt-fire-seats.js`). There were four sawn stumps.
+- **Not found:** how high or how wide a seat was; any seat of wood; whether a fire burned in the middle.
+
+## Cut wood
+- **[S]** No metal, so no saw: wood was worked with obsidian, basalt and pumice, bone chisels, wooden wedges and mallets. In 2022 the marks they leave were made again in 41 trials on Tenerife ([Vidal Matutano and others, 2024](https://riull.ull.es/xmlui/handle/915/38224), *abstract*).
+- **[S]** The heart of the Canary pine is coloured and full of resin (*tea*); the thicker the trunk the more of it is heart ([Forests, 2023](https://www.mdpi.com/1999-4907/14/9/1719), *extract*).
+- **[G]** So the end of a log shows strokes side by side and no even circles: years close and uneven round a heart that is not in the middle, dark inside and pale outside, split from the heart outwards where it dried (`mdSk16` in `055zzzzzzzzf`).
+
 ## Not found
 Any drawing or excavation plan of an open-air work place at a Canary village. How big the mats were. How the islanders dried their nets.
 

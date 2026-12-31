@@ -35,6 +35,8 @@ if pressed.exists():
 # 0b. Optional: stamp a new build tag everywhere it appears (index.html, sw.js, the main source).
 if '--release' in sys.argv:
     version = sys.argv[sys.argv.index('--release') + 1]
+    if not re.fullmatch(r'[\d.]+', version):   # given the whole tag, it grew by one more 'esmaru-' and one more time with every build (31 Dec 2026)
+        raise SystemExit('--release wants the number alone, such as 1.14.96: the name and the time are added here.')
     worker = (D / 'sw.js').read_text(encoding='utf-8')
     old = re.search(r"const BUILD = '(esmaru-[^']+)'", worker).group(1)
     # The tag is the version and the time it was made, and it changes only when the game does. Every push to main publishes

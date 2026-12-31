@@ -57,3 +57,52 @@ hiromb | Aninka ni aneletok ni kahin kani. | My mother gave me this name. | -ok,
 saro | Toro ka le loobu baa? | What was her name? | Le is he, she and it: Saro has one word for all three.
 talo | Tèle yè bé? | What was her name? |
 hiromb | Kahin ay kahë do? | What was her name? |
+# group: The shore and the pine wood
+keilan | Tesenthiluli sorosa aatha. | There are turnstones at the shore. I see them. | The word is stone-turner: the small bird that looks under every stone.
+keilan | Tesenthilu tesen thilutha. | The turnstone turns a stone. I see it. |
+keilan | Venanule molo. | Eat the sea leaf. | Said to somebody who has been long on a ship.
+keilan | Vena venanule nomaruu. | The sea gives sea leaf, as it always has. |
+keilan | Sisethauto velthen lise aaruu. | Salt-hair is medicine for the wound. It has always been so. | Salt-hair is the silver bush behind the beach.
+keilan | Likitemi ma hentaruu. | The flower that stays does not die. So the old ones say. | Its papery cups stay on the stem when the plant is dry.
+keilan | Hivakosu sise hivaruu. | The weeping tree weeps salt. So the old ones say. | The tamarisk sweats salt out of its leaves.
+keilan | Kaaviveel kaavi aan alveruu. | The day-cloth lives one day. So the old ones say. | The rockrose drops its petals by evening.
+keilan | Keivamikosu anai nomaruu. | The meal tree gives food. So the old ones say. | The faya's dried berries are ground into the meal.
+# group: The village: trees and flowers
+keilan | Vosakosu tama aaruu. | The blood tree is old. So it was always told. |
+keilan | Rotetami vosakosusa roma. | Tie the gift cord to the blood tree. |
+keilan | Viikenkosu suunsa ma hentaruu. | A pine does not die in a fire. It never has. |
+keilan | Iheliki! Ihel aikiltha. | The rain flower! The rains have come. |
+keilan | Elaliki ela thasvaka. | The water flower wants water. |
+keilan | Raho raholiki kaimoruu. | The bee loves the bee flower. It always has. |
+keilan | Tesenliki tesenve vikatha. | The stone flower is born out of the stone. |
+keilan | Keremi miloliki ma moloruu. | A goat does not eat the star flower. None ever has. |
+keilan | Hauliki tamoki rosnun. | Bring breath flower home. |
+keilan | Taarenliki taaren theketha. | The sun flower is looking at the sun. |
+keilan | Lireliki humensa alvetha. | The dusk flower lives where it is dark. |
+keilan | Volsenule! Ma kuthe. | Burning leaf! Do not pick it. |
+keilan | Likikivo rimankul kaalonka. | The bud will open tomorrow, I would say. |
+keilan | Suthumin likinule kuthiltha. | The wind took the petals. |
+keilan | Likikatu huthin temitha. | Only the stalk remains. |
+# group: The village: work, fire and weather
+keilan | Vaanalamulsa tithul. | Sit in the speaking ring. |
+keilan | Si suunkosu hokilne? | Did you carry firewood? |
+keilan | Suunathi vasta. | Keep the ember. |
+keilan | Suun aikoruu. | The fire comes. It always has. |
+keilan | Havunloska sin sisunsa aatha. | There is soot on your face. |
+keilan | Kulenotan elakuleno nokutha. | The potter is making a water jar. |
+keilan | Kivo kuleno kosviltha. | A child broke the pot. |
+keilan | Lethesitel rosnun. | Bring straw. |
+keilan | Keremikehel letheen aatha. | The goatskin is dry. |
+keilan | Rovitami like aaka. | The cord is weak, I would say. |
+keilan | Mavitesen naurol aatha. | The quern is heavy. |
+keilan | Ne maviluthe nokontha. | I will make flour. |
+keilan | Lisu tesenlotun kosviltha. | The rain broke the wall. |
+keilan | Uluntesen rosnun. | Bring field stones. |
+keilan | Kosukesa voi aane? | Where is the axe? |
+keilan | Keremi voi aane? | Where is the goat? |
+keilan | Keremitamosa aatha. | In the pen. |
+keilan | Kulenokosvu lumi kesiltha. | A sherd cut my foot. |
+keilan | Tamokeske uhuun aatha. | The roof is wet. |
+keilan | Si tamothon silone? | Do you hear the eaves drip? |
+keilan | Lumitesensa tole. | Walk on the stepping stones. |
+keilan | Silvuloska! Theke! | Snow! Look! |

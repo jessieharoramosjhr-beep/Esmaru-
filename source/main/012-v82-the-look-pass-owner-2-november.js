@@ -259,7 +259,7 @@ function scatterBuild82() {
     if (p < .012) kind = 'rock'; else if (p < .024) kind = 'shrub'; else if (p < .034) kind = 'broom'; else if (p < .056) kind = 'fern'; else if (p < .1) kind = 'flw'; else kind = 'tuft';
     const gy = groundY(x, z); if (gy < SEA + 1) continue;
     const b = get(x, gy, z); if (!(b === GRASS || (kind === 'rock' && (b === DIRT || b === STONE)))) continue;
-    if (get(x, gy + 1, z) !== AIR) continue;
+    { const up = get(x, gy + 1, z); if (up !== AIR && up !== LEAVES) continue; }   /* a crown's leaf block low over a slope is never drawn and stops nothing from growing (31 Dec 2026) */
     if (H.some(h => Math.hypot(x + .5 - h.x, z + .5 - h.z) < BERMR81 + 1.7)) continue;
     if (hall && Math.hypot(x - hall.cx, z - hall.cz) < 5) continue;
     if (sac && Math.hypot(x + .5 - sac.x, z + .5 - sac.z) < 2.2) continue;
@@ -281,7 +281,7 @@ function scatterBuild82() {
 function worn82(x, z) { const W = HH.worn16, D = W && W.data; if (!D) return 0; const N = SX * 2, X = Math.floor(x * 2), Z = Math.floor(z * 2); return X >= 0 && Z >= 0 && X < N && Z < N ? D[(X + Z * N) * 2] : 0; }
 function gcValid82(it) {
   const x = it.cx, z = it.cz, b = get(x, it.gy, z), i = x + z * SX;
-  it.ok = (b === GRASS || (it.k === 'rock' && (b === DIRT || b === STONE))) && get(x, it.gy + 1, z) === AIR && !pcell.has(IDX(x, it.gy + 1, z)) && !roadG[i] && !lotAt[i];
+  it.ok = (b === GRASS || (it.k === 'rock' && (b === DIRT || b === STONE))) && (get(x, it.gy + 1, z) === AIR || get(x, it.gy + 1, z) === LEAVES) && !pcell.has(IDX(x, it.gy + 1, z)) && !roadG[i] && !lotAt[i];
   if (it.ok) { it.sun = sunFrac(x, it.gy + 1, z); it.bl = blight[IDX(x, Math.min(SY - 1, it.gy + 1), z)] / 10; }
 }
 /* claudeA 23 Dec 2026: seen through the player's own eyes a plant stays where it is, and only the leaves against the lens thin out (055zzzzz5). The follow camera still looks past the bush it is in */
