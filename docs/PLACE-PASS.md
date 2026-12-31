@@ -89,6 +89,7 @@ And from [the studio](STUDIO-GUIDE.md): one thing alone in every light (`workben
 - Wait for the thing, never for a number of seconds.
 - Without a `SEED` every run is another island.
 - A test that stops with time-out has not passed: run what it did not reach by itself.
+- **On `main` is not yet live.** A push publishes the page by a workflow, and that can fail in silence: on 31 December every push of all agents for 78 minutes never reached a player, because the build's name was broken. After a push to `main` look: `gh api "repos/{owner}/{repo}/actions/runs?per_page=3"` must say `success` for your commit. `build.py --release` takes the number alone (`1.14.96`).
 
 ## Done when
 - [ ] The before and after sheets are looked at, spot by spot, and nothing in them pulls the eye.
