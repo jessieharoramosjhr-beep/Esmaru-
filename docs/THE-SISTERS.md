@@ -84,6 +84,8 @@ Studio can record, drop or batch-attach voice files. In source/studio/07-scene.j
 
 - 2026-12-31 19:03 UTC · 4875a27b. Dark Path passed the crew and family conversations, payments, songs and listening checks. First Light rerun now stages a nearby off-duty speaker and checks that the real conversation opened after loading. Gameplay safety checks unchanged. Held, full-quality tree construction and the final freed replay follow.
 
+- 2026-12-31 19:07 UTC · 0dd04c86. First Light passed all 12 groups after the fixture correction. The Dark Path passed all 14. Saved the First Light report. Checking the held cast at S06, then the desktop tree and final voiced route.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
