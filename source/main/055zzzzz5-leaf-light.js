@@ -233,7 +233,7 @@ function leaf16Rec(name, M) {
 function leaf16Year(R, L) {
   if (R.frame === LW16.frame) return; R.frame = LW16.frame; const Y = R.Y, y = LW16.y; R.swap = Y && Y.swap && !R.own ? year16(y, Y.swap) : 0; R.y = Y && Y.yg ? year16(y, Y.yg) : 0; R.dr = Y && Y.dry ? year16(y, Y.dry) : 0;
   if (L.key === 'grass' || L.key === 'flower') R.dr = L.key === 'flower' ? .06 : Math.min(.92, .12 + .8 * (typeof G119 !== 'undefined' && G119.dry != null ? G119.dry : .4));
-  else if (L.key === 'cereal') R.dr = [0, .02, .16, .97, 1][L.st ?? 3]; else if (L.key === 'dead' || L.key === 'straw') R.dr = 1; else if (L.key === 'orchil') R.dr = .1; if (R.own && L.key !== 'almond') { R.dr = L.key === 'fig' && y > .6 && y < .84 ? .7 : 0; }
+  else if (L.key === 'cereal') R.dr = [0, .02, .16, .97, 1][L.st ?? 3]; else if (L.key === 'dead' || L.key === 'straw') R.dr = 1; else if (L.key === 'orchil') R.dr = .1; else if (L.key === 'flo') R.dr = .35; if (R.own && L.key !== 'almond') { R.dr = L.key === 'fig' && y > .6 && y < .84 ? .7 : 0; }
 }
 let leaf16Clock = -1;
 function leaf16Frame() {
