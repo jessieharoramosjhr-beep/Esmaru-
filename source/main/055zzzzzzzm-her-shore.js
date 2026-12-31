@@ -63,17 +63,17 @@ HH.herShore16 = (() => {
       treeCanopies.splice(i, 1); }
   }
   { const was = generate; generate = function () { const r = was.apply(this, arguments); if (R.at && mine()) try { clear(); } catch (e) { R.err = 'trees ' + (e && e.message); } return r; }; }
-  /* Low salt-wind scrub on the headland: sweet tabaiba and heath, knee to shoulder high, thick where the ground holds and thin over the rock. Planted by the same numbers every time; drawn from where the bay is seen */
-  const BUSH = [['tab1190', 1.15], ['tab1191', 1.35], ['tab1192', 1.0], ['drag82heath0', .34], ['drag82heath1', .42], ['drag82heath2', .30]], bush = [];
+  /* Low salt-wind scrub on the headland: sweet tabaiba and tamarisk that the wind keeps low (tree heath stood here until 31 Dec 2026: it belongs in the cloud belt, not in the spray), knee to shoulder high, thick where the ground holds and thin over the rock. Planted by the same numbers every time; drawn from where the bay is seen */
+  const BUSH = [['tab1190', 1.15], ['tab1191', 1.35], ['tab1192', 1.0], ['tama16g0', .36], ['tama16g1', .44], ['tama16g2', .32]], bush = [];
   function plant() {
     bush.length = 0; if (!R.at) return; const c = R.at, r0 = rng90(4177);
     for (let f = -8; f < 68; f += 2.1) for (let r = 4; r < 66; r += 2.1) { const a = r0(), b = r0(), k = r0(), q = r0(); const x = c.x - f - a * 2, z = c.z - r - b * 2, xi = Math.floor(x), zi = Math.floor(z); if (xi < 2 || zi < 2 || xi > SX - 3 || zi > SZ - 3) continue;
       const y = groundY(xi, zi); if (y < SEA + 2 || world[IDX(xi, y, zi)] !== GRASS || q > .38 + .8 * vn82(x * .13, 5.5, z * .13)) continue; const top = surfY(x, z); if (top == null) continue;
       if (f < 6 && y < SEA + 6 && q > .12) continue;   /* the meadow behind the sand stays open: people walk there */
-      const m = BUSH[Math.floor(k * 5.99)], s = m[1] * (.7 + .65 * a); if (inWay(x, z, s)) continue; bush.push({ m: m[0], x, y: top - .06, z, s, h: s * (k > .5 ? 4.4 : 1), w: (b * 6.2832) }); }
+      const m = BUSH[Math.floor(k * 5.99)] || BUSH[0], s = m[1] * (.7 + .65 * a); if (inWay(x, z, s)) continue; bush.push({ m: m[0], x, y: top - .06, z, s, h: s * (k > .5 ? 4 : 1), w: (b * 6.2832) }); }
     R.bushes = bush.length;
   }
-  { const was = scatterDraw82; scatterDraw82 = function () { const r = was.apply(this, arguments); if (bush.length && R.at && !IN.on && Math.abs(camEx - R.at.x + 26) < 96 && Math.abs(camEz - R.at.z + 26) < 96) for (let i = 0; i < bush.length; i++) { const b = bush[i]; if (frusSphere(b.x, b.y + b.h * .5, b.z, b.h * .7 + .4)) ibAdd(b.m, b.x, b.y, b.z, b.w, b.s, b.s, b.s, 1, 1, 1, 1, 0, 1, 0); } return r; }; }
+  { const was = scatterDraw82; scatterDraw82 = function () { const r = was.apply(this, arguments); if (bush.length && R.at && !IN.on && Math.abs(camEx - R.at.x + 26) < 96 && Math.abs(camEz - R.at.z + 26) < 96) for (let i = 0; i < bush.length; i++) { const b = bush[i]; if (frusSphere(b.x, b.y + b.h * .5, b.z, b.h * .7 + .4) && IB82.M[b.m]) ibAdd(b.m, b.x, b.y, b.z, b.w, b.s, b.s, b.s, 1, 1, 1, 1, 0, 1, 0); } return r; }; }
   /* nothing tall grows wild on the sand, by the rock or on the headland */
   /* nor in the way home, where people walk every day: as wide as the plant is and half a step more */
   const WIDE = { cardon: 1.5, tabaiba: 1.35, sabina: 1.5, palm: .7, bracken: .7, rush: .6 }, inWay = (x, z, wide) => !!R.path && close(x, z) < wide + .75 || !!HH.fourDoors16 && HH.fourDoors16.yard(x, z, wide * .5);
@@ -199,7 +199,8 @@ HH.herShore16 = (() => {
   HH.on('extSave:filter', d => { if (R.path && mine()) d.shore16 = { p: R.path.map(v => Math.round(v * 20)) }; return d; }, { id: 'hershore16/save', owner: 'claudeA', order: 99474 });
   HH.on('extLoad:filter', (r, d) => { const q = d && d.shore16; R.path = q && Array.isArray(q.p) && q.p.length > 8 ? q.p.map(v => v / 20) : null; R.trod = -1; relaid(); return r; }, { id: 'hershore16/load', owner: 'claudeA', order: 99474 });
   { const was = generate; generate = function () { R.path = null; R.lost = null; return was.apply(this, arguments); }; }
-  Object.assign(R, { swept, shoreAt, share, ground, place, mine, near, look, away, bush, way, door, close });
+  Object.assign(R, { swept, shoreAt, share, ground, place, mine, near, look, away, bush, way, door, close,
+    /* whether something so wide would stand in the way home or in a yard: the shore plants ask before they take root */ keep: (x, z, wide) => !!R.at && mine() && inWay(x, z, wide || .5) });
   return R;
 })();
 /* ===================== [HER SHORE 16] END ===================== */
