@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free on Paper voice lines</title>
+<meta name="description" content="Free on Paper · 65 voiced cues, Keilan and Castilian, for ElevenLabs.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--sand:#17161a;--wet:#232128;--wave:#39404d;--bone:#f1e9dc;--dim:#b7aea2;--wool:#c8402f;--wool2:#ff9a86;--line:#3b3740;--ok:#d9c7a3}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sand);color:var(--bone);font:17px/1.5 'Alegreya Sans',-apple-system,sans-serif;overflow-x:clip;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+header{position:relative;background:#5d5566}
+header svg{display:block;width:100%;height:clamp(150px,34vw,300px)}
+header div{position:absolute;left:0;right:0;top:0;padding:calc(18px + env(safe-area-inset-top)) max(18px,5vw) 0}
+h1{font:700 clamp(34px,9vw,52px)/1.05 Alegreya,Georgia,serif;margin:0 0 4px}
+header p{margin:0;font-size:17px;max-width:34ch}
+main{max-width:760px;margin:0 auto;padding:0 max(18px,4vw)}
+h2{font:700 27px/1.15 Alegreya,Georgia,serif;margin:44px 0 6px}
+h3{font:700 21px/1.2 Alegreya,Georgia,serif;margin:28px 0 2px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+h3 span{font:500 15px 'Alegreya Sans',sans-serif;color:var(--dim)}
+p{margin:6px 0}
+.dim{color:var(--dim)}
+button{font:700 18px/1.2 'Alegreya Sans',-apple-system,sans-serif;color:var(--bone);background:var(--wet);border:1px solid var(--line);border-radius:12px;min-height:50px;padding:10px 14px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active{background:#322f39}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--wool2);outline-offset:2px}
+button.go{background:var(--wool);border-color:var(--wool);color:#fff}
+button.go:active{background:#a93424}
+button:disabled{opacity:.45}
+#card{margin-top:18px}
+#top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+#who{font:700 25px/1.1 Alegreya,Georgia,serif;margin:0}
+#n{color:var(--dim);white-space:nowrap}
+#eng{font:500 25px/1.25 Alegreya,Georgia,serif;margin:12px 0 4px}
+#paste{display:block;width:100%;text-align:left;font:500 22px/1.42 'Alegreya Sans',sans-serif;background:#efe6d6;color:#1d1a1c;border:0;border-radius:14px;padding:16px 16px 14px;margin:14px 0 8px;-webkit-user-select:all;user-select:all;overflow-wrap:break-word;cursor:pointer}
+#paste i{font-style:normal;color:#9c2c1d}
+#how{font-size:18px}
+#takes{display:inline-block;background:var(--wool);color:#fff;font-weight:700;border-radius:8px;padding:3px 10px;margin:8px 0 2px}
+#files{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}
+#files button{font:500 16px ui-monospace,Menlo,monospace;overflow-wrap:anywhere;padding:10px 8px}
+#files button:only-child{grid-column:1/-1}
+#files p{grid-column:1/-1;margin:0}
+.alt{width:100%;margin-top:8px;font-weight:500;font-size:16px;color:var(--dim)}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--sand);border-top:1px solid var(--line);padding:10px max(14px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-right));z-index:3}
+#bar>div{max-width:760px;margin:0 auto;display:grid;gap:8px;grid-template-columns:60px minmax(0,1fr) minmax(0,1fr)}
+#bar .go{grid-column:1/-1;min-height:58px;font-size:20px}
+#meter{height:6px;background:var(--wave);border-radius:3px;overflow:hidden;margin:16px 0 6px}
+#meter b{display:block;height:100%;width:0;background:var(--ok)}
+ol{list-style:none;margin:8px 0 0;padding:0}
+li{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
+li>button:first-child{background:none;border:0;text-align:left;padding:8px 0;font-weight:500;line-height:1.35}
+li small{display:block;color:var(--dim);font-size:15px}
+li.done>button:first-child{color:var(--dim)}
+li.done>button:first-child::before{content:'✓ ';color:var(--ok);font-weight:700}
+li.now>button:first-child{color:var(--wool2)}
+table{width:100%;border-collapse:collapse}
+td{border-top:1px solid var(--line);padding:9px 0;vertical-align:top}
+td:first-child{width:38%;font-weight:700;padding-right:12px}
+ul{padding-left:20px;margin:8px 0}
+li.plain,ul li{display:list-item;border:0;padding:4px 0}
+#say{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--bone);color:#1d1a1c;font-weight:700;border-radius:20px;padding:8px 18px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:4;max-width:88vw;text-align:center}
+#say.on{opacity:1}
+.sep{border:0;border-top:1px solid var(--line);margin:30px 0 0}
+#drop{border:2px dashed var(--wave);border-radius:14px;padding:16px;margin:22px 0 0;text-align:center}
+#drop.over{border-color:var(--wool2);background:var(--wet)}
+#drop b{display:block;font:700 21px/1.2 Alegreya,Georgia,serif}
+#drop button{width:100%;margin-top:12px}
+#sent{text-align:left;margin-top:6px}
+#sent div{display:grid;gap:6px;border-top:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}
+#sent select{font:500 17px 'Alegreya Sans',sans-serif;width:100%;min-height:48px;border-radius:12px;background:var(--wet);color:var(--bone);border:1px solid var(--line);padding:8px}
+#sent .bad{color:var(--wool2)}
+#mine{margin:12px 0 0}
+#mine audio{display:block;width:100%;margin-top:8px}
+@media (prefers-reduced-motion:reduce){#say{transition:none}}
+@media (min-width:700px){#bar>div{grid-template-columns:90px 1fr 1fr 1.4fr}#bar .go{grid-column:auto;order:4}}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#453f52"/><stop offset="1" stop-color="#b98a7c"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3238"/><stop offset="1" stop-color="#17161a"/></linearGradient></defs>
+<rect width="800" height="300" fill="url(#s)"/>
+<path d="M0 250 Q220 226 420 236 T800 214 V300 H0Z" fill="#4a4250"/>
+<path d="M800 34 L690 58 Q600 92 520 140 T330 222 Q230 258 90 276 L0 284 V300 H800Z" fill="url(#g)"/>
+<path d="M716 60 l-20 9 M676 76 l-20 10 M638 95 l-19 11" stroke="#0f0e11" stroke-width="7" stroke-linecap="round"/>
+</svg>
+<div><h1>Free on Paper</h1><p id="sub"></p></div>
+</header>
+<main>
+<div id="meter" role="img" aria-label="Lines done"><b></b></div>
+<p class="dim" id="count"></p>
+<section id="card" aria-live="polite">
+<div id="top"><p id="who"></p><span id="n"></span></div>
+<p id="eng"></p>
+<span id="takes"></span>
+<button id="paste" title="Tap to copy"></button>
+<p id="how"></p>
+<p class="dim" id="warn"></p>
+<div id="mine" hidden><span id="have"></span><button class="alt" id="hear">Listen to it</button><audio id="player" controls hidden></audio></div>
+<div id="files"></div>
+</section>
+<section id="drop" hidden>
+<b>Add several at once</b>
+<p class="dim">Pick them all together, or drag them here on a computer. Files that carry their line’s name go to the right place by themselves.</p>
+<button id="many">Choose recordings</button>
+<button id="save" hidden>Download recordings</button><p class="dim" id="status">Saved in this browser only.</p><div id="sent" role="status"></div>
+</section>
+<input type="file" id="one" accept="audio/*,.mp3,.wav,.m4a" hidden>
+<input type="file" id="lot" accept="audio/*,.mp3,.wav,.m4a" multiple hidden>
+<hr class="sep">
+<h2>Set this once</h2>
+<table><tr><td>Model</td><td>Eleven v4. Copy the cream box straight into Text to Speech. The slashes give the sounds and the brackets give the delivery.</td></tr><tr><td>Voice</td><td>Use each character’s usual voice. For Castilian, start with a voice from Spain. Try Lisuna’s “¿Libres?” in her own voice.</td></tr><tr><td>Stability</td><td>Start near the middle. Lower it if a cry sounds too restrained. Raise it if a quiet line drifts.</td></tr><tr><td>Save as</td><td>MP3, 44.1 kHz, mono. Tap the file name to copy it. Add the extension only once.</td></tr></table>
+<h2>All 65 lines</h2>
+<p class="dim">Tap one to open it at the top.</p>
+<div id="all"></div>
+<h2>Before you start</h2><ul><li>Record one card at a time. The English is for you. Only the exact sounds, punctuation and acting cues are copied.</li><li>Keep the same voice for each character across the branches. Listen to the short takes first. Pronunciation can change with the voice.</li><li>Hesa whispers “Mana” in Keilan. Lisuna’s line at the camp is a thought. Leave the long silence after her invitation to the game.</li><li>Recordings stay in this browser. Download a copy before closing the page or switching devices. Return the recordings file with this chat.</li></ul><p class="dim"><a style="color:inherit" href="https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices">ElevenLabs pronunciation and performance guide</a></p>
+</main>
+<div id="say" role="status"></div>
+<div id="bar"><div>
+<button class="go" id="copy">Copy this line</button>
+<button id="back" aria-label="Line before">‹</button>
+<button id="name">Copy name</button>
+<button id="add" hidden>Add recording</button>
+<button id="done">Done, next</button>
+</div></div>
+<script id="data" type="application/json">{"id": "sisters-free-on-paper", "sub": "Day 2 · 65 lines for ElevenLabs. Lisuna, Hesa, Tavi and Gil.", "people": [{"who": "Lisuna", "part": 0, "title": "Lisuna", "about": "Keep her established voice. Fourteen lines in Keilan and one unfamiliar Castilian word."}, {"who": "Hesa", "part": 0, "title": "Hesa", "about": "Precise and direct. She speaks Castilian except for one whispered Keilan word."}, {"who": "Tavi", "part": 0, "title": "Tavi", "about": "She is ill and trying to save her breath. Keep her Castilian clear even when she rushes."}, {"who": "Gil", "part": 0, "title": "Gil", "about": "A low, measured Castilian voice from Spain. He rarely needs to raise it."}], "lines": [{"id": "lisuna_paper_s01_04", "base": "lisuna_paper_s01_04", "who": "Lisuna", "part": 0, "eng": "“Stupid foreigners.”", "paste": "[mutters] /vesˈteli/ /ensuˈkeske/.", "how": "Under her breath, loud enough to carry.", "take": "S01.04 · Keilan", "warn": "Vesteli ensukeske.", "source": "Vesteli ensukeske."}, {"id": "lisuna_paper_s03_06", "base": "lisuna_paper_s03_06", "who": "Lisuna", "part": 0, "eng": "“You understood me? Who are you?”", "paste": "[startled] /si/ /nen/ /ˈvaːna/ /tenˈsine/? [short pause] /si/ /hai/ /ˈaːne/?", "how": "A sudden stop between the questions. Now she wants an answer.", "take": "S03.06 · Keilan", "warn": "Si nen vaana tensine? Si hai aane?", "source": "Si nen vaana tensine? Si hai aane?"}, {"id": "lisuna_paper_s03_08", "base": "lisuna_paper_s03_08", "who": "Lisuna", "part": 0, "eng": "“Of course I do. How do you know it?”", "paste": "[puzzled] /ˈena/, /ne/ /vaːˈnaθa/. /si/ /ˈkaivo/ /tenˈsine/?", "how": "The first answer comes easily. The question comes faster.", "take": "S03.08 · Keilan", "warn": "Ena, ne vaanatha. Si kaivo tensine?", "source": "Ena, ne vaanatha. Si kaivo tensine?"}, {"id": "lisuna_paper_s03_11", "base": "lisuna_paper_s03_11", "who": "Lisuna", "part": 0, "eng": "“Where are you from?”", "paste": "[curious] /ˈsile/ /ˈvoive/ /ˈaːne/?", "how": "Ask one of them, then listen to both.", "take": "S03.11 · Keilan", "warn": "Sile voive aane?", "source": "Sile voive aane?"}, {"id": "lisuna_paper_s04_13", "base": "lisuna_paper_s04_13", "who": "Lisuna", "part": 0, "eng": "“We have those here.”", "paste": "[matter-of-fact] /ˈneɾa/ /ko/ /ˈtesa/ /θoiˈkeθa/.", "how": "A simple observation. No hint of a revelation.", "take": "S04.13 · Keilan", "warn": "Nera ko tesa thoiketha.", "source": "Nera ko tesa thoiketha."}, {"id": "lisuna_paper_s04_15", "base": "lisuna_paper_s04_15", "who": "Lisuna", "part": 0, "eng": "“Then why are you dressed like them?”", "paste": "[suspicious] /ˈilu/ /ˈsile/ /ˈhensi/ /ˈtalen/ /veːl/ /huˈnone/?", "how": "Press on the word for their clothes.", "take": "S04.15 · Keilan", "warn": "Ilu sile hensi talen veel hunone?", "source": "Ilu sile hensi talen veel hunone?"}, {"id": "lisuna_paper_s04_17", "base": "lisuna_paper_s04_17", "who": "Lisuna", "part": 0, "eng": "“You belong to them?”", "paste": "[hesitant] /ˈtale/ /ˈsile/ /iˈlone/?", "how": "Ask carefully. She knows what it might mean.", "take": "S04.17 · Keilan", "warn": "Tale sile ilone?", "source": "Tale sile ilone?"}, {"id": "lisuna_paper_s04_19", "base": "lisuna_paper_s04_19", "who": "Lisuna", "part": 0, "eng": "“Free?”", "paste": "[tentative] ¿/ˈlibɾes/?", "how": "One unfamiliar Castilian word, repeated back as a question.", "take": "S04.19 · Castilian", "warn": "¿Libres?", "source": "¿Libres?"}, {"id": "lisuna_paper_s04_21", "base": "lisuna_paper_s04_21", "who": "Lisuna", "part": 0, "eng": "“Then get up. Come home with me.”", "paste": "[warmly] /ˈilu/ /ˈθota/. /ne/ /ˈmuvi/ /ˈnuve/.", "how": "A practical invitation. The game adds three seconds of silence afterward.", "take": "S04.21 · Keilan", "warn": "Ilu thota. Ne muvi nuve.", "source": "Ilu thota. Ne muvi nuve."}, {"id": "lisuna_paper_s06_23", "base": "lisuna_paper_s06_23", "who": "Lisuna", "part": 0, "eng": "“Come. Before they get here.”", "paste": "[urgent] /ˈaiko/. /ˈtale/ /ˈtesa/ /ˈaiko/ /eθonˈluː/.", "how": "Quick and low as she offers her hand.", "take": "S06.23 · Keilan", "warn": "Aiko. Tale tesa aiko ethonluu.", "source": "Aiko. Tale tesa aiko ethonluu."}, {"id": "lisuna_paper_s06_25", "base": "lisuna_paper_s06_25", "who": "Lisuna", "part": 0, "eng": "“Bring her. Both of you. I know where we can hide.”", "paste": "[insistent] /si/ /ta/ /ˈɾosnun/. [short pause] /ˈsile/ /ˈtavi/. /ne/ /ˈsanu/ /tenˈsiθa/. /ˈnasi/ /ˈkosa/ /heˈnonθa/.", "how": "Make both unmistakable. Soften when offering shelter.", "take": "S06.25 · Keilan", "warn": "Si ta rosnun. Sile tavi. Ne sanu tensitha. Nasi kosa henontha.", "source": "Si ta rosnun. Sile tavi. Ne sanu tensitha. Nasi kosa henontha."}, {"id": "lisuna_paper_s06_27", "base": "lisuna_paper_s06_27", "who": "Lisuna", "part": 0, "eng": "“You said nobody owns you!”", "paste": "[frustrated] /si/ /leˈnilθa/! /ˈtalo/ /si/ /ma/ /iˈloθa/!", "how": "Hurt breaks through on the second phrase.", "take": "S06.27 · Keilan", "warn": "Si leniltha! Talo si ma ilotha!", "source": "Si leniltha! Talo si ma ilotha!"}, {"id": "lisuna_paper_s05_30", "base": "lisuna_paper_s05_30", "who": "Lisuna", "part": 0, "eng": "“Those aren’t your names.”", "paste": "[confused] /ko/ /ˈsilen/ /ˈesen/ /ma/ /ˈaːθa/.", "how": "More to herself than to either sister.", "take": "S05.30 · Keilan", "warn": "Ko silen esen ma aatha.", "source": "Ko silen esen ma aatha."}, {"id": "lisuna_paper_s10_60", "base": "lisuna_paper_s10_60", "who": "Lisuna", "part": 0, "eng": "“There’s no rope. I looked for one. Why don’t they run?”", "paste": "[quietly] /ˈtami/ /ma/ /ˈaːθa/. [short pause] /ne/ /ˈtami/ /ma/ /θeɾiˈnilθa/. /ˈtale/ /ˈhensi/ /ma/ /ɾaˈnolne/?", "how": "An internal thought. Keep it close and dry, with a pause before the question.", "take": "S10.60 · Keilan", "warn": "Tami ma aatha. Ne tami ma theriniltha. Tale hensi ma ranolne?", "source": "Tami ma aatha. Ne tami ma theriniltha. Tale hensi ma ranolne?"}, {"id": "lisuna_paper_s12_61", "base": "lisuna_paper_s12_61", "who": "Lisuna", "part": 0, "eng": "“Leave them alone.”", "paste": "[tense] /si/ /ˈtale/ /ma/ /ˈnala/.", "how": "Controlled anger. Keep the consonants clear.", "take": "S12.61 · Keilan", "warn": "Si tale ma nala.", "source": "Si tale ma nala."}, {"id": "hesa_paper_s01_01", "base": "hesa_paper_s01_01", "who": "Hesa", "part": 0, "eng": "“I’m coming! Don’t get up!”", "paste": "[calling out] ¡/ʝa/ /boi/! ¡/no/ /te/ /leˈbantes/!", "how": "Project the answer, then rush the warning.", "take": "S01.01 · Castilian", "warn": "¡Ya voy! ¡No te levantes!", "source": "¡Ya voy! ¡No te levantes!"}, {"id": "hesa_paper_s01_05", "base": "hesa_paper_s01_05", "who": "Hesa", "part": 0, "eng": "“Stupid?”", "paste": "[incredulous] ¿/esˈtupidas/?", "how": "Call back on the last syllable. She caught the insult.", "take": "S01.05 · Castilian", "warn": "¿Estúpidas?", "source": "¿Estúpidas?"}, {"id": "hesa_paper_s03_07", "base": "hesa_paper_s03_07", "who": "Hesa", "part": 0, "eng": "“You speak Keilan.”", "paste": "[in disbelief] /ˈablas/ /ˈkeilan/.", "how": "She can hardly believe she recognizes it.", "take": "S03.07 · Castilian", "warn": "Hablas keilan.", "source": "Hablas keilan."}, {"id": "hesa_paper_s03_10", "base": "hesa_paper_s03_10", "who": "Hesa", "part": 0, "eng": "“I haven’t heard anyone else speak it in so long.”", "paste": "[softly] /ˈaθe/ /ˈmutʃo/ /ke/ /no/ /se/ /lo/ /ˈoiɡo/ /aˈblaɾ/ /a/ /ˈnadje/ /mas/.", "how": "Let the last word trail off.", "take": "S03.10 · Castilian", "warn": "Hace mucho que no se lo oigo hablar a nadie más.", "source": "Hace mucho que no se lo oigo hablar a nadie más."}, {"id": "hesa_paper_s04_12", "base": "hesa_paper_s04_12", "who": "Hesa", "part": 0, "eng": "“I don’t remember much. There were mountains. And trees with branches like those.”", "paste": "[wistful] /no/ /me/ /aˈkweɾdo/ /de/ /ˈmutʃo/. [short pause] /aˈbia/ /monˈtaɲas/. /i/ /ˈaɾboles/ /kon/ /ˈramas/ /ˈkomo/ /ˈesas/.", "how": "Leave a little air after the mountains.", "take": "S04.12 · Castilian", "warn": "No me acuerdo de mucho. Había montañas. Y árboles con ramas como esas.", "source": "No me acuerdo de mucho. Había montañas. Y árboles con ramas como esas."}, {"id": "hesa_paper_s04_14", "base": "hesa_paper_s04_14", "who": "Hesa", "part": 0, "eng": "“The smell… the mountains. Tavi, what if we’ve been here before?”", "paste": "[breathless] /el/ /oˈloɾ/… [short pause] /las/ /monˈtaɲas/. /ˈtabi/, ¿/i/ /si/ /ʝa/ /estuˈbimos/ /aˈki/?", "how": "The smell comes back first. Speed up on Tavi’s name.", "take": "S04.14 · Castilian", "warn": "El olor… las montañas. Tavi, ¿y si ya estuvimos aquí?", "source": "El olor… las montañas. Tavi, ¿y si ya estuvimos aquí?"}, {"id": "hesa_paper_s04_18", "base": "hesa_paper_s04_18", "who": "Hesa", "part": 0, "eng": "“No. We’re free. There’s a paper.”", "paste": "[firmly] /no/. /ˈsomos/ /ˈlibɾes/. /ai/ /un/ /paˈpel/.", "how": "A clean refusal. Give the paper a sentence of its own.", "take": "S04.18 · Castilian", "warn": "No. Somos libres. Hay un papel.", "source": "No. Somos libres. Hay un papel."}, {"id": "hesa_paper_s04_20", "base": "hesa_paper_s04_20", "who": "Hesa", "part": 0, "eng": "“That nobody owns me.”", "paste": "[earnest] /ke/ /ˈnadje/ /es/ /ˈdweɲo/ /de/ /mi/.", "how": "Explain it as plainly as possible.", "take": "S04.20 · Castilian", "warn": "Que nadie es dueño de mí.", "source": "Que nadie es dueño de mí."}, {"id": "hesa_paper_s06_28", "base": "hesa_paper_s06_28", "who": "Hesa", "part": 0, "eng": "“That’s what the paper says.”", "paste": "[quietly] /ˈeso/ /ˈdiθe/ /el/ /paˈpel/.", "how": "No bitterness until the last word. Let it fall.", "take": "S06.28 · Castilian", "warn": "Eso dice el papel.", "source": "Eso dice el papel."}, {"id": "hesa_paper_s07_35", "base": "hesa_paper_s07_35", "who": "Hesa", "part": 0, "eng": "“We don’t need permission.”", "paste": "[interrupting] /no/ /nos/ /ˈaθe/ /ˈfalta/ /peɾˈmiso/.", "how": "Cut in before Tavi finishes. Keep the voice level.", "take": "S07.35 · Castilian", "warn": "No nos hace falta permiso.", "source": "No nos hace falta permiso."}, {"id": "hesa_paper_s07_37", "base": "hesa_paper_s07_37", "who": "Hesa", "part": 0, "eng": "“We’re free. Don Álvaro paid for the letters.”", "paste": "[defiant] /ˈsomos/ /ˈlibɾes/. /don/ /ˈalbaɾo/ /paˈɡo/ /las/ /ˈkaɾtas/.", "how": "Get stronger when naming Don Álvaro.", "take": "S07.37 · Castilian", "warn": "Somos libres. Don Álvaro pagó las cartas.", "source": "Somos libres. Don Álvaro pagó las cartas."}, {"id": "hesa_paper_s07_42", "base": "hesa_paper_s07_42", "who": "Hesa", "part": 0, "eng": "“No.”", "paste": "[whispers] /ˈmana/.", "how": "One childhood word in Keilan, almost swallowed.", "take": "S07.42 · Keilan", "warn": "Mana.", "source": "Mana."}, {"id": "hesa_paper_s07_45", "base": "hesa_paper_s07_45", "who": "Hesa", "part": 0, "eng": "“I haven’t said yes.”", "paste": "[voice shaking] /ʝo/ /no/ /e/ /ˈditʃo/ /ke/ /si/.", "how": "Hold the voice steady until sí.", "take": "S07.45 · Castilian", "warn": "Yo no he dicho que sí.", "source": "Yo no he dicho que sí."}, {"id": "hesa_paper_s07_47", "base": "hesa_paper_s07_47", "who": "Hesa", "part": 0, "eng": "“Don Álvaro won’t allow it.”", "paste": "[insistent] /don/ /ˈalbaɾo/ /no/ /lo/ /ba/ /a/ /peɾmiˈtiɾ/.", "how": "Her last argument. Put the weight on Álvaro.", "take": "S07.47 · Castilian", "warn": "Don Álvaro no lo va a permitir.", "source": "Don Álvaro no lo va a permitir."}, {"id": "hesa_paper_s07_49", "base": "hesa_paper_s07_49", "who": "Hesa", "part": 0, "eng": "“What did he say?”", "paste": "[hesitant] ¿/i/ /ke/ /ˈdixo/?", "how": "She needs to know. Let the question hang.", "take": "S07.49 · Castilian", "warn": "¿Y qué dijo?", "source": "¿Y qué dijo?"}, {"id": "hesa_paper_s08_54", "base": "hesa_paper_s08_54", "who": "Hesa", "part": 0, "eng": "“We could go up. With her.”", "paste": "[wistful] /poˈdɾiamos/ /suˈbiɾ/. /kon/ /ˈeʝa/.", "how": "A possibility she can barely bring herself to name.", "take": "S08.54 · Castilian", "warn": "Podríamos subir. Con ella.", "source": "Podríamos subir. Con ella."}, {"id": "hesa_paper_s12_63", "base": "hesa_paper_s12_63", "who": "Hesa", "part": 0, "eng": "“I am not!”", "paste": "[shouts] ¡/no/ /lo/ /soi/!", "how": "Interrupt him. Strike the first word hard.", "take": "S12.63 · Castilian", "warn": "¡No lo soy!", "source": "¡No lo soy!"}, {"id": "tavi_paper_s01_00", "base": "tavi_paper_s01_00", "who": "Tavi", "part": 0, "eng": "“Hesa, hurry up with the water!”", "paste": "[shouting through tears] ¡/ˈesa/, /ˈdate/ /ˈpɾisa/ /kon/ /el/ /ˈaɡwa/!", "how": "Call through the trees. The name cracks first.", "take": "S01.00 · Castilian", "warn": "¡Hesa, date prisa con el agua!", "source": "¡Hesa, date prisa con el agua!"}, {"id": "tavi_paper_s01_02", "base": "tavi_paper_s01_02", "who": "Tavi", "part": 0, "eng": "“Then hurry! They’ll be looking for us by now!”", "paste": "[frantic] ¡/pwes/ /ˈkore/! ¡/ke/ /ʝa/ /nos/ /estaˈɾan/ /busˈkando/!", "how": "Catch a breath between the two calls.", "take": "S01.02 · Castilian", "warn": "¡Pues corre! ¡Que ya nos estarán buscando!", "source": "¡Pues corre! ¡Que ya nos estarán buscando!"}, {"id": "tavi_paper_s01_03", "base": "tavi_paper_s01_03", "who": "Tavi", "part": 0, "eng": "“Please. If he sees me like this again, he’ll throw me off onto the beach.”", "paste": "[pleading] /poɾ/ /faˈboɾ/. /si/ /me/ /be/ /aˈsi/ /ˈotɾa/ /beθ/, /me/ /ˈetʃa/ /a/ /la/ /ˈplaʝa/.", "how": "Let the first two words cost her the last of her breath.", "take": "S01.03 · Castilian", "warn": "Por favor. Si me ve así otra vez, me echa a la playa.", "source": "Por favor. Si me ve así otra vez, me echa a la playa."}, {"id": "tavi_paper_s03_09", "base": "tavi_paper_s03_09", "who": "Tavi", "part": 0, "eng": "“Hesa. Let’s go.”", "paste": "[impatient] /ˈesa/. /ˈbamonos/.", "how": "Almost through her teeth. Keep it low.", "take": "S03.09 · Castilian", "warn": "Hesa. Vámonos.", "source": "Hesa. Vámonos."}, {"id": "tavi_paper_s04_16", "base": "tavi_paper_s04_16", "who": "Tavi", "part": 0, "eng": "“Because it’s what they give us.”", "paste": "[exhausted] /ˈpoɾke/ /es/ /lo/ /ke/ /nos/ /dan/.", "how": "Short and sharp. Save what breath she has.", "take": "S04.16 · Castilian", "warn": "Porque es lo que nos dan.", "source": "Porque es lo que nos dan."}, {"id": "tavi_paper_s04_22", "base": "tavi_paper_s04_22", "who": "Tavi", "part": 0, "eng": "“Free isn’t the same as being able to leave.”", "paste": "[quietly] /ˈlibɾe/ /no/ /es/ /lo/ /ˈmismo/ /ke/ /poˈdeɾ/ /ˈiɾse/.", "how": "For Hesa alone. Stay just above a whisper.", "take": "S04.22 · Castilian", "warn": "Libre no es lo mismo que poder irse.", "source": "Libre no es lo mismo que poder irse."}, {"id": "tavi_paper_s06_24", "base": "tavi_paper_s06_24", "who": "Tavi", "part": 0, "eng": "“If you go, I’m the one left with him.”", "paste": "[voice trembling] /si/ /te/ /bas/ /tu/, /me/ /ˈkedo/ /ʝo/ /kon/ /el/.", "how": "No strength to shout. Lean on tú, then let the voice fall.", "take": "S06.24 · Castilian", "warn": "Si te vas tú, me quedo yo con él.", "source": "Si te vas tú, me quedo yo con él."}, {"id": "tavi_paper_s06_26", "base": "tavi_paper_s06_26", "who": "Tavi", "part": 0, "eng": "“I can’t even stand up.”", "paste": "[strained] /no/ /ˈpwedo/ /ni/ /poˈneɾme/ /de/ /pje/.", "how": "She can barely finish the last word.", "take": "S06.26 · Castilian", "warn": "No puedo ni ponerme de pie.", "source": "No puedo ni ponerme de pie."}, {"id": "tavi_paper_s05_31", "base": "tavi_paper_s05_31", "who": "Tavi", "part": 0, "eng": "“Go. Before they see you.”", "paste": "[whispers] /ˈbete/. /ˈantes/ /de/ /ke/ /te/ /ˈbean/.", "how": "Barely voiced. End quickly.", "take": "S05.31 · Castilian", "warn": "Vete. Antes de que te vean.", "source": "Vete. Antes de que te vean."}, {"id": "tavi_paper_s07_32", "base": "tavi_paper_s07_32", "who": "Tavi", "part": 0, "eng": "“Let me do the talking.”", "paste": "[hushed] /ˈdexame/ /aˈblaɾ/ /a/ /mi/.", "how": "Close and private. Stress mí.", "take": "S07.32 · Castilian", "warn": "Déjame hablar a mí.", "source": "Déjame hablar a mí."}, {"id": "tavi_paper_s07_34", "base": "tavi_paper_s07_34", "who": "Tavi", "part": 0, "eng": "“Nobody, sir. I was sick and…”", "paste": "[nervous] /ˈnadje/, /seˈɲoɾ/. /esˈtaba/ /ˈmala/ /i/…", "how": "Try to explain, then break off mid-sentence.", "take": "S07.34 · Castilian", "warn": "Nadie, señor. Estaba mala y…", "source": "Nadie, señor. Estaba mala y…"}, {"id": "tavi_paper_s07_40", "base": "tavi_paper_s07_40", "who": "Tavi", "part": 0, "eng": "“They’re on the ship, sir.”", "paste": "[rushed] /esˈtan/ /en/ /el/ /ˈbaɾko/, /seˈɲoɾ/.", "how": "The answer comes too quickly.", "take": "S07.40 · Castilian", "warn": "Están en el barco, señor.", "source": "Están en el barco, señor."}, {"id": "tavi_paper_s07_52", "base": "tavi_paper_s07_52", "who": "Tavi", "part": 0, "eng": "“We’re coming, sir.”", "paste": "[subdued] /ʝa/ /ˈbamos/, /seˈɲoɾ/.", "how": "End the exchange quickly. No relief.", "take": "S07.52 · Castilian", "warn": "Ya vamos, señor.", "source": "Ya vamos, señor."}, {"id": "tavi_paper_s08_55", "base": "tavi_paper_s08_55", "who": "Tavi", "part": 0, "eng": "“And if they don’t want us up there either?”", "paste": "[anxious] ¿/i/ /si/ /aˈʝi/ /tamˈpoko/ /nos/ /ˈkjeɾen/?", "how": "A genuine question. Keep the pitch low.", "take": "S08.55 · Castilian", "warn": "¿Y si allí tampoco nos quieren?", "source": "¿Y si allí tampoco nos quieren?"}, {"id": "tavi_paper_s09_57", "base": "tavi_paper_s09_57", "who": "Tavi", "part": 0, "eng": "“We don’t know her, sir.”", "paste": "[rushed] /no/ /la/ /konoˈθemos/, /seˈɲoɾ/.", "how": "Answer before Hesa can. Rush the denial.", "take": "S09.57 · Castilian", "warn": "No la conocemos, señor.", "source": "No la conocemos, señor."}, {"id": "tavi_paper_s12_64", "base": "tavi_paper_s12_64", "who": "Tavi", "part": 0, "eng": "“Go. Please!”", "paste": "[pleading] /ˈbete/. [urgent] ¡/poɾ/ /faˈboɾ/!", "how": "Urgent, to Lisuna. The plea is louder than the order.", "take": "S12.64 · Castilian", "warn": "Vete. ¡Por favor!", "source": "Vete. ¡Por favor!"}, {"id": "gil_paper_s05_29", "base": "gil_paper_s05_29", "who": "Gil", "part": 0, "eng": "“Juana! Ana!”", "paste": "[shouting] ¡/ˈxwana/! ¡/ˈana/!", "how": "Two separate calls. The game supplies the distance.", "take": "S05.29 · Castilian", "warn": "¡Juana! ¡Ana!", "source": "¡Juana! ¡Ana!"}, {"id": "gil_paper_s07_33", "base": "gil_paper_s07_33", "who": "Gil", "part": 0, "eng": "“Who gave you permission?”", "paste": "[stern] ¿/kjen/ /os/ /a/ /ˈdado/ /peɾˈmiso/?", "how": "Quiet authority. Expect an immediate answer.", "take": "S07.33 · Castilian", "warn": "¿Quién os ha dado permiso?", "source": "¿Quién os ha dado permiso?"}, {"id": "gil_paper_s07_36", "base": "gil_paper_s07_36", "who": "Gil", "part": 0, "eng": "“Oh, no?”", "paste": "[skeptical] ¿/a/, /no/?", "how": "A tiny lift on no. Give her room to answer.", "take": "S07.36 · Castilian", "warn": "¿Ah, no?", "source": "¿Ah, no?"}, {"id": "gil_paper_s07_38", "base": "gil_paper_s07_38", "who": "Gil", "part": 0, "eng": "“The letters, yes. You, I bought. He bought your sister.”", "paste": "[dryly] /las/ /ˈkaɾtas/, /si/. [short pause] /a/ /ti/ /te/ /komˈpɾe/ /ʝo/. /el/ /komˈpɾo/ /a/ /tu/ /eɾˈmana/.", "how": "Separate the two purchases. Stress yo, then él.", "take": "S07.38 · Castilian", "warn": "Las cartas, sí. A ti te compré yo. Él compró a tu hermana.", "source": "Las cartas, sí. A ti te compré yo. Él compró a tu hermana."}, {"id": "gil_paper_s07_39", "base": "gil_paper_s07_39", "who": "Gil", "part": 0, "eng": "“Let’s see. Show me yours.”", "paste": "[mocking] /a/ /beɾ/. /enˈseɲame/ /la/ /ˈtuʝa/.", "how": "A small pause before the demand.", "take": "S07.39 · Castilian", "warn": "A ver. Enséñame la tuya.", "source": "A ver. Enséñame la tuya."}, {"id": "gil_paper_s07_41", "base": "gil_paper_s07_41", "who": "Gil", "part": 0, "eng": "“The paper says you’re not a slave. It doesn’t say you’re Castilian.”", "paste": "[coldly] /el/ /paˈpel/ /ˈdiθe/ /ke/ /no/ /ˈeɾes/ /esˈklaba/. [short pause] /no/ /ˈdiθe/ /ke/ /ˈseas/ /kasteˈʝana/.", "how": "Speak distinctly. Make the second sentence colder.", "take": "S07.41 · Castilian", "warn": "El papel dice que no eres esclava. No dice que seas castellana.", "source": "El papel dice que no eres esclava. No dice que seas castellana."}, {"id": "gil_paper_s07_43", "base": "gil_paper_s07_43", "who": "Gil", "part": 0, "eng": "“In Christian.”", "paste": "[curtly] /en/ /kɾisˈtjano/.", "how": "Two clipped words. No raised voice.", "take": "S07.43 · Castilian", "warn": "En cristiano.", "source": "En cristiano."}, {"id": "gil_paper_s07_44", "base": "gil_paper_s07_44", "who": "Gil", "part": 0, "eng": "“You’re going to be my wife. Start learning how to answer me.”", "paste": "[matter-of-fact] /bas/ /a/ /seɾ/ /mi/ /muˈxeɾ/. /be/ /apɾenˈdjendo/ /a/ /kontesˈtaɾme/.", "how": "State the marriage as settled. Let the order follow casually.", "take": "S07.44 · Castilian", "warn": "Vas a ser mi mujer. Ve aprendiendo a contestarme.", "source": "Vas a ser mi mujer. Ve aprendiendo a contestarme."}, {"id": "gil_paper_s07_46", "base": "gil_paper_s07_46", "who": "Gil", "part": 0, "eng": "“Nobody asked you.”", "paste": "[calmly] /ˈnadje/ /te/ /lo/ /a/ /pɾeɡunˈtado/.", "how": "No anger. A simple correction.", "take": "S07.46 · Castilian", "warn": "Nadie te lo ha preguntado.", "source": "Nadie te lo ha preguntado."}, {"id": "gil_paper_s07_48", "base": "gil_paper_s07_48", "who": "Gil", "part": 0, "eng": "“Don Álvaro already knows.”", "paste": "[amused] /don/ /ˈalbaɾo/ /ʝa/ /lo/ /ˈsabe/.", "how": "Low, almost amused. Keep ya clear.", "take": "S07.48 · Castilian", "warn": "Don Álvaro ya lo sabe.", "source": "Don Álvaro ya lo sabe."}, {"id": "gil_paper_s07_50", "base": "gil_paper_s07_50", "who": "Gil", "part": 0, "eng": "“Nothing.”", "paste": "[flatly] /ˈnada/.", "how": "Two syllables. No extra breath or laugh.", "take": "S07.50 · Castilian", "warn": "Nada.", "source": "Nada."}, {"id": "gil_paper_s07_51", "base": "gil_paper_s07_51", "who": "Gil", "part": 0, "eng": "“You used to be quieter. I liked you better.”", "paste": "[dismissive] /ˈantes/ /ˈeɾas/ /mas/ /kaˈʝada/. /me/ /ɡusˈtabas/ /mas/.", "how": "The second sentence is quieter and more personal.", "take": "S07.51 · Castilian", "warn": "Antes eras más callada. Me gustabas más.", "source": "Antes eras más callada. Me gustabas más."}, {"id": "gil_paper_s07_53", "base": "gil_paper_s07_53", "who": "Gil", "part": 0, "eng": "“You, keep away from the food. God knows what you people bring from those islands.”", "paste": "[disgusted] /tu/, /ˈlexos/ /de/ /la/ /koˈmida/. /a/ /saˈbeɾ/ /ke/ /tɾaˈeis/ /de/ /ˈesas/ /ˈislas/.", "how": "Turn the order toward Tavi. Pull back on comida.", "take": "S07.53 · Castilian", "warn": "Tú, lejos de la comida. A saber qué traéis de esas islas.", "source": "Tú, lejos de la comida. A saber qué traéis de esas islas."}, {"id": "gil_paper_s09_56", "base": "gil_paper_s09_56", "who": "Gil", "part": 0, "eng": "“Who is that?”", "paste": "[suspicious] ¿/kjen/ /es/ /ˈesa/?", "how": "A sudden change of attention. Speak across the clearing.", "take": "S09.56 · Castilian", "warn": "¿Quién es esa?", "source": "¿Quién es esa?"}, {"id": "gil_paper_s09_58", "base": "gil_paper_s09_58", "who": "Gil", "part": 0, "eng": "“Well, she’s just like you.”", "paste": "[contemptuous] /pwes/ /es/ /iˈɡwal/ /ke/ /boˈsotɾas/.", "how": "Let the comparison sink in.", "take": "S09.58 · Castilian", "warn": "Pues es igual que vosotras.", "source": "Pues es igual que vosotras."}, {"id": "gil_paper_s09_59", "base": "gil_paper_s09_59", "who": "Gil", "part": 0, "eng": "“Move along.”", "paste": "[stern] /anˈdando/.", "how": "One short command. No shouting.", "take": "S09.59 · Castilian", "warn": "Andando.", "source": "Andando."}, {"id": "gil_paper_s12_62", "base": "gil_paper_s12_62", "who": "Gil", "part": 0, "eng": "“She’s my wife.”", "paste": "[calmly] /es/ /mi/ /muˈxeɾ/.", "how": "An ordinary claim, almost amused.", "take": "S12.62 · Castilian", "warn": "Es mi mujer.", "source": "Es mi mujer."}]}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent),L=D.lines,$=i=>document.getElementById(i),KEY='voice-'+D.id;
+let at=0,done={},timer=0,base=null,busy=0;const sent={},local={};
+try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const seed=()=>L.forEach(l=>{if(l.got)done[l.id]=1});seed();
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const say=t=>{const s=$('say');s.textContent=t;s.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>s.classList.remove('on'),1500)};
+function old(t){const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;left:0;font-size:16px;opacity:0';document.body.append(a);a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
+async function copy(t,what){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){ok=old(t)}say(ok?what+' copied':'Hold the box, then tap Copy');return ok}
+const names=l=>[l.id];
+const left=()=>L.filter(l=>!done[l.id]).length;
+function store(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
+}
+function list(){$('all').innerHTML=D.people.map(p=>{const g=L.filter(l=>l.who===p.who&&l.part===p.part),k=g.filter(l=>done[l.id]).length;
+ return`<h3>${esc(p.title)}<span>${k} of ${g.length}</span></h3><p class="dim">${esc(p.about)}</p><ol>${g.map(l=>`<li data-i="${L.indexOf(l)}" class="${done[l.id]?'done':''} ${L[at]===l?'now':''}"><button>${esc(l.eng)}<small>${l.take?esc(l.take)+'<br>':''}${esc(l.id)}${sent[l.id]?' · saved':l.got?' · in the game':''}</small></button><button>Copy</button></li>`).join('')}</ol>`}).join('')}
+function show(){const l=L[at],g=L.filter(x=>x.who===l.who&&x.part===l.part);
+ $('who').textContent=l.who;$('n').textContent=(g.indexOf(l)+1)+' of '+g.length;$('eng').textContent=l.eng;
+ $('paste').innerHTML=esc(l.paste).replace(/\[[^\]]*\]/g,m=>`<i>${m}</i>`);
+ $('how').textContent=l.how;$('warn').textContent=l.warn||'';$('warn').hidden=!l.warn;
+ $('takes').textContent=l.take||'';$('takes').hidden=!l.take;
+ $('files').innerHTML='<p class="dim">File name, tap to copy</p>'+names(l).map(n=>`<button data-n="${esc(n)}">${esc(n)}</button>`).join('');
+ mine();$('done').textContent=sent[l.id]||l.got?'Next':done[l.id]?'Not done':'Done, next';$('back').disabled=at===0;
+ const k=L.length-left();$('meter').firstChild.style.width=100*k/L.length+'%';
+ $('count').textContent=k?k===L.length?'All '+k+' done.':k+' of '+L.length+' done, '+left()+' to go.':L.length+' recordings. Start with the first one.';list()}
+function go(i,up){at=Math.max(0,Math.min(L.length-1,i));show();if(up)$('card').scrollIntoView({block:'start'})}
+$('sub').textContent=D.sub;
+$('copy').onclick=$('paste').onclick=()=>copy(L[at].paste,'Line');
+$('name').onclick=()=>copy(L[at].id,'File name');
+$('files').onclick=e=>{const b=e.target.closest('button');if(b)copy(b.dataset.n,b.dataset.n)};
+$('back').onclick=()=>go(at-1,true);
+$('done').onclick=()=>{const l=L[at];if(sent[l.id]||l.got){go(next(),true);return}if(done[l.id]){delete done[l.id];store();show();return}done[l.id]=1;store();const n=next();if(n===at){show();say('That was the last one');return}go(n,true)};
+function next(){let n=L.findIndex((x,i)=>i>at&&!done[x.id]);if(n<0)n=L.findIndex((x,i)=>i!==at&&!done[x.id]);return n<0?at:n}
+/* ---- recordings: each one goes into the page's own store in pieces, under the name of its line. Claude reads them there ---- */
+const NAMES=new Map([...L.map(l=>[l.id,l.eng+(l.take?' · '+l.take.replace(/^Take \d of \d: /,''):'')]),...(D.sounds||[])]);
+const nameOf=f=>{const n=f.name.toLowerCase().replace(/\.[a-z0-9]+$/,'').replace(/^[0-9a-f]{8}-/,'').replace(/[ -]+/g,'_').replace(/_?\(\d+\)$/,'').replace(/_copy$/,'');return NAMES.has(n)?n:''};
+const sound=b=>{const a=new Uint8Array(b.slice(0,12)),t=String.fromCharCode(...a);return t.startsWith('ID3')||a[0]===255&&(a[1]&224)===224||t.startsWith('RIFF')||t.slice(4,8)==='ftyp'||t.startsWith('OggS')};
+const records=new Map();
+let db;
+const ready=new Promise(resolve=>{
+ try{
+ const request=indexedDB.open(KEY,1);
+ request.onupgradeneeded=()=>request.result.createObjectStore('audio');
+ request.onsuccess=()=>{db=request.result;const tx=db.transaction('audio'),c=tx.objectStore('audio').openCursor();
+ c.onsuccess=()=>{const r=c.result;if(!r)return;if(NAMES.has(r.key))remember(r.key,r.value);r.continue()};
+ tx.oncomplete=()=>{start();resolve()};tx.onabort=offline};
+ request.onerror=request.onblocked=offline;
+ }catch(e){offline()}
+ function offline(){db=null;$('status').textContent='Temporary storage. Download your recordings before closing.';resolve()}
+});
+function remember(id,f){
+ if(local[id])URL.revokeObjectURL(local[id]);local[id]=URL.createObjectURL(f);records.set(id,f);sent[id]={size:f.size};done[id]=1;
+ $('save').hidden=false;$('save').textContent='Download recordings ('+records.size+')'
+}
+async function send(f,id){
+ await ready;
+ if(!f.size||f.size>8e6)throw Error('Up to 8 MB per file');
+ if(!sound(await f.slice(0,12).arrayBuffer()))throw Error('Choose a sound file');
+ if(db)await new Promise((ok,no)=>{const tx=db.transaction('audio','readwrite');tx.objectStore('audio').put(f,id);tx.oncomplete=ok;tx.onabort=()=>no(Error('Storage full. Download your recordings.'))});
+ remember(id,f);store()
+}
+// Uncompressed ZIP. Keep the original bytes and name every file by its cue.
+const crcTable=Uint32Array.from({length:256},(_,n)=>{for(let i=0;i<8;i++)n=n&1?(n>>>1)^0xedb88320:n>>>1;return n});
+$('save').onclick=async()=>{
+ const chunks=[],central=[],u16=n=>[n&255,n>>>8&255],u32=n=>[...u16(n),...u16(n>>>16)];let off=0,size=0;
+ for(const [id,f] of records){
+  const bytes=new Uint8Array(await f.arrayBuffer());let crc=-1;for(const b of bytes)crc=crcTable[(crc^b)&255]^(crc>>>8);
+  const ext=bytes[0]===82?'wav':bytes[0]===79?'ogg':String.fromCharCode(...bytes.subarray(4,8))==="ftyp"?'m4a':'mp3';
+  const name=new TextEncoder().encode(id+'.'+ext),common=[20,0,0,0,0,0,0,0,33,0,...u32(~crc),...u32(f.size),...u32(f.size),...u16(name.length),0,0];
+  const header=new Uint8Array([80,75,3,4,...common,...name]);
+  const entry=new Uint8Array([80,75,1,2,20,0,...common,0,0,0,0,0,0,0,0,0,0,...u32(off),...name]);
+  chunks.push(header,f);central.push(entry);off+=header.length+f.size;size+=entry.length;
+ }
+ const end=new Uint8Array([80,75,5,6,0,0,0,0,...u16(central.length),...u16(central.length),...u32(size),...u32(off),0,0]);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([...chunks,...central,end],{type:'application/zip'}));a.download='Free-on-Paper-recordings.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+};
+const why=e=>e.message||'Could not save';
+function row(f){const d=document.createElement('div'),b=document.createElement('span');b.textContent=f.name;d.append(b);$('sent').prepend(d);return{d,say(t,bad){b.textContent=t;b.className=bad?'bad':''}}}
+async function one(f,id,q){busy++;q.say('Saving '+id+' …');try{await send(f,id);q.say('✓ '+id)}catch(e){q.say(f.name+': '+why(e),true);busy--;return false}busy--;return true}
+async function lot(files){
+ for(const f of files){const id=nameOf(f),q=row(f);if(!sound(await f.slice(0,12).arrayBuffer())){q.say(f.name+' isn’t a sound file',true);continue}if(id){await one(f,id,q);continue}
+  q.say(f.name+' has no line’s name. Which line is it?');const s=document.createElement('select');s.setAttribute('aria-label','Line for '+f.name);s.append(new Option('Choose its line',''));for(const [k,v] of NAMES)s.append(new Option(k+'  '+v,k));
+  s.onchange=async()=>{if(!s.value)return;s.disabled=true;if(await one(f,s.value,q))s.remove();else s.disabled=false;show()};q.d.append(s)}
+ show();
+}
+function mine(){const l=L[at],h=!!(sent[l.id]||local[l.id]);$('mine').hidden=!h;$('player').hidden=true;$('player').removeAttribute('src');$('hear').hidden=false;$('have').textContent=h?'Your recording is here'+(sent[l.id]&&sent[l.id].size?' ('+Math.round(sent[l.id].size/1000)+' KB). Adding another replaces it.':'.'):'';$('add').textContent=h||l.got?'Replace it':'Add recording'}
+$('hear').onclick=async()=>{const id=L[at].id;try{if(L[at].id!==id)return;$('player').src=local[id];$('player').hidden=false;$('hear').hidden=true;$('player').play().catch(()=>{})}catch(e){say('It couldn’t be loaded')}finally{$('hear').textContent='Listen to it'}};
+$('add').onclick=()=>$('one').click();$('many').onclick=()=>$('lot').click();
+$('one').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const here=L[at].id,id=nameOf(f)||here,b=$('add');b.disabled=true;b.textContent='Saving …';const q=row(f),ok=await one(f,id,q);b.disabled=false;if(ok){say(id===here?'Got it':'Got it, filed under '+id);if(id===here&&L[at].id===here)go(next(),true);else show()}else{say(q.d.textContent);show()}};
+$('lot').onchange=e=>{const f=[...e.target.files];e.target.value='';lot(f)};
+let over=0;addEventListener('dragenter',e=>{e.preventDefault();if(base){over++;$('drop').classList.add('over')}});addEventListener('dragover',e=>e.preventDefault());addEventListener('dragleave',()=>{if(--over<=0){over=0;$('drop').classList.remove('over')}});
+addEventListener('drop',e=>{e.preventDefault();over=0;$('drop').classList.remove('over');if(base&&e.dataTransfer.files.length)lot([...e.dataTransfer.files])});
+addEventListener('beforeunload',e=>{if(busy)e.preventDefault()});
+base=true;$('drop').hidden=$('add').hidden=false;$('name').hidden=true;
+$('all').onclick=e=>{const b=e.target.closest('button'),li=e.target.closest('li');if(!b||!li)return;const i=+li.dataset.i;if(b===li.firstElementChild)go(i,true);else copy(L[i].paste,'Line')};
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy,'Text'));
+const start=()=>{at=Math.max(0,L.findIndex(l=>!done[l.id]));show()};start();
+
+}
+</script>
+</body>
+</html>

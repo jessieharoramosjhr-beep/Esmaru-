@@ -150,6 +150,10 @@ HH.photo16 = (() => {
   /* people the island has no villager for just now, by the name the story gives them. [who they are made as, age, sex, what makes them so] */
   const PALE = { fat: .01, fit: .06, hair: { style: 'bob', col: 0 }, skinRGB: [.72, .668, .604], storyWear16: 'Aulinai', islandBorn115: true, hhOriginalAge: 19 };
   const ROLE = M.roles = { 'Aulinai': [19, 'f', PALE, 91601, 3248], 'Aulinai before': [19, 'f', Object.assign({}, PALE, { before16: true, skinRGB: undefined }), 91602], 'Ralena young': [32, 'f', { castId: 'orig.mira-vale', hhOriginalAge: 32 }, 91603], 'Halen Reed': [46, 'm', { storyWear16: 'Halen Reed', islandBorn115: true }, 91604] };
+  // A fresh island can lack both villagers, or list them as Juana and Ana.
+  // Keep the named studio roles on the same bodies as the woodland scene.
+  ROLE.Hesa = [24, 'f', { castId: 'orig.two1125-hesa', hair: { style: 'wavy', col: 0 } }, 91605];
+  ROLE.Tavi = [21, 'f', { castId: 'orig.two1125-tavi', hair: { style: 'bun', col: 0 } }, 91606];
   const ALIAS = M.alias = { 'Mateo': 'player', 'Ralena': 'Mira Vale' }, DN = {};
   /* the same body every time the studio opens (rolled anew, her arms came out up to eight centimetres shorter and a hand no longer lay where the picture had put it): the fifth number of a role is what it is rolled from */
   const rolled = (n, f) => { const r0 = Math.random; let a = n >>> 0; Math.random = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; try { return f(); } finally { Math.random = r0; } };

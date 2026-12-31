@@ -53,9 +53,12 @@
 | [docs/scripts/lisuna/day-02/the-long-way/dialogue.md](../../scripts/lisuna/day-02/the-long-way/dialogue.md) | 10862 |
 | [docs/scripts/lisuna/day-02/the-long-way/elevenlabs.md](../../scripts/lisuna/day-02/the-long-way/elevenlabs.md) | 27336 |
 | [docs/scripts/lisuna/day-02/the-sisters-free-on-paper/Esmaru_The_Sisters_Free_on_Paper_Playable_Scene_and_Codex_Brief.docx](../../scripts/lisuna/day-02/the-sisters-free-on-paper/Esmaru_The_Sisters_Free_on_Paper_Playable_Scene_and_Codex_Brief.docx) | 2887859 |
-| [docs/scripts/lisuna/day-02/the-sisters-free-on-paper/README.md](../../scripts/lisuna/day-02/the-sisters-free-on-paper/README.md) | 3436 |
+| [docs/scripts/lisuna/day-02/the-sisters-free-on-paper/Free-on-Paper.html](../../scripts/lisuna/day-02/the-sisters-free-on-paper/Free-on-Paper.html) | 44370 |
+| [docs/scripts/lisuna/day-02/the-sisters-free-on-paper/README.md](../../scripts/lisuna/day-02/the-sisters-free-on-paper/README.md) | 6515 |
 | [docs/scripts/lisuna/day-02/the-sisters-free-on-paper/castilian-sounds.md](../../scripts/lisuna/day-02/the-sisters-free-on-paper/castilian-sounds.md) | 7885 |
-| [docs/scripts/lisuna/day-02/the-sisters-free-on-paper/dialogue.md](../../scripts/lisuna/day-02/the-sisters-free-on-paper/dialogue.md) | 6241 |
+| [docs/scripts/lisuna/day-02/the-sisters-free-on-paper/dialogue.md](../../scripts/lisuna/day-02/the-sisters-free-on-paper/dialogue.md) | 6410 |
+| [docs/scripts/lisuna/day-02/the-sisters-free-on-paper/keilan-check.txt](../../scripts/lisuna/day-02/the-sisters-free-on-paper/keilan-check.txt) | 947 |
+| [docs/scripts/lisuna/day-02/the-sisters-free-on-paper/offer.scene.json](../../scripts/lisuna/day-02/the-sisters-free-on-paper/offer.scene.json) | 1617 |
 | [docs/scripts/lisuna/day-02/the-sisters/Esmaru_The_Sisters_Playable_Scene_and_Codex_Brief.docx](../../scripts/lisuna/day-02/the-sisters/Esmaru_The_Sisters_Playable_Scene_and_Codex_Brief.docx) | 4616288 |
 | [docs/scripts/lisuna/day-02/the-trade/README.md](../../scripts/lisuna/day-02/the-trade/README.md) | 9117 |
 | [docs/scripts/lisuna/day-02/the-trade/castilian-sounds.md](../../scripts/lisuna/day-02/the-trade/castilian-sounds.md) | 3612 |

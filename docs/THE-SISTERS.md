@@ -1,8 +1,118 @@
 # Lisuna · The Sisters | Day 2 handoff
 
+## 98 · Free on Paper · gameplay/sisters-free-on-paper
+
+### Release 1.14.94 · tasks 98 and 09
+
+Select the notary’s letters of freedom at the first oar for the voiced route. The other answer keeps the original encounter. A save keeps its route. The branch used 97 during development. On the shared tracker, 97 belongs to the shore.
+
+[Hesa and Tavi](../qa/sisters-look/5-together.jpg) · [Hand offer](../qa/sisters-free/S06.png) · [Confrontation](../qa/sisters-free/S12.png) · [Held encounter](../qa/sisters-wood/S06.png) · [Seated fit](../qa/sisters-look/10-seated.jpg)
+
+The December 26 bundle at fe15533 supplied the two bodies, hair, gowns and source definitions. We kept the current clothing renderer and Mateo’s changes. Hesa wears blue with an apron and plaited waves. Tavi wears red with a low bun. Both retain their story names, ages, voices and relationships. The mobile setting can replace each model at a distance.
+
+Studio worked well for the camera and timed steps. The [S06 rehearsal](scripts/lisuna/day-02/the-sisters-free-on-paper/offer.scene.json) includes six timed takes. The game handles the choice, camera clearance on a slope, the pursuit and retries. For future work, match batch uploads by speaker and full cue before considering the first number in a filename. A lightweight preview for just the current cast and shot would cut time on software renderers.
+
+Release checks include both woodland routes on a virtual Xbox pad, the opening question, First Light, The Dark Path, the model lab, all 65 files decoded, 25 Keilan readings, Lisuna’s days, legacy slots, voice interruption, music playback, Story, Eagle Eye, Smooth Frame and Dragon Tree. Graphics tests used Chromium with software rendering. The tree test used sampled paints for collision and views, and the default quality for its desktop range assertion. Physical phones and an accent review by a native speaker remain unverified.
+
+### Development log
+
+Jessie requested the freed woods encounter on 31 December. Use Studio for staging and code for the playable choices. Preserve the held route.
+
+- 2026-12-31 02:45 UTC · Claimed. Read the script and original controller. Next check the choice timing, stage the offer and test both routes.
+
+- 2026-12-31 02:49 UTC · Both scripts routed from the first-oar answer. Studio built S06 blocking, render pending. Build, syntax and sisters-wood simulations pass on both routes. Next run the browser pad, check the hand and camp, and add individual memories. No recorded dialogue found.
+
+- 2026-12-31 02:53 UTC · e58ffb2 on the work branch. Jessie requested the complete voice sheet with exact sounds on every Copy button. All 25 Keilan sentences pass both checks against literal readings. Use Eleven v4, one file per cue. Next verify the drop box and saved takes. Studio export succeeded, still render slow, browser pad pending.
+
+[Recording instructions and scene builder file](scripts/lisuna/day-02/the-sisters-free-on-paper/README.md) · [65 exact-sound cards](scripts/lisuna/day-02/the-sisters-free-on-paper/Free-on-Paper.html)
+
+- 2026-12-31 02:58 UTC · Free on Paper · [65 voice cards and recording instructions](scripts/lisuna/day-02/the-sisters-free-on-paper/README.md). Use Eleven v4, copy the tagged IPA, save by cue, drop recordings onto the page, download and return the ZIP. Still needs audio. All Copy buttons, persistence and ZIP passed in Chromium. Build and both route simulations pass. Studio blocking saved, standalone render stalled. Browser pad reached S04. Check framing and S06 next.
+
+- 2026-12-31 03:56 UTC · All 65 voice takes are in, supplied by Jessie: Lisuna 15, Hesa 17, Tavi 16, Gil 17, in `game/audio/voice/`, with lengths and directions in each CREDITS.md. Every file decodes, is 44.1 kHz mono MP3, is not silent and has no duplicate. The words and accent were not checked by ear in this step. Not wired in, offline manifest not rebuilt, no game test run. Next wire the takes into `055zzzn-wood-performance.js` and `055zzzm-sisters-wood.js` (README, step 4), then rebuild the offline manifest and test both routes. The browser pad and S06 framing notes above still stand.
+
+- 2026-12-31 04:00 UTC · Resumed from 9f3e9f3 with all 65 takes decoded. Merging 1.14.83 before wiring voices. Earlier pad reached confrontation but timed out retrying. Next test audio, the fallback camera and retry on both routes.
+
+- 2026-12-31 04:05 UTC · All 65 MP3s connected by speaker and cue with recorded durations, preloading and mouth activity. Build, syntax and sisters-wood simulation pass. Controller run checking live sound, camera and retry after the earlier timeout. Regression suite pending.
+
+- 2026-12-31 10:21 UTC · Resumed. 65 voice checks, 25 Keilan sentences, Lisuna days, open days and score passed. Live audio plays. Pad retry still stalled at Mission failed. Tree fixture missed title, story interrupted. Integrate 1.14.91, verify latest title flow and rerun.
+
+- 2026-12-31 10:22 UTC · Merged code from 1.14.91. Reapplying the scene brief pages, checking retry and the camera on the hill, then running regressions.
+
+- 2026-12-31 10:24 UTC · Merged ed8dcf0 with the 65 voices and preserved the newer brief pages. First 1.14.92 build, syntax, voice coverage and both story simulations pass. Adjusted close-up and hand angles. Checking retry in Chromium before the four regression runs.
+
+### Studio and the recordings
+
+The S06 rehearsal gave us the two footfalls at 0.68 and 1.28 seconds and the 43° lens. On this software renderer Studio took about 117 seconds to start. Authoring and export were quick once open. A standalone render stalled for over five minutes. That measurement was before live changes on main. For this branching encounter use the island for collision, hands, save state and choices.
+
+Studio can record, drop or batch-attach voice files. In source/studio/07-scene.js the first number in a filename can be the scene number. Match a stem like gil_paper_s07_44 to S07.44 plus the speaker, and show duplicates and unassigned cues before applying. Preview the selected branch with a low-detail first frame. The runtime uses the exact stem, recorded length and the island mixer. S10.60 stays centered. Missing audio leaves the captions and timing intact.
+
+- 2026-12-31 10:28 UTC · 1bb25a5 plus exact pause tests and Tavi reaching for the sewn letter. Five local suites pass. Pad retry was blocked by skipped cinematic stage passes in the test harness. Fixed the harness and queued another run. Story regression in progress. Studio feedback above the earlier notes.
+
+- 2026-12-31 10:32 UTC · ce6a9be. Story passed including freedom notices, controller, branch and save. FFmpeg decoded all takes and detected signal. Lengths within 50 ms of credits. Scene controller running, then held route and regressions. No ElevenLabs voice ID in the Hesa sample.
+
+- 2026-12-31 10:37 UTC · 2011267. Confirmed live first call and hand shot, corrected close-up aim. Jessie requests models now. Recovered Hesa and Tavi from handoff/2026-12-26/sisters/sisters.bundle at fe15533. Bring the character, hair and gown files forward without replacing the current coat and cloth engine.
+
+- 2026-12-31 10:42 UTC · Recovered Hesa and Tavi from the cast handoff. Their own faces, skin, hair and gowns now load for both routes. Eight mobile textures built and file checks passed. Checking the new cast on screen.
+
+- 2026-12-31 10:46 UTC · Saved the body, hair and gown sources with model briefs and inventory. The draw test now checks the actor, hair and clothes in the close shots. Story and both controller routes passed before the model change. Eagle Eye is running before the cast and replay checks.
+
+- 2026-12-31 10:48 UTC · 3148f01c. Eagle Eye passed all three levels, the save and page checks. Added notes to the crew, hands, eyes, clothing and phone work. Lab identifies both sisters and Soren. Waiting for draw, distance and wardrobe checks before the voiced replay.
+
+- 2026-12-31 10:51 UTC · 28ce7281. Lab confirms both complete new bodies, hands and hairstyles draw without their old skins. The colour checks, both gown manifests, all eight compressed textures, 65 recorded takes and woods logic passed. Full-body sheets and voiced controller test next.
+
+- 2026-12-31 10:54 UTC · c7611205. Added optional lab warm-up limit for software rendering. Current full run is still drawing the comparisons. Main advanced to 8bf6f9c4 with weather marks. Merge those changes before testing the voiced replay.
+
+- 2026-12-31 18:02 UTC · 51c2ff5c. Merged weather release 8bf6f9c4, rebuilt 1.14.93 and checked syntax. The earlier lab stopped with the workspace after both model checks passed. Replaying Free on Paper, then checking the full sheets and controller regressions.
+
+- 2026-12-31 18:05 UTC · 0e5d0cd0. Studio now knows Hesa and Tavi on a fresh island. Added the six timed S06 voices to the Studio file. Build, syntax, both studio roles, 65 decoded takes, 25 Keilan lines, old saves and scene logic passed. Voiced replay is rendering.
+
+- 2026-12-31 18:08 UTC · 9adaa3a1. The live reach and paper shots drew both sisters, both hairstyles and both gowns, including Tavi seated in red. Saved the call, paper and hand pictures in qa/sisters-free. Continue through pursuit, retry and the lab.
+
+- 2026-12-31 18:10 UTC · d50fb5c1. Voiced freed controller run passed contact, concealment, follow, confrontation, death and retry on the weather build. Added the last three pictures. See [both sisters](../qa/sisters-free/S12.png) and [the offer](../qa/sisters-free/S06.png). Character lab running, held route queued.
+
+- 2026-12-31 18:14 UTC · 2ac9ec1c. Checked the [cast from four angles and walking](../qa/sisters-look/4-whole.jpg). Hesa wears blue and an apron with plaited waves. Tavi wears red with a low bun. Checking distance, reloading and seated poses next.
+
+- 2026-12-31 18:18 UTC · de230a84. Distance, fallback, mobile reload and gowns passed. The arm check failed at 15 to 25 degrees. The test now asks for neutral arms and the standing solver uses each fitted body’s clearance instead of the old skirt. Build and scene logic passed. Lab rerun queued, then controller regressions.
+
+- 2026-12-31 18:22 UTC · fe9d1d4d. The lab verified the skirt shader and both seated heights but exposed clipping in the later slump16 pose. Fitted gowns now use the lower knees from bowls16. Rebuilt and checked syntax. Repeating the arm check and then the seated pictures.
+
+- 2026-12-31 18:25 UTC · 2482d0ef. The neutral arm rerun passed at 8.6 and 12.1 degrees for Hesa and 6.1 and 10.4 for Tavi. Distance fallback, simulated phone release and reload, and page checks passed. Seated close-ups running, then the remaining regression queue.
+
+- 2026-12-31 18:28 UTC · d30af188. Both [seated views](../qa/sisters-look/10-seated.jpg) now cover the knees. Both model checks, neutral arms and page checks passed again. The earlier lab failure is resolved. Smooth Frame and Dragon Tree next.
+
+- 2026-12-31 18:33 UTC · d4bcf314. Smooth Frame failed three scaler checks with my low-quality setting, which caps the range at 0.60 to 0.65. Retrying at the default quality after Dragon Tree with the same assertions. Fixed steps, phone shadows and page checks passed.
+
+- 2026-12-31 18:37 UTC · ecb7a8d4. Dragon Tree reached the spring on island 905357006 and is painting the warm-up frames. The alternate graphics profile for the next scaler run restores the normal resolution range. No new game edits.
+
+- 2026-12-31 18:42 UTC · 3fd9ddbe. The tree, light and retired scan checks passed. The software renderer needs minutes for six frames. Added FULL=0 to test the incremental builder between GPU paints, preserving every assertion, controller walk and camera capture. Use this if the full run times out.
+
+- 2026-12-31 18:46 UTC · 38ee0556. Full-tree rendering timed out during near-mesh preparation. The normal quality test now reports a 60 to 100 percent scale range and passed the pixel ratio check. Sampled tree retry queued, followed by the story tests.
+
+- 2026-12-31 18:49 UTC · a6a87e59. Smooth Frame passed all checks with normal quality. Main now uses 97 for the shore. Free on Paper continues as 98 and preserves that claim. Integrating the shared movement release as 1.14.94 while the tree retry runs.
+
+- 2026-12-31 18:50 UTC · 9e0439ed. Integrated 600df056 with the shoreline claim and village movement intact. 1.14.94 builds, both role checks, six Studio lines, 65 voices, both woods routes and old saves pass. Dragon Tree is testing its near model, then story regressions.
+
+- 2026-12-31 18:54 UTC · 8bb23d98. All six tree shots, seven approach directions, 33 nearby collisions and strips passed. Low graphics draw distance was 15.3 m, below the desktop assertion. Retesting built at default quality. Restored the missing validation directory for the audio report. Story choice in progress.
+
+- 2026-12-31 18:59 UTC · 4e028c82. Audio report and held arrival passed. First Light passed testimony, reunion and save checks, then timed out reading the personal conversation at sisters-story.cjs line 140. Checking the current dialogue selector and the dark route.
+
+- 2026-12-31 19:03 UTC · 4875a27b. Dark Path passed the crew and family conversations, payments, songs and listening checks. First Light rerun now stages a nearby off-duty speaker and checks that the real conversation opened after loading. Gameplay safety checks unchanged. Held, full-quality tree construction and the final freed replay follow.
+
+- 2026-12-31 19:07 UTC · 0dd04c86. First Light passed all 12 groups after the fixture correction. The Dark Path passed all 14. Saved the First Light report. Checking the held cast at S06, then the desktop tree and final voiced route.
+
+- 2026-12-31 19:11 UTC · 11cde8b8. Held S06 drew both complete models and passed the controller retry. On this slope the held camera cut off Hesa’s face. Extended the existing fallback to that angle, rebuilt 1.14.94 and queued a new capture. Merged the latest 97 shoreline notes.
+
+- 2026-12-31 19:16 UTC · e18eda4b. The desktop Dragon Tree build passed distance, identical geometry, all three detail levels and page checks. The camera, collision and strip checks passed on low. Final controller replays running on the slope fix before publishing.
+
+- 2026-12-31 19:18 UTC · 4fddcf07. Final freed controller replay passed through the death retry. Merged the latest shore tracker with no game changes. The held camera retest is running. Inspect its S06 picture before publishing.
+
+- 2026-12-31 19:22 UTC · 27116257. The final held camera capture and retry passed with both sisters and their gowns. Release checks passed with the software settings and retests documented below.
+
+## Earlier notes
+
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
 
-## Freed version · script written 22 Dec, not built
+## Freed version · original planning notes from 22 Dec
 
 [Script and dialogue sheet](scripts/lisuna/day-02/the-sisters-free-on-paper/README.md)
 

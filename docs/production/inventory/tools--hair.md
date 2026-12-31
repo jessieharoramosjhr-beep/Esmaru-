@@ -29,6 +29,7 @@
 | [tools/hair/styles/half-tied-curls.py](../../../tools/hair/styles/half-tied-curls.py) | 17862 |
 | [tools/hair/styles/loose-long.py](../../../tools/hair/styles/loose-long.py) | 18117 |
 | [tools/hair/styles/loose-waves.py](../../../tools/hair/styles/loose-waves.py) | 32561 |
+| [tools/hair/styles/low-bun.py](../../../tools/hair/styles/low-bun.py) | 12120 |
 | [tools/hair/styles/pinned-braid.py](../../../tools/hair/styles/pinned-braid.py) | 13457 |
 | [tools/hair/styles/shear-crop.py](../../../tools/hair/styles/shear-crop.py) | 9461 |
 | [tools/hair/styles/shorn.py](../../../tools/hair/styles/shorn.py) | 5772 |
@@ -41,6 +42,7 @@
 | [tools/hair/styles/tied-back.py](../../../tools/hair/styles/tied-back.py) | 3646 |
 | [tools/hair/styles/tied-curls.py](../../../tools/hair/styles/tied-curls.py) | 6493 |
 | [tools/hair/styles/two-braids.py](../../../tools/hair/styles/two-braids.py) | 4992 |
+| [tools/hair/styles/waves-plaited-back.py](../../../tools/hair/styles/waves-plaited-back.py) | 25436 |
 | [tools/hair/styles/wound-knot.py](../../../tools/hair/styles/wound-knot.py) | 5796 |
 | [tools/hair/styles/young-beard.py](../../../tools/hair/styles/young-beard.py) | 25928 |
 | [tools/hair/tips.py](../../../tools/hair/tips.py) | 3046 |

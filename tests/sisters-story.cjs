@@ -48,8 +48,8 @@ const server = http.createServer((req, res) => {
     if(mode==='The Dark Path')await G("startCampaign70('darkPath')");
     else {
       assert.equal(await pad.choose(page,'The Story','#screen'),true,'controller could not start The Story');
-      await page.waitForSelector('#secondKnock');
-      await pad.press(page,pad.B);
+      await page.waitForSelector('#secondKnock',{timeout:150000});
+      await pad.asMateo(page);
       await page.waitForSelector('#screen [data-own16]');
       assert.ok(await pad.choose(page,'^No','#screen'),'choose the letters of freedom');
     }
@@ -135,8 +135,22 @@ const server = http.createServer((req, res) => {
     await G(`HH.sistersStory.personal(${t})`); await page.waitForTimeout(800);
     assert.equal(await page.evaluate(()=>HearthSoundtrack.status.scene),'sistersWithheld');
     await choose('later');
+    // After extLoad, crew can be on duty, reporting an incident or asleep.
+    // Arrange an off-duty speaker here, as for the sisters at the start.
+    const about=async name=>{
+      const result=await G(`(()=>{
+        const e=campaignPerson70(${JSON.stringify(name)});
+        if(!e)return {missing:true};
+        Object.assign(e,{x:P.x+2,y:P.y,z:P.z,hidden:false,flee:0,cop:null,ko72:null,brawl:null,_hhFight:null});
+        Object.assign(e.v,{sleeping:false,foe:null,report:null});
+        if(!safeSceneActor69(e))return {near:nearStoryActor69(e),hp:e.hp,danger:crossingDanger69(P.x,P.z),name:e.v.name};
+        HH.sistersStory.about(e);
+        return {id:CINE69.scene?.id};
+      })()`);
+      assert.equal(result.id,'sisters-about',name+' conversation '+JSON.stringify(result));
+    };
     for(const name of ['Battista','Fray Tomás','Inés']) {
-      await G(`(() => { const e=campaignPerson70(${JSON.stringify(name)}); e.x=P.x+2;e.y=P.y;e.z=P.z;e.v.sleeping=false;e.hidden=false;HH.sistersStory.about(e); })()`);
+      await about(name);
       assert.match(await page.locator('.sceneLine69').innerText(), /interpreter|letters|stop talking/); await choose('end');
     }
     console.log('PASS held/mixed-freedom gates, captivity score and crew reactions');
@@ -152,7 +166,8 @@ const server = http.createServer((req, res) => {
     assert(!/^sisters/.test(await page.evaluate(()=>HearthSoundtrack.status.scene)));
     console.log('PASS chosen/bargain marriage dialogue, music mute and scene exit');
     for(const name of ['Soren Moss','Tobin Moss']) {
-      await G(`(() => { CAMP70.two1125.ready=dayCount; const e=campaignPerson70(${JSON.stringify(name)});e.x=P.x+2;e.y=P.y;e.z=P.z;e.hidden=false;e.v.sleeping=false;HH.sistersStory.about(e); })()`);
+      await G('CAMP70.two1125.ready=dayCount');
+      await about(name);
       assert.match(await page.locator('.sceneLine69').innerText(), /carries.*words/);
       assert.match(await page.locator('.sceneLine69').innerText(), /mother argued/); await choose('end');
     }

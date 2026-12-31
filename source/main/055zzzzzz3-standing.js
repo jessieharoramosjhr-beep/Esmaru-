@@ -128,7 +128,13 @@ HH.stand16 = (() => {
      is opened: that frees more room, and it is what people with full skirts do. */
   function solveHang(D, M, Js, P) {
     const K = M.K, T = M.T; let best = 1e9, BA = .16, BB = .02, BL = .06, BF = .36;
-    for (let a = .087; a < .46; a += .0175) for (let b = 0; b <= a + .001; b += .026) for (let l = .03; l < .16; l += .04) for (let f = .27; f < .60; f += .055) {
+    // For the sisters the loaded skin already gives the angle down to
+    // the wrist, with sleeve allowance. The old kirtle is wider than that gown.
+    if (D.gownRoom16 != null) {
+      BA = D.gownRoom16 + .012;
+      BB = max(0, D.gownRoom16 - .025);
+      best = 0;
+    } else for (let a = .087; a < .46; a += .0175) for (let b = 0; b <= a + .001; b += .026) for (let l = .03; l < .16; l += .04) for (let f = .27; f < .60; f += .055) {
       const c = ((a - .125) / .05) * ((a - .125) / .05) * (a > .125 ? 1 : .6) + (b / .06) * (b / .06) * .5 + ((l - .05) / .05) * ((l - .05) / .05) * .5 + ((f - .31) / .09) * ((f - .31) / .09) * .55; if (c >= best) continue;
       let ok = 1; for (let s = 0; s < 2 && ok; s++) if (room(D, M, Js[s], s ? 1 : -1, a, b, l, f) < .004) ok = 0; if (!ok) continue; best = c; BA = a; BB = b; BL = l; BF = f;
     }
@@ -153,7 +159,7 @@ HH.stand16 = (() => {
     const M = D.body16 || (D.body16 = known(D)); if (!M) return null; if (!M.cloth && dn) addCloth(M, D, dn);
     let Q = D.hang16; if (Q) return Q; const Js = bones(D); Q = D.hang16 = { M, Js, O: rig97Origins(D), P: KIND.map(() => null), U: KIND.map(() => null), N: KIND.map(() => null) }; const P = new Float32Array(NK * 2); solveHang(D, M, Js, P); Q.P[0] = P; API.stats.solved++;
     /* what the older rules ask for when they want a clear arm (walking, talking): this body's own angle, less what the rig adds */
-    M.room = cl(M.hang.a + .012 - (D.mbS && !D.lisunaMesh ? HMB.ab : 0), 0, .30); return Q;
+    M.room = D.gownRoom16 ?? cl(M.hang.a + .012 - (D.mbS && !D.lisunaMesh ? HMB.ab : 0), 0, .30); return Q;
   }
   function pose(Q, D, k) { let P = Q.P[k]; if (P) return P; P = Q.P[k] = new Float32Array(Q.P[0]); try { if (API.dbg16) API.DBG = (s, g, n) => { ((Q.dbg = Q.dbg || [])[k] = Q.dbg[k] || [])[s] = { g: g.slice(), n: n.slice() }; }; SOLVE[KIND[k]](Q, D, P); API.DBG = null; if (NODK[k]) for (const q of ['U', 'N']) { const B = Q[q][k] = new Float32Array(P); NODA = q === 'U' ? NOD : -NOD; SOLVE[KIND[k]](Q, D, B); NODA = 0; } } catch (e) { fail(e); } return P; }
   const SOLVE = {};

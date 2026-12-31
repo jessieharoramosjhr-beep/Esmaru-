@@ -90,8 +90,8 @@
 | [source/main/055h-first-contact.js](../../../source/main/055h-first-contact.js) | 17051 |
 | [source/main/055i-the-claim.js](../../../source/main/055i-the-claim.js) | 16103 |
 | [source/main/055j-tide.js](../../../source/main/055j-tide.js) | 61002 |
-| [source/main/055k-peoples-looks.js](../../../source/main/055k-peoples-looks.js) | 17353 |
-| [source/main/055l-two-women.js](../../../source/main/055l-two-women.js) | 33803 |
+| [source/main/055k-peoples-looks.js](../../../source/main/055k-peoples-looks.js) | 19042 |
+| [source/main/055l-two-women.js](../../../source/main/055l-two-women.js) | 33761 |
 | [source/main/055m-sisters-story.js](../../../source/main/055m-sisters-story.js) | 19376 |
 | [source/main/055n-sisters-home.js](../../../source/main/055n-sisters-home.js) | 12539 |
 | [source/main/055o-captivity-and-personhood.js](../../../source/main/055o-captivity-and-personhood.js) | 11074 |
@@ -193,17 +193,17 @@
 | [source/main/055zzz6-lisuna-night.js](../../../source/main/055zzz6-lisuna-night.js) | 36536 |
 | [source/main/055zzz6z-hair-strands.js](../../../source/main/055zzz6z-hair-strands.js) | 22190 |
 | [source/main/055zzz6za-strand-hair.js](../../../source/main/055zzz6za-strand-hair.js) | 35890 |
-| [source/main/055zzz6zb-people-hair.js](../../../source/main/055zzz6zb-people-hair.js) | 8724 |
+| [source/main/055zzz6zb-people-hair.js](../../../source/main/055zzz6zb-people-hair.js) | 8823 |
 | [source/main/055zzz6zc-beards.js](../../../source/main/055zzz6zc-beards.js) | 19287 |
 | [source/main/055zzz6zd-old-body-light.js](../../../source/main/055zzz6zd-old-body-light.js) | 6134 |
 | [source/main/055zzz7-lisuna-body.js](../../../source/main/055zzz7-lisuna-body.js) | 30298 |
 | [source/main/055zzz7a-lead-skin.js](../../../source/main/055zzz7a-lead-skin.js) | 57187 |
-| [source/main/055zzz7b-people.js](../../../source/main/055zzz7b-people.js) | 30857 |
+| [source/main/055zzz7b-people.js](../../../source/main/055zzz7b-people.js) | 39446 |
 | [source/main/055zzz7c-cloth-look.js](../../../source/main/055zzz7c-cloth-look.js) | 89397 |
 | [source/main/055zzz7d-dress.js](../../../source/main/055zzz7d-dress.js) | 157767 |
 | [source/main/055zzz7e-hair-set.js](../../../source/main/055zzz7e-hair-set.js) | 9866 |
 | [source/main/055zzz7j-heirs-face.js](../../../source/main/055zzz7j-heirs-face.js) | 9008 |
-| [source/main/055zzz7k-wear.js](../../../source/main/055zzz7k-wear.js) | 70003 |
+| [source/main/055zzz7k-wear.js](../../../source/main/055zzz7k-wear.js) | 70019 |
 | [source/main/055zzz7l-mateo.js](../../../source/main/055zzz7l-mateo.js) | 45105 |
 | [source/main/055zzz7m-tailor.js](../../../source/main/055zzz7m-tailor.js) | 24681 |
 | [source/main/055zzz7n-beard.js](../../../source/main/055zzz7n-beard.js) | 82972 |
@@ -218,7 +218,7 @@
 | [source/main/055zzzA-title-camera.js](../../../source/main/055zzzA-title-camera.js) | 6645 |
 | [source/main/055zzzB-first-touch.js](../../../source/main/055zzzB-first-touch.js) | 8774 |
 | [source/main/055zzza-aulinai.js](../../../source/main/055zzza-aulinai.js) | 9044 |
-| [source/main/055zzzb-island-night.js](../../../source/main/055zzzb-island-night.js) | 73510 |
+| [source/main/055zzzb-island-night.js](../../../source/main/055zzzb-island-night.js) | 73572 |
 | [source/main/055zzzc-lisuna-days.js](../../../source/main/055zzzc-lisuna-days.js) | 105459 |
 | [source/main/055zzzd-the-bite.js](../../../source/main/055zzzd-the-bite.js) | 21577 |
 | [source/main/055zzzd1-heed.js](../../../source/main/055zzzd1-heed.js) | 2588 |
@@ -230,8 +230,8 @@
 | [source/main/055zzzj-lisuna-voice.js](../../../source/main/055zzzj-lisuna-voice.js) | 7762 |
 | [source/main/055zzzk-birthday.js](../../../source/main/055zzzk-birthday.js) | 56349 |
 | [source/main/055zzzl-ralena-memory.js](../../../source/main/055zzzl-ralena-memory.js) | 65794 |
-| [source/main/055zzzm-sisters-wood.js](../../../source/main/055zzzm-sisters-wood.js) | 24640 |
-| [source/main/055zzzn-wood-performance.js](../../../source/main/055zzzn-wood-performance.js) | 12641 |
+| [source/main/055zzzm-sisters-wood.js](../../../source/main/055zzzm-sisters-wood.js) | 36896 |
+| [source/main/055zzzn-wood-performance.js](../../../source/main/055zzzn-wood-performance.js) | 18736 |
 | [source/main/055zzzo-phone-faces.js](../../../source/main/055zzzo-phone-faces.js) | 11135 |
 | [source/main/055zzzp-open-days.js](../../../source/main/055zzzp-open-days.js) | 9906 |
 | [source/main/055zzzq-ship-watch.js](../../../source/main/055zzzq-ship-watch.js) | 7546 |
@@ -262,7 +262,7 @@
 | [source/main/055zzzzq-two-steps-out.js](../../../source/main/055zzzzq-two-steps-out.js) | 66334 |
 | [source/main/055zzzzr-first-body.js](../../../source/main/055zzzzr-first-body.js) | 9067 |
 | [source/main/055zzzzs-whistle-heard.js](../../../source/main/055zzzzs-whistle-heard.js) | 7605 |
-| [source/main/055zzzzt-the-days-after.js](../../../source/main/055zzzzt-the-days-after.js) | 54326 |
+| [source/main/055zzzzt-the-days-after.js](../../../source/main/055zzzzt-the-days-after.js) | 54459 |
 | [source/main/055zzzzu-water-food.js](../../../source/main/055zzzzu-water-food.js) | 16720 |
 | [source/main/055zzzzv-bite-night.js](../../../source/main/055zzzzv-bite-night.js) | 20644 |
 | [source/main/055zzzzw-hand-motion.js](../../../source/main/055zzzzw-hand-motion.js) | 8668 |
@@ -309,7 +309,7 @@
 | [source/main/055zzzzzz-himal.js](../../../source/main/055zzzzzz-himal.js) | 50666 |
 | [source/main/055zzzzzz1-stride.js](../../../source/main/055zzzzzz1-stride.js) | 107982 |
 | [source/main/055zzzzzz2-cloth-on-legs.js](../../../source/main/055zzzzzz2-cloth-on-legs.js) | 12189 |
-| [source/main/055zzzzzz3-standing.js](../../../source/main/055zzzzzz3-standing.js) | 68761 |
+| [source/main/055zzzzzz3-standing.js](../../../source/main/055zzzzzz3-standing.js) | 69056 |
 | [source/main/055zzzzzz4-shots.js](../../../source/main/055zzzzzz4-shots.js) | 70388 |
 | [source/main/055zzzzzz5-every-landing.js](../../../source/main/055zzzzzz5-every-landing.js) | 12534 |
 | [source/main/055zzzzzz6-one-sea.js](../../../source/main/055zzzzzz6-one-sea.js) | 1989 |
@@ -422,4 +422,4 @@
 | [source/main/055zzzzzzzzz-rabbit.js](../../../source/main/055zzzzzzzzz-rabbit.js) | 14657 |
 | [source/main/055zzzzzzzzzz-deer.js](../../../source/main/055zzzzzzzzzz-deer.js) | 10372 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1223 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 191755 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 192040 |

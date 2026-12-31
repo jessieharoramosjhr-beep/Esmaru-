@@ -231,6 +231,21 @@
 8,
 1398304
 ],
+"people/hesa-bend": [
+"d8b0c87efb252a3d",
+8,
+349716
+],
+"people/hesa-body": [
+"3d8959aebec90624",
+8,
+349716
+],
+"people/hesa-skin": [
+"b0a186dbecc8f818",
+8,
+349716
+],
 "people/ivo-reed-bend": [
 "3a426c31213a143d",
 8,
@@ -411,6 +426,21 @@
 8,
 349716
 ],
+"people/tavi-bend": [
+"a7da9539fea6e83c",
+8,
+349716
+],
+"people/tavi-body": [
+"9fe8902805679294",
+8,
+349716
+],
+"people/tavi-skin": [
+"eb8022fe642b66b7",
+8,
+349716
+],
 "people/toma-fen-bend": [
 "3880fe9a897953ef",
 8,
@@ -461,6 +491,11 @@
 6,
 2497872
 ],
+"wear/hesa-day-fold": [
+"ef65ad07547ceb93",
+8,
+1398304
+],
 "wear/mateo-day-fold": [
 "daad8339aa5a80e5",
 6,
@@ -470,6 +505,11 @@
 "cee461f4dd39ba11",
 6,
 2497872
+],
+"wear/tavi-day-fold": [
+"7ab6d91875e06860",
+8,
+1398304
 ]
 }
 }

@@ -79,10 +79,18 @@ const LOOKS1125 = {
   const undertone = u => (stir(u + ':u1') - stir(u + ':u2')) * 1.15;
   const seen16 = new WeakSet(); /* people looked at since this world was loaded */
   /* the named islanders keep the skin, hair and eyes their file gives them */
-  function castLook(e, d) { try { const id = d.castId || e.v.castId112, s = e.v.native63 && id && CAST_SPEC112[id]; return s && s.dna && s.dna.skinRGB && !d.cann ? s.dna : null; } catch (_) { return null; } }
+  /* Hesa and Tavi (055l) have no such file: these are the colours of their own models (055zzz7b), a step darker as for everyone who has one, because this
+     body is drawn lighter than those. So neither of them changes colour when you walk up to her. One is the deeper brown, her hair up; the other's hangs. */
+  const KIN16 = { 'orig.two1125-tavi': { skinRGB: [.325, .207, .131], hair: { col: 0, style: 'bun' }, eye: 0, freckles: 0 }, 'orig.two1125-hesa': { skinRGB: [.384, .250, .163], hair: { col: 0, style: 'long' }, eye: 0, freckles: 0 } };
+  /* and the old clothes in the colours of the gowns sewn for them (055zzz7k): far off, and once they are long dead, the old body is drawn, and her dress must not change with it */
+  const gown = (d, older) => { let wool = older ? 6 : 4;
+    try { if (!older) { const c = KIN16[d.castId].skinRGB, skin = skinCol(Object.assign({}, d, { skinRGB: c, skin: ramp(c) })); wool = [WD.saya, culDye('#7d1119', 'Deep madder'), culDye('#c92518', 'Red madder')].find(c => cp8Dye(DYES[c], skin) === DYES[c]) ?? 4; } } catch (_) {}
+    d.out = d.out || {}; for (const k of ['everyday', 'work', 'feast', 'cold', 'sleep']) d.out[k] = Object.assign({}, d.out[k] || d.out.everyday, { top: 'kirtle', topC: wool, linenSleeves: true, sleeves: 'long', bottom: 'skirt', botC: wool, head: 'none', belt: true, shoes: 'boots', shoeC: 2, apron: older, accC: older ? 11 : 2, cloak: false, auto: 0 });
+    d.wear120 = null; d.gown16 = 1; };
+  function castLook(e, d) { try { const id = d.castId || e.v.castId112, k = KIN16[id]; if (k) return d.cann ? null : k; const s = e.v.native63 && id && CAST_SPEC112[id]; return s && s.dna && s.dna.skinRGB && !d.cann ? s.dna : null; } catch (_) { return null; } }
   function keep(d, C) {
-    seen16.add(d); const same = Array.isArray(d.skinRGB) && d.skinRGB.every((v, i) => Math.abs(v - C.skinRGB[i]) < .004); d.look1125 = 'cast'; if (same) return false;
-    d.skinRGB = C.skinRGB.slice(); d.skin = ramp(d.skinRGB); if (C.hair && C.hair.col != null) d.hair = Object.assign({}, d.hair || {}, { col: C.hair.col }); if (C.eye != null) { d.eye = C.eye; d.eye2 = -1; } if (C.freckles != null) d.freckles = C.freckles;
+    seen16.add(d); if (KIN16[d.castId] === C && !d.gown16) { gown(d, d.castId === 'orig.two1125-hesa'); d._v = (Number(d._v) || 0) + 1; } const same = Array.isArray(d.skinRGB) && d.skinRGB.every((v, i) => Math.abs(v - C.skinRGB[i]) < .004); d.look1125 = 'cast'; if (same) return false;
+    d.skinRGB = C.skinRGB.slice(); d.skin = ramp(d.skinRGB); if (C.hair && C.hair.col != null) d.hair = Object.assign({}, d.hair || {}, { col: C.hair.col }, KIN16[d.castId] === C ? { style: C.hair.style } : null); if (C.eye != null) { d.eye = C.eye; d.eye2 = -1; } if (C.freckles != null) d.freckles = C.freckles;
     d._v = (Number(d._v) || 0) + 1; return true; }
   /* a world saved while the islanders were drawn lighter: each keeps their own place between lightest and darkest, in the brown range */
   function older(e, d) {

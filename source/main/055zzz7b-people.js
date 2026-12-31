@@ -19,7 +19,7 @@
    ===================================================================================================================== */
 const PEOPLE16 = (() => {
   const LS = LEADSKIN16, api = { on: true, err: null, draws: 0, far: 0, last: null, sets: new Map() }, root = 'characters/people/';
-  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen', 'aulinai', 'aulinai-before', 'gil', 'halen-reed', 'avela', 'ralena-sister', 'sisters-husband', 'raider']); api.own = OWN;
+  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen', 'aulinai', 'aulinai-before', 'gil', 'halen-reed', 'avela', 'ralena-sister', 'sisters-husband', 'raider', 'hesa', 'tavi']); api.own = OWN;
   /* Whoever wears a dress sewn for them (tools/people/dress.py), not one cut at run time by GARB16. Aulinai (Jessie, 25 Dec 2026: "Have her wear the Same outfit as [Lisuna] but in Different
      color", "make sure the colors still make sense, and she has slight variations, and tears that lisuna doesn't have"): Lisuna's own dress carried to her body, over the other shoulder; soot-dark
      hide, sun-bleached palm, ochre pattern, a sea shell; torn, and nobody left to mend it. The brown Aulinai of the flashbacks has it whole. Missing file: GARB16 dresses her as before */
@@ -30,6 +30,15 @@ const PEOPLE16 = (() => {
   const holds = () => low() || (() => { try { return iosGpu131 || (navigator.deviceMemory || 8) <= 4 || matchMedia('(pointer:coarse)').matches; } catch (_) { return true; } })();
   let mine = null, swept = 0;
   api.range = () => low() ? 10 : 22;
+  /* Whose arms hang from the shoulder of the body they have now. The game reckons how far an arm must stand out from the thick garments of the old bodies (023, armSpace16): 25 to 35 degrees for
+     these two. Here it is measured on their own skin, down to the hands beside the hips, with 1.2 cm left for sleeve and gown; as for Mateo (055zzz7l, hang; Jessie, 25 Dec 2026). Only while the
+     new model is what is drawn: the old one far off keeps its own */
+  const HANG = new Set(['hesa', 'tavi']), LIMB = [0, 0, 9, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 9, 9, 9, 9, 9, 1, 1, 1, 1];
+  function hang(J, bin) {
+    const [at, size] = J.blocks.skin, u = new Uint8Array(bin, at, size), f = new Float32Array(bin, at, size >> 2), O = J.origins, st = .02, lo = O[19][1] - .18, N = Math.ceil((O[3][1] - lo) / st), T = new Float32Array(N), A = new Float32Array(N).fill(9);
+    for (let i = 0; i < size; i += 48) { const k = Math.floor((f[(i >> 2) + 1] - lo) / st); if (k < 0 || k >= N) continue; let b = 0; for (let j = 1; j < 4; j++) if (u[i + 24 + j] > u[i + 24 + b]) b = j; const p = LIMB[u[i + 20 + b]], x = Math.abs(f[i >> 2]); if (p === 1) { if (x < A[k]) A[k] = x; } else if (p === 0 && x > T[k]) T[k] = x; }
+    let r = .055; for (let k = 0; k < N; k++) { const y = lo + (k + .5) * st, d = O[3][1] - y, a = y < O[19][1] ? Math.abs(O[19][0]) - .028 : A[k]; if (d > .16 && a < 9 && T[k]) r = Math.max(r, (T[k] + .012 - a) / d); } return Math.min(.34, r);
+  }
   /* ---------- loading: a frame between uploads, so nobody's arrival is felt ---------- */
   const frame = () => new Promise(r => requestAnimationFrame(r));
   const image = u => ASTC1500.image(root + u);   /* pressed for the chip where it can be (000z) */
@@ -58,7 +67,7 @@ const PEOPLE16 = (() => {
         iris: J.iris.map(v => new Float32Array(v)), white: new Float32Array(J.white || [.43, .375, .315]), glint: J.glint || 0, irisR: J.irisR || 0, fill: J.fill || 0, tones: new Float32Array(J.tones) };
       const phone = low(); for (let i = 0; i < 3; i++) { await frame(); e.tex[i] = texture(ims[i], own ? small && (i === 1 || i === 2 && !ims[3]) : phone && i > 0); }
       e.bend = e.grain = null; for (let i = 3; i < 5; i++) if (ims[i]) { await frame(); e.tex.push(e[i > 3 ? 'grain' : 'bend'] = texture(ims[i], small, i > 3)); }
-      e.O = new Float32Array(78); J.origins.forEach((o, i) => e.O.set(o, i * 3)); e.Ox = null; if (J.helpers && J.helpers.length === 10) { e.Ox = new Float32Array(30); J.helpers.forEach((o, i) => e.Ox.set(o, i * 3)); } e.hands = null; if (own && J.dims) measure(e); e.state = 1;
+      e.O = new Float32Array(78); J.origins.forEach((o, i) => e.O.set(o, i * 3)); e.Ox = null; if (J.helpers && J.helpers.length === 10) { e.Ox = new Float32Array(30); J.helpers.forEach((o, i) => e.Ox.set(o, i * 3)); } e.hands = null; e.room = HANG.has(name) ? hang(J, bin) : null; if (own && J.dims) measure(e); e.state = 1;
     })().catch(x => { free(e); e.state = -1; api.err = String(x && x.message || x); });
     return e;
   }
@@ -163,6 +172,68 @@ const PEOPLE16 = (() => {
     return mine = e;
   };
   api.drop = () => { mine = null; };
+  HH.on('drawHumanMesh:before', function (dn, age, ok, eff) {      /* after PEOPLEHAIR16 has asked, before the pose is reckoned */
+    gown = null; if (!dn || dn.uid === undefined || !HANG.has(PEOPLEHAIR16.fileOf(dn))) return; const m = meshFor(dn, age, ok, eff); if (m && m.D) {
+      const D = m.D, room = mine ? mine.room : null;
+      // Standing caches the fallback body's arm clearance. Use a separate
+      // solution for the fitted gown, including on a return from long range.
+      if (D.gownRoom16 != room) {
+        if (room == null) {
+          D.fittedHang16 = D.hang16;
+          D.hang16 = D.distantHang16;
+        } else {
+          D.distantHang16 = D.hang16;
+          D.distantRoom16 = D.body16?.room;
+          D.hang16 = D.fittedHang16;
+        }
+        if (D.hang16) D.hang16.M.room = room ?? D.distantRoom16;
+        D.gownRoom16 = room;
+      }
+      D.armRoom16 = room;
+    }
+    if (mine) gown = dn;
+  }, { id: 'drawHumanMesh@people16arms', owner: 'claudeB', order: 900001 });
+  /* A story pose sets the shoulder and the elbow, for everybody alike; on these two bodies a hand could end inside the belly or the skirt. So once the bones stand, wrist and palm are looked up as the hips see them, and an
+     arm that is in there goes outward or forward, whichever is nearer, until the palm lies on the cloth. Only somebody in a wide skirt, only with her own model; the everyday walk is not touched (its arms hang free, `room`) */
+  let gown = null; api.gowned = dn => gown !== null && gown === dn;
+  function clear(A, s, w, side, la, lz, t) {      /* s, w: the bones of shoulder and wrist. True: the pose was changed */
+    const H = HM.w[0], W = HM.w[w], U = HM.w[s], sc = Math.hypot(H[4], H[5], H[6]) || 1, q = 1 / (sc * sc); let best = 9, x1 = 0, y1 = 0, z1 = 0;
+    for (let p = 0; p < 2; p++) {
+      const d = p * -.075, X = W[12] + W[4] * d - H[12], Y = W[13] + W[5] * d - H[13], Z = W[14] + W[6] * d - H[14], x = (X * H[0] + Y * H[1] + Z * H[2]) * q, y = (X * H[4] + Y * H[5] + Z * H[6]) * q, z = (X * H[8] + Y * H[9] + Z * H[10]) * q; if (y > .15 || y < -.6) continue;
+      const m = Math.min(0, y), e = Math.hypot(x / (.215 - .16 * m), z / (.178 - .12 * m)) / (y > 0 ? 1 - y : 1); if (e < best) { best = e; x1 = x; y1 = y; z1 = z; }
+    }
+    if (best > .985) return false; const m = Math.min(0, y1), a = .215 - .16 * m, b = .178 - .12 * m, dx = a * Math.sqrt(1 - Math.min(.98, z1 * z1 / (b * b))) - x1 * side, dz = b * Math.sqrt(1 - Math.min(.98, x1 * x1 / (a * a))) + z1, arm = Math.max(.2, Math.hypot(U[12] - W[12], U[13] - W[13], U[14] - W[14]) / sc);
+    /* outward, forward, or back when it belongs behind her; an upper arm that is turned in its shoulder (t) swings another way for the same angle */
+    let vx = 0, vz = 0; if (A[la] < -.1 && z1 > .02) vz = Math.min(.4, Math.max(.02, dz - 2 * z1)); else if (z1 > -.02 || dx < dz) vx = side * Math.min(.5 * arm, Math.max(0, dx)); else vz = -Math.min(.5 * arm, Math.max(0, dz));
+    const st = Math.sin(t), ct = Math.cos(t); A[la] -= (st * vx + ct * vz) / arm; A[lz] = (A[lz] || 0) + (ct * vx - st * vz) / arm; return true;
+  }
+  /* and who sits on the ground has knees before her: palm, wrist and forearm stay above the lap or beside the knee, and rest there */
+  function lap(A, el, w, side, la, lz, t) {
+    const H = HM.w[0], W = HM.w[w], E = HM.w[el], sc = Math.hypot(H[4], H[5], H[6]) || 1; let need = 0, up = 0, out = 0;
+    for (let p = 0; p < 3; p++) for (let i = 0; i < 2; i++) {
+      const d = p === 1 ? -.085 : 0, h = p === 2 ? .5 : 1, X = W[12] * h + E[12] * (1 - h) + W[4] * d, Y = W[13] * h + E[13] * (1 - h) + W[5] * d, Z = W[14] * h + E[14] * (1 - h) + W[6] * d, a = HM.w[7 + i * 2], b = HM.w[8 + i * 2], ux = b[12] - a[12], uy = b[13] - a[13], uz = b[14] - a[14], t = Math.max(0, Math.min(1, ((X - a[12]) * ux + (Y - a[13]) * uy + (Z - a[14]) * uz) / Math.max(1e-6, ux * ux + uy * uy + uz * uz))), x = X - a[12] - ux * t, y = Y - a[13] - uy * t, z = Z - a[14] - uz * t, l = Math.hypot(x, y, z) || 1e-6, n = (p === 2 ? .150 : .132) - l / sc;
+      if (n > need) { need = n; up = y / l; out = (x * H[0] + y * H[1] + z * H[2]) / (l * sc) * side; }
+    }
+    if (need < .006) return false; const U = HM.w[el - 1], arm = Math.max(.2, Math.hypot(U[12] - W[12], U[13] - W[13], U[14] - W[14]) / sc), k = Math.min(.45, need / arm); if (Math.abs(t) > .8) A[lz] = (A[lz] || 0) + side * k * 1.6; /* a forearm that lies across the knees is lifted as a whole */ else if (out > .55 && out > up) A[lz] = (A[lz] || 0) + side * k * 1.1; else A[la] += k * 1.1; return true;
+  }
+  /* Who sits on the ground sits with the shoes on it. The poses were made for legs of another length and the ankles went a hand deep into the sand, a stretched leg deeper. The bones are read as they stand, and the leg closes
+     further (folded under her), opens (stretched out), or the knee comes up (the foot before her). True: the pose was changed */
+  function seated(base, A) { const L = A.legs, H = HM.w[0]; return !!L && L.length > 3 && Math.abs(A.P0[1]) < .3 && (H[13] - base[13]) / (Math.hypot(H[4], H[5], H[6]) || 1) < .30; }
+  function shoes(base, A) {
+    const L = A.legs, H = HM.w[0], sc = Math.hypot(H[4], H[5], H[6]) || 1; let moved = false;
+    for (let i = 0; i < 2; i++) {
+      const T = HM.w[7 + i * 2], K = HM.w[8 + i * 2], F = HM.w[22 + i * 2], a = Math.hypot(T[12] - K[12], T[13] - K[13], T[14] - K[14]) / sc, b = Math.hypot(K[12] - F[12], K[13] - F[13], K[14] - F[14]) / sc, h = (T[13] - base[13]) / sc; let th = L[i * 2], tot = th + L[i * 2 + 1]; if (h - a * Math.cos(th) - b * Math.cos(tot) > .074) continue; moved = true;
+      if (tot < -.5) { tot = -Math.acos(Math.max(-.2, Math.min(1, (h - a * Math.cos(th) - .078) / b))); if (tot - th < -2.68) tot = th - 2.68; } else if (tot > .3) { tot = Math.acos(Math.max(-.2, Math.min(1, (h - a * Math.cos(th) - .078) / b))); if (tot > th - .06) { th = Math.min(1.62, tot + .06); tot = th - .06; } } else th = Math.acos(Math.max(-.92, Math.min(1, (h - .078 - b * Math.cos(tot)) / a)));
+      L[i * 2] = th; L[i * 2 + 1] = tot - th;
+    }
+    if (moved) A.plant = FREE; return moved;
+  }
+  const FREE = [0, 0];
+  if (typeof rig97Write === 'function') { const rig0 = rig97Write; rig97Write = function (base, L, D, dn, o, A) {
+    const r = rig0.apply(this, arguments); if (gown === null || dn !== gown || !o || !(o.pose117 || !o.fight && !(A.m > .2) && Math.max(A.lf || 0, A.rf || 0) > .45) || o.pose117 === 'back16' || (typeof freeArms16 === 'function' && freeArms16(o))) return r;
+    const low = seated(base, A); if (low && shoes(base, A)) rig0.apply(this, arguments); if (low) { for (let k = 0; k < 4; k++) { const l = lap(A, 4, 19, -1, 'la', 'lz', o._ly || 0), q = lap(A, 6, 21, 1, 'ra', 'rz', o._ry || 0); if (!l && !q) break; rig0.apply(this, arguments); } return r; }
+    for (let k = 0; k < 3; k++) { const l = clear(A, 3, 19, -1, 'la', 'lz', o._ly || 0), q = clear(A, 5, 21, 1, 'ra', 'rz', o._ry || 0); if (!l && !q) break; rig0.apply(this, arguments); }
+    return r; }; try { window.rig97Write = rig97Write; } catch (_) {} }
   /* her sculpted hands (055va), fitted to this person's wrists: hand after hand while they come nearer (055zzzzzzzk calls api.fitHands), or else the first time they are drawn */
   function hands(e, dn, age, ok, eff, D, ms) {
     if (e.fitting) return fitOn(e, ms); if (e.hands !== null || typeof HANDSKIN === 'undefined' || typeof BHANDS === 'undefined' || !BHANDS.on) return e.hands; e.hands = false;

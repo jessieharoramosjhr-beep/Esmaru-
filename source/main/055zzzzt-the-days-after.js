@@ -166,7 +166,9 @@ HH.stepsAfter16=(()=>{
   { const old=HH.two1125.lengua;HH.two1125.lengua=function(b){return b&&HH.two1125.rec(b)?.steps16?false:old.apply(this,arguments)} }
   // ---------- poses ----------
   // C117's own sit is a seat's height off the ground. Nobody out here has a seat.
-  const floorSit=(A,D)=>{A.P0[0]=D.legLen*.23;A.P0[1]=0;A.legs=[2.12,-2.26,2.0,-2.12];A.T1[0]=-.16;A.la=A.ra=.86;A.lf=A.rf=.72;A.lz=-.12;A.rz=.12};
+  // The fitted gowns cover the lap with knees low, as in bowls16.
+  const gownSit=[1.5,-2.3,1.42,-2.24];
+  const floorSit=(A,D)=>{A.P0[0]=D.legLen*.23;A.P0[1]=0;A.legs=D.gownRoom16!=null?gownSit:[2.12,-2.26,2.0,-2.12];A.T1[0]=-.16;A.la=A.ra=.86;A.lf=A.rf=.72;A.lz=-.12;A.rz=.12};
   Object.assign(C117_POSE,{
     ground16(A,D,k,t){floorSit(A,D);A.T1[0]=-.2+.012*sin(t*1.1);A.H1[0]=.04},
     bowls16(A,D,k,t){floorSit(A,D);A.legs=[1.5,-2.3,1.42,-2.24];A.T1[0]=-.12;A.la=.5;A.ra=.56;A.lf=.8;A.rf=.74;A.lz=-.02;A.rz=.02;A.H1[0]=.06+.02*sin(t*.7)},
