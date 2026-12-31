@@ -2,7 +2,7 @@
 
 The island’s own tongue, spoken by the Keilan. The oldest and deepest language in the game.
 
-**632 words.** [PDF for a phone](keilan.pdf) · [All the languages](README.md)
+**639 words.** [PDF for a phone](keilan.pdf) · [All the languages](README.md)
 
 ## How it works
 
@@ -104,6 +104,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **hirail** | sleeping mat |  |
 | **hisnehi** | sound | new root |
 | **hiva** | weep |  |
+| **hivakosu** | tamarisk, the tree that sweats salt drops ("weeping tree") | hiva (weep) + kosu (tree) |
 | **hivasu** | sad |  |
 | **hoinul** | slow |  |
 | **hoka** | carry |  |
@@ -167,6 +168,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **kaalan** | free, unheld; from kaala, to open |  |
 | **kaalavaana** | explanation (open speech) |  |
 | **kaavi** | day |  |
+| **kaaviveel** | jara, the pink rockrose of the pine wood, whose creased petals last one day ("day-cloth") | kaavi (day) + veel (cloth), as in huvaveel |
 | **kaimo** | love |  |
 | **kaimon** | spouse, partner |  |
 | **kaimoni** | a wedding; literally partner-making |  |
@@ -194,6 +196,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **keilatesen** | a hearthstone |  |
 | **keilun** | sword |  |
 | **keivami** | toasted barley meal, eaten stirred into milk or water (the settlers call it gofio, as on the Canaries) |  |
+| **keivamikosu** | faya, the tree whose dried berries are ground into the meal ("meal tree") | keivami (toasted meal) + kosu (tree) |
 | **keivu** | hot |  |
 | **keivun** | heart |  |
 | **kelnukan** | grandchild |  |
@@ -293,6 +296,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **likikatu** | the stalk of a flower (flower neck) |  |
 | **likikivo** | a bud (flower child) |  |
 | **likinule** | a petal (flower leaf) |  |
+| **likitemi** | sea lavender, whose papery flowers stay on when they are dead ("the flower that stays") | liki (flower) + temi (to remain) |
 | **lirel** | dusk |  |
 | **lireliki** | the cineraria, mauve in the shade (dusk flower) |  |
 | **lise** | medicine |  |
@@ -503,6 +507,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **silvu** | cold |  |
 | **silvuloska** | snow (cold ash) |  |
 | **sise** | salt |  |
+| **sisethauto** | salado, the silver bush behind the beach ("salt-hair") | sise (salt) + thauto (hair) |
 | **sisun** | face |  |
 | **sitel** | grass |  |
 | **siteluthe** | turf, sod (grass earth) |  |
@@ -577,6 +582,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **tesenliki** | the island alison, white on rock and wall (stone flower) |  |
 | **tesenlotun** | a dry stone wall (stone’s back) |  |
 | **tesenmiholo** | a heap of stones (stone hill) |  |
+| **tesenthilu** | the ruddy turnstone, the small shore bird that turns stones over ("stone-turner") | tesen (stone) + thilu (to twist, to turn), as in tesenkai, stone-clinger |
 | **tesenvaalu** | gravel (stone sand) |  |
 | **tesenveel** | moss (stone’s cloth) |  |
 | **tesumal** | ember lizard |  |
@@ -691,6 +697,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **venaho** | a shell (sea bone) |  |
 | **venaki** | downhill, seaward (used instead of compass points) |  |
 | **venakitha** | sea-marks: European writing (neutral) |  |
+| **venanule** | sea lettuce, the thick-leaved plant of the spray that sailors and islanders eat ("sea leaf") | vena (sea) + nule (leaf), as in venatamo |
 | **venatamo** | ship |  |
 | **venatemalos** | sea turtle ("sea stoneback") |  |
 | **venathathan** | coin | vena sea + thathan cowrie: the cowrie that came by sea |
@@ -1596,6 +1603,67 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **Sin keila tulmeon.** | Your hearth will go out. (no evidence ending: a curse) |
 | **Nuvetanli sin veesa kaalaon.** | The Pale will open your door. |
 | **Si tamoki ma nuveon.** | You will not come home. |
+
+### • The shore and the pine wood
+
+| Keilan | English |
+|---|---|
+| **Tesenthiluli sorosa aatha.** | There are turnstones at the shore. I see them. *The word is stone-turner: the small bird that looks under every stone.* |
+| **Tesenthilu tesen thilutha.** | The turnstone turns a stone. I see it. |
+| **Venanule molo.** | Eat the sea leaf. *Said to somebody who has been long on a ship.* |
+| **Vena venanule nomaruu.** | The sea gives sea leaf, as it always has. |
+| **Sisethauto velthen lise aaruu.** | Salt-hair is medicine for the wound. It has always been so. *Salt-hair is the silver bush behind the beach.* |
+| **Likitemi ma hentaruu.** | The flower that stays does not die. So the old ones say. *Its papery cups stay on the stem when the plant is dry.* |
+| **Hivakosu sise hivaruu.** | The weeping tree weeps salt. So the old ones say. *The tamarisk sweats salt out of its leaves.* |
+| **Kaaviveel kaavi aan alveruu.** | The day-cloth lives one day. So the old ones say. *The rockrose drops its petals by evening.* |
+| **Keivamikosu anai nomaruu.** | The meal tree gives food. So the old ones say. *The faya's dried berries are ground into the meal.* |
+
+### • The village: trees and flowers
+
+| Keilan | English |
+|---|---|
+| **Vosakosu tama aaruu.** | The blood tree is old. So it was always told. |
+| **Rotetami vosakosusa roma.** | Tie the gift cord to the blood tree. |
+| **Viikenkosu suunsa ma hentaruu.** | A pine does not die in a fire. It never has. |
+| **Iheliki! Ihel aikiltha.** | The rain flower! The rains have come. |
+| **Elaliki ela thasvaka.** | The water flower wants water. |
+| **Raho raholiki kaimoruu.** | The bee loves the bee flower. It always has. |
+| **Tesenliki tesenve vikatha.** | The stone flower is born out of the stone. |
+| **Keremi miloliki ma moloruu.** | A goat does not eat the star flower. None ever has. |
+| **Hauliki tamoki rosnun.** | Bring breath flower home. |
+| **Taarenliki taaren theketha.** | The sun flower is looking at the sun. |
+| **Lireliki humensa alvetha.** | The dusk flower lives where it is dark. |
+| **Volsenule! Ma kuthe.** | Burning leaf! Do not pick it. |
+| **Likikivo rimankul kaalonka.** | The bud will open tomorrow, I would say. |
+| **Suthumin likinule kuthiltha.** | The wind took the petals. |
+| **Likikatu huthin temitha.** | Only the stalk remains. |
+
+### • The village: work, fire and weather
+
+| Keilan | English |
+|---|---|
+| **Vaanalamulsa tithul.** | Sit in the speaking ring. |
+| **Si suunkosu hokilne?** | Did you carry firewood? |
+| **Suunathi vasta.** | Keep the ember. |
+| **Suun aikoruu.** | The fire comes. It always has. |
+| **Havunloska sin sisunsa aatha.** | There is soot on your face. |
+| **Kulenotan elakuleno nokutha.** | The potter is making a water jar. |
+| **Kivo kuleno kosviltha.** | A child broke the pot. |
+| **Lethesitel rosnun.** | Bring straw. |
+| **Keremikehel letheen aatha.** | The goatskin is dry. |
+| **Rovitami like aaka.** | The cord is weak, I would say. |
+| **Mavitesen naurol aatha.** | The quern is heavy. |
+| **Ne maviluthe nokontha.** | I will make flour. |
+| **Lisu tesenlotun kosviltha.** | The rain broke the wall. |
+| **Uluntesen rosnun.** | Bring field stones. |
+| **Kosukesa voi aane?** | Where is the axe? |
+| **Keremi voi aane?** | Where is the goat? |
+| **Keremitamosa aatha.** | In the pen. |
+| **Kulenokosvu lumi kesiltha.** | A sherd cut my foot. |
+| **Tamokeske uhuun aatha.** | The roof is wet. |
+| **Si tamothon silone?** | Do you hear the eaves drip? |
+| **Lumitesensa tole.** | Walk on the stepping stones. |
+| **Silvuloska! Theke!** | Snow! Look! |
 
 How the Originals’ names work is in [NAMES.md](../NAMES.md).
 
