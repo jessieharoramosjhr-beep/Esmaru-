@@ -13,9 +13,9 @@
    Research: docs/research/THROWING.md. How fast a stone leaves the hand falls with its weight (14.8 x kg^-0.15 m/s) [S]; phases of an overarm throw and their shares [S]; the islanders' stones and
    their dodging [S]; skipping: a flat stone, fast and at a low angle [S].
    Performance: nothing is allocated in a frame; a stone in the air asks who stands in its way, and only then. The hand is solved once a picture (HH.lift16).
-   Saves: throw16 { b: the stones carried, o: in hand, p: practice }. Optional. Off until its test has passed (30 Dec 2026): ?throw=on turns it on. */
+   Saves: throw16 { b: the stones carried, o: in hand, p: practice }. Optional. ?throw=off leaves it out. Test: tests/throwing.cjs. */
 HH.throw16 = (() => {
-  const L = HH.loose16, LIFT = HH.lift16, M = { on: !!(L && L.on && LIFT) && /[?&]throw=on/.test(location.search), err: null, st: { picked: 0, thrown: 0, hit: 0, dodged: 0, skips: 0, plop: 0, heard: 0, blocked: 0 }, last: null };
+  const L = HH.loose16, LIFT = HH.lift16, M = { on: !!(L && L.on && LIFT) && !/[?&]throw=off/.test(location.search), err: null, st: { picked: 0, thrown: 0, hit: 0, dodged: 0, skips: 0, plop: 0, heard: 0, blocked: 0 }, last: null };
   if (!M.on) return M; const bad = (w, e) => { M.err = w + ' ' + String(e && e.stack || e).slice(0, 300); };
   const { sin, cos, abs, sqrt, min, max, floor, hypot, exp, atan2, PI } = Math, G9 = 9.81, T = L.things, CAP = T.ST.length, ID4 = [0, 1, 2, 3, 4, 5, 6, 7].map(v => L.ID['stone' + v]), FLAT = [.8, 1, .15, 0, 1, .3, .6, .15] /* the third is round, the fourth is scoria, full of holes; then the beach stones, the first of them flat as a coin */;
   const ss = t => { t = t < 0 ? 0 : t > 1 ? 1 : t; return t * t * (3 - 2 * t); }, cl = (v, a, b) => v < a ? a : v > b ? b : v, ri = () => (Math.random() + Math.random() + Math.random() + Math.random() - 2) * .866 * 2 /* about a bell curve of width one */;
@@ -113,7 +113,7 @@ HH.throw16 = (() => {
 
   /* ============================ the hand ============================ */
   /* where the right hand is, from its own shoulder: to the right, up, ahead, in metres. One way for both views */
-  const H = { r: 0, u: 0, f: 0, lr: 0, lu: 0, lf: 0, tw: 0, lean: 0, leg: 0, bend: 0 }, NEAR = [.045, -.12, .43], HANG = [.05, -.47, .15], COCK = [.23, .17, -.22], MID = [.23, .50, .08], OPEN = [.09, .33, .46], END = [-.25, -.38, .36], mix = (a, b, k) => a + (b - a) * k;
+  const H = { r: 0, u: 0, f: 0, lr: 0, lu: 0, lf: 0, tw: 0, lean: 0, leg: 0, bend: 0 }, NEAR = [.055, -.035, .47], HANG = [.05, -.47, .15], COCK = [.23, .17, -.22], MID = [.23, .50, .08], OPEN = [.09, .33, .46], END = [-.25, -.38, .36], mix = (a, b, k) => a + (b - a) * k;
   const put = (a, b, k) => { H.r = mix(a[0], b[0], k); H.u = mix(a[1], b[1], k); H.f = mix(a[2], b[2], k); };
   function way(third) {
     const IDLE = third ? HANG : NEAR; H.tw = H.lean = H.leg = H.bend = 0; H.lr = -.03; H.lu = third ? -.52 : -.62; H.lf = third ? .05 : .04; const p = A.ph, t = A.t;
@@ -148,7 +148,7 @@ HH.throw16 = (() => {
   { const was = poseBones; poseBones = function (b, D, dn, a, m, t, o) { const r = was.apply(this, arguments); if (o && o.player63 && !o.viewmodel63 && !o.armsOnly63 && out && n) { const h = HM.w[21], x = h[12] - h[4] * .075 - P.x, y = h[13] - h[5] * .075 - P.y, z = h[14] - h[6] * .075 - P.z, s = sin(P.yaw), c = cos(P.yaw); HW[0] = x * c - z * s; HW[1] = y; HW[2] = x * s + z * c; hw = performance.now(); } return r; }; }
 
   /* ============================ the buttons ============================ */
-  let asking = false; const other = () => { if (tgtEnt && !tgtEnt.dead) return true; try { if (YPICK16.state().aimUse) return true; asking = true; const a = actionsFor(); if (a && a.length) return true; } catch (_) {} finally { asking = false; } return false; };
+  let asking = false; const other = () => { if (tgtEnt && !tgtEnt.dead) return true; try { if (YPICK16.state().aimUse) return true; asking = true; const a = actionsFor(); if (a) for (const v of a) if (!/^Look for tracks/.test(v.n || '')) return true; /* tracks can be looked for on any open ground: that alone does not keep a hand from a stone */ } catch (_) {} finally { asking = false; } return false; };
   function tryY() { if (A.ph === 'take') return true; if (!free() || A.ph || n >= MAX || fightNow111() || !find()) return false; if (Q.look ? tgtEnt && !tgtEnt.dead && hypot(tgtEnt.x - P.x, tgtEnt.z - P.z) < hypot(Q.x - P.x, Q.z - P.z) : other()) return false; return take(); }
   { const was = doUse; doUse = function () { if (tryY()) return; return was.apply(this, arguments); }; }
   if (typeof interact111 === 'function') { const was = interact111; interact111 = function (q, focusV) { if (!(focusV && q && q.v) && tryY()) return; return was.apply(this, arguments); }; }
