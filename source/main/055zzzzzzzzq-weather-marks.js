@@ -72,7 +72,7 @@ HH.marks16 = (() => {
 void main(){float k=.80+.45*iR.w,v=mix(8.4,1.15,uK.x)*k;vec3 p=mod(iR.xyz*uBx+vec3(uMv.x,-uMv.y*k,uMv.z)-uCam,uBx)-.5*uBx;if(uK.x>.5)p.xz+=vec2(sin(uT*(1.1+iR.w)+iR.x*40.),cos(uT*(.9+iR.z)+iR.y*40.))*.22;
  float d=max(length(p),.05);vec3 e=p/d;float al,wd,ln;vec3 a,b;vS=iR.w*17.+iR.x*31.;
  if(uK.x<.5){a=normalize(vec3(uWd.x,-v,uWd.z));ln=v*uK.z*(uK.w>1.5?4.:1.);b=normalize(cross(a,e)+vec3(1e-5,0.,0.));float real=mix(.0016,.0036,iR.w*iR.w);wd=uK.w>1.5?.42:max(real,1.2*d/uK.y);al=uK.w>1.5?1.:real/wd;p+=a*ln*(aQ.y-.5)+b*wd*.5*aQ.x;vI.y=uK.w>1.5?max(.0040,1.15*d/uK.y)/.42:1.;al*=uK.w>1.5?min(.8,.0040/(1.15*d/uK.y)):1.;}
- else{b=normalize(vec3(e.z,0.,-e.x)+vec3(1e-5,0.,0.));a=cross(b,e);float real=mix(.0042,.0105,iR.w*iR.w);wd=max(real,1.25*d/uK.y)+max(0.,1.4-d)*.022;al=min(1.,real*real/(wd*wd)*1.35);p+=(b*aQ.x+a*(aQ.y*2.-1.))*wd*.5;vI.y=max(0.,1.4-d);}
+ else{b=normalize(vec3(e.z,0.,-e.x)+vec3(1e-5,0.,0.));a=cross(b,e);float real=mix(.009,.026,iR.w*iR.w);wd=max(real,1.9*d/uK.y)+max(0.,1.4-d)*.022;al=min(1.,real*real/(wd*wd)*1.7);p+=(b*aQ.x+a*(aQ.y*2.-1.))*wd*.5;vI.y=max(0.,1.4-d);}
  vec3 g=abs(p)/(.5*uBx);al*=(1.-smoothstep(.80,1.,max(g.x,g.z)))*(1.-smoothstep(.86,1.,g.y))*smoothstep(.45,1.1,d);if(uK.w>1.5)al*=smoothstep(3.2,5.2,d);
  vQ=aQ;vW=uCam+p;vI.x=al;vI.z=iR.x;vI.w=d;gl_Position=uVP*vec4(vW,1.);}`;
   const FS = `precision highp float;uniform sampler2D uTop;uniform vec4 uK,uFa,uFb;uniform vec3 uSky,uFc,uFd;uniform vec2 uTs;varying vec2 vQ;varying vec4 vI;varying highp vec3 vW;varying float vS;
