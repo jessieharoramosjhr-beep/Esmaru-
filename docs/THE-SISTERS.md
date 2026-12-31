@@ -62,6 +62,8 @@ Studio can record, drop or batch-attach voice files. In source/studio/07-scene.j
 
 - 2026-12-31 18:22 UTC · fe9d1d4d. The lab verified the skirt shader and both seated heights but exposed clipping in the later slump16 pose. Fitted gowns now use the lower knees from bowls16. Rebuilt and checked syntax. Repeating the arm check and then the seated pictures.
 
+- 2026-12-31 18:25 UTC · 2482d0ef. The neutral arm rerun passed at 8.6 and 12.1 degrees for Hesa and 6.1 and 10.4 for Tavi. Distance fallback, simulated phone release and reload, and page checks passed. Seated close-ups running, then the remaining regression queue.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
