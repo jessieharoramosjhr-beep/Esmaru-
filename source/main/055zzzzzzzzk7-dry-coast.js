@@ -147,7 +147,7 @@ const DRY16 = HH.dryCoast16 = (() => {
   const seaAt = (x, z) => { try { return G.sea(x, z); } catch (_) { return 255; } };
   /* the tabaiba that 036 planned within sight of the sea is a sweet one: it leaves that list (whose milk burns and stuns fish) and is planted here */
   const isSweet = f => f && f.kind === 'tabaiba' && (seaAt(f.x, f.z) < 46 || terrainHeights[floor(f.x) + floor(f.z) * SX] - SEA < 6);
-  { const was = floraPlan119; floraPlan119 = function () { const p = was.apply(this, arguments); if (!p || p === plan && p.length === len || !SX) return p; if (p !== plan) sweet = []; let w = 0; for (let i = 0; i < p.length; i++) { const f = p[i]; if (isSweet(f)) { sweet.push(f); continue; } p[w++] = f; } p.length = w; plan = p; len = w; M.sweet = sweet.length; return p; }; }
+  { const was = floraPlan119; floraPlan119 = function () { const p = was.apply(this, arguments); if (!p || p === plan && p.length === len || !SX) return p; if (p !== plan) sweet = []; let w = 0; for (let i = 0; i < p.length; i++) { const f = p[i]; if (isSweet(f)) { sweet.push(f); continue; } if (f && f.kind === 'bracken' && !damp(f.x, f.z)) continue; p[w++] = f; } p.length = w; plan = p; len = w; M.sweet = sweet.length; return p; }; }
   function sow(put, company, D) {
     for (const p of ROWS) K[p.k] = p.i; CN = 0; M.n = 0; const n1 = (x, z, f, s) => vn82(x * f, s, z * f); try { floraPlan119(); } catch (_) {}
     const big = (k, x, z, s, sp) => { if (CN >= CX.length || !put(K[k], x, z, s, sp)) return false; const i = CN++; CX[i] = x; CZ[i] = z; CY[i] = G.list().y[G.list().n - 1]; CR[i] = CORE[k][0] * s; CH1[i] = CORE[k][1] * s; return true; };
@@ -174,7 +174,10 @@ const DRY16 = HH.dryCoast16 = (() => {
   M.between = (x0, y0, z0, x1, y1, z1) => { const dx = x1 - x0, dz = z1 - z0, L = dx * dx + dz * dz || 1; let n = 0; for (let i = 0; i < CN; i++) { const u = ((CX[i] - x0) * dx + (CZ[i] - z0) * dz) / L; if (u < -.05 || u > .93) continue; if (hypot(x0 + dx * u - CX[i], z0 + dz * u - CZ[i]) < CH1[i] * .8 && y0 + (y1 - y0) * u < CY[i] + CH1[i] * 1.35) n++; } return n; };
 
   /* the yellow "broom" of the scatter (012) is not made any more */
-  { let seen = null; const was = scatterBuild82; scatterBuild82 = function () { const r = was.apply(this, arguments); if (seen !== SC82.items && SC82.items) { const keep = q => q.k !== 'broom'; SC82.items = SC82.items.filter(keep); for (const g of SC82.grid.values()) g.items = g.items.filter(keep); seen = SC82.items; } return r; }; }
+  /* bracken is a plant of the clearings in the cloud forest and the damp pine wood [S: Gobierno de Canarias, MITECO], the mocan of the cloud forest's warm lower edge, most of it between 400 and 800 m, on Gran Canaria from 200 or 300 [S: Garajonay
+     National Park, a study of Gran Canaria's woods]. Here both stood on the beach, bracken as tall as a man in the spray before a sea cave. docs/research/DRY-COAST.md */
+  const damp = (x, z) => { try { const q = zone119(x, z); return !q.coast && q.alt >= 350 && q.wet > .42; } catch (_) { return true; } }, warmEdge = (x, z) => { try { const q = zone119(x, z); return !q.coast && q.alt >= (q.wet > .42 ? 200 : 400); } catch (_) { return true; } };
+  { let seen = null; const was = scatterBuild82; scatterBuild82 = function () { const r = was.apply(this, arguments); if (seen !== SC82.items && SC82.items) { const keep = q => q.k !== 'broom' && (q.k !== 'fern' || damp(q.x, q.z)); SC82.items = SC82.items.filter(keep); for (const g of SC82.grid.values()) g.items = g.items.filter(keep); seen = SC82.items; } return r; }; }
   /* ---------- 6. which tree stands where on this coast (docs/research/DRY-COAST.md, "Which trees belong") ---------- */
   const TH = (x, z) => x < 0 || z < 0 || x >= SX || z >= SZ ? 0 : terrainHeights[x + z * SX];
   /* how the ground lies round a tree: the steepest step beside it, how many of the 49 squares round it are sea, and how much higher the land is than the tree (a valley) */
@@ -188,7 +191,8 @@ const DRY16 = HH.dryCoast16 = (() => {
       if (L.a <= 8 && L.drop < 3) return sp; T7.tama++; return other(); };
     /* nothing with a trunk stands on a rock that the surf washes over, nor on the edge of a cliff straight above it. And the dry coast is open: of the trees that stood where their kind does not grow, two in three are not replaced, else half the island would be juniper. What people planted stays */
     const bare = T => { if (T.planted || T.sacred81 || T.fell) return false; if (seaAt(T.x, T.z) > 12) return false; const L = lie(T.x, T.z); return L.wet >= 12 || L.a < 2 || L.drop >= 4; }, open = T => !T.planted && !T.sacred81 && !T.fell && hash81(floor(T.x * 3), floor(T.z * 3), 2433) < .66 && wrong(T);
-    const gen = generate; generate = function () { const r = gen.apply(this, arguments); try { for (let t = treeCanopies.length - 1; t >= 0; t--) if (bare(treeCanopies[t]) || open(treeCanopies[t])) { grdFellTree(t); M.felled++; } } catch (e) { bad('trees', e); } return r; };
+    const gen = generate; generate = function () { const r = gen.apply(this, arguments); try { for (let t = treeCanopies.length - 1; t >= 0; t--) if (bare(treeCanopies[t]) || open(treeCanopies[t])) { grdFellTree(t); M.felled++; } } catch (e) { bad('trees', e); }
+      try { for (let z = 0; z < SZ; z++) for (let x = 0; x < SX; x++) { const h = terrainHeights[x + z * SX], i = h >= 0 && h < SY - 2 ? IDX(x, h + 1, z) : -1; if (i >= 0 && world[i] === BID.bush && !roadT[x + z * SX] && !lotAt[x + z * SX] && !warmEdge(x + .5, z + .5)) { world[i] = 0; M.bushes = (M.bushes || 0) + 1; } } } catch (e) { bad('mocan', e); } return r; };
   }
 
   /* ---------- 7. what the sea leaves (jallo): on the line of the highest water, never more than a piece or two together; at each sea cave one ---------- */
@@ -219,3 +223,16 @@ const DRY16 = HH.dryCoast16 = (() => {
   return M;
 })();
 /* ===================== [DRY COAST 16] END ===================== */
+(() => { try {   /* ===================== [DRY COAST 16: names] BEGIN · the Keilan words for the three bushes, made from words they have; checked with tools/keilan/check.cjs, they wait for Jessie's yes ===================== */
+  if (typeof KEILAN72 === 'undefined' || typeof LEX72 === 'undefined' || typeof TK3_KEI === 'undefined' || !HH.dryCoast16 || !HH.dryCoast16.on) return;
+  for (const [w, gloss, short, tier, say] of [['masairoluu', 'sweet tabaiba, the low grey bush by the sea whose milk does no harm ("sweet-milk")', 'sweet tabaiba', 2, 'ma.sai.ro.LUU'], ['ahokosu', 'verode, the grey bush that grows joint on joint ("bone-tree")', 'verode', 3, 'a.ho.KO.su'], ['noisunliki', 'white broom, whose switches make the best fire ("white-flower")', 'white broom', 3, 'noi.sun.LI.ki']])
+    if (!LEX72.has(w)) { const L = { w, gloss, short, pos: 'noun', tier, say, shore16: 1 }; KEILAN72.lexicon.push(L); LEX72.set(w, L); }
+  const T = (f, lemma, ...sfx) => ({ f, lemma, sfx });
+  for (const [id, k, gloss, en, words, use] of [
+    ['shp16Tooth', 'Masairoluu lakan lise aaruu.', 'sweet-milk tooth-of medicine is-carried', 'Sweet-milk is medicine for the tooth. It has always been so.', [T('Masairoluu', 'masairoluu'), T('lakan', 'laka', 'n'), T('lise', 'lise'), T('aaruu', 'aa', 'ruu')], 'tadu'],
+    ['shp16Bone', 'Ahokosu ma molo.', 'bone-tree not eat!', 'Do not eat the bone-tree.', [T('Ahokosu', 'ahokosu'), T('ma', 'ma'), T('molo', 'molo')], 'vero'],
+    ['shp16BoneW', 'Ahokosu velthen lise aaruu.', 'bone-tree wound-of medicine is-carried', 'The bone-tree is medicine for the wound. It has always been so.', [T('Ahokosu', 'ahokosu'), T('velthen', 'velthe', 'n'), T('lise', 'lise'), T('aaruu', 'aa', 'ruu')], 'vero'],
+    ['shp16Fire', 'Noisunliki suun nomaruu.', 'white-flower fire give-carried', 'The white-flower gives fire. So the old ones say.', [T('Noisunliki', 'noisunliki'), T('suun', 'suun'), T('nomaruu', 'noma', 'ruu')], 'reta']])
+    if (!KEILAN72.chatter.some(x => x.id === id)) { KEILAN72.chatter.push({ id, k, gloss, en, use: 'shp16' + use, words, shore16: 1 }); (TK3_KEI['shp16' + use] = TK3_KEI['shp16' + use] || []).push(id); }
+} catch (e) { try { HH.dryCoast16.err2 = String(e); } catch (_) {} } })();
+/* ===================== [DRY COAST 16: names] END ===================== */

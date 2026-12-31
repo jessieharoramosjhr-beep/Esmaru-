@@ -45,6 +45,7 @@ const TLIGHT16 = (() => {
     yield; CV.fill(0); const veil = (x0, z0, r, k) => { for (let z = Math.max(0, Math.floor(z0 - r)); z <= Math.min(Z - 1, z0 + r); z++) for (let x = Math.max(0, Math.floor(x0 - r)); x <= Math.min(X - 1, x0 + r); x++) { const d = Math.hypot(x + .5 - x0, z + .5 - z0) / r; if (d < 1) { const i = x + z * X; CV[i] = 1 - (1 - CV[i]) * (1 - k * (1 - d * d)); } } };
     for (const t of treeCanopies) { if (!(++n & 31)) yield; if (!t.felled && !t._fell && treeTall(t) > 1) veil(t.x, t.z, t.pine ? 2.6 : 3.4, .42); }
     try { for (const f of F119.plan || []) { if (!(++n & 63)) yield; const k = VEIL[f.kind]; if (k) veil(f.x, f.z, k[0] * (f.s || 1) + .55, k[1]); } } catch (_) {}
+    try { const D = HH.dryCoast16; if (D && D.each) { yield; D.each((x, y, z, r) => veil(x, z, r + .5, .36)); } } catch (_) {}   /* the bushes of the dry coast (055zzzzzzzzk7) */
   }
   const VEIL = { bracken: [.9, .34], cardon: [1.2, .5], tabaiba: [.8, .38], rushb: [.6, .34], rush: [.6, .34], sabina: [1.4, .45], heath: [1, .4], shrub: [.7, .34], tajinaste: [.6, .3], mocan: [.8, .4], vine: [.8, .3], palm: [1.2, .3] };
   /* open sky: the height of the skyline in eight directions, at 2, 5, 11 and 24 m */

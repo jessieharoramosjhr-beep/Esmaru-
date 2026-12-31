@@ -59,11 +59,13 @@ L116Q float l116u(L116Q vec4 c){return dot(c,vec4(1.,1./255.,1./65025.,1./165813
 // Compare packed depths before interpolating. Linear filtering the packed
 // RGBA texture itself would mix unrelated depths across silhouettes.
 L116Q float l116depth(L116Q vec2 uv){return l116u(texture2D(uL116Sh,uv));}
+/* the last row of the island in that table. Under it lie the eight rows of the fires (055zzzzzy): the sea beyond the south edge read those as shade, a dark band with black patches, 8 m wide, the whole length of the island (31 Dec 2026) */
+#define L116ZE ${((SZ - .5) / (SZ + 8)).toFixed(6)}
 /* the whole island's own shade (055zzzzzy): how high the shadow stands over this place, r from the hills alone, g with houses and trees */
-float l116far(L116Q vec3 w,float inner){if(uL116XS.z<1.)return 1.;L116Q vec4 X=texture2D(uL116X,vec2((w.x+.5)*uL116XS.x,(w.z+.5)*uL116XS.y));
+float l116far(L116Q vec3 w,float inner){if(uL116XS.z<1.)return 1.;L116Q vec4 X=texture2D(uL116X,vec2((w.x+.5)*uL116XS.x,min((w.z+.5)*uL116XS.y,L116ZE)));
   return inner>.5?1.-smoothstep(1.4,3.4,X.r*uL116XS.z-w.y):1.-smoothstep(.3,1.7,X.g*uL116XS.z-w.y);}
 /* how much sky the hills leave open here, less at the foot of a cliff than above it */
-float l116open(L116Q vec3 w){if(uL116XS.z<1.)return 1.;L116Q vec4 X=texture2D(uL116X,vec2((w.x+.5)*uL116XS.x,(w.z+.5)*uL116XS.y));return mix(X.b,1.,clamp((w.y-X.a*uL116XS.z-.4)*.13,0.,1.));}
+float l116open(L116Q vec3 w){if(uL116XS.z<1.)return 1.;L116Q vec4 X=texture2D(uL116X,vec2((w.x+.5)*uL116XS.x,min((w.z+.5)*uL116XS.y,L116ZE)));return mix(X.b,1.,clamp((w.y-X.a*uL116XS.z-.4)*.13,0.,1.));}
 float l116sh(L116Q vec3 w,vec3 n){
   float grazing=1.-abs(clamp(dot(n,uL116D),-1.,1.));
   L116Q vec4 q=uL116M*vec4(w+n*uL116SP.z*(.24+.76*grazing),1.);

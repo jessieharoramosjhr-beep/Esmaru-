@@ -35,6 +35,9 @@ uniform vec3 uG9Top,uG9Hor,uG9Far;uniform vec4 uG9S;
 vec3 g9sky(float y){return mix(uG9Hor,uG9Top,smoothstep(-.02,.55,y));}
 #define G9NL ${typeof L116 !== 'undefined' && L116.NL > 4 ? 6 : 2}
 const float G9SY=${(SEA + .88).toFixed(2)};
+/* land far off, seen from above with the sea behind it: on a clear day it fades into the colour the sea has out there, as the water beside it does. It faded into the pale colour of the sky's edge, and from every height the
+   next headland stood in the blue as a white sheet (31 Dec 2026). d: how far, as post() was told */
+vec3 far16(vec3 c,float d){float f=clamp((d-uFogNear)/max(uFogFar-uFogNear,.1),0.,1.);f=f*f*(3.-2.*f);if(f<.004||uG9S.z<1.||uG9On<.5)return c;float k=clamp((uFogFar/uG9S.z-.6)/.32,0.,1.)*(1.-smoothstep(-.055,-.015,(vP.y-uCamF.y)/max(d,.1)));return k<.01?c:c+(l116eye(uG9Far)-l116fog(uFogCol))*f*k;}
 /* foam: the thick threads of the web last longest. far: once the web is finer than a pixel its share of the water stands in for it */
 float g9lace(float t,float cover,float far){return mix(smoothstep(1.02-cover,1.24-cover*.9,t),cover*cover*.5,far);}
 void g9water(vec3 lt){
