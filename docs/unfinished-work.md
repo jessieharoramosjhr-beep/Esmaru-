@@ -36,6 +36,15 @@
 
 **Take over one piece at a time.** The [character branch][cast] combines unfinished features and conflicts with newer house and closet work. Never merge it wholesale. The [movement branch][move] also predates newer models. Compare both against main, rebuild the game from source and preserve other agents’ work.
 
+## Seen in the game
+
+Tapped and flagged in the studio (World, "What is this?"; [how](STUDIO-GUIDE.md)). Take one: put your name in its last column. Finished: `node tools/photo/flags.cjs --done F3 "what was done"`. Flags sent from the live game come in with `node tools/photo/flags.cjs`.
+
+| ID | Seen (UTC) | What | What is wrong | Where it is made | Where it stands | Picture | Who |
+|---|---|---|---|---|---|---|---|
+| F1 | 2026-12-31 04:37 | Weather: snow (snow16) | falls as white cubes 10 cm wide. A real flake is a few millimetres to 1 cm, soft at the edge | drawn by source/main/007-create-a-sim.js (drawAmbient) | 168.0, 20.0, 168.0 | [picture](../qa/flags/F1.jpg) | |
+| F2 | 2026-12-31 04:37 | Weather: rain and storm (rain16) | falls as few thick bars, 58 cm long and 2 cm wide. Real drops are 1 to 5 mm and show as many thin faint streaks | drawn by source/main/007-create-a-sim.js (drawAmbient) | 168.0, 20.0, 168.0 | [picture](../qa/flags/F2.jpg) | |
+
 ## Gameplay fixes
 
 | ID | Task and handoff | State | Next action |
