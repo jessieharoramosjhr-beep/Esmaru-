@@ -79,6 +79,7 @@
 | [docs/NEW-SCENE.md](../../NEW-SCENE.md) | 6823 |
 | [docs/NIGHT-EYES.md](../../NIGHT-EYES.md) | 8494 |
 | [docs/NIGHT-SCORE.md](../../NIGHT-SCORE.md) | 11261 |
+| [docs/NW-RIVER.md](../../NW-RIVER.md) | 5893 |
 | [docs/OPEN-AIR-SOUND.md](../../OPEN-AIR-SOUND.md) | 5607 |
 | [docs/PALE-BITE.md](../../PALE-BITE.md) | 16585 |
 | [docs/PALE-CHILDREN.md](../../PALE-CHILDREN.md) | 3969 |
@@ -88,7 +89,7 @@
 | [docs/PERFORMANCE-MISTAKES.md](../../PERFORMANCE-MISTAKES.md) | 41452 |
 | [docs/PERFORMANCE.md](../../PERFORMANCE.md) | 55290 |
 | [docs/PHOTO-MODE.md](../../PHOTO-MODE.md) | 32520 |
-| [docs/PLACE-PASS.md](../../PLACE-PASS.md) | 10549 |
+| [docs/PLACE-PASS.md](../../PLACE-PASS.md) | 11523 |
 | [docs/PLACE-SOUND.md](../../PLACE-SOUND.md) | 4631 |
 | [docs/PLANTS.md](../../PLANTS.md) | 53432 |
 | [docs/RIVER-BATHING.md](../../RIVER-BATHING.md) | 5051 |
@@ -121,4 +122,4 @@
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
 | [docs/opening-music.md](../../opening-music.md) | 2970 |
 | [docs/raid-four-80.md](../../raid-four-80.md) | 2833 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 165592 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 170281 |

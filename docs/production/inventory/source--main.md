@@ -19,7 +19,7 @@
 | [source/main/009-level-up-v25-talk-life-sky-games-outlaws-decor.js](../../../source/main/009-level-up-v25-talk-life-sky-games-outlaws-decor.js) | 189343 |
 | [source/main/010-combat-phase-2-v48-horses-and-riders-red-dead-st.js](../../../source/main/010-combat-phase-2-v48-horses-and-riders-red-dead-st.js) | 231996 |
 | [source/main/011-phase-2c-v54-the-face-scan.js](../../../source/main/011-phase-2c-v54-the-face-scan.js) | 1388190 |
-| [source/main/012-v82-the-look-pass-owner-2-november.js](../../../source/main/012-v82-the-look-pass-owner-2-november.js) | 173233 |
+| [source/main/012-v82-the-look-pass-owner-2-november.js](../../../source/main/012-v82-the-look-pass-owner-2-november.js) | 173412 |
 | [source/main/013-v83-1-light-and-dread.js](../../../source/main/013-v83-1-light-and-dread.js) | 98445 |
 | [source/main/014-town-view-overhead-city-builder.js](../../../source/main/014-town-view-overhead-city-builder.js) | 146358 |
 | [source/main/015-story-v85.js](../../../source/main/015-story-v85.js) | 53424 |
@@ -37,7 +37,7 @@
 | [source/main/027-ko-v105-knockouts-and-grudges.js](../../../source/main/027-ko-v105-knockouts-and-grudges.js) | 113205 |
 | [source/main/028-hygiene-v108-prompts-and-the-clean-readout.js](../../../source/main/028-hygiene-v108-prompts-and-the-clean-readout.js) | 268448 |
 | [source/main/029-city-law-v112.js](../../../source/main/029-city-law-v112.js) | 185267 |
-| [source/main/030-buildbook-v113.js](../../../source/main/030-buildbook-v113.js) | 311192 |
+| [source/main/030-buildbook-v113.js](../../../source/main/030-buildbook-v113.js) | 310970 |
 | [source/main/031-narrative-v116.js](../../../source/main/031-narrative-v116.js) | 209648 |
 | [source/main/032-cinema-v117-ships-sets-actors-acted-cutscenes-an.js](../../../source/main/032-cinema-v117-ships-sets-actors-acted-cutscenes-an.js) | 154706 |
 | [source/main/033-islandwear-v117.js](../../../source/main/033-islandwear-v117.js) | 143541 |
@@ -45,7 +45,7 @@
 | [source/main/035-peoples-v118.js](../../../source/main/035-peoples-v118.js) | 116392 |
 | [source/main/036-home-arrival-v118-6.js](../../../source/main/036-home-arrival-v118-6.js) | 183045 |
 | [source/main/037-flora-v119.js](../../../source/main/037-flora-v119.js) | 68792 |
-| [source/main/038-human-ground-v118-9.js](../../../source/main/038-human-ground-v118-9.js) | 169389 |
+| [source/main/038-human-ground-v118-9.js](../../../source/main/038-human-ground-v118-9.js) | 172332 |
 | [source/main/039-sea-v119.js](../../../source/main/039-sea-v119.js) | 111501 |
 | [source/main/040-anim-v119.js](../../../source/main/040-anim-v119.js) | 139513 |
 | [source/main/041-outlaw-v119-1.js](../../../source/main/041-outlaw-v119-1.js) | 367608 |
@@ -278,8 +278,8 @@
 | [source/main/055zzzzz3-leaf-atlas.js](../../../source/main/055zzzzz3-leaf-atlas.js) | 69369 |
 | [source/main/055zzzzz3-night-eyes.js](../../../source/main/055zzzzz3-night-eyes.js) | 15495 |
 | [source/main/055zzzzz4-cliff-climb.js](../../../source/main/055zzzzz4-cliff-climb.js) | 11302 |
-| [source/main/055zzzzz4-living-plants.js](../../../source/main/055zzzzz4-living-plants.js) | 76131 |
-| [source/main/055zzzzz5-leaf-light.js](../../../source/main/055zzzzz5-leaf-light.js) | 57208 |
+| [source/main/055zzzzz4-living-plants.js](../../../source/main/055zzzzz4-living-plants.js) | 78975 |
+| [source/main/055zzzzz5-leaf-light.js](../../../source/main/055zzzzz5-leaf-light.js) | 57533 |
 | [source/main/055zzzzz5b-plant-feel.js](../../../source/main/055zzzzz5b-plant-feel.js) | 6832 |
 | [source/main/055zzzzz6-lisuna-hurt.js](../../../source/main/055zzzzz6-lisuna-hurt.js) | 19185 |
 | [source/main/055zzzzz7-homes.js](../../../source/main/055zzzzz7-homes.js) | 19401 |
@@ -342,7 +342,7 @@
 | [source/main/055zzzzzzs-stones.js](../../../source/main/055zzzzzzs-stones.js) | 4081 |
 | [source/main/055zzzzzzu-first-oar.js](../../../source/main/055zzzzzzu-first-oar.js) | 12643 |
 | [source/main/055zzzzzzv-words.js](../../../source/main/055zzzzzzv-words.js) | 6082 |
-| [source/main/055zzzzzzw-sward.js](../../../source/main/055zzzzzzw-sward.js) | 12570 |
+| [source/main/055zzzzzzw-sward.js](../../../source/main/055zzzzzzw-sward.js) | 14038 |
 | [source/main/055zzzzzzx-last-voice.js](../../../source/main/055zzzzzzx-last-voice.js) | 11703 |
 | [source/main/055zzzzzzx-unseen-bodies.js](../../../source/main/055zzzzzzx-unseen-bodies.js) | 11025 |
 | [source/main/055zzzzzzy-offline-copy.js](../../../source/main/055zzzzzzy-offline-copy.js) | 4979 |
@@ -403,7 +403,7 @@
 | [source/main/055zzzzzzzz-wild-horses.js](../../../source/main/055zzzzzzzz-wild-horses.js) | 57540 |
 | [source/main/055zzzzzzzza-horse-people.js](../../../source/main/055zzzzzzzza-horse-people.js) | 19117 |
 | [source/main/055zzzzzzzzb-saddle.js](../../../source/main/055zzzzzzzzb-saddle.js) | 48331 |
-| [source/main/055zzzzzzzzc-old-dragon-tree.js](../../../source/main/055zzzzzzzzc-old-dragon-tree.js) | 41998 |
+| [source/main/055zzzzzzzzc-old-dragon-tree.js](../../../source/main/055zzzzzzzzc-old-dragon-tree.js) | 42145 |
 | [source/main/055zzzzzzzzc2-wild-trunks.js](../../../source/main/055zzzzzzzzc2-wild-trunks.js) | 3424 |
 | [source/main/055zzzzzzzzd-loose-things.js](../../../source/main/055zzzzzzzzd-loose-things.js) | 89746 |
 | [source/main/055zzzzzzzze-throwing.js](../../../source/main/055zzzzzzzze-throwing.js) | 31382 |
@@ -412,11 +412,12 @@
 | [source/main/055zzzzzzzzh-fire-in-the-wood.js](../../../source/main/055zzzzzzzzh-fire-in-the-wood.js) | 13443 |
 | [source/main/055zzzzzzzzi-spring.js](../../../source/main/055zzzzzzzzi-spring.js) | 48559 |
 | [source/main/055zzzzzzzzj-turf-to-the-wall.js](../../../source/main/055zzzzzzzzj-turf-to-the-wall.js) | 8767 |
-| [source/main/055zzzzzzzzk-flowers.js](../../../source/main/055zzzzzzzzk-flowers.js) | 126579 |
-| [source/main/055zzzzzzzzk2-shore-plants.js](../../../source/main/055zzzzzzzzk2-shore-plants.js) | 61770 |
-| [source/main/055zzzzzzzzk3-shore-trees.js](../../../source/main/055zzzzzzzzk3-shore-trees.js) | 17565 |
-| [source/main/055zzzzzzzzk4-shore-basalt.js](../../../source/main/055zzzzzzzzk4-shore-basalt.js) | 21784 |
-| [source/main/055zzzzzzzzk5-plant-uses.js](../../../source/main/055zzzzzzzzk5-plant-uses.js) | 21232 |
+| [source/main/055zzzzzzzzk-flowers.js](../../../source/main/055zzzzzzzzk-flowers.js) | 126610 |
+| [source/main/055zzzzzzzzk2-shore-plants.js](../../../source/main/055zzzzzzzzk2-shore-plants.js) | 62123 |
+| [source/main/055zzzzzzzzk3-shore-trees.js](../../../source/main/055zzzzzzzzk3-shore-trees.js) | 19742 |
+| [source/main/055zzzzzzzzk4-shore-basalt.js](../../../source/main/055zzzzzzzzk4-shore-basalt.js) | 22060 |
+| [source/main/055zzzzzzzzk5-plant-uses.js](../../../source/main/055zzzzzzzzk5-plant-uses.js) | 22465 |
+| [source/main/055zzzzzzzzk6-dead-trees.js](../../../source/main/055zzzzzzzzk6-dead-trees.js) | 17053 |
 | [source/main/055zzzzzzzzl-flowers-live.js](../../../source/main/055zzzzzzzzl-flowers-live.js) | 22525 |
 | [source/main/055zzzzzzzzm-her-rock.js](../../../source/main/055zzzzzzzzm-her-rock.js) | 6450 |
 | [source/main/055zzzzzzzzm-work-places.js](../../../source/main/055zzzzzzzzm-work-places.js) | 51249 |
@@ -428,8 +429,10 @@
 | [source/main/055zzzzzzzzr-among-people.js](../../../source/main/055zzzzzzzzr-among-people.js) | 17238 |
 | [source/main/055zzzzzzzzs-goat-pen.js](../../../source/main/055zzzzzzzzs-goat-pen.js) | 9862 |
 | [source/main/055zzzzzzzzt-fire-seats.js](../../../source/main/055zzzzzzzzt-fire-seats.js) | 8704 |
+| [source/main/055zzzzzzzzt-turnstones.js](../../../source/main/055zzzzzzzzt-turnstones.js) | 78331 |
 | [source/main/055zzzzzzzzu-village-words.js](../../../source/main/055zzzzzzzzu-village-words.js) | 23021 |
+| [source/main/055zzzzzzzzv-river-banks.js](../../../source/main/055zzzzzzzzv-river-banks.js) | 11430 |
 | [source/main/055zzzzzzzzz-rabbit.js](../../../source/main/055zzzzzzzzz-rabbit.js) | 14657 |
 | [source/main/055zzzzzzzzzz-deer.js](../../../source/main/055zzzzzzzzzz-deer.js) | 10372 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1223 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 196227 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 197376 |

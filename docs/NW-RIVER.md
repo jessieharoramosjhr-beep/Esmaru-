@@ -34,3 +34,5 @@ The final Studio body solver check reached every stone at all four crossings in 
 Next review the route from dry ground to each end of each crossing under player control, inspect the thin blue gaps at the cave threshold and check the lower tube with a torch. The older entrance geometry, animals and the deep cave were not changed. Keep the project release tag and offline manifest generation for the full release checkout.
 
 2026-12-31 23:27 UTC · **Review, part 4 released.** Reworked ford stones, footing, plants and light. All four crossings passed both ways in Studio. Build and targeted tests pass. [Views](../qa/nw-river/README.md). Next check dry approaches, cave seams and the lower tube. No main release.
+
+Final gameplay checkpoint f9c2ba4 pushed to gameplay/northwest-river. Catalog rebuilt from the GitHub tree plus staged changes (sparse checkout). No other place claimed.

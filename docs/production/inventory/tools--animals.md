@@ -49,6 +49,11 @@
 | [tools/animals/rabbit/shape.py](../../../tools/animals/rabbit/shape.py) | 5672 |
 | [tools/animals/rabbit/skeleton.py](../../../tools/animals/rabbit/skeleton.py) | 6353 |
 | [tools/animals/shaders-used.cjs](../../../tools/animals/shaders-used.cjs) | 1806 |
+| [tools/animals/turnstone/README.md](../../../tools/animals/turnstone/README.md) | 1379 |
+| [tools/animals/turnstone/export.py](../../../tools/animals/turnstone/export.py) | 969 |
+| [tools/animals/turnstone/mesh.py](../../../tools/animals/turnstone/mesh.py) | 21872 |
+| [tools/animals/turnstone/paint.py](../../../tools/animals/turnstone/paint.py) | 27263 |
+| [tools/animals/turnstone/shape.py](../../../tools/animals/turnstone/shape.py) | 7696 |
 | [tools/animals/wolf/coat.py](../../../tools/animals/wolf/coat.py) | 6065 |
 | [tools/animals/wolf/export.py](../../../tools/animals/wolf/export.py) | 352 |
 | [tools/animals/wolf/fur.py](../../../tools/animals/wolf/fur.py) | 7702 |
