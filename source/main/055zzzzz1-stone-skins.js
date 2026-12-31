@@ -51,7 +51,7 @@ vec3 skHome(SFQ vec3 w,vec3 N,vec3 C){float mx=max(C.r,max(C.g,C.b)),mn=min(C.r,
    /* where the bank was cut upright you see the earth it is made of, not a lawn standing on edge (25 Dec) */
    float cut=grn*smoothstep(.62,.22,abs(N.y)+.3*(t.b-.5));vec3 so=mix(vec3(.205,.15,.098),vec3(.30,.235,.165),pv)*(.6+.8*t.b);gSk=mix(gSk,so,cut*.82);}
  /* the wall stands in the ground: less sky reaches its foot */
- float up=w.y-texture2D(uL116Hn,(w.xz+.5)*uL116HW).b*${SY.toFixed(1)};gSkO*=mix(.7,1.,smoothstep(-.2,1.1,up)); /* was .42: the open sky (055zzzzzy) and the shadow map already count the slope and the wall itself */return n;}
+ float up=w.y-texture2D(uL116Hn,vec2(min((w.x+.5)*uL116HW,.9984)*.5,(w.z+.5)*uL116HW)).b*${SY.toFixed(1)};gSkO*=mix(.7,1.,smoothstep(-.2,1.1,up)); /* was .42: the open sky (055zzzzzy) and the shadow map already count the slope and the wall itself */return n;}
 `;
 function skin16(r, vs, fs) {
   let name = '', v = r.vs, f = r.fs;
