@@ -52,6 +52,8 @@ Studio can record, drop or batch-attach voice files. In source/studio/07-scene.j
 
 - 2026-12-31 18:05 UTC · 0e5d0cd0. Studio now knows Hesa and Tavi on a fresh island. Added the six timed S06 voices to the Studio file. Build, syntax, both studio roles, 65 decoded takes, 25 Keilan lines, old saves and scene logic passed. Voiced replay is rendering.
 
+- 2026-12-31 18:08 UTC · 9adaa3a1. The live reach and paper shots drew both sisters, both hairstyles and both gowns, including Tavi seated in red. Saved the call, paper and hand pictures in qa/sisters-free. Continue through pursuit, retry and the lab.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
