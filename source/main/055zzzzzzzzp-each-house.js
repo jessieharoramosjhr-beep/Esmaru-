@@ -20,7 +20,7 @@ HH.each16 = (() => {
   const KINDS = [[/Hearth/, 'hearth'], [/Potter/, 'potter'], [/Reed/, 'reed'], [/Weaver/, 'weaver'], [/Shuttered/, 'shut'], [/Empty/, 'empty']], WHO = new WeakMap();
   /* side: the way that looks at the middle of the village, at least 46 degrees off the door and not quite behind it */
   M.of = h => { let w = WHO.get(h); if (w && w.name === h.name && w.sx === spawn.cx && w.sz === spawn.cz) return w; const cx = h.x + MID81 + .5, cz = h.z + MID81 + .5, k = (KINDS.find(q => q[0].test(h.name || '')) || [0, ''])[1]; let a = Math.atan2(spawn.cx - cx, spawn.cz - cz); a = (a < 0 ? -1 : 1) * cl(abs(a), .80, 2.6);
-    w = { h, k, name: h.name, sx: spawn.cx, sz: spawn.cz, cx, cz, g: h.y, a, sg: a < 0 ? -1 : 1, fire: k !== 'shut' && k !== 'empty' && !h.broken81, sunk: k === 'shut' ? .34 : k === 'empty' ? .46 : 0, wet: k === 'empty' ? 1 : k === 'shut' ? .8 : .42, sd: (h.x * 7 + h.z * 13) % 97 }; WHO.set(h, w); return w; };
+    w = { h, k, name: h.name, sx: spawn.cx, sz: spawn.cz, cx, cz, g: h.y, a, sg: a < 0 ? -1 : 1, fire: k !== 'shut' && k !== 'empty' && !h.broken81, sunk: k === 'shut' ? .34 : k === 'empty' ? .46 : 0, wet: k === 'empty' ? 1.3 : k === 'shut' ? 1.05 : .70, sd: (h.x * 7 + h.z * 13) % 97 }; WHO.set(h, w); return w; };
 
   /* ============================ the wall ============================ */
   const SOOT = [.040, .036, .033], HAND = [.110, .092, .074], MOSS = [.115, .185, .060], EARTH = [.215, .165, .115], OCHRE = [.40, .070, .040];   /* the wall's paint knows moss and ochre by these (skHome, 055zzzzz1) */
@@ -30,7 +30,7 @@ HH.each16 = (() => {
     const north = .5 - .5 * cos(a), wet = w.wet * sm(.30, .95, north + (v - .5) * .5) * (1 - sm(2.2 + w.wet * .8, 3.5 + w.wet * .5, y + (v - .5) * 1.1)); let q = mix(col, mix(MOSS, scl82(MOSS, 1.5), f), cl(wet * (.55 + .5 * f), 0, .82));
     if (n[1] > .5) q = mix(q, scl82(MOSS, 1.15), w.wet * .5 * sm(.4, .7, v));
     const low = y - (c.bankY(r, a) - c.g); if (r < c.R + .6 && low < .30) q = mix(q, EARTH, .62 * (1 - sm(.02, .24 + f * .1, low)));
-    if (z > 0 && w.fire) { const s = exp(-(x * x) / .62) * sm(2.75, 3.3, y) * (1 - .45 * sm(3.5, 4.2, y)) * (.72 + .5 * v); q = mix(q, SOOT, cl(s * .92, 0, .88)); }
+    if (z > 0 && w.fire) { const s = exp(-(x * x) / .70) * sm(2.7, 3.15, y) * (1 - .4 * sm(3.6, 4.3, y)) * (.80 + .5 * v); q = mix(q, SOOT, cl(s * 1.08, 0, .94)); }
     if (z > 0 && abs(x) > .85 && abs(x) < 1.75 && r > c.R - .3) { const s = sm(1.55, 1.95, y) * (1 - sm(2.35, 2.75, y)) * (1 - sm(1.35, 1.72, abs(x))) * (w.fire ? 1 : .25); q = mix(q, HAND, cl(s * (.45 + .5 * v), 0, .70));
       /* Lina's hand, red from the ochre, over and over at the same height */ if (w.k === 'potter' && x * w.sg > 0) { const d = hypot((abs(x) - 1.22) / .30, (y - 2.28) / .26); q = mix(q, OCHRE, .78 * (1 - sm(.45, 1.05, d + (f - .5) * .5))); } }
     return q;
