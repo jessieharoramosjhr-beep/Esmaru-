@@ -9,6 +9,8 @@
      room    two people who meet each give way to one side, and two who stand on one spot make room;
      free    whoever is held by a wall or a post steps out of it;
      water   the spring's pool and burning hearths are dear to walk through, so ways go round them.
+     work    the goatherd's place is one that can be walked to, by the pen (it was down a ravine, and they were set back beside the fire about once a minute, in plain sight);
+     begin   whoever stands where a small thing lies finds the way from the square beside it (the search refused such a square: no way to anywhere).
    The gaits themselves are 055zzzzzz1's. Off with ?among=off. State: HH.among16. */
 (() => {
   if (typeof faceTo !== 'function' || typeof followStep !== 'function') return;
