@@ -15,8 +15,8 @@
 | 6. The black north-east | free |  |  | x 240, z 68 |
 | 7. The east woods | free |  |  | x 230, z 130 |
 | 8. The cinder fields | free |  |  | x 221, z 190 |
-| 9. The pale east shore | free |  |  | x 250, z 224 |
-| 10. The south woods | free |  |  | x 160, z 246 |
+| 9. The pale east shore | claimed | Claude, row 99 | 31 Dec 2026 | x 250, z 224 |
+| 10. The south woods | claimed | Claude, row 99 | 31 Dec 2026 | x 160, z 246 |
 <!-- /claims -->
 
 ## Claim a part
@@ -32,8 +32,28 @@ A smaller piece is fine: add a part of your own with `x`, `z` and `r` (a circle,
 ## What a claim covers
 
 - **The place:** its ground, paths, plants, water, houses, things, light, sound and movement, looked at and mended there.
+- **The caves under it** (Jessie, 31 Dec 2026: "if there's a cave system, which there most likely is under like the part of the map that you're working on, also work on your part of the cave system if it is in your region. So also research the animals that are in there, if there's plants in there, like what it would look like, that type of thing."). Which caves lie under which part: [the table below](#the-caves-under-each-part).
 - **Not a thing that stands all over the island.** Whatever is remade for one place is changed everywhere it stands (Jessie, 30 Dec 2026). So before you remake a plant, a rock or a pot, look on the work sheet for whoever has it already. What the village is remaking for the whole island is in row 96.
 - **Work on people, animals, missions and the camera keeps its own rows.** It may pass through any part.
+
+## The caves under each part
+
+In these you do the same as above ground: walk them, photograph them, mend what breaks the picture, and research, each thing by itself, the rock, the water, the animals and the plants of such a cave on the Canary Islands. A cave that reaches into two parts belongs to the part its middle lies in; tell the other one on the work sheet.
+
+| Part | Caves (x, z) |
+|---|---|
+| 1, Lisuna's village | the long river tube passes deep under it, from 216,228 to 121,120 |
+| 2, her rock and the south-west shore | none that is built |
+| 3, the west woods | the sea cave at 11,152 |
+| 4, the river and the north-west | the river head's cave at 131,139 and the spring at 145,138; the lower end of the river tube at 121,120 |
+| 5, Himal and the north meadow | none that is built (the sea cave at 203,37 lies nearer to part 6) |
+| 6, the black north-east | the sea cave at 203,37 |
+| 7, the east woods | none that is built |
+| 8, the cinder fields | the upper tube from the chamber at 216,228 to 204,214, and the tube between the chambers at 232,200 and 244,176 |
+| 9, the pale east shore | the lava tube's mouth at 252,203 with the chambers at 232,200 and 244,176; the sea caves at 237,237 and 270,171 |
+| 10, the south woods | the lava tube's mouth at 212,256 with the chamber at 216,228 |
+
+They are for the island of the usual seed (below). To list them for another one, in the open studio: `node tools/photo/shoot.cjs --to PORT --ev "JSON.stringify([CAVES16.chambers, CAVES16.mouths, TC112.caves.map(c => [c.mx, c.mz])])"`. What is known already: [CAVES.md](../CAVES.md), [CAVES-PLAN.md](../CAVES-PLAN.md), [SEA-CAVES.md](../SEA-CAVES.md), [CAVE-DIALOGUE.md](../CAVE-DIALOGUE.md).
 
 ## Which island this is
 

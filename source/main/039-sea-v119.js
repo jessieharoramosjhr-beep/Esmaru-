@@ -189,6 +189,8 @@ void main(){
  if(uMode<.5)c=amb*mix(vec3(.66,.73,.86),vec3(.98),lk)*.82+sun*lk*(.3+.42*hgt)*(.85+.3*b3)*(1.+edge*(ph-.72)*1.8);else c=amb*.8+sun*ph*lk*.9;
  float f=clamp((dist-uFogN)/(uFogF*2.6-uFogN),0.,1.)*.86;c=mix(c,uFogC,f);
  float pl=min(uStep/max(abs(V.y),.06),12.);float a=1.-exp(-dens*pl*(uMode<.5?.62:.5));a*=mix(smoothstep(.04,.22,abs(V.y)),1.,smoothstep(12.,45.,dist))*smoothstep(.35,2.6,dist)*(1.-smoothstep(uR*.82,uR,length(vW.xz-uCam.xz)));
+ /* seen from under it, a scrap of this cloud shows as the few sheets it is made of, one stripe over the other: scraps are left out there, the closed sea of cloud stays (31 Dec 2026) */
+ if(uMode<.5&&uCam.y<uF9B.x)a*=smoothstep(.16,.46,pr);
  if(a<.003)discard;gl_FragColor=vec4(c,a);}`);
   FOG119.buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, FOG119.buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1]), gl.STATIC_DRAW); return FOG119.prog;
 }

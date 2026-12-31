@@ -31,8 +31,8 @@ const PLANT16 = {
   islpine: { g: 1.95, mv: [.9, 1.7, 0, .14], ls: [.5, .16, 26, .1], ln: .5, sp: .4, dry: '#B5A078', yg: '#A4B978', bk: { s: [1, 0, 0, 0], a: '#41342d', b: '#b09a89', r: .034, f: 1 } },
   dragon: { eg: 0, mv: [.3, 1.5, 0, .3], ls: [.45, .26, 24, .24], ln: .6, sp: .22, dry: '#B79A62', bk: { s: [0, .3, .7, 0], a: '#57514a', b: '#b0a799', r: .02 } },
   laurel: { mv: [.6, 1.6, 0, .28], ls: [.72, .55, 34, .34], ln: .62, sp: .34, dry: '#A58A4E', yg: '#9BAF63', bk: { s: [0, 0, 1, 0], a: '#454036', b: '#8b8272', r: .016, m: .85 } },
-  heath: { mv: [.8, 1.6, 0, .18], ls: [.42, .05, 14, .06], ln: .5, sp: .26, dry: '#8E7B52', yg: '#A9B77F', bk: { s: [.15, .85, 0, 0], a: '#4a382e', b: '#9a7f6b', r: .02, m: .35 } },
-  sabina: { mv: [.3, 1.4, 0, .3], ls: [.25, .07, 16, .05], ln: .5, sp: .24, dry: '#7F6B45', bk: { s: [0, 1, 0, 0], a: '#54443a', b: '#ab9683', r: .025 } },
+  heath: { mv: [.8, 1.6, 0, .18], ls: [.42, .05, 14, .06], ln: .5, sp: .26, dry: '#8E7B52', yg: '#A9B77F', bk: { s: [.15, .85, 0, 0], a: '#453a32', b: '#93857a', r: .02, m: .35 } },
+  sabina: { mv: [.3, 1.4, 0, .3], ls: [.25, .07, 16, .05], ln: .5, sp: .24, dry: '#7F6B45', bk: { s: [0, 1, 0, 0], a: '#4a423c', b: '#a59c90', r: .025 } },
   cardon: { mv: [1, 0, 0, 0], eg: -1, g: 1.3, ls: [0, .4, 26, .1], ln: .4, sp: .05, dry: '#C3B49C', bk: { s: [0, 0, 1, 0], a: '#6d7a58', b: '#99a37c', r: .003, k: 1 } },
   tabaiba: { g: 1.32, mv: [.3, 1.6, 0, .4], ls: [.34, .07, 14, .1], ln: .55, sp: .1, dry: '#C4AB88', bk: { s: [.08, .32, .6, 0], a: '#48433a', b: '#918876', r: .018 } },
   rush: { mv: [0, 2, 0, .3], ls: [.3, .14, 22, .06], ln: .45, sp: .08, dry: '#C5AF83', bk: { s: [0, 0, 1, 0], a: '#3F5840', b: '#6f8052', r: .002 } },
@@ -98,10 +98,10 @@ vec3 move16(vec3 p,float h,float w,float ph,float ty,float v,float inst,out floa
 const LEAFVS16 = `precision highp float;attribute vec3 aPos,aNor,aCol;attribute vec4 iA,iB,iC;uniform mat4 uVP;uniform vec3 uCam,uLkF;uniform vec4 uHt,uPk9,uSw,uTip,uLy9;uniform vec2 uPu9[4];
 varying vec3 vUv;varying vec4 vK,vTi,vMo;
 ${MOVE16}void main(){float c=cos(iA.w),s=sin(iA.w);vec3 ci=floor(aCol+.0005),cf=clamp((aCol-ci)/.96,0.,1.);float w=max(length(aNor)-1.,0.),inst=rnd16(iA.xz);
- vec3 q=aPos*iB.xyz;if(uPk9.w>0.)q.y*=1.-smoothstep(uPk9.w*.62,uPk9.w,length(iA.xz-uCam.xz));/* the sward (055zzzzzzw) sinks into the ground picture at its rim */float h=max(q.y,0.);vec3 wp=vec3(c*q.x+s*q.z,q.y,-s*q.x+c*q.z)+iA.xyz;float gu,li=iB.w;if(uPk9.w>0.){float ga=floor(iB.w/64.);wp.y+=dot(wp.xz-iA.xz,(vec2(ga,iB.w-ga*64.)-32.)/24.);li=1.;}wp+=move16(wp,h,w,cf.z,ci.z,ci.y,inst,gu);wp+=spring16(iA.xz,h,uMo.w*iB.y);if(uRn16>0.)wp.y+=drop16(cf.z,w*step(.5,ci.z),inst);if(uPk9.w<-.5)wp=lie16(wp,iA.xyz,iA.w,cf.z);
+ vec3 q=aPos*iB.xyz;if(uPk9.w>0.)q.y*=1.-smoothstep(uPk9.w*.62,uPk9.w,length(iA.xz-uCam.xz));/* the sward (055zzzzzzw) sinks into the ground picture at its rim */float h=max(q.y,0.);vec3 wp=vec3(c*q.x+s*q.z,q.y,-s*q.x+c*q.z)+iA.xyz;float gu,li=iB.w;vec2 sl=vec2(0.);if(uPk9.w>0.){float ga=floor(iB.w/64.);sl=(vec2(ga,iB.w-ga*64.)-32.)/24.;wp.y+=dot(wp.xz-iA.xz,sl);li=1.;}wp+=move16(wp,h,w,cf.z,ci.z,ci.y,inst,gu);wp+=spring16(iA.xz,h,uMo.w*iB.y);if(uRn16>0.)wp.y+=drop16(cf.z,w*step(.5,ci.z),inst);if(uPk9.w<-.5)wp=lie16(wp,iA.xyz,iA.w,cf.z);
  if(uPk9.x>0.){for(int k9=0;k9<4;k9++){vec2 dp9=wp.xz-uPu9[k9];float dd9=length(dp9);float l9=uLy9[k9],r9=uPk9.y*max(iB.x,.7)*(1.+.5*l9);if(dd9<r9){float f9=(r9-dd9)/r9;f9=f9*f9*(3.-2.*f9);float hh9=clamp(q.y/uPk9.z,0.,1.);wp.xz+=dp9/(dd9+.05)*f9*uPk9.x*hh9;wp.y-=f9*uPk9.x*.3*hh9*hh9+l9*min(1.,f9*2.2)*h*.84;/* a body lies on it: pressed flat, not only parted */}}}
  if(uHt.x>0.){vec2 to=uCam.xz-iA.xz;float dl=length(to)+.001;float seen=dot(normalize(iA.xyz+vec3(0.,2.,0.)-uCam),uLkF);float lean=uHt.x*smoothstep(.86,.3,seen)*smoothstep(46.,8.,dl);float tw=step(.9,fract(sin(floor(uTime*2.3+iA.x*1.7)*12.9898+iA.z*.31)*43758.5453));wp.xz+=to/dl*h*h*.022*lean+vec2(.7,.45)*h*h*.012*tw*uHt.x*sin(uTime*31.+iA.x);}
- vec3 nq=aNor/max(abs(iB.xyz),vec3(.001));vec3 n=normalize(vec3(c*nq.x+s*nq.z,nq.y,-s*nq.x+c*nq.z));
+ vec3 nq=aNor/max(abs(iB.xyz),vec3(.001));vec3 n=normalize(vec3(c*nq.x+s*nq.z,nq.y,-s*nq.x+c*nq.z));n=normalize(n-vec3(sl.x,0.,sl.y)*n.y*.9);/* grass on a slope is lit as the slope is: it was lit as on the flat, and on a hillside in shade it stood there bright, like cut-outs (31 Dec 2026) */
  if(uTip.z!=0.){vec3 r9=wp-iA.xyz;float a9=dot(r9.xz,uTip.xy),b9=r9.y;r9.xz+=uTip.xy*(a9*uTip.w+b9*uTip.z-a9);r9.y=b9*uTip.w-a9*uTip.z;wp=iA.xyz+r9;a9=dot(n.xz,uTip.xy);b9=n.y;n.xz+=uTip.xy*(a9*uTip.w+b9*uTip.z-a9);n.y=b9*uTip.w-a9*uTip.z;}
  float leaf=step(.5,ci.z)*(1.-step(1.5,ci.z))+step(2.5,ci.z),r1=fract(cf.y*7.31+cf.z*3.17+inst);
  vUv=leaf>.5?vec3(ci.xy/vec2(2048.,1024.)+vec2(step(r1,uSw.y)*uSw.x*(1.-step(1535.5,ci.x)*step(639.5,ci.y)),0.),h):vec3(ci.xy/256.,h);
@@ -193,7 +193,7 @@ void main(){
       its rings nearly worn away and streaked dark where the rain runs down it */
    vec4 st=texture2D(uBark16,vec2(vUv.x*.61+sd*.13,vUv.y*.09+sd*.07)),wv=texture2D(uBark16,vec2(vUv.x*.31+sd*.3,vUv.y*.47));float lip=smoothstep(.0,.055,e16),rim=smoothstep(.17,.05,e16)*lip,pe=smoothstep(.60,.78,id*.8+.45*(t0.b-.5)+.16);
    vec3 yo=mix(mix(mix(vec3(.225,.190,.155),vec3(.330,.290,.245),bz),mix(vec3(.205,.135,.085),vec3(.285,.215,.155),bz),smoothstep(.55,1.,yg)),vec3(.42,.375,.315),pe*.45*nr)*mix(.80,1.16,wv.b)*mix(1.,mix(.84,1.12,id),nr);
-   yo=mix(yo,vec3(.30,.140,.068),rim*.38*nr);yo=mix(yo,vec3(.060,.032,.020),(1.-lip)*mix(.12,.78,nr));
+   yo=mix(yo,vec3(dot(yo,vec3(.36,.50,.14)))*vec3(1.17,1.10,.98),.80*step(2.25,uBr.w));yo=mix(yo,vec3(.30,.140,.068),rim*mix(.38,.12,step(2.25,uBr.w))*nr);yo=mix(yo,vec3(.060,.032,.020),(1.-lip)*mix(.12,.78,nr));
    vec3 ol=mix(uBa,uBb,smoothstep(.12,.82,h))*mix(.80,1.14,bz)*mix(.50,1.12,smoothstep(.16,.70,st.g+.22*(t0.g-.5)))*mix(vec3(1.),vec3(1.06,.95,.86),smoothstep(.45,.7,bl.g));ol=mix(ol,vec3(.40,.40,.345),smoothstep(.50,.86,bl.r+.35*(t0.b-.5)+.25*(t0.g-.5))*.30);ol*=1.-.34*(1.-lip)*nr;
    al=mix(ol,yo,smoothstep(.04,.5,yg));cav=mix(.5+.5*smoothstep(0.,.5,h),mix(.9,.35+.65*lip,nr),smoothstep(.04,.5,yg));shn=mix(.03,.085,yg);
    /* with your face to it: the grain, the pores and the hair cracks */

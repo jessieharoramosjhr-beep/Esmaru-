@@ -8,6 +8,8 @@ Open [Unfinished work and agent claims](docs/unfinished-work.md) before starting
 
 **Working on a place? Claim it on the map** (Jessie, 30 Dec 2026: "highlight the village part that you're working on, and then put it on the tracker so that if another agent starts to do the same work but on a different part of the island, they can do the same thing, like claim that part. So that they work only on that part."). The map and how to claim: [docs/place-map/README.md](docs/place-map/README.md). How a place is worked through, with the checklist, the tools and the traps: [docs/PLACE-PASS.md](docs/PLACE-PASS.md).
 
+**The caves under your part are yours too** (Jessie, 31 Dec 2026: "if there's a cave system, which there most likely is under like the part of the map that you're working on, also work on your part of the cave system if it is in your region. So also research the animals that are in there, if there's plants in there, like what it would look like, that type of thing."). Which caves lie under which part: [the table](docs/place-map/README.md#the-caves-under-each-part).
+
 **Every 5 minutes** (Jessie, 27 Dec 2026: "make sure to update the tracker every 5 minutes"). While you are working, your row is never older than five minutes: the time, what is done, what is running, what comes next.
 
 **Other people's rows too** (Jessie, 28 Dec 2026: "Push to main as you finish anything, check to see to if you're changed have anything to with other task and if so add notes for them, off if you did it take it off"). Before each push to main go through the whole sheet: whatever your change touches gets a short note in that task's row (what changed, which file, what to watch), and what you finished moves to the completion log.
