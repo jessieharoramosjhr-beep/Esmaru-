@@ -21,8 +21,6 @@ HH.work16 = (() => {
 
   /* ============================ small tools ============================ */
   const COAT = t => [.165 * t, .1005 * t, .0432 * t];   /* a brown goat */
-  /* how high a thing of knee height has to be so that it stops whoever comes from the upper side of the slope too: an edge half a metre over the foot is gone up on without a thought (WALK111.kerb), and from above a chopping block is that */
-  const knee = (g, x, z, r, top) => { let y = top; for (let i = 0; i < 8; i++) y = max(y, g(x + sin(i * PI / 4) * r, z + cos(i * PI / 4) * r) + .56); return y; };
   const push = (s, f, a, b, c) => s.q.push([f, a, b, c]);
   /* a line of cord wound round something upright, or round a bar that lies along x */
   const wind = (s, c, r, turns, h, th, col, along) => { const L = [], n = turns * 9; for (let k = 0; k <= n; k++) { const a = k / 9 * TW, u = (k / n - .5) * h; L.push(along ? [c[0] + u, c[1] + cos(a) * r, c[2] + sin(a) * r] : [c[0] + cos(a) * r, c[1] + u, c[2] + sin(a) * r]); } T.cord(s, L, th, col, 4); };
@@ -134,7 +132,7 @@ HH.work16 = (() => {
         for (let i = 0; i < 9; i++) { const x = (rnd(i, 86) - .5) * .34, z = .05 + (rnd(i, 87) - .5) * .34, c = wood(1.9, 0); T.bld(s, { p: [x, top + .004, z], d: nrm82([sin(i * 5), .5, cos(i * 5)]), len: .06, w: .009, droop: 1.6, seg: 4, cf: () => c }); }
         flake(s, .50, g(.52, .58) + .088, .56, .055, .9, sd + 1); flake(s, .57, g(.52, .58) + .084, .62, .038, 2.4, sd + 2); flake(s, .10, top + .012, .0, .042, 1.7, sd + 6);
       },
-      solid: g => { const t = knee(g, 0, .05, .62, g(0, .05) + .56), b = g(0, .05) - .14; return [0, 45].map(r => ({ k: 'box', s: [.42, t - b, .42], p: [0, (t + b) / 2, .05], r: [r, 0, 0] })); }   /* what ends lower than half a metre is stepped up on, and a round top is climbed little by little (HH.solid16): nobody walks over a chopping block */
+      solid: g => { const t = g(0, .05) + .56, b = g(0, .05) - .14; return [0, 45].map(r => ({ k: 'box', s: [.42, t - b, .42], p: [0, (t + b) / 2, .05], r: [r, 0, 0] })); }   /* what ends lower than half a metre is stepped up on, and a round top is climbed little by little (HH.solid16): a block is a step up that she takes with a step of her own (pk119AutoStep), never a thing one glides over */
     },
     /* field stones brought together, the big ones beneath */
     stones81: {
@@ -146,7 +144,7 @@ HH.work16 = (() => {
         for (let i = 0; i < 9; i++) { const a = rnd(i, 88, sd) * TW, r = .50 + rnd(i, 89, sd) * .20, w = .08 + rnd(i, 90, sd) * .08, x = sin(a) * r, z = cos(a) * r; rock(s, x, g(x, z) + w * .22, z, w, w * .62, w * .8, i * 3 + sd, .8 + rnd(i, 87) * .3, { yaw: a * 3, seg: 8, ring: 5 }); }
         strew(s, g, 22, -.85, .85, -.75, .85, (i, x, y, z, a, b) => { const r = .02 + b * .03; rock(s, x, y + r * .3, z, r * 2, r * 1.3, r * 1.7, i + sd, .9 + a * .3, { seg: 6, ring: 4 }); });
       },
-      solid: g => { const t = knee(g, 0, 0, .8, g(0, 0) + .57), b = g(0, 0) - .23; return [0, 45].map(r => ({ k: 'box', s: [.76, t - b, .76], p: [0, (t + b) / 2, 0], r: [r, 0, 0] })); }   /* loose stones, heaped: one goes round */
+      solid: g => { const t = g(0, 0) + .57, b = g(0, 0) - .23; return [0, 45].map(r => ({ k: 'box', s: [.76, t - b, .76], p: [0, (t + b) / 2, 0], r: [r, 0, 0] })); }   /* loose stones, heaped: one goes round */
     },
     /* a dry wall going up: two faces and small stones between them, no mortar; finished on one side, stepping down to the first course on the other */
     fieldwall81: {
@@ -159,7 +157,7 @@ HH.work16 = (() => {
         for (let i = 0; i < 16; i++) { const x = -.80 + rnd(i, 115, sd) * 1.56, w = .05 + rnd(i, 116) * .06; rock(s, x, b(x) + min(4, floor(hgt(x) / CH)) * CH + w * .22, (rnd(i, 117) - .5) * .16, w * 1.2, w * .8, w, i * 13 + sd, .95, { seg: 6, ring: 4 }); }
         strew(s, g, 16, -.9, .95, -.50, .60, (i, x, y, z, a, c) => { if (abs(z) < .26) return; const r = .018 + c * .03; rock(s, x, y + r * .3, z, r * 2, r * 1.3, r * 1.8, i + sd, .95, { seg: 6, ring: 4 }); });
       },
-      solid: g => [[-.46, .82, .76], [.12, .34, .56], [.45, .32, .33], [.73, .26, .16]].map(([x, w, h]) => { const b = g(x, 0) - .5, t = h > .5 ? knee(g, x, 0, .6, max(g(x, 0) + h, h < .6 ? g(.45, 0) + .33 + .56 : 0)) : g(x, 0) + h; return { k: 'box', s: [w, t - b, .45], p: [x, (t + b) / 2, 0] }; })   /* over the low end one steps; its courses are a stair, so the one after the low end is a stop from there as well, or the help that finds a way past a thing walks her up it and over */
+      solid: g => [[-.46, .82, .76], [.12, .34, .56], [.45, .32, .33], [.73, .26, .16]].map(([x, w, h]) => { const b = g(x, 0) - .5, t = g(x, 0) + h; return { k: 'box', s: [w, t - b, .45], p: [x, (t + b) / 2, 0] }; })   /* as high as it is drawn: whoever walks at it is held, and climbs over with the game's own step up; over the low end one just steps */
     },
     /* herbs smouldering in a clay bowl on three stones, to smoke a doorway clean */
     smoke81: {
