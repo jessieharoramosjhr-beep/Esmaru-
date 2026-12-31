@@ -550,7 +550,7 @@ float g9lit(vec2 g){return 1.+clamp(dot(g,L116Ld.xz)/max(L116Ld.y,.26),-.8,1.25)
    grains that catch the sun close to. hi: 0 by the water, 1 up the beach */
 vec3 g9black(G9Q vec3 w,float nr,float hi){vec4 s1=sfS(w.xz*.19),s2=sfS(w.zx*.83+.37);float big=g9n(w.xz*.21+4.);
  /* [S] the grains: basalt and its dark minerals, charcoal when they are dry (brief: #49443c), a warm or a cool grey in sheets a stride wide where the wind has sorted them */
- vec3 c=mix(vec3(.120,.115,.109),mix(vec3(.192,.182,.168),vec3(.246,.230,.209),smoothstep(.2,.8,big*.6+s1.a*.4)),hi);c*=(.70+.64*s1.b)*(.76+.50*s2.b)*mix(.84,1.,s1.a);
+ vec3 c=mix(vec3(.120,.115,.109),mix(vec3(.108,.104,.099),vec3(.146,.140,.132),smoothstep(.2,.8,big*.6+s1.a*.4))/* 31 Dec 2026: half as light as it was and no longer yellow; in the low sun it read as golden (Jessie), and nothing on this island is before 2026 */,hi);c*=(.70+.64*s1.b)*(.76+.50*s2.b)*mix(.84,1.,s1.a);
  vec2 g=(s1.rg*2.-1.)*mix(.12,.34,hi)+(s2.rg*2.-1.)*mix(.10,.24,hi)*nr;
  /* the wind's ripples: a hand from crest to crest, only in patches where the sand is dry and loose; the crests wander, fork and run out. Further off than nine metres they are finer than the eye */
  float rp=nr*hi*(1.-smoothstep(4.,9.,vD))*smoothstep(.50,.74,g9n(w.xz*.23+21.)+(s1.a-.8)*.4);
@@ -560,9 +560,12 @@ vec3 g9black(G9Q vec3 w,float nr,float hi){vec4 s1=sfS(w.xz*.19),s2=sfS(w.zx*.83
   /* close to: no two grains alike. Most are black glass and basalt, some ochre, some red with rust, a few olive green (olivine) and pale (shell): pictures of the western beaches */
   float ns=1.-smoothstep(1.2,3.4,vD),g3=g9h(floor(w.xz*330.)*.37),g4=g9h(floor(w.xz*150.)*.61+7.);c*=1.+((g3-.5)*.62+(g4-.5)*.40)*ns;c=mix(c,c*(g4>.93?vec3(1.75,1.35,.92):g4>.87?vec3(1.55,1.02,.82):vec3(1.)),ns*.7);}
  return c;}
-vec3 g9gold(G9Q vec3 w,float nr){vec3 c=mix(vec3(.86,.69,.42),vec3(.74,.55,.32),g9f(w.xz*.21));float ph=dot(w.xz,uG9Wd)*5.2+g9n(w.xz*.55)*4.5-uG9T*.06;float r=sin(ph);
- c*=.86+.16*smoothstep(-.3,.7,r);c=mix(c,vec3(.5,.36,.2),g9line(r-.92,.1)*.55*nr);c+=vec3(.08,.06,.03)*g9line(r-.6,.25)*nr;
- vec2 wp=vec2(-uG9Wd.y,uG9Wd.x);float st=g9n(vec2(dot(w.xz,uG9Wd)*1.6-uG9T*2.2,dot(w.xz,wp)*7.));c+=vec3(.12,.1,.07)*smoothstep(.62,.92,st)*uG9Wn*nr;return c;}
+/* the resort beach of 2026 (054i; docs/SHORE.md, "Pale sand"). [S] Las Teresitas, 1973: 270,000 tonnes shipped from the Sahara over black sand and stones. Read from pictures taken there: fine and even, pink beige when dry, orange brown when damp
+   or in a low sun; nine grains in ten are clear or milky quartz, the rest amber with rust and a few black; the island's own dark sand comes up through it in smears, trodden all over, no dunes and no long ripples */
+vec3 g9gold(G9Q vec3 w,float nr){vec4 s1=sfS(w.xz*.23),s2=sfS(w.zx*.91+.37);float hi=smoothstep(uG9Sea+.5,uG9Sea+1.6,w.y);vec3 c=mix(vec3(.37,.215,.125),mix(vec3(.55,.385,.265),vec3(.63,.455,.325),smoothstep(.25,.75,g9f(w.xz*.21))),hi);
+ c*=(.82+.36*s1.b)*(.86+.28*s2.b);c=mix(c,c*vec3(.52,.55,.60),smoothstep(.60,.86,g9f(w.xz*vec2(.31,.47)+9.))*.45);c*=g9lit((s1.rg*2.-1.)*mix(.10,.30,hi)+(s2.rg*2.-1.)*mix(.08,.22,hi)*nr);
+ float ns=nr*(1.-smoothstep(1.4,4.2,vD));if(ns>.01){float a=g9h(floor(w.xz*310.)*.37),b=g9h(floor(w.xz*170.)*.61+7.);c*=1.+((a-.5)*.44+(b-.5)*.30)*ns;c=mix(c,c*(b>.90?vec3(1.10,.74,.46):b<.035?vec3(.22,.22,.24):b>.80?vec3(1.22,1.24,1.26):vec3(1.)),ns*.8);}
+ vec2 wp=vec2(-uG9Wd.y,uG9Wd.x);float st=g9n(vec2(dot(w.xz,uG9Wd)*1.6-uG9T*2.2,dot(w.xz,wp)*7.));c+=vec3(.10,.08,.06)*smoothstep(.66,.94,st)*uG9Wn*nr*hi;return c;}
 vec3 g9picon(G9Q vec3 w,float nr,float red){vec3 v=g9v(w.xz*9.);vec3 c=mix(vec3(.1,.065,.055),mix(vec3(.3,.15,.1),vec3(.48,.22,.12),red),v.z*v.z);
  c*=.7+.5*(1.-v.x);c*=mix(1.,.45,(1.-smoothstep(0.,.07,v.y))*nr);c=mix(c*.8,c,g9f(w.xz*.4));return c;}
 /* malpaís (31 Dec 2026; docs/SHORE.md, "The old lava"). [S] A flow of this kind is covered with loose, rough, spiny clinkers over a dense inside (USGS, NPS); on the islands grey lichen settles on it first (Arafo's flow of 1705).

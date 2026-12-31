@@ -73,6 +73,15 @@ climbing it. How: `foot` and the corner rule in `055zzzzzl-crags.js`, the corner
 
 **Walking on it.** Feet, animals and things now stand on the rock as it is drawn (`055zzzzzs1-feet-on-the-rock.js`), not on the blocks under it. Test: `tests/feet-on-rock.cjs`.
 
+## Pale sand (31 Dec 2026)
+Jessie, on pictures of the dry sand above her rock: "That sand there looks golden. Is that supposed to be there? I know the Canary Islands has that now, but remember that was brought from the desert, so I'm not sure if that would be accurate." Then: "Okay, if there is pale sand, make sure to get pictures of that though. Don't just put golden sand. I don't want no generic. I want it to actually look like how it looks."
+
+- **In Lisuna's time every beach of this island is black.** It was: nothing pale was laid there, the dry black sand was drawn twice as light as it should be and a little yellow, and the low sun did the rest. It is darker and grey now (`g9black` in 038), on every shore.
+- **Brought from the desert [S]:** Las Teresitas on Tenerife. In 1973 about 270,000 tonnes from the Sahara (El Aaiun) were laid over coves of black sand and stones, and more later ([Wikipedia](https://en.wikipedia.org/wiki/Playa_de_Las_Teresitas), [Amusing Planet](https://www.amusingplanet.com/2023/06/playa-de-las-teresitas-european-beach.html), [Diario de Avisos](https://diariodeavisos.elespanol.com/2023/06/playa-de-las-teresitas-4/)). The figure is repeated everywhere and was not checked against a document.
+- **Not brought from anywhere [S]:** the old, dry eastern islands have pale sand of their own, made in the sea: ground shells and red coralline algae. At Corralejo 82 % of the grains come from living things of the sea, 9 % are bits of older limestone, 9 % volcanic rock ([ULPGC](https://accedacris.ulpgc.es/handle/10553/120639?locale=en); fifty samples of the eastern beaches, same authors). [G] A young western island like this one has no such shelf and no such sand.
+- **In the game** pale sand is therefore only in the time cave's 2026, a resort beach (`uG9Gold`, 054i). It was a plain orange yellow with long dunes. Now it is made after photographs taken at Las Teresitas (iNaturalist open data 625489966, 351750239, 135569732; to look at, never in the game): fine and even; pink beige when dry (about 206, 177, 153), orange brown when damp or in low sun (193, 147, 116); clear and amber grains with a few black; trodden, without ripples; the island's dark sand coming up through it in smears.
+- **Not found:** how much of the old black sand shows through there today; a measured colour.
+
 ## Gaps
 - No measured slope, berm or swash data for a western black beach were found; the shape is the island's own.
 - No source in metres for how far down tree heath grows on a dry south-west coast.
