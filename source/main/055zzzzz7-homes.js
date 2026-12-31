@@ -21,7 +21,7 @@ HH.homes16 = (() => {
   function block(s, x, y, z, a, hw, hh, hd, seed, col, o) {
     const R = [Math.cos(a), 0, -Math.sin(a)], O = [Math.sin(a), 0, Math.cos(a)], h = k => hash81(Math.floor(seed * 13) + k, k * 7 + 3, 911), e = .03 + h(77) * .44, jag = o?.jag ?? .2, bev = Math.min(hw, hh) * (o?.bev ?? .24);
     const P = (r, u, d) => [x + R[0] * r + O[0] * d, y + u, z + R[2] * r + O[2] * d];
-    const C = []; for (let i = 0; i < 8; i++) { const sx = i & 1 ? 1 : -1, sy = i & 2 ? 1 : -1, sz = i & 4 ? 1 : -1; C.push([sx * hw * (1 - jag * h(i) * (sz > 0 ? 1 : .35)), sy * hh * (1 - jag * h(i + 8) * (sz > 0 ? 1 : .35)), sz * hd * (1 - jag * .9 * h(i + 16))]); }
+    const C = []; for (let i = 0; i < 8; i++) { const sx = i & 1 ? 1 : -1, sy = i & 2 ? 1 : -1, sz = i & 4 ? 1 : -1; C.push([sx * hw * (1 - jag * h(i) * (sz > 0 || o?.back ? 1 : .35)), sy * hh * (1 - jag * h(i + 8) * (sz > 0 || o?.back ? 1 : .35)), sz * hd * (1 - jag * .9 * h(i + 16))]); }
     const W = l => [R[0] * l[0] + O[0] * l[2], l[1], R[2] * l[0] + O[2] * l[2]];
     const put = (l, n) => { const p = P(l[0], l[1], l[2]), w = unit(W(n)); s.V.push(p[0], p[1], p[2], w[0], w[1], w[2], ...col(p, w), e); };
     /* the corner of a face, pulled in by the wear; its normal leans out toward the corner */
@@ -33,7 +33,11 @@ HH.homes16 = (() => {
       const q = [F(4, 2), F(5, 2), F(7, 2), F(6, 2)], m = [(h(50) - .5) * hw * .8, (h(51) - .5) * hh * .8, hd * (1 + (h(52) - .38) * .5)];
       for (let k = 0; k < 4; k++) { const A = q[k], B = q[(k + 1) % 4], u = [A[0][0] - m[0], A[0][1] - m[1], A[0][2] - m[2]], v = [B[0][0] - m[0], B[0][1] - m[1], B[0][2] - m[2]]; let n = unit(cross82(u, v)); if (n[2] < 0) n = [-n[0], -n[1], -n[2]]; split(m, A[0], B[0], n, V3(n, A[1], .35), V3(n, B[1], .35), o?.fine | 0); }
     }
-    if (o?.back) quad(F(0, 2), F(1, 2), F(3, 2), F(2, 2));   /* where a wall has fallen it is seen from behind too */
+    if (o?.back) { /* where a wall has fallen it is seen from behind too: as broken as its front, with the same worn edges */
+      const q = [F(1, 2), F(0, 2), F(2, 2), F(3, 2)], m = [(h(54) - .5) * hw * .8, (h(55) - .5) * hh * .8, -hd * (1 + (h(56) - .3) * .5)];
+      for (let k = 0; k < 4; k++) { const A = q[k], B = q[(k + 1) % 4], u = [A[0][0] - m[0], A[0][1] - m[1], A[0][2] - m[2]], v = [B[0][0] - m[0], B[0][1] - m[1], B[0][2] - m[2]]; let n = unit(cross82(u, v)); if (n[2] > 0) n = [-n[0], -n[1], -n[2]]; split(m, A[0], B[0], n, V3(n, A[1], .35), V3(n, B[1], .35), 0); }
+      for (const [i, j, p, q] of [[0, 1, 2, 1], [2, 3, 2, 1], [0, 2, 2, 0], [1, 3, 2, 0]]) quad(F(i, p), F(j, p), F(j, q), F(i, q)); for (const i of [0, 1, 2, 3]) tri(F(i, 0), F(i, 1), F(i, 2));
+    }
     quad(F(2, 1), F(3, 1), F(7, 1), F(6, 1)); quad(F(0, 1), F(1, 1), F(5, 1), F(4, 1)); quad(F(1, 0), F(3, 0), F(7, 0), F(5, 0)); quad(F(0, 0), F(2, 0), F(6, 0), F(4, 0));
     for (const [i, j, p, q] of [[4, 5, 2, 1], [6, 7, 2, 1], [4, 6, 2, 0], [5, 7, 2, 0], [0, 4, 0, 1], [1, 5, 0, 1], [2, 6, 0, 1], [3, 7, 0, 1]]) quad(F(i, p), F(j, p), F(j, q), F(i, q));
     for (const i of [4, 5, 6, 7]) tri(F(i, 0), F(i, 1), F(i, 2));
