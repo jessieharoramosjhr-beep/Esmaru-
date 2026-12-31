@@ -20,7 +20,7 @@
 | [source/main/010-combat-phase-2-v48-horses-and-riders-red-dead-st.js](../../../source/main/010-combat-phase-2-v48-horses-and-riders-red-dead-st.js) | 231996 |
 | [source/main/011-phase-2c-v54-the-face-scan.js](../../../source/main/011-phase-2c-v54-the-face-scan.js) | 1388190 |
 | [source/main/012-v82-the-look-pass-owner-2-november.js](../../../source/main/012-v82-the-look-pass-owner-2-november.js) | 171465 |
-| [source/main/013-v83-1-light-and-dread.js](../../../source/main/013-v83-1-light-and-dread.js) | 98323 |
+| [source/main/013-v83-1-light-and-dread.js](../../../source/main/013-v83-1-light-and-dread.js) | 98445 |
 | [source/main/014-town-view-overhead-city-builder.js](../../../source/main/014-town-view-overhead-city-builder.js) | 146358 |
 | [source/main/015-story-v85.js](../../../source/main/015-story-v85.js) | 53424 |
 | [source/main/016-piece-01.js](../../../source/main/016-piece-01.js) | 39277 |
@@ -159,7 +159,7 @@
 | [source/main/055zzh-the-knock.js](../../../source/main/055zzh-the-knock.js) | 14754 |
 | [source/main/055zzi-body-composition.js](../../../source/main/055zzi-body-composition.js) | 24656 |
 | [source/main/055zzi-the-company.js](../../../source/main/055zzi-the-company.js) | 25842 |
-| [source/main/055zzj-fire-look.js](../../../source/main/055zzj-fire-look.js) | 48502 |
+| [source/main/055zzj-fire-look.js](../../../source/main/055zzj-fire-look.js) | 51195 |
 | [source/main/055zzj-hunger-and-body.js](../../../source/main/055zzj-hunger-and-body.js) | 37986 |
 | [source/main/055zzk-fire.js](../../../source/main/055zzk-fire.js) | 57765 |
 | [source/main/055zzl-fog-lite.js](../../../source/main/055zzl-fog-lite.js) | 8327 |
@@ -281,7 +281,7 @@
 | [source/main/055zzzzz5b-plant-feel.js](../../../source/main/055zzzzz5b-plant-feel.js) | 6585 |
 | [source/main/055zzzzz6-lisuna-hurt.js](../../../source/main/055zzzzz6-lisuna-hurt.js) | 19185 |
 | [source/main/055zzzzz7-homes.js](../../../source/main/055zzzzz7-homes.js) | 16337 |
-| [source/main/055zzzzz8-the-common.js](../../../source/main/055zzzzz8-the-common.js) | 19973 |
+| [source/main/055zzzzz8-the-common.js](../../../source/main/055zzzzz8-the-common.js) | 20118 |
 | [source/main/055zzzzz9-village-light.js](../../../source/main/055zzzzz9-village-light.js) | 5812 |
 | [source/main/055zzzzzb-bodies.js](../../../source/main/055zzzzzb-bodies.js) | 27434 |
 | [source/main/055zzzzze-wounds.js](../../../source/main/055zzzzze-wounds.js) | 32129 |
@@ -386,7 +386,7 @@
 | [source/main/055zzzzzzzp-four-doors.js](../../../source/main/055zzzzzzzp-four-doors.js) | 34938 |
 | [source/main/055zzzzzzzq-doors-walk.js](../../../source/main/055zzzzzzzq-doors-walk.js) | 51308 |
 | [source/main/055zzzzzzzr-body-shadow.js](../../../source/main/055zzzzzzzr-body-shadow.js) | 7743 |
-| [source/main/055zzzzzzzs-under-the-bank.js](../../../source/main/055zzzzzzzs-under-the-bank.js) | 28555 |
+| [source/main/055zzzzzzzs-under-the-bank.js](../../../source/main/055zzzzzzzs-under-the-bank.js) | 29610 |
 | [source/main/055zzzzzzzt-opening-music.js](../../../source/main/055zzzzzzzt-opening-music.js) | 5189 |
 | [source/main/055zzzzzzzu-her-hair.js](../../../source/main/055zzzzzzzu-her-hair.js) | 17633 |
 | [source/main/055zzzzzzzv-breath-and-hills.js](../../../source/main/055zzzzzzzv-breath-and-hills.js) | 11943 |
@@ -405,7 +405,8 @@
 | [source/main/055zzzzzzzze-throwing.js](../../../source/main/055zzzzzzzze-throwing.js) | 31304 |
 | [source/main/055zzzzzzzzf-carpentry.js](../../../source/main/055zzzzzzzzf-carpentry.js) | 73773 |
 | [source/main/055zzzzzzzzg-tools-in-hand.js](../../../source/main/055zzzzzzzzg-tools-in-hand.js) | 50588 |
+| [source/main/055zzzzzzzzh-fire-in-the-wood.js](../../../source/main/055zzzzzzzzh-fire-in-the-wood.js) | 13443 |
 | [source/main/055zzzzzzzzz-rabbit.js](../../../source/main/055zzzzzzzzz-rabbit.js) | 14657 |
 | [source/main/055zzzzzzzzzz-deer.js](../../../source/main/055zzzzzzzzzz-deer.js) | 10372 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1223 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 182682 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 183892 |

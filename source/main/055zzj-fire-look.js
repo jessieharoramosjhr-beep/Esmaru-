@@ -43,7 +43,7 @@ const FL16 = (() => {
   const R = Math.random;
   /* ---------- sources: a pooled list, rebuilt four times a second ---------- */
   function srcObj(i) { let o = O.src[i]; if (!o) o = O.src[i] = { id: '', x: 0, y: 0, z: 0, s: .5, kind: 'fire', Q: 0, g: 1, bx: 0, bz: 0, e: null }; return o; }
-  function add(id, x, y, z, s, kind, Qv, g, bx, bz, e) { if (O.nsrc >= 160) return; const o = srcObj(O.nsrc++); o.id = id; o.x = x; o.y = y; o.z = z; o.s = s; o.kind = kind; o.Q = Qv || 0; o.g = g == null ? 1 : g; o.bx = bx || 0; o.bz = bz || 0; o.e = e || null; }
+  function add(id, x, y, z, s, kind, Qv, g, bx, bz, e) { if (O.nsrc >= 160) return; const o = srcObj(O.nsrc++); o.id = id; o.x = x; o.y = y; o.z = z; o.s = s; o.kind = kind; o.Q = Qv || 0; o.g = g == null ? 1 : g; o.bx = bx || 0; o.bz = bz || 0; o.e = e || null; o.wood = null; }
   function cid(pre, n) { let s = O.idc.get(n); if (s === undefined) { s = pre + n; O.idc.set(n, s); } return s; } /* ids repeat; no string per frame */
   const FL_T = new WeakMap();
   function flamePart(t, tid) { /* the top flame part of a fire prop, or null; cached per type object */
@@ -70,9 +70,11 @@ const FL16 = (() => {
     O.nsrc = 0; const cx = camEx, cz = camEz, R2 = 62 * 62;
     for (const p of props) { const t = p.t; if (!t || !(t.emit > 0) || !t.parts) continue; const fq = flamePart(t, p.tid); if (!fq) continue; const dx = p.cx - cx, dz = p.cz - cz; if (dx * dx + dz * dz > R2) continue;
       const r = (p.rot || 0) * Math.PI / 2, cs = Math.cos(r), sn = Math.sin(r); if (!p._fid16) p._fid16 = 'p' + p.id;
+      const wd = HH.hearth16?.wood?.(p); if (wd) { const z16 = HH.hearth16.size(p); add(p._fid16, p.cx, p.y + .09, p.cz, .95 * z16, 'wood', z16 < 1 ? 48 : 0); if (O.nsrc) O.src[O.nsrc - 1].wood = wd; continue; }   /* it burns from its coals and along its logs, not at the tips of them (055zzzzzzzzh) */
       if (HH.rooms16?.ash?.(p)) { add(p._fid16, p.cx, p.y + .10, p.cz, .34, 'fire'); continue; }   /* a hearth in a whole Keilan room burns in its own ash (055zzzzzzh) */
+      if (p.tid === 'torch' && HH.made16?.on) { add(p._fid16, p.cx + .015 * cs + .01 * sn, p.y + 1.55 + (p._my16 || 0), p.cz - .015 * sn + .01 * cs, .22, 'torch', 12); continue; }   /* round the whole upper half of its head of pitch and splinters (055zzzzzzzzf), not a wick on top of it */
       add(p._fid16, p.cx + fq[0] * cs + fq[2] * sn, p.y + fq[1], p.cz - fq[0] * sn + fq[2] * cs, Math.max(.22, Math.max(fq[3], fq[5])), p.tid === 'torch' ? 'torch' : 'fire'); }
-    const cf = BID.campfire; if (cf) { if (!O.cfScan) scanCF(); for (const [k, L] of lights) { if (typeof k !== 'number' || world[k] !== cf) continue; const dx = L.x + .5 - cx, dz = L.z + .5 - cz; if (dx * dx + dz * dz > R2) continue; add(cid('b', k), L.x + .5, L.y + .08, L.z + .5, .55, 'fire'); } }
+    const cf = BID.campfire; if (cf) { if (!O.cfScan) scanCF(); for (const [k, L] of lights) { if (typeof k !== 'number' || world[k] !== cf) continue; const dx = L.x + .5 - cx, dz = L.z + .5 - cz; if (dx * dx + dz * dz > R2) continue; const cw = HH.hearth16?.camp?.(k, L.x, L.y, L.z); add(cid('b', k), L.x + .5, L.y + .08, L.z + .5, cw ? .46 : .55, cw ? 'wood' : 'fire', cw ? 34 : 0); if (cw && O.nsrc) O.src[O.nsrc - 1].wood = cw; } }
     for (const f of fires) { const dx = f.x - cx, dz = f.z - cz; if (dx * dx + dz * dz > 170 * 170) continue; const H = houseEm(f), b = f.burn || 0, out = 1 - Math.min(1, f.out || 0);
       for (const e of H.em) { let g = Math.max(0, Math.min(1, (b - e.t0) / 6)) * out; if (!g) continue; if (e.roof && b > 40) g *= 1.3; if (!e.roof && b > 50) g *= Math.max(.2, 1 - (b - 50) / 8); add(e.id, e.x, e.y, e.z, e.D, 'sheet', e.Q, g, e.bx, e.bz); } }
     for (const id of O.house.keys()) if (!fires.some(f => f.id === id)) O.house.delete(id);
@@ -86,7 +88,7 @@ const FL16 = (() => {
   }
   /* ---------- sims ---------- */
   function spec(F) { const k = F.kind; let D, Qv;
-    if (k === 'torch') { D = .1; Qv = 5; } else if (k === 'big') { D = 2.2; Qv = 1500; } else if (k === 'sheet') { D = F.s; Qv = F.Q || 900; } else if (k === 'patch') { D = F.s || .6; Qv = F.Q || 45; } else if (k === 'body') { D = .45; Qv = 70; } else { D = Math.min(.85, Math.max(.32, F.s * 1.15)); Qv = 30 + 140 * (D - .3); }
+    if (k === 'torch') { D = F.Q ? .15 : .1; Qv = F.Q || 5; } else if (k === 'big') { D = 2.2; Qv = 1500; } else if (k === 'sheet') { D = F.s; Qv = F.Q || 900; } else if (k === 'patch') { D = F.s || .6; Qv = F.Q || 45; } else if (k === 'body') { D = .45; Qv = 70; } else if (k === 'wood') { D = F.s; Qv = F.Q || 60 + 130 * F.s; } else { D = Math.min(.85, Math.max(.32, F.s * 1.15)); Qv = 30 + 140 * (D - .3); }
     return { D, Q: Qv, L: Math.max(k === 'torch' ? .22 : .3, .235 * Math.pow(Qv, .4) - 1.02 * D), f: 1.68 / Math.sqrt(D) }; }
   function sim(F, map) {
     let s = map.get(F.id); if (s) return s; if (!FREE.length) return null; const sp = spec(F);
@@ -110,8 +112,9 @@ const FL16 = (() => {
         x = s.x - Math.sin(yw) * al + Math.cos(a) * r * .9; z = s.z - Math.cos(yw) * al + Math.sin(a) * r * .9; y = s.y + .05 + R() * (dose >= 8.3 || e.flat16 ? .25 : .6); }
       else { /* it takes at the hip or the back and climbs over the body in the first seconds */ const cov = e && e.burnT16 != null ? Math.min(1, .2 + e.burnT16 / 2.5) : 1, yw = e === P ? P.yaw : e && e.yaw || 0, sd = (e && e.burnSide16 || 1) * .14 * (1 - cov);
         x = s.x + Math.cos(a) * r + Math.cos(yw) * sd; z = s.z + Math.sin(a) * r - Math.sin(yw) * sd; y = s.y + .95 + (Math.pow(R(), .8) * 1.45 - .85) * cov; } }
+    else if (s.wood && R() < .62) { /* out of the wood that is burning: anywhere on the charred half of a log, from its under side */ const W = s.wood, k = (R() * (W.length / 6) | 0) * 6, t = R(); x = W[k] + (W[k + 3] - W[k]) * t + (R() - .5) * .05; y = W[k + 1] + (W[k + 4] - W[k + 1]) * t - .02; z = W[k + 2] + (W[k + 5] - W[k + 2]) * t + (R() - .5) * .05; }
     else if (s.bx || s.bz) { const u = (R() - .5) * s.D; x = s.x - s.bz * u + s.bx * .1; z = s.z + s.bx * u + s.bz * .1; y = s.y + R() * .5; }
-    else { const a = R() * 6.2832, r = Math.sqrt(R()) * s.D * (s.torch ? .3 : s.big ? .45 : .38); x = s.x + Math.cos(a) * r; z = s.z + Math.sin(a) * r; }
+    else { const a = R() * 6.2832, head = s.torch && s.D > .12, r = head ? .035 + R() * .06 : Math.sqrt(R()) * s.D * (s.torch ? .3 : s.big ? .45 : .38); x = s.x + Math.cos(a) * r; z = s.z + Math.sin(a) * r; if (head) y = s.y - .09 + R() * .2; }
     /* somebody running: born all along the way they came since the last step, not all where they are now (at a slow frame rate nothing trailed) */ if (s.body && Math.abs(s.dx) + Math.abs(s.dz) < 2.5) { const u = R(); x -= (s.dx || 0) * u; z -= (s.dz || 0) * u; }
     const life = s.body ? .28 + R() * .3 : (.38 + R() * .32) * Math.sqrt(s.Lr / .6) * (s.big ? 1.15 : 1), v0 = (s.body ? .9 : s.Lr / life) * (.45 + R() * .25);
     TP[o] = x; TP[o + 1] = y; TP[o + 2] = z; TP[o + 3] = 0; TP[o + 4] = v0; TP[o + 5] = 0; TP[o + 6] = 0; TP[o + 7] = life;
@@ -124,7 +127,7 @@ const FL16 = (() => {
     for (let i = 0; i < n; i++) { const F = srcs[i], dx = F.x - camEx, dz = F.z - camEz, d2 = dx * dx + dz * dz, big = F.kind === 'big' || F.kind === 'sheet';
       if (d2 > (big ? 170 * 170 : 62 * 62)) continue; const s = sim(F, map); if (!s) continue; if (d2 < 144) near++;
       if (F.e && s.body) { const y = F.e === P ? P.y : F.e.y; s.dx = F.e.x - s.x; s.dz = F.e.z - s.z; F.x = F.e.x; F.y = y; F.z = F.e.z; } else { s.dx = F.x - s.x; s.dz = F.z - s.z; }
-      if (s.dx * s.dx + s.dz * s.dz > 4) { s.dx = 0; s.dz = 0; } s.x = F.x; s.y = F.y; s.z = F.z; s.bx = F.bx; s.bz = F.bz; s.e = F.e; s.live = fr; s.seen = 1; s.d2 = d2;
+      if (s.dx * s.dx + s.dz * s.dz > 4) { s.dx = 0; s.dz = 0; } s.x = F.x; s.y = F.y; s.z = F.z; s.bx = F.bx; s.bz = F.bz; s.e = F.e; s.wood = F.wood || null; s.live = fr; s.seen = 1; s.d2 = d2;
       s.g += (F.g - s.g) * Math.min(1, dt * 1.5); if (big) haze += s.g * Math.max(0, 1 - Math.sqrt(d2) / 150) * (F.kind === 'big' ? 1 : .3); }
     for (const [id, s] of map) if (s.live !== fr) kill(map, id);
     O.haze += (Math.min(.7, haze * .35) - O.haze) * Math.min(1, dt * .8); st.haze = +O.haze.toFixed(2);
@@ -133,12 +136,12 @@ const FL16 = (() => {
     for (const s of map.values()) { const far = s.d2 > (s.big ? 45 * 45 : 30 * 30), vfar = s.big && s.d2 > 95 * 95; s.Lr = s.L * (1 - .42 * rain) * (.35 + .65 * Math.min(1, s.g));
       s.ph += 6.2832 * s.f * dt; s.puff = .5 + .5 * Math.sin(s.ph); s.pinch = Math.max(0, Math.sin(s.ph - 1.2)); s.far = far;
       s.ax = 0; s.az = 0; if (pu && !indoor) for (let k = 0; k < 4; k++) { const px = pu[k * 2], pz = pu[k * 2 + 1]; if (px > 9e4) continue; const dx = s.x - px, dz = s.z - pz, d = Math.hypot(dx, dz); if (d < 2.4 && d > .05) { const f = (2.4 - d) / 2.4; s.ax += dx / d * f * 1.6; s.az += dz / d * f * 1.6; } }
-      if (!vfar) { const base = s.torch ? 11 : s.body ? 26 : s.kind === 'big' ? 40 : s.big ? 18 + 16 * s.D : s.patch ? 8 + 6 * s.D : 15 + s.D * 10;
+      if (!vfar) { const base = s.torch ? 11 : s.body ? 26 : s.kind === 'big' ? 40 : s.big ? 18 + 16 * s.D : s.patch ? 8 + 6 * s.D : s.wood ? 34 + s.D * 26 : 15 + s.D * 10;
         s.acc += base * (.55 + .9 * s.puff) * qq * (far ? (s.big ? .4 : .5) : 1) * (1 - .35 * rain) * Math.min(1.3, s.g) * dt; while (s.acc >= 1) { s.acc--; tongue(s); } } else s.acc = 0;
       if (!far) { s.sacc += (s.kind === 'big' ? 10 : s.big ? 3 : s.torch ? 1.2 : s.body ? 4 : 3.5 + s.D * 4) * qq * dt * (1 - .6 * rain) * s.g; s.pop -= dt; let burst = 0;
         if (s.pop <= 0 && !s.torch && !s.body) { s.pop = 1.5 + R() * (s.big ? 1.5 : 5); burst = s.big ? 12 : 7 + Math.floor(R() * 7); emit84('hh:firepop', { x: s.x, y: s.y, z: s.z, n: burst }); }
         while (s.sacc >= 1) { s.sacc--; spark(s, false); } for (let i = 0; i < burst; i++) spark(s, true); }
-      const dark = s.big || s.body; s.macc += (s.kind === 'big' ? 5 : s.big ? 1.6 + s.D : s.body ? 2.2 : s.torch ? .9 : s.patch ? 1.1 : 1.6) * (1 + rain * 2.5) * dt * qq * Math.min(1, s.g + .2);
+      const dark = s.big || s.body; s.macc += (s.kind === 'big' ? 5 : s.big ? 1.6 + s.D : s.body ? 2.2 : s.torch ? .9 : s.patch ? 1.1 : s.wood ? .8 : 1.6) * (1 + rain * 2.5) * dt * qq * Math.min(1, s.g + .2);
       while (s.macc >= 1) { s.macc--; const steam = rain > .2 && R() < rain * .7; smoke(s, s.x + (R() - .5) * s.D * .5, s.y + s.Lr * .85 + (s.body ? 1.2 : 0), s.z + (R() - .5) * s.D * .5, 0, s.big ? 1.8 + R() * .8 : .7, 0,
         s.big ? 9 + R() * 6 : s.body ? 4 + R() * 2 : 3.4 + R() * 2, s.big ? s.D * .55 + .35 : s.D * .4 + .1, steam ? 5 : dark ? 6 : 2); } }
     /* tongues */
@@ -146,7 +149,7 @@ const FL16 = (() => {
     /* a burning person moving through the air: their speed, smoothed, so the flames stream back in the relative wind */
     for (const s of map.values()) { s.hs = 0; s.hx = 0; s.hz = 0; if (s.body && dt > 0) { const k = Math.min(1, dt * 6), mx = Math.max(-6, Math.min(6, s.dx / dt)), mz = Math.max(-6, Math.min(6, s.dz / dt)); s.vx16 = (s.vx16 || 0) + (mx - (s.vx16 || 0)) * k; s.vz16 = (s.vz16 || 0) + (mz - (s.vz16 || 0)) * k; } }
     for (let i = O.nt - 1; i >= 0; i--) { const o = i * TS, s = SL[TP[o + 12]]; if (!s) { rmT(i); continue; } TP[o + 6] += dt; const k = TP[o + 6] / TP[o + 7];
-      if (k >= 1) { if (R() < (s.torch ? .25 : s.body ? .3 : .5) * (1 + rain) && !s.big) smoke(s, TP[o], TP[o + 1] + TP[o + 9], TP[o + 2], TP[o + 3] * .4, .6, TP[o + 5] * .4, 2.6 + R() * 2.4, s.D * .35 + .08, s.body ? 6 : 2); rmT(i); continue; }
+      if (k >= 1) { if (R() < (s.torch ? .25 : s.body ? .3 : s.wood ? .10 : .5) * (1 + rain) && !s.big) smoke(s, TP[o], TP[o + 1] + TP[o + 9], TP[o + 2], TP[o + 3] * .4, .6, TP[o + 5] * .4, 2.6 + R() * 2.4, s.D * .35 + .08, s.body ? 6 : 2); rmT(i); continue; }
       const temp = Math.max(0, 1 - Math.pow(k, 1.3)), bb = s.big ? 3.2 : buoy, tt = s.big ? 2.6 : turb, sd = TP[o + 11]; TP[o + 4] += bb * temp * dt;
       const nx = Math.sin(T * 3.1 + sd * 1.7) + Math.sin(T * 5.3 + sd * .7) * .5, nz = Math.cos(T * 2.7 + sd * 2.3) + Math.cos(T * 4.9 + sd) * .5, out = (1 - k) * 1.3;
       const mv = s.body ? Math.min(1, ((s.vx16 || 0) ** 2 + (s.vz16 || 0) ** 2) / 1.2) : 0, pz = s.body ? .3 * (1 - mv) : 1;
@@ -155,7 +158,7 @@ const FL16 = (() => {
       if (s.body) { const at = (1 - k) * (1 - k) * (.85 - .45 * mv); TP[o] += s.dx * at; TP[o + 2] += s.dz * at; }
       TP[o + 15] = TP[o + 10] * temp; TP[o + 13] = TP[o + 8] * (1 - .55 * k) * (.85 + .3 * s.pinch); TP[o + 14] = TP[o + 9] * (1 + 1.1 * k);
       const h = TP[o + 15] * TP[o + 14]; s.hs += h; s.hx += (TP[o] - s.x) * TP[o + 15]; s.hz += (TP[o + 2] - s.z) * TP[o + 15]; hsum += h; }
-    for (const s of map.values()) { const n2 = Math.max(.001, s.Lr * (s.kind === 'big' ? 9 : s.big ? 4 : s.torch ? 2.2 : 4.5)); s.heat = s.heat * .8 + .2 * s.hs / n2; s.cx = s.hx / Math.max(.001, s.hs) * s.Lr; s.cz = s.hz / Math.max(.001, s.hs) * s.Lr; }
+    for (const s of map.values()) { const n2 = Math.max(.001, s.Lr * (s.kind === 'big' ? 9 : s.big ? 4 : s.torch ? 2.2 : s.wood ? 13 : 4.5)); s.heat = s.heat * .8 + .2 * s.hs / n2; s.cx = s.hx / Math.max(.001, s.hs) * s.Lr; s.cz = s.hz / Math.max(.001, s.hs) * s.Lr; }
     /* sparks */
     for (let i = O.nsp - 1; i >= 0; i--) { const o = i * SPS, s = SL[SP[o + 10]]; SP[o + 6] += dt; const k = SP[o + 6] / SP[o + 7]; if (k >= 1 || !s) { rmP(i); continue; }
       const temp = 1 - k, sd = SP[o + 9]; SP[o + 4] += (3.2 * temp * temp - 9.81 * k * .55) * dt; SP[o + 3] += (O.wx * 3 + Math.sin(T * 7 + sd) * 1.2) * dt; SP[o + 5] += (O.wz * 3 + Math.cos(T * 6 + sd) * 1.2) * dt;
@@ -172,15 +175,18 @@ const FL16 = (() => {
   }
   /* ---------- gather instances: [x y z w | axis xyz h | T fade seed kind] ---------- */
   function build(map) {
-    const need = (O.nt + O.nsp + O.nsm + map.size * 2 + 8) * 12; if (!FX119.q || FX119.q.length < need) FX119.q = new Float32Array(Math.max(need, (NT + NSP + NSM + MAXS * 2 + 8) * 12));
+    const HSM = map === FX119.sims && typeof SMK831 !== 'undefined' ? SMK831.p : null, nh = HSM ? HSM.length : 0;   /* the smoke of the homes' own hearths, out at the top of the roof (013, 027): it was boxes */
+    const need = (O.nt + O.nsp + O.nsm + nh + map.size * 2 + 8) * 12; if (!FX119.q || FX119.q.length < need) FX119.q = new Float32Array(Math.max(need, (NT + NSP + NSM + 240 + MAXS * 2 + 8) * 12));
     const d = FX119.q; let o = 0; const push = (x, y, z, w, ax, ay, az, h, Tv, f, seed, kind) => { d[o] = x; d[o + 1] = y; d[o + 2] = z; d[o + 3] = w; d[o + 4] = ax; d[o + 5] = ay; d[o + 6] = az; d[o + 7] = h; d[o + 8] = Tv; d[o + 9] = f; d[o + 10] = seed; d[o + 11] = kind; o += 12; };
     for (let i = 0; i < O.nsm; i++) { const m = i * SMS, k = SM[m + 6] / SM[m + 7], type = SM[m + 12], hgt = Math.max(0, SM[m + 1] - SM[m + 11]), s0 = SM[m + 8];
       const sz = s0 * (1 + k * (type === 6 ? 1.6 : 3.2)) + hgt * (type === 6 ? .13 : .05), warm = Math.max(0, 1 - hgt / (type === 6 ? 5 : 1.8));
       const op = Math.min(1, k * (type === 6 ? 5 : 2.5)) * Math.pow(1 - k, type === 6 ? 1.1 : 1) * (type === 6 ? .95 : type === 5 ? .55 : .5);
       push(SM[m], SM[m + 1], SM[m + 2], sz, SM[m + 9] * 1.3 + SM[m + 6] * SM[m + 13], 1, k, sz * 2, warm, op, SM[m + 9], type); }
+    for (let i = 0; i < nh; i++) { const p = HSM[i], k = p.a / 6, sz = p.s * (.75 + p.a * .16); push(p.x, p.y, p.z, sz, p.s * 40 + p.a * .12, 1, k, sz * 2, 0, .46 * Math.min(1, p.a * 1.6) * (1 - k) * Math.min(1, .55 + p.s * .3), p.s * 97 % 50, 2); }
+    let gk = .8; try { gk = O.gk ?? .24 - .19 * Math.min(1, skyState().lvl || 1); } catch (_) {}   /* by day nobody sees a halo round a fire */
     for (const s of map.values()) { if (!s.seen) continue; const g = (s.kind === 'big' ? 4.2 : s.big ? 1.4 + s.D * 1.4 : s.torch ? .9 : s.body ? 1.3 : 1.6 + s.D) * (.85 + .25 * s.puff) * Math.min(1, .3 + s.g);
-      push(s.x + s.cx * .3, s.y + s.Lr * .35 + (s.body ? .7 : 0), s.z + s.cz * .3, g, 0, 1, 0, g * 2, 1, Math.min(1.2, .55 + s.heat * .5) * Math.min(1, s.g + .2), 0, 3);
-      if (!s.torch && !s.body && !(s.bx || s.bz) && s.y < 400 && !HH.rooms16?.bed?.(s.id)) push(s.x, s.y + .02, s.z, s.D * (s.big ? .5 : .62), 0, 1, 0, 0, 1, Math.min(1, s.g + .3), (s.x * 7.1 + s.z * 3.3) % 50, 4); }
+      push(s.x + s.cx * .3, s.y + s.Lr * .35 + (s.body ? .7 : 0), s.z + s.cz * .3, g, 0, 1, 0, g * 2, 1, Math.min(1.2, .55 + s.heat * .5) * Math.min(1, s.g + .2) * gk, 0, 3);
+      if (!s.torch && !s.body && !s.wood && !(s.bx || s.bz) && s.y < 400 && !HH.rooms16?.bed?.(s.id)) push(s.x, s.y + .02, s.z, s.D * (s.big ? .5 : .62), 0, 1, 0, 0, 1, Math.min(1, s.g + .3), (s.x * 7.1 + s.z * 3.3) % 50, 4); }
     for (let i = 0; i < O.nt; i++) { const t = i * TS, vx = TP[t + 3] * .6, vy = TP[t + 4], vz = TP[t + 5] * .6, l = Math.hypot(vx, vy, vz) || 1, k = TP[t + 6] / TP[t + 7];
       push(TP[t], TP[t + 1], TP[t + 2], TP[t + 13], vx / l, vy / l, vz / l, TP[t + 14], TP[t + 15], Math.min(1, k * 8) * (1 - Math.pow(k, 3)), TP[t + 11], 0); }
     for (let i = 0; i < O.nsp; i++) { const p = i * SPS, nx = SP[p] - camEx, ny = SP[p + 1] - camEy, nz = SP[p + 2] - camEz, d2 = nx * nx + ny * ny + nz * nz; if (d2 < .9) continue; /* one right at the lens is a bright bar across the picture */ const v = Math.hypot(SP[p + 3], SP[p + 4], SP[p + 5]) || 1; const sw = Math.max(.0017 + SP[p + 11] * .0018, Math.sqrt(d2) * .0009); push(SP[p], SP[p + 1], SP[p + 2], sw, SP[p + 3] / v, SP[p + 4] / v, SP[p + 5] / v, sw + v * .010, /* a glowing crumb a few millimetres across, never under a pixel, drawn out by as much as it flies while a shutter is open (1/50 s). Across a room the centimetre ones read as gold bars */ SP[p + 11], 1, SP[p + 9], 1); }
@@ -198,25 +204,29 @@ if(k>3.5&&k<4.5){float a=iC.z*1.7;vec3 R=vec3(cos(a),0.,sin(a)),F=vec3(-sin(a),0
 else if(k>1.5&&k!=3.){vec3 V=normalize(uCam-iP.xyz);vec3 R=cross(vec3(0.,1.,0.),V);float lr=length(R);R=lr<.001?vec3(1.,0.,0.):R/lr;vec3 U=normalize(cross(V,R));
  float c=cos(iD.x),s=sin(iD.x);vec2 c2=vec2(aQ.x,(aQ.y-.5)*2.);vec2 r2=vec2(c*c2.x-s*c2.y,s*c2.x+c*c2.y);P=iP.xyz+(R*r2.x+U*r2.y)*w;uv=vec2(aQ.x,aQ.y-.5);vA=iD.z;}
 else{vec3 V=normalize(uCam-iP.xyz);if(k>1.5){up=vec3(0.,1.,0.);}vec3 R=cross(up,V);float lr=length(R);R=lr<.001?vec3(1.,0.,0.):R/lr;if(k>1.5){up=normalize(cross(V,R));}
-float yo=(k>.5)?aQ.y-.5:aQ.y;P=iP.xyz+R*aQ.x*w+up*yo*h;uv=vec2(aQ.x,yo);}
+float yo=(k>.5)?aQ.y-.5:aQ.y;P=iP.xyz+R*aQ.x*w+up*yo*h;/* the glow is in the eye, not in the air: drawn before the fire, or the ground cuts it off in a straight line */if(k>1.5){float l3=length(uCam-iP.xyz),b3=min(w*.75,l3*.55);P=iP.xyz+(P-iP.xyz)*(1.-b3/l3)+V*b3;}uv=vec2(aQ.x,yo);}
 vUV=uv;vC=iC;vD=length(uCam-P);gl_Position=uVP*vec4(P,1.);}`;
-    const fs = `precision mediump float;uniform float uTime,uInk,uSky;uniform sampler2D uN;varying vec2 vUV;varying vec4 vC;varying float vD;varying float vA;
+    const fs = `precision mediump float;uniform float uTime,uInk,uSky,uFl,uFa;uniform sampler2D uN;varying vec2 vUV;varying vec4 vC;varying float vD;varying float vA;
 float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1.,0.)),f.x),mix(h1(i+vec2(0.,1.)),h1(i+vec2(1.,1.)),f.x),f.y);}
 float fbm(vec2 p){return vn(p)*.55+vn(p*2.07+3.1)*.3+vn(p*4.3+7.7)*.15;}
 vec3 ramp(float t){t=clamp(t,0.,1.);vec3 c=mix(vec3(.22,.02,.0),vec3(.85,.16,.02),smoothstep(0.,.32,t));c=mix(c,vec3(1.,.5,.07),smoothstep(.28,.58,t));c=mix(c,vec3(1.,.82,.32),smoothstep(.52,.8,t));return mix(c,vec3(1.,.97,.86),smoothstep(.8,1.,t));}
 void main(){float k=vC.w,fd=1.-smoothstep(70.,170.,vD);vec2 uv=vUV;vec4 o=vec4(0.);
-if(k<.5){float y=uv.y,sd=vC.z;vec2 q=vec2(uv.x*1.5+sd*13.,y*2.4-uTime*3.1-sd*7.);float wv=texture2D(uN,q*.09+vec2(sd*.31,0.)).r;
- float n=fbm(q+vec2((wv-.5)*1.3,(wv-.5)*.4)),n2=vn(vec2(uv.x*6.+sd,y*8.-uTime*7.5));
- float prof=pow(max(0.,sin(3.1416*pow(clamp(y,0.,1.),.5))),.8)*(1.-y*.25);float e=abs(uv.x+(n-.5)*.3*y)+(n-.5)*.52*y+(n2-.5)*.12;
- float m=(1.-smoothstep(prof*.72,prof,e))*smoothstep(0.,.05,y)*smoothstep(1.,.6+n*.32,y);
- m*=1.-smoothstep(.5,.95,y)*smoothstep(.56,.38,n+.12*(n2-.5)+.06);
- float core=1.-smoothstep(prof*.12,prof*.62,e);float t=vC.x*(.32+.6*core)*(1.-y*.5)+(n-.5)*.2;vec3 col=ramp(t);
- float blue=smoothstep(.14,.0,y)*(1.-core)*smoothstep(.2,.7,abs(uv.x)/max(prof,.05))*.55;col=mix(col,vec3(.3,.5,1.),blue);
- float soot=smoothstep(.45,1.,y)*(1.-core)*smoothstep(.5,.2,t);float I=m*vC.y*(.4+.72*core);
- float ring=(smoothstep(prof*.74,prof*.84,e)-smoothstep(prof*.9,prof*1.02,e))*step(.1,y)*step(y,.9);float ia=uInk*ring*vC.y*.45*m;
- /* the body has alpha as well as light: stacked tongues settle at the flame colour instead of adding up to white */
- o=vec4(col*I*1.1*(1.-soot*.55)*(1.-ia)+vec3(.24,.03,.01)*ia,min(1.,m*vC.y*soot*.3+ia+I*.8));}
+if(k<.5){
+ /* a flame is a thin sheet of glowing soot, and one looks through it. What a sheet hides is what it sends out (a): one is orange, several behind one another go towards the light of the soot itself (B), which is as
+    bright as a sunlit meadow by day and far brighter than anything else at night (docs/FIRE.md, "What a flame looks like") */
+ float y=uv.y,sd=vC.z,yy=clamp(y,0.,1.);vec2 q=vec2(uv.x*1.3+sd*13.,y*1.9-uTime*2.7-sd*7.);float wv=texture2D(uN,q*.09+vec2(sd*.31,0.)).r;
+ float n=fbm(q+vec2((wv-.5)*1.5,(wv-.5)*.5)),n2=vn(vec2(uv.x*4.5+sd*3.,y*5.-uTime*6.3)),n3=vn(vec2(uv.x*9.+sd*5.+n*2.,y*3.2-uTime*4.6));
+ float x=uv.x+(n-.5)*1.15*yy+(n2-.5)*.38*yy,w=mix(.62,.07,pow(yy,.72))*(.72+.28*smoothstep(0.,.16,yy));
+ float d=clamp(1.-abs(x)/max(w,.02),0.,1.);d=d*d*(3.-2.*d);
+ float fil=1.-abs(2.*n3-1.);fil=.42+.9*fil*fil;                            /* threads of soot drawn upwards */
+ float gone=smoothstep(.30,.95,yy+(n-.5)*.85);                               /* torn off at the top, never cut */
+ float I=d*fil*(1.-gone)*smoothstep(0.,.10,y)*smoothstep(1.,.86,y);
+ float tip=smoothstep(.12,.9,yy+(.5-vC.x)*.5);
+ I*=vC.y*(.35+.65*vC.x);float a=1.-exp(-I*uFa);
+ vec3 B=mix(vec3(1.36,.74,.25),vec3(1.12,.36,.055),tip)*uFl;B+=vec3(.0,.16,.14)*uFl*smoothstep(.55,1.,I)*(1.-tip);
+ float blue=smoothstep(.16,.02,y)*d*(1.-uSky*.75);
+ o=vec4(B*a+vec3(.05,.10,.26)*blue*vC.y*.35,a);}
 else if(k<1.5){float y=uv.y,m=(1.-smoothstep(.15,1.,abs(uv.x)))*smoothstep(-.5,-.1,y)*smoothstep(.5,.25,y);o=vec4(ramp(vC.x*1.05)*m*(.4+1.6*(y+.5))*1.8,0.);}
 else if(k<2.5||k>4.5){
  /* smoke on the fog's noise: billows, wisps, slope lighting, firelight from below, Beer-Lambert thickness */
@@ -262,7 +272,7 @@ void main(){float fi=mod(aI,uN);vec4 F=uF[0],G=uG[0];for(int j=1;j<8;j++){if(flo
     if (!IB.ext) return; const ext = IB.ext, now = performance.now() / 1000;
     if (FX119.n) { const pr = prog(); if (!pr || !pr.p) return; const A = pr.a; gl.useProgram(pr.p); enableAttrs(A.aQ, A.iP, A.iD, A.iC);
       gl.uniformMatrix4fv(pr.u.uVP, false, vp); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz); gl.uniform1f(pr.u.uTime, now % 600);
-      if (pr.u.uInk) gl.uniform1f(pr.u.uInk, S.drawn84 === 'off' || S.drawn84 === false ? 0 : 1); if (pr.u.uSky) { const sk = skyState(); gl.uniform1f(pr.u.uSky, Math.min(1, sk.lvl || 1)); }
+      if (pr.u.uInk) gl.uniform1f(pr.u.uInk, S.drawn84 === 'off' || S.drawn84 === false ? 0 : 1); if (pr.u.uSky) { const sk = skyState(); gl.uniform1f(pr.u.uSky, Math.min(1, sk.lvl || 1)); } if (pr.u.uFl) { const sk = Math.min(1, skyState().lvl || 1); gl.uniform1f(pr.u.uFl, O.fl ? O.fl[0] : .98 + .06 * sk); gl.uniform1f(pr.u.uFa, O.fl ? O.fl[1] : 1.05); }
       gl.activeTexture(gl.TEXTURE13); gl.bindTexture(gl.TEXTURE_2D, noiseTex()); gl.activeTexture(gl.TEXTURE0); if (pr.u.uN) gl.uniform1i(pr.u.uN, 13);
       gl.bindBuffer(gl.ARRAY_BUFFER, FX119.qb); gl.vertexAttribPointer(A.aQ, 2, gl.FLOAT, false, 8, 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, FX119.buf); gl.bufferData(gl.ARRAY_BUFFER, FX119.q.subarray(0, FX119.n * 12), gl.STREAM_DRAW);
@@ -318,7 +328,7 @@ HH.on('drawProps:gate', function () {
   /* campfire blocks: eight stones round a coal bed and two crossed logs; burnt black when the fire is out */
   const cfb = BID.campfire; let ncf = 0; if (cfb) { if (!FL16.O.cfScan) { FL16.O.cfScan = true; for (let i = 0; i < world.length; i++) if (world[i] === cfb) FL16.O.cf.add(i); }
     for (const i of FL16.O.cf) { if (world[i] !== cfb) continue; const y = (i / (SX * SZ)) | 0, r = i - y * SX * SZ, z = (r / SX) | 0, x = r - z * SX; const dx = x + .5 - fx, dz = z + .5 - fz; if (dx * dx + dz * dz > L2 || !frusSphere(x + .5, y + .3, z + .5, 1.2)) continue;
-      ncf++; const lit = lights.has(i), sun = sunFrac(x, y + 1, z), bl = blight[i] / 10;
+      ncf++; if (HH.hearth16?.camp) continue;   /* laid by 055zzzzzzzzh, out of real pieces */ const lit = lights.has(i), sun = sunFrac(x, y + 1, z), bl = blight[i] / 10;
       for (let k = 0; k < 8; k++) { const an = k / 8 * 6.2832 + (x * 3 + z) % 1, h = hash3(x * 8 + k, z, y, 91), rr = .38 + h * .06; ibAdd('rock16', x + .5 + Math.cos(an) * rr, y + .07, z + .5 + Math.sin(an) * rr, an, .11 + h * .05, .08 + h * .04, .1 + h * .05, .38 + h * .1, .36 + h * .09, .33 + h * .08, 1, 0, sun, bl); }
       const lc = lit ? [.2, .12, .07] : [.09, .08, .07]; ibAdd('cube', x + .5, y + .07, z + .5, .62, .74, .1, .11, lc[0], lc[1], lc[2], 1, 0, sun, bl); ibAdd('cube', x + .5, y + .12, z + .5, 2.2, .7, .1, .1, lc[0] * 1.1, lc[1] * 1.1, lc[2] * 1.1, 1, 0, sun, bl);
       if (!lit || !fl) ibAdd('cube', x + .5, y + .015, z + .5, 0, .5, .03, .5, lit ? 1 : .3, lit ? .45 : .29, lit ? .12 : .27, 1, lit ? 1 : 0, sun, bl); } }

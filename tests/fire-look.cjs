@@ -55,9 +55,11 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   await shot('3-person-on-fire-walking', 3000);
   const s3 = await st();
   /* looked at while they are still walking: on a slow machine the flames had stood up straight again by the time the next question was asked */
-  const trail = await J(`(()=>{const s=[...FX119.sims.values()].find(s=>s.body);if(!s)return null;let behind=0,n=0;const T=FL16.TP;for(let i=0;i<FL16.O.nt;i++){if(T[i*16+12]!==s.slot)continue;n++;const dx=T[i*16]-s.x,dz=T[i*16+2]-s.z;if(dx*Math.cos(P.yaw)-dz*Math.sin(P.yaw)>.05)behind++}return{n,behind}})()`);
+  const one = () => J(`(()=>{const s=[...FX119.sims.values()].find(s=>s.body);if(!s)return null;let behind=0,n=0;const T=FL16.TP;for(let i=0;i<FL16.O.nt;i++){if(T[i*16+12]!==s.slot)continue;n++;const dx=T[i*16]-s.x,dz=T[i*16+2]-s.z;if(dx*Math.cos(P.yaw)-dz*Math.sin(P.yaw)>.05)behind++}return{n,behind}})()`);
+  /* looked at ten times: how many tongues there are at one moment is chance (8 one time, 14 the next) */
+  const trail = { n: 0, behind: 0 }; let seen10 = 0; for (let k = 0; k < 10; k++) { const t = await one(); if (t) { trail.n += t.n; trail.behind += t.behind; seen10++; } await page.waitForTimeout(90); } trail.n = +(trail.n / Math.max(1, seen10)).toFixed(1); trail.behind = +(trail.behind / Math.max(1, seen10)).toFixed(1);
   await G(`(clearInterval(window.__walk16),1)`); console.log('    burner', burner, JSON.stringify(trail));
-  ok(trail && trail.n > 8 && trail.behind > trail.n * .4, 'a person on fire carries flames that trail behind as they walk (' + JSON.stringify(trail) + ')');
+  ok(seen10 > 6 && trail.n > 7 && trail.behind > trail.n * .4, 'a person on fire carries flames that trail behind as they walk (' + JSON.stringify(trail) + ')');
   await G(`(()=>{for(const e of ents)if(e.burn16)e.burn16=0;return 1})()`);
 
   await live();

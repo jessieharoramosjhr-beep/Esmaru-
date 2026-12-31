@@ -77,7 +77,8 @@
 | [tests/fallen-rest.cjs](../../../tests/fallen-rest.cjs) | 3535 |
 | [tests/fire-bite.cjs](../../../tests/fire-bite.cjs) | 10085 |
 | [tests/fire-hands.cjs](../../../tests/fire-hands.cjs) | 30677 |
-| [tests/fire-look.cjs](../../../tests/fire-look.cjs) | 10971 |
+| [tests/fire-in-the-wood.cjs](../../../tests/fire-in-the-wood.cjs) | 8945 |
+| [tests/fire-look.cjs](../../../tests/fire-look.cjs) | 11403 |
 | [tests/fire.cjs](../../../tests/fire.cjs) | 28782 |
 | [tests/first-encounter.cjs](../../../tests/first-encounter.cjs) | 6489 |
 | [tests/first-light-budget.cjs](../../../tests/first-light-budget.cjs) | 2028 |

@@ -116,7 +116,7 @@ void main(){vec3 V=normalize(uCam-vW);if(vK>.5){float x=vK-1.5,y=vL.y*7.+uT*5.5,
     else if (C.hidden) for (const h of C.hidden.props) if (!h.hall && h.p.t.parts.length) { h.t = h.p.t; h.p.t = bare(h.t); }   // 013 rolls the beds up while she plays: keep that for later, still out of sight
     const fx = bmOn ? bm.fx : camEx, fz = bmOn ? bm.fz : camEz; let ns = 0, nf = 0;
     for (const p of list()) { const d = Math.hypot(p.cx - fx, p.cz - fz); if (d > 90 || !frusSphere(p.cx, p.y + .5, p.cz, 2.2)) continue;
-      if (p.t === SPRING) { ns++; ib82Add('rock82spring', p.cx, p.y, p.cz, p.yaw16, 1, 1, 1, 1, 1, 1, p._sun16, p._bl16); if (d < 60) drawWater(p);
+      if (p.t === SPRING) { ns++; if (HH.spring16 && HH.spring16.on && HH.spring16.draw(p)) continue; /* 055zzzzzzzzi draws it now; what follows is the first one (?spring=off) */ ib82Add('rock82spring', p.cx, p.y, p.cz, p.yaw16, 1, 1, 1, 1, 1, 1, p._sun16, p._bl16); if (d < 60) drawWater(p);
         if (d < 40) for (let i = 0; i < 9; i++) { const a = i < 6 ? 2.75 + i * .75 : i * 2.1, r = 1.35 + hash81(i, 7, 99) * .35, c = Math.cos(p.yaw16), s = Math.sin(p.yaw16), lx = Math.cos(a) * r, lz = -Math.abs(Math.sin(a) * r) * (i < 6 ? 1 : -.2) - .1; ibAdd(i % 3 ? 'edgef116' + i % 3 : 'edgeg116' + i % 3, p.cx + lx * c + lz * s, p.y - .02, p.cz - lx * s + lz * c, i * 1.7, .75, .8, .75, 1, 1, 1, 1, 0, p._sun16, p._bl16); }
       } else { nf++; const y = p.visualYaw1 ?? p.rot * Math.PI / 2; ib82Add('rock82hearth', p.cx, p.y, p.cz, y, 1, 1, 1, 1, 1, 1, p._sun16, p._bl16); ib82Add('fire16bed', p.cx, p.y, p.cz, y, 1, 1, 1, 1, 1, 1, p._sun16, p._bl16); } }
     C.st.spring = ns; C.st.fires = nf;

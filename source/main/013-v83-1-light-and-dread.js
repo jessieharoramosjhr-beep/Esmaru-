@@ -257,7 +257,7 @@ function islandHearthFx831() {
   }
   if (SMK831.p.length > 160) SMK831.p.splice(0, SMK831.p.length - 160);
   const K = LOOK831.k;
-  for (let i = SMK831.p.length - 1; i >= 0; i--) { const p = SMK831.p[i]; p.a += dt; p.y += dt * (.7 + .2 * p.a); p.x += dt * (wind * .9 + .12); p.z += dt * wind * .3; p.s += dt * .3; if (p.a > 6) { SMK831.p.splice(i, 1); continue; }
+  for (let i = SMK831.p.length - 1; i >= 0; i--) { const p = SMK831.p[i]; p.a += dt; p.y += dt * (.7 + .2 * p.a); p.x += dt * (wind * .9 + .12); p.z += dt * wind * .3; p.s += dt * .3; if (p.a > 6) { SMK831.p.splice(i, 1); continue; } if (typeof FL16 !== 'undefined' && S.flames84 !== false) continue; /* drawn soft, with the smoke of the fires (055zzj) */
     const al = .42 * (1 - p.a / 6) * Math.min(1, p.a * 3), g = .44 + p.a * .03 - K * .06; ibAdd('cube', p.x, p.y, p.z, p.a * .6, p.s, p.s * .8, p.s, g, g * .99, g * .97, al, 0, 1, 0); }
 }
 /* ---------- first-night brightness note (v83.2) ----------
