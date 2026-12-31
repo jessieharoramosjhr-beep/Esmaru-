@@ -45,6 +45,7 @@ an arch through a stack. Fallen blocks are tabular slabs of the bed they came fr
 
 ## 2. The rock: Canary geology
 
+- **Corrected 31 Dec 2026:** the next line holds for some coasts of the real islands, not for this one. The island's cliffs are dark basalt with rusty clinker between the flows, and the caves' mouths are cut into that same rock now, not into a pale one of their own ([research/SEA-CAVE-MOUTHS.md](research/SEA-CAVE-MOUTHS.md)).
 - Canary sea cliffs are mostly **yellow-brown palagonite tuff and pale ignimbrite interbedded with dark basalt
   flows**. ([Diversity of volcanic geoheritage in the Canary Islands](https://www.researchgate.net/publication/344403463_Diversity_of_Volcanic_Geoheritage_in_the_Canary_Islands_Spain))
 - The beds wear at different rates (**differential erosion**). Hard basalt stands out as ledges and overhangs and

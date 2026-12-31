@@ -339,7 +339,7 @@ function* scCaveG112(c, rm, M, R) {
   /* limpets at the waterline, on the wet rock as drawn: each a low cone, its rim pressed to the rock */
   if (!c.river) for (let i = 0, n = Math.min(cand.length, 26); i < n; i++) { const q = cand[Math.floor(R() * cand.length)], rr = .018 + R() * .014, hgt = rr * (.55 + R() * .2);
     scLimpet112(M, q, rr, hgt, R); }
-  /* the log at the tide line was a square pale beam that nothing could move: what the sea leaves on a beach is 055zzzzzzzzk6's now (31 Dec 2026) */
+  /* the log at the tide line was a square pale beam that nothing could move: what the sea leaves on a beach is 055zzzzzzzzk7's now (31 Dec 2026) */
   rm.env = null;
 }
 /* the ground as it is drawn and walked; at generation, before it can be asked, the top of the blocks */
