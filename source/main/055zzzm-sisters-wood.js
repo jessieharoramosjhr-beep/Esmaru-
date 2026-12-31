@@ -143,8 +143,8 @@ HH.sistersWood=(()=>{
       }
       out.everyday={...out.everyday,top:'kirtle',topC:wool,linenSleeves:true,sleeves:'long',bottom:'skirt',botC:wool,
         head:'none',belt:true,shoes:'boots',shoeC:2,apron:older,accC:older?11:2,cloak:false};
-      pair[id]={e,who:older?'Hesa':'Tavi',age:older?24:21,dna:{...dna,_v:(dna._v||0)+702,
-        islandBorn115:false,wear120:null,hair:{...dna.hair,style:older?'bun':'wavy',col:0},out}};
+      pair[id]={e,who:older?'Hesa':'Tavi',age:older?24:21,dna:{...dna,castId:'orig.two1125-'+id,_v:(dna._v||0)+702,
+        islandBorn115:false,wear120:null,hair:{...dna.hair,style:older?'wavy':'bun',col:0},out}};
     }
     return pair.hesa&&pair.tavi?pair:null;
   }
@@ -467,7 +467,7 @@ HH.sistersWood=(()=>{
       const following=phase==='ESCORT'||phase==='FOLLOWING';
       const threat=following||phase==='ARRIVAL';
       if(phase==='DORMANT'){
-        if(free&&r<26)show.warm?.();
+        if(r<26)show.warm?.();
         if(r>17||Math.abs(P.y-hand.y)>8)return;
         w.ambientPlayed=true;enter('AMBIENT',0);
       }

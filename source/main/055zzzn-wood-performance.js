@@ -2,7 +2,7 @@
 // Sister bodies belong to the saved cast. Poses are rig layers over the shared walk.
 HH.woodStage=(()=>{
   const brace=[.32,-.69,.42,-.87],grip={source:'2531',slot:0,u:0};
-  const cup={m:'cup',hand:'r',off:[0,-.04,0]},blade={m:'steel16',hand:'r',rot:[1.48,0,0]};
+  const cup={m:'cup',hand:'r',off:[-.038,-.075,-.008],s:.62,upright:true,grip:.045}/* inside her fingers, the way up it holds water (it sat on her wrist like a cuff) */,blade={m:'steel16',hand:'r',rot:[1.48,0,0]};
   const unit=x=>clamp(x,0,1),ease=x=>unit(x)**2*(3-2*unit(x));
   const angle=x=>Math.atan2(Math.sin(x),Math.cos(x));
   Object.assign(C117_POSE,{
@@ -176,7 +176,20 @@ HH.woodStage=(()=>{
     const sub=ui.querySelector('output'),name=sub.firstChild,words=name.nextSibling,gloss=sub.lastChild;
     const [button,low]=ui.querySelectorAll('button');
     let action=null,shot=null,cut=false,pan=0,tilt=0;
-    const api={warm:voice?.warm,get voice(){return voice?.time},touchY:false,touchRT:false,get shot(){return shot?.id},get score(){return sound.score}};
+    let warmed=false;
+    function warm(){
+      if(warmed)return;
+      warmed=true;voice?.warm();
+      // Wait for the clearing to be near before asking for the cast.
+      // Keep the saved people and release the meshes through the usual cache.
+      if(typeof PEOPLE16==='undefined'||!PEOPLE16.on||S.people16===false)return;
+      for(const who of ['hesa','tavi']){
+        PEOPLE16.get(who);
+        if(STRAND16.on())STRAND16.set(who);
+        WEAR16.take(who+'-day',who,15);
+      }
+    }
+    const api={warm,get voice(){return voice?.time},touchY:false,touchRT:false,get shot(){return shot?.id},get score(){return sound.score}};
     button.onpointerdown=e=>{
       e.stopPropagation();button.setPointerCapture(e.pointerId);
       if(action?.includes('RT'))api.touchRT=true;else api.touchY=true;
@@ -192,6 +205,7 @@ HH.woodStage=(()=>{
     }
     function cue(i){
       shot=null;cut=false;lensWeight=0;sub.hidden=true;
+      if(i>=0)warm();
       voice?.play(i);
       const row=script[i];
       if(row){

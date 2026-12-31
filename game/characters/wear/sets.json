@@ -47,5 +47,29 @@
   ],
   "v": "502f1c07",
   "cap": 1
+ },
+ "hesa-day": {
+  "on": [
+   "hesa"
+  ],
+  "v": "688245f1",
+  "for": [
+   "work",
+   "feast",
+   "sleep",
+   "cold"
+  ]
+ },
+ "tavi-day": {
+  "on": [
+   "tavi"
+  ],
+  "v": "1ef16a58",
+  "for": [
+   "work",
+   "feast",
+   "sleep",
+   "cold"
+  ]
  }
 }

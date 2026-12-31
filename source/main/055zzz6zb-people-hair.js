@@ -13,14 +13,14 @@
 const PEOPLEHAIR16 = (() => {
   const S16 = STRAND16, api = { on: true, err: null, draws: 0, bare: 0, last: null }, FAR = 42;
   /* everyone with a head of hair of their own */
-  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen', 'aulinai', 'aulinai-before', 'gil', 'halen-reed', 'avela', 'ralena-sister', 'sisters-husband', 'raider']);
+  const OWN = new Set(['mira-vale', 'ralena-young', 'asha-wren', 'dara-wren', 'oren-clay', 'ivo-reed', 'willa-reed', 'soren-moss', 'toma-fen', 'aulinai', 'aulinai-before', 'gil', 'halen-reed', 'avela', 'ralena-sister', 'sisters-husband', 'raider', 'hesa', 'tavi']);
   /* the four beside her in Ralena's memory of the raid (055zzzl), by the ids it makes them from (Jessie, 28 Dec 2026) */
   const RAID = { 'memory.father': 'avela', 'memory.sister': 'ralena-sister', 'memory.brother': 'sisters-husband', 'memory.raider': 'raider' };
   const slugs = new Map(), state = new WeakMap(), wear = new Map();
   /* the name a person goes by in the cast: 'mira-vale' for Ralena. Looked up once a person */
   function slug(dn) {
     let s = slugs.get(dn.uid); if (s && s.id === dn.castId && s.wear === dn.storyWear16 && s.was === dn.before16) return s.slug; let n = '';
-    if (RAID[dn.castId]) n = RAID[dn.castId]; else if (dn.castId && String(dn.castId).startsWith('orig.')) n = String(dn.castId).slice(5); else if (dn.castId === 'crew.gil') n = 'gil'; /* the first of the ship's company with a model of his own */ else try { n = (dn.storyWear16 || originalWearName(dn) || '').toLowerCase().replace(/[^a-z]+/g, '-'); } catch (_) {}
+    if (RAID[dn.castId]) n = RAID[dn.castId]; else if (dn.castId && String(dn.castId).startsWith('orig.')) n = String(dn.castId).slice(5).replace(/^two1125-/, ''); else if (dn.castId === 'crew.gil') n = 'gil'; /* the first of the ship's company with a model of his own */ else try { n = (dn.storyWear16 || originalWearName(dn) || '').toLowerCase().replace(/[^a-z]+/g, '-'); } catch (_) {}
     if (n === 'mira-vale' && dn.hhOriginalAge < 45) n = 'ralena-young'; /* Ralena is old and white-haired now (Jessie, 24 Dec 2026); in her memory of the raid (055zzzl) she is thirty-two and dark: a model of her own */
     if (slugs.size > 400) slugs.clear(); if (n === 'aulinai' && dn.before16) n = 'aulinai-before'; /* the living, brown Aulinai, kept for flashbacks (Jessie, 24 Dec 2026): dna.before16. In the story as it is played she is Pale */
     slugs.set(dn.uid, { id: dn.castId, wear: dn.storyWear16, was: dn.before16, slug: n }); return n;
@@ -57,7 +57,7 @@ const PEOPLEHAIR16 = (() => {
       const f = dn && !skip(opts) && (age ?? 30) > 12 ? fileOf(dn) : null, d = f ? Math.hypot(x - camEx, z - camEz) : 0; let bare = 0;
       if (f) {   /* their own face and their own hair come together: the hair is groomed on that head */
         const P = typeof PEOPLE16 !== 'undefined' ? PEOPLE16.take(dn, f, d, opts) : undefined;
-        if (P !== null && d < FAR) { const e = S16.set(f), hood = COVER.has(wear.get(dn.uid)); if (e.state === 1 && S16.pictured()) { if (!hood) mine = e; bare = P ? 2 : hood ? 0 : 1; } else if (P) PEOPLE16.drop(); if (bare) api.bare++; }
+        if (P !== null && d < FAR) { const e = S16.set(f), hood = COVER.has(wear.get(dn.uid)) && !(typeof WEAR16 !== 'undefined' && WEAR16.wearing(dn)); if (e.state === 1 && S16.pictured()) { if (!hood) mine = e; bare = P ? 2 : hood ? 0 : 1; } else if (P) PEOPLE16.drop(); if (bare) api.bare++; }
       }
       gl.useProgram(HU.prog.p); gl.uniform1f(u.uBare16, bare);
     } catch (e) { mine = null; api.err = String(e && e.stack || e).slice(0, 300); }
