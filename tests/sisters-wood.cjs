@@ -4,20 +4,20 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('nod
 const src=fs.readFileSync('source/main/055zzzm-sisters-wood.js','utf8');
 const point=(x,z=0)=>({x,y:20,z}),hand=point(15),seat=point(15,1),watch=point(80);
 const site={hand,seat,watch,source:point(2),tree:point(16,2),landing:point(77)};
-function test(state){
+function test(state,answer){
   const held=new Set(),buttons=[],leg={},P={...point(14),vx:0,vz:0,yaw:-Math.PI/2};
   const story={wood:state||{site,refugePlan:{},encounterState:'DORMANT',memories:{},failures:0}};
   let saved,cover=false,hits=0;
   const women=[1,2].map(uid=>({v:{dna:{uid,out:{everyday:{}},hair:{}}}}));
-  const HH={woodStage:()=>({cue(){},prompt(){},close(){},foot(){},warn(){},answer(){},tick(){},follow(){},clue(){},smack(){hits++},blade(){}}),
+  const HH={whistle16:{blow(){}},woodStage:()=>({cue(){},prompt(){},close(){},foot(){},warn(){},answer(){},tick(){},follow(){},clue(){},smack(){hits++},blade(){}}),
     two1125:{find:()=>women}};
   const CB={crouch:false};
-  vm.runInNewContext(src,{HH,P,CB,treeCanopies:[],SX:128,document:{hidden:false},IDX:x=>x,idxXYZ:i=>[i,20,0],coll:()=>false,
+  vm.runInNewContext(src,{HH,P,CB,CAMP70:{ownSlaves16:answer},treeCanopies:[],SX:128,document:{hidden:false},IDX:x=>x,idxXYZ:i=>[i,20,0],coll:()=>false,
     lawLOS:()=>!cover,lisunaTrunkBetween:()=>false,lisunaLensRoom:()=>cover?-1:2,
     clamp:(x,a,b)=>Math.min(b,Math.max(a,x)),c117Yaw:(x,z)=>Math.atan2(-x,-z),
     remember68(){},society72:()=>({enslaved:{1:{two1125:'hesa'},2:{two1125:'tavi'}}}),
     findPath:(x,y,z,end,g)=>Array.from({length:g-x},(_,i)=>x+1+i)});
-  const s=HH.sistersWood.start({story,checkpoint:()=>saved=JSON.parse(JSON.stringify(story.wood))},'spring');
+  const s=HH.sistersWood.start({island:{},story,checkpoint:()=>saved=JSON.parse(JSON.stringify(story.wood))},'spring');
   const step=(n=1)=>{for(let j=0;j<n;j++)s.tick(1/30,leg,buttons,held)};
   const until=(phase,line)=>{for(let j=0;j<5000;j++){
     const q=s.trace();if(q.phase===phase&&(line==null||line===q.line))return;step();
@@ -62,4 +62,50 @@ for(const route of ['lost','holding','spotted']){
   a.until('RESOLVED');assert.equal(a.saved.terminalReason,route);
   assert.equal(!!a.saved.holding,route==='holding');
   console.log('PASS following',route);
+}
+// Free on Paper uses the original answer even if legal status changes later.
+for(const offered of [false,true]){
+  const a=test(null,'freed');a.talk();a.until('ACTIVE',21);
+  a.step(162);assert.equal(a.s.trace().line,21,'full three seconds after the invitation');
+  a.step(2);assert.equal(a.s.trace().line,22);
+  assert.ok(a.w.heardFree&&a.w.heardComeHome);
+  a.until('WARNING');
+  if(offered){
+    a.P.x=13.65;a.press(3);a.press(3);a.until('HAND_TAKEN',23);
+    const b=test(a.saved,'held');
+    assert.equal(b.s.trace().version,'freed');assert.equal(b.s.trace().phase,'NAMES');
+    a.step(18);const x=a.s.trace().hesa[0];a.step(22);
+    assert.ok(x<hand.x&&a.s.trace().hesa[0]<x);
+    a.until('HAND_TAKEN',24);assert.equal(a.hits,0);
+    a.until('HAND_TAKEN',25);assert.ok(a.w.askedForBoth&&a.w.memories['2'].both);
+  }
+  a.hide();a.until('NAMES');a.press(15,12);assert.ok(a.w.distracted);
+  a.until('ARRIVAL',32);
+  assert.equal(!!a.w.memories['2'].listened,!offered);
+  a.until('ARRIVAL',50);
+  a.step(91);assert.equal(a.s.trace().line,50,'full two seconds after Nada');
+  a.step(3);assert.equal(a.s.trace().line,51);
+  assert.ok(a.w.heardAlvaroKnew&&a.w.heardWife);
+  assert.ok(a.w.memories['1'].heardAlvaroKnew&&a.w.memories['2'].heardAlvaroKnew);
+  assert.equal(!!a.w.handTaken,offered);assert.equal(a.hits,0);
+  a.until('RESOLVED');assert.equal(a.saved.terminalReason,'witnessed');
+  assert.equal(test(a.saved,'held').s,null);
+  console.log('PASS concealed, two sisters, hand offered:',offered);
+}
+for(const lethal of [false,true]){
+  const a=test(null,'freed');a.talk();a.until('ARRIVAL',56);
+  assert.ok(!a.w.heardWife&&!a.w.heardAlvaroKnew);
+  a.press(7,24);a.until('CONFRONT',61);a.step(30);if(lethal)a.press(7);
+  a.until('FAILED');assert.equal(a.w.defeat,lethal?'death':'capture');
+  a.s.retry();assert.equal(test(a.saved).s.trace().phase,'NAMES');
+  console.log('PASS freed confrontation, retry',a.w.defeat);
+}
+{
+  const a=test(null,'freed');a.talk();a.P.x=-12;a.until('RETURNED_MISSED');
+  assert.equal(a.saved.terminalReason,'left');
+  const b=test(null,'freed');b.talk();b.until('ESCORT');b.P.x=9;b.P.vx=1.5;b.until('FOLLOWING');
+  for(let i=0;i<1800&&!b.w.terminalReason;i++){b.P.x=b.s.trace().hesa[0]-8;b.step()}
+  assert.ok(b.saved.sawNoRope&&!b.saved.holding);assert.deepEqual(b.saved.sleepSite,watch);
+  assert.equal(b.saved.terminalReason,'camp');
+  console.log('PASS freed departure and discovery');
 }

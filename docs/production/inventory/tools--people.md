@@ -19,6 +19,7 @@
 | [tools/people/cast/gil.py](../../../tools/people/cast/gil.py) | 15647 |
 | [tools/people/cast/halen-reed-fit.npz](../../../tools/people/cast/halen-reed-fit.npz) | 38404 |
 | [tools/people/cast/halen-reed.py](../../../tools/people/cast/halen-reed.py) | 115474 |
+| [tools/people/cast/hesa.py](../../../tools/people/cast/hesa.py) | 6182 |
 | [tools/people/cast/ivo-reed.py](../../../tools/people/cast/ivo-reed.py) | 1917 |
 | [tools/people/cast/mateo.py](../../../tools/people/cast/mateo.py) | 24097 |
 | [tools/people/cast/mira-vale.py](../../../tools/people/cast/mira-vale.py) | 2504 |
@@ -28,6 +29,7 @@
 | [tools/people/cast/ralena-young.py](../../../tools/people/cast/ralena-young.py) | 2181 |
 | [tools/people/cast/sisters-husband.py](../../../tools/people/cast/sisters-husband.py) | 2820 |
 | [tools/people/cast/soren-moss.py](../../../tools/people/cast/soren-moss.py) | 6881 |
+| [tools/people/cast/tavi.py](../../../tools/people/cast/tavi.py) | 9238 |
 | [tools/people/cast/toma-fen.py](../../../tools/people/cast/toma-fen.py) | 9118 |
 | [tools/people/cast/willa-reed.py](../../../tools/people/cast/willa-reed.py) | 5451 |
 | [tools/people/company.py](../../../tools/people/company.py) | 8606 |

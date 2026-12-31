@@ -20,20 +20,23 @@ const server=http.createServer((req,res)=>{
     res.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');res.end(b);
   });
 });
-const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},600000);
+// FULL=0 on software-only CI. Run the real incremental builder between
+// GPU paints. The collision walk and the six camera captures still run.
+const sampled=process.env.FULL==='0';
+const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},Number(process.env.MAX_MS||600000));
 (async()=>{
   await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
   const browser=await chromium.launch({...(process.env.CHROME?{executablePath:process.env.CHROME}:{}),args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
   let failed=false;
   try{
-    const ctx=await browser.newContext({viewport:{width:1280,height:720},serviceWorkers:'block'});
+    const ctx=await browser.newContext({viewport:sampled?{width:800,height:450}:{width:1280,height:720},serviceWorkers:'block'});
     await pad.install(ctx);
     await ctx.addInitScript(v=>{window.__seed=v},Number(process.env.ISLAND_SEED||905357006));
     await ctx.addInitScript(()=>{
       window.__HH_TEST=1;
       // A locked pointer floods this test browser with made-up mouse moves. The pad plays, so nothing here needs the lock.
       Element.prototype.requestPointerLock=function(){return Promise.resolve()};Document.prototype.exitPointerLock=function(){};
-      localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:true,dist:0,quality:+(new URLSearchParams(location.search).get('q')||2),reduce:false,volume:1}));
+      localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,dist:0,quality:+(new URLSearchParams(location.search).get('q')||2),reduce:false,volume:1}));
       const id=setInterval(()=>{if(window.__fix111){clearInterval(id);__fix111.ev('const originalRender=render;render=function(){if(window.__paint){window.__paint=false;originalRender()}}')}},10);
       const id2=setInterval(()=>{if(window.__pad){clearInterval(id2);window.__rumbles=[];window.__pad.vibrationActuator={playEffect:(t,o)=>{window.__rumbles.push(o);return Promise.resolve()}}}},10);
     });
@@ -48,7 +51,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},600000);
     await page.goto('http://127.0.0.1:'+server.address().port+'/index.html?q='+(process.env.Q||2));
     await page.waitForFunction(()=>!document.querySelector('#boot110')&&document.querySelector('#newCampaign70')?.innerText.includes('The Story'),null,{timeout:150000});
     assert.ok(await pad.choose(page,'The Story','#screen'));
-    await page.waitForSelector('#secondKnock');await pad.press(page,pad.A,95);await page.waitForSelector('#screen [data-own16]');
+    await page.waitForSelector('#secondKnock',{timeout:150000});await pad.press(page,pad.A,95);await page.waitForSelector('#screen [data-own16]');
     const story={told:false,bread:false,knocked:true,noise:1,warning:'silent',lamp:'dark',trust:false,cord:'wrist',post:'guard',listen:'heard',sawCloth:true,foldKnock:true,fold:'kept',prep16:{leg:'spring',tod:.3,focus:100}};
     await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg:'spring',story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));
@@ -60,12 +63,16 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},600000);
 
     const until=async(test,ms,what)=>{try{await page.waitForFunction(s=>__fix111.ev(s),test,{timeout:ms})}catch(_){throw Error('waited '+ms/1000+' s for: '+what+' · '+JSON.stringify(await T()))}};
     const bad=[],ok=(c,s)=>{console.log((c?'PASS ':'FAIL ')+s);if(!c)bad.push(s)},frames=async n=>{for(let i=0;i<n;i++){await page.evaluate(()=>window.__paint=true);await page.waitForFunction(()=>!window.__paint,null,{timeout:90000})}};
-    await frames(6);const tree=await J(`(()=>{const t=treeCanopies.find(t=>t.sacred81);return t&&{x:t.x,y:t.y,z:t.z,rad:t._rad}})()`);ok(!!tree,'the old tree stands in the village '+JSON.stringify(tree));
+    await frames(sampled?2:6);const tree=await J(`(()=>{const t=treeCanopies.find(t=>t.sacred81);return t&&{x:t.x,y:t.y,z:t.z,rad:t._rad}})()`);ok(!!tree,'the old tree stands in the village '+JSON.stringify(tree));
     if(on('built')){
       const s=await J(`({on:OLDDRAGON16.on,err:OLDDRAGON16.err,tris:OLDDRAGON16.tris,ends:OLDDRAGON16.ends,ms:Math.round(OLDDRAGON16.ms),light:LW16.err,miss:LW16.miss,off:!!DRAGON_TREE.off,near:IB82.M.dragold82.near,mid:IB82.M.dragold82.mid})`);console.log('   ',JSON.stringify(s));
       ok(s.on&&!s.err&&!s.light&&!s.miss.length,'it is built and lit without a fault');ok(s.off&&!asked.some(f=>/dragon-tree\.bin/.test(f)),'the old scan (1.1 MB) is not loaded');
       /* the near one makes itself a little in every picture, and comes out as the one made in one go */
-      for(let i=0;i<400&&!await ev('OLDDRAGON16.ready');i++)await frames(1);const n=await J(`(()=>{const m=IB82.M.dragold82,b=m.buf,sum=q=>{let a=0;for(let i=0;i<q.length;i++)a=(a*31+q[i])|0;return a},was=[m.n,m.n0,sum(m.P)],most=OLDDRAGON16.most,ready=OLDDRAGON16.ready;let k=m.k;m.buf=null;const t0=performance.now();ib82Mesh('dragold82');const ms=performance.now()-t0,P=new Int16Array(m.P.length);for(let i=0;i<P.length;i++)P[i]=Math.round(m.P[i]*m.k/k);gl.deleteBuffer(b);let far=0;for(let i=0;i<P.length;i++)far=Math.max(far,Math.abs(P[i]*k));return {ready,most:+most.toFixed(1),ms:Math.round(ms),was,now:[m.n,m.n0],far:+far.toFixed(1),near:m.near}})()`);console.log('   ',JSON.stringify(n));
+      for(let i=0;i<400&&!await ev('OLDDRAGON16.ready');i++){
+        if(sampled&&i%50!==0)await ev("HH.run('render:before');1");
+        else await frames(1);
+      }
+      const n=await J(`(()=>{const m=IB82.M.dragold82,b=m.buf,sum=q=>{let a=0;for(let i=0;i<q.length;i++)a=(a*31+q[i])|0;return a},was=[m.n,m.n0,sum(m.P)],most=OLDDRAGON16.most,ready=OLDDRAGON16.ready;let k=m.k;m.buf=null;const t0=performance.now();ib82Mesh('dragold82');const ms=performance.now()-t0,P=new Int16Array(m.P.length);for(let i=0;i<P.length;i++)P[i]=Math.round(m.P[i]*m.k/k);gl.deleteBuffer(b);let far=0;for(let i=0;i<P.length;i++)far=Math.max(far,Math.abs(P[i]*k));return {ready,most:+most.toFixed(1),ms:Math.round(ms),was,now:[m.n,m.n0],far:+far.toFixed(1),near:m.near}})()`);console.log('   ',JSON.stringify(n));
       ok(n.ready&&n.near>20&&n.was[0]===n.now[0]&&n.was[1]===n.now[1]&&n.was[1]>0,'the near one was made ahead, in steps (longest '+n.most+' ms, in one go '+n.ms+' ms), and is the same');
       const t=await J(`(()=>{for(const k of ['dragold82','dragold82M','dragold82L'])ib82Mesh(k);return OLDDRAGON16.tris})()`);ok(t.dragold82>30000&&t.dragold82<90000&&t.dragold82M<18000&&t.dragold82L<6000,'three levels: '+[t.dragold82,t.dragold82M,t.dragold82L].join(', ')+' triangles');
     }
@@ -94,7 +101,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},600000);
     if(on('look')){
       await page.addStyleTag({content:'body>*:not(canvas):not(#game){visibility:hidden!important}#game>*:not(canvas){visibility:hidden!important}'});
       await ev(`(()=>{const s0=l116State;l116State=function(){if(window.__tod!=null)tod=window.__tod;return s0.apply(this,arguments)};setInterval(()=>{if(window.__tod!=null)tod=window.__tod},4);window.__cam=null;const cf=cinematicFrame69;cinematicFrame69=function(){return window.__cam?window.__cam:cf.apply(this,arguments)};DR.level=0;setInterval(()=>{DR.level=0},50);return 1})()`);
-      const cam=async(name,x,h,z,tx,th,tz)=>{await ev(`(()=>{const y=c117Gy(${x},${z})+${h},ty=c117Gy(${tx},${tz})+${th},dx=${tx}-${x},dz=${tz}-${z},l=Math.hypot(dx,dz);P.x=${x}-dx/l*1.2;P.z=${z}-dz/l*1.2;P.y=c117Gy(P.x,P.z)+.05;P.vx=P.vy=P.vz=0;P.yaw=Math.atan2(-dx,-dz);window.__cam={x:${x},y,z:${z},yaw:Math.atan2(-dx,-dz),pitch:Math.atan2(ty-y,l)};return 1})()`);await frames(2);await ev('(()=>{SWARD16.full=true;return 1})()');await frames(2);await shot(name)};
+      const cam=async(name,x,h,z,tx,th,tz)=>{await ev(`(()=>{const y=c117Gy(${x},${z})+${h},ty=c117Gy(${tx},${tz})+${th},dx=${tx}-${x},dz=${tz}-${z},l=Math.hypot(dx,dz);P.x=${x}-dx/l*1.2;P.z=${z}-dz/l*1.2;P.y=c117Gy(P.x,P.z)+.05;P.vx=P.vy=P.vz=0;P.yaw=Math.atan2(-dx,-dz);window.__cam={x:${x},y,z:${z},yaw:Math.atan2(-dx,-dz),pitch:Math.atan2(ty-y,l)};return 1})()`);await frames(sampled?1:2);await ev('(()=>{SWARD16.full=true;return 1})()');if(!sampled)await frames(2);await shot(name)};
       const x=tree.x,z=tree.z;await ev('window.__tod=.18');await cam('2-from-the-fire',x+15.5,1.7,z+20.5,x,6.5,z);await cam('3-the-trunk',x+2.7,1.5,z+4.7,x,1.6,z);await cam('4-under-the-crown',x+3,1.6,z+8,x+.8,11,z+.5);
       await ev('window.__tod=.47');await cam('5-late',x+15.5,1.7,z+20.5,x,6.5,z);await ev('window.__tod=.75');await cam('6-night',x+9,1.7,z+12,x,5.5,z);
     }

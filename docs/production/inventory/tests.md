@@ -68,7 +68,7 @@
 | [tests/dev-tools.cjs](../../../tests/dev-tools.cjs) | 13356 |
 | [tests/don-alvaro-retopo.cjs](../../../tests/don-alvaro-retopo.cjs) | 2297 |
 | [tests/door-heaps.cjs](../../../tests/door-heaps.cjs) | 6930 |
-| [tests/dragon-tree.cjs](../../../tests/dragon-tree.cjs) | 13912 |
+| [tests/dragon-tree.cjs](../../../tests/dragon-tree.cjs) | 14302 |
 | [tests/dropped-things.cjs](../../../tests/dropped-things.cjs) | 9276 |
 | [tests/each-house.cjs](../../../tests/each-house.cjs) | 9135 |
 | [tests/eagle-eye.cjs](../../../tests/eagle-eye.cjs) | 13345 |
@@ -245,11 +245,13 @@
 | [tests/short-hair-wind.cjs](../../../tests/short-hair-wind.cjs) | 2379 |
 | [tests/sickness.cjs](../../../tests/sickness.cjs) | 7732 |
 | [tests/sisters-ask.cjs](../../../tests/sisters-ask.cjs) | 2620 |
+| [tests/sisters-look.cjs](../../../tests/sisters-look.cjs) | 21921 |
 | [tests/sisters-music.cjs](../../../tests/sisters-music.cjs) | 2051 |
 | [tests/sisters-performances.cjs](../../../tests/sisters-performances.cjs) | 7735 |
-| [tests/sisters-story.cjs](../../../tests/sisters-story.cjs) | 23303 |
-| [tests/sisters-wood-play.cjs](../../../tests/sisters-wood-play.cjs) | 9845 |
-| [tests/sisters-wood.cjs](../../../tests/sisters-wood.cjs) | 4294 |
+| [tests/sisters-story.cjs](../../../tests/sisters-story.cjs) | 23842 |
+| [tests/sisters-voices.cjs](../../../tests/sisters-voices.cjs) | 4040 |
+| [tests/sisters-wood-play.cjs](../../../tests/sisters-wood-play.cjs) | 12276 |
+| [tests/sisters-wood.cjs](../../../tests/sisters-wood.cjs) | 6788 |
 | [tests/skinning-closeup.cjs](../../../tests/skinning-closeup.cjs) | 5767 |
 | [tests/skirt-over-legs.cjs](../../../tests/skirt-over-legs.cjs) | 9270 |
 | [tests/sleep-check.cjs](../../../tests/sleep-check.cjs) | 5289 |

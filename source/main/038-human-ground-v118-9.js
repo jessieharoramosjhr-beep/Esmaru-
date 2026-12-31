@@ -550,14 +550,15 @@ float g9lit(vec2 g){return 1.+clamp(dot(g,L116Ld.xz)/max(L116Ld.y,.26),-.8,1.25)
    grains that catch the sun close to. hi: 0 by the water, 1 up the beach */
 vec3 g9black(G9Q vec3 w,float nr,float hi){vec4 s1=sfS(w.xz*.19),s2=sfS(w.zx*.83+.37);float big=g9n(w.xz*.21+4.);
  /* [S] the grains: basalt and its dark minerals, charcoal when they are dry (brief: #49443c), a warm or a cool grey in sheets a stride wide where the wind has sorted them */
- vec3 c=mix(vec3(.064,.062,.060),mix(vec3(.112,.107,.100),vec3(.152,.141,.127),smoothstep(.2,.8,big*.6+s1.a*.4)),hi);c*=(.70+.64*s1.b)*(.76+.50*s2.b)*mix(.84,1.,s1.a);
+ vec3 c=mix(vec3(.120,.115,.109),mix(vec3(.192,.182,.168),vec3(.246,.230,.209),smoothstep(.2,.8,big*.6+s1.a*.4)),hi);c*=(.70+.64*s1.b)*(.76+.50*s2.b)*mix(.84,1.,s1.a);
  vec2 g=(s1.rg*2.-1.)*mix(.12,.34,hi)+(s2.rg*2.-1.)*mix(.10,.24,hi)*nr;
  /* the wind's ripples: a hand from crest to crest, only in patches where the sand is dry and loose; the crests wander, fork and run out. Further off than nine metres they are finer than the eye */
  float rp=nr*hi*(1.-smoothstep(4.,9.,vD))*smoothstep(.50,.74,g9n(w.xz*.23+21.)+(s1.a-.8)*.4);
  if(rp>.01){vec2 wo=vec2(g9n(w.xz*.55)-.5,g9n(w.xz*.55+31.)-.5);float al=dot(w.xz,uG9Wd),ph=al*54.+wo.x*22.+(g9n(w.xz*2.3+3.)-.5)*5.;float cr=cos(ph)+.35*cos(ph*2.+.9),br=smoothstep(.16,.44,g9n(vec2(dot(w.xz,vec2(-uG9Wd.y,uG9Wd.x))*1.5+wo.y*2.,al*4.7)));g+=uG9Wd*cr*.15*rp*br;c*=1.-.06*rp*br*sin(ph);}
  c*=g9lit(g);
  float nf=nr*(1.-smoothstep(1.6,5.,vD));if(nf>.01){G9Q vec2 gq=w.xz*190.,gi=floor(gq);float gr=g9h(gi);float dot1=step(.986,gr)*(1.-smoothstep(.1,.34,length(fract(gq)-.5)));c+=mix(vec3(.075,.078,.072),vec3(.075,.09,.04),step(.996,gr))*dot1*nf*(.25+.75*L116S)*(.3+.7*uG9Day);
-  /* close to: crumbs, a few pale grains of shell */c*=.86+.28*g9h(floor(w.xz*310.)*.37);}
+  /* close to: no two grains alike. Most are black glass and basalt, some ochre, some red with rust, a few olive green (olivine) and pale (shell): pictures of the western beaches */
+  float ns=1.-smoothstep(1.2,3.4,vD),g3=g9h(floor(w.xz*330.)*.37),g4=g9h(floor(w.xz*150.)*.61+7.);c*=1.+((g3-.5)*.62+(g4-.5)*.40)*ns;c=mix(c,c*(g4>.93?vec3(1.75,1.35,.92):g4>.87?vec3(1.55,1.02,.82):vec3(1.)),ns*.7);}
  return c;}
 vec3 g9gold(G9Q vec3 w,float nr){vec3 c=mix(vec3(.86,.69,.42),vec3(.74,.55,.32),g9f(w.xz*.21));float ph=dot(w.xz,uG9Wd)*5.2+g9n(w.xz*.55)*4.5-uG9T*.06;float r=sin(ph);
  c*=.86+.16*smoothstep(-.3,.7,r);c=mix(c,vec3(.5,.36,.2),g9line(r-.92,.1)*.55*nr);c+=vec3(.08,.06,.03)*g9line(r-.6,.25)*nr;

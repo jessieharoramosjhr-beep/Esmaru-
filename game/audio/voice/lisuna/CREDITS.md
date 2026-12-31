@@ -250,3 +250,26 @@ Jessie's own takes from ElevenLabs, in Lisuna's voice, recorded for the falls (`
 | lisuna_winded_01.mp3 | winded_01, .13 to 3.95 s | no air, then a thin breath |
 | lisuna_winded_02.mp3 | winded_02, .08 to 4.25 s | no air, then the pain |
 | lisuna_fall_end_01.mp3 | whole, without the silence | the last breath |
+
+## The Sisters: Free on Paper (30 Dec)
+
+Supplied by Jessie, 30 December 2026, ElevenLabs. Kept as supplied: 44.1 kHz mono MP3. Plays by cue in the freed woods encounter. The script is in
+`docs/scripts/lisuna/day-02/the-sisters-free-on-paper/`.
+
+| File | Cue | Length | English | Spoken | Direction |
+|---|---|---|---|---|---|
+| lisuna_paper_s01_04.mp3 | S01.04 | 2.12 s | Stupid foreigners. | Vesteli ensukeske. | Under her breath, but it carries through the trees. Lean on the first word. She thinks nobody can understand her. |
+| lisuna_paper_s03_06.mp3 | S03.06 | 4.05 s | You understood me? Who are you? | Si nen vaana tensine? Si hai aane? | The first question slips out excited. She catches herself, and the second comes out guarded. |
+| lisuna_paper_s03_08.mp3 | S03.08 | 3.97 s | Of course I do. How do you know it? | Ena, ne vaanatha. Si kaivo tensine? | “Of course” is almost rude, to hide her excitement. The question gives her away: quicker and brighter. |
+| lisuna_paper_s03_11.mp3 | S03.11 | 1.88 s | Where are you from? | Sile voive aane? | She is trying to sound unimpressed. Keep it light, with suspicion creeping back in at the end. |
+| lisuna_paper_s04_13.mp3 | S04.13 | 1.88 s | We have those here. | Nera ko tesa thoiketha. | Plain, with a small shrug in it. She has no idea what this means to Hesa. |
+| lisuna_paper_s04_15.mp3 | S04.15 | 2.59 s | Then why are you dressed like them? | Ilu sile hensi talen veel hunone? | Slower than the last line. It lands as an accusation. Press on “like them”. |
+| lisuna_paper_s04_17.mp3 | S04.17 | 2.27 s | You belong to them? | Tale sile ilone? | The accusation drops away. She is half afraid of the answer, so let it get smaller toward the end. |
+| lisuna_paper_s04_19.mp3 | S04.19 | 1.80 s | Free? | ¿Libres? | She doesn’t know this word. Try it out carefully, one syllable and then the other, rising at the end. A little clumsy is right. |
+| lisuna_paper_s04_21.mp3 | S04.21 | 2.43 s | Then get up. Come home with me. | Ilu thota. Ne muvi nuve. | As if it were the simplest thing in the world. No pleading and no drama. The game holds three seconds of silence after it. |
+| lisuna_paper_s06_23.mp3 | S06.23 | 2.51 s | Come. Before they get here. | Aiko. Tale tesa aiko ethonluu. | Hand out, eyes on the trail. The first word is soft and inviting. The rest hurries. |
+| lisuna_paper_s06_25.mp3 | S06.25 | 5.49 s | Bring her. Both of you. I know where we can hide. | Si ta rosnun. Sile tavi. Ne sanu tensitha. Nasi kosa henontha. | Working it out as she speaks. Firm on “both of you”, then slower and gentler for the hiding place. |
+| lisuna_paper_s06_27.mp3 | S06.27 | 3.32 s | You said nobody owns you! | Si leniltha! Talo si ma ilotha! | Not a scolding. She believed Hesa and feels let down. The first phrase accuses, the second cracks. |
+| lisuna_paper_s05_30.mp3 | S05.30 | 2.27 s | Those aren’t your names. | Ko silen esen ma aatha. | Half to herself, frowning toward the voice. She heard them call each other something else. |
+| lisuna_paper_s10_60.mp3 | S10.60 | 5.07 s | There’s no rope. I looked for one. Why don’t they run? | Tami ma aatha. Ne tami ma theriniltha. Tale hensi ma ranolne? | A thought, very close to the microphone. The first two sentences are flat, like counting. The question is truly lost. |
+| lisuna_paper_s12_61.mp3 | S12.61 | 2.12 s | Leave them alone. | Si tale ma nala. | Don’t shout. Slow, even and steady, with a hard stop at the end. |

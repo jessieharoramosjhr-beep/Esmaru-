@@ -331,7 +331,7 @@ ${'\n#define step(a,b) 1.\n'}float bz=uBlood*smoothstep(.4,.9,h)*(1.-smoothstep(
   api.under = function (e, E) { const k = e && e.skin; if (!k || !E || !E.J) return false; if (k.of !== E.J) { k.of = E.J; k.J = Object.assign(Object.create(E.J), { head: k.head, n: k.n, farHead: k.farHead, far: k.far }); } if (E.keep16) api.back(E); E.keep16 = SWAP; SWAP.vb = E.vb; SWAP.ib = E.ib; SWAP.fb = E.fb; SWAP.J = E.J; E.vb = k.vb; E.ib = k.ib; E.fb = k.fb; E.J = k.J; return true; };
   api.back = E => { const k = E && E.keep16; if (!k) return; E.vb = k.vb; E.ib = k.ib; E.fb = k.fb; E.J = k.J; E.keep16 = null; }; const SWAP = { vb: null, ib: null, fb: null, J: null };
   /* ================= 7. in the game: everybody with a model of their own ================= */
-  let cur = null, dress = null, body = null, taken = null, bare = null; const ONLY = new Set(['gil', 'raider']);   /* people whose old clothes were never cut for their new body: both at once, or neither (until the files are here, past the range, and where new clothes are off) */
+  let cur = null, dress = null, body = null, taken = null, bare = null; const ONLY = new Set(['gil', 'raider', 'hesa', 'tavi']);   /* people whose old clothes were never cut for their new body: both at once, or neither (until the files are here, past the range, and where new clothes are off) */
   const plan = { set: null, slug: null, off: 0 }, DO = { dn: null, wet: 0, dirt: 0, blood: 0, off: 0, feet: 0, dist: 0, t: 0, opts: null, eyes16: false, armsOnly: false, legsOnly: false, sweat: undefined };
   api.wearing = dn => !!dn && cur === dn;
   /* for the two leads, whose own modules draw them: the set they have on, loaded and near enough, or null (then their old clothes) */

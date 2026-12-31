@@ -85,7 +85,7 @@ function islandPan16(out,dx,dy,dz,rx,rz,range){
   return out;
 }
 function islandMix16(){
-  const sources=[],out={},tap={};let quiet=0,acc=0;
+  const sources=[],out={},tap={},center={pan:0,hz:20000,level:1};let quiet=0,acc=0;
   function add(audio,q,range,vol){
     const v={audio,q,range,vol};sources.push(v);audio.volume=0;
     if(typeof AC!=='undefined'&&AC&&master&&AC.createStereoPanner&&AC.createMediaElementSource){
@@ -104,12 +104,12 @@ function islandMix16(){
     quiet=Math.max(0,quiet-dt);acc+=dt;if(acc<.05)return;
     const elapsed=acc;acc=0;
     for(const v of sources){
-      const m=place(out,v.q,v.range);
+      const m=v.center?center:place(out,v.q,v.range);
       const goal=v.vol*m.level*(quiet>0?.16:dialogue?.36:1);
       if(v.gain){
         const now=AC.currentTime;
         v.pan.pan.setTargetAtTime(m.pan,now,.06);v.lp.frequency.setTargetAtTime(m.hz,now,.09);
-        v.gain.gain.setTargetAtTime(goal,now,goal<v.gain.gain.value?.05:.28);
+        v.gain.gain.setTargetAtTime(goal,now,v.speech?.012:goal<v.gain.gain.value?.05:.28);
       }else v.audio.volume+=((S.volume??1)*goal-v.audio.volume)*Math.min(1,elapsed*6);
     }
   }
