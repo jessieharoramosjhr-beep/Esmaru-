@@ -30,11 +30,11 @@ float wxn(L116Q vec2 p){L116Q vec2 i=floor(p);vec2 f=fract(p);f=f*f*(3.-2.*f);re
 vec3 wet16(vec3 c){L116Q vec3 w=vL116W,e=uL116Cam-w;for(int i=0;i<4;i++){L116Q vec4 H=uWxH[i];if(H.z>.5){L116Q vec2 q=w.xz-H.xy;if(dot(q,q)<H.z*H.z&&w.y<H.w)return c;}}
  float D=length(e),up=clamp(L116N.y,0.,1.),n=wxn(w.xz*1.7+w.y*1.3)*.6+wxn(w.xz*6.1-w.y*4.)*.4,
  /* the side the wind blows on is wet, the other hardly; under a crown the rain comes later and less */
- f=uWx.x*mix(.30+.70*smoothstep(-.1,.75,-dot(L116N.xz,uWxD.xy)),1.,smoothstep(.12,.62,up))*mix(.22,1.,smoothstep(.36,.74,L116O));
+ f=uWx.x*mix(.30+.70*smoothstep(-.1,.75,-dot(L116N.xz,uWxD.xy)),1.,smoothstep(.12,.62,up))*mix(mix(.2,.70,smoothstep(.55,1.,uWx.x)),1.,smoothstep(.36,.74,L116O));
  /* dry places come first where it lies high and grow; a shower begins with single dark drops */
  float a=f*(1.-uWx.y*(1.-smoothstep(.22,.60,f))),k=smoothstep(n*.62,n*.62+.34,a*1.06);
  if(uWx.y>.02&&f>.01&&f<.62&&D<11.){L116Q vec2 g=(up>.5?w.xz:vec2(w.x+w.z,w.y))*19.;L116Q vec2 id=floor(g);vec2 o=fract(g)-.5-(vec2(wxh(id+3.1),wxh(id+7.7))-.5)*.6;float h=wxh(id),r=.13+.20*wxh(id+5.3);k=max(k,step(h,f*2.0)*smoothstep(r,r*.62,length(o)+(n-.5)*.10)*(1.-smoothstep(6.,11.,D)));}
- k*=WXK;vec3 q=c/(max(c.r,max(c.g,c.b))+.001)*.34;c*=mix(vec3(1.),vec3(.56)/(1.-.47*q),k);
+ k*=WXK;vec3 q=c/(max(c.r,max(c.g,c.b))+.001)*.20;c*=mix(vec3(1.),vec3(.57)/(1.-.47*q),k);c=mix(c,vec3(dot(c,vec3(.3,.59,.11))),k*.16);
  /* the film shines at a slant, more where it lies in the hollows */
  vec3 v=e/max(D,.01);float ce=clamp(abs(dot(L116N,v)),0.,1.),/* rough things never mirror as a pane does, however flat one looks along them */fr=.02+.30*pow(1.-ce,4.),s=k*smoothstep(.72,.22,n)*L116O;
  c+=uL116F*wxS*fr*s*.42*(.35+.65*up);if(L116S>.02)c+=uL116C*L116S*s*pow(max(dot(L116N,normalize(v+uL116D)),0.),48.)*.55;

@@ -71,14 +71,14 @@ HH.marks16 = (() => {
   const VS = `attribute vec2 aQ;attribute vec4 iR;uniform mat4 uVP;uniform vec3 uCam,uMv,uBx,uWd;uniform vec4 uK;/* snow, points a radian, how long the film is open, streaks in one */uniform float uT;varying vec2 vQ;varying vec4 vI;varying highp vec3 vW;varying float vS;
 void main(){float k=.80+.45*iR.w,v=mix(8.4,1.15,uK.x)*k;vec3 p=mod(iR.xyz*uBx+vec3(uMv.x,-uMv.y*k,uMv.z)-uCam,uBx)-.5*uBx;if(uK.x>.5)p.xz+=vec2(sin(uT*(1.1+iR.w)+iR.x*40.),cos(uT*(.9+iR.z)+iR.y*40.))*.22;
  float d=max(length(p),.05);vec3 e=p/d;float al,wd,ln;vec3 a,b;vS=iR.w*17.+iR.x*31.;
- if(uK.x<.5){a=normalize(vec3(uWd.x,-v,uWd.z));ln=v*uK.z*(uK.w>1.5?1.5:1.);b=normalize(cross(a,e)+vec3(1e-5,0.,0.));float real=mix(.0016,.0036,iR.w*iR.w);wd=uK.w>1.5?.42:max(real,1.2*d/uK.y);al=uK.w>1.5?1.:real/wd;p+=a*ln*(aQ.y-.5)+b*wd*.5*aQ.x;vI.y=uK.w>1.5?max(.0040,1.15*d/uK.y)/.42:1.;al*=uK.w>1.5?min(.8,.0040/(1.15*d/uK.y)):1.;}
+ if(uK.x<.5){a=normalize(vec3(uWd.x,-v,uWd.z));ln=v*uK.z*(uK.w>1.5?4.:1.);b=normalize(cross(a,e)+vec3(1e-5,0.,0.));float real=mix(.0016,.0036,iR.w*iR.w);wd=uK.w>1.5?.42:max(real,1.2*d/uK.y);al=uK.w>1.5?1.:real/wd;p+=a*ln*(aQ.y-.5)+b*wd*.5*aQ.x;vI.y=uK.w>1.5?max(.0040,1.15*d/uK.y)/.42:1.;al*=uK.w>1.5?min(.8,.0040/(1.15*d/uK.y)):1.;}
  else{b=normalize(vec3(e.z,0.,-e.x)+vec3(1e-5,0.,0.));a=cross(b,e);float real=mix(.0042,.0105,iR.w*iR.w);wd=max(real,1.25*d/uK.y)+max(0.,1.4-d)*.022;al=min(1.,real*real/(wd*wd)*1.35);p+=(b*aQ.x+a*(aQ.y*2.-1.))*wd*.5;vI.y=max(0.,1.4-d);}
  vec3 g=abs(p)/(.5*uBx);al*=(1.-smoothstep(.80,1.,max(g.x,g.z)))*(1.-smoothstep(.86,1.,g.y))*smoothstep(.45,1.1,d);if(uK.w>1.5)al*=smoothstep(3.2,5.2,d);
  vQ=aQ;vW=uCam+p;vI.x=al;vI.z=iR.x;vI.w=d;gl_Position=uVP*vec4(vW,1.);}`;
   const FS = `precision highp float;uniform sampler2D uTop;uniform vec4 uK,uFa,uFb;uniform vec3 uSky,uFc,uFd;uniform vec2 uTs;varying vec2 vQ;varying vec4 vI;varying highp vec3 vW;varying float vS;
 float h1(float p){return fract(sin(p*127.1)*43758.5453);}
 void main(){if(texture2D(uTop,vW.xz*uTs.x).r*uTs.y>vW.y-.08)discard;float a;
- if(uK.x<.5){if(uK.w>1.5){/* far off: some streaks in one leaf, each at a height of its own */float x=(vQ.x*.5+.5)*uK.w,c=floor(x),s=vS+c*3.7,y=vQ.y*1.5-h1(s)*.5,w=vI.y*uK.w;a=smoothstep(w*.5+.02,w*.5-.02,abs(fract(x)-.5+(h1(s+1.)-.5)*(1.-w)))*smoothstep(0.,.12,y)*smoothstep(1.,.86,y)*step(.18,h1(s+2.));}
+ if(uK.x<.5){if(uK.w>1.5){/* far off: some streaks in one leaf, each at a height of its own */float x=(vQ.x*.5+.5)*uK.w,c=floor(x),s=vS+c*3.7,y=vQ.y*4.-h1(s)*3.,w=vI.y*uK.w;a=smoothstep(w*.5+.02,w*.5-.02,abs(fract(x)-.5+(h1(s+1.)-.5)*(1.-w)))*smoothstep(0.,.12,y)*smoothstep(1.,.86,y)*step(.18,h1(s+2.));}
   else a=(1.-smoothstep(.35,1.,abs(vQ.x)))*smoothstep(0.,.14,vQ.y)*smoothstep(1.,.80,vQ.y)*(.72+.28*sin(vQ.y*(9.+9.*vI.z)+vS));/* a drop trembles as it falls */}
  else{vec2 q=vec2(vQ.x,vQ.y*2.-1.);float r=length(q),t=atan(q.y,q.x);a=(1.-smoothstep(mix(.42,.1,min(1.,vI.y*2.)),1.,r+.14*sin(t*3.+vS)*(1.-min(1.,vI.y*2.))))*.96;}
  vec3 c=uSky;if(uFa.w>0.){vec3 d=uFa.xyz-vW;float r=length(d);c+=uFc*max(0.,1.-r/uFa.w)/(.5+r*r*.35);}if(uFb.w>0.){vec3 d=uFb.xyz-vW;float r=length(d);c+=uFd*max(0.,1.-r/uFb.w)/(.5+r*r*.35);}
