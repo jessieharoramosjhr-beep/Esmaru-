@@ -32,5 +32,15 @@ Six houses came out of one recipe and differed only by a random number: the same
 | Potter's | Lina, healer; Amara, who feeds whoever comes | Herbs in bundles on a cord under the eave. Red ochre on the jamb, at the height of a hand. A crack packed with clay and potsherds |
 | Reed | Tobin, roofer; Oren, goats; Mira; Lisuna | A new patch of clay and slabs on the roof, and the notched pole he climbs up by |
 | Weaver's | Asha, cord and mats; Kellan, who counts | Palm cord wound between two pegs along the wall, a rolled mat, a bundle of tally sticks |
-| Shuttered | nobody | No soot. Grass long and hanging, the roof sunk on one side, the wall bulging there with a pole against it. The door tied |
-| Empty | nobody | The roof sunk deepest, bare rafter ends, stones fallen from the wall head lying at its foot, green to the shoulder |
+| Shuttered | nobody; somebody once counted in there | The back half of its roof is gone and the rest hangs along the edge where it tore off. Long grass, green stones to the north, no soot. The wall bulges on the side toward the square, with a pole and a board against it |
+| Empty | nobody; six names were once read there | No roof at all. The wall is breached to the west and north, stones lie at its foot, grass stands on the wall head and between the walls |
+
+## The two ruins, inside [G]
+
+Inside, both were clean painted plaster with the outer stones seen from behind as hollow boxes. They are built now as the Fallen House by the way home was: its builder and the rooms' own surfaces, not a second kind of ruin.
+
+- **The order of the decay** follows the sources above: the roof first, then the clay of the wall where rain reaches it, then the wall from its head down. So in the Shuttered House clay and paint are whole under the roof that is left and gone on the open side; in the Empty House only scraps of the red band stay where the wall is still high enough to shelter them.
+- **What the roof was made of lies where it fell:** poles gone gray like driftwood, one end still on the wall, slabs and a heap of earth with grass on it. The torn edge shows the layers: turf, earth with slabs in it, sticks, poles, clay.
+- **A wall has an inside:** two faces of stone with earth and small stones between. Where it has come down one sees that filling, and it runs out as a slope. A wall seen from behind is never a hollow box.
+- **What the story says is there to see.** Shuttered: rows of tally marks in fives beside the door, all on the inside, and the next ones in the ceiling; three jars. Empty: seven flat stones round where the fire was, and six bowls.
+- **Collision:** the poles, the heap and the slabs hold whoever walks into them; the bowls are loose and break. The way from the door to everything that can be read is open.
