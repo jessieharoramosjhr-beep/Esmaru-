@@ -624,7 +624,7 @@ vec3 g9grass(G9Q vec3 w,float nr,float wetc){float pv=g9n(w.xz*.13)*.6+g9n(w.xz*
    floors carry meadows of seagrass (Cymodocea nodosa, the sebadales). [G] the shares and the colours, kept dull: under water
    they were lemon and candy pink. rk rock, sg seagrass, alg how much light the rock gets, bs black sand */
 vec3 g9seabed(G9Q vec3 w,float nr,float rk,float sg,float alg,float bs){vec4 s1=sfS(w.xz*.21);
- vec3 c=mix(mix(vec3(.112,.108,.102),vec3(.078,.077,.076),g9f(w.xz*.3)),mix(vec3(.76,.71,.56),vec3(.66,.6,.46),g9f(w.xz*.3)),uG9Gold)*(.6+.85*s1.b);
+ vec3 c=mix(mix(vec3(.066,.063,.060),vec3(.048,.047,.046),g9f(w.xz*.3)),mix(vec3(.76,.71,.56),vec3(.66,.6,.46),g9f(w.xz*.3)),uG9Gold)*(.6+.85*s1.b);
  float ph=dot(w.xz,vec2(.7,.71))*8.5+g9n(w.xz*.5)*5.;c*=1.+(.2*cos(ph)*nr+dot(s1.rg*2.-1.,vec2(.35)))*.9;
  if(rk>.02){vec4 t=sfR(w.xz*.29);float a1=g9f(w.xz*.9+3.),a2=g9n(w.xz*4.3+9.);vec3 rc=sfRock(vec4(t.rg,min(t.b,.66),t.a),mix(vec3(.12,.116,.112),vec3(.21,.19,.165),g9n(w.xz*.7)),0.);
   rc=mix(rc,mix(vec3(.1,.082,.036),vec3(.2,.165,.068),a2)*(.5+1.1*t.b),smoothstep(.36,.62,a1+(t.a-.8)*.3)*alg*.85);

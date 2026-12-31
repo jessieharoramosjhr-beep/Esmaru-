@@ -125,10 +125,10 @@ const SHORE16_WASH = () => `if(w.y<sea+1.6&&sk<.5&&w.y>sea-.6){
   float wl=(w.y+n1*.10+(g9n(w.xz*.33+3.)-.5)*.16-${(SEA + 1.43).toFixed(2)})/(.015+sl*.16),wk=exp(-wl*wl)*soft*step(.04,sl)*smoothstep(.38,.62,g9n(w.xz*.61+5.))*(1.-uG9Gold);
   if(wk>.02){float th=srStr(w.xz*7.)+srStr(w.zx*11.+3.)+srStr(w.xz*17.+8.)*.8,nw=1.-smoothstep(5.,14.,vD);c=mix(c,mix(vec3(.030,.022,.015),vec3(.085,.066,.040),g9h(floor(w.xz*7.))),clamp(mix(.34,th,nw),0.,1.)*min(1.,wk*1.5)*.85);}
   /* foam: thick and white on the front as it runs up, torn to lace behind it, and carried along by the water, not lying still on the sand. When it turns, a thin line of bubbles stays where it stood */
-  float e=max(fm-hy,0.),ew=.010+sl*.17,rs=1.-smoothstep(.34,.60,u),fo=0.,cv=film*flat16*max(exp(-e/ew)*mix(.40,.98,rs),exp(-e/(ew*7.))*mix(.26,.66,rs)*(.6+.8*g9n(w.xz*.9+k*1.7)))*smoothstep(.0,.05,r0);
+  float e=max(fm-hy,0.),ew=.014+sl*.26,rs=1.-smoothstep(.34,.60,u),fo=0.,cv=film*flat16*max(exp(-e/ew)*mix(.46,1.06,rs),exp(-e/(ew*7.))*mix(.34,.76,rs)*(.55+.9*g9n(w.xz*.9+k*1.7)))*smoothstep(.0,.05,r0);
   cv=max(cv,exp(-abs(hy-r0)/(.003+sl*.026))*step(.5,u)*exp(-(fr-.36)*5.)*.7*flat16*soft);cv*=smoothstep(-.30,.0,w.y-sea);
   if(cv>.02){vec2 dn=hs/max(sqrt(hq),.02);G9Q vec2 fp=w.xz+dn*min(fm/max(sl,.07),3.5);float nw=1.-smoothstep(4.,16.,vD);fo=srLace(sfV(fp*.61).a*mix(.5,.30,nw)+sfV(fp*1.63+.3).a*.32+sfV(fp*4.1).a*.18+(nw>.01?sfV(fp*11.).a*.20*nw:0.),min(cv,1.08),smoothstep(16.,60.,vD));}
-  c=mix(c,vec3(.60,.625,.61),fo*.92);gWet*=1.-fo;}`;
+  c=mix(c,vec3(.60,.625,.61)*(.55+.55*smoothstep(.2,.8,sfV(w.xz*3.3).b*.5+min(cv,1.)*.5)),fo*.92);gWet*=1.-fo;}`;
 /* what it does to the water: in g9water of 055zzzzz2, before the light is worked out. sl the slope of the water, dw how deep it is, D how far off. Leaves: sf16 the breakers' foam, ed16 nought at the very edge,
    srg16 how much of the surf round rocks is up just now */
 const SHORE16_SEA = () => `float sf16=0.,ed16=1.,srg16=.5,sfl16=0.;if(salt>.5){float d=srD(so16),in16=max(abs(p.x-uSrfG.x),abs(p.z-uSrfG.y));bool mine=uSrfG.z>0.&&in16<uSrfG.z&&d<20.5&&so16.a>.01;
@@ -138,7 +138,7 @@ const SHORE16_SEA = () => `float sf16=0.,ed16=1.,srg16=.5,sfl16=0.;if(salt>.5){f
    srWave(p.xz,d,p.y-hb16-(uSrfG.w>.5?vSrf:0.),so16.a*(1.-.45*lee));sl+=nd*wS*(1.-smoothstep(60.,150.,D));
    float cv=max(wA*1.02,wB);srg16=mix(.28,.35+.75*exp(-wR*3.2),wC);cv=max(cv,wC*(exp(-d*(.8+1.6*wR))*(1.05-.65*wR))*so16.a*min(1.,uSrf.x*2.4));
    if(cv>.02){G9Q vec2 fp=p.xz-nd*wR*5.6;float nw=1.-smoothstep(5.,22.,D),web=sfV(fp*.47).a*mix(.50,.36,nw)+sfV(fp*1.31+.3).a*.32+sfV(fp*3.7).a*.18+(nw>.01?sfV(fp*9.3).a*.14*nw:0.);sf16=srLace(web,min(cv,1.12),smoothstep(30.,110.,D));
-    /* white water is heaped and full of holes: its thick parts are bright, its thin ones let the sea through */sfl16=mix(.62,1.08,smoothstep(.35,.85,web+wA*.18))*(1.+clamp(-dot(nd,L116Ld.xz)*wS*.35,-.35,.25));}}
+    /* white water is heaped and full of holes: its thick parts are bright, its thin ones let the sea through */float fb=sfV(fp*2.1+.17).b*.55+sfV(fp*5.9).b*.45;sfl16=mix(.44,.98,smoothstep(.30,.95,web*.75+wA*.12+(fb-.4)*.9))*(1.+clamp(-dot(nd,L116Ld.xz)*wS*.5,-.4,.3));}}
   }}`;
 /* the same wave for the corners of the piece of sea that is drawn with waves in it: the vertex shader of 038's program */
 const SHORE16_VERT = () => ({ head: `
