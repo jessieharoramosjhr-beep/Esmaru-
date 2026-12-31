@@ -180,6 +180,7 @@
 | [tests/one-light.cjs](../../../tests/one-light.cjs) | 15237 |
 | [tests/one-name.cjs](../../../tests/one-name.cjs) | 1446 |
 | [tests/one-sea.cjs](../../../tests/one-sea.cjs) | 5873 |
+| [tests/one-trail.cjs](../../../tests/one-trail.cjs) | 5221 |
 | [tests/only-words-mateo.cjs](../../../tests/only-words-mateo.cjs) | 14557 |
 | [tests/only-words-supper.cjs](../../../tests/only-words-supper.cjs) | 7400 |
 | [tests/only-words.cjs](../../../tests/only-words.cjs) | 11377 |

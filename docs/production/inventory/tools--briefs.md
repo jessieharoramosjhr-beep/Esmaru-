@@ -157,3 +157,4 @@
 | [tools/briefs/update-2026-12-31a-spring.json](../../../tools/briefs/update-2026-12-31a-spring.json) | 3081 |
 | [tools/briefs/update-2026-12-31b-turf.json](../../../tools/briefs/update-2026-12-31b-turf.json) | 2644 |
 | [tools/briefs/update-2026-12-31c-flowers.json](../../../tools/briefs/update-2026-12-31c-flowers.json) | 4579 |
+| [tools/briefs/update-2026-12-31e-one-trail.json](../../../tools/briefs/update-2026-12-31e-one-trail.json) | 768 |

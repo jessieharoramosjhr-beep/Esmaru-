@@ -179,7 +179,7 @@
 | [source/main/055zzu-hud-tidy.js](../../../source/main/055zzu-hud-tidy.js) | 1030 |
 | [source/main/055zzu1-cave-sound.js](../../../source/main/055zzu1-cave-sound.js) | 5338 |
 | [source/main/055zzv-cave-map.js](../../../source/main/055zzv-cave-map.js) | 10575 |
-| [source/main/055zzv-worn-paths.js](../../../source/main/055zzv-worn-paths.js) | 17488 |
+| [source/main/055zzv-worn-paths.js](../../../source/main/055zzv-worn-paths.js) | 18723 |
 | [source/main/055zzw-fire-bites.js](../../../source/main/055zzw-fire-bites.js) | 6986 |
 | [source/main/055zzx-rt-throw.js](../../../source/main/055zzx-rt-throw.js) | 8367 |
 | [source/main/055zzy-desire-lines.js](../../../source/main/055zzy-desire-lines.js) | 11507 |
@@ -414,4 +414,4 @@
 | [source/main/055zzzzzzzzz-rabbit.js](../../../source/main/055zzzzzzzzz-rabbit.js) | 14657 |
 | [source/main/055zzzzzzzzzz-deer.js](../../../source/main/055zzzzzzzzzz-deer.js) | 10372 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1223 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 187303 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 187384 |
