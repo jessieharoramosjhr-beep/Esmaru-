@@ -426,6 +426,7 @@ node tools/perf/shader-book.cjs <the tour's output folder> makes game/story/shad
 node tools/perf/shader-book.cjs --check used.json           what a single visit used and the book lacks; --add puts it in
 GAME=game node tools/perf/same-picture.cjs                 one frozen moment, a part switched on and off: how many points differ
 GAME=game OUT=a node tools/perf/same-bodies.cjs             every number of 21 people's bodies, to compare two builds
+WHO=1 SECS=600 node tools/perf/long-play.cjs               runs all over the island as an iPhone 13: how much memory it holds, how high it goes, who holds it and who makes the peaks
 ```
 On a real phone or Chromebook: play a scene, then Settings, "How smoothly it ran here".
 

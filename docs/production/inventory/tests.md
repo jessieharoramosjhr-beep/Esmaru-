@@ -110,6 +110,7 @@
 | [tests/heir-roads.cjs](../../../tests/heir-roads.cjs) | 48591 |
 | [tests/held-plants.cjs](../../../tests/held-plants.cjs) | 16012 |
 | [tests/her-gait.cjs](../../../tests/her-gait.cjs) | 26485 |
+| [tests/her-rock.cjs](../../../tests/her-rock.cjs) | 7216 |
 | [tests/her-safe-house.cjs](../../../tests/her-safe-house.cjs) | 11646 |
 | [tests/her-shore.cjs](../../../tests/her-shore.cjs) | 4490 |
 | [tests/himal.cjs](../../../tests/himal.cjs) | 16237 |
