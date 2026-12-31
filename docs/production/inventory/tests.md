@@ -284,6 +284,7 @@
 | [tests/tree-frames.js](../../../tests/tree-frames.js) | 427 |
 | [tests/true-light.cjs](../../../tests/true-light.cjs) | 25370 |
 | [tests/trunk-slide.cjs](../../../tests/trunk-slide.cjs) | 3745 |
+| [tests/turf-to-the-wall.cjs](../../../tests/turf-to-the-wall.cjs) | 14100 |
 | [tests/two-steps-out.cjs](../../../tests/two-steps-out.cjs) | 22091 |
 | [tests/two-taps.cjs](../../../tests/two-taps.cjs) | 2046 |
 | [tests/unseen-bodies.cjs](../../../tests/unseen-bodies.cjs) | 14090 |
