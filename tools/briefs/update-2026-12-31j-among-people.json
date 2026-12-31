@@ -1,0 +1,32 @@
+{
+ "label": "E S M A R U   /   31 DECEMBER 2026   •   PEOPLE AMONG PEOPLE",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "How people walk among each other",
+   "sections": [
+    ["A line, not a grid", "A person looks to where they are going and walks there in one line, bending round what is in the way. No right-angled turns, no halt at every square.", "qa/among-people/1-coming-together.jpg"],
+    ["A turn takes a body's time", "Turning right round takes about two seconds: slowly begun, slowly ended, the old slower than the young. Nobody spins on the spot and nobody strides off backwards."],
+    ["Room for one another", "Two who meet see each other three or four paces ahead and each gives a little. There is about a metre between them as they pass. Two bodies never share one place.", "qa/among-people/2-giving-way.jpg"]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "The village can be watched",
+   "sections": [
+    ["People are where their work is", "Everybody can walk to the place where they work. The goatherd stands by the goats' pen. Nobody is ever set down somewhere else while the player can see it."],
+    ["Water, fire and banks", "People go round the spring and round the fires, and take the slope down, not the leap. A three-block drop is only for somebody with no other way."],
+    ["Nobody stays stuck", "Who is pressed into a doorpost steps out of it. Who stands on the square of a small thing, a bundle or a bowl, finds the way from beside it."]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "People among people",
+   "sections": [
+    ["Where it lives", "HH.among16 in 055zzzzzzzzr-among-people.js: turning (faceTo), the straight line (followStep), giving way (giveWay), squares nobody walks through (TREAD16.cost), work places that can be reached (islWorkSpot81), routes that begin beside a small thing (findPath). Off with ?among=off. Drops in the route search: 002 findPath."],
+    ["Count before and after", "Watch the village with a script, on its own clock, and count: who slides, spins, stands in water or in one another, who jumps from place to place. Refill pathBudget at each step, as the game does, or people just stand. A picture hides what the count shows. tests/among-people.cjs does it."],
+    ["When you place work for people", "Never by a bearing and a distance alone: ask findPath whether it can be walked to, with the search's own limit (2600)."],
+    ["Research", "docs/BODY-PHYSICS.md, People among people: how early people change course, how much room they keep, how head and body turn into a curve, with links and what could not be read."]
+   ]
+  }
+ }
+}
