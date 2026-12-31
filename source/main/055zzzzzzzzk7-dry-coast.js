@@ -175,6 +175,45 @@ const DRY16 = HH.dryCoast16 = (() => {
 
   /* the yellow "broom" of the scatter (012) is not made any more */
   { let seen = null; const was = scatterBuild82; scatterBuild82 = function () { const r = was.apply(this, arguments); if (seen !== SC82.items && SC82.items) { const keep = q => q.k !== 'broom'; SC82.items = SC82.items.filter(keep); for (const g of SC82.grid.values()) g.items = g.items.filter(keep); seen = SC82.items; } return r; }; }
+  /* ---------- 6. which tree stands where on this coast (docs/research/DRY-COAST.md, "Which trees belong") ---------- */
+  const TH = (x, z) => x < 0 || z < 0 || x >= SX || z >= SZ ? 0 : terrainHeights[x + z * SX];
+  /* how the ground lies round a tree: the steepest step beside it, how many of the 49 squares round it are sea, and how much higher the land is than the tree (a valley) */
+  const lie = (x, z) => { const X = floor(x), Z = floor(z), h = TH(X, Z), o = { h, a: h - SEA, step: 0, drop: 0, wet: 0, sunk: 0 }; for (let b = -3; b <= 3; b++) for (let a = -3; a <= 3; a++) { const g = TH(X + a, Z + b); if (g <= SEA) o.wet++; if (abs(a) < 2 && abs(b) < 2) { o.step = max(o.step, abs(g - h)); o.drop = max(o.drop, h - g); } } for (const [a, b] of [[6, 0], [-6, 0], [0, 6], [0, -6], [4, 4], [-4, -4], [4, -4], [-4, 4]]) o.sunk += (TH(X + a, Z + b) - h) / 8; return o; };
+  const T7 = M.trees = { on: !/[?&]coasttrees=off\b/.test(location.search), palm: 0, tama: 0, dragon: 0 };
+  if (T7.on && typeof islandSp119 === 'function') {
+    const was = islandSp119, wrong = tr => { const a = was(tr), b = islandSp119(tr); return a !== b; }; islandSp119 = function (tr) {
+      const sp = was.apply(this, arguments); if (sp !== 'dragon' && sp !== 'palm119' && sp !== 'tama16') return sp; const L = lie(tr.x, tr.z), d = seaAt(tr.x, tr.z), r = hash81(floor(tr.x * 3), floor(tr.z * 3), 2430), Z = zone119(tr.x, tr.z), other = () => Z.alt < 900 || d < 36 ? 'sabina119' : Z.wet > .55 ? 'heath' : 'islpine';
+      if (sp === 'dragon') { if (r < .26 && !L.wet) return sp; T7.dragon++; return other(); }
+      if (sp === 'palm119') { /* [S] wet valley floors, not in the sea wind */ if (L.sunk > -.4 && L.step < 3 && L.drop < 3 && !L.wet && (Z.ravine || L.sunk > .5 || Z.wet > .5 && L.step < 2)) return sp; T7.palm++; return L.a <= 7 && d < 26 && L.step < 2 ? 'tama16' : other(); }
+      if (L.a <= 8 && L.drop < 3) return sp; T7.tama++; return other(); };
+    /* nothing with a trunk stands on a rock that the surf washes over, nor on the edge of a cliff straight above it. And the dry coast is open: of the trees that stood where their kind does not grow, two in three are not replaced, else half the island would be juniper. What people planted stays */
+    const bare = T => { if (T.planted || T.sacred81 || T.fell) return false; if (seaAt(T.x, T.z) > 12) return false; const L = lie(T.x, T.z); return L.wet >= 12 || L.a < 2 || L.drop >= 4; }, open = T => !T.planted && !T.sacred81 && !T.fell && hash81(floor(T.x * 3), floor(T.z * 3), 2433) < .66 && wrong(T);
+    const gen = generate; generate = function () { const r = gen.apply(this, arguments); try { for (let t = treeCanopies.length - 1; t >= 0; t--) if (bare(treeCanopies[t]) || open(treeCanopies[t])) { grdFellTree(t); M.felled++; } } catch (e) { bad('trees', e); } return r; };
+  }
+
+  /* ---------- 7. what the sea leaves (jallo): on the line of the highest water, never more than a piece or two together; at each sea cave one ---------- */
+  if (HH.loose16 && HH.loose16.also) HH.loose16.also.push(stand => {
+    M.drift = 0; const got = [], lay = (k, x, z, key, yaw) => { for (const g of got) if (hypot(g[0] - x, g[1] - z) < 7) return false; if (stand('drift' + k, x, z, key, { yaw }) < 0) return false; got.push([x, z]); M.drift++; return true; };
+    const tide = (x, z) => { const h = TH(x, z), d = seaAt(x + .5, z + .5); return h === SEA + 1 && d >= 2 && d < 6 && world[IDX(x, h, z)] === SAND; };
+    if (typeof TC112 !== 'undefined') for (const c of TC112.caves) if (c.sea && !c.river) { let b = null; for (let k = 1; k < 9; k++) for (let s = -4; s <= 4; s++) { const x = floor(c.mx + c.dx * -k + c.dz * s), z = floor(c.mz + c.dz * -k + c.dx * s); if (tide(x, z)) { const e = hash81(x, z, 2441); if (!b || e < b[0]) b = [e, x, z]; } } if (b) lay(0, b[1] + .5, b[2] + .5, 'dw' + b[1] + ',' + b[2], b[0] * 40); }
+    for (let z = 3; z < SZ - 3 && M.drift < 30; z++) for (let x = 3; x < SX - 3; x++) { const r = hash81(x, z, 2440); if (r > .035 || !tide(x, z)) continue; if (lay(r < .010 ? 0 : 1, x + .5, z + .5, 'dw' + x + ',' + z, r * 900) && r > .024) stand('stick', x + .5 + .5, z + .5 - .4, 'ds' + x + ',' + z, { yaw: r * 300 }); } });
+
+  /* ---------- 8. what they are good for (the picking, the poultice and the bleeding gums are 055zzzzzzzzk5's) ---------- */
+  const V = HH.plantUses16; if (V && V.on && typeof GATHER119 !== 'undefined') try {
+    defI('sweetgum16', 'Sweet gum', 'food', { food: { hunger: 1, thirst: 1, hp: 0 }, stack: 20, desc: 'Milk of the sweet tabaiba, dried on a stone until it can be chewed. It does no harm, unlike the milk of its bitter sister, and it closes bleeding gums.' });
+    defI('verode16', 'Verode', 'mat', { stack: 20, desc: 'Fat grey joints full of juice. Never to be eaten. On a wound, with plant fibre, it does what salado does.' });
+    RECIPES.push({ out: 'poultice16', n: 1, need: { verode16: 2, fiber: 1 } }); if (!FOODS.includes('sweetgum16')) FOODS.push('sweetgum16');
+    { const old = iconURL, ART = { sweetgum16: [[4, 8, 5, 4, '#e6ddc4'], [8, 6, 4, 5, '#f2ebd8'], [5, 7, 3, 1, '#fbf7ea'], [6, 12, 6, 1, '#b7ab8c'], [10, 5, 2, 2, '#d8cdae']], verode16: [[7, 3, 3, 12, '#8d987a'], [6, 5, 1, 3, '#a7b193'], [10, 9, 1, 3, '#76805f'], [8, 4, 1, 1, '#4e4a38'], [8, 7, 1, 1, '#4e4a38'], [8, 10, 1, 1, '#4e4a38'], [8, 13, 1, 1, '#4e4a38'], [5, 1, 2, 3, '#6d8a4a'], [10, 1, 2, 3, '#7c9a55'], [7, 0, 2, 3, '#8aa960']] };
+      iconURL = function (id) { const q = ART[id]; if (!q) return old.apply(this, arguments); if (iconCache[id]) return iconCache[id]; const c = document.createElement('canvas'); c.width = c.height = 16; const g = c.getContext('2d'); for (const [x, y, w, h, k] of q) { g.fillStyle = k; g.fillRect(x, y, w, h); } return iconCache[id] = c.toDataURL(); }; }
+    /* whole: a bush does not go bald because somebody took a handful (k5 crops the small ones) */
+    Object.assign(GATHER119, { tadu: { verb: 'Tap sweet tabaiba', give: [['sweetgum16', 2]], days: 4, low: 1, whole: 1, msg: 'White milk runs down the cut. It is sweet, and dries to a gum one can chew.', col: [.92, .90, .82] }, vero: { verb: 'Cut verode', give: [['verode16', 2]], days: 5, low: 1, whole: 1, msg: 'The joint snaps like a radish, full of juice. For wounds, never for the mouth.', col: [.55, .62, .46] }, reta: { verb: 'Break broom switches', give: [['stick', 2]], days: 3, low: 1, whole: 1, msg: 'Thin dry switches. Nothing burns hotter in an oven.', col: [.55, .56, .38] } }); V.kinds.push('tadu', 'vero', 'reta');
+    /* the milk runs while there is sap: not from a bush in its bare months */
+    const GIVES = { tadu: s => s < 6, vero: () => true, reta: () => true }, NM = F.sp.map(p => GIVES[p.k] ? p.k : ''), RAD = { tadu: 1.0, vero: .75, reta: .95 };
+    const was = V.near; V.near = () => { const g = was.apply(V, arguments); if (P.inWater || typeof riding === 'function' && riding()) return g; const N = F.near16; if (!N) return g; let b = g, bd = g ? hypot(g.x - P.x, g.z - P.z) : 9; const fx = -sin(P.yaw || 0), fz = -cos(P.yaw || 0);
+      for (let j = 0; j < N.n; j++) { const k = NM[N.k[j]]; if (!k || !GIVES[k](N.s[j])) continue; const dx = N.x[j] - P.x, dz = N.z[j] - P.z, d = hypot(dx, dz) || .01, e = max(.3, d - RAD[k] * .7); if (d > RAD[k] + 1.0 || e >= bd || d > .5 && (dx * fx + dz * fz) / d < .35) continue; const id = 'shp:' + k + ':' + F.keyAt(N.c[j]); if (gone119({ id })) continue; bd = e; const t = min(1, RAD[k] * .7 / d); b = { id, kind: k, x: N.x[j] - dx * t, z: N.z[j] - dz * t, obj: { i: N.c[j], w: N.k[j] } }; } return b; };
+    { const was = eat; eat = function (h) { const n = h && h.id === 'sweetgum16' ? have('sweetgum16') : -1, r = was.apply(this, arguments); try { if (n > 0 && (isCreative() || have('sweetgum16') < n)) V.fresh(4); } catch (e) { bad('eat', e); } return r; }; }
+  } catch (e) { bad('uses', e); }
+
   /* for whoever changes a picture or a model with the studio open */
   M.again = () => { if (M.tex) gl.deleteTexture(M.tex); M.tex = null; M.tried = M.ok = false; M.err = null; const r = G.again(); return bake() && r; };
   return M;
