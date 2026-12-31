@@ -1595,7 +1595,7 @@ vec3 g9black(G9Q vec3 w,float nr,float hi){vec4 s1=sfS(w.xz*.19),s2=sfS(w.zx*.83
  return c;}
 /* the resort beach of 2026 (054i; docs/SHORE.md, "Pale sand"). [S] Las Teresitas, 1973: 270,000 tonnes shipped from the Sahara over black sand and stones. Read from pictures taken there: fine and even, pink beige when dry, orange brown when damp
    or in a low sun; nine grains in ten are clear or milky quartz, the rest amber with rust and a few black; the island's own dark sand comes up through it in smears, trodden all over, no dunes and no long ripples */
-vec3 g9gold(G9Q vec3 w,float nr){vec4 s1=sfS(w.xz*.23),s2=sfS(w.zx*.91+.37);float hi=smoothstep(uG9Sea+.5,uG9Sea+1.6,w.y);vec3 c=mix(vec3(.37,.215,.125),mix(vec3(.55,.385,.265),vec3(.63,.455,.325),smoothstep(.25,.75,g9f(w.xz*.21))),hi);
+vec3 g9gold(G9Q vec3 w,float nr){vec4 s1=sfS(w.xz*.23),s2=sfS(w.zx*.91+.37);float hi=smoothstep(uG9Sea+.5,uG9Sea+1.6,w.y);vec3 c=mix(vec3(.37,.215,.125),mix(vec3(.40,.275,.215),vec3(.46,.322,.255),smoothstep(.25,.75,g9f(w.xz*.21))),hi);
  c*=(.82+.36*s1.b)*(.86+.28*s2.b);c=mix(c,c*vec3(.52,.55,.60),smoothstep(.60,.86,g9f(w.xz*vec2(.31,.47)+9.))*.45);c*=g9lit((s1.rg*2.-1.)*mix(.10,.30,hi)+(s2.rg*2.-1.)*mix(.08,.22,hi)*nr);
  float ns=nr*(1.-smoothstep(1.4,4.2,vD));if(ns>.01){float a=g9h(floor(w.xz*310.)*.37),b=g9h(floor(w.xz*170.)*.61+7.);c*=1.+((a-.5)*.44+(b-.5)*.30)*ns;c=mix(c,c*(b>.90?vec3(1.10,.74,.46):b<.035?vec3(.22,.22,.24):b>.80?vec3(1.22,1.24,1.26):vec3(1.)),ns*.8);}
  vec2 wp=vec2(-uG9Wd.y,uG9Wd.x);float st=g9n(vec2(dot(w.xz,uG9Wd)*1.6-uG9T*2.2,dot(w.xz,wp)*7.));c+=vec3(.10,.08,.06)*smoothstep(.66,.94,st)*uG9Wn*nr*hi;return c;}
