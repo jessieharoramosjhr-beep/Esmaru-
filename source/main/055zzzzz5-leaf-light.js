@@ -126,7 +126,7 @@ const LEAFMAIN16 = cloud => `void main(){
  vec3 V=uL116Cam-vL116W;float D=vMo.w;vec3 dX=dFdx(vL116W),dY=dFdy(vL116W);vec2 ux=dFdx(vUv.xy),uy=dFdy(vUv.xy);
  V/=max(length(V),.001);vec3 F=cross(dX,dY);F/=max(length(F),1e-9);if(dot(F,V)<0.)F=-F;float ed=on?dot(F,V):1.;
  /* a spray seen from its edge would show as a line, and one against the lens as a wall: both thin away */
- if(t.a<.5+.42*max(uEg,0.)*smoothstep(.3,.07,ed)+.55*step(-.5,uEg)*smoothstep(1.4,.5,D))discard; /* but a spine (uEg -1) stays however close you put your eye */
+ if(t.a<.5+.42*max(uEg,0.)*smoothstep(.3,.07,ed)+.55*step(-.5,uEg)*smoothstep(1.4,.5,D)+.5*step(uEg,-1.5)*step(.25,vUv.x)*step(.125,vUv.y)*step(vUv.y,.375)*smoothstep(.40,.12,ed))discard; /* but a spine (uEg -1) stays however close you put your eye */
  /* colour: the sheet, this tree's own shade of green, this spray's age, the season */
  float dr=vK.y;vec3 al=t.rgb*t.rgb*.86*uLm.w*vTi.rgb;al*=mix(vec3(.9,.97,.92),vec3(1.1,1.03,.95),vMo.z)*mix(1.1,.9,fract(dr*5.7+vK.z*2.3));
  float lu=dot(al,vec3(.3,.59,.11));al=mix(al,uYg.rgb*(.25+lu*4.2/uLm.w),(1.-smoothstep(uYg.w*.4,uYg.w+.02,dr))*.62*step(.001,uYg.w));
