@@ -34,6 +34,14 @@ HH.underBank16 = (() => {
     for (let k = 0; k + 31 < V.length; k += 32) { const y = V[k + 1]; if (V[k + 9] !== y || V[k + 17] !== y || V[k + 25] !== y) continue; const x = Math.min(V[k], V[k + 8], V[k + 16]), z = Math.min(V[k + 2], V[k + 10], V[k + 18]); if (t[x + z * SX] !== y) continue;
       for (let q = k; q < k + 32; q += 8) { V[q + 1] = M.lift(V[q], V[q + 2], mean(V[q], V[q + 2], y)); V[q + 3] = -1; V[q + 4] = gEnc(V[q], V[q + 2], 0, 0); if (V[q + 5] < .8) V[q + 5] = .8; if (V[q + 7] < .8) V[q + 7] = .8; } }
   } catch (e) { M.err = String(e && e.message || e); } return r; }; }
+  /* the small stones baked into a piece of ground (000) were laid by the corners of the land; where a rock face is carved (055zzzzzl) the ground that is drawn lies lower, and they hung before it, up to 1.3 m.
+     Once the piece is finished each is let down until its lowest side touches; on an edge too steep for it, it goes into the rock. Worked out once with the piece, nothing per picture. */
+  { const was = meshChunk; meshChunk = function (c) { const r = was.apply(this, arguments); try { const D = c._dv, at = HH.rooted16 && HH.rooted16.at; if (!D || !at) return r; const L = crownV.length / 6 * 10, C = DECO_COL.rock, x1 = c.cx * CH + CH - .01, z1 = c.cz * CH + CH - .01, x0 = x1 - CH + .02, z0 = z1 - CH + .02; let n = 0;
+    for (let k = 0; k + L <= D.length; k += L) { const red = D[k + 6]; if (D[k + 9] || !(Math.abs(red - C[0][0]) < .002 || Math.abs(red - C[1][0]) < .002 || Math.abs(red - C[2][0]) < .002)) break;
+      let lo = 1e9, a = 1e9, b = -1e9, e = 1e9, f = -1e9; for (let i = k; i < k + L; i += 10) { const x = D[i], y = D[i + 1], z = D[i + 2]; if (y < lo) lo = y; if (x < a) a = x; if (x > b) b = x; if (z < e) e = z; if (z > f) f = z; }
+      const x = (a + b) / 2, z = (e + f) / 2, rx = (b - a) * .3, rz = (f - e) * .3; let g = at(x, z); if (g !== g) continue; for (let q = 0; q < 4; q++) { const h = at(Math.max(x0, Math.min(x1, x + (q === 0 ? rx : q === 1 ? -rx : 0))), Math.max(z0, Math.min(z1, z + (q === 2 ? rz : q === 3 ? -rz : 0)))); if (h < g) g = h; }
+      const d = g - .01 - lo; if (d >= 0) continue; n++; for (let i = k; i < k + L; i += 10) D[i + 1] += d; }
+    M.let = (M.let || 0) + n; } catch (e) { M.err = String(e && e.message || e); } return r; }; }
   /* ---------- what one stands on round a house ---------- */
   const MID = MID81 + .5;
   let HS = [], near = null, sig = 0, ver = -1; const STAIR = new Map(), SOD = new Map(); let body = 0;

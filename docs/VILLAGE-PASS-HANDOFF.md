@@ -28,7 +28,7 @@ Task 96 on [the work sheet](unfinished-work.md). Branch `claude/happy-thompson-z
 
 ## Stones on a slope
 
-Two sorts of stones lie about, and both hung in the air on slopes until 1.14.79. The larger loose ones (`SC82`, module 012) were seated in the slope, and then module 048, which wraps `gcValid82` later, put each back on top of the ground: a fix has to sit after the last module that writes the same value (now `055zzzzzzzs`). The small ones baked into the ground (000, `meshChunk`) were laid at the mean height of their square metre: on a slope that is up to half a metre off. Ask for the ground **where the thing lies**, not for its square. `PART=stones node tests/house-ground.cjs` looks at every one of both sorts near the village.
+Two sorts of stones lie about, and both hung in the air on slopes until 1.14.79. The larger loose ones (`SC82`, module 012) were seated in the slope, and then module 048, which wraps `gcValid82` later, put each back on top of the ground: a fix has to sit after the last module that writes the same value (now `055zzzzzzzs`). The small ones baked into the ground (000, `meshChunk`) were laid at the mean height of their square metre: on a slope that is up to half a metre off. Ask for the ground **where the thing lies**, not for its square. And where a rock face is carved the drawn ground lies lower than the land's corners say, so `055zzzzzzzs` lets each down once its piece of ground is finished: `HH.rooted16.at(x, z)` is the ground one sees. `PART=stones node tests/house-ground.cjs` looks at every one of both sorts near the village.
 
 ## Still to mend, seen in the pictures
 
