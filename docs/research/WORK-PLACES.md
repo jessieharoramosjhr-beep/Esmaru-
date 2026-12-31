@@ -46,4 +46,23 @@ Any drawing or excavation plan of an open-air work place at a Canary village. Ho
 | Quern | a basalt slab with a worn top on a goatskin, meal, spilled barley, the hand stone | the slab | a bowl of barley, a basket |
 | Herbs | a clay bowl on three stones, ash and dry leaves | the bowl | none |
 
-What to watch when another is added: everything is laid by `g(x, z)`, the ground at that spot, never by the height of the block; a thing drawn from both sides needs its two sides a few millimetres apart; a round sheet has no light of its own in its middle point.
+**Level ground first.** Nobody grinds barley on a slope. The village hands a workplace a square; if the ground there falls away by more than the work allows (a quern 24 cm across its place, a mat 26, clay 30, a carver 34, a hide 42), the most level free spot within four metres is taken, not on a path, not inside a house, not in the goats' pen and not beside another worker, and whoever works there goes along (`settle` in `055zzzzzzzzm`). Seven of the fifteen in Lisuna's village stand somewhere else for it. **[G]** the limits.
+
+**The stone on its way to the wall** is one of the wall's own stones, held between both palms against the belly, the back leaning a little against the weight. It hangs from the hands and not from the body, so it goes where they go and is set down with them. A stone carried so weighs ten to fifteen kilos **[G]**.
+
+What to watch when another is added: everything is laid by `g(x, z)`, the ground at that spot, never by the height of the block; a thing drawn from both sides needs its two sides a few millimetres apart; a round sheet has no light of its own in its middle point; what ends lower than half a metre is stepped over and a round top is climbed little by little, so a heap that should stop her needs upright sides in its shape; and ask for the banks round the houses first (`HH.underBank16.bank`), or the ground gives other heights on the first call than later.
+
+## What was felled, broken out or set down
+Logs, stones, coal, ore, sticks, saplings and goods lying about were one coloured box each until 31 December 2026, and so were the logs on her shoulder. They are things now (`HH.drop16`, `055zzzzzzzzn-dropped-things.js`):
+
+| Thing | What is made | Its size and weight [G] | Under her foot |
+|---|---|---|---|
+| Log | bark on, both ends cut across, the stub of a branch, a place where the axe took the bark | 94 cm, 17 cm through, about ten kilos of pine | rolls away across its own length and on down a slope; end on it stays |
+| Stone | the rock of the walls, three forms | 25 cm, about ten kilos | hardly shifts |
+| Coal | one large and three small broken pieces | a kilo | goes off a step |
+| Ore | a rusty broken lump | four kilos | shifts |
+| Stick | dry, forked | a few hundred grams | skitters and turns |
+| Sapling | earth round the root, leaves | two kilos | pushed aside |
+| Other goods | a skin tied up with cord | three kilos | pushed aside |
+
+A log lies along the slope with both ends on the ground. How they fall, and how they are found, taken up and saved, is as before.
