@@ -223,7 +223,7 @@ const FLO16 = HH.flowers16 = (() => {
   const draw = (k, r) => { const L = TAB[k]; for (let i = 0; i < L.length; i += 2) if (r <= L[i]) return L[i + 1]; return L[L.length - 1]; };
 
   /* ---------- 4. the meshes, made the first time each is drawn ---------- */
-  PLANT16.flo = Object.assign({}, PLANT16.grass, { g: 1.16, eg: -1, mv: [0, 1, 0, .5], ls: [.85, .07, 16, .10], ln: .6, sp: .06, dry: '#8a7a55' }); WKEY16.flo = 'grass';
+  PLANT16.flo = Object.assign({}, PLANT16.grass, { g: 1.08, eg: -2, mv: [0, 1, 0, .5], ls: [.5, .07, 16, .10], ln: .6, sp: .06, dry: '#8a7a55' }); WKEY16.flo = 'grass';
   const NM = [], Q = []; const def = (name, H, give, lv, fn) => { ib82Def(name, () => {}, { sway: .12, H, yaw: true, push: [give, .55, max(.12, H), .35] }); const m = IB82.M[name]; m.leaf16 = { key: 'flo', base: name, lv, rec: null, sheet: M }; m.build = s => { try { fn(s); } catch (e) { M.err = M.err || name + ' ' + String(e && e.stack || e).slice(0, 300); } if (!s.V.length) corner16(s, [0, 0, 0], U16, 0, 0, 0, 1, 0, 1, 0), corner16(s, [0, 0, 0], U16, 0, 0, 0, 1, 0, 1, 0), corner16(s, [0, 0, 0], U16, 0, 0, 0, 1, 0, 1, 0); leaf16Sort(m, s); }; return (IB82.q[name] = { n: 0, d: new Float32Array(12 * 32) }); };
   for (const p of SP) { NM.push([]); for (let st = 0; st < 3; st++) for (let l = 0; l < 2; l++) { const n = 'flo16' + p.k + st + (l ? 'M' : ''); NM[p.i].push(n); Q.push(def(n, p.H, p.give, l, s => PL[p.k](s, l, st))); } }
   const QF = def('flo16farL', 1, .2, 2, s => { for (let k = 0; k < 3; k++) fc(s, 'far', [0, 0, 0], U16, [cos(k * 1.0472), 0, sin(k * 1.0472)], 1, { n: U16, nk: .7, s0: .85, s1: 1, w0: .2, w1: .4, ph: k * .3 }); });
