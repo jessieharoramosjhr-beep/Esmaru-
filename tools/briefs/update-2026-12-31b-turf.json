@@ -1,0 +1,69 @@
+{
+ "label": "E S M A R U   /   31 DECEMBER 2026   •   THE GROUND ROUND THE HOUSES",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "The ground round a house",
+   "sections": [
+    [
+     "Turf to the wall",
+     "The meadow runs up to the stones. The same earth, the same blades, no ring and no edge. Nothing of a house's surroundings is painted on: if it looks like grass, it stands and moves.",
+     "qa/turf/1-behind-the-reed-house.jpg"
+    ],
+    [
+     "Where the roof drips",
+     "Rain falls off a turf roof along one line. There the grass is thinner and small gravel lies washed clean, half in the earth.",
+     "qa/turf/7-where-the-roof-drips.jpg"
+    ],
+    [
+     "Before the door",
+     "Bare earth from many feet. Beside the door the turf slopes down to the lane; it is never cut like a wall.",
+     "qa/turf/3-beside-the-door.jpg"
+    ],
+    [
+     "Where a wall has fallen",
+     "Loose brown earth slides out of the gap. Grass comes in from its edges."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Walking up to a house",
+   "sections": [
+    [
+     "Feet on the turf",
+     "She walks up the bank to the stones at her own pace, on any side of any stone house. Her feet are on the grass that is drawn, and the wall stops her where it stands."
+    ],
+    [
+     "Nothing new to press",
+     "No button has changed."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Ground belongs to the ground",
+   "sections": [
+    [
+     "File",
+     "source/main/055zzzzzzzzj-turf-to-the-wall.js (HH.yard16, ?yards=off). Research: docs/research/YARDS.md."
+    ],
+    [
+     "The rule",
+     "Earth and grass that belong to a building are drawn with the land (meshChunk) and written into c.root16, never into the building's mesh. Then grass, tracks, plants, stones and wet follow by themselves."
+    ],
+    [
+     "One number for two askers",
+     "What is drawn (HH.yard16.bank) and what one stands on (HH.underBank16.bank) use the same height, up to the wall. A cap that was right for the old picture let feet sink 39 cm into the new turf; the test found it."
+    ],
+    [
+     "Cost",
+     "0.7 ms on a piece of ground that takes 7 ms to build, and nothing from picture to picture. The house loses about as many triangles as the ground gains."
+    ],
+    [
+     "Test",
+     "node tests/turf-to-the-wall.cjs, PART=land,feet,grass,cost,pad,look."
+    ]
+   ]
+  }
+ }
+}

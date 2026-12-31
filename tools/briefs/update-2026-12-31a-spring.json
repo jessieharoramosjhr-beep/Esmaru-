@@ -1,0 +1,77 @@
+{
+ "label": "E S M A R U   /   31 DECEMBER 2026   •   THE SPRING",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "What a spring looks like",
+   "sections": [
+    [
+     "Where the water comes from",
+     "Hard basalt lies on a red layer that an old lava flow baked. The water runs out between the two. So: broken grey blocks above, a dark hollow of red earth below, and a thread of water as thick as a finger.",
+     "qa/spring/1-by-day.jpg"
+    ],
+    [
+     "Water you see through",
+     "The pool is clear. One sees pebbles and silt on its floor, darker where it is deeper; the sky and the rock lie on it only when one looks across. The sun breaks up into small points on the rings.",
+     "qa/spring/3-looking-in.jpg"
+    ],
+    [
+     "Wet and dry",
+     "Where water runs the rock is almost black and shines. Moss sits in cushions within reach of the splash, maidenhair hangs under the lip in the shade. A metre away the rock is grey and dry."
+    ],
+    [
+     "At night",
+     "The water takes the light of the nearest fire, and a little of the stars. It is never a black hole.",
+     "qa/spring/6-at-night.jpg"
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "A spring you can wade into",
+   "sections": [
+    [
+     "The pool",
+     "It is sunk about a foot into the ground. She walks in and out on every open side, and her feet splash and make rings. The rock behind it stops her."
+    ],
+    [
+     "What you do there",
+     "Drink, wash, fill a jug, draw water, as before. It is called The Spring now, and there is no Enter button any more: nobody goes inside a spring."
+    ],
+    [
+     "The year",
+     "It runs full after rain and thin when the ground is dry. It never stops."
+    ],
+    [
+     "Nothing new to press",
+     "No button has changed."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "The spring: how the ground is opened",
+   "sections": [
+    [
+     "File",
+     "source/main/055zzzzzzzzi-spring.js (HH.spring16, ?spring=off). Research: docs/research/SPRINGS.md."
+    ],
+    [
+     "A hole in the ground",
+     "Three things have to agree: what is drawn (squares of the ground drawn again in small pieces, meshChunk), what one stands on (terrainPatch111 let down, and a floor in HH.solid16.more), and what grows there (rooted16.foot, floraPlan119, scatterBuild82, l116EdgeBuild, worn16)."
+    ],
+    [
+     "Land that comes up to something",
+     "HH.underBank16.land: a list of functions that say how high the corners of the land have to be at least."
+    ],
+    [
+     "Who painted this?",
+     "node tools/place/bench.cjs --to 8940 --who .4,.35 names the code behind a point of the picture. The turf bank of the house next door ran through the pool; this found it."
+    ],
+    [
+     "Test",
+     "node tests/spring.cjs, PART=ground,land,walk,cost,look."
+    ]
+   ]
+  }
+ }
+}

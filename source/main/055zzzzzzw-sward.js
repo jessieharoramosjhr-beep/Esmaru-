@@ -30,11 +30,11 @@ HH.sward16 = (() => {
     const V = W.V, r0 = hash81(cx, cz, 1601), r1 = hash81(cx, cz, 1602), r2 = hash81(cx, cz, 1603), x = (cx + .06 + .88 * r0) * W.C, z = (cz + .06 + .88 * r1) * W.C, X = Math.floor(x), Z = Math.floor(z); V[o + 4] = V[o + 5] = V[o + 6] = 0; V[o] = x; V[o + 2] = z;
     const w0 = IB82.swept; if (w0 && w0.on && (x - w0.x) * (x - w0.x) + (z - w0.z) * (z - w0.z) < w0.r2) return;   /* ground people have cleared to sit on: at the birthday supper it stood up through the mat and hid the food (28 Dec) */
     if (flat.on) { const a = x - flat.x, c = z - flat.z, l = a * flat.dx + c * flat.dz, q = a * flat.dz - c * flat.dx; if (l * l < flat.l * flat.l && q * q < flat.w * flat.w) return; }   /* a hide spread out on it */
-    if (X < 2 || Z < 2 || X > SX - 3 || Z > SZ - 3) return; const g = groundY(X, Z); if (g < SEA + 1) return; const b = world[IDX(X, g, Z)]; if (b !== GRASS || get(X, g + 1, Z)) return;
+    if (X < 2 || Z < 2 || X > SX - 3 || Z > SZ - 3) return; const g = groundY(X, Z); if (g < SEA + 1) return; const b = world[IDX(X, g, Z)], sod = HH.yard16 && HH.yard16.on && HH.yard16.turf(x, z);   /* the bank against a house is turf, whatever block lies in it */ if (!sod && (b !== GRASS || get(X, g + 1, Z))) return;
     const A = G119.A, B = G119.B; let wet = .5; if (A && B) { const i = (X + Z * SX) * 4; if (A[i] > 90 || A[i + 1] > 90 || A[i + 2] > 110 || A[i + 3] > 110 || B[i] > 110 || B[i + 2] > 110 || G119.C && G119.C[i + 1] > 60) return; wet = B[i + 3] / 255; }
     if (typeof roadG !== 'undefined' && roadG[X + Z * SX]) return;
     const D = HH.worn16 && HH.worn16.data, worn = typeof worn82 === 'function' ? worn82(x, z) / 255 : 0; const T = HH.rooted16, y = T.at(x, z); if (y !== y) return -1; if (!T.foot('edgeg1160', x, y, z, 1)) return;   /* the ground as it is drawn (055zzzzzs); -1: not drawn yet, ask again */
-    const y1 = T.at(x + .3, z), y2 = T.at(x, z + .3); if (y1 !== y1 || y2 !== y2) return; const st = Math.hypot(y1 - y, y2 - y) / .3; if (st > 1.1) return;
+    const y1 = T.at(x + .3, z), y2 = T.at(x, z + .3); if (y1 !== y1 || y2 !== y2) return; const st = Math.hypot(y1 - y, y2 - y) / .3; if (st > (sod ? 1.7 : 1.1)) return;
     const pv = gn(x * .13, z * .13) * .6 + gn(x * .37 + 8, z * .37 + 8) * .4, dry = Math.max(.08, Math.min(.84, ss(.62, .3, wet) * .7 + (G119.dry ?? .3) * (.35 + .7 * (1 - wet)) + .04 + (pv - .5) * .85));
     /* bare earth where the shader has it, and where people walk */
     const bare = ss(.6, .82, gn(x * .61 + 21, z * .61 + 21) * .72 + .15 + .16 * (dry - .35)), full = (1 - .9 * bare) * (1 - ss(.10, .42, worn)); if (r2 > full * 1.15) return;

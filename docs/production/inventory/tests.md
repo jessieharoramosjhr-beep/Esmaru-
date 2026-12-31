@@ -246,6 +246,7 @@
 | [tests/smoke.cjs](../../../tests/smoke.cjs) | 6299 |
 | [tests/smooth-frame.cjs](../../../tests/smooth-frame.cjs) | 8502 |
 | [tests/spoken-pages.cjs](../../../tests/spoken-pages.cjs) | 9284 |
+| [tests/spring.cjs](../../../tests/spring.cjs) | 13938 |
 | [tests/standing.cjs](../../../tests/standing.cjs) | 16559 |
 | [tests/start-and-save.cjs](../../../tests/start-and-save.cjs) | 14057 |
 | [tests/step-clock.js](../../../tests/step-clock.js) | 2791 |
@@ -283,6 +284,7 @@
 | [tests/tree-frames.js](../../../tests/tree-frames.js) | 427 |
 | [tests/true-light.cjs](../../../tests/true-light.cjs) | 25370 |
 | [tests/trunk-slide.cjs](../../../tests/trunk-slide.cjs) | 3745 |
+| [tests/turf-to-the-wall.cjs](../../../tests/turf-to-the-wall.cjs) | 14100 |
 | [tests/two-steps-out.cjs](../../../tests/two-steps-out.cjs) | 22091 |
 | [tests/two-taps.cjs](../../../tests/two-taps.cjs) | 2046 |
 | [tests/unseen-bodies.cjs](../../../tests/unseen-bodies.cjs) | 14090 |
