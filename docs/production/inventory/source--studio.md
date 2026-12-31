@@ -6,8 +6,8 @@
 |---|---:|
 | [source/studio/01-shot.js](../../../source/studio/01-shot.js) | 68204 |
 | [source/studio/02-matter.js](../../../source/studio/02-matter.js) | 75124 |
-| [source/studio/03-light.js](../../../source/studio/03-light.js) | 46505 |
-| [source/studio/04-world.js](../../../source/studio/04-world.js) | 36642 |
+| [source/studio/03-light.js](../../../source/studio/03-light.js) | 46629 |
+| [source/studio/04-world.js](../../../source/studio/04-world.js) | 36746 |
 | [source/studio/05-lens.js](../../../source/studio/05-lens.js) | 10277 |
 | [source/studio/05b-tape.js](../../../source/studio/05b-tape.js) | 25808 |
 | [source/studio/05c-freeze.js](../../../source/studio/05c-freeze.js) | 17602 |
@@ -31,3 +31,8 @@
 | [source/studio/16-touch.js](../../../source/studio/16-touch.js) | 12867 |
 | [source/studio/17-paint.js](../../../source/studio/17-paint.js) | 19686 |
 | [source/studio/18-edit-scene.js](../../../source/studio/18-edit-scene.js) | 11775 |
+| [source/studio/19-what.js](../../../source/studio/19-what.js) | 12943 |
+| [source/studio/20-sheet.js](../../../source/studio/20-sheet.js) | 6423 |
+| [source/studio/21-bench.js](../../../source/studio/21-bench.js) | 8021 |
+| [source/studio/22-floats.js](../../../source/studio/22-floats.js) | 12706 |
+| [source/studio/23-check.js](../../../source/studio/23-check.js) | 14495 |

@@ -5,7 +5,7 @@
 | Path | Bytes |
 |---|---:|
 | [docs/briefs/.gitattributes](../../briefs/.gitattributes) | 28 |
-| [docs/briefs/Esmaru-v1.10-Development-Notes.pdf](../../briefs/Esmaru-v1.10-Development-Notes.pdf) | 9005434 |
+| [docs/briefs/Esmaru-v1.10-Development-Notes.pdf](../../briefs/Esmaru-v1.10-Development-Notes.pdf) | 9071173 |
 | [docs/briefs/Esmaru-v1.10-Game-Bible.docx](../../briefs/Esmaru-v1.10-Game-Bible.docx) | 8367013 |
 | [docs/briefs/Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf](../../briefs/Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf) | 6636836 |
 | [docs/briefs/Esmaru-v1.10-Language-Brief.pdf](../../briefs/Esmaru-v1.10-Language-Brief.pdf) | 2233673 |

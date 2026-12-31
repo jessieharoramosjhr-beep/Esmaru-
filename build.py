@@ -66,6 +66,19 @@ if '--release' in sys.argv:
             f.write_text(changed, encoding='utf-8', newline='')
     print(f'Build tag {old} -> {new}' if not same else f'Build tag {old} stays: nothing in the game has changed')
 
+# Where each file begins is marked while they are joined, and the marks are taken out again after the pressing: what is left is the game to the letter, and we know which stretch of it came from which file.
+def mark(q):
+    return f'\n"@@{q.relative_to(B).as_posix()}";\n'
+def unmark(text):
+    out, at, marks, n = [], 0, [], 0
+    for m in re.finditer(r'"@@(source/[\w./-]+)";?\n?', text):
+        out.append(text[at:m.start()])
+        n += m.start() - at
+        marks.append([n, m.group(1)])
+        at = m.end()
+    out.append(text[at:])
+    return ''.join(out), marks
+
 # 1. Join the main pieces in order into one readable script.
 parts = sorted((B / 'source/main').glob('*.js'))
 if not parts:
@@ -80,7 +93,7 @@ with open(joined, 'w', encoding='utf-8', newline='') as out:
         if '/*EDITS16*/' in text:   # what was changed in a scene without its code (055zzzzzzzy-scene-edits.js, docs/EDIT-A-SCENE.md)
             kept = D / 'studio/edits.json'
             text = re.sub(r'/\*EDITS16\*/.*?/\*END\*/', lambda m: json.dumps(json.loads(kept.read_text(encoding='utf-8')).get('edits', []), separators=(',', ':'), ensure_ascii=False) if kept.exists() else '[]', text, count=1)
-        out.write(text)
+        out.write(mark(p) + text)
 
 # 2. Compress whitespace only. Names are kept because hooks and QA look functions up by name.
 t = D / '.build.tmp'
@@ -91,13 +104,16 @@ try:
                     '--outfile=' + str(t)], check=True)
 finally:
     joined.unlink(missing_ok=True)
-s = t.read_text(encoding='utf-8')
-i = s.rfind('})();if(')
-if i >= 0:
-    s = s[:i] + '\n})();\n\nif(' + s[i + len('})();if('):]
-i = s.find(';const $=')
-if i >= 0:
-    s = s[:i] + ';\nconst $=' + s[i + len(';const $='):]
+s, main_marks = unmark(t.read_text(encoding='utf-8'))
+def broken(s, i, was, new):   # a line break or two put in, and the marks behind them moved along
+    if i < 0:
+        return s
+    for m in main_marks:
+        if m[0] > i:
+            m[0] += len(new) - len(was)
+    return s[:i] + new + s[i + len(was):]
+s = broken(s, s.rfind('})();if('), '})();if(', '\n})();\n\nif(')
+s = broken(s, s.find(';const $='), ';const $=', ';\nconst $=')
 t.write_text(s, encoding='utf-8')
 os.replace(t, D / 'hollow-hearth.js')
 print(f'Built game/hollow-hearth.js from {len(parts)} files in source/main/.')
@@ -119,16 +135,31 @@ if studio:
     (D / 'studio').mkdir(exist_ok=True)
     # Two files from the one source. studio.js is the makers' (only on a device with the key). photo.js is the players' Photo mode (Jessie, 30 Dec 2026: "don't add the stuff that can actually
     # change the game, just the photo stuff"): whole files are left out, and whatever stands behind `if (MAKER)` is cut out of the others, so it is not in what players are sent.
-    MAKERS = {'05d-last-minute.js', '06b-people.js', '07a-walk.js', '07b-stage.js', '11-scenes.js', '12-mission.js', '14-solid.js', '18-edit-scene.js'}
+    MAKERS = {'05d-last-minute.js', '06b-people.js', '07a-walk.js', '07b-stage.js', '11-scenes.js', '12-mission.js', '14-solid.js', '18-edit-scene.js', '19-what.js', '20-sheet.js', '21-bench.js', '22-floats.js', '23-check.js'}
     assert MAKERS <= {p.name for p in studio}, 'a file of the studio has another name now: see to it that players do not get it'
     whole = D / '.studio.tmp.js'
     for out, parts, more in (('studio.js', studio, ['--define:MAKER=true']), ('photo.js', [p for p in studio if p.name not in MAKERS], ['--define:MAKER=false', '--minify-syntax'])):
-        whole.write_text(''.join(p.read_text(encoding='utf-8') for p in parts), encoding='utf-8', newline='')
+        whole.write_text(''.join(mark(p) + p.read_text(encoding='utf-8') for p in parts), encoding='utf-8', newline='')
         try:
             subprocess.run([e, str(whole), '--minify-whitespace', '--legal-comments=none', '--charset=utf8', '--log-level=error', '--log-override:assign-to-constant=error', *more, '--outfile=' + str(D / 'studio' / out)], check=True)
         finally:
             whole.unlink(missing_ok=True)
+        pressed_text, marks = unmark((D / 'studio' / out).read_text(encoding='utf-8'))
+        (D / 'studio' / out).write_text(pressed_text, encoding='utf-8', newline='')
+        if out == 'studio.js':
+            studio_marks = (pressed_text, marks)
         print(f'Built game/studio/{out} from {len(parts)} files in source/studio/.')
+
+# 4c. Which stretch of the built game came from which file (game/studio/where.json): "What is this?" in the studio tells it with this (source/studio/19-what.js).
+def places(text, marks):
+    out, line, at = [], 1, 0
+    for i, name in marks:
+        line += text.count('\n', at, i)
+        at = i
+        out.append([line, i - (text.rfind('\n', 0, i) + 1) + 1, name])
+    return out
+if studio:
+    (D / 'studio/where.json').write_text(json.dumps({'main': places(s, main_marks), 'studio': places(*studio_marks)}, separators=(',', ':')), encoding='utf-8')
 
 # 5. The list the offline copy goes by (game/sw.js): every file of this build, a fingerprint of its content and its size.
 #    After everything else is written: a file whose fingerprint is not the listed one is never kept.
