@@ -186,7 +186,7 @@ HH.work16 = (() => {
       solid: g => [{ k: 'box', s: [.42, .26, .76], p: [0, g(0, -.08) + .08, -.08] }]
     }
   };
-  M.kinds = W; M.rock = rock;
+  M.kinds = W; M.rock = rock; M.tool = { push, rnd, cl, sm, sheet }; M.extra = [];   /* extra: places that are not somebody's piece of work and no prop: f(list, taken, free, rise) lays them down (055zzzzzzzzo) */
   /* the hand stone: a beach stone, long and flat, that two hands push to and fro (012 islDynamic82 lays it) */
   ib82Def('made16hand', s => T.lmp({ v: s.v.bind(s) }, { x: 0, y: 0, z: 0, rx: .092, ry: .052, rz: .175, seg: 14, ring: 9, sq: .92, rough: .07, seed: 4, col: q => STONE(.60 + vn82(q[0] * 9, q[1] * 9, q[2] * 9) * .16) }));
   /* the stone somebody carries to the wall (012 islDynamic82). It was a pale egg that hung before the hips while the hands were at the chest. A field stone now, between the two palms wherever they are: what the body did in the last picture says where
@@ -212,7 +212,7 @@ HH.work16 = (() => {
   /* the things of this island; looked through again when a piece is set down or taken up, and when the ground has changed */
   function list() {
     const now = performance.now(); if (ln === props.length && lv === worldVer && ls === SEED) return LIST; if (ls === SEED && ln === props.length && now < again) return LIST; again = now + 700; const moved = ln !== props.length || ls !== SEED; ln = props.length; lv = worldVer; ls = SEED;
-    if (moved) { LIST = []; AT.length = 0; M.moved = 0; if (HH.underBank16 && HH.underBank16.bank) HH.underBank16.bank(SX / 2, SZ / 2); /* asks for the banks round the houses to be known first: before that the ground gives other heights, and the places would lie elsewhere from one start to the next */ for (const p of props) if (W[p.tid] && p.t) { LIST.push(p); if (!p._wk16) try { settle(p); } catch (e) { bad(p.tid, e); } } for (const q of SLOTS) if (q.p && !LIST.includes(q.p)) free(q); }
+    if (moved) { LIST = []; AT.length = 0; M.moved = 0; if (HH.underBank16 && HH.underBank16.bank) HH.underBank16.bank(SX / 2, SZ / 2); /* asks for the banks round the houses to be known first: before that the ground gives other heights, and the places would lie elsewhere from one start to the next */ for (const p of props) if (W[p.tid] && p.t) { LIST.push(p); if (!p._wk16) try { settle(p); } catch (e) { bad(p.tid, e); } } for (const f of M.extra) try { f(LIST, AT, clear, rise); } catch (e) { bad('extra', e); } for (const q of SLOTS) if (q.p && !LIST.includes(q.p)) free(q); }
     let any = moved; for (const p of LIST) { const w = p._wk16 || (p._wk16 = { p, a: 0, g: null, key: '', slot: null, q: 0, v: 0, sun: 1, bl: 0 }), u = spotOf(p), a = p.visualYaw1 ?? (u ? atan2(u[0], u[1]) : p.rot * PI / 2), g = groundOf(p, a); let k = round(a * 50) + ''; for (let i = 0; i < 9; i++) k += ',' + round(g((i % 3 - 1) * .6, (floor(i / 3) - 1) * .6) * 60); w.sun = sunFrac(floor(p.cx), p.y + 1, floor(p.cz)); w.bl = blight[IDX(cl(floor(p.cx), 0, SX - 1), cl(p.y, 0, SY - 1), cl(floor(p.cz), 0, SZ - 1))] / 10; if (k !== w.key) { w.key = k; w.a = a; w.g = g; p.gy16 = p.y + (p.tid === 'quern81' ? g(0, -.08) : 0); if (w.slot) w.slot.stale = true; any = true; } }
     if (any) { bareAt(); HH.solid16.stale = true; if (HH.worn16 && HH.worn16.rebuild) HH.worn16.rebuild(); } return LIST;
   }
@@ -267,7 +267,7 @@ HH.work16 = (() => {
   if (HH.worn16) { const w = HH.worn16, old = w.extra; w.extra = function (put) { if (old) old.apply(this, arguments); for (const p of LIST) { const q = p._wk16; if (!q) continue; const cx = p.cx + sin(q.a) * .85, cz = p.cz + cos(q.a) * .85; for (let z = -1.5; z <= 1.5; z += .5) for (let x = -1.5; x <= 1.5; x += .5) { const v = 1 - hypot(x, z) / (1.25 + .3 * vn82(cx + x, 2, cz + z)); if (v > 0) put(cx + x, cz + z, round(215 * min(1, v * 1.5)), false); } } }; }
 
   /* ============================ what stops a body, and what lies loose beside it ============================ */
-  function open(p) { if (p._wf16) return; p._wf16 = 1; for (const [x, z] of propCells(p.t, p.x, p.z, p.rot)) for (let k = 0; k < p.t.hc; k++) { const i = IDX(x, p.y + k, z); if (pcell.get(i) === p) psolid[i] = 0; } }
+  function open(p) { if (p._wf16 || !p.t) return; p._wf16 = 1; for (const [x, z] of propCells(p.t, p.x, p.z, p.rot)) for (let k = 0; k < p.t.hc; k++) { const i = IDX(x, p.y + k, z); if (pcell.get(i) === p) psolid[i] = 0; } }
   /* two more of the village's things that stopped a body at the edge of a whole square: a panel of the goats' pen is as thin as its wattle and stands across the way out of the pen, and the jars in a house are three round pots (31 Dec 2026) */
   const ALSO = { wattle82: { a: p => V82.pen ? atan2(p.cx - V82.pen.x, p.cz - V82.pen.z) : 0, s: [{ k: 'box', p: [0, .54, 0], s: [1.12, 1.08, .12] }] }, jars81: { a: () => 0, s: [[-.15, -.10, .19, .60], [.21, .14, .17, .50], [.20, -.22, .14, .40]].map(q => ({ k: 'rod', p: [q[0], q[3] / 2, q[1]], s: [q[2], q[3] + q[2]] })) } }; M.also = ALSO;
   const SPF = new Float32Array(16); M.shapes = (L, make) => { for (const p of props) { const q = ALSO[p.tid]; if (!q || !p.t) continue; open(p); setTRS(SPF, p.cx, p.y, p.cz, q.a(p), 1, 1, 1); for (const s of q.s) L.push(make(s, SPF)); }
