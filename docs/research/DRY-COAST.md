@@ -68,5 +68,32 @@ It replaces the yellow "broom" of the scatter (`012`), a ball of green lumps tha
 ## What the sea leaves: *jallo*
 
 *Jallo* (*hallo*) is the islands' word for what the sea throws on a beach; people went *al jallo* to gather it, wood above all [S: [RAE, jallo](https://www.rae.es/tdhle/jallo), [RAE, hallo](https://www.rae.es/tdhle/hallo)].
-In the game: trunks and boughs without bark, silver grey, on the line of the highest water. They are loose: they roll, they float, and make firewood.
+In the game: trunks and boughs without bark, silver grey, on the line of the highest water. They are loose: they roll, they float, and make firewood: stand by a piece and press Y, a log gives five sticks and a branch two [G for the numbers]. A piece that was used is gone.
 **Gaps:** how much there was, and what the islanders of the 1400s did with it. [G] They used it: wood by the shore is rare on a dry coast.
+
+## What does not grow here
+
+| Plant | Where it grows | So in the game |
+|---|---|---|
+| Mocán (*Visnea mocanera*) | its most common habitat lies between 400 and 800 m [S: [Garajonay National Park](https://www.miteco.gob.es/en/red-parques-nacionales/nuestros-parques/garajonay/visita-virtual/flora/mocan.html)]; on Gran Canaria scattered along the north side [S: [Macaronesian Plants](https://www.macaronesian.org/en/show/mocan-mocanera-visnea-mocanera)] | the round mocán bushes are gone from the shore and from dry slopes; in damp ground from 200 m up they stay |
+| Bracken (*Pteridium aquilinum*) | edges and clearings of the monteverde, damp pine wood, the midlands [S: [Gobierno de Canarias](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Helechera), [MITECO](https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/inventarios-nacionales/iect_pteridium_aquilinum_tcm30-164097.pdf), [Garajonay](https://www.miteco.gob.es/ca/red-parques-nacionales/nuestros-parques/garajonay/visita-virtual/flora/helechera.html)] | only above 350 m of the game's height, where the ground is damp |
+
+**Gaps:** no source says in so many words that bracken is missing from the coast. How low the mocán comes down on Gran Canaria was not found either: the 200 m is a guess [G].
+
+## What they are good for, in play
+
+| Plant | Source | In the game |
+|---|---|---|
+| Sweet tabaiba | the milk does no harm and was dried and chewed (above) | *Tap sweet tabaiba* with Y while the bush is in leaf: sweet gum; chewed, it helps bleeding gums as fresh leaves do [G] |
+| Verode | on wounds (above) | *Cut verode*: two and some plant fibre make the same poultice as salado |
+| White broom | prized firewood (above) | *Break broom switches*: sticks |
+
+A bush keeps its look after a handful was taken: it is a bush, not a flower.
+
+## Their names
+
+Made from words the Keilan have, checked with `tools/keilan/check.cjs`, waiting for Jessie's yes: **masairoluu** (sweet-milk), **ahokosu** (bone-tree), **noisunliki** (white-flower). An islander who stands by one says its line.
+
+## Two faults of the light that were found here
+- **A dark band in the open sea off the south edge.** The picture of the island's shade (031, `uL116X`) holds the light of the fires in eight rows below the island's own. South of z 320 the sea read those rows as shade. `L116ZE` stops the reading at the last row of the island. Whoever puts something under a picture like that has to clamp every reader of it.
+- **The next headland as a white sheet.** The haze over land was mixed toward a pale grey, the sea's toward the colour of the sky at the horizon. `far16` (055zzzzz2) gives both the same air.

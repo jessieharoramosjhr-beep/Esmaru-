@@ -30,6 +30,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **aanvetan** | a breaker of the Keeping |  |
 | **aate** | dance |  |
 | **aho** | bone |  |
+| **ahokosu** | verode, the grey bush that grows joint on joint ("bone-tree"); waits for Jessie's yes | aho (bone) + kosu (tree) |
 | **aiko** | come |  |
 | **ainoltha** | orphan |  |
 | **ainul** | eye |  |
@@ -326,6 +327,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **malno** | deer | new root |
 | **mana** | no |  |
 | **masai** | sweet |  |
+| **masairoluu** | sweet tabaiba, the low grey bush by the sea whose milk does no harm ("sweet-milk"); waits for Jessie's yes | masai (sweet) + roluu (milk) |
 | **masothol** | freedom |  |
 | **mauhas** | canoe |  |
 | **mavathi** | a crumb | mavi (bread) + athi (seed): a bread seed |
@@ -392,6 +394,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **nitelmaan** | shrine |  |
 | **noinisthe** | friend |  |
 | **noisun** | white, pale |  |
+| **noisunliki** | white broom, whose switches make the best fire ("white-flower"); waits for Jessie's yes | noisun (white) + liki (flower), as in ulunliki, marigold |
 | **noka** | please |  |
 | **noku** | make |  |
 | **nokutolmi** | recipe | noku make + tolmi path |

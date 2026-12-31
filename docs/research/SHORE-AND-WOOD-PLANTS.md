@@ -10,7 +10,7 @@ anything and add anything."; "I would rather have quality over quantity because 
 
 | | Before | Now |
 |---|---|---|
-| Within 36 m of the sea | Canary pines, tree heaths, laurels, tufts of meadow grass on the sand | tamarisk, juniper, palm, dragon tree, tabaiba, cardón; no meadow on the beach |
+| Within 36 m of the sea | Canary pines, tree heaths, laurels, tufts of meadow grass on the sand | tamarisk, juniper, palm, dragon tree, sweet tabaiba, verode, white broom, cardón ([Dry coast](DRY-COAST.md)); no meadow on the beach |
 | Salt plants | none | sea lettuce, salado, sea lavender |
 | Pine wood | bare grass under the trees | jara (pink rockrose) under the pines, faya where the cloud reaches |
 

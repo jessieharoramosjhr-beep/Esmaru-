@@ -569,7 +569,7 @@ void main(){vec3 p=vP,n=normalize(vN);
  if(sdw>.001){ /* the sand floor: black basalt sand like the beach before it, coarse, with green grains of olivine and bits of shell (it was gold-grey until 31 Dec 2026; the islands' yellow beaches were shipped in, docs/SHORE.md); darker and glossy where the swash
     has wet it, rippled across the run of the water, a line of drift weed where the highest waves stopped */
   vec2 wd=normalize(vB.xz+vec2(1e-4,0.));vec3 nS=n0,cs;float wS;
-  cs=mix(vec3(.098,.092,.088),vec3(.128,.117,.106),vn(p*vec3(.7,0.,.7)))*(.86+.2*vn(p*vec3(1.3,0.,1.3)))*(.94+.08*vn(p*vec3(6.,0.,6.)));
+  cs=mix(vec3(.080,.077,.075),vec3(.106,.099,.092),vn(p*vec3(.7,0.,.7)))*(.86+.2*vn(p*vec3(1.3,0.,1.3)))*(.94+.08*vn(p*vec3(6.,0.,6.)));
   cs=mix(cs,vec3(.048,.046,.046),smoothstep(.5,.78,vn(p*61.))*aa(61.)*.6);cs=mix(cs,vec3(.20,.25,.12),smoothstep(.86,.92,vn(p*37.+9.))*aa(37.)*.5);
   cs=mix(cs,vec3(.50,.47,.42),smoothstep(.88,.93,vn(p*43.+5.))*aa(43.)*.4);
   float ph=dot(p.xz,wd)*78.+vn(p*vec3(3.,0.,3.))*6.,rp=smoothstep(.05,.4,vW)*aa(13.);
