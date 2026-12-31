@@ -42,6 +42,8 @@ Studio can record, drop or batch-attach voice files. In source/studio/07-scene.j
 
 - 2026-12-31 10:46 UTC · Saved the body, hair and gown sources with model briefs and inventory. The draw test now checks the actor, hair and clothes in the close shots. Story and both controller routes passed before the model change. Eagle Eye is running before the cast and replay checks.
 
+- 2026-12-31 10:48 UTC · 3148f01c. Eagle Eye passed all three levels, the save and page checks. Added notes to the crew, hands, eyes, clothing and phone work. Lab identifies both sisters and Soren. Waiting for draw, distance and wardrobe checks before the voiced replay.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
