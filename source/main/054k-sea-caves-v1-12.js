@@ -316,7 +316,7 @@ function* scCaveG112(c, rm, M, R) {
   const footK = ss => { for (let k = -10; k <= kF + 1; k += .25) if (solidKS(k, ss, g + 1.3)) return k - .1; return 1e9; };
   const placed = c.ladder ? [{ x: c.ladder.b0[0], z: c.ladder.b0[2], r: .9 }] : [];
   const bedOver = (p) => scBedT112(Math.floor(scBedU112(p[0], g + 2.5 + R() * 3, p[2])));
-  const nb = 5 + Math.floor(R() * 3); for (let i = 0, tries = 0; i < nb && tries < 60; tries++) { yield; const inside = i < nb * .55;
+  const nb = 5 + Math.floor(R() * 3); for (let i = 0, tries = 0; i < nb && tries < 60; tries++) { yield; const inside = i < nb * .55; if (!inside && !c.river) break; /* out on the beach lie the island's own stones (055zzzzzk rubble, the shingle): these had no shade from the cliff and stood there pale as cheese */
     const r = inside ? .25 + R() * .35 : .22 + R() * .38, /* small: a big slab in front of the mouth read as a dome from the sea */ sx = r * (1.1 + R() * .5), sz = r * (.8 + R() * .4), sy = r * (.35 + R() * .25), rh = Math.max(sx, sz) * 1.15;
     let k, s, yaw;
     if (inside) { k = kF + .8 + R() * (len - kF - 1.8); const sl = slAt(Math.max(kF, Math.min(len, k))), side = R() < .5 ? -1 : 1; if (sl.s1 - sl.s0 < 2 * rh + 1.6) continue;
@@ -329,7 +329,7 @@ function* scCaveG112(c, rm, M, R) {
     rm.mat = bedOver(p0) + 1; scBlock112(rm, p0[0], lo + sy * .3, p0[2], sx, sy, sz, yaw, inside ? .85 : 1, .3, 5, 5); rm.mat = 0; placed.push({ x: p0[0], z: p0[2], r: rh }); i++; }
   /* cobbles where the sea reaches: rounded and grey, ground smooth by the surf that throws them (they do the scouring) */
   const nc = 30 + Math.floor(R() * 24); for (let i = 0, tries = 0; i < nc && tries < 260; tries++) { if (!(tries & 3)) yield;
-    const k = kF - 4.5 + R() * 6.2, s = (R() - .5) * 9, r = .05 + R() * R() * .2, sx = r * (1 + R() * .4), sz = r * (.8 + R() * .3), sy = r * (.55 + R() * .3), rh = Math.max(sx, sz) * 1.1, inside = k > kF - .45, p0 = W(k, s, 0);
+    const k = kF - 4.5 + R() * 6.2, s = (R() - .5) * 9, r = .05 + R() * R() * .2, sx = r * (1 + R() * .4), sz = r * (.8 + R() * .3), sy = r * (.55 + R() * .3), rh = Math.max(sx, sz) * 1.1, inside = k > kF - .45, p0 = W(k, s, 0); if (!inside && !c.river) continue;
     if (inside) { const sl = slAt(Math.max(kF, Math.min(len, k))); if (s - rh < sl.s0 + .06 || s + rh > sl.s1 - .06) continue; } else if (footK(s - rh) < k + rh + .05 || footK(s + rh) < k + rh + .05) continue;
     const nearGully = gul && Math.abs(s - gul.s) < 1.7 && k < gul.k1 + .8;
     let lo = 1e9, hi = -1e9; for (const [ox, oz] of [[0, 0], [rh, 0], [-rh, 0], [0, rh], [0, -rh]]) { const gq = inside ? g + 1 : scGround112(p0[0] + ox, p0[2] + oz, g + 1); lo = Math.min(lo, gq); hi = Math.max(hi, gq); }
