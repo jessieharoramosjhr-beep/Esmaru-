@@ -36,12 +36,12 @@ vec3 wet16(vec3 c){L116Q vec3 w=vL116W,e=uL116Cam-w;for(int i=0;i<4;i++){L116Q v
  if(uWx.y>.02&&f>.01&&f<.62&&D<11.){L116Q vec2 g=(up>.5?w.xz:vec2(w.x+w.z,w.y))*19.;L116Q vec2 id=floor(g);vec2 o=fract(g)-.5-(vec2(wxh(id+3.1),wxh(id+7.7))-.5)*.6;float h=wxh(id),r=.13+.20*wxh(id+5.3);k=max(k,step(h,f*2.0)*smoothstep(r,r*.62,length(o)+(n-.5)*.10)*(1.-smoothstep(6.,11.,D)));}
  k*=WXK;vec3 q=c/(max(c.r,max(c.g,c.b))+.001)*.34;c*=mix(vec3(1.),vec3(.56)/(1.-.47*q),k);
  /* the film shines at a slant, more where it lies in the hollows */
- vec3 v=e/max(D,.01);float ce=clamp(dot(L116N,v),0.,1.),fr=.02+.98*pow(1.-ce,5.),s=k*smoothstep(.72,.22,n)*L116O;
+ vec3 v=e/max(D,.01);float ce=clamp(abs(dot(L116N,v)),0.,1.),/* rough things never mirror as a pane does, however flat one looks along them */fr=.02+.30*pow(1.-ce,4.),s=k*smoothstep(.72,.22,n)*L116O;
  c+=uL116F*wxS*fr*s*.42*(.35+.65*up);if(L116S>.02)c+=uL116C*L116S*s*pow(max(dot(L116N,normalize(v+uL116D)),0.),48.)*.55;
  wxK=k;
  /* snow lies on what looks up, above the line where it is cold enough */
  float sn=max(uWx.w,smoothstep(-1.5,3.5,w.y-uWxD.z+(n-.5)*5.));if(sn>.01){float y=smoothstep(.52,.80,up+(n-.5)*.36)*smoothstep(.02,.45,sn-(1.-n)*.5*(1.-sn));c=mix(c,(uL116F*.62+uL116C*L116S*max(dot(L116N,uL116D),0.)*.62)*wxS*vec3(.95,.97,1.),y);}
- return c;}
+ return c;}/* marks16 end */
 `;
 function l116Header(fol) {
   const N = L116.NL;
