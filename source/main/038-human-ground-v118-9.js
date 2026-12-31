@@ -565,10 +565,22 @@ vec3 g9gold(G9Q vec3 w,float nr){vec3 c=mix(vec3(.86,.69,.42),vec3(.74,.55,.32),
  vec2 wp=vec2(-uG9Wd.y,uG9Wd.x);float st=g9n(vec2(dot(w.xz,uG9Wd)*1.6-uG9T*2.2,dot(w.xz,wp)*7.));c+=vec3(.12,.1,.07)*smoothstep(.62,.92,st)*uG9Wn*nr;return c;}
 vec3 g9picon(G9Q vec3 w,float nr,float red){vec3 v=g9v(w.xz*9.);vec3 c=mix(vec3(.1,.065,.055),mix(vec3(.3,.15,.1),vec3(.48,.22,.12),red),v.z*v.z);
  c*=.7+.5*(1.-v.x);c*=mix(1.,.45,(1.-smoothstep(0.,.07,v.y))*nr);c=mix(c*.8,c,g9f(w.xz*.4));return c;}
-vec3 g9lava(G9Q vec3 w,float nr,float rp,float fd){float big=g9f(w.xz*.45);vec3 c=mix(vec3(.075,.07,.066),vec3(.24,.15,.1),smoothstep(.35,.85,big));
- float lump=g9f(w.xz*2.6+big*2.);float pit=g9n(w.xz*7.3);c*=.62+.65*lump;c=mix(c,vec3(.02,.018,.016),smoothstep(.62,.72,pit)*nr*.9);
- float ed=abs(g9n(w.xz*3.7)-.5);c=mix(c,vec3(.025),(1.-smoothstep(0.,.035,ed))*nr*.6);c+=vec3(.06,.05,.045)*smoothstep(.72,.9,lump)*nr;
- float li=smoothstep(.8,.86,g9f(w.xz*1.9+5.))*smoothstep(.4,.7,g9n(w.xz*11.));c=mix(c,vec3(.46,.49,.43),li*.55);
+/* malpaís (31 Dec 2026; docs/SHORE.md, "The old lava"). [S] A flow of this kind is covered with loose, rough, spiny clinkers over a dense inside (USGS, NPS); on the islands grey lichen settles on it first (Arafo's flow of 1705).
+   Read from pictures of Tenerife's malpaís: broken blocks from a fist to a head, faces and corners, charcoal to earth brown, one in ten ochre, now and then a red one; black holes between them and in places blown dust.
+   Before, it was smooth brown with black blots. tx: the rock picture, read outside of any branch */
+vec3 g9lava(G9Q vec3 w,float nr,float rp,float fd,vec4 tx){float big=g9f(w.xz*.31+2.),du=smoothstep(.50,.72,g9f(w.xz*.7+11.));
+ vec3 c=mix(vec3(.022,.019,.017),mix(vec3(.105,.079,.056),vec3(.165,.122,.083),g9n(w.xz*9.)),du*.9);
+ for(int k=0;k<3;k++){float s=k==0?21.:k==1?9.:4.1,on=k==0?1.-smoothstep(5.,13.,vD):k==1?1.-smoothstep(22.,48.,vD):1.;if(on<.01)continue;
+  G9Q vec2 p=w.xz*s+(k==0?13.7:k==1?5.1:0.),i=floor(p);vec2 f=fract(p);float bl=9.,id=0.;vec3 bn=vec3(0.,1.,0.);
+  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y));float q=g9h(i+g+7.1),q2=g9h(i+g+31.7);if(k==2&&q2>.42)continue;vec2 d=f-g-vec2(g9h(i+g),g9h(i+g+19.7))*.7-.15;
+   float an=q*6.28,ca=cos(an),sa=sin(an);vec2 e=vec2(d.x*ca+d.y*sa,d.y*ca-d.x*sa)/(.34+.26*q2);float a=e.x*(.86+.3*q2),b=e.x*-.5+e.y*.87,h=e.x*-.42-e.y*(1.06-.3*q),m=e.x*-1.05+e.y*.18,l=max(max(a,b),max(h,m));
+   if(l<bl){bl=l;id=fract(q*7.3+q2);vec2 o=l==a?vec2(1.,0.):l==b?vec2(-.5,.87):l==h?vec2(-.42,-.9):vec2(-.98,.18);float tp=smoothstep(.62,.50,l);vec2 t2=vec2(o.x*ca-o.y*sa,o.x*sa+o.y*ca);bn=normalize(vec3(mix(t2*1.15,vec2(g9h(i+g+3.3)-.5,g9h(i+g+5.9)-.5)*1.1,tp),1.).xzy);}}
+  float in1=(1.-smoothstep(.93,1.03,bl))*on;if(in1>.01){vec3 r=mix(vec3(.066,.061,.058),vec3(.135,.104,.080),smoothstep(.15,.85,id*.7+big*.5));r=mix(r,vec3(.190,.134,.086),step(.89,fract(id*13.7))*.75);r=mix(r,vec3(.150,.082,.060),step(.965,fract(id*29.3))*.75);
+   r*=(.55+.95*tx.b)*(.72+.56*g9n(w.xz*31.+id*9.));vec3 n=normalize(bn+vec3(tx.r-.5,0.,tx.g-.5)*.8+vec3(g9n(w.xz*43.+id*3.)-.5,0.,g9n(w.xz*43.+9.+id*5.)-.5)*.9*(1.-smoothstep(3.,10.,vD)));
+   if(nr>.05){float vs=g9n(w.xz*230.+id*40.)*.6+g9n(w.xz*97.+id*11.)*.4;r*=mix(1.,.50,smoothstep(.60,.74,vs)*(1.-smoothstep(1.2,5.,vD)))*mix(1.,1.18,smoothstep(.42,.26,vs)*(1.-smoothstep(1.2,5.,vD)));}
+   float li=smoothstep(.52,.70,g9n(w.xz*11.+id*17.)*.7+tx.b*.5)*step(.45,fract(id*5.1))*smoothstep(.35,.6,big)*bn.y;r=mix(r,vec3(.235,.236,.212),li*.55);
+   float lt=clamp(dot(n,L116Ld)/max(L116Ld.y,.26),0.,2.1);r*=mix(.70,.34+.66*lt,L116S)*mix(1.,.50,smoothstep(.60,1.,bl));c=mix(c,r,in1);}
+  else c*=mix(1.,.45,(1.-smoothstep(1.,1.35,bl))*on*.8);}
  if(rp>.02){float an=fd*6.2832;vec2 d=vec2(cos(an),sin(an)),pp=vec2(-d.y,d.x);float al=dot(w.xz,d),pe=dot(w.xz,pp);float lobe=fract(pe*.22+g9n(vec2(al*.08,pe*.05))*.6)-.5;
   float ar=sin((al-lobe*lobe*7.)*7.5+g9n(w.xz*1.4)*1.2);vec3 pr=vec3(.12,.115,.11)*(.8+.3*smoothstep(-.2,1.,ar));pr=mix(pr,vec3(.02),g9line(ar+.9,.12)*nr*.75);pr+=vec3(.07,.068,.065)*smoothstep(.8,1.,ar)*nr;
   pr=mix(pr,vec3(.03),g9line(abs(lobe)-.48,.02)*nr*.6);c=mix(c,pr,rp);}return c;}
@@ -665,7 +677,7 @@ vec3 ground(vec3 p,vec2 u){if(uG9On<.5){wornGate16=0.;vec3 c0=ground0(p,u);wornG
  G9Q vec2 uv=w.xz/float(SXF);vec4 A=texture2D(uG9A,uv),B=texture2D(uG9B,uv),C=texture2D(uG9C,uv);
  float nr=(1.-smoothstep(16.,46.,vD))*uG9Det;float sea=uG9Sea;float coast=1.-smoothstep(sea+.5,sea+5.,w.y);vec3 c;
  if(w.y<sea-.35&&sk<.5)c=g9bed(w,nr,C);
- else if(sk>.5)c=mix(gRk,g9lava(w,nr,0.,0.),A.a*.5);
+ else if(sk>.5){vec4 tx=sfR(w.xz*.9);c=gRk;if(A.a>.02)c=mix(c,g9lava(w,nr,0.,0.,tx),A.a*.5);}
  else{G9Q vec2 jq=w.xz+vec2(g9n(w.xz*.62)-.5,g9n(w.xz*.62+17.3)-.5)*1.3+vec2(g9n(w.xz*2.7+5.)-.5,g9n(w.xz*2.7+41.)-.5)*.35;float sdW=smoothstep(.38,.62,texture2D(uG9A,jq/float(SXF)).g+(g9n(w.xz*3.1+9.)-.5)*.2+(g9n(w.xz*8.3+23.)-.5)*.16*(.3+.7*nr));
   /* v1.12 every material's edge, not only the sand's, is read through the same jittered lookup and noise: the map is
      one value per block, so read straight its rock, grit, lava and pebble patches ended in lines along the block grid */
@@ -674,7 +686,7 @@ vec3 ground(vec3 p,vec2 u){if(uG9On<.5){wornGate16=0.;vec3 c0=ground0(p,u);wornG
   c=g9grass(w,nr,B.a)*(1.-.24*(1.-smoothstep(3.2,8.6,vD)));/* near you the blades stand by themselves (055zzzzzzw) and this is what lies in shade between them. Farther off it has to look like the same field: tufts a hand wide, their tips gone to straw */
   {float fa=smoothstep(4.5,8.8,vD)*(1.-smoothstep(26.,70.,vD));if(fa>.01){float tu=g9n(w.xz*6.3)*.55+g9n(w.xz*15.7+4.)*.45;c*=1.+fa*(tu-.46)*1.15;c=mix(c,c*vec3(1.5,1.32,1.02),fa*smoothstep(.5,.74,tu)*.6);}}
   float rk=max(G9E(Bj.r),k>1.5&&k<2.5?.8:0.);
-  c=mix(c,g9rock(w,nr,coast),rk);c=mix(c,g9picon(w,nr,smoothstep(.3,.9,g9f(w.xz*.05))),G9E(Aj.b));c=mix(c,g9lava(w,nr,C.r,C.a),G9E(Aj.a));
+  c=mix(c,g9rock(w,nr,coast),rk);c=mix(c,g9picon(w,nr,smoothstep(.3,.9,g9f(w.xz*.05))),G9E(Aj.b));{float lv=G9E(Aj.a);vec4 tx=sfR(w.xz*.9);if(lv>.01)c=mix(c,g9lava(w,nr,C.r,C.a,tx),lv);}
   float hi=smoothstep(sea+.6,sea+2.,w.y);float bk=max(G9E(Aj.r),sdW);c=mix(c,g9black(w,nr,hi),bk*(1.-uG9Gold));c=mix(c,g9gold(w,nr),bk*uG9Gold);c=mix(c,g9pebble(w,nr),G9E(Bj.b));
   if(Cj.g>.02)c=mix(c,mix(g9picon(w,nr,.2),vec3(.06,.05,.045),.35),G9E(Cj.g));}
  /* the beach runs on into the sea bed: it used to change to it in a straight line at one height (fix, 23 Dec) */

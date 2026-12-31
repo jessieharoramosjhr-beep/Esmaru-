@@ -75,7 +75,7 @@ function moveBody(e,dx,dy,dz,hw,h){
   const wet=terrain&&e.inWater;
   e.hitX=e.hitZ=false;e.onGround=false;
   const rawFloor=typeof terrainHeights!=='undefined'?terrainHeights[Math.floor(e.x)+Math.floor(e.z)*SX]+1:null;
-  if(terrain&&wasGround&&dy<=0&&(Math.abs(surface-e.y)<.05||Math.abs(rawFloor-e.y)<.01)&&Math.abs(surface-e.y)<1.6&&!bodyBlocked111(e.x,surface+WALK111.skin,e.z,hw,h,true)){
+  if(terrain&&wasGround&&dy<=0&&(Math.abs(surface-e.y)<.05||Math.abs(rawFloor-e.y)<.01||surface>e.y&&WALK111.rock&&WALK111.rock(Math.floor(e.x),Math.floor(e.z))/* standing in carved rock (an old save): up onto it */)&&Math.abs(surface-e.y)<1.6&&!bodyBlocked111(e.x,surface+WALK111.skin,e.z,hw,h,true)){
     e.y=surface+WALK111.skin;e.onGround=true;
   }
   for(let i=0;i<n;i++){
@@ -94,6 +94,11 @@ function moveBody(e,dx,dy,dz,hw,h){
       if(bodyBlocked111(e.x,e.y,e.z,hw,h,terrain)){
         // From open ground onto a flat stone: a doorstep, the edge of a paved lane. The drawn ground beside it can lie a hand
         // lower than the stone, and that hand was a wall (29 Dec: she stopped dead on the way to supper).
+        // On carved rock (055zzzzzs1) it is the ground itself that has such an edge: a foot goes up onto it, as high as a kerb, if it is an edge and not the foot of a wall. Going up to the next whole metre instead left her in the air over it.
+        const crag=terrain&&wasSupported&&dy<=0&&WALK111.rock&&WALK111.rock(Math.floor(e.x),Math.floor(e.z)),edge=crag?terrainSupport111(e.x,e.z,hw):null;
+        if(crag&&edge!==null&&edge>e.y){const on=axis==='x'?terrainSupport111(e.x+Math.sign(d)*.35,e.z,hw):terrainSupport111(e.x,e.z+Math.sign(d)*.35,hw);
+          if(edge-e.y<=WALK111.kerb&&(on===null||on-edge<=.3)&&!bodyBlocked111(e.x,edge+WALK111.skin,e.z,hw,h,true)){e.y=edge+WALK111.skin;e.onGround=true;continue;}
+          e.y=y0;e[axis]=before;if(axis==='x'){e.hitX=true;e.vx=0}else{e.hitZ=true;e.vz=0}continue;}
         const low=e.y,rise=terrain&&wasSupported&&dy<=0?Math.floor(low)+1-low:1;   // from where the slope has put the feet by now
         if(rise<=WALK111.kerb&&!bodyBlocked111(e.x,low+rise+WALK111.skin,e.z,hw,h,true)){e.y=low+rise+WALK111.skin;e.onGround=true;continue;}
         e.y=y0;
