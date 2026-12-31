@@ -1,0 +1,106 @@
+{
+ "label": "E S M A R U   /   31 DECEMBER 2026   •   THE TEN FLOWERS",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Plant-Brief.pdf": {
+   "title": "Ten flowers, looked at closely",
+   "sections": [
+    [
+     "Ten, not two hundred",
+     "Jessie, 31 December 2026: \"I would rather you pick 10 flowers and then make them look amazing.\" Sand crocus, Canary buttercup, purple viper's bugloss, field marigold, Canary alison, branched asphodel, Canary lavender, marguerite, Tenerife trefoil, Tenerife cineraria. They replace every old clump on the island."
+    ],
+    [
+     "Seven models each",
+     "Young leaves, in bud, open, half shut, shut or bowed by rain, in seed, dry. The month, the water in the ground, the sun and the rain choose. March is in flower, August is seed and straw, November is green again; the crocus is gone from June to autumn."
+    ],
+    [
+     "In company",
+     "Seed falls at the mother's foot, so each stands with its own kind round it in short turf, never on a path, a floor, rock or through a stone."
+    ],
+    [
+     "Underfoot",
+     "A step lays a flower flat the way the foot went. The crocus is itself again next day, a bugloss lifts its head in two, a buttercup lies broken for its month. Goats, a falling body and everybody's feet do the same. It is kept: a trodden drift shows who passed."
+    ],
+    [
+     "Not in the game",
+     "Photographs were looked at, 72 of each, and every one is listed with its licence. None of them is used. Research: docs/research/FLOWERS.md."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Flowers one can kneel down to",
+   "sections": [
+    [
+     "In March",
+     "Drifts of one colour with green round them, not confetti. The colours are the petals' own: violet-blue bugloss, lacquered yellow buttercup, orange marigold.",
+     "qa/flowers/3-march-by-the-spring.jpg"
+    ],
+    [
+     "Trodden",
+     "The stems lie the way she walked, the flowers with them, and the turf beside them stands.",
+     "qa/flowers/2-after-she-walked.jpg"
+    ],
+    [
+     "In August",
+     "The same place in summer: pods, seed heads and straw. A dry plant is drawn as carefully as an open one.",
+     "qa/flowers/5-august-the-same-place.jpg"
+    ],
+    [
+     "Close up",
+     "Veins, teeth, stamens, a cup with coloured tips: what the photographs show at arm's length is in the model. A flower that only works from far off is not finished."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Walking through flowers",
+   "sections": [
+    [
+     "Nothing new to press",
+     "No button has changed. Walk into them."
+    ],
+    [
+     "What she does to them",
+     "Brushing past makes them swing. A step lays them flat; petals come off. Her steps sound of leaves."
+    ],
+    [
+     "What they tell her",
+     "A trodden line shows that somebody passed and which way. Flowers that are shut say that rain or evening is near. Lavender she has walked through covers some of her smell for an hour or two."
+    ],
+    [
+     "Others use them too",
+     "A goat crops the marigold and leaves the bugloss. Bees work by day, and are gone in rain, strong wind and dusk."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "The ten flowers: how they work",
+   "sections": [
+    [
+     "Files",
+     "source/main/055zzzzzzzzk-flowers.js (HH.flowers16, ?flowers=off): the models and who stands where. 055zzzzzzzzl-flowers-live.js (HH.flowersLive16): feet, goats, petals, bees, smell, saving."
+    ],
+    [
+     "Asking for a flower",
+     "Keep asking for the old names (flw82*, edgef116*, lav835). The list is handed over just before drawing; nothing else on the island had to change."
+    ],
+    [
+     "Flat without a second model",
+     "How flat, which way and on what slope are whole turns added to the plant's yaw; the leaf shader reads them (lie16) and lays the same model down. No new list, no new call."
+    ],
+    [
+     "Springs",
+     "Seven tall kinds borrow the springs of 055zzzzz5b through PLANTFEEL16.more, each with its own stiffness, damping and drag."
+    ],
+    [
+     "Colour",
+     "One gain for all petals washed yellow and orange out to cream and blue to pink. It keeps the saturation now, and petals take little shine."
+    ],
+    [
+     "Test",
+     "node tests/flowers.cjs, PART=kinds,place,year,weather,crush,brush,world,cost,look."
+    ]
+   ]
+  }
+ }
+}

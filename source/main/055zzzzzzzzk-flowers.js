@@ -332,7 +332,7 @@ const FLO16 = HH.flowers16 = (() => {
   /* ---------- 5. which flower stands here. Asked once for a place, then remembered ---------- */
   const N = 1 << 14, KEY = new Int32Array(N), WHO = new Uint8Array(N), RND = new Uint8Array(N), LV = new Uint8Array(N), DR = new Uint8Array(N), WL = new Uint8Array(N), CP = new Uint8Array(N);
   /* the ones round you, for 055zzzzzzzzl: where, which kind, which of its models, its place here */
-  const NM16 = 512, NE = { n: 0, x: new Float32Array(NM16), y: new Float32Array(NM16), z: new Float32Array(NM16), k: new Uint8Array(NM16), s: new Uint8Array(NM16), c: new Uint16Array(NM16) }; M.near16 = NE; M.live = { LV, DR, WL, CP }; M.keyAt = i => i < 0 ? 0 : KEY[i]; let shade = null, shadeN = -1, homes = [], homesT = -1;
+  const NM16 = 512, NE = { n: 0, x: new Float32Array(NM16), y: new Float32Array(NM16), z: new Float32Array(NM16), k: new Uint8Array(NM16), s: new Uint8Array(NM16), c: new Uint16Array(NM16), a: new Float32Array(NM16), w: new Float32Array(NM16) }; M.near16 = NE; M.live = { LV, DR, WL, CP }; M.keyAt = i => i < 0 ? 0 : KEY[i]; let shade = null, shadeN = -1, homes = [], homesT = -1;
   const forget = () => { KEY.fill(0); CN.fill(255); LOW.fill(0); LV.fill(0); WL.fill(0); CP.fill(0); shadeN = -1; homesT = -1; }; M.forget = forget;
   function shades() { const T = typeof treeCanopies !== 'undefined' ? treeCanopies : []; if (T.length === shadeN) return; shadeN = T.length; if (!shade) shade = new Uint8Array(SX * SZ); shade.fill(0); for (const t of T) { if (t.felled) continue; const r = t.h > 5 ? 2.6 : 1.6; for (let z = max(0, floor(t.z - r)); z <= min(SZ - 1, t.z + r); z++) for (let x = max(0, floor(t.x - r)); x <= min(SX - 1, t.x + r); x++) if ((x + .5 - t.x) ** 2 + (z + .5 - t.z) ** 2 < r * r) shade[x + z * SX] = 1; } }
   function place(x, y, z, bed, edge) {
@@ -356,7 +356,7 @@ const FLO16 = HH.flowers16 = (() => {
   /* nothing grows through a stone, a log or a post: what stops a foot stops a root */
   const stone = (x, y, z) => { try { const h = chunks[(floor(x) >> 4) + (floor(z) >> 4) * NCX], q = h && h.rocks16; if (q) for (let i = 0; i < q.length; i += 3) if ((q[i] - x) ** 2 + (q[i + 1] - z) ** 2 < (q[i + 2] + .05) ** 2) return true; if (typeof plant106 === 'function' && plant106(x, y + .1, z, .03)) return true; return bodyBlocked111(x, y + .10, z, .07, .25) || typeof plTrunkHit === 'function' && !!plTrunkHit(x, y + .4, z, .12); } catch (_) { return false; } };
   function kin(c, x, y, z) {
-    const R = HH.rooted16, h = chunks[(floor(x) >> 4) + (floor(z) >> 4) * NCX], v = h ? h.rootN16 || 0 : 0; if (CN[c] !== 255 && CV[c] === v) return CN[c]; if (kinN >= 20 || !h || !h.root16) return CN[c] === 255 ? 0 : CN[c]; kinN++; CV[c] = v; CN[c] = 0; const gy = R.at(x, z); if (gy !== gy || abs(gy - y) > .5) return 0;
+    const R = HH.rooted16, h = chunks[(floor(x) >> 4) + (floor(z) >> 4) * NCX], v = h ? h.rootN16 || 0 : 0; if (CN[c] !== 255 && CV[c] === v) return CN[c]; if (kinN >= (M.hurry || 20) || !h || !h.root16) return CN[c] === 255 ? 0 : CN[c]; kinN++; CV[c] = v; CN[c] = 0; const gy = R.at(x, z); if (gy !== gy || abs(gy - y) > .5) return 0;
     const k = KD[WHO[c]], m = k[0] * (.45 + .75 * hash81(floor(x * 16), floor(z * 16), 2160)); let n = 0; for (let j = 0; j < m && n < KIN; j++) { const q = hash81(floor(x * 16) + j * 7, floor(z * 16), 2161), a = hash81(floor(x * 16), floor(z * 16) + j * 5, 2162) * TAU, s = k[1] * (.22 + .78 * sqrt(q)), u = x + cos(a) * s, w = z + sin(a) * s; if (!turf(u, w)) continue; const yy = R.at(u, w); if (yy !== yy || !R.foot('flw820', u, yy, w, 1) || stone(u, yy, w)) continue; const o = (c * KIN + n++) * 4; CX[o] = u; CX[o + 1] = R.F.y + .012; CX[o + 2] = w; CX[o + 3] = q * 97 % TAU; } return CN[c] = n;
   }
   let whose = -1;   /* a plant of somebody's company is of the same kind */
@@ -386,8 +386,7 @@ const FLO16 = HH.flowers16 = (() => {
   /* one plant: its age, its posture, near, middle or far, and into its queue */
   function one(x, y, z, yaw, c, sun, bl) {
     const p = M.force ? SP[IX[M.force]] : SP[WHO[c]], r = RND[c], wt = FW && FW[WEB16.ci(x, z)] < .34 ? 0 : 6; let st = -1; for (let k = 0; k < 5; k++) if (r < p.cut[wt + k]) { st = AGE[k]; break; } if (M.stage != null) st = M.stage; if (CP[c] && st > 0) st = 0; if (st < 0) return; const dx = x - camEx, dz = z - camEz, dd = dx * dx + dz * dz, far = dd > (p.big ? b2 : m2); if (far && st !== 2) return; if (st === 2) st = posture(p, r);
-    if (dd < e2 && NE.n < NM16) { const m = NE.n++; NE.x[m] = x; NE.y[m] = y; NE.z[m] = z; NE.k[m] = p.i; NE.s[m] = st; NE.c[m] = c; }
-    let t = QF; if (!far) { const w = meshOf(p.i, st, dd < n2 ? 0 : 1); if (w < 0) return; t = Q[w]; } const k = (.84 + (r & 63) / 170) * (CP[c] ? .55 : 1), lt = .93 + (r & 31) / 240, br = WL[c] / 255; room(t); const e = t.d, b = t.n * 12; t.n++; e[b] = x; e[b + 2] = z; e[b + 3] = turn(yaw, LV[c], DR[c]); e[b + 7] = sun; e[b + 11] = bl;
+    let t = QF; if (!far) { const w = meshOf(p.i, st, dd < n2 ? 0 : 1); if (w < 0) return; t = Q[w]; } const k = (.84 + (r & 63) / 170) * (CP[c] ? .55 : 1), lt = .93 + (r & 31) / 240, br = WL[c] / 255; if (dd < e2 && NE.n < NM16) { const m = NE.n++; NE.x[m] = x; NE.y[m] = y; NE.z[m] = z; NE.k[m] = p.i; NE.s[m] = st; NE.c[m] = c; NE.a[m] = yaw; NE.w[m] = k; } room(t); const e = t.d, b = t.n * 12; t.n++; e[b] = x; e[b + 2] = z; e[b + 3] = turn(yaw, LV[c], DR[c]); e[b + 7] = sun; e[b + 11] = bl;
     if (far) { M.far++; const H = p.H * k, sh = st === 2 || !p.sun ? 1 : .72; e[b + 1] = y + H * (p.H > .4 ? .45 : .2); e[b + 4] = e[b + 6] = p.wide * k * .8 * sh; e[b + 5] = H * (p.H > .4 ? .6 : .85); e[b + 8] = p.far[0] * lt; e[b + 9] = p.far[1] * lt; e[b + 10] = p.far[2] * lt; }
     else { if (dd < n2) M.near++; else M.mid++; e[b + 1] = y + .012; e[b + 4] = e[b + 5] = e[b + 6] = k; e[b + 8] = lt * (1 + .10 * br); e[b + 9] = lt * (1 - .28 * br); e[b + 10] = lt * (1 - .42 * br); } M.n++;
   }
@@ -400,6 +399,8 @@ const FLO16 = HH.flowers16 = (() => {
     if (wants) make(); else M.wait = 0;
   }
   { const was = ib82Flush; ib82Flush = function () { if (M.on && !M.err && LW16.ready && LW16.on && LEAF16.ok && (M.ok || bake())) try { hand(); } catch (e) { M.err = 'hand ' + String(e && e.stack || e).slice(0, 400); } return was.apply(this, arguments); }; }
+  /* ---------- 8. their shadows: what stands within five metres throws its own on the turf, in the middle shape; what lies flat throws none. Not on phones ---------- */
+  M.cast = 0; if (typeof l116Casters === 'function') { const was = l116Casters; l116Casters = function (cx, cz) { let n = was.apply(this, arguments) || 0; M.cast = 0; if (M.on && M.ok && !M.err && !IN.on && (S.quality ?? 1) > 0) for (let i = 0; i < NE.n; i++) { if (LV[NE.c[i]] > 3 || (NE.x[i] - camEx) ** 2 + (NE.z[i] - camEz) ** 2 > 25) continue; const m = NM[NE.k[i]][NE.s[i] * 2 + 1]; if (!IB82.M[m] || !IB82.M[m].buf) continue; l116Add(m, NE.x[i], NE.y[i], NE.z[i], NE.a[i], NE.w[i], NE.w[i], NE.w[i]); M.cast++; n++; } return n; }; }
   HH.on('startGame:before', forget, { id: 'claude1/flowers16:new', owner: 'claude1', order: 180300 });
   M.forget = forget; M.at = (x, y, z, kind) => SP[WHO[code(x, y, z, kind === 2, kind === 1)]].k;
   return M;

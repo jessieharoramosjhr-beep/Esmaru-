@@ -112,6 +112,10 @@ Jessie, the same night: "Make sure they get crushed if you step on them", "it sh
 
 ## The photographs that were looked at
 
+For "The ten, looked at closely": 720 photographs, 72 of each of the ten, every month of the year among them. Each one's number, licence and date: [flower-photographs.tsv](flower-photographs.tsv). None of them is in the game; the flowers are drawn by the game itself.
+
+For the first look at eighteen kinds:
+
 From the [iNaturalist open data](https://github.com/inaturalist/inaturalist-open-data), under the licence each photographer chose. Photo numbers, to be found at `https://www.inaturalist.org/photos/NUMBER`:
 
 - Sand crocus: 250848459 (CC-BY), 471758235 (CC-BY-NC), 618011248 (CC-BY-NC), 649485784 (CC-BY-NC), 65509442 (CC-BY-NC), 709447572 (CC-BY-NC)
