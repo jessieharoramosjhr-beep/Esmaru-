@@ -6,6 +6,7 @@
 //   5 side by side, and with Soren Moss, their grandfather.  6 faces that move: talking, a smile, fear, a blink, eyes to the side.  7 by day, at dusk, at night.
 //   8 near and far, switched off, on a phone, and what is let go of when they are gone.
 //   9 lab.jpg: in the gowns they wear (WEAR16): standing, walking, carrying, kneeling, sitting on a seat and on the ground, wet, bloodied, close up, and beside Gil, Mateo and Soren.
+//   10 seated: both fitted gowns at ground level, including Tavi’s slump.
 // Checks: their files are there and load; the new model and their own hair are what is drawn, and nothing of the old face, hair, arms or legs under it; both are brown, Tavi
 //   the darker (Jessie, 25 Dec: "Switch their models"), and near enough in colour to be sisters; their arms hang close to the body; far off and switched off the game's own person stands there; no page errors.
 // GAME=<folder> plays another build, OUT=<folder> puts the sheets elsewhere, SIZE=2 draws them twice as large, SETTLE=2 caps warm-up frames on software renderers, MAX_MS: how long it may take.
@@ -106,6 +107,13 @@ const STILL={gx:0,gy:0,lid:0,jaw:0,smile:0,brow:0,browIn:0,wide:0,pucker:0};
       await page.setViewportSize({width:Math.round(920*Z),height:H});for(const [s,o,n] of [['pair',{yaw:.25},'the two of them'],['cast',{},'Gil, Tavi, Mateo'],['all',{},'with Soren Moss']])wide.push([await snap(s,{view:'full',n:20,set:DRY,...o}),n,2]);await page.setViewportSize({width:W,height:H});
       const u=await page.evaluate(async([f,w,h])=>{const c=document.createElement('canvas'),g=c.getContext('2d');let x=0,y=0;c.width=w*6;c.height=h*5;g.font='15px sans-serif';for(const [u,n,s] of f){const i=new Image();i.src=u;await i.decode();const W=w*(s||1);g.drawImage(i,x,y,W,h);if(n){g.fillStyle='#0009';g.fillRect(x,y+h-22,g.measureText(n).width+12,22);g.fillStyle='#fff';g.fillText(n,x+6,y+h-6)}x+=W;if(x>=c.width){x=0;y+=h}}return c.toDataURL('image/jpeg',.9).split(',')[1]},[[...f,...wide],W,H]);
       fs.writeFileSync(path.join(OUT,'lab.jpg'),Buffer.from(u,'base64'));console.log('    '+path.join(OUT,'lab.jpg'),Math.round((Date.now()-T0)/1000)+' s')}
+    if(row(10)){
+      const f=[];
+      for(const i of [0,1])for(const yaw of [.14,.88]){
+        f.push([await snap(i,{view:'full',pose:'slump16',yaw,zoom:[1.44,0,.47]}),TWO[i]+', on the ground']);
+      }
+      await sheet(10,'seated',f,4);
+    }
     const e=await ev(ERR);ok(!e.length,'no module says it failed '+JSON.stringify(e));ok(!errors.length,'no page errors '+errors.slice(0,3).join(' | '));
   }catch(x){fails++;console.log('FAIL',x&&x.stack||x)}finally{await browser.close().catch(()=>{});server.close()}
   clearTimeout(kill);console.log(fails?fails+' FAILED':'ALL PASS',Math.round((Date.now()-T0)/1000)+' s');process.exit(fails?1:0)

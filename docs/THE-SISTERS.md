@@ -60,6 +60,8 @@ Studio can record, drop or batch-attach voice files. In source/studio/07-scene.j
 
 - 2026-12-31 18:18 UTC · de230a84. Distance, fallback, mobile reload and gowns passed. The arm check failed at 15 to 25 degrees. The test now asks for neutral arms and the standing solver uses each fitted body’s clearance instead of the old skirt. Build and scene logic passed. Lab rerun queued, then controller regressions.
 
+- 2026-12-31 18:22 UTC · fe9d1d4d. The lab verified the skirt shader and both seated heights but exposed clipping in the later slump16 pose. Fitted gowns now use the lower knees from bowls16. Rebuilt and checked syntax. Repeating the arm check and then the seated pictures.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
