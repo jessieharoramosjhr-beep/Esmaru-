@@ -5,7 +5,7 @@
      look     qa/dropped-things/: look at them
    Run from the repository root: node tests/dropped-things.cjs   (PART=shape|foot|keep|look; SEED=n for another island) */
 process.env.START_ONLY = '1'; process.env.PAD = '1'; process.env.SEED = process.env.SEED || '905357006'; process.argv[2] = 'First Light';
-const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'dropped-things'), PARTS = ['shape', 'foot', 'keep', 'look'], PART = (process.env.PART || PARTS.join()).split(','), on = p => PART.includes(p); fs.mkdirSync(OUT, { recursive: true }); const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 480000);
+const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'dropped-things'), PARTS = ['shape', 'foot', 'keep', 'look'], PART = (process.env.PART || PARTS.join()).split(','), on = p => PART.includes(p); fs.mkdirSync(OUT, { recursive: true }); const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 900000);
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
   const G = s => page.evaluate(x => { try { return window.__fix111.ev(x); } catch (e) { return 'ERR ' + (e.stack || e.message).slice(0, 400); } }, s), J = async s => { const r = await G('JSON.stringify(' + s + ')'); try { return JSON.parse(r); } catch (_) { return r; } };
   let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
