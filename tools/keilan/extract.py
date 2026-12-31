@@ -93,8 +93,8 @@ KINDS = {
     'adverb': 'tesa kosa kauthes leve huthin meirin teku tekaavi titoi rimankul nerethu eto ethonluu sailautho ilu tekuve olvunki venaki humeisa thara tihun thethel tutho sika',
     'particle': 'te ko le osi momau kei veiso ma ena mana huse temes olsu thinlis muvi hutha mokis thonku kura',
     'verb': 'kithanoma temi vailo vaanakaala aumi kaumi kemau selii ethun rarel thukin thosus hunsoin thamo vaise molnoma kitheke hula nelve lakesu sauli sove sunu vaana kitha elakuthe humeitole',
-    'adjective': 'kaalan saulin tiru musen silvu keivu', 'animal': 'malno', 'noun': 'sela molu sanu tovel kaimoni vastan vastakitha thamei tamensu solvas lamul hisnehi thohiiri atel sesu reivohe velthe natau',
-    'person': 'kastila keilan ruukan'}
+    'adjective': 'kaalan saulin tiru musen silvu keivu', 'animal': 'malno', 'noun': 'sela molu sanu tovel kaimoni vastan vastakitha thamei tamensu solvas lamul hisnehi thohiiri atel sesu reivohe velthe natau elakumo lisukumo samelkumo vaanalamul likikivo keremikehel keremitamo raholiki',
+    'person': 'kastila keilan ruukan kulenotan'}
 KIND_OF = {w: k for k, ws in KINDS.items() for w in ws.split()}
 def kind(w):
     if w in KIND_OF: return KIND_OF[w]

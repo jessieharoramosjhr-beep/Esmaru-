@@ -28,6 +28,7 @@ Task 96 on [the work sheet](unfinished-work.md). Branch `claude/happy-thompson-z
 | Pine bark, bracken, ochre on doorposts | `055zzzzz5-leaf-light.js`, `skHome` in `055zzzzz1` | with 1.14.95, whole island | [PLANTS.md](PLANTS.md) |
 | What is tied to the sacred dragon tree: dyed thongs, on the wood with every model; its roots begin thin | `055zzzzzzzzc-old-dragon-tree.js`, `DRAGON_TREE.inst` in `055zzb` | with 1.14.95 | [DRAGON-TREE.md](research/DRAGON-TREE.md#what-is-tied-there-31-december-2026) |
 | The ring of stone seats round the common fire, goatskins with the hair on, hewn ends on every log, pots built up by hand | `055zzzzzzzzt-fire-seats.js` (`HH.seats16`), `mdSk16` in `055zzzzzzzzf`, `lzSk16` and `shade` in `055zzzzzzzzd`, `055zzzzzzzzm` (`rad`), [WORK-PLACES.md](research/WORK-PLACES.md), [LOOSE-THINGS.md](research/LOOSE-THINGS.md), `tests/village-small.cjs` PART=seats | with 1.14.96 |
+| A Keilan word for every plant and thing made here, 77 words, and 78 lines in which people use them | `055zzzzzzzzu-village-words.js` (`HH.vwords16`), `tools/keilan/`, [VILLAGE-WORDS.md](research/VILLAGE-WORDS.md), `tests/village-words.cjs` | with 1.14.96 |
 | Shapes of the old island cleared when a new one is made | `055zzzzzzzy-solids.js`, `tests/story-after-story.cjs` | with 1.14.79 |
 | Throwing stones | `055zzzzzzzze-throwing.js` | in the game but off (`?throw=on`), not tested |
 | Finding what floats | `tools/place/floating.cjs` | works; the village is clean |
