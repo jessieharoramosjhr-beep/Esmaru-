@@ -1,0 +1,37 @@
+{
+  "label": "E S M A R U   /   31 DECEMBER 2026   •   THE NORTH-WEST RIVER",
+  "footer": "River work branch   /   Earlier editions follow for reference",
+  "closing": "These notes cover the river pass on gameplay/northwest-river. Earlier editions follow.",
+  "briefs": {
+    "Esmaru-v1.10-Reference-Art-Brief.docx": {
+      "title": "At the waterline",
+      "sections": [
+        ["Stone underfoot", "Keep a broad worn crown. A warm grey stone darkens at its shoulders where the current reaches it. Its outline continues below the water. Smaller cobbles sit partly buried in the bank."],
+        ["Two habitats", "Look for pale green fans beside the waterfall at the cave mouth. Downstream near the sea, tall clumps of pointed rush stand above the water. Leave bare stretches between them."]
+      ]
+    },
+    "Esmaru-v1.10-Plant-Brief.pdf": {
+      "title": "From the wet cliff to the mouth",
+      "sections": [
+        ["Adiantum capillus-veneris", "The Canary government describes a hanging fern of wet walls with divided, fan-shaped leaflets. Its precise distribution here in 1495 is unknown. Place the roots against the steep, sprayed rock where daylight reaches."],
+        ["Juncus acutus", "The Canary biodiversity bank lists this rush as probably native. Its pointed stems grow together in clumps. Set the brown capsules just below the tips. Keep the plants clear of the ford and let the dry season change their colour."],
+        ["Evidence", "See docs/research/NW-RIVER.md for the field sources and the assumptions about this island."]
+      ]
+    },
+    "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+      "title": "Walking across the river",
+      "sections": [
+        ["Follow the crowns", "Walk from stone to stone with the left stick. A foot can find the broad top or the sloping rim. Water remains between the stones. Listen for the change in footfall."],
+        ["Leaving the crossing", "The shallows remain available for wading and washing. Deep current can still carry people away. The cave at the head of the stream keeps its upward waterfall."]
+      ]
+    },
+    "Esmaru-v1.10-Development-Notes.pdf": {
+      "title": "Checking the river",
+      "sections": [
+        ["One surface", "The prop grid identifies each stone. The worn crown supplies both the rendered profile and the footing. The existing prop IDs keep crossings in saved islands."],
+        ["Checks", "Run node tests/nw-river.cjs. On island 905357006 inspect the ford near 109, 77 and the rock face by 131, 139. Check both banks at high and low water. The river follows each seed."],
+        ["Files", "See docs/NW-RIVER.md for the branch status, sources and evidence."]
+      ]
+    }
+  }
+}

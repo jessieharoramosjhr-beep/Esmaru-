@@ -12,3 +12,5 @@ Frame questions 1–10, before implementation. Use the existing incremental prop
 2026-12-31 23:06 UTC · Reviewed 96 and 97, recorded sources for wet rock and maidenhair. Found square support beyond visible ford rims. Studio loading for baseline. Next verify the actual prop heights, then share one profile between drawing and support.
 
 2026-12-31 23:10 UTC · Studio loaded on 905357006. st116Fords produced 3, 10, 5 and 10 stones at 135/135, 121/120, 110/103 and 109/77. Capturing baseline. Shared mesh and support draft syntax checked outside live source. Next inspect first shot and exercise the new surfaces.
+
+2026-12-31 23:14 UTC · Four brief leads added. First full-size capture stalled and was stopped, smaller Studio retry loading. In isolated draft tests the rim gap failed at 5.6 cm. Reduced upper roughness, now 3.1 cm worst with real hash. All three meshes finite, moveBody crossed flat trial bed 400 steps. Next compare in-game shots and integrate the tested draft.

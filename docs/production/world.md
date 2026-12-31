@@ -16,6 +16,7 @@
 - [game/images/loading](../../game/images/loading)
 
 ## Plants, animals, terrain and water
+- [North-west river, fords and wet rock](../NW-RIVER.md) · [Habitats and sources](../research/NW-RIVER.md)
 
 - [docs/PLANTS.md](../../docs/PLANTS.md)
 - [docs/INVASIVES.md](../../docs/INVASIVES.md)
