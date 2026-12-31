@@ -32,4 +32,13 @@ Three of Jessie's ten pictures show *Dracaena cinnabari* from Socotra, another s
 | It bars the way | Collision is measured from the same skeleton: how far the wood reaches at 40 turns and 9 heights, roots and toes too |
 | The dead are remembered (story) | Strips tied to real limbs, the oldest highest; the new ones round the roots at the height of a hand |
 
+## What is tied there (31 December 2026)
+The strips for the dead are the story's own; no source tells of such a custom. What they are made of has to be something the islanders had.
+- **[S]** No woven cloth: the islanders' sheep had short smooth hair, not wool; they wore skins and plaited rush and palm ([Gobierno de Canarias, *tamarco*](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Tamarco), *extract*).
+- **[S]** A chronicle has the leading men in goatskins dyed yellow and red. Plants tried out for such dyes: bark of the Canary pine, **dragon's blood**, root of *tasaigo* (*Rubia fruticosa*), sumac ([ULPGC, an attempt at rebuilding the clothing](https://accedacris.ulpgc.es/bitstream/10553/22248/2/Ensayo_reconstrucci%c3%b3n_vestimenta.pdf), *extract*).
+- **[G]** So each strip is a thong of soft goatskin, dyed with the blood of the tree it is tied to. Cut with a stone blade: one width all the way, paler at the edge where the dye did not go in, stiff enough to keep a curl. The dye goes brown with the years and the oldest are grey. The wind moves them less than cloth. They were bright red ribbons with two tails.
+- **Not found:** which of these dyes gave the red of the chronicle.
+
+**A mistake to learn from.** What hangs on the tree, its shade on the ground and what stops a body all ask where it was last drawn (`DRAGON_TREE.inst`). That was noted for the close model and the far one, not for the middle one, so until the close model was made (or for whoever came no nearer than 34 m) the strips hung in the air two metres from the trunk. Whoever adds a model of a thing adds its name wherever the thing is asked for by name.
+
 Not done: the hollow in the trunk. [G] It would suit the story (a place for offerings), so ask Jessie before building it.

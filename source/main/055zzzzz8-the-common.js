@@ -51,7 +51,7 @@ HH.common16 = (() => {
     B.forEach((q, i) => rock(s, { x: q[0], y: q[1], z: q[2], rx: q[3], ry: q[4], rz: q[5], yaw: q[6], tilt: (hash81(i, 1, 97) - .5) * .24, seed: i * 5.3 + 1, seg: 14, ring: 9, edge: 11, col: mossy(5, i) }));
     for (let i = 0; i < 11; i++) { const a = -.35 + i / 10 * (3.1416 + .7), w = .17 + hash81(i, 2, 98) * .13, r = 1.17 + hash81(i, 3, 98) * .12; rock(s, { x: Math.cos(a) * r, y: .02 + hash81(i, 4, 98) * .04, z: Math.sin(a) * r, rx: .17 + hash81(i, 5, 98) * .07, ry: .13 + hash81(i, 6, 98) * .07, rz: w * 1.15, yaw: -a, seed: i * 2.7 + 40, seg: 11, ring: 7, col: mossy(9, i + 20) }); }
   }, { yaw: false });
-  for (let v = 0; v < 3; v++) { const o = IB82.M['rock82' + v]; if (o) ib82Def('rock82' + v, s => rock(s, { x: 0, y: 0, z: 0, rx: .7, ry: .43 - v * .06, rz: .56 + v * .07, seg: 17, ring: 10, cuts: 10, seed: v * 3.7 + 1, col: stoneCol82(BASALT82[v * 2], v * 3.7) }), { yaw: false }); }
+  for (let v = 0; v < 3; v++) { const o = IB82.M['rock82' + v]; if (o) ib82Def('rock82' + v, s => rock(s, { x: 0, y: 0, z: 0, rx: .7, ry: .43 - v * .06, rz: .56 + v * .07, seg: 17, ring: 10, cuts: 10, seed: v * 3.7 + 1, col: stoneCol82(scl82(BASALT82[v * 2], .60), v * 3.7, .34) /* a stone of the field is the basalt the ground is made of: with the colour of a dressed wall and a crust of lichen all over it lay on the dark earth like a white rag (31 Dec 2026) */ }), { yaw: false }); }
 
   /* ---------- the water in the pool ---------- */
   let W = null;
