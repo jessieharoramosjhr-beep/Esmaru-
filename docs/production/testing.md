@@ -52,6 +52,7 @@ Start with [CLAUDE.md](../../CLAUDE.md), the applicable handoff, and [tests](../
 - [The ten flowers and the mallow and nettle behind the houses: seven models each, where they stand, the year, sun and rain, crushed underfoot on the stick, petals, bees, grazing, saved](../../tests/flowers.cjs) (`PART=kinds,place,year,weather,crush,brush,world,cost,corner,look`)
 - [The places where people work: whole, on the slope, a shape for the body, made in slices, a bundle of rush that flies, a net that swings](../../tests/work-places.cjs) (`PART=stand,cost,walk,loose,look`)
 - [Dropped logs, stones, coal and sticks: their shapes, their weight under a foot, taking them up, the save](../../tests/dropped-things.cjs)
+- [The heap by a lived-in door: where it lies, that it stops nobody, shells that crunch](../../tests/door-heaps.cjs)
 - [Two trails a stride apart are one, no strip of grass between](../../tests/one-trail.cjs)
 - [The ground round the stone houses: turf up to the wall, feet on what is drawn, grass on it, its cost](../../tests/turf-to-the-wall.cjs) (`PART=land,feet,grass,cost,pad,look`)
 - [tests/fire-look.cjs](../../tests/fire-look.cjs)

@@ -13,7 +13,7 @@
 | [docs/research/DRAGON-TREE.md](../../research/DRAGON-TREE.md) | 4213 |
 | [docs/research/DRINK-AND-HUNGER.md](../../research/DRINK-AND-HUNGER.md) | 3284 |
 | [docs/research/FIRST-ISLANDERS-FACES.md](../../research/FIRST-ISLANDERS-FACES.md) | 6354 |
-| [docs/research/FLOWERS.md](../../research/FLOWERS.md) | 23860 |
+| [docs/research/FLOWERS.md](../../research/FLOWERS.md) | 26291 |
 | [docs/research/HAIR-LOOK.md](../../research/HAIR-LOOK.md) | 11149 |
 | [docs/research/HAIR-MOTION.md](../../research/HAIR-MOTION.md) | 9712 |
 | [docs/research/LOOSE-THINGS.md](../../research/LOOSE-THINGS.md) | 7007 |
@@ -25,7 +25,7 @@
 | [docs/research/TOOLS.md](../../research/TOOLS.md) | 5388 |
 | [docs/research/WORK-PLACES.md](../../research/WORK-PLACES.md) | 8849 |
 | [docs/research/WORN-PATHS.md](../../research/WORN-PATHS.md) | 2961 |
-| [docs/research/YARDS.md](../../research/YARDS.md) | 4221 |
+| [docs/research/YARDS.md](../../research/YARDS.md) | 5556 |
 | [docs/research/captivity-and-survival.md](../../research/captivity-and-survival.md) | 14144 |
 | [docs/research/flower-photographs.tsv](../../research/flower-photographs.tsv) | 36561 |
 | [docs/research/movement/anatomy.md](../../research/movement/anatomy.md) | 56919 |

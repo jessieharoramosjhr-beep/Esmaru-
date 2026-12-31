@@ -1,0 +1,68 @@
+{
+ "label": "E S M A R U   /   31 DECEMBER 2026   •   SIGNS OF LIVING",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Signs of living by the houses",
+   "sections": [
+    [
+     "The heap by the door",
+     "Round the corner from the door of a house that is lived in lies what the house throws out: ash and trodden earth in one another, limpet shells, snails, bones, charcoal, a broken pot. A hand high, it frays out into the ground. An empty house has none.",
+     "qa/door-heaps/1-heap.jpg"
+    ],
+    [
+     "The rich corner",
+     "Behind every house, where the ground is full of what people and goats leave, small nettle and small mallow stand as a thicket, knee high and close, with no grass between. Nettles by the wall, mallows round them.",
+     "qa/flowers/9-behind-the-house.jpg"
+    ],
+    [
+     "Through the year",
+     "Young green in November, full from January to April, then seed; in summer brown stems with the mallow's fruits still on them."
+    ],
+    [
+     "An empty house shows it",
+     "No heap, thickets at both ends of its back and one beside the door nobody uses."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "What the ground by a house tells",
+   "sections": [
+    [
+     "Read a house from outside",
+     "A heap of fresh ash and shells says that somebody lives there. Nettles beside the door say that nobody has gone in for a long time."
+    ],
+    [
+     "Nettles sting",
+     "Walking through standing nettles pricks in the hands of the player, she draws a sharp breath and loses a little strength, once a second at most. Trodden flat they sting nobody, and the lane she made stays for days."
+    ],
+    [
+     "Shells underfoot",
+     "Over a heap the shells crunch; a run raises a breath of ash."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Heaps and rich corners: how they work",
+   "sections": [
+    [
+     "Files",
+     "source/main/055zzzzzzzzo-door-heaps.js (HH.heap16) and section 5b of source/main/055zzzzzzzzk-flowers.js (HH.flowers16.corners). The sting is in 055zzzzzzzzl."
+    ],
+    [
+     "A mixture is painted, not laid",
+     "As a sheet with an edge the heap was a blanket, in crumbs of flat colour a broken plate. The ash, the crumbs and the fraying edge are painted inside the surface by mdSk16 (055zzzzzzzzf)."
+    ],
+    [
+     "Plants that mean something stand together",
+     "The same nettles strewn singly through the meadow could not be seen. A stand is a list of its own, found once for a house, laid when its ground is rooted, drawn through the flowers' own hand so that it sways, is trodden down and is saved like them."
+    ],
+    [
+     "Research",
+     "docs/research/YARDS.md and docs/research/FLOWERS.md."
+    ]
+   ]
+  }
+ }
+}

@@ -160,3 +160,4 @@
 | [tools/briefs/update-2026-12-31d-work-places.json](../../../tools/briefs/update-2026-12-31d-work-places.json) | 3962 |
 | [tools/briefs/update-2026-12-31e-one-trail.json](../../../tools/briefs/update-2026-12-31e-one-trail.json) | 768 |
 | [tools/briefs/update-2026-12-31f-back-again.json](../../../tools/briefs/update-2026-12-31f-back-again.json) | 1247 |
+| [tools/briefs/update-2026-12-31g-signs-of-living.json](../../../tools/briefs/update-2026-12-31g-signs-of-living.json) | 2976 |

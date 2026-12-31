@@ -17,6 +17,7 @@
    - Lavender trodden or walked through stays on the clothes: you smell less of work and goats for an hour or two (smell108).
    - Bees of the kind that visits the island's lavender ([S] two anthophorids, Tenerife) go from open flower to open flower by day. [S] rain, a wind over some 24 km/h, cold and low light keep them home.
    - Steps through plants sound of leaves.
+   - A nettle stings: a prick, a sharp breath, a little strength. Trodden flat it does not.
    Research and links: docs/research/FLOWERS.md, "Underfoot". Test: tests/flowers.cjs. ?flowers=off.
    Frame rules: typed arrays; the plants near you are listed by 055zzzzzzzzk as it hands them over (256 at most); a foot looks only through that list; ten walkers at most, looked for four times a second;
    the crushed ones age once a second; 32 petals, 8 bees. On phones half the petals, 4 bees. Nothing is made new in a frame; one small record when a plant is broken for the first time. */
@@ -25,8 +26,9 @@ HH.flowersLive16 = (() => {
   /* what a walking step leaves broken (0..1), how slowly it lifts (s), how far from its foot a sole still catches it, days till new growth hides it, whether it turns its heads up again, how it takes to being
      brushed: turns a second, damping, how readily it is dragged, how far it leans, how near one must pass */
   const G = { rom: [.35, 1.6, .13, 1.4, 0, [2.6, .16, .9, .06, .34]], but: [.92, 3.2, .24, 5, 0, [1.7, .11, .8, .26, .52]], ech: [.84, 2.6, .20, 3, 1, [1.5, .12, .75, .26, .50]], cal: [.86, 2.4, .19, 4, 0, [2.0, .16, .85, .12, .44]], ali: [.40, 1.8, .17, 6, 0, [2.8, .20, .7, .06, .38]],
-    asp: [.80, 3.0, .20, 4, 0, [.95, .08, .6, .38, .55]], lav: [.40, 1.5, .26, 6, 1, [1.4, .15, .55, .24, .62]], mar: [.46, 1.6, .24, 6, 0, [1.8, .18, .5, .16, .58]], lot: [.42, 1.8, .19, 3, 1, [3.0, .22, .6, .03, .38]], cin: [.90, 3.0, .19, 5, 0, [1.8, .13, .8, .18, .46]] };
-  const K = F.sp.map(p => G[p.k]), EAT = F.sp.map(p => /rom|cal|ali|mar|lot/.test(p.k) ? 1 : 0), PETAL = F.sp.map(p => ({ rom: 1, but: 2, ech: 2, cal: 1, ali: 1, asp: 2, lav: 1, mar: 1, lot: 1, cin: 1 })[p.k]);
+    asp: [.80, 3.0, .20, 4, 0, [.95, .08, .6, .38, .55]], lav: [.40, 1.5, .26, 6, 1, [1.4, .15, .55, .24, .62]], mar: [.46, 1.6, .24, 6, 0, [1.8, .18, .5, .16, .58]], lot: [.42, 1.8, .19, 3, 1, [3.0, .22, .6, .03, .38]], cin: [.90, 3.0, .19, 5, 0, [1.8, .13, .8, .18, .46]],
+    /* mallow is tough and lies down rather than break; a nettle is full of water and snaps */ mal: [.45, 2.0, .24, 3, 1, [1.6, .14, .7, .20, .52]], net: [.88, 3.0, .19, 4, 1, [1.9, .13, .7, .15, .48]] };
+  const K = F.sp.map(p => G[p.k]), EAT = F.sp.map(p => /rom|cal|ali|mar|lot|mal/.test(p.k) ? 1 : 0), PETAL = F.sp.map(p => ({ rom: 1, but: 2, ech: 2, cal: 1, ali: 1, asp: 2, lav: 1, mar: 1, lot: 1, cin: 1, mal: 1, net: 0 })[p.k]);
   const { LV, DR, WL, CP } = F.live, NE = F.near16;      /* by place: how flat (0..15) and which way, how brown, whether it was cropped; and the list of the near ones */
   const day = () => (typeof dayCount === 'number' ? dayCount : 1) + max(0, min(.999, tod || 0)), phone = () => (S.quality ?? 1) === 0;
 
@@ -51,7 +53,11 @@ HH.flowersLive16 = (() => {
     if (F.sp[kd].k === 'lav') L.scent = min(1, L.scent + .35 * hit); }
   function lift(dt) { for (let n = 0; n < AN; n++) { const q = A[n], end = shown(q.r, day()); if (q.hold > 0) { q.hold -= dt; q.v += (q.top - q.v) * min(1, dt * 16); } else q.v += (end - q.v) * min(1, dt / q.tau * 1.6); LV[q.i] = flat(q.v); DR[q.i] = q.r.d; if (q.hold <= 0 && abs(q.v - end) < .02) { put(q.i, end, q.r); A[n] = A[--AN]; A[AN] = q; n--; } } }
   /* a foot comes down at x, z: size of the foot, weight (1 a grown person walking), the way it goes */
-  function foot(x, z, size, w, a) { let any = -1; for (let j = 0; j < NE.n; j++) { const dx = NE.x[j] - x, dz = NE.z[j] - z, R = K[NE.k[j]][2] + size, d = dx * dx + dz * dz; if (d > R * R) continue; const e = sqrt(d) / R; press(j, w, a + (Math.random() - .5) * .7, 1 - .55 * e * e); any = j; } return any; }
+  /* a nettle that stands stings whoever walks through it with bare legs: a prick in the hands of the player, a sharp breath through the teeth, a little of the strength gone. One that lies stings nobody any more. Once a second at most */
+  const NET = F.sp.findIndex(p => p.k === 'net'); let ouch = -9; L.stung = 0;
+  function sting() { const t = performance.now() / 1000; if (t - ouch < 1) return; ouch = t; L.stung++; if (PAD.on && typeof rumble === 'function') rumble(.05, .30, 60); try { if (mode === 'survival') P.stam = max(5, P.stam - 1.5); const v = fxPlayerVoice(); fxN({ t: 'bandpass', f: 3100 * v.fs, f2: 4200 * v.fs, q: 1.3, v: .055, d: .17, a: .05 }); } catch (_) {} }
+  let her = false;
+  function foot(x, z, size, w, a) { let any = -1; for (let j = 0; j < NE.n; j++) { const dx = NE.x[j] - x, dz = NE.z[j] - z, R = K[NE.k[j]][2] + size, d = dx * dx + dz * dz; if (d > R * R) continue; if (her && NE.k[j] === NET && NE.s[j] < 6 && LV[NE.c[j]] < 6) sting(); const e = sqrt(d) / R; press(j, w, a + (Math.random() - .5) * .7, 1 - .55 * e * e); any = j; } return any; }
   L.foot = foot;
 
   /* ---------- 3. whose feet ---------- */
@@ -64,7 +70,7 @@ HH.flowersLive16 = (() => {
     /* every step of the way, also when a picture took long */
     const a = atan2(dz, dx), ux = dx / d, uz = dz / d; for (let n = 0; n < 4 && e._fld >= gap; n++) { e._fld -= gap; e._fls = -(e._fls || 1); const s = e._fls * (h ? .07 + .05 * h : .085), px = x - ux * min(d, e._fld), pz = z - uz * min(d, e._fld), w = h ? h : (run ? 1.2 : 1) * (me && CB.crouch ? .55 : 1) * (e.child || e.kid72 || e.age < 13 ? .6 : 1); foot(px - uz * s + ux * .10, pz + ux * s + uz * .10, h ? .035 : .075, w, a); if (h > .4) foot(px - uz * s - ux * .45, pz + ux * s - uz * .45, .035, w, a); } }
   let air = false, vy = 0;
-  function mine() { if (P.flying || bmOn) return; if (!P.onGround) { air = true; vy = min(vy, P.vy || 0); return; } if (air) { air = false; if (vy < -3) { const a = atan2(P.vz || 0, P.vx || .01); foot(P.x + .09, P.z, .09, min(1.8, -vy / 5), a); foot(P.x - .09, P.z, .09, min(1.8, -vy / 5), a); } vy = 0; } walk(P, true); }
+  function mine() { if (P.flying || bmOn) return; if (!P.onGround) { air = true; vy = min(vy, P.vy || 0); return; } if (air) { air = false; if (vy < -3) { const a = atan2(P.vz || 0, P.vx || .01); foot(P.x + .09, P.z, .09, min(1.8, -vy / 5), a); foot(P.x - .09, P.z, .09, min(1.8, -vy / 5), a); } vy = 0; } her = true; walk(P, true); her = false; }
   /* heads down: what stands in front of the mouth is cropped to its young leaves */
   function graze() { for (let n = 0; n < WN; n++) { const e = W[n], h = HOOF(e.type); if (!(h >= .5) || e.dead) continue; let eats = e.graze72 > 0; try { const g = HH.goat16 && HH.goat16.state && HH.goat16.state(e); if (g) eats = g.graze > .8; } catch (_) {} if (!eats || Math.random() > .2) continue; const a = e.yaw || 0, x = e.x + sin(a) * (.35 + .4 * h), z = e.z + cos(a) * (.35 + .4 * h);
     for (let j = 0; j < NE.n; j++) if (EAT[NE.k[j]] && NE.s[j] > 0 && NE.s[j] < 6 && (NE.x[j] - x) ** 2 + (NE.z[j] - z) ** 2 < .10) { const r = rec(NE.c[j], NE.k[j]); if (r.e > day()) continue; r.e = day() + 2.5; CP[NE.c[j]] = 1; L.eaten++; break; } } }
@@ -76,7 +82,7 @@ HH.flowersLive16 = (() => {
 
   /* ---------- 5. bees ---------- */
   const BN = 8, B = new Float32Array(BN * 10);   /* x y z yaw  tx ty tz  timer  state(0 away 1 flying 2 on the flower)  slot */ let hum = null, humG = null;
-  const VISIT = F.sp.map(p => ({ lav: 5, ech: 5, lot: 3, mar: 2, ali: 2, cal: 2, cin: 2, asp: 3, rom: 1, but: 1 })[p.k]);
+  const VISIT = F.sp.map(p => ({ lav: 5, ech: 5, lot: 3, mar: 2, ali: 2, cal: 2, cin: 2, asp: 3, rom: 1, but: 1, mal: 2, net: 0 })[p.k]);
   function defs() { L.made = true; const fur = [.36, .28, .17], band = [.62, .54, .40], dark = [.10, .08, .07]; for (const f of [0, 1]) ib82Def('bee16' + f, s => { for (let i = 0; i < 4; i++) { const r = i * .785; blade82(s, { p: [0, 0, .0065], d: [0, .06, -1], len: .013, w: .0036, seg: 5, shape: 'leaf', roll: r, upN: .5, c0: fur, c1: i & 1 ? band : dark }); } for (const g of [-1, 1]) for (let k = 0; k < 2; k++) blade82(s, { p: [0, .003, .002 - k * .002], d: nrm82([g, f ? .7 : -.1, -.5 - k * .4]), len: .0105 - k * .003, w: .0024, seg: 2, shape: 'leaf', upN: .6, c0: [.60, .58, .54], c1: [.80, .79, .76] }); }, { sway: 0, H: .02, yaw: true }); }
   const flower = b => { let best = -1, bw = 0; for (let t = 0; t < 9; t++) { const j = floor(Math.random() * NE.n); if (NE.s[j] !== 2 || LV[NE.c[j]] > 5) continue; const d = (NE.x[j] - camEx) ** 2 + (NE.z[j] - camEz) ** 2; if (d > 90) continue; const e = B[b + 8] ? hypot(NE.x[j] - B[b], NE.z[j] - B[b + 2]) : 1, w = VISIT[NE.k[j]] / (1 + e * .6) * (.5 + Math.random()); if (w > bw) { bw = w; best = j; } } return best; };
   function bees(dt, wind) { L.t += dt; const sky = F.st, rain = PLANTFEEL16.rain || 0, home = sky.sun < .32 || sky.wet > .15 || rain > .06 || wind > .95 || PLANTFEEL16.dew > .5, lim = phone() ? 4 : BN; let near = 1e9; L.bees = 0;

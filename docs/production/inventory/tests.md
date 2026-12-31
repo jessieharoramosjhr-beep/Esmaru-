@@ -66,6 +66,7 @@
 | [tests/desire-lines.cjs](../../../tests/desire-lines.cjs) | 13859 |
 | [tests/dev-tools.cjs](../../../tests/dev-tools.cjs) | 13356 |
 | [tests/don-alvaro-retopo.cjs](../../../tests/don-alvaro-retopo.cjs) | 2297 |
+| [tests/door-heaps.cjs](../../../tests/door-heaps.cjs) | 6930 |
 | [tests/dragon-tree.cjs](../../../tests/dragon-tree.cjs) | 13912 |
 | [tests/dropped-things.cjs](../../../tests/dropped-things.cjs) | 9276 |
 | [tests/eagle-eye.cjs](../../../tests/eagle-eye.cjs) | 13345 |
@@ -89,7 +90,7 @@
 | [tests/first-strand.cjs](../../../tests/first-strand.cjs) | 1203 |
 | [tests/first-touch.cjs](../../../tests/first-touch.cjs) | 11756 |
 | [tests/flat-shore.cjs](../../../tests/flat-shore.cjs) | 3417 |
-| [tests/flowers.cjs](../../../tests/flowers.cjs) | 21298 |
+| [tests/flowers.cjs](../../../tests/flowers.cjs) | 25200 |
 | [tests/fog-lite.cjs](../../../tests/fog-lite.cjs) | 8783 |
 | [tests/four-doors.cjs](../../../tests/four-doors.cjs) | 20151 |
 | [tests/gil.cjs](../../../tests/gil.cjs) | 14403 |
