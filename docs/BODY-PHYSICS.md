@@ -82,6 +82,18 @@ Looks wrong when the body turns like a statue on a plate, the whole skull aims a
 | Fastest turn at speed v (m/s) | 205 / v deg/s with 20 degrees of lean, 325 / v with 30. Tightest circle at 20: 0.5 m at 1.3 m/s, 2.5 at 3, 5.4 at 4.4, 22 at 8.8. For anything sharper: brake, plant, turn, go | [G, Newton] | |
 | Lean into a curve | atan(v^2 / (g r)): 10 degrees at 1.3 m/s on 1 m, 17 at 3 on 3 m, 22 at 4.4 on 5 m. Seven sprinters on a 37.7 m bend leaned 11 and 14; the formula says 12 | [S, excerpt] | [Churchill, in Judson](https://shura.shu.ac.uk/25564/3/Judson-KinematicModificationsLower%28AM%29.pdf) |
 
+### People among people (31 Dec 2026)
+| What | Number or rule | Tag | Source |
+|---|---|---|---|
+| When a walker changes course for another | only when they would pass closer than about 1 m; then early, and both share the work | [S, excerpt] two people crossing at right angles | [Olivier 2012](https://hal-univ-rennes1.archives-ouvertes.fr/hal-00759480), [several walkers](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.02354/full) |
+| Two people head-on | each must choose left or right, and slows down while choosing. The side is a habit of the place, not of the body | [S, excerpt] 40 people in a corridor | [Moussaid 2009](https://arxiv.org/pdf/0908.3131) |
+| How far they swing out, and when | not read: the paper's own page could not be opened from here | gap | |
+| The line somebody walks to a door or a goal | smooth and nearly the same every time, though the feet land elsewhere: a curve is planned, not steps | [S, excerpt] | [Hicheur and Pham](https://personal.ntu.edu.sg/cuong/docs/locotraj-stereotyped-cur.pdf) |
+| Bends | slower in the bend, faster on the straight | [S, excerpt] | [Hicheur 2005](https://warwick.ac.uk/fac/cross_fac/zeeman_institute/staffv2/richardson/publications/hicheur05.pdf) |
+| Which way the body faces | the way it walks: going sideways or backwards is for short moments only | [S, excerpt] | [Arechavaleta, in Pham's thesis](https://www.normalesup.org/~pham/docs/these.pdf) |
+
+In the game (`055zzzzzzzzr-among-people.js`, `HH.among16`): course changes from 3.4 blocks away when the gap would be under .86 (just under a metre), a body turns at most 2.9 rad/s walking and 1.7 standing, and a walker who still faces away waits for the turn [G from the rows above and from section 4]. Everybody gives way to the same side when they meet exactly head-on: the Keilan's habit is ours to choose [G].
+
 ## 5. Starting, walking, running, stopping
 Looks wrong when people glide off like trolleys, speed fades over a second (a moonwalk), a sprint ends in one stride, or walkers march in step.
 

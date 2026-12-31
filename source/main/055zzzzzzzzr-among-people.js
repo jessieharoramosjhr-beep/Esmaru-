@@ -21,7 +21,7 @@
   /* ---- turning ---- */
   { const was = faceTo; faceTo = function (e, dx, dz, rate, dt) {
       if (!M.on || e === P || !person(e) || dt > .5 || dt <= 0) return was.apply(this, arguments);
-      const d = wrap(Math.atan2(-dx, -dz) - e.yaw), a = Math.abs(d), go = e.wantSp > .05 && (e.dirx || e.dirz), top = hasty(e) ? M.HASTE : go ? M.WALK : M.STAND;
+      const d = wrap(Math.atan2(-dx, -dz) - e.yaw), a = Math.abs(d), go = e.wantSp > .05 && (e.dirx || e.dirz), top = (hasty(e) ? M.HASTE : go ? M.WALK : M.STAND) * (e.v.age > 65 ? .75 : 1);/* the old turn slower [S] */
       /* the speed it wants: what is left, times the old rate, never above the body's own; and it gathers speed instead of having it */
       const want = Math.sign(d) * Math.min(top, a * Math.min(rate, 5)), v0 = e._turn16 || 0, step = M.ACC * (top / M.WALK) * dt, v1 = v0 + Math.max(-step, Math.min(step, want - v0));
       let t = v1 * dt; if (Math.abs(t) > a) t = d; e._turn16 = t / dt; e.yaw += t;
