@@ -222,12 +222,13 @@ HH.work16 = (() => {
      old save come out the same each time */
   const LEVEL = { quern81: .24, mud81: .30, rush81: .26, carve81: .34, hide81: .42 }, AT = [];
   const rise = (x, z, r) => { let a = 1e9, b = -1e9; for (let i = 0; i < 8; i++) { const y = terrainPoint111(x + sin(i * .7854) * r, z + cos(i * .7854) * r); if (y === null || !Number.isFinite(y)) return 9; a = min(a, y); b = max(b, y); } return b - a; };
-  const clear = (x, z, y0) => { const y = terrainPoint111(x, z); return y !== null && Number.isFinite(y) && abs(y - y0) < 1.6 && !roadG[floor(x) + floor(z) * SX] && !bodyBlocked111(x, y + .06, z, .34, 1.7); };
+  /* the goats have their pen (012 makePen82): nobody plaits a mat between their feet */ const penned = (x, z) => { const q = V82.pen; return !!q && hypot(x - q.x, z - q.z) < q.r + 1.5; };
+  const clear = (x, z, y0) => { const y = terrainPoint111(x, z); return y !== null && Number.isFinite(y) && abs(y - y0) < 1.6 && !penned(x, z) && !roadG[floor(x) + floor(z) * SX] && !bodyBlocked111(x, y + .06, z, .34, 1.7); };
   function settle(p) {
     for (const h of VALE63.structures || []) for (const k in h && h.work81 || {}) {
       const s = h.work81[k]; if (s.prop !== p.id) continue; const X = p.x + .5, Z = p.z + .5, set = (x, z, wx, wz) => { p.cx = x; p.cz = z; s.x = wx; s.z = wz; s.y = groundY(floor(wx), floor(wz)) + 1; AT.push([x, z], [wx, wz]); };
       if (s.task === 'smoke') { const dx = h.x + MID81 + .5, dz = h.z + N81 - .5; for (const [x, z] of [[2.0, 3.8], [2.5, 3.4], [2.3, 4.6], [-2.0, 3.8], [-2.5, 3.4]]) { const L = hypot(x, z), x1 = dx + x, z1 = dz + z, wx = x1 + x / L * .95, wz = z1 + z / L * .95; if (clear(x1, z1, p.y) && clear(wx, wz, p.y) && abs(terrainPoint111(x1, z1) - terrainPoint111(wx, wz)) < .45) return set(x1, z1, wx, wz); } return; }
-      const lim = LEVEL[p.tid], cx = h.x + MID81 + .5, cz = h.z + MID81 + .5; if (!lim) { AT.push([X, Z]); return; } const have = rise(X, Z, .55); if (have <= lim) { AT.push([X, Z]); return; } let b = have, bx = X, bz = Z;
+      const lim = LEVEL[p.tid], cx = h.x + MID81 + .5, cz = h.z + MID81 + .5; if (!lim) { AT.push([X, Z]); return; } const have = penned(X, Z) ? 9 : rise(X, Z, .55); if (have <= lim) { AT.push([X, Z]); return; } let b = have, bx = X, bz = Z;
       for (let i = -8; i <= 8; i++) for (let j = -8; j <= 8; j++) { const x = X + i * .5, z = Z + j * .5, far = hypot(i, j) * .5; if (far > 4 || hypot(x - cx, z - cz) < 6.6) continue; let v = far * .07; if (v >= b) continue; const q = rise(x, z, .55); v += max(q, lim * .6); if (v >= b || AT.some(a => hypot(a[0] - x, a[1] - z) < 1.9)) continue; const L = hypot(cx - x, cz - z), wx = x + (cx - x) / L * 1.05, wz = z + (cz - z) / L * 1.05; if (!clear(x, z, p.y) || !clear(wx, wz, p.y) || rise(wx, wz, .3) > .4) continue; b = v; bx = x; bz = z; }
       const L = hypot(cx - bx, cz - bz); set(bx, bz, bx + (cx - bx) / L * 1.05, bz + (cz - bz) / L * 1.05); s.fx = bx; s.fz = bz; M.moved++; return;
     }
