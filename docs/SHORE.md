@@ -51,6 +51,28 @@ And: "if any of this work could apply to any other part of the shores, even if i
 | Sea lavender | A cushion of spoon-shaped, grey-green, leathery leaves of 2 to 5 cm, red when it suffers; wiry forked stalks of 15 to 30 cm with one-sided combs of pink to lilac flowers; the dry calyces stay papery white for months |
 | Tamarisk | Wider than high, branches from the ground, grey-green to blue-green haze of scale leaves, reddish brown twigs, trunks bent and dark; pink-white spikes; dead grey twigs inside and below |
 
+## The old lava and the beach stones (31 Dec 2026)
+
+**The old lava** (malpaís; two flows run down to this shore, `g119Flows`). Before, it was smooth red-brown with black blots.
+- **[S]** Basalt flows of the rough kind (aa) wear a cover of loose, spiny, clinkery pieces that hides a dense inside; the ropy kind (pahoehoe) is smooth, billowed or ropy; one flow can go from ropy to rough, never the other way
+  ([USGS](https://www.usgs.gov/news/volcano-watch-pahoehoe-and-aa-lava-flows), [National Park Service](https://www.nps.gov/articles/000/lava-flow-forms.htm); read in the search digest).
+- **[S]** On the islands grey lichen comes first. On the flow of Arafo (Tenerife, 1705) *Stereocaulon vesuvianum* is plentiful today, and a "white liquid" seen on it in 1776 was probably this lichen
+  ([Mediterranean Botany 2020](https://revistas.ucm.es/index.php/MBOT/article/download/68087/4564456554276/4564456594680); read in the search digest). It also helps break the lava up, measured on Lanzarote ([Stretch and Viles](https://www.heritagenetwork.ox.ac.uk/node/400406)).
+- **[S, from a picture]** Malpaís on Tenerife with verode on it (iNaturalist photo 617185364): broken pieces from a fist to a head with faces and corners, charcoal to earth brown, about one in ten ochre; black holes between; blown brown dust
+  where it is old. The mean of the heap in the sun is sRGB 91, 81, 73 and of the dusty ground 130, 112, 94.
+- **[G]** One in thirty pieces red; how much lichen lies where; three sizes (5, 11 and 24 cm).
+- *Not found:* a measured size range for the clinkers of a Canary flow.
+
+**The beach stones** (callaos). Before, pale flat discs the size of a cushion lay far apart in black, like paving.
+- **[S, from pictures]** iNaturalist 292575024, 565170178, 473412599, 242259182 (western islands): packed, the small ones filling the gaps of the big ones, from a walnut to a head; slate grey to black, some rust or liver red, a few pale. Between them
+  black sand and grit.
+- **[G]** A tenth of them red, one in twenty pale; three sizes (7, 14 and 30 cm).
+
+**Where rock meets sand.** **[S]** Dry sand comes to rest at about 34 degrees. The carved rock's flat foot is therefore covered with sand and stones and only what is steeper is bare; and the sand lies level up to the foot of a cliff instead of
+climbing it. How: `foot` and the corner rule in `055zzzzzl-crags.js`, the corner rule in `055zzzzz2b-the-shore.js`, `gSv` in `038`.
+
+**Walking on it.** Feet, animals and things now stand on the rock as it is drawn (`055zzzzzs1-feet-on-the-rock.js`), not on the blocks under it. Test: `tests/feet-on-rock.cjs`.
+
 ## Gaps
 - No measured slope, berm or swash data for a western black beach were found; the shape is the island's own.
 - No source in metres for how far down tree heath grows on a dry south-west coast.
