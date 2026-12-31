@@ -589,13 +589,14 @@ vec3 g9rock(G9Q vec3 w,float nr,float coast){vec4 t=sfR(w.xz*.34),b=sfR(w.zx*.08
  return c*g9lit((t.rg*2.-1.)*.75+(b.rg*2.-1.)*.55);}
 /* callaos: beach stones the surf has rounded. [S] Pictures of the western islands' beaches (docs/SHORE.md): they lie packed, the small ones filling the gaps of the big ones, from a walnut to a head and more; slate grey to
    black, one in eight rust or liver red, a few pale; dull when dry, black and shining where the wave reaches; under them black sand. Before, pale flat discs the size of a cushion lay far apart, like paving */
-vec3 g9pebble(G9Q vec3 w,float nr,vec4 tx){vec3 o=vec3(.050,.047,.044)*(.6+.8*tx.b);
+/* pb is how thick they lie: at the edge of a patch each stone is there or it is not, fewer and fewer of them in the sand (b), as at the edge of a real one; faded out all together they looked painted (Jessie, 31 Dec 2026: "that way it looks like actually blended in") */
+vec3 g9pebble(G9Q vec3 w,float nr,vec4 tx,vec3 b,float pb){vec3 o=mix(b,vec3(.050,.047,.044)*(.6+.8*tx.b),smoothstep(.55,.92,pb));
  for(int k=0;k<3;k++){float s=k==0?15.:k==1?7.2:3.3,on=k==0?1.-smoothstep(4.,12.,vD):k==1?1.-smoothstep(20.,44.,vD):1.;if(on<.01)continue;
   G9Q vec2 p=w.xz*s+(k==0?13.7:k==1?3.1:0.),i=floor(p);vec2 f=fract(p);float bd=9.,id=0.;vec2 bv=vec2(0.);
-  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y));float q=g9h(i+g+7.1),q2=g9h(i+g+23.9);if(k==2&&q2>.46)continue;vec2 d=f-g-vec2(g9h(i+g),g9h(i+g+19.7))*.62-.19;float an=q*6.28,ca=cos(an),sa=sin(an);vec2 e=vec2(d.x*ca+d.y*sa,(d.y*ca-d.x*sa)*(1.08+.5*q2));e+=e.yx*e.x*.35*(q-.5);
+  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y));float q=g9h(i+g+7.1),q2=g9h(i+g+23.9);if(k==2&&q2>.46||pb<.9&&g9h(i+g+41.3)>pb*(k==2?.9:1.1))continue;vec2 d=f-g-vec2(g9h(i+g),g9h(i+g+19.7))*.62-.19;float an=q*6.28,ca=cos(an),sa=sin(an);vec2 e=vec2(d.x*ca+d.y*sa,(d.y*ca-d.x*sa)*(1.08+.5*q2));e+=e.yx*e.x*.35*(q-.5);
    float R=.40+.22*q2,l=length(e)/R;l=mix(l,pow(pow(abs(e.x)/R,3.)+pow(abs(e.y)/R,3.),.333),.45);if(l<bd){bd=l;bv=d/R;id=fract(q*5.7+q2);}}
   float in1=(1.-smoothstep(.93,1.03,bd))*on;if(in1>.01){float h=sqrt(max(0.,1.-min(bd*bd,1.)));vec3 n=normalize(vec3(bv.x+(tx.r-.5)*.35,.22+h,bv.y+(tx.g-.5)*.35));
-   vec3 c=mix(vec3(.058,.058,.060),vec3(.140,.136,.132),id*id);c=mix(c,vec3(.142,.098,.076),step(.90,fract(id*17.3))*.7);c=mix(c,vec3(.215,.205,.188),step(.95,fract(id*31.1))*.7);
+   vec3 c=mix(vec3(.058,.058,.060),vec3(.140,.136,.132),id*id);c=mix(c,vec3(.142,.098,.076),step(.93,fract(id*17.3))*.62);c=mix(c,vec3(.215,.205,.188),step(.95,fract(id*31.1))*.7);
    c*=(.62+.75*tx.b)*(.86+.28*g9n(w.xz*120.+id*31.)*nr+.0);float lt=clamp(dot(n,L116Ld)/max(L116Ld.y,.26),0.,1.9);c*=mix(.58+.42*h,.26+.74*lt,L116S)*(.38+.62*smoothstep(0.,.55,h));o=mix(o,c,in1);}
   else o*=mix(1.,.40,(1.-smoothstep(1.,1.4,bd))*on);}
  return o;}
@@ -682,7 +683,7 @@ vec3 ground(vec3 p,vec2 u){if(uG9On<.5){wornGate16=0.;vec3 c0=ground0(p,u);wornG
  float nr=(1.-smoothstep(16.,46.,vD))*uG9Det;float sea=uG9Sea;float coast=1.-smoothstep(sea+.5,sea+5.,w.y);vec3 c;
  if(w.y<sea-.35&&sk<.5)c=g9bed(w,nr,C);
  else if(sk>.5){vec4 tx=sfR(w.xz*.9);c=gRk;if(A.a>.02)c=mix(c,g9lava(w,nr,0.,0.,tx),A.a*.5);
-  if(gSv>.01){c=mix(c,g9black(w,nr,smoothstep(sea+.6,sea+2.,w.y)),gSv);float pb=smoothstep(.30,.62,B.b+(g9n(w.xz*3.1+9.)-.5)*.2);if(pb>.01)c=mix(c,g9pebble(w,nr,tx),pb*gSv);}}
+  if(gSv>.01){c=mix(c,g9black(w,nr,smoothstep(sea+.6,sea+2.,w.y)),gSv);float pb=smoothstep(.30,.62,B.b+(g9n(w.xz*3.1+9.)-.5)*.2);if(pb*gSv>.02)c=g9pebble(w,nr,tx,c,pb*gSv);}}
  else{G9Q vec2 jq=w.xz+vec2(g9n(w.xz*.62)-.5,g9n(w.xz*.62+17.3)-.5)*1.3+vec2(g9n(w.xz*2.7+5.)-.5,g9n(w.xz*2.7+41.)-.5)*.35;float sdW=smoothstep(.38,.62,texture2D(uG9A,jq/float(SXF)).g+(g9n(w.xz*3.1+9.)-.5)*.2+(g9n(w.xz*8.3+23.)-.5)*.16*(.3+.7*nr));
   /* v1.12 every material's edge, not only the sand's, is read through the same jittered lookup and noise: the map is
      one value per block, so read straight its rock, grit, lava and pebble patches ended in lines along the block grid */
@@ -692,7 +693,7 @@ vec3 ground(vec3 p,vec2 u){if(uG9On<.5){wornGate16=0.;vec3 c0=ground0(p,u);wornG
   {float fa=smoothstep(4.5,8.8,vD)*(1.-smoothstep(26.,70.,vD));if(fa>.01){float tu=g9n(w.xz*6.3)*.55+g9n(w.xz*15.7+4.)*.45;c*=1.+fa*(tu-.46)*1.15;c=mix(c,c*vec3(1.5,1.32,1.02),fa*smoothstep(.5,.74,tu)*.6);}}
   float rk=max(G9E(Bj.r),k>1.5&&k<2.5?.8:0.);
   c=mix(c,g9rock(w,nr,coast),rk);c=mix(c,g9picon(w,nr,smoothstep(.3,.9,g9f(w.xz*.05))),G9E(Aj.b));{float lv=G9E(Aj.a);vec4 tx=sfR(w.xz*.9);if(lv>.01)c=mix(c,g9lava(w,nr,C.r,C.a,tx),lv);}
-  float hi=smoothstep(sea+.6,sea+2.,w.y);float bk=max(G9E(Aj.r),sdW);c=mix(c,g9black(w,nr,hi),bk*(1.-uG9Gold));c=mix(c,g9gold(w,nr),bk*uG9Gold);{float pb=G9E(Bj.b);vec4 tx=sfR(w.xz*1.3);if(pb>.01)c=mix(c,g9pebble(w,nr,tx),pb);}
+  float hi=smoothstep(sea+.6,sea+2.,w.y);float bk=max(G9E(Aj.r),sdW);c=mix(c,g9black(w,nr,hi),bk*(1.-uG9Gold));c=mix(c,g9gold(w,nr),bk*uG9Gold);{float pb=G9E(Bj.b);vec4 tx=sfR(w.xz*1.3);if(pb>.02)c=g9pebble(w,nr,tx,c,pb);}
   if(Cj.g>.02)c=mix(c,mix(g9picon(w,nr,.2),vec3(.06,.05,.045),.35),G9E(Cj.g));}
  /* the beach runs on into the sea bed: it used to change to it in a straight line at one height (fix, 23 Dec) */
  if(sk<.5&&w.y>=sea-.35&&w.y<sea+.1)c=mix(g9bed(w,nr,C),c,smoothstep(-.35,.1,w.y-sea+(g9n(w.xz*2.3)-.5)*.2));

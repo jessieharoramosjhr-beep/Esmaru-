@@ -166,3 +166,4 @@
 | [tools/briefs/update-2026-12-31h-each-house.json](../../../tools/briefs/update-2026-12-31h-each-house.json) | 2979 |
 | [tools/briefs/update-2026-12-31i-weather-marks.json](../../../tools/briefs/update-2026-12-31i-weather-marks.json) | 3510 |
 | [tools/briefs/update-2026-12-31j-among-people.json](../../../tools/briefs/update-2026-12-31j-among-people.json) | 2869 |
+| [tools/briefs/update-2026-12-31k-small-things.json](../../../tools/briefs/update-2026-12-31k-small-things.json) | 3767 |
