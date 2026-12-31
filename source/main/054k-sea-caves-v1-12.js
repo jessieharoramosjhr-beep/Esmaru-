@@ -112,7 +112,7 @@ function scMask112() { const M = new Uint8Array(SX * SZ); SC112.mask = M;
       void drop; void nearCave; void h; }
     try { markBox(b.x0 - 1, 0, b.z0 - 1, b.x1 + 1, SY - 1, b.z1 + 1); } catch (_) {} }
   /* each cave's rock field, kept so the island hides a face only where the cave's rock is there to stand in for it */
-  SC112.flds = []; for (const c of TC112.caves) if (!c.closed && c.sea) try { SC112.flds.push(scField112(c)); } catch (e) { tcErr112('seafield', e); } }
+  SC112.flds = []; for (const c of TC112.caves) if (!c.closed && c.sea) try { SC112.flds.push(scField112(c).thin()); } catch (e) { tcErr112('seafield', e); } }
 /* is the cave's rock solid here (false outside every cave's field) */
 function scRockAt112(x, y, z) { for (const f of SC112.flds || []) { if (x < f.X0 || z < f.Z0 || y < f.Y0 || x > f.X0 + f.NX * f.H || y > f.Y0 + f.NY * f.H || z > f.Z0 + f.NZ * f.H) continue; if (f.solid(x, y, z)) return true; } return false; }
 /* the island's own mesh: where a cave owns the column, only the grass on top is kept (a cave's floor is the sand sheet's) */
@@ -162,7 +162,7 @@ function* scFieldG112(c) { const b = scBox112(c, 0), H = SC_H112, X0 = b.x0, Z0 
     for (let p = 0; p < passes; p++) { for (let l = 0; l < NZ; l++) { yield; for (let j = 0; j < NY; j++) line(a, t, NX * (j + NY * l), 1, NX, r, w); } [a, t] = [t, a];
       for (let l = 0; l < NZ; l++) { yield; for (let i = 0; i < NX; i++) line(a, t, i + NXY * l, NX, NY, r, w); } [a, t] = [t, a];
       for (let j = 0; j < NY; j++) { yield; for (let i = 0; i < NX; i++) line(a, t, i + NX * j, NXY, NZ, r, w); } [a, t] = [t, a]; } return a; };
-  const F = yield* blur(occ, 2, 2), Wd = yield* blur(occ, 4, 2);
+  const F = yield* blur(occ, 2, 2); let Wd = yield* blur(occ, 4, 2);
   /* the relief, only near the surface: none on the cave floor where it is walked, none where the grass begins on top */
   const gcl = (X, Z) => terrainHeights[Math.max(0, Math.min(SX - 1, X)) + Math.max(0, Math.min(SZ - 1, Z)) * SX] + 1;
   for (let l = 0; l < NZ; l++) { yield; const pz = Z0 + (l + .5) * H; for (let i = 0; i < NX; i++) { if (i && !(i & 15)) yield; const px = X0 + (i + .5) * H, top = gcl(Math.floor(px), Math.floor(pz));
@@ -175,7 +175,7 @@ function* scFieldG112(c) { const b = scBox112(c, 0), H = SC_H112, X0 = b.x0, Z0 
     const i = Math.floor(fx), j = Math.floor(fy), l = Math.floor(fz), u = fx - i, v = fy - j, w = fz - l, o = i + NX * (j + NY * l);
     const c00 = A[o] * (1 - u) + A[o + 1] * u, c10 = A[o + NX] * (1 - u) + A[o + NX + 1] * u, c01 = A[o + NXY] * (1 - u) + A[o + NXY + 1] * u, c11 = A[o + NXY + NX] * (1 - u) + A[o + NXY + NX + 1] * u;
     return (c00 * (1 - v) + c10 * v) * (1 - w) + (c01 * (1 - v) + c11 * v) * w; };
-  return { F, Wd, NX, NY, NZ, X0, Y0, Z0, H, at: (x, y, z) => at(F, x, y, z), ao: (x, y, z) => at(Wd, x, y, z), solid: (x, y, z) => at(F, x, y, z) > .5 }; }
+  return { F, Wd, NX, NY, NZ, X0, Y0, Z0, H, at: (x, y, z) => at(F, x, y, z), ao: (x, y, z) => at(Wd, x, y, z), solid: (x, y, z) => at(F, x, y, z) > .5, thin() { Wd = this.Wd = null; return this; } }; }
 /* the surface where the field crosses one half, each triangle given to the cave or left to the island */
 function* scNetsG112(fld, emit) { const { F, NX, NY, NZ, X0, Y0, Z0, H } = fld, NXY = NX * NY, iso = .5, CX = NX - 1, CY = NY - 1, CZ = NZ - 1, vid = new Int32Array(CX * CY * CZ).fill(-1), P = [];
   const E = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]], v = new Float32Array(8);

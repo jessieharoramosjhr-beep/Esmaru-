@@ -741,11 +741,11 @@ const maxPt=gl.getParameter(gl.ALIASED_POINT_SIZE_RANGE)[1]||32;
 
 function upload(old,V,I){if(!I.length){if(old){gl.deleteBuffer(old.vb);gl.deleteBuffer(old.ib)}return null}
   const m=old||{vb:gl.createBuffer(),ib:gl.createBuffer(),n:0};
-  gl.bindBuffer(gl.ARRAY_BUFFER,m.vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(V),gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER,m.vb);GLMEM16.points(gl,V,8,'f3 u2 u3',gl.STATIC_DRAW);/* place, picture, light */
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);m.idx32=!!u32&&V.length/8>65000;
   if(V.length/8>65000&&!u32){I=I.filter((_,i)=>false)}
-  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,m.idx32?new Uint32Array(I):new Uint16Array(I),gl.STATIC_DRAW);m.n=I.length;return m}
-function uploadEntity(old,V,I){if(!I.length){if(old){gl.deleteBuffer(old.vb);gl.deleteBuffer(old.ib)}return null}const m=old||{vb:gl.createBuffer(),ib:gl.createBuffer(),n:0};gl.bindBuffer(gl.ARRAY_BUFFER,m.vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(V),gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);m.idx32=!!u32&&V.length/6>65000;gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,m.idx32?new Uint32Array(I):new Uint16Array(I),gl.STATIC_DRAW);m.n=I.length;return m}
+  GLMEM16.order(gl,I,m.idx32,gl.STATIC_DRAW);m.n=I.length;return m}
+function uploadEntity(old,V,I){if(!I.length){if(old){gl.deleteBuffer(old.vb);gl.deleteBuffer(old.ib)}return null}const m=old||{vb:gl.createBuffer(),ib:gl.createBuffer(),n:0};gl.bindBuffer(gl.ARRAY_BUFFER,m.vb);GLMEM16.points(gl,V,6,'f3 n3',gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);m.idx32=!!u32&&V.length/6>65000;GLMEM16.order(gl,I,m.idx32,gl.STATIC_DRAW);m.n=I.length;return m}
 function buildChunkNow(c){const r=meshChunk(c);c.op=upload(c.op,r.V,r.I);c.wt=upload(c.wt,r.WV,r.WI);c.vg=uploadEntity(c.vg,r.EV,r.EI);for(let k=0;k<3;k++){c.rocks[k]=uploadEntity(c.rocks[k],r.RV[k],r.RI[k]);c.flowers[k]=uploadEntity(c.flowers[k],r.FV[k],r.FI[k])}c.built=true}
 function processDirty(budget){let n=0;for(const i of dirtyChunks){buildChunkNow(chunks[i]);dirtyChunks.delete(i);if(++n>=budget)break}return n}
 

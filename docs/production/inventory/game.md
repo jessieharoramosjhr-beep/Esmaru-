@@ -10,9 +10,9 @@
 | [game/city-law-engine.js](../../../game/city-law-engine.js) | 22700 |
 | [game/coast-hazards.js](../../../game/coast-hazards.js) | 11734 |
 | [game/dark-path-engine.js](../../../game/dark-path-engine.js) | 8077 |
-| [game/hollow-hearth.js](../../../game/hollow-hearth.js) | 14541052 |
+| [game/hollow-hearth.js](../../../game/hollow-hearth.js) | 14549205 |
 | [game/housing-stories.js](../../../game/housing-stories.js) | 4658 |
-| [game/index.html](../../../game/index.html) | 89128 |
+| [game/index.html](../../../game/index.html) | 89633 |
 | [game/lisuna-opening.mp4](../../../game/lisuna-opening.mp4) | 4547845 |
 | [game/manifest.json](../../../game/manifest.json) | 658 |
 | [game/mh-data.js](../../../game/mh-data.js) | 5479123 |

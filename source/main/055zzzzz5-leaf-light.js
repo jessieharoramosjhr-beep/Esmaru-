@@ -408,6 +408,7 @@ if (typeof meadDefs113 === 'function') { const old = meadDefs113; meadDefs113 = 
 // Homeward (75). Keep the ordering and float rounding of the old two-copy
 // partition, but write straight into the array that ib82Mesh uploads.
 const oldMesh75 = /[?&]mesh75=old(?:&|$)/.test(location.search);
+let SHELF75 = new Float32Array(0), SHELF75T = 0;
 function leaf16Sort(M, s) {
   if (oldMesh75) return leaf16SortOld(M, s);
   const V = s.V;
@@ -417,7 +418,10 @@ function leaf16Sort(M, s) {
     if (type !== 1 && type !== 3) wood += 27;
   }
   M.n0 = wood / 9;
-  const sorted = new Float32Array(V.length);
+  /* one shelf for all of them: ib82Mesh sends the list to the chip at once and keeps nothing of it. A list of its own for each was 36 MB thrown away in the first minute (31 Dec 2026) */
+  if (SHELF75.length < V.length) SHELF75 = new Float32Array(Math.ceil(V.length * 1.25));
+  clearTimeout(SHELF75T); SHELF75T = setTimeout(() => { SHELF75 = new Float32Array(0); }, 20000);   /* 5 MB: put away when no plant has been made for a while */
+  const sorted = SHELF75.subarray(0, V.length);
   let trunk = 0, leaves = wood;
   for (let i = 0; i < V.length; i += 27) {
     const type = Math.floor(Math.fround(V[i+8]) + .0005);

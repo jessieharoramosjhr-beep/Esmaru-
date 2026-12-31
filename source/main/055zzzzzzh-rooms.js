@@ -179,7 +179,11 @@ void main(){
  gl_FragColor=vec4(post(c,vD),1.);}`;
   function prog() { if (R.prog) return R.prog; const p = mkProg(VS, FS()); R.prog = p; surf16Units(p); gl.useProgram(p.p); if (p.u.uTd) gl.uniform1i(p.u.uTd, 3); if (p.u.uTs) gl.uniform1i(p.u.uTs, 4); if (p.u.uTr) gl.uniform1i(p.u.uTr, 5); return p; }
   /* ---------- 3. a room is built a little at a time ---------- */
-  class Bag { constructor() { this.f = new Float32Array(14 * 40000); this.n = 0; } grow() { const g = new Float32Array(this.f.length * 2); g.set(this.f); this.f = g; }
+  /* a bag as big as the last room was: growing it by doubling threw 15 MB away for each room (31 Dec 2026) */
+  /* the desk a room is laid out on, up to 17 MB: one for all rooms, kept from one to the next and put away when no room has been made for 20 s. A new one for each room, and one twice as large each time it was full,
+     threw away 220 MB in six minutes (31 Dec 2026, an iPhone 13 closes the game when it runs short) */
+  const DESK = []; let deskAt = 0; class Bag { constructor() { this.f = DESK.pop() || new Float32Array(14 * 60000); this.n = 0; } grow() { const g = new Float32Array(Math.ceil(this.f.length / 14 * 1.5) * 14); g.set(this.f); this.f = g; }
+    done() { this.f.fill(0, 0, this.n * 14); if (DESK.length < 2) DESK.push(this.f); this.f = null; clearTimeout(deskAt); deskAt = setTimeout(() => { DESK.length = 0; }, 20000); }
     v(x, y, z, u, w, nx, ny, nz, r, g, b, m) { let o = this.n * 14; if (o + 14 > this.f.length) this.grow(); const f = this.f; f[o++] = x; f[o++] = y; f[o++] = z; f[o++] = u; f[o++] = w; f[o++] = nx; f[o++] = ny; f[o++] = nz; f[o++] = r; f[o++] = g; f[o++] = b; f[o++] = m; this.n++; } }
   function* build(h) {
     const low = window.EsmaruPerf131?.enabled() || (S.quality ?? 1) === 0, FUR = low ? 5 : 9, g = h.y, cx = h.x + MID81 + .5, cz = h.z + MID81 + .5, sd = (h.x * 7 + h.z * 13) % 97, props82 = roomProps82(h), hearth = props82.find(p => p.tid === 'hearth'), s = new Bag(), rnd = (a, b) => hash81(a, b, sd + 401), nz = (x, y, z) => vn82(x + sd, y, z);
@@ -306,7 +310,7 @@ void main(){
     yield 1;
     }
     /* ---- the light: how much of the door and of the smoke hole each point sees, past the posts and pots ---- */
-    const f = s.f, n = s.n, L = new Uint8Array(n * 4), seen = new Map(), nO = OCC.length, O = new Float32Array(nO * 5); OCC.forEach((o, i) => O.set(o, i * 5));
+    const f = s.f, n = s.n; const L = new Uint8Array(n * 4), seen = new Map(), nO = OCC.length, O = new Float32Array(nO * 5); OCC.forEach((o, i) => O.set(o, i * 5));
     let R0 = 0, R1 = 0; const hit = (x, y, z, X, Y, Z) => { const dx = X - x, dz = Z - z, l2 = dx * dx + dz * dz || 1e-6; for (let i = 0; i < nO; i++) { if (i >= R0 && i < R1) continue; const o = i * 5, ex = O[o] - x, ez = O[o + 1] - z, r = O[o + 2]; if (ex * ex + ez * ez < r * r * 1.02) continue; const t = (ex * dx + ez * dz) / l2; if (t <= 0 || t >= 1) continue; const px = ex - dx * t, pz = ez - dz * t; if (px * px + pz * pz > r * r) continue; const yy = y + (Y - y) * t; if (yy < O[o + 4] && yy > O[o + 3] - .05) return true; } return false; };
     /* most things in a room stand in nobody's way: before the sixteen looks at the door and the three at the smoke hole, only those are kept that one of them could meet at all (28 Dec 2026: the same light to the last
        digit in a fifth of the time; it was nine tenths of making a room) */
@@ -329,7 +333,7 @@ void main(){
     /* packed: place, picture place, way it faces, colour and what it is, light: 32 bytes */
     const out = new ArrayBuffer(n * 32), of = new Float32Array(out), ob = new Uint8Array(out), oi = new Int8Array(out);
     for (let i = 0; i < n; i++) { const o = i * 14, w = i * 8, b = i * 32; for (let k = 0; k < 5; k++) of[w + k] = f[o + k]; for (let k = 0; k < 3; k++) { oi[b + 20 + k] = Math.round(cl(f[o + 5 + k], -1, 1) * 127); ob[b + 24 + k] = Math.round(cl(f[o + 8 + k], 0, 1) * 255); } ob[b + 27] = f[o + 11]; for (let k = 0; k < 4; k++) ob[b + 28 + k] = L[i * 4 + k]; if ((i & 8191) === 8191) yield 1; }
-    return { data: out, n, shell, mid, cx, cz, g, sd, hearth: hearth ? [hearth.cx, g + FY, hearth.cz] : null };
+    s.done(); return { data: out, n, shell, mid, cx, cz, g, sd, hearth: hearth ? [hearth.cx, g + FY, hearth.cz] : null };
   }
   /* ---------- 4. drawing ---------- */
   const takes = h => R.on && !R.err && !!h && (!h.broken81 || !!h.room16) && !h.removed, WHO = new Float32Array(NW * 4), who = (h, m) => { WHO.fill(0); let n = 0; const add = (x, y, z, r) => { if (n >= NW || Math.hypot(x - m.cx, z - m.cz) > RL + 1.6 || Math.abs(y - m.g - 1) > 1.4) return; WHO[n * 4] = x; WHO[n * 4 + 1] = y; WHO[n * 4 + 2] = z; WHO[n * 4 + 3] = r; n++; };
@@ -341,21 +345,22 @@ void main(){
      within ten metres: a stop of 0.1 to 0.4 s on this computer. Now only when you stand in the door. Behind the dark of a mission's beginning it may take longer: nobody sees it */
   function make(h, m, d2) {
     if (!job || job.m !== m || job.sig !== m.want) { const old = job; if (aside && aside.m === m && aside.sig === m.want) { job = aside; aside = old; } else { job = { it: build(h), m, sig: m.want, t: performance.now() }; if (old && old.m !== m) aside = old; } if (aside && aside.m.want !== aside.sig) aside = null; }
-    const dark = !!(HH.warm16 && HH.warm16.busy), t0 = performance.now(); step(!m.ok && d2 < 17 ? 1e9 : dark ? 60 : d2 < NEARBY ? 7 : d2 < 400 ? 4 : 3); R.work = performance.now() - t0; if (R.work > R.most) R.most = R.work;
+    const dark = !!(HH.warm16 && HH.warm16.busy), t0 = performance.now(); step((!m.ok || !m.buf) && d2 < 17 ? 1e9 : dark ? 60 : d2 < NEARBY ? 7 : d2 < 400 ? 4 : 3); R.work = performance.now() - t0; if (R.work > R.most) R.most = R.work;
   }
   /* from behind nothing of a room can be seen: the only ways in for the eye are the door, which looks south, and from above the smoke hole */
   const hidden = (h, dz, d2) => !R.all && !h.open16 && dz > -2 && d2 > 28.1 && camEy < h.y + 5;
   /* the village's six, and what stands elsewhere on the island and is drawn by this file too (R.extra). One list, made again only when one of the two has changed */
   R.extra = null; let all = null, all0 = null, all1 = null; const homes = () => { const L = VALE63.structures; if (!R.extra || !R.extra.length || !L) return L; if (all0 !== L || all1 !== R.extra || all.length !== L.length + R.extra.length) { all0 = L; all1 = R.extra; all = L.concat(R.extra); } return all; };
   /* how many houses near by have no room yet, for whoever waits behind the dark (055zzzzzzz) */
-  R.waiting = r => { let n = 0; if (R.on && !R.err) for (const h of homes() || []) { if (!h || !h.style82 || !takes(h)) continue; const dx = h.x + MID81 + .5 - camEx, dz = h.z + MID81 + .5 - camEz; if (dx * dx + dz * dz > r * r) continue; const m = R.M.get(h); if (!m || !m.ok) n++; } return n; };
+  R.waiting = r => { let n = 0; if (R.on && !R.err) for (const h of homes() || []) { if (!h || !h.style82 || !takes(h)) continue; const dx = h.x + MID81 + .5 - camEx, dz = h.z + MID81 + .5 - camEz; if (dx * dx + dz * dz > r * r) continue; const m = R.M.get(h); if (!m || !m.ok || !m.buf) n++; } return n; };
+  R.away = 0;
   function draw(sk, amb, near, far, fog) {
     R.inside = false; if (!R.on || R.err) return; const L = homes(); if (!L || !L.length) return; const now = performance.now() / 1000; let SM = 1, pr = null, need = null, needM = null, needD = 1e9;
-    for (let i = 0; i < L.length; i++) { const h = L[i]; if (!h?.style82 || !takes(h)) continue; const cx = h.x + MID81 + .5, cz = h.z + MID81 + .5, dx = cx - camEx, dz = cz - camEz, d2 = dx * dx + dz * dz; { const e = R.M.get(h); if (e) e.near = d2 < 31 * 31; if (d2 < 3.7 * 3.7 && !h.open16 && Math.abs(camEy - h.y - 3) < 2.6) R.inside = true; }   /* inside: no pollen, no leaves drift through the air (007, 022) */ const seen = d2 < 34 * 34 && !hidden(h, dz, d2) && frusSphere(cx, h.y + 3, cz, 5); if (!seen && d2 > 16 * 16) continue;   /* close by it is made whether or not you look: it is there when you turn round */
+    for (let i = 0; i < L.length; i++) { const h = L[i]; if (!h?.style82 || !takes(h)) continue; const cx = h.x + MID81 + .5, cz = h.z + MID81 + .5, dx = cx - camEx, dz = cz - camEz, d2 = dx * dx + dz * dz; { const e = R.M.get(h); if (e) { e.near = d2 < 31 * 31; if (d2 < 75 * 75) e.last = now; else if (e.buf && now - e.last > 30 && !(job && job.m === e) && !(aside && aside.m === e)) { gl.deleteBuffer(e.buf); e.buf = null; e.sig = -1; R.away++; } /* half a minute far from here: its 2 to 5 MB go back, and it is made again when you come near (31 Dec 2026) */ } if (d2 < 3.7 * 3.7 && !h.open16 && Math.abs(camEy - h.y - 3) < 2.6) R.inside = true; }   /* inside: no pollen, no leaves drift through the air (007, 022) */ const seen = d2 < 34 * 34 && !hidden(h, dz, d2) && frusSphere(cx, h.y + 3, cz, 5); if (!seen && d2 > 16 * 16) continue;   /* close by it is made whether or not you look: it is there when you turn round */
       let m = R.M.get(h); if (!m) R.M.set(h, m = { ok: false, buf: null, sig: -1, at: -9, n: 0, cx, cz, g: h.y, sd: 0, hearth: null });
       if (now - m.at > .6) { m.at = now; const sig = roomSig(h); m.want = sig; m.lit = 0; m.door = null; for (const p of props) { if (Math.abs(p.cx - cx) > 5.5 || Math.abs(p.cz - cz) > 5.5) continue; if (p.tid === 'hearth' && p.t.emit) m.lit = 1; if (p.tid === 'door') m.door = p; } }
       if (m.want !== m.sig && d2 < needD) { needD = d2; need = h; needM = m; }
-      if (!seen || !m.ok) continue; if (!R.tex && !R.tried) bake(); if (!R.tex) return;
+      if (!seen || !m.ok || !m.buf) continue; if (!R.tex && !R.tried) bake(); if (!R.tex) return;
       if (!pr) { pr = prog(); gl.useProgram(pr.p); enableAttrs(pr.a.aPos, pr.a.aUV, pr.a.aNor, pr.a.aCol, pr.a.aL); const u = pr.u; gl.uniformMatrix4fv(u.uVP, false, mVP); gl.uniform3f(u.uCam, camEx, camEy, camEz); setFogU(pr, near, far, fog); surf16Bind(); R.t5 = null; gl.activeTexture(gl.TEXTURE5); R.t5 = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.bindTexture(gl.TEXTURE_2D, R.tex.rush); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, R.tex.stick); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, R.tex.daub); gl.activeTexture(gl.TEXTURE0);
         /* the day outside, as light and not as screen colour: sky and lit ground for the door, sky for the hole, and the sun alone */
         const st = L116.active && L116.st, F = st ? st.F : null, G = st ? st.G : null, C = st ? st.C : null; for (let k = 0; k < 3; k++) { const b = sk.sc[k] * sk.lvl, f = F ? F[k] : .8, g = G ? G[k] : .5, c = C ? C[k] : .4; D3[k] = li(Math.min(1.6, b * (f * .72 + g * .34 + c * .34))) * R.tune[2]; T3[k] = li(Math.min(1.6, b * (f + c * .15))); S3[k] = st && st.D[1] > 0 ? Math.max(0, li(Math.min(2, b * (f + c))) - li(b * f)) * R.tune[3] * (.3 + .7 * cl((st.s ?? 1) * 4, 0, 1)) : 0; /* the moon through the smoke hole is a breath of light, not a lamp */ E3[k] = Math.min(1.5, b * (F ? 1.18 : 1.05)); }

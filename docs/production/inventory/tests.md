@@ -19,6 +19,7 @@
 | [tests/aulinai-ravine.cjs](../../../tests/aulinai-ravine.cjs) | 10036 |
 | [tests/autosave.cjs](../../../tests/autosave.cjs) | 8568 |
 | [tests/avela.cjs](../../../tests/avela.cjs) | 12257 |
+| [tests/back-again.cjs](../../../tests/back-again.cjs) | 7841 |
 | [tests/beard-look.cjs](../../../tests/beard-look.cjs) | 7379 |
 | [tests/beard.cjs](../../../tests/beard.cjs) | 37982 |
 | [tests/blows.cjs](../../../tests/blows.cjs) | 13821 |
@@ -91,7 +92,7 @@
 | [tests/fog-lite.cjs](../../../tests/fog-lite.cjs) | 8783 |
 | [tests/four-doors.cjs](../../../tests/four-doors.cjs) | 20151 |
 | [tests/gil.cjs](../../../tests/gil.cjs) | 14403 |
-| [tests/gl-memory.cjs](../../../tests/gl-memory.cjs) | 10510 |
+| [tests/gl-memory.cjs](../../../tests/gl-memory.cjs) | 15292 |
 | [tests/goat-look.cjs](../../../tests/goat-look.cjs) | 14463 |
 | [tests/goat-world.cjs](../../../tests/goat-world.cjs) | 11675 |
 | [tests/going-home-parts.cjs](../../../tests/going-home-parts.cjs) | 35249 |
@@ -158,6 +159,7 @@
 | [tests/live-changes.cjs](../../../tests/live-changes.cjs) | 9993 |
 | [tests/living-web.cjs](../../../tests/living-web.cjs) | 10583 |
 | [tests/loading-pictures.cjs](../../../tests/loading-pictures.cjs) | 5141 |
+| [tests/long-memory.cjs](../../../tests/long-memory.cjs) | 7897 |
 | [tests/loose-things.cjs](../../../tests/loose-things.cjs) | 19106 |
 | [tests/low-run.cjs](../../../tests/low-run.cjs) | 6609 |
 | [tests/made-once.cjs](../../../tests/made-once.cjs) | 6264 |

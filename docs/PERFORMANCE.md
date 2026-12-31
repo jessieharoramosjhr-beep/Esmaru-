@@ -392,6 +392,35 @@ Measured on this machine (SwiftShader), in the middle of the village in March: 9
 | Shadows | Only what stands within five metres, in the middle shape |
 | Shader | The leaf light changed, so the shader book was renewed: `--renew`, then `--add`. A visit to First Light had missed 32 of 107 before |
 
+## What an iPhone holds after ten minutes (1.14.88)
+Work sheet 73. Jessie, iPhone 13: "It keeps kicking me out", and "it usually just takes me to the main title screen again". Safari ends a page that holds too much and opens it anew, and the page that opens is the title. **Not measured on a
+real iPhone:** the numbers are what the game itself holds in Chrome as an iPhone 13 (its own numbers and lists, points and pictures on the chip, sound), with the drawing left out.
+
+**[M]** The same way over the island twice on the same build, once with the old storage (`?small=0&putaway=0`) and once with the new, `tools/perf/long-play.cjs`, in MB after tidying:
+
+| | title | on the island | 1 min | 2 min | 3 min | 4 min | 5 min | highest for a moment |
+|---|---|---|---|---|---|---|---|---|
+| before | 440 | 579 | 725 | 722 | 829 | 909 | 883 | 1,194 |
+| 1.14.88 | 459 | 571 | 701 | 712 | 719 | 759 | 743 | 1,071 |
+
+(A run of ten minutes before the change went on to 907 and stayed at 890.)
+
+The finished build once more, five and a half minutes (31 Dec, 06:34 UTC): 494 on the title, 587 on the island, then 651, 649, 641, 642; highest for a moment 1,103. The walker took another way this time and stayed in the north of the island, so these numbers are not to be set beside the table; what they show is that nothing grows any more.
+
+| What | Where | Off with |
+|---|---|---|
+| **Points kept small on the chip.** A place stays as exact as it was (four bytes a number), a direction and a colour take one byte a number, a place in a picture two. The memory layer packs them on their way and tells the chip how they lie, so no module that draws them had to change. A mesh with a number that does not fit stays as it was, by itself | `GLMEM16.points(gl, lists, step, what, use)` in `000-a`; ground, plants, trees, houses | `?small=0` |
+| **Lists sent without a copy.** All houses of the village were copied into one list of 30 MB each time a house changed (four times in the first minute); now they go one behind the other | `hsSync` (006), the same `points` with several lists | |
+| **One desk instead of a new one each time.** Laying out a room wrote on a list of 8 MB, then 17; the search for a way at the founding on ten of 15; every plant on one of its own; a look into another time on a new one in every picture (135 MB in six seconds) | `055zzzzzzh`, `055zzzzzzzm`, `055zzzzz5`, `054i` | |
+| **What was made for one occasion goes when it is over.** A look into the past makes a second island of 2,100 to 2,300 pieces, 77 to 93 MB; it stayed until the game was closed | `HH.putAway16` (`055zzzzzzzzn`) | `?putaway=0` |
+| **Rooms go back** half a minute after one has left them by 75 m, and are made again on the way home, before they can be seen | `055zzzzzzh` | |
+| **If the phone closes the game all the same,** it opens again where it last saved and not on the title | `HH.backAgain16` (`055ra`), [IPHONE.md](IPHONE.md) | `?back=0` |
+
+- **Nothing looks different.** `tools/perf/same-small.cjs` freezes a moment and draws it with the points packed and whole: on the shore 916 of 740,610 points differ, each by one step of 255; in the village, where firelight moves by itself, 99.7 of a
+  hundred are within one step. `tests/gl-memory.cjs` reads the packed numbers back from the chip one by one.
+- **Still the largest:** people's bodies (34 to 45 of them, 40 to 52 MB: skin and faces, left whole on purpose), leaves (39 MB: their numbers carry more than a direction, so they don't fit one byte), the page's own copies of the house models (44 MB), four
+  lists of the whole island (31 MB).
+
 ## Rules for everything new
 1. **Never ask the chip** (`getParameter`, `isEnabled`, `getUniform`, `getError`, `readPixels`, `checkFramebufferStatus`)
    while playing. The layer answers the common ones; the others still stop the game.
@@ -409,7 +438,8 @@ Measured on this machine (SwiftShader), in the middle of the village in March: 9
 8. **Write to the page only what is another,** and ask for sizes (`offsetWidth`, `getBoundingClientRect`, `getComputedStyle`) before writing, not after.
    Each write followed by a question makes the browser work out the page again.
 9. **A round "to be safe" is not free.** Let it wait its turn (`HH.ground16.later`), and count how often it finds something.
-10. **Every push to main publishes the game.** Run `python build.py --release <version>` before the commit. The build tag
+10. **Send points with `GLMEM16.points`,** not with `bufferData(new Float32Array(...))`: it packs them, makes no copy, and takes several lists one behind the other. What was made for one occasion is deleted when it is over.
+11. **Every push to main publishes the game.** Run `python build.py --release <version>` before the commit. The build tag
    changes only when the game's content does, so a push that changes only documents costs players nothing.
 
 ## Measuring
