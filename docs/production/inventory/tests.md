@@ -12,6 +12,7 @@
 | [tests/alvaro-life-voice.cjs](../../../tests/alvaro-life-voice.cjs) | 16748 |
 | [tests/alvaro-outfit.cjs](../../../tests/alvaro-outfit.cjs) | 14552 |
 | [tests/alvaro-weight.cjs](../../../tests/alvaro-weight.cjs) | 8335 |
+| [tests/among-people.cjs](../../../tests/among-people.cjs) | 18234 |
 | [tests/asked-once.cjs](../../../tests/asked-once.cjs) | 11873 |
 | [tests/audio.cjs](../../../tests/audio.cjs) | 19655 |
 | [tests/aulinai-lead.cjs](../../../tests/aulinai-lead.cjs) | 502 |

@@ -9,7 +9,7 @@
 | [source/main/000-start-hh-core-and-settings.js](../../../source/main/000-start-hh-core-and-settings.js) | 116280 |
 | [source/main/000z-astc-textures.js](../../../source/main/000z-astc-textures.js) | 6410 |
 | [source/main/001-physics.js](../../../source/main/001-physics.js) | 104332 |
-| [source/main/002-props-furniture-services-workplaces.js](../../../source/main/002-props-furniture-services-workplaces.js) | 127179 |
+| [source/main/002-props-furniture-services-workplaces.js](../../../source/main/002-props-furniture-services-workplaces.js) | 127295 |
 | [source/main/003-one-building-system-plans-lots-builders-upgrades.js](../../../source/main/003-one-building-system-plans-lots-builders-upgrades.js) | 134429 |
 | [source/main/004-landscaping-in-town-view-cities-skylines-style.js](../../../source/main/004-landscaping-in-town-view-cities-skylines-style.js) | 134929 |
 | [source/main/005-making-a-living-skills-jobs-minigames-errands-st.js](../../../source/main/005-making-a-living-skills-jobs-minigames-errands-st.js) | 161270 |
@@ -418,7 +418,8 @@
 | [source/main/055zzzzzzzzo-door-heaps.js](../../../source/main/055zzzzzzzzo-door-heaps.js) | 13436 |
 | [source/main/055zzzzzzzzp-each-house.js](../../../source/main/055zzzzzzzzp-each-house.js) | 41420 |
 | [source/main/055zzzzzzzzq-weather-marks.js](../../../source/main/055zzzzzzzzq-weather-marks.js) | 28244 |
+| [source/main/055zzzzzzzzr-among-people.js](../../../source/main/055zzzzzzzzr-among-people.js) | 17238 |
 | [source/main/055zzzzzzzzz-rabbit.js](../../../source/main/055zzzzzzzzz-rabbit.js) | 14657 |
 | [source/main/055zzzzzzzzzz-deer.js](../../../source/main/055zzzzzzzzzz-deer.js) | 10372 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1223 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 191257 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 191755 |
