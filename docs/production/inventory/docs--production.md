@@ -16,5 +16,5 @@
 | [docs/production/mocap.md](../mocap.md) | 3858 |
 | [docs/production/people-and-culture.md](../people-and-culture.md) | 9548 |
 | [docs/production/story.md](../story.md) | 6635 |
-| [docs/production/testing.md](../testing.md) | 13060 |
+| [docs/production/testing.md](../testing.md) | 13574 |
 | [docs/production/world.md](../world.md) | 3114 |

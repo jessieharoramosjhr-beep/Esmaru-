@@ -66,7 +66,9 @@
 | [tests/desire-lines.cjs](../../../tests/desire-lines.cjs) | 13859 |
 | [tests/dev-tools.cjs](../../../tests/dev-tools.cjs) | 13356 |
 | [tests/don-alvaro-retopo.cjs](../../../tests/don-alvaro-retopo.cjs) | 2297 |
+| [tests/door-heaps.cjs](../../../tests/door-heaps.cjs) | 6930 |
 | [tests/dragon-tree.cjs](../../../tests/dragon-tree.cjs) | 13912 |
+| [tests/dropped-things.cjs](../../../tests/dropped-things.cjs) | 9276 |
 | [tests/eagle-eye.cjs](../../../tests/eagle-eye.cjs) | 13345 |
 | [tests/eaten-alive.cjs](../../../tests/eaten-alive.cjs) | 11978 |
 | [tests/encounter-motion.cjs](../../../tests/encounter-motion.cjs) | 2764 |
@@ -88,7 +90,7 @@
 | [tests/first-strand.cjs](../../../tests/first-strand.cjs) | 1203 |
 | [tests/first-touch.cjs](../../../tests/first-touch.cjs) | 11756 |
 | [tests/flat-shore.cjs](../../../tests/flat-shore.cjs) | 3417 |
-| [tests/flowers.cjs](../../../tests/flowers.cjs) | 21298 |
+| [tests/flowers.cjs](../../../tests/flowers.cjs) | 25200 |
 | [tests/fog-lite.cjs](../../../tests/fog-lite.cjs) | 8783 |
 | [tests/four-doors.cjs](../../../tests/four-doors.cjs) | 20151 |
 | [tests/gil.cjs](../../../tests/gil.cjs) | 14403 |
@@ -160,7 +162,7 @@
 | [tests/living-web.cjs](../../../tests/living-web.cjs) | 10583 |
 | [tests/loading-pictures.cjs](../../../tests/loading-pictures.cjs) | 5141 |
 | [tests/long-memory.cjs](../../../tests/long-memory.cjs) | 7897 |
-| [tests/loose-things.cjs](../../../tests/loose-things.cjs) | 19106 |
+| [tests/loose-things.cjs](../../../tests/loose-things.cjs) | 19141 |
 | [tests/low-run.cjs](../../../tests/low-run.cjs) | 6609 |
 | [tests/made-once.cjs](../../../tests/made-once.cjs) | 6264 |
 | [tests/makers-tools.cjs](../../../tests/makers-tools.cjs) | 12320 |
@@ -312,6 +314,7 @@
 | [tests/wild-arrivals.cjs](../../../tests/wild-arrivals.cjs) | 20077 |
 | [tests/wild-closeup.cjs](../../../tests/wild-closeup.cjs) | 1953 |
 | [tests/wild-voices.cjs](../../../tests/wild-voices.cjs) | 2345 |
+| [tests/work-places.cjs](../../../tests/work-places.cjs) | 15767 |
 | [tests/worn-paths.cjs](../../../tests/worn-paths.cjs) | 13933 |
 | [tests/wounds-models.cjs](../../../tests/wounds-models.cjs) | 11879 |
 | [tests/wounds.cjs](../../../tests/wounds.cjs) | 15845 |
