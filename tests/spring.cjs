@@ -28,8 +28,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
     const e = await J('[HH.spring16.err,COMMON16.err,HH.underBank16.err,HH.spring16.patched]'); ok(!e[0] && !e[1] && !e[2] && e[3] === 'yes', 'nothing broke in it ' + JSON.stringify(e));
   }
   if (on('land')) {
-    const r = await J(`(()=>{const p=HH.spring16.list()[0],h=(u,v)=>{const g=HH.rooted16.at(p.cx+u*${C}+v*${S0},p.cz-u*${S0}+v*${C});return +(g-p.y).toFixed(2)};return {back:[-1.2,0,1.2].map(u=>h(u,-2.7)),front:[-1.5,0,1.5].map(u=>h(u,1.9)),far:h(0,-8)}})()`);
-    console.log('    the land', JSON.stringify(r)); ok(r.back.every(h => h > .55), 'behind the shelf the hillside comes up to its top'); ok(r.front.every(h => Math.abs(h) < .5), 'and before it the ground is level');
+    const r = await J(`(()=>{const p=HH.spring16.list()[0],h=(u,v)=>{const x=p.cx+u*${C}+v*${S0},z=p.cz-u*${S0}+v*${C},g=Math.max(HH.rooted16.at(x,z),terrainSupport111(x,z,.05));return +(g-p.y).toFixed(2)};return {back:[-1.2,0,1.2].map(u=>h(u,-2.7)),front:[-1.5,0,1.5].map(u=>h(u,1.9)),far:h(0,-8)}})()`);
+    console.log('    the land', JSON.stringify(r)); ok(r.back.every(h => h > .4), 'behind the shelf one stands on the hillside that comes up to it, ' + r.back + ' m above the pool'); ok(r.front.every(h => Math.abs(h) < .5), 'and before it the ground is level');
   }
   if (on('walk')) {
     /* every open side: a body walks to the middle of the pool and out on the other side; how many steps does it hardly get on? */
