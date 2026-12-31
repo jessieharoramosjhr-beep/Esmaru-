@@ -74,6 +74,7 @@ Work and dates are in row 93 of [the work sheet](unfinished-work.md). Words in q
 ### Scene and missions
 | What | State |
 |---|---|
+| Tap a spot and they walk there ("like The Sims where you like press a spot and they walk there", "customize it so they could run or like different stuff") | built and tried, 31 Dec: Scene builder, Walk ([how](NEW-SCENE.md)); the game's own walk along a way round what stands there; `tests/scene-walk.cjs` |
 | Scene builder: moments, moves, voice lines, captions, ready-made beginnings ("create scenes like really, really fast") | built and tried: nine typed lines became a scene of 16 s in under half a second, with its cuts, its light and its captions ([how](NEW-SCENE.md)); `tests/new-scene.cjs` |
 | Voice lines uploaded or recorded in the studio | built |
 | Open it "even while playing inside of a mission"; the mission stands still and goes on where it was | tested in the supper, a walking mission and a film |

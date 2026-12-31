@@ -22,7 +22,7 @@ Lisuna (tender): You came.
 | Line | What it does |
 |---|---|
 | `Name: words` | says it, with a caption. `Name (sad): words` with that face; `Name (to Ivo): words` to somebody |
-| `[Name does something]` | walks to somebody, walks away, steps back, runs, hurries, turns to somebody or left, right, away, looks at somebody, at the sea, down, up; or takes a pose: sits, sits on the ground, kneels, crouches, prays, digs, offers, points, reaches, cries, stands, lies down |
+| `[Name does something]` | **goes**: walks, strolls, hurries, runs, sneaks, limps, staggers, or walks tired, proud, wary, gracefully; to somebody (`walks to Lisuna`), to a place of the island (`runs to 91, 233`), away, left, right, a step back. Or turns to somebody or left, right, away, looks at somebody, at the sea, down, up; or takes a pose: sits, sits on the ground, kneels, crouches, prays, digs, offers, points, reaches, cries, stands, lies down |
 | `= 2` | seconds in which nobody speaks |
 | `# sunset, rain` | the hour (sunrise, morning, noon, afternoon, sunset, evening, night, `# 21:30 h`), rain, storm, fog, snow, wind |
 | `* close Lisuna` | your own shot: wide, both, close, eyes, shoulder, behind, ahead, low, above, hands, first person. Above everything else it is only the first picture; **one in the middle and all cuts are yours** |
@@ -30,6 +30,19 @@ Lisuna (tender): You came.
 Faces: afraid, horror, grief, crying, laugh, smile, tender, anger, shout, tired, wary, listening, calm.
 
 A pose is looked for by its words in the library (`game/studio/library.json`). Twelve plain ones are there for this (`tools/photo/shots/plain-poses.json`); a pose you made and named is found the same way. A line that was not understood is named, never left out in silence.
+
+## They walk on their own feet
+Jessie, 31 Dec 2026: "it looks like instead of walking, she's like being dragged there like a ghost ... maybe add a tool where like kind of like The Sims where you like press a spot and they walk there."
+
+Whoever goes somewhere in a scene really walks there (`HH.sceneWalk16`, [how and why](MOVEMENT.md)): round rocks, walls, trees and the others, slower at corners and uphill, every foot where it lands, steps heard and left in the sand. How long it takes is worked out from the way; you give no seconds. When there is no way on foot, the line is named in what was not understood.
+
+**Tap a spot and they go there.** Studio, **Scene builder, Walk** (or People, somebody, **Walk to a spot**):
+1. Pick who, press **Tap where they go**, tap the ground. They go at once. The dots are the way.
+2. Tap again and they go on from there without stopping. Tap somebody and they walk up to them and face them.
+3. **How fast** (Stroll, Walk, Hurry, Run, Sneak), **In what way** (Tired, Proud, With a limp and so on), **There they face**, **Sets off at**: change any of them and the same walk is made again.
+4. **Their next walk** begins a new one after this. Pick somebody else and they walk at the same time.
+
+By code: `HH.sceneWalk16.go('Lisuna', [x, z] or 'Ralena', { pace: 'run', way: 'limp', face: 'Mateo' })` in the open scene (x, z in the shot).
 
 ## Look at it
 ```

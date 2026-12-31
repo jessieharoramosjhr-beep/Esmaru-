@@ -1,10 +1,10 @@
 {
- "label": "E S M A R U   /   30 DECEMBER 2026   •   A NEW SCENE FROM TYPED LINES",
+ "label": "E S M A R U   /   30 AND 31 DECEMBER 2026   •   A NEW SCENE FROM TYPED LINES",
  "footer": "Current direction   /   Earlier editions follow for reference",
  "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
  "briefs": {
   "Esmaru-v1.10-Development-Notes.pdf": {
-   "title": "A new scene from typed lines",
+   "title": "A new scene from typed lines, and people who really walk in it",
    "sections": [
     [
      "Jessie's direction, 30 December 2026",
@@ -13,6 +13,10 @@
     [
      "How it works",
      "You type what is said and done, a line each. The scene builder places the people, moves them, finds their poses in the library by plain words (sits, kneels, points, lies down), chooses and cuts the shots and writes the captions. Nine lines became a scene of 16 seconds in under half a second."
+    ],
+    [
+     "They walk on their own feet (31 December)",
+     "Jessie, of the first film: \"it looks like instead of walking, she's like being dragged there like a ghost ... maybe add a tool where like kind of like The Sims where you like press a spot and they walk there.\" Now everybody in a scene walks with the game's own walk: round what stands in the way, slower at corners and uphill, every foot where it lands. Scene builder, Walk: tap a spot and they go there; tap again and they go on; tap somebody and they walk up to them. Stroll, walk, hurry, run or sneak; tired, proud, with a limp and more. In typed lines: [Lisuna runs to 91, 233], [Mateo limps to Lisuna]. Test: tests/scene-walk.cjs."
     ],
     [
      "What it sees to by itself",
