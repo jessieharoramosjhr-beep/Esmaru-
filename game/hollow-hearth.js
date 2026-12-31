@@ -4620,9 +4620,13 @@ vec3 mdCarve(SFQ vec3 o,vec3 on,vec3 n0,vec3 C){vec3 n1=skStone(o+3.,n0,C*1.1,1.
  return n1;}
 vec3 mdSk16(SFQ vec3 o,vec3 on,vec3 N,vec3 C){vec3 n0=normalize(on+vec3(0.,1e-5,0.)),n1=n0;float g=max(C.g,.0001),m=C.r/g,k=C.b/g;
  if(m>1.24&&m<1.55&&k<.95){vec3 X=k<.46?vec3(1.,0.,0.):k<.68?vec3(0.,1.,0.):vec3(0.,0.,1.);C.b=g*.62;float en=abs(dot(n0,X));SFQ float al=dot(o,X);
-  if(en>.75){/* cut across: rings and cracks */vec3 a=X.yzx,b=X.zxy;SFQ vec2 q=vec2(dot(o,a),dot(o,b));float w=sfS(q*3.).b,r=length(q+vec2(C.r*.3,-C.g*.4)),f=fract(r*95.+w*2.2);gSk=C*(.62+.22*smoothstep(0.,.5,f)*smoothstep(1.,.62,f)+.42*w);gSkO=1.;}
+  if(en>.75){/* cut across. Nobody on the island had a saw: the end is hewn, stroke beside stroke, and shows no even circles. Years lie close and uneven round a heart that is not in the middle, dark with resin (tea) inside and pale outside; it splits from the heart outwards as it dries (docs/research/WORK-PLACES.md, Wood and stone) */
+   vec3 a=X.yzx,b=X.zxy;SFQ vec2 q=vec2(dot(o,a),dot(o,b)),p=q+vec2(.017,-.011);vec4 w=sfS(q*2.1+.3),v=sfS(q*8.3+.4),u=sfS(q*31.);SFQ float r=length(p);vec2 d=p/max(r,.004);float D=1./gl_FragCoord.w,fd=smoothstep(5.,1.2,D);r+=(w.b-.5)*.030+(v.b-.5)*.005;
+   vec4 l=sfS(vec2(r*1.9,.37)),e=sfS(d*.62+vec2(r*.30,.19));float f=fract(r*88.+l.b*9.),y=smoothstep(0.,.7,f)*smoothstep(1.,.86,f)*(.35+.9*l.a),hw=smoothstep(.016,-.016,r-.115),cr=(1.-smoothstep(.006,.022+.02*w.a,abs(e.b-.5)))*smoothstep(.012,.05,r)*smoothstep(.40,.56,e.a);
+   vec2 c=q*vec2(14.,9.)+w.xy*2.4;float h=fract(c.x+floor(c.y)*.37)-.5;gSk=C*(.60+.40*v.b+.26*u.b)*(1.-.30*y*fd);gSk=mix(gSk,gSk*vec3(.80,.60,.46),hw*.72);gSk*=.93+.14*smoothstep(-.5,.5,h);gSk*=1.-.80*cr;gSkO=1.-.5*cr;
+   n1=normalize(n0+(a*(v.x-.5)+b*(v.y-.5))*.42+(a*(u.x-.5)+b*(u.y-.5))*.30+a*h*.20);}
   else{/* along the grain: fibres, cracks, and the strokes of the axe across it */vec3 t=normalize(cross(X,n0)+vec3(1e-4));SFQ float u=dot(o,t)+dot(o,n0)*.37;vec4 a=sfR(vec2(u*1.9+C.r*7.,al*.10+C.r*3.)),b=sfS(vec2(u*5.5+C.g*9.,al*.42)),d=sfS(vec2(u*17.,al*1.1)+C.r*5.);
-   float s=al*11.+u*4.5+sin(al*3.+C.r*40.)*.7,h=fract(s)-.5,cr=smoothstep(.40,.27,a.b)*.8;gSk=C*(.42+.62*b.b+.62*d.b)*(1.-.62*cr)*(.975+.05*smoothstep(-.5,.5,h));gSk=mix(gSk,vec3(dot(gSk,vec3(.34)))*vec3(1.04,1.,.93),.34*smoothstep(.42,.62,b.a*.5+a.b*.5));gSkO=mix(1.,.45,cr);
+   float s=al*9.+u*4.5+(b.a-.5)*1.7+(a.a-.5)*3.2,h=fract(s)-.5,cr=smoothstep(.40,.27,a.b)*.8;gSk=C*(.42+.62*b.b+.62*d.b)*(1.-.62*cr)*(.975+.05*smoothstep(-.5,.5,h));gSk=mix(gSk,vec3(dot(gSk,vec3(.34)))*vec3(1.04,1.,.93),.34*smoothstep(.42,.62,b.a*.5+a.b*.5));gSkO=mix(1.,.45,cr);
    n1=normalize(n0+t*((a.x*2.-1.)*.55+(b.x*2.-1.)*.5+(d.x*2.-1.)*.28)+X*(h*.05+(b.y*2.-1.)*.04));}}
  else if(m<1.075&&k>.976&&k<1.){n1=mdCarve(o,on,n0,C);}
  else if(m<1.075&&k>.86&&k<1.){/* a stone from the field, the same rock as the walls of the houses (055zzzzz1), and as large: until 31 Dec 2026 the place in the picture was shifted by the colour, and the colour runs from light to dark over each stone, so its rock was drawn out into combed lines like marble. Never move a picture by a value that changes across the thing */
