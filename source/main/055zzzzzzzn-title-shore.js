@@ -159,6 +159,8 @@ HH.titleShore16 = (() => {
   { const was = vx84Light; vx84Light = function () { const r = was.apply(this, arguments); if (told()) { const k = LOOK.mood; if (r.best) { r.best.glare *= 1 + (LOOK.glare - 1) * k; r.best.I *= 1 + (LOOK.shaft - 1) * k; } r.fog.amt *= 1 + (LOOK.haze - 1) * k; } return r; }; }
   { const was = c117Shot; c117Shot = function () { return T.live ? SHOT : was.apply(this, arguments); }; }
   { const was = scatterDraw82; scatterDraw82 = function () { const r = was.apply(this, arguments); if (T.at && !IN.on && (T.live || Math.hypot(camEx - T.at.x, camEz - T.at.z) < 90)) try { for (const q of SET) ibAdd(q[0], wx(q[1], q[3]), T.at.w + q[2], wz(q[1], q[3]), FACE + q[4], q[5], q[5], q[5], 1, 1, 1, 1, 0, 1, 0); } catch (e) { T.err = 'rock ' + (e && e.message); } return r; }; }
+  /* and both of them throw a shadow. They were drawn without one until 30 Dec 2026: the tree stood on bright sand as if it had been put on the picture, and nothing that asks the sun's map what stands where knew of it */
+  { const was = l116Casters; l116Casters = function (x, z) { const r = was.apply(this, arguments); if (T.at && !IN.on && T.shade !== false && Math.hypot(x - T.at.x, z - T.at.z) < L116.R + 6) for (const q of SET) l116Add(q[0], wx(q[1], q[3]), T.at.w + q[2], wz(q[1], q[3]), FACE + q[4], q[5], q[5], q[5]); return r; }; }
   /* the air comes off the sea and along the shore, for sea, tree, skirt and hair alike */
   let dir0 = null;
   { const was = air117Tick; air117Tick = function () { const r = was.apply(this, arguments); if (T.live) { if (dir0 === null) dir0 = AIR117.dir; AIR117.dir = AIRDIR; } return r; }; }

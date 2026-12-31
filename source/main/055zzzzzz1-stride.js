@@ -834,7 +834,7 @@ float l=clamp(-dot(g,vS.xy)*2.8,-1.,1.)*vS.z,a=vA*smoothstep(.03,.016,d),rim=exp
       ext.drawArraysInstancedANGLE(gl.TRIANGLES, 0, 6, n); ext.vertexAttribDivisorANGLE(pr.a.iP, 0); ext.vertexAttribDivisorANGLE(pr.a.iA, 0);
       if (wasC) gl.enable(gl.CULL_FACE); gl.disable(gl.POLYGON_OFFSET_FILL); gl.depthMask(true); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); if (!wasB) gl.disable(gl.BLEND); }; }
 
-  API.stride = strideM; API.people = PEOPLE; API.table = tab; API.record = recOf; API.oldK = K0;
+  API.stride = strideM; API.print = print; /* a scene of the scene builder leaves prints as well (source/studio/07a-walk.js) */ API.people = PEOPLE; API.table = tab; API.record = recOf; API.oldK = K0;
   API.of = uid => { const l = PEOPLE.get(uid); return l ? l.reduce((a, b) => b.t > a.t ? b : a) : null; };
   API.flush = () => { PEOPLE.clear(); RECS.clear(); };
   try { if (QA102) window.STRIDE16 = API; } catch (_) {}

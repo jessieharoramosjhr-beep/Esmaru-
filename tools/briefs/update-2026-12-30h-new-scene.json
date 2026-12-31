@@ -1,0 +1,49 @@
+{
+ "label": "E S M A R U   /   30 AND 31 DECEMBER 2026   •   A NEW SCENE FROM TYPED LINES",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "A new scene from typed lines, and people who really walk in it",
+   "sections": [
+    [
+     "Jessie's direction, 30 December 2026",
+     "\"You should be able to create scenes like really, really fast.\" and \"Building a scene should be easy ... so much faster than how we've been doing it.\""
+    ],
+    [
+     "How it works",
+     "You type what is said and done, a line each. The scene builder places the people, moves them, finds their poses in the library by plain words (sits, kneels, points, lies down), chooses and cuts the shots and writes the captions. Nine lines became a scene of 16 seconds in under half a second."
+    ],
+    [
+     "They walk on their own feet (31 December)",
+     "Jessie, of the first film: \"it looks like instead of walking, she's like being dragged there like a ghost ... maybe add a tool where like kind of like The Sims where you like press a spot and they walk there.\" Now everybody in a scene walks with the game's own walk: round what stands in the way, slower at corners and uphill, every foot where it lands. Scene builder, Walk: tap a spot and they go there; tap again and they go on; tap somebody and they walk up to them. Stroll, walk, hurry, run or sneak; tired, proud, with a limp and more. In typed lines: [Lisuna runs to 91, 233], [Mateo limps to Lisuna]. Test: tests/scene-walk.cjs."
+    ],
+    [
+     "What it sees to by itself",
+     "The camera keeps to one side of two people and takes the side from which no tree, rock or wall hides their faces. It goes down with somebody who sits. At low sun and at night a soft lamp lets the faces be read."
+    ],
+    [
+     "For agents",
+     "node tools/photo/scene.cjs my.txt --at x,z,yaw gives a sheet of every line and move; --film a video; --keep NAME a file a mission plays with HH.studio16.play. Guide: docs/NEW-SCENE.md. Test: tests/new-scene.cjs."
+    ],
+    [
+     "Words of the story",
+     "The example's lines are only an example. New lines keep to the character briefs and wait for Jessie like all story."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Her tree and her rock throw a shadow",
+   "sections": [
+    [
+     "What was wrong",
+     "The tree and the rock on Lisuna's shore were drawn without a shadow, on the title and in play. The tree stood on bright sand as if it had been laid on the picture, and wet ground at the right of the title was burnt white."
+    ],
+    [
+     "What it does now",
+     "Both stand in the sun's shadow map like every other tree. On the title Lisuna, the sea and the sky are as they were."
+    ]
+   ]
+  }
+ }
+}

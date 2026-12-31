@@ -55,10 +55,11 @@ if '--release' in sys.argv:
     print_ = print_.hexdigest()[:16]
     same = f"const PRINT = '{print_}'" in worker and old.startswith(f'esmaru-{version}-')
     new = old if same else 'esmaru-' + version + '-' + datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d%H%M')
-    olds, news = old[len('esmaru-'):], new[len('esmaru-'):]
+    news = new[len('esmaru-'):]
     for f in [D / 'index.html', D / 'sw.js', *sorted((B / 'source/main').glob('*.js'))]:
         text = f.read_text(encoding='utf-8')
-        changed = text.replace('esmaru-v' + olds, 'esmaru-v' + news).replace('esmaru-' + olds, 'esmaru-' + news)
+        # every tag, not only the last one: after a merge two files kept an older one, and the title told another version than the worker (31 Dec 2026)
+        changed = re.sub(r'esmaru-(v?)[\d.]+-\d{12}', lambda m: 'esmaru-' + m.group(1) + news, text)
         if f.name == 'sw.js':
             changed = re.sub(r"const PRINT = '[0-9a-f]*'", f"const PRINT = '{print_}'", changed)
         if changed != text:
@@ -118,7 +119,7 @@ if studio:
     (D / 'studio').mkdir(exist_ok=True)
     # Two files from the one source. studio.js is the makers' (only on a device with the key). photo.js is the players' Photo mode (Jessie, 30 Dec 2026: "don't add the stuff that can actually
     # change the game, just the photo stuff"): whole files are left out, and whatever stands behind `if (MAKER)` is cut out of the others, so it is not in what players are sent.
-    MAKERS = {'05d-last-minute.js', '06b-people.js', '11-scenes.js', '12-mission.js', '14-solid.js', '18-edit-scene.js'}
+    MAKERS = {'05d-last-minute.js', '06b-people.js', '07a-walk.js', '07b-stage.js', '11-scenes.js', '12-mission.js', '14-solid.js', '18-edit-scene.js'}
     assert MAKERS <= {p.name for p in studio}, 'a file of the studio has another name now: see to it that players do not get it'
     whole = D / '.studio.tmp.js'
     for out, parts, more in (('studio.js', studio, ['--define:MAKER=true']), ('photo.js', [p for p in studio if p.name not in MAKERS], ['--define:MAKER=false', '--minify-syntax'])):

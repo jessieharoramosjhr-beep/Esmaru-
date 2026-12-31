@@ -16,6 +16,8 @@ Jessie requested the freed woods encounter on 31 December. Use Studio for stagin
 
 - 2026-12-31 03:56 UTC · All 65 voice takes are in, supplied by Jessie: Lisuna 15, Hesa 17, Tavi 16, Gil 17, in `game/audio/voice/`, with lengths and directions in each CREDITS.md. Every file decodes, is 44.1 kHz mono MP3, is not silent and has no duplicate. The words and accent were not checked by ear in this step. Not wired in, offline manifest not rebuilt, no game test run. Next wire the takes into `055zzzn-wood-performance.js` and `055zzzm-sisters-wood.js` (README, step 4), then rebuild the offline manifest and test both routes. The browser pad and S06 framing notes above still stand.
 
+- 2026-12-31 04:00 UTC · Resumed from 9f3e9f3 with all 65 takes decoded. Merging 1.14.83 before wiring voices. Earlier pad reached confrontation but timed out retrying. Next test audio, the fallback camera and retry on both routes.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
