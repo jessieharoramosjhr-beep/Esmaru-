@@ -186,7 +186,7 @@ HH.work16 = (() => {
       solid: g => [{ k: 'box', s: [.42, .26, .76], p: [0, g(0, -.08) + .08, -.08] }]
     }
   };
-  M.kinds = W;
+  M.kinds = W; M.rock = rock;
   /* the hand stone: a beach stone, long and flat, that two hands push to and fro (012 islDynamic82 lays it) */
   ib82Def('made16hand', s => T.lmp({ v: s.v.bind(s) }, { x: 0, y: 0, z: 0, rx: .092, ry: .052, rz: .175, seg: 14, ring: 9, sq: .92, rough: .07, seed: 4, col: q => STONE(.60 + vn82(q[0] * 9, q[1] * 9, q[2] * 9) * .16) }));
   /* the stone somebody carries to the wall (012 islDynamic82). It was a pale egg that hung before the hips while the hands were at the chest. A field stone now, between the two palms wherever they are: what the body did in the last picture says where

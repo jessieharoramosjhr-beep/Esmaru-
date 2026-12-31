@@ -11,18 +11,19 @@
    Off: ?drops=off. Test: tests/dropped-things.cjs */
 HH.drop16 = (() => {
   const M = { on: !/[?&]drops=off/.test(location.search), err: null, n: 0, kicked: 0 }, T = HH.made16.tools, R = HH.work16 && HH.work16.rock, { sin, cos, max } = Math, TW = Math.PI * 2, { STONE, wood } = T, D = (n, f) => ib82Def('made16dr' + n, s => f({ v: s.v.bind(s) }));
-  if (!R) { M.on = false; return M; }
-  const BARK = [.150, .108, .0605], CUT = wood(1.55, 1);
+  /* 001 asks before it draws its box */ M.draws = () => M.on && !M.err;
+  if (!R || !M.on) { M.on = false; return M; }
+  /* the last number tells the picture which way the grain runs: along x, up, along z (wood in 055zzzzzzzzf) */ const bark = (t, ax) => [.178 * t, .128 * t, .128 * t * [.36, .56, .80][ax]], CUT = wood(1.55, 0);
   for (let v = 0; v < 2; v++) D('log' + v, s => {
-    T.pole(s, [-.47, 0, 0], [.47, v ? .012 : -.006, v ? -.01 : .014], .083, 1, 11 + v * 7, { seg: 14, taper: .10, col: BARK, end: CUT });
-    /* the stub of a branch, and where the axe took a piece of bark off */ const a = v ? 2.2 : .9, x = v ? .16 : -.20; T.pole(s, [x, cos(a) * .06, sin(a) * .06], [x + .045, cos(a) * .135, sin(a) * .135], .021, 1, 5 + v, { seg: 7, taper: .2, col: BARK, end: CUT });
+    T.pole(s, [-.47, 0, 0], [.47, v ? .012 : -.006, v ? -.01 : .014], .083, 1, 11 + v * 7, { seg: 14, taper: .10, col: bark(1, 0), end: CUT });
+    /* the stub of a branch, and where the axe took a piece of bark off */ const a = v ? 2.2 : .9, x = v ? .16 : -.20; T.pole(s, [x, cos(a) * .06, sin(a) * .06], [x + .045, cos(a) * .135, sin(a) * .135], .021, 1, 5 + v, { seg: 7, taper: .2, col: bark(.9, 1), end: wood(1.3, 1) });
     T.lmp(s, { x: v ? -.27 : .29, y: cos(a + 1.8) * .068, z: sin(a + 1.8) * .068, rx: .075, ry: .022, rz: .030, yaw: .1, seg: 9, ring: 5, sq: .9, rough: .2, seed: v + 3, col: () => wood(1.4, 0) });
   });
-  for (let v = 0; v < 3; v++) D('stone' + v, s => R(s, 0, 0, 0, .25 - v * .02, .175 + v * .012, .215, v * 5 + 4, .92, { seg: 11, ring: 7, yaw: 0, rough: .22 }));
+  for (let v = 0; v < 3; v++) D('stone' + v, s => R(s, 0, 0, 0, .25 - v * .02, .175 + v * .012, .215, v * 5 + 4, .74, { seg: 13, ring: 8, yaw: 0, rough: .24, sq: .74 }));
   D('coal', s => { for (const [x, y, z, r, k] of [[0, 0, 0, .105, 1], [.105, -.035, .03, .055, 2], [-.09, -.04, .055, .05, 3], [.02, -.045, -.10, .045, 4]]) T.lmp(s, { x, y, z, rx: r, ry: r * .72, rz: r * .86, yaw: k * 1.3, seg: 7, ring: 5, sq: .6, rough: .34, flat: .7, seed: k * 3, col: q => { const t = .024 + .02 * max(0, sin(q[0] * 90 + q[2] * 70)); return [t, t * 1.0, t * 1.08]; } }); });
-  D('ore', s => T.lmp(s, { x: 0, y: 0, z: 0, rx: .125, ry: .092, rz: .108, seg: 11, ring: 7, sq: .62, rough: .30, flat: .5, seed: 8, col: q => { const t = .62 + vn82(q[0] * 22, q[1] * 22, q[2] * 22) * .75; return [.170 * t, .098 * t, .062 * t]; } }));
-  D('stick', s => { T.pole(s, [-.34, 0, 0], [.05, .012, .02], .0125, .8, 3, { seg: 7, taper: .12, col: BARK, end: CUT }); T.pole(s, [.04, .012, .02], [.33, .03, -.05], .0100, .8, 4, { seg: 7, taper: .3, col: BARK, end: CUT }); T.pole(s, [.05, .012, .02], [.24, .045, .10], .0075, .8, 5, { seg: 6, taper: .35, col: BARK, end: CUT }); });
-  D('sap', s => { T.lmp(s, { x: 0, y: -.05, z: 0, rx: .075, ry: .062, rz: .07, seg: 9, ring: 6, rough: .3, seed: 2, col: q => { const t = .7 + vn82(q[0] * 40, q[1] * 40, q[2] * 40) * .6; return [.105 * t, .074 * t, .052 * t]; } }); T.pole(s, [0, -.01, 0], [.03, .30, .01], .0065, .7, 6, { seg: 6, taper: .4, col: BARK });
+  D('ore', s => T.lmp(s, { x: 0, y: 0, z: 0, rx: .125, ry: .088, rz: .104, seg: 9, ring: 6, sq: .58, rough: .46, flat: .7, seed: 8, col: q => { const t = .62 + vn82(q[0] * 22, q[1] * 22, q[2] * 22) * .75; return [.170 * t, .098 * t, .062 * t]; } }));
+  D('stick', s => { T.pole(s, [-.34, 0, 0], [.05, .012, .02], .0125, .8, 3, { seg: 7, taper: .12, col: bark(.8, 0), end: CUT }); T.pole(s, [.04, .012, .02], [.33, .03, -.05], .0100, .8, 4, { seg: 7, taper: .3, col: bark(.8, 0), end: CUT }); T.pole(s, [.05, .012, .02], [.24, .045, .10], .0075, .8, 5, { seg: 6, taper: .35, col: bark(.8, 0), end: CUT }); });
+  D('sap', s => { T.lmp(s, { x: 0, y: -.05, z: 0, rx: .075, ry: .062, rz: .07, seg: 9, ring: 6, rough: .3, seed: 2, col: q => { const t = .7 + vn82(q[0] * 40, q[1] * 40, q[2] * 40) * .6; return [.105 * t, .074 * t, .052 * t]; } }); T.pole(s, [0, -.01, 0], [.03, .30, .01], .0065, .7, 6, { seg: 6, taper: .4, col: bark(.7, 1) });
     for (let i = 0; i < 15; i++) { const a = i * 2.4, y = .09 + i * .0145; T.bld(s, { p: [.03 * y * 3, y, .01], d: nrm82([sin(a), .75, cos(a)]), len: .10 - i * .002, w: .012, droop: .5, shape: 'leaf', seg: 3, cf: () => [.075, .118, .045] }); } });
   D('pack', s => { T.lmp(s, { x: 0, y: 0, z: 0, rx: .135, ry: .098, rz: .115, seg: 14, ring: 9, sq: .85, rough: .10, seed: 5, col: q => { const t = .72 + vn82(q[0] * 13, q[1] * 13, q[2] * 13) * .5; return [.255 * t, .150 * t, .062 * t]; } }); T.lmp(s, { x: .01, y: .108, z: 0, rx: .045, ry: .032, rz: .04, seg: 9, ring: 5, rough: .3, seed: 7, col: () => [.235, .138, .057] });
     for (const w of [0, 1]) for (let i = 0; i < 14; i++) { const a = i / 14 * TW, b = (i + 1) / 14 * TW, P = t => w ? [cos(t) * .141, sin(t) * .104, .012] : [.012, sin(t) * .104, cos(t) * .121]; T.pole(s, P(a), P(b), .0055, .9, i, { seg: 5, taper: 0 }); } });
@@ -53,8 +54,6 @@ HH.drop16 = (() => {
     const o = d._dr || own(d); lean(d, o); ibAdd('made16dr' + o.nm, d.x, d.y - (d.id === 'log' ? .08 : .09) + o.w[0], d.z, turn(d, o), 1, 1, 1, 1, 1, 1, 1, 0, 1, 0); } M.n = n; }
   { const old = updateWorldDrops; updateWorldDrops = function (dt) { const r = old.apply(this, arguments); if (M.on && !M.err && worldDrops.length) try { feet(dt); } catch (e) { bad(e); } else had = 0; return r; }; }
   M.turn = turn; M.lean = lean;
-  /* 001 asks before it draws its box */
-  M.draws = d => M.on && !M.err;
   { const old = scatterDraw82; scatterDraw82 = function () { const r = old.apply(this, arguments); if (M.on && running && !IN.on && worldDrops.length) { const H = HH.rooted16 && HH.rooted16.state; if (H) H.hold++; try { draw(); } catch (e) { bad(e); } finally { if (H) H.hold--; } } return r; }; }
   return M;
 })();
