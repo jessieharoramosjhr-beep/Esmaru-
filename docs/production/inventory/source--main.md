@@ -4,22 +4,22 @@
 
 | Path | Bytes |
 |---|---:|
-| [source/main/000-a-gl-memory.js](../../../source/main/000-a-gl-memory.js) | 16469 |
+| [source/main/000-a-gl-memory.js](../../../source/main/000-a-gl-memory.js) | 22874 |
 | [source/main/000-b-shader-book.js](../../../source/main/000-b-shader-book.js) | 5986 |
-| [source/main/000-start-hh-core-and-settings.js](../../../source/main/000-start-hh-core-and-settings.js) | 116404 |
+| [source/main/000-start-hh-core-and-settings.js](../../../source/main/000-start-hh-core-and-settings.js) | 116280 |
 | [source/main/000z-astc-textures.js](../../../source/main/000z-astc-textures.js) | 6410 |
 | [source/main/001-physics.js](../../../source/main/001-physics.js) | 104290 |
 | [source/main/002-props-furniture-services-workplaces.js](../../../source/main/002-props-furniture-services-workplaces.js) | 127179 |
 | [source/main/003-one-building-system-plans-lots-builders-upgrades.js](../../../source/main/003-one-building-system-plans-lots-builders-upgrades.js) | 134429 |
 | [source/main/004-landscaping-in-town-view-cities-skylines-style.js](../../../source/main/004-landscaping-in-town-view-cities-skylines-style.js) | 134929 |
 | [source/main/005-making-a-living-skills-jobs-minigames-errands-st.js](../../../source/main/005-making-a-living-skills-jobs-minigames-errands-st.js) | 161270 |
-| [source/main/006-storybook-buildings-nintendo-style-houses-instea.js](../../../source/main/006-storybook-buildings-nintendo-style-houses-instea.js) | 134216 |
-| [source/main/007-create-a-sim.js](../../../source/main/007-create-a-sim.js) | 194853 |
+| [source/main/006-storybook-buildings-nintendo-style-houses-instea.js](../../../source/main/006-storybook-buildings-nintendo-style-houses-instea.js) | 134208 |
+| [source/main/007-create-a-sim.js](../../../source/main/007-create-a-sim.js) | 194858 |
 | [source/main/008-combat-v104.js](../../../source/main/008-combat-v104.js) | 160930 |
 | [source/main/009-level-up-v25-talk-life-sky-games-outlaws-decor.js](../../../source/main/009-level-up-v25-talk-life-sky-games-outlaws-decor.js) | 189343 |
 | [source/main/010-combat-phase-2-v48-horses-and-riders-red-dead-st.js](../../../source/main/010-combat-phase-2-v48-horses-and-riders-red-dead-st.js) | 231996 |
 | [source/main/011-phase-2c-v54-the-face-scan.js](../../../source/main/011-phase-2c-v54-the-face-scan.js) | 1388190 |
-| [source/main/012-v82-the-look-pass-owner-2-november.js](../../../source/main/012-v82-the-look-pass-owner-2-november.js) | 172815 |
+| [source/main/012-v82-the-look-pass-owner-2-november.js](../../../source/main/012-v82-the-look-pass-owner-2-november.js) | 172764 |
 | [source/main/013-v83-1-light-and-dread.js](../../../source/main/013-v83-1-light-and-dread.js) | 98445 |
 | [source/main/014-town-view-overhead-city-builder.js](../../../source/main/014-town-view-overhead-city-builder.js) | 146358 |
 | [source/main/015-story-v85.js](../../../source/main/015-story-v85.js) | 53424 |
@@ -70,9 +70,9 @@
 | [source/main/054f-carcass-v1-11.js](../../../source/main/054f-carcass-v1-11.js) | 60929 |
 | [source/main/054g-carcass-uses-v1-11.js](../../../source/main/054g-carcass-uses-v1-11.js) | 12669 |
 | [source/main/054h-fixes-v1-11.js](../../../source/main/054h-fixes-v1-11.js) | 39609 |
-| [source/main/054i-time-caves-v1-12.js](../../../source/main/054i-time-caves-v1-12.js) | 115625 |
+| [source/main/054i-time-caves-v1-12.js](../../../source/main/054i-time-caves-v1-12.js) | 115867 |
 | [source/main/054j-modern-wear-v1-12.js](../../../source/main/054j-modern-wear-v1-12.js) | 15620 |
-| [source/main/054k-sea-caves-v1-12.js](../../../source/main/054k-sea-caves-v1-12.js) | 92153 |
+| [source/main/054k-sea-caves-v1-12.js](../../../source/main/054k-sea-caves-v1-12.js) | 92210 |
 | [source/main/054l-rock-crabs-v1-12.js](../../../source/main/054l-rock-crabs-v1-12.js) | 36538 |
 | [source/main/054m-black-car-v1-12.js](../../../source/main/054m-black-car-v1-12.js) | 75016 |
 | [source/main/054n-cave-offerings-v1-12.js](../../../source/main/054n-cave-offerings-v1-12.js) | 11887 |
@@ -98,6 +98,7 @@
 | [source/main/055p-controller-resume.js](../../../source/main/055p-controller-resume.js) | 2585 |
 | [source/main/055q-graphics-lost.js](../../../source/main/055q-graphics-lost.js) | 5117 |
 | [source/main/055r-bug-catcher.js](../../../source/main/055r-bug-catcher.js) | 23635 |
+| [source/main/055ra-back-where-you-were.js](../../../source/main/055ra-back-where-you-were.js) | 4195 |
 | [source/main/055s-heir-fixes.js](../../../source/main/055s-heir-fixes.js) | 23164 |
 | [source/main/055t-hands.js](../../../source/main/055t-hands.js) | 92704 |
 | [source/main/055u-willa-wood.js](../../../source/main/055u-willa-wood.js) | 20913 |
@@ -197,7 +198,7 @@
 | [source/main/055zzz6zd-old-body-light.js](../../../source/main/055zzz6zd-old-body-light.js) | 6134 |
 | [source/main/055zzz7-lisuna-body.js](../../../source/main/055zzz7-lisuna-body.js) | 30298 |
 | [source/main/055zzz7a-lead-skin.js](../../../source/main/055zzz7a-lead-skin.js) | 57187 |
-| [source/main/055zzz7b-people.js](../../../source/main/055zzz7b-people.js) | 30070 |
+| [source/main/055zzz7b-people.js](../../../source/main/055zzz7b-people.js) | 30857 |
 | [source/main/055zzz7c-cloth-look.js](../../../source/main/055zzz7c-cloth-look.js) | 89397 |
 | [source/main/055zzz7d-dress.js](../../../source/main/055zzz7d-dress.js) | 157767 |
 | [source/main/055zzz7e-hair-set.js](../../../source/main/055zzz7e-hair-set.js) | 9866 |
@@ -277,7 +278,7 @@
 | [source/main/055zzzzz3-night-eyes.js](../../../source/main/055zzzzz3-night-eyes.js) | 15495 |
 | [source/main/055zzzzz4-cliff-climb.js](../../../source/main/055zzzzz4-cliff-climb.js) | 11302 |
 | [source/main/055zzzzz4-living-plants.js](../../../source/main/055zzzzz4-living-plants.js) | 76131 |
-| [source/main/055zzzzz5-leaf-light.js](../../../source/main/055zzzzz5-leaf-light.js) | 55197 |
+| [source/main/055zzzzz5-leaf-light.js](../../../source/main/055zzzzz5-leaf-light.js) | 55686 |
 | [source/main/055zzzzz5b-plant-feel.js](../../../source/main/055zzzzz5b-plant-feel.js) | 6832 |
 | [source/main/055zzzzz6-lisuna-hurt.js](../../../source/main/055zzzzz6-lisuna-hurt.js) | 19185 |
 | [source/main/055zzzzz7-homes.js](../../../source/main/055zzzzz7-homes.js) | 16513 |
@@ -324,7 +325,7 @@
 | [source/main/055zzzzzze-last-line.js](../../../source/main/055zzzzzze-last-line.js) | 33448 |
 | [source/main/055zzzzzzf-her-clothes.js](../../../source/main/055zzzzzzf-her-clothes.js) | 14833 |
 | [source/main/055zzzzzzg-closet.js](../../../source/main/055zzzzzzg-closet.js) | 36559 |
-| [source/main/055zzzzzzh-rooms.js](../../../source/main/055zzzzzzh-rooms.js) | 79571 |
+| [source/main/055zzzzzzh-rooms.js](../../../source/main/055zzzzzzh-rooms.js) | 80617 |
 | [source/main/055zzzzzzi-marks.js](../../../source/main/055zzzzzzi-marks.js) | 18744 |
 | [source/main/055zzzzzzj-reach.js](../../../source/main/055zzzzzzj-reach.js) | 7075 |
 | [source/main/055zzzzzzk-last-line-acted.js](../../../source/main/055zzzzzzk-last-line-acted.js) | 40864 |
@@ -380,7 +381,7 @@
 | [source/main/055zzzzzzzl-scent.js.wip](../../../source/main/055zzzzzzzl-scent.js.wip) | 10903 |
 | [source/main/055zzzzzzzl-wind-hair.js](../../../source/main/055zzzzzzzl-wind-hair.js) | 12249 |
 | [source/main/055zzzzzzzm-held-plants.js](../../../source/main/055zzzzzzzm-held-plants.js) | 9430 |
-| [source/main/055zzzzzzzm-her-shore.js](../../../source/main/055zzzzzzzm-her-shore.js) | 33177 |
+| [source/main/055zzzzzzzm-her-shore.js](../../../source/main/055zzzzzzzm-her-shore.js) | 33561 |
 | [source/main/055zzzzzzzn-title-shore.js](../../../source/main/055zzzzzzzn-title-shore.js) | 35424 |
 | [source/main/055zzzzzzzo-walk-home.js](../../../source/main/055zzzzzzzo-walk-home.js) | 38667 |
 | [source/main/055zzzzzzzp-four-doors.js](../../../source/main/055zzzzzzzp-four-doors.js) | 34938 |
@@ -411,7 +412,8 @@
 | [source/main/055zzzzzzzzk-flowers.js](../../../source/main/055zzzzzzzzk-flowers.js) | 109831 |
 | [source/main/055zzzzzzzzl-flowers-live.js](../../../source/main/055zzzzzzzzl-flowers-live.js) | 20978 |
 | [source/main/055zzzzzzzzm-her-rock.js](../../../source/main/055zzzzzzzzm-her-rock.js) | 6450 |
+| [source/main/055zzzzzzzzn-put-away.js](../../../source/main/055zzzzzzzzn-put-away.js) | 2827 |
 | [source/main/055zzzzzzzzz-rabbit.js](../../../source/main/055zzzzzzzzz-rabbit.js) | 14657 |
 | [source/main/055zzzzzzzzzz-deer.js](../../../source/main/055zzzzzzzzzz-deer.js) | 10372 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1223 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 187384 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 188319 |

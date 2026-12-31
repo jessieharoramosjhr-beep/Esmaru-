@@ -58,7 +58,7 @@ Jessie, 28 Dec 2026: "The offline version of the game is also not up to date lik
 - **Gap:** Apple documents no fixed time a hidden Home Screen app is kept. A crash while the game is in front sends
   no event, so the timed saves cover that case.
 
-## When the phone closes the game all the same (`055ra` BACKAGAIN16, 1.14.87)
+## When the phone closes the game all the same (`055ra` BACKAGAIN16, 1.14.88)
 Jessie, 30 Dec 2026, iPhone 13: "When it kicks me out, it usually just takes me to the main title screen again." Test: `tests/back-again.cjs` (the page is really killed and opened anew).
 
 **What happens**

@@ -392,7 +392,7 @@ Measured on this machine (SwiftShader), in the middle of the village in March: 9
 | Shadows | Only what stands within five metres, in the middle shape |
 | Shader | The leaf light changed, so the shader book was renewed: `--renew`, then `--add`. A visit to First Light had missed 32 of 107 before |
 
-## What an iPhone holds after ten minutes (1.14.87)
+## What an iPhone holds after ten minutes (1.14.88)
 Work sheet 73. Jessie, iPhone 13: "It keeps kicking me out", and "it usually just takes me to the main title screen again". Safari ends a page that holds too much and opens it anew, and the page that opens is the title. **Not measured on a
 real iPhone:** the numbers are what the game itself holds in Chrome as an iPhone 13 (its own numbers and lists, points and pictures on the chip, sound), with the drawing left out.
 
@@ -401,9 +401,11 @@ real iPhone:** the numbers are what the game itself holds in Chrome as an iPhone
 | | title | on the island | 1 min | 2 min | 3 min | 4 min | 5 min | highest for a moment |
 |---|---|---|---|---|---|---|---|---|
 | before | 440 | 579 | 725 | 722 | 829 | 909 | 883 | 1,194 |
-| 1.14.87 | 459 | 571 | 701 | 712 | 719 | 759 | 743 | HIGHNEW |
+| 1.14.88 | 459 | 571 | 701 | 712 | 719 | 759 | 743 | 1,071 |
 
 (A run of ten minutes before the change went on to 907 and stayed at 890.)
+
+The finished build once more, five and a half minutes (31 Dec, 06:34 UTC): 494 on the title, 587 on the island, then 651, 649, 641, 642; highest for a moment 1,103. The walker took another way this time and stayed in the north of the island, so these numbers are not to be set beside the table; what they show is that nothing grows any more.
 
 | What | Where | Off with |
 |---|---|---|

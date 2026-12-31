@@ -7,6 +7,7 @@ Jessie, 29 Dec 2026: "you're not going to be at the beginning of the story forev
 ## Step 1: the places (`HH.seats16`)
 - **Found once for each island by its own number and kept in the save** (`seats16`, optional). An older save gets them the first time it is opened.
 - **Beside the ways:** a flat slab on two stones, out of the way of the feet. **Where one looks out:** a worn stone, turned to the sea or the valley. **In a wood:** a fallen trunk. **Before a house with a flight of steps:** its top step.
+- **39 to 41 cm high**, where a knee bends ([SITTING.md](../research/SITTING.md)).
 - Solid, casting a shadow, nothing grows through them, the ground before them trodden bare.
 - **In play:** walk up, "Sit down". The view goes down to the eyes of somebody sitting and turns to the view; one rests; a step gets one up.
 - The village belongs to row 96: nothing there is changed, slabs only stand at the edge of its paths.

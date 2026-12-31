@@ -12,6 +12,7 @@
 | [docs/plans/LISUNA-UNRAVELING.md](../../plans/LISUNA-UNRAVELING.md) | 49339 |
 | [docs/plans/MATEO-TWO-ROADS.md](../../plans/MATEO-TWO-ROADS.md) | 10470 |
 | [docs/plans/OPEN-DAYS-SOURCES.md](../../plans/OPEN-DAYS-SOURCES.md) | 13500 |
+| [docs/plans/PLACES-TO-SIT.md](../../plans/PLACES-TO-SIT.md) | 2455 |
 | [docs/plans/RALENA-FLASHBACK.md](../../plans/RALENA-FLASHBACK.md) | 24625 |
 | [docs/plans/ROCK-AND-WALK-HOME.md](../../plans/ROCK-AND-WALK-HOME.md) | 28725 |
 | [docs/plans/SOMEBODY-UP-THE-SLOPE.md](../../plans/SOMEBODY-UP-THE-SLOPE.md) | 3137 |

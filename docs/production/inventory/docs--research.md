@@ -20,6 +20,7 @@
 | [docs/research/NDAMBI-AND-YUSUF.md](../../research/NDAMBI-AND-YUSUF.md) | 26575 |
 | [docs/research/NOSE-ANATOMY.md](../../research/NOSE-ANATOMY.md) | 22869 |
 | [docs/research/PEOPLE-LOOK.md](../../research/PEOPLE-LOOK.md) | 12809 |
+| [docs/research/SITTING.md](../../research/SITTING.md) | 2490 |
 | [docs/research/SPRINGS.md](../../research/SPRINGS.md) | 4857 |
 | [docs/research/TOOLS.md](../../research/TOOLS.md) | 5388 |
 | [docs/research/WORN-PATHS.md](../../research/WORN-PATHS.md) | 2961 |

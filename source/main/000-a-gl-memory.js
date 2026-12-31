@@ -120,7 +120,7 @@ var GLMEM16 = { on: false, stats: { answered: 0, dropped: 0, asked: 0, made: 0 }
       if (typeof x.vertexAttribDivisorANGLE === 'function') { const d0 = x.vertexAttribDivisorANGLE.bind(x); x.vertexAttribDivisorANGLE = function (i, d) { if (i >= 0 && i < most) { if (dv[i] === d) { N.dropped++; return; } dv[i] = d; } d0(i, d); }; } } return x; }; }
   return gl;
 } };
-/* ---------- points packed small (1.14.87, work sheet 73) ----------
+/* ---------- points packed small (1.14.88, work sheet 73) ----------
    31 Dec 2026. Jessie, on an iPhone 13: "When it kicks me out, it usually just takes me to the main title screen again." Safari closes a page that holds too much and opens it anew. Half of what the
    game held after ten minutes on the island were points: 443 MB, every number of them in four bytes, also a direction (-1 to 1) or a colour (0 to 1), which one byte can tell. And whoever sent a list made
    a copy of it first, thrown away a moment later: 300 MB of them in the first minute.
