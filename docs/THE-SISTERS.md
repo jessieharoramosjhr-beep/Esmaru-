@@ -46,6 +46,8 @@ Studio can record, drop or batch-attach voice files. In source/studio/07-scene.j
 
 - 2026-12-31 10:51 UTC · 28ce7281. Lab confirms both complete new bodies, hands and hairstyles draw without their old skins. The colour checks, both gown manifests, all eight compressed textures, 65 recorded takes and woods logic passed. Full-body sheets and voiced controller test next.
 
+- 2026-12-31 10:54 UTC · c7611205. Added optional lab warm-up limit for software rendering. Current full run is still drawing the comparisons. Main advanced to 8bf6f9c4 with weather marks. Merge those changes before testing the voiced replay.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
