@@ -14,3 +14,5 @@ Frame questions 1–10, before implementation. Use the existing incremental prop
 2026-12-31 23:10 UTC · Studio loaded on 905357006. st116Fords produced 3, 10, 5 and 10 stones at 135/135, 121/120, 110/103 and 109/77. Capturing baseline. Shared mesh and support draft syntax checked outside live source. Next inspect first shot and exercise the new surfaces.
 
 2026-12-31 23:14 UTC · Four brief leads added. First full-size capture stalled and was stopped, smaller Studio retry loading. In isolated draft tests the rim gap failed at 5.6 cm. Reduced upper roughness, now 3.1 cm worst with real hash. All three meshes finite, moveBody crossed flat trial bed 400 steps. Next compare in-game shots and integrate the tested draft.
+
+2026-12-31 23:18 UTC · River source and bundle built and checked in a separate build directory while Studio holds the unchanged island for comparison. Mesh, foot rig, moveBody and two spline tests passed. First photo shows tiered stones but missing bank chunks. Waiting for the head and mouth, then verify the new profile in Studio and sync checkout.

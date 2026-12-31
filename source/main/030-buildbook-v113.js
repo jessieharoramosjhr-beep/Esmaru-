@@ -1304,11 +1304,19 @@ function st116RiverWatch() {
 for (const [k, sc] of [['a', 1], ['b', .9], ['c', 1.08]]) PROP_TYPES['ford116' + k] = Object.assign({}, PROP_TYPES.barrel, { id: 'ford116' + k, label: 'River stone', block: false, w: 1, d: 1, hc: 1, light: 0, emit: 0, cost: {}, heavy: 9,
   parts: [[0, -.45, 0, .94 * sc, 1.0, .88, [.4, .4, .37], 0], [.04 * sc, .36, -.03, .9 * sc, .34, .84, [.46, .45, .41], 0], [-.06, .64, .05, .72 * sc, .24, .68, [.5, .49, .45], 0], [.08, .84, -.04, .52 * sc, .18, .5, [.54, .53, .49], 0], [-.24 * sc, .2, .3, .3, .26, .26, [.43, .43, .4], 0]] });
 /* the stones carry you the way ground does (terrainSupport111 asks here): a round top a hand above the water, no wall to snag on */
-function st116FordCells() { if (!ST116.fordCells || ST116.fordVer !== props.length) { ST116.fordCells = new Set(); for (const p of props) if (/^ford116/.test(p.tid)) ST116.fordCells.add(Math.floor(p.x) + Math.floor(p.z) * SX); ST116.fordVer = props.length; } return ST116.fordCells; }
+// The prop grid already tracks removals and save loads, including islands
+// with the same prop count. A ford always occupies a single cell at SEA.
 function st116FordSupport(x, z, hw) {
-  const F = st116FordCells(); if (!F.size) return null; let top = null;
-  for (let iz = Math.floor(z - hw); iz <= Math.floor(z + hw); iz++) for (let ix = Math.floor(x - hw); ix <= Math.floor(x + hw); ix++) { if (!F.has(ix + iz * SX)) continue;
-    const cx = Math.max(ix, Math.min(ix + 1, x)), cz = Math.max(iz, Math.min(iz + 1, z)), d = Math.hypot(cx - (ix + .5), cz - (iz + .5)); const y = SEA + 1 - Math.max(0, d - .3) * .35; top = top === null ? y : Math.max(top, y); }
+  if (!HH.riverBank16) return null;
+  let top = null;
+  for (let iz = Math.floor(z - hw); iz <= Math.floor(z + hw); iz++) {
+    for (let ix = Math.floor(x - hw); ix <= Math.floor(x + hw); ix++) {
+      const p = pcell.get(IDX(ix, SEA, iz));
+      if (!p) continue;
+      const y = HH.riverBank16.support(p, x, z, hw);
+      if (y !== null && (top === null || y > top)) top = y;
+    }
+  }
   return top;
 }
 function st116Fords() {

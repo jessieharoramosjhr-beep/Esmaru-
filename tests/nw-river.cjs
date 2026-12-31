@@ -1,0 +1,114 @@
+// Run with node tests/nw-river.cjs. Load the shipping physics and procedural meshes without a GPU.
+const assert = require('node:assert/strict'), fs = require('node:fs'), vm = require('node:vm');
+const read = name => fs.readFileSync('source/main/'+name,'utf8');
+const src = read('030-buildbook-v113.js');
+const models=new Map();
+const game = {
+  HH:{made16:{HAND:{}}}, ib82Def(name,build){models.set(name,build)}, scatterDraw82(){}, sfx:{}, IN:{on:false}, CAS:{on:false}, rig97GroundY:()=>17, SX:320,
+  performance, SEA:17, IDX:(x,y,z)=>x+z*320+y*320*320, pcell:new Map()
+};
+function setProps(list) {
+  game.pcell.clear();
+  for(const p of list) game.pcell.set(game.IDX(p.x,p.y,p.z),p);
+}
+vm.createContext(game);
+const core=read('000-start-hh-core-and-settings.js');
+vm.runInContext(core.match(/function hash3[^\n]+/)[0],game);
+vm.runInContext(src.slice(src.indexOf('function st116FordSupport'),src.indexOf('function st116Fords()')),game);
+vm.runInContext(read('055zzzzzzzzv-river-banks.js'),game);
+const {HH,st116FordSupport:height} = game;
+let worst = 0;
+for(const tid of Object.keys(HH.riverBank16.shapes)) {
+  const verts=[];
+  HH.made16.HAND[tid](null,{v(x,y,z,nx,ny,nz,rgb){
+    assert.ok([x,y,z,nx,ny,nz,...rgb].every(Number.isFinite));
+    if(ny>.4) verts.push([x,y,z]);
+  }});
+  assert.ok(verts.length>500);
+  for(let rot=0;rot<4;rot++) {
+    setProps([{x:10,z:20,cx:10.5,cz:20.5,y:17,rot,tid}]);
+    assert.equal(height(10.02,20.02,0),null);
+    assert.ok(height(10.5,20.5,0)>18);
+    assert.equal(game.rig97GroundY(10.5,20.5,18),height(10.5,20.5,0));
+    assert.equal(game.rig97GroundY(10.5,20.5,12),17);
+    game.IN.on=true;
+    assert.equal(game.rig97GroundY(10.5,20.5,18),17);
+    game.IN.on=false;
+    for(const [u,h,v] of verts) {
+      const y=height(10.5+(rot&1?v:u),20.5+(rot&1?u:v),0);
+      if(y===null) {assert.ok(h<.93); continue;}
+      worst=Math.max(worst,Math.abs(y-17-h));
+    }
+  }
+}
+assert.ok(worst<.05, 'mesh versus walk height '+worst);
+setProps(Array.from({length:9},(_,i)=>({x:i,z:20,cx:i+.5,cz:20.5,y:17,rot:i%4,tid:'ford116'+'abc'[i%3]})));
+let prev=18, maxStep=0;
+for(let i=0;i<=200;i++) {
+  const y=height(.5+i*.04,20.5,.27);
+  assert.ok(y>=18, 'continuous crossing at '+i);
+  maxStep=Math.max(maxStep,Math.abs(y-prev)); prev=y;
+}
+assert.ok(maxStep<.08);
+console.log('PASS · three ford shapes, four rotations, open corners, continuous crossing', {worst,maxStep});
+
+// Use the game's body solver in both directions over a submerged flat bed.
+const physics=read('001-physics.js');
+Object.assign(game, {natCol(){}, terrainPatch111:()=>({a:17,b:17,c:17,d:17,gy:16}),solidAt:()=>false});
+vm.runInContext(physics.slice(physics.indexOf('const WALK111='),physics.indexOf('function terrainPatch111'))+
+  physics.slice(physics.indexOf('function terrainPoint111'),physics.indexOf("if(typeof HH!=='undefined')HH.traversal")),game);
+for(const sign of [1,-1]) {
+  const p={x:sign===1?.5:8.5,z:20.5,onGround:true};
+  p.y=height(p.x,p.z,.27)+.0001;
+  for(let i=0;i<200;i++){
+    game.moveBody(p,sign*.04,-.012,0,.27,1.7);
+    assert.ok(!p.hitX && p.onGround && p.y>18);
+  }
+  assert.ok(Math.abs(p.x-(sign===1?8.5:.5))<.001);
+}
+console.log('PASS · moveBody, 400 steps, no snag or lost footing');
+
+setProps([{x:1,z:20,y:17,tid:'barrel'}]);
+assert.equal(height(1.5,20.5,.27),null);
+const look=read('012-v82-the-look-pass-owner-2-november.js');
+game.hash81=game.hash3;
+vm.runInContext(look.slice(look.indexOf('const mix82'),look.indexOf('function blade82')),game);
+for (const [name, build] of models) {
+  const s=game.sink82('ib');
+  build(s);
+  assert.ok(s.V.length && s.V.every(Number.isFinite) && s.V.length%27===0);
+  console.log('PASS · '+name+' · '+s.V.length/27+' triangles');
+}
+
+// Follow two actual island splines on a controlled valley section.
+const island=read('009-level-up-v25-talk-life-sky-games-outlaws-decor.js');
+vm.runInContext(island.slice(island.indexOf('const RIV='),island.indexOf('function worldShape',island.indexOf('const RIV='))),game);
+const seen=new Set();
+Object.assign(game,{
+  running:true,P:{x:0,y:0,z:0},IN:{on:false},rvOn113:()=>true, IB:{ext:true}, SZ:320,
+  RH113:{cave:null},frusSphere:()=>true,roadG:new Uint8Array(320*320),sunFrac:()=>1,
+  WEB16:{F:{green:[.76]},ci:()=>0}, worldVer:0, S:{quality:1},
+  terrainPoint111(x,z) {
+    const [d,t]=game.riverDist(x,z);
+    return 18+d-(2.6+t*2.4);
+  },
+  ib82Add(name,x,y,z,...values){
+    assert.ok([x,y,z,...values].every(Number.isFinite));
+    if(name==='riverRush16') assert.ok(y>17.95);
+    seen.add(name);
+  }
+});
+for(const seed of [905357006,136008427]){
+  game.SEED=seed;
+  seen.clear();
+  const line=game.riverPts();
+  for(let j=4;j<=37;j+=3) {
+    [game.camEx,game.camEz]=line[j];
+    for(let k=0;k<6;k++) game.scatterDraw82();
+  }
+  assert.ok(seen.has('riverRush16') && seen.has('riverCobble16'));
+  const built=HH.riverBank16.built;
+  game.scatterDraw82();
+  assert.equal(HH.riverBank16.built,built);
+  console.log('PASS · lower bank and idle cache',seed);
+}
