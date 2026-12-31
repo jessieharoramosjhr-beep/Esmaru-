@@ -398,7 +398,7 @@ function findPath(sx,sy,sz,isGoal,gx,gy,gz,maxN,hw,avoid,pause){const kept=pause
            network (roadT/roadG cells over grass), not 'path' blocks, so the search never saw them: a step on a path now costs
            about half a step through the grass, a little less on a better road, so people keep to the paths (fix, 16 Dec) */
         const ri=nx+nz*SX,rt=roadT[ri]&15,onRoad=rt?.5/((RT[rt]&&RT[rt].spd)||1):(roadG[ri]||(RFo&&RFo[ri]))?.55:0;
-        const cost=gc+(onRoad||((fb===BID.path||fb===BID.cpath)?.65:(window.TREAD16?TREAD16.cost(ri):1)))+(dy?.4:0);
+        const cost=gc+(onRoad||((fb===BID.path||fb===BID.cpath)?.65:(window.TREAD16?TREAD16.cost(ri):1)))+(dy?dy<-1?dy<-2?14:5:.4:0);/* a drop of two or three blocks is a leap off a bank: only where there is no other way (31 Dec) */
         if(!g.has(ni)||cost<g.get(ni)){g.set(ni,cost);par.set(ni,cur);open.push(cost+hf(nx,ny,nz),ni)}break}}}
   /* the even estimate explores wider: if it runs out of steps on broken ground, search again the old, greedier way so a route is still found */
   return hw?null:findPath(sx,sy,sz,isGoal,gx,gy,gz,maxN,.8,avoid,pause)}

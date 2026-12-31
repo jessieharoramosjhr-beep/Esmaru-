@@ -22,6 +22,7 @@ Task 96 on [the work sheet](unfinished-work.md). Branch `claude/happy-thompson-z
 | Moss on the spring's stones: dark, in cushions, only where it is wet | `055zzzzzzzzi-spring.js`, `tests/spring.cjs` | with 1.14.90 |
 | Each house its own: what stands at each wall, moss, soot, ochre; the Shuttered House with half a roof and the tally marks, the Empty House as a ruin with seven seats and six bowls | `055zzzzzzzzp-each-house.js` (`HH.each16`), hooks in `055zzzzz7-homes.js`, `012-v82`, `055zzzzz1-stone-skins.js`, `055zzzzzzh-rooms.js` (`OWN`, `OPEN`), [HOUSES-OUTSIDE.md](research/HOUSES-OUTSIDE.md), `tests/each-house.cjs` | with 1.14.91 |
 | Weather that leaves marks: rain, wet ground, puddles, drying, drips, snow, the sound of it | `055zzzzzzzzq-weather-marks.js` (`HH.marks16`), `L116WET` in `031`, `pud16` and `sky16` in `038`, leaves and bark in `055zzzzz5-leaf-light.js`, the old cubes off in `007` | with 1.14.92 | `tests/weather-marks.cjs`; [what is known](research/WEATHER-MARKS.md); hold a weather with `HH.marks16.set(film, puddles, rain, snow)`, let go with `set(null)` |
+| How people walk through the village: lines, turns, room for one another, no wading | `055zzzzzzzzr-among-people.js` (`HH.among16`), dear leaps in `findPath` (`002`) | with 1.14.93 | `tests/among-people.cjs`; [what is known](BODY-PHYSICS.md#people-among-people-31-dec-2026) |
 | Shapes of the old island cleared when a new one is made | `055zzzzzzzy-solids.js`, `tests/story-after-story.cjs` | with 1.14.79 |
 | Throwing stones | `055zzzzzzzze-throwing.js` | in the game but off (`?throw=on`), not tested |
 | Finding what floats | `tools/place/floating.cjs` | works; the village is clean |
@@ -43,14 +44,21 @@ Two sorts of stones lie about, and both hung in the air on slopes until 1.14.79.
 
 ## Still to mend, seen in the pictures
 
-- An old villager's cape stood up stiff behind his back while he crouched (Kellan Fen, seen on the workbench, where few pictures are drawn): look whether it happens in play.
 - People's own boxes: staff, log and stool in villagers' hands (`b106Geo` in `025`), lances and clubs of 013, dropped tools and tool pictures in the menu.
-- Bare felt-like turf on the slopes behind the Weaver's: it needs blades.
-- White tiles on the stream near 155, 135.
-- A twin path with a strip of grass from the Reed House steps.
-- Far trees show a dither grid; pine trunks look like brick.
-- Not looked at yet: rain, fog, wind, sound, villagers' movement, a phone.
+- Pine trunks near by look like brick, a black network on orange; far trees show a dither grid.
+- The goats' pen: wattle nearly white. Bracken very bright green.
+- Pale loose discs on the path (162.4, 179.4 and 166.4, 182.6), a dark square patch on the path below the dragon tree, hard white and black patches on a stone near (193, 164), a dotted light line along the Potter's paving.
+- Grass blades growing through bowls; stools with regular lines on their sawn tops; dark red strips at the dragon tree's foot; the terrace wall at (187, 145) regular as brick; white tiles on the stream (155, 135); tufts on roofs seen from above.
+- Loose door frame and red tiled floor for a few frames until a room is made.
+- Not looked at yet: fog, wind and sound by ear, petals and bees, August, a real phone.
+- No bug: a seated person's cape that stands up stiff. The cloth starts afresh after any picture slower than half a second, which happens on the test machine only; at full speed it falls within a second.
 
 ## Next
 
-Throwing: test it, switch it on. Then Jessie's order (fire and light, and the spring, are done): the ground round the houses (its grass), signs of living, each house its own, weather that leaves marks, movement. Then `docs/PLACE-PASS.md`, the guide for the other places.
+On the side branch only, built and looked at once, **not tested**:
+
+- `038` `g9grass`: the soil among the grass was one smooth noise and drew dark ovals over every slope; two noises now, and paler from afar. The hill behind the square (stand 176, 181, look -2.3) reads as one grassy slope.
+- `012` `GC82`: tufts, flowers, ferns, shrubs and broom drawn farther (30 to 58 blocks and so on). **The cost on a phone is not measured yet**: that comes first.
+- `055zzzzz1` `skHome`: the ochre on the Potter's doorpost as a stain with finger strokes. Seen from 148.42, 170.86, look -1.2: redder, but still soft at the edge.
+
+Then: both shaders into the shader book (`tools/perf/shader-book.cjs`), regressions, release. After that the small things above, then throwing (written, off: `?throw=on`; test and arm pictures missing), then `docs/PLACE-PASS.md`, the guide for the other places. Jessie's order for the village (fire and light, spring, ground, flowers, signs of living, houses, weather, movement) is done.
