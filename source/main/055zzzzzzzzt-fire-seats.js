@@ -33,7 +33,7 @@ HH.seats16 = (() => {
         if (q.i % 3 === 1) put(q, 0, under / 2 - .09, 0, q.w * .96, under + .20, q.d * 1.0, k + 1, .74, { rough: .17 }); else for (const e of [-1, 1]) put(q, e * q.w * (.25 + rnd(k, 45 + e, 3) * .03), under / 2 - .09, (rnd(k, 5 + e, 3) - .5) * .09, q.w * (.46 + rnd(k, 15 + e, 3) * .10), under + .20, q.d * (.88 + rnd(k, 25 + e, 3) * .22), k + 3 + e, .62 + rnd(k, 35 + e, 3) * .26, { rough: .19, yaw: q.a + (rnd(k, 55 + e, 3) - .5) * .5 });
         /* the slab one sits on: flatter than any other stone here, and paler where it is worn */
         put(q, (rnd(k, 61, 3) - .5) * .05, top - t / 2, (rnd(k, 62, 3) - .5) * .04, q.w * 1.02, t, q.d * 1.06, k + 9, .88, { seg: 14, ring: 7, sq: .42, rough: .115 });
-        if (q.back) put(q, .02, .40, -q.d * .62, q.w * .92, 1.02, .17, k + 11, .78, { seg: 11, ring: 9, sq: .40, rough: .10 });
+        if (q.back) put(q, .05, .36, -q.d * .64, q.w * .86, .92, .19, k + 11, .78, { seg: 12, ring: 9, sq: .56, rough: .20 });
       }
       fine();
       for (const q of M.at) { const k = q.i * 31 + 7;
@@ -48,7 +48,7 @@ HH.seats16 = (() => {
           (u, v, w) => mix(COAT((q.i % 2 ? .62 : .95) * (.86 + vn82(u * 14 + q.i, v * 14, sd) * .28)), COAT((q.i % 2 ? 1.25 : 2.3) * (.86 + vn82(u * 14, v * 14 + q.i, sd) * .28)), sm(.03, .34, abs(u) + abs(v) * .22)), (u, v, w) => FLESH(.62 + vn82(u * 13, v * 13, 4) * .25)));
       }
     },
-    solid(g) { const L = []; for (const q of M.at) { const y = g(q.x, q.z), r = q.a * 180 / PI, b = into(q, 0, -q.d * .62, [0, 0]); L.push({ k: 'box', s: [q.w * 1.02, q.h + .16, q.d * 1.04], p: [q.x, y + (q.h - .16) / 2, q.z], r: [r, 0, 0] }); if (q.back) L.push({ k: 'box', s: [q.w * .88, 1.0, .16], p: [b[0], y + .40, b[1]], r: [r, 0, 0] }); } return L; }
+    solid(g) { const L = []; for (const q of M.at) { const y = g(q.x, q.z), r = q.a * 180 / PI, b = into(q, 0, -q.d * .62, [0, 0]); L.push({ k: 'box', s: [q.w * 1.02, q.h + .16, q.d * 1.04], p: [q.x, y + (q.h - .16) / 2, q.z], r: [r, 0, 0] }); if (q.back) L.push({ k: 'box', s: [q.w * .84, .92, .17], p: [b[0], y + .34, b[1]], r: [r, 0, 0] }); } return L; }
   };
   K.extra.push((L, AT) => {
     M.at = []; M.n = 0; try { const f = props.find(p => p.tid === 'bonfire'); if (!f) return; M.at = plan(f.cx, f.cz, terrainPoint111(f.cx, f.cz) ?? f.y); M.n = M.at.length; K.kinds.ring81e.bare = M.at.map(q => [q.x, q.z, .62]); if (!M.n) return; const key = f.cx + ',' + f.cz + ',' + f.y + ',' + SEED;

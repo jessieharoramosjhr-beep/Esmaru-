@@ -20,7 +20,7 @@ HH.work16 = (() => {
   const FLESH = t => [.50 * t, .305 * t, .1025 * t], TAN = t => [.225 * t, .137 * t, .0592 * t], WET = t => [.098 * t, .060 * t, .0174 * t], DUG = t => [.175 * t, .107 * t, .031 * t], RUSH = t => [.118 * t, .136 * t, .058 * t], FUR = t => [.105 * t, .0965 * t, .082 * t], BARK = t => [.150 * t, .088 * t, .056 * t], FLINT = [.082, .0785, .0745], MEAL = t => [.50 * t, .475 * t, .416 * t];
 
   /* ============================ small tools ============================ */
-  const COAT = t => [.165 * t, .1005 * t, .0432 * t];   /* a brown goat */
+  const COAT = t => [.165 * t, .1005 * t, .1005 * .413 * t];   /* a brown goat, hair on (the blue says so to mdSk16) */
   const push = (s, f, a, b, c) => s.q.push([f, a, b, c]);
   /* a line of cord wound round something upright, or round a bar that lies along x */
   const wind = (s, c, r, turns, h, th, col, along) => { const L = [], n = turns * 9; for (let k = 0; k <= n; k++) { const a = k / 9 * TW, u = (k / n - .5) * h; L.push(along ? [c[0] + u, c[1] + cos(a) * r, c[2] + sin(a) * r] : [c[0] + cos(a) * r, c[1] + u, c[2] + sin(a) * r]); } T.cord(s, L, th, col, 4); };
