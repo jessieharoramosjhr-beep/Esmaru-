@@ -216,7 +216,7 @@ const FALL82 = { on: false };
 }; }
 /* ---------- 4. ground cover (refs 01, 02): lichen basalt, glossy shrubs in flower, yellow broom, ferns, grass, wildflowers ---------- */
 const GC82 = {
-  rock: { n: 3, far: 72 }, shrub: { n: 2, far: 60 }, broom: { n: 1, far: 60 }, fern: { n: 1, far: 38 }, tuft: { n: 3, far: 30 }, flw: { n: 3, far: 36 }
+  rock: { n: 3, far: 72 }, shrub: { n: 2, far: 80 }, broom: { n: 1, far: 80 }, fern: { n: 1, far: 56 }, tuft: { n: 3, far: 58 }, flw: { n: 3, far: 36 } /* a hill went bald at 30 paces: tufts, broom and shrubs are cards of 30 to 108 points now (055zzzzz4), and can be drawn twice as far (31 Dec 2026). cover16 looks as far as 76 x quality + 6 */
 };
 for (let v = 0; v < 3; v++) ib82Def('rock82' + v, s => lump82(s, { x: 0, y: 0, z: 0, rx: .6, ry: .42 - v * .05, rz: .5 + v * .06, seg: 11, ring: 6, rough: .24, flat: .4, seed: v * 3.7 + 1, col: stoneCol82(BASALT82[v * 2], v * 3.7) }), { yaw: false });
 for (let v = 0; v < 2; v++) ib82Def('shrub82' + v, s => {

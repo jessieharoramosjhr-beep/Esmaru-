@@ -28,6 +28,14 @@ For the yards of Lisuna's village and every other Keilan village, 31 December 20
 - **[G]** A carver's place is: a low block of a pine trunk, cut across, scarred on top; a staff lying over it, half white and half in its bark; long shavings and chips all round; two sharp stones.
 - **[G]** A wall being built is: one end finished, stones laid across the joints with small ones wedged between, the other end stepping down to the first course; a heap of field stones a few steps off, the big ones beneath.
 
+## The goats' pen
+Jessie, 31 December 2026: "do research on the Canary Islands of the time period, before you do anything. I don't want anything to just look generic", and: "make sure to look at how it would have been done at that time".
+- **[S]** *Goro*: a small place fenced with stones, nearly always round, for a few goats, pigs, sheep or kids; the word is older than the conquest ([RAE, *goro*](https://www.rae.es/tdhle/goro), *extract*). On Fuerteventura *lesque* or *esque* is the same thing ([ULPGC, Los guanchismos](https://guanchismos.ulpgc.es/item/12384), *extract*).
+- **[S]** *Gambuesa*: the large pen where everybody's goats are driven together; its wall is double, of dry stone, about a metre high ([RAE, *gambuesa*](https://www.rae.es/tdhle/gambuesa); more in [LISUNA-DAYS.md](../LISUNA-DAYS.md), section 3).
+- **[G]** So the pen beside the houses is a goro: a ring five metres across with one gap, two faces of dry stone, the largest at the foot, flat ones laid across the top, small ones wedged in the joints; trodden earth and droppings inside. It was a fence of bare sticks before, and a woven hurdle was drafted; both are European. Nobody describes a woven fence for the islands.
+- **[G]** The gap is closed at night with a branch of dry thorn (*aulaga*), as Oren does in Lisuna's second day (`055zzzzzzq`). By day it lies pulled aside.
+- **Not found:** how the gap of a pen was closed; how high a small goro was; any wooden pen of the islanders.
+
 ## Not found
 Any drawing or excavation plan of an open-air work place at a Canary village. How big the mats were. How the islanders dried their nets.
 
@@ -44,6 +52,7 @@ Any drawing or excavation plan of an open-air work place at a Canary village. Ho
 | Wall | five courses with two faces, through stones, wedges and fill, stepping down | the wall, step by step | a flat stone, two small ones |
 | Heap | three layers of field stones, small ones round it | the heap | four small ones to kick or throw, one heavy |
 | Quern | a basalt slab with a worn top on a goatskin, meal, spilled barley, the hand stone | the slab | a bowl of barley, a basket |
+| Goats' pen | thirteen pieces of one wall: four courses in two faces, a cope, wedges, stones set on end at the gap, droppings (`055zzzzzzzzs-goat-pen.js`) | the wall as it is drawn, two boxes to a piece; it is climbed with the game's own step | none; a thorn branch beside the gap |
 | Herbs | a clay bowl on three stones, ash and dry leaves | the bowl | none |
 
 **Level ground first.** Nobody grinds barley on a slope. The village hands a workplace a square; if the ground there falls away by more than the work allows (a quern 24 cm across its place, a mat 26, clay 30, a carver 34, a hide 42), the most level free spot within four metres is taken, not on a path, not inside a house, not in the goats' pen and not beside another worker, and whoever works there goes along (`settle` in `055zzzzzzzzm`). Seven of the fifteen in Lisuna's village stand somewhere else for it. **[G]** the limits.

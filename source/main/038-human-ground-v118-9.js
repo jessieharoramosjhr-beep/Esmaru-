@@ -614,7 +614,7 @@ vec3 g9grass(G9Q vec3 w,float nr,float wetc){float pv=g9n(w.xz*.13)*.6+g9n(w.xz*
  vec3 live=mix(vec3(.094,.112,.046),vec3(.146,.156,.068),pv),dead=mix(vec3(.232,.208,.13),vec3(.19,.171,.106),g9n(w.xz*.8+5.));
  vec3 c=mix(live,dead,dd)*(.74+.72*mix(.36,a.b,.3+.45*nr))*(.72+.56*b.b);
  /* the soil shows where the sward is thin: dark volcanic earth, most of it on the dry side */
- float br=smoothstep(.6,.82,g9n(w.xz*.61+21.)*.72+b.b*.3+.16*(dry-.35))*(1.-.75*a.b*nr);c=mix(c,vec3(.088,.074,.058)*(.5+b.b),br*.8);
+ /* one smooth noise made dark ovals of it, a slope spotted like a leopard; and from afar the grass in front of a gap hides most of the gap (31 Dec 2026) */float br=smoothstep(.6,.82,g9n(w.xz*.61+21.)*.46+g9n(w.xz*1.83+w.zx*.4+5.)*.30+b.b*.3+.16*(dry-.35)-.02)*(1.-.75*a.b*nr)*mix(.50,1.,nr);c=mix(c,mix(vec3(.124,.098,.072),vec3(.088,.074,.058),nr)*(.5+b.b),br*.8);
  return c*g9lit((a.rg*2.-1.)*.42*nr*(1.-br)+(b.rg*2.-1.)*.3*br);}
 /* the bed. [S] The shallow rock of the islands wears brown algae (Cystoseira, Padina) and pink coralline crust, and the sandy
    floors carry meadows of seagrass (Cymodocea nodosa, the sebadales). [G] the shares and the colours, kept dull: under water

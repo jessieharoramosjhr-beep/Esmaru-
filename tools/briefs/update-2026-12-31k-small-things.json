@@ -1,0 +1,83 @@
+{
+ "label": "E S M A R U   /   31 DECEMBER 2026   •   SMALL THINGS IN THE VILLAGE",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Nothing generic: how it was made on the islands, then",
+   "sections": [
+    [
+     "The rule",
+     "Jessie, 31 December 2026: before anything is made, look up how that very thing was made on the Canary Islands of the time, and nothing wider than that. Nothing may look generic."
+    ],
+    [
+     "The goats' pen",
+     "A goro: a small ring of dry stone, two faces, the largest stones at the foot, flat ones across the top, one gap, trodden earth and droppings inside. The fence of bare sticks was a European pen. A thorn branch closes the gap at night (ours; no source tells how it was closed)."
+    ],
+    [
+     "What is tied for the dead",
+     "No ribbon and no cloth: the Keilan have no loom. Thongs of soft goatskin dyed with the blood of the dragon tree, brown-red when new, brown after some years, grey at last."
+    ],
+    [
+     "Pine bark",
+     "The Canary pine is a pattern: buff-grey flakes, cinnamon where one came off, brown furrows of uneven width, everything drawn out along the trunk. Never orange plates with black lines."
+    ],
+    [
+     "Stones and slopes",
+     "Loose stones of the field are basalt and as dark as it, with lichen. A slope of grass shows its soil in two sizes of patches, not in round dark spots."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Plant-Brief.pdf": {
+   "title": "Pine bark, bracken, and how far cover is seen",
+   "sections": [
+    [
+     "Pine",
+     "The bark of the Canary pine is thick, scaly and patterned red-brown and buff. It is drawn so on the whole island since 31 December 2026 (055zzzzz5-leaf-light.js). Not found: the size of the plates by age."
+    ],
+    [
+     "Bracken",
+     "A quarter less bright and less yellow: an old green frond, not a lamp."
+    ],
+    [
+     "Cover",
+     "Tufts, flowers, ferns, shrubs and broom are drawn farther (GC82 in 012), so a hillside is not bare behind the first metres."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "The goats' pen can be walked into",
+   "sections": [
+    [
+     "The wall",
+     "About a metre of dry stone. It stops her where it is drawn; she climbs it with the game's own step. The goats stay inside."
+    ],
+    [
+     "The gap",
+     "One gap, wide enough for her and a goat. The dry thorn lying beside it is what Oren drags across at night."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Small things in the village",
+   "sections": [
+    [
+     "Where it lives",
+     "HH.pen16 in 055zzzzzzzzs-goat-pen.js (off with ?pen=off); strips and roots in 055zzzzzzzzc; bark in 055zzzzz5; soil in 038 g9grass; distances in 012 GC82; field stones in 055zzzzz8; ochre in 055zzzzz1 skHome. Test: tests/village-small.cjs."
+    ],
+    [
+     "Every model of a thing by name",
+     "What hangs on the sacred tree asks where the tree was last drawn. The middle model did not say, so everything tied to it hung in the air two metres off. Whoever adds a model of a thing adds its name wherever the thing is asked for by name."
+    ],
+    [
+     "Standing slots",
+     "Work places share 60 slots since the pen's thirteen pieces joined them. A new kind of place counts them first (HH.work16.list().length)."
+    ],
+    [
+     "Look at the build you made",
+     "Twice an old build was looked at because the workbench was still open on it. Close it, open it, and ask it for something only the new build has before the first picture."
+    ]
+   ]
+  }
+ }
+}
