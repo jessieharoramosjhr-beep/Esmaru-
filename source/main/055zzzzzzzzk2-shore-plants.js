@@ -112,6 +112,7 @@ const SHP16 = HH.shorePlants16 = (() => {
     /* ---- stuffs for stems ---- */
     const stuff = (n, sd, a, b, o) => cell(n, sd, 0, () => { o = o || {}; cord([[0, -4, 0], [0, 128, 0], [0, 262, 0]], 30, 30, mix(a, b, .5), { three: 1, kd: 0 }); for (let i = 0; i < 170; i++) { const x = (R() - .5) * 56, y = R() * 256; cord([[x, y, 9], [x + (R() - .5) * (o.rough ? 7 : 3), y + 20 + 34 * R(), 9]], o.rough ? 1.6 : .9, .5, tone(a, b, R()), { kd: 2 }); if (o.hair && R() < o.hair) cord([[x, y, 10], [x + 7 * (R() - .5), y + 7, 14]], .55, .3, [.88, .88, .82], { kd: 2 }); } if (o.rough) for (let i = 0; i < 46; i++) { const x = (R() - .5) * 50, y = R() * 256; cord([[x, y, 12], [x + 2 * (R() - .5), y + 14 + 26 * R(), 12]], 2.0, .7, mix(a, [.16, .13, .10], .6), { kd: 0 }); } });
     stuff('stem', 351, [.44, .52, .24], [.62, .68, .38]); stuff('stemO', 352, [.56, .46, .22], [.76, .64, .36]); stuff('stemD', 353, [.40, .34, .28], [.64, .58, .49]); stuff('wool', 354, [.58, .62, .62], [.82, .85, .86], { hair: .8 }); stuff('wood', 355, [.36, .30, .24], [.60, .53, .45], { rough: 1 }); stuff('liR', 356, [.36, .23, .17], [.54, .41, .29]); stuff('ciW', 357, [.26, .19, .15], [.46, .36, .28], { rough: 1, hair: .1 }); stuff('dusk', 358, [.40, .38, .27], [.56, .54, .40], { hair: .9 });
+    for (const f of M.more || []) f(K, { petal, beads, hairs, surf }, cell);   /* the trees of the shore and the wood (055zzzzzzzzk3) paint their twigs in the free rows */
     return K;
   }
   function bake() {
@@ -214,10 +215,13 @@ const SHP16 = HH.shorePlants16 = (() => {
       const pa = .150 * patch * salt * (.25 + .95 * hard + .35 * t.pebble) * top * ss(1, 2.2, a), pl = .150 * patch2 * salt * (.10 + 1.1 * hard) * (beach > .4 ? .35 : 1) * ss(1, 2.4, a), ps = .060 * patch3 * (.35 + .9 * hard + .35 * (beach > .4 ? 1 : 0)) * ss(2, 4, a) * ss(3, 9, d) * (1 - ss(45, 95, d)) * (1 - .8 * ss(.5, .9, t.grass));
       if (r < pa) { if (put(K.asty, fx, fz, sz, .75)) company(K.asty, fx, fz, 1 + floor(hash81(x, z, 2314) * 3.2), .62, 1.5, .42, .78); } else if (r < pa + pl) { if (put(K.limo, fx, fz, sz, .45)) company(K.limo, fx, fz, 2 + floor(hash81(x, z, 2315) * 3.6), .34, 1.2, .55, .9); } else if (r < pa + pl + ps) { if (put(K.schi, fx, fz, sz, 1.0)) company(K.schi, fx, fz, floor(hash81(x, z, 2316) * 2.4), 1.0, 2.6, .5, .9); } }
     /* jara: round the pines, where some light comes in */
-    for (const tr of treeCanopies) { if (PN > CAP - 60) break; if (!tr || tr.felled || !tr.pine && !/pine/.test(tr.sp || '')) continue; const x = tr.x, z = tr.z; if (D[floor(x) + floor(z) * SX] < 14) continue; const r = hash81(floor(x), floor(z), 2320); if (r > .62) continue; const n = 1 + floor(r * 5); for (let j = 0; j < n; j++) { const a = hash81(floor(x) + j, floor(z), 2321) * 6.283, q = 1.5 + 3.4 * hash81(floor(x), floor(z) + j, 2322); put(K.cist, x + cos(a) * q, z + sin(a) * q, .72 + .5 * hash81(floor(x) + j, floor(z), 2323), .9); } }
+    for (const tr of treeCanopies) { if (PN > CAP - 60) break; if (!tr || tr.felled || spOf(tr) !== 'islpine') continue; const x = tr.x, z = tr.z; if (D[floor(x) + floor(z) * SX] < 14) continue; const r = hash81(floor(x), floor(z), 2320); if (r > .62) continue; const n = 1 + floor(r * 5); for (let j = 0; j < n; j++) { const a = hash81(floor(x) + j, floor(z), 2321) * 6.283, q = 1.5 + 3.4 * hash81(floor(x), floor(z) + j, 2322); put(K.cist, x + cos(a) * q, z + sin(a) * q, .72 + .5 * hash81(floor(x) + j, floor(z), 2323), .9); } }
     M.n = PN; M.count = {}; for (const p of ROWS) M.count[p.k] = 0; for (let i = 0; i < PN; i++) M.count[F.sp[PK[i]].k]++;
   }
   function company(k, x, z, n, r0, r1, s0, s1) { for (let j = 0; j < n; j++) { const a = hash81(floor(x * 8) + j * 3, floor(z * 8), 2330) * 6.283, q = r0 + (r1 - r0) * hash81(floor(x * 8), floor(z * 8) + j * 5, 2331), u = x + cos(a) * q, w = z + sin(a) * q, X1 = floor(u), Z1 = floor(w); if (X1 < 3 || Z1 < 3 || X1 > SX - 4 || Z1 > SZ - 4 || abs(terrainHeights[X1 + Z1 * SX] - terrainHeights[floor(x) + floor(z) * SX]) > 2) continue; put(k, u, w, s0 + (s1 - s0) * hash81(floor(x * 8) + j, floor(z * 8), 2332), r0 * .8); } }
+  let seaKey = ''; function seaNow() { const k = SEED + ':' + SX + ':' + (typeof GENV119 !== 'undefined' ? GENV119 : ''); if (k !== seaKey || !D || D.length !== SX * SZ) { seaKey = k; seaMap(); } }
+  /* how many metres it is to the sea from a place, 255 for far */
+  M.sea = (x, z) => { const a = floor(x), b = floor(z); if (a < 0 || b < 0 || a >= SX || b >= SZ) return 0; seaNow(); return D[a + b * SX]; };
   M.settle = settle;
   /* for whoever changes a picture or a model with the studio open: paint the sheet and build the models anew */
   M.again = () => { if (M.tex) gl.deleteTexture(M.tex); M.tex = null; M.tried = M.ok = false; M.err = null; const T = [...Object.keys(FARS).map(c => 'shp16' + c)]; for (const p of ROWS) T.push(...F.names[p.i], 'flo16pet' + p.k); for (const n of T) { const m = IB82.M[n]; if (m && m.buf) { gl.deleteBuffer(m.buf); m.buf = null; } } key = ''; return bake(); };
@@ -240,7 +244,7 @@ const SHP16 = HH.shorePlants16 = (() => {
   F.guests = () => { try { draw(); } catch (e) { M.err = 'draw ' + String(e && e.stack || e).slice(0, 400); } };
   /* the plant of ours nearest to a place, within r metres: its letter name, or null (who stands by it may have something to say about it) */
   M.nearest = (x, z, r) => { let b = null, d = r * r; for (const c of [0, 1, 2, 3]) { const u = floor((x + (c & 1 ? r : -r)) / 16), w = floor((z + (c & 2 ? r : -r)) / 16); if (u < 0 || w < 0 || u >= NCX) continue; for (let i = HEAD[u + w * NCX]; i >= 0; i = NEXT[i]) { const q = (PX[i] - x) ** 2 + (PZ[i] - z) ** 2; if (q < d) { d = q; b = F.sp[PK[i]].k; } } } return b; };
-  HH.on('startGame:before', () => { key = ''; }, { id: 'claudeA/shorePlants16:new', owner: 'claudeA', order: 180305 });
+  HH.on('startGame:before', () => { key = ''; seaKey = ''; }, { id: 'claudeA/shorePlants16:new', owner: 'claudeA', order: 180305 });
   return M;
 })();
 /* ===================== [SHORE PLANTS 16] END ===================== */
