@@ -48,24 +48,25 @@ const CAVEROCK16 = (() => {
       for (const [dx, dy, dz] of D6) { const a = x + dx, b = y + dy, c = z + dz; if (!inB(a, b, c)) continue; const j = IDX(a, b, c); if (!bit(open, j) && isOpenB(world[j]) && b >= terrainHeights[a + c * SX]) { sky.set(i, 0); q.push(i); break; } } }
     for (let h = 0; h < q.length; h++) { const i = q[h], d = sky.get(i); if (d >= 24) continue; const y = (i / (SX * SZ)) | 0, r = i - y * SX * SZ, z = (r / SX) | 0, x = r - z * SX;
       for (const [dx, dy, dz] of D6) { const a = x + dx, b = y + dy, c = z + dz; if (!inB(a, b, c)) continue; const j = IDX(a, b, c); if (!bit(open, j) || sky.has(j)) continue; sky.set(j, d + 1); q.push(j); } }
-    api.open = open; api.near = near; api.sky = sky; api.keys = keys; api.list = [...keys.values()]; api.gen = C.gen; api.on = true; if (!running && !api.tex) try { rockTex(); } catch (_) {} return true;   /* behind the loading screen nobody waits for the texture */
+    api.open = open; api.near = near; api.sky = sky; api.keys = keys; api.list = [...keys.values()]; api.gen = C.gen; api.on = true; if (!running && !api.tex) try { rockTex(); pictures(); } catch (_) {} return true;   /* behind the loading screen nobody waits for the texture */
   }
   const D6 = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
-  function drop() { api.stop?.(); for (const K of api.list) if (K.buf) { try { gl.deleteBuffer(K.buf.vb); gl.deleteBuffer(K.buf.ib); } catch (_) {} } api.keys = new Map(); api.list = []; api.open = api.near = api.sky = null; api.on = false; api.gen = -1; api.built = 0; api.tris = 0; }
+  function drop() { api.stop?.(); for (const K of api.list) if (K.buf) { try { gl.deleteBuffer(K.buf.vb); gl.deleteBuffer(K.buf.ib); if (K.wb) { gl.deleteBuffer(K.wb.vb); gl.deleteBuffer(K.wb.ib); } } catch (_) {} } api.keys = new Map(); api.list = []; api.open = api.near = api.sky = null; api.on = false; api.gen = -1; api.built = 0; api.tris = 0; }
 
   /* ---------- the colour of the rock where it is (baked into the vertices) ---------- */
+  /* since 1 Jan 2027 the rock's own colour lies in a picture (tools/caves/lining.py); this only leans it, metre by metre: grey, violet-grey glaze, ochre, rust, and the brown silt of a floor */
   function colAt(x, y, z, nx, ny, nz, skyK, out, o) {
-    const r1 = vn(x * .16, y * .16, z * .16), r2 = vn(x * .45 + 11, y * .45, z * .45 + 5), band = Math.sin(y * 2.2 + r1 * 5);
-    let r = .17, g = .14, b = .115;                                                      /* dark basalt brown */
+    const r1 = vn(x * .13, y * .16, z * .13), r2 = vn(x * .41 + 11, y * .45, z * .41 + 5), r3 = vn(x * .21 + 31, y * .5, z * .21 + 17), band = Math.sin(y * 2.2 + r1 * 5);
+    let r = .92, g = .90, b = .88;
     const mix = (cr, cg, cb, t) => { r += (cr - r) * t; g += (cg - g) * t; b += (cb - b) * t; };
-    mix(.44, .20, .09, ss(.45, .75, r1) * .8);                                           /* rust */
-    mix(.50, .36, .16, ss(.55, .85, r2) * .7);                                           /* ochre */
+    mix(.80, .74, .84, ss(.45, .8, r3) * .8);                                            /* violet-grey glaze */
+    mix(1.45, 1.18, .80, ss(.52, .82, r2) * .75);                                         /* ochre */
+    mix(1.40, .80, .55, ss(.62, .85, r1) * .7);                                           /* rust */
     const wallK = 1 - Math.abs(ny), floorK = ss(.4, .8, ny), roofK = ss(.3, .7, -ny);
-    if (band > 0) mix(.50, .36, .16, wallK * ss(.6, .95, band) * .45); else mix(.40, .19, .09, wallK * ss(.6, .95, -band) * .45);   /* flow lines */
-    mix(.40, .33, .22, floorK * (.4 + .4 * r2));                                          /* the brown-gold floor */
-    mix(.12, .10, .09, roofK * .45); mix(.42, .41, .37, roofK * ss(.6, .8, r2) * .5);    /* dark roof, grey crust */
-    mix(.55, .55, .50, skyK * .3);                                                        /* pale lichen where light reaches */
-    out[o] = r; out[o + 1] = g; out[o + 2] = b;
+    if (band > 0) mix(1.30, 1.12, .90, wallK * ss(.6, .95, band) * .35); else mix(.62, .54, .52, wallK * ss(.6, .95, -band) * .45);   /* the levels the lava stood at */
+    mix(.86, .74, .62, floorK * (.45 + .4 * r2)); mix(.70, .66, .68, roofK * .5);
+    mix(1.5, 1.55, 1.45, skyK * .3);                                                      /* pale lichen where light reaches */
+    out[o] = r * .5; out[o + 1] = g * .5; out[o + 2] = b * .5;
   }
 
   /* ---------- one chunk's rock: blur the blocks, fit a surface, bake the drips ---------- */
@@ -116,18 +117,19 @@ const CAVEROCK16 = (() => {
         else { c0 = cid[ci(i - 1, j - 1, k)]; c1 = cid[ci(i, j - 1, k)]; c2 = cid[ci(i, j, k)]; c3 = cid[ci(i - 1, j, k)]; }
         if (c0 < 0 || c1 < 0 || c2 < 0 || c3 < 0) continue; const d = s0 ? 1 : -1, dx = a === 0 ? d : 0, dy = a === 1 ? d : 0, dz = a === 2 ? d : 0;   /* toward the open side */
         tri(c0, c1, c2, dx, dy, dz); tri(c0, c2, c3, dx, dy, dz); used[c0] = used[c1] = used[c2] = used[c3] = 1; quads++; } } }
-    /* vertices: position, normal, colour, daylight, kind (0 rock, 1 drip) */
-    const nv = P.length / 3, out = []; const tmp = [0, 0, 0];
+    /* vertices: position, normal, lean of colour, daylight, kind (0 rock, 1 drip), shade, how deep under the stream (negative: above it) */
+    const nv = P.length / 3, out = []; const tmp = [0, 0, 0], D16 = HH.deep16 && HH.deep16.water ? HH.deep16 : null; if (D16) { yield; D16.water(K, x0, z0, y0, y1); yield; }
+    const lvl = (x, z) => D16 ? D16.levelBy(K, x0, z0, x, z) : -99;
     const aoAt = (px, py, pz, nx2, ny2, nz2) => 1 - .55 * clamp01(sbAt(px + nx2 * .8, py + ny2 * .8, pz + nz2 * .8) * 1.5) - .3 * clamp01(sbAt(px + nx2 * 1.7, py + ny2 * 1.7, pz + nz2 * 1.7) * 1.4);
     const skyAt = (px, py, pz, nx2, ny2, nz2) => { const X = Math.floor(px + nx2 * .6), Y = Math.floor(py + ny2 * .6), Z = Math.floor(pz + nz2 * .6); if (!inB(X, Y, Z)) return 0; const d = api.sky.get(IDX(X, Y, Z)); return d == null ? 0 : Math.exp(-d / 4.5); };
     for (let v = 0; v < nv; v++) { if (!(v & 31)) yield; const px = P[v * 3], py = P[v * 3 + 1], pz = P[v * 3 + 2], nx2 = NRM[v * 3], ny2 = NRM[v * 3 + 1], nz2 = NRM[v * 3 + 2], sk = used[v] ? skyAt(px, py, pz, nx2, ny2, nz2) : 0;
-      colAt(px, py, pz, nx2, ny2, nz2, sk, tmp, 0); out.push(px, py, pz, nx2, ny2, nz2, tmp[0], tmp[1], tmp[2], sk, 0, used[v] ? aoAt(px, py, pz, nx2, ny2, nz2) : 1); }
+      colAt(px, py, pz, nx2, ny2, nz2, sk, tmp, 0); out.push(px, py, pz, nx2, ny2, nz2, tmp[0], tmp[1], tmp[2], sk, 0, used[v] ? aoAt(px, py, pz, nx2, ny2, nz2) : 1, used[v] ? Math.max(-9, lvl(px, pz) - py) : -9); }
     /* the drips: small cones under the roof, thickest where the roof is flattest */
     let nvv = nv; for (let v = 0; v < nv; v++) { if (!(v & 127)) yield; if (!used[v]) continue; const ny2 = NRM[v * 3 + 1]; if (ny2 > -.72) continue; const px = P[v * 3], py = P[v * 3 + 1], pz = P[v * 3 + 2], hq = hi(px * 4, py * 4, pz * 4); if (hq > .34) continue;
       const L = .07 + .3 * hi(px * 7, py, pz * 7) ** 2, r = .03 + .05 * hi(px, py * 5, pz * 3), ox = (hi(px * 9, 1, pz) - .5) * .2, oz = (hi(px, 2, pz * 9) - .5) * .2, cx = px + ox, cz = pz + oz, top = py + .05;
-      colAt(cx, py, cz, 0, -1, 0, 0, tmp, 0); const cr = tmp[0] * .85 + .04, cg = tmp[1] * .85 + .04, cb = tmp[2] * .85 + .035, base = nvv;
-      for (let s = 0; s < 5; s++) { const an = s / 5 * 6.2832 + hq * 9, ca = Math.cos(an), sa = Math.sin(an); out.push(cx + ca * r, top, cz + sa * r, ca * .9, -.3, sa * .9, cr, cg, cb, 0, 1, .8); }
-      out.push(cx, py - L, cz, 0, -1, 0, cr * .9, cg * .9, cb * .9, 0, 1, 1); nvv += 6; for (let s = 0; s < 5; s++) I.push(base + s, base + 5, base + (s + 1) % 5); }
+      colAt(cx, py, cz, 0, -1, 0, 0, tmp, 0); const cr = tmp[0], cg = tmp[1], cb = tmp[2], base = nvv;
+      for (let s = 0; s < 5; s++) { const an = s / 5 * 6.2832 + hq * 9, ca = Math.cos(an), sa = Math.sin(an); out.push(cx + ca * r, top, cz + sa * r, ca * .9, -.3, sa * .9, cr, cg, cb, 0, 1, .8, -9); }
+      out.push(cx, py - L, cz, 0, -1, 0, cr * .9, cg * .9, cb * .9, 0, 1, 1, -9); nvv += 6; for (let s = 0; s < 5; s++) I.push(base + s, base + 5, base + (s + 1) % 5); }
     /* upload */
     yield; const idx32 = nvv > 65000; if (idx32 && !u32) { K.n = 0; K.dirty = false; return; }
     const m = K.buf || { vb: gl.createBuffer(), ib: gl.createBuffer() }; gl.bindBuffer(gl.ARRAY_BUFFER, m.vb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(out), gl.STATIC_DRAW);
@@ -166,7 +168,7 @@ const CAVEROCK16 = (() => {
     api.ms = Math.max(api.ms, performance.now() - t0); };   /* ms: the longest piece of it in one picture */
 
   /* ---------- drawing: near chunks only ---------- */
-  const PL = new Float32Array(32), PC = new Float32Array(32);
+  const PL = api.PL = new Float32Array(32), PC = api.PC = new Float32Array(32);
   function lightsNow() { let n = 0; const L = typeof L116 !== 'undefined' ? L116 : null;
     let on = false; try { on = !!(L && L.np > 0 && typeof l116Enabled === 'function' && l116Enabled()); } catch (_) {}
     if (on) { let nk = 1; try { nk = 1 - smooth(.1, .45, L.st.s) * .75; } catch (_) {} const g = 1 / Math.max(.2, nk);   /* the lights are dimmed by day outdoors; under the rock they burn full */
@@ -192,43 +194,56 @@ const CAVEROCK16 = (() => {
     const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.generateMipmap(gl.TEXTURE_2D);
     gl.activeTexture(gl.TEXTURE0); api.tex = t; }
+  /* the rock from a hand's breadth: two pictures baked by tools/caves/lining.py, asked for while the game loads; a plain grey stands in until they are there */
+  const PIC = { rel: null, col: null, ok: 0 };
+  function picture(n, dull) { const t = gl.createTexture(), put = (im, big) => { gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, t); if (big) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array(dull));
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, big ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (big) { gl.generateMipmap(gl.TEXTURE_2D); const e = gl.getExtension('EXT_texture_filter_anisotropic'); if (e) gl.texParameterf(gl.TEXTURE_2D, e.TEXTURE_MAX_ANISOTROPY_EXT, 4); } gl.bindTexture(gl.TEXTURE_2D, null); gl.activeTexture(gl.TEXTURE0); };
+    put(null, false); const im = new Image(); im.onload = () => { try { put(typeof texFit1411 === 'function' ? texFit1411(im) : im, true); PIC.ok++; } catch (e) { err('picture ' + n, e); } }; im.onerror = () => err('picture ' + n, 'did not come'); im.src = 'images/cave/' + n + '.jpg'; return t; }
+  function pictures() { if (!PIC.rel) { PIC.rel = picture('lining', [128, 128, 128]); PIC.col = picture('lining-c', [118, 108, 100]); } return PIC; } api.pictures = pictures; api.pic = PIC;
   function program() { if (api.prog) return api.prog;
-    api.prog = mkProg(`attribute vec3 aPos;attribute vec3 aNor;attribute vec3 aCol;attribute vec3 aSK;uniform mat4 uVP;varying highp vec3 vP;varying vec3 vN;varying vec3 vC;varying vec3 vSK;
-void main(){vP=aPos;vN=aNor;vC=aCol;vSK=aSK;gl_Position=uVP*vec4(aPos,1.);}`,
+    api.prog = mkProg(`attribute vec3 aPos;attribute vec3 aNor;attribute vec3 aCol;attribute vec3 aSK;attribute float aW;uniform mat4 uVP;varying highp vec3 vP;varying vec3 vN;varying vec3 vC;varying vec4 vSK;
+void main(){vP=aPos;vN=aNor;vC=aCol;vSK=vec4(aSK,aW);gl_Position=uVP*vec4(aPos,1.);}`,
 `precision highp float;/* nolight116: the cave rock is lit here, by the lights under the rock only */
-uniform sampler2D uRock;uniform vec3 uCam;uniform vec4 uPL[8];uniform vec4 uPC[8];uniform float uNL,uAmb;uniform vec3 uDay,uFog;uniform vec2 uFogR;varying highp vec3 vP;varying vec3 vN;varying vec3 vC;varying vec3 vSK;
-const float E=1./256.;
-float kn(vec2 u){return texture2D(uRock,u).r;}
-void main(){vec3 p=vP;vec3 N=normalize(vN);float roof=clamp(-N.y*1.6-.3,0.,1.),fl=clamp(N.y*1.6-.4,0.,1.),wall=1.-max(roof,fl);
-vec3 w=pow(abs(N),vec3(4.));w/=w.x+w.y+w.z;float s=.42;vec2 ux=p.zy*s,uy=p.xz*s+vec2(.37,.11),uz=p.xy*s+vec2(.71,.53);
-float hx=kn(ux),hy=kn(uy),hz=kn(uz);vec2 gx=vec2(kn(ux+vec2(E,0.))-hx,kn(ux+vec2(0.,E))-hx),gy=vec2(kn(uy+vec2(E,0.))-hy,kn(uy+vec2(0.,E))-hy),gz=vec2(kn(uz+vec2(E,0.))-hz,kn(uz+vec2(0.,E))-hz);
-float h=hx*w.x+hy*w.y+hz*w.z;
-vec3 pa=texture2D(uRock,ux*.19).rgb*w.x+texture2D(uRock,uy*.19).rgb*w.y+texture2D(uRock,uz*.19).rgb*w.z;float big=pa.g;
-vec2 ru=p.xz*vec2(.11,.37)+vec2(big*.9,big*.35);float rope=texture2D(uRock,ru).b;
-float rough=mix(.3,1.15,smoothstep(.25,.75,big));float depth=(.045*(1.-.8*fl)+.1*roof+.03*wall)*rough*(1.-.6*vSK.y);
-vec3 grad=w.x*vec3(0.,gx.y,gx.x)+w.y*vec3(gy.x,0.,gy.y)+w.z*vec3(gz.x,gz.y,0.);grad/=E;grad*=s;
-float r2=texture2D(uRock,ru+vec2(E,0.)).b-rope,r3=texture2D(uRock,ru+vec2(0.,E)).b-rope;
-vec3 n=normalize(N-depth*grad-fl*.08*vec3(r2*.11,0.,r3*.37)/E);
-vec3 c=vC*(.78+.5*big);c*=mix(.5+.8*h,1.,vSK.y*.5);c*=1.+fl*(.45*rope-.2);
-c=mix(c,vec3(.52,.5,.45),roof*smoothstep(.55,.85,h)*smoothstep(.35,.7,big)*.75*(1.-vSK.y));
-float ao=vSK.z*(.55+.45*smoothstep(.05,.45,h));
-vec3 V=normalize(uCam-p);vec3 L=vec3(0.);float gloss=(.25+.6*wall+.3*vSK.y)*(.4+.6*h);
-for(int i=0;i<8;i++){if(float(i)>=uNL)break;vec3 d=uPL[i].xyz-p;float r=length(d);float R=uPL[i].w*2.6;float a=clamp(1.-r/R,0.,1.);a=pow(a,1.5)*1.6/(1.+.006*r*r);if(a<=0.)continue;vec3 l=d/r;
-float lam=max(dot(n,l),0.);float sp=pow(max(dot(n,normalize(l+V)),0.),26.)*gloss;L+=uPC[i].rgb*a*(lam*(.75+.25*ao)+sp*.8);}
-vec3 sky=uDay*vSK.x*(.35+.65*clamp(n.y*.5+.5,0.,1.))*ao;vec3 col=c*(L+sky+vec3(uAmb)*ao);
-float dist=length(uCam-p);col=mix(col,uFog,smoothstep(uFogR.x,uFogR.y,dist));gl_FragColor=vec4(col,1.);}`);
+uniform sampler2D uRock,uRel,uCol;uniform vec3 uCam;uniform vec4 uPL[8];uniform vec4 uPC[8];uniform float uNL,uAmb,uClip,uT;uniform vec3 uDay,uFog;uniform vec2 uFogR;varying highp vec3 vP;varying vec3 vN;varying vec3 vC;varying vec4 vSK;
+void main(){if(vP.y<uClip)discard;vec3 p=vP;vec3 N=normalize(vN);float roof=clamp(-N.y*1.6-.3,0.,1.),fl=clamp(N.y*1.6-.4,0.,1.);
+vec3 w=abs(N);w*=w;w*=w;w/=w.x+w.y+w.z;const float s=.4167;vec2 ux=p.zy*s,uy=p.xz*s+vec2(.37,.11),uz=p.xy*s+vec2(.71,.53);
+/* near: the skin of the lava, a tile of 2.4 m; far: the same shapes nine metres wide, so that no two walls repeat */
+vec3 ax=texture2D(uRel,ux).rgb,ay=texture2D(uRel,uy).rgb,az=texture2D(uRel,uz).rgb;w*=.35+vec3(ax.b,ay.b,az.b);w/=w.x+w.y+w.z;
+vec3 bx=texture2D(uRel,ux.yx*.27+.2).rgb,by=texture2D(uRel,uy.yx*.27+.6).rgb,bz=texture2D(uRel,uz.yx*.27+.4).rgb;
+float h=ax.b*w.x+ay.b*w.y+az.b*w.z,H=bx.b*w.x+by.b*w.y+bz.b*w.z;vec2 a=ax.rg*2.-1.,b=ay.rg*2.-1.,c0=az.rg*2.-1.,d0=bx.rg*2.-1.,e=by.rg*2.-1.,f=bz.rg*2.-1.;
+vec3 tilt=(w.x*vec3(0.,a.r,a.g)+w.y*vec3(b.g,0.,b.r)+w.z*vec3(c0.g,c0.r,0.))*(1.-.35*fl)+(w.x*vec3(0.,d0.g,d0.r)+w.y*vec3(e.r,0.,e.g)+w.z*vec3(f.r,f.g,0.))*.8;
+float dist=length(uCam-p);vec3 n=normalize(N+tilt*mix(1.15,.8,vSK.y));
+vec3 c=texture2D(uCol,ux).rgb*w.x+texture2D(uCol,uy).rgb*w.y+texture2D(uCol,uz).rgb*w.z;c*=c;c*=vC*2.;
+vec3 q=texture2D(uRock,ux*.31).rgb*w.x+texture2D(uRock,uy*.31).rgb*w.y+texture2D(uRock,uz*.31).rgb*w.z;c*=.72+.56*q.g;c*=.55+.75*H;
+/* what the water does: black and slick where it splashes, a pale line of lime where it once stood, the flame's light lost in it below */
+float dw=vSK.w+(q.g-.5)*.14+(h-.5)*.05,wet=smoothstep(-.34,-.04,dw),under=smoothstep(-.01,.03,dw);float ring=smoothstep(-.62,-.47,dw)*(1.-smoothstep(-.42,-.33,dw))*smoothstep(.35,.62,h*.5+q.r*.6);
+c=mix(c,vec3(.46,.43,.37),ring*.55*(1.-fl));c*=1.-.52*wet;c=mix(c,vec3(.085,.070,.050)*(.6+.8*h),under*fl*.55);
+/* the living film of the dark: colonies of a pinhead that grow together into mats, yellow, white and seldom red, on walls and roof that stay damp (Cueva del Viento) */
+float reg=texture2D(uRock,p.xz*.021+p.y*.013+.13).g,zone=smoothstep(.56,.72,reg)*(1.-fl)*(1.-vSK.x)*(1.-smoothstep(-.5,-.2,dw));float dots=q.r*.55+h*.30+q.g*.25;float mat=zone*smoothstep(.72-.42*zone*smoothstep(.55,.75,q.g+.12*h),.80,dots);
+float kind=texture2D(uRock,p.xz*.013+.61).g;vec3 mc=kind>.56?vec3(.50,.50,.45):kind<.36?vec3(.36,.13,.07):vec3(.50,.39,.10);c=mix(c,mc*(.55+.6*h),mat*.86);
+float crust=roof*smoothstep(.62,.9,h)*smoothstep(.5,.75,q.g);c=mix(c,vec3(.42,.40,.36),crust*.55*(1.-vSK.y));
+float ao=vSK.z*(.35+.65*smoothstep(.05,.6,h));vec3 V=(uCam-p)/dist;float smo=mix(smoothstep(.42,.8,h)*.55+.18,1.,max(wet*(1.-under),vSK.y*.7))*(1.-.8*mat);
+vec3 L=vec3(0.),sp=vec3(0.),bo=vec3(0.);vec3 ex=under*max(dw,0.)*vec3(1.05,.50,.62);
+for(int i=0;i<8;i++){if(float(i)>=uNL)break;vec3 d=uPL[i].xyz-p;float r=length(d),k=clamp(1.-r/(uPL[i].w*2.6),0.,1.);if(k<=0.)continue;vec3 l=d/r,lc=uPC[i].rgb;lc=mix(vec3(dot(lc,vec3(.35,.5,.15))),lc,.68)*k*2.5/(1.+.20*r*r);
+float g=dot(N,l),lam=max(dot(n,l),0.)*smoothstep(-.12,.42,g+(h-.5)*.75+(H-.5)*.35);L+=lc*lam;bo+=lc*(.16+.10*g);vec3 hv=normalize(l+V);float nh=max(dot(n,hv),0.);sp+=lc*lam*(pow(nh,22.)*.30*smo+pow(nh,140.)*1.6*wet*(1.-under)+pow(nh,60.)*mat*step(.74,q.r)*2.2*vec3(1.,.86,.52));}
+if(under>.01){float ca=texture2D(uRock,p.xz*.33+uT*.021).g+texture2D(uRock,p.zx*.41-uT*.017).g;L*=.75+1.5*pow(clamp(1.-abs(ca-1.02)*3.4,0.,1.),3.);}
+L*=exp(-ex);bo*=exp(-ex);vec3 sky=uDay*vSK.x*(.35+.65*clamp(n.y*.5+.5,0.,1.))*ao;vec3 col=c*(L+bo*ao+sky+vec3(uAmb)*ao)+sp;
+col=mix(col,uFog,smoothstep(uFogR.x,uFogR.y,dist));gl_FragColor=vec4(col,1.);}`);
     return api.prog; }
+  /* the pieces of rock within reach, seen through any camera: the eye's own, or the stream's mirror (055zzzzzzzzu) */
+  function pieces(vp, far, clip, camY, sk) { const pr = program(); gl.useProgram(pr.p); enableAttrs(pr.a.aPos, pr.a.aNor, pr.a.aCol, pr.a.aSK, pr.a.aW); const pi = pictures();
+    gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, rockTex()); gl.uniform1i(pr.u.uRock, 5); gl.activeTexture(gl.TEXTURE6); const six = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.bindTexture(gl.TEXTURE_2D, pi.rel); gl.uniform1i(pr.u.uRel, 6); gl.activeTexture(gl.TEXTURE7); const seven = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.bindTexture(gl.TEXTURE_2D, pi.col); gl.uniform1i(pr.u.uCol, 7); gl.activeTexture(gl.TEXTURE0);
+    gl.uniformMatrix4fv(pr.u.uVP, false, vp); gl.uniform3f(pr.u.uCam, camEx, camY, camEz); gl.uniform4fv(pr.u['uPL[0]'], PL); gl.uniform4fv(pr.u['uPC[0]'], PC); gl.uniform1f(pr.u.uNL, api.lights); gl.uniform1f(pr.u.uClip, clip); gl.uniform1f(pr.u.uT, performance.now() / 1000 % 600);
+    const day = sk && sk.lvl != null ? Math.max(0, Math.min(1, sk.lvl)) : .5, sc = sk && sk.sc ? sk.sc : [.6, .7, .85], wet = P.headWater === true; gl.uniform3f(pr.u.uDay, sc[0] * day * .9 + .05 * day, sc[1] * day * .95 + .05 * day, sc[2] * day + .06 * day);
+    if (wet) { gl.uniform3f(pr.u.uFog, .0035, .0085, .0075); gl.uniform2f(pr.u.uFogR, .4, 8); } else { gl.uniform3f(pr.u.uFog, .004, .0035, .0035); gl.uniform2f(pr.u.uFogR, 9, 36); } gl.uniform1f(pr.u.uAmb, .008 + .014 * day); gl.disable(gl.CULL_FACE); let n = 0;
+    for (const K of api.list) { if (!K.buf || !K.n || K.d > far || !frusBox(K.cx * CH - 1, K.y0 - 2, K.cz * CH - 1, K.cx * CH + CH + 1, K.y1 + 2, K.cz * CH + CH + 1) && clip < 0) continue; n++; gl.bindBuffer(gl.ARRAY_BUFFER, K.buf.vb); gl.vertexAttribPointer(pr.a.aPos, 3, gl.FLOAT, false, 52, 0); gl.vertexAttribPointer(pr.a.aNor, 3, gl.FLOAT, false, 52, 12); gl.vertexAttribPointer(pr.a.aCol, 3, gl.FLOAT, false, 52, 24); gl.vertexAttribPointer(pr.a.aSK, 3, gl.FLOAT, false, 52, 36); gl.vertexAttribPointer(pr.a.aW, 1, gl.FLOAT, false, 52, 48);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, K.buf.ib); gl.drawElements(gl.TRIANGLES, K.n, K.idx32 ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, 0); }
+    gl.enable(gl.CULL_FACE); gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, six); gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, seven); gl.activeTexture(gl.TEXTURE0); api.seen = n; }
   { const old = drawHouses; drawHouses = function (sk) { const r = old.apply(this, arguments);
       try { if (prep() && api.list.length) { let near = null, nd = 1e9, any = false;
           for (const K of api.list) { const d = Math.hypot(K.cx * CH + CH / 2 - camEx, K.cz * CH + CH / 2 - camEz); K.d = d; if (d < 88 && (K.dirty || !K.buf) && d < nd) { nd = d; near = K; } if (d < 72 && K.buf && K.n) any = true; }
           if (near) { api.work(near, nd); if (near.buf && near.n) any = true; }
-          if (any && (api.tex || nd < 30)) { const pr = program(); gl.useProgram(pr.p); enableAttrs(pr.a.aPos, pr.a.aNor, pr.a.aCol, pr.a.aSK); const nl = lightsNow(); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, rockTex()); gl.uniform1i(pr.u.uRock, 5); gl.activeTexture(gl.TEXTURE0);
-            gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz); gl.uniform4fv(pr.u['uPL[0]'], PL); gl.uniform4fv(pr.u['uPC[0]'], PC); gl.uniform1f(pr.u.uNL, nl);
-            const day = sk && sk.lvl != null ? Math.max(0, Math.min(1, sk.lvl)) : .5, sc = sk && sk.sc ? sk.sc : [.6, .7, .85]; gl.uniform3f(pr.u.uDay, sc[0] * day * .9 + .05 * day, sc[1] * day * .95 + .05 * day, sc[2] * day + .06 * day);
-            gl.uniform3f(pr.u.uFog, .006, .005, .005); gl.uniform2f(pr.u.uFogR, 5, 30); gl.uniform1f(pr.u.uAmb, .022); gl.disable(gl.CULL_FACE);
-            for (const K of api.list) { if (!K.buf || !K.n || K.d > 72) continue; gl.bindBuffer(gl.ARRAY_BUFFER, K.buf.vb); gl.vertexAttribPointer(pr.a.aPos, 3, gl.FLOAT, false, 48, 0); gl.vertexAttribPointer(pr.a.aNor, 3, gl.FLOAT, false, 48, 12); gl.vertexAttribPointer(pr.a.aCol, 3, gl.FLOAT, false, 48, 24); gl.vertexAttribPointer(pr.a.aSK, 3, gl.FLOAT, false, 48, 36);
-              gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, K.buf.ib); gl.drawElements(gl.TRIANGLES, K.n, K.idx32 ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, 0); }
-            gl.enable(gl.CULL_FACE); } } } catch (e) { err('draw', e); }
+          if (any && (api.tex || nd < 30)) { lightsNow(); if (HH.deep16 && HH.deep16.reflect) HH.deep16.reflect((vp, l) => pieces(vp, 40, l, 2 * l - camEy, sk)); pieces(mVP, 72, -1e3, camEy, sk); } } } catch (e) { err('draw', e); }
       return r; }; }
   window.__caverock16 = () => ({ on: api.on, chunks: api.list.length, built: api.built, tris: Math.round(api.tris), quads: api.quads, dropped: api.dropped, ms: +api.ms.toFixed(1), lights: api.lights, err: api.err });
   return api;

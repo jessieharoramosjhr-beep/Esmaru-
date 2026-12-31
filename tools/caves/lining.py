@@ -32,7 +32,7 @@ def cells(n, warp, seed):
 e1, lift = cells(46, 30, 7); e2, lift2 = cells(170, 18, 9); open_ = ss(-.5, 1.1, noise(1, 5, 1.2)); crack = np.exp(-(e1 / 3.4) ** 2) * (.35 + .65 * open_); fine = np.exp(-(e2 / 1.7) ** 2) * ss(.1, 1.2, noise(2, 8, 1.3))
 h = h + (lift - .5) * .20 * ss(0, 26, e1) + (lift2 - .5) * .05 - .34 * crack - .13 * fine
 # cinders in the hollows, glaze on the lumps
-rough = ss(.25, -.75, (h - blur(h, 34)) / h.std() * .8 + noise(2, 9, 1.4) * .75); grit = noise(60, 420, .55); h += grit * (.010 + .038 * rough)
+rough = ss(.25, -.75, (h - blur(h, 34)) / h.std() * .8 + noise(2, 9, 1.4) * .75); grit = noise(50, 300, .7); h += grit * (.006 + .026 * rough)
 # small sagging folds across the glaze, a finger apart
 fold = np.sin((U * 26 / N + at(big, U, V) * 1.6 + wx * .55) * 2 * np.pi); h += fold * .014 * (1 - rough) * ss(.2, 1.1, noise(1, 6, 1.3))
 # bubbles
@@ -52,7 +52,7 @@ c = mix(c, [.42, .385, .33], ss(.62, .95, cav) * .35 * (1 - rough)); c = mix(c, 
 c *= (1 + .10 * noise(90, 480, .5) * (.4 + rough))[..., None] * (.46 + .62 * cav)[..., None] * (.72 + .36 * deep)[..., None]; c *= (1 - .62 * crack - .35 * fine - .45 * pit)[..., None]
 O = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'game', 'images', 'cave'); os.makedirs(O, exist_ok=True)
 b8 = lambda a: np.clip(np.round(a * 255), 0, 255).astype(np.uint8)
-Image.fromarray(b8(np.stack([nx * .5 + .5, ny * .5 + .5, h], -1))).save(os.path.join(O, 'lining.jpg'), quality=88, subsampling=0)
+Image.fromarray(b8(np.stack([nx * .5 + .5, ny * .5 + .5, h], -1))).save(os.path.join(O, 'lining.jpg'), quality=80, subsampling=0)
 Image.fromarray(b8(np.clip(c, 0, 1) ** (1 / 2.2))).save(os.path.join(O, 'lining-c.jpg'), quality=86)
 if '--look' in sys.argv:
     lx, ly, lz = (U - 260) / 420, (V - 200) / 420, -np.ones((N, N)) * .55; d = np.sqrt(lx ** 2 + ly ** 2 + lz ** 2); lam = np.clip((-nx * lx - ny * ly + k * .55) / d, 0, 1); hv = -np.stack([lx, ly, lz], -1) / d[..., None] + [0, 0, 1]; hv /= np.linalg.norm(hv, axis=-1, keepdims=True); sp = np.clip(nx * hv[..., 0] + ny * hv[..., 1] + k * hv[..., 2], 0, 1) ** 34 * (1 - rough) * .22
