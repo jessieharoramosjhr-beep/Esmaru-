@@ -9,7 +9,7 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | Folder | Files | Blob bytes |
 |---|---:|---:|
 | [.github](.github.md) | 1 | 2337 |
-| [docs](docs.md) | 114 | 1951642 |
+| [docs](docs.md) | 114 | 1953101 |
 | [docs/animals](docs--animals.md) | 7 | 84428 |
 | [docs/briefs](docs--briefs.md) | 12 | 121992211 |
 | [docs/concepts](docs--concepts.md) | 24 | 71137267 |
@@ -20,14 +20,14 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [docs/production](docs--production.md) | 14 | 93906 |
 | [docs/reference](docs--reference.md) | 7 | 5399220 |
 | [docs/research](docs--research.md) | 32 | 564442 |
-| [docs/scripts](docs--scripts.md) | 126 | 17285341 |
+| [docs/scripts](docs--scripts.md) | 126 | 17285418 |
 | [game](game.md) | 23 | 30607360 |
 | [game/audio](game--audio.md) | 1 | 680 |
 | [game/audio/amb](game--audio--amb.md) | 17 | 1754445 |
 | [game/audio/fauna](game--audio--fauna.md) | 10 | 141150 |
 | [game/audio/music](game--audio--music.md) | 141 | 102761569 |
 | [game/audio/sfx](game--audio--sfx.md) | 67 | 1910789 |
-| [game/audio/voice](game--audio--voice.md) | 330 | 26534100 |
+| [game/audio/voice](game--audio--voice.md) | 397 | 30413303 |
 | [game/characters](game--characters.md) | 472 | 378643886 |
 | [game/flora](game--flora.md) | 2 | 1101981 |
 | [game/icons](game--icons.md) | 3 | 81408 |
@@ -79,4 +79,4 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [tools/tongues](tools--tongues.md) | 10 | 96383 |
 | [tools/wear](tools--wear.md) | 35 | 2158446 |
 | [validation](validation.md) | 29 | 1534905 |
-| **Total** | **4740** | **1754345587** |
+| **Total** | **4807** | **1758226326** |

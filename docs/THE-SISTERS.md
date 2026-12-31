@@ -14,6 +14,8 @@ Jessie requested the freed woods encounter on 31 December. Use Studio for stagin
 
 - 2026-12-31 02:58 UTC · Free on Paper · [65 voice cards and recording instructions](scripts/lisuna/day-02/the-sisters-free-on-paper/README.md). Use Eleven v4, copy the tagged IPA, save by cue, drop recordings onto the page, download and return the ZIP. Still needs audio. All Copy buttons, persistence and ZIP passed in Chromium. Build and both route simulations pass. Studio blocking saved, standalone render stalled. Browser pad reached S04. Check framing and S06 next.
 
+- 2026-12-31 03:56 UTC · All 65 voice takes are in, supplied by Jessie: Lisuna 15, Hesa 17, Tavi 16, Gil 17, in `game/audio/voice/`, with lengths and directions in each CREDITS.md. Every file decodes, is 44.1 kHz mono MP3, is not silent and has no duplicate. The words and accent were not checked by ear in this step. Not wired in, offline manifest not rebuilt, no game test run. Next wire the takes into `055zzzn-wood-performance.js` and `055zzzm-sisters-wood.js` (README, step 4), then rebuild the offline manifest and test both routes. The browser pad and S06 framing notes above still stand.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
