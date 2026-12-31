@@ -36,7 +36,7 @@ HH.work16 = (() => {
     sheet(s, P, n, R.length - 1, k => front(UV[k][0], UV[k][1], UV[k][2]), back && (k => back(UV[k][0], UV[k][1], UV[k][2])));
   }
   /* a stone in the space of [w, h, d], a little turned */
-  const rock = (s, x, y, z, w, h, d, sd, t, o) => { const c = .74 + rnd(sd, 1) * .5; T.lmp(s, Object.assign({ x, y, z, rx: w * .54, ry: h * .56, rz: d * .54, yaw: rnd(sd, 2) * .5 - .25, seg: 9, ring: 6, sq: .56, rough: .2, seed: sd * 1.37 + 3, col: q => STONE(t * c * (.82 + vn82(q[0] * 5 + sd, q[1] * 5, q[2] * 5) * .4)) }, o)); };
+  const rock = (s, x, y, z, w, h, d, sd, t, o) => { const c = .74 + rnd(sd, 1) * .5, kb = .8892 + .013 * floor(rnd(sd, 6) * 7) /* which piece of the rock's picture it wears (mdSk16, 055zzzzzzzzf) */; T.lmp(s, Object.assign({ x, y, z, rx: w * .54, ry: h * .56, rz: d * .54, yaw: rnd(sd, 2) * .5 - .25, seg: 9, ring: 6, sq: .56, rough: .2, seed: sd * 1.37 + 3, col: q => { const k = STONE(t * c * (.82 + vn82(q[0] * 5 + sd, q[1] * 5, q[2] * 5) * .4)); k[2] = k[1] * kb; return k; } }, o)); };
   const flake = (s, x, y, z, r, yaw, sd) => T.lmp(s, { x, y, z, rx: r, ry: r * .17, rz: r * .55, yaw, seg: 6, ring: 4, sq: .8, rough: .25, seed: sd, col: () => FLINT });
   const strew = (s, g, n, x0, x1, z0, z1, f) => { for (let i = 0; i < n; i++) { const x = x0 + rnd(i, 41, n) * (x1 - x0), z = z0 + rnd(i, 43, n) * (z1 - z0); f(i, x, g(x, z), z, rnd(i, 47, n), rnd(i, 53, n)); } };
 
@@ -197,11 +197,14 @@ HH.work16 = (() => {
   /* the things of this island; looked through again when a piece is set down or taken up, and when the ground has changed */
   function list() {
     const now = performance.now(); if (ln === props.length && lv === worldVer && ls === SEED) return LIST; if (ls === SEED && ln === props.length && now < again) return LIST; again = now + 700; const moved = ln !== props.length || ls !== SEED; ln = props.length; lv = worldVer; ls = SEED;
-    if (moved) { LIST = []; for (const p of props) if (W[p.tid] && p.t) LIST.push(p); for (const q of SLOTS) if (q.p && !LIST.includes(q.p)) free(q); }
+    if (moved) { LIST = []; for (const p of props) if (W[p.tid] && p.t) { LIST.push(p); if (p.tid === 'smoke81') try { bowl(p); } catch (e) { bad(p.tid, e); } } for (const q of SLOTS) if (q.p && !LIST.includes(q.p)) free(q); }
     let any = moved; for (const p of LIST) { const w = p._wk16 || (p._wk16 = { p, a: 0, g: null, key: '', slot: null, q: 0, v: 0, sun: 1, bl: 0 }), u = spotOf(p), a = p.visualYaw1 ?? (u ? atan2(u[0], u[1]) : p.rot * PI / 2), g = groundOf(p, a); let k = round(a * 50) + ''; for (let i = 0; i < 9; i++) k += ',' + round(g((i % 3 - 1) * .6, (floor(i / 3) - 1) * .6) * 60); w.sun = sunFrac(floor(p.cx), p.y + 1, floor(p.cz)); w.bl = blight[IDX(cl(floor(p.cx), 0, SX - 1), cl(p.y, 0, SY - 1), cl(floor(p.cz), 0, SZ - 1))] / 10; if (k !== w.key) { w.key = k; w.a = a; w.g = g; p.gy16 = p.y + (p.tid === 'quern81' ? g(0, -.08) : 0); if (w.slot) w.slot.stale = true; any = true; } }
     if (any) { bareAt(); HH.solid16.stale = true; if (HH.worn16 && HH.worn16.rebuild) HH.worn16.rebuild(); } return LIST;
   }
   M.list = list;
+  /* the herb bowl was set one step right of the door (011 placeWork81), where the low wall of the entrance has stood since 12 November: inside the wall. It stands on the earth at the end of that wall now, and whoever smokes the doorway stands
+     behind it, looking in at the door. Set from the house each time, so an old save comes right too */
+  function bowl(p) { for (const h of VALE63.structures || []) for (const k in h && h.work81 || {}) { const s = h.work81[k]; if (s.prop !== p.id || s.task !== 'smoke') continue; const dx = h.x + MID81 + .5, dz = h.z + N81 - .5; for (const [x, z] of [[2.0, 3.8], [2.5, 3.4], [2.3, 4.6], [-2.0, 3.8], [-2.5, 3.4]]) { const X = dx + x, Z = dz + z, L = hypot(x, z), wx = X + x / L * .95, wz = Z + z / L * .95, ok = (a, b) => { const i = floor(a) + floor(b) * SX, y = terrainPoint111(a, b); return !roadG[i] && Number.isFinite(y) && abs(y - p.y) < 1.2; }; if (!ok(X, Z) || !ok(wx, wz) || abs(terrainPoint111(X, Z) - terrainPoint111(wx, wz)) > .45) continue; p.cx = X; p.cz = Z; s.x = wx; s.z = wz; s.y = groundY(floor(wx), floor(wz)) + 1; return; } return; } }
 
   /* ============================ made in slices ============================ */
   const NAME = i => 'made16wk' + i; for (let i = 0; i < NS; i++) { SLOTS.push({ i, p: null, ready: false, stale: false, veil: false }); for (const e of ['', 'f', 'n']) ib82Def(NAME(i) + e, s => s.v(0, 0, 0, 0, 1, 0, [0, 0, 0])); }
