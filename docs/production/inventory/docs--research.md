@@ -24,6 +24,7 @@
 | [docs/research/SITTING.md](../../research/SITTING.md) | 2490 |
 | [docs/research/SPRINGS.md](../../research/SPRINGS.md) | 4857 |
 | [docs/research/TOOLS.md](../../research/TOOLS.md) | 5388 |
+| [docs/research/WEATHER-MARKS.md](../../research/WEATHER-MARKS.md) | 4899 |
 | [docs/research/WORK-PLACES.md](../../research/WORK-PLACES.md) | 8849 |
 | [docs/research/WORN-PATHS.md](../../research/WORN-PATHS.md) | 2961 |
 | [docs/research/YARDS.md](../../research/YARDS.md) | 5556 |

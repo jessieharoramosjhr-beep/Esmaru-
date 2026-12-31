@@ -91,7 +91,7 @@
 | [tests/first-strand.cjs](../../../tests/first-strand.cjs) | 1203 |
 | [tests/first-touch.cjs](../../../tests/first-touch.cjs) | 11756 |
 | [tests/flat-shore.cjs](../../../tests/flat-shore.cjs) | 3417 |
-| [tests/flowers.cjs](../../../tests/flowers.cjs) | 25200 |
+| [tests/flowers.cjs](../../../tests/flowers.cjs) | 25478 |
 | [tests/fog-lite.cjs](../../../tests/fog-lite.cjs) | 8783 |
 | [tests/four-doors.cjs](../../../tests/four-doors.cjs) | 20151 |
 | [tests/gil.cjs](../../../tests/gil.cjs) | 14403 |
@@ -182,7 +182,7 @@
 | [tests/npc-paths.cjs](../../../tests/npc-paths.cjs) | 9944 |
 | [tests/offline-copy.cjs](../../../tests/offline-copy.cjs) | 11045 |
 | [tests/one-eye.cjs](../../../tests/one-eye.cjs) | 9440 |
-| [tests/one-light.cjs](../../../tests/one-light.cjs) | 15237 |
+| [tests/one-light.cjs](../../../tests/one-light.cjs) | 15545 |
 | [tests/one-name.cjs](../../../tests/one-name.cjs) | 1446 |
 | [tests/one-sea.cjs](../../../tests/one-sea.cjs) | 5873 |
 | [tests/one-trail.cjs](../../../tests/one-trail.cjs) | 5221 |
@@ -310,6 +310,7 @@
 | [tests/watch-play.cjs](../../../tests/watch-play.cjs) | 3014 |
 | [tests/water-party.cjs](../../../tests/water-party.cjs) | 3236 |
 | [tests/weak-spots.cjs](../../../tests/weak-spots.cjs) | 8471 |
+| [tests/weather-marks.cjs](../../../tests/weather-marks.cjs) | 14403 |
 | [tests/whistle.cjs](../../../tests/whistle.cjs) | 4299 |
 | [tests/who-wakes.cjs](../../../tests/who-wakes.cjs) | 7361 |
 | [tests/wild-arrivals.cjs](../../../tests/wild-arrivals.cjs) | 20077 |
