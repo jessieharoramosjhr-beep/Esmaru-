@@ -87,6 +87,7 @@
 | [tests/first-strand.cjs](../../../tests/first-strand.cjs) | 1203 |
 | [tests/first-touch.cjs](../../../tests/first-touch.cjs) | 11756 |
 | [tests/flat-shore.cjs](../../../tests/flat-shore.cjs) | 3417 |
+| [tests/flowers.cjs](../../../tests/flowers.cjs) | 21298 |
 | [tests/fog-lite.cjs](../../../tests/fog-lite.cjs) | 8783 |
 | [tests/four-doors.cjs](../../../tests/four-doors.cjs) | 20151 |
 | [tests/gil.cjs](../../../tests/gil.cjs) | 14403 |
@@ -165,6 +166,7 @@
 | [tests/model-sheets.cjs](../../../tests/model-sheets.cjs) | 2928 |
 | [tests/mortal-island.cjs](../../../tests/mortal-island.cjs) | 14340 |
 | [tests/names-belong.cjs](../../../tests/names-belong.cjs) | 5276 |
+| [tests/new-scene.cjs](../../../tests/new-scene.cjs) | 11291 |
 | [tests/night-eyes.cjs](../../../tests/night-eyes.cjs) | 15211 |
 | [tests/night-score.cjs](../../../tests/night-score.cjs) | 10645 |
 | [tests/no-black.cjs](../../../tests/no-black.cjs) | 4063 |
@@ -203,7 +205,7 @@
 | [tests/photo-mode.cjs](../../../tests/photo-mode.cjs) | 4866 |
 | [tests/photo-moment.cjs](../../../tests/photo-moment.cjs) | 13902 |
 | [tests/photo-player.cjs](../../../tests/photo-player.cjs) | 12870 |
-| [tests/photo-solid.cjs](../../../tests/photo-solid.cjs) | 13547 |
+| [tests/photo-solid.cjs](../../../tests/photo-solid.cjs) | 13640 |
 | [tests/place-sound-part.cjs](../../../tests/place-sound-part.cjs) | 10339 |
 | [tests/place-sound.cjs](../../../tests/place-sound.cjs) | 1095 |
 | [tests/plain-rules.cjs](../../../tests/plain-rules.cjs) | 15606 |
@@ -223,8 +225,9 @@
 | [tests/rooms.cjs](../../../tests/rooms.cjs) | 868 |
 | [tests/rooted-plants.cjs](../../../tests/rooted-plants.cjs) | 9726 |
 | [tests/round-up.cjs](../../../tests/round-up.cjs) | 4580 |
-| [tests/scene-edit-page.cjs](../../../tests/scene-edit-page.cjs) | 10927 |
+| [tests/scene-edit-page.cjs](../../../tests/scene-edit-page.cjs) | 11369 |
 | [tests/scene-edits.cjs](../../../tests/scene-edits.cjs) | 14244 |
+| [tests/scene-walk.cjs](../../../tests/scene-walk.cjs) | 14972 |
 | [tests/scent.cjs](../../../tests/scent.cjs) | 7207 |
 | [tests/screen-edge.cjs](../../../tests/screen-edge.cjs) | 4880 |
 | [tests/ship-watch.cjs](../../../tests/ship-watch.cjs) | 1588 |

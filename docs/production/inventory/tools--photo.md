@@ -9,7 +9,8 @@
 | [tools/photo/landmarks.py](../../../tools/photo/landmarks.py) | 5359 |
 | [tools/photo/moment.cjs](../../../tools/photo/moment.cjs) | 11043 |
 | [tools/photo/new-key.cjs](../../../tools/photo/new-key.cjs) | 1191 |
-| [tools/photo/shoot.cjs](../../../tools/photo/shoot.cjs) | 9932 |
+| [tools/photo/scene.cjs](../../../tools/photo/scene.cjs) | 7703 |
+| [tools/photo/shoot.cjs](../../../tools/photo/shoot.cjs) | 10022 |
 | [tools/photo/shots/boat-at-night.json](../../../tools/photo/shots/boat-at-night.json) | 53608 |
 | [tools/photo/shots/braid-low.json](../../../tools/photo/shots/braid-low.json) | 47495 |
 | [tools/photo/shots/braid.json](../../../tools/photo/shots/braid.json) | 47573 |
@@ -17,6 +18,7 @@
 | [tools/photo/shots/cave-eyes.json](../../../tools/photo/shots/cave-eyes.json) | 27346 |
 | [tools/photo/shots/hand-on-the-tree.json](../../../tools/photo/shots/hand-on-the-tree.json) | 239833 |
 | [tools/photo/shots/knife-and-bone.json](../../../tools/photo/shots/knife-and-bone.json) | 233007 |
+| [tools/photo/shots/plain-poses.json](../../../tools/photo/shots/plain-poses.json) | 3472 |
 | [tools/photo/shots/prints-and-ship.json](../../../tools/photo/shots/prints-and-ship.json) | 15184 |
 | [tools/photo/shots/she-listens.json](../../../tools/photo/shots/she-listens.json) | 226980 |
 | [tools/photo/shots/supper.json](../../../tools/photo/shots/supper.json) | 146414 |
