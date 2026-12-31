@@ -27,6 +27,7 @@ Task 96 on [the work sheet](unfinished-work.md). Branch `claude/happy-thompson-z
 | Slopes: soil among grass, ground cover drawn farther, field stones as dark as basalt | `g9grass` in `038`, `GC82` in `012`, `rock820-2` in `055zzzzz8` | with 1.14.95, whole island | cost of the farther cover: about a tenth more corners in the busiest view, no more pictures or draws |
 | Pine bark, bracken, ochre on doorposts | `055zzzzz5-leaf-light.js`, `skHome` in `055zzzzz1` | with 1.14.95, whole island | [PLANTS.md](PLANTS.md) |
 | What is tied to the sacred dragon tree: dyed thongs, on the wood with every model; its roots begin thin | `055zzzzzzzzc-old-dragon-tree.js`, `DRAGON_TREE.inst` in `055zzb` | with 1.14.95 | [DRAGON-TREE.md](research/DRAGON-TREE.md#what-is-tied-there-31-december-2026) |
+| The ring of stone seats round the common fire, goatskins with the hair on, hewn ends on every log, pots built up by hand | `055zzzzzzzzt-fire-seats.js` (`HH.seats16`), `mdSk16` in `055zzzzzzzzf`, `lzSk16` and `shade` in `055zzzzzzzzd`, `055zzzzzzzzm` (`rad`), [WORK-PLACES.md](research/WORK-PLACES.md), [LOOSE-THINGS.md](research/LOOSE-THINGS.md), `tests/village-small.cjs` PART=seats | with 1.14.96 |
 | Shapes of the old island cleared when a new one is made | `055zzzzzzzy-solids.js`, `tests/story-after-story.cjs` | with 1.14.79 |
 | Throwing stones | `055zzzzzzzze-throwing.js` | in the game but off (`?throw=on`), not tested |
 | Finding what floats | `tools/place/floating.cjs` | works; the village is clean |
@@ -51,7 +52,7 @@ Two sorts of stones lie about, and both hung in the air on slopes until 1.14.79.
 - People's own boxes: staff, log and stool in villagers' hands (`b106Geo` in `025`), lances and clubs of 013, dropped tools and tool pictures in the menu.
 - Far trees fade in and out as a dither grid (from below: black specks in the sky).
 - A dark square patch on the path below the dragon tree, hard white and black patches on a stone near (193, 164), a dotted light line along the Potter's paving, a pale stone beside the mat near (160.5, 181).
-- Grass blades growing through bowls; stools with regular lines on their sawn tops; the terrace wall at (187, 145) regular as brick; white tiles on the stream (155, 135); tufts on roofs seen from above.
+- Grass blades growing through bowls; the terrace wall at (187, 145) regular as brick; white tiles on the stream (155, 135); tufts on roofs seen from above.
 - Loose door frame and red tiled floor for a few frames until a room is made.
 - Villagers' feet flat and orange; Hesa's head blocky from close by (before 1.14.94, look again).
 - Not looked at yet: fog, wind and sound by ear, petals and bees, August, a real phone.
@@ -59,4 +60,4 @@ Two sorts of stones lie about, and both hung in the air on slopes until 1.14.79.
 
 ## Next
 
-Part 1 of the map is walked and mended but for the list above. Then throwing (written, off: `?throw=on`; test and arm pictures missing), then `docs/PLACE-PASS.md`, the guide for the other places. Jessie plays the village on the phone next and gives this agent another part of the island.
+Part 1 of the map is walked and mended but for the list above. [PLACE-PASS.md](PLACE-PASS.md), the guide for the other places, is written, with `tools/place/walk.cjs`. Then throwing (written, off: `?throw=on`; test and arm pictures missing). Jessie plays the village on the phone next and gives this agent another part of the island.

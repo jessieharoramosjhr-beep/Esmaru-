@@ -50,7 +50,7 @@ HH.loose16 = (() => {
     for (let k = 0; k < nt; k++) if (!full) { rim(O[0][k], I[0][k], I[0][k + 1], O[0][k + 1], nrm82([O[0][k][0] - O[1][k][0], O[0][k][1] - O[1][k][1], O[0][k][2] - O[1][k][2]])); rim(O[na][k], I[na][k], I[na][k + 1], O[na][k + 1], nrm82([O[na][k][0] - O[na - 1][k][0], O[na][k][1] - O[na - 1][k][1], O[na][k][2] - O[na - 1][k][2]])); }
     for (let i = 0; i < na; i++) { if (c.r) rim(O[i][0], I[i][0], I[i + 1][0], O[i + 1][0], [0, -1, 0]); rim(O[i][nt], I[i][nt], I[i + 1][nt], O[i + 1][nt], [0, 1, 0]); }
   }
-  const CLAY = [[.40, .238, .152], [.35, .238, .165], [.40, .185, .112]],   /* earth fired in the open: brown, grey brown, and red where it was rubbed with ochre */
+  const CLAY = [[.325, .222, .160], [.29, .212, .160], [.335, .185, .125]],   /* earth fired in the open: brown, grey brown, and red where it was rubbed with ochre */
     soot = (c, k) => (p, t) => mix82(c, [.05, .043, .038], cl((k - t) * 2.2 + (vn82(p[0] * 9, p[1] * 9, p[2] * 9) - .5) * .7, 0, .93)), plain = c => () => c;
 
   /* ============================ the kinds: one record each ============================ */
@@ -119,8 +119,8 @@ vec3 lzSk16(float ty,SFQ vec3 o,vec3 on,vec3 N,vec3 C){vec3 n0=normalize(on+vec3
  if(ty<4.5){n1=skStone(o+C*7.,n0,C*1.2,3.1,.85,0.);gSk*=1.1;}
  else if(ty<5.5){/* clay built up by hand, scraped, rubbed with a pebble and fired in the open (docs/research/LOOSE-THINGS.md): rough outside, finer and redder within, dark clouds where the wood touched it, grit in the clay */
   SFQ vec2 q=vec2(atan(o.x,o.z)*.17,o.y);vec4 a=sfS(vec2(q.x*2.1+q.y*.8,q.y*6.)+C.rg*3.),b=sfS(q*5.2+C.gb*9.),g=sfS(q*23.);float w5=smoothstep(.02,-.10,dot(normalize(vec3(o.x,0.,o.z)+1e-4),n0));
-  vec3 w=o*vec3(8.,6.5,8.)+C.rgb*37.;float n=sin(w.x+1.7*sin(w.y))*sin(w.z+1.3*sin(w.x*.7)+w.y*.6),m=n+(b.b-.5)*1.1+(a.b-.5)*.7,cl=smoothstep(.12,.62,m),fd=smoothstep(6.,1.5,1./gl_FragCoord.w);
-  vec3 al=C*(.66+.42*a.b*(1.-.5*w5)+.30*b.b);al=mix(al,al*vec3(1.22,.90,.74),mix(smoothstep(.1,-.5,m),.75,w5));al=mix(al,vec3(.075,.060,.050)*(.7+.7*b.b),cl*mix(.82,.35,w5));
+  vec3 w=o*vec3(8.,6.5,8.)+C.rgb*37.;float n=sin(w.x+1.7*sin(w.y))*sin(w.z+1.3*sin(w.x*.7)+w.y*.6),m=n+(b.b-.5)*1.1+(a.b-.5)*.7,cl=smoothstep(-.10,.60,m),fd=smoothstep(6.,1.5,1./gl_FragCoord.w);
+  vec3 al=C*(.66+.42*a.b*(1.-.5*w5)+.30*b.b);al=mix(al,al*vec3(1.22,.90,.74),mix(.55*smoothstep(.1,-.6,m),.70,w5));al=mix(al,vec3(.075,.060,.050)*(.7+.7*b.b),cl*mix(.82,.35,w5));
   float gr=smoothstep(.66,.80,g.b)*fd,pt=smoothstep(.34,.20,g.b)*fd*(1.-.7*w5);al=mix(al,vec3(.42,.38,.33)*(.6+.6*b.b),gr*.35*(1.-.6*w5));al*=1.-.55*pt;gSk=al;gSkO=mix(.75,1.,b.a)*(1.-.4*pt);
   vec3 t=normalize(vec3(n0.z,0.,-n0.x)+1e-4);n1=normalize(n0+vec3(0.,1.,0.)*((a.y*2.-1.)*.34*(1.-.6*w5)+(b.y*2.-1.)*.16+.05*sin(o.y*95.+n*2.))+t*((a.x*2.-1.)*.16+(b.x*2.-1.)*.18+.07*cos(w.x*1.3+w.y)));}
  else if(ty<6.5){/* rush laid in coils, one on the other, each sewn to the last with a strip of palm */float an=atan(o.x,o.z),y=o.y*78.+an*.159,i=floor(y),f=fract(y)-.5,x=an*.185*62.+i*.5,g=fract(x)-.5,st=smoothstep(.34,.22,abs(g+f*.35));vec4 a=sfS(vec2(an*.5,o.y*9.)+i*.13);float h=sqrt(max(0.,1.-4.*f*f));gSk=C*mix(vec3(.80,.78,.70),vec3(1.14,1.05,.86),st)*(.42+.68*a.b)*(.35+.75*h);gSkO=.4+.6*h;n1=normalize(n0+vec3(0.,-f*1.7,0.)+normalize(vec3(n0.z,0.,-n0.x)+1e-4)*g*st*.8);}

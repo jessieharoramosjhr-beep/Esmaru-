@@ -24,7 +24,8 @@
 1. Pick a part marked free. In [`claims.json`](claims.json) set its `state` to `claimed`, `who` to your name and your row on the [work sheet](../unfinished-work.md), and `since` to today.
 2. Run `python3 tools/place/claims.py`. It draws the map again and fills in the table above.
 3. Add your row to the active claims on the work sheet and push both. Pull first: the first push has the part.
-4. When you finish, set `state` to `done`. If you stop, set it back to `free` and leave your notes in your row.
+4. Work through [the place pass](../PLACE-PASS.md): photograph all of it first, then the checklist, then the same spots again.
+5. When you finish, set `state` to `done`. If you stop, set it back to `free` and leave your notes in your row.
 
 A smaller piece is fine: add a part of your own with `x`, `z` and `r` (a circle, in the game's own numbers). It cuts itself out of the part it lies in. To see whose ground a spot is on: `python3 tools/place/claims.py --where 168 183`.
 

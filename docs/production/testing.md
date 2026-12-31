@@ -56,7 +56,7 @@ Start with [CLAUDE.md](../../CLAUDE.md), the applicable handoff, and [tests](../
 - [Each house its own: whose thing stands at which wall, the two ruins and how far the sky looks in, in at the door on the stick, poles that hold her, the lamp at dusk](../../tests/each-house.cjs)
 - [Weather that leaves marks: a storm by the world's own weather, dry under roofs, drying at noon and at night, a puddle on the stick, the three voices of rain, the snow line, what it costs](../../tests/weather-marks.cjs)
 - [How people get from place to place: turning, straight walks, giving way, out of a doorpost, round the spring, the village left to itself with and without it](../../tests/among-people.cjs): `node tests/among-people.cjs`
-- [The goats' pen (one ring, one gap, walked at and through, the goats in it), what is tied to the sacred dragon tree with each of its three models, the field stones](../../tests/village-small.cjs): `node tests/village-small.cjs`
+- [The goats' pen (one ring, one gap, walked at and through, the goats in it), the ring of stone seats round the common fire (made, one highest, walked at and between), what is tied to the sacred dragon tree with each of its three models, the field stones](../../tests/village-small.cjs): `node tests/village-small.cjs`
 - [Two trails a stride apart are one, no strip of grass between](../../tests/one-trail.cjs)
 - [The ground round the stone houses: turf up to the wall, feet on what is drawn, grass on it, its cost](../../tests/turf-to-the-wall.cjs) (`PART=land,feet,grass,cost,pad,look`)
 - [tests/fire-look.cjs](../../tests/fire-look.cjs)
