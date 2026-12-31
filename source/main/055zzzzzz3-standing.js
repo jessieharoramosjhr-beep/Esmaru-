@@ -261,7 +261,7 @@ HH.stand16 = (() => {
   const LEGS = { kick: 1, pray: 1, mourn: 1 }, UPRIGHT = { cross: 1, belt: 1, behind: 1, scoff: 1, w_guard: 1 };
 
   const ST = new Map(), hash = (a, b) => { const x = sin(a * 127.1 + b * 311.7) * 43758.5453; return x - floor(x); };
-  let seq = 0;
+  let seq = 0; API.forget = uid => ST.delete(+uid); /* somebody whose walk is run on a clock of its own (source/studio/07a-walk.js) starts afresh: with a time from before, the arms stay with somebody who stands */
   const roll = r => hash(r.seed + ++r.n * 7.13, r.n * 1.71 + (++seq % 977) * .013);
   function rec(uid, dn, o, now) {
     let r = ST.get(uid);

@@ -380,7 +380,7 @@ Work sheet 95. Made by the goat's maker, with every distance half as long again.
 - **The herd is looked through twice a second at most, and by one deer at a time** (`chk` in its mind starts at a random moment), never in every picture.
 - Nobody has timed this on a real phone.
 
-## Ten flowers (1.14.83)
+## Ten flowers (1.14.84)
 Measured on this machine (SwiftShader), in the middle of the village in March: 96 near, 681 middle and 301 far plants in one picture.
 
 | What | How it is kept cheap |
