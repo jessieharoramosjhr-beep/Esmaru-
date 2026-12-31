@@ -2,9 +2,11 @@
 
 [Word document with storyboard](Esmaru_The_Sisters_Free_on_Paper_Playable_Scene_and_Codex_Brief.docx) · [Dialogue sheet](dialogue.md) · [The original scene](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/script/docs/scripts/lisuna/day-02/the-sisters)
 
-**Task 98 · playable work branch · 31 December 2026.** Jessie requested this version. See [test status and handoff](../../../../THE-SISTERS.md). The answer when the first oar brings Mateo into view selects the route. Paying the notary selects this script. A held or missing answer keeps the original. The version stays with the encounter.
+**Task 98 · 1.14.94 · 31 December 2026.** Jessie requested this version. See [test status and handoff](../../../../THE-SISTERS.md). The answer when the first oar brings Mateo into view selects the route. Paying the notary selects this script. A held or missing answer keeps the original. The version stays with the encounter.
 
-## Record the dialogue
+## Replace a recording
+
+All 65 takes are in the game. Use the following steps only for a retake.
 
 [Download the ElevenLabs recording sheet](Free-on-Paper.html) using GitHub’s Download raw file button. Open the HTML in a browser with JavaScript enabled. It contains no recordings. The local page does not upload to a server.
 

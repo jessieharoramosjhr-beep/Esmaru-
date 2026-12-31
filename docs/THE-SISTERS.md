@@ -2,6 +2,20 @@
 
 ## 98 · Free on Paper · gameplay/sisters-free-on-paper
 
+### Release 1.14.94 · tasks 98 and 09
+
+Select the notary’s letters of freedom at the first oar for the voiced route. The other answer keeps the original encounter. A save keeps its route. The branch used 97 during development. On the shared tracker, 97 belongs to the shore.
+
+[Hesa and Tavi](../qa/sisters-look/5-together.jpg) · [Hand offer](../qa/sisters-free/S06.png) · [Confrontation](../qa/sisters-free/S12.png) · [Held encounter](../qa/sisters-wood/S06.png) · [Seated fit](../qa/sisters-look/10-seated.jpg)
+
+The December 26 bundle at fe15533 supplied the two bodies, hair, gowns and source definitions. We kept the current clothing renderer and Mateo’s changes. Hesa wears blue with an apron and plaited waves. Tavi wears red with a low bun. Both retain their story names, ages, voices and relationships. The mobile setting can replace each model at a distance.
+
+Studio worked well for the camera and timed steps. The [S06 rehearsal](scripts/lisuna/day-02/the-sisters-free-on-paper/offer.scene.json) includes six timed takes. The game handles the choice, camera clearance on a slope, the pursuit and retries. For future work, match batch uploads by speaker and full cue before considering the first number in a filename. A lightweight preview for just the current cast and shot would cut time on software renderers.
+
+Release checks include both woodland routes on a virtual Xbox pad, the opening question, First Light, The Dark Path, the model lab, all 65 files decoded, 25 Keilan readings, Lisuna’s days, legacy slots, voice interruption, music playback, Story, Eagle Eye, Smooth Frame and Dragon Tree. Graphics tests used Chromium with software rendering. The tree test used sampled paints for collision and views, and the default quality for its desktop range assertion. Physical phones and an accent review by a native speaker remain unverified.
+
+### Development log
+
 Jessie requested the freed woods encounter on 31 December. Use Studio for staging and code for the playable choices. Preserve the held route.
 
 - 2026-12-31 02:45 UTC · Claimed. Read the script and original controller. Next check the choice timing, stage the offer and test both routes.
@@ -91,6 +105,8 @@ Studio can record, drop or batch-attach voice files. In source/studio/07-scene.j
 - 2026-12-31 19:16 UTC · e18eda4b. The desktop Dragon Tree build passed distance, identical geometry, all three detail levels and page checks. The camera, collision and strip checks passed on low. Final controller replays running on the slope fix before publishing.
 
 - 2026-12-31 19:18 UTC · 4fddcf07. Final freed controller replay passed through the death retry. Merged the latest shore tracker with no game changes. The held camera retest is running. Inspect its S06 picture before publishing.
+
+- 2026-12-31 19:22 UTC · 27116257. The final held camera capture and retry passed with both sisters and their gowns. Release checks passed with the software settings and retests documented below.
 
 ## Earlier notes
 

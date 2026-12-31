@@ -9,7 +9,7 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | Folder | Files | Blob bytes |
 |---|---:|---:|
 | [.github](.github.md) | 1 | 2337 |
-| [docs](docs.md) | 116 | 2022442 |
+| [docs](docs.md) | 116 | 2028808 |
 | [docs/animals](docs--animals.md) | 7 | 84428 |
 | [docs/briefs](docs--briefs.md) | 12 | 127410251 |
 | [docs/concepts](docs--concepts.md) | 24 | 71137267 |
@@ -20,8 +20,8 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [docs/production](docs--production.md) | 14 | 96450 |
 | [docs/reference](docs--reference.md) | 7 | 5399220 |
 | [docs/research](docs--research.md) | 37 | 638305 |
-| [docs/scripts](docs--scripts.md) | 126 | 17286661 |
-| [game](game.md) | 23 | 30846117 |
+| [docs/scripts](docs--scripts.md) | 126 | 17286722 |
+| [game](game.md) | 23 | 30846123 |
 | [game/audio](game--audio.md) | 1 | 680 |
 | [game/audio/amb](game--audio--amb.md) | 17 | 1754445 |
 | [game/audio/fauna](game--audio--fauna.md) | 10 | 141150 |
@@ -38,16 +38,16 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [game/studio](game--studio.md) | 6 | 1150864 |
 | [game/vendor](game--vendor.md) | 3 | 1033246 |
 | [handoff](handoff.md) | 4 | 144597 |
-| [qa](qa.md) | 1505 | 595605135 |
+| [qa](qa.md) | 1505 | 594846079 |
 | [root](root.md) | 14 | 4410777 |
 | [source](source.md) | 7 | 66653 |
 | [source/characters](source--characters.md) | 28 | 306810519 |
 | [source/flora](source--flora.md) | 1 | 29263660 |
-| [source/main](source--main.md) | 419 | 19489783 |
+| [source/main](source--main.md) | 419 | 19489789 |
 | [source/models](source--models.md) | 1 | 4269908 |
 | [source/soundtrack](source--soundtrack.md) | 4 | 120573 |
 | [source/studio](source--studio.md) | 32 | 893398 |
-| [tests](tests.md) | 321 | 3509213 |
+| [tests](tests.md) | 321 | 3509739 |
 | [tools](tools.md) | 4 | 72620 |
 | [tools/alvaro](tools--alvaro.md) | 4 | 32805 |
 | [tools/animals](tools--animals.md) | 52 | 305777 |
@@ -79,5 +79,5 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [tools/title](tools--title.md) | 1 | 18566 |
 | [tools/tongues](tools--tongues.md) | 10 | 96383 |
 | [tools/wear](tools--wear.md) | 37 | 2165318 |
-| [validation](validation.md) | 29 | 1534905 |
-| **Total** | **4997** | **1803463073** |
+| [validation](validation.md) | 29 | 1534904 |
+| **Total** | **4997** | **1802710981** |

@@ -111,7 +111,7 @@ docs/SUPPER-VOICES.md,docs,4746,335a4875bcad5f3861458ae25583ff8f12356975
 docs/TEST-CRASH.md,docs,3434,6e44804d793f1a547c7a9443fda1532c1f5ec752
 docs/THE-CALLING.md,docs,11989,60d8833973adc41a97203d2ea831a73771377959
 docs/THE-MOMENT.md,docs,8633,d98d80195f507c337eb26425d84c8745b6899041
-docs/THE-SISTERS.md,docs,30444,4b4459ef44b25cce4e9957a1a387f8354939bfe0
+docs/THE-SISTERS.md,docs,34759,31f0487510e1bce772325055e1c7212e9cd4b521
 docs/THE-WEIGHT-OF-A-NAME.md,docs,5730,fe8c863bdb58ba723d9e2085b7ad497539ee538a
 docs/VILLAGE-DAY.md,docs,6029,f53c8791f5256848630446c13f377c7e85f5c931
 docs/VILLAGE-PASS-HANDOFF.md,docs,9387,c26346c7012e9ca71b9d85fe42ca7de9bf7adc96
@@ -342,7 +342,7 @@ docs/scripts/lisuna/day-02/the-long-way/dialogue.md,docs/scripts,10862,9033987b8
 docs/scripts/lisuna/day-02/the-long-way/elevenlabs.md,docs/scripts,27336,de6d782554a73d921fe43211f76bd2cd68e564e3
 docs/scripts/lisuna/day-02/the-sisters-free-on-paper/Esmaru_The_Sisters_Free_on_Paper_Playable_Scene_and_Codex_Brief.docx,docs/scripts,2887859,be4ad95da922af4f4bca0b26bbb074b1a93d9d93
 docs/scripts/lisuna/day-02/the-sisters-free-on-paper/Free-on-Paper.html,docs/scripts,44370,ea66bf1aece56e3b6b85b7b83144d82cc21c5673
-docs/scripts/lisuna/day-02/the-sisters-free-on-paper/README.md,docs/scripts,6454,b5738ef2c79268f711ddad9275ce2090a6f1fd7d
+docs/scripts/lisuna/day-02/the-sisters-free-on-paper/README.md,docs/scripts,6515,ebfa9536053adf2bd0c5190c94b4c67afefa9424
 docs/scripts/lisuna/day-02/the-sisters-free-on-paper/castilian-sounds.md,docs/scripts,7885,8fe7196b1870adecab8077521dffb1f245a422d3
 docs/scripts/lisuna/day-02/the-sisters-free-on-paper/dialogue.md,docs/scripts,6410,5ce294cf4ab8bb2c85a82fd760f28d6c755ff144
 docs/scripts/lisuna/day-02/the-sisters-free-on-paper/keilan-check.txt,docs/scripts,947,d6dad5d0163aae144d848f857172a479a04d2a55
@@ -418,7 +418,7 @@ docs/scripts/open/feet-to-the-sea/Esmaru_Feet_to_the_Sea_Playable_Scene_and_Voic
 docs/scripts/open/feet-to-the-sea/README.md,docs/scripts,2123,4e901b5aced46cf3e3af7cf7e29f11bdd2ebf900
 docs/scripts/open/feet-to-the-sea/dialogue.md,docs/scripts,7783,72f982d2e3aa3fa864899e24525ce169600d0d3a
 docs/scripts/open/feet-to-the-sea/elevenlabs.md,docs/scripts,20027,e3009bd3ecbe07b3c1c11c8b29bbc7ee59b9065c
-docs/unfinished-work.md,docs,154561,847e31c65cdbca121c5edb2be3aa189f0ef28a3a
+docs/unfinished-work.md,docs,156612,9cddbc7ea8c53ee32ddfcd0ede58a1b447fb350a
 game/alvaro-opening.mp4,game,5903520,6c86eb5eaa351ccc05ee537374c095632efd5dac
 game/audio/READ-ME.txt,game/audio,680,71571d15471c92dc8662b088adc783691a3705e8
 game/audio/amb/MANIFEST.json,game/audio/amb,18109,24891f5e8f17352aa0b1eb0a829ddfb5827bf9cb
@@ -1560,7 +1560,7 @@ game/coast-hazards.js,game,11734,638878ee8ee112c1d75f3a4d19057f64d3620d0d
 game/dark-path-engine.js,game,8077,52d4ed249e7dccb89782243eb0ad43917753da52
 game/flora/dragon-tree.bin,game/flora,1100892,b921d41794ddee62ee4c2f7990f19f0689e0a10d
 game/flora/dragon-tree.json,game/flora,1089,49114694a4f2e0a86b6a5cb2873c86fd25591fbf
-game/hollow-hearth.js,game,14695014,c38bd57328e5c1884a2fdf4a6100181b9138e3fd
+game/hollow-hearth.js,game,14695020,0a8f2be1f6e050ae0c002519bc5ec396439ad66c
 game/housing-stories.js,game,4658,1ce97db8caee85803dc8dceee097eaa284e4e3b0
 game/icons/esmaru-180-v1.png,game/icons,12121,55749ca923742c1061b239fe3b3b7537c313d346
 game/icons/esmaru-192-v1.png,game/icons,13377,855363fc1c61879a98a6f8ccda50e8745b9602e5
@@ -1587,7 +1587,7 @@ game/images/title/FONTS-LICENSE.txt,game/images,8859,05c5ede35374685d7be200c7a10
 game/images/title/menu-italic.woff2,game/images,17668,173b64fb27df01503d298afc8ac0e2dcf532cade
 game/images/title/menu.woff2,game/images,18200,8ccea5858507f7649a39aa45bc699fae15ac1391
 game/images/title/name.woff2,game/images,21864,ac337c5b87047927f7a45851216b5f100d0773c9
-game/index.html,game,89633,1ac0fee4418bb9d6f42c26c6befe7cc64d943dd8
+game/index.html,game,89633,ca575c48a3fe25da88336a8310f6ed4de949401b
 game/lisuna-opening.mp4,game,4547845,ac6e18793c0dcc09e8ceeccbf9e1b911a8988bf6
 game/manifest.json,game,658,996a380b7f2713387a306da748423529e65fef5d
 game/mh-data.js,game,5479123,f3271bc7f335037a3f3de5590ab5e56f71fce084
@@ -1637,8 +1637,8 @@ game/studio/faces.json,game/studio,9393,c64926d9803a79a27ca3be398a07e14213a67531
 game/studio/library.json,game/studio,26554,cb3e36584cd3436872b929c2268d94025d437e9a
 game/studio/photo.js,game/studio,454028,2a232569387d86ca6a6b9c6c0eab10496661facc
 game/studio/studio.js,game/studio,638106,fe5d1135f7aaef4b71a808673843c8a1e393b847
-game/studio/where.json,game/studio,22759,96c14991b0bf7057bdaba2dc7063bae792d08106
-game/sw.js,game,14237,149c4aae414ba3686b5a75dd1a897f3f9ecc5183
+game/studio/where.json,game/studio,22759,0a39a895d957aef4369f697ff3dcef8af0bf9d05
+game/sw.js,game,14237,a6a82e1000a0d34706c01486b87ffd6d863b3c52
 game/tree-law.js,game,5189,f13a4d290c4d7bf693d9551cdf7f11e44cf1f314
 game/vendor/LICENSE-face-api.txt,game/vendor,1093,2fafbb10f03612df4be170842302c07d82d6bee6
 game/vendor/face-api.min.js,game/vendor,663829,93ca07ec67cccef74d80e67aad293252a2ee0388
@@ -1960,15 +1960,15 @@ qa/door-heaps/1-heap.jpg,qa,181549,0b291ff9682d92adc0c1856486e9eab38fb1d1d7
 qa/door-heaps/2-heap.jpg,qa,208474,db7fa9670b37cff8ed82f74607336ba6b5a587bd
 qa/door-heaps/3-heap.jpg,qa,293309,b9415a4fa9fc18e3299ab31ce80ddac2c3171493
 qa/door-heaps/4-heap.jpg,qa,170412,62fb1337909fb62167d220f70a20eb239b6885be
-qa/dragon-tree/1-against-the-trunk.jpg,qa,202837,451ef2bd454b1d82e69c19d161d2040b5047bcdd
+qa/dragon-tree/1-against-the-trunk.jpg,qa,70816,19a82955fc6f818c7016a68691aae82835e61fd7
 qa/dragon-tree/1-from-the-vale.png,qa,1422743,fb50ddcaea1ee8081f42b0991e76fd8ef2b8fabd
-qa/dragon-tree/2-from-the-fire.jpg,qa,250554,ba198c9f7222d6bbf189288708c09173d21b0b21
+qa/dragon-tree/2-from-the-fire.jpg,qa,82709,2546fbeac7c6b28abfd9887acdb793e77139b78f
 qa/dragon-tree/2-under-the-crown.png,qa,1322528,f9166a560442459ece1fadffac7a0c9e0f2d7f2f
 qa/dragon-tree/3-far.png,qa,1640256,cbf55f78a7126a3b108ec08dbb3e5908e478bbf7
-qa/dragon-tree/3-the-trunk.jpg,qa,262168,72b54635347618d911f3d2cc2ff7762f30e62dd5
-qa/dragon-tree/4-under-the-crown.jpg,qa,278210,3a932eecf3ba83394f6f440641027ec2f595969e
-qa/dragon-tree/5-late.jpg,qa,236855,4e3225783219fbc72be9149a373d784f47f2265b
-qa/dragon-tree/6-night.jpg,qa,116330,7cd8fa02cf22e4796cfa1bf1fdddd406c3b2e4d8
+qa/dragon-tree/3-the-trunk.jpg,qa,84645,100db591710f20ac913918fa161d4971e8ffb26f
+qa/dragon-tree/4-under-the-crown.jpg,qa,90236,4caaf1784c67c471b6cb32137b229ab5aaae3796
+qa/dragon-tree/5-late.jpg,qa,77170,2dfe8fdaf4eed0d76626e3633dca70e9ac5d8a88
+qa/dragon-tree/6-night.jpg,qa,39763,bc21a657c8682c17d040c93b202db3edd684b062
 qa/dropped-things/1-seven-kinds.jpg,qa,246226,a853ab4c3235747c5b1683df5f76b4fda256410d
 qa/dropped-things/3-rolled.jpg,qa,213947,bf97b677c2c490453b6afd6c55c3c44712c644c3
 qa/dropped-things/4-a-felled-tree.jpg,qa,291501,108bda86487f360950e954e9f2238dbb9045fce7
@@ -2823,7 +2823,7 @@ qa/second-ship/eight-faces.pdf,qa,769810,d8c66e5c337e4aea9e1976c05b88501da010fc8
 qa/second-ship/men.jpg,qa,125245,dc2fecd118f7006dc10b5846aa6065ab1caaa697
 qa/second-ship/women.jpg,qa,114020,0d28824ad5aaafc279a94354bbc80cb3e8b0cb7d
 qa/shoulder-step.png,qa,498716,0134f673d1fb6bf9bcfeebee166cd45a08cfe0fb
-qa/sisters-ask/1-ashore.png,qa,1293427,0186ad59e4c2ba131e2d144633f6a4907a1ae92c
+qa/sisters-ask/1-ashore.png,qa,1181721,59381390f1eceefe689941083c6e5c0e3d756d59
 qa/sisters-free/S01.png,qa,1039164,f49996ef37bda7284f1133a8c3a2ab1a0fe43736
 qa/sisters-free/S06.png,qa,1182365,2f4f2e32233b0fec08e9d207845493254b801e25
 qa/sisters-free/S07.png,qa,1261725,2aee4980dc319498c59e278b35b73e6cc375ccca
@@ -2840,7 +2840,7 @@ qa/sisters-wood/S03.png,qa,863670,b7de44f7fd3e73c6d100af64e9a66735de1be951
 qa/sisters-wood/S04-hesa.png,qa,780484,10f05c68ab023b2c53550c00f40a4eb835143296
 qa/sisters-wood/S04-tavi.png,qa,733768,928e9e604cc46915bdecc6488ad2fcdb84d515b7
 qa/sisters-wood/S04-tree.png,qa,1196786,f79cc306fa08ef961ae19012232c9989cff1cb43
-qa/sisters-wood/S06.png,qa,766966,d4234b72e947c78e3d6232823287ddf0aeb23b6a
+qa/sisters-wood/S06.png,qa,1021231,a12ee545620a427cf63a098899071a6dcb44ff76
 qa/sisters-wood/S07.png,qa,900953,2c9a21af74db9a290490358948c555bed5e861b7
 qa/sisters-wood/S10.png,qa,1177196,19bf72aabd068c83f14f5a7fb6761dddc6c6b216
 qa/sisters-wood/S12.png,qa,892015,1818a281b5af70ccfb63ed8d8342cfa6f063f905
@@ -3238,9 +3238,9 @@ source/main/046-tongue-teachers-castilian-by-district-crossing-h.js,source/main,
 source/main/047-creative-v120.js,source/main,138107,890b7c0919d28babf184e5f344ab629e18510ac8
 source/main/048-creative-wardrobe-v120-1.js,source/main,90262,56137ed329a124c5077aaaf0301c99263752f793
 source/main/049-creator-life-v120-5.js,source/main,235779,a00b730e37b6d30f1882a2a9e4e842b859816b15
-source/main/050-creative-play-v1-1.js,source/main,199514,0d900152b1396b9a8e7f3c113c510b3bb30ed794
+source/main/050-creative-play-v1-1.js,source/main,199514,6786e5c6f854bdd2046e8d7a2bb727bd68fc8588
 source/main/051-resistance-v1-3.js,source/main,98494,80b648bbd5a5799429bb98e3fbf8e752fa693764
-source/main/052-homes-in-a-day-v1-6.js,source/main,240081,3584ae5c0c1dd05fb6cd6d5ba485877a8c03aa1e
+source/main/052-homes-in-a-day-v1-6.js,source/main,240081,6acc79e5713f40778c9690cf4754260b23741f30
 source/main/053-neighbours-and-common-ground-v1-10.js,source/main,99,d318fc30fe2cde85bc837f2972d327497804c7a9
 source/main/054-plant-life.js,source/main,39512,b6ce1a2b0657a8665083381df076ed1732f617ee
 source/main/054-wild-arrivals-v1-11.js,source/main,66779,631999796ce581d355baa4b514286a38da252d7a
@@ -3412,7 +3412,7 @@ source/main/055zzzj-lisuna-voice.js,source/main,7762,586dddb1111661aa744ad61d319
 source/main/055zzzk-birthday.js,source/main,56349,018951bb68394fcd16bd5f84f3cf939552752cb2
 source/main/055zzzl-ralena-memory.js,source/main,65794,85068414aad58abb0c176bb7b416832fd2dbc0f4
 source/main/055zzzm-sisters-wood.js,source/main,36896,fb6a763ed8600a4c892a151ca13b5c99acc666e6
-source/main/055zzzn-wood-performance.js,source/main,18730,c58d08783496a255007b3850156811f05b14f1ac
+source/main/055zzzn-wood-performance.js,source/main,18736,ab461cd372ae733a4f613dbd5f3d4ace18cb1551
 source/main/055zzzo-phone-faces.js,source/main,11135,984f1e61e291e8acb2a5dbccc06602040401ddd8
 source/main/055zzzp-open-days.js,source/main,9906,321f05e1c5a3809f649cc376fae27d0638a64192
 source/main/055zzzq-ship-watch.js,source/main,7546,18b21c188844049846d8275627ee785af104dda3
@@ -3890,7 +3890,7 @@ tests/sisters-ask.cjs,tests,2620,6c30dfe167dc2310f842326ab0c861a46ea8f664
 tests/sisters-look.cjs,tests,21921,d5738e42041c35e3336732e784da0c26a4bdb1a5
 tests/sisters-music.cjs,tests,2051,b20f02df7024291b81e2f9ed06641a4bf74590e5
 tests/sisters-performances.cjs,tests,7735,57728357ad4dd5b39dba82609aea19ea72ae6bbc
-tests/sisters-story.cjs,tests,23316,240205e7bb1589d149dc01c9cb0b4bbd7866abd5
+tests/sisters-story.cjs,tests,23842,9fd3ac166eeb3040d133c44ad1690322ed90fe55
 tests/sisters-voices.cjs,tests,4040,6b87918140018db146a6c6cec8077ae7c520391c
 tests/sisters-wood-play.cjs,tests,12276,9362cf60660654bbb7d3592cb97102b3289ded16
 tests/sisters-wood.cjs,tests,6788,fac6767b68a3aaa3220ca750d3df4993fc89e4a1
@@ -4990,7 +4990,7 @@ validation/save-controller.json,validation,587,9b5195892171ff261b8a50451b3dafa6c
 validation/sfx-smoke.log,validation,269,563564db8bab6c44a3aca7227c4ff2ff093acf6b
 validation/sfx.json,validation,377,007c5924b402b16344dd8d5359a3a16a29f83d26
 validation/sisters-performances.json,validation,2130,73459bb72d1941ad3ba70e6656438d66642cafd1
-validation/sisters-story.json,validation,1234,807deb4437a383709b5097e61a3b7f00c2fca234
+validation/sisters-story.json,validation,1233,39a27433e730d5e50583acd539150ca8e5680de2
 validation/sites-crowds-controller.json,validation,1430,7f3b3c5d666d74a8875692319582d3928fc7e1a9
 validation/sofia/import-report.json,validation,3112,d67555aa46b6149345988203c72879d8cab536f5
 validation/sofia/rig-landmarks.png,validation,84012,fb2ea2205c0bf6b7c0fb0826d8b088509b9e8958

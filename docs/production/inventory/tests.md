@@ -248,7 +248,7 @@
 | [tests/sisters-look.cjs](../../../tests/sisters-look.cjs) | 21921 |
 | [tests/sisters-music.cjs](../../../tests/sisters-music.cjs) | 2051 |
 | [tests/sisters-performances.cjs](../../../tests/sisters-performances.cjs) | 7735 |
-| [tests/sisters-story.cjs](../../../tests/sisters-story.cjs) | 23316 |
+| [tests/sisters-story.cjs](../../../tests/sisters-story.cjs) | 23842 |
 | [tests/sisters-voices.cjs](../../../tests/sisters-voices.cjs) | 4040 |
 | [tests/sisters-wood-play.cjs](../../../tests/sisters-wood-play.cjs) | 12276 |
 | [tests/sisters-wood.cjs](../../../tests/sisters-wood.cjs) | 6788 |
