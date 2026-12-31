@@ -1,0 +1,69 @@
+{
+ "label": "E S M A R U   /   31 DECEMBER 2026   •   EACH HOUSE ITS OWN",
+ "footer": "Current direction   /   Earlier editions follow for reference",
+ "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.",
+ "briefs": {
+  "Esmaru-v1.10-Reference-Art-Brief.docx": {
+   "title": "Each house its own",
+   "sections": [
+    [
+     "Who lives there, from outside",
+     "No two houses of the village look alike. The one with the lamp is the oldest, with a patch where its wall was laid again. The healer's has herbs under the eave and red ochre on the jamb. The roofer's has new clay on the roof and a notched pole. The weaver's has cord on pegs and tally sticks.",
+     "qa/each-house/2-potter.jpg"
+    ],
+    [
+     "A fire leaves its mark",
+     "Soot rises over the door of a house with a fire. The tall stones beside a door are dark and smooth from hands. Green grows to the north and at the foot, never evenly."
+    ],
+    [
+     "The Shuttered House",
+     "Half its roof is gone. The torn edge shows turf, earth, slabs, sticks and poles, and under what is left the clay and the painted band are whole. Tally marks in fives stand beside the door, all on the inside.",
+     "qa/each-house/7-in-at-the-door-shut.jpg"
+    ],
+    [
+     "The Empty House",
+     "Walls only, breached, with grass between them, the poles of the roof lying where they fell, gray as driftwood. Seven flat stones round the old fire, and six bowls.",
+     "qa/each-house/8-in-at-the-door-empty.jpg"
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Gameplay-and-Controller-Brief.pdf": {
+   "title": "Read a house before you go in",
+   "sections": [
+    [
+     "What a wall tells",
+     "The player can tell from the square who lives where, which houses have a fire, and which nobody goes into."
+    ],
+    [
+     "In the ruins",
+     "The fallen poles, the heap and the slabs hold her; the bowls are loose and break. A free way leads from the door to everything that can be read."
+    ],
+    [
+     "The lamp",
+     "A clay lamp in the wall of the Hearth House burns from dusk into the night: a light to come home by."
+    ]
+   ]
+  },
+  "Esmaru-v1.10-Development-Notes.pdf": {
+   "title": "Each house its own",
+   "sections": [
+    [
+     "Files",
+     "055zzzzzzzzp-each-house.js (HH.each16), tests/each-house.cjs, docs/research/HOUSES-OUTSIDE.md."
+    ],
+    [
+     "One builder for ruins",
+     "The rooms module asks OWN(h) who builds an inside and OPEN(h) how far the sky looks in: 2 without a roof, 1.25 with half of one. A new ruin is a generator on the same tools as the Fallen House, not another module."
+    ],
+    [
+     "One colour to a stone",
+     "The surface of a stone is shifted by its colour. A colour that changes across one stone turns the picture into swirls like wood."
+    ],
+    [
+     "The tide and the ford",
+     "The tide took the stepping stones out of a ford at the mouth of a stream. It leaves them alone now."
+    ]
+   ]
+  }
+ }
+}

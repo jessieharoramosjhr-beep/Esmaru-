@@ -69,6 +69,7 @@
 | [tests/door-heaps.cjs](../../../tests/door-heaps.cjs) | 6930 |
 | [tests/dragon-tree.cjs](../../../tests/dragon-tree.cjs) | 13912 |
 | [tests/dropped-things.cjs](../../../tests/dropped-things.cjs) | 9276 |
+| [tests/each-house.cjs](../../../tests/each-house.cjs) | 9135 |
 | [tests/eagle-eye.cjs](../../../tests/eagle-eye.cjs) | 13345 |
 | [tests/eaten-alive.cjs](../../../tests/eaten-alive.cjs) | 11978 |
 | [tests/encounter-motion.cjs](../../../tests/encounter-motion.cjs) | 2764 |
@@ -314,7 +315,7 @@
 | [tests/wild-arrivals.cjs](../../../tests/wild-arrivals.cjs) | 20077 |
 | [tests/wild-closeup.cjs](../../../tests/wild-closeup.cjs) | 1953 |
 | [tests/wild-voices.cjs](../../../tests/wild-voices.cjs) | 2345 |
-| [tests/work-places.cjs](../../../tests/work-places.cjs) | 15767 |
+| [tests/work-places.cjs](../../../tests/work-places.cjs) | 16490 |
 | [tests/worn-paths.cjs](../../../tests/worn-paths.cjs) | 13933 |
 | [tests/wounds-models.cjs](../../../tests/wounds-models.cjs) | 11879 |
 | [tests/wounds.cjs](../../../tests/wounds.cjs) | 15845 |

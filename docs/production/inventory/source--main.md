@@ -19,7 +19,7 @@
 | [source/main/009-level-up-v25-talk-life-sky-games-outlaws-decor.js](../../../source/main/009-level-up-v25-talk-life-sky-games-outlaws-decor.js) | 189343 |
 | [source/main/010-combat-phase-2-v48-horses-and-riders-red-dead-st.js](../../../source/main/010-combat-phase-2-v48-horses-and-riders-red-dead-st.js) | 231996 |
 | [source/main/011-phase-2c-v54-the-face-scan.js](../../../source/main/011-phase-2c-v54-the-face-scan.js) | 1388190 |
-| [source/main/012-v82-the-look-pass-owner-2-november.js](../../../source/main/012-v82-the-look-pass-owner-2-november.js) | 172636 |
+| [source/main/012-v82-the-look-pass-owner-2-november.js](../../../source/main/012-v82-the-look-pass-owner-2-november.js) | 173040 |
 | [source/main/013-v83-1-light-and-dread.js](../../../source/main/013-v83-1-light-and-dread.js) | 98445 |
 | [source/main/014-town-view-overhead-city-builder.js](../../../source/main/014-town-view-overhead-city-builder.js) | 146358 |
 | [source/main/015-story-v85.js](../../../source/main/015-story-v85.js) | 53424 |
@@ -89,7 +89,7 @@
 | [source/main/055g-sledgehammer.js](../../../source/main/055g-sledgehammer.js) | 10493 |
 | [source/main/055h-first-contact.js](../../../source/main/055h-first-contact.js) | 17051 |
 | [source/main/055i-the-claim.js](../../../source/main/055i-the-claim.js) | 16103 |
-| [source/main/055j-tide.js](../../../source/main/055j-tide.js) | 60865 |
+| [source/main/055j-tide.js](../../../source/main/055j-tide.js) | 61002 |
 | [source/main/055k-peoples-looks.js](../../../source/main/055k-peoples-looks.js) | 17353 |
 | [source/main/055l-two-women.js](../../../source/main/055l-two-women.js) | 33803 |
 | [source/main/055m-sisters-story.js](../../../source/main/055m-sisters-story.js) | 19376 |
@@ -271,7 +271,7 @@
 | [source/main/055zzzzz-landing-crawl.js](../../../source/main/055zzzzz-landing-crawl.js) | 73497 |
 | [source/main/055zzzzz-real-surfaces.js](../../../source/main/055zzzzz-real-surfaces.js) | 16957 |
 | [source/main/055zzzzz1-night-score.js](../../../source/main/055zzzzz1-night-score.js) | 18489 |
-| [source/main/055zzzzz1-stone-skins.js](../../../source/main/055zzzzz1-stone-skins.js) | 11919 |
+| [source/main/055zzzzz1-stone-skins.js](../../../source/main/055zzzzz1-stone-skins.js) | 13226 |
 | [source/main/055zzzzz2-crawl-rig.js](../../../source/main/055zzzzz2-crawl-rig.js) | 24742 |
 | [source/main/055zzzzz2-living-sea.js](../../../source/main/055zzzzz2-living-sea.js) | 11725 |
 | [source/main/055zzzzz3-leaf-atlas.js](../../../source/main/055zzzzz3-leaf-atlas.js) | 69369 |
@@ -281,7 +281,7 @@
 | [source/main/055zzzzz5-leaf-light.js](../../../source/main/055zzzzz5-leaf-light.js) | 55686 |
 | [source/main/055zzzzz5b-plant-feel.js](../../../source/main/055zzzzz5b-plant-feel.js) | 6832 |
 | [source/main/055zzzzz6-lisuna-hurt.js](../../../source/main/055zzzzz6-lisuna-hurt.js) | 19185 |
-| [source/main/055zzzzz7-homes.js](../../../source/main/055zzzzz7-homes.js) | 16513 |
+| [source/main/055zzzzz7-homes.js](../../../source/main/055zzzzz7-homes.js) | 19401 |
 | [source/main/055zzzzz8-the-common.js](../../../source/main/055zzzzz8-the-common.js) | 20118 |
 | [source/main/055zzzzz9-village-light.js](../../../source/main/055zzzzz9-village-light.js) | 5812 |
 | [source/main/055zzzzzb-bodies.js](../../../source/main/055zzzzzb-bodies.js) | 27434 |
@@ -325,7 +325,7 @@
 | [source/main/055zzzzzze-last-line.js](../../../source/main/055zzzzzze-last-line.js) | 33448 |
 | [source/main/055zzzzzzf-her-clothes.js](../../../source/main/055zzzzzzf-her-clothes.js) | 14833 |
 | [source/main/055zzzzzzg-closet.js](../../../source/main/055zzzzzzg-closet.js) | 36559 |
-| [source/main/055zzzzzzh-rooms.js](../../../source/main/055zzzzzzh-rooms.js) | 80617 |
+| [source/main/055zzzzzzh-rooms.js](../../../source/main/055zzzzzzh-rooms.js) | 81194 |
 | [source/main/055zzzzzzi-marks.js](../../../source/main/055zzzzzzi-marks.js) | 18744 |
 | [source/main/055zzzzzzj-reach.js](../../../source/main/055zzzzzzj-reach.js) | 7075 |
 | [source/main/055zzzzzzk-last-line-acted.js](../../../source/main/055zzzzzzk-last-line-acted.js) | 40864 |
@@ -412,11 +412,12 @@
 | [source/main/055zzzzzzzzk-flowers.js](../../../source/main/055zzzzzzzzk-flowers.js) | 124640 |
 | [source/main/055zzzzzzzzl-flowers-live.js](../../../source/main/055zzzzzzzzl-flowers-live.js) | 22106 |
 | [source/main/055zzzzzzzzm-her-rock.js](../../../source/main/055zzzzzzzzm-her-rock.js) | 6450 |
-| [source/main/055zzzzzzzzm-work-places.js](../../../source/main/055zzzzzzzzm-work-places.js) | 50697 |
+| [source/main/055zzzzzzzzm-work-places.js](../../../source/main/055zzzzzzzzm-work-places.js) | 50922 |
 | [source/main/055zzzzzzzzn-dropped-things.js](../../../source/main/055zzzzzzzzn-dropped-things.js) | 11530 |
 | [source/main/055zzzzzzzzn-put-away.js](../../../source/main/055zzzzzzzzn-put-away.js) | 2827 |
-| [source/main/055zzzzzzzzo-door-heaps.js](../../../source/main/055zzzzzzzzo-door-heaps.js) | 13319 |
+| [source/main/055zzzzzzzzo-door-heaps.js](../../../source/main/055zzzzzzzzo-door-heaps.js) | 13436 |
+| [source/main/055zzzzzzzzp-each-house.js](../../../source/main/055zzzzzzzzp-each-house.js) | 41420 |
 | [source/main/055zzzzzzzzz-rabbit.js](../../../source/main/055zzzzzzzzz-rabbit.js) | 14657 |
 | [source/main/055zzzzzzzzzz-deer.js](../../../source/main/055zzzzzzzzzz-deer.js) | 10372 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1223 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 189913 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 190517 |
