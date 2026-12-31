@@ -264,6 +264,7 @@ function leaf16Set(u, leaf, M, R) {
     if (leaf) { const l = K.ls; gl.uniform4f(u.uLs, l[0], l[1], l[2], l[3]); gl.uniform4f(u.uLm, K.ln, K.sp, LW16.still ? 0 : Math.min(1, R.W.flutter * 7) * LW16.wind, R.gain); gl.uniform4f(u.uDy, R.dry[0], R.dry[1], R.dry[2], R.dr); gl.uniform4f(u.uYg, R.yg[0], R.yg[1], R.yg[2], R.y); gl.uniform1f(u.uEg, K.eg ?? 1); }
     else { const b = K.bk; gl.uniform4f(u.uBs, b.s[0], b.s[1], b.s[2], b.s[3]); gl.uniform4f(u.uBr, b.r, b.m || 0, b.f || 0, b.k || 0); gl.uniform3f(u.uBa, R.ba[0], R.ba[1], R.ba[2]); gl.uniform3f(u.uBb, R.bb[0], R.bb[1], R.bb[2]); }
 }
+function leaf16Sheet(s, u) { s = s || LEAF16; gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, s.form); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, s.tex); gl.uniform1f(u.uQ16, s.form ? 1 : 0); }
 function leaf16Pass(pr, leaf, sk, amb, fogNear, fogFar, fogCol) {
   const u = pr.u, A = pr.a, ext = IB.ext, q = S.quality ?? 1; gl.useProgram(pr.p); enableAttrs(A.aPos, A.aNor, A.aCol, A.iA, A.iB, A.iC);
   gl.uniformMatrix4fv(u.uVP, false, mVP); gl.uniform3f(u.uCam, camEx, camEy, camEz); gl.uniform3fv(u.uSkyCol, sk.sc); gl.uniform1f(u.uSkyLevel, sk.lvl); gl.uniform1f(u.uAmb, amb); setFogU(pr, fogNear, fogFar, fogCol); gl.uniform1f(u.uTime, LW16.t);
@@ -272,14 +273,16 @@ function leaf16Pass(pr, leaf, sk, amb, fogNear, fogFar, fogCol) {
   if (leaf) { gl.uniform1i(u.uLeaf16, 0); if (u.uForm16) gl.uniform1i(u.uForm16, 2); gl.uniform1f(u.uQ16, LEAF16.form ? 1 : 0); gl.uniform1f(u.uTs, LW16.t); } else gl.uniform1i(u.uBark16, 0);
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, leaf ? LEAF16.tex : LEAF16.bark);
   if (leaf) { gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, LEAF16.form); gl.activeTexture(gl.TEXTURE0); }
-  for (const a of [A.iA, A.iB, A.iC]) ext.vertexAttribDivisorANGLE(a, 1);
+  for (const a of [A.iA, A.iB, A.iC]) ext.vertexAttribDivisorANGLE(a, 1); let sheet = null;
   for (let i = 0; i < LW16.n; i++) {
-    const M = LW16.nm[i], n0 = leaf ? M.n0 : 0, n = leaf ? M.n - M.n0 : M.n0; if (n <= 0) continue; const R = leaf16Rec(M.lname, M); leaf16Set(u, leaf, M, R);
+    const M = LW16.nm[i], n0 = leaf ? M.n0 : 0, n = leaf ? M.n - M.n0 : M.n0; if (n <= 0) continue;
+    /* a mesh with a picture sheet of its own (the flowers, 055zzzzzzzzk) */
+    if (leaf && (M.leaf16.sheet || null) !== sheet) leaf16Sheet(sheet = M.leaf16.sheet || null, u); const R = leaf16Rec(M.lname, M); leaf16Set(u, leaf, M, R);
     gl.bindBuffer(gl.ARRAY_BUFFER, M.buf); gl.vertexAttribPointer(A.aPos, 3, gl.FLOAT, false, 36, 0); if (A.aNor !== undefined) gl.vertexAttribPointer(A.aNor, 3, gl.FLOAT, false, 36, 12); gl.vertexAttribPointer(A.aCol, 3, gl.FLOAT, false, 36, 24);
     const o = LW16.off[i] * 48; gl.bindBuffer(gl.ARRAY_BUFFER, LW16.buf); gl.vertexAttribPointer(A.iA, 4, gl.FLOAT, false, 48, o); gl.vertexAttribPointer(A.iB, 4, gl.FLOAT, false, 48, o + 16); gl.vertexAttribPointer(A.iC, 4, gl.FLOAT, false, 48, o + 32);
     ext.drawArraysInstancedANGLE(gl.TRIANGLES, n0, n, LW16.cnt[i]); LW16.st.tris += n / 3 * LW16.cnt[i];
   }
-  if (TT.fall.length) leaf16Falls(pr, leaf);
+  if (leaf && sheet) leaf16Sheet(null, u); if (TT.fall.length) leaf16Falls(pr, leaf);
   for (const a of [A.iA, A.iB, A.iC]) ext.vertexAttribDivisorANGLE(a, 0);
 }
 { const old = ib82Flush; ib82Flush = function (sk, amb, fogNear, fogFar, fogCol) {
