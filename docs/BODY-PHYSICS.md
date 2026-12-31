@@ -92,7 +92,7 @@ Looks wrong when the body turns like a statue on a plate, the whole skull aims a
 | Bends | slower in the bend, faster on the straight | [S, excerpt] | [Hicheur 2005](https://warwick.ac.uk/fac/cross_fac/zeeman_institute/staffv2/richardson/publications/hicheur05.pdf) |
 | Which way the body faces | the way it walks: going sideways or backwards is for short moments only | [S, excerpt] | [Arechavaleta, in Pham's thesis](https://www.normalesup.org/~pham/docs/these.pdf) |
 
-In the game (`055zzzzzzzzr-among-people.js`, `HH.among16`): course changes from 3.4 blocks away when the gap would be under .86 (just under a metre), a body turns at most 2.9 rad/s walking and 1.7 standing, and a walker who still faces away waits for the turn [G from the rows above and from section 4]. Everybody gives way to the same side when they meet exactly head-on: the Keilan's habit is ours to choose [G].
+In the game (`055zzzzzzzzr-among-people.js`, `HH.among16`): course changes from 3.4 blocks away when the gap would be under .86 (just under a metre), a body turns at most 2.9 rad/s walking and 1.7 standing, and a walker who still faces away waits for the turn [G from the rows above and from section 4]. Everybody gives way to the same side when they meet exactly head-on: the Keilan's habit is ours to choose [G]. Along a path, laid or trodden bare, the straight line keeps to the path: without that rule people cut every bend across the grass (`tests/npc-paths.cjs` found it).
 
 ## 5. Starting, walking, running, stopping
 Looks wrong when people glide off like trolleys, speed fades over a second (a moonwalk), a sprint ends in one stride, or walkers march in step.

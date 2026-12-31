@@ -34,10 +34,13 @@
   /* ---- a straight line where one can be walked ---- */
   const door = new Set(); let doorV = -1;
   const doors = () => { if (doorV === props.length) return; doorV = props.length; door.clear(); for (const p of props) if (p.tid === 'door' || p.tid === 'housedoor') { const x = Math.floor(p.cx), z = Math.floor(p.cz); for (let k = -1; k < 2; k++) { door.add(x + (z + k) * SX); door.add(x + k + z * SX); } } };
-  function clear(x0, z0, x1, z1, y0) {
-    const dx = x1 - x0, dz = z1 - z0, l = Math.hypot(dx, dz), n = Math.ceil(l / .4); let y = y0;
+  /* a path is walked along, not cut across: where the way they found keeps to a path (laid, or trodden bare), the line keeps to it as well (the arc of a path was cut over the grass; tests/npc-paths.cjs, 31 Dec) */
+  const path = (cx, cy, cz) => { const i = cx + cz * SX, T = window.TREAD16; if ((roadT[i] & 15) || roadG[i] || roadFoot[i] || T && T.stage && T.stage[i] >= 2) return true; for (let k = 0; k < 3 && cy - k > 0; k++) { const b = world[IDX(cx, cy - k, cz)]; if (b === BID.path || b === BID.cpath) return true; } return false; };
+  function clear(x0, z0, x1, z1, y0, grass) {
+    const dx = x1 - x0, dz = z1 - z0, l = Math.hypot(dx, dz), n = Math.ceil(l / .4); let y = y0, off = 0;
     for (let i = 1; i <= n; i++) {
       const x = x0 + dx * i / n, z = z0 + dz * i / n, cx = Math.floor(x), cz = Math.floor(z); if (dear(cx + cz * SX)) return false;
+      if (!path(cx, Math.floor(y + .3), cz) && (off += l / n) > grass) return false;
       const g = terrainSupport111(x, z, .24); if (g === null || Math.abs(g - y) > .34) return false; y = g;
       if (bodyBlocked111(x, y + .04, z, .3, 1.5, true)) return false;
     }
@@ -46,7 +49,7 @@
   function lookAhead(e, v) {
     const p = v.path; doors(); let best = v.pi; const lim = Math.min(p.length - 1, v.pi + M.ahead);
     for (let j = v.pi; j < lim; j++) if (door.has(p[j] % SX + ((p[j] / SX | 0) % SZ) * SX)) return; /* a door is walked through the middle */
-    for (let j = lim; j > v.pi; j -= j - v.pi > 3 ? 2 : 1) { const q = idxXYZ(p[j]); if (Math.abs(q[1] - e.y) < 1.6 && clear(e.x, e.z, q[0] + .5, q[2] + .5, e.y)) { best = j; break; } }
+    for (let j = lim; j > v.pi; j -= j - v.pi > 3 ? 2 : 1) { const q = idxXYZ(p[j]); if (Math.abs(q[1] - e.y) >= 1.6) continue; let grass = .7; for (let k = v.pi; k <= j; k++) { const c = p[k], cx = c % SX, cz = (c / SX | 0) % SZ, cy = c / (SX * SZ) | 0; if (!path(cx, cy, cz)) grass++; } if (clear(e.x, e.z, q[0] + .5, q[2] + .5, e.y, grass)) { best = j; break; } }
     if (best > v.pi) { v.pi = best; M.cuts++; }
   }
 
