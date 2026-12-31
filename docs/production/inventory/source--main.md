@@ -9,7 +9,7 @@
 | [source/main/000-start-hh-core-and-settings.js](../../../source/main/000-start-hh-core-and-settings.js) | 116280 |
 | [source/main/000z-astc-textures.js](../../../source/main/000z-astc-textures.js) | 6410 |
 | [source/main/001-physics.js](../../../source/main/001-physics.js) | 104332 |
-| [source/main/002-props-furniture-services-workplaces.js](../../../source/main/002-props-furniture-services-workplaces.js) | 127179 |
+| [source/main/002-props-furniture-services-workplaces.js](../../../source/main/002-props-furniture-services-workplaces.js) | 127295 |
 | [source/main/003-one-building-system-plans-lots-builders-upgrades.js](../../../source/main/003-one-building-system-plans-lots-builders-upgrades.js) | 134429 |
 | [source/main/004-landscaping-in-town-view-cities-skylines-style.js](../../../source/main/004-landscaping-in-town-view-cities-skylines-style.js) | 134929 |
 | [source/main/005-making-a-living-skills-jobs-minigames-errands-st.js](../../../source/main/005-making-a-living-skills-jobs-minigames-errands-st.js) | 161270 |
@@ -198,7 +198,7 @@
 | [source/main/055zzz6zd-old-body-light.js](../../../source/main/055zzz6zd-old-body-light.js) | 6134 |
 | [source/main/055zzz7-lisuna-body.js](../../../source/main/055zzz7-lisuna-body.js) | 30298 |
 | [source/main/055zzz7a-lead-skin.js](../../../source/main/055zzz7a-lead-skin.js) | 57187 |
-| [source/main/055zzz7b-people.js](../../../source/main/055zzz7b-people.js) | 38858 |
+| [source/main/055zzz7b-people.js](../../../source/main/055zzz7b-people.js) | 39446 |
 | [source/main/055zzz7c-cloth-look.js](../../../source/main/055zzz7c-cloth-look.js) | 89397 |
 | [source/main/055zzz7d-dress.js](../../../source/main/055zzz7d-dress.js) | 157767 |
 | [source/main/055zzz7e-hair-set.js](../../../source/main/055zzz7e-hair-set.js) | 9866 |
@@ -262,7 +262,7 @@
 | [source/main/055zzzzq-two-steps-out.js](../../../source/main/055zzzzq-two-steps-out.js) | 66334 |
 | [source/main/055zzzzr-first-body.js](../../../source/main/055zzzzr-first-body.js) | 9067 |
 | [source/main/055zzzzs-whistle-heard.js](../../../source/main/055zzzzs-whistle-heard.js) | 7605 |
-| [source/main/055zzzzt-the-days-after.js](../../../source/main/055zzzzt-the-days-after.js) | 54326 |
+| [source/main/055zzzzt-the-days-after.js](../../../source/main/055zzzzt-the-days-after.js) | 54459 |
 | [source/main/055zzzzu-water-food.js](../../../source/main/055zzzzu-water-food.js) | 16720 |
 | [source/main/055zzzzv-bite-night.js](../../../source/main/055zzzzv-bite-night.js) | 20644 |
 | [source/main/055zzzzw-hand-motion.js](../../../source/main/055zzzzw-hand-motion.js) | 8668 |
@@ -309,7 +309,7 @@
 | [source/main/055zzzzzz-himal.js](../../../source/main/055zzzzzz-himal.js) | 50666 |
 | [source/main/055zzzzzz1-stride.js](../../../source/main/055zzzzzz1-stride.js) | 107982 |
 | [source/main/055zzzzzz2-cloth-on-legs.js](../../../source/main/055zzzzzz2-cloth-on-legs.js) | 12189 |
-| [source/main/055zzzzzz3-standing.js](../../../source/main/055zzzzzz3-standing.js) | 68761 |
+| [source/main/055zzzzzz3-standing.js](../../../source/main/055zzzzzz3-standing.js) | 69056 |
 | [source/main/055zzzzzz4-shots.js](../../../source/main/055zzzzzz4-shots.js) | 70388 |
 | [source/main/055zzzzzz5-every-landing.js](../../../source/main/055zzzzzz5-every-landing.js) | 12534 |
 | [source/main/055zzzzzz6-one-sea.js](../../../source/main/055zzzzzz6-one-sea.js) | 1989 |
@@ -418,7 +418,8 @@
 | [source/main/055zzzzzzzzo-door-heaps.js](../../../source/main/055zzzzzzzzo-door-heaps.js) | 13436 |
 | [source/main/055zzzzzzzzp-each-house.js](../../../source/main/055zzzzzzzzp-each-house.js) | 41420 |
 | [source/main/055zzzzzzzzq-weather-marks.js](../../../source/main/055zzzzzzzzq-weather-marks.js) | 28244 |
+| [source/main/055zzzzzzzzr-among-people.js](../../../source/main/055zzzzzzzzr-among-people.js) | 17238 |
 | [source/main/055zzzzzzzzz-rabbit.js](../../../source/main/055zzzzzzzzz-rabbit.js) | 14657 |
 | [source/main/055zzzzzzzzzz-deer.js](../../../source/main/055zzzzzzzzzz-deer.js) | 10372 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1223 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 191409 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 192040 |

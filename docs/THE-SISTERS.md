@@ -76,6 +76,8 @@ Studio can record, drop or batch-attach voice files. In source/studio/07-scene.j
 
 - 2026-12-31 18:49 UTC · a6a87e59. Smooth Frame passed all checks with normal quality. Main now uses 97 for the shore. Free on Paper continues as 98 and preserves that claim. Integrating the shared movement release as 1.14.94 while the tree retry runs.
 
+- 2026-12-31 18:50 UTC · 9e0439ed. Integrated 600df056 with the shoreline claim and village movement intact. 1.14.94 builds, both role checks, six Studio lines, 65 voices, both woods routes and old saves pass. Dragon Tree is testing its near model, then story regressions.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.

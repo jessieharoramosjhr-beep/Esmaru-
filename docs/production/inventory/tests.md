@@ -12,6 +12,7 @@
 | [tests/alvaro-life-voice.cjs](../../../tests/alvaro-life-voice.cjs) | 16748 |
 | [tests/alvaro-outfit.cjs](../../../tests/alvaro-outfit.cjs) | 14552 |
 | [tests/alvaro-weight.cjs](../../../tests/alvaro-weight.cjs) | 8335 |
+| [tests/among-people.cjs](../../../tests/among-people.cjs) | 18234 |
 | [tests/asked-once.cjs](../../../tests/asked-once.cjs) | 11873 |
 | [tests/audio.cjs](../../../tests/audio.cjs) | 19655 |
 | [tests/aulinai-lead.cjs](../../../tests/aulinai-lead.cjs) | 502 |
@@ -67,7 +68,7 @@
 | [tests/dev-tools.cjs](../../../tests/dev-tools.cjs) | 13356 |
 | [tests/don-alvaro-retopo.cjs](../../../tests/don-alvaro-retopo.cjs) | 2297 |
 | [tests/door-heaps.cjs](../../../tests/door-heaps.cjs) | 6930 |
-| [tests/dragon-tree.cjs](../../../tests/dragon-tree.cjs) | 13930 |
+| [tests/dragon-tree.cjs](../../../tests/dragon-tree.cjs) | 14302 |
 | [tests/dropped-things.cjs](../../../tests/dropped-things.cjs) | 9276 |
 | [tests/each-house.cjs](../../../tests/each-house.cjs) | 9135 |
 | [tests/eagle-eye.cjs](../../../tests/eagle-eye.cjs) | 13345 |
@@ -244,11 +245,11 @@
 | [tests/short-hair-wind.cjs](../../../tests/short-hair-wind.cjs) | 2379 |
 | [tests/sickness.cjs](../../../tests/sickness.cjs) | 7732 |
 | [tests/sisters-ask.cjs](../../../tests/sisters-ask.cjs) | 2620 |
-| [tests/sisters-look.cjs](../../../tests/sisters-look.cjs) | 21135 |
+| [tests/sisters-look.cjs](../../../tests/sisters-look.cjs) | 21921 |
 | [tests/sisters-music.cjs](../../../tests/sisters-music.cjs) | 2051 |
 | [tests/sisters-performances.cjs](../../../tests/sisters-performances.cjs) | 7735 |
 | [tests/sisters-story.cjs](../../../tests/sisters-story.cjs) | 23316 |
-| [tests/sisters-voices.cjs](../../../tests/sisters-voices.cjs) | 2935 |
+| [tests/sisters-voices.cjs](../../../tests/sisters-voices.cjs) | 4040 |
 | [tests/sisters-wood-play.cjs](../../../tests/sisters-wood-play.cjs) | 12276 |
 | [tests/sisters-wood.cjs](../../../tests/sisters-wood.cjs) | 6788 |
 | [tests/skinning-closeup.cjs](../../../tests/skinning-closeup.cjs) | 5767 |
