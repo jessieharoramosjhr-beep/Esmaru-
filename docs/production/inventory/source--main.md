@@ -57,9 +57,9 @@
 | [source/main/047-creative-v120.js](../../../source/main/047-creative-v120.js) | 138107 |
 | [source/main/048-creative-wardrobe-v120-1.js](../../../source/main/048-creative-wardrobe-v120-1.js) | 90262 |
 | [source/main/049-creator-life-v120-5.js](../../../source/main/049-creator-life-v120-5.js) | 235779 |
-| [source/main/050-creative-play-v1-1.js](../../../source/main/050-creative-play-v1-1.js) | 199634 |
+| [source/main/050-creative-play-v1-1.js](../../../source/main/050-creative-play-v1-1.js) | 199514 |
 | [source/main/051-resistance-v1-3.js](../../../source/main/051-resistance-v1-3.js) | 98494 |
-| [source/main/052-homes-in-a-day-v1-6.js](../../../source/main/052-homes-in-a-day-v1-6.js) | 240494 |
+| [source/main/052-homes-in-a-day-v1-6.js](../../../source/main/052-homes-in-a-day-v1-6.js) | 240254 |
 | [source/main/053-neighbours-and-common-ground-v1-10.js](../../../source/main/053-neighbours-and-common-ground-v1-10.js) | 99 |
 | [source/main/054-plant-life.js](../../../source/main/054-plant-life.js) | 39512 |
 | [source/main/054-wild-arrivals-v1-11.js](../../../source/main/054-wild-arrivals-v1-11.js) | 66779 |
@@ -416,7 +416,8 @@
 | [source/main/055zzzzzzzzk2-shore-plants.js](../../../source/main/055zzzzzzzzk2-shore-plants.js) | 61770 |
 | [source/main/055zzzzzzzzk3-shore-trees.js](../../../source/main/055zzzzzzzzk3-shore-trees.js) | 17565 |
 | [source/main/055zzzzzzzzk4-shore-basalt.js](../../../source/main/055zzzzzzzzk4-shore-basalt.js) | 21784 |
-| [source/main/055zzzzzzzzl-flowers-live.js](../../../source/main/055zzzzzzzzl-flowers-live.js) | 22282 |
+| [source/main/055zzzzzzzzk5-plant-uses.js](../../../source/main/055zzzzzzzzk5-plant-uses.js) | 21232 |
+| [source/main/055zzzzzzzzl-flowers-live.js](../../../source/main/055zzzzzzzzl-flowers-live.js) | 22525 |
 | [source/main/055zzzzzzzzm-her-rock.js](../../../source/main/055zzzzzzzzm-her-rock.js) | 6450 |
 | [source/main/055zzzzzzzzm-work-places.js](../../../source/main/055zzzzzzzzm-work-places.js) | 51249 |
 | [source/main/055zzzzzzzzn-dropped-things.js](../../../source/main/055zzzzzzzzn-dropped-things.js) | 11530 |
@@ -431,4 +432,4 @@
 | [source/main/055zzzzzzzzz-rabbit.js](../../../source/main/055zzzzzzzzz-rabbit.js) | 14657 |
 | [source/main/055zzzzzzzzzz-deer.js](../../../source/main/055zzzzzzzzzz-deer.js) | 10372 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1223 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 195306 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 196227 |

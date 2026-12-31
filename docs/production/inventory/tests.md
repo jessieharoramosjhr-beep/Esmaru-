@@ -222,6 +222,7 @@
 | [tests/plain-rules.cjs](../../../tests/plain-rules.cjs) | 15606 |
 | [tests/plant-feel.cjs](../../../tests/plant-feel.cjs) | 13922 |
 | [tests/plant-life.cjs](../../../tests/plant-life.cjs) | 7467 |
+| [tests/plant-uses.cjs](../../../tests/plant-uses.cjs) | 9762 |
 | [tests/plant-voice.cjs](../../../tests/plant-voice.cjs) | 2618 |
 | [tests/pole-and-flesh.cjs](../../../tests/pole-and-flesh.cjs) | 24831 |
 | [tests/quiet-screen.cjs](../../../tests/quiet-screen.cjs) | 15331 |
@@ -242,7 +243,7 @@
 | [tests/scent.cjs](../../../tests/scent.cjs) | 7207 |
 | [tests/screen-edge.cjs](../../../tests/screen-edge.cjs) | 4880 |
 | [tests/ship-watch.cjs](../../../tests/ship-watch.cjs) | 1588 |
-| [tests/shore-basalt.cjs](../../../tests/shore-basalt.cjs) | 6782 |
+| [tests/shore-basalt.cjs](../../../tests/shore-basalt.cjs) | 6883 |
 | [tests/shore-plants.cjs](../../../tests/shore-plants.cjs) | 17979 |
 | [tests/shore-rest.cjs](../../../tests/shore-rest.cjs) | 2373 |
 | [tests/shore-surf.cjs](../../../tests/shore-surf.cjs) | 10982 |

@@ -40,6 +40,8 @@ HH.flowersLive16 = (() => {
   const flat = v => max(0, min(15, Math.round(Math.pow(max(0, v), .72) * 15))), put = (i, lv, r) => { LV[i] = flat(lv); DR[i] = r.d; };
   function age() { const now = day(); L.flat = 0; for (const [k, r] of DEAD) { const s = shown(r, now), old = now - r.t; if (s < .05 && !(r.e > now)) { if (F.keyAt(r.i) === k) { LV[r.i] = WL[r.i] = CP[r.i] = 0; } DEAD.delete(k); continue; } L.flat++; if (F.keyAt(r.i) !== k) continue; let on = false; for (let j = 0; j < AN; j++) if (A[j].i === r.i) on = true; if (!on) put(r.i, s, r);
     WL[r.i] = r.c > .5 && !K[r.w][4] ? 255 * min(1, max(0, (old - .15) / .6)) * min(1, s * 1.6) : 0; CP[r.i] = r.e > now ? 1 : 0; } }
+  /* picked by hand (055zzzzzzzzk5): cropped like under a goat's teeth, for as many days as it takes to grow back */
+  L.crop = (i, w, days) => { const r = rec(i, w); r.e = max(r.e, day() + days); CP[i] = 1; L.picked = (L.picked || 0) + 1; };
   /* a place that comes into view again */
   F.recall = (i, k) => { const r = DEAD.get(k); if (!r) { LV[i] = WL[i] = CP[i] = 0; return; } r.i = i; put(i, shown(r, day()), r); CP[i] = r.e > day() ? 1 : 0; };
   const rec = (i, w) => { const k = F.keyAt(i); let r = DEAD.get(k); if (!r) { if (DEAD.size >= CAP) DEAD.delete(DEAD.keys().next().value); r = { c: 0, d: 0, t: day(), i, w, e: 0 }; DEAD.set(k, r); } r.i = i; return r; };

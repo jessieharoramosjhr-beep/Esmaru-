@@ -1457,6 +1457,7 @@
 | [qa/village-small/4-at-the-wall.jpg](../../../qa/village-small/4-at-the-wall.jpg) | 253329 |
 | [qa/village-small/5-dragon-tree.jpg](../../../qa/village-small/5-dragon-tree.jpg) | 239918 |
 | [qa/village-small/6-seats.jpg](../../../qa/village-small/6-seats.jpg) | 291019 |
+| [qa/village-words/1-at-the-quern.jpg](../../../qa/village-words/1-at-the-quern.jpg) | 190456 |
 | [qa/wading/knee-running.jpg](../../../qa/wading/knee-running.jpg) | 77230 |
 | [qa/wading/knee-walking.jpg](../../../qa/wading/knee-walking.jpg) | 79401 |
 | [qa/wading/own-eyes-running.jpg](../../../qa/wading/own-eyes-running.jpg) | 53370 |

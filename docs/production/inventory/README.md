@@ -9,19 +9,19 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | Folder | Files | Blob bytes |
 |---|---:|---:|
 | [.github](.github.md) | 1 | 2337 |
-| [docs](docs.md) | 118 | 2068862 |
+| [docs](docs.md) | 118 | 2069987 |
 | [docs/animals](docs--animals.md) | 7 | 84428 |
-| [docs/briefs](docs--briefs.md) | 12 | 127606234 |
+| [docs/briefs](docs--briefs.md) | 12 | 127801984 |
 | [docs/concepts](docs--concepts.md) | 24 | 71137267 |
 | [docs/island](docs--island.md) | 22 | 19240188 |
 | [docs/languages](docs--languages.md) | 15 | 1195366 |
-| [docs/place-map](docs--place-map.md) | 5 | 1819156 |
+| [docs/place-map](docs--place-map.md) | 5 | 1815417 |
 | [docs/plans](docs--plans.md) | 22 | 444867 |
 | [docs/production](docs--production.md) | 14 | 96966 |
 | [docs/reference](docs--reference.md) | 7 | 5399220 |
 | [docs/research](docs--research.md) | 40 | 665551 |
 | [docs/scripts](docs--scripts.md) | 126 | 17286722 |
-| [game](game.md) | 23 | 30985027 |
+| [game](game.md) | 23 | 30995054 |
 | [game/audio](game--audio.md) | 1 | 680 |
 | [game/audio/amb](game--audio--amb.md) | 17 | 1754445 |
 | [game/audio/fauna](game--audio--fauna.md) | 10 | 141150 |
@@ -34,20 +34,20 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [game/images](game--images.md) | 22 | 1848584 |
 | [game/models](game--models.md) | 5 | 4644207 |
 | [game/soundtrack](game--soundtrack.md) | 21 | 333399 |
-| [game/story](game--story.md) | 6 | 2843834 |
-| [game/studio](game--studio.md) | 6 | 1151430 |
+| [game/story](game--story.md) | 6 | 2853149 |
+| [game/studio](game--studio.md) | 6 | 1151486 |
 | [game/vendor](game--vendor.md) | 3 | 1033246 |
 | [handoff](handoff.md) | 4 | 144597 |
-| [qa](qa.md) | 1515 | 599433099 |
+| [qa](qa.md) | 1516 | 599623555 |
 | [root](root.md) | 14 | 4411161 |
 | [source](source.md) | 7 | 66653 |
 | [source/characters](source--characters.md) | 28 | 306810519 |
 | [source/flora](source--flora.md) | 1 | 29263660 |
-| [source/main](source--main.md) | 428 | 19694682 |
+| [source/main](source--main.md) | 429 | 19716718 |
 | [source/models](source--models.md) | 1 | 4269908 |
 | [source/soundtrack](source--soundtrack.md) | 4 | 120573 |
 | [source/studio](source--studio.md) | 32 | 893581 |
-| [tests](tests.md) | 327 | 3581990 |
+| [tests](tests.md) | 328 | 3591853 |
 | [tools](tools.md) | 4 | 72620 |
 | [tools/alvaro](tools--alvaro.md) | 4 | 32805 |
 | [tools/animals](tools--animals.md) | 52 | 305777 |
@@ -80,4 +80,4 @@ Generated from the Git index (or verified recursive tree). Every tracked path is
 | [tools/tongues](tools--tongues.md) | 10 | 99999 |
 | [tools/wear](tools--wear.md) | 37 | 2165318 |
 | [validation](validation.md) | 29 | 1534904 |
-| **Total** | **5031** | **1808061415** |
+| **Total** | **5034** | **1808496304** |
