@@ -40,7 +40,7 @@ HH.homes16 = (() => {
   function wall(s, c) {
     const { cx, cz, g, R, sd, wallAt, bankY, cut, broken } = c, N = 236, st = 6.2832 / N, w1 = st * R, top = g + 3.88, H = new Float32Array(N), ang = i => { const a = (i + .5) * st; return a > Math.PI ? a - 6.2832 : a; };
     const low = Math.max(g + .98, bankY(R) - .34); let id = 0;
-    for (let i = 0; i < N; i++) { const a = Math.abs(ang(i)); H[i] = a < .235 && broken !== 2 ? g + 3.5 : a < .34 ? g + 3.12 : cut(ang(i)) ? g + .98 : Math.max(g + .98, Math.min(low, bankY(R, ang(i)) - .34)); }
+    for (let i = 0; i < N; i++) { const a = Math.abs(ang(i)); H[i] = a < .235 && broken !== 2 ? g + 3.5 : a < .34 ? g + 3.12 : cut(ang(i)) ? g + .98 : Math.max(g + .98, Math.min(low, bankY(R, ang(i)) - (HH.yard16 && HH.yard16.on ? .46 : .34))); }   /* deep enough that no underside shows where the turf falls away from the wall */
     for (let guard = 0; guard < 3000; guard++) {
       let i0 = -1, m = top - .07; for (let i = 0; i < N; i++) if (H[i] < m) { m = H[i]; i0 = i; } if (i0 < 0) break;
       for (let k = 0; k < 4 && H[(i0 + N - 1) % N] - m < .05; k++) i0 = (i0 + N - 1) % N;

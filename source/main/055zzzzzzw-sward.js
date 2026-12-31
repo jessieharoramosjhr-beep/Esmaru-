@@ -34,7 +34,7 @@ HH.sward16 = (() => {
     const A = G119.A, B = G119.B; let wet = .5; if (A && B) { const i = (X + Z * SX) * 4; if (A[i] > 90 || A[i + 1] > 90 || A[i + 2] > 110 || A[i + 3] > 110 || B[i] > 110 || B[i + 2] > 110 || G119.C && G119.C[i + 1] > 60) return; wet = B[i + 3] / 255; }
     if (typeof roadG !== 'undefined' && roadG[X + Z * SX]) return;
     const D = HH.worn16 && HH.worn16.data, worn = typeof worn82 === 'function' ? worn82(x, z) / 255 : 0; const T = HH.rooted16, y = T.at(x, z); if (y !== y) return -1; if (!T.foot('edgeg1160', x, y, z, 1)) return;   /* the ground as it is drawn (055zzzzzs); -1: not drawn yet, ask again */
-    const y1 = T.at(x + .3, z), y2 = T.at(x, z + .3); if (y1 !== y1 || y2 !== y2) return; const st = Math.hypot(y1 - y, y2 - y) / .3; if (st > 1.1) return;
+    const y1 = T.at(x + .3, z), y2 = T.at(x, z + .3); if (y1 !== y1 || y2 !== y2) return; const st = Math.hypot(y1 - y, y2 - y) / .3; if (st > (sod ? 1.7 : 1.1)) return;
     const pv = gn(x * .13, z * .13) * .6 + gn(x * .37 + 8, z * .37 + 8) * .4, dry = Math.max(.08, Math.min(.84, ss(.62, .3, wet) * .7 + (G119.dry ?? .3) * (.35 + .7 * (1 - wet)) + .04 + (pv - .5) * .85));
     /* bare earth where the shader has it, and where people walk */
     const bare = ss(.6, .82, gn(x * .61 + 21, z * .61 + 21) * .72 + .15 + .16 * (dry - .35)), full = (1 - .9 * bare) * (1 - ss(.10, .42, worn)); if (r2 > full * 1.15) return;
