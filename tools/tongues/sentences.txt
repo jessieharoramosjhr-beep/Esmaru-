@@ -57,3 +57,13 @@ hiromb | Aninka ni aneletok ni kahin kani. | My mother gave me this name. | -ok,
 saro | Toro ka le loobu baa? | What was her name? | Le is he, she and it: Saro has one word for all three.
 talo | Tèle yè bé? | What was her name? |
 hiromb | Kahin ay kahë do? | What was her name? |
+# group: The shore and the pine wood
+keilan | Tesenthiluli sorosa aatha. | There are turnstones at the shore. I see them. | The word is stone-turner: the small bird that looks under every stone.
+keilan | Tesenthilu tesen thilutha. | The turnstone turns a stone. I see it. |
+keilan | Venanule molo. | Eat the sea leaf. | Said to somebody who has been long on a ship.
+keilan | Vena venanule nomaruu. | The sea gives sea leaf, as it always has. |
+keilan | Sisethauto velthen lise aaruu. | Salt-hair is medicine for the wound. It has always been so. | Salt-hair is the silver bush behind the beach.
+keilan | Likitemi ma hentaruu. | The flower that stays does not die. So the old ones say. | Its papery cups stay on the stem when the plant is dry.
+keilan | Hivakosu sise hivaruu. | The weeping tree weeps salt. So the old ones say. | The tamarisk sweats salt out of its leaves.
+keilan | Kaaviveel kaavi aan alveruu. | The day-cloth lives one day. So the old ones say. | The rockrose drops its petals by evening.
+keilan | Keivamikosu anai nomaruu. | The meal tree gives food. So the old ones say. | The faya's dried berries are ground into the meal.

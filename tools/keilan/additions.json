@@ -189,6 +189,55 @@
       "made": "new root",
       "from": "the game: TOPNEW13 in source/main/050",
       "kind": "noun"
+    },
+    "tesenthilu": {
+      "gloss": "the ruddy turnstone, the small shore bird that turns stones over (\"stone-turner\")",
+      "status": "approved",
+      "made": "tesen (stone) + thilu (to twist, to turn), as in tesenkai, stone-clinger",
+      "from": "The shore and the pine wood. Jessie, 31 Dec 2026, asked for them (\"Create a word in their language for that bird.\" \"and for the plants too.\") and left the check to the checkers (\"Just use the sentence and word checker that's provided.\")",
+      "kind": "animal"
+    },
+    "venanule": {
+      "gloss": "sea lettuce, the thick-leaved plant of the spray that sailors and islanders eat (\"sea leaf\")",
+      "status": "approved",
+      "made": "vena (sea) + nule (leaf), as in venatamo",
+      "from": "The shore and the pine wood. Jessie, 31 Dec 2026, asked for them (\"Create a word in their language for that bird.\" \"and for the plants too.\") and left the check to the checkers (\"Just use the sentence and word checker that's provided.\")",
+      "kind": "noun"
+    },
+    "sisethauto": {
+      "gloss": "salado, the silver bush behind the beach (\"salt-hair\")",
+      "status": "approved",
+      "made": "sise (salt) + thauto (hair)",
+      "from": "The shore and the pine wood. Jessie, 31 Dec 2026, asked for them (\"Create a word in their language for that bird.\" \"and for the plants too.\") and left the check to the checkers (\"Just use the sentence and word checker that's provided.\")",
+      "kind": "noun"
+    },
+    "likitemi": {
+      "gloss": "sea lavender, whose papery flowers stay on when they are dead (\"the flower that stays\")",
+      "status": "approved",
+      "made": "liki (flower) + temi (to remain)",
+      "from": "The shore and the pine wood. Jessie, 31 Dec 2026, asked for them (\"Create a word in their language for that bird.\" \"and for the plants too.\") and left the check to the checkers (\"Just use the sentence and word checker that's provided.\")",
+      "kind": "noun"
+    },
+    "hivakosu": {
+      "gloss": "tamarisk, the tree that sweats salt drops (\"weeping tree\")",
+      "status": "approved",
+      "made": "hiva (weep) + kosu (tree)",
+      "from": "The shore and the pine wood. Jessie, 31 Dec 2026, asked for them (\"Create a word in their language for that bird.\" \"and for the plants too.\") and left the check to the checkers (\"Just use the sentence and word checker that's provided.\")",
+      "kind": "noun"
+    },
+    "kaaviveel": {
+      "gloss": "jara, the pink rockrose of the pine wood, whose creased petals last one day (\"day-cloth\")",
+      "status": "approved",
+      "made": "kaavi (day) + veel (cloth), as in huvaveel",
+      "from": "The shore and the pine wood. Jessie, 31 Dec 2026, asked for them (\"Create a word in their language for that bird.\" \"and for the plants too.\") and left the check to the checkers (\"Just use the sentence and word checker that's provided.\")",
+      "kind": "noun"
+    },
+    "keivamikosu": {
+      "gloss": "faya, the tree whose dried berries are ground into the meal (\"meal tree\")",
+      "status": "approved",
+      "made": "keivami (toasted meal) + kosu (tree)",
+      "from": "The shore and the pine wood. Jessie, 31 Dec 2026, asked for them (\"Create a word in their language for that bird.\" \"and for the plants too.\") and left the check to the checkers (\"Just use the sentence and word checker that's provided.\")",
+      "kind": "noun"
     }
   },
   "names": {

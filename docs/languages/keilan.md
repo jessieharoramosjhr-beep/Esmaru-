@@ -2,7 +2,7 @@
 
 The island’s own tongue, spoken by the Keilan. The oldest and deepest language in the game.
 
-**555 words.** [PDF for a phone](keilan.pdf) · [All the languages](README.md)
+**562 words.** [PDF for a phone](keilan.pdf) · [All the languages](README.md)
 
 ## How it works
 
@@ -97,6 +97,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **hirail** | sleeping mat |  |
 | **hisnehi** | sound | new root |
 | **hiva** | weep |  |
+| **hivakosu** | tamarisk, the tree that sweats salt drops ("weeping tree") | hiva (weep) + kosu (tree) |
 | **hivasu** | sad |  |
 | **hoinul** | slow |  |
 | **hoka** | carry |  |
@@ -158,6 +159,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **kaalan** | free, unheld; from kaala, to open |  |
 | **kaalavaana** | explanation (open speech) |  |
 | **kaavi** | day |  |
+| **kaaviveel** | jara, the pink rockrose of the pine wood, whose creased petals last one day ("day-cloth") | kaavi (day) + veel (cloth), as in huvaveel |
 | **kaimo** | love |  |
 | **kaimon** | spouse, partner |  |
 | **kaimoni** | a wedding; literally partner-making |  |
@@ -183,6 +185,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **keilatan** | keeper: an adult who holds a hearth and its land |  |
 | **keilun** | sword |  |
 | **keivami** | toasted barley meal, eaten stirred into milk or water (the settlers call it gofio, as on the Canaries) |  |
+| **keivamikosu** | faya, the tree whose dried berries are ground into the meal ("meal tree") | keivami (toasted meal) + kosu (tree) |
 | **keivu** | hot |  |
 | **keivun** | heart |  |
 | **kelnukan** | grandchild |  |
@@ -263,6 +266,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **liisai** | pain |  |
 | **like** | weak |  |
 | **liki** | flower |  |
+| **likitemi** | sea lavender, whose papery flowers stay on when they are dead ("the flower that stays") | liki (flower) + temi (to remain) |
 | **lirel** | dusk |  |
 | **lise** | medicine |  |
 | **lisu** | rain |  |
@@ -452,6 +456,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **silvel** | cold time of year |  |
 | **silvu** | cold |  |
 | **sise** | salt |  |
+| **sisethauto** | salado, the silver bush behind the beach ("salt-hair") | sise (salt) + thauto (hair) |
 | **sisun** | face |  |
 | **sitel** | grass |  |
 | **sive** | false |  |
@@ -512,6 +517,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **tesa** | here |  |
 | **tesen** | stone |  |
 | **tesenkai** | limpet ("stone-clinger") |  |
+| **tesenthilu** | the ruddy turnstone, the small shore bird that turns stones over ("stone-turner") | tesen (stone) + thilu (to twist, to turn), as in tesenkai, stone-clinger |
 | **tesumal** | ember lizard |  |
 | **tevon** | farmer |  |
 | **-tha** | I saw it |  |
@@ -617,6 +623,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **vena** | sea |  |
 | **venaki** | downhill, seaward (used instead of compass points) |  |
 | **venakitha** | sea-marks: European writing (neutral) |  |
+| **venanule** | sea lettuce, the thick-leaved plant of the spray that sailors and islanders eat ("sea leaf") | vena (sea) + nule (leaf), as in venatamo |
 | **venatamo** | ship |  |
 | **venatemalos** | sea turtle ("sea stoneback") |  |
 | **venathathan** | coin | vena sea + thathan cowrie: the cowrie that came by sea |
@@ -1441,6 +1448,20 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **Sin keila tulmeon.** | Your hearth will go out. (no evidence ending: a curse) |
 | **Nuvetanli sin veesa kaalaon.** | The Pale will open your door. |
 | **Si tamoki ma nuveon.** | You will not come home. |
+
+### • The shore and the pine wood
+
+| Keilan | English |
+|---|---|
+| **Tesenthiluli sorosa aatha.** | There are turnstones at the shore. I see them. *The word is stone-turner: the small bird that looks under every stone.* |
+| **Tesenthilu tesen thilutha.** | The turnstone turns a stone. I see it. |
+| **Venanule molo.** | Eat the sea leaf. *Said to somebody who has been long on a ship.* |
+| **Vena venanule nomaruu.** | The sea gives sea leaf, as it always has. |
+| **Sisethauto velthen lise aaruu.** | Salt-hair is medicine for the wound. It has always been so. *Salt-hair is the silver bush behind the beach.* |
+| **Likitemi ma hentaruu.** | The flower that stays does not die. So the old ones say. *Its papery cups stay on the stem when the plant is dry.* |
+| **Hivakosu sise hivaruu.** | The weeping tree weeps salt. So the old ones say. *The tamarisk sweats salt out of its leaves.* |
+| **Kaaviveel kaavi aan alveruu.** | The day-cloth lives one day. So the old ones say. *The rockrose drops its petals by evening.* |
+| **Keivamikosu anai nomaruu.** | The meal tree gives food. So the old ones say. *The faya's dried berries are ground into the meal.* |
 
 How the Originals’ names work is in [NAMES.md](../NAMES.md).
 
