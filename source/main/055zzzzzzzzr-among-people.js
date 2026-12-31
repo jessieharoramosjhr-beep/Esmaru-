@@ -81,9 +81,19 @@
   const dearSet = new Set(); let dearN = -1, dearT = 0;
   const dear = i => dearSet.has(i);
   function dearCells() {
-    dearN = props.length; dearSet.clear(); const T = { well: 1.15, bonfire: .9, hearth: .7, kitfire67: .6 };
-    for (const p of props) { const r = T[p.tid]; if (!r) continue; for (let z = Math.floor(p.cz - r); z <= p.cz + r; z++) for (let x = Math.floor(p.cx - r); x <= p.cx + r; x++) { const ax = Math.max(x, Math.min(p.cx, x + 1)), az = Math.max(z, Math.min(p.cz, z + 1)); if (Math.hypot(ax - p.cx, az - p.cz) < r * .8) dearSet.add(x + z * SX); } }
+    dearN = props.length; dearSet.clear(); const T = { bonfire: .9, hearth: .7, kitfire67: .6 }, sp = HH.spring16;
+    for (const p of props) {
+      /* the spring's pool has a shape of its own (055zzzzzzzzi): every square whose middle is in it. The stones of its rim may be trodden on */
+      if (p.tid === 'well') { for (let z = Math.floor(p.cz - 4); z <= p.cz + 4; z++) for (let x = Math.floor(p.cx - 4); x <= p.cx + 4; x++) if (sp && sp.inIt ? sp.inIt(x + .5, z + .5, -.1) : Math.hypot(x + .5 - p.cx, z + .5 - p.cz) < 1.1) dearSet.add(x + z * SX); continue; }
+      const r = T[p.tid]; if (!r) continue; for (let z = Math.floor(p.cz - r); z <= p.cz + r; z++) for (let x = Math.floor(p.cx - r); x <= p.cx + r; x++) { const ax = Math.max(x, Math.min(p.cx, x + 1)), az = Math.max(z, Math.min(p.cz, z + 1)); if (Math.hypot(ax - p.cx, az - p.cz) < r * .8) dearSet.add(x + z * SX); }
+    }
   }
+  /* a place to stroll to: not in the water, not in the fire */
+  { const was = randStand; randStand = function (cx, cz) {
+      let r = null; for (let k = 0; k < 6; k++) { r = was.apply(this, arguments); if (!M.on || !r || !dearSet.has(r[0] + r[2] * SX)) return r; }
+      /* all round here is water: then the edge of it */
+      const a0 = Math.random() * PI2; for (let d = 1.5; d < 5; d += .5) for (let k = 0; k < 10; k++) { const x = Math.floor(cx + Math.sin(a0 + k * .628) * d), z = Math.floor(cz + Math.cos(a0 + k * .628) * d), g = groundY(x, z); if (g > SEA && !dearSet.has(x + z * SX) && standOK(x, g + 1, z)) return [x, g + 1, z]; }
+      return null; }; }
   if (window.TREAD16 && TREAD16.cost) { const was = TREAD16.cost; TREAD16.cost = i => M.on && dearSet.has(i) ? 14 : was(i); }
 
   /* ---- one person a moment: held by a post, or standing in someone ---- */
