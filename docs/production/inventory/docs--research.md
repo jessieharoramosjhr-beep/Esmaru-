@@ -19,6 +19,7 @@
 | [docs/research/NDAMBI-AND-YUSUF.md](../../research/NDAMBI-AND-YUSUF.md) | 26575 |
 | [docs/research/NOSE-ANATOMY.md](../../research/NOSE-ANATOMY.md) | 22869 |
 | [docs/research/PEOPLE-LOOK.md](../../research/PEOPLE-LOOK.md) | 12809 |
+| [docs/research/SPRINGS.md](../../research/SPRINGS.md) | 3856 |
 | [docs/research/TOOLS.md](../../research/TOOLS.md) | 5388 |
 | [docs/research/WORN-PATHS.md](../../research/WORN-PATHS.md) | 2961 |
 | [docs/research/captivity-and-survival.md](../../research/captivity-and-survival.md) | 14144 |
