@@ -88,6 +88,8 @@ Studio can record, drop or batch-attach voice files. In source/studio/07-scene.j
 
 - 2026-12-31 19:11 UTC · 11cde8b8. Held S06 drew both complete models and passed the controller retry. On this slope the held camera cut off Hesa’s face. Extended the existing fallback to that angle, rebuilt 1.14.94 and queued a new capture. Merged the latest 97 shoreline notes.
 
+- 2026-12-31 19:16 UTC · e18eda4b. The desktop Dragon Tree build passed distance, identical geometry, all three detail levels and page checks. The camera, collision and strip checks passed on low. Final controller replays running on the slope fix before publishing.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
