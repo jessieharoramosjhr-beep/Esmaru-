@@ -56,8 +56,8 @@ void main(){vec2 u=vU,q=u+vec2(gn(u,5.,1.),gn(u,5.,9.))*.014+vec2(gn(u,23.,3.),g
 /* a crust of barnacles: x how high, y which one */
 vec2 brn16(SFQ vec2 p){SFQ vec2 i=floor(p);vec2 f=fract(p),b=vec2(0.);for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 g=vec2(float(x),float(y));SFQ vec3 h=fract(sin(vec3(dot(i+g,vec2(12.9898,78.233)),dot(i+g,vec2(39.346,11.135)),dot(i+g,vec2(73.156,52.235))))*vec3(4375.85453,2257.8145,1964.2349));
   float l=length(g+.2+h.xy*.6-f)/(.30+.34*h.z);if(l<1.){float z=l<.30?.25+l*1.5:1.-(l-.30)*1.05;if(z>b.x)b=vec2(z,h.z);}}return b;}
-vec3 bsSk16(SFQ vec3 o,vec3 on,vec3 N,vec3 C){vec3 n0=normalize(on+vec3(0.,1e-5,0.)),a=sfW(n0),b,e;vec4 t=sfR3(o*.66+vec3(.13,.37,.71),a,b),d=sfR3(o*2.7+vec3(.51,.23,.07),a,e);float lo=sfS(o.xz*.17+o.yy*vec2(.11,.19)).b,hi=sfS(o.xz*.9+o.yy*.7).b;
- float s=t.b*.60+d.b*.40,cv=t.a*mix(1.,d.a,.65),y=o.y+(t.b-.5)*.30+(hi-.5)*.5;
+vec3 bsSk16(SFQ vec3 o,SFQ float up,vec3 on,vec3 N,vec3 C){vec3 n0=normalize(on+vec3(0.,1e-5,0.)),a=sfW(n0),b,e;vec4 t=sfR3(o*.66+vec3(.13,.37,.71),a,b),d=sfR3(o*2.7+vec3(.51,.23,.07),a,e);float lo=sfS(o.xz*.17+o.yy*vec2(.11,.19)).b,hi=sfS(o.xz*.9+o.yy*.7).b;
+ float s=t.b*.60+d.b*.40,cv=t.a*mix(1.,d.a,.65),y=up+(t.b-.5)*.30+(hi-.5)*.5;/* how high over the sea */
  vec3 c=C*(.18+1.64*s)*mix(.26,1.,cv);
  c=mix(c,c*vec3(1.30,1.26,1.18)+.006,smoothstep(.25,.95,n0.y)*.7);/* what looks up is bleached by sun and salt */
  c=mix(c,c*vec3(1.34,1.02,.76),smoothstep(.49,.56,lo+(hi-.5)*.4)*.55);/* iron */
@@ -68,7 +68,7 @@ vec3 bsSk16(SFQ vec3 o,vec3 on,vec3 N,vec3 C){vec3 n0=normalize(on+vec3(0.,1e-5,
   float on1=step(1.-pt,k.y*.92+.06)*step(.05,k.x),fr=smoothstep(4.5,1.6,D);vec3 bc=mix(vec3(.27,.25,.205),vec3(.46,.435,.375),k.y)*(.34+.72*k.x);c=mix(c,mix(c,vec3(.27,.25,.20)*(.6+.8*d.b),.62*pt),1.-fr);c=mix(c,bc,on1*fr);}
  gSk=c;gSkO=mix(.42,1.,cv);n1=normalize(n1);return normalize(N+(n1-n0)*.95);}
 `;
-  if (typeof l116Patch === 'function') { const old = l116Patch; l116Patch = function (vs, fs) { const r = old.apply(this, arguments), A = 'if(uStone16>20.5)n116=spSk16('; if (!r || !r.fs || r.fs.indexOf(A) < 0) return r; const m = /void\s+main\s*\(\s*\)\s*\{/.exec(r.fs); let f = r.fs.slice(0, m.index) + SKIN + r.fs.slice(m.index); f = f.replace(A, () => 'if(uStone16>23.5)n116=bsSk16(vMp,vOn,n116,vC);else ' + A).replace('if(abs(uStone16-4.2)>.05)col=mix(', 'if(abs(uStone16-4.2)>.05&&uStone16<23.5)col=mix(').replace('if(abs(uStone16-4.2)>.05)col*=', 'if(abs(uStone16-4.2)>.05&&uStone16<23.5)col*='); M.patched = 'yes'; return Object.assign({}, r, { fs: f }); }; }
+  if (typeof l116Patch === 'function') { const old = l116Patch; l116Patch = function (vs, fs) { const r = old.apply(this, arguments), A = 'if(uStone16>20.5)n116=spSk16('; if (!r || !r.fs || r.fs.indexOf(A) < 0) return r; const m = /void\s+main\s*\(\s*\)\s*\{/.exec(r.fs); let f = r.fs.slice(0, m.index) + SKIN + r.fs.slice(m.index); f = f.replace(A, () => 'if(uStone16>23.5)n116=bsSk16(vMp,vL116W.y-' + (SEA + .88).toFixed(2) + ',vOn,n116,vC);else ' + A).replace('if(abs(uStone16-4.2)>.05)col=mix(', 'if(abs(uStone16-4.2)>.05&&uStone16<23.5)col=mix(').replace('if(abs(uStone16-4.2)>.05)col*=', 'if(abs(uStone16-4.2)>.05&&uStone16<23.5)col*='); M.patched = 'yes'; return Object.assign({}, r, { fs: f }); }; }
 
   /* ---------- 2. broken rock ----------
      A shape is what is left between planes: three sets of joints, nearly at right angles, and some that broke anyhow. The normal is that of the planes themselves, so that faces are flat and edges sharp, worn round by a finger's width */
@@ -85,15 +85,47 @@ vec3 bsSk16(SFQ vec3 o,vec3 on,vec3 N,vec3 C){vec3 n0=normalize(on+vec3(0.,1e-5,
   const NAMES = [];
   /* her rock. Everything over the top she sits on is taken off, as if it had broken away along that bed */
   if (T && T.top && T.SEAT) {
-    const SEAT = T.SEAT, top = T.top, E = .022, C = GREY(.150, 41);
+    const SEAT = T.SEAT, top = T.top, E = .05, C = GREY(.150, 41);
     ib82Def('rock82her16', s => {
-      const face = { v: (x, y, z, nx, ny, nz, k) => { const q = top(x, z) + SEAT, u = cl((y - q + .05) / .07, 0, 1); let g = 1; if (u > 0) { const ax = -(top(x + E, z) - top(x - E, z)) / (2 * E), az = -(top(x, z + E) - top(x, z - E)) / (2 * E), l = hypot(ax, 1, az); nx = nx * (1 - u) + ax / l * u; ny = ny * (1 - u) + u / l; nz = nz * (1 - u) + az / l * u; g = 1.10 - .34 * u * cl(.5 + (T.broad(x, z) + SEAT - q) * 9, 0, 1); } if (y > q) y = q + (y - q) * .02; g *= .62 + .38 * sm(-.1, .55, y); s.v(x, y, z, nx, ny, nz, [k[0] * g, k[1] * g, k[2] * g]); } };
+      const face = { v: (x, y, z, nx, ny, nz, k) => { const q = top(x, z) + SEAT, u = cl((y - q + .004) / .04, 0, 1) * sm(.10, .55, ny); let g = 1; if (u > 0) { const ax = -(top(x + E, z) - top(x - E, z)) / (2 * E), az = -(top(x, z + E) - top(x, z - E)) / (2 * E), l = hypot(ax, 1, az); nx = nx * (1 - u) + ax / l * u; ny = ny * (1 - u) + u / l; nz = nz * (1 - u) + az / l * u; g = 1.10 - .34 * u * cl(.5 + (T.broad(x, z) + SEAT - q) * 9, 0, 1); } if (y > q) y = q + (y - q) * .02; g *= .62 + .38 * sm(-.1, .55, y); s.v(x, y, z, nx, ny, nz, [k[0] * g, k[1] * g, k[2] * g]); } };
       broken(face, { x: .05, y: .22, z: .60, rx: 1.92, ry: 1.95, rz: 1.50, yaw: .12, seed: 64, seg: 144, ring: 96, cuts: 26, edge: 64, chip: 1, col: C });
     }, { yaw: false }); IB82.M.rock82her16.stone16 = 24; NAMES.push('rock82her16');
   }
   /* boulders, a metre across at size 1 */
   const B = [[.56, .44, .48], [.50, .34, .56], [.60, .40, .42], [.48, .50, .44]];
-  B.forEach((R, v) => { const n = 'basalt16b' + v, c = GREY([.150, .128, .165, .140][v], v * 7 + 3); ib82Def(n, s => broken(s, { x: 0, y: 0, z: 0, rx: R[0], ry: R[1], rz: R[2], yaw: v, seed: 17 + v * 23, seg: 40, ring: 26, cuts: 17, edge: 40, col: (p, k) => { const g = .60 + .40 * sm(-.35, .15, p[1]), q = c(p, k); return [q[0] * g, q[1] * g, q[2] * g]; } }), { yaw: true }); IB82.M[n].stone16 = 24; NAMES.push(n); });
+  B.forEach((R, v) => { const n = 'rock82bas' + v, c = GREY([.150, .128, .165, .140][v], v * 7 + 3); ib82Def(n, s => broken(s, { x: 0, y: 0, z: 0, rx: R[0], ry: R[1], rz: R[2], yaw: v, seed: 17 + v * 23, seg: 40, ring: 26, cuts: 17, edge: 40, col: (p, k) => { const g = .60 + .40 * sm(-.35, .15, p[1]), q = c(p, k); return [q[0] * g, q[1] * g, q[2] * g]; } }), { yaw: true }); IB82.M[n].stone16 = 24; NAMES.push(n); });
+  /* six of them round her rock: [right of her, behind her, turned, size, which, how deep in the sand]. None on the way home, which goes off behind her, and none under her feet */
+  const AT = [[-1.78, -.22, .6, 1.10, 0, .30], [-1.42, -.98, 2.1, .62, 1, .20], [-2.62, .55, 4.0, .44, 3, .18], [1.42, -1.02, 1.2, .82, 2, .30], [2.12, -.98, 5.1, .40, 1, .12], [-.30, -2.05, 3.3, .34, 3, .13]], SOLID = [];
+  const STEMS = [[[3.02, -.3, 1.42, .11], [3.95, 1.75, 2.05]], [[3.05, -.3, 1.30, .10], [4.15, 1.35, .70]], [[2.98, -.3, 1.48, .09], [3.05, 1.95, 2.55]], [[3.10, -.3, 1.38, .08], [4.45, .95, 1.62]]];   /* the tarajal's other trunks: foot, thickness, where they fork */
+  M.at = AT;
+  if (T && T.SET && T.FACE != null) {
+    const C1 = cos(T.FACE), S1 = sin(T.FACE); let key = '';
+    /* the sand they lie in is another on every island: their height is read there, once */
+    const lay = () => { const a = T.at; if (!a) return; const k = a.x + ':' + a.z + ':' + SEED + ':' + (typeof worldVer !== 'undefined' ? worldVer : 0); if (k === key) return; key = k; SOLID.length = 0; let set = T.SET; for (let i = set.length - 1; i >= 0; i--) if (set[i][6] === 'b16') set.splice(i, 1);
+      for (const [r, b, w, z, v, deep] of AT) { const x = a.x + C1 * r + S1 * b, q = a.z - S1 * r + C1 * b; let y = null; try { y = terrainPoint111(x, q); } catch (_) {} if (y == null) y = groundY(floor(x), floor(q)) + 1; const up = y - a.w + B[v][1] * z * .5 - deep * z; set.push(['rock82bas' + v, r, up, b, w, z, 'b16']); SOLID.push([r, up, b, w, z, v]); } };
+    const near = () => T.at && (T.live || hypot(camEx - T.at.x, camEz - T.at.z) < 90);
+    { const was = scatterDraw82; scatterDraw82 = function () { if (near()) try { lay(); } catch (e) { bad('lay', e); } return was.apply(this, arguments); }; }
+    const X = HH.solid16; if (X && X.more) { X.more.push((L, make) => { if (!T.at || !HH.herShore16 || !HH.herShore16.at) return; try { key = ''; lay(); } catch (e) { bad('solid', e); } const F = new Float64Array(16); F[0] = C1; F[2] = -S1; F[5] = 1; F[8] = S1; F[10] = C1; F[12] = T.at.x; F[13] = T.at.w; F[14] = T.at.z; F[15] = 1;
+        for (const [r, y, b, w, z, v] of SOLID) L.push(make({ k: 'box', s: [B[v][0] * z * 1.62, B[v][1] * z * 1.62, B[v][2] * z * 1.62], p: [r, y, b], r: [(w + v) * 180 / PI, 0, 0] }, F));
+        for (const [a, c] of STEMS) { const x = c[0] - a[0], y = c[1] - a[1], q = c[2] - a[2], l = hypot(x, y, q); L.push(make({ k: 'rod', s: [a[3], l + a[3]], p: [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2, (a[2] + c[2]) / 2], r: [Math.atan2(x, q) * 180 / PI, Math.acos(y / l) * 180 / PI, 0] }, F)); } }); if (X.gather && X.any) X.gather(); } }
+
+  /* ---------- 3. the tarajal beside her: what leans over the picture is where it was; four more trunks go up from the same foot, away from her ---------- */
+  const TR = HH.shoreTrees16, SH = HH.shorePlants16;
+  if (T && T.tree && TR && TR.on && TR.mine && SH && SH.on && typeof limb16 === 'function') {
+    const { BOUGH, curve } = T.tree, m = IB82.M.tree16her, old = m.build; m.leaf16 = { key: 'tama', base: 'tree16her', lv: 0, rec: null, sheet: SH }; m.H = 3.4;
+    m.build = s => { if (!SH.ok && !SH.bake()) { m.leaf16 = null; return old(s); } try { TR.mine(() => tarajal(s)); } catch (e) { bad('tree', e); } leaf16Sort(m, s); };
+    function tarajal(s) {
+      const R = rng16(4.4), mid = [2.6, 2.4, .9], open = crown16(mid, 2.6, 2.0, .34), bark = (a, t) => 1 + .15 * sin(a * 2 + t * 8) + .07 * sin(a * 5 - t * 19), look = h => { const l = TR.look('tama16', h); return l === 'f' ? 'taF' : l === 'b' && R() < .4 ? 'taB' : R() < .75 ? 'taT' : 'taT2'; };
+      const feather = (p, d, H, w, ph) => { const up = nrm82([d[0] + (R() - .5) * .7, d[1] + (R() - .5) * .5, d[2] + (R() - .5) * .7]), H1 = H * (.75 + .5 * R()), o = open(at16(p, up, H1 * .7)); card16(s, look(R()), at16(p, up, -.04), up, side16(up, R() * 6.28), H1, { n: nrm82([up[0] * .7, .75, up[2] * .7]), nk: .8, s0: .35 + .3 * o, s1: .55 + .45 * o, w0: w, w1: min(1, w + .45), ph, dr: R() * .8, fold: .14, droop: .20, seg: 2 }); };
+      const leafy = (Q, from, H, ph) => { const n = Q.length; for (let i = from; i < n; i++) { const t = i / (n - 1), q = Q[i], d = nrm82(sub119(Q[min(n - 1, i + 1)].p, Q[max(0, i - 1)].p)), k = i === n - 1 ? 3 : 2; for (let j = 0; j < k; j++) { const o = side16(d, R() * 6.2832), g = nrm82([d[0] * .9 + o[0], d[1] * .7 + o[1] * .8 + .1, d[2] * .9 + o[2]]); feather(q.p, i === n - 1 && !j ? d : g, H * (1.1 - .35 * t), .30 + .35 * t, ph); } } };
+      BOUGH.forEach((P, b) => { const ph = R(), Q = curve(P, 5); limb16(s, Q, { seg: b ? 7 : 11, rep: 2, tile: .34, sh: b ? .72 : .62, w0: b ? .02 : 0, w1: b ? .3 : .02, ph, rf: bark }); if (b) leafy(Q, b < 3 ? floor(Q.length * .34) : 5, .52, ph); });
+      for (const [a, c] of STEMS) { const ph = R(), e = [c[0] + (c[0] - a[0]) * .45, c[1] + .75, c[2] + (c[2] - a[2]) * .45], Q = curve([[...a], [a[0] + (c[0] - a[0]) * .42, a[1] + (c[1] - a[1]) * .60, a[2] + (c[2] - a[2]) * .42, a[3] * .8], [...c, a[3] * .55], [...e, .012]], 5); limb16(s, Q, { seg: 8, rep: 2, tile: .34, sh: .66, w0: 0, w1: .3, ph, rf: bark }); leafy(Q, 7, .80, ph);
+        for (let g = 0; g < 3; g++) { const q = Q[6 + g * 3].p, az = R() * 6.28, L = .7 + .5 * R(), f = [q[0] + cos(az) * L, q[1] + .25 + .5 * R(), q[2] + sin(az) * L], K = curve([[...q, .026], [(q[0] + f[0]) / 2, (q[1] + f[1]) / 2 + .12, (q[2] + f[2]) / 2, .018], [...f, .007]], 4); limb16(s, K, { seg: 5, rep: 1, tile: .3, sh: .6, w0: .1, w1: .5, ph }); leafy(K, 3, .72, ph); } }
+      /* the crown's outside, away from the picture: feathers down to the knee */
+      for (let i = 0; i < 120; i++) { const u = (i + .5) / 120, a = -1.35 + 3.3 * ((i * .618) % 1), y = .35 + 2.6 * u, q = 1.55 * sqrt(max(0, 1 - pow((y - .6) / 2.9, 2))) * (.75 + .35 * R()), p = [3.25 + cos(a) * q, y, 1.45 + sin(a) * q], d = nrm82([cos(a) * .9, .75 - .3 * (y < 1.2), sin(a) * .9]); feather(p, d, .92, .5, R()); }
+    }
+    NAMES.push('tree16her');
+  }
   M.names = NAMES; return M;
 })();
 /* ===================== [SHORE BASALT 16] END ===================== */
