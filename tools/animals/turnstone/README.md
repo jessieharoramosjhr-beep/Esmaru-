@@ -8,7 +8,7 @@ It writes `turnstone.json`, `turnstone.bin` (three models), `turnstone-winter.jp
 
 | File | What |
 |---|---|
-| `shape.py` | the rings of the body, the folded wing's surface, where each of the wing's and shoulder's feathers lies |
+| `shape.py` | the rings of the body (`BODY` is built, `LAID` is the grid the colours are written on), the folded wing's surface, where each of the wing's and shoulder's feathers lies |
 | `paint.py` | every feather painted: 8,000 on the body, sixteen that the wing's leaves share, flight feathers, tail, bill, leg. Two dresses in one lay, and the relief with the order in which feathers change |
-| `mesh.py` | the three models (16,000 / 2,300 / 300 triangles), each in three parts: only standing, always, only flying. The head of the file says what the 20 bytes of a corner are |
+| `mesh.py` | the three models (29,000 / 2,500 / 360 triangles), each in three parts: only standing, always, only flying. The head of the file says what the 20 bytes of a corner are |
 | `export.py` | the files |

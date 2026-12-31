@@ -2,7 +2,7 @@
 One corner is 20 bytes: place (3 x int16, .01 mm) and a fourth number, the way out (3 x int8) and the shade it stands in, four bytes that say what it is, where on the sheet (2 x uint16).
  part 0  trunk and head: the fourth number is how much it goes with the head (0 .. 1)      2  tail: k2 which feather (0 .. 11)      4  lower half of the bill
  part 6 / 9  right / left leg: k2 0 lower leg above the heel, 1 below it, 2 toes; the place is measured from the joint, y along it      7 / 8  open wing: (across, along, up), the fourth number where on the arm (0 .. 3), k2 which way it points when open, k3 folded
- stuff (k1): 0 feather, 1 horn, 2 eye, 3 the leg's skin, 4 a feather of the open wing, 6 a loose soft feather whose end is parted into hairs (5 is the game's: a stone)"""
+ stuff (k1): 0 feather, 1 horn, 2 eye, 3 the leg's skin, 4 a feather of the open wing, 6 a loose soft feather whose end is parted into hairs, 7 the same in front of the wing, gone in the breeding dress, when the black reaches that far (5 is the game's: a stone)"""
 import numpy as np, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import shape as G
@@ -39,7 +39,7 @@ def follows(P):
     return o
 def lay(S, side, s, th, an, L, Wd, lift, rise, uvf, seed, na=5, nc=3, tip=.16, bow=.06, ao=(.62, 1.), stuff=0):
     """a feather that lies on the trunk itself: its root at s, th; an: 0 toward the tail, greater: downward; it stands `lift` over the skin at its root and rises toward its tip"""
-    al = np.linspace(0, 1, na); c = np.linspace(-1, 1, nc); AL, AC = np.meshgrid(al, c, indexing='ij'); wv = np.maximum(np.interp(al, [0, .2, .5, .8, 1], [.6, .85, 1, .95, .62]) if stuff == 6 else outline(al), tip); s_, t_ = np.full(na, float(s)), np.full(na, float(th)); A = np.zeros((na, nc)); B = np.zeros((na, nc))
+    al = np.linspace(0, 1, na); c = np.linspace(-1, 1, nc); AL, AC = np.meshgrid(al, c, indexing='ij'); wv = np.maximum(np.interp(al, [0, .2, .5, .8, 1], [.6, .85, 1, .95, .62]) if stuff > 5 else outline(al), tip); s_, t_ = np.full(na, float(s)), np.full(na, float(th)); A = np.zeros((na, nc)); B = np.zeros((na, nc))
     for k in range(na):
         if k: du, dv, _, _, _ = metric(body, np.array([np.clip(s_[k - 1], .003, .997)]), np.array([t_[k - 1]])); d = (al[k] - al[k - 1]) * L; s_[k] = s_[k - 1] - np.cos(an) * d / du[0]; t_[k] = t_[k - 1] + np.sin(an) * d / dv[0]
         du, dv, _, _, _ = metric(body, np.array([np.clip(s_[k], .003, .997)]), np.array([t_[k]])); o = c * wv[k] * Wd / 2; A[k] = s_[k] + np.sin(an) * o / du[0]; B[k] = t_[k] + np.cos(an) * o / dv[0]
@@ -63,11 +63,11 @@ def mantle(S, side):
 def loose(S, side):
     """the long soft white feathers of the side: they hang over the front of the wing and, from below, over its lower edge, each a few fine points"""
     R = np.random.RandomState(31 if side > 0 else 32); w = lambda u, v: uvt(13, .5 + (u - .5) * .8, v)
-    def tuft(px, py, an, L, lift, rise, k=2, Wd=.0050):
+    def tuft(px, py, an, L, lift, rise, k=2, Wd=.0050, stuff=6):
         s, th = spot(px, py)
-        for j in range(k): f = j - (k - 1) / 2; lay(S, side, s, th, np.radians(an + f * 20 + (R.rand() - .5) * 14), L * (.9 + .25 * R.rand()) * .001, Wd * (.8 + .5 * R.rand()), lift + .0002 * j, rise, w, int(R.rand() * 200) + 28, na=5, tip=.02, ao=(.58, 1.), stuff=6)
+        for j in range(k): f = j - (k - 1) / 2; lay(S, side, s, th, np.radians(an + f * 20 + (R.rand() - .5) * 14), L * (.9 + .25 * R.rand()) * .001, Wd * (.8 + .5 * R.rand()), lift + .0002 * j, rise, w, int(R.rand() * 200) + 28, na=5, tip=.02, ao=(.58, 1.), stuff=stuff)
     for r in range(4):      # before the wing: rows from under the breast's dark edge, back and down over the bend
-        for i in range(9): f = (i + .5 * (r % 2)) / 8.5; tuft(388 + r * 15 + 34 * f + (R.rand() - .5) * 10, 238 + 104 * f + (R.rand() - .5) * 8, 18 + 24 * f, 9.5 + 3.5 * f, .0007 + .0002 * r, .0010 + .0010 * (r > 1))
+        for i in range(9): f = (i + .5 * (r % 2)) / 8.5; tuft(394 + r * 15 + 34 * f + (R.rand() - .5) * 10, 238 + 104 * f + (R.rand() - .5) * 8, 18 + 24 * f, 9.5 + 3.5 * f, .0007 + .0002 * r, .0010 + .0010 * (r > 1), stuff=7 if r < 3 else 6)
     for i in range(24):     # under it: from the flank backward and up over the lower edge, many in front and ever fewer behind
         f = (i / 23) ** 1.5; x = 440 + 360 * f; low = np.interp(x, G.WING[:, 3], G.WING[:, 4]); tuft(x + (R.rand() - .5) * 12, low + 22 + 12 * R.rand(), -8 - 16 * R.rand(), 11 + 4 * R.rand(), .0009, .0018 + .0010 * R.rand())
 def body_(S, rows, cols):

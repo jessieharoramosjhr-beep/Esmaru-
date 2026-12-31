@@ -66,7 +66,7 @@ def dress(px, py, ax, r, r2):
     B = hard(np.maximum(m['band'], m['neck'])); mb = marks(px, py, ax, 1.)['band']      # in the breeding dress the black goes on nearly to the wing
     # winter: the breast is dark brown, nearly black in two bars, paler and mottled between them, with pale flecks
     pale = hard(m['wedge'] * .85); fl = (r2 > .80)
-    put(w, B, DKBR * t, DKBR * .7, DKBR * 1.9, .16, .25 + .35 * r, .35); put(w, B * pale, mix(BRNM * .80, C(.47, .425, .375), (.75 * r)), BRN * .8, C(.60, .56, .51), .26, .45, .85); put(w, B * (r2 > .80 + .10 * (px > 300)) * (1 - pale), mix(DKBR, BRNM, .35 + .45 * r), BRN * .8, C(.50, .45, .40), .24, .55, .6)
+    put(w, B, DKBR * t, DKBR * .7, DKBR * 1.9, .16, .25 + .35 * r, .35); put(w, B * pale, mix(BRNM * .80, C(.47, .425, .375), (.75 * r)), BRN * .8, C(.60, .56, .51), .26, .45, .85); far = (px > 300).astype(float); put(w, B * (r2 > .80 + .08 * far) * (1 - pale), mix(DKBR, BRNM, (.35 + .45 * r) * (1 - .55 * far)), DKBR, mix(C(.50, .45, .40), C(.30, .255, .22), far), .24, .5 - .2 * far, .6)
     put(s, neat(np.maximum(mb, m['neck'])), BLACK * t, BLACK * .8, BLACK * 1.5, .15, .2, .2); put(s, neat(m['wedge']), WHITE, WHITE * .92, WHITE, .2, 0, .1)
     # the back: dark feathers with a narrow pale hem; breeding: black with chestnut in long bands
     K_ = hard(m['back']); put(w, K_, BRN * t, BRN * .66, FRI * (.80 + .3 * r)[:, None], .17, .80, .6); red = ((ax > 5.5) & (ax < 13) | (r > .82)).astype(float); put(s, K_, BLACK * t, BLACK * .8, CHESTL, .15, .30, .3); put(s, K_ * red, CHEST * t, BLACK * 1.5, CHESTL, .22, .5, .45)
