@@ -99,10 +99,64 @@ HH.woodStage=(()=>{
     }
     return {effect,music,tick,close,get score(){return current}};
   }
+  // Keep just the current take and its successor. On a branch replace the
+  // prediction before playing. The clock keeps running if a file is unavailable.
+  function voices(island,script,H,T,G){
+    let live=null,next=null,closed=false,resume=false;
+    const actors={Hesa:H,Tavi:T,Man:G,Lisuna:P},samples=new Uint8Array(512);
+    function load(i){
+      if(!script[i])return null;
+      const [cue,speaker]=script[i],who=speaker==='Man'?'gil':speaker.toLowerCase();
+      const audio=new Audio('audio/voice/'+who+'/'+who+'_paper_'+cue.toLowerCase().replace('.','_')+'.mp3');
+      audio.preload='auto';
+      return {audio,i,q:actors[speaker]};
+    }
+    function stop(){
+      resume=false;
+      if(!live)return;
+      live.audio.pause();
+      live.meter?.disconnect();
+      island.mix.remove(live.channel);live=null;
+    }
+    function visibility(){
+      if(!live)return;
+      if(document.hidden){resume=!live.audio.paused;live.audio.pause()}
+      else if(resume){resume=false;live.audio.play().catch(()=>{})}
+    }
+    document.addEventListener('visibilitychange',visibility);
+    function warm(){if(!next&&S.volume&&!closed)next=load(0)}
+    function play(i){
+      stop();
+      if(closed||i<0||!S.volume)return;
+      live=next?.i===i?next:load(i);
+      next=null;
+      const v=live.channel=island.mix.add(live.audio,live.q,i===29?32:15,1);
+      if(v.src&&AC.createAnalyser){
+        live.meter=AC.createAnalyser();live.meter.fftSize=samples.length;
+        v.src.connect(live.meter);
+      }
+      live.audio.play().catch(()=>{});
+      next=load(i+1);
+    }
+    function speaking(){
+      if(!live?.meter||live.audio.error||live.audio.paused&&!live.audio.ended)return true;
+      if(live.audio.ended)return false;
+      live.meter.getByteTimeDomainData(samples);
+      let sum=0;
+      for(let j=0;j<samples.length;j++)sum+=(samples[j]-128)**2;
+      return sum>samples.length*3;
+    }
+    function close(){
+      closed=true;stop();next=null;
+      document.removeEventListener('visibilitychange',visibility);
+    }
+    return {warm,play,close,speaking,get time(){return live?.audio.currentTime}};
+  }
   function stage(ctx,w,H,T,G,R,script){
     const free=w.version==='freed';
     // Reuse the existing camera solves, remap only the matching beats.
     const angles={6:6,7:7,10:10,12:12,15:15,18:7,19:10,21:7,22:17,23:18,24:17,28:18,61:40};
+    const voice=free?voices(ctx.island,script,H,T,G):null;
     const sound=mix(ctx.island),ui=document.createElement('div');
     const root=ctx.el('nav').closest('#lisunaNight').parentElement;
     ui.id='wood16';
@@ -111,7 +165,7 @@ HH.woodStage=(()=>{
     const sub=ui.querySelector('output'),name=sub.firstChild,words=name.nextSibling,gloss=sub.lastChild;
     const [button,low]=ui.querySelectorAll('button');
     let action=null,shot=null,cut=false,pan=0,tilt=0;
-    const api={touchY:false,touchRT:false,get shot(){return shot?.id},get score(){return sound.score}};
+    const api={warm:voice?.warm,get voice(){return voice?.time},touchY:false,touchRT:false,get shot(){return shot?.id},get score(){return sound.score}};
     button.onpointerdown=e=>{
       e.stopPropagation();button.setPointerCapture(e.pointerId);
       if(action?.includes('RT'))api.touchRT=true;else api.touchY=true;
@@ -127,6 +181,7 @@ HH.woodStage=(()=>{
     }
     function cue(i){
       shot=null;cut=false;lensWeight=0;sub.hidden=true;
+      voice?.play(i);
       const row=script[i];
       if(row){
         name.textContent=free&&i===60?'Lisuna':row[1]+(row[2]?' · Castilian':' · Keilan');
@@ -154,7 +209,7 @@ HH.woodStage=(()=>{
       if(i>=0){
         const a=(free?script[i][1]==='Man':i===26||script[i][1]==='Crewman')?G:script[i][1]==='Lisuna'?P:script[i][1]==='Hesa'?H:T;
         sub.hidden=Math.hypot(a.x-P.x,a.z-P.z)>(i===(free?29:26)?33:24)||
-          t>len-(free?(i===21?3:i===31?1.9:i===28?.8:i===50?1.35:.27):(i===32?2.25:i===28?1.9:.27));
+          t>len-(free?(i===21?3:i===31?1.9:i===28?.8:i===48?2:i===50?1.35:.27):(i===32?2.25:i===28?1.9:.27));
       }
       sound.tick(dt,!sub.hidden);
     }
@@ -208,7 +263,7 @@ HH.woodStage=(()=>{
       let player;
       for(const a of C117.cast)if(a.who==='Lisuna'){player=a;break}
       direct(h,player,free?angles[i]:i,t,len);
-      const talking=script[i]?.[1],rise=phase==='HAND_TAKEN'||phase==='WARNING'||phase==='NAMES'||phase==='GRAB_REACTION'||w.crewArrived;
+      const talking=free&&!voice.speaking()?null:script[i]?.[1],rise=phase==='HAND_TAKEN'||phase==='WARNING'||phase==='NAMES'||phase==='GRAB_REACTION'||w.crewArrived;
       const sick=phase==='DORMANT'||phase==='AMBIENT',walking=phase==='FLEE'||phase==='ESCORT'||phase==='FOLLOWING'||phase==='CONFRONT'||phase==='DISCOVERED'||phase==='SPOTTED';
       const sway=Math.sin(unit(t/Math.max(.01,len))*Math.PI);
       H.pose=H.mvf?null:grab&&!free?'stumbleWood':w.crewArrived&&(!free||i>=50)?'muteWood':i>=12&&i<=15?'crownWood':'watch';
@@ -252,7 +307,7 @@ HH.woodStage=(()=>{
         c117Cast('Diego',R.x,R.y,R.z,R.yaw,R.mvf?null:'watch',R);
       }
     }
-    function close(){sound.close();HH.lisunaVoice?.stop();ui.remove();lensWeight=0}
+    function close(){voice?.close();sound.close();HH.lisunaVoice?.stop();ui.remove();lensWeight=0}
     return Object.assign(api,{draw,close,cue,tick,prompt,clue,
       foot:a=>sound.effect('step-leaves',a,.28,10),
       warn(){sound.music();sound.effect('step-grass-run',G,.67,21);clue('[ A man calls from the trail. ]')},

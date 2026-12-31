@@ -18,6 +18,8 @@ Jessie requested the freed woods encounter on 31 December. Use Studio for stagin
 
 - 2026-12-31 04:00 UTC · Resumed from 9f3e9f3 with all 65 takes decoded. Merging 1.14.83 before wiring voices. Earlier pad reached confrontation but timed out retrying. Next test audio, the fallback camera and retry on both routes.
 
+- 2026-12-31 04:05 UTC · All 65 MP3s connected by speaker and cue with recorded durations, preloading and mouth activity. Build, syntax and sisters-wood simulation pass. Controller run checking live sound, camera and retry after the earlier timeout. Regression suite pending.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.

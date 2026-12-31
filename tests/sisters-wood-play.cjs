@@ -10,7 +10,7 @@ const server=http.createServer((req,res)=>{
   if(!f.startsWith(root+path.sep)){res.writeHead(403);return res.end()}
   fs.readFile(f,(e,b)=>{
     if(e){res.writeHead(404);return res.end()}
-    const mime={'.js':'text/javascript','.mp4':'video/mp4','.m4a':'audio/mp4','.html':'text/html','.css':'text/css','.json':'application/json'};
+    const mime={'.js':'text/javascript','.mp3':'audio/mpeg','.mp4':'video/mp4','.m4a':'audio/mp4','.html':'text/html','.css':'text/css','.json':'application/json'};
     res.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');res.end(b);
   });
 });
@@ -65,7 +65,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       await page.waitForFunction(()=>!window.__paint,null,{timeout:90000});
       fs.mkdirSync(OUT,{recursive:true});
       await page.screenshot({path:path.join(OUT,(DEVICE?DEVICE+'-':'')+name+'.png'),timeout:120000});
-      console.log('shot',name,await J('HH.sistersWood.trace()'));await page.evaluate(()=>window.__hold=false);
+      console.log('shot',name,await J('[HH.sistersWood.trace(), S.reduce,CB.crouch,P.y,C117.cast.map(a=>[a.who,a.eyes16])]'));await page.evaluate(()=>window.__hold=false);
     };
     await page.goto('http://127.0.0.1:'+server.address().port+'/index.html');
     if(ios){
@@ -93,7 +93,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     const wait=async(test,rate=6)=>{
       await page.evaluate(n=>window.__rate=n,rate);
       await page.waitForFunction(test=>__fix111.ev('(()=>{const s=HH.sistersWood.trace();return s&&('+test+')})()'),test,{timeout:35000})
-        .catch(async e=>{console.log('stalled',test,await state(),await J('[P.x,P.y,P.z,P.yaw,document.querySelector("#wood16")?.innerText]'));throw e});
+        .catch(async e=>{console.log('stalled',test,await state(),await J('[P.x,P.y,P.z,P.yaw,document.querySelector("#wood16")?.innerText,document.querySelector("#lisunaNight")?.innerText]'));throw e});
       await page.evaluate(()=>window.__rate=1);
     };
     await ev('S.reduce='+!!ios);
@@ -105,6 +105,8 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     assert.equal((await state()).version,freed?'freed':'held');
     await mark(-3,0);
     await wait('s.line===0',1);
+    if(freed)await wait('s.line===0&&s.voice>0',1);
+    else assert.equal((await state()).voice,undefined);
     await shot('S01');
     await wait('s.phase==="AMBIENT"&&s.line===-1');
     await mark(-1,0);
@@ -159,7 +161,10 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     await page.evaluate(()=>window.__rate=5);
     await page.waitForSelector('#lisunaNight:not([hidden])',{timeout:24000});
     assert.equal(await ev(wood+'.defeat'),ios?'capture':'death');
-    await press(pad.A);await wait('s.phase==="NAMES"',1);
+    await page.waitForSelector('#lisunaNight nav:not([hidden]) button[aria-current=true]');
+    await page.evaluate(()=>window.__rate=1);
+    await page.waitForTimeout(450);
+    await pad.press(page,pad.A,230);await wait('s.phase==="NAMES"',1);
     assert.equal(await ev(wood+'.failures'),1);
     assert.equal((await state()).hesa[0],await ev(wood+'.site.hand.x'));
     assert.equal(await page.locator('#wood16').count(),1);

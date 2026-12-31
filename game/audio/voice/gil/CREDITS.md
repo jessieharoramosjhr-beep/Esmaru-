@@ -11,7 +11,7 @@ game's own caption. Hooked up in `055zzzzy-supper-voices.js`; the script is in `
 
 ## The Sisters: Free on Paper (30 Dec)
 
-Supplied by Jessie, 30 December 2026, ElevenLabs. Kept as supplied: 44.1 kHz mono MP3. **Not hooked up yet.** The script is in
+Supplied by Jessie, 30 December 2026, ElevenLabs. Kept as supplied: 44.1 kHz mono MP3. Plays by cue in the freed woods encounter. The script is in
 `docs/scripts/lisuna/day-02/the-sisters-free-on-paper/`.
 
 | File | Cue | Length | English | Spoken | Direction |

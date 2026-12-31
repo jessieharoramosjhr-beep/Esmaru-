@@ -115,6 +115,16 @@ HH.sistersWood=(()=>{
     ["S12.63", "Hesa", "¡No lo soy!", "I am not!", ""],
     ["S12.64", "Tavi", "Vete. ¡Por favor!", "Go. Please!", "urgent, to Lisuna"]
   ];
+  // Recorded seconds in script order. Silence after a line belongs to the scene.
+  const seconds=[
+    3.47,2.27,2.85,4.44,2.12,1.31,4.05,1.72,3.97,1.88,
+    3.24,1.88,5.64,1.88,7.00,2.59,1.96,2.27,3.24,1.80,
+    1.96,2.43,3.08,2.51,3.08,5.49,2.43,3.32,1.96,1.96,
+    2.27,2.27,1.88,1.72,3.47,1.96,1.41,3.47,5.41,2.43,
+    1.88,4.99,1.23,1.41,3.87,2.19,1.96,2.27,1.96,1.49,
+    1.07,3.47,1.80,4.28,2.85,2.35,1.15,1.80,2.69,1.15,
+    5.07,2.12,1.72,1.57,2.27
+  ];
   function cast(){
     const pair={};
     for(const e of HH.two1125.find()){
@@ -266,7 +276,7 @@ HH.sistersWood=(()=>{
     function cue(i){
       line=i;elapsed=0;
       const row=script[i];
-      duration=row?Math.max(2.25,1.55+Math.max(row[2]?.length||0,row[3].length)*.063):0;
+      duration=row?free?seconds[i]+.32:Math.max(2.25,1.55+Math.max(row[2]?.length||0,row[3].length)*.063):0;
       if(i===(free?29:27)&&dist(P,guard)<=33)w.heardNames=true;
       if(i===5){heard();duration+=.55}
       if(free){
@@ -285,7 +295,7 @@ HH.sistersWood=(()=>{
         }
         if(i===28)duration+=.8;
         if(i===31)duration+=2;
-        if(i===42)duration=1.25;
+        if(i===48)duration+=2;
         if(i===44&&dist(P,guard)<18)w.heardWife=true;
         if(i===48){
           if(dist(P,guard)<18)w.heardAlvaroKnew=true;
@@ -454,6 +464,7 @@ HH.sistersWood=(()=>{
       const following=phase==='ESCORT'||phase==='FOLLOWING';
       const threat=following||phase==='ARRIVAL';
       if(phase==='DORMANT'){
+        if(free&&r<26)show.warm?.();
         if(r>17||Math.abs(P.y-hand.y)>8)return;
         w.ambientPlayed=true;enter('AMBIENT',0);
       }
@@ -635,9 +646,9 @@ HH.sistersWood=(()=>{
     const dir=['south','southeast','east','northeast','north','northwest','west','southwest'][(Math.round(bearing*4/Math.PI)+8)%8];
     const hint='My dragon tree is to the '+dir+'. I still have time.';
     function draw(h){if(!closed&&dist(P,hesa)<40)show.draw(h,phase,line,age,elapsed,duration,grab,attack)}
-    function trace(){return {version:w.version,phase,line,age,elapsed,approach,distance,canSee,watched,blocked,grab,hesa:[hesa.x,hesa.y,hesa.z],guard:[guard.x,guard.y,guard.z],shot:show.shot,score:show.score}}
+    function trace(){return {version:w.version,phase,line,age,elapsed,approach,distance,canSee,watched,blocked,grab,hesa:[hesa.x,hesa.y,hesa.z],guard:[guard.x,guard.y,guard.z],voice:show.voice,shot:show.shot,score:show.score}}
     return {from,busy,tick,draw,close,trace,retry,skip,hint};
   }
-  return {script:heldScript,freedScript,cast,path,locate,start,trace:()=>active?.trace(),cancel:()=>active?.close(),get quiet(){return !!active?.busy()}};
+  return {script:heldScript,freedScript,seconds,cast,path,locate,start,trace:()=>active?.trace(),cancel:()=>active?.close(),get quiet(){return !!active?.busy()}};
 
 })();
