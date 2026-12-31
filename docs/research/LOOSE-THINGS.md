@@ -34,6 +34,7 @@ Jessie, 30 Dec 2026: "If it's like a light object, it should fly away, it should
 | Basket | 0.9 kg | hops away | farthest, rolls on its rim | never: it **bends** (Jessie, 30 Dec 2026: "It could bend, but it can't, like, break like the clay pot."). A blow presses it in on that side and it springs back in half a second; a very hard one, or somebody landing on it, leaves it a little lopsided or flatter. The barley comes out |
 | Log to sit on | 15 kg | stops her, then slides | rocks; hurts her toes | no |
 | Firewood | 0.6 kg | rolls from under her | spins end over end | no |
+| Bundle of rush, tied | 1.1 kg | hops away | flies, tumbles end over end, lies down | never: a tie and a hundred bendy stems |
 | Small stone | 0.1 to 3 kg | skitters from a walking foot | skips and trips over its own corners | no |
 | Loose stone of the island | 20 kg | stops her | a hand's breadth; hurts her toes. Can still be gathered for a grave | no |
 
@@ -45,4 +46,5 @@ A stone laid on a grave is never loose. The Keilan bury their own under stones; 
 1. A record in `KIND`: weight, what is in it, shape (the points it stands, rolls and lands on), how it bounces, grips and rolls, what breaks it, its sound.
 2. A mesh named `loose16...`, centred on its heavy point, and its surface in `STUFF` (4 stone, 5 clay, 6 rush, 7 wood, 8 grain).
 3. `HH.loose16.add('kind', x, z, { key, yaw, fill })`.
-4. A line in the table above, and its turn in `tests/loose-things.cjs`.
+4. Things that belong to a place (a work place, a hearth) are laid by that place: put a function in `HH.loose16.also`, it is called each time the island's loose things are laid.
+5. A line in the table above, and its turn in `tests/loose-things.cjs`.

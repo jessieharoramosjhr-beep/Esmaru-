@@ -16,13 +16,14 @@
 | [docs/research/FLOWERS.md](../../research/FLOWERS.md) | 23860 |
 | [docs/research/HAIR-LOOK.md](../../research/HAIR-LOOK.md) | 11149 |
 | [docs/research/HAIR-MOTION.md](../../research/HAIR-MOTION.md) | 9712 |
-| [docs/research/LOOSE-THINGS.md](../../research/LOOSE-THINGS.md) | 6701 |
+| [docs/research/LOOSE-THINGS.md](../../research/LOOSE-THINGS.md) | 7007 |
 | [docs/research/NDAMBI-AND-YUSUF.md](../../research/NDAMBI-AND-YUSUF.md) | 26575 |
 | [docs/research/NOSE-ANATOMY.md](../../research/NOSE-ANATOMY.md) | 22869 |
 | [docs/research/PEOPLE-LOOK.md](../../research/PEOPLE-LOOK.md) | 12809 |
 | [docs/research/SITTING.md](../../research/SITTING.md) | 2490 |
 | [docs/research/SPRINGS.md](../../research/SPRINGS.md) | 4857 |
 | [docs/research/TOOLS.md](../../research/TOOLS.md) | 5388 |
+| [docs/research/WORK-PLACES.md](../../research/WORK-PLACES.md) | 8849 |
 | [docs/research/WORN-PATHS.md](../../research/WORN-PATHS.md) | 2961 |
 | [docs/research/YARDS.md](../../research/YARDS.md) | 4221 |
 | [docs/research/captivity-and-survival.md](../../research/captivity-and-survival.md) | 14144 |

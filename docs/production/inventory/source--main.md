@@ -8,7 +8,7 @@
 | [source/main/000-b-shader-book.js](../../../source/main/000-b-shader-book.js) | 5986 |
 | [source/main/000-start-hh-core-and-settings.js](../../../source/main/000-start-hh-core-and-settings.js) | 116280 |
 | [source/main/000z-astc-textures.js](../../../source/main/000z-astc-textures.js) | 6410 |
-| [source/main/001-physics.js](../../../source/main/001-physics.js) | 104290 |
+| [source/main/001-physics.js](../../../source/main/001-physics.js) | 104332 |
 | [source/main/002-props-furniture-services-workplaces.js](../../../source/main/002-props-furniture-services-workplaces.js) | 127179 |
 | [source/main/003-one-building-system-plans-lots-builders-upgrades.js](../../../source/main/003-one-building-system-plans-lots-builders-upgrades.js) | 134429 |
 | [source/main/004-landscaping-in-town-view-cities-skylines-style.js](../../../source/main/004-landscaping-in-town-view-cities-skylines-style.js) | 134929 |
@@ -19,7 +19,7 @@
 | [source/main/009-level-up-v25-talk-life-sky-games-outlaws-decor.js](../../../source/main/009-level-up-v25-talk-life-sky-games-outlaws-decor.js) | 189343 |
 | [source/main/010-combat-phase-2-v48-horses-and-riders-red-dead-st.js](../../../source/main/010-combat-phase-2-v48-horses-and-riders-red-dead-st.js) | 231996 |
 | [source/main/011-phase-2c-v54-the-face-scan.js](../../../source/main/011-phase-2c-v54-the-face-scan.js) | 1388190 |
-| [source/main/012-v82-the-look-pass-owner-2-november.js](../../../source/main/012-v82-the-look-pass-owner-2-november.js) | 172764 |
+| [source/main/012-v82-the-look-pass-owner-2-november.js](../../../source/main/012-v82-the-look-pass-owner-2-november.js) | 172636 |
 | [source/main/013-v83-1-light-and-dread.js](../../../source/main/013-v83-1-light-and-dread.js) | 98445 |
 | [source/main/014-town-view-overhead-city-builder.js](../../../source/main/014-town-view-overhead-city-builder.js) | 146358 |
 | [source/main/015-story-v85.js](../../../source/main/015-story-v85.js) | 53424 |
@@ -402,9 +402,9 @@
 | [source/main/055zzzzzzzza-horse-people.js](../../../source/main/055zzzzzzzza-horse-people.js) | 19117 |
 | [source/main/055zzzzzzzzb-saddle.js](../../../source/main/055zzzzzzzzb-saddle.js) | 48331 |
 | [source/main/055zzzzzzzzc-old-dragon-tree.js](../../../source/main/055zzzzzzzzc-old-dragon-tree.js) | 39865 |
-| [source/main/055zzzzzzzzd-loose-things.js](../../../source/main/055zzzzzzzzd-loose-things.js) | 79503 |
+| [source/main/055zzzzzzzzd-loose-things.js](../../../source/main/055zzzzzzzzd-loose-things.js) | 81141 |
 | [source/main/055zzzzzzzze-throwing.js](../../../source/main/055zzzzzzzze-throwing.js) | 31304 |
-| [source/main/055zzzzzzzzf-carpentry.js](../../../source/main/055zzzzzzzzf-carpentry.js) | 73773 |
+| [source/main/055zzzzzzzzf-carpentry.js](../../../source/main/055zzzzzzzzf-carpentry.js) | 75035 |
 | [source/main/055zzzzzzzzg-tools-in-hand.js](../../../source/main/055zzzzzzzzg-tools-in-hand.js) | 50588 |
 | [source/main/055zzzzzzzzh-fire-in-the-wood.js](../../../source/main/055zzzzzzzzh-fire-in-the-wood.js) | 13443 |
 | [source/main/055zzzzzzzzi-spring.js](../../../source/main/055zzzzzzzzi-spring.js) | 48410 |
@@ -412,8 +412,10 @@
 | [source/main/055zzzzzzzzk-flowers.js](../../../source/main/055zzzzzzzzk-flowers.js) | 109831 |
 | [source/main/055zzzzzzzzl-flowers-live.js](../../../source/main/055zzzzzzzzl-flowers-live.js) | 20978 |
 | [source/main/055zzzzzzzzm-her-rock.js](../../../source/main/055zzzzzzzzm-her-rock.js) | 6450 |
+| [source/main/055zzzzzzzzm-work-places.js](../../../source/main/055zzzzzzzzm-work-places.js) | 50697 |
+| [source/main/055zzzzzzzzn-dropped-things.js](../../../source/main/055zzzzzzzzn-dropped-things.js) | 11530 |
 | [source/main/055zzzzzzzzn-put-away.js](../../../source/main/055zzzzzzzzn-put-away.js) | 2827 |
 | [source/main/055zzzzzzzzz-rabbit.js](../../../source/main/055zzzzzzzzz-rabbit.js) | 14657 |
 | [source/main/055zzzzzzzzzz-deer.js](../../../source/main/055zzzzzzzzzz-deer.js) | 10372 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1223 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 188319 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 189524 |
