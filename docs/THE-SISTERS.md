@@ -1,6 +1,6 @@
 # Lisuna · The Sisters | Day 2 handoff
 
-## 97 · Free on Paper · gameplay/sisters-free-on-paper
+## 98 · Free on Paper · gameplay/sisters-free-on-paper
 
 Jessie requested the freed woods encounter on 31 December. Use Studio for staging and code for the playable choices. Preserve the held route.
 
@@ -73,6 +73,8 @@ Studio can record, drop or batch-attach voice files. In source/studio/07-scene.j
 - 2026-12-31 18:42 UTC · 3fd9ddbe. The tree, light and retired scan checks passed. The software renderer needs minutes for six frames. Added FULL=0 to test the incremental builder between GPU paints, preserving every assertion, controller walk and camera capture. Use this if the full run times out.
 
 - 2026-12-31 18:46 UTC · 38ee0556. Full-tree rendering timed out during near-mesh preparation. The normal quality test now reports a 60 to 100 percent scale range and passed the pixel ratio check. Sampled tree retry queued, followed by the story tests.
+
+- 2026-12-31 18:49 UTC · a6a87e59. Smooth Frame passed all checks with normal quality. Main now uses 97 for the shore. Free on Paper continues as 98 and preserves that claim. Integrating the shared movement release as 1.14.94 while the tree retry runs.
 
 ## Earlier notes
 
