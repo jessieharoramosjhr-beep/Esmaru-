@@ -609,7 +609,7 @@ vec3 g9pebble(G9Q vec3 w,float nr,vec4 tx,vec3 b,float pb){vec3 o=mix(b,vec3(.05
    dykes. [G] Each flow is a hard band standing proud over a crumbling one, and a few of the crumbling ones are baked red.
    The bands go into the light as well as the colour, so a ledge catches the sun and shades what is under it. rk16 runs before the sun is
    worked out (g119Relink puts it there) and leaves the colour, the share of rock and the openness for ground() */
-vec3 gRk=vec3(.2);float gSv=0.,gRkA=0.,gRkAO=1.,gWet=0.,gDf=0.,gNy=1.;
+vec3 gRk=vec3(.2);float gSv=0.,gRkA=0.,gRkAO=1.,gWet=0.,gDf=0.,gNy=1.,gBr=0.;/* gNy how level the ground lies, gBr how much rock the map has there (055zzzzzzw stands no blades where that is over .43, and the ground has to say so) */
 vec3 rkCliff(G9Q vec3 w,vec3 N,float sea){vec3 an=sfW(N),b1,b2;vec4 t1=sfR3(w*vec3(.083,.06,.083),an,b1),t2=sfR3(w*.37+vec3(.31,.17,.53),an,b2);
  G9Q vec2 fr=w.xz-uG9I;float wy=w.y+length(fr)*.14+(g9f(w.xz*.045)-.5)*4.5+(g9n(w.xz*.55)-.5)*.6+(t1.a-.8)*1.4+(t2.b-.44)*.5;
  float y=wy*.3+g9n(vec2(3.7,wy*.105))*1.7,L=floor(y),f=y-L,r=g9h(vec2(L,3.7)),r2=g9h(vec2(L,9.1)),rub=.12+.26*r;
@@ -636,7 +636,7 @@ ${W === "vP" ? "void rk16(inout vec3 n){gRkAO=1.;gRkA=step(.5,vG.w);if(gRkA>.5)n
    corner of the map, which drew a fingerprint swirl (found 23 Dec 2026) */
 vec3 g9grass(G9Q vec3 w,float nr,float wetc){float pv=g9n(w.xz*.13)*.6+g9n(w.xz*.37+8.)*.4;
  /* how steep, and how near the salt: there the sward breaks up into single tufts on stony earth. [S] pictures of coast slopes on Tenerife, La Gomera and Gran Canaria (docs/research/SHORE-AND-WOOD-PLANTS.md, "The slope behind the beach") [G] how much */
- float st=1.-smoothstep(.66,.92,gNy),salt=1.-smoothstep(3.,15.,w.y-uG9Sea);
+ float st=max(1.-smoothstep(.66,.92,gNy),smoothstep(.36,.56,gBr)),salt=1.-smoothstep(3.,15.,w.y-uG9Sea);
  float dry=clamp(smoothstep(.62,.3,wetc)*.7+uG9Dry*(.35+.7*(1.-wetc))+.04+(pv-.5)*.85+.20*st+.10*salt,.08,.88);
  G9Q vec2 q=w.xz*.92+vec2(g9n(w.xz*.21+3.),g9n(w.xz*.21+29.))*.7;vec4 a=sfT(q),b=sfS(w.xz*.23+.37),t=sfS(w.zx*.57+.13);
  float dd=mix(dry,smoothstep(dry+.22,dry-.22,a.a),nr*.72);
@@ -649,10 +649,10 @@ vec3 g9grass(G9Q vec3 w,float nr,float wetc){float pv=g9n(w.xz*.13)*.6+g9n(w.xz*
  float br=smoothstep(th,th+.13,gp)*(1.-.75*a.b*nr)*mix(.62+.3*st,1.,nr);
  if(br>.01){vec4 g=sfS(w.xz*.71+.51);vec3 so=mix(vec3(.124,.098,.072),mix(vec3(.168,.112,.080),vec3(.118,.092,.074),g9n(w.xz*.29+11.)),st);so*=(.42+.6*b.b+.62*g.b);so=mix(so,vec3(.185,.170,.152)*(.45+1.1*g.b),st*smoothstep(.56,.64,g.b)*.7);c=mix(c,so*g9lit((g.rg*2.-1.)*.5),br*.9);}
  return c*g9lit((a.rg*2.-1.)*.42*nr*(1.-br)+(b.rg*2.-1.)*.3*br+(t.rg*2.-1.)*.62*fa*(1.-.5*br));}
-/* what lies under pines: a mat of last years' needles, a hand and more long, red-brown where they fell this summer and grey-brown below. [S] 5.7 cm deep in a Canary pine wood (Molina and others, 2016) [G] the colours, from pictures. Nearly nothing grows through it */
+/* what lies under pines: a mat of last years' needles, a hand and more long, pale buff from a step away, some of this summer's still red-brown. [S] 5.7 cm deep in a Canary pine wood (Molina and others, 2016) [G] the colours, from pictures. Nearly nothing grows through it */
 vec3 g9needle(G9Q vec3 w,float nr){G9Q vec2 p=w.xz+vec2(g9n(w.xz*.7+2.),g9n(w.xz*.7+31.))*.35;vec4 a=sfT(vec2(p.x*.42+p.y*.13,p.y*1.30-p.x*.40)),b=sfT(vec2(p.y*.40-p.x*.16,p.x*1.22+p.y*.49)+.37),l=sfS(w.xz*.31+.2);
  float up=step(a.b,b.b),h=max(a.b,b.b),id=mix(a.a,b.a,up);vec2 g=mix(a.rg,b.rg,up)*2.-1.;float old=g9n(w.xz*.9+3.)*.6+l.b*.4;
- vec3 c=mix(vec3(.262,.142,.074),vec3(.158,.112,.078),smoothstep(.36,.66,old));c=mix(c,vec3(.330,.216,.118),step(.80,id)*.7*nr);c*=mix(.80,.34+1.12*h,.35+.65*nr)*(.70+.6*l.b);
+ vec3 c=mix(vec3(.286,.196,.128),vec3(.205,.160,.118),smoothstep(.36,.66,old));c=mix(c,vec3(.350,.262,.178),step(.80,id)*.7*nr);c=mix(c,vec3(.250,.132,.080),step(id,.16)*.6*nr);/* pale buff from a step away, single needles red-brown and straw among them */c*=mix(.80,.34+1.12*h,.35+.65*nr)*(.70+.6*l.b);
  return c*g9lit(g*.40*nr+(l.rg*2.-1.)*.42);}
 /* the bed. [S] The shallow rock of the islands wears brown algae (Cystoseira, Padina) and pink coralline crust, and the sandy
    floors carry meadows of seagrass (Cymodocea nodosa, the sebadales). [G] the shares and the colours, kept dull: under water
@@ -705,7 +705,7 @@ vec3 ground(vec3 p,vec2 u){if(uG9On<.5){wornGate16=0.;vec3 c0=ground0(p,u);wornG
      one value per block, so read straight its rock, grit, lava and pebble patches ended in lines along the block grid */
   vec4 Aj=texture2D(uG9A,jq/float(SXF)),Bj=texture2D(uG9B,jq/float(SXF)),Cj=texture2D(uG9C,jq/float(SXF));float en=(g9n(w.xz*3.1+9.)-.5)*.2+(g9n(w.xz*8.3+23.)-.5)*.16*(.3+.7*nr);
   #define G9E(v) smoothstep(.26,.74,(v)+en)
-  c=g9grass(w,nr,B.a)*(1.-.24*(1.-smoothstep(3.2,8.6,vD)));/* near you the blades stand by themselves (055zzzzzzw) and this is what lies in shade between them. Farther off it has to look like the same field: tufts a hand wide, their tips gone to straw */
+  gBr=Bj.r*(1.-gRkA);c=g9grass(w,nr,B.a)*(1.-.24*(1.-smoothstep(3.2,8.6,vD)));/* near you the blades stand by themselves (055zzzzzzw) and this is what lies in shade between them. Farther off it has to look like the same field: tufts a hand wide, their tips gone to straw */
   {float nd=Bj.g;if(nd>.02&&sk<.5){float ne=smoothstep(.30,.62,nd+(g9n(w.xz*1.7+3.)-.5)*.46+en*.8);if(ne>.01)c=mix(c,g9needle(w,nr),ne);}}
   float rk=max(G9E(Bj.r),k>1.5&&k<2.5?.8:0.);
   c=mix(c,g9rock(w,nr,coast),rk);c=mix(c,g9picon(w,nr,smoothstep(.3,.9,g9f(w.xz*.05))),G9E(Aj.b));{float lv=G9E(Aj.a);vec4 tx=sfR(w.xz*.9);if(lv>.01)c=mix(c,g9lava(w,nr,C.r,C.a,tx),lv);}
