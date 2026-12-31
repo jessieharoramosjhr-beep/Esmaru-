@@ -70,7 +70,10 @@
       try {
         const v = e.v; v._lk16 = (v._lk16 || 0) - dt;
         if (v._lk16 <= 0 && v.path && v.pi < v.path.length - 1) { v._lk16 = .3 + (e.rnd || .5) * .12; lookAhead(e, v); }
-        const r = was.apply(this, arguments); if (e.dirx || e.dirz) giveWay(e, dt); return r;
+        const k = v.pi; let r = was.apply(this, arguments);
+        /* on reaching a square of the way they stood still for one step, a hitch at every metre: go straight on to the next */
+        if (v.pi > k && v.path && v.pi < v.path.length && !e.dirx && !e.dirz) r = was.apply(this, arguments);
+        if (e.dirx || e.dirz) giveWay(e, dt); return r;
       } catch (err) { M.err = String(err && err.message || err); return was.apply(this, arguments); }
     }; }
 
