@@ -130,8 +130,8 @@ const IB82 = { prog: null, buf: null, M: {}, q: {}, st: { inst: 0, verts: 0 } };
 function ib82Def(name, build, o) { IB82.M[name] = Object.assign({ build, buf: null, n: 0, sway: 0, H: 1, yaw: false }, o || {}); }
 function ib82Mesh(name) {
   const m = IB82.M[name]; if (m.buf) return m;
-  const s = sink82('ib'); m.build(s); const V = s.V instanceof Float32Array ? s.V : new Float32Array(s.V); m.n = V.length / 9;
-  m.buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, m.buf); gl.bufferData(gl.ARRAY_BUFFER, V, gl.STATIC_DRAW);
+  const s = sink82('ib'); m.build(s); const V = s.V; m.n = V.length / 9;
+  m.buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, m.buf); GLMEM16.points(gl, V, 9, 'f3 n3 u3', gl.STATIC_DRAW);
   /* The graphics chip has it now. Every mesh also stayed here whole, 40 MB of them on a phone, for three places that ask where its corners are (055zzzzg, 055zzzzzi, 055zzzzzz4):
      the corners alone, in two bytes a number, are a sixth of that. A corner: m.P[i], m.P[i + 1], m.P[i + 2], each times m.k. */
   let k = 1e-6; for (let i = 0; i < V.length; i += 9) k = Math.max(k, Math.abs(V[i]), Math.abs(V[i + 1]), Math.abs(V[i + 2]));

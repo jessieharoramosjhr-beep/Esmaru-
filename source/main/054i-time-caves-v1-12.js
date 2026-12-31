@@ -783,7 +783,8 @@ function tcRender112() {
   if (v.era !== 'future') try { scDraw112(sk, .09 + S.bright * .34, fn, ff, fogCol, true); } catch (e) { tcErr112('seadraw', e); }
   /* what this time adds: the still part once, the moving part every frame */
   const M = tcLight112(tcMB112()); if (v.era === 'now') tcNowDyn112(M, v, t); else if (v.era === 'past') tcPastDyn112(M, v, t); else tcFutureDyn112(M, v, t);
-  const dyn = new Float32Array(M.V); if (!TC112.dbuf) TC112.dbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, TC112.dbuf); gl.bufferData(gl.ARRAY_BUFFER, dyn, gl.DYNAMIC_DRAW);
+  if (!TC112.dyn || TC112.dyn.length < M.V.length) TC112.dyn = new Float32Array(Math.ceil(M.V.length * 1.3)); TC112.dyn.set(M.V); const dyn = TC112.dyn.subarray(0, M.V.length);   /* one list for the whole look: a new one each picture was 135 MB in six seconds (31 Dec 2026) */
+  if (!TC112.dbuf) TC112.dbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, TC112.dbuf); gl.bufferData(gl.ARRAY_BUFFER, dyn, gl.DYNAMIC_DRAW);
   const pr = hsProg(); gl.useProgram(pr.p); enableAttrs(pr.a.aPos, pr.a.aNor, pr.a.aCol, pr.a.aE);
   { const uw = gl.getUniformLocation(pr.p, 'uTmV'); if (uw) gl.uniform1f(uw, (performance.now() / 1000) % 1000); }
   gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz); gl.uniform3fv(pr.u.uSkyCol, sk.sc); gl.uniform1f(pr.u.uSkyLevel, sk.lvl); gl.uniform1f(pr.u.uAmb, amb); gl.uniform1f(pr.u.uSunF, 1);

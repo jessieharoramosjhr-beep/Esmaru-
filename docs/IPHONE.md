@@ -58,6 +58,25 @@ Jessie, 28 Dec 2026: "The offline version of the game is also not up to date lik
 - **Gap:** Apple documents no fixed time a hidden Home Screen app is kept. A crash while the game is in front sends
   no event, so the timed saves cover that case.
 
+## When the phone closes the game all the same (`055ra` BACKAGAIN16, 1.14.87)
+Jessie, 30 Dec 2026, iPhone 13: "When it kicks me out, it usually just takes me to the main title screen again." Test: `tests/back-again.cjs` (the page is really killed and opened anew).
+
+**What happens**
+- **[S]** A page that holds more than its share is ended by the phone, and Safari opens it anew by itself. A WebKit engineer names a soft limit of about 1.5 GB on an iPhone, lower on one with less memory (an iPhone 13 has 4 GB), and says a page
+  over it is only ended when something else needs the room. [WebKit bug 277848](https://bugs.webkit.org/show_bug.cgi?id=277848)
+- **[S]** What a page has on the graphics chip counts as its own. [WebKit bug 256703](https://bugs.webkit.org/show_bug.cgi?id=256703)
+- **[S]** Pages with much WebGL can be ended and opened again and again in a circle. [WebKit bug 300782](https://bugs.webkit.org/show_bug.cgi?id=300782)
+- (All three read in search results only, 31 Dec; the pages could not be opened from here. Apple publishes no number.)
+- **[G]** The page that opens is the title, so it looks as if the game had thrown one out to it. That fits what Jessie sees. It is not proven that this is what happens on their phone.
+
+**What the game does now**
+- **It opens where it last saved, and not on the title.** The heartbeat of the bug catcher (`055r`, every 4 s) tells the next page that the one before died while somebody played and looked at it; the world was saved less than half a minute before.
+  One line says why: "Your phone closed the game. You are back where it last saved."
+- **Not** when the game was left, hidden or closed by hand, after five minutes, without a save, or from the title.
+- **The second time within ten minutes** the graphics go one step down on a phone. **After the third** the title stays, so that nobody is caught in a circle.
+- **And it holds less,** so that it should come to this less often: [PERFORMANCE.md](PERFORMANCE.md), "What an iPhone holds after ten minutes".
+- `?back=0` turns it off. `HH.backAgain16` says what it did and why (`went`, `why`, `times`).
+
 ## Sound needs a touch (`055zzzB` WAKE16)
 - **[S] Audio only starts inside a gesture.** iOS Safari starts or resumes Web Audio (`AudioContext`) only inside a user
   gesture. `touchstart` is reported not to count; `touchend` and `click` do.

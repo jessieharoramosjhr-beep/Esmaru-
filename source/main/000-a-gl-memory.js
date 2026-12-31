@@ -20,6 +20,7 @@ var GLMEM16 = { on: false, stats: { answered: 0, dropped: 0, asked: 0, made: 0 }
     'enable', 'disable', 'depthMask', 'colorMask', 'depthFunc', 'blendFunc', 'blendFuncSeparate', 'blendEquation', 'blendEquationSeparate', 'blendColor', 'cullFace', 'frontFace', 'viewport', 'scissor', 'clearColor',
     'clearDepth', 'polygonOffset', 'lineWidth', 'deleteTexture', 'deleteBuffer', 'deleteFramebuffer', 'deleteRenderbuffer', 'isBuffer', 'linkProgram', 'uniform1f', 'uniform1i', 'uniform2f', 'uniform3f', 'uniform4f',
     'uniform1fv', 'uniform2fv', 'uniform3fv', 'uniform4fv', 'uniform1iv', 'uniform2i', 'uniform3i', 'uniform4i', 'uniform2iv', 'uniform3iv', 'uniform4iv', 'uniformMatrix2fv', 'uniformMatrix3fv', 'uniformMatrix4fv']) o[n] = raw(n);
+  const FL = G.FLOAT;
   const T2 = G.TEXTURE_2D, TC = G.TEXTURE_CUBE_MAP, T0 = G.TEXTURE0, AB = G.ARRAY_BUFFER, EB = G.ELEMENT_ARRAY_BUFFER;
   gl.activeTexture = function (u) { const i = u - T0; if (i === unit) { N.dropped++; return; } if (i >= 0 && i < units) unit = i; o.activeTexture(u); };
   gl.bindTexture = function (t, x) { const a = t === T2 ? t2 : tc; if (x === undefined) x = null; if (a[unit] === x) { N.dropped++; return; } o.bindTexture(t, x); if (!x || !x.dead16) a[unit] = x; };
@@ -109,7 +110,9 @@ var GLMEM16 = { on: false, stats: { answered: 0, dropped: 0, asked: 0, made: 0 }
   /* where the points of a mesh lie: a place among the attributes keeps its buffer, kind and step until it is told another, whatever program is in use (28 Dec 2026). A buffer that is deleted leaves the places that read from it */
   const most = P(G.MAX_VERTEX_ATTRIBS) || 16, pb = new Array(most).fill(null), pn = new Float64Array(most * 5), on = new Int8Array(most).fill(-1), dv = new Int32Array(most).fill(0), ptr = raw('vertexAttribPointer'), en = raw('enableVertexAttribArray'), di = raw('disableVertexAttribArray');
   gl.vertexAttribPointer = function (i, n, t, z, s, f) { if (!(i >= 0 && i < most) || !ab) return ptr(i, n, t, z, s, f); const k = i * 5; z = z ? 1 : 0;
+    const p = ab.small16; if (p !== null && p !== undefined && s !== p.from) GLMEM16.small.odd++; else if (p !== null && p !== undefined && t === FL) { const j = f >> 2; t = p.type[j]; z = p.one[j]; f = p.at[j]; s = p.to; }   /* packed small (GLMEM16.points): asked for as it was made, read as it lies there */
     if (pb[i] === ab && pn[k] === n && pn[k + 1] === t && pn[k + 2] === z && pn[k + 3] === s && pn[k + 4] === f) { N.dropped++; return; } ptr(i, n, t, !!z, s, f); pb[i] = ab; pn[k] = n; pn[k + 1] = t; pn[k + 2] = z; pn[k + 3] = s; pn[k + 4] = f; };
+  { const data = raw('bufferData'); gl.bufferData = function (t, d, u) { if (t === AB && ab && ab.small16) ab.small16 = null; data(t, d, u); }; }   /* filled anew by somebody else: as it was given */
   gl.enableVertexAttribArray = function (i) { if (on[i] === 1) { N.dropped++; return; } en(i); if (i >= 0 && i < most) on[i] = 1; };
   gl.disableVertexAttribArray = function (i) { if (on[i] === 0) { N.dropped++; return; } di(i); if (i >= 0 && i < most) on[i] = 0; };
   { const del = gl.deleteBuffer; gl.deleteBuffer = function (x) { del(x); if (x) for (let i = 0; i < most; i++) if (pb[i] === x) pb[i] = null; }; }
@@ -117,4 +120,48 @@ var GLMEM16 = { on: false, stats: { answered: 0, dropped: 0, asked: 0, made: 0 }
       if (typeof x.vertexAttribDivisorANGLE === 'function') { const d0 = x.vertexAttribDivisorANGLE.bind(x); x.vertexAttribDivisorANGLE = function (i, d) { if (i >= 0 && i < most) { if (dv[i] === d) { N.dropped++; return; } dv[i] = d; } d0(i, d); }; } } return x; }; }
   return gl;
 } };
+/* ---------- points packed small (1.14.87, work sheet 73) ----------
+   31 Dec 2026. Jessie, on an iPhone 13: "When it kicks me out, it usually just takes me to the main title screen again." Safari closes a page that holds too much and opens it anew. Half of what the
+   game held after ten minutes on the island were points: 443 MB, every number of them in four bytes, also a direction (-1 to 1) or a colour (0 to 1), which one byte can tell. And whoever sent a list made
+   a copy of it first, thrown away a moment later: 300 MB of them in the first minute.
+   GLMEM16.points(gl, lists, step, as, use): fills the buffer that is bound with `lists` (one list or several, laid one behind the other; plain or typed), `step` numbers a point, and without a copy: through one small
+   shelf that is kept. `as` says what the numbers are, group by group: f3 = three numbers as they are (places), n3 = a direction, c3 = a colour or a light, u2 = 0 to 1 finely (where in a picture; 1/65535). A group that
+   holds a number outside its range stays as it is, for that buffer: nothing is ever cut off. Whoever draws asks for the points as before (FLOAT, step * 4 bytes): vertexAttribPointer above knows how they lie.
+   `?small=0`: everything as numbers of four bytes, for a comparison. */
+GLMEM16.small = { on: !/[?&]small=0/.test(location.search), saved: 0, sent: 0, kept: 0, odd: 0 };   /* odd: somebody asked for packed points with another step; tests/gl-memory.cjs wants none */
+GLMEM16.points = (() => {
+  const ROOM = 1 << 18, shelf = new ArrayBuffer(ROOM), F = new Float32Array(shelf), I8 = new Int8Array(shelf), U8 = new Uint8Array(shelf), U16 = new Uint16Array(shelf), books = new Map(), SM = GLMEM16.small;
+  const read = as => { let g = books.get(as); if (!g) { let o = 0; g = as.split(' ').map(q => { const r = { k: q[0], n: +q.slice(1), o }; o += r.n; return r; }); books.set(as, g); } return g; };
+  const lays = new Map();   /* as + which groups had to stay: how such a point lies */
+  const lay = (G, as, stay) => { const key = as + '|' + stay; let L = lays.get(key); if (L) return L; let from = 0, to = 0; for (const g of G) from += g.n; const at = new Int32Array(from), type = new Int32Array(from), one = new Int8Array(from), kind = [];
+    G.forEach((g, i) => { const k = stay >> i & 1 ? 'f' : g.k, w = k === 'f' ? 4 : k === 'u' ? 2 : 1; kind.push(k); for (let j = 0; j < g.n; j++) { at[g.o + j] = to + j * w; type[g.o + j] = k === 'f' ? 5126 : k === 'u' ? 5123 : k === 'n' ? 5120 : 5121; one[g.o + j] = k === 'f' ? 0 : 1; } to += Math.ceil(g.n * w / 4) * 4; });
+    lays.set(key, L = { from: from * 4, to, at, type, one, kind }); return L; };
+  return function (gl, lists, step, as, use) {
+    const one = !Array.isArray(lists) || typeof lists[0] === 'number' || !lists.length, many = one ? 1 : lists.length, G = read(as), sm = SM.on && GLMEM16.on; let n = 0, stay = 0; for (let l = 0; l < many; l++) n += (one ? lists : lists[l]).length; n = n / step | 0;
+    if (!sm) stay = 0x7fffffff; else for (let i = 0; i < G.length; i++) { const g = G[i]; if (g.k === 'f') continue; const lo = g.k === 'n' ? -1.0001 : -1e-6, hi = 1.0001, a = g.o, b = g.o + g.n; let ok = true;
+      for (let l = 0; ok && l < many; l++) { const V = one ? lists : lists[l], m = V.length; for (let j = a; ok && j < b; j++) for (let p = j; p < m; p += step) { const v = V[p]; if (!(v >= lo && v <= hi)) { ok = false; break; } } } if (!ok) stay |= 1 << i; }
+    const L = lay(G, as, stay), to = L.to, size = n * to, AB = gl.ARRAY_BUFFER, single = size <= ROOM; if (!single || !size) gl.bufferData(AB, size, use);
+    const most = Math.floor(ROOM / to), W = to >> 2; let w = 0, sent = 0;
+    const flush = () => { if (!w) return; if (single) gl.bufferData(AB, U8.subarray(0, w * to), use); else gl.bufferSubData(AB, sent, U8.subarray(0, w * to)); sent += w * to; w = 0; };
+    for (let l = 0; l < many; l++) { const V = one ? lists : lists[l], m = V.length / step | 0;
+      for (let s = 0; s < m;) { const e = Math.min(m, s + most - w), c = e - s;
+        for (let i = 0; i < G.length; i++) { const g = G[i], k = L.kind[i], gn = g.n, o = g.o, at = L.at[o];
+          for (let j = 0; j < gn; j++) { let p = s * step + o + j;
+            if (k === 'f') { let q = w * W + (at >> 2) + j; for (let x = 0; x < c; x++, p += step, q += W) F[q] = V[p]; }
+            else if (k === 'n') { let q = w * to + at + j; for (let x = 0; x < c; x++, p += step, q += to) { const v = V[p] * 127; I8[q] = v < 0 ? v - .5 : v + .5; } }
+            else if (k === 'c') { let q = w * to + at + j; for (let x = 0; x < c; x++, p += step, q += to) { const v = V[p] * 255 + .5; U8[q] = v < 0 ? 0 : v > 255 ? 255 : v; } }
+            else { const H = to >> 1; let q = w * H + (at >> 1) + j; for (let x = 0; x < c; x++, p += step, q += H) { const v = V[p] * 65535 + .5; U16[q] = v < 0 ? 0 : v > 65535 ? 65535 : v; } } } }
+        s = e; w += c; if (w === most) flush(); } } flush();
+    const b = gl.getParameter(gl.ARRAY_BUFFER_BINDING); if (b && sm && to !== step * 4) b.small16 = L; SM.sent += size; SM.saved += n * step * 4 - size; if (stay) SM.kept++; return n;
+  };
+})();
+/* the order in which points make triangles, without a copy of it either */
+GLMEM16.order = (() => {
+  const ROOM = 1 << 16, U2 = new Uint16Array(ROOM), U4 = new Uint32Array(U2.buffer);
+  return function (gl, I, wide, use) {
+    const EB = gl.ELEMENT_ARRAY_BUFFER, S = wide ? U4 : U2, m = S.length, n = I.length, b = S.BYTES_PER_ELEMENT; if (I instanceof (wide ? Uint32Array : Uint16Array)) { gl.bufferData(EB, I, use); return; }
+    if (n <= m) { for (let i = 0; i < n; i++) S[i] = I[i]; gl.bufferData(EB, S.subarray(0, n), use); return; }
+    gl.bufferData(EB, n * b, use); for (let s = 0; s < n; s += m) { const c = Math.min(m, n - s); for (let i = 0; i < c; i++) S[i] = I[s + i]; gl.bufferSubData(EB, s * b, S.subarray(0, c)); }
+  };
+})();
 /* ===================== [GL MEMORY v1.16] END ===================== */
