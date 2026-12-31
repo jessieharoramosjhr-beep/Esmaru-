@@ -6,7 +6,7 @@ This is the standard for every change, by Claude or any other agent. The rules b
 
 Open [Unfinished work and agent claims](docs/unfinished-work.md) before starting and follow [the checkpoint instructions](AGENTS.md#keep-the-unfinished-work-sheet-current). Claim the task immediately. Update and push the sheet as you work, after each meaningful change, test run or blocker, and before any pause or handover. Always leave the last working state, what failed or remains untested, the branch and checkpoint, and one concrete next step. Keep the detailed handoff too. Do not wait until the task is finished.
 
-**Working on a place? Claim it on the map** (Jessie, 30 Dec 2026: "highlight the village part that you're working on, and then put it on the tracker so that if another agent starts to do the same work but on a different part of the island, they can do the same thing, like claim that part. So that they work only on that part."). The map and how to claim: [docs/place-map/README.md](docs/place-map/README.md).
+**Working on a place? Claim it on the map** (Jessie, 30 Dec 2026: "highlight the village part that you're working on, and then put it on the tracker so that if another agent starts to do the same work but on a different part of the island, they can do the same thing, like claim that part. So that they work only on that part."). The map and how to claim: [docs/place-map/README.md](docs/place-map/README.md). How a place is worked through, with the checklist, the tools and the traps: [docs/PLACE-PASS.md](docs/PLACE-PASS.md).
 
 **Every 5 minutes** (Jessie, 27 Dec 2026: "make sure to update the tracker every 5 minutes"). While you are working, your row is never older than five minutes: the time, what is done, what is running, what comes next.
 
