@@ -3,10 +3,12 @@
    terrainSupport111 use the same worn shoulders, including the turned stones. */
 HH.riverBank16 = (() => {
   const {sin, cos, PI, floor, max, min, abs, sqrt} = Math;
+  // Last value encodes the skStone texture variant in blue/green
+  // (mdSk16 in carpentry), so each rock keeps its own mineral pattern.
   const shapes = {
-    ford116a: [.489, .448, 1.045, .128, .125, .121],
-    ford116b: [.444, .472, 1.036, .156, .137, .114],
-    ford116c: [.475, .491, 1.073, .117, .120, .122]
+    ford116a: [.489, .448, 1.045, .252, .245, .8892],
+    ford116b: [.444, .472, 1.036, .282, .268, .9282],
+    ford116c: [.475, .491, 1.073, .212, .218, .9672]
   };
   // Distance from the centre in units of the two axes. Stop support
   // where the shoulder dives below the water. No invisible square corners.
@@ -24,17 +26,19 @@ HH.riverBank16 = (() => {
   }
 
   function stone(s, a, seed) {
-    const sides = 22, rings = [0, .32, .60, .75, .84, .94, 1, 1.03, .95, .86];
+    const sides = 22, rings = [0, .32, .60, .75, .84, .94, 1, 1.17, 1.32, 1.18, 1.09, 1.22, 1.11];
     const points = [];
     for (let j = 0; j < rings.length; ++j) {
       const row = [], r = rings[j];
       for (let i = 0; i < sides; ++i) {
         const t = i * 2*PI/sides, grain = hash3(i, j, seed, 934);
         const rough = sin(t*3+seed)*.038 + sin(t*5-seed)*.024 + (grain-.5)*.027;
-        const radius = r * (1 + rough * (j <= 6 ? .44 : 1));
+        const chip = sin(t*3+seed+.4*j)*.081 + cos(t*2+seed)*.127 + (grain-.5)*.15;
+        const radius = j <= 6 ? r*(1+rough*.44) : max(1.035,r*(1+chip));
         const y = j < 7 ? crown(a[2], r) + rough * r * .11 :
-          j === 7 ? .58 + rough : j === 8 ? .07 + rough : -1.08;
-        const shade = (.57 + .43 * min(1,max(0,(y-.855)*8))) * (.84+.30*grain);
+          j === 7 ? .68+chip*.48 : j === 8 ? .44+chip*.56 :
+          j === 9 ? .15+chip*.43 : j === 10 ? -.22+chip : j === 11 ? -.95+chip : -4.5;
+        const shade = (.70 + .30 * min(1,max(0,(y-.68)*4))) * (.77+.42*grain);
         row.push([cos(t)*a[0]*radius, y, sin(t)*a[1]*radius, shade]);
       }
       points.push(row);
@@ -47,7 +51,7 @@ HH.riverBank16 = (() => {
       if (!len) return;
       for (const k of [p,q,b]) {
         const f=k[3];
-        s.v(k[0], k[1], k[2], nx/len, ny/len, nz/len, [a[3]*f,a[4]*f,a[5]*f]);
+        s.v(k[0], k[1], k[2], nx/len, ny/len, nz/len, [a[3]*f,a[4]*f,a[4]*a[5]*f]);
       }
     }
     for (let j=1; j<points.length; ++j) {
@@ -126,29 +130,73 @@ HH.riverBank16 = (() => {
     if(found) for(let k=0;k<24;++k) {
       const u=x+(hash3(i,k,2,SEED)-.5)*3.4, v=z+(hash3(i,k,3,SEED)-.5)*3.4;
       const y=terrainPoint111(u,v), f=hash3(i,k,4,SEED);
-      if(y===null || y<SEA+.71 || y>SEA+1.57 || roadG[floor(u)+floor(v)*SX]) continue;
-      const rush=k<4 && a[2]>.58 && y>SEA+.99 && hash3(i,4,6,SEED)>.32;
+      if(y===null || y<SEA+.71 || y>SEA+1.72 || roadG[floor(u)+floor(v)*SX]) continue;
+      const rush=k<7 && a[2]>.55 && y>SEA+.99 && hash3(i,4,6,SEED)>.32;
       if(rush && st116FordSupport(u,v,1)!==null) continue;
       const o=(i*24+n++)*6;
       reach[o]=u; reach[o+1]=y; reach[o+2]=v;
-      reach[o+3]=rush ? .56+.57*f : .038+.136*f*f;
+      reach[o+3]=rush ? .56+.57*f : .043+.174*f*f;
       reach[o+4]=hash3(i,k,5,SEED)*6.28;
       reach[o+5]=rush ? 1 : 0;
     }
     count[i]=n;
   }
-  function fern(c) {
+  // The cliff overhangs. Root on the actual cave mesh, using exactly the
+  // points and moving sun visibility that the cave renderer already keeps.
+  const roots=new Int32Array(64);
+  let face=null, next=0, total=0;
+  // The cave mesh stops at the arch. The falling sheet outside is on the
+  // terrain mesh (rhMesh113). Sample its flanks separately, once per edit.
+  const sprays=new Float32Array(36*4);
+  let ledge=null, mark=-1, plants=0;
+  function spray(c) {
+    if(c!==ledge || mark!==worldVer) {
+      ledge=c; mark=worldVer; plants=0;
+      for(let i=0;i<36;i++) {
+        const d=-.8+hash3(i,1,18,SEED)*3.5;
+        const side=c.fallS+(i&1?1:-1)*(.88+hash3(i,2,18,SEED)*.82);
+        const x=c.mx+c.dx*d+(c.dx?0:side), z=c.mz+c.dz*d+(c.dx?side:0);
+        const y=terrainPoint111(x,z);
+        if(y===null || y<SEA+1.13 || y>c.fallTop-.8) continue;
+        const front=terrainPoint111(x-.17*c.dx,z-.17*c.dz);
+        if(front===null || front>y-.12) continue;
+        const j=plants++*4;
+        sprays[j]=x; sprays[j+1]=y; sprays[j+2]=z;
+        sprays[j+3]=.69+.5*hash3(i,4,18,SEED);
+      }
+    }
     const angle=Math.atan2(-c.dx,-c.dz);
-    for(let i=0;i<36;i++) {
-      const d=-.8+hash3(i,1,18,SEED)*3.7;
-      const side=c.fallS+(i&1?1:-1)*(.90+hash3(i,2,18,SEED)*.93);
-      const x=c.mx+c.dx*d+(c.dx?0:side), z=c.mz+c.dz*d+(c.dx?side:0);
-      const y=terrainPoint111(x,z);
-      if(y===null || y<SEA+1.10 || y>c.fallTop-.65) continue;
-      const front=terrainPoint111(x-.17*c.dx,z-.17*c.dz);
-      if(front===null || front>y-.12) continue;
-      const f=.54+.58*hash3(i,4,18,SEED);
-      ib82Add('riverFern16',x,y-.02,z,angle,f,f,f,1,1,1,sunFrac(floor(x),floor(y)+1,floor(z)),0);
+    for(let j=0;j<plants*4;j+=4) {
+      const x=sprays[j],y=sprays[j+1],z=sprays[j+2],f=sprays[j+3];
+      const sun=sunFrac(floor(x),floor(y)+1,floor(z));
+      ib82Add('riverCobble16',x,y,z,angle,.18*f,.21*f,.14*f,.35,.62,.19,sun,0);
+      ib82Add('riverFern16',x-.055*c.dx,y,z-.055*c.dz,angle,f,f,f,1,1,1,sun,0);
+    }
+  }
+  function fern(c) {
+    spray(c);
+    let pt=null;
+    for(let i=0;i<SC112.parts.length;i++) {
+      if(SC112.parts[i].c===c) {pt=SC112.parts[i];break;}
+    }
+    if(!pt || !pt.rock || !pt.U) return;
+    const U=pt.U;
+    if(face!==U) {face=U; next=total=0;}
+    const end=min(pt.nU,next+(HH.photo16 && HH.photo16.on ? pt.nU : 1200));
+    for(;next<end && total<roots.length;next++) {
+      const k=next*6, y=U[k+1];
+      if(y<SEA+1.34 || y>c.fallTop-1 || abs(U[k+4])>.61) continue;
+      const u=U[k]-c.mx, v=U[k+2]-c.mz;
+      const across=abs((c.dx?v:u)-c.fallS), depth=u*c.dx+v*c.dz;
+      if(across<.73 || across>2.85 || depth< -2.1 || depth>.18) continue;
+      if(U[k+3]*c.dx+U[k+5]*c.dz>-.5 || hash3(next,1,8,SEED)>.44) continue;
+      roots[total++]=next;
+    }
+    for(let i=0;i<total;i++) {
+      const id=roots[i], k=id*6, f=.66+.47*hash3(id,7,31,SEED);
+      const angle=Math.atan2(U[k+3],U[k+5]);
+      const sun=pt.vis ? pt.vis[id] : 0;
+      ib82Add('riverFern16',U[k],U[k+1],U[k+2],angle,f,f,f,1,1,1,sun,0);
     }
   }
   function draw() {
@@ -160,7 +208,7 @@ HH.riverBank16 = (() => {
     const c=RH113.cave;
     if(c && Math.abs(camEx-c.mx)<25 && Math.abs(camEz-c.mz)<25) fern(c);
     const low=S.quality===0, range=low?22:36;
-    let budget=4;
+    let budget=HH.photo16 && HH.photo16.on ? 96 : 4;
     for(let j=4;j<min(39,R.length-1);++j) {
       const a=R[j], dx=a[0]-camEx, dz=a[1]-camEz;
       if(dx*dx+dz*dz>(range+9)*(range+9) || !frusSphere(a[0],SEA+1,a[1],10)) continue;

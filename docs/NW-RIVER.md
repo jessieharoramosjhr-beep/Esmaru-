@@ -1,5 +1,5 @@
 # North-west river · row 100
-gameplay/northwest-river from fe9117c. Part 4 only. Flags clear. First inspect the playable banks, water and plant placement on 905357006. No play changes or tests yet.
+**Review on [PR 20](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/20)** · gameplay/northwest-river based on c489c4c. [Before and after views](../qa/nw-river/README.md). Part 4 released for follow-up. No release tag or main push.
 
 2026-12-31 23:04 UTC · Reconciled with c489c4c. Row 99 now belongs to parts 9 and 10. Studio launch retried with acorn and system Chromium. Checking fords and the river head against the spring and shore passes next.
 
@@ -24,3 +24,13 @@ Studio on the title island seeded with st116Fords, clear at 14 h. The two fresh 
 Look again at the rock. In the first version the shoulders looked cylindrical and two colours selected a non-rock material. At the downstream ford the bed is as low as y 14.4. Extend the stone below that bed. The first wider skirt folded under the rim (max difference 27 cm), corrected by keeping its radius beyond the crown. The foot surface is unchanged.
 
 2026-12-31 23:22 UTC · Studio at 4319ce8 passed all 28 centres and a 432-step Xbox axes trial both ways. Matched baseline saved. Reviewing flared stone bases and mineral shading, then checking bank visibility and the waterfall.
+
+## Result · 31 December
+
+030 uses the existing prop grid. 055zzzzzzzzv supplies a worn profile, textured rock to below the bed, matching foot placement, step sound, local wet gravel, seasonally tinted rushes that yield under a leg and hanging maidenhair. The first cliff-only sampling found zero suitable roots. The arch ends just short of the fall. Check the cave's own lit vertices and the sloped ground beside the spray separately. On 905357006 that gave 21 arch and 32 slope anchors. The waterfall still flows up.
+
+The final Studio body solver check reached every stone at all four crossings in both directions with no missed centres or page errors ([evidence](../qa/nw-river/crossings.json)). The high resolution capture stalled. See QA for the reduced settings. The final source was checked with node tests/nw-river.cjs, python3 build.py and node --check game/hollow-hearth.js. The changes were tested in the loaded Studio in stages. No full story or mobile regression, cold-start playthrough, old save playthrough or visual check on the second island. Seed 136008427 was used for the spline test only.
+
+Next review the route from dry ground to each end of each crossing under player control, inspect the thin blue gaps at the cave threshold and check the lower tube with a torch. The older entrance geometry, animals and the deep cave were not changed. Keep the project release tag and offline manifest generation for the full release checkout.
+
+2026-12-31 23:27 UTC · **Review, part 4 released.** Reworked ford stones, footing, plants and light. All four crossings passed both ways in Studio. Build and targeted tests pass. [Views](../qa/nw-river/README.md). Next check dry approaches, cave seams and the lower tube. No main release.

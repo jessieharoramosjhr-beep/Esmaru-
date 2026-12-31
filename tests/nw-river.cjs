@@ -112,3 +112,19 @@ for(const seed of [905357006,136008427]){
   assert.equal(HH.riverBank16.built,built);
   console.log('PASS · lower bank and idle cache',seed);
 }
+// Roots follow the real overhang, and the cave's light changes at that vertex.
+const cave={mx:130,mz:140,dx:0,dz:1,fallS:-4,fallTop:30};
+game.RH113.cave=cave;
+game.camEx=130; game.camEz=135;
+const face={rock:true,c:cave,nU:80,U:new Float32Array(480),vis:new Float32Array(80).fill(.63)};
+game.SC112={parts:[face]};
+for(let i=0;i<80;i++) face.U.set([i<40?127:130,19+i*.06,139.5,0,.1,-.98],6*i);
+const hits=[];
+game.ib82Add=(name,x,y,z,yaw,sx,sy,sz,r,g,b,sun)=>{if(name==='riverFern16')hits.push([x,y,z,sun])};
+game.scatterDraw82();
+assert.ok(hits.length && hits.every(([x,y,z,sun])=>x===127 && z===139.5 && Math.abs(sun-.63)<.001));
+face.vis.fill(0);
+hits.length=0;
+game.scatterDraw82();
+assert.ok(hits.length && hits.every(hit=>hit[3]===0));
+console.log('PASS · wet headwall roots and cave shadow');
