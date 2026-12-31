@@ -1,5 +1,13 @@
 # Lisuna · The Sisters | Day 2 handoff
 
+## 97 · Free on Paper · gameplay/sisters-free-on-paper
+
+Jessie requested the freed woods encounter on 31 December. Use Studio for staging and code for the playable choices. Preserve the held route.
+
+- 2026-12-31 02:45 UTC · Claimed. Read the script and original controller. Next check the choice timing, stage the offer and test both routes.
+
+## Earlier notes
+
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
 
 ## Freed version · script written 22 Dec, not built
