@@ -19,7 +19,7 @@
 
 - [Production library](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/production/README.md) and [unfinished work / active claims](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/unfinished-work.md#active-claims): recheck before starting; use the current branch's handoff.
 - [Studio guide](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/STUDIO-GUIDE.md): the shared in-game visual review, same-view before/after shots, named pose library, scene staging and saved bug moments. [Edit an existing scene](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/EDIT-A-SCENE.md) covers reversible scene overlays; [Photo and replay reference](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/PHOTO-MODE.md) distinguishes developer Studio from player Photo mode.
-- [Place claims map](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/place-map/README.md): coordinate terrain, paths, plants, houses and lighting before changing a place; character, mission and camera work keeps its own claim.
+- [Place claims map](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/place-map/README.md): coordinate terrain, paths, plants, houses and lighting before changing a place; character, mission and camera work keeps its own claim. [Place pass checklist](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/PLACE-PASS.md) and [village handoff](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/VILLAGE-PASS-HANDOFF.md) cover shared assets, physics, weather and matching before/after views.
 
 ## Original reference library
 

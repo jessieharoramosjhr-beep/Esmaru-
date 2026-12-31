@@ -2,13 +2,15 @@
 
 **Status:** grammar and vocabulary reference; new lines must be reviewed. The [full original language](../Esmaru-v1.10-Language-Brief.pdf) contains the long-form dictionaries, songs, prayers, insults, curses and examples. [Searchable text](../source-text/language.md) is provided for agents.
 
-**20 Dec 2026 · [The Sisters](STORY-SCRIPT.md)** [A] In the woodland scene Lisuna speaks only Keilan. Her English lines are writing glosses. Hesa, Tavi and the men speak Castilian. Player translations grant no extra comprehension. Review Keilan before recording. [Sources and decisions](DECISIONS.md)
+**20–31 Dec 2026 · [The Sisters](STORY-SCRIPT.md)** [A] In the original woodland scene Lisuna speaks Keilan; English lines are writing glosses. Hesa, Tavi and the men speak Castilian. Player translations grant no extra comprehension. **31 Dec:** the voiced freed version deliberately includes Lisuna trying “¿Libres?” in her own voice. Its 15 Keilan cues (25 checked sentences) and 50 Spanish cues are wired; checker readings are not literary equivalence or native-accent review. [Free on Paper](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/scripts/lisuna/day-02/the-sisters-free-on-paper/README.md) is the retake-only packet. [Sources and decisions](DECISIONS.md)
 
 ## Current dictionaries and language tools (27 Dec)
 
 [Seven dictionaries and phone PDFs](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/languages/README.md) cover Saro, Tálo, Hiromb, Keilan, Bigbaka, Vaana Nasi and Tolvaana. Use the [word, grammar and sentence checkers](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/LANGUAGE-CHECKERS.md) with English glosses; RIGHT is not author approval. Jessie wants mainland languages developed as their scenes are written. The 147 new mainland terms await her approval. The limited comparison against 12 languages is not proof of universal uniqueness. Tolvaana is Keilan–Castilian half speech, not Tavivaana. Use established sources for Yusuf’s Arabic and 1495 Castilian.
 
 ## Keilan
+
+**31 Dec:** village task 96 shipped 77 new words and 78 environmental captions, no recordings, in 1.14.96. [Village vocabulary research](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/research/VILLAGE-WORDS.md) gives derivations and words; use this and the current dictionary before coining new names for shared objects. [Handoff](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/VILLAGE-PASS-HANDOFF.md).
 
 The island's own language. Current core grammar is in KEILAN72, [source/main/011](../../../source/main/011-phase-2c-v54-the-face-scan.js), the [dictionary](../../KEILAN-DICTIONARY.md), and [checker](../../KEILAN-CHECKER.md).
 

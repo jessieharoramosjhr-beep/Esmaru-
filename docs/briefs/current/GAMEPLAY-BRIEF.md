@@ -4,6 +4,8 @@ Read together with [Game Bible](GAME-BIBLE.md), [current Story](STORY-SCRIPT.md)
 
 **20 Dec 2026 · [The Sisters](STORY-SCRIPT.md)** [G] In the gameplay branch, use Y/E to talk, then a fresh press near Hesa to reach. Crouch with B/C and use real cover. Track by sight. Holding RT/F commits to confrontation. A fresh press to fight back changes capture to death. Retry at the names. [Sources and decisions](DECISIONS.md)
 
+**31 Dec · Free on Paper:** after the first-oar choice, held or absent answer retains the original woods encounter; paying the notary selects the alternate. Both remain missable. Preserve timing, route, witnessed consequences and retry; do not reuse held-route recordings or force participation. [1.14.94 handoff](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/THE-SISTERS.md#release-11494--tasks-98-and-09) — both routes and retry passed on virtual pad, not a physical phone.
+
 ## One living island
 
 Weather and a 32-day year drive the field, coast, people and sickness. Food, water, injury, warmth, physical access, path and actual resources are part of gameplay. Death is permanent for NPCs and bodies persist; the heir may continue. Never add an isolated feature that doesn't interact with shared systems.
@@ -17,7 +19,7 @@ Weather and a 32-day year drive the field, coast, people and sickness. Food, wat
 
 ## Continue framing (30 Dec)
 
-[A] Task 90: after opening, show the saved player seated at an appropriate natural spot around the island (steps, paths, rocks); if none is near, use the ground at the saved location. Preserve the saved hour, weather, clothing, character, checkpoint and previous story decisions. Continue uses getting up and walking as loading; subtle idle movement and camera drift and a Studio preview are part of the direction. Approved and queued, not implemented beyond the existing shore-rock opening. [Current task and order](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/unfinished-work.md); [Studio guide](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/STUDIO-GUIDE.md). No forced replay of Four Doors or answered sisters’ status. Physical iPhone ejection remains under investigation (73), not a Continue outcome.
+[A] Task 90: after opening, show the saved player seated at an appropriate natural spot around the island (steps, paths, rocks); if none is near, use the ground at the saved location. Preserve the saved hour, weather, clothing, character, checkpoint and previous story decisions. Continue uses getting up and walking as loading; subtle idle movement and camera drift and a Studio preview are part of the direction. Approved; sitting implementation was undergoing virtual-pad tests on 31 Dec, not reported shipped beyond the existing shore-rock opening. [Current task and order](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/unfinished-work.md); [Studio guide](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/STUDIO-GUIDE.md). No forced replay of Four Doors or answered sisters’ status. 1.14.88 abnormal-restart recovery is live, but physical iPhone verification remains open (73); this is not the scenic Continue feature.
 
 ## Sharp tongue: kind or sharp speech, a staple
 

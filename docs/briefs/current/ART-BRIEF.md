@@ -2,7 +2,7 @@
 
 **Visual target:** lived-in, serious Atlantic colonial horror and survival; warmth of hearths against cold blue night, quiet dread, human faces and gestures, not exaggerated fantasy. Maintain the exact approved character designs. This is a design and asset source map, not a claim that all references are implemented.
 
-**20 Dec 2026 · [The Sisters](STORY-SCRIPT.md)** [G] Hesa wears her hair in a bun with a blue kirtle and apron. Tavi has loose dark waves and madder wool. Both have linen sleeves. Use the saved women and Lisuna’s fitted model under the island light. The storyboard is staging reference. [Sources and decisions](DECISIONS.md)
+**31 Dec 2026 · [The Sisters](STORY-SCRIPT.md)** [I] The recovered December 26 bodies, hair and gowns ship in 1.14.94 for both woods versions. Hesa wears blue with an apron and plaited waves, Tavi red with a low bun. This supersedes the old storyboard hair descriptions. Preserve the current cloth engine, names and likeness. The mobile setting may substitute models at distance; physical-phone review still open. [1.14.94 handoff](https://github.com/jessieharoramosjhr-beep/Esmaru-/blob/main/docs/THE-SISTERS.md#release-11494--tasks-98-and-09).
 
 ## Island
 
