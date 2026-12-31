@@ -99,7 +99,7 @@
   function ashore(isDark) {
     return isDark
       ? 'Two sisters came ashore in the hold under your name: Juana and Ana, the bill of sale says. Raiders from Lanzarote took them from some island as children; you bought them in Seville to speak to islanders for you, and kept them. On the voyage you told the crew they were your ' + (word() === 'wife' ? 'wives' : 'maids') + '.' + (word() === 'wife' ? ' Fray Tomás married nobody.' : '') + ' Nobody asked them.'
-      : 'Two sisters came ashore as free members of the company: Hesa and Tavi. Raiders from Lanzarote took them from some island as children. You bought them in Seville and paid the notary for their letters of freedom before you sailed, and hired them to interpret for wages.';
+      : 'Two sisters came ashore as free members of the company: Hesa and Tavi. Raiders from Lanzarote took them from some island as children. Gil bought Hesa in Seville. You bought Tavi to keep them together and paid the notary for both letters of freedom before you sailed. They interpret for wages.';
   }
   /* The answer given later, where the story first shows Mateo (055zzr, 055zzz6): nobody has met them yet, so what was set when the company was cast is set again. k: 'held' or 'freed' */
   function answer(k) {
@@ -137,7 +137,7 @@
     const r = recOf(e), sis = nameOf(sisterOf(w));
     return playStoryScene69({ id: 'two1125-' + w.key, actor: e, title: w.own + ' · of the islands', gesture: 'guarded',
       line: (w.key === 'hesa'
-        ? '(Her Castilian is a kitchen’s Castilian, a few words at a time.)\n\nYou paid the house in Seville, and then you paid the notary to write that we are free. I made him read it twice. He wrote the Pope in it. You bought us because we are islanders, to talk for you. We will talk for you, for wages. We will not lie for you.\n\n'
+        ? '(Her Castilian is a kitchen’s Castilian, a few words at a time.)\n\nYou paid the notary to write that we are free. I made him read it twice. He wrote the Pope in it. You hired us to talk for you. We will talk for you, for wages. We will not lie for you.\n\n'
         : '(She says something to ' + sis + ' in their own tongue first. ' + sis + ' does not translate it. Then the Castilian.)\n\nThe paper is sewn in my skirt. ' + sis + ' sewed it. She says nobody can read a paper they cannot find.\n\n') + w.taken,
       choices: [
         { id: 'witness', text: '“If anyone here questions your letter, I will stand beside you and say I paid for it.”', run: () => { r.voy1125 = dayCount || 1; F(e, 4);

@@ -1,7 +1,7 @@
 // The Sisters, Day 2. Canon, director cues and handoff in docs/THE-SISTERS.md.
 HH.sistersWood=(()=>{
   // cue, speaker, spoken Castilian (null until Keilan approval), gloss, delivery.
-  const script=[
+  const heldScript=[
     ["S01.00", "Tavi", "¡Hesa, date prisa con el agua!", "Hesa, hurry up with the water!", "shouting through tears"],
     ["S01.01", "Hesa", "¡Ya voy! ¡No te levantes!", "I’m coming! Don’t get up!", ""],
     ["S01.02", "Tavi", "¡Pues corre! ¡Que por tu culpa me van a matar!", "Then hurry! You’re going to get me killed!", ""],
@@ -45,6 +45,75 @@ HH.sistersWood=(()=>{
     ["S12.40", "Lisuna", null, "Leave them alone.", "controlled anger"],
     ["S12.41", "Crewman", "¿Qué quieres?", "What do you want?", ""],
     ["S12.42", "Tavi", "Vete. ¡Por favor!", "Go. Please!", "urgent, to Lisuna"],
+  ];
+  // Free on Paper, docs/scripts/lisuna/day-02/the-sisters-free-on-paper/dialogue.md.
+  // S07.42 is a whisper awaiting Keilan, never display the direction as dialogue.
+  const freedScript=[
+    ["S01.00", "Tavi", "¡Hesa, date prisa con el agua!", "Hesa, hurry up with the water!", "shouting through tears"],
+    ["S01.01", "Hesa", "¡Ya voy! ¡No te levantes!", "I’m coming! Don’t get up!", ""],
+    ["S01.02", "Tavi", "¡Pues corre! ¡Que ya nos estarán buscando!", "Then hurry! They’ll be looking for us by now!", ""],
+    ["S01.03", "Tavi", "Por favor. Si me ve así otra vez, me echa a la playa.", "Please. If he sees me like this again, he’ll throw me off onto the beach.", ""],
+    ["S01.04", "Lisuna", null, "Stupid foreigners.", "muttering, audible through the trees"],
+    ["S01.05", "Hesa", "¿Estúpidas?", "Stupid?", "calling back, startled and offended"],
+    ["S03.06", "Lisuna", null, "You understood me? Who are you?", ""],
+    ["S03.07", "Hesa", "Hablas keilan.", "You speak Keilan.", "almost disbelieving"],
+    ["S03.08", "Lisuna", null, "Of course I do. How do you know it?", ""],
+    ["S03.09", "Tavi", "Hesa. Vámonos.", "Hesa. Let’s go.", "low, impatient"],
+    ["S03.10", "Hesa", "Hace mucho que no se lo oigo hablar a nadie más.", "I haven’t heard anyone else speak it in so long.", ""],
+    ["S03.11", "Lisuna", null, "Where are you from?", ""],
+    ["S04.12", "Hesa", "No me acuerdo de mucho. Había montañas. Y árboles con ramas como esas.", "I don’t remember much. There were mountains. And trees with branches like those.", ""],
+    ["S04.13", "Lisuna", null, "We have those here.", ""],
+    ["S04.14", "Hesa", "El olor… las montañas. Tavi, ¿y si ya estuvimos aquí?", "The smell… the mountains. Tavi, what if we’ve been here before?", ""],
+    ["S04.15", "Lisuna", null, "Then why are you dressed like them?", ""],
+    ["S04.16", "Tavi", "Porque es lo que nos dan.", "Because it’s what they give us.", "sharp, exhausted"],
+    ["S04.17", "Lisuna", null, "You belong to them?", ""],
+    ["S04.18", "Hesa", "No. Somos libres. Hay un papel.", "No. We’re free. There’s a paper.", ""],
+    ["S04.19", "Lisuna", "¿Libres?", "Free?", "the one Castilian word, trying it in her mouth"],
+    ["S04.20", "Hesa", "Que nadie es dueño de mí.", "That nobody owns me.", ""],
+    ["S04.21", "Lisuna", null, "Then get up. Come home with me.", "as if it were the simplest thing in the world"],
+    ["S04.22", "Tavi", "Libre no es lo mismo que poder irse.", "Free isn’t the same as being able to leave.", "quietly, to Hesa, not to Lisuna"],
+    ["S06.23", "Lisuna", null, "Come. Before they get here.", "holding out her hand"],
+    ["S06.24", "Tavi", "Si te vas tú, me quedo yo con él.", "If you go, I’m the one left with him.", "not loud; she can’t get up"],
+    ["S06.25", "Lisuna", null, "Bring her. Both of you. I know where we can hide.", ""],
+    ["S06.26", "Tavi", "No puedo ni ponerme de pie.", "I can’t even stand up.", ""],
+    ["S06.27", "Lisuna", null, "You said nobody owns you!", ""],
+    ["S06.28", "Hesa", "Eso dice el papel.", "That’s what the paper says.", ""],
+    ["S05.29", "Man", "¡Juana! ¡Ana!", "Juana! Ana!", "closer, off-screen"],
+    ["S05.30", "Lisuna", null, "Those aren’t your names.", ""],
+    ["S05.31", "Tavi", "Vete. Antes de que te vean.", "Go. Before they see you.", "barely above a whisper"],
+    ["S07.32", "Tavi", "Déjame hablar a mí.", "Let me do the talking.", "to Hesa"],
+    ["S07.33", "Man", "¿Quién os ha dado permiso?", "Who gave you permission?", ""],
+    ["S07.34", "Tavi", "Nadie, señor. Estaba mala y…", "Nobody, sir. I was sick and…", ""],
+    ["S07.35", "Hesa", "No nos hace falta permiso.", "We don’t need permission.", "over her"],
+    ["S07.36", "Man", "¿Ah, no?", "Oh, no?", ""],
+    ["S07.37", "Hesa", "Somos libres. Don Álvaro pagó las cartas.", "We’re free. Don Álvaro paid for the letters.", ""],
+    ["S07.38", "Man", "Las cartas, sí. A ti te compré yo. Él compró a tu hermana.", "The letters, yes. You, I bought. He bought your sister.", ""],
+    ["S07.39", "Man", "A ver. Enséñame la tuya.", "Let’s see. Show me yours.", ""],
+    ["S07.40", "Tavi", "Están en el barco, señor.", "They’re on the ship, sir.", "too quickly"],
+    ["S07.41", "Man", "El papel dice que no eres esclava. No dice que seas castellana.", "The paper says you’re not a slave. It doesn’t say you’re Castilian.", ""],
+    ["S07.42", "Hesa", null, "…", "under her breath"],
+    ["S07.43", "Man", "En cristiano.", "In Christian.", ""],
+    ["S07.44", "Man", "Vas a ser mi mujer. Ve aprendiendo a contestarme.", "You’re going to be my wife. Start learning how to answer me.", ""],
+    ["S07.45", "Hesa", "Yo no he dicho que sí.", "I haven’t said yes.", ""],
+    ["S07.46", "Man", "Nadie te lo ha preguntado.", "Nobody asked you.", "without any anger"],
+    ["S07.47", "Hesa", "Don Álvaro no lo va a permitir.", "Don Álvaro won’t allow it.", "her last card"],
+    ["S07.48", "Man", "Don Álvaro ya lo sabe.", "Don Álvaro already knows.", "low, amused"],
+    ["S07.49", "Hesa", "¿Y qué dijo?", "What did he say?", ""],
+    ["S07.50", "Man", "Nada.", "Nothing.", ""],
+    ["S07.51", "Man", "Antes eras más callada. Me gustabas más.", "You used to be quieter. I liked you better.", ""],
+    ["S07.52", "Tavi", "Ya vamos, señor.", "We’re coming, sir.", ""],
+    ["S07.53", "Man", "Tú, lejos de la comida. A saber qué traéis de esas islas.", "You, keep away from the food. God knows what you people bring from those islands.", "to Tavi, stepping back from her"],
+    ["S08.54", "Hesa", "Podríamos subir. Con ella.", "We could go up. With her.", ""],
+    ["S08.55", "Tavi", "¿Y si allí tampoco nos quieren?", "And if they don’t want us up there either?", ""],
+    ["S09.56", "Man", "¿Quién es esa?", "Who is that?", ""],
+    ["S09.57", "Tavi", "No la conocemos, señor.", "We don’t know her, sir.", "too quickly"],
+    ["S09.58", "Man", "Pues es igual que vosotras.", "Well, she’s just like you.", "looking from Lisuna to Hesa and back"],
+    ["S09.59", "Man", "Andando.", "Move along.", ""],
+    ["S10.60", "Lisuna", null, "There’s no rope. I looked for one. Why don’t they run?", "thought, not spoken"],
+    ["S12.61", "Lisuna", null, "Leave them alone.", "controlled anger"],
+    ["S12.62", "Man", "Es mi mujer.", "She’s my wife.", "reasonable, almost amused"],
+    ["S12.63", "Hesa", "¡No lo soy!", "I am not!", ""],
+    ["S12.64", "Tavi", "Vete. ¡Por favor!", "Go. Please!", "urgent, to Lisuna"]
   ];
   function cast(){
     const pair={};
@@ -145,6 +214,9 @@ HH.sistersWood=(()=>{
     }
   }
   function run(ctx,id,w,women,road,water,L,avoid){
+    // This is the answer at the first oar, never today's legal status.
+    w.version??=typeof CAMP70!=='undefined'&&CAMP70?.ownSlaves16==='freed'?'freed':'held';
+    const free=w.version==='freed',script=free?freedScript:heldScript;
     const {seat,hand,tree,landing,watch}=w.site;
     const {hesa,tavi}=women,guard={who:'Gil'},rear={who:'Diego'};
     const at=(q,p)=>{q.x=p.x;q.y=p.y;q.z=p.z};
@@ -194,13 +266,35 @@ HH.sistersWood=(()=>{
       line=i;elapsed=0;
       const row=script[i];
       duration=row?Math.max(2.25,1.55+Math.max(row[2]?.length||0,row[3].length)*.063):0;
-      if(i===27&&dist(P,guard)<=33)w.heardNames=true;
+      if(i===(free?29:27)&&dist(P,guard)<=33)w.heardNames=true;
       if(i===5){heard();duration+=.55}
+      if(free){
+        if(i===18&&dist(P,hesa)<18)w.heardFree=true;
+        if(i===21){
+          duration+=3;
+          if(dist(P,hesa)<18){
+            w.heardComeHome=true;
+            memory(hesa,'home','She asked me to come home with her.');
+          }
+        }
+        if(i===24)show.foot(hesa);
+        if(i===25&&dist(P,tavi)<15){
+          w.askedForBoth=true;
+          memory(tavi,'both','She asked both of us. I could not stand up.');
+        }
+        if(i===28)duration+=.8;
+        if(i===31)duration+=2;
+        if(i===42)duration=1.25;
+        if(i===44&&dist(P,guard)<18)w.heardWife=true;
+        if(i===48&&dist(P,guard)<18)w.heardAlvaroKnew=true;
+        if(i===50)duration+=1.35;
+      }else{
       if(i===32)duration+=2.35; // Hesa draws breath, cannot answer.
       if(i===18)duration=1.74;
       if(i===19)duration=2.45;
       if(i===28)duration+=2;
       if(i===25)duration+=1;
+      }
       if(i===6){
         memory(hesa,'talk','She wanted to know who I was.');
         memory(tavi,'talk','She came up to us and spoke in Keilan.');
@@ -230,7 +324,7 @@ HH.sistersWood=(()=>{
     }
     function names(){
       hesa.spd=hesa.mvf=tavi.spd=tavi.mvf=0;
-      present();enter('NAMES',26);
+      grab=false;present();enter('NAMES',free?29:26);
     }
     function arrive(detected){
       w.crewArrived=true;spotted=detected;
@@ -238,7 +332,7 @@ HH.sistersWood=(()=>{
         w.exposed=true;
         if(dist(tavi,P)<10&&visible(tavi,P,1))memory(tavi,'denied','I told him we did not know her.');
       }
-      enter('ARRIVAL',detected?37:29);
+      enter('ARRIVAL',free?(detected?56:32):detected?37:29);
     }
     function moveParty(d,speed){
       onPath(guard,road,d+2,1,speed);onPath(rear,road,d+3.8,1,speed);
@@ -261,7 +355,7 @@ HH.sistersWood=(()=>{
       intercept=path(start,P,avoid);
       guard.spd=guard.mvf=rear.spd=rear.mvf=0;retreat=0;
       face(guard,P);face(rear,P);
-      enter('CONFRONT',40);
+      enter('CONFRONT',free?61:40);
     }
     function retry(){
       Object.assign(w,{encounterState:'NAMES',crewArrived:false,resume:w.safe,escortDistance:0,exposed:false});
@@ -270,6 +364,21 @@ HH.sistersWood=(()=>{
     function skip(){w.encounterState='RESOLVED';w.terminalReason='skipped';ctx.checkpoint(id)}
     function next(){
       if(line<0)return;
+      if(free){
+        switch(line){
+          case 5:return cue(-1);
+          case 22:return warning();
+          case 28:return names();
+          case 31:return arrive(alert);
+          case 53:case 59:return phase==='SPOTTED'?end('RESOLVED','spotted'):escort();
+          case 55:return end('RETURNED_MISSED','left');
+          case 60:return end('RESOLVED','camp');
+          case 64:
+            w.defeat=attack?'death':'capture';w.failures++;
+            return enter('FAILED');
+          default:return cue(line+1);
+        }
+      }
       switch(line){
         case 5:cue(-1);break;
         case 17:warning();break;
@@ -291,6 +400,29 @@ HH.sistersWood=(()=>{
         const r=dist(a,P);
         if(r>16||!visible(a,P,height))continue;
         if(r<1.65||(!cover&&look(a,P)>.23&&r<(CB.crouch?7:14)))watched=true;
+      }
+    }
+    function offer(){
+      const r=dist(P,hand),k=Math.max(0,r-.88)/r;
+      contact={x:hand.x+(P.x-hand.x)*k,z:hand.z+(P.z-hand.z)*k,y:hand.y};
+      if(coll(contact.x,contact.y+.04,contact.z,.22,1.44)||dist(contact,seat)<.48)contact=hand;
+      w.handTaken=true;grab=true;
+      memory(hesa,'hand','She held out her hand. I took it.');
+      if(visible(tavi,P,1.2))memory(tavi,'hand','I saw my sister take her hand.');
+      enter('HAND_TAKEN',23);
+    }
+    function twoSteps(){
+      const u=clamp(age/.68,0,1),v=clamp((age-.68)/.60,0,1);
+      const k=.48*u*u*(3-2*u)+.52*v*v*(3-2*v);
+      shift(hesa,hand,contact,k);
+      hesa.anim=k*Math.PI*2;
+      hesa.spd=hesa.mvf=age<1.28?Math.abs(Math.sin(Math.PI*(u+v)))*.65:0;
+      face(hesa,P);face(tavi,hesa);
+      if(line===28){
+        const back=clamp((elapsed-duration+1.1)/1.1,0,1);
+        shift(hesa,contact,hand,back);
+        hesa.mvf=hesa.spd=Math.sin(back*Math.PI)*.62;
+        hesa.anim=back*6;
       }
     }
     function startGrab(){
@@ -333,24 +465,30 @@ HH.sistersWood=(()=>{
         away=r>20?away+dt:0;
         if(away>2.65){
           for(const a of [hesa,tavi])if(visible(a,P,1.2))memory(a,'left',a===hesa?'I watched her go.':'The girl left us on the path.');
-          enter('FLEE',36);show.prompt(null);return;
+          enter('FLEE',free?54:36);show.prompt(null);return;
         }
       }
       if(phase==='FLEE'){
-        onPath(hesa,water,wet-age*3.4,-1,3.4);onPath(tavi,water,wet-age*3.4+.84,-1,3.4);
+        if(free){
+          const d=Math.min(last,age*1.22);
+          onPath(hesa,road,d,1,1.22);onPath(tavi,road,d-.76,1,1.22);
+          if(d<.76)shift(tavi,seat,hand,d/.76);
+        }else onPath(hesa,water,wet-age*3.4,-1,3.4);if(!free)onPath(tavi,water,wet-age*3.4+.84,-1,3.4);
       }
       if(phase==='ACTIVE'){
-        face(hesa,line>=12&&line<=15?tree:P);face(tavi,line===17?P:line>=12?guard:hesa);
+        face(hesa,free&&line===21&&elapsed>duration-3?(L?.gate||tree):line>=12&&line<=15?tree:P);face(tavi,line===17?P:line>=12?guard:hesa);
       }
-      if(phase==='WARNING'||phase==='GRAB_REACTION'||phase==='NAMES'){
+      if(phase==='HAND_TAKEN'||phase==='WARNING'||phase==='GRAB_REACTION'||phase==='NAMES'){
         approach=Math.max(phase==='NAMES'?2:14,approach-dt*(phase==='NAMES'?1.48:.82));
         onPath(guard,road,approach,-1,approach>2?.9:0);onPath(rear,road,approach+1.8,-1,approach>2?.9:0);
         face(hesa,P);face(tavi,guard);
         if(phase==='WARNING'){
-          const can=!w.grabAttempted&&r<=1.42&&r>.32&&Math.abs(P.y-hand.y)<.52&&look(P,hesa)>.36&&visible(P,hesa,1.14);
-          show.prompt(can?'Y / E · Take Hesa’s arm':null);
-          if(can&&tap){show.prompt(null);startGrab();return}
+          const can=!(free?w.handTaken:w.grabAttempted)&&r<=1.42&&r>(free?.65:.32)&&Math.abs(P.y-hand.y)<.52&&look(P,hesa)>.36&&visible(P,hesa,1.14);
+          show.prompt(can?(free?'Y / E · Offer your hand':'Y / E · Take Hesa’s arm'):null);
+          if(can&&tap){show.prompt(null);if(free)offer();else startGrab();return}
           if(age>=4.5){show.prompt(null);names();return}
+        }else if(free&&grab){
+          twoSteps();
         }else if(grab){
           const pull=clamp(age/.62,0,1)*clamp((2.12-age)/.53,0,1);
           shift(hesa,hand,contact,pull);shift(tavi,seat,point,clamp((age-.44)/.85,0,1)*clamp((2.19-age)/.55,0,1));
@@ -358,7 +496,7 @@ HH.sistersWood=(()=>{
           if(age>=1.46&&!w.struck){w.struck=true;show.smack()}
           if(age>=2.22){grab=false;present()}
         }else if(phase==='NAMES'){
-          face(hesa,guard);face(tavi,line===28?P:guard);
+          face(hesa,guard);face(tavi,line===(free?31:28)?P:guard);
         }
       }
       if((phase==='NAMES'||threat)&&((scanned-=dt)<=0)){
@@ -376,14 +514,15 @@ HH.sistersWood=(()=>{
           hold=rt&&open?hold+dt:0;
           if(hold>=.72){show.prompt(null);challenge();return}
           if(alert&&(!spotted||phase==='FOLLOWING')){
-            if(following){w.spotted=true;distance=Math.min(distance,last);face(rear,P);enter('SPOTTED',37);return}
+            if(following){w.spotted=true;distance=Math.min(distance,last);face(rear,P);enter('SPOTTED',free?56:37);return}
             arrive(true);return;
           }
         }
       }
       if(phase==='ARRIVAL'){
         face(guard,spotted?P:hesa);face(hesa,guard);face(tavi,guard);
-        if(line===34&&!w.exposed&&!w.grabAttempted)memory(tavi,'listened','I told her to go. She did not try to take us.');
+        if(free&&line===53)face(guard,tavi);
+        if(!free&&line===34&&!w.exposed&&!w.grabAttempted)memory(tavi,'listened','I told her to go. She did not try to take us.');
       }
       if(following){
         distance=Math.min(last-3.8,distance+dt*(age<1.3?.84:1.61));
@@ -405,6 +544,7 @@ HH.sistersWood=(()=>{
           if(distance>=last-3.8){
             retreat+=dt;
             if(canSee&&dist(P,watch)<16&&visible(P,watch,1.18)){
+              if(free){w.sawNoRope=true;w.sleepSite=watch;enter('DISCOVERED',60);return}
               w.holding=true;enter('DISCOVERED');show.clue('They keep them by the watch.');return;
             }
             if(retreat>10)end('RESOLVED',w.camp?'camp':'lost');
@@ -417,11 +557,11 @@ HH.sistersWood=(()=>{
         show.prompt(near?'Hold RT / F · Confront':null);
         hold=near&&rt?hold+dt:0;
         if(hold>=.72){show.prompt(null);challenge();return}
-        if(age>4.5){end('RESOLVED','spotted');return}
+        if(!free&&age>4.5){end('RESOLVED','spotted');return}
       }
-      if(phase==='DISCOVERED'&&age>3.8){end('RESOLVED','holding');return}
+      if(!free&&phase==='DISCOVERED'&&age>3.8){end('RESOLVED','holding');return}
       if(phase==='CONFRONT'){
-        if(line>40&&intercept?.length>1){
+        if(line>(free?61:40)&&intercept?.length>1){
           const stop=intercept.length-1-.76;
           const previous=closing;
           closing=Math.min(stop,closing+dt*(attack?2.35:1.72));
@@ -464,16 +604,18 @@ HH.sistersWood=(()=>{
     else if(old==='ESCORT'||old==='FOLLOWING'||old==='DISCOVERED'||old==='SPOTTED'){
       distance=w.escortDistance||0;phase=old;moveParty(distance,0);
       if(old==='FOLLOWING')show.follow();
-    }else if(old==='FLEE'){phase=old;cue(36)}
-    else if(old!=='DORMANT'){phase=w.encounterState='NAMES';approach=Math.min(last,14);cue(26)}
+      if(free&&old==='DISCOVERED')cue(60);
+      if(free&&old==='SPOTTED')cue(56);
+    }else if(old==='FLEE'){phase=old;cue(free?54:36)}
+    else if(old!=='DORMANT'){phase=w.encounterState='NAMES';approach=Math.min(last,14);cue(free?29:26)}
     const start=(id==='spring'?L?.gate:L?.dara)||P;
     const bearing=Math.atan2(hand.x-start.x,hand.z-start.z);
     const dir=['south','southeast','east','northeast','north','northwest','west','southwest'][(Math.round(bearing*4/Math.PI)+8)%8];
     const hint='My dragon tree is to the '+dir+'. I still have time.';
     function draw(h){if(!closed&&dist(P,hesa)<40)show.draw(h,phase,line,age,elapsed,duration,grab,attack)}
-    function trace(){return {phase,line,age,elapsed,approach,distance,canSee,watched,blocked,grab,hesa:[hesa.x,hesa.y,hesa.z],guard:[guard.x,guard.y,guard.z],shot:show.shot,score:show.score}}
+    function trace(){return {version:w.version,phase,line,age,elapsed,approach,distance,canSee,watched,blocked,grab,hesa:[hesa.x,hesa.y,hesa.z],guard:[guard.x,guard.y,guard.z],shot:show.shot,score:show.score}}
     return {from,busy,tick,draw,close,trace,retry,skip,hint};
   }
-  return {script,cast,path,locate,start,trace:()=>active?.trace(),cancel:()=>active?.close(),get quiet(){return !!active?.busy()}};
+  return {script:heldScript,freedScript,cast,path,locate,start,trace:()=>active?.trace(),cancel:()=>active?.close(),get quiet(){return !!active?.busy()}};
 
 })();

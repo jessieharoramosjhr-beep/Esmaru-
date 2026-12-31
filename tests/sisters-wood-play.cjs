@@ -4,7 +4,7 @@
 // DEVICE=iphone takes the other fold branch with reduced motion and no grab.
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const {chromium}=require('playwright'),pad=require('./xbox-pad.cjs');
-const root=path.resolve('game'),OUT='qa/sisters-wood';
+const root=path.resolve('game'),freed=process.env.SISTERS!=='held',OUT=freed?'qa/sisters-free':'qa/sisters-wood';
 const server=http.createServer((req,res)=>{
   const f=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
   if(!f.startsWith(root+path.sep)){res.writeHead(403);return res.end()}
@@ -35,7 +35,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     await ctx.addInitScript(v=>{window.__seed=v},Number(process.env.ISLAND_SEED||905357006));
     await ctx.addInitScript(()=>{
       window.__HH_TEST=1;
-      localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:true,dist:0,quality:1,reduce:false,music:true,captions:true}));
+      localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,dist:0,quality:1,reduce:false,music:true,captions:true}));
       const id=setInterval(()=>{if(window.__fix111){clearInterval(id);__fix111.ev('const originalRender=render;render=function(){if(window.__paint){window.__paint=false;originalRender()}}')}},10);
       const hook=setInterval(()=>{
         if(!window.__fix111)return;
@@ -80,12 +80,14 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     const base={told:false,bread:false,knocked:true,noise:1,warning:'silent',lamp:'dark',trust:false,cord:'wrist',post:'guard',listen:'heard',sawCloth:true};
     const kept={...base,foldKnock:true,fold:'kept'},told={...base,foldKnock:false,fold:'told',account:'seen'};
     const leg=ios?'dusk':'spring',story=ios?told:kept;
+    story.prep16={leg,tod:.46};
     await ev(`(()=>{
       HH.firstNight.stage(${JSON.stringify({pending:true,leg,story})});
     })()`);
-    assert.ok(await pad.choose(page,'^No','#screen'));
+    assert.ok(await pad.choose(page,freed?'^No':'^Yes','#screen'));
     await page.waitForSelector('#lisunaNight',{state:'attached',timeout:150000});
     await page.waitForFunction(()=>window.__fix111&&__fix111.ev('!!HH.sistersWood.trace()'),null,{timeout:150000});
+    console.log('playing',await ev('HH.sistersWood.trace().version'));
     const wood='HH.lisunaDays.live().story.wood';
     const state=()=>J('HH.sistersWood.trace()||null');
     const wait=async(test,rate=6)=>{
@@ -100,6 +102,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       Object.assign(P,{x,z,y:groundY(x|0,z|0)+1.02,vx:0,vy:0,vz:0,pitch:-.18,yaw:c117Yaw(a.x-x,a.z-z)});
     })()`);
     console.log('site',await J(wood+'.site'));
+    assert.equal((await state()).version,freed?'freed':'held');
     await mark(-3,0);
     await wait('s.line===0',1);
     await shot('S01');
@@ -112,19 +115,23 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     await wait('s.line===7&&s.elapsed>.57');await shot('S04-hesa');
     await wait('s.line===12&&s.elapsed>1.1');await shot('S04-tree');
     await wait('s.line===17&&s.elapsed>.68');await shot('S04-tavi');
+    if(freed){
+      await wait('s.line===18&&s.elapsed>.65');await shot('paper');
+      await wait('s.line===21&&s.elapsed>1');await shot('home');
+    }
     await wait('s.phase==="WARNING"');
     if(!ios){
       await press(pad.Y);
       await wait('s.grab&&s.age>1.26',1);await shot('S06');
       await press(pad.Y);
     }
-    await wait('s.line===26');
-    assert.equal(await ev(wood+'.grabAttempted'),!ios);
-    if(!ios)assert.equal(await ev(wood+'.struck'),true);
+    await wait(freed?'s.line===29':'s.line===26');
+    assert.equal(!!await ev(wood+(freed?'.handTaken':'.grabAttempted')),!ios);
+    if(!ios)assert.equal(!!await ev(wood+'.struck'),!freed);
     await mark(-6,0);await press(pad.B);
     await wait('s.phase==="ARRIVAL"');
     await shot('S07');
-    await wait('s.phase==="ESCORT"',2);
+    await wait('s.phase==="ESCORT"',freed?8:2);
     // Follow the departing line on the open side of the tree. Walking
     // directly into the trunk rightly breaks sight and loses this trail.
     await press(pad.B);
@@ -147,7 +154,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     console.log('challenge',await state(),await page.locator('#wood16').innerText());
     await page.evaluate(()=>__padDown(7,true));
     await wait('s.phase==="CONFRONT"',1);await page.evaluate(()=>__padDown(7,false));
-    await wait('s.line===40&&s.elapsed>.82',1);await shot('S12');
+    await wait(freed?'s.line===61&&s.elapsed>.82':'s.line===40&&s.elapsed>.82',1);await shot('S12');
     if(!ios)await press(7);
     await page.evaluate(()=>window.__rate=5);
     await page.waitForSelector('#lisunaNight:not([hidden])',{timeout:24000});
@@ -157,6 +164,6 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     assert.equal((await state()).hesa[0],await ev(wood+'.site.hand.x'));
     assert.equal(await page.locator('#wood16').count(),1);
     assert.deepEqual(errors,[]);
-    console.log('PASS',leg,ios?'no grab + capture':'grab + death','retry',await state());
+    console.log('PASS',leg,ios?'no contact + capture':'contact + death','retry',await state());
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>{clearTimeout(kill);server.close()});

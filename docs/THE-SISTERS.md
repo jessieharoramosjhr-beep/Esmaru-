@@ -6,6 +6,8 @@ Jessie requested the freed woods encounter on 31 December. Use Studio for stagin
 
 - 2026-12-31 02:45 UTC · Claimed. Read the script and original controller. Next check the choice timing, stage the offer and test both routes.
 
+- 2026-12-31 02:49 UTC · Both scripts routed from the first-oar answer. Studio built S06 blocking, render pending. Build, syntax and sisters-wood simulations pass on both routes. Next run the browser pad, check the hand and camp, and add individual memories. No recorded dialogue found.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.

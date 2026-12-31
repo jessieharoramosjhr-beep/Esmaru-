@@ -100,6 +100,9 @@ HH.woodStage=(()=>{
     return {effect,music,tick,close,get score(){return current}};
   }
   function stage(ctx,w,H,T,G,R,script){
+    const free=w.version==='freed';
+    // Reuse the existing camera solves, remap only the matching beats.
+    const angles={6:6,7:7,10:10,12:12,15:15,18:7,19:10,21:7,22:17,23:18,24:17,28:18,61:40};
     const sound=mix(ctx.island),ui=document.createElement('div');
     const root=ctx.el('nav').closest('#lisunaNight').parentElement;
     ui.id='wood16';
@@ -126,13 +129,19 @@ HH.woodStage=(()=>{
       shot=null;cut=false;lensWeight=0;sub.hidden=true;
       const row=script[i];
       if(row){
-        name.textContent=row[1]+(row[2]?' · Castilian':' · Keilan');
+        name.textContent=free&&i===60?'Lisuna':row[1]+(row[2]?' · Castilian':' · Keilan');
         words.textContent=row[2]||row[3];gloss.textContent=S.captions===false?'':row[2]?row[3]:'';
         sub.hidden=false;
       }
       if(i===1)sound.effect('water-hand',H,.51,14);
       if(i===7)sound.music('Hesa',17.8);
       if(i===12)sound.music('Tavi',6.4,.19);
+      if(free){
+        if(i===23)sound.effect('swish',H,.22);
+        if(i===29||i===54||i===56)sound.music();
+        if(i===61)sound.music('danger',10,.26);
+        return;
+      }
       if(i===0)HH.lisunaVoice?.warm(["hurt_minor"]);
       if(i===18)sound.effect('swish',H,.35);
       if(i===26||i===36||i===37)sound.music();
@@ -142,8 +151,9 @@ HH.woodStage=(()=>{
     function tick(dt,i,t,len,phase){
       low.hidden=!navigator.maxTouchPoints||phase==='CONFRONT';
       if(i>=0){
-        const a=i===26||script[i][1]==='Crewman'?G:script[i][1]==='Lisuna'?P:script[i][1]==='Hesa'?H:T;
-        sub.hidden=Math.hypot(a.x-P.x,a.z-P.z)>(i===26?33:24)||t>len-(i===32?2.25:i===28?1.9:.27);
+        const a=(free?script[i][1]==='Man':i===26||script[i][1]==='Crewman')?G:script[i][1]==='Lisuna'?P:script[i][1]==='Hesa'?H:T;
+        sub.hidden=Math.hypot(a.x-P.x,a.z-P.z)>(i===(free?29:26)?33:24)||
+          t>len-(free?(i===21?3:i===31?1.9:i===28?.8:i===50?1.35:.27):(i===32?2.25:i===28?1.9:.27));
       }
       sound.tick(dt,!sub.hidden);
     }
@@ -154,11 +164,11 @@ HH.woodStage=(()=>{
       const q=reverse?P:i===17?T:i===40?G:H;
       const yaw=q===G?c117Yaw(P.x-G.x,P.z-G.z):c117Yaw(P.x-H.x,P.z-H.z);
       const mx=wide?(H.x+T.x+P.x)/3:q.x,mz=wide?(H.z+T.z+P.z)/3:q.z;
-      const height=q.y+(wide?(i===12?1.76:1.02):q===T?1.20:1.35);
+      const height=q.y+(wide?(i===12?1.76:free&&grab?.94:1.02):q===T?1.20:1.35);
       const ranges=q===G?[1.38,1.75,2.1]:q===T?[1.8,2.35,3.1]:[wide?(grab?2.38:3.45):1.54];
       const axis=reverse?Math.PI-.64:wide?1.23:q===T?.12:.46;
       for(const range of ranges)for(const turn of [0,.28,-.28,.54,-.42,.82,-.76,1.18,-1.14]){
-        const a=yaw+axis+turn,x=mx-Math.sin(a)*range,z=mz-Math.cos(a)*range,y=q.y+(grab?1.29:1.47);
+        const a=yaw+axis+turn,x=mx-Math.sin(a)*range,z=mz-Math.cos(a)*range,y=q.y+(grab?(free?1.14:1.29):1.47);
         // A close actor can be inside a plant's visual envelope. Check
         // the near corridor and the voxel line all the way to her face.
         const f=q===T?.55:1;
@@ -190,40 +200,53 @@ HH.woodStage=(()=>{
       if(u<1&&(coll(x,y,z,.09,.11)||lisunaLensRoom(x,y,z)<0))return;
       l.x=x;l.y=y;l.z=z;l.yaw+=angle(a.yaw-l.yaw+clamp(angle(P.yaw-pan),-.37,.37))*u;
       l.pitch+=(a.pitch-l.pitch+clamp(P.pitch-tilt,-.23,.23))*u;
-      fov=i===6||i===12?44:i===18?41:31;lensWeight=u;
+      fov=i===6||i===12?44:i===18?(free?43:41):31;lensWeight=u;
       if(Math.hypot(x-P.x,z-P.z)>.55)player.eyes16=false;
     }
     function draw(h,phase,i,age,t,len,grab,attack){
       let player;
       for(const a of C117.cast)if(a.who==='Lisuna'){player=a;break}
-      direct(h,player,i,t,len);
-      const talking=script[i]?.[1],rise=phase==='WARNING'||phase==='NAMES'||phase==='GRAB_REACTION'||w.crewArrived;
+      direct(h,player,free?angles[i]:i,t,len);
+      const talking=script[i]?.[1],rise=phase==='HAND_TAKEN'||phase==='WARNING'||phase==='NAMES'||phase==='GRAB_REACTION'||w.crewArrived;
       const sick=phase==='DORMANT'||phase==='AMBIENT',walking=phase==='FLEE'||phase==='ESCORT'||phase==='FOLLOWING'||phase==='CONFRONT'||phase==='DISCOVERED'||phase==='SPOTTED';
       const sway=Math.sin(unit(t/Math.max(.01,len))*Math.PI);
-      H.pose=H.mvf?null:grab?'stumbleWood':w.crewArrived?'muteWood':i>=12&&i<=15?'crownWood':'watch';
-      H.k=grab?Math.sin(unit(age/2.2)*Math.PI):i===32?sway:i===12?ease(t):i===13||i===14?1:i===15?1-ease(t):0;
-      T.pose=walking?'sleeveWood':grab?'fendWood':rise?'sleeveWood':sick?'sickWood':'drinkWood';
+      H.pose=H.mvf?null:grab&&!free?'stumbleWood':w.crewArrived&&(!free||i>=50)?'muteWood':i>=12&&i<=15?'crownWood':'watch';
+      H.k=grab&&!free?Math.sin(unit(age/2.2)*Math.PI):i===32?sway:i===12?ease(t):i===13||i===14?1:i===15?1-ease(t):0;
+      T.pose=free&&!walking&&phase!=='NAMES'&&!w.crewArrived&&i>=18?'sickWood':walking?'sleeveWood':grab?'fendWood':rise?'sleeveWood':sick?'sickWood':'drinkWood';
       T.k=walking||rise?grab?ease((age-1.14)/.33)*ease((1.76-age)/.28):1:sick?(i===3?sway:.2):i===17?0:.72+.18*sway;
       H.held=sick?cup:null;T.held=!sick&&!rise&&!walking?cup:null;
+      if(free&&i===18)T.held=null;
       if(player){
-        player.talk=talking==='Lisuna'&&!sub.hidden;
-        if(phase==='CONFRONT'&&i===42){
+        player.talk=!(free&&i===60)&&talking==='Lisuna'&&!sub.hidden;
+        if(phase==='CONFRONT'&&i===(free?64:42)){
           player.pose=attack?'fendWood':'reachWood';
           player.k=attack?sway:.34;
         }
-        if(grab){grip.u=unit(age/1.55);player.grip16=grip;player.pose=age<1.48?'reachWood':'stagger16';player.k=age<1.48?ease(age/.4):ease((2.19-age)/.7)}
+        if(free&&grab){
+          // One shared target. Hesa opens her hand first, then Lisuna.
+          const release=i===28?ease((t-len+1.4)/.5):0;
+          const offer=ease(age/.42)*(1-(i===28?ease((t-len+1)/.65):0));
+          const take=ease((age-.3)/.85)*(1-release);
+          const x=(P.x+H.x)*.5,y=(P.y+H.y)*.5+1.02,z=(P.z+H.z)*.5;
+          const reach=HH.reach16;
+          reach.hand(player.dna,1,x,y,z,offer);
+          reach.hand(H.dna,0,x,y+.032,z,take);
+          reach.fingers(player.dna,1,'open','clasp',take);
+          reach.fingers(H.dna,0,'open','clasp',take);
+        }else if(grab){grip.u=unit(age/1.55);player.grip16=grip;player.pose=age<1.48?'reachWood':'stagger16';player.k=age<1.48?ease(age/.4):ease((2.19-age)/.7)}
       }
       H.talk=talking==='Hesa'&&!sub.hidden;T.talk=talking==='Tavi'&&!sub.hidden;
       // Captured fear tightens Hesa's expression before she goes quiet.
       // Leave jaw and lips to the speaking rig on voiced beats.
       HH.encounterTakes.face(H,rise?'scared':i===5?'mad':'sad',age,rise?.86:.43,0);
-      HH.encounterTakes.face(T,grab||i===17?'mad':sick?'sad':'scared',age+.79,sick?.72:.63,0);
+      HH.encounterTakes.face(T,(!free&&grab)||i===17?'mad':sick?'sad':'scared',age+.79,sick?.72:.63,0);
       if(player&&!player.eyes16)HH.encounterTakes.face(player,i===25?'sad':'mad',age,.38,0);
       C117.hid.push(H.e,T.e);C117.cast.push(H,T);
-      if(phase==='WARNING'||phase==='NAMES'||phase==='GRAB_REACTION'||w.crewArrived){
-        G.talk=talking==='Crewman'||talking==='Man';
-        G.pose=G.mvf?null:phase==='CONFRONT'?'reachWood':'watch';G.k=i===42?ease(t/.68):attack?.55:.18;
+      if(phase==='HAND_TAKEN'||phase==='WARNING'||phase==='NAMES'||phase==='GRAB_REACTION'||w.crewArrived){
+        G.talk=!sub.hidden&&(talking==='Crewman'||talking==='Man');
+        G.pose=G.mvf?null:phase==='CONFRONT'?'reachWood':'watch';G.k=i===(free?64:42)?ease(t/.68):attack?.55:.18;
         G.held=phase==='CONFRONT'?blade:null;
+        if(free&&(phase==='DISCOVERED'||phase==='FLEE'))return;
         c117Cast('Gil',G.x,G.y,G.z,G.yaw,G.pose,G);
         c117Cast('Diego',R.x,R.y,R.z,R.yaw,R.mvf?null:'watch',R);
       }
