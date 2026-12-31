@@ -54,6 +54,8 @@ Studio can record, drop or batch-attach voice files. In source/studio/07-scene.j
 
 - 2026-12-31 18:08 UTC · 9adaa3a1. The live reach and paper shots drew both sisters, both hairstyles and both gowns, including Tavi seated in red. Saved the call, paper and hand pictures in qa/sisters-free. Continue through pursuit, retry and the lab.
 
+- 2026-12-31 18:10 UTC · d50fb5c1. Voiced freed controller run passed contact, concealment, follow, confrontation, death and retry on the weather build. Added the last three pictures. See [both sisters](../qa/sisters-free/S12.png) and [the offer](../qa/sisters-free/S06.png). Character lab running, held route queued.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
