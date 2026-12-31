@@ -64,6 +64,8 @@ Studio can record, drop or batch-attach voice files. In source/studio/07-scene.j
 
 - 2026-12-31 18:25 UTC · 2482d0ef. The neutral arm rerun passed at 8.6 and 12.1 degrees for Hesa and 6.1 and 10.4 for Tavi. Distance fallback, simulated phone release and reload, and page checks passed. Seated close-ups running, then the remaining regression queue.
 
+- 2026-12-31 18:28 UTC · d30af188. Both [seated views](../qa/sisters-look/10-seated.jpg) now cover the knees. Both model checks, neutral arms and page checks passed again. The earlier lab failure is resolved. Smooth Frame and Dragon Tree next.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
