@@ -10,3 +10,5 @@ Row 96's spring uses a supported surface, damp stone, spray vegetation and audib
 Frame questions 1–10, before implementation. Use the existing incremental prop builder for three reusable ford shapes. Limit nearby scatter to the stream, gate it on terrain changes and camera distance, reuse buffers, and keep ordinary movement free of new allocations. No graphics readback, shared clock changes or render-time physics. Stable placement in reflection and on pause. Measure support and placement cost and inspect matched shots before review.
 
 2026-12-31 23:06 UTC · Reviewed 96 and 97, recorded sources for wet rock and maidenhair. Found square support beyond visible ford rims. Studio loading for baseline. Next verify the actual prop heights, then share one profile between drawing and support.
+
+2026-12-31 23:10 UTC · Studio loaded on 905357006. st116Fords produced 3, 10, 5 and 10 stones at 135/135, 121/120, 110/103 and 109/77. Capturing baseline. Shared mesh and support draft syntax checked outside live source. Next inspect first shot and exercise the new surfaces.
