@@ -16,3 +16,11 @@ Frame questions 1–10, before implementation. Use the existing incremental prop
 2026-12-31 23:14 UTC · Four brief leads added. First full-size capture stalled and was stopped, smaller Studio retry loading. In isolated draft tests the rim gap failed at 5.6 cm. Reduced upper roughness, now 3.1 cm worst with real hash. All three meshes finite, moveBody crossed flat trial bed 400 steps. Next compare in-game shots and integrate the tested draft.
 
 2026-12-31 23:18 UTC · River source and bundle built and checked in a separate build directory while Studio holds the unchanged island for comparison. Mesh, foot rig, moveBody and two spline tests passed. First photo shows tiered stones but missing bank chunks. Waiting for the head and mouth, then verify the new profile in Studio and sync checkout.
+
+## First in-game results · 4319ce8
+
+Studio on the title island seeded with st116Fords, clear at 14 h. The two fresh 420 px baseline views needed a second exposure after terrain chunks loaded. All 28 prop centres matched terrainSupport111. The ten-stone crossing at 109,77 passed 432 body solver steps with the virtual Xbox stick axes in both directions (tests/nw-river-pad.cjs, Studio --page). This checks deadzone and physics directly, outside the story input loop. No page, photo or carpentry error. 10,000 point queries took 5.9 ms in one run. [Pad](../qa/nw-river/pad.json) · [Support](../qa/nw-river/support.json).
+
+Look again at the rock. In the first version the shoulders looked cylindrical and two colours selected a non-rock material. At the downstream ford the bed is as low as y 14.4. Extend the stone below that bed. The first wider skirt folded under the rim (max difference 27 cm), corrected by keeping its radius beyond the crown. The foot surface is unchanged.
+
+2026-12-31 23:22 UTC · Studio at 4319ce8 passed all 28 centres and a 432-step Xbox axes trial both ways. Matched baseline saved. Reviewing flared stone bases and mineral shading, then checking bank visibility and the waterfall.
