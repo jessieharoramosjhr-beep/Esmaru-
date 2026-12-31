@@ -78,6 +78,8 @@ Studio can record, drop or batch-attach voice files. In source/studio/07-scene.j
 
 - 2026-12-31 18:50 UTC · 9e0439ed. Integrated 600df056 with the shoreline claim and village movement intact. 1.14.94 builds, both role checks, six Studio lines, 65 voices, both woods routes and old saves pass. Dragon Tree is testing its near model, then story regressions.
 
+- 2026-12-31 18:54 UTC · 8bb23d98. All six tree shots, seven approach directions, 33 nearby collisions and strips passed. Low graphics draw distance was 15.3 m, below the desktop assertion. Retesting built at default quality. Restored the missing validation directory for the audio report. Story choice in progress.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
