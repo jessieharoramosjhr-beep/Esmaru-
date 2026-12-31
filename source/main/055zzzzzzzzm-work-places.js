@@ -159,7 +159,7 @@ HH.work16 = (() => {
         for (let i = 0; i < 16; i++) { const x = -.80 + rnd(i, 115, sd) * 1.56, w = .05 + rnd(i, 116) * .06; rock(s, x, b(x) + min(4, floor(hgt(x) / CH)) * CH + w * .22, (rnd(i, 117) - .5) * .16, w * 1.2, w * .8, w, i * 13 + sd, .95, { seg: 6, ring: 4 }); }
         strew(s, g, 16, -.9, .95, -.50, .60, (i, x, y, z, a, c) => { if (abs(z) < .26) return; const r = .018 + c * .03; rock(s, x, y + r * .3, z, r * 2, r * 1.3, r * 1.8, i + sd, .95, { seg: 6, ring: 4 }); });
       },
-      solid: g => [[-.46, .82, .76], [.12, .34, .56], [.45, .32, .33], [.73, .26, .16]].map(([x, w, h]) => { const b = g(x, 0) - .5, t = h > .5 ? knee(g, x, 0, .6, g(x, 0) + h) : g(x, 0) + h; return { k: 'box', s: [w, t - b, .45], p: [x, (t + b) / 2, 0] }; })   /* over the low end one steps */
+      solid: g => [[-.46, .82, .76], [.12, .34, .56], [.45, .32, .33], [.73, .26, .16]].map(([x, w, h]) => { const b = g(x, 0) - .5, t = h > .5 ? knee(g, x, 0, .6, max(g(x, 0) + h, h < .6 ? g(.45, 0) + .33 + .56 : 0)) : g(x, 0) + h; return { k: 'box', s: [w, t - b, .45], p: [x, (t + b) / 2, 0] }; })   /* over the low end one steps; its courses are a stair, so the one after the low end is a stop from there as well, or the help that finds a way past a thing walks her up it and over */
     },
     /* herbs smouldering in a clay bowl on three stones, to smoke a doorway clean */
     smoke81: {
