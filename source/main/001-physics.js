@@ -98,6 +98,8 @@ function moveBody(e,dx,dy,dz,hw,h){
         const crag=terrain&&wasSupported&&dy<=0&&WALK111.rock&&WALK111.rock(Math.floor(e.x),Math.floor(e.z)),edge=crag?terrainSupport111(e.x,e.z,hw):null;
         if(crag&&edge!==null&&edge>e.y){const on=axis==='x'?terrainSupport111(e.x+Math.sign(d)*.35,e.z,hw):terrainSupport111(e.x,e.z+Math.sign(d)*.35,hw);
           if(edge-e.y<=WALK111.kerb&&(on===null||on-edge<=.3)&&!bodyBlocked111(e.x,edge+WALK111.skin,e.z,hw,h,true)){e.y=edge+WALK111.skin;e.onGround=true;continue;}
+          // Somebody who already stands in the rock (it was built round them, an old save) walks out of it as if it were not there, never further in.
+          const at=e[axis];e[axis]=before;const in0=terrainSupport111(e.x,e.z,hw),held=in0>y0+.002&&edge<=in0+.02;e[axis]=at;if(held){WALK111.off=true;const free=!bodyBlocked111(e.x,y0,e.z,hw,h,true);WALK111.off=false;if(free){e.y=y0;e.onGround=true;continue;}}
           e.y=y0;e[axis]=before;if(axis==='x'){e.hitX=true;e.vx=0}else{e.hitZ=true;e.vz=0}continue;}
         const low=e.y,rise=terrain&&wasSupported&&dy<=0?Math.floor(low)+1-low:1;   // from where the slope has put the feet by now
         if(rise<=WALK111.kerb&&!bodyBlocked111(e.x,low+rise+WALK111.skin,e.z,hw,h,true)){e.y=low+rise+WALK111.skin;e.onGround=true;continue;}
