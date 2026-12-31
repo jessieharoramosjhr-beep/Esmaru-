@@ -65,9 +65,11 @@ In the studio: **Scene builder**. Open the kept scene, drag moments on the time 
 ## Into the game
 1. `--keep name`, or in the studio **For the game** (that file has the voices inside), and commit `game/studio/scenes/name.json`.
 2. In the mission: `await HH.studio16.play('name')`, or with `{ place: { x, z, yaw } }` to have it somewhere else. It plays for every player; the studio itself stays shut for them (`tests/new-scene.cjs`).
-   - The last picture of the game stays until everybody of the scene is there in their own body, then the scene comes out of it: no black screen, no stand-ins. It waits 9 seconds at most (`wait: ms`).
+   - The last picture of the game stays until everybody of the scene is there in their own body, then the scene comes out of it: no black screen, no stand-ins. It waits 9 seconds at most (`wait: ms`); "in their own body" means their own face **and** the hair groomed on it, and in a scene that holds up to 22 m away, on a phone too.
    - Captions, fades, and the last picture going over into the game are done for you. Any button, key or touch shows "Skip", a second one within three seconds ends it (`skip: false`: it cannot be skipped).
    - The game stands still meanwhile and is as it was afterwards. `await` gives `true` at its end, skipped or not.
 3. Poses made for it go into the library with a name, as always.
+
+**Who is asked for by name is the person of the story,** in every kind of game: in free play, in an old save, or after their death the island has only a villager of that name or nobody, and then they are made from the story's own list (`CAST_SPEC112`). *Look at the picture a test has saved:* it said all was well while Ralena stood there as a stranger (31 Dec).
 
 **Not yet:** nobody can choose anything inside such a scene: the mission around it does that. A line without a recording is silent and lasts as long as it takes to read.
