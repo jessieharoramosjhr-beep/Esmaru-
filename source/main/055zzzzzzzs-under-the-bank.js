@@ -116,7 +116,7 @@ HH.underBank16 = (() => {
     if (r > 7.05) { const f = 7.21 / r, t = toe(h, x, z, u * f, v * f, 7.21); return t < -1e8 ? -1e9 : h.y + 1.02 + (t - h.y - 1.02) * (r - 7.05) / .16; }   /* between the bank and its foot there was a gap of fifteen centimetres: a lip as high as the bank stands over the land there */
     let low = 1.4 * Math.pow(Math.max(0, 1 - (r - 4.6) / 2.3), 1.4); if (HH.yard16 && HH.yard16.on && !(v > 0 && Math.abs(u) < v * .546)) low = Math.min(low, HH.yard16.side(Math.atan2(u, v), r));   /* beside the door it falls to the lane (055zzzzzzzzj) */
     if (v > 0 && Math.abs(u) < v * .546) return h.own16 && v < (u > 0 && h === VALE63.structures[2] ? 6.3 : 7.12) && Math.abs(u) > .86 && Math.abs(u) < 1.20 ? h.y + 1 + Math.min(.44, Math.max(.17, low)) : r < 7.1 ? h.y + 1.01 : -1e9;   /* the row of stones on each side of the cut, and the floor of it */
-    return r > 7.05 ? -1e9 : h.y + 1.02 + Math.min(.44, low); };
+    return r > 7.05 ? -1e9 : h.y + 1.02 + Math.min(HH.yard16 && HH.yard16.on ? 1 : .44, low);   /* half a metre was all of it while the bank was a picture; the turf is as high at the wall as it is drawn, and feet stand on it */ };
   /* how high the bank stands here, or -1e9 where there is none */
   M.bank = (x, z) => { const X = Math.floor(x), Z = Math.floor(z); if (X < 0 || Z < 0 || X >= SX || Z >= SZ) return -1e9; houses(); const n = near[X + Z * SX]; return n ? bankOf(HS[n - 1], x, z) : -1e9; };
   const stair = (x, z) => { if (!STAIR.size) return null; const i = x + z * SX, q = STAIR.get(i); return q && terrainHeights[i] === q.y && world[IDX(x, q.y, z)] === BID.cpath ? q : null; };

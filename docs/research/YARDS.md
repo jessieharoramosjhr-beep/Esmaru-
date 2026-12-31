@@ -22,5 +22,11 @@ For the houses of Lisuna's village and every other Keilan house, 31 December 202
 - **[G]** Before the door the earth is bare, hard and slightly hollow, paler than the path when dry. It thins out into short trodden grass, then into the meadow, with no drawn edge. On the bank at the back nobody walks: the grass is long there.
 - **[G]** An empty house has none of this: the bare place has closed with grass from the edges, and the bank is overgrown.
 
+## What was built (31 December 2026)
+- **The bank is land** (`055zzzzzzzzj`, `HH.yard16`). It was a ring in the house's own mesh with a picture of grass on it. Now the ground itself is drawn up to the wall in squares of 25 cm, with the meadow's earth, wet, dust and light. Grass stands on it as thickly as in the meadow beside it (91 places of 100 against 90), tracks and stones lie on it, and nothing of the land below comes through.
+- **It is also what one stands on.** Up to the wall her feet are within 4 cm of what is drawn (`HH.underBank16.bank`). Beside the door it falls to the lane as a slope of earth.
+- **Where the roof drips** lies a broken line of small washed gravel, half in the earth and no higher than two fingers.
+- **Not built yet:** the ash and shell heap by a door, mallow and nettle behind the house, an overgrown bank at an empty one. The plants come with the flowers, the heap with the signs of living.
+
 ## Not found
 Any excavation that describes the ground outside a Canary stone house (yards, trodden floors, heaps by the door); the report on Tufia, 1997 to 1999, in *El Museo Canario* LXI may have it. How far from the door people threw their waste. Pictures that can be opened from here.

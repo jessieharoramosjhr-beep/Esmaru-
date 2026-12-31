@@ -49,6 +49,7 @@ Start with [CLAUDE.md](../../CLAUDE.md), the applicable handoff, and [tests](../
 - [tests/fire-hands.cjs](../../tests/fire-hands.cjs)
 - [The fires: coals, flames on the logs, bare earth, collision, by day and night](../../tests/fire-in-the-wood.cjs)
 - [The village's spring: sunk pool, nothing in it, wading in and out, the shelf, rain, night](../../tests/spring.cjs) (`PART=ground,land,walk,cost,look`)
+- [The ground round the stone houses: turf up to the wall, feet on what is drawn, grass on it, its cost](../../tests/turf-to-the-wall.cjs) (`PART=land,feet,grass,cost,pad,look`)
 - [tests/fire-look.cjs](../../tests/fire-look.cjs)
 - [tests/fire.cjs](../../tests/fire.cjs)
 - [tests/first-encounter.cjs](../../tests/first-encounter.cjs)

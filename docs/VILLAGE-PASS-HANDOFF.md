@@ -12,6 +12,7 @@ Task 96 on [the work sheet](unfinished-work.md). Branch `claude/happy-thompson-z
 | Tools and weapons in the hand, first and third person | `055zzzzzzzzg-tools-in-hand.js`, [TOOLS.md](research/TOOLS.md), `tests/tools-in-hand.cjs` | with 1.14.79 |
 | The fires: what they burn in, the flame, the ground round them, their shapes | `055zzzzzzzzh-fire-in-the-wood.js`, `055zzj-fire-look.js`, [FIRE.md](FIRE.md), `tests/fire-in-the-wood.cjs`, `tests/fire-look.cjs` | with 1.14.80 |
 | The spring: shelf, pool, water, the ground dug out for it | `055zzzzzzzzi-spring.js`, [SPRINGS.md](research/SPRINGS.md), `tests/spring.cjs` | with 1.14.81 |
+| The turf up to the wall of every stone house, gravel where the roof drips | `055zzzzzzzzj-turf-to-the-wall.js`, `012`, `055zzzzz7`, `055zzzzzzzs`, `055zzzzzzw`, [YARDS.md](research/YARDS.md), `tests/turf-to-the-wall.cjs` | side branch, goes out next |
 | Shapes of the old island cleared when a new one is made | `055zzzzzzzy-solids.js`, `tests/story-after-story.cjs` | with 1.14.79 |
 | Throwing stones | `055zzzzzzzze-throwing.js` | in the game but off (`?throw=on`), not tested |
 | Finding what floats | `tools/place/floating.cjs` | works; the village is clean |
