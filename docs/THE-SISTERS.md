@@ -82,6 +82,8 @@ Studio can record, drop or batch-attach voice files. In source/studio/07-scene.j
 
 - 2026-12-31 18:59 UTC · 4e028c82. Audio report and held arrival passed. First Light passed testimony, reunion and save checks, then timed out reading the personal conversation at sisters-story.cjs line 140. Checking the current dialogue selector and the dark route.
 
+- 2026-12-31 19:03 UTC · 4875a27b. Dark Path passed the crew and family conversations, payments, songs and listening checks. First Light rerun now stages a nearby off-duty speaker and checks that the real conversation opened after loading. Gameplay safety checks unchanged. Held, full-quality tree construction and the final freed replay follow.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
