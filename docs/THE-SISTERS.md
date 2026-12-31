@@ -8,6 +8,8 @@ Jessie requested the freed woods encounter on 31 December. Use Studio for stagin
 
 - 2026-12-31 02:49 UTC · Both scripts routed from the first-oar answer. Studio built S06 blocking, render pending. Build, syntax and sisters-wood simulations pass on both routes. Next run the browser pad, check the hand and camp, and add individual memories. No recorded dialogue found.
 
+- 2026-12-31 02:53 UTC · e58ffb2 on the work branch. Jessie requested the complete voice sheet with exact sounds on every Copy button. All 25 Keilan sentences pass both checks against literal readings. Use Eleven v4, one file per cue. Next verify the drop box and saved takes. Studio export succeeded, still render slow, browser pad pending.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
