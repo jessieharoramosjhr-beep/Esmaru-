@@ -90,6 +90,8 @@ Studio can record, drop or batch-attach voice files. In source/studio/07-scene.j
 
 - 2026-12-31 19:16 UTC · e18eda4b. The desktop Dragon Tree build passed distance, identical geometry, all three detail levels and page checks. The camera, collision and strip checks passed on low. Final controller replays running on the slope fix before publishing.
 
+- 2026-12-31 19:18 UTC · 4fddcf07. Final freed controller replay passed through the death retry. Merged the latest shore tracker with no game changes. The held camera retest is running. Inspect its S06 picture before publishing.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
