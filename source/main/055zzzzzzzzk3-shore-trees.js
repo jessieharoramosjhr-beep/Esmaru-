@@ -14,7 +14,7 @@
    Cost: no work of its own in a frame. Off: ?shoretrees=off. Test: tests/shore-plants.cjs */
 HH.shoreTrees16 = (() => {
   const G = HH.shorePlants16, M = { on: !/[?&]shoretrees=off\b/.test(location.search), err: null, n: {} }; if (!G || !G.on || !M.on || typeof islandSp119 !== 'function') return M;
-  const { sin, cos, sqrt, pow, floor, abs, max, min, PI } = Math, GA = 2.39996, CE = G.cells;
+  const { sin, cos, sqrt, pow, floor, abs, max, min, PI, hypot } = Math, GA = 2.39996, CE = G.cells;
 
   /* ---------- 1. the twigs, eight pictures in the free rows of the sheet ---------- */
   ['taT', 'taT2', 'taF', 'taB', 'faL', 'faL2', 'faF', 'faB'].forEach((n, i) => { CE[n] = [i * 256, 768, 256, 256]; });
@@ -83,9 +83,21 @@ HH.shoreTrees16 = (() => {
   { const was = shExtra831; shExtra831 = function (B, N, sd, near) { was.apply(this, arguments); for (const t of treeCanopies) { if (!KIND[t.sp] || t._fell || !near(t.x, t.z)) continue; const T = t.sp === 'tama16', h = t._vh || 4, R = h * (T ? .60 : .36), n = T ? 9 : 7; for (let i = 0; i < n; i++) { const a = i * GA + (t.seed || 0) * 10, d = R * sqrt((i + .5) / n); shCast(B, N, t.x + cos(a) * d, t.z + sin(a) * d, R * .32, R * .32, h * (T ? .18 : .5), h * (1 - .3 * (i + .5) / n), sd, T ? 105 : 120); } } }; }
   /* ---------- 5. no meadow on the beach: tufts, meadow flowers, broom and fern are taken off sand and shingle near the sea. Once each time the scatter or the edges are made anew ---------- */
   const beach = (x, z) => { try { if (G.sea(x, z) > 36) return false; const t = G119.A && g119At(x, z); return !!t && max(t.sand, t.black, t.pebble * .9) > .42 && !(t.grass > .5); } catch (_) { return false; } };
-  M.beach = beach; M.swept = [0, 0];
-  { let seen = null; const was = scatterBuild82; scatterBuild82 = function () { const r = was.apply(this, arguments); if (seen !== SC82.items && SC82.items && G119.A) { const keep = q => q.k === 'rock' || !beach(q.x, q.z), n = SC82.items.length; SC82.items = SC82.items.filter(keep); for (const g of SC82.grid.values()) g.items = g.items.filter(keep); M.swept[0] = n - SC82.items.length; seen = SC82.items; } return r; }; }
-  { const was = l116EdgeBuild; l116EdgeBuild = function () { const r = was.apply(this, arguments); let n = 0; try { for (const c of EDGE116.cells.values()) { const it = c.it; let w = 0; for (let i = 0; i < it.length; i++) { if (beach(it[i][1], it[i][3])) { n++; continue; } it[w++] = it[i]; } it.length = w; } EDGE116.n -= n; } catch (e) { M.err = 'edge ' + e; } M.swept[1] = n; return r; }; }
+  M.beach = beach; M.swept = [0, 0]; const SOFT = new Set(['tuft', 'flw', 'broom', 'shrub']);   /* what does not come up through a mat of needles */
+  { let seen = null; const was = scatterBuild82; scatterBuild82 = function () { const r = was.apply(this, arguments); if (seen !== SC82.items && SC82.items && G119.A) { const keep = q => q.k === 'rock' || !beach(q.x, q.z) && !(SOFT.has(q.k) && M.needle(q.x, q.z) > .42 && hash81(floor(q.x * 7), floor(q.z * 7), 2377) > .08), n = SC82.items.length; SC82.items = SC82.items.filter(keep); for (const g of SC82.grid.values()) g.items = g.items.filter(keep); M.swept[0] = n - SC82.items.length; seen = SC82.items; } return r; }; }
+  { const was = l116EdgeBuild; l116EdgeBuild = function () { const r = was.apply(this, arguments); let n = 0; try { for (const c of EDGE116.cells.values()) { const it = c.it; let w = 0; for (let i = 0; i < it.length; i++) { if (beach(it[i][1], it[i][3]) || M.needle(it[i][1], it[i][3]) > .45) { n++; continue; } it[w++] = it[i]; } it.length = w; } EDGE116.n -= n; } catch (e) { M.err = 'edge ' + e; } M.swept[1] = n; return r; }; }
+
+  /* ---------- 6. the pine wood's floor: a mat of needles under every wild pine and a little beyond its crown (the ground's own shader draws it, 038 g9needle), and hardly a tuft in it. [S] 5.7 cm of litter in a Canary pine wood
+     (Molina and others, 2016); needles in threes, 20 to 30 cm long. The amount lies in the ground map's second channel, which on land was always nothing. Worked out again when the trees or the map are others, not in a picture ---------- */
+  let nB = null, nT = null, nN = -1; M.litter = 0;
+  M.needles = (B, X, Z) => { nB = B; nT = treeCanopies; nN = treeCanopies.length; let n = 0; const A = G119.A;
+    for (const t of treeCanopies) { if (spOf(t) !== 'islpine' || t.planted) continue; const h = hash81(floor(t.x * 5), floor(t.z * 5), 2371), r = 3.6 + 2.0 * h, cx = t.x + .5 * (h - .3), cz = t.z + .9; n++;
+      for (let z = max(0, floor(cz - r)); z <= min(Z - 1, cz + r); z++) for (let x = max(0, floor(cx - r)); x <= min(X - 1, cx + r); x++) { const i = (x + z * X) * 4; if (A && (A[i] > 60 || A[i + 1] > 60)) continue; if (terrainHeights[x + z * X] <= SEA) continue; const d = hypot(x + .5 - cx, z + .5 - cz) / r, w = min(1, max(0, 1.35 * (1 - d) + .12)) * (d < 1 ? 1 : 0); B[i + 1] = max(B[i + 1], w * 255 | 0); } }
+    M.litter = n; };
+  M.needle = (x, z) => { const B = G119.B; if (!B || x < 0 || z < 0 || x >= SX || z >= SZ) return 0; const i = floor(x) + floor(z) * SX; return terrainHeights[i] > SEA ? B[i * 4 + 1] / 255 : 0; };
+  /* the trees are often planted after the ground was painted */
+  const again = () => { if (!G119.B || !G119.up || nB === G119.B && nT === treeCanopies && nN === treeCanopies.length) return; try { M.needles(G119.B, SX, SZ); G119.up(1, G119.B); gl.activeTexture(gl.TEXTURE0); SC82.key = null; } catch (e) { M.err = 'needles ' + e; } };
+  { const was = scatterDraw82; scatterDraw82 = function () { again(); return was.apply(this, arguments); }; }
 
   /* for whoever changes a twig or a shape with the studio open */
   M.again = () => { M.err = null; for (const k in KIND) for (let v = 0; v < 3; v++) for (const look of ['g', 'f', 'b']) for (const f of ['', 'M', 'L']) { const m = IB82.M[k + look + v + f]; if (m && m.buf) { gl.deleteBuffer(m.buf); m.buf = null; m.P = null; } } return G.again(); };
