@@ -66,7 +66,8 @@ for(const route of ['lost','holding','spotted']){
 // Free on Paper uses the original answer even if legal status changes later.
 for(const offered of [false,true]){
   const a=test(null,'freed');a.talk();a.until('ACTIVE',21);
-  a.step(90);assert.equal(a.s.trace().line,21);
+  a.step(162);assert.equal(a.s.trace().line,21,'full three seconds after the invitation');
+  a.step(2);assert.equal(a.s.trace().line,22);
   assert.ok(a.w.heardFree&&a.w.heardComeHome);
   a.until('WARNING');
   if(offered){
@@ -79,7 +80,11 @@ for(const offered of [false,true]){
     a.until('HAND_TAKEN',25);assert.ok(a.w.askedForBoth&&a.w.memories['2'].both);
   }
   a.hide();a.until('NAMES');a.press(15,12);assert.ok(a.w.distracted);
-  a.until('ARRIVAL',32);a.until('ARRIVAL',50);
+  a.until('ARRIVAL',32);
+  assert.equal(!!a.w.memories['2'].listened,!offered);
+  a.until('ARRIVAL',50);
+  a.step(91);assert.equal(a.s.trace().line,50,'full two seconds after Nada');
+  a.step(3);assert.equal(a.s.trace().line,51);
   assert.ok(a.w.heardAlvaroKnew&&a.w.heardWife);
   assert.ok(a.w.memories['1'].heardAlvaroKnew&&a.w.memories['2'].heardAlvaroKnew);
   assert.equal(!!a.w.handTaken,offered);assert.equal(a.hits,0);

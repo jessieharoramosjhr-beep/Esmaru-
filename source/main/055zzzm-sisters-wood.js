@@ -295,7 +295,11 @@ HH.sistersWood=(()=>{
         }
         if(i===28)duration+=.8;
         if(i===31)duration+=2;
-        if(i===44&&dist(P,guard)<18)w.heardWife=true;
+        if(i===44&&dist(P,guard)<18){
+          w.heardWife=true;
+          if(dist(P,hesa)<10&&visible(hesa,P,1.2))memory(hesa,'witness','I saw her when he told me I would be his wife.');
+        }
+        if(i===32&&!w.handTaken)memory(tavi,'listened','I told her to go. She let us be.');
         if(i===48){
           if(dist(P,guard)<18)w.heardAlvaroKnew=true;
           memory(hesa,'heardAlvaroKnew','Gil told me Don Álvaro already knew.');
@@ -542,6 +546,7 @@ HH.sistersWood=(()=>{
       }
       if(phase==='ARRIVAL'&&listen<=0){
         face(guard,spotted?P:hesa);face(hesa,guard);face(tavi,guard);
+        if(free&&line===38&&elapsed>seconds[38]*.68){face(hesa,tavi);face(tavi,hesa)}
         if(free&&line===53)face(guard,tavi);
         if(!free&&line===34&&!w.exposed&&!w.grabAttempted)memory(tavi,'listened','I told her to go. She did not try to take us.');
       }

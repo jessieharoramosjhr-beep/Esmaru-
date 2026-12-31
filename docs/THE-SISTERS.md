@@ -26,6 +26,14 @@ Jessie requested the freed woods encounter on 31 December. Use Studio for stagin
 
 - 2026-12-31 10:24 UTC · Merged ed8dcf0 with the 65 voices and preserved the newer brief pages. First 1.14.92 build, syntax, voice coverage and both story simulations pass. Adjusted close-up and hand angles. Checking retry in Chromium before the four regression runs.
 
+### Studio and the recordings
+
+The S06 rehearsal gave us the two footfalls at 0.68 and 1.28 seconds and the 43° lens. On this software renderer Studio took about 117 seconds to start. Authoring and export were quick once open. A standalone render stalled for over five minutes. That measurement was before live changes on main. For this branching encounter use the island for collision, hands, save state and choices.
+
+Studio can record, drop or batch-attach voice files. In source/studio/07-scene.js the first number in a filename can be the scene number. Match a stem like gil_paper_s07_44 to S07.44 plus the speaker, and show duplicates and unassigned cues before applying. Preview the selected branch with a low-detail first frame. The runtime uses the exact stem, recorded length and the island mixer. S10.60 stays centered. Missing audio leaves the captions and timing intact.
+
+- 2026-12-31 10:28 UTC · 1bb25a5 plus exact pause tests and Tavi reaching for the sewn letter. Five local suites pass. Pad retry was blocked by skipped cinematic stage passes in the test harness. Fixed the harness and queued another run. Story regression in progress. Studio feedback above the earlier notes.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.

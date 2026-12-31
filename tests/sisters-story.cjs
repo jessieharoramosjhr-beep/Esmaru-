@@ -48,8 +48,8 @@ const server = http.createServer((req, res) => {
     if(mode==='The Dark Path')await G("startCampaign70('darkPath')");
     else {
       assert.equal(await pad.choose(page,'The Story','#screen'),true,'controller could not start The Story');
-      await page.waitForSelector('#secondKnock');
-      await pad.press(page,pad.B);
+      await page.waitForSelector('#secondKnock',{timeout:150000});
+      await pad.asMateo(page);
       await page.waitForSelector('#screen [data-own16]');
       assert.ok(await pad.choose(page,'^No','#screen'),'choose the letters of freedom');
     }

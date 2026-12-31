@@ -33,7 +33,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},600000);
       window.__HH_TEST=1;
       // A locked pointer floods this test browser with made-up mouse moves. The pad plays, so nothing here needs the lock.
       Element.prototype.requestPointerLock=function(){return Promise.resolve()};Document.prototype.exitPointerLock=function(){};
-      localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:true,dist:0,quality:+(new URLSearchParams(location.search).get('q')||2),reduce:false,volume:1}));
+      localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,dist:0,quality:+(new URLSearchParams(location.search).get('q')||2),reduce:false,volume:1}));
       const id=setInterval(()=>{if(window.__fix111){clearInterval(id);__fix111.ev('const originalRender=render;render=function(){if(window.__paint){window.__paint=false;originalRender()}}')}},10);
       const id2=setInterval(()=>{if(window.__pad){clearInterval(id2);window.__rumbles=[];window.__pad.vibrationActuator={playEffect:(t,o)=>{window.__rumbles.push(o);return Promise.resolve()}}}},10);
     });
@@ -48,7 +48,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},600000);
     await page.goto('http://127.0.0.1:'+server.address().port+'/index.html?q='+(process.env.Q||2));
     await page.waitForFunction(()=>!document.querySelector('#boot110')&&document.querySelector('#newCampaign70')?.innerText.includes('The Story'),null,{timeout:150000});
     assert.ok(await pad.choose(page,'The Story','#screen'));
-    await page.waitForSelector('#secondKnock');await pad.press(page,pad.A,95);await page.waitForSelector('#screen [data-own16]');
+    await page.waitForSelector('#secondKnock',{timeout:150000});await pad.press(page,pad.A,95);await page.waitForSelector('#screen [data-own16]');
     const story={told:false,bread:false,knocked:true,noise:1,warning:'silent',lamp:'dark',trust:false,cord:'wrist',post:'guard',listen:'heard',sawCloth:true,foldKnock:true,fold:'kept',prep16:{leg:'spring',tod:.3,focus:100}};
     await ev(`HH.firstNight.stage(${JSON.stringify({pending:true,leg:'spring',story})})`);
     assert.ok(await pad.choose(page,'^No','#screen'));

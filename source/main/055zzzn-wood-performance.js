@@ -294,7 +294,17 @@ HH.woodStage=(()=>{
       T.pose=free&&!walking&&phase!=='NAMES'&&!w.crewArrived&&i>=18?'sickWood':walking?'sleeveWood':grab?'fendWood':rise?'sleeveWood':sick?'sickWood':'drinkWood';
       T.k=walking||rise?grab?ease((age-1.14)/.33)*ease((1.76-age)/.28):1:sick?(i===3?sway:.2):i===17?0:.72+.18*sway;
       H.held=sick?cup:null;T.held=!sick&&!rise&&!walking?cup:null;
-      if(free&&i===18)T.held=null;
+      if(free&&i>=18){
+        T.held=null;
+        // Tavi feels the letter through the seam. In front of Gil she
+        // checks the same gesture before giving the hiding place away.
+        if(i===18||i===39){
+          const k=i===18?ease((t-.65)/.8)*ease((len-t)/.55):.48*ease(t/.52)*ease((1.32-t)/.52);
+          const s=Math.sin(T.yaw),c=Math.cos(T.yaw);
+          HH.reach16.hand(T.dna,1,T.x+.16*c-.22*s,T.y+.53,T.z-.16*s-.22*c,k);
+          HH.reach16.fingers(T.dna,1,'half','open',k);
+        }
+      }
       if(player){
         player.talk=!(free&&i===60)&&talking==='Lisuna'&&!sub.hidden;
         if(phase==='CONFRONT'&&i===(free?64:42)){

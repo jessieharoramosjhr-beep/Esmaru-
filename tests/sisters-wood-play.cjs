@@ -36,7 +36,12 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     await ctx.addInitScript(()=>{
       window.__HH_TEST=1;
       localStorage.setItem('hh_settings',JSON.stringify({menuWorld94:false,dist:0,quality:1,reduce:false,music:true,captions:true}));
-      const id=setInterval(()=>{if(window.__fix111){clearInterval(id);__fix111.ev('const originalRender=render;render=function(){if(window.__paint){window.__paint=false;originalRender()}}')}},10);
+      // Failure cinematics advance inside the stage pass. Keep them alive
+      // when the fixture skips a GPU paint or the retry card cannot appear.
+      const id=setInterval(()=>{if(window.__fix111){
+        clearInterval(id);
+        __fix111.ev('const originalRender=render;render=function(){if(window.__paint){window.__paint=false;originalRender()}else if(MOMENT16.live){c117Begin();c117End()}}');
+      }},10);
       const hook=setInterval(()=>{
         if(!window.__fix111)return;
         clearInterval(hook);
@@ -61,8 +66,12 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     const press=b=>pad.press(page,b,95);
     const shot=async name=>{
       if(process.env.SHOTS&&!process.env.SHOTS.split(',').includes(name))return;
-      await page.evaluate(()=>{window.__paint=true;window.__hold=true});
-      await page.waitForFunction(()=>!window.__paint,null,{timeout:90000});
+      await page.evaluate(()=>window.__hold=true);
+      // The first paint also primes the island behind the loading cover.
+      for(let pass=0;pass<(name==='S01'?2:1);pass++){
+        await page.evaluate(()=>window.__paint=true);
+        await page.waitForFunction(()=>!window.__paint,null,{timeout:150000});
+      }
       fs.mkdirSync(OUT,{recursive:true});
       await page.screenshot({path:path.join(OUT,(DEVICE?DEVICE+'-':'')+name+'.png'),timeout:120000});
       console.log('shot',name,await J('[HH.sistersWood.trace(), S.reduce,CB.crouch,P.y,C117.cast.map(a=>[a.who,a.eyes16])]'));await page.evaluate(()=>window.__hold=false);
@@ -75,7 +84,7 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     await page.waitForFunction(()=>!document.querySelector('#boot110')&&document.querySelector('#newCampaign70')?.innerText.includes('The Story'),null,{timeout:150000});
     assert.match(await page.locator('#newCampaign70').innerText(),/1495/);
     assert.ok(await pad.choose(page,'The Story','#screen'));
-    await page.waitForSelector('#secondKnock');
+    await page.waitForSelector('#secondKnock',{timeout:150000});
     await press(pad.A);await page.waitForSelector('#screen [data-own16]');
     const base={told:false,bread:false,knocked:true,noise:1,warning:'silent',lamp:'dark',trust:false,cord:'wrist',post:'guard',listen:'heard',sawCloth:true};
     const kept={...base,foldKnock:true,fold:'kept'},told={...base,foldKnock:false,fold:'told',account:'seen'};
@@ -163,10 +172,9 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     assert.equal(await ev(wood+'.defeat'),ios?'capture':'death');
     await page.waitForSelector('#lisunaNight nav:not([hidden]) button[aria-current=true]');
     await page.evaluate(()=>window.__rate=1);
-    await page.waitForTimeout(450);
-    console.log('Retry ready',await J('[PAD.prev[0],!!document.querySelector("#boot110"),HH.islandNight.trace()?.stop,HH.lisunaDays.live().story.prep16.tod]'));
-    await pad.press(page,pad.A,230);
-    console.log('After A',await J('[PAD.prev[0],!!document.querySelector("#boot110"),HH.islandNight.trace()?.stop,HH.lisunaDays.live().story.wood.encounterState,document.querySelector("#lisunaNight")?.hidden]'));
+    await page.waitForFunction(()=>__fix111.ev('!!MOMENT16.live?.card'));
+    await page.waitForTimeout(650);
+    await press(pad.A);
     await wait('s.phase==="NAMES"',1);
     assert.equal(await ev(wood+'.failures'),1);
     assert.equal((await state()).hesa[0],await ev(wood+'.site.hand.x'));
