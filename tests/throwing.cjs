@@ -6,7 +6,7 @@
      keep    a save keeps the stones in her hand
      look    pictures of the arm from outside and from her own eyes, for somebody to look at
    Run from the repository root: node tests/throwing.cjs   (PART=take|throw|hit|keep|look) */
-process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.env.SEED = process.env.SEED || '905357006'; process.argv[2] = 'First Light';
+process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.env.SEED = process.env.SEED || '905357006'; process.env.QS = process.env.QS || '?throw=on'; process.argv[2] = 'First Light';
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'throwing'), ASKED = (process.env.PART || 'all').split(','), on = p => ASKED[0] === 'all' || ASKED.includes(p); fs.mkdirSync(OUT, { recursive: true });
 setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 840000);
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {

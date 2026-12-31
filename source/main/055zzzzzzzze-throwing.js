@@ -13,9 +13,9 @@
    Research: docs/research/THROWING.md. How fast a stone leaves the hand falls with its weight (14.8 x kg^-0.15 m/s) [S]; phases of an overarm throw and their shares [S]; the islanders' stones and
    their dodging [S]; skipping: a flat stone, fast and at a low angle [S].
    Performance: nothing is allocated in a frame; a stone in the air asks who stands in its way, and only then. The hand is solved once a picture (HH.lift16).
-   Saves: throw16 { b: the stones carried, o: in hand, p: practice }. Optional. ?throw=off leaves it out. Test: tests/throwing.cjs. */
+   Saves: throw16 { b: the stones carried, o: in hand, p: practice }. Optional. Off until tests/throwing.cjs has passed whole: ?throw=on turns it on. */
 HH.throw16 = (() => {
-  const L = HH.loose16, LIFT = HH.lift16, M = { on: !!(L && L.on && LIFT) && !/[?&]throw=off/.test(location.search), err: null, st: { picked: 0, thrown: 0, hit: 0, dodged: 0, skips: 0, plop: 0, heard: 0, blocked: 0 }, last: null };
+  const L = HH.loose16, LIFT = HH.lift16, M = { on: !!(L && L.on && LIFT) && /[?&]throw=on/.test(location.search), err: null, st: { picked: 0, thrown: 0, hit: 0, dodged: 0, skips: 0, plop: 0, heard: 0, blocked: 0 }, last: null };
   if (!M.on) return M; const bad = (w, e) => { M.err = w + ' ' + String(e && e.stack || e).slice(0, 300); };
   const { sin, cos, abs, sqrt, min, max, floor, hypot, exp, atan2, PI } = Math, G9 = 9.81, T = L.things, CAP = T.ST.length, ID4 = [0, 1, 2, 3, 4, 5, 6, 7].map(v => L.ID['stone' + v]), FLAT = [.8, 1, .15, 0, 1, .3, .6, .15] /* the third is round, the fourth is scoria, full of holes; then the beach stones, the first of them flat as a coin */;
   const ss = t => { t = t < 0 ? 0 : t > 1 ? 1 : t; return t * t * (3 - 2 * t); }, cl = (v, a, b) => v < a ? a : v > b ? b : v, ri = () => (Math.random() + Math.random() + Math.random() + Math.random() - 2) * .866 * 2 /* about a bell curve of width one */;
