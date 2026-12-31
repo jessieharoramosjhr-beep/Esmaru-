@@ -1,0 +1,199 @@
+{
+ "name": "plain-poses",
+ "note": "The game's own plain poses, one of each, for the library: so that a typed scene knows what \"sits\", \"kneels\", \"points\" and \"lies down\" mean. From left to right, front row first: standing at ease · sitting on the ground, legs crossed, hands on the knees · sitting on a stool or a rock, hands in the lap · sitting on a stool or a rock, pointing with one arm · kneeling on one knee, praying or looking at something low · kneeling, offering something with both hands · kneeling, both hands down at the ground, digging · crouching, a hand held out · crouching, a hand at the brow, crying · standing, bending forward, reaching with one hand · standing, one hand held out, waiting · lying down",
+ "fileAll": true,
+ "island": 905357006,
+ "place": {
+  "x": 86,
+  "z": 233,
+  "yaw": 0
+ },
+ "hour": 13,
+ "size": [
+  1500,
+  800
+ ],
+ "cam": {
+  "p": [
+   1.3,
+   2.1,
+   7.6
+  ],
+  "at": [
+   1.3,
+   0.6,
+   1.2
+  ],
+  "fov": 36
+ },
+ "people": [
+  {
+   "who": "Lisuna",
+   "id": "stand",
+   "poseName": "standing at ease",
+   "p": [
+    -1.5,
+    null,
+    2.1
+   ],
+   "yaw": 160,
+   "pose": "stand",
+   "k": 1,
+   "t": 1
+  },
+  {
+   "who": "Lisuna",
+   "id": "supper16",
+   "poseName": "sitting on the ground, legs crossed, hands on the knees",
+   "p": [
+    -0.45,
+    null,
+    2.1
+   ],
+   "yaw": 160,
+   "pose": "supper16",
+   "k": 1,
+   "t": 1
+  },
+  {
+   "who": "Lisuna",
+   "id": "sit",
+   "poseName": "sitting on a stool or a rock, hands in the lap",
+   "p": [
+    0.6,
+    null,
+    2.1
+   ],
+   "yaw": 160,
+   "pose": "sit",
+   "k": 1,
+   "t": 1
+  },
+  {
+   "who": "Lisuna",
+   "id": "signal16",
+   "poseName": "sitting on a stool or a rock, pointing with one arm",
+   "p": [
+    1.65,
+    null,
+    2.1
+   ],
+   "yaw": 160,
+   "pose": "signal16",
+   "k": 1,
+   "t": 1
+  },
+  {
+   "who": "Lisuna",
+   "id": "kneel",
+   "poseName": "kneeling on one knee, praying or looking at something low",
+   "p": [
+    2.7,
+    null,
+    2.1
+   ],
+   "yaw": 160,
+   "pose": "kneel",
+   "k": 1,
+   "t": 1
+  },
+  {
+   "who": "Lisuna",
+   "id": "offer16",
+   "poseName": "kneeling, offering something with both hands",
+   "p": [
+    3.75,
+    null,
+    2.1
+   ],
+   "yaw": 160,
+   "pose": "offer16",
+   "k": 1,
+   "t": 1
+  },
+  {
+   "who": "Lisuna",
+   "id": "armIn16",
+   "poseName": "kneeling, both hands down at the ground, digging",
+   "p": [
+    -1.0,
+    null,
+    0.4
+   ],
+   "yaw": 160,
+   "pose": "armIn16",
+   "k": 1,
+   "t": 1
+  },
+  {
+   "who": "Lisuna",
+   "id": "sitUp16",
+   "poseName": "crouching, a hand held out",
+   "p": [
+    0.05,
+    null,
+    0.4
+   ],
+   "yaw": 160,
+   "pose": "sitUp16",
+   "k": 1,
+   "t": 1
+  },
+  {
+   "who": "Lisuna",
+   "id": "brow16",
+   "poseName": "crouching, a hand at the brow, crying",
+   "p": [
+    1.1,
+    null,
+    0.4
+   ],
+   "yaw": 160,
+   "pose": "brow16",
+   "k": 1,
+   "t": 1
+  },
+  {
+   "who": "Lisuna",
+   "id": "reach",
+   "poseName": "standing, bending forward, reaching with one hand",
+   "p": [
+    2.15,
+    null,
+    0.4
+   ],
+   "yaw": 160,
+   "pose": "reach",
+   "k": 1,
+   "t": 1
+  },
+  {
+   "who": "Lisuna",
+   "id": "hold",
+   "poseName": "standing, one hand held out, waiting",
+   "p": [
+    3.2,
+    null,
+    0.4
+   ],
+   "yaw": 160,
+   "pose": "hold",
+   "k": 1,
+   "t": 1
+  },
+  {
+   "who": "Lisuna",
+   "id": "lie",
+   "poseName": "lying down",
+   "p": [
+    4.25,
+    null,
+    0.4
+   ],
+   "yaw": 160,
+   "pose": "lie",
+   "k": 1,
+   "t": 1
+  }
+ ]
+}
