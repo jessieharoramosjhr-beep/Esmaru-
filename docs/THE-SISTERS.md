@@ -72,6 +72,8 @@ Studio can record, drop or batch-attach voice files. In source/studio/07-scene.j
 
 - 2026-12-31 18:42 UTC · 3fd9ddbe. The tree, light and retired scan checks passed. The software renderer needs minutes for six frames. Added FULL=0 to test the incremental builder between GPU paints, preserving every assertion, controller walk and camera capture. Use this if the full run times out.
 
+- 2026-12-31 18:46 UTC · 38ee0556. Full-tree rendering timed out during near-mesh preparation. The normal quality test now reports a 60 to 100 percent scale range and passed the pixel ratio check. Sampled tree retry queued, followed by the story tests.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
