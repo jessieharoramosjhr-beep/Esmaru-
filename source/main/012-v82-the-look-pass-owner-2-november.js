@@ -933,8 +933,7 @@ function islDynamic82(far) {
   }
   for (const e of villagers()) {
     if (!e.carry81 || e.hidden) continue; const dx = e.x - camEx, dz = e.z - camEz; if (dx * dx + dz * dz > F2) continue;
-    const fx = -Math.sin(e.yaw || 0), fz = -Math.cos(e.yaw || 0), c = STONE81[uid68(e) % 6];
-    ibAdd('ell81', e.x + fx * .32, e.y + .78, e.z + fz * .32, e.yaw || 0, .2, .12, .15, c[0], c[1], c[2], 1, 0, 1, 0);
+    if (HH.work16 && HH.work16.stone) HH.work16.stone(e, performance.now());   /* 055zzzzzzzzm: between the hands */
   }
 }
 islDynamic81 = islDynamic82;

@@ -189,6 +189,18 @@ HH.work16 = (() => {
   M.kinds = W;
   /* the hand stone: a beach stone, long and flat, that two hands push to and fro (012 islDynamic82 lays it) */
   ib82Def('made16hand', s => T.lmp({ v: s.v.bind(s) }, { x: 0, y: 0, z: 0, rx: .092, ry: .052, rz: .175, seg: 14, ring: 9, sq: .92, rough: .07, seed: 4, col: q => STONE(.60 + vn82(q[0] * 9, q[1] * 9, q[2] * 9) * .16) }));
+  /* the stone somebody carries to the wall (012 islDynamic82). It was a pale egg that hung before the hips while the hands were at the chest. A field stone now, between the two palms wherever they are: what the body did in the last picture says where
+     (bones 19 and 21), kept from the body's own place, so it does not lag behind a walk. Some twenty kilos: held low against the belly, elbows bent, the back a little hollow */
+  for (let i = 0; i < 3; i++) ib82Def('made16hold' + i, s => rock({ v: s.v.bind(s) }, 0, 0, 0, .33 - i * .02, .20 + i * .012, .235, i * 5 + 2, .86, { seg: 13, ring: 9, yaw: 0 }));
+  { const old = humanDraw; humanDraw = function (e) { const n = HU.q.length, r = old.apply(this, arguments); if (HU.q.length > n) { const q = HU.q[HU.q.length - 1]; if (q.e === e && q.o) q.o.stone16 = e.carry81 && !q.o.fight ? e : null; } return r; }; }
+  M.hands = o => {
+    if (!o || !o.stone16) return; const e = o.stone16, a = HM.w[19], b = HM.w[21]; if (!a || !b) return; const w = e._st16 || (e._st16 = { r: 0, u: 0, f: 0, gap: 0, t: 0 }), _ = (palm(a, 1, 0), palm(b, -1, 3)), dx = (PM[0] + PM[3]) / 2 - e.x, dz = (PM[2] + PM[5]) / 2 - e.z, c = cos(e.yaw || 0), n = sin(e.yaw || 0);   /* from where he is counted to be, not from where he is drawn: on a slope the two lie a foot apart */
+    w.r = dx * c - dz * n; w.f = -dx * n - dz * c; w.u = (PM[1] + PM[4]) / 2 - e.y; w.gap = hypot(PM[0] - PM[3], PM[1] - PM[4], PM[2] - PM[5]); w.t = performance.now();
+  };
+  HH.on('drawHumanMesh:after', function (dn, age, ok, eff, x, y, z, yaw, anim, mvf, t, o, Q) { if (o && o.stone16 && dn && !(Q && Q.vp === mCAS)) HH.work16.hands(o); }, { id: 'claude1/work16:stone', owner: 'claude1', order: 240012 });
+  const PM = new Float64Array(6); function palm(m, sd, o) { for (let k = 0; k < 3; k++) PM[o + k] = m[12 + k] + sd * .02 * m[k] - .085 * m[4 + k] - .004 * m[8 + k]; }
+  M.stone = (e, now) => { const w = e._st16, k = 'made16hold' + uid68(e) % 3, c = cos(e.yaw || 0), n = sin(e.yaw || 0), ok = w && now - w.t < 600, r = ok ? w.r : 0, f = (ok ? w.f : .33) + .035, u = (ok ? w.u : 1.0) + .02; ibAdd(k, e.x + r * c - f * n, e.y + u, e.z - r * n - f * c, e.yaw || 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0); };
+  GAITS.carry81 = (A, w, t, D, o) => { lArms(A, o, w, [-.22, -1.16, .15, -.06]); lwA(A.T1, 0, A.T1[0] + .11, w); lwA(A.H1, 0, -.08, w); };
   /* a knot: eight sides */
   function tie(s, c, r, col) { const D = [[1, 0, 0], [0, 1, 0], [-1, 0, 0], [0, -1, 0]]; for (let k = 0; k < 4; k++) for (const e of [1, -1]) { const a = D[k], b = D[(k + 1) % 4], z = [0, 0, e], Q = e > 0 ? [a, b, z] : [b, a, z]; for (const q of Q) s.v(c[0] + q[0] * r, c[1] + q[1] * r, c[2] + q[2] * r * .8, q[0], q[1], q[2], col); } }
 
