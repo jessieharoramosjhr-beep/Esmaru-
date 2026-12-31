@@ -29,11 +29,13 @@
 | [tools/wear/sets/halen-night.py](../../../tools/wear/sets/halen-night.py) | 14434 |
 | [tools/wear/sets/halen-plain-hung.npz](../../../tools/wear/sets/halen-plain-hung.npz) | 248994 |
 | [tools/wear/sets/halen-plain.py](../../../tools/wear/sets/halen-plain.py) | 6551 |
+| [tools/wear/sets/hesa-day.py](../../../tools/wear/sets/hesa-day.py) | 3288 |
 | [tools/wear/sets/mateo-day-hung.npz](../../../tools/wear/sets/mateo-day-hung.npz) | 439134 |
 | [tools/wear/sets/mateo-day.py](../../../tools/wear/sets/mateo-day.py) | 8997 |
 | [tools/wear/sets/mateo-linen-hung.npz](../../../tools/wear/sets/mateo-linen-hung.npz) | 646693 |
 | [tools/wear/sets/mateo-linen.py](../../../tools/wear/sets/mateo-linen.py) | 6075 |
 | [tools/wear/sets/plain.py](../../../tools/wear/sets/plain.py) | 773 |
+| [tools/wear/sets/tavi-day.py](../../../tools/wear/sets/tavi-day.py) | 3584 |
 | [tools/wear/sets/try-gown.py](../../../tools/wear/sets/try-gown.py) | 1765 |
 | [tools/wear/smooth.py](../../../tools/wear/smooth.py) | 15816 |
 | [tools/wear/solids.py](../../../tools/wear/solids.py) | 98996 |

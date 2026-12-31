@@ -1177,6 +1177,8 @@
 | [qa/second-ship/women.jpg](../../../qa/second-ship/women.jpg) | 114020 |
 | [qa/shoulder-step.png](../../../qa/shoulder-step.png) | 498716 |
 | [qa/sisters-ask/1-ashore.png](../../../qa/sisters-ask/1-ashore.png) | 1293427 |
+| [qa/sisters-free/S01.png](../../../qa/sisters-free/S01.png) | 1035358 |
+| [qa/sisters-free/S06.png](../../../qa/sisters-free/S06.png) | 1184563 |
 | [qa/sisters-wood/README.md](../../../qa/sisters-wood/README.md) | 1284 |
 | [qa/sisters-wood/S01.png](../../../qa/sisters-wood/S01.png) | 1161082 |
 | [qa/sisters-wood/S03.png](../../../qa/sisters-wood/S03.png) | 863670 |
@@ -1251,10 +1253,10 @@
 | [qa/story-start/2-b-skips-the-film.jpg](../../../qa/story-start/2-b-skips-the-film.jpg) | 4981 |
 | [qa/story-start/3-continue.jpg](../../../qa/story-start/3-continue.jpg) | 4981 |
 | [qa/story-start/4-touch.jpg](../../../qa/story-start/4-touch.jpg) | 53673 |
-| [qa/story/1-canoe-panel.png](../../../qa/story/1-canoe-panel.png) | 1454285 |
-| [qa/story/2-what-we-came-for.png](../../../qa/story/2-what-we-came-for.png) | 946337 |
-| [qa/story/4-after.png](../../../qa/story/4-after.png) | 1295391 |
-| [qa/story/5-title.png](../../../qa/story/5-title.png) | 1351999 |
+| [qa/story/1-canoe-panel.png](../../../qa/story/1-canoe-panel.png) | 891238 |
+| [qa/story/2-what-we-came-for.png](../../../qa/story/2-what-we-came-for.png) | 919790 |
+| [qa/story/4-after.png](../../../qa/story/4-after.png) | 834497 |
+| [qa/story/5-title.png](../../../qa/story/5-title.png) | 927194 |
 | [qa/story/8-ford.png](../../../qa/story/8-ford.png) | 264110 |
 | [qa/straight-fists/live-haymaker.jpg](../../../qa/straight-fists/live-haymaker.jpg) | 209227 |
 | [qa/straight-fists/man-haymaker.jpg](../../../qa/straight-fists/man-haymaker.jpg) | 146531 |

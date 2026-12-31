@@ -153,6 +153,7 @@
 | [tools/briefs/update-2026-12-30h-ground-walls-tools.json](../../../tools/briefs/update-2026-12-30h-ground-walls-tools.json) | 3744 |
 | [tools/briefs/update-2026-12-30h-new-scene.json](../../../tools/briefs/update-2026-12-30h-new-scene.json) | 2946 |
 | [tools/briefs/update-2026-12-30i-fire.json](../../../tools/briefs/update-2026-12-30i-fire.json) | 2778 |
+| [tools/briefs/update-2026-12-31-models.json](../../../tools/briefs/update-2026-12-31-models.json) | 3374 |
 | [tools/briefs/update-2026-12-31-paper.json](../../../tools/briefs/update-2026-12-31-paper.json) | 6796 |
 | [tools/briefs/update-2026-12-31a-makers-tools.json](../../../tools/briefs/update-2026-12-31a-makers-tools.json) | 2071 |
 | [tools/briefs/update-2026-12-31a-spring.json](../../../tools/briefs/update-2026-12-31a-spring.json) | 3081 |

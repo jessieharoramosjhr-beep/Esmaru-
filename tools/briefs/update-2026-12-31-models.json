@@ -1,0 +1,62 @@
+{
+  "label": "E S M A R U   /   31 DECEMBER 2026   •   HESA AND TAVI",
+  "footer": "Current direction   /   Earlier editions follow for reference",
+  "closing": "This page records the casting for Free on Paper. Earlier editions follow for reference.",
+  "briefs": {
+    "Esmaru-v1.10-Reference-Art-Brief.docx": {
+      "title": "The sisters in Free on Paper",
+      "sections": [
+        [
+          "Hesa, 24",
+          "The elder and the taller. A long oval face with a soft jaw, a lighter brown, large dark eyes set wide and short of sleep, a very full mouth. Dark waves to the chest, a plait over each ear tied behind. Woad-blue wool gown over a full linen shift, tow apron, narrow leather girdle."
+        ],
+        [
+          "Tavi, 21",
+          "Slighter. A broad round face, a deep brown, strong cheekbones, thick brows that nearly meet. Black hair in a low bun tied with linen. Madder-red gown, no apron, and the pressed line of a folded paper in the left of the hem."
+        ],
+        [
+          "How to frame them",
+          "Their resemblance shows in the eyelids, nose and ears. Gil chooses Hesa for her looks. The camera gives both sisters the same care. Hesa’s autism has no visual marker."
+        ],
+        [
+          "Clothes of a good house",
+          "Whole, warm, well kept, somebody else's choice. Made over as they grew: a strip of unfaded blue in Hesa's seams, a joined skirt and a patch in Tavi's. The hem is dirty a hand's breadth up. Never chains, never rags, never undressed."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Game-Bible.docx": {
+      "title": "Hesa and Tavi in the woods",
+      "sections": [
+        [
+          "Who they are to look at",
+          "Hesa, 24, Tavi's elder: tall, a long oval face, a lighter brown, long waves with a plait at each side. Tavi, 21: slighter, a broad round face, a deep brown, a low bun. Granddaughters of Soren Moss, and they look like sisters."
+        ],
+        [
+          "Why it matters",
+          "Jessie, 25 December 2026: Hesa \"is taken advantage of and chosen for marriage because of how she looks\". Gil does the choosing. The story never agrees with his eye."
+        ],
+        [
+          "Continuity",
+          "The women on the boat and at the woodland encounter share the same character records. Keep Hesa’s and Tavi’s names, ages, voices, family ties and choices with the correct sister on both routes."
+        ]
+      ]
+    },
+    "Esmaru-v1.10-Development-Notes.pdf": {
+      "title": "The sisters on the current character rig",
+      "sections": [
+        [
+          "From the December 26 handoff",
+          "The files in tools/people/cast, tools/hair/styles and tools/wear/sets describe Hesa with plaited waves and a blue apron dress, Tavi with a low bun and a red gown. Both use the current cloth shader and have mobile textures."
+        ],
+        [
+          "In the woods",
+          "Keep each cast ID when making a scene actor. Prepare the two bodies, hairstyles and gowns near the encounter. The simpler figures keep the same colours at a distance."
+        ],
+        [
+          "Checking a change",
+          "Run node tests/sisters-look.cjs for the character sheets. Run node tests/sisters-wood-play.cjs with SISTERS set to freed and then held. Check the outstretched hand, hems, sleeves and the response to Y."
+        ]
+      ]
+    }
+  }
+}

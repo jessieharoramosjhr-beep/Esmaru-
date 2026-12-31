@@ -1,5 +1,8 @@
 1495 • See ../ISLAND-1495.md for current camera, environment and test instructions. The new leading pages take precedence over older dates and perspective options.
 
+31 December 2026 • Hesa and Tavi
+The Bible, Reference Art and Development Notes show the casting for both paths through the woods. Hesa wears blue with an apron. Tavi wears red. See tools/briefs/update-2026-12-31-models.json.
+
 31 December 2026 • Free on Paper
 The Day 2 scene plays after the notary answer. The Bible, Gameplay and Controller, Language, Music, Reference Art and Development Notes include the new branch and the 65 recorded takes. See tools/briefs/update-2026-12-31-paper.json and docs/THE-SISTERS.md for the controller and Studio checks.
 

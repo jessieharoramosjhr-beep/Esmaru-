@@ -67,6 +67,18 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
     const shot=async name=>{
       if(process.env.SHOTS&&!process.env.SHOTS.split(',').includes(name))return;
       await page.evaluate(()=>window.__hold=true);
+      // Observe the real draw calls. Loading a mesh does not prove it reached the scene.
+      if(name==='paper'||name==='S06'||name==='S04-tavi')await ev(`(()=>{
+        window.__castDraw={body:[],hair:[],dress:[]};
+        if(window.__castHook)return;
+        window.__castHook=true;
+        for(const [api,k] of [[PEOPLE16,'body'],[PEOPLEHAIR16,'hair']]){
+          let last=api.last;
+          Object.defineProperty(api,'last',{get(){return last},set(n){last=n;__castDraw[k].push(n)}});
+        }
+        const draw=WEAR16.draw;
+        WEAR16.draw=function(e,...a){const shown=draw.call(this,e,...a);if(shown)__castDraw.dress.push(e.key);return shown};
+      })()`);
       // The first paint also primes the island behind the loading cover.
       for(let pass=0;pass<(name==='S01'?2:1);pass++){
         await page.evaluate(()=>window.__paint=true);
@@ -74,6 +86,12 @@ const kill=setTimeout(()=>{console.log('TIMEOUT');process.exit(2)},1500000);
       }
       fs.mkdirSync(OUT,{recursive:true});
       await page.screenshot({path:path.join(OUT,(DEVICE?DEVICE+'-':'')+name+'.png'),timeout:120000});
+      if(name==='paper'||name==='S06'||name==='S04-tavi'){
+        const drawn=await J('window.__castDraw');
+        console.log('cast on camera',name,drawn);
+        const who=name==='S04-tavi'?'tavi':'hesa';
+        assert.ok(drawn.body.includes(who)&&drawn.hair.includes(who)&&drawn.dress.includes(who+'-day@'+who),who+' wears her own model on camera');
+      }
       console.log('shot',name,await J('[HH.sistersWood.trace(), S.reduce,CB.crouch,P.y,C117.cast.map(a=>[a.who,a.eyes16])]'));await page.evaluate(()=>window.__hold=false);
     };
     await page.goto('http://127.0.0.1:'+server.address().port+'/index.html');

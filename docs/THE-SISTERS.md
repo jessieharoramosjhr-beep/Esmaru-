@@ -40,6 +40,8 @@ Studio can record, drop or batch-attach voice files. In source/studio/07-scene.j
 
 - 2026-12-31 10:42 UTC · Recovered Hesa and Tavi from the cast handoff. Their own faces, skin, hair and gowns now load for both routes. Eight mobile textures built and file checks passed. Checking the new cast on screen.
 
+- 2026-12-31 10:46 UTC · Saved the body, hair and gown sources with model briefs and inventory. The draw test now checks the actor, hair and clothes in the close shots. Story and both controller routes passed before the model change. Eagle Eye is running before the cast and replay checks.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
