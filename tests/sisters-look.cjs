@@ -20,6 +20,21 @@ const files={};for(const who of TWO){const p=path.join(ROOT,'characters/people',
   if(ok(all.every(f=>fs.existsSync(f)&&fs.statSync(f).size>800),who+': model, pictures and hair are there, '+Math.round(all.reduce((s,f)=>s+(fs.existsSync(f)?fs.statSync(f).size:0),0)/1024)+' KB')){const J=files[who]=JSON.parse(fs.readFileSync(p+'.json','utf8'));J.bin=fs.readFileSync(p+'.bin')}}
 {const top=J=>{const [a,l]=J.blocks.skin;let m=0;for(let i=a;i<a+l;i+=48)m=Math.max(m,J.bin.readFloatLE(i+4));return m},H=top(files.hesa),T=top(files.tavi);ok(H>T+.02&&H<1.80&&T>1.60,'Hesa is the taller: '+(H*100).toFixed(1)+' and '+(T*100).toFixed(1)+' cm to the crown')
   const q=(J,v)=>J.origins[v],face=J=>{const e=J.eyes[1];return e[0]*2};console.log('    between the eyes, cm:',(face(files.hesa)*100).toFixed(2),(face(files.tavi)*100).toFixed(2))}
+// Check the mobile files against their source pictures, including each dress.
+const characters=path.join(ROOT,'characters'),json=f=>JSON.parse(fs.readFileSync(path.join(characters,f)));
+const wear=json('wear/sets.json'),pressed=json('pressed.json').pictures;
+for(const who of TWO){
+  const set=who+'-day',gown=json('wear/'+set+'.json'),entry=wear[set];
+  ok(gown.who===who&&gown.skirt===1&&entry.on.includes(who)&&entry.v===gown.pics&&
+     ['work','feast','sleep','cold'].every(n=>entry.for.includes(n))&&
+     Object.values(gown.blocks).every(([off,size])=>off+size<=fs.statSync(path.join(characters,'wear/'+set+'.bin')).size),who+' wears her own complete gown across activities');
+  for(const key of ['people/'+who+'-skin','people/'+who+'-body','people/'+who+'-bend','wear/'+set+'-fold']){
+    const [digest,block,bytes]=pressed[key],base=path.join(characters,key);
+    const raw=require('node:zlib').inflateSync(fs.readFileSync(base+'.astz'));
+    ok(require('node:crypto').createHash('sha1').update(fs.readFileSync(base+'.jpg')).digest('hex').slice(0,16)===digest&&
+       raw.toString('ascii',0,4)==='HHA1'&&raw.readUInt32LE(8)===block&&raw.length===bytes,key+' mobile texture matches its picture');
+  }
+}
 if(process.env.ONLY==='files')process.exit(fails?1:0);
 
 const {chromium}=require('playwright');

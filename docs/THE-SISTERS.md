@@ -44,6 +44,8 @@ Studio can record, drop or batch-attach voice files. In source/studio/07-scene.j
 
 - 2026-12-31 10:48 UTC · 3148f01c. Eagle Eye passed all three levels, the save and page checks. Added notes to the crew, hands, eyes, clothing and phone work. Lab identifies both sisters and Soren. Waiting for draw, distance and wardrobe checks before the voiced replay.
 
+- 2026-12-31 10:51 UTC · 28ce7281. Lab confirms both complete new bodies, hands and hairstyles draw without their old skins. The colour checks, both gown manifests, all eight compressed textures, 65 recorded takes and woods logic passed. Full-body sheets and voiced controller test next.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
