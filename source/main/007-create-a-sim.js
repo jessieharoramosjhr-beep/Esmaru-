@@ -583,7 +583,7 @@ function wxPool(n,f){const a=new Float32Array(n*f);for(let i=0;i<n;i++)a[i*f+1]=
 function drawAmbient(L){if(!L||!IB.ext||IN.on)return;const now=performance.now()/1000,dt=Math.min(.05,now-(VB.lt||now));VB.lt=now;
   const q=S.quality,MAX=q===0?110:q===1?220:320;const cx=bmOn?bm.fx:camEx,cz=bmOn?bm.fz:camEz,cy=bmOn?groundY(cx|0,cz|0)+18:camEy;const R=bmOn?26:15;const wind=windNow();
   /* rain and snow */
-  const want=Math.round(MAX*Math.max(WX.r,WX.s*.8));const sl=Math.min(1,.38+L.sk.lvl*.62);if(!WX.d)WX.d=wxPool(320,4);const D=WX.d;const snow=WX.s>WX.r;
+  const want=!bmOn&&HH.marks16&&HH.marks16.falls?0/* on foot rain and snow are drawn on the card (055zzzzzzzzq) */:Math.round(MAX*Math.max(WX.r,WX.s*.8));const sl=Math.min(1,.38+L.sk.lvl*.62);if(!WX.d)WX.d=wxPool(320,4);const D=WX.d;const snow=WX.s>WX.r;
   for(let i=0;i<320;i++){const o=i*4;if(i>=want){D[o+1]=-999;continue}let x=D[o],y=D[o+1],z=D[o+2];
     if(y<-500||Math.abs(x-cx)>R+4||Math.abs(z-cz)>R+4){x=cx+(Math.random()*2-1)*R;z=cz+(Math.random()*2-1)*R;y=cy+(bmOn?0:4)+Math.random()*10;D[o+3]=Math.random()}
     if(snow){y-=dt*(1.1+D[o+3]*.6);x+=dt*(wind*.9+Math.sin(now*1.3+i)*.5);z+=dt*Math.cos(now*1.1+i*.7)*.4}else{y-=dt*(15+D[o+3]*4);x+=dt*wind*2.2}

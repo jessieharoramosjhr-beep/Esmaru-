@@ -157,6 +157,10 @@ const LEAFMAIN16 = cloud => `void main(){
  vec3 col=al*lit*.97+mix(al*vec3(1.15,1.5,.42)+vec3(.006,.012,0.)*(1.-dk),al*vec3(1.25,1.12,.96),pe16)*TR;
  if(on){vec3 Hv=normalize(L+V),Ng=normalize(mix(N,Nl,.6));float g=uLs.y*pow(max(dot(Ng,Hv),0.),uLs.z)*(1.-.8*dk)/(1.+D*.035),fz=pow(1.-clamp(dot(N,V),0.,1.),4.)*uLs.w;col+=S0*(SC*g*sv*f.a*1.1+Fs*fz*ao*.3)*(1.-.65*pe16);
   if(wt>.02){float w1=pow(max(dot(Ng,Hv),0.),70.),fw=.03+.5*pow(1.-clamp(dot(Ng,V),0.,1.),5.);col+=S0*wt*(SC*w1*sv*.55/(1.+D*.05)+Fs*fw*ao*(.12+.3*uWt16.x))*(1.-bead);if(bead>0.)col+=S0*bead*(SC*pow(max(dot(Nb,Hv),0.),160.)*(.15+.85*sv)*2.6+Fs*(.04+.4*pow(1.-clamp(dot(Nb,V),0.,1.),3.))*.6);}}
+
+#ifdef WXK
+ L116N=N;L116O=op;wxS=uSkyCol*uSkyLevel;
+#endif
  gl_FragColor=vec4(post(col,D),1.);}`;
 /* a dragon tree's skin (uBr.w 2). [S] every leaf that ever grew on a stem leaves its scar: long flat lenses that go round it in a slanting net, each with a lip above.
    e is 0 in the crack between them and .5 in the middle of one; up runs from its lower edge to its upper; id is its own number */
@@ -203,19 +207,29 @@ void main(){
    al=mix(al,mix(vec3(.13,.118,.1),vec3(.44,.41,.36),h)*(.75+.5*bz),clamp(tip,0.,1.)*(uBs.w>.5?.0:1.));if(uBs.w>.5)al=mix(al,mix(vec3(.06,.035,.018),vec3(.34,.23,.12),h),clamp(tip*1.5,0.,1.));
    al*=mix(.62,1.,smoothstep(0.,.45,hy));
   }al*=vTi.rgb;}
+
+#ifndef WXK
+ /* without the weather's marks (055zzzzzzzzq) bark darkens evenly; with them the side the rain comes from is wet */
  float wt=uWt16.x*smoothstep(-.6,.5,N.y+.35);al*=1.-.38*wt;shn+=.10*wt;
+#endif
+
  ${cloud}if(on){L=uL116D;SC=uL116C;Fs=uL116F;Gs=uL116G;sv=l116sh(vL116W+L*.05,Ng)*(1.-cl);}
  float nl=clamp(dot(N,L),0.,1.)*smoothstep(-.02,.2,dot(Ng,L)),ao=cav*mix(.35,1.,op),up=clamp(N.y*.5+.5,0.,1.);
  vec3 S0=uSkyCol*uSkyLevel*l116x(vMo.y),sky=mix(Gs,Fs,up)*mix(vec3(1.),vec3(1.28,1.33,1.40),(.35+.65*up)*(1.-sv)*clamp(SC.r,0.,1.)),E=S0*(sky*ao+SC*nl*sv*mix(.6,1.,cav)),A=mix(vec3(.64,.62,.58),vec3(.82,.9,1.06),up)*(.72+.28*sv)*uAmb*mix(.45,1.,ao);
  vec3 lit=max(E,A)+(on?l116pts(vL116W,N)*mix(.45,1.,ao):vec3(0.))+vec3(1.,.62,.32)*.3*(on?uL116Fl:1.)*vTi.w;vec3 col=al*lit;
  if(on)col+=S0*SC*sv*shn*pow(max(dot(N,normalize(L+V)),0.),18.)*cav;
+
+#ifdef WXK
+ L116N=N;L116O=op;wxS=uSkyCol*uSkyLevel;
+#endif
  gl_FragColor=vec4(post(col,D),1.);}`;
 /* the light and the cloud are wired into every lit shader by 031 and 039. Once they have done their part, the mains above go in */
 if (typeof l116Patch === 'function') { const old = l116Patch; l116Patch = function (vs, fs) {
   const r = old.apply(this, arguments), leaf = typeof fs === 'string' && fs.indexOf('sampler2D uLeaf16') >= 0, bark = typeof fs === 'string' && fs.indexOf('sampler2D uBark16') >= 0; if (!leaf && !bark) return r;
   if (!r || !r.fs) { LW16.miss.push((leaf ? 'leaf' : 'bark') + ': no light'); return r; } const mm = /void\s+main\s*\(\s*\)\s*\{/.exec(r.fs), cl = r.fs.indexOf('float f9Sh(') >= 0;
   if (!mm || !L116.der || r.fs.indexOf('varying vec3 vN116;') < 0 || r.vs.indexOf('vN116=n;') < 0) { LW16.miss.push((leaf ? 'leaf' : 'bark') + ': words not found'); return r; } if (!cl) LW16.miss.push('no cloud');
-  r.fs = r.fs.slice(0, mm.index) + (leaf ? LEAFMAIN16 : BARKMAIN16)(CLOUD16(cl)); return r; }; }
+  r.fs = r.fs.slice(0, mm.index) + (leaf ? LEAFMAIN16 : BARKMAIN16)(CLOUD16(cl)); if (leaf) r.fs = r.fs.replace(/#define WXK [\d.]+/, '#define WXK 0.');   /* a leaf has its own film and beads above; only snow lies on it */
+  return r; }; }
 function leaf16Progs() {
   if (LW16.leaf) return true; if (LW16.err) return false;
   try {

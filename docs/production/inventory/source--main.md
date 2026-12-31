@@ -14,7 +14,7 @@
 | [source/main/004-landscaping-in-town-view-cities-skylines-style.js](../../../source/main/004-landscaping-in-town-view-cities-skylines-style.js) | 134929 |
 | [source/main/005-making-a-living-skills-jobs-minigames-errands-st.js](../../../source/main/005-making-a-living-skills-jobs-minigames-errands-st.js) | 161270 |
 | [source/main/006-storybook-buildings-nintendo-style-houses-instea.js](../../../source/main/006-storybook-buildings-nintendo-style-houses-instea.js) | 134208 |
-| [source/main/007-create-a-sim.js](../../../source/main/007-create-a-sim.js) | 194858 |
+| [source/main/007-create-a-sim.js](../../../source/main/007-create-a-sim.js) | 194960 |
 | [source/main/008-combat-v104.js](../../../source/main/008-combat-v104.js) | 160930 |
 | [source/main/009-level-up-v25-talk-life-sky-games-outlaws-decor.js](../../../source/main/009-level-up-v25-talk-life-sky-games-outlaws-decor.js) | 189343 |
 | [source/main/010-combat-phase-2-v48-horses-and-riders-red-dead-st.js](../../../source/main/010-combat-phase-2-v48-horses-and-riders-red-dead-st.js) | 231996 |
@@ -38,14 +38,14 @@
 | [source/main/028-hygiene-v108-prompts-and-the-clean-readout.js](../../../source/main/028-hygiene-v108-prompts-and-the-clean-readout.js) | 268448 |
 | [source/main/029-city-law-v112.js](../../../source/main/029-city-law-v112.js) | 185267 |
 | [source/main/030-buildbook-v113.js](../../../source/main/030-buildbook-v113.js) | 311192 |
-| [source/main/031-narrative-v116.js](../../../source/main/031-narrative-v116.js) | 205187 |
+| [source/main/031-narrative-v116.js](../../../source/main/031-narrative-v116.js) | 208713 |
 | [source/main/032-cinema-v117-ships-sets-actors-acted-cutscenes-an.js](../../../source/main/032-cinema-v117-ships-sets-actors-acted-cutscenes-an.js) | 154706 |
 | [source/main/033-islandwear-v117.js](../../../source/main/033-islandwear-v117.js) | 143541 |
 | [source/main/034-story-v118.js](../../../source/main/034-story-v118.js) | 340060 |
 | [source/main/035-peoples-v118.js](../../../source/main/035-peoples-v118.js) | 116392 |
 | [source/main/036-home-arrival-v118-6.js](../../../source/main/036-home-arrival-v118-6.js) | 183045 |
 | [source/main/037-flora-v119.js](../../../source/main/037-flora-v119.js) | 68792 |
-| [source/main/038-human-ground-v118-9.js](../../../source/main/038-human-ground-v118-9.js) | 162230 |
+| [source/main/038-human-ground-v118-9.js](../../../source/main/038-human-ground-v118-9.js) | 164143 |
 | [source/main/039-sea-v119.js](../../../source/main/039-sea-v119.js) | 111501 |
 | [source/main/040-anim-v119.js](../../../source/main/040-anim-v119.js) | 139513 |
 | [source/main/041-outlaw-v119-1.js](../../../source/main/041-outlaw-v119-1.js) | 367608 |
@@ -278,7 +278,7 @@
 | [source/main/055zzzzz3-night-eyes.js](../../../source/main/055zzzzz3-night-eyes.js) | 15495 |
 | [source/main/055zzzzz4-cliff-climb.js](../../../source/main/055zzzzz4-cliff-climb.js) | 11302 |
 | [source/main/055zzzzz4-living-plants.js](../../../source/main/055zzzzz4-living-plants.js) | 76131 |
-| [source/main/055zzzzz5-leaf-light.js](../../../source/main/055zzzzz5-leaf-light.js) | 55686 |
+| [source/main/055zzzzz5-leaf-light.js](../../../source/main/055zzzzz5-leaf-light.js) | 56087 |
 | [source/main/055zzzzz5b-plant-feel.js](../../../source/main/055zzzzz5b-plant-feel.js) | 6832 |
 | [source/main/055zzzzz6-lisuna-hurt.js](../../../source/main/055zzzzz6-lisuna-hurt.js) | 19185 |
 | [source/main/055zzzzz7-homes.js](../../../source/main/055zzzzz7-homes.js) | 19401 |
@@ -305,7 +305,7 @@
 | [source/main/055zzzzzv-clear-of-the-roots.js](../../../source/main/055zzzzzv-clear-of-the-roots.js) | 3957 |
 | [source/main/055zzzzzw-on-the-ground.js](../../../source/main/055zzzzzw-on-the-ground.js) | 61939 |
 | [source/main/055zzzzzx-spine-scratches.js](../../../source/main/055zzzzzx-spine-scratches.js) | 8124 |
-| [source/main/055zzzzzy-true-light.js](../../../source/main/055zzzzzy-true-light.js) | 23331 |
+| [source/main/055zzzzzy-true-light.js](../../../source/main/055zzzzzy-true-light.js) | 23420 |
 | [source/main/055zzzzzz-himal.js](../../../source/main/055zzzzzz-himal.js) | 50666 |
 | [source/main/055zzzzzz1-stride.js](../../../source/main/055zzzzzz1-stride.js) | 107982 |
 | [source/main/055zzzzzz2-cloth-on-legs.js](../../../source/main/055zzzzzz2-cloth-on-legs.js) | 12189 |
@@ -417,7 +417,8 @@
 | [source/main/055zzzzzzzzn-put-away.js](../../../source/main/055zzzzzzzzn-put-away.js) | 2827 |
 | [source/main/055zzzzzzzzo-door-heaps.js](../../../source/main/055zzzzzzzzo-door-heaps.js) | 13436 |
 | [source/main/055zzzzzzzzp-each-house.js](../../../source/main/055zzzzzzzzp-each-house.js) | 41420 |
+| [source/main/055zzzzzzzzq-weather-marks.js](../../../source/main/055zzzzzzzzq-weather-marks.js) | 28244 |
 | [source/main/055zzzzzzzzz-rabbit.js](../../../source/main/055zzzzzzzzz-rabbit.js) | 14657 |
 | [source/main/055zzzzzzzzzz-deer.js](../../../source/main/055zzzzzzzzzz-deer.js) | 10372 |
 | [source/main/056-close-and-service-worker.js](../../../source/main/056-close-and-service-worker.js) | 1223 |
-| [source/main/INDEX.md](../../../source/main/INDEX.md) | 190669 |
+| [source/main/INDEX.md](../../../source/main/INDEX.md) | 191409 |

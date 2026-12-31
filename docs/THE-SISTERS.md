@@ -48,6 +48,8 @@ Studio can record, drop or batch-attach voice files. In source/studio/07-scene.j
 
 - 2026-12-31 10:54 UTC · c7611205. Added optional lab warm-up limit for software rendering. Current full run is still drawing the comparisons. Main advanced to 8bf6f9c4 with weather marks. Merge those changes before testing the voiced replay.
 
+- 2026-12-31 18:02 UTC · 51c2ff5c. Merged weather release 8bf6f9c4, rebuilt 1.14.93 and checked syntax. The earlier lab stopped with the workspace after both model checks passed. Replaying Free on Paper, then checking the full sheets and controller regressions.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.

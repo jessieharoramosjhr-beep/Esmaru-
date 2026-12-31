@@ -54,6 +54,7 @@ Start with [CLAUDE.md](../../CLAUDE.md), the applicable handoff, and [tests](../
 - [Dropped logs, stones, coal and sticks: their shapes, their weight under a foot, taking them up, the save](../../tests/dropped-things.cjs)
 - [The heap by a lived-in door: where it lies, that it stops nobody, shells that crunch](../../tests/door-heaps.cjs)
 - [Each house its own: whose thing stands at which wall, the two ruins and how far the sky looks in, in at the door on the stick, poles that hold her, the lamp at dusk](../../tests/each-house.cjs)
+- [Weather that leaves marks: a storm by the world's own weather, dry under roofs, drying at noon and at night, a puddle on the stick, the three voices of rain, the snow line, what it costs](../../tests/weather-marks.cjs)
 - [Two trails a stride apart are one, no strip of grass between](../../tests/one-trail.cjs)
 - [The ground round the stone houses: turf up to the wall, feet on what is drawn, grass on it, its cost](../../tests/turf-to-the-wall.cjs) (`PART=land,feet,grass,cost,pad,look`)
 - [tests/fire-look.cjs](../../tests/fire-look.cjs)
