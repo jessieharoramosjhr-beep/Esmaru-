@@ -114,16 +114,15 @@
     const s = Math.min(d, .85 * dt); e.x += dx / d * s; e.z += dz / d * s; const g = floor(e.x, e.y, e.z); if (g !== null && Math.abs(g - e.y) < .6) e.y = g + .001;
     e.anim += s * (typeof gait104StrideK === 'function' ? gait104StrideK(.85) : 2.4);
   }
-  HH.on('tick:filter', function (r, dt) {
-    if (!running || !M.on || paused || !(dt > 0)) return r;
+  M.tick = dt => {
     try {
       dearT -= dt; if (dearN !== props.length && dearT <= 0) { dearT = 1; dearCells(); }
       const n = ents.length; for (let i = 0; i < n; i++) if (ents[i]._out16) stepOut(ents[i], Math.min(.1, dt));
       /* everybody twice a second, a few at each step, whatever the frame rate */
       for (let k = Math.min(n, Math.max(1, Math.ceil(n * dt * 2))); k > 0; k--) { at = (at + 1) % n; const e = ents[at]; if (Math.hypot(e.x - P.x, e.z - P.z) < 60) mind(e); }
     } catch (err) { M.err = String(err && err.message || err); }
-    return r;
-  }, { id: 'claude2/among16:tick', owner: 'claude2', order: 99672 });
+  };
+  HH.on('tick:filter', function (r, dt) { if (running && M.on && !paused && dt > 0) M.tick(dt); return r; }, { id: 'claude2/among16:tick', owner: 'claude2', order: 99672 });
   M.clear = clear; M.dear = dearSet; M.mind = mind;
 })();
 /* ===================== [AMONG16] END ===================== */
