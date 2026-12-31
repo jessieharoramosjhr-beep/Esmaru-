@@ -44,7 +44,7 @@ HH.slow16 = (() => {
   const groundStep = () => {
     const z0 = order[strip] * ROWS;
     if (row < ROWS + 2) heights(clampN(z0 - 1 + row, N)); else shade(z0 + row - ROWS - 2);
-    if (++row < ROWS * 2 + 2) return false; send(z0); row = 0; if (++strip < order.length) return false; strip = -1; api.ground++; L116.hnT = performance.now() / 1000; return true; };
+    if (++row < ROWS * 2 + 2) return false; send(z0); row = 0; if (++strip < order.length) return false; strip = -1; api.ground++; gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, L116.hnTex); l116Shore(H); gl.activeTexture(gl.TEXTURE0); /* the shore's half, only where it is another one (055zzzzz2b) */ L116.hnT = performance.now() / 1000; return true; };
   const groundStart = () => {
     if (!H) { H = new Float32Array((N + 1) * (N + 1)); D = new Uint8Array(N * N * 4); have = new Int32Array(N + 1); order = new Uint8Array(N / ROWS); sub = Array.from(order, (_, i) => D.subarray(i * ROWS * N * 4, (i + 1) * ROWS * N * 4)); }
     job++; strip = 0; row = 0; /* the strip you stand in first, then out to both sides */ const me = clampN(Math.floor((+P.z || 0) / ROWS), order.length - 1); let n = 0; for (let d = 0; n < order.length; d++) { if (me - d >= 0) order[n++] = me - d; if (d && me + d < order.length) order[n++] = me + d; } };

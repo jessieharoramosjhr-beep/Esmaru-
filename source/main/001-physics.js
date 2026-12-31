@@ -21,8 +21,8 @@ function terrainPatch111(x,z){
 }
 function terrainPoint111(x,z){
   const ix=Math.floor(x),iz=Math.floor(z),p=terrainPatch111(ix,iz);if(!p)return null;
-  const u=x-ix,v=z-iz;
-  return u+v<=1?p.a+(p.b-p.a)*u+(p.c-p.a)*v:p.d+(p.c-p.d)*(1-u)+(p.b-p.d)*(1-v);
+  const u=x-ix,v=z-iz,y=u+v<=1?p.a+(p.b-p.a)*u+(p.c-p.a)*v:p.d+(p.c-p.d)*(1-u)+(p.b-p.d)*(1-v);
+  return WALK111.fine?WALK111.fine(ix,iz,x,z,y):y;/* on carved rock the ground is finer than a metre: 055zzzzzs1 */
 }
 function terrainSupport111(x,z,hw){
   // Maxima of the clipped triangles occur at rectangle corners or their diagonal intersections.
@@ -30,10 +30,11 @@ function terrainSupport111(x,z,hw){
   for(let iz=Math.floor(z0);iz<=Math.floor(z1);iz++)for(let ix=Math.floor(x0);ix<=Math.floor(x1);ix++){
     const p=terrainPatch111(ix,iz);if(!p)continue;
     const u0=Math.max(0,x0-ix),u1=Math.min(1,x1-ix),v0=Math.max(0,z0-iz),v1=Math.min(1,z1-iz);
-    const sample=(u,v)=>{const y=u+v<=1?p.a+(p.b-p.a)*u+(p.c-p.a)*v:p.d+(p.c-p.d)*(1-u)+(p.b-p.d)*(1-v);top=top===null?y:Math.max(top,y)};
+    const F=WALK111.fine,rock=F&&WALK111.rock(ix,iz),sample=(u,v)=>{let y=u+v<=1?p.a+(p.b-p.a)*u+(p.c-p.a)*v:p.d+(p.c-p.d)*(1-u)+(p.b-p.d)*(1-v);if(rock)y=F(ix,iz,ix+u,iz+v,y);top=top===null?y:Math.max(top,y)};
     sample(u0,v0);sample(u0,v1);sample(u1,v0);sample(u1,v1);
     for(const u of[u0,u1])if(1-u>=v0&&1-u<=v1)sample(u,1-u);
     for(const v of[v0,v1])if(1-v>=u0&&1-v<=u1)sample(1-v,v);
+    if(rock)for(let a=Math.ceil(u0*4);a<=u1*4;a++)for(let b=Math.ceil(v0*4);b<=v1*4;b++)sample(a*.25,b*.25);
   }/* v116 claudeB: river stepping stones are part of the walked surface, so feet go up and over them like ground */if(typeof st116FordSupport==='function'){const f=st116FordSupport(x,z,hw);if(f!==null)top=top===null?f:Math.max(top,f)}return top;
 }
 function bodyBlocked111(x,y,z,hw,h,smooth){
@@ -74,7 +75,7 @@ function moveBody(e,dx,dy,dz,hw,h){
   const wet=terrain&&e.inWater;
   e.hitX=e.hitZ=false;e.onGround=false;
   const rawFloor=typeof terrainHeights!=='undefined'?terrainHeights[Math.floor(e.x)+Math.floor(e.z)*SX]+1:null;
-  if(terrain&&wasGround&&dy<=0&&(Math.abs(surface-e.y)<.05||Math.abs(rawFloor-e.y)<.01)&&Math.abs(surface-e.y)<1.6&&!bodyBlocked111(e.x,surface+WALK111.skin,e.z,hw,h,true)){
+  if(terrain&&wasGround&&dy<=0&&(Math.abs(surface-e.y)<.05||Math.abs(rawFloor-e.y)<.01||surface>e.y&&WALK111.rock&&WALK111.rock(Math.floor(e.x),Math.floor(e.z))/* standing in carved rock (an old save): up onto it */)&&Math.abs(surface-e.y)<1.6&&!bodyBlocked111(e.x,surface+WALK111.skin,e.z,hw,h,true)){
     e.y=surface+WALK111.skin;e.onGround=true;
   }
   for(let i=0;i<n;i++){
@@ -93,6 +94,13 @@ function moveBody(e,dx,dy,dz,hw,h){
       if(bodyBlocked111(e.x,e.y,e.z,hw,h,terrain)){
         // From open ground onto a flat stone: a doorstep, the edge of a paved lane. The drawn ground beside it can lie a hand
         // lower than the stone, and that hand was a wall (29 Dec: she stopped dead on the way to supper).
+        // On carved rock (055zzzzzs1) it is the ground itself that has such an edge: a foot goes up onto it, as high as a kerb, if it is an edge and not the foot of a wall. Going up to the next whole metre instead left her in the air over it.
+        const crag=terrain&&wasSupported&&dy<=0&&WALK111.rock&&WALK111.rock(Math.floor(e.x),Math.floor(e.z)),edge=crag?terrainSupport111(e.x,e.z,hw):null;
+        if(crag&&edge!==null&&edge>e.y){const on=axis==='x'?terrainSupport111(e.x+Math.sign(d)*.35,e.z,hw):terrainSupport111(e.x,e.z+Math.sign(d)*.35,hw);
+          if(edge-e.y<=WALK111.kerb&&(on===null||on-edge<=.3)&&!bodyBlocked111(e.x,edge+WALK111.skin,e.z,hw,h,true)){e.y=edge+WALK111.skin;e.onGround=true;continue;}
+          // Somebody who already stands in the rock (it was built round them, an old save) walks out of it as if it were not there, never further in.
+          const at=e[axis];e[axis]=before;const in0=terrainSupport111(e.x,e.z,hw),held=in0>y0+.002&&edge<=in0+.02;e[axis]=at;if(held){WALK111.off=true;const free=!bodyBlocked111(e.x,y0,e.z,hw,h,true);WALK111.off=false;if(free){e.y=y0;e.onGround=true;continue;}}
+          e.y=y0;e[axis]=before;if(axis==='x'){e.hitX=true;e.vx=0}else{e.hitZ=true;e.vz=0}continue;}
         const low=e.y,rise=terrain&&wasSupported&&dy<=0?Math.floor(low)+1-low:1;   // from where the slope has put the feet by now
         if(rise<=WALK111.kerb&&!bodyBlocked111(e.x,low+rise+WALK111.skin,e.z,hw,h,true)){e.y=low+rise+WALK111.skin;e.onGround=true;continue;}
         e.y=y0;
@@ -820,7 +828,7 @@ function render(){if(CAS.on){renderCAS();return}if(IN.on){renderInterior();retur
   // water
   gl.useProgram(progT.p);enableAttrs(progT.a.aPos,progT.a.aUV,progT.a.aL);gl.depthMask(false);gl.uniform1f(progT.u.uAlpha,uw?.5:.66);gl.uniform1f(progT.u.uCut,0);gl.uniform1f(progT.uT,(performance.now()/1000)%600);gl.uniform3f(progT.uCamF,camEx,camEy,camEz);
   HH.canoe18?.waterBegin?.(progT);
-  if(!uw){const t=sk.top,h=sk.hor;setFogU(progT,fogNear,fogFar,typeof sea16Water==='function'&&sea16Water(sk,far)?fogCol:[t[0]*.45*.65+h[0]*.35,t[1]*.65*.65+h[1]*.35,t[2]*.8*.65+h[2]*.35])}{let tOff=0;try{tOff=typeof tideOff1125==='function'?tideOff1125():0}catch(_){}if(tOff){const M=TIDE_VP1125||(TIDE_VP1125=new Float32Array(16));M.set(mVP);for(let i=0;i<4;i++)M[12+i]+=M[4+i]*tOff;gl.uniformMatrix4fv(progT.u.uVP,false,M)}/* the sea's reflection is read from unit 5 (031, L116); skinned bones (023) and cave rock (055zzs) borrow that unit in the same frame, and the water was painted with them in coloured bands (fix, 23 Dec) */if(!window.__skipWt)try{gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,L116.rfOk&&!L116.refl?L116.rfTex:null);gl.activeTexture(gl.TEXTURE0)}catch(_){}if(!window.__skipWt)for(const c of vis)if(c.wt)drawM(c.wt);try{if(!window.__skipWt)seaRing(drawM)}catch(_){}try{if(!window.__skipWt&&typeof tideSheet1125==='function')tideSheet1125(drawM)}catch(_){}HH.canoe18?.waterEnd?.(progT,drawM);if(tOff)gl.uniformMatrix4fv(progT.u.uVP,false,mVP)}if(!uw)setFogU(progT,fogNear,fogFar,fogCol);
+  if(!uw){const t=sk.top,h=sk.hor;setFogU(progT,fogNear,fogFar,typeof sea16Water==='function'&&sea16Water(sk,far)?fogCol:[t[0]*.45*.65+h[0]*.35,t[1]*.65*.65+h[1]*.35,t[2]*.8*.65+h[2]*.35])}{let tOff=0;try{tOff=typeof tideOff1125==='function'?tideOff1125():0}catch(_){}if(tOff){const M=TIDE_VP1125||(TIDE_VP1125=new Float32Array(16));M.set(mVP);for(let i=0;i<4;i++)M[12+i]+=M[4+i]*tOff;gl.uniformMatrix4fv(progT.u.uVP,false,M)}/* the sea's reflection is read from unit 5 (031, L116); skinned bones (023) and cave rock (055zzs) borrow that unit in the same frame, and the water was painted with them in coloured bands (fix, 23 Dec) */if(!window.__skipWt)try{gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,L116.rfOk&&!L116.refl?L116.rfTex:null);gl.activeTexture(gl.TEXTURE0)}catch(_){}HH.shore16?.water(progT,null,uw);if(!window.__skipWt)for(const c of vis)if(c.wt)drawM(c.wt);try{if(!window.__skipWt)seaRing(drawM)}catch(_){}try{if(!window.__skipWt&&typeof tideSheet1125==='function')tideSheet1125(drawM)}catch(_){}HH.shore16?.water(progT,window.__skipWt?()=>{}:drawM,uw);/* the waves at the shore, 055zzzzz2b */HH.canoe18?.waterEnd?.(progT,drawM);if(tOff)gl.uniformMatrix4fv(progT.u.uVP,false,mVP)}if(!uw)setFogU(progT,fogNear,fogFar,fogCol);
   gl.depthMask(true);
   if(bmOn)drawOverlays();drawBPOverlay();if(!bmOn)drawViewModel(vb,sk,amb,fogNear,fogFar,fogCol);
   gl.disable(gl.BLEND);

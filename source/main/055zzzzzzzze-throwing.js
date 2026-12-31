@@ -17,7 +17,7 @@
 HH.throw16 = (() => {
   const L = HH.loose16, LIFT = HH.lift16, M = { on: !!(L && L.on && LIFT) && /[?&]throw=on/.test(location.search), err: null, st: { picked: 0, thrown: 0, hit: 0, dodged: 0, skips: 0, plop: 0, heard: 0, blocked: 0 }, last: null };
   if (!M.on) return M; const bad = (w, e) => { M.err = w + ' ' + String(e && e.stack || e).slice(0, 300); };
-  const { sin, cos, abs, sqrt, min, max, floor, hypot, exp, atan2, PI } = Math, G9 = 9.81, T = L.things, CAP = T.ST.length, ID4 = [0, 1, 2, 3].map(v => L.ID['stone' + v]), FLAT = [.8, 1, .15, 0] /* the third is round, the fourth is scoria, full of holes */;
+  const { sin, cos, abs, sqrt, min, max, floor, hypot, exp, atan2, PI } = Math, G9 = 9.81, T = L.things, CAP = T.ST.length, ID4 = [0, 1, 2, 3, 4, 5, 6, 7].map(v => L.ID['stone' + v]), FLAT = [.8, 1, .15, 0, 1, .3, .6, .15] /* the third is round, the fourth is scoria, full of holes; then the beach stones, the first of them flat as a coin */;
   const ss = t => { t = t < 0 ? 0 : t > 1 ? 1 : t; return t * t * (3 - 2 * t); }, cl = (v, a, b) => v < a ? a : v > b ? b : v, ri = () => (Math.random() + Math.random() + Math.random() + Math.random() - 2) * .866 * 2 /* about a bell curve of width one */;
 
   /* ============================ what you carry ============================ */
@@ -134,7 +134,7 @@ HH.throw16 = (() => {
     if (A.ph === 'take') { const k = stoop(); VR[0] = mix(VR[0], A.x, k); VR[1] = mix(VR[1], A.y + .045, k); VR[2] = mix(VR[2], A.z, k); } }
   const shown = () => n > 0 && out && (A.ph === 'draw' || A.ph === '' || A.ph === 'take' && (A.took || n > 1) || A.ph === 'throw' && (!A.gone || A.t > ACC + FOLLOW + BACK * .55)), live = () => (armed() || A.ph === 'take' || A.ph === 'throw') && free();
   { const was = drawViewModel; drawViewModel = function (vb, sk, amb, fogNear, fogFar, fogCol) { if (thirdPerson63() || S.viewmodel === false || !live()) return was.apply(this, arguments); try { eyes(); LIFT.arms(VL[0], VL[1], VL[2], VR[0], VR[1], VR[2], LIFT.lit(sk, amb, fogCol), GRIP); } catch (e) { bad('hands', e); restoreProgE(); } }; }
-  const NAME = [0, 1, 2, 3].map(v => 'loose16st' + v);
+  const NAME = ID4.map(k => L.KIND[k].mesh[0]);
   { const was = scatterDraw82; scatterDraw82 = function () { const r = was.apply(this, arguments); try { if (running && !IN.on && live() && shown()) { let x, y, z; if (thirdPerson63()) { if (performance.now() - hw > 400) return r; const s = sin(P.yaw), c = cos(P.yaw); x = P.x + HW[0] * c + HW[2] * s; y = P.y + HW[1]; z = P.z - HW[0] * s + HW[2] * c; } else { eyes(); const s = sin(P.yaw), c = cos(P.yaw); x = VR[0] - s * .012; y = VR[1] + .022; z = VR[2] - c * .012; } const k = BK[n - 1], s = BS[n - 1]; ibAdd(NAME[k], x, y, z, P.yaw + 1.1, s, s, s, 1, 1, 1, 1, 0, sunFrac(floor(P.x), floor(P.y + 1), floor(P.z)), 0); } } catch (e) { bad('stone', e); } return r; }; }
   /* seen from outside: the arm, the shoulders behind it, the step into it */
   const J = new Float64Array(3);
@@ -182,7 +182,7 @@ HH.throw16 = (() => {
 
   function reset() { n = 0; out = false; prac = 0; A.ph = ''; A.t = 0; DG.e = null; for (const q of LOOK) q.e = null; BY.fill(null); }
   HH.on('extSave:filter', d => { if (n || prac > 0) { const b = []; for (let i = 0; i < n; i++) b.push([BK[i], +BS[i].toFixed(2)]); d.throw16 = { b, o: out ? 1 : 0, p: +prac.toFixed(3) }; } return d; }, { id: 'throw16/save', owner: 'claudeA', order: 180353 });
-  HH.on('extLoad:filter', (r, d) => { try { reset(); const o = d && d.throw16; if (o) { for (const v of (o.b || []).slice(0, MAX)) if (v && v[0] >= 0 && v[0] < 4 && v[1] > .1 && v[1] < 2) { BK[n] = v[0]; BS[n] = v[1]; n++; } out = !!o.o && n > 0; prac = cl(+o.p || 0, 0, 1); } } catch (e) { bad('load', e); } return r; }, { id: 'throw16/load', owner: 'claudeA', order: 180353 });
+  HH.on('extLoad:filter', (r, d) => { try { reset(); const o = d && d.throw16; if (o) { for (const v of (o.b || []).slice(0, MAX)) if (v && v[0] >= 0 && v[0] < 8 && v[1] > .1 && v[1] < 2) { BK[n] = v[0]; BS[n] = v[1]; n++; } out = !!o.o && n > 0; prac = cl(+o.p || 0, 0, 1); } } catch (e) { bad('load', e); } return r; }, { id: 'throw16/load', owner: 'claudeA', order: 180353 });
   HH.on('startGame:before', reset, { id: 'throw16/reset', owner: 'claudeA', order: 180353 });
   return Object.assign(M, { take, press, let: let_, cancel, stow, ready, dropAll, find, q: Q, aim: AIM, look, armed, free, act: A, tick, speed, skill, launch, count: () => n, inHand: () => out, give: (k, s) => { if (n < MAX) { BK[n] = k; BS[n] = s || 1; n++; out = true; } }, practice: v => { if (v !== undefined) prac = v; return prac; }, reset });
 })();

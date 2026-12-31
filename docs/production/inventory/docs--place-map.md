@@ -4,7 +4,7 @@
 
 | Path | Bytes |
 |---|---:|
-| [docs/place-map/README.md](../../place-map/README.md) | 2959 |
+| [docs/place-map/README.md](../../place-map/README.md) | 3086 |
 | [docs/place-map/claims.jpg](../../place-map/claims.jpg) | 378536 |
 | [docs/place-map/claims.json](../../place-map/claims.json) | 1301 |
 | [docs/place-map/island.json](../../place-map/island.json) | 3187 |
