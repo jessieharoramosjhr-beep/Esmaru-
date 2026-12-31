@@ -380,6 +380,18 @@ Work sheet 95. Made by the goat's maker, with every distance half as long again.
 - **The herd is looked through twice a second at most, and by one deer at a time** (`chk` in its mind starts at a random moment), never in every picture.
 - Nobody has timed this on a real phone.
 
+## Ten flowers (1.14.83)
+Measured on this machine (SwiftShader), in the middle of the village in March: 96 near, 681 middle and 301 far plants in one picture.
+
+| What | How it is kept cheap |
+|---|---|
+| Handing them over, all of it | 0.5 ms a picture, 0.12 ms of it for feet, springs, bees and what is crushed. Typed arrays; nothing new is made |
+| Company round a plant | Worked out once for each place and each building of its piece of ground, 20 plants a picture, then kept |
+| Who has been trodden on | A number in the plant's turn (`lie16`), not a second model, list or call. The crushed ones age once a second |
+| Their sheet | Painted once with the game's own leaf sheet while the island is being made: 1.7 s here beside 1.7 s for the other. Half size on phones, where half as many flowers stand and none throws a shadow |
+| Shadows | Only what stands within five metres, in the middle shape |
+| Shader | The leaf light changed, so the shader book was renewed: `--renew`, then `--add`. A visit to First Light had missed 32 of 107 before |
+
 ## Rules for everything new
 1. **Never ask the chip** (`getParameter`, `isEnabled`, `getUniform`, `getError`, `readPixels`, `checkFramebufferStatus`)
    while playing. The layer answers the common ones; the others still stop the game.
