@@ -131,10 +131,37 @@ void main(){if(texture2D(uTop,vW.xz*uTs.x).r*uTs.y>vW.y-.08)discard;float a;
   }
   /* a drop from the eave on wet gravel: a short dull tick; into standing water it rings */
   function plink(x, y, z) {
-    if (!AC || !noiseBuffer || S.volume <= 0 || IN.on) return; const t = AC.currentTime; if (t < nextTick) return; const d = hypot(x - camEx, y - camEy, z - camEz); if (d > 9) return; nextTick = t + .06 + random() * .12; const v = (1 - d / 9) ** 2, wet = M.pools > .5 && random() < .4, g = AC.createGain(), p = AC.createStereoPanner ? AC.createStereoPanner() : null, dx = x - camEx, dz = z - camEz, l = hypot(dx, dz) || 1; if (p) p.pan.value = cl((dx * cos(P.yaw) - dz * sin(P.yaw)) / l * .8, -1, 1);
+    if (!AC || !noiseBuffer || S.volume <= 0 || IN.on) return; const t = AC.currentTime; if (t < nextTick) return; const d = hypot(x - camEx, y - camEy, z - camEz); if (d > 9) return; nextTick = t + .06 + random() * .12; const v = (1 - d / 9) ** 2 * (HH.rooms16?.inside ? .35 : 1), wet = M.pools > .5 && random() < .4, g = AC.createGain(), p = AC.createStereoPanner ? AC.createStereoPanner() : null, dx = x - camEx, dz = z - camEz, l = hypot(dx, dz) || 1; if (p) p.pan.value = cl((dx * cos(P.yaw) - dz * sin(P.yaw)) / l * .8, -1, 1);
     g.gain.setValueAtTime(0, t); if (wet) { const o = AC.createOscillator(), f = 700 + random() * 1300; o.type = 'sine'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 1.5, t + .05); g.gain.linearRampToValueAtTime(v * .03, t + .003); g.gain.exponentialRampToValueAtTime(1e-4, t + .06); o.connect(g); o.start(t); o.stop(t + .08); } else { const s = AC.createBufferSource(), b = AC.createBiquadFilter(); s.buffer = noiseBuffer; b.type = 'bandpass'; b.frequency.value = 900 + random() * 1700; b.Q.value = 2.2; g.gain.linearRampToValueAtTime(v * .10, t + .001); g.gain.exponentialRampToValueAtTime(1e-4, t + .025 + random() * .02); s.connect(b); b.connect(g); s.start(t, random() * 1.5, .06); }
     if (p) { g.connect(p); p.connect(master); } else g.connect(master);
   }
+  /* ---------- what the rain falls on is heard: leaves, bare earth, standing water ----------
+     Three short loops of single drops, made once at the first rain, a few hundred drops a quarter of a second so that no picture waits for them. [S] drops on leaves are heard at .6 to 1.2 and 4.4 to 5.6 kHz;
+     a drop in water rings because it shuts in a bubble of air, the smaller the higher. They hang on the hiss of the rain (SND.rainHi), so walls, the volume of nature and the end of the rain hold for them too */
+  const SR = 22050, KIND = [{ s: 5.3, n: 2600 }, { s: 4.1, n: 1400 }, { s: 6.7, n: 330 }], SD = { k: 0, n: 0, d: null, buf: [], g: [], ac: null, trees: 0, bare: 0 }; M.sound = SD;
+  function ring(d, at, f, ms, a, up) { const n = (ms * 5 * SR / 1000) | 0, L = d.length, dec = Math.exp(-1000 / (ms * SR)); let w = 6.28318 * f / SR, x = 0, y = a; const inc = 1 + (up || 0) / n; for (let i = 0; i < n; i++) { const c = 1 - w * w * .5 + w * w * w * w / 24, q = w - w * w * w / 6, X = x * c + y * q; y = (y * c - x * q) * dec; x = X * dec; d[(at + i) % L] += x; w *= inc; } }
+  function bake() {
+    if (SD.k >= 3) return; const K = KIND[SD.k]; if (!SD.d) { SD.d = new Float32Array((K.s * SR) | 0); SD.n = 0; } const d = SD.d, e = min(K.n, SD.n + 220);
+    for (; SD.n < e; SD.n++) { const at = (random() * d.length) | 0, r = random();
+      if (SD.k === 0) { const a = .04 + r * r * r; ring(d, at, 600 + random() * 600, 2.5 + random() * 3, a * .8); ring(d, at, 4400 + random() * 1200, .7 + random() * .9, a); }
+      else if (SD.k === 1) { const a = .05 + r * r * r; ring(d, at, 170 + random() * 360, 3 + random() * 4, a); ring(d, at, 1800 + random() * 1500, .5 + random() * .5, a * .35); }
+      else { const a = .05 + r * r; ring(d, at, 1100 + 5600 * random() * random(), 4 + random() * 9, a, .25); } }
+    if (SD.n < K.n) return; let q = 0; for (let i = 0; i < d.length; i++) q += d[i] * d[i]; const k = .1 / (sqrt(q / d.length) || 1); for (let i = 0; i < d.length; i++) d[i] = cl(d[i] * k, -1, 1); SD.buf[SD.k++] = d; SD.d = null;
+  }
+  function voice() {
+    if (SD.k < 3 || !AC || !SND.on || !SND.rainHi || S.volume <= 0) return; if (SD.ac !== AC) { SD.ac = AC; SD.g = SD.buf.map(d => { const b = AC.createBuffer(1, d.length, SR), s = AC.createBufferSource(), g = AC.createGain(); b.getChannelData(0).set(d); s.buffer = b; s.loop = true; g.gain.value = 0; s.connect(g); g.connect(SND.rainHi); s.start(0, random() * 3); return g; }); }
+    let t = 0; const x = camEx, z = camEz; if (M.rain > .02) for (const c of treeCanopies) { if (!c || c.felled || c._fell) continue; const d = hypot(c.x - x, c.z - z); if (d < 11) t += 1 - d / 11; } SD.trees = min(1, t * .8); SD.bare = bare(x, z);
+    const at = AC.currentTime, v = [1.0 + 4.2 * SD.trees, .5 + 1.8 * SD.bare, 2.6 * M.pools * (.35 + .65 * SD.bare)]; for (let i = 0; i < 3; i++) SD.g[i].gain.setTargetAtTime(v[i], at, .5);
+  }
+  let vT = 0; HH.on('tick:after', () => { const t = performance.now(); if (t - vT < 260 || !running || WX.r < .02 && !(M.hold && M.rain)) return; vT = t; try { if (SD.k < 3) bake(); else voice(); } catch (e) { bad('sound', e); } }, { id: 'claude1/marks16-sound', owner: 'claude1', order: 160910 });
+
+  /* ---------- a foot in a puddle: the same hollows as the shader's (pud16 in 038) ---------- */
+  const hs = (x, y) => { x = x * .1031 % 1; y = y * .1030 % 1; const k = x * (y + 33.33) + y * (x + 33.33); x += k; y += k; return (x + y) * x % 1; };
+  const ns = (x, y) => { const i = floor(x), j = floor(y); let a = x - i, b = y - j; a = a * a * (3 - 2 * a); b = b * b * (3 - 2 * b); return (hs(i, j) * (1 - a) + hs(i + 1, j) * a) * (1 - b) + (hs(i, j + 1) * (1 - a) + hs(i + 1, j + 1) * a) * b; };
+  M.puddle = (x, z) => { if (M.pools < .03) return 0; const g = terrainSupport111(x, z, .02); if (g == null || g < SEA + 1.4 || roofI && hypot(x - roofI.x, z - roofI.z) < 4.8) return 0; const a = (terrainSupport111(x + 1, z, .02) ?? g) - (terrainSupport111(x - 1, z, .02) ?? g), b = (terrainSupport111(x, z + 1, .02) ?? g) - (terrainSupport111(x, z - 1, .02) ?? g), s = (a * a + b * b) / 4, fl = 1 - cl((s / (1 + s) - .003) / .021, 0, 1); if (fl < .02) return 0;
+    const m = cl((fp119Soft(x, z) - .12) / .48, 0, 1), n = ns(x * .62 + 31, z * .62 + 31) * .56 + ns(x * 1.9 + 7, z * 1.9 + 7) * .30 + ns(x * 6.3, z * 6.3) * .14; return max(0, .17 + M.pools * .25 * (.42 + .58 * m) - n + (fl - 1) * .2); };
+  M.steps = 0; { const was = sfx.step; if (was) sfx.step = function () { let d = 0; try { d = P.onGround !== false && !P.headWater ? M.puddle(P.x, P.z) : 0; if (d > .004) { M.steps++; noiseHit(.15, .05 + min(.07, d), 1100, 'bandpass'); noiseHit(.06, .035, 3200, 'highpass'); const y = P.y + .01; for (let i = 0; i < 6; i++) put(P.x + (random() - .5) * .5, y, P.z + (random() - .5) * .5, 1, y); return; }
+    } catch (_) {} const r = was.apply(this, arguments); try { if (M.film > .55 && !HH.rooms16?.inside && !IN.on && fp119Soft(P.x, P.z) > .3) noiseHit(.09, .028, 420, 'lowpass'); } catch (_) {} return r; }; }
   HH.on('drawAmbient:after', () => { if (IN.on || bmOn || !IB.ext || !running && !M.hold) return; try { const t = performance.now(), dt = cl((t - lastT) / 1000, 0, .05); lastT = t; if (P.headWater) return; fall(dt); strikes(dt); } catch (e) { bad('draw', e); } finally { try { restoreProgE(); } catch (_) {} } }, { id: 'claude1/marks16-draw', owner: 'claude1', order: 620 });
   /* another world begins dry or wet by its own weather */
   HH.on('startGame:before', () => { when.fill(-1); film.fill(0); pool.fill(0); PX.fill(0); M.run = 0; tC = -1; topV = -1; }, { id: 'claude1/marks16-world', owner: 'claude1' });
