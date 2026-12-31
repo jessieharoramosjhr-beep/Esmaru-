@@ -79,6 +79,15 @@ Jessie, 31 December 2026: "I would rather you pick 10 flowers and then make them
 
 **In company [G].** In the photographs hardly any of them stands alone: seed falls round the mother's foot. So each has some of its own kind round it, from one (lavender) to eight (crocus, marigold), within a step; never on a path, a floor or rock. The turf is short where they stand, as it is in the photographs.
 
+## The two behind the houses, looked at closely (31 December 2026)
+
+Small mallow and small nettle are no flowers to look at, but they are what tells that people live here. They were made to the same measure as the ten: seven ages each, near and middle distance, swaying, lying down under a foot. Where they stand and why: [YARDS.md](YARDS.md).
+
+- **Small mallow, *Malva parviflora*.** **[S]** from twelve photographs: a leaf like a pleated fan, seven blunt lobes with coarse teeth, a pale vein down each fold, on a stalk as long as the leaf or longer; stems that lean out from one foot and lift their ends; in the crook of every leaf stalk, close to the hairy stem, small whitish flowers half hidden in a green cup, and beside them the fruits, flat green rounds of seeds in a five-pointed star. As the plant ages the fruits lowest on the stem turn pinkish brown first. **[G]** knee high in the rich corner; in summer brown stems with the fruits still on them.
+- **Small nettle, *Urtica urens*.** **[S]** from twelve photographs: square stems, reddish when older; leaves in pairs, each pair across the one below, broad, cut into coarse saw teeth, swollen between sunken veins, with single white hairs; green clusters of flowers no larger than a grain at every joint; the tip crowded with small pale leaves. In the islands it is called *ortiguilla*, and Viera y Clavijo (end of the 1700s) calls it a very common wild plant there ([dictionary of Canary words, RAE](https://www.rae.es/tdhle/ortiguilla)).
+- **It stings.** **[S]** The hairs of the nettle family hold acetylcholine, histamine and serotonin; from nettles (*Urtica*) in general the pain can last an hour or two and a tingling up to twelve ([review, Toxins 2021](https://www.mdpi.com/2072-6651/13/2/141), *extract*). **[G]** In the game: a prick in the hands of the player, a sharp breath through the teeth, a little strength, once a second at most while she walks through standing nettles. Trodden flat they sting nobody.
+- **Eaten and used.** **[S]** Of the large nettle, in Spain, it is written that it was given to goats and boiled for pigs ([inventory of traditional knowledge, MITECO](https://www.miteco.gob.es/es/biodiversidad/temas/inventarios-nacionales/iect_urtica_dioica_tcm30-164128.pdf), *extract*). No source was found for what the people of the islands did with either plant before the conquest. **[G]** Goats crop the mallow and leave the standing nettle.
+
 ## Underfoot
 
 Jessie, the same night: "Make sure they get crushed if you step on them", "it should feel like real life interacting with those plants", "Make sure they sway with the winds", "Check all the systems in the world and see how those can be connected." Built in `055zzzzzzzzl-flowers-live.js`.

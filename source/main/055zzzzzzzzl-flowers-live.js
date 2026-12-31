@@ -17,6 +17,7 @@
    - Lavender trodden or walked through stays on the clothes: you smell less of work and goats for an hour or two (smell108).
    - Bees of the kind that visits the island's lavender ([S] two anthophorids, Tenerife) go from open flower to open flower by day. [S] rain, a wind over some 24 km/h, cold and low light keep them home.
    - Steps through plants sound of leaves.
+   - A nettle stings: a prick, a sharp breath, a little strength. Trodden flat it does not.
    Research and links: docs/research/FLOWERS.md, "Underfoot". Test: tests/flowers.cjs. ?flowers=off.
    Frame rules: typed arrays; the plants near you are listed by 055zzzzzzzzk as it hands them over (256 at most); a foot looks only through that list; ten walkers at most, looked for four times a second;
    the crushed ones age once a second; 32 petals, 8 bees. On phones half the petals, 4 bees. Nothing is made new in a frame; one small record when a plant is broken for the first time. */
@@ -52,7 +53,11 @@ HH.flowersLive16 = (() => {
     if (F.sp[kd].k === 'lav') L.scent = min(1, L.scent + .35 * hit); }
   function lift(dt) { for (let n = 0; n < AN; n++) { const q = A[n], end = shown(q.r, day()); if (q.hold > 0) { q.hold -= dt; q.v += (q.top - q.v) * min(1, dt * 16); } else q.v += (end - q.v) * min(1, dt / q.tau * 1.6); LV[q.i] = flat(q.v); DR[q.i] = q.r.d; if (q.hold <= 0 && abs(q.v - end) < .02) { put(q.i, end, q.r); A[n] = A[--AN]; A[AN] = q; n--; } } }
   /* a foot comes down at x, z: size of the foot, weight (1 a grown person walking), the way it goes */
-  function foot(x, z, size, w, a) { let any = -1; for (let j = 0; j < NE.n; j++) { const dx = NE.x[j] - x, dz = NE.z[j] - z, R = K[NE.k[j]][2] + size, d = dx * dx + dz * dz; if (d > R * R) continue; const e = sqrt(d) / R; press(j, w, a + (Math.random() - .5) * .7, 1 - .55 * e * e); any = j; } return any; }
+  /* a nettle that stands stings whoever walks through it with bare legs: a prick in the hands of the player, a sharp breath through the teeth, a little of the strength gone. One that lies stings nobody any more. Once a second at most */
+  const NET = F.sp.findIndex(p => p.k === 'net'); let ouch = -9; L.stung = 0;
+  function sting() { const t = performance.now() / 1000; if (t - ouch < 1) return; ouch = t; L.stung++; if (PAD.on && typeof rumble === 'function') rumble(.05, .30, 60); try { if (mode === 'survival') P.stam = max(5, P.stam - 1.5); const v = fxPlayerVoice(); fxN({ t: 'bandpass', f: 3100 * v.fs, f2: 4200 * v.fs, q: 1.3, v: .055, d: .17, a: .05 }); } catch (_) {} }
+  let her = false;
+  function foot(x, z, size, w, a) { let any = -1; for (let j = 0; j < NE.n; j++) { const dx = NE.x[j] - x, dz = NE.z[j] - z, R = K[NE.k[j]][2] + size, d = dx * dx + dz * dz; if (d > R * R) continue; if (her && NE.k[j] === NET && NE.s[j] < 6 && LV[NE.c[j]] < 6) sting(); const e = sqrt(d) / R; press(j, w, a + (Math.random() - .5) * .7, 1 - .55 * e * e); any = j; } return any; }
   L.foot = foot;
 
   /* ---------- 3. whose feet ---------- */
@@ -65,7 +70,7 @@ HH.flowersLive16 = (() => {
     /* every step of the way, also when a picture took long */
     const a = atan2(dz, dx), ux = dx / d, uz = dz / d; for (let n = 0; n < 4 && e._fld >= gap; n++) { e._fld -= gap; e._fls = -(e._fls || 1); const s = e._fls * (h ? .07 + .05 * h : .085), px = x - ux * min(d, e._fld), pz = z - uz * min(d, e._fld), w = h ? h : (run ? 1.2 : 1) * (me && CB.crouch ? .55 : 1) * (e.child || e.kid72 || e.age < 13 ? .6 : 1); foot(px - uz * s + ux * .10, pz + ux * s + uz * .10, h ? .035 : .075, w, a); if (h > .4) foot(px - uz * s - ux * .45, pz + ux * s - uz * .45, .035, w, a); } }
   let air = false, vy = 0;
-  function mine() { if (P.flying || bmOn) return; if (!P.onGround) { air = true; vy = min(vy, P.vy || 0); return; } if (air) { air = false; if (vy < -3) { const a = atan2(P.vz || 0, P.vx || .01); foot(P.x + .09, P.z, .09, min(1.8, -vy / 5), a); foot(P.x - .09, P.z, .09, min(1.8, -vy / 5), a); } vy = 0; } walk(P, true); }
+  function mine() { if (P.flying || bmOn) return; if (!P.onGround) { air = true; vy = min(vy, P.vy || 0); return; } if (air) { air = false; if (vy < -3) { const a = atan2(P.vz || 0, P.vx || .01); foot(P.x + .09, P.z, .09, min(1.8, -vy / 5), a); foot(P.x - .09, P.z, .09, min(1.8, -vy / 5), a); } vy = 0; } her = true; walk(P, true); her = false; }
   /* heads down: what stands in front of the mouth is cropped to its young leaves */
   function graze() { for (let n = 0; n < WN; n++) { const e = W[n], h = HOOF(e.type); if (!(h >= .5) || e.dead) continue; let eats = e.graze72 > 0; try { const g = HH.goat16 && HH.goat16.state && HH.goat16.state(e); if (g) eats = g.graze > .8; } catch (_) {} if (!eats || Math.random() > .2) continue; const a = e.yaw || 0, x = e.x + sin(a) * (.35 + .4 * h), z = e.z + cos(a) * (.35 + .4 * h);
     for (let j = 0; j < NE.n; j++) if (EAT[NE.k[j]] && NE.s[j] > 0 && NE.s[j] < 6 && (NE.x[j] - x) ** 2 + (NE.z[j] - z) ** 2 < .10) { const r = rec(NE.c[j], NE.k[j]); if (r.e > day()) continue; r.e = day() + 2.5; CP[NE.c[j]] = 1; L.eaten++; break; } } }

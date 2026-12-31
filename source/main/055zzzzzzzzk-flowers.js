@@ -6,6 +6,8 @@
    What it does: ten flowers of the Canaries, each put together the way the real one is: sand crocus, buttercup, viper's bugloss, field marigold, sweet alison, asphodel,
    Canary lavender, marguerite, trefoil and the mauve cineraria. Petal by petal, stamens, buds, the green cup, hairs, the leaf with its veins on its own stalk. Each grows
    where it grows, flowers in its months, then sets seed, dries, dies back or stays green, as it does there. Crocus and marigold shut at dusk and in rain.
+   And two that are no flowers to look at: small mallow and small nettle. They stand as a thicket in the rich corner behind each house and by the heaps (docs/research/YARDS.md), the first thing
+   that tells that people have lived there for long.
    Research: docs/research/FLOWERS.md (months counted from 121,000 dated sightings, shapes read from 460 photographs, close up and month by month [S]; where each stands
    [G]). No photograph, and no part of one, is in here.
 
