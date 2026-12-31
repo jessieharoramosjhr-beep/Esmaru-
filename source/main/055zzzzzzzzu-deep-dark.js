@@ -29,8 +29,18 @@ HH.deep16 = (() => {
   { const was = l116State; l116State = function () { const s = was.apply(this, arguments), k = M.k; if (k > 0 && s) { const g = 1 - k; dim(s.C, g); dim(s.F, 1 - .985 * k); dim(s.G, 1 - .985 * k); dim(s.glowC, g); dim(s.fogS, g); s.moonI *= g; s.s += (-1 - s.s) * k; } return s; }; }
   { const was = l116WaterNear; l116WaterNear = function () { return M.k > .6 ? false : was.apply(this, arguments); }; }
   const UW = [.0035, .0085, .0075]; { const was = setFogU; setFogU = function (p, n, f, c) { if (M.k > .5) return P.headWater ? was.call(this, p, .3, 7.5, UW) : was.call(this, p, 7, 34, BLACK); return was.apply(this, arguments); }; } const BLACK = [.004, .0035, .0035];
+  /* fires and lamps of the village above do not shine through sixteen metres of rock */
+  HH.on('light116:lights', list => { if (M.k > .5 && list && list.length) { let n = 0; for (let i = 0; i < list.length; i++) { const l = list[i], X = floor(l.x), Z = floor(l.z); if (inB(X, 1, Z) && l.y < terrainHeights[X + Z * SX] - 1) list[n++] = l; } list.length = n; } return list; }, { id: 'claude1/deep16-lights', owner: 'claude1', order: 99490 });
   { let was = -1; HH.on('tick:after', () => { const w = M.k > .5 ? 1 : 0; if (w !== was) { was = w; const u = document.getElementById('under'); if (u) u.style.opacity = w ? '0' : ''; } }, { id: 'claude1/deep16-veil', owner: 'claude1', order: 160930 }); }
   { const was = render; render = function () { if (!(typeof L116 !== 'undefined' && L116.refl)) look(); return was.apply(this, arguments); }; }
+
+  /* ---------- a body stops where the rock is seen, not where its blocks end, and the feet stand on what is seen ---------- */
+  M.foot = 0; M.pushed = 0; let fx = 0, fz = 0, fwant = 0, fn = 0;
+  function press(C, y, rim) { const s = C.field(P.x, y, P.z); if (s < rim) return; const e = .2, gx = C.field(P.x + e, y, P.z) - C.field(P.x - e, y, P.z), gz = C.field(P.x, y, P.z + e) - C.field(P.x, y, P.z - e), g = Math.hypot(gx, gz) / (2 * e); if (g < .08) return; const m = Math.min(.16, (s - rim) / g), l = Math.hypot(gx, gz), nx = P.x - gx / l * m, nz = P.z - gz / l * m;
+    if (bodyBlocked111(nx, P.y + .05, nz, .16, 1.5) && !bodyBlocked111(P.x, P.y + .05, P.z, .16, 1.5)) return; P.x = nx; P.z = nz; const v = (P.vx * gx + P.vz * gz) / l; if (v > 0) { P.vx -= gx / l * v; P.vz -= gz / l * v; } M.pushed++; }
+  { const was = updatePlayer; updatePlayer = function (dt) { const r = was.apply(this, arguments); try { if (M.k > .3 && !P.flying && !P.dead) { const C = R(); if (inCave(P.x, P.y + 1, P.z) >= 0) { press(C, P.y + .75, .36); press(C, P.y + 1.55, .34); }
+          if (P.onGround && ((P.x - fx) ** 2 + (P.z - fz) ** 2 > .004 || ++fn > 20)) { fx = P.x; fz = P.z; fn = 0; const h = C.floorAt(P.x, P.y, P.z); fwant = h == null ? 0 : Math.max(-.42, Math.min(.3, h - P.y)); } else if (!P.onGround) fwant = 0; } else fwant = 0; M.foot += (fwant - M.foot) * Math.min(1, (dt || .016) * 11); } catch (e) { bad('body', e); } return r; }; }
+  { const was = feetVis; feetVis = function () { return was.apply(this, arguments) + (M.k > .3 ? M.foot : 0); }; }
 
   /* ---------- the swimmer and the breath go by the stream's own surface: no tide reaches it ---------- */
   M.top = (X, Z, y) => { if (!inB(X, 1, Z)) return null; let Y = Math.min(SY - 2, floor(y)); for (let n = 0; n < 6 && Y > 0; n++, Y--) if (world[IDX(X, Y, Z)] === WATER) { while (Y < SY - 1 && world[IDX(X, Y + 1, Z)] === WATER) Y++; return Y; } return null; };
@@ -71,7 +81,7 @@ HH.deep16 = (() => {
       RV.set(mVP); for (let i = 0; i < 4; i++) { RV[12 + i] += 2 * l * mVP[4 + i]; RV[4 + i] = -mVP[4 + i]; } try { draw(RV, l); has = true; M.mirror++; } finally { gl.bindFramebuffer(gl.FRAMEBUFFER, was); gl.viewport(vp[0], vp[1], vp[2], vp[3]); } } catch (e) { bad('mirror', e); } };
 
   /* ---------- drawing it, after everything solid ---------- */
-  let pr = null; const prog = () => pr || (pr = mkProg(`attribute vec3 aPos;attribute vec4 aFl;attribute float aAl;uniform mat4 uVP;varying highp vec3 vP;varying vec4 vF;varying float vA;void main(){vP=aPos;vF=aFl;vA=aAl;gl_Position=uVP*vec4(aPos,1.);}`,
+  M.pr = null; const prog = () => M.pr || (M.pr = mkProg(`attribute vec3 aPos;attribute vec4 aFl;attribute float aAl;uniform mat4 uVP;varying highp vec3 vP;varying vec4 vF;varying float vA;void main(){vP=aPos;vF=aFl;vA=aAl;gl_Position=uVP*vec4(aPos,1.);}`,
 `precision highp float;/* nolight116: the cave's water is lit here */
 uniform sampler2D uRock,uMir;uniform vec3 uCam,uDay;uniform vec4 uPL[8],uPC[8];uniform vec4 uRg[6];uniform float uNL,uT,uHas,uLv,uUnd;uniform vec2 uPx;varying highp vec3 vP;varying vec4 vF;varying float vA;
 vec2 sl(vec2 p,float k){float e=1./256.;vec2 u=p*k;float a=texture2D(uRock,u).g;return vec2(texture2D(uRock,u+vec2(e*2.,0.)).g-a,texture2D(uRock,u+vec2(0.,e*2.)).g-a);}
@@ -82,7 +92,7 @@ for(int i=0;i<8;i++){if(float(i)>=uNL)break;vec3 d=uPL[i].xyz-vP;float r=length(
 float al=fall*(.10+.80*torn);vec3 col=(L*.62+uDay*.5)*(.25+.75*torn);float fo=smoothstep(34.,12.,D);gl_FragColor=vec4(col*al*fo,al*fo);return;}
 vec2 run=vP.xz-f*uT*.34;vec2 n=sl(run,.13)*.9+sl(run*mat2(.8,.6,-.6,.8)-f*uT*.21,.41)*.55+sl(vP.xz*mat2(.6,-.8,.8,.6)+uT*.05,.95)*.22;n*=mix(1.7,1.,vF.z);
 for(int i=0;i<6;i++){vec2 d=vP.xz-uRg[i].xy;float r=length(d),t=uRg[i].z,w=uRg[i].w;if(w>.0){float x=(r-t*.55)*17.;n+=d/max(r,.03)*sin(x)*exp(-x*x*.05)*w*.10/(1.+r*1.5);}}
-vec3 N=normalize(vec3(-n.x*1.15,1.,-n.y*1.15));float under=uUnd;if(under>.5)N=-N;float nv=max(dot(N,V),.02);float F=.02+.98*pow(1.-nv,5.);
+vec3 N=normalize(vec3(-n.x*1.15,1.,-n.y*1.15));float under=uUnd;if(under>.5)N=-N;float nv=max(dot(N,V),.02);float F=.025+.975*pow(1.-nv,4.4);
 vec2 sc=gl_FragCoord.xy*uPx+vec2(n.x,n.y)*(.10+.22/(1.+D*.3));vec3 re=uHas>.5&&abs(vP.y-uLv)<.1?texture2D(uMir,clamp(sc,.002,.998)).rgb:vec3(.004);
 vec3 sp=vec3(0.),near=vec3(0.);for(int i=0;i<8;i++){if(float(i)>=uNL)break;vec3 d=uPL[i].xyz-vP;float r=length(d),q=clamp(1.-r/(uPL[i].w*2.6),0.,1.);vec3 l=d/r,c=uPC[i].rgb*q*2.1/(1.+.10*r*r);sp+=c*pow(max(dot(N,normalize(l+V)),0.),380.)*7.;near+=c*max(l.y,0.);}
 float thick=mix(.10,1.,vF.z);float ab=(1.-exp(-thick*.62/nv))*.72;vec3 body=vec3(.010,.021,.018)*(near*.8+uDay*.6);

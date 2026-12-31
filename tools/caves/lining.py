@@ -20,7 +20,7 @@ ss = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 
 U, V = np.meshgrid(np.arange(N, dtype=float), np.arange(N, dtype=float), indexing='ij')
 wx, wy = noise(1, 9, 1.6), noise(1, 9, 1.6)
 # lumps: big, then smaller ones that lie on them, each rounded on top and pinched between (a skin that sagged while soft)
-def lumps(lo, hi, p, warp): n = at(noise(lo, hi, p), U + wx * warp, V + wy * warp); return 1 - np.abs(n) ** .85
+def lumps(lo, hi, p, warp): n = at(noise(lo, hi, p), U + wx * warp, V + wy * warp); return np.sqrt(n * n + .03) ** .8
 big = lumps(2, 7, 1.7, 26); mid = lumps(7, 22, 1.5, 16); small = lumps(22, 70, 1.4, 7); h = .52 * big + .30 * mid + .13 * small
 # plates: the cracks of cooling
 def cells(n, warp, seed):
