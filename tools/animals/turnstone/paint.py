@@ -35,9 +35,9 @@ def line(px, py, pts, w, soft):
     t = np.clip(((X - a[:, 0]) * dx + (Y - a[:, 1]) * dy) / (dx * dx + dy * dy), 0, 1); r = np.sqrt((X - a[:, 0] - t * dx) ** 2 + (Y - a[:, 1] - t * dy) ** 2) - (np.asarray(w)[:-1] + (np.asarray(w)[1:] - np.asarray(w)[:-1]) * t); return sm(soft, -soft, np.min(r, -1))
 
 # ---------------------------------------------------------------- where on the bird is what (px, py: seen from the side; ax: mm from the middle)
-WHITE = C(.875, .872, .862); BLACK = C(.060, .053, .056); CHEST = C(.470, .255, .150); CHESTL = C(.68, .46, .29); BRN = C(.222, .188, .160); BRNM = C(.340, .294, .250); FRI = C(.55, .50, .44); DKBR = C(.108, .093, .087)
-def marks(px, py, ax):
-    edge = np.interp(py, [225, 262, 300, 350, 400, 446, 476, 498, 514], [442, 414, 428, 434, 431, 420, 400, 368, 308]) - 88 * np.exp(-(ax / 7.0) ** 2) + 9 * np.sin(py * .11 + ax) * (ax > 9)
+WHITE = C(.866, .850, .900); BLACK = C(.060, .053, .056); CHEST = C(.445, .258, .165); CHESTL = C(.68, .46, .29); BRN = C(.222, .188, .160); BRNM = C(.340, .294, .250); FRI = C(.555, .505, .455); DKBR = C(.108, .093, .087)
+def marks(px, py, ax, wide=0.):
+    edge = np.interp(py, [225, 262, 300, 350, 400, 446, 476, 498, 514], [442, 414, 428, 434, 431, 420, 400, 368, 308]) + wide * np.interp(py, [240, 290, 340, 430, 480, 505], [0, 20, 42, 46, 34, 10]) - 88 * np.exp(-(ax / 7.0) ** 2) + 9 * np.sin(py * .11 + ax) * (ax > 9)
     m = {}
     band = sm(5, -5, px - edge) * sm(236, 262, py + np.maximum(0, px - 300) * .25)
     wedge = poly(px, py, [(400, 214), (352, 240), (300, 264), (274, 290), (264, 330), (276, 366), (300, 392), (318, 366), (328, 322), (350, 287), (384, 252), (408, 230)], 7)
@@ -63,20 +63,20 @@ def dress(px, py, ax, r, r2):
         for nme, v in (('base', base), ('dark', dark), ('edge', edge)): d[nme] = mix(d[nme], np.asarray(v, np.float32), k)
         for nme, v in (('ew', ew), ('ea', ea), ('sa', sa)): d[nme] = d[nme] + (v - d[nme]) * k
     t = (.80 + .42 * r)[:, None]; hard = lambda k, q=.76: (k > .5 + q * (r2 - .5)).astype(float); neat = lambda k: hard(k, .30)   # each feather is one or the other: that is what makes the edges ragged
-    B = hard(np.maximum(m['band'], m['neck']))
+    B = hard(np.maximum(m['band'], m['neck'])); mb = marks(px, py, ax, 1.)['band']      # in the breeding dress the black goes on nearly to the wing
     # winter: the breast is dark brown, nearly black in two bars, paler and mottled between them, with pale flecks
     pale = hard(m['wedge'] * .85); fl = (r2 > .80)
-    put(w, B, DKBR * t, DKBR * .7, DKBR * 1.9, .16, .25 + .35 * r, .35); put(w, B * pale, mix(BRNM * .80, C(.47, .425, .375), (.75 * r)), BRN * .8, C(.60, .56, .51), .26, .45, .85); put(w, B * fl * (1 - pale) * (px < 300), BRNM, BRN, C(.55, .49, .42), .28, .7, .4)
-    put(s, neat(np.maximum(m['band'], m['neck'])), BLACK * t, BLACK * .8, BLACK * 1.5, .15, .2, .2); put(s, neat(m['wedge']), WHITE, WHITE * .92, WHITE, .2, 0, .1)
+    put(w, B, DKBR * t, DKBR * .7, DKBR * 1.9, .16, .25 + .35 * r, .35); put(w, B * pale, mix(BRNM * .80, C(.47, .425, .375), (.75 * r)), BRN * .8, C(.60, .56, .51), .26, .45, .85); put(w, B * (r2 > .80 + .10 * (px > 300)) * (1 - pale), mix(DKBR, BRNM, .35 + .45 * r), BRN * .8, C(.50, .45, .40), .24, .55, .6)
+    put(s, neat(np.maximum(mb, m['neck'])), BLACK * t, BLACK * .8, BLACK * 1.5, .15, .2, .2); put(s, neat(m['wedge']), WHITE, WHITE * .92, WHITE, .2, 0, .1)
     # the back: dark feathers with a narrow pale hem; breeding: black with chestnut in long bands
     K_ = hard(m['back']); put(w, K_, BRN * t, BRN * .66, FRI * (.80 + .3 * r)[:, None], .17, .80, .6); red = ((ax > 5.5) & (ax < 13) | (r > .82)).astype(float); put(s, K_, BLACK * t, BLACK * .8, CHESTL, .15, .30, .3); put(s, K_ * red, CHEST * t, BLACK * 1.5, CHESTL, .22, .5, .45)
     lo = hard(m['low']); put(w, lo, WHITE, WHITE * .94, WHITE, .2, 0, .06); put(s, lo, WHITE, WHITE * .94, WHITE, .2, 0, .06); ru = hard(m['rump']); put(w, ru, BLACK * 1.35, BLACK, BLACK * 2.2, .15, .3, .3); put(s, ru, BLACK * 1.2, BLACK, BLACK * 2, .15, .3, .3)
     # the head
     hd = hard(m['head']); nk = hard(m['side']) * (1 - hd); put(w, nk, mix(BRNM * .9, C(.42, .375, .325), .5 * r) * (.80 + .3 * r2)[:, None], DKBR * 1.1, C(.56, .50, .43), .25, .55, .8); put(w, hd, mix(BRNM * 1.0, C(.52, .47, .41), .80 * r) * (.80 + .4 * r2)[:, None], DKBR * 1.15, C(.63, .58, .52), .28, .50, 1.0)
     cr = hd * hard(m['crown']); put(w, cr, BRN * 1.30 * t, DKBR * .85, C(.54, .485, .42), .24, .50, 1.0)
-    dk = hd * hard(np.maximum(m['lore'] * .9, m['malar'] * .62)); put(w, dk, DKBR * 1.35 * t, DKBR, BRNM * 1.05, .2, .35, .5)
-    ck = hd * hard(poly(px, py, [(156, 184), (190, 186), (200, 206), (192, 232), (158, 232)], 6) * .8); put(w, ck, C(.60, .55, .485) * t, BRNM, C(.74, .70, .65), .25, .5, .5)   # paler round the bill
-    su = hd * hard(poly(px, py, [(196, 148), (236, 142), (292, 146), (330, 164), (322, 178), (280, 162), (238, 156)], 6) * .8); put(w, su, C(.62, .565, .49) * t, BRNM * .9, C(.74, .69, .62), .25, .5, .7)   # and a pale brow
+    dk = hd * hard(np.maximum(m['lore'] * .9, m['malar'] * .45)); put(w, dk, DKBR * 1.35 * t, DKBR, BRNM * 1.05, .2, .35, .5)
+    ck = hd * hard(poly(px, py, [(156, 184), (190, 186), (200, 206), (192, 232), (158, 232)], 6) * .8); put(w, ck, C(.545, .50, .455) * t, BRNM, C(.68, .64, .60), .25, .5, .5)   # paler round the bill
+    su = hd * hard(poly(px, py, [(196, 148), (236, 142), (292, 146), (330, 164), (322, 178), (280, 162), (238, 156)], 6) * .8); put(w, su, C(.53, .485, .435) * t, BRNM * .9, C(.66, .615, .56), .25, .5, .7)   # and a pale brow
     ea = hd * hard(poly(px, py, [(240, 172), (300, 168), (322, 196), (286, 222), (246, 212)], 10) * .75); put(w, ea, BRN * 1.05 * t, DKBR, BRNM * 1.2, .2, .4, .6)
     th = neat(m['throat']); put(w, th, C(.90, .89, .875), C(.55, .51, .47), WHITE, .3, .5, .20 + .5 * (r > .7)); put(s, th, WHITE, WHITE * .9, WHITE, .2, 0, .1)
     put(s, hd, WHITE * (.95 + .05 * r)[:, None], WHITE * .82, WHITE, .2, 0, .15); put(s, cr, mix(WHITE, C(.80, .76, .70), .5 * r), BLACK * 1.3, WHITE, .3, .6, .95 * (r2 > .12)); bl = neat(m['head']) * neat(np.maximum(np.maximum(m['lore'], m['malar']), m['ear'])); put(s, bl, BLACK * t, BLACK, BLACK * 1.4, .15, .2, .2)
@@ -87,7 +87,9 @@ def dress(px, py, ax, r, r2):
 def outline(al): return np.where(al < .55, sm(-.12, .50, al) ** .6, np.sqrt(np.clip(1 - ((al - .55) / .45) ** 2, 0, 1)))
 def feather(al, ac, L, Wd, w, s, seed, soft=1., split=.5, kind=''):
     """al along it (0 root, 1 tip), ac across (-1 .. 1). Gives both dresses' colours, its height, light, and how much of it is there"""
-    half = Wd / 2; fr = noise(al * L / .0011 + seed * 31, np.sign(ac) * 7 + seed * 5) - .5; wv = outline(al) * (1 + .10 * split * fr); ed = (wv - np.abs(ac)) * half      # metres to the edge; the edge is not quite even: barbs come apart
+    half = Wd / 2; fr = noise(al * L / .0011 + seed * 31, np.sign(ac) * 7 + seed * 5) - .5; wv = outline(al) * (1 + .10 * split * fr)
+    if kind == 'rag': wv = outline(al) * (1 + .5 * fr + .55 * (noise(al * L / .00036 + np.abs(ac) * 1.5 + seed * 57, np.sign(ac) * 5 + seed * 3) - .55) * sm(.3, .7, al)); al = np.clip(al + .22 * (noise(ac * half / .00030 + seed * 91, seed * 7) - .5) * sm(.5, .8, al), 0, 1)      # where dark meets white: the ends part into points
+    ed = (wv - np.abs(ac)) * half      # metres to the edge; the edge is not quite even: barbs come apart
     tipd = np.where(al > .55, np.minimum(ed, (1 - al) * L * 1.1 + 1e-9), ed)
     q = al * L - np.abs(ac) * half * 1.25; b1 = noise(q / .00030 + seed * 77, np.abs(ac) * 1.6 + np.sign(ac) * 9 + seed); b2 = noise(q / .00085 + seed * 13, np.abs(ac) * 1.1 + np.sign(ac) * 5); gap = sm(.80, .95, b2) * sm(.25, .9, np.abs(ac)) * split * sm(.2, .6, al)
     shaft = np.exp(-(ac * half / (.00016 + .00012 * (1 - al))) ** 2) * sm(1.02, .8, al)
@@ -111,25 +113,27 @@ def splat(nme, u, v, du, dv, ang, L, Wd, w, s, soft=1., split=.5, wrapv=True, se
     gx, gy = np.meshgrid(np.arange(i0, i1) + .5 - cx, np.arange(j0, j1) + .5 - cy); mxm, mym = gx * sx, gy * sy; al = (mxm * ca + mym * sa) / L; ac = (-mxm * sa + mym * ca) / (Wd / 2); ok = (al > -.05) & (al < 1.05) & (np.abs(ac) < 1.2)
     if not ok.any(): return
     seed = rng.rand() if seed is None else seed; cw, cs, h, ao, ed = feather(np.clip(al, 0, 1), ac, L, Wd, w, s, seed, soft, split, kind)
-    if kind == 'down': h = .50 + (h - .50) * .34 + .10 * (noise(ac * Wd / .00042 + seed * 50, al * 1.3 + seed * 9) - .5); ao = .90 + (ao - .90) * .35   # white side and belly: soft, silky, without edges
+    if kind == 'down':      # white side and belly: soft and silky, no hard edges, but every feather is there: greyer toward its root, fine hairs that run along it and part toward the tip, the next one in its shade
+        q = noise(ac * Wd / .00034 + seed * 50, al * 2.2 + seed * 9) * .55 + noise(ac * Wd / .00090 + seed * 23, al * 1.4 + seed * 4) * .45; h = .46 + (h - .50) * .55 + .24 * (q - .5) * sm(.05, .5, al); ao = .84 + .16 * sm(.0, .75, al) - .10 * sm(.55, .25, q) * sm(.1, .5, al)
+        k = (.80 + .20 * sm(.05, .85, al)) * (1 - .11 * sm(.62, .20, q)); k = k[..., None] * mix(C(.985, .985, 1.0), C(1, 1, 1), sm(.8, .98, k)); cw = cw * k; cs = cs * k
     px = max(sx, sy); a = sm(-.35 * px, px * .9 * soft, ed) * (al > 0) * (al < 1) * sm(0, .10, al); jj = (np.arange(j0, j1) % RH) + Y; ii = np.arange(i0, i1) + X; ix = np.ix_(jj, ii); a3 = a[..., None].astype(np.float32)
     W[ix] += (cw - W[ix]) * a3; S[ix] += (cs - S[ix]) * a3; H[ix] += (h - H[ix]) * a; A[ix] = A[ix] * (1 - a) + ao * a
     # the feather under it lies in its shade, close to the edge
-    sh = sm(px * 6, 0, np.abs(ed + px * 1.5)) * (1 - a) * (al > .3) * (al < 1.05); A[ix] *= 1 - (.05 if kind == 'down' else .22) * sh; O[ix] += ((seed if order is None else order) - O[ix]) * (a > .5)
+    sh = sm(px * 6, 0, np.abs(ed + px * 1.5)) * (1 - a) * (al > .3) * (al < 1.05); A[ix] *= 1 - (.13 if kind == 'down' else .22) * sh; O[ix] += ((seed if order is None else order) - O[ix]) * (a > .5)
 
 pick = lambda d, i: {k: v[i] for k, v in d.items()}
 def body_feathers():
     s = .004; rows = []
     while s < .995:
-        r = ring(s); px = (r[0] + r[2]) / 2; ms, mt, _, _, _ = metric(body, np.array([s]), np.array([1.6])); L0 = np.interp(px, [150, 175, 230, 300, 350, 390, 440, 560, 900, 1150], [.0013, .0015, .0020, .0025, .0031, .0044, .0066, .0088, .0095, .0115]); circ = np.sum(np.linalg.norm(np.diff(body(s, np.linspace(0, 6.2832, 97)), axis=0), axis=1)); rows.append((s, L0, circ, ms[0])); s += L0 * .36 / ms[0]
+        r = ring(s); px = (r[0] + r[2]) / 2; ms, mt, _, _, _ = metric(body, np.array([s]), np.array([1.6])); L0 = np.interp(px, [150, 175, 230, 300, 350, 390, 440, 560, 900, 1150], [.0014, .0017, .0023, .0030, .0040, .0052, .0068, .0086, .0095, .0115]); circ = np.sum(np.linalg.norm(np.diff(body(s, np.linspace(0, 6.2832, 97)), axis=0), axis=1)); rows.append((s, L0, circ, ms[0])); s += L0 * .36 / ms[0]
     out = []
     for i, (s, L0, circ, ms) in enumerate(rows):
         n = max(8, int(circ / (L0 * .50))); o = rng.rand(); k = np.arange(n); th = ((k + o + (rng.rand(n) - .5) * .5) / n) * 2 * np.pi; ss = np.clip(s + (rng.rand(n) - .5) * L0 * .4 / ms, .002, .996); out.append(np.stack([ss, th % (2 * np.pi), np.full(n, L0)], -1))
-    F = np.concatenate(out); F = F[np.argsort(F[:, 0] + (rng.rand(len(F)) - .5) * .008)]; P = body(F[:, 0], F[:, 1]); px = P[:, 2] / K + 620; py = 750 - P[:, 1] / K; ax = np.abs(P[:, 0]) * 1000
-    ds, dt, nn, du, dv = metric(body, F[:, 0], F[:, 1]); d0 = metric(body, F[:, 0], np.full(len(F), np.pi / 2))[0]; ds = np.maximum(ds, .62 * d0); r, r2 = rng.rand(len(F)), rng.rand(len(F)); E = body(np.clip(F[:, 0] - .66 * F[:, 2] / ds, .001, .999), F[:, 1]); px = E[:, 2] / K + 620; py = 750 - E[:, 1] / K; ax = np.abs(E[:, 0]) * 1000; w, s = dress(px, py, ax, r, r2)
+    F = np.concatenate(out); F = F[np.argsort(F[:, 0] + (rng.rand(len(F)) - .5) * .008)]; px, py, ax = flat(F[:, 0], F[:, 1])
+    ds, dt, nn, du, dv = metric(body, F[:, 0], F[:, 1]); d0 = metric(body, F[:, 0], np.full(len(F), np.pi / 2))[0]; ds = np.maximum(ds, .62 * d0); r, r2 = rng.rand(len(F)), rng.rand(len(F)); px, py, ax = flat(np.clip(F[:, 0] - .66 * F[:, 2] / ds, .001, .999), F[:, 1]); w, s = dress(px, py, ax, r, r2)
     for i in range(len(F)):
         L = F[i, 2] * (.88 + .3 * rng.rand()); side = np.sin(F[i, 1]); droop = np.where(py[i] < 300, .20, .06) * np.sign(side) * min(1, abs(side) * 1.6); wd = L * np.interp(L, [.0015, .003, .008], [.62, .66, .80])
-        white = w['base'][i].mean() > .8; down = white and px[i] > 330; splat('body', F[i, 0], F[i, 1] / 2 / np.pi, ds[i], dt[i] * 2 * np.pi, droop + (rng.rand() - .5) * .28, L * (1.45 if down else 1.2), wd * (.62 if down else 1), pick(w, i), pick(s, i), kind='down' if down else '', soft=3.2 if down else 1.15, split=.9 if L < .005 else .6, order=.15 + .7 * r[i])
+        white = w['base'][i].mean() > .8; down = white and px[i] > 330; splat('body', F[i, 0], F[i, 1] / 2 / np.pi, ds[i], dt[i] * 2 * np.pi, droop + (rng.rand() - .5) * .28, L * (1.45 if down else 1.2), wd * (.62 if down else 1), pick(w, i), pick(s, i), kind='down' if down else 'rag' if 330 < px[i] < 500 and py[i] > 235 else '', soft=2.4 if down else 1.15, split=.9 if L < .005 else .6, order=.15 + .7 * r[i])
     return len(F)
 
 # ---------------------------------------------------------------- the wing's own feathers: what each kind looks like. k picks between a few of a kind
@@ -145,11 +149,11 @@ def style(kind, k, r):
     if kind == 'less': return d(T((.300, .256, .215)), (.12, .10, .090), fr, .14, .7, .8), (d(T((.42, .235, .140)), (.07, .055, .052), (.66, .47, .32), .15, .6, .7) if k % 3 == 0 else d(T((.075, .062, .060)), (.045, .04, .042), (.36, .21, .13), .15, .6, .3))
     if kind == 'scap':
         w = d(T((.325, .277, .232)), (.108, .090, .081), fr if k % 5 else (.84, .81, .76), .105, .85, 1.0)
-        if k % 3 == 0: s = d(T((.455, .245, .145)), (.08, .055, .050), (.72, .53, .37), .11, .6, .55)
+        if k % 3 == 0: s = d(T((.435, .250, .158)), (.08, .055, .050), (.72, .53, .37), .11, .6, .55)
         elif k % 3 == 1: s = d(T((.085, .068, .064)), (.045, .04, .042), (.62, .32, .15), .14, .85, .3)
-        else: s = d(T((.420, .230, .140)), (.050, .042, .046), (.74, .57, .42), .12, .75, 1.15)
+        else: s = d(T((.400, .235, .150)), (.050, .042, .046), (.74, .57, .42), .12, .75, 1.15)
         return w, s
-    if kind in ('white', 'flank'): c = d((.87, .867, .857), (.80, .80, .795), (.89, .89, .885), .2, 0, .06); return c, dict(c)
+    if kind in ('white', 'flank'): c = d(WHITE, WHITE * .93, WHITE * 1.02, .2, 0, .06); return c, dict(c)
     if kind == 'black': return d(T((.128, .106, .096)), (.08, .068, .064), (.27, .225, .19), .15, .5, .4), d(T((.062, .055, .058)), (.045, .04, .044), (.10, .088, .088), .15, .3, .2)
     if kind == 'bar':   # a great covert of the open wing: brown with a broad white end; they make the bar
         ter = (np.array([.93, .93, .925]), lambda al, ac: sm(.50, .62, al + .10 * np.abs(ac) + .04 * (r - .5))); a, b = style('great', 1, r); a = dict(a, ter=ter, ea=0); return a, dict(a)
@@ -191,14 +195,17 @@ def bill_leg():
     n = noise(u * 7, v * 22); c = mix(np.broadcast_to(C(.735, .335, .160), u.shape + (3,)), C(.84, .455, .250), n); c = mix(c, C(.44, .165, .090), .70 * g); c = mix(c, C(.54, .215, .125), .6 * sm(.5, .9, noise(u * 3 + 9, v * 6)))
     W[Y:Y + RH, X:X + RW] = c; S[Y:Y + RH, X:X + RW] = c * C(1.06, .84, .66); H[Y:Y + RH, X:X + RW] = .62 - .42 * g; A[Y:Y + RH, X:X + RW] = 1 - .35 * g; O[Y:Y + RH, X:X + RW] = .5
 def eyering():
-    """the thin pale lid round the eye, broken before and behind, with a dark edge: laid over the feathers of the face"""
-    X, Y, RW, RH = rect('body'); u = (np.arange(int(RW * .80), RW) + .5) / RW; v = (np.arange(RH) + .5) / RH; uu, vv = np.meshgrid(u, v); P = body(uu, vv * 2 * np.pi); px = P[..., 2] / K + 620; py = 750 - P[..., 1] / K; r = np.hypot((px - EYE[0]) / 1.03, py - EYE[1]); an = np.arctan2(py - EYE[1], px - EYE[0]); ok = (r < 34) & (np.abs(P[..., 0]) > .004); a = np.zeros_like(r)
-    lid = .62 * np.exp(-((r - 18.4) / 1.5) ** 2) * (.15 + .85 * sm(.15, .75, np.abs(np.sin(an)))); rim = np.exp(-((r - 21.8) / 2.0) ** 2) * .5; ins = sm(17.4, 16.2, r); ix = np.ix_(np.arange(RH) + Y, (np.arange(int(RW * .80), RW)) + X)
-    for M_, pal, dk in ((W, C(.83, .80, .75), C(.10, .085, .08)), (S, C(.62, .60, .58), C(.05, .045, .05))): c = M_[ix]; c = mix(c, dk, (rim * ok)); c = mix(c, pal, (lid * ok)); c = mix(c, C(.05, .04, .04), ins * ok); M_[ix] = c
-    h = H[ix]; H[ix] = np.where(ok, h + .35 * lid - .3 * ins, h)
+    """the eye lies in feathers: their short tips stand round it like lashes, dark, with a thin pale lid that shows only here and there above and below. Laid over the face"""
+    X, Y, RW, RH = rect('body'); u = (np.arange(int(RW * .78), RW) + .5) / RW; v = (np.arange(RH) + .5) / RH; uu, vv = np.meshgrid(u, v); px, py, ax = flat(uu, vv * 2 * np.pi); r = np.hypot((px - EYE[0]) / 1.05, py - EYE[1]); an = np.arctan2(py - EYE[1], px - EYE[0]); ok = (r < 30) & (ax > 4)
+    side = (vv > .5) * 7.; ray = noise(an * 9 + 40 + side, r * .22 + side); big = noise(an * 2.4 + 90 + side * 3, 3. + side); rr = r + (ray - .5) * 2.6 + (big - .5) * 1.6      # nowhere a clean circle
+    lid = .46 * np.exp(-((rr - 14.2) / 1.25) ** 2) * sm(.20, .85, np.abs(np.sin(an + .15))) * sm(.25, .70, big) * (.45 + .55 * ray); rim = .62 * np.exp(-((rr - 15.6) / 3.0) ** 2) * (.55 + .45 * ray); ins = sm(14.2, 12.6, rr); ix = np.ix_(np.arange(RH) + Y, (np.arange(int(RW * .78), RW)) + X)
+    for M_, pal, dk in ((W, C(.60, .555, .50), C(.105, .088, .080)), (S, C(.50, .48, .46), C(.055, .05, .052))): c = M_[ix]; c = mix(c, dk, rim * ok); c = mix(c, pal, lid * ok); c = mix(c, C(.045, .037, .035), ins * ok); M_[ix] = c
+    h = H[ix]; H[ix] = np.where(ok, h + .25 * lid + .22 * (ray - .5) * np.exp(-((r - 17) / 5) ** 2) - .3 * ins, h)
 EYE = (211, 173)
 def main(out):
+    x, y, w, h = LAY['body']; W[int(y * U):int((y + h) * U), int((x + w * .97) * U):int((x + w) * U)] = C(.20, .175, .16); S[int(y * U):int((y + h) * U), int((x + w * .97) * U):int((x + w) * U)] = C(.12, .11, .11)      # the skin at the root of the bill
     n = body_feathers(); tiles(); wing_sheet('wing', 1); wing_sheet('wingL', 2); remiges(); bill_leg(); eyering(); M = N // 2
     save = lambda a, f, q: Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)).resize((M, M), Image.BOX if N > 2048 else Image.LANCZOS).save(f, quality=q, subsampling=0)
+    x, y, w, h = LAY['leg']; keep = W[int(y * U):int((y + h) * U), int(x * U):int((x + w) * U)].copy(); W[:] = W * mix(C(.985, .965, 1.045), C(1, 1, 1), sm(.46, .62, W.min(-1))[..., None]); W[int(y * U):int((y + h) * U), int(x * U):int((x + w) * U)] = keep      # the winter browns are greyish, not olive
     save(W, out + '/turnstone-winter.jpg', 88); save(S, out + '/turnstone-breeding.jpg', 88); save(np.stack([H, A, O], -1), out + '/turnstone-relief.jpg', 86); print('feathers', n, [os.path.getsize(out + '/turnstone-%s.jpg' % k) for k in ('winter', 'breeding', 'relief')])
 if __name__ == '__main__': main(sys.argv[1])

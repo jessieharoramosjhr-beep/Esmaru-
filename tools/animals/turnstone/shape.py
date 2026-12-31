@@ -6,15 +6,25 @@ K = .000175
 zz = lambda px: (np.asarray(px, float) - 620) * K
 yy = lambda py: (750 - np.asarray(py, float)) * K
 HIP = (.0115, .0560, .0035)        # where a leg leaves the trunk; the trunk turns about the middle between the two
-SKULL = (0., float(yy(187)), float(zz(292)))   # what the head turns about
-L1, L2 = .034, .0265               # knee to ankle, ankle to toes
+# the grid was laid over a bird stretched thin and tall. Beside birds that stand at ease its head is a sixth too small: so the head is made larger about the neck's root, and the bill keeps its length
+HC, HS = (330., 215.), 1.18
+def head(px, py): return HC[0] + (np.asarray(px, float) - HC[0]) * HS, HC[1] + (np.asarray(py, float) - HC[1]) * HS
+def beak(px, py): x, y = head(px, py); x0, y0 = head(152., 215.); return x0 + (x - x0) * .93, y0 + (y - y0) * np.where(x < x0, .95, 1.)
+SKULL = (0., float(yy(head(292, 187)[1])), float(zz(head(292, 187)[0])))   # what the head turns about
+L1, L2 = .031, .0265               # knee to ankle, ankle to toes
 
-# rings from the root of the tail to the bill: back point, belly point, half the width in mm, how square
-BODY = np.array([
+# rings from the root of the tail to the bill: back point, belly point, half the width in mm, how square. LAID: as read off the grid; the feathers' colours are written down by the places on it
+LAID = np.array([
  [1150, 226, 1168, 250, 5.5, 2.0], [1105, 222, 1118, 274, 8.5, 2.0], [1050, 217, 1052, 316, 12, 2.0], [980, 210, 985, 364, 17, 2.05], [900, 193, 905, 418, 22, 2.1], [800, 166, 815, 470, 26.5, 2.15],
  [700, 150, 712, 506, 29.4, 2.2], [600, 145, 605, 522, 30.6, 2.25], [510, 147, 500, 516, 30.4, 2.25], [440, 155, 405, 492, 29, 2.2], [396, 167, 328, 446, 26.6, 2.15], [377, 170, 268, 397, 23.2, 2.1],
  [370, 164, 234, 354, 20, 2.05], [363, 154, 216, 314, 17.2, 2.0], [353, 141, 207, 283, 15.0, 2.0], [339, 126, 196, 262, 13.9, 2.0], [318, 111, 185, 250, 13.3, 2.0], [290, 101, 176, 244, 13.0, 2.0], [258, 98.5, 168, 241, 12.5, 2.0],
  [228, 102, 162, 239.5, 11.4, 2.0], [201, 114, 158, 239, 9.6, 2.0], [180, 131, 155.5, 239, 7.6, 2.0], [165, 152, 153.5, 239, 5.7, 2.0], [155, 173, 152.5, 239.5, 4.3, 2.0], [149.5, 190, 152, 240.5, 3.3, 2.0]])
+# the same rings as they are built: a deep breast that comes straight down under the bill, a neck as thick as the head is long that runs into breast and back without a step, a fuller belly
+BODY = LAID.copy(); BODY[3:15, :5] = [[980, 210, 985, 372, 17.2], [900, 192, 905, 434, 22.6], [800, 165, 815, 492, 27.4], [700, 149, 712, 532, 30.6], [600, 144, 596, 547, 32.0], [508, 145, 470, 540, 31.9], [440, 146, 345, 512, 31.0], [400, 141, 246, 463, 29.0],
+ [380, 135, 194, 418, 25.6], [367, 129, 168, 376, 23.0], [358, 123, 159, 338, 20.8], [350, 116, 160.5, 306, 18.9]]
+BODY[4:12, 4] *= [1.02, 1.05, 1.07, 1.08, 1.08, 1.07, 1.05, 1.02]
+for _i in (0, 2): BODY[15:, _i], BODY[15:, _i + 1] = head(LAID[15:, _i], LAID[15:, _i + 1])
+BODY[15:, 4] = LAID[15:, 4] * [1.24, 1.19, 1.15, 1.15, 1.15, 1.15, 1.15, 1.15, 1.15, 1.15]; BODY[15, 2:4] = 166, 277
 def catmull(P, t):
     P = np.asarray(P, float); n = len(P); t = np.clip(np.asarray(t, float), 0, n - 1 - 1e-9); i = t.astype(int); f = (t - i)[..., None]
     g = lambda k: P[np.clip(i + k, 0, n - 1)]
@@ -23,21 +33,25 @@ def catmull(P, t):
 _t = np.linspace(0, len(BODY) - 1, 4001); _b = catmull(BODY, _t)
 _len = np.r_[0, np.cumsum(.5 * (np.hypot(np.diff(_b[:, 0]), np.diff(_b[:, 1])) + np.hypot(np.diff(_b[:, 2]), np.diff(_b[:, 3]))) + .25 * np.hypot(np.diff(_b[:, 0] + _b[:, 2]), np.diff(_b[:, 1] + _b[:, 3])))]
 _len /= _len[-1]
-def ring(s): return catmull(BODY, np.interp(s, _len, _t))
+def ring(s): return catmull(LAID, np.interp(s, _len, _t))
 def s_of(station): return float(np.interp(station, _t, _len))
+def st_of(s): return np.interp(s, _len, _t)
+def _on(T, s, th):
+    s, th = np.broadcast_arrays(np.asarray(s, float), np.asarray(th, float)); r = catmull(T, np.interp(s, _len, _t)); c, q = np.cos(th), np.sin(th); e = 2 / r[..., 5]; c = np.sign(c) * np.abs(c) ** e; q = np.sign(q) * np.abs(q) ** e
+    return (r[..., 0] + r[..., 2]) / 2 + (r[..., 0] - r[..., 2]) / 2 * c, (r[..., 1] + r[..., 3]) / 2 + (r[..., 1] - r[..., 3]) / 2 * c, r[..., 4] * q
+def flat(s, th):
+    """the same spot on the grid that the colours are written on: px, py, mm from the middle"""
+    px, py, x = _on(LAID, s, th); return px, py, np.abs(x)
 def body(s, th):
     """s 0 the tail's root .. 1 the bill; th 0 along the back, pi/2 its right side, pi the belly"""
-    s, th = np.broadcast_arrays(np.asarray(s, float), np.asarray(th, float)); r = ring(s); c, q = np.cos(th), np.sin(th); e = 2 / r[..., 5]
-    c = np.sign(c) * np.abs(c) ** e; q = np.sign(q) * np.abs(q) ** e
-    px = (r[..., 0] + r[..., 2]) / 2 + (r[..., 0] - r[..., 2]) / 2 * c; py = (r[..., 1] + r[..., 3]) / 2 + (r[..., 1] - r[..., 3]) / 2 * c
-    x = r[..., 4] * .001 * q
+    gx, gy, _ = _on(LAID, s, th); px, py, x = _on(BODY, s, th); x = x * .001
     # the brow stands over the eye, the cheek under it is full, and between the breast's two halves runs a shallow furrow
-    ax = np.abs(x); x = x * (1 + .05 * np.exp(-((px - 205) / 45) ** 2 - ((py - 150) / 13) ** 2) - .10 * np.exp(-((px - 206) / 22) ** 2 - ((py - 174) / 15) ** 2) + .05 * np.exp(-((px - 255) / 50) ** 2 - ((py - 205) / 24) ** 2))
-    f = np.exp(-(ax / .005) ** 2) * np.exp(-((px - 250) / 60) ** 2 - ((py - 380) / 60) ** 2) * 5; px = px + f * .7; py = py - f * .5
+    ax = np.abs(x); x = x * (1 + .05 * np.exp(-((gx - 205) / 45) ** 2 - ((gy - 150) / 13) ** 2) - .10 * np.exp(-((gx - 206) / 22) ** 2 - ((gy - 174) / 15) ** 2) + .05 * np.exp(-((gx - 255) / 50) ** 2 - ((gy - 205) / 24) ** 2))
+    f = np.exp(-(ax / .005) ** 2) * np.exp(-((gx - 250) / 60) ** 2 - ((gy - 380) / 60) ** 2) * 5; px = px + f * .7; py = py - f * .5
     return np.stack([x, yy(py), zz(px)], -1)
 
 # the folded wing: its upper edge along the middle of the back, its lower edge on the flank. px, py, mm from the middle, for both
-WING = np.array([[405, 176, 5, 422, 262, 27.2], [462, 147, 2.0, 470, 304, 31.0], [560, 135, .6, 560, 338, 33.2], [680, 136, .2, 680, 353, 33.0], [800, 152, .1, 800, 356, 30.4], [900, 183, .1, 900, 348, 25.6],
+WING = np.array([[412, 146, 4, 424, 264, 31.6], [470, 140, 2.0, 474, 306, 34.9], [560, 135, .6, 560, 338, 36.6], [680, 136, .2, 680, 353, 35.9], [800, 152, .1, 800, 356, 32.3], [900, 183, .1, 900, 348, 26.2],
  [985, 193, .1, 985, 306, 19.4], [1080, 186, .2, 1080, 268, 13.6], [1180, 172, 1.4, 1180, 226, 8.6], [1295, 158, 2.4, 1295, 178, 5.0]])
 def wing(a, b):
     a, b = np.broadcast_arrays(np.asarray(a, float), np.asarray(b, float)); r = catmull(WING, a * (len(WING) - 1)); f = b * np.pi / 2
