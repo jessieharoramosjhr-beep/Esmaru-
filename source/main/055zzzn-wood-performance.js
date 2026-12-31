@@ -283,9 +283,9 @@ HH.woodStage=(()=>{
       if(!shot){
         // If the slope leaves no safe side angle, follow Hesa from
         // Lisuna's eyes. Preserve her controls and the normal field of view.
-        if(free&&(i===18||i===7||i===15)){
+        if(i===18||free&&(i===7||i===15)){
           const l=h.lens,d=Math.hypot(H.x-l.x,H.z-l.z);
-          const aim=Math.atan2(H.y+(i===18?.95:1.10)-l.y,d);
+          const aim=Math.atan2(H.y+(free&&i===18?.95:1.10)-l.y,d);
           l.pitch+=(aim-tilt)*ease(Math.min(t,len-t)/.35);
         }
         return;

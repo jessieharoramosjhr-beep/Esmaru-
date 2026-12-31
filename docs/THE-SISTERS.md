@@ -86,6 +86,8 @@ Studio can record, drop or batch-attach voice files. In source/studio/07-scene.j
 
 - 2026-12-31 19:07 UTC · 0dd04c86. First Light passed all 12 groups after the fixture correction. The Dark Path passed all 14. Saved the First Light report. Checking the held cast at S06, then the desktop tree and final voiced route.
 
+- 2026-12-31 19:11 UTC · 11cde8b8. Held S06 drew both complete models and passed the controller retry. On this slope the held camera cut off Hesa’s face. Extended the existing fallback to that angle, rebuilt 1.14.94 and queued a new capture. Merged the latest 97 shoreline notes.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
