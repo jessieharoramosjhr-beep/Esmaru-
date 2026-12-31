@@ -56,7 +56,7 @@ HH.flowersLive16 = (() => {
   /* ---------- 3. whose feet ---------- */
   const W = new Array(10).fill(null); let WN = 0, look = 0; const KG = { goat72: .5, goat: .5, sheep: .6, pig: .8, cow: 1.5, bull: 1.6, horse: 1.6, deer: .6, rabbit: .12, cat: .12, dog: .3 };
   const HOOF = t => { for (const k in KG) if (t && t.indexOf(k) === 0) return KG[k]; return 0; };
-  function gather() { WN = 0; for (let i = 0; i < ents.length && WN < W.length; i++) { const e = ents[i]; if (!e || e.hidden || e.fly72 || e.inWater || e.carried63) continue; const dx = e.x - camEx, dz = e.z - camEz; if (dx * dx + dz * dz < 196) W[WN++] = e; } }
+  function gather() { WN = 0; if (L.others === false) return; /* only she, for a test */ for (let i = 0; i < ents.length && WN < W.length; i++) { const e = ents[i]; if (!e || e.hidden || e.fly72 || e.inWater || e.carried63) continue; const dx = e.x - camEx, dz = e.z - camEz; if (dx * dx + dz * dz < 196) W[WN++] = e; } }
   function walk(e, me) { const x = e.x, z = e.z; if (e._flx === undefined || abs(x - e._flx) + abs(z - e._flz) > 1.6) { e._flx = x; e._flz = z; e._fld = 0; return; }
     if (!me && (e.dead || e.down72 || e.carcass72)) { if (!e._fll) { e._fll = 1; const a = Math.random() * TAU; for (let q = -1; q < 2; q++) foot(x + cos(a) * q * .42, z + sin(a) * q * .42, .24, .95, a); } return; } e._fll = 0;
     const dx = x - e._flx, dz = z - e._flz, d = hypot(dx, dz); if (d < .02) return; e._flx = x; e._flz = z; e._fld = (e._fld || 0) + d; const h = me ? 0 : HOOF(e.type), run = me ? P.sprint : hypot(e.vx || 0, e.vz || 0) > 2.6, gap = h ? (h < .2 ? .18 : .30) : run ? .85 : .58; if (e._fld < gap) return;
