@@ -47,39 +47,39 @@ HH.sistersWood=(()=>{
     ["S12.42", "Tavi", "Vete. ¡Por favor!", "Go. Please!", "urgent, to Lisuna"],
   ];
   // Free on Paper, docs/scripts/lisuna/day-02/the-sisters-free-on-paper/dialogue.md.
-  // S07.42 is a whisper awaiting Keilan, never display the direction as dialogue.
+  // S07.42 is Hesa’s whispered Mana. The sixth field holds checked Keilan.
   const freedScript=[
     ["S01.00", "Tavi", "¡Hesa, date prisa con el agua!", "Hesa, hurry up with the water!", "shouting through tears"],
     ["S01.01", "Hesa", "¡Ya voy! ¡No te levantes!", "I’m coming! Don’t get up!", ""],
     ["S01.02", "Tavi", "¡Pues corre! ¡Que ya nos estarán buscando!", "Then hurry! They’ll be looking for us by now!", ""],
     ["S01.03", "Tavi", "Por favor. Si me ve así otra vez, me echa a la playa.", "Please. If he sees me like this again, he’ll throw me off onto the beach.", ""],
-    ["S01.04", "Lisuna", null, "Stupid foreigners.", "muttering, audible through the trees"],
+    ["S01.04", "Lisuna", null, "Stupid foreigners.", "muttering, audible through the trees", "Vesteli ensukeske."],
     ["S01.05", "Hesa", "¿Estúpidas?", "Stupid?", "calling back, startled and offended"],
-    ["S03.06", "Lisuna", null, "You understood me? Who are you?", ""],
+    ["S03.06", "Lisuna", null, "You understood me? Who are you?", "", "Si nen vaana tensine? Si hai aane?"],
     ["S03.07", "Hesa", "Hablas keilan.", "You speak Keilan.", "almost disbelieving"],
-    ["S03.08", "Lisuna", null, "Of course I do. How do you know it?", ""],
+    ["S03.08", "Lisuna", null, "Of course I do. How do you know it?", "", "Ena, ne vaanatha. Si kaivo tensine?"],
     ["S03.09", "Tavi", "Hesa. Vámonos.", "Hesa. Let’s go.", "low, impatient"],
     ["S03.10", "Hesa", "Hace mucho que no se lo oigo hablar a nadie más.", "I haven’t heard anyone else speak it in so long.", ""],
-    ["S03.11", "Lisuna", null, "Where are you from?", ""],
+    ["S03.11", "Lisuna", null, "Where are you from?", "", "Sile voive aane?"],
     ["S04.12", "Hesa", "No me acuerdo de mucho. Había montañas. Y árboles con ramas como esas.", "I don’t remember much. There were mountains. And trees with branches like those.", ""],
-    ["S04.13", "Lisuna", null, "We have those here.", ""],
+    ["S04.13", "Lisuna", null, "We have those here.", "", "Nera ko tesa thoiketha."],
     ["S04.14", "Hesa", "El olor… las montañas. Tavi, ¿y si ya estuvimos aquí?", "The smell… the mountains. Tavi, what if we’ve been here before?", ""],
-    ["S04.15", "Lisuna", null, "Then why are you dressed like them?", ""],
+    ["S04.15", "Lisuna", null, "Then why are you dressed like them?", "", "Ilu sile hensi talen veel hunone?"],
     ["S04.16", "Tavi", "Porque es lo que nos dan.", "Because it’s what they give us.", "sharp, exhausted"],
-    ["S04.17", "Lisuna", null, "You belong to them?", ""],
+    ["S04.17", "Lisuna", null, "You belong to them?", "", "Tale sile ilone?"],
     ["S04.18", "Hesa", "No. Somos libres. Hay un papel.", "No. We’re free. There’s a paper.", ""],
     ["S04.19", "Lisuna", "¿Libres?", "Free?", "the one Castilian word, trying it in her mouth"],
     ["S04.20", "Hesa", "Que nadie es dueño de mí.", "That nobody owns me.", ""],
-    ["S04.21", "Lisuna", null, "Then get up. Come home with me.", "as if it were the simplest thing in the world"],
+    ["S04.21", "Lisuna", null, "Then get up. Come home with me.", "as if it were the simplest thing in the world", "Ilu thota. Ne muvi nuve."],
     ["S04.22", "Tavi", "Libre no es lo mismo que poder irse.", "Free isn’t the same as being able to leave.", "quietly, to Hesa, not to Lisuna"],
-    ["S06.23", "Lisuna", null, "Come. Before they get here.", "holding out her hand"],
+    ["S06.23", "Lisuna", null, "Come. Before they get here.", "holding out her hand", "Aiko. Tale tesa aiko ethonluu."],
     ["S06.24", "Tavi", "Si te vas tú, me quedo yo con él.", "If you go, I’m the one left with him.", "not loud; she can’t get up"],
-    ["S06.25", "Lisuna", null, "Bring her. Both of you. I know where we can hide.", ""],
+    ["S06.25", "Lisuna", null, "Bring her. Both of you. I know where we can hide.", "", "Si ta rosnun. Sile tavi. Ne sanu tensitha. Nasi kosa henontha."],
     ["S06.26", "Tavi", "No puedo ni ponerme de pie.", "I can’t even stand up.", ""],
-    ["S06.27", "Lisuna", null, "You said nobody owns you!", ""],
+    ["S06.27", "Lisuna", null, "You said nobody owns you!", "", "Si leniltha! Talo si ma ilotha!"],
     ["S06.28", "Hesa", "Eso dice el papel.", "That’s what the paper says.", ""],
     ["S05.29", "Man", "¡Juana! ¡Ana!", "Juana! Ana!", "closer, off-screen"],
-    ["S05.30", "Lisuna", null, "Those aren’t your names.", ""],
+    ["S05.30", "Lisuna", null, "Those aren’t your names.", "", "Ko silen esen ma aatha."],
     ["S05.31", "Tavi", "Vete. Antes de que te vean.", "Go. Before they see you.", "barely above a whisper"],
     ["S07.32", "Tavi", "Déjame hablar a mí.", "Let me do the talking.", "to Hesa"],
     ["S07.33", "Man", "¿Quién os ha dado permiso?", "Who gave you permission?", ""],
@@ -91,7 +91,7 @@ HH.sistersWood=(()=>{
     ["S07.39", "Man", "A ver. Enséñame la tuya.", "Let’s see. Show me yours.", ""],
     ["S07.40", "Tavi", "Están en el barco, señor.", "They’re on the ship, sir.", "too quickly"],
     ["S07.41", "Man", "El papel dice que no eres esclava. No dice que seas castellana.", "The paper says you’re not a slave. It doesn’t say you’re Castilian.", ""],
-    ["S07.42", "Hesa", null, "…", "under her breath"],
+    ["S07.42", "Hesa", null, "No.", "under her breath", "Mana."],
     ["S07.43", "Man", "En cristiano.", "In Christian.", ""],
     ["S07.44", "Man", "Vas a ser mi mujer. Ve aprendiendo a contestarme.", "You’re going to be my wife. Start learning how to answer me.", ""],
     ["S07.45", "Hesa", "Yo no he dicho que sí.", "I haven’t said yes.", ""],
@@ -109,8 +109,8 @@ HH.sistersWood=(()=>{
     ["S09.57", "Tavi", "No la conocemos, señor.", "We don’t know her, sir.", "too quickly"],
     ["S09.58", "Man", "Pues es igual que vosotras.", "Well, she’s just like you.", "looking from Lisuna to Hesa and back"],
     ["S09.59", "Man", "Andando.", "Move along.", ""],
-    ["S10.60", "Lisuna", null, "There’s no rope. I looked for one. Why don’t they run?", "thought, not spoken"],
-    ["S12.61", "Lisuna", null, "Leave them alone.", "controlled anger"],
+    ["S10.60", "Lisuna", null, "There’s no rope. I looked for one. Why don’t they run?", "thought, not spoken", "Tami ma aatha. Ne tami ma theriniltha. Tale hensi ma ranolne?"],
+    ["S12.61", "Lisuna", null, "Leave them alone.", "controlled anger", "Si tale ma nala."],
     ["S12.62", "Man", "Es mi mujer.", "She’s my wife.", "reasonable, almost amused"],
     ["S12.63", "Hesa", "¡No lo soy!", "I am not!", ""],
     ["S12.64", "Tavi", "Vete. ¡Por favor!", "Go. Please!", "urgent, to Lisuna"]
@@ -229,7 +229,8 @@ HH.sistersWood=(()=>{
     let approach=Math.min(22,last),distance=0,home=Math.max(0,wet-12),retreat=0,track=0;
     let wait=0,prevY=true,prevRT=true,hold=0,acc=0,closed=false,scanned=0,staying=false,step=-1;
     let grab=false,spotted=!!w.exposed,alert=false,canSee=false,watched=false,blocked=false,attack=false;
-    let intercept=null,closing=0;
+    let intercept=null,closing=0,whistle=0,listen=0;
+    const noise={x:0,z:0};
     let originX=P.x,originZ=P.z,trail=null,contact=null,point=null;
     const visible=(a,b,height)=>lawLOS(a.x,a.y+(a===P&&CB.crouch?.85:1.32),a.z,b.x,b.y+height,b.z)
       &&!lisunaTrunkBetween(a.x,a.z,b.x,b.z);
@@ -277,7 +278,7 @@ HH.sistersWood=(()=>{
             memory(hesa,'home','She asked me to come home with her.');
           }
         }
-        if(i===24)show.foot(hesa);
+
         if(i===25&&dist(P,tavi)<15){
           w.askedForBoth=true;
           memory(tavi,'both','She asked both of us. I could not stand up.');
@@ -286,14 +287,18 @@ HH.sistersWood=(()=>{
         if(i===31)duration+=2;
         if(i===42)duration=1.25;
         if(i===44&&dist(P,guard)<18)w.heardWife=true;
-        if(i===48&&dist(P,guard)<18)w.heardAlvaroKnew=true;
+        if(i===48){
+          if(dist(P,guard)<18)w.heardAlvaroKnew=true;
+          memory(hesa,'heardAlvaroKnew','Gil told me Don Álvaro already knew.');
+          memory(tavi,'heardAlvaroKnew','I heard him tell Hesa. Don Álvaro knew.');
+        }
         if(i===50)duration+=1.35;
       }else{
-      if(i===32)duration+=2.35; // Hesa draws breath, cannot answer.
-      if(i===18)duration=1.74;
-      if(i===19)duration=2.45;
-      if(i===28)duration+=2;
-      if(i===25)duration+=1;
+        if(i===32)duration+=2.35; // Hesa draws breath, cannot answer.
+        if(i===18)duration=1.74;
+        if(i===19)duration=2.45;
+        if(i===28)duration+=2;
+        if(i===25)duration+=1;
       }
       if(i===6){
         memory(hesa,'talk','She wanted to know who I was.');
@@ -403,7 +408,7 @@ HH.sistersWood=(()=>{
       }
     }
     function offer(){
-      const r=dist(P,hand),k=Math.max(0,r-.88)/r;
+      const r=dist(P,hand),k=Math.max(0,Math.min(.44,r-.61))/r;
       contact={x:hand.x+(P.x-hand.x)*k,z:hand.z+(P.z-hand.z)*k,y:hand.y};
       if(coll(contact.x,contact.y+.04,contact.z,.22,1.44)||dist(contact,seat)<.48)contact=hand;
       w.handTaken=true;grab=true;
@@ -411,7 +416,9 @@ HH.sistersWood=(()=>{
       if(visible(tavi,P,1.2))memory(tavi,'hand','I saw my sister take her hand.');
       enter('HAND_TAKEN',23);
     }
+    // Studio offer.scene.json, H moves 21 cm then 23 cm on level ground.
     function twoSteps(){
+      if((age>=.68&&age-1/30<.68)||(age>=1.28&&age-1/30<1.28))show.foot(hesa);
       const u=clamp(age/.68,0,1),v=clamp((age-.68)/.60,0,1);
       const k=.48*u*u*(3-2*u)+.52*v*v*(3-2*v);
       shift(hesa,hand,contact,k);
@@ -499,6 +506,10 @@ HH.sistersWood=(()=>{
           face(hesa,guard);face(tavi,line===(free?31:28)?P:guard);
         }
       }
+      if(listen>0){
+        listen-=dt;face(guard,noise);face(rear,noise);
+        face(hesa,L?.gate||tree);face(tavi,hesa);
+      }
       if((phase==='NAMES'||threat)&&((scanned-=dt)<=0)){
         scan();scanned=.12;
       }
@@ -519,7 +530,7 @@ HH.sistersWood=(()=>{
           }
         }
       }
-      if(phase==='ARRIVAL'){
+      if(phase==='ARRIVAL'&&listen<=0){
         face(guard,spotted?P:hesa);face(hesa,guard);face(tavi,guard);
         if(free&&line===53)face(guard,tavi);
         if(!free&&line===34&&!w.exposed&&!w.grabAttempted)memory(tavi,'listened','I told her to go. She did not try to take us.');
@@ -579,12 +590,23 @@ HH.sistersWood=(()=>{
     function moveAside(dt){
       retreat+=dt;onPath(hesa,road,distance+retreat*1.4,1,1.4);onPath(tavi,road,distance+retreat*1.4-.72,1,1.4);
     }
+    // The open-day whistle is paused while the wood owns input. One real call
+    // redirects attention to where it was made. It does not erase sight.
+    function distract(dt,on){
+      if(!free||w.distracted||!(phase==='NAMES'||phase==='ARRIVAL'))return;
+      whistle=on?whistle+dt:0;
+      if(whistle<.3||!HH.whistle16)return;
+      noise.x=P.x;noise.z=P.z;listen=3.6;
+      HH.whistle16.blow(ctx.island.mix,P.x,P.y+1.5,P.z);
+      w.distracted=true;
+    }
     function tick(dt,leg,b,held){
       if(closed||document.hidden)return;
       trail=leg;
       if(from&&!restored){restored=true;if(Number.isFinite(from.yaw))P.yaw=from.yaw}
       const y=!!b?.[3]||held.has('KeyE')||show.touchY,rt=!!b?.[7]||held.has('KeyF')||show.touchRT;
       pressY||=y&&!prevY;pressRT||=rt&&!prevRT;prevY=y;prevRT=rt;show.touchY=false;
+      distract(dt,!!b?.[15]||held.has('KeyH'));
       acc+=dt;
       while(acc>=1/30&&!closed&&phase!=='FAILED'){
         acc-=1/30;stepScene(1/30,pressY,rt,pressRT);pressY=pressRT=false;

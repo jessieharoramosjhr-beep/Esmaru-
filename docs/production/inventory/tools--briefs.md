@@ -152,5 +152,6 @@
 | [tools/briefs/update-2026-12-30g-edit-a-scene.json](../../../tools/briefs/update-2026-12-30g-edit-a-scene.json) | 2241 |
 | [tools/briefs/update-2026-12-30h-ground-walls-tools.json](../../../tools/briefs/update-2026-12-30h-ground-walls-tools.json) | 3744 |
 | [tools/briefs/update-2026-12-30i-fire.json](../../../tools/briefs/update-2026-12-30i-fire.json) | 2778 |
+| [tools/briefs/update-2026-12-31-paper.json](../../../tools/briefs/update-2026-12-31-paper.json) | 6532 |
 | [tools/briefs/update-2026-12-31a-spring.json](../../../tools/briefs/update-2026-12-31a-spring.json) | 3081 |
 | [tools/briefs/update-2026-12-31b-turf.json](../../../tools/briefs/update-2026-12-31b-turf.json) | 2644 |

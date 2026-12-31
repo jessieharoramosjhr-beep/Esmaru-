@@ -235,8 +235,8 @@
 | [tests/sisters-music.cjs](../../../tests/sisters-music.cjs) | 2051 |
 | [tests/sisters-performances.cjs](../../../tests/sisters-performances.cjs) | 7735 |
 | [tests/sisters-story.cjs](../../../tests/sisters-story.cjs) | 23303 |
-| [tests/sisters-wood-play.cjs](../../../tests/sisters-wood-play.cjs) | 9845 |
-| [tests/sisters-wood.cjs](../../../tests/sisters-wood.cjs) | 4294 |
+| [tests/sisters-wood-play.cjs](../../../tests/sisters-wood-play.cjs) | 10335 |
+| [tests/sisters-wood.cjs](../../../tests/sisters-wood.cjs) | 6515 |
 | [tests/skinning-closeup.cjs](../../../tests/skinning-closeup.cjs) | 5767 |
 | [tests/skirt-over-legs.cjs](../../../tests/skirt-over-legs.cjs) | 9270 |
 | [tests/sleep-check.cjs](../../../tests/sleep-check.cjs) | 5289 |

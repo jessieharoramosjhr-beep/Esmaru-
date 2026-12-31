@@ -130,7 +130,8 @@ HH.woodStage=(()=>{
       const row=script[i];
       if(row){
         name.textContent=free&&i===60?'Lisuna':row[1]+(row[2]?' · Castilian':' · Keilan');
-        words.textContent=row[2]||row[3];gloss.textContent=S.captions===false?'':row[2]?row[3]:'';
+        const spoken=row[2]||row[5];
+        words.textContent=spoken||row[3];gloss.textContent=S.captions===false?'':spoken?row[3]:'';
         sub.hidden=false;
       }
       if(i===1)sound.effect('water-hand',H,.51,14);

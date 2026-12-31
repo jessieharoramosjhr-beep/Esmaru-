@@ -10,11 +10,15 @@ Jessie requested the freed woods encounter on 31 December. Use Studio for stagin
 
 - 2026-12-31 02:53 UTC · e58ffb2 on the work branch. Jessie requested the complete voice sheet with exact sounds on every Copy button. All 25 Keilan sentences pass both checks against literal readings. Use Eleven v4, one file per cue. Next verify the drop box and saved takes. Studio export succeeded, still render slow, browser pad pending.
 
+[Recording instructions and scene builder file](scripts/lisuna/day-02/the-sisters-free-on-paper/README.md) · [65 exact-sound cards](scripts/lisuna/day-02/the-sisters-free-on-paper/Free-on-Paper.html)
+
+- 2026-12-31 02:58 UTC · Free on Paper · [65 voice cards and recording instructions](scripts/lisuna/day-02/the-sisters-free-on-paper/README.md). Use Eleven v4, copy the tagged IPA, save by cue, drop recordings onto the page, download and return the ZIP. Still needs audio. All Copy buttons, persistence and ZIP passed in Chromium. Build and both route simulations pass. Studio blocking saved, standalone render stalled. Browser pad reached S04. Check framing and S06 next.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
 
-## Freed version · script written 22 Dec, not built
+## Freed version · original planning notes from 22 Dec
 
 [Script and dialogue sheet](scripts/lisuna/day-02/the-sisters-free-on-paper/README.md)
 

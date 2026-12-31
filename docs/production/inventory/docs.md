@@ -101,7 +101,7 @@
 | [docs/TEST-CRASH.md](../../TEST-CRASH.md) | 3434 |
 | [docs/THE-CALLING.md](../../THE-CALLING.md) | 11989 |
 | [docs/THE-MOMENT.md](../../THE-MOMENT.md) | 8633 |
-| [docs/THE-SISTERS.md](../../THE-SISTERS.md) | 20039 |
+| [docs/THE-SISTERS.md](../../THE-SISTERS.md) | 21241 |
 | [docs/THE-WEIGHT-OF-A-NAME.md](../../THE-WEIGHT-OF-A-NAME.md) | 5730 |
 | [docs/VILLAGE-DAY.md](../../VILLAGE-DAY.md) | 6029 |
 | [docs/VILLAGE-PASS-HANDOFF.md](../../VILLAGE-PASS-HANDOFF.md) | 4916 |
@@ -117,4 +117,4 @@
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
 | [docs/opening-music.md](../../opening-music.md) | 2970 |
 | [docs/raid-four-80.md](../../raid-four-80.md) | 2833 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 132907 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 133416 |

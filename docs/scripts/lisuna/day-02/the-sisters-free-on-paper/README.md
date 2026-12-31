@@ -2,11 +2,22 @@
 
 [Word document with storyboard](Esmaru_The_Sisters_Free_on_Paper_Playable_Scene_and_Codex_Brief.docx) · [Dialogue sheet](dialogue.md) · [The original scene](https://github.com/jessieharoramosjhr-beep/Esmaru-/tree/script/docs/scripts/lisuna/day-02/the-sisters)
 
-**Script only. Not built. Do not build it until Jessie has read and approved it.**
+**Task 97 · playable work branch · 31 December 2026.** Jessie requested this version. See [test status and handoff](../../../../THE-SISTERS.md). The answer when the first oar brings Mateo into view selects the route. Paying the notary selects this script. A held or missing answer keeps the original. The version stays with the encounter.
 
-The freed version of The Sisters, for a player who answered “No. I paid the notary for their letters of freedom” at the title. The original stays as it is for “Yes. They are mine.” The built scene (`source/main/055zzzm-sisters-wood.js`) does not read that answer yet, so both answers play the original.
+## Record the dialogue
 
-Jessie, 22 December: “though they’re technically free, they’re not really free. They’re still women in that time period”; “she’s still being forced to marry that man”; “they’re not Castilian.”
+[Download the ElevenLabs recording sheet](Free-on-Paper.html) using GitHub’s Download raw file button. Open the HTML in a browser with JavaScript enabled. It contains no recordings. The local page does not upload to a server.
+
+1. Use Eleven v4 with each character’s existing voice. Record Lisuna (15), Hesa (17), Tavi (16) and Gil (17) separately. The 65 cues include mutually exclusive paths. Use a Spain Spanish voice for Gil. Keep Lisuna’s own voice when she tries “¿Libres?”.
+2. Tap the cream box, **Copy this line** or any list **Copy** button. Paste directly into Text to Speech. Every copy includes the acting tags and slash-delimited IPA. The English, cue and original spelling stay on the card. Listen for the word stress before accepting a take. See [ElevenLabs best practices](https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices) and [audio tags](https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/how-do-audio-tags-work-with-eleven-v3-and-v4).
+3. Tap the filename, save the take as a mono MP3 with that stem, and use Add recording. Choose recordings or drag a batch to match by stem. Assign unrecognized files from the menu. Listen to check each take. Replacing a file updates that cue. Download recordings before leaving, then attach the ZIP to the chat. A partial batch works too.
+4. For integration, read the JSON in the page’s data element. Match by speaker and cue, e.g. lisuna_paper_s04_19 → S04.19. Check extensions, sound, missing or duplicate IDs and duration before importing. Keep the held script separate. In 055zzzn-wood-performance.js play the take at its speaker, except S10.60 (inner voice). In 055zzzm-sisters-wood.js use take lengths, preserve the three seconds after S04.21 and fade on interruption. Test reached, skipped, missing audio and retry, then rebuild the offline manifest. No voice files have been received or wired in yet.
+
+## Language and staging
+
+Fifteen Keilan cues use [checked words and literal sentence readings](keilan-check.txt). Run `node tools/keilan/check.cjs --no-learn --file docs/scripts/lisuna/day-02/the-sisters-free-on-paper/keilan-check.txt`. The 25 sentences have 79 word occurrences. The checker tests grammar against close readings, not exact literary equivalence. For S07.42 the whispered childhood word is **Mana** (No). The 50 Spanish cues follow the project’s [Castilian sound guide](castilian-sounds.md). The accent is a performance choice, not a reconstruction of 1495 pronunciation.
+
+[Studio rehearsal](offer.scene.json) contains the camera and timing of S06. Import in Scene Builder for blocking. The playable version adapts this to the party and terrain on the current island. The rehearsal uses stand-ins.
 
 | Beat | What the player can do |
 |---|---|
@@ -34,4 +45,4 @@ Jessie, 22 December: “though they’re technically free, they’re not really 
 3. Whether helping always saves Hesa on Mateo’s freed route.
 4. How this sits beside the built route where Mateo himself marries one of the sisters.
 5. Whether Fray Tomás knows Hesa has not agreed. *Proposed on 25 December in What She Said: he knows, and he writes it down anyway.*
-6. Final Keilan, including Hesa’s one whispered word, and a native read of the Castilian.
+6. A native listening pass for the Castilian when recordings arrive.

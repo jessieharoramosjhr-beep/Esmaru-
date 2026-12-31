@@ -9,7 +9,7 @@ function test(state,answer){
   const story={wood:state||{site,refugePlan:{},encounterState:'DORMANT',memories:{},failures:0}};
   let saved,cover=false,hits=0;
   const women=[1,2].map(uid=>({v:{dna:{uid,out:{everyday:{}},hair:{}}}}));
-  const HH={woodStage:()=>({cue(){},prompt(){},close(){},foot(){},warn(){},answer(){},tick(){},follow(){},clue(){},smack(){hits++},blade(){}}),
+  const HH={whistle16:{blow(){}},woodStage:()=>({cue(){},prompt(){},close(){},foot(){},warn(){},answer(){},tick(){},follow(){},clue(){},smack(){hits++},blade(){}}),
     two1125:{find:()=>women}};
   const CB={crouch:false};
   vm.runInNewContext(src,{HH,P,CB,CAMP70:{ownSlaves16:answer},treeCanopies:[],SX:128,document:{hidden:false},IDX:x=>x,idxXYZ:i=>[i,20,0],coll:()=>false,
@@ -17,7 +17,7 @@ function test(state,answer){
     clamp:(x,a,b)=>Math.min(b,Math.max(a,x)),c117Yaw:(x,z)=>Math.atan2(-x,-z),
     remember68(){},society72:()=>({enslaved:{1:{two1125:'hesa'},2:{two1125:'tavi'}}}),
     findPath:(x,y,z,end,g)=>Array.from({length:g-x},(_,i)=>x+1+i)});
-  const s=HH.sistersWood.start({story,checkpoint:()=>saved=JSON.parse(JSON.stringify(story.wood))},'spring');
+  const s=HH.sistersWood.start({island:{},story,checkpoint:()=>saved=JSON.parse(JSON.stringify(story.wood))},'spring');
   const step=(n=1)=>{for(let j=0;j<n;j++)s.tick(1/30,leg,buttons,held)};
   const until=(phase,line)=>{for(let j=0;j<5000;j++){
     const q=s.trace();if(q.phase===phase&&(line==null||line===q.line))return;step();
@@ -78,8 +78,10 @@ for(const offered of [false,true]){
     a.until('HAND_TAKEN',24);assert.equal(a.hits,0);
     a.until('HAND_TAKEN',25);assert.ok(a.w.askedForBoth&&a.w.memories['2'].both);
   }
-  a.hide();a.until('ARRIVAL',32);a.until('ARRIVAL',50);
+  a.hide();a.until('NAMES');a.press(15,12);assert.ok(a.w.distracted);
+  a.until('ARRIVAL',32);a.until('ARRIVAL',50);
   assert.ok(a.w.heardAlvaroKnew&&a.w.heardWife);
+  assert.ok(a.w.memories['1'].heardAlvaroKnew&&a.w.memories['2'].heardAlvaroKnew);
   assert.equal(!!a.w.handTaken,offered);assert.equal(a.hits,0);
   a.until('RESOLVED');assert.equal(a.saved.terminalReason,'witnessed');
   assert.equal(test(a.saved,'held').s,null);
