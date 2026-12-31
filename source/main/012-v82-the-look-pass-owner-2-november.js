@@ -502,6 +502,7 @@ function valeBank16(s,h,grid,seed){
   }
   for(let i=0;i<n;i++){
     const j=(i+1)%n,p=rim[i],q=rim[j],a=base[i],b=base[j];
+    if(HH.yard16&&HH.yard16.on&&toe[i]&&toe[j])continue;   /* the land itself lies there (055zzzzzzzzj) */
     const grass=scl82(moss,.96+.33*hash81(i,seed,19));
     tri(p,shoulder[i],q,grass);tri(q,shoulder[i],shoulder[j],grass);
     const ta=toe[i]||a,tb=toe[j]||b,sod=toe[i]&&toe[j]&&!(p[2]-cz>0&&Math.abs(p[0]-cx)<1.5);
@@ -623,7 +624,8 @@ function islMesh82(h) {
     }
     return false;
   };
-  const bankY = rr => g + 1.02 + 1.4 * Math.pow(Math.max(0, Math.min(1, 1 - (rr - (R - .15)) / 2.3)), 1.4);
+  const Y16 = typeof HH !== 'undefined' && HH.yard16 && HH.yard16.on ? HH.yard16 : null;   /* 055zzzzzzzzj: the bank is land now and is drawn with the ground; a: which way, for the slope beside the door */
+  const bankY = (rr, a) => { const y = 1.4 * Math.pow(Math.max(0, Math.min(1, 1 - (rr - (R - .15)) / 2.3)), 1.4); return g + 1.02 + (Y16 && a !== undefined ? Math.min(y, Y16.side(Math.atan2(Math.sin(a), Math.cos(a)), rr)) : y); };
   const cut = a => Math.abs(ang(a)) < .5;
   // Back each surviving course separately. A missing lower stone must
   // neither expose the sky above a lintel nor seal a player-made breach.
@@ -681,11 +683,11 @@ function islMesh82(h) {
   /* earth banked up the wall all round, open at the door */
   { const gc = grassCol82(sd + 3), A0 = .5, NA = 48, NR = 8, G = [];
     for (let k = 0; k <= NA; k++) { const a = A0 + k / NA * (6.2832 - 2 * A0), row = []; for (let i = 0; i <= NR; i++) { const rr = R - .12 + i / NR * 2.35, x = cx + Math.sin(a) * rr, z = cz + Math.cos(a) * rr; row.push([x, bankY(rr) + (fbm82(x * .8, 7, z * .8) - .5) * .16 * Math.sin(i / NR * Math.PI), z]); } G.push(row); }
-    for (let k = 0; k < NA; k++) for (let i = 0; i < NR; i++) { const q = [G[k][i], G[k + 1][i], G[k + 1][i + 1], G[k][i], G[k + 1][i + 1], G[k][i + 1]]; let n = nrm82(cross82([q[1][0] - q[0][0], q[1][1] - q[0][1], q[1][2] - q[0][2]], [q[2][0] - q[0][0], q[2][1] - q[0][1], q[2][2] - q[0][2]])); if (n[1] < 0) n = [-n[0], -n[1], -n[2]]; for (const p of q) s.v(p[0], p[1], p[2], n[0], n[1], n[2], i >= NR - 1 ? mix82(gc(p, n), [.34, .27, .19], .25) : gc(p, n)); }
-    for (const sgn of [-1, 1]) { const a = sgn * A0; for (let i = 0; i < NR; i++) { const r0 = R - .12 + i / NR * 2.35, r1 = R - .12 + (i + 1) / NR * 2.35, n = [Math.cos(a) * sgn, 0, -Math.sin(a) * sgn], P = (r, y) => [cx + Math.sin(a) * r, y, cz + Math.cos(a) * r]; for (const q of [P(r0, g + 1), P(r1, g + 1), P(r1, bankY(r1)), P(r0, g + 1), P(r1, bankY(r1)), P(r0, bankY(r0))]) s.v(q[0], q[1], q[2], n[0], n[1], n[2], [.3, .23, .16]); } }
+    if (!Y16) for (let k = 0; k < NA; k++) for (let i = 0; i < NR; i++) { const q = [G[k][i], G[k + 1][i], G[k + 1][i + 1], G[k][i], G[k + 1][i + 1], G[k][i + 1]]; let n = nrm82(cross82([q[1][0] - q[0][0], q[1][1] - q[0][1], q[1][2] - q[0][2]], [q[2][0] - q[0][0], q[2][1] - q[0][1], q[2][2] - q[0][2]])); if (n[1] < 0) n = [-n[0], -n[1], -n[2]]; for (const p of q) s.v(p[0], p[1], p[2], n[0], n[1], n[2], i >= NR - 1 ? mix82(gc(p, n), [.34, .27, .19], .25) : gc(p, n)); }
+    if (!Y16) for (const sgn of [-1, 1]) { const a = sgn * A0; for (let i = 0; i < NR; i++) { const r0 = R - .12 + i / NR * 2.35, r1 = R - .12 + (i + 1) / NR * 2.35, n = [Math.cos(a) * sgn, 0, -Math.sin(a) * sgn], P = (r, y) => [cx + Math.sin(a) * r, y, cz + Math.cos(a) * r]; for (const q of [P(r0, g + 1), P(r1, g + 1), P(r1, bankY(r1)), P(r0, g + 1), P(r1, bankY(r1)), P(r0, bankY(r0))]) s.v(q[0], q[1], q[2], n[0], n[1], n[2], [.3, .23, .16]); } }
     valeBank16(s,h,G,sd);
     if (H16) H16.grass(h, c16, roof16, bankY); else tufts82(s, 140, i => { const a = A0 + hash81(i, sd, 21) * (6.2832 - 2 * A0), rr = R + hash81(sd, i, 22) * 2.1, x = cx + Math.sin(a) * rr, z = cz + Math.cos(a) * rr; return [x, bankY(rr), z]; }, sd + 7, { len: .28, flowers: .18 });
-    for (let i = 0; i < 9; i++) { const a = A0 + hash81(i, sd, 31) * (6.2832 - 2 * A0), rr = R + .9 + hash81(sd, i, 32) * 1.3; lump82(s, { x: cx + Math.sin(a) * rr, y: bankY(rr) + .04, z: cz + Math.cos(a) * rr, rx: .22 + hash81(i, 3, sd) * .2, ry: .14, rz: .2, seg: 8, ring: 4, rough: .25, seed: sd + i * 3, col: stoneCol82(BASALT82[i % 6], sd + i) }); }
+    for (let i = 0; i < 9; i++) { const a = A0 + hash81(i, sd, 31) * (6.2832 - 2 * A0), rr = R + .9 + hash81(sd, i, 32) * 1.3; lump82(s, { x: cx + Math.sin(a) * rr, y: bankY(rr, a) + .04, z: cz + Math.cos(a) * rr, rx: .22 + hash81(i, 3, sd) * .2, ry: .14, rz: .2, seg: 8, ring: 4, rough: .25, seed: sd + i * 3, col: stoneCol82(BASALT82[i % 6], sd + i) }); }
   }
   /* things left at the door: a rush basket, a net bag on a peg, clay pots (ref 02) */
   if (broken !== 2 && !H16?.drawDoor) {

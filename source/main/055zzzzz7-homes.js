@@ -40,7 +40,7 @@ HH.homes16 = (() => {
   function wall(s, c) {
     const { cx, cz, g, R, sd, wallAt, bankY, cut, broken } = c, N = 236, st = 6.2832 / N, w1 = st * R, top = g + 3.88, H = new Float32Array(N), ang = i => { const a = (i + .5) * st; return a > Math.PI ? a - 6.2832 : a; };
     const low = Math.max(g + .98, bankY(R) - .34); let id = 0;
-    for (let i = 0; i < N; i++) { const a = Math.abs(ang(i)); H[i] = a < .235 && broken !== 2 ? g + 3.5 : a < .34 ? g + 3.12 : cut(ang(i)) ? g + .98 : low; }
+    for (let i = 0; i < N; i++) { const a = Math.abs(ang(i)); H[i] = a < .235 && broken !== 2 ? g + 3.5 : a < .34 ? g + 3.12 : cut(ang(i)) ? g + .98 : Math.max(g + .98, Math.min(low, bankY(R, ang(i)) - .34)); }
     for (let guard = 0; guard < 3000; guard++) {
       let i0 = -1, m = top - .07; for (let i = 0; i < N; i++) if (H[i] < m) { m = H[i]; i0 = i; } if (i0 < 0) break;
       for (let k = 0; k < 4 && H[(i0 + N - 1) % N] - m < .05; k++) i0 = (i0 + N - 1) % N;
@@ -81,7 +81,7 @@ HH.homes16 = (() => {
   function grass(h, c, roofY, bankAt) {
     const L = [], { cx, cz, sd, R, broken } = c, add = (m, x, y, z, k) => L.push({ m, x, y, z, a: hash81(k, sd, 61) * 6.2832, s: .62 + hash81(sd, k, 62) * .5, sy: .55 + hash81(k, 63, sd) * .55 });
     if (roofY) for (let i = 0; i < 128; i++) { const rim = i < 62, a = rim ? (i + hash81(i, sd, 64) * .9) / 62 * 6.2832 : hash81(sd, i, 65) * 6.2832, r = rim ? RE82 - .1 - hash81(i, 3, sd) * .22 : (RE82 - .5) * Math.sqrt(hash81(i, sd, 66)), x = cx + Math.sin(a) * r, z = cz + Math.cos(a) * r; if (broken === 1 && z < cz) continue; const f = !rim && hash81(i, sd, 67) < .16; add(f ? 'edgef116' + i % 3 : 'edgeg116' + i % 3, x, roofY(r, x, z) - .04, z, i); }
-    for (let i = 0; i < 46; i++) { const a = .56 + hash81(i, sd, 71) * (6.2832 - 1.12), r = R + .35 + hash81(sd, i, 72) * 1.9, x = cx + Math.sin(a) * r, z = cz + Math.cos(a) * r, f = hash81(i, sd, 73) < .2; add(f ? 'edgef116' + i % 3 : 'edgeg116' + i % 3, x, bankAt(r) - .04, z, i + 200); }
+    for (let i = 0; i < 46; i++) { const a = .56 + hash81(i, sd, 71) * (6.2832 - 1.12), r = R + .35 + hash81(sd, i, 72) * 1.9, x = cx + Math.sin(a) * r, z = cz + Math.cos(a) * r, f = hash81(i, sd, 73) < .2; add(f ? 'edgef116' + i % 3 : 'edgeg116' + i % 3, x, bankAt(r, a) - .04, z, i + 200); }
     HOME16.tufts.set(h.x + ':' + h.z, { x: cx, y: h.y + 3, z: cz, L, h, seed: SEED });
   }
   function drawGrass() {
