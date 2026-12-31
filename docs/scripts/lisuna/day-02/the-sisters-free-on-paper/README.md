@@ -45,4 +45,4 @@ Fifteen Keilan cues use [checked words and literal sentence readings](keilan-che
 3. Whether helping always saves Hesa on Mateo’s freed route.
 4. How this sits beside the built route where Mateo himself marries one of the sisters.
 5. Whether Fray Tomás knows Hesa has not agreed. *Proposed on 25 December in What She Said: he knows, and he writes it down anyway.*
-6. A native listening pass for the Castilian when recordings arrive.
+6. A native listening pass for the recorded Castilian. The file and timing checks cannot judge the accent.

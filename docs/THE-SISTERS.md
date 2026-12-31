@@ -34,6 +34,8 @@ Studio can record, drop or batch-attach voice files. In source/studio/07-scene.j
 
 - 2026-12-31 10:28 UTC · 1bb25a5 plus exact pause tests and Tavi reaching for the sewn letter. Five local suites pass. Pad retry was blocked by skipped cinematic stage passes in the test harness. Fixed the harness and queued another run. Story regression in progress. Studio feedback above the earlier notes.
 
+- 2026-12-31 10:32 UTC · ce6a9be. Story passed including freedom notices, controller, branch and save. FFmpeg decoded all takes and detected signal. Lengths within 50 ms of credits. Scene controller running, then held route and regressions. No ElevenLabs voice ID in the Hesa sample.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.

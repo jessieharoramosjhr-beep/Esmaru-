@@ -4,6 +4,8 @@
 
 ## Voice recordings and character notes
 
+**[Free on Paper](../scripts/lisuna/day-02/the-sisters-free-on-paper/README.md)** has 65 takes across the branches. The credits list the cue, language, delivery and duration for [Hesa](../../game/audio/voice/hesa/CREDITS.md), [Tavi](../../game/audio/voice/tavi/CREDITS.md), [Lisuna](../../game/audio/voice/lisuna/CREDITS.md) and [Gil](../../game/audio/voice/gil/CREDITS.md). When replacing a file keep the cue stem, change its seconds in the credits and in [the controller](../../source/main/055zzzm-sisters-wood.js), then rebuild and run `node tests/sisters-voices.cjs`. The game adds silence after the take. Leave it out of the recording.
+
 - [game/audio/voice/alvaro](../../game/audio/voice/alvaro)
 - [game/audio/voice/asha](../../game/audio/voice/asha)
 - [game/audio/voice/dara](../../game/audio/voice/dara)
