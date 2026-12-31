@@ -1021,7 +1021,9 @@ function sea119Prog() { if (SEA119.prog) return SEA119.prog;
    float dw=uSea-vW.y;
    if(dw>0.){vec2 q=vW.xz*1.25;float t=uT*.7;float c1=abs(sin(q.x+sin(q.y*1.31+t)*1.3+t*.8)),c2=abs(sin(q.y*1.13+sin(q.x*1.71-t*1.1)*1.2-t*.6));float ca=pow(1.-min(c1,c2),7.)*uDay*exp(-dw*.11)*max(n.y,0.);
     if(uInk<.5)c*=1.+ca*1.1;c*=exp(-vec3(.25,.05,.03)*dw*.5)*exp(-dw*.085);
-    if(uCam.y>uSea){vec3 d=vW-uCam;float te=(uSea-uCam.y)/d.y;vec3 e=uCam+d*clamp(te,0.,1.);float path=length(vW-e);float lo=smoothstep(.08,.5,uSun.y);c=mix(c*(.35+.65*lo),mix(vec3(.055,.16,.15),mix(uUFog,vec3(.1,.42,.5),.45),lo)*(.6+.4*uDay),1.-exp(-path*(uInk>.5?.45:mix(.5,.12,lo))));}
+    if(uCam.y>uSea){vec3 d=vW-uCam;float te=(uSea-uCam.y)/d.y;vec3 e=uCam+d*clamp(te,0.,1.);float path=length(vW-e);float lo=smoothstep(.08,.5,uSun.y);float hz=1.-exp(-path*(uInk>.5?.45:mix(.5,.20,lo)));
+     /* seen from above, what is far down goes out in the water that is there: it used to be painted a blue of its own, and the seagrass stood in the dark sea as bright strokes (31 Dec 2026) */
+     highp vec2 fc=gl_FragCoord.xy;if(fract(52.98*fract(fc.x*.0671+fc.y*.00584))<hz*1.12-.06)discard;c*=(.35+.65*lo)*(1.-.45*hz);}
     else{float path=length(vW-uCam);float f=clamp((path-uFn)/(uFf-uFn),0.,1.);if(uInk>.5)f=max(f,1.-exp(-path*.12));c=mix(c,uUFog,f*f*(3.-2.*f));}}
    else{float d=length(vW-uCam);float f=clamp((d-60.)/120.,0.,1.);c=mix(c,uFogC,f);}
    gl_FragColor=vec4(c,1.);}`;

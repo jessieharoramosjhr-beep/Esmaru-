@@ -25,4 +25,4 @@ and shade: red rock crab (*Grapsus adscensionis*), winkle (*Tectarius striatus*)
 - **Six boulders** lie at its foot, sunk into whatever sand that island has there, with a body of their own to bump into. None lies on her way home.
 - The loose broken stones one can pick up wear the same surface.
 - **The tree beside it** was a peralillo with a smooth green stem. It is a tarajal now: see [What grows by the sea](SHORE-AND-WOOD-PLANTS.md).
-- Tests: `tests/her-rock.cjs`, `tests/title-shore.cjs`, `tests/shore-basalt.cjs`.
+- Tests: `tests/her-rock.cjs`, `tests/title-iphone.cjs`, `tests/shore-basalt.cjs`.
