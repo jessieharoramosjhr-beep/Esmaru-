@@ -12,7 +12,7 @@
    The gaits themselves are 055zzzzzz1's. Off with ?among=off. State: HH.among16. */
 (() => {
   if (typeof faceTo !== 'function' || typeof followStep !== 'function') return;
-  const M = HH.among16 = { on: !/[?&]among=off/.test(location.search), ahead: 7, WALK: 2.9, STAND: 1.7, HASTE: 6.5, ACC: 9, ROOM: .86, cuts: 0, gave: 0, freed: 0, apart: 0, err: null };
+  const M = HH.among16 = { on: !/[?&]among=off/.test(location.search), ahead: 7, WALK: 2.9, STAND: 1.7, HASTE: 6.5, ACC: 9, ROOM: .86, cuts: 0, gave: 0, freed: 0, apart: 0, herd: 0, kept: 0, err: null };
   const PI2 = Math.PI * 2, wrap = d => { d %= PI2; return d > Math.PI ? d - PI2 : d < -Math.PI ? d + PI2 : d; };
   const person = e => e.type === 'villager' && e.v && !e.dead;
   /* anyone who fights, flees or is thrown about keeps the quick turn */
@@ -88,6 +88,28 @@
       const r = T[p.tid]; if (!r) continue; for (let z = Math.floor(p.cz - r); z <= p.cz + r; z++) for (let x = Math.floor(p.cx - r); x <= p.cx + r; x++) { const ax = Math.max(x, Math.min(p.cx, x + 1)), az = Math.max(z, Math.min(p.cz, z + 1)); if (Math.hypot(ax - p.cx, az - p.cz) < r * .8) dearSet.add(x + z * SX); }
     }
   }
+  /* The goatherd's place was "thirteen blocks behind the house", whatever the land did there: down a ravine no search could reach. They tried, failed three times, were set back
+     beside the fire, and tried again, all day. They stand by the pen now (012 makePen82), or on level ground round the house; one route is looked for at each step until one is there. */
+  { const was = islWorkSpot81, look = new WeakMap(), PEN = () => (typeof V82 !== 'undefined' && V82.pen) || null, inPen = (x, z, k) => { const q = PEN(); return !!q && Math.hypot(x - q.x, z - q.z) < q.r + k; };
+    const near = (x, z) => { for (let r = 1; r < 6; r++) for (let k = 0; k < 12; k++) { const X = Math.floor(x + Math.cos(k * .5236) * r), Z = Math.floor(z + Math.sin(k * .5236) * r), y = groundY(X, Z) + 1; if (y > SEA + 1 && standOK(X, y, Z)) return [X, y, Z]; } return null; };
+    const seek = s => {
+      let L = look.get(s); if (L === true) return;
+      if (!L) { const q = PEN(), h = town.hall; if (!h) { look.set(s, true); return; }
+        const by = q && Math.hypot(q.x - s.x, q.z - s.z) < 45 ? q : null, hx = by ? by.x : s.x * .35 + h.cx * .65, hz = by ? by.z : s.z * .35 + h.cz * .65, a0 = Math.atan2(h.cx - hx, h.cz - hz), c = [];
+        if (!by) c.push([s.x, s.z, s.fx, s.fz]);
+        for (let k = 0; k < 14; k++) { const a = a0 + (k & 1 ? 1 : -1) * ((k + 1) >> 1) * .45, r = by ? by.r + 2.2 : 9; c.push([hx + Math.sin(a) * r, hz + Math.cos(a) * r, hx, hz]); }
+        look.set(s, L = { from: near(h.cx, h.cz), c, i: 0 }); if (!L.from) { look.set(s, true); return; } }
+      const c = L.c[L.i++]; if (!c) { look.set(s, true); return; }
+      const X = Math.floor(c[0]), Z = Math.floor(c[1]), y = groundY(X, Z) + 1; if (y <= SEA + 1 || !standOK(X, y, Z) || dearSet.has(X + Z * SX)) return;
+      if (findPath(L.from[0], L.from[1], L.from[2], id => id === IDX(X, y, Z), X, y, Z, 1800)) { s.x = X + .5; s.z = Z + .5; s.y = y; s.fx = c[2]; s.fz = c[3]; look.set(s, true); M.herd++; }
+    };
+    islWorkSpot81 = function (e) {
+      const s = was.apply(this, arguments); if (!s || !M.on || s.task !== 'herd') return s; seek(s);
+      const R = e.v.rt81; if (R && R.rx != null && R.seen16 !== R.k) { R.seen16 = R.k; const X = Math.floor(R.rx), Z = Math.floor(R.rz), y = groundY(X, Z) + 1; if (Math.abs(y - s.y) > 1.5 || !standOK(X, y, Z) || inPen(R.rx, R.rz, .7)) { R.rx = s.x; R.rz = s.z; } }
+      return s; }; }
+  /* Who finds no way three times is set down by the fire (002). Nobody is, while she can see them go or come */
+  { const was = rescueVillager, seen = (x, z) => { const dx = x - P.x, dz = z - P.z, d = Math.hypot(dx, dz); return d < 8 || d < 70 && (-Math.sin(P.yaw) * dx - Math.cos(P.yaw) * dz) > d * .2; };
+    rescueVillager = function (e) { const h = town.hall; if (M.on && h && (seen(e.x, e.z) || seen(h.cx, h.cz))) { M.kept++; return; } return was.apply(this, arguments); }; }
   /* a place to stroll to: not in the water, not in the fire */
   { const was = randStand; randStand = function (cx, cz) {
       let r = null; for (let k = 0; k < 6; k++) { r = was.apply(this, arguments); if (!M.on || !r || !dearSet.has(r[0] + r[2] * SX)) return r; }
