@@ -220,6 +220,10 @@ void main(){vec3 V=normalize(uCam-vW);vec4 at=uAt;float c=cos(at.w),s=sin(at.w);
   const isIt = p => !!p && p.tid === 'well' && list().includes(p);
   { const was = enterTarget; enterTarget = function (p) { return isIt(p) ? null : was.apply(this, arguments); }; }
   if (typeof links89AddActions === 'function') { const was = links89AddActions; links89AddActions = function (o) { const n = o && o.length, r = was.apply(this, arguments); if (o && list().length) for (let i = n; i < o.length; i++) if (o[i].n === 'The well') o[i].n = 'The spring'; return r; }; }
+  /* the talk at the village's water was written for a well with a rope */
+  { const nigh = () => list().some(p => hypot(P.x - p.cx, P.z - p.cz) < 7), w = t => typeof t === 'string' ? t.replace(/\bthe well\b/g, 'the spring') : t;
+    if (typeof playStoryScene69 === 'function') { const was = playStoryScene69; playStoryScene69 = function (q) { if (q && q.id === 'links89-well' && nigh()) { q.title = 'The spring'; q.line = w(q.line); for (const c of q.choices || []) c.text = w(c.text); } return was.apply(this, arguments); }; }
+    if (typeof links89Journal === 'function') { const was = links89Journal; links89Journal = function (id, t, b) { return id === 'well-low' && nigh() ? was.call(this, id, 'The mark in the spring', 'The dark line on the rock says how many days we have been lucky.') : was.apply(this, arguments); }; } }
   { const was = svcName; svcName = function (p) { return isIt(p) ? 'The Spring' : was.apply(this, arguments); }; }
   HH.on('actionsFor:filter', (o, t) => { try { if (Array.isArray(o) && t && isIt(t.prop)) for (const x of o) if (x && typeof x.n === 'string' && x.n.includes('the well')) x.n = x.n.replace('at the well', 'in the spring').replace('the well', 'the spring'); } catch (e) { bad('names', e); } return o; }, { id: 'claude1/spring16:names', owner: 'claude1', order: 990 });
   Object.assign(M, { list, rec, pq, floorY, bankH, KERB, LEDGE, wetAt, follow: flow });

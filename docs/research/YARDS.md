@@ -1,0 +1,26 @@
+# Yards: the ground round a stone house that people live in
+
+For the houses of Lisuna's village and every other Keilan house, 31 December 2026. Third in Jessie's order: "the ground round the houses".
+**[S]** = from a source, **[G]** = a game inference. Papers could only be read as a search extract, because this machine cannot open most of their sites; those are marked *(extract)*.
+
+## Water off the roof
+- **[S]** A round house sheds the rain of its whole roof along one line round its edge; at Butser the answer was a drip trench, 15 to 20 cm wide ([Round House Waterflow](https://gallica.co.uk/papers/13%20Round%20House%20Waterflow.pdf), *extract*).
+- **[S]** Where nobody dug one, the rain from a big thatched roof left only a faint trace, about 5 cm deep ([Butser archive, Cowdery's Down house](https://butser.org.uk/ldcd.html), *extract*).
+- **[G]** The Keilan roofs are turf: they drink a light rain and drip for hours after a heavy one. So there is no trench, only a narrow line at the foot of the bank where grass is thin, small gravel is washed clean and the earth is darker. After rain it is wet longest there.
+
+## What people drop
+- **[S]** Near Buenavista del Norte on Tenerife there are close to a hundred shell heaps, mostly limpets, some sea snails, turned toward the sea; those dated are of the 2nd to 12th centuries ([Universidad de La Laguna](https://www.ull.es/portal/noticias/2021/carmen-del-arco-colonos-visitantes/), *extract*).
+- **[S]** Shell and charcoal from the stone houses at Tufia, Gran Canaria, are of the 12th to 15th centuries ([Cabildo de Gran Canaria, dataciones](https://dataciones.grancanaria.com/settlement/downloadPdf/55), *extract*).
+- **[G]** So: beside a door, on the side away from the wind, a low spill of ash, limpet shells, broken pot and bone, trodden flat at its edge. One to a house that is lived in; old and grown over at an empty one.
+
+## What grows there
+- **[S]** Where people and animals pass, pen and drop dung, plants that love nitrogen take over: small-flowered mallow, small nettle, London rocket. They flower in spring and dry up in summer ([association described from Madrid](https://revistas.ucm.es/index.php/LAZA/article/download/LAZA8383110157A/11062/11989), *extract*).
+- **[S]** Weeds came to the islands with the first farmers' seed, and so did the house mouse ([Morales and others 2023](https://link.springer.com/article/10.1007/s00334-023-00920-6), *extract*). Which weeds is not in the extract.
+- **[G]** Mallow and nettle stand in the corner behind a house and by the heap, knee high in winter and spring, straw in summer. Before the door nothing grows.
+
+## Feet
+- **[G]** Before the door the earth is bare, hard and slightly hollow, paler than the path when dry. It thins out into short trodden grass, then into the meadow, with no drawn edge. On the bank at the back nobody walks: the grass is long there.
+- **[G]** An empty house has none of this: the bare place has closed with grass from the edges, and the bank is overgrown.
+
+## Not found
+Any excavation that describes the ground outside a Canary stone house (yards, trodden floors, heaps by the door); the report on Tufia, 1997 to 1999, in *El Museo Canario* LXI may have it. How far from the door people threw their waste. Pictures that can be opened from here.
