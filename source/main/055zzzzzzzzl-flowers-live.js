@@ -25,8 +25,9 @@ HH.flowersLive16 = (() => {
   /* what a walking step leaves broken (0..1), how slowly it lifts (s), how far from its foot a sole still catches it, days till new growth hides it, whether it turns its heads up again, how it takes to being
      brushed: turns a second, damping, how readily it is dragged, how far it leans, how near one must pass */
   const G = { rom: [.35, 1.6, .13, 1.4, 0, [2.6, .16, .9, .06, .34]], but: [.92, 3.2, .24, 5, 0, [1.7, .11, .8, .26, .52]], ech: [.84, 2.6, .20, 3, 1, [1.5, .12, .75, .26, .50]], cal: [.86, 2.4, .19, 4, 0, [2.0, .16, .85, .12, .44]], ali: [.40, 1.8, .17, 6, 0, [2.8, .20, .7, .06, .38]],
-    asp: [.80, 3.0, .20, 4, 0, [.95, .08, .6, .38, .55]], lav: [.40, 1.5, .26, 6, 1, [1.4, .15, .55, .24, .62]], mar: [.46, 1.6, .24, 6, 0, [1.8, .18, .5, .16, .58]], lot: [.42, 1.8, .19, 3, 1, [3.0, .22, .6, .03, .38]], cin: [.90, 3.0, .19, 5, 0, [1.8, .13, .8, .18, .46]] };
-  const K = F.sp.map(p => G[p.k]), EAT = F.sp.map(p => /rom|cal|ali|mar|lot/.test(p.k) ? 1 : 0), PETAL = F.sp.map(p => ({ rom: 1, but: 2, ech: 2, cal: 1, ali: 1, asp: 2, lav: 1, mar: 1, lot: 1, cin: 1 })[p.k]);
+    asp: [.80, 3.0, .20, 4, 0, [.95, .08, .6, .38, .55]], lav: [.40, 1.5, .26, 6, 1, [1.4, .15, .55, .24, .62]], mar: [.46, 1.6, .24, 6, 0, [1.8, .18, .5, .16, .58]], lot: [.42, 1.8, .19, 3, 1, [3.0, .22, .6, .03, .38]], cin: [.90, 3.0, .19, 5, 0, [1.8, .13, .8, .18, .46]],
+    /* mallow is tough and lies down rather than break; a nettle is full of water and snaps */ mal: [.45, 2.0, .24, 3, 1, [1.6, .14, .7, .20, .52]], net: [.88, 3.0, .19, 4, 1, [1.9, .13, .7, .15, .48]] };
+  const K = F.sp.map(p => G[p.k]), EAT = F.sp.map(p => /rom|cal|ali|mar|lot|mal/.test(p.k) ? 1 : 0), PETAL = F.sp.map(p => ({ rom: 1, but: 2, ech: 2, cal: 1, ali: 1, asp: 2, lav: 1, mar: 1, lot: 1, cin: 1, mal: 1, net: 0 })[p.k]);
   const { LV, DR, WL, CP } = F.live, NE = F.near16;      /* by place: how flat (0..15) and which way, how brown, whether it was cropped; and the list of the near ones */
   const day = () => (typeof dayCount === 'number' ? dayCount : 1) + max(0, min(.999, tod || 0)), phone = () => (S.quality ?? 1) === 0;
 
@@ -76,7 +77,7 @@ HH.flowersLive16 = (() => {
 
   /* ---------- 5. bees ---------- */
   const BN = 8, B = new Float32Array(BN * 10);   /* x y z yaw  tx ty tz  timer  state(0 away 1 flying 2 on the flower)  slot */ let hum = null, humG = null;
-  const VISIT = F.sp.map(p => ({ lav: 5, ech: 5, lot: 3, mar: 2, ali: 2, cal: 2, cin: 2, asp: 3, rom: 1, but: 1 })[p.k]);
+  const VISIT = F.sp.map(p => ({ lav: 5, ech: 5, lot: 3, mar: 2, ali: 2, cal: 2, cin: 2, asp: 3, rom: 1, but: 1, mal: 2, net: 0 })[p.k]);
   function defs() { L.made = true; const fur = [.36, .28, .17], band = [.62, .54, .40], dark = [.10, .08, .07]; for (const f of [0, 1]) ib82Def('bee16' + f, s => { for (let i = 0; i < 4; i++) { const r = i * .785; blade82(s, { p: [0, 0, .0065], d: [0, .06, -1], len: .013, w: .0036, seg: 5, shape: 'leaf', roll: r, upN: .5, c0: fur, c1: i & 1 ? band : dark }); } for (const g of [-1, 1]) for (let k = 0; k < 2; k++) blade82(s, { p: [0, .003, .002 - k * .002], d: nrm82([g, f ? .7 : -.1, -.5 - k * .4]), len: .0105 - k * .003, w: .0024, seg: 2, shape: 'leaf', upN: .6, c0: [.60, .58, .54], c1: [.80, .79, .76] }); }, { sway: 0, H: .02, yaw: true }); }
   const flower = b => { let best = -1, bw = 0; for (let t = 0; t < 9; t++) { const j = floor(Math.random() * NE.n); if (NE.s[j] !== 2 || LV[NE.c[j]] > 5) continue; const d = (NE.x[j] - camEx) ** 2 + (NE.z[j] - camEz) ** 2; if (d > 90) continue; const e = B[b + 8] ? hypot(NE.x[j] - B[b], NE.z[j] - B[b + 2]) : 1, w = VISIT[NE.k[j]] / (1 + e * .6) * (.5 + Math.random()); if (w > bw) { bw = w; best = j; } } return best; };
   function bees(dt, wind) { L.t += dt; const sky = F.st, rain = PLANTFEEL16.rain || 0, home = sky.sun < .32 || sky.wet > .15 || rain > .06 || wind > .95 || PLANTFEEL16.dew > .5, lim = phone() ? 4 : BN; let near = 1e9; L.bees = 0;
