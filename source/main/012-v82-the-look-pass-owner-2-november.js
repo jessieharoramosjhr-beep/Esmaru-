@@ -933,7 +933,7 @@ function islDynamic82(far) {
   }
   for (const e of villagers()) {
     if (!e.carry81 || e.hidden) continue; const dx = e.x - camEx, dz = e.z - camEz; if (dx * dx + dz * dz > F2) continue;
-    if (HH.work16 && HH.work16.stone) HH.work16.stone(e, performance.now());   /* 055zzzzzzzzm: between the hands */
+    if (HH.work16 && HH.work16.stone) HH.work16.stone(e);   /* 055zzzzzzzzm: between the hands */
   }
 }
 islDynamic81 = islDynamic82;
