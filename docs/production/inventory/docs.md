@@ -104,7 +104,7 @@
 | [docs/THE-SISTERS.md](../../THE-SISTERS.md) | 20039 |
 | [docs/THE-WEIGHT-OF-A-NAME.md](../../THE-WEIGHT-OF-A-NAME.md) | 5730 |
 | [docs/VILLAGE-DAY.md](../../VILLAGE-DAY.md) | 6029 |
-| [docs/VILLAGE-PASS-HANDOFF.md](../../VILLAGE-PASS-HANDOFF.md) | 4495 |
+| [docs/VILLAGE-PASS-HANDOFF.md](../../VILLAGE-PASS-HANDOFF.md) | 4676 |
 | [docs/VILLAGE-REALISM.md](../../VILLAGE-REALISM.md) | 30222 |
 | [docs/VOICE-LINES-WANTED.md](../../VOICE-LINES-WANTED.md) | 14622 |
 | [docs/WATER-FOOD.md](../../WATER-FOOD.md) | 7545 |
@@ -117,4 +117,4 @@
 | [docs/finish-five.md](../../finish-five.md) | 7091 |
 | [docs/opening-music.md](../../opening-music.md) | 2970 |
 | [docs/raid-four-80.md](../../raid-four-80.md) | 2833 |
-| [docs/unfinished-work.md](../../unfinished-work.md) | 130515 |
+| [docs/unfinished-work.md](../../unfinished-work.md) | 131744 |

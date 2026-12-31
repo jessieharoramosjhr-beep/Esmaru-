@@ -246,6 +246,7 @@
 | [tests/smoke.cjs](../../../tests/smoke.cjs) | 6299 |
 | [tests/smooth-frame.cjs](../../../tests/smooth-frame.cjs) | 8502 |
 | [tests/spoken-pages.cjs](../../../tests/spoken-pages.cjs) | 9284 |
+| [tests/spring.cjs](../../../tests/spring.cjs) | 13938 |
 | [tests/standing.cjs](../../../tests/standing.cjs) | 16559 |
 | [tests/start-and-save.cjs](../../../tests/start-and-save.cjs) | 14057 |
 | [tests/step-clock.js](../../../tests/step-clock.js) | 2791 |

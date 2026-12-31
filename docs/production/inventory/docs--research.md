@@ -19,9 +19,10 @@
 | [docs/research/NDAMBI-AND-YUSUF.md](../../research/NDAMBI-AND-YUSUF.md) | 26575 |
 | [docs/research/NOSE-ANATOMY.md](../../research/NOSE-ANATOMY.md) | 22869 |
 | [docs/research/PEOPLE-LOOK.md](../../research/PEOPLE-LOOK.md) | 12809 |
-| [docs/research/SPRINGS.md](../../research/SPRINGS.md) | 3856 |
+| [docs/research/SPRINGS.md](../../research/SPRINGS.md) | 4857 |
 | [docs/research/TOOLS.md](../../research/TOOLS.md) | 5388 |
 | [docs/research/WORN-PATHS.md](../../research/WORN-PATHS.md) | 2961 |
+| [docs/research/YARDS.md](../../research/YARDS.md) | 3293 |
 | [docs/research/captivity-and-survival.md](../../research/captivity-and-survival.md) | 14144 |
 | [docs/research/movement/anatomy.md](../../research/movement/anatomy.md) | 56919 |
 | [docs/research/movement/blows-unfinished.md](../../research/movement/blows-unfinished.md) | 16804 |
