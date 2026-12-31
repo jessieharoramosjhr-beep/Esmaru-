@@ -16,6 +16,7 @@
 | [docs/research/FLOWERS.md](../../research/FLOWERS.md) | 26291 |
 | [docs/research/HAIR-LOOK.md](../../research/HAIR-LOOK.md) | 11149 |
 | [docs/research/HAIR-MOTION.md](../../research/HAIR-MOTION.md) | 9712 |
+| [docs/research/HOUSES-OUTSIDE.md](../../research/HOUSES-OUTSIDE.md) | 5990 |
 | [docs/research/LOOSE-THINGS.md](../../research/LOOSE-THINGS.md) | 7007 |
 | [docs/research/NDAMBI-AND-YUSUF.md](../../research/NDAMBI-AND-YUSUF.md) | 26575 |
 | [docs/research/NOSE-ANATOMY.md](../../research/NOSE-ANATOMY.md) | 22869 |
