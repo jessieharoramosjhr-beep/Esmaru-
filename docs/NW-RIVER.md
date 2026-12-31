@@ -2,3 +2,11 @@
 gameplay/northwest-river from fe9117c. Part 4 only. Flags clear. First inspect the playable banks, water and plant placement on 905357006. No play changes or tests yet.
 
 2026-12-31 23:04 UTC · Reconciled with c489c4c. Row 99 now belongs to parts 9 and 10. Studio launch retried with acorn and system Chromium. Checking fords and the river head against the spring and shore passes next.
+
+## Comparison and choices
+
+Row 96's spring uses a supported surface, damp stone, spray vegetation and audible feedback. Row 97 checks roots against sloping ground and colour against neighbouring materials. Use the same instanced drawing, local light, actual ground samples and played tests here. See [research](research/NW-RIVER.md). In 030, the ford has box parts (also interpreted by the generic carpentry pass), a flat central support and support even at bare corners. Deep water takes the player and shallow water remains for washing. Keep that distinction.
+
+Frame questions 1–10, before implementation. Use the existing incremental prop builder for three reusable ford shapes. Limit nearby scatter to the stream, gate it on terrain changes and camera distance, reuse buffers, and keep ordinary movement free of new allocations. No graphics readback, shared clock changes or render-time physics. Stable placement in reflection and on pause. Measure support and placement cost and inspect matched shots before review.
+
+2026-12-31 23:06 UTC · Reviewed 96 and 97, recorded sources for wet rock and maidenhair. Found square support beyond visible ford rims. Studio loading for baseline. Next verify the actual prop heights, then share one profile between drawing and support.
