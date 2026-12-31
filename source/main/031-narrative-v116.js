@@ -22,6 +22,27 @@ const L116 = { ok: false, der: false, progs: [], mk0: null, fbo: null, tex: null
 L116.NL = (S.quality ?? 1) === 0 ? 4 : 8;
 function l116Enabled() { return S.shadows !== false && S.light116 !== false && !!IB.ext; }
 /* ---------- 1. the shader patcher ---------- */
+const L116WET = `/* weather that leaves marks (HH.marks16, 055zzzzzzzzq): what is wet is darker, because light that has gone into the film is thrown back down inside it, and dark things lose more than pale ones; it shines only where the film lies smooth.
+   uWx: x how wet the top is, y rain falling now, z how full the puddles are, w snow. uWxD: the way the wind blows (x, z), z height above which snow lies, w time. uWxH: roofs near the eye (centre x, z, radius, top) */
+uniform vec4 uWx,uWxD;uniform L116Q vec4 uWxH[4];vec3 L116N=vec3(0.,1.,0.);float L116O=1.,wxK=0.;vec3 wxS=vec3(1.);
+L116Q float wxh(L116Q vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+float wxn(L116Q vec2 p){L116Q vec2 i=floor(p);vec2 f=fract(p);f=f*f*(3.-2.*f);return mix(mix(wxh(i),wxh(i+vec2(1.,0.)),f.x),mix(wxh(i+vec2(0.,1.)),wxh(i+vec2(1.,1.)),f.x),f.y);}
+vec3 wet16(vec3 c){L116Q vec3 w=vL116W,e=uL116Cam-w;for(int i=0;i<4;i++){L116Q vec4 H=uWxH[i];if(H.z>.5){L116Q vec2 q=w.xz-H.xy;if(dot(q,q)<H.z*H.z&&w.y<H.w)return c;}}
+ float D=length(e),up=clamp(L116N.y,0.,1.),n=wxn(w.xz*1.7+w.y*1.3)*.6+wxn(w.xz*6.1-w.y*4.)*.4,
+ /* the side the wind blows on is wet, the other hardly; under a crown the rain comes later and less */
+ f=uWx.x*mix(.30+.70*smoothstep(-.1,.75,-dot(L116N.xz,uWxD.xy)),1.,smoothstep(.12,.62,up))*mix(.22,1.,smoothstep(.36,.74,L116O));
+ /* dry places come first where it lies high and grow; a shower begins with single dark drops */
+ float a=f*(1.-uWx.y*(1.-smoothstep(.22,.60,f))),k=smoothstep(n*.62,n*.62+.34,a*1.06);
+ if(uWx.y>.02&&f>.01&&f<.62&&D<11.){L116Q vec2 g=(up>.5?w.xz:vec2(w.x+w.z,w.y))*19.;L116Q vec2 id=floor(g);vec2 o=fract(g)-.5-(vec2(wxh(id+3.1),wxh(id+7.7))-.5)*.6;float h=wxh(id),r=.13+.20*wxh(id+5.3);k=max(k,step(h,f*2.0)*smoothstep(r,r*.62,length(o)+(n-.5)*.10)*(1.-smoothstep(6.,11.,D)));}
+ k*=WXK;vec3 q=c/(max(c.r,max(c.g,c.b))+.001)*.34;c*=mix(vec3(1.),vec3(.56)/(1.-.47*q),k);
+ /* the film shines at a slant, more where it lies in the hollows */
+ vec3 v=e/max(D,.01);float ce=clamp(dot(L116N,v),0.,1.),fr=.02+.98*pow(1.-ce,5.),s=k*smoothstep(.72,.22,n)*L116O;
+ c+=uL116F*wxS*fr*s*.42*(.35+.65*up);if(L116S>.02)c+=uL116C*L116S*s*pow(max(dot(L116N,normalize(v+uL116D)),0.),48.)*.55;
+ wxK=k;
+ /* snow lies on what looks up, above the line where it is cold enough */
+ float sn=max(uWx.w,smoothstep(-1.5,3.5,w.y-uWxD.z+(n-.5)*5.));if(sn>.01){float y=smoothstep(.52,.80,up+(n-.5)*.36)*smoothstep(.02,.45,sn-(1.-n)*.5*(1.-sn));c=mix(c,(uL116F*.62+uL116C*L116S*max(dot(L116N,uL116D),0.)*.62)*wxS*vec3(.95,.97,1.),y);}
+ return c;}
+`;
 function l116Header(fol) {
   const N = L116.NL;
   return `
@@ -110,7 +131,7 @@ vec3 l116air(vec3 c,vec3 fc){if(uL116On<.5)return c;L116Q vec3 v=vL116W-uL116Cam
  c=c*exp(-t*vec3(.75,1.,1.3))+fc*(1.-exp(-t));
  if(uL116E.w>0.)for(int i=0;i<2;i++){vec4 p=uL116PL[i];if(p.w>0.){L116Q vec3 q=p.xyz-uL116Cam;L116Q float b=dot(q,v),h=sqrt(max(dot(q,q)-b*b,0.)+.4),e=max(0.,1.-h/max(p.w*.6,3.));float g=uL116E.w*e*e*(atan((D-b)/h)+atan(b/h))/h;c+=uL116PC[i].rgb*g/(1.+3.2*g);}}
  return c;}
-`;
+${fol == null ? '' : '#define WXK ' + fol + '\n' + L116WET}`;
 }
 function l116Patch(vs, fs) {
   if (typeof vs !== 'string' || typeof fs !== 'string') return null;
@@ -129,9 +150,11 @@ function l116Patch(vs, fs) {
   const smooth = /varying\s+vec3[^;]*\bvN\b/.test(fs), ownKey = fs.indexOf('uShade') >= 0, terrain = fs.indexOf('uCut') >= 0 && fs.indexOf('vUV') >= 0;
   const grass = /attribute\s+float\s+aW/.test(vs), ibFol = fs.indexOf('uFoliage64') >= 0, inst = /attribute\s+vec4\s+iA/.test(vs);
   const loff = grass ? '.095' : inst ? '.15' : terrain ? '.014' : '.035';
+  /* what takes water: earth, stone, wood and thatch all of it, leaves little (it runs off them); people, their clothes and animals have a wetness of their own */
+  const wxk = ownKey || /lsOut\(|uWetH|uBrdT|uCloth/.test(fs) ? '' : grass || /uLeaf16|uForm16/.test(fs) ? '.42' : '1.';
   let head = fs.slice(0, mm.index), body = fs.slice(mm.index + mm[0].length);
   head = head.replace('return mix(c,fc,f*f*(3.-2.*f));', 'fc=l116fog(fc);if(dist>.01)c=l116air(c,fc);return mix(c,fc,f*f*(3.-2.*f));');
-  head = head.replace('{c*=1.-uShd;', '{c*=1.-uShd;if(uL116On>.5)c*=uL116E.x;'); /* the eye opens in deep shade and closes in full sun (055zzzzzy) */
+  head = head.replace('{c*=1.-uShd;', '{c*=1.-uShd;if(uL116On>.5)c*=uL116E.x;' + (wxk ? 'if(uL116On>.5&&vL116W.y>' + (SEA + .15).toFixed(2) + '&&uWx.x+uWx.w+step(uWxD.z,vL116W.y+2.)*step(1.,uWxD.z)>.004)c=wet16(c);' : '')); /* the eye opens in deep shade and closes in full sun (055zzzzzy) */
   body = body.replace(/\buSkyCol\b/g, 'L116K').replace(/vec3\(\.80,\.88,1\.\)\*uAmb/g, '(L116A*uAmb+L116P)').replace(/vec3\(1\.,\.74,\.44\)\*/g, 'L116B*')
     .replace(/uShOn>0\./g, 'uShOn*(1.-uL116On)>0.').replace(/uShK>0\./g, 'uShK*(1.-uL116On)>0.').replace(/normalize\(vec3\(\.4,\.8,-\.45\)\)/g, 'L116Ld');
   // Local light adds to daylight on terrain and walls even when the sky
@@ -158,10 +181,10 @@ function l116Patch(vs, fs) {
   const hnUse = (terrain || grass) ? `{vec4 hn116=texture2D(uL116Hn,(vL116W.xz+.5)*uL116HW);vec2 q116=hn116.rg*2.-1.;vec3 g116=vec3(q116.x,sqrt(max(0.,1.-dot(q116,q116))),q116.y);` + (grass ? 'n116=g116;}' : 'if(n116.y>.3&&abs(vL116W.y-hn116.b*' + SY.toFixed(1) + ')<.45)n116=g116;}') : '';
   const pro = 'if(uL116Rf>.5&&dot(uL116Cp.xyz,vL116W)+uL116Cp.w<0.)discard;L116R=vec4(0.);L116Sp=vec3(0.);' + 'L116Ld=normalize(vec3(.4,.8,-.45));L116K=uSkyCol;L116A=vec3(.80,.88,1.);L116P=vec3(0.);L116B=vec3(1.,.74,.44);L116S=1.;'
     + `if(uL116On>.5){vec3 n116=${nrm};vec3 V116=uL116Cam-vL116W;if(dot(n116,V116)<0.)n116=-n116;` + hnUse
-    + 'L116Ld=uL116D;float sh116=l116sh(vL116W+uL116D*' + loff + ',n116);L116S=sh116;float up116=clamp(n116.y*.5+.5,0.,1.);vec3 hem116=mix(uL116G,uL116F,up116);{float o16=l116open(vL116W);hem116*=o16;}hem116*=mix(vec3(1.),vec3(1.34,1.37,1.42),up116*(1.-sh116)*clamp(uL116C.r,0.,1.));' + key
-    + 'L116A=mix(vec3(.64,.62,.58),vec3(.82,.9,1.06),up116)*(.72+.28*sh116);L116P=l116pts(vL116W,n116);L116B=vec3(1.,.62,.32)*.3*uL116Fl;}';
+    + 'L116Ld=uL116D;float sh116=l116sh(vL116W+uL116D*' + loff + ',n116);L116S=sh116;float up116=clamp(n116.y*.5+.5,0.,1.);vec3 hem116=mix(uL116G,uL116F,up116);{float o16=l116open(vL116W);hem116*=o16;' + (wxk ? 'L116O=o16;' : '') + '}hem116*=mix(vec3(1.),vec3(1.34,1.37,1.42),up116*(1.-sh116)*clamp(uL116C.r,0.,1.));' + key
+    + 'L116A=mix(vec3(.64,.62,.58),vec3(.82,.9,1.06),up116)*(.72+.28*sh116);L116P=l116pts(vL116W,n116);L116B=vec3(1.,.62,.32)*.3*uL116Fl;' + (wxk ? 'L116N=n116;wxS=uSkyCol;' : '') + '}';
   let f = head + mm[0] + pro + body;
-  f = f.slice(0, pm.index + pm[0].length) + l116Header() + (vnrm ? 'varying vec3 vN116;' : '') + hnU + water + f.slice(pm.index + pm[0].length);
+  f = f.slice(0, pm.index + pm[0].length) + l116Header(wxk || null) + (vnrm ? 'varying vec3 vN116;' : '') + hnU + water + f.slice(pm.index + pm[0].length);
   if (L116.der) f = '#extension GL_OES_standard_derivatives : enable\n' + f;
   return { vs: v, fs: f };
 }
