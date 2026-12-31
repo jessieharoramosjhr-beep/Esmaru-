@@ -66,6 +66,8 @@ Studio can record, drop or batch-attach voice files. In source/studio/07-scene.j
 
 - 2026-12-31 18:28 UTC · d30af188. Both [seated views](../qa/sisters-look/10-seated.jpg) now cover the knees. Both model checks, neutral arms and page checks passed again. The earlier lab failure is resolved. Smooth Frame and Dragon Tree next.
 
+- 2026-12-31 18:33 UTC · d4bcf314. Smooth Frame failed three scaler checks with my low-quality setting, which caps the range at 0.60 to 0.65. Retrying at the default quality after Dragon Tree with the same assertions. Fixed steps, phone shadows and page checks passed.
+
 ## Earlier notes
 
 Work on gameplay/first-light-landing. Read AGENTS.md and CLAUDE.md. Update this file in each checkpoint and push to that branch immediately. Keep main for the reviewed release.
