@@ -33,8 +33,11 @@ This was the commonest one, and it is what Jessie felt as a freeze.
 | The room of a round house | .3 s |
 | The hands and the hair of somebody seen *near* for the first time | .07 s and .1 s |
 | The near shape of the old dragon tree (500 heads of leaves) | .1 s |
+| A kind of made thing (cask, bed, boat's cargo: 101 kinds) the first time one was seen | .02 to .05 s each, several in one picture |
 
 **Prevent it:**
+- **Write the maker so that it can stop.** 055zzzzzzzzf makes a thing as a list of small steps (`M.steps`), begins when one is 40 m off, nearest first, also behind her, and spends 2 ms a picture on it (a phone 1.2; more where pictures are slow, so that it is still ready in time). The longest single step is 5 ms. `tests/carpentry.cjs` PART=cost walks every kind and fails when one step gets long.
+- **The game draws with WebGL 1.** `gl.bufferSubData(target, at, data, from, length)` belongs to WebGL 2: here it writes nothing and reports nothing, so a mesh sent in slices stays empty and what it was made for is invisible (055zzzzzzzzf, found on 30 Dec in a picture, before it went live). Send `data.subarray(from, to)`. The tests had passed because they counted meshes and corners.
 - Write it as steps from the start: a list of small jobs and a function that does them until 2 to 5 ms are used up, then goes on in the next picture. `HH.slow16` runs such work for the island; `HH.rooms16` (`055zzzzzzh`),
   the sea caves (`049`, `054k`) and the lava tubes (`055zzs`) are patterns to copy.
 - Begin well before it can be seen (rooms at 34 m, ready 7 m before the door), nearest first.
@@ -112,6 +115,10 @@ Every plant asked its age when the hour turned; five of the Pale bled in the sam
 - *Ready once is not ready now.* Aulinai's body was made behind the dark the supper opens with. Four minutes later the ten people of the memory had thrown it out, and she was made in the picture she steps out of the trees in (.11 s).
   **After a large scene ask again for what the next one needs** (`ahead16` in `055zzzb`).
 - *Never at rest.* Cloth on people who sit jumped a centimetre in every picture, for a push left most of its speed behind. Anything that moves by forces needs friction and a point where it lies still, and still means no work.
+- *A wait for something that will never come.* The studio waited before each picture until everybody was dressed, and counted people 18 m away too, for whom nothing is sewn at that distance: a full minute each time (30 Dec). **Whoever waits asks
+  only for what is really on its way, and says what it waits for when the time runs out.**
+- *A clock that runs on.* The birthday supper counts seconds by the clock and not by its pictures, so a minute of pause was a minute of supper nobody saw (30 Dec, 1.14.77). **Whatever counts real time sets its clock again when play goes on:**
+  after the pause, the studio, Photo mode and a hidden tab (`act.chapter.rest()` in `055zzzzx`).
 - *Asked too often.* The whole of her story was copied to read one field (`HH.shore18.state()`; use `view()`). The list of what can be done here was made three times a picture. The harbour was looked for along the whole shore twice a second.
 
 **Prevent it:** switch on a counter for your new thing, stand still for a minute, and read it. It should be nought.
@@ -221,6 +228,8 @@ picture, what it was doing, and every body made. Read its header first.
 
 - **A test that ends well has shown nothing if its pictures show something else** (30 Dec 2026). `carcass-closeup.cjs` said all was well, and all its pictures were of the character maker standing open over the world; `skinning-closeup.cjs` looked over the
   rabbit into the grass. Let a test turn the eye onto its thing itself, and let it fail when a picture is black (`shot` in `bull-world.cjs`).
+
+- **Made is not seen.** A test for something drawn compares the picture with it and without it (`__sees()` in `tests/carpentry.cjs`: the middle of the picture, twice), or somebody looks at the picture it saved. A test that saves no picture, or a black one, must fail.
 
 ## When you find a new one
 Add it to the section it belongs to, in this form: what was wrong (with the number), how it showed, how to prevent it. Then:

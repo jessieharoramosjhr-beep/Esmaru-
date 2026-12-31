@@ -11,7 +11,7 @@
 | [source/studio/05-lens.js](../../../source/studio/05-lens.js) | 10204 |
 | [source/studio/05b-tape.js](../../../source/studio/05b-tape.js) | 25808 |
 | [source/studio/05c-freeze.js](../../../source/studio/05c-freeze.js) | 17602 |
-| [source/studio/05d-last-minute.js](../../../source/studio/05d-last-minute.js) | 28971 |
+| [source/studio/05d-last-minute.js](../../../source/studio/05d-last-minute.js) | 29154 |
 | [source/studio/06-library.js](../../../source/studio/06-library.js) | 9232 |
 | [source/studio/06b-people.js](../../../source/studio/06b-people.js) | 10188 |
 | [source/studio/06c-muscles.js](../../../source/studio/06c-muscles.js) | 23407 |
@@ -28,3 +28,4 @@
 | [source/studio/15-hands.js](../../../source/studio/15-hands.js) | 16539 |
 | [source/studio/16-touch.js](../../../source/studio/16-touch.js) | 12867 |
 | [source/studio/17-paint.js](../../../source/studio/17-paint.js) | 19686 |
+| [source/studio/18-edit-scene.js](../../../source/studio/18-edit-scene.js) | 11775 |
