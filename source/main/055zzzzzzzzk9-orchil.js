@@ -32,16 +32,16 @@ HH.orchil16 = (() => {
   for (let v = 0; v < 3; v++) ['', 'M', 'L'].forEach((suf, l) => { const M = IB82.M['orch119' + v + suf]; if (!M || !M.leaf16) return; M.yaw = false; M.b16 = M.build = s => { if (!leaf16Bake()) return; try { beards(s, l, v); } catch (e) { bad('beards', e); } leaf16Sort(M, s); }; if (M.buf) { gl.deleteBuffer(M.buf); M.buf = null; M.P = null; } });
 
   /* ---------- 3. where: the plan's own places, sunk into the slope and turned to the sea and out of the sun ---------- */
-  const ground = (x, z) => { let y = null; try { y = terrainPoint111(x, z); } catch (_) {} return y == null ? groundY(floor(x), floor(z)) + 1 : y; };
+  const ground = (x, z) => { let y = null; try { y = terrainPoint111(x, z); } catch (_) {} return y == null ? NaN : y; };   /* NaN: a hole, such as a cave's mouth */
   function face(f) {   /* the sea wind comes from the north-east and the sun never stands in the north */
     let best = 0, bw = -9; for (let i = 0; i < 12; i++) { const a = i / 12 * 2 * PI, sx = sin(a), sz = cos(a); let sea = 0; for (const d of [5, 9, 14, 20]) { const x = floor(f.x + sx * d), z = floor(f.z + sz * d); if (x < 1 || z < 1 || x > SX - 2 || z > SZ - 2 || groundY(x, z) < SEA) sea++; } const w = sea * .22 + (sx * .45 - sz * .89) * .62; if (w > bw) { bw = w; best = a; } } return best + ((f.seed || 0) % 1 - .5) * .5; }
   /* On the lip of a cliff it would hang in the air: it goes into the slope, a hand at a time, until the ground holds its foot nearly all round. hold: how many of eight points round it lie over its underside */
   const LOW = 2.2, foot = v => .30 - ROCK[v].ry, sit = { y: 0, hold: 0 };
-  function try1(x, z, f) { const r = .46 * f.s, y0 = ground(x, z); let lo = y0, n = 0; for (let i = 0; i < 8; i++) lo = min(lo, ground(x + cos(i * PI / 4) * r, z + sin(i * PI / 4) * r)); const y = max(y0 - .42 * f.s, lo) + .03, b = y + foot(f.v || 0) * f.s + .05; for (let i = 0; i < 8; i++) if (ground(x + cos(i * PI / 4) * r, z + sin(i * PI / 4) * r) > b) n++; sit.y = y; sit.hold = y0 > b ? n : 0; return sit; }
+  function try1(x, z, f) { const r = .46 * f.s, y0 = ground(x, z); if (y0 !== y0) { sit.y = groundY(floor(x), floor(z)) + 1; sit.hold = 0; return sit; } let lo = y0, n = 0; for (let i = 0; i < 8; i++) { const g = ground(x + cos(i * PI / 4) * r, z + sin(i * PI / 4) * r); if (g < lo) lo = g; } const y = max(y0 - .42 * f.s, lo) + .03, b = y + foot(f.v || 0) * f.s + .05; for (let i = 0; i < 8; i++) if (ground(x + cos(i * PI / 4) * r, z + sin(i * PI / 4) * r) > b) n++; sit.y = y; sit.hold = y0 > b ? n : 0; return sit; }
   function seat(f) { let x = f.x, z = f.z, y = f.y, h = -1; for (let d = 0; d < 1.3 && h < 7; d += .2) for (let i = 0; i < (d ? 12 : 1) && h < 7; i++) { const X = f.x + cos(i * PI / 6) * d, Z = f.z + sin(i * PI / 6) * d, q = try1(X, Z, f); if (q.hold > h) { h = q.hold; x = X; z = Z; y = q.y; } } f.x = x; f.z = z; f.y = y; f.hold = h; }
   let seen = null; function lay(p) {
     if (p === seen) return; seen = p; O.list = p ? p.filter(f => f.kind === 'orchil') : []; let n = 0;
-    for (const f of O.list) { if (f.o16) continue; f.o16 = 1; n++; seat(f); f.rot = face(f); }
+    for (const f of O.list) { if (f.o16) continue; f.o16 = 1; n++; f.edge16 = .75 * f.s; seat(f); f.rot = face(f); }
     /* it lives over the spray, never where the tide comes: barnacles sat above the beards of some (1 Jan 2027) */
     for (let i = p ? p.length - 1 : -1; i >= 0; i--) if (p[i].kind === 'orchil' && p[i].y < SEA + LOW) { p.splice(i, 1); O.low++; } O.list = p ? p.filter(f => f.kind === 'orchil') : [];
     if (n && HH.solid16 && HH.solid16.gather && HH.solid16.any) try { HH.solid16.gather(); } catch (e) { bad('gather', e); }
@@ -54,7 +54,7 @@ HH.orchil16 = (() => {
   /* ---------- 4. it stops a body, and one can stand on it ---------- */
   const X = HH.solid16; if (X && X.more) { X.more.push((L, make) => { if (!O.list.length) floraPlan119();
     /* caves and houses change the ground after the plants were laid out; where a cave's mouth opened there is no rock any more */
-    let off = 0; for (const f of O.list) if (try1(f.x, f.z, f).hold < 4) { seat(f); if (f.hold < 4) { f.off = 1; off++; } } if (off) { for (let i = seen ? seen.length - 1 : -1; i >= 0; i--) if (seen[i].off) seen.splice(i, 1); O.list = O.list.filter(f => !f.off); }
+    let off = 0; for (const f of O.list) if (try1(f.x, f.z, f).hold < 4) { seat(f); if (f.hold < 4) { f.off = 1; off++; } } if (off && off < O.list.length / 2 /* more than that: the ground is not built yet */) { for (let i = seen ? seen.length - 1 : -1; i >= 0; i--) if (seen[i].off) seen.splice(i, 1); O.list = O.list.filter(f => !f.off); } else if (off) for (const f of O.list) f.off = 0;
     for (const f of O.list) { if (cityPlant1205 && !cityPlant1205(f)) continue; const R = ROCK[f.v || 0], k = f.s * 1.58; L.push(make({ k: 'box', s: [R.rx * k, R.ry * k, R.rz * k], p: [f.x, f.y + UP * f.s, f.z], r: [(f.rot + R.yaw) * 180 / PI, R.tilt * 180 / PI, 0] }, null)); } }); if (X.gather && X.any) X.gather(); }
 
   /* ---------- 5. scraping it: only the lichen goes, and it is two years before there is enough again ---------- */

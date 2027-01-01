@@ -4,8 +4,9 @@
    - The player walks into a lava tube through its mouth with the left stick; the boulders beside the way do not stop them.
    - A block dug out of a cliff changes the rock that is drawn.
    - Pictures in qa/cliffs.
-   Run: node tests/cliffs.cjs */
-process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.argv[2] = 'First Light';
+   Run: node tests/cliffs.cjs   (SEED=… for another island) */
+process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.env.SEED = process.env.SEED || '905357006';   /* one island, so that a failure can be had again; until 1 Jan 2027 every run took another one */
+process.argv[2] = 'First Light';
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'cliffs'); fs.mkdirSync(OUT, { recursive: true });
 const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 600000);
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
@@ -36,6 +37,8 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   console.log('    cliffs', JSON.stringify(cl)); ok(Array.isArray(cl) && cl.length > 0, 'there are cliffs to stand under');
   for (let i = 0; i < (cl || []).length; i++) { const c = cl[i], h = await J(`__holes(${c[0]},surfaceY(${c[0]},${c[1]})+1.62,${c[1]},${c[2]},-.2,1)`); console.log('    cliff', i, JSON.stringify(h)); ok(h && h.n > 40 && h.out.length <= h.n * .01, 'cliff ' + (i + 1) + ' (' + c[3] + ' m): ' + (h && h.out ? h.out.length : '?') + ' gaps in ' + (h && h.n) + ' lines of sight');
     await G(`(()=>{P.x=${c[0]};P.z=${c[1]};P.y=surfaceY(P.x,P.z);P.vx=P.vy=P.vz=0;P.yaw=${c[2]};P.pitch=.3;return 1})()`); await page.waitForTimeout(6000); await page.screenshot({ path: path.join(OUT, 'cliff-' + (i + 1) + '.png') }); }
+  /* the sides of blocks under a tree, drawn down to the slope in front of them, hung over the sea as pale blades standing on their heads (1 Jan 2027) */
+  const bl = await J(`(()=>{let n=0;const at=[];for(const c of chunks){if(!c)continue;const r=meshChunk(c),V=r.V,I=r.I,e=r.q16===undefined?I.length:r.q16;for(let q=0;q<e;q+=6){let lo=1e9;for(let k=0;k<6;k++)lo=Math.min(lo,I[q+k]);const o=lo*8;if(!(V[o+3]>=0))continue;let v=-1,ax=1,az=1;for(let k=0;k<4;k++){v=Math.max(v,V[o+k*8+4]);if(Math.abs(V[o+k*8]-V[o])>1e-3)ax=0;if(Math.abs(V[o+k*8+2]-V[o+2])>1e-3)az=0}if(ax===az)continue;let b=1e9,t=-1e9;for(let k=0;k<4;k++){const y=V[o+k*8+1];if(V[o+k*8+4]>v-.02)b=Math.min(b,y);else t=Math.max(t,y)}if(t<b-.02){n++;if(at.length<5)at.push([V[o]|0,b|0,V[o+2]|0])}}}return[n,at]})()`); ok(bl && bl[0] === 0, 'no side of a block hangs upside down in front of a cliff: ' + JSON.stringify(bl));
   const st = await J('[CRAG16.tris,CRAG16.chunks,+CRAG16.ms.toFixed(0),MOUTH16.tris]'); console.log('    crags', JSON.stringify(st)); await G(`(()=>{window.__mc={};const m=meshChunk;meshChunk=function(c){const k=c.cx+','+c.cz;window.__mc[k]=(window.__mc[k]||0)+1;return m.apply(this,arguments)};return 1})()`); await page.waitForTimeout(9000);
   /* far ground may still be coming in for the first time; no piece of it is baked twice while he stands still */
   const mc = await J('window.__mc'); console.log('    baked while standing still', JSON.stringify(mc)); ok(mc && Object.values(mc).every(n => n < 2) && Object.keys(mc).length < 24, 'the rock is baked once, not every frame');
