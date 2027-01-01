@@ -563,3 +563,5 @@ Work sheet row 58. Branch `claude/kind-turing-ar6khu`; everything named under "T
 Task 58 · `perf/iphone-58` · 1 Jan 2027. Keep device measurements separate from simulated timing.
 
 - 2027-01-01 23:14 UTC · Claimed. Reproduce the 38–39 fps detail gap and 6.25× pixel jump in 055zzc, then address memory, save stalls, crowded scenes and mission checks (#75, devices #30). No gameplay edits yet.
+
+- 2027-01-01 23:17 UTC · After a3077a2, phone timing simulation passes 30, 36, 38, 39, 40, 45 and 60 fps. Largest canvas step 1.56× on 844×390. Build and syntax pass. Browser initially blocked from listening, rerun in progress. Next check saves and phone caches. No hardware timing.

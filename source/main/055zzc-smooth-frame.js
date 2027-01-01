@@ -72,22 +72,30 @@
 
   /* Fewer points in the picture only help a chip that has too many of them to paint. Where the time goes into people, trees or the game itself, the picture
      went soft for nothing. Jessie, 28 Dec 2026: "every mission … should be able to show clearly". So a second after the lowest resolution turned out to be too slow
-     as well, the full one is tried for a second and a half (less, if it is far worse). No slower: it stays, and detail gives way instead, as it did at the floor.
+     as well, the full one is tried for a second and a half (in stages on phones) (less, if it is far worse). No slower: it stays, and detail gives way instead, as it did at the floor.
      Slower: back, and tried again after 45 s, then 90, at most every five minutes. True: the resolution is not to be touched now */
   Object.assign(Z, { tryT: 0, tryE: 0, tryFrom: 0, keepT: 0, keepE: 0, badT: 0, floorT: 0, waitT: 0, waitN: 45 });
+  // On phones compare each step with the original floor cost. A direct .6 → 1.5
+  // trial allocated 6.25 times as many pixels just when frames were late.
+  function probe() {
+    Z.tryT = 1e-6;
+    setScale(phone() ? Math.min(maxScale(), Z.s + .15) : maxScale());
+  }
   function leave(dt) {
     if (Z.keepT > 0) {
       Z.keepT -= dt; if (Z.ema > Z.keepE * 1.5) { if ((Z.badT += dt) > 1) Z.keepT = 0; } else { Z.badT = 0; if (Z.keepT <= 0 && Z.ema > 17.6 && Z.ema < Z.keepE * 1.2) Z.keepT = 30; }
       return Z.keepT > 0;
     }
     if (Z.tryT > 0) {
-      Z.tryT += dt; const bad = Z.tryT > .4 && Z.ema > Z.tryE * 1.6; if (!bad && Z.tryT < 1.5) return true;
+      Z.tryT += dt; const bad = Z.tryT > .4 && Z.ema > Z.tryE * 1.6; const more = phone() && Z.s + .025 < maxScale();
+      if (!bad && Z.tryT < (more ? .65 : 1.5)) return true;
       const good = !bad && Z.ema <= Z.tryE * 1.12; Z.tryT = 0;
+      if (good && more) { probe(); return true; }
       if (good) { Z.keepT = 30; Z.keepE = Math.max(Z.ema, 18); Z.badT = 0; Z.waitN = 45; } else { Z.waitT = Z.waitN; Z.waitN = Math.min(300, Z.waitN * 2); setScale(Z.tryFrom); }
       return true;
     }
     if (Z.waitT > 0) Z.waitT -= dt;
-    if (Z.ema > 20 && Z.s <= minScale() + .001 && maxScale() > minScale() + .1) { if ((Z.floorT += dt) > 1 && !(Z.waitT > 0)) { Z.floorT = 0; Z.tryE = Z.ema; Z.tryFrom = Z.s; Z.tryT = 1e-6; setScale(maxScale()); return true; } } else Z.floorT = 0;
+    if (Z.ema > 20 && Z.s <= minScale() + .001 && maxScale() > minScale() + .1) { if ((Z.floorT += dt) > 1 && !(Z.waitT > 0)) { Z.floorT = 0; Z.tryE = Z.ema; Z.tryFrom = Z.s; probe(); return true; } } else Z.floorT = 0;
     return false;
   }
   const perfTick0 = perfTick;
@@ -106,12 +114,12 @@
     else if (Z.ema > 20) { Z.lowT += dt; if (Z.lowT > .5) { Z.lowT = 0; setScale(Z.s * .88); } } else Z.lowT = Math.max(0, Z.lowT - dt);
     /* quick frames for 2.5 s: raise it a little */
     if (!left && Z.ema < 17.6 && Z.s < maxScale()) { Z.hiT += dt; if (Z.hiT > 2.5) { Z.hiT = 0; setScale(Z.s * 1.07); } } else Z.hiT = 0;
-    /* detail: only once the resolution is at its floor (the old 27 ms rule), back up when frames are quick */
+    /* detail: only once the resolution is at its floor (match the 40 fps gate on phones), back up when frames are quick */
     DR.ema = Z.ema;
-    if (floor && Z.ema > 27 && DR.level < 2) { DR.lowT += dt; if (DR.lowT > 1.2) { DR.level++; DR.lowT = 0; perfApply(); } } else DR.lowT = Math.max(0, DR.lowT - dt);
+    if (floor && Z.ema > (phone() ? 25 : 27) && DR.level < 2) { DR.lowT += dt; if (DR.lowT > 1.2) { DR.level++; DR.lowT = 0; perfApply(); } } else DR.lowT = Math.max(0, DR.lowT - dt);
     if (Z.ema < 17 && DR.level > 0) { DR.hiT += dt; if (DR.hiT > 8) { DR.level--; DR.hiT = 0; perfApply(); } } else DR.hiT = 0;
     /* phones: the floor and the lowest detail still under 40 fps for 3 s: steady 30 is better than an uneven 35 */
-    if (phone() && floor && DR.level >= 2 && Z.ema > 25) { if ((Z.slowT += dt) > 3) { Z.pace30 = true; Z.slowT = 0; Z.tried60 = 0; } } else Z.slowT = 0;
+    if (phone() && floor && DR.level >= 2 && Z.ema > 25) { if ((Z.slowT += dt) > 3) { Z.pace30 = true; Z.slowT = 0; Z.tried60 = 0; } } else Z.slowT = phone() && floor && DR.level >= 2 ? Math.max(0, Z.slowT - dt) : 0;
   };
   /* perfApply sets DR.scale for the old resolution steps; resolution is ours now, so it stays at 1 */
   const perfApply0 = perfApply;

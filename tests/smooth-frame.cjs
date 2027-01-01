@@ -3,6 +3,35 @@
    (no post, lazy sun shadow, 60 fps pacing), and play without page errors. Run: node tests/smooth-frame.cjs */
 process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.argv[2] = 'First Light';
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'smooth-frame'); fs.mkdirSync(OUT, { recursive: true });
+// Exercise the shipped controller without a GPU. Quantize intervals to a 60 Hz screen.
+function phoneTiming() {
+  const vm = require('node:vm'), assert = require('node:assert/strict');
+  const source = fs.readFileSync(path.join(__dirname, '../source/main/055zzc-smooth-frame.js'), 'utf8');
+  const controller = source.slice(source.indexOf('(function ()'), source.indexOf('  /* perfApply sets'));
+  for (const fps of [60, 45, 40, 39, 38, 36, 30]) {
+    const context = vm.createContext({ fps });
+    vm.runInContext(`let window={devicePixelRatio:3},navigator={userAgent:'iPhone'}, S={phone1202:true,quality:1},
+      DR={level:0,lowT:0,hiT:0},running=true,inMenu=false,HH={},lisunaOpening={},cv={},innerWidth=844,innerHeight=390,
+      rScale,resize=()=>{},perfApply=()=>{},perfTick=()=>{},performance={now:()=>0},frame=()=>perfTick(1/fps);
+      ${controller}
+      resize(); let jump=1;
+      for(let n=1;n<=fps*24&&!Z.pace30;n++){
+        const before=cv.width*cv.height;
+        frame(Math.round(n*60/fps)*1000/60);
+        jump=Math.max(jump,cv.width*cv.height/before);
+      }
+      globalThis.result={fps,scale:Z.s,level:DR.level,pace30:Z.pace30,jump};
+    })();`, context, {timeout:2000});
+    const r = context.result;
+    console.log(r);
+    assert.ok(r.jump < 1.58);
+    assert.equal(r.scale, 1.5);
+    assert.equal(r.level, fps < 40 ? 2 : 0);
+    assert.equal(r.pace30, fps < 40);
+  }
+}
+phoneTiming();
+if (process.env.TIMING_ONLY === '1') process.exit(0);
 const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 900000);
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {
   const G = (s, ms) => Promise.race([page.evaluate(x => { try { return window.__fix111.ev(x); } catch (e) { return 'ERR ' + e.message; } }, s), new Promise(r => setTimeout(() => r('EVAL TIMEOUT'), ms || 20000))]);

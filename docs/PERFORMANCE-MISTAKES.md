@@ -255,3 +255,7 @@ Add it to the section it belongs to, in this form: what was wrong (with the numb
 2. the numbers before and after in [PERFORMANCE.md](PERFORMANCE.md);
 3. a switch in the address (`?name=old`) so the two can be compared later;
 4. the work sheet and the briefs, as always.
+
+## Phone detail and resolution (58, 1 Jan 2027)
+
+[M] The 30 fps fallback waited for detail level 2 below 40 fps, but detail only changed above 27 ms. At 38–39 fps neither rule helped. Keep both phone gates at 25 ms and let brief fast frames drain the timer gradually. Quantize tests to 60 Hz so alternating intervals count. A trial from .60 to 1.50 multiplied the canvas area by 6.25 in one frame. Limit phone trials to .15 per step, compare against the floor cost throughout, and keep the retry delay. Run `TIMING_ONLY=1 node tests/smooth-frame.cjs` for the simulated checks. A pixel ratio is not a GPU time.
