@@ -2,7 +2,7 @@
 
 The island’s own tongue, spoken by the Keilan. The oldest and deepest language in the game.
 
-**639 words.** [PDF for a phone](keilan.pdf) · [All the languages](README.md)
+**640 words.** 1 of them, marked •, are new since the Language Brief and wait for Jessie’s yes. [PDF for a phone](keilan.pdf) · [All the languages](README.md)
 
 ## How it works
 
@@ -695,6 +695,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **velthe** | wound | new root |
 | **vena** | sea |  |
 | **venaho** | a shell (sea bone) |  |
+| • **venahula** | the yellow-legged gull, the big white bird of the cliffs ("sea call") | vena (sea) + hula (call), as in venanule, sea leaf |
 | **venaki** | downhill, seaward (used instead of compass points) |  |
 | **venakitha** | sea-marks: European writing (neutral) |  |
 | **venanule** | sea lettuce, the thick-leaved plant of the spray that sailors and islanders eat ("sea leaf") | vena (sea) + nule (leaf), as in venatamo |
