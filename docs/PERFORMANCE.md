@@ -567,3 +567,5 @@ Task 58 · `perf/iphone-58` · 1 Jan 2027. Keep device measurements separate fro
 - 2027-01-01 23:17 UTC · After a3077a2, phone timing simulation passes 30, 36, 38, 39, 40, 45 and 60 fps. Largest canvas step 1.56× on 844×390. Build and syntax pass. Browser initially blocked from listening, rerun in progress. Next check saves and phone caches. No hardware timing.
 
 - 2027-01-01 23:21 UTC · After 4e9c5c8, build, syntax and TIMING_ONLY checks pass for pacing, crowd order, cold mesh eviction, leaf uploads, save reuse and invalidation, and rendered-frame counts. Full browser test timed out at #secondKnock before assertions. Running #75 Weaver, Rescue, Hunt and Night probes. Next verify browser path, hardware remains #30.
+
+- 2027-01-01 23:25 UTC · bee3519 built. One-name, founder and pet rig checks passed. Controller opening timed out, Weaver and Rescue hit the 160 s harness limit (Rescue still building terrain). Hunt and Night running with software compositing. Development brief updated. Next retry startup, then confirm hardware #30.
