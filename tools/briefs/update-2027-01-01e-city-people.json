@@ -1,0 +1,14 @@
+{"label": "E S M A R U   /   1 JANUARY 2027   •   THE PEOPLE OF THE CITY OF 2026", "footer": "Current direction   /   Earlier editions follow for reference", "closing": "This page leads. The pages that follow are earlier editions; where they differ, this page governs.", "briefs": {
+"Esmaru-v1.10-Reference-Art-Brief.docx": {"title": "People of our own time", "sections": [
+["Faces", "Whoever stands at the rail or walks the pavement of 2026 is a new model, made at random by the character customization: always a mix of several of our own people, never one person's whole face. No two visits show the same people."],
+["Who they are", "Visitors at the rail, mostly from the north of Europe and from Spain; on the pavement mostly islanders, and people from Venezuela, Cuba, Colombia, Italy. Wide ranges of skin, hair and eyes in every group, never a type."],
+["Clothes", "Cut on each person's own skin and drawn as woven cloth: shirts with a collar that lies over, buttons, prints with a clean edge, tank tops, dresses gathered at the waist, jeans, trainers with laces, sandals with bare toes, sun hats, caps, sunglasses. Cloth falls from breast, blade and hip; skin never comes through."],
+["Light", "In bright shade a face stays readable. The sky of the vision lights the side away from the sun; no black faces under a blue sky."]]},
+"Esmaru-v1.10-Game-Bible.docx": {"title": "The present, seen from a cave", "sections": [
+["What it is", "A time cave may show the island as it is today. The people in it are strangers on holiday and islanders on their way, and do not see her."],
+["How they differ", "Every visit has others. Nobody of the 1400s is changed by it, and nothing of it is saved."]]},
+"Esmaru-v1.10-Development-Notes.pdf": {"title": "Made people are in the game", "sections": [
+["The maker", "MADE16 and MADEDRAW16 (055zzz7f, 7g, 7w) are on main and used by the city of 2026. The player's own creator stays shut until Jessie has seen its pictures."],
+["Clothes cut at play time", "CITYWEAR16 (055zzzzzzzzz1): a garment is one function over the skin; the rest follows. Five milliseconds of a picture at most. Traps and how to add a garment: docs/CITY-PEOPLE-2026.md."],
+["Made ahead", "One at a time while she walks up to a time cave, eleven of them, five on a phone; let go afterwards."]]}
+}}
