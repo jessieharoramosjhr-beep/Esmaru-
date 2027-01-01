@@ -16,7 +16,7 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   /* the picture is drawn only when it is asked for: the processor here draws a few a minute, and her steps should not wait for it */
   await G(`(()=>{const o=render;window.__hold=true;render=function(){if(!window.__hold||window.__paint){window.__paint=false;return o.apply(this,arguments)}};setInterval(()=>{P.hp=Math.max(P.hp,60);P.stam=Math.max(P.stam||0,40);if(window.__torch)try{if(!TORCH16.isLit()){P.torch16=0;TORCH16.light('fire')}}catch(e){}},40)})()`);
   const paint = async n => { for (let i = 0; i < n; i++) { await page.evaluate(() => { window.__paint = true; }); await page.waitForFunction(() => !window.__paint, null, { timeout: 120000 }); } };
-  const shot = async (name, n = 4) => { await paint(n); await page.screenshot({ path: path.join(OUT, name + '.jpg'), type: 'jpeg', quality: 88, timeout: 120000 }); };
+  const shot = async (name, n = 4) => { await paint(3); /* a skeleton is worked out a little in each picture, from 30 m on; set down beside it on a slow machine, one would photograph bare ground */ for (let i = 0; i < 150 && !await G('HH.dead16.sites.every(o=>o.D||!o.busy)'); i++) await page.waitForTimeout(200); await paint(n); await page.screenshot({ path: path.join(OUT, name + '.jpg'), type: 'jpeg', quality: 88, timeout: 120000 }); };
   await page.waitForFunction(() => window.__fix111.ev('!!(HH.dead16&&HH.dead16.ready)'), null, { timeout: 60000 });
   const terrain = await G('HH_TV'), who = await J(`HH.tubeDead16.laid.map(o=>[o.pose,o.state,+o.x.toFixed(1),+o.y.toFixed(1),+o.z.toFixed(1)])`); console.log('    island', await G('SEED'), 'terrain', terrain, JSON.stringify(who));
 

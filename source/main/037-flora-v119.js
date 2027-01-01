@@ -526,9 +526,9 @@ FX119.extra = [];
    if (!GATHER119[g.kind] || gone119({ id: g.id }) || !Number.isFinite(g.x) || !Number.isFinite(g.z)) return false;
    const y = g.obj?.y ?? surfY(g.x, g.z), d = Math.hypot(P.x - g.x, P.z - g.z);
    if (!Number.isFinite(y) || d > 3 || Math.abs(P.y - y) > 2.2) return false;
-   const tree = ['tpalm', 'tpine', 'tdragon'].includes(g.kind), edge = tree ? .65 : 0;
+   const tree = ['tpalm', 'tpine', 'tdragon'].includes(g.kind), edge = tree ? .65 : g.obj?.edge16 || 0;   /* a boulder is reached at its near side: its middle may lie in the slope (055zzzzzzzzk9) */
    const x = g.x + (P.x - g.x) / Math.max(.01, d) * edge, z = g.z + (P.z - g.z) / Math.max(.01, d) * edge;
-   return lawLOS(P.x, P.y + P.eye * .8, P.z, x, y + (tree ? 1.4 : .65), z);
+   return lawLOS(P.x, P.y + P.eye * .8, P.z, x, y + (tree ? 1.4 : edge ? .95 : .65), z);
  }
  findGather119 = HH.host('findGather119', findGather119, 'findGather119#codex1189');
  HH.on('findGather119:filter', function (g) { return validGather1189(g) ? g : null; }, { id: 'codex1189/gather-in-world', owner: 'codex', stage: 'findGather119#codex1189' });
