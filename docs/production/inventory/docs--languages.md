@@ -4,12 +4,12 @@
 
 | Path | Bytes |
 |---|---:|
-| [docs/languages/README.md](../../languages/README.md) | 2717 |
+| [docs/languages/README.md](../../languages/README.md) | 2718 |
 | [docs/languages/bigbaka.md](../../languages/bigbaka.md) | 33456 |
 | [docs/languages/bigbaka.pdf](../../languages/bigbaka.pdf) | 136950 |
 | [docs/languages/hiromb.md](../../languages/hiromb.md) | 39103 |
 | [docs/languages/hiromb.pdf](../../languages/hiromb.pdf) | 146258 |
-| [docs/languages/keilan.md](../../languages/keilan.md) | 54311 |
+| [docs/languages/keilan.md](../../languages/keilan.md) | 54542 |
 | [docs/languages/keilan.pdf](../../languages/keilan.pdf) | 182628 |
 | [docs/languages/saro.md](../../languages/saro.md) | 39100 |
 | [docs/languages/saro.pdf](../../languages/saro.pdf) | 146701 |

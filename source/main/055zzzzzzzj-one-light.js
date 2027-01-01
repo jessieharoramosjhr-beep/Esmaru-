@@ -33,6 +33,8 @@ const ONELIGHT16 = (() => {
     for (let i = 0; i < 4; i++) { const u = a + (i & 1), v = b + (i >> 1), w = (i & 1 ? p : 1 - p) * (i >> 1 ? q : 1 - q); if (w < .001) continue; const c = over(u, v, at, e), g = c < 0 ? 1 + c : 1; room += w * g; if (c > 0) roof += w * c; if (u >= 0 && v >= 0 && u < SX && v < SZ) { const j = u + v * SX; if (topAny[j] >= e && topAny[j] > topOpq[j]) leaf += w * (c > 0 ? 1 - c : g) * sm((topAny[j] + 1 - at) / .8); } }
     if (room > .001) { roof /= room; leaf /= room; } if (roof > .001) { let n = 0; const u = Math.floor(x), v = Math.floor(z); for (let i = 0; i < 8; i++) n += Math.abs(over(u + RX[i], v + RZ[i], at, e)); o.roof = roof * (.4 + .075 * n); f = Math.min(f, Math.sqrt(Math.max(0, 1 - o.roof))); }
     f *= 1 - .38 * leaf; const R = HH.rooms16; if (R && R.within) { const k = R.within(x, y, z); if (k < .995) { o.k = k; o.warm = R.warm || 0; f = k * (1 - (1 - f) * sm((k - .55) / .45)); } }
+    /* under the hill the day comes in by a hole or a mouth and runs along the rock (055zzs bakes how far): whoever stands in the hall by the river, or a few steps inside a cave, has as much of it on them as the walls they stand by [G] */
+    if (f < .9 && y < (terrainHeights[Math.floor(x) + Math.floor(z) * SX] || 0) - 2 && typeof CAVEROCK16 !== 'undefined' && CAVEROCK16.dayAt) f = Math.max(f, Math.min(.9, 2.3 * Math.sqrt(CAVEROCK16.dayAt(x, y + 1, z)) - .22)); /* by its root, as the eye takes it: the rock round her is drawn so too, and the hand before it was black (1 Jan 2027) */
     o.f = f; return o; };
   /* her own hands: once a picture, and eased over a fifth of a second, for they are close and stay in view while she turns a corner */
   const OWN = { f: 1, k: 1, warm: 0, bl: 0 }, WARM = [1, .60, .33]; let last = 0;
@@ -46,7 +48,7 @@ const ONELIGHT16 = (() => {
   const LAMP = { sc: [1, 1, 1], lvl: 1, amb: .3, sunF: 1, bl: 0 };
   api.lamp = function (sk, amb, vis) {
     const o = api.own(), L = LAMP; L.sunF = api.sun(o.f, vis || 0); const g = 1 + .5 * (1 - cl(sk.lvl * L.sunF, 0, 1));   /* a sewn cloth takes little light harder than her hand's own drawing does: beside a hand that could be made out by the fire the cuff was too dim by half and brown wool black. In full day it is 1 [G], set by hand, cuff and wool side by side, by day and by the fire */
-    L.lvl = sk.lvl * g; L.amb = amb * o.k * g; L.bl = o.bl * g; const w = o.warm / Math.max(.02, sk.lvl * L.sunF); for (let i = 0; i < 3; i++) L.sc[i] = sk.sc[i] + WARM[i] * w; return L; };
+    L.lvl = sk.lvl * g; L.amb = amb * o.k * g; L.bl = o.bl * g; if (L.bl > .6 && TORCH16.isLit()) L.bl = .6; /* the torch in her own hand fills her square with all the light there is, and white linen burnt out beside it */ const w = o.warm / Math.max(.02, sk.lvl * L.sunF); for (let i = 0; i < 3; i++) L.sc[i] = sk.sc[i] + WARM[i] * w; return L; };
   /* everybody who walks the island. The room takes its share off their light itself (055zzzzzzh), so it is not taken twice */
   { const old = drawHumanoid63; drawHumanoid63 = function (e, mvf, fadeA, sunF, bl) { if (!api.on || api.err) return old.apply(this, arguments); let f = sunF; try { const q = api.at(e.x, e.y, e.z, 1); f = q.k < .995 ? Math.min(1, q.f / Math.max(.05, q.k)) : q.f; } catch (x) { api.err = String(x && x.stack || x).slice(0, 300); } return old.call(this, e, mvf, fadeA, f, bl); }; }
   return api;

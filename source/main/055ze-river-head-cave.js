@@ -181,7 +181,7 @@ function rhDraw113(sk, amb, fn, ff, fc) { const c = RH113.cave, now = performanc
     gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz); gl.uniform3fv(pr.u.uSkyCol, sk.sc); gl.uniform1f(pr.u.uSkyLevel, sk.lvl); gl.uniform1f(pr.u.uAmb, amb);
     gl.uniform1f(pr.u.uT, now % 1000); gl.uniform1f(pr.u.uTop, RH113.mTop); gl.uniform1f(pr.u.uDay, day * clamp((s0[1] / sl + .05) * 4, 0, 1)); gl.uniform3f(pr.u.uSun, s0[0] / sl, s0[1] / sl, s0[2] / sl); gl.uniform3f(pr.u.uN, -c.dx, 0, -c.dz); setFogU(pr, fn, ff, fc);
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.disable(gl.CULL_FACE); gl.drawArrays(gl.TRIANGLES, 0, RH113.n); }
-  rhFx113(c, dt, dist < 70);
+  rhFx113(c, dt, dist < 70); if (HH.deep16 && HH.deep16.k > .5) RH113.fx.length = 0;   /* its spray hung as black specks before the eye of whoever was down in the river tube (1 Jan 2027) */
   if (RH113.fx.length) { const pr = scSprayProg112(), A = []; for (const f of RH113.fx) A.push(f.x, f.y, f.z, f.s, Math.min(1, (1 - f.t / f.life) * 1.8, f.t * 4) * f.a);
     const arr = new Float32Array(A); if (!RH113.pbuf) RH113.pbuf = gl.createBuffer(); gl.useProgram(pr.p); enableAttrs(pr.a.aP, pr.a.aA); gl.bindBuffer(gl.ARRAY_BUFFER, RH113.pbuf); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.DYNAMIC_DRAW);
     gl.vertexAttribPointer(pr.a.aP, 4, gl.FLOAT, false, 20, 0); gl.vertexAttribPointer(pr.a.aA, 1, gl.FLOAT, false, 20, 16); gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform1f(pr.u.uPx, gl.drawingBufferHeight * .75);
