@@ -581,3 +581,5 @@ The phone timer prepares only the edited blocks within 0.3 seconds of a schedule
 For each device, play the same route in the same build, cold and after ten minutes, with automatic performance on. Record Settings → How smoothly it ran here for the supper, a village turn, the four walks in #75, and returning to the island. Track long pauses, sharpness, input response, reloads and lost progress separately. A browser simulation cannot verify heat, battery drain or Safari memory pressure.
 
 - 2027-01-01 23:29 UTC · 14e6e53 plus phone loading panel reuse in 001. Build and 400-update fixture pass. Hunt timed out loading like Rescue. Night reached its mission at 59 s with the new panel and shader preloading disabled, so this is not a speed comparison. Awaiting profile and Weaver retry. Physical iPhones pending.
+
+- 2027-01-01 23:32 UTC · bfdd1f3 built as 1.14.99 with Pages esbuild 0.25.12. Bundle syntax, timing and workload fixtures, one-name, founder and pet checks passed. Night reached 400 chunks and 15 counted frames before the time limit cut off profile export. Weaver retry running with shader preloading on. No device FPS claim.
