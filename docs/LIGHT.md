@@ -71,6 +71,10 @@ extremely photo realistic on the water".
 - **Water.** Fires and lamps draw a broken path on it. Waves leaning toward you against a low sun glow green. Nets of light move over a shallow bed.
 
 - **One haze.** Homes, walls, stones, trees and people fade at the same distances as the ground they stand on.
+- **Far land is darker than the sky over it (1 Jan 2027).** On a clear day land no longer fades to the pale of the horizon but to a bluer, darker haze (`l116fog` in 031, for what goes through `post()`): with the dark sea behind it, it stood there like a
+  white cut-out. How much comes from the sky itself (`uL116ST`, overhead against the horizon): under a grey lid, in fog and in dust both are one colour and nothing changes. **[G]** from photographs of ridges on the islands; no figure for haze there was found.
+- **The sea mirrors only what stands behind it (1 Jan 2027).** The mirror picture's fourth number is how far off a thing stands (leaves 055zzzzz5, ground 038; 1 for the sky). Water farther away than the thing leaves it out (055zzzzz2): the open sea was full of dark specks of the
+  tree that stood on the beach in front of it. Whoever adds a new shader that is drawn in the mirror picture should write `uL116Rf>.5 ? min(.996, distance/255.) : 1.` as its alpha; without it the thing counts as far away, which is how it was before.
 - **Under plants.** Crowns and bushes keep some sky off the ground below them, and green light comes through the leaves (docs/PLANTS.md, "Light, shadow, weight and water").
 
 ## What it costs
