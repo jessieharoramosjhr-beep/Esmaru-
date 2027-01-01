@@ -190,7 +190,8 @@ void main(){
  float f=clamp((dist-uFogN)/(uFogF*2.6-uFogN),0.,1.)*.86;c=mix(c,uFogC,f);
  float pl=min(uStep/max(abs(V.y),.06),12.);float a=1.-exp(-dens*pl*(uMode<.5?.62:.5));a*=mix(smoothstep(.04,.22,abs(V.y)),1.,smoothstep(12.,45.,dist))*smoothstep(.35,2.6,dist)*(1.-smoothstep(uR*.82,uR,length(vW.xz-uCam.xz)));
  /* seen from under it, a scrap of this cloud shows as the few sheets it is made of, one stripe over the other: scraps are left out there, the closed sea of cloud stays (31 Dec 2026) */
- if(uMode<.5&&uCam.y<uF9B.x)a*=smoothstep(.16,.46,pr);
+ /* and it is the cloud of the heights: seen from the shore it lies against the slopes; over low ground and over the sea only a closed sea of it hangs overhead, else a few white brush strokes stood in the sky, in a storm too (1 Jan 2027) */
+ if(uMode<.5&&uCam.y<uF9B.x)a*=max(smoothstep(.16,.46,pr)*(1.-smoothstep(9.,20.,d)),smoothstep(.72,.92,pr));
  if(a<.003)discard;gl_FragColor=vec4(c,a);}`);
   FOG119.buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, FOG119.buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1]), gl.STATIC_DRAW); return FOG119.prog;
 }
