@@ -35,6 +35,8 @@ A tube has three rooms one after the other, and nothing lives in all three. [G] 
 
 - Nothing green grows past the daylight. Ferns and mosses stand in the damp, shaded cracks of a mouth. [S, summary] [ULPGC](https://mdc.ulpgc.es/files/original/7108c1a40c2f6ee9277f1093d756f9f13384f2d3.pdf)
 - The hare's-foot fern, *Davallia canariensis*, creeps over shaded rock and trees with a furry brown root; it dries away in the summer and comes again with the autumn rain. It is not in the game yet (1 Jan 2027). If it comes, it may stand at the landward mouths, not at the sea caves: salt. [G]
+  - Leathery dark green fronds, 15 to 40 cm long, broadly triangular, cut two or three times; a thick creeping root covered in scales; the whole plant up to half a metre high and a metre across. It grows among rocks. From Morocco and the west of Iberia to Madeira, the Canaries and Cape Verde. [S, summary] [Flora of Gibraltar](https://floraofgibraltar.myspecies.info/ferns/davallia-canariensis-l-sm), [Wikipedia](https://en.wikipedia.org/wiki/Davallia_canariensis)
+  - In cavities of El Paso on La Palma the damp brings several ferns and mosses; in another cave they stand on the fertile floor inside and nowhere in the land around. Which ferns is not said. [S, summary] [Vulcania, by way of ULPGC](https://mdc.ulpgc.es/files/original/b517481034a6094637d848bb9578e24e19613f2d.pdf)
 - Roots of the plants above hang through the roof where the rock is thin. Blind planthoppers live on them. [S, summary] [MDPI](https://mdpi.com/1424-2818/13/6/226)
 
 ## The Pale Ones and the rest
