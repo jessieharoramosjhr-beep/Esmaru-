@@ -635,7 +635,7 @@ vec3 g9pebble(G9Q vec3 w,float nr,vec4 tx,vec3 b,float pb){vec3 o=mix(b,vec3(.05
    dykes. [G] Each flow is a hard band standing proud over a crumbling one, and a few of the crumbling ones are baked red.
    The bands go into the light as well as the colour, so a ledge catches the sun and shades what is under it. rk16 runs before the sun is
    worked out (g119Relink puts it there) and leaves the colour, the share of rock and the openness for ground() */
-vec3 gRk=vec3(.2);float gSv=0.,gRkA=0.,gRkAO=1.,gWet=0.,gDf=0.,gNy=1.,gBr=0.;/* gNy how level the ground lies, gBr how much rock the map has there (055zzzzzzw stands no blades where that is over .43, and the ground has to say so) */
+vec3 gRk=vec3(.2);float gSv=0.,gCv=0.,gRkA=0.,gRkAO=1.,gWet=0.,gDf=0.,gNy=1.,gBr=0.;/* gNy how level the ground lies, gBr how much rock the map has there (055zzzzzzw stands no blades where that is over .43, and the ground has to say so) */
 /* is it carved rock here or the ground's own paint: its corners say 1 or 0, between two that differ noise draws the line */
 float g9sk(G9Q vec3 w){float a=vG.w;if(a<.02||a>.98)return a;G9Q vec2 p=w.xz+w.y*.7;return clamp(a+((g9n(p*2.9+3.)-.5)*.9+(g9n(p*9.7+9.)-.5)*.45)*min(1.,4.*a*(1.-a)),0.,1.);}
 vec3 rkCliff(G9Q vec3 w,vec3 N,float sea){vec3 an=sfW(N),b1,b2;vec4 t1=sfR3(w*vec3(.083,.06,.083),an,b1),t2=sfR3(w*.37+vec3(.31,.17,.53),an,b2);
@@ -656,8 +656,8 @@ vec3 rkCliff(G9Q vec3 w,vec3 N,float sea){vec3 an=sfW(N),b1,b2;vec4 t1=sfR3(w*ve
  gRkAO=mix(mix(.72,1.,hard),1.,dyke)*mix(.68,1.,t1.a)*mix(.72,1.,t2.a);gRk=c;return n;}
 ${W === "vP" ? "void rk16(inout vec3 n){gRkAO=1.;gRkA=step(.5,vG.w);if(gRkA>.5)n=rkCliff(vP,n,uG9Sea);}" : `void rk16(inout vec3 n){gRkA=0.;gRkAO=1.;gNy=n.y;if(uG9On<.5||vUV.x>-.5)return;float cl=step(.5,g9sk(vL116W));
  /* carved rock (055zzzzzl) beside a beach: sand drifts up over what of it lies flat enough to hold it. [S] Dry sand comes to rest at about 34 degrees. Its flat foot was bare rock to the last triangle, and the beach ended in black teeth (31 Dec 2026) */
- if(cl>.5){G9Q vec2 p=vL116W.xz;vec2 jq=p+(vec2(g9n(p*.62),g9n(p*.62+17.3))-.5)*1.3;gSv=smoothstep(.36,.60,texture2D(uG9A,jq/float(SXF)).g+(g9n(p*3.1+9.)-.5)*.3)*smoothstep(.60,.80,sqrt(max(0.,1.-vG.x*vG.x))+(g9n(p*1.9+4.)-.5)*.5+(g9n(p*7.+14.)-.5)*.24);/* by the slope of the corners, not by n: that one is the flat triangle's, and the sand ended along its edges */cl=1.-gSv;}
- gRkA=max(cl,(1.-smoothstep(.55,.76,n.y))*(1.-gSv));if(gRkA<.01)return;
+ if(cl>.5){G9Q vec2 p=vL116W.xz;vec2 jq=p+(vec2(g9n(p*.62),g9n(p*.62+17.3))-.5)*1.3;vec4 sA=texture2D(uG9A,jq/float(SXF));float lvl=sqrt(max(0.,1.-vG.x*vG.x))+(g9n(p*1.9+4.)-.5)*.5+(g9n(p*7.+14.)-.5)*.24,en=(g9n(p*3.1+9.)-.5)*.3;gSv=smoothstep(.36,.60,sA.g+en)*smoothstep(.60,.80,lvl);gCv=sA.b<.05?0.:smoothstep(.22,.55,sA.b+en)*smoothstep(.72,.92,lvl)*(1.-gSv);/* and cinders: they lie on every ledge of the rock that stands among them, as long as it is flatter than they slide (1 Jan 2027: the rock ended against them like cut paper) *//* by the slope of the corners, not by n: that one is the flat triangle's, and the sand ended along its edges */cl=1.-max(gSv,gCv);}
+ gRkA=max(cl,(1.-smoothstep(.55,.76,n.y))*(1.-max(gSv,gCv)));if(gRkA<.01)return;
  vec2 q=HN16(vL116W.xz).rg*2.-1.;vec3 nb=vG.w>.5?normalize(n+vec3(q.x,sqrt(max(0.,1.-dot(q,q))),q.y)*.9):n;n=normalize(mix(n,rkCliff(vL116W,nb,uG9Sea),gRkA));}`}
 /* short grass: real blades from the baked turf (055zzzzz), living ones and dead ones side by side. How many are dead follows the
    season and how much of the trade wind's rain reaches the place, in patches. 1.13's sward was noise turned by a changing angle about the far
@@ -731,6 +731,7 @@ vec3 ground(vec3 p,vec2 u){if(uG9On<.5){wornGate16=0.;vec3 c0=ground0(p,u);wornG
  float nr=(1.-smoothstep(16.,46.,vD))*uG9Det;float sea=uG9Sea;float coast=1.-smoothstep(sea+.5,sea+5.,w.y);vec3 c;
  if(w.y<sea-.35&&sk<.5)c=g9bed(w,nr,C);
  else if(sk>.5){vec4 tx=sfR(w.xz*.9);c=gRk;if(A.a>.02)c=mix(c,g9lava(w,nr,0.,0.,tx),A.a*.5);
+  if(gCv>.01)c=mix(c,g9picon(w,nr,smoothstep(.50,.66,g9f(w.xz*.045)),sfR(w.xz*2.1)),gCv);
   if(gSv>.01){c=mix(c,g9black(w,nr,smoothstep(sea+.6,sea+2.,w.y)),gSv);float pb=B.b>.01?g9pb(w.xz):0.;if(pb*gSv>.02)c=g9pebble(w,nr,tx,c,pb*gSv);}}
  else{G9Q vec2 jq=w.xz+vec2(g9n(w.xz*.62)-.5,g9n(w.xz*.62+17.3)-.5)*1.3+vec2(g9n(w.xz*2.7+5.)-.5,g9n(w.xz*2.7+41.)-.5)*.35;float sdW=smoothstep(.38,.62,texture2D(uG9A,jq/float(SXF)).g+(g9n(w.xz*3.1+9.)-.5)*.2+(g9n(w.xz*8.3+23.)-.5)*.16*(.3+.7*nr));
   /* v1.12 every material's edge, not only the sand's, is read through the same jittered lookup and noise: the map is
