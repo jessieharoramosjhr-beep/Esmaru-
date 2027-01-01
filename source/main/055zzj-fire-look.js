@@ -145,7 +145,7 @@ const FL16 = (() => {
       while (s.macc >= 1) { s.macc--; const steam = rain > .2 && R() < rain * .7; smoke(s, s.x + (R() - .5) * s.D * .5, s.y + s.Lr * .85 + (s.body ? 1.2 : 0), s.z + (R() - .5) * s.D * .5, 0, s.big ? 1.8 + R() * .8 : .7, 0,
         s.big ? 9 + R() * 6 : s.body ? 4 + R() * 2 : 3.4 + R() * 2, s.big ? s.D * .55 + .35 : s.D * .4 + .1, steam ? 5 : dark ? 6 : 2); } }
     /* tongues */
-    const buoy = 2.3, turb = 1.7; let hsum = 0;
+    const buoy = 2.3, turb = 1.7, calm = 1 - .97 * Math.min(1, HH.deep16 && HH.deep16.k || 0); let hsum = 0;   /* no wind deep in a cave */
     /* a burning person moving through the air: their speed, smoothed, so the flames stream back in the relative wind */
     for (const s of map.values()) { s.hs = 0; s.hx = 0; s.hz = 0; if (s.body && dt > 0) { const k = Math.min(1, dt * 6), mx = Math.max(-6, Math.min(6, s.dx / dt)), mz = Math.max(-6, Math.min(6, s.dz / dt)); s.vx16 = (s.vx16 || 0) + (mx - (s.vx16 || 0)) * k; s.vz16 = (s.vz16 || 0) + (mz - (s.vz16 || 0)) * k; } }
     for (let i = O.nt - 1; i >= 0; i--) { const o = i * TS, s = SL[TP[o + 12]]; if (!s) { rmT(i); continue; } TP[o + 6] += dt; const k = TP[o + 6] / TP[o + 7];
@@ -153,9 +153,10 @@ const FL16 = (() => {
       const temp = Math.max(0, 1 - Math.pow(k, 1.3)), bb = s.big ? 3.2 : buoy, tt = s.big ? 2.6 : turb, sd = TP[o + 11]; TP[o + 4] += bb * temp * dt;
       const nx = Math.sin(T * 3.1 + sd * 1.7) + Math.sin(T * 5.3 + sd * .7) * .5, nz = Math.cos(T * 2.7 + sd * 2.3) + Math.cos(T * 4.9 + sd) * .5, out = (1 - k) * 1.3;
       const mv = s.body ? Math.min(1, ((s.vx16 || 0) ** 2 + (s.vz16 || 0) ** 2) / 1.2) : 0, pz = s.body ? .3 * (1 - mv) : 1;
-      TP[o + 3] += (nx * tt * k + (s.x - TP[o]) * 6 * s.pinch * pz + O.wx * 2.2 + s.ax + s.bx * out - (s.vx16 || 0) * 2.4 * mv * (.3 + k)) * dt; TP[o + 5] += (nz * tt * k + (s.z - TP[o + 2]) * 6 * s.pinch * pz + O.wz * 2.2 + s.az + s.bz * out - (s.vz16 || 0) * 2.4 * mv * (.3 + k)) * dt;
+      TP[o + 3] += (nx * tt * k + (s.x - TP[o]) * 6 * s.pinch * pz + O.wx * 2.2 * (s.held16 ? calm : 1) + s.ax + s.bx * out - (s.vx16 || 0) * 2.4 * mv * (.3 + k)) * dt; TP[o + 5] += (nz * tt * k + (s.z - TP[o + 2]) * 6 * s.pinch * pz + O.wz * 2.2 * (s.held16 ? calm : 1) + s.az + s.bz * out - (s.vz16 || 0) * 2.4 * mv * (.3 + k)) * dt;
       TP[o + 3] *= 1 - 1.8 * dt; TP[o + 5] *= 1 - 1.8 * dt; TP[o] += TP[o + 3] * dt; TP[o + 1] += TP[o + 4] * dt * .35; TP[o + 2] += TP[o + 5] * dt;
       if (s.body) { const at = (1 - k) * (1 - k) * (.85 - .45 * mv); TP[o] += s.dx * at; TP[o + 2] += s.dz * at; }
+      /* held in a hand: it burns where the wood is, and only its end trails behind */ if (s.held16) { const at = 1 - .45 * k * k; TP[o] += s.hx16 * at; TP[o + 1] += s.hy16 * at; TP[o + 2] += s.hz16 * at; }
       TP[o + 15] = TP[o + 10] * temp; TP[o + 13] = TP[o + 8] * (1 - .55 * k) * (.85 + .3 * s.pinch); TP[o + 14] = TP[o + 9] * (1 + 1.1 * k);
       const h = TP[o + 15] * TP[o + 14]; s.hs += h; s.hx += (TP[o] - s.x) * TP[o + 15]; s.hz += (TP[o + 2] - s.z) * TP[o + 15]; hsum += h; }
     for (const s of map.values()) { const n2 = Math.max(.001, s.Lr * (s.kind === 'big' ? 9 : s.big ? 4 : s.torch ? 2.2 : s.wood ? 13 : 4.5)); s.heat = s.heat * .8 + .2 * s.hs / n2; s.cx = s.hx / Math.max(.001, s.hs) * s.Lr; s.cz = s.hz / Math.max(.001, s.hs) * s.Lr; }
@@ -184,12 +185,16 @@ const FL16 = (() => {
       push(SM[m], SM[m + 1], SM[m + 2], sz, SM[m + 9] * 1.3 + SM[m + 6] * SM[m + 13], 1, k, sz * 2, warm, op, SM[m + 9], type); }
     for (let i = 0; i < nh; i++) { const p = HSM[i], k = p.a / 6, sz = p.s * (.75 + p.a * .16); push(p.x, p.y, p.z, sz, p.s * 40 + p.a * .12, 1, k, sz * 2, 0, .46 * Math.min(1, p.a * 1.6) * (1 - k) * Math.min(1, .55 + p.s * .3), p.s * 97 % 50, 2); }
     let gk = .8; try { gk = O.gk ?? .24 - .19 * Math.min(1, skyState().lvl || 1); } catch (_) {}   /* by day nobody sees a halo round a fire */
-    for (const s of map.values()) { if (!s.seen) continue; const g = (s.kind === 'big' ? 4.2 : s.big ? 1.4 + s.D * 1.4 : s.torch ? .9 : s.body ? 1.3 : 1.6 + s.D) * (.85 + .25 * s.puff) * Math.min(1, .3 + s.g);
+    /* the torch in her own hand comes last, by itself: it is drawn with the hand (hand(), 055t), after the water and the glass of the world, which would lie over it, and the wood stands in front of it */
+    const T16 = map === FX119.sims && O.own ? map.get('brand16') : null, mine = T16 ? T16.slot : -1;
+    for (const s of map.values()) { if (!s.seen || s === T16) continue; const g = (s.kind === 'big' ? 4.2 : s.big ? 1.4 + s.D * 1.4 : s.torch ? .9 : s.body ? 1.3 : 1.6 + s.D) * (.85 + .25 * s.puff) * Math.min(1, .3 + s.g);
       push(s.x + s.cx * .3, s.y + s.Lr * .35 + (s.body ? .7 : 0), s.z + s.cz * .3, g, 0, 1, 0, g * 2, 1, Math.min(1.2, .55 + s.heat * .5) * Math.min(1, s.g + .2) * gk, 0, 3);
       if (!s.torch && !s.body && !s.wood && !(s.bx || s.bz) && s.y < 400 && !HH.rooms16?.bed?.(s.id)) push(s.x, s.y + .02, s.z, s.D * (s.big ? .5 : .62), 0, 1, 0, 0, 1, Math.min(1, s.g + .3), (s.x * 7.1 + s.z * 3.3) % 50, 4); }
-    for (let i = 0; i < O.nt; i++) { const t = i * TS, vx = TP[t + 3] * .6, vy = TP[t + 4], vz = TP[t + 5] * .6, l = Math.hypot(vx, vy, vz) || 1, k = TP[t + 6] / TP[t + 7];
-      push(TP[t], TP[t + 1], TP[t + 2], TP[t + 13], vx / l, vy / l, vz / l, TP[t + 14], TP[t + 15], Math.min(1, k * 8) * (1 - Math.pow(k, 3)), TP[t + 11], 0); }
+    const tongue = i => { const t = i * TS, vx = TP[t + 3] * .6, vy = TP[t + 4], vz = TP[t + 5] * .6, l = Math.hypot(vx, vy, vz) || 1, k = TP[t + 6] / TP[t + 7];
+      push(TP[t], TP[t + 1], TP[t + 2], TP[t + 13], vx / l, vy / l, vz / l, TP[t + 14], TP[t + 15], Math.min(1, k * 8) * (1 - Math.pow(k, 3)), TP[t + 11], 0); };
+    for (let i = 0; i < O.nt; i++) if (TP[i * TS + 12] !== mine) tongue(i);
     for (let i = 0; i < O.nsp; i++) { const p = i * SPS, nx = SP[p] - camEx, ny = SP[p + 1] - camEy, nz = SP[p + 2] - camEz, d2 = nx * nx + ny * ny + nz * nz; if (d2 < .9) continue; /* one right at the lens is a bright bar across the picture */ const v = Math.hypot(SP[p + 3], SP[p + 4], SP[p + 5]) || 1; const sw = Math.max(.0017 + SP[p + 11] * .0018, Math.sqrt(d2) * .0009); push(SP[p], SP[p + 1], SP[p + 2], sw, SP[p + 3] / v, SP[p + 4] / v, SP[p + 5] / v, sw + v * .010, /* a glowing crumb a few millimetres across, never under a pixel, drawn out by as much as it flies while a shutter is open (1/50 s). Across a room the centimetre ones read as gold bars */ SP[p + 11], 1, SP[p + 9], 1); }
+    O.nh = 0; if (T16) { const o0 = o; for (let i = 0; i < O.nt; i++) if (TP[i * TS + 12] === mine) tongue(i); O.nh = (o - o0) / 12; }
     FX119.n = o / 12; return FX119.n;
   }
   /* ---------- shaders ---------- */
@@ -268,18 +273,20 @@ void main(){float fi=mod(aI,uN);vec4 F=uF[0],G=uG[0];for(int j=1;j<8;j++){if(flo
     const p = mkProg(vs, fs); O.gprog = p; const idx = new Float32Array(GSN); for (let i = 0; i < GSN; i++) idx[i] = i; O.gbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, O.gbuf); gl.bufferData(gl.ARRAY_BUFFER, idx, gl.STATIC_DRAW); return p;
   }
   const GF = new Float32Array(32), GG = new Float32Array(32), BIG = [];
+  /* only the flame in her hand */
+  const NONE = new Map(); function hand(vp) { if (!O.nh || !O.own) return; O.only = 1; try { draw(vp, NONE); } finally { O.only = 0; } }
   function draw(vp, map) {
-    if (!IB.ext) return; const ext = IB.ext, now = performance.now() / 1000;
-    if (FX119.n) { const pr = prog(); if (!pr || !pr.p) return; const A = pr.a; gl.useProgram(pr.p); enableAttrs(A.aQ, A.iP, A.iD, A.iC);
+    if (!IB.ext) return; const ext = IB.ext, now = performance.now() / 1000, own = map === FX119.sims || O.only ? O.nh || 0 : 0, count = O.only ? own : FX119.n - own, off = O.only ? (FX119.n - own) * 48 : 0;
+    if (count > 0) { const pr = prog(); if (!pr || !pr.p) return; const A = pr.a; gl.useProgram(pr.p); enableAttrs(A.aQ, A.iP, A.iD, A.iC);
       gl.uniformMatrix4fv(pr.u.uVP, false, vp); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz); gl.uniform1f(pr.u.uTime, now % 600);
       if (pr.u.uInk) gl.uniform1f(pr.u.uInk, S.drawn84 === 'off' || S.drawn84 === false ? 0 : 1); if (pr.u.uSky) { const sk = skyState(); gl.uniform1f(pr.u.uSky, Math.min(1, sk.lvl || 1)); } if (pr.u.uFl) { const sk = Math.min(1, skyState().lvl || 1); gl.uniform1f(pr.u.uFl, O.fl ? O.fl[0] : .98 + .06 * sk); gl.uniform1f(pr.u.uFa, O.fl ? O.fl[1] : 1.05); }
       gl.activeTexture(gl.TEXTURE13); gl.bindTexture(gl.TEXTURE_2D, noiseTex()); gl.activeTexture(gl.TEXTURE0); if (pr.u.uN) gl.uniform1i(pr.u.uN, 13);
       gl.bindBuffer(gl.ARRAY_BUFFER, FX119.qb); gl.vertexAttribPointer(A.aQ, 2, gl.FLOAT, false, 8, 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, FX119.buf); gl.bufferData(gl.ARRAY_BUFFER, FX119.q.subarray(0, FX119.n * 12), gl.STREAM_DRAW);
-      gl.vertexAttribPointer(A.iP, 4, gl.FLOAT, false, 48, 0); gl.vertexAttribPointer(A.iD, 4, gl.FLOAT, false, 48, 16); gl.vertexAttribPointer(A.iC, 4, gl.FLOAT, false, 48, 32);
+      gl.vertexAttribPointer(A.iP, 4, gl.FLOAT, false, 48, off); gl.vertexAttribPointer(A.iD, 4, gl.FLOAT, false, 48, 16 + off); gl.vertexAttribPointer(A.iC, 4, gl.FLOAT, false, 48, 32 + off);
       ext.vertexAttribDivisorANGLE(A.iP, 1); ext.vertexAttribDivisorANGLE(A.iD, 1); ext.vertexAttribDivisorANGLE(A.iC, 1);
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.disable(gl.CULL_FACE);
-      ext.drawArraysInstancedANGLE(gl.TRIANGLES, 0, 6, FX119.n);
+      ext.drawArraysInstancedANGLE(gl.TRIANGLES, 0, 6, count);
       ext.vertexAttribDivisorANGLE(A.iP, 0); ext.vertexAttribDivisorANGLE(A.iD, 0); ext.vertexAttribDivisorANGLE(A.iC, 0); }
     /* sparks on the wind from the nearest big fires */
     BIG.length = 0; for (const s of map.values()) if (s.big && s.d2 < 140 * 140 && s.g > .15) BIG.push(s); BIG.sort((a, b) => a.d2 - b.d2); const nF = Math.min(8, BIG.length);
@@ -293,18 +300,21 @@ void main(){float fi=mod(aI,uN);vec4 F=uF[0],G=uG[0];for(int j=1;j<8;j++){if(flo
   }
   /* ---------- the frame ---------- */
   function clearAll() { for (const id of [...FX119.sims.keys()]) kill(FX119.sims, id); O.nt = 0; O.nsp = 0; O.nsm = 0; FX119.n = 0; O.haze = 0; }
+  const abs2 = s => s.hx16 * s.hx16 + s.hy16 * s.hy16 + s.hz16 * s.hz16;
   function follow(map) { for (const s of map.values()) { const e = s.e; if (!e || !s.body) continue; const y = e === P ? P.y : e.y; s.dx += e.x - s.x; s.dz += e.z - s.z; s.x = e.x; s.y = y; s.z = e.z; } }
   function tick() {
     const t0 = performance.now(), now = t0 / 1000, dt = Math.max(0, Math.min(.05, now - (O.lt || now))); O.lt = now;   /* never less than nought: a flame of less than no age has no heat, for good, and its light turns black whatever it reaches (28 Dec) */
     if (IN.on) return; if (O.IS.size) for (const id of [...O.IS.keys()]) kill(O.IS, id);
     if (S.flames84 === false || CAS.on || !running) { if (FX119.sims.size || O.nt || O.nsm) clearAll(); return; }
     O.gT -= dt; if (O.gT <= 0) { O.gT = .25; gather(); try { O.pu = pushers89(); } catch (_) { O.pu = null; } }
+    /* the torch goes where her hand goes, every picture: asked four times a second it hung in the air behind her */
+    for (let i = 0; i < O.nsrc; i++) { const F = O.srcV[i]; if (F.id !== 'brand16') continue; const at = TORCH16.isLit() && HH.tools16?.torchAt ? HH.tools16.torchAt() : null, s = FX119.sims.get('brand16'); if (at) { if (s) { s.hx16 = at[0] - s.x; s.hy16 = at[1] - s.y; s.hz16 = at[2] - s.z; s.held16 = abs2(s) < 1.5 ? 1 : 0; } F.x = at[0]; F.y = at[1]; F.z = at[2]; } else if (s) s.held16 = 0; break; }
     const near = step(FX119.sims, O.srcV, O.nsrc, dt, false); build(FX119.sims);
     let he = 0; for (const H of O.house.values()) he += H.em.length; st.houseEm = he;
     if (now - (VX84.fireEvT || 0) > 1) { VX84.fireEvT = now; emit84('hh:fire', { near, count: O.nsrc }); }
     st.frames++; st.ms = st.ms * .95 + (performance.now() - t0) * .05;
   }
-  return { O, st, TP, SM, SP, add, gather, step, build, draw, tick, clearAll, flamePart, isFlame, houseEm, sim, kill, noiseTex, CAP };
+  return { O, st, TP, SM, SP, add, gather, step, build, draw, hand, tick, clearAll, flamePart, isFlame, houseEm, sim, kill, noiseTex, CAP };
 })();
 
 /* ---------- take over the FIRE119 core (same state object, same settings switch, same debug API) ---------- */

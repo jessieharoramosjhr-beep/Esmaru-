@@ -46,7 +46,7 @@ const ONELIGHT16 = (() => {
   const LAMP = { sc: [1, 1, 1], lvl: 1, amb: .3, sunF: 1, bl: 0 };
   api.lamp = function (sk, amb, vis) {
     const o = api.own(), L = LAMP; L.sunF = api.sun(o.f, vis || 0); const g = 1 + .5 * (1 - cl(sk.lvl * L.sunF, 0, 1));   /* a sewn cloth takes little light harder than her hand's own drawing does: beside a hand that could be made out by the fire the cuff was too dim by half and brown wool black. In full day it is 1 [G], set by hand, cuff and wool side by side, by day and by the fire */
-    L.lvl = sk.lvl * g; L.amb = amb * o.k * g; L.bl = o.bl * g; const w = o.warm / Math.max(.02, sk.lvl * L.sunF); for (let i = 0; i < 3; i++) L.sc[i] = sk.sc[i] + WARM[i] * w; return L; };
+    L.lvl = sk.lvl * g; L.amb = amb * o.k * g; L.bl = o.bl * g; if (L.bl > .6 && TORCH16.isLit()) L.bl = .6; /* the torch in her own hand fills her square with all the light there is, and white linen burnt out beside it */ const w = o.warm / Math.max(.02, sk.lvl * L.sunF); for (let i = 0; i < 3; i++) L.sc[i] = sk.sc[i] + WARM[i] * w; return L; };
   /* everybody who walks the island. The room takes its share off their light itself (055zzzzzzh), so it is not taken twice */
   { const old = drawHumanoid63; drawHumanoid63 = function (e, mvf, fadeA, sunF, bl) { if (!api.on || api.err) return old.apply(this, arguments); let f = sunF; try { const q = api.at(e.x, e.y, e.z, 1); f = q.k < .995 ? Math.min(1, q.f / Math.max(.05, q.k)) : q.f; } catch (x) { api.err = String(x && x.stack || x).slice(0, 300); } return old.call(this, e, mvf, fadeA, f, bl); }; }
   return api;
