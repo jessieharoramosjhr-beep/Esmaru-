@@ -29,7 +29,46 @@ HH.quickSave16 = (() => {
   };
   const world0 = packWorld66; packWorld66 = function (d) {
     if (!api.on || !raw) return world0.apply(this, arguments); const p = packEdits66(d); if (raw - cut < SAVE112.threshold && !d.dna112) { api.known++; return p; } try { return save112Pack(p); } catch (_) { return p; } };
-  const snap0 = worldSnapshot63; worldSnapshot63 = function () { const d = snap0.apply(this, arguments); if (!quiet) return d; quiet = false; try { const p = packEdits66(d); if (p !== d) api.early++; return p; } catch (e) { api.err = String(e && e.message || e).slice(0, 120); return d; } };
+  // Move the sort and run encoding off the timer save's frame. Only the voxel
+  // pairs can be reused. The actual snapshot and write still happen together,
+  // including on pagehide. Never infer equality from size or a hash.
+  let ready = null;
+  api.reused = 0;
+  HH.on('tick:after', function () {
+    if (!api.on || !S.phone1202 || saveT > .3 || !running || HH.islandNight?.active) { ready = null; return; }
+    if (ready || edits.size < 128 || SLEEP65.simulating) return;
+    try {
+      const flat = new Array(edits.size * 2);
+      let i = 0;
+      edits.forEach((block, id) => { flat[i++] = id; flat[i++] = block; });
+      const packed = packEdits66({ edits: flat });
+      ready = { flat, encoded: packed.edits66 };
+    } catch (err) { api.err = String(err).slice(0, 120); }
+  }, { id: 'phone-save-prepare', owner: 'codex', order: 99998 });
+  function same(a, b) {
+    if (!b || a.length !== b.length) return false;
+    for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+    return true;
+  }
+  const snap0 = worldSnapshot63;
+  worldSnapshot63 = function () {
+    const d = snap0.apply(this, arguments);
+    if (!quiet) return d;
+    quiet = false;
+    const prior = ready;
+    ready = null;
+    try {
+      if (prior?.encoded && same(prior.flat, d.edits)) {
+        const p = { ...d, edits66: prior.encoded };
+        delete p.edits;
+        api.early++; api.reused++;
+        return p;
+      }
+      const p = packEdits66(d);
+      if (p !== d) api.early++;
+      return p;
+    } catch (e) { api.err = String(e && e.message || e).slice(0, 120); return d; }
+  };
   const write0 = writeSave; writeSave = function (json, encoded) { if (!api.on || encoded || typeof json !== 'string') return write0.apply(this, arguments); raw = json.length; try { return write0.apply(this, arguments); } finally { raw = 0; } };
   const save0 = saveGame; saveGame = function (msg) { if (msg || !api.on) return save0.apply(this, arguments); const t = performance.now(); quiet = true; try { return save0.apply(this, arguments); } finally { quiet = false; api.ms = +(performance.now() - t).toFixed(1); } };
   return api;

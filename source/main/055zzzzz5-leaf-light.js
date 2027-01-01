@@ -279,8 +279,11 @@ function leaf16Move(u, R) {
   if (typeof PLANTFEEL16 !== 'undefined' && u.uSp8) { gl.uniform4fv(u.uSp8, PLANTFEEL16.U); gl.uniform1f(u.uRn16, PLANTFEEL16.rain); }
   const f = R.f; gl.uniform4f(u.uFr, f[0], f[1], f[2], f[3]); gl.uniform4f(u.uSw, .125, R.swap, 0, 0);
 }
-/* views of the pool, one for every 32 places, so a frame makes none */
-function leaf16View(pool, cache, n, k) { const i = Math.ceil(n / 32); if (cache.pool !== pool) { cache.length = 0; cache.pool = pool; } return cache[i] || (cache[i] = pool.subarray(0, Math.min(pool.length, i * 32 * k))); }
+/* views of the pool, one for every 8 places on phones, 32 elsewhere, so a frame makes none */
+function leaf16View(pool, cache, n, k) { const block = S.phone1202 ? 8 : 32, end = Math.ceil(n / block) * block;
+  if (cache.pool !== pool) { cache.length = 0; cache.pool = pool; }
+  const i = end / 8;
+  return cache[i] || (cache[i] = pool.subarray(0, Math.min(pool.length, end * k))); }
 
 /* ---------- 4. drawing ---------- */
 function leaf16Gather() {

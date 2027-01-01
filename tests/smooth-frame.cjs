@@ -31,6 +31,56 @@ function phoneTiming() {
   }
 }
 phoneTiming();
+// Memory, crowd selection, save consistency, and input polls between paints.
+function phoneWork() {
+  const vm = require('node:vm'), assert = require('node:assert/strict');
+  const read = name => fs.readFileSync(path.join(__dirname, '../source/main', name), 'utf8');
+  const hooks = {}, HH = { on: (event, cb) => { hooks[event] = cb; } };
+  const context = vm.createContext({ HH, window:{}, performance, location:{search:''}, btoa,
+    S:{phone1202:true}, SLEEP65:{}, running:true, paused:false, saveT:.2,
+    SX:320, SY:80, SZ:320, B:[1,1,1], edits:new Map(), packEdits66(){}, packWorld66(){}, writeSave(){},
+    document:{querySelector(){},getElementById(){},addEventListener(){}}, addEventListener(){} });
+  const run = s => vm.runInContext(s, context);
+  run('function worldSnapshot63(){return {edits:Array.from(edits).flat(), tick:saveT}} function saveGame(){return worldSnapshot63()}');
+  run(read('055zzzzzzzf-quick-save.js'));
+  for (let i=0; i<5000; i++) context.edits.set(i,1);
+  const snapshot = () => run('JSON.stringify(saveGame(false))');
+  hooks['tick:after'](); context.saveT = 0;
+  assert.equal(snapshot(), snapshot());
+  assert.equal(HH.quickSave16.reused,1);
+  hooks['tick:after'](); context.edits.set(1000,2);
+  assert.equal(snapshot(), snapshot());
+  assert.equal(HH.quickSave16.reused,1);
+  assert.equal(HH.quickSave16.err,null);
+
+  const phone = read('051-resistance-v1-3.js');
+  run('const budget={people:24,meshes:72,meshBytes:64*1024**2,mostBytes:112*1024**2}, HU={cache:new Map()}, now=()=>100000, disposeHumanMesh66=m=>m.freed=true, F={drawn:new Set(),generation:1,cleanAt:100000}, enabled=()=>true,apply=()=>{},startGeneration105=1,camEx=0,camEz=0,CINE69={},CINE84={},frusSphere=()=>true,important=e=>e.priority;');
+  run(phone.slice(phone.indexOf('  function trimMeshes('),phone.indexOf('  const mesh0 = meshFor;',phone.indexOf('  function trimMeshes('))));
+  run('HU.cache.set(1,{used:99000,n:524288});HU.cache.set(2,{used:1000,n:262144});trimMeshes(null)');
+  assert.equal(run('HU.cache.size===1 && HU.cache.has(1)'),true);
+  run(phone.slice(phone.indexOf('  const nearby = new Array(budget.people)'),phone.indexOf('  const human0 = humanDraw, pale0')));
+  for (const n of [100,1,0,24,57]) {
+    const a = context.ents = Array.from({length:n},(_,i)=>({x:i%26,y:0,z:0,v:{},priority:i%11===0}));
+    run('CINE69.scene={actor:ents[ents.length-1]}');
+    hooks['render:before']();
+    const score = e=>e===a[n-1]?-2:e.priority?-1:e.x**2;
+    const expected = a.slice().sort((a,b)=>score(a)-score(b)).slice(0,24);
+    assert.deepEqual(Array.from(run('F.drawn')),expected);
+  }
+  const leaf = read('055zzzzz5-leaf-light.js');
+  run(leaf.slice(leaf.indexOf('function leaf16View('),leaf.indexOf('/* ---------- 4. drawing')));
+  run('const pool=new Float32Array(1200), cache=[]');
+  for (const n of [1,8,9,31,33,91,100]) {
+    const len = run('leaf16View(pool,cache,'+n+',12).length');
+    assert.ok(len>=n*12 && len<(n+8)*12);
+  }
+  context.frame = t => { if (t%2===0) hooks['render:after'](); };
+  run(read('055zzzzzzz4-how-it-ran.js'));
+  for (let t=1100;t<=5100;t++) context.frame(t);
+  assert.equal(HH.pace16.now.n,2000);
+  console.log('PASS phone save reuse and invalidation, cold meshes, crowd order, leaf uploads and painted frames');
+}
+phoneWork();
 if (process.env.TIMING_ONLY === '1') process.exit(0);
 const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 900000);
 require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) => {

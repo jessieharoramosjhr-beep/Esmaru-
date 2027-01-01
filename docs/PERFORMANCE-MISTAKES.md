@@ -259,3 +259,7 @@ Add it to the section it belongs to, in this form: what was wrong (with the numb
 ## Phone detail and resolution (58, 1 Jan 2027)
 
 [M] The 30 fps fallback waited for detail level 2 below 40 fps, but detail only changed above 27 ms. At 38–39 fps neither rule helped. Keep both phone gates at 25 ms and let brief fast frames drain the timer gradually. Quantize tests to 60 Hz so alternating intervals count. A trial from .60 to 1.50 multiplied the canvas area by 6.25 in one frame. Limit phone trials to .15 per step, compare against the floor cost throughout, and keep the retry delay. Run `TIMING_ONLY=1 node tests/smooth-frame.cjs` for the simulated checks. A pixel ratio is not a GPU time.
+
+[M] On a paced phone a button poll may skip rendering. Counting every poll in Settings overstated smoothness. Count the outer frame once only when it rendered, and test alternating draws. The crowd pass allocated candidates and sorted everyone for 24 slots. Use bounded, stable selection and compare the actual ordered identities, including equal distances. A cold mesh can be released on the regular sweep after a minute, but protect recently used bodies across camera cuts. Avoid sorting clothes below the cache limit.
+
+[G] A timer save can sort and encode voxel edits ahead of the write. Compare every pair at save time, since a player can replace one block without changing the edit count. Never delay a hide or checkpoint write. The test changes a block between preparation and the save.

@@ -23,9 +23,16 @@ HH.pace16 = (() => {
   }
   const act16 = () => !!(HH.islandNight && HH.islandNight.active);
   function save() { kept = performance.now(); if (!api.now || api.now.n < 60) return; try { localStorage.setItem(KEY, JSON.stringify(api.list.filter(q => q.n >= 60).slice(-8))); } catch (_) {} }
+  // A phone can poll buttons at 60 Hz while painting at 30. Count a frame
+  // only once, even when a second render is requested for a portrait.
+  let painted = false;
+  HH.on('render:after', () => { painted = true; }, { id: 'pace16-painted', owner: 'codex', order: 900011 });
   const frame0 = frame; frame = function (ts) {
+    painted = false;
+    const result = frame0.apply(this, arguments);
+    if (!painted) return result;
     const c = api.now, ms = ts - last; if (c && on && last && ms > 0 && ms < 9000 && !dark) { c.n++; c.t += ms; if (ms > c.most) c.most = Math.round(ms); let k = 0; while (ms > EDGE[k]) k++; c.b[k]++; } last = ts;
-    if (ts - asked > 1000) look(ts); return frame0.apply(this, arguments);
+    if (ts - asked > 1000) look(ts); return result;
   };
   document.addEventListener('visibilitychange', () => { last = 0; if (document.hidden) save(); }); addEventListener('pagehide', save);
   /* one place in words: pictures a second, how long the slowest one in a hundred took, the longest stop, how sharp */

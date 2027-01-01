@@ -439,8 +439,10 @@
     for (const [k, st] of ISW117.st) {
       if (all || !active.has(st.uid) || t - st.seen > 4000) { disposeCloth(st); ISW117.st.delete(k); ISW118_OTH.delete(st.uid); }
     }
-    const oldest = [...ISW117.st].sort((a, b) => a[1].seen - b[1].seen);
-    while (ISW117.st.size > budget.cloth && oldest.length) { const [k, st] = oldest.shift(); disposeCloth(st); ISW117.st.delete(k); }
+    if (ISW117.st.size > budget.cloth) {
+      const oldest = [...ISW117.st].sort((a, b) => a[1].seen - b[1].seen);
+      while (ISW117.st.size > budget.cloth && oldest.length) { const [k, st] = oldest.shift(); disposeCloth(st); ISW117.st.delete(k); }
+    }
     for (const [k] of ISW117.prof) if (all || !active.has(k)) ISW117.prof.delete(k);
     if (all) { MHC.clear(); ISW118_OTH.clear(); ISW117.shadowQ.length = 0; if (ISW117.shadowPrev) ISW117.shadowPrev.length = 0; }
   }
@@ -448,7 +450,12 @@
     let bytes = 0; const t = now();
     for (const m of HU.cache.values()) bytes += (m.n || 0) * (m.stride || 16) * 4 + (m.armVerts63?.byteLength || 0) * 2;
     for (const [k, m] of HU.cache) {
-      if (HU.cache.size <= budget.meshes && bytes <= budget.meshBytes) break;
+      // On the periodic sweep only, retire cold bodies over 40 MiB. Leave the
+      // working set alone during cuts, and preserve the existing hard limits.
+      if (HU.cache.size <= budget.meshes && bytes <= budget.meshBytes) {
+        if (keep || bytes <= 40 * 1024 * 1024) break;
+        if (!(t - m.used > 60000)) continue;
+      }
       if (m === keep || m.unseen16 && HU.cache.size <= budget.meshes) continue;   /* the measures of somebody covered (055zzzzzzx) weigh nothing */
       /* never somebody who was in the picture a moment ago: they would be built again in the next one, throw out the next in turn, and so on, every body in every picture. That was three seconds a picture in Ralena's memory of the raid (28 Dec 2026, docs/PERFORMANCE.md) */
       if (t - m.used < 2500 && bytes <= budget.mostBytes && HU.cache.size <= budget.meshes * 2) continue;
@@ -527,6 +534,8 @@
     if (F.homes) { F.homes = false; homes0(); }
     if (F.jobs) { F.jobs = false; jobs0(); }
   }, { id: 'codex-phone131-assign', owner: 'codex', order: 99999 });
+  // Stable nearest 24, with the same priority for actors and combat as before.
+  const nearby = new Array(budget.people), distances = new Float64Array(budget.people);
   HH.on('render:before', function () {
     if (!enabled()) return;
     apply();
@@ -535,16 +544,22 @@
       F.generation = startGeneration105; F.ai = new WeakMap(); F.homes = F.jobs = false; F.spawnAt = -Infinity;
     }
     F.drawn.clear();
-    const nearby = [];
+    let count = 0;
     for (const e of ents) {
-      if (e.dead || e.hidden || !e.v && !['husk', 'wanderer'].includes(e.type)) continue;
+      if (e.dead || e.hidden || !e.v && e.type !== 'husk' && e.type !== 'wanderer') continue;
       const d2 = (e.x - camEx) ** 2 + (e.z - camEz) ** 2;
       const filmed = e === CINE69.scene?.actor || e === CINE84.cur?.shot?.e119 || e === CINE84.shots?.[CINE84.i]?.e119;
       if (!filmed && (d2 > 28 * 28 || !frusSphere(e.x, e.y + .9, e.z, 1.3))) continue;
-      nearby.push({ e, d: filmed ? -2 : important(e) ? -1 : d2 });
+      const d = filmed ? -2 : important(e) ? -1 : d2;
+      if (count === budget.people && d >= distances[count - 1]) continue;
+      let i = Math.min(count, budget.people - 1);
+      while (i && d < distances[i - 1]) {
+        nearby[i] = nearby[i - 1]; distances[i] = distances[i - 1]; i--;
+      }
+      nearby[i] = e; distances[i] = d;
+      if (count < budget.people) count++;
     }
-    nearby.sort((a, b) => a.d - b.d);
-    for (let i = 0; i < Math.min(budget.people, nearby.length); i++) F.drawn.add(nearby[i].e);
+    for (let i = 0; i < count; i++) { F.drawn.add(nearby[i]); nearby[i] = null; }
     F.visible = F.drawn.size;
     if (now() - F.cleanAt > 1000) { F.cleanAt = now(); trimMeshes(null); cleanCloth(false); }
   }, { id: 'codex-phone131-visible', owner: 'codex', order: -999999 });
