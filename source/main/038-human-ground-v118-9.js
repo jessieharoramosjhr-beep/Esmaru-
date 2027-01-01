@@ -89,8 +89,13 @@ function sw119Smooth(a, b, x) { const t = Math.max(0, Math.min(1, (x - a) / (b -
     /* a drop-off, as round a volcanic island: a narrow shelf, then the bottom falls away; boulder ridges keep it from being a bowl */
     const n = fbm2(x * .06 + 17, z * .06, SEED + 91, 3), ridge = Math.max(0, fbm2(x * .13 + 5, z * .13, SEED + 93, 2) - .6) * 9;
     return Math.max(3, Math.round(h - off * (6.5 + n * 5) + ridge * (1 - off * .5))); } }
-seaFloor = function (drawM) { if (!SEAF.m) { const y = 3.97, R = SX * 7; const V = [], I = []; const e = 4 * 7; const Q = (x0, z0, x1, z1) => { const b = V.length / 8; for (const [x, z] of [[x0, z1], [x1, z1], [x1, z0], [x0, z0]]) V.push(x, y, z, -2, e, 1, 0, .55); I.push(b, b + 1, b + 2, b, b + 2, b + 3); }; Q(-R, -R, SX + R, 0); Q(-R, SZ, SX + R, SZ + R); Q(-R, 0, 0, SZ); Q(SX, 0, SX + R, SZ); SEAF.m = upload(null, V, I); }
-  if (SEAF.m) drawM(SEAF.m); };
+/* the floor of the open sea, one sheet for each side of the island. You see it under water and close by through the water over it, and then only. From a height its edge stood in the picture as a pale
+   square round the whole island (1 Jan 2027): the ground inside is not drawn that far off, and the water outside begins sixteen metres higher up */
+seaFloor = function (drawM) { if (!SEAF.m) { const y = 3.97, R = SX * 7, e = 4 * 7, Q = (x0, z0, x1, z1) => { const V = []; for (const [x, z] of [[x0, z1], [x1, z1], [x1, z0], [x0, z0]]) V.push(x, y, z, -2, e, 1, 0, .55); return upload(null, V, [0, 1, 2, 0, 2, 3]); };
+    SEAF.c = new Float32Array(4); SEAF.m = [Q(-R, -R, SX + R, 0), Q(-R, SZ, SX + R, SZ + R), Q(-R, 0, 0, SZ), Q(SX, 0, SX + R, SZ)]; }
+  /* elsewhere it gives its depth and no colour: the haze of the screen pass (014) asks how far off the sea is */
+  const m = SEAF.m, uw = P.headWater || camEy < SEA + .9, low = camEy < SEA + 40, C = SEAF.c; let on = true; C[0] = camEz; C[1] = SZ - camEz; C[2] = camEx; C[3] = SX - camEx;
+  for (let i = 0; i < 4; i++) { const c = uw || low && C[i] < 45; if (c !== on) { on = c; gl.colorMask(c, c, c, c); } drawM(m[i]); } if (!on) gl.colorMask(true, true, true, true); };
 
 /* ---------- 2. where the water is ---------- */
 function sw119Surface(x, y, z) { const X = Math.floor(x), Z = Math.floor(z); if (X < 0 || Z < 0 || X >= SX || Z >= SZ) return null; let yy = Math.floor(y);
@@ -556,10 +561,12 @@ vec3 g9black(G9Q vec3 w,float nr,float hi){vec4 s1=sfS(w.xz*.19),s2=sfS(w.zx*.83
  /* the wind's ripples: a hand from crest to crest, only in patches where the sand is dry and loose; the crests wander, fork and run out. Further off than nine metres they are finer than the eye */
  float rp=nr*hi*(1.-smoothstep(4.,9.,vD))*smoothstep(.50,.74,g9n(w.xz*.23+21.)+(s1.a-.8)*.4);
  if(rp>.01){vec2 wo=vec2(g9n(w.xz*.55)-.5,g9n(w.xz*.55+31.)-.5);float al=dot(w.xz,uG9Wd),ph=al*54.+wo.x*22.+(g9n(w.xz*2.3+3.)-.5)*5.;float cr=cos(ph)+.35*cos(ph*2.+.9),br=smoothstep(.16,.44,g9n(vec2(dot(w.xz,vec2(-uG9Wd.y,uG9Wd.x))*1.5+wo.y*2.,al*4.7)));g+=uG9Wd*cr*.15*rp*br;c*=1.-.06*rp*br*sin(ph);}
- c*=g9lit(g);
+ /* how the low sun falls on it. In photographs of black beaches with the sun low the sand is even, with bumps a hand wide and short soft shadows; here whole patches a stride wide went from black to brown (1 Jan 2027). The broad slopes are in the ground itself already, so they count for a third here, and the small bumps do the work */
+ vec4 s3=sfS(w.xz*1.35+.71);float nb=nr*(1.-smoothstep(5.,13.,vD));c*=mix(.84,1.12,s3.b*nb+.55*(1.-nb));
+ c*=mix(1.,g9lit(g*.55+(s3.rg*2.-1.)*.30*nb*mix(.5,1.,hi)),.62);
  float nf=nr*(1.-smoothstep(1.6,5.,vD));if(nf>.01){G9Q vec2 gq=w.xz*190.,gi=floor(gq);float gr=g9h(gi);float dot1=step(.986,gr)*(1.-smoothstep(.1,.34,length(fract(gq)-.5)));c+=mix(vec3(.075,.078,.072),vec3(.075,.09,.04),step(.996,gr))*dot1*nf*(.25+.75*L116S)*(.3+.7*uG9Day);
   /* close to: no two grains alike. Most are black glass and basalt, some ochre, some red with rust, a few olive green (olivine) and pale (shell): pictures of the western beaches */
-  float ns=1.-smoothstep(1.2,3.4,vD),g3=g9h(floor(w.xz*330.)*.37),g4=g9h(floor(w.xz*150.)*.61+7.);c*=1.+((g3-.5)*.62+(g4-.5)*.40)*ns;c=mix(c,c*(g4>.93?vec3(1.75,1.35,.92):g4>.87?vec3(1.55,1.02,.82):vec3(1.)),ns*.7);}
+  float ns=1.-smoothstep(1.2,3.4,vD),g3=g9h(floor(w.xz*330.)*.37),g4=g9h(floor(w.xz*150.)*.61+7.);c*=1.+((g3-.5)*.66+(g4-.5)*.22)*ns;float g5=fract(g3*7.31+.17);c=mix(c,c*(g5>.955?vec3(1.62,1.34,1.02):g5>.91?vec3(1.42,1.02,.86):vec3(1.)),ns*.7);/* the coloured ones are as small as the rest (3 mm) and one in eleven: at 7 mm and one in eight it was gravel, and brown */}
  return c;}
 /* the resort beach of 2026 (054i; docs/SHORE.md, "Pale sand"). [S] Las Teresitas, 1973: 270,000 tonnes shipped from the Sahara over black sand and stones. Read from pictures taken there: fine and even, pink beige when dry, orange brown when damp
    or in a low sun; nine grains in ten are clear or milky quartz, the rest amber with rust and a few black; the island's own dark sand comes up through it in smears, trodden all over, no dunes and no long ripples */
@@ -567,23 +574,42 @@ vec3 g9gold(G9Q vec3 w,float nr){vec4 s1=sfS(w.xz*.23),s2=sfS(w.zx*.91+.37);floa
  c*=(.82+.36*s1.b)*(.86+.28*s2.b);c=mix(c,c*vec3(.52,.55,.60),smoothstep(.60,.86,g9f(w.xz*vec2(.31,.47)+9.))*.45);c*=g9lit((s1.rg*2.-1.)*mix(.10,.30,hi)+(s2.rg*2.-1.)*mix(.08,.22,hi)*nr);
  float ns=nr*(1.-smoothstep(1.4,4.2,vD));if(ns>.01){float a=g9h(floor(w.xz*310.)*.37),b=g9h(floor(w.xz*170.)*.61+7.);c*=1.+((a-.5)*.44+(b-.5)*.30)*ns;c=mix(c,c*(b>.90?vec3(1.10,.74,.46):b<.035?vec3(.22,.22,.24):b>.80?vec3(1.22,1.24,1.26):vec3(1.)),ns*.8);}
  vec2 wp=vec2(-uG9Wd.y,uG9Wd.x);float st=g9n(vec2(dot(w.xz,uG9Wd)*1.6-uG9T*2.2,dot(w.xz,wp)*7.));c+=vec3(.10,.08,.06)*smoothstep(.66,.94,st)*uG9Wn*nr*hi;return c;}
-vec3 g9picon(G9Q vec3 w,float nr,float red){vec3 v=g9v(w.xz*9.);vec3 c=mix(vec3(.1,.065,.055),mix(vec3(.3,.15,.1),vec3(.48,.22,.12),red),v.z*v.z);
- c*=.7+.5*(1.-v.x);c*=mix(1.,.45,(1.-smoothstep(0.,.07,v.y))*nr);c=mix(c*.8,c,g9f(w.xz*.4));return c;}
+/* picon: the cinders of the cones (1 Jan 2027; docs/research/PICON.md). [S] basalt lapilli, 2 to 64 mm, full of bubbles, dark; where they have rusted, red. Read from pictures taken on La Palma's young cones and on the Montana Roja of Tenerife:
+   the black is charcoal and even, fine as gravel, with lumps of two to four centimetres in it, a few blue grey, now and then a rusty one; the red is a dull dark maroon, knobbly lumps with black gaps, some mauve, few ochre. The two
+   meet as a mixture, lump by lump. Until then it was one size of cell, brick orange, each with a pale edge: a roof of broken tiles. tx: the rock picture, read outside of any branch */
+vec3 g9picon(G9Q vec3 w,float nr,float red,vec4 tx){float big=g9f(w.xz*.23+5.),rd=clamp(red+(g9n(w.xz*.9)-.5)*.5,0.,1.);
+ vec3 bed=mix(vec3(.036,.035,.035),vec3(.055,.028,.022),rd),mn=mix(bed,mix(vec3(.066,.064,.065),vec3(.142,.070,.055),rd),.60)*(.80+.40*big)*(.72+.56*tx.b);
+ float n1=1.-smoothstep(9.,24.,vD);vec3 c=mix(mn,bed*(.8+.4*tx.b),n1*.85);
+ for(int k=0;k<3;k++){float s=k==0?56.:k==1?23.:8.3,on=k==0?1.-smoothstep(3.,8.,vD):k==1?1.-smoothstep(9.,24.,vD):1.-smoothstep(26.,50.,vD);if(on<.01)continue;
+  G9Q vec2 p=w.xz*s+(k==0?11.3:k==1?4.7:0.),i=floor(p);vec2 f=fract(p);float bd=9.,id=0.,ie=0.;vec2 bv=vec2(0.);
+  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y));float q=g9h(i+g+3.1),q2=g9h(i+g+27.3);if(k==2&&q2>.17)continue;if(k==1&&q2>.72)continue;
+   vec2 d=f-g-vec2(g9h(i+g),g9h(i+g+19.7))*.66-.17;float an=q*6.28,ca=cos(an),sa=sin(an);vec2 e=vec2(d.x*ca+d.y*sa,(d.y*ca-d.x*sa)*(1.05+.45*q));
+   float R=k==2?.27+1.1*q2:.36+.20*fract(q2*7.1),l=length(e)/R;l*=1.+.14*sin(e.x/R*4.+q*40.)+.10*sin(e.y/R*5.5+q2*50.);if(l<bd){bd=l;bv=d/R;id=fract(q*5.7+q2);ie=fract(q*17.9+q2*3.3);}}
+  float in1=(1.-smoothstep(.90,1.04,bd))*on;if(in1>.01){float h=sqrt(max(0.,1.-min(bd*bd,1.)));
+   vec2 kn=vec2(g9n(w.xz*s*2.7+id*31.)-.5,g9n(w.xz*s*2.7+id*31.+17.)-.5);vec3 n=normalize(vec3(bv.x+(tx.r-.5)*.5+kn.x*1.3,.24+h,bv.y+(tx.g-.5)*.5+kn.y*1.3));
+   vec3 r=ie<rd?mix(vec3(.098,.047,.038),vec3(.190,.092,.072),id*id*.9+.1):mix(vec3(.048,.047,.048),vec3(.104,.101,.100),id*id);
+   r=ie<rd?(id>.90?vec3(.190,.145,.142):id<.04?vec3(.190,.145,.095):r):(id>.93?vec3(.150,.153,.162):id<.045?vec3(.165,.086,.060):r);
+   r*=(.66+.68*tx.b);if(nr>.05){float vs=g9n(w.xz*310.+id*40.);r*=mix(1.,.42,smoothstep(.62,.78,vs)*(1.-smoothstep(.9,3.2,vD)));}
+   float lt=clamp(dot(n,L116Ld)/max(L116Ld.y,.26),0.,1.9);r*=mix(.56+.44*h,.24+.76*lt,L116S)*(.34+.66*smoothstep(0.,.5,h));c=mix(c,r,in1);}
+  else c*=mix(1.,.42,(1.-smoothstep(1.,1.45,bd))*on*(k==0?.5:1.));}
+ return c;}
 /* malpaís (31 Dec 2026; docs/SHORE.md, "The old lava"). [S] A flow of this kind is covered with loose, rough, spiny clinkers over a dense inside (USGS, NPS); on the islands grey lichen settles on it first (Arafo's flow of 1705).
    Read from pictures of Tenerife's malpaís: broken blocks from a fist to a head, faces and corners, charcoal to earth brown, one in ten ochre, now and then a red one; black holes between them and in places blown dust.
    Before, it was smooth brown with black blots. tx: the rock picture, read outside of any branch */
 vec3 g9lava(G9Q vec3 w,float nr,float rp,float fd,vec4 tx){float big=g9f(w.xz*.31+2.),du=smoothstep(.50,.72,g9f(w.xz*.7+11.));
- vec3 c=mix(vec3(.022,.019,.017),mix(vec3(.105,.079,.056),vec3(.165,.122,.083),g9n(w.xz*9.)),du*.9);
+ vec3 c=mix(vec3(.022,.019,.017),mix(vec3(.094,.080,.066),vec3(.142,.118,.092),g9n(w.xz*9.)),du*.9);
  for(int k=0;k<3;k++){float s=k==0?21.:k==1?9.:4.1,on=k==0?1.-smoothstep(5.,13.,vD):k==1?1.-smoothstep(22.,48.,vD):1.;if(on<.01)continue;
   G9Q vec2 p=w.xz*s+(k==0?13.7:k==1?5.1:0.),i=floor(p);vec2 f=fract(p);float bl=9.,id=0.;vec3 bn=vec3(0.,1.,0.);
   for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y));float q=g9h(i+g+7.1),q2=g9h(i+g+31.7);if(k==2&&q2>.42)continue;vec2 d=f-g-vec2(g9h(i+g),g9h(i+g+19.7))*.7-.15;
    float an=q*6.28,ca=cos(an),sa=sin(an);vec2 e=vec2(d.x*ca+d.y*sa,d.y*ca-d.x*sa)/(.34+.26*q2);float a=e.x*(.86+.3*q2),b=e.x*-.5+e.y*.87,h=e.x*-.42-e.y*(1.06-.3*q),m=e.x*-1.05+e.y*.18,l=max(max(a,b),max(h,m));
    if(l<bl){bl=l;id=fract(q*7.3+q2);vec2 o=l==a?vec2(1.,0.):l==b?vec2(-.5,.87):l==h?vec2(-.42,-.9):vec2(-.98,.18);float tp=smoothstep(.62,.50,l);vec2 t2=vec2(o.x*ca-o.y*sa,o.x*sa+o.y*ca);bn=normalize(vec3(mix(t2*1.15,vec2(g9h(i+g+3.3)-.5,g9h(i+g+5.9)-.5)*1.1,tp),1.).xzy);}}
-  float in1=(1.-smoothstep(.93,1.03,bl))*on;if(in1>.01){vec3 r=mix(vec3(.066,.061,.058),vec3(.135,.104,.080),smoothstep(.15,.85,id*.7+big*.5));r=mix(r,vec3(.190,.134,.086),step(.89,fract(id*13.7))*.75);r=mix(r,vec3(.150,.082,.060),step(.965,fract(id*29.3))*.75);
-   r*=(.55+.95*tx.b)*(.72+.56*g9n(w.xz*31.+id*9.));vec3 n=normalize(bn+vec3(tx.r-.5,0.,tx.g-.5)*.8+vec3(g9n(w.xz*43.+id*3.)-.5,0.,g9n(w.xz*43.+9.+id*5.)-.5)*.9*(1.-smoothstep(3.,10.,vD)));
+  /* broken, not cut: the edge is eaten ragged. With clean edges, smooth faces and a red brown the blocks were read as fallen leaves (1 Jan 2027; photos 617185364, 469893486, 577299691: matt grey brown, full of pits, grey lichen on top) */
+  if(bl<1.5)bl+=(g9n(p*4.3+3.)-.5)*.34*(1.-smoothstep(4.,16.,vD))+(g9n(p*11.)-.5)*.20*(1.-smoothstep(2.,7.,vD));
+  float in1=(1.-smoothstep(.90,1.03,bl))*on;if(in1>.01){vec3 r=mix(vec3(.072,.069,.067),vec3(.124,.108,.093),smoothstep(.15,.85,id*.7+big*.5));r=mix(r,vec3(.168,.134,.099),step(.89,fract(id*13.7))*.7);r=mix(r,vec3(.132,.088,.072),step(.965,fract(id*29.3))*.7);
+   r*=(.55+.95*tx.b)*(.72+.56*g9n(w.xz*31.+id*9.));vec3 n=normalize(bn+vec3(tx.r-.5,0.,tx.g-.5)*.8+vec3(g9n(w.xz*43.+id*3.)-.5,0.,g9n(w.xz*43.+9.+id*5.)-.5)*1.5*(1.-smoothstep(3.,10.,vD))+vec3(g9n(w.xz*17.+id*7.)-.5,0.,g9n(w.xz*17.+5.+id*3.)-.5)*1.1);
    if(nr>.05){float vs=g9n(w.xz*230.+id*40.)*.6+g9n(w.xz*97.+id*11.)*.4;r*=mix(1.,.50,smoothstep(.60,.74,vs)*(1.-smoothstep(1.2,5.,vD)))*mix(1.,1.18,smoothstep(.42,.26,vs)*(1.-smoothstep(1.2,5.,vD)));}
-   float li=smoothstep(.52,.70,g9n(w.xz*11.+id*17.)*.7+tx.b*.5)*step(.45,fract(id*5.1))*smoothstep(.35,.6,big)*bn.y;r=mix(r,vec3(.235,.236,.212),li*.55);
-   float lt=clamp(dot(n,L116Ld)/max(L116Ld.y,.26),0.,2.1);r*=mix(.70,.34+.66*lt,L116S)*mix(1.,.50,smoothstep(.60,1.,bl));c=mix(c,r,in1);}
+   float li=smoothstep(.50,.66,g9n(w.xz*11.+id*17.)*.5+g9n(w.xz*47.+id*3.)*.25+tx.b*.45)*step(.35,fract(id*5.1))*smoothstep(.30,.55,big)*bn.y;r=mix(r,vec3(.215,.218,.200),li*.62);
+   float lt=clamp(dot(n,L116Ld)/max(L116Ld.y,.34),0.,1.7);r*=mix(.74,.42+.58*lt,L116S)*mix(1.,.50,smoothstep(.60,1.,bl));c=mix(c,r,in1);}
   else c*=mix(1.,.45,(1.-smoothstep(1.,1.35,bl))*on*.8);}
  if(rp>.02){float an=fd*6.2832;vec2 d=vec2(cos(an),sin(an)),pp=vec2(-d.y,d.x);float al=dot(w.xz,d),pe=dot(w.xz,pp);float lobe=fract(pe*.22+g9n(vec2(al*.08,pe*.05))*.6)-.5;
   float ar=sin((al-lobe*lobe*7.)*7.5+g9n(w.xz*1.4)*1.2);vec3 pr=vec3(.12,.115,.11)*(.8+.3*smoothstep(-.2,1.,ar));pr=mix(pr,vec3(.02),g9line(ar+.9,.12)*nr*.75);pr+=vec3(.07,.068,.065)*smoothstep(.8,1.,ar)*nr;
@@ -600,16 +626,15 @@ vec3 g9pebble(G9Q vec3 w,float nr,vec4 tx,vec3 b,float pb){vec3 o=mix(b,vec3(.05
   G9Q vec2 p=w.xz*s+(k==0?13.7:k==1?3.1:0.),i=floor(p);vec2 f=fract(p);float bd=9.,id=0.;vec2 bv=vec2(0.);
   for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y));float q=g9h(i+g+7.1),q2=g9h(i+g+23.9);if(k==2&&q2>.46)continue;float th=1.;if(pb<.96){th=smoothstep(0.,.13,pb*1.15-g9h(i+g+41.3));if(th<.05)continue;}vec2 d=f-g-vec2(g9h(i+g),g9h(i+g+19.7))*.62-.19;float an=q*6.28,ca=cos(an),sa=sin(an);vec2 e=vec2(d.x*ca+d.y*sa,(d.y*ca-d.x*sa)*(1.08+.5*q2));e+=e.yx*e.x*.35*(q-.5);
    float R=(.40+.22*q2)*th,l=length(e)/R;l=mix(l,pow(pow(abs(e.x)/R,3.)+pow(abs(e.y)/R,3.),.333),.45);if(l<bd){bd=l;bv=d/R;id=fract(q*5.7+q2);}}
-  float in1=(1.-smoothstep(.93,1.03,bd))*on;if(in1>.01){float h=sqrt(max(0.,1.-min(bd*bd,1.)));vec3 n=normalize(vec3(bv.x+(tx.r-.5)*.35,.22+h,bv.y+(tx.g-.5)*.35));
+  float in1=(1.-smoothstep(.93,1.03,bd))*on;if(bd<1.4)o*=mix(1.,.40,(1.-smoothstep(1.,1.4,bd))*on);/* the gap is dark right up to the stone: left light under its edge, every stone had a thin pale rim (1 Jan 2027) */if(in1>.01){float h=sqrt(max(0.,1.-min(bd*bd,1.)));vec3 n=normalize(vec3(bv.x+(tx.r-.5)*.35,.22+h,bv.y+(tx.g-.5)*.35));
    vec3 c=mix(vec3(.058,.058,.060),vec3(.140,.136,.132),id*id);c=mix(c,vec3(.142,.098,.076),step(.93,fract(id*17.3))*.62);c=mix(c,vec3(.215,.205,.188),step(.95,fract(id*31.1))*.7);
-   c*=(.62+.75*tx.b)*(.86+.28*g9n(w.xz*120.+id*31.)*nr+.0);float lt=clamp(dot(n,L116Ld)/max(L116Ld.y,.26),0.,1.9);c*=mix(.58+.42*h,.26+.74*lt,L116S)*(.38+.62*smoothstep(0.,.55,h));o=mix(o,c,in1);}
-  else o*=mix(1.,.40,(1.-smoothstep(1.,1.4,bd))*on);}
+   c*=(.62+.75*tx.b)*(.86+.28*g9n(w.xz*120.+id*31.)*nr+.0);float lt=clamp(dot(n,L116Ld)/max(L116Ld.y,.26),0.,1.9);c*=mix(.58+.42*h,.26+.74*lt,L116S)*(.38+.62*smoothstep(0.,.55,h));o=mix(o,c,in1);}}
  return o;}
 /* cliffs. [S] Los Gigantes: thin lava flows laid one over another, dipping about 5 to 15 degrees toward the sea, cut by upright
    dykes. [G] Each flow is a hard band standing proud over a crumbling one, and a few of the crumbling ones are baked red.
    The bands go into the light as well as the colour, so a ledge catches the sun and shades what is under it. rk16 runs before the sun is
    worked out (g119Relink puts it there) and leaves the colour, the share of rock and the openness for ground() */
-vec3 gRk=vec3(.2);float gSv=0.,gRkA=0.,gRkAO=1.,gWet=0.,gDf=0.,gNy=1.,gBr=0.;/* gNy how level the ground lies, gBr how much rock the map has there (055zzzzzzw stands no blades where that is over .43, and the ground has to say so) */
+vec3 gRk=vec3(.2);float gSv=0.,gCv=0.,gRkA=0.,gRkAO=1.,gWet=0.,gDf=0.,gNy=1.,gBr=0.;/* gNy how level the ground lies, gBr how much rock the map has there (055zzzzzzw stands no blades where that is over .43, and the ground has to say so) */
 /* is it carved rock here or the ground's own paint: its corners say 1 or 0, between two that differ noise draws the line */
 float g9sk(G9Q vec3 w){float a=vG.w;if(a<.02||a>.98)return a;G9Q vec2 p=w.xz+w.y*.7;return clamp(a+((g9n(p*2.9+3.)-.5)*.9+(g9n(p*9.7+9.)-.5)*.45)*min(1.,4.*a*(1.-a)),0.,1.);}
 vec3 rkCliff(G9Q vec3 w,vec3 N,float sea){vec3 an=sfW(N),b1,b2;vec4 t1=sfR3(w*vec3(.083,.06,.083),an,b1),t2=sfR3(w*.37+vec3(.31,.17,.53),an,b2);
@@ -630,8 +655,9 @@ vec3 rkCliff(G9Q vec3 w,vec3 N,float sea){vec3 an=sfW(N),b1,b2;vec4 t1=sfR3(w*ve
  gRkAO=mix(mix(.72,1.,hard),1.,dyke)*mix(.68,1.,t1.a)*mix(.72,1.,t2.a);gRk=c;return n;}
 ${W === "vP" ? "void rk16(inout vec3 n){gRkAO=1.;gRkA=step(.5,vG.w);if(gRkA>.5)n=rkCliff(vP,n,uG9Sea);}" : `void rk16(inout vec3 n){gRkA=0.;gRkAO=1.;gNy=n.y;if(uG9On<.5||vUV.x>-.5)return;float cl=step(.5,g9sk(vL116W));
  /* carved rock (055zzzzzl) beside a beach: sand drifts up over what of it lies flat enough to hold it. [S] Dry sand comes to rest at about 34 degrees. Its flat foot was bare rock to the last triangle, and the beach ended in black teeth (31 Dec 2026) */
- if(cl>.5){G9Q vec2 p=vL116W.xz;vec2 jq=p+(vec2(g9n(p*.62),g9n(p*.62+17.3))-.5)*1.3;gSv=smoothstep(.36,.60,texture2D(uG9A,jq/float(SXF)).g+(g9n(p*3.1+9.)-.5)*.3)*smoothstep(.60,.80,sqrt(max(0.,1.-vG.x*vG.x))+(g9n(p*1.9+4.)-.5)*.5+(g9n(p*7.+14.)-.5)*.24);/* by the slope of the corners, not by n: that one is the flat triangle's, and the sand ended along its edges */cl=1.-gSv;}
- gRkA=max(cl,(1.-smoothstep(.55,.76,n.y))*(1.-gSv));if(gRkA<.01)return;
+ if(cl>.5){G9Q vec2 p=vL116W.xz;vec2 jq=p+(vec2(g9n(p*.62),g9n(p*.62+17.3))-.5)*1.3;vec4 sA=texture2D(uG9A,jq/float(SXF));float lvl=sqrt(max(0.,1.-vG.x*vG.x))+(g9n(p*1.9+4.)-.5)*.34+(g9n(p*7.+14.)-.5)*.20,en=(g9n(p*3.1+9.)-.5)*.3;gSv=smoothstep(.36,.60,sA.g+en)*smoothstep(.66,.84,lvl);/* by the slope of the corners, not by n: that one is the flat triangle's, and the sand ended along its edges */G9Q vec2 pv=p+vL116W.y*vec2(.7,.5);float stl=smoothstep(.40,.62,n.y+(g9n(pv*2.3+4.)-.5)*.30+(g9n(pv*8.+14.)-.5)*.16);gSv*=stl;/* but dry sand slides at 34 degrees and round stones at 40: none of either on a face that stands (they climbed the pillars, 1 Jan 2027) */gCv=sA.b<.05?0.:smoothstep(.22,.55,sA.b+en)*smoothstep(.72,.92,lvl)*stl*(1.-gSv);/* and cinders: they lie on every ledge of the rock that stands among them, as long as it is flatter than they slide (1 Jan 2027: the rock ended against them like cut paper) */cl=1.-max(gSv,gCv);}
+ ${typeof L116 !== 'undefined' && L116.der ? "/* soft ground that runs up against carved rock stands nearly upright in its last triangle, but its smoothed slope says level: beach stones and sand climbed the rocks in wedges, and stone was smeared down them. So the face itself is asked (1 Jan 2027) */if(cl<.5){vec3 fN=cross(dFdx(vL116W),dFdy(vL116W));fN*=(fN.y<0.?-1.:1.)/max(length(fN),1e-9);if(fN.y<.94){G9Q vec2 pv=vL116W.xz+vL116W.y*vec2(.7,.5);float sp=(1.-smoothstep(.54,.74,fN.y+(g9n(pv*1.9+4.)-.5)*.22+(g9n(pv*7.+14.)-.5)*.14))*smoothstep(uG9Sea-.3,uG9Sea+.3,vL116W.y);n=normalize(mix(n,fN,sp));gNy=min(gNy,mix(1.,fN.y,sp));cl=sp;}}" : ""}
+ gRkA=max(cl,(1.-smoothstep(.55,.76,n.y))*(1.-max(gSv,gCv)));if(gRkA<.01)return;
  vec2 q=HN16(vL116W.xz).rg*2.-1.;vec3 nb=vG.w>.5?normalize(n+vec3(q.x,sqrt(max(0.,1.-dot(q,q))),q.y)*.9):n;n=normalize(mix(n,rkCliff(vL116W,nb,uG9Sea),gRkA));}`}
 /* short grass: real blades from the baked turf (055zzzzz), living ones and dead ones side by side. How many are dead follows the
    season and how much of the trade wind's rain reaches the place, in patches. 1.13's sward was noise turned by a changing angle about the far
@@ -705,7 +731,8 @@ vec3 ground(vec3 p,vec2 u){if(uG9On<.5){wornGate16=0.;vec3 c0=ground0(p,u);wornG
  float nr=(1.-smoothstep(16.,46.,vD))*uG9Det;float sea=uG9Sea;float coast=1.-smoothstep(sea+.5,sea+5.,w.y);vec3 c;
  if(w.y<sea-.35&&sk<.5)c=g9bed(w,nr,C);
  else if(sk>.5){vec4 tx=sfR(w.xz*.9);c=gRk;if(A.a>.02)c=mix(c,g9lava(w,nr,0.,0.,tx),A.a*.5);
-  if(gSv>.01){c=mix(c,g9black(w,nr,smoothstep(sea+.6,sea+2.,w.y)),gSv);float pb=B.b>.01?g9pb(w.xz):0.;if(pb*gSv>.02)c=g9pebble(w,nr,tx,c,pb*gSv);}}
+  if(gCv>.01)c=mix(c,g9picon(w,nr,smoothstep(.50,.66,g9f(w.xz*.045)),sfR(w.xz*2.1)),gCv);
+  if(gSv>.01){c=mix(c,g9black(w,nr,smoothstep(sea+.6,sea+2.,w.y)),gSv);float pb=B.b>.01?g9pb(w.xz)*smoothstep(.58,.78,gNy+(g9n(w.xz*2.3+w.y)-.5)*.2):0.;if(pb*gSv>.02)c=g9pebble(w,nr,tx,c,pb*gSv);}}
  else{G9Q vec2 jq=w.xz+vec2(g9n(w.xz*.62)-.5,g9n(w.xz*.62+17.3)-.5)*1.3+vec2(g9n(w.xz*2.7+5.)-.5,g9n(w.xz*2.7+41.)-.5)*.35;float sdW=smoothstep(.38,.62,texture2D(uG9A,jq/float(SXF)).g+(g9n(w.xz*3.1+9.)-.5)*.2+(g9n(w.xz*8.3+23.)-.5)*.16*(.3+.7*nr));
   /* v1.12 every material's edge, not only the sand's, is read through the same jittered lookup and noise: the map is
      one value per block, so read straight its rock, grit, lava and pebble patches ended in lines along the block grid */
@@ -714,9 +741,9 @@ vec3 ground(vec3 p,vec2 u){if(uG9On<.5){wornGate16=0.;vec3 c0=ground0(p,u);wornG
   gBr=Bj.r*(1.-gRkA);c=g9grass(w,nr,B.a)*(1.-.24*(1.-smoothstep(3.2,8.6,vD)));/* near you the blades stand by themselves (055zzzzzzw) and this is what lies in shade between them. Farther off it has to look like the same field: tufts a hand wide, their tips gone to straw */
   {float nd=Bj.g;if(nd>.02&&sk<.5){float ne=smoothstep(.30,.62,nd+(g9n(w.xz*1.7+3.)-.5)*.46+en*.8);if(ne>.01)c=mix(c,g9needle(w,nr),ne);}}
   float rk=max(G9E(Bj.r),k>1.5&&k<2.5?.8:0.);
-  c=mix(c,g9rock(w,nr,coast),rk);c=mix(c,g9picon(w,nr,smoothstep(.3,.9,g9f(w.xz*.05))),G9E(Aj.b));{float lv=G9E(Aj.a);vec4 tx=sfR(w.xz*.9);if(lv>.01)c=mix(c,g9lava(w,nr,C.r,C.a,tx),lv);}
+  c=mix(c,g9rock(w,nr,coast),rk);{float pv=G9E(Aj.b);vec4 tx=sfR(w.xz*2.1);if(pv>.01)c=mix(c,g9picon(w,nr,smoothstep(.50,.66,g9f(w.xz*.045)),tx),pv);}{float lv=G9E(Aj.a);vec4 tx=sfR(w.xz*.9);if(lv>.01)c=mix(c,g9lava(w,nr,C.r,C.a,tx),lv);}
   float hi=smoothstep(sea+.6,sea+2.,w.y);float bk=max(G9E(Aj.r),sdW);c=mix(c,g9black(w,nr,hi),bk*(1.-uG9Gold));c=mix(c,g9gold(w,nr),bk*uG9Gold);{float pb=B.b+Bj.b>.01?g9pb(w.xz):0.;vec4 tx=sfR(w.xz*1.3);if(pb>.02)c=g9pebble(w,nr,tx,c,pb);}
-  if(Cj.g>.02)c=mix(c,mix(g9picon(w,nr,.2),vec3(.06,.05,.045),.35),G9E(Cj.g));}
+  {vec4 tx=sfR(w.xz*2.1+.4);if(Cj.g>.02)c=mix(c,mix(g9picon(w,nr,.12,tx),vec3(.06,.05,.045),.35),G9E(Cj.g));}}
  /* the beach runs on into the sea bed: it used to change to it in a straight line at one height (fix, 23 Dec) */
  if(sk<.5&&w.y>=sea-.35&&w.y<sea+.1)c=mix(g9bed(w,nr,C),c,smoothstep(-.35,.1,w.y-sea+(g9n(w.xz*2.3)-.5)*.2));
  /* steep ground is the same rock as the cliffs (rk16) */
@@ -756,7 +783,8 @@ function g119Relink() {
     put('vec3 hem116=mix(uL116G,uL116F,up116);', 'vec3 hem116=mix(uL116G,uL116F,up116)*ao116;');
     put('L116P=l116pts(vL116W,n116);', 'L116A*=ao116;l116Up=mix(.06,.2,smoothstep(.5,.9,n116.y));L116P=l116pts(vL116W,n116)*mix(1.6,.45,smoothstep(.3,.85,vL.x*uSkyLevel));');
     put('vec4 t=vUV.x<-.5?vec4(ground(vP,vUV),1.):texture2D(uTex,vUV);', 'gDf=vD;vec4 t=vUV.x<-.5?vec4(ground(vP,vUV),1.):texture2D(uTex,vUV);if(vUV.x<-.5&&uWx.z>.02)t.rgb=pud16(t.rgb,vP);if(vUV.x<-.5&&gWet>.01&&uL116Rf<.5){vec3 Vw=normalize(uCamF-vP);vec4 rs=sfS(vP.xz*.83);vec2 rn=vec2(g9n(vP.xz*2.3),g9n(vP.xz*2.3+9.))-.5+(rs.rg*2.-1.)*.35;vec3 mir=uFogCol;if(uL116RfOn>.5){vec2 ru=gl_FragCoord.xy*uL116RfPx;ru.y=1.-ru.y;ru+=vec2(rn.x*.012,abs(rn.y)*.03+.006);mir=(texture2D(uL116RfT,clamp(ru,.002,.998)).rgb*1.2+texture2D(uL116RfT,clamp(ru+vec2(.003,.018),.002,.998)).rgb+texture2D(uL116RfT,clamp(ru+vec2(-.003,.045),.002,.998)).rgb*.8)/3.;}if(gPud>.01)mir=mix(mir,sky16(Vw,vP),gPud);L116R=vec4(mir,gWet*(mix(.02,.075,gPud)+.9*pow(1.-min(1.,max(Vw.y,0.)+.055),mix(5.,3.4,gPud))));L116Sp=uL116C*pow(max(dot(normalize(vec3(rn.x*.2,1.,rn.y*.2)),normalize(Vw+L116Ld)),0.),120.)*gWet*L116S*(.15+1.1*smoothstep(.4,.7,rs.b));}');
-    put('vec3 c=post(t.rgb*lit,vD);', 'vec3 c=post(t.rgb*lit,gDf);'); }
+    put('vec3 c=post(t.rgb*lit,vD);', sea16 ? 'vec3 c=far16(post(t.rgb*lit,gDf),gDf);' : 'vec3 c=post(t.rgb*lit,gDf);');
+    f2 = f2.replace(/gl_FragColor=vec4\(c,[^;]*g9wa\(\)[^;]*;/, m => m + 'if(uL116Rf>.5&&vUV.x<-.5)gl_FragColor.a=min(.996,vD/255.);'); /* the land in the water's mirror picture says how far off it stands (055zzzzz2) */ }
   /* flat water seen from above is the living sea's to draw (055zzzzz2); the lines after this stay for waterfalls, under water and the reflection pass */
   if (sea16) { const a = 'if(uCut<.01&&vUV.x>-.5){if(uCanoeDry>.5){', i = f2.lastIndexOf(a), e = i < 0 ? -1 : f2.indexOf('discard;}', i); if (e < 0) G119.miss.push('sea16'); else { const hull = f2.slice(i + 'if(uCut<.01&&vUV.x>-.5){'.length, e + 'discard;}'.length);
     f2 = f2.slice(0, i) + 'if(uCut<.01&&vUV.x>-.5&&uG9On>.5&&uG9S.x>.001&&uL116Rf<.5&&uCamF.y>vP.y+uG9S.w+.02&&(uSrfG.w>.5||abs(normalize(cross(dFdx(vP),dFdy(vP))).y)>.6)){' + hull + 'if(vP.y>uClip.w&&distance(vP.xz,uClip.xy)<uClip.z)discard;g9water(max(L116K*(vL.x*uSkyLevel),L116A*uAmb)+L116B*(vL.y*vL.y*1.25)+L116P);if(uDbgP>.5)gl_FragColor=vec4(fract(vP.x/256.),fract(vP.z/256.),vP.y/64.,1.);return;}' + f2.slice(i); } }

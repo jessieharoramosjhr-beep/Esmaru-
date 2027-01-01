@@ -34,3 +34,7 @@ For the village spring (`source/main/055zzzzzzzzi-spring.js`, `HH.spring16`), 30
 
 ## Not found
 How the islanders lined or kept a village spring; how much a small spring gives; what colour the films on Canary basalt are, from a source. No picture was found that could be opened from here.
+
+## In the Build Book (1 Jan 2027)
+
+A spring can be set down from the Build Book, tab Village Services, beside the well (`HH.yardBook16`, `source/main/055zzzzzzzzt3-yard-book.js`): the village's own spring, as a well to everything in the game that asks for water. [G]: it is refused in the sand and within two blocks of the height of the sea, because what comes out there is salt, and within nine metres of other water.

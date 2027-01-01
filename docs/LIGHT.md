@@ -71,6 +71,12 @@ extremely photo realistic on the water".
 - **Water.** Fires and lamps draw a broken path on it. Waves leaning toward you against a low sun glow green. Nets of light move over a shallow bed.
 
 - **One haze.** Homes, walls, stones, trees and people fade at the same distances as the ground they stand on.
+- **Far land is darker than the sky over it (1 Jan 2027).** On a clear day land no longer fades to the pale of the horizon but to a bluer, darker haze (`l116fog` in 031, for what goes through `post()`): with the dark sea behind it, it stood there like a
+  white cut-out. How much comes from the sky itself (`uL116ST`, overhead against the horizon): under a grey lid, in fog and in dust both are one colour and nothing changes. **[G]** from photographs of ridges on the islands; no figure for haze there was found.
+- **Evening mist from a height (1 Jan 2027).** The ground mist of 014 is a layer a few metres thick at the village's height. Seen from above it was reckoned over the whole line of sight down to the sea, so at sundown shore and water lay under an orange soup. Now only the part of the line that runs in the layer counts (`pl`). It also counted everything lower than the village as deep in the mist, so the whole shore drowned every evening and morning; from 1 m to 9 m below the layer's foot it now thins to a sixth, as the breeze off the sea would do it [G]. Seen from the beach it hangs as a band along the slope.
+- **The sea from a height (1 Jan 2027).** The floor sheet of the open sea (038 `seaFloor`) shows its colour only under water or within 45 m; elsewhere it gives its depth alone. Shelf and wind shelter run out 30 m before the island's square border (055zzzzz2 `out16`), so teal goes over into deep blue as at a real drop-off.
+- **The sea mirrors only what stands behind it (1 Jan 2027).** The mirror picture's fourth number is how far off a thing stands (leaves 055zzzzz5, ground 038; 1 for the sky). Water farther away than the thing leaves it out (055zzzzz2): the open sea was full of dark specks of the
+  tree that stood on the beach in front of it. Whoever adds a new shader that is drawn in the mirror picture should write `uL116Rf>.5 ? min(.996, distance/255.) : 1.` as its alpha; without it the thing counts as far away, which is how it was before.
 - **Under plants.** Crowns and bushes keep some sky off the ground below them, and green light comes through the leaves (docs/PLANTS.md, "Light, shadow, weight and water").
 
 ## What it costs
@@ -117,6 +123,13 @@ its own, noon at any hour and in any cave, so it shone beside the black hand. Pe
 | Cost for one person | .1 millionth of a second | about 1 |
 
 **Gap:** a house built by the player has corners, and its light is as coarse as its squares (.2 in 5 cm at the worst place found).
+
+## Two mistakes in who gets the shade (1 Jan 2027, work sheet row 99)
+- **People on the old body stood in full sun in every shade, from 24 Dec 2026 on.** The shade is written into every shader whose last line is `gl_Position=uVP*...` (`031`). That day the old body got a condition in front of it, to
+  put away the parts that are covered, so the line no longer fitted and nobody noticed: a dead man shone at a cave mouth. `031` now reads past such a condition. **Whoever changes the line that sets `gl_Position` looks at the thing
+  once in the shade of a cliff by day.**
+- **A dark band with black patches, eight metres wide, lay on the sea along the whole south edge.** The table of the shade ends at the island's last row, and the rows of the fires lie right under it; the sea beyond the edge read those.
+  The reading now stops at the island's last row (`L116ZE`).
 
 ## The clouds (31 Dec 2026)
 Until today the sky had twenty-two smooth lenses about sixty metres up, just over the pines, and scraps of the cloud sea (039) that showed as three or four stripes from below.

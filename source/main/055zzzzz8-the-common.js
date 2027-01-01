@@ -106,8 +106,8 @@ void main(){vec3 V=normalize(uCam-vW);if(vK>.5){float x=vK-1.5,y=vL.y*7.+uT*5.5,
     CEM63.dirty = true; syncCemetery63(); worldVer++;
   }
   function list() {
-    if (C.ver === worldVer) return C.list; C.ver = worldVer; C.list.length = 0; let sp = null; const h = town.hall;
-    for (const p of props) { if ((p.tid === 'hall' || p.tid === 'bonfire') && p.t.parts.length) C.list.push(p); if (p.tid === 'well' && h && campaignOn70() && Math.hypot(p.cx - h.cx, p.cz - h.cz) < 18 && (!sp || p.id < sp.id)) sp = p; }
+    if (C.ver === worldVer) return C.list; C.ver = worldVer; C.list.length = 0; let sp = null; const h = town.hall, Y = HH.yardBook16;
+    for (const p of props) { if ((p.tid === 'hall' || p.tid === 'bonfire') && p.t.parts.length) C.list.push(p); if (p.tid === 'well' && Y && Y.springOf && Y.springOf(p) !== null) { /* laid from the Build Book (055zzzzzzzzt3) */ p.t = SPRING; p.yaw16 = Y.springOf(p); C.list.push(p); continue; } if (p.tid === 'well' && h && campaignOn70() && Math.hypot(p.cx - h.cx, p.cz - h.cz) < 18 && (!sp || p.id < sp.id)) sp = p; }
     if (sp) { sp.t = SPRING; if (sp.yaw16 === undefined) sp.yaw16 = Math.atan2(h.cx - sp.cx, h.cz - sp.cz); C.list.push(sp); }
     for (const p of C.list) { p._sun16 = sunFrac(Math.floor(p.cx), p.y + 2, Math.floor(p.cz)); p._bl16 = blight[IDX(clamp(Math.floor(p.cx), 0, SX - 1), clamp(p.y, 0, SY - 1), clamp(Math.floor(p.cz), 0, SZ - 1))] / 10; } return C.list;
   }

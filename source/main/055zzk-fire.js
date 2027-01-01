@@ -189,7 +189,7 @@ const FIRE16 = (() => {
         const top = typeof topAny !== 'undefined' ? topAny[x + z * SX] : groundY(x, z), gy = groundY(x, z), crown = top - gy > 2 && world[IDX(x, top, z)] === BID.leaves;
         if (crown) add(wid(i, j), x + .5, top - .5, z + .5, 1.6, 'sheet', 1500 * h, h); else add(wid(i, j), x + .5, gy + 1, z + .5, .8, 'sheet', 380 * h, h); } }
     for (const p of BB) { const f = p._fl16, dx = f.x - cx0, dz = f.z - cz0; if (dx * dx + dz * dz > 90 * 90) continue; add(p._fb16 || (p._fb16 = 'bburn' + p.victim), f.x, f.y, f.z, .45, 'body', 70, Math.min(1, (bodyFire.get(p.victim) || 0) / 8), 0, 0, f); }
-    if (P.brand16 > 0 && !bmOn && !IN.on) { const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw), T = typeof TORCH16 !== 'undefined' ? TORCH16.flame() : null, sd = T ? T.side * .22 : .22, fy = T ? T.y : 1.25; /* a torch (055zzz2) burns in the left hand, high when raised */ add('brand16', P.x + fx * .45 + Math.cos(P.yaw) * sd, P.y + fy, P.z + fz * .45 - Math.sin(P.yaw) * sd, .2, 'torch'); }
+    if (P.brand16 > 0 && !bmOn && !IN.on) { const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw), T = typeof TORCH16 !== 'undefined' ? TORCH16.flame() : null, sd = T ? T.side * .22 : .22, fy = T ? T.y : 1.25; /* a torch (055zzz2) burns in the left hand, high when raised */ if (T && T.at) add('brand16', T.at[0], T.at[1], T.at[2], .2, 'torch'); else add('brand16', P.x + fx * .45 + Math.cos(P.yaw) * sd, P.y + fy, P.z + fz * .45 - Math.sin(P.yaw) * sd, .2, 'torch'); }
   }
 
   /* ---------- 7. arson ---------- */
@@ -205,7 +205,9 @@ const FIRE16 = (() => {
     if (W.length) { try { npcSay(W[0], ['Fire! FIRE! They set it alight!', 'Stop them! The fire!', 'Water — bring water!'][(R() * 3) | 0], 3200); } catch (_) {} try { crier('Someone set fire to ' + what + '. ' + (W.length > 1 ? W.length + ' saw it.' : 'One saw it.'), W[0].v.name); } catch (_) {} }
     try { if (lot && typeof deed72 === 'function') deed72('take80', -12, 'You set fire to ' + what + '.', { x, z }); } catch (_) {}
   }
-  function targetInFront() {
+  /* under the ground nothing that stands on it can be reached: in the hall by the river the button offered to set fire to the grass ten metres overhead (1 Jan 2027) */
+  const below = () => P.y < (terrainHeights[Math.floor(P.x) + Math.floor(P.z) * SX] || 0) - 3;
+  function targetInFront() { if (below()) return null;
     const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw);
     for (const d of [1.5, 2.5, 3.5]) { const x = Math.floor(P.x + fx * d), z = Math.floor(P.z + fz * d); if (x < 0 || z < 0 || x >= SX || z >= SZ) continue; const l = lotAt[x + z * SX] && lotOf(lotAt[x + z * SX]);
       if (l && l.state === 'done') return { kind: 'house', lot: l, name: l.name || 'the house', x, z }; }
@@ -217,7 +219,7 @@ const FIRE16 = (() => {
   function houseHere() {
     try { const p = typeof tgt !== 'undefined' && tgt && tgt.prop; if (p && p.lot) { const l = lotOf(p.lot); if (l && l.state === 'done') return l; } } catch (_) {}
     const t = targetInFront(); if (t && t.kind === 'house') return t.lot;
-    try { const d = props.find(p => p.tid === 'housedoor' && p.lot && Math.hypot(p.cx - P.x, p.cz - P.z) < 2.2); if (d) { const l = lotOf(d.lot); if (l && l.state === 'done') return l; } } catch (_) {}
+    try { const d = props.find(p => p.tid === 'housedoor' && p.lot && Math.abs(p.y - P.y) < 3 && Math.hypot(p.cx - P.x, p.cz - P.z) < 2.2); if (d) { const l = lotOf(d.lot); if (l && l.state === 'done') return l; } } catch (_) {}
     return null;
   }
   function thatchOdds(l) { const y = Math.floor(l.y || P.y); return clamp(odds(playerSkill(), Math.floor(P.x), y, Math.floor(P.z), PB.wet) + .25, .02, .97); }
@@ -381,7 +383,7 @@ const FIRE16 = (() => {
         else if (sticks >= 1) { const [x, y, z] = cellXYZ(ci), p = odds(playerSkill(), x, y, z, PB.wet); a.unshift({ n: 'Light the fire — ' + oddsWord(p) + ' (' + Math.round(p * 100) + '%)' + oddsWhy(), ic: '', fn: () => relightBlock(ci) }); } }
       else if (sticks >= 3 && !(P.brand16 > 0)) { const s = groundSpot(); if (s) { const p = odds(playerSkill(), s.x, s.y, s.z, PB.wet), cold = PB.stage === 'cold' || PB.stage === 'umbles' || PB.stage === 'severe';
           const act = { n: 'Light a fire here — ' + oddsWord(p) + ' (' + Math.round(p * 100) + '%)' + oddsWhy(), ic: '', fn: lightHere }; if (cold) a.unshift(act); else a.push(act); } }
-      if (ci < 0) { const near = props.find(p => p.t && p.t.emit > 0 && WARM_IDS.has(p.tid) && Math.hypot(p.cx - P.x, p.cz - P.z) - Math.max(p.W || 1, p.D || 1) / 2 < 2.2); /* from the edge of the fire, so a big bonfire counts from its rim */ if (near && sticks >= 1 && !(P.brand16 > 0)) a.push({ n: 'Take a burning brand', ic: '', fn: takeBrand }); }
+      if (ci < 0) { const near = props.find(p => p.t && p.t.emit > 0 && WARM_IDS.has(p.tid) && Math.abs(p.y - P.y) < 4 && Math.hypot(p.cx - P.x, p.cz - P.z) - Math.max(p.W || 1, p.D || 1) / 2 < 2.2); /* from the edge of the fire, so a big bonfire counts from its rim */ if (near && sticks >= 1 && !(P.brand16 > 0)) a.push({ n: 'Take a burning brand', ic: '', fn: takeBrand }); }
       if (P.brand16 > 0) { const t = targetInFront(); if (t) a.push({ n: 'Set fire to ' + t.name, ic: '', fn: () => setAlight(t) }); }
       /* a house: setting it alight is always one of its options (Jessie). A brand does it at once; sticks for tinder
          mean striking a light into the thatch, with the odds shown first [G: dry thatch catches readily, rain and damp

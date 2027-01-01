@@ -1,5 +1,5 @@
 # North-west river · row 101
-**Review on [PR 20](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/20)** · gameplay/northwest-river integrates 5b9f9cd0. [Before and after views](../qa/nw-river/README.md). [Second survey and controller route](../qa/nw-river/walk/README.md). Row 100 now belongs to the village tube. No release tag or main push.
+**Review on [PR 20](https://github.com/jessieharoramosjhr-beep/Esmaru-/pull/20)** · gameplay/northwest-river integrates e2652128. [Before and after views](../qa/nw-river/README.md). [Second survey and controller route](../qa/nw-river/walk/README.md). Row 100 now belongs to the village tube. No release tag or main push.
 
 2026-12-31 23:04 UTC · Reconciled with c489c4c. Row 99 now belongs to parts 9 and 10. Studio launch retried with acorn and system Chromium. Checking fords and the river head against the spring and shore passes next.
 
@@ -77,3 +77,5 @@ The first lower-tube probe ran into the flooded section. Its centreline descends
 The captures came from the open Studio on this branch with changes loaded in place. The integrated main bundle was rebuilt and syntax-checked separately. A full playthrough, physical controller, listening test and phone frame profile are outstanding. No release.
 
 2027-01-01 18:06 UTC · All 42 screenshots captured and the offline gallery assembled. Resumed after the environment restarted. Reconcile cave changes with 1.14.98 on main and recheck.
+
+2027-01-01 18:10 UTC · Review on branch. Integrated 1.14.98. Rechecking the shared water, light, wildlife and dry route in Studio before retiring the earlier spring treatment.

@@ -11,17 +11,26 @@ Branch `claude/relaxed-ritchie-hf9qis`, always the same as `main` after a push. 
 | The plants in the Build Book, planted by hand | `055zzzzzzzzk8-plant-book.js` | `plant-book` |
 | Real stones to pick up among the painted ones; picking up, turning over and throwing each by its own button | `055zzzzzzzzd-loose-things.js`, `055zzzzzzzze-throwing.js` | `loose-things`, `throwing` |
 | Turnstones | `055zzzzzzzzt-turnstones.js` | `turnstones` |
+| Dragon trees dark over pale stems, dark from beneath, the dead ones bare with broken arms | `055zzzzzzzzc` `others()`, `055zzzzz5` `un16`, `055zzzzzzzzk6` | `dragon-tree`, `clouds` |
+| Haze over far land, evening mist from a height, no pale square and no line in the sea, no mirrored specks | `031` `l116fog`, `014` `pl`, `038` `seaFloor`, `055zzzzz2`, [LIGHT.md](LIGHT.md) | pictures `h1-high`, `v1`, `m1`: no test of its own yet |
 | The trade wind's clouds; grey under a closed sky; the cloud of the heights only near the ground it hangs on | `055zzzzzzzzk7-clouds.js`, `039` line 193, [LIGHT.md](LIGHT.md) | `clouds` |
+| Orchil on its rock: crusted basalt that stays and stops a body, brown beards out of the sun and over the spray; scraped with Y, back after two years, bought by the shop | `055zzzzzzzzk9-orchil.js`, `uStone16` 25 in `055zzzzzzzzk4`, [ORCHIL](research/ORCHIL.md) | `orchil` |
+| Beach stones and sand no longer climb rocks in upright wedges; old lava made again; the gaps between painted stones dark | `038` `rk16`, `g9lava`, `g9pebble`, [SHORE.md](SHORE.md) | pictures |
 | Ledges without knife edges, feet on the rock one sees | `038` `g9sk`, `055zzzzzl-crags.js` | `feet-on-rock` |
 
 ## Still open, worst first
-- `tests/plant-uses.cjs` was red for row 96 on 31 Dec (the first sea lettuce, nothing picked): to be run again.
-- Far tabaibas are white. A square-cut shelf of sand may still stand in places. Black sand close up in low sun looks streaky and brown.
-- Lava rock was not looked at in every light, from afar and on a phone; on a steep corner of her rock the texture is smeared; in the gorge its seams show very near.
-- Painted stones have thin pale rims close up. The birds of `049` in the sky are cubes.
+- A square-cut shelf of sand may still stand in places.
+- Lava rock was not looked at on a phone; in the gorge its seams show very near. On beach stones that lie on a slope the painted ones are drawn out downhill.
+- The birds of `049` in the sky are cubes.
 - Turnstones: the winter breast a little dark and even, pecking tips steeply, the breeding back patchy; their cost on a phone is not measured.
-- Canary alison: the white heads sit under the tips of its leaves and hardly show.
+- From very high up the land beyond 155 m is not drawn: a faint darker rectangle shows there on the sea. Trees thin out from 74 m.
+- `dragon-tree` measured her 21 cm from the wood once (30 is the limit), where she steps over the roots; alone the same part passed.
+- Orchil: no island word yet, nobody makes the dye, and nobody hangs on a rope for it.
 - A hamlet by the sea cave at 11, 152, when row 99's recipe `HH.hamlet16` is there.
+
+## The log, 1 January 2027, 02:05 to 02:43
+02:05 the Build Book live. 02:09 specks over the far sea: the mirror picture took the tree on the beach for something behind the water; alpha is the distance now. 02:17 pale crowns: gain 2.2 and sheen .45 in `055zzzzzzzzc`. 02:19 the dead dragon tree had kept its blades. 02:22 haze.
+02:29 pale square (floor sheet of the open sea), then the straight line (shelf and shelter). 02:36 evening mist. 02:39 dark from beneath. `plant-uses` 25/0, `flowers` 57/0, `shore-plants` 31/0, `her-shore` 7/0, `dragon-tree` 13/1 (walk alone: pass), `clouds` 14/1 (22 where the check wanted more than 22: limit 17 now).
 
 ## The log until 1 January 2027, 01:55
 2027-01-01 00:42 **From row 99 (1 Jan, 00:36), Jessie's words to every agent:** whoever lies in or at a cave follows who lives on the island: until the first settlers' ship lands, mostly Pale Ones eaten by other Pale Ones, in the Originals' clothes, no settlers; settlers only afterwards ([the rule](PALE-FEEDING.md)). **The place claimed: part 2 on [the map](place-map/README.md), round 84, 226.**

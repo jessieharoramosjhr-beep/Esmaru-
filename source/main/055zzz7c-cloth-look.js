@@ -202,7 +202,7 @@ void main(){
   vA=vec4(u,t,(1.-s)*L,P4.w*(.52+.48*aB.w)*mix(.62,1.,smoothstep(0.,.06,s*L)));vB=vec4(2.,aA.z*hw,aA.w,w/hw);}`}
  ${shadow ? '' : 'vD=length(vP-uCam);vec3 q=vP+(uCam-vP)*(min(uNr,vD*.02)/max(vD,.05));gl_Position=uVP*vec4(vP,1.);vec4 z=uVP*vec4(q,1.);gl_Position.z=z.z/z.w*gl_Position.w;'}}`;
   const FS = blood => `${api.ext}precision highp float;
-uniform vec3 uCam,uK0,uK1,uK2,uKi;uniform vec4 uJs,uJe,uJk,uKl,uKb;uniform float uKa;${blood ? 'uniform vec4 uBq;uniform vec3 uJb;' : ''}
+uniform vec3 uCam,uK0,uK1,uK2,uKi;uniform vec4 uJs,uJe,uJk,uKl,uKb,uRag16;uniform float uKa;${blood ? 'uniform vec4 uBq;uniform vec3 uJb;' : ''}
 /* uJk: what it is made of, what its inside is, which way round (1 stems), a band at the top (m). uKl: clothMat's look. uKb: wet, dirt, blood, where the feet are */
 varying vec3 vN,vP;varying float vD;varying vec4 vA,vB;${FOGF}${LS ? LS.glsl : ''}${api.glsl}${blood || ''}
 void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;float kind=uJk.x,oc=clamp(vA.w,0.,1.),seam=9.,edge=vA.z,in_=0.,stem=step(1.5,vB.x);vec2 m,mm;clPig=uK2;
@@ -223,10 +223,15 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
  if(uJk.z>1.5&&stem<.5&&in_<.5){float yq=vA.y*uJs.z-.021-.0012*sin(vA.x*31.),q=yq/.0044,w=abs(q);if(w<1.){float tw=sin((mm.x+yq*.9)*900.);al=clCord*(.72+.34*tw)*(1.-.45*smoothstep(.6,1.,w));b=vec2(tw*.22,-q*.95);ro=.62;cav=.25*smoothstep(.5,1.,w);}else al*=1.-.55*(1.-smoothstep(1.,2.2,w))*(yq>0.?1.:.6);}
  if(stem>.5){   /* a few stems to a ribbon, each with an end of its own; a lock of fleece runs out in hairs */
   float n=floor(vB.y/.0042+vB.z*9.),e=vA.z-clH(vec2(n,vB.z*91.))*.045*step(2.5,kind);a*=smoothstep(-.002,.004,e);if(kind>1.5&&kind<2.5){float q=clN(vec2(vB.y*1500.,vA.y*24.+vB.z*70.));al*=.90+.20*vB.z;a*=smoothstep(.0,.30,vA.z/.036-q*1.5+.10);}else al*=.80+.42*clH(vec2(n,vB.z*57.+3.));if(kind<1.5){float q=clN(vec2(vB.y*900.,vA.y*60.+vB.z*70.));a*=smoothstep(.0,.35,vA.z/.05-q*.9+.12);}a*=clamp(vB.w*1.4,.25,1.);}
+ /* the Pale (055zzzzzzze; x how torn, y how dirty, z how much blood, w whose): the lower half hangs in strips of every length, stems have fallen out; what covers the hips holds */
+ if(uRag16.x>.001){float uu=vA.x*uJs.y,yy=stem>.5?vA.y:vA.y*uJs.z,c0=clN(vec2(uu*9.+uRag16.w*31.,2.3)),c1=clN(vec2(uu*41.+uRag16.w*17.,7.1)),en=uJs.z*(1.12-uRag16.x*(.26+.62*c0*c0+.30*c1*c0)),fr=clN(vec2(uu*420.,yy*16.));
+  a*=smoothstep(-.012,.010,en-yy+(fr-.5)*.05);if(stem>.5)a*=step(uRag16.x*.34*smoothstep(.0,.3,yy/uJs.z),fract(vB.z*7.31+c1*.25));else{float lo=smoothstep(.30,.62,yy/uJs.z),sl=clN(vec2(uu*26.+uRag16.w*5.,yy*2.4))*.62+clN(vec2(uu*90.,yy*9.+4.))*.38;a*=smoothstep(-.02,.03,sl-uRag16.x*lo*.44);}}
  a*=uKa;if(a<.42)discard;
  vec3 n=g;${der ? 'lsFrame(vP,mm);n=lsBend(g,b);' : ''}
  float h=vP.y-uKb.w,gr=.5+.5*sin(vP.x*127.+vP.z*47.)*sin(vP.y*139.),di=clamp(uKb.y*(.3+.4*gr)*(.2+.8*(1.-smoothstep(.1,.9,h))),0.,.65),st=clamp(uKb.z*(.35+.45*gr)*smoothstep(.4,.9,h)*(1.-smoothstep(1.4,1.7,h)),0.,.85),wet=uKb.x;
  al=mix(al,al*vec3(.30,.20,.13)+vec3(.0035,.0024,.0016),di);al=mix(al,vec3(.0085,.0003,.0002),st);
+ if(uRag16.y>.001){vec2 dq=vec2(vA.x*uJs.y,stem>.5?vA.y:vA.y*uJs.z);float d0=clN(dq*8.+uRag16.w*13.)*.5+clN(dq*25.+5.)*.3+clN(dq*95.)*.2,k=clamp(uRag16.y*(.46+.5*(1.-smoothstep(.1,1.1,h)))+(d0-.5)*1.0,0.,1.);al=mix(al,vec3(dot(al,vec3(.3,.55,.15)))*vec3(1.12,.98,.80),.5);al=mix(al,al*vec3(.25,.215,.19)+vec3(.0075,.0055,.0040),k*.92);
+  float bd=uRag16.z*(.62*smoothstep(.50,.78,clN(dq*4.3+11.))+.35*smoothstep(.62,1.2,h))-d0*.42;al=mix(al,mix(al*vec3(.42,.20,.14),vec3(.014,.0048,.0034),smoothstep(.10,.32,bd)),smoothstep(.01,.14,bd)*.9);}
  ${blood ? 'if(uBm.x>.5&&uBq.y>.01){float bA=fract(1.-(uBq.x+fract(vA.x+uJb.z)*uBq.y)*.1591549),bR=uJb.x+uJb.y*(stem>.5?vA.y/uJs.z:vA.y);vec3 c=pow(max(al,vec3(0.)),vec3(.4545));c=bmLook(c,vec2(clamp(bA*128.,1.2,126.8),clamp(bR,1.2,206.)),kind<2.5?.48:.42,0.);al=c*c*(c*.2+.8);wet=max(wet,bmWet);}' : ''}
  al*=mix(1.,.46,wet);ro=mix(ro,.42,wet*.85);oc*=1.-cav;lsLight(0.);vec3 l=lsCloth(al,n,v,ro,oc,wet);gl_FragColor=vec4(post(lsOut(l),vD),uKa);}`;
   let prog = null, dprog = null, plain = null;
@@ -510,7 +515,7 @@ void main(){vec3 v=normalize(uCam-vP),g=normalize(vN),ca=uK0,cb=uK1;vec4 lk=uKl;
     const Z = HH.bySize16, pz = Z && Z.on ? Z.point(vp, dist) : 0, lo = low(), plain = pz > 0 && pz > Z.cloth,
       lod = cine ? plain ? pz > Z.sheet ? 2 : 1 : 0 : dist > (lo ? 9 : 17) ? 2 : plain || dist > (lo ? 1.6 : 5.2) || (st.tier || 0) > 0 && dist > 2.4 ? 1 : 0; st.lod16 = lod;   /* in a scene by size alone; outside one never more than there was before */
     const lean = cine && lod === 1 && pz > 0 && pz < Z.stems;   /* on a phone, in a scene, in between: as many stems as close by, each bent in fewer places */
-    LS._pr = pr; gl.useProgram(pr.p); gl.uniformMatrix4fv(u.uVP, false, vp); gl.uniform3f(u.uCam, camEx, camEy, camEz); LS.lamp(u, L); gl.uniform4f(u.uKb, wet, M.dirt, M.blood, y); gl.uniform1f(u.uKa, L.a ?? 1);
+    LS._pr = pr; gl.useProgram(pr.p); gl.uniformMatrix4fv(u.uVP, false, vp); gl.uniform3f(u.uCam, camEx, camEy, camEz); LS.lamp(u, L); gl.uniform4f(u.uKb, wet, M.dirt, M.blood, y); if (u.uRag16) { const q = dn.cann && typeof GARB16 !== 'undefined' && GARB16.rag ? GARB16.rag(dn) : null; if (q) gl.uniform4fv(u.uRag16, q); else gl.uniform4f(u.uRag16, 0, 0, 0, 0); } gl.uniform1f(u.uKa, L.a ?? 1);
     const px = 2 / (Math.hypot(vp[1], vp[5], vp[9]) * (gl.drawingBufferHeight || 720)), bl = gl.isEnabled(gl.BLEND), cull = gl.isEnabled(gl.CULL_FACE), eb = gl.getParameter(gl.ELEMENT_ARRAY_BUFFER_BINDING); if (!bl) gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); if (cull) gl.disable(gl.CULL_FACE);
     api.bind(pr); enableAttrs(a.aA, a.aB);
     const shift = age < 13 && typeof GARB16 !== 'undefined' && !!GARB16.covers && GARB16.covers(dn);   /* a small child's shift reaches the knee: no skirt over it */

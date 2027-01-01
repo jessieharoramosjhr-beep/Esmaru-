@@ -50,7 +50,7 @@ HH.heap16 = (() => {
   /* one to a house that is lived in: round the corner from its door, on the lee side first, where the ground is level and nothing else lies */
   const KEPT = new Map(); let HERE = [];
   K.extra.push((L, AT, free, rise) => {
-    if (!HH.worn16 || !HH.worn16.cells) { M.later = true; return; } M.later = false; M.laid = 0; HERE = []; for (const h of VALE63.structures || []) {
+    if (!HH.worn16 || !HH.worn16.cells) { M.later = true; return; } M.later = false; M.laid = 0; HERE = []; for (const p of L) if (p.tid === 'heap81' && p.t) HERE.push(p); /* laid from the Build Book */ for (const h of VALE63.structures || []) {
       if (!h || h.removed || !h.work81 || !Object.keys(h.work81).length) continue; const key = h.x + ',' + h.z, cx = h.x + MID81 + .5, cz = h.z + MID81 + .5; let p = KEPT.get(key), best = null, bv = 9;
       if (p && AT.some(q => hypot(q[0] - p.cx, q[1] - p.cz) < 1.9)) { KEPT.delete(key); p = null; }   /* the quern of a house can be set down after its heap was: then the heap lies elsewhere */
       if (!p || p.seed !== SEED) for (let i = 0; i < 112; i++) { /* round the corner from the mouth of the way in, at the foot of the bank and beyond the jars that stand by the door (055zzzzzzzzd), never on a way that feet have made: 20 to 98 degrees from the door, 7.6 to 9.4 m from the middle */

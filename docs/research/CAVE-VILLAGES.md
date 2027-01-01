@@ -17,11 +17,22 @@ For every agent who works on a cave. Who builds round which one: row 99 of the [
 
 ## What the villages are, in the game [G]
 
-- **Few houses, close together:** three to six round a mouth, and low rings of stone for goats beside them, as at Icod.
+- **Few houses, close together:** three round a mouth, four where two mouths share a village, 15 m and more from middle to middle. Where there is no level ground for three within 64 m there is no village: two houses alone read as leftovers.
 - **The cave was the best house.** The huts stand so that one sees the mouth from every door, and a worn path runs from each to it.
 - **Who lived there: Originals.** The caves' people are the ancestors, and most of them are Pale by now (Jessie's plan of 16 December, [CAVES-PLAN.md](../CAVES-PLAN.md)). That is why so many Pale are at the mouths: they never left home. So when the story begins the villages are mostly empty. Roofs have gone first, then walls ([the order of decay](HOUSES-OUTSIDE.md#what-is-known)). One or two are still kept up by those Pale who remember. **This is our reading; Jessie has not said who lives there.**
+  The game's own record in Lisuna's village (011, "Valle de la Ceniza") says it almost in so many words: "We marked the sick houses. At dusk, the missing stood outside their own doors."
 - **No settlers' house** before the settlers' ship.
 - **The same hand as Lisuna's village:** the build book's "Island Round House", with what stands round houses there. Nothing of a second kind.
+
+## How it is built (1 January 2027)
+
+`HH.hamlet16`, `source/main/055zzzzzzzzk9-hamlets.js`, for every cave mouth of the island, sea caves and time caves included, once when a new story begins (64 to 150 ms). In each village one house is whole and furnished, one has half its roof, the others are walls without one. They are houses of the same recipe as the three on Lisuna's way home (`HH.fourDoors16.kit`), so the rooms, the turf, the light and the collision know them. They are in the save (about 25 letters a house); a game begun before them has none.
+
+Test: `node tests/cave-villages.cjs`, all good on the islands 905357006 (17 houses in five places), 774020238 (13) and 513465036 (9, and three mouths without room). Pictures: `qa/cave-villages/`.
+
+**Found on the way:** a time cave whose mouth had one twig of a tree over it was left closed for the whole game (`tcCheck112` in `054i`); leaves are cleared now like earth.
+
+Not built yet: the low rings for goats, and worn paths from the doors to the mouth.
 
 ## Gaps
 

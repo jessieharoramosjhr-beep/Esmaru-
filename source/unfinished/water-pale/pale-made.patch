@@ -1,0 +1,23 @@
+diff --git a/source/main/055zzzzzzze-pale-made.js b/source/main/055zzzzzzze-pale-made.js
+index e5b71d81..2f283b4a 100644
+--- a/source/main/055zzzzzzze-pale-made.js
++++ b/source/main/055zzzzzzze-pale-made.js
+@@ -113,7 +113,8 @@ const PALEMADE16 = (() => {
+   /* how pale: a measure of the person's own dark, cooled. The darkest go to a grey-brown ash, the lightest come near to Aulinai (.468 .392 .342 in light) and nobody is white */
+   const LUM = t => t[0] * .25 + t[1] * .60 + t[2] * .15, ASH = [1.165, .985, .785];
+   api.pale = (t, out) => { const a = LUM(t) || .1, L = .085 + .92 * Math.pow(a, .86); out = out || [0, 0, 0]; for (let i = 0; i < 3; i++) out[i] = L * ASH[i] * (.80 + .20 * (t[i] / a) / [1.62, .82, .42][i]); return out; };
+-  const state = r => { const d = r.dn, rn = rng((d.face16.seed || 1) ^ 0x6A09E667), t = d.pale16 && d.pale16.t || 'feral', fed = t === 'feral' ? .22 + .5 * rn() : t === 'speaking' ? .55 + .45 * rn() : .35 + .3 * rn(); return { fed, dirt: t === 'feral' ? .55 + .45 * rn() : t === 'speaking' ? .30 + .3 * rn() : .15 + .2 * rn(), vein: t === 'feral' ? 1.5 : t === 'speaking' ? 1.15 : .8, marble: .5 + .6 * rn(), side: rn() < .5 ? -1 : 1, liv: .35 + .75 * rn(), eye: t === 'feral' ? 1.05 : .72, cloud: .45 + .4 * rn() }; };
++  const state = r => { const d = r.dn, rn = rng((d.face16.seed || 1) ^ 0x6A09E667), t = d.pale16 && d.pale16.t || 'feral', fed = t === 'feral' ? .22 + .5 * rn() : t === 'speaking' ? .55 + .45 * rn() : .35 + .3 * rn(); const q = { fed, dirt: t === 'feral' ? .55 + .45 * rn() : t === 'speaking' ? .30 + .3 * rn() : .15 + .2 * rn(), vein: t === 'feral' ? 1.5 : t === 'speaking' ? 1.15 : .8, marble: .5 + .6 * rn(), side: rn() < .5 ? -1 : 1, liv: .35 + .75 * rn(), eye: t === 'feral' ? 1.05 : .72, cloud: .45 + .4 * rn() };
++    /* the people of the stream (055zzzzzzzzz): washed every hour for years. No dust, little blood, the skin bleached and thin over its vessels, the eyes white from never having been used */ if (d.pale17 && d.pale17.water) { q.fed *= .35; q.dirt *= .10; q.vein *= 1.25; q.marble *= 1.25; q.liv *= .6; q.cloud = .90; } return q; };
+   api.state = state;
+   MD.lay = function (r, out, k) {
+     if (!r.dn.cann || k.quick) return; const t0 = performance.now(), o = k.one, A = gl.ARRAY_BUFFER, E = gl.ELEMENT_ARRAY_BUFFER, NH = 13471;
+@@ -141,7 +142,7 @@ const PALEMADE16 = (() => {
+   /* a third fewer points of picture than the living: there are many of them, and they keep to the dark */
+   MD.sizeOf = r => r.dn.cann ? small() ? 512 : 1024 : 0;
+   /* hair that nobody combs: dust in it, the shine gone */
+-  MD.tint = (r, h) => { if (!r.dn.cann) return; const dust = [.060, .046, .034]; for (const k of ['root', 'tip']) h[k] = h[k].map((v, i) => v * .72 + dust[i] * (k === 'tip' ? .34 : .16)); if (h.grey) h.grey = h.grey * .58; h.a = h.a.map(v => v * .22); h.b = h.b.map(v => v * .20); h.beard = h.beard.map((v, i) => v * .8 + dust[i] * .12); };
++  MD.tint = (r, h) => { if (!r.dn.cann) return; if (r.dn.pale17 && r.dn.pale17.water) { /* rinsed, and lying flat */ for (const k of ['root', 'tip']) h[k] = h[k].map(v => v * .70); return; } const dust = [.060, .046, .034]; for (const k of ['root', 'tip']) h[k] = h[k].map((v, i) => v * .72 + dust[i] * (k === 'tip' ? .34 : .16)); if (h.grey) h.grey = h.grey * .58; h.a = h.a.map(v => v * .22); h.b = h.b.map(v => v * .20); h.beard = h.beard.map((v, i) => v * .8 + dust[i] * .12); };
+   /* what they died in has been on them ever since (055zzz7d and 055zzz7c draw it): how torn, how dirty, how bloody, whose */
+   const RAG = new WeakMap(); GARB16.rag = dn => { if (!dn.face16) return null; const t = dn.pale16 && dn.pale16.t || 'feral'; let q = RAG.get(dn); if (q && q.t === t) return q.v; const s = state({ dn }), rn = rng((dn.face16.seed || 1) ^ 0x1F83D9AB); q = { t, v: new Float32Array([(t === 'feral' ? .62 : t === 'speaking' ? .36 : .22) + .34 * rn(), .45 + .5 * s.dirt, s.fed * .85, rn()]) }; RAG.set(dn, q); return q.v; };
+   /* and the small things are lost: few still have their string of beads, nobody a shawl laid as it should be */

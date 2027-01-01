@@ -12,6 +12,8 @@ And: "if any of this work could apply to any other part of the shores, even if i
   grains are mostly black and deep red-brown, hardly rounded, weathered out of the rocks round the bay, and only the few white shell grains are round (ULPGC and University of Barcelona beach studies: [1](https://accedacris.ulpgc.es/bitstream/10553/553/1/4542.pdf), [2](https://accedacris.ulpgc.es/bitstream/10553/1328/1/4553.pdf), [3](https://revistes.ub.edu/index.php/ActaGeologica/article/download/2910/3115/3843)). *Read in the search digest of these papers; the papers themselves were not opened.*
 - **[S]** From photographs of western black beaches (iNaturalist open data, seen side by side): dry in full sun it is a *warm dark grey*, about #625c56, not black; wet it is nearly black and shines. Close to, no two grains are alike:
   most are black glass and basalt, some ochre, some red with rust, a few olive green (olivine) and pale (shell). Photos 731940478, 566844347, 115630222, 280342563.
+- **[S]** With the sun low, dry black sand stays even: bumps a hand wide with short, soft shadows, warm grey, no patches (photos 289739436, 731940478). **In the game (1 Jan 2027):** `g9black` lets the low sun work on small bumps (`s3`) and only a third on broad slopes, which the ground has itself;
+  coloured grains are 3 mm like the rest and one in eleven. Before, patches a stride wide went from black to brown, and ochre crumbs of 7 mm made it look like gravel.
 - **[S]** The stones lying on it are black, broken and angular, glossy when wet; crumbs of dried weed lie in broken lines, never in brown pools. Photo 731940478.
 - **[G]** The brief's #49443c (dry) and #242321 (wet) are kept as the tone in soft light; the sun lifts it to what the photographs show.
 
@@ -53,7 +55,7 @@ And: "if any of this work could apply to any other part of the shores, even if i
 
 ## The old lava and the beach stones (31 Dec 2026)
 
-**The old lava** (malpaís; two flows run down to this shore, `g119Flows`). Before, it was smooth red-brown with black blots.
+**The old lava** (malpaís; two flows run down to this shore, `g119Flows`). Before, it was smooth red-brown with black blots. **Made again on 1 Jan 2027:** from eye height the blocks, cut clean, smooth and red-brown, were read as fallen leaves. Edges are eaten ragged now, the colour is a matt grey brown, the faces are pitted and wear grey lichen (photos 617185364, 469893486, 577299691).
 - **[S]** Basalt flows of the rough kind (aa) wear a cover of loose, spiny, clinkery pieces that hides a dense inside; the ropy kind (pahoehoe) is smooth, billowed or ropy; one flow can go from ropy to rough, never the other way
   ([USGS](https://www.usgs.gov/news/volcano-watch-pahoehoe-and-aa-lava-flows), [National Park Service](https://www.nps.gov/articles/000/lava-flow-forms.htm); read in the search digest).
 - **[S]** On the islands grey lichen comes first. On the flow of Arafo (Tenerife, 1705) *Stereocaulon vesuvianum* is plentiful today, and a "white liquid" seen on it in 1776 was probably this lichen
@@ -70,6 +72,10 @@ And: "if any of this work could apply to any other part of the shores, even if i
 
 **Where rock meets sand.** **[S]** Dry sand comes to rest at about 34 degrees. The carved rock's flat foot is therefore covered with sand and stones and only what is steeper is bare; and the sand lies level up to the foot of a cliff instead of
 climbing it. How: `foot` and the corner rule in `055zzzzzl-crags.js`, the corner rule in `055zzzzz2b-the-shore.js`, `gSv` in `038`.
+
+**No stones on a wall (1 Jan 2027).** Where soft ground runs up against carved rock its last triangle stands nearly upright, but the smoothed slope the light uses says level. So beach stones and sand climbed the rocks in pointed wedges, and rock that
+did lie there was smeared downward. Now `rk16` in `038` asks the triangle itself (from the screen's derivatives): over about 45 degrees it is rock, drawn from the side it faces. It is worked out only where the face is steeper than 20 degrees. It counts for
+every shore and every slope of the island. To see the slope a shader believes in, write `c=vec3(gNy,sk,gRkA)*.5;` before the sea bed's line in `ground()` and take a picture.
 
 **Walking on it.** Feet, animals and things now stand on the rock as it is drawn (`055zzzzzs1-feet-on-the-rock.js`), not on the blocks under it. Test: `tests/feet-on-rock.cjs`.
 

@@ -86,3 +86,7 @@ Logs, stones, coal, ore, sticks, saplings and goods lying about were one coloure
 | Other goods | a skin tied up with cord | three kilos | pushed aside |
 
 A log lies along the slope with both ends on the ground. How they fall, and how they are found, taken up and saved, is as before.
+
+## In the Build Book (1 Jan 2027)
+
+Each of the ten work places can be set down one by one from the Build Book, tab Work, shelf "Work places of the Originals" (`HH.yardBook16`, `source/main/055zzzzzzzzt3-yard-book.js`). They are the same models, trodden ground, loose things and collision as in Lisuna's village. What is the game's own about it [G]: the price of each, that grinding takes three of barley for two of gofio, that the quern also takes dried faya berries (creces), and that an Original who has no place of their own comes to work at a free one within about 45 m of home.

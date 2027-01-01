@@ -33,3 +33,7 @@ For the houses of Lisuna's village and every other Keilan house, 31 December 202
 
 ## Not found
 Any excavation that describes the ground outside a Canary stone house (yards, trodden floors, heaps by the door); the report on Tufia, 1997 to 1999, in *El Museo Canario* LXI may have it. How far from the door people threw their waste. Pictures that can be opened from here.
+
+## In the Build Book (1 Jan 2027)
+
+The goat pen, the heap by the door, the stone seat and the leader's seat can be set down one by one from the Build Book, tab Camp & Town, shelf "Round an island house" (`HH.yardBook16`, `source/main/055zzzzzzzzt3-yard-book.js`). [G]: the prices; that a seat turns to a fire within five metres when it is laid, as the seats of a tagoror look inward; that a pen is laid as one ring of five metres with its gap towards whoever lays it, and gives back half its stones when it is taken down.

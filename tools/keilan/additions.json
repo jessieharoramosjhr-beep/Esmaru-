@@ -238,6 +238,41 @@
       "made": "keivami (toasted meal) + kosu (tree)",
       "from": "The shore and the pine wood. Jessie, 31 Dec 2026, asked for them (\"Create a word in their language for that bird.\" \"and for the plants too.\") and left the check to the checkers (\"Just use the sentence and word checker that's provided.\")",
       "kind": "noun"
+    },
+    "masairoluu": {
+      "gloss": "sweet tabaiba, the low grey bush by the sea whose milk does no harm (\"sweet-milk\")",
+      "status": "pending",
+      "made": "masai (sweet) + roluu (milk)",
+      "from": "The dry coast and the caves (docs/research/DRY-COAST.md), 31 Dec 2026. Waits for Jessie's yes",
+      "kind": "noun"
+    },
+    "ahokosu": {
+      "gloss": "verode, the grey bush that grows joint on joint (\"bone-tree\")",
+      "status": "pending",
+      "made": "aho (bone) + kosu (tree)",
+      "from": "The dry coast and the caves (docs/research/DRY-COAST.md), 31 Dec 2026. Waits for Jessie's yes",
+      "kind": "noun"
+    },
+    "noisunliki": {
+      "gloss": "white broom, whose switches make the best fire (\"white-flower\")",
+      "status": "pending",
+      "made": "noisun (white) + liki (flower), as in ulunliki, marigold",
+      "from": "The dry coast and the caves (docs/research/DRY-COAST.md), 31 Dec 2026. Waits for Jessie's yes",
+      "kind": "noun"
+    },
+    "humenkaru": {
+      "gloss": "the long-eared bat of the lava tubes (\"dark-ear\")",
+      "status": "pending",
+      "made": "humen (dark) + karu (ear)",
+      "from": "The dry coast and the caves (docs/research/DRY-COAST.md), 31 Dec 2026. Waits for Jessie's yes",
+      "kind": "noun"
+    },
+    "venahula": {
+      "gloss": "the yellow-legged gull, the big white bird of the cliffs (\"sea call\")",
+      "status": "pending",
+      "made": "vena (sea) + hula (call), as in venanule, sea leaf",
+      "from": "The gulls over the island, 1 Jan 2027. Proposed by the agent of row 97; waits for Jessie's yes, nobody says it in the game yet",
+      "kind": "animal"
     }
   },
   "names": {

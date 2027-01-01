@@ -45,6 +45,7 @@ an arch through a stack. Fallen blocks are tabular slabs of the bed they came fr
 
 ## 2. The rock: Canary geology
 
+- **Corrected 31 Dec 2026:** the next line holds for some coasts of the real islands, not for this one. The island's cliffs are dark basalt with rusty clinker between the flows, and the caves' mouths are cut into that same rock now, not into a pale one of their own ([research/SEA-CAVE-MOUTHS.md](research/SEA-CAVE-MOUTHS.md)).
 - Canary sea cliffs are mostly **yellow-brown palagonite tuff and pale ignimbrite interbedded with dark basalt
   flows**. ([Diversity of volcanic geoheritage in the Canary Islands](https://www.researchgate.net/publication/344403463_Diversity_of_Volcanic_Geoheritage_in_the_Canary_Islands_Spain))
 - The beds wear at different rates (**differential erosion**). Hard basalt stands out as ledges and overhangs and
@@ -104,7 +105,7 @@ Crown made it a monopoly; it was the islands' first wild export under that regim
 ([Australian National Botanic Gardens: lichens and dyeing](https://anbg.gov.au/lichen/lichens-people-dyeing.html);
 [Wikipedia: Roccella tinctoria](https://en.wikipedia.org/wiki/Roccella_tinctoria);
 [Ethnolichenology](https://en.wikipedia.org/wiki/Ethnolichenology)). The claim that orchil drew Béthencourt's 1402
-expedition is unsourced on Wikipedia and is not used.
+expedition is unsourced on Wikipedia and is not used. What it looks like, where it hangs and what it was worth: [ORCHIL](research/ORCHIL.md) (1 Jan 2027). The kind of these islands is brown as well as grey.
 
 **In the game:** the rock shader draws the bands by height over the sea: red crust and dark wet rock at the foot,
 barnacle speckle, the black lichen band with a ragged top edge, then orange lichen in patches on sunny outer faces

@@ -30,7 +30,7 @@ const PLANT16 = {
   palm: { mv: [.05, 1, .1, .22], ls: [.75, .34, 20, .3], ln: .5, sp: .34, dry: '#C5AB75', bk: { s: [0, .16, .2, .64], a: '#5a5146', b: '#968c7b', r: .02 } },
   islpine: { g: 1.95, mv: [.9, 1.7, 0, .14], ls: [.5, .16, 26, .1], ln: .5, sp: .4, dry: '#B5A078', yg: '#A4B978', bk: { s: [1, 0, 0, 0], a: '#41342d', b: '#b09a89', r: .034, f: 1 } },
   dragon: { eg: 0, mv: [.3, 1.5, 0, .3], ls: [.45, .26, 24, .24], ln: .6, sp: .22, dry: '#B79A62', bk: { s: [0, .3, .7, 0], a: '#57514a', b: '#b0a799', r: .02 } },
-  laurel: { mv: [.6, 1.6, 0, .28], ls: [.72, .55, 34, .34], ln: .62, sp: .34, dry: '#A58A4E', yg: '#9BAF63', bk: { s: [0, 0, 1, 0], a: '#454036', b: '#8b8272', r: .016, m: .85 } },
+  laurel: { mv: [.6, 1.6, 0, .28], ls: [.72, .55, 34, .34], ln: .62, sp: .34, dry: '#A58A4E', yg: '#9BAF63', bk: { s: [0, 0, 1, 0], a: '#454036', b: '#8b8272', r: .012, m: .9, k: -1 } },
   heath: { mv: [.8, 1.6, 0, .18], ls: [.42, .05, 14, .06], ln: .5, sp: .26, dry: '#8E7B52', yg: '#A9B77F', bk: { s: [.15, .85, 0, 0], a: '#453a32', b: '#93857a', r: .02, m: .35 } },
   sabina: { mv: [.3, 1.4, 0, .3], ls: [.25, .07, 16, .05], ln: .5, sp: .24, dry: '#7F6B45', bk: { s: [0, 1, 0, 0], a: '#4a423c', b: '#a59c90', r: .025 } },
   cardon: { mv: [1, 0, 0, 0], eg: -1, g: 1.3, ls: [0, .4, 26, .1], ln: .4, sp: .05, dry: '#C3B49C', bk: { s: [0, 0, 1, 0], a: '#6d7a58', b: '#99a37c', r: .003, k: 1 } },
@@ -143,6 +143,8 @@ const LEAFMAIN16 = cloud => `void main(){
  float nl=dot(N,L),nc=dot(Nc,L),fr=clamp((nl+.14)/1.14,0.,1.),bk=clamp((.2-nl)/1.2,0.,1.);
  /* the far side of a crown sees the sun through many leaves, even where the cast shadow is too coarse to say so */
  sv*=mix(.38,1.,smoothstep(-.6,.35,nc+(op-.5)*.8));float ao=f.a*mix(.58,1.,op),up=clamp(N.y*.5+.5,0.,1.);
+ /* a thick leaf that lets no light through (uLs.x small: the dragon trees) is dark from beneath: its lit side is the other one. They stood pale against the wood behind them from every path below (1 Jan 2027) */
+ float un16=clamp(-dot(Nc,V)*1.3,0.,1.)*(1.-smoothstep(.24,.40,uLs.x));ao*=1.-.66*un16;fr*=1.-.80*un16;
  vec3 S0=uSkyCol*uSkyLevel*l116x(vMo.y),sky=mix(Gs,Fs,up)*mix(vec3(1.),vec3(1.28,1.33,1.40),(.35+.65*up)*(1.-sv)*clamp(SC.r,0.,1.)); /* in shade a leaf gets the open sky's light as the ground beside it does (031): it was given less, and small bushes went black (25 Dec) */
  float tw=on?max(dot(-V,L),0.):0.;vec3 E=S0*(sky*ao+SC*fr*sv*mix(.5,1.,f.a)),TR=S0*SC*bk*sv*f.b*uLs.x*(.55+1.25*tw*tw*tw)*(1.-.75*dk);
  vec3 A=mix(vec3(.64,.62,.58),vec3(.82,.9,1.06),up)*(.72+.28*sv)*uAmb*mix(.42,1.,ao),PT=on?l116pts(vL116W,N)*mix(.45,1.,ao):vec3(0.);
@@ -161,7 +163,7 @@ const LEAFMAIN16 = cloud => `void main(){
 #ifdef WXK
  L116N=N;L116O=op;wxS=uSkyCol*uSkyLevel;
 #endif
- gl_FragColor=vec4(post(col,D),1.);}`;
+ gl_FragColor=vec4(post(col,D),uL116Rf>.5?min(.996,D/255.):1.);}`; /* in the water's mirror picture the fourth number says how far off it stands: 055zzzzz2 */
 /* a dragon tree's skin (uBr.w 2). [S] every leaf that ever grew on a stem leaves its scar: long flat lenses that go round it in a slanting net, each with a lip above.
    e is 0 in the crack between them and .5 in the middle of one; up runs from its lower edge to its upper; id is its own number */
 const BARKMAIN16 = cloud => `float scar16(vec2 u,float s,out float id,out float up){vec2 q=vec2(u.x*2.,u.y*12.);q.y+=.20*sin(u.x*12.566+s)+.10*sin(u.x*31.416+u.y*12.566+s*2.)+.05*sin(u.x*56.55-u.y*31.416);
@@ -207,10 +209,17 @@ void main(){
     float w=h+(f3.b-.5)*.30+(f1.g-.5)*.16,ck=1.-smoothstep(.03,.33,w),fl=smoothstep(.36,.64,f3.b*.46+f1.b*.30+f1.g*.24+(h-.5)*.34),ed=smoothstep(.36,.10,f1.r)*(.30+.35*nd)*smoothstep(.30,.60,f2.b+.2*f3.g);
     vec3 buff=mix(vec3(.225,.183,.150),vec3(.405,.352,.302),clamp(f1.g*.45+f2.g*.45*nd+f1.b*.3,0.,1.)),cin=mix(vec3(.190,.108,.068),vec3(.315,.190,.120),clamp(f2.g*.5+f1.b*.5,0.,1.));
     al=mix(cin,buff,fl)*mix(.78,1.16,bz);al=mix(al,cin*.62,ed);al=mix(al,vec3(.060,.039,.029)*(.7+.8*f2.b),ck*.90);cav=.66+.34*smoothstep(0.,.45,w);}
+   /* the laurel (uBr.w -1; 1 Jan 2027, docs/research/SHORE-AND-WOOD-PLANTS.md, "Laurel bark"). Read from photographs of Canary laurels: smooth, thin, ash grey, paler where the sun comes in; faint rings go round it; dark rusty
+      pores the size of a lentil stand all over it, a few centimetres apart; pale lichen in patches, here and there a brown scar; moss at the foot and on what is damp. It was moss from foot to crown, and looked like green plastic */
+   if(uBr.w<-.5){vec4 f1=texture2D(uBark16,vUv.xy*vec2(1.,5.)+.27),f2=texture2D(uBark16,vUv.xy*vec2(5.,6.)+.41),f3=texture2D(uBark16,vUv.xy*vec2(1.,.43)+.63);float rn=f1.b*.55+f3.b*.45;
+    al=mix(vec3(.168,.160,.146),vec3(.368,.352,.322),smoothstep(.22,.80,rn*.6+bz*.4))*(.86+.28*f2.b);al=mix(al,vec3(.265,.190,.128)*(.7+.6*f2.g),smoothstep(.66,.80,f3.g*.6+bl.g*.4)*.6);
+    al=mix(al,vec3(.455,.462,.410)*(.82+.34*f2.b),smoothstep(.53,.66,bl.b*.5+f3.b*.3+f1.g*.2)*.62);cav=.86+.14*smoothstep(0.,.5,h);
+    float ln=smoothstep(7.,2.,D);if(ln>.01){vec2 q=vUv.xy*vec2(10.,17.);q.y+=.3*sin(q.x*.6283+sd);vec2 c=floor(q),f=q-c;vec2 k=vec2(mod(c.x,10.)+3.,c.y);float a=wh16(k+floor(sd)),b=wh16(k*1.7+5.3+floor(sd));vec2 e=(f-.26-.48*vec2(b,fract(a*7.3)))*vec2(.72+.5*fract(a*3.1),1.5);float R=.045+.105*fract(b*5.1)*fract(b*9.7+.3),l=length(e)/R;
+     l+=(f2.g-.5)*.9+(t0.b-.5)*.5;float on2=step(.36+.42*smoothstep(.38,.62,f3.b*.6+bl.b*.4),a)*ln*(.30+.70*fract(a*13.7)*fract(a*13.7));/* in loose groups, no two alike: evenly spread they looked like a printed pattern */al=mix(al,vec3(.142,.101,.074),(1.-smoothstep(.35,1.25,l))*on2*.78);al*=1.+.20*on2*smoothstep(1.9,1.25,l)*smoothstep(1.,1.3,l)*step(e.y,0.);}}
    /* [S] the pine that sprouts again after fire: some stand black at the foot */
    float bn=uBr.z*step(.55,vMo.z)*smoothstep(3.6,.4,hy+2.2*(bz-.5));al=mix(al,vec3(.02,.018,.017)*(.6+h),bn*.86);
-   float ms=uBr.y*smoothstep(-.05,.75,dot(Ng,vec3(.5,.45,-.5))+.55*(bz-.45))*smoothstep(9.,.5,hy);al=mix(al,mix(vec3(.09,.12,.03),vec3(.26,.3,.13),bz*bz+.3*h),ms);
-   al=mix(al,mix(vec3(.13,.118,.1),vec3(.44,.41,.36),h)*(.75+.5*bz),clamp(tip,0.,1.)*(uBs.w>.5?.0:1.));if(uBs.w>.5)al=mix(al,mix(vec3(.06,.035,.018),vec3(.34,.23,.12),h),clamp(tip*1.5,0.,1.));
+   float ms=uBr.y*smoothstep(-.05,.75,dot(Ng,vec3(.5,.45,-.5))+.55*(bz-.45))*smoothstep(9.,.5,hy);if(uBr.w<-.5)ms=uBr.y*clamp(smoothstep(1.5,.05,hy+1.9*(bz-.5)+.5*(t0.b-.5))+.55*smoothstep(.35,.9,Ng.y+.5*(bz-.5)),0.,1.)*smoothstep(-.9,.3,dot(Ng,vec3(.5,.45,-.5))+.5*(bz-.5));al=mix(al,mix(vec3(.060,.078,.022),vec3(.20,.225,.085),bz*bz+.3*h),ms);
+   al=mix(al,(uBr.w<-.5?mix(vec3(.100,.066,.048),vec3(.262,.182,.128),h):mix(vec3(.13,.118,.1),vec3(.44,.41,.36),h))*(.75+.5*bz),clamp(tip,0.,1.)*(uBs.w>.5?.0:1.));if(uBs.w>.5)al=mix(al,mix(vec3(.06,.035,.018),vec3(.34,.23,.12),h),clamp(tip*1.5,0.,1.));
    al*=mix(.62,1.,smoothstep(0.,.45,hy));
   }al*=vTi.rgb;}
 
@@ -228,7 +237,7 @@ void main(){
 #ifdef WXK
  L116N=N;L116O=op;wxS=uSkyCol*uSkyLevel;
 #endif
- gl_FragColor=vec4(post(col,D),1.);}`;
+ gl_FragColor=vec4(post(col,D),uL116Rf>.5?min(.996,D/255.):1.);}`; /* in the water's mirror picture the fourth number says how far off it stands: 055zzzzz2 */
 /* the light and the cloud are wired into every lit shader by 031 and 039. Once they have done their part, the mains above go in */
 if (typeof l116Patch === 'function') { const old = l116Patch; l116Patch = function (vs, fs) {
   const r = old.apply(this, arguments), leaf = typeof fs === 'string' && fs.indexOf('sampler2D uLeaf16') >= 0, bark = typeof fs === 'string' && fs.indexOf('sampler2D uBark16') >= 0; if (!leaf && !bark) return r;

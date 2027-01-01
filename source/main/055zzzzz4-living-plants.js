@@ -173,13 +173,20 @@ function crownTree16(s, o, l) {
   if (o.heart) for (let i = 0; i < o.heart[l]; i++) { const a = i * 2.39996, y = 1 - (i + .5) / o.heart[l] * 1.7, q = Math.sqrt(Math.max(0, 1 - y * y)), up = nrm82([Math.cos(a) * q, y + .5, Math.sin(a) * q]); card16(s, o.cells[0], [mid[0] + Math.cos(a) * q * W * .2, mid[1] + y * (H - fork) * .12, mid[2] + Math.sin(a) * q * W * .2], up, side16(up, Rc() * 6.28), cs * 1.15, { n: up, s0: .22, s1: .42, w0: .4, w1: .6, ph: Rc(), dr: Rc() * .9 }); }
   if (o.more) o.more(P, R, open, mid);
 }
+/* the shoots a laurel sends up round its own foot (1 Jan 2027; docs/research/SHORE-AND-WOOD-PLANTS.md, "Laurel bark and shoots"): straight, thumb thick, brown, uneven in height, most on one side, a few leaves near the top */
+function shoots16(s, l, sd, st) {
+  const R = rng16(sd * 9 + 21), n = l ? 6 : st > 3 ? 17 : 12, side = R() * 6.283;
+  for (let i = 0; i < n; i++) { const a = side + (R() + R() - 1) * 2.6, d = .42 + .50 * R() + (st > 3 ? .12 : 0), h = .55 + 1.9 * R() * R() + .25 * R(), r = .008 + .007 * h, ox = Math.cos(a), oz = Math.sin(a), lean = .05 + .16 * R(), b = [ox * d, -.25, oz * d], m = [ox * (d + lean * .35) + (R() - .5) * .07, h * .5, oz * (d + lean * .35) + (R() - .5) * .07], e = [ox * (d + lean) + (R() - .5) * .12, h, oz * (d + lean) + (R() - .5) * .12], ph = R();
+    limb16(s, path119(b, m, e, l ? 2 : 3, r, r * .35), { seg: l ? 3 : 4, rep: 1, tile: .5, sh: p => .38 + .42 * sm16(0, 1.4, p[1]), tip: [.62, .95], w0: 0, w1: .5, ph });
+    for (let j = 0, k = l ? 2 : 3; j < k; j++) { const t = 1 - j * .22, q = bez119(b, m, e, Math.min(1, t)), c = a + j * 2.2 + R(), up = nrm82([Math.cos(c) * .75, .8 - j * .25, Math.sin(c) * .75]); card16(s, 'laurel', q, up, side16(up, R() * 6.28), (l ? .62 : .46) * (.75 + .5 * R()), { n: up, nk: .6, s0: .45, s1: .85, w0: .3, w1: .7, ph, dr: R() }); } }
+}
 /* Laurel. [S] dense broad crown, leathery leaves dark above, ash-grey bark with moss and lichen. The big ones stand on two or three trunks */
 function laurel16(s, st, l, sd) {
   const H = [1.5, 2.8, 5.2, 7, 9][st];
   if (st === 0) { for (let i = 0; i < [6, 4, 3][l]; i++) { const a = i * 2.4, up = nrm82([Math.cos(a) * .4, 1, Math.sin(a) * .4]); card16(s, 'laurel', [0, i * .07, 0], up, side16(up, a), 1.35, { n: [up[0], .7, up[2]], s0: .5, s1: 1, w1: .6, ph: i * .37, dr: i * .13 }); } return; }
   crownTree16(s, { sd, H, r: [0, .06, .12, .19, .27][st], fork: [0, .5, 1.5, 2.3, 2.9][st], W: [0, .85, 1.75, 2.75, 3.7][st], puffs: [0, 5, 10, 17, 22][st], pr: [0, .62, .92, 1.12, 1.34][st], n: [[0, 40, 150, 340, 420][st], [0, 20, 70, 150, 190][st], [0, 9, 30, 64, 80][st]], heart: [[0, 4, 8, 14, 18][st], [0, 3, 6, 9, 12][st], [0, 2, 3, 6, 8][st]], cs: [[0, .8, .85, .9, .98][st], [0, 1.05, 1.2, 1.35, 1.45][st], [0, 1.4, 1.75, 2.0, 2.2][st]], cells: ['laurel'], stems: st > 2 ? 2 + (sd > .5 ? 1 : 0) : 1, tile: .5, rf: (a, t) => 1 + .1 * Math.sin(a * 4 + t * 6 + sd * 9) * (1 - t),
     /* grey-green threads of lichen hang from the limbs, where the trade-wind cloud wets them */
-    more: st > 2 && l < 2 ? (P, R2, open, mid) => { const R = rng16(sd + 8), n = l ? 6 : 15; for (let i = 0; i < n; i++) { const p = P[(i * 5 + 2) % P.length], k = .5 + .42 * R(), q = [p[0] * k, mid[1] + (p[1] - mid[1]) * k - .12, p[2] * k], a = R() * 6.28; card16(s, 'beard', q, [0, -1, 0], [Math.cos(a), 0, Math.sin(a)], (l ? .95 : .7) * (.7 + .6 * R()), { n: [q[0], .4, q[2]], nk: .7, s0: .45, s1: .7, w0: .1, w1: .8, ph: R(), dr: R() * .6 }); } } : null }, l);
+    more: st > 2 && l < 2 ? (P, R2, open, mid) => { shoots16(s, l, sd, st); const R = rng16(sd + 8), n = l ? 6 : 15; for (let i = 0; i < n; i++) { const p = P[(i * 5 + 2) % P.length], k = .5 + .42 * R(), q = [p[0] * k, mid[1] + (p[1] - mid[1]) * k - .12, p[2] * k], a = R() * 6.28; card16(s, 'beard', q, [0, -1, 0], [Math.cos(a), 0, Math.sin(a)], (l ? .95 : .7) * (.7 + .6 * R()), { n: [q[0], .4, q[2]], nk: .7, s0: .45, s1: .7, w0: .1, w1: .8, ph: R(), dr: R() * .6 }); } } : null }, l);
 }
 /* Fig. [S] smooth pale bark, broad lobed leaves, bare in winter: a wide low tree on crooked grey limbs */
 function fig16(s, H, W, l, sd, o) {

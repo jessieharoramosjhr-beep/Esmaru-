@@ -24,31 +24,34 @@ HH.seats16 = (() => {
   }
   /* from the space of one seat (z towards the fire) into that of the ring */
   const into = (q, x, z, o) => { const c = cos(q.a), s = sin(q.a); o[0] = q.x + c * x + s * z; o[1] = q.z - s * x + c * z; return o; }, _o = [0, 0];
-  K.kinds.ring81e = {
-    far: 60, rad: 3.4, bare: [], lies: [],
-    build(s, g, sd, fine) {
-      const put = (q, x, y, z, w, h, d, k, t, o) => { into(q, x, z, _o); K.rock(s, _o[0], g(q.x, q.z) + y, _o[1], w, h, d, k, t, Object.assign({ yaw: q.a + (rnd(k, 8, sd) - .5) * .12, seg: 10, ring: 6, sq: .44, rough: .13 }, o)); };
-      for (const q of M.at) { const k = q.i * 31 + 7, top = q.h, t = .115 + rnd(k, 1, 3) * .05, under = top - t + .012;
+  /* one seat: its stones, then what is small on it and the skin. The ring is seven of them; the Build Book sets single ones (055zzzzzzzzt3) */
+  const putter = (s, g, sd) => (q, x, y, z, w, h, d, k, t, o) => { into(q, x, z, _o); K.rock(s, _o[0], g(q.x, q.z) + y, _o[1], w, h, d, k, t, Object.assign({ yaw: q.a + (rnd(k, 8, sd) - .5) * .12, seg: 10, ring: 6, sq: .44, rough: .13 }, o)); };
+  function stones(s, g, sd, q) { const put = putter(s, g, sd);
+      const k = q.i * 31 + 7, top = q.h, t = .115 + rnd(k, 1, 3) * .05, under = top - t + .012;
         /* what carries it: one squat block, or two stones side by side; they go on into the ground */
         if (q.i % 3 === 1) put(q, 0, under / 2 - .09, 0, q.w * .96, under + .20, q.d * 1.0, k + 1, .74, { rough: .17 }); else for (const e of [-1, 1]) put(q, e * q.w * (.25 + rnd(k, 45 + e, 3) * .03), under / 2 - .09, (rnd(k, 5 + e, 3) - .5) * .09, q.w * (.46 + rnd(k, 15 + e, 3) * .10), under + .20, q.d * (.88 + rnd(k, 25 + e, 3) * .22), k + 3 + e, .62 + rnd(k, 35 + e, 3) * .26, { rough: .19, yaw: q.a + (rnd(k, 55 + e, 3) - .5) * .5 });
         /* the slab one sits on: flatter than any other stone here, and paler where it is worn */
         put(q, (rnd(k, 61, 3) - .5) * .05, top - t / 2, (rnd(k, 62, 3) - .5) * .04, q.w * 1.02, t, q.d * 1.06, k + 9, .88, { seg: 14, ring: 7, sq: .42, rough: q.skin ? .07 : .115 });
         if (q.back) put(q, .05, .36, -q.d * .64, q.w * .86, .92, .19, k + 11, .78, { seg: 12, ring: 9, sq: .56, rough: .20 });
-      }
-      fine();
-      for (const q of M.at) { const k = q.i * 31 + 7;
+  }
+  function small(s, g, sd, q) { const put = putter(s, g, sd);
+      const k = q.i * 31 + 7;
         /* small stones wedged under the slab and lying at the foot */
         for (let i = 0; i < 6; i++) { const e = i & 1 ? 1 : -1, w = .05 + rnd(k, i, 21) * .06, hi = i < 3; put(q, (rnd(k, i, 23) - .5) * q.w * (hi ? .5 : 1.3), hi ? q.h - .14 : w * .16, e * q.d * (hi ? .40 : .62 + rnd(k, i, 25) * .3), w * 1.4, w * .8, w, k + 40 + i, .78, { seg: 6, ring: 4, rough: .2, sq: .5 }); }
-        if (!q.skin) continue;
+        if (!q.skin) return;
         /* a goatskin over it, hair up, its edges hanging down in front and behind */
         const y = g(q.x, q.z) + q.h, HX = q.w * .50, HZ = q.d * .52, wide = q.back ? 1.10 : .98, long = q.back ? .92 : .98;
         push(s, b => skin(b, (u, v, d) => { const X = u * wide + .02 * sin(v * 9 + q.i), Z0 = -v * long + (q.back ? .13 : .04), Zb = -HZ * .60, Z = q.back && Z0 < Zb ? Zb - (Zb - Z0) * .10 : Z0 /* against the stone behind it lies in folds */, ox = max(0, abs(X) - HX), oz = max(0, abs(Z) - HZ), far = ox + oz, o = [0, 0]; into(q, sign(X) * (min(abs(X), HX) + ox * .16), sign(Z) * (min(abs(Z), HZ) + oz * .16), o);
           const drop = far - .035 * (1 - Math.exp(-far / .035)); return [o[0], max(y + .034 + d * .6 + (Z < Zb ? (Zb - Z0) * .22 : 0) - drop * .96, g(o[0], o[1]) + .008), o[1]]; },
           /* a goat: dark along the back, paler to the belly and the legs, which are the edges */
           (u, v, w) => mix(COAT((q.i % 2 ? .62 : .95) * (.86 + vn82(u * 14 + q.i, v * 14, sd) * .28)), COAT((q.i % 2 ? 1.25 : 2.3) * (.86 + vn82(u * 14, v * 14 + q.i, sd) * .28)), sm(.03, .34, abs(u) + abs(v) * .22)), (u, v, w) => FLESH(.62 + vn82(u * 13, v * 13, 4) * .25)));
-      }
-    },
-    solid(g) { const L = []; for (const q of M.at) { const y = g(q.x, q.z), r = q.a * 180 / PI, b = into(q, 0, -q.d * .62, [0, 0]); L.push({ k: 'box', s: [q.w * 1.02, q.h + .16, q.d * 1.04], p: [q.x, y + (q.h - .16) / 2, q.z], r: [r, 0, 0] }); if (q.back) L.push({ k: 'box', s: [q.w * .84, .92, .17], p: [b[0], y + .34, b[1]], r: [r, 0, 0] }); } return L; }
+  }
+  function hard(g, q, L) { const y = g(q.x, q.z), r = q.a * 180 / PI, b = into(q, 0, -q.d * .62, [0, 0]); L.push({ k: 'box', s: [q.w * 1.02, q.h + .16, q.d * 1.04], p: [q.x, y + (q.h - .16) / 2, q.z], r: [r, 0, 0] }); if (q.back) L.push({ k: 'box', s: [q.w * .84, .92, .17], p: [b[0], y + .34, b[1]], r: [r, 0, 0] }); }
+  M.parts = { stones, small, hard };
+  K.kinds.ring81e = {
+    far: 60, rad: 3.4, bare: [], lies: [],
+    build(s, g, sd, fine) { for (const q of M.at) stones(s, g, sd, q); fine(); for (const q of M.at) small(s, g, sd, q); },
+    solid(g) { const L = []; for (const q of M.at) hard(g, q, L); return L; }
   };
   K.extra.push((L, AT) => {
     M.at = []; M.n = 0; try { const f = props.find(p => p.tid === 'bonfire'); if (!f) return; M.at = plan(f.cx, f.cz, terrainPoint111(f.cx, f.cz) ?? f.y); M.n = M.at.length; K.kinds.ring81e.bare = M.at.map(q => [q.x, q.z, .62]); if (!M.n) return; const key = f.cx + ',' + f.cz + ',' + f.y + ',' + SEED;

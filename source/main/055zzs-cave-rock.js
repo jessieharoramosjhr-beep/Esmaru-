@@ -30,7 +30,7 @@ const CAVEROCK16 = (() => {
   const isOpenB = b => b === AIR || b === WATER;
   /* rock as the island made it: unchanged since generation (054i's snapshot, which the carve also writes into), so every
      kind of natural block counts and anything placed later is still drawn */
-  const natural = i => { const b = world[i]; if (!b || b === WATER) return false; try { const S = typeof TC112 !== 'undefined' && TC112.snap; if (S && S.w) return S.w[i] === b; } catch (_) {} return NATB.has(b); };
+  const natural = i => { const b = world[i]; if (!b || b === WATER) return false; try { const S = typeof TC112 !== 'undefined' && TC112.snap; if (S && S.w) { if (S.w[i] === b) return true; if (!NATB.has(b) || !api.open || bit(api.open, i)) return false; const y = (i / (SX * SZ)) | 0; return y < terrainHeights[i - y * SX * SZ] - 2; } } catch (_) {} return NATB.has(b); };   /* a pocket beside the tube that was filled with rock after the snapshot is rock too: two of its faces stood in the hall as a pale square (1 Jan 2027). What somebody sets down in the cave itself is still drawn as a block */
 
   /* ---------- the cave's open cells, the cells beside them, and how far daylight reaches in ---------- */
   function prep() {
@@ -48,25 +48,59 @@ const CAVEROCK16 = (() => {
       for (const [dx, dy, dz] of D6) { const a = x + dx, b = y + dy, c = z + dz; if (!inB(a, b, c)) continue; const j = IDX(a, b, c); if (!bit(open, j) && isOpenB(world[j]) && b >= terrainHeights[a + c * SX]) { sky.set(i, 0); q.push(i); break; } } }
     for (let h = 0; h < q.length; h++) { const i = q[h], d = sky.get(i); if (d >= 24) continue; const y = (i / (SX * SZ)) | 0, r = i - y * SX * SZ, z = (r / SX) | 0, x = r - z * SX;
       for (const [dx, dy, dz] of D6) { const a = x + dx, b = y + dy, c = z + dz; if (!inB(a, b, c)) continue; const j = IDX(a, b, c); if (!bit(open, j) || sky.has(j)) continue; sky.set(j, d + 1); q.push(j); } }
-    api.open = open; api.near = near; api.sky = sky; api.keys = keys; api.list = [...keys.values()]; api.gen = C.gen; api.on = true; if (!running && !api.tex) try { rockTex(); } catch (_) {} return true;   /* behind the loading screen nobody waits for the texture */
+    api.open = open; api.near = near; api.sky = sky; api.keys = keys; api.list = [...keys.values()]; api.gen = C.gen; api.on = true; if (!running && !api.tex) try { rockTex(); pictures(); for (const m of C.mouths) api.inward(m.x + .5, m.f + 1, m.z + .5); } catch (_) {} return true;   /* behind the loading screen nobody waits for the texture */
   }
   const D6 = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
-  function drop() { api.stop?.(); for (const K of api.list) if (K.buf) { try { gl.deleteBuffer(K.buf.vb); gl.deleteBuffer(K.buf.ib); } catch (_) {} } api.keys = new Map(); api.list = []; api.open = api.near = api.sky = null; api.on = false; api.gen = -1; api.built = 0; api.tris = 0; }
+  function drop() { api.stop?.(); for (const K of api.list) if (K.buf) { try { gl.deleteBuffer(K.buf.vb); gl.deleteBuffer(K.buf.ib); if (K.wb) { gl.deleteBuffer(K.wb.vb); gl.deleteBuffer(K.wb.ib); } } catch (_) {} } api.keys = new Map(); api.list = []; api.open = api.near = api.sky = null; api.on = false; api.gen = -1; api.built = 0; api.tris = 0; }
 
   /* ---------- the colour of the rock where it is (baked into the vertices) ---------- */
+  /* since 1 Jan 2027 the rock's own colour lies in a picture (tools/caves/lining.py); this only leans it, metre by metre: grey, violet-grey glaze, ochre, rust, and the brown silt of a floor */
   function colAt(x, y, z, nx, ny, nz, skyK, out, o) {
-    const r1 = vn(x * .16, y * .16, z * .16), r2 = vn(x * .45 + 11, y * .45, z * .45 + 5), band = Math.sin(y * 2.2 + r1 * 5);
-    let r = .17, g = .14, b = .115;                                                      /* dark basalt brown */
+    const r1 = vn(x * .13, y * .16, z * .13), r2 = vn(x * .41 + 11, y * .45, z * .41 + 5), r3 = vn(x * .21 + 31, y * .5, z * .21 + 17), band = Math.sin(y * 2.2 + r1 * 5);
+    let r = .92, g = .90, b = .88;
     const mix = (cr, cg, cb, t) => { r += (cr - r) * t; g += (cg - g) * t; b += (cb - b) * t; };
-    mix(.44, .20, .09, ss(.45, .75, r1) * .8);                                           /* rust */
-    mix(.50, .36, .16, ss(.55, .85, r2) * .7);                                           /* ochre */
+    mix(.80, .74, .84, ss(.45, .8, r3) * .8);                                            /* violet-grey glaze */
+    mix(1.45, 1.18, .80, ss(.52, .82, r2) * .75);                                         /* ochre */
+    mix(1.40, .80, .55, ss(.62, .85, r1) * .7);                                           /* rust */
     const wallK = 1 - Math.abs(ny), floorK = ss(.4, .8, ny), roofK = ss(.3, .7, -ny);
-    if (band > 0) mix(.50, .36, .16, wallK * ss(.6, .95, band) * .45); else mix(.40, .19, .09, wallK * ss(.6, .95, -band) * .45);   /* flow lines */
-    mix(.40, .33, .22, floorK * (.4 + .4 * r2));                                          /* the brown-gold floor */
-    mix(.12, .10, .09, roofK * .45); mix(.42, .41, .37, roofK * ss(.6, .8, r2) * .5);    /* dark roof, grey crust */
-    mix(.55, .55, .50, skyK * .3);                                                        /* pale lichen where light reaches */
-    out[o] = r; out[o + 1] = g; out[o + 2] = b;
+    if (band > 0) mix(1.30, 1.12, .90, wallK * ss(.6, .95, band) * .35); else mix(.62, .54, .52, wallK * ss(.6, .95, -band) * .45);   /* the levels the lava stood at */
+    mix(.86, .74, .62, floorK * (.45 + .4 * r2)); mix(.70, .66, .68, roofK * .5);
+    mix(1.5, 1.55, 1.45, skyK * .3);                                                      /* pale lichen where light reaches */
+    out[o] = r * .5; out[o + 1] = g * .5; out[o + 2] = b * .5;
   }
+
+  /* the spring's shaft is two blocks wide: the blur would close it, so its throat is kept open */
+  const throat = (px, py, pz) => { const s = CAVES16.spring; let t = 0; if (s && py >= s.y0 + 2) { const dx = px - s.x, dz = pz - s.z, d = dx * dx + dz * dz; if (d <= 3.2) t = .17 * (1 - d / 3.2); }
+    /* the hole in the hall's roof: two skins meet there, this lining below and the island's own rock above (055zzzzzk). A metre and a half under the rim this one starts to draw back into the rock and the other comes forward, so they cross all round and nothing gapes between them. Not deeper: what the island draws below the level of the sea is tinted like the sea */
+    const H = CAVES16.hall && CAVES16.hall.hole; if (H && py > H.y - 1.8) { const dx = px - H.x, dz = pz - H.z, d = Math.sqrt(dx * dx + dz * dz); if (d < 4) t += .5 * ss(H.y - 1.8, H.y - .7, py) * (1 - ss(2.6, 4, d)); } return t; };
+  /* At a mouth there are two skins: the cliff's own (055zzzzzk) and this one. They lay in the same place and cut through each other in rags, and this one hung out over the lip like a collar (1 Jan 2027). Now this one draws back into
+     the rock outside the lip, the cliff's draws back behind it inside, and they meet along one line a good metre in.
+     How far in a place is (inward): steps through the open blocks from where the sky stands over one, smoothed; 0 outside, .5 at the lip. Measured along the way in, as at first, it was wrong wherever the cliff steps back over the mouth: both
+     skins had drawn back there, and between them stood the black back of this one, cut off at the blocks' edges. null: no mouth near */
+  let inG = null, inK = null; const IW = 23, IH = 20;
+  function inGrid(m) {
+    const X0 = m.x - 11, Y0 = m.f - 5, Z0 = m.z - 11, n = IW * IW * IH, D = new Float32Array(n).fill(99), op = new Uint8Array(n), q = (x, y, z) => x + IW * (z + IW * y);
+    for (let z = 0; z < IW; z++) for (let x = 0; x < IW; x++) { const X = X0 + x, Z = Z0 + z; if (!inB(X, 1, Z)) { for (let y = 0; y < IH; y++) D[q(x, y, z)] = 0, op[q(x, y, z)] = 1; continue; } let sky = true; for (let Y = SY - 1; Y >= Y0 && Y > 0; Y--) { const b = world[IDX(X, Y, Z)], o = isOpenB(b); if (!o && (typeof TC_GROUND112 === 'undefined' || TC_GROUND112.has(b))) sky = false; /* a crown over the mouth is no roof */ const y = Y - Y0; if (y < IH && o) { const i = q(x, y, z); op[i] = 1; if (sky) D[i] = 0; } } }
+    for (let more = true, t = 0; more && t < 12; t++) { more = false; for (let e = 0; e < n; e++) { const i = t & 1 ? n - 1 - e : e; if (!op[i]) continue; const y = Math.floor(i / (IW * IW)), z = Math.floor(i / IW) % IW, x = i % IW; let b = D[i]; if (!b) continue; for (let dy = -1; dy < 2; dy++) for (let dz = -1; dz < 2; dz++) for (let dx = -1; dx < 2; dx++) { const a = x + dx, c = y + dy, d = z + dz; if (a < 0 || c < 0 || d < 0 || a >= IW || c >= IH || d >= IW) continue; const v = D[q(a, c, d)] + Math.sqrt(dx * dx + dy * dy + dz * dz); if (v < b - 1e-4) b = v; } if (b < D[i]) { D[i] = b; more = true; } } }
+    for (let i = 0; i < n; i++) if (D[i] > 9) D[i] = op[i] ? 9 : -1;   /* the rock takes the measure of the air beside it */
+    for (let t = 0; t < 6; t++) { const E = D.slice(); for (let y = 0; y < IH; y++) for (let z = 0; z < IW; z++) for (let x = 0; x < IW; x++) { const i = q(x, y, z); if (D[i] >= 0) continue; let s = 0, k = 0; for (let dy = -1; dy < 2; dy++) for (let dz = -1; dz < 2; dz++) for (let dx = -1; dx < 2; dx++) { const a = x + dx, c = y + dy, d = z + dz; if (a < 0 || c < 0 || d < 0 || a >= IW || c >= IH || d >= IW) continue; const v = D[q(a, c, d)]; if (v < 0) continue; const w = [0, 4, 2, 1][Math.abs(dx) + Math.abs(dy) + Math.abs(dz)]; s += v * w; k += w; } if (k) E[i] = s / k; } D.set(E); }
+    for (let i = 0; i < n; i++) if (D[i] < 0) D[i] = 9;
+    for (let a = 0, T = new Float32Array(n); a < 3; a++) { const st = [1, IW, IW * IW][a], N = [IW, IW, IH][a]; for (let i = 0; i < n; i++) { const c = Math.floor(i / st) % N; T[i] = (D[c ? i - st : i] + 2 * D[i] + D[c < N - 1 ? i + st : i]) * .25; } D.set(T); }
+    return { X0, Y0, Z0, D };
+  }
+  api.inward = (px, py, pz) => { const L = CAVES16.mouths; if (inK !== CAVES16.gen) { inK = CAVES16.gen; inG = []; } for (let i = 0; i < L.length; i++) { const m = L[i], x = px - m.x - .5, z = pz - m.z - .5; if (x * x + z * z > 100) continue; const inn = -(x * m.dx + z * m.dz); if (inn > 9) continue; const G = inG[i] || (inG[i] = inGrid(m)), u = Math.max(0, Math.min(IW - 1.001, px - .5 - G.X0)), v = Math.max(0, Math.min(IH - 1.001, py - .5 - G.Y0)), w = Math.max(0, Math.min(IW - 1.001, pz - .5 - G.Z0)), X = u | 0, Y = v | 0, Z = w | 0, a = u - X, b = v - Y, c = w - Z, D = G.D, o = X + IW * (Z + IW * Y), P = IW * IW;
+      const g = (D[o] * (1 - a) + D[o + 1] * a) * (1 - c) + (D[o + IW] * (1 - a) + D[o + IW + 1] * a) * c, h = (D[o + P] * (1 - a) + D[o + P + 1] * a) * (1 - c) + (D[o + P + IW] * (1 - a) + D[o + P + IW + 1] * a) * c; return Math.max(g + (h - g) * b, inn - 3.2); } return null; };   /* (a hole in the roof further in is no mouth) */
+  const rim = (px, py, pz) => { const d = api.inward(px, py, pz); if (d === null || d > 1.9) return 0; const t = (1.9 - d) / 1.2; return t >= 1 ? .46 : .46 * t * t * (3 - 2 * t); };
+  /* what the rock adds to the blocks: slow bulges, lumps of an arm's length, smaller ones, and on the walls the shelves the lava left where it stood a while (they stand out a hand or two, soft below, sharper above) */
+  function shape(px, py, pz) { const t = py * .86 + 1.9 * vn(px * .09, 3, pz * .09), u = t - Math.floor(t), shelf = u < .72 ? u / .72 : (1 - u) / .28;
+    return .15 * (vn(px * .33, py * .33, pz * .33) - .5) + .17 * (vn(px * .9 + 7, py * .9, pz * .9) - .5) + .10 * (vn(px * 1.55 + 3, py * 1.7, pz * 1.55 + 9) - .5) + .085 * (shelf * shelf - .33) * (.35 + .9 * vn(px * .17 + 40, py * .3, pz * .17)); }
+  /* the same rock asked for at one point, while the game runs: 0 open, 1 solid, .5 its skin. Eight corners of the blurred blocks; nothing is made anew */
+  const KW = [1, 2, 1]; const solidAt = (X, Y, Z) => { let s = 0; for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) for (let x = -1; x <= 1; x++) { const a = X + x, b = Y + y, c = Z + z; if (!inB(a, b, c) || !isOpenB(world[IDX(a, b, c)])) s += KW[x + 1] * KW[y + 1] * KW[z + 1]; } return s / 64; };
+  api.field = (px, py, pz) => { const u = px - .5, v = py - .5, w = pz - .5, X = Math.floor(u), Y = Math.floor(v), Z = Math.floor(w), fx = u - X, fy = v - Y, fz = w - Z; let s = 0; for (let i = 0; i < 8; i++) { const k = (i & 1 ? fx : 1 - fx) * (i & 2 ? fy : 1 - fy) * (i & 4 ? fz : 1 - fz); if (k > .001) s += k * solidAt(X + (i & 1), Y + (i >> 1 & 1), Z + (i >> 2)); } return s < .03 || s > .97 ? s : s + shape(px, py, pz) - throat(px, py, pz) - rim(px, py, pz); };
+  /* how high the skin of the floor lies under a point, looked for within an arm's length of y; null: no floor there */
+  /* how much of the day reaches a place in a cave, 0 to 1: the rock has it baked in (skyAt below), and whatever stands on it asks here. What the plain count of open blocks overhead says is nought two steps from a hole */
+  api.dayAt = (x, y, z) => { if (!api.on || !api.sky) return 0; const d = api.sky.get(IDX(Math.floor(x), Math.floor(y), Math.floor(z))); return d === undefined ? 0 : Math.exp(-d / 4.5); };
+  api.floorAt = (x, y, z) => { let a = y + .5, fa = api.field(x, a, z); if (fa > .5) return null; for (let b = a - .2; b > y - 1; b -= .2) { const fb = api.field(x, b, z); if (fb > .5) return b + .2 * (fb - .5) / (fb - fa || 1); fa = fb; } return null; };
 
   /* ---------- one chunk's rock: blur the blocks, fit a surface, bake the drips ---------- */
   /* 28 Dec 2026, Jessie: "I want the game to run extremely smoothly". A chunk took 60 to 100 thousandths of a second in one picture, the first one 189 with its texture. The arithmetic is the same, line for line, but
@@ -89,8 +123,7 @@ const CAVEROCK16 = (() => {
       const a = Sb[i] + (Sb[i + sx] - Sb[i]) * fx, b = Sb[i + sz] + (Sb[i + sz + sx] - Sb[i + sz]) * fx, c = Sb[i + sy] + (Sb[i + sy + sx] - Sb[i + sy]) * fx, d = Sb[i + sy + sz] + (Sb[i + sy + sz + sx] - Sb[i + sy + sz]) * fx;
       const e = a + (b - a) * fz, f = c + (d - c) * fz; return e + (f - e) * fy; };
     /* the rock's own shape: slow bulges, smaller lumps, and the flow lines on the walls */
-    const F = (px, py, pz) => { const s = sbAt(px, py, pz); if (s < .03 || s > .97) return s;
-      return s + .14 * (vn(px * .33, py * .33, pz * .33) - .5) + .13 * (vn(px * .9 + 7, py * .9, pz * .9) - .5) + .06 * (vn(px * 1.3 + 3, py * 1.3, pz * 1.3 + 9) - .5) + .045 * Math.sin(py * 3.4 + 2.2 * vn(px * .25, py * .25 + 3, pz * .25)); };
+    const F = (px, py, pz) => { const s = sbAt(px, py, pz); return s < .03 || s > .97 ? s : s + shape(px, py, pz) - throat(px, py, pz) - rim(px, py, pz); };
     /* samples every half block over the chunk and one block round it */
     const h = .5, sx0 = x0 - 1, sz0 = z0 - 1, sy0 = y0, nx = (CH + 2) * 2 + 1, nz = nx, ny = (y1 - y0) * 2 + 1, si = (i, j, k) => i + nx * (k + nz * j);
     const Fv = new Float32Array(nx * ny * nz); for (let j = 0; j < ny; j++) for (let k = 0; k < nz; k++) { yield; for (let i = 0; i < nx; i++) Fv[si(i, j, k)] = F(sx0 + i * h, sy0 + j * h, sz0 + k * h); }
@@ -116,18 +149,19 @@ const CAVEROCK16 = (() => {
         else { c0 = cid[ci(i - 1, j - 1, k)]; c1 = cid[ci(i, j - 1, k)]; c2 = cid[ci(i, j, k)]; c3 = cid[ci(i - 1, j, k)]; }
         if (c0 < 0 || c1 < 0 || c2 < 0 || c3 < 0) continue; const d = s0 ? 1 : -1, dx = a === 0 ? d : 0, dy = a === 1 ? d : 0, dz = a === 2 ? d : 0;   /* toward the open side */
         tri(c0, c1, c2, dx, dy, dz); tri(c0, c2, c3, dx, dy, dz); used[c0] = used[c1] = used[c2] = used[c3] = 1; quads++; } } }
-    /* vertices: position, normal, colour, daylight, kind (0 rock, 1 drip) */
-    const nv = P.length / 3, out = []; const tmp = [0, 0, 0];
+    /* vertices: position, normal, lean of colour, daylight, kind (0 rock, 1 drip), shade, how deep under the stream (negative: above it) */
+    const nv = P.length / 3, out = []; const tmp = [0, 0, 0], D16 = HH.deep16 && HH.deep16.water ? HH.deep16 : null; if (D16) { yield; D16.water(K, x0, z0, y0, y1); yield; }
+    const lvl = (x, z) => { const l = D16 ? D16.levelBy(K, x0, z0, x, z) : -99; return l > -90 ? l : D16 && D16.levelNear ? D16.levelNear(x, z) : l; };   /* beside the water, and, where the bank is wide, what the stream stands at there */
     const aoAt = (px, py, pz, nx2, ny2, nz2) => 1 - .55 * clamp01(sbAt(px + nx2 * .8, py + ny2 * .8, pz + nz2 * .8) * 1.5) - .3 * clamp01(sbAt(px + nx2 * 1.7, py + ny2 * 1.7, pz + nz2 * 1.7) * 1.4);
     const skyAt = (px, py, pz, nx2, ny2, nz2) => { const X = Math.floor(px + nx2 * .6), Y = Math.floor(py + ny2 * .6), Z = Math.floor(pz + nz2 * .6); if (!inB(X, Y, Z)) return 0; const d = api.sky.get(IDX(X, Y, Z)); return d == null ? 0 : Math.exp(-d / 4.5); };
     for (let v = 0; v < nv; v++) { if (!(v & 31)) yield; const px = P[v * 3], py = P[v * 3 + 1], pz = P[v * 3 + 2], nx2 = NRM[v * 3], ny2 = NRM[v * 3 + 1], nz2 = NRM[v * 3 + 2], sk = used[v] ? skyAt(px, py, pz, nx2, ny2, nz2) : 0;
-      colAt(px, py, pz, nx2, ny2, nz2, sk, tmp, 0); out.push(px, py, pz, nx2, ny2, nz2, tmp[0], tmp[1], tmp[2], sk, 0, used[v] ? aoAt(px, py, pz, nx2, ny2, nz2) : 1); }
+      colAt(px, py, pz, nx2, ny2, nz2, sk, tmp, 0); out.push(px, py, pz, nx2, ny2, nz2, tmp[0], tmp[1], tmp[2], sk, 0, used[v] ? aoAt(px, py, pz, nx2, ny2, nz2) : 1, used[v] ? Math.max(-9, lvl(px, pz) - py) : -9); }
     /* the drips: small cones under the roof, thickest where the roof is flattest */
     let nvv = nv; for (let v = 0; v < nv; v++) { if (!(v & 127)) yield; if (!used[v]) continue; const ny2 = NRM[v * 3 + 1]; if (ny2 > -.72) continue; const px = P[v * 3], py = P[v * 3 + 1], pz = P[v * 3 + 2], hq = hi(px * 4, py * 4, pz * 4); if (hq > .34) continue;
       const L = .07 + .3 * hi(px * 7, py, pz * 7) ** 2, r = .03 + .05 * hi(px, py * 5, pz * 3), ox = (hi(px * 9, 1, pz) - .5) * .2, oz = (hi(px, 2, pz * 9) - .5) * .2, cx = px + ox, cz = pz + oz, top = py + .05;
-      colAt(cx, py, cz, 0, -1, 0, 0, tmp, 0); const cr = tmp[0] * .85 + .04, cg = tmp[1] * .85 + .04, cb = tmp[2] * .85 + .035, base = nvv;
-      for (let s = 0; s < 5; s++) { const an = s / 5 * 6.2832 + hq * 9, ca = Math.cos(an), sa = Math.sin(an); out.push(cx + ca * r, top, cz + sa * r, ca * .9, -.3, sa * .9, cr, cg, cb, 0, 1, .8); }
-      out.push(cx, py - L, cz, 0, -1, 0, cr * .9, cg * .9, cb * .9, 0, 1, 1); nvv += 6; for (let s = 0; s < 5; s++) I.push(base + s, base + 5, base + (s + 1) % 5); }
+      colAt(cx, py, cz, 0, -1, 0, 0, tmp, 0); const cr = tmp[0], cg = tmp[1], cb = tmp[2], base = nvv;
+      for (let s = 0; s < 5; s++) { const an = s / 5 * 6.2832 + hq * 9, ca = Math.cos(an), sa = Math.sin(an); out.push(cx + ca * r, top, cz + sa * r, ca * .9, -.3, sa * .9, cr, cg, cb, 0, 1, .8, -9); }
+      out.push(cx, py - L, cz, 0, -1, 0, cr * .9, cg * .9, cb * .9, 0, 1, 1, -9); nvv += 6; for (let s = 0; s < 5; s++) I.push(base + s, base + 5, base + (s + 1) % 5); }
     /* upload */
     yield; const idx32 = nvv > 65000; if (idx32 && !u32) { K.n = 0; K.dirty = false; return; }
     const m = K.buf || { vb: gl.createBuffer(), ib: gl.createBuffer() }; gl.bindBuffer(gl.ARRAY_BUFFER, m.vb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(out), gl.STATIC_DRAW);
@@ -166,11 +200,13 @@ const CAVEROCK16 = (() => {
     api.ms = Math.max(api.ms, performance.now() - t0); };   /* ms: the longest piece of it in one picture */
 
   /* ---------- drawing: near chunks only ---------- */
-  const PL = new Float32Array(32), PC = new Float32Array(32);
+  api.OC = new Float32Array(32); api.nOc = 0;   /* what shades the rock round it: 055zzzzzzzzu fills it */
+  const PL = api.PL = new Float32Array(32), PC = api.PC = new Float32Array(32);
   function lightsNow() { let n = 0; const L = typeof L116 !== 'undefined' ? L116 : null;
     let on = false; try { on = !!(L && L.np > 0 && typeof l116Enabled === 'function' && l116Enabled()); } catch (_) {}
     if (on) { let nk = 1; try { nk = 1 - smooth(.1, .45, L.st.s) * .75; } catch (_) {} const g = 1 / Math.max(.2, nk);   /* the lights are dimmed by day outdoors; under the rock they burn full */
-      for (let i = 0; i < Math.min(8, L.np); i++) { for (let k = 0; k < 4; k++) PL[n * 4 + k] = L.pl[i * 4 + k]; PC[n * 4] = L.pc[i * 4] * g; PC[n * 4 + 1] = L.pc[i * 4 + 1] * g; PC[n * 4 + 2] = L.pc[i * 4 + 2] * g; PC[n * 4 + 3] = 1; n++; } }
+      const D = HH.deep16 && HH.deep16.raw, own = D && D.on, lp = own ? D.pl : L.pl, lc = own ? D.pc : L.pc;   /* in the deep the lamps are turned up for everything that is not rock (055zzzzzzzzu) */
+      for (let i = 0; i < Math.min(8, L.np); i++) { for (let k = 0; k < 4; k++) PL[n * 4 + k] = lp[i * 4 + k]; PC[n * 4] = lc[i * 4] * g; PC[n * 4 + 1] = lc[i * 4 + 1] * g; PC[n * 4 + 2] = lc[i * 4 + 2] * g; PC[n * 4 + 3] = 1; n++; } }
     else { try { const hd = typeof held === 'function' ? held() : null; if (hd && /torch|lantern/.test(hd.id || '') && !(typeof TORCH16 !== 'undefined' && TORCH16.dark())) { const t = performance.now() / 1000, fl = .82 + .12 * Math.sin(t * 9.3) * Math.sin(t * 5.1) + .06 * Math.sin(t * 23);
         PL[0] = P.x - Math.sin(P.yaw) * .4; PL[1] = P.y + 1.45; PL[2] = P.z - Math.cos(P.yaw) * .4; PL[3] = 7.5; PC[0] = 1.25 * fl; PC[1] = .69 * fl; PC[2] = .3 * fl; PC[3] = 1; n = 1; } } catch (_) {} }
     api.lights = n; return n; }
@@ -192,61 +228,77 @@ const CAVEROCK16 = (() => {
     const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.generateMipmap(gl.TEXTURE_2D);
     gl.activeTexture(gl.TEXTURE0); api.tex = t; }
+  /* the rock from a hand's breadth: two pictures baked by tools/caves/lining.py, asked for while the game loads; a plain grey stands in until they are there */
+  const PIC = { rel: null, col: null, ok: 0 };
+  function picture(n, dull) { const t = gl.createTexture(), put = (im, big) => { gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, t); if (big) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array(dull));
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, big ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (big) { gl.generateMipmap(gl.TEXTURE_2D); const e = gl.getExtension('EXT_texture_filter_anisotropic'); if (e) gl.texParameterf(gl.TEXTURE_2D, e.TEXTURE_MAX_ANISOTROPY_EXT, 4); } gl.bindTexture(gl.TEXTURE_2D, null); gl.activeTexture(gl.TEXTURE0); };
+    put(null, false); const im = new Image(); im.onload = () => { try { put(typeof texFit1411 === 'function' ? texFit1411(im) : im, true); PIC.ok++; } catch (e) { err('picture ' + n, e); } }; im.onerror = () => err('picture ' + n, 'did not come'); im.src = 'images/cave/' + n + '.jpg'; return t; }
+  function pictures() { if (!PIC.rel) { PIC.rel = picture('lining', [128, 128, 128]); PIC.col = picture('lining-c', [118, 108, 100]); } return PIC; } api.pictures = pictures; api.pic = PIC;
   function program() { if (api.prog) return api.prog;
-    api.prog = mkProg(`attribute vec3 aPos;attribute vec3 aNor;attribute vec3 aCol;attribute vec3 aSK;uniform mat4 uVP;varying highp vec3 vP;varying vec3 vN;varying vec3 vC;varying vec3 vSK;
-void main(){vP=aPos;vN=aNor;vC=aCol;vSK=aSK;gl_Position=uVP*vec4(aPos,1.);}`,
+    api.prog = mkProg(`attribute vec3 aPos;attribute vec3 aNor;attribute vec3 aCol;attribute vec3 aSK;attribute float aW;uniform mat4 uVP;varying highp vec3 vP;varying vec3 vN;varying vec3 vC;varying vec4 vSK;
+void main(){vP=aPos;vN=aNor;vC=aCol;vSK=vec4(aSK,aW);gl_Position=uVP*vec4(aPos,1.);}`,
 `precision highp float;/* nolight116: the cave rock is lit here, by the lights under the rock only */
-uniform vec4 uReach16;uniform vec2 uFloor16;uniform sampler2D uRock;uniform vec3 uCam;uniform vec4 uPL[8];uniform vec4 uPC[8];uniform float uNL,uAmb;uniform vec3 uDay,uFog;uniform vec2 uFogR;varying highp vec3 vP;varying vec3 vN;varying vec3 vC;varying vec3 vSK;
-const float E=1./256.;
-float kn(vec2 u){return texture2D(uRock,u).r;}
-void main(){vec3 p=vP;vec3 N=normalize(vN);float roof=clamp(-N.y*1.6-.3,0.,1.),fl=clamp(N.y*1.6-.4,0.,1.),wall=1.-max(roof,fl);
-vec3 w=pow(abs(N),vec3(4.));w/=w.x+w.y+w.z;float s=.42;vec2 ux=p.zy*s,uy=p.xz*s+vec2(.37,.11),uz=p.xy*s+vec2(.71,.53);
-float hx=kn(ux),hy=kn(uy),hz=kn(uz);vec2 gx=vec2(kn(ux+vec2(E,0.))-hx,kn(ux+vec2(0.,E))-hx),gy=vec2(kn(uy+vec2(E,0.))-hy,kn(uy+vec2(0.,E))-hy),gz=vec2(kn(uz+vec2(E,0.))-hz,kn(uz+vec2(0.,E))-hz);
-float h=hx*w.x+hy*w.y+hz*w.z;
-// The lower tube stays level from the sump until just short of the
-// spring. Read the generated endpoints, including on other seeds.
-vec2 reach=uReach16.zw-uReach16.xy;
-float along=clamp(dot(p.xz-uReach16.xy,reach)/max(1.,dot(reach,reach)),0.,1.);
-float tube=step(.5,uFloor16.x)*(1.-smoothstep(4.,7.,length(p.xz-uReach16.xy-along*reach)));
-float level=mix(uFloor16.x,uFloor16.y,smoothstep(.76,1.,along));
-float tide=p.y-level+.13*(h-.5);
-float damp=tube*(1.-smoothstep(.04,.91,tide));
-vec3 pa=texture2D(uRock,ux*.19).rgb*w.x+texture2D(uRock,uy*.19).rgb*w.y+texture2D(uRock,uz*.19).rgb*w.z;float big=pa.g;
-vec2 ru=p.xz*vec2(.11,.37)+vec2(big*.9,big*.35);float rope=texture2D(uRock,ru).b;
-float rough=mix(.3,1.15,smoothstep(.25,.75,big));float depth=(.045*(1.-.8*fl)+.1*roof+.03*wall)*rough*(1.-.6*vSK.y);
-depth*=1.-.58*tube;vec3 grad=w.x*vec3(0.,gx.y,gx.x)+w.y*vec3(gy.x,0.,gy.y)+w.z*vec3(gz.x,gz.y,0.);grad/=E;grad*=s;
-float r2=texture2D(uRock,ru+vec2(E,0.)).b-rope,r3=texture2D(uRock,ru+vec2(0.,E)).b-rope;
-vec3 n=normalize(N-depth*grad-fl*.08*vec3(r2*.11,0.,r3*.37)/E);
-vec3 c=vC*(.78+.5*big);c*=mix(.5+.8*h,1.,vSK.y*.5);c*=1.+fl*(.45*rope-.2);
-c=mix(c,vec3(.52,.5,.45),roof*smoothstep(.55,.85,h)*smoothstep(.35,.7,big)*.75*(1.-vSK.y));
-float ao=vSK.z*(.55+.45*smoothstep(.05,.45,h));
-// Damp foot, broken evaporation line and a narrow glint on wet basalt.
-c=mix(c,c*vec3(.48,.59,.68),damp);
-c+=tube*vec3(.06,.052,.045)*smoothstep(.35,.7,big)*(1.-smoothstep(.025,.135,abs(tide-.24)));
-vec3 V=normalize(uCam-p);vec3 L=vec3(0.);float gloss=(.25+.6*wall+.3*vSK.y)*(.4+.6*h);
-for(int i=0;i<8;i++){if(float(i)>=uNL)break;vec3 d=uPL[i].xyz-p;float r=length(d);float R=uPL[i].w*2.6;float a=clamp(1.-r/R,0.,1.);a=pow(a,1.5)*1.6/(1.+.006*r*r);if(a<=0.)continue;vec3 l=d/r;
-float lam=max(dot(n,l),0.);float sp=pow(max(dot(n,normalize(l+V)),0.),26.)*gloss;L+=uPC[i].rgb*a*(lam*(.75+.25*ao)+sp*.8);}
-L=mix(L,L*vec3(.64,.78,.89)/(1.+.16*L),tube);
-vec3 sky=uDay*vSK.x*(.35+.65*clamp(n.y*.5+.5,0.,1.))*ao;vec3 col=c*(L+sky+vec3(uAmb)*ao);
-col+=damp*.026*L*pow(1.-abs(dot(V,n)),3.);
-float dist=length(uCam-p);col=mix(col,uFog,smoothstep(uFogR.x,uFogR.y,dist));gl_FragColor=vec4(col,1.);}`);
+uniform sampler2D uRock,uRel,uCol;uniform vec3 uCam;uniform vec4 uPL[8];uniform vec4 uPC[8];uniform float uNL,uAmb,uClip,uT;uniform vec3 uDay,uFog;uniform vec2 uFogR;uniform vec4 uHo,uHy;uniform vec3 uHd,uHc;uniform highp vec4 uOc[8];uniform float uNO;varying highp vec3 vP;varying vec3 vN;varying vec3 vC;varying vec4 vSK;
+void main(){if(vP.y<uClip)discard;vec3 p=vP;vec3 N=normalize(vN);float roof=clamp(-N.y*1.6-.3,0.,1.),fl=clamp(N.y*1.6-.4,0.,1.);
+vec3 w=abs(N);w*=w;w*=w;w/=w.x+w.y+w.z;const float s=.4167;vec2 ux=p.zy*s,uy=p.xz*s+vec2(.37,.11),uz=p.xy*s+vec2(.71,.53);
+/* near: the skin of the lava, a tile of 2.4 m; far: the same shapes nine metres wide, so that no two walls repeat */
+vec3 ax=texture2D(uRel,ux).rgb,ay=texture2D(uRel,uy).rgb,az=texture2D(uRel,uz).rgb;w*=.35+vec3(ax.b,ay.b,az.b);w/=w.x+w.y+w.z;
+vec3 bx=texture2D(uRel,ux.yx*.27+.2).rgb,by=texture2D(uRel,uy.yx*.27+.6).rgb,bz=texture2D(uRel,uz.yx*.27+.4).rgb;
+float h=ax.b*w.x+ay.b*w.y+az.b*w.z,H=bx.b*w.x+by.b*w.y+bz.b*w.z;vec2 a=ax.rg*2.-1.,b=ay.rg*2.-1.,c0=az.rg*2.-1.,d0=bx.rg*2.-1.,e=by.rg*2.-1.,f=bz.rg*2.-1.;
+vec3 tilt=(w.x*vec3(0.,a.r,a.g)+w.y*vec3(b.g,0.,b.r)+w.z*vec3(c0.g,c0.r,0.))*(1.-.35*fl)+(w.x*vec3(0.,d0.g,d0.r)+w.y*vec3(e.r,0.,e.g)+w.z*vec3(f.r,f.g,0.))*.42;
+/* closer than an arm: grains of a millimetre */
+float close=smoothstep(2.6,.7,length(uCam-p));if(close>.0){vec3 g1=texture2D(uRel,ux*4.3+.1).rgb*w.x+texture2D(uRel,uy*4.3+.3).rgb*w.y+texture2D(uRel,uz*4.3+.7).rgb*w.z;tilt+=(w.x*vec3(0.,g1.r,g1.g)+w.y*vec3(g1.g,0.,g1.r)+w.z*vec3(g1.g,g1.r,0.)-.5*(1.-w))*1.2*close;h=mix(h,g1.b,.35*close);}
+float dist=length(uCam-p);vec3 n=normalize(N+tilt*mix(1.15,.8,vSK.y));
+vec3 c=texture2D(uCol,ux).rgb*w.x+texture2D(uCol,uy).rgb*w.y+texture2D(uCol,uz).rgb*w.z;c*=c;c*=vC*1.62;c=mix(vec3(dot(c,vec3(.33))),c,.92);
+vec3 q=texture2D(uRock,ux*.31).rgb*w.x+texture2D(uRock,uy*.31).rgb*w.y+texture2D(uRock,uz*.31).rgb*w.z;c*=.72+.56*q.g;c*=.55+.75*H;
+/* what the water does: black and slick where it splashes, a pale line of lime where it once stood, the flame's light lost in it below */
+float dw=vSK.w+(q.g-.5)*.14+(h-.5)*.05,wet=smoothstep(-.34,-.04,dw),under=smoothstep(-.01,.03,dw);float ring=smoothstep(-.62,-.47,dw)*(1.-smoothstep(-.42,-.33,dw))*smoothstep(.35,.62,h*.5+q.r*.6);
+c=mix(c,vec3(.46,.43,.37),ring*.55*(1.-fl));c*=1.-.52*wet;c=mix(c,vec3(.085,.070,.050)*(.6+.8*h),under*fl*.55);
+/* what the stream let fall: brown silt and black sand with small stones in it, wherever the ground is flat on its bed and a forearm above it. It fills the low places first, and stones show in patches (1 Jan 2027) */
+vec2 bn=vec2(texture2D(uRock,p.xz*.13+.1).r,texture2D(uRock,vec2(p.z*.8-p.x*.6,p.x*.8+p.z*.6)*.43).g)-.5;float si=smoothstep(.55,.86,N.y+bn.y*.3)*smoothstep(-1.0,-.40,vSK.w+bn.x*1.5+bn.y*.9);si=smoothstep(.34,.66,si*1.38+(.5-h)*.75+(q.r-.5)*.55+(H-.5)*.35-.06)*step(.02,si);
+if(si>.01){float gr=smoothstep(.44,.60,texture2D(uRock,p.xz*.17+.3).g+(q.r-.5)*.3)*.75+.10,pf=smoothstep(8.,3.5,dist);vec2 g=p.xz*15.,gi=floor(g),gf=g-gi;vec3 pn=vec3(0.),pc=vec3(.1);float top=0.,sh=1.;
+if(pf>.01)for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 o=vec2(float(i),float(j)),id=mod(gi+o,61.);vec3 r=fract(sin(vec3(dot(id,vec2(127.1,311.7)),dot(id,vec2(269.5,183.3)),dot(id,vec2(419.2,371.9))))*4375.85);if(fract(r.x*7.3+r.z*3.1)>gr)continue;vec2 d=gf-o-.2-.6*r.xy+(vec2(h,q.r)-.5)*.16;float an=r.z*6.3,ca=cos(an),sa=sin(an),R=.10+.38*r.z*r.z*r.z*(.5+r.x);/* broken on five sides, the corners worn: [S] what a stream carries over a lava floor has come a few hundred metres, not down from a mountain */vec2 e1=vec2(ca,sa)*(.72+.5*r.y),e2=vec2(-sa,ca)*(1.0+.8*r.x),e3=vec2(.71,.71)*(.8+.5*r.x),e4=vec2(.64,-.77)*(.85+.5*r.y),ed=e1;float l=dot(d,e1),l2=-dot(d,e1)*(1.+.5*r.x);if(l2>l){l=l2;ed=-e1;}l2=abs(dot(d,e2));if(l2>l){l=l2;ed=e2*sign(dot(d,e2));}l2=abs(dot(d,e3));if(l2>l){l=l2;ed=e3*sign(dot(d,e3));}l2=abs(dot(d,e4));if(l2>l){l=l2;ed=e4*sign(dot(d,e4));}l=mix(l,length(d),.58)/R;sh=min(sh,smoothstep(.7,1.6,l));
+if(l<1.){float z=sqrt(1.-l*l)*R;if(z>top){top=z;vec2 dd=mix(ed*R*.55,d,.5)*smoothstep(.30,.85,l);pn=vec3(dd.x,R*.8*(1.-.35*l),dd.y)+(vec3(r.y,1.,r.x)-vec3(.5,1.,.5))*R*.5;float k=fract(r.y*5.7+r.x);pc=k<.55?vec3(.046,.042,.039):k<.86?vec3(.083,.073,.062):k<.96?vec3(.098,.058,.040):vec3(.150,.130,.104);pc*=(.7+.5*r.x)*(.7+.6*q.g);}}}
+vec3 sc=mix(vec3(.060,.047,.035),vec3(.112,.090,.066),smoothstep(.3,.7,q.g*.6+H*.4))*(.78+.44*q.r);vec2 gu=vec2(p.x*.83-p.z*.56,p.x*.56+p.z*.83);vec3 gt=(texture2D(uRock,gu*1.13).rgb+texture2D(uRock,gu.yx*3.71+.3).brg)*.5;/* two sheets turned against each other: one alone showed its pattern like the skin of a lizard */sc*=.78+.44*gt.r;sc=mix(sc,vec3(.040,.036,.033),smoothstep(.60,.72,gt.g)*.6*pf);vec3 sn=normalize(N+tilt*.06+vec3(gt.r-.5,0.,gt.g-.5)*.55*pf+vec3(q.r-.5+bn.x,0.,q.b-.5+bn.y)*.35);sc*=mix(1.,.45+.55*sh,pf);if(top>0.){sc=mix(sc,pc*(.8+.4*h),pf);sn=normalize(mix(sn,normalize(normalize(pn)+tilt*.35),pf*.9));}
+sc*=1.-.50*wet;c=mix(c,sc,si);n=normalize(mix(n,sn,si));}
+/* the living film of the dark: colonies of a pinhead that grow together into mats, yellow, white and seldom red, on walls and roof that stay damp (Cueva del Viento) */
+float reg=texture2D(uRock,p.xz*.021+p.y*.013+.13).g,zone=smoothstep(.56,.72,reg)*(1.-fl)*(1.-vSK.x)*(1.-smoothstep(-.5,-.2,dw));float dots=q.r*.55+h*.30+q.g*.25;float mat=zone*smoothstep(.72-.42*zone*smoothstep(.55,.75,q.g+.12*h),.80,dots);
+float kind=texture2D(uRock,p.xz*.013+.61).g;vec3 mc=kind>.56?vec3(.50,.50,.45):kind<.36?vec3(.36,.13,.07):vec3(.50,.39,.10);c=mix(c,mc*(.55+.6*h),mat*.86);
+float crust=roof*smoothstep(.62,.9,h)*smoothstep(.5,.75,q.g);c=mix(c,vec3(.42,.40,.36),crust*.55*(1.-vSK.y));
+/* as far in as the day and the rain reach, the rock is weathered like the cliff outside: greyer, darker, its thin crusts long gone. Or one sees where the tube was put into the hill (1 Jan 2027) */
+float we=smoothstep(.45,.95,vSK.x)*(1.-si);if(we>.01){float gy=dot(c,vec3(.33));c=mix(c,mix(vec3(gy),vec3(.082,.078,.074),.45)*(.66+.62*q.g)*vec3(.97,1.,1.02),we*.85);c=mix(c,vec3(.19,.185,.10)*(.6+.8*h),we*smoothstep(.62,.80,q.r*.6+H*.4)*smoothstep(-.3,.5,N.y)*.45);n=normalize(mix(n,N,we*.30));}
+float ao=vSK.z*(.35+.65*smoothstep(.05,.6,h));vec3 V=(uCam-p)/dist;float smo=mix(smoothstep(.42,.8,h)*.55+.18,1.,max(wet*(1.-under),vSK.y*.7))*(1.-.8*mat)*(1.-.7*si);
+/* what stands on the rock: upright round bodies, a jar or somebody's legs and trunk. Right beside them less of everything comes in (oc), and the two nearest flames throw their shadow (sh). w holds both measures: whole part = height between its two round ends in 64ths, rest = half its width */
+float oc=1.;if(uNO>.5)for(int j=0;j<8;j++){if(float(j)>=uNO)break;highp vec4 o=uOc[j];float le=floor(o.w),R=o.w-le;vec3 d=o.xyz-p;d.y+=clamp(-d.y,0.,le/64.);float r2=dot(d,d);if(r2<R*R*22.)oc*=1.-.88*clamp(dot(N,d)/sqrt(r2)*.8+.3,0.,1.)*min(1.,R*R/r2);}ao*=oc;
+vec3 L=vec3(0.),sp=vec3(0.),bo=vec3(0.);vec3 ex=under*max(dw,0.)*vec3(.70,.42,.50);
+for(int i=0;i<8;i++){if(float(i)>=uNL)break;vec3 d=uPL[i].xyz-p;float r=length(d);vec3 l=d/max(r,.01),lc=uPC[i].rgb;if(uPL[i].w<0.)/* the hole in the roof: the sky itself right under it, beside it only the lit wall of its shaft (055zzzzzzzzu) */lc*=(.34+.66*smoothstep(.80,.97,l.y))*smoothstep(-.04,.30,l.y)*62./(26.+r*r);else{float k=clamp(1.-r/(uPL[i].w*2.6),0.,1.);if(k<=0.)continue;lc*=k*2.5/(1.+.15*r*r);
+if(uNO>.5&&i<2){float sh=1.;for(int j=0;j<8;j++){if(float(j)>=uNO)break;highp vec4 o=uOc[j];float le=floor(o.w),R=o.w-le;vec3 d=o.xyz-p;float t=dot(d.xz,l.xz)/max(dot(l.xz,l.xz),.02);t=clamp(t,0.,r);if(t<.03)continue;vec3 e=d-l*t;e.y+=clamp(-e.y,0.,le/64.);float b=length(e),pe=R*.10+.045*t;sh*=smoothstep(R-pe,R+pe*1.3,b);}lc*=.10+.90*sh;}}
+float g=dot(N,l),lam=max(dot(n,l),0.)*smoothstep(-.12,.42,g+(h-.5)*.75+(H-.5)*.35);L+=lc*lam;bo+=lc*(.16+.10*g);vec3 hv=normalize(l+V);float nh=max(dot(n,hv),0.);sp+=lc*lam*(pow(nh,18.)*.10*smo+pow(nh,140.)*1.6*wet*(1.-under)*(1.-.65*si)+pow(nh,60.)*mat*step(.74,q.r)*2.2*vec3(1.,.86,.52));}
+/* the sun straight down the shaft: lit is what sees it through both ends of it, with a ragged edge */
+if(uHo.w>0.){vec2 e=(vec2(q.g,q.r)-.5)*.34,a=p.xz+uHd.xz*((uHy.x-p.y)/uHd.y)-uHo.xy+e,b=p.xz+uHd.xz*((uHy.y-p.y)/uHd.y)-uHo.xy+e;float m=smoothstep(uHo.z,uHo.z-.22,length(b))*(p.y>uHy.x?1.:smoothstep(uHo.z,uHo.z-.22,length(a)))*step(p.y,uHy.y);L+=uHc*(uHo.w*m*max(dot(n,uHd),0.));}
+if(under>.01){float ca=texture2D(uRock,p.xz*.33+uT*.021).g+texture2D(uRock,p.zx*.41-uT*.017).g;L*=.75+1.5*pow(clamp(1.-abs(ca-1.02)*3.4,0.,1.),3.);}
+L*=exp(-ex);bo*=exp(-ex);vec3 sky=uDay*vSK.x*(.35+.65*clamp(n.y*.5+.5,0.,1.))*ao;vec3 col=c*(L+bo*ao+sky*(2.2-1.56*uHy.z)*mix(1.,.80,vSK.x)+vec3(uAmb*(1.-.6*uHy.z))*ao)+sp;
+/* a film's answer to so little light: it opens up, and what is near the flame does not burn out */
+col*=1.-smoothstep(uFogR.x,uFogR.y,dist);col=col/(col+vec3(.80))*1.55;col*=col*.35+.72;col=pow(max(col,0.),vec3(.4545));col=max(col-.018,0.)+uFog;gl_FragColor=vec4(col,1.);}`);
     return api.prog; }
+  /* eyes used to the day see a cave's mouth dark, and only a few metres in, and a moment later, does the rock come up out of it (1 Jan 2027: the rock was lit as for an eye inside, whoever looked; from the shore the mouths
+     glowed pale in a cliff that lay in the shade). 1 for an eye in the open, falling as it goes in where the daylight does; about a second to get used to either */
+  api.eye = 1; let eyeT = 0;
+  function used() { const now = performance.now(), dt = Math.min(.2, (now - eyeT) / 1000); eyeT = now; const d = api.sky ? api.sky.get(IDX(Math.floor(camEx), Math.floor(camEy), Math.floor(camEz))) : undefined, want = d === undefined ? HH.deep16 && HH.deep16.inCave && HH.deep16.inCave(camEx, camEy, camEz) >= 0 ? 0 : 1 : Math.exp(-d / 4.5); api.eye += Math.max(-dt * 1.1, Math.min(dt * 1.1, want - api.eye)); }
+  /* the pieces of rock within reach, seen through any camera: the eye's own, or the stream's mirror (055zzzzzzzzu) */
+  function pieces(vp, far, clip, camY, sk) { const pr = program(); gl.useProgram(pr.p); enableAttrs(pr.a.aPos, pr.a.aNor, pr.a.aCol, pr.a.aSK, pr.a.aW); const pi = pictures();
+    gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, rockTex()); gl.uniform1i(pr.u.uRock, 5); gl.activeTexture(gl.TEXTURE6); const six = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.bindTexture(gl.TEXTURE_2D, pi.rel); gl.uniform1i(pr.u.uRel, 6); gl.activeTexture(gl.TEXTURE7); const seven = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.bindTexture(gl.TEXTURE_2D, pi.col); gl.uniform1i(pr.u.uCol, 7); gl.activeTexture(gl.TEXTURE0);
+    gl.uniformMatrix4fv(pr.u.uVP, false, vp); gl.uniform3f(pr.u.uCam, camEx, camY, camEz); gl.uniform4fv(pr.u['uPL[0]'], PL); gl.uniform4fv(pr.u['uPC[0]'], PC); gl.uniform1f(pr.u.uNL, api.lights); gl.uniform1f(pr.u.uNO, api.nOc); if (api.nOc) gl.uniform4fv(pr.u['uOc[0]'], api.OC); gl.uniform1f(pr.u.uClip, clip); gl.uniform1f(pr.u.uT, performance.now() / 1000 % 600);
+    const DP = HH.deep16, HD = DP && DP.day, day = DP && DP.k > 0 && HD ? HD.lvl : sk && sk.lvl != null ? Math.max(0, Math.min(1, sk.lvl)) : .5,   /* the light in a shaft does not go out because somebody stands in the dark below */ sc = sk && sk.sc ? sk.sc : [.6, .7, .85], wet = P.headWater === true; gl.uniform3f(pr.u.uDay, sc[0] * day * .9 + .05 * day, sc[1] * day * .95 + .05 * day, sc[2] * day + .06 * day);
+    if (wet) { gl.uniform3f(pr.u.uFog, .0035, .0085, .0075); gl.uniform2f(pr.u.uFogR, .4, 8); } else { gl.uniform3f(pr.u.uFog, .004, .0035, .0035); gl.uniform2f(pr.u.uFogR, 9, 36); } gl.uniform1f(pr.u.uAmb, .008 + .014 * (sk && sk.lvl != null ? Math.max(0, Math.min(1, sk.lvl)) : .5)); { const s = HD && HD.on ? HD.sun : 0, c = s ? HD.patch / Math.max(.2, HD.C[0]) : 0; gl.uniform4f(pr.u.uHo, HD ? HD.x : 0, HD ? HD.z : 0, HD ? HD.r : 1, s > 0 ? Math.min(1, HD.C[0] * 1.5) : 0); gl.uniform4f(pr.u.uHy, HD ? HD.y0 : 0, HD ? HD.y1 : 1, api.eye, 0); gl.uniform3f(pr.u.uHd, s ? HD.D[0] : 0, s ? HD.D[1] : 1, s ? HD.D[2] : 0); gl.uniform3f(pr.u.uHc, s ? HD.C[0] * c : 0, s ? HD.C[1] * c : 0, s ? HD.C[2] * c : 0); } gl.disable(gl.CULL_FACE); let n = 0;
+    for (const K of api.list) { if (!K.buf || !K.n || K.d > far || !frusBox(K.cx * CH - 1, K.y0 - 2, K.cz * CH - 1, K.cx * CH + CH + 1, K.y1 + 2, K.cz * CH + CH + 1) && clip < 0) continue; n++; gl.bindBuffer(gl.ARRAY_BUFFER, K.buf.vb); gl.vertexAttribPointer(pr.a.aPos, 3, gl.FLOAT, false, 52, 0); gl.vertexAttribPointer(pr.a.aNor, 3, gl.FLOAT, false, 52, 12); gl.vertexAttribPointer(pr.a.aCol, 3, gl.FLOAT, false, 52, 24); gl.vertexAttribPointer(pr.a.aSK, 3, gl.FLOAT, false, 52, 36); gl.vertexAttribPointer(pr.a.aW, 1, gl.FLOAT, false, 52, 48);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, K.buf.ib); gl.drawElements(gl.TRIANGLES, K.n, K.idx32 ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, 0); }
+    gl.enable(gl.CULL_FACE); gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, six); gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, seven); gl.activeTexture(gl.TEXTURE0); api.seen = n; }
   { const old = drawHouses; drawHouses = function (sk) { const r = old.apply(this, arguments);
       try { if (prep() && api.list.length) { let near = null, nd = 1e9, any = false;
           for (const K of api.list) { const d = Math.hypot(K.cx * CH + CH / 2 - camEx, K.cz * CH + CH / 2 - camEz); K.d = d; if (d < 88 && (K.dirty || !K.buf) && d < nd) { nd = d; near = K; } if (d < 72 && K.buf && K.n) any = true; }
           if (near) { api.work(near, nd); if (near.buf && near.n) any = true; }
-          if (any && (api.tex || nd < 30)) { const pr = program(); gl.useProgram(pr.p); enableAttrs(pr.a.aPos, pr.a.aNor, pr.a.aCol, pr.a.aSK); const nl = lightsNow(); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, rockTex()); gl.uniform1i(pr.u.uRock, 5); gl.activeTexture(gl.TEXTURE0);
-            gl.uniformMatrix4fv(pr.u.uVP, false, mVP); gl.uniform3f(pr.u.uCam, camEx, camEy, camEz); gl.uniform4fv(pr.u['uPL[0]'], PL); gl.uniform4fv(pr.u['uPC[0]'], PC); gl.uniform1f(pr.u.uNL, nl);
-            const spring=CAVES16.spring,tail=CAVES16.river?.end;
-            if(spring && tail){
-              gl.uniform4f(pr.u.uReach16,tail.x,tail.z,spring.x,spring.z);
-              gl.uniform2f(pr.u.uFloor16,tail.f+.88,spring.y0+1.88);
-            }else gl.uniform2f(pr.u.uFloor16,0,0);
-            const day = sk && sk.lvl != null ? Math.max(0, Math.min(1, sk.lvl)) : .5, sc = sk && sk.sc ? sk.sc : [.6, .7, .85]; gl.uniform3f(pr.u.uDay, sc[0] * day * .9 + .05 * day, sc[1] * day * .95 + .05 * day, sc[2] * day + .06 * day);
-            gl.uniform3f(pr.u.uFog, .006, .005, .005); gl.uniform2f(pr.u.uFogR, 5, 30); gl.uniform1f(pr.u.uAmb, .022); gl.disable(gl.CULL_FACE);
-            for (const K of api.list) { if (!K.buf || !K.n || K.d > 72) continue; gl.bindBuffer(gl.ARRAY_BUFFER, K.buf.vb); gl.vertexAttribPointer(pr.a.aPos, 3, gl.FLOAT, false, 48, 0); gl.vertexAttribPointer(pr.a.aNor, 3, gl.FLOAT, false, 48, 12); gl.vertexAttribPointer(pr.a.aCol, 3, gl.FLOAT, false, 48, 24); gl.vertexAttribPointer(pr.a.aSK, 3, gl.FLOAT, false, 48, 36);
-              gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, K.buf.ib); gl.drawElements(gl.TRIANGLES, K.n, K.idx32 ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, 0); }
-            gl.enable(gl.CULL_FACE); } } } catch (e) { err('draw', e); }
+          if (any && (api.tex || nd < 30)) { lightsNow(); used(); if (HH.deep16 && HH.deep16.shades) HH.deep16.shades(); if (HH.deep16 && HH.deep16.reflect) HH.deep16.reflect((vp, l) => pieces(vp, 40, l, 2 * l - camEy, sk)); pieces(mVP, 72, -1e3, camEy, sk); } } } catch (e) { err('draw', e); }
       return r; }; }
   window.__caverock16 = () => ({ on: api.on, chunks: api.list.length, built: api.built, tris: Math.round(api.tris), quads: api.quads, dropped: api.dropped, ms: +api.ms.toFixed(1), lights: api.lights, err: api.err });
   return api;

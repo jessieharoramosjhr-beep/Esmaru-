@@ -14,13 +14,15 @@ HH.pen16 = (() => {
   const DUNG = t => [.050 * t, .0425 * t, .034 * t];
 
   /* ---- the ring: each piece runs from half way to the piece before it to half way to the one after it, bent through its own middle ---- */
-  function ring(L) {
-    const pen = V82.pen; if (!pen) return; const A = L.filter(p => p.tid === 'wattle82' && hypot(p.x + .5 - pen.x, p.z + .5 - pen.z) < 4).map(p => { const x = p.x + .5 - pen.x, z = p.z + .5 - pen.z, r = hypot(x, z), k = (r * .45 + 2.35 * .55) / r; return { p, a: atan2(x, z), x: pen.x + x * k, z: pen.z + z * k }; }).sort((a, b) => a.a - b.a); const n = M.n = A.length; if (n < 3) return;
+  const THORN = [];
+  function ring(L) { M.n = 0; THORN.length = 0; M.thorn = null; const Y = HH.yardBook16; if (V82.pen) one(L, V82.pen, true); if (Y && Y.pens) for (let i = Y.pens.length - 1; i >= 0; i--) one(L, Y.pens[i], false); M.thorns = THORN; }   /* the village's, and those laid from the Build Book (055zzzzzzzzt3) */
+  function one(L, pen, own) {
+    const A = L.filter(p => p.tid === 'wattle82' && hypot(p.x + .5 - pen.x, p.z + .5 - pen.z) < 4).map(p => { const x = p.x + .5 - pen.x, z = p.z + .5 - pen.z, r = hypot(x, z), k = (r * .45 + 2.35 * .55) / r; return { p, a: atan2(x, z), x: pen.x + x * k, z: pen.z + z * k }; }).sort((a, b) => a.a - b.a); const n = A.length; if (own) M.n = n; pen.n16 = n; if (n < 3) return;
     let g = 0, w = 0; for (let i = 0; i < n; i++) { const d = (A[(i + 1) % n].a - A[i].a + TW) % TW; if (d > w) { w = d; g = i; } }   /* the widest gap is the gate: it lies after piece g */
     for (let i = 0; i < n; i++) {
       const q = A[i], b = A[(i + n - 1) % n], f = A[(i + 1) % n], first = i === (g + 1) % n, last = i === g, p = q.p, mid = (u, v) => [(u.x + v.x) / 2, (u.z + v.z) / 2], out = v => [q.x + (q.x - v.x) * .34, q.z + (q.z - v.z) * .34];
       p.cx = q.x; p.cz = q.z; p.visualYaw1 = atan2(pen.x - q.x, pen.z - q.z); const c = cos(p.visualYaw1), s = sin(p.visualYaw1), into = v => { const x = v[0] - q.x, z = v[1] - q.z; return [c * x - s * z, s * x + c * z]; };
-      if (last) { const u = hypot(q.x - pen.x, q.z - pen.z) || 1, ox = (q.x - pen.x) / u, oz = (q.z - pen.z) / u; M.thorn = { p, x: q.x + ox * .72, z: q.z + oz * .72, a: atan2(-oz, ox) + PI / 2 + .25 }; }
+      if (last) { const u = hypot(q.x - pen.x, q.z - pen.z) || 1, ox = (q.x - pen.x) / u, oz = (q.z - pen.z) / u; const t = { p, x: q.x + ox * .72, z: q.z + oz * .72, a: atan2(-oz, ox) + PI / 2 + .25 }; THORN.push(t); if (own) M.thorn = t; }
       p._pen16 = { a: into(first ? out(f) : mid(b, q)), b: into(last ? out(b) : mid(q, f)), first, last, run: i, next: (i + 1) % n };
     }
   }
@@ -60,9 +62,9 @@ HH.pen16 = (() => {
   /* the square board each piece had until now */
   delete K.also.wattle82; ROUND81.wattle82 = () => {};
   /* the dry thorn that closes it at night (thorn16gate, 055zzzzzzq), dragged aside for the day */
-  { const was = scatterDraw82; scatterDraw82 = function () { const r = was.apply(this, arguments), t = M.thorn; if (!t || IN.on || !IB82.M.thorn16gate) return r; const dx = t.x - camEx, dz = t.z - camEz; if (dx * dx + dz * dz > 2500) return r;
+  { const was = scatterDraw82; scatterDraw82 = function () { const r = was.apply(this, arguments); if (IN.on || !IB82.M.thorn16gate) return r; for (let i = 0; i < THORN.length; i++) { const t = THORN[i], dx = t.x - camEx, dz = t.z - camEz; if (dx * dx + dz * dz > 2500) continue;
     if (t.of !== K.list()) { t.of = K.list(); const y = HH.rooted16 && HH.rooted16.at ? HH.rooted16.at(t.x, t.z) : NaN; t.y = y === y ? y : t.p.y; }
-    if (!frusSphere || frusSphere(t.x, t.y + .3, t.z, 1)) ib82Add('thorn16gate', t.x, t.y - .02, t.z, t.a, 1.05, .9, .9, 1, 1, 1, sunFrac(floor(t.x), floor(t.y) + 1, floor(t.z)), 0); return r; }; }
+    if (!frusSphere || frusSphere(t.x, t.y + .3, t.z, 1)) ib82Add('thorn16gate', t.x, t.y - .02, t.z, t.a, 1.05, .9, .9, 1, 1, 1, sunFrac(floor(t.x), floor(t.y) + 1, floor(t.z)), 0); } return r; }; }
   K.extra.push(L => { try { ring(L); } catch (e) { M.err = String(e && e.stack || e).slice(0, 300); } });
   M.at = p => p._pen16; M.again = () => K.again();
   return M;

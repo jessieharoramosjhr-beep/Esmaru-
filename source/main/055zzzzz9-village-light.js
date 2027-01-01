@@ -21,7 +21,7 @@ HH.light16 = (() => {
   { let buf = null, n = 0; IB.meshes.drum16 = () => { if (!buf) { const v = [], N = 20, p = (t, y) => [Math.cos(t), y, Math.sin(t), Math.cos(t), 0, Math.sin(t)]; for (let i = 0; i < N; i++) { const a = i / N * 6.28318, b = (i + 1) / N * 6.28318; v.push(...p(a, 0), ...p(b, 0), ...p(b, 1), ...p(a, 0), ...p(b, 1), ...p(a, 1)); } n = v.length / 6; buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW); } return { buf, n }; }; }
   function homes() {
     if (M.ver === worldVer) return M.homes; M.ver = worldVer; M.homes.length = 0;
-    for (const h of VALE63.structures || []) if (h.style82 && !h.removed) M.homes.push({ x: h.x + MID81 + .5, z: h.z + MID81 + .5, g: h.y, open: h.broken81 || 0 });
+    for (const h of (VALE63.structures || []).concat(HH.hamlet16 ? HH.hamlet16.houses : [])) if (h && h.style82 && !h.removed) M.homes.push({ x: h.x + MID81 + .5, z: h.z + MID81 + .5, g: h.y, open: h.broken81 || 0 });
     return M.homes;
   }
   function casters(cx, cz) { const R = L116.R + 16; for (const h of homes()) { if ((h.x - cx) ** 2 + (h.z - cz) ** 2 > R * R) continue; l116Add('drum16', h.x, h.g - .6, h.z, 0, RW, h.open ? 3.2 : 4.6, RW); if (!h.open) l116Add('ell81', h.x, h.g + YE82, h.z, 0, RE82 - .05, YA82 - YE82, RE82 - .05); } }

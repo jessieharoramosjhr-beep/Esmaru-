@@ -26,7 +26,7 @@ HH.bleed16 = (() => {
 
   /* ---------- what the blood falls on ---------- */
   const SOIL = 0, GRASS = 1, SAND = 2, STONE = 3, WOOD = 4, NAME = ['soil', 'grass', 'black sand', 'stone', 'wood'], LIFE = [7, 5, 2.5, 18, 22], DEEP = [4.6, 5.2, 7.5, 2.1, 1.9]; /* how thick it lies or soaks, in mm */
-  const gy = (x, z, y0) => { let y = null; try { y = surfY(x, z); } catch (_) {} if (y == null || !(y === y)) { try { y = groundY(Math.floor(x), Math.floor(z)) + 1; } catch (_) { y = y0; } } return y; };
+  const gy = (x, z, y0) => { let y = null; if (y0 != null && HH.paleMouths16 && HH.paleMouths16.under && HH.paleMouths16.under(x, y0, z)) { const f = HH.paleMouths16.floorOf(x, y0, z); if (f != null) return f; } const R16 = HH.rooted16; if (R16) { y = R16.at(x, z); if (y === y && (y0 === undefined || y0 === null || Math.abs(y - y0) < .9)) return y; y = null; } /* the ground as it is drawn: laid by the blocks alone, a pool on a slope was half under it and ended in a straight cut (1 Jan 2027) */ try { y = surfY(x, z); } catch (_) {} if (y == null || !(y === y)) { try { y = groundY(Math.floor(x), Math.floor(z)) + 1; } catch (_) { y = y0; } } return y; };
   /* the land is built of blocks and drawn smoothed. Over a slope the corner of the top block stands clear of the ground that is seen: a drop there is in the
      air. And a drop that came in under gently rising ground has met the ground, not the side of a block. A real step, or anything built, is a wall */
   const over = (x, y, z, px, pz) => { const X = Math.floor(x), Y = Math.floor(y), Z = Math.floor(z); if (solidAt(X, Y + 1, Z)) return false; const g = surfY(x, z); if (g == null || g < Y - .5) return false; if (g < y) return true; if (px === undefined) return false; const b = surfY(px, pz); return b != null && g - b < .45; };
@@ -52,6 +52,7 @@ HH.bleed16 = (() => {
   function shape(s) { if (s.p) { s.R = radius(s.V, s.k); if (!s.up) { const q = slope(s.x0, s.z0, s.y); if (q[2] > .06) { const far = s.k === STONE ? 5 : s.k === WOOD ? 3 : 1.4, e = 1 + Math.min(2.6, q[2] * far); s.yaw = Math.atan2(q[0], q[1]); s.R /= Math.sqrt(e); s.e = e; const m = s.R * (e - 1) * .9; s.x = s.x0 + q[0] / q[2] * m; s.z = s.z0 + q[1] / q[2] * m; s.y = gy(s.x, s.z, s.y); } } } else s.R = s.sp; s.d = s.p ? clamp(s.V / 9000, .55, 1) : clamp(s.V / 900, .10, 1); }
   function add(x, y, z, k, V, o) {
     o = o || {}; if (LIST.length >= CAPS) { let b = 0, bv = 1e18; for (let i = 0; i < LIST.length; i++) { const q = LIST[i], v = q.V * (1.2 - Math.min(1, (now16() - q.t) / LIFE[q.k])) * (q.p ? 4 : 1); if (v < bv) { bv = v; b = i; } } kill(b); }
+    if (o.p && k === STONE && shingle(x, z, y)) V *= .22;
     const s = { x, y, z, x0: x, z0: z, k, V, p: o.p ? 1 : 0, up: o.up ? 1 : 0, yaw: o.yaw ?? rnd() * TAU, e: o.e || 1, R: .1, sp: o.sp || .16, d: 1, sd: Math.floor(rnd() * 97) + 1, t: o.t ?? now16(), w: rain, in: o.up ? 0 : roofed(x, y, z) ? 1 : 0, n: 1, dirty: 0, ev: 0, m16: W16.mem.size ? 1 : 0 }; shape(s); LIST.push(s); lay(LIST.length - 1); M.stains = LIST.length; ver++; return s;
   }
   /* a memory ends: what bled in it goes with it */
@@ -63,7 +64,9 @@ HH.bleed16 = (() => {
   let evOnly = false;
   /* what has already run out of someone found dead, by the vessel: most of what a body holds from an artery, a cupful from a graze */
   const FOUND = { artery: 1.5e6, vein: 5.2e5, scalp: 2.6e5, inside: 3.4e5, split: 1.1e5, flesh: 1.0e5, graze: 3e3, none: 0 };
-  function pooled(w, D, x, z, y) { const V = FOUND[w.ves || (w.ves = vessel(w, D))] * (.35 + .7 * w.v) * .8; if (V > 900) { const s = land(x, y, z, V, 0, -1, 0, true); if (s) evidence(s); } }
+  /* loose pebbles are no rock floor: a pool does not stand on them, most of it runs down between them out of sight [G] */
+  function shingle(x, z, y) { try { if (STEP.stone.has(get(Math.floor(x), Math.floor(y - .08), Math.floor(z)))) return false; const g = g119At(x, z); return !!g && g.pebble > .6; } catch (_) { return false; } }
+  function pooled(w, D, x, z, y) { const V = FOUND[w.ves || (w.ves = vessel(w, D))] * (.35 + .7 * w.v) * .8; if (V > 900) { const s = land(x, y, z, V, 0, -1, 0, true); if (s) { /* who is found dead did not bleed just now: the pool is as old as the wound (until 1 Jan 2027 it stood there wet and bright under a body of last week) */ if (s.n === 1 && now16() - w.t > .05) { s.t = w.t; s.dirty = 1; dirt = true; } if (w.by !== 'pale') evidence(s); } } }
   function join(s, V) { s.V += V; s.n++; s.dirty = 1; dirt = true; }
   let dirt = false;
   /* blood that reaches the ground. V in mm3; v: how it was moving */

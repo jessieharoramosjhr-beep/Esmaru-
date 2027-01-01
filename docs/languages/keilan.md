@@ -2,7 +2,7 @@
 
 The island’s own tongue, spoken by the Keilan. The oldest and deepest language in the game.
 
-**639 words.** [PDF for a phone](keilan.pdf) · [All the languages](README.md)
+**640 words.** 1 of them, marked •, are new since the Language Brief and wait for Jessie’s yes. [PDF for a phone](keilan.pdf) · [All the languages](README.md)
 
 ## How it works
 
@@ -30,6 +30,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **aanvetan** | a breaker of the Keeping |  |
 | **aate** | dance |  |
 | **aho** | bone |  |
+| **ahokosu** | verode, the grey bush that grows joint on joint ("bone-tree"); waits for Jessie's yes | aho (bone) + kosu (tree) |
 | **aiko** | come |  |
 | **ainoltha** | orphan |  |
 | **ainul** | eye |  |
@@ -326,6 +327,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **malno** | deer | new root |
 | **mana** | no |  |
 | **masai** | sweet |  |
+| **masairoluu** | sweet tabaiba, the low grey bush by the sea whose milk does no harm ("sweet-milk"); waits for Jessie's yes | masai (sweet) + roluu (milk) |
 | **masothol** | freedom |  |
 | **mauhas** | canoe |  |
 | **mavathi** | a crumb | mavi (bread) + athi (seed): a bread seed |
@@ -392,6 +394,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **nitelmaan** | shrine |  |
 | **noinisthe** | friend |  |
 | **noisun** | white, pale |  |
+| **noisunliki** | white broom, whose switches make the best fire ("white-flower"); waits for Jessie's yes | noisun (white) + liki (flower), as in ulunliki, marigold |
 | **noka** | please |  |
 | **noku** | make |  |
 | **nokutolmi** | recipe | noku make + tolmi path |
@@ -695,6 +698,7 @@ The island’s own tongue, spoken by the Keilan. The oldest and deepest language
 | **velthe** | wound | new root |
 | **vena** | sea |  |
 | **venaho** | a shell (sea bone) |  |
+| • **venahula** | the yellow-legged gull, the big white bird of the cliffs ("sea call") | vena (sea) + hula (call), as in venanule, sea leaf |
 | **venaki** | downhill, seaward (used instead of compass points) |  |
 | **venakitha** | sea-marks: European writing (neutral) |  |
 | **venanule** | sea lettuce, the thick-leaved plant of the spray that sailors and islanders eat ("sea leaf") | vena (sea) + nule (leaf), as in venatamo |

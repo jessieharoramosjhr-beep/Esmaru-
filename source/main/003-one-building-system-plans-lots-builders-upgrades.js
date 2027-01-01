@@ -667,10 +667,10 @@ function shopGoods(kind){const L=town.level;const g=[];const add=(id,price,src,m
   else if(kind==='apothecary'){add('tonic',12);add('berries',2,'stock')}
   else if(kind==='smith'){add('axe_1',10);add('pick_1',10);add('sword_1',14);add('axe_2',24,0,3);add('pick_2',24,0,3);add('sword_2',30,0,3);add('axe_3',55,0,5);add('pick_3',55,0,5);add('sword_3',70,0,5);add('iron_ingot',9)}
   return g}
-const SELL_OK=['log','planks','cobble','wheat','bread','berries','fiber','stick','rope','raw_meat','cooked_meat','iron_raw','iron_ingot','coal','thatch','sapling'];
+const SELL_OK=['log','planks','cobble','wheat','bread','berries','fiber','stick','rope','raw_meat','cooked_meat','iron_raw','iron_ingot','coal','thatch','sapling','orchil119','dragonblood119'/* what ships came here for (docs/research/ORCHIL.md, 1 Jan 2027) */];
 function priceMul(e,pid){if(polOn('assize'))return town.bounty>0?1.12:1;const a=e?attitude(e):45;let m=1.25-a/200;const h=law.haggle[pid];if(h&&h.day===dayCount)m*=h.m;if(town.bounty>0)m*=1.12;/* v107 codex: dirt affects actual purchase quotes. */return m*dpEffects107(P).price}
 const buyPrice=(g,e,pid)=>isCreative()?0:Math.max(1,Math.round(g.price*priceMul(e,pid)));
-const sellPrice=(id,e,pid)=>{const base={log:1,planks:1,cobble:1,wheat:1,bread:2,berries:1,fiber:1,stick:1,rope:2,raw_meat:2,cooked_meat:3,iron_raw:3,iron_ingot:5,coal:2,thatch:1,sapling:1}[id]||1;return Math.max(1,Math.round(base*(2-priceMul(e,pid))*(1+skill('trade')*.04)))};
+const sellPrice=(id,e,pid)=>{const base={log:1,planks:1,cobble:1,wheat:1,bread:2,berries:1,fiber:1,stick:1,rope:2,raw_meat:2,cooked_meat:3,iron_raw:3,iron_ingot:5,coal:2,thatch:1,sapling:1,orchil119:9,dragonblood119:8}[id]||1;return Math.max(1,Math.round(base*(2-priceMul(e,pid))*(1+skill('trade')*.04)))};
 /* ---------- the shop panel ---------- */
 let shopSay='';
 function openShop(p,said){if(!running||!p)return;if(shopKind(p)==='stable'){openStable(p);return}if(document.pointerLockElement)document.exitPointerLock();inMenu=true;paused=true;setHud(false);

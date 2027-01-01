@@ -101,10 +101,10 @@ HH.walkHome16 = (() => {
   function door() { const h = HH.fourDoors16 && HH.fourDoors16.H[0]; W.door = 0; if (!h) return; let b = 1e9; for (let i = 0; i < LN.n; i++) { const d = hypot(LN.x[i] - h.cx, LN.z[i] - h.fz); if (d < b) { b = d; W.door = i * D4; } } }
   const start = (q, i) => q.door ? q.at != null && i == null ? q.at : max(10, (W.door || LN.len - 14) - GIVE - q.v * q.for + q.s[i || 0]) : i == null && q.at != null ? q.at : q.s[i || 0] < 0 ? max(26, LN.len + q.s[i || 0]) : q.s[i || 0];
   /* the wild bushes of the vale (SC82, 012) are in none of the lists the lens asks: how many of them stand between it and her. A broom is as tall as she is and two metres wide */
-  function bushes(x0, y0, z0, x1, y1, z1) {
-    if (typeof SC82 === 'undefined' || !SC82.items.length) return 0; const dx = x1 - x0, dz = z1 - z0, L = dx * dx + dz * dz || 1, i0 = floor(min(x0, x1) - 1.5) >> 3, i1 = floor(max(x0, x1) + 1.5) >> 3, j0 = floor(min(z0, z1) - 1.5) >> 3, j1 = floor(max(z0, z1) + 1.5) >> 3; let n = 0;
+  function bushes(x0, y0, z0, x1, y1, z1) {   /* (the broom and the tabaibas of the dry coast are 055zzzzzzzzk7's since 31 Dec 2026, and they say it themselves) */
+    const DC = HH.dryCoast16, own = DC && DC.between ? DC.between(x0, y0, z0, x1, y1, z1) : 0; if (typeof SC82 === 'undefined' || !SC82.items.length) return own; const dx = x1 - x0, dz = z1 - z0, L = dx * dx + dz * dz || 1, i0 = floor(min(x0, x1) - 1.5) >> 3, i1 = floor(max(x0, x1) + 1.5) >> 3, j0 = floor(min(z0, z1) - 1.5) >> 3, j1 = floor(max(z0, z1) + 1.5) >> 3; let n = 0;
     for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const g = SC82.grid.get(i * 4096 + j); if (!g) continue; for (const f of g.items) { if (f.k !== 'broom' && f.k !== 'shrub') continue; const u = ((f.x - x0) * dx + (f.z - z0) * dz) / L; if (u < -.05 || u > .93) continue; const r = (f.k === 'broom' ? .95 : .55) * f.s, h = (f.k === 'broom' ? 1.95 : .9) * f.sy; if (hypot(x0 + dx * u - f.x, z0 + dz * u - f.z) < r + .15 && y0 + (y1 - y0) * u < f.y + h) n++; } }
-    return n;
+    return n + own;
   }
   /* a fallen trunk (054, laid to rest by 055zzzzf) is in none of those lists either: one that lies within two or three metres before the lens fills the lower half of the picture */
   const LOGS = [];

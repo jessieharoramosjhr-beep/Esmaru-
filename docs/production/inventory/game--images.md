@@ -4,6 +4,8 @@
 
 | Path | Bytes |
 |---|---:|
+| [game/images/cave/lining-c.jpg](../../../game/images/cave/lining-c.jpg) | 212553 |
+| [game/images/cave/lining.jpg](../../../game/images/cave/lining.jpg) | 817794 |
 | [game/images/esmaru-cover-1.0.jpg](../../../game/images/esmaru-cover-1.0.jpg) | 155337 |
 | [game/images/loading/cave-eyes.jpg](../../../game/images/loading/cave-eyes.jpg) | 219463 |
 | [game/images/loading/knife-and-bone.jpg](../../../game/images/loading/knife-and-bone.jpg) | 236931 |

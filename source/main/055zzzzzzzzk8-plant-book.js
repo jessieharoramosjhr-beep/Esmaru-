@@ -23,6 +23,9 @@ HH.plantBook16 = (() => {
     schi: ['Salado', 'o', 1.05, 2, 'A silver bush of salt ground and dry slopes, small gold heads nearly all the year. Two twigs bound on with plant fibre stop the blood of a wound. The Originals call it sisethauto, salt-hair.'],
     limo: ['Sea lavender', 's', .5, 3, 'Lilac combs of flowers in paper cups that stay when the flower is over. People lay them on graves. The Originals call it likitemi, the flower that stays.'],
     cist: ['Jara', 'w', .95, 2, 'The pink rockrose of the pine wood. From February to July each creased flower lasts one day; the capsules after it are eaten. The Originals call it kaaviveel, day-cloth.'],
+    tadu: ['Sweet tabaiba', 'o', 1.9, 3, 'The low dome of the dry shore: knotted pink-grey branches, a star of leaves at every end from the first rain until May, bare all summer. Its milk is sweet and was chewed as gum. The Originals call it masairoluu, sweet-milk.'],
+    vero: ['Verode', 'o', 1.3, 2, 'Fleshy grey-green joints like a candlestick, narrow leaves in tufts, cream flowers from July to October when it has hardly a leaf. Its pulp draws on a sore. The Originals call it ahokosu, bone-tree.'],
+    reta: ['White broom', 'o', 1.9, 3, 'Leafless switches higher than a person. Hung with small white flowers from December to May, then with orange pods. Bees come, goats too. The Originals call it noisunliki, white-flower.'],
     rom: ['Sand crocus', 'e', .2, 1, 'Lilac stars with a yellow throat in short turf. January to March; open in the sun, shut in rain and at dusk.'],
     but: ['Canary buttercup', 'e', .5, 1, 'Glossy yellow over large round leaves. Likes damp and shade. February to June.'],
     ech: ['Viper’s bugloss', 'e', .45, 1, 'Crimson in bud, then purple, then blue, on hairy sprays. Bees like it. Most in March.'],
@@ -35,12 +38,12 @@ HH.plantBook16 = (() => {
     cin: ['Cineraria', 'e', .4, 1, 'Mauve rays and leaves like small hearts, in the shade and at the foot of walls. January to April.'],
     mal: ['Small mallow', 'e', .4, 1, 'Comes by itself behind a house, where the ground is rich. Round pleated leaves, straw in August.'],
     net: ['Small nettle', 'e', .35, 1, 'Comes by itself behind a house. It stings.'] };
-  const SHELF = [['Shore and pine wood', ['asty', 'schi', 'limo', 'cist']], ['Flowers of the village', ['rom', 'but', 'ech', 'cal', 'ali', 'asp', 'lav', 'mar', 'lot', 'cin']], ['Behind the house', ['mal', 'net']]];
+  const SHELF = [['Shore and pine wood', ['asty', 'schi', 'limo', 'cist']], ['The dry coast', ['tadu', 'vero', 'reta']], ['Flowers of the village', ['rom', 'but', 'ech', 'cal', 'ali', 'asp', 'lav', 'mar', 'lot', 'cin']], ['Behind the house', ['mal', 'net']]];
   const WHERE = { s: 'In the reach of the sea’s spray, on rock or sand.', w: 'On open ground away from the spray; at home under pines.', e: 'On earth and turf, not on the sand by the sea.', o: 'On any open ground.' };
   for (const t of TREES) if (TSP[t[0]] && !EU3_BOOK[0][1].some(r => r[0] === t[0])) EU3_BOOK[0][1].push(t);
   const keyOf = it => { const m = /^low16:(\w+)$/.exec(typeof it === 'string' ? it : it && it.key || ''); return m && LOW[m[1]] ? m[1] : null; };
   B.low = LOW; B.shelves = SHELF;
-  { const was = bbSections113; bbSections113 = function (tab) { const r = was.apply(this, arguments); if (tab !== 'trees') return r; const own = SHELF.map(([title, L]) => ({ title, items: L.filter(k => F.sp.some(p => p.k === k)).map(k => ({ key: 'low16:' + k, low: k })) })); return r.slice(0, 1).concat(own, r.slice(1)); }; }
+  { const was = bbSections113; bbSections113 = function (tab) { const r = was.apply(this, arguments); if (tab !== 'trees') return r; const own = SHELF.map(([title, L]) => ({ title, items: L.filter(k => F.sp.some(p => p.k === k)).map(k => ({ key: 'low16:' + k, low: k })) })).filter(q => q.items.length); return r.slice(0, 1).concat(own, r.slice(1)); }; }
   { const was = bbName113; bbName113 = function (it) { const k = keyOf(it); return k ? LOW[k][0] : was.apply(this, arguments); }; }
   const fee = (k, n) => isCreative() ? 0 : LOW[k][3] * n, coins = n => n ? n + (n > 1 ? ' coins' : ' coin') : 'free';
   { const was = bbEntry113; bbEntry113 = function (it) { const k = keyOf(it); if (!k) return was.apply(this, arguments); return '<button class="bbE' + (BB113.sel === it.key ? ' on' : '') + '" data-bbsel="' + bbH113(it.key) + '"><img alt="" src="' + bbSketch113(it.key, 104, 74) + '"><span><b>' + bbH113(LOW[k][0]) + '</b><small>' + coins(fee(k, 1)) + ' each</small></span></button>'; }; }
