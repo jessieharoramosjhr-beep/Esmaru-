@@ -6,9 +6,10 @@
      dead     fresh bodies at the mouth, all Pale, all Keilan, on the ground, opened, with their blood by them
      night    they get up and wander, and come for her
      pad      with the stick she walks into the mouth by day: they wake, and not all at once
+     bones    farther in, the skeletons (HH.southDead16): eaten ones behind the mouths, a burial chamber, all on the floor one sees, none where somebody sits
      keep     after a save and a load the same people, and a save from before loads
      look     pictures by day, at the edge, by night (qa/pale-mouths)
-   Run from the repository root: node tests/pale-mouths.cjs   (PART=who|day|dead|night|pad|keep|look for one; MOUTH=0..6) */
+   Run from the repository root: node tests/pale-mouths.cjs   (PART=who|day|dead|night|pad|bones|keep|look for one; MOUTH=0..6) */
 process.env.START_ONLY = '1'; process.env.PAD = process.env.PAD || '1'; process.env.MUTE = process.env.MUTE ?? '1'; process.argv[2] = 'First Light';
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'qa', 'pale-mouths'), PART = process.env.PART || 'all', on = p => PART === 'all' || PART.split(',').includes(p), MI = +(process.env.MOUTH || 0); fs.mkdirSync(OUT, { recursive: true });
 const T = setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 1500000);
@@ -53,6 +54,13 @@ require('./wild-arrivals.cjs').then(async ({ page, browser, server, errors }) =>
   if (on('pad')) {
     await G(`(()=>{tod=.45;for(const e of HH.paleMouths16.live.values()){e.mouth17.st='home';e.mouth17.t=0;e.mouth17.mad=0;e.mouth17.see=0;e.prov=0;e.hurt=0}return 1})()`); await stand(11); await wait(2500); const before = (await all()).filter(e => e.st === 'rest').length, p0 = await J('[P.x,P.z]'); await stick(0, -.6); const up = []; for (let i = 0; i < 26; i++) { await wait(300); up.push((await all()).filter(e => e.st !== 'rest' && e.st !== 'home').length); } await stick(0, 0); const p1 = await J('[P.x,P.z]');
     ok(Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) > 3, 'the stick takes her to the mouth (' + Math.hypot(p1[0] - p0[0], p1[1] - p0[1]).toFixed(1) + ' m)'); ok(Math.max(...up) > 0, 'they wake as she comes: ' + up.join(' ') + ' (of ' + before + ' at rest before)'); ok(up[2] < before || before < 2, 'not all at once');
+  }
+  if (on('bones')) {
+    for (let i = 0; i < 40 && await G('HH.southDead16.busy()'); i++) await wait(300);
+    const b = await J(`(()=>{const M=HH.southDead16,C=CAVES16;return {err:M.err,no:M.no,ms:M.ms,L:M.laid.map(o=>({x:o.x,y:o.y,z:o.z,p:o.pose,s:o.state,g:CAVEROCK16.floorAt(o.x,o.y+.5,o.z),d:Math.min(...C.mouths.map(m=>Math.hypot(m.x-o.x,m.z-o.z)))})),seats:HH.paleMouths16.mouths.flatMap(m=>(m.seats||[]).filter(Boolean).map(s=>[s.x,s.z]))}})()`);
+    ok(!b.err && b.L.length >= 14, b.L.length + ' lie in the tubes (' + b.no + ' found no place), at most ' + b.ms.toFixed(1) + ' ms a step ' + (b.err || '')); ok(b.L.every(o => o.g != null && Math.abs(o.g - o.y) < .25), 'all on the floor one sees'); const mean = a => a.reduce((x, y) => x + y, 0) / (a.length || 1), fresh = b.L.filter(o => o.s === 'fresh'), old = b.L.filter(o => o.s !== 'fresh');
+    ok(fresh.length >= 6 && mean(fresh.map(o => o.d)) < mean(old.map(o => o.d)), fresh.length + ' with sinew and blood, nearer the light (' + mean(fresh.map(o => o.d)).toFixed(0) + ' m) than the old bones (' + mean(old.map(o => o.d)).toFixed(0) + ' m)'); ok(b.L.filter(o => o.p === 'heap').length >= 2, 'the older bones pushed together in the burial chamber'); ok(b.seats.every(s => b.L.every(o => Math.hypot(o.x - s[0], o.z - s[1]) > .7)), 'nobody sits on them');
+    if (on('look')) for (const [i, name] of [[0, 'bones-behind-the-mouth'], [b.L.findIndex(o => o.p === 'heap'), 'bones-burial-chamber']]) { const o = b.L[i]; if (!o) continue; const at = () => G(`(()=>{const D=[[2,0],[0,2],[-2,0],[0,-2],[1.5,1.5],[-1.5,1.5],[1.5,-1.5],[-1.5,-1.5]];for(const [a,b] of D){const x=${o.x}+a,z=${o.z}+b,y=CAVEROCK16.floorAt(x,${o.y}+.6,z);if(y==null||CAVEROCK16.field(x,y+1.6,z)>.4)continue;P.x=x;P.z=z;P.y=y+.03;P.vx=P.vy=P.vz=0;P.yaw=Math.atan2(a,b);P.pitch=-.72;break}inv.torch16=1;const k=hotbar.indexOf('torch16');if(k>=0)sel=k;return 1})()`); await at(); await paint(8); await at(); await shot(name, 4); }
   }
   if (on('keep')) {
     const r = await J(`(()=>{const M=HH.paleMouths16,a=JSON.stringify(M.who),l=JSON.stringify(M.lain),d=JSON.parse(JSON.stringify(HH.run('extSave:filter',{})));HH.run('extLoad:filter',{},d);const b=JSON.stringify(M.who),k=JSON.stringify(M.lain),o=JSON.parse(JSON.stringify(d));delete o.paleMouths16;HH.run('extLoad:filter',{},o);const e=M.err;HH.run('extLoad:filter',{},d);return {who:a===b,lain:l===k,old:!e,n:JSON.stringify(d.paleMouths16||{}).length}})()`); ok(r.who && r.lain, 'after a save and a load the same people and the same dead (' + r.n + ' letters in the save)'); ok(r.old, 'a save from before them loads');
